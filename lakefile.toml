@@ -6304,6 +6304,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventNormRecR",
   "Uniform2754HighSourceOrderedEventOrdConv",
   "Uniform2754HighSourceOrderedEventOrdEarly",
+  "Uniform2754HighSourceOrderedEventOrdEarly2",
   "Uniform2754HighSourceOrderedEventOrdFinal",
   "Uniform2754HighSourceOrderedEventOrdFormal",
   "Uniform2754HighSourceOrderedEventOrdFormal2",
