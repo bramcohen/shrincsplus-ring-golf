@@ -2,9 +2,8 @@
 
 To: the mass-table owner (Dan). From: the D1 carrier link.
 
-All paths are under `uniform2754/hybrid-work/leader/record2756/trade2755/` on branch
-`ClydeWallace22/uniform2754-d1high` (a33865978). `HighLoadCarrierSupply.lean` and the carrier
-files are not on `main` yet.
+All paths are in the source directory `src/`, as on the D1 working branch (a33865978).
+`HighLoadCarrierSupply.lean` and the carrier files were not on the shared branch when this was written.
 
 ## 1. What we need, in one line
 
@@ -136,7 +135,7 @@ This is the `WaveCap n n (cap n)` that `waveCapOf` produces (HighLoadCarrierClos
 | censuses with `load ≤ n` × valid shapes, n = 73 | 9.8·10^17 |
 | summed over the 139 `(n, d)` pairs | about 10^19 |
 
-So neither a CSV nor a Lean literal table of all entries is possible. The gates are 32 MiB total and 8 MiB per file (`uniform2754/DEPENDENCIES.md:113`). Even the price side cannot enumerate `binTable n (W n d)` as defined: its source list has `(n+1)^5` entries, 2.2·10^9 at n = 73.
+So neither a CSV nor a Lean literal table of all entries is possible. The gates are 32 MiB total and 8 MiB per file (`DEPENDENCIES.md:113`). Even the price side cannot enumerate `binTable n (W n d)` as defined: its source list has `(n+1)^5` entries, 2.2·10^9 at n = 73.
 
 **Two formats work**, in order of preference:
 

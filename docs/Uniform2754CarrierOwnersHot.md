@@ -1,8 +1,7 @@
 # OwnersHot plausibility + class-offset check
 
-Worktree T = `uniform2754/hybrid-work/leader/record2756/trade2755`.
-Shared branch B = `origin/main`.
-All files below are in T (local worktree) unless noted.
+T = the source directory `src/`. B = the shared branch.
+All files below are in T, as they stood on the D1 working branch, unless noted.
 
 `OwnersHot` is declared, with its `sorry`, in **`Uniform2754CarrierPinClassM.lean`**
 (`OwnersHot` def ~`:238`, `ownersHot` sorry ~`:255`). The authors flag it there as

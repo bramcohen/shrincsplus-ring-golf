@@ -1,9 +1,8 @@
 # Is the guard-contact fallback a block of the carrier BlockFold?
 
-This is read-only research: no Lean was written and nothing was committed or sent. Paths use
-T = `uniform2754/hybrid-work/leader/record2756/trade2755/`. "wt" means the d1start working tree
-(branch uniform2754-d1high, including uncommitted edits). "sg" means origin/main.
-The numeric check is in `scratchpad/guardblk_check.py`, with its data in `scratchpad/guardblk_data/`.
+This is read-only research: no Lean was written for it. Paths use T = the source directory `src/`.
+"wt" marks a file as it stood on the D1 working branch when this was written. "sg" marks the shared branch.
+The numeric check was a one-off script; its figures are quoted below.
 
 ## Verdict (one paragraph)
 
@@ -52,7 +51,7 @@ instance.
    with `table8 k h > 0`, so `paidFold`/`paidMixOfReach` (CarrierBlockFold.lean:351-388) do not
    apply. The marker age is also off: the fallback uses `A[0]`, while the s = 36 census branch uses
    `A[idx]` with `idx = min(10, t+21-b) = 10` (Bulk.py:127). The (k,h,f) Window
-   (sg uniform2754/BLOCK_STATE.md:12-22, 132-158) carries companions between blocks, and the
+   (sg BLOCK_STATE.md:12-22, 132-158) carries companions between blocks, and the
    fallback has none: it drops everything except the final guard contact.
 2. **Entry vector.** It is neither `startSet H` through `census` (`EntryMixVia`,
    CarrierBlockFold.lean:299-309) nor the Binomial `rootMix` (BLOCK_STATE.md:51). It is a mixture
