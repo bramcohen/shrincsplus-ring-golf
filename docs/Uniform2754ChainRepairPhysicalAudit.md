@@ -27,11 +27,11 @@ The current early-gap physical abstraction reaches finite certificates. `Plan.Pr
 
 The complete comparison still needs an efficient upper bound on the ordered tests, plus checked numbers. Replacing all ordered treatments with the cheaper dense and large treatments adds 24,034,427 μG in the archive. Even allowing an extra 500 μG and retaining the previous best price for every saved cell requires 88 different depth × marker pairs to retain ordered treatment. Depth 10, size 3 alone accounts for 5,985,243 μG of the extra cost. A proof that handles only the expensive-looking rows of the final bill will miss decisive rows.
 
-The [orbit route](Uniform2754HighSourceOrbit.md) has a conditional join for size three through depth eight. It still needs actual producer trajectories, a conditional prefix average and a controlled suffix. A satisfactory replacement must handle sizes 4–7 and deeper rows too. Tests on a virtual continuation must respect already assigned positions and exposed rank draws of any reused owner. The [late route](high_extend_late.md) has different requirements, notably the positive split of second failures and their residuals. Those estimates have not been imported as proved inequalities.
+The orbit route has a conditional join for size three through depth eight. It still needs actual producer trajectories, a conditional prefix average and a controlled suffix. A satisfactory replacement must handle sizes 4–7 and deeper rows too. Tests on a virtual continuation must respect already assigned positions and exposed rank draws of any reused owner. The late route has different requirements, notably the positive split of second failures and their residuals. Those estimates have not been imported as proved inequalities.
 
 ## Merged ordered sensitivity
 
-[PhysicalRows](Uniform2754ChainRepairPhysicalRows.csv) replaces the complete column alone. Old and new ticks are integers at scale 2²⁰ ticks per μG. Lower cost gives more room. The new total comes from floating estimates. It has no status as a Lean receipt.
+PhysicalRows replaces the complete column alone. Old and new ticks are integers at scale 2²⁰ ticks per μG. Lower cost gives more room. The new total comes from floating estimates. It has no status as a Lean receipt.
 
 | q | Reference ticks | Revised ticks | Extra room μG |
 |---|---:|---:|---:|
@@ -47,7 +47,7 @@ The revised complete cost is 357.865946 μG. Three-marker rows at depths 5, 6 an
 
 Use four sorted selections, permitting an earlier fractional finish of up to three owners. Pass only the width grade and owner, merging the edge and interior depths. Both rank variants omit the inner-quarter test. At loads 29–34 use the archived partial-word prefix inputs for sizes 3–10. Use sizes 3–6 at 35–45 and newly generated triples at 46–53. The simpler large and dense prices stay available at every load. From 54 onward retain those prices unchanged.
 
-[PhysicalInner](Uniform2754ChainRepairPhysicalInner.csv) is a comparison including the inner-quarter test through 49. On the same 29–49 range removing it costs 53.065506 μG. Extending the simpler model to 50–53 gains 114.843599 μG separately. The two CSVs are alternatives. The first-prefix partial-word test at 29–34 remains in both.
+PhysicalInner is a comparison including the inner-quarter test through 49. On the same 29–49 range removing it costs 53.065506 μG. Extending the simpler model to 50–53 gains 114.843599 μG separately. The two CSVs are alternatives. The first-prefix partial-word test at 29–34 remains in both.
 
 ### Replay from the math directory
 
@@ -81,6 +81,6 @@ For the other CSV, omit 50:53 and use the mode `4fracold` and the ledger flag `-
 
 ### Work still required for a complete bound
 
-1. Connect actual prior history to the ranked prefix, including tags, omitted mass and the one-use tariff for future prescribed initial markers. See [the all-load risk comparison](Uniform2754ChainRepairPhysicalRisk.md).
+1. Connect actual prior history to the ranked prefix, including tags, omitted mass and the one-use tariff for future prescribed initial markers. See the all-load risk comparison.
 2. Supply the local Colors.accepts rank and menu rows and their numerical contraction. Counting the step does not verify the values evaluated at each cell.
 3. Check numerical terminal, dense and large prices, the prefix coefficients and global model assumptions before replacing a receipt.

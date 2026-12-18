@@ -1,6 +1,6 @@
 # Right endpoint and target averaging
 
-This note concerns the split calculation with LAG_RIGHT, LAG_WAIVE and unit target stride. It does not justify an unconditional numerical bound. The [integer audit](Uniform2754ChainRightReview.py) checks 20,480 local child cases and 1,024 deterministic word tests.
+This note concerns the split calculation with LAG_RIGHT, LAG_WAIVE and unit target stride. It does not justify an unconditional numerical bound. The integer audit checks 20,480 local child cases and 1,024 deterministic word tests.
 
 ## Which slot is served?
 

@@ -1,6 +1,6 @@
 # Primary departures, split endpoints and secondary appointments
 
-This extends [the residual decision table](Uniform2754ChainRimPostLagDecision.md).
+This extends the residual decision table.
 All costs are in μG. These are diagnostics conditional on the release model, not certified prices. Each residual total replaces **273.058957** on the original q16_early grid. A lower result improves the forecast. The mixed reference retained here is 139.502138. The ordinary component is separate. Tables must not be added to each other.
 
 ## Positive prefix
@@ -9,7 +9,7 @@ Use [the positive-prefix argument](Uniform2754ChainPrefixReview.md). At a specif
 
 A departing label can only be selected once. In the expansion into regular and excess terms, summing one excess label over its possible appointment indices i therefore costs a multiplier at most 1+Σᵢ 1/(q−i+4). Here i starts at zero and counts labels removed previously. In the reverse case use the earlier disclosure in place of the final marker. It still removes that one label. There are n appointments, priced at the end of the recurrence. Take H = Σᵢ₌₀ⁿ⁻¹ 1/(q−i+4) using the next cap in 4,5,6,7,8,10,12,16,20,24,28, truncated to q. Prefix departure dates for these disclosures lie in j−10 through j−1. The whole positive prefix, including the earlier pair accounting, remains inside the word price.
 
-* [Prefer](Uniform2754ChainRimPostLagPrefer.csv) charges (1+H)^e in every earlier word touching those dates. This costs 168.848086 before mixed vs 135.982533 in [Adjusted](Uniform2754ChainRimPostLagAdjusted.csv), an increase of 32.865553. These two comparisons keep the older synthetic treatment.
+* Prefer charges (1+H)^e in every earlier word touching those dates. This costs 168.848086 before mixed vs 135.982533 in Adjusted, an increase of 32.865553. These two comparisons keep the older synthetic treatment.
 * For a fixed list of appointments, partition H into h_w by exposed word, with any unused amount assigned to a dummy word with zero excess. The multiplier is at most exp(Σ h_w e_w), bounded by Σ (h_w/H) exp(H e_w) by convexity. The h_w are fixed by the appointment list and do not depend on the prefix paths. Thus we can sum each enhanced prefix over all histories before taking the largest of the resulting word prices. We use the rational upper (1−H/256)^(−256 e_w) in place of exp(H e_w). When there is only one exposed word keep (1+H)^e. No exponential evaluations are needed in the eventual exact proof.
 
 ## Synthetic right branch
@@ -23,15 +23,15 @@ Let Y be the first ten target bits in the normalized frame after j, and let U be
 | 1 | 0 | Silent rank comparison |
 | 1 | 1 | Direct sibling |
 
-At a rank mask m and slot i the last two prices use F[m AND 2^i] and the indicator that i is absent from m, respectively. Subtract both from the ordinary visitor polynomial for the center term, retaining its outgoing component. [Synthetic.py](Uniform2754ChainRimPostLagSynthetic.py) checks that averaging the four gives the old polynomial when all are given the same counter. The actual split does not count the inert role as a visitor. Averaging over b uses a fresh direction after the prescribed primary appointment. The δ cases are kept distinct through the full target-prefix calculation.
+At a rank mask m and slot i the last two prices use F[m AND 2^i] and the indicator that i is absent from m, respectively. Subtract both from the ordinary visitor polynomial for the center term, retaining its outgoing component. Synthetic.py checks that averaging the four gives the old polynomial when all are given the same counter. The actual split does not count the inert role as a visitor. Averaging over b uses a fresh direction after the prescribed primary appointment. The δ cases are kept distinct through the full target-prefix calculation.
 
 The b=0 cases use only the lower half of the original projected interval and lose one free direction. Extend the word premium through age 11+c and the terminal envelope back to j=23, with the doubled density before saturation. The b=1 cases have entered the ordinary visitor accounting. For U>0 no visitor bonus is needed. The coincident pair when U=1 and c>0 can serve a missed test at c−1 only. That belongs to the mixed component. It cannot coincide with the reverse waiver, since the first zero in the target prefix is strictly after position 0 for c=1, and is 0 for c>1.
 
-[Right](Uniform2754ChainRimPostLagRight.csv) applies this split to Prefer. [Jensen](Uniform2754ChainRimPostLagJensen.csv) also uses the one-word convexity bound. These cost 156.575595 and 151.843641 before mixed. These historical trials, like Adjusted and Prefer, use the maximum over eligible slots in each word. **That maximum alone does not justify the tagged derivative.** A single label can have several eligible slots. Use the sum of eligible premiums with the tagged derivative, or an untagged derivative with the maximum. In these split tables the diagnostic endpoint_only column gives the inert branch alone and should not be compared to the corresponding control from a nonsplit run.
+Right applies this split to Prefer. Jensen also uses the one-word convexity bound. These cost 156.575595 and 151.843641 before mixed. These historical trials, like Adjusted and Prefer, use the maximum over eligible slots in each word. **That maximum alone does not justify the tagged derivative.** A single label can have several eligible slots. Use the sum of eligible premiums with the tagged derivative, or an untagged derivative with the maximum. In these split tables the diagnostic endpoint_only column gives the inert branch alone and should not be compared to the corresponding control from a nonsplit run.
 
 ## Secondary support
 
-[Contact.py](Uniform2754ChainRimPostLagContact.py) checks the following support classification over all prefixes. Write f=1…9 for the age of the later miss relative to j, k for its appointment depth, d=f+k for the absolute appointment age relative to j+1, and b for its position in 0…2^k. Let X be 2^f plus the first f bits of Y. In the primary frame the later point is
+Contact.py checks the following support classification over all prefixes. Write f=1…9 for the age of the later miss relative to j, k for its appointment depth, d=f+k for the absolute appointment age relative to j+1, and b for its position in 0…2^k. Let X be 2^f plus the first f bits of Y. In the primary frame the later point is
 
 * (X−1)·2^k + 1024 + b if X is odd
 * (X+1)·2^k + (2^k−1) − 1024 − b if X is even.

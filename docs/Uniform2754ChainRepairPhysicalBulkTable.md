@@ -1,6 +1,6 @@
 # Matching the existing terminal bound in the common suffix
 
-This complements [the common suffix calculation](Uniform2754ChainRepairPhysicalBulk.md). The two mathematical changes are independent. Both use the same load weights and cells. No partial or late cells change.
+This complements the common suffix calculation. The two mathematical changes are independent. Both use the same load weights and cells. No partial or late cells change.
 
 ## Matching the terminal formula
 
@@ -25,7 +25,7 @@ All comparisons use the nonnegative exact-deficiency rows. Computing them by sig
 
 ## Capacity witnesses for the rolling schedule
 
-[The integer capacity script](Uniform2754ChainRepairPhysicalBulkCaps.py) produces a packed Wave.valid witness for each padded tier. Take m₀=q and mₙ=total(q,46−n) for 1≤n≤45. For every n>0 the script selects h≤min(n,11) so that
+The integer capacity script produces a packed Wave.valid witness for each padded tier. Take m₀=q and mₙ=total(q,46−n) for 1≤n≤45. For every n>0 the script selects h≤min(n,11) so that
 
     m_{n−h} min(mₙ+1,2ʰ) + q Σ_{i=1}^h min(mₙ+1,2ⁱ) 2^(h−i) < (mₙ+1) 2ʰ.
 
@@ -37,11 +37,11 @@ When a projected transition is discarded at an ordinary increment, all its histo
 
 For each such prefix cylinder fix the entire target and all helper observations through 26. Eleven fresh bits to date 37 make the likelihood ratio against the independent uniform-site model at most (2049/2048)^q. The seven-ray count through load 73 before applying that ratio is at most 0.001896249. Thus the same test that already covers high loads reduces the discarded projected mass by a factor below 0.002 without any assumption of independence between rays. The root averaging and all reserve factors remain unchanged. This charge is taken before summing over possible first covers.
 
-The new [per-load debit](Uniform2754ChainRepairPhysicalBulkRay.csv) totals 26,691 ticks. It replaces the earlier 13,814,233 projected omission ticks and saves 13.148825 μG. Physical clipping and ordered omissions are unchanged. The combined independent debit is now 4,114,210 ticks.
+The new per-load debit totals 26,691 ticks. It replaces the earlier 13,814,233 projected omission ticks and saves 13.148825 μG. Physical clipping and ordered omissions are unchanged. The combined independent debit is now 4,114,210 ticks.
 
 ## Combined result and reproduction
 
-The [replayed per-load data](Uniform2754ChainRepairPhysicalBulkTable.csv) cover all 129 loads. The original complete baseline is 853,474,933 ticks. Add 4,114,210 ticks to the chosen retained column once. The exact-largest option loses only 2,957 ticks from using the existing terminal envelope. The last column is the increase over the reference in μG, with smaller values preferred.
+The replayed per-load data cover all 129 loads. The original complete baseline is 853,474,933 ticks. Add 4,114,210 ticks to the chosen retained column once. The exact-largest option loses only 2,957 ticks from using the existing terminal envelope. The last column is the increase over the reference in μG, with smaller values preferred.
 
 | Mark comparison | Retained ticks | With exceptions | Extra μG |
 |---|---:|---:|---:|
@@ -52,7 +52,7 @@ The [replayed per-load data](Uniform2754ChainRepairPhysicalBulkTable.csv) cover 
 
 Without any credit from the smaller projection omission allowance the largest option is 14.662890 μG above reference. In either case this is a mathematical forecast under the independent-helper comparison. Finite numerical verification remains open. The adjusted terminal still needs the ordinary row arithmetic, while reusing the existing geometric bound and all fifteen guard counts. No earlier separately reserved pruning charges are removed here.
 
-Use control and padded directories C,P from [the common suffix replay](Uniform2754ChainRepairPhysicalBulk.md), retaining the generated sources, menus, mark files and plain inputs.
+Use control and padded directories C,P from the common suffix replay, retaining the generated sources, menus, mark files and plain inputs.
 
     X=$(mktemp -d)
     python3 -B Uniform2754ChainRepairPhysicalBulkCaps.py

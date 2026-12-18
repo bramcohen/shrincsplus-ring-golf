@@ -1,6 +1,6 @@
 # Low-load complete first covers
 
-This audit concerns the complete terms of [ResidualCompare](Uniform2754ChainResidualCompare.py) for q = 4…28, widths 16, 32, 64, t = 2…28 and m ≥ 4. It finds no extra mathematical debit from changing to these loads. The result is conditional on the same independent-helper, ordinary block, quota and terminal comparisons as [the high-load calculation](Uniform2754ChainRepairPhysicalBulkTable.md). Numerical enclosures are still needed. The dates with an open gap, sizes below four and all dates outside this range require their own accounting.
+This audit concerns the complete terms of ResidualCompare for q = 4…28, widths 16, 32, 64, t = 2…28 and m ≥ 4. It finds no extra mathematical debit from changing to these loads. The result is conditional on the same independent-helper, ordinary block, quota and terminal comparisons as [the high-load calculation](Uniform2754ChainRepairPhysicalBulkTable.md). Numerical enclosures are still needed. The dates with an open gap, sizes below four and all dates outside this range require their own accounting.
 
 ## Routing and capacities
 
@@ -11,9 +11,9 @@ This audit concerns the complete terms of [ResidualCompare](Uniform2754ChainResi
 
 ## Eligibility and repeated labels
 
-The [checker](Uniform2754ChainRepairPhysicalLowCheck.py) enumerates each short signed displacement at t = 4…28 through j = 8. In the first word only a centered helper that departed at r < 4 can become a previously centered marker. Its gap at departure is one. The earliest possible generation is seven and the maximum applicable point fee is 2/2048. Thus the first-word switch at m+4 ≥ 13 and the fee 4/2048 suffice. For t > 4 the same x and y thresholds and premiums as the large-load grant pass. The check uses the shortest possible size j+2 for a prescribed generation. Direct enumeration gives maximum generation m−2 for each size 4 through 12. This covers both new ordered sizes nine and ten, and confirms that no ordered row needs repeated owners.
+The checker enumerates each short signed displacement at t = 4…28 through j = 8. In the first word only a centered helper that departed at r < 4 can become a previously centered marker. Its gap at departure is one. The earliest possible generation is seven and the maximum applicable point fee is 2/2048. Thus the first-word switch at m+4 ≥ 13 and the fee 4/2048 suffice. For t > 4 the same x and y thresholds and premiums as the large-load grant pass. The check uses the shortest possible size j+2 for a prescribed generation. Direct enumeration gives maximum generation m−2 for each size 4 through 12. This covers both new ordered sizes nine and ten, and confirms that no ordered row needs repeated owners.
 
-Here is a tightening of the repeated-label explanation in [PhysicalBulk](Uniform2754ChainRepairPhysicalBulk.md). The actual marked-polynomial generator uses
+Here is a tightening of the repeated-label explanation in PhysicalBulk. The actual marked-polynomial generator uses
 
     v = 1024 >> (1 + bitLength(d))
 
@@ -35,7 +35,7 @@ Any excess tagged premium is nonnegative. The number available on both halves is
 
 ## Independent numerical check
 
-Run this with the three work directories of [ResidualCompare](Uniform2754ChainResidualCompare.py), or use the same directory twice for the combined [offline replay](Uniform2754ChainResidualReplay.py).
+Run this with the three work directories of ResidualCompare, or use the same directory twice for the combined offline replay.
 
     python3 -B Uniform2754ChainRepairPhysicalLowCheck.py LOWER UPPER LATE
 

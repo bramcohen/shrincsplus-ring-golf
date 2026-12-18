@@ -1,17 +1,17 @@
 # Lag 15 replay and risk assessment
 
-The companion [Lean guide](Uniform2754ChainRimPost.md) describes the proved interfaces. The numbers here are numerical forecasts. A negative delta releases room. A positive one spends room. Each row compares the same load with the same prefix baseline, in μG. No row is credited as a Lean result.
+The companion Lean guide describes the proved interfaces. The numbers here are numerical forecasts. A negative delta releases room. A positive one spends room. Each row compares the same load with the same prefix baseline, in μG. No row is credited as a Lean result.
 
 ## Reading the two tables
 
-[Combined](Uniform2754ChainRimPostLagCombined.csv) contains one row per load with complete inputs. Sum columns vertically. The full reference for loads 4–28 is 1965.80442278. For a partial run the sum of the reference column tells how much has actually been measured. There is no interpolation across loads.
+Combined contains one row per load with complete inputs. Sum columns vertically. The full reference for loads 4–28 is 1965.80442278. For a partial run the sum of the reference column tells how much has actually been measured. There is no interpolation across loads.
 
 * `stress_delta` uses the high tariff at every post test. This is a change from the reference, including the switch to minimal selection at all ages and skipping 43.
 * `after_post_*` adds a lower late price on histories with no middle misses and replaces the price when precisely one post test was missed on that support. The prefix for this correction retains its grants and omits its base. At early post times the replacement uses the actual site, counts and binary activation.
 * `both_*` also replaces eligible isolated middle misses on histories with no post misses. This is the column to compare with available room. The other columns are alternative scenarios. Adding them would count the same events repeatedly.
 * `waived_tail` pays 1024 in units of 1/1024 for a sole post test at t=29…35 when selected count m>2 or K exceeds the quoted range through 6. `extrapolated_tail` repeats the last available row instead. Both columns retain the same assumptions elsewhere.
 
-[Buckets](Uniform2754ChainRimPostLagBuckets.csv) is diagnostic. Positive saving here means cheaper. `Kmax` is cumulative. Scope `both` includes middle sites 10…28 and terminal sites 29…35. Each displayed min/max optimizes separately. These cannot be added to the combined table.
+Buckets is diagnostic. Positive saving here means cheaper. `Kmax` is cumulative. Scope `both` includes middle sites 10…28 and terminal sites 29…35. Each displayed min/max optimizes separately. These cannot be added to the combined table.
 
 ## Arithmetic and disjointness
 
@@ -51,7 +51,7 @@ python3 -B "${P}Mixed.py" /tmp/chainbinsLag15 20 /tmp/Uniform2754ChainCompactWin
 This scales post tariffs by 0 and 1/16 and removes the no-middle branch at matching scale, including the prefix base. The degree-one lower and upper values assume the remaining polynomial has nonnegative coefficients.
 
 
-The [input manifest](Uniform2754ChainRimPostLagInputs.csv) records the exact middle suffix menu used at each load. The checksum includes the generated post tariff and each consumed TSV by filename and content in inventory order.
+The input manifest records the exact middle suffix menu used at each load. The checksum includes the generated post tariff and each consumed TSV by filename and content in inventory order.
 
 ## Dense cluster diagnostic
 
@@ -106,7 +106,7 @@ The check scripts expect fresh output paths where files are opened exclusively. 
 
 Use `both_sorted_right` as the current main forecast. It recomputes `both_waived_tail` with the corrected age-10 right spans in the isolated post menu. The older columns remain for comparison. The lag-15 high profile also uses the updated q=4 inputs. Run the rolling study's RightSort step to produce `Uniform2754ChainCompactWindowRightSort` with subdirectories Pilot, FirstTwoStudy and Tail before collecting. LagRight computes the correction by itself. LagAge reports sensitivity in μG per 1/1024 increase in the indicated base or activated total. Both diagnostics are snapshots. The combined table re-evaluates the sorted prices when each load is added.
 
-The [mixed table](Uniform2754ChainRimPostLagMix.csv) reports alternatives to the last column of Combined, using the same reference. Every column after the reference is a delta. A blank means unmeasured. In each scenario only a single missed middle test and one missed post test at t≤35 are repriced. When f>1 the extra j+1 possibility stays at its old charge. The changes apply to the binary portion of the grant, leaving extra multiplicities on their existing tariff.
+The mixed table reports alternatives to the last column of Combined, using the same reference. Every column after the reference is a delta. A blank means unmeasured. In each scenario only a single missed middle test and one missed post test at t≤35 are repriced. When f>1 the extra j+1 possibility stays at its old charge. The changes apply to the binary portion of the grant, leaving extra multiplicities on their existing tariff.
 
 * `mixed_K0_m0`, `mixed_K1_m0`, and `mixed_K2_then_K1_m1` apply fixed example prices to every eligible event. In the third example, K=2 on t≤28 and K=1, m=1 on t≥29. Always take K=0 at t≥34. These columns give sensitivity.
 * `supported_K0` makes the replacement only when the future arrival count really is zero. For t=29…35 it additionally requires m≤1 and uses the larger of the two prices. An exact zero tilt on the actual site window supplies these masses. Unclassified cells keep the previous tariff.
@@ -151,7 +151,7 @@ There is a tighter conditional price available on the prefix. For an ordinary gr
 
 This reduces the charge by (1−M)((1+g)^N−1), always nonnegative. LagGrant implements the expansion on silence sets. Leave synthetic helpers, mandatory positions and grants crossing a boundary unchanged. LagPrior applies this only in the monomial with all middle and post tests direct, without any synthetic surcharge. This term is distinct in the price expansion even when two terms price the same realized history. It uses the same width, orientation and selected terminal branch as the old evaluation. No other terms change. Check the earlier grant hypothesis before using this as a formal saving.
 
-[Prior](Uniform2754ChainRimPostLagPrior.csv) gives the old and new values of that term separately, then the saving evaluated orientation by orientation. Use savings_inclMin as a lower estimate of the saving even if the orientation maximizing the complete bill changes. The alternative is separate from the combined and mixed forecasts. Subtract it once on the same measured loads.
+Prior gives the old and new values of that term separately, then the saving evaluated orientation by orientation. Use savings_inclMin as a lower estimate of the saving even if the orientation maximizing the complete bill changes. The alternative is separate from the combined and mixed forecasts. Subtract it once on the same measured loads.
 
 ```sh
 P=Uniform2754ChainRimPostLag
@@ -181,7 +181,7 @@ LagBonus isolates the extra j+1 charge in the residual. LagPotential compares al
 
 ## Joined budget and additional single-test tightening
 
-Read [Totals](Uniform2754ChainRimPostLagTotals.csv) for the current forecast. Each row represents the same load throughout. Sum current_delta for the total change against the sum of reference_uG. Lower is better. Check how many rows have arrived before treating a subtotal as an overall result. This is numerical work and all previously stated conditional assumptions still apply.
+Read Totals for the current forecast. Each row represents the same load throughout. Sum current_delta for the total change against the sum of reference_uG. Lower is better. Check how many rows have arrived before treating a subtotal as an overall result. This is numerical work and all previously stated conditional assumptions still apply.
 
 * both_sorted_delta is the old sorted column from Combined.
 * mixed_delta is the increment in the supported mixed scenario relative to that column. Mixed support high preserves the starting value. K0 or K0+1 records which subset has its own prices.
@@ -189,7 +189,7 @@ Read [Totals](Uniform2754ChainRimPostLagTotals.csv) for the current forecast. Ea
 * solo_saving_min is the additional reduction for selected single-test substitutions, as computed below. A blank leaves the previous cost unchanged.
 * unmixed_delta subtracts both savings from both_sorted_delta. current_delta then adds mixed_delta. current_total adds current_delta to the reference for that load. The separate raw tables show alternative diagnostics. Never stack those tables on top of this calculation.
 
-[SoloGrant](Uniform2754ChainRimPostLagSoloGrant.csv) keeps prices fixed. When a positive price applies to the M and A columns, the new masses with exact-on-miss grants are no larger than the previous masses. This holds for every fixed arrival count K. In the grant column the lost events are those with a direct test plus any excess prefix response. In the base column only the excess prefix response is removed. Keep the previous basis for the entire quoted transfer except for these savings. The three measured coefficients K=0…2 come from the zero and ±1/256 probes on the difference. For K=1 and K=2, subtract the old full positive mass divided by 65536 to cover all higher odd and even coefficients. Clamp negative lower estimates to zero. For the first two slots take the least coefficient independently in the base and activation columns across all allowed split classes. No benefit is attributed to K>2 or to an unpriced terminal selection. The middle sites and post sites correspond to disjoint terms with a single positive middle or post price. The exact prefix saving here applies to those terms only and does not duplicate the direct monomial in Prior.
+SoloGrant keeps prices fixed. When a positive price applies to the M and A columns, the new masses with exact-on-miss grants are no larger than the previous masses. This holds for every fixed arrival count K. In the grant column the lost events are those with a direct test plus any excess prefix response. In the base column only the excess prefix response is removed. Keep the previous basis for the entire quoted transfer except for these savings. The three measured coefficients K=0…2 come from the zero and ±1/256 probes on the difference. For K=1 and K=2, subtract the old full positive mass divided by 65536 to cover all higher odd and even coefficients. Clamp negative lower estimates to zero. For the first two slots take the least coefficient independently in the base and activation columns across all allowed split classes. No benefit is attributed to K>2 or to an unpriced terminal selection. The middle sites and post sites correspond to disjoint terms with a single positive middle or post price. The exact prefix saving here applies to those terms only and does not duplicate the direct monomial in Prior.
 
 ```sh
 python3 -B "${P}SoloGrant.py" /tmp "${P}SoloGrant.csv" $(seq 4 28)

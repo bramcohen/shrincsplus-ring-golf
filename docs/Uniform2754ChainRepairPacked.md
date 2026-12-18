@@ -1,8 +1,8 @@
 # Sixteen simultaneous history calculations
 
-[PackedResult.guarded_spec](Uniform2754ChainRepairPackedResult.lean) proves that every digit of a successful checksum is the corresponding scalar total from the logical scan, for at most 2048 rows and the specified group of 16 lanes. The guard rejects oversized weights and accumulators. Each product rounds up at scale 2^80. The checksum proof bounds each lane by 2048 times 2^496, so carrying into another lane is impossible.
+PackedResult.guarded_spec proves that every digit of a successful checksum is the corresponding scalar total from the logical scan, for at most 2048 rows and the specified group of 16 lanes. The guard rejects oversized weights and accumulators. Each product rounds up at scale 2^80. The checksum proof bounds each lane by 2048 times 2^496, so carrying into another lane is impossible.
 
-PackedKernel contains the executable definitions. The proof imports those same definitions. Keeping the benchmark independent of the proof imports let both long jobs pass the 11 GiB planning threshold. The seven successful checks are in [LightMetrics](Uniform2754ChainRepairLightMetrics.jsonl). They test selected inputs against independently computed integer totals. They do not certify the input weights or the whole schedule.
+PackedKernel contains the executable definitions. The proof imports those same definitions. Keeping the benchmark independent of the proof imports let both long jobs pass the 11 GiB planning threshold. The seven successful checks are in LightMetrics. They test selected inputs against independently computed integer totals. They do not certify the input weights or the whole schedule.
 
 To reproduce one measured job from an Integer.py output directory containing input.txt, run from this directory with the same C++ toolchain as Integer.py.
 
@@ -15,9 +15,9 @@ Other measured pairs are (101,48), (0,48) and (16,b) for b in 0,16,32,48. The ge
 
 ## From the scan to the table
 
-[Checked](Uniform2754ChainRepairPackedChecked.lean) recovers a common sequence of rows with a root, a transition for each row, and a final total for each lane. [Endpoint](Uniform2754ChainRepairPackedEndpoint.lean) proves that the reverse list stores each required prefix at the requested offset. [Bridge](Uniform2754ChainRepairPackedBridge.lean) turns upward integer rounding into the rational step, including the clipped index of the preceding row.
+Checked recovers a common sequence of rows with a root, a transition for each row, and a final total for each lane. Endpoint proves that the reverse list stores each required prefix at the requested offset. Bridge turns upward integer rounding into the rational step, including the clipped index of the preceding row.
 
-[BandInputs.toShared](Uniform2754ChainRepairPackedBand.lean) supplies SharedBand from a checked run, the usual domain facts, aligned headers, and upper bounds on each input weight. [BandInputs.total](Uniform2754ChainRepairPackedTotal.lean) bounds the sum over any subset of the lane by the decoded output divided by 2^448. The remaining concrete obligations include furnishing those inputs and adding the lanes for the schedule.
+BandInputs.toShared supplies SharedBand from a checked run, the usual domain facts, aligned headers, and upper bounds on each input weight. BandInputs.total bounds the sum over any subset of the lane by the decoded output divided by 2^448. The remaining concrete obligations include furnishing those inputs and adding the lanes for the schedule.
 
 ## Individual endpoints
 
@@ -41,13 +41,13 @@ Profiles.cpp reads Integer.py input.txt on stdin. It characterizes the support o
 
 PackedSweep calculates all 2049 window starts side by side. The starts function uses 2048 congruent to −1 modulo 2049. The packed comparison uses bit 127 as a guard. The repeated maximum doubles the covered width and a final overlap handles a width between two powers of two. Four sample banks match independent scalar enumerations, each below 0.5 GiB. Reproduce with SweepTest.py followed by the archive directory, job and span, for example 115 and 2.
 
-PackedBuild generates rows from the bank and a small parameter record. Building and retaining the full integer exceeded the memory target. PackedOnline instead feeds one row at a time. PackedTranscript.fast_eq proves that a successful run agrees with replaying its transcript, including the identity of each supplied frame. The 1993-row pilot at job 115, group 48 took 48.33 CPU seconds and 12.41 GiB. Schedule it with a smaller job. The 512-row pilot at job 16, group 0 used 4.39 CPU seconds and 1.60 GiB. Reproduce with OnlineTest.py followed by the archive directory and the three numbers. See [metrics](Uniform2754ChainRepairSweepMetrics.jsonl).
+PackedBuild generates rows from the bank and a small parameter record. Building and retaining the full integer exceeded the memory target. PackedOnline instead feeds one row at a time. PackedTranscript.fast_eq proves that a successful run agrees with replaying its transcript, including the identity of each supplied frame. The 1993-row pilot at job 115, group 48 took 48.33 CPU seconds and 12.41 GiB. Schedule it with a smaller job. The 512-row pilot at job 16, group 0 used 4.39 CPU seconds and 1.60 GiB. Reproduce with OnlineTest.py followed by the archive directory and the three numbers. See metrics.
 
 The pilots are executable tests. PackedSelected.selected_ok now proves coverage by the chosen window for every valid displacement, given the rate ranges and span hypotheses. It uses the packed coordinate, rounding, rotation and maximum proofs. Connecting the rates to the model, checking the generated inputs, the other group sizes and the full convolution remain separate obligations. The diagnostic fixtures are excluded from the submission.
 
 ## Current verified interface
 
-[PackedDelivered](Uniform2754ChainRepairPackedDelivered.lean) takes a successful verify run and bounds the mathematical output at each selected endpoint, conditional on BandInputs. The 16, 24 and 32 start group sizes use a common interface. The row writer checks the individual 84-bit bounds before inserting each field. Moving that check inside the writer allowed the 1,993-row pilot to pass at 12.60 GiB and 54.72 CPU seconds. A separate validation pass exceeded the memory guard. [Measured fixtures](Uniform2754ChainRepairEmitMetrics.jsonl) distinguish these paths.
+PackedDelivered takes a successful verify run and bounds the mathematical output at each selected endpoint, conditional on BandInputs. The 16, 24 and 32 start group sizes use a common interface. The row writer checks the individual 84-bit bounds before inserting each field. Moving that check inside the writer allowed the 1,993-row pilot to pass at 12.60 GiB and 54.72 CPU seconds. A separate validation pass exceeded the memory guard. Measured fixtures distinguish these paths.
 
 Generate a pilot with the following command, where input.txt is the Integer.py archive. The final argument chooses the first or second calculation. Only lengths 7–9 have a separate second calculation.
 

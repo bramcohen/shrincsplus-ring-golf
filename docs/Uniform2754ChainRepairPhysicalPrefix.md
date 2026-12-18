@@ -1,10 +1,10 @@
 # Prefix audit for ordered complete covers
 
-The [load estimates](Uniform2754ChainRepairPhysicalRisk.md) use the following prefix comparison. The audit is mathematical and computational. It is independent of Lean compilation.
+The load estimates use the following prefix comparison. The audit is mathematical and computational. It is independent of Lean compilation.
 
 ## Direct check of the signed rank rows
 
-The [check program](Uniform2754ChainRepairPhysicalPrefixCheck.py) compared the generated rank coefficients with a second enumeration of the physical word pairs. It matched 252,207 ordinary rows, 8,698 rows granting the rest of the first-miss block, and 216,473 rows stopping at the next miss. This checks first moments only. Each coefficient vector has separate stay and leave entries for a center, an early arrival, a late arrival, every mandatory inner and (when present) the added center. Grouping by the entire vector before comparing integer weights gives equality after raising the center and arrival factors to **any** powers. The separate top comparison agreed on the binary64 rendering of all 1,305 coefficients through 28 initial centers. It also checked 17,941 minimal shapes of sizes 3–10.
+The check program compared the generated rank coefficients with a second enumeration of the physical word pairs. It matched 252,207 ordinary rows, 8,698 rows granting the rest of the first-miss block, and 216,473 rows stopping at the next miss. This checks first moments only. Each coefficient vector has separate stay and leave entries for a center, an early arrival, a late arrival, every mandatory inner and (when present) the added center. Grouping by the entire vector before comparing integer weights gives equality after raising the center and arrival factors to **any** powers. The separate top comparison agreed on the binary64 rendering of all 1,305 coefficients through 28 initial centers. It also checked 17,941 minimal shapes of sizes 3–10.
 
 For a target word y, a subset R of required misses and a four-bit interval I, let F(I) count helper words whose digit is strictly below y at every index of R∩I. Use the actual word weights. Work in units 1/(16r), where r is the total word weight. For a center starting immediately before slot i the stay count is 2ⁱ F([i,4)). The leave count is
 
@@ -54,7 +54,7 @@ This is exactly the t=4 case of pack_high_top.cpp. Four in place of the ordinary
 
 ### Numerical alternatives after granting all partial positions directly
 
-Each line replaces the reference 853,474,933 ticks for complete covers only. The [per-load file](Uniform2754ChainRepairPhysicalPlain.csv) also includes other size cutoffs. The plain calculation charges the full forced directions. The sym calculation additionally assumes the orientation reflection. Positive gain increases room.
+Each line replaces the reference 853,474,933 ticks for complete covers only. The per-load file also includes other size cutoffs. The plain calculation charges the full forced directions. The sym calculation additionally assumes the orientation reflection. Positive gain increases room.
 
 | Largest ordered load | Largest ordered size | Plain ticks | Plain gain μG | Reflected ticks | Reflected gain μG |
 |---|---:|---:|---:|---:|---:|
@@ -68,7 +68,7 @@ The q53 m8 plain case gives a conservative mathematical target. The q45 m8 refle
 
 The direct grant has at most 21 outgoing partial cases across blocks. No rank from the synthetic helper appears before the cut, so the mass omitted through these cuts needs at most a factor eight for its direction string. The estimate from the state count in the risk note is then below 0.130626 μG for q through 53. It is legitimate to keep the larger five-unit sensitivity until the physical omission argument is checked. The separate overflow allowance remains necessary.
 
-After building the [risk comparison](Uniform2754ChainRepairPhysicalRisk.md) with control directory D and padded directory P, run
+After building the risk comparison with control directory D and padded directory P, run
 
     python3 -B Uniform2754ChainRepairPhysicalPlain.py "$D" "$P" --rebuild --output "$P/plain.csv"
     cmp "$P/plain.csv" Uniform2754ChainRepairPhysicalPlain.csv
