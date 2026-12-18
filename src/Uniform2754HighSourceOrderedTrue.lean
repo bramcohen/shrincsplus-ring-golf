@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedKernelCoarse
 import Uniform2754HighSourceOrderedSuper
 /-!
-Fine side arbitrary: the true bucket against the coarse model (amine-s1), step C1 of the coupling.  DRAFT, UNTESTED (not built).  No `sorry`.
+Fine side arbitrary: the true bucket against the coarse model (amine-s1), step C1 of the coupling.  Built and kernel-checked.  No `sorry`.
 
 `resolved_le` compared two helper CHAINS.  The real process is not a chain, only a family of laws: `trueLaw i : Res → ℚ` is the law of the resolution vector of helper `i`
 (the pushforward of its ticket through the true resolution map) and `trueCover` the law of the cover's.  `fineP` is the probability that every required day has a resolver,

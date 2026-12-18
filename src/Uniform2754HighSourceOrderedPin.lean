@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedCollapse
 /-!
-The pin version of the bucket event and of the census collapse (amine-s1).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive: no accepted file is changed.
+The pin version of the bucket event and of the census collapse (amine-s1).  Built and kernel-checked.  No `sorry`.  Additive: no accepted file is changed.
 
 A background helper that ends in a pinned status `p l` is pinned for the day set `pd l` (a pin PATTERN: one label, one day set; a Sent pin serving two consecutive days is one label).
 The cone covers day `d` iff at least two distinct helpers are pinned for `d`: `pinN pd e d` counts them from the end statuses `e`, so the bucket event stays a function of (resolution vectors, end statuses),

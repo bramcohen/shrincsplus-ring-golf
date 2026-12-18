@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedSuper
 import Uniform2754HighSourceOrderedCoarse
 /-!
-The one-step supersolution for the sum-closure helper rows WITH PINS (amine-s1).  DRAFT, UNTESTED (not built).  No `sorry`.
+The one-step supersolution for the sum-closure helper rows WITH PINS (amine-s1).  Built and kernel-checked.  No `sorry`.
 
 A pin is a per-helper transition: a background helper may sit at a node of the target's cone ("pinned for the cone of day `e`") and from then on is absorbing, like a diverged helper.
 Statuses: `b` background, `c` companion, `x` diverged, `p e` pinned for the cone of day `e`.  The end status stays DISCRETE in the order on `RE`, so the cone event is read off the end statuses

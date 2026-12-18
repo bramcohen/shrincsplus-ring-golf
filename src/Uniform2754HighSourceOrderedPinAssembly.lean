@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedPin
 import Uniform2754HighSourceOrderedCover
 /-!
-Assembly with the cone pins (amine-s1).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+Assembly with the cone pins (amine-s1).  Built and kernel-checked.  No `sorry`.  Additive.
 
 * `BucketLawP` : (H1) with the cone: the true bucket probability is `∑_f (∏_o trueLaw o (f o)) * GfunP Rd pd F f`, the cover law only dominated (`CoverBounds`), nonnegative.
   The day set `pd l` of a pin label `l` is the Event-level pin pattern (a pin serving one day, or two consecutive days).

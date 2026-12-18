@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedMarkov
 /-!
-Sequential domination without any monotonicity (amine-s1), the form ruled after the check that the model's value-to-go is not monotone in the status.  DRAFT, UNTESTED (not built).  No `sorry`.
+Sequential domination without any monotonicity (amine-s1), the form ruled after the check that the model's value-to-go is not monotone in the status.  Built and kernel-checked.  No `sorry`.
 
 `ET_le_super`: if `V n` is a SUPERSOLUTION of the true recursion (`g ≤ V 0` and, at every history, the one-step true average of `V n` is at most `V (n+1)`), then the
 `n`-step true expectation of `g` is at most `V n`.  No order on any state, no coupling: the model enters only through the one-step inequality, which for the ordered cells
