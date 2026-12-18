@@ -268,3 +268,26 @@ Relative k = 1 correction by class (replay `Uniform2754OrderedCoverCorr2Replay.p
 Mixed open/closed pairs need no separate class (all four combinations are inside the merge factor). Exact k = 2 check (roots 1, 2, u64 q29 frate, 12 exact digit/start patterns): k = 1 5.5e-18, k = 2 exact 2.506e-38 = product bound 2.506e-38 (ratio 1.000; only the gap g = 1 was tested).
 
 Open inputs of this route (named): (1) the expectation over the target digits of `Dn` for k >= 2 (product bound under independent digit blocks, checked only on roots 1, 2 numerically); (2) same-root and shared-digit-block coincidences beyond k = 1; (3) the hypothesis that `r` and `Cls` do not depend on the target.
+
+## The first-order certificate E1 and the remainder tau (amine, 18 Dec; Lean: Marg ... Ck4, eight rows)
+
+What is proved in Lean (all accepted except the last two files, which are built and waiting for integration): for the exact normalised price `DnR` (NormRecR) the first-order loss is bounded explicitly, for every set of roots that is one per date, the sibling of the target path (`roots 0 = empty`, `roots (a+1) <= {rt a}`, `|roots a| <= 1`, none after date 45).
+
+| step | file | statement |
+|---|---|---|
+| forward process | `Marg`, `Fwd`, `Maj` | `ExY` (expectation over the cover process), `u_s(c) = P(c in Y_s)`, `v_s(c, c')`; `uu_le_Ubar`, `vv_le : v <= Ubar Ubar + Dbar` |
+| path counts | `Path`, `Clos`, `Mass` | `Wc m x c` = number of descent paths from `x` to `c`; `Ubar_eq` (sum over root dates of `PiP * Wc`), `Ubar_le_unif`, `Ubar_sum`, `Wc_le : Wc <= ceil(2^m / 2049)` |
+| pairs of paths | `Dsum` | `Dbar <= Dsum`, `Dsum_eq` (a merged pair is a pair of paths from one source site), `Dsum_le` |
+| first-order loss | `E1` | `gl a b R Y = a |Y cap R| + b mrg(Y cup R)`, `mrg_le_ind` (via partner pairs `x, x + 1024`), `ExY_gl_le`, `E1R_le` |
+| row conditions | `RowOk` | `row_ok` (rates `<= 1/8`: `0 < F <= 1/4`, `RatesOK`) |
+| root geometry | `Geo`, `PairCount`, `RootHit`, `BsumRef` | in `ZMod 2049`: `Wc_rt_rt_zero` (root of date `b` is not in the tree of root `a` for `b - a <= 10`), `Wc_pair_same_zero` (no two descendants of one site at depth `<= 10` are partners), `Wc_pair_cross_zero` (two trees at depth `<= 9` have no partners), `E1R_le'` : `E1R N <= sum_s Bsum' s` with explicit `B1..B4` |
+| number checker | `Ck1`, `Ck2`, `Ck3`, `Ck4` | rounded integer sequences at scale `2^400` (`Fl, Fu` floor / ceiling of `F`, `ppuN`, `PiPuN`), their soundness, the integer sums, `date_le`, `E1_total_le`, `E1_row_le`; the eight instances `okRow (2^400) (2^200) u q z` by `decide +kernel` |
+
+Result (`E1_row_le`, with the weights `a_s = max (F_s^-1 - 1, 0)`, `b_s = max (kappa_s^-1 - 1, 0)`; the clipping makes the product of `max (l, 1)` an upper bound of the product of `l` where `F_s > 1`, which happens only for the wide rows at dates `<= 3`, where every `B` term is 0): `E1R 46 <= 1/1000` for all eight rows (u = 64, 16; q = 29, 1; frate and wide). The values the python reference (`Uniform2754OrderedE1Checker.py`, same integer algorithm) gives: 1.9e-9, 1.1e-14, 8.4e-17, 1.3e-26 (u64), 9.4e-6 (u16 q29 frate), 5.2e-14, 3.5e-10, 1.6e-26 (u16). The headroom of the booking is about 7.
+
+What this does not cover, as named inputs:
+
+1. `tau` : the remainder `Rem = E[prod l' - 1 - sum (l' - 1)]` of the expansion `DnR <= 1 + E1R + tau` with `l' = max (l, 1)`. OPEN (Dan c1: the expansion over sets of events; the moment route is withdrawn). It needs the k-point bound `P(k nodes all in Y_s)` on the objects here: `<= sum over ancestral forests of prod pp over the forest nodes, branch points once`; `k = 1` is `Ubar` via `Wc`, `k = 2` is `Dsum`.
+2. the shape of the roots (one per date, sibling of the target path) is a hypothesis of every lemma above (`hr0`, `hrr`, `hcc`): it is the statement of the model, not proved here.
+3. the connection `rowR u true t = frate u t` and `rowR u false t = rateWide` (definitional unfolding of `ceiling`) when the row is instantiated with the library rates.
+4. all earlier open inputs of the cover route (`hleaf`, `hcls`, the tail, `GoodSend`, the re-pin multiplier) are unchanged.
