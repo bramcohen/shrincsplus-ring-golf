@@ -6600,6 +6600,7 @@ globs = [
   "Uniform2754LateRowAssemble",
   "Uniform2754LateRowParts",
   "Uniform2754LateSurvivalCost",
+  "Uniform2754LateSurvivalPattern",
   "Uniform2754LateSurvivalState",
   "Uniform2754LateSurvivalStep",
   "Uniform2754Ledger",
