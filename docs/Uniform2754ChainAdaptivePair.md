@@ -4,7 +4,7 @@ The second prediction may depend on the first answer and on intervening answers.
 
 ## Fixed slots
 
-Fix a mark l and slots a < j. Write P and R for two natural-number predictions on a run. Require P to agree on [same a](../src/Uniform2754TransportBottomDriverOuterPhysicalTape.lean) and R to agree on same j. A positive charge, bounded above by one, must imply that the endpoint at a equals P and the endpoint at j equals R. This weakens the earlier common-prefix requirement in [pairMark](Uniform2754FinalPrefixMarks21.lean).
+Fix a mark l and slots a < j. Write P and R for two natural-number predictions on a run. Require P to agree on [same a](../src/Uniform2754TransportBottomDriverOuterPhysicalTape.lean) and R to agree on same j. A positive charge, bounded above by one, must imply that the endpoint at a equals P and the endpoint at j equals R. This weakens the earlier common-prefix requirement in pairMark.
 
 For every value y choose a permutation Sᵧ of the answer alphabet with the property
 
@@ -20,4 +20,4 @@ For each original w use the two constants P(w) and zero in Double. A hit after b
 
 The earlier index must still be fixed for this mark, or selected by a proven measure-preserving rule. Choosing among many earlier answers after observing them does not satisfy this proof. The two predictions must be available strictly before their respective slots. A predicted value may be completed arbitrarily on impossible prefixes so long as it remains constant on the required fibers. For a concrete application still supply the trace, ownership and hit implications. This argument does not construct the global tape rearrangement or the retained comparison in E5.
 
-The [finite check](Uniform2754ChainAdaptivePair.py) tests the unequal last quotient, invalid predictions and a prediction depending on an earlier answer. The algebra above applies to all bit widths.
+The finite check tests the unequal last quotient, invalid predictions and a prediction depending on an earlier answer. The algebra above applies to all bit widths.

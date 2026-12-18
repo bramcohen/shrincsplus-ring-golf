@@ -1,6 +1,6 @@
 # Return timing across blocks
 
-[Spread by age](uniform2754_chain_spread.csv) · [Two helpers sharing a target](uniform2754_chain_shared.csv) · [Scenario totals](uniform2754_chain_summary.csv) · [All widths and loads](uniform2754_chain_detail.csv)
+Spread by age · Two helpers sharing a target · Scenario totals · All widths and loads
 
 These are numerical experiments. No Lean slippage or workbook changes are implied. The cost unit is scaled μG. Lower cost and higher room are better.
 
@@ -15,7 +15,7 @@ These are numerical experiments. No Lean slippage or workbook changes are implie
 
 For the slot-sensitive test, deleting all detailed transitions with at least two H arrivals decreases the cost by 163.92 μG (1.27%). That is the value of the entire class in this comparison, not the error from correlation. The spill term for crowded states remains in both runs. The ordinary mean is 26,521.64 against the separate 31,078.74 ceiling.
 
-The comparison holds the [unsplit R2 forecast](Uniform2754LoadComparison.md) fixed and assumes the direct ceiling can be revised to use any savings. The resulting direct budget of 13,451.84 includes 306.28 of previously projected room. The math still needs a history-to-route bound, justification of the shifted continuation prices for these new weights, and compatibility with the first-miss and terminal calculations. The positive scenario is a feasibility estimate. The next priority is the handoff from actual histories to the two recently eligible cohorts, including the handling of shared targets. None of the new figures are certified end to end.
+The comparison holds the unsplit R2 forecast fixed and assumes the direct ceiling can be revised to use any savings. The resulting direct budget of 13,451.84 includes 306.28 of previously projected room. The math still needs a history-to-route bound, justification of the shifted continuation prices for these new weights, and compatibility with the first-miss and terminal calculations. The positive scenario is a feasibility estimate. The next priority is the handoff from actual histories to the two recently eligible cohorts, including the handling of shared targets. None of the new figures are certified end to end.
 
 ## Recheck after two corrections
 

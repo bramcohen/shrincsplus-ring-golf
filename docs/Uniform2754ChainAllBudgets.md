@@ -2,7 +2,7 @@
 
 For a separate missing-pair charge, use the [one-tick reduction](Uniform2754ChainClock.md). In comparison formulas below use B = Q−1 and q = Q−3 in place of Q and Q−2. The physical win and eager work cutoff retain the original Q.
 
-This is a conditional composition argument. The useful interface is [underAverage](../src/Uniform2754FinalAveraged.lean), one step before [runUsingFits](Uniform2754ChainDetailedExperiment.lean). The latter specializes to an unconditional local table and an older forest. Neither specialization is necessary for underAverage.
+This is a conditional composition argument. The useful interface is [underAverage](../src/Uniform2754FinalAveraged.lean), one step before runUsingFits. The latter specializes to an unconditional local table and an older forest. Neither specialization is necessary for underAverage.
 
 ## Price limits
 
@@ -12,11 +12,11 @@ The measured five-date scenario, with the stopped carrier, both ordinary reserve
 
 ## Small budgets
 
-For the intended service take the actual key field to be [upperKey](Uniform2754ImagesKeptUpperKey.lean). The [programs](../src/Uniform2754ImagesKeptProgram.lean), engine and service projections make the keygen operation this same field. On every fixed table and secret it returns some public key. The theorem upperKey_cost gives calls(root)+3. For any coin tape, [compile_eq](../src/Uniform2754TransportBottomDriverExact.lean) makes the total calls that quantity plus a natural number. A winning outcome requires its count at most Q, so there are no such outcomes when Q is below three. Average the pointwise zero over the table, secret and coins via [eager](../src/Uniform2754FinalGame21.lean). No distributional assumption on the adversary's actions is needed at these two budgets. The service equality is essential since the abstract Service field is unconstrained.
+For the intended service take the actual key field to be upperKey. The [programs](../src/Uniform2754ImagesKeptProgram.lean), engine and service projections make the keygen operation this same field. On every fixed table and secret it returns some public key. The theorem upperKey_cost gives calls(root)+3. For any coin tape, [compile_eq](../src/Uniform2754TransportBottomDriverExact.lean) makes the total calls that quantity plus a natural number. A winning outcome requires its count at most Q, so there are no such outcomes when Q is below three. Average the pointwise zero over the table, secret and coins via [eager](../src/Uniform2754FinalGame21.lean). No distributional assumption on the adversary's actions is needed at these two budgets. The service equality is essential since the abstract Service field is unconstrained.
 
 ## Intermediate budgets
 
-For 3 ≤ Q < 2¹²⁷ take the conditioning key K to be the failure vector, or a harmless public refinement. Use the original distribution of K. At zero-mass keys assign amount and gap zero and use a dummy coin law and well-typed driver, since Comparison includes keys outside support. On supported keys take amount to be conditional expected installed success. The weak inequality for unusable keys follows from the unit upper bound. Average [the seven laws](Uniform2754FinalMixedLaws21.lean) over the exterior packet draws, using the same raw draw throughout each term. The screened owner test must be the one actually used by the service.
+For 3 ≤ Q < 2¹²⁷ take the conditioning key K to be the failure vector, or a harmless public refinement. Use the original distribution of K. At zero-mass keys assign amount and gap zero and use a dummy coin law and well-typed driver, since Comparison includes keys outside support. On supported keys take amount to be conditional expected installed success. The weak inequality for unusable keys follows from the unit upper bound. Average the seven laws over the exterior packet draws, using the same raw draw throughout each term. The screened owner test must be the one actually used by the service.
 
 For a supported usable key take coin to be the conditional distribution of exterior data, the table on the corresponding fiber, and the independent fair tape. Encode them in a common finite ambient type with zero weight elsewhere. Assign the game inputs and public driver from these variables before choosing the price row or horizon. The index n can be zero if the existing retry share is charged in the side term, as in calibratedKept. Then the extra term in rareCost vanishes.
 

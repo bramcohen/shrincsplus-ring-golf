@@ -33,7 +33,7 @@ Keep the 12 blocks, K=4379, T=98791, the 92-bit salt, owner and fourth tree. Low
 
 This fits the integer product with 0.010305 bits free. The first signing screen misses by 10,808 calls with both leaf calls charged. Adapting the three-tier count at sums 435,396,434,396 and keeping the same moduli reduces the modeled deficit to 7,693. The one-call sensitivity misses by 82 but cannot be used without another argument. The 119-bit leaf range in our construction relies on two calls. Most odd factors do not divide 131. The wire uses ceiling division for every quotient. The price model still assumes uniform residues and needs a correction for unequal classes. None of these variants is a validated submission.
 
-Run python3 -B on [uniform2753.py](uniform2753.py) for exact capacities, [uniform2753_tiers.py](uniform2753_tiers.py) for independent inclusion-exclusion checks against every published word count, [uniform2753_screen.py](uniform2753_screen.py) for the first screen and [uniform2753_opt.py](uniform2753_opt.py) for tiered profiles. The 2,754 cost witnesses, pricing bounds and size projections cannot be carried into these variants without checking their assumptions.
+Run python3 -B on uniform2753.py for exact capacities, uniform2753_tiers.py for independent inclusion-exclusion checks against every published word count, uniform2753_screen.py for the first screen and uniform2753_opt.py for tiered profiles. The 2,754 cost witnesses, pricing bounds and size projections cannot be carried into these variants without checking their assumptions.
 
 ## Matching strength at the byte boundary
 

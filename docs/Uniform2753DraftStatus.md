@@ -1,10 +1,10 @@
 # Remaining proof work for 2,753 bytes
 
-16 December, 16:44 Pacific. [Start here](../../../../START_HERE.md) for a new assignment. A full draft requires proof bodies for every input. The first complete Lean build and meeting the contest limits are separate milestones.
+16 December, 16:44 Pacific. Start here for a new assignment. A full draft requires proof bodies for every input. The first complete Lean build and meeting the contest limits are separate milestones.
 
 ## Local checkpoint at 5% remaining
 
-Local verification has drained. Remote contributors can continue using [the shared board](../../../../TASKS.md). The 16:39 workbook remains the last audited forecast. No additional price was credited at shutdown.
+Local verification has drained. Remote contributors can continue using the shared board. The 16:39 workbook remains the last audited forecast. No additional price was credited at shutdown.
 
 - Service has 122 current checks and 191 legacy checks. Of the other 253, 218 await a run, 29 changed, 5 failed and 1 exceeded a guard. StrictTariff passed separately.
 - Interior gap rounding passed for loads 4 through 21. Resume at 22. CH21, CH22 and CH23 have owners. CH24 remains available.

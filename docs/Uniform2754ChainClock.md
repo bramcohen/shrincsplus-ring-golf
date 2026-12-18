@@ -4,7 +4,7 @@ This is an accounting change to [AllBudgets](Uniform2754ChainAllBudgets.md). Use
 
 ## The physical horizon
 
-Write Q for the actual winning budget. By [blades, leaves_paid and root_exact](../src/Uniform2754ImagesKeptConstruction.lean), root calls are at least 412 × 926 = 381512. The remaining pending count and search length are natural numbers. [upperKey_cost](Uniform2754ImagesKeptUpperKey.lean) adds three. Only the weaker bound K ≥ 4 is needed. This requires the actual service keygen field to be upperKey. The argument includes the case in which the retained search fails.
+Write Q for the actual winning budget. By [blades, leaves_paid and root_exact](../src/Uniform2754ImagesKeptConstruction.lean), root calls are at least 412 × 926 = 381512. The remaining pending count and search length are natural numbers. upperKey_cost adds three. Only the weaker bound K ≥ 4 is needed. This requires the actual service keygen field to be upperKey. The argument includes the case in which the retained search fails.
 
 * For Q ≤ 3 [compile_eq](../src/Uniform2754TransportBottomDriverExact.lean) excludes every win. For Q ≥ 2¹²⁷ the unit bound suffices.
 * Otherwise take B = Q−1 and q = B−2 = Q−3. The physical experiment still tests Q. Apply [underAverage](../src/Uniform2754FinalAveraged.lean) to the **numerical comparison** at B, with 3 ≤ B and q ≤ 2¹²⁷. Its actual argument is an arbitrary nonnegative extended real. No monotonicity from a larger physical budget to a smaller one is presumed.
@@ -13,7 +13,7 @@ Write Q for the actual winning budget. By [blades, leaves_paid and root_exact](.
 
 ## Numerical comparison
 
-Let a = 2⁻¹³², b = 1 + 2⁻⁸⁰ ([biasFactor](Alias29Slim.lean)), and R be the expected amount counting only retained successes with a top pair. Suppose the physical placement gives an unconditional missing-pair probability m ≤ a under the comparison law. Keep the full key law. Set the winning reward to zero on missing pairs, and retain their weight in the original denominator. The failure-vector law must apply on that whole space, with a defined completion there. Conditioning all keys on success would require a different proof.
+Let a = 2⁻¹³², b = 1 + 2⁻⁸⁰ (biasFactor), and R be the expected amount counting only retained successes with a top pair. Suppose the physical placement gives an unconditional missing-pair probability m ≤ a under the comparison law. Keep the full key law. Set the winning reward to zero on missing pairs, and retain their weight in the original denominator. The failure-vector law must apply on that whole space, with a defined completion there. Conditioning all keys on success would require a different proof.
 
 The eager inequality and this disjoint split give actual ≤ a + b(R+m). Apply underAverage at B to the number a + bR with its top premise by reflexivity, using the retained comparison and its other hypotheses. Then
 
