@@ -6245,6 +6245,7 @@ globs = [
   "Uniform2754HighSourceOrderedLayer",
   "Uniform2754HighSourceOrderedMarkov",
   "Uniform2754HighSourceOrderedPin",
+  "Uniform2754HighSourceOrderedPinAssembly",
   "Uniform2754HighSourceOrderedRoles",
   "Uniform2754HighSourceOrderedStep",
   "Uniform2754HighSourceOrderedSuper",
