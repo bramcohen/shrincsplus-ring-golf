@@ -6238,6 +6238,7 @@ globs = [
   "Uniform2754HighSourceOrderedCover",
   "Uniform2754HighSourceOrderedCoverReserve",
   "Uniform2754HighSourceOrderedEventBBounds",
+  "Uniform2754HighSourceOrderedEventBCorollaries",
   "Uniform2754HighSourceOrderedEventBGeneric",
   "Uniform2754HighSourceOrderedEventBRows",
   "Uniform2754HighSourceOrderedEventBStatus",
