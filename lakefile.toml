@@ -6585,6 +6585,7 @@ globs = [
   "Uniform2754ImagesVisit",
   "Uniform2754ImagesWalk",
   "Uniform2754LateAliveProfile",
+  "Uniform2754LateAliveRecord",
   "Uniform2754LateBlockFold",
   "Uniform2754LateProjectedReduce",
   "Uniform2754LateRateBank",
