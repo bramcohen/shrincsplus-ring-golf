@@ -6328,6 +6328,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventSpecialMono",
   "Uniform2754HighSourceOrderedEventSpecialPack",
   "Uniform2754HighSourceOrderedEventSpecialRows",
+  "Uniform2754HighSourceOrderedEventSpecialRowsG",
   "Uniform2754HighSourceOrderedEventSpecialTab",
   "Uniform2754HighSourceOrderedEventStatesDom",
   "Uniform2754HighSourceOrderedEventTau",
