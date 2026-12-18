@@ -6247,6 +6247,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventBRows",
   "Uniform2754HighSourceOrderedEventBStatus",
   "Uniform2754HighSourceOrderedEventBlock",
+  "Uniform2754HighSourceOrderedEventBlockCover",
   "Uniform2754HighSourceOrderedEventBoundary",
   "Uniform2754HighSourceOrderedEventBoundaryLink",
   "Uniform2754HighSourceOrderedEventBox",
