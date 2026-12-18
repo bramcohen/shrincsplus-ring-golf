@@ -1,4 +1,4 @@
-# The ordered census chain (amine)
+# The ordered census chain (amine-s1)
 
 The chain proves that the exact bucket process (a cover and q helper tickets against a target, over one 4-day block) is bounded by a census kernel the Lean evaluator computes exactly. Modules, in import order, all in this directory: `Uniform2754HighSourceOrderedHelper` (helper law, entry and kernel nonnegativity, block-kernel monotonicity); `OrderedChain` (generic chain with weights, next status, resolution flag; `entry`, `kernel`); `OrderedCoarse` (`Dominates`, `prod_dominates`, the cover and resolution laws, `resolved_le`); `OrderedKernelCoarse` (`pushforward`, `margP`, `kernel_coarse`); `OrderedLayer` (`dominates_sum_mono`, layer cake); `OrderedMarkov` and `OrderedSuper` (`EM`/`ET` n-step expectations, `ET_le_super` supersolution lemma); `OrderedTrue` (`fineP_le`); `OrderedFn` (`prod_dominates_fn`, product domination for nonnegative monotone functions); `OrderedStep` (statuses b/c/x, the sum-closure rows, the model value `vrec`, the abstract `TrueStep` with `TrueStepBounds`, and `oneStep`: one true day is bounded by the model value); `OrderedExp` (`trueExp_le`: four true days are bounded by `vrec`); `OrderedJoint` (the joint law on resolution vector times end status, `joint_dom`); `OrderedBucket` (`bucket_dom`, `mix_dom`, `modelBucket`); `OrderedCollapse` (`modelBucket_collapse`: `modelBucket` equals `kerEval`, the forward DP over helpers on (union of resolution vectors, companion count), for any start-status vector); `OrderedAssembly` (`blockDominance`: true bucket probability at most `kerEval`, from the two instances below). Open instances, both Event-level: `BucketLaw` (the true bucket probability is the sum over joint outcomes of the product of independent true laws, with the cover as index none) and `HelperBounds` (for every helper and win pattern a `TrueStep` meeting `TrueStepBounds` with the b, c and x row bounds, started at its status and the empty prefix). Python reference replays of the closure margin live in `Uniform2754OrderedKernelLoss.py` and primary's CH24 study scripts.
 
@@ -105,7 +105,7 @@ In `eventBlockDominance` this law is `(sum over patterns, histories of M_4 * ptI
 | cross-block chaining: route-only boundary or date-independence of digits | the step from one block to the next (open) | the conditioning on earlier blocks' outcomes involves digits at earlier dates; either use only route information at the block boundary or prove that digits at different dates are independent under the rank decoding |
 | `hHi`: `y.1 = y'.1 -> (Hi y <-> Hi y')` (route-only entry condition) | `hw_of_route` (`EventPattern`) | ruled by the leader: the helper's entry state is a site / route statement |
 
-## Cross-block chaining: design (amine, no Lean yet)
+## Cross-block chaining: design (amine-s1, no Lean yet)
 
 ### Facts read from the sources (tip)
 * `Ticket = Route x Ranks`, `Route = Fin 64 x Fin (2^46)`, `Ranks = Fin (255^15)`; `Event.path` / `Event.turn` read the route only, `Event.digits y = Paths.ordinary (splitRanks y.2).1`.
@@ -146,3 +146,22 @@ The model's boundary state is the companion count `c = countC e` only (model_sna
 | `b`, never on the site, never pinned (pending) | pending | `pendingBounds`: `r = rateWide k`, `hal` from `hind`, factor `1/(1 - eps)` with `eps` accumulated over ALL earlier dates of the history | `b` row with `alpha = 2 rateWide / (1 - eps_total)`; the model uses the largest `eps` over the horizon (one constant per cell), because `eps_d` increases with `d` and the row must dominate every block |
 | `b` with a resolved bit in an earlier block | released at the date of the bit | `releasedBounds` with the tag `s` = that date; by (B) the helper is inert for the rest of that block | `b` row with `2 rateAfter (t - s) / (1 - eps)`; the model charges the tag-free row of the YOUNGEST allowed age at the boundary (age 1), dominating every actual age |
 The model state keeps `c` only: the per-type data (age, `eps`, pin age) never enter `V_{m+1}`; each is absorbed by taking, in the row of `Rw_{m+1}` for a non-companion slot, the maximum over the types that can occur (the youngest age and the largest `eps`).  The price of that coarsening is exactly what the pricing run of the leader measures (one row per class, not per history).
+
+Pricing ruling on the class list (leader, 18 Dec): the model has ONE background rate for every non-companion slot, `alpha_d = 2 frate(u, t)`, `beta_d = frate(u, t)`, `frate = ceil(u 2^t / 2049) / (u 2^t)` (about 2^-11 late in the cell), 0 while `u 2^t <= 1024`.  So the maximum over the types in the non-companion rows of `Rw_{m+1}` is `2 frate`.  It holds exactly when released / departed / pinned helpers use rate 0 up to and including age 10 and `2 rateAfter (age) <= 2 frate` from age 11 on (`rateAfter 11 = 2^-11`): the departed-helper geometry gives the first possible resolution at `d + 11`, so the age-10 term `2 rateAfter 10 = 2^-9` never appears in the rows.  Consequences: the class closure leaf for the types `x`, `p`, released states: no resolve, no arrive, no pin before age 11; pending: `rateWide <= frate` is a lemma to add to the open-input table; the accumulated `eps` is the only excess over the model (factor at most 1.0194 with the `N_t` bound).
+
+## Whole cell: `multiBlock` and the open inputs (amine)
+`OrderedEventCell.lean`: `boundary_kerEval_coords` (variant of `boundary_kerEval`: `H i` may depend on the route and on every `Vector11` component except `mF`, `t0 = 4 mF`; uses `hw_of_coords`), `block_step_coords` (`block_step` for it), `StepHyp`, `multiBlock`.  `multiBlock` is `multi_induct` with `Rest m = BlockValid_m and Rest (m+1)`; its step hypothesis for block `m` and box `H` is `block_step_coords`.
+
+Open inputs per block `m` (the hypotheses of `block_step_coords`; nothing is hidden):
+| input | content | where it comes from |
+|---|---|---|
+| `hcone` | `ConeCounted` for `H` (the cone leaves: `LatePinLeaf` etc.) | rabatelr-1 (geometry), `coneCounted_of_leaves` |
+| `hHc` | `H i` depends on the route and the components other than `mF` only | by construction of the class (the box `H_i and outU = f_i` of block `m - 1` is of this form: `outU` reads components `<= m - 1` and the route) |
+| `hPos` | `0 < P(H i)` | class definition |
+| `D`, `hW`, `hout`, `h0`, `hs`, `hpre`, `h0W` | the conditional process of the helper of block `m` in `H_i` | `bData` and its readout (`hist_stat_eq_stB`, `outU_eq_hist`) |
+| `hR`, `hb` | the rows of the class `Cls_m` and their `TrueStepBounds` | `bBounds_alias`, `releasedBounds`, `pendingBounds` per type; the pricing rule: rate 0 through age 10, `2 rateAfter` from age 11, max over types = `2 frate`; open: `rateWide <= frate` |
+| `hF`, `hF0`, `hC`, `hcover` | `F e = F' (countC e)`, nonnegativity, cover reserve | model, `CoverReserve` |
+| `hclosure` (inside `hnext`) | the box `H_i and outU = f_i`, `f` in the support, is in `Cls_{m+1}` and `V_{m+1}` of it is `F (end statuses of f)` | the class closure leaf, per type (geometry + `base_mass`) |
+| `base` | `BoxIH` at the tail `M` (`V_M = 1` or the tail reserve) | tail |
+| `hRest` | `Rest m = BlockValid_m and Rest (m+1)` | definition |
+Not yet in: the open-day flag (late-only term, deferred), `rateWide <= frate`.
