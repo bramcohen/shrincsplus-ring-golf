@@ -6319,6 +6319,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventSpecialGC",
   "Uniform2754HighSourceOrderedEventSpecialGCT",
   "Uniform2754HighSourceOrderedEventSpecialLink",
+  "Uniform2754HighSourceOrderedEventSpecialTab",
   "Uniform2754HighSourceOrderedEventStatesDom",
   "Uniform2754HighSourceOrderedEventTau",
   "Uniform2754HighSourceOrderedEventTurnsIndep",
