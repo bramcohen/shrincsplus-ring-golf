@@ -78,7 +78,7 @@ theorem klN_le {s : ℕ} (hs : s ≤ 46) : (klN N wl s : ℚ) ≤ N * (q * r s +
 
 include hr hN hcc hP hw0 hF0 hwl hwu h46 hF in
 theorem date_le {a b : ℕ → ℚ} (ha : ∀ s, 0 ≤ a s) (hb : ∀ s, 0 ≤ b s)
-    (haeq : ∀ s, a s = (F s)⁻¹ - 1) (hbeq : ∀ s, b s = (q * r s + F (s + 1))⁻¹ - 1)
+    (hale : ∀ s, a s ≤ (F s)⁻¹) (hble : ∀ s, b s ≤ (q * r s + F (s + 1))⁻¹)
     {M : ℕ} (hM : 0 < M) {s : ℕ} (hs : s ≤ 46)
     (hok1 : cc s * B1u N ppu cc s = 0 ∨ 0 < FlN N wl s)
     (hok2 : Y2u N ppu cc s = 0 ∨ 0 < klN N wl s) :
@@ -116,7 +116,7 @@ theorem date_le {a b : ℕ → ℚ} (ha : ∀ s, 0 ≤ a s) (hb : ∀ s, 0 ≤ b
       have hinv : (F s)⁻¹ ≤ (N : ℚ) / FlN N wl s := by
         have := one_div_le_one_div_of_le (by positivity : 0 < (FlN N wl s : ℚ) / N) hFs
         simpa [one_div, inv_div] using this
-      have haa : a s ≤ (N : ℚ) / FlN N wl s := by rw [haeq]; linarith
+      have haa : a s ≤ (N : ℚ) / FlN N wl s := le_trans (hale s) hinv
       have hX0 : (0 : ℚ) ≤ ((roots s).card : ℚ) * B1 q r F roots s :=
         mul_nonneg (Nat.cast_nonneg _) hB10
       have hceil := le_ceil_div (M * (cc s * B1u N ppu cc s)) (FlN N wl s) hpos
@@ -177,7 +177,7 @@ theorem date_le {a b : ℕ → ℚ} (ha : ∀ s, 0 ≤ a s) (hb : ∀ s, 0 ≤ b
       have hinv : (q * r s + F (s + 1))⁻¹ ≤ (N : ℚ) / klN N wl s := by
         have := one_div_le_one_div_of_le (by positivity : 0 < (klN N wl s : ℚ) / N) hK
         simpa [one_div, inv_div] using this
-      have hbb : b s ≤ (N : ℚ) / klN N wl s := by rw [hbeq]; linarith
+      have hbb : b s ≤ (N : ℚ) / klN N wl s := le_trans (hble s) hinv
       have hceil := le_ceil_div (M * Y2u N ppu cc s) (N * N * klN N wl s) (by positivity)
       have hceil' : (M : ℚ) * (Y2u N ppu cc s : ℚ) ≤
           ((N : ℚ) * N * klN N wl s) * (T2 N wl ppu cc M s : ℚ) := by
@@ -218,7 +218,7 @@ variable {q : ℚ} {r F : ℕ → ℚ} (hr : RatesOK q r F) {N : ℕ} (hN : 0 < 
 
 include hr hN path bit hp roots hr0 hrr hcc hP hw0 hF0 hwl hwu h46 hF in
 theorem E1_total_le {a b : ℕ → ℚ} (ha : ∀ s, 0 ≤ a s) (hb : ∀ s, 0 ≤ b s)
-    (haeq : ∀ s, a s = (F s)⁻¹ - 1) (hbeq : ∀ s, b s = (q * r s + F (s + 1))⁻¹ - 1)
+    (hale : ∀ s, a s ≤ (F s)⁻¹) (hble : ∀ s, b s ≤ (q * r s + F (s + 1))⁻¹)
     {M : ℕ} (hM : 0 < M)
     (hok1 : ∀ s, s ≤ 46 → (cc s * B1u N ppu cc s = 0 ∨ 0 < FlN N wl s))
     (hok2 : ∀ s, s ≤ 46 → (Y2u N ppu cc s = 0 ∨ 0 < klN N wl s)) :
@@ -227,7 +227,7 @@ theorem E1_total_le {a b : ℕ → ℚ} (ha : ∀ s, 0 ≤ a s) (hb : ∀ s, 0 �
   refine le_trans (E1R_le' path bit hp roots hr0 hrr hr ha hb 46) ?_
   rw [sumN_cast, Finset.sum_div]
   exact Finset.sum_le_sum fun s hs =>
-    date_le hr hN roots hcc hP hw0 hF0 hwl hwu h46 hF ha hb haeq hbeq hM
+    date_le hr hN roots hcc hP hw0 hF0 hwl hwu h46 hF ha hb hale hble hM
       (by have := Finset.mem_range.mp hs; omega) (hok1 s (by have := Finset.mem_range.mp hs; omega))
       (hok2 s (by have := Finset.mem_range.mp hs; omega))
 
