@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedAssembly
 /-!
-The cover side of the assembly (amine-s1), C3 part 1.  DRAFT, UNTESTED (not built).  No `sorry`.
+The cover side of the assembly (amine-s1), C3 part 1.  Built and kernel-checked.  No `sorry`.
 
 * `CoverBounds C trueCover` : the cover's true law on `RE` (index `none` of the bucket law) is nonnegative and dominated by the evaluator's cover law `coverRE C` (up-set mass domination).
 * `BucketLawD` : `BucketLaw` with the cover equality weakened to `CoverBounds`; `BucketLaw.toD` shows the old structure is the special case.

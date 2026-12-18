@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedStep
 /-!
-The true 4-day expectation against the model value (amine-s1).  DRAFT, UNTESTED (not built).  No `sorry`.
+The true 4-day expectation against the model value (amine-s1).  Built and kernel-checked.  No `sorry`.
 
 `trueExp_le` : by `ET_le_super` with `V n h = vrec n (4 - n) (stat h) (pre h)`; `oneStep` is the supersolution step for the four real days, and steps beyond the fourth have weight 0.
 `ET` here is the recursive `n`-step expectation of `OrderedMarkov`: `ET T g (n + 1) h = ∑ h', T n h h' * ET T g n h'`, so the step used when `n` days remain is the one of day `3 - n`.

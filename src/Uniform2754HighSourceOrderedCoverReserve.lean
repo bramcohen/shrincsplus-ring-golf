@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedCover
 /-!
-The cover as a single reserve (amine-s1).  DRAFT, UNTESTED (not built).  No `sorry`.
+The cover as a single reserve (amine-s1).  Built and kernel-checked.  No `sorry`.
 
 `coverBounds_reserve` : a nonnegative law `T` on `RE` supported on the dummy end status `x`, of total mass at most 1, whose mass on "some day resolved" (`r ≠ ∅`) is at most `κ`, is dominated by
 `coverRE (reserveC κ)` where `reserveC κ` puts mass `1` on the empty resolution vector and `κ` on the full one.  Pure union-bound: no association between the days is needed.

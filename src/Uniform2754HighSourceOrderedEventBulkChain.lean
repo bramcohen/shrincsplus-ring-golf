@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventBulk
 /-!
-B2 and B4 of the bulk lemma (amine; statement from danieljperry-c1).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, abstract (Mathlib only through Bulk).
+B2 and B4 of the bulk lemma (amine; statement from danieljperry-c1).  Built and kernel-checked.  No `sorry`.  Additive, abstract (Mathlib only through Bulk).
 
 * `kmu_insert_not`, `kmu_insert_ins` : the kid measure when one site is added to `K` (not kept: factor `1 - p`; kept: factor `p`).
 * `lemmaB2` : block `{c1, c2}` with `c1 < c2` in one block:

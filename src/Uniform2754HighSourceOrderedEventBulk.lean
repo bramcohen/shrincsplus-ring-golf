@@ -1,6 +1,6 @@
 import Mathlib
 /-!
-The one-step bulk lemma (amine; statement from danieljperry-c1).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The one-step bulk lemma (amine; statement from danieljperry-c1).  Built and kernel-checked.  No `sorry`.  Additive.
 
 Abstract (no rates, no roots).  `kmu p K Y = p^|Y| (1 - p)^|K minus Y|` (the kid measure), `fullW S Psi Y = prod_(c in Y) S c * prod over pairs c < c' of Y of (1 + Psi c c')`,
 `inW S Psi blk Y` the same with only the within-block pairs, `Aown c = prod over c' in K with blk c' != blk c and own c c' of (1 + Psi c c')`.

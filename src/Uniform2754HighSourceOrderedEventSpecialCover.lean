@@ -1,6 +1,6 @@
 import Mathlib
 /-!
-The justified-core block identity (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, Mathlib only.
+The justified-core block identity (amine).  Built and kernel-checked.  No `sorry`.  Additive, Mathlib only.
 
 `sum_cover` : for pairwise disjoint blocks `B x` (`x in N`), all disjoint from `K0`,
 `sum over T' subset K0 union (union of the blocks) with a chosen element in every block of prod_(c in T') w c
