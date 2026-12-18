@@ -376,6 +376,22 @@ This one measurement decides where between the "Ideal" and "Memory adds up fully
 - **Plan with the larger alpha (Merge A, 0.0427):** `gg_merge.py --mem-ratio 1.172 --mem-parts t9a/mergeA_parts.txt` gives **266 files for I2 final** and **1,075 for the union**. With Merge B's alpha it is 216 and 922. I2 final clears the 950 target by a factor of 3.5 either way. The union clears 1,000 only with the smaller alpha, so the union needs either the 3,600 s chunk size or a measured alpha for its own heavy families (RimArithmetic, ChainWarmProof).
 - **Still open: Linux peaks.** Merge A was measured on Darwin only. For the two Pool modules the Linux peak is about 2.5 times the Darwin one (Pool51: 12.52 against 4.91 GiB; Pool50: above 12 GiB against 5.19 GiB), while for OrdinaryHistory the inventory's Linux column was right to 3 percent (6.93 measured against 6.70). So the factor is specific to some modules and the inventory cannot be trusted for them. The 11 GiB per-chunk cap in the planner is applied to inventory Linux peaks; 60 I2 final modules are already above it there.
 - **Measured, 18 Dec, Linux, each alone at `-j1` under a 24 GiB cap:** `Alias29ContactsPairGatherPool50` peaks at 14.25 GiB (169 s wall, 159 s user) and `Alias29ContactsPairGatherPool51` at 12.54 GiB (142 s wall, 135 s user). Both exit 0 with `propext` only. Against the Darwin runs (5.19 and 4.91 GiB) the factors are 2.74 and 2.55. So both fit the 24 GiB verifier when run alone, but not next to each other (26.8 GiB) and not next to any module above about 9.5 GiB. Modules of this kind have to be scheduled alone, which costs one idle worker for their duration: 5.2 worker-minutes for these two.
+- **Measured, 18 Dec: the LoadNN stage modules do not fit 24 GiB on Linux.** The verifier runs everything in one scope with `MemoryMax=24G` and no swap. Mapped oleans are charged to it but can be reclaimed; the anonymous heap cannot. Each row is one module alone, `lean -j1`, no swap, with `RssAnon` sampled every 2 s where given:
+
+| Module | Cap | Result | Wall / user | Anonymous heap peak | Darwin record |
+|---|---:|---|---:|---:|---:|
+| `Uniform2754Load15Stage1` | 24 GiB | killed (cgroup OOM) | about 9 min | 23.64 GiB at the kill | 13.63 GiB |
+| `Uniform2754Load15Stage1` | 29 GiB | exit 0 | 596 / 555 s | between 23.6 and 29 GiB (RSS 29.04, at the cap) | 13.63 GiB |
+| `Uniform2754Load15Stage2` | 29 GiB | exit 0 | 507 / 454 s | 21.86 GiB (RSS 28.42) | – |
+| `Uniform2754Load21Stage1` | 29 GiB | killed (cgroup OOM) | about 10 min | 28.54 GiB at the kill | 14.70 GiB |
+| `Uniform2754Load21A` (dependency) | 24 GiB | exit 0 | 957 / 930 s | 2.24 GiB (RSS 8.90, of which 6.58 mapped) | 8.20 GiB |
+| `Uniform2754Load15A` (dependency) | 24 GiB | exit 0 | 503 / 501 s | – (RSS 8.92) | 8.19 GiB |
+| `Uniform2754Recover` (dependency) | 24 GiB | exit 0 | 87 / 57 s | – (RSS 10.58) | 8.25 GiB |
+
+  - So at least two of the 56 LoadNN stage modules in I2 final cannot be checked by the verifier as they stand, and a third fits only if nearly all mapped oleans are evicted. The need grows with the load (15: 22 to 24+ GiB; 21: above 28.5 GiB). This is a blocker for the memory gate that no scheduling removes, on the family that also carries 5.4 CPU h of the time gate.
+  - Darwin peaks are lower bounds only: macOS `time -l` leaves out compressed pages, so the Linux need is 1.7 to 2.7 times the Darwin record for heap-heavy modules, while modules whose RSS is mostly mapped oleans (the dependencies above) match within 15 percent.
+  - For light modules about 6.6 GiB of the RSS is mapped oleans, not heap. The planner's 11 GiB per-chunk cap on RSS is therefore conservative for them and far too lenient for the heap-heavy ones. The quantity to budget is the anonymous heap.
+  - Not measured (stopped on instruction): the other 53 LoadNN stages, `Alias29PortPairTab`, and the three `PairedLowRun…At64` modules (Darwin 10.0 to 12.8 GiB, so likely over 24 GiB too).
 - **Next measurements, in order:** (1) done, above. (2) Linux peaks of the 60 I2 final modules the inventory puts above 11 GiB, plus the 20 with the largest Darwin peaks, each alone at `-j1`; this fixes how many modules must be scheduled alone and what that costs in wall time on 2 CPUs. (3) Merge A's merged module and its largest part on Linux, which needs the 99-module dependency closure built on a Linux host with more than 12 GiB.
 
 ## Order and expected result
@@ -396,4 +412,4 @@ For I2 final this gives about 19 MiB, under the 32 MiB cap, for +0.15 to +0.7 CP
 
 **What remains open after these tasks:**
 - The time gate. I2 final is 24.0 CPU h measured against 20. The heavy items are proof families (LoadNN 5.4 h, Alias29Check 4.9 h), not tables.
-- The memory gate on Linux. The file gate is met on paper (216 to 266 files for I2 final), but the per-module Linux peaks of the kernel-heavy modules are not measured, and some exceed the Darwin figure by 2.5 times.
+- **The memory gate on Linux, now the first blocker.** LoadNN stage modules need 22 to more than 28.5 GiB of heap each against the verifier's 24 GiB (measured, table above). They have to be split or restated so that each check stays well under 24 GiB before any other gate matters. The file gate is met on paper (216 to 266 files for I2 final).
