@@ -6256,6 +6256,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventInduction",
   "Uniform2754HighSourceOrderedEventKernel",
   "Uniform2754HighSourceOrderedEventPattern",
+  "Uniform2754HighSourceOrderedEventPendingFrate",
   "Uniform2754HighSourceOrderedEventProcess",
   "Uniform2754HighSourceOrderedEventRatio",
   "Uniform2754HighSourceOrderedEventSites",

@@ -165,3 +165,15 @@ Open inputs per block `m` (the hypotheses of `block_step_coords`; nothing is hid
 | `base` | `BoxIH` at the tail `M` (`V_M = 1` or the tail reserve) | tail |
 | `hRest` | `Rest m = BlockValid_m and Rest (m+1)` | definition |
 Not yet in: the open-day flag (late-only term, deferred), `rateWide <= frate`.
+
+## Open inputs, update (amine, 18 Dec)
+Closed since the table above (all accepted): `WideZero` (`wide_zero_res/arr`: no alias for `width k * 2^t <= 1024`, `rateWide = frate` beyond: the model's 0 is a geometric fact), `Closure` / `Closure3` (the class closure leaf in reference-date form for `x`, `p l` and resolved `b`, `Inert ref`, `t0 - 1 <= ref <= t0 + 3`; inert through the next block, released with tag `ref` from the block after next: rate 0 through age 10, `2 rateAfter (t - ref)` after).
+Written, awaiting replay: `pendingBounds_frate` (pending rows `2 frate / (1 - eps)`; bad events and pin row stay at `rateWide`).
+Still open:
+| input | content | owner |
+|---|---|---|
+| `hcone` | `ConeCounted` per class box (`LatePinLeaf` etc.) | rabatelr-1 |
+| pin row at the model rate | the pin site `PS e t` is not an alias parent; `wide_zero` does not apply; geometry for the pin row of the model (`f1`) needed if the pin row is to drop below `rateWide` | leader |
+| `ClosureLeaf3` per box | the leaf is a hypothesis; its geometry is `Departed.md` sections 1 and "Pinned helpers" | leader / rabatelr-1 |
+| tail `BoxIH` at `M` | `V_M = 1` or the tail reserve | pricing |
+| open-day flag | late-only term, `Fin (4 + O)` generalisation | deferred behind the late-only pricing |
