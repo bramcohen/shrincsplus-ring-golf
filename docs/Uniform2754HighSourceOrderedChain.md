@@ -228,3 +228,20 @@ The late-only term of block 10 (and 9): a day `d` of block `m` covered only by a
 **What the boundary state carries.**  The frontier sites are too many to keep (up to `2^(T-d-1)` per open day).  They are not needed: every frontier node of every open day has the same remaining depth `46 - T` (all leaves sit at date 46), and the later block prices a node by the rate of each cell at its date (`frate` is a function of the date, not of the site), with distinct helpers per cell.  So the summary per open day `d` is the COUNT `m_d` of open frontier nodes, a number in `0 .. 2^(T-d-1)`; and the depth is a function of `T`.  The next block's charge for `m_d` open nodes is the same sum over covers, taken independently per node (a product over nodes).  Hence the open-day flag of the earlier design (`Fin (4+O)`) becomes a pair (day, `m_d`): `O` open days times a count, instead of a flag.  Joint pricing across days uses the distinct-helper rule already in the model.
 
 **Caveats (to be priced by primary).**  (1) Distinctness: two different days may use the same helper as a cell; the union bound over all (day, cover) pairs is valid regardless, the product across cells of one cover needs distinct helpers, which the cut gives.  (2) The count `m_d` has a prior over the covers of the in-block part: the number of covers with `m` open nodes at depth `T-d-1` and the in-block cells is a polynomial in the cell rates (generating function); I have not computed it.  (3) Dates of `Sent` cells run to 45, so the last block closes everything.
+
+## Open inputs for the cover route (amine, 18 Dec)
+
+| Piece | State |
+|---|---|
+| `cover_le`, `split_joined` (CoverLe) | closed, accepted |
+| `BCover`, `split_cover`, `bw` / `bsum` / `sum_bw`, `prob_le_sum` (CoverSplit) | closed, accepted |
+| `day_block_union` (BlockCover), `witness_union` (WitnessUnion) | closed, accepted |
+| `witness_union_rest`, `cover_weight`, `cover_step` (CoverStep) | closed, accepted: one valid day, `BoxIH Cls (Joined ...) (bsum (q r) z ...)` from the next level, closure and leaf |
+| several days per block (CoverDays) | written, UNTESTED: product over days of the per-day generating functions, one `K = Sigma day cell` |
+| generating function replay (`...CoverGFReplay.py`) | reference for the cover state, accepted; pricing run agrees to 1e-13 |
+| `hleaf` : P(H i and y witnesses every cell of S) <= P(H i) prod r | OPEN, a hypothesis; priced by primary; the geometry (one helper passing through two cells) is rabatelr-1's CH47 |
+| `hcls` : the grouped boxes `H i and y witnesses f^-1(i)` stay in the next class | OPEN, the class closure for the grouped boxes (same shape as `ClosureLeaf3`) |
+| `GoodSend` term (Direct alternative of `Valid`) | carried by `outU` / `resolves` as before; not part of the cover |
+| pin clause of `Inert` (a departed helper can re-pin inside later cones) | NOT provable as stated (CH46); the re-pin mass is priced as a multiplier (estimate, headroom 1.61 at the multiplier, 1.30 at +30 percent), no Lean statement yet |
+| tail `guard_base`, `guard_avg` and their leaves | closed up to the leaves `hleC`, `hleB`, `hX` (priced by primary) |
+| open-day flag | replaced by the carried count `m_d` per day: the cover state; `z = F_T` marginalisation is `sum_bw` at `z = F_T` |
