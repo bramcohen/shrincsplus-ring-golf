@@ -6289,6 +6289,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventMass",
   "Uniform2754HighSourceOrderedEventNormRec",
   "Uniform2754HighSourceOrderedEventNormRecR",
+  "Uniform2754HighSourceOrderedEventPairCount",
   "Uniform2754HighSourceOrderedEventPairs",
   "Uniform2754HighSourceOrderedEventPath",
   "Uniform2754HighSourceOrderedEventPattern",
