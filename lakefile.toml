@@ -6317,6 +6317,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdLate2",
   "Uniform2754HighSourceOrderedEventOrdNorm",
   "Uniform2754HighSourceOrderedEventOrdNorm2",
+  "Uniform2754HighSourceOrderedEventOrdPathGas",
   "Uniform2754HighSourceOrderedEventOrdPin",
   "Uniform2754HighSourceOrderedEventOrdRec",
   "Uniform2754HighSourceOrderedEventOrdRec2",
