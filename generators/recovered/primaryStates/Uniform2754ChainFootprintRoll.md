@@ -1,8 +1,8 @@
 # Prefix transitions from one boundary
 
-[Roll](Uniform2754ChainFootprintRoll.lean) is a 3,705-byte prototype.
+[Roll](../../../src/Uniform2754ChainFootprintRoll.lean) is a 3,705-byte prototype.
 It imports Uniform2754ChainPrefixProofSparseHigherRun. The companion
-[checks](Uniform2754ChainFootprintRollTest.lean) also import
+[checks](../../../src/Uniform2754ChainFootprintRollTest.lean) also import
 Uniform2754ChainPrefixProofSimple4U16 and Uniform2754ChainPrefixProofIndexFlow.
 Only Roll is needed for reuse. Both files use the published interfaces
 at `2f85f8dc1040`.

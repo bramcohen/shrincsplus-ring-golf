@@ -25,4 +25,4 @@ python3 -B uniform2754_small_planes.py /tmp/leanchain.profiles
 python3 -B uniform2754_small_replay.py
 ```
 
-The generated sources are checked in. Building the proofs does not require regenerating them. [Population measurements](Uniform2754SmallQMetrics.jsonl) total 321.0 wall seconds and 279.7 CPU seconds with peak 4.76 GiB over the individual population runs. [Combined import and helpers](Uniform2754SmallMetrics.jsonl) include a separate 14.9 second final import at 6.40 GiB. These numbers exclude other prerequisites and detailed tables. No ledger credit is taken.
+The generated sources are checked in. Building the proofs does not require regenerating them. Population measurements total 321.0 wall seconds and 279.7 CPU seconds with peak 4.76 GiB over the individual population runs. Combined import and helpers include a separate 14.9 second final import at 6.40 GiB. These numbers exclude other prerequisites and detailed tables. No ledger credit is taken.

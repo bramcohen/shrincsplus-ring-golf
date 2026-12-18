@@ -31,7 +31,7 @@ class-8 template of size `m ≥ 12` at the moment of `m − 2` labels, while the
 ## 2. What the archive moments measure
 
 The moments come from `high_extend_mom.cpp` (same as `high_extend_norm/mom.cpp`). The rule is
-stated in [high_moment.md](high_moment.md), section *Prefix moments*. For each prefix contribution `v` with
+stated in high_moment.md, section *Prefix moments*. For each prefix contribution `v` with
 per-label rates `pᵢ`, the code adds `v · d! · e_d(p)` to `D_d`. Here `e_d` is the degree-`d`
 elementary symmetric sum, and the loop at the end of `main` computes it. So `M[d] = D_d` is the **full mass of `d`
 distinct charged labels**. It is not a trimmed mass of some larger size. Section *Combining the moments* then says:
@@ -95,8 +95,8 @@ complete-class invoice (`projectedBill` at `degree h m`) is the convention those
 
 ## 5. Option A computed: end tiles split (count_e) — option B's premise is dead
 
-[EdgeCounts](Uniform2754HighEndpointClassEightEdgeCounts.csv), made by
-[EdgeCounts.py](Uniform2754HighEndpointClassEightEdgeCounts.py), enumerates `Cover.routes 11 (min 11 (m-1)) m (-1) 0`.
+EdgeCounts, made by
+EdgeCounts.py, enumerates `Cover.routes 11 (min 11 (m-1)) m (-1) 0`.
 It tracks the levels of the first and last tile and asserts that `e0 + e1 + e2 = Wide.shapeCount m` for every m from 3 to 79. All sizes pass.
 Every route starts at `r = 0`, which forces `x = 0`, and ends at `R = 2^11`, which forces `x = 2^i`.
 So every template has exactly two end tiles, the first and the last. `e` counts how many of them sit at level ≤ 9, the marks `core` drops.
@@ -118,7 +118,7 @@ At least 96% of sharp class-8 templates put both end marks on level-≤9 tiles.
 The geometric fact quoted in §4 B does not remove them.
 
 Option A, which charges `count_e(m) · M[m − e]` and leaves size 11 untrimmed, gives
-[OptionA.py](Uniform2754HighEndpointClassEightOptionA.py) the following figures. The sample is the same as in §3.
+OptionA.py the following figures. The sample is the same as in §3.
 
 | Date j | Booked | Option A bill | Cells | Fit |
 |---:|---:|---:|---:|---:|

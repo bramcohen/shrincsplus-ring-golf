@@ -1,10 +1,10 @@
 # The default high-load carrier policy in Lean
 
-[Uniform2754HighLoadCarrierPolicy.lean](Uniform2754HighLoadCarrierPolicy.lean) turns the frozen `4fracoldskip` rule ([Uniform2754HighLoadPolicyDefault.md](Uniform2754HighLoadPolicyDefault.md)) into a concrete `Policies` value. It defines `defaultPolicy q`, `defaultBudget = 4` and the finish encoding. [Uniform2754HighLoadCarrierPolicyApply.lean](Uniform2754HighLoadCarrierPolicyApply.lean) instantiates `carrier_price'` at that policy. Any fixed policy gives a sound bound; this one follows the archived run.
+Uniform2754HighLoadCarrierPolicy.lean turns the frozen `4fracoldskip` rule (Uniform2754HighLoadPolicyDefault.md) into a concrete `Policies` value. It defines `defaultPolicy q`, `defaultBudget = 4` and the finish encoding. Uniform2754HighLoadCarrierPolicyApply.lean instantiates `carrier_price'` at that policy. Any fixed policy gives a sound bound; this one follows the archived run.
 
 ## The rule
 
-- **Penalty, as in the archived run.** The run wrote every slot at p = 3, 8 and 15. [pack_transfer.cpp](pack_transfer.cpp) (the `group` loop) then used one of them per suffix-certificate head count h; [Alias29FourWindow.md](Alias29FourWindow.md) states the same rule.
+- **Penalty, as in the archived run.** The run wrote every slot at p = 3, 8 and 15. [pack_transfer.cpp](../generators/pack_transfer.cpp) (the `group` loop) then used one of them per suffix-certificate head count h; Alias29FourWindow.md states the same rule.
   - p = 3 for h ≤ 5
   - p = 8 for 6 ≤ h ≤ 12
   - p = 15 for h ≥ 13
