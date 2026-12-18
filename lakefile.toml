@@ -6289,6 +6289,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventGeoPath",
   "Uniform2754HighSourceOrderedEventGuardAvg",
   "Uniform2754HighSourceOrderedEventGuardBase",
+  "Uniform2754HighSourceOrderedEventHist",
   "Uniform2754HighSourceOrderedEventInduction",
   "Uniform2754HighSourceOrderedEventInert",
   "Uniform2754HighSourceOrderedEventInertGeo",
