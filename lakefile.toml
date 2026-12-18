@@ -6307,6 +6307,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventSetRecR",
   "Uniform2754HighSourceOrderedEventSites",
   "Uniform2754HighSourceOrderedEventStatesDom",
+  "Uniform2754HighSourceOrderedEventTau",
   "Uniform2754HighSourceOrderedEventTurnsIndep",
   "Uniform2754HighSourceOrderedEventWideZero",
   "Uniform2754HighSourceOrderedEventWitnessUnion",
