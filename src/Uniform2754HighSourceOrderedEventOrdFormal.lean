@@ -10,11 +10,12 @@ Everything here is `GCs_le` / `GCf_le` with the rationals replaced by an ordered
   `rootPairs_le_card`, `bumpA`, `rootPairs_le_bumpA` : the helpers over `A`.
 * `gateP R pin T` : off the roots, the ordinary-paired nodes of `T` are exactly its pinned nodes.
 * `GCF` : the core sum under the gate `gateP`, with a factor `ω t x` on every ordinary-paired node.
-* `GCF_le` : with `K t x = prod_(kids of x) (1 + p * S (t+1))` and a root potential `Rr` with
+* `GCF_le_hor`, `GCF_le` : with `K t x = prod_(kids of x) (1 + p * S (t+1))` and a root potential `Rr` with
   `1 <= Rr 0 t` and `(prod_(roots t) K) * Rr n (t+1) <= Rr (n+1) t`:
   roots `1 + a <= S`; pinned non-roots `bumpA * (ω * K) <= S`; unpinned root partners
   `(1+b) * K <= S`; other unpinned non-roots `K - 1 <= S`; then
-  `GCF n t T <= Rr n t * prod_(x in T) S t x`.
+  `GCF n t T <= Rr n t * prod_(x in T) S t x`.  In `GCF_le_hor` the three non-root conditions are
+  needed only at dates `t < N` and the bound is for `t + n <= N`.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
 namespace EventObl
@@ -283,19 +284,19 @@ theorem GCF_nonneg (ha : ∀ t, 0 ≤ a t) (hb : ∀ t, 0 ≤ b t) (hp : ∀ t, 
       · exact le_rfl
     · exact le_rfl
 
-theorem GCF_le (ha : ∀ t, 0 ≤ a t) (hb : ∀ t, 0 ≤ b t) (hp : ∀ t, 0 ≤ p t)
+theorem GCF_le_hor (N : ℕ) (ha : ∀ t, 0 ≤ a t) (hb : ∀ t, 0 ≤ b t) (hp : ∀ t, 0 ≤ p t)
     (hω0 : ∀ t x, 0 ≤ ω t x) (hroot1 : ∀ t, (roots t).card ≤ 1)
     (hS0 : ∀ t x, 0 ≤ S t x) (hR0 : ∀ n t, 0 ≤ Rr n t) (hRZ : ∀ t, 1 ≤ Rr 0 t)
     (hRS : ∀ n t, (∏ x ∈ roots t, ∏ c ∈ kids {x}, (1 + p t * S (t + 1) c)) * Rr n (t + 1) ≤
       Rr (n + 1) t)
     (hHit : ∀ t x, x ∈ roots t → 1 + a t ≤ S t x)
-    (hPin : ∀ t x, x ∉ roots t → pin t x →
+    (hPin : ∀ t x, t < N → x ∉ roots t → pin t x →
       bumpA (b t) (roots t) x * (ω t x * ∏ c ∈ kids {x}, (1 + p t * S (t + 1) c)) ≤ S t x)
-    (hEv : ∀ t x, x ∉ roots t → ¬ pin t x → (sh x ∈ roots t ∨ ∃ y ∈ roots t, sh y = x) →
+    (hEv : ∀ t x, t < N → x ∉ roots t → ¬ pin t x → (sh x ∈ roots t ∨ ∃ y ∈ roots t, sh y = x) →
       (1 + b t) * ∏ c ∈ kids {x}, (1 + p t * S (t + 1) c) ≤ S t x)
-    (hGen : ∀ t x, x ∉ roots t → ¬ pin t x → ¬ (sh x ∈ roots t ∨ ∃ y ∈ roots t, sh y = x) →
+    (hGen : ∀ t x, t < N → x ∉ roots t → ¬ pin t x → ¬ (sh x ∈ roots t ∨ ∃ y ∈ roots t, sh y = x) →
       (∏ c ∈ kids {x}, (1 + p t * S (t + 1) c)) - 1 ≤ S t x) :
-    ∀ (n t : ℕ) (T : Finset Site),
+    ∀ (n t : ℕ) (T : Finset Site), t + n ≤ N →
       GCF roots pin a b p ω n t T ≤ Rr n t * ∏ x ∈ T, S t x := by
   have hSP : ∀ t (Y : Finset Site), 0 ≤ ∏ x ∈ Y, S t x :=
     fun t Y => Finset.prod_nonneg fun x _ => hS0 t x
@@ -304,7 +305,7 @@ theorem GCF_le (ha : ∀ t, 0 ≤ a t) (hb : ∀ t, 0 ≤ b t) (hp : ∀ t, 0 �
   intro n
   induction n with
   | zero =>
-    intro t T
+    intro t T _
     show (if T ⊆ roots t then (1 + a t) ^ (T ∩ roots t).card else 0) ≤ Rr 0 t * ∏ x ∈ T, S t x
     split_ifs with hT
     · have e : T ∩ roots t = T := Finset.inter_eq_left.mpr hT
@@ -313,7 +314,7 @@ theorem GCF_le (ha : ∀ t, 0 ≤ a t) (hb : ∀ t, 0 ≤ b t) (hp : ∀ t, 0 �
         (le_mul_of_one_le_left (hSP t T) (hRZ t))
     · exact mul_nonneg (hR0 0 t) (hSP t T)
   | succ n ih =>
-    intro t T
+    intro t T hN
     show (if gateP (roots t) (pin t) T then
         (1 + a t) ^ (T ∩ roots t).card *
           ((1 + b t) ^ rootPairs (roots t) T *
@@ -399,7 +400,7 @@ theorem GCF_le (ha : ∀ t, 0 ≤ a t) (hb : ∀ t, 0 ≤ b t) (hp : ∀ t, 0 �
           have e : ∏ c ∈ T', (p t * S (t + 1) c) = p t ^ T'.card * ∏ c ∈ T', S (t + 1) c := by
             rw [Finset.prod_mul_distrib, Finset.prod_const]
           rw [e, ← mul_assoc, mul_comm (Rr n (t + 1)) (p t ^ T'.card), mul_assoc]
-          exact mul_le_mul_of_nonneg_left (ih (t + 1) T') (pow_nonneg hp0 _)
+          exact mul_le_mul_of_nonneg_left (ih (t + 1) T' (by omega)) (pow_nonneg hp0 _)
         · rw [if_neg hc, if_neg (fun h => hc ((hcover T').mpr h)), mul_zero]
       -- step B : products over the event sites
       have hGZ : Z \ N = R ∪ ((T \ R) \ N) := by
@@ -479,17 +480,17 @@ theorem GCF_le (ha : ∀ t, 0 ≤ a t) (hb : ∀ t, 0 ≤ b t) (hp : ∀ t, 0 �
         have hgx := hgate x h2.1 h2.2
         by_cases hxO : x ∈ ordNodes R T
         · rw [hwO1 x hxO, mul_assoc]
-          exact hPin t x h2.2 (hgx.mp hxO)
+          exact hPin t x (by omega) h2.2 (hgx.mp hxO)
         · have hrp := (event_cases h2.1 h2.2 hev).resolve_left hxO
           have hbx : bumpA (b t) R x = 1 + b t := by
             unfold bumpA
             rw [if_pos hrp]
           rw [hbx, hwO2 x hxO, mul_one]
-          exact hEv t x h2.2 (fun h => hxO (hgx.mpr h)) hrp
+          exact hEv t x (by omega) h2.2 (fun h => hxO (hgx.mpr h)) hrp
       have hGenN : ∀ x ∈ N, (∏ c ∈ kids {x}, (1 + p t * S (t + 1) c)) - 1 ≤ S t x := by
         intro x hx
         have hxn := (hNmem x).mp hx
-        exact hGen t x (hNR x hx)
+        exact hGen t x (by omega) (hNR x hx)
           (fun h => hxn.2 (inEv_of_mem_ordNodes ((hgate x hxn.1 (hNR x hx)).mpr h)))
           (hNnrp x hx)
       -- assemble
@@ -589,11 +590,29 @@ theorem GCF_le (ha : ∀ t, 0 ≤ a t) (hb : ∀ t, 0 ≤ b t) (hp : ∀ t, 0 �
             mul_le_mul_of_nonneg_right (hRS n t) (hSP t T)
     · exact mul_nonneg (hR0 (n + 1) t) (hSP t T)
 
+theorem GCF_le (ha : ∀ t, 0 ≤ a t) (hb : ∀ t, 0 ≤ b t) (hp : ∀ t, 0 ≤ p t)
+    (hω0 : ∀ t x, 0 ≤ ω t x) (hroot1 : ∀ t, (roots t).card ≤ 1)
+    (hS0 : ∀ t x, 0 ≤ S t x) (hR0 : ∀ n t, 0 ≤ Rr n t) (hRZ : ∀ t, 1 ≤ Rr 0 t)
+    (hRS : ∀ n t, (∏ x ∈ roots t, ∏ c ∈ kids {x}, (1 + p t * S (t + 1) c)) * Rr n (t + 1) ≤
+      Rr (n + 1) t)
+    (hHit : ∀ t x, x ∈ roots t → 1 + a t ≤ S t x)
+    (hPin : ∀ t x, x ∉ roots t → pin t x →
+      bumpA (b t) (roots t) x * (ω t x * ∏ c ∈ kids {x}, (1 + p t * S (t + 1) c)) ≤ S t x)
+    (hEv : ∀ t x, x ∉ roots t → ¬ pin t x → (sh x ∈ roots t ∨ ∃ y ∈ roots t, sh y = x) →
+      (1 + b t) * ∏ c ∈ kids {x}, (1 + p t * S (t + 1) c) ≤ S t x)
+    (hGen : ∀ t x, x ∉ roots t → ¬ pin t x → ¬ (sh x ∈ roots t ∨ ∃ y ∈ roots t, sh y = x) →
+      (∏ c ∈ kids {x}, (1 + p t * S (t + 1) c)) - 1 ≤ S t x)
+    (n t : ℕ) (T : Finset Site) :
+    GCF roots pin a b p ω n t T ≤ Rr n t * ∏ x ∈ T, S t x :=
+  GCF_le_hor roots pin ω S Rr (t + n) ha hb hp hω0 hroot1 hS0 hR0 hRZ hRS hHit
+    (fun t x _ => hPin t x) (fun t x _ => hEv t x) (fun t x _ => hGen t x) n t T le_rfl
+
 end GF
 end OrdRing
 
 #print axioms sum_cover_or
 #print axioms rootPairs_le_bumpA
+#print axioms GCF_le_hor
 #print axioms GCF_le
 end
 end EventObl

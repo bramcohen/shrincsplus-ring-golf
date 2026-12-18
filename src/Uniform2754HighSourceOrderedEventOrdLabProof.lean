@@ -2,7 +2,7 @@ import Uniform2754HighSourceOrderedEventOrdLab
 import Uniform2754HighSourceOrderedEventOrdConv
 import Uniform2754HighSourceOrderedEventOrdFormal
 /-!
-Proof of the labelled product form `GCp_le_labelled` (clyde-highdeep).  No `sorry`.  Additive.
+Proof of the labelled product form (clyde-highdeep).  No `sorry`.  Additive.
 Imports `...OrdLab` (the definitions and the statement), `...OrdConv` (set functions with the
 disjoint-union convolution) and `...OrdFormal` (the supersolution over an ordered ring).
 
@@ -13,8 +13,10 @@ the statement is `GCF_le` in the ring `SF Pin`, read coefficientwise:
 * `GCp_le_coeff` : `GCp n t T Q` is at most the coefficient of `GCF n t T` at `pinsOf t Q`;
 * `coeff_le_labelling` : a coefficient of `Rh * prod_(x in T) Sh` is at most the labelling sum;
 * `GCp_le_labelled_gen` : the statement for `pinsOf t Q = P.filter (t <= date)` (the form the
-  induction needs: the pin set shrinks with the date);
-* `GCp_le_labelled` : the statement of `...OrdLab`, verbatim.
+  induction needs: the pin set shrinks with the date), with a horizon `N`: the node conditions
+  are needed at dates `t < N` only and the bound is for `t + n <= N`;
+* `GCp_le_labelled_hor` : the same for `pinsOf t Q = P`;
+* `GCp_le_labelled` : the statement of `...OrdLab` (no horizon), verbatim.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
 namespace EventObl
@@ -235,13 +237,13 @@ theorem lab_hHit (hS0 : ∀ A t x, 0 ≤ S A t x) (hHit : ∀ t x, x ∈ roots t
   · rw [if_neg hA, if_neg hA, add_zero]
     exact Sh_coeff_nonneg S hS0 t x A
 
-theorem lab_hPin (hb : ∀ t, 0 ≤ b t) (hS0 : ∀ A t x, 0 ≤ S A t x)
-    (hForced : ∀ t x (A : Finset Pin), x ∉ roots t → (t, x) ∈ P → (t, x) ∉ A →
+theorem lab_hPin (N : ℕ) (hb : ∀ t, 0 ≤ b t) (hS0 : ∀ A t x, 0 ≤ S A t x)
+    (hForced : ∀ t x (A : Finset Pin), t < N → x ∉ roots t → (t, x) ∈ P → (t, x) ∉ A →
       (∀ p ∈ A, t < p.1) →
       (1 + b t) ^ (if (t, sh x) ∈ P then 1 else 0) * bumpS (b t) (roots t) x *
         ∑ g ∈ (Fintype.piFinset fun _ : Site => A.powerset).filter (Splits x A), kidFac q r F S t x g
         ≤ S (insert (t, x) A) t x)
-    (t : ℕ) (x : Site) (hxR : x ∉ roots t) (hxP : (t, x) ∈ P) :
+    (t : ℕ) (ht : t < N) (x : Site) (hxR : x ∉ roots t) (hxP : (t, x) ∈ P) :
     bumpA (SF.C (b t)) (roots t) x * (omL P b t x * Kh q r F S t x) ≤ Sh S t x := by
   have hbump : bumpA (SF.C (b t) : SF Pin) (roots t) x = SF.C (bumpS (b t) (roots t) x) := by
     unfold bumpA bumpS
@@ -259,7 +261,7 @@ theorem lab_hPin (hb : ∀ t, 0 ≤ b t) (hS0 : ∀ A t x, 0 ≤ S A t x)
   · rw [if_pos hx]
     by_cases hl : ∀ p ∈ A'.erase (t, x), t < p.1
     · have hK := Kh_coeff_le hr S hS0 t x (A'.erase (t, x))
-      have hF := hForced t x (A'.erase (t, x)) hxR hxP (Finset.notMem_erase _ _) hl
+      have hF := hForced t x (A'.erase (t, x)) ht hxR hxP (Finset.notMem_erase _ _) hl
       rw [Finset.insert_erase hx] at hF
       have hval : (Sh S t x).coeff A' = S A' t x := by
         rw [Sh_coeff, if_pos]
@@ -283,12 +285,12 @@ theorem lab_hPin (hb : ∀ t, 0 ≤ b t) (hS0 : ∀ A t x, 0 ≤ S A t x)
   · rw [if_neg hx, mul_zero, mul_zero]
     exact Sh_coeff_nonneg S hS0 t x A'
 
-theorem lab_hEv (hb : ∀ t, 0 ≤ b t) (hS0 : ∀ A t x, 0 ≤ S A t x)
-    (hEv : ∀ t x (A : Finset Pin), x ∉ roots t → (t, x) ∉ P → rootPartner (roots t) x →
+theorem lab_hEv (N : ℕ) (hb : ∀ t, 0 ≤ b t) (hS0 : ∀ A t x, 0 ≤ S A t x)
+    (hEv : ∀ t x (A : Finset Pin), t < N → x ∉ roots t → (t, x) ∉ P → rootPartner (roots t) x →
       (∀ p ∈ A, t < p.1) →
       (1 + b t) * ∑ g ∈ (Fintype.piFinset fun _ : Site => A.powerset).filter (Splits x A),
         kidFac q r F S t x g ≤ S A t x)
-    (t : ℕ) (x : Site) (hxR : x ∉ roots t) (hxP : (t, x) ∉ P)
+    (t : ℕ) (ht : t < N) (x : Site) (hxR : x ∉ roots t) (hxP : (t, x) ∉ P)
     (hrp : sh x ∈ roots t ∨ ∃ y ∈ roots t, sh y = x) :
     (1 + SF.C (b t)) * Kh q r F S t x ≤ Sh S t x := by
   have e : (1 : SF Pin) + SF.C (b t) = SF.C (1 + b t) := by rw [map_add, map_one]
@@ -297,18 +299,18 @@ theorem lab_hEv (hb : ∀ t, 0 ≤ b t) (hS0 : ∀ A t x, 0 ≤ S A t x)
   by_cases hl : ∀ p ∈ A, t < p.1
   · rw [Sh_coeff_late S t x hl]
     exact le_trans (mul_le_mul_of_nonneg_left (Kh_coeff_le hr S hS0 t x A)
-      (add_nonneg zero_le_one (hb t))) (hEv t x A hxR hxP hrp hl)
+      (add_nonneg zero_le_one (hb t))) (hEv t x A ht hxR hxP hrp hl)
   · rw [Kh_coeff_not_late hr S t x hl, mul_zero]
     exact Sh_coeff_nonneg S hS0 t x A
 
-theorem lab_hGen (hS0 : ∀ A t x, 0 ≤ S A t x)
-    (hGenC : ∀ t x (A : Finset Pin), x ∉ roots t → (t, x) ∉ P → ¬ rootPartner (roots t) x →
+theorem lab_hGen (N : ℕ) (hS0 : ∀ A t x, 0 ≤ S A t x)
+    (hGenC : ∀ t x (A : Finset Pin), t < N → x ∉ roots t → (t, x) ∉ P → ¬ rootPartner (roots t) x →
       A ≠ ∅ → (∀ p ∈ A, t < p.1) →
       ∑ g ∈ (Fintype.piFinset fun _ : Site => A.powerset).filter (Splits x A), kidFac q r F S t x g
         ≤ S A t x)
-    (hGen0 : ∀ t x, x ∉ roots t → (t, x) ∉ P → ¬ rootPartner (roots t) x →
+    (hGen0 : ∀ t x, t < N → x ∉ roots t → (t, x) ∉ P → ¬ rootPartner (roots t) x →
       (∏ c ∈ kids {x}, (1 + pp q r F t * S ∅ (t + 1) c)) - 1 ≤ S ∅ t x)
-    (t : ℕ) (x : Site) (hxR : x ∉ roots t) (hxP : (t, x) ∉ P)
+    (t : ℕ) (ht : t < N) (x : Site) (hxR : x ∉ roots t) (hxP : (t, x) ∉ P)
     (hrp : ¬ (sh x ∈ roots t ∨ ∃ y ∈ roots t, sh y = x)) :
     Kh q r F S t x - 1 ≤ Sh S t x := by
   refine SF.le_def.mpr fun A => ?_
@@ -316,11 +318,11 @@ theorem lab_hGen (hS0 : ∀ A t x, 0 ≤ S A t x)
   by_cases hA : A = ∅
   · subst hA
     rw [if_pos rfl, Sh_coeff_empty, Kh_coeff_empty hr S t x]
-    exact hGen0 t x hxR hxP hrp
+    exact hGen0 t x ht hxR hxP hrp
   · rw [if_neg hA, sub_zero]
     by_cases hl : ∀ p ∈ A, t < p.1
     · rw [Sh_coeff_late S t x hl]
-      exact le_trans (Kh_coeff_le hr S hS0 t x A) (hGenC t x A hxR hxP hrp hA hl)
+      exact le_trans (Kh_coeff_le hr S hS0 t x A) (hGenC t x A ht hxR hxP hrp hA hl)
     · rw [Kh_coeff_not_late hr S t x hl]
       exact Sh_coeff_nonneg S hS0 t x A
 
@@ -703,31 +705,31 @@ theorem coeff_le_labelling (hS0 : ∀ A t x, 0 ≤ S A t x) (hRc0 : ∀ n t B, 0
 /-! ### The labelled product form -/
 
 /-- The labelled product form with the pin set shrinking with the date. -/
-theorem GCp_le_labelled_gen (ha : ∀ t, 0 ≤ a t) (hb : ∀ t, 0 ≤ b t)
+theorem GCp_le_labelled_gen (N : ℕ) (ha : ∀ t, 0 ≤ a t) (hb : ∀ t, 0 ≤ b t)
     (hroot1 : ∀ t, (roots t).card ≤ 1)
     (hS0 : ∀ A t x, 0 ≤ S A t x) (hRc0 : ∀ n t B, 0 ≤ Rc n t B)
     (hHit : ∀ t x, x ∈ roots t → 1 + a t ≤ S ∅ t x)
-    (hForced : ∀ t x (A : Finset Pin), x ∉ roots t → (t, x) ∈ P → (t, x) ∉ A →
+    (hForced : ∀ t x (A : Finset Pin), t < N → x ∉ roots t → (t, x) ∈ P → (t, x) ∉ A →
       (∀ p ∈ A, t < p.1) →
       (1 + b t) ^ (if (t, sh x) ∈ P then 1 else 0) * bumpS (b t) (roots t) x *
         ∑ g ∈ (Fintype.piFinset fun _ : Site => A.powerset).filter (Splits x A), kidFac q r F S t x g
         ≤ S (insert (t, x) A) t x)
-    (hEv : ∀ t x (A : Finset Pin), x ∉ roots t → (t, x) ∉ P → rootPartner (roots t) x →
+    (hEv : ∀ t x (A : Finset Pin), t < N → x ∉ roots t → (t, x) ∉ P → rootPartner (roots t) x →
       (∀ p ∈ A, t < p.1) →
       (1 + b t) * ∑ g ∈ (Fintype.piFinset fun _ : Site => A.powerset).filter (Splits x A),
         kidFac q r F S t x g ≤ S A t x)
-    (hGenC : ∀ t x (A : Finset Pin), x ∉ roots t → (t, x) ∉ P → ¬ rootPartner (roots t) x →
+    (hGenC : ∀ t x (A : Finset Pin), t < N → x ∉ roots t → (t, x) ∉ P → ¬ rootPartner (roots t) x →
       A ≠ ∅ → (∀ p ∈ A, t < p.1) →
       ∑ g ∈ (Fintype.piFinset fun _ : Site => A.powerset).filter (Splits x A), kidFac q r F S t x g
         ≤ S A t x)
-    (hGen0 : ∀ t x, x ∉ roots t → (t, x) ∉ P → ¬ rootPartner (roots t) x →
+    (hGen0 : ∀ t x, t < N → x ∉ roots t → (t, x) ∉ P → ¬ rootPartner (roots t) x →
       (∏ c ∈ kids {x}, (1 + pp q r F t * S ∅ (t + 1) c)) - 1 ≤ S ∅ t x)
     (hRcZ : ∀ t, 1 ≤ Rc 0 t ∅)
     (hRcS : ∀ n t (B : Finset Pin), (∀ p ∈ B, t < p.1) →
       ∑ B0 ∈ B.powerset, ∑ g ∈ (Fintype.piFinset fun _ : Site => B0.powerset).filter
           (SplitsR (roots t) B0),
         (∏ x ∈ roots t, kidFac q r F S t x g) * Rc n (t + 1) (B \ B0) ≤ Rc (n + 1) t B)
-    (n t : ℕ) (T : Finset Site) (Q : Fin (n + 1) → Finset Site)
+    (n t : ℕ) (T : Finset Site) (Q : Fin (n + 1) → Finset Site) (htn : t + n ≤ N)
     (hQ : pinsOf t Q = P.filter (fun p => t ≤ p.1)) :
     GCp q r F roots a b n t T Q ≤
       ∑ ℓ ∈ Fintype.piFinset (fun _ : Site => (P.filter (fun p => t ≤ p.1)).powerset),
@@ -736,9 +738,9 @@ theorem GCp_le_labelled_gen (ha : ∀ t, 0 ≤ a t) (hb : ∀ t, 0 ≤ b t)
             (∏ x ∈ T, S (ℓ x) t x) * Rc n t B else 0 := by
   have hb1 : ∀ t, 0 ≤ 1 + b t := fun t => add_nonneg zero_le_one (hb t)
   have h1 := GCp_le_coeff hr roots P ha hb n t T Q hQ
-  have h2 := SF.le_def.mp (GCF_le roots (fun t x => (t, x) ∈ P)
+  have h2 := SF.le_def.mp (GCF_le_hor roots (fun t x => (t, x) ∈ P)
     (a := fun t => (SF.C (a t) : SF Pin)) (b := fun t => SF.C (b t))
-    (p := fun t => SF.C (pp q r F t)) (omL P b) (Sh S) (Rh Rc)
+    (p := fun t => SF.C (pp q r F t)) (omL P b) (Sh S) (Rh Rc) N
     (fun t => SF.C_nonneg (ha t)) (fun t => SF.C_nonneg (hb t))
     (fun t => SF.C_nonneg (hr.hpp t))
     (fun t x => mul_nonneg (SF.C_nonneg (pow_nonneg (hb1 t) _)) (SF.X_nonneg _))
@@ -746,10 +748,10 @@ theorem GCp_le_labelled_gen (ha : ∀ t, 0 ≤ a t) (hb : ∀ t, 0 ≤ b t)
     (fun t => lab_hRZ hr Rc hRc0 hRcZ t)
     (fun n t => lab_hRS hr roots S Rc hroot1 hS0 hRc0 hRcS n t)
     (fun t x hx => lab_hHit hr roots S hS0 hHit t x hx)
-    (fun t x hxR hxP => lab_hPin hr roots P S hb hS0 hForced t x hxR hxP)
-    (fun t x hxR hxP hrp => lab_hEv hr roots P S hb hS0 hEv t x hxR hxP hrp)
-    (fun t x hxR hxP hrp => lab_hGen hr roots P S hS0 hGenC hGen0 t x hxR hxP hrp)
-    n t T) (pinsOf t Q)
+    (fun t x ht hxR hxP => lab_hPin hr roots P S N hb hS0 hForced t ht x hxR hxP)
+    (fun t x ht hxR hxP hrp => lab_hEv hr roots P S N hb hS0 hEv t ht x hxR hxP hrp)
+    (fun t x ht hxR hxP hrp => lab_hGen hr roots P S N hS0 hGenC hGen0 t ht x hxR hxP hrp)
+    n t T htn) (pinsOf t Q)
   have h3 := coeff_le_labelling S Rc hS0 hRc0 n t T (pinsOf t Q)
   rw [hQ] at h3
   rw [hQ] at h2
@@ -758,7 +760,48 @@ theorem GCp_le_labelled_gen (ha : ∀ t, 0 ≤ a t) (hb : ∀ t, 0 ≤ b t)
 
 end Lab
 
-/-- The labelled product form, as stated in `...OrdLab`. -/
+/-- The labelled product form with horizon `N`. -/
+theorem GCp_le_labelled_hor {q : ℚ} {r F : ℕ → ℚ} (hr : RatesOK q r F) (roots : ℕ → Finset Site)
+    {a b : ℕ → ℚ} (ha : ∀ t, 0 ≤ a t) (hb : ∀ t, 0 ≤ b t) (hroot1 : ∀ t, (roots t).card ≤ 1)
+    (N : ℕ) (P : Finset Pin) (S : Finset Pin → ℕ → Site → ℚ) (Rc : ℕ → ℕ → Finset Pin → ℚ)
+    (hS0 : ∀ A t x, 0 ≤ S A t x) (hRc0 : ∀ n t B, 0 ≤ Rc n t B)
+    (hHit : ∀ t x, x ∈ roots t → 1 + a t ≤ S ∅ t x)
+    (hForced : ∀ t x (A : Finset Pin), t < N → x ∉ roots t → (t, x) ∈ P → (t, x) ∉ A →
+      (∀ p ∈ A, t < p.1) →
+      (1 + b t) ^ (if (t, sh x) ∈ P then 1 else 0) * bumpS (b t) (roots t) x *
+        ∑ g ∈ (Fintype.piFinset fun _ : Site => A.powerset).filter (Splits x A), kidFac q r F S t x g
+        ≤ S (insert (t, x) A) t x)
+    (hEv : ∀ t x (A : Finset Pin), t < N → x ∉ roots t → (t, x) ∉ P → rootPartner (roots t) x →
+      (∀ p ∈ A, t < p.1) →
+      (1 + b t) * ∑ g ∈ (Fintype.piFinset fun _ : Site => A.powerset).filter (Splits x A),
+        kidFac q r F S t x g ≤ S A t x)
+    (hGenC : ∀ t x (A : Finset Pin), t < N → x ∉ roots t → (t, x) ∉ P → ¬ rootPartner (roots t) x →
+      A ≠ ∅ → (∀ p ∈ A, t < p.1) →
+      ∑ g ∈ (Fintype.piFinset fun _ : Site => A.powerset).filter (Splits x A), kidFac q r F S t x g
+        ≤ S A t x)
+    (hGen0 : ∀ t x, t < N → x ∉ roots t → (t, x) ∉ P → ¬ rootPartner (roots t) x →
+      (∏ c ∈ kids {x}, (1 + pp q r F t * S ∅ (t + 1) c)) - 1 ≤ S ∅ t x)
+    (hRcZ : ∀ t, 1 ≤ Rc 0 t ∅)
+    (hRcS : ∀ n t (B : Finset Pin), (∀ p ∈ B, t < p.1) →
+      ∑ B0 ∈ B.powerset, ∑ g ∈ (Fintype.piFinset fun _ : Site => B0.powerset).filter
+          (SplitsR (roots t) B0),
+        (∏ x ∈ roots t, kidFac q r F S t x g) * Rc n (t + 1) (B \ B0) ≤ Rc (n + 1) t B) :
+    ∀ (n t : ℕ) (T : Finset Site) (Q : Fin (n + 1) → Finset Site), t + n ≤ N →
+      pinsOf t Q = P →
+      GCp q r F roots a b n t T Q ≤
+        ∑ ℓ ∈ Fintype.piFinset (fun _ : Site => P.powerset), ∑ B ∈ P.powerset,
+          if Labelling t P T ℓ B then (∏ x ∈ T, S (ℓ x) t x) * Rc n t B else 0 := by
+  intro n t T Q htn hQ
+  have hP : P.filter (fun p => t ≤ p.1) = P := by
+    refine Finset.filter_true_of_mem fun p hp => ?_
+    rw [← hQ] at hp
+    exact pinsOf_date hp
+  have h := GCp_le_labelled_gen hr roots P S Rc N ha hb hroot1 hS0 hRc0 hHit hForced hEv hGenC
+    hGen0 hRcZ hRcS n t T Q htn (hQ.trans hP.symm)
+  rw [hP] at h
+  exact h
+
+/-- The labelled product form without horizon, as first stated in `...OrdLab`. -/
 theorem GCp_le_labelled {q : ℚ} {r F : ℕ → ℚ} (hr : RatesOK q r F) (roots : ℕ → Finset Site)
     {a b : ℕ → ℚ} (ha : ∀ t, 0 ≤ a t) (hb : ∀ t, 0 ≤ b t) (hroot1 : ∀ t, (roots t).card ≤ 1)
     (P : Finset Pin) (S : Finset Pin → ℕ → Site → ℚ) (Rc : ℕ → ℕ → Finset Pin → ℚ)
@@ -789,18 +832,14 @@ theorem GCp_le_labelled {q : ℚ} {r F : ℕ → ℚ} (hr : RatesOK q r F) (root
         ∑ ℓ ∈ Fintype.piFinset (fun _ : Site => P.powerset), ∑ B ∈ P.powerset,
           if Labelling t P T ℓ B then (∏ x ∈ T, S (ℓ x) t x) * Rc n t B else 0 := by
   intro n t T Q hQ
-  have hP : P.filter (fun p => t ≤ p.1) = P := by
-    refine Finset.filter_true_of_mem fun p hp => ?_
-    rw [← hQ] at hp
-    exact pinsOf_date hp
-  have h := GCp_le_labelled_gen hr roots P S Rc ha hb hroot1 hS0 hRc0 hHit hForced hEv hGenC
-    hGen0 hRcZ hRcS n t T Q (hQ.trans hP.symm)
-  rw [hP] at h
-  exact h
+  exact GCp_le_labelled_hor hr roots ha hb hroot1 (t + n) P S Rc hS0 hRc0 hHit
+    (fun t x A _ => hForced t x A) (fun t x A _ => hEv t x A) (fun t x A _ => hGenC t x A)
+    (fun t x _ => hGen0 t x) hRcZ hRcS n t T Q le_rfl hQ
 
 #print axioms GCp_le_coeff
 #print axioms coeff_le_labelling
 #print axioms GCp_le_labelled_gen
+#print axioms GCp_le_labelled_hor
 #print axioms GCp_le_labelled
 end
 end EventObl
