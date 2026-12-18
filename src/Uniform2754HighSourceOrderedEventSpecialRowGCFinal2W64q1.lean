@@ -1,0 +1,29 @@
+import Uniform2754HighSourceOrderedEventSpecialRowGCFinal2
+import Uniform2754HighSourceOrderedEventSpecialRowW64q1
+import Uniform2754HighSourceOrderedEventSpecialAsmWq1
+import Uniform2754HighSourceOrderedEventSpecialMono
+import Uniform2754HighSourceOrderedEventSpecialCgWq1
+/-!
+`GC <= 13/10` for the row u = 64, q = 1, z = false from the shared table Wq1, given the late restricted remainder `hwoL2` only (`LabelledBound2` is discharged) (amine).  DRAFT, UNTESTED (not built).  No `sorry`.
+-/
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
+namespace EventObl
+open Finset
+open scoped Classical
+noncomputable section
+
+theorem row2final_W64q1 (path : ℕ → Site) (bit : ℕ → Bool) (hp : ∀ a, path (a + 1) = step (path a) (bit a))
+    (roots : ℕ → Finset Site) (hr0 : roots 0 = ∅)
+    (hrr : ∀ a, roots (a + 1) ⊆ {rt path bit a}) (hcc : ∀ a, (roots a).card ≤ ccf a) (n : ℕ) (hn : n ≤ 46)
+    (hwoL2 : woLate2 (1 : ℚ) (rowR 64 false) (Frow (fun t => (1 : ℚ) * rowR 64 false t)) roots
+      (fun s => max ((Frow (fun t => (1 : ℚ) * rowR 64 false t) s)⁻¹ - 1) 0) (fun s => max (((1 : ℚ) * rowR 64 false s + Frow (fun t => (1 : ℚ) * rowR 64 false t) (s + 1))⁻¹ - 1) 0) n ≤ 3 / 10 - 2 / 13) :
+    GC (1 : ℚ) (rowR 64 false) (Frow (fun t => (1 : ℚ) * rowR 64 false t)) roots
+      (fun s => max ((Frow (fun t => (1 : ℚ) * rowR 64 false t) s)⁻¹ - 1) 0) (fun s => max (((1 : ℚ) * rowR 64 false s + Frow (fun t => (1 : ℚ) * rowR 64 false t) (s + 1))⁻¹ - 1) 0) n 0 ∅ ≤ 13 / 10 :=
+  row_gc_le_final2 (N := 2 ^ 32) (N' := 2 ^ 3000) (u := 64) (q := 1) (z := false) (tab := tabWq1) (GamN := GFWq1)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) path bit hp roots hr0 hrr hcc (rowpos_W64q1)
+    (tabOK_mono (tabOK_Wq1) (rowle_W64q1).1 (rowle_W64q1).2.1 (rowle_W64q1).2.2) n hn (Cg_le_Wq1 hn) hwoL2
+
+#print axioms row2final_W64q1
+end
+end EventObl
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
