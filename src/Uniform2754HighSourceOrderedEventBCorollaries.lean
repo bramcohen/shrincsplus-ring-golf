@@ -19,9 +19,9 @@ set_option maxRecDepth 20000
 
 variable (k : Fin 3) (x : Ticket) (t0 : ℕ) (PS : Fin 4 → ℕ → Finset Site)
 
-/-- The mass of day `j` being bad: 4 sites at the date `t0 + j`, the pin sites at the date `t0 + j + 1`. -/
-def etaOf (r : ℕ → ℚ) (j : ℕ) : ℚ :=
-  4 * r (t0 + j) + (∑ e : Fin 4, ((PS e (t0 + (j + 1))).card : ℚ)) * r (t0 + (j + 1))
+/-- The mass of day `j` being bad: 4 sites at the date `t0 + j`, at most `N j` pin sites (the union over the labels) at the date `t0 + j + 1`. -/
+def etaOf (N : ℕ → ℚ) (r : ℕ → ℚ) (j : ℕ) : ℚ :=
+  4 * r (t0 + j) + N j * r (t0 + (j + 1))
 
 theorem bBounds_alias {Hi : Ticket → Prop} (hexp : Exposed k t0 Hi) (ht : t0 + 4 < 46) (pat : Pat)
     (Rw : Rows) (hR : Rw.Good) (hl : BLeaf k x t0 PS Hi)
@@ -33,16 +33,18 @@ theorem bBounds_alias {Hi : Ticket → Prop} (hexp : Exposed k t0 Hi) (ht : t0 +
     (Sres Sarr : Fin 4 → Finset Site) (hSres : ∀ d, (Sres d).card ≤ 2) (hSarr : ∀ d, (Sarr d).card ≤ 2)
     (hresS : ∀ y, Hi y → ∀ d : Fin 4, resolves k x y (t0 + d.val) → (Event.path k y).site (t0 + d.val) ∈ Sres d)
     (harrS : ∀ y, Hi y → ∀ d : Fin 4, onS k x y (t0 + (d.val + 1)) → (Event.path k y).site (t0 + d.val) ∈ Sarr d)
-    (heps : ∀ d : Fin 4, epsB (etaOf t0 PS r) d < 1)
-    (hα : ∀ d : Fin 4, 2 * r (t0 + d.val) / (1 - epsB (etaOf t0 PS r) d) ≤ Rw.alpha d)
-    (hβ : ∀ d : Fin 4, 2 * r (t0 + d.val) / (1 - epsB (etaOf t0 PS r) d) ≤ Rw.beta d)
+    (N : ℕ → ℚ) (hN : ∀ j : ℕ, j < 4 →
+      ((Finset.univ.biUnion (fun e : Fin 4 => PS e (t0 + (j + 1)))).card : ℚ) ≤ N j)
+    (heps : ∀ d : Fin 4, epsB (etaOf t0 N r) d < 1)
+    (hα : ∀ d : Fin 4, 2 * r (t0 + d.val) / (1 - epsB (etaOf t0 N r) d) ≤ Rw.alpha d)
+    (hβ : ∀ d : Fin 4, 2 * r (t0 + d.val) / (1 - epsB (etaOf t0 N r) d) ≤ Rw.beta d)
     (hπ : ∀ d e : Fin 4, ((PS e (t0 + (d.val + 1))).card : ℚ) * r (t0 + (d.val + 1)) /
-      (1 - epsB (etaOf t0 PS r) d) ≤ Rw.pin d e) :
+      (1 - epsB (etaOf t0 N r) d) ≤ Rw.pin d e) :
     TrueStepBounds (bData k x t0 PS Hi pat).step Rw pat := by
   have hP0 : 0 ≤ probability Hi := probNN _
   refine bBounds k x t0 PS hexp ht pat Rw hR hl hwin (fun d => 2 * r (t0 + d.val))
     (fun d => 2 * r (t0 + d.val)) (fun d e => ((PS e (t0 + (d.val + 1))).card : ℚ) * r (t0 + (d.val + 1)))
-    (etaOf t0 PS r) (fun d => by have := hr (t0 + d.val); linarith) (fun d => by have := hr (t0 + d.val); linarith)
+    (etaOf t0 N r) (fun d => by have := hr (t0 + d.val); linarith) (fun d => by have := hr (t0 + d.val); linarith)
     (fun d e => mul_nonneg (Nat.cast_nonneg _) (hr _)) ?_ ?_ ?_ ?_ heps hα hβ hπ
   · intro d
     have h1 := hal (t0 + d.val) (by omega) (by have := d.isLt; omega) (Sres d)
@@ -67,14 +69,13 @@ theorem bBounds_alias {Hi : Ticket → Prop} (hexp : Exposed k t0 Hi) (ht : t0 +
   · intro j hj
     let d : Fin 4 := ⟨j, hj⟩
     let U : Finset Site := Finset.univ.biUnion (fun e : Fin 4 => PS e (t0 + (j + 1)))
-    have hU : U.card ≤ ∑ e : Fin 4, (PS e (t0 + (j + 1))).card := Finset.card_biUnion_le
     have h1 := hal (t0 + j) (by omega) (by omega) (Sres d ∪ Sarr d)
     have h2 := hal (t0 + (j + 1)) (by omega) (by omega) U
     have hc1 : (((Sres d ∪ Sarr d).card : ℕ) : ℚ) ≤ 4 := by
       have : (Sres d ∪ Sarr d).card ≤ 4 :=
         (Finset.card_union_le _ _).trans (by have := hSres d; have := hSarr d; omega)
       exact_mod_cast this
-    have hc2 : (U.card : ℚ) ≤ ∑ e : Fin 4, ((PS e (t0 + (j + 1))).card : ℚ) := by exact_mod_cast hU
+    have hc2 : (U.card : ℚ) ≤ N j := hN j hj
     have hbad1 := prob_or_le (fun y => Hi y ∧ badE k x t0 PS y j)
       (fun y => Hi y ∧ (Event.path k y).site (t0 + j) ∈ Sres d ∪ Sarr d)
       (fun y => Hi y ∧ (Event.path k y).site (t0 + (j + 1)) ∈ U) (by
@@ -93,17 +94,17 @@ theorem bBounds_alias {Hi : Ticket → Prop} (hexp : Exposed k t0 Hi) (ht : t0 +
     have e1 : probability Hi * (((Sres d ∪ Sarr d).card : ℚ) * r (t0 + j)) ≤ probability Hi * (4 * r (t0 + j)) :=
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hc1 hr1) hP0
     have e2 : probability Hi * ((U.card : ℚ) * r (t0 + (j + 1))) ≤
-        probability Hi * ((∑ e : Fin 4, ((PS e (t0 + (j + 1))).card : ℚ)) * r (t0 + (j + 1))) :=
+        probability Hi * (N j * r (t0 + (j + 1))) :=
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hc2 hr2) hP0
     unfold etaOf
     calc probability (fun y => Hi y ∧ badE k x t0 PS y j)
         ≤ probability (fun y => Hi y ∧ (Event.path k y).site (t0 + j) ∈ Sres d ∪ Sarr d) +
           probability (fun y => Hi y ∧ (Event.path k y).site (t0 + (j + 1)) ∈ U) := hbad1
       _ ≤ probability Hi * (4 * r (t0 + j)) +
-          probability Hi * ((∑ e : Fin 4, ((PS e (t0 + (j + 1))).card : ℚ)) * r (t0 + (j + 1))) :=
+          probability Hi * (N j * r (t0 + (j + 1))) :=
         add_le_add (h1.trans e1) (h2.trans e2)
       _ = probability Hi * (4 * r (t0 + j) +
-          (∑ e : Fin 4, ((PS e (t0 + (j + 1))).card : ℚ)) * r (t0 + (j + 1))) := by ring
+          N j * r (t0 + (j + 1))) := by ring
 
 /-- **Released helper.**  `Hi` is exposed at the release date `s <= t0`; the rate is the age rate. -/
 theorem releasedBounds {Hi : Ticket → Prop} (s : ℕ) (hs : s ≤ t0) (hexpS : Exposed k s Hi)
@@ -113,19 +114,21 @@ theorem releasedBounds {Hi : Ticket → Prop} (s : ℕ) (hs : s ≤ t0) (hexpS :
     (Sres Sarr : Fin 4 → Finset Site) (hSres : ∀ d, (Sres d).card ≤ 2) (hSarr : ∀ d, (Sarr d).card ≤ 2)
     (hresS : ∀ y, Hi y → ∀ d : Fin 4, resolves k x y (t0 + d.val) → (Event.path k y).site (t0 + d.val) ∈ Sres d)
     (harrS : ∀ y, Hi y → ∀ d : Fin 4, onS k x y (t0 + (d.val + 1)) → (Event.path k y).site (t0 + d.val) ∈ Sarr d)
-    (heps : ∀ d : Fin 4, epsB (etaOf t0 PS (fun t => rateAfter (t - s))) d < 1)
+    (N : ℕ → ℚ) (hN : ∀ j : ℕ, j < 4 →
+      ((Finset.univ.biUnion (fun e : Fin 4 => PS e (t0 + (j + 1)))).card : ℚ) ≤ N j)
+    (heps : ∀ d : Fin 4, epsB (etaOf t0 N (fun t => rateAfter (t - s))) d < 1)
     (hα : ∀ d : Fin 4, 2 * rateAfter (t0 + d.val - s) /
-      (1 - epsB (etaOf t0 PS (fun t => rateAfter (t - s))) d) ≤ Rw.alpha d)
+      (1 - epsB (etaOf t0 N (fun t => rateAfter (t - s))) d) ≤ Rw.alpha d)
     (hβ : ∀ d : Fin 4, 2 * rateAfter (t0 + d.val - s) /
-      (1 - epsB (etaOf t0 PS (fun t => rateAfter (t - s))) d) ≤ Rw.beta d)
+      (1 - epsB (etaOf t0 N (fun t => rateAfter (t - s))) d) ≤ Rw.beta d)
     (hπ : ∀ d e : Fin 4, ((PS e (t0 + (d.val + 1))).card : ℚ) * rateAfter (t0 + (d.val + 1) - s) /
-      (1 - epsB (etaOf t0 PS (fun t => rateAfter (t - s))) d) ≤ Rw.pin d e) :
+      (1 - epsB (etaOf t0 N (fun t => rateAfter (t - s))) d) ≤ Rw.pin d e) :
     TrueStepBounds (bData k x t0 PS Hi pat).step Rw pat := by
   have hrnn : ∀ t, 0 ≤ rateAfter (t - s) := fun t => by
     unfold rateAfter
     positivity
   exact bBounds_alias k x t0 PS (hexpS.later hs) ht pat Rw hR hl hwin (fun t => rateAfter (t - s)) hrnn
-    (fun t h1 h2 S => aliasAfter hexpS (by omega) (by omega) S) Sres Sarr hSres hSarr hresS harrS heps hα hβ hπ
+    (fun t h1 h2 S => aliasAfter hexpS (by omega) (by omega) S) Sres Sarr hSres hSarr hresS harrS N hN heps hα hβ hπ
 
 /-- **Pending helper.**  `Hi` is independent of the directions (`hind`, leaf `patIndep`: the win pattern is read off the ranks). -/
 theorem pendingBounds {Hi : Ticket → Prop} (hexp : Exposed k t0 Hi) (ht : t0 + 4 < 46) (pat : Pat)
@@ -137,17 +140,19 @@ theorem pendingBounds {Hi : Ticket → Prop} (hexp : Exposed k t0 Hi) (ht : t0 +
     (Sres Sarr : Fin 4 → Finset Site) (hSres : ∀ d, (Sres d).card ≤ 2) (hSarr : ∀ d, (Sarr d).card ≤ 2)
     (hresS : ∀ y, Hi y → ∀ d : Fin 4, resolves k x y (t0 + d.val) → (Event.path k y).site (t0 + d.val) ∈ Sres d)
     (harrS : ∀ y, Hi y → ∀ d : Fin 4, onS k x y (t0 + (d.val + 1)) → (Event.path k y).site (t0 + d.val) ∈ Sarr d)
-    (heps : ∀ d : Fin 4, epsB (etaOf t0 PS (rateWide k)) d < 1)
-    (hα : ∀ d : Fin 4, 2 * rateWide k (t0 + d.val) / (1 - epsB (etaOf t0 PS (rateWide k)) d) ≤ Rw.alpha d)
-    (hβ : ∀ d : Fin 4, 2 * rateWide k (t0 + d.val) / (1 - epsB (etaOf t0 PS (rateWide k)) d) ≤ Rw.beta d)
+    (N : ℕ → ℚ) (hN : ∀ j : ℕ, j < 4 →
+      ((Finset.univ.biUnion (fun e : Fin 4 => PS e (t0 + (j + 1)))).card : ℚ) ≤ N j)
+    (heps : ∀ d : Fin 4, epsB (etaOf t0 N (rateWide k)) d < 1)
+    (hα : ∀ d : Fin 4, 2 * rateWide k (t0 + d.val) / (1 - epsB (etaOf t0 N (rateWide k)) d) ≤ Rw.alpha d)
+    (hβ : ∀ d : Fin 4, 2 * rateWide k (t0 + d.val) / (1 - epsB (etaOf t0 N (rateWide k)) d) ≤ Rw.beta d)
     (hπ : ∀ d e : Fin 4, ((PS e (t0 + (d.val + 1))).card : ℚ) * rateWide k (t0 + (d.val + 1)) /
-      (1 - epsB (etaOf t0 PS (rateWide k)) d) ≤ Rw.pin d e) :
+      (1 - epsB (etaOf t0 N (rateWide k)) d) ≤ Rw.pin d e) :
     TrueStepBounds (bData k x t0 PS Hi pat).step Rw pat := by
   have hrnn : ∀ t, 0 ≤ rateWide k t := fun t => by
     unfold rateWide
     positivity
   refine bBounds_alias k x t0 PS hexp ht pat Rw hR hl hwin (rateWide k) hrnn ?_ Sres Sarr hSres hSarr
-    hresS harrS heps hα hβ hπ
+    hresS harrS N hN heps hα hβ hπ
   intro t h1 h2 S
   refine (hind t S).trans ?_
   exact mul_le_mul_of_nonneg_left (aliasWide k (by omega) S) (probNN _)
