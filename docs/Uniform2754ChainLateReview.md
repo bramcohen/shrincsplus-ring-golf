@@ -1,10 +1,10 @@
 # Late history review
 
-The forecast assigns 695.323408 μG to depths 27 through 44. The [sensitivity table](Uniform2754ChainLateReview.csv) breaks out 553.094519 μG before rounding across 30 groups. Seven three-marker groups account for 452.478544 μG. The alternative using only the outer continuation exceeds the entire budget at depth 27 alone. These comparisons depend on the archived moments.
+The forecast assigns 695.323408 μG to depths 27 through 44. The sensitivity table breaks out 553.094519 μG before rounding across 30 groups. Seven three-marker groups account for 452.478544 μG. The alternative using only the outer continuation exceeds the entire budget at depth 27 alone. These comparisons depend on the archived moments.
 
 ## Successive covers at 27 or 28 and 33
 
-Let d be the depth difference, 6 or 5. Orient the first sibling to 0 and the target to 1. Work modulo 2049. The [integer check](Uniform2754ChainLateGeometry.py) includes both orientations.
+Let d be the depth difference, 6 or 5. Orient the first sibling to 0 and the target to 1. Work modulo 2049. The integer check includes both orientations.
 
 A primary role in a minimal complete cover of size m between 3 and 6 has coordinate 1024+x with 0 ≤ x ≤ 2ʲ and generation j ≤ m−2. For secondary generation k put a = d+k and N = 2^(a−j). Since 1024N is congruent to −N/2, primary descendants lie in [Nx − N/2, Nx + N/2 − 1].
 
@@ -18,7 +18,7 @@ At 28 no reuse is possible through secondary size five. At 27 only generation th
 
 ## Space for synthetic labels
 
-The [exact tail calculation](Uniform2754ChainLateCap.py) reconstructs all 32 grouped weights from 129 individual weights and endpoint retention factors. At a fixed target use the qualifier probability p in [HIGH_CAP](HIGH_CAP.md). Under independent tickets the number qualifying is dominated by Binomial(q,p), by coupling each indicator with a uniform random draw. Sum the exact tail from 24 through q at each endpoint. The union over boundary dates needs no independence between dates.
+The exact tail calculation reconstructs all 32 grouped weights from 129 individual weights and endpoint retention factors. At a fixed target use the qualifier probability p in HIGH_CAP. Under independent tickets the number qualifying is dominated by Binomial(q,p), by coupling each indicator with a uniform random draw. Sum the exact tail from 24 through q at each endpoint. The union over boundary dates needs no independence between dates.
 
 | Boundary | Tail cost rounded up, μG |
 |---|---:|

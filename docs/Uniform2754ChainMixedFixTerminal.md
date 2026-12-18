@@ -1,6 +1,6 @@
 # Date-12 overflow without a terminal table
 
-The [exact scalar check](Uniform2754ChainMixedFixTerminal.py) gives **24,673,745,945 / 2⁶⁰ < 2⁻²⁵** for the [EndReview](Uniform2754ChainRepairPhysicalEndReview.md) condition. This suffices at every population through 77 with no change to the omission debit. It uses two ordinary words of degrees through ten, no terminal binary and no floating arithmetic in the comparisons. The result uses the ordinary word law and the guard invoice. [Lean now proves the scalar bound](Uniform2754ChainScalarProofComplete.lean) for the physical table and its center mixture. Applying this factor inside the full omission debit remains separate.
+The exact scalar check gives **24,673,745,945 / 2⁶⁰ < 2⁻²⁵** for the [EndReview](Uniform2754ChainRepairPhysicalEndReview.md) condition. This suffices at every population through 77 with no change to the omission debit. It uses two ordinary words of degrees through ten, no terminal binary and no floating arithmetic in the comparisons. The result uses the ordinary word law and the guard invoice. Lean now proves the scalar bound for the physical table and its center mixture. Applying this factor inside the full omission debit remains separate.
 
 ## Conditional use
 

@@ -15,7 +15,7 @@ The [smaller schedule](Uniform2754ChainRepairFold.md) calls for 680 batches vers
 
 Use base B = 2^576. Pack the 16 sums at successive powers of B and the 16 prices at powers of B^16. In their product, coefficient 17j is the desired diagonal for lane j. Add the rounding bias on the diagonal, shift, mask and gather with the geometric series in B^16. This shares the running sum over all 16 lanes. Splitting input literals into chunks of 32 records substantially reduced parsing time. The pilot uses fixed 80-bit price fractions and 448-bit cumulative fractions. Python checks the largest cross-product against B and checks each output sum fits.
 
-This tests throughput only. Lean checks the packed computation on supplied inputs. Prove the packing identities, non-overflow, validity of tile prices, and correspondence to the physical recurrence before using the results. Literal source is still too large for production. Generate tile coefficients from relative displacement, span and group width instead. The [count](Uniform2754ChainRepairFullKeys.py) gives 361,120 full-group plus 309,076 last-group overlap keys before base factors, compared with 11,115,028 tile visits. This counts lookup keys. It does not account for deriving them in Lean.
+This tests throughput only. Lean checks the packed computation on supplied inputs. Prove the packing identities, non-overflow, validity of tile prices, and correspondence to the physical recurrence before using the results. Literal source is still too large for production. Generate tile coefficients from relative displacement, span and group width instead. The count gives 361,120 full-group plus 309,076 last-group overlap keys before base factors, compared with 11,115,028 tile visits. This counts lookup keys. It does not account for deriving them in Lean.
 
 ## Reproduce from the rounded Cluster archive
 
@@ -29,5 +29,5 @@ python3 -B Uniform2754ChainRepairFullCount.py
 python3 -B Uniform2754ChainRepairFullKeys.py
 ```
 
-The [metrics](Uniform2754ChainRepairFullPilotMetrics.jsonl) contain hashes and peak memory. Generated benchmark files stay out of the submission.
+The metrics contain hashes and peak memory. Generated benchmark files stay out of the submission.
 
