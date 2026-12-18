@@ -6260,6 +6260,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventBox",
   "Uniform2754HighSourceOrderedEventBsumRef",
   "Uniform2754HighSourceOrderedEventBulk",
+  "Uniform2754HighSourceOrderedEventBulkChain",
   "Uniform2754HighSourceOrderedEventCell",
   "Uniform2754HighSourceOrderedEventCk1",
   "Uniform2754HighSourceOrderedEventCk2",
