@@ -1,0 +1,31 @@
+import Uniform2754HighSourceOrderedEventSpecialRowGC2
+import Uniform2754HighSourceOrderedEventSpecialRowF64q1
+import Uniform2754HighSourceOrderedEventSpecialAsmFq1
+import Uniform2754HighSourceOrderedEventSpecialMono
+import Uniform2754HighSourceOrderedEventSpecialCgFq1
+/-!
+`GC <= 13/10` for the row u = 64, q = 1, z = true from the shared table Fq1, given the restricted ordinary side `hLab2`, `hwo2` (amine).  DRAFT, UNTESTED (not built).  No `sorry`.
+-/
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
+namespace EventObl
+open Finset
+open scoped Classical
+noncomputable section
+
+theorem row2_F64q1 (path : ℕ → Site) (bit : ℕ → Bool) (hp : ∀ a, path (a + 1) = step (path a) (bit a))
+    (roots : ℕ → Finset Site) (hr0 : roots 0 = ∅)
+    (hrr : ∀ a, roots (a + 1) ⊆ {rt path bit a}) (hcc : ∀ a, (roots a).card ≤ ccf a) (n : ℕ) (hn : n ≤ 46)
+    (hLab2 : LabelledBound2 (1 : ℚ) (rowR 64 true) (Frow (fun t => (1 : ℚ) * rowR 64 true t)) roots
+      (fun s => max ((Frow (fun t => (1 : ℚ) * rowR 64 true t) s)⁻¹ - 1) 0) (fun s => max (((1 : ℚ) * rowR 64 true s + Frow (fun t => (1 : ℚ) * rowR 64 true t) (s + 1))⁻¹ - 1) 0) n)
+    (hwo2 : wo2 (1 : ℚ) (rowR 64 true) (Frow (fun t => (1 : ℚ) * rowR 64 true t)) roots
+      (fun s => max ((Frow (fun t => (1 : ℚ) * rowR 64 true t) s)⁻¹ - 1) 0) (fun s => max (((1 : ℚ) * rowR 64 true s + Frow (fun t => (1 : ℚ) * rowR 64 true t) (s + 1))⁻¹ - 1) 0) n ≤ 3 / 10 - 2 / 13) :
+    GC (1 : ℚ) (rowR 64 true) (Frow (fun t => (1 : ℚ) * rowR 64 true t)) roots
+      (fun s => max ((Frow (fun t => (1 : ℚ) * rowR 64 true t) s)⁻¹ - 1) 0) (fun s => max (((1 : ℚ) * rowR 64 true s + Frow (fun t => (1 : ℚ) * rowR 64 true t) (s + 1))⁻¹ - 1) 0) n 0 ∅ ≤ 13 / 10 :=
+  row_gc_le2 (N := 2 ^ 32) (N' := 2 ^ 3000) (u := 64) (q := 1) (z := true) (tab := tabFq1) (GamN := GFFq1)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) path bit hp roots hr0 hrr hcc (rowpos_F64q1)
+    (tabOK_mono (tabOK_Fq1) (rowle_F64q1).1 (rowle_F64q1).2.1 (rowle_F64q1).2.2) n hn (Cg_le_Fq1 hn) hLab2 hwo2
+
+#print axioms row2_F64q1
+end
+end EventObl
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
