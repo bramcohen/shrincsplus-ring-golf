@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedCollapse
 /-!
-Assembly: the block dominance theorem (amine-s1).  DRAFT, UNTESTED (not built).  No `sorry`.
+Assembly: the block dominance theorem (amine-s1).  Built and kernel-checked.  No `sorry`.
 
 The two Event-level pieces are hypothesis structures, to be instantiated from the Event library:
 * `BucketLaw` (H1): the true bucket probability equals `∑_f (∏_o trueLaw o (f o)) * Gfun Rd F f`, with `trueLaw none` the cover's law (`coverRE C`) and `trueLaw (some i)` the helper's joint law

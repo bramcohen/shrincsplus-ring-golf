@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedBucket
 /-!
-The census-symmetry collapse of the model bucket kernel (amine-s1), step (c).  DRAFT, UNTESTED (not built).  No `sorry`.
+The census-symmetry collapse of the model bucket kernel (amine-s1), step (c).  Built and kernel-checked.  No `sorry`.
 
 `modelBucket` sums over all joint outcomes `f : Option (Fin q) → RE` (cover = `none`).  The future value depends on the end statuses only through the number of companions, and the event only
 through the union of the resolution vectors, so the evaluator runs a forward DP over the helpers on the state `(U, c') : Res × ℕ`:

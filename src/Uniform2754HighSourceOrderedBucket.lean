@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedJoint
 import Uniform2754HighSourceOrderedFn
 /-!
-The bucket bound from per-helper joint domination (amine-s1), steps P2 / P3.  DRAFT, UNTESTED (not built).  No `sorry`.
+The bucket bound from per-helper joint domination (amine-s1), steps P2 / P3.  Built and kernel-checked.  No `sorry`.
 
 * `Gfun R F f` : the bucket integrand on outcomes `f : Option (Fin q) → RE` (index `none` the cover, `some i` helper `i`): `indicator (every day of R has a resolver) * F (end statuses)`.
   It is nonnegative and monotone in the product order of `RE`, for ANY `F ≥ 0` (the end statuses are equal on both sides of `≤`).

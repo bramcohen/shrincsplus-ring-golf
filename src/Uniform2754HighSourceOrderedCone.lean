@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedCover
 /-!
-The multi-helper cone, charged additively (amine-s1).  DRAFT, UNTESTED (not built).  No `sorry`.
+The multi-helper cone, charged additively (amine-s1).  Built and kernel-checked.  No `sorry`.
 
 `Res` stays the Direct bits.  The true value is split into the Direct part and the part that is Valid only through the cone of two or more helpers:
   `trueValue ≤ directValue + kappaBlock * Fmax`.

@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedChain
 /-!
-Coarsening of the block state: soundness of pooling (amine-s1).  DRAFT, UNTESTED (not built).  `prod_dominates` is proved (swap one factor at a time); `resolved_le` proved from it (cover as one more helper).
+Coarsening of the block state: soundness of pooling (amine-s1).  Built and kernel-checked.  `prod_dominates` is proved (swap one factor at a time); `resolved_le` proved from it (cover as one more helper).
 
 Ruling (primary, 18 Dec): `F` is not monotone in the companion count, so a pooled helper is bounded in two separate ways:
   (i)  its contribution to the RESOLUTION of the block's required days is taken at a dominating row, and

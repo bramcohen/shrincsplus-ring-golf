@@ -1,6 +1,6 @@
 import Uniform2754BlockFoldGeneric
 /-!
-The helper chain over one 4-day block, generic in the helper status and in the block state (amine-s1).  DRAFT, UNTESTED (not built).  No `sorry`.
+The helper chain over one 4-day block, generic in the helper status and in the block state (amine-s1).  Built and kernel-checked.  No `sorry`.
 
 `OrderedHelper.lean` fixed the chain for the statuses b / c / x and the state "number of companions".  The ordered cells need more statuses (released
 helpers of age 1..3 blocks with a tag, and a pooled status for untracked ones) and the Window of `Uniform2754LateBlockFold` as the state.  Both are
