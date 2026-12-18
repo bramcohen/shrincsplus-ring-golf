@@ -6236,6 +6236,7 @@ globs = [
   "Uniform2754HighSourceOrderedCollapse",
   "Uniform2754HighSourceOrderedCone",
   "Uniform2754HighSourceOrderedCover",
+  "Uniform2754HighSourceOrderedCoverLe",
   "Uniform2754HighSourceOrderedCoverReserve",
   "Uniform2754HighSourceOrderedEventAssembly",
   "Uniform2754HighSourceOrderedEventAtomLeaf",

@@ -177,3 +177,54 @@ Still open:
 | `ClosureLeaf3` per box | the leaf is a hypothesis; its geometry is `Departed.md` sections 1 and "Pinned helpers" | leader / rabatelr-1 |
 | tail `BoxIH` at `M` | `V_M = 1` or the tail reserve | pricing |
 | open-day flag | late-only term, `Fin (4 + O)` generalisation | deferred behind the late-only pricing |
+
+## The tail: base case `V_M` of `multiBlock` (amine, 18 Dec; design, no Lean yet)
+
+**Correction first.** Section "(3) What the pipeline needs" above says the price follows from `tailCost (suffix ..) H <= (multiBlock bound) * lastFactor`, "Guard factor outside the chain".  That product is NOT a theorem: the valid part and the Guard part use the same helpers, so `P(valid and Guard) <= P(valid) * lastFactor` has no proof (and `lastCost` below does not give it).  Retracted.  What exists and what the base case needs:
+
+### What the event is
+`Event.regular = (forall j < 44, Event.valid k a x j) and Guard (Event.terminal k o a) (Event.terminal k x)` (Alias29ExternalEvent.lean:79).  `multiBlock` is the first conjunct (blocks `0 .. M-1`, `Rest 0`).  The second conjunct is the tail.
+`Event.terminal k y = endAt (path k y) (last y)`: an `End` = (site at date 44, turn `u` at 44, turn `v` at 45, `GuardWord` read from `last y`, the `Fin 255` component of `splitRanks`; the blocks read only `Vector11`, so the word is independent of every block).  `Guard a b = (exists h, GuardS) and (exists h, GuardT) and ((exists h, GuardR) or (forall v, exists h, GuardX v))` (Alias29ContactsGuard.lean:153).  Atoms `GuardR/S/T/X` are monotone in the set of helpers: more helpers can only satisfy more atoms.
+
+### What the existing Lean charges at the tail
+* `lastCost` (GuardPrice.lean): `tailCost (suffix k n x i) H <= P(history H) * lastFactor n`, `lastFactor n = n/2048 + n^2/2048^2` (`0.01436` at `n = 29`, `0.03692` at `n = 73`).  Hypothesis `free : forall a, Exposed k 34 (H a)`: the ORIGINAL box (release times `<= 34`).  Proof drops the valid part and counts only a `Pair` at the central parent or two distinct alternate parents at date 45 (`lastPairOfGuard`).  It gives NO credit for the valid part ("no credit relative to the archived estimates", Contract.md).
+* So today the tail is `lastFactor` ALONE, not combined with `multiBlock`.  It does not apply to a chained box: `H'` carries history through date 44, which is not `Exposed 34`.
+
+### What the model charges
+`model_snapshot.py` `guard_vector(u, q)[c]` (`:137`): `Pr(Guard | c companions at date 44, q - c background)`, evaluated as the terminal kernel after block 10.  Per codebook triple `(ta, tb, tc)`:
+* companion: directions at 44 and 45 and the word uniform; the three atom flags `(Sx, Tx, R)` from `GuardR/S/T` against the target's end (counts `cnt[(Sx, Tx, R)]` over the codebook `G`);
+* background: each prescribed end site is met with probability `gam = 2 * prem * frate(u, 44)` (two preimages at date 44; `prem = 2`), the `R` atom with `(1 - 2 gam)` for the double site;
+* inclusion-exclusion over `J subset {S, T, R}`: `sum_J (-1)^|J| noneC(J)^c noneB(J)^(q - c)`, averaged over `G`.
+This is the exact probability of the three atoms under independent helpers with these atom laws; `V_M(c) = guard_vector(u, q)[c]`.
+
+### The Lean statement the base case needs
+`BoxIH (Cls M) (Rest M) (V M)` with `Rest M b := Guard (Event.terminal k o b) (Event.terminal k x)` and `V M H := guardVec u q (countC (end statuses of H))`:
+`guard_base : H' in Cls_M -> P(history H' and Guard) <= P(history H') * guardVec (countC e(H'))`.
+Proof shape (generic, no Event until the leaves):
+1. `monotone_dom` (pure probability): independent slots, per-slot atom vector `A_i in {0,1}^3` (or the X atoms), each slot's law dominated pointwise-in-the-up-set by the model law; a monotone predicate of the atom vectors then has probability at most the model value.  (Same device as `proc_dom`/`blockDominancePD`; the value is the inclusion-exclusion sum, i.e. `guardVec`.)
+2. Leaves per slot type of `Cls_M` (end status at date 44 from block 10):
+   * `c` (companion): atom law EXACT and independent of the history `H'_i`: `turn 44`, `turn 45` and `last y` are independent of everything read by the blocks (route bits 44, 45 and the `Fin 255` component); needs `hw_of_coords`-type independence for the route bits.
+   * `x`, `p l`, resolved `b`: `ClosureLeaf3` gives inert until `ref + 10 >= 45` for `ref >= 35` (the last two blocks); older ones are released helpers with the tag rate.  Atom hit only via the background alias bound.
+   * `b` pending: atom hit probability `<= 2 * prem * rate(44) / (1 - eps)` with `eps` over all earlier dates (the ratio device, one more date).
+3. The row for the background atom `gam` at date 44 is `2 * rateWide k 44 / (1 - eps)` (or `rateAfter`), with `wide_zero` not applicable (`u 2^44` is far above 1024).
+Open for the pricing side: which `prem` and `eps` the model uses at date 44 (`frate(u, 44)` without `1/(1 - eps)`: the same `eps` coarsening as the block rows).
+
+### Open days at the horizon
+The late-only term of block 10 (and 9): a day `d` of block `m` covered only by a pin falling after the block can have its pins at dates up to `45` (cone depth `<= 45 - t`).  At the horizon these pins are exactly the cone nodes the Guard atoms (`Pair` at date 45) look at.  Not designed here: it stays with the deferred open-day flag; for `V_M` I assume the open days are charged by the late-only pricing, as for any block.
+
+### Plan
+(a) `monotone_dom` + the inclusion-exclusion evaluation `guardVec` (stdlib Python replay of `guard_vector` for `u, q` of the pipeline cells in Fractions, to pin down the exact model value); (b) `guard_base` with the slot leaves as hypotheses.  Question to the leader: confirm `V_M = guard_vector[c]` (model value at date 44) rather than `lastFactor`, and whether the Guard conjunct enters `Rest M` as written.
+
+## Day cover by minimal covers: design (amine, 18 Dec; replaces "covered iff two helpers pinned in the in-block cone")
+
+**Why.** The two-helper summary relaxes the price by about 3e4 on the census chain.  The old model's price is the union over the MINIMAL COVERS of the sibling subtree of one valid day; 86 percent of the mass sits at covers with two cells.
+
+**The object (Joined, Alias29ContactsRepair.lean:43-45).**  `Joined p 0 t x = Visited p t x`; `Joined p (n+1) t x = forall b, Joined p n (t+1) (step x b) or Sent p t (step x b)`.  `Valid d` (not `GoodSend`) means `Joined p (45-d) (d+1) (Sibling w d)`: the tree below the sibling, depth `45-d`, leaves at date 46.  Every branch is closed by a witness: a helper visiting the node (leaf) or sent to the child (any depth).
+
+**(A) `cover_le`.**  A cover of the depth-`n` subtree is a cut: `Cover 0 = Unit`, `Cover (n+1) = Bool -> Option (Cover n)` (`none` = the branch is closed by a `Sent` cell, `some` = it continues).  `Cover.cells n c t x` lists the cells: `Sent t' (step ..)` for closed branches, `Visited t' y` for the leaves.  `cover_le`: `Joined p n t x` implies `exists c, forall cell in cells c t x, cell.holds p`.  (Lean: `Uniform2754HighSourceOrderedCoverLe.lean`, pure combinatorics, no probability.)  `numCovers 0 = 1`, `numCovers (n+1) = (1 + numCovers n)^2`: Catalan-like, finite.  Then the day's mass is at most the sum over covers `c` of `P(all cells of c witnessed)`, where each cell is a distinct helper at its date (a cut meets every root-to-leaf path once, so distinct cells have distinct (date, site) pairs).  This is the model's price; it uses no two-helper truncation.
+
+**(B) Split at a block boundary `T` (`split_joined`).**  For `t <= T <= t + n`: `Joined p n t x` gives a list of witnessed `Sent` cells, each dated before `T`, and a list of frontier sites at date `T`, each `Joined p (t+n-T) T s`.  No `Visited` cell occurs before the leaves (leaf date `t+n`; the node at `T = t+n` is itself a frontier node).  The block step charges the in-block cells, the frontier is carried.
+
+**What the boundary state carries.**  The frontier sites are too many to keep (up to `2^(T-d-1)` per open day).  They are not needed: every frontier node of every open day has the same remaining depth `46 - T` (all leaves sit at date 46), and the later block prices a node by the rate of each cell at its date (`frate` is a function of the date, not of the site), with distinct helpers per cell.  So the summary per open day `d` is the COUNT `m_d` of open frontier nodes, a number in `0 .. 2^(T-d-1)`; and the depth is a function of `T`.  The next block's charge for `m_d` open nodes is the same sum over covers, taken independently per node (a product over nodes).  Hence the open-day flag of the earlier design (`Fin (4+O)`) becomes a pair (day, `m_d`): `O` open days times a count, instead of a flag.  Joint pricing across days uses the distinct-helper rule already in the model.
+
+**Caveats (to be priced by primary).**  (1) Distinctness: two different days may use the same helper as a cell; the union bound over all (day, cover) pairs is valid regardless, the product across cells of one cover needs distinct helpers, which the cut gives.  (2) The count `m_d` has a prior over the covers of the in-block part: the number of covers with `m` open nodes at depth `T-d-1` and the in-block cells is a polynomial in the cell rates (generating function); I have not computed it.  (3) Dates of `Sent` cells run to 45, so the last block closes everything.
