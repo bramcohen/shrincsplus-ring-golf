@@ -6258,6 +6258,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventBoundary",
   "Uniform2754HighSourceOrderedEventBoundaryLink",
   "Uniform2754HighSourceOrderedEventBox",
+  "Uniform2754HighSourceOrderedEventBsumRef",
   "Uniform2754HighSourceOrderedEventCell",
   "Uniform2754HighSourceOrderedEventClos",
   "Uniform2754HighSourceOrderedEventClosure",
