@@ -1,0 +1,33 @@
+import Uniform2754ChainRepairGapClipShorten
+import Uniform2754ChainRepairGapClipGrow
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest
+open Contacts Paths Finset Batch
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 12000
+
+open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
+namespace Single
+variable {n u b : ℕ} {g : Fin n → Status} {w : Window}
+
+theorem paidRow (hu : Width u) (hb : b < 11) (h : Describes b g w)
+    {A : ℕ → ℕ → ℚ} {q : ℚ} {cut : ℕ} (X : Pick (Fin n) → ℚ)
+    (e : ∀ p,X p = A (load p false) (load p true))
+    {d : ℚ} (hd : 0 ≤ d)
+    (t : ∀ p : Pick (Fin n),weight g u b p ≠ 0 → X p ≤ 16^(load p false+load p true)*d)
+    (r : packed u b n (summary b g) (clipped n (w.k+w.x) cut A d) ≤ q ∨ swell n * d ≤ q) :
+    (∑ p,weight g u b p * X p) ≤ q := by
+  rcases r with r|r
+  · exact checkedRow hu hb h _ e hd t r
+  refine le_trans ?_ ((mul_le_mul_of_nonneg_right (allPower hu hb h.reach) hd).trans r)
+  rw [sum_mul]
+  refine sum_le_sum fun p _ => ?_
+  by_cases h0 : weight g u b p=0
+  · simp [h0]
+  rw [mul_assoc]
+  exact mul_le_mul_of_nonneg_left (t p h0) (prod_nonneg fun _ _ => rateNonneg ..)
+#print axioms paidRow
+end Single
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

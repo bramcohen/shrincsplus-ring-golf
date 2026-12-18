@@ -1,0 +1,82 @@
+import Uniform2754ChainFootprintTwin0
+import Uniform2754ChainFootprintTwin1
+import Uniform2754ChainFootprintTwin2
+import Uniform2754ChainFootprintTwin3
+import Uniform2754ChainFootprintTwin4
+
+/-! Add the other output flag for transitions at the two late blocks.
+    The current menus reach at most degree seven here. For larger
+    degrees the original deck remains available. -/
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Gather.Split.Twin
+set_option maxHeartbeats 800000000
+set_option maxRecDepth 64000
+set_option exponentiation.threshold 20000000
+set_option Elab.async false
+
+noncomputable section
+
+def lookup (e l : ℕ) (h : e+l ≤ 7) :
+    { z : Line // Check 8 16 8 e l false z } :=
+  match e, l, h with
+  | 0, 0, _ => f0x0
+  | 0, 1, _ => f0x1
+  | 1, 0, _ => f1x0
+  | 0, 2, _ => f0x2
+  | 1, 1, _ => f1x1
+  | 2, 0, _ => f2x0
+  | 0, 3, _ => f0x3
+  | 1, 2, _ => f1x2
+  | 2, 1, _ => f2x1
+  | 3, 0, _ => f3x0
+  | 0, 4, _ => f0x4
+  | 1, 3, _ => f1x3
+  | 2, 2, _ => f2x2
+  | 3, 1, _ => f3x1
+  | 4, 0, _ => f4x0
+  | 0, 5, _ => f0x5
+  | 1, 4, _ => f1x4
+  | 2, 3, _ => f2x3
+  | 3, 2, _ => f3x2
+  | 4, 1, _ => f4x1
+  | 5, 0, _ => f5x0
+  | 0, 6, _ => f0x6
+  | 1, 5, _ => f1x5
+  | 2, 4, _ => f2x4
+  | 3, 3, _ => f3x3
+  | 4, 2, _ => f4x2
+  | 5, 1, _ => f5x1
+  | 6, 0, _ => f6x0
+  | 0, 7, _ => f0x7
+  | 1, 6, _ => f1x6
+  | 2, 5, _ => f2x5
+  | 3, 4, _ => f3x4
+  | 4, 3, _ => f4x3
+  | 5, 2, _ => f5x2
+  | 6, 1, _ => f6x1
+  | 7, 0, _ => f7x0
+  | 0, _+8, h => False.elim (by omega)
+  | 1, _+7, h => False.elim (by omega)
+  | 2, _+6, h => False.elim (by omega)
+  | 3, _+5, h => False.elim (by omega)
+  | 4, _+4, h => False.elim (by omega)
+  | 5, _+3, h => False.elim (by omega)
+  | 6, _+2, h => False.elim (by omega)
+  | 7, _+1, h => False.elim (by omega)
+  | _+8, _, h => False.elim (by omega)
+
+def full (A : Deck) : Deck := fun e l i o t =>
+  if h : o = false ∧ e+l ≤ 7 then get (lookup e l h.2).1 i t else A e l i o t
+
+theorem agrees {A : Deck} (a : Agrees A 8 16 8) : Agrees (full A) 8 16 8 := by
+  intro e l h i o t
+  rw [full]
+  split
+  · rename_i hv
+    have ho := hv.1
+    subst o
+    exact ((lookup e l hv.2).2 i t).trans (row_eq 8 16 8 e l i false t)
+  · exact a e l h i o t
+
+#print axioms agrees
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Gather.Split.Twin

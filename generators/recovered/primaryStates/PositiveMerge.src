@@ -1,0 +1,64 @@
+import Uniform2754ChainFootprintPositive
+import Uniform2754ChainFootprintAtSeven
+import Uniform2753Hint
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Together
+open Reentry.Paired
+noncomputable section
+set_option maxHeartbeats 2200000
+set_option maxRecDepth 26000
+
+/- At stage eight the current four prices are added to the next eight.
+   The pooled result replaces a fine row only when both summands agree. -/
+def retain (C : Switches) (s : Screen) : Switches :=
+  fun b i w => if s i w then 1 else C b i w
+
+theorem rawZero {u b n N : ℕ} {A : Deck} {B : Port.Cache} {C : Switches}
+    {P : PartialPage} (i : Bool) (w : Window) (off : C b i w = 0) :
+    (raw u b n N A B C P).kept i w =
+    (raw u b n N A B C P).other i w.k (w.x+w.y+w.z) := by
+  rw [raw,Sparse.Roll.remember_eq]
+  simp only [off,charge,Sparse.Roll.put_eq,if_true,Nat.add_assoc]
+
+theorem tieZero {s : Screen} {X : PartialPage} (i : Bool) (w : Window)
+    (miss : s i w = false) :
+    (tie s X).kept i w = (tie s X).other i w.k (w.x+w.y+w.z) := by
+  simp only [tie,Sparse.Roll.remember_eq,miss,Bool.false_eq_true,if_false]
+
+variable {u n N : ℕ} {A : Deck} {B : Port.Cache} {C : Switches}
+    {P : Fin 44 → PartialPage} {s t v : Screen}
+
+theorem pricedZero (i : Bool) (w : Window) (skip : retain C s 8 i w = 0) :
+    (priced u n N A B C P s t v).kept i w =
+    (priced u n N A B C P s t v).other i w.k (w.x+w.y+w.z) := by
+  have miss : s i w = false := by
+    cases e : s i w
+    · rfl
+    simp [retain,e] at skip
+  have off : C 8 i w = 0 := by simpa [retain,miss] using skip
+  unfold priced meet gather
+  rw [Sparse.Roll.remember_eq]
+  simp only [seedPart,tieZero i w miss,rawZero i w off]
+
+def resume (C : Switches) (s : Screen) (V : Index.Block) (n bits code : ℕ) :=
+  Index.Positive.reuse (retain C s) 8 V (Index.hinted V n bits code)
+
+theorem resumeOK {S : Sheet} {V : Index.Block}
+    (h : Checks (priced u n N A B C P s t v) S)
+    (valid : Index.Accepted V (priced u n N A B C P s t v))
+    (bits code : ℕ) : Checks (resume C s V n bits code) S := by
+  have base := Index.hintedOK h valid n bits code
+  refine ⟨?_,base.2⟩
+  intro i w
+  simp only [resume,Index.Positive.reuse]
+  split
+  · rename_i skip
+    intro x hx
+    apply h.1 i w x
+    rw [pricedZero i w skip]
+    exact Index.Positive.recovered valid.2 Index.pairRank (i,w.k,w.x+w.y+w.z) x hx
+  exact base.1 i w
+#print axioms resumeOK
+
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Together

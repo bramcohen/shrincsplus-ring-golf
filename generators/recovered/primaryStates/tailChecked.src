@@ -1,0 +1,35 @@
+import Uniform2754ChainFootprintTail7U16A
+import Uniform2754ChainFootprintTail7U16B
+import Uniform2754ChainFootprintTail7U16D
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Index.Tail7U16.Delivery
+noncomputable section
+set_option maxHeartbeats 800000000
+set_option maxRecDepth 64000
+set_option exponentiation.threshold 20000000
+set_option Elab.async false
+
+theorem completed : rangeOK V7 step 0 (V7.fine.len+V7.pool.len) = true :=
+  glue (glue (b:=V7) (P:=step) (i:=0) (d:=800) (e:=864) slice0 slice1)
+    (e:=905) slice2
+
+open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.Census
+
+theorem checked (bits : ℕ) (ha : Agrees middleDeck 7 16 2)
+    (hb : Port.Valid middleDeck 7 bank) :
+    Checks (readRows V7)
+      (Flexible.atSeven 16 7 bits C
+        (fun p => rounded 7 (Final7.terminals p) (Final7.sheets p 16))) := by
+  have agreed : Agrees upperDeck 8 16 8 :=
+    Gather.Split.Twin.agrees Gather.Split.LastEight.agrees
+  exact Flexible.Suffix.fromRows
+    (N:=8) (M:=7) (u:=16) (n:=7) (C:=C) (bits:=bits) (V:=V7)
+    (P:=Final7.terminals) (Z:=fun p=>Final7.sheets p 16)
+    (s:=mask8) (t:=mask9) (v:=mask10)
+    (Or.inl rfl) (by decide) le_rfl agreed ha
+    (Gather.Universal.Late.pool_valid agreed (by decide)) hb
+    (Final7.terminalPrices 16) tier8 tier9 tier10 completed
+
+#print axioms checked
+
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Index.Tail7U16.Delivery

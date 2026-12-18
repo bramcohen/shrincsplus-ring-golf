@@ -1,0 +1,65 @@
+import Uniform2754TransportBottomDriverOrigin
+namespace Uniform2754.Compiler
+open ShrincsGolf Finset
+open Uniform2754.Menu (Answer Label)
+open Uniform2754.Menu.Transport.QueueSite
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 1400000
+set_option maxRecDepth 7000
+set_option exponentiation.threshold 550
+
+abbrev Tape (n : ℕ) := Fin n → Answer
+
+namespace Tape
+variable {n : ℕ} (i : Fin n)
+
+def swap (p : Tape n × Answer) : Tape n × Answer :=
+  (Function.update p.1 i p.2,p.1 i)
+theorem undo : Function.Involutive (swap i) := by
+  rintro ⟨t,z⟩
+  simp [swap]
+
+theorem resample (f : Tape n → ℚ) :
+    (∑ t, f t) = ∑ t : Tape n, (∑ z : Answer, f (Function.update t i z)) / (2^256:ℚ) := by
+  have eq : (∑ p : Tape n × Answer, f (swap i p).1) = ∑ p : Tape n × Answer, f p.1 :=
+    Equiv.sum_comp (show Tape n × Answer ≃ Tape n × Answer from
+      ⟨swap i,swap i,undo i,undo i⟩) (fun p => f p.1)
+  rw [Fintype.sum_prod_type,Fintype.sum_prod_type] at eq
+  simp only [swap,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] at eq
+  rw [← sum_div,eq,← mul_sum]
+  norm_num
+
+variable {K : Type} (w : Layout K) (a : K → Accepted)
+
+def flag (p : Prop) : ℚ := if p then 1 else 0
+
+theorem raw_flag (q : Query) :
+    (∑ z : Answer, flag (protectedHit w a q z)) / (2^256:ℚ) ≤ Menu.m := by
+  simp only [flag,←sum_filter,sum_const,nsmul_eq_mul,mul_one]
+  exact raw_bound w a q
+
+theorem active_loss (s : Tape n → ℚ) (nn : ∀ t, 0 ≤ s t)
+    (stable : ∀ t z, s (Function.update t i z) = s t)
+    (hit : Tape n → Prop)
+    (predictable : ∀ t, ∃ q, ∀ z, hit (Function.update t i z) → protectedHit w a q z) :
+    (∑ t, s t * flag (hit t)) ≤ ∑ t, s t * Menu.m := by
+  rw [resample i (fun t => s t * flag (hit t))]
+  refine sum_le_sum ?_
+  intro t _
+  obtain ⟨q,h⟩ := predictable t
+  simp only [stable,←mul_sum,mul_div_assoc]
+  refine mul_le_mul_of_nonneg_left (le_trans ?_ (raw_flag w a q)) (nn t)
+  refine div_le_div_of_nonneg_right (sum_le_sum ?_) (by decide +kernel)
+  intro z _
+  unfold flag
+  split
+  · rename_i e
+    rw [if_pos (h z e)]
+  split <;> decide
+
+#print axioms active_loss
+end Tape
+end
+end Uniform2754.Compiler
+

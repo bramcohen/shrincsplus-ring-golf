@@ -1,0 +1,52 @@
+import Uniform2754OrdinaryHistoryProbeSignedBlendActual
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
+open Finset Contacts Cover Batch Paths
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+open _root_.Alias29.Digest (Ticket)
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 14000
+
+namespace Seam
+open Reentry.Partial Reentry.Partial.Flex Reentry.Partial.Flex.Wide.History2754.Witness.Repeated
+open PhysicalRanks Paired
+
+namespace Blend
+local instance : DecidableEq Probe := Classical.typeDecidableEq Probe
+variable {J X I : Type} [Fintype J] [DecidableEq J] {w : Path} {p : X → Path}
+    (j0 : J) (v : J → ℚ)
+variable (r : Ranks J) (S : Finset Probe)
+theorem invoice (tot : ∑ j,v j=1) (low : ∀ j,0 ≤ v j)
+    (L : List (Blend I p w)) (bound : reserved L)
+    (special : Blend I p w) (U : Finset Probe) :
+    realPrice v r S (special::L) U ≤
+    Signed.mix ((special::L).map fees)
+      (diff (moment j0 v (recorded w r S) U)) 0 := by
+  have dark : recorded w r S (none,j0) = ∅ :=
+    subset_empty.mp ((recordsIn w r S none j0).trans (scope (recordsFit w S)).dark.le)
+  rw [actualEval j0 v r S tot,←transform j0 v (recorded w r S) dark U (special::L)]
+  exact guardedPrice j0 v tot low (recordsFit w S) (recordsIn w r S) L bound special U
+
+variable {T : Type} [Fintype T]
+theorem pooledInvoice (tot : ∑ j,v j=1) (low : ∀ j,0 ≤ v j)
+    (m : T → ℚ) (pos : ∀ t,0 ≤ m t)
+    (target : T → Path) (ranks : T → Ranks J)
+    (L : ∀ t,List (Blend I p (target t))) (bound : ∀ t,reserved (L t))
+    (special : ∀ t,Blend I p (target t)) (U : T → Finset Probe)
+    (A : List (ℚ × ℚ)) (commonRates : ∀ t,(special t :: L t).map fees=A)
+    (rates : ∀ a ∈ A,0 ≤ a.1 ∧ 0 ≤ a.2)
+    (upper : ℕ → ℚ)
+    (cap : ∀ j, j ≤ A.length → diff (fun i => ∑ t,m t *
+      moment j0 v (recorded (target t) (ranks t) S) (U t) i) j ≤ upper j) :
+    (∑ t,m t * realPrice v (ranks t) S (special t :: L t) (U t)) ≤ Signed.mix A upper 0 := by
+  apply averagePrice A rates m pos _ (fun t => moment j0 v
+      (recorded (target t) (ranks t) S) (U t)) _ upper cap
+  intro t
+  rw [←commonRates t]
+  exact invoice j0 v (ranks t) S tot low (L t) (bound t) (special t) (U t)
+#print axioms pooledInvoice
+end Blend
+end Seam
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

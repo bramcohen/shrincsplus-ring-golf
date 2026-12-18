@@ -1,0 +1,74 @@
+import Uniform2754ChainWarmProofBulkCell
+import Uniform2754ChainWarmProofRows
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight
+open Finset Contacts Cover Batch Paths
+open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired
+open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
+open Wide.History2754.Witness.Discount Paired.History2754Arrival
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 14000
+open Polynomial _root_.Uniform2754.ChainRimPack
+
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+
+open PhysicalSum.ChainRim.PackedRow
+open PhysicalSum.ChainRim.PackedRow.MenuDP
+open PhysicalSum.ChainRim (guide)
+open PhysicalSum.ChainRim.Temperature (jointValid Current)
+
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 26000
+set_option exponentiation.threshold 65536
+open Wide.History2754.Draws
+
+namespace Bulk
+
+abbrev D3 := finalLane HistU16B8N1.catalogue (2^500)
+abbrev A3 (u : ℕ) := lanes shelf (2^500) u
+
+def tail (c v f : ℕ) :=
+  ∑ w : Mask, banded (3-c) (min (3-c) 2) fun n =>
+    if 1 < c+n then 0 else ∑ j ∈ range (v+n+1),peak n (fun t => D3 w v n t j) *
+      max 0 (bound c v n j f w.card)
+
+theorem bandMono {n t : ℕ} (ht : t ≤ n) (F G : ℕ → ℚ)
+    (h : ∀ i ≤ n,F i ≤ G i) : banded n t F ≤ banded n t G := by
+  unfold banded lift scan
+  apply sum_le_sum
+  intro a ha
+  apply mul_le_mul_of_nonneg_left _ (by unfold Cohorts.unit; positivity)
+  apply sum_le_sum
+  intro b hb
+  apply mul_le_mul_of_nonneg_left _ (by unfold Cohorts.unit; positivity)
+  apply h
+  rw [mem_range] at ha hb
+  omega
+
+def MenuChecks : Prop :=
+  (∀ d, ∀ m ∈ Bands.first d, Front d m) ∧ (∀ w,∀ i ≤ 1,Rear (lateClass w i) w)
+
+theorem tailBound (ck : MenuChecks) {c v : ℕ} (hc : c ≤ 3) (hv : v ≤ c)
+    (d : Fin 4) (m : Mask) (hm : m ∈ Bands.first d) :
+    Tight.tailCost sharedRaw.expand 3 26 d D3 c v m ≤ tail c v m.card := by
+  apply sum_le_sum
+  intro w _
+  apply bandMono (min_le_left ..)
+  intro n hn
+  have e (j) := roughBounded (j:=j) (show c+n ≤ 3 by omega) hv (ck.1 d m hm) (fun h => ck.2 w _ h)
+  rw [if_pos (show n < 26 by omega)]
+  split
+  · rename_i t
+    apply le_of_eq
+    apply sum_eq_zero
+    intro j _
+    have z := e j
+    rw [bound,if_pos t] at z
+    rw [max_eq_left z,mul_zero]
+  apply sum_le_sum
+  intro j _
+  exact mul_le_mul_of_nonneg_left (max_le_max le_rfl (e j)) (peakNN ..)
+
+#print axioms tailBound
+theorem testTail : tail 1 1 1 ≤ 1 := by decide +kernel

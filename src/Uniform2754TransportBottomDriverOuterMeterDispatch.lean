@@ -1,0 +1,62 @@
+import Uniform2754TransportBottomDriverOuterMeterStamp
+namespace Uniform2754.Compiler.Tape
+open ShrincsGolf OracleComp OracleSpec
+open _root_.Alias29.Contest
+open Uniform2754.Menu (Label Extra)
+open Uniform2754.Menu.Transport
+set_option linter.constructorNameAsVariable false
+open Uniform2754.Menu.Transport.QueueSite
+open Uniform2754.Menu.Transport.QueueSite.Layout
+open Uniform2754.Menu.Transport.QueueSite.Layout.Bottom.Active
+open Uniform2754.Calls (Width)
+open Uniform2754.Calls.Wire (Place)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins execute)
+open scoped Classical
+open Finset
+noncomputable section
+set_option maxHeartbeats 1600000
+set_option maxRecDepth 9000
+set_option exponentiation.threshold 10000
+set_option backward.isDefEq.respectTransparency false
+open Short2755 Short2755.Primary Short2755.Primary.RootGame
+open Short2755.Primary.RootGame.Alias29.External
+open Projection Stopped Stopped.Reader
+open _root_.Alias29.TableRun
+open Windows RateAudit Counter92
+open ShrincsGolfCandidate.Bgs4.Ext2899.R97
+open OracleComp.EvalDist
+open scoped ENNReal
+namespace Outer
+namespace Joint
+namespace Services
+attribute [local irreducible] frame opening
+structure Dispatch (Q : ℕ) where
+  select : Table → Mask → Network
+  exterior : ∀ R U, (∀ l, ¬LocalKey l → U l = R l) → ∀ k, select U k = select R k
+  consistent : ∀ R U, (∀ l, ¬LocalKey l → U l = R l) → ∀ k,
+    (select R k).seen Q U = (select R (fun _ => False)).seen Q U
+namespace Dispatch
+variable {Q : ℕ} (x : Dispatch Q)
+def status (R : Table) := (x.select R (fun _ => False)).seen Q
+def applyAt (U : Table) := x.select U (x.status U U)
+theorem uniform (R : Table) (k : Mask) (U : Table)
+    (mem : U ∈ chunk x.status R k) : x.applyAt U = x.select R k := by
+  simp only [chunk,sliceGood,mem_filter,status,surroundings_mem] at mem
+  unfold applyAt status
+  simp only [x.exterior R U mem.1,mem.2]
+variable (g : DigGame) (r : Starts) (h : DigTab)
+theorem exact_mask (R : Table) (k : Mask) :
+    let v := x.select R k
+    accepted R (v.observed Q g r h) (v.cells g r h) k = chunk x.status R k := by
+  ext U
+  simp only [accepted,chunk,sliceGood,mem_filter,status,surroundings_mem]
+  exact and_congr_right (fun hU => by rw [Network.seen_same,x.consistent R U hU])
+def tag (U : Table) := (x.applyAt U).tag Q g r h U
+#print axioms uniform
+#print axioms exact_mask
+end Dispatch
+end Services
+end Joint
+end Outer
+end
+end Uniform2754.Compiler.Tape

@@ -1,0 +1,104 @@
+import Uniform2754ChainFootprintMeetDates
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Together
+noncomputable section
+set_option maxHeartbeats 800000
+set_option maxRecDepth 64000
+set_option exponentiation.threshold 20000000
+set_option Elab.async false
+
+/-! One bit per residue. A collision only causes the ordinary lookup to
+    run. We prove that a zero bit rules out each of the four fine prices. -/
+abbrev Screen := Bool → Window → Bool
+
+def seen (mask : ℕ) (i : Bool) (p : Window) :=
+  ((mask >>> (Index.rank (i,p) % 4093)) % 2) == 1
+
+def Covers (mask : Screen) (P : PartialPage) :=
+  ∀ i p, mask i p = false → P.kept i p = none
+
+def includes (mask : Screen) (F : Fine) :=
+  F.all fun x => mask x.1 x.2.1
+
+theorem covers {mask : Screen} {F : Fine} {G : Pool} (h : includes mask F = true) :
+    Covers mask (fromRows F G) := by
+  intro i p miss
+  change fineFind i p F = none
+  rw [includes,List.all_eq_true] at h
+  induction F with
+  | nil => rfl
+  | cons v xs ih =>
+    rcases v with ⟨a,w,z⟩
+    have hit : mask a w = true := h (a,w,z) (List.mem_cons_self ..)
+    rw [fineFind]
+    split
+    · rename_i eq
+      rcases eq with ⟨rfl,rfl⟩
+      exact False.elim (Bool.false_ne_true (miss.symm.trans hit))
+    exact ih (fun x hx => h _ (List.mem_cons_of_mem _ hx))
+
+def tie (mask : Screen) (X : PartialPage) :=
+  let Y := Sparse.Roll.remember X
+  Sparse.Roll.remember {
+    kept := fun i p =>
+      if mask i p then X.kept i p else Y.other i p.k (p.x+p.y+p.z)
+    other := X.other }
+
+def seedPart (n p : ℕ) (mask : Screen) (q : ℕ → ℕ) (P : Fin 44 → PartialPage) :=
+  tie mask (collect q 4 (fun j => allowRounded n (P (Lanes.date p j))))
+
+theorem tie_eq (mask : Screen) (X : PartialPage)
+    (ok : ∀ i p, mask i p = false → X.kept i p = X.other i p.k (p.x+p.y+p.z)) :
+    tie mask X = X := by
+  simp only [tie,Sparse.Roll.remember_eq]
+  apply pagesEq
+  · intro i w
+    change (if mask i w then X.kept i w else X.other i w.k (w.x+w.y+w.z)) = X.kept i w
+    cases h : mask i w with
+    | true => rfl
+    | false => exact (ok i w h).symm
+  · intros; rfl
+
+theorem omitted {P : PartialPage} {i : Bool} {w : Window}
+    (n : ℕ) (miss : P.kept i w = none) :
+    (allowRounded n P).kept i w = (allowRounded n P).other i w.k (w.x+w.y+w.z) := by
+  change (if (P.kept i w).isSome then P.kept i w else _) = _
+  rw [miss]
+  rfl
+
+theorem seed_eq (n p : ℕ) (mask : Screen) (q : ℕ → ℕ) (P : Fin 44 → PartialPage)
+    (ok : ∀ j < 4, Covers mask (P (Lanes.date p j))) :
+    seedPart n p mask q P = collect q 4 (fun j => allowRounded n (P (Lanes.date p j))) := by
+  apply tie_eq
+  intro i w h
+  apply Blend.series_congr
+  intro j hj
+  exact congrArg (times (q j)) (omitted n (ok j hj i w h))
+
+def priced (u n N : ℕ) (A : Deck) (B : Port.Cache) (C : Switches)
+    (P : Fin 44 → PartialPage) (s t v : Screen) :=
+  meet u n N A B C
+    (seedPart n 32 s (fun _ => 1) P)
+    (seedPart n 36 t (weight (Lanes.width n) 8) P)
+    (seedPart n 40 v (weight (Lanes.width n) 4) P)
+
+theorem priced_eq (u n N : ℕ) (A : Deck) (B : Port.Cache) (C : Switches)
+    (P : Fin 44 → PartialPage) (s t v : Screen)
+    (lowOK : ∀ j < 4, Covers s (P (Lanes.date 32 j)))
+    (midOK : ∀ j < 4, Covers t (P (Lanes.date 36 j)))
+    (topOK : ∀ j < 4, Covers v (P (Lanes.date 40 j))) :
+    priced u n N A B C P s t v =
+      bridge u n N A B C (allowRounded n ∘ P) dozen := by
+  let H := allowRounded n ∘ P
+  have left : seedPart n 32 s (fun _ => 1) P = start H :=
+    seed_eq n 32 s _ P lowOK
+  have middle : seedPart n 36 t (weight (Lanes.width n) 8) P = first n H :=
+    seed_eq n 36 t _ P midOK
+  have right : seedPart n 40 v (weight (Lanes.width n) 4) P = upper n H := by
+    rw [upper,batchPage,Sparse.Roll.remember_eq]
+    exact seed_eq n 40 v _ P topOK
+  exact (congr (congr (congrArg (meet u n N A B C) left) middle) right).trans
+    (meet_eq u n N A B C H)
+
+#print axioms priced_eq
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Together

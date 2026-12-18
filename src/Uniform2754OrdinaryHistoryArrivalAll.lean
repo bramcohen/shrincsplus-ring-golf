@@ -1,0 +1,45 @@
+import Uniform2754OrdinaryHistoryArrivalLast
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754
+open Contacts Batch Finset Partial.Flex.Wide.History2754.Witness
+open Partial.Flex.Wide.History2754.Witness.Discount Paired.History2754Arrival
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2300000
+set_option maxRecDepth 13000
+
+def limitedLayers (C : Costs) (cut : ℕ) (z : ℚ) : Rates := fun k i =>
+  let n := i.val+1
+  if n ≤ 2 then 0 else
+  ∑ j : Fin 44, if h : covers j then
+    let d : Fin 4 := ⟨j.val-28,by unfold covers at h;omega⟩
+    Load.unitCap k * limited (Event.width k) cut z d (C k n d)
+    else 0
+
+theorem limitedWhole (C : Costs) (p : priced C) (cut : ℕ) {z : ℚ} (hz : 1 ≤ z) :
+    smallBill deepRate ≤ tableCost (limitedLayers C cut z) + tableCost otherLayers := by
+  apply (wholeBill C p).trans
+  apply add_le_add _ le_rfl
+  apply tableMono
+  intro k i
+  unfold fourLayers limitedLayers
+  dsimp only
+  split
+  · exact le_rfl
+  apply sum_le_sum
+  intro j _
+  split
+  · apply mul_le_mul_of_nonneg_left _ (Load.capPos k)
+    exact limitedBound (widthOK k) (by rw [Fintype.card_fin];omega) cut hz _ _
+  exact le_rfl
+
+theorem limitedPooled (choose : Guide) (cut : ℕ) {z x y : ℚ} (hz : 1 ≤ z)
+    (new : tableCost (limitedLayers (bucketComputed choose) cut z) ≤ x/10^6)
+    (rest : tableCost otherLayers ≤ y/10^6) :
+    smallBill deepRate ≤ (x+y)/10^6 := by
+  rw [add_div]
+  exact (limitedWhole _ (bucketComputedPrices choose) cut hz).trans (add_le_add new rest)
+
+#print axioms limitedWhole
+#print axioms limitedPooled
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

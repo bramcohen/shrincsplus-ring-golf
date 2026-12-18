@@ -1,0 +1,63 @@
+import Uniform2754ChainLateProofClass
+import Uniform2754ChainLateProofLeaf
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount
+open Cover Finset Contacts Batch Paired Return.OrbitBill
+open _root_.Alias29.Digest (Ticket)
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 15000
+variable {k : Fin 3} {n j h : ℕ} {A : Ticket → Bucket n → Prop}
+
+theorem frame_eq (k : Fin 3) (hj : j < 46) {a : ℕ} (ha : j+1 ≤ a)
+    (x : Ticket) (d : Bits n) : firstFrame k (Wide.replace x a d) j = firstFrame k x j := by
+  have ht : (Event.path k (Wide.replace x a d)).dir j = (Event.path k x).dir j :=
+    Wide.before x a d ha hj
+  rw [firstFrame,firstFrame,Sibling,Sibling,ht,Wide.start k x a d (by omega : j ≤ a) (by omega)]
+
+def eligible (k : Fin 3) (j h : ℕ) (s : Finset ℕ) (A : Ticket → Bucket n → Prop)
+    (b : Bucket n) (x : Ticket) := ∃ m ∈ s, bySize k x j h m (A x) b
+
+theorem eligibleExposed (hj : j < 46) (s : Finset ℕ) (b : Bucket n)
+    (seen : Exposed k (j+1) (fun x => A x b)) :
+    Exposed k (j+1) (eligible k j h s A b) := by
+  rintro a ha z x d ⟨m,hm,u,xs,e,l⟩
+  refine ⟨m,hm,seen a ha z x d u,xs,?_,l⟩
+  rw [realization,frame_eq k hj ha]
+  exact e
+
+theorem afterLeaf (hj : j < 46) (hh : h ≤ 11) (c : Fin 9)
+    (seen : ∀ b, Exposed k (j+1) (fun x => A x b))
+    (needed : ∀ b x, completeClass j h hh c k n b x → A x b)
+    (F : Ticket → ℕ → ℚ)
+    (pay : ∀ x m, m ∈ sizes n h c → probability (bySize k x j h m (A x)) ≤ F x m) :
+    occurrenceCost (completeClass j h hh c) k n ≤
+      Load.unitCap k * (avg (fun x => ∑ m ∈ sizes n h c, F x m) * leafFactor n (j+1)) := by
+  let s := sizes n h c
+  let E := eligible k j h s A
+  have cap (b : Bucket n) :
+      probability (fun x => completeClass j h hh c k n b x) ≤ probability (E b) * leafFactor n (j+1) := by
+    apply leaf b (eligibleExposed hj s b (seen b)) hj
+    intro x e
+    let xs := selected k n j h hh x b
+    have a : realization k x j h b xs := by
+      unfold xs selected
+      rw [dif_pos e.1]
+      exact (physicalShapes k n j h x b e.1 hh).choose_spec.1
+    exact ⟨⟨xs.length,mem_filter.mpr ⟨mem_Icc.mpr
+      ⟨(counted k n j h hh x b c e).1,atMostLoad a hh⟩,e.2,capacity a hh⟩,
+      needed b x e,xs,a,rfl⟩,e.1.1.1.2⟩
+  rw [occurrenceCost,avgTimes]
+  apply mul_le_mul_of_nonneg_left _ (Load.capPos k)
+  refine (avgMono cap).trans ?_
+  simp_rw [mul_comm (probability _),avgTimes]
+  rw [mul_comm (avg _)]
+  apply mul_le_mul_of_nonneg_left _ (by unfold leafFactor; positivity)
+  unfold probability
+  rw [swapAvg (fun b x => Masks.ind (E b x))]
+  apply avgMono
+  intro x
+  exact bucketUnion _ s (fun m => bySize k x j h m (A x)) (F x) (fun b e => e) (pay x)
+#print axioms afterLeaf
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount

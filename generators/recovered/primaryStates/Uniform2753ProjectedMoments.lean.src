@@ -1,0 +1,21 @@
+import Uniform2754ChainLateProofCensus
+/-! Shared numerical moment hypothesis for the projected and open late charges.
+
+`MomentBound D M` bounds the degree-d moment of the actual census at every width, load 7–28,
+date in D and degree up to the load. It mentions no profile bound per cell and no CH17 or CH18
+definition. CH17 uses D = Icc 32 39 and CH18 uses {32,33}. -/
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
+open Contacts Batch Finset Return.OrbitBill
+open scoped Classical
+noncomputable section
+
+def MomentBound (D : Finset ℕ) (M : Fin 3 → ℕ → ℕ → ℕ → ℚ) : Prop :=
+  ∀ (k : Fin 3) (q p d : ℕ) (hq : 0 < q) (hp : p < 44), 7 ≤ q → q ≤ 28 → p ∈ D → d ≤ q →
+    total (grid q) (census k hq hp) k q p d ≤ M k q p d
+
+theorem MomentBound.mono {D D' : Finset ℕ} {M : Fin 3 → ℕ → ℕ → ℕ → ℚ}
+    (h : MomentBound D M) (sub : D' ⊆ D) : MomentBound D' M :=
+  fun k q p d hq hp lo hi m hd => h k q p d hq hp lo hi (sub m) hd
+
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

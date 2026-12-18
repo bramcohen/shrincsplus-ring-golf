@@ -1,0 +1,81 @@
+import Uniform2754ChainPrefixProofShortBook
+import Uniform2754ChainRepairGapClipSingle
+import Uniform2754ChainRepairGapClipGrow
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix
+open Contacts Paths Finset Batch
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2500000
+set_option maxRecDepth 10000
+variable {n : ℕ}
+
+
+namespace Mixed.Ending
+open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
+variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
+    {f : Bits 4} {w : Window}
+
+
+
+
+variable {Y : Pay}
+
+
+open _root_.Alias29.Radix
+variable {N : ℕ}
+
+def diffAt (F : Bool → ℕ → ℕ) (j : ℕ) : ℚ :=
+  (digit F false j:ℚ) - (digit F true j:ℚ)
+
+theorem diffLe (F : Bool → ℕ → ℕ) (j : ℕ) : diffAt F j ≤ valueAt F j := by
+  unfold diffAt valueAt
+  by_cases h : digit F true j ≤ digit F false j
+  · rw [Nat.cast_sub h]
+  rw [Nat.sub_eq_zero_of_le (le_of_not_ge h),Nat.cast_zero,sub_nonpos]
+  exact_mod_cast le_of_not_ge h
+
+theorem alwaysSeries (hb : 2≤b.val) (hc : c<4) (i : Bool)
+    {k e l : ℕ} (h : k+e+l ≤ N) :
+    splitSeries N b c u k i (fun j => if j then l else e)
+      (fun flag j => diffAt (pair b c k e l i flag) j.val / denominator b.val (k+e+l)) := by
+  intro flag t
+  let p := fun j : Bool => if j then l else e
+  let F := pair b c k e l i flag
+  have eq (q : Bool) : unsigned b c u k i p flag q = F q := by
+    funext R
+    exact sumBits b c u k p R i flag q hb hc
+  have part (q : Bool) :
+      (unsigned b c u k i p flag q t.val:ℚ) =
+        ∑ s : Fin (N+1), (digit F q s.val:ℚ)*(t.val:ℚ)^s.val := by
+    have hp := (unsignedDegree b c u k i p flag q).weaken h
+    rw [eq] at hp ⊢
+    have z : F q 1 < size F := by unfold size;cases q <;> omega
+    rw [hp.read z,←Fin.sum_univ_eq_sum_range]
+    rfl
+  rw [panelPartialEq,unsignedDiff,Int.cast_sub,Int.cast_natCast,Int.cast_natCast,
+    part false,part true,←sum_sub_distrib,sum_div]
+  apply sum_congr rfl
+  intro j _
+  rw [←sub_mul,div_mul_eq_mul_div]
+  rfl
+
+theorem invoiceLe {k : ℕ} {i : Bool} (J : TailTable) (D : ℕ)
+    (hb : 2≤b.val) (hc : c<4)
+    (e l : ℕ) (hl : k+e+l ≤ N) :
+    quoteEnd (canonical N (bill J D)) b c u k i e l ≤
+    (contracted J (library N b c k i) k e l:ℚ)/denominator b.val (k+e+l)/D := by
+  have eq := splitPrice (fun o a s => (J o a s : ℚ)/D) b c u k i
+    (fun j => if j then l else e) _ (alwaysSeries (u:=u) hb hc i hl) hl
+  rw [quoteEnd,readScan,bill,eq]
+  apply max_le (by positivity)
+  simp only [contracted,Nat.cast_sum,Nat.cast_mul,sum_div,Bool.false_eq_true,↓reduceIte]
+  refine sum_le_sum fun o _ => sum_le_sum fun s _ => ?_
+  refine le_trans (mul_le_mul_of_nonneg_right
+    (div_le_div_of_nonneg_right (diffLe _ _) (by positivity)) (by positivity)) ?_
+  unfold library
+  exact le_of_eq (by ring)
+
+#print axioms invoiceLe
+end Mixed.Ending
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

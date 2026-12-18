@@ -1,0 +1,46 @@
+import Uniform2754ChainWarmProofTraceQuote
+namespace WarmCore.Slice16B7Q16
+set_option maxHeartbeats 100000000
+set_option maxRecDepth 30000
+set_option exponentiation.threshold 32768
+
+def family := check book16_7_0 book16_7_2
+def r0 : Row := warmRow 16 7 16 0
+theorem p0 : rowOK family 16 0 r0 = true := by decide +kernel
+def r1 : Row := warmRow 16 7 16 1
+theorem p1 : rowOK family 16 1 r1 = true := by decide +kernel
+def r2 : Row := warmRow 16 7 16 2
+theorem p2 : rowOK family 16 2 r2 = true := by decide +kernel
+def r3 : Row := warmRow 16 7 16 3
+theorem p3 : rowOK family 16 3 r3 = true := by decide +kernel
+def r4 : Row := warmRow 16 7 16 4
+theorem p4 : rowOK family 16 4 r4 = true := by decide +kernel
+def r5 : Row := warmRow 16 7 16 5
+theorem p5 : rowOK family 16 5 r5 = true := by decide +kernel
+def r6 : Row := warmRow 16 7 16 6
+theorem p6 : rowOK family 16 6 r6 = true := by decide +kernel
+def r7 : Row := warmRow 16 7 16 7
+theorem p7 : rowOK family 16 7 r7 = true := by decide +kernel
+def r8 : Row := warmRow 16 7 16 8
+theorem p8 : rowOK family 16 8 r8 = true := by decide +kernel
+def r9 : Row := warmRow 16 7 16 9
+theorem p9 : rowOK family 16 9 r9 = true := by decide +kernel
+def r10 : Row := warmRow 16 7 16 10
+theorem p10 : rowOK family 16 10 r10 = true := by decide +kernel
+def r11 : Row := warmRow 16 7 16 11
+theorem p11 : rowOK family 16 11 r11 = true := by decide +kernel
+def r12 : Row := warmRow 16 7 16 12
+theorem p12 : rowOK family 16 12 r12 = true := by decide +kernel
+def r13 : Row := warmRow 16 7 16 13
+theorem p13 : rowOK family 16 13 r13 = true := by decide +kernel
+def r14 : Row := warmRow 16 7 16 14
+theorem p14 : rowOK family 16 14 r14 = true := by decide +kernel
+def r15 : Row := warmRow 16 7 16 15
+theorem p15 : rowOK family 16 15 r15 = true := by decide +kernel
+def r16 : Row := warmRow 16 7 16 16
+theorem p16 : rowOK family 16 16 r16 = true := by decide +kernel
+def sheet : Sheet := (put 16 r16 (put 15 r15 (put 14 r14 (put 13 r13 (put 12 r12 (put 11 r11 (put 10 r10 (put 9 r9 (put 8 r8 (put 7 r7 (put 6 r6 (put 5 r5 (put 4 r4 (put 3 r3 (put 2 r2 (put 1 r1 (put 0 r0 (fun _ _ => 0))))))))))))))))))
+theorem bounds : layerOK (check book16_7_0 book16_7_2) 16 sheet := by
+  unfold layerOK sheet
+  exact (addOK p16 (addOK p15 (addOK p14 (addOK p13 (addOK p12 (addOK p11 (addOK p10 (addOK p9 (addOK p8 (addOK p7 (addOK p6 (addOK p5 (addOK p4 (addOK p3 (addOK p2 (addOK p1 (addOK p0 (nilOK _ _))))))))))))))))))
+#print axioms bounds

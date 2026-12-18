@@ -1,0 +1,100 @@
+import Uniform2754ChainFootprintThrough
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Together
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 64000
+set_option exponentiation.threshold 20000000
+set_option Elab.async false
+
+theorem pagesEq {X Y : PartialPage}
+    (f : ∀ i p, X.kept i p = Y.kept i p)
+    (g : ∀ i k r, X.other i k r = Y.other i k r) : X = Y := by
+  cases X; cases Y
+  exact congrArg₂ PartialPage.mk (funext fun i => funext (f i))
+    (funext fun i => funext fun k => funext (g i k))
+
+def weight (w m j : ℕ) := (1 <<< (w*j)) + (1 <<< (w*m))
+
+theorem weight_ne (w m j : ℕ) : weight w m j ≠ 0 := by
+  simp only [weight,Nat.shiftLeft_eq,one_mul]
+  exact Nat.ne_of_gt (Nat.add_pos_left (Nat.pow_pos (by decide)) _)
+
+def reduce (D w m : ℕ) (q : ℕ → ℕ) (h : Cell) : Cell :=
+  match h with
+  | none => none
+  | some z =>
+    if z < (1 <<< (w*(m+1))) then
+      series (fun j => times (q j) (some (Packed.upward (Index.digit w z j) D))) m
+    else none
+
+def readAt (D w m j : ℕ) (h : Cell) :=
+  raiseValue D (Lanes.takeDigit w m j h)
+
+theorem reduce_eq (D w m : ℕ) (q : ℕ → ℕ) (h : Cell)
+    (pos : 0 < m) (nz : ∀ j, q j ≠ 0) :
+    reduce D w m q h =
+      series (fun j => times (q j) (readAt D w m j h)) m := by
+  obtain ⟨r,rfl⟩ := Nat.exists_eq_succ_of_ne_zero pos.ne'
+  have empty (x : Cell) : add x (times (q r) none) = none := by
+    cases x <;> simp [times,nz,add]
+  cases h with
+  | none =>
+    rw [series]
+    exact (empty _).symm
+  | some z =>
+    by_cases lim : z < 1 <<< (w*(r.succ+1))
+    · simp only [reduce,readAt,Lanes.takeDigit,if_pos lim]
+      rfl
+    · simp only [reduce,readAt,Lanes.takeDigit,if_neg lim]
+      rw [series]
+      exact (empty _).symm
+
+def raw (u b n N : ℕ) (A : Deck) (B : Port.Cache) (C : Switches) (P : PartialPage) :
+    PartialPage := Sparse.Roll.remember {
+  kept := fun i p => if p.k+p.x+p.y+p.z ≤ n then
+    charge u b n N A B P p i (C b i p) else none
+  other := fun i k r => if k+r ≤ n then
+    Port.packedPool u b n N A B P k r i 0 else none }
+
+def view (D w m j : ℕ) (R : PartialPage) : PartialPage :=
+  ⟨fun i p => readAt D w m j (R.kept i p),
+    fun i k r => readAt D w m j (R.other i k r)⟩
+
+theorem view_raw (u b n N : ℕ) (A : Deck) (B : Port.Cache) (C : Switches)
+    (w m : ℕ) (F : ℕ → PartialPage) (j : ℕ) :
+    view (Packed.scale u b n 1) w m j (raw u b n N A B C (batchPage w m F)) =
+      page u b n N A B C w m F j := by
+  rw [raw,Sparse.Roll.remember_eq,page,Sparse.Roll.remember_eq]
+  apply pagesEq
+  · intro i p
+    simp only [view]
+    split <;> rfl
+  · intro i k r
+    simp only [view]
+    split <;> rfl
+
+def collect (q : ℕ → ℕ) (m : ℕ) (F : ℕ → PartialPage) : PartialPage :=
+  ⟨fun i p => series (fun j => times (q j) ((F j).kept i p)) m,
+    fun i k r => series (fun j => times (q j) ((F j).other i k r)) m⟩
+
+def gather (D w m : ℕ) (q : ℕ → ℕ) (X R : PartialPage) : PartialPage :=
+  Sparse.Roll.remember ⟨fun i p => add (X.kept i p) (reduce D w m q (R.kept i p)),
+    fun i k r => add (X.other i k r) (reduce D w m q (R.other i k r))⟩
+
+theorem gather_eq (u b n N : ℕ) (A : Deck) (B : Port.Cache) (C : Switches)
+    (w m : ℕ) (F : ℕ → PartialPage) (q : ℕ → ℕ) (X : PartialPage)
+    (pos : 0 < m) (nz : ∀ j, q j ≠ 0) :
+    gather (Packed.scale u b n 1) w m q X (raw u b n N A B C (batchPage w m F)) =
+      plus X (collect q m (page u b n N A B C w m F)) := by
+  rw [gather,Sparse.Roll.remember_eq]
+  have pages := funext (view_raw u b n N A B C w m F)
+  rw [←pages]
+  apply pagesEq
+  · intro i p
+    simp only [plus,collect,view,reduce_eq _ _ _ _ _ pos nz]
+  · intro i k r
+    simp only [plus,collect,view,reduce_eq _ _ _ _ _ pos nz]
+
+#print axioms gather_eq
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Together

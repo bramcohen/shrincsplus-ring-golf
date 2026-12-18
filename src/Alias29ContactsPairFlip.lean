@@ -1,0 +1,44 @@
+import Alias29ContactsBits
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired
+open Contacts Finset
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 650000
+set_option maxRecDepth 7000
+
+abbrev Changes := Fin 11 → Bits 4
+def takeChanges (x : Bits 44 × Bool) : Changes × Bool :=
+  (fun b i =>
+    let t := 4*b.val+i.val
+    if e : 0<t then (x.1 ⟨t-1,by unfold t;omega⟩ != x.1 ⟨t,by unfold t;omega⟩)
+    else x.2,x.1 43)
+
+theorem changesInj : Function.Injective takeChanges := by
+  intro x y h
+  have d := congrArg Prod.snd h
+  change x.1 43=y.1 43 at d
+  have step (t : ℕ) (ht : t < 44) (l : 0<t) :
+      (x.1 ⟨t-1,by omega⟩ != x.1 ⟨t,ht⟩) = (y.1 ⟨t-1,by omega⟩ != y.1 ⟨t,ht⟩) := by
+    let b : Fin 11 := ⟨t/4,by omega⟩
+    let i : Fin 4 := ⟨t%4,by omega⟩
+    have k : 4*b.val+i.val=t := by simp [b,i];omega
+    have v := congrFun (congrFun (congrArg Prod.fst h) b) i
+    simp only [takeChanges,k,dif_pos l] at v
+    exact v
+  have a (n : ℕ) (hn : n≤43) :
+      x.1 ⟨43-n,by omega⟩ = y.1 ⟨43-n,by omega⟩ := by
+    induction n with
+    | zero => exact d
+    | succ n ih =>
+      have v := step (43-n) (by omega) (by omega)
+      simp only [ih (by omega),show 43-n-1=43-(n+1) by omega] at v
+      generalize y.1 ⟨43-n,by omega⟩ = z at v
+      cases z <;> simpa using v
+  refine Prod.ext ?_ ?_
+  · funext i
+    simpa only [Nat.sub_sub_self (show i.val≤43 by omega)] using a (43-i.val) (by omega)
+  exact congrFun (congrFun (congrArg Prod.fst h) 0) 0
+
+#print axioms changesInj
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired

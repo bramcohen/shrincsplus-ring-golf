@@ -1,0 +1,13 @@
+import Uniform2754PairedHighDuoKernel
+import Uniform2754PairedHighQ30B3Data
+import Uniform2754PairedHighQ30B4Data
+namespace Alias29.PairLite.Tape.P2Kernel.Tile.Q30B3
+set_option maxHeartbeats 460000000
+set_option maxRecDepth 96000
+set_option exponentiation.threshold 1100000
+theorem t5f1 : Mass.checkFast 16 3 Q30B4.output tails 5 1 8 18 = true := by decide +kernel
+theorem t5f2 : Mass.checkFast 16 3 Q30B4.output tails 5 2 8 18 = true := by decide +kernel
+theorem pair5 : checkPair 16 3 30 8 Q30B4.output output tails 5 = true := by decide +kernel
+#print axioms pair5
+#print axioms t5f2
+end Alias29.PairLite.Tape.P2Kernel.Tile.Q30B3

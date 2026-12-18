@@ -1,0 +1,104 @@
+import Uniform2754ChainRepairVisibility
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
+open Finset Contacts Cover Batch
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+open _root_.Alias29.Digest (Ticket)
+open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
+open Reentry.Partial Reentry.Partial.Flex Reentry.Partial.Flex.Wide.Repair
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2800000
+set_option maxRecDepth 10000
+variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
+
+variable {q z : ℕ} {b : Bucket n}
+abbrev OrderedOffers (n : ℕ) := Wide.Repair.Offer (Fin n) × Wide.Repair.Offer (Fin n)
+
+def paidHere (k : Fin 3) (x : Ticket) (b : Bucket n) (s : ℕ) (ys : Wide.Repair.Offer (Fin n)) :=
+  Wide.Repair.direct k b x s ∪ (ys.flatten.map Prod.fst).toFinset
+private theorem supportVisible {H : Type} [Fintype H] [DecidableEq H]
+    (a : H → Contacts.Path) (w : Contacts.Path)
+    (l : B ≤ s) (h : s+4≤36) (ys : Wide.Repair.Offer H)
+    (v : ∀ xs ∈ ys, Wide.Repair.occurs s a w xs) (i : H)
+    (m : i ∈ Wide.busy a w s ∪ (ys.flatten.map Prod.fst).toFinset) :
+    visible B w (a i) := by
+  rcases mem_union.mp m with u|u
+  · exact directVisible l h (mem_filter.mp u).2
+  obtain ⟨⟨j,t⟩,ht,e⟩ := List.mem_map.mp (List.mem_toFinset.mp u)
+  change j=i at e
+  subst j
+  obtain ⟨xs,xm,tm⟩ := List.mem_flatten.mp ht
+  exact stampVisible l h (t:=t) (v xs xm (i,t) tm)
+
+theorem paidVisible (l : B ≤ s) (h : s+4≤36) {ys : Wide.Repair.Offer (Fin n)}
+    (v : Wide.Repair.fits q z k b x s ys) {i : Fin n} (m : i ∈ paidHere k x b s ys) :
+    visible B (Event.path k x) (Event.path k (b i)) :=
+  supportVisible (Event.path k ∘ b) (Event.path k x) l h ys v.2 i m
+
+def used (B : ℕ) (k : Fin 3) (x : Ticket) (b : Bucket n) (T : Finset (Fin n)) (ys : OrderedOffers n) :=
+  T ∪ paidHere k x b 32 ys.2 ∪ (if B=28 then paidHere k x b 28 ys.1 else ∅)
+def viable (q z B : ℕ) (k : Fin 3) (x : Ticket) (b : Bucket n) (ys : OrderedOffers n) :=
+  Wide.Repair.fits q z k b x 32 ys.2 ∧
+    if B=28 then Wide.Repair.fits q z k b x 28 ys.1 else ys.1=[]
+def shares (q z B : ℕ) (k : Fin 3) (x : Ticket) (b : Bucket n) (ys : OrderedOffers n) :=
+  (if B=28 then Wide.Repair.charge q z k b x 28 ys.1 else 1) * Wide.Repair.charge q z k b x 32 ys.2
+
+theorem viablePays (h : Event.regular k b x) (hq : n ≤ q) (v : Wave.valid q z) :
+    Wide.Repair.Pays (viable q z B k x b) (shares q z B k x b) := by
+  have nn : Fintype.card (Fin n) ≤ q := by simpa
+  by_cases eq : B=28
+  · obtain ⟨L,lv,p⟩ := Wide.Repair.joint h nn v
+    refine ⟨L,?_,?_⟩
+    · intro i hi
+      obtain ⟨⟨a,b⟩,c⟩ := lv i hi
+      exact ⟨⟨b,by rw [if_pos eq];exact a⟩,by rw [shares,if_pos eq];exact c⟩
+    simpa only [shares,if_pos eq] using p
+  obtain ⟨L,lv,p⟩ := Wide.Repair.regular h nn v 32 (by decide)
+  let f : Wide.Repair.Offer (Fin n) → OrderedOffers n := fun i => ([],i)
+  have inj : Function.Injective f := fun _ _ e => congrArg Prod.snd e
+  refine ⟨L.image f,?_,?_⟩
+  · intro i hi
+    obtain ⟨j,hj,rfl⟩ := mem_image.mp hi
+    exact ⟨⟨(lv j hj).1,by simp [eq,f]⟩,by simpa [shares,f,eq] using (lv j hj).2⟩
+  rw [sum_image inj.injOn]
+  simpa [shares,f,eq] using p
+
+namespace Plan
+variable {j : ℕ} {i : Fin 63} {y : ℤ} {xs : Demand n} {s : Finset Spot}
+variable (d : Plan n k r j i y xs)
+theorem extractPaid (l : B=28 ∨ B=32) (p : d.permit s x b) (hq : n ≤ q)
+    (v : Wave.valid q z) :
+    ∃ (a : ↥s ↪ Fin n) (T : Finset (Fin n)), essential 36 k x b T ∧
+      Wide.Repair.Pays (fun ys => viable q z B k x b ys ∧ ∃ u, d.paid B x b (used B k x b T ys) u a)
+        (shares q z B k x b) := by
+  obtain ⟨h,a,ha⟩ := d.serveFull p
+  obtain ⟨T,t,e⟩ := minimal (B:=36) h
+  obtain ⟨L,lv,sm⟩ := viablePays (B:=B) h hq v
+  refine ⟨a,T,e,L,?_,sm⟩
+  intro ys hy
+  obtain ⟨u,c⟩ := lv ys hy
+  have val (j) (hj : j ∈ used B k x b T ys) :
+      visible B (Event.path k x) (Event.path k (b j)) := by
+    rcases mem_union.mp hj with h₁|h₁
+    · rcases mem_union.mp h₁ with z|z
+      · exact continueVisible (by omega) e j z
+      exact paidVisible (by omega) (by decide) u.1 z
+    have r := u.2
+    split at h₁
+    · rename_i eq
+      rw [if_pos eq] at r
+      exact paidVisible eq.le (by decide) r h₁
+    simp at h₁
+  have aux (j : Fin n) : ∃ w,j ∈ used B k x b T ys →
+      allowed B w ∧ visit k B ⟨(Event.path k x).site B,false⟩ w (b j) := by
+    by_cases hj : j ∈ used B k x b T ys
+    · obtain ⟨w,h⟩ := read (by omega) (val j hj)
+      exact ⟨w,fun _ => h⟩
+    exact ⟨⟨0,0,[]⟩,fun e => (hj e).elim⟩
+  choose w hw using aux
+  exact ⟨⟨u,w,t.mono (subset_union_left.trans subset_union_left),h,hw,ha⟩,c⟩
+#print axioms extractPaid
+end Plan
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
+

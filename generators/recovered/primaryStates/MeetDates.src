@@ -1,0 +1,86 @@
+import Uniform2754ChainFootprintRawJoint
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Together
+noncomputable section
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 64000
+set_option exponentiation.threshold 20000000
+set_option Elab.async false
+
+theorem zero_add (x : Cell) : add (some 0) x = x := by
+  rw [Blend.plus_comm,Sparse.Roll.add_zero]
+
+theorem one_times (x : Cell) : times 1 x = x := by
+  cases x <;> simp [times]
+
+theorem splitEight (w : ℕ) (X Y : ℕ → Cell) :
+    add (series (fun j => times (weight w 8 j) (X j)) 4)
+      (series (fun j => times (weight w 8 (4+j)) (Y j)) 4) =
+    Lanes.stack w 8 (fun j => if j < 4 then X j else Y (j-4)) := by
+  simp only [Lanes.stack,series,weight,←Blend.plus_assoc,Sparse.Roll.add_zero]
+  rfl
+
+def first (n : ℕ) (H : Fin 44 → PartialPage) :=
+  collect (weight (Lanes.width n) 8) 4 (fun j => H (Lanes.date 36 j))
+
+def upper (n : ℕ) (H : Fin 44 → PartialPage) :=
+  batchPage (Lanes.width n) 4 (fun j => H (Lanes.date 40 j))
+
+def start (H : Fin 44 → PartialPage) :=
+  collect (fun _ => 1) 4 (fun j => H (Lanes.date 32 j))
+
+def lower (u n N : ℕ) (A : Deck) (B : Port.Cache) (C : Switches) (X Y : PartialPage) :=
+  gather (Packed.scale u 9 n 1) (Lanes.width n) 4
+    (fun j => weight (Lanes.width n) 8 (4+j)) X (raw u 9 n N A B C Y)
+
+def meet (u n N : ℕ) (A : Deck) (B : Port.Cache) (C : Switches) (T X Y : PartialPage) :=
+  gather (Packed.scale u 8 n 1) (Lanes.width n) 8 (fun _ => 1)
+    T (raw u 8 n N A B C (lower u n N A B C X Y))
+
+variable (u n N : ℕ) (A : Deck) (B : Port.Cache) (C : Switches)
+    (H : Fin 44 → PartialPage)
+
+theorem pack_two (F : ℕ → PartialPage) :
+    plus (first n H) (collect (fun j => weight (Lanes.width n) 8 (4+j)) 4 F) =
+      batchPage (Lanes.width n) 8 (fun j => if j < 4 then H (Lanes.date 36 j) else F (j-4)) := by
+  rw [batchPage,Sparse.Roll.remember_eq]
+  apply pagesEq
+  · intro i p
+    simp only [first,plus,collect]
+    exact splitEight (Lanes.width n) (fun j => (H (Lanes.date 36 j)).kept i p)
+      (fun j => (F j).kept i p)
+  · intro i k r
+    simp only [first,plus,collect]
+    exact splitEight (Lanes.width n) (fun j => (H (Lanes.date 36 j)).other i k r)
+      (fun j => (F j).other i k r)
+
+theorem lower_eq :
+    lower u n N A B C (first n H) (upper n H) =
+      batchPage (Lanes.width n) 8 (feeds u n N A B C H) := by
+  rw [lower,upper,gather_eq _ _ _ _ _ _ _ _ _ _ _ _ (by decide) (fun _ => weight_ne _ _ _)]
+  exact pack_two n H (high u n N A B C H)
+
+def dozen : List (Fin 44) := [32,33,34,35,36,37,38,39,40,41,42,43]
+
+theorem merge_dozen (L : ℕ → PartialPage) :
+    plus (start H) (collect (fun _ => 1) 8 L) =
+      merge dozen (fun p => if p.val < 36 then H p else L (p.val-36)) := by
+  apply pagesEq
+  · intro i p
+    simp only [start,plus,collect,series,one_times,dozen,merge,List.foldr_cons,List.foldr_nil,
+      Blend.plus_assoc,zero_add,Sparse.Roll.add_zero]
+    rfl
+  · intro i k r
+    simp only [start,plus,collect,series,one_times,dozen,merge,List.foldr_cons,List.foldr_nil,
+      Blend.plus_assoc,zero_add,Sparse.Roll.add_zero]
+    rfl
+
+theorem meet_eq :
+    meet u n N A B C (start H) (first n H) (upper n H) =
+      bridge u n N A B C H dozen := by
+  rw [meet,lower_eq,gather_eq _ _ _ _ _ _ _ _ _ _ _ _ (by decide) (fun _ => by decide),
+    bridge,Sparse.Roll.remember_eq]
+  exact merge_dozen H (low u n N A B C H)
+
+#print axioms meet_eq
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Together

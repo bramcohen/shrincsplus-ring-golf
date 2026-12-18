@@ -1,0 +1,84 @@
+import Uniform2754ChainFootprintMaskTier
+import Uniform2753PageJoin
+import Uniform2753Checkpoint
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.Census.Flexible
+open Finset Reentry.Paired Reentry.Paired.Forest.Single.Prefix
+open Mixed Mixed.Kernel Mixed.Kernel.Sparse
+noncomputable section
+set_option maxHeartbeats 3800000
+set_option maxRecDepth 45000
+
+namespace Suffix
+
+variable {u n N M bits : ℕ} {A D : Deck} {B : Port.Cache} {C : Switches}
+    {Z : Fin 44 → Sheet} {V : Index.Block} {H : Fin 44 → PartialPage}
+
+theorem joined (hu : Width u) (hn : n ≤ N)
+    (a : Agrees A N 16 8) (valid : Port.Valid A N B)
+    (pages : ∀ p ∈ activeDates, Kernel.Sparse.Checks (H p) (Z p)) :
+    Kernel.Sparse.Checks (Together.bridge u n N A B C H Together.dozen)
+      (Kernel.combined activeDates (seed Z u n bits C)) := by
+  have step (b : ℕ) (lo : 8 ≤ b) (hi : b ≤ 9)
+      {P : PartialPage} {T : Sheet} (ok : Kernel.Sparse.Checks P T) :
+      Kernel.Sparse.Checks (Higher.advance u b n N A C P)
+        (nextSheet u b n bits (sourceDeck n u b) C T) := by
+    have good : Agrees A N u b := by
+      apply reindexMaster (by omega)
+      rcases (show b = 8 ∨ b = 9 by omega) with rfl|rfl <;> exact a
+    exact Higher.advanceOK u b n N A C P hu hn good (sourceOK n u b) ok bits
+  rw [Together.bridge,Sparse.Roll.remember_eq,←twelveSet]
+  refine Kernel.Sparse.mergeOK allTwelve (by decide) fun p hp => ?_
+  have h : p ∈ activeDates := by rw [←twelveSet]; exact List.mem_toFinset.mpr hp
+  have lo : 32 ≤ p.val := (Finset.mem_filter.mp h).2
+  exact Together.through H valid p lo (blockAt p) rfl step (pages p h)
+
+theorem stamped (hu : Width u) (hm : n ≤ M) (d : Agrees D M 16 2)
+    {Y : PartialPage}
+    (initial : Kernel.Sparse.Checks Y (Kernel.combined activeDates (seed Z u n bits C)))
+    (pass : Index.ticket u n M (fun _ => D) C (fun _ => V) Y 12 7 = true) :
+    Kernel.Sparse.Checks (Index.readRows V) (atSeven u n bits C Z) := by
+  have good : Agrees D M u 7 := reindexMaster (by decide) d
+  have next := Higher.advanceOK u 7 n M D C _ hu hm good (sourceOK n u 7)
+    (raiseOK initial) bits
+  have ok : Index.Accepted V (pad (Higher.advance u 7 n M D C (raisePage Y)) 12) :=
+    of_decide_eq_true pass
+  exact Index.readOK (padOK next 12) ok
+
+theorem fromPrices (hu : Width u) (hn : n ≤ N) (hm : n ≤ M)
+    (a : Agrees A N 16 8) (d : Agrees D M 16 2) (valid : Port.Valid A N B)
+    {P : Fin 44 → PartialPage} {s t v : Together.Screen}
+    (pages : ∀ p ∈ activeDates, Kernel.Sparse.Checks (P p) (Z p))
+    (lowOK : ∀ j < 4, Together.Covers s (P (Lanes.date 32 j)))
+    (midOK : ∀ j < 4, Together.Covers t (P (Lanes.date 36 j)))
+    (topOK : ∀ j < 4, Together.Covers v (P (Lanes.date 40 j)))
+    (pass : Index.ticket u n M (fun _ => D) C (fun _ => V)
+      (Together.priced u n N A B C P s t v) 12 7 = true) :
+    Kernel.Sparse.Checks (Index.readRows V)
+      (atSeven u n bits C (fun p => Kernel.Sparse.rounded n (P p) (Z p))) := by
+  rw [Together.priced_eq _ _ _ _ _ _ _ _ _ _ lowOK midOK topOK] at pass
+  exact stamped hu hm d
+    (joined hu hn a valid (fun p hp => allowRoundedOK n (pages p hp))) pass
+
+
+theorem fromRows (hu : Width u) (hn : n ≤ N) (hm : n ≤ M)
+    (a : Agrees A N 16 8) (d : Agrees D M 16 2)
+    (valid : Port.Valid A N B) {E : Port.Cache} (middle : Port.Valid D M E)
+    {P : Fin 44 → PartialPage} {s t v : Together.Screen}
+    (pages : ∀ p ∈ activeDates, Kernel.Sparse.Checks (P p) (Z p))
+    (lowOK : ∀ j < 4, Together.Covers s (P (Lanes.date 32 j)))
+    (midOK : ∀ j < 4, Together.Covers t (P (Lanes.date 36 j)))
+    (topOK : ∀ j < 4, Together.Covers v (P (Lanes.date 40 j)))
+    (checked : Index.rangeOK V
+      (pad (Port.shared u 7 n M D E C (Together.priced u n N A B C P s t v)) 12)
+      0 (V.fine.len+V.pool.len) = true) :
+    Kernel.Sparse.Checks (Index.readRows V)
+      (atSeven u n bits C (fun p => Kernel.Sparse.rounded n (P p) (Z p))) := by
+  apply fromPrices hu hn hm a d valid pages lowOK midOK topOK
+  exact Index.cachedTicket (A:=fun _ => D) (F:=fun _ => V) middle checked
+
+#print axioms fromRows
+
+end Suffix
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.Census.Flexible

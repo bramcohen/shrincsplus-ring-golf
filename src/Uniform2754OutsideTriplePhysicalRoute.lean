@@ -1,0 +1,82 @@
+import Uniform2754OutsideTriplePhysicalAlternate
+import Uniform2754OutsideTriplePhysicalFirst
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Physical
+open Finset Contacts Cover Batch Paths
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+open _root_.Alias29.Digest (Ticket)
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 16000
+
+variable {X : Type} {k : Fin 3} {j d : ℕ} {x r : Ticket} {s : Fin 3} {p : X → Path}
+
+def First.head (h : First j k r x d) : Head k r j :=
+  ⟨Event.path k x,d,d,h.1.1,fun _ => h.1.2.2,le_rfl,h.1.2.1⟩
+
+structure Route (A : Carrier p k r j s) where
+  goal : Head k r j
+  tail : List Partial.Pin
+  good : Partial.valid (j+1+goal.d) tail
+  W : Fin 3 → Finset X
+  sub : ∀ i,W i ⊆ A.S i
+  land : ∀ i,∀ v ∈ W i,(p v).site (j+1+goal.d) = goal.path.site (j+1+goal.d)
+  follow : ∀ i,∀ v ∈ W i,Partial.visits (p v) tail
+
+def route (A : Carrier (Event.path k) k r j s) (g : Head k r j) (tail : List Partial.Pin)
+    (ok : Partial.valid (j+1+g.d) tail) : Route A where
+  goal := g
+  tail := tail
+  good := ok
+  W := fun i => (A.S i).filter fun v =>
+    First j k r v g.d ∧ (Event.path k v).site (j+1+g.d) = g.path.site (j+1+g.d) ∧
+    Partial.visits (Event.path k v) tail
+  sub := fun _ => filter_subset _ _
+  land := fun _ _ hv => (mem_filter.mp hv).2.2.1
+  follow := fun _ _ hv => (mem_filter.mp hv).2.2.2
+
+theorem First.mem_route (h : First j k r x d)
+    {A : Carrier (Event.path k) k r j s} {i : Fin 3} (hx : x ∈ A.S i)
+    {tail : List Partial.Pin} (ok : Partial.valid (j+1+d) tail)
+    (visits : Partial.visits (Event.path k x) tail) :
+    x ∈ (route A h.head tail ok).W i :=
+  mem_filter.mpr ⟨hx,h,rfl,visits⟩
+
+variable {A : Carrier p k r j s}
+def Route.fee (z : Route A) := Partial.factor (j+1+z.goal.d) z.tail
+theorem Route.nonneg (z : Route A) : 0 ≤ z.fee := factorNonneg ..
+
+/-- One endpoint vector, common to all possible source labels. -/
+theorem Route.bound (z : Route A) :
+    ∃ q : Probability, quoted (far s) (near s) z.goal.age q ∧
+      ∀ i, ((z.W i).card:ℚ) ≤ A.M i*q i*z.fee := by
+  obtain ⟨y,hy,hw,stop⟩ := z.goal.lands
+  refine ⟨_,z.goal.quote s A.bit hy hw,?_⟩
+  intro i
+  apply Partial.chain _ (z.land i) z.tail z.good (z.follow i)
+  let a := level (far s) (near s) i
+  have lo := z.goal.low
+  have lim := z.goal.limit
+  have ha := (shapes s).1
+  have hc := (shapes s).2.1
+  have le : a ≤ z.goal.d := by
+    unfold a
+    fin_cases i
+    · exact show far s ≤ z.goal.d by omega
+    · exact show 1 ≤ z.goal.d by omega
+    exact show near s+1 ≤ z.goal.d by omega
+  have e : a+(z.goal.d-a)=z.goal.d := by omega
+  have v : j+1+a+(z.goal.d-a)=j+1+z.goal.d := by omega
+  have old : Sparse p blank (A.S i) (j+1+a) (A.M i) := A.old i
+  have b := flightSparse (a:=a) (n:=z.goal.d-a) (y:=y)
+    (x:=startSite (near s) A.bit.toNat i) old (z.sub i)
+    (fun l hl => A.loc i l (z.sub i hl))
+    (fun l hl => by rw [e,v,z.land i l hl];exact stop) hy (by omega)
+  rw [v] at b
+  unfold a at b
+  fin_cases i <;> exact b
+
+#print axioms First.mem_route
+#print axioms Route.bound
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Physical

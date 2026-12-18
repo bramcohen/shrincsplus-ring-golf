@@ -1,0 +1,58 @@
+import Uniform2754ChainOrderedProofNativeRateBook
+import Uniform2754ChainOrderedProofNativeAfterSheet
+import Uniform2754ChainOrderedProofNativeCeiling
+import Uniform2753PageJoin
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.Census.Flexible
+open Finset Reentry.Paired Reentry.Paired.Forest.Single.Prefix
+open Mixed Mixed.Kernel
+noncomputable section
+set_option maxHeartbeats 2200000
+set_option maxRecDepth 32000
+
+/- The twelve active dates are all in blocks 8, 9 or 10. Rounding uses
+   only the load and the same price page at either width. -/
+theorem roundedReadyWidth (P : Fin 44 → Sparse.PartialPage) (u n : ℕ)
+    (p : Fin 44) (hp : p ∈ activeDates) :
+    Kernel.Sparse.rounded n (P p) (readySheet p (blockAt p) (p.val%4) u n) =
+    Kernel.Sparse.rounded n (P p) (readySheet p (blockAt p) (p.val%4) 16 n) := by
+  have lo : 32 ≤ p.val := (Finset.mem_filter.mp hp).2
+  have hb : 8 ≤ (blockAt p).val := by simp only [blockAt]; omega
+  exact congrArg (Kernel.Sparse.rounded n (P p))
+    (Memo.widthEq p (blockAt p) (p.val%4) u 16 n hb)
+
+theorem roundedSelectedWidth (P : Fin 44 → Sparse.PartialPage) (d u n : ℕ)
+    (p : Fin 44) (hp : p ∈ activeDates) :
+    Kernel.Sparse.rounded n (P p) (selectedSheet d p (blockAt p) (p.val%4) u n) =
+    Kernel.Sparse.rounded n (P p) (selectedSheet d p (blockAt p) (p.val%4) 16 n) := by
+  have lo : 32 ≤ p.val := (Finset.mem_filter.mp hp).2
+  have hb : 8 ≤ (blockAt p).val := by simp only [blockAt]; omega
+  exact congrArg (Kernel.Sparse.rounded n (P p))
+    (Memo.Contract.width d p (blockAt p) (p.val%4) u 16 n hb)
+
+variable {Z W : Fin 44 → Sheet}
+
+theorem combinedSeedEq (u n bits : ℕ) (C : Switches)
+    (h : ∀ p ∈ activeDates, Z p = W p) :
+    Kernel.combined activeDates (seed Z u n bits C) =
+    Kernel.combined activeDates (seed W u n bits C) := by
+  have each (p : Fin 44) (hp : p ∈ activeDates) :
+      seed Z u n bits C p = seed W u n bits C p := by
+    rw [seed,seed,h p hp]
+  unfold Kernel.combined
+  apply congrArg₂ Sheet.mk
+  · funext i w
+    exact Finset.sum_congr rfl fun p hp => congrArg (fun Q : Sheet => Q.kept i w) (each p hp)
+  · funext i k r
+    exact Finset.sum_congr rfl fun p hp => congrArg (fun Q : Sheet => Q.other i k r) (each p hp)
+
+theorem atSevenOfActive (u n bits : ℕ) (C : Switches)
+    (h : ∀ p ∈ activeDates, Z p = W p) :
+    atSeven u n bits C Z = atSeven u n bits C W := by
+  rw [atSeven,atSeven,combinedSeedEq u n bits C h]
+
+#print axioms roundedReadyWidth
+#print axioms roundedSelectedWidth
+#print axioms atSevenOfActive
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.Census.Flexible

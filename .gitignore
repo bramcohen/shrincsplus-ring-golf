@@ -1,0 +1,11 @@
+.lake/
+.build/
+build/
+*.olean
+*.ilean
+*.trace
+*.hash
+*.c.o
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,93 @@
+import Uniform2753RunCongr
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
+open Finset Contacts Batch Paths
+open _root_.Alias29.Digest (Ticket)
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 3800000
+set_option maxRecDepth 14000
+
+open Reentry.Uniform2754.HighSource.LateCount.Full
+open Reentry.Uniform2754.HighSource.Return.OrbitBill
+open _root_.Short2755.Primary.RootGame.Alias29 (Site)
+namespace Census
+variable {n j : ℕ} {k : Fin 3} {x : Ticket}
+
+
+open Reentry.Uniform2754.HighSource
+open Reentry.Paired Reentry.Paired.Forest
+
+open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
+open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest (LivePacket atTime free live)
+
+
+open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest (LivePacket)
+local notation "creditS" => Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.credit
+
+
+variable {b : Fin 11} {c : ℕ} {p : Fin 44} {m : Fin 9} {K : Type} [DecidableEq K]
+
+
+
+open Reentry.Paired.Forest.Single
+open Reentry.Paired.Forest.Single.Prefix
+open Mixed.Coarse
+
+
+open Mixed
+
+
+open Mixed.Packed
+
+
+open Mixed.Ending
+
+
+
+open Mixed.Ending.Invoice (Cert)
+
+
+
+open Mixed.Kernel
+
+
+open Kernel.Sparse
+
+
+namespace Flexible
+
+set_option Elab.async false
+theorem runShared (a : Fin 11) (u n bits : ℕ) (C : Switches) (S : Sheet)
+    (d : ℕ) (hd : d ≤ a.val-8) :
+    runSheet u n a bits (sourceDeck n u) C S d =
+      runSheet 16 n a bits (sourceDeck n 16) C S d := by
+  apply runSheetCongr
+  · exact fun j lo hi T => sameLateStep u n bits j C T lo hi
+  · omega
+
+theorem sameSeed (Z : Fin 44 → Sheet) (u n bits : ℕ) (C : Switches) :
+    seed Z u n bits C = seed Z 16 n bits C :=
+  funext fun p => runShared (blockAt p) u n bits C (Z p) _ le_rfl
+
+def atFive (u n bits : ℕ) (C : Switches) (Z : Fin 44 → Sheet) :=
+  batchedRun u n 8 bits (sourceDeck n u) C 12
+    (Kernel.combined activeDates (seed Z u n bits C)) 3
+
+theorem stepsShared (u n bits : ℕ) (C : Switches) (S : Sheet)
+    (d : ℕ) (hd : d ≤ 3) :
+    batchedRun u n 8 bits (sourceDeck n u) C 12 S d =
+      batchedRun 16 n 8 bits (sourceDeck n 16) C 12 S d := by
+  apply batchedRunCongr
+  · exact fun j lo hi T => sameLateStep u n bits j C T lo hi
+  · exact hd
+
+theorem shareFive (Z : Fin 44 → Sheet) (u n bits : ℕ) (C : Switches) :
+    atFive u n bits C Z = atFive 16 n bits C Z := by
+  exact (congrArg (fun T => batchedRun u n 8 bits (sourceDeck n u) C 12
+    (Kernel.combined activeDates T) 3) (sameSeed Z u n bits C)).trans
+    (stepsShared u n bits C (Kernel.combined activeDates (seed Z 16 n bits C)) 3 le_rfl)
+#print axioms shareFive
+end Flexible
+end Census
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

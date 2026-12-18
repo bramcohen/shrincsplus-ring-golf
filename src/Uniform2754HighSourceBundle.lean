@@ -1,0 +1,56 @@
+import Uniform2754HighSourcePhysical
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
+open Contacts Batch Finset
+open _root_.Alias29.Digest (Ticket)
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 20000
+
+variable {H : Type} {w : Path} {p : Tapes H} {i : ℕ}
+
+def feeProduct (w : Path) (p : Tapes H) (i : ℕ) (xs : List (Cover.Mark H)) :=
+  ∀ (s : Finset H) (z : H → Cover.Mark H) (r : H → ℕ) (d : H → ℤ) (inner : H),
+    (∀ a ∈ s, z a ∈ xs ∧ (z a).key=a) →
+    (∀ a ∈ s, 1≤r a ∧ r a ≤ i+1 ∧ -4≤d a ∧ d a≤4) →
+    (∀ a ∈ s, (releaseFrame w i (r a)).atSite 0 (p.pos a (r a)) (d a)) →
+    (∀ a ∈ s, r a=i+1 → d a=1 → a=inner) →
+    (∏ a ∈ s, 2^(11-(i+1-r a+(z a).i))) ≤
+      (∏ a ∈ s, baseFee (i+1) (r a) * priorFee (d a)) * (if 11≤xs.length then 2 else 1)
+
+theorem once {height : ℕ} {xs : List (Cover.Mark H)}
+    (e : Cover.Complete (siblingFrame w i) p (i+1) height xs) (hh : height≤11) :
+    feeProduct w p i xs := by
+  intro s z r d inner marks valid site unique
+  let : DecidableEq H := Classical.typeDecidableEq H
+  let g := if 11≤xs.length then 2 else 1
+  have all (a : H) (ha : a ∈ s) : 2^(11-(i+1-r a+(z a).i)) ≤
+      (baseFee (i+1) (r a) * priorFee (d a)) * (if a=inner then g else 1) := by
+    obtain ⟨mem,key⟩ := marks a ha
+    obtain ⟨pos,time,lo,hi⟩ := valid a ha
+    have start : (releaseFrame w i (r a)).atSite 0 (p.pos (z a).key (r a)) (d a) := by
+      rw [key]
+      exact site a ha
+    by_cases q : a=inner
+    · rw [if_pos q]
+      exact physicalFee e hh (z a) mem lo hi pos time start
+    rw [if_neg q,mul_one]
+    have m := (Cover.Band.Trail.after _ e _ mem).1.2
+    obtain ⟨h,b,last,t⟩ := physicalRelease time start m
+    rcases (ageFees lo hi pos time b last t).1 with good | ⟨u,v,_⟩
+    · exact good
+    exact (q (unique a ha u v)).elim
+  have bound := prod_le_prod (fun _ _ => Nat.zero_le _) all
+  rw [prod_mul_distrib,prod_ite_eq'] at bound
+  refine bound.trans (Nat.mul_le_mul_left _ ?_)
+  dsimp only [g]
+  split_ifs <;> decide
+
+theorem fullFees (k : Fin 3) {n i : ℕ} {a : Bucket n} {r : Ticket} (e : fullAt i k n a r) :
+    ∃ xs, Cover.Complete (firstFrame k r i) (Event.tapes k a) (i+1) (min 11 (45-i)) xs ∧
+      3≤xs.length ∧ feeProduct (Event.path k r) (Event.tapes k a) i xs := by
+  obtain ⟨xs,h,t,_⟩ := Cover.selectFull k e
+  exact ⟨xs,h,t,once h (min_le_left ..)⟩
+#print axioms fullFees
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

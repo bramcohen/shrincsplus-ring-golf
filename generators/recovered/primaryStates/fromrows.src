@@ -1,0 +1,63 @@
+import Uniform2753FromInitial
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
+open Finset Contacts Cover Batch
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+open _root_.Alias29.Digest (Ticket)
+open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
+open Reentry.Partial Reentry.Partial.Flex Reentry.Partial.Flex.Wide.Repair
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2800000
+set_option maxRecDepth 10000
+variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
+
+
+namespace SheetMass
+
+
+
+
+
+
+open GapEdges
+
+open LateCount LateCount.Full Paired Return.OrbitBill
+variable {j : ℕ} {A : Ticket → Bucket n → Prop}
+
+
+
+
+
+open Forest Forest.Walk
+
+
+variable {g : ℕ} {y : ℤ} {p : ℚ}
+
+open Arrival
+open Reentry.Ordinary2754.Triple.Repair.Lag.Physical (quote2753)
+open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late
+open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.Census
+open Reentry.Paired.Forest.Single Reentry.Paired.Forest.Single.Prefix
+open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.OpenPacket
+open Mixed Mixed.Combine
+variable {K : Type} [DecidableEq K]
+
+theorem fromRows (cell : PooledRows.Cell) (b : Fin 11) (c : ℕ) (hc : c < 4)
+    (lo : 32 ≤ 4*b.val+c) (hi : 4*b.val+c < 34)
+    (tag : Paired.Status → K) (Q : ℕ → ℕ → Scalar)
+    (v : ℕ → ℚ) (hv : ∀ r ≤ cell.2.val+1, 0 < v r)
+    (M : ℕ → ℚ) (nn : ∀ r ≤ cell.2.val+1, 0 ≤ M r)
+    (rows : ∀ r ≤ cell.2.val+1, GridRows (Event.width cell.1) (cell.2.val+1) b (Q r))
+    (last : ∀ r ≤ cell.2.val+1, ∀ i h (f : Fin (cell.2.val+1) → Paired.Status) w,
+      Tracks b.val f w → v r * Native.last b c (Event.width cell.1)
+        (fun y => packetQuote cell.1 (4*b.val+c) tag y r) i h f ≤ Q r b.val i h w)
+    (top : ∀ r ≤ cell.2.val+1, Load.unitCap cell.1 *
+      (starting (Event.width cell.1) (cell.2.val+1) false (Q r 0) / v r) ≤ M r) :
+    DirectOpen cell (4*b.val+c) M := by
+  refine fromInitial cell b c hc lo hi tag _ M nn ?_ top
+  intro r hr
+  exact Mixed.Combine.sharedGrid (widthOK cell.1) b _ (rows r hr) _ (hv r hr) (last r hr)
+#print axioms fromRows
+end SheetMass
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

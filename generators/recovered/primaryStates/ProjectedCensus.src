@@ -1,0 +1,244 @@
+import Uniform2753OpenJoin
+import Uniform2753PageJoin
+/-! The late residual with an arbitrary projected mass.
+
+The existing definitions fix the mass to jointBill. The definitions below take any mass and
+agree with the existing ones at `jointMass` by `rfl`. The row bounds only need census ≤ mass,
+which is what `Late.fromProfiles` uses. The residual bounds need no hypothesis on the mass. -/
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.PooledRows
+open Finset Ordered.Census
+open Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel (Switches)
+open scoped Classical
+noncomputable section
+set_option maxRecDepth 32000
+set_option maxHeartbeats 4000000
+
+abbrev Mass := Fin 3 → Fin 28 → Fin 44 → Reentry.Uniform2754.HighSource.LateCount.Full.Profile → ℚ
+
+def jointMass : Mass := fun k i p =>
+  Reentry.Uniform2754.HighSource.LateCount.Full.jointBill k (i.val+1) p.val
+
+/-- The hypothesis of `Late.fromProfiles` at every projected date. -/
+def CensusUpper (mass : Mass) : Prop :=
+  ∀ (k : Fin 3) (i : Fin 28) (p : Fin 44), Late.needsProjection p i →
+    ∀ q ∈ Reentry.Uniform2754.HighSource.LateCount.Full.grid (i.val+1),
+      Reentry.Uniform2754.HighSource.LateCount.Full.census k (Nat.succ_pos i.val) p.isLt q ≤
+        mass k i p q
+
+theorem jointMassUpper : CensusUpper jointMass := fun k i p _ q _ =>
+  (Reentry.Uniform2754.HighSource.LateCount.Full.jointCensus k (Nat.succ_pos i.val) p.isLt q).1
+
+def residualWith (mass : Mass) (k : Fin 3) (i : Fin 28) (p : Fin 44) :=
+  (if Late.needsProjection p i then Late.profileBill p k i (mass k i p) else 0) +
+  (if p.val < 34 then Late.incomplete p k i else 0)
+
+def adjustmentWith (mass : Mass) (k : Fin 3) (i : Fin 28) :=
+  ∑ p ∈ needDates i, Late.profileBill p k i (mass k i p)
+
+def sparePartWith (mass : Mass) (k : Fin 3) (i : Fin 28) : ℚ :=
+  if 7 ≤ i.val+1 then adjustmentWith mass k i + missingCost k i else 0
+
+def AtPriceWith (mass : Mass) (offer : Fin 3 → Fin 28 → ℕ) (k : Fin 3) (i : Fin 28) : Prop :=
+  (∑ p, charge k i p) ≤ (offer k i : ℚ) + ∑ p ∈ activeDates, residualWith mass k i p
+
+theorem residualWith_joint (k : Fin 3) (i : Fin 28) (p : Fin 44) :
+    residualWith jointMass k i p = Ordered.Census.residual k i p := rfl
+theorem adjustmentWith_joint (k : Fin 3) (i : Fin 28) :
+    adjustmentWith jointMass k i = adjustment k i := rfl
+theorem sparePartWith_joint (k : Fin 3) (i : Fin 28) :
+    sparePartWith jointMass k i = sparePart k i := rfl
+theorem atPriceWith_joint (offer : Fin 3 → Fin 28 → ℕ) (k : Fin 3) (i : Fin 28) :
+    AtPriceWith jointMass offer k i ↔ AtPrice offer k i := Iff.rfl
+
+theorem splitResidualWith (mass : Mass) (k : Fin 3) (i : Fin 28) :
+    (∑ p ∈ activeDates, residualWith mass k i p) = adjustmentWith mass k i + missingCost k i := by
+  have ht : activeDates.filter (fun p => p.val < 34) = {32,33} := by
+    ext p
+    simp only [activeDates,mem_filter,mem_univ,true_and,mem_insert,mem_singleton]
+    omega
+  unfold residualWith adjustmentWith missingCost needDates
+  rw [sum_add_distrib,←sum_filter,←sum_filter,ht,sum_insert (by decide),sum_singleton]
+
+/-- The only place the projected mass enters a row: census ≤ mass suffices. -/
+theorem chargeLeWith (mass : Mass) (up : CensusUpper mass) (k : Fin 3) (i : Fin 28) :
+    (∑ p, charge k i p) ≤
+      (∑ p ∈ activeDates, Late.direct p k i) + ∑ p ∈ activeDates, residualWith mass k i p := by
+  rw [←sum_add_distrib,activeDates,sum_filter]
+  apply sum_le_sum
+  intro p _
+  unfold charge residualWith
+  split
+  · rename_i h
+    rw [←add_assoc]
+    exact Late.fromProfiles p k i h (mass k i p) (up k i p)
+  exact le_rfl
+
+theorem pricedLateWith (mass : Mass) (amount : ℚ) (offer : Fin 3 → Fin 28 → ℕ) (ticks : ℕ)
+    (fixed : ∀ k (i : Fin 28), i.val+1 < 7 → tailOffer k i = offer k i)
+    (cost : (∑ k, ∑ i, offer k i) = ticks)
+    (rows : ∀ k (i : Fin 28), 7 ≤ i.val+1 → AtPriceWith mass offer k i)
+    (pool : (∑ k, ∑ i, sparePartWith mass k i) ≤ amount * 2^20 - ticks) :
+    Edge.late * 10^6 ≤ amount := by
+  suffices e : Edge.late * 10^6 * 2^20 ≤ amount * 2^20 from le_of_mul_le_mul_right e (by norm_num)
+  rw [combined]
+  have total : (∑ k, ∑ i, (offer k i : ℚ)) = ticks := by exact_mod_cast cost
+  refine le_trans (b:=∑ k, ∑ i, ((offer k i : ℚ) + sparePartWith mass k i)) ?_ ?_
+  · refine sum_le_sum fun k _ => sum_le_sum fun i _ => ?_
+    unfold sparePartWith
+    split
+    · rename_i hi
+      have e := rows k i hi
+      unfold AtPriceWith at e
+      rw [splitResidualWith] at e
+      exact e
+    · rename_i hi
+      rw [add_zero, ← fixed k i (by omega)]
+      by_cases h : 3 ≤ i.val+1
+      · by_cases hz : initial k i
+        · exact earlyPrice hz
+        exact sixCells k i h (by omega) hz
+      have e (p : Fin 44) : charge k i p = 0 := by
+        unfold charge
+        split
+        · exact small _ (by assumption) _ _ (by omega)
+        rfl
+      simp [e]
+  · simp only [sum_add_distrib,total]
+    linarith only [pool]
+
+section
+open Contacts Batch
+open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
+open scoped Classical
+
+theorem residualLimitWith (mass : Mass) (projected : ℚ) (fee : ℕ → ℕ → ℚ)
+    (p : (∑ x ∈ upperCells, adjustmentWith mass x.1 x.2) ≤ projected)
+    (o : ∀ j ∈ ({32,33} : Finset ℕ), ∀ g ∈ Icc 1 28,
+       (∑ x ∈ eligible g, openItem j g x) ≤ fee j g) :
+    (∑ k, ∑ i, sparePartWith mass k i) ≤
+      projected + (∑ g ∈ Icc 1 28, fee 32 g) + ∑ g ∈ Icc 1 28, fee 33 g := by
+  have eq : (∑ k, ∑ i, sparePartWith mass k i) =
+      ∑ x ∈ upperCells, (adjustmentWith mass x.1 x.2 + missingCost x.1 x.2) := by
+    rw [upperCells,sum_product]
+    simp only [sum_filter,sparePartWith]
+  rw [eq,sum_add_distrib]
+  simp only [missingCost,sum_add_distrib]
+  rw [← add_assoc]
+  refine add_le_add (add_le_add p ?_) ?_
+  · exact (openSum 32 (by decide) (by decide)).trans (sum_le_sum (o 32 (by simp)))
+  · exact (openSum 33 (by decide) (by decide)).trans (sum_le_sum (o 33 (by simp)))
+
+/-- Finite arithmetic interface for a concrete mass. -/
+theorem projWithOfRows (mass : Mass) (R : Fin 3 → Fin 28 → ℚ) (P : ℚ)
+    (rows : ∀ c ∈ upperCells, adjustmentWith mass c.1 c.2 ≤ R c.1 c.2)
+    (total : (∑ c ∈ upperCells, R c.1 c.2) ≤ P) :
+    (∑ c ∈ upperCells, adjustmentWith mass c.1 c.2) ≤ P :=
+  (sum_le_sum rows).trans total
+end
+
+#print axioms chargeLeWith
+#print axioms pricedLateWith
+#print axioms residualLimitWith
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.PooledRows
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
+open Finset Contacts Batch Paths
+open _root_.Alias29.Digest (Ticket)
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 3800000
+set_option maxRecDepth 14000
+
+open Reentry.Uniform2754.HighSource.LateCount.Full
+open Reentry.Uniform2754.HighSource.Return.OrbitBill
+open _root_.Short2755.Primary.RootGame.Alias29 (Site)
+namespace Census
+variable {n j : ℕ} {k : Fin 3} {x : Ticket}
+open Reentry.Uniform2754.HighSource
+open Reentry.Paired Reentry.Paired.Forest
+open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
+variable {b : Fin 11} {c : ℕ} {p : Fin 44} {m : Fin 9} {K : Type} [DecidableEq K]
+open Reentry.Paired.Forest.Single
+open Reentry.Paired.Forest.Single.Prefix
+open Mixed.Coarse
+open Mixed
+open Mixed.Packed
+open Mixed.Ending
+open Mixed.Ending.Invoice (Cert)
+open Mixed.Kernel
+open Kernel.Sparse
+namespace Flexible
+
+/-- pricedPages with the residual at any mass dominating the census. -/
+theorem pricedPagesWith (mass : Late.PooledRows.Mass) (up : Late.PooledRows.CensusUpper mass)
+    {k : Fin 3} {i : Fin 28} {bits N : ℕ} (hn : i.val+1 ≤ N)
+    {A : ℕ → Deck} {C : Switches} {Z : Fin 44 → Sheet} {V : Index.Block}
+    {F : Index.Cache} {amount : ℕ} {offer : Fin 3 → Fin 28 → ℕ}
+    (a : ∀ j, j < 7 → Agrees (A j) N (Event.width k) j)
+    (paid : ∀ p : Fin 44, 32 ≤ p.val → Late.direct p k i ≤ readyDirect Z bits k i C p)
+    (suffix : Kernel.Sparse.Checks (Index.readRows V) (atSeven (Event.width k) (i.val+1) bits C Z))
+    (pages : Index.audit (Event.width k) (i.val+1) N 7 A C F (Index.readRows V) 12 7 = true)
+    (root : Kernel.Sparse.opening (Event.width k) (i.val+1) (Index.loadStep F 0) = some amount)
+    (cost : scalarFee k i amount ≤ (offer k i : ℚ)) :
+    Late.PooledRows.AtPriceWith mass offer k i := by
+  refine (Late.PooledRows.chargeLeWith mass up k i).trans
+    (add_le_add ((allDates Z bits k i C paid).trans ?_) le_rfl)
+  unfold combinedCharge
+  dsimp only
+  rw [pagePrice (widthOK k) hn a suffix pages root]
+  exact cost
+#print axioms pricedPagesWith
+end Flexible
+
+open Late.PooledRows in
+theorem jointLimitWith (mass : Late.PooledRows.Mass)
+    (rows : ∀ k (i : Fin 28), 7 ≤ i.val+1 → AtPriceWith mass jointOffer k i)
+    (pool : (∑ k, ∑ i, sparePartWith mass k i) ≤ 157224060) :
+    Edge.late * 10^6 ≤ quote2753.late := by
+  refine pricedLateWith mass _ jointOffer _ (fun k i h => by simp [jointOffer,h]) jointTotal rows ?_
+  exact pool.trans (by change (157224060:ℚ) ≤ 870209284 / 2^20 * 2^20 - 712985224; norm_num)
+#print axioms jointLimitWith
+end Census
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
+open Finset Contacts Cover Batch
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+open _root_.Alias29.Digest (Ticket)
+open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
+open Reentry.Partial Reentry.Partial.Flex Reentry.Partial.Flex.Wide.Repair
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2800000
+set_option maxRecDepth 10000
+namespace SheetMass
+open GapEdges
+open LateCount LateCount.Full Paired Return.OrbitBill
+open Forest Forest.Walk
+open Arrival
+open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late
+open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.Census
+
+/-- jointResidual for any mass and any budget L. No hypothesis on the mass is needed here. -/
+theorem jointResidualWith (mass : PooledRows.Mass) (L p : ℚ)
+    (proj : (∑ c ∈ PooledRows.upperCells, PooledRows.adjustmentWith mass c.1 c.2) ≤ p)
+    (C : ℕ → ℕ → ℚ) (cost : ℕ → ℚ)
+    (sides : ∀ g ∈ Icc 1 28, ∃ s : SidePair g, cost g = s.price)
+    (ok : ∀ j ∈ ({32,33} : Finset ℕ), ∀ g ∈ Icc 1 28, Covered j g (C j g))
+    (budget : p + (∑ g ∈ Icc 1 28, C 32 g * cost g) +
+      (∑ g ∈ Icc 1 28, C 33 g * cost g) ≤ L) :
+    (∑ k, ∑ i, PooledRows.sparePartWith mass k i) ≤ L := by
+  refine le_trans (PooledRows.residualLimitWith mass p (fun j g => C j g * cost g) proj ?_) budget
+  intro j hj g hg
+  obtain ⟨s,e⟩ := sides g hg
+  rw [e]
+  have h := ok j hj g hg
+  simp only [mem_insert,mem_singleton] at hj
+  simp only [mem_Icc] at hg
+  exact pooledOpen (by omega) (by omega) (by omega) (by omega) s h
+#print axioms jointResidualWith
+end SheetMass
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

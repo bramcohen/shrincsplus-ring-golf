@@ -1,0 +1,62 @@
+import Uniform2754ChainRepairGapClass
+import Uniform2754ChainRepairGapPaid
+import Uniform2754ChainRepairOuterLayout
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
+open Finset Contacts Cover Batch
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+open _root_.Alias29.Digest (Ticket)
+open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
+open Reentry.Partial Reentry.Partial.Flex Reentry.Partial.Flex.Wide.Repair
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2800000
+set_option maxRecDepth 10000
+variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
+
+
+namespace GapEdges
+variable {xs : Demand n}
+theorem Regular.costs (r : Regular xs) (o : ℚ) (h : 0 ≤ o) :
+    (1/2:ℚ)^extraBits xs * o^(owners xs).card ≤
+      (∏ z∈seen xs,aliasFee z) * ∏ z∈(xs.map forget).toFinset\seen xs,o*edge z := by
+  rw [←r.firsts,prod_image r.headInj,prod_mul_distrib,prod_const]
+  exact (mul_le_mul_of_nonneg_right r.reuseBound (pow_nonneg h (owners xs).card)).trans
+    (le_of_eq (by ring))
+
+def representative (S : Finset (Demand n)) (u : Pattern) :=
+  if h : ∃ ys∈S,code ys=u then h.choose else []
+
+theorem rep {S : Finset (Demand n)} {u} (m : u∈S.image code) :
+    representative S u∈S ∧ code (representative S u)=u := by
+  have e := mem_image.mp m
+  rw [representative,dif_pos e]
+  exact e.choose_spec
+
+def layout (S : Finset (Demand n)) (l : List Tile)
+    (regular : ∀ ys∈S,Regular ys) (shared : ∀ ys∈S,ys.map forget=l)
+    (o : ℚ) (ho : 0 ≤ o) : RawGroups.Layout (S.image code) l.toFinset o where
+  seen u := seen (representative S u)
+  used u m := by
+    have b := (rep m).1
+    rw [←shared _ b]
+    exact (regular _ b).subset
+  unique := by
+    intro u hu v hv e
+    have a := (rep hu).1
+    have b := (rep hv).1
+    exact (rep hu).2.symm.trans ((classify (regular _ a) (regular _ b)
+      ((shared _ a).trans (shared _ b).symm) e).trans (rep hv).2)
+  aliasFee := aliasFee
+  newFee z := o*edge z
+  nn z := ⟨aliasNN _,mul_nonneg ho (le_trans (by norm_num) (edgePos z))⟩
+  costs u m := by
+    have a := (rep m).1
+    have b := (regular _ a).costs o ho
+    change (1/2:ℚ)^(code (representative S u)).bits * o^(code (representative S u)).degree ≤ _ at b
+    rw [(rep m).2,shared _ a] at b
+    exact b
+#print axioms layout
+end GapEdges
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
+

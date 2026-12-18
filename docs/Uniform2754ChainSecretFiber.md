@@ -1,0 +1,27 @@
+# Removing the seed from the conditioning key
+
+The key (x,f) used to describe the local calculation in [the conditional comparison](Uniform2754ChainConditionalLocal.md) is an integration index only. It cannot be supplied wholesale to a claim requiring an unobserved seed. Here is a smaller key and a change of variables to justify it.
+
+## Coordinate permutation
+
+Fix a secret s. Write s₊ for its high 128 bits. On the finite one-block table apply the following disjoint swaps, completing the domain under them in advance.
+
+* At the [coefficient calls](../src/Alias29TreePrf.lean) swap the two seed words of the genuine template with the two zero words, keeping header and all other words fixed. Deduplicate by query first. The template keeps word one, the tree identifier. For every group the answer vector at seed s₊ in the transported table is exactly the vector at zero seed in the reference table. This includes all [packet installation addresses](../src/Uniform2754ImagesAddress.lean).
+* For each message swap its [salt query](../src/Alias29ColumnSaltAddress.lean) at s with its query at zero. The four message words distinguish different messages for every choice of secret. An identical pair requires no swap. These calls are separate from the message digest calls.
+* For every position and site swap the [terminal ring entry](../src/Uniform2754TransportBottom.lean) at row 45, degree 35, first operand s₊ and second operand zero with its zero-seed entry. Its position, row, site and degree are recoverable from the packet fields. The seed has 128 bits in a 129-bit operand. Other terminal degrees and all earlier rows are untouched.
+
+The three families have different low tags 1, 2 and 231. All swaps on each family are either identical or disjoint. Let πₛ be this involution on addresses and write the physical table as U ∘ πₛ for a uniform table U independent of s. For every s this map is a permutation of tables. Thus the actual marginal is unchanged and the reference variables can be sampled without s. Extend the domain by independent coordinates when needed, as in [the exposure lemma](Uniform2754ChainExposure.md).
+
+A swap moves an unused entry back into the old canonical address. The value visible there need not be the same for different s. For a proof requiring secret-independent off-path answers, use a separate independent background B indexed by physical address. Overwrite only the genuine input of each secret-indexed family with the corresponding reference draw, leaving every other physical entry equal to B. This alternative sampler has the identical law by independent completion on disjoint sets. The reference reply vector must be sampled independently of B. Never publish the unused partner of a swap as part of a supposedly invariant view.
+
+## What remains invariant
+
+At the terminal position the first output is identical by construction, so the remaining 35 steps agree. Induction over layer shows the lower bases agree. Each upper coefficient call agrees, and all later steps indexed by its values agree by determinism. For [packet installation](Uniform2754FinalPacketPatch21.lean) use the same exterior raw packet sample on both sides, so the overwrites commute with the coordinate change. Search rows, actual tip lists, sibling carries and matching addresses then agree. The salt row is indexed by message with the same draw and the digest answers are unchanged. This reasoning uses the service accessing the secret only through the designated query families and public functions of their answers. It must be checked against the actual code, including startup. It does not assert equality at unrelated queries.
+
+In particular if the streamed owner flags use only these equal data, the resulting vector F is a function of the normalized draws, including the local table, and is independent of s. The same is true of the screened owner flags since the entire demanded event sequence is unchanged. For fixed independent raw packet draw, take the outer key to be F alone, or F plus a projection of genuinely public replies. Use lower given this key to resample the normalized variables conditionally, sample the secret independently and reconstruct the table. The mixture recovers the original joint law and the failure vector is constant on each support. Equivalently sample the whole product first, then group by that projection. This avoids selecting a favorable secret separately for each mask. A fresh program coin tape used in a conditional estimate must be fixed before drawing hidden values or retained in the joint product. Optimizing it independently for each hidden secret is invalid.
+
+The local comparison can fix additional nuisance variables temporarily while integrating U on a mask fiber. Recombine those variables before any estimate using hidden-coordinate uniformity. In particular this argument does not make a hidden coefficient independent of an arbitrary published test of that coefficient. Release-only dependence must be verified separately using the upper argument. The [five marks](Uniform2754ChainMarks.md) and [combined payment](Uniform2754ChainDiscrepancy.md) use this order of integration.
+
+## Limits
+
+The permutation establishes the change of law. The remaining implementation premises are the complete list of secret-dependent operations, the actual disclosure map, agreement of the reconstructed service on the kept histories and disjointness of every newly introduced active region. No additional charge is taken for a bijective change of variables.

@@ -1,0 +1,44 @@
+import Uniform2754ChainFootprintPositive
+import Uniform2754ChainPrefixProofIndexRun
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Index.Positive
+noncomputable section
+set_option maxHeartbeats 2800000
+set_option maxRecDepth 20000
+
+variable (u n N : ℕ) (b : Fin 11) (bits : ℕ) (A B : ℕ → Deck) (C : Switches)
+
+def cached (F : Cache) (P : PartialPage) (d : ℕ) :=
+  if d=0 then P else read C (b.val-d) (F (b.val-d))
+
+def audit (F : Cache) (P : PartialPage) (v : ℕ) : ℕ → Bool
+  | 0 => true
+  | d+1 => audit F P v d &&
+      ticket u n N A C F (cached b C F P d) v (b.val-(d+1))
+
+theorem append {u n N v r : ℕ} {A : ℕ → Deck} {C : Switches}
+    {b : Fin 11} {F : Cache} {P : PartialPage}
+    (prev : audit u n N b A C F P v r = true)
+    (next : ticket u n N A C F (cached b C F P r) v (b.val-(r+1)) = true) :
+    audit u n N b A C F P v (r+1) = true := by
+  rw [audit,Bool.and_eq_true]
+  exact ⟨prev,next⟩
+
+theorem checkBatched {P : PartialPage} {S : Sheet} {F : Cache}
+    (hu : Width u) (hn : n ≤ N) (a : ∀ j, j < b.val → Agrees (A j) N u j)
+    (z : ∀ j, j < b.val → Agrees (B j) n u j)
+    (h : Checks P S) (v d : ℕ) (hd : d ≤ b.val)
+    (ok : audit u n N b A C F P v d = true) :
+    Checks (cached b C F P d) (batchedRun u n b bits B C v S d) := by
+  induction d with
+  | zero => exact h
+  | succ d ih =>
+    rw [audit,Bool.and_eq_true] at ok
+    have next := Higher.advanceOK u (b.val-(d+1)) n N (A (b.val-(d+1))) C _
+      hu hn (a _ (by omega)) (z _ (by omega)) (raiseOK (ih (by omega) ok.1)) bits
+    rw [batchedRun]
+    exact Positive.readOK (padOK next v) (V:=F (b.val-(d+1))) (of_decide_eq_true ok.2)
+#print axioms checkBatched
+
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Index.Positive

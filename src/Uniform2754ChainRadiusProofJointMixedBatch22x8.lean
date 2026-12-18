@@ -1,0 +1,231 @@
+import Uniform2754ChainRadiusProofJointRapid22
+namespace RadiusMini.Mixed
+set_option maxRecDepth 44000
+set_option maxHeartbeats 300000000
+set_option exponentiation.threshold 1500000
+
+def mixed8x0x2 := rapidBatch22 8 0 2
+theorem mixed8x0x2_ok : ∀ y : Fin 1, ∀ γ : Fin 7,
+    fusedValid 8 0 2 y.val γ.val mixed8x0x2[y.val*7+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x0x3 := rapidBatch22 8 0 3
+theorem mixed8x0x3_ok : ∀ y : Fin 1, ∀ γ : Fin 6,
+    fusedValid 8 0 3 y.val γ.val mixed8x0x3[y.val*6+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x0x4 := rapidBatch22 8 0 4
+theorem mixed8x0x4_ok : ∀ y : Fin 1, ∀ γ : Fin 5,
+    fusedValid 8 0 4 y.val γ.val mixed8x0x4[y.val*5+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x0x5 := rapidBatch22 8 0 5
+theorem mixed8x0x5_ok : ∀ y : Fin 1, ∀ γ : Fin 4,
+    fusedValid 8 0 5 y.val γ.val mixed8x0x5[y.val*4+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x0x6 := rapidBatch22 8 0 6
+theorem mixed8x0x6_ok : ∀ y : Fin 1, ∀ γ : Fin 3,
+    fusedValid 8 0 6 y.val γ.val mixed8x0x6[y.val*3+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x0x7 := rapidBatch22 8 0 7
+theorem mixed8x0x7_ok : ∀ y : Fin 1, ∀ γ : Fin 2,
+    fusedValid 8 0 7 y.val γ.val mixed8x0x7[y.val*2+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x0x8 := rapidBatch22 8 0 8
+theorem mixed8x0x8_ok : ∀ y : Fin 1, ∀ γ : Fin 1,
+    fusedValid 8 0 8 y.val γ.val mixed8x0x8[y.val*1+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x1x2 := rapidBatch22 8 1 2
+theorem mixed8x1x2_ok : ∀ y : Fin 2, ∀ γ : Fin 6,
+    fusedValid 8 1 2 y.val γ.val mixed8x1x2[y.val*6+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x1x3 := rapidBatch22 8 1 3
+theorem mixed8x1x3_ok : ∀ y : Fin 2, ∀ γ : Fin 5,
+    fusedValid 8 1 3 y.val γ.val mixed8x1x3[y.val*5+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x1x4 := rapidBatch22 8 1 4
+theorem mixed8x1x4_ok : ∀ y : Fin 2, ∀ γ : Fin 4,
+    fusedValid 8 1 4 y.val γ.val mixed8x1x4[y.val*4+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x1x5 := rapidBatch22 8 1 5
+theorem mixed8x1x5_ok : ∀ y : Fin 2, ∀ γ : Fin 3,
+    fusedValid 8 1 5 y.val γ.val mixed8x1x5[y.val*3+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x1x6 := rapidBatch22 8 1 6
+theorem mixed8x1x6_ok : ∀ y : Fin 2, ∀ γ : Fin 2,
+    fusedValid 8 1 6 y.val γ.val mixed8x1x6[y.val*2+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x1x7 := rapidBatch22 8 1 7
+theorem mixed8x1x7_ok : ∀ y : Fin 2, ∀ γ : Fin 1,
+    fusedValid 8 1 7 y.val γ.val mixed8x1x7[y.val*1+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x2x2 := rapidBatch22 8 2 2
+theorem mixed8x2x2_ok : ∀ y : Fin 3, ∀ γ : Fin 5,
+    fusedValid 8 2 2 y.val γ.val mixed8x2x2[y.val*5+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x2x3 := rapidBatch22 8 2 3
+theorem mixed8x2x3_ok : ∀ y : Fin 3, ∀ γ : Fin 4,
+    fusedValid 8 2 3 y.val γ.val mixed8x2x3[y.val*4+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x2x4 := rapidBatch22 8 2 4
+theorem mixed8x2x4_ok : ∀ y : Fin 3, ∀ γ : Fin 3,
+    fusedValid 8 2 4 y.val γ.val mixed8x2x4[y.val*3+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x2x5 := rapidBatch22 8 2 5
+theorem mixed8x2x5_ok : ∀ y : Fin 3, ∀ γ : Fin 2,
+    fusedValid 8 2 5 y.val γ.val mixed8x2x5[y.val*2+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x2x6 := rapidBatch22 8 2 6
+theorem mixed8x2x6_ok : ∀ y : Fin 3, ∀ γ : Fin 1,
+    fusedValid 8 2 6 y.val γ.val mixed8x2x6[y.val*1+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x3x2 := rapidBatch22 8 3 2
+theorem mixed8x3x2_ok : ∀ y : Fin 4, ∀ γ : Fin 4,
+    fusedValid 8 3 2 y.val γ.val mixed8x3x2[y.val*4+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x3x3 := rapidBatch22 8 3 3
+theorem mixed8x3x3_ok : ∀ y : Fin 4, ∀ γ : Fin 3,
+    fusedValid 8 3 3 y.val γ.val mixed8x3x3[y.val*3+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x3x4 := rapidBatch22 8 3 4
+theorem mixed8x3x4_ok : ∀ y : Fin 4, ∀ γ : Fin 2,
+    fusedValid 8 3 4 y.val γ.val mixed8x3x4[y.val*2+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x3x5 := rapidBatch22 8 3 5
+theorem mixed8x3x5_ok : ∀ y : Fin 4, ∀ γ : Fin 1,
+    fusedValid 8 3 5 y.val γ.val mixed8x3x5[y.val*1+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x4x2 := rapidBatch22 8 4 2
+theorem mixed8x4x2_ok : ∀ y : Fin 5, ∀ γ : Fin 3,
+    fusedValid 8 4 2 y.val γ.val mixed8x4x2[y.val*3+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x4x3 := rapidBatch22 8 4 3
+theorem mixed8x4x3_ok : ∀ y : Fin 5, ∀ γ : Fin 2,
+    fusedValid 8 4 3 y.val γ.val mixed8x4x3[y.val*2+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x4x4 := rapidBatch22 8 4 4
+theorem mixed8x4x4_ok : ∀ y : Fin 5, ∀ γ : Fin 1,
+    fusedValid 8 4 4 y.val γ.val mixed8x4x4[y.val*1+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x5x2 := rapidBatch22 8 5 2
+theorem mixed8x5x2_ok : ∀ y : Fin 6, ∀ γ : Fin 2,
+    fusedValid 8 5 2 y.val γ.val mixed8x5x2[y.val*2+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x5x3 := rapidBatch22 8 5 3
+theorem mixed8x5x3_ok : ∀ y : Fin 6, ∀ γ : Fin 1,
+    fusedValid 8 5 3 y.val γ.val mixed8x5x3[y.val*1+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def mixed8x6x2 := rapidBatch22 8 6 2
+theorem mixed8x6x2_ok : ∀ y : Fin 7, ∀ γ : Fin 1,
+    fusedValid 8 6 2 y.val γ.val mixed8x6x2[y.val*1+γ.val]! := by
+  unfold fusedValid
+  decide +kernel
+def panel8 : Nat → Nat → List Nat
+  | 0, 2 => mixed8x0x2
+  | 0, 3 => mixed8x0x3
+  | 0, 4 => mixed8x0x4
+  | 0, 5 => mixed8x0x5
+  | 0, 6 => mixed8x0x6
+  | 0, 7 => mixed8x0x7
+  | 0, 8 => mixed8x0x8
+  | 1, 2 => mixed8x1x2
+  | 1, 3 => mixed8x1x3
+  | 1, 4 => mixed8x1x4
+  | 1, 5 => mixed8x1x5
+  | 1, 6 => mixed8x1x6
+  | 1, 7 => mixed8x1x7
+  | 2, 2 => mixed8x2x2
+  | 2, 3 => mixed8x2x3
+  | 2, 4 => mixed8x2x4
+  | 2, 5 => mixed8x2x5
+  | 2, 6 => mixed8x2x6
+  | 3, 2 => mixed8x3x2
+  | 3, 3 => mixed8x3x3
+  | 3, 4 => mixed8x3x4
+  | 3, 5 => mixed8x3x5
+  | 4, 2 => mixed8x4x2
+  | 4, 3 => mixed8x4x3
+  | 4, 4 => mixed8x4x4
+  | 5, 2 => mixed8x5x2
+  | 5, 3 => mixed8x5x3
+  | 6, 2 => mixed8x6x2
+  | _, _ => []
+theorem panel8_ok : ∀ p : Nat, p ≤ 6 → ∀ D : Nat, 2 ≤ D → D ≤ 8-p →
+    ∀ y : Nat, y ≤ p → ∀ γ : Nat, γ ≤ 8-p-D →
+    fusedValid 8 p D y γ (panel8 p D)[y*(9-p-D)+γ]!
+  | 0, _, 2, _, _, y, hy, γ, hγ => mixed8x0x2_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 0, _, 3, _, _, y, hy, γ, hγ => mixed8x0x3_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 0, _, 4, _, _, y, hy, γ, hγ => mixed8x0x4_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 0, _, 5, _, _, y, hy, γ, hγ => mixed8x0x5_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 0, _, 6, _, _, y, hy, γ, hγ => mixed8x0x6_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 0, _, 7, _, _, y, hy, γ, hγ => mixed8x0x7_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 0, _, 8, _, _, y, hy, γ, hγ => mixed8x0x8_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 1, _, 2, _, _, y, hy, γ, hγ => mixed8x1x2_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 1, _, 3, _, _, y, hy, γ, hγ => mixed8x1x3_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 1, _, 4, _, _, y, hy, γ, hγ => mixed8x1x4_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 1, _, 5, _, _, y, hy, γ, hγ => mixed8x1x5_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 1, _, 6, _, _, y, hy, γ, hγ => mixed8x1x6_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 1, _, 7, _, _, y, hy, γ, hγ => mixed8x1x7_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 2, _, 2, _, _, y, hy, γ, hγ => mixed8x2x2_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 2, _, 3, _, _, y, hy, γ, hγ => mixed8x2x3_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 2, _, 4, _, _, y, hy, γ, hγ => mixed8x2x4_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 2, _, 5, _, _, y, hy, γ, hγ => mixed8x2x5_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 2, _, 6, _, _, y, hy, γ, hγ => mixed8x2x6_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 3, _, 2, _, _, y, hy, γ, hγ => mixed8x3x2_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 3, _, 3, _, _, y, hy, γ, hγ => mixed8x3x3_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 3, _, 4, _, _, y, hy, γ, hγ => mixed8x3x4_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 3, _, 5, _, _, y, hy, γ, hγ => mixed8x3x5_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 4, _, 2, _, _, y, hy, γ, hγ => mixed8x4x2_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 4, _, 3, _, _, y, hy, γ, hγ => mixed8x4x3_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 4, _, 4, _, _, y, hy, γ, hγ => mixed8x4x4_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 5, _, 2, _, _, y, hy, γ, hγ => mixed8x5x2_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 5, _, 3, _, _, y, hy, γ, hγ => mixed8x5x3_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 6, _, 2, _, _, y, hy, γ, hγ => mixed8x6x2_ok ⟨y, by omega⟩ ⟨γ, by omega⟩
+  | 0, _, 0, _, _, _, _, _, _ => by omega
+  | 0, _, 1, _, _, _, _, _, _ => by omega
+  | 0, _, D+9, _, _, _, _, _, _ => by omega
+  | 1, _, 0, _, _, _, _, _, _ => by omega
+  | 1, _, 1, _, _, _, _, _, _ => by omega
+  | 1, _, D+8, _, _, _, _, _, _ => by omega
+  | 2, _, 0, _, _, _, _, _, _ => by omega
+  | 2, _, 1, _, _, _, _, _, _ => by omega
+  | 2, _, D+7, _, _, _, _, _, _ => by omega
+  | 3, _, 0, _, _, _, _, _, _ => by omega
+  | 3, _, 1, _, _, _, _, _, _ => by omega
+  | 3, _, D+6, _, _, _, _, _, _ => by omega
+  | 4, _, 0, _, _, _, _, _, _ => by omega
+  | 4, _, 1, _, _, _, _, _, _ => by omega
+  | 4, _, D+5, _, _, _, _, _, _ => by omega
+  | 5, _, 0, _, _, _, _, _, _ => by omega
+  | 5, _, 1, _, _, _, _, _, _ => by omega
+  | 5, _, D+4, _, _, _, _, _, _ => by omega
+  | 6, _, 0, _, _, _, _, _, _ => by omega
+  | 6, _, 1, _, _, _, _, _, _ => by omega
+  | 6, _, D+3, _, _, _, _, _, _ => by omega
+  | p+7, _, _, _, _, _, _, _, _ => by omega
+#print axioms panel8_ok
+end RadiusMini.Mixed

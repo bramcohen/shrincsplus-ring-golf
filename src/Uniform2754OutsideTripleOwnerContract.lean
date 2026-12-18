@@ -1,0 +1,90 @@
+import Uniform2754OutsideTripleOverlapAssign
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior
+open Finset Contacts Batch Tensor Function Window
+open _root_.Alias29.Digest (Ticket)
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 3400000
+set_option maxRecDepth 24000
+variable {n j : ℕ} {k : Fin 3} {r : Ticket} {a : Bucket n}
+
+def chargeAt (k : Fin 3) (r : Ticket) (a : Bucket n) (t : ℕ) : Option (Fin n) → ℚ
+  | none => 1/512 + (univ.filter (Used (Event.tapes k a) (Event.path k r) (t+1))).card * Schedule.grant n
+  | some i => Masks.ind (DirectBy k t r (a i))
+
+theorem chargeNN (t : ℕ) (i : Option (Fin n)) : 0 ≤ chargeAt k r a t i := by
+  cases i with
+  | none => exact add_nonneg (by norm_num) (mul_nonneg (Nat.cast_nonneg _) (Schedule.grantNN _))
+  | some => exact indNN _
+
+def multiplier (j : ℕ) (k : Fin 3) (r : Ticket) (a : Bucket n) :=
+  ∏ t : Fin j, ∑ i,chargeAt k r a t.val i
+
+private theorem orderedProd (T : List ℕ) (f : ℕ → ℚ) (h : T.Pairwise (· > ·)) :
+    (T.map f).prod = ∏ t ∈ T.toFinset, f t := by
+  induction T with
+  | nil => simp
+  | cons t T ih =>
+    obtain ⟨p,q⟩ := List.pairwise_cons.mp h
+    have ne : t ∉ T.toFinset := fun e => lt_irrefl t (p t (List.mem_toFinset.mp e))
+    rw [List.map_cons,List.prod_cons,List.toFinset_cons,prod_insert ne,ih q]
+
+theorem Sheet.charge (s : Sheet n j) (ok : s.D.Tight j s.T) (h : s.D.along k r a) :
+    s.D.factor s.T ≤ ∏ t : Fin j, chargeAt k r a t.val (s.assign t) := by
+  let Z := univ.filter fun t : Fin j => s.assign t = none
+  have eq : s.D.factor s.T = ∏ t ∈ Z,s.D.toll t.val := by
+    unfold Traffic.factor
+    rw [orderedProd s.T _ s.sorted]
+    symm
+    refine prod_bij (fun t _ => t.val) ?_ ?_ ?_ ?_
+    · intro t ht
+      exact List.mem_toFinset.mpr ((s.none_iff ok t).mp (mem_filter.mp ht).2)
+    · exact fun _ _ _ _ e => Fin.ext e
+    · intro u hu
+      have m := List.mem_toFinset.mp hu
+      let t : Fin j := ⟨u,s.pre u m⟩
+      exact ⟨t,mem_filter.mpr ⟨mem_univ _,(s.none_iff ok t).mpr m⟩,rfl⟩
+    exact fun _ _ => rfl
+  have drop : (∏ t ∈ Z, chargeAt k r a t.val (s.assign t)) =
+      ∏ t : Fin j,chargeAt k r a t.val (s.assign t) := by
+    apply prod_subset (subset_univ _)
+    intro t _ ht
+    cases e : s.assign t with
+    | none => exact False.elim (ht (mem_filter.mpr ⟨mem_univ _,e⟩))
+    | some i =>
+      have z := h.2 i t.val ((s.some_iff t i).mp e)
+      simp only [chargeAt,Masks.ind,if_pos z]
+  rw [eq,←drop]
+  apply prod_le_prod (fun t _ => s.D.tollNN t.val)
+  intro t ht
+  rw [(mem_filter.mp ht).2,chargeAt,Traffic.toll]
+  exact add_le_add le_rfl (mul_le_mul_of_nonneg_right
+    (Nat.cast_le.mpr (card_le_card (s.D.occupiedUsed h.1 _))) (Schedule.grantNN _))
+
+theorem contract {C : Finset (Sheet n j)} (tight : ∀ s∈C,s.D.Tight j s.T) (a : Bucket n) :
+    (∑ s∈C,s.D.factor s.T * s.D.weight k r a) ≤ multiplier j k r a := by
+  let U := C.filter fun s => s.D.along k r a
+  let F := fun (f : Fin j → Option (Fin n)) => ∏ t,chargeAt k r a t.val (f t)
+  have inj : Set.InjOn Sheet.assign (U : Set (Sheet n j)) := by
+    intro s hs q hq e
+    obtain ⟨m,u⟩ := mem_filter.mp (show s ∈ U from hs)
+    obtain ⟨l,v⟩ := mem_filter.mp (show q ∈ U from hq)
+    exact Sheet.assign_inj (tight s m) (tight q l) u.1 v.1 e
+  have e : (∑ s∈C,s.D.factor s.T * s.D.weight k r a) = ∑ s∈U,s.D.factor s.T := by
+    unfold U
+    rw [sum_filter]
+    apply sum_congr rfl
+    intro s _
+    by_cases h : s.D.along k r a <;> simp [Traffic.weight,Masks.ind,h]
+  rw [e]
+  calc
+    _ ≤ ∑ s∈U,F s.assign := sum_le_sum fun s hs =>
+      s.charge (tight s (mem_filter.mp hs).1) (mem_filter.mp hs).2
+    _ = ∑ f∈U.image Sheet.assign,F f := (sum_image inj).symm
+    _ ≤ ∑ f,F f := sum_le_sum_of_subset_of_nonneg (subset_univ _)
+      (fun _ _ _ => prod_nonneg fun _ _ => chargeNN _ _)
+    _ = multiplier j k r a := (Fintype.prod_sum (fun t : Fin j => chargeAt k r a t.val)).symm
+
+#print axioms contract
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

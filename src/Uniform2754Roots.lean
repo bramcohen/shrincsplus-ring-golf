@@ -1,0 +1,82 @@
+/-
+Uniform2754Roots: aggregate root of the uniform2754 proof closure.
+It imports the 55 roots of the closure (12,195 modules). This repository holds
+the 10,114 hand-written derivation modules of that closure; the 2,081 generated
+table modules are not included yet (tables/README.md), so this module, and every root
+whose closure reaches a table, does not build yet. These roots build now:
+  Uniform2754ChainCount
+  Uniform2754ChainSlot
+  Uniform2754ChainStorePack
+  Uniform2754ChainWitness
+  Uniform2754HighDeep
+  Uniform2754HighEndpointMaclaurin
+  Uniform2754HighSourceOrderedHelper
+  Uniform2754HighSourceOrderedKernelCoarse
+  Uniform2754HighSourceOrderedSuper
+9 of the roots are themselves generated tables:
+  Uniform2754ChainCompactHighAudit30
+  Uniform2754ChainCompactHighAudit34
+  Uniform2754ChainCompactHighAudit44
+  Uniform2754ChainCompactHighWrapper
+  Uniform2754ChainCompactPilot
+  Uniform2754ChainWarmProofFiveTightPrice
+  Uniform2754ChainWarmProofTraceLagHornerAnyQ9Load
+  Uniform2754ChainWarmProofTraceLagHornerMenuQ8Load
+  Uniform2754HighLoadGapPlan
+See docs/CHAIN_PLAN.md for the plan these roots belong to.
+-/
+import Uniform2753Gate
+import Uniform2753Projected
+import Uniform2753Ranges
+import Uniform2753Sides
+import Uniform2754BlockFold
+import Uniform2754CarrierGuardMass
+import Uniform2754ChainColumns
+import Uniform2754ChainCompactFullMixed
+import Uniform2754ChainCompactFullPilot
+import Uniform2754ChainCompactHighAudit30
+import Uniform2754ChainCompactHighAudit34
+import Uniform2754ChainCompactHighAudit44
+import Uniform2754ChainCompactHighWrapper
+import Uniform2754ChainCompactPilot
+import Uniform2754ChainCount
+import Uniform2754ChainRadiusProofJointShiftLightFiveTotal
+import Uniform2754ChainRadiusProofJointShiftLightFourOnce
+import Uniform2754ChainRadiusProofJointShiftLightPriceThree
+import Uniform2754ChainRadiusProofJointShiftLightSixEntryAll
+import Uniform2754ChainSlot
+import Uniform2754ChainStorePack
+import Uniform2754ChainSupport
+import Uniform2754ChainWarmProofFiveTightPrice
+import Uniform2754ChainWarmProofSevenPackedPrice
+import Uniform2754ChainWarmProofSixPrice
+import Uniform2754ChainWarmProofTraceLagHornerAnyQ9Load
+import Uniform2754ChainWarmProofTraceLagHornerMenuQ8Load
+import Uniform2754ChainWitness
+import Uniform2754FinalMessages21
+import Uniform2754HighCarrierWTight
+import Uniform2754HighDeep
+import Uniform2754HighEndpointCensus
+import Uniform2754HighEndpointCensusZero
+import Uniform2754HighEndpointCoverCheck
+import Uniform2754HighEndpointFine
+import Uniform2754HighEndpointGlue
+import Uniform2754HighEndpointMaclaurin
+import Uniform2754HighEndpointReturnPin
+import Uniform2754HighLoadGapPlan
+import Uniform2754HighSource
+import Uniform2754HighSourceCensusRate
+import Uniform2754HighSourceOrderedHelper
+import Uniform2754HighSourceOrderedKernelCoarse
+import Uniform2754HighSourceOrderedSuper
+import Uniform2754LateRateBank
+import Uniform2754SmallFirst
+import Uniform2754SmallPinGap
+import Uniform2754SmallPinService
+import Uniform2754WorkerCuts44
+import Uniform2754WorkerPriceTableTicks
+import Uniform2754WorkerProfileFitAll
+import Uniform2754WorkerThreeCover
+import Uniform2754WorkerThreeEarly
+import Uniform2754WorkerThreePair
+import Uniform2754WorkerThreeResidual

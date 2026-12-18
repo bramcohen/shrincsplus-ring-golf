@@ -1,0 +1,79 @@
+import Uniform2754FullPrice
+import Uniform2754Certified
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Policy
+open Finset Contacts PhysicalRanks Paths RateAudit Batch _root_.Alias29
+noncomputable section
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 25000
+set_option exponentiation.threshold 70000
+
+def rowOK (i : Fin 28) := ∀ k : Fin 3,
+  Integer.Recover.finishAt (Event.width k) (i.val+1) 0 = (fullEarlyLiteral k.val i.val).1 ∧
+  Integer.Recover.finishAt (Event.width k) (i.val+1) 16 = (fullEarlyLiteral k.val i.val).2
+
+variable (use : Fin 28 → Bool)
+def replayPlan : Plan := fun k i => if use i then candidatePlan k i else Reentry.candidatePlan k i
+def replayPrice (m : Bool) : Rates := fun k i =>
+  if use i then fullEarlyPrice m k i else literalPrice m k i
+
+def replayOK := ∀ i, use i = true → SizeBundle (i.val+1) ∧ rowOK i
+
+theorem replayCertified (proof : replayOK use) : Certified (replayPlan use) where
+  nz := by
+    intro k i b hb z j
+    unfold replayPlan
+    split
+    · exact posPrice ..
+    · exact selectedPlan.nz k i b hb z j
+  step := by
+    intro k i b hb
+    unfold replayPlan
+    split
+    next on =>
+      have h := @actualStep (Fin (i.val+1)) _ _ b (Event.width k) (widthOK k) hb
+        (by rw [Fintype.card_fin];omega) (by
+          rw [Fintype.card_fin]
+          exact fun _ hu => bundleVerified (proof i on).1 hu)
+      rw [Fintype.card_fin] at h
+      exact @h
+    exact selectedPlan.step k i b hb
+  last := by
+    intro k i z j hj
+    unfold replayPlan
+    split
+    · unfold candidatePlan price
+      rw [if_pos rfl]
+      exact le_max_right _ _
+    · exact selectedPlan.last k i z j hj
+
+theorem replayTables (proof : replayOK use) :
+    tableCost (quoteFirst (replayPlan use)) ≤ tableCost (replayPrice use true) ∧
+    tableCost (quoteOwners (replayPlan use)) ≤ tableCost (replayPrice use false) := by
+  constructor <;> apply tableMono <;> intro k i <;>
+    have h := fullTable k i
+  · by_cases on : use i = true
+    · have e := initialBill _ _ 0 h.fits (by omega)
+      rw [((proof i on).2 k).1] at e
+      simp only [replayPrice,quoteFirst,replayPlan,if_pos on,candidatePlan]
+      exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right e
+        (by positivity : 0 ≤ (Event.width k:ℚ)^(i.val+1))) (Load.capPos k)
+    · have e := Reentry.initialBill _ _ 0 h.fits (by omega)
+      rw [h.values.1] at e
+      simp only [replayPrice,quoteFirst,replayPlan,if_neg on,Reentry.candidatePlan]
+      exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right e
+        (by positivity : 0 ≤ (Event.width k:ℚ)^(i.val+1))) (Load.capPos k)
+  · by_cases on : use i = true
+    · have e := initialBill _ _ 16 h.fits (by omega)
+      rw [((proof i on).2 k).2] at e
+      simp only [replayPrice,quoteOwners,replayPlan,if_pos on,candidatePlan]
+      exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right e
+        (by positivity : 0 ≤ (Event.width k:ℚ)^(i.val+1))) (Load.capPos k)
+    · have e := Reentry.initialBill _ _ 16 h.fits (by omega)
+      rw [h.values.2] at e
+      simp only [replayPrice,quoteOwners,replayPlan,if_neg on,Reentry.candidatePlan]
+      exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right e
+        (by positivity : 0 ≤ (Event.width k:ℚ)^(i.val+1))) (Load.capPos k)
+#print axioms replayCertified
+#print axioms replayTables
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Policy

@@ -1,0 +1,91 @@
+import Uniform2754OrdinaryTerminal
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated
+open Contacts Cover PhysicalRanks Finset Paired Paths Batch
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2500000
+set_option maxRecDepth 16000
+variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
+    {r : H → Choice} {b : H → Run} {w : Path} {m : Paired.Mask} {d : Fin 4}
+    {Z : H → Finset X} {P : Finset (H → X)} {p : X → Path}
+
+variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
+    {g : H → Status} {M A N : H → ℚ}
+
+
+open Discount (Selection)
+abbrev CostOfHit := ℕ → Status → Fin 4 → Bool → ℕ → Option Wide.Ticket → Bool → ℚ
+abbrev CostOfRoot := ℕ → Status → Fin 4 → Option Wide.Ticket → Bool → ℚ
+
+def terminalQuote (q z u : ℕ) (d : Fin 4) (m : Paired.Mask) (g : H → Status)
+    (r : H → Choice) (b : H → Run) (s : Selection) (T : ℕ → ℕ → ℚ)
+    (cost : CostOfHit) (root : CostOfRoot) : Terminal H :=
+  fun y A f =>
+    let U := match y with
+      | none => A
+      | some j => insert j A
+    let B := fun j => if y=some j then root u (g j) d else cost u (g j) d y.isSome (f j)
+    let v := plainAfter (afterwards 7 g defer r) 8 b (fun _ => true)
+    charge s.early s.fuel7 q z d m r b U
+      (fun x => Draws.retain8 q z b x s.late s.fuel8 [0,1,2,3])
+      (rates U v u B) (names U v) T
+
+def atScore (a w : Path) (d : Fin 4) (far : Bool) (n : ℕ) :=
+  if far then ∃ k, 1 ≤ k ∧ k ≤ 8 ∧ Full2754.Positive.stripHit a w (28+d.val) k n
+  else ∃ k, 1 ≤ k ∧ k ≤ 8 ∧ ∃ x,markAt a w (28+d.val) k x ∧ x < Geometry.size k ∧
+    n = Wave.amount 512 10 k x - 2
+
+theorem quoted (hu : Width u) (hw : (w.site 0).val < u)
+    (old : ∀ j,Paired.History p key w (S j) 7 (M j) (g j))
+    (sv : ∀ j,V j ⊆ S j) (nv : ∀ j,(V j).Nonempty)
+    (sz : ∀ j,Z j ⊆ V j) (nz : ∀ j,(Z j).Nonempty)
+    (mv : ∀ j,∀ y ∈ V j,Choice.Matches (p y) w 28 (r j))
+    (mz : ∀ j,∀ y ∈ Z j,Models (p y) w 32 (b j))
+    (mid : ∀ j,Paired.History p key w (V j) 8 (A j) (afterwards 7 g defer r j))
+    (next : ∀ j,Paired.History p key w (Z j) 9 (N j)
+      (plainAfter (afterwards 7 g defer r) 8 b (fun _ => true) j))
+
+
+    (cost : CostOfHit) (root : CostOfRoot)
+    (sc : ∀ j,Paired.History p key w (Z j) 7 (N j) (g j) →
+      ∀ far n,0 < n → ∀ R ⊆ Z j,(∀ a ∈ R,atScore (p a) w d far n) →
+      ∀ o : Option Wide.Ticket,(∀ t,o=some t → ∀ a ∈ R,t.keeps 32 (p a) w) →
+      Input p w R .pending (fun y => N j * cost u (g j) d far n o y))
+    (rt : ∀ j,Paired.History p key w (Z j) 7 (N j) (g j) →
+      ∀ R ⊆ Z j,(∀ a ∈ R,markAt (p a) w (28+d.val) 0 0) →
+      ∀ o : Option Wide.Ticket,(∀ t,o=some t → ∀ a ∈ R,t.keeps 32 (p a) w) →
+      Input p w R .pending (fun y => N j * root u (g j) d o y))
+    (s : Selection) (T : ℕ → ℕ → ℚ) (cap : ∀ k h,k+h ≤ Fintype.card H → table8 k h ≤ T k h) :
+    totalBill s.early s.fuel7 q z d m r b (fun a : H → X => p ∘ a) w s.first s.depth
+      (fun x => Draws.retain8 q z b x s.late s.fuel8 [0,1,2,3]) (Fintype.piFinset Z) ≤
+    (∏ j,N j) * numerical q z d r b s (terminalQuote q z u d m g r b s T cost root) := by
+  refine numericalBound _ _ _ _ _ ?_ ?_
+  · intro _ U W f h
+    have free : U ⊆ openOwners r b := subset_union_right.trans h.free
+    refine groupTerminal hu hw old sv nv sz nz mv mz mid next U free
+      (fun j a => atScore a w d false (f j)) (fun j => cost u (g j) d false (f j))
+      (fun j hj old => sc j old false _ (h.positive j hj)) s.early s.fuel7 h.subset
+      (fun a ha j hj => h.hit a ha j hj) _ T cap
+  intro y hy _ U W f h
+  have free : insert y U ⊆ openOwners r b :=
+    insert_subset hy ((subset_union_right.trans h.free).trans (erase_subset ..))
+  let D := fun j a => if y=j then markAt a w (28+d.val) 0 0 else atScore a w d true (f j)
+  let B := fun j => if some y=some j then root u (g j) d else cost u (g j) d true (f j)
+  refine groupTerminal hu hw old sv nv sz nz mv mz mid next (insert y U) free D B ?_
+    s.early s.fuel7 (h.subset.trans (filter_subset _ _)) ?_ _ T cap
+  · intro j hj prev
+    by_cases eq : y=j
+    · simp only [D,B,if_pos eq,if_pos (congrArg some eq)]
+      exact rt j prev
+    simp only [D,B,Option.some.injEq,if_neg eq]
+    exact sc j prev true _ (h.positive j ((mem_insert.mp hj).resolve_left (Ne.symm eq)))
+  intro a ha j hj
+  by_cases e : y=j
+  · subst j
+    simp only [D,if_true]
+    exact (mem_filter.mp (h.subset ha)).2
+  rw [show D j (p (a j)) = atScore (p (a j)) w d true (f j) from if_neg e]
+  exact h.hit a ha j ((mem_insert.mp hj).resolve_left (Ne.symm e))
+#print axioms quoted
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

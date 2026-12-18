@@ -1,0 +1,102 @@
+import Uniform2754ChainRepairCarried
+import Uniform2754ChainRepairPhase
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
+open Finset Contacts Cover Batch
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+open _root_.Alias29.Digest (Ticket)
+open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
+open Reentry.Partial Reentry.Partial.Flex Reentry.Partial.Flex.Wide.Repair
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2800000
+set_option maxRecDepth 10000
+variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
+
+namespace Coins
+structure Packet (n : ℕ) where
+  ys : OrderedOffers n
+  A : Finset (Fin n)
+  D : Finset (Fin n)
+  T : Finset (Fin n)
+  site : Fin n → Site
+
+namespace Packet
+variable (p : Packet n)
+def paths (r : Draw n) : Fin n → Contacts.Path := fun i => through (r.2 i) (p.site i)
+def support := p.T ∪ (p.D ∪ marksOf p.ys.2) ∪ (p.A ∪ marksOf p.ys.1)
+def projection (B : ℕ) (U : Finset (Fin n)) :=
+  (p.ys,fun i => (if i∈U then Timing.phase p.A p.D p.ys i
+    else Timing.stage B p.ys i B, p.site i))
+def fee (q z B : ℕ) :=
+  (if B=28 then Wide.Repair.quote 28 q z p.A.card p.ys.1 else 1) *
+    Wide.Repair.quote 32 q z p.D.card p.ys.2
+
+structure admissible (q z B : ℕ) (U : Finset (Fin n)) (v : DrawRanks n) (r : Draw n) : Prop where
+  paid : U=p.support
+  outside : ∀ i∉U,p.site i=backward (r.2 i) B (siteAt 0)
+  first : if B=28 then block q z 28 v (p.paths r) (target B r) p.A p.ys.1 ∧
+      central (p.paths r) (target B r) 32 p.A=central (p.paths r) (target B r) 32 p.D
+    else p.A=∅ ∧ p.ys.1=[]
+  second : block q z 32 v (p.paths r) (target B r) p.D p.ys.2
+  next : central (p.paths r) (target B r) 36 p.D=central (p.paths r) (target B r) 36 p.T
+  finish : ∃ L f,Finish (target B r) (p.paths r) v p.T L f
+
+end Packet
+
+variable {q z : ℕ} {U : Finset (Fin n)} {v : DrawRanks n} {r : Draw n}
+
+theorem issue (l : B=28 ∨ B=32) {e : Plan.Key n}
+    (h : Plan.realizedRow q z B k U v e) (a : score U e.2.1 r=1) :
+    ∃ p : Packet n,p.admissible q z B U v r ∧ p.projection B U=roster B r e ∧
+      p.fee q z B=Plan.ticketFee q z B U e := by
+  have m : ∀ i t,(i,t)∈e.1.2.flatten → t.keeps 32 (wire B r e i) (target B r) := fun _ _ ht => marks32 l h a ht
+  have m' (eq : B=28) : ∀ i t,(i,t)∈e.1.1.flatten → t.keeps 28 (wire B r e i) (target B r) := by
+    subst B
+    exact fun _ _ ht => marks28 h a ht
+  have f := Plan.ticketEq l h
+  obtain ⟨x,b,T,pin,_,fit,u,fee,t,y,ch,off⟩ := h
+  let p : Packet n := ⟨e.1,Timing.firstPart B k x b,Wide.Repair.direct k b x 32,T,
+    fun i => start B (r.2 i) (e.2.1.2 i)⟩
+  have first := fit.2
+  have ac := fun i hi => (ch i hi).2
+  have second := mainCenters l fit (Or.inr rfl) u y ac a
+  refine ⟨p,⟨?_,?_,?_,?_,?_,?_⟩,?_,?_⟩
+  · rw [u,used,Packet.support]
+    by_cases j : B=28
+    · simp only [p,Timing.firstPart,if_pos j];rfl
+    rw [if_neg j] at first
+    simp only [p,Timing.firstPart,if_neg j,first,marksOf,List.flatten_nil,List.map_nil,
+      List.toFinset_nil,union_empty,paidHere]
+  · intro i m
+    change start B _ (e.2.1.2 i)=_
+    rw [off i m];rfl
+  · split
+    · rename_i j
+      rw [if_pos j] at first
+      have d := mainCenters (s:=28) l fit (Or.inl ⟨rfl,j⟩) u y ac a
+      have pres : p.A=Wide.Repair.direct k b x 28 := by simp only [p,Timing.firstPart,if_pos j]
+      rw [pres]
+      exact ⟨verified (s:=28) l fit (Or.inl ⟨rfl,j⟩) u y t ch a first (m' j),
+        d.2.trans second.1.symm⟩
+    rename_i neq
+    rw [if_neg neq] at first
+    exact ⟨if_neg neq,first⟩
+  · exact verified l fit (Or.inr rfl) u y t ch a fit.1 m
+  · exact second.2.trans (endCenters l fit u pin y ac a).symm
+  · exact terminal l fit u pin y t ch a
+  · refine Prod.ext rfl ?_
+    funext i
+    refine Prod.ext ?_ rfl
+    by_cases hi : i∈U
+    · exact (if_pos hi).trans (Timing.agrees fit (ac i hi).1.1).symm
+    simp only [Packet.projection,roster,if_neg hi,off i hi];rfl
+  rw [←f,fee,shares,Packet.fee]
+  by_cases j : B=28
+  · rw [if_pos j] at first
+    simp only [p,Timing.firstPart,if_pos j,fit.1.quoteEq,first.quoteEq]
+  simp only [p,if_neg j,fit.1.quoteEq]
+#print axioms issue
+end Coins
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
+

@@ -1,0 +1,67 @@
+import Uniform2754ChainPrefixProofIndex
+import Uniform2754ChainPrefixProofSparseHigher
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Index
+open Reentry.Paired
+noncomputable section
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 30000
+
+namespace Positive
+
+/- With cut zero the detail sum is empty. A single pooled value can
+   therefore answer every fine request at the same k and recent count. -/
+def reuse (C : Switches) (b : ℕ) (V : Block) (X : PartialPage) : PartialPage where
+  kept i w := if C b i w = 0 then (readRows V).other i w.k (w.x+w.y+w.z)
+    else X.kept i w
+  other := X.other
+
+def read (C : Switches) (b : ℕ) (V : Block) :=
+  reuse C b V (readRows V)
+
+theorem recovered {α : Type} [DecidableEq α] {t : Page} {decode : ℕ → α}
+    {f : α → Cell} (v : Valid t decode f) (addr : α → ℕ) (a : α)
+    (x : ℕ) (h : query t decode addr a = some x) : f a = some x := by
+  unfold query at h
+  dsimp only at h
+  split at h
+  · rename_i e
+    exact (congrArg f e.2).symm.trans ((v _ e.1).trans h)
+  contradiction
+
+theorem zero {u b n N v : ℕ} {A : Deck} {C : Switches} {P : PartialPage}
+    (i : Bool) (w : Window) (off : C b i w = 0) :
+    (pad (Higher.advance u b n N A C P) v).kept i w =
+    (pad (Higher.advance u b n N A C P) v).other i w.k (w.x+w.y+w.z) := by
+  have nil : detailCost u b n N A P w i 0 = some 0 := by
+    simp only [detailCost, segment, Nat.min_zero, Nat.sub_zero, series]
+  have add0 (a : Cell) : add (some 0) a = a := by
+    cases a <;> simp [add]
+  simp only [pad,Higher.advance,off,nil,add0,Nat.add_assoc]
+
+theorem reuseOK {u b n N v : ℕ} {A : Deck} {C : Switches}
+    {P X : PartialPage} {S : Sheet} {V : Block}
+    (h : Checks (pad (Higher.advance u b n N A C P) v) S)
+    (valid : Accepted V (pad (Higher.advance u b n N A C P) v))
+    (base : Checks X S) : Checks (reuse C b V X) S := by
+  refine ⟨?_,base.2⟩
+  intro i w
+  simp only [reuse]
+  split
+  · rename_i off
+    intro x hx
+    apply h.1 i w x
+    rw [zero i w off]
+    exact recovered valid.2 pairRank (i,w.k,w.x+w.y+w.z) x hx
+  exact base.1 i w
+
+theorem readOK {u b n N v : ℕ} {A : Deck} {C : Switches}
+    {P : PartialPage} {S : Sheet} {V : Block}
+    (h : Checks (pad (Higher.advance u b n N A C P) v) S)
+    (valid : Accepted V (pad (Higher.advance u b n N A C P) v)) :
+    Checks (read C b V) S :=
+  reuseOK h valid (Index.readOK h valid)
+#print axioms readOK
+end Positive
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Index

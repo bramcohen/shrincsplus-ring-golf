@@ -1,0 +1,57 @@
+import Uniform2754ChainFootprintAtSeven
+import Uniform2754ChainFootprintTwin
+import Uniform2754ChainFootprintSplitEight
+import Uniform2754ChainFootprintUniversalLate
+import Uniform2753MiddleSplit
+import Uniform2754ChainFootprintTail7U16Pilot
+import Uniform2754ChainOrderedProofNativePortableJoin7
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Index.Tail7U16.Delivery
+noncomputable section
+set_option maxHeartbeats 800000000
+set_option maxRecDepth 64000
+set_option exponentiation.threshold 20000000
+set_option Elab.async false
+
+open Together
+
+def mask8 : Screen := seen 0x100010000000500050000000000050004000000000014000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005000400000005000d00000000002c0014000000000000
+def mask9 : Screen := seen 0x10000000000010005000000000005000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000100050000000000040000000000000000
+def mask10 : Screen := seen 0x10005000000000005000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000100050000000000040000000000000000
+
+theorem tier8 : ∀ j < 4, Covers mask8 (Final7.terminals (Lanes.date 32 j)) := by
+  intro j hj
+  have e : j=0 ∨ j=1 ∨ j=2 ∨ j=3 := by omega
+  rcases e with rfl|rfl|rfl|rfl
+  · exact covers (F:=Memo.FramesQ7T33BP.kept) (G:=Memo.FramesQ7T33BP.other) (mask:=mask8) (by decide +kernel)
+  · exact covers (F:=Memo.FramesQ7T34BP.kept) (G:=Memo.FramesQ7T34BP.other) (mask:=mask8) (by decide +kernel)
+  · exact covers (F:=Memo.FramesQ7T35BP.kept) (G:=Memo.FramesQ7T35BP.other) (mask:=mask8) (by decide +kernel)
+  · exact covers (F:=Memo.concat Memo.Portable.Q7P35.F) (G:=Memo.concat Memo.Portable.Q7P35.Gp) (mask:=mask8) (by decide +kernel)
+
+theorem tier9 : ∀ j < 4, Covers mask9 (Final7.terminals (Lanes.date 36 j)) := by
+  intro j hj
+  have e : j=0 ∨ j=1 ∨ j=2 ∨ j=3 := by omega
+  rcases e with rfl|rfl|rfl|rfl
+  · exact covers (F:=Memo.FramesQ7T37BP.kept) (G:=Memo.FramesQ7T37BP.other) (mask:=mask9) (by decide +kernel)
+  · exact covers (F:=Memo.FramesQ7T38BP.kept) (G:=Memo.FramesQ7T38BP.other) (mask:=mask9) (by decide +kernel)
+  · exact covers (F:=Memo.FramesQ7T39BP.kept) (G:=Memo.FramesQ7T39BP.other) (mask:=mask9) (by decide +kernel)
+  · exact covers (F:=Memo.concat Memo.Portable.Q7P39.F) (G:=Memo.concat Memo.Portable.Q7P39.Gp) (mask:=mask9) (by decide +kernel)
+
+theorem tier10 : ∀ j < 4, Covers mask10 (Final7.terminals (Lanes.date 40 j)) := by
+  intro j hj
+  have e : j=0 ∨ j=1 ∨ j=2 ∨ j=3 := by omega
+  rcases e with rfl|rfl|rfl|rfl
+  · exact covers (F:=Memo.FramesQ7T41BP.kept) (G:=Memo.FramesQ7T41BP.other) (mask:=mask10) (by decide +kernel)
+  · exact covers (F:=Memo.FramesQ7T42BP.kept) (G:=Memo.FramesQ7T42BP.other) (mask:=mask10) (by decide +kernel)
+  · exact covers (F:=Memo.FramesQ7T43BP.kept) (G:=Memo.FramesQ7T43BP.other) (mask:=mask10) (by decide +kernel)
+  · exact covers (F:=Memo.concat Memo.Portable.Q7P43.F) (G:=Memo.concat Memo.Portable.Q7P43.Gp) (mask:=mask10) (by decide +kernel)
+
+def upperDeck := Gather.Split.Twin.full Gather.Split.LastEight.deck
+def middleDeck := Gather.Split.fast Gather.Split.middle
+def bank := Gather.Opening.Middle.cache
+def prepared := Together.priced 16 7 8 upperDeck Gather.Universal.Late.pool C Final7.terminals mask8 mask9 mask10
+def step := pad (Port.shared 16 7 7 7 middleDeck bank C prepared) 12
+def portion (j m : ℕ) := rangeOK V7 step j m
+#print axioms tier10
+
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Index.Tail7U16.Delivery

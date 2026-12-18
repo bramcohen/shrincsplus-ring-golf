@@ -1,0 +1,96 @@
+import Alias29ExternalOmit
+namespace Short2755.Primary.RootGame.Alias29.External
+open Windows RateAudit Finset Counter92
+open ShrincsGolfCandidate.Bgs4.Ext2899.R97
+open OracleComp OracleSpec OracleComp.EvalDist
+open scoped ENNReal Classical
+noncomputable section
+set_option maxHeartbeats 850000
+set_option maxRecDepth 16000
+set_option exponentiation.threshold 10000
+open Census _root_.Alias29.Digest Batch
+open ShrincsGolfCandidate.CodeW
+open _root_.Short2755.Primary.Grid.Join.Measure
+open _root_.Alias29.Digest (Answer)
+variable {Msg : Type} [DecidableEq Msg] (u : Key) (adv : Adv Salt Msg Answer) (q : ℕ) (w : Row)
+local notation "U" => sample u.model.game adv q (2^40) w
+def marked (i : (U).I) (k : ℕ) := Xk event (((U).out i).1.take q) ((U).out i).2.1 k
+
+theorem one_mark (k : ℕ) (hk : k < w.cap) :
+    (U).law.ev (fun i => if marked u adv q w i k then 1 else 0) ≤ average u (min q (2^40)+w.cap) := by
+  let z (b e : List Answer) := if Xk event (b.take q) e k then (1:ℚ) else 0
+  have eq := (U).lift (fun t => z t.1 t.2.1) (fun _ => by unfold z;split <;> norm_num)
+  have flag (b e : List Answer) :
+      ENNReal.ofReal (z b e : ℝ) = ShrincsGolfCandidate.Bgs4.Ext2899.R97.ind
+        (Xk event (b.take q) e k) := by
+    unfold z
+    split
+    next h => rw [ind_of h]; norm_num
+    next h => rw [ind_of_not h]; norm_num
+  simp only [blind,expectedValue_bind,expectedValue_pure,flag,ev_const] at eq
+  have le := prefixOmitted (config u.model.game) event event_mono q (2^40) w.cap k hk
+  have cm := cov_mean u (min q (2^40)+w.cap)
+  exact (Rat.cast_le (K:=ℝ)).mp ((ENNReal.ofReal_le_ofReal_iff (Rat.cast_nonneg.mpr (avg_nn u _))).mp
+    (eq.le.trans (le.trans cm.le)))
+
+theorem all_marks (m : ℕ) (hm : m ≤ w.cap) :
+    (U).law.ev (PrefixMean.marks (marked u adv q w) m) ≤ m * average u (min q (2^40)+w.cap) := by
+  unfold PrefixMean.marks Law.ev
+  simp only [mul_sum]
+  rw [sum_comm]
+  refine le_trans (sum_le_sum fun k h => one_mark u adv q w k (lt_of_lt_of_le (mem_range.mp h) hm)) ?_
+  simp
+
+section
+variable {K : Type} [Fintype K] [Fintype Msg] (ν : Law K) (keys : K → Key)
+    (policy : K → Adv Salt Msg Answer)
+local notation "G" => (fun k => Model.game (Key.model (keys k)))
+local notation "I" => Space G policy q (2^40) w
+local notation "R" => trial ν G policy q (2^40) w
+local notation "C" => counts ν G policy q (2^40) w
+def seen (i : I) := marked (keys i.1) (policy i.1) q w i.2
+omit [Fintype Msg] in
+theorem seen_mean (m : ℕ) (hm : m ≤ w.cap) :
+    (law ν G policy q (2^40) w).ev (PrefixMean.marks (seen q w keys policy) m) ≤
+      m * ν.ev (fun k => average (keys k) (min q (2^40)+w.cap)) := by
+  rw [law,jointLaw.ev,←RootGame.mul]
+  exact RootGame.mono ν (fun k => all_marks (keys k) (policy k) q w m hm)
+
+theorem early_bound (hw : w ∈ tightTable) (low : 380688 ≤ q)
+    (l : w.lo ≤ q ∨ w = tightG) (h : q ≤ w.hi)
+    (raw : ν.ev (fun k => average (keys k) (2^40+w.cap)) ≤ 1/2/scale) :
+    (R).tape.ev (terminalCost (R).count.n w (R).earlyScore) ≤ q*PrefixMean.fee w := by
+  change (law ν G policy q (2^40) w).ev
+    (terminalCost (C).n w (PrefixMean.share C (seen q w keys policy))) ≤ _
+  by_cases big : 2^48 ≤ q
+  · have lo : w.lo ≤ q := by
+      rcases l with u|rfl
+      · exact u
+      · exact le_trans (by decide +kernel) big
+    have e := seen_mean q w ν keys policy w.cap le_rfl
+    rw [min_eq_right (le_trans (by decide) big)] at e
+    exact PrefixMean.markRegular C _ w hw lo big h
+      (e.trans (mul_le_mul_of_nonneg_left raw (by positivity)))
+  have e : w = tightG := by
+    by_contra ne
+    exact big (((PrefixMean.numeric w hw).2.2.2 ne).1.trans (l.resolve_right ne))
+  subst w
+  refine PrefixMean.markShort _ _ low (le_of_not_ge big) ?_
+  refine (seen_mean q tightG ν keys policy 8 (by decide +kernel)).trans ?_
+  rw [Nat.cast_ofNat]
+  apply mul_le_mul_of_nonneg_left _ (by norm_num)
+  have t := RootGame.mono ν (fun k => folded (keys k) (min q (2^40)+1024) (2^40+1024)
+    (by omega) (by decide))
+  rw [RootGame.mul,RootGame.mul] at t
+  rw [le_div_iff₀ (by positivity),mul_comm]
+  push_cast at t
+  have hq : (min (q:ℚ) 1099511627776 + 1024) * 16 ≤ ((q:ℚ)+1024)*16 := by
+    gcongr; exact min_le_left _ _
+  have nn : 0 ≤ ν.ev (fun k => average (keys k) (2^40+tightG.cap)) :=
+    (RootGame.const ν 0).ge.trans (RootGame.mono ν (fun k => avg_nn _ _))
+  rw [show (2:ℚ)^40+1024 = 1099511628800 by norm_num]
+  exact t.trans (mul_le_mul hq raw nn (by positivity))
+end
+#print axioms early_bound
+end
+end Short2755.Primary.RootGame.Alias29.External

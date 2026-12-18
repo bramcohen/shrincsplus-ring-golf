@@ -1,0 +1,52 @@
+import Uniform2754ChainFootprintRoute
+import Uniform2753LayoutRead
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Index.Positive
+set_option maxHeartbeats 100000000
+set_option maxRecDepth 50000
+
+/- These generate a proposal only. The row checks validate the keys and
+   the values independently of how this list was obtained. -/
+def axes (n : ℕ) : Array ℕ := Id.run do
+  let mut a := #[]
+  for z in [:n+1] do
+    for y in [:z+1] do
+      for x in [:y+1] do
+        for k in [:x+1] do
+          a := a.push (k+32*((x-k)+32*((y-x)+32*(z-y))))
+  return a
+
+def fineKeys (n bits codes : ℕ) : Array ℕ := Id.run do
+  let points := axes n
+  let mut out := #[]
+  let size := 16*points.size
+  let mask := (1 <<< bits) - 1
+  for g in [:(size+255)/256] do
+    let mut block := digit (256*bits) codes g
+    if block == 0 then continue
+    for a in [:256] do
+      if block == 0 then break
+      if (block &&& mask) != 0 then
+        let j := 256*g+a
+        let t := j/2/points.size
+        let label := 2*(t%2+3*(t/2%2)+9*(t/4))
+        let v := points[j/2%points.size]!
+        out := out.push (j%2+2*(v+(label <<< 20)))
+      block := block >>> bits
+  return out.qsort (· < ·)
+
+def poolKeys (n layout : ℕ) : Array ℕ := Id.run do
+  let mut out := #[]
+  for j in [:64*(n+1)] do
+    if digit 1 layout j != 0 then out := out.push j
+  return out
+
+def outline (n bits codes layout : ℕ) : ℕ × ℕ × ℕ × ℕ :=
+  let f := fineKeys n bits codes
+  let p := poolKeys n layout
+  (f.size,Layout.flatten f 26,p.size,Layout.flatten p 11)
+
+def rebuild (a : ℕ × ℕ × ℕ × ℕ) (width fine pool : ℕ) : Block :=
+  ⟨⟨a.1,26,width,a.2.1,fine⟩,⟨a.2.2.1,11,width,a.2.2.2,pool⟩⟩
+
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Index.Positive

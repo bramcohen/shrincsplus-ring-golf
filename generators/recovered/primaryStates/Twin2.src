@@ -1,0 +1,17 @@
+import Uniform2754ChainFootprintSplitSuggest
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Gather.Split.Twin
+set_option maxHeartbeats 800000000
+set_option maxRecDepth 64000
+set_option exponentiation.threshold 20000000
+set_option Elab.async false
+
+def f0x5 : { z : Line // Check 8 16 8 0 5 false z } := ⟨eval% candidate 8 8 0 5 false, by decide +kernel⟩
+def f1x4 : { z : Line // Check 8 16 8 1 4 false z } := ⟨eval% candidate 8 8 1 4 false, by decide +kernel⟩
+def f2x3 : { z : Line // Check 8 16 8 2 3 false z } := ⟨eval% candidate 8 8 2 3 false, by decide +kernel⟩
+def f3x2 : { z : Line // Check 8 16 8 3 2 false z } := ⟨eval% candidate 8 8 3 2 false, by decide +kernel⟩
+def f4x1 : { z : Line // Check 8 16 8 4 1 false z } := ⟨eval% candidate 8 8 4 1 false, by decide +kernel⟩
+def f5x0 : { z : Line // Check 8 16 8 5 0 false z } := ⟨eval% candidate 8 8 5 0 false, by decide +kernel⟩
+
+#print axioms f5x0
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Gather.Split.Twin

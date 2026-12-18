@@ -1,0 +1,65 @@
+import Uniform2753Hint
+import Uniform2754ChainPrefixProofIndexSlice
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Index.Banded
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 32000
+
+/- The reducer retains the result of a right shift. Shifting the entire
+   table once per group keeps most retained integers short. -/
+def group (w z : ℕ) : ℕ → ℕ
+  | 0 => digit (64*w) z 0
+  | j+1 => digit (64*w) z (j+1)
+
+def field (w z j : ℕ) := digit w (group w z (j/64)) (j%64)
+
+theorem group_eq (w z j : ℕ) :
+    group w z j = digit (64*w) z j := by cases j <;> rfl
+
+theorem field_eq (w z j : ℕ) : field w z j = digit w z j := by
+  simp only [field,group_eq,digit,Nat.shiftRight_eq_div_pow,Nat.shiftLeft_eq,Nat.one_mul]
+  have h : 2^(j%64*w) * 2^w ∣ 2^(64*w) := by
+    rw [← Nat.pow_add]
+    apply Nat.pow_dvd_pow
+    rw [← Nat.succ_mul]
+    exact Nat.mul_le_mul_right w (Nat.mod_lt _ (by decide))
+  have pos : j/64*(64*w)+j%64*w = j*w := by
+    rw [← Nat.mul_assoc,← Nat.add_mul,Nat.mul_comm (j/64),Nat.div_add_mod]
+  rw [← Nat.mod_mul_right_div_self, Nat.mod_mod_of_dvd _ h, Nat.mod_mul_right_div_self,
+    Nat.div_div_eq_div_mul, ← Nat.pow_add, pos]
+
+def atRow (b : Block) (P : PartialPage) (j : ℕ) :=
+  if j < b.fine.len then
+    let a := point (field b.fine.keyBits b.fine.keys j)
+    P.kept a.1 a.2 == some (field b.fine.valueBits b.fine.values j)
+  else
+    let i := j-b.fine.len
+    let a := pair (field b.pool.keyBits b.pool.keys i)
+    P.other a.1 a.2.1 a.2.2 == some (field b.pool.valueBits b.pool.values i)
+
+def check (b : Block) (P : PartialPage) (j d : ℕ) :=
+  decide (∀ t < d, atRow b P (j+t) = true)
+
+theorem check_eq : check = rangeOK := by
+  have same : atRow = atOffset := by
+    funext b P j
+    simp only [atRow,atOffset,Page.key,Page.atRow,field_eq]
+  unfold check rangeOK
+  rw [same]
+
+def useHint (b : Block) (n bits z : ℕ) : PartialPage where
+  kept i w :=
+    let j := field bits z (Route.position n i w)
+    if j < b.fine.len ∧ point (field b.fine.keyBits b.fine.keys j) = (i,w)
+    then some (field b.fine.valueBits b.fine.values j) else none
+  other := (readRows b).other
+
+theorem useHint_eq : useHint = hinted := by
+  funext b n bits z
+  have h : field = digit := funext fun w => funext fun z => funext fun j => field_eq w z j
+  unfold useHint
+  rw [h]
+  rfl
+#print axioms check_eq
+#print axioms useHint_eq
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Index.Banded

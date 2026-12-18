@@ -1,0 +1,84 @@
+import Uniform2753ProjectedCensus
+import Uniform2753ProjectedMoments
+/-! The projected charge from numerical moment bounds, with the actual census as the mass.
+No profile bound per cell is used: profileBill depends on the mass only through `total`. -/
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late
+open Finset Contacts Batch Reentry.Uniform2754.HighSource
+open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
+open LateCount LateCount.Full
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2400000
+
+/-- projectedMono needing the moments only at degrees up to the load. -/
+theorem projectedMonoLe (n j h : ℕ) (c : Fin 9) {M M' : ℕ → ℚ} (le : ∀ d ≤ n, M d ≤ M' d) :
+    LateCount.projectedBill n j h c M ≤ LateCount.projectedBill n j h c M' := by
+  unfold LateCount.projectedBill
+  apply mul_le_mul_of_nonneg_right _ (by unfold LateCount.leafFactor; positivity)
+  exact sum_le_sum fun m hm => mul_le_mul_of_nonneg_left (le _ (mem_filter.mp hm).2.2)
+    (Nat.cast_nonneg _)
+
+/-- profileBill with the moment function in place of the profile totals. Same shape and
+constants as profileBill, so a numeric M can be plugged in. -/
+def projectedArith (M : Fin 3 → ℕ → ℕ → ℕ → ℚ) (k : Fin 3) (i : Fin 28) (j : Fin 44) : ℚ :=
+  ∑ c : Fin 9, if ordered j c then 0 else scale k i *
+    projectedBill (i.val+1) j.val (span j.val) c (M k (i.val+1) j.val)
+
+theorem profileCensusLe {D : Finset ℕ} {M : Fin 3 → ℕ → ℕ → ℕ → ℚ}
+    (hM : LateCount.Full.MomentBound D M) (k : Fin 3) (i : Fin 28) (j : Fin 44)
+    (lo : 7 ≤ i.val+1) (mem : j.val ∈ D) :
+    profileBill j k i (LateCount.Full.census k (Nat.succ_pos i.val) j.isLt) ≤
+      projectedArith M k i j := by
+  unfold profileBill projectedArith
+  refine sum_le_sum fun c _ => ?_
+  by_cases h : ordered j c
+  · rw [if_pos h,if_pos h]
+  rw [if_neg h,if_neg h]
+  exact mul_le_mul_of_nonneg_left
+    (projectedMonoLe _ _ _ _ fun d hd => hM k (i.val+1) j.val d (Nat.succ_pos i.val) j.isLt lo
+      (by have := i.isLt; omega) mem hd)
+    (by unfold scale Load.commonPrice Load.common; positivity)
+
+#print axioms profileCensusLe
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.PooledRows
+open Finset Ordered.Census
+open scoped Classical
+noncomputable section
+
+/-- The actual census is a Mass, and it trivially dominates itself. -/
+def censusMass : Mass := fun k i p =>
+  Reentry.Uniform2754.HighSource.LateCount.Full.census k (Nat.succ_pos i.val) p.isLt
+
+theorem censusMassUpper : CensusUpper censusMass := fun _ _ _ _ _ _ => le_rfl
+
+/-- The finite arithmetic: a computable sum once M is concrete. -/
+def projectedTotal (M : Fin 3 → ℕ → ℕ → ℕ → ℚ) : ℚ :=
+  ∑ c ∈ upperCells, ∑ p ∈ needDates c.2, Late.projectedArith M c.1 c.2 p
+
+/-- Numerical moment bounds on dates 32–39 imply the projected charge at the census mass. -/
+theorem adjustmentCensusLe {M : Fin 3 → ℕ → ℕ → ℕ → ℚ}
+    (hM : Reentry.Uniform2754.HighSource.LateCount.Full.MomentBound (Icc 32 39) M) :
+    (∑ c ∈ upperCells, adjustmentWith censusMass c.1 c.2) ≤ projectedTotal M := by
+  unfold projectedTotal
+  refine sum_le_sum fun c hc => ?_
+  unfold adjustmentWith
+  refine sum_le_sum fun p hp => ?_
+  have lo := (mem_filter.mp (mem_product.mp hc).2).2
+  obtain ⟨ha,hn⟩ := mem_filter.mp hp
+  have h32 := (mem_filter.mp ha).2
+  have h40 : p.val < 40 := by unfold Late.needsProjection at hn; exact hn.1
+  exact Late.profileCensusLe hM c.1 c.2 p lo (mem_Icc.mpr ⟨h32,by omega⟩)
+
+/-- The proj premise of jointResidualWith at the census mass. -/
+theorem projCensus {M : Fin 3 → ℕ → ℕ → ℕ → ℚ}
+    (hM : Reentry.Uniform2754.HighSource.LateCount.Full.MomentBound (Icc 32 39) M)
+    {P : ℚ} (arith : projectedTotal M ≤ P) :
+    (∑ c ∈ upperCells, adjustmentWith censusMass c.1 c.2) ≤ P :=
+  (adjustmentCensusLe hM).trans arith
+
+#print axioms adjustmentCensusLe
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.PooledRows

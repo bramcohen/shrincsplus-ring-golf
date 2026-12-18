@@ -1,0 +1,282 @@
+import Uniform2754ChainFootprintPositiveMerge
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Together
+open Reentry.Paired
+noncomputable section
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 32000
+
+def zeroPage : PartialPage := ⟨fun _ _ => some 0, fun _ _ _ => some 0⟩
+
+def nine (u n N s : ℕ) (A : Deck) (B : Port.Cache) (C : Switches)
+    (P : Fin 44 → PartialPage) (v : Screen) : PartialPage :=
+  gather (Packed.scale u 9 n 1) (Lanes.width n) 4 (weight s 4) zeroPage
+    (raw u 9 n N A B C (seedPart n 40 v (weight (Lanes.width n) 4) P))
+
+theorem nineZero {u n N s : ℕ} {A : Deck} {B : Port.Cache} {C : Switches}
+    {P : Fin 44 → PartialPage} {v : Screen} (i : Bool) (w : Window) (off : C 9 i w = 0) :
+    (nine u n N s A B C P v).kept i w =
+    (nine u n N s A B C P v).other i w.k (w.x+w.y+w.z) := by
+  unfold nine gather
+  rw [Sparse.Roll.remember_eq]
+  simp only [zeroPage, rawZero i w off]
+
+def readNine (C : Switches) (U : Index.Block) (n bits code : ℕ) : PartialPage :=
+  Index.Positive.reuse C 9 U (Index.hinted U n bits code)
+
+theorem readNine_part {u n N s : ℕ} {A : Deck} {B : Port.Cache} {C : Switches}
+    {P : Fin 44 → PartialPage} {v : Screen} {U : Index.Block}
+    (valid9 : Index.Accepted U (nine u n N s A B C P v)) (bits code : ℕ) :
+    Part (readNine C U n bits code) (nine u n N s A B C P v) := by
+  constructor
+  · intro i w z hz
+    simp only [readNine, Index.Positive.reuse] at hz
+    split at hz
+    · rename_i off
+      rw [nineZero i w off]
+      exact Index.Positive.recovered valid9.2 Index.pairRank (i,w.k,w.x+w.y+w.z) z hz
+    · simp only [Index.hinted] at hz
+      split at hz
+      · rename_i e
+        have t := valid9.1 _ e.1
+        rw [e.2] at t
+        exact t.trans (Option.some.inj hz ▸ rfl)
+      · contradiction
+  · intro i k r z hz
+    exact Index.Positive.recovered valid9.2 Index.pairRank (i,k,r) z hz
+
+def liftFour (s w : ℕ) (c : Cell) : Cell :=
+  match c with
+  | none => none
+  | some z =>
+    if z < (1 <<< (s * 5)) then
+      series (fun j => times (weight w 8 (4 + j)) (some (Index.digit s z j))) 4
+    else none
+
+def mergeNine (s n : ℕ) (X Q : PartialPage) : PartialPage :=
+  Sparse.Roll.remember {
+    kept := fun i p => add (X.kept i p) (liftFour s (Lanes.width n) (Q.kept i p))
+    other := fun i k r => add (X.other i k r) (liftFour s (Lanes.width n) (Q.other i k r)) }
+
+theorem liftFour_reduce (D w s r z : ℕ)
+    (hz : reduce D w 4 (weight s 4) (some r) = some z) (lim : z < 1 <<< (s * 5)) :
+    liftFour s w (some z) = reduce D w 4 (fun j => weight w 8 (4 + j)) (some r) := by
+  simp only [reduce] at hz ⊢
+  split at hz
+  · rename_i hr
+    rw [if_pos hr, liftFour, if_pos lim]
+    apply Blend.series_congr
+    intro j hj
+    have hread := (Lanes.stack_ok s 4 (fun t => some (Packed.upward (Index.digit w r t) D))).read hz hj lim
+    exact congrArg (times (weight w 8 (4 + j))) hread.symm
+  · contradiction
+
+private theorem cell_add_mono {x₁ y₁ x₂ y₂ : Cell}
+    (h₁ : ∀ z, x₁ = some z → y₁ = some z) (h₂ : ∀ z, x₂ = some z → y₂ = some z) :
+    ∀ z, add x₁ x₂ = some z → add y₁ y₂ = some z := by
+  intro z hz
+  cases x₁ with
+  | none => contradiction
+  | some a =>
+    cases x₂ with
+    | none => contradiction
+    | some b =>
+      rw [h₁ a rfl, h₂ b rfl]
+      exact hz
+
+private theorem cell_times_mono (a : ℕ) {x y : Cell}
+    (h : ∀ z, x = some z → y = some z) :
+    ∀ z, times a x = some z → times a y = some z := by
+  intro z hz
+  by_cases ha : a = 0
+  · subst ha; exact hz
+  · cases x with
+    | none => simp [times, ha] at hz
+    | some v => rw [h v rfl]; exact hz
+
+private theorem cell_series_mono {f g : ℕ → Cell} (m : ℕ)
+    (h : ∀ j < m, ∀ z, f j = some z → g j = some z) :
+    ∀ z, series f m = some z → series g m = some z := by
+  induction m with
+  | zero => intro z hz; exact hz
+  | succ m ih =>
+    intro z hz
+    simp only [series] at hz ⊢
+    exact cell_add_mono (ih (fun j hj => h j (by omega))) (h m (by omega)) z hz
+
+private theorem cell_raise_mono (D : ℕ) {x y : Cell}
+    (h : ∀ z, x = some z → y = some z) :
+    ∀ z, raiseValue D x = some z → raiseValue D y = some z := by
+  intro z hz
+  cases x with
+  | none => contradiction
+  | some v => rw [h v rfl]; exact hz
+
+private theorem contract_mono (A : Deck) (N k e l : ℕ) (i : Bool) {S T : Slots}
+    (h : ∀ o a s, ∀ z, S o a s = some z → T o a s = some z) :
+    ∀ z, contract A N k e l i S = some z → contract A N k e l i T = some z := by
+  apply cell_series_mono
+  intro j _
+  apply cell_times_mono
+  exact h _ _ _
+
+private theorem segment_mono (u b n k : ℕ) (L : List Packed.Pair) (lo hi : ℕ)
+    {S T : ℕ → ℕ → Cell} (h : ∀ e l, ∀ z, S e l = some z → T e l = some z) :
+    ∀ z, segment u b n k L lo hi S = some z → segment u b n k L lo hi T = some z := by
+  apply cell_series_mono
+  intro j _
+  simp only [row]
+  apply cell_times_mono
+  apply cell_series_mono
+  intro e _
+  apply cell_times_mono
+  apply cell_times_mono
+  exact h _ _
+
+theorem mergeNine_part {u n N s : ℕ} {A : Deck} {B : Port.Cache} {C : Switches}
+    {P : Fin 44 → PartialPage} {v : Screen} {Q : PartialPage}
+    (hq : Part Q (nine u n N s A B C P v)) (X : PartialPage) :
+    Part (mergeNine s n X Q)
+      (lower u n N A B C X (seedPart n 40 v (weight (Lanes.width n) 4) P)) := by
+  rw [mergeNine, Sparse.Roll.remember_eq, lower, gather, Sparse.Roll.remember_eq]
+  have side : ∀ {x y r : Cell},
+      (∀ z, x = some z → y = some z) →
+      (y = reduce (Packed.scale u 9 n 1) (Lanes.width n) 4 (weight s 4) r) →
+      ∀ z, liftFour s (Lanes.width n) x = some z →
+        reduce (Packed.scale u 9 n 1) (Lanes.width n) 4
+          (fun j => weight (Lanes.width n) 8 (4 + j)) r = some z := by
+    intro x y r hxy hy z hz
+    cases x with
+    | none => contradiction
+    | some u0 =>
+      have hy0 : y = some u0 := hxy u0 rfl
+      rw [hy0] at hy
+      cases r with
+      | none =>
+        simp only [reduce] at hy
+        contradiction
+      | some rv =>
+        simp only [liftFour] at hz
+        split at hz
+        · rename_i lim
+          rw [← liftFour_reduce (Packed.scale u 9 n 1) (Lanes.width n) s rv u0 hy.symm lim,
+            liftFour, if_pos lim]
+          exact hz
+        · contradiction
+  have hnine : ∀ i p, (nine u n N s A B C P v).kept i p =
+      reduce (Packed.scale u 9 n 1) (Lanes.width n) 4 (weight s 4)
+        ((raw u 9 n N A B C (seedPart n 40 v (weight (Lanes.width n) 4) P)).kept i p) := by
+    intro i p; unfold nine gather; rw [Sparse.Roll.remember_eq]; simp only [zeroPage, zero_add]
+  have hnineO : ∀ i k r, (nine u n N s A B C P v).other i k r =
+      reduce (Packed.scale u 9 n 1) (Lanes.width n) 4 (weight s 4)
+        ((raw u 9 n N A B C (seedPart n 40 v (weight (Lanes.width n) 4) P)).other i k r) := by
+    intro i k r; unfold nine gather; rw [Sparse.Roll.remember_eq]; simp only [zeroPage, zero_add]
+  constructor
+  · intro i p z hz
+    apply cell_add_mono (fun _ h => h) ?_ z hz
+    exact side (hq.1 i p) (hnine i p)
+  · intro i k r z hz
+    apply cell_add_mono (fun _ h => h) ?_ z hz
+    exact side (hq.2 i k r) (hnineO i k r)
+
+theorem raw_part {u b n N : ℕ} {A : Deck} {B : Port.Cache} {C : Switches}
+    (valid : Port.Valid A N B) {X Y : PartialPage} (h : Part X Y) :
+    Part (raw u b n N A B C X) (raw u b n N A B C Y) := by
+  rw [raw, Sparse.Roll.remember_eq, raw, Sparse.Roll.remember_eq]
+  constructor
+  · intro i p z hz
+    dsimp only at hz ⊢
+    split at hz
+    · rename_i hp
+      rw [if_pos hp]
+      rw [charge_eq valid _ _ _ _ _ _ _ hp] at hz ⊢
+      apply cell_add_mono _ _ z hz
+      · apply segment_mono
+        intro e l
+        apply contract_mono
+        intro o a s
+        exact h.1 o _
+      · apply segment_mono
+        intro e l
+        apply contract_mono
+        intro o a s
+        exact h.2 o s _
+    · contradiction
+  · intro i k r z hz
+    dsimp only at hz ⊢
+    split at hz
+    · rename_i hr
+      rw [if_pos hr]
+      rw [reduced valid, Lanes.pool_eq, Blend.pool_eq _ _ _ _ _ _ _ _ _ _ hr] at hz ⊢
+      refine segment_mono _ _ _ _ _ _ _ (fun e l => ?_) z hz
+      refine contract_mono _ _ _ _ _ _ (fun o a s => ?_)
+      exact h.2 o s _
+    · contradiction
+
+theorem gather_part (D w m : ℕ) (q : ℕ → ℕ) {X₁ X₂ R₁ R₂ : PartialPage}
+    (hX : Part X₁ X₂) (hR : Part R₁ R₂) :
+    Part (gather D w m q X₁ R₁) (gather D w m q X₂ R₂) := by
+  rw [gather, Sparse.Roll.remember_eq, gather, Sparse.Roll.remember_eq]
+  have red : ∀ {a b : Cell}, (∀ z, a = some z → b = some z) →
+      ∀ z, reduce D w m q a = some z → reduce D w m q b = some z := by
+    intro a b hab z hz
+    cases a with
+    | none => contradiction
+    | some v => rw [hab v rfl]; exact hz
+  exact ⟨fun i p z hz => cell_add_mono (hX.1 i p) (red (hR.1 i p)) z hz,
+         fun i k r z hz => cell_add_mono (hX.2 i k r) (red (hR.2 i k r)) z hz⟩
+
+def eight (u n N s : ℕ) (A : Deck) (B : Port.Cache) (C : Switches)
+    (P : Fin 44 → PartialPage) (lo mid : Screen) (Q : PartialPage) : PartialPage :=
+  gather (Packed.scale u 8 n 1) (Lanes.width n) 8 (fun _ => 1)
+    (seedPart n 32 lo (fun _ => 1) P)
+    (raw u 8 n N A B C (mergeNine s n (seedPart n 36 mid (weight (Lanes.width n) 8) P) Q))
+
+theorem eight_part {u n N s : ℕ} {A : Deck} {B : Port.Cache} {C : Switches}
+    {P : Fin 44 → PartialPage} {lo mid v : Screen} {Q : PartialPage}
+    (valid : Port.Valid A N B) (hq : Part Q (nine u n N s A B C P v)) :
+    Part (eight u n N s A B C P lo mid Q) (priced u n N A B C P lo mid v) :=
+  gather_part _ _ _ _ ⟨fun _ _ _ h => h, fun _ _ _ _ h => h⟩
+    (raw_part valid (mergeNine_part hq _))
+
+theorem eightZero {u n N s : ℕ} {A : Deck} {B : Port.Cache} {C : Switches}
+    {P : Fin 44 → PartialPage} {lo mid : Screen} {Q : PartialPage}
+    (i : Bool) (w : Window) (skip : retain C lo 8 i w = 0) :
+    (eight u n N s A B C P lo mid Q).kept i w =
+    (eight u n N s A B C P lo mid Q).other i w.k (w.x+w.y+w.z) := by
+  have miss : lo i w = false := by
+    cases e : lo i w
+    · rfl
+    simp [retain, e] at skip
+  have off : C 8 i w = 0 := by simpa [retain, miss] using skip
+  unfold eight gather
+  rw [Sparse.Roll.remember_eq]
+  simp only [seedPart, tieZero i w miss, rawZero i w off]
+
+theorem resumeEightOK {u n N s : ℕ} {A : Deck} {B : Port.Cache} {C : Switches}
+    {P : Fin 44 → PartialPage} {lo mid v : Screen} {S : Sheet} {W : Index.Block} {Q : PartialPage}
+    (h : Checks (priced u n N A B C P lo mid v) S)
+    (valid : Port.Valid A N B)
+    (hq : Part Q (nine u n N s A B C P v))
+    (ok8 : Index.Accepted W (eight u n N s A B C P lo mid Q))
+    (bits code : ℕ) : Checks (resume C lo W n bits code) S := by
+  have h8 : Checks (eight u n N s A B C P lo mid Q) S := signed (eight_part valid hq) h
+  have base := Index.hintedOK h8 ok8 n bits code
+  refine ⟨?_, base.2⟩
+  intro i w
+  simp only [resume, Index.Positive.reuse]
+  split
+  · rename_i skip
+    intro x hx
+    apply h8.1 i w x
+    rw [eightZero i w skip]
+    exact Index.Positive.recovered ok8.2 Index.pairRank (i,w.k,w.x+w.y+w.z) x hx
+  exact base.1 i w
+
+#print axioms readNine_part
+#print axioms mergeNine_part
+#print axioms eight_part
+#print axioms resumeEightOK
+
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Together

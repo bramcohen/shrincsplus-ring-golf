@@ -1,0 +1,148 @@
+import Uniform2754OutsideTripleInteriorSuffix
+import Uniform2754OutsideTripleInteriorGrouped
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic
+open Finset Contacts Batch Tensor Function Window Schedule
+open _root_.Alias29.Digest (Ticket)
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 22000
+variable {n j : ℕ} {k : Fin 3} {r : Ticket} {W : Bucket n → ℚ} {e : Token}
+variable {T : List ℕ} (D : Traffic n)
+
+private theorem arithmetic {u v : ℕ} (lo : 9 ≤ u) (hi : u ≤ 11) (lv : 7 ≤ v) (hv : v ≤ 11) :
+    (↑(ceiling (2^u) * ceiling (2^v)) : ℚ) / ↑(2^(u+v)/2049 : ℕ) = unit u v := by
+  interval_cases u <;> interval_cases v <;> norm_num [ceiling,unit]
+
+theorem deepSuffix (supported : D.Retained j k r W) (tight : D.Tight j T)
+    (hj : j ≤ 27) (mem : e ∈ tokens) (i : Fin n) :
+    Repair.Local k j r W i e (unit (D.toSchedule.span (j+e.1) i) (duration j e.1)) := by
+  let u := D.toSchedule.span (j+e.1) i
+  let v := duration j e.1
+  obtain ⟨lo,hi⟩ : 9 ≤ u ∧ u ≤ 11 := D.toSchedule.interval _ _
+  have hc := ((mem_tokens _).mp mem).1
+  have lv : 7 ≤ v := by unfold v duration; omega
+  have hv : v ≤ 11 := by unfold v duration;omega
+  have endp : j+1+e.1+v ≤ 44 := by unfold v duration;omega
+  intro a
+  have nn (x) := supported.nn (update a i x)
+  by_cases can : ∃ d, W d ≠ 0 ∧ At k j r e (d i)
+  · obtain ⟨d,wd,hit⟩ := can
+    have live := (D.beforeToken tight (supported.seen d wd) mem hit).1
+    by_cases start : u ≤ j+1+e.1
+    · let s := j+1+e.1-u
+      have eq : j+1+e.1 = s+u := by unfold s;omega
+      rw [←arithmetic lo hi lv hv]
+      refine Bridge.price (s:=s) (k:=k) (by omega) (by omega) _ ?_ _ nn ?_
+      · intro x y hx hy
+        rw [←eq]
+        exact FrameOf.siteUnique hx.2.2 hy.2.2
+      intro x y fix
+      refine D.keepSuffix tight supported mem hit wd
+        (Owner.weaken (Bridge.toOwner fix) (by omega) (by omega)) ?_ ?_ a
+      · intro z hz
+        change z+u ≤ j+e.1 at hz
+        exact Bridge.bridgeVisit fix (by omega) z (by omega) (by omega)
+      intro z hz
+      change z+u ≤ j+1+e.1 at hz
+      exact Bridge.earlier fix (by omega) z (by omega)
+    have no (z : ℕ) (hz : z ∈ D.times i) : False := by
+      have room' : z+u ≤ j+e.1 := live z (mem_union_left _ hz)
+      omega
+    have eu : u=11 := by
+      unfold u Schedule.span
+      split_ifs with h₁ h₂
+      · exact False.elim (no _ (mem_filter.mp h₁).2.2)
+      · exact False.elim (no _ (mem_filter.mp h₂).2.2)
+      rfl
+    have ev : v=11 := by unfold v duration;omega
+    have pos : 0 < Event.width k*2^(j+1+e.1+11)/2049 := by
+      have width : 16 ≤ Event.width k := by fin_cases k <;> decide +kernel
+      have le := Nat.mul_le_mul width (Nat.pow_le_pow_right (by decide : 0<2) (show 11 ≤ j+1+e.1+11 by omega))
+      exact lt_of_lt_of_le (by decide : 0 < 16*2^11/2049) (Nat.div_le_div_right le)
+    refine (Owner.charge (At k j r e) (Owner.fixed k (j+1+e.1+11)) _ nn ?_ pos
+      (Owner.count k (by omega)) (Owner.upperDeep k r)).trans ?_
+    · intro x y fix
+      refine D.keepSuffix tight supported mem hit wd
+        (Owner.weaken fix (by omega) (by omega)) ?_ ?_ a
+      · intro z hz
+        change z+u ≤ j+e.1 at hz
+        omega
+      intro z hz
+      change z+u ≤ j+1+e.1 at hz
+      omega
+    apply mul_le_mul_of_nonneg_right _ (sum_nonneg fun x _ => nn x)
+    change _ ≤ unit u v
+    rw [eu,ev,show unit 11 11 = 1/2047 by norm_num [unit],
+      div_le_div_iff₀ (Nat.cast_pos.mpr pos) (by norm_num),one_mul]
+    have age : 6 ≤ k.val+(j+e.1) := by have := hit.2.1;omega
+    rw [show j+1+e.1 = j+e.1+1 by omega]
+    exact_mod_cast Owner.shortRoot k ⟨j+e.1,by omega⟩ age
+  have p : 0 ≤ unit u v := by rw [←arithmetic lo hi lv hv];positivity
+  refine le_trans (b:=0) (sum_nonpos ?_) (mul_nonneg p (sum_nonneg fun x _ => nn x))
+  intro x _
+  split
+  · rename_i hx
+    exact (Classical.byContradiction fun nz =>
+      can ⟨update a i x,nz,by simpa only [update_self] using hx⟩ : W (update a i x) = 0).le
+  exact le_rfl
+
+variable {c l : ℕ} {E : Finset Token}
+theorem clusterSuffix (supported : D.Retained j k r W) (tight : D.Tight j T)
+    (hj : j ≤ 27) (good : Cluster j c l E) (i : Fin n) (a : Bucket n) :
+    (∑ x, if anyAt k j r E x then W (update a i x) else 0) ≤
+      unit (D.toSchedule.span (j+c) i) (duration j c) * ∑ x,W (update a i x) := by
+  let u := D.toSchedule.span (j+c) i
+  let v := duration j c
+  obtain ⟨lo,hi⟩ : 9 ≤ u ∧ u ≤ 11 := D.toSchedule.interval _ _
+  have lv : 7 ≤ v := by unfold v duration;omega
+  have hv : v ≤ 11 := by unfold v duration;omega
+  have nn (x) := supported.nn (update a i x)
+  by_cases can : ∃ d, W d ≠ 0 ∧ anyAt k j r E (d i)
+  · obtain ⟨d,wd,e,mem,hit⟩ := can
+    obtain ⟨tok,ec,low,high⟩ := good e mem
+    by_cases early : duration j c=11
+    · have only (y) (hy : y ∈ E) : y=e := by
+        obtain ⟨_,eq,lo',hi'⟩ := good y hy
+        rw [early] at high hi'
+        exact Prod.ext (eq.trans ec.symm) (by omega)
+      have iff (x) : anyAt k j r E x ↔ At k j r e x := by
+        refine ⟨?_,fun p => ⟨_,mem,p⟩⟩
+        rintro ⟨y,hy,p⟩
+        rwa [only y hy] at p
+      simpa only [iff,ec] using D.deepSuffix supported tight hj tok i a
+    have hc : c<10 := ec ▸ ((mem_tokens _).mp tok).1
+    have endp : j+1+c+v ≤ 44 := by unfold v duration;omega
+    let s := j+1+c-u
+    have eq : j+1+c=s+u := by unfold duration at early;unfold s;omega
+    rw [←arithmetic lo hi lv hv]
+    refine Bridge.intervalPrice (s:=s) (k:=k) (by omega) (by omega) _ ?_ _ nn ?_
+    · intro x y z hx hy fx fy
+      have a : 11-duration j c ≤ 11 := by omega
+      have back : 11-(11-duration j c)=v := by unfold v at *;omega
+      refine Bridge.blockMid (z:=z) eq a ?_ ?_ (within good hx) (within good hy)
+      · rwa [back]
+      rwa [back]
+    intro x y fix
+    refine D.keepSuffix tight supported tok hit wd
+      (Owner.weaken (Bridge.toOwner fix) (by omega) (by omega)) ?_ ?_ a
+    · intro z hz
+      rw [ec] at hz
+      change z+u ≤ j+c at hz
+      exact Bridge.bridgeVisit fix (by omega) z (by omega) (by omega)
+    intro z hz
+    rw [ec] at hz
+    change z+u ≤ j+1+c at hz
+    exact Bridge.earlier fix (by omega) z (by omega)
+  have p : 0 ≤ unit u v := by rw [←arithmetic lo hi lv hv];positivity
+  refine le_trans (b:=0) (sum_nonpos ?_) (mul_nonneg p (sum_nonneg fun x _ => nn x))
+  intro x _
+  split
+  · rename_i hx
+    exact (Classical.byContradiction fun nz =>
+      can ⟨update a i x,nz,by simpa only [update_self] using hx⟩ : W (update a i x) = 0).le
+  exact le_rfl
+
+#print axioms clusterSuffix
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic

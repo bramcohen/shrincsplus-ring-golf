@@ -1,0 +1,53 @@
+import Uniform2754HighSourceOrbitCappedQuote
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last
+open Finset Contacts Batch
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2300000
+set_option maxRecDepth 17000
+
+abbrev WordMask := Finset (Fin 4)
+def difference (G : WordMask → ℚ) (m : WordMask) :=
+  ∑ D ∈ (univ \ m).powerset,(-1:ℚ)^D.card*G (m∪D)
+
+theorem inversion (H R M : WordMask) :
+    (∑ D ∈ R.powerset,(-1:ℚ)^D.card*Masks.ind (M∪D ⊆ H)) =
+      Masks.ind (M⊆H ∧ Disjoint R H) := by
+  induction R using Finset.induction_on generalizing M with
+  | empty => simp
+  | @insert i R h ih =>
+    rw [sum_powerset_insert h,ih]
+    have u : (∑ D ∈ R.powerset,(-1:ℚ)^(insert i D).card*Masks.ind (M∪insert i D ⊆ H)) =
+        - ∑ D ∈ R.powerset,(-1:ℚ)^D.card*Masks.ind (insert i M∪D ⊆ H) := by
+      rw [←sum_neg_distrib]
+      apply sum_congr rfl
+      intro D d
+      rw [card_insert_of_notMem (fun e => h (mem_powerset.mp d e)),pow_succ,
+        union_insert,insert_union]
+      ring
+    rw [u,ih]
+    by_cases a : i∈H <;> simp [disjoint_insert_left,insert_subset_iff,Masks.ind,a] <;> ring
+
+theorem exactMiss (H M : WordMask) :
+    difference (fun A => Masks.ind (A⊆H)) M=Masks.ind (H=M) := by
+  rw [difference,inversion]
+  apply congrArg Masks.ind
+  apply propext
+  constructor
+  · rintro ⟨sub,d⟩
+    exact Subset.antisymm (fun i hi => by
+      by_contra n
+      exact disjoint_left.mp d (mem_sdiff.mpr ⟨mem_univ _,n⟩) hi) sub
+  rintro rfl
+  exact ⟨Subset.rfl,disjoint_left.mpr fun _ h m => (mem_sdiff.mp h).2 m⟩
+
+theorem recoverMiss {X : Type} [Fintype X] (H : X → WordMask) (M : WordMask) (f : X → ℚ) :
+    difference (fun A => ∑ x,f x*Masks.ind (A⊆H x)) M = ∑ x,f x*Masks.ind (H x=M) := by
+  simp_rw [←exactMiss]
+  unfold difference
+  simp_rw [mul_sum]
+  rw [sum_comm]
+  exact sum_congr rfl fun x _ => sum_congr rfl fun D _ => mul_left_comm _ _ _
+#print axioms recoverMiss
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

@@ -1,0 +1,72 @@
+import Alias29ContactsPairVacantEval
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired
+open Contacts Paths Finset _root_.Alias29.Radix
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 1300000
+set_option maxRecDepth 11000
+
+theorem diffNat (u b k : ℕ) (n : Bool → ℕ) (m w : Mask) (s : ℕ)
+    (h : s<populationSize k n+1) :
+    unitCoeff u b k n m false w s - unitCoeff u b k n m true w s ≤
+    fullCoeff u b k n m false s - fullCoeff u b k n m true s := by
+  have p := diffLe u b k n m w s h
+  rw [sub_le_iff_le_add,←add_sub_right_comm,le_sub_iff_add_le] at p
+  have y : unitCoeff u b k n m false w s + fullCoeff u b k n m true s ≤
+      fullCoeff u b k n m false s + unitCoeff u b k n m true w s := by exact_mod_cast p
+  omega
+
+theorem channelFree (u b k : ℕ) (n : Bool → ℕ) (i out : Bool) (s : ℕ) (a : Fin 3)
+    (hs : s<populationSize k n+1) :
+    channel u b k n false i out s a ≤ channel u b k n true i out s a := by
+  unfold channel
+  apply sum_le_sum
+  intro w _
+  simp only [lineItem,coefficient,if_true,Bool.false_eq_true,if_false]
+  split_ifs
+  all_goals first
+    | exact le_rfl
+    | exact Nat.add_le_add (unitLe u b k n (needMask i w) false w s hs)
+        (unitLe u b k n (needMask i w) true w s hs)
+    | exact Nat.mul_le_mul_left 8 (unitLe u b k n (needMask i w) true w s hs)
+    | exact Nat.mul_le_mul_left 4 (diffNat u b k n (needMask i w) w s hs)
+
+variable (u b k d e : ℕ) (wide i out : Bool) (a : Fin 3) (R : ℕ)
+def spreadEval (cut : ℕ) :=
+  if cut≤k+d then (radix b)^(k+d+1)*vacantEval u b k d e wide i out a R
+  else if wide then mix d (fun j => channelEval u b k (lanes j (d-j)) false i out a R)
+  else channelEval u b k (lanes e (d-e)) false i out a R
+
+theorem spreadPoly (cut : ℕ) (he : e≤d) :
+    poly (k+d+1) R (estimate u b k d e wide cut i out a) =
+    spreadEval u b k d e wide i out a R cut := by
+  rw [spreadEval]
+  split
+  · exact vacantPoly _ _ _ _ _ _ _ _ _ _ _ (by assumption) he
+  rename_i h
+  cases wide
+  · simp only [estimate,Bool.false_eq_true,if_false]
+    unfold bandSpread
+    simp only [decide_eq_false h]
+    rw [←popSplit k d e he,channelPoly]
+  simp only [estimate,if_true,allSpread,decide_eq_false h,mixPoly]
+
+theorem spreadCost (cut : ℕ) (he : e≤d) :
+    spreadEval u b k d e wide i out a 1 cut ≤
+      (radix b)^(k+d+1)*vacantEval u b k d e wide i out a 1 := by
+  rw [←spreadPoly _ _ _ _ _ _ _ _ _ _ _ he,←vacantPoly _ _ _ _ _ _ _ _ _ _ 0 (Nat.zero_le _) he]
+  apply sum_le_sum
+  intro s hs
+  apply Nat.mul_le_mul_right
+  have p (j : ℕ) (hj : j≤d) :
+      bandSpread u b k d j cut i out a s ≤ bandSpread u b k d j 0 i out a s := by
+    simp only [bandSpread,Nat.zero_le,decide_true]
+    cases decide (cut≤k+d)
+    · exact channelFree _ _ _ _ _ _ _ _ (by rw [popSplit k d j hj];exact mem_range.mp hs)
+    exact le_rfl
+  cases wide
+  · exact p _ he
+  exact sum_le_sum (fun j hj => Nat.mul_le_mul_left _ (p j (Nat.le_of_lt_succ (mem_range.mp hj))))
+#print axioms spreadCost
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired

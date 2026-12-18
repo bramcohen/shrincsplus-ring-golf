@@ -1,0 +1,81 @@
+import Uniform2754ChainWarmProofMiniLate
+import Uniform2754ChainRadiusProofJointSpecial22
+namespace WarmMini.Tail.Late22x2Small
+set_option maxHeartbeats 100000000
+set_option maxRecDepth 40000
+set_option exponentiation.threshold 300000
+def v4 (L B n : Nat) := if n=0 then 66560+384*B+(137216+1024*B)*B^(L+1) else 66560+384*B+(137216+1024*B)*B^(L+1)
+def dx4 (L B : Nat) : Row := row 0x0 4 (v4 L B) (fun n prev k => draw 4 k (v4 L B n) prev) noMore fixed
+def v12 (L B n : Nat) := if n=0 then 33792+192*B+(135168+768*B)*B^(L+1) else 33792+192*B+(135168+768*B)*B^(L+1)
+def dx12 (L B : Nat) : Row := row 0x5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555000000 12 (v12 L B) (fun n prev k => draw 4 k (v4 L B n) prev + draw 12 k (v12 L B n) prev) (dx4 L B) fixed
+def v28 (L B n : Nat) := if n=0 then 17408+96*B+(69632+384*B)*B^(L+1) else 17408+96*B+(69632+384*B)*B^(L+1)
+def dx28 (L B : Nat) : Row := row 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa6aaaaaaaaaaaa96aaaaaaaaaaaa55aaaaaaaaaaa95556aaaaaaaa000000000 28 (v28 L B) (fun n prev k => draw 4 k (v4 L B n) prev + draw 12 k (v12 L B n) prev + draw 28 k (v28 L B n) prev) (dx12 L B) fixed
+def v60 (L B n : Nat) := if n=0 then 9216+48*B+(36864+192*B)*B^(L+1) else 9216+48*B+(36864+192*B)*B^(L+1)
+def dx60 (L B : Nat) : Row := row 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa6aaaaaaaaaaaaaaaaaaaaaaaaaaa80000000000 60 (v60 L B) (fun n prev k => draw 4 k (v4 L B n) prev + draw 12 k (v12 L B n) prev + draw 28 k (v28 L B n) prev + draw 60 k (v60 L B n) prev) (dx28 L B) fixed
+def v124 (L B n : Nat) := if n=0 then 5120+24*B+(12288+64*B)*B^(L+1) else 5120+24*B+(12288+64*B)*B^(L+1)
+def dx124 (L B : Nat) : Row := row 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa000000000000 124 (v124 L B) (fun n prev k => draw 4 k (v4 L B n) prev + draw 12 k (v12 L B n) prev + draw 28 k (v28 L B n) prev + draw 60 k (v60 L B n) prev + draw 124 k (v124 L B n) prev) (dx60 L B) fixed
+def v252 (L B n : Nat) := if n=0 then 3072+12*B+(0+0*B)*B^(L+1) else 3072+12*B+(0+0*B)*B^(L+1)
+def dx252 (L B : Nat) : Row := row 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa8000000000000 252 (v252 L B) (fun n prev k => draw 4 k (v4 L B n) prev + draw 12 k (v12 L B n) prev + draw 28 k (v28 L B n) prev + draw 60 k (v60 L B n) prev + draw 124 k (v124 L B n) prev + draw 252 k (v252 L B n) prev) (dx124 L B) fixed
+def v508 (L B n : Nat) := if n=0 then 1024+2*B+(0+0*B)*B^(L+1) else 1024+2*B+(0+0*B)*B^(L+1)
+def dx508 (L B : Nat) : Row := row 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa0000000000000 508 (v508 L B) (fun n prev k => draw 4 k (v4 L B n) prev + draw 12 k (v12 L B n) prev + draw 28 k (v28 L B n) prev + draw 60 k (v60 L B n) prev + draw 124 k (v124 L B n) prev + draw 252 k (v252 L B n) prev + draw 508 k (v508 L B n) prev) (dx252 L B) fixed
+def pay (h B n : Nat) := dx508 n B n h
+def expected10 : Nat → Nat
+  | 0 => isolatedWord 0 362 0
+  | 1 => isolatedWord 0 362 1
+  | 2 => isolatedWord 0 362 2
+  | 3 => isolatedWord 0 362 3
+  | 4 => isolatedWord 0 362 4
+  | 5 => isolatedWord 0 362 5
+  | 6 => isolatedWord 0 362 6
+  | 7 => isolatedWord 0 362 7
+  | 8 => isolatedWord 0 362 8
+  | 9 => isolatedWord 0 362 9
+  | 10 => isolatedWord 0 362 10
+  | 11 => isolatedWord 0 362 11
+  | 12 => isolatedWord 0 362 12
+  | _ => 0
+def bill10 (n : Nat) := pay 362 1 n < 2^(64*n+32) ∧ pay 362 (2^(64*n+32)) n = expected10 n
+theorem checked10x0 : bill10 0 := by unfold bill10;decide +kernel
+theorem checked10x1 : bill10 1 := by unfold bill10;decide +kernel
+theorem checked10x2 : bill10 2 := by unfold bill10;decide +kernel
+theorem checked10x3 : bill10 3 := by unfold bill10;decide +kernel
+theorem checked10x4 : bill10 4 := by unfold bill10;decide +kernel
+theorem checked10x5 : bill10 5 := by unfold bill10;decide +kernel
+theorem checked10x6 : bill10 6 := by unfold bill10;decide +kernel
+theorem checked10x7 : bill10 7 := by unfold bill10;decide +kernel
+theorem checked10x8 : bill10 8 := by unfold bill10;decide +kernel
+theorem checked10x9 : bill10 9 := by unfold bill10;decide +kernel
+theorem checked10x10 : bill10 10 := by unfold bill10;decide +kernel
+theorem checked10x11 : bill10 11 := by unfold bill10;decide +kernel
+theorem checked10x12 : bill10 12 := by unfold bill10;decide +kernel
+#print axioms checked10x12
+def expected11 : Nat → Nat
+  | 0 => isolatedWord 0 314 0
+  | 1 => isolatedWord 0 314 1
+  | 2 => isolatedWord 0 314 2
+  | 3 => isolatedWord 0 314 3
+  | 4 => isolatedWord 0 314 4
+  | 5 => isolatedWord 0 314 5
+  | 6 => isolatedWord 0 314 6
+  | 7 => isolatedWord 0 314 7
+  | 8 => isolatedWord 0 314 8
+  | 9 => isolatedWord 0 314 9
+  | 10 => isolatedWord 0 314 10
+  | 11 => isolatedWord 0 314 11
+  | 12 => isolatedWord 0 314 12
+  | _ => 0
+def bill11 (n : Nat) := pay 314 1 n < 2^(64*n+32) ∧ pay 314 (2^(64*n+32)) n = expected11 n
+theorem checked11x0 : bill11 0 := by unfold bill11;decide +kernel
+theorem checked11x1 : bill11 1 := by unfold bill11;decide +kernel
+theorem checked11x2 : bill11 2 := by unfold bill11;decide +kernel
+theorem checked11x3 : bill11 3 := by unfold bill11;decide +kernel
+theorem checked11x4 : bill11 4 := by unfold bill11;decide +kernel
+theorem checked11x5 : bill11 5 := by unfold bill11;decide +kernel
+theorem checked11x6 : bill11 6 := by unfold bill11;decide +kernel
+theorem checked11x7 : bill11 7 := by unfold bill11;decide +kernel
+theorem checked11x8 : bill11 8 := by unfold bill11;decide +kernel
+theorem checked11x9 : bill11 9 := by unfold bill11;decide +kernel
+theorem checked11x10 : bill11 10 := by unfold bill11;decide +kernel
+theorem checked11x11 : bill11 11 := by unfold bill11;decide +kernel
+theorem checked11x12 : bill11 12 := by unfold bill11;decide +kernel
+#print axioms checked11x12

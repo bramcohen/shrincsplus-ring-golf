@@ -1,0 +1,69 @@
+import Uniform2754ChainRadiusProofJointShiftLightSpan
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
+open Finset Contacts Cover Batch Paths
+open Reentry.Partial Reentry.Partial.Flex Paired
+open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
+open Wide.History2754.Witness.Discount Paired.History2754Arrival
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 950000
+set_option maxRecDepth 32000
+open PhysicalSum.ChainRim.PackedRow
+open PhysicalSum.ChainRim.Duty
+open PhysicalSum.ChainRim.Duty.LatePair
+open PhysicalSum.ChainRim.Duty.LatePair.Joint
+set_option exponentiation.threshold 1500000
+open PhysicalSum.ChainRim
+namespace WideFinal
+set_option maxHeartbeats 4500000
+open Bands.Cohorts.ChainRim.Narrow.Carry (finalCeiling lastLayer)
+open Bands.Cohorts.ChainRim.Adjusted.Tight
+open PhysicalSum.ChainRim.PackedRow.MenuDP
+set_option maxHeartbeats 7500000
+set_option maxRecDepth 44000
+open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
+open Wide.History2754.Draws
+open Wide.History2754.Draws
+open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
+
+
+open Polynomial _root_.Uniform2754.Small.Packed
+
+
+theorem hotLe (d : Fin 4) (w : Window) (x y : ℕ) (a : Bool) :
+    hotLane 3 d w x y a ≤ 17^w.x := by
+  unfold hotLane chooseMax
+  apply boolMax_le.mpr
+  intro t
+  split
+  · next h =>
+    let f := near t
+    let g := upperProfile 3 d w 0 0 f
+    have hb := (flagYes ..).mp h
+    have c : (f 0).toNat+(f 1).toNat ≤ w.x := hb.1.1
+    have b := hb.1.2.2.2.1
+    have hw : w.x ≤ 28 := by omega
+    have eq : span (hotGroups g) = w.x := by
+      simp only [g,upperProfile,upperCold,span,hotGroups,hotCodes,List.map_cons,
+        List.map_nil,List.sum_cons,List.sum_nil,groupOf,LatePair.decode]
+      omega
+    have eq' : span (quietGroups g) = w.x := by
+      simp only [g,upperProfile,upperCold,span,quietGroups,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,LatePair.decode]
+      omega
+    change (if a then laneWord (quietGroups g) 1 x y else
+      laneWord (hotGroups g) 1 x y - laneWord (quietGroups g) 1 x y) ≤ _
+    split
+    · refine (laneLe _ _ _ _ (eq'.le.trans hw) ?_).trans (by rw [eq'])
+      intro v hv
+      simp only [quietGroups,List.mem_cons,List.not_mem_nil,or_false] at hv
+      rcases hv with rfl|rfl|rfl <;> norm_num
+    · refine (Nat.sub_le _ _).trans ((laneLe _ _ _ _ (eq.le.trans hw) ?_).trans (by rw [eq]))
+      intro v hv
+      obtain ⟨z,hz,rfl⟩ := List.mem_map.mp hv
+      exact (show ∀ z ∈ hotCodes,z.1+z.2.2.1 ≤ 16 by decide) z hz
+  exact Nat.zero_le _
+
+#print axioms hotLe
+end WideFinal
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

@@ -1,0 +1,73 @@
+import Uniform2754ChainWarmProofBulkF1
+import Uniform2754ChainWarmProofBulkF2
+import Uniform2754ChainWarmProofBulkF3
+import Uniform2754ChainWarmProofBulkF4
+import Uniform2754ChainWarmProofBulkF5
+import Uniform2754ChainWarmProofBulkF6
+import Uniform2754ChainWarmProofBulkF7
+import Uniform2754ChainWarmProofBulkF8
+import Uniform2754ChainWarmProofBulkF9
+import Uniform2754ChainWarmProofBulkF10
+import Uniform2754ChainWarmProofBulkF11
+import Uniform2754ChainWarmProofBulkF12
+import Uniform2754ChainWarmProofBulkF13
+import Uniform2754ChainWarmProofBulkF14
+import Uniform2754ChainWarmProofBulkF15
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight
+open Finset Contacts Cover Batch Paths
+open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired
+open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
+open Wide.History2754.Witness.Discount Paired.History2754Arrival
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 14000
+open Polynomial _root_.Uniform2754.ChainRimPack
+
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+
+open PhysicalSum.ChainRim.PackedRow
+open PhysicalSum.ChainRim.PackedRow.MenuDP
+open PhysicalSum.ChainRim (guide)
+open PhysicalSum.ChainRim.Temperature (jointValid Current)
+
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 26000
+set_option exponentiation.threshold 65536
+open Wide.History2754.Draws
+
+namespace Bulk
+
+def owner (x : Fin 16) : Fin 4 :=
+  if x.val.testBit 0 then 0 else if x.val.testBit 1 then 1 else if x.val.testBit 2 then 2 else 3
+
+theorem ordering : ∀ (x : Fin 16) (d : Fin 4), masked x ∈ Bands.first d → x ≠ 0 ∧ owner x = d := by
+  decide +kernel
+
+theorem fronts : ∀ x : Fin 16, x ≠ 0 → Front (owner x) (masked x) := by
+  intro x
+  fin_cases x
+  · exact fun e => (e rfl).elim
+  · exact fun _ => front1
+  · exact fun _ => front2
+  · exact fun _ => front3
+  · exact fun _ => front4
+  · exact fun _ => front5
+  · exact fun _ => front6
+  · exact fun _ => front7
+  · exact fun _ => front8
+  · exact fun _ => front9
+  · exact fun _ => front10
+  · exact fun _ => front11
+  · exact fun _ => front12
+  · exact fun _ => front13
+  · exact fun _ => front14
+  · exact fun _ => front15
+
+theorem frontMenu (d : Fin 4) (m : Mask) (h : m ∈ Bands.first d) : Front d m := by
+  rw [←maskSlot_ok m] at h ⊢
+  obtain ⟨e, rfl⟩ := ordering (maskSlot m) d h
+  exact fronts _ e
+
+#print axioms frontMenu
+

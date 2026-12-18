@@ -1,0 +1,84 @@
+import Uniform2754ChainPrefixProofJoint
+import Uniform2754ChainRepairGapClipGrow
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix
+open Contacts Paths Finset Batch
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2500000
+set_option maxRecDepth 10000
+variable {n : ℕ}
+
+
+namespace Mixed.Coarse
+open Cut Phys
+variable {u : ℕ} {b : Fin 11}
+theorem firstPrice (hu : Width u) (Q : ℕ → Scalar) (B : ℕ → Price) (C : Cuts)
+    (rows : Detailed u n b Q B C) (pool : Pooled u n b B)
+    (L : Local (Fin n)) (last : ∀ i j g w, Tracks b.val g w → L i j g ≤ Q b.val i j w)
+    (endCap : Controls n b.val L (B b.val)) (seen : Bool) :
+    normalized u seen (fun _ => run u b L b.val) ≤ starting u n seen (Q 0) := by
+  let f (t : ℕ) := ((u-1:ℕ):ℚ)^(n-t) * Q 0 false seen (origin t)
+  have z : starting u n seen (Q 0) = (∑ K : Finset (Fin n), f K.card) / (u:ℚ)^n := by
+    rw [←powerset_univ,sum_powerset_apply_card]
+    simp [starting,f,nsmul_eq_mul]
+  rw [normalized,z,Fintype.card_fin]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  apply sum_le_sum
+  intro K _
+  simp only [Fintype.card_fin,f]
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  simpa using chain hu Q B C rows pool L last endCap b.val le_rfl false seen (rootGroup K) (origin K.card)
+    (by rw [Nat.sub_self];exact root K)
+
+
+variable {k : Fin 3} {c : ℕ} {P : Occurrence}
+theorem cost (hc : c<4) (hp : ∀ a x,P k n a x → deepAt (4*b.val+c) k n a x)
+    (Y : Core k → Bill (Fin n)) (U : Coin → Bill (Fin n)) (L : Local (Fin n))
+    (o : ∀ z, Ranked k z b.val (resample k n (4*b.val+c) P z) (Y z))
+    (proj : ∀ z : Core k, ∀ d i g, Unique b.val g → Y z i g ≤ U (takeChanges (z.2,d)) i g)
+    (fresh : Phys.Fresh b.val U) (exit : ∀ i j g, Unique b.val g → avg (fun x => U x i g) ≤ L i j g)
+    (Q : ℕ → Scalar) (B : ℕ → Price) (C : Cuts)
+    (rows : Detailed (Event.width k) n b Q B C) (pool : Pooled (Event.width k) n b B)
+    (endCap : Controls n b.val L (B b.val))
+    (last : ∀ i j g w, Tracks b.val g w → L i j g ≤ Q b.val i j w) :
+    occurrenceCost P k n ≤ Load.unitCap k * starting (Event.width k) n false (Q 0) := by
+  let u := Event.width k
+  let R : Quotes (Fin n) := fun a => run u b L (b.val-a)
+  have eq : b.val=(4*b.val+c)/4 := by omega
+  have t : Phys.Table u b.val U R := by
+    refine ⟨fresh,?_,?_⟩
+    · intro i j g p
+      simp only [R,Nat.sub_self,run]
+      exact exit i j g p
+    intro a h i j g _
+    unfold R
+    rw [show b.val-a=b.val-(a+1)+1 by omega,run,show b.val-(b.val-(a+1)+1)=a by omega]
+  refine (Phys.assembleRanks k n b.val (4*b.val+c) (by omega) eq P (resamplePoint eq P hp)
+    o proj t).trans ?_
+  apply mul_le_mul_of_nonneg_left _ (Load.capPos _)
+  have z := firstPrice (widthOK k) Q B C rows pool L last endCap false
+  simpa only [normalized,numerator,R,Nat.sub_zero,u] using z
+
+theorem nativeCost (hn : 0<n) (hc : c<4)
+    (hp : ∀ a x,P k n a x → deepAt (4*b.val+c) k n a x)
+    (V : (Fin n → Status) → ℚ) (nn : ∀ g,0 ≤ V g)
+    (pay : Native.Paid k n b c P V)
+    (Q : ℕ → Scalar) (B : ℕ → Price) (C : Cuts)
+    (rows : Detailed (Event.width k) n b Q B C) (pool : Pooled (Event.width k) n b B)
+    (endCap : Controls n b.val (Native.last b c (Event.width k) V) (B b.val))
+    (last : ∀ i j g w, Tracks b.val g w →
+      Native.last b c (Event.width k) V i j g ≤ Q b.val i j w) :
+    occurrenceCost P k n ≤ Load.unitCap k * starting (Event.width k) n false (Q 0) := by
+  refine cost hc hp (fun z => Native.partialBill c z b V)
+    (Native.exitBill b c (Event.width k) V) (Native.last b c (Event.width k) V)
+    ?_ (fun z d i g _ => (Native.stencilEq z d i g).le) (Native.stencilFresh _) ?_ Q B C rows pool endCap last
+  · intro z
+    exact ⟨resamplePos P z, Native.partialBillPos nn z, Native.conditioned hn hc hp nn pay z⟩
+  intro i j g _
+  exact (Native.stencilMean _ i g).le
+
+
+#print axioms nativeCost
+end Mixed.Coarse
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

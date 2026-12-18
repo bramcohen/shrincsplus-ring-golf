@@ -1,0 +1,11 @@
+import Uniform2754PairedHighDuoKernel
+import Uniform2754PairedHighQ30B4Data
+import Uniform2754PairedHighQ30B5Data
+namespace Alias29.PairLite.Tape.P2Kernel.Tile.Q30B4
+set_option maxHeartbeats 460000000
+set_option maxRecDepth 96000
+set_option exponentiation.threshold 1100000
+theorem w1 : runHit (sharedBroad 16 4 30 Q30B5.output) wideWord 0 31 1 = true := by decide +kernel
+theorem w2 : runHit (sharedBroad 16 4 30 Q30B5.output) wideWord 0 31 2 = true := by decide +kernel
+#print axioms w2
+end Alias29.PairLite.Tape.P2Kernel.Tile.Q30B4

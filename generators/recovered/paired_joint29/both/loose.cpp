@@ -1,0 +1,177 @@
+// Positive four-word-cohort replay. Input weights already scaled to millionths.
+// An omitted term is charged at most its entire mass at first omission.
+#include "model.hpp"
+#include <unordered_map>
+#include <chrono>
+using ID=uint64_t;
+using Grid=unordered_map<ID,R>;
+R choose[T][T];
+int cap,cut;
+R temp[6][2][2][3][440000];
+void coarse(){
+ for(int b=0;b<6;b++)for(int flag=0;flag<2;flag++)for(int mask=0;mask<(flag?16:1);mask+=1<<max(0,4-b)){
+  int start=max(0,4-b);
+  int h=2*__builtin_popcount(mask&3),l=2*__builtin_popcount(mask>>2);
+  for(int boost=0;boost<=(mask?2:0);boost+=2){
+   int t=mask?boost:2*flag;
+   R c=0,d=0,e=0,f=0;
+   R A[N]={1};int m=0;
+   for(int j=start;j<4;j++){
+    R z=(1<<j)/8.L;
+    (j<2?c:e)+=2+t-z;(j<2?d:f)+=z;
+    if(mask>>j&1)step(A,m++,4*(3+t-z),4*z);
+   }
+   for(int k=0;k+h+l<N;k++){
+    R B[N];copy(A,A+k+m+1,B);
+    for(int j=h;j+k+l<N;j++){
+     R D[N];copy(B,B+k+m+j-h+1,D);
+     for(int v=l;v+j+k<N;v++){
+      R w=mask?.125L:1.L;
+      for(int g=0;g<h;g++)w*=j-g;
+      for(int g=0;g<l;g++)w*=v-g;
+      int limit=k+j+v-m;
+      if(k+j+v>=cut){
+       for(int out=0;out<2;out++){
+        R *a=temp[b][mask&1][out][mask?2:flag]+ik[k][j][v];
+        for(int i=0;i<=limit;i++)a[i]+=w*D[i];
+       }
+      }
+      step(D,limit,e,f);
+     }
+     step(B,k+m+j-h,c,d);
+    }
+    step(A,k+m,15.L/16,1.L/16);
+   }
+  }
+ }
+ for(auto &block:temp)for(auto &tab:block[0])for(int i=0;i<440000;i++)tab[1][i]=max(0.L,(tab[1][i]-tab[0][i])/2);
+}
+struct Rates{
+ R c[N][N]={};
+ R S=0;
+ int t=0;
+ void append(int n,R early,R late){
+  S+=n*(early+late);
+  for(int i=0;i<n;i++){
+   ++t;
+   for(int j=min(t,N-1);j>=1;j--)for(int a=0;a<=j;a++){
+    int b=j-a;
+    if(a)c[a][b]+=early*c[a-1][b];
+    if(b)c[a][b]+=late*c[a][b-1];
+   }
+  }
+ }
+ Rates(int y,int z,int l,int ty,int tz,R old){
+  c[0][0]=1;
+  bool yo=ty==2,ya=ty==1||(yo&&y>=2);
+  bool zo=tz==2,za=tz==1||(zo&&z>=2);
+  assert(y>=yo+ya&&z>=zo+za);
+  append(yo,1.L/512,1.L/512);
+  append(ya,0,1.L/1024);
+  append(y-yo-ya,0,1.L/2048);
+  append(zo,1.L/512,1.L/2048);
+  append(za,1.L/1024,1.L/2048);
+  append(z-zo-za,1.L/2048,1.L/2048);
+  append(l,z==cap?1.L/2048:old,z==cap||y==cap?1.L/2048:old);
+ }
+};
+ID key(int k,int x,int y,int z,int tag,int flag){return (ID(k)<<32)+(x<<24)+(y<<16)+(z<<8)+(tag<<2)+flag;}
+void run(int u,int q,R weight,R eps){
+ auto start=chrono::steady_clock::now();
+ int layer=u==16?0:u==32?1:2;
+ Grid A,B,P;
+ R skip=0,large=0;
+ long long states=0;int peak=0;
+ for(int k=0;k<=q;k++){
+  R v=weight*choose[q][k]*powl(1.L/u,k)*powl(1-1.L/u,q-k);
+  if(k>=N)large+=v;else A[key(k,0,0,0,0,0)]=v;
+ }
+ for(int j=0;j<11;j++){
+  int block=j==0?0:j==1?1+layer:j<8?4:5;
+  R old=0;
+  for(int t=max(7-layer,4*j);t<4*j+4;t++){
+   long long D=1LL<<t;
+   old=max(old,((u*D+2048)/2049-D/2049)/(2.L*D*(u-1)));
+  }
+  if(j>=3)old=max(old,1.L/4096);
+  const auto& L=K[block];
+  B.clear();P.clear();
+  unordered_map<ID,Rates> cache;
+  for(auto [key0,v]:A){
+   if(v<=eps){skip+=v;continue;}
+   int k=key0>>32,x=key0>>24&255,y=key0>>16&255,z=key0>>8&255;
+   int tag=key0>>2&63,flag=key0&3;
+   int ty=tag/3%3,tz=tag/9,tx=tag%3,l=q-k-x-y-z;
+   auto &w=cache.try_emplace(key(0,y,z,l,tag/3,0),y,z,l,ty,tz,old).first->second;
+   R omitted=v;
+   for(int d=0;d<=q-k-x;d++){
+    if(k+d>=N){large+=min(v,omitted);break;}
+    if(omitted<eps){skip+=omitted;break;}
+    int rem=min(y,q-k-x-d);
+    int nt=tx+(rem?3*ty:0);
+    for(int a=0;a<=d;a++){
+     R t=v*w.c[a][d-a];if(t==0)continue;
+     P[key(k,d,x,rem,nt,flag)+(ID(a)<<40)]+=t;
+    }
+    omitted*=16*w.S/(d+1);
+   }
+  }
+  for(auto [key0,v]:P){
+    int a=key0>>40,k=key0>>32&255,d=key0>>24&255,x=key0>>16&255,y=key0>>8&255;
+    int tag=key0>>2&63,e=key0&1,done=key0&2;
+    int b=d-a;
+    for(int out=0;out<2;out++)for(int hit=2*e;hit<3;hit++){
+     if(hit==2&&a<2&&b<2)continue;
+     auto ker=(k+d>=cut?temp[block]:L)[e][out][hit]+ik[k][a][b];
+     for(int i=0;i<=k+d-(hit>0);i++){
+      R value=v*ker[i];
+      if(value<=eps){skip+=value;continue;}
+      B[key(i,min(cap,k+d-i),x,y,3*tag+hit,out|done|(hit==2?2:0))]+=value;
+      peak=max(peak,k+d);
+     }
+    }
+  }
+  states+=A.size();
+  swap(A,B);
+ }
+ R direct=0,inner=0,terminal=0;
+ for(auto [key0,v]:A){
+  int k=key0>>32,x=key0>>24&255,y=key0>>16&255,z=key0>>8&255;
+  int tag=key0>>2&63,e=key0&1,done=key0&2;
+  int l=q-k-x-y-z;
+  int marked=tag/9==2,newer=tag/3%3==2,alias=tag/9==1;
+  if(z==cap){z+=l;l=0;}
+  int tracked=alias+marked+(marked&&z>=2);
+  auto guard=[&](int slots){
+   auto val=tight[k][slots][l];
+   if(tracked==1){
+    val.m=2*val.m-tight[k][slots-1][l].m;
+    val.s=2*val.s-tight[k][slots-1][l].s;
+   }
+   if(tracked==2){
+    val.m=4*val.m-4*tight[k][slots-1][l].m+tight[k][slots-2][l].m;
+    val.s=4*val.s-4*tight[k][slots-1][l].s+tight[k][slots-2][l].s;
+   }
+   return val;
+  };
+  auto base=guard(z);
+  if(newer){
+   auto more=guard(z+1);
+   base.m=4*more.m-3*base.m;base.s=4*more.s-3*base.s;
+  }
+  R fee=(4*z*(z-1)+4*z*l+l*(l-1)+(3*marked+alias)*(8*(z-1)+4*l)+(marked&&z>=2?4*(2*(z-2)+8+l):0))/4194304.L;
+  // Lean Status.pairRate grants an age-two outer even at the first guard slot.
+  fee+=16*newer*(2*z+l+6*marked+2*alias+2*(marked&&z>=2))/4194304.L;
+  if(e)terminal+=v*base.s*fee;
+  else if(done)inner+=v*base.m;
+  else direct+=v*base.m;
+ }
+ double sec=chrono::duration<double>(chrono::steady_clock::now()-start).count();
+ cout<<u<<" "<<q<<" "<<direct<<" "<<inner<<" "<<terminal<<" "<<skip<<" "<<large<<" "<<states<<" "<<peak<<" "<<sec<<endl;
+}
+int main(int argc,char**argv){cap=atoi(argv[1]);
+ init(false);cut=atoi(argv[2]);coarse();cout<<setprecision(16);
+ for(int n=0;n<T;n++){choose[n][0]=1;for(int k=1;k<=n;k++)choose[n][k]=choose[n-1][k-1]+choose[n-1][k];}
+ int u,q;R w,eps;
+ while(cin>>u>>q>>w>>eps)run(u,q,w,eps);
+}

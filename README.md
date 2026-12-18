@@ -1,0 +1,116 @@
+# Uniform2754: a Lean 4 certification of the layered-ring coverage bound
+
+This repository, [bramcohen/shrincsplus-ring-golf](https://github.com/bramcohen/shrincsplus-ring-golf),
+holds a Lean 4 formal certification of the coverage bound for the
+layered-ring few-time signature (the bottom layer of a SPHINCS-style stateless hash-based
+signature). It builds on the public [shrincs.golf](https://github.com/Layr-Labs/shrincs.golf)
+competition package: it imports that package's statements, vendored in `src/ShrincsGolf*`, and,
+like it, depends on [VCVio](https://github.com/Verified-zkEVM/VCVio),
+[riscv-zkvm](https://github.com/Verified-zkEVM/riscv-zkvm) and Mathlib.
+
+The plan, the forecast and the list of open items live in [docs/CHAIN_PLAN.md](docs/CHAIN_PLAN.md);
+[docs/BLOCK_STATE.md](docs/BLOCK_STATE.md) records the block-state construction. The other files in
+`docs/` are the notes that the Lean modules and those two documents cite.
+
+This first import holds the hand-written Lean derivations only. The large generated table modules
+that the derivations import are left out for now; [tables/README.md](tables/README.md) lists them.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `src/` | 10,122 Lean modules, 32.2 MiB: the 10,114 hand-written derivation modules (32.2 MiB) of the import closure of 55 root modules, the 7 vendored upstream modules, and the aggregate root `Uniform2754Roots.lean`. The other 2,081 modules of that closure (505.7 MiB) are generated tables and are not included (see `tables/`). Module names equal file names (`src/<Module>.lean`, dotted names as `src/A/B/C.lean`). |
+| `src/ShrincsGolf.lean`, `src/ShrincsGolf/` | The 7 upstream shrincs.golf modules the proofs import (`ShrincsGolf`, `.Statements`, `.Security`, `.Programs`, `.Riscv`, `.Oracle`, `.Parameters`), vendored unchanged from commit `1803805f94703c83f68110b5fda3eb326ce41557` (Apache-2.0, see the `LICENSE` and `THIRD_PARTY_NOTICES.md` next to them). |
+| `src/ShrincsGolfCandidate/Bgs4/` | 17 modules copied unchanged from the bundled `submission/` of shrincs.golf at the pinned commit (Apache-2.0, see the `LICENSE` and `THIRD_PARTY_NOTICES.md` next to them). They are not importable from the upstream Lake package, so they are compiled here. |
+| `tables/` | [README.md](tables/README.md) and `EXCLUDED.csv`: the 2,081 generated table modules that are not included, with their sizes and the generator each one names. |
+| `tools/build.py` | Module-by-module checker with a content-hash cache in `.build/`. |
+| `generators/` | Python/C++ scripts that wrote the generated tables, and `generators/recovered/` (sources recovered from the original scratch directories, with their own report and manifest). |
+| `data/` | Small inputs of the generators. Large inputs are listed in [data/README.md](data/README.md) with how to regenerate them. |
+| `docs/` | Plan, state and design notes. |
+
+## What builds now
+
+Every module in `src/` is a hand-written derivation, byte-identical to the development tree.
+A module builds once every module in its import closure is present:
+
+- **9 of the 55 roots build end to end now.** None of their closures imports a table:
+  `Uniform2754ChainCount` (6 modules),
+  `Uniform2754ChainSlot` (1 module),
+  `Uniform2754ChainStorePack` (1 module),
+  `Uniform2754ChainWitness` (1 module),
+  `Uniform2754HighDeep` (1 module),
+  `Uniform2754HighEndpointMaclaurin` (1 module),
+  `Uniform2754HighSourceOrderedHelper` (2 modules),
+  `Uniform2754HighSourceOrderedKernelCoarse` (4 modules),
+  `Uniform2754HighSourceOrderedSuper` (6 modules).
+- **The other roots await the tables.** 1,706 derivation modules import a table directly and
+  9,762 reach one transitively. Until the tables are back, there are two ways forward:
+  - regenerate them locally into `src/` with the scripts in `generators/`. Only 52 of the
+    2,081 table headers name their generator (recorded in `tables/EXCLUDED.csv`); for the others
+    the producing script still has to be matched by table family (see `generators/` and `docs/`);
+  - or wait for the Lean definitions that are replacing the tables, which are in progress.
+
+`python3 tools/build.py --missing-tables` lists every table import, with its importers.
+`--check-imports` reports these imports as excluded-table references, separately from unresolved
+imports. Checking a module whose closure reaches a table stops with the list of tables it needs.
+
+## Building
+
+You need [elan](https://github.com/leanprover/elan); `lean-toolchain` selects
+`leanprover/lean4:v4.33.1`. `lakefile.toml` requires the same packages, at the same commits, as
+Layr-Labs/shrincs.golf `1803805f94703c83f68110b5fda3eb326ce41557`: VCVio
+`25f26bfee60d6700644eb1a69f091091948f15da`, riscv-zkvm `4634e41b229da4256e4a1f1688b94133fffa4af0`
+and Mathlib `v4.33.1` (`0df444a360eaa60ab8c11dca51a86af692955474`). `lake-manifest.json` pins
+every transitive package exactly as shrincs.golf's manifest at that commit does.
+
+shrincs.golf itself is not a Lake dependency. Its `ShrincsGolfCandidate` library claims every
+`ShrincsGolfCandidate.*` module name, so Lake would find two providers for the 17
+`ShrincsGolfCandidate.Bgs4.*` modules in `src/`, and upstream does not ship them as Lake modules.
+The seven upstream modules the proofs need are vendored instead, as a separate `ShrincsGolf`
+library built with upstream's `autoImplicit = false`.
+
+The `globs` of the `Uniform2754` library list the modules present in `src/`. Build a root that
+builds now, for example:
+
+```sh
+lake exe cache get                                  # Mathlib build cache
+lake build Uniform2754HighSourceOrderedSuper        # plain Lake route
+```
+
+or, module by module with a resumable cache:
+
+```sh
+lake exe cache get
+lake build $(python3 tools/build.py --external-targets)   # the VCVio/RiscvZkvm modules imported
+lake env python3 tools/build.py Uniform2754HighSourceOrderedSuper
+```
+
+`Uniform2754Roots` imports all 55 roots and builds only once the tables are present.
+
+`tools/build.py` compiles each module with `lean -R src -o .build/<Module>.olean` in dependency
+order and skips modules whose source and imports are unchanged. Pass any module name to check
+just its closure. `--plan` prints the module count, and `--check-imports` only verifies that every
+import resolves. `UNIFORM_LEAN_THREADS` sets `lean -j` (default 4).
+
+## Proof conventions
+
+- No `sorry`, no `axiom` declarations and no `native_decide`. Every theorem should depend on at
+  most `propext`, `Classical.choice` and `Quot.sound` (check with `#print axioms`).
+- Large finite checks use `decide +kernel` and `eval%` to inline computed values. Many modules
+  raise `maxHeartbeats`/`maxRecDepth` locally.
+- No module reads a file during elaboration. Tables are Lean modules, and each one gives its
+  provenance in its module header.
+- `Alias29RvTactic` contains the only `unsafe`/`@[implemented_by]` code, in a tactic's evaluation
+  helpers.
+- Modules are checked with Lean's default options (no `leanOptions` for the `Uniform2754`
+  library in `lakefile.toml`); only the vendored `ShrincsGolf` modules use upstream's
+  `autoImplicit = false`.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). The 17 modules under `src/ShrincsGolfCandidate/` and the 7 under
+`src/ShrincsGolf.lean` and `src/ShrincsGolf/` come from shrincs.golf and keep its Apache-2.0 licence.
+
+## Acknowledgements
+
+Thanks to [suredesigntshirts](https://github.com/suredesigntshirts), who made available a repository attempting this certification, which we studied while planning this one.

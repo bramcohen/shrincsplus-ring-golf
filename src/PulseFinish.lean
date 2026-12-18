@@ -1,0 +1,33 @@
+import PulseRows
+import TwinJoint
+namespace Short2755.Primary.RootGame.Recover
+open Windows Coverage Credit Shared RateAudit Grid.Join.CoverageSplit Finset FitsCert
+open Grid.Join.CoverageSplit.RootInactive (both pooled)
+open Grid.Join.CoverageSplit.RootInput.Offer (Frozen)
+open _root_.Short2755.Primary.Grid.Join.Measure
+open AllRows Trio.Track.Both Trio.Track
+noncomputable section
+set_option maxHeartbeats 14000000
+set_option maxRecDepth 18000
+set_option exponentiation.threshold 10000
+
+theorem finishPulse
+    (q : ℕ) (lo : 761376 ≤ q) (hi : q ≤ 2^127) (p : ℚ)
+    (z : Row → ℚ) (pos : ∀ w ∈ tightTable, 0 ≤ z w)
+    (hz : compatible z) (hm : envelope z ≤ 1)
+    (budget : outside range13 z + (∑ i ∈ range13, pulseAmount i) +
+      FullGuard.pulseCross +
+      (∑ i ∈ range13, FullGuard.cappedLedger i) ≤ 10704/10^6)
+    (game : ∀ w ∈ tightTable, w.lo ≤ q → q ≤ w.hi →
+      ∃ (K I : Type) (_fk : Fintype K) (_fi : Fintype I)
+        (ν : Law K) (bad : K → Bad) (F : K → Frozen) (o : ∀ k, Ordinary (F k) (bad k))
+        (a : Trial I q) (π : I → K × Sample P) (other b : I → ℚ),
+        Assemble.scanMarginal (CountCert.scans ν bad F o) w a.tape.toLaw π ∧
+        Assemble.Remaining a p w (z w) (Assemble.pull (score (layout ν bad)) π) other b) :
+    p ≤ q * (Gain.aim/2^127) := by
+  exact finishCapped FullGuard.pulseCross FullGuard.pulseInteractions
+    q lo hi p z pos hz hm pulseAmount (modelPrices pulsePrices) budget game
+
+#print axioms finishPulse
+end
+end Short2755.Primary.RootGame.Recover

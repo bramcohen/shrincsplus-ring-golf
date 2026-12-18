@@ -1,0 +1,43 @@
+import Uniform2754ChainFootprintPositiveMerge
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.Census.Flexible.Suffix
+open Reentry.Paired Reentry.Paired.Forest.Single.Prefix
+open Mixed Mixed.Kernel Mixed.Kernel.Sparse
+noncomputable section
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 48000
+
+variable {u n N M bits : ℕ} {A D : Deck} {B E : Port.Cache} {C : Switches}
+    {Z : Fin 44 → Sheet} {P : Fin 44 → PartialPage} {V W : Index.Block}
+    {s t v : Together.Screen} {addr code : ℕ}
+
+theorem twoRanges (hu : Width u) (hn : n ≤ N) (hm : n ≤ M)
+    (a : Agrees A N 16 8) (d : Agrees D M 16 2)
+    (valid : Port.Valid A N B) (middle : Port.Valid D M E)
+    (pages : ∀ p ∈ activeDates, Kernel.Sparse.Checks (P p) (Z p))
+    (lo : ∀ j < 4, Together.Covers s (P (Lanes.date 32 j)))
+    (mid : ∀ j < 4, Together.Covers t (P (Lanes.date 36 j)))
+    (top : ∀ j < 4, Together.Covers v (P (Lanes.date 40 j)))
+    (upper : Index.rangeOK W (Together.priced u n N A B C P s t v)
+      0 (W.fine.len+W.pool.len) = true)
+    (lower : Index.rangeOK V
+      (pad (Port.shared u 7 n M D E C (Together.resume C s W n addr code)) 12)
+      0 (V.fine.len+V.pool.len) = true) :
+    Kernel.Sparse.Checks (Index.Positive.read C 7 V)
+      (atSeven u n bits C (fun p => Kernel.Sparse.rounded n (P p) (Z p))) := by
+  have full : Kernel.Sparse.Checks (Together.priced u n N A B C P s t v)
+      (Kernel.combined activeDates
+        (seed (fun p => Kernel.Sparse.rounded n (P p) (Z p)) u n bits C)) := by
+    rw [Together.priced_eq _ _ _ _ _ _ _ _ _ _ lo mid top]
+    exact joined hu hn a valid (fun p hp => allowRoundedOK n (pages p hp))
+  have first := Together.resumeOK full (Index.acceptRange upper) addr code
+  have good : Agrees D M u 7 := reindexMaster (by decide) d
+  have next := Higher.advanceOK u 7 n M D C _ hu hm good (sourceOK n u 7)
+    (raiseOK first) bits
+  have ticket := Index.cachedTicket (u:=u) (n:=n) (N:=M) (j:=7) (v:=12)
+    (A:=fun _ => D) (C:=C) (F:=fun _ => V)
+    (P:=Together.resume C s W n addr code) middle lower
+  exact Index.Positive.readOK (padOK next 12) (V:=V) (of_decide_eq_true ticket)
+#print axioms twoRanges
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.Census.Flexible.Suffix

@@ -1,0 +1,13 @@
+import Uniform2754ChainRadiusProofJointSolo22
+namespace RadiusMini.Extended
+set_option maxHeartbeats 240000000
+set_option maxRecDepth 40000
+set_option exponentiation.threshold 1500000
+
+def solo3x5 : List Nat := isolatedLong 3 5
+
+theorem cert3x5 : exactSingle 3 5 solo3x5 := by
+  unfold exactSingle
+  decide +kernel
+#print axioms cert3x5
+end RadiusMini.Extended
