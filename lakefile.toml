@@ -6271,6 +6271,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventClosure",
   "Uniform2754HighSourceOrderedEventClosure3",
   "Uniform2754HighSourceOrderedEventCoincideCount",
+  "Uniform2754HighSourceOrderedEventComp",
   "Uniform2754HighSourceOrderedEventCompanion",
   "Uniform2754HighSourceOrderedEventCompanion44",
   "Uniform2754HighSourceOrderedEventCore",
