@@ -6602,6 +6602,7 @@ globs = [
   "Uniform2754LateRateBankShape",
   "Uniform2754LateRowAssemble",
   "Uniform2754LateRowParts",
+  "Uniform2754LateSurvivalCensusPattern",
   "Uniform2754LateSurvivalCost",
   "Uniform2754LateSurvivalPattern",
   "Uniform2754LateSurvivalState",
