@@ -1,10 +1,10 @@
 # First use at the terminal comparison
 
-This addresses the tail of the conditional calculation in [Spectrum](Uniform2754ChainRimPostLagSpectrum.csv). It does not provide the earlier history transfer.
+This addresses the tail of the conditional calculation in Spectrum. It does not provide the earlier history transfer.
 
 ## Residue support
 
-After translating the target site to zero, a helper has two child sites. Directly comparing its children and grandchildren against the target and its sibling gives three bands. For a sibling to the left, each band consists of h, h+1, h+2 for h in {511,1023,1535}. For a sibling to the right, add one. Exclude the central helper, and exclude a direct sibling arrival when paying for the additional repair. The [integer test](Uniform2754ChainTerminalReview.py) enumerates every position and first direction.
+After translating the target site to zero, a helper has two child sites. Directly comparing its children and grandchildren against the target and its sibling gives three bands. For a sibling to the left, each band consists of h, h+1, h+2 for h in {511,1023,1535}. For a sibling to the right, add one. Exclude the central helper, and exclude a direct sibling arrival when paying for the additional repair. The integer test enumerates every position and first direction.
 
 At a fixed ten-bit target prefix, let z=2^(33−j), for j from 24 to 27. The remaining displacement r is between 0 and z−1. Even r gives the sibling on the right, odd r on the left. Consequently the union for one band is precisely [h+1,h+z+1], contained in the wider interval used in the exposure calculation. This tests support regardless of any bias in the remaining displacement.
 
