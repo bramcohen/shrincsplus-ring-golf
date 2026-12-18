@@ -1,6 +1,6 @@
 # Terminal cutoff sensitivity
 
-The stored estimate is 114.232325700 μG over loads 3 through 28. A positive change costs that many μG of total room. This is a diagnostic only. The [runner](Uniform2754ChainDueAudit.py) regenerates the C++ calculation, sets both DUE_ALL and DUE_CLOSED to 1 and prints both differences. Without DUE_CLOSED, load 5 gives 0.000000145 instead of 0.000023088. That setting would miss previously completed cases.
+The stored estimate is 114.232325700 μG over loads 3 through 28. A positive change costs that many μG of total room. This is a diagnostic only. The runner regenerates the C++ calculation, sets both DUE_ALL and DUE_CLOSED to 1 and prints both differences. Without DUE_CLOSED, load 5 gives 0.000000145 instead of 0.000023088. That setting would miss previously completed cases.
 
 | Load | State threshold | Six activations | Eight minus six, μG |
 |---:|---:|---:|---:|
@@ -22,7 +22,7 @@ The remaining argument must cover every omitted path once, including early and t
 
 The saved run uses the ordinary menu. In [indexedCell](../src/Uniform2754SmallDueExact.lean) the radius is four and the withheld count depends on muted choices. Each muted choice withholds another 2^(d+1) at the first date and reduces the corresponding later demand by the same amount. A larger activation cap alone cannot address this.
 
-The diagnostic [tariff runner](Uniform2754ChainDueTariff.py) splits by the number r of forced sites. Here r is the number of set bits in twice the earlier mask plus the entering bit. The baseline has DUE_ALL=1, DUE_CLOSED=1. F_MAX=0 prices the zero branch and F_MIN=1 the rest. Test the latter using radius four and MU_MIN=1 MU_MAX=8. On each slot and count k take the coefficientwise maximum over 1 to min(k,8). This is a stress test. It may combine incompatible choices across coefficients. It does not assume the menu gets cheaper monotonically. The zero branch still needs a justification for the ordinary radius or a radius-four replay. The overflow calculation must use compatible prices.
+The diagnostic tariff runner splits by the number r of forced sites. Here r is the number of set bits in twice the earlier mask plus the entering bit. The baseline has DUE_ALL=1, DUE_CLOSED=1. F_MAX=0 prices the zero branch and F_MIN=1 the rest. Test the latter using radius four and MU_MIN=1 MU_MAX=8. On each slot and count k take the coefficientwise maximum over 1 to min(k,8). This is a stress test. It may combine incompatible choices across coefficients. It does not assume the menu gets cheaper monotonically. The zero branch still needs a justification for the ordinary radius or a radius-four replay. The overflow calculation must use compatible prices.
 
 At load 8 and cap 8 the two old parts are 0.009180229134 and 0.000149635387 μG. Their sum agrees with the unsplit replay within 1e-15 μG. The modified second part is 0.000175740349 μG. These small cases do not price the heavy loads. No savings are claimed.
 
@@ -33,13 +33,13 @@ At load 8 and cap 8 the two old parts are 0.009180229134 and 0.000149635387 μG.
     DUE_ALL=1 F_MIN=1 /tmp/terminal 8 8 1e-20 1 /tmp/ordinary
     DUE_ALL=1 F_MIN=1 MU_MIN=1 MU_MAX=8 /tmp/terminal 8 8 1e-20 1 /tmp/radius4
 
-[Collect](Uniform2754ChainDueCollect.py) expects only unsplit original-menu cap 9 logs for loads 3 through 14 and cap 8 for 15 through 28, threshold 1e-20. It rejects incomplete data unless explicitly run with --partial.
+Collect expects only unsplit original-menu cap 9 logs for loads 3 through 14 and cap 8 for 15 through 28, threshold 1e-20. It rejects incomplete data unless explicitly run with --partial.
 
 ## Current grouped replay
 
-The current calculation replaces the single stress maximum with [groups](Uniform2754ChainDueGroups.py) at cap eight and threshold 1e-20. Each retained terminal term has one entering bit and a unique earlier part of its ordered mask. Their combined bit count r ranges from zero to four. The injection of the two owners at each forced site gives 2r ≤ k. For r positive the number of muted labels is between r and 2r inclusive. Generate the complete first menu separately for each feasible muted count before taking its coefficientwise maximum. Keep the ordinary menu for r zero. For the others update the radius and the two withheld amounts. The different groups are summed, never maximized against one another. This replaces the earlier stress run for estimating retained terms.
+The current calculation replaces the single stress maximum with groups at cap eight and threshold 1e-20. Each retained terminal term has one entering bit and a unique earlier part of its ordered mask. Their combined bit count r ranges from zero to four. The injection of the two owners at each forced site gives 2r ≤ k. For r positive the number of muted labels is between r and 2r inclusive. Generate the complete first menu separately for each feasible muted count before taking its coefficientwise maximum. Keep the ordinary menu for r zero. For the others update the radius and the two withheld amounts. The different groups are summed, never maximized against one another. This replaces the earlier stress run for estimating retained terms.
 
-The [reporter](Uniform2754ChainDueGroupReport.py) needs a complete macOS time log and all groups for each load. A partial total compares only the corresponding saved rows. It excludes cutoff, numerical error and physical comparison charges. Rebuild from the directory containing these files in a clean shell, with an empty results directory.
+The reporter needs a complete macOS time log and all groups for each load. A partial total compares only the corresponding saved rows. It excludes cutoff, numerical error and physical comparison charges. Rebuild from the directory containing these files in a clean shell, with an empty results directory.
 
     python3 -B Uniform2754SmallDueInput.py /tmp/ordinary
     python3 -B Uniform2754ChainCompactWindowLedgerDueTail.py > /tmp/radius4fees

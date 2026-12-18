@@ -1,8 +1,8 @@
 # Packed End.Layout streams
 
-[The emitter](Uniform2754ChainFootprintLayout.py) generates six replacement
+[The emitter](../generators/recovered/primaryStates/ed36/Uniform2754ChainFootprintLayout.py) generates six replacement
 modules under the original `Uniform2754ChainCompactRows0` through `Rows5`
-names and one [shared elaborator](Uniform2754ChainFootprintLayout.lean).
+names and one shared elaborator.
 Each branch retains its original key, descriptor and `End.expand` depth.
 Only its stream literal changes syntax. The output term is one raw `Nat`.
 The original `blob` and `matrix` definitions and their callers keep the
@@ -21,7 +21,7 @@ Otherwise it is a common factor, followed by one positive quotient per set
 bit, low column first. The encoder uses the greatest common divisor.
 A scalar header `26*t+w` gives its number of base-88 digits `w` and
 a shift of `4*t` bits, where `t` is 0, 1 or 2. The encoding uses the
-same alphabet as [StorePack](Uniform2754ChainStorePack.md).
+same alphabet as StorePack.
 
 The emitter decodes every packet and checks the cell count, descriptor
 and stream before reversing the substitutions. This reproduces the six
@@ -44,7 +44,7 @@ The six tables contain 358 pages and 8,941 cells. Their source shrinks
 from 2,423,672 to 868,002 bytes including the decoder, saving 1,555,670 bytes.
 The outer Rows module stays unchanged.
 
-[Verification records](Uniform2754ChainFootprintLayoutMetrics.jsonl)
+Verification records
 cover the helper and six independent comparisons on Lean 4.33.1 on Linux.
 All 358 streams matched in 38.4647 seconds, peak RSS 802,394,112 bytes.
 These checks establish equality of the stream literals. Replay of the

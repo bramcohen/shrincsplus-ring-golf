@@ -4,15 +4,15 @@ The local failure set is computed from the local table. Drawing a second uniform
 
 ## Fix only the exterior first
 
-Separate the local table U from the exterior x. At precisely the one-block positions satisfying [LocalKey](../src/Uniform2754TransportIndependent.lean), [overlay](Uniform2754FinalChart21.lean) takes its answer from U. All other queries use the exterior. With independent uniform inputs this has the original law, because the one-block addresses are determined uniquely by their 512-bit payloads. Unused entries in either component integrate to one. Apply packet installation on the disjoint addresses. On occupied positions [rawPatched](Uniform2754FinalFlagVisit21.lean) gives the unchanged local value.
+Separate the local table U from the exterior x. At precisely the one-block positions satisfying [LocalKey](../src/Uniform2754TransportIndependent.lean), overlay takes its answer from U. All other queries use the exterior. With independent uniform inputs this has the original law, because the one-block addresses are determined uniquely by their 512-bit payloads. Unused entries in either component integrate to one. Apply packet installation on the disjoint addresses. On occupied positions rawPatched gives the unchanged local value.
 
 For fixed x let F(U) be the streamed failure vector. The actual outer key is (x,f) with mass proportional to the number of U with F(U)=f. Its lower law uses a uniform U on that fiber. Equivalently, sample x and U first, then export (x,F(U)). The recovery identity follows by summing the fibers. The fresh variables described in [the exposure argument](Uniform2754ChainExposure.md) must be independent of this indicator or averaged before the split. In particular the genuine upper leaves must enter F only through their released values.
 
 ## Pay inside each fiber
 
-Fix a supported f. Write P(U) for F(U)=f. Construct the network and all estimates using this fixed f. For each exterior draw and each fixed start and digest draw, let M denote its mask on the local comparisons. Require that in every nonempty chunk(M,R,k) membership of the owner of i in k is precisely success at i. The [flagVisit identity](Uniform2754FinalFlagVisit21.lean) holds for any two answers and any top table. This allows one fixed reference answer in F independently of the current draw. The outstanding concrete check is to connect that visit to the network mask for all i. Once it holds, [classConstant](Uniform2754FinalMask21.lean) makes P constant on every comparison chunk.
+Fix a supported f. Write P(U) for F(U)=f. Construct the network and all estimates using this fixed f. For each exterior draw and each fixed start and digest draw, let M denote its mask on the local comparisons. Require that in every nonempty chunk(M,R,k) membership of the owner of i in k is precisely success at i. The flagVisit identity holds for any two answers and any top table. This allows one fixed reference answer in F independently of the current draw. The outstanding concrete check is to connect that visit to the network mask for all i. Once it holds, classConstant makes P constant on every comparison chunk.
 
-Use [classPrice](Uniform2754FinalClassPrice21.lean) on the unconditional local table with predicate P. The only chunks requiring a comparison witness are those meeting P. With pay the retained physical indicator, main the invoice and side the ancillary charge, the conclusion is
+Use classPrice on the unconditional local table with predicate P. The only chunks requiring a comparison witness are those meeting P. With pay the retained physical indicator, main the invoice and side the ancillary charge, the conclusion is
 
     E_U[1_P pay] ≤ E_U[1_P main] + E_U[1_P side].
 

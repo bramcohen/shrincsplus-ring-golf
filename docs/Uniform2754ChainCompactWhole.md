@@ -7,7 +7,7 @@ The exact native replay covered 338,272 endpoints across 28 loads and three widt
 | Mean | 26,119.892198 | 31,078.74 | 4,958.847802 |
 | Direct | 12,628.380398 | 13,451.842705 | 823.462307 |
 
-Lower prices are better. The limits still assume the other components of the shared calculation. These margins are projections until the entire receipt has been checked. [Per load](Uniform2754ChainCompactWholeLoads.csv) and [per width and load](Uniform2754ChainCompactWhole.csv) include capped values from the minimum of detailed and scalar at the root. The second file retains integer root numerators and denominators. [Root fees](Uniform2754ChainCompactWholeRoot.tsv) are ordered by width, load, incoming followers, direct price in units of 2⁻²⁴⁴. The direct lane is 16, the mean lane is 0.
+Lower prices are better. The limits still assume the other components of the shared calculation. These margins are projections until the entire receipt has been checked. Per load and per width and load include capped values from the minimum of detailed and scalar at the root. The second file retains integer root numerators and denominators. Root fees are ordered by width, load, incoming followers, direct price in units of 2⁻²⁴⁴. The direct lane is 16, the mean lane is 0.
 
 ## Reproduction
 
@@ -75,7 +75,7 @@ done
 python3 -B Uniform2754ChainCompactWholeMetrics.py
 ```
 
-FullVectorProbe visited 528 mixed-role entries. Kernel profiling measured about 1.46 seconds. For FullDirectProbe, the same widened calculation on compressed rows took about 1.84 seconds and a repeat on direct literals took an additional 1.17 seconds. The per-declaration timing in the Lean profiler is cumulative for type checking. OS load varies, and neither sample measures the full selection and proof overhead. [Successful builds for current source hashes](Uniform2754ChainCompactWholeMetrics.jsonl) include the peak resident memory and separate user and system times.
+FullVectorProbe visited 528 mixed-role entries. Kernel profiling measured about 1.46 seconds. For FullDirectProbe, the same widened calculation on compressed rows took about 1.84 seconds and a repeat on direct literals took an additional 1.17 seconds. The per-declaration timing in the Lean profiler is cumulative for type checking. OS load varies, and neither sample measures the full selection and proof overhead. Successful builds for current source hashes include the peak resident memory and separate user and system times.
 
 ### Reusing decoded sparse rows
 

@@ -24,11 +24,11 @@ Each of the m ordered, distinct labels can choose a different arrival position. 
 
 For a label with several eligible slots in one word, differentiating the sum of their variables with equal increment is the sum of slot derivatives. If the once-tagged restriction is used, tag the **union of eligible slots** or sum their contributions. A maximum of single-slot derivatives does not generally bound that sum. A singleton support theorem, or a proof that one slot is prescribed before summing words, is necessary to use a single maximum. The remaining m−1 labels can use the unrestricted derivative. This is the key support check for the current script.
 
-[Integer checks](Uniform2754ChainInsertionReview.py) cover every legal (q,k,h,m) through q=28 and 193,185 small tagged multiplicities. They do not check the site support or the upstream ordinary row assumptions.
+Integer checks cover every legal (q,k,h,m) through q=28 and 193,185 small tagged multiplicities. They do not check the site support or the upstream ordinary row assumptions.
 
 ## Correction to the tagged calculation
 
-The [support audit](Uniform2754ChainSlotSupport.py) found multiple eligible slots in the same four-age window. With c=0, x=0 and Y=512, age nine support [−256,256) modulo 2049 includes the alternate at 1793. Age ten support [−512,512) includes 511. Their premiums are 3 and 1. For j=2 both ages share one word. The 1,057,792 (Y,c,x) cases include 306,762 pairs within three positions. These include alignments outside the retained cover and are not a frequency estimate.
+The support audit found multiple eligible slots in the same four-age window. With c=0, x=0 and Y=512, age nine support [−256,256) modulo 2049 includes the alternate at 1793. Age ten support [−512,512) includes 511. Their premiums are 3 and 1. For j=2 both ages share one word. The 1,057,792 (Y,c,x) cases include 306,762 pairs within three positions. These include alignments outside the retained cover and are not a frequency estimate.
 
 With the first requested slot fixed, sum its bounded contribution over every possible slot for that label. Each uses at most the tagged maximum and its own premium. Thus use the sum of premiums. The remaining labels can use this same conservative sum although an unrestricted derivative would suffice with a maximum. Older tagged maximum prices are diagnostic only.
 
