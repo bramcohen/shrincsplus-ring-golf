@@ -105,7 +105,7 @@ theorem GC_eq_GCs_add_paired (q : ℚ) (r F : ℕ → ℚ) (roots : ℕ → Fins
 of `GCp_le_labelled` on the dates `t .. t + m`. -/
 def Srec (q : ℚ) (r F : ℕ → ℚ) (roots : ℕ → Finset Site) (a b : ℕ → ℚ) (P : Finset Pin) :
     ℕ → Finset Pin → ℕ → Site → ℚ
-  | 0, A, t, x => if A = ∅ then (if x ∈ roots t then 1 + a t else 1) else 0
+  | 0, A, t, x => if A = ∅ then (if x ∈ roots t then 1 + a t else 0) else 0
   | m + 1, A, t, x =>
     if x ∈ roots t then (if A = ∅ then 1 + a t else 0)
     else if (t, x) ∈ A then
