@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedLayer
 import Uniform2754HighSourceOrderedTrue
 /-!
-Product domination for monotone FUNCTIONS (amine-s1), step P1.  DRAFT, UNTESTED (not built).  No `sorry`.
+Product domination for monotone FUNCTIONS (amine-s1), step P1.  Built and kernel-checked.  No `sorry`.
 
 `prod_dominates` handled the indicator of an increasing event.  The census bound needs the integrand `indicator(event(r)) * F(count(e))`, a nonnegative function that is
 monotone in the product order (resolution vector ordered pointwise, end status discrete), so the layer cake `dominates_sum_mono` replaces the up-set step in `swap_one`.

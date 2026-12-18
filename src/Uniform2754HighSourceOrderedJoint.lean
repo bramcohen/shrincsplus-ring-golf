@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedExp
 /-!
-The joint law of resolution vector and end status, true against model (amine-s1), step P4.  DRAFT, UNTESTED (not built).  No `sorry`.
+The joint law of resolution vector and end status, true against model (amine-s1), step P4.  Built and kernel-checked.  No `sorry`.
 
 * `RE` : a helper's outcome (resolution vector `r`, end status `e`), with the order `(r, e) ≤ (r', e')` iff `r ≤ r'` and `e = e'` (end status DISCRETE: the future value depends on `e` and is arbitrary).
 * `joint_dom` : for every up-set `U` of `RE` the true mass `∑_{x ∈ U} P_true(x)` is at most the model mass: `Dominates (trueJ) (modelJ)`.  The mass of an up-set is the expectation of its indicator, a

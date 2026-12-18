@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedCoarse
 /-!
-`kernel_coarse`: the census kernel is bounded by the class maximum times the resolution probability (amine-s1).  DRAFT, UNTESTED (not built).  No `sorry`.
+`kernel_coarse`: the census kernel is bounded by the class maximum times the resolution probability (amine-s1).  Built and kernel-checked.  No `sorry`.
 
 * `pushforward` : a sum over product outcomes `o : ι → X` of `∏ w i (o i) * G (φ ∘ o)` equals the sum over image vectors `r : ι → Y` of
   `∏ (law of φ i under w i) (r i) * G r`  (fibres of a product map).

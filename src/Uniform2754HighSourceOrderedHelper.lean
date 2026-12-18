@@ -1,6 +1,6 @@
 import Uniform2754BlockFoldGeneric
 /-!
-The model's helper law over one 4-day block, as a finite product, and the census kernel it defines (amine-s1).  DRAFT, UNTESTED (not built).  No `sorry`.
+The model's helper law over one 4-day block, as a finite product, and the census kernel it defines (amine-s1).  Built and kernel-checked.  No `sorry`.
 
 This is step (1) of the plan ruled by primary: the kernel IS the probability of the model's helper chain, so its entries are nonnegative by construction
 (`Mono`), and the signed inclusion-exclusion of model.py is only an identity for it (step 3), never applied with inflated rates.

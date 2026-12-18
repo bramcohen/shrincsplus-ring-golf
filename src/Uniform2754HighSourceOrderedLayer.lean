@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedCoarse
 /-!
-Layer cake for stochastic domination (amine-s1), step C2-generic of the coupling.  DRAFT, UNTESTED (not built).  No `sorry`.
+Layer cake for stochastic domination (amine-s1), step C2-generic of the coupling.  Built and kernel-checked.  No `sorry`.
 
 `Dominates μ ν` (up-set masses) gives `∑ μ g ≤ ∑ ν g` for every nonnegative monotone `g` on a finite preorder: `g` is peeled into its minimum, the
 indicator of the up-set `{g > min}` times the gap to the second value, and a remainder with one value fewer (induction on the number of values of `g`).

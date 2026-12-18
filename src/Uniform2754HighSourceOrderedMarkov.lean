@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedLayer
 /-!
-The sequential (Markov) coupling lemma, generic (amine-s1), step C2-generic.  DRAFT, UNTESTED (not built).  No `sorry`.
+The sequential (Markov) coupling lemma, generic (amine-s1), step C2-generic.  Built and kernel-checked.  No `sorry`.
 
 Two finite chains over `n` steps.  The MODEL lives on a finite preordered type `Sg` with step weights `M n : Sg → Sg → ℚ` (index = steps remaining).  The TRUE
 process lives on a finite type `H` of histories with step weights `T n : H → H → ℚ`; `σ : H → Sg` reads the model state off a history (for the ordered
