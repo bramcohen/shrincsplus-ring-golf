@@ -6273,6 +6273,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventCoverValue",
   "Uniform2754HighSourceOrderedEventDayCover",
   "Uniform2754HighSourceOrderedEventDsum",
+  "Uniform2754HighSourceOrderedEventE1",
   "Uniform2754HighSourceOrderedEventFinal",
   "Uniform2754HighSourceOrderedEventFwd",
   "Uniform2754HighSourceOrderedEventGuardAvg",
