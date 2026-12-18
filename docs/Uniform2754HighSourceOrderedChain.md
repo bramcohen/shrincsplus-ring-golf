@@ -245,3 +245,26 @@ The late-only term of block 10 (and 9): a day `d` of block `m` covered only by a
 | pin clause of `Inert` (a departed helper can re-pin inside later cones) | NOT provable as stated (CH46); the re-pin mass is priced as a multiplier (estimate, headroom 1.61 at the multiplier, 1.30 at +30 percent), no Lean statement yet |
 | tail `guard_base`, `guard_avg` and their leaves | closed up to the leaves `hleC`, `hleB`, `hX` (priced by primary) |
 | open-day flag | replaced by the carried count `m_d` per day: the cover state; `z = F_T` marginalisation is `sum_bw` at `z = F_T` |
+
+## Coincidences and the comparison with the product of F (amine, 18 Dec; replay numbers, Lean: SetRec, CoincideCount, Vrec_eq_norm)
+
+Status: the exact set recursion `Vrec` (SetRec, accepted) is a sound price for every set of required sites. The comparison with the product of the Catalan prices `F` is NOT a theorem for all sets: coincident children (a child shared by `x` and `x + 1024` mod 2049, from depth 11) merge, and a merged pair costs a factor `1/(w_(T-1) + F_T)` (the merged requirement is one copy). No uniform inflation works (it is `G`, ratio 1e235 and worse), no interval or hull state works (`Vrec` is antitone in the set), capped disjoint paths do not fit (the cover with nothing closed has weight 1; pigeonhole at 2049 sites).
+
+Route that stands: `Vrec n t Y = F_t^|Y| * Dn n t Y`, `Dn` = expectation over the cover distribution of `prod kappa^(-m)` (`Vrec_eq_norm`, untested), `m` = number of merged child pairs, `kappa = w + F'`. The target average is taken outside; it needs that the rates `r` and the classes do not depend on the target. First moment of `m`: the number of coinciding pairs of vertices from two roots at one date is at most `B * ceil(A / 2049)` (`coincide_count`, accepted), expected `2^i 2^i' / 2049` over the turn digits (the position difference does not depend on the start site, only on the digits between the branch dates).
+
+Relative k = 1 correction by class (replay `Uniform2754OrderedCoverCorr2Replay.py`, roots at dates 1..45, earlier root at depth >= 11):
+
+| row | cross-root | root-vs-vertex | same-root | total |
+|---|---|---|---|---|
+| u64 q29 frate | 1.3e-9 | 6.4e-10 | 2.3e-21 | 2.0e-9 |
+| u64 q29 wide | 2.0e-15 | 9.6e-16 | 1.9e-34 | 2.9e-15 |
+| u16 q29 frate | 6.4e-6 | 3.1e-6 | 5.3e-14 | 9.5e-6 |
+| u16 q29 wide | 3.0e-14 | 1.4e-14 | 9.2e-31 | 4.4e-14 |
+| u64 q1 frate | 5.6e-17 | 2.8e-17 | 1.9e-40 | 8.4e-17 |
+| u64 q1 wide | 1.1e-28 | 5.7e-29 | 2.8e-65 | 1.7e-28 |
+| u16 q1 frate | 2.3e-10 | 1.2e-10 | 3.2e-27 | 3.5e-10 |
+| u16 q1 wide | 1.8e-27 | 9.1e-28 | 1.6e-61 | 2.7e-27 |
+
+Mixed open/closed pairs need no separate class (all four combinations are inside the merge factor). Exact k = 2 check (roots 1, 2, u64 q29 frate, 12 exact digit/start patterns): k = 1 5.5e-18, k = 2 exact 2.506e-38 = product bound 2.506e-38 (ratio 1.000; only the gap g = 1 was tested).
+
+Open inputs of this route (named): (1) the expectation over the target digits of `Dn` for k >= 2 (product bound under independent digit blocks, checked only on roots 1, 2 numerically); (2) same-root and shared-digit-block coincidences beyond k = 1; (3) the hypothesis that `r` and `Cls` do not depend on the target.
