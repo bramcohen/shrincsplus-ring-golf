@@ -1,4 +1,5 @@
 import Uniform2754ChainRepairGapTrimQuote
+import Uniform2754ChainRepairPhysicalPiece
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 open Finset Contacts Cover Batch
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
@@ -14,12 +15,6 @@ variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
 namespace Forest.Physical
 open Return.OrbitBill
-
-def span (j : ℕ) := min 11 (45-j)
-theorem span_le (j : ℕ) : span j ≤ 11 := min_le_left ..
-
-def piece (k : Fin 3) (n j : ℕ) (m : Fin 9) :=
-  occurrenceCost (completeClass j (span j) (span_le j) m) k n
 
 theorem closed {j : ℕ} (late : 34 ≤ j) :
     occurrenceCost (partialAt j (span j)) k n = 0 := by

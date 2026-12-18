@@ -7,9 +7,6 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 12000
 
-def needsProjection (j : Fin 44) (i : Fin 28) :=
-  j.val < 40 ∧ (if j.val ≤ 34 then 10 else if j.val = 35 then 9 else 11) ≤ i.val + 1
-
 theorem projectedZero (j : Fin 44) (k : Fin 3) (i : Fin 28) (hj : 32 ≤ j.val)
     (no : ¬ needsProjection j i) : projected j k i = 0 := by
   apply sum_eq_zero
