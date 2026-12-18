@@ -1,0 +1,13 @@
+import Uniform2754HighSourceOrderedEventSpecialDataFq1
+/-!
+Per-date checks of the shared table Fq1, dates 45..45 (amine).  DRAFT, UNTESTED (not built).  No `sorry`.
+-/
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
+namespace EventObl
+
+theorem dFq1_45 : dateOK (2 ^ 32) (ppFFq1 45) (aFFq1 45) (bFFq1 45) (GFFq1 45) 45
+    (tabFq1 46) (tabFq1 45) := by
+  decide +kernel
+
+end EventObl
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
