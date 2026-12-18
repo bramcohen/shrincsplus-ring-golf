@@ -6260,6 +6260,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventClosure3",
   "Uniform2754HighSourceOrderedEventCompanion",
   "Uniform2754HighSourceOrderedEventCompanion44",
+  "Uniform2754HighSourceOrderedEventCoverChain",
   "Uniform2754HighSourceOrderedEventCoverDays",
   "Uniform2754HighSourceOrderedEventCoverDedupe",
   "Uniform2754HighSourceOrderedEventCoverRoots",
