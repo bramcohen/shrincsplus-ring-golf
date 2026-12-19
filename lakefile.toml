@@ -6446,6 +6446,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdAvail",
   "Uniform2754HighSourceOrderedEventOrdAvailGas",
   "Uniform2754HighSourceOrderedEventOrdBirthGeom",
+  "Uniform2754HighSourceOrderedEventOrdBlockPay",
   "Uniform2754HighSourceOrderedEventOrdBranch",
   "Uniform2754HighSourceOrderedEventOrdBranch2",
   "Uniform2754HighSourceOrderedEventOrdBranch3",
