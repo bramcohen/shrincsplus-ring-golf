@@ -6408,6 +6408,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventCompanion",
   "Uniform2754HighSourceOrderedEventCompanion44",
   "Uniform2754HighSourceOrderedEventCore",
+  "Uniform2754HighSourceOrderedEventCoverCellCard",
   "Uniform2754HighSourceOrderedEventCoverCellSub",
   "Uniform2754HighSourceOrderedEventCoverChain",
   "Uniform2754HighSourceOrderedEventCoverDays",
