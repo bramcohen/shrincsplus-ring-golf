@@ -1,7 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.BigOperators.Ring.Finset
 /-!
-Potential of one run and of a list of runs (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names, independent of the Site chain.
+Potential of one run and of a list of runs (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names, independent of the Site chain.
 
 `runPot Lam kap n = Lam * kap ^ n` for a run of length `n`.
 `runPot_mono_kap`, `runPot_mono_len` : monotone in `kap ≥ 0` and (for `1 ≤ kap`) in the length.

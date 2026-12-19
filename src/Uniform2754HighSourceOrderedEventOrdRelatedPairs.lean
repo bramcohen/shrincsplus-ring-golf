@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdFreeChain
 /-!
-Related pairs have six possible offsets (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Related pairs have six possible offsets (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 Two paired sites `y`, `sh y` and `y'`, `sh y'` are RELATED when some site `u` of the first and `u'` of the second are `AntiOff`, in either direction (offsets 512, 1537, 1536).
 `related_pairs_six` : then `zc y' - zc y` is one of `+-511, +-512, +-513`, so a pair is related to at most six pairs (`related_pairs_card` : the residues `zc y'` of the candidates lie in a finset of at most 6 residues).

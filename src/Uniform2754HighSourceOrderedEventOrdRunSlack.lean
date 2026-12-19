@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdRunPot
 /-!
-Per-site slack in the run potential (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names; imports only OrdRunPot.
+Per-site slack in the run potential (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names; imports only OrdRunPot.
 
 `runPot_scale`       : `runPot Lam (c * kap) n = c ^ n * runPot Lam kap n`.
 `runPot_le_of_slack` : `0 ≤ kap2`, `kap2 ≤ c * kap1`, `0 ≤ Lam` give `runPot Lam kap2 n ≤ c ^ n * runPot Lam kap1 n`:

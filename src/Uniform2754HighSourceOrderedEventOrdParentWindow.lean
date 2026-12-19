@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdChainCoord
 /-!
-The level-1 region in chain coordinates (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+The level-1 region in chain coordinates (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `cc_parent`      : `z = step y b` gives `cc y = 1025 * cc z + b` (`1025 = 1/2` modulo `2049`): the parents of a site `c` are `c/2` and `c/2 + 1`.
 `parent_window`  : if `cc z = c0 + t` with `t < 4` (four consecutive chain values, the window `A`), the parent `y` of `z` has `cc y = 1025 c0 + i` or `1025 c0 + 1025 + i` for some `i < 3`:

@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventOrdXiInd
 import Uniform2754HighSourceOrderedEventOrdRunPot
 /-!
-The slice potential (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+The slice potential (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `slicePot Lam kap Xi S ρ runs = xiW Xi S ρ * listPot Lam kap runs`: the root-facing factor (once, if `S` meets `ρ`) times the product of the run potentials.
 `slicePot_nonneg`, `slicePot_mono_Xi`, `slicePot_mono_kap`, `slicePot_empty` (no runs, empty slice: `1`), `slicePot_le` (`≤ Xi * listPot`), `slicePot_ge` (`listPot ≤ slicePot`).

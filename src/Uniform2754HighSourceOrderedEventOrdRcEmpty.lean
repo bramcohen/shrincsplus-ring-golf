@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdRec2
 /-!
-The recursive root charge of the empty pin set (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+The recursive root charge of the empty pin set (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `Rcrec2_empty` : `Rcrec2 q r F roots a b P N n t ∅` is the product over the dates `t .. t+n-1` of the roots' kid factors with every kid unlabelled:
 `∏ s ∈ range n, ∏ x ∈ roots (t+s), ∏ c ∈ kids {x}, (1 + pp q r F (t+s) * Sfix2 .. ∅ (t+s+1) c)`.

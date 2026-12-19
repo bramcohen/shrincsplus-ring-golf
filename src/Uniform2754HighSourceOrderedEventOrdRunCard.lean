@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdAvail
 /-!
-Exact size of a run (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names, imports only OrdAvail.
+Exact size of a run (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names, imports only OrdAvail.
 
 `avIvl_card` : for `l <= 2049` the interval `avIvl x l` has exactly `l` sites (OrdAvail has only `<= l`).
 `avIvl_disjoint_sh` : for `l <= 1024` the interval and its antipode copy `avIvl (sh x) l` are disjoint.

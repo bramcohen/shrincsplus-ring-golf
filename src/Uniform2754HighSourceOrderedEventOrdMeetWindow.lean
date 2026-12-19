@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdParNWindow
 /-!
-`Meet S (window c0 n)` in pointwise form (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+`Meet S (window c0 n)` in pointwise form (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `meet_window_iff` : `Meet S (window c0 n) ↔ ∃ x ∈ S, ∃ i < n, cc x = c0 + i`.
 `meet_window_four` : the same for the root-facing window `A_s` of four values.

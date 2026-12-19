@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdParentWindow
 /-!
-Parents of a window of any length (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Parents of a window of any length (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `parent_window_gen` : if `cc z = c0 + t` with `t < n` (a window of `n` consecutive chain values) and `z = step y b`, then `cc y = 1025 c0 + i` or `1025 c0 + 1025 + i` for some `i <= (n - 1) / 2 + 1`:
 the parents of `n` consecutive sites lie in two windows of at most `(n - 1) / 2 + 2` consecutive sites, half a cycle (`1025`) apart.  `n = 4` gives the level-1 windows (3 sites), `n = 3` and `n = 2` the level-2 windows.

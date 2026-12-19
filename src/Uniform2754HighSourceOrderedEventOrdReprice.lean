@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventFwd
 import Uniform2754HighSourceOrderedEventCk4
 /-!
-The ordinary bond weight (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names (`rep*`).
+The ordinary bond weight (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names (`rep*`).
 
 `rep_bond_weight` : for rates with `F t = (q * r t + F (t + 1)) ^ 2` and `q * r t + F (t + 1) ≤ 1`, the weight of an ordinary pair,
 `pp t * (1 + b t)` with `b t = max ((q * r t + F (t + 1))⁻¹ - 1) 0` as in the row files, equals `F (t + 1) / F t`.

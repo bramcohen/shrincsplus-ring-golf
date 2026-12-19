@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdRcEmpty
 /-!
-The `C_t` factor of the empty root charge (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+The `C_t` factor of the empty root charge (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `Rcrec2_empty_le` : if `pp s * Sfix2 .. ∅ (s+1) c ≤ v s` for every kid `c` at every date `s` (`RatesOK` and nonnegative `a`, `b`), then
 `Rcrec2 .. n t ∅ ≤ ∏ s ∈ range n, (1 + v (t+s)) ^ (2 * (roots (t+s)).card)`.

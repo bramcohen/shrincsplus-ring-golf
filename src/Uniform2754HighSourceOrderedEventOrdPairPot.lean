@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdRunPot
 /-!
-Potential of one and two runs (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names; independent of the Site chain.
+Potential of one and two runs (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names; independent of the Site chain.
 
 `listPot_nil`, `listPot_single`, `listPot_two` : `listPot [] = 1`, `listPot [n] = runPot n`, `listPot [a, b] = runPot a * runPot b`.
 `runPot_add` : `runPot Lam kap (a + b) * Lam = runPot Lam kap a * runPot Lam kap b`: merging two runs of lengths `a`, `b` into one of length `a + b` saves exactly one factor `Lam`.

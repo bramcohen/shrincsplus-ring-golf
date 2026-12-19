@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventOrdParentWindowIter
 import Uniform2754HighSourceOrderedEventOrdMeetPar
 /-!
-The parent regions of a window lie in the windows of `desc_parent_windows` (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+The parent regions of a window lie in the windows of `desc_parent_windows` (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `window c0 n`   : the `n` consecutive chain values `c0, c0 + 1, ..., c0 + n - 1`.
 `par_window`    : `Par (window c0 n)` lies in the two windows of width `(n - 1)/2 + 2` at `1025 c0` and `1025 c0 + 1025`.

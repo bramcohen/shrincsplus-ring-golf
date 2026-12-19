@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdMeetPar
 /-!
-Sizes of the parent regions (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Sizes of the parent regions (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `par_card`  : `(Par ρ).card <= 2 * ρ.card` (two parents per value).
 `parN_card` : `(ParN k ρ).card <= 2^k * ρ.card`: the level-`k` region of a region `ρ` has at most `2^k |ρ|` values (for the root-facing window `|A| = 4` at most `4 * 2^k`; the windows of `desc_parent_windows` have at most `3 * 2^k` sites).

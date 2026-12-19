@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdFreeChain
 /-!
-Root-type chains need long runs (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Root-type chains need long runs (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `root_chain_len` : if one interval of `m` consecutive sites contains a site `p'` that is `AntiOff` (either direction) to the root of date `a + 2`, `rt path bit (a + 1)`, and a site `k'`
 that is a kid of the root of date `a + 1`, `rt path bit a`, or the antipode of one, then the interval has at least `508` sites.  It is the contrapositive of `root_chain_far`

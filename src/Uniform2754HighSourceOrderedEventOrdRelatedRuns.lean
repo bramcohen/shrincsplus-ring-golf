@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdRelatedPairs
 /-!
-Related runs lie in a window (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Related runs lie in a window (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 A run of `l` sites at `x` is `avIvl x l` (with its antipode copy `avIvl (sh x) l`).  `related_runs_window` : if a site `u` of the run at `x` (index `i < l`, in the plain or shifted copy) and a site `u'` of the run at `x'`
 (index `j < l'`, plain or shifted) are `AntiOff` in either direction, then `zc x' = zc x + c + (i - j)` for one of the six offsets `c ∈ {+-511, +-512, +-513}` of `related_pairs_six`.

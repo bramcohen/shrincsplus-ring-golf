@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdAvail
 /-!
-The kids of a run are exactly one interval (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names, imports only OrdAvail.
+The kids of a run are exactly one interval (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names, imports only OrdAvail.
 
 `avRun_kids_eq` : for `1 <= l` the kids of the run `avIvl x l ∪ avIvl (sh x) l` are EXACTLY the interval `avIvl z (2 l + 1)`, `z = 2 x - 1` (OrdAvail `avRun_kids` has only `⊆`).
 `avRun_kids_card` : so the kids of a run have exactly `2 l + 1` sites for `1 <= l <= 1024` (offset `0` comes from the antipode copy, offsets `2 i + b + 1` from the plain copy).

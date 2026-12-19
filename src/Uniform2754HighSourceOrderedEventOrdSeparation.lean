@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdFreeCode
 /-!
-Separation facts of the doubling map on `Site = Fin 2049` (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Separation facts of the doubling map on `Site = Fin 2049` (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `share_kid` : two same-date sites with a common kid are equal or `1024` apart (either side): `step x b = step x' b'` gives `x' = x`, `zc x' = zc x + 1024` or `zc x' = zc x - 1024`.
 `DescAt x k z` : `z` is a descendant of `x` after `k` doublings, in residue form `zc z = 2^k zc x + j`, `j < 2^k` (all `2^k` kid sequences).

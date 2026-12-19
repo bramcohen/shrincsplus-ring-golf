@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventOrdSlicePot
 import Uniform2754HighSourceOrderedEventOrdListSlack
 /-!
-Per-site slack for the slice potential (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Per-site slack for the slice potential (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `slicePot_scale`       : `slicePot Lam (c * kap) Xi S ρ l = c ^ l.sum * slicePot Lam kap Xi S ρ l`.
 `slicePot_le_of_slack` : `0 ≤ Lam`, `0 ≤ kap1`, `0 ≤ kap2`, `1 ≤ Xi`, `kap2 ≤ c * kap1` give

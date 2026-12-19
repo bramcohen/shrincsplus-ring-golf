@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdLate2
 /-!
-Splitting the late remainder at a date `T0` (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Splitting the late remainder at a date `T0` (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `woLate2` sums `Rcrec2` over the paired pin families supported on the dates `>= 10`.  For a cutoff `T0`:
 * `woMid2 .. T0` : the same sum over the families with no pin at a date `>= T0` (`TailEmpty T0 Q`);

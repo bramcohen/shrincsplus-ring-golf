@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventOrdRec2
 import Uniform2754HighSourceOrderedEventOrdNorm
 /-!
-Normal-form facts for the restricted potentials `Srec2` / `Rcrec2` (amine).  DRAFT, UNTESTED (not built).  No `sorry`.
+Normal-form facts for the restricted potentials `Srec2` / `Rcrec2` (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.
 Additive, new names.  Imports `OrdRec2` (danieljperry-c1, 1fdb50cd) and `OrdNorm`.
 
 * `Srec2_eq_Srec_empty`, `Sfix2_eq_Spot`, `Rcrec2_empty_eq` : with the EMPTY pin family `P = ∅` and empty labels, the restricted

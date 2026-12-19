@@ -1,6 +1,6 @@
 import Mathlib
 /-!
-Root-partner excess of a block with `j` available sites on one side (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Root-partner excess of a block with `j` available sites on one side (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `rootSum c j = 1 + c + ... + c^j`, `rootKappa c lam j = rootSum c j / lam^j` (the root block excess per side against the budget `lam^j`).
 `rootSum_mul` : `rootSum c j * (c - 1) = c^(j+1) - 1`;  `rootSum_one`, `rootSum_two` : closed forms for `j = 1, 2`;

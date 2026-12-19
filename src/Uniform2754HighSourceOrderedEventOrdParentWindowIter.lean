@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventOrdParentWindowGen
 import Uniform2754HighSourceOrderedEventOrdSeparation
 /-!
-Level-`k` regions (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Level-`k` regions (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `Shifts k`            : the set of window shifts after `k` parent steps: `Shifts 0 = {0}`, `Shifts (k + 1) = Shifts k ∪ (Shifts k + 1025^(k+1))`; `shifts_card` : at most `2^k` of them.
 `wd n k`              : the window width after `k` parent steps, `wd n 0 = n`, `wd n (k + 1) = wd ((n - 1)/2 + 2) k`.

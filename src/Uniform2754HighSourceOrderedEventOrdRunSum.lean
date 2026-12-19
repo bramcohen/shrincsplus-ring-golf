@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdPathGas
 /-!
-The run gas as a configuration sum (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.  Imports `OrdPathGas`
+The run gas as a configuration sum (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.  Imports `OrdPathGas`
 (clyde-highdeep); first piece of A4.
 
 `Zrun` of `OrdPathGas` is defined by the three-state recursion `runStep`.  Here it is identified with its meaning:

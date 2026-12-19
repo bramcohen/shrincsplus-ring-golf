@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdParentWindowIter
 /-!
-The level-`k` windows have at most three sites (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+The level-`k` windows have at most three sites (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `wd_le_three`            : `n <= 3` gives `wd n k <= 3` for every `k` (the width recursion `n -> (n - 1)/2 + 2` keeps `3` fixed).
 `wd_four_le_three`       : `n <= 4` and `1 <= k` give `wd n k <= 3`.
