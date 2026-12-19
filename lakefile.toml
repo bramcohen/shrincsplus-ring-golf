@@ -6372,6 +6372,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdRootExcessLean",
   "Uniform2754HighSourceOrderedEventOrdRunGas",
   "Uniform2754HighSourceOrderedEventOrdRunGas2",
+  "Uniform2754HighSourceOrderedEventOrdRunGasKap",
   "Uniform2754HighSourceOrderedEventOrdRunSum",
   "Uniform2754HighSourceOrderedEventOrdScalar",
   "Uniform2754HighSourceOrderedEventPairCount",
