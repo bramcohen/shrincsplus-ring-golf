@@ -6554,6 +6554,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdRunPot",
   "Uniform2754HighSourceOrderedEventOrdRunSlack",
   "Uniform2754HighSourceOrderedEventOrdRunSum",
+  "Uniform2754HighSourceOrderedEventOrdRunsOfAdm",
   "Uniform2754HighSourceOrderedEventOrdRunsOfDef",
   "Uniform2754HighSourceOrderedEventOrdRunsOfRot",
   "Uniform2754HighSourceOrderedEventOrdRunsOfSep",
