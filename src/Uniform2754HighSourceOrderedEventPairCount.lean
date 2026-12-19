@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventGeo
 /-!
-Counting lemmas for the refined first-order bound (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+Counting lemmas for the refined first-order bound (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `Wb m = ceil(2^m / 2049)` as a rational.
 * `sh_inj`, `sum_sh` : `sum_x g (sh x) = sum_x g x`.

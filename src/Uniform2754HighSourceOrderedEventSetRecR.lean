@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventSetRec
 import Uniform2754HighSourceOrderedEventCoverChain
 /-!
-The set recursion with roots entering at later dates (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The set recursion with roots entering at later dates (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `roots : ℕ → Finset Site` gives the sites of the roots required at each date (the sibling roots of the target path).  `FutRoots roots b t` : every root of every date `s`, `t <= s <= 46`, is `Joined` to the leaves.
 `VrecR q r roots n t Y` : the exact price of the event 'all of `Y ∪ roots t` Joined at `t`, and all later roots Joined':

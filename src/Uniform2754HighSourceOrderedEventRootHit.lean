@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventPairCount
 /-!
-The root-hit terms of the refined first-order bound (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The root-hit terms of the refined first-order bound (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 Roots: `roots 0 = empty`, `roots (a+1) <= {rt a}` (one root per date, the sibling of the target path).
 * `Ubar_dot` : `sum_x Ubar s x * g x = sum_(a<s) PiP a s * sum_(z in roots a) sum_x Wc (s-a) z x * g x`.

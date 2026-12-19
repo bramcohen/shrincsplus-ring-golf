@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventOrdSlicePot
 import Uniform2754HighSourceOrderedEventOrdListPotSub
 /-!
-The slice potential is monotone in the set of runs and in the covered slice (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+The slice potential is monotone in the set of runs and in the covered slice (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `slicePot_le_of_sublist` : `1 ≤ Lam`, `1 ≤ kap`, `1 ≤ Xi`, `l1 <+ l2` give `slicePot Lam kap Xi S ρ l1 ≤ slicePot Lam kap Xi S ρ l2`.
 `slicePot_le_of_subset`  : `S ⊆ T` gives `slicePot Lam kap Xi S ρ l ≤ slicePot Lam kap Xi T ρ l`.

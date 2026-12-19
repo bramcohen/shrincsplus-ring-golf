@@ -2,7 +2,7 @@ import Uniform2754HighSourceOrderedEventOrdMeetWindow
 import Uniform2754HighSourceOrderedEventOrdMeetAlg
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
-The root-facing factor as a number (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+The root-facing factor as a number (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `xiInd S ρ : ℕ` is `1` if `Meet S ρ` and `0` otherwise; `xiW Xi S ρ : ℝ = Xi ^ xiInd S ρ`.
 `xiInd_union_set`   : `xiInd (S ∪ T) ρ = max (xiInd S ρ) (xiInd T ρ)`.

@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdSliceSub
 /-!
-Monotonicity of the root-facing factor in the region (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Monotonicity of the root-facing factor in the region (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `xiInd_mono_region`        : `A ⊆ B` gives `xiInd S A ≤ xiInd S B`.
 `xiW_le_of_region_subset`  : for `1 ≤ Xi`, `A ⊆ B` gives `xiW Xi S A ≤ xiW Xi S B`.

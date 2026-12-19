@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventE1
 /-!
-Row conditions: the rates are usable and the first-order weights are nonnegative (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+Row conditions: the rates are usable and the first-order weights are nonnegative (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `row_ok` : for one row (`q`, `r`) with `0 <= w_t <= 1/8` (`w_t = q * r t`), `F 46 = w_46 > 0`, `F t = (w_t + F (t+1))^2` for `t < 46` and the dummy value `F t = 1/4` after the horizon:
 * `0 < F t <= 1/4` for every `t`,

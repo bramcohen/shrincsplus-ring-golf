@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventMarg
 /-!
-Merge count and the two-coin identity (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+Merge count and the two-coin identity (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 * `sh x = x + 1024` (mod 2049).  `step x false = step x' true` iff `x' = sh x` (a child is shared only by the partners `x` and `sh x`), `step` is injective in `x` for each `b` (`step_inj`).
 * `mrg_le_pairs` : `mrg Z <= |{x in Z : sh x in Z}|` (the merges of a set are bounded by its partner pairs).

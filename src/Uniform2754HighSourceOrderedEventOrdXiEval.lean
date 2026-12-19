@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdSliceSub
 /-!
-Case evaluation of the root-facing factor (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Case evaluation of the root-facing factor (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `xiW_of_meet` : `Meet S ρ` gives `xiW Xi S ρ = Xi`.   `xiW_of_not_meet` : `¬ Meet S ρ` gives `xiW Xi S ρ = 1`.
 `slicePot_of_meet`, `slicePot_of_not_meet` : the same for `slicePot` (`Xi * listPot` or `listPot`).

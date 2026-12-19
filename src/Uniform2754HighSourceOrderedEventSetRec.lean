@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventCoverDedupe
 /-!
-The exact per-date set recursion (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The exact per-date set recursion (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 For a finite set `Y` of sites required at one date, `Joined (n+1) t x` for all `x in Y` is the same as: for every child `c` in `kids Y` (the image of `step` on `Y x Bool`), `c` is `Joined n (t+1)` or `Sent t c`.  Splitting over the set `A` of children closed by a `Sent` cell gives the exact price
 

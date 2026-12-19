@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventSpecialTab
 import Uniform2754HighSourceOrderedEventCk1
 /-!
-The explicit table and its checks by construction (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The explicit table and its checks by construction (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `tabAux m d e` is the table `m` steps below the top date 46 (`tabAux 0 = 0`): the entry at date `t = 45 - m`, site `d`, orientation `e`
 is the largest over the next bit `c` of

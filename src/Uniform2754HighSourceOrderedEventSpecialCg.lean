@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventSpecialRows
 /-!
-The compounded root factor bound (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The compounded root factor bound (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `Cg_le_of_prod` : for root factors `GamN s >= D^4` with `13 * prod_(s < 46) GamN s <= 15 * (D^4)^46`, the compounded factor
 `Cg (fun s => GamN s / D^4) n 0` is at most `15/13` for every `n <= 46`.

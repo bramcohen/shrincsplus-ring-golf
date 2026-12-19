@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventBCorollaries
 import Uniform2754HighSourceOrderedEventWideZero
 /-!
-The pending helper with the model's rate (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The pending helper with the model's rate (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 * `bBounds_off` : `bBounds` with the two background events restricted to a helper that is off the site at the day (`resolves d and not onS d`, `onS (d + 1) and not onS d`): the history of a `b` helper has `stB = b`, i.e. not on the site, so the same rows follow.
 * `bad_le` : the bad-day bound of `bBounds_alias` as a stand-alone lemma (same proof).

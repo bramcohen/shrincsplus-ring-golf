@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventMaj
 /-!
-Path counts (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+Path counts (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `Wc m x c` = the number of words `u < 2^m` with `(2^m x + u) mod 2049 = c`, i.e. the number of descent paths of length `m` from the site `x` to the site `c` (the vertices of a tree below a root at `x`).
 * `Wc_zero` : `Wc 0 x c = [x = c]`.
