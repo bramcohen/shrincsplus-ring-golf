@@ -6509,6 +6509,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdListPotSub",
   "Uniform2754HighSourceOrderedEventOrdListSlack",
   "Uniform2754HighSourceOrderedEventOrdMeetAlg",
+  "Uniform2754HighSourceOrderedEventOrdMeetDescWin",
   "Uniform2754HighSourceOrderedEventOrdMeetPar",
   "Uniform2754HighSourceOrderedEventOrdMeetWindow",
   "Uniform2754HighSourceOrderedEventOrdMidTail",
