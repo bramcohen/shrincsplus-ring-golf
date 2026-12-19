@@ -49,8 +49,10 @@ theorem slicePot_mono_Xi {Lam kap X1 X2 : ℝ} (hL : 0 ≤ Lam) (hk : 0 ≤ kap)
   refine mul_le_mul_of_nonneg_right ?_ (listPot_nonneg hL hk runs)
   exact pow_le_pow_left₀ (zero_le_one.trans h1) h _
 
+#print axioms slicePot_nonneg
 #print axioms slicePot_ge
 #print axioms slicePot_le
+#print axioms slicePot_empty
 #print axioms slicePot_mono_kap
 #print axioms slicePot_mono_Xi
 end
