@@ -6415,6 +6415,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventCoverDedupeRestr",
   "Uniform2754HighSourceOrderedEventCoverRoots",
   "Uniform2754HighSourceOrderedEventCoverStep",
+  "Uniform2754HighSourceOrderedEventCoverStepDedupeRestr",
   "Uniform2754HighSourceOrderedEventCoverValue",
   "Uniform2754HighSourceOrderedEventDayCover",
   "Uniform2754HighSourceOrderedEventDsum",
