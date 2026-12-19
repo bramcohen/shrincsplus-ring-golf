@@ -6549,6 +6549,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdRunSum",
   "Uniform2754HighSourceOrderedEventOrdScalar",
   "Uniform2754HighSourceOrderedEventOrdSeparation",
+  "Uniform2754HighSourceOrderedEventOrdSliceAlg",
   "Uniform2754HighSourceOrderedEventOrdSlicePot",
   "Uniform2754HighSourceOrderedEventOrdSliceSlack",
   "Uniform2754HighSourceOrderedEventOrdSliceSub",
