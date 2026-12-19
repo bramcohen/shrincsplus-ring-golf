@@ -6374,6 +6374,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdLate2",
   "Uniform2754HighSourceOrderedEventOrdMeetAlg",
   "Uniform2754HighSourceOrderedEventOrdMeetPar",
+  "Uniform2754HighSourceOrderedEventOrdMeetWindow",
   "Uniform2754HighSourceOrderedEventOrdMidTail",
   "Uniform2754HighSourceOrderedEventOrdNorm",
   "Uniform2754HighSourceOrderedEventOrdNorm2",
