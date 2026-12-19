@@ -6796,6 +6796,7 @@ globs = [
   "Uniform2754IncompleteLaw",
   "Uniform2754IncompleteSlots",
   "Uniform2754IncompleteWord",
+  "Uniform2754IncompleteWordZeta",
   "Uniform2754LateAliveProfile",
   "Uniform2754LateAliveRecord",
   "Uniform2754LateBlockFold",
