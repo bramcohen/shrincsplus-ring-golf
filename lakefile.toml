@@ -6302,6 +6302,8 @@ globs = [
   "Uniform2754HighSourceOrderedEventMass",
   "Uniform2754HighSourceOrderedEventNormRec",
   "Uniform2754HighSourceOrderedEventNormRecR",
+  "Uniform2754HighSourceOrderedEventOrdAntiGeom",
+  "Uniform2754HighSourceOrderedEventOrdAntiRuns",
   "Uniform2754HighSourceOrderedEventOrdAvail",
   "Uniform2754HighSourceOrderedEventOrdAvailGas",
   "Uniform2754HighSourceOrderedEventOrdBirthGeom",
