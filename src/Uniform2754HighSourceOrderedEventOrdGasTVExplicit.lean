@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdGasTV
 /-!
-Explicit test vector for Dan's 4-state step (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Explicit test vector for Dan's 4-state step (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 * `tvVec c lam = (1, 1/lam, c/(lam (lam - c)), 1/(lam - c))`.
 * `tvDan_explicit` : if `0 ≤ c < lam` and the characteristic inequality `1 + v/lam + s c/(lam (lam - c)) ≤ lam` holds, then `tvVec c lam` is a test vector

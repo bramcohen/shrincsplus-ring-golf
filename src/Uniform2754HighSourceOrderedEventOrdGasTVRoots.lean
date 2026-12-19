@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdGasTVBlock
 /-!
-A block holding both root kids (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+A block holding both root kids (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `blk_Z3` : `Z 3 = 1 + 3 v + v^2 + 2 c st + c^2 st` (explicit).  `blk_roots_le` : if `Z 3 <= (1+v)^2 lam` (R3, the explicit inequality
 `1 + 3 v + v^2 + 2 c st + c^2 st <= (1+v)^2 lam`, a numeric check per date), then for all `m`: `Z (m+3) <= (1+v)^2 lam^(m+1)`;

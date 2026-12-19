@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventOrdRec2
 import Uniform2754HighSourceOrderedEventOrdEarly
 /-!
-No ordinary pins before date 10 for the restricted charge (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+No ordinary pins before date 10 for the restricted charge (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 Imports `OrdRec2` (danieljperry-c1, 1fdb50cd) and `OrdEarly`.
 
 The labels of `Srec2` / `Rcrec2` can only be consumed by descendants: a pin `(s, y)` carried by a node `(t, x)` that is not a descendant

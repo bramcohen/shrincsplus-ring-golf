@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdMeetPar
 /-!
-Algebra of `Meet` (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Algebra of `Meet` (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `meet_union_region` : `Meet S (A ∪ B) ↔ Meet S A ∨ Meet S B`.
 `meet_union_set`    : `Meet (S ∪ T) ρ ↔ Meet S ρ ∨ Meet T ρ`.

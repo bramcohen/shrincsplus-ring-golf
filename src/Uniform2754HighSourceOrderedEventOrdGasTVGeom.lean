@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdGasTVRoots
 /-!
-Geometric bounds for the block gas total from the characteristic inequality (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Geometric bounds for the block gas total from the characteristic inequality (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 Replaces the use of `blk_R1`-type lemmas, whose side condition `1 + c <= lam` fails at the real rates (`c` is about `lam`).
 `blk_geom` : a three-term geometric induction on `(Z n, Z (n+1), W (n+1))` against `(A lam^n, A lam^(n+1), beta lam^(n+1))`;

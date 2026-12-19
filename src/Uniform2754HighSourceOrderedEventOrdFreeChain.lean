@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdFreeRoots
 /-!
-Root-type free runs do not chain (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Root-type free runs do not chain (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 Coordinates as in `Geo`: `path (a+1) = step (path a) (bit a)`, `rt path bit a` is the root of date `a + 1`.  Take date `s = a + 2`: the root of date `s - 1` is `r1 = rt path bit a`,
 the root of date `s` is `r = rt path bit (a + 1)`; `step r1 c` is a kid of `r1` at date `s`.  A root-type free run at `s + 1` has a pin parent `p'` of date `s` with

@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdRunSlack
 /-!
-Per-site slack for a list of runs (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names; imports only OrdRunSlack.
+Per-site slack for a list of runs (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names; imports only OrdRunSlack.
 
 `listPot_scale`       : `listPot Lam (c * kap) l = c ^ l.sum * listPot Lam kap l` (the exponent is the total number of occupied sites).
 `listPot_le_of_slack` : `0 ≤ Lam`, `0 ≤ kap2`, `kap2 ≤ c * kap1`, `0 ≤ kap1` give `listPot Lam kap2 l ≤ c ^ l.sum * listPot Lam kap1 l`.

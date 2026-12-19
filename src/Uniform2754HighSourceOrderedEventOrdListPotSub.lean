@@ -1,7 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Uniform2754HighSourceOrderedEventOrdRunPot
 /-!
-Dropping runs lowers the potential (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names; independent of the Site chain.
+Dropping runs lowers the potential (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names; independent of the Site chain.
 
 `one_le_runPot`        : `1 ≤ Lam` and `1 ≤ kap` give `1 ≤ runPot Lam kap n`.
 `listPot_cons_le`      : `listPot l ≤ listPot (n :: l)` (adding a run raises the potential) when `1 ≤ Lam`, `1 ≤ kap`.

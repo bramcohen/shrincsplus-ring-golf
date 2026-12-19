@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdGasTVExplicit
 /-!
-The block gas total of Dan's 4-state step (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+The block gas total of Dan's 4-state step (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `blkU v st c n` is the state after `n` sites of a block of available sites, started from `absent` (`tvRun` of the constant step `tvDan v st c`);
 `blkZ n` = absent + unpaired + satisfied (the closing vector, pending forbidden); `blkW n` = pending + satisfied.

@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdEarly2
 /-!
-Geometry of the doubling path (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Geometry of the doubling path (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 Imports `OrdEarly2` (`DescOf`, `desc_date_le`).  Hypotheses as `row_gc_le`: `path (a+1) = step (path a) (bit a)`,
 `roots 0 = empty`, `roots (a+1) ⊆ {rt path bit a}`.
 

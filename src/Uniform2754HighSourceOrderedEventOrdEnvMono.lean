@@ -1,6 +1,6 @@
 import Mathlib
 /-!
-Monotonicity of the charge recursions (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names, imports Mathlib only.
+Monotonicity of the charge recursions (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names, imports Mathlib only.
 The all-paths bound for the single-pair total replaces every path-dependent potential by a pointwise larger one; these are the steps that let it do so:
 `env_prod_mono` the kid product `(1 + p x0)(1 + p x1)`; `env_pair_mono` the pair term `x0 y1 + x1 y0`; `env_link_mono` one link of the lineage recursion
 `p (n0 F1 + n1 F0) + p p (a0 c1 + a1 c0)`; `env_sum_mono` sums over a finset of sites; `env_max_mono` a maximum over bit choices.

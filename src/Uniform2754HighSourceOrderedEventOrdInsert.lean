@@ -1,6 +1,6 @@
 import Mathlib.Tactic
 /-!
-The insertion inequality and its ordered (first-term) form (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Mathlib only.
+The insertion inequality and its ordered (first-term) form (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Mathlib only.
 
 For a finite set `s` and nonnegative `x`:
 * `Insert.insert_bound` (I1) : `∏ (1 + x i) - 1 ≤ ∑ x i * ∏_{j ≠ i} (1 + x j)`.

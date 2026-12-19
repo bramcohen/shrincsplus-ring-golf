@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdFreeChain
 /-!
-Two-pin type free runs: the base step of the induction (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Two-pin type free runs: the base step of the induction (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `free_pair_two_pairs` : if the pins `Q s` are paired (`z ∈ Q s → sh z ∈ Q s`) and an antipodal pair `y, sh y` has both sites among the kids of `Q s`
 (neither orphan, parents not roots), then there are parents `p, p' ∈ Q s` with `AntiOff p p'`, `step p b = y`, `step p' b' = sh y`, and both antipodes

@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdFreePairs
 /-!
-The free tree: a free antipodal pair of depth `D` has `2^D` disjoint leaves (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+The free tree: a free antipodal pair of depth `D` has `2^D` disjoint leaves (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `FTree Q t D y` : the antipodal pair `{y, sh y}` at date `t + D` is pinned (`y, sh y ∈ Q (t + D)`) and, for `D >= 1`, both its sites are kids of pinned parents `p, p'`
 (`step p b = y`, `step p' b' = sh y`) of date `t + D - 1` that are the roots of free trees of depth `D - 1`; at `D = 0` the pair is a leaf (a born pair, or where the tree is cut).

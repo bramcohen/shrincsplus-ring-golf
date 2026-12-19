@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdFreeDefs
 /-!
-Free runs and roots (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Free runs and roots (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `AntiOff p p'` : `p'` is at site offset 512, 1537 or 1536 from `p` (mod 2049).
 `free_run_parent_offsets` : a free run (`1 <= l`) has two parents `p, p'` in `roots s ∪ Q s` with `AntiOff p p'`, never in one common run of length `<= 511`.

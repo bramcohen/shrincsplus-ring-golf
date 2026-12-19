@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdParentWindow
 /-!
-Closure step of the root-facing potential (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Closure step of the root-facing potential (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `Meet S ρ`     : the set `S` of sites meets the region `ρ` (a set of chain values): some `x ∈ S` has `cc x ∈ ρ`.
 `Par ρ`        : the parent values of `ρ`: `1025 c` and `1025 c + 1` for `c ∈ ρ` (a site `c` has the parents `c/2` and `c/2 + 1`).

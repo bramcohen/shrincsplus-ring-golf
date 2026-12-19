@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdGasTVGeom
 /-!
-One bundled per-date hypothesis for the gas bounds (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+One bundled per-date hypothesis for the gas bounds (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `GasOK v st c lam` : `v, st, c >= 0`, `c < lam`, the six rational inequalities
 `hbd : (1+c)(lam-c) <= 1+v`, `hD1 : 1 + 2v + c st <= lam (1+v)`, `hchar2 : c st <= (lam^2 - lam - v)(lam - c)` (characteristic inequality),

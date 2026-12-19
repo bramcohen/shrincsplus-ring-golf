@@ -3,7 +3,7 @@ import Uniform2754HighSourceOrderedEventOrdNorm2
 import Uniform2754HighSourceOrderedEventOrdEarly2
 import Uniform2754HighSourceOrderedEventSpecialRowGC2
 /-!
-The late part of the restricted ordinary side (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+The late part of the restricted ordinary side (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 Imports `OrdLate` (clyde-highdeep), `OrdNorm2`, `OrdEarly2`, `SpecialRowGC2`.
 
 * `woLate2` : `wo2` summed only over the paired pin families supported on dates `>= 10` (`LateQ` of `OrdLate`).

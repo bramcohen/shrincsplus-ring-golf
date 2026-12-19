@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventOrdRec
 import Uniform2754HighSourceOrderedEventSpecialTab
 /-!
-No ordinary pins before date 10 (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+No ordinary pins before date 10 (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `Near path t T` : every node of `T` is within `2^t - 1` of `path t` (offset `dl path t x` below `2^t`, or above `2050 - 2^t`).
 The nodes of the core at date `t` are descendants of roots (roots sit at offset `+-1`), each step of the kid map at most doubles the offset plus one,

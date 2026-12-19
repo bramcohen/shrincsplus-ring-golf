@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdAntiRuns
 /-!
-Orphans and free runs of Dan's Step 2 (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Orphans and free runs of Dan's Step 2 (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `OrphanAt Q roots s q` : the pin `q` (at date `s + 1`) is an ORPHAN, i.e. no parent of `q` is a root of date `s` or a pin of `Q s`.
 `FreeRunAt Q roots s x l` : the run `avIvl x l ∪ avIvl (sh x) l` is contained in the pins `Q (s+1)` and none of its sites is an orphan.

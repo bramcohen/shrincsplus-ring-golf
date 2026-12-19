@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventOrdDescSetWin
 import Uniform2754HighSourceOrderedEventOrdMeetWindow
 /-!
-Region form of the window closure (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Region form of the window closure (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `shiftWindows k c0 n` : the union over `w ∈ Shifts k` of the windows `window (1025^k c0 + w) (wd n k)`.
 `meet_descSet_shiftWindows` : if the `k`-fold kids of `S` meet `window c0 n`, then `S` meets `shiftWindows k c0 n`.
