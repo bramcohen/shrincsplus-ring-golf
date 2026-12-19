@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventSpecialDataFq1
 /-!
-Per-date checks of the shared table Fq1, dates 35..39 (amine).  DRAFT, UNTESTED (not built).  No `sorry`.
+Per-date checks of the shared table Fq1, dates 35..39 (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
 namespace EventObl
