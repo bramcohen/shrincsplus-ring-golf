@@ -6433,6 +6433,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdRunGasKap",
   "Uniform2754HighSourceOrderedEventOrdRunKidsEq",
   "Uniform2754HighSourceOrderedEventOrdRunPot",
+  "Uniform2754HighSourceOrderedEventOrdRunSlack",
   "Uniform2754HighSourceOrderedEventOrdRunSum",
   "Uniform2754HighSourceOrderedEventOrdScalar",
   "Uniform2754HighSourceOrderedEventOrdSeparation",
