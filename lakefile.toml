@@ -6330,6 +6330,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdGasTV",
   "Uniform2754HighSourceOrderedEventOrdGasTVBlock",
   "Uniform2754HighSourceOrderedEventOrdGasTVExplicit",
+  "Uniform2754HighSourceOrderedEventOrdGasTVRoots",
   "Uniform2754HighSourceOrderedEventOrdGeom",
   "Uniform2754HighSourceOrderedEventOrdInsert",
   "Uniform2754HighSourceOrderedEventOrdL1",
