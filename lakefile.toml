@@ -6332,6 +6332,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdFormal2",
   "Uniform2754HighSourceOrderedEventOrdFreeChain",
   "Uniform2754HighSourceOrderedEventOrdFreeDefs",
+  "Uniform2754HighSourceOrderedEventOrdFreePairs",
   "Uniform2754HighSourceOrderedEventOrdFreeRoots",
   "Uniform2754HighSourceOrderedEventOrdGasCertFq1",
   "Uniform2754HighSourceOrderedEventOrdGasCertFq29",
