@@ -6791,6 +6791,7 @@ globs = [
   "Uniform2754ImagesVisit",
   "Uniform2754ImagesWalk",
   "Uniform2754IncompleteBlockFold",
+  "Uniform2754IncompleteEndFold",
   "Uniform2754IncompleteLaw",
   "Uniform2754IncompleteWord",
   "Uniform2754LateAliveProfile",
