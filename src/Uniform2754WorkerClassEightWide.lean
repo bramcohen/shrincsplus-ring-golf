@@ -1,4 +1,5 @@
-import Mathlib.Tactic
+import Mathlib.Algebra.Group.Int.Defs
+import Mathlib.Algebra.GroupWithZero.Nat
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Wide
 
 def width (h : ℕ) : ℤ := 2^h
