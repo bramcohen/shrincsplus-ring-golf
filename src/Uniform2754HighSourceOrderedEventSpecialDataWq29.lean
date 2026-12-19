@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventSpecialPack
 /-!
 Literal data of the shared table Wq29 (amine): rows of dates 0..46 (packed, orientation `e = false`; `e = true` is the mirror), widths, and per-date constants
-(rate bound, `a`, `b`, root factor) for the pointwise max over the rows of the group.  Scale D = 2^32.  DRAFT, UNTESTED (not built).  No `sorry`.
+(rate bound, `a`, `b`, root factor) for the pointwise max over the rows of the group.  Scale D = 2^32.  Built and axiom-checked (standard axioms only).  No `sorry`.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
 namespace EventObl

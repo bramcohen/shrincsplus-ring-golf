@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventSpecialTab
 /-!
-Monotonicity of `TabOK` in the constants (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+Monotonicity of `TabOK` in the constants (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `tabOK_mono` : a table that satisfies `TabOK` for the constants `aN, bN, ppN` also satisfies it (with the same root factors) for any
 smaller constants `aN' <= aN`, `bN' <= bN`, `ppN' <= ppN` (dates `<= 45`).  This lets one table serve the rows `u = 16` and `u = 64`

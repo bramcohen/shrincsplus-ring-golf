@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventSpecialGC
 import Uniform2754HighSourceOrderedEventComp
 /-!
-The special histories and the link to `GCs` (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The special histories and the link to `GCs` (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 * `SpecH roots t n T c` : the first slice and every slice of the history have no ordinary pair
   (every bond of the history is a bond to a root).

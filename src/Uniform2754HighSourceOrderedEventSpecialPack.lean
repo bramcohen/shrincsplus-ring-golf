@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventSpecialData
 /-!
-Packed rows (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+Packed rows (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 A row of the table (one date, orientation `e = false`) is ONE natural number `R`: entry `d` is the code `(R >>> (W * d)) % 2^W`, `W` bits each.
 A code `c` stands for the value `c` if `c < 64`, and otherwise for `(c % 64) <<< (c / 64)` (six significant bits, rounded up).

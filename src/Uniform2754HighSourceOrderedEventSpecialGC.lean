@@ -2,7 +2,7 @@ import Uniform2754HighSourceOrderedEventSpecialDef
 import Uniform2754HighSourceOrderedEventSpecialCover
 import Uniform2754HighSourceOrderedEventCore
 /-!
-The gated core sum `GCs` and its pointwise supersolution (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The gated core sum `GCs` and its pointwise supersolution (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 * `coparent_of_shared` : two different sites with a common kid are partners: `y = sh x` or `x = sh y`
   (the co-parents of `x` are exactly `sh x` and the `y` with `sh y = x`).

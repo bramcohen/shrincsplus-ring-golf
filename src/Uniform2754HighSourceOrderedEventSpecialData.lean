@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventSpecialTab
 /-!
-Literal table rows and the per-date check (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+Literal table rows and the per-date check (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 A row of the table (date `t`) is a pair of binary trees of depth 12 (4096 leaves, sites `d < 2049` used), for orientation `e = false, true`;
 `Tr.get 12 tree d` is the lookup (12 steps).  `dateOK D P aN bN GamN t nx cur` is the `TabOK` conjuncts for ONE date `t`

@@ -3,7 +3,7 @@ import Uniform2754HighSourceOrderedEventBulkBridge
 import Uniform2754HighSourceOrderedEventBulk
 import Uniform2754HighSourceOrderedEventPairCount
 /-!
-The stopped special expectation `DUs` and its pointwise supersolution (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The stopped special expectation `DUs` and its pointwise supersolution (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `DUs` is the event-product recursion `DU` of `...Tau` stopped at the first ORDINARY event: a date at which an open pair `(x, sh x)` (both in `Y union roots t`) has
 no root among its two sites (`ordPairs > 0`) gets weight 0; root hits and bonds to the root are rewarded as in `DU` (`rootPairs`).

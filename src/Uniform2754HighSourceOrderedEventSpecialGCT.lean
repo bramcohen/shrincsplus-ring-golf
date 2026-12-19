@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventSpecialGC
 /-!
-`GCs_leT` : `GCs_le` with a finite horizon `Tm` (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+`GCs_leT` : `GCs_le` with a finite horizon `Tm` (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 The hypotheses are only needed at dates `t < Tm` (`hHit` for `t <= Tm`) and the conclusion holds for `t + n <= Tm`.
 Same proof as `GCs_le` with the date bounds threaded through.
 -/

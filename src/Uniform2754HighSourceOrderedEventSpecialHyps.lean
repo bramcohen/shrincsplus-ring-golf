@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventSpecialTab
 /-!
-The hypotheses of the labelled assembly, from a checked table (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The hypotheses of the labelled assembly, from a checked table (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `special_hyps` : from `TabOK` and the root conventions, the six hypotheses `hS0, hΓ1, hGam, hHit, hEv, hGen` of `GC_le_Cg_add_wo_of_labelled`
 (for ALL dates) hold for `Sg = Stab D tab path bit` and `Γ s = GamN s / D^4`.  It is the proof of `special_side_table` with the date guards removed

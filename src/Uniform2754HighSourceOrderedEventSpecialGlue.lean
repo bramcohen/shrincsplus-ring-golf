@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventSpecialData
 /-!
-Glue from the per-date checks to `TabOK` (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+Glue from the per-date checks to `TabOK` (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `tabOK_of_dateOK` : if `dateOK` holds at each date `t <= 45` (`cur` the row of date `t`, `nx` the row of date `t + 1`), the table is zero beyond
 date 45, and the root factors are at least `D^4`, then `TabOK` holds.  So the 45 per-date checks (each a `decide +kernel` on literal rows)
