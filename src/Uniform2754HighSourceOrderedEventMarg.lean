@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventNormRecR
 /-!
-Marginals of the cover process (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+Marginals of the cover process (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 The cover process on sets of sites: state `Y` (open nodes at date `t`), `Z = Y ∪ roots t`, `K = kids Z`, the next state is `K \ A` with `A` distributed by `piw(A) = w^|A| F'^(|K|-|A|) / kappa^|K|` (each child closed with probability `w/kappa`, open with probability `p = F'/kappa`, independently).
 * `piw_sum` : `sum over A of piw(A) = 1`.

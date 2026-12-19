@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdAvail
 /-!
-Kid-gas counting form of the availability lemma (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names (`av*`).
+Kid-gas counting form of the availability lemma (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names (`av*`).
 Imports `OrdAvail` (`avail_card`).
 
 * `av_powerset_sum` : `∑ A ∈ Y.powerset, x ^ A.card = (1 + x) ^ Y.card`.

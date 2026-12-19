@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventBoundaryLink
 /-!
-The induction over blocks (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The induction over blocks (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 * `BoxIH Cls Rest V` : the statement of one block level: every box `H` of the class `Cls` satisfies `P(history H ∧ Rest) ≤ P(history H) * V H`.
 * `multi_induct` : downward induction over the blocks `M, M-1, ..., 0`: base `BoxIH` at `M`, step `BoxIH (m+1) → BoxIH m`.

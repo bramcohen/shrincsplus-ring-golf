@@ -2,7 +2,7 @@ import Uniform2754HighSourceOrderedEventOrdCapCg
 import Uniform2754HighSourceOrderedEventSpecialDataFq1
 /-!
 `Cg` bound for the shared table Fq1 (amine): the compounded root factor of `GFFq1` over `n <= 46` dates is at most `21/20`.
-DRAFT, UNTESTED (not built).  No `sorry`.
+Built and axiom-checked (standard axioms only).  No `sorry`.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
 namespace EventObl

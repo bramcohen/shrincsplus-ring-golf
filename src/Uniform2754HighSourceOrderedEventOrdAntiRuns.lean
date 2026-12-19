@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdAntiGeom
 /-!
-Step 2(b) of Dan's statement, base case (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Step 2(b) of Dan's statement, base case (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `antipodal_kids_two_runs` : for a run `avIvl x l ∪ avIvl (sh x) l` with `l <= 511`, two antipodal kids `step p b` and `step p' b' = sh (step p b)`
 cannot have BOTH parents `p, p'` in that run.  So an antipodal pair of pins at date `s+1` (the sites of a FREE run, each with a parent among the pins

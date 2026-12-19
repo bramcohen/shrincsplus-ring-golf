@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventStatesDom
 /-!
-The inclusion-exclusion value of the covering event (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The inclusion-exclusion value of the covering event (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 For states `s : Finset A` (the atoms a helper supplies), `covInd f = 1` iff every atom is supplied by some slot.
 * `covInd_expand` : `covInd f = sum_J (-1)^|J| [forall i, Disjoint (f i) J]`.

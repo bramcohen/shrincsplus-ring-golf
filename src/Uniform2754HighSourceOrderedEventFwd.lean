@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventPairs
 /-!
-The forward recursions of the cover process (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The forward recursions of the cover process (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 * `Estep s Y h` : one step of the process at date `s` from the open set `Y`; `ExY (k+1) t Y h = Estep t Y (ExY k (t+1) . h)` (by definition).
 * `ExY_mono`, `ExY_add`, `ExY_cmul`, `ExY_const`, `ExY_sum` : `ExY` is monotone, linear, and constants are fixed (`piw` is a probability).

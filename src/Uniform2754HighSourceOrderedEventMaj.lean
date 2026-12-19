@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventFwd
 /-!
-The explicit majorants of the marginals (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The explicit majorants of the marginals (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `Ubar s c` solves the marginal recursion with equality (`Ubar 0 = 0`, `Ubar (s+1) c = pp s * sum_x Tm c x * (Ubar s x + [x in roots s])`).
 `Dbar s c c'` is the merge correction of the pair majorant: `Dbar (s+1) c c = Ubar (s+1) c - Ubar (s+1) c ^ 2` (the diagonal, where `E[c in Y]^2` is replaced by `E[c in Y]`), and for `c != c'` `Dbar (s+1) c c' = pp s ^ 2 * sum_(x,x') Tm c x * Tm c' x' * Dbar s x x'` (the corrections propagate by pairs of independent chains).

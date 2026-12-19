@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventGeo
 /-!
-The root cone against the path and its partners (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive; imports Geo.
+The root cone against the path and its partners (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive; imports Geo.
 
 Setting of Geo: `path (a+1) = step (path a) (bit a)`, `rt a = step (path a) (not (bit a))` is the root of date `a + 1`.  The cone of `rt a` at depth `m`
 (date `a + 1 + m`) is the set of sites `c` with `Wc m (rt a) c <> 0`.  The cone and the path node `path (a + 1 + m)` lie in one interval of length `2^(m+1)`.

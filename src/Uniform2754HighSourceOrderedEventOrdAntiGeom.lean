@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdAvail
 /-!
-Step 2 geometry of Dan's statement (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Step 2 geometry of Dan's statement (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 * `avIvl_no_antipodal` : an interval of `m <= 1024` consecutive sites contains no antipodal pair (`c` and `sh c`);
 * `run_kids_no_antipodal` : the kids of ONE run (two antipodal intervals of `l <= 511` sites) contain no antipodal pair

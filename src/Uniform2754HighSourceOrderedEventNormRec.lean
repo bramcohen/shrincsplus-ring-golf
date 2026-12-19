@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventSetRec
 /-!
-The exact normalised set recursion (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The exact normalised set recursion (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 With `w t = q r t`, a price `F` (`F 46 = w 46`, `F t = (w t + F (t+1))^2` for `t < 46`), `kappa t = w t + F (t+1)`, `m Y = 2 |Y| - |kids Y|` (the number of merged child pairs):
 

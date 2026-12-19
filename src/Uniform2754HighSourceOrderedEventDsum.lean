@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventMass
 /-!
-The pair-merge correction as pairs of paths (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The pair-merge correction as pairs of paths (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `Dsum` is the majorant of `Dbar` with the diagonal source ADDED (so it is nonnegative):
 `Dsum 0 = 0`, `Dsum (s+1) c c' = [c = c'] Ubar (s+1) c + pp s ^ 2 * sum_(x,x') Tm c x * Tm c' x' * Dsum s x x'`.

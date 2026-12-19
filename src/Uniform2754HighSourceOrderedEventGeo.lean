@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventRowOk
 /-!
-The root geometry (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The root geometry (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 Model: `path a` is the target path at date `a`, `path (a+1) = step (path a) (bit a)`, and the root of date `a + 1` is the sibling
 `rt a = step (path a) (not (bit a))` of `path (a + 1)`.  Everything is done in `ZMod 2049` (`zc x` is the residue of the site `x`).

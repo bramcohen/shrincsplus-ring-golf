@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventCoverDedupeRestr
 /-!
-`cover_step_dedupe` with both hypotheses restricted to the cells of ONE cover family (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+`cover_step_dedupe` with both hypotheses restricted to the cells of ONE cover family (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `cover_step_dedupe_restr` : the statement of `cover_step_dedupe`, but `hcls` only for `f : cellSet(covers c) -> Fin q` and `hleaf` only for `S` subset of `cellSet(covers c)`, for each cover family `c`; the proof is the old one with `dedupe_cells_union_restr` and `hcls H hH c`, `hleaf H hH c`.
 -/

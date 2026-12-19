@@ -1,6 +1,6 @@
 import Mathlib
 /-!
-Finite geometric domination for the birth branching (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Finite geometric domination for the birth branching (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `birth_geom_sum`  : `0 <= d`, `2 d < 1` gives `sum_{n<N} (2d)^n <= 1/(1 - 2d)` for every `N`;
 `birth_geom_five` : `0 <= d <= 1/5` gives `sum_{n<N} (2d)^n <= 5/3`;

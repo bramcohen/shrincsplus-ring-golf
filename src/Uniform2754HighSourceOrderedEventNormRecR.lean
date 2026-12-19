@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventSetRecR
 import Uniform2754HighSourceOrderedEventNormRec
 /-!
-The exact normalised recursion with roots (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The exact normalised recursion with roots (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `PP F roots t = prod over s in [t, 47) of F s ^ |roots s|` : the product price of all roots of dates `>= t`.
 `DnR` : the normalised price.  At date `t` with incoming open set `Y`, `Z = Y ∪ roots t`:

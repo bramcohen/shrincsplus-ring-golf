@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventCoverValue
 import Uniform2754HighSourceOrderedEventBoundaryLink
 /-!
-The tail base case (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The tail base case (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 * `atomSet k x y` : the Guard atoms the helper `y` supplies against the target `x`: `0 = GuardS`, `1 = GuardT`, `2 = GuardR` of `Event.terminal`.
 * `covered_guard` : if every atom is supplied by some helper then `Guard` holds (the `R` branch).

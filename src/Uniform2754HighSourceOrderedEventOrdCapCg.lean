@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventSpecialCg
 /-!
-The compounded root factor bound with the cap 21/20 instead of 15/13 (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The compounded root factor bound with the cap 21/20 instead of 15/13 (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `Cg_le_of_prod_cap` : for root factors `GamN s >= D^4` with `20 * prod_(s < 46) GamN s <= 21 * (D^4)^46`, the compounded factor
 `Cg (fun s => GamN s / D^4) n 0` is at most `21/20` for every `n <= 46`.

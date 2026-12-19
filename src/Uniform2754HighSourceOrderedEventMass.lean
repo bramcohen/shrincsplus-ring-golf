@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventClos
 /-!
-Total mass of the marginal majorant (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+Total mass of the marginal majorant (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 * `Wc_sum` : `sum over c of Wc m x c = 2^m` (every path ends somewhere).
 * `Ubar_sum` : `sum over c of Ubar s c = sum over a < s of PiP a s * (|roots a| * 2^(s-a))`.

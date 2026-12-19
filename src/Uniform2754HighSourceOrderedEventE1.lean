@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventDsum
 /-!
-The first-order loss and its bound (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The first-order loss and its bound (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `ind S x` is the indicator of `x in S`.  The first-order loss at date `s` with open set `Y`:
 `gl a b R Y = a * |Y cap R| + b * mrg (Y cup R)` (`a = F_s^-1 - 1`, `b = kappa_s^-1 - 1`).

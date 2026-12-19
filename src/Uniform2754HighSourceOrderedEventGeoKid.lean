@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventGeo
 /-!
-The cone of a node next to the path against the path and its partners (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive; imports Geo.
+The cone of a node next to the path against the path and its partners (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive; imports Geo.
 
 A node `c` of date `s` with `zc c = zc (path s) + delta`, `|delta| <= 5` (the ordinary kids of the partner sites of the path and of the root are of this kind: they lie within 5 of `path (s)` at their own date),
 has a cone (descendants at depth `m`, `Wc m c x <> 0`) that for `m <= 7` contains none of: `path (s + m)` (if `delta <> 0`), `sh (path (s + m))`, and the site whose partner is `path (s + m)`.

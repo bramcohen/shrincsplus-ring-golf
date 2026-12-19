@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventGuardBase
 import Uniform2754HighSourceOrderedEventTurnsIndep
 /-!
-The tail averaged over the target's rank (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The tail averaged over the target's rank (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `xr x r` : the target `x` with its last rank component replaced by `r` (route and the `Vector11` part unchanged).  The history of the helpers does not mention the target, so it is independent of `r` by construction.
 `guard_avg` : `(1/255) sum_r P(history H and Guard against xr x r) <= P(history H) * (1/255) sum_r (guardVal (nuC r) nuB q c + W r)`: the model's `out[c] += val / len(G)`.

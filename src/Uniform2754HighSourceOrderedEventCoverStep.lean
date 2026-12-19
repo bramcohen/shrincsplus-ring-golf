@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventWitnessUnion
 import Uniform2754HighSourceOrderedEventInduction
 /-!
-The cover step at the BoxIH level (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The cover step at the BoxIH level (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 * `group_hist_le`, `witness_union_rest` : `witness_union` with the next level carried: the event `Rest'` is bounded by the next block's `BoxIH` on the grouped boxes `H i and y witnesses f^-1(i)` (class closure `hcls`), value `V`.
 * `cover_weight` : `bw s z k c t = (prod over the cells of c of s (date)) * z ^ (number of frontier nodes)`.
