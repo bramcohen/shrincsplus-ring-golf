@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventOrdLate2
 import Uniform2754HighSourceOrderedEventOrdLabProof2
 /-!
-`GC <= 13/10` for a row with `LabelledBound2` discharged (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+`GC <= 13/10` for a row with `LabelledBound2` discharged (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `row_gc_le_final2` : `row_gc_le_late2` with the hypothesis `hLab2` removed, proved by `labelledBound2_holds` (clyde-highdeep); the
 remaining inputs are the tables, `Cg <= 15/13` and the late restricted remainder `hwoL2 : woLate2 <= 3/10 - 2/13`.

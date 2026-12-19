@@ -4,7 +4,7 @@ import Uniform2754HighSourceOrderedEventSpecialAsmFq29
 import Uniform2754HighSourceOrderedEventSpecialMono
 import Uniform2754HighSourceOrderedEventSpecialCgFq29
 /-!
-`GC <= 13/10` for the row u = 16, q = 29, z = true from the shared table Fq29, given `hLab2` and the late restricted remainder `hwoL2` (amine).  DRAFT, UNTESTED (not built).  No `sorry`.
+`GC <= 13/10` for the row u = 16, q = 29, z = true from the shared table Fq29, given `hLab2` and the late restricted remainder `hwoL2` (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
 namespace EventObl

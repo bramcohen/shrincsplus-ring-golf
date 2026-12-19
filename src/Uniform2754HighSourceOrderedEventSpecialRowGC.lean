@@ -2,7 +2,7 @@ import Uniform2754HighSourceOrderedEventSpecialRowsG
 import Uniform2754HighSourceOrderedEventSpecialHyps
 import Uniform2754HighSourceOrderedEventOrdFinal
 /-!
-`GC <= 13/10` for a row from a checked table (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+`GC <= 13/10` for a row from a checked table (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `row_gc_le` : for the row `(u, q, z)` at scale `N`, a table with `TabOK`, the `FlN`/`klN` positivity, `Cg Gamma n 0 <= 15/13`, and the one input `hwo`
 (the ordinary side `wo <= 3/10 - 2/13`), `GC n 0 empty <= 13/10`: `special_hyps` supplies the special block of `GC_le_13_10`.

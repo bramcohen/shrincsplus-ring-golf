@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventOrdRec2
 import Uniform2754HighSourceOrderedEventSpecialRowGC
 /-!
-`GC <= 13/10` for a row with the restricted ordinary side (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+`GC <= 13/10` for a row with the restricted ordinary side (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `GC_le_13_10_2` : `GC_le_13_10` with `wo` replaced by `wo2` of `OrdRec2`, taking `LabelledBound2` as a hypothesis
 (to be discharged by `labelledBound2_holds`).  `row_gc_le2` : `row_gc_le` with the hypotheses `hLab2 : LabelledBound2 ...` and
