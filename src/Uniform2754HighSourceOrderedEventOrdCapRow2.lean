@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventSpecialRowGC2
 /-!
-Capped row theorem (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names (`*_cap`); nothing integrated is changed.
+Capped row theorem (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names (`*_cap`); nothing integrated is changed.
 The exact cap of the special side is `Cg <= 21/20` (the four shared tables have `Cg - 1 <= 0.0446`), so the ordinary side only has to satisfy
 `wo2 <= 3/10 - 1/20 = 1/4` instead of `3/10 - 2/13`.
 * `GC_le_13_10_cap` : `GC_le_13_10_2` with `hCg : Cg <= 21/20` and `hwo2 : wo2 <= 3/10 - 1/20`.

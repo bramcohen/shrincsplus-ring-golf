@@ -4,7 +4,7 @@ import Uniform2754HighSourceOrderedEventSpecialAsmWq1
 import Uniform2754HighSourceOrderedEventSpecialMono
 import Uniform2754HighSourceOrderedEventOrdCapCgWq1
 /-!
-`GC <= 13/10` for the row u = 64, q = 1, z = false from the shared table Wq1, given the late restricted remainder `hwoL2` only (`LabelledBound2` is discharged) with the cap `Cg <= 21/20` and `hwoL2 : woLate2 <= 3/10 - 1/20` (amine).  DRAFT, UNTESTED (not built).  No `sorry`.
+`GC <= 13/10` for the row u = 64, q = 1, z = false from the shared table Wq1, given the late restricted remainder `hwoL2` only (`LabelledBound2` is discharged) with the cap `Cg <= 21/20` and `hwoL2 : woLate2 <= 3/10 - 1/20` (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
 namespace EventObl

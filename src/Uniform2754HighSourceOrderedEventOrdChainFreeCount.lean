@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdChainKids
 /-!
-How long can a free run be? (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names, imports OrdChainKids.
+How long can a free run be? (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names, imports OrdChainKids.
 
 `chain_two_runs_kids_card` : `YA` inside `n` consecutive chain values and `YB` inside `m` consecutive values, `2 n + 2 <= 2049`, `2 m + 2 <= 2049`: the kids of `YA ∪ YB` number at most `(n + 1) + (m + 1)`.
 `free_run_len_le` : a set `Z` of sites that are all kids of `Y ⊆ YA ∪ YB` (a free run drawn from two parent runs) has at most `n + m + 2` sites, so a free run of `k` sites needs parent runs of total length `n + m >= k - 2`.

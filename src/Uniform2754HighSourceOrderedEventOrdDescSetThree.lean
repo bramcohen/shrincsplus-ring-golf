@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventOrdDescSetWin
 import Uniform2754HighSourceOrderedEventOrdParentWindowThree
 /-!
-Windows of at most three sites (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Windows of at most three sites (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `meet_descSet_windows_three` : for `k >= 1` and a window of at most `4` values, a `k`-fold kid of `S` in the window gives a site `x` of `S` with `cc x = 1025^k c0 + w + i`, `w ∈ Shifts k`, `i < 3`:
 the `2^k` windows of the level-`k` regions have at most three sites.

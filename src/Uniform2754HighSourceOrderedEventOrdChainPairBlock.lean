@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdChainInterleave
 /-!
-A free pair sits at two consecutive positions of the kid block (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names, imports OrdChainInterleave.
+A free pair sits at two consecutive positions of the kid block (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names, imports OrdChainInterleave.
 
 `free_pair_block` : `YA` inside `n` values `a + t`, `YB` inside `m` values `a + 1025 + t` with `n, m <= 1000`; if `y` and `sh y` are both kids of `YA ∪ YB` then there is `r <= 2 max(n, m)` with
 `cc y = (2 a - 2) + r` and `cc (sh y) = (2 a - 2) + r + 1`: the pair `{y, sh y}` occupies the consecutive positions `r, r + 1` of the block of `2 max(n, m) + 2` kid values.

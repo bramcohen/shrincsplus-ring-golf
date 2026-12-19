@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventOrdMeetPar
 import Uniform2754HighSourceOrderedEventNormRec
 /-!
-Size and monotonicity of the `k`-fold kid set (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Size and monotonicity of the `k`-fold kid set (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `descSet_mono` : `S ⊆ T` gives `DescSet S k ⊆ DescSet T k`.
 `descSet_card_le` : `(DescSet S k).card <= 2^k * S.card` (from `card_kids_le`, doubling at each step).

@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdChainKids
 /-!
-One parent run gives no antipodal pair of kids, in chain coordinates (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names, imports OrdChainKids.
+One parent run gives no antipodal pair of kids, in chain coordinates (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names, imports OrdChainKids.
 
 `chain_kids_no_pair` : `Y` inside `n <= 1000` consecutive chain values `a + t`.  Then there is no `y` with `y` and `sh y` both kids of `Y`: the kids of `Y` sit at the even offsets `2a - 2 + 2 s`, while `cc (sh y) = cc y + 1`
 needs an odd step, and `2 n + 1 < 2049` rules out the wrap-around.  This is the chain-coordinate proof of `run_kids_no_antipodal` (OrdAntiGeom), and the reason a free pair needs two distinct parent runs.

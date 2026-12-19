@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdChainCoord
 /-!
-Free pairs in chain coordinates (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names, imports OrdChainCoord.
+Free pairs in chain coordinates (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names, imports OrdChainCoord.
 
 `antiOff_cc` : `AntiOff p p'` gives `cc p' = cc p + 1025`, `cc p + 1024` or `cc p + 1026` (the offsets 512, 1537, 1536 of the sites become `1025, 1024, 1026` in `v = -2 * site`: the parents of an antipodal pair of kids sit about half a cycle apart).
 `free_pair_cc` : `step p b = y` and `step p' b' = sh y` give `cc p' = cc p + 1025 + (b' - b)`, `b' - b ∈ {-1, 0, 1}`: the kid values are `2 cc p - 2 b` and one more, i.e. the two parent runs interleave their kids (offset `1024` or `1025`, as in the gas of intervals).

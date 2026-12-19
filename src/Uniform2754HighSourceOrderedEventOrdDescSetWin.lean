@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventOrdMeetPar
 import Uniform2754HighSourceOrderedEventOrdParentWindowIter
 /-!
-The `k`-fold kid set and the windows (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+The `k`-fold kid set and the windows (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `mem_descSet`          : `z ∈ DescSet S k ↔ ∃ x ∈ S, Desc x k z` (the set form and the pointwise form of the `k`-fold kids agree).
 `descSet_union`        : `DescSet (S ∪ T) k = DescSet S k ∪ DescSet T k`.

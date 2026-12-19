@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdCycGas
 /-!
-Rotation of the cyclic run gas (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Rotation of the cyclic run gas (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 Imports `OrdCycGas`; third piece of A4.
 
 `cycOK` and `adjC` are written with `getB` (no wrap-around index arithmetic); here they are identified with the group

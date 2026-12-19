@@ -2,7 +2,7 @@ import Uniform2754HighSourceOrderedEventOrdCapRow2
 import Uniform2754HighSourceOrderedEventOrdLate2
 import Uniform2754HighSourceOrderedEventOrdLabProof2
 /-!
-Capped final row theorem (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names (`*_cap`).
+Capped final row theorem (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names (`*_cap`).
 `row_gc_le_late2_cap`, `row_gc_le_final2_cap` : `row_gc_le_late2`, `row_gc_le_final2` with `hCg : Cg <= 21/20` and the late remainder
 `hwoL2 : woLate2 <= 3/10 - 1/20` (= 1/4).
 -/

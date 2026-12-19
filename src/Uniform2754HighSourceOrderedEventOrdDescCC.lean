@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventOrdSeparation
 import Uniform2754HighSourceOrderedEventOrdChainCoord
 /-!
-Descendants in chain coordinates (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Descendants in chain coordinates (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `desc_cc` : every depth-`k` descendant `z` of `x` has `cc z = 2^k cc x - 2 j` for some `j < 2^k`: the `2^k` descendants fill every other value of a block of `2^(k+1)` consecutive chain values
 (the chain-coordinate form of `desc_interval`; for `k = 1` it is `pair_kids_cc`'s `2 v` and `2 v - 2`).

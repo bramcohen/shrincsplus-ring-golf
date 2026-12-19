@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdChainCoord
 /-!
-A run is exactly a block of chain coordinates (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names, imports OrdChainCoord.
+A run is exactly a block of chain coordinates (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names, imports OrdChainCoord.
 
 `run_cc_iff` : `z ∈ avIvl x l ∪ avIvl (sh x) l  <->  ∃ t < 2 l, cc z = cc x + 1 - t` (OrdChainCoord `run_cc` is the forward direction).  So in chain coordinates a run of `l` sites per copy is exactly
 the block of `2 l` consecutive values `cc x + 1, cc x, ..., cc x + 2 - 2 l`.

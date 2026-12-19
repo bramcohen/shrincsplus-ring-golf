@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdChainCoord
 /-!
-Kids of an interval in chain coordinates (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names, imports OrdChainCoord.
+Kids of an interval in chain coordinates (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names, imports OrdChainCoord.
 
 `chain_kids_interval` : if every site `y` of `Y` has chain coordinate `cc y = a + t` with `t < n` (an interval of `n` consecutive values), then every kid `z` of `Y` has `cc z = 2 a + 2 s - 2` for some `s <= n`:
 the kids of an interval of `n` values are among the `n + 1` values `2a - 2, 2a, ..., 2a + 2n - 2` (every other value).

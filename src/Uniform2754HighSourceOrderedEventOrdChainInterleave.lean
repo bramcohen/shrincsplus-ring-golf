@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdChainKids
 /-!
-Two parent runs at chain offset 1025 interleave their kids (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names, imports OrdChainKids.
+Two parent runs at chain offset 1025 interleave their kids (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names, imports OrdChainKids.
 
 `chain_kids_interleave` : `YA` lies in the interval of `n` values `a + t` and `YB` in the interval of `m` values `a + 1025 + t` (parent runs at chain offset 1025, the relation 512 of the sites).  Then every kid of `YA ∪ YB`
 has `cc z = (2 a - 2) + r` with `r <= 2 max(n, m) + 1`: the kids of `YA` take the even offsets `0, 2, .., 2 n`, the kids of `YB` the odd offsets `1, 3, .., 2 m + 1`, so together they lie in ONE block of

@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdFreeCode
 /-!
-Chain coordinates `v = -2 * site` (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Chain coordinates `v = -2 * site` (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `cc z := -2 * zc z` in `ZMod 2049`.  `cc_sh` : `cc (sh x) = cc x + 1` (the antipode is `+1`).  `cc_step` : `cc (step x b) = 2 * cc x - 2 * b` (the kids of `v` are `2 v` and `2 v - 2`).
 `cc_inj` : `cc` is injective.  `run_cc` : every site of the run `avIvl x l ∪ avIvl (sh x) l` has `cc z = cc x + 1 - t` for some `t < 2 l`, i.e. in chain coordinates the run is a block of `2 l` consecutive values

@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdRunSum
 /-!
-The cyclic run gas cut at a zero activity (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+The cyclic run gas cut at a zero activity (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 Imports `OrdRunSum` (and through it `OrdPathGas`); second piece of A4.
 
 Positions `0 .. m` lie on a cycle of length `m + 1`; a configuration `U` is a chosen set.  `getB U k` is `U k` for `k < m + 1`
