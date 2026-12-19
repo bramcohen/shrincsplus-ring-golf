@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventBlockCover
 /-!
-The union over witness assignments (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The union over witness assignments (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `witness_union` : cells `K` (a finite type), a witness relation `W kappa y` (helper `y` witnesses cell `kappa`), and a per-cell rate `r`.  If for every helper slot `i` and every set `S` of cells
 

@@ -3,7 +3,7 @@ import Uniform2754HighSourceOrderedEventSpecialRowsG
 import Uniform2754HighSourceOrderedEventSpecialMono
 /-!
 Special side, row u = 64, q = 1, z = false (amine): the connected special histories weigh at most `2/13`, from the shared table Wq1.
-DRAFT, UNTESTED (not built).  No `sorry`.  Checks by kernel decision: the constants of the row are below those of the table
+Built and axiom-checked (standard axioms only).  No `sorry`.  Checks by kernel decision: the constants of the row are below those of the table
 (`specPP`, `specAN`, `specBN` at scale 2^32 and 2^3000), the positivity of `FlN`, `klN`, and the product `13 * prod GF <= 15 * (D^4)^46`.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

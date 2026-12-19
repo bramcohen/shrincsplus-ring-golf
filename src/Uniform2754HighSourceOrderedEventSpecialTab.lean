@@ -3,7 +3,7 @@ import Uniform2754HighSourceOrderedEventGeo
 import Uniform2754HighSourceOrderedEventSpecialLink
 import Uniform2754HighSourceOrderedEventSpecialGCT
 /-!
-The finite table as a supersolution (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The finite table as a supersolution (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 Translation invariance: write `x = path t + delta` (`dl path t x = (zc x - zc (path t)).val`), the root of date `t = a + 1`
 is `rt a`, `dl (a+1) (rt a) = epsv (bit a)` with `epsv e = if e then 2048 else 1`; a kid of `x` has

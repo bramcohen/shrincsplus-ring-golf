@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventSpecialBuild
 import Uniform2754HighSourceOrderedEventCk4
 /-!
-The special side for the eight model rows (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The special side for the eight model rows (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `okSpec N N' u q z` : natural-number checks on the row `(u, q, z)`: the lower bounds `FlN`, `klN` at scale `N'` are positive
 (dates `< 46`), and `13 * prod_(s < 46) GamF s <= 15 * (N^4)^46`, i.e. `prod Gamma <= 1 + 2/13`.

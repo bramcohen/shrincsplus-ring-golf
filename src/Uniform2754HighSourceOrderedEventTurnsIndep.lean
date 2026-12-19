@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventCompanion44
 import Uniform2754HighSourceOrderedEventBoundary
 /-!
-Bit independence of the last two turns and the last rank (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+Bit independence of the last two turns and the last rank (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `turnsEq : Fin 4 x Fin 255 ~ Bool x Bool x Fin 255`, `(hi, r) |-> (hi % 2 = 1, hi / 2 % 2 = 1, r)`.
 `routeSplit : Fin (2^46) ~ Fin 4 x Fin (2^44)` (top two bits, low 44 bits).

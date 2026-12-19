@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventBoundaryLink
 /-!
-Domination over per-helper states (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+Domination over per-helper states (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 The replacement of the false `monotone_dom`.  A helper has a STATE `s : S` (for the tail: the set of Guard atoms it supplies), `n0 : S` the empty state.  The true law of a slot is at most the model law on every state other than `n0` (the mass that is not in the model goes to `n0`), and the event is monotone in the sense that replacing a slot's state by `n0` never helps.  Then the true probability is at most the model value, which is an independent product.  No order on `S` is needed.
 

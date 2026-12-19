@@ -1,7 +1,7 @@
 import Uniform2754HighSourceCensusRate
 import Uniform2754HighSourceOrderedEventSites
 /-!
-No alias is possible for a short fibre (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+No alias is possible for a short fibre (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 The model's `frate u t = ceil (u 2^t / 2049) / (u 2^t)` is `0` while `u 2^t <= 1024`.  Here the geometry behind that `0`, and the comparison with `rateWide`:
 

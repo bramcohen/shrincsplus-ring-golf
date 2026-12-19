@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventSpecialRows
 /-!
-The special side for the eight model rows with the table abstract (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The special side for the eight model rows with the table abstract (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `special_row_leG` : the statement of `special_row_le` with the table left abstract.  A table `tab` with `TabOK` for the row's constants
 (`specAN`, `specBN`, `specPP`) and some root factors `GamN`, the positivity of `FlN`, `klN` at scale `N'` (dates `< 46`), and
