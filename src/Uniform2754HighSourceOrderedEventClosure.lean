@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventCell
 /-!
-The class closure leaf in reference-date form (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The class closure leaf in reference-date form (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 Geometry (Uniform2754HighSourceOrderedDeparted.md, sections 1 and "Pinned helpers"): measured from a reference date `ref`
 a helper that left the target's site (departed), or sits at a pin of a cone node, cannot Direct-resolve, be on the target's site, or be pinned

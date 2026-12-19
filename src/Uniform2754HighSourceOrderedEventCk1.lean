@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventBsumRef
 /-!
-Rounded sequences for the number checker (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+Rounded sequences for the number checker (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 Scale `N > 0`; `wl t <= N * (q r t) <= wu t` natural numbers.
 * `FlK`, `FuK` (index `k` = date `46 - k`), `FlN t = FlK (46 - t)`, `FuN t = FuK (46 - t)`: floor / ceiling rounded sequences of `F_t = (w_t + F_(t+1))^2`.

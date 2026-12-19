@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventCoverStep
 /-!
-Several days per block (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+Several days per block (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `cover_step_days` : days `d : D` (finite) with dates `j d`, all valid in the same block with boundary `T`.  Union over the tuple of covers `c : forall d, BCover (T - (j d + 1))`; the cells of all days are one family `K = Sigma d, Fin (cells (c d)).length`, so one helper may witness cells of several days (the per-helper leaf prices the joint set).  The value is the product over days of the per-day generating functions:
   `BoxIH Cls (forall d, Joined (45 - j d) (j d + 1) Sibling) (prod_d bsum (q r) z (T - (j d + 1)) (j d + 1))`.

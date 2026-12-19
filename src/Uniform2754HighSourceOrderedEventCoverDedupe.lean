@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventCoverRoots
 /-!
-The cover step with the DEDUPED price (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The cover step with the DEDUPED price (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 A cover family may use the same `(date, site)` cell twice (two roots, or a deep cover); one helper then witnesses both.  The price therefore counts each DISTINCT cell once:
 `cellSet L` is the `Finset` of distinct cells of the cell lists `L d`.  No distinctness assumption is needed.

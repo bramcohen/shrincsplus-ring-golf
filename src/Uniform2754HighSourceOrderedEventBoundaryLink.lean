@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventBoundary
 /-!
-One boundary, wired to the day-coverage identity (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+One boundary, wired to the day-coverage identity (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 * `GSupp` : the support of the integrand `GfunP` on outcome vectors (every required day with fewer than two pinned helpers has a Direct resolver).
 * `GfunP_elim_pos` / `GfunP_elim_neg` : `GfunP` of an outcome vector with a cover point is `F (end statuses)` on the support and `0` off it.

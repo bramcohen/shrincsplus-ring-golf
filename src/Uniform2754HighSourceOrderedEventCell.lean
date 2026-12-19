@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventInduction
 /-!
-The whole cell (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The whole cell (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 * `boundary_kerEval_coords` : `boundary_kerEval` with the route-only hypothesis `hHi` replaced by the coordinate form (`H i` independent of component `mF`, `t0 = 4 mF`), so `H i` may carry the Direct bits of earlier blocks.
 * `block_step_coords` : `block_step` for it.

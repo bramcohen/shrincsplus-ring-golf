@@ -1,6 +1,6 @@
 import Alias29ContactsRepair
 /-!
-Minimal covers of the sibling subtree, and their split at a block boundary (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.  Pure combinatorics on `Joined`: no probability.
+Minimal covers of the sibling subtree, and their split at a block boundary (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.  Pure combinatorics on `Joined`: no probability.
 
 * `Cover n` : a cut of the depth-`n` binary subtree: each branch is closed by a `Sent` cell (`none`) or continues (`some`); at depth `0` the node is a `Visited` cell.  `numCovers n = (1 + numCovers (n-1))^2` (Catalan-like).
 * `Cover.cells` : the cells (date, site, kind) a cover requires.

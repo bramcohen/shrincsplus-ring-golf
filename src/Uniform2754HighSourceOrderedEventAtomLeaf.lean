@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventGuardBase
 /-!
-The atom-state leaf of the tail (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The atom-state leaf of the tail (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 For a helper that is OFF the target's site at date 44 (`a.x != b.x`), the Guard atom `R` excludes `S` and `T`; `S` and `T` may hold together (offsets 1024 / 1025: certified by `Uniform2754OrderedAtomExclusion*.py`).
 * `guard_R_S_excl`, `guard_R_T_excl` : pure `step` arithmetic (`omega` after case split on the four turn bits; the word conditions are dropped, the exclusion holds disjunct by disjunct).

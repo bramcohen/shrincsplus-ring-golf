@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventPath
 /-!
-The closed form of the marginal majorant (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The closed form of the marginal majorant (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `PiP a s = prod over j in [a, s) of pp j` : the probability that a vertex stays open along `s - a` levels.
 * `Ubar_eq` : `Ubar s c = sum over a < s of PiP a s * sum over x in roots a of Wc (s - a) x c` (each root `x` of date `a` contributes the paths from `x` to `c`, each open with probability `PiP`).

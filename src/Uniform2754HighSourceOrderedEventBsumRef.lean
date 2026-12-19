@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventRootHit
 /-!
-The refined first-order bound (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The refined first-order bound (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 * `T2_le` : `sum_x Ubar s x * Ubar s (sh x) <= B2 s` (pairs of trees, `PB` of the root geometry).
 * `T3_le` : `sum_x Dsum s x (sh x) <= B3 s` (merged pairs from one source site, zero below depth 11).

@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventSetRec
 /-!
-Counting lemma for coinciding vertices of two root trees (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+Counting lemma for coinciding vertices of two root trees (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 Two vertices at one date, `u < A` below one root and `u' < B` below another, sit at the sites `2^i ra + u` and `2^i' ra' + u'` (mod 2049).  They coincide iff `(u + K) % 2049 = (u' + K') % 2049` with `K = 2^i ra`, `K' = 2^i' ra'`.  `coincide_count` : the number of such pairs `(u, u')` in `[0, A) x [0, B)` is at most `B * ((A + 2048) / 2049)`, for every `K K'` (so for every target path): the first-moment count `A B / 2049` plus a rounding term, no uniformity lemma.
 -/

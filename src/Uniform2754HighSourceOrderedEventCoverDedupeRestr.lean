@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventCoverCellSub
 /-!
-`dedupe_cells_union` with the leaf hypothesis restricted to subsets of the cell set (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+`dedupe_cells_union` with the leaf hypothesis restricted to subsets of the cell set (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `dedupe_cells_union_restr` : the same statement as `dedupe_cells_union`, but `hleaf` is only required for `S' ⊆ S` (the cells of the cover family), not for every `Finset` of cells.  The proof is the old one with `map_subtype_subset` supplying the inclusion.
 -/

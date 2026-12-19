@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventCoverDedupe
 /-!
-Small facts for restricting the leaf hypothesis to the cells of one cover family (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Small facts for restricting the leaf hypothesis to the cells of one cover family (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `map_subtype_subset` : for a `Finset S` of cells and `S'' : Finset ↥S`, `S''.map (Function.Embedding.subtype _) ⊆ S`.
   This is the exact inclusion needed in `dedupe_cells_union` (the step `hleaf i (S''.map ...)`) if `hleaf` is restricted to `S' ⊆ S`.

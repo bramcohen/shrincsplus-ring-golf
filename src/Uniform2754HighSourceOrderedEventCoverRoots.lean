@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventCoverDays
 /-!
-Covers of root nodes (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+Covers of root nodes (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `cover_step_roots` : roots `d : D` with their own date `tt d` and site `ss d`, valid when `Joined (46 - tt d) (tt d) (ss d)`; the extra event `Rx` (the later roots) rides along with price `W`.  One boundary `T` (`tt d <= T <= 46`).  Value `(prod_d bsum (q r) z (T - tt d) (tt d)) * W` from the next level `BoxIH Cls'` for the frontier family (price `z^m` per frontier node, times `W`).  `cover_step_days` is the case `tt = j + 1`, `ss = Sibling`, `Rx = True`.
 -/

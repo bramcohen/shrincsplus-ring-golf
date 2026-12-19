@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventAtomLeaf
 /-!
-The companion law of the tail (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The companion law of the tail (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 A helper `y` of a box `Hi` that is on the target's site at date 44 has terminal end `<site, turn 44, turn 45, word>` with the site equal to the target's.  Its atom set is therefore a function of `(turn y 44, turn y 45, rank y)` alone.
 

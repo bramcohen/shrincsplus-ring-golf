@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedCoverSplit
 /-!
-The Catalan price of a root (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The Catalan price of a root (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `Fc s n` : the price of a root `n` dates before the leaves (date 46): `Fc s 0 = s 46`, `Fc s (n+1) = (s (45 - n) + Fc s n)^2`.  `Fp s t = Fc s (46 - t)`.
 `Fp_succ` : `Fp s t = (s t + Fp s (t+1))^2` for `t <= 45`.

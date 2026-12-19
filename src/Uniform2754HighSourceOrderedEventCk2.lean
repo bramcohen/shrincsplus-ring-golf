@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventCk1
 /-!
-The integer sums of the number checker and their soundness (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The integer sums of the number checker and their soundness (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 All checker functions are plain structural recursions over `Nat` (`sumN`), with natural-number `Wbn`, `WlN`, `Wl9N`, `EzN`, `PBn`.
 Scale `N`, `P a s = PiPuN N ppu a s`, `cc a >= |roots a|`.

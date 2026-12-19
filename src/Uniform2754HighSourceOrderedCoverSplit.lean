@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedCoverLe
 import Uniform2754HighSourceOrderedEventKernel
 /-!
-The boundary split in count form (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The boundary split in count form (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 * `BCover k` : the in-block part of a cover, `k = T - t` levels: `BCover 0 = Unit` (an open node at the boundary), `BCover (k+1) = Bool -> Option (BCover k)` (`none` = the branch is closed by a `Sent` cell dated `t`).  Fintype.
 * `BCover.cells c t x` : the `Sent` cells (all dated before `T`); `BCover.front c t x` : the frontier sites at date `T`; `openCount`, `cellCount` their lengths.

@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventCk2
 /-!
-The per-date bound and the total of the number checker (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The per-date bound and the total of the number checker (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `Xu s = cc s * B1u s`, `Y2u s = B2u * N + B3u + 2 cc s B4u N^2`, `klN s = wl s + FlN (s+1)` (`wl 46` at the horizon),
 `T1 s = ceil (M Xu / FlN s)`, `T2 s = ceil (M Y2u / (N^2 klN s))` (0 when the numerator is 0).

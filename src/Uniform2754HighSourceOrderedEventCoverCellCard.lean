@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventCoverDedupe
 /-!
-Size of the deduped cell set (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive, new names.
+Size of the deduped cell set (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 
 `card_cellSet_le`     : `(cellSet L).card ≤ ∑ d, (L d).length`.
 `card_cellSet_le_of_bound` : if every list has length at most `n`, then `(cellSet L).card ≤ Fintype.card D * n`.

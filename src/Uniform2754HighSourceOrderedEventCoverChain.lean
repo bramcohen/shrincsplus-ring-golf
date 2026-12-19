@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventCoverDedupe
 import Uniform2754HighSourceOrderedCoverPrice
 /-!
-The chain over blocks, for families of roots (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The chain over blocks, for families of roots (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 * `RootFam` : a finite family of root nodes (date `tt`, site `ss`); `RootFam.Rest k rho b` : every root is `Joined` to the leaves (date 46).
 * `actFam rho T`, `futFam rho T` : the roots with date `<= T` and the others; `nextFam rho T c` : the frontier nodes (date `T`) of the covers `c` of the active roots, together with the future roots.

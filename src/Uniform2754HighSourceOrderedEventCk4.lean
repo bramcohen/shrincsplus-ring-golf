@@ -1,6 +1,6 @@
 import Uniform2754HighSourceOrderedEventCk3
 /-!
-The row instances of the number checker (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The row instances of the number checker (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 A row is `(u, q, z)`: width `u`, `q` copies, `z = true` for the model's `frate` (zero while `u 2^t <= 1024`), `z = false` for the wide rate.
 * `rowR u z t = frate u t` (`z = true`) or `ceil (u 2^t / 2049) / (u 2^t)` (`z = false`); `rowWl`, `rowWu` the floor / ceiling of `N q rowR`.

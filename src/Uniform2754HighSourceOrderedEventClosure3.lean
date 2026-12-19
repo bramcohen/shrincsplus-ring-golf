@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventClosure
 import Uniform2754HighSourceOrderedEventWideZero
 /-!
-The class closure leaf with the resolved-`b` branch (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The class closure leaf with the resolved-`b` branch (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `ClosureLeaf3` extends `ClosureLeaf` by the third type of the leader's ruling (18 Dec): a helper whose end status is `b` but which resolved a day of block `t0` (alias hit): resolving day `t` means it
 Visited the sibling at `t + 1` (offset `+-1`, the Visited pin at depth 0, `ref = t`) or was Sent to the sibling from the alias parent (the Sent pin, `ref = t - 1`), so the same `Inert` with

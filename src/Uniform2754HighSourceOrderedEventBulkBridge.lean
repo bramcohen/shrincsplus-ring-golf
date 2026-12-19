@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventFwd
 import Uniform2754HighSourceOrderedEventBulk
 /-!
-The bridge from the abstract bulk lemma to the cover process (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The bridge from the abstract bulk lemma to the cover process (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 * `piw_eq_kmu` : for `A subset K`, `piw w Fp (w + Fp) K A = kmu (Fp / (w + Fp)) K (K \ A)` (the closing weight of `A` is the kid measure of the kept set `K \ A`).
 * `Estep_eq_kmu` : `Estep s Y h = sum over Y' subset kids Z of kmu (pp s) (kids Z) Y' * h Y'` with `Z = Y union roots s`.

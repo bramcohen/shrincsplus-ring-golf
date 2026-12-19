@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedCoverSplit
 import Uniform2754HighSourceOrderedEventDayCover
 /-!
-The block step by covers, on the real tapes (amine).  DRAFT, UNTESTED (not built).  No `sorry`.  Additive.
+The block step by covers, on the real tapes (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive.
 
 `Event.valid k b x j` is `Valid (tapes k b) (path k x) (digits . b) (digits x) j` = `Joined (45 - j) (j + 1) (Sibling) or GoodSend`.  Reading it with `split_cover` at a boundary date `T` (`j + 1 <= T <= 46`):
 
