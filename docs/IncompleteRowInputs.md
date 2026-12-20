@@ -33,7 +33,7 @@ The seed of the two `wave` folds and the capacity function they read are closed 
 | Tilt | `pack_join_incomp_tilt.py` | `tilt_m_p_x_e` files, read into `T[m, l]` | lengths 9…36, three (x, e) nodes per entry; file count not measured | No Lean. The factor `ex(5V / 2^J)` uses `tighter` from `pack_join_loss.py`. |
 | Primary first forest | `pack_join_incomp_edge.py` (`edge`, `degree`, `alias`) | `edge_*`, `degree_*`, `alias_*` files, read into `E`, `C`, `A` | keyed by (minimum generation, reuse cap, length); count not measured | No Lean. |
 | Stage moments | D1 prefix output | `stage_moments.csv` | 3,696 rows of 29 moments A0…A28 | No Lean. The script adds a factor 1.000002 and 2⁻⁵⁵⁰. The comparison with the D1 prefix is `Uniform2754ChainRimPostLagGapScale.py`. |
-| Phase and path | `pack_join_phase.py` (`path`, `holes`), `pack_join_loss.py` (`tighter`, `sweep`), and `phase`, `reach`, `step` in `pack_join_incomp.py` | closed forms in (q, t, r) | no stored table | No Lean for these functions. `Alias29WaveSpan.span` bounds window counts by the recurrence of `deep_shapes.cap`; whether `tighter` is that bound was not checked. |
+| Phase and path | `pack_join_phase.py` (`path`, `holes`), `pack_join_loss.py` (`tighter`, `sweep`), and `phase`, `reach`, `step` in `pack_join_incomp.py` | closed forms in (q, t, r) | no stored table | No Lean for these functions. `Alias29WaveSpan.span` certifies `deep_shapes.cap` and `total` only. `sweep` and `tighter` are sharper: for q = 4…28, `sweep` differs from `total` at 1,075 of 1,125 levels and `tighter` from `cap` at 5,307 of 12,375 points (*measured*). |
 
 All stored values are binary64 rounded upward. A Lean row would need each as an exact stored table.
 
@@ -51,3 +51,20 @@ This is small next to the tables it reads. An estimate, not a measurement: 1 to 
 1. The 60 end tables at cuts 36 and 40 and the closed form at 44, in the manner of `E28` and `E32`. Measured cost of the two that exist: 11 minutes of kernel time for the cut-32 step and 16.5 minutes for the cut-28 entry. No end table has been built, so their cost is unknown; if each costs as much as a `wave` fold, the 60 take 15 to 25 hours.
 2. The five families above, each either derived in Lean or taken as a named input.
 3. The physical half, `IncompleteProcessFold`: that the probability of `gapAt` is at most the row. This is the ownership argument of [GapOwnership](Uniform2754ChainRimPostLagGapOwnership.md), on paper only. The Lean side has the geometry ([gapControl](../src/Uniform2754OrdinaryGap.lean)) and no probability statement.
+
+## A closed form for the end tables
+
+The seed `IncompleteSeedForm.virt` is the same last-eight calculation at one fixed set of prices, and its closed form shows what the end tables would need. Not built or tested.
+
+* The position prices. An end table takes eleven pairs: unmarked uᵢ = 2^max(0, a − i) and marked uᵢ · 2^(−rᵢ/8), with rᵢ = e · max(0, i − a) + (8 − e) · min(2, max(0, a − i)). The marked prices are eighth roots, so Lean needs a stored upper rational for each, with the check z⁸ ≥ the radicand. `IncompleteEndFold` already takes them as a parameter.
+* The atoms. In the seed an atom is four numbers (a, b, x, y), because every fresh label has one price. With position prices the fresh factor x + yX becomes a sum over the positions of a count times a price. The counts per (word, mask, position) do not depend on (a, e) and can be stored once.
+* A second degree. The tables keep the number of marked labels as a degree, so the fresh factor is (x_u + x_m M) + (y_u + y_m M) X with a formal M. Every later stage (the powers, the fee stage, the product of the two window polynomials, the repair series) gains that degree.
+* No sharing follows. The prices enter through the two linear forms of each atom, before the powers are taken, so everything after the atoms is redone per (a, e). The seed's stages cost 17 minutes of kernel time for one price set and one degree; a closed form per end table costs at least that, times the factor for the M degree. It is not obviously cheaper than the fold.
+
+## SeedVirtual29: the measured design
+
+The stored tables of the alias pin chain stop at 28 labels: 2,175 book lines with k + j ≤ 28, the second-stage memo with index sum ≤ 28, 435 results. `fullEq8` holds for every (k, h) and every valid book, and the book and the memos fall back to the functions they tabulate, so `stageF book8 previous k h 0 = full book8 k h` for all (k, h) (from `finalMemo` and `Memo.sound`).
+
+Evaluating the diagonal by that fallback inside one kernel check does not fit in memory. A raw `FastEnd.evaluate` takes about 1.2 s, but each raw book line evaluated inside one declaration keeps about 0.33 GB of kernel cache (*measured*: one line 0.95 GB, five lines 2.27 GB), and one diagonal cell reaches up to 150 raw lines.
+
+What fits is an extension in the style of the existing tables, one declaration per item: 150 book lines with k + j = 29, each valid by its own check; a book that forks to `book8` and the new lines; 150 second-stage memo entries of index sum 29; the tail and sign entries at 29; 30 results. About 330 declarations, checkable only in a tree with the generated tables. A draft of the final step (the fallback identity and the link from one checked cell to `table8`) exists outside the tree.
