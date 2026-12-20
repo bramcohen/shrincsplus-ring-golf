@@ -1,4 +1,4 @@
-"""Exhaustively check minimal probe claimants and earliest role tie-breaking."""
+"""Exhaustively check minimal probe claimants."""
 from itertools import product, combinations
 
 count = 0

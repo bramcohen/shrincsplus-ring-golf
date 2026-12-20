@@ -7117,6 +7117,7 @@ globs = [
   "Uniform2754IncompleteCollapse",
   "Uniform2754IncompleteCollapseTop",
   "Uniform2754IncompleteCutWord",
+  "Uniform2754IncompleteDegrees",
   "Uniform2754IncompleteEdges",
   "Uniform2754IncompleteEndFold",
   "Uniform2754IncompleteEndWord",
