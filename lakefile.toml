@@ -6507,6 +6507,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdGasTVRoots",
   "Uniform2754HighSourceOrderedEventOrdGeom",
   "Uniform2754HighSourceOrderedEventOrdInsert",
+  "Uniform2754HighSourceOrderedEventOrdKapNumerics",
   "Uniform2754HighSourceOrderedEventOrdL1",
   "Uniform2754HighSourceOrderedEventOrdLab",
   "Uniform2754HighSourceOrderedEventOrdLabProof",
