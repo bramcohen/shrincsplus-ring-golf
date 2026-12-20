@@ -1,4 +1,11 @@
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Data.Nat.SuccPred
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
 open Finset
