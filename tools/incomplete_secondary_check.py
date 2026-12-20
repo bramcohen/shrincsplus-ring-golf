@@ -22,6 +22,14 @@ for q in range(4, 29):
             if length <= 8:
                 limit = gap(q, end)
                 assert 2*limit < width, (q, t, length, height, end, limit)
+                assert 4*limit < width
+                for i in range(height):
+                    unit = 1 << (height-i-1)
+                    for x in range((length << i)+1):
+                        left = max(0, (2*x-1)*unit)
+                        right = min(width, (2*x+1)*unit)
+                        assert 2*(right-left) <= width
+                        assert left > limit or right+limit < width
                 peak = max(peak, limit)
                 short += 1
                 for h in range(height+1):
