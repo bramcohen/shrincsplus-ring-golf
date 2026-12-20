@@ -80,7 +80,7 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 
 [WaveLegCover](../src/Uniform2754IncompleteWaveLegCover.lean) preserves repair weights in the image of each draw. [WaveLinked](../src/Uniform2754IncompleteWaveLinked.lean) proves `cover32` and `cover28`. Every regular draw has a finite family of matching records of total weight at least one. At 28 the choice of penalty may depend on the record already chosen at 32. The following construction turns the records into offers.
 
-#### Offers and remaining price comparison
+#### Offers and price comparison
 
 [WaveCatalog](../src/Uniform2754IncompleteWaveCatalog.lean) takes the union of the finite families for regular draws and groups by owner and late sets. [WaveSnapshot](../src/Uniform2754IncompleteWaveSnapshot.lean) records the full target turns and each owner's relative site and turns from the cut, or from four steps later for a late owner. Relative positions use the canonical residue modulo 2049. Outside the owner set the role is blank. The rank test asks for a realizing draw with those data and the retained rank digits. It depends only on future ranks.
 
@@ -98,11 +98,11 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 
 [WaveEndFit](../src/Uniform2754IncompleteWaveEndFit.lean) and [WaveEndGroup](../src/Uniform2754IncompleteWaveEndGroup.lean) place each realized terminal shape in the guard draw. [WaveEndDraw](../src/Uniform2754IncompleteWaveEndDraw.lean) bounds the sum over distinct terminal shapes with fixed guard digits and target turns through slot 43. The factor 1/4 accounts for the last two target bits.
 
-[WaveResidual](../src/Uniform2754IncompleteWaveResidual.lean) groups earlier shapes by a choice of terminal extension. [WaveBridge](../src/Uniform2754IncompleteWaveBridge.lean) averages over guard digits and proves `Itinerary.paysBridge` for cuts 28 and 32. The open proof premise `BridgeBound` fixes the itinerary, target turns before 44 and one terminal shape. The total helper bit mass of distinct earlier snapshots extending to it must be bounded by its helper bit mass times the transfer fees, once at 32 and twice at 28. The named data checks are unchanged.
+[WaveResidual](../src/Uniform2754IncompleteWaveResidual.lean) groups earlier shapes by a choice of terminal extension. [WaveBridge](../src/Uniform2754IncompleteWaveBridge.lean) averages over guard digits and proves `Itinerary.paysBridge` for cuts 28 and 32. The intermediate premise `BridgeBound` fixes the itinerary, target turns before 44 and one terminal shape. The total helper bit mass of distinct earlier snapshots extending to it must be bounded by its helper bit mass times the transfer fees, once at 32 and twice at 28. The named data checks are unchanged.
 
 [WaveMarginal](../src/Uniform2754IncompleteWaveMarginal.lean) bounds the mass of distinct shapes by a product of bounds on individual role sets. This requires no independence of the sets. [WaveSeparate](../src/Uniform2754IncompleteWaveSeparate.lean) proves `bridgeOfSingle`. The terminal shape supplies the last two target turns and the roles outside the selected set are blank. Hence it suffices to prove `SingleBound` by giving each selected label a bound on its distinct snapshot roles whose product fits the transfer and terminal fees.
 
-[WavePoint](../src/Uniform2754IncompleteWavePoint.lean) and [WaveSlipPoint](../src/Uniform2754IncompleteWaveSlipPoint.lean) factor each repair charge over its labels, using the actual set of returning labels. [WaveLegPoint](../src/Uniform2754IncompleteWaveLegPoint.lean) includes the ordinary runs and their return prices. [WavePathPoint](../src/Uniform2754IncompleteWavePathPoint.lean) proves that the product of `Itinerary.point` over the selected labels is exactly the path fee times terminal bit mass. The remaining proof `RoleBound` asks for the sum of distinct snapshot roles of one label to fit this explicit price.
+[WavePoint](../src/Uniform2754IncompleteWavePoint.lean) and [WaveSlipPoint](../src/Uniform2754IncompleteWaveSlipPoint.lean) factor each repair charge over its labels, using the actual set of returning labels. [WaveLegPoint](../src/Uniform2754IncompleteWaveLegPoint.lean) includes the ordinary runs and their return prices. [WavePathPoint](../src/Uniform2754IncompleteWavePathPoint.lean) proves that the product of `Itinerary.point` over the selected labels is exactly the path fee times terminal bit mass. The intermediate bound `RoleBound` asks for the sum of distinct snapshot roles of one label to fit this explicit price.
 
 [WaveRewind](../src/Uniform2754IncompleteWaveRewind.lean) proves uniqueness of the earlier offset for fixed intervening helper turns. [WavePadding](../src/Uniform2754IncompleteWavePadding.lean) sums over these turns and [WavePadCover](../src/Uniform2754IncompleteWavePadCover.lean) allows multiple possible later roles. [WaveReframe](../src/Uniform2754IncompleteWaveReframe.lean) transports a later role to the earlier target frame. [WaveUnspent](../src/Uniform2754IncompleteWaveUnspent.lean) uses these facts to bound the observations of a terminal label by its terminal bit mass. This suffices for a label with no earlier charge.
 
@@ -124,13 +124,21 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 
 [WaveSurvivor](../src/Uniform2754IncompleteWaveSurvivor.lean) proves that a surviving run with a fixed tail costs its bit price times the tail mass. [WaveLastSurvivor](../src/Uniform2754IncompleteWaveLastSurvivor.lean) identifies this tail at 36 with the terminal center. [WaveTailView](../src/Uniform2754IncompleteWaveTailView.lean) projects an itinerary at 28 to one at 32. [WaveFirstSurvivor](../src/Uniform2754IncompleteWaveFirstSurvivor.lean) groups observations by this projected role and [WaveSkip](../src/Uniform2754IncompleteWaveSkip.lean) covers labels absent from the first word.
 
-[WaveReturnOnly](../src/Uniform2754IncompleteWaveReturnOnly.lean) proves `bridgeOfReturns`. The remaining proof `ReturnBound` fixes one label used in the first word of the itinerary and selected again in the later class Z of that transfer. Its distinct observed roles must fit its point price. The proof at 28 uses the result at 32. This reduction introduces no new table checks.
+[WaveReturnOnly](../src/Uniform2754IncompleteWaveReturnOnly.lean) proves `bridgeOfReturns`. The intermediate bound `ReturnBound` fixes one label used in the first word of the itinerary and selected again in the later class Z of that transfer. Its distinct observed roles must fit its point price. The proof at 28 uses the result at 32. This reduction introduces no new table checks.
 
 [WaveLanding](../src/Uniform2754IncompleteWaveLanding.lean) and [WaveAnchor](../src/Uniform2754IncompleteWaveAnchor.lean) retain the actual date and position of a later contact. [WaveTrueBand](../src/Uniform2754IncompleteWaveTrueBand.lean) and [WaveLatePrice](../src/Uniform2754IncompleteWaveLatePrice.lean) charge late markers at their actual generation. [WaveEndTarget](../src/Uniform2754IncompleteWaveEndTarget.lean) proves that fresh terminal roles land in the alternate band. [WaveTailPrice](../src/Uniform2754IncompleteWaveTailPrice.lean) covers all late roles of the second word, including names first seen in the terminal shape.
 
-[WaveOneBack](../src/Uniform2754IncompleteWaveOneBack.lean) and [WaveChainBack](../src/Uniform2754IncompleteWaveChainBack.lean) prove `bridgeOfLegs`. The remaining proof `Leg.OneBack` fixes the later position, suffix bits and full target turns for one transfer. The earlier roles must have total mass at most the single-label transfer price times the fixed later role mass. [WaveNine](../src/Uniform2754IncompleteWaveNine.lean) rules out a gap of fewer than nine turns after an ordinary departure within two sites of the target.
+[WaveOneBack](../src/Uniform2754IncompleteWaveOneBack.lean) and [WaveChainBack](../src/Uniform2754IncompleteWaveChainBack.lean) prove `bridgeOfLegs`. The intermediate bound `Leg.OneBack` fixes the later position, suffix bits and full target turns for one transfer. The earlier roles must have total mass at most the single-label transfer price times the fixed later role mass. [WaveNine](../src/Uniform2754IncompleteWaveNine.lean) rules out a gap of fewer than nine turns after an ordinary departure within two sites of the target.
+
+[WaveFiberRead](../src/Uniform2754IncompleteWaveFiberRead.lean) counts possible earlier bit strings for a fixed later site. The starts in a single residue class have relative mass at most ⌈2^m / 2049⌉ / 2^m after m turns. [WaveOrdinaryBack](../src/Uniform2754IncompleteWaveOrdinaryBack.lean) and [WaveReturnPrice](../src/Uniform2754IncompleteWaveReturnPrice.lean) use the nine-turn gap to charge at most 1/512 times the run price and later mass.
+
+[WaveMarkGap](../src/Uniform2754IncompleteWaveMarkGap.lean) proves the corresponding gap for repair markers. At exactly nine turns only coordinate zero can return. [WaveGridSpan](../src/Uniform2754IncompleteWaveGridSpan.lean) separates the endpoints at generation d−1 from the interior at generation d. [WaveGroupBack](../src/Uniform2754IncompleteWaveGroupBack.lean) counts consecutive starts together. [WaveWidthPrice](../src/Uniform2754IncompleteWaveWidthPrice.lean) bounds the combined price by 3 · 2^d / 2048.
+
+[WaveTestBack](../src/Uniform2754IncompleteWaveTestBack.lean) proves the return bound for central and band tests. [WaveRepairBack](../src/Uniform2754IncompleteWaveRepairBack.lean) identifies the observed marker for a selected repair label. [WavePaid](../src/Uniform2754IncompleteWavePaid.lean) combines these proofs to give `paysWave` at cuts 28 and 32 for n ≤ 28, monotone upper roots and the named data checks below.
 
 #### Alternative with fixed owners
+
+This alternative is independent of `paysWave`.
 
 [WaveCover](../src/Uniform2754IncompleteWaveCover.lean) proves `fixedOfAllocation` for an allowed early cut with at most 28 labels, monotone upper roots and the scalar checks below. The remaining physical task is to build an `Allocation` for each nonempty selected set S. For a shape e, its selection probability may be split across several late sets L ⊆ S. Each label of L must have first lag at least four. With I = |S|−|L| and J = |L|, the sum for L of the allocated weights times target and helper bit probabilities must be at most I! J! times the sum of the exact fold divided by k! over states with k+a = I and u+c+d = J.
 
@@ -142,9 +150,13 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 
 [WaveChain](../src/Uniform2754IncompleteWaveChain.lean) proves that it suffices to use `shortBill`. Each transition draws all L reused names from a single class of size y+L and retains y. Its ordering factor is (y+L)! / y!. [WaveSlice](../src/Uniform2754IncompleteWaveSlice.lean) includes the corresponding entry states in the full sum. Showing that the physical choices satisfy these restrictions remains part of constructing the cover.
 
+## All five cuts
+
+[WaveAllCuts](../src/Uniform2754IncompleteWaveAllCuts.lean) proves `CutChecks.pays`. For t ≤ 28 it supplies `PaysCut` for every allowed cut. The route selects `paysWave` at 28 and 32 and `fixedTerminal` at 36, 40 and 44. The hypotheses in `CutChecks` are monotonicity of the upper roots and the named checks on roots, repair fees, seed words and code tables.
+
 ## Open proof work
 
-Cuts 28 and 32 still need a physical construction of the weighted offers, the pointwise cover and the unmarked bill for each S and L. The prefix covers, their degree bounds, and the path estimate also remain open.
+The prefix covers, their degree bounds and the path estimate remain open.
 
 ## Deferred data checks
 
