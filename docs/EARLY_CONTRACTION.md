@@ -139,14 +139,14 @@ OrdEarlyEncoded.encoded_window combines these facts with named wires
 and the generated budget. Under the optional multiplier bound 1002/1000,
 the resulting early contribution is at most 2/1000.
 
-The concrete cases still require a verified layout, including a match
-to the replay leaves, block partitions and the local wire and price
-conditions. The rate and optional multiplier bounds also remain to be
-supplied. Checksums verify reproducibility outside Lean.
+OrdEarlyReceiptWindow.checked_window assembles a concrete layout from
+the generated checks described below. It proves the early bound for
+any matching path under the price and optional multiplier hypotheses.
+Checksums verify reproducibility outside Lean.
 
 ## Checking local input tables
 
-Build OrdEarlyReceipt and its imports, and finish the matching kernel
+Build OrdEarlySpans and its imports, and finish the matching kernel
 replay first. With the same directory and LEAN_PATH as above, run
 
 ```sh
@@ -158,9 +158,8 @@ The receipt reconstructs the local factors as gates, counters, priority
 tests and three-state matrices. Its list of indices specifies their order
 in the replay. OrdEarlyReceipt.bound uses a kernel check that the indices
 form a permutation and that the replay leaves dominate the local tables.
-This permits pruning all-zero branches. The receipt does not establish
-the geometric correspondence between list positions and tree addresses,
-or prove that the supplied prices dominate the original field.
+This permits pruning all-zero branches. The remaining checks connect the
+coordinates of these factors to the mathematical forest.
 
 The generated label list distinguishes flags, tree addresses, prefix
 counters and daily boundaries. The theorem `named` checks the labels
@@ -176,8 +175,7 @@ boundary labels. OrdEarlyNamed.named_window proves that these checks,
 `named` and `addressed` supply the coordinate hypotheses for any path
 with the stated bits and those three boundary counts. Its proof uses
 the modular start interval, both child positions and the root at each
-date. This proves coverage, while local consistency of the tables using
-the coordinates remains a separate condition.
+date. The following checks establish local consistency.
 
 The theorem `localNodes` checks the parent, child and flag references
 of every occurrence factor. OrdEarlyExactReach.exact_reach gives both
@@ -198,3 +196,19 @@ and the absence of window sites in each intervening gap. OrdEarlyPartition
 constructs the three walks from the receipt and puts their factors in the
 same order as the receipt. OrdEarlyEndpoints identifies the two states
 and the flag read by each transfer table.
+
+OrdEarlyLookup.lookup locates each transfer in its daily list and proves
+that the last span ends at offset 2049. OrdEarlySpanPrice.price bounds
+the weight of a span using upward-rounded matrix products. For the last
+span the root must be vacant, so only predecessor states 0 and 2 can
+contribute. OrdEarlySpanRates.daily applies the bounds simultaneously to
+all three dates. OrdEarlyLink.linked assembles the resulting daily bounds,
+occurrence tables and unit guards on each witness.
+
+The numerical hypotheses of `checked_window` still require proof for
+the intended fields. In addition to pointwise rate bounds and the
+empty-set multiplier, `Blocks.Caps` requires an upper bound for each
+occurrence bearing. `Partition.Rates` requires integer upper bounds
+for the bond multiplier and optional site weights at each date and
+bounds on the corresponding rounded transfer entries. These inequalities
+are independent of the forest witness.
