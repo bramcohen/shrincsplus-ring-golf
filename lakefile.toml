@@ -2610,6 +2610,7 @@ globs = [
   "Uniform2754CarrierClassLink",
   "Uniform2754CarrierClassReal",
   "Uniform2754CarrierDated",
+  "Uniform2754CarrierDecode",
   "Uniform2754CarrierGuardBits",
   "Uniform2754CarrierGuardMass",
   "Uniform2754CarrierLink",
