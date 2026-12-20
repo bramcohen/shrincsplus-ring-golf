@@ -6598,6 +6598,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdDomStep",
   "Uniform2754HighSourceOrderedEventOrdDomWord",
   "Uniform2754HighSourceOrderedEventOrdDoubledBlockProd",
+  "Uniform2754HighSourceOrderedEventOrdDoubledIff",
   "Uniform2754HighSourceOrderedEventOrdDoubledRatio",
   "Uniform2754HighSourceOrderedEventOrdDoubledShape",
   "Uniform2754HighSourceOrderedEventOrdEarly",
