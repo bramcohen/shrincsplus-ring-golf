@@ -328,6 +328,25 @@ The [Python test](../tools/incomplete_terminal_alphabet_check.py) checks all 3,4
 
 [PrefixQuoteBudget](../src/Uniform2754IncompletePrefixQuoteBudget.lean) specializes this function to the decoded ordered cost. For each degree d the remaining moment comparison in `quoteBudget` is `traceAmount k j q d * rateScale k j ^ d ≤ M d`. The trace amount averages the sum of legal trace prices over the routes. A numerical bound must account for the actual date and offset of every lane, including older releases with a nontrivial prior fee.
 
+### Terminal prices
+
+[TerminalRound](../src/Uniform2754IncompleteTerminalRound.lean) proves that `Differences.rates` and `Rates.guard` suffice for the scalar hypotheses at all three terminal cuts. For each shared root function there are **945 scalar inequalities**.
+
+| Check | Signed differences a−i | Degrees r | Count |
+| --- | --- | --- | ---: |
+| Marked price power inequality | −9 through 8 | 2 through 28 | 486 |
+| Adjacent price monotonicity | −8 through 8 | 2 through 28 | 459 |
+
+Use the representative with a or i zero. No extra guard comparisons are needed. [GridRows](../src/Uniform2754IncompleteGridRows.lean) checks the integer comparisons with the Lean kernel. [GridRoot](../src/Uniform2754IncompleteGridRoot.lean) proves that each checked point covers the requested power and that its predecessor falls short. This identifies the point with the least grid value used by the proof.
+
+[StoredRow](../src/Uniform2754IncompleteStoredRow.lean) proves `storedBudget` assuming Paid, the stored data certificates and the total bound on the stored quote. Stored upper bounds apply after the comparison to the exact fold. A larger stored value on the right of the assignment comparison would leave Paid unproved.
+
+### Wave prices
+
+[WaveRound](../src/Uniform2754IncompleteWaveRound.lean) takes **1,620 grouped power comparisons** for degrees r from 2 through 28, differences d from 1 through 4 and marked late counts j from 1 through r. It also takes **27 unit equalities** for the same degrees. Cases d = 0 or j = 0 follow in Lean. [GridWave](../src/Uniform2754IncompleteGridWave.lean) supplies the unit equalities and all grouped comparisons for the shared grid. [GridCuts](../src/Uniform2754IncompleteGridCuts.lean) gives `referenceCuts` for this grid and the reference repair prices. Its remaining hypothesis is `SeedChecks`.
+
+The shared grid uses denominator 2^128−59 for eighth roots of arguments at most one. With 2^128−1, multiplying individually rounded prices exceeded the single rounded endpoint in 13 cases at degree eight. The [wave check](../tools/incomplete_wave_round_check.py) and [terminal check](../tools/incomplete_terminal_round_check.py) both pass with the revised denominator. The grid monotonicity proof still applies.
+
 ## Open proof work
 
 Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the forest index maps and marker checks, and establish the required suffix checks.
@@ -337,25 +356,6 @@ Connect the resulting recurrences to the stored tables and prove the average sto
 ### Path inputs
 
 `PathBill.Checks` takes the guard value 34070/65025, 44 send denominators and price comparisons, and one window certificate per load. The guard value is the existing `IncompletePathData.tRet_val`. [PathHistogram](../src/Uniform2754IncompletePathHistogram.lean) verifies the 16 sums of squared digit counts. [PathCounts](../src/Uniform2754IncompletePathCounts.lean) proves the rational fee formula. [PathFeeProof](../src/Uniform2754IncompletePathFeeProof.lean) gives `sendChecksOfPrices` from `send = sendT feeList`. To use `IncompletePathData.send_val`, rewrite its table `SD` to `feeList` by `decide +kernel`. [The numerical generator](../tools/incomplete_path_discount_check.py) produces 1,100 rows with 4,635 interval inequalities, 3,169 with positive discount. The path estimate uses 8,800 window comparisons, one for each load and fresh hop. [The window diagnostic](../tools/incomplete_path_window_check.py) also checks the unused entries for all widths 1 through 2048 that are powers of two. The code counts and window comparisons have been tested in Python. Their kernel evaluation is deferred.
-
-### Suffix inputs
-
-[TerminalRound](../src/Uniform2754IncompleteTerminalRound.lean) proves that `Differences.rates` and `Rates.guard` suffice for the scalar hypotheses at all three terminal cuts. For each shared root function there are **945 scalar inequalities**.
-
-| Check | Signed differences a−i | Degrees r | Count |
-| --- | --- | --- | ---: |
-| Marked price power inequality | −9 through 8 | 2 through 28 | 486 |
-| Adjacent price monotonicity | −8 through 8 | 2 through 28 | 459 |
-
-Use the representative with a or i zero. No extra guard comparisons are needed. The Python checks are development tests. Kernel evaluation of these inequalities remains deferred.
-
-[StoredRow](../src/Uniform2754IncompleteStoredRow.lean) proves `storedBudget` assuming Paid, the stored data certificates and the total bound on the stored quote. Stored upper bounds apply after the comparison to the exact fold. A larger stored value on the right of the assignment comparison would leave Paid unproved.
-
-### Wave prices
-
-[WaveRound](../src/Uniform2754IncompleteWaveRound.lean) takes **1,620 grouped power comparisons** for degrees r from 2 through 28, differences d from 1 through 4 and marked late counts j from 1 through r. It also takes **27 unit equalities** for the same degrees. Cases d = 0 or j = 0 follow in Lean. These inputs remain deferred.
-
-The shared grid uses denominator 2^128−59 for eighth roots of arguments at most one. With 2^128−1, multiplying individually rounded prices exceeded the single rounded endpoint in 13 cases at degree eight. The [wave check](../tools/incomplete_wave_round_check.py) and [terminal check](../tools/incomplete_terminal_round_check.py) both pass with the revised denominator. The grid monotonicity proof still applies.
 
 ### Virtual seed
 
