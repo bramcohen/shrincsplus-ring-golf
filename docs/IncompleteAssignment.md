@@ -283,9 +283,19 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [PrefixMixedInvoice](../src/Uniform2754IncompletePrefixMixedInvoice.lean) separates the degree prices of distinct helpers from the scalar cost of layouts with repeated helpers. It allows separate site ceilings for the two cases. [PrefixPairedCover](../src/Uniform2754IncompletePrefixPairedCover.lean) keeps a smaller cover in which every return pays through its own source and at most one return uses each direction.
 
+### Four flags for repeated helpers
+
+[PrefixPairFlags](../src/Uniform2754IncompletePrefixPairFlags.lean) uses two directions, with a source flag and a return flag for each. A nonempty mask balances if each direction has either both flags or neither. The direction is measured on the original tile, including for a trail enumerated using reflected intervals. The terminal masks correspond to 6, 9 and 15 when the four bits denote the zero endpoint, the other endpoint, the low return and the high return in that order.
+
+[PrefixFlagPrice](../src/Uniform2754IncompletePrefixFlagPrice.lean) charges p plus the reuse ceiling on each unmarked spot. A marked source pays p times its source price. Its return pays the alias price times one plus the ceiling divided by p. The source carries no reuse bonus because the later spot survives. The marked spots determine the return set by selecting level 10.
+
+[PrefixFlagExpansion](../src/Uniform2754IncompletePrefixFlagExpansion.lean) expands the recurrence over all subsets of marked spots, rejecting any repeated flag. [PrefixFlagTotal](../src/Uniform2754IncompletePrefixFlagTotal.lean) bounds the repeated-helper scalar sum by this recurrence on the two sides. The right side supplies one terminal value for each of the 16 possible masks at the end of the left side.
+
+[PrefixSideTable](../src/Uniform2754IncompletePrefixSideTable.lean) proves `paidOfSides`. For each row and gap, supply a generation cutoff and the applicable side comparisons. Each active explicit size can use either the scalar bound alone or the flag and degree bounds together. The area branch uses the tilt comparison at a positive evaluation point for each required degree. The proof still takes the suffix and stopped moment checks as inputs. No stored recurrence values are certified here.
+
 ## Open proof work
 
-Bound the repeated-helper scalar terms in the mixed invoice by a recurrence tracking the four edge flags. Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the forest index maps and marker checks, and establish the required suffix checks.
+Refine the area bonus to count exact residues in each direction. Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the forest index maps and marker checks, and establish the required suffix checks.
 
 ## Deferred data checks
 
