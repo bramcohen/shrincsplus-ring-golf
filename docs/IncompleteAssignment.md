@@ -234,9 +234,22 @@ These reductions still need the probability bound for each layout and the stored
 
 The bounds still require the outline sums and stored moment certificates. No generated table checks are asserted here.
 
+### Primary invoices
+
+[PrefixPaidInvoices](../src/Uniform2754IncompletePrefixPaidInvoices.lean) proves `Stem.paidOfInvoices`. It takes the suffix checks, one stored moment certificate per row, and primary invoices for each gap length. This is a conditional reduction. The numerical ceilings and the marker bounds still require certificates.
+
+For an explicit forest, [PrefixForestInvoice](../src/Uniform2754IncompletePrefixForestInvoice.lean) uses the latest level, zero-stamp test and marker bound from the earlier forest checks. For every allowed spot set of size c, [PrefixMixedColumns](../src/Uniform2754IncompletePrefixMixedColumns.lean) accepts scalar and degree allowances per outline. Sum the scalar allowances against the row’s scalar field and each degree allowance against its degree field. Each layout can use either route.
+
+* The scalar route bounds the product of p plus the helper’s summed spot rate for each old helper, multiplied by the return price.
+* The degree route uses [PrefixReuseBasis](../src/Uniform2754IncompletePrefixReuseBasis.lean) to expand the old-helper recurrence. At a leaf with b fresh spots and d old names, the coefficient of degree e is one when d+b=e+c and zero otherwise. Only e in the range from zero through q−c contributes when c ≤ q. When c exceeds q the sum is empty.
+
+[PrefixFollow](../src/Uniform2754IncompletePrefixFollow.lean) bounds each old-helper rate by reachability from its latest mark. [PrefixSiteCap](../src/Uniform2754IncompletePrefixSiteCap.lean) uses a nonnegative threshold plus the sum of excess rates over the secondary sites to bound any c-spot choice. It supplies sufficient conditions for either route.
+
+For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoice.lean) takes the residual check and normalized tilt. For each required marker degree r, supply the zero-stamp test, a positive extraction value x, and outline ceilings whose sum is at most the stored area times the marker entry times x^r. [PrefixAreaCeiling](../src/Uniform2754IncompletePrefixAreaCeiling.lean) gives a sufficient product bound using only the latest marked spots for the helper bonuses.
+
 ## Open proof work
 
-Prove the column and area price comparisons in `Charges` via the primary history moments and side sums. These comparisons involve physical probability sums and still require proofs before the remaining arithmetic can be treated as stored data. Supply the forest index maps and marker checks.
+Connect the outline ceilings to the primary side sums and prove the average stopped moment bounds. The outline proofs still quantify over realized layouts. Supply the forest index maps and marker checks, and establish the required suffix checks.
 
 ## Deferred data checks
 
