@@ -17,7 +17,7 @@ private theorem length_eq {j : ℕ} (hj : j ≤ 10) (i : ℕ) :
 
 theorem arcFollow (y x : ℤ) {j : ℕ} (hj : j ≤ 10) (i : ℕ) (z : ℤ) :
     canFollow y x j (i,z) ↔ (z-arcStart y x j i)%2049 < arcLength j i := by
-  simp only [canFollow,reaches,same,length_eq hj]
+  simp only [canFollow,Geometry.reaches,Geometry.same,length_eq hj]
   have eq : size i*y+(1024+z)-arcLength j i*(1024+x) =
       z-(((2*x-1)*size (10-j)-y)*size i-1024)-2049*(size (10-j)*size i) := by
     unfold arcLength
