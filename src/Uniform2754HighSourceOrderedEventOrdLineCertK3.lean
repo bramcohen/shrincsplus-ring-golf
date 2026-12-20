@@ -14,7 +14,7 @@ grammar (`CertTriK3`, by `tyK3_sc`) and the cut clauses (`okCbK3`).  `linePatOf 
 (`7 card H < 2049`, OrdFarSite).  `cutB_le_K3s10`, `cutB_le_K3s16` : the two tables of OrdCertTableK3, with the
 nonnegativity of their entries and the stage-1 activities checked by `decide +kernel`:
 
-  cutB u act c <= Pf (f o tyK3 (patOf H c)) 2048 0 * (1 + act (c - 1) * th_B * f_CB).
+  cutB u act c <= Pf (f o tyK3 (linePatOf H c)) 2048 0 * (1 + act (c - 1) * th_B * f_CB).
 
 What remains for the one-date step (stage 3) is the ratio `Xi * Pf (...) * (1 + ...) <= splitE * Phi_s`, with
 Amine's OrdKBlockProd for the products over the `K` blocks.  Stage 2 adds the doubled types.
