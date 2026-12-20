@@ -26,8 +26,8 @@ theorem size_class {n h c' kk : ℕ} {c : Fin 9} (hm : c' + kk ∈ sizes n h c) 
     min 11 (c' + kk) = c.val + 3 := by
   obtain ⟨hI, hc, -⟩ := mem_filter.1 hm
   have h3 := (mem_Icc.1 hI).1
-  have hv : (classOf (c' + kk)).val = c.val := by rw [hc]
-  unfold classOf at hv
+  have hv : (Return.OrbitBill.classOf (c' + kk)).val = c.val := by rw [hc]
+  unfold Return.OrbitBill.classOf at hv
   simp only at hv
   omega
 
