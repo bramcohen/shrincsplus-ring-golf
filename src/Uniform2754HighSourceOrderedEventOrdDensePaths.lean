@@ -55,6 +55,68 @@ theorem shape_hill (S rootKid : Finset Site) (hr : rootKid.image cc = {2,4}) :
   · exact ⟨⟨1019,by decide,by decide,by decide⟩, ⟨1020,by decide,by decide,by decide⟩,
       ⟨1021,by decide,by decide,by decide⟩, ⟨1022,by decide,by decide,by decide⟩⟩
 
+/-- Adapter for the two possible root offsets. The isolation hypothesis
+is only needed when the slice misses its parent window. -/
+theorem shape_of {rootKid S : Finset Site} {As : Finset C} {c1 c2 c3 c4 : C} (r : C)
+    (hs : (∀ z ∈ rootKid, cc z = r+2 ∨ cc z = r+4) ∨
+      (∀ z ∈ rootKid, cc z = r+4 ∨ cc z = r+6))
+    (h1 : c1 = r+1023) (h2 : c2 = r+1024) (h3 : c3 = r+1025) (h4 : c4 = r+1026)
+    (hi : ¬ Meet S As → ∀ v ∈ rootKid, ∀ z ∈ kids S ∪ rootKid,
+      cc z ≠ cc v + 1 ∧ cc z ≠ cc v - 1) :
+    Shape S rootKid As c1 c2 c3 c4 := by
+  have hm : ¬ Meet S As → ∀ x ∈ rootKid.image cc,
+      x+1 ∉ (kids S ∪ rootKid).image cc ∧ x-1 ∉ (kids S ∪ rootKid).image cc := by
+    intro m x hx
+    obtain ⟨v,hv,rfl⟩ := mem_image.mp hx
+    constructor
+    · intro hz
+      obtain ⟨z,hz,e⟩ := mem_image.mp hz
+      exact (hi m v hv z hz).1 e
+    · intro hz
+      obtain ⟨z,hz,e⟩ := mem_image.mp hz
+      exact (hi m v hv z hz).2 e
+  by_cases small : (rootKid.image cc).card ≤ 1
+  · exact Or.inr ⟨small,hm⟩
+  left
+  have pair : ∀ x : C, (∀ z ∈ rootKid, cc z = x ∨ cc z = x+2) →
+      x ∈ rootKid.image cc ∧ x+2 ∈ rootKid.image cc := by
+    intro x hp
+    constructor
+    · by_contra hn
+      have hsub : rootKid.image cc ⊆ {x+2} := by
+        intro y hy
+        obtain ⟨z,hz,rfl⟩ := mem_image.mp hy
+        exact mem_singleton.mpr ((hp z hz).resolve_left
+          (fun e => hn (mem_image.mpr ⟨z,hz,e⟩)))
+      exact small ((card_le_card hsub).trans (by simp))
+    · by_contra hn
+      have hsub : rootKid.image cc ⊆ {x} := by
+        intro y hy
+        obtain ⟨z,hz,rfl⟩ := mem_image.mp hy
+        exact mem_singleton.mpr ((hp z hz).resolve_right
+          (fun e => hn (mem_image.mpr ⟨z,hz,e⟩)))
+      exact small ((card_le_card hsub).trans (by simp))
+  subst c1 c2 c3 c4
+  rcases hs with hs|hs
+  · obtain ⟨hx,hy⟩ := pair (r+2) (by
+      rw [show r+2+2 = r+4 by ring]
+      exact hs)
+    exact ⟨r+2,hx,hy,fun m => hm m _ hx,
+      ⟨1021,by decide,by decide,by push_cast; ring⟩,
+      ⟨1022,by decide,by decide,by push_cast; ring⟩,
+      ⟨1023,by decide,by decide,by push_cast; ring⟩,
+      ⟨1024,by decide,by decide,by push_cast; ring⟩⟩
+  · obtain ⟨hx,hy⟩ := pair (r+4) (by
+      rw [show r+4+2 = r+6 by ring]
+      exact hs)
+    exact ⟨r+4,hx,hy,fun m => hm m _ hx,
+      ⟨1019,by decide,by decide,by push_cast; ring⟩,
+      ⟨1020,by decide,by decide,by push_cast; ring⟩,
+      ⟨1021,by decide,by decide,by push_cast; ring⟩,
+      ⟨1022,by decide,by decide,by push_cast; ring⟩⟩
+
+#print axioms shape_of
+
 end
 end Dense
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.EventObl
