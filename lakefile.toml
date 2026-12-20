@@ -6591,6 +6591,8 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdLineWireK3",
   "Uniform2754HighSourceOrderedEventOrdListPotSub",
   "Uniform2754HighSourceOrderedEventOrdListSlack",
+  "Uniform2754HighSourceOrderedEventOrdLocalReal",
+  "Uniform2754HighSourceOrderedEventOrdLocalSlice",
   "Uniform2754HighSourceOrderedEventOrdMeetAlg",
   "Uniform2754HighSourceOrderedEventOrdMeetDescWin",
   "Uniform2754HighSourceOrderedEventOrdMeetPar",
