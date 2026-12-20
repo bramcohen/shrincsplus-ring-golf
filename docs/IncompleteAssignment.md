@@ -38,6 +38,10 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 * [WaveCounts](../src/Uniform2754IncompleteWaveCounts.lean) and [WavePool](../src/Uniform2754IncompleteWavePool.lean) count late sets containing j of the r marked labels. The ordering factors yield r! (I+J−r)! times the product of the two binomial coefficients in the wave entry.
 * [WaveMass](../src/Uniform2754IncompleteWaveMass.lean) sums over the states. [WaveRaw](../src/Uniform2754IncompleteWaveRaw.lean) lifts the grouped price comparisons through that sum to both chord endpoints.
 
+[WaveMasks](../src/Uniform2754IncompleteWaveMasks.lean) and [WaveProjection](../src/Uniform2754IncompleteWaveProjection.lean) retain the guard draw and the comparison columns at 28, 32, 36 and 40. At cut 32 the column at 28 is unrestricted. [WaveAverage](../src/Uniform2754IncompleteWaveAverage.lean) turns a fractional cover for each mask outcome into an allocation by averaging.
+
+[WaveChain](../src/Uniform2754IncompleteWaveChain.lean) proves that it suffices to use `shortBill`. Each transition draws all L reused names from a single class of size y+L and retains y. Its ordering factor is (y+L)! / y!. [WaveSlice](../src/Uniform2754IncompleteWaveSlice.lean) includes the corresponding entry states in the full sum. Showing that the physical choices satisfy these restrictions remains part of constructing the cover.
+
 ## Open proof work
 
 Cuts 28 and 32 still need the physical construction and bound for the allocation. The prefix covers, their degree bounds, and the path estimate also remain open.
@@ -60,6 +64,12 @@ Use the representative with a or i zero. No extra guard comparisons are needed. 
 [WaveRound](../src/Uniform2754IncompleteWaveRound.lean) takes **1,620 grouped power comparisons** for degrees r from 2 through 28, differences d from 1 through 4 and marked late counts j from 1 through r. It also takes **27 unit equalities** for the same degrees. Cases d = 0 or j = 0 follow in Lean. These inputs remain deferred.
 
 The shared grid uses denominator 2^128−59 for eighth roots of arguments at most one. With 2^128−1, multiplying individually rounded prices exceeded the single rounded endpoint in 13 cases at degree eight. The [wave check](../tools/incomplete_wave_round_check.py) and [terminal check](../tools/incomplete_terminal_round_check.py) both pass with the revised denominator. The grid monotonicity proof still applies.
+
+### Virtual seed
+
+[WaveSeed](../src/Uniform2754IncompleteWaveSeed.lean) names `SeedChecks`. For all k,h with k+h ≤ 28 compare the unmarked terminal value starting with k specified centers and h further labels to `virt k h`. Both words use unpaid incoming centers, unit prices and `repairPrice`. There are **435 rational comparisons**, shared across rows. [WaveZero](../src/Uniform2754IncompleteWaveZero.lean) removes dependence on marked prices. [TerminalChainBill](../src/Uniform2754IncompleteTerminalChainBill.lean) allows the first word to start with an arbitrary disjoint set of centers.
+
+The [Python test](../tools/incomplete_wave_seed_check.py) checks the single-label mask weights, signed repair coefficients, factorial factors and denominator exponents. It does not evaluate the full 435 comparisons. Those kernel checks remain deferred.
 
 ### Rank words
 
