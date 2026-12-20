@@ -1,3 +1,4 @@
+import Uniform2754ChainRimWarmBridge
 import Uniform2754OrdinaryHistoryDrawScore
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated
 open Contacts Cover PhysicalRanks Finset Paired Paths Batch
@@ -14,7 +15,7 @@ variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
 
 
 def pairRate (v : Status) (u : ℕ) : Option Wide.Ticket → Option Wide.Ticket → Bool → ℚ
-  | none,none => basicWeight v 1
+  | none,none => Warm.basicWeight v 1
   | none,some c => fee (32+c.d.val) c.j (options 8 c.j c.n) (c.rate u 8 v)
   | some t,o => chain (28+t.d.val) t.j (options 8 t.j t.n) (t.rate u 7 v) o
 
@@ -31,8 +32,8 @@ theorem onlyLate (hu : Width u) (hw : (w.site 0).val < u)
       (fun e => z₈ * pairRate (v.after 8 (.plain l) true) u none o e) := by
   cases o with
   | none =>
-    simp only [pairRate,pairStatus,nameAfter,←normalScale]
-    exact basic hu hw (smaller next sub)
+    simp only [pairRate,pairStatus,nameAfter,←Warm.normalScale]
+    exact Warm.basic hu hw (smaller next sub)
   | some t =>
     obtain rfl := dark t rfl
     change Paired.History p key w R 9 z₈ v at next

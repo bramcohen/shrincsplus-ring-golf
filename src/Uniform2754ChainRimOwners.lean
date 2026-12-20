@@ -53,7 +53,7 @@ theorem pairNE {A B : Chart} (ok : (picks A B).Nonempty) :
 theorem unclaimed (j : H) (off : j ∉ firstOwners r b y)
     (e : j ∉ univ.image (Assignment.front r b y).2) (l : j ∉ univ.image (back r b y))
     (ok : (picks A B).Nonempty) (flag : Bool) :
-    unitFee d root score A B y u g j flag = basicWeight (status g r b j) 1 flag := by
+    unitFee d root score A B y u g j flag = Warm.basicWeight (status g r b j) 1 flag := by
   obtain ⟨he,hl⟩ := pairNE ok
   rw [factor,visitsNone _ _ j he e,visitsNone _ _ j hl l,sum_singleton,sum_singleton]
   simp only [point,if_neg off,pairRate,status]

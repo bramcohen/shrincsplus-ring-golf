@@ -1,3 +1,4 @@
+import Uniform2754ChainRimWarm
 import Uniform2754OrdinaryHistoryProbeSignedInvoice
 import Uniform2754OrdinaryHistoryDrawPrecise
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
@@ -23,11 +24,11 @@ def Qualified {X : Type} (p : X → Path) (w : Path) (U : Finset X)
 theorem qualified {X : Type} {p : X → Path} {w : Path} {U : Finset X}
     {u : ℕ} {key : X → Fin u} {v : Status} {M : ℚ}
     (hu : Width u) (hw : (w.site 0).val < u) (old : Paired.History p key w U 9 M v) :
-    Qualified p w U (Reentry.Partial.Flex.normalize v) (basicWeight v M) := by
+    Qualified p w U (Reentry.Partial.Flex.normalize v) (Warm.basicWeight v M) := by
   rw [Qualified,normalLive]
   cases v with
-  | pending => exact basicLaw hu hw old rfl
-  | released => exact basicLaw hu hw old rfl
+  | pending => exact Warm.basicLaw hu hw old rfl
+  | released => exact Warm.basicLaw hu hw old rfl
   | centered => exact ⟨fun x hx => (old.1 x hx).mpr rfl,old.2⟩
 
 variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
@@ -51,7 +52,7 @@ theorem lastLaw (hu : Width u) (hw : (w.site 0).val < u)
       (fun e => z₈ * pairRate (v.after 8 (.plain l) true) u none o e) := by
   cases o with
   | none =>
-    simp only [pairRate,Wide.pairStatus,Wide.nameAfter,←Wide.normalScale]
+    simp only [pairRate,Wide.pairStatus,Wide.nameAfter,←Warm.normalScale]
     exact qualified hu hw (Wide.smaller next sub)
   | some t =>
     obtain rfl := dark t rfl
