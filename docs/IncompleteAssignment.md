@@ -4,7 +4,7 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 
 ## Proofs
 
-* [ForestBill](../src/Uniform2754IncompleteForestBill.lean) proves `paidOfCovers`. For each served length, an explicit forest must cover each secondary size by its list of terms. The area alternative covers the run directly. Each term needs weighted boxes with total weight at least one on the event. The cut case needs visibility, a coefficient bound for each degree other than one, and `FixedSets`. The path case needs a degree-zero mass bound and a probability bound per box.
+* [ForestBill](../src/Uniform2754IncompleteForestBill.lean) proves `paidOfCovers`. For each served length, an explicit forest must cover each secondary size by its list of terms. The area alternative covers the run directly. Each term needs weighted boxes with total weight at least one on the event. The cut case needs visibility, a coefficient bound for each degree other than one, and `PaysCut`. The terminal comparison `FixedSets` implies `PaysCut` by [paysOfFixed](../src/Uniform2754IncompletePrefixBill.lean). The path case needs a degree-zero mass bound and a probability bound per box.
 * [CutDot](../src/Uniform2754IncompleteCutDot.lean) bounds a regular event with held history by a dot product. [RoleChord](../src/Uniform2754IncompleteRoleChord.lean) reduces the suffix estimate to a bound for each marked subset and selected set. [GuardFixed](../src/Uniform2754IncompleteGuardFixed.lean) supplies this comparison at cut 44 given the guard scalar inequalities and size bounds.
 * At 36 and 40, [TerminalRaw](../src/Uniform2754IncompleteTerminalRaw.lean) proves `fixedOfRaw` for allowed cuts and at most 28 labels. This step uses the intermediate comparison `Raw`. For r marked labels in a selected set of size h the direct bill is the end fold at state (0,h,r), multiplied by r! (h−r)! / 2^(11h). The fold uses node zero of [rates](../src/Uniform2754IncompleteTerminalCurve.lean). The interpolation proof propagates the scalar inequalities through both orders of the word and repair stages.
 * [TerminalChoices](../src/Uniform2754IncompleteTerminalChoices.lean) gives a menu for each ordinary contact. An initial center has remaining bit mass at most one. Each specified arrival time and type has mass at most one half. [TerminalMarker](../src/Uniform2754IncompleteTerminalMarker.lean) gives mass at most one for a specified repair marker.
@@ -30,9 +30,133 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 
 [TerminalFixed](../src/Uniform2754IncompleteTerminalFixed.lean) proves `orderedBound` and `fixed36or40`. For either allowed cut and n ≤ 28, the only row data hypotheses of `fixed36or40` are `Differences A.roots`, `Matches spec32 lastCode` and `Enough A.rho`. There is no remaining physical assignment hypothesis for these cuts. The same module gives `fixedTerminal` and `roleTerminal` for 36, 40 and 44 with t ≤ 28. The individual theorem for cut 44 needs only its guard inequalities and the size bounds.
 
+### Wave cuts 28 and 32
+
+[WaveBoxes](../src/Uniform2754IncompleteWaveBoxes.lean) proves `Book.paysCut`. This is the interface for fractional choices. For every regular draw the total weight over all compatible offers must reach one. The set of owners can change from one offer to another. The proof uses [WaveOffer](../src/Uniform2754IncompleteWaveOffer.lean) to split off the future rank law and [WavePhysical](../src/Uniform2754IncompleteWavePhysical.lean) to sum across owner sets. For each fixed S and L, `Book.paid` asks for the unmarked bill described below. This avoids requiring every fractional choice to use every owner of an essential set.
+
+[WaveMarks](../src/Uniform2754IncompleteWaveMarks.lean) constructs one selection rule per slot independent of the available counts. Its polynomial equals the price returned by the solver. The total selected weight reaches one for every feasible inventory. [WaveSplit](../src/Uniform2754IncompleteWaveSplit.lean) combines prices over actual subsets of early and late names, including the dependence of the next slot on earlier counts. [WaveDepart](../src/Uniform2754IncompleteWaveDepart.lean) sums ordinary return choices.
+
+#### Labeled repair choices
+
+[WaveMaskScheme](../src/Uniform2754IncompleteWaveMaskScheme.lean) compiles the solver into tests with a slot and a generation. Each test receives actual sets of early and late labels. `repairsLe` bounds the cost across all partitions by the repair factor for that monomial. [WaveCentralFee](../src/Uniform2754IncompleteWaveCentralFee.lean) proves `testFeeLe` for the proposed class and central fees. The geometric estimates that justify charging these fees to physical positions remain open.
+
+[WaveStock](../src/Uniform2754IncompleteWaveStock.lean) proves coverage for the same choices. The hypothesis `Stocked` requires sufficient width, the inventory size bound and a pool of available labels per class that supports each subsequent choice. [WaveSlotDraw](../src/Uniform2754IncompleteWaveSlotDraw.lean) adds the outer and optional inner witnesses. [WaveMaskDraw](../src/Uniform2754IncompleteWaveMaskDraw.lean) gives coverage across the failed slots under a condition on the slots already processed and the labels already used. [WaveWordDraw](../src/Uniform2754IncompleteWaveWordDraw.lean) establishes this condition for an individual physical word. It requires a set of active ordinary labels, a joined but unvisited sibling at each failure, and no next arrival at the first three failed slots when the good flag is set. Each continuation sees the actual repair labels chosen so far.
+
+[WaveWindow](../src/Uniform2754IncompleteWaveWindow.lean) derives the occupied area from the frontier and the known-site capacity. [WaveUnion](../src/Uniform2754IncompleteWaveUnion.lean) bounds that area by one clipped marker width per label. [WaveConflict](../src/Uniform2754IncompleteWaveConflict.lean) bounds the width attributable to a previously used label. [WavePhysicalStock](../src/Uniform2754IncompleteWavePhysicalStock.lean) constructs a feasible inventory when no central position is available. [WaveSiteSlot](../src/Uniform2754IncompleteWaveSiteSlot.lean) supplies both central alternatives, including removal of the outer witness from the inner pool. The passage from these labeled draws to weighted offers and the estimates on transitions between words remain open.
+
+[WaveWitness](../src/Uniform2754IncompleteWaveWitness.lean) proves `physicalWord`. A regular event supplies a normalized stage with legal choices, the comparison mask on active labels, a good flag determined by actual fresh arrivals, and the coverage bound for each penalty. [WaveJoin](../src/Uniform2754IncompleteWaveJoin.lean) gives the handoff between consecutive words. Survivors become the next incoming centers. The following fresh ordinary labels and early repair labels are disjoint from all current owners. [WaveTransfer](../src/Uniform2754IncompleteWaveTransfer.lean) proves the capacity conditions and the charge for the late pool split into retained names and the two kinds of return.
+
+#### Finite repair assignments
+
+[WaveSlip](../src/Uniform2754IncompleteWaveSlip.lean) records each selection as a finite tree with branch tags, fractional weights and actual label sets. The tags keep distinct branches with the same labels separate. [WaveSlipCover](../src/Uniform2754IncompleteWaveSlipCover.lean) proves that fitting records have total weight at least one for any fixed penalty. [WaveFixedSum](../src/Uniform2754IncompleteWaveFixedSum.lean) sums the prices of the same records and all actual subsets of returning names. At fixed early and late sets and return count this sum is at most the monomial's repair factor. [WaveSlipHandoff](../src/Uniform2754IncompleteWaveSlipHandoff.lean) constructs the transfer for two fitting records. It accepts any subsequent set of labels and charges as new only those without an existing owner.
+
+#### Proofs for the unmarked bill
+
+[WaveFamily](../src/Uniform2754IncompleteWaveFamily.lean) proves `runFamilyLe`. Fix the incoming and fresh labels, failure mask, survivor count and good flag. For each fixed history the continuation may depend on that history but must have a common upper bound. The total run price times the continuation is at most this bound times the word table entry and the factorial of the number of fresh labels. The good flag tests the absence of fresh activations immediately following a failed slot among the first three slots. [WaveDelta](../src/Uniform2754IncompleteWaveDelta.lean) separates the complementary class by subtracting the good histories before bounding subfamilies.
+
+[WaveTransition](../src/Uniform2754IncompleteWaveTransition.lean) proves `transitionLe`. It requires a continuation estimate for each history, summed over subsets of departed ordinary labels that return. [WaveMonomial](../src/Uniform2754IncompleteWaveMonomial.lean) identifies its repair factor with the labeled polynomial coefficient for any monomial in the list. The list retains exactly the nonzero coefficients in range.
+
+[WaveStageFee](../src/Uniform2754IncompleteWaveStageFee.lean) proves `stageFeeLe` for a family of labeled records with fixed transition parameters. [WaveHistory](../src/Uniform2754IncompleteWaveHistory.lean) groups the histories by normalized choice and identifies the departed set. [WaveRecordSum](../src/Uniform2754IncompleteWaveRecordSum.lean) sums the repairs and both kinds of returns. The remaining continuation estimate fixes the stage, the repair and both actual return sets. Its bound is x! times `nextMass`, including the factorial for the next late set.
+
+[WaveBlockNames](../src/Uniform2754IncompleteWaveBlockNames.lean) proves `blockNamesLe`. Given the transition bounds it sums the choices of early repairs, late repairs and next early labels over both block modes. The resulting charge is at most a! u! c! times `stepBlock`. [WaveEntry](../src/Uniform2754IncompleteWaveEntry.lean) proves `entryLe`. Summing the choices of incoming centers and oldest labels leaves the divisor k! in the slice and gives the unmarked bill.
+
+[WaveSparse](../src/Uniform2754IncompleteWaveSparse.lean) proves that every fixed repair with nonzero price contributes a monomial retained in the sparse list. This uses the upper bound by the full polynomial before filtering.
+
+[WaveBlockIndex](../src/Uniform2754IncompleteWaveBlockIndex.lean) sums indexed families across both the list and set coordinates of a block. [WaveBlockFee](../src/Uniform2754IncompleteWaveBlockFee.lean) applies this sum to labeled repairs and histories. [WaveEntryFee](../src/Uniform2754IncompleteWaveEntryFee.lean) proves `entryFeeLe` for both cuts. Given `EntryFits` for each record, the remaining price obligation fixes the block index, history, repair, both return sets and oldest set. The required continuation bound is `tailFee` for that index. Actual offers still need to supply these records, their continuation bound and the physical price comparison.
+
+#### Linked records and the terminal payment
+
+[WaveLeg](../src/Uniform2754IncompleteWaveLeg.lean) connects a stage, a repair and a transfer. The number of next late labels selects the penalty. [WaveLegSets](../src/Uniform2754IncompleteWaveLegSets.lean) recovers the next late set from the present late set, the late repairs, next early labels and two return sets. [WaveLegEntry](../src/Uniform2754IncompleteWaveLegEntry.lean) constructs `EntryFits` for every valid transfer with nonzero fixed repair price.
+
+[WaveLegBill](../src/Uniform2754IncompleteWaveLegBill.lean) proves the entry bill given a continuation bound for a fixed transfer. Zero prices can be omitted from this sum. [WaveLegNext](../src/Uniform2754IncompleteWaveLegNext.lean) proves the continuation bound at 28 using the block price at 32 with incoming centers fixed. [WaveLegSeed](../src/Uniform2754IncompleteWaveLegSeed.lean) applies the unpaid terminal estimate after 32.
+
+[WaveLegChain](../src/Uniform2754IncompleteWaveLegChain.lean) proves `Leg.bill28` and `Leg.bill32`. These bound the unmarked sum for a family of linked records with fixed early and late labels. They require valid stages and repairs, matching transfers, valid unpaid terminal entries and uniqueness up to terminal agreement. The physical task is to produce such records with coverage and to bound each offer charge by its record price. The data assumptions are `Terminal.Rates` and `SeedChecks`. The small numerical examples for the terminal normalization use synthetic values and leave all 435 actual seed comparisons deferred.
+
+#### Physical record coverage
+
+[WaveForced](../src/Uniform2754IncompleteWaveForced.lean) minimizes the terminal owner set subject to retaining every incoming center at 36. Every noncenter in that set belongs to a minimal terminal cover contained in it. [WaveForcedGuard](../src/Uniform2754IncompleteWaveForcedGuard.lean) transfers the four-label guard bound from this smaller cover. [WaveForcedParts](../src/Uniform2754IncompleteWaveForcedParts.lean) separates incoming centers from new arrivals before the first repair.
+
+[WaveUnpaid](../src/Uniform2754IncompleteWaveUnpaid.lean) and [WaveEnding](../src/Uniform2754IncompleteWaveEnding.lean) construct valid entries for both unpaid words with their actual comparison masks. The remaining labels are exactly the new guard labels. [WaveLastLeg](../src/Uniform2754IncompleteWaveLastLeg.lean) identifies incoming centers with the survivors at 32. [WaveFirstLeg](../src/Uniform2754IncompleteWaveFirstLeg.lean) links the earlier transfer to the next early and late sets.
+
+[WaveLegCover](../src/Uniform2754IncompleteWaveLegCover.lean) preserves repair weights in the image of each draw. [WaveLinked](../src/Uniform2754IncompleteWaveLinked.lean) proves `cover32` and `cover28`. Every regular draw has a finite family of matching records of total weight at least one. At 28 the choice of penalty may depend on the record already chosen at 32. The following construction turns the records into offers.
+
+#### Offers and price comparison
+
+[WaveCatalog](../src/Uniform2754IncompleteWaveCatalog.lean) takes the union of the finite families for regular draws and groups by owner and late sets. [WaveSnapshot](../src/Uniform2754IncompleteWaveSnapshot.lean) records the full target turns and each owner's relative site and turns from the cut, or from four steps later for a late owner. Relative positions use the canonical residue modulo 2049. Outside the owner set the role is blank. The rank test asks for a realizing draw with those data and the retained rank digits. It depends only on future ranks.
+
+[WaveDesign](../src/Uniform2754IncompleteWaveDesign.lean) and [WaveRoute](../src/Uniform2754IncompleteWaveRoute.lean) construct the covered offers for the two cuts. At 32 the itinerary stores the same transfer twice and charges its weight once. The terminal entries are trimmed to their repair roles. [WaveRouteBill](../src/Uniform2754IncompleteWaveRouteBill.lean) proves that agreement identifies the itinerary when both transfers are fixed.
+
+[WaveRefine](../src/Uniform2754IncompleteWaveRefine.lean) and [WavePay](../src/Uniform2754IncompleteWavePay.lean) reduce `PaysCut` to `Itinerary.Refinements`, monotone roots and the named checks. Fix one itinerary and the target bits up to 44. The sum of the unmarked offer amounts over any finite set of distinct realized shapes must be at most the itinerary price divided by 2^(44−B). The offer amounts already include the fractional repair weight. The following reduction removes the comparison masks.
+
+#### Rank factors and helper bits
+
+[WaveAligned](../src/Uniform2754IncompleteWaveAligned.lean) proves the observed masks on the active labels at each word. [WaveMaskFactor](../src/Uniform2754IncompleteWaveMaskFactor.lean) applies the independent rank columns and the mask marginal. [WaveRankBound](../src/Uniform2754IncompleteWaveRankBound.lean) bounds the probability of the offer test by its mask factors times the probability of the residual event on the final guard digits. This residual event still requires a physical realization.
+
+[WaveBitFee](../src/Uniform2754IncompleteWaveBitFee.lean) separates those mask factors and all fractional weights from the record price. [WaveBitBound](../src/Uniform2754IncompleteWaveBitBound.lean) proves `Itinerary.paysBits`. Its remaining proof premise `BitBound` asks for the sum over distinct physical shapes at fixed itinerary and target turns before 44. Each term is the helper bit probability times the residual guard probability divided by four. The named data assumptions include the rank alphabet matches for both cuts.
+
+[WaveEndLedger](../src/Uniform2754IncompleteWaveEndLedger.lean) merges the incoming centers with first arrivals for the terminal bit calculation. [WaveEndGuard](../src/Uniform2754IncompleteWaveEndGuard.lean) proves `endMean`, bounding the average terminal guard draw by the terminal bit price. The remaining physical bounds must connect realized shapes to this draw and pay the two earlier transfers.
+
+[WaveEndFit](../src/Uniform2754IncompleteWaveEndFit.lean) and [WaveEndGroup](../src/Uniform2754IncompleteWaveEndGroup.lean) place each realized terminal shape in the guard draw. [WaveEndDraw](../src/Uniform2754IncompleteWaveEndDraw.lean) bounds the sum over distinct terminal shapes with fixed guard digits and target turns through slot 43. The factor 1/4 accounts for the last two target bits.
+
+[WaveResidual](../src/Uniform2754IncompleteWaveResidual.lean) groups earlier shapes by a choice of terminal extension. [WaveBridge](../src/Uniform2754IncompleteWaveBridge.lean) averages over guard digits and proves `Itinerary.paysBridge` for cuts 28 and 32. The intermediate premise `BridgeBound` fixes the itinerary, target turns before 44 and one terminal shape. The total helper bit mass of distinct earlier snapshots extending to it must be bounded by its helper bit mass times the transfer fees, once at 32 and twice at 28. The named data checks are unchanged.
+
+[WaveMarginal](../src/Uniform2754IncompleteWaveMarginal.lean) bounds the mass of distinct shapes by a product of bounds on individual role sets. This requires no independence of the sets. [WaveSeparate](../src/Uniform2754IncompleteWaveSeparate.lean) proves `bridgeOfSingle`. The terminal shape supplies the last two target turns and the roles outside the selected set are blank. Hence it suffices to prove `SingleBound` by giving each selected label a bound on its distinct snapshot roles whose product fits the transfer and terminal fees.
+
+[WavePoint](../src/Uniform2754IncompleteWavePoint.lean) and [WaveSlipPoint](../src/Uniform2754IncompleteWaveSlipPoint.lean) factor each repair charge over its labels, using the actual set of returning labels. [WaveLegPoint](../src/Uniform2754IncompleteWaveLegPoint.lean) includes the ordinary runs and their return prices. [WavePathPoint](../src/Uniform2754IncompleteWavePathPoint.lean) proves that the product of `Itinerary.point` over the selected labels is exactly the path fee times terminal bit mass. The intermediate bound `RoleBound` asks for the sum of distinct snapshot roles of one label to fit this explicit price.
+
+[WaveRewind](../src/Uniform2754IncompleteWaveRewind.lean) proves uniqueness of the earlier offset for fixed intervening helper turns. [WavePadding](../src/Uniform2754IncompleteWavePadding.lean) sums over these turns and [WavePadCover](../src/Uniform2754IncompleteWavePadCover.lean) allows multiple possible later roles. [WaveReframe](../src/Uniform2754IncompleteWaveReframe.lean) transports a later role to the earlier target frame. [WaveUnspent](../src/Uniform2754IncompleteWaveUnspent.lean) uses these facts to bound the observations of a terminal label by its terminal bit mass. This suffices for a label with no earlier charge.
+
+#### Single uses and remaining labels
+
+[WaveArrival](../src/Uniform2754IncompleteWaveArrival.lean) and [WaveRunHead](../src/Uniform2754IncompleteWaveRunHead.lean) identify the ordinary contact position and prescribed turns from the run. [WaveRunMass](../src/Uniform2754IncompleteWaveRunMass.lean) sums the free suffix and earlier turns. [WaveShiftMass](../src/Uniform2754IncompleteWaveShiftMass.lean) and [WaveRunOnly](../src/Uniform2754IncompleteWaveRunOnly.lean) apply the result even when the ordinary contact is in the second word.
+
+[WaveSolo](../src/Uniform2754IncompleteWaveSolo.lean) and [WaveSoloRun](../src/Uniform2754IncompleteWaveSoloRun.lean) identify the exact prices in the single-use cases. [WaveRepeat](../src/Uniform2754IncompleteWaveRepeat.lean) proves `bridgeOfRemaining`. The open proof `RemainingBound` concerns a label used by a repair test or present in at least two of the selected parts (the word at 28 when present, the word at 32, and the terminal shape).
+
+[WaveTestRule](../src/Uniform2754IncompleteWaveTestRule.lean) transports a predicate on repair tests through the policy and its selected lists. [WaveTestData](../src/Uniform2754IncompleteWaveTestData.lean) and [WaveRated](../src/Uniform2754IncompleteWaveRated.lean) prove that tests come from a failed slot with the actual class weights and generation limits. An inner test also requires the good flag and a slot before the fourth. [WavePick](../src/Uniform2754IncompleteWavePick.lean) associates a selected label with a test, preserving its price and early or late class.
+
+[WaveSilent](../src/Uniform2754IncompleteWaveSilent.lean) proves that the generation-zero inner position with no ordinary arrival forces a helper turn. [WaveMarker](../src/Uniform2754IncompleteWaveMarker.lean) normalizes the offset even when it wraps around the ring. [WaveMarkMass](../src/Uniform2754IncompleteWaveMarkMass.lean) bounds the sum over free turns at a fixed position by one, or by one half when the turn is prescribed. [WaveMassCases](../src/Uniform2754IncompleteWaveMassCases.lean) combines bounds over possibly overlapping alternatives.
+
+[WaveGrid](../src/Uniform2754IncompleteWaveGrid.lean) maps both earlier endpoints and the interior to a single integer interval of the stated size. [WaveBandMass](../src/Uniform2754IncompleteWaveBandMass.lean) sums over this interval, and [WaveCentralMass](../src/Uniform2754IncompleteWaveCentralMass.lean) handles the central tests. [WavePickPrice](../src/Uniform2754IncompleteWavePickPrice.lean) identifies the selected test price and snapshot time within the transfer.
+
+[WaveTestMass](../src/Uniform2754IncompleteWaveTestMass.lean) proves the no-return price bound, and [WaveTestSnap](../src/Uniform2754IncompleteWaveTestSnap.lean) identifies the observations covered by the test. [WaveRepairOnly](../src/Uniform2754IncompleteWaveRepairOnly.lean) and [WaveRepairSolo](../src/Uniform2754IncompleteWaveRepairSolo.lean) transport this bound to the itinerary. [WavePaired](../src/Uniform2754IncompleteWavePaired.lean) reduces the estimate to labels appearing in at least two selected parts.
+
+#### Continuous runs and returns
+
+[WaveSurvivor](../src/Uniform2754IncompleteWaveSurvivor.lean) proves that a surviving run with a fixed tail costs its bit price times the tail mass. [WaveLastSurvivor](../src/Uniform2754IncompleteWaveLastSurvivor.lean) identifies this tail at 36 with the terminal center. [WaveTailView](../src/Uniform2754IncompleteWaveTailView.lean) projects an itinerary at 28 to one at 32. [WaveFirstSurvivor](../src/Uniform2754IncompleteWaveFirstSurvivor.lean) groups observations by this projected role and [WaveSkip](../src/Uniform2754IncompleteWaveSkip.lean) covers labels absent from the first word.
+
+[WaveReturnOnly](../src/Uniform2754IncompleteWaveReturnOnly.lean) proves `bridgeOfReturns`. The intermediate bound `ReturnBound` fixes one label used in the first word of the itinerary and selected again in the later class Z of that transfer. Its distinct observed roles must fit its point price. The proof at 28 uses the result at 32. This reduction introduces no new table checks.
+
+[WaveLanding](../src/Uniform2754IncompleteWaveLanding.lean) and [WaveAnchor](../src/Uniform2754IncompleteWaveAnchor.lean) retain the actual date and position of a later contact. [WaveTrueBand](../src/Uniform2754IncompleteWaveTrueBand.lean) and [WaveLatePrice](../src/Uniform2754IncompleteWaveLatePrice.lean) charge late markers at their actual generation. [WaveEndTarget](../src/Uniform2754IncompleteWaveEndTarget.lean) proves that fresh terminal roles land in the alternate band. [WaveTailPrice](../src/Uniform2754IncompleteWaveTailPrice.lean) covers all late roles of the second word, including names first seen in the terminal shape.
+
+[WaveOneBack](../src/Uniform2754IncompleteWaveOneBack.lean) and [WaveChainBack](../src/Uniform2754IncompleteWaveChainBack.lean) prove `bridgeOfLegs`. The intermediate bound `Leg.OneBack` fixes the later position, suffix bits and full target turns for one transfer. The earlier roles must have total mass at most the single-label transfer price times the fixed later role mass. [WaveNine](../src/Uniform2754IncompleteWaveNine.lean) rules out a gap of fewer than nine turns after an ordinary departure within two sites of the target.
+
+[WaveFiberRead](../src/Uniform2754IncompleteWaveFiberRead.lean) counts possible earlier bit strings for a fixed later site. The starts in a single residue class have relative mass at most ⌈2^m / 2049⌉ / 2^m after m turns. [WaveOrdinaryBack](../src/Uniform2754IncompleteWaveOrdinaryBack.lean) and [WaveReturnPrice](../src/Uniform2754IncompleteWaveReturnPrice.lean) use the nine-turn gap to charge at most 1/512 times the run price and later mass.
+
+[WaveMarkGap](../src/Uniform2754IncompleteWaveMarkGap.lean) proves the corresponding gap for repair markers. At exactly nine turns only coordinate zero can return. [WaveGridSpan](../src/Uniform2754IncompleteWaveGridSpan.lean) separates the endpoints at generation d−1 from the interior at generation d. [WaveGroupBack](../src/Uniform2754IncompleteWaveGroupBack.lean) counts consecutive starts together. [WaveWidthPrice](../src/Uniform2754IncompleteWaveWidthPrice.lean) bounds the combined price by 3 · 2^d / 2048.
+
+[WaveTestBack](../src/Uniform2754IncompleteWaveTestBack.lean) proves the return bound for central and band tests. [WaveRepairBack](../src/Uniform2754IncompleteWaveRepairBack.lean) identifies the observed marker for a selected repair label. [WavePaid](../src/Uniform2754IncompleteWavePaid.lean) combines these proofs to give `paysWave` at cuts 28 and 32 for n ≤ 28, monotone upper roots and the named data checks below.
+
+#### Alternative with fixed owners
+
+This alternative is independent of `paysWave`.
+
+[WaveCover](../src/Uniform2754IncompleteWaveCover.lean) proves `fixedOfAllocation` for an allowed early cut with at most 28 labels, monotone upper roots and the scalar checks below. The remaining physical task is to build an `Allocation` for each nonempty selected set S. For a shape e, its selection probability may be split across several late sets L ⊆ S. Each label of L must have first lag at least four. With I = |S|−|L| and J = |L|, the sum for L of the allocated weights times target and helper bit probabilities must be at most I! J! times the sum of the exact fold divided by k! over states with k+a = I and u+c+d = J.
+
+* [WaveCharge](../src/Uniform2754IncompleteWaveCharge.lean) bounds the site and marker products by charging offsets zero and four. The allocation is independent of the marked subset.
+* [WaveCounts](../src/Uniform2754IncompleteWaveCounts.lean) and [WavePool](../src/Uniform2754IncompleteWavePool.lean) count late sets containing j of the r marked labels. The ordering factors yield r! (I+J−r)! times the product of the two binomial coefficients in the wave entry.
+* [WaveMass](../src/Uniform2754IncompleteWaveMass.lean) sums over the states. [WaveRaw](../src/Uniform2754IncompleteWaveRaw.lean) lifts the grouped price comparisons through that sum to both chord endpoints.
+
+[WaveMasks](../src/Uniform2754IncompleteWaveMasks.lean) and [WaveProjection](../src/Uniform2754IncompleteWaveProjection.lean) retain the guard draw and the comparison columns at 28, 32, 36 and 40. At cut 32 the column at 28 is unrestricted. [WaveAverage](../src/Uniform2754IncompleteWaveAverage.lean) turns a fractional cover for each mask outcome into an allocation by averaging.
+
+[WaveChain](../src/Uniform2754IncompleteWaveChain.lean) proves that it suffices to use `shortBill`. Each transition draws all L reused names from a single class of size y+L and retains y. Its ordering factor is (y+L)! / y!. [WaveSlice](../src/Uniform2754IncompleteWaveSlice.lean) includes the corresponding entry states in the full sum. Showing that the physical choices satisfy these restrictions remains part of constructing the cover.
+
+## All five cuts
+
+[WaveAllCuts](../src/Uniform2754IncompleteWaveAllCuts.lean) proves `CutChecks.pays`. For t ≤ 28 it supplies `PaysCut` for every allowed cut. The route selects `paysWave` at 28 and 32 and `fixedTerminal` at 36, 40 and 44. The hypotheses in `CutChecks` are monotonicity of the upper roots and the named checks on roots, repair fees, seed words and code tables.
+
 ## Open proof work
 
-Cuts 28 and 32 still need their wave comparison. The prefix covers, their degree bounds, and the path estimate also remain open.
+The prefix covers, their degree bounds and the path estimate remain open.
 
 ## Deferred data checks
 
@@ -46,6 +170,18 @@ Cuts 28 and 32 still need their wave comparison. The prefix covers, their degree
 Use the representative with a or i zero. No extra guard comparisons are needed. The Python checks are development tests. Kernel evaluation of these inequalities remains deferred.
 
 [StoredRow](../src/Uniform2754IncompleteStoredRow.lean) proves `storedBudget` assuming Paid, the stored data certificates and the total bound on the stored quote. Stored upper bounds apply after the comparison to the exact fold. A larger stored value on the right of the assignment comparison would leave Paid unproved.
+
+### Wave prices
+
+[WaveRound](../src/Uniform2754IncompleteWaveRound.lean) takes **1,620 grouped power comparisons** for degrees r from 2 through 28, differences d from 1 through 4 and marked late counts j from 1 through r. It also takes **27 unit equalities** for the same degrees. Cases d = 0 or j = 0 follow in Lean. These inputs remain deferred.
+
+The shared grid uses denominator 2^128−59 for eighth roots of arguments at most one. With 2^128−1, multiplying individually rounded prices exceeded the single rounded endpoint in 13 cases at degree eight. The [wave check](../tools/incomplete_wave_round_check.py) and [terminal check](../tools/incomplete_terminal_round_check.py) both pass with the revised denominator. The grid monotonicity proof still applies.
+
+### Virtual seed
+
+[WaveSeed](../src/Uniform2754IncompleteWaveSeed.lean) names `SeedChecks`. For all k,h with k+h ≤ 28 compare the unmarked terminal value starting with k specified centers and h further labels to `virt k h`. Both words use unpaid incoming centers, unit prices and `repairPrice`. There are **435 rational comparisons**, shared across rows. [WaveZero](../src/Uniform2754IncompleteWaveZero.lean) removes dependence on marked prices. [TerminalChainBill](../src/Uniform2754IncompleteTerminalChainBill.lean) allows the first word to start with an arbitrary disjoint set of centers.
+
+The [Python test](../tools/incomplete_wave_seed_check.py) checks the single-label mask weights, signed repair coefficients, factorial factors and denominator exponents. It does not evaluate the full 435 comparisons. Those kernel checks remain deferred.
 
 ### Rank words
 

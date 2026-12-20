@@ -1,4 +1,6 @@
-import Mathlib.Tactic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired
 open Finset
 set_option maxHeartbeats 900000

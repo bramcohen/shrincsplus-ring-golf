@@ -1,4 +1,5 @@
 import Routes
+import Mathlib.Data.Nat.ModEq
 import Whole
 open LocalComparison Whole2049 ShrincsGolfCandidate.CodeW
 namespace Divergence

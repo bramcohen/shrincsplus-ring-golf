@@ -5,7 +5,7 @@ from functools import lru_cache
 
 @lru_cache(maxsize=None)
 def up(n, x):
-    s = 2**192 if n != 8 else (2**128-1 if x <= 1 else 2**64)
+    s = 2**192 if n != 8 else (2**128-59 if x <= 1 else 2**64)
     a,b = 0,512*s
     rhs = x.numerator*s**n
     while a+1<b:

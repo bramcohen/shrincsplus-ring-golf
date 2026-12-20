@@ -1,4 +1,6 @@
 import Coupling
+import Mathlib.Data.Vector.Basic
+import Mathlib.SetTheory.Cardinal.Finite
 
 open Coupling LocalComparison
 namespace ContactCount

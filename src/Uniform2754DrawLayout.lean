@@ -1,4 +1,5 @@
 import Uniform2754DrawDigest
+import Mathlib.Tactic.Ring
 import Uniform2754DrawMap
 import Alias29Masks
 namespace Alias29.U2754.Digest
