@@ -2629,6 +2629,7 @@ globs = [
   "Uniform2754CarrierMoments",
   "Uniform2754CarrierPacked",
   "Uniform2754CarrierPackedRoll",
+  "Uniform2754CarrierPairs",
   "Uniform2754CarrierPartition",
   "Uniform2754CarrierPinClassM",
   "Uniform2754CarrierPlan",
