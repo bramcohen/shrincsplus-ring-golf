@@ -20,6 +20,9 @@ structure Bounds (s : Table) (k v : ℚ) (env : C → ℚ) : Prop where
   cap : v + s.bg ≤ s.cap
   bg : ∀ i, env i ≤ s.near i + s.bg
 
+def Allowed (x t : C) (busy : Bool) (i : C) (b : Bool) : Prop :=
+  Possible x True i b ∧ (busy = false → i ∈ Anchor.child t → b = false)
+
 structure Miss (k v : ℚ) (env : C → ℚ) (x t : C) (busy : Bool) where
   a : Arc.Model
   p : Prices
@@ -28,8 +31,8 @@ structure Miss (k v : ℚ) (env : C → ℚ) (x t : C) (busy : Bool) where
   credit : if busy then Arc.Busy a p ∧ Arc.Covers a x else Arc.Quiet a p t
   corr : (∏ i, a.s.boost i) * a.s.q^2049 ≤ p.M
   size : a.s.bad.card ≤ 247
-  cover : ∀ i b n m, Possible x True i (b || decide (i ∈ pair x)) →
-    Possible x True (i+1) n → Possible x True (i+1+1) m →
+  cover : ∀ i b n m, Allowed x t busy i (b || decide (i ∈ pair x)) →
+    Allowed x t busy (i+1) n → Allowed x t busy (i+1+1) m →
     a.s.allow i b (decide (i ∈ pair x)) n m
 
 structure Met (k v : ℚ) (env : C → ℚ) {x t : C} {a : Anchor.Arcs x}

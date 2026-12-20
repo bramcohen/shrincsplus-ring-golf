@@ -67,11 +67,26 @@ theorem sliceStep_K0_local {k v : ℚ} {env : C → ℚ} (hk : 0 ≤ k)
       · exact hgap.1
       · exact hgap.2.1
       · exact hgap.2.2
+    have allowed (i : C) : Date.Local.Allowed x t (decide (Arc.hit K R t)) i
+        (decide (i ∈ K ∪ R)) := by
+      refine ⟨poss i,?_⟩
+      intro hb hi
+      have hh := decide_eq_false_iff_not.mp hb
+      apply decide_eq_false
+      intro hz
+      apply hh
+      simp only [Anchor.child,mem_insert,mem_singleton] at hi
+      unfold Arc.hit Dense.Hit
+      rcases hi with rfl|rfl|rfl|rfl
+      · exact .inl hz
+      · exact .inr (.inl hz)
+      · exact .inr (.inr (.inl hz))
+      · exact .inr (.inr (.inr hz))
     have fit : Fits s K R := by
       intro i
       refine ⟨?_,rfl,rfl,rfl⟩
-      apply d.cover i _ _ _ _ (poss _) (poss _)
-      simpa [K,x,R] using poss i
+      apply d.cover i _ _ _ _ (allowed _) (allowed _)
+      simpa [K,x,R] using allowed i
     have hr : R.card = 2 := card_pair (by
       intro h
       have : (2:C) = 0 := add_eq_left.mp h.symm
