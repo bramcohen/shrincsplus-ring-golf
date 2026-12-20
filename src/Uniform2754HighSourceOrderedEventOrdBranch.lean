@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 /-!
 Step 3 of the pins-only plan: the abstract branching sum (danieljperry-c1).  DRAFT, checked standalone (not built in the chain).
 No `sorry`.  Additive, new names.  Mathlib only.
