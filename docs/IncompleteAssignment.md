@@ -78,7 +78,15 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 
 [WaveUnpaid](../src/Uniform2754IncompleteWaveUnpaid.lean) and [WaveEnding](../src/Uniform2754IncompleteWaveEnding.lean) construct valid entries for both unpaid words with their actual comparison masks. The remaining labels are exactly the new guard labels. [WaveLastLeg](../src/Uniform2754IncompleteWaveLastLeg.lean) identifies incoming centers with the survivors at 32. [WaveFirstLeg](../src/Uniform2754IncompleteWaveFirstLeg.lean) links the earlier transfer to the next early and late sets.
 
-[WaveLegCover](../src/Uniform2754IncompleteWaveLegCover.lean) preserves repair weights in the image of each draw. [WaveLinked](../src/Uniform2754IncompleteWaveLinked.lean) proves `cover32` and `cover28`. Every regular draw has a finite family of matching records of total weight at least one. At 28 the choice of penalty may depend on the record already chosen at 32. Constructing offers from these records and bounding the total price of their physical refinements are still open.
+[WaveLegCover](../src/Uniform2754IncompleteWaveLegCover.lean) preserves repair weights in the image of each draw. [WaveLinked](../src/Uniform2754IncompleteWaveLinked.lean) proves `cover32` and `cover28`. Every regular draw has a finite family of matching records of total weight at least one. At 28 the choice of penalty may depend on the record already chosen at 32. The following construction turns the records into offers.
+
+#### Offers and remaining price comparison
+
+[WaveCatalog](../src/Uniform2754IncompleteWaveCatalog.lean) takes the union of the finite families for regular draws and groups by owner and late sets. [WaveSnapshot](../src/Uniform2754IncompleteWaveSnapshot.lean) records the full target turns and each owner's relative site and turns from the cut, or from four steps later for a late owner. Relative positions use the canonical residue modulo 2049. Outside the owner set the role is blank. The rank test asks for a realizing draw with those data and the retained rank digits. It depends only on future ranks.
+
+[WaveDesign](../src/Uniform2754IncompleteWaveDesign.lean) and [WaveRoute](../src/Uniform2754IncompleteWaveRoute.lean) construct the covered offers for the two cuts. At 32 the itinerary stores the same transfer twice and charges its weight once. The terminal entries are trimmed to their repair roles. [WaveRouteBill](../src/Uniform2754IncompleteWaveRouteBill.lean) proves that agreement identifies the itinerary when both transfers are fixed.
+
+[WaveRefine](../src/Uniform2754IncompleteWaveRefine.lean) and [WavePay](../src/Uniform2754IncompleteWavePay.lean) reduce `PaysCut` to `Itinerary.Refinements`, monotone roots and the named checks. Fix one itinerary and the target bits up to 44. The sum of the unmarked offer amounts over any finite set of distinct realized shapes must be at most the itinerary price divided by 2^(44−B). The offer amounts already include the fractional repair weight. The physical comparison still needs the rank law and the bounds for label positions, returns and guard refinements.
 
 #### Alternative with fixed owners
 
