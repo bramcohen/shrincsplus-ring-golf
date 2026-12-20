@@ -7065,6 +7065,7 @@ globs = [
   "Uniform2754ImagesUnconditional",
   "Uniform2754ImagesVisit",
   "Uniform2754ImagesWalk",
+  "Uniform2754IncompleteAnchor",
   "Uniform2754IncompleteBlockFold",
   "Uniform2754IncompleteCap",
   "Uniform2754IncompleteCapLink",
