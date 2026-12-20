@@ -6565,6 +6565,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdRunGas4",
   "Uniform2754HighSourceOrderedEventOrdRunGas5",
   "Uniform2754HighSourceOrderedEventOrdRunGas6",
+  "Uniform2754HighSourceOrderedEventOrdRunGas7",
   "Uniform2754HighSourceOrderedEventOrdRunGasKap",
   "Uniform2754HighSourceOrderedEventOrdRunGasPot",
   "Uniform2754HighSourceOrderedEventOrdRunKidsEq",
