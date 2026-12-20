@@ -1,4 +1,5 @@
 import Alias29SaturateNat
+import Mathlib.Tactic.IntervalCases
 namespace Short2755.Primary.RootGame.Alias29.Saturate
 open Finset
 set_option maxHeartbeats 2400000

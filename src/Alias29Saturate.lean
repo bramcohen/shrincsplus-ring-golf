@@ -1,5 +1,6 @@
-import Mathlib.Tactic
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.Ring
 namespace Short2755.Primary.RootGame.Alias29.Saturate
 open Finset
 set_option maxHeartbeats 1800000
