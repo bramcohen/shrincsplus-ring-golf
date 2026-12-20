@@ -257,9 +257,17 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [PrefixAreaTable](../src/Uniform2754IncompletePrefixAreaTable.lean) sums the explicit tilted rate over S for each required marker degree. Its proof uses nonnegativity of the rate to include unrepresented outlines.
 
+### Enumerating both sides of the gap
+
+[PrefixPaidEnumeration](../src/Uniform2754IncompletePrefixPaidEnumeration.lean) instantiates the finite cover in `paidOfTables`. Choose a minimum level m between zero and the smaller of five and 11−(4+k)−t, with natural subtraction. [PrefixMinAge](../src/Uniform2754IncompletePrefixMinAge.lean) proves that all actual marks meet this cutoff.
+
+[PrefixEnumerate](../src/Uniform2754IncompletePrefixEnumerate.lean) ranges over gap starts from zero through 2048−L. Enumerate a left trail with gap L−1 and a reflected right trail with gap L. Their combined length is at most q+2. [PrefixTwoReturns](../src/Uniform2754IncompletePrefixTwoReturns.lean) proves this length bound by showing that there can be at most one repeated mark on each side of the midpoint. Enumerate sets of zero, one or two level-ten returns. Keep legal matches with at most q distinct helpers. [PrefixReturnCode](../src/Uniform2754IncompletePrefixReturnCode.lean) reconstructs the order, degree and return exponent from the route and return set.
+
+[PrefixReplayTotal](../src/Uniform2754IncompletePrefixReplayTotal.lean) bounds a nonnegative outline sum by the sum over starts of products of two side prices. It requires a bound on the combined cost of all return sets for each pair of trails. Each side price is a backward recurrence over the previous and current endpoints with q+2 steps available. The right side may use the full step bound by monotonicity. This is a proof of an upper bound. It does not evaluate the full enumeration or certify the stored side prices.
+
 ## Open proof work
 
-Connect the outline ceilings to the primary side sums and prove the average stopped moment bounds. Construct a finite cover of realized outlines from the two gap sides and their repeated marks. Supply the forest index maps and marker checks, and establish the required suffix checks.
+Bound the sum over legal return sets by the stored side factors for each price family. Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the forest index maps and marker checks, and establish the required suffix checks.
 
 ## Deferred data checks
 
