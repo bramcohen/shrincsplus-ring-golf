@@ -36,8 +36,27 @@ Start with `GapPoolWeights.lean`, `GapPoolPricing.lean`,
 `GapPoolRoute.lean` and `Walk.routed` in `GapPoolGrid.lean`.
 Use `Fold.md`, `Integer.py`, `Packed.md` and `PackedDelivered.lean` to
 trace the rates, packed inputs and endpoint products to the geometry.
-Verify coverage of the tail starting at length 58 against `kept` and
-the actual `Fin 63` indexing before using the forecast's slot 64.
+
+### Kept indices and long windows
+
+Generate menus by testing every index against `kept n j`. Length is
+`i.val+1`. A cutoff at the largest retained length can include holes.
+For example, the preliminary enumeration for n = 29 at both j = 0
+and j = 1 retains lengths 1 through 31 and 33 through 34, omitting 32.
+Check the membership tests in Lean before using this enumeration.
+
+For each retained length from 58 through 63, G must supply a separate
+menu. At zero, P sums the corresponding y values. On later dates,
+`Weights.gather` sums `W.tail i t` over all kept indices for each
+tilt t. A common tilt can share the calculation of the fee. The total
+still includes every retained coefficient.
+
+`FoldPrice.py` puts a single occupancy charge starting at length 58
+in forecast slot 64. That slot has no corresponding `Fin 63` index.
+First compare the sum of the individual menu prices with the available
+budget. To use a single charge directly for the union of long events,
+one would need to prove that it covers their summed occurrence costs
+and provide an alternative to the per-index step in `sharedInvoice.paid`.
 
 ## P — Exact prefix and row budgets
 
