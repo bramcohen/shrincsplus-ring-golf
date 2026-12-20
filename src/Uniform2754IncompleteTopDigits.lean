@@ -10,7 +10,7 @@ truncates packed numbers, multiplies them by scalars, and uses two closed forms:
 * `dg_div_pow`, `dg_mod_pow`: digits of a quotient by a power of the base and of a remainder.
 * `dg_pow_self`: the digits of a power of the base.
 * `sum_scalar_val`, `dg_sum_scalar`: digits of a sum of scalar multiples, when no digit carries.
-* `dg_binom`: digit `r` of `(1 + 8 · 2^w)^n` is `C(n, r) 8^r`, so that one power holds every
+* `dg_binom`: digit `r` of `(1 + c · 2^w)^n` is `C(n, r) c^r`, so that one power holds every
   return count of a word at once.
 * `conv_reflect`: a convolution against a reversed sequence is a correlation,
   `Σ_r f (t + r) g r`.  The fold contracts the reused names of a monomial against the names of
@@ -68,28 +68,29 @@ theorem dg_sum_scalar {ι : Type} (w n : ℕ) (s : Finset ι) (c B : ι → ℕ)
   exact dg_val w _ n hX (fun i hi => sum_eq_zero fun k hk => by
     rw [dg_zero_of_lt w _ n i (hB k hk) hi, mul_zero]) l
 
-theorem choose_mul_le (n r : ℕ) : n.choose r * 8 ^ r ≤ 9 ^ n := by
+/-- One term of the binomial expansion of `(c + 1)^n`. -/
+theorem choose_mul_le (c n r : ℕ) : n.choose r * c ^ r ≤ (c + 1) ^ n := by
   by_cases h : r ≤ n
-  · have e : (9 : ℕ) ^ n = ∑ m ∈ range (n + 1), n.choose m * 8 ^ m := by
-      have := add_pow (8 : ℕ) 1 n
+  · have e : (c + 1) ^ n = ∑ m ∈ range (n + 1), n.choose m * c ^ m := by
+      have := add_pow c 1 n
       simp only [one_pow, mul_one, Nat.cast_id] at this
-      rw [show (9 : ℕ) = 8 + 1 by norm_num, this]
+      rw [this]
       exact sum_congr rfl fun m _ => mul_comm _ _
     rw [e]
-    exact single_le_sum (f := fun m => n.choose m * 8 ^ m) (fun _ _ => Nat.zero_le _)
+    exact single_le_sum (f := fun m => n.choose m * c ^ m) (fun _ _ => Nat.zero_le _)
       (mem_range.mpr (Nat.lt_succ_of_le h))
   · rw [Nat.choose_eq_zero_of_lt (by omega), zero_mul]; positivity
 
 /-- **The returns of a word as one power.** -/
-theorem dg_binom (w n r : ℕ) (h : 9 ^ n < 2 ^ w) :
-    dg w ((1 + 8 * 2 ^ w) ^ n) r = n.choose r * 8 ^ r := by
-  have e : (1 + 8 * 2 ^ w) ^ n = val w (fun m => n.choose m * 8 ^ m) (n + 1) := by
+theorem dg_binom (w c n r : ℕ) (h : (c + 1) ^ n < 2 ^ w) :
+    dg w ((1 + c * 2 ^ w) ^ n) r = n.choose r * c ^ r := by
+  have e : (1 + c * 2 ^ w) ^ n = val w (fun m => n.choose m * c ^ m) (n + 1) := by
     rw [add_comm, add_pow]
     unfold val
     refine sum_congr rfl fun m _ => ?_
     rw [one_pow, mul_one, mul_pow, Nat.cast_id, ← pow_mul]; ring
   rw [e]
-  exact dg_val w _ (n + 1) (fun i => lt_of_le_of_lt (choose_mul_le n i) h)
+  exact dg_val w _ (n + 1) (fun i => lt_of_le_of_lt (choose_mul_le c n i) h)
     (fun i hi => by rw [Nat.choose_eq_zero_of_lt (by omega), zero_mul]) r
 
 /-- **Correlation.**  Convolving with a reversed sequence contracts `f` at shift `t` against `g`. -/

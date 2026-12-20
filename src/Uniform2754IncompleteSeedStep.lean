@@ -9,7 +9,7 @@ the two oldest windows.  On such a vector the reuse step of a block keeps a sing
 of the other windows vanish.
 
 `groupValue_seed` then bounds one penalty group of a merging block of capacity 29 and return fee
-`1/256` on the seed by the natural-number sum `IncompleteTopEval.KN` over a fixed denominator,
+`rho / 2^11` on the seed by the natural-number sum `IncompleteTopEval.KN` over a fixed denominator,
 given three bounds by numerators: the seed (`Vs` over `2^FV`, with the ordering `h!` and the scale
 `2^(11 h)`), the word table (`wq` over `2^FW`) and the slot polynomials (`Bnd`, the digits of the
 mask tables).  Nothing here is data.
@@ -90,12 +90,12 @@ theorem returns_seed_zero (B : Block) (g : Group) (virt : ℕ → ℕ → ℚ≥
 
 /-! ### One term, in numerators -/
 
-theorem term_bound (virt word mp : ℚ≥0) (vsn wn mdn c y l r : ℕ) (hy : y ≤ 29)
+theorem term_bound (virt word mp : ℚ≥0) (rho vsn wn mdn c y l r : ℕ) (hy : y ≤ 29)
     (hv : virt * ((y + l + r).factorial : ℚ≥0) ≤ (vsn : ℚ≥0) * 2 ^ (11 * (y + l + r)) / 2 ^ FV)
     (hw : word ≤ (wn : ℚ≥0) / 2 ^ FW) (hm : mp ≤ (mdn : ℚ≥0) / (2 ^ D * 2 ^ (11 * l))) :
     word * (virt * (((l + r).factorial * (y + l + r).choose (l + r) : ℕ) : ℚ≥0)
-        * (((c : ℕ) : ℚ≥0) * (2⁻¹ ^ 8) ^ r)) * mp
-      ≤ ((wn * (vsn * (c * 8 ^ r)) * mdn * wt y : ℕ) : ℚ≥0)
+        * (((c : ℕ) : ℚ≥0) * ((rho : ℚ≥0) / 2 ^ 11) ^ r)) * mp
+      ≤ ((wn * (vsn * (c * rho ^ r)) * mdn * wt y : ℕ) : ℚ≥0)
           / ((Nat.factorial 29 : ℚ≥0) * 2 ^ (FV + FW + D)) := by
   have hy0 : (y.factorial : ℚ≥0) ≠ 0 := by exact_mod_cast y.factorial_ne_zero
   have h29 : ((Nat.factorial 29 : ℕ) : ℚ≥0) ≠ 0 := by exact_mod_cast (Nat.factorial_ne_zero 29)
@@ -111,13 +111,14 @@ theorem term_bound (virt word mp : ℚ≥0) (vsn wn mdn c y l r : ℕ) (hy : y �
     unfold wt
     rw [Nat.cast_mul, Nat.cast_div (Nat.factorial_dvd_factorial hy) hy0]
     norm_cast
-  have e2 : (2 : ℚ≥0) ^ (11 * (y + l + r)) = 2 ^ (11 * y) * 2 ^ (11 * l) * (2 ^ 8) ^ r * 8 ^ r := by
-    rw [show (8 : ℚ≥0) = 2 ^ 3 by norm_num, ← pow_mul, ← pow_mul, ← pow_add, ← pow_add, ← pow_add]
+  have e2 : (2 : ℚ≥0) ^ (11 * (y + l + r)) = 2 ^ (11 * y) * 2 ^ (11 * l) * (2 ^ 11) ^ r := by
+    rw [← pow_mul, ← pow_add, ← pow_add]
     congr 1; ring
-  have e3 : ((2 : ℚ≥0)⁻¹ ^ 8) ^ r = ((2 ^ 8) ^ r)⁻¹ := by rw [inv_pow, inv_pow]
-  set K : ℚ≥0 := ((c : ℕ) : ℚ≥0) * ((2 ^ 8) ^ r)⁻¹ / (y.factorial : ℚ≥0) with hK
+  have e3 : ((rho : ℚ≥0) / 2 ^ 11) ^ r = (rho : ℚ≥0) ^ r * ((2 ^ 11) ^ r)⁻¹ := by
+    rw [div_pow, div_eq_mul_inv]
+  set K : ℚ≥0 := ((c : ℕ) : ℚ≥0) * ((rho : ℚ≥0) ^ r * ((2 ^ 11) ^ r)⁻¹) / (y.factorial : ℚ≥0) with hK
   calc word * (virt * (((l + r).factorial * (y + l + r).choose (l + r) : ℕ) : ℚ≥0)
-          * (((c : ℕ) : ℚ≥0) * (2⁻¹ ^ 8) ^ r)) * mp
+          * (((c : ℕ) : ℚ≥0) * ((rho : ℚ≥0) / 2 ^ 11) ^ r)) * mp
       = virt * ((y + l + r).factorial : ℚ≥0) * word * mp * K := by
         rw [hfac, e3, hK]; field_simp
     _ ≤ (vsn : ℚ≥0) * 2 ^ (11 * (y + l + r)) / 2 ^ FV * ((wn : ℚ≥0) / 2 ^ FW)
@@ -139,7 +140,7 @@ def grp (lo hi : ℕ) (P : Bool → ℕ → ℕ → SPoly) : Group := ⟨lo, hi,
 
 section Grp
 
-variable (B : Block) (hcap : B.cap = 29) (hret : B.ret = 2⁻¹ ^ 8) (hmerge : B.merge = true)
+variable (B : Block) (hcap : B.cap = 29) (rho : ℕ) (hret : B.ret = (rho : ℚ≥0) / 2 ^ 11) (hmerge : B.merge = true)
   (lo hi : ℕ) (P : Bool → ℕ → ℕ → SPoly) (virt : ℕ → ℕ → ℚ≥0) (Vs : List (List ℕ))
   (MT : Bool → List (List P2)) (s : Cut) (Wk : Bool → List (List (List ℕ)))
   (hv : ∀ i h, i + h ≤ 29 → virt i h * (h.factorial : ℚ≥0) ≤ (look Vs i h : ℚ≥0) * 2 ^ (11 * h) / 2 ^ FV)
@@ -155,14 +156,14 @@ theorem ir_le (good : Bool) (a m j l e y i r : ℕ) (ha : a ≤ 29) (hka : s.k �
         * P good m a j l e
       ≤ ((wq s.k Wk good a m i
           * (if lo ≤ y + l + r ∧ y + l + r ≤ hi ∧ i + (y + l + r) ≤ 29 then
-              look Vs i (y + l + r) * binF (a - i) r else 0)
+              look Vs i (y + l + r) * binF rho (a - i) r else 0)
           * dg W (look (tabAt (MT good) a m) j e) l * wt y : ℕ) : ℚ≥0) / Dn := by
   rw [contract_seed, hcap, hret]
   by_cases hc : lo ≤ y + l + r ∧ y + l + r ≤ hi ∧ i + (y + l + r) ≤ 29
   · rw [if_pos hc, if_pos ⟨rfl, rfl, by show lo ≤ y + (l + r); omega, by show y + (l + r) ≤ hi; omega, by omega⟩,
       ← add_assoc]
     unfold binF Dn
-    exact term_bound _ _ _ _ _ _ _ y l r hy (hv i (y + l + r) hc.2.2) (hw good a m i hka ha hm hia)
+    exact term_bound _ _ _ rho _ _ _ _ y l r hy (hv i (y + l + r) hc.2.2) (hw good a m i hka ha hm hia)
       (hP good a ha m hm j hj l hl e he)
   · rw [if_neg hc, if_neg (fun h => hc ⟨by have := h.2.2.1; change lo ≤ y + (l + r) at this; omega,
       by have := h.2.2.2.1; change y + (l + r) ≤ hi at this; omega, by have := h.2.2.2.2; omega⟩)]
@@ -173,14 +174,14 @@ theorem i_le (good : Bool) (a m j l e y : ℕ) (ha : a ≤ 29) (hka : s.k ≤ a)
     (hj : j ≤ 29 - a) (hl : l ≤ 29) (he : e ≤ 29) (hy : y ≤ 29) :
     (∑ i ∈ range (a + 1), B.word good m s.k (a - s.k) i * returns B (grp lo hi P) (seed virt) a l i 0 y 0)
         * P good m a j l e
-      ≤ (((∑ i ∈ range (a + 1), wq s.k Wk good a m i * retN lo hi Vs a i l y)
+      ≤ (((∑ i ∈ range (a + 1), wq s.k Wk good a m i * retN rho lo hi Vs a i l y)
           * dg W (look (tabAt (MT good) a m) j e) l * wt y : ℕ) : ℚ≥0) / Dn := by
-  have e1 : (∑ i ∈ range (a + 1), wq s.k Wk good a m i * retN lo hi Vs a i l y)
+  have e1 : (∑ i ∈ range (a + 1), wq s.k Wk good a m i * retN rho lo hi Vs a i l y)
         * dg W (look (tabAt (MT good) a m) j e) l * wt y
       = ∑ i ∈ range (a + 1), ∑ r ∈ range (min (a - i) (hi - l) + 1),
           wq s.k Wk good a m i
             * (if lo ≤ y + l + r ∧ y + l + r ≤ hi ∧ i + (y + l + r) ≤ 29 then
-                look Vs i (y + l + r) * binF (a - i) r else 0)
+                look Vs i (y + l + r) * binF rho (a - i) r else 0)
             * dg W (look (tabAt (MT good) a m) j e) l * wt y := by
     unfold retN
     rw [sum_mul, sum_mul]
@@ -193,7 +194,7 @@ theorem i_le (good : Bool) (a m j l e y : ℕ) (ha : a ≤ 29) (hka : s.k ≤ a)
   unfold returns
   rw [mul_sum, sum_mul]
   exact sum_le_sum fun r _ =>
-    ir_le B hcap hret lo hi P virt Vs MT s Wk hv hw hP good a m j l e y i r ha hka hm (by omega) hj hl he hy
+    ir_le B hcap rho hret lo hi P virt Vs MT s Wk hv hw hP good a m j l e y i r ha hka hm (by omega) hj hl he hy
 
 include hcap hret hmerge hv hw hP in
 theorem xyz_le (good : Bool) (a m j l e : ℕ) (ha : a ≤ 29) (hm : m < 16) (hj : j ≤ 29 - a)
@@ -205,7 +206,7 @@ theorem xyz_le (good : Bool) (a m j l e : ℕ) (ha : a ≤ 29) (hm : m < 16) (hj
         else 0)
       ≤ ∑ y ∈ range 30,
           ((if l ≤ min hi (29 - a) ∧ s.k ≤ a ∧ y + j + a ≤ 29 ∧ s.a = a - s.k + e ∧ s.u = j - e + y then
-            (∑ i ∈ range (a + 1), wq s.k Wk good a m i * retN lo hi Vs a i l y)
+            (∑ i ∈ range (a + 1), wq s.k Wk good a m i * retN rho lo hi Vs a i l y)
               * dg W (look (tabAt (MT good) a m) j e) l * wt y else 0 : ℕ) : ℚ≥0) / Dn := by
   have hz : ∀ x y z, (x ≠ 0 ∨ z ≠ 0) →
       (∑ i ∈ range (a + 1), B.word good m s.k (a - s.k) i * returns B (grp lo hi P) (seed virt) a l i x y z) * w = 0 := by
@@ -222,7 +223,7 @@ theorem xyz_le (good : Bool) (a m j l e : ℕ) (ha : a ≤ 29) (hm : m < 16) (hj
         have tu := congrArg Cut.u ht
         simp only [target, hmerge, if_true] at ta tu
         rw [if_pos ⟨‹_›, h2, h3, h4, ht⟩, if_pos ⟨h2, h3, by omega, by omega, by omega⟩, hw']
-        exact i_le B hcap hret lo hi P virt Vs MT s Wk hv hw hP good a m j l e y ha h3 hm hj (by omega) (by omega) (by omega)
+        exact i_le B hcap rho hret lo hi P virt Vs MT s Wk hv hw hP good a m j l e y ha h3 hm hj (by omega) (by omega) (by omega)
       · rw [if_neg hc]; exact zero_le
     · intro z _ hz0
       split_ifs
@@ -241,7 +242,7 @@ include hcap hret hmerge hv hw hP in
 either of the two oldest windows get nothing. -/
 theorem groupValue_seed :
     groupValue B (grp lo hi P) (seed virt) s
-      ≤ if s.c = 0 ∧ s.d = 0 then (KN lo hi s.k Vs MT Wk s.a s.u : ℚ≥0) / Dn else 0 := by
+      ≤ if s.c = 0 ∧ s.d = 0 then (KN rho lo hi s.k Vs MT Wk s.a s.u : ℚ≥0) / Dn else 0 := by
   unfold groupValue
   rw [hcap]
   simp only [Nat.reduceAdd]
@@ -257,7 +258,7 @@ theorem groupValue_seed :
     rw [mem_range] at hj hl he
     split_ifs with h0
     · exact zero_le
-    · exact xyz_le B hcap hret hmerge lo hi P virt Vs MT s Wk hv hw hP good a m j l e (by omega) hm (by omega)
+    · exact xyz_le B hcap rho hret hmerge lo hi P virt Vs MT s Wk hv hw hP good a m j l e (by omega) hm (by omega)
         (by omega) (by omega) _ rfl
   · rw [if_neg hs]
     refine le_of_eq (sum_eq_zero fun a _ => sum_eq_zero fun good _ => sum_eq_zero fun m _ => ?_)

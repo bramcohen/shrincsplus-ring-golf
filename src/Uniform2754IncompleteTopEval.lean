@@ -99,10 +99,11 @@ def vsG (lo hi : ℕ) (Vs : List (List ℕ)) (i h : ℕ) : ℕ :=
 def vrevL (lo hi : ℕ) (Vs : List (List ℕ)) (i : ℕ) : ℕ :=
   ((List.range (hi + 1)).map fun u => vsG lo hi Vs i (hi - u) * (2 ^ W) ^ u).sum
 
-/-- The packed return rows: entry `(a, i)` is the seed row `i` times `(1 + 8 X)^(a - i)`. -/
-def pnaDef (lo hi : ℕ) (Vs : List (List ℕ)) : List (List ℕ) :=
+/-- The packed return rows: entry `(a, i)` is the seed row `i` times `(1 + rho X)^(a - i)`, where
+the return fee of the block is `rho / 2^11` (`rho = 8` from cut 32, `rho = 4` from cut 28). -/
+def pnaDef (rho lo hi : ℕ) (Vs : List (List ℕ)) : List (List ℕ) :=
   (List.range 30).map fun a => (List.range (a + 1)).map fun i =>
-    vrevL lo hi Vs i * (1 + 8 * 2 ^ W) ^ (a - i) % (2 ^ W) ^ (hi + 1)
+    vrevL lo hi Vs i * (1 + rho * 2 ^ W) ^ (a - i) % (2 ^ W) ^ (hi + 1)
 
 /-! ### Generators (used only through `eval%`) -/
 
@@ -561,13 +562,14 @@ theorem dg_mul (w n A B : ℕ) (hA : A < (2 ^ w) ^ (n + 1)) (hB : B < (2 ^ w) ^ 
 
 section Pna
 
-variable (lo hi : ℕ) (Vs : List (List ℕ)) (hhi : hi ≤ 29) (hV : ∀ i h, look Vs i h < 2 ^ BV)
+variable (rho : ℕ) (hrho : rho ≤ 8) (lo hi : ℕ) (Vs : List (List ℕ)) (hhi : hi ≤ 29)
+  (hV : ∀ i h, look Vs i h < 2 ^ BV)
 
 /-- The reversed seed row, as a digit sequence. -/
 def vrevF (i u : ℕ) : ℕ := if u ≤ hi then vsG lo hi Vs i (hi - u) else 0
 
 /-- The digits of the power that holds the returns. -/
-def binF (n r : ℕ) : ℕ := n.choose r * 8 ^ r
+def binF (n r : ℕ) : ℕ := n.choose r * rho ^ r
 
 include hV in
 theorem vsG_lt (i h : ℕ) : vsG lo hi Vs i h < 2 ^ BV := by
@@ -607,39 +609,47 @@ theorem vrevL_lt (i : ℕ) : vrevL lo hi Vs i < (2 ^ W) ^ 30 := by
     (fun l => lt_trans (vrevF_lt lo hi Vs hV i l) (Nat.pow_lt_pow_right (by norm_num) BV_lt_W)))
     (Nat.pow_le_pow_right (by positivity) (by omega))
 
-theorem nine_lt (n : ℕ) (hn : n ≤ 29) : 9 ^ n < 2 ^ 92 :=
-  lt_of_le_of_lt (Nat.pow_le_pow_right (by norm_num) hn) (by norm_num)
+include hrho in
+theorem nine_lt (n : ℕ) (hn : n ≤ 29) : (rho + 1) ^ n < 2 ^ 92 :=
+  calc (rho + 1) ^ n ≤ 9 ^ n := Nat.pow_le_pow_left (by omega) n
+    _ ≤ 9 ^ 29 := Nat.pow_le_pow_right (by norm_num) hn
+    _ < 2 ^ 92 := by norm_num
 
-theorem binF_dg (n r : ℕ) (hn : n ≤ 29) : dg W ((1 + 8 * 2 ^ W) ^ n) r = binF n r :=
-  dg_binom W n r (lt_trans (nine_lt n hn) (Nat.pow_lt_pow_right (by norm_num) (by rw [W_eq]; norm_num)))
+include hrho in
+theorem binF_dg (n r : ℕ) (hn : n ≤ 29) : dg W ((1 + rho * 2 ^ W) ^ n) r = binF rho n r :=
+  dg_binom W rho n r
+    (lt_trans (nine_lt rho hrho n hn) (Nat.pow_lt_pow_right (by norm_num) (by rw [W_eq]; norm_num)))
 
-theorem binF_lt (n r : ℕ) (hn : n ≤ 29) : binF n r < 2 ^ 92 :=
-  lt_of_le_of_lt (choose_mul_le n r) (nine_lt n hn)
+include hrho in
+theorem binF_lt (n r : ℕ) (hn : n ≤ 29) : binF rho n r < 2 ^ 92 :=
+  lt_of_le_of_lt (choose_mul_le rho n r) (nine_lt rho hrho n hn)
 
-theorem bin_lt (n : ℕ) (hn : n ≤ 29) : (1 + 8 * 2 ^ W) ^ n < (2 ^ W) ^ 30 := by
-  have h1 : 1 + 8 * 2 ^ W < 2 ^ 4 * 2 ^ W := by
+include hrho in
+theorem bin_lt (n : ℕ) (hn : n ≤ 29) : (1 + rho * 2 ^ W) ^ n < (2 ^ W) ^ 30 := by
+  have h1 : 1 + rho * 2 ^ W < 2 ^ 4 * 2 ^ W := by
     have : 1 ≤ 2 ^ W := Nat.one_le_two_pow
+    have h8 : rho * 2 ^ W ≤ 8 * 2 ^ W := Nat.mul_le_mul_right _ hrho
     omega
-  calc (1 + 8 * 2 ^ W) ^ n ≤ (1 + 8 * 2 ^ W) ^ 29 := Nat.pow_le_pow_right (by positivity) hn
+  calc (1 + rho * 2 ^ W) ^ n ≤ (1 + rho * 2 ^ W) ^ 29 := Nat.pow_le_pow_right (by positivity) hn
     _ < (2 ^ 4 * 2 ^ W) ^ 29 := Nat.pow_lt_pow_left h1 (by norm_num)
     _ = 2 ^ (4 * 29 + W * 29) := by rw [mul_pow, ← pow_mul, ← pow_mul, ← pow_add]
     _ ≤ 2 ^ (W * 30) := Nat.pow_le_pow_right (by norm_num) (by rw [W_eq]; norm_num)
     _ = (2 ^ W) ^ 30 := by rw [pow_mul]
 
-include hhi hV in
+include hrho hhi hV in
 theorem pna_conv_lt (i n : ℕ) (hn : n ≤ 29) (l : ℕ) :
-    conv (dg W (vrevL lo hi Vs i)) (dg W ((1 + 8 * 2 ^ W) ^ n)) l < 2 ^ W := by
-  have := conv_le (dg W (vrevL lo hi Vs i)) (dg W ((1 + 8 * 2 ^ W) ^ n)) 29 (2 ^ BV) (2 ^ 92)
+    conv (dg W (vrevL lo hi Vs i)) (dg W ((1 + rho * 2 ^ W) ^ n)) l < 2 ^ W := by
+  have := conv_le (dg W (vrevL lo hi Vs i)) (dg W ((1 + rho * 2 ^ W) ^ n)) 29 (2 ^ BV) (2 ^ 92)
     (fun j hj => dg_zero_of_lt W _ 30 j (vrevL_lt lo hi Vs hhi hV i) hj)
     (fun j => by rw [vrevL_dg lo hi Vs hV]; exact le_of_lt (vrevF_lt lo hi Vs hV i j))
-    (fun j => by rw [binF_dg n j hn]; exact le_of_lt (binF_lt n j hn)) l
-  calc conv (dg W (vrevL lo hi Vs i)) (dg W ((1 + 8 * 2 ^ W) ^ n)) l ≤ (29 + 1) * (2 ^ BV * 2 ^ 92) := this
+    (fun j => by rw [binF_dg rho hrho n j hn]; exact le_of_lt (binF_lt rho hrho n j hn)) l
+  calc conv (dg W (vrevL lo hi Vs i)) (dg W ((1 + rho * 2 ^ W) ^ n)) l ≤ (29 + 1) * (2 ^ BV * 2 ^ 92) := this
     _ < 2 ^ 5 * (2 ^ BV * 2 ^ 92) := Nat.mul_lt_mul_of_pos_right (by norm_num) (by positivity)
     _ = 2 ^ (5 + (BV + 92)) := by rw [← pow_add, ← pow_add]
     _ ≤ 2 ^ W := Nat.pow_le_pow_right (by norm_num) (by rw [BV_eq, W_eq]; norm_num)
 
-theorem pq_pna (a i : ℕ) : pq (pnaDef lo hi Vs) a i
-    = if a < 30 ∧ i ≤ a then vrevL lo hi Vs i * (1 + 8 * 2 ^ W) ^ (a - i) % (2 ^ W) ^ (hi + 1) else 0 := by
+theorem pq_pna (a i : ℕ) : pq (pnaDef rho lo hi Vs) a i
+    = if a < 30 ∧ i ≤ a then vrevL lo hi Vs i * (1 + rho * 2 ^ W) ^ (a - i) % (2 ^ W) ^ (hi + 1) else 0 := by
   unfold pq pnaDef
   rw [getD_map_range]
   by_cases ha : a < 30
@@ -649,20 +659,20 @@ theorem pq_pna (a i : ℕ) : pq (pnaDef lo hi Vs) a i
     · rw [if_neg (by omega), if_neg (fun h => hi' h.2)]
   · rw [if_neg ha, if_neg (fun h => ha h.1)]; rfl
 
-theorem pq_pna_zero (a i : ℕ) (h : a < i) : pq (pnaDef lo hi Vs) a i = 0 := by
+theorem pq_pna_zero (a i : ℕ) (h : a < i) : pq (pnaDef rho lo hi Vs) a i = 0 := by
   rw [pq_pna, if_neg (by omega)]
 
-include hhi hV in
+include hrho hhi hV in
 /-- **Digits of a packed return row**: at the digit of `s` names, the seed row contracted against
 the return counts. -/
 theorem pq_pna_dg (a i s : ℕ) (ha : a < 30) (hi' : i ≤ a) (hs : s ≤ hi) :
-    dg W (pq (pnaDef lo hi Vs) a i) (hi - s)
-      = ∑ r ∈ range (hi - s + 1), vsG lo hi Vs i (s + r) * binF (a - i) r := by
+    dg W (pq (pnaDef rho lo hi Vs) a i) (hi - s)
+      = ∑ r ∈ range (hi - s + 1), vsG lo hi Vs i (s + r) * binF rho (a - i) r := by
   rw [pq_pna, if_pos ⟨ha, hi'⟩, dg_mod_pow W _ _ _ (by omega),
-    dg_mul W 29 _ _ (vrevL_lt lo hi Vs hhi hV i) (bin_lt (a - i) (by omega))
-      (pna_conv_lt lo hi Vs hhi hV i (a - i) (by omega)),
-    ← conv_reflect (vsG lo hi Vs i) (binF (a - i)) hi s hs]
-  refine conv_congr _ _ _ _ _ (fun u hu => ?_) (fun u _ => binF_dg (a - i) u (by omega))
+    dg_mul W 29 _ _ (vrevL_lt lo hi Vs hhi hV i) (bin_lt rho hrho (a - i) (by omega))
+      (pna_conv_lt rho hrho lo hi Vs hhi hV i (a - i) (by omega)),
+    ← conv_reflect (vsG lo hi Vs i) (binF rho (a - i)) hi s hs]
+  refine conv_congr _ _ _ _ _ (fun u hu => ?_) (fun u _ => binF_dg rho hrho (a - i) u (by omega))
   rw [vrevL_dg lo hi Vs hV]
   unfold vrevF
   rw [if_pos (by omega)]
@@ -714,10 +724,10 @@ elab "top_rows " pfx:ident MTf:term:max MTt:term:max Wr:term:max PA:term:max ws:
     $[· $tacs:tactic]*))
 
 /-- Generator of the stored rows of one group (used only through `eval%`). -/
-def topGenG (lo hi : ℕ) (Vs : List (List ℕ)) (MTf MTt : List (List P2))
+def topGenG (rho lo hi : ℕ) (Vs : List (List ℕ)) (MTf MTt : List (List P2))
     (Wr : List (List (List (List (List ℕ))))) : List (List ℕ) :=
   (List.range 30).map fun k =>
     topGenRow k (topRows k MTf MTt ((Wr.getD 0 []).getD k []) ((Wr.getD 1 []).getD k [])
-      (pnaDef lo hi Vs) (wsDef hi))
+      (pnaDef rho lo hi Vs) (wsDef hi))
 
 end Uniform2754.IncompleteTopEval

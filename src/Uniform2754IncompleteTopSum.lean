@@ -6,7 +6,7 @@ table sums (judeallred-f1, CH40b).
 `KN` is the value of one penalty group of the cut-32 block at a state `(k, A, U)`, written with the
 indices of `IncompleteBlockFold.groupValue` (word size `a`, good flag, mask, monomial `(j, l, e)`,
 kept names `y`, survivors `i`, returns `r`) and with every factor replaced by its integer
-numerator: the seed table `Vs`, the return counts `C(a - i, r) 8^r`, the rounded word table, the
+numerator: the seed table `Vs`, the return counts `C(a - i, r) rho^r`, the rounded word table, the
 digits of the mask tables and the weight `wt y`.  The seed has no name in the latest word and none
 in the two oldest windows, so the reuse step keeps a single term.
 
@@ -33,73 +33,73 @@ theorem sum_cond_le (s t : Finset ℕ) (c : ℕ → Prop) [DecidablePred c] (f f
 
 section Sum
 
-variable (lo hi k : ℕ) (Vs : List (List ℕ)) (MT : Bool → List (List P2))
+variable (rho lo hi k : ℕ) (Vs : List (List ℕ)) (MT : Bool → List (List P2))
   (Wk : Bool → List (List (List ℕ)))
 
 /-- The returns of `a - i` departed names against the seed row `i`, at `y` kept and `l` reused names. -/
 def retN (a i l y : ℕ) : ℕ :=
   ∑ r ∈ range (min (a - i) (hi - l) + 1),
-    if lo ≤ y + l + r ∧ y + l + r ≤ hi ∧ i + (y + l + r) ≤ 29 then look Vs i (y + l + r) * binF (a - i) r else 0
+    if lo ≤ y + l + r ∧ y + l + r ≤ hi ∧ i + (y + l + r) ≤ 29 then look Vs i (y + l + r) * binF rho (a - i) r else 0
 
 /-- One penalty group of the cut-32 block on the seed at the state `(k, A, U)`, in numerators. -/
 def KN (A U : ℕ) : ℕ :=
   ∑ a ∈ range 30, ∑ good : Bool, ∑ m ∈ range 16, ∑ j ∈ range (29 - a + 1), ∑ l ∈ range (j + 1),
     ∑ e ∈ range (j + 1), ∑ y ∈ range 30,
       if l ≤ min hi (29 - a) ∧ k ≤ a ∧ y + j + a ≤ 29 ∧ A = a - k + e ∧ U = j - e + y then
-        (∑ i ∈ range (a + 1), wq k Wk good a m i * retN lo hi Vs a i l y)
+        (∑ i ∈ range (a + 1), wq k Wk good a m i * retN rho lo hi Vs a i l y)
           * dg W (look (tabAt (MT good) a m) j e) l * wt y
       else 0
 
 /-- The packed row of a word size and mask correlated with a mask cell, at `y` kept names. -/
 def Gc (good : Bool) (a m j e y : ℕ) : ℕ :=
-  conv (dg W (Qn k Wk (pnaDef lo hi Vs) good a m)) (dg W (look (tabAt (MT good) a m) j e)) (hi - y)
+  conv (dg W (Qn k Wk (pnaDef rho lo hi Vs) good a m)) (dg W (look (tabAt (MT good) a m) j e)) (hi - y)
 
 /-- The term of row `j'` of the table at the state `(k, A, U)`. -/
 def Hc (A U : ℕ) (good : Bool) (a m j' : ℕ) : ℕ :=
   if j' ≤ U + A ∧ U + A - j' ≤ hi ∧ a - k ≤ j' ∧ a - k ≤ A then
-    Gc lo hi k Vs MT Wk good a m (j' - (a - k)) (A - (a - k)) (U + A - j') * wt (U + A - j')
+    Gc rho lo hi k Vs MT Wk good a m (j' - (a - k)) (A - (a - k)) (U + A - j') * wt (U + A - j')
   else 0
 
-variable (hhi : hi ≤ 29) (hV : ∀ i h, look Vs i h < 2 ^ BV)
+variable (hrho : rho ≤ 8) (hhi : hi ≤ 29) (hV : ∀ i h, look Vs i h < 2 ^ BV)
   (hW : ∀ good a m i, a < 30 → m < 16 → i ≤ a → wq k Wk good a m i < 2 ^ BW)
-  (hPok : paOk (pnaDef lo hi Vs) = true)
+  (hPok : paOk (pnaDef rho lo hi Vs) = true)
   (hM : ∀ good, ∀ a ≤ 29, ∀ m < 16, cellsOk (hm W Bb 30) (tabAt (MT good) a m) = true)
 
-theorem retN_zero (a i l y : ℕ) (h : hi < y + l) : retN lo hi Vs a i l y = 0 := by
+theorem retN_zero (a i l y : ℕ) (h : hi < y + l) : retN rho lo hi Vs a i l y = 0 := by
   unfold retN
   refine sum_eq_zero fun r _ => ?_
   rw [if_neg (by omega)]
 
-include hhi hV in
+include hrho hhi hV in
 theorem retN_le (a i l y : ℕ) (ha : a < 30) (hia : i ≤ a) (hs : y + l ≤ hi) :
-    retN lo hi Vs a i l y ≤ dg W (pq (pnaDef lo hi Vs) a i) (hi - (y + l)) := by
-  rw [pq_pna_dg lo hi Vs hhi hV a i (y + l) ha hia hs]
+    retN rho lo hi Vs a i l y ≤ dg W (pq (pnaDef rho lo hi Vs) a i) (hi - (y + l)) := by
+  rw [pq_pna_dg rho hrho lo hi Vs hhi hV a i (y + l) ha hia hs]
   unfold retN
   refine sum_cond_le _ _ _ _ _ fun r _ hc => ⟨mem_range.mpr (by omega), ?_⟩
   unfold vsG
   rw [if_pos hc]
 
-include hhi hV hW hPok in
+include hrho hhi hV hW hPok in
 theorem q_le (good : Bool) (a m l y : ℕ) (ha : a < 30) (hm : m < 16) (hs : y + l ≤ hi) :
-    ∑ i ∈ range (a + 1), wq k Wk good a m i * retN lo hi Vs a i l y
-      ≤ dg W (Qn k Wk (pnaDef lo hi Vs) good a m) (hi - (y + l)) := by
-  rw [Qn_dg k Wk _ hW (paOk_spec _ hPok) (pq_pna_zero lo hi Vs) _ _ _ _ ha hm]
-  calc ∑ i ∈ range (a + 1), wq k Wk good a m i * retN lo hi Vs a i l y
-      ≤ ∑ i ∈ range (a + 1), wq k Wk good a m i * dg W (pq (pnaDef lo hi Vs) a i) (hi - (y + l)) :=
+    ∑ i ∈ range (a + 1), wq k Wk good a m i * retN rho lo hi Vs a i l y
+      ≤ dg W (Qn k Wk (pnaDef rho lo hi Vs) good a m) (hi - (y + l)) := by
+  rw [Qn_dg k Wk _ hW (paOk_spec _ hPok) (pq_pna_zero rho lo hi Vs) _ _ _ _ ha hm]
+  calc ∑ i ∈ range (a + 1), wq k Wk good a m i * retN rho lo hi Vs a i l y
+      ≤ ∑ i ∈ range (a + 1), wq k Wk good a m i * dg W (pq (pnaDef rho lo hi Vs) a i) (hi - (y + l)) :=
         sum_le_sum fun i hi' => Nat.mul_le_mul_left _
-          (retN_le lo hi Vs hhi hV a i l y ha (by rw [mem_range] at hi'; omega) hs)
+          (retN_le rho lo hi Vs hrho hhi hV a i l y ha (by rw [mem_range] at hi'; omega) hs)
     _ ≤ _ := sum_le_sum_of_subset_of_nonneg (range_subset_range.mpr (by omega)) fun _ _ _ => Nat.zero_le _
 
-include hhi hV hW hPok in
+include hrho hhi hV hW hPok in
 /-- The reused names of the monomials of one cell, contracted: one correlation. -/
 theorem l_le (good : Bool) (a m j e y : ℕ) (ha : a < 30) (hm : m < 16) (hy : y ≤ hi) :
     ∑ l ∈ range (j + 1), (if l ≤ min hi (29 - a) then
-        (∑ i ∈ range (a + 1), wq k Wk good a m i * retN lo hi Vs a i l y)
+        (∑ i ∈ range (a + 1), wq k Wk good a m i * retN rho lo hi Vs a i l y)
           * dg W (look (tabAt (MT good) a m) j e) l else 0)
-      ≤ Gc lo hi k Vs MT Wk good a m j e y := by
-  set Q := Qn k Wk (pnaDef lo hi Vs) good a m with hQ
+      ≤ Gc rho lo hi k Vs MT Wk good a m j e y := by
+  set Q := Qn k Wk (pnaDef rho lo hi Vs) good a m with hQ
   set g := dg W (look (tabAt (MT good) a m) j e) with hg
-  have e1 : Gc lo hi k Vs MT Wk good a m j e y = ∑ l ∈ range (hi - y + 1), dg W Q (hi - (y + l)) * g l := by
+  have e1 : Gc rho lo hi k Vs MT Wk good a m j e y = ∑ l ∈ range (hi - y + 1), dg W Q (hi - (y + l)) * g l := by
     unfold Gc
     rw [← conv_reflect (fun s => dg W Q (hi - s)) g hi y hy]
     refine conv_congr _ _ _ _ _ (fun u hu => ?_) (fun _ _ => rfl)
@@ -107,33 +107,33 @@ theorem l_le (good : Bool) (a m j e y : ℕ) (ha : a < 30) (hm : m < 16) (hy : y
     rw [show hi - (hi - u) = u by omega]
   rw [e1]
   calc ∑ l ∈ range (j + 1), (if l ≤ min hi (29 - a) then
-          (∑ i ∈ range (a + 1), wq k Wk good a m i * retN lo hi Vs a i l y) * g l else 0)
+          (∑ i ∈ range (a + 1), wq k Wk good a m i * retN rho lo hi Vs a i l y) * g l else 0)
       ≤ ∑ l ∈ range (j + 1), if y + l ≤ hi then dg W Q (hi - (y + l)) * g l else 0 := by
         refine sum_le_sum fun l _ => ?_
         by_cases hs : y + l ≤ hi
         · rw [if_pos hs]
           split_ifs
-          · exact Nat.mul_le_mul_right _ (q_le lo hi k Vs Wk hhi hV hW hPok good a m l y ha hm hs)
+          · exact Nat.mul_le_mul_right _ (q_le rho lo hi k Vs Wk hrho hhi hV hW hPok good a m l y ha hm hs)
           · exact Nat.zero_le _
         · rw [if_neg hs]
           split_ifs
-          · have : ∑ i ∈ range (a + 1), wq k Wk good a m i * retN lo hi Vs a i l y = 0 :=
-              sum_eq_zero fun i _ => by rw [retN_zero lo hi Vs a i l y (by omega), mul_zero]
+          · have : ∑ i ∈ range (a + 1), wq k Wk good a m i * retN rho lo hi Vs a i l y = 0 :=
+              sum_eq_zero fun i _ => by rw [retN_zero rho lo hi Vs a i l y (by omega), mul_zero]
             rw [this, zero_mul]
           · exact le_rfl
     _ ≤ ∑ l ∈ range (hi - y + 1), dg W Q (hi - (y + l)) * g l :=
         sum_cond_le _ _ _ _ _ fun l _ hc => ⟨mem_range.mpr (by omega), le_rfl⟩
 
-include hhi hV hW hPok in
+include hrho hhi hV hW hPok in
 theorem lsum_le (good : Bool) (a m j e y A U : ℕ) (ha : a < 30) (hm : m < 16) :
     ∑ l ∈ range (j + 1), (if l ≤ min hi (29 - a) ∧ k ≤ a ∧ y + j + a ≤ 29 ∧ A = a - k + e ∧ U = j - e + y then
-        (∑ i ∈ range (a + 1), wq k Wk good a m i * retN lo hi Vs a i l y)
+        (∑ i ∈ range (a + 1), wq k Wk good a m i * retN rho lo hi Vs a i l y)
           * dg W (look (tabAt (MT good) a m) j e) l * wt y else 0)
       ≤ if (k ≤ a ∧ y + j + a ≤ 29 ∧ A = a - k + e ∧ U = j - e + y) ∧ y ≤ hi then
-          Gc lo hi k Vs MT Wk good a m j e y * wt y else 0 := by
+          Gc rho lo hi k Vs MT Wk good a m j e y * wt y else 0 := by
   by_cases hr : (k ≤ a ∧ y + j + a ≤ 29 ∧ A = a - k + e ∧ U = j - e + y) ∧ y ≤ hi
   · rw [if_pos hr]
-    refine le_trans (le_of_eq ?_) (Nat.mul_le_mul_right _ (l_le lo hi k Vs MT Wk hhi hV hW hPok good a m j e y ha hm hr.2))
+    refine le_trans (le_of_eq ?_) (Nat.mul_le_mul_right _ (l_le rho lo hi k Vs MT Wk hrho hhi hV hW hPok good a m j e y ha hm hr.2))
     rw [sum_mul]
     refine sum_congr rfl fun l _ => ?_
     by_cases hl : l ≤ min hi (29 - a)
@@ -146,8 +146,8 @@ theorem lsum_le (good : Bool) (a m j e y A U : ℕ) (ha : a < 30) (hm : m < 16) 
       have hy : hi < y + l := by
         by_contra hn
         exact hr ⟨hc.2, by omega⟩
-      have : ∑ i ∈ range (a + 1), wq k Wk good a m i * retN lo hi Vs a i l y = 0 :=
-        sum_eq_zero fun i _ => by rw [retN_zero lo hi Vs a i l y hy, mul_zero]
+      have : ∑ i ∈ range (a + 1), wq k Wk good a m i * retN rho lo hi Vs a i l y = 0 :=
+        sum_eq_zero fun i _ => by rw [retN_zero rho lo hi Vs a i l y hy, mul_zero]
       rw [this, zero_mul, zero_mul]
     · rw [if_neg hc]
 
@@ -155,8 +155,8 @@ theorem lsum_le (good : Bool) (a m j e y A U : ℕ) (ha : a < 30) (hm : m < 16) 
 theorem jey_le (good : Bool) (a m A U : ℕ) (ha : a < 30) :
     ∑ j ∈ range (29 - a + 1), ∑ e ∈ range (j + 1), ∑ y ∈ range 30,
         (if (k ≤ a ∧ y + j + a ≤ 29 ∧ A = a - k + e ∧ U = j - e + y) ∧ y ≤ hi then
-          Gc lo hi k Vs MT Wk good a m j e y * wt y else 0)
-      ≤ ∑ j' ∈ range 30, Hc lo hi k Vs MT Wk A U good a m j' := by
+          Gc rho lo hi k Vs MT Wk good a m j e y * wt y else 0)
+      ≤ ∑ j' ∈ range 30, Hc rho lo hi k Vs MT Wk A U good a m j' := by
   refine sum_map_le _ _ _ _ (a - k) fun j hj => ?_
   rw [mem_range] at hj
   refine ⟨mem_range.mpr (by omega), ?_⟩
@@ -172,9 +172,9 @@ theorem jey_le (good : Bool) (a m A U : ℕ) (ha : a < 30) :
   rw [if_pos ⟨by omega, by omega, by omega, by omega⟩, Nat.add_sub_cancel, ← he, ← hy]
 
 theorem conv_Af (j' A : ℕ) (κ : Bool × ℕ × ℕ) (t : ℕ) :
-    conv (dg W (Af k Wk (pnaDef lo hi Vs) j' A κ)) (dg W (Bf k MT j' A κ)) t
+    conv (dg W (Af k Wk (pnaDef rho lo hi Vs) j' A κ)) (dg W (Bf k MT j' A κ)) t
       = if κ.2.1 - k ≤ j' ∧ κ.2.1 - k ≤ A then
-          conv (dg W (Qn k Wk (pnaDef lo hi Vs) κ.1 κ.2.1 κ.2.2))
+          conv (dg W (Qn k Wk (pnaDef rho lo hi Vs) κ.1 κ.2.1 κ.2.2))
             (dg W (look (tabAt (MT κ.1) κ.2.1 κ.2.2) (j' - (κ.2.1 - k)) (A - (κ.2.1 - k)))) t
         else 0 := by
   unfold Af Bf
@@ -186,21 +186,21 @@ theorem conv_Af (j' A : ℕ) (κ : Bool × ℕ × ℕ) (t : ℕ) :
 include hW hPok hM in
 /-- Row `j'` of the table, as the sum of its terms. -/
 theorem row_eq (A U j' : ℕ) :
-    (if j' ≤ U + A then hf hi (look (Tk k MT Wk (pnaDef lo hi Vs)) j' A) (U + A - j') else 0)
-      = ∑ good : Bool, ∑ a ∈ range 30, ∑ m ∈ range 16, Hc lo hi k Vs MT Wk A U good a m j' := by
-  have hsum : ∀ t, dg W (look (Tk k MT Wk (pnaDef lo hi Vs)) j' A) t
+    (if j' ≤ U + A then hf hi (look (Tk k MT Wk (pnaDef rho lo hi Vs)) j' A) (U + A - j') else 0)
+      = ∑ good : Bool, ∑ a ∈ range 30, ∑ m ∈ range 16, Hc rho lo hi k Vs MT Wk A U good a m j' := by
+  have hsum : ∀ t, dg W (look (Tk k MT Wk (pnaDef rho lo hi Vs)) j' A) t
       = ∑ good : Bool, ∑ a ∈ range 30, ∑ m ∈ range 16,
           if a - k ≤ j' ∧ a - k ≤ A then
-            conv (dg W (Qn k Wk (pnaDef lo hi Vs) good a m))
+            conv (dg W (Qn k Wk (pnaDef rho lo hi Vs) good a m))
               (dg W (look (tabAt (MT good) a m) (j' - (a - k)) (A - (a - k)))) t
           else 0 := by
     intro t
-    rw [Tk_dg k MT Wk _ hW (paOk_spec _ hPok) (pq_pna_zero lo hi Vs) hM]
+    rw [Tk_dg k MT Wk _ hW (paOk_spec _ hPok) (pq_pna_zero rho lo hi Vs) hM]
     unfold idx
     rw [sum_product]
     refine sum_congr rfl fun good _ => ?_
     rw [sum_product]
-    exact sum_congr rfl fun a _ => sum_congr rfl fun m _ => conv_Af lo hi k Vs MT Wk j' A (good, a, m) t
+    exact sum_congr rfl fun a _ => sum_congr rfl fun m _ => conv_Af rho lo hi k Vs MT Wk j' A (good, a, m) t
   unfold hf
   by_cases h1 : j' ≤ U + A
   · by_cases h2 : U + A - j' ≤ hi
@@ -223,25 +223,25 @@ theorem row_eq (A U j' : ℕ) :
     unfold Hc
     rw [if_neg (fun h => h1 h.1)]
 
-include hhi hV hW hPok in
+include hrho hhi hV hW hPok in
 theorem agm_le (good : Bool) (a m A U : ℕ) (ha : a < 30) (hm : m < 16) :
     ∑ j ∈ range (29 - a + 1), ∑ l ∈ range (j + 1), ∑ e ∈ range (j + 1), ∑ y ∈ range 30,
       (if l ≤ min hi (29 - a) ∧ k ≤ a ∧ y + j + a ≤ 29 ∧ A = a - k + e ∧ U = j - e + y then
-        (∑ i ∈ range (a + 1), wq k Wk good a m i * retN lo hi Vs a i l y)
+        (∑ i ∈ range (a + 1), wq k Wk good a m i * retN rho lo hi Vs a i l y)
           * dg W (look (tabAt (MT good) a m) j e) l * wt y
       else 0)
-      ≤ ∑ j' ∈ range 30, Hc lo hi k Vs MT Wk A U good a m j' := by
-  refine le_trans ?_ (jey_le lo hi k Vs MT Wk good a m A U ha)
+      ≤ ∑ j' ∈ range 30, Hc rho lo hi k Vs MT Wk A U good a m j' := by
+  refine le_trans ?_ (jey_le rho lo hi k Vs MT Wk good a m A U ha)
   refine sum_le_sum fun j _ => ?_
   refine le_trans (le_of_eq Finset.sum_comm) ?_
   refine sum_le_sum fun e _ => ?_
   refine le_trans (le_of_eq Finset.sum_comm) ?_
-  exact sum_le_sum fun y _ => lsum_le lo hi k Vs MT Wk hhi hV hW hPok good a m j e y A U ha hm
+  exact sum_le_sum fun y _ => lsum_le rho lo hi k Vs MT Wk hrho hhi hV hW hPok good a m j e y A U ha hm
 
 theorem Hc_comm (A U : ℕ) :
-    ∑ j' ∈ range 30, ∑ good : Bool, ∑ a ∈ range 30, ∑ m ∈ range 16, Hc lo hi k Vs MT Wk A U good a m j'
-      = ∑ a ∈ range 30, ∑ good : Bool, ∑ m ∈ range 16, ∑ j' ∈ range 30, Hc lo hi k Vs MT Wk A U good a m j' := by
-  generalize Hc lo hi k Vs MT Wk A U = H
+    ∑ j' ∈ range 30, ∑ good : Bool, ∑ a ∈ range 30, ∑ m ∈ range 16, Hc rho lo hi k Vs MT Wk A U good a m j'
+      = ∑ a ∈ range 30, ∑ good : Bool, ∑ m ∈ range 16, ∑ j' ∈ range 30, Hc rho lo hi k Vs MT Wk A U good a m j' := by
+  generalize Hc rho lo hi k Vs MT Wk A U = H
   calc ∑ j' ∈ range 30, ∑ good : Bool, ∑ a ∈ range 30, ∑ m ∈ range 16, H good a m j'
       = ∑ good : Bool, ∑ j' ∈ range 30, ∑ a ∈ range 30, ∑ m ∈ range 16, H good a m j' := Finset.sum_comm
     _ = ∑ good : Bool, ∑ a ∈ range 30, ∑ j' ∈ range 30, ∑ m ∈ range 16, H good a m j' :=
@@ -250,18 +250,18 @@ theorem Hc_comm (A U : ℕ) :
         sum_congr rfl fun good _ => sum_congr rfl fun a _ => Finset.sum_comm
     _ = ∑ a ∈ range 30, ∑ good : Bool, ∑ m ∈ range 16, ∑ j' ∈ range 30, H good a m j' := Finset.sum_comm
 
-include hhi hV hW hPok hM in
+include hrho hhi hV hW hPok hM in
 /-- **The group in numerators is at most the table sum.** -/
 theorem KN_le (A U : ℕ) :
-    KN lo hi k Vs MT Wk A U
-      ≤ ∑ j' ∈ range 30, if j' ≤ U + A then hf hi (look (Tk k MT Wk (pnaDef lo hi Vs)) j' A) (U + A - j') else 0 := by
-  rw [sum_congr rfl fun j' _ => row_eq lo hi k Vs MT Wk hW hPok hM A U j', Hc_comm]
+    KN rho lo hi k Vs MT Wk A U
+      ≤ ∑ j' ∈ range 30, if j' ≤ U + A then hf hi (look (Tk k MT Wk (pnaDef rho lo hi Vs)) j' A) (U + A - j') else 0 := by
+  rw [sum_congr rfl fun j' _ => row_eq rho lo hi k Vs MT Wk hW hPok hM A U j', Hc_comm]
   unfold KN
   exact sum_le_sum fun a ha => sum_le_sum fun good _ => sum_le_sum fun m hm =>
-    agm_le lo hi k Vs MT Wk hhi hV hW hPok good a m A U (mem_range.mp ha) (mem_range.mp hm)
+    agm_le rho lo hi k Vs MT Wk hrho hhi hV hW hPok good a m A U (mem_range.mp ha) (mem_range.mp hm)
 
 /-- States beyond the capacity get nothing. -/
-theorem KN_zero (A U : ℕ) (h : 29 < k + A + U) : KN lo hi k Vs MT Wk A U = 0 := by
+theorem KN_zero (A U : ℕ) (h : 29 < k + A + U) : KN rho lo hi k Vs MT Wk A U = 0 := by
   unfold KN
   refine sum_eq_zero fun a _ => sum_eq_zero fun good _ => sum_eq_zero fun m _ => sum_eq_zero fun j _ =>
     sum_eq_zero fun l _ => sum_eq_zero fun e he => sum_eq_zero fun y _ => ?_
