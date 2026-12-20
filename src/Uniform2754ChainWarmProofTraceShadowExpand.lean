@@ -32,4 +32,24 @@ theorem arrival_expand (q s d j : ℕ) :
 
 #print axioms arrival_expand
 
+/-- A whole weight `sum_{d<n} K_d (q)_(s+d)` (`K_d` rational, nonnegative in use) meets the arrival
+factor `C(q-s,j) * j!`; the result is again a sum of `(q)_u` terms with explicit natural-number
+coefficients.  This is the one-step recurrence of the formal-q run. -/
+theorem arrival_sum (q s j n : ℕ) (K : ℕ → ℚ) :
+    (∑ d ∈ Finset.range n, K d * (q.descFactorial (s + d) : ℚ))
+        * (((q - s).choose j * j.factorial : ℕ) : ℚ)
+      = ∑ d ∈ Finset.range n, ∑ l ∈ Finset.range (d + 1),
+          K d * ((d.choose l * j.choose l * l.factorial : ℕ) : ℚ)
+            * (q.descFactorial (s + d + j - l) : ℚ) := by
+  rw [Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro d _
+  rw [mul_assoc, ← Nat.cast_mul, arrival_expand q s d j, Nat.cast_sum, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro l _
+  push_cast
+  ring
+
+#print axioms arrival_sum
+
 end WarmCore.Intake.Shadow
