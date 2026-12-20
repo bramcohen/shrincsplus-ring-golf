@@ -2668,6 +2668,7 @@ globs = [
   "Uniform2754CarrierScatter",
   "Uniform2754CarrierSecond",
   "Uniform2754CarrierSecondBin",
+  "Uniform2754CarrierSecondCover",
   "Uniform2754CarrierSecondEntry",
   "Uniform2754CarrierSecondLane",
   "Uniform2754CarrierSecondMenu",

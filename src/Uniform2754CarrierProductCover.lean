@@ -8,8 +8,8 @@ open OrbitLimits.Suffix.AnyCut.Coins.Account.CarrierAccept
 open OrbitLimits.Suffix.AnyCut.Coins.Account.CarrierSupply
 noncomputable section
 
-theorem ranked_sum {α : Type} (s : Finset α) (v : α → ℚ)
-    (rs : List Ranked) (cost : Ranked → ℚ) (nn : ∀ r, 0 ≤ cost r)
+theorem ranked_sum {α β : Type} (s : Finset α) (v : α → ℚ)
+    (rs : List β) (cost : β → ℚ) (nn : ∀ r, 0 ≤ cost r)
     (pick : s → Fin rs.length) (inj : Function.Injective pick)
     (h : ∀ m : s, v m.val ≤ cost (rs.get (pick m))) :
     (∑ m ∈ s, v m) ≤ (rs.map cost).sum := by
