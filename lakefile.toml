@@ -7250,6 +7250,7 @@ globs = [
   "Uniform2754IncompleteStoredRow",
   "Uniform2754IncompleteSupport",
   "Uniform2754IncompleteTerminalCapacity",
+  "Uniform2754IncompleteTerminalGuard",
   "Uniform2754IncompleteTerminalLists",
   "Uniform2754IncompleteTerminalOwner",
   "Uniform2754IncompleteTerminalPartition",

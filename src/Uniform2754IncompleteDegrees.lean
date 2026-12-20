@@ -22,7 +22,7 @@ def markWeight (R : Roots) (D : Fin n → Option Spot) (u : Finset (Fin n)) : �
 def roleWeight (R : Roots) (k : Fin 3) (B t : ℕ) (u s : Finset (Fin n)) (e : Shape n) : ℚ :=
   (1 / 2^e.1.length : ℚ) * (∏ i ∈ s, fee t (B+(e.2 i).lag) (e.2 i).bits) *
     (∏ i ∈ u, lagPrice R u.card (t+11-B) (e.2 i).lag) *
-    probability (fun d => earliest k B s d e)
+    probability (fun d => selected k B s d e)
 
 def roleSum (R : Roots) (k : Fin 3) (B t : ℕ) (u : Finset (Fin n)) : ℚ :=
   ∑ s ∈ univ.filter (fun s : Finset (Fin n) => s.Nonempty),

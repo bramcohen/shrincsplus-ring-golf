@@ -40,7 +40,7 @@ theorem noLargeAssignment (R : Roots) (k : Fin 3) (t : ℕ) (u : Finset (Fin n))
   intro e _
   have no (d : DrawRanks n) : ¬earliest k 44 s d e :=
     fun h => (not_le.mpr large) (guardSize (fromShape (by decide) h))
-  simp only [roleWeight,probability,Masks.ind,if_neg (no _),avgConst,mul_zero]
+  simp only [roleWeight,selected44,probability,Masks.ind,if_neg (no _),avgConst,mul_zero]
 
 /-- Only guard sets of size at most four need an endpoint comparison. -/
 theorem guardFixed (A : Row t) (k : Fin 3) (n : ℕ)

@@ -17,7 +17,7 @@ variable {B w : ℕ} {k : Fin 3} {Q : Ticket → Prop} {A : Family n}
 def shapePrice (k : Fin 3) (B t : ℕ) (S : Finset (Fin n)) (e : Shape n)
     (W : Finset (Fin n) → ℚ) :=
   (1 / 2^e.1.length : ℚ) * (∏ i∈S,fee t (B+(e.2 i).lag) (e.2 i).bits) *
-    (1 + ∑ u∈pairs S, W u) * probability (fun d => earliest k B S d e)
+    (1 + ∑ u∈pairs S, W u) * probability (fun d => selected k B S d e)
 
 def positiveFold (k : Fin 3) (B t : ℕ)
     (W : Finset (Fin n) → Shape n → Finset (Fin n) → ℚ) :=
@@ -59,7 +59,7 @@ theorem positive (P : _root_.Uniform2754.IncompleteRows.Windows)
   have z := projectedMarked (f:=f) (g:=g) P false e.2 ne D vis time (fun i _ => hj i)
     cut ends ex early lo hi stop e.1 len (W S e) (wn S ne e he) (ok S ne e he)
   have h := splitAssignment (t:=w) (k:=k) false S e.2 e.1 align target
-    (freeHeld (k:=k) (f:=f) (t:=t) (g:=g) D helpers) (earliestFree k B S e)
+    (freeHeld (k:=k) (f:=f) (t:=t) (g:=g) D helpers) (selectedFree k B S e)
   refine le_trans h.le ((mul_le_mul_of_nonneg_right z (probNN _)).trans ?_)
   unfold shapePrice
   exact le_of_eq (by ring)

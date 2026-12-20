@@ -38,7 +38,8 @@ theorem oneRole (R : Roots) (k : Fin 3) (ht : t ≤ 28) (sub : u ⊆ s) (m : e �
   rw [sum_const,nsmul_eq_mul] at h
   refine le_trans ?_ (mul_le_mul_of_nonneg_right h (chargeNN _ _ _ _))
   have len : e.1.length = 2 := (admissible m).1
-  rw [roleWeight,len,mul_assoc (1 / _ : ℚ)]
+  simp only [roleWeight,selected44]
+  rw [len,mul_assoc (1 / _ : ℚ)]
   refine le_trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left (allFees R ht sub m) (by positivity : 0 ≤ (1:ℚ)/2^2))
       (probNN _)) ?_
