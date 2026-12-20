@@ -7344,6 +7344,8 @@ globs = [
   "Uniform2754IncompleteTerminalRestrict",
   "Uniform2754IncompleteTerminalRho",
   "Uniform2754IncompleteTerminalRound",
+  "Uniform2754IncompleteTerminalRowCover",
+  "Uniform2754IncompleteTerminalRowFold",
   "Uniform2754IncompleteTerminalRun",
   "Uniform2754IncompleteTerminalSeed",
   "Uniform2754IncompleteTerminalSelect",

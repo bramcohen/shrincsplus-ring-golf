@@ -9,9 +9,18 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 * At 36 and 40, [TerminalRaw](../src/Uniform2754IncompleteTerminalRaw.lean) proves `fixedOfRaw` for allowed cuts and at most 28 labels. The remaining comparison is `Raw`. For r marked labels in a selected set of size h the direct bill is the end fold at state (0,h,r), multiplied by r! (h−r)! / 2^(11h). The fold uses node zero of [rates](../src/Uniform2754IncompleteTerminalCurve.lean). The interpolation proof propagates the scalar inequalities through both orders of the word and repair stages.
 * [TerminalChoices](../src/Uniform2754IncompleteTerminalChoices.lean) gives a menu for each ordinary contact. An initial center has remaining bit mass at most one. Each specified arrival time and type has mass at most one half. [TerminalMarker](../src/Uniform2754IncompleteTerminalMarker.lean) gives mass at most one for a specified repair marker.
 
+### Terminal cuts 36 and 40
+
+[TerminalBill](../src/Uniform2754IncompleteTerminalBill.lean) proves `fixedOfOrdered`. It reduces the physical comparison to `Ordered` by cancelling the common site factor and averaging over both word masks and the guard column. For every eligible set of h labels with r marked labels, r ≠ 1, the remaining target is an average charge at most r! (h−r)! times the end fold at (0,h,r).
+
+* [TerminalDraw](../src/Uniform2754IncompleteTerminalDraw.lean) bounds the average guard charge for fixed survivors and at most four fresh labels. Only the fresh labels incur an ordering factor.
+* [TerminalTable](../src/Uniform2754IncompleteTerminalTable.lean) proves that the total mass of the ordered histories over the common target words is exactly n! times the table entry, where n counts new arrivals. The entry retains the failure mask, survivor count and marked count.
+* [TerminalRepairCover](../src/Uniform2754IncompleteTerminalRepairCover.lean) gives a layout for every slot in a list of distinct missed slots. Each label belongs to at most one such slot. [TerminalNamedRows](../src/Uniform2754IncompleteTerminalNamedRows.lean) bounds the sum over layouts and label subsets by a single ordering factor times the repair recurrence. [TerminalMonotone](../src/Uniform2754IncompleteTerminalMonotone.lean) compares that recurrence with the repair polynomial for the failure mask.
+* [TerminalRowFold](../src/Uniform2754IncompleteTerminalRowFold.lean) combines the repair bounds for a family of shapes. Agreement on the repair labels must determine the family member. [TerminalRowCover](../src/Uniform2754IncompleteTerminalRowCover.lean) proves the weighted sum bound even when several layouts fit the same member.
+
 ## Open proof work
 
-For `Raw`, sum the physical assignments over the chosen labels, their rank masks and the guard and repair choices with the multiplicities of the end fold. The individual menu bounds alone do not establish this comparison. Cuts 28 and 32 still need their wave comparison. The prefix covers, their degree bounds, and the path estimate also remain open.
+To establish `Ordered`, connect the physical ordinary contacts to the ordered histories and sum the joint assignments across word boundaries, repairs and the guard. The separate bounds above do not yet prove the joint comparison. Cuts 28 and 32 still need their wave comparison. The prefix covers, their degree bounds, and the path estimate also remain open.
 
 ## Deferred data checks
 
@@ -36,3 +45,7 @@ Use the representative with a or i zero. No extra guard comparisons are needed. 
 | Middle, at 28 | 375 | 1,445 |
 
 The [Python test](../tools/incomplete_terminal_alphabet_check.py) checks all 3,470 equalities. Their kernel checks are deferred. No separate comparison tables need checking for this step. [TerminalCompare](../src/Uniform2754IncompleteTerminalCompare.lean) proves the joint mask law by conditioning on the common target, then multiplying the helper probabilities. [TerminalMissed](../src/Uniform2754IncompleteTerminalMissed.lean) identifies a repair slot with a failure bit common to every helper. [TerminalPair](../src/Uniform2754IncompleteTerminalPair.lean) applies the last alphabet twice and preserves the independent guard column.
+
+### Repair prices
+
+[TerminalRho](../src/Uniform2754IncompleteTerminalRho.lean) proves the repair menu count bound for all terminal slots. The reference price `repairPrice m` is the natural-number value of `IncompleteSeedForm.rho m` cast to a nonnegative rational. For each distinct supplied price function ρ, `Enough ρ` asks for **28 comparisons**, one for each m from 1 through 28, that the reference price is at most ρ(m). Choosing the reference price itself discharges them by reflexivity. These comparisons are separate from the stored fold ceilings.
