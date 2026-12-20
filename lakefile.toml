@@ -4439,6 +4439,7 @@ globs = [
   "Uniform2754ChainRepairGapFallback",
   "Uniform2754ChainRepairGapFinishCore",
   "Uniform2754ChainRepairGapFixed",
+  "Uniform2754ChainRepairGapFixedBonus",
   "Uniform2754ChainRepairGapFixedPoint",
   "Uniform2754ChainRepairGapFreeBook",
   "Uniform2754ChainRepairGapFreeChoice",
