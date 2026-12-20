@@ -1,4 +1,4 @@
-import Uniform2754ChainWarmProofTraceShadowReadout
+import Uniform2754ChainWarmProofTraceShadowWeightReadout
 import Uniform2754ChainWarmProofTraceShadowRoundQ
 import Mathlib.Tactic.Linarith
 
