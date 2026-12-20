@@ -48,6 +48,7 @@ theorem booked_projected (k : Fin 3) (n j : ℕ) (m : Fin 9) (h : proj k n j m) 
   rw [hT, hM, ← hq, ← hj, ← price_eq_review r _ hg (by omega)]
   rw [htk] at hp
   have hx : (0 : ℚ) ≤ (EndTable.endTicks k.val n j m.val : ℚ) := Nat.cast_nonneg _
+  rw [hq, hj]
   exact hp.trans (sub_one_div_le _ hx)
 
 #print axioms price_eq_review
