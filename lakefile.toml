@@ -4278,6 +4278,7 @@ globs = [
   "Uniform2754ChainRadiusProofLateSelected",
   "Uniform2754ChainRadiusProofLateSkip",
   "Uniform2754ChainRadiusProofLateStack",
+  "Uniform2754ChainRadiusProofLateTable",
   "Uniform2754ChainRadiusProofLateTotal",
   "Uniform2754ChainRadiusProofLateVacant",
   "Uniform2754ChainRadiusProofLite",
