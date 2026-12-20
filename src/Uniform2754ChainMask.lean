@@ -1,5 +1,10 @@
 import Alias29Factor
 import Alias29Sweep
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Algebra.Order.Sub.Basic
+import Mathlib.Data.Nat.SuccPred
+import Mathlib.Tactic.Ring
 
 /-! Signed threshold expansion for the four-slot chain rows.
 Each helper draws one complete digit word, shared across its tested slots.

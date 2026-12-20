@@ -1,4 +1,5 @@
 import Alias29Factor
+import Mathlib.Order.Lattice.Nat
 namespace Alias29.Transform.Dep
 open Finset
 open scoped Classical

@@ -1,5 +1,7 @@
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Tactic.NormNum.Basic
 namespace Alias29.Transform
 open Finset Fintype
 noncomputable section
