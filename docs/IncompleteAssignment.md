@@ -247,9 +247,19 @@ For an explicit forest, [PrefixForestInvoice](../src/Uniform2754IncompletePrefix
 
 For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoice.lean) takes the residual check and normalized tilt. For each required marker degree r, supply the zero-stamp test, a positive extraction value x, and outline ceilings whose sum is at most the stored area times the marker entry times x^r. [PrefixAreaCeiling](../src/Uniform2754IncompletePrefixAreaCeiling.lean) gives a sufficient product bound using only the latest marked spots for the helper bonuses.
 
+### Pricing outlines without target histories
+
+[PrefixPaidTables](../src/Uniform2754IncompletePrefixPaidTables.lean) gives `Stem.paidOfTables`. For each row and gap length choose a finite set S containing the outline of every realized layout. The price comparisons over S use the gap length, helper count, row data and outline fields. They do not use tickets or release histories. The stopped moment and suffix hypotheses remain separate.
+
+[PrefixTagged](../src/Uniform2754IncompletePrefixTagged.lean) pairs the route with the first-occurrence rank of each mark. For each rank take the largest level and the coordinate at that level. Marks for one helper at the same level must agree on the coordinate. [PrefixFinalSpots](../src/Uniform2754IncompletePrefixFinalSpots.lean) proves that this construction recovers the complete list of latest spots in helper order.
+
+[PrefixForestTable](../src/Uniform2754IncompletePrefixForestTable.lean) uses one invoice per active spot count c, shared across all latest levels and all allowed c-element subsets. For each outline, choose a nonnegative threshold at each spot and bound either the scalar cost or all required degree coefficients. Both sets of allowances are nonnegative, so adding extra outlines to S is safe if the larger sums fit the row.
+
+[PrefixAreaTable](../src/Uniform2754IncompletePrefixAreaTable.lean) sums the explicit tilted rate over S for each required marker degree. Its proof uses nonnegativity of the rate to include unrepresented outlines.
+
 ## Open proof work
 
-Connect the outline ceilings to the primary side sums and prove the average stopped moment bounds. The outline proofs still quantify over realized layouts. Supply the forest index maps and marker checks, and establish the required suffix checks.
+Connect the outline ceilings to the primary side sums and prove the average stopped moment bounds. Construct a finite cover of realized outlines from the two gap sides and their repeated marks. Supply the forest index maps and marker checks, and establish the required suffix checks.
 
 ## Deferred data checks
 
