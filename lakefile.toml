@@ -8539,6 +8539,8 @@ globs = [
   "Uniform2754LateWeightedCharges",
   "Uniform2754LateWeightedDot",
   "Uniform2754LateWeightedDyadic",
+  "Uniform2754LateWeightedEndpoint",
+  "Uniform2754LateWeightedEndpointFit",
   "Uniform2754LateWeightedInitial",
   "Uniform2754LateWeightedInvoice",
   "Uniform2754LateWeightedLinearBill",
