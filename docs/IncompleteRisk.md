@@ -33,7 +33,10 @@ Run `python3 -B tools/incomplete_projection.py`. Pass `--phase FILE` to check
 a GapPhase CSV export. The script uses the public PH denominators and
 reconstructs the first-overlap window bound. Every rejected cardinality
 is checked with an exit upper bound as in `OrbitFirstScreen.stepQuote`.
-For every allowed cut b it takes the minimum over r from t through b−1
+Use `--books` to regenerate [IncompleteBooks](../src/Uniform2754IncompleteBooks.lean).
+Its theorem `checked` supplies a `Cyclic.Book` for every load 4…28, using
+4,727 interval checks over 1,100 load-date pairs. This checks the first
+overlap counts only. The numerical diagnostic for every allowed cut b takes the minimum over r from t through b−1
 of reach(t,r) times 2049 / 2^min(11,b−r). The r=t term alone limits this
 to 2049/2048. Of 2,500 eligible triples, 190 have a projection above one.
 All 190 have stored phase one. This does not prove the physical mass exceeds
