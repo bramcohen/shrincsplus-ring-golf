@@ -1,7 +1,6 @@
 import Fraction
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Rat.Defs
-import Mathlib.Tactic
 -- Numerical lemmas adapted from #850 Match/Next60Num.lean.
 namespace Short2755
 set_option maxHeartbeats 8000000
