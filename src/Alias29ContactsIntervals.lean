@@ -1,4 +1,4 @@
-import Mathlib.Tactic
+import Mathlib.Order.Interval.Finset.Nat
 namespace Short2755.Primary.RootGame.Alias29.Reentry
 open Finset
 set_option maxHeartbeats 300000
