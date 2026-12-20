@@ -2613,6 +2613,7 @@ globs = [
   "Uniform2754CarrierLink",
   "Uniform2754CarrierPinClassM",
   "Uniform2754CarrierSlackLink",
+  "Uniform2754CarrierStopTable",
   "Uniform2754Certified",
   "Uniform2754ChainActive",
   "Uniform2754ChainActiveBill",
