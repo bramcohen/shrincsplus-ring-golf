@@ -6444,6 +6444,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdAdjRootWindow",
   "Uniform2754HighSourceOrderedEventOrdAntiGeom",
   "Uniform2754HighSourceOrderedEventOrdAntiRuns",
+  "Uniform2754HighSourceOrderedEventOrdArcCount",
   "Uniform2754HighSourceOrderedEventOrdAvail",
   "Uniform2754HighSourceOrderedEventOrdAvailGas",
   "Uniform2754HighSourceOrderedEventOrdBgProd",
