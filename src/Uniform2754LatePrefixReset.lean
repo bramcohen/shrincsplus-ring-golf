@@ -18,7 +18,7 @@ structure Entry (r : Row) (t : ℕ) (s : State) (B : Finset (Fin n)) (d : Fin n 
 theorem group_size (r : Row) (s : State) :
     min r.lanes (s.count - s.busy) ≤ (s.reset r r.start).stale r := by
   simp only [State.stale,State.reset,if_true]
-  split <;> split <;> omega
+  omega
 
 theorem Entry.reset (h : Entry r t s B d) : Inventory r t (s.reset r t) B d := by
   by_cases e : t = r.start

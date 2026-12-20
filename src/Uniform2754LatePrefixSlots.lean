@@ -47,7 +47,7 @@ theorem point_mono (u date dist : ℕ) (v : Bool) :
     exact le_max_left _ _
   · exact le_rfl
 
-def State.stale (s : State) (r : Row) := if s.group = 7 then r.lanes else 2*s.group
+def State.stale (s : State) (_r : Row) := s.group
 
 theorem total_bound (s : State) (r : Row) (t date dist : ℕ) (a : Bool)
     (pool : Finset I) (old : I → Prop) [DecidablePred old] (f : I → ℕ)

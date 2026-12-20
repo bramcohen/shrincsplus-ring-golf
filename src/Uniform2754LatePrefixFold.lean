@@ -76,17 +76,17 @@ def State.busy (s : State) := s.center + 2*s.pending.toNat
 
 def State.reset (s : State) (r : Row) (t : Nat) : State :=
   if t = r.start then
-    {s with count := s.busy, group := if r.grouped then min 7 ((s.count-s.busy+1)/2) else 7}
+    {s with count := s.busy, group := s.count-s.busy}
   else s
 
 def State.slots (s : State) (r : Row) (fresh : Bool) :=
   if fresh then r.lanes - s.count else s.count - s.busy
 
-/-- Sum over available slots. At most twice the stored group index can
-have pre-window releases, except for the overflow group. -/
+/-- Sum over available slots. The stored count of inactive lanes at
+reset bounds the number of slots with pre-window releases. -/
 def State.total (s : State) (r : Row) (t : Nat) (fresh : Bool)
     (date distance size : Nat) :=
-  let stale := if s.group = 7 then r.lanes else 2*s.group
+  let stale := s.group
   let rate := point r.width date distance (fresh && t < r.start)
   if !fresh || size <= stale then size*rate
   else stale*rate + (size-stale)*point r.width date distance true
