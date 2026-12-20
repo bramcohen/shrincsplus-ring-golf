@@ -17,7 +17,9 @@ the recursions equal to the specification:
 * `blockCheck`, `block_ok`: one kernel-checked Boolean per block `(Sm, av)` gives, for every
   `k + n ≤ cap`, the stored number as the value at `x` and the lane bound `wordPoly(1) < x`, which
   is the hypothesis of `IncompleteKronecker.kron_decode`.  The lane bound is proved for every
-  entry from one comparison per block: the total weight times a power of the largest `A(1)`, `B(1)`.
+  entry from one comparison per block: the total weight times a power of the largest `A(1)`, `B(1)`;
+* `block_ok2`, `rows_of_chunks`: the same checks cut into smaller declarations (a block as two
+  halves of the word list, the rows by chunks of words), to bound the memory of each declaration.
 -/
 namespace Uniform2754.IncompleteWordEval
 
@@ -432,6 +434,89 @@ theorem block_ok (S : Spec) (X x cap Sm av : ℕ) (hX : S.r < X) (V : List (List
   rw [← block_spec S X 1 Sm av cap hX k n h, look_blockEval cap _ k n h]
   exact sum_le_bound _ k n cap h
 
+/-! ### Checks in smaller declarations
+
+The kernel holds the whole reduction of one declaration in memory, so the checks are also stated in
+parts: a block as the sum of two halves of the word list, and the comparison rows by chunks of
+words. -/
+
+theorem look_blockEval_split (cap : ℕ) (ts : List (ℕ × ℕ × ℕ)) (h k n : ℕ) (hk : k + n ≤ cap) :
+    look (addLL (blockEval cap (ts.take h)) (blockEval cap (ts.drop h))) k n = look (blockEval cap ts) k n := by
+  rw [look_addLL, look_blockEval _ _ _ _ hk, look_blockEval _ _ _ _ hk, look_blockEval _ _ _ _ hk,
+    ← List.sum_append, ← List.map_append, List.take_append_drop]
+
+/-- First half of a block: the first `h` words, and the lane bound of the whole block. -/
+def blockCheckA (S : Spec) (x cap Sm av : ℕ) (rows : List (List ℕ)) (h : ℕ) (V : List (List ℕ)) : Bool :=
+  decide (blockEval cap ((triples S x Sm av rows).take h) = V)
+    && decide (sumU (triples S 1 Sm av rows) * mx (triples S 1 Sm av rows) ^ cap < x)
+
+/-- Second half of a block: the words from `h` on. -/
+def blockCheckB (S : Spec) (x cap Sm av : ℕ) (rows : List (List ℕ)) (h : ℕ) (V : List (List ℕ)) : Bool :=
+  decide (blockEval cap ((triples S x Sm av rows).drop h) = V)
+
+/-- **A block checked in two halves decodes to the coefficients of the word polynomial.** -/
+theorem block_ok2 (S : Spec) (X x cap Sm av : ℕ) (hX : S.r < X) (h : ℕ) (V1 V2 : List (List ℕ))
+    (hA : blockCheckA S x cap Sm av (cRows S X) h V1 = true)
+    (hB : blockCheckB S x cap Sm av (cRows S X) h V2 = true) (k n : ℕ) (hk : k + n ≤ cap) :
+    look (addLL V1 V2) k n = (wordPoly S Sm av k n).eval x ∧ (wordPoly S Sm av k n).eval 1 < x := by
+  unfold blockCheckA at hA
+  unfold blockCheckB at hB
+  rw [Bool.and_eq_true, decide_eq_true_eq, decide_eq_true_eq] at hA
+  rw [decide_eq_true_eq] at hB
+  refine ⟨?_, lt_of_le_of_lt ?_ hA.2⟩
+  · rw [← hA.1, ← hB, look_blockEval_split cap _ h k n hk, block_spec S X x Sm av cap hX k n hk]
+  · rw [← block_spec S X 1 Sm av cap hX k n hk, look_blockEval cap _ k n hk]
+    exact sum_le_bound _ k n cap hk
+
+/-- `n` consecutive chunks of `c` entries. -/
+def chunksOf {α : Type} (c : ℕ) : ℕ → List α → List (List α)
+  | 0, _ => []
+  | n + 1, l => l.take c :: chunksOf c n (l.drop c)
+
+theorem chunksOf_length {α : Type} (c n : ℕ) (l : List α) : (chunksOf c n l).length = n := by
+  induction n generalizing l with
+  | zero => rfl
+  | succ n ih => simp [chunksOf, ih]
+
+theorem chunksOf_flatten {α : Type} (c n : ℕ) (l : List α) (h : l.length ≤ n * c) :
+    (chunksOf c n l).flatten = l := by
+  induction n generalizing l with
+  | zero =>
+    have : l = [] := List.length_eq_zero_iff.mp (by omega)
+    simp [chunksOf, this]
+  | succ n ih =>
+    rw [chunksOf, List.flatten_cons, ih (l.drop c) (by rw [List.length_drop, Nat.succ_mul] at *; omega),
+      List.take_append_drop]
+
+/-- The comparison rows of chunk `i` of the words. -/
+def rowsChunk (S : Spec) (X c n i : ℕ) : List (List ℕ) :=
+  ((chunksOf c n (words S.c S.t)).getD i []).map fun a => unpack X (cPack X S.r S.count a (words S.c S.t) 0)
+
+/-- **The comparison rows from checked chunks.** -/
+theorem rows_of_chunks (S : Spec) (X c n : ℕ) (parts : List (List (List ℕ))) (hlen : S.count ≤ n * c)
+    (hp : parts.length = n) (h : ∀ i < n, rowsChunk S X c n i = parts.getD i []) :
+    cRows S X = parts.flatten := by
+  have e : (chunksOf c n (words S.c S.t)).map
+      (List.map fun a => unpack X (cPack X S.r S.count a (words S.c S.t) 0)) = parts := by
+    apply List.ext_getElem
+    · rw [List.length_map, chunksOf_length, hp]
+    · intro i h1 h2
+      rw [List.length_map, chunksOf_length] at h1
+      have := h i h1
+      unfold rowsChunk at this
+      have h1' : i < (chunksOf c n (words S.c S.t)).length := by rw [chunksOf_length]; exact h1
+      rw [List.getD_eq_getElem?_getD, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h1',
+        List.getElem?_eq_getElem h2, Option.getD_some, Option.getD_some] at this
+      rw [List.getElem_map]
+      exact this
+  have key : ∀ f : Word → List ℕ,
+      (words S.c S.t).map f = ((chunksOf c n (words S.c S.t)).map (List.map f)).flatten := fun f => by
+    rw [← List.map_flatten, chunksOf_flatten c n _ hlen]
+  unfold cRows
+  rw [key, e]
+
 #print axioms block_ok
+#print axioms block_ok2
+#print axioms rows_of_chunks
 
 end Uniform2754.IncompleteWordEval
