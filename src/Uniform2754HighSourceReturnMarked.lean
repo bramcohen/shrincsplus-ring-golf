@@ -56,8 +56,8 @@ theorem return_marked (e : Cover.Complete f p t h xs) (hh : h ≤ 11) (a : Fin n
   obtain ⟨z, w, _, _, lo, hi⟩ := enclosure (FrameOf.advanceSite a₁.2.2 (d+1)) a₁.1 a₁.2.1
     (size_pos _) (splitSize _ d)
   have b22 := b₁.2.2
-  unfold FrameOf.atSite same at b22
-  unfold same at w
+  unfold FrameOf.atSite _root_.Short2755.Primary.RootGame.Alias29.Geometry.same at b22
+  unfold _root_.Short2755.Primary.RootGame.Alias29.Geometry.same at w
   have y0 : 0 ≤ m.x := b₁.1
   have y1 : m.x ≤ 1024 := by have := b₁.2.1; omega
   have sp := size_pos (heads xs a).i
