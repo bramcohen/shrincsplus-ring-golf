@@ -52,4 +52,55 @@ theorem arrival_sum (q s j n : ℕ) (K : ℕ → ℚ) :
 
 #print axioms arrival_sum
 
+/-- For `q <= N` the falling factorial vanishes beyond the cut-off. -/
+theorem fall_trunc {q N s d : ℕ} (hq : q ≤ N) (hd : N < d) : q.descFactorial (s + d) = 0 :=
+  Nat.descFactorial_eq_zero_iff_lt.mpr (by omega)
+
+#print axioms fall_trunc
+
+/-- Cut-offs `N <= M` give the same weight sum when `q <= N`. -/
+theorem sum_trunc {q N M s : ℕ} (K : ℕ → ℚ) (hq : q ≤ N) (hNM : N ≤ M) :
+    ∑ d ∈ Finset.range (M + 1), K d * (q.descFactorial (s + d) : ℚ)
+      = ∑ d ∈ Finset.range (N + 1), K d * (q.descFactorial (s + d) : ℚ) := by
+  symm
+  refine Finset.sum_subset (fun x hx => Finset.mem_range.mpr ?_) ?_
+  · have := Finset.mem_range.mp hx
+    omega
+  intro d hd hd'
+  have h0 := Finset.mem_range.mp hd
+  have h2 := mt Finset.mem_range.mpr hd'
+  have h1 : N < d := by omega
+  rw [fall_trunc (s := s) hq h1]
+  simp
+
+#print axioms sum_trunc
+
+/-- The pushed double sum of `arrival_sum` has the same cut-off invariance. -/
+theorem arrival_sum_trunc {q N M : ℕ} (s j : ℕ) (K : ℕ → ℚ) (hq : q ≤ N) (hNM : N ≤ M) :
+    ∑ d ∈ Finset.range (M + 1), ∑ l ∈ Finset.range (d + 1),
+        K d * ((d.choose l * j.choose l * l.factorial : ℕ) : ℚ)
+          * (q.descFactorial (s + d + j - l) : ℚ)
+      = ∑ d ∈ Finset.range (N + 1), ∑ l ∈ Finset.range (d + 1),
+        K d * ((d.choose l * j.choose l * l.factorial : ℕ) : ℚ)
+          * (q.descFactorial (s + d + j - l) : ℚ) := by
+  symm
+  refine Finset.sum_subset (fun x hx => Finset.mem_range.mpr ?_) ?_
+  · have := Finset.mem_range.mp hx
+    omega
+  intro d hd hd'
+  have h0 := Finset.mem_range.mp hd
+  have h2 := mt Finset.mem_range.mpr hd'
+  have h1 : N < d := by omega
+  apply Finset.sum_eq_zero
+  intro l _
+  by_cases hlj : l ≤ j
+  · have hz : q.descFactorial (s + d + j - l) = 0 :=
+      Nat.descFactorial_eq_zero_iff_lt.mpr (by omega)
+    rw [hz]
+    simp
+  · have hz : j.choose l = 0 := Nat.choose_eq_zero_of_lt (by omega)
+    simp [hz]
+
+#print axioms arrival_sum_trunc
+
 end WarmCore.Intake.Shadow
