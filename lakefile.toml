@@ -5494,6 +5494,7 @@ globs = [
   "Uniform2754ChainWarmProofTraceShadowReadoutRound",
   "Uniform2754ChainWarmProofTraceShadowReject",
   "Uniform2754ChainWarmProofTraceShadowRound",
+  "Uniform2754ChainWarmProofTraceShadowRoundChain",
   "Uniform2754ChainWarmProofTraceShadowRoundIter",
   "Uniform2754ChainWarmProofTraceShadowRoundProd",
   "Uniform2754ChainWarmProofTraceShadowRoundQ",
