@@ -2,6 +2,8 @@ import Uniform2754ChainWarmProofTraceShadowFold
 import Uniform2754ChainWarmProofTraceShadowDigits
 import Mathlib.Algebra.Polynomial.Degree.Definitions
 import Mathlib.Algebra.Polynomial.Eval.Defs
+import Mathlib.Algebra.Polynomial.Eval.Degree
+import Mathlib.Algebra.Polynomial.Degree.Operations
 
 /-!
 UNTESTED draft (not built by the author). Build after `ShadowDigits` and `ShadowFold`.
@@ -12,6 +14,8 @@ of its coefficients.  Hence every coefficient is `< large = 2^1024`, evaluation 
 `2^1024` has no carry, and `Bits.part 1024` returns the coefficient.  This discharges the
 hypotheses `h1`/`h2` of `ShadowSample.sample_mono`.
 -/
+
+set_option exponentiation.threshold 2048
 
 namespace WarmCore.Intake.Light
 
