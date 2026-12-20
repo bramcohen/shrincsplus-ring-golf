@@ -7133,6 +7133,7 @@ globs = [
   "Uniform2754IncompleteGrid",
   "Uniform2754IncompleteGuard",
   "Uniform2754IncompleteInjections",
+  "Uniform2754IncompleteInventory",
   "Uniform2754IncompleteKronecker",
   "Uniform2754IncompleteLaw",
   "Uniform2754IncompleteMarking",
