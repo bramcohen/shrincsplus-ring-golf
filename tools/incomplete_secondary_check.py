@@ -1,0 +1,30 @@
+"""Check secondary heights and short-run limits using the ordinary gap digits."""
+import re
+from pathlib import Path
+
+source = Path(__file__).resolve().parents[1] / 'src/Uniform2754OrdinaryGapLimits.lean'
+digits = {int(q): int(x) for q, x in re.findall(r'def gaps(\d+) : ℕ := (\d+)', source.read_text() + source.with_name('Alias29WaveGaps.lean').read_text())}
+
+
+def gap(q, t):
+    return 0 if t == 46 else (digits[q] >> (11*(45-t))) % 2048
+
+
+count = short = peak = 0
+for q in range(4, 29):
+    for t in range(1, 36):
+        for length in range(1, gap(q, t+11)+1):
+            height = min(35-t, 10-(length-1).bit_length())
+            end = t+11+height
+            width = length << height
+            assert 0 <= height and end <= 46 and width <= 1024
+            count += 1
+            if length <= 8:
+                limit = gap(q, end)
+                assert 2*limit < width, (q, t, length, height, end, limit)
+                peak = max(peak, limit)
+                short += 1
+                for h in range(height+1):
+                    scale = 1 << (height-h)
+                    assert (limit//scale)*scale <= limit < (limit//scale+1)*scale
+print(count, "runs,", short, "short runs, maximum short limit", peak)
