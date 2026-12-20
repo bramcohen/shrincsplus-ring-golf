@@ -170,3 +170,11 @@ eight pattern bits. Starts are enumerated by signed displacement,
 excluding the path and root, followed by the two children of each root
 in date order. Within an arm the receipt lists parents before children.
 OrdEarlyOrder.ordered_perm justifies the arm order in the forest sum.
+
+The theorem `covered` checks the window flags and the 8, 9 and 9 daily
+boundary labels. OrdEarlyNamed.named_window proves that these checks,
+`named` and `addressed` supply the coordinate hypotheses for any path
+with the stated bits and those three boundary counts. Its proof uses
+the modular start interval, both child positions and the root at each
+date. This proves coverage, while local consistency of the tables using
+the coordinates remains a separate condition.

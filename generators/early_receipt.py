@@ -6,7 +6,7 @@ from pathlib import Path
 
 from early_contraction import D, N, U, ceil, envelope, load, mm, run
 
-BASE = "Uniform2754HighSourceOrderedEventOrdEarlySkeleton"
+BASE = "Uniform2754HighSourceOrderedEventOrdEarlySlots"
 
 
 def option(i):
@@ -201,6 +201,8 @@ class Receipt:
             f"def bits : Skeleton.Bits := fun i => {ones}",
             "theorem addressed : Skeleton.check bits labels = true := by decide +kernel",
             "#print axioms addressed",
+            "theorem covered : Skeleton.complete bits labels = true := by decide +kernel",
+            "#print axioms covered",
             "def receipt : Receipt where",
         ]
         for key, part in self.parts.items():
