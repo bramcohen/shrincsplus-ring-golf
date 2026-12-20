@@ -11,10 +11,11 @@ groups read from `cap`.
 
 **Status of the links.**  `FeesAreInvoice` is proved in `IncompleteFeesLink.fees_eq`, and
 `SeedIsTerminal` for at most 28 labels in `IncompleteSeedLink.seed_terminal` (against
-`Alias29PinAllTable.table8`); both need a tree with the generated tables, so this module does not
-import them.  Still named: `SeedVirtual29` (the diagonal `k + h = 29` of the seed),
-`IncompleteProcessFold` (the process against the fold; both stated in `IncompleteSeedLink`) and
-`CapIsCapacity`.
+`Alias29PinAllTable.table8`); and `CapIsCapacity` at the thirteen points the slots read in
+`IncompleteCapLink.cap_capacity` (against `Alias29WaveSpan.span`).  All three need a tree with the
+generated tables, so this module does not import them.  Still named: `SeedVirtual29` (the diagonal
+`k + h = 29` of the seed) and `IncompleteProcessFold` (the process against the fold), both stated
+in `IncompleteSeedLink`.
 
 **Outside links.**  Three things are not proved by these theorems.  Each is a link from this table
 layer (task CH40b, the Incomplete line of D2) to the rest of the chain, named here so that the

@@ -6795,6 +6795,7 @@ globs = [
   "Uniform2754ImagesWalk",
   "Uniform2754IncompleteBlockFold",
   "Uniform2754IncompleteCap",
+  "Uniform2754IncompleteCapLink",
   "Uniform2754IncompleteCells",
   "Uniform2754IncompleteClosed29",
   "Uniform2754IncompleteCollapse",
