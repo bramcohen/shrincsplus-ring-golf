@@ -6741,6 +6741,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdPinSize",
   "Uniform2754HighSourceOrderedEventOrdPinSoloEdge",
   "Uniform2754HighSourceOrderedEventOrdPinSoloMass",
+  "Uniform2754HighSourceOrderedEventOrdPinSuppliers",
   "Uniform2754HighSourceOrderedEventOrdPinTail",
   "Uniform2754HighSourceOrderedEventOrdPinTrace",
   "Uniform2754HighSourceOrderedEventOrdPinTransport",
