@@ -26,14 +26,16 @@ theorem listed {zs : Trail n} (h : actual k i x b zs) :
 
 /-- The two sides share one release history. Each owner is charged only at
 its first mark, with all further marks on that same path. -/
-theorem individual (z : Term k n i x) (early : i < 34) (xs : Trail n) :
-    probability (fun b => history z.box b ∧ actual k i x b xs) ≤
+theorem individualListed (z : Term k n i x) (early : i < 34) (xs : Trail n) :
+    probability (fun b => history z.box b ∧
+      GapReceipt.Listed (firstFrame k x i) (Event.tapes k b) (i+1) 11 xs) ≤
       z.weight * 2 * (∏ a ∈ owners xs, z.state.fee a) * returnPrice xs := by
-  let P := fun b => history z.box b ∧ actual k i x b xs
+  let P := fun b => history z.box b ∧
+      GapReceipt.Listed (firstFrame k x i) (Event.tapes k b) (i+1) 11 xs
   rw [Term.weight_eq]
   by_cases ok : ∃ b, P b
   · obtain ⟨b,h⟩ := ok
-    have e := listed h.2
+    have e := h.2
     let T := owners xs
     let v := z.state
     let R := T \ (v.U ∪ v.C)
@@ -71,7 +73,7 @@ theorem individual (z : Term k n i x) (early : i < 34) (xs : Trail n) :
         covered:=by
           intro c hc
           refine ⟨hc.1,fun a ha => ?_⟩
-          have u := (listed hc.2 _ (headSpec a ha).1).2.2.2
+          have u := (hc.2 _ (headSpec a ha).1).2.2.2
           rw [(headSpec a ha).2.1] at u
           exact u,
         priced:=by
@@ -79,12 +81,17 @@ theorem individual (z : Term k n i x) (early : i < 34) (xs : Trail n) :
           simpa [GapReceipt.tagRate,U,C,m,Incoming.rate] using GapReceipt.tagLe i v.U v.C v.r v.d a }
     have q := GapReceipt.shapePrice desc e le_rfl (by omega) (fun _ _ => rfl)
       (fun a _ => (v.exposed a).later (Nat.le_add_right _ _))
-    exact le_trans (probMono (fun c hc => ⟨hc,fun u hu => (listed hc.2 _ hu).2.2.2⟩)) q
+    exact le_trans (probMono (fun c hc => ⟨hc,fun u hu => (hc.2 _ hu).2.2.2⟩)) q
   have zero : probability P=0 := by simp [probability,avg,Masks.ind,not_exists.mp ok]
   change probability P ≤ _
   rw [zero,bitsPrice]
   exact mul_nonneg (mul_nonneg (mul_nonneg (probNN _) (by norm_num))
     (prod_nonneg fun a _ => z.state.nn a)) (by positivity)
+
+theorem individual (z : Term k n i x) (early : i < 34) (xs : Trail n) :
+    probability (fun b => history z.box b ∧ actual k i x b xs) ≤
+      z.weight * 2 * (∏ a ∈ owners xs, z.state.fee a) * returnPrice xs := by
+  exact (probMono (fun _ h => ⟨h.1,listed h.2⟩)).trans (individualListed z early xs)
 
 def realizes (k : Fin 3) (i : ℕ) (x : Ticket) (u : Pattern) (b : Bucket n) :=
   ∃ xs, code xs=u ∧ actual k i x b xs
@@ -159,6 +166,7 @@ theorem gapMoments (k : Fin 3) (x : Ticket) (hn : 0 < n) (early : i < 34) :
 
 #print axioms gapMoments
 #print axioms patternDegree
+#print axioms individualListed
 #print axioms individual
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Stopped

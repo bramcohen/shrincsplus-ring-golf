@@ -213,6 +213,16 @@ The [threshold test](../tools/incomplete_prefix_occupancy_check.py) covers 11,52
 
 These reductions still need the probability bound for each layout and the stored moment certificates. The Python comparisons use small rational examples.
 
+### Layout probability and column costs
+
+[Injections](../src/Uniform2754IncompleteInjections.lean) now proves the individual history estimate for any list of valid marks. The earlier theorem for a full split follows by forgetting the split. This lets [PrefixListed](../src/Uniform2754IncompletePrefixListed.lean) cover each population using the first failure and the marked sites alone. The cover is a union bound because stopped histories may overlap.
+
+[PrefixLayoutCharge](../src/Uniform2754IncompletePrefixLayoutCharge.lean) proves the layout probability bound. Its ledger has one row for each target and stopped history, with zero weight for a different first frame. Averaging over targets leaves a factor of twice the return price times the ledger charge for the distinct helper names.
+
+[PrefixMenuColumns](../src/Uniform2754IncompletePrefixMenuColumns.lean) needs one common ceiling per plan for the return factor times the stopped moment times the column cost. The proof picks a layout attaining the largest cost in the group, so it also applies when the costs depend on the helper names.
+
+[PrefixColumnProduct](../src/Uniform2754IncompletePrefixColumnProduct.lean) gives a sufficient bound on the moment times the column cost. For r spots and a minimum degree c ≤ r, multiply the premium by p^(r−c) and one factor p+B per old helper. Here B bounds that helper’s summed rates on the spots. Stored ceilings for the frame ledger, the helper rate bounds and the sum over plans remain to be supplied.
+
 ## Open proof work
 
 Prove the column and area price comparisons in `Charges` via the primary history moments and side sums. These comparisons involve physical probability sums and still require proofs before the remaining arithmetic can be treated as stored data. Supply the forest index maps and marker checks.
