@@ -6548,6 +6548,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdLineBlocksK3",
   "Uniform2754HighSourceOrderedEventOrdLineCertK3",
   "Uniform2754HighSourceOrderedEventOrdLineDblK4",
+  "Uniform2754HighSourceOrderedEventOrdLineDecK4",
   "Uniform2754HighSourceOrderedEventOrdLineRatioK3",
   "Uniform2754HighSourceOrderedEventOrdLineSliceK3",
   "Uniform2754HighSourceOrderedEventOrdLineStage1K3",
