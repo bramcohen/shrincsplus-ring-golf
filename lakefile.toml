@@ -8290,6 +8290,8 @@ globs = [
   "Uniform2754LateWeightedCredit",
   "Uniform2754LateWeightedDepth",
   "Uniform2754LateWeightedDraw",
+  "Uniform2754LateWeightedFactor",
+  "Uniform2754LateWeightedFinish",
   "Uniform2754LateWeightedFund",
   "Uniform2754LateWeightedGrid",
   "Uniform2754LateWeightedLinear",
