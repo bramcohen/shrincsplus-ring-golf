@@ -7016,6 +7016,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdVisitLeaf",
   "Uniform2754HighSourceOrderedEventOrdWcCrossGen",
   "Uniform2754HighSourceOrderedEventOrdWcCrossOff",
+  "Uniform2754HighSourceOrderedEventOrdWcCrossTight",
   "Uniform2754HighSourceOrderedEventOrdWindowExact",
   "Uniform2754HighSourceOrderedEventOrdWindowKids",
   "Uniform2754HighSourceOrderedEventOrdWindowRootKid",
