@@ -7365,6 +7365,8 @@ globs = [
   "Uniform2754IncompleteTerminalVariant",
   "Uniform2754IncompleteTerminalWeighted",
   "Uniform2754IncompleteTerminalWitness",
+  "Uniform2754IncompleteTerminalWordCode",
+  "Uniform2754IncompleteTerminalWordMass",
   "Uniform2754IncompleteTerminalWordSets",
   "Uniform2754IncompleteTilt",
   "Uniform2754IncompleteTop32",
