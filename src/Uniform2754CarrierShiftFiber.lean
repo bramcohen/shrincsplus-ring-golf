@@ -70,8 +70,8 @@ theorem bounded (A : Finset Census) (T : Table) (i q N : ℕ)
     (right : ∀ t ≤ N, ∀ d ≤ q, mass A T i t (q-d) ≠ 0 →
       0 ≤ price t d ∧ price t d ≤ ((V.coeff (N-t)).coeff d : ℚ) * b t) :
     (∑ t ∈ range (N+1), ∑ h ∈ range (q+1), mass A T i t h * price t (q-h)) ≤
-      (charge N q P V : ℚ) * scale := by
-  simp only [charge,Nat.cast_sum,Nat.cast_mul,sum_mul]
+      (_root_.Uniform2754.CarrierPacked.charge N q P V : ℚ) * scale := by
+  simp only [_root_.Uniform2754.CarrierPacked.charge,Nat.cast_sum,Nat.cast_mul,sum_mul]
   refine sum_le_sum fun t ht => sum_le_sum fun h hh => ?_
   have ht' : t ≤ N := by simpa using ht
   obtain ⟨mx,px⟩ := left t ht' h (by simpa using hh)

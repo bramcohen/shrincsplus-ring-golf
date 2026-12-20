@@ -55,8 +55,8 @@ theorem lane_eq (e : Bool) (w : Block) (x b y : ℕ) :
 theorem physical (e : Bool) (w : Block) (x y H : ℕ) (p : ℕ → ℚ)
     (hp : ∀ b, H < b → p b = 0) :
     (∑ b ∈ range (H+1), p b * lane e w (source w x b) (target e w x y)) =
-    w.rank * w.marker * diff w.returns (direct (rate e) w.departures p) y := by
-  simp only [lane_eq,diff,direct,mul_sum]
+    w.rank * w.marker * diff w.returns (_root_.Uniform2754.CarrierDerivative.direct (rate e) w.departures p) y := by
+  simp only [lane_eq,diff,_root_.Uniform2754.CarrierDerivative.direct,mul_sum]
   rw [sum_comm]
   refine sum_congr rfl fun r _ => ?_
   rw [sum_eq_single (y+(w.returns+r))]
@@ -94,7 +94,7 @@ theorem off (e : Bool) (w : Block) (i x b : ℕ) (z : Census)
 def billed (e : Bool) (i x : ℕ) (p : ℕ → ℚ) (z : Census) (w : Block) :=
   let y := leftover e w x z
   if i=w.survivors ∧ z = target e w x y then
-    w.rank * w.marker * diff w.returns (direct (rate e) w.departures p) y else 0
+    w.rank * w.marker * diff w.returns (_root_.Uniform2754.CarrierDerivative.direct (rate e) w.departures p) y else 0
 
 theorem billed_eq (e : Bool) (i x H : ℕ) (p : ℕ → ℚ) (z : Census) (w : Block)
     (hp : ∀ b, H < b → p b = 0) :
