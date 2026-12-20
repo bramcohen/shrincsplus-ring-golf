@@ -19,3 +19,25 @@ gives j, k, n and the numerators of the three factors with denominator
 geometric tail starts at five. The C++ search proposes dyadic witnesses.
 Python evaluates the initial ceiling using exact fractions. Lean checks
 the date inequalities and ceiling in the kernel.
+
+## Projected bills
+
+After generating the rows, run in the same repository root and use the
+same destination directory.
+
+    python3 -B generators/weighted/bills.py src
+
+The script checks the input rows against SHA256SUMS and the generated
+modules against BILLS.sha256. Each module imports one weighted row and
+Uniform2754LateWeightedBilling. The theorems are named paid followed by
+the size for endpoint cells and paid for late rows, in the corresponding
+Fast.R... namespace. The conclusions are Billing.high and Billing.late.
+
+The fields of charges.txt are date, width index, lane count, numerator
+and denominator of a proposed common multiplier in ticks, then one or
+more size,ticks pairs. Size zero denotes a combined late bill. The
+multiplier includes the unit cap and the leaf factor. The generator
+multiplies it by the exact row ceiling and divides by the tick allocation
+and common coefficient denominator. The Lean proofs check the resulting
+ratio against both the actual weight and the profile grid. No correctness
+assumption about the proposed multiplier is needed.
