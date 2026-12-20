@@ -17,9 +17,9 @@ def sourceMenu (T : Table) (H k K j : ℕ) (p : Census) (r : Ranked) :=
 def sourcePrice (T : Table) (H k K j : ℕ) (p : Census) (rs : List Ranked) :=
   (rs.map (sourceMenu T H k K j p)).sum
 
-theorem collect_one (P : Finset Census) (T : Table) (z : Census) (x y : ℚ)
+theorem collect_one {d : ℕ} (P : Finset Census) (T : Table) (z : Census) (x y : ℚ)
     (hx : 0 ≤ x) (hy : 0 ≤ y) :
-    (∑ p ∈ P, T p * 2^96 * (if p=z ∧ T p * 2^96 ≤ x then y else 0)) ≤ x*y := by
+    (∑ p ∈ P, T p * 2^d * (if p=z ∧ T p * 2^d ≤ x then y else 0)) ≤ x*y := by
   by_cases hz : z ∈ P
   · rw [sum_eq_single_of_mem z hz]
     · split
@@ -49,13 +49,13 @@ theorem collect_path (P : Finset Census) (T : Table) (H j : ℕ)
   have hn : 0 ≤ unscale H (r.seeds i) b := by
     unfold unscale unitAt
     split <;> positivity
-  exact collect_one P T (terminal i b) _ _ hn
+  exact collect_one (d:=96) P T (terminal i b) _ _ hn
     (laneNN true (raw_valid shape hr hw (Nat.le_of_lt_succ (mem_range.mp hi))) _ _)
 
-theorem collect_list {α : Type} (P : Finset Census) (T : Table) (xs : List α)
+theorem collect_list {d : ℕ} {α : Type} (P : Finset Census) (T : Table) (xs : List α)
     (f : Census → α → ℚ) (g : α → ℚ)
-    (h : ∀ x ∈ xs, (∑ p ∈ P, T p * 2^96 * f p x) ≤ g x) :
-    (∑ p ∈ P, T p * 2^96 * (xs.map (f p)).sum) ≤ (xs.map g).sum := by
+    (h : ∀ x ∈ xs, (∑ p ∈ P, T p * 2^d * f p x) ≤ g x) :
+    (∑ p ∈ P, T p * 2^d * (xs.map (f p)).sum) ≤ (xs.map g).sum := by
   induction xs with
   | nil => simp
   | cons x xs ih =>
@@ -66,9 +66,9 @@ theorem collect (P : Finset Census) (T : Table) (H j : ℕ)
     (shape : rs.all (shaped n k K) = true) :
     (∑ p ∈ P, T p * 2^96 * sourcePrice T H k K j p rs) ≤
       (rs.map (fixedMenu H k K j)).sum := by
-  apply collect_list P T rs (sourceMenu T H k K j)
+  apply collect_list (d:=96) P T rs (sourceMenu T H k K j)
   intro r hr
-  exact collect_list P T _ (fun p => sourceLane T H k K j p r) _
+  exact collect_list (d:=96) P T _ (fun p => sourceLane T H k K j p r) _
     fun _ hw => collect_path P T H j shape hr hw
 
 set_option maxRecDepth 8192 in

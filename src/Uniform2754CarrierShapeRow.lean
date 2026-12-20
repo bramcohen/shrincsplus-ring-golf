@@ -18,13 +18,13 @@ def rawMass (T : Table) (H k : ℕ) (p : Census) (rs : List Ranked) (σ : Shape)
   (rs.map fun r =>
     ((paths r.menu.input.fs r.a).map fun ws => pathMass T H k p r ws σ).sum).sum
 
-theorem unit_price (A : Finset Shape) (p z : Census) (w : Block) (valid : w.valid) :
-    (∑ σ ∈ A, lane true (unitOf σ) p z * (if shapeOf w = σ then massOf w else 0)) ≤
-      lane true w p z := by
+theorem unit_price (e : Bool) (A : Finset Shape) (p z : Census) (w : Block) (valid : w.valid) :
+    (∑ σ ∈ A, lane e (unitOf σ) p z * (if shapeOf w = σ then massOf w else 0)) ≤
+      lane e w p z := by
   simp only [mul_ite,mul_zero,sum_ite_eq]
   split
-  · rw [laneScale true w,mul_comm]
-  · exact laneNN true valid p z
+  · rw [laneScale e w,mul_comm]
+  · exact laneNN e valid p z
 
 variable {n k K : ℕ} {rs : List Ranked}
 
@@ -41,13 +41,13 @@ theorem path_price (A : Finset Shape) (p : Census) (T : Table) (H j : ℕ)
   by_cases use : p = terminal i b ∧ T p * 2^96 ≤ unscale H (r.seeds i) b
   · simp only [if_pos use]
     rw [use.1]
-    exact unit_price _ _ _ _ (raw_valid shape hr hw (Nat.le_of_lt_succ (mem_range.mp hi)))
+    exact unit_price true _ _ _ _ (raw_valid shape hr hw (Nat.le_of_lt_succ (mem_range.mp hi)))
   · simp [use]
 
-theorem price_list {α : Type} (A : Finset Shape) (p z : Census) (xs : List α)
+theorem price_list (e : Bool) {α : Type} (A : Finset Shape) (p z : Census) (xs : List α)
     (f : α → Shape → ℚ) (g : α → ℚ)
-    (h : ∀ x ∈ xs, (∑ σ ∈ A, lane true (unitOf σ) p z * f x σ) ≤ g x) :
-    (∑ σ ∈ A, lane true (unitOf σ) p z * (xs.map fun x => f x σ).sum) ≤
+    (h : ∀ x ∈ xs, (∑ σ ∈ A, lane e (unitOf σ) p z * f x σ) ≤ g x) :
+    (∑ σ ∈ A, lane e (unitOf σ) p z * (xs.map fun x => f x σ).sum) ≤
       (xs.map g).sum := by
   induction xs with
   | nil => simp
@@ -80,10 +80,10 @@ theorem mass_entry (S : Step) (last : S.last = true) (T : Table) (H j : ℕ)
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left (pay w hw h) (laneNN true (w:=unitOf (shapeOf w))
       ⟨v.1,v.2.1,v.2.2.1,zero_le_one,zero_le_one⟩ _ _)
-  · apply price_list A p z rs (fun r σ =>
+  · apply price_list true A p z rs (fun r σ =>
       ((paths r.menu.input.fs r.a).map fun ws => pathMass T H k p r ws σ).sum)
     intro r hr
-    exact price_list A p z _ (pathMass T H k p r) _ fun _ hw => path_price A p T H j shape hr hw
+    exact price_list true A p z _ (pathMass T H k p r) _ fun _ hw => path_price A p T H j shape hr hw
 
 theorem roll_of_mass (S : Step) (last : S.last = true) (T : Table) (H j q : ℕ)
     (shape : rs.all (shaped n k K) = true) (nn : good T)
