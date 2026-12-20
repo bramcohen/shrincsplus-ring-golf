@@ -9,7 +9,7 @@ from early_contraction import U, encode, envelope, run
 BASE = "Uniform2754HighSourceOrderedEventOrdEarlyFlatten"
 
 
-def tree(ids, table):
+def tree(ids, table, label, definitions):
     """Ordered decision tree. Missing assignments have zero weight."""
     if not table:
         return "(.val 0)"
@@ -20,8 +20,14 @@ def tree(ids, table):
     for row, value in table.items():
         sub[row[j]][row[:j] + row[j + 1 :]] = value
     rest = ids[:j] + ids[j + 1 :]
-    children = " ".join(tree(rest, branch) for branch in sub)
-    return f"(.node {ids[j]} {children})"
+    children = " ".join(tree(rest, branch, label, definitions) for branch in sub)
+    data = f"(.node {ids[j]} {children})"
+    # Keep the elaborator stack bounded on wide intermediate tables.
+    if len(data) < 24000:
+        return data
+    name = f"branch{label}_{len(definitions)}"
+    definitions.append(f"def {name} : Table := {data}")
+    return name
 
 
 class Replay:
@@ -80,8 +86,12 @@ class Replay:
             )
             self.flush(final=True)
             return
-        data = tree(ids, table)
-        if self.lines and self.size + len(data) > self.chunk:
+        definitions = []
+        data = tree(ids, table, i, definitions)
+        if (
+            self.lines
+            and self.size + len(data) + sum(map(len, definitions)) > self.chunk
+        ):
             self.flush()
         if kind == "input":
             term = f".input f{i}"
@@ -95,7 +105,7 @@ class Replay:
             proof = f".total (n := 30) {arg} {ternary} h{prev} (by decide +kernel)"
         else:
             raise ValueError(kind)
-        block = [
+        block = definitions + [
             f"def f{i} : Table := {data}",
             f"def e{i} : Expr := {term}",
             f"theorem h{i} : Expr.Bound scale e{i} f{i} := {proof}",
