@@ -7554,6 +7554,8 @@ globs = [
   "Uniform2754IncompleteTopDigits",
   "Uniform2754IncompleteTopEval",
   "Uniform2754IncompleteTopSum",
+  "Uniform2754IncompleteWaveCharge",
+  "Uniform2754IncompleteWavePrice",
   "Uniform2754IncompleteWaveRaw",
   "Uniform2754IncompleteWaveRound",
   "Uniform2754IncompleteWord",
