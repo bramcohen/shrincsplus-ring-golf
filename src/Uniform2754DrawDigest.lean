@@ -1,5 +1,4 @@
 import Alias29Decode
-import Mathlib.Tactic
 namespace Alias29.U2754.Digest
 open Alphabet
 set_option maxHeartbeats 3000000
