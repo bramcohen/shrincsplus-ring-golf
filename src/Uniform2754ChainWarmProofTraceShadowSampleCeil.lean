@@ -18,7 +18,7 @@ theorem sample_ge (W : Occupancy) (q a b k i g F G m : Nat) (ha : 0 < a)
       = (foldPoly W q a b k i g F G).coeff m) :
     ((foldPoly W q a b k i g F G).coeff m : ℚ) / ((a ^ (q - (k + i + g)) : ℕ) : ℚ)
       ≤ (Flow.sample W q a b k i g F G m : ℚ) := by
-  have hd : 0 < a ^ (q - (k + i + g)) := Nat.pos_pow_of_pos _ ha
+  have hd : 0 < a ^ (q - (k + i + g)) := pow_pos ha _
   unfold Flow.sample
   dsimp only
   rw [h1]
@@ -39,7 +39,7 @@ theorem sample_le (W : Occupancy) (q a b k i g F G m : Nat) (ha : 0 < a)
       = (foldPoly W q a b k i g F G).coeff m) :
     (Flow.sample W q a b k i g F G m : ℚ)
       ≤ ((foldPoly W q a b k i g F G).coeff m : ℚ) / ((a ^ (q - (k + i + g)) : ℕ) : ℚ) + 1 := by
-  have hd : 0 < a ^ (q - (k + i + g)) := Nat.pos_pow_of_pos _ ha
+  have hd : 0 < a ^ (q - (k + i + g)) := pow_pos ha _
   unfold Flow.sample
   dsimp only
   rw [h1]
