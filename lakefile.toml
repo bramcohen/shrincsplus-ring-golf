@@ -7170,6 +7170,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventSpecialInst5",
   "Uniform2754HighSourceOrderedEventSpecialInst6",
   "Uniform2754HighSourceOrderedEventSpecialInst7",
+  "Uniform2754HighSourceOrderedEventSpecialInst8",
   "Uniform2754HighSourceOrderedEventSpecialLink",
   "Uniform2754HighSourceOrderedEventSpecialMono",
   "Uniform2754HighSourceOrderedEventSpecialPack",
