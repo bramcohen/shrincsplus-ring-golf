@@ -22,10 +22,10 @@ theorem choices_bound (inv : Inventory r t s B d) (a : Bool)
     (l : List (Fin n)) (hl : l.Nodup) (sub : l.toFinset ⊆ K)
     (μ : Fin n → ℕ) (marks : s.marks.active = l.map μ) (size : s.center = K.card) :
     probability (history H) * (1/2)^K.card *
-      ((choices a r t s B d K).map (Choice.cost a r t s d μ l price f)).sum ≤
+      ((physicalChoices a r t s B d K).map (Choice.cost a r t s d μ l price f)).sum ≤
       probability (history H) * step price r t f source := by
   rw [←physical_step price r f source s eq H K hi ready false l hl sub μ marks size,
-    choices,sum_bind,sum_plan,mul_sum]
+    physicalChoices,sum_bind,sum_plan,mul_sum]
   apply sum_le_sum
   intro S _
   rw [prescribe_prob H K hi ready]

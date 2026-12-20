@@ -28,7 +28,7 @@ def optionsAt (r : Row) (t : ℕ) (s : State) (B : Finset (Fin n)) (d : Fin n �
   (legalDraws r t s S.card).flatMap fun b =>
     (plans r t s S.card (b.mode s.pending a) (pools r t B d)).map (Choice.mk S b)
 
-def choices (r : Row) (t : ℕ) (s : State) (B : Finset (Fin n)) (d : Fin n → ℕ)
+def physicalChoices (r : Row) (t : ℕ) (s : State) (B : Finset (Fin n)) (d : Fin n → ℕ)
     (K : Finset (Fin n)) := K.powerset.toList.flatMap (optionsAt a r t s B d)
 
 def Choice.cost (r : Row) (t : ℕ) (s : State) (d : Fin n → ℕ)
