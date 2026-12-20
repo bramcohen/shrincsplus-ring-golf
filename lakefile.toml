@@ -5455,6 +5455,8 @@ globs = [
   "Uniform2754ChainWarmProofTraceRounded",
   "Uniform2754ChainWarmProofTraceSeed",
   "Uniform2754ChainWarmProofTraceSent",
+  "Uniform2754ChainWarmProofTraceShadowBasis",
+  "Uniform2754ChainWarmProofTraceShadowStep",
   "Uniform2754ChainWarmProofTraceShared",
   "Uniform2754ChainWarmProofTraceSleep",
   "Uniform2754ChainWarmProofTraceSleepColumn",
