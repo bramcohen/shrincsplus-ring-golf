@@ -311,6 +311,17 @@ Each earlier date records a single successful visit or send when possible and a 
 
 At fixed target and sample, [PrefixDateInj](../src/Uniform2754IncompletePrefixDateInj.lean) proves that the vector of dates identifies the term. [PrefixDecodedFee](../src/Uniform2754IncompletePrefixDecodedFee.lean) recovers the rates from the same data. Thus [PrefixTraceBridge](../src/Uniform2754IncompletePrefixTraceBridge.lean) bounds the sample sum by any nonnegative trace charges covering this evidence with matching dates and sufficient ordered cost. [PrefixTraceBudget](../src/Uniform2754IncompletePrefixTraceBudget.lean) gives `paidOfTraces`. It still requires the averaged trace estimate and scaling, suffix checks and the exact fee tables.
 
+### Rank words
+
+[TerminalAlphabet](../src/Uniform2754IncompleteTerminalAlphabet.lean) takes a `Matches` certificate. For each word k check that all packed ranks in the interval from ⌊k r / n⌋ inclusive to ⌊(k+1) r / n⌋ exclusive unpack to the four digits of word k. The word counts n are already proved by `count28` and `count32`. The intervals partition the alphabet.
+
+| Alphabet | n | Packed rank equalities |
+| --- | ---: | ---: |
+| Last, shared by 32, 36 and 40 | 315 | 2,025 |
+| Middle, at 28 | 375 | 1,445 |
+
+The [Python test](../tools/incomplete_terminal_alphabet_check.py) checks all 3,470 equalities. [PackedCheck](../src/Uniform2754IncompletePackedCheck.lean) verifies the same equalities with the Lean kernel. [PackedCuts](../src/Uniform2754IncompletePackedCuts.lean) supplies both certificates in `cutChecksOfRows`. No separate comparison tables need checking for this step. [TerminalCompare](../src/Uniform2754IncompleteTerminalCompare.lean) proves the joint mask law by conditioning on the common target, then multiplying the helper probabilities. [TerminalMissed](../src/Uniform2754IncompleteTerminalMissed.lean) identifies a repair slot with a failure bit common to every helper. [TerminalPair](../src/Uniform2754IncompleteTerminalPair.lean) applies the last alphabet twice and preserves the independent guard column.
+
 ## Open proof work
 
 Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the forest index maps and marker checks, and establish the required suffix checks.
@@ -345,17 +356,6 @@ The shared grid uses denominator 2^128−59 for eighth roots of arguments at mos
 [WaveSeed](../src/Uniform2754IncompleteWaveSeed.lean) names `SeedChecks`. For all k,h with k+h ≤ 28 compare the unmarked terminal value starting with k specified centers and h further labels to `virt k h`. Both words use unpaid incoming centers, unit prices and `repairPrice`. There are **435 rational comparisons**, shared across rows. [WaveZero](../src/Uniform2754IncompleteWaveZero.lean) removes dependence on marked prices. [TerminalChainBill](../src/Uniform2754IncompleteTerminalChainBill.lean) allows the first word to start with an arbitrary disjoint set of centers.
 
 The [Python test](../tools/incomplete_wave_seed_check.py) checks the single-label mask weights, signed repair coefficients, factorial factors and denominator exponents. It does not evaluate the full 435 comparisons. Those kernel checks remain deferred.
-
-### Rank words
-
-[TerminalAlphabet](../src/Uniform2754IncompleteTerminalAlphabet.lean) takes a `Matches` certificate. For each word k check that all packed ranks in the interval from ⌊k r / n⌋ inclusive to ⌊(k+1) r / n⌋ exclusive unpack to the four digits of word k. The word counts n are already proved by `count28` and `count32`. The intervals partition the alphabet.
-
-| Alphabet | n | Packed rank equalities |
-| --- | ---: | ---: |
-| Last, shared by 32, 36 and 40 | 315 | 2,025 |
-| Middle, at 28 | 375 | 1,445 |
-
-The [Python test](../tools/incomplete_terminal_alphabet_check.py) checks all 3,470 equalities. Their kernel checks are deferred. No separate comparison tables need checking for this step. [TerminalCompare](../src/Uniform2754IncompleteTerminalCompare.lean) proves the joint mask law by conditioning on the common target, then multiplying the helper probabilities. [TerminalMissed](../src/Uniform2754IncompleteTerminalMissed.lean) identifies a repair slot with a failure bit common to every helper. [TerminalPair](../src/Uniform2754IncompleteTerminalPair.lean) applies the last alphabet twice and preserves the independent guard column.
 
 ### Repair prices
 

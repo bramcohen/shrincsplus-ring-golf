@@ -7546,6 +7546,8 @@ globs = [
   "Uniform2754IncompleteMaskData",
   "Uniform2754IncompleteMaskEval",
   "Uniform2754IncompleteNames",
+  "Uniform2754IncompletePackedCheck",
+  "Uniform2754IncompletePackedCuts",
   "Uniform2754IncompletePath",
   "Uniform2754IncompletePathAdvance",
   "Uniform2754IncompletePathAlign",
