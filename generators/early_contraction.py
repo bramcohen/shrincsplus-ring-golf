@@ -153,26 +153,65 @@ class Net:
                 table[row] = v
         self.f.append((tuple(ids), table))
 
-    def order(self):
-        scopes = [set(ids) for ids, _ in self.f]
-        pool = set.union(*scopes)
-        while pool:
-            groups = {i: {i} for i in pool}
-            for s in scopes:
-                for i in s:
-                    groups[i].update(s)
-            i = min(pool, key=lambda v: (math.prod(self.dom[j] for j in groups[v]), v))
-            yield i
-            scopes = [s for s in scopes if i not in s] + [groups[i] - {i}]
-            pool.remove(i)
+    def plan(self, tie):
+        """Eliminate the smallest joint scope, varying only the tie order."""
+        graph = [set() for _ in self.dom]
+        for scope, _ in self.f:
+            for i in scope:
+                graph[i].update(scope)
 
-    def contract(self, order):
-        fs = self.f.copy()
+        def size(s):
+            return math.prod(self.dom[i] for i in s)
+
+        costs = list(map(size, graph))
+        pool = set(range(len(self.dom)))
+        order, sizes = [], []
+        while pool:
+            v = min(pool, key=lambda i: (costs[i], i * tie % 257, i))
+            sizes.append(costs[v])
+            pool.remove(v)
+            live = graph[v] - {v}
+            for j in live:
+                graph[j].remove(v)
+                graph[j].update(live)
+                costs[j] = size(graph[j])
+            order.append(v)
+        return max(sizes), sum(sizes), order
+
+    def order(self):
+        best = self.plan(1)
+        for tie in (
+            256,
+            31,
+            175,
+            47,
+            251,
+            53,
+            11,
+            159,
+            197,
+            73,
+            137,
+            37,
+            103,
+            223,
+            13,
+            17,
+            3,
+        ):
+            if best[0] <= 2048:
+                break
+            best = min(best, self.plan(tie))
+        return best[-1]
+
+    def contract(self, order, emit=None):
+        fs = [(s, a, j) for j, (s, a) in enumerate(self.f)]
+        count = len(fs)
         for i in order:
-            sub = [(s, a) for s, a in fs if i in s]
-            fs = [(s, a) for s, a in fs if i not in s]
-            ids, table = sub[0]
-            for s, a in sub[1:]:
+            sub = [(s, a, j) for s, a, j in fs if i in s]
+            fs = [(s, a, j) for s, a, j in fs if i not in s]
+            ids, table, prev = sub[0]
+            for s, a, other in sub[1:]:
                 common = [k for k in s if k in ids]
                 left = tuple(ids.index(k) for k in common)
                 right = tuple(s.index(k) for k in common)
@@ -188,15 +227,34 @@ class Net:
                         new[row + suffix] = ceil(v * w, U)
                 ids += tuple(s[j] for j in tail)
                 table = new
+                if emit:
+                    emit(count, ids, table, "join", prev, other)
+                prev = count
+                count += 1
             k = ids.index(i)
             reduced = defaultdict(int)
             for row, v in table.items():
                 reduced[row[:k] + row[k + 1 :]] += v
-            fs.append((ids[:k] + ids[k + 1 :], reduced))
+            ids = ids[:k] + ids[k + 1 :]
+            if emit:
+                emit(count, ids, reduced, "total", prev, i)
+            fs.append((ids, reduced, count))
+            count += 1
         value = U
-        for ids, table in fs:
-            assert not ids
+        prev = None
+        for ids, table, j in fs:
+            if ids:
+                raise ValueError("incomplete schedule")
             value = ceil(value * table.get((), 0), U)
+            if prev is None:
+                prev = j
+            else:
+                if emit:
+                    emit(count, (), {(): value}, "join", prev, j)
+                prev = count
+                count += 1
+        if emit:
+            emit(prev, (), {(): value}, "end", None, None)
         return value
 
 
@@ -269,7 +327,12 @@ def forest(m, w, net, flag):
             use = any(args[: len(kids)]) or (b is not None and args[-1] and y)
             return (m.E[t, x] if y else U) if use == y else 0
 
-        net.put([a] + kids + ([] if b is None else [b]), check)
+        if t == 13:
+            # The final-site count below already forces every occurrence
+            # off at an unflagged site. There are no children to check.
+            net.put([a], lambda y: m.E[t, x] if y else U)
+        else:
+            net.put([a] + kids + ([] if b is None else [b]), check)
         return a
 
     for i in range(-int(w[:2], 2) * 64 - 63, 256 - int(w[:2], 2) * 64):
@@ -291,7 +354,25 @@ def forest(m, w, net, flag):
                 len(chosen) == 1 and (m.R[t - 1] not in pa or chosen[0] == m.R[t - 1])
             )
 
-        net.put([b] + [a for p, a in inds], legal)
+        if t != 13:
+            net.put([b] + [a for p, a in inds], legal)
+            continue
+        # Sum the eligible terminal occurrences using binary prefix
+        # counts. A valid assignment has a unique sequence of counts.
+        allowed = []
+        for p, a in inds:
+            if m.R[t - 1] in pa and p != m.R[t - 1]:
+                net.put([a], lambda y: U * (y == 0))
+            else:
+                allowed.append(a)
+        if len(allowed) < 3:
+            net.put([b] + allowed, lambda hit, *ys: U * (hit == sum(ys)))
+            continue
+        acc = allowed[0]
+        for j, a in enumerate(allowed[1:]):
+            nxt = b if j == len(allowed) - 2 else net.var(2)
+            net.put([nxt, acc, a], lambda z, x, y: U * (z == x + y))
+            acc = nxt
 
 
 def run(w, env, r=2):

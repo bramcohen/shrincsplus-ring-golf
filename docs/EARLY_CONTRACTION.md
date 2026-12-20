@@ -34,7 +34,11 @@ a number between 64h and 64h+63. The remaining geometry uses bits
 The rates use maxima over both widths. The flag at each site selects
 a shared pin. Each retained tree occurrence has a binary activity
 variable. An active occurrence needs an active child or a pin.
-A flagged site has exactly one active occurrence. For daily occupancy
+A flagged site has exactly one active occurrence. On date 13 no
+unflagged site can be active, since it has no children. Force
+ineligible occurrences to zero and sum the eligible occurrences
+with binary prefix counts. The final count equals the flag. A valid
+assignment determines every prefix count uniquely. For daily occupancy
 the states are vacant, first occupied site and continued run. Matrix
 products absorb stretches without flags.
 
@@ -57,8 +61,46 @@ remaining scalar factors from the left, starting at S.
 The largest generated values give 1002 (upper − S) / (1000 S) at
 most 0.001059378 for q29 and 0.000000964 for q1. This subtracts one
 for the empty flag set and allows a multiplier of 1.002 for other
-dates. The generated Lean theorem checks only the final budget
-comparison with `decide +kernel`. The identification of the clipped
-prefix forest with these factors, rate inequalities, extraction of
-the optional-date multiplier and kernel replay of elimination remain
-proof obligations. The checksums ensure reproducibility.
+dates. The packed input module checks the final scalar
+comparison. To check the contraction itself, use the following replay.
+
+## Kernel replay
+
+First build OrdEarlyFlatten and its imports (OrdEarlyReplay,
+OrdEarlySchedule and OrdEarlyCheckpoint). Include the resulting
+oleans in LEAN_PATH. Run from the repository root, using a fresh
+output directory.
+
+```sh
+set -e
+dir=build/early-replay
+mkdir -p "$dir"
+python3 -B generators/early_replay.py 29 00001010 "$dir" >"$dir/list"
+export LEAN_PATH="$PWD/$dir:$LEAN_PATH"
+while read -r file; do
+  lean -j1 -o "${file%.lean}.olean" "$file"
+done <"$dir/list"
+```
+
+The pattern specifies bits 0, 1 and 7 through 12. The generator checks
+the packed bytes against the corresponding pinned checksum and emits
+the same inputs as decision trees. A separate theorem checks each
+join and marginal against its proposed output by `decide +kernel`.
+A node at a missing branch has weight zero. A terminal upper bound
+can also cover a whole subtree. Module boundaries affect only the
+size of individual compilations.
+
+The final `budget` theorem bounds the flat sum times 1002 by
+1004 times S raised to the number of input factors. The flat factors
+are the leaves of the checked expression. The order is the postorder
+list of its binary and ternary marginals. A bit-set check verifies
+that no marginal binds an index used in a sibling expression.
+OrdEarlyFlatten.flat_budget proves the resulting inequality over
+naturals for every initial environment.
+
+OrdEarlyActivity.relaxed_live gives the exact polynomial recurrence
+for active visits with labels restricted to the pin set. Its
+live_cut lemma removes dates after the last pin. The identification
+of the date-8 prefix cut and the generated factors with that
+recurrence, the rate inequalities and the optional-date multiplier
+still need proofs. The checksum is a reproducibility check outside Lean.

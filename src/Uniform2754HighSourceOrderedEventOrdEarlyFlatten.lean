@@ -143,6 +143,13 @@ theorem flat_bound (a : Expr) (h : a.valid) {s : Nat} {x : Table} (hc : Bound s 
   rw [flatten a h]
   exact Nat.le_trans (hc u) (Nat.mul_le_mul_left _ (read_le_cap _ _))
 
-#print axioms flat_bound
+theorem flat_budget (a : Expr) (h : a.valid) {s : Nat} {x : Table} (hc : Bound s a x)
+    (ht : 1002 * x.cap ≤ 1004 * s) (u : Env) :
+    1002 * integrate a.post a.flat u ≤ 1004 * s ^ (a.degree + 1) := by
+  refine Nat.le_trans (Nat.mul_le_mul_left _ (flat_bound a h hc u)) ?_
+  rw [Nat.mul_left_comm, Nat.pow_succ, Nat.mul_left_comm 1004]
+  exact Nat.mul_le_mul_left _ ht
+
+#print axioms flat_budget
 end Expr
 end Uniform2754.EarlyReplay
