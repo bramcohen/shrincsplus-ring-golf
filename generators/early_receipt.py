@@ -6,7 +6,7 @@ from pathlib import Path
 
 from early_contraction import D, N, U, ceil, envelope, load, mm, run
 
-BASE = "Uniform2754HighSourceOrderedEventOrdEarlyReceipt"
+BASE = "Uniform2754HighSourceOrderedEventOrdEarlySkeleton"
 
 
 def option(i):
@@ -66,14 +66,27 @@ class Receipt:
             self.parts["nodes"].append(f"({node},{m.E[t, x]})")
             return i
 
+        arm = 0
         offset = int(w[:2], 2) * 64
         for j in range(-offset - 63, 256 - offset):
-            if j:
-                visit(8, (-2 * j) % N, None, ("start", j), ())
+            x = (-2 * j) % N
+            if j and x != m.R[8]:
+                visit(8, x, None, arm, ())
+                arm += 1
         for t in range(8, 13):
             for k in (0, 1):
                 x = 2 * (m.R[t] + int(w[t]) - k) % N
-                visit(t + 1, x, m.R[t], ("root", t, k), ())
+                visit(t + 1, x, m.R[t], arm, ())
+                arm += 1
+        # Network construction visits children first. The proof traverses
+        # each arm from its root, then its false and true subtrees.
+        names = [name for name in self.names if name[0] == "node"]
+        order = sorted(range(len(names)), key=names.__getitem__)
+        indices = {old: new for new, old in enumerate(order)}
+        self.parts["nodes"] = [self.parts["nodes"][j] for j in order]
+        self.inputs = [
+            (key, indices[j] if key == "nodes" else j) for key, j in self.inputs
+        ]
         for (t, x), b in flag.items():
             root = m.R[t - 1]
             priority = any(2 * (root + int(w[t - 1]) - k) % N == x for k in (0, 1))
@@ -154,7 +167,23 @@ class Receipt:
             raise ValueError("incomplete layout")
         return self.ordering
 
-    def render(self, ns):
+    def label(self, name):
+        def path(bits):
+            return literal("true" if b else "false" for b in bits)
+
+        def address(i):
+            kind, arm, bits = self.names[i]
+            if kind != "node":
+                raise ValueError("non-occurrence in a counter")
+            return f"({arm},{path(bits)})"
+
+        if name[0] == "carry":
+            return ".carry " + literal(address(i) for i in name[1])
+        tag, i, j = name
+        return f".{tag} {i} {path(j) if tag == 'node' else j}"
+
+    def render(self, ns, w):
+        ones = " || ".join(f"i == {j}" for j, b in enumerate(w) if b == "1")
         lines = [
             f"import {ns}",
             f"import {BASE}",
@@ -164,6 +193,14 @@ class Receipt:
             "set_option maxHeartbeats 5000000",
             "def coeff (xs : List Nat) (b : Bool) (i j : Scan.State) := xs.getD (9*b.toNat+3*i.val+j.val) 0",
             "def tailCoeff (xs : List Nat) (_ : Bool) (i _j : Scan.State) := xs.getD i.val 0",
+            "def labels : List Label := [\n  "
+            + ",\n  ".join(self.label(name) for name in self.names)
+            + "]",
+            "theorem named : Label.agrees labels network = true := by decide +kernel",
+            "#print axioms named",
+            f"def bits : Skeleton.Bits := fun i => {ones}",
+            "theorem addressed : Skeleton.check bits labels = true := by decide +kernel",
+            "#print axioms addressed",
             "def receipt : Receipt where",
         ]
         for key, part in self.parts.items():
@@ -198,7 +235,7 @@ def generate(q, pattern, dest):
     ns = f"Uniform2754EarlyQ{q}Case{pattern}Replay"
     dest.mkdir(parents=True, exist_ok=True)
     path = dest / (ns + "Receipt.lean")
-    path.write_text(receipt.render(ns))
+    path.write_text(receipt.render(ns, w))
     return path
 
 

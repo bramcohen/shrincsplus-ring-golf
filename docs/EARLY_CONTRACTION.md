@@ -161,3 +161,12 @@ form a permutation and that the replay leaves dominate the local tables.
 This permits pruning all-zero branches. The receipt does not establish
 the geometric correspondence between list positions and tree addresses,
 or prove that the supplied prices dominate the original field.
+
+The generated label list distinguishes flags, tree addresses, prefix
+counters and daily boundaries. The theorem `named` checks the labels
+against the binary and ternary schedule. The theorem `addressed` checks
+that the list contains every retained occurrence enumerated from the
+eight pattern bits. Starts are enumerated by signed displacement,
+excluding the path and root, followed by the two children of each root
+in date order. Within an arm the receipt lists parents before children.
+OrdEarlyOrder.ordered_perm justifies the arm order in the forest sum.
