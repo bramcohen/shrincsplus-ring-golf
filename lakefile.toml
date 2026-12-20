@@ -6495,6 +6495,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdFirstTermLe",
   "Uniform2754HighSourceOrderedEventOrdFlagBound",
   "Uniform2754HighSourceOrderedEventOrdFlagLe",
+  "Uniform2754HighSourceOrderedEventOrdFlagUpperFour",
   "Uniform2754HighSourceOrderedEventOrdForcedCutBound",
   "Uniform2754HighSourceOrderedEventOrdForcedOcc",
   "Uniform2754HighSourceOrderedEventOrdFormal",
