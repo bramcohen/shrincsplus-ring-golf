@@ -7021,6 +7021,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdWcSameOff",
   "Uniform2754HighSourceOrderedEventOrdWidenedChain",
   "Uniform2754HighSourceOrderedEventOrdWidenedCount",
+  "Uniform2754HighSourceOrderedEventOrdWidenedIff",
   "Uniform2754HighSourceOrderedEventOrdWindowExact",
   "Uniform2754HighSourceOrderedEventOrdWindowKids",
   "Uniform2754HighSourceOrderedEventOrdWindowRootKid",
