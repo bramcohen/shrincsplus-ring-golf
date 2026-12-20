@@ -6528,6 +6528,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdDescSetCard",
   "Uniform2754HighSourceOrderedEventOrdDescSetThree",
   "Uniform2754HighSourceOrderedEventOrdDescSetWin",
+  "Uniform2754HighSourceOrderedEventOrdDomBank",
   "Uniform2754HighSourceOrderedEventOrdDomCore",
   "Uniform2754HighSourceOrderedEventOrdDomEdge",
   "Uniform2754HighSourceOrderedEventOrdDomFlags",
