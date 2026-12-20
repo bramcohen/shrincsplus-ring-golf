@@ -203,6 +203,16 @@ The [threshold test](../tools/incomplete_prefix_occupancy_check.py) covers 11,52
 
 [PrefixPopulation](../src/Uniform2754IncompletePrefixPopulation.lean) bounds the sum of snapshot masses for one layout by the probability of the first-failure event with the stated frame and marks. [PrefixForget](../src/Uniform2754IncompletePrefixForget.lean) shows that removing the earlier helper restrictions while retaining all marks gives an upper bound on each spot rate.
 
+### From snapshots to stopped moments
+
+[PrefixGrouped](../src/Uniform2754IncompletePrefixGrouped.lean) sums the snapshot probabilities for each layout after relaxing the rates. [PrefixGroupedArea](../src/Uniform2754IncompletePrefixGroupedArea.lean) applies the same reduction separately to each marked subset.
+
+[PrefixPlanBill](../src/Uniform2754IncompletePrefixPlanBill.lean) groups layouts by the first frame, gap start, left length and mark pattern. The ordered list of helper names distinguishes layouts within a group. Given a common bound on their costs times their probabilities in terms of the individual helper fees, summing the group charges at most one ordered moment times the common factor.
+
+[PrefixPaidRoll](../src/Uniform2754IncompletePrefixPaidRoll.lean) bounds the product of a moment and a column sum using a stored moment ceiling for each degree. Each old helper can take at most one spot. The remaining spots use distinct fresh helpers charged at 1/2048. The minimum degree survives the removal of old helpers and can be set to the number of spots or to zero. [PrefixScalar](../src/Uniform2754IncompletePrefixScalar.lean) bounds the resulting recursion by a product of independent prices for the old helpers.
+
+These reductions still need the probability bound for each layout and the stored moment certificates. The Python comparisons use small rational examples.
+
 ## Open proof work
 
 Prove the column and area price comparisons in `Charges` via the primary history moments and side sums. These comparisons involve physical probability sums and still require proofs before the remaining arithmetic can be treated as stored data. Supply the forest index maps and marker checks.
