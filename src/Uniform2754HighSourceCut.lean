@@ -1,4 +1,5 @@
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Rat.Defs
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
 open Finset
