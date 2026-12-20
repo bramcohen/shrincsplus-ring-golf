@@ -120,10 +120,13 @@ class Receipt:
         self.parts["tests"].append(f"Guard.equal {scope} {z} {literal(xs)}")
 
     def direct(self, m, flag):
+        self.spans = []
         eye = [[U if i == j else 0 for j in range(3)] for i in range(3)]
         for t in range(11, 14):
             beta = ceil(m.B[t] * U, D)
             mat = eye
+            spans = []
+            start = 0
             prev = None
             count = 0
             for j in range(1, N):
@@ -135,6 +138,8 @@ class Receipt:
                 if b is None:
                     mat = skip
                     continue
+                spans.append(f"⟨{start},{j - start - 1}⟩")
+                start = j
                 nxt = self.var(("state", t, count))
                 count += 1
                 hit = mm(mat, [[0, U, 0], [0, 0, beta], [0, 0, beta]])
@@ -145,6 +150,8 @@ class Receipt:
                 )
                 prev = nxt
                 mat = eye
+            spans.append(f"⟨{start},{N - start - 1}⟩")
+            self.spans.append(literal(spans))
             scope = self.scope("steps", prev)
             values = literal(row[0] + row[2] for row in mat)
             self.parts["steps"].append(
@@ -191,6 +198,7 @@ class Receipt:
         lines = [
             f"import {ns}",
             f"import {BASE}",
+            "import Uniform2754HighSourceOrderedEventOrdEarlySpans",
             "open Uniform2754.EarlyReplay",
             f"namespace {ns}",
             "set_option maxRecDepth 16000",
@@ -218,6 +226,9 @@ class Receipt:
                 f"def guardSites : List (Nat × Nat) := {literal(self.sites)}",
                 "theorem tested : Skeleton.guards scale bits labels guardSites receipt = true := by decide +kernel",
                 "#print axioms tested",
+                f"def spans : List (List Skeleton.Span) := {literal(self.spans)}",
+                "theorem partitioned : Skeleton.partition bits labels spans receipt = true := by decide +kernel",
+                "#print axioms partitioned",
                 f"def indices : List Nat := {literal(self.order())}",
                 "theorem checked : receipt.checks scale network indices = true := by decide +kernel",
                 "#print axioms checked",

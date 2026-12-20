@@ -191,3 +191,10 @@ unflagged site and for each possible unique selected occurrence,
 taking direct-root priority into account. OrdEarlyCheckSite.tests_read
 proves that each guard pays exactly one normalized unit on every
 witness with nonzero score.
+
+The theorem `partitioned` checks that each daily list of spans covers
+one full revolution starting after the root. It checks boundary wires
+and the absence of window sites in each intervening gap. OrdEarlyPartition
+constructs the three walks from the receipt and puts their factors in the
+same order as the receipt. OrdEarlyEndpoints identifies the two states
+and the flag read by each transfer table.
