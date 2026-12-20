@@ -178,3 +178,12 @@ with the stated bits and those three boundary counts. Its proof uses
 the modular start interval, both child positions and the root at each
 date. This proves coverage, while local consistency of the tables using
 the coordinates remains a separate condition.
+
+The theorem `localNodes` checks the parent, child and flag references
+of every occurrence factor. OrdEarlyExactReach.exact_reach gives both
+directions of the retention test. OrdEarlyFrameOrder.frame_order identifies
+the resulting list with the ordered mathematical rows. By
+OrdEarlyRowMatch.row_match the only remaining occurrence-table input
+is a list of price inequalities, independent of the chosen forest.
+The separate guards for counts and priorities and the daily transfer
+tables still need local checks.

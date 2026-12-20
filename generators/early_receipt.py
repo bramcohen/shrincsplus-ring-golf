@@ -6,7 +6,7 @@ from pathlib import Path
 
 from early_contraction import D, N, U, ceil, envelope, load, mm, run
 
-BASE = "Uniform2754HighSourceOrderedEventOrdEarlySlots"
+BASE = "Uniform2754HighSourceOrderedEventOrdEarlyFrames"
 
 
 def option(i):
@@ -209,6 +209,8 @@ class Receipt:
             lines.append(f"  {key} := [\n    " + ",\n    ".join(part) + "]")
         lines.extend(
             [
+                "theorem localNodes : Skeleton.layout bits labels receipt = true := by decide +kernel",
+                "#print axioms localNodes",
                 f"def indices : List Nat := {literal(self.order())}",
                 "theorem checked : receipt.checks scale network indices = true := by decide +kernel",
                 "#print axioms checked",
