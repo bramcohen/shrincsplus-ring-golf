@@ -1,4 +1,5 @@
 import Whole
+import Mathlib.Data.Nat.ModEq
 open ShrincsGolfCandidate.CodeW
 namespace Whole2049
 set_option maxHeartbeats 1000000
