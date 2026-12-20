@@ -17,7 +17,7 @@ open _root_.Uniform2754.IncompleteRows (Roots lowerNode upperNode)
 open _root_.Uniform2754.IncompleteRows.RootGrid (roots)
 
 def tier (n : ℕ) (x : ℚ≥0) :=
-  if n = 8 then if x ≤ 1 then 2^128-1 else 2^64 else (2:ℕ)^192
+  if n = 8 then if x ≤ 1 then 2^128-59 else 2^64 else (2:ℕ)^192
 
 theorem tierPos (n : ℕ) (x : ℚ≥0) : 0 < tier n x := by
   unfold tier
