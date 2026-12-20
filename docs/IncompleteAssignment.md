@@ -154,11 +154,185 @@ This alternative is independent of `paysWave`.
 
 [WaveAllCuts](../src/Uniform2754IncompleteWaveAllCuts.lean) proves `CutChecks.pays`. For t ≤ 28 it supplies `PaysCut` for every allowed cut. The route selects `paysWave` at 28 and 32 and `fixedTerminal` at 36, 40 and 44. The hypotheses in `CutChecks` are monotonicity of the upper roots and the named checks on roots, repair fees, seed words and code tables.
 
+## Path estimate
+
+[PathPaid](../src/Uniform2754IncompletePathPaid.lean) proves `Checks.box` for any box with the history conditions in [PathBox](../src/Uniform2754IncompletePathBox.lean). The target condition may use directions before t. Both the target and each helper may use the initial ⌊(t−1)/4⌋+1 rank words. The helper histories can retain later directions. The theorem applies at every t from 1 through 44 and load from 4 through 28.
+
+* [PathRule](../src/Uniform2754IncompletePathRule.lean) and [PathChain](../src/Uniform2754IncompletePathChain.lean) prove the backward induction for the stored recurrence. [PathDirect](../src/Uniform2754IncompletePathDirect.lean) applies the terminal guard estimate after refreshing the target suffix and every guard rank. Earlier history survives the refresh.
+* [PathSend](../src/Uniform2754IncompletePathSend.lean) separates the comparison at the last turn of a hop from the retained rank words. [PathDigit](../src/Uniform2754IncompletePathDigit.lean) averages out all other rank coordinates. [PathInputs](../src/Uniform2754IncompletePathInputs.lean) proves that the comparison probability equals half of one plus half the tie probability. The tie probability is the sum of the squares of the sixteen digit frequencies.
+* [PathAdvance](../src/Uniform2754IncompletePathAdvance.lean) charges either a joined site or one helper with a matching sibling and a successful comparison. [PathJoined](../src/Uniform2754IncompletePathJoined.lean) bounds the joined sites for each fixed helper draw.
+* [PathDual](../src/Uniform2754IncompletePathDual.lean) and [PathDiscount](../src/Uniform2754IncompletePathDiscount.lean) charge a discount m across eleven turns. A layer with width M and at most C reachable terminal sites adds at most max(0, m−qM) C to the price. [PathSpan](../src/Uniform2754IncompletePathSpan.lean) bounds the terminal contribution by 2m + e(W−m), where W is the final width, m ≤ W and e bounds the terminal count. Shorter intervals take m = 0.
+* [PathScreen](../src/Uniform2754IncompletePathScreen.lean), [PathScan](../src/Uniform2754IncompletePathScan.lean) and [PathBook](../src/Uniform2754IncompletePathBook.lean) use those prices to rule out intervals of site counts. Each row checks both the present and predecessor bound. [PathWindow](../src/Uniform2754IncompletePathWindow.lean) uses only later rows to price the terminal windows.
+
+### Weighted prefix covers
+
+[PrefixRows](../src/Uniform2754IncompletePrefixRows.lean) proves `paidOfPrefixes`. It separates the suffix checks from the two prefix cases. Explicit forests supply covers by size and term. An area row supplies one cover for the run event. [PrefixFamily](../src/Uniform2754IncompletePrefixFamily.lean) needs degree zero for a path and every degree except one for a cut.
+
+[PrefixArea](../src/Uniform2754IncompletePrefixArea.lean) proves `Stem.areaCover` given a weighted primary cover by rooted histories. [PrefixOccupancy](../src/Uniform2754IncompletePrefixOccupancy.lean) bounds the number of unpaid sites after h levels by a residual interval price, with zero unpaid at level 46. [PrefixBonus](../src/Uniform2754IncompletePrefixBonus.lean) expands the resulting area bound over subsets of spots. [PrefixBundle](../src/Uniform2754IncompletePrefixBundle.lean) covers each licensed subset by injective assignments to helpers and proves the history requirements for either suffix route from `Stem.Known`.
+
+[PrefixSum](../src/Uniform2754IncompletePrefixSum.lean) bounds the marked charge by the primary mass times a finite sum. Each subset contributes its tilt weight, the sum over injective assignments of products of helper rates, and an elementary symmetric coefficient on the subset. This uses a zero price at stamp zero in each positive required degree. [PrefixScale](../src/Uniform2754IncompletePrefixScale.lean) allows overlapping primary histories with nonnegative fractional weights.
+
+The [threshold test](../tools/incomplete_prefix_occupancy_check.py) covers 11,527 triples of helper count, date and length before the width choice. There are 11,162 nonterminal windows requiring `ResidualCheck` and 365 terminal cases. The tests do not discharge the Lean data checks.
+
+### Explicit secondary forests
+
+[PrefixShape](../src/Uniform2754IncompletePrefixShape.lean) projects a clipped trail to a set of distinct spots. Its size is unchanged and its helpers can be assigned injectively. For a nonempty set the latest occupied generation plus one determines a level b. [PrefixRescale](../src/Uniform2754IncompletePrefixRescale.lean) applies `Many.rescale` at that level. The new gap is the old gap divided by 2^(h−b), rounded down.
+
+[PrefixIndex](../src/Uniform2754IncompletePrefixIndex.lean) proves that it suffices to cover each nonempty group by a term indexed by its level. The list can omit empty groups. Every listed term must still pay its own bound. [PrefixPrimary](../src/Uniform2754IncompletePrefixPrimary.lean) transfers a weighted cover at a fixed frame to both the area event and a forest group at that frame.
+
+[PrefixReplay](../src/Uniform2754IncompletePrefixReplay.lean) defines a backward recurrence. The state records the remaining length and degree, previous reach plus gap, current reach and whether a latest-level spot is still needed. [PrefixGroup](../src/Uniform2754IncompletePrefixGroup.lean) bounds the group's total elementary symmetric coefficient by this recurrence. The [replay test](../tools/incomplete_prefix_replay_check.py) compares 981 small cases with direct enumeration.
+
+[PrefixTerm](../src/Uniform2754IncompletePrefixTerm.lean) proves `PrimaryCover.term`. The primary bound applies to each spot set separately after summing histories and injective assignments. The marker check compares the recurrence with the term's stored coefficient for each required degree. These are separate inputs. The recurrence proof does not certify the generated marker tables. [PrefixExtract](../src/Uniform2754IncompletePrefixExtract.lean) also proves a coefficient bound at nonnegative prices for the area calculation, including the constant term at price zero.
+
+### Prices for secondary assignments
+
+[PrefixPinned](../src/Uniform2754IncompletePrefixPinned.lean) proves `Stem.pinnedRates` from an exposure date per helper. At a possible hit one can pay for up to eleven fresh bits, or use the last known site. [PrefixWords](../src/Uniform2754IncompletePrefixWords.lean) bounds the number of hits by exchanging the following bit window with an arbitrary word. [PrefixResidues](../src/Uniform2754IncompletePrefixResidues.lean) counts complete turns around the ring and allows one further hit if the offset falls within the remainder. Impossible hits can have price zero. [PrefixLatest](../src/Uniform2754IncompletePrefixLatest.lean) supplies the exposure date and site agreement for each helper named by the primary marks, even when a name occurs more than once.
+
+[PrefixConsume](../src/Uniform2754IncompletePrefixConsume.lean) splits the injective assignment sum according to whether a specified helper is used and at which spot. [PrefixRoll](../src/Uniform2754IncompletePrefixRoll.lean) removes the reused helpers one at a time. A bound on the remaining assignments supplies the base case. [PrefixFresh](../src/Uniform2754IncompletePrefixFresh.lean) provides one such bound by allowing independent assignments.
+
+[PrefixEnvelope](../src/Uniform2754IncompletePrefixEnvelope.lean) combines coefficient extraction with the reuse product, dividing out the fresh factor at a reused spot. [PrefixQuote](../src/Uniform2754IncompletePrefixQuote.lean) proves `PrimaryCover.quoted` for a chosen extraction price at each required degree. The price may be zero at degree zero. The [product test](../tools/incomplete_prefix_invoice_check.py) covers 350 small marked assignment bills.
+
+### Concrete primary cover
+
+[PrefixCharges](../src/Uniform2754IncompletePrefixCharges.lean) proves `Stem.paidOfCharges`. Given the suffix checks, the remaining obligations are `Stem.Charges` on every served row. The theorem constructs the histories, spot assignments and weighted cover. It does not assume coverage of the physical event.
+
+* [PrefixCatalog](../src/Uniform2754IncompletePrefixCatalog.lean) takes one layout per observed run and secondary frame, then removes duplicates. A layout stores the first and secondary frames, the gap start and both lists of primary marks.
+* [PrefixSnapshot](../src/Uniform2754IncompletePrefixSnapshot.lean) records sites through date t and turns and rank digits strictly before t, where t = j+1. Target and helper records form a joint snapshot. [PrefixReplayView](../src/Uniform2754IncompletePrefixReplayView.lean) proves that matching snapshots preserve the first-failure condition.
+* [PrefixActual](../src/Uniform2754IncompletePrefixActual.lean) uses every pair of a layout and a snapshot with unit weight. It proves the primary cover and supplies the exposure, rank and rate conditions. [PrefixAutomatic](../src/Uniform2754IncompletePrefixAutomatic.lean) uses the latest pin for an old helper and 1/2048 for a fresh helper.
+* [PrefixConcrete](../src/Uniform2754IncompletePrefixConcrete.lean) takes `ExplicitChecks`. Supply the latest-level index map, a bound on each weighted column sum by twice the primary price, the zero-stamp condition and the marker recurrence bound. [PrefixDirect](../src/Uniform2754IncompletePrefixDirect.lean) takes `AreaChecks`. Supply the residual window when needed, a normalized tilt, the zero-stamp condition and bounds on the marked sums for each required degree.
+
+[PrefixPopulation](../src/Uniform2754IncompletePrefixPopulation.lean) bounds the sum of snapshot masses for one layout by the probability of the first-failure event with the stated frame and marks. [PrefixForget](../src/Uniform2754IncompletePrefixForget.lean) shows that removing the earlier helper restrictions while retaining all marks gives an upper bound on each spot rate.
+
+### From snapshots to stopped moments
+
+[PrefixGrouped](../src/Uniform2754IncompletePrefixGrouped.lean) sums the snapshot probabilities for each layout after relaxing the rates. [PrefixGroupedArea](../src/Uniform2754IncompletePrefixGroupedArea.lean) applies the same reduction separately to each marked subset.
+
+[PrefixPlanBill](../src/Uniform2754IncompletePrefixPlanBill.lean) groups layouts by the first frame, gap start, left length and mark pattern. The ordered list of helper names distinguishes layouts within a group. Given a common bound on their costs times their probabilities in terms of the individual helper fees, summing the group charges at most one ordered moment times the common factor.
+
+[PrefixPaidRoll](../src/Uniform2754IncompletePrefixPaidRoll.lean) bounds the product of a moment and a column sum using a stored moment ceiling for each degree. Each old helper can take at most one spot. The remaining spots use distinct fresh helpers charged at 1/2048. The minimum degree survives the removal of old helpers and can be set to the number of spots or to zero. [PrefixScalar](../src/Uniform2754IncompletePrefixScalar.lean) bounds the resulting recursion by a product of independent prices for the old helpers.
+
+These reductions still need the probability bound for each layout and the stored moment certificates. The Python comparisons use small rational examples.
+
+### Layout probability and column costs
+
+[Injections](../src/Uniform2754IncompleteInjections.lean) now proves the individual history estimate for any list of valid marks. The earlier theorem for a full split follows by forgetting the split. This lets [PrefixListed](../src/Uniform2754IncompletePrefixListed.lean) cover each population using the first failure and the marked sites alone. The cover is a union bound because stopped histories may overlap.
+
+[PrefixLayoutCharge](../src/Uniform2754IncompletePrefixLayoutCharge.lean) proves the layout probability bound. Its ledger has one row for each target and stopped history, with zero weight for a different first frame. Averaging over targets leaves a factor of twice the return price times the ledger charge for the distinct helper names.
+
+[PrefixMenuColumns](../src/Uniform2754IncompletePrefixMenuColumns.lean) needs one common ceiling per plan for the return factor times the stopped moment times the column cost. The proof picks a layout attaining the largest cost in the group, so it also applies when the costs depend on the helper names.
+
+[PrefixColumnProduct](../src/Uniform2754IncompletePrefixColumnProduct.lean) gives a sufficient bound on the moment times the column cost. For r spots and a minimum degree c ≤ r, multiply the premium by p^(r−c) and one factor p+B per old helper. Here B bounds that helper’s summed rates on the spots. Stored ceilings for the frame ledger, the helper rate bounds and the sum over plans remain to be supplied.
+
+### Combining first frames
+
+[PrefixAllRows](../src/Uniform2754IncompletePrefixAllRows.lean) defines the ledger for all targets and equates its moments to the averages of the stopped moments. [PrefixOutline](../src/Uniform2754IncompletePrefixOutline.lean) retains the gap start, split position and pattern. For a fixed outline, distinct plans have different first frames. A stopped term contributes to just one frame, so [PrefixFrameMoment](../src/Uniform2754IncompletePrefixFrameMoment.lean) bounds the sum of their moments by a single unfiltered moment.
+
+[PrefixOutlineTotal](../src/Uniform2754IncompletePrefixOutlineTotal.lean) applies this bound to the largest layout cost in each outline. The remaining moment input is `Layout.Stored`. Supply an upper bound on the average stopped moment for each degree from zero through q.
+
+* [PrefixScalarColumns](../src/Uniform2754IncompletePrefixScalarColumns.lean) takes a bound on the sum of spot rates per old helper and an outline ceiling on the product including the return price. It extracts twice the premium at the number of spots.
+* [PrefixScalarArea](../src/Uniform2754IncompletePrefixScalarArea.lean) takes a positive marker value and an outline ceiling on the tilted product. It extracts twice the premium at zero, then divides by the marker value raised to the requested degree.
+
+The bounds still require the outline sums and stored moment certificates. No generated table checks are asserted here.
+
+### Primary invoices
+
+[PrefixPaidInvoices](../src/Uniform2754IncompletePrefixPaidInvoices.lean) proves `Stem.paidOfInvoices`. It takes the suffix checks, one stored moment certificate per row, and primary invoices for each gap length. This is a conditional reduction. The numerical ceilings and the marker bounds still require certificates.
+
+For an explicit forest, [PrefixForestInvoice](../src/Uniform2754IncompletePrefixForestInvoice.lean) uses the latest level, zero-stamp test and marker bound from the earlier forest checks. For every allowed spot set of size c, [PrefixMixedColumns](../src/Uniform2754IncompletePrefixMixedColumns.lean) accepts scalar and degree allowances per outline. Sum the scalar allowances against the row’s scalar field and each degree allowance against its degree field. Each layout can use either route.
+
+* The scalar route bounds the product of p plus the helper’s summed spot rate for each old helper, multiplied by the return price.
+* The degree route uses [PrefixReuseBasis](../src/Uniform2754IncompletePrefixReuseBasis.lean) to expand the old-helper recurrence. At a leaf with b fresh spots and d old names, the coefficient of degree e is one when d+b=e+c and zero otherwise. Only e in the range from zero through q−c contributes when c ≤ q. When c exceeds q the sum is empty.
+
+[PrefixFollow](../src/Uniform2754IncompletePrefixFollow.lean) bounds each old-helper rate by reachability from its latest mark. [PrefixSiteCap](../src/Uniform2754IncompletePrefixSiteCap.lean) uses a nonnegative threshold plus the sum of excess rates over the secondary sites to bound any c-spot choice. It supplies sufficient conditions for either route.
+
+For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoice.lean) takes the residual check and normalized tilt. For each required marker degree r, supply the zero-stamp test, a positive extraction value x, and outline ceilings whose sum is at most the stored area times the marker entry times x^r. [PrefixAreaCeiling](../src/Uniform2754IncompletePrefixAreaCeiling.lean) gives a sufficient product bound using only the latest marked spots for the helper bonuses.
+
+### Pricing outlines without target histories
+
+[PrefixPaidTables](../src/Uniform2754IncompletePrefixPaidTables.lean) gives `Stem.paidOfTables`. For each row and gap length choose a finite set S containing the outline of every realized layout. The price comparisons over S use the gap length, helper count, row data and outline fields. They do not use tickets or release histories. The stopped moment and suffix hypotheses remain separate.
+
+[PrefixTagged](../src/Uniform2754IncompletePrefixTagged.lean) pairs the route with the first-occurrence rank of each mark. For each rank take the largest level and the coordinate at that level. Marks for one helper at the same level must agree on the coordinate. [PrefixFinalSpots](../src/Uniform2754IncompletePrefixFinalSpots.lean) proves that this construction recovers the complete list of latest spots in helper order.
+
+[PrefixForestTable](../src/Uniform2754IncompletePrefixForestTable.lean) uses one invoice per active spot count c, shared across all latest levels and all allowed c-element subsets. For each outline, choose a nonnegative threshold at each spot and bound either the scalar cost or all required degree coefficients. Both sets of allowances are nonnegative, so adding extra outlines to S is safe if the larger sums fit the row.
+
+[PrefixAreaTable](../src/Uniform2754IncompletePrefixAreaTable.lean) sums the explicit tilted rate over S for each required marker degree. Its proof uses nonnegativity of the rate to include unrepresented outlines.
+
+### Enumerating both sides of the gap
+
+[PrefixPaidEnumeration](../src/Uniform2754IncompletePrefixPaidEnumeration.lean) instantiates the finite cover in `paidOfTables`. Choose a minimum level m between zero and the smaller of five and 11−(4+k)−t, with natural subtraction. [PrefixMinAge](../src/Uniform2754IncompletePrefixMinAge.lean) proves that all actual marks meet this cutoff.
+
+[PrefixEnumerate](../src/Uniform2754IncompletePrefixEnumerate.lean) ranges over gap starts from zero through 2048−L. Enumerate a left trail with gap L−1 and a reflected right trail with gap L. Their combined length is at most q+2. [PrefixTwoReturns](../src/Uniform2754IncompletePrefixTwoReturns.lean) proves this length bound by showing that there can be at most one repeated mark on each side of the midpoint. Enumerate sets of zero, one or two level-ten returns. Keep legal matches with at most q distinct helpers. [PrefixReturnCode](../src/Uniform2754IncompletePrefixReturnCode.lean) reconstructs the order, degree and return exponent from the route and return set.
+
+[PrefixReplayTotal](../src/Uniform2754IncompletePrefixReplayTotal.lean) bounds a nonnegative outline sum by the sum over starts of products of two side prices. It requires a bound on the combined cost of all return sets for each pair of trails. Each side price is a backward recurrence over the previous and current endpoints with q+2 steps available. The right side may use the full step bound by monotonicity. This is a proof of an upper bound. It does not evaluate the full enumeration or certify the stored side prices.
+
+### Charging returns on the two sides
+
+[PrefixRestricted](../src/Uniform2754IncompletePrefixRestricted.lean) keeps the return sets for which the bit charge satisfies the source and alias bound and the last spots are a permutation of the surviving tiles. Both conditions hold for every actual layout. [PrefixPaidReduced](../src/Uniform2754IncompletePrefixPaidReduced.lean) therefore allows price tables over this smaller set.
+
+[PrefixPricePairs](../src/Uniform2754IncompletePrefixPricePairs.lean) bounds the sum over returns for one pair of trails. First extend the product of last-use bonuses to all spots, using that each bonus is at least one. Then expand the product of `aliasFee z + p * sourcePrice z` over all subsets. Each permitted set contributes at most its corresponding term. A spot below the generation cutoff gives a zero charge.
+
+[PrefixSideRates](../src/Uniform2754IncompletePrefixSideRates.lean) uses the resulting spot charges in the two backward recurrences. For positive scalar price p the bonus is one plus the reuse ceiling divided by p. For the area bound the bonus is `Extra.bonus`, and the scale and base multiply the sum over starts. This bound allows p equal to zero. Neither theorem evaluates the stored prices.
+
+### Degree prices and mixed invoices
+
+[PrefixScalarInvoice](../src/Uniform2754IncompletePrefixScalarInvoice.lean) supplies an explicit invoice when the scalar side bound fits the allowance. [PrefixAreaSideTable](../src/Uniform2754IncompletePrefixAreaSideTable.lean) supplies the area table from the residual and marker checks and a comparison for each required degree.
+
+[PrefixDegreeTrail](../src/Uniform2754IncompletePrefixDegreeTrail.lean) bounds the limited reuse recursion by the coefficient of degree e in the product of X plus the site ceiling at each spot. The recursion carries a count i of X factors already used. Choosing X increments i and choosing the ceiling preserves i. Removing the limit on the number of ceiling factors increases the sum or leaves it unchanged.
+
+[PrefixDegreeTotal](../src/Uniform2754IncompletePrefixDegreeTotal.lean) sums this bound for routes with distinct helpers. Only the empty return set contributes. The right recurrence supplies the terminal values of the left recurrence, which combines all splits of the degree between the sides. Both recurrences apply the generation cutoff and use at most q+2 steps.
+
+[PrefixMixedInvoice](../src/Uniform2754IncompletePrefixMixedInvoice.lean) separates the degree prices of distinct helpers from the scalar cost of layouts with repeated helpers. It allows separate site ceilings for the two cases. [PrefixPairedCover](../src/Uniform2754IncompletePrefixPairedCover.lean) keeps a smaller cover in which every return pays through its own source and at most one return uses each direction.
+
+### Four flags for repeated helpers
+
+[PrefixPairFlags](../src/Uniform2754IncompletePrefixPairFlags.lean) uses two directions, with a source flag and a return flag for each. A nonempty mask balances if each direction has either both flags or neither. The direction is measured on the original tile, including for a trail enumerated using reflected intervals. The terminal masks correspond to 6, 9 and 15 when the four bits denote the zero endpoint, the other endpoint, the low return and the high return in that order.
+
+[PrefixFlagPrice](../src/Uniform2754IncompletePrefixFlagPrice.lean) charges p plus the reuse ceiling on each unmarked spot. A marked source pays p times its source price. Its return pays the alias price times one plus the ceiling divided by p. The source carries no reuse bonus because the later spot survives. The marked spots determine the return set by selecting level 10.
+
+[PrefixFlagExpansion](../src/Uniform2754IncompletePrefixFlagExpansion.lean) expands the recurrence over all subsets of marked spots, rejecting any repeated flag. [PrefixFlagTotal](../src/Uniform2754IncompletePrefixFlagTotal.lean) bounds the repeated-helper scalar sum by this recurrence on the two sides. The right side supplies one terminal value for each of the 16 possible masks at the end of the left side.
+
+[PrefixSideTable](../src/Uniform2754IncompletePrefixSideTable.lean) proves `paidOfSides`. For each row and gap, supply a generation cutoff and the applicable side comparisons. Each active explicit size can use either the scalar bound alone or the flag and degree bounds together. The area branch uses the tilt comparison at a positive evaluation point for each required degree. The proof still takes the suffix and stopped moment checks as inputs. No stored recurrence values are certified here.
+
+### Exact residue counts for the area bonus
+
+[PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
+
+[PrefixFrameCount](../src/Uniform2754IncompletePrefixFrameCount.lean) shows that translating and reflecting the coordinates preserves this count. [PrefixIntervalStart](../src/Uniform2754IncompletePrefixIntervalStart.lean) gives the corresponding start for source coordinate k and gap start y as (2k−1)·2^(10−j+i)−2^i·y−1024. This identifies the individual rates. The stored sums over intervals and the final numerical comparisons still need certification.
+
+### Stopped moments by sample
+
+[PrefixRawSample](../src/Uniform2754IncompletePrefixRawSample.lean) proves `stoppedAverage`. For each target x and bucket y, sum the unscaled ordered fee over all stopped terms whose boxes contain y. Average over y and then x, and multiply by the dth power of `degreeScale k.val (j.val+1)/2048`. This gives exactly the average stopped moment, including overlaps. [PrefixSampleBound](../src/Uniform2754IncompletePrefixSampleBound.lean) accepts a pointwise upper price on this sum and an upper bound on the average of that price.
+
+[PrefixRateProfile](../src/Uniform2754IncompletePrefixRateProfile.lean) groups the same raw terms by counts at rates 1, 2, 4 and 8. Inserting rate r at degree d+1 adds (d+1)r times the previous degree d coefficient. [PrefixStopUnique](../src/Uniform2754IncompletePrefixStopUnique.lean) shows that the release dates and inner index determine a term among those containing the same sample.
+
+### Selected stops and trace comparison
+
+Each earlier date records a single successful visit or send when possible and a pair otherwise. A pair logs both parents one step later than a direct action. [Selected](../src/Uniform2754IncompleteSelected.lean) also follows each observed center through its departure, starting with date zero. [SelectedEvidence](../src/Uniform2754IncompleteSelectedEvidence.lean) recovers these actions, their rank conditions and the last observation dates on every sample in a stopped box.
+
+At fixed target and sample, [PrefixDateInj](../src/Uniform2754IncompletePrefixDateInj.lean) proves that the vector of dates identifies the term. [PrefixDecodedFee](../src/Uniform2754IncompletePrefixDecodedFee.lean) recovers the rates from the same data. Thus [PrefixTraceBridge](../src/Uniform2754IncompletePrefixTraceBridge.lean) bounds the sample sum by any nonnegative trace charges covering this evidence with matching dates and sufficient ordered cost. [PrefixTraceBudget](../src/Uniform2754IncompletePrefixTraceBudget.lean) gives `paidOfTraces`. It still requires the averaged trace estimate and scaling, suffix checks and the exact fee tables.
+
+### Rank words
+
+[TerminalAlphabet](../src/Uniform2754IncompleteTerminalAlphabet.lean) takes a `Matches` certificate. For each word k check that all packed ranks in the interval from ⌊k r / n⌋ inclusive to ⌊(k+1) r / n⌋ exclusive unpack to the four digits of word k. The word counts n are already proved by `count28` and `count32`. The intervals partition the alphabet.
+
+| Alphabet | n | Packed rank equalities |
+| --- | ---: | ---: |
+| Last, shared by 32, 36 and 40 | 315 | 2,025 |
+| Middle, at 28 | 375 | 1,445 |
+
+The [Python test](../tools/incomplete_terminal_alphabet_check.py) checks all 3,470 equalities. [PackedCheck](../src/Uniform2754IncompletePackedCheck.lean) verifies the same equalities with the Lean kernel. [PackedCuts](../src/Uniform2754IncompletePackedCuts.lean) supplies both certificates in `cutChecksOfRows`. No separate comparison tables need checking for this step. [TerminalCompare](../src/Uniform2754IncompleteTerminalCompare.lean) proves the joint mask law by conditioning on the common target, then multiplying the helper probabilities. [TerminalMissed](../src/Uniform2754IncompleteTerminalMissed.lean) identifies a repair slot with a failure bit common to every helper. [TerminalPair](../src/Uniform2754IncompleteTerminalPair.lean) applies the last alphabet twice and preserves the independent guard column.
+
 ## Open proof work
 
-The prefix covers, their degree bounds and the path estimate remain open.
+Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the forest index maps and marker checks, and establish the required suffix checks.
 
 ## Deferred data checks
+
+### Path inputs
+
+`PathBill.Checks` takes the guard value 34070/65025, 44 send denominators and price comparisons, and one window certificate per load. The guard value is the existing `IncompletePathData.tRet_val`. [PathHistogram](../src/Uniform2754IncompletePathHistogram.lean) verifies the 16 sums of squared digit counts. [PathCounts](../src/Uniform2754IncompletePathCounts.lean) proves the rational fee formula. [PathFeeProof](../src/Uniform2754IncompletePathFeeProof.lean) gives `sendChecksOfPrices` from `send = sendT feeList`. To use `IncompletePathData.send_val`, rewrite its table `SD` to `feeList` by `decide +kernel`. [The numerical generator](../tools/incomplete_path_discount_check.py) produces 1,100 rows with 4,635 interval inequalities, 3,169 with positive discount. The path estimate uses 8,800 window comparisons, one for each load and fresh hop. [The window diagnostic](../tools/incomplete_path_window_check.py) also checks the unused entries for all widths 1 through 2048 that are powers of two. The code counts and window comparisons have been tested in Python. Their kernel evaluation is deferred.
+
+### Suffix inputs
 
 [TerminalRound](../src/Uniform2754IncompleteTerminalRound.lean) proves that `Differences.rates` and `Rates.guard` suffice for the scalar hypotheses at all three terminal cuts. For each shared root function there are **945 scalar inequalities**.
 
@@ -182,17 +356,6 @@ The shared grid uses denominator 2^128−59 for eighth roots of arguments at mos
 [WaveSeed](../src/Uniform2754IncompleteWaveSeed.lean) names `SeedChecks`. For all k,h with k+h ≤ 28 compare the unmarked terminal value starting with k specified centers and h further labels to `virt k h`. Both words use unpaid incoming centers, unit prices and `repairPrice`. There are **435 rational comparisons**, shared across rows. [WaveZero](../src/Uniform2754IncompleteWaveZero.lean) removes dependence on marked prices. [TerminalChainBill](../src/Uniform2754IncompleteTerminalChainBill.lean) allows the first word to start with an arbitrary disjoint set of centers.
 
 The [Python test](../tools/incomplete_wave_seed_check.py) checks the single-label mask weights, signed repair coefficients, factorial factors and denominator exponents. It does not evaluate the full 435 comparisons. Those kernel checks remain deferred.
-
-### Rank words
-
-[TerminalAlphabet](../src/Uniform2754IncompleteTerminalAlphabet.lean) takes a `Matches` certificate. For each word k check that all packed ranks in the interval from ⌊k r / n⌋ inclusive to ⌊(k+1) r / n⌋ exclusive unpack to the four digits of word k. The word counts n are already proved by `count28` and `count32`. The intervals partition the alphabet.
-
-| Alphabet | n | Packed rank equalities |
-| --- | ---: | ---: |
-| Last, shared by 32, 36 and 40 | 315 | 2,025 |
-| Middle, at 28 | 375 | 1,445 |
-
-The [Python test](../tools/incomplete_terminal_alphabet_check.py) checks all 3,470 equalities. Their kernel checks are deferred. No separate comparison tables need checking for this step. [TerminalCompare](../src/Uniform2754IncompleteTerminalCompare.lean) proves the joint mask law by conditioning on the common target, then multiplying the helper probabilities. [TerminalMissed](../src/Uniform2754IncompleteTerminalMissed.lean) identifies a repair slot with a failure bit common to every helper. [TerminalPair](../src/Uniform2754IncompleteTerminalPair.lean) applies the last alphabet twice and preserves the independent guard column.
 
 ### Repair prices
 

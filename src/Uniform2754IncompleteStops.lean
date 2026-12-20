@@ -1,4 +1,4 @@
-import Uniform2754IncompleteStopGeometry
+import Uniform2754IncompleteSelected
 import Uniform2754IncompleteExtension
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Stopped
@@ -33,9 +33,49 @@ def planOf (hn : 0 < n)
 namespace Plan
 variable (P : Plan k i x b)
 
+/-- One direct witness on a successful date, or the two selected parents on a miss. -/
+def action (j : Fin i) : Action n :=
+  if h : missed k x b j.val then .inr (P.pick j.val)
+  else .inl (hasWinner (not_not.mp h)).choose
+
+theorem actionWin {j : Fin i} {w : Fin n × Bool} (eq : P.action j = .inl w) :
+    wins k x b j.val w := by
+  unfold action at eq
+  split at eq
+  · contradiction
+  rename_i h
+  rw [←Sum.inl.inj eq]
+  exact (hasWinner (not_not.mp h)).choose_spec
+
+theorem actionPair {j : Fin i} {f : Bool → Fin n} (eq : P.action j = .inr f) :
+    missed k x b j.val ∧ P.pick j.val = f := by
+  unfold action at eq
+  split at eq
+  · exact ⟨by assumption,Sum.inr.inj eq⟩
+  contradiction
+
 def required (a : Fin n) (s : ℕ) : Prop :=
+  s ≤ i+1 ∧ observed (centered k x b a) (logged P.action a) s
+
+theorem contact {a : Fin n} {s : ℕ} (pos : s ≠ 0) (req : P.required a s) :
   (∃ j, j ≤ i ∧ s = j+1 ∧ ordinary (Event.path k (b a)) (Event.path k x) j) ∨
-  (∃ j c, j < i ∧ missed k x b j ∧ P.pick j c = a ∧ s = j+2)
+  (∃ j c, j < i ∧ missed k x b j ∧ P.pick j c = a ∧ s = j+2) := by
+  cases s with
+  | zero => contradiction
+  | succ t =>
+    obtain ⟨le,h⟩ := req
+    rw [observed,logged] at h
+    rcases h with ⟨_,center⟩ | ⟨u,c,e,sel⟩ | ⟨u,f,c,e,sel,id⟩
+    · exact Or.inl ⟨t,by omega,rfl,continueOrdinary center⟩
+    · have win := P.actionWin sel
+      subst t
+      refine Or.inl ⟨u.val,by omega,rfl,?_⟩
+      cases c
+      · simp only [wins,Bool.false_eq_true,if_false] at win
+        exact Or.inr (Or.inr win.1)
+      exact Or.inr (Or.inl win)
+    obtain ⟨miss,eq⟩ := P.actionPair sel
+    exact Or.inr ⟨u.val,c,u.isLt,miss,(congrFun eq c).trans id,by omega⟩
 
 def dates (a : Fin n) := insert 0 ((range (i+2)).filter (P.required a))
 def stop (a : Fin n) := (P.dates a).max' ⟨0,mem_insert_self ..⟩
@@ -50,12 +90,11 @@ theorem bound (a : Fin n) : P.stop a ≤ i+1 := by
 theorem keeps {a : Fin n} {s : ℕ} (h : P.required a s) : s ≤ P.stop a := by
   apply le_max'
   apply mem_insert_of_mem
-  refine mem_filter.mpr ⟨mem_range.mpr ?_,h⟩
-  rcases h with ⟨j,hj,rfl,_⟩|⟨j,c,hj,_,_,rfl⟩ <;> omega
+  exact mem_filter.mpr ⟨mem_range.mpr (Nat.lt_succ_of_le h.1),h⟩
 
 theorem near (a : Fin n) (pos : P.stop a ≠ 0) :
     ∃ d : ℤ, -4 ≤ d ∧ d ≤ 4 ∧ pin (Event.path k (b a)) (Event.path k x) i (P.stop a) d := by
-  rcases ((P.last a).resolve_left pos).2 with ⟨j,_,e,h⟩|⟨j,c,hj,m,rfl,e⟩
+  rcases P.contact pos ((P.last a).resolve_left pos).2 with ⟨j,_,e,h⟩|⟨j,c,hj,m,rfl,e⟩
   · rw [e]
     exact ordinary_near h
   rw [e]
@@ -64,7 +103,7 @@ theorem near (a : Fin n) (pos : P.stop a ≠ 0) :
 theorem unique (a : Fin n) (atEnd : P.stop a = i+1)
     (hit : pin (Event.path k (b a)) (Event.path k x) i (i+1) 1) :
     a = P.pick (i-1) (!(Event.path k x).dir i) := by
-  rcases ((P.last a).resolve_left (by omega)).2 with ⟨j,_,e,h⟩|⟨j,c,hj,m,rfl,e⟩
+  rcases P.contact (by omega : P.stop a ≠ 0) ((P.last a).resolve_left (by omega)).2 with ⟨j,_,e,h⟩|⟨j,c,hj,m,rfl,e⟩
   · have eq : j = i := by omega
     subst j
     exact (ordinary_not_one h hit).elim
@@ -91,11 +130,7 @@ theorem contains : history P.box b := by
     intro same
     have atStart : (Event.path k (b a)).site 0 = (Event.path k x).site 0 :=
       Fin.ext (congrArg (@Fin.val (Event.width k)) same)
-    have use : ordinary (Event.path k (b a)) (Event.path k x) 0 := by
-      unfold ordinary Sibling
-      rw [Path.follows, Path.follows, atStart]
-      cases (Event.path k (b a)).dir 0 <;> cases (Event.path k x).dir 0 <;> simp
-    have one := P.keeps (a:=a) (s:=1) (Or.inl ⟨0,Nat.zero_le _,rfl,use⟩)
+    have one := P.keeps (a:=a) (s:=1) ⟨by omega,Or.inl ⟨trivial,atStart⟩⟩
     omega
   exact ⟨fun _ _ => rfl, fun _ _ => rfl⟩
 
@@ -140,9 +175,10 @@ theorem stableAt (hi : i < 44) (a : Fin n) (s t : ℕ)
 The center class has its own fee, independent of its departure age. -/
 def incoming (hi : i < 44) : Incoming k n i x P.box := by
   let U := univ.filter fun a => P.stop a = 0
-  let C := univ.filter fun a => (Event.path k (b a)).site (i+1) = (Event.path k x).site (i+1)
+  let C := univ.filter fun a => P.stop a = i+1 ∧
+    (Event.path k (b a)).site (i+1) = (Event.path k x).site (i+1)
   have center (a : Fin n) (h : a ∈ C) : P.stop a = i+1 :=
-    le_antisymm (P.bound a) (P.keeps (Or.inl ⟨i,le_rfl,rfl,Or.inl (mem_filter.mp h).2⟩))
+    (mem_filter.mp h).2.1
   have nonzero (a : Fin n) (h : a ∉ U ∪ C) : P.stop a ≠ 0 :=
     fun e => h (mem_union_left C (mem_filter.mpr ⟨mem_univ _,e⟩))
   let D := fun a => if h : P.stop a = 0 then (0 : ℤ) else (P.near a h).choose
@@ -150,7 +186,7 @@ def incoming (hi : i < 44) : Incoming k n i x P.box := by
       -4 ≤ D a ∧ D a ≤ 4 ∧ pin (Event.path k (b a)) (Event.path k x) i (P.stop a) (D a) := by
     simp only [D, dif_neg (nonzero a h)]
     exact (P.near a (nonzero a h)).choose_spec
-  refine ⟨U,C,P.stop,D,P.pick (i-1) (!(Event.path k x).dir i),?_,P.openAt hi,?_,?_,
+  refine ⟨U,C,P.stop,D,innerOf (Fin.pos (P.pick 0 false)) i P.stop D,?_,P.openAt hi,?_,?_,
     fun a _ t ht _ => P.stableAt hi a _ t (P.bound a) ht,?_,?_,?_,
     fun a _ t ht _ => P.stableAt hi a _ t le_rfl ((P.bound a).trans ht)⟩
   · apply disjoint_left.mpr
@@ -164,7 +200,7 @@ def incoming (hi : i < 44) : Incoming k n i x P.box := by
   · intro a ha y hy
     have e := center a ha
     rw [box, if_neg (by omega : P.stop a ≠ 0)] at hy
-    exact (hy.1 _ e.ge).trans (mem_filter.mp ha).2
+    exact (hy.1 _ e.ge).trans (mem_filter.mp ha).2.2
   · intro a ha
     exact ⟨Nat.one_le_iff_ne_zero.mpr (nonzero a ha), P.bound a, (spec a ha).1, (spec a ha).2.1⟩
   · intro a ha y hy
@@ -172,10 +208,16 @@ def incoming (hi : i < 44) : Incoming k n i x P.box := by
     rw [hy.1 _ le_rfl]
     exact (spec a ha).2.2
   intro a ha atEnd one
-  have z := (spec a ha).2.2
-  rw [atEnd,one] at z
-  exact P.unique a atEnd z
+  refine innerOfEq (u:=P.pick (i-1) (!(Event.path k x).dir i)) _ ?_ atEnd one
+  intro z endAt hit
+  have ne : P.stop z ≠ 0 := by omega
+  have pinAt := (P.near z ne).choose_spec.2.2
+  have ed : (P.near z ne).choose = 1 := by simpa only [D,dif_neg ne] using hit
+  rw [ed,endAt] at pinAt
+  exact P.unique z endAt pinAt
 
+#print axioms incoming
+#print axioms contains
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Stopped
