@@ -1,4 +1,5 @@
 import Uniform2754CarrierCheckedRow
+import Uniform2754CarrierWindow
 
 /-! Evaluate at most 29 destinations, independent of the initial occupancy. -/
 namespace Uniform2754.CarrierRawMenu
@@ -14,11 +15,11 @@ theorem offset_paths (fs : List Slot) (a i : ℕ) :
     simp only [List.map_cons,paths,offset,ih,Nat.add_assoc]
 
 def runAt (fs : List Slot) (a B : ℕ) :=
-  (fs.map (offset a)).foldl (fastStep 29 B) (point 0)
+  (fs.map (offset a)).foldl (window 29 B) (point 0)
 
 theorem run_eq (fs : List Slot) (a B : ℕ) :
     runAt fs a B = (fs.map (offset a)).foldl (step 29 B) (point 0) := by
-  have h : fastStep 29 B = step 29 B := funext fun u => funext (fastStep_eq 29 B u)
+  have h : window 29 B = step 29 B := funext fun u => funext (window_eq 29 B u)
   rw [runAt,h]
 
 def fits (fs : List Slot) (a B : ℕ) :=
