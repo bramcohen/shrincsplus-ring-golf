@@ -72,6 +72,14 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 
 [WaveLegChain](../src/Uniform2754IncompleteWaveLegChain.lean) proves `Leg.bill28` and `Leg.bill32`. These bound the unmarked sum for a family of linked records with fixed early and late labels. They require valid stages and repairs, matching transfers, valid unpaid terminal entries and uniqueness up to terminal agreement. The physical task is to produce such records with coverage and to bound each offer charge by its record price. The data assumptions are `Terminal.Rates` and `SeedChecks`. The small numerical examples for the terminal normalization use synthetic values and leave all 435 actual seed comparisons deferred.
 
+#### Physical record coverage
+
+[WaveForced](../src/Uniform2754IncompleteWaveForced.lean) minimizes the terminal owner set subject to retaining every incoming center at 36. Every noncenter in that set belongs to a minimal terminal cover contained in it. [WaveForcedGuard](../src/Uniform2754IncompleteWaveForcedGuard.lean) transfers the four-label guard bound from this smaller cover. [WaveForcedParts](../src/Uniform2754IncompleteWaveForcedParts.lean) separates incoming centers from new arrivals before the first repair.
+
+[WaveUnpaid](../src/Uniform2754IncompleteWaveUnpaid.lean) and [WaveEnding](../src/Uniform2754IncompleteWaveEnding.lean) construct valid entries for both unpaid words with their actual comparison masks. The remaining labels are exactly the new guard labels. [WaveLastLeg](../src/Uniform2754IncompleteWaveLastLeg.lean) identifies incoming centers with the survivors at 32. [WaveFirstLeg](../src/Uniform2754IncompleteWaveFirstLeg.lean) links the earlier transfer to the next early and late sets.
+
+[WaveLegCover](../src/Uniform2754IncompleteWaveLegCover.lean) preserves repair weights in the image of each draw. [WaveLinked](../src/Uniform2754IncompleteWaveLinked.lean) proves `cover32` and `cover28`. Every regular draw has a finite family of matching records of total weight at least one. At 28 the choice of penalty may depend on the record already chosen at 32. Constructing offers from these records and bounding the total price of their physical refinements are still open.
+
 #### Alternative with fixed owners
 
 [WaveCover](../src/Uniform2754IncompleteWaveCover.lean) proves `fixedOfAllocation` for an allowed early cut with at most 28 labels, monotone upper roots and the scalar checks below. The remaining physical task is to build an `Allocation` for each nonempty selected set S. For a shape e, its selection probability may be split across several late sets L ⊆ S. Each label of L must have first lag at least four. With I = |S|−|L| and J = |L|, the sum for L of the allocated weights times target and helper bit probabilities must be at most I! J! times the sum of the exact fold divided by k! over states with k+a = I and u+c+d = J.
