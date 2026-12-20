@@ -26,7 +26,7 @@ theorem siteSlot (outer : WindowOK p w B i b false A)
   · exact next ∅ (empty_subset _) (by simp)
   by_cases out : ∃ a ∈ A, centerAt p w B i false a
   · obtain ⟨a,ha,h⟩ := out
-    have mark := centerAdded h
+    have mark := centerAdded h outer.hi
     have at0 : siteAt p w B i false 0 0 a := by
       obtain ⟨r,l,m⟩ := h
       have e : r = 0 := Nat.eq_zero_of_le_zero l
@@ -52,7 +52,7 @@ theorem siteSlot (outer : WindowOK p w B i b false A)
           obtain ⟨_,_,v⟩ := cy
           exact innerApart at0.2.1 v
         exact Or.inr ⟨{y},singleton_subset_iff.mpr (mem_sdiff.mpr ⟨hy,by simp [ne]⟩),
-          ⟨rfl,y,rfl,cy⟩,cont _ (singleton_subset_iff.mpr hy) (by simpa using centerAdded cy)⟩
+          ⟨rfl,y,rfl,cy⟩,cont _ (singleton_subset_iff.mpr hy) (by simpa using centerAdded cy H.hi)⟩
       exact Or.inl ((H.stock has _ cont).restrict {a} (keepInner at0))
     exact next _ sa (by simpa using mark)
   exact Or.inl (outer.stock out k next)

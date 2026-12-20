@@ -16,16 +16,23 @@ namespace EarlyCut
 variable {w : Path} {B i b : ℕ} {A : Finset (Fin n)}
 
 def added (p : Tapes (Fin n)) (w : Path) (B i : ℕ) (a : Fin n) :=
-  ∃ r ≤ 8, ∃ x, (Partial.frame w (B+i-1)).marker p (B+i) r x a ∧ (x < size r ∨ r = 0)
+  ∃ r ≤ 8, ∃ x, (Partial.frame w (B+i-1)).marker p (B+i) r x a ∧ (x < size r ∨ r = 0 ∧ i < 4)
 
 def centerAt (p : Tapes (Fin n)) (w : Path) (B i : ℕ) (inner : Bool) (a : Fin n) :=
   ∃ r ≤ inner.toNat, siteAt p w B i inner r inner.toNat a
 
-theorem centerAdded {a : Fin n} {inner : Bool} (c : centerAt p w B i inner a) :
+theorem centerAdded {a : Fin n} {inner : Bool} (c : centerAt p w B i inner a)
+    (early : inner = true → i < 4) :
     added p w B i a := by
   obtain ⟨r,l,u⟩ := c
   have b : inner.toNat ≤ 1 := by cases inner <;> decide
-  exact ⟨r,by omega,_,u.2.1,presentEdge (depthTime inner (B+i)) u⟩
+  refine ⟨r,by omega,_,u.2.1,?_⟩
+  rcases presentEdge (depthTime inner (B+i)) u with lt | eq
+  · exact Or.inl lt
+  subst r
+  cases inner
+  · exact Or.inl (by decide)
+  exact Or.inr ⟨rfl,early rfl⟩
 
 structure WindowOK (p : Tapes (Fin n)) (w : Path) (B i b : ℕ) (inner : Bool)
     (A : Finset (Fin n)) : Prop where

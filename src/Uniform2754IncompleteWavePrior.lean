@@ -36,7 +36,7 @@ theorem priorOwners (live : activeSet k w b B C) (L : List ℕ) (lt : ∀ j ∈ 
   obtain ⟨j,mj,r,l,x,hit,edge⟩ := ok a m
   have low := lt j mj
   rw [←Nat.add_assoc,Nat.add_sub_cancel] at hit
-  exact Or.inr ⟨B+j,by omega,by omega,r,l,x,hit,edge⟩
+  exact Or.inr ⟨B+j,by omega,by omega,r,l,x,hit,edge.imp_right And.left⟩
 
 #print axioms priorOwners
 end EarlyCut
