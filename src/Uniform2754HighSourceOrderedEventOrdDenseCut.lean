@@ -32,7 +32,7 @@ theorem P_eq (c : C) : P s K R = lineP s K R c * W s K R (c-1) := by
     exact ⟨(j-c).val, mem_range.mpr (ZMod.val_lt _), by rw [ZMod.natCast_zmod_val]; abel⟩
 
 def bE (h : Bool) : ℚ := if h then 8 else 1
-def bO (h : Bool) : ℚ := if h then 1 else 50
+def bO (h : Bool) : ℚ := if h then 1 else 43
 def cost (h : Bool) : ℚ := if h then 2.7 else 1.01
 
 theorem ends (s h n : Bool) :
@@ -94,15 +94,15 @@ theorem forced_bound {a : C → ℚ} (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, a i �
     (cut_bound s K R (zeroAt_nonneg ha cs) hz (x+1)).2
 
 theorem product_eq :
-    P s K R = q^2049 * rate s ^ K.card * rate s ^ R.card * disc ^ (starts (K ∪ R)).card := by
+    P s K R = q^2049 * rate s ^ K.card * rate s ^ R.card * disc s ^ (starts (K ∪ R)).card := by
   have hu : (univ : Finset C).card = 2049 := by simp
   have he (i : C) : W s K R i = q * (if i ∈ K then rate s else 1) *
-      (if i ∈ R then rate s else 1) * (if i ∈ starts (K ∪ R) then disc else 1) := by
+      (if i ∈ R then rate s else 1) * (if i ∈ starts (K ∪ R) then disc s else 1) := by
     simp [W, weight, starts, not_or]
   unfold P
   simp only [he, prod_mul_distrib, prod_const, hu]
   rw [prod_ite_mem univ K (fun _ => rate s), prod_ite_mem univ R (fun _ => rate s),
-    prod_ite_mem univ (starts (K ∪ R)) (fun _ => disc)]
+    prod_ite_mem univ (starts (K ∪ R)) (fun _ => disc s)]
   simp only [univ_inter, prod_const]
 
 end

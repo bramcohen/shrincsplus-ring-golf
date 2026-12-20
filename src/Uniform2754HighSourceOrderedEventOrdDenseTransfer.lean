@@ -1,7 +1,7 @@
 import Uniform2754HighSourceOrderedEventOrdLineSliceK4
 
 /-! Three component bounds for a dense line. A quiet site immediately
-before a heavy site earns a factor 0.22. The other weights only count
+before a heavy site earns a factor 0.193 or 0.22. The other weights only count
 the two kinds of hits, so their product is independent of the cut. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.EventObl
 namespace Dense
@@ -15,20 +15,20 @@ abbrev Vec := ℚ × ℚ × ℚ
 abbrev rate (s : Bool) : ℚ := if s then 46904/10000 else 53834/10000
 abbrev cap (s : Bool) : ℚ := if s then 458503/100000 else 5280879/1000000
 abbrev bg : ℚ := 17/1000000
-abbrev q : ℚ := 100000003/100000000
-abbrev disc : ℚ := 22/100
+abbrev q : ℚ := 100000004/100000000
+def disc (s : Bool) : ℚ := if s then 22/100 else 193/1000
 
 def vec (s heavy next : Bool) : Vec :=
   if heavy then
     if next then
       if s then (1.28*0.1053, 1.28*0.9776, 1.28)
       else (1.28*0.10245, 1.28*0.9811, 1.28)
-    else (0.217, 1, 1.22)
-  else (1, 0.02, 1.00002)
+    else ((if s then 0.217 else 0.19), 1, 1.22)
+  else (1, 0.024, 1.00002)
 
 def weight (s k r next : Bool) : ℚ :=
   q * (if k then rate s else 1) * (if r then rate s else 1) *
-    (if !(k || r) && next then disc else 1)
+    (if !(k || r) && next then disc s else 1)
 
 def upper (s k r : Bool) : ℚ :=
   if k && r then 2 * cap s else if k || r then cap s else bg

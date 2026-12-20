@@ -40,7 +40,7 @@ theorem activity (s : Bool) {kapt B : ℝ} {orph : Site → ℝ} {rootKid S : Fi
 theorem cert (s : Bool) {rootKid : Finset Site} (hrk : rootKid.card ≤ 2)
     (actQ : Finset Site → C → ℚ) (hact : ∀ S v, 0 ≤ actQ S v)
     (As : Finset C) (c1 c2 c3 c4 : C) (S : Finset Site) (l : List ℕ) (hl : runsOf S = some l)
-    (hne : S.Nonempty) (hfull : ¬ IsFull S) (hH : 2049 ≤ 7 * (kids S ∪ rootKid).card)
+    (hne : S.Nonempty) (hfull : ¬ IsFull S) (hH : 2049 ≤ 7 * (kids S ∪ rootKid).card ∨ Meet S As)
     (hshape : Shape S rootKid As c1 c2 c3 c4)
     (hb : ∀ i, actQ S i ≤ A s ((kids S).image cc) (rootKid.image cc) i) :
     ∃ (c c0 : C) (ms : List ℕ), tot ms = 2048 ∧
@@ -48,20 +48,32 @@ theorem cert (s : Bool) {rootKid : Finset Site} (hrk : rootKid.card ≤ 2)
         ((splitE U (fun k => actQ ∅ (c0 + (k : C))) ms 0 : ℚ) : ℝ) *
           slicePot 6 ((kap s : ℚ) : ℝ) 6 S As l := by
   classical
-  obtain ⟨x,hx,hy,hm,hf⟩ := hshape
-  simp only [image_union] at hm
   have hcard : ((kids S).image cc).card = (kids S).card :=
     card_image_of_injective _ (fun _ _ => cc_inj)
-  have hden : 291 ≤ ((kids S).image cc).card := by
-    have := card_union_le (kids S) rootKid
-    omega
+  have hden : 291 ≤ ((kids S).image cc).card ∨ ¬ ¬ Meet S As := by
+    rcases hH with hH | hH
+    · left
+      have := card_union_le (kids S) rootKid
+      omega
+    exact Or.inr (not_not.mpr hH)
+  have hnon : ((kids S).image cc).Nonempty := by
+    obtain ⟨y,hy⟩ := hne
+    exact ⟨_,mem_image_of_mem cc ((mem_kids S (step y false)).mpr ⟨y,hy,false,rfl⟩)⟩
   have hk : ((kids S).image cc).card ≤ l.sum + l.length := by
     rw [hcard, runsOf_sum hfull hl]
     exact kids_card_le_runs hfull hl
-  obtain ⟨c,hc⟩ := line_price s ((kids S).image cc) (rootKid.image cc) l.sum l.length
-    (card_image_le.trans hrk) hk (one_le_runs_length hne hfull hl) hden
-    (mem_union_right _ hx) (mem_union_right _ hy) (¬ Meet S As) hm
-    c1 c2 c3 c4 hf _ (hact S) hb
+  have he : ∃ c, min (6 * cutB U (actQ S) c) (formQ (actQ S) c1 c2 c3 c4 c) ≤
+      (if ¬ Meet S As then 1 else 6) * budget s l.sum l.length := by
+    rcases hshape with ⟨x,hx,hy,hm,hf⟩ | ⟨hr,hm⟩
+    · simp only [image_union] at hm
+      exact line_price s ((kids S).image cc) (rootKid.image cc) l.sum l.length
+        (card_image_le.trans hrk) hk (one_le_runs_length hne hfull hl)
+        (mem_union_right _ hx) (mem_union_right _ hy) (¬ Meet S As) hden hm
+        c1 c2 c3 c4 hf _ (hact S) hb
+    · simp only [image_union] at hm
+      exact few_price s _ _ _ _ hr hk (one_le_runs_length hne hfull hl) hnon
+        (¬ Meet S As) hden hm c1 c2 c3 c4 _ (hact S) hb
+  obtain ⟨c,hc⟩ := he
   refine ⟨c,0,[2047],tot_single,?_⟩
   have hsplit : (1 : ℝ) ≤ ((splitE U (fun k => actQ ∅ (0 + (k : C))) [2047] 0 : ℚ) : ℝ) := by
     exact_mod_cast one_le_splitE_single (by norm_num) (fun i => hact ∅ _)
@@ -88,7 +100,7 @@ theorem hcert_dense_s10 {kapt B : ℝ} {orph : Site → ℝ} {rootKid : Finset S
     (hbg0 : ∀ x, orph x * B * kapt ≤ ((4031 / 250000000 : ℚ) : ℝ))
     (hkt : kapt + ((4031 / 250000000 : ℚ) : ℝ) ≤ ((132021973 / 25000000 : ℚ) : ℝ))
     (As : Finset (ZMod 2049)) (c1 c2 c3 c4 : ZMod 2049) (S : Finset Site) (l : List ℕ) (hl : runsOf S = some l)
-    (hne : S.Nonempty) (hfull : ¬ IsFull S) (hH : 2049 ≤ 7 * (kids S ∪ rootKid).card)
+    (hne : S.Nonempty) (hfull : ¬ IsFull S) (hH : 2049 ≤ 7 * (kids S ∪ rootKid).card ∨ Meet S As)
     (hshape : Dense.Shape S rootKid As c1 c2 c3 c4) :
     ∃ (c c0 : ZMod 2049) (ms : List ℕ), tot ms = 2048 ∧
       min (6 * ((cutB (8628 / 100000) (actQ S) c : ℚ) : ℝ)) (formB (8628 / 100000) 6 (actQ S) c1 c2 c3 c4 c) ≤
@@ -104,7 +116,7 @@ theorem hcert_dense_s16 {kapt B : ℝ} {orph : Site → ℝ} {rootKid : Finset S
     (hbg0 : ∀ x, orph x * B * kapt ≤ ((1 / 5000000 : ℚ) : ℝ))
     (hkt : kapt + ((1 / 5000000 : ℚ) : ℝ) ≤ ((22925147 / 5000000 : ℚ) : ℝ))
     (As : Finset (ZMod 2049)) (c1 c2 c3 c4 : ZMod 2049) (S : Finset Site) (l : List ℕ) (hl : runsOf S = some l)
-    (hne : S.Nonempty) (hfull : ¬ IsFull S) (hH : 2049 ≤ 7 * (kids S ∪ rootKid).card)
+    (hne : S.Nonempty) (hfull : ¬ IsFull S) (hH : 2049 ≤ 7 * (kids S ∪ rootKid).card ∨ Meet S As)
     (hshape : Dense.Shape S rootKid As c1 c2 c3 c4) :
     ∃ (c c0 : ZMod 2049) (ms : List ℕ), tot ms = 2048 ∧
       min (6 * ((cutB (8628 / 100000) (actQ S) c : ℚ) : ℝ)) (formB (8628 / 100000) 6 (actQ S) c1 c2 c3 c4 c) ≤

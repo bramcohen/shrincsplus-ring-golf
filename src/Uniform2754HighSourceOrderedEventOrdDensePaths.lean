@@ -8,11 +8,13 @@ local notation "C" => ZMod 2049
 local notation "U" => (8628 / 100000 : ℚ)
 set_option maxHeartbeats 1000000
 
-/-- Only the neighbours of the first root kid need protection. -/
+/-- For a pair only the neighbours of the first root kid need protection. -/
 def Shape (S rootKid : Finset Site) (As : Finset C) (c1 c2 c3 c4 : C) : Prop :=
-  ∃ x : C, x ∈ rootKid.image cc ∧ x+2 ∈ rootKid.image cc ∧
+  (∃ x : C, x ∈ rootKid.image cc ∧ x+2 ∈ rootKid.image cc ∧
     (¬ Meet S As → x+1 ∉ (kids S ∪ rootKid).image cc ∧ x-1 ∉ (kids S ∪ rootKid).image cc) ∧
-    Far x c1 ∧ Far x c2 ∧ Far x c3 ∧ Far x c4
+    Far x c1 ∧ Far x c2 ∧ Far x c3 ∧ Far x c4) ∨
+  ((rootKid.image cc).card ≤ 1 ∧ (¬ Meet S As → ∀ x ∈ rootKid.image cc,
+    x+1 ∉ (kids S ∪ rootKid).image cc ∧ x-1 ∉ (kids S ∪ rootKid).image cc))
 
 theorem off {S rootKid : Finset Site} {As : Finset C} {z : C}
     (hr : z ∉ rootKid.image cc) (h0 : 1025*z ∈ As) (h1 : 1025*z+1 ∈ As)
@@ -35,6 +37,7 @@ theorem off {S rootKid : Finset Site} {As : Finset C} {z : C}
 
 theorem shape_worst (S rootKid : Finset Site) (hr : rootKid.image cc = {4,6}) :
     Shape S rootKid {1025,1026,1027,1028} 1025 1026 1027 1028 := by
+  left
   refine ⟨4, by rw [hr]; decide, by rw [hr]; decide, ?_, ?_⟩
   · intro hm
     exact ⟨off (by rw [hr]; decide) (by decide) (by decide) hm,
@@ -44,6 +47,7 @@ theorem shape_worst (S rootKid : Finset Site) (hr : rootKid.image cc = {4,6}) :
 
 theorem shape_hill (S rootKid : Finset Site) (hr : rootKid.image cc = {2,4}) :
     Shape S rootKid {1025,1026,1027,1028} 1021 1022 1023 1024 := by
+  left
   refine ⟨2, by rw [hr]; decide, by rw [hr]; decide, ?_, ?_⟩
   · intro hm
     exact ⟨off (by rw [hr]; decide) (by decide) (by decide) hm,

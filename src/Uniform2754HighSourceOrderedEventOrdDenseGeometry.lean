@@ -97,6 +97,39 @@ theorem count_starts {H : Finset C} {x : C} (hx : x ∈ H) (hy : x+2 ∈ H)
     · have hjp := card_pos.mpr (show (starts H).Nonempty from ⟨_,mj⟩)
       rw [if_neg h, if_neg m]
       omega
+theorem one_start {H : Finset C} (h : H.Nonempty) (hg : ∃ z, z ∉ H) :
+    1 ≤ (starts H).card := by
+  obtain ⟨x,hx⟩ := h
+  obtain ⟨z,hz⟩ := hg
+  have he : x + ↑(2049:ℕ) ∈ H := by rw [show ((2049:ℕ):C) = 0 by decide, add_zero]; exact hx
+  have ha : x + ↑(z-x).val ∉ H := by rw [ZMod.natCast_zmod_val]; simpa using hz
+  obtain ⟨j,_,_,mj⟩ := find_start H x (z-x).val 2049 ha he (ZMod.val_lt _).le
+  exact card_pos.mpr ⟨_,mj⟩
+
+theorem isolated_starts {H : Finset C} {x : C} (hx : x ∈ H) (h : 2 ≤ H.card)
+    (hl : x-1 ∉ H) (hr : x+1 ∉ H) : 2 ≤ (starts H).card := by
+  have hy : ∃ y ∈ H, y ≠ x := by
+    by_contra! hn
+    have hs : H ⊆ {x} := fun y h => mem_singleton.mpr (hn y h)
+    have := card_le_card hs
+    rw [card_singleton] at this
+    omega
+  obtain ⟨y,hy,hn⟩ := hy
+  have he : x + ↑(y-x).val = y := by rw [ZMod.natCast_zmod_val]; abel
+  have hp : 1 ≤ (y-x).val := by
+    by_contra! h0
+    rw [show (y-x).val = 0 by omega, Nat.cast_zero, add_zero] at he
+    exact hn he.symm
+  obtain ⟨j,_,hj,mj⟩ := find_start H x 1 _ (by simpa using hr) (by rw [he]; exact hy) hp
+  have ml : x + ↑(2048:ℕ) ∈ starts H := by
+    rw [show ((2048:ℕ):C) = -1 by decide, ← sub_eq_add_neg]
+    exact mem_filter.mpr ⟨mem_univ _,hl,by simpa using hx⟩
+  have hs : ({x + ↑j,x + ↑(2048:ℕ)} : Finset C) ⊆ starts H :=
+    insert_subset mj (singleton_subset_iff.mpr ml)
+  have hcard := card_le_card hs
+  rw [card_pair (idx_ne x (by have := ZMod.val_lt (y-x); omega : j < 2048) (by omega))] at hcard
+  exact hcard
+
 end
 end Dense
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.EventObl
