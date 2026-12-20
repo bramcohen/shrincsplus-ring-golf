@@ -2626,6 +2626,7 @@ globs = [
   "Uniform2754CarrierGuardBits",
   "Uniform2754CarrierGuardMass",
   "Uniform2754CarrierHalf",
+  "Uniform2754CarrierLaneDerivative",
   "Uniform2754CarrierLayouts",
   "Uniform2754CarrierLink",
   "Uniform2754CarrierLoadShift",
