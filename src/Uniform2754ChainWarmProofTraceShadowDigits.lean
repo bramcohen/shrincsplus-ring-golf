@@ -33,7 +33,7 @@ theorem evalL_part (B : Nat) (hB : 0 < B) :
     have hcs : ∀ d ∈ cs, d < B := fun d hd => h d (by simp [hd])
     cases m with
     | zero =>
-      simp only [evalL, pow_zero, Nat.div_one, List.getD_cons_zero]
+      simp only [evalL, Nat.pow_zero, Nat.div_one, List.getD_cons_zero]
       rw [Nat.add_mul_mod_self_left]
       exact Nat.mod_eq_of_lt hc
     | succ m =>
