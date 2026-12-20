@@ -7130,6 +7130,7 @@ globs = [
   "Uniform2754IncompletePolicy",
   "Uniform2754IncompletePoly2",
   "Uniform2754IncompleteProbes",
+  "Uniform2754IncompleteProjection",
   "Uniform2754IncompleteReturns",
   "Uniform2754IncompleteReuse",
   "Uniform2754IncompleteRowsSound",
