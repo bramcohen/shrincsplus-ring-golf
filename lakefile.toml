@@ -2684,6 +2684,8 @@ globs = [
   "Uniform2754CarrierTerminalWords",
   "Uniform2754CarrierThird",
   "Uniform2754CarrierThirdBand",
+  "Uniform2754CarrierThirdBin",
+  "Uniform2754CarrierThirdBucket",
   "Uniform2754CarrierThirdContract",
   "Uniform2754CarrierThirdDomain",
   "Uniform2754CarrierThirdEntry",
