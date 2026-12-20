@@ -293,9 +293,15 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [PrefixSideTable](../src/Uniform2754IncompletePrefixSideTable.lean) proves `paidOfSides`. For each row and gap, supply a generation cutoff and the applicable side comparisons. Each active explicit size can use either the scalar bound alone or the flag and degree bounds together. The area branch uses the tilt comparison at a positive evaluation point for each required degree. The proof still takes the suffix and stopped moment checks as inputs. No stored recurrence values are certified here.
 
+### Exact residue counts for the area bonus
+
+[PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
+
+[PrefixFrameCount](../src/Uniform2754IncompletePrefixFrameCount.lean) shows that translating and reflecting the coordinates preserves this count. [PrefixIntervalStart](../src/Uniform2754IncompletePrefixIntervalStart.lean) gives the corresponding start for source coordinate k and gap start y as (2k−1)·2^(10−j+i)−2^i·y−1024. This identifies the individual rates. The stored sums over intervals and the final numerical comparisons still need certification.
+
 ## Open proof work
 
-Refine the area bonus to count exact residues in each direction. Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the forest index maps and marker checks, and establish the required suffix checks.
+Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the forest index maps and marker checks, and establish the required suffix checks.
 
 ## Deferred data checks
 
