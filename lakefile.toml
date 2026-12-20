@@ -6629,6 +6629,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdSliceXi",
   "Uniform2754HighSourceOrderedEventOrdStepBounds",
   "Uniform2754HighSourceOrderedEventOrdTouchFormBv2",
+  "Uniform2754HighSourceOrderedEventOrdWindowRootKid",
   "Uniform2754HighSourceOrderedEventOrdXiEval",
   "Uniform2754HighSourceOrderedEventOrdXiFour",
   "Uniform2754HighSourceOrderedEventOrdXiInd",
