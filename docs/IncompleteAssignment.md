@@ -25,3 +25,14 @@ For `Raw`, sum the physical assignments over the chosen labels, their rank masks
 Use the representative with a or i zero. No extra guard comparisons are needed. The Python checks are development tests. Kernel evaluation of these inequalities remains deferred.
 
 [StoredRow](../src/Uniform2754IncompleteStoredRow.lean) proves `storedBudget` assuming Paid, the stored data certificates and the total bound on the stored quote. Stored upper bounds apply after the comparison to the exact fold. A larger stored value on the right of the assignment comparison would leave Paid unproved.
+
+### Rank words
+
+[TerminalAlphabet](../src/Uniform2754IncompleteTerminalAlphabet.lean) takes a `Matches` certificate. For each word k check that all packed ranks in the interval from ⌊k r / n⌋ inclusive to ⌊(k+1) r / n⌋ exclusive unpack to the four digits of word k. The word counts n are already proved by `count28` and `count32`. The intervals partition the alphabet.
+
+| Alphabet | n | Packed rank equalities |
+| --- | ---: | ---: |
+| Last, shared by 32, 36 and 40 | 315 | 2,025 |
+| Middle, at 28 | 375 | 1,445 |
+
+The [Python test](../tools/incomplete_terminal_alphabet_check.py) checks all 3,470 equalities. Their kernel checks are deferred. No separate comparison tables need checking for this step. [TerminalCompare](../src/Uniform2754IncompleteTerminalCompare.lean) proves the joint mask law by conditioning on the common target, then multiplying the helper probabilities. [TerminalMissed](../src/Uniform2754IncompleteTerminalMissed.lean) identifies a repair slot with a failure bit common to every helper. [TerminalPair](../src/Uniform2754IncompleteTerminalPair.lean) applies the last alphabet twice and preserves the independent guard column.
