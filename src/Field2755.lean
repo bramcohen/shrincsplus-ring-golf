@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.NumberTheory.LucasPrimality
 import Short2755
+import Mathlib.Tactic.NormNum.Prime
 -- Lucas checker from S2795/RedFieldLucas.lean, isolated under a fresh namespace.
 namespace Short2755
 set_option maxHeartbeats 8000000

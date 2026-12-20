@@ -1,4 +1,8 @@
 import Coverage
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Data.Rat.Star
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
 namespace Short2755.Coverage
 open Windows
 set_option maxHeartbeats 3000000
