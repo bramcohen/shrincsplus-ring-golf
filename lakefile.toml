@@ -7802,6 +7802,8 @@ globs = [
   "Uniform2754LatePrefixRankStrip",
   "Uniform2754LatePrefixRankTicket",
   "Uniform2754LatePrefixRanks",
+  "Uniform2754LatePrefixThin",
+  "Uniform2754LatePrefixTrace",
   "Uniform2754LateProjectedReduce",
   "Uniform2754LateRateBank",
   "Uniform2754LateRateBankShape",
