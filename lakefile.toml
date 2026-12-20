@@ -7222,6 +7222,7 @@ globs = [
   "Uniform2754IncompleteStoppedWeights",
   "Uniform2754IncompleteStops",
   "Uniform2754IncompleteStored",
+  "Uniform2754IncompleteStoredRow",
   "Uniform2754IncompleteSupport",
   "Uniform2754IncompleteTilt",
   "Uniform2754IncompleteTop32",
