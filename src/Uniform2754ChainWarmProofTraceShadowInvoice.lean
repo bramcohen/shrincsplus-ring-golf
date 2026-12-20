@@ -48,8 +48,23 @@ theorem invoice_sum {σ : Type} (I : Finset σ) (A : σ → ℕ) (d : ℚ) :
     (∑ x ∈ I, (A x : ℚ) / d) = ((∑ x ∈ I, A x : ℕ) : ℚ) / d := by
   rw [Nat.cast_sum, Finset.sum_div]
 
+theorem invoice_mono (N u q s : ℕ) {A B : ℕ → ℕ} (h : ∀ d, A d ≤ B d) :
+    invoice N u q s A ≤ invoice N u q s B := by
+  unfold invoice
+  exact Nat.mul_le_mul_left _
+    (Finset.sum_le_sum fun d _ => Nat.mul_le_mul_right _ (h d))
+
+theorem invoice_add (N u q s : ℕ) (A B : ℕ → ℕ) :
+    invoice N u q s (fun d => A d + B d) = invoice N u q s A + invoice N u q s B := by
+  unfold invoice
+  rw [← Nat.mul_add, ← Finset.sum_add_distrib]
+  congr 1
+  exact Finset.sum_congr rfl fun d _ => by ring
+
 #print axioms eval_invoice
 #print axioms invoice_cap
 #print axioms invoice_sum
+#print axioms invoice_mono
+#print axioms invoice_add
 
 end WarmCore.Intake.Shadow
