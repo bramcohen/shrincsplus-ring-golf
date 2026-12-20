@@ -1,0 +1,27 @@
+# From physical assignments to the Incomplete bill
+
+The remaining proof goal is `Assembly.Paid D`. The following dependencies separate the probability argument from the tables supplied for a particular D.
+
+## Proofs
+
+* [ForestBill](../src/Uniform2754IncompleteForestBill.lean) proves `paidOfCovers`. For each served length, an explicit forest must cover each secondary size by its list of terms. The area alternative covers the run directly. Each term needs weighted boxes with total weight at least one on the event. The cut case needs visibility, a coefficient bound for each degree other than one, and `FixedSets`. The path case needs a degree-zero mass bound and a probability bound per box.
+* [CutDot](../src/Uniform2754IncompleteCutDot.lean) bounds a regular event with held history by a dot product. [RoleChord](../src/Uniform2754IncompleteRoleChord.lean) reduces the suffix estimate to a bound for each marked subset and selected set. [GuardFixed](../src/Uniform2754IncompleteGuardFixed.lean) supplies this comparison at cut 44 given the guard scalar inequalities and size bounds.
+* At 36 and 40, [TerminalRaw](../src/Uniform2754IncompleteTerminalRaw.lean) proves `fixedOfRaw` for allowed cuts and at most 28 labels. The remaining comparison is `Raw`. For r marked labels in a selected set of size h the direct bill is the end fold at state (0,h,r), multiplied by r! (h−r)! / 2^(11h). The fold uses node zero of [rates](../src/Uniform2754IncompleteTerminalCurve.lean). The interpolation proof propagates the scalar inequalities through both orders of the word and repair stages.
+* [TerminalChoices](../src/Uniform2754IncompleteTerminalChoices.lean) gives a menu for each ordinary contact. An initial center has remaining bit mass at most one. Each specified arrival time and type has mass at most one half. [TerminalMarker](../src/Uniform2754IncompleteTerminalMarker.lean) gives mass at most one for a specified repair marker.
+
+## Open proof work
+
+For `Raw`, sum the physical assignments over the chosen labels, their rank masks and the guard and repair choices with the multiplicities of the end fold. The individual menu bounds alone do not establish this comparison. Cuts 28 and 32 still need their wave comparison. The prefix covers, their degree bounds, and the path estimate also remain open.
+
+## Deferred data checks
+
+[TerminalRound](../src/Uniform2754IncompleteTerminalRound.lean) proves that `Differences.rates` and `Rates.guard` suffice for the scalar hypotheses at all three terminal cuts. For each shared root function there are **945 scalar inequalities**.
+
+| Check | Signed differences a−i | Degrees r | Count |
+| --- | --- | --- | ---: |
+| Marked price power inequality | −9 through 8 | 2 through 28 | 486 |
+| Adjacent price monotonicity | −8 through 8 | 2 through 28 | 459 |
+
+Use the representative with a or i zero. No extra guard comparisons are needed. The Python checks are development tests. Kernel evaluation of these inequalities remains deferred.
+
+[StoredRow](../src/Uniform2754IncompleteStoredRow.lean) proves `storedBudget` assuming Paid, the stored data certificates and the total bound on the stored quote. Stored upper bounds apply after the comparison to the exact fold. A larger stored value on the right of the assignment comparison would leave Paid unproved.
