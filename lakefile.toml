@@ -6494,6 +6494,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdDescSetThree",
   "Uniform2754HighSourceOrderedEventOrdDescSetWin",
   "Uniform2754HighSourceOrderedEventOrdDoubledBlockProd",
+  "Uniform2754HighSourceOrderedEventOrdDoubledShape",
   "Uniform2754HighSourceOrderedEventOrdEarly",
   "Uniform2754HighSourceOrderedEventOrdEarly2",
   "Uniform2754HighSourceOrderedEventOrdEnvMono",
