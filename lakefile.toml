@@ -2612,6 +2612,7 @@ globs = [
   "Uniform2754CarrierDated",
   "Uniform2754CarrierGuardMass",
   "Uniform2754CarrierLink",
+  "Uniform2754CarrierMoments",
   "Uniform2754CarrierPinClassM",
   "Uniform2754CarrierProjection",
   "Uniform2754CarrierSlackLink",
