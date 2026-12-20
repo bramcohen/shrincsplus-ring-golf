@@ -8548,6 +8548,7 @@ globs = [
   "Uniform2754LateWeightedLateRow",
   "Uniform2754LateWeightedLinearBill",
   "Uniform2754LateWeightedPass",
+  "Uniform2754LateWeightedReceipts",
   "Uniform2754LateWeightedRecipe",
   "Uniform2754LateWeightedRecipeProof",
   "Uniform2754LateWeightedSuffix",
