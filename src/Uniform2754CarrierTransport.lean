@@ -57,10 +57,10 @@ theorem transport (S : Finset Census) (T : Table) (w : Block) (y : ℚ) (f : ℕ
     (hp : specialize y P = C A * (∑ p ∈ S, C (T p) * two p y))
     (hw : ∀ t ∈ range (H+1), substY y (weights t) =
       B * (f t * (1+y)^(w.marks-w.early) * (t.factorial : ℚ))) :
-    substY y (roll H P weights) =
+    substY y (_root_.Uniform2754.CarrierPacked.roll H P weights) =
       A * B * ∑ p ∈ S, T p * ∑ j ∈ range (p.b+1), ∑ l ∈ range (p.c+p.d+1),
         reuse p.b p.c p.d j l * f (j+l) * one (changed false w p j l) y := by
-  rw [← aggregate S T w y f H bound,roll,map_sum,mul_sum]
+  rw [← aggregate S T w y f H bound,_root_.Uniform2754.CarrierPacked.roll,map_sum,mul_sum]
   refine sum_congr rfl fun t ht => ?_
   have h : substY y (P.coeff t) = (specialize y P).coeff t := by
     simp [specialize]
