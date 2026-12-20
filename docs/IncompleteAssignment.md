@@ -174,9 +174,19 @@ This alternative is independent of `paysWave`.
 
 The [threshold test](../tools/incomplete_prefix_occupancy_check.py) covers 11,527 triples of helper count, date and length before the width choice. There are 11,162 nonterminal windows requiring `ResidualCheck` and 365 terminal cases. The tests do not discharge the Lean data checks.
 
+### Explicit secondary forests
+
+[PrefixShape](../src/Uniform2754IncompletePrefixShape.lean) projects a clipped trail to a set of distinct spots. Its size is unchanged and its helpers can be assigned injectively. For a nonempty set the latest occupied generation plus one determines a level b. [PrefixRescale](../src/Uniform2754IncompletePrefixRescale.lean) applies `Many.rescale` at that level. The new gap is the old gap divided by 2^(h−b), rounded down.
+
+[PrefixIndex](../src/Uniform2754IncompletePrefixIndex.lean) proves that it suffices to cover each nonempty group by a term indexed by its level. The list can omit empty groups. Every listed term must still pay its own bound. [PrefixPrimary](../src/Uniform2754IncompletePrefixPrimary.lean) transfers a weighted cover at a fixed frame to both the area event and a forest group at that frame.
+
+[PrefixReplay](../src/Uniform2754IncompletePrefixReplay.lean) defines a backward recurrence. The state records the remaining length and degree, previous reach plus gap, current reach and whether a latest-level spot is still needed. [PrefixGroup](../src/Uniform2754IncompletePrefixGroup.lean) bounds the group's total elementary symmetric coefficient by this recurrence. The [replay test](../tools/incomplete_prefix_replay_check.py) compares 981 small cases with direct enumeration.
+
+[PrefixTerm](../src/Uniform2754IncompletePrefixTerm.lean) proves `PrimaryCover.term`. The primary bound applies to each spot set separately after summing histories and injective assignments. The marker check compares the recurrence with the term's stored coefficient for each required degree. These are separate inputs. The recurrence proof does not certify the generated marker tables. [PrefixExtract](../src/Uniform2754IncompletePrefixExtract.lean) also proves a coefficient bound at nonnegative prices for the area calculation, including the constant term at price zero.
+
 ## Open proof work
 
-Construct the primary histories, prove their coverage and helper rates, and compare the area sums with the stored coefficients. Explicit forests still need their secondary cover and degree bounds.
+Construct the primary histories, prove their coverage and helper rates, bound the weighted columns for each explicit group, and compare the area sums with the stored coefficients. Supply the forest index maps and the marker coefficient checks.
 
 ## Deferred data checks
 
