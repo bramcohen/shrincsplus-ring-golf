@@ -7556,6 +7556,7 @@ globs = [
   "Uniform2754IncompleteTopSum",
   "Uniform2754IncompleteWaveCharge",
   "Uniform2754IncompleteWaveCounts",
+  "Uniform2754IncompleteWaveCover",
   "Uniform2754IncompleteWaveMass",
   "Uniform2754IncompleteWavePool",
   "Uniform2754IncompleteWavePrice",

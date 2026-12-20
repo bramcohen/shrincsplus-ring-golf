@@ -30,9 +30,17 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 
 [TerminalFixed](../src/Uniform2754IncompleteTerminalFixed.lean) proves `orderedBound` and `fixed36or40`. For either allowed cut and n ≤ 28, the only row data hypotheses of `fixed36or40` are `Differences A.roots`, `Matches spec32 lastCode` and `Enough A.rho`. There is no remaining physical assignment hypothesis for these cuts. The same module gives `fixedTerminal` and `roleTerminal` for 36, 40 and 44 with t ≤ 28. The individual theorem for cut 44 needs only its guard inequalities and the size bounds.
 
+### Wave cuts 28 and 32
+
+[WaveCover](../src/Uniform2754IncompleteWaveCover.lean) proves `fixedOfAllocation` for an allowed early cut with at most 28 labels, monotone upper roots and the scalar checks below. The remaining physical task is to build an `Allocation` for each nonempty selected set S. For a shape e, its selection probability may be split across several late sets L ⊆ S. Each label of L must have first lag at least four. With I = |S|−|L| and J = |L|, the sum for L of the allocated weights times target and helper bit probabilities must be at most I! J! times the sum of the exact fold divided by k! over states with k+a = I and u+c+d = J.
+
+* [WaveCharge](../src/Uniform2754IncompleteWaveCharge.lean) bounds the site and marker products by charging offsets zero and four. The allocation is independent of the marked subset.
+* [WaveCounts](../src/Uniform2754IncompleteWaveCounts.lean) and [WavePool](../src/Uniform2754IncompleteWavePool.lean) count late sets containing j of the r marked labels. The ordering factors yield r! (I+J−r)! times the product of the two binomial coefficients in the wave entry.
+* [WaveMass](../src/Uniform2754IncompleteWaveMass.lean) sums over the states. [WaveRaw](../src/Uniform2754IncompleteWaveRaw.lean) lifts the grouped price comparisons through that sum to both chord endpoints.
+
 ## Open proof work
 
-Cuts 28 and 32 still need their wave comparison. The prefix covers, their degree bounds, and the path estimate also remain open.
+Cuts 28 and 32 still need the physical construction and bound for the allocation. The prefix covers, their degree bounds, and the path estimate also remain open.
 
 ## Deferred data checks
 
@@ -46,6 +54,12 @@ Cuts 28 and 32 still need their wave comparison. The prefix covers, their degree
 Use the representative with a or i zero. No extra guard comparisons are needed. The Python checks are development tests. Kernel evaluation of these inequalities remains deferred.
 
 [StoredRow](../src/Uniform2754IncompleteStoredRow.lean) proves `storedBudget` assuming Paid, the stored data certificates and the total bound on the stored quote. Stored upper bounds apply after the comparison to the exact fold. A larger stored value on the right of the assignment comparison would leave Paid unproved.
+
+### Wave prices
+
+[WaveRound](../src/Uniform2754IncompleteWaveRound.lean) takes **1,620 grouped power comparisons** for degrees r from 2 through 28, differences d from 1 through 4 and marked late counts j from 1 through r. It also takes **27 unit equalities** for the same degrees. Cases d = 0 or j = 0 follow in Lean. These inputs remain deferred.
+
+The shared grid uses denominator 2^128−59 for eighth roots of arguments at most one. With 2^128−1, multiplying individually rounded prices exceeded the single rounded endpoint in 13 cases at degree eight. The [wave check](../tools/incomplete_wave_round_check.py) and [terminal check](../tools/incomplete_terminal_round_check.py) both pass with the revised denominator. The grid monotonicity proof still applies.
 
 ### Rank words
 
