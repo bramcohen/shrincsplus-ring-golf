@@ -223,6 +223,17 @@ These reductions still need the probability bound for each layout and the stored
 
 [PrefixColumnProduct](../src/Uniform2754IncompletePrefixColumnProduct.lean) gives a sufficient bound on the moment times the column cost. For r spots and a minimum degree c ≤ r, multiply the premium by p^(r−c) and one factor p+B per old helper. Here B bounds that helper’s summed rates on the spots. Stored ceilings for the frame ledger, the helper rate bounds and the sum over plans remain to be supplied.
 
+### Combining first frames
+
+[PrefixAllRows](../src/Uniform2754IncompletePrefixAllRows.lean) defines the ledger for all targets and equates its moments to the averages of the stopped moments. [PrefixOutline](../src/Uniform2754IncompletePrefixOutline.lean) retains the gap start, split position and pattern. For a fixed outline, distinct plans have different first frames. A stopped term contributes to just one frame, so [PrefixFrameMoment](../src/Uniform2754IncompletePrefixFrameMoment.lean) bounds the sum of their moments by a single unfiltered moment.
+
+[PrefixOutlineTotal](../src/Uniform2754IncompletePrefixOutlineTotal.lean) applies this bound to the largest layout cost in each outline. The remaining moment input is `Layout.Stored`. Supply an upper bound on the average stopped moment for each degree from zero through q.
+
+* [PrefixScalarColumns](../src/Uniform2754IncompletePrefixScalarColumns.lean) takes a bound on the sum of spot rates per old helper and an outline ceiling on the product including the return price. It extracts twice the premium at the number of spots.
+* [PrefixScalarArea](../src/Uniform2754IncompletePrefixScalarArea.lean) takes a positive marker value and an outline ceiling on the tilted product. It extracts twice the premium at zero, then divides by the marker value raised to the requested degree.
+
+The bounds still require the outline sums and stored moment certificates. No generated table checks are asserted here.
+
 ## Open proof work
 
 Prove the column and area price comparisons in `Charges` via the primary history moments and side sums. These comparisons involve physical probability sums and still require proofs before the remaining arithmetic can be treated as stored data. Supply the forest index maps and marker checks.
