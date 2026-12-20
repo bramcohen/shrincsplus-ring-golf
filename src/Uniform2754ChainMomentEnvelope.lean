@@ -1,4 +1,5 @@
 import Uniform2754HighSourceTail
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
 namespace Envelope
 open Finset
