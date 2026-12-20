@@ -1,0 +1,147 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  hygiene:
+    name: Hygiene (globs, summary, tactics)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check lakefile.toml globs
+        run: python3 tools/buildable.py --check-globs
+
+      - name: Print buildable closure summary
+        run: python3 tools/buildable.py --summary
+
+      - name: Check Lean files for sorry / native_decide
+        run: |
+          python3 - << 'EOF'
+          import re, subprocess, sys
+          from pathlib import Path
+
+          def strip_comments(text: str) -> str:
+              out, i, n = [], 0, len(text)
+              while i < n:
+                  if text.startswith('/-', i):
+                      depth, i = 1, i + 2
+                      while i < n and depth:
+                          if text.startswith('/-', i):
+                              depth += 1; i += 2
+                          elif text.startswith('-/', i):
+                              depth -= 1; i += 2
+                          else:
+                              i += 1
+                      out.append(' ')
+                  elif text.startswith('--', i):
+                      j = text.find('\n', i)
+                      i = n if j < 0 else j
+                  else:
+                      out.append(text[i])
+                      i += 1
+              return ''.join(out)
+
+          files = subprocess.check_output(
+              ['git', 'ls-files', 'src/*.lean', 'src/**/*.lean'],
+              text=True,
+          ).splitlines()
+          pat = re.compile(r'\b(native_decide|sorry)\b')
+          bad = []
+          for f in files:
+              if f.startswith('src/ShrincsGolf'):
+                  continue
+              p = Path(f)
+              if not p.exists():
+                  continue
+              code = strip_comments(p.read_text(encoding='utf-8', errors='replace'))
+              for m in pat.finditer(code):
+                  line = code.count('\n', 0, m.start()) + 1
+                  bad.append(f'{f}:{line}: {m.group(1)}')
+          if bad:
+              print('\n'.join(bad[:50]))
+              print(f'Found {len(bad)} disallowed tactic occurrence(s).')
+              sys.exit(1)
+          print(f'Checked {len(files)} Lean file(s): no sorry or native_decide outside comments.')
+          EOF
+
+  lean-smoke:
+    name: Lean smoke check (buildable roots)
+    runs-on: ubuntu-latest
+    needs: hygiene
+    env:
+      UNIFORM_LEAN_THREADS: "2"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install elan and pinned toolchain
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache .lake packages and build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .lake/packages
+            .lake/build
+          key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+
+      - name: Fetch Mathlib prebuilt oleans
+        run: lake exe cache get
+
+      - name: Build table-free roots and changed buildable modules
+        run: |
+          TARGETS=$(python3 - << 'EOF'
+          import subprocess, sys
+          sys.path.insert(0, 'tools')
+          from build import all_modules, excluded_tables
+          from buildable import build_graph
+
+          mods = all_modules()
+          excl = excluded_tables()
+          _, blocked, missing = build_graph(mods, excl)
+          buildable = {m for m in mods if m not in blocked and m not in missing}
+
+          roots = [
+              'Uniform2754ChainCount',
+              'Uniform2754ChainSlot',
+              'Uniform2754ChainStorePack',
+              'Uniform2754ChainWitness',
+              'Uniform2754HighDeep',
+              'Uniform2754HighEndpointMaclaurin',
+              'Uniform2754HighSourceOrderedHelper',
+              'Uniform2754HighSourceOrderedKernelCoarse',
+              'Uniform2754HighSourceOrderedSuper',
+          ]
+          chosen = [r for r in roots if r in buildable]
+
+          if '${{ github.event_name }}' == 'pull_request':
+              diff = subprocess.check_output(
+                  ['git', 'diff', '--name-only', 'origin/${{ github.base_ref }}...HEAD'],
+                  text=True,
+              ).splitlines()
+              for path in diff:
+                  if path.startswith('src/') and path.endswith('.lean'):
+                      mod = path[4:-5].replace('/', '.')
+                      if mod in buildable and mod not in chosen:
+                          chosen.append(mod)
+          print(' '.join(chosen))
+          EOF
+          )
+          echo "Checking targets: $TARGETS"
+          lake env python3 tools/build.py $TARGETS
