@@ -98,9 +98,21 @@ that no marginal binds an index used in a sibling expression.
 OrdEarlyFlatten.flat_budget proves the resulting inequality over
 naturals for every initial environment.
 
+## Connection to the forest
+
 OrdEarlyActivity.relaxed_live gives the exact polynomial recurrence
 for active visits with labels restricted to the pin set. Its
-live_cut lemma removes dates after the last pin. The identification
-of the date-8 prefix cut and the generated factors with that
-recurrence, the rate inequalities and the optional-date multiplier
-still need proofs. The checksum is a reproducibility check outside Lean.
+live_cut lemma removes dates after the last pin. For a path starting
+at zero, OrdEarlyCut8.cut8 justifies independent starts in the
+specified interval when the bearings are in [0,1].
+OrdEarlyShort.short_score combines both cuts for pin sets supported
+at dates 9 through 13. It bounds the relaxed coefficient by a sum
+of costs over choices of depth at most six. A choice contributes
+only when its list of pins has no repetitions and its underlying
+set is exactly the requested set.
+
+OrdEarlyWitness.witness_budget lets a caller apply the generated
+theorem through an injective encoding into assignments. The concrete
+encoding of occurrence choices and paired slices, comparison of their
+weights to the generated factors, rate inequalities and optional-date
+multiplier still need proofs. Checksums verify reproducibility outside Lean.
