@@ -1,4 +1,5 @@
 import Alias29Sweep
+import Mathlib.Data.Fintype.BigOperators
 namespace Alias29.Transform
 open Finset
 set_option maxHeartbeats 3000000

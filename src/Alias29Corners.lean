@@ -1,4 +1,6 @@
 import Alias29Transform
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.ZMod.Defs
 namespace Alias29.Transform
 open Finset
 open scoped Classical

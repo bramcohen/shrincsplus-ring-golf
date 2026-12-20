@@ -1,4 +1,5 @@
 import Alias29Transform
+import Mathlib.Order.Lattice.Nat
 namespace Alias29.Transform
 open Finset
 open scoped Classical
