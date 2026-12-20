@@ -6800,6 +6800,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdPairPot",
   "Uniform2754HighSourceOrderedEventOrdParCard",
   "Uniform2754HighSourceOrderedEventOrdParNWindow",
+  "Uniform2754HighSourceOrderedEventOrdParWin",
   "Uniform2754HighSourceOrderedEventOrdParentWindow",
   "Uniform2754HighSourceOrderedEventOrdParentWindowGen",
   "Uniform2754HighSourceOrderedEventOrdParentWindowIter",
