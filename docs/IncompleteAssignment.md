@@ -322,6 +322,12 @@ At fixed target and sample, [PrefixDateInj](../src/Uniform2754IncompletePrefixDa
 
 The [Python test](../tools/incomplete_terminal_alphabet_check.py) checks all 3,470 equalities. [PackedCheck](../src/Uniform2754IncompletePackedCheck.lean) verifies the same equalities with the Lean kernel. [PackedCuts](../src/Uniform2754IncompletePackedCuts.lean) supplies both certificates in `cutChecksOfRows`. No separate comparison tables need checking for this step. [TerminalCompare](../src/Uniform2754IncompleteTerminalCompare.lean) proves the joint mask law by conditioning on the common target, then multiplying the helper probabilities. [TerminalMissed](../src/Uniform2754IncompleteTerminalMissed.lean) identifies a repair slot with a failure bit common to every helper. [TerminalPair](../src/Uniform2754IncompleteTerminalPair.lean) applies the last alphabet twice and preserves the independent guard column.
 
+### Selected traces and rank prices
+
+[SelectedErasure](../src/Uniform2754IncompleteSelectedErasure.lean) shows that each sample carrying selected evidence admits a legal trace with exactly the same observation dates. Its rank calendar accepts the sample. [QuoteAverage](../src/Uniform2754IncompleteQuoteAverage.lean) gives the sample cover and the rank average for any nonnegative function of the routes and dates.
+
+[PrefixQuoteBudget](../src/Uniform2754IncompletePrefixQuoteBudget.lean) specializes this function to the decoded ordered cost. For each degree d the remaining moment comparison in `quoteBudget` is `traceAmount k j q d * rateScale k j ^ d ≤ M d`. The trace amount averages the sum of legal trace prices over the routes. A numerical bound must account for the actual date and offset of every lane, including older releases with a nontrivial prior fee.
+
 ## Open proof work
 
 Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the forest index maps and marker checks, and establish the required suffix checks.
