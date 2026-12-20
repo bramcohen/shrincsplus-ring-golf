@@ -6076,6 +6076,7 @@ globs = [
   "Uniform2754HighCarrierWTable",
   "Uniform2754HighCarrierWTight",
   "Uniform2754HighDeep",
+  "Uniform2754HighEndpointCellReview",
   "Uniform2754HighEndpointCensus",
   "Uniform2754HighEndpointCensusDates",
   "Uniform2754HighEndpointCensusRow",
