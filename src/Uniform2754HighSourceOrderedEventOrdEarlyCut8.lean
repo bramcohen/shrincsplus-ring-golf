@@ -15,8 +15,8 @@ def high (bit : ℕ → Bool) : ℕ := 2 * (bit 0).toNat + (bit 1).toNat
 def starts8 (path : ℕ → Site) (bit : ℕ → Bool) : Slice :=
   univ.filter fun x =>
     x ≠ path 8 ∧ x ∉ fullRoots path bit 8 ∧
-    (-64 : ℤ) * (high bit : ℤ) - 63 ≤ (x.val : ℤ) - (path 8).val ∧
-    (x.val : ℤ) - (path 8).val ≤ 255 - 64 * (high bit : ℤ)
+    ∃ j : ℤ, (-64 : ℤ) * (high bit : ℤ) - 63 ≤ j ∧
+      j ≤ 255 - 64 * (high bit : ℤ) ∧ ForestMass.off path 8 x = (j : Forest.Off)
 
 variable {path : ℕ → Site} {bit : ℕ → Bool}
   (hp : ∀ t, path (t+1) = step (path t) (bit t)) (h0 : path 0 = 0)
@@ -30,9 +30,10 @@ theorem starts8_cover :
   obtain ⟨hm,hr⟩ := mem_sdiff.mp (layer_children hp h0 7 (by decide) hx)
   obtain ⟨hl,hne⟩ := layer_mem.mp hm
   have hh : (path 8).val / 64 = high bit := first_two hp h0
-  refine mem_filter.mpr ⟨mem_univ _, hne, hr, ?_⟩
+  refine mem_filter.mpr ⟨mem_univ _, hne, hr, (x.val : ℤ) - (path 8).val, ?_⟩
   change x.val < 256 at hl
-  omega
+  refine ⟨by omega, by omega, ?_⟩
+  simp [ForestMass.off,zc]
 
 include hp h0 in
 theorem cut8 (he : ∀ t x, 0 ≤ E t x) (hup : ∀ t x, E t x ≤ 1)
