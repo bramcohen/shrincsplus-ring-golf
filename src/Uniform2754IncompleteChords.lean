@@ -35,6 +35,25 @@ private theorem weightedSum (x y z : ι → ℝ≥0) (hn : 0 < n) (hd : n < d)
   rw [mul_pow, weightedPower _ _ _ hp, weightedPower _ _ _ hp]
   exact h i hi
 
+/-- The unrounded power relation is closed under finite sums, including
+the lower endpoint. This form can be used recursively inside a fold. -/
+theorem powerSum (x y z : ι → ℚ≥0) (hd : n < d)
+    (h : ∀ i ∈ s, x i ^ d ≤ y i ^ (d-n) * z i ^ n) :
+    (∑ i ∈ s, x i) ^ d ≤ (∑ i ∈ s, y i) ^ (d-n) * (∑ i ∈ s, z i) ^ n := by
+  by_cases zero : n = 0
+  · subst n
+    simp only [tsub_zero,pow_zero,mul_one] at h ⊢
+    exact pow_le_pow_left₀ (by positivity) (sum_le_sum fun i hi =>
+      le_of_pow_le_pow_left₀ hd.ne' (by positivity) (h i hi)) _
+  let c := NNRat.castHom ℝ≥0
+  have w := weightedSum s (fun i => c (x i)) (fun i => c (y i)) (fun i => c (z i))
+    (by omega : 0 < n) hd (by
+      intro i hi
+      rw [← map_pow, ← map_pow, ← map_pow, ← map_mul]
+      exact NNRat.cast_le.mpr (h i hi))
+  rw [← map_sum, ← map_sum, ← map_sum, ← map_pow, ← map_pow, ← map_pow, ← map_mul] at w
+  exact NNRat.cast_le.mp w
+
 /-- Positive assignment sums can be interpolated before table evaluation.
 Only the two endpoint sums need upper bounds. -/
 theorem interpolate (R : Roots) (x y z : ι → ℚ≥0) (hd : n < d)
@@ -51,14 +70,7 @@ theorem interpolate (R : Roots) (x y z : ι → ℚ≥0) (hd : n < d)
   refine le_trans ?_ (R.sound _ _ hp)
   refine le_trans ?_ (mul_le_mul (pow_le_pow_left₀ (by positivity) hy (d-n))
     (pow_le_pow_left₀ (by positivity) hz n) (by positivity) (by positivity))
-  let c := NNRat.castHom ℝ≥0
-  have w := weightedSum s (fun i => c (x i)) (fun i => c (y i)) (fun i => c (z i))
-    (by omega : 0 < n) hd (by
-      intro i hi
-      rw [← map_pow, ← map_pow, ← map_pow, ← map_mul]
-      exact NNRat.cast_le.mpr (h i hi))
-  rw [← map_sum, ← map_sum, ← map_sum, ← map_pow, ← map_pow, ← map_pow, ← map_mul] at w
-  exact NNRat.cast_le.mp w
+  exact powerSum s x y z hd h
 
 def lowerNode (r : ℕ) := if r < 4 then 4 else if r < 8 then 6 else 7
 def upperNode (r : ℕ) := if r < 4 then 6 else if r < 8 then 7 else 8
