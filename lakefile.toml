@@ -6593,6 +6593,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdReprice",
   "Uniform2754HighSourceOrderedEventOrdRootChainLen",
   "Uniform2754HighSourceOrderedEventOrdRootExcessLean",
+  "Uniform2754HighSourceOrderedEventOrdRootKidPair",
   "Uniform2754HighSourceOrderedEventOrdRunCard",
   "Uniform2754HighSourceOrderedEventOrdRunGas",
   "Uniform2754HighSourceOrderedEventOrdRunGas2",
