@@ -6645,6 +6645,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdDrawWord",
   "Uniform2754HighSourceOrderedEventOrdEarly",
   "Uniform2754HighSourceOrderedEventOrdEarly2",
+  "Uniform2754HighSourceOrderedEventOrdEarlyCheckpoint",
   "Uniform2754HighSourceOrderedEventOrdEarlyContraction",
   "Uniform2754HighSourceOrderedEventOrdEarlyReplay",
   "Uniform2754HighSourceOrderedEventOrdEarlySchedule",
