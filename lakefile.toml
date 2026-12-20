@@ -6586,6 +6586,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdSliceBridge",
   "Uniform2754HighSourceOrderedEventOrdSliceBridge2",
   "Uniform2754HighSourceOrderedEventOrdSliceBridge3",
+  "Uniform2754HighSourceOrderedEventOrdSliceBridge4",
   "Uniform2754HighSourceOrderedEventOrdSlicePot",
   "Uniform2754HighSourceOrderedEventOrdSliceRS",
   "Uniform2754HighSourceOrderedEventOrdSliceSlack",
