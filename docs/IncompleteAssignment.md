@@ -192,9 +192,20 @@ The [threshold test](../tools/incomplete_prefix_occupancy_check.py) covers 11,52
 
 [PrefixEnvelope](../src/Uniform2754IncompletePrefixEnvelope.lean) combines coefficient extraction with the reuse product, dividing out the fresh factor at a reused spot. [PrefixQuote](../src/Uniform2754IncompletePrefixQuote.lean) proves `PrimaryCover.quoted` for a chosen extraction price at each required degree. The price may be zero at degree zero. The [product test](../tools/incomplete_prefix_invoice_check.py) covers 350 small marked assignment bills.
 
+### Concrete primary cover
+
+[PrefixCharges](../src/Uniform2754IncompletePrefixCharges.lean) proves `Stem.paidOfCharges`. Given the suffix checks, the remaining obligations are `Stem.Charges` on every served row. The theorem constructs the histories, spot assignments and weighted cover. It does not assume coverage of the physical event.
+
+* [PrefixCatalog](../src/Uniform2754IncompletePrefixCatalog.lean) takes one layout per observed run and secondary frame, then removes duplicates. A layout stores the first and secondary frames, the gap start and both lists of primary marks.
+* [PrefixSnapshot](../src/Uniform2754IncompletePrefixSnapshot.lean) records sites through date t and turns and rank digits strictly before t, where t = j+1. Target and helper records form a joint snapshot. [PrefixReplayView](../src/Uniform2754IncompletePrefixReplayView.lean) proves that matching snapshots preserve the first-failure condition.
+* [PrefixActual](../src/Uniform2754IncompletePrefixActual.lean) uses every pair of a layout and a snapshot with unit weight. It proves the primary cover and supplies the exposure, rank and rate conditions. [PrefixAutomatic](../src/Uniform2754IncompletePrefixAutomatic.lean) uses the latest pin for an old helper and 1/2048 for a fresh helper.
+* [PrefixConcrete](../src/Uniform2754IncompletePrefixConcrete.lean) takes `ExplicitChecks`. Supply the latest-level index map, a bound on each weighted column sum by twice the primary price, the zero-stamp condition and the marker recurrence bound. [PrefixDirect](../src/Uniform2754IncompletePrefixDirect.lean) takes `AreaChecks`. Supply the residual window when needed, a normalized tilt, the zero-stamp condition and bounds on the marked sums for each required degree.
+
+[PrefixPopulation](../src/Uniform2754IncompletePrefixPopulation.lean) bounds the sum of snapshot masses for one layout by the probability of the first-failure event with the stated frame and marks. [PrefixForget](../src/Uniform2754IncompletePrefixForget.lean) shows that removing the earlier helper restrictions while retaining all marks gives an upper bound on each spot rate.
+
 ## Open proof work
 
-Construct the primary histories, prove their coverage and initial exposure conditions, and compare the weighted columns and area products with the stored prices. Supply the forest index maps and the marker coefficient checks.
+Prove the column and area price comparisons in `Charges` via the primary history moments and side sums. These comparisons involve physical probability sums and still require proofs before the remaining arithmetic can be treated as stored data. Supply the forest index maps and marker checks.
 
 ## Deferred data checks
 
