@@ -2685,6 +2685,7 @@ globs = [
   "Uniform2754CarrierThird",
   "Uniform2754CarrierThirdGrid",
   "Uniform2754CarrierThirdMenu",
+  "Uniform2754CarrierThirdPiece",
   "Uniform2754CarrierTransport",
   "Uniform2754CarrierWindow",
   "Uniform2754CarrierWordShape",
