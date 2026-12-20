@@ -6647,6 +6647,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdEarly2",
   "Uniform2754HighSourceOrderedEventOrdEarlyContraction",
   "Uniform2754HighSourceOrderedEventOrdEarlyReplay",
+  "Uniform2754HighSourceOrderedEventOrdEarlySchedule",
   "Uniform2754HighSourceOrderedEventOrdEnvMono",
   "Uniform2754HighSourceOrderedEventOrdFarBlocks",
   "Uniform2754HighSourceOrderedEventOrdFarSite",
