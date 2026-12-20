@@ -6619,6 +6619,8 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdRec",
   "Uniform2754HighSourceOrderedEventOrdRec2",
   "Uniform2754HighSourceOrderedEventOrdRecProof",
+  "Uniform2754HighSourceOrderedEventOrdRecurData",
+  "Uniform2754HighSourceOrderedEventOrdRecurEnvelope",
   "Uniform2754HighSourceOrderedEventOrdRelatedPairs",
   "Uniform2754HighSourceOrderedEventOrdRelatedRuns",
   "Uniform2754HighSourceOrderedEventOrdReprice",
