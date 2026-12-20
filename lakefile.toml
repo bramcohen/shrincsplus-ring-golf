@@ -6501,6 +6501,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdCoreImage",
   "Uniform2754HighSourceOrderedEventOrdCorePartition",
   "Uniform2754HighSourceOrderedEventOrdCorePath",
+  "Uniform2754HighSourceOrderedEventOrdCoreRoots",
   "Uniform2754HighSourceOrderedEventOrdCoreShared",
   "Uniform2754HighSourceOrderedEventOrdCutForced",
   "Uniform2754HighSourceOrderedEventOrdCutSmall",
