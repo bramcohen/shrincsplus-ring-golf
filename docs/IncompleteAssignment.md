@@ -154,11 +154,27 @@ This alternative is independent of `paysWave`.
 
 [WaveAllCuts](../src/Uniform2754IncompleteWaveAllCuts.lean) proves `CutChecks.pays`. For t ≤ 28 it supplies `PaysCut` for every allowed cut. The route selects `paysWave` at 28 and 32 and `fixedTerminal` at 36, 40 and 44. The hypotheses in `CutChecks` are monotonicity of the upper roots and the named checks on roots, repair fees, seed words and code tables.
 
+## Path estimate
+
+[PathPaid](../src/Uniform2754IncompletePathPaid.lean) proves `Checks.box` for any box with the history conditions in [PathBox](../src/Uniform2754IncompletePathBox.lean). The target condition may use directions before t. Both the target and each helper may use the initial ⌊(t−1)/4⌋+1 rank words. The helper histories can retain later directions. The theorem applies at every t from 1 through 44 and load from 4 through 28.
+
+* [PathRule](../src/Uniform2754IncompletePathRule.lean) and [PathChain](../src/Uniform2754IncompletePathChain.lean) prove the backward induction for the stored recurrence. [PathDirect](../src/Uniform2754IncompletePathDirect.lean) applies the terminal guard estimate after refreshing the target suffix and every guard rank. Earlier history survives the refresh.
+* [PathSend](../src/Uniform2754IncompletePathSend.lean) separates the comparison at the last turn of a hop from the retained rank words. [PathDigit](../src/Uniform2754IncompletePathDigit.lean) averages out all other rank coordinates. [PathInputs](../src/Uniform2754IncompletePathInputs.lean) proves that the comparison probability equals half of one plus half the tie probability. The tie probability is the sum of the squares of the sixteen digit frequencies.
+* [PathAdvance](../src/Uniform2754IncompletePathAdvance.lean) charges either a joined site or one helper with a matching sibling and a successful comparison. [PathJoined](../src/Uniform2754IncompletePathJoined.lean) bounds the joined sites for each fixed helper draw.
+* [PathDual](../src/Uniform2754IncompletePathDual.lean) and [PathDiscount](../src/Uniform2754IncompletePathDiscount.lean) charge a discount m across eleven turns. A layer with width M and at most C reachable terminal sites adds at most max(0, m−qM) C to the price. [PathSpan](../src/Uniform2754IncompletePathSpan.lean) bounds the terminal contribution by 2m + e(W−m), where W is the final width, m ≤ W and e bounds the terminal count. Shorter intervals take m = 0.
+* [PathScreen](../src/Uniform2754IncompletePathScreen.lean), [PathScan](../src/Uniform2754IncompletePathScan.lean) and [PathBook](../src/Uniform2754IncompletePathBook.lean) use those prices to rule out intervals of site counts. Each row checks both the present and predecessor bound. [PathWindow](../src/Uniform2754IncompletePathWindow.lean) uses only later rows to price the terminal windows.
+
 ## Open proof work
 
-The prefix covers, their degree bounds and the path estimate remain open.
+The prefix covers and their degree bounds remain open. Each path box must meet the history conditions of `PathBill.Ready`.
 
 ## Deferred data checks
+
+### Path inputs
+
+`PathBill.Checks` takes the guard value 34070/65025, 44 send denominators and price comparisons, and one window certificate per load. The guard value is the existing `IncompletePathData.tRet_val`. [The numerical generator](../tools/incomplete_path_discount_check.py) produces 1,100 rows with 4,635 interval inequalities, 3,169 with positive discount. The path estimate uses 8,800 window comparisons, one for each load and fresh hop. [The window diagnostic](../tools/incomplete_path_window_check.py) also checks the unused entries for all widths 1 through 2048 that are powers of two. The code counts and window comparisons have been tested in Python. Their kernel evaluation is deferred.
+
+### Suffix inputs
 
 [TerminalRound](../src/Uniform2754IncompleteTerminalRound.lean) proves that `Differences.rates` and `Rates.guard` suffice for the scalar hypotheses at all three terminal cuts. For each shared root function there are **945 scalar inequalities**.
 
