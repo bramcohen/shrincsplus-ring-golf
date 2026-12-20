@@ -96,6 +96,10 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 
 [WaveEndLedger](../src/Uniform2754IncompleteWaveEndLedger.lean) merges the incoming centers with first arrivals for the terminal bit calculation. [WaveEndGuard](../src/Uniform2754IncompleteWaveEndGuard.lean) proves `endMean`, bounding the average terminal guard draw by the terminal bit price. The remaining physical bounds must connect realized shapes to this draw and pay the two earlier transfers.
 
+[WaveEndFit](../src/Uniform2754IncompleteWaveEndFit.lean) and [WaveEndGroup](../src/Uniform2754IncompleteWaveEndGroup.lean) place each realized terminal shape in the guard draw. [WaveEndDraw](../src/Uniform2754IncompleteWaveEndDraw.lean) bounds the sum over distinct terminal shapes with fixed guard digits and target turns through slot 43. The factor 1/4 accounts for the last two target bits.
+
+[WaveResidual](../src/Uniform2754IncompleteWaveResidual.lean) groups earlier shapes by a choice of terminal extension. [WaveBridge](../src/Uniform2754IncompleteWaveBridge.lean) averages over guard digits and proves `Itinerary.paysBridge` for cuts 28 and 32. The open proof premise `BridgeBound` fixes the itinerary, target turns before 44 and one terminal shape. The total helper bit mass of distinct earlier snapshots extending to it must be bounded by its helper bit mass times the transfer fees, once at 32 and twice at 28. The named data checks are unchanged.
+
 #### Alternative with fixed owners
 
 [WaveCover](../src/Uniform2754IncompleteWaveCover.lean) proves `fixedOfAllocation` for an allowed early cut with at most 28 labels, monotone upper roots and the scalar checks below. The remaining physical task is to build an `Allocation` for each nonempty selected set S. For a shape e, its selection probability may be split across several late sets L ⊆ S. Each label of L must have first lag at least four. With I = |S|−|L| and J = |L|, the sum for L of the allocated weights times target and helper bit probabilities must be at most I! J! times the sum of the exact fold divided by k! over states with k+a = I and u+c+d = J.
