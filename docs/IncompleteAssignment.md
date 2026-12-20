@@ -36,6 +36,12 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 
 [WaveMarks](../src/Uniform2754IncompleteWaveMarks.lean) constructs one selection rule per slot independent of the available counts. Its polynomial equals the price returned by the solver. The total selected weight reaches one for every feasible inventory. [WaveSplit](../src/Uniform2754IncompleteWaveSplit.lean) combines prices over actual subsets of early and late names, including the dependence of the next slot on earlier counts. [WaveDepart](../src/Uniform2754IncompleteWaveDepart.lean) sums ordinary return choices.
 
+#### Labeled repair choices
+
+[WaveMaskScheme](../src/Uniform2754IncompleteWaveMaskScheme.lean) compiles the solver into tests with a slot and a generation. Each test receives actual sets of early and late labels. `repairsLe` bounds the cost across all partitions by the repair factor for that monomial. [WaveCentralFee](../src/Uniform2754IncompleteWaveCentralFee.lean) proves `testFeeLe` for the proposed class and central fees. The geometric estimates that justify charging these fees to physical positions remain open.
+
+[WaveStock](../src/Uniform2754IncompleteWaveStock.lean) proves coverage for the same choices. The hypothesis `Stocked` requires sufficient width, the inventory size bound and a pool of available labels per class that supports each subsequent choice. [WaveSlotDraw](../src/Uniform2754IncompleteWaveSlotDraw.lean) adds the outer and optional inner witnesses. [WaveMaskDraw](../src/Uniform2754IncompleteWaveMaskDraw.lean) gives coverage across the failed slots under a condition on the slots already processed and the labels already used. Establishing that condition for physical draws remains open.
+
 #### Proofs for the unmarked bill
 
 [WaveFamily](../src/Uniform2754IncompleteWaveFamily.lean) proves `runFamilyLe`. Fix the incoming and fresh labels, failure mask, survivor count and good flag. For each fixed history the continuation may depend on that history but must have a common upper bound. The total run price times the continuation is at most this bound times the word table entry and the factorial of the number of fresh labels. The good flag tests the absence of fresh activations immediately following a failed slot among the first three slots. [WaveDelta](../src/Uniform2754IncompleteWaveDelta.lean) separates the complementary class by subtracting the good histories before bounding subfamilies.
