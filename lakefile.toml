@@ -2667,6 +2667,7 @@ globs = [
   "Uniform2754CarrierScalar",
   "Uniform2754CarrierScatter",
   "Uniform2754CarrierSecond",
+  "Uniform2754CarrierSecondMenu",
   "Uniform2754CarrierShapeRow",
   "Uniform2754CarrierShift",
   "Uniform2754CarrierShiftBill",
