@@ -6526,6 +6526,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdKapCond",
   "Uniform2754HighSourceOrderedEventOrdKapMono",
   "Uniform2754HighSourceOrderedEventOrdKapNumerics",
+  "Uniform2754HighSourceOrderedEventOrdKidsDisjoint",
   "Uniform2754HighSourceOrderedEventOrdL1",
   "Uniform2754HighSourceOrderedEventOrdLab",
   "Uniform2754HighSourceOrderedEventOrdLabProof",
