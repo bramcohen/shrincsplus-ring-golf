@@ -6111,6 +6111,7 @@ globs = [
   "Uniform2754HighEndpointReturnTable",
   "Uniform2754HighEndpointReturnUpper",
   "Uniform2754HighEndpointReturnWeights",
+  "Uniform2754HighEndpointRoleCollapse",
   "Uniform2754HighEndpointRouteArcs",
   "Uniform2754HighEndpointSpanTen",
   "Uniform2754HighLoadCarrierAccept",
