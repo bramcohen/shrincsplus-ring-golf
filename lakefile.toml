@@ -7019,6 +7019,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdWcCrossTight",
   "Uniform2754HighSourceOrderedEventOrdWcSameGen",
   "Uniform2754HighSourceOrderedEventOrdWcSameOff",
+  "Uniform2754HighSourceOrderedEventOrdWidenedChain",
   "Uniform2754HighSourceOrderedEventOrdWindowExact",
   "Uniform2754HighSourceOrderedEventOrdWindowKids",
   "Uniform2754HighSourceOrderedEventOrdWindowRootKid",
