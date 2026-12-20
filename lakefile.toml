@@ -7100,6 +7100,7 @@ globs = [
   "Uniform2754IncompleteEntryEval",
   "Uniform2754IncompleteExtension",
   "Uniform2754IncompleteFeesLink",
+  "Uniform2754IncompleteInjections",
   "Uniform2754IncompleteKronecker",
   "Uniform2754IncompleteLaw",
   "Uniform2754IncompleteMarking",
