@@ -6532,6 +6532,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdParentWindowThree",
   "Uniform2754HighSourceOrderedEventOrdPathGas",
   "Uniform2754HighSourceOrderedEventOrdPin",
+  "Uniform2754HighSourceOrderedEventOrdPotPerm",
   "Uniform2754HighSourceOrderedEventOrdRcEmpty",
   "Uniform2754HighSourceOrderedEventOrdRcEmptyBound",
   "Uniform2754HighSourceOrderedEventOrdRec",
