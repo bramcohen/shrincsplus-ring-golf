@@ -33,14 +33,15 @@ theorem upN_mono (s : Nat) {a b : Nat} (h : a ≤ b) : upN s a ≤ upN s b := by
 /-- Relative error: if `2^(s+63) <= a` then `2^63 * upN s a <= (2^63 + 1) * a`. -/
 theorem upN_rel (s a : Nat) (h : 2 ^ (s + 63) ≤ a) :
     2 ^ 63 * upN s a ≤ (2 ^ 63 + 1) * a := by
-  have h1 := upN_lt s a
-  have h2 : 2 ^ (s + 63) = 2 ^ s * 2 ^ 63 := Nat.pow_add 2 s 63
-  have h3 : 2 ^ 63 * 2 ^ s ≤ a := by rw [Nat.mul_comm]; omega
-  have h4 : 2 ^ 63 * upN s a ≤ 2 ^ 63 * (a + 2 ^ s - 1) :=
-    Nat.mul_le_mul_left _ (by omega)
-  generalize 2 ^ 63 * 2 ^ s = z at h3
-  rw [Nat.mul_add] at h4
-  omega
+  have h1 : upN s a + 1 ≤ a + 2 ^ s := Nat.succ_le_of_lt (upN_lt s a)
+  have h2 : 2 ^ 63 * 2 ^ s ≤ a := by
+    have e : 2 ^ (s + 63) = 2 ^ 63 * 2 ^ s := by
+      rw [Nat.pow_add]; exact Nat.mul_comm _ _
+    rw [← e]; exact h
+  have h5 : 2 ^ 63 * (upN s a + 1) ≤ 2 ^ 63 * (a + 2 ^ s) := Nat.mul_le_mul_left _ h1
+  rw [Nat.mul_add, Nat.mul_add, Nat.mul_one] at h5
+  rw [Nat.add_mul, Nat.one_mul]
+  linarith
 
 #print axioms upN_ge
 #print axioms upN_lt

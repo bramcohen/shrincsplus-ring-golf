@@ -63,7 +63,9 @@ theorem sum_trunc {q N M s : ℕ} (K : ℕ → ℚ) (hq : q ≤ N) (hNM : N ≤ 
     ∑ d ∈ Finset.range (M + 1), K d * (q.descFactorial (s + d) : ℚ)
       = ∑ d ∈ Finset.range (N + 1), K d * (q.descFactorial (s + d) : ℚ) := by
   symm
-  apply Finset.sum_subset (Finset.range_subset.mpr (by omega))
+  refine Finset.sum_subset (fun x hx => Finset.mem_range.mpr ?_) ?_
+  · have := Finset.mem_range.mp hx
+    omega
   intro d hd hd'
   have h0 := Finset.mem_range.mp hd
   have h2 := mt Finset.mem_range.mpr hd'
@@ -82,7 +84,9 @@ theorem arrival_sum_trunc {q N M : ℕ} (s j : ℕ) (K : ℕ → ℚ) (hq : q �
         K d * ((d.choose l * j.choose l * l.factorial : ℕ) : ℚ)
           * (q.descFactorial (s + d + j - l) : ℚ) := by
   symm
-  apply Finset.sum_subset (Finset.range_subset.mpr (by omega))
+  refine Finset.sum_subset (fun x hx => Finset.mem_range.mpr ?_) ?_
+  · have := Finset.mem_range.mp hx
+    omega
   intro d hd hd'
   have h0 := Finset.mem_range.mp hd
   have h2 := mt Finset.mem_range.mpr hd'
