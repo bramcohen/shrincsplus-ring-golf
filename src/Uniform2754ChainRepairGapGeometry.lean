@@ -44,7 +44,8 @@ theorem side (u : f.marker p t i x a) (v : f.marker p t j y a)
   exact ⟨q,by omega,by omega⟩
 
 def charge (z : Tile) := (1/2:ℚ)^(10-z.1)
-def span (z : Tile) : ℚ := (size (9-z.1) : ℚ)
+/-- The reciprocal of the return charge, equal to the half-width at height 11. -/
+def span (z : Tile) : ℚ := (size (10-z.1) : ℚ)
 def edge (z : Tile) :=
   if z.1<10 ∧ (z.2=0 ∨ z.2=size z.1) then max 1 (24/span z) else 1
 
@@ -63,9 +64,8 @@ theorem paired (u : f.marker p t i x a) (v : f.marker p t j y a)
     simp only [edge,if_pos (show i<10 ∧ (x=0 ∨ x=size i) from ⟨by omega,s⟩)]
     exact le_max_right ..
   refine le_trans ?_ (mul_le_mul_of_nonneg_right hg (by norm_num : (0:ℚ) ≤ 1/24))
-  simp only [charge,span,size,Int.cast_pow,Int.cast_ofNat,show 10-i=(9-i)+1 by omega,pow_succ,div_pow,one_pow]
-  field_simp
-  norm_num
+  simp only [charge,span,size,Int.cast_pow,Int.cast_ofNat,div_pow,one_pow]
+  exact le_of_eq (by ring)
 #print axioms side
 #print axioms paired
 end GapEdges

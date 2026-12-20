@@ -240,19 +240,19 @@ theorem rate {r : ℕ} (h1 : 1 ≤ r) (h2 : r ≤ 2047) (g : ℕ) (z : Tile) (hz
   push_cast
   field_simp
 
+/-- The archived numerator uses 48, so it also pays the sharper edge factor with 24. -/
 theorem edgeVal {r : ℕ} (h1 : 1 ≤ r) (h2 : r ≤ 2047) (z : Tile) (hz : z.1 = level r)
     (hc : (z.1 < 10 ∧ (z.2 = 0 ∨ z.2 = size z.1)) ↔ (level r < 10 ∧ pos r = 0)) :
-    GapEdges.edge z = (edgeNum r : ℚ) / unit r := by
+    GapEdges.edge z ≤ (edgeNum r : ℚ) / unit r := by
   obtain ⟨hl, hu, _, _⟩ := facts r h1 h2
   have up : (0:ℚ) < unit r := by exact_mod_cast unitPos r
   unfold GapEdges.edge edgeNum
   by_cases c : level r < 10 ∧ pos r = 0
   · rw [if_pos (hc.mpr c), if_pos c, GapEdges.span, hz]
-    have : ((size (9 - level r) : ℤ) : ℚ) = (unit r : ℚ) / 2 := by
-      rw [sizeCast, hu, show 10 - level r = (9 - level r) + 1 by omega, pow_succ]; push_cast; ring
-    rw [this, show (24:ℚ) / ((unit r : ℚ) / 2) = 48 / unit r by field_simp; ring,
-      ← div_self up.ne', max_div_div_right up.le]
-    push_cast; rfl
+    rw [sizeCast, ← hu, Int.cast_natCast, ← div_self up.ne', max_div_div_right up.le]
+    apply div_le_div_of_nonneg_right _ up.le
+    push_cast
+    exact max_le_max le_rfl (by norm_num)
   · rw [if_neg (fun h => c (hc.mp h)), if_neg c, div_self up.ne']
 
 theorem aliasVal {r : ℕ} (h1 : 1 ≤ r) (h2 : r ≤ 2047) (z : Tile) (hz : z.1 = level r)
@@ -285,10 +285,12 @@ theorem aliasVal {r : ℕ} (h1 : 1 ≤ r) (h2 : r ≤ 2047) (z : Tile) (hz : z.1
 theorem weight {r : ℕ} (h1 : 1 ≤ r) (h2 : r ≤ 2047) (g : ℕ) (z : Tile) (hz : z.1 = level r)
     (hc : (z.1 < 10 ∧ (z.2 = 0 ∨ z.2 = size z.1)) ↔ (level r < 10 ∧ pos r = 0))
     (hd : level r = 10 → GapEdges.dist z.2 = (dist (pos r) : ℤ)) :
-    wholeTile g (1/134) z = (wNum g r : ℚ) / wDen g r := by
+    wholeTile g (1/134) z ≤ (wNum g r : ℚ) / wDen g r := by
   have up : (0:ℚ) < unit r := by exact_mod_cast unitPos r
   unfold wholeTile returnTile freshTile
-  rw [rate h1 h2 g z hz, edgeVal h1 h2 z hz hc, aliasVal h1 h2 z hz hd]
+  rw [rate h1 h2 g z hz, aliasVal h1 h2 z hz hd]
+  refine le_trans (add_le_add le_rfl (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left (edgeVal h1 h2 z hz hc) (by positivity)) (by norm_num))) (le_of_eq ?_)
   unfold wNum wDen
   split_ifs with h0
   · push_cast; field_simp; ring
@@ -305,7 +307,7 @@ theorem weight_le {r : ℕ} (h1 : 1 ≤ r) (h2 : r ≤ 2047) (g : ℕ) (z : Tile
     (hc : (z.1 < 10 ∧ (z.2 = 0 ∨ z.2 = size z.1)) ↔ (level r < 10 ∧ pos r = 0))
     (hd : level r = 10 → GapEdges.dist z.2 = (dist (pos r) : ℤ)) :
     wholeTile g (1/134) z ≤ (wn g r : ℚ) / 2^M := by
-  rw [weight h1 h2 g z hz hc hd]
+  refine (weight h1 h2 g z hz hc hd).trans ?_
   have := Spec.roundUp (wNum g r * 2^M) (wDen g r) (wDenPos g r)
   rw [le_div_iff₀ (by positivity)]
   unfold wn
