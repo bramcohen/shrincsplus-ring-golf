@@ -2623,6 +2623,7 @@ globs = [
   "Uniform2754CarrierPropagate",
   "Uniform2754CarrierScalar",
   "Uniform2754CarrierShift",
+  "Uniform2754CarrierShiftBill",
   "Uniform2754CarrierShiftFiber",
   "Uniform2754CarrierShiftSum",
   "Uniform2754CarrierSlackLink",
