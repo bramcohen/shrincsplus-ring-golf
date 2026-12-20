@@ -28,7 +28,7 @@ theorem pairAge {u : ℕ} (hu : Width u) (v : Status) (t o : Option Wide.Ticket)
   cases t with
   | none =>
     cases o with
-    | none => exact le_rfl
+    | none => exact Warm.discount v y
     | some c => exact feeMono (startAge (b:=8) (i:=32+c.d.val) hu (by omega)
         (by omega) c.small v) _ _ _ _
   | some c => exact chainMono (startAge (b:=7) (i:=28+c.d.val) hu (by omega)

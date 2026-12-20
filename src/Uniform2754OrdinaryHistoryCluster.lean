@@ -63,7 +63,7 @@ theorem pairCluster {z : ℕ} (hu : Width u) (old : Paired.History p key w Z z N
   cases t with
   | none =>
     cases o with
-    | none => exact le_rfl
+    | none => exact Warm.discount v y
     | some c => exact feeMono (clusterStart (b:=8) (i:=32+c.d.val) hu old (by omega)
         (by omega) c.small) _ _ _ _
   | some c => exact chainMono (clusterStart (b:=7) (i:=28+c.d.val) hu old (by omega)
