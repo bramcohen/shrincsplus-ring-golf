@@ -106,6 +106,14 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 
 [WaveRewind](../src/Uniform2754IncompleteWaveRewind.lean) proves uniqueness of the earlier offset for fixed intervening helper turns. [WavePadding](../src/Uniform2754IncompleteWavePadding.lean) sums over these turns and [WavePadCover](../src/Uniform2754IncompleteWavePadCover.lean) allows multiple possible later roles. [WaveReframe](../src/Uniform2754IncompleteWaveReframe.lean) transports a later role to the earlier target frame. [WaveUnspent](../src/Uniform2754IncompleteWaveUnspent.lean) uses these facts to bound the observations of a terminal label by its terminal bit mass. This suffices for a label with no earlier charge.
 
+#### Single uses and remaining labels
+
+[WaveArrival](../src/Uniform2754IncompleteWaveArrival.lean) and [WaveRunHead](../src/Uniform2754IncompleteWaveRunHead.lean) identify the ordinary contact position and prescribed turns from the run. [WaveRunMass](../src/Uniform2754IncompleteWaveRunMass.lean) sums the free suffix and earlier turns. [WaveShiftMass](../src/Uniform2754IncompleteWaveShiftMass.lean) and [WaveRunOnly](../src/Uniform2754IncompleteWaveRunOnly.lean) apply the result even when the ordinary contact is in the second word.
+
+[WaveSolo](../src/Uniform2754IncompleteWaveSolo.lean) and [WaveSoloRun](../src/Uniform2754IncompleteWaveSoloRun.lean) identify the exact prices in the single-use cases. [WaveRepeat](../src/Uniform2754IncompleteWaveRepeat.lean) proves `bridgeOfRemaining`. The open proof `RemainingBound` concerns a label used by a repair test or present in at least two of the selected parts (the word at 28 when present, the word at 32, and the terminal shape).
+
+[WaveTestRule](../src/Uniform2754IncompleteWaveTestRule.lean) transports a predicate on repair tests through the policy and its selected lists. [WaveTestData](../src/Uniform2754IncompleteWaveTestData.lean) and [WaveRated](../src/Uniform2754IncompleteWaveRated.lean) prove that tests come from a failed slot with the actual class weights and generation limits. An inner test also requires the good flag and a slot before the fourth. [WavePick](../src/Uniform2754IncompleteWavePick.lean) associates a selected label with a test, preserving its price and early or late class.
+
 #### Alternative with fixed owners
 
 [WaveCover](../src/Uniform2754IncompleteWaveCover.lean) proves `fixedOfAllocation` for an allowed early cut with at most 28 labels, monotone upper roots and the scalar checks below. The remaining physical task is to build an `Allocation` for each nonempty selected set S. For a shape e, its selection probability may be split across several late sets L ⊆ S. Each label of L must have first lag at least four. With I = |S|−|L| and J = |L|, the sum for L of the allocated weights times target and helper bit probabilities must be at most I! J! times the sum of the exact fold divided by k! over states with k+a = I and u+c+d = J.
