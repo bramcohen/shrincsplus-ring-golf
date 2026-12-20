@@ -1,10 +1,11 @@
 import Uniform2754IncompleteSeed29
 import Uniform2754IncompleteCap
+import Uniform2754IncompleteEntry32
 /-!
 The two-block suffix fold with its named inputs closed (judeallred-f1, CH40b).
 
-`reach32_closed` and `entry28_closed` are `IncompleteTop32.reach32` and
-`IncompleteEntry28.entry28_le` with the seed `IncompleteSeedForm.virt` (the closed form, bounded by
+`reach32_closed`, `entry32_closed` and `entry28_closed` are `IncompleteTop32.reach32`,
+`IncompleteEntry32.entry32_le` and `IncompleteEntry28.entry28_le` with the seed `IncompleteSeedForm.virt` (the closed form, bounded by
 `IncompleteSeed29.hv`) and the capacity function `IncompleteCap.cap` (`IncompleteCap.capOk`).  No
 hypothesis about a seed or a capacity function is left; the blocks are the two law blocks on the
 groups read from `cap`.
@@ -48,6 +49,13 @@ theorem reach32_closed (blocks : ℕ → Block) (h32 : blocks 32 = block32 29 (g
     Reach (fun b => kernel (blocks b)) [32] (seed virt) Top32 :=
   reach32_virt cap capOk blocks h32
 
+/-- **The entry of the one-block fold at cut 32, closed.** -/
+theorem entry32_closed (blocks : ℕ → Block) (h32 : blocks 32 = block32 29 (groups cap 32 28 29))
+    (w : ℕ → ℕ → ℚ≥0) :
+    entry 29 w (foldVal (fun b => kernel (blocks b)) [32] (seed virt))
+      ≤ ∑ I ∈ range 30, ∑ J ∈ range 30, w I J * ((look IncompleteEntry32Data.E32 I J : ℚ≥0) / 2 ^ 120) :=
+  IncompleteEntry32.entry32_le cap capOk virt hv blocks h32 w
+
 /-- **The entry of the two-block fold, closed.** -/
 theorem entry28_closed (blocks : ℕ → Block) (h32 : blocks 32 = block32 29 (groups cap 32 28 29))
     (h28 : blocks 28 = block28 29 (groups cap 28 28 29)) (w : ℕ → ℕ → ℚ≥0) :
@@ -56,6 +64,7 @@ theorem entry28_closed (blocks : ℕ → Block) (h32 : blocks 32 = block32 29 (g
   entry28_virt cap capOk blocks h32 h28 w
 
 #print axioms reach32_closed
+#print axioms entry32_closed
 #print axioms entry28_closed
 
 end Uniform2754.IncompleteClosed29
