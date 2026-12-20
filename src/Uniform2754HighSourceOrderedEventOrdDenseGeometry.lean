@@ -53,7 +53,7 @@ theorem idx_ne (x : C) {i j : ℕ} (h : i < j) (hj : j < 2049) :
   rw [ZMod.val_natCast_of_lt (h.trans hj), ZMod.val_natCast_of_lt hj] at he
   omega
 
-def Far (x c : C) := ∃ i : ℕ, 1019 ≤ i ∧ i ≤ 1024 ∧ c = x + ↑i
+def Far (x c : C) := ∃ i : ℕ, 1019 ≤ i ∧ i ≤ 1027 ∧ c = x + ↑i
 
 theorem count_starts {H : Finset C} {x : C} (hx : x ∈ H) (hy : x+2 ∈ H)
     (hgap : ∃ z, z ∉ H) (hit miss : Prop) [Decidable hit] [Decidable miss]
