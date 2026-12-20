@@ -7299,6 +7299,8 @@ globs = [
   "Uniform2754IncompleteTerminalJoint",
   "Uniform2754IncompleteTerminalLists",
   "Uniform2754IncompleteTerminalMarker",
+  "Uniform2754IncompleteTerminalMask",
+  "Uniform2754IncompleteTerminalMissed",
   "Uniform2754IncompleteTerminalOffset",
   "Uniform2754IncompleteTerminalOwner",
   "Uniform2754IncompleteTerminalPartition",
