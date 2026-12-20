@@ -25,17 +25,25 @@ theorem Plan.earlier {b y : Bucket n} (P : Plan k i x b)
   · right
     intro c
     let a := P.pick j c
-    have l := P.keeps (s:=j+2) (a:=a) (Or.inr ⟨j,c,hj,m,rfl,rfl⟩)
+    have sel : P.action ⟨j,hj⟩ = .inr (P.pick j) := dif_pos m
+    have l := P.keeps (s:=j+2) (a:=a)
+      ⟨by omega,Or.inr (Or.inr ⟨⟨j,hj⟩,P.pick j,c,rfl,sel,rfl⟩)⟩
     refine ⟨a,?_⟩
     change Pair ((Event.path k (y a)).site (j+1)) _
     rw [(kept a (by omega)).1 _ (by omega)]
     exact P.pair j hj m c
   left
-  unfold missed at m
-  rcases not_not.mp m with ⟨a,h⟩|⟨a,h,r⟩
-  · have l := P.keeps (s:=j+1) (a:=a) (Or.inl ⟨j,hj.le,rfl,Or.inr (Or.inl h)⟩)
-    exact Or.inl ⟨a, ((kept a l).1 _ l).trans h⟩
-  have l := P.keeps (s:=j+1) (a:=a) (Or.inl ⟨j,hj.le,rfl,Or.inr (Or.inr h)⟩)
+  have sel : P.action ⟨j,hj⟩ = .inl (hasWinner (not_not.mp m)).choose := dif_neg m
+  obtain ⟨a,c,eq⟩ : ∃ a c, (hasWinner (not_not.mp m)).choose = (a,c) := ⟨_,_,rfl⟩
+  rw [eq] at sel
+  have win := P.actionWin sel
+  have l := P.keeps (s:=j+1) (a:=a)
+    ⟨by omega,Or.inr (Or.inl ⟨⟨j,hj⟩,c,rfl,sel⟩)⟩
+  cases c
+  case true =>
+    exact Or.inl ⟨a,((kept a l).1 _ l).trans win⟩
+  simp only [wins,Bool.false_eq_true,if_false] at win
+  obtain ⟨h,r⟩ := win
   obtain ⟨sites,ranks⟩ := kept a l
   have eq := sites _ l
   rw [Path.follows, Path.follows, sites j (by omega)] at eq
