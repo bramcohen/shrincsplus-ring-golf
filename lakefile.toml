@@ -7161,6 +7161,7 @@ globs = [
   "Uniform2754IncompleteProjection",
   "Uniform2754IncompleteReturns",
   "Uniform2754IncompleteReuse",
+  "Uniform2754IncompleteRootGrid",
   "Uniform2754IncompleteRowsSound",
   "Uniform2754IncompleteSecondary",
   "Uniform2754IncompleteSeed29",
