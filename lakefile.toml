@@ -7297,6 +7297,7 @@ globs = [
   "Uniform2754IncompleteTerminalContact",
   "Uniform2754IncompleteTerminalCurve",
   "Uniform2754IncompleteTerminalDistribution",
+  "Uniform2754IncompleteTerminalDraw",
   "Uniform2754IncompleteTerminalEdge",
   "Uniform2754IncompleteTerminalEnd",
   "Uniform2754IncompleteTerminalExpansion",
