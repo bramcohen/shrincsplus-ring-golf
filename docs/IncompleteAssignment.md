@@ -299,6 +299,12 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [PrefixFrameCount](../src/Uniform2754IncompletePrefixFrameCount.lean) shows that translating and reflecting the coordinates preserves this count. [PrefixIntervalStart](../src/Uniform2754IncompletePrefixIntervalStart.lean) gives the corresponding start for source coordinate k and gap start y as (2k−1)·2^(10−j+i)−2^i·y−1024. This identifies the individual rates. The stored sums over intervals and the final numerical comparisons still need certification.
 
+### Stopped moments by sample
+
+[PrefixRawSample](../src/Uniform2754IncompletePrefixRawSample.lean) proves `stoppedAverage`. For each target x and bucket y, sum the unscaled ordered fee over all stopped terms whose boxes contain y. Average over y and then x, and multiply by the dth power of `degreeScale k.val (j.val+1)/2048`. This gives exactly the average stopped moment, including overlaps. [PrefixSampleBound](../src/Uniform2754IncompletePrefixSampleBound.lean) accepts a pointwise upper price on this sum and an upper bound on the average of that price.
+
+[PrefixRateProfile](../src/Uniform2754IncompletePrefixRateProfile.lean) groups the same raw terms by counts at rates 1, 2, 4 and 8. Inserting rate r at degree d+1 adds (d+1)r times the previous degree d coefficient. [PrefixStopUnique](../src/Uniform2754IncompletePrefixStopUnique.lean) shows that the release dates and inner index determine a term among those containing the same sample.
+
 ## Open proof work
 
 Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the forest index maps and marker checks, and establish the required suffix checks.
