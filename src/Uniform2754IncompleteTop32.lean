@@ -14,10 +14,13 @@ sum over the three penalty groups of digit `u` of the stored row `(k, a)` of
 with the slot polynomials of `IncompleteSlots.groups` at load 28) applied to the seed, and
 `reach32` restates it as a `Reach` over the one-block list `[32]`.
 
-Hypotheses of both: `CapOk capf` (the capacity table where the slot roots read it), and the seed
-bound `hv`: the terminal value of `i` centers and `h` further names, times `h!`, is at most
-`Vs[i][h] · 2^(11 h) / 2^200` whenever `i + h ≤ 29`.  The seed table `Vs` is stated data and is
-not linked here to `alias29_virtual`; discharging `hv` is a separate obligation.
+**Named inputs.**  Both theorems take two hypotheses, which the full proof has to close:
+
+* `virt` with `hv`, the seed bound: the terminal value `virt i h` of `i` centers and `h` further
+  names (`alias29_virtual`), times `h!`, is at most `Vs[i][h] · 2^(11 h) / 2^200` whenever
+  `i + h ≤ 29`.  The seed table `IncompleteTop32Data.Vs` is stated data, not linked here to
+  `alias29_virtual`.
+* `capf` with `IncompleteSlotRoots.CapOk capf`: the capacity table where the slot roots read it.
 
 Everything else is proved: the word table by `IncompleteWordsBlock.block32_word` and the rounding
 of `IncompleteWordRound32`, the slot polynomials by the six mask modules of cut 32, the block sum
