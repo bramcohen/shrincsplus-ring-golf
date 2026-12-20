@@ -1,4 +1,5 @@
 import Uniform2754SmallSelect
+import Mathlib.Algebra.BigOperators.Field
 namespace Uniform2754.Small
 open Finset
 noncomputable section
