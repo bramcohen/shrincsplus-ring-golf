@@ -11,7 +11,7 @@ coefficientwise statements.
 
 * `evalL_part`: digit extraction for a coefficient list.
 * `part_evalL`: the same for `Bits.part 1024` at radix `2^1024`.
-* `evalL_mono`: evaluation is monotone in the coefficients.
+* `evalL_mono`: evaluation is monotone in the coefficients (compared by `getD`).
 -/
 
 namespace WarmCore.Bits
@@ -39,7 +39,7 @@ theorem evalL_part (B : Nat) (hB : 0 < B) :
     | succ m =>
       have hdiv : (c + B * evalL B cs) / B = evalL B cs := by
         rw [Nat.add_mul_div_left _ _ hB, Nat.div_eq_of_lt hc, Nat.zero_add]
-      rw [evalL, pow_succ', ← Nat.div_div_eq_div_mul, hdiv, ih m hcs]
+      rw [evalL, Nat.pow_succ', ← Nat.div_div_eq_div_mul, hdiv, ih m hcs]
       simp
 
 #print axioms evalL_part
@@ -47,19 +47,28 @@ theorem evalL_part (B : Nat) (hB : 0 < B) :
 theorem part_evalL (cs : List Nat) (m : Nat) (h : ∀ c ∈ cs, c < 2 ^ 1024) :
     part 1024 (evalL (2 ^ 1024) cs) m = cs.getD m 0 := by
   unfold part
-  rw [Nat.shiftRight_eq_div_pow, pow_mul]
-  exact evalL_part (2 ^ 1024) (by positivity) cs m h
+  rw [Nat.shiftRight_eq_div_pow, Nat.pow_mul]
+  exact evalL_part (2 ^ 1024) (Nat.two_pow_pos 1024) cs m h
 
 #print axioms part_evalL
 
 theorem evalL_mono (B : Nat) :
-    ∀ (cs ds : List Nat), List.Forall₂ (· ≤ ·) cs ds → evalL B cs ≤ evalL B ds := by
-  intro cs ds h
-  induction h with
-  | nil => exact Nat.le_refl _
-  | cons hab _ ih =>
+    ∀ (cs ds : List Nat), (∀ i, cs.getD i 0 ≤ ds.getD i 0) → evalL B cs ≤ evalL B ds
+  | [], ds, _ => by simp [evalL]
+  | c :: cs, [], h => by
+    have h0 : c = 0 := by simpa using h 0
+    have ht : ∀ i, cs.getD i 0 ≤ ([] : List Nat).getD i 0 := fun i => by simpa using h (i + 1)
+    have ih := evalL_mono B cs [] ht
+    simp only [evalL] at ih ⊢
+    have h1 : evalL B cs = 0 := Nat.le_zero.mp ih
+    rw [h0, h1]
+    simp
+  | c :: cs, d :: ds, h => by
+    have hcd : c ≤ d := by simpa using h 0
+    have ht : ∀ i, cs.getD i 0 ≤ ds.getD i 0 := fun i => by simpa using h (i + 1)
+    have ih := evalL_mono B cs ds ht
     simp only [evalL]
-    exact Nat.add_le_add hab (Nat.mul_le_mul (Nat.le_refl _) ih)
+    exact Nat.add_le_add hcd (Nat.mul_le_mul (Nat.le_refl _) ih)
 
 #print axioms evalL_mono
 
