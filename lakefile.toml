@@ -8289,6 +8289,7 @@ globs = [
   "Uniform2754LateWeightedBundle",
   "Uniform2754LateWeightedCache",
   "Uniform2754LateWeightedCap",
+  "Uniform2754LateWeightedCensus",
   "Uniform2754LateWeightedChannel",
   "Uniform2754LateWeightedChecks0",
   "Uniform2754LateWeightedChecks1",
