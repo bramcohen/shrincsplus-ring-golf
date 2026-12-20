@@ -28,3 +28,18 @@ for q in range(4, 29):
                     scale = 1 << (height-h)
                     assert (limit//scale)*scale <= limit < (limit//scale+1)*scale
 print(count, "runs,", short, "short runs, maximum short limit", peak)
+
+for height in range(1, 11):
+    for h in range(1, height+1):
+        scale = 1 << (height-h)
+        for length in range(1, min(8, 1024 >> height)+1):
+            for i in range(h):
+                for x in range((length << i)+1):
+                    def ends(j):
+                        unit = 1 << (j-i-1)
+                        return max(0, (2*x-1)*unit), min(length << j, (2*x+1)*unit)
+
+                    assert ends(height) == tuple(scale*y for y in ends(h))
+            for g in range(37):
+                for r in range((length << h)+1):
+                    assert ((length << height) - g <= r*scale) == ((length << h) - g//scale <= r)
