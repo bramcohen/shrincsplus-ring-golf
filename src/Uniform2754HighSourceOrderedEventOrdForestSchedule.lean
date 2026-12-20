@@ -50,7 +50,7 @@ theorem normalizer_bound (first : d.gamma 10 ≤ 1) (xi : d.xi = 6)
 variable (path : ℕ → Site) (hp : ∀ t, path (t+1) = step (path t) ((rows h).bits t))
 
 include hp in
-theorem root_pair {t : ℕ} (lo : 2 ≤ t) (hi : t ≤ 46) (z : Site)
+theorem relative_root_pair {t : ℕ} (lo : 2 ≤ t) (hi : t ≤ 46) (z : Site)
     (hz : z ∈ kids (fullRoots path b (t-1))) :
     cc z - cc (path t) ∈ Date.pair (2*parentCC h t-2) := by
   obtain ⟨x,hx,j,rfl⟩ := (mem_kids _ _).mp hz
@@ -85,7 +85,7 @@ theorem full_normalizer (xi : d.xi = 6)
   rw [Schedule.gamma,rate,xi,price,partner,orphan]
   refine gasGam_all h i (cc (path (i.val+10))) (off path (i.val+10)) _ _ ?_ ?_ (region i)
   · intro z; unfold cc off; ring
-  · exact fun z hz => root_pair h path hp (by omega) (by omega) z (root i hz)
+  · exact fun z hz => relative_root_pair h path hp (by omega) (by omega) z (root i hz)
 
 #print axioms root_children_ten
 #print axioms full_normalizer
