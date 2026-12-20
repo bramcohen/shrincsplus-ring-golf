@@ -10,180 +10,180 @@ theorem checked (h : Bool) (t : Nat) (lo : 2 ≤ t) (hi : t ≤ 45) :
   | 0 | 1 => omega
   | 2 =>
     cases h
-    · exact worstOk2
-    · exact hillOk2
+    · exact allBelow_spec worstOk2 0 (by decide)
+    · exact allBelow_spec hillOk2 0 (by decide)
   | 3 =>
     cases h
-    · exact worstOk3
-    · exact hillOk3
+    · exact allBelow_spec worstOk2 1 (by decide)
+    · exact allBelow_spec hillOk2 1 (by decide)
   | 4 =>
     cases h
-    · exact worstOk4
-    · exact hillOk4
+    · exact allBelow_spec worstOk2 2 (by decide)
+    · exact allBelow_spec hillOk2 2 (by decide)
   | 5 =>
     cases h
-    · exact worstOk5
-    · exact hillOk5
+    · exact allBelow_spec worstOk2 3 (by decide)
+    · exact allBelow_spec hillOk2 3 (by decide)
   | 6 =>
     cases h
-    · exact worstOk6
-    · exact hillOk6
+    · exact allBelow_spec worstOk2 4 (by decide)
+    · exact allBelow_spec hillOk2 4 (by decide)
   | 7 =>
     cases h
-    · exact worstOk7
-    · exact hillOk7
+    · exact allBelow_spec worstOk2 5 (by decide)
+    · exact allBelow_spec hillOk2 5 (by decide)
   | 8 =>
     cases h
-    · exact worstOk8
-    · exact hillOk8
+    · exact allBelow_spec worstOk8 0 (by decide)
+    · exact allBelow_spec hillOk8 0 (by decide)
   | 9 =>
     cases h
-    · exact worstOk9
-    · exact hillOk9
+    · exact allBelow_spec worstOk8 1 (by decide)
+    · exact allBelow_spec hillOk8 1 (by decide)
   | 10 =>
     cases h
-    · exact worstOk10
-    · exact hillOk10
+    · exact allBelow_spec worstOk8 2 (by decide)
+    · exact allBelow_spec hillOk8 2 (by decide)
   | 11 =>
     cases h
-    · exact worstOk11
-    · exact hillOk11
+    · exact allBelow_spec worstOk8 3 (by decide)
+    · exact allBelow_spec hillOk8 3 (by decide)
   | 12 =>
     cases h
-    · exact worstOk12
-    · exact hillOk12
+    · exact allBelow_spec worstOk8 4 (by decide)
+    · exact allBelow_spec hillOk8 4 (by decide)
   | 13 =>
     cases h
-    · exact worstOk13
-    · exact hillOk13
+    · exact allBelow_spec worstOk8 5 (by decide)
+    · exact allBelow_spec hillOk8 5 (by decide)
   | 14 =>
     cases h
-    · exact worstOk14
-    · exact hillOk14
+    · exact allBelow_spec worstOk14 0 (by decide)
+    · exact allBelow_spec hillOk14 0 (by decide)
   | 15 =>
     cases h
-    · exact worstOk15
-    · exact hillOk15
+    · exact allBelow_spec worstOk14 1 (by decide)
+    · exact allBelow_spec hillOk14 1 (by decide)
   | 16 =>
     cases h
-    · exact worstOk16
-    · exact hillOk16
+    · exact allBelow_spec worstOk14 2 (by decide)
+    · exact allBelow_spec hillOk14 2 (by decide)
   | 17 =>
     cases h
-    · exact worstOk17
-    · exact hillOk17
+    · exact allBelow_spec worstOk14 3 (by decide)
+    · exact allBelow_spec hillOk14 3 (by decide)
   | 18 =>
     cases h
-    · exact worstOk18
-    · exact hillOk18
+    · exact allBelow_spec worstOk14 4 (by decide)
+    · exact allBelow_spec hillOk14 4 (by decide)
   | 19 =>
     cases h
-    · exact worstOk19
-    · exact hillOk19
+    · exact allBelow_spec worstOk14 5 (by decide)
+    · exact allBelow_spec hillOk14 5 (by decide)
   | 20 =>
     cases h
-    · exact worstOk20
-    · exact hillOk20
+    · exact allBelow_spec worstOk20 0 (by decide)
+    · exact allBelow_spec hillOk20 0 (by decide)
   | 21 =>
     cases h
-    · exact worstOk21
-    · exact hillOk21
+    · exact allBelow_spec worstOk20 1 (by decide)
+    · exact allBelow_spec hillOk20 1 (by decide)
   | 22 =>
     cases h
-    · exact worstOk22
-    · exact hillOk22
+    · exact allBelow_spec worstOk20 2 (by decide)
+    · exact allBelow_spec hillOk20 2 (by decide)
   | 23 =>
     cases h
-    · exact worstOk23
-    · exact hillOk23
+    · exact allBelow_spec worstOk20 3 (by decide)
+    · exact allBelow_spec hillOk20 3 (by decide)
   | 24 =>
     cases h
-    · exact worstOk24
-    · exact hillOk24
+    · exact allBelow_spec worstOk20 4 (by decide)
+    · exact allBelow_spec hillOk20 4 (by decide)
   | 25 =>
     cases h
-    · exact worstOk25
-    · exact hillOk25
+    · exact allBelow_spec worstOk20 5 (by decide)
+    · exact allBelow_spec hillOk20 5 (by decide)
   | 26 =>
     cases h
-    · exact worstOk26
-    · exact hillOk26
+    · exact allBelow_spec worstOk26 0 (by decide)
+    · exact allBelow_spec hillOk26 0 (by decide)
   | 27 =>
     cases h
-    · exact worstOk27
-    · exact hillOk27
+    · exact allBelow_spec worstOk26 1 (by decide)
+    · exact allBelow_spec hillOk26 1 (by decide)
   | 28 =>
     cases h
-    · exact worstOk28
-    · exact hillOk28
+    · exact allBelow_spec worstOk26 2 (by decide)
+    · exact allBelow_spec hillOk26 2 (by decide)
   | 29 =>
     cases h
-    · exact worstOk29
-    · exact hillOk29
+    · exact allBelow_spec worstOk26 3 (by decide)
+    · exact allBelow_spec hillOk26 3 (by decide)
   | 30 =>
     cases h
-    · exact worstOk30
-    · exact hillOk30
+    · exact allBelow_spec worstOk26 4 (by decide)
+    · exact allBelow_spec hillOk26 4 (by decide)
   | 31 =>
     cases h
-    · exact worstOk31
-    · exact hillOk31
+    · exact allBelow_spec worstOk26 5 (by decide)
+    · exact allBelow_spec hillOk26 5 (by decide)
   | 32 =>
     cases h
-    · exact worstOk32
-    · exact hillOk32
+    · exact allBelow_spec worstOk32 0 (by decide)
+    · exact allBelow_spec hillOk32 0 (by decide)
   | 33 =>
     cases h
-    · exact worstOk33
-    · exact hillOk33
+    · exact allBelow_spec worstOk32 1 (by decide)
+    · exact allBelow_spec hillOk32 1 (by decide)
   | 34 =>
     cases h
-    · exact worstOk34
-    · exact hillOk34
+    · exact allBelow_spec worstOk32 2 (by decide)
+    · exact allBelow_spec hillOk32 2 (by decide)
   | 35 =>
     cases h
-    · exact worstOk35
-    · exact hillOk35
+    · exact allBelow_spec worstOk32 3 (by decide)
+    · exact allBelow_spec hillOk32 3 (by decide)
   | 36 =>
     cases h
-    · exact worstOk36
-    · exact hillOk36
+    · exact allBelow_spec worstOk32 4 (by decide)
+    · exact allBelow_spec hillOk32 4 (by decide)
   | 37 =>
     cases h
-    · exact worstOk37
-    · exact hillOk37
+    · exact allBelow_spec worstOk32 5 (by decide)
+    · exact allBelow_spec hillOk32 5 (by decide)
   | 38 =>
     cases h
-    · exact worstOk38
-    · exact hillOk38
+    · exact allBelow_spec worstOk38 0 (by decide)
+    · exact allBelow_spec hillOk38 0 (by decide)
   | 39 =>
     cases h
-    · exact worstOk39
-    · exact hillOk39
+    · exact allBelow_spec worstOk38 1 (by decide)
+    · exact allBelow_spec hillOk38 1 (by decide)
   | 40 =>
     cases h
-    · exact worstOk40
-    · exact hillOk40
+    · exact allBelow_spec worstOk38 2 (by decide)
+    · exact allBelow_spec hillOk38 2 (by decide)
   | 41 =>
     cases h
-    · exact worstOk41
-    · exact hillOk41
+    · exact allBelow_spec worstOk38 3 (by decide)
+    · exact allBelow_spec hillOk38 3 (by decide)
   | 42 =>
     cases h
-    · exact worstOk42
-    · exact hillOk42
+    · exact allBelow_spec worstOk38 4 (by decide)
+    · exact allBelow_spec hillOk38 4 (by decide)
   | 43 =>
     cases h
-    · exact worstOk43
-    · exact hillOk43
+    · exact allBelow_spec worstOk38 5 (by decide)
+    · exact allBelow_spec hillOk38 5 (by decide)
   | 44 =>
     cases h
-    · exact worstOk44
-    · exact hillOk44
+    · exact allBelow_spec worstOk44 0 (by decide)
+    · exact allBelow_spec hillOk44 0 (by decide)
   | 45 =>
     cases h
-    · exact worstOk45
-    · exact hillOk45
+    · exact allBelow_spec worstOk44 1 (by decide)
+    · exact allBelow_spec hillOk44 1 (by decide)
   | n+46 => omega
 #print axioms checked
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.EventObl.ForestCert.Band

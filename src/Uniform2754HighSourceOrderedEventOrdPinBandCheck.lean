@@ -17,23 +17,31 @@ def index (z : Nat) :=
 def slot (i : Nat) := index ((2*(2049-i))%2049)
 
 structure Data where
-  mass : Nat → Nat
+  anchor : Nat → Nat
   edge : Nat → Nat
   raw : Nat → Nat
 
 namespace Data
 variable (v : Data)
-def M (t i : Nat) := read (v.mass t) i
+def computeMass (anchor : Nat → Nat) (a : Rows) : Nat → Nat → Nat
+  | 0, _ | 1, _ | _+2, 0 => 0
+  | n+2, i+1 =>
+    let t := n+2
+    if t%6 == 1 then read (anchor t) i else
+    let m := computeMass anchor a (n+1) (a.par t i 0+1) + computeMass anchor a (n+1) (a.par t i 1+1)
+    let d := a.den t i * D
+    (a.num t i * (m*D + a.src t i * unit) + d - 1) / d
+def M (a : Rows) (t i : Nat) := computeMass v.anchor a t (i+1)
 def E (t i : Nat) := read (v.edge t) (slot i)
 def U (t i : Nat) := read (v.raw t) (slot i)
 def incoming (a : Rows) (t i : Nat) :=
-  v.M (t-1) (a.par t i 0) + v.M (t-1) (a.par t i 1)
+  v.M a (t-1) (a.par t i 0) + v.M a (t-1) (a.par t i 1)
 
 def check (a : Rows) (t i : Nat) : Bool :=
   (a.num t i * (v.incoming a t i * D + a.src t i * unit) ≤
-    v.M t i * a.den t i * D) &&
+    v.M a t i * a.den t i * D) &&
   (a.num t i * unit ≤ v.E t i * a.den t i) &&
-  (if a.src t i == 0 then v.M t i else v.E t i) ≤ v.U t i
+  (if a.src t i == 0 then v.M a t i else v.E t i) ≤ v.U t i
 end Data
 end Band
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.EventObl.ForestCert

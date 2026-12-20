@@ -66,19 +66,22 @@ def emit(name, imports, lines):
 def generate():
     lines = []
     for tag, word in [("hill", HILL), ("worst", WORST)]:
-        for field, rows in zip(("Mass", "Edge", "Raw"), bounds(word)):
+        for field, rows in zip(("Anchor", "Edge", "Raw"), bounds(word)):
             names = []
             for t, row in enumerate(rows):
+                if field == "Anchor" and t % 6 != 1:
+                    names.append("0")
+                    continue
                 name = f"{tag}{field}{t}"
                 lines.append(f"def {name} : Nat := {pack(row)}")
                 names.append(name)
             lines.append(f"def {tag}{field} (t : Nat) := [{', '.join(names)}].getD t 0")
-        lines.append(f"def {tag} : Data := ⟨{tag}Mass, {tag}Edge, {tag}Raw⟩")
-        checks = ["set_option Elab.async false", "set_option maxHeartbeats 8000000",
+        lines.append(f"def {tag} : Data := ⟨{tag}Anchor, {tag}Edge, {tag}Raw⟩")
+        checks = ["set_option Elab.async false", "set_option maxHeartbeats 80000000",
                   "set_option maxRecDepth 12000"]
-        for t in DATES:
-            checks.append(f"theorem {tag}Ok{t} : allBelow ({tag}.check {tag}Rows {t})"
-                          " 2049 = true := by decide +kernel")
+        for start in range(2, 46, 6):
+            checks.append(f"theorem {tag}Ok{start} : allBelow (fun t => allBelow "
+                          f"({tag}.check {tag}Rows (t+{start})) 2049) {min(6,46-start)} = true := by decide +kernel")
         emit(tag.title()+"OK", [PREFIX+"Witness"], checks)
     emit("Witness", [MOD+"Witness", PREFIX+"Check"], lines)
     lines = ["def data (h : Bool) := if h then hill else worst",
@@ -86,7 +89,10 @@ def generate():
              "    allBelow ((data h).check (rows h) t) 2049 = true := by",
              "  match t with", "  | 0 | 1 => omega"]
     for t in DATES:
-        lines.extend([f"  | {t} =>", "    cases h", f"    · exact worstOk{t}", f"    · exact hillOk{t}"])
+        start = t-(t-2)%6
+        lines.extend([f"  | {t} =>", "    cases h"])
+        for tag in ("worst", "hill"):
+            lines.append(f"    · exact allBelow_spec {tag}Ok{start} {t-start} (by decide)")
     lines += ["  | n+46 => omega", "#print axioms checked"]
     emit("Checks", [MOD+"Checks", PREFIX+"HillOK", PREFIX+"WorstOK"], lines)
 

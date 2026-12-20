@@ -46,7 +46,7 @@ theorem good {t : ℕ} (lo : 2 ≤ t) (hi : t ≤ 45) (x : Z) :
   allBelow_spec (hv t lo hi) x.val (ZMod.val_lt x)
 
 theorem forward {t : ℕ} (ht : t ≤ 45) (x : Z) :
-    0 ≤ total h t x ∧ total h t x ≤ value (v.M t x.val) := by
+    0 ≤ total h t x ∧ total h t x ≤ value (v.M (rows h) t x.val) := by
   induction t generalizing x with
   | zero => simp [total,value]; positivity
   | succ s ih =>
