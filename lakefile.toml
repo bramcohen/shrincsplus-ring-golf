@@ -7315,6 +7315,7 @@ globs = [
   "Uniform2754HighSourceSpan",
   "Uniform2754HighSourceSplice",
   "Uniform2754HighSourceStem",
+  "Uniform2754HighSourceSuffixMono",
   "Uniform2754HighSourceSurvivor",
   "Uniform2754HighSourceSwap",
   "Uniform2754HighSourceTable",
