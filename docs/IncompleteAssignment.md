@@ -265,9 +265,17 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [PrefixReplayTotal](../src/Uniform2754IncompletePrefixReplayTotal.lean) bounds a nonnegative outline sum by the sum over starts of products of two side prices. It requires a bound on the combined cost of all return sets for each pair of trails. Each side price is a backward recurrence over the previous and current endpoints with q+2 steps available. The right side may use the full step bound by monotonicity. This is a proof of an upper bound. It does not evaluate the full enumeration or certify the stored side prices.
 
+### Charging returns on the two sides
+
+[PrefixRestricted](../src/Uniform2754IncompletePrefixRestricted.lean) keeps the return sets for which the bit charge satisfies the source and alias bound and the last spots are a permutation of the surviving tiles. Both conditions hold for every actual layout. [PrefixPaidReduced](../src/Uniform2754IncompletePrefixPaidReduced.lean) therefore allows price tables over this smaller set.
+
+[PrefixPricePairs](../src/Uniform2754IncompletePrefixPricePairs.lean) bounds the sum over returns for one pair of trails. First extend the product of last-use bonuses to all spots, using that each bonus is at least one. Then expand the product of `aliasFee z + p * sourcePrice z` over all subsets. Each permitted set contributes at most its corresponding term. A spot below the generation cutoff gives a zero charge.
+
+[PrefixSideRates](../src/Uniform2754IncompletePrefixSideRates.lean) uses the resulting spot charges in the two backward recurrences. For positive scalar price p the bonus is one plus the reuse ceiling divided by p. For the area bound the bonus is `Extra.bonus`, and the scale and base multiply the sum over starts. This bound allows p equal to zero. Neither theorem evaluates the stored prices.
+
 ## Open proof work
 
-Bound the sum over legal return sets by the stored side factors for each price family. Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the forest index maps and marker checks, and establish the required suffix checks.
+Handle degree coefficients and mixed degree and scalar prices. Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the forest index maps and marker checks, and establish the required suffix checks.
 
 ## Deferred data checks
 
