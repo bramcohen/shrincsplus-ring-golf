@@ -18,5 +18,18 @@ def check():
     print(count, "suffix chord checks")
 
 
+
+
+def check_exponents():
+    for r in range(2, 29):
+        lo, hi = (4, 6) if r < 4 else (6, 7) if r < 8 else (7, 8)
+        w = hi - lo
+        n = 8*(r-1) - r*lo
+        m = r*w - n
+        assert (8-lo)*m + (8-hi)*n == 8*w
+        assert lo*m + hi*n == 8*w*(r-1)
+
+
 if __name__ == "__main__":
+    check_exponents()
     check()
