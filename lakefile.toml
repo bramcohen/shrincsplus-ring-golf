@@ -7008,6 +7008,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdTransferTags",
   "Uniform2754HighSourceOrderedEventOrdTransferTally",
   "Uniform2754HighSourceOrderedEventOrdTransferWords",
+  "Uniform2754HighSourceOrderedEventOrdTwoUnit",
   "Uniform2754HighSourceOrderedEventOrdVisitBridge",
   "Uniform2754HighSourceOrderedEventOrdVisitDiff",
   "Uniform2754HighSourceOrderedEventOrdVisitExample",
