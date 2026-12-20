@@ -6540,6 +6540,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdCertK0Cases",
   "Uniform2754HighSourceOrderedEventOrdCertK0Final",
   "Uniform2754HighSourceOrderedEventOrdCertTable",
+  "Uniform2754HighSourceOrderedEventOrdCertTableCB",
   "Uniform2754HighSourceOrderedEventOrdCertTableK2",
   "Uniform2754HighSourceOrderedEventOrdCertTableK3",
   "Uniform2754HighSourceOrderedEventOrdCertTableK4",
