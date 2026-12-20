@@ -305,6 +305,12 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [PrefixRateProfile](../src/Uniform2754IncompletePrefixRateProfile.lean) groups the same raw terms by counts at rates 1, 2, 4 and 8. Inserting rate r at degree d+1 adds (d+1)r times the previous degree d coefficient. [PrefixStopUnique](../src/Uniform2754IncompletePrefixStopUnique.lean) shows that the release dates and inner index determine a term among those containing the same sample.
 
+### Selected stops and trace comparison
+
+Each earlier date records a single successful visit or send when possible and a pair otherwise. A pair logs both parents one step later than a direct action. [Selected](../src/Uniform2754IncompleteSelected.lean) also follows each observed center through its departure, starting with date zero. [SelectedEvidence](../src/Uniform2754IncompleteSelectedEvidence.lean) recovers these actions, their rank conditions and the last observation dates on every sample in a stopped box.
+
+At fixed target and sample, [PrefixDateInj](../src/Uniform2754IncompletePrefixDateInj.lean) proves that the vector of dates identifies the term. [PrefixDecodedFee](../src/Uniform2754IncompletePrefixDecodedFee.lean) recovers the rates from the same data. Thus [PrefixTraceBridge](../src/Uniform2754IncompletePrefixTraceBridge.lean) bounds the sample sum by any nonnegative trace charges covering this evidence with matching dates and sufficient ordered cost. [PrefixTraceBudget](../src/Uniform2754IncompletePrefixTraceBudget.lean) gives `paidOfTraces`. It still requires the averaged trace estimate and scaling, suffix checks and the exact fee tables.
+
 ## Open proof work
 
 Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the forest index maps and marker checks, and establish the required suffix checks.

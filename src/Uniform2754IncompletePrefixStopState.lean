@@ -19,14 +19,11 @@ theorem releaseCenter (P : Stopped.Plan k i x b) (hi : i < 44)
       (Event.path k (y a)).site (i+1) = (Event.path k x).site (i+1) := by
   constructor
   · intro h
-    have eq : (Event.path k (b a)).site (i+1) = (Event.path k x).site (i+1) :=
-      (mem_filter.mp h).2
-    exact ⟨le_antisymm (P.bound a) (P.keeps (Or.inl ⟨i,le_rfl,rfl,Or.inl eq⟩)),
-      (P.incoming hi).center a h _ (hy a)⟩
+    exact ⟨(mem_filter.mp h).2.1,(P.incoming hi).center a h _ (hy a)⟩
   rintro ⟨e,h⟩
   have v := hy a
   rw [Stopped.Plan.box,if_neg (by omega : P.stop a ≠ 0)] at v
-  exact mem_filter.mpr ⟨mem_univ _,(v.1 _ e.ge).symm.trans h⟩
+  exact mem_filter.mpr ⟨mem_univ _,e,(v.1 _ e.ge).symm.trans h⟩
 
 theorem releaseDelta (P : Stopped.Plan k i x b) (hi : i < 44)
     (hy : Uniform2754.HighSource.history P.box y) (a : Fin q) :
