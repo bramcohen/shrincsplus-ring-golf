@@ -7253,6 +7253,7 @@ globs = [
   "Uniform2754IncompleteTerminalContact",
   "Uniform2754IncompleteTerminalGuard",
   "Uniform2754IncompleteTerminalLists",
+  "Uniform2754IncompleteTerminalOffset",
   "Uniform2754IncompleteTerminalOwner",
   "Uniform2754IncompleteTerminalPartition",
   "Uniform2754IncompleteTerminalSelect",
