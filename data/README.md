@@ -10,6 +10,7 @@ inlined in the `.lean` sources, so these files are only needed to regenerate or 
 |---|---:|
 | `Uniform2753SidesCosts.csv` | 3,291 |
 | `Uniform2754CarrierGuardStarts.csv` | 18,879 |
+| `Uniform2754CarrierProjection.csv` | 32,712 |
 | `Uniform2754ChainRepairPhysicalBulk.csv` | 6,078 |
 | `Uniform2754ChainRepairPhysicalCarrierStop.csv` | 6,012 |
 | `Uniform2754ChainRepairPhysicalCarrierStopEnd.csv` | 383,123 |
