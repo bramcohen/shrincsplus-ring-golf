@@ -16,7 +16,7 @@ namespace EarlyCut
 open _root_.Uniform2754.IncompleteSlots (slotsOf)
 
 theorem slotData {i M : ℕ} {good : Bool} (B : ℕ) (pen : ℚ≥0)
-    (ok : eligible M good i false) (b : ℕ) :
+    (ok : eligibleSlot M good i false) (b : ℕ) :
     (slotScheme capacity28 pen good i (B+i) 28 b).ForTests (Test.rated B M good) := by
   have outer := bandsData B pen ok b
   have zero : (Test.central i false (B+i)).rated B M good := ⟨ok,rfl⟩
@@ -29,7 +29,7 @@ theorem slotData {i M : ℕ} {good : Bool} (B : ℕ) (pen : ℚ≥0)
       cases _root_.Uniform2754.IncompleteSlots.marks capacity28 pen true i (B+i) 28 b with
       | none => exact ⟨outer,zero⟩
       | some Q =>
-        have opt : eligible M good i true := ⟨ok.1,ok.2.1,ok.2.2.1,fun _ => g⟩
+        have opt : eligibleSlot M good i true := ⟨ok.1,ok.2.1,ok.2.2.1,fun _ => g⟩
         exact ⟨outer,zero,fun _ => ⟨bandsData B pen opt b,opt,rfl⟩⟩
     simp only [if_neg g]
     exact ⟨outer,zero⟩

@@ -15,18 +15,18 @@ set_option maxRecDepth 10000
 namespace EarlyCut
 open _root_.Uniform2754.IncompleteSlots (classes slotsOf)
 
-def eligible (M : ℕ) (good : Bool) (i : ℕ) (inner : Bool) :=
+def eligibleSlot (M : ℕ) (good : Bool) (i : ℕ) (inner : Bool) :=
   1 ≤ i ∧ i ≤ 4 ∧ i-1 ∈ slotsOf M ∧ (inner = true → good = true ∧ i < 4)
 
 def Test.rated (B M : ℕ) (good : Bool) : Test → Prop
-  | .central i inner date => eligible M good i inner ∧ date = B+i
-  | .band i inner d wt _ => eligible M good i inner ∧ 2+inner.toNat ≤ d ∧
+  | .central i inner date => eligibleSlot M good i inner ∧ date = B+i
+  | .band i inner d wt _ => eligibleSlot M good i inner ∧ 2+inner.toNat ≤ d ∧
     ∃ b, let z := slotShape inner i (B+i) b
          d ≤ z.1 ∧ wt = bandWeight inner i z.1 z.2.2 d
 
 variable {B M i : ℕ} {inner good : Bool}
 
-theorem bucketData (B : ℕ) (ok : eligible M good i inner) (b d m : ℕ)
+theorem bucketData (B : ℕ) (ok : eligibleSlot M good i inner) (b d m : ℕ)
     (low : 2+inner.toNat ≤ d) (top : m = 0 ∨ d+m ≤ (slotShape inner i (B+i) b).1+1) :
     let z := slotShape inner i (B+i) b
     bandTests (Test.rated B M good) i inner
@@ -38,7 +38,7 @@ theorem bucketData (B : ℕ) (ok : eligible M good i inner) (b d m : ℕ)
     rw [buckets,List.map_cons,bandTests]
     exact ⟨fun _ => ⟨ok,low,b,by omega,rfl⟩,ih (d+1) (by omega) (by omega)⟩
 
-theorem bandsData (B : ℕ) (pen : ℚ≥0) (ok : eligible M good i inner) (b : ℕ) :
+theorem bandsData (B : ℕ) (pen : ℚ≥0) (ok : eligibleSlot M good i inner) (b : ℕ) :
     (bands capacity28 pen inner i (B+i) 28 b).ForTests (Test.rated B M good) := by
   let z := slotShape inner i (B+i) b
   have last : z.1 ≤ 8 := lastLe ..
