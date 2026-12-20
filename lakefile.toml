@@ -6944,6 +6944,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdRootExcessLean",
   "Uniform2754HighSourceOrderedEventOrdRootGeom",
   "Uniform2754HighSourceOrderedEventOrdRootKidPair",
+  "Uniform2754HighSourceOrderedEventOrdRootKidShape",
   "Uniform2754HighSourceOrderedEventOrdRunCard",
   "Uniform2754HighSourceOrderedEventOrdRunGas",
   "Uniform2754HighSourceOrderedEventOrdRunGas2",
