@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Data.Rat.BigOperators
+import Mathlib.Data.Rat.Star
 
 namespace Uniform2754.HighEndpoint.Maclaurin
 
