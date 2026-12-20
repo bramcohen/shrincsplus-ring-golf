@@ -86,7 +86,15 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 
 [WaveDesign](../src/Uniform2754IncompleteWaveDesign.lean) and [WaveRoute](../src/Uniform2754IncompleteWaveRoute.lean) construct the covered offers for the two cuts. At 32 the itinerary stores the same transfer twice and charges its weight once. The terminal entries are trimmed to their repair roles. [WaveRouteBill](../src/Uniform2754IncompleteWaveRouteBill.lean) proves that agreement identifies the itinerary when both transfers are fixed.
 
-[WaveRefine](../src/Uniform2754IncompleteWaveRefine.lean) and [WavePay](../src/Uniform2754IncompleteWavePay.lean) reduce `PaysCut` to `Itinerary.Refinements`, monotone roots and the named checks. Fix one itinerary and the target bits up to 44. The sum of the unmarked offer amounts over any finite set of distinct realized shapes must be at most the itinerary price divided by 2^(44−B). The offer amounts already include the fractional repair weight. The physical comparison still needs the rank law and the bounds for label positions, returns and guard refinements.
+[WaveRefine](../src/Uniform2754IncompleteWaveRefine.lean) and [WavePay](../src/Uniform2754IncompleteWavePay.lean) reduce `PaysCut` to `Itinerary.Refinements`, monotone roots and the named checks. Fix one itinerary and the target bits up to 44. The sum of the unmarked offer amounts over any finite set of distinct realized shapes must be at most the itinerary price divided by 2^(44−B). The offer amounts already include the fractional repair weight. The following reduction removes the comparison masks.
+
+#### Rank factors and helper bits
+
+[WaveAligned](../src/Uniform2754IncompleteWaveAligned.lean) proves the observed masks on the active labels at each word. [WaveMaskFactor](../src/Uniform2754IncompleteWaveMaskFactor.lean) applies the independent rank columns and the mask marginal. [WaveRankBound](../src/Uniform2754IncompleteWaveRankBound.lean) bounds the probability of the offer test by its mask factors times the probability of the residual event on the final guard digits. This residual event still requires a physical realization.
+
+[WaveBitFee](../src/Uniform2754IncompleteWaveBitFee.lean) separates those mask factors and all fractional weights from the record price. [WaveBitBound](../src/Uniform2754IncompleteWaveBitBound.lean) proves `Itinerary.paysBits`. Its remaining proof premise `BitBound` asks for the sum over distinct physical shapes at fixed itinerary and target turns before 44. Each term is the helper bit probability times the residual guard probability divided by four. The named data assumptions include the rank alphabet matches for both cuts.
+
+[WaveEndLedger](../src/Uniform2754IncompleteWaveEndLedger.lean) merges the incoming centers with first arrivals for the terminal bit calculation. [WaveEndGuard](../src/Uniform2754IncompleteWaveEndGuard.lean) proves `endMean`, bounding the average terminal guard draw by the terminal bit price. The remaining physical bounds must connect realized shapes to this draw and pay the two earlier transfers.
 
 #### Alternative with fixed owners
 
