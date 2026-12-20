@@ -111,8 +111,53 @@ of costs over choices of depth at most six. A choice contributes
 only when its list of pins has no repetitions and its underlying
 set is exactly the requested set.
 
-OrdEarlyWitness.witness_budget lets a caller apply the generated
-theorem through an injective encoding into assignments. The concrete
-encoding of occurrence choices and paired slices, comparison of their
-weights to the generated factors, rate inequalities and optional-date
-multiplier still need proofs. Checksums verify reproducibility outside Lean.
+OrdEarlyDays.short_window separates dates 11 through 13. The optional
+dates can be charged once using an upper bound on the empty forced
+partition function. The empty witness on the retained dates has mass
+at least one, so the bound subtracts one before applying this multiplier.
+
+OrdEarlyCombine.replay_window uses a witness consisting of a subset of
+the window, a finite list of trees and the ternary states at the retained
+boundaries. OrdEarlyInject.recover recovers the list from its retained
+occurrence bits whenever the cost is nonzero. The daily walk starts and
+ends at a vacant root. OrdEarlyDaily.daily_blocks bounds its weight by
+the transfer product for any partition of the walk. OrdEarlyBlocks.bound
+expands the product on all three dates into boundary assignments.
+
+OrdEarlyForest.forest_score expresses a nonzero score as a product of
+row prices. A flagged site has exactly one used occurrence and respects
+direct-root priority. OrdEarlyGroups.terminal_count additionally proves
+that the number of eligible used occurrences at date 13 equals the flag,
+including when the flag is zero. OrdEarlyCarry.chain shows why binary
+prefix counters suffice.
+
+OrdEarlyLayout.table_price groups the input factors into occurrence
+tables, transfers and unit-valued tests. It suffices to match their
+coordinates and bound the corresponding local prices. The scaling
+exponent is the number of input tables, independent of their order.
+OrdEarlyEncoded.encoded_window combines these facts with named wires
+and the generated budget. Under the optional multiplier bound 1002/1000,
+the resulting early contribution is at most 2/1000.
+
+The concrete cases still require a verified layout, including a match
+to the replay leaves, block partitions and the local wire and price
+conditions. The rate and optional multiplier bounds also remain to be
+supplied. Checksums verify reproducibility outside Lean.
+
+## Checking local input tables
+
+Build OrdEarlyReceipt and its imports, and finish the matching kernel
+replay first. With the same directory and LEAN_PATH as above, run
+
+```sh
+file=$(python3 -B generators/early_receipt.py 29 00001010 "$dir")
+lean -j1 -o "${file%.lean}.olean" "$file"
+```
+
+The receipt reconstructs the local factors as gates, counters, priority
+tests and three-state matrices. Its list of indices specifies their order
+in the replay. OrdEarlyReceipt.bound uses a kernel check that the indices
+form a permutation and that the replay leaves dominate the local tables.
+This permits pruning all-zero branches. The receipt does not establish
+the geometric correspondence between list positions and tree addresses,
+or prove that the supplied prices dominate the original field.

@@ -1,0 +1,211 @@
+"""Emit local gate, guard and transfer inputs and check them against a replay."""
+
+import argparse
+from collections import defaultdict
+from pathlib import Path
+
+from early_contraction import D, N, U, ceil, envelope, load, mm, run
+
+BASE = "Uniform2754HighSourceOrderedEventOrdEarlyReceipt"
+
+
+def option(i):
+    return "none" if i is None else f"(some {i})"
+
+
+def literal(xs):
+    return "[" + ", ".join(map(str, xs)) + "]"
+
+
+class Receipt:
+    def __init__(self, net):
+        self.net = net
+        self.names = []
+        self.parts = {"nodes": [], "steps": [], "tests": []}
+        self.inputs = []
+
+    def var(self, name):
+        i = len(self.names)
+        if self.net.dom[i] != (3 if name[0] == "state" else 2):
+            raise ValueError((i, name))
+        self.names.append(name)
+        return i
+
+    def scope(self, kind, *args):
+        ids = tuple(i for i in args if i is not None)
+        j = len(self.inputs)
+        if self.net.f[j][0] != ids or len(set(ids)) != len(ids):
+            raise ValueError((j, ids, self.net.f[j][0]))
+        self.inputs.append((kind, len(self.parts[kind])))
+        return literal(
+            f"({i},{str(self.net.dom[i] == 3).lower()})" for i in sorted(ids)
+        )
+
+    def forest(self, m, w, flag):
+        occ = defaultdict(list)
+
+        def visit(t, x, parent, start, path):
+            if x == m.R[t]:
+                return None
+            children = [None, None]
+            if t < 13:
+                for k in (0, 1):
+                    y = 2 * (x + int(w[t]) - k) % N
+                    children[k] = visit(t + 1, y, x, start, path + (k,))
+            b = flag.get((t, x))
+            if b is None and children == [None, None]:
+                return None
+            i = self.var(("node", start, path))
+            if b is not None:
+                occ[t, x].append((parent, i))
+            terminal = t == 13
+            f = None if terminal else b
+            scope = self.scope("nodes", i, *children, f)
+            left, right = map(option, children)
+            node = f"⟨{i},{left},{right},{option(f)},{str(terminal).lower()},{scope}⟩"
+            self.parts["nodes"].append(f"({node},{m.E[t, x]})")
+            return i
+
+        offset = int(w[:2], 2) * 64
+        for j in range(-offset - 63, 256 - offset):
+            if j:
+                visit(8, (-2 * j) % N, None, ("start", j), ())
+        for t in range(8, 13):
+            for k in (0, 1):
+                x = 2 * (m.R[t] + int(w[t]) - k) % N
+                visit(t + 1, x, m.R[t], ("root", t, k), ())
+        for (t, x), b in flag.items():
+            root = m.R[t - 1]
+            priority = any(2 * (root + int(w[t - 1]) - k) % N == x for k in (0, 1))
+            ids = [i for _, i in occ[t, x]]
+            banned = [i for parent, i in occ[t, x] if priority and parent != root]
+            if t < 13:
+                scope = self.scope("tests", b, *ids)
+                self.parts["tests"].append(
+                    f"Guard.legal {scope} {b} {literal(ids)} {literal(banned)}"
+                )
+                continue
+            for i in banned:
+                scope = self.scope("tests", i)
+                self.parts["tests"].append(f"Guard.zero {scope} {i}")
+            good = [i for i in ids if i not in banned]
+            if len(good) < 3:
+                self.equal(b, good)
+                continue
+            acc = good[0]
+            for j, i in enumerate(good[1:], 2):
+                z = b if j == len(good) else self.var(("carry", tuple(good[:j])))
+                self.equal(z, [acc, i])
+                acc = z
+
+    def equal(self, z, xs):
+        scope = self.scope("tests", z, *xs)
+        self.parts["tests"].append(f"Guard.equal {scope} {z} {literal(xs)}")
+
+    def direct(self, m, flag):
+        eye = [[U if i == j else 0 for j in range(3)] for i in range(3)]
+        for t in range(11, 14):
+            beta = ceil(m.B[t] * U, D)
+            mat = eye
+            prev = None
+            count = 0
+            for j in range(1, N):
+                x = (m.R[t] + j) % N
+                w = m.raw[t, x]
+                v = ceil(w * beta, U)
+                skip = mm(mat, [[U, w, 0], [0, 0, v], [U, 0, v]])
+                b = flag.get((t, x))
+                if b is None:
+                    mat = skip
+                    continue
+                nxt = self.var(("state", t, count))
+                count += 1
+                hit = mm(mat, [[0, U, 0], [0, 0, beta], [0, 0, beta]])
+                scope = self.scope("steps", prev, b, nxt)
+                values = literal(y for a in (skip, hit) for row in a for y in row)
+                self.parts["steps"].append(
+                    f"⟨{option(prev)},{option(nxt)},some {b},{scope},coeff {values}⟩"
+                )
+                prev = nxt
+                mat = eye
+            scope = self.scope("steps", prev)
+            values = literal(row[0] + row[2] for row in mat)
+            self.parts["steps"].append(
+                f"⟨{option(prev)},none,none,{scope},tailCoeff {values}⟩"
+            )
+
+    def order(self):
+        keys = [(k, j) for k, part in self.parts.items() for j in range(len(part))]
+        pos = {key: i for i, key in enumerate(keys)}
+        leaves = {i: [pos[key]] for i, key in enumerate(self.inputs)}
+
+        def emit(i, ids, table, kind, left, right):
+            if kind == "end":
+                self.ordering = leaves[i]
+            elif kind == "join":
+                leaves[i] = leaves[left] + leaves[right]
+            else:
+                leaves[i] = leaves[left]
+
+        self.net.contract(self.net.order(), emit)
+        if sorted(self.ordering) != list(range(len(self.net.f))) or len(
+            self.names
+        ) != len(self.net.dom):
+            raise ValueError("incomplete layout")
+        return self.ordering
+
+    def render(self, ns):
+        lines = [
+            f"import {ns}",
+            f"import {BASE}",
+            "open Uniform2754.EarlyReplay",
+            f"namespace {ns}",
+            "set_option maxRecDepth 16000",
+            "set_option maxHeartbeats 5000000",
+            "def coeff (xs : List Nat) (b : Bool) (i j : Scan.State) := xs.getD (9*b.toNat+3*i.val+j.val) 0",
+            "def tailCoeff (xs : List Nat) (_ : Bool) (i _j : Scan.State) := xs.getD i.val 0",
+            "def receipt : Receipt where",
+        ]
+        for key, part in self.parts.items():
+            lines.append(f"  {key} := [\n    " + ",\n    ".join(part) + "]")
+        lines.extend(
+            [
+                f"def indices : List Nat := {literal(self.order())}",
+                "theorem checked : receipt.checks scale network indices = true := by decide +kernel",
+                "#print axioms checked",
+                f"end {ns}",
+                "",
+            ]
+        )
+        return "\n".join(lines)
+
+
+def generate(q, pattern, dest):
+    if len(pattern) != 8 or not set(pattern) <= {"0", "1"} or pattern[4] != "1":
+        raise ValueError("expected bits 0,1,7,8,9,10,11,12 with bit 9 set")
+    w = pattern[:2] + "00000" + pattern[2:]
+    env = envelope(q)
+    m = load(w, env)
+    receipt = Receipt(run(w, env))
+    flag = {
+        (t, x): receipt.var(("flag", t, x))
+        for t in range(11, 14)
+        for x in (i % N for i in range(-4, 6))
+        if x != m.R[t] and (t != 11 or x != 0)
+    }
+    receipt.forest(m, w, flag)
+    receipt.direct(m, flag)
+    ns = f"Uniform2754EarlyQ{q}Case{pattern}Replay"
+    dest.mkdir(parents=True, exist_ok=True)
+    path = dest / (ns + "Receipt.lean")
+    path.write_text(receipt.render(ns))
+    return path
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("q", type=int, choices=(1, 29))
+    p.add_argument("pattern")
+    p.add_argument("out", type=Path)
+    args = p.parse_args()
+    print(generate(args.q, args.pattern, args.out))
