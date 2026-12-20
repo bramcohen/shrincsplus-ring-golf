@@ -6551,6 +6551,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdLineSliceK3",
   "Uniform2754HighSourceOrderedEventOrdLineStage1K3",
   "Uniform2754HighSourceOrderedEventOrdLineTypeK3",
+  "Uniform2754HighSourceOrderedEventOrdLineTypeK4D",
   "Uniform2754HighSourceOrderedEventOrdLineWireK3",
   "Uniform2754HighSourceOrderedEventOrdListPotSub",
   "Uniform2754HighSourceOrderedEventOrdListSlack",
