@@ -1,4 +1,4 @@
-import Uniform2754IncompleteInjections
+import Uniform2754IncompleteEdges
 import Uniform2754IncompleteRowsSound
 import Uniform2754ChainRepairGapExactReuse
 import Uniform2754ChainRepairGapSiteCap
@@ -126,7 +126,6 @@ theorem groupSecondary {I : Type} (S : Finset I) (L : I → Instance n i)
     (l : List Spot) (hd : l.length ≤ n)
     (last : ∀ t∈S, GapEdges.survivors ((L t).listed.map SheetMass.bare)
       (GapEdges.seen (L t).listed) = l)
-    (degree : ∀ t∈S, (code (L t).listed).degree = l.length)
     (s : Finset Spot) (sub : s ⊆ slotsHere a.g a.h)
     (b : ℕ → Spot → ℚ) (nn : ∀ h u,0 ≤ b h u)
     (C : ℚ) (pos : 0 ≤ C)
@@ -145,7 +144,9 @@ theorem groupSecondary {I : Type} (S : Finset I) (L : I → Instance n i)
     refine sum_le_sum fun t ht => ?_
     obtain ⟨g,h,y,_⟩ := same t ht
     have u := (L t).d.pairedMass (s:=s) (by rw [g,h];exact sub)
-    rw [RawGroups.unspent,degree t ht,last t ht,y] at u
+    have degree : (code (L t).listed).degree = l.length :=
+      (GapEdges.plan (L t).d).lastLength.symm.trans (congrArg List.length (last t ht))
+    rw [RawGroups.unspent,degree,last t ht,y] at u
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left u (L t).nn
   rw [mul_assoc]

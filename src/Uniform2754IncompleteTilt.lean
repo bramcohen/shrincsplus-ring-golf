@@ -89,7 +89,6 @@ theorem tiltSites {I : Type} (S : Finset I) (L : I → Instance n i)
     (l : List Spot) (hd : l.length ≤ n)
     (last : ∀ t∈S, GapEdges.survivors ((L t).listed.map SheetMass.bare)
       (GapEdges.seen (L t).listed) = l)
-    (degree : ∀ t∈S, (code (L t).listed).degree = l.length)
     (s : Finset Spot) (sub : s ⊆ slotsHere a.g a.h)
     (C : ℚ) (pos : 0 ≤ C)
     (paid : ∑ t∈S,(L t).mult*(L t).d.prior ≤ C * moment H l.length) :
@@ -107,7 +106,9 @@ theorem tiltSites {I : Type} (S : Finset I) (L : I → Instance n i)
     refine sum_le_sum fun t ht => ?_
     obtain ⟨g,h,y,_⟩ := same t ht
     have u := (L t).d.pairedMass (s:=s) (by rw [g,h];exact sub)
-    rw [RawGroups.unspent,degree t ht,last t ht,y] at u
+    have degree : (code (L t).listed).degree = l.length :=
+      (GapEdges.plan (L t).d).lastLength.symm.trans (congrArg List.length (last t ht))
+    rw [RawGroups.unspent,degree,last t ht,y] at u
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left u (L t).nn
   rw [mul_assoc, mul_assoc C _ ((p:ℚ)^l.length),mul_assoc C]
@@ -161,7 +162,6 @@ theorem tilted
     (l : List Spot) (hd : l.length ≤ n)
     (last : ∀ t∈S, GapEdges.survivors ((L t).listed.map SheetMass.bare)
       (GapEdges.seen (L t).listed) = l)
-    (degree : ∀ t∈S, (code (L t).listed).degree = l.length)
     (C : ℚ) (pos : 0 ≤ C)
     (paid : ∑ t∈S,(L t).mult*(L t).d.prior ≤ C * moment H l.length) :
     ∀ (c x : ℚ), 1 ≤ c → 0 ≤ x → ∀ (Z : Scale) (b : ℕ), 0 < x^b →
@@ -198,7 +198,7 @@ theorem tilted
   refine le_trans ?_ (mul_le_mul_of_nonneg_left (Extra.envelope ho deltaNN hr l D) ha)
   rw [Extra.total,mul_sum]
   refine sum_le_sum fun s h => ?_
-  have m := Stopped.tiltSites S L H M stored p hp a same l hd last degree s (mem_powerset.mp h) C pos paid
+  have m := Stopped.tiltSites S L H M stored p hp a same l hd last s (mem_powerset.mp h) C pos paid
   rw [mul_assoc]
   refine (mul_le_mul_of_nonneg_left (Plan.markBound s hx V hv b) (mul_nonneg (factorNN hc _ _ _)
     (sum_nonneg (fun i _ => mul_nonneg (L i).nn ((L i).d.massNN _))))).trans ?_
