@@ -7170,6 +7170,7 @@ globs = [
   "Uniform2754IncompleteRankSplit",
   "Uniform2754IncompleteReturns",
   "Uniform2754IncompleteReuse",
+  "Uniform2754IncompleteRoleChord",
   "Uniform2754IncompleteRoleCounts",
   "Uniform2754IncompleteRootGrid",
   "Uniform2754IncompleteRowsSound",
