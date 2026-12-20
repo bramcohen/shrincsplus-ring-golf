@@ -62,62 +62,61 @@ theorem Dn_eq : Dn = (Cc : ℚ≥0) * 2 ^ FT := by
 
 section Group
 
-variable (B : Block) (hcap : B.cap = 29) (hret : B.ret = 2⁻¹ ^ 8) (hmerge : B.merge = true)
+variable (B : Block) (hcap : B.cap = 29) (rho : ℕ) (hrho : rho ≤ 8) (hret : B.ret = (rho : ℚ≥0) / 2 ^ 11)
+  (hmerge : B.merge = true)
   (lo hi : ℕ) (hhi : hi ≤ 29) (P : Bool → ℕ → ℕ → SPoly) (virt : ℕ → ℕ → ℚ≥0) (Vs : List (List ℕ))
   (hvs : vsOk Vs = true)
   (hv : ∀ i h, i + h ≤ 29 → virt i h * (h.factorial : ℚ≥0) ≤ (look Vs i h : ℚ≥0) * 2 ^ (11 * h) / 2 ^ FV)
-  (MTf MTt : List (List P2)) (Wr : List (List (List (List (List ℕ)))))
-  (PAg : List (List ℕ)) (wsg : List ℕ) (TPg : List (List ℕ))
-  (hword : ∀ good k n m i, k < 30 → k + n ≤ 29 → m < 16 → i ≤ k + n →
-    B.word good m k n i
-        ≤ ((List.getD (List.getD (List.getD (List.getD (List.getD Wr good.toNat []) k []) n []) m []) i 0 : ℕ)
-            : ℚ≥0) / 2 ^ FW
-      ∧ List.getD (List.getD (List.getD (List.getD (List.getD Wr good.toNat []) k []) n []) m []) i 0 < 2 ^ BW)
+  (MTf MTt : List (List P2)) (s : Cut) (Wk : Bool → List (List (List ℕ)))
+  (PAg : List (List ℕ)) (wsg : List ℕ) (TPk : List ℕ)
+  (hword : ∀ good a m i, s.k ≤ a → a ≤ 29 → m < 16 → i ≤ a →
+    B.word good m s.k (a - s.k) i ≤ (wq s.k Wk good a m i : ℚ≥0) / 2 ^ FW ∧ wq s.k Wk good a m i < 2 ^ BW)
   (hbf : ∀ a ≤ 29, ∀ m < 16, Bnd (tabAt MTf a m) (P false m a) (29 - a)
     ∧ cellsOk (hm W Bb 30) (tabAt MTf a m) = true)
   (hbt : ∀ a ≤ 29, ∀ m < 16, Bnd (tabAt MTt a m) (P true m a) (29 - a)
     ∧ cellsOk (hm W Bb 30) (tabAt MTt a m) = true)
-  (hpa : pnaDef lo hi Vs = PAg) (hpaok : paOk PAg = true) (hws : wsDef hi = wsg)
-  (htop : ∀ k < 30, topChk k MTf MTt (List.getD (List.getD Wr 0 []) k []) (List.getD (List.getD Wr 1 []) k [])
-    PAg wsg (List.getD TPg k []) = true)
+  (hpa : pnaDef rho lo hi Vs = PAg) (hpaok : paOk PAg = true) (hws : wsDef hi = wsg)
+  (htop : s.k < 30 → topChk s.k MTf MTt (Wk false) (Wk true) PAg wsg TPk = true)
 
-include hcap hret hmerge hhi hvs hv hword hbf hbt hpa hpaok hws htop in
-/-- **One penalty group on the seed is below its stored rows.** -/
-theorem group_le (s : Cut) :
+include hcap hrho hret hmerge hhi hvs hv hword hbf hbt hpa hpaok hws htop in
+/-- **One penalty group on the seed is below its stored row.**  The tables are abstract: the mask
+tables `MTf`, `MTt`, the rounded word tables `Wk` of the center count `s.k`, the packed return rows
+`PAg`, the digit weights `wsg` and the stored row `TPk` of that center count. -/
+theorem group_le :
     groupValue B (grp lo hi P) (seed virt) s
-      ≤ if s.c = 0 ∧ s.d = 0 then (dg WY (List.getD (List.getD TPg s.k []) s.a 0) s.u : ℚ≥0) / 2 ^ FT else 0 := by
+      ≤ if s.c = 0 ∧ s.d = 0 then (dg WY (List.getD TPk s.a 0) s.u : ℚ≥0) / 2 ^ FT else 0 := by
   subst hpa hws
-  refine (groupValue_seed B hcap hret hmerge lo hi P virt Vs (MTs MTf MTt) s (Wks Wr s.k) hv ?_ ?_).trans ?_
+  refine (groupValue_seed B hcap rho hret hmerge lo hi P virt Vs (MTs MTf MTt) s Wk hv ?_ ?_).trans ?_
   · intro good a m i hka ha hm hia
-    rw [wq_Wks, if_pos hka]
-    exact (hword good s.k (a - s.k) m i (by omega) (by omega) hm (by omega)).1
+    exact (hword good a m i hka ha hm hia).1
   · intro good a ha m hm
     cases good
     · exact (hbf a ha m hm).1
     · exact (hbt a ha m hm).1
   · split_ifs with hs
     · by_cases hk : s.k + s.a + s.u ≤ 29
-      · have hW : ∀ good a m i, a < 30 → m < 16 → i ≤ a → wq s.k (Wks Wr s.k) good a m i < 2 ^ BW := by
+      · have hW : ∀ good a m i, a < 30 → m < 16 → i ≤ a → wq s.k Wk good a m i < 2 ^ BW := by
           intro good a m i ha hm hia
-          rw [wq_Wks]
-          split_ifs with h
-          · exact (hword good s.k (a - s.k) m i (by omega) (by omega) hm (by omega)).2
-          · positivity
+          by_cases h : s.k ≤ a
+          · exact (hword good a m i h (by omega) hm hia).2
+          · unfold wq
+            rw [getD_replicate_append, if_neg h]
+            simp
         have hM : ∀ good, ∀ a ≤ 29, ∀ m < 16,
             cellsOk (hm W Bb 30) (tabAt (MTs MTf MTt good) a m) = true := by
           intro good a ha m hm
           cases good
           · exact (hbf a ha m hm).2
           · exact (hbt a ha m hm).2
-        have h1 := KN_le lo hi s.k Vs (MTs MTf MTt) (Wks Wr s.k) hhi (vsOk_spec Vs hvs) hW hpaok hM s.a s.u
-        have h2 := rows_spec s.k hi hhi (Tk s.k (MTs MTf MTt) (Wks Wr s.k) (pnaDef lo hi Vs))
-          (List.getD TPg s.k []) (htop s.k (by omega)) s.a s.u hk
+        have h1 := KN_le rho lo hi s.k Vs (MTs MTf MTt) Wk hrho hhi (vsOk_spec Vs hvs) hW hpaok hM s.a s.u
+        have h2 := rows_spec s.k hi hhi (Tk s.k (MTs MTf MTt) Wk (pnaDef rho lo hi Vs))
+          TPk (htop (by omega)) s.a s.u hk
         have h3 := h1.trans h2
         have hD : (0 : ℚ≥0) < Dn := by rw [Dn_eq]; unfold Cc; positivity
         rw [div_le_div_iff₀ hD (by positivity), Dn_eq, ← mul_assoc]
         gcongr
         exact_mod_cast h3
-      · rw [KN_zero lo hi s.k Vs (MTs MTf MTt) (Wks Wr s.k) s.a s.u (by omega)]
+      · rw [KN_zero rho lo hi s.k Vs (MTs MTf MTt) Wk s.a s.u (by omega)]
         simp
     · exact le_rfl
 
@@ -128,17 +127,20 @@ end Group
 open IncompleteTop32Data
 
 /-- The rounded word table against the word table of the cut-32 block. -/
-theorem word32 (gs : List Group) (good : Bool) (k n m i : ℕ) (hk : k < 30) (hn : k + n ≤ 29) (hm : m < 16)
-    (hi : i ≤ k + n) :
-    (block32 29 gs).word good m k n i
-        ≤ ((List.getD (List.getD (List.getD (List.getD (List.getD IncompleteWordRound32.Wr good.toNat []) k [])
-            n []) m []) i 0 : ℕ) : ℚ≥0) / 2 ^ FW
-      ∧ List.getD (List.getD (List.getD (List.getD (List.getD IncompleteWordRound32.Wr good.toNat []) k [])
-            n []) m []) i 0 < 2 ^ BW := by
+theorem word32 (gs : List Group) (k : ℕ) (hk : k < 30) (good : Bool) (a m i : ℕ) (hka : k ≤ a) (ha : a ≤ 29)
+    (hm : m < 16) (hi : i ≤ a) :
+    (block32 29 gs).word good m k (a - k) i
+        ≤ (wq k (Wks IncompleteWordRound32.Wr k) good a m i : ℚ≥0) / 2 ^ FW
+      ∧ wq k (Wks IncompleteWordRound32.Wr k) good a m i < 2 ^ BW := by
   obtain ⟨h1, h2⟩ := IncompleteWordRound.wrChk_spec spec32 (2 ^ 560) 112 118 IncompleteWords32.W good k _
-    (IncompleteWordRound32.wr_all good k hk) n hn m hm i hi
-  rw [IncompleteWordsBlock.block32_word 29 gs good m k n i hm hn, FW_eq, BW_eq]
+    (IncompleteWordRound32.wr_all good k hk) (a - k) (by omega) m hm i (by omega)
+  rw [IncompleteWordsBlock.block32_word 29 gs good m k (a - k) i hm (by omega), wq_Wks, if_pos hka, FW_eq, BW_eq]
   exact ⟨IncompleteWordRound.wr_le spec32 (by decide) _ _ _ _ _ _ _ _ _ h1, h2⟩
+
+theorem ret32 (gs : List Group) : (block32 29 gs).ret = ((8 : ℕ) : ℚ≥0) / 2 ^ 11 := by
+  show (2⁻¹ : ℚ≥0) ^ 8 = ((8 : ℕ) : ℚ≥0) / 2 ^ 11
+  rw [inv_pow, eq_div_iff (by positivity), inv_mul_eq_div, div_eq_iff (by positivity)]
+  norm_num
 
 /-- The stored row of group `g` at the state `s`. -/
 noncomputable def row (g : ℕ) (s : Cut) : ℕ := List.getD (List.getD (List.getD TP g []) s.k []) s.a 0
@@ -168,10 +170,11 @@ include hc hv in
 /-- **The cut-32 step.**  One cut-32 block on the seed is below the stored vector. -/
 theorem step32 : Vle (kernel (block32 29 (groups capf 32 28 29)) (seed virt)) Top32 := by
   intro s
-  have g0 := group_le (block32 29 (groups capf 32 28 29)) rfl rfl rfl 0 5 (by omega) (P32 capf 3) virt Vs
-    vs_ok hv IncompleteMaskB32P3G0.MT IncompleteMaskB32P3G1.MT IncompleteWordRound32.Wr
-    (List.getD PA 0 []) (List.getD WS 0 []) (List.getD TP 0 [])
-    (fun good k n m i hk hn hm hi => word32 _ good k n m i hk hn hm hi)
+  have g0 := group_le (block32 29 (groups capf 32 28 29)) rfl 8 (by omega) (ret32 _) rfl 0 5 (by omega)
+    (P32 capf 3) virt Vs vs_ok hv IncompleteMaskB32P3G0.MT IncompleteMaskB32P3G1.MT s
+    (Wks IncompleteWordRound32.Wr s.k) (List.getD PA 0 []) (List.getD WS 0 [])
+    (List.getD (List.getD TP 0 []) s.k [])
+    (fun good a m i hka ha hm hi => word32 _ s.k (by omega) good a m i hka ha hm hi)
     (fun a ha m hm => by
       have := IncompleteMaskB32P3G0.bnd capf hc a ha m hm
       simp only [Nat.cast_ofNat] at this
@@ -180,11 +183,12 @@ theorem step32 : Vle (kernel (block32 29 (groups capf 32 28 29)) (seed virt)) To
       have := IncompleteMaskB32P3G1.bnd capf hc a ha m hm
       simp only [Nat.cast_ofNat] at this
       exact this)
-    pa_0 paok_0 ws_0 IncompleteTop32G0.top_all s
-  have g1 := group_le (block32 29 (groups capf 32 28 29)) rfl rfl rfl 6 12 (by omega) (P32 capf 8) virt Vs
-    vs_ok hv IncompleteMaskB32P8G0.MT IncompleteMaskB32P8G1.MT IncompleteWordRound32.Wr
-    (List.getD PA 1 []) (List.getD WS 1 []) (List.getD TP 1 [])
-    (fun good k n m i hk hn hm hi => word32 _ good k n m i hk hn hm hi)
+    pa_0 paok_0 ws_0 (fun hk => IncompleteTop32G0.top_all s.k hk)
+  have g1 := group_le (block32 29 (groups capf 32 28 29)) rfl 8 (by omega) (ret32 _) rfl 6 12 (by omega)
+    (P32 capf 8) virt Vs vs_ok hv IncompleteMaskB32P8G0.MT IncompleteMaskB32P8G1.MT s
+    (Wks IncompleteWordRound32.Wr s.k) (List.getD PA 1 []) (List.getD WS 1 [])
+    (List.getD (List.getD TP 1 []) s.k [])
+    (fun good a m i hka ha hm hi => word32 _ s.k (by omega) good a m i hka ha hm hi)
     (fun a ha m hm => by
       have := IncompleteMaskB32P8G0.bnd capf hc a ha m hm
       simp only [Nat.cast_ofNat] at this
@@ -193,11 +197,12 @@ theorem step32 : Vle (kernel (block32 29 (groups capf 32 28 29)) (seed virt)) To
       have := IncompleteMaskB32P8G1.bnd capf hc a ha m hm
       simp only [Nat.cast_ofNat] at this
       exact this)
-    pa_1 paok_1 ws_1 IncompleteTop32G1.top_all s
-  have g2 := group_le (block32 29 (groups capf 32 28 29)) rfl rfl rfl 13 29 (by omega) (P32 capf 15) virt Vs
-    vs_ok hv IncompleteMaskB32P15G0.MT IncompleteMaskB32P15G1.MT IncompleteWordRound32.Wr
-    (List.getD PA 2 []) (List.getD WS 2 []) (List.getD TP 2 [])
-    (fun good k n m i hk hn hm hi => word32 _ good k n m i hk hn hm hi)
+    pa_1 paok_1 ws_1 (fun hk => IncompleteTop32G1.top_all s.k hk)
+  have g2 := group_le (block32 29 (groups capf 32 28 29)) rfl 8 (by omega) (ret32 _) rfl 13 29 (by omega)
+    (P32 capf 15) virt Vs vs_ok hv IncompleteMaskB32P15G0.MT IncompleteMaskB32P15G1.MT s
+    (Wks IncompleteWordRound32.Wr s.k) (List.getD PA 2 []) (List.getD WS 2 [])
+    (List.getD (List.getD TP 2 []) s.k [])
+    (fun good a m i hka ha hm hi => word32 _ s.k (by omega) good a m i hka ha hm hi)
     (fun a ha m hm => by
       have := IncompleteMaskB32P15G0.bnd capf hc a ha m hm
       simp only [Nat.cast_ofNat] at this
@@ -206,7 +211,7 @@ theorem step32 : Vle (kernel (block32 29 (groups capf 32 28 29)) (seed virt)) To
       have := IncompleteMaskB32P15G1.bnd capf hc a ha m hm
       simp only [Nat.cast_ofNat] at this
       exact this)
-    pa_2 paok_2 ws_2 IncompleteTop32G2.top_all s
+    pa_2 paok_2 ws_2 (fun hk => IncompleteTop32G2.top_all s.k hk)
   rw [← groupOf_eq capf 0 5 (by omega)] at g0
   rw [← groupOf_eq capf 6 12 (by omega)] at g1
   rw [← groupOf_eq capf 13 29 (by omega)] at g2

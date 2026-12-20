@@ -62,14 +62,14 @@ set_option maxRecDepth 100000 in
 theorem vs_ok : vsOk Vs = true := by decide +kernel
 
 set_option maxRecDepth 1000000 in
-noncomputable def PA : List (List (List ℕ)) := eval% [pnaDef 0 5 Vs, pnaDef 6 12 Vs, pnaDef 13 29 Vs]
+noncomputable def PA : List (List (List ℕ)) := eval% [pnaDef 8 0 5 Vs, pnaDef 8 6 12 Vs, pnaDef 8 13 29 Vs]
 
 set_option maxRecDepth 100000 in
-theorem pa_0 : pnaDef 0 5 Vs = PA.getD 0 [] := by decide +kernel
+theorem pa_0 : pnaDef 8 0 5 Vs = PA.getD 0 [] := by decide +kernel
 set_option maxRecDepth 100000 in
-theorem pa_1 : pnaDef 6 12 Vs = PA.getD 1 [] := by decide +kernel
+theorem pa_1 : pnaDef 8 6 12 Vs = PA.getD 1 [] := by decide +kernel
 set_option maxRecDepth 100000 in
-theorem pa_2 : pnaDef 13 29 Vs = PA.getD 2 [] := by decide +kernel
+theorem pa_2 : pnaDef 8 13 29 Vs = PA.getD 2 [] := by decide +kernel
 set_option maxRecDepth 100000 in
 theorem paok_0 : paOk (PA.getD 0 []) = true := by decide +kernel
 set_option maxRecDepth 100000 in
@@ -92,8 +92,8 @@ set_option maxRecDepth 10000000 in
 noncomputable def TP : List (List (List ℕ)) := eval% (
   let Wr := wrGenAll spec32 (2 ^ 560) 112
     (combineAll (allBlocksA spec32 (2 ^ 560) 29 rows32 158) (allBlocksB spec32 (2 ^ 560) 29 rows32 158))
-  [topGenG 0 5 Vs (genAll 32 3 false).2 (genAll 32 3 true).2 Wr,
-   topGenG 6 12 Vs (genAll 32 8 false).2 (genAll 32 8 true).2 Wr,
-   topGenG 13 29 Vs (genAll 32 15 false).2 (genAll 32 15 true).2 Wr])
+  [topGenG 8 0 5 Vs (genAll 32 3 false).2 (genAll 32 3 true).2 Wr,
+   topGenG 8 6 12 Vs (genAll 32 8 false).2 (genAll 32 8 true).2 Wr,
+   topGenG 8 13 29 Vs (genAll 32 15 false).2 (genAll 32 15 true).2 Wr])
 
 end Uniform2754.IncompleteTop32Data
