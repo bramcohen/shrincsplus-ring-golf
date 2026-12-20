@@ -4,7 +4,7 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 
 ## Proofs
 
-* [ForestBill](../src/Uniform2754IncompleteForestBill.lean) proves `paidOfCovers`. For each served length, an explicit forest must cover each secondary size by its list of terms. The area alternative covers the run directly. Each term needs weighted boxes with total weight at least one on the event. The cut case needs visibility, a coefficient bound for each degree other than one, and `FixedSets`. The path case needs a degree-zero mass bound and a probability bound per box.
+* [ForestBill](../src/Uniform2754IncompleteForestBill.lean) proves `paidOfCovers`. For each served length, an explicit forest must cover each secondary size by its list of terms. The area alternative covers the run directly. Each term needs weighted boxes with total weight at least one on the event. The cut case needs visibility, a coefficient bound for each degree other than one, and `PaysCut`. The terminal comparison `FixedSets` implies `PaysCut` by [paysOfFixed](../src/Uniform2754IncompletePrefixBill.lean). The path case needs a degree-zero mass bound and a probability bound per box.
 * [CutDot](../src/Uniform2754IncompleteCutDot.lean) bounds a regular event with held history by a dot product. [RoleChord](../src/Uniform2754IncompleteRoleChord.lean) reduces the suffix estimate to a bound for each marked subset and selected set. [GuardFixed](../src/Uniform2754IncompleteGuardFixed.lean) supplies this comparison at cut 44 given the guard scalar inequalities and size bounds.
 * At 36 and 40, [TerminalRaw](../src/Uniform2754IncompleteTerminalRaw.lean) proves `fixedOfRaw` for allowed cuts and at most 28 labels. This step uses the intermediate comparison `Raw`. For r marked labels in a selected set of size h the direct bill is the end fold at state (0,h,r), multiplied by r! (h−r)! / 2^(11h). The fold uses node zero of [rates](../src/Uniform2754IncompleteTerminalCurve.lean). The interpolation proof propagates the scalar inequalities through both orders of the word and repair stages.
 * [TerminalChoices](../src/Uniform2754IncompleteTerminalChoices.lean) gives a menu for each ordinary contact. An initial center has remaining bit mass at most one. Each specified arrival time and type has mass at most one half. [TerminalMarker](../src/Uniform2754IncompleteTerminalMarker.lean) gives mass at most one for a specified repair marker.
@@ -32,6 +32,12 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 
 ### Wave cuts 28 and 32
 
+[WaveBoxes](../src/Uniform2754IncompleteWaveBoxes.lean) proves `Book.paysCut`. This is the interface for fractional choices. For every regular draw the total weight over all compatible offers must reach one. The set of owners can change from one offer to another. The proof uses [WaveOffer](../src/Uniform2754IncompleteWaveOffer.lean) to split off the future rank law and [WavePhysical](../src/Uniform2754IncompleteWavePhysical.lean) to sum across owner sets. For each fixed S and L, `Book.paid` asks for the unmarked bill described below. This avoids requiring every fractional choice to use every owner of an essential set.
+
+[WaveMarks](../src/Uniform2754IncompleteWaveMarks.lean) constructs one selection rule per slot independent of the available counts. Its polynomial equals the price returned by the solver. The total selected weight reaches one for every feasible inventory. [WaveSplit](../src/Uniform2754IncompleteWaveSplit.lean) combines prices over actual subsets of early and late names, including the dependence of the next slot on earlier counts. [WaveDepart](../src/Uniform2754IncompleteWaveDepart.lean) sums ordinary return choices.
+
+#### Alternative with fixed owners
+
 [WaveCover](../src/Uniform2754IncompleteWaveCover.lean) proves `fixedOfAllocation` for an allowed early cut with at most 28 labels, monotone upper roots and the scalar checks below. The remaining physical task is to build an `Allocation` for each nonempty selected set S. For a shape e, its selection probability may be split across several late sets L ⊆ S. Each label of L must have first lag at least four. With I = |S|−|L| and J = |L|, the sum for L of the allocated weights times target and helper bit probabilities must be at most I! J! times the sum of the exact fold divided by k! over states with k+a = I and u+c+d = J.
 
 * [WaveCharge](../src/Uniform2754IncompleteWaveCharge.lean) bounds the site and marker products by charging offsets zero and four. The allocation is independent of the marked subset.
@@ -44,7 +50,7 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 
 ## Open proof work
 
-Cuts 28 and 32 still need the physical construction and bound for the allocation. The prefix covers, their degree bounds, and the path estimate also remain open.
+Cuts 28 and 32 still need a physical construction of the weighted offers, the pointwise cover and the unmarked bill for each S and L. The prefix covers, their degree bounds, and the path estimate also remain open.
 
 ## Deferred data checks
 

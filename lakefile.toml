@@ -7558,6 +7558,7 @@ globs = [
   "Uniform2754IncompleteWaveAverage",
   "Uniform2754IncompleteWaveBlock",
   "Uniform2754IncompleteWaveBook",
+  "Uniform2754IncompleteWaveBoxes",
   "Uniform2754IncompleteWaveChain",
   "Uniform2754IncompleteWaveCharge",
   "Uniform2754IncompleteWaveColumns",

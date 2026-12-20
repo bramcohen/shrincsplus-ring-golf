@@ -17,7 +17,7 @@ def Covered (A : Row t) (k : Fin 3) (v : Term t) (C : ℚ)
   ∃ (m : ℕ) (X : Fin m → OrbitLimits.Suffix.AnyCut.Box q),
     (∀ z, E z → 1 ≤ ∑ i, ((X i).weight : ℚ) * Masks.ind ((X i).hits k t z)) ∧
     match v.route with
-    | .cut B => FixedSets A k q B ∧ (∀ i, Visible k t B (X i)) ∧
+    | .cut B => PaysCut A k q B ∧ (∀ i, Visible k t B (X i)) ∧
         ∀ r ≤ q, r ≠ 1 → ∑ i, (X i).mass k t * marksAt A.roots (X i).D r ≤ C * (v.marks r : ℚ)
     | .path => (∑ i, (X i).mass k t) ≤ C * (v.marks 0 : ℚ) ∧
         ∀ i, ((X i).weight : ℚ) * probability ((X i).hits k t) ≤
@@ -30,7 +30,7 @@ theorem Covered.bound {A : Row t} {v : Term t} {C : ℚ} {E : Bucket q × Ticket
   cases eq : v.route with
   | cut B =>
     rw [eq] at law
-    exact billOfBoxes A v eq lo hi law.1 X law.2.1 E C cov law.2.2
+    exact billWithCut A v eq lo hi law.1 X law.2.1 E C cov law.2.2
   | path =>
     rw [eq] at law
     refine (weightedCover E (fun i => (X i).hits k t) (fun i => (X i).weight) cov).trans ?_

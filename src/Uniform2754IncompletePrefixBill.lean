@@ -55,8 +55,17 @@ theorem weightedCover {Ω ι : Type} [Fintype Ω] [Fintype ι] (E : Ω → Prop)
   rw [show Masks.ind (E z) = 0 from if_neg h]
   exact sum_nonneg fun i _ => by unfold Masks.ind; split <;> positivity
 
-theorem billOfBoxes (A : Row t) (v : Term t) (route : v.route = .cut B)
-    (lo : 4 ≤ n) (hi : n ≤ 28) (fixed : FixedSets A k n B)
+def PaysCut (A : Row t) (k : Fin 3) (n B : ℕ) :=
+  Route.allowed t (.cut B) → 4 ≤ n → n ≤ 28 → ∀ X : Box n, Visible k t B X →
+    probability (X.hits k t) ≤ probability X.Q * probability (X.helpers k t) * cutDot A B X.D
+
+theorem paysOfFixed (A : Row t) (fixed : FixedSets A k n B) : PaysCut A k n B := by
+  intro allowed lo hi X h
+  exact physicalDot (f:=X.f) (g:=X.g) A X.D (rolesFromSets A k B hi fixed)
+    allowed lo hi h.vis h.time h.hj h.ex h.target h.helpers
+
+theorem billWithCut (A : Row t) (v : Term t) (route : v.route = .cut B)
+    (lo : 4 ≤ n) (hi : n ≤ 28) (paid : PaysCut A k n B)
     {ι : Type} [Fintype ι] (X : ι → Box n) (vis : ∀ i, Visible k t B (X i))
     (E : Bucket n × Ticket → Prop) (C : ℚ)
     (cover : ∀ z, E z → 1 ≤ ∑ i, ((X i).weight : ℚ) * Masks.ind ((X i).hits k t z))
@@ -69,8 +78,7 @@ theorem billOfBoxes (A : Row t) (v : Term t) (route : v.route = .cut B)
   refine le_trans (b:=∑ i, (X i).mass k t * cutDot A B (X i).D) (sum_le_sum ?_) ?_
   · intro i _
     have h := vis i
-    have r := physicalDot (f:=(X i).f) (g:=(X i).g) A (X i).D
-      (rolesFromSets A k B hi fixed) allowed lo hi h.vis h.time h.hj h.ex h.target h.helpers
+    have r := paid allowed lo hi (X i) h
     refine (mul_le_mul_of_nonneg_left r (by positivity : 0 ≤ ((X i).weight : ℚ))).trans ?_
     unfold Box.mass Box.helpers
     exact le_of_eq (by ring)
@@ -87,6 +95,17 @@ theorem billOfBoxes (A : Row t) (v : Term t) (route : v.route = .cut B)
   rw [← mul_sum,mul_left_comm C]
   exact mul_le_mul_of_nonneg_left (prices r (Nat.le_of_lt_succ (mem_range.mp hr)) one) (by positivity)
 
+theorem billOfBoxes (A : Row t) (v : Term t) (route : v.route = .cut B)
+    (lo : 4 ≤ n) (hi : n ≤ 28) (fixed : FixedSets A k n B)
+    {ι : Type} [Fintype ι] (X : ι → Box n) (vis : ∀ i, Visible k t B (X i))
+    (E : Bucket n × Ticket → Prop) (C : ℚ)
+    (cover : ∀ z, E z → 1 ≤ ∑ i, ((X i).weight : ℚ) * Masks.ind ((X i).hits k t z))
+    (prices : ∀ r ≤ n, r ≠ 1 → ∑ i, (X i).mass k t * marksAt A.roots (X i).D r ≤
+      C * (v.marks r : ℚ)) :
+    probability E ≤ C * (A.dot n v : ℚ) := by
+  exact billWithCut A v route lo hi (paysOfFixed A fixed) X vis E C cover prices
+
+#print axioms billWithCut
 #print axioms billOfBoxes
 end AnyCut
 end Suffix
