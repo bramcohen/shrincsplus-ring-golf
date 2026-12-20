@@ -164,9 +164,19 @@ This alternative is independent of `paysWave`.
 * [PathDual](../src/Uniform2754IncompletePathDual.lean) and [PathDiscount](../src/Uniform2754IncompletePathDiscount.lean) charge a discount m across eleven turns. A layer with width M and at most C reachable terminal sites adds at most max(0, m−qM) C to the price. [PathSpan](../src/Uniform2754IncompletePathSpan.lean) bounds the terminal contribution by 2m + e(W−m), where W is the final width, m ≤ W and e bounds the terminal count. Shorter intervals take m = 0.
 * [PathScreen](../src/Uniform2754IncompletePathScreen.lean), [PathScan](../src/Uniform2754IncompletePathScan.lean) and [PathBook](../src/Uniform2754IncompletePathBook.lean) use those prices to rule out intervals of site counts. Each row checks both the present and predecessor bound. [PathWindow](../src/Uniform2754IncompletePathWindow.lean) uses only later rows to price the terminal windows.
 
+### Weighted prefix covers
+
+[PrefixRows](../src/Uniform2754IncompletePrefixRows.lean) proves `paidOfPrefixes`. It separates the suffix checks from the two prefix cases. Explicit forests supply covers by size and term. An area row supplies one cover for the run event. [PrefixFamily](../src/Uniform2754IncompletePrefixFamily.lean) needs degree zero for a path and every degree except one for a cut.
+
+[PrefixArea](../src/Uniform2754IncompletePrefixArea.lean) proves `Stem.areaCover` given a weighted primary cover by rooted histories. [PrefixOccupancy](../src/Uniform2754IncompletePrefixOccupancy.lean) bounds the number of unpaid sites after h levels by a residual interval price, with zero unpaid at level 46. [PrefixBonus](../src/Uniform2754IncompletePrefixBonus.lean) expands the resulting area bound over subsets of spots. [PrefixBundle](../src/Uniform2754IncompletePrefixBundle.lean) covers each licensed subset by injective assignments to helpers and proves the history requirements for either suffix route from `Stem.Known`.
+
+[PrefixSum](../src/Uniform2754IncompletePrefixSum.lean) bounds the marked charge by the primary mass times a finite sum. Each subset contributes its tilt weight, the sum over injective assignments of products of helper rates, and an elementary symmetric coefficient on the subset. This uses a zero price at stamp zero in each positive required degree. [PrefixScale](../src/Uniform2754IncompletePrefixScale.lean) allows overlapping primary histories with nonnegative fractional weights.
+
+The [threshold test](../tools/incomplete_prefix_occupancy_check.py) covers 11,527 triples of helper count, date and length before the width choice. There are 11,162 nonterminal windows requiring `ResidualCheck` and 365 terminal cases. The tests do not discharge the Lean data checks.
+
 ## Open proof work
 
-The prefix covers and their degree bounds remain open. Each path box must meet the history conditions of `PathBill.Ready`.
+Construct the primary histories, prove their coverage and helper rates, and compare the area sums with the stored coefficients. Explicit forests still need their secondary cover and degree bounds.
 
 ## Deferred data checks
 
