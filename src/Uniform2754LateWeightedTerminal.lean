@@ -1,5 +1,7 @@
 import Uniform2754LatePrefixFold
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
@@ -25,7 +27,7 @@ theorem compatible_iff (r : Row) (s : State) (a h z : ℕ) (hc : compatible r s 
       z ≤ min ((r.last % 4 == 0 && s.flags.testBit 0).toNat) (a - h) := by
   simp only [compatible, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at hc
   obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hc
-  exact ⟨h1, by rw [← h1]; exact h2, by rw [← h1]; exact h3, h4⟩
+  exact ⟨h1, by rw [← h1]; simpa only [beq_iff_eq] using h2, by rw [← h1]; exact h3, h4⟩
 
 theorem pow_toNat (H : ℚ) (b : Bool) : H ^ b.toNat = if b then H else 1 := by
   cases b <;> simp
