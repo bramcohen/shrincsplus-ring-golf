@@ -6497,6 +6497,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdChainRun",
   "Uniform2754HighSourceOrderedEventOrdConv",
   "Uniform2754HighSourceOrderedEventOrdCorePartition",
+  "Uniform2754HighSourceOrderedEventOrdCoreShared",
   "Uniform2754HighSourceOrderedEventOrdCutForced",
   "Uniform2754HighSourceOrderedEventOrdCutSmall",
   "Uniform2754HighSourceOrderedEventOrdCutZero",
