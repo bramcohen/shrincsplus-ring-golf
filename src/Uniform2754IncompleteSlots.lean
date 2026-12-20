@@ -23,8 +23,9 @@ alternatives is a valid upper bound is an input of the argument, not proved here
 
 Since then `marks` is evaluated by theorem at load 28: `IncompleteSlotMarks28.marks_data` gives it at
 every slot root of cuts 28 and 32 (penalties 3, 8, 15) as kernel-checked data, for any capacity
-function that agrees with `deep_shapes.cap` where the slots read it.  `slot`, `maskPoly` and the
-groups below are not evaluated yet.
+function that agrees with `deep_shapes.cap` where the slots read it, and
+`IncompleteMaskData.mask_bnd` (with the twelve modules `Uniform2754IncompleteMaskB{b}P{pen}G{good}`)
+bounds `slot` and `maskPoly` at load 28 by kernel-checked tables, as the groups below read them.
 
 The pure definitions (`solve` to `slotsOf`) are in `Uniform2754IncompleteSolve`, same namespace;
 this file adds the penalty groups of the fold.
