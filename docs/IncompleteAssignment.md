@@ -184,9 +184,17 @@ The [threshold test](../tools/incomplete_prefix_occupancy_check.py) covers 11,52
 
 [PrefixTerm](../src/Uniform2754IncompletePrefixTerm.lean) proves `PrimaryCover.term`. The primary bound applies to each spot set separately after summing histories and injective assignments. The marker check compares the recurrence with the term's stored coefficient for each required degree. These are separate inputs. The recurrence proof does not certify the generated marker tables. [PrefixExtract](../src/Uniform2754IncompletePrefixExtract.lean) also proves a coefficient bound at nonnegative prices for the area calculation, including the constant term at price zero.
 
+### Prices for secondary assignments
+
+[PrefixPinned](../src/Uniform2754IncompletePrefixPinned.lean) proves `Stem.pinnedRates` from an exposure date per helper. At a possible hit one can pay for up to eleven fresh bits, or use the last known site. [PrefixWords](../src/Uniform2754IncompletePrefixWords.lean) bounds the number of hits by exchanging the following bit window with an arbitrary word. [PrefixResidues](../src/Uniform2754IncompletePrefixResidues.lean) counts complete turns around the ring and allows one further hit if the offset falls within the remainder. Impossible hits can have price zero. [PrefixLatest](../src/Uniform2754IncompletePrefixLatest.lean) supplies the exposure date and site agreement for each helper named by the primary marks, even when a name occurs more than once.
+
+[PrefixConsume](../src/Uniform2754IncompletePrefixConsume.lean) splits the injective assignment sum according to whether a specified helper is used and at which spot. [PrefixRoll](../src/Uniform2754IncompletePrefixRoll.lean) removes the reused helpers one at a time. A bound on the remaining assignments supplies the base case. [PrefixFresh](../src/Uniform2754IncompletePrefixFresh.lean) provides one such bound by allowing independent assignments.
+
+[PrefixEnvelope](../src/Uniform2754IncompletePrefixEnvelope.lean) combines coefficient extraction with the reuse product, dividing out the fresh factor at a reused spot. [PrefixQuote](../src/Uniform2754IncompletePrefixQuote.lean) proves `PrimaryCover.quoted` for a chosen extraction price at each required degree. The price may be zero at degree zero. The [product test](../tools/incomplete_prefix_invoice_check.py) covers 350 small marked assignment bills.
+
 ## Open proof work
 
-Construct the primary histories, prove their coverage and helper rates, bound the weighted columns for each explicit group, and compare the area sums with the stored coefficients. Supply the forest index maps and the marker coefficient checks.
+Construct the primary histories, prove their coverage and initial exposure conditions, and compare the weighted columns and area products with the stored prices. Supply the forest index maps and the marker coefficient checks.
 
 ## Deferred data checks
 
