@@ -35,7 +35,7 @@ theorem den_pos (t i : ℕ) : 0 < ((rows h).den t i : ℝ) := by
   unfold Rows.den
   split <;> push_cast <;> positivity
 
-theorem e_bounds {t : ℕ} (hl : 2 ≤ t) (ht : t ≤ 41) (x : Z) :
+theorem e_bounds_through {t : ℕ} (hl : 2 ≤ t) (ht : t ≤ 45) (x : Z) :
     0 ≤ Forest.eF param b t x ∧
     Forest.eF param b t x ≤ ((rows h).num t x.val : ℝ) / ((rows h).den t x.val : ℝ) := by
   have hp := (rates (t:=t-1) (by omega)).1
@@ -73,6 +73,11 @@ theorem e_bounds {t : ℕ} (hl : 2 ≤ t) (ht : t ≤ 41) (x : Z) :
     rw [ratio_eq] at H
     rw [Rows.num,if_neg (by simpa using hr),if_neg hearly,Rows.den,if_neg hearly,pp_r]
     exact H
+
+theorem e_bounds {t : ℕ} (hl : 2 ≤ t) (ht : t ≤ 41) (x : Z) :
+    0 ≤ Forest.eF param b t x ∧
+    Forest.eF param b t x ≤ ((rows h).num t x.val : ℝ) / ((rows h).den t x.val : ℝ) :=
+  e_bounds_through h hl (by omega) x
 
 #print axioms e_bounds
 end
