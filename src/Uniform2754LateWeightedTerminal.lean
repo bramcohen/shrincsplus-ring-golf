@@ -109,7 +109,7 @@ theorem core {I : Type} (S : Finset I) (a h z : I → ℕ) (w : I → ℚ)
       = ∑ i ∈ S.filter P, w i := e1
     _ ≤ ∑ i ∈ S.filter P, (C * U ^ n) * (H ^ h i * Z ^ z i) := sum_le_sum hb
     _ = ∑ t ∈ (S.filter P).image (fun i => (h i, z i)), (C * U ^ n) * (H ^ t.1 * Z ^ t.2) :=
-        (sum_image hinj).symm
+        (sum_image (f := fun t : ℕ × ℕ => (C * U ^ n) * (H ^ t.1 * Z ^ t.2)) hinj).symm
     _ ≤ ∑ t ∈ Icc (min n (X.toNat + Y.toNat + (if E then W.toNat else 0)))
           (min n (X.toNat + Y.toNat + W.toNat)) ×ˢ range (B.toNat + 1),
           (C * U ^ n) * (H ^ t.1 * Z ^ t.2) := by
