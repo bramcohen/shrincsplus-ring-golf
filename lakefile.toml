@@ -7799,6 +7799,7 @@ globs = [
   "Uniform2754LateAliveRecord",
   "Uniform2754LateBlockFold",
   "Uniform2754LatePrefixInitial",
+  "Uniform2754LatePrefixPairPrice",
   "Uniform2754LatePrefixParents",
   "Uniform2754LatePrefixRankPrice",
   "Uniform2754LatePrefixRankStrip",

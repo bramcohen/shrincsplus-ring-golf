@@ -51,6 +51,53 @@ theorem pairDistinct (s : Site) {u v : Site} (off : u ≠ s)
   rw [← e] at q
   exact off (pairParent (b:=false) p q)
 
+/-- The previous slot's two Immediate parents sit at the sibling plus
+1024 or 1025. Here the reference site is the target child. -/
+theorem pendingLift (w : Path) (t : ℕ) {u : Site} (b : Bool)
+    (off : u ≠ Sibling w t) (p : Pair u (Alias29.step (Sibling w t) b)) :
+    shifted (w.site (t+1)) u (1025 - 2*(w.dir t).toNat + b.toNat) := by
+  have h := otherLift off p
+  rw [w.follows]
+  unfold shifted Geometry.same
+  unfold Geometry.same Sibling at h
+  simp only [Alias29.step] at h ⊢
+  cases bit : w.dir t <;> simp [bit] at h ⊢ <;> omega
+
+theorem pendingDifferent (w : Path) (t : ℕ) {u : Site} (b : Bool)
+    (off : u ≠ Sibling w t) (p : Pair u (Alias29.step (Sibling w t) b)) :
+    u ≠ w.site (t+1) := by
+  intro e
+  have h := pendingLift w t b off p
+  rw [e] at h
+  unfold shifted Geometry.same at h
+  cases a : w.dir t <;> cases b <;> simp [a] at h <;> omega
+
+/-- On the opposite target turn neither pending lane can give direct service. -/
+theorem pendingBlocked (w : Path) (t : ℕ) {u : Site} (b : Bool)
+    (off : u ≠ Sibling w t) (p : Pair u (Alias29.step (Sibling w t) b))
+    (turn : w.dir (t+1) = !(w.dir t)) : ¬Pair u (Sibling w (t+1)) := by
+  intro serve
+  have q := otherLift (pendingDifferent w t b off p) (b:=!(w.dir (t+1))) serve
+  have h := pendingLift w t b off p
+  rw [turn, Bool.not_not] at q
+  unfold shifted Geometry.same at h
+  unfold Geometry.same at q
+  cases a : w.dir t <;> cases b <;> simp [a] at h q <;> omega
+
+/-- Signed child displacement after the pending pair's direction bits. -/
+theorem pendingChild (w y : Path) (t : ℕ) (b : Bool)
+    (off : y.site (t+1) ≠ Sibling w t)
+    (p : Pair (y.site (t+1)) (Alias29.step (Sibling w t) b)) :
+    shifted (w.site (t+2)) (y.site (t+2))
+      (1 - 4*(w.dir t).toNat + 2*b.toNat + (y.dir (t+1)).toNat - (w.dir (t+1)).toNat) := by
+  have h := pendingLift w t b off p
+  rw [show t+2=t+1+1 from rfl,w.follows,y.follows]
+  unfold shifted Geometry.same at h ⊢
+  simp only [Alias29.step]
+  omega
+
+#print axioms pendingBlocked
+#print axioms pendingChild
 #print axioms alternateDistance
 #print axioms pairDistance
 #print axioms pairDistinct
