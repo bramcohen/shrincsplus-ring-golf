@@ -6478,6 +6478,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdCycGas",
   "Uniform2754HighSourceOrderedEventOrdCycRead",
   "Uniform2754HighSourceOrderedEventOrdCycRead2",
+  "Uniform2754HighSourceOrderedEventOrdCycRead3",
   "Uniform2754HighSourceOrderedEventOrdCycRot",
   "Uniform2754HighSourceOrderedEventOrdDescCC",
   "Uniform2754HighSourceOrderedEventOrdDescSetCard",
