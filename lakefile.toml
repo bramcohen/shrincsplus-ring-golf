@@ -7090,6 +7090,7 @@ globs = [
   "Uniform2754IncompleteCollapse",
   "Uniform2754IncompleteCollapseTop",
   "Uniform2754IncompleteEndFold",
+  "Uniform2754IncompleteEndWord",
   "Uniform2754IncompleteEntry28",
   "Uniform2754IncompleteEntry28Data",
   "Uniform2754IncompleteEntry28G0",
