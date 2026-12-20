@@ -1,5 +1,5 @@
 import Uniform2754HighSourceExchange
--- amine-s1, CH37. DRAFT, UNTESTED (not built). Task (A) from the early-join review: the suffix of `sides` is monotone in the helper set.
+-- DRAFT, UNTESTED (not built). Task (A) from the early-join review: the suffix of `sides` is monotone in the helper set.
 -- `First` is NOT monotone (it carries "not Direct, not Immediate" on day i), so only `suffix` is stated; `sides` is not.
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
 open Contacts Finset Batch Paired
