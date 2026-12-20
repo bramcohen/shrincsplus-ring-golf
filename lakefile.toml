@@ -7798,6 +7798,8 @@ globs = [
   "Uniform2754LateAliveProfile",
   "Uniform2754LateAliveRecord",
   "Uniform2754LateBlockFold",
+  "Uniform2754LatePrefixRankPrice",
+  "Uniform2754LatePrefixRanks",
   "Uniform2754LateProjectedReduce",
   "Uniform2754LateRateBank",
   "Uniform2754LateRateBankShape",
