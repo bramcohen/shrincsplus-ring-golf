@@ -1,4 +1,6 @@
 import Uniform2754HighSourceOrderedEventOrdCycGas
+import Mathlib.Algebra.Group.Fin.Basic
+import Mathlib.Tactic.Abel
 /-!
 Rotation of the cyclic run gas (amine).  Built and axiom-checked (standard axioms only).  No `sorry`.  Additive, new names.
 Imports `OrdCycGas`; third piece of A4.
