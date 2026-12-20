@@ -25,15 +25,15 @@ private theorem numeric (u m v k d : ℕ) (hd : 0 < (d:ℝ)) :
   refine le_trans ?_ (div_le_div_of_nonneg_right hh (by norm_num : (0:ℝ) ≤ 1000000000000))
   exact le_of_eq (by field_simp; ring)
 
-theorem orphanN_le (i : Fin 31) (x : Coord) :
-    Forest.orph param b (i.val+11) x *
-      (1+Forest.bb param (i.val+11)) * (kapF i.succ : ℝ) ≤
-    (units ((rows h).orphanN (i.val+11) x.val) : ℝ) := by
-  let t := i.val+11
+theorem orphanN_le (i : Fin 32) (x : Coord) :
+    Forest.orph param b (i.val+10) x *
+      (1+Forest.bb param (i.val+10)) * (kapF i : ℝ) ≤
+    (units ((rows h).orphanN (i.val+10) x.val) : ℝ) := by
+  let t := i.val+10
   have h8 : 8 ≤ t := by unfold t; omega
   have ht : t ≤ 41 := by unfold t; omega
   have ho := orphan_bounds h (by omega) ht x
-  have hk : (kapF i.succ : ℝ) = (kRate t : ℝ)/10^12 := by
+  have hk : (kapF i : ℝ) = (kRate t : ℝ)/10^12 := by
     unfold kapF
     push_cast
     rfl
@@ -77,18 +77,18 @@ theorem flag_test (t : ℕ) (y : Coord)
       (i:Coord) by ring, ZMod.val_natCast,Nat.mod_eq_of_lt (by omega)]
   exact hi
 
-def relAct (i : Fin 31) (x : Coord) (kid : Prop) [Decidable kid] : ℝ :=
-  Forest.orph param b (i.val+11) x *
-    (1+Forest.bb param (i.val+11)) * (kapF i.succ : ℝ) +
-    if kid then (kapF i.succ : ℝ) else 0
+def relAct (i : Fin 32) (x : Coord) (kid : Prop) [Decidable kid] : ℝ :=
+  Forest.orph param b (i.val+10) x *
+    (1+Forest.bb param (i.val+10)) * (kapF i : ℝ) +
+    if kid then (kapF i : ℝ) else 0
 
-theorem relAct_bound (i : Fin 31) (x : Coord) (kid : Prop) [Decidable kid]
-    (hk : kid → -2*x ∈ Date.pair (2*parentCC h (i.val+11)-2)) :
-    let t := i.val+11
+theorem relAct_bound (i : Fin 32) (x : Coord) (kid : Prop) [Decidable kid]
+    (hk : kid → -2*x ∈ Date.pair (2*parentCC h (i.val+10)-2)) :
+    let t := i.val+10
     let a := relAct h i x kid
     let c := (units ((rows h).actN t (-2*x).val) : ℝ)
     0 ≤ a ∧ a ≤ c ∧ (-2*x ∈ window (winCC h t+1023) 4 → a*6 ≤ c) := by
-  let t := i.val+11
+  let t := i.val+10
   let y : Coord := -2*x
   let u := (rows h).orphanN t x.val
   let k := if y.val == (rows h).X t || y.val == ((rows h).X t+2)%2049 then
@@ -99,7 +99,7 @@ theorem relAct_bound (i : Fin 31) (x : Coord) (kid : Prop) [Decidable kid]
     dsimp only
     rw [inv_cc]
     rfl
-  have ek : (kapF i.succ : ℝ) = units ((rows h).kap t) := by
+  have ek : (kapF i : ℝ) = units ((rows h).kap t) := by
     rw [kk_r]
     unfold units kapF G
     push_cast
@@ -116,7 +116,10 @@ theorem relAct_bound (i : Fin 31) (x : Coord) (kid : Prop) [Decidable kid]
     · rw [if_neg hkid]
       exact_mod_cast units_nonneg k
   have ha : 0 ≤ relAct h i x kid := by
-    apply add_nonneg (orphan_envelope h i x).1
+    have ho := (orphan_bounds h (t:=t) (by unfold t; omega) (by unfold t; omega) x).1
+    have hb := add_nonneg (zero_le_one : (0:ℝ) ≤ 1) (premiums t).2
+    have hp : (0:ℝ) ≤ kapF i := by rw [ek]; exact_mod_cast units_nonneg _
+    apply add_nonneg (mul_nonneg (mul_nonneg ho hb) hp)
     rw [ek]
     split
     · exact_mod_cast units_nonneg _
@@ -137,15 +140,15 @@ theorem relAct_bound (i : Fin 31) (x : Coord) (kid : Prop) [Decidable kid]
     push_cast
     exact mul_le_mul_of_nonneg_right base (by norm_num)
 
-theorem gasGam_bound (i : Fin 31) (s : Coord) (x : Site → Coord)
+theorem gasGam_all (i : Fin 32) (s : Coord) (x : Site → Coord)
     (kidsR : Finset Site) (At : Finset Coord)
     (hx : ∀ z, cc z - s = -2*x z)
-    (hk : ∀ z ∈ kidsR, cc z - s ∈ Date.pair (2*parentCC h (i.val+11)-2))
-    (hw : ∀ y ∈ At, y - s ∈ window (winCC h (i.val+11)+1023) 4) :
-    gasGam gasU 6 (kapF i.succ) (1+Forest.bb param (i.val+11))
-      (fun z => Forest.orph param b (i.val+11) (x z)) kidsR At nxtRS ≤
-      (gammaN h (i.val+11) : ℝ) / G := by
-  let t := i.val+11
+    (hk : ∀ z ∈ kidsR, cc z - s ∈ Date.pair (2*parentCC h (i.val+10)-2))
+    (hw : ∀ y ∈ At, y - s ∈ window (winCC h (i.val+10)+1023) 4) :
+    gasGam gasU 6 (kapF i) (1+Forest.bb param (i.val+10))
+      (fun z => Forest.orph param b (i.val+10) (x z)) kidsR At nxtRS ≤
+      (gammaN h (i.val+10) : ℝ) / G := by
+  let t := i.val+10
   have site (z : Site) :
       0 ≤ relAct h i (x z) (z ∈ kidsR) ∧
       relAct h i (x z) (z ∈ kidsR) ≤ (activityQ h t s (cc z) : ℝ) ∧
@@ -157,8 +160,8 @@ theorem gasGam_bound (i : Fin 31) (s : Coord) (x : Site → Coord)
     exact ⟨r.1,r.2.1,fun hm => r.2.2 (by rw [← hx]; exact hw _ hm)⟩
   have hg := gas_le h t s (fun z => relAct h i (x z) (z ∈ kidsR)) At
     (fun z => (site z).1) (fun z => (site z).2.1) (fun z => (site z).2.2)
-  have eq : siteAct (kapF i.succ) (1+Forest.bb param (i.val+11))
-      (fun z => Forest.orph param b (i.val+11) (x z)) kidsR ∅ =
+  have eq : siteAct (kapF i) (1+Forest.bb param (i.val+10))
+      (fun z => Forest.orph param b (i.val+10) (x z)) kidsR ∅ =
       fun z => relAct h i (x z) (z ∈ kidsR) := by
     funext z
     simp only [siteAct,relAct,show kids ∅ = ∅ by simp [kids],
@@ -166,6 +169,18 @@ theorem gasGam_bound (i : Fin 31) (s : Coord) (x : Site → Coord)
   rw [gasGam,eq]
   rw [units,Rat.cast_div,Rat.cast_natCast,Rat.cast_natCast] at hg
   exact hg
+
+#print axioms gasGam_all
+
+theorem gasGam_bound (i : Fin 31) (s : Coord) (x : Site → Coord)
+    (kidsR : Finset Site) (At : Finset Coord)
+    (hx : ∀ z, cc z - s = -2*x z)
+    (hk : ∀ z ∈ kidsR, cc z - s ∈ Date.pair (2*parentCC h (i.val+11)-2))
+    (hw : ∀ y ∈ At, y - s ∈ window (winCC h (i.val+11)+1023) 4) :
+    gasGam gasU 6 (kapF i.succ) (1+Forest.bb param (i.val+11))
+      (fun z => Forest.orph param b (i.val+11) (x z)) kidsR At nxtRS ≤
+      (gammaN h (i.val+11) : ℝ) / G :=
+  gasGam_all h i.succ s x kidsR At hx hk hw
 
 #print axioms gasGam_bound
 end

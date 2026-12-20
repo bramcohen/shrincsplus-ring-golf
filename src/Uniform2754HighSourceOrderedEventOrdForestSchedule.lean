@@ -46,5 +46,48 @@ theorem normalizer_bound (first : d.gamma 10 ≤ 1) (xi : d.xi = 6)
 
 #print axioms gamma_empty
 #print axioms normalizer_bound
+
+variable (path : ℕ → Site) (hp : ∀ t, path (t+1) = step (path t) ((rows h).bits t))
+
+include hp in
+theorem root_pair {t : ℕ} (lo : 2 ≤ t) (hi : t ≤ 46) (z : Site)
+    (hz : z ∈ kids (fullRoots path b (t-1))) :
+    cc z - cc (path t) ∈ Date.pair (2*parentCC h t-2) := by
+  obtain ⟨x,hx,j,rfl⟩ := (mem_kids _ _).mp hz
+  rw [fullRoots,if_pos (by omega),mem_singleton] at hx
+  subst x
+  rw [show cc (step (rt path b (t-1-1)) j) - cc (path t) = -2 * off path t (step (rt path b (t-1-1)) j)
+    from by unfold cc off; ring]
+  have hs := off_step path b hp (t-1) (rt path b (t-1-1)) j
+  rw [Nat.sub_add_cancel (by omega),off_rt path b hp (by omega)] at hs
+  rw [hs,Forest.kidsd,parentCC,Date.pair,mem_insert,mem_singleton]
+  cases j
+  · right; simp only [Bool.toNat_false,Nat.cast_zero]; ring
+  · left; simp only [Bool.toNat_true,Nat.cast_one]; ring
+
+theorem root_children_ten : (kids (fullRoots path b 9)).Nonempty := by
+  exact ⟨step (rt path b 8) false, (mem_kids _ _).mpr
+    ⟨rt path b 8, by simp [fullRoots], false, rfl⟩⟩
+
+include hp in
+theorem full_normalizer (xi : d.xi = 6)
+    (rate : ∀ i : Fin 32, d.lam * d.w (i.val+10) = (gasU : ℝ))
+    (price : ∀ i : Fin 32, d.kap (i.val+10) = (kapF i : ℝ))
+    (partner : ∀ i : Fin 32, d.B (i.val+10) = 1+Forest.bb param (i.val+10))
+    (orphan : ∀ i : Fin 32, d.orph (i.val+10) =
+      fun z => Forest.orph param b (i.val+10) (off path (i.val+10) z))
+    (root : ∀ i : Fin 32, d.rootKid (i.val+10) ⊆ kids (fullRoots path b (i.val+10-1)))
+    (region : ∀ i : Fin 32, ∀ y ∈ d.region (i.val+10),
+      y - cc (path (i.val+10)) ∈ window (winCC h (i.val+10)+1023) 4) :
+    d.normalizer 32 9 ≤ (fullCap h : ℝ) / 100000 := by
+  apply product_full h d
+  intro i
+  rw [Schedule.gamma,rate,xi,price,partner,orphan]
+  refine gasGam_all h i (cc (path (i.val+10))) (off path (i.val+10)) _ _ ?_ ?_ (region i)
+  · intro z; unfold cc off; ring
+  · exact fun z hz => root_pair h path hp (by omega) (by omega) z (root i hz)
+
+#print axioms root_children_ten
+#print axioms full_normalizer
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.EventObl.ForestCert
