@@ -6546,6 +6546,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdInsert",
   "Uniform2754HighSourceOrderedEventOrdKBlockProd",
   "Uniform2754HighSourceOrderedEventOrdKapCond",
+  "Uniform2754HighSourceOrderedEventOrdKapFloor",
   "Uniform2754HighSourceOrderedEventOrdKapMono",
   "Uniform2754HighSourceOrderedEventOrdKapNumerics",
   "Uniform2754HighSourceOrderedEventOrdKidsDisjoint",
