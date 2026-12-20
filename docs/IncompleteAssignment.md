@@ -273,9 +273,19 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [PrefixSideRates](../src/Uniform2754IncompletePrefixSideRates.lean) uses the resulting spot charges in the two backward recurrences. For positive scalar price p the bonus is one plus the reuse ceiling divided by p. For the area bound the bonus is `Extra.bonus`, and the scale and base multiply the sum over starts. This bound allows p equal to zero. Neither theorem evaluates the stored prices.
 
+### Degree prices and mixed invoices
+
+[PrefixScalarInvoice](../src/Uniform2754IncompletePrefixScalarInvoice.lean) supplies an explicit invoice when the scalar side bound fits the allowance. [PrefixAreaSideTable](../src/Uniform2754IncompletePrefixAreaSideTable.lean) supplies the area table from the residual and marker checks and a comparison for each required degree.
+
+[PrefixDegreeTrail](../src/Uniform2754IncompletePrefixDegreeTrail.lean) bounds the limited reuse recursion by the coefficient of degree e in the product of X plus the site ceiling at each spot. The recursion carries a count i of X factors already used. Choosing X increments i and choosing the ceiling preserves i. Removing the limit on the number of ceiling factors increases the sum or leaves it unchanged.
+
+[PrefixDegreeTotal](../src/Uniform2754IncompletePrefixDegreeTotal.lean) sums this bound for routes with distinct helpers. Only the empty return set contributes. The right recurrence supplies the terminal values of the left recurrence, which combines all splits of the degree between the sides. Both recurrences apply the generation cutoff and use at most q+2 steps.
+
+[PrefixMixedInvoice](../src/Uniform2754IncompletePrefixMixedInvoice.lean) separates the degree prices of distinct helpers from the scalar cost of layouts with repeated helpers. It allows separate site ceilings for the two cases. [PrefixPairedCover](../src/Uniform2754IncompletePrefixPairedCover.lean) keeps a smaller cover in which every return pays through its own source and at most one return uses each direction.
+
 ## Open proof work
 
-Handle degree coefficients and mixed degree and scalar prices. Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the forest index maps and marker checks, and establish the required suffix checks.
+Bound the repeated-helper scalar terms in the mixed invoice by a recurrence tracking the four edge flags. Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the forest index maps and marker checks, and establish the required suffix checks.
 
 ## Deferred data checks
 
