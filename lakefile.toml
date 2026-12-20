@@ -8280,6 +8280,7 @@ globs = [
   "Uniform2754LatePrefixWaiting",
   "Uniform2754LatePrefixWindows",
   "Uniform2754LatePrefixWork",
+  "Uniform2754LateProjBill",
   "Uniform2754LateProjectedReduce",
   "Uniform2754LateRateBank",
   "Uniform2754LateRateBankShape",
