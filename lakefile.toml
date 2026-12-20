@@ -2709,6 +2709,7 @@ globs = [
   "Uniform2754CarrierRawRow",
   "Uniform2754CarrierRestore",
   "Uniform2754CarrierReturnSeries",
+  "Uniform2754CarrierRollFits",
   "Uniform2754CarrierScalar",
   "Uniform2754CarrierScatter",
   "Uniform2754CarrierSecond",
