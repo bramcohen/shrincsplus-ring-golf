@@ -2629,6 +2629,8 @@ globs = [
   "Uniform2754CarrierEntryRow",
   "Uniform2754CarrierFastFlow",
   "Uniform2754CarrierFastTree",
+  "Uniform2754CarrierFourthMenu",
+  "Uniform2754CarrierFourthRow",
   "Uniform2754CarrierGuardBits",
   "Uniform2754CarrierGuardMass",
   "Uniform2754CarrierHalf",
