@@ -18,7 +18,6 @@ theorem price_eq_review (r : Row) (m : ℕ) (hg : g r.width r.t = 1) (ht : 1 ≤
   simp only [hg, one_pow, mul_one, _root_.Uniform2754.EndCoverWired.genCount_eq_coeff, h45]
   rw [mul_assoc, Finset.mul_sum]
   congr 1
-  rw [Finset.mul_sum]
   refine sum_congr rfl fun c _ => ?_
   rw [Finset.sum_div, Finset.mul_sum]
   refine sum_congr rfl fun a _ => ?_
@@ -26,6 +25,10 @@ theorem price_eq_review (r : Row) (m : ℕ) (hg : g r.width r.t = 1) (ht : 1 ≤
   · push_cast
     ring
   · simp
+
+theorem sub_one_div_le (x : ℚ) (hx : 0 ≤ x) : (x - 1) / (1025 * 1024) ≤ x / 2 ^ 20 := by
+  rw [div_le_div_iff₀ (by norm_num) (by norm_num)]
+  first | linarith | nlinarith [hx] | (norm_num; linarith)
 
 theorem booked_projected (k : Fin 3) (n j : ℕ) (m : Fin 9) (h : proj k n j m) :
     Link.reviewProjected (T k n j) (M k n j) n j (m.val + 3) ≤
@@ -45,9 +48,7 @@ theorem booked_projected (k : Fin 3) (n j : ℕ) (m : Fin 9) (h : proj k n j m) 
   rw [hT, hM, ← hq, ← hj, ← price_eq_review r _ hg (by omega)]
   rw [htk] at hp
   have hx : (0 : ℚ) ≤ (EndTable.endTicks k.val n j m.val : ℚ) := Nat.cast_nonneg _
-  refine hp.trans ?_
-  rw [div_le_div_iff₀ (by positivity) (by positivity)]
-  nlinarith
+  exact hp.trans (sub_one_div_le _ hx)
 
 #print axioms price_eq_review
 #print axioms booked_projected
