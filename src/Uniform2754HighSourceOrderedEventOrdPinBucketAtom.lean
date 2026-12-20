@@ -1,5 +1,5 @@
 import Uniform2754HighSourceOrderedEventOrdPinBucketProduct
-import Uniform2754HighSourceOrderedEventOrdPinFactor
+import Uniform2754HighSourceOrderedEventOrdPinPackedFactor
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.EventObl.PinFlow
 open Finset

@@ -1,53 +1,64 @@
-import Uniform2754HighSourceOrderedEventOrdPinCombine
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.EventObl.ForestCert.Packed
-open Finset
-set_option maxRecDepth 4000
-set_option exponentiation.threshold 1024
-set_option maxHeartbeats 1200000
+import Uniform2754HighSourceOrderedEventOrdPinReach
 
-/-- A scalar and a single possible mark, already scaled by 2^144. -/
-def factor (e w d : ℕ) := e*2^32 + ((e*w) <<< (608*d))
+/-! Two pins at one date factor exactly if one is a root child.
+This applies only to one fixed label environment throughout the product. -/
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.EventObl.PinFlow
+open Finset ForestMass ForestJoint
+open scoped Classical
+noncomputable section
+set_option maxRecDepth 6000
+set_option maxHeartbeats 1000000
 
-theorem constant_field {v : ℕ} (hv : v < base) (i : ℕ) :
-    field v i = if i = 0 then v else 0 := by
-  cases i with
-  | zero => simp [field,get,Nat.mod_eq_of_lt hv]
-  | succ i =>
-    have hh : v < base^(i+1) := hv.trans_le (Nat.le_self_pow (Nat.succ_ne_zero i) _)
-    simp [field,get,Nat.div_eq_of_lt hh]
+variable {R : ℕ → Finset Site} {b : ℕ → ℚ} {P : Finset Pin} {E : Field}
+  {m t s : ℕ} {x c u z : Site}
 
-theorem factor_field {e w d : ℕ} (he : e < 2^128) (hw : w < 2^64) (hd : 0 < d) (i : ℕ) :
-    field (factor e w d) i = if i = 0 then e*2^32 else if i = d then e*w else 0 := by
-  have he' : e*2^32 < base := by unfold base; omega
-  have hw' : e*w < base := by
-    exact (Nat.mul_le_mul he.le hw.le).trans_lt (by decide)
-  have hf : factor e w d = e*2^32 + base^d*(e*w) := by
-    rw [factor,Nat.shiftLeft_eq,base,pow_mul,mul_comm (e*w)]
-  rw [hf,field,get]
-  rcases lt_or_ge i d with hi|hi
-  · rw [← Nat.mod_mul_right_div_self,← pow_succ]
-    have hp : base ≤ base^(i+1) := Nat.le_self_pow (by omega) _
-    have h : base^d = base^(i+1)*base^(d-(i+1)) := by
-      rw [← pow_add,Nat.add_sub_of_le (by omega)]
-    rw [h,mul_assoc,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt (he'.trans_le hp),
-      if_neg (ne_of_lt hi)]
-    by_cases hz : i = 0
-    · simp [hz]
-    · rw [if_neg hz,Nat.div_eq_of_lt (he'.trans_le (Nat.le_self_pow hz _))]
-  · have he'' : e*2^32 < base^d := he'.trans_le (Nat.le_self_pow (by omega) _)
-    rw [if_neg (show i ≠ 0 by omega)]
-    have hp : base^i = base^d * base^(i-d) := by rw [← pow_add,Nat.add_sub_of_le hi]
-    rw [hp,← Nat.div_div_eq_div_mul,Nat.add_mul_div_left _ _ (by exact pow_pos (by decide) d),
-      Nat.div_eq_of_lt he'',zero_add]
-    simpa only [Nat.sub_eq_zero_iff_le,show i ≤ d ↔ i = d by omega,field,get] using
-      constant_field hw' (i-d)
+theorem arc_factors (hne : u ≠ z) (hz : z ∈ kids (R s)) :
+    Factors (s+1,u) (s+1,z) (arc R b P E m t x c) := by
+  refine ⟨arc_unit,?_⟩
+  by_cases he : (t+1,c) = (s+1,z)
+  · simp only [Prod.mk.injEq,Nat.add_right_cancel_iff] at he
+    obtain ⟨rfl,rfl⟩ := he
+    have ha : Avoids (t+1,u) (arc R b P E m t x c) := by
+      apply avoids_arc
+      · intro a y v h hlt
+        have := congrArg Prod.fst h
+        simp only at this
+        omega
+      · intro h
+        exact (hne (congrArg Prod.snd h).symm).elim
+    rw [ha _ (mem_insert_self _ _),ha _ (mem_singleton_self _),zero_mul]
+  · have ha : Avoids (s+1,z) (arc R b P E m t x c) :=
+      avoids_root hz (fun e => (he e).elim)
+    rw [ha _ (mem_insert_of_mem (mem_singleton_self _)),ha _ (mem_singleton_self _),mul_zero]
 
-theorem factor_small {e w d : ℕ} (he : e < 2^128) (hw : w < 2^64) (hd : 0 < d) :
-    Small (factor e w d) := by
-  intro i _
-  rw [factor_field he hw hd]
-  have h : e*w ≤ 2^192 := (Nat.mul_le_mul he.le hw.le).trans (by decide)
-  split_ifs <;> omega
+theorem factors_prod {ι : Type} [DecidableEq ι] (S : Finset ι) (f : ι → PinFlow Pin) {p q : Pin}
+    (hp : p ≠ q) (h : ∀ i, Factors p q (f i)) : Factors p q (∏ i ∈ S, f i) := by
+  induction S using Finset.induction_on with
+  | empty => rw [prod_empty]; exact Factors.one p q
+  | @insert a S ha ih =>
+    rw [prod_insert ha]
+    exact (h a).mul ih hp
 
-#print axioms factor_small
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.EventObl.ForestCert.Packed
+theorem forest_factors (hne : u ≠ z) (hz : z ∈ kids (R s)) (N n t : ℕ) :
+    Factors (s+1,u) (s+1,z) (forestProduct R P E (labels R b P E N) n t) := by
+  have hp : (s+1,u) ≠ (s+1,z) := fun e => hne (congrArg Prod.snd e)
+  apply factors_prod _ _ hp
+  intro i
+  apply factors_prod _ _ hp
+  intro y
+  change Factors _ _ (arc R b P E (N-(t+i+1)) (t+i) y (step y false) *
+    arc R b P E (N-(t+i+1)) (t+i) y (step y true))
+  exact (arc_factors hne hz).mul (arc_factors hne hz) hp
+
+theorem joint_pair (hne : u ≠ z) (hz : z ∈ kids (R s))
+    (hR : ∀ a, R a = ∅ ∨ ∃ y, R a = {y}) (N : ℕ) :
+    let pins : Finset Pin := {(s+1,u),(s+1,z)}
+    let f := forestProduct R pins E (labels R b pins E N) N 0
+    ForestJoint.joint R b pins E N = f.coeff {(s+1,u)} * f.coeff {(s+1,z)} := by
+  dsimp only
+  rw [joint_coeff R _ E b hR N]
+  exact (forest_factors hne hz N N 0).2
+
+#print axioms joint_pair
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.EventObl.PinFlow
