@@ -6750,6 +6750,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdPremiumBlock",
   "Uniform2754HighSourceOrderedEventOrdPremiumBox",
   "Uniform2754HighSourceOrderedEventOrdPremiumChain",
+  "Uniform2754HighSourceOrderedEventOrdPremiumDirect",
   "Uniform2754HighSourceOrderedEventOrdPremiumMask",
   "Uniform2754HighSourceOrderedEventOrdPremiumMissing",
   "Uniform2754HighSourceOrderedEventOrdPremiumPool",
