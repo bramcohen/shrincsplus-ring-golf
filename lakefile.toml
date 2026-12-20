@@ -7141,6 +7141,7 @@ globs = [
   "Uniform2754IncompleteGuardEndpoint",
   "Uniform2754IncompleteGuardExpand",
   "Uniform2754IncompleteGuardFees",
+  "Uniform2754IncompleteGuardFixed",
   "Uniform2754IncompleteGuardJoint",
   "Uniform2754IncompleteGuardPool",
   "Uniform2754IncompleteGuardRank",
