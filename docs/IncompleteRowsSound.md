@@ -71,9 +71,11 @@ witnesses on the actual event before relaxing any avoidance condition.
    release condition. Its `physicalFee` requires a complete trail. Extend to
    split trails, prove the initial multiplier and the single compulsory +1
    exception at generation nine, and justify discarding optional contacts.
-   Sum injections into exactly q names. Append an unused name of rate at least
-   1/2048 to prove M[d+1] ≥ (q−d)M[d]/2048 on the true history sum. Only then
-   substitute ceilings. Delete impossible degrees before padding.
+   For injections into exactly q names, `ordered_extension` and
+   `stopped_extension` in [IncompleteExtension](../src/Uniform2754IncompleteExtension.lean)
+   prove M[d+1] ≥ (q−d)M[d]/2048 under nonnegative weights and the pointwise
+   rate floor 1/2048. Establish these hypotheses on the true history sum
+   before substituting ceilings. Delete impossible degrees before padding.
 3. **Primary geometry.** `vacancy`, `chooseGap`, `bothSides`, `selectGap`,
    `gapShape`, `Split.roles` and `Split.length` give the leftmost widest gap,
    the asymmetric trails and at most q+2 roles. `Many.fromGap`, `rootLimit`
@@ -171,13 +173,18 @@ witnesses on the actual event before relaxing any avoidance condition.
 
 * **Lag resolved.** The first source filter permits b−t = 11…13, but
   t+22−b ≤ 8 excludes all three. `cut_lag` proves b−t ≥ 14.
-* **Phase cap open.** `phaseOf` takes the minimum with one. For a fixed site,
-  total probability ≤ 1 does not imply mass ≤ 1/2049. A free 14-bit flight
-  has 16,384 strings and some sites have eight preimages. The uniform
-  replacement needs its own justification whenever the uncapped factor
-  exceeds one. An exact scan of the stored PH4…PH28 tuples found 190 of
-  2,500 admissible (q,b,t) entries equal to one (t ≤ 28, t ≤ 23 at b=40).
-  Count a tuple (b,t,(n,e)) when n = 2^e. This diagnostic cannot distinguish
-  equality from clipping and does not say which routes win. Check the
-  selected routes against the uncapped projection or establish a separate
-  averaged comparison before using the cap.
+* **Use the uncapped projection.** The archived `phaseOf` takes the minimum
+  with one. A free 14-bit flight has 16,384 strings and some sites have
+  eight preimages, so total probability ≤ 1 alone does not give the
+  1/2049 point bound. The Lean route uses `projection` directly, with
+  `Windows.checked` requiring first-overlap books for loads 4…28. Each
+  probe of length ≤ 11 charges the window plus q, capped at the entire
+  probe space. Longer probe steps grant one, adding no test. The final
+  projection charges 2049 / 2^min(11,b−r) against each earlier reach.
+  There is no final minimum with one.
+* `PhaseCovers` states the remaining arithmetic comparison with the archived
+  phase. The replay already pays the maximum ratio across cuts once.
+  Of 2,500 served cut triples, 190 corrected projections exceed one.
+  All 2,025 cell factors match the upward-rounded comparison. The
+  first-overlap books, physical probe argument and numerical comparison
+  must be supplied when instantiating the route.

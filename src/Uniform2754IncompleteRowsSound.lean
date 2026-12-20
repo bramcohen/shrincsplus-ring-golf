@@ -1,5 +1,6 @@
 import Uniform2754ChainPhysicalInvoiceSplit
 import Uniform2754OrdinaryGap
+import Uniform2754HighSourceOrbitFirstWindow
 import Uniform2754IncompleteCap
 import Uniform2754IncompleteSlots
 import Uniform2754IncompleteSeedForm
@@ -86,13 +87,43 @@ theorem cut_lag {t b : ℕ} (h : Route.allowed t (.cut b)) : t+14 ≤ b := by
   have h' : t+22 ≤ b+8 := h.2.2.1
   omega
 
-def rate (R : Roots) (rho : ℕ → ℚ≥0) (q t r : ℕ) : Route → ℚ≥0
+open Short2755.Primary.RootGame.Alias29.Contacts.Wave
+open Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754
+
+/-- Low-load first-overlap counts in the format read by spanFirst.
+Only the invoice loads require certificates. -/
+structure Windows where
+  counts : ℕ → ℕ
+  checked : ∀ q, 4 ≤ q → q ≤ 28 → ∃ d, Cyclic.Book q (cap q) (counts q) d
+
+open IncompletePhase in
+def probe (W : Windows) (q r h : ℕ) : Dy :=
+  if h ≤ 11 then dmin done (q + window q (W.counts q) (46-r) (2^h), h)
+  else done
+
+open IncompletePhase in
+/-- The uncapped first-overlap projection. Flights longer than eleven
+bits in the final projection are bounded by one atom per 2048 paths.
+The projection consumes no direction after the cut. -/
+def projection (W : Windows) (q b t : ℕ) : Dy :=
+  dmul (2049, 0) (dminList (mulGo (fun h => (1, min 11 h)) 0
+    (reachRow (probe W q) t (b-1-t))))
+
+/-- The comparison to the archived dyadic is an inequality, so a
+rounded row multiplier can be checked without dividing by the old value. -/
+def PhaseCovers (W : Windows) (q t : ℕ) (factor : ℚ≥0) : Prop :=
+  ∀ b, Route.allowed t (.cut b) →
+    let new := projection W q b t
+    let old := IncompletePhase.phase q b t
+    (new.1 : ℚ≥0) / 2^new.2 ≤ factor * ((old.1 : ℚ≥0) / 2^old.2)
+
+def rate (W : Windows) (R : Roots) (rho : ℕ → ℚ≥0) (q t r : ℕ) : Route → ℚ≥0
   | .path =>
     let v := IncompletePath.path q t
     if r = 0 then (v.1 : ℚ≥0) / v.2 else 0
   | .cut b =>
     let a := t+22-b
-    let ph := IncompletePhase.phase q b t
+    let ph := projection W q b t
     ((ph.1 : ℚ≥0) / 2^ph.2) / 2^((b-(t+22))*(r-1)) *
       chord R r (fun e => if b = 28 then wave R q a e r [32,28]
         else if b = 32 then wave R q a e r [32]
@@ -119,6 +150,7 @@ structure Term (t : ℕ) where
   marks : ℕ → ℚ≥0
 
 structure Row (t : ℕ) where
+  windows : Windows
   roots : Roots
   rho : ℕ → ℚ≥0
   moment : ℕ → ℚ≥0
@@ -134,7 +166,7 @@ structure Row (t : ℕ) where
 variable {t : ℕ}
 
 def Row.dot (A : Row t) (q : ℕ) (v : Term t) : ℚ≥0 :=
-  ∑ r ∈ range (q+1), rate A.roots A.rho q t r v.route * v.marks r
+  ∑ r ∈ range (q+1), rate A.windows A.roots A.rho q t r v.route * v.marks r
 
 def Row.atLength (A : Row t) (q l : ℕ) : ℚ≥0 :=
   if A.explicitForest l then
