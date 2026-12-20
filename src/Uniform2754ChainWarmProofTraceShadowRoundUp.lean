@@ -13,9 +13,9 @@ theorem upN_ge (s a : Nat) : a ≤ upN s a := by
   have h := Nat.div_add_mod (a + 2 ^ s - 1) (2 ^ s)
   have hr := Nat.mod_lt (a + 2 ^ s - 1) hd
   unfold upN
-  generalize 2 ^ s * ((a + 2 ^ s - 1) / 2 ^ s) = x at h
   rw [Nat.mul_comm ((a + 2 ^ s - 1) / 2 ^ s) (2 ^ s)]
-  generalize 2 ^ s * ((a + 2 ^ s - 1) / 2 ^ s) = y
+  generalize 2 ^ s * ((a + 2 ^ s - 1) / 2 ^ s) = y at h ⊢
+  generalize (a + 2 ^ s - 1) % 2 ^ s = r at h hr
   omega
 
 theorem upN_lt (s a : Nat) : upN s a < a + 2 ^ s := by
@@ -41,7 +41,7 @@ theorem upN_rel (s a : Nat) (h : 2 ^ (s + 63) ≤ a) :
   have h5 : 2 ^ 63 * (upN s a + 1) ≤ 2 ^ 63 * (a + 2 ^ s) := Nat.mul_le_mul_left _ h1
   rw [Nat.mul_add, Nat.mul_add, Nat.mul_one] at h5
   rw [Nat.add_mul, Nat.one_mul]
-  linarith
+  omega
 
 #print axioms upN_ge
 #print axioms upN_lt

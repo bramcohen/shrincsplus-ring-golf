@@ -1,5 +1,7 @@
 import Uniform2754ChainWarmProofTraceShadowFold
 import Uniform2754ChainWarmProofTraceShadowDigits
+import Mathlib.Algebra.Polynomial.Degree.Definitions
+import Mathlib.Algebra.Polynomial.Eval.Defs
 
 /-!
 UNTESTED draft (not built by the author). Build after `ShadowDigits` and `ShadowFold`.
