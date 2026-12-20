@@ -6468,6 +6468,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdCapRowW64q29",
   "Uniform2754HighSourceOrderedEventOrdCertTable",
   "Uniform2754HighSourceOrderedEventOrdCertTableK2",
+  "Uniform2754HighSourceOrderedEventOrdCertTableK3",
   "Uniform2754HighSourceOrderedEventOrdCertTableMono",
   "Uniform2754HighSourceOrderedEventOrdChainCoord",
   "Uniform2754HighSourceOrderedEventOrdChainFree",
