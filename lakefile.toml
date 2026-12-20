@@ -5467,6 +5467,7 @@ globs = [
   "Uniform2754ChainWarmProofTraceShadowFlow",
   "Uniform2754ChainWarmProofTraceShadowMatrix",
   "Uniform2754ChainWarmProofTraceShadowProduct",
+  "Uniform2754ChainWarmProofTraceShadowReadout",
   "Uniform2754ChainWarmProofTraceShadowRound",
   "Uniform2754ChainWarmProofTraceShadowRun",
   "Uniform2754ChainWarmProofTraceShadowStep",
