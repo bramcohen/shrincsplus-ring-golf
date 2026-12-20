@@ -12,7 +12,7 @@ local notation "b" => Rows.bits (rows h)
 def Rows.orphanN (a : Rows) (t j : ℕ) :=
   up (a.num t j * a.inc t j * a.partner t * a.kap t) (a.den t j * D^2)
 
-private theorem numeric (u m v k d : ℕ) (hd : 0 < (d:ℝ)) :
+theorem numeric_orphan (u m v k d : ℕ) (hd : 0 < (d:ℝ)) :
     (u:ℝ)/d * scaled m * scaled v * ((k:ℝ)/10^12) ≤
       (units (up (u*m*v*k) (d*D^2)) : ℝ) := by
   have hD := dpos
@@ -42,7 +42,7 @@ theorem orphanN_le (i : Fin 32) (x : Coord) :
   rw [hk,Rows.orphanN,kk_r,bb_r]
   exact (mul_le_mul_of_nonneg_right (mul_le_mul ho.2 hv hb (ho.1.trans ho.2))
       (by positivity : (0:ℝ) ≤ (kRate t : ℝ)/10^12)).trans
-        (numeric _ _ _ _ _ (den_pos h t x.val))
+        (numeric_orphan _ _ _ _ _ (den_pos h t x.val))
 
 theorem inv_cc (x : Coord) : (1024 * (-2*x).val)%2049 = x.val := by
   rw [← ZMod.val_natCast (n:=2049)]

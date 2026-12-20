@@ -53,18 +53,24 @@ def activityQ (h : Bool) (t : ℕ) (shift v : Coord) : ℚ :=
 
 theorem units_nonneg (x : ℕ) : 0 ≤ units x := by unfold units; positivity
 
+def lineQ (a : ℕ → ℕ) (shift v : Coord) := units (a (v - shift).val)
+
+def lineN (a : ℕ → ℕ) :=
+  let b := sweep (fun i => a ((512+i)%2049)) 2048 0
+  b.1 + up (a 511 * b.2.2) G
+
 set_option maxRecDepth 10000 in
-theorem cut_le (h : Bool) (t : ℕ) (s : Coord) :
-    cutB gasU (activityQ h t s) (s+512) ≤ units (gammaN h t) := by
-  let a := (rows h).actN t
+theorem cut_line (f : ℕ → ℕ) (s : Coord) :
+    cutB gasU (lineQ f s) (s+512) ≤ units (lineN f) := by
+  let a := f
   let line := fun i : ℕ => a ((512+i)%2049)
-  have eq : (fun i : ℕ => activityQ h t s (s+512+i)) = fun i => units (line i) := by
+  have eq : (fun i : ℕ => lineQ f s (s+512+i)) = fun i => units (line i) := by
     funext i
-    unfold activityQ
+    unfold lineQ
     rw [show s+512+(i:Coord)-s = ((↑(512+i : ℕ)) : Coord) by push_cast; ring,
       ZMod.val_natCast]
-  have cut : activityQ h t s (s+512-1) = units (a 511) := by
-    unfold activityQ
+  have cut : lineQ f s (s+512-1) = units (a 511) := by
+    unfold lineQ
     rw [show s+512-1-s = (511:Coord) by ring]
     rfl
   unfold cutB O2B
@@ -78,21 +84,21 @@ theorem cut_le (h : Bool) (t : ℕ) (s : Coord) :
     have o := (sweep_le line (gasU,1,1) (by norm_num [gasU]) n 0).2.2
     exact add_le_add e ((mul_le_mul_of_nonneg_left o
       (units_nonneg (a 511))).trans (units_mul _ _))
-  unfold gammaN
+  unfold lineN
   dsimp only
   generalize (2048:ℕ) = m
   exact bound m
 
-#print axioms cut_le
+#print axioms cut_line
 open Finset
-theorem gas_le (h : Bool) (t : ℕ) (s : Coord) (a : Site → ℝ) (At : Finset Coord)
+theorem gas_line (f : ℕ → ℕ) (s : Coord) (a : Site → ℝ) (At : Finset Coord)
     (ha : ∀ x, 0 ≤ a x)
-    (le : ∀ x, a x ≤ (activityQ h t s (cc x) : ℝ))
-    (hit : ∀ x, cc x ∈ At → a x * 6 ≤ (activityQ h t s (cc x) : ℝ)) :
-    gasZ (gasU : ℝ) 6 a At nxtRS ≤ (units (gammaN h t) : ℝ) := by
+    (le : ∀ x, a x ≤ (lineQ f s (cc x) : ℝ))
+    (hit : ∀ x, cc x ∈ At → a x * 6 ≤ (lineQ f s (cc x) : ℝ)) :
+    gasZ (gasU : ℝ) 6 a At nxtRS ≤ (units (lineN f) : ℝ) := by
   classical
-  let b := activityQ h t s
-  have hb : ∀ v, 0 ≤ b v := by intro v; unfold b activityQ units; positivity
+  let b := lineQ f s
+  have hb : ∀ v, 0 ≤ b v := by intro v; unfold b lineQ units; positivity
   have hu : 0 ≤ gasU := by norm_num [gasU]
   have hu' : (0:ℝ) ≤ gasU := by exact_mod_cast hu
   refine le_trans (b := pureZ gasU (fun x => b (cc x)) nxtRS) ?_ ?_
@@ -114,7 +120,20 @@ theorem gas_le (h : Bool) (t : ℕ) (s : Coord) (a : Site → ℝ) (At : Finset 
       · simp only [xiW,xiInd,if_neg m,pow_zero,mul_one]
         exact prod_le_prod (fun i _ => ha i) (fun i _ => le i)
   · refine (pureZ_le_Zcyc_RS hu hb (s+512)).trans ?_
-    exact_mod_cast (Zcyc_le_cutB hu (by norm_num [gasU]) hb (s+512)).trans (cut_le h t s)
+    exact_mod_cast (Zcyc_le_cutB hu (by norm_num [gasU]) hb (s+512)).trans (cut_line f s)
+
+#print axioms gas_line
+
+theorem cut_le (h : Bool) (t : ℕ) (s : Coord) :
+    cutB gasU (activityQ h t s) (s+512) ≤ units (gammaN h t) :=
+  cut_line ((rows h).actN t) s
+
+theorem gas_le (h : Bool) (t : ℕ) (s : Coord) (a : Site → ℝ) (At : Finset Coord)
+    (ha : ∀ x, 0 ≤ a x)
+    (le : ∀ x, a x ≤ (activityQ h t s (cc x) : ℝ))
+    (hit : ∀ x, cc x ∈ At → a x * 6 ≤ (activityQ h t s (cc x) : ℝ)) :
+    gasZ (gasU : ℝ) 6 a At nxtRS ≤ (units (gammaN h t) : ℝ) :=
+  gas_line ((rows h).actN t) s a At ha le hit
 
 #print axioms gas_le
 end
