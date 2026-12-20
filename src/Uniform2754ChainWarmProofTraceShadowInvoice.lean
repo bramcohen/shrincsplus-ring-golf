@@ -2,6 +2,7 @@ import Uniform2754ChainWarmProofTraceShadowRun
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Field
 
 /-! Integer form of a weight-sum invoice (UNTESTED).
 `invoice N u q s A = (u-1)^q * sum_{d<=N} A d * (q)_(s+d)` is the integer numerator of
