@@ -2614,6 +2614,7 @@ globs = [
   "Uniform2754CarrierGuardMass",
   "Uniform2754CarrierLink",
   "Uniform2754CarrierPinClassM",
+  "Uniform2754CarrierRankWords",
   "Uniform2754CarrierSlackLink",
   "Uniform2754CarrierStopTable",
   "Uniform2754CarrierStripBound",
