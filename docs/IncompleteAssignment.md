@@ -56,6 +56,8 @@ The remaining proof goal is `Assembly.Paid D`. The following dependencies separa
 
 [WaveTransition](../src/Uniform2754IncompleteWaveTransition.lean) proves `transitionLe`. It requires a continuation estimate for each history, summed over subsets of departed ordinary labels that return. [WaveMonomial](../src/Uniform2754IncompleteWaveMonomial.lean) identifies its repair factor with the labeled polynomial coefficient for any monomial in the list. The list retains exactly the nonzero coefficients in range.
 
+[WaveStageFee](../src/Uniform2754IncompleteWaveStageFee.lean) proves `stageFeeLe` for a family of labeled records with fixed transition parameters. [WaveHistory](../src/Uniform2754IncompleteWaveHistory.lean) groups the histories by normalized choice and identifies the departed set. [WaveRecordSum](../src/Uniform2754IncompleteWaveRecordSum.lean) sums the repairs and both kinds of returns. The remaining continuation estimate fixes the stage, the repair and both actual return sets. Its bound is x! times `nextMass`, including the factorial for the next late set.
+
 [WaveBlockNames](../src/Uniform2754IncompleteWaveBlockNames.lean) proves `blockNamesLe`. Given the transition bounds it sums the choices of early repairs, late repairs and next early labels over both block modes. The resulting charge is at most a! u! c! times `stepBlock`. [WaveEntry](../src/Uniform2754IncompleteWaveEntry.lean) proves `entryLe`. Summing the choices of incoming centers and oldest labels leaves the divisor k! in the slice and gives the unmarked bill. Applying these proofs to actual offers still requires constructing their labeled histories and proving the continuation estimate.
 
 #### Alternative with fixed owners
