@@ -185,5 +185,9 @@ directions of the retention test. OrdEarlyFrameOrder.frame_order identifies
 the resulting list with the ordered mathematical rows. By
 OrdEarlyRowMatch.row_match the only remaining occurrence-table input
 is a list of price inequalities, independent of the chosen forest.
-The separate guards for counts and priorities and the daily transfer
-tables still need local checks.
+
+The theorem `tested` checks each count and priority guard for an
+unflagged site and for each possible unique selected occurrence,
+taking direct-root priority into account. OrdEarlyCheckSite.tests_read
+proves that each guard pays exactly one normalized unit on every
+witness with nonzero score.

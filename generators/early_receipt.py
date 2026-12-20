@@ -6,7 +6,7 @@ from pathlib import Path
 
 from early_contraction import D, N, U, ceil, envelope, load, mm, run
 
-BASE = "Uniform2754HighSourceOrderedEventOrdEarlyFrames"
+BASE = "Uniform2754HighSourceOrderedEventOrdEarlyTests"
 
 
 def option(i):
@@ -23,6 +23,7 @@ class Receipt:
         self.names = []
         self.parts = {"nodes": [], "steps": [], "tests": []}
         self.inputs = []
+        self.sites = []
 
     def var(self, name):
         i = len(self.names)
@@ -94,24 +95,27 @@ class Receipt:
             banned = [i for parent, i in occ[t, x] if priority and parent != root]
             if t < 13:
                 scope = self.scope("tests", b, *ids)
+                self.sites.append((t, x))
                 self.parts["tests"].append(
                     f"Guard.legal {scope} {b} {literal(ids)} {literal(banned)}"
                 )
                 continue
             for i in banned:
                 scope = self.scope("tests", i)
+                self.sites.append((t, x))
                 self.parts["tests"].append(f"Guard.zero {scope} {i}")
             good = [i for i in ids if i not in banned]
             if len(good) < 3:
-                self.equal(b, good)
+                self.equal(t, x, b, good)
                 continue
             acc = good[0]
             for j, i in enumerate(good[1:], 2):
                 z = b if j == len(good) else self.var(("carry", tuple(good[:j])))
-                self.equal(z, [acc, i])
+                self.equal(t, x, z, [acc, i])
                 acc = z
 
-    def equal(self, z, xs):
+    def equal(self, t, x, z, xs):
+        self.sites.append((t, x))
         scope = self.scope("tests", z, *xs)
         self.parts["tests"].append(f"Guard.equal {scope} {z} {literal(xs)}")
 
@@ -211,6 +215,9 @@ class Receipt:
             [
                 "theorem localNodes : Skeleton.layout bits labels receipt = true := by decide +kernel",
                 "#print axioms localNodes",
+                f"def guardSites : List (Nat × Nat) := {literal(self.sites)}",
+                "theorem tested : Skeleton.guards scale bits labels guardSites receipt = true := by decide +kernel",
+                "#print axioms tested",
                 f"def indices : List Nat := {literal(self.order())}",
                 "theorem checked : receipt.checks scale network indices = true := by decide +kernel",
                 "#print axioms checked",
