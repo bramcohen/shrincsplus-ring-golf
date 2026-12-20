@@ -2620,6 +2620,8 @@ globs = [
   "Uniform2754CarrierDay16Tier50",
   "Uniform2754CarrierDay16Tier54",
   "Uniform2754CarrierDecode",
+  "Uniform2754CarrierDerivative",
+  "Uniform2754CarrierDirect",
   "Uniform2754CarrierFastTree",
   "Uniform2754CarrierGuardBits",
   "Uniform2754CarrierGuardMass",
