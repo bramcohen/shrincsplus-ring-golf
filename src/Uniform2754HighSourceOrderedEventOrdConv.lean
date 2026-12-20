@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Ring.MinimalAxioms
+import Mathlib.Data.Rat.Star
+import Mathlib.Tactic.Linarith
 /-!
 The ring of set functions with the disjoint-union convolution (clyde-highdeep).
 No `sorry`.  Additive, Mathlib only.
