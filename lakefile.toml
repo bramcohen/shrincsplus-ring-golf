@@ -4784,6 +4784,7 @@ globs = [
   "Uniform2754ChainRepairRoundCore",
   "Uniform2754ChainRepairRoundDP",
   "Uniform2754ChainRepairRoundFast",
+  "Uniform2754ChainRepairRoundJoin",
   "Uniform2754ChainRepairRoundLink",
   "Uniform2754ChainRepairRoundRegular",
   "Uniform2754ChainRepairRoundSheets",

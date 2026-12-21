@@ -36,3 +36,28 @@ proofs connect the lightweight recurrence to the original by induction on the ma
 `Coins.Rounded.upper40` proves `Coins.Integers.upper40 fee40 77` and
 `Coins.Rounded.upper36` proves `Coins.Integers.upper36 fee40 fee36 77`
 in the AnyCut namespace. These are the five B40 sheets and the B36 sheet.
+
+## Regular stages
+
+    python3 -B "$here/regular.py" "$archive" "$out"
+    (cd "$out" && shasum -a 256 -c "$here/regular.sha256")
+
+With the same prefix, compile Regular, DP, Tensor, Bill and Join from src.
+Then compile the generated modules in the following order. Replace Q by each
+of 29 through 36, 40, 46, 52, 60, 68 and 77.
+
+    DataQB32 ProofQB32 CheckQB32
+    DataQB28 ProofQB28 CheckQB28
+
+For a partial run, pass a space-separated list of tiers after the output
+directory. The checksum file lists all 84 modules. CheckQB32 uses the B36
+terminal sheet and CheckQB28 uses the B32 sheet at that same Q.
+
+Each Proof module checks every coefficient of the transfer recurrence
+against a packed witness. DP proves the recurrence using remaining counts
+agrees with the accumulated-count definition. Tensor checks individual
+masks up to width eight, a maximum per width through fifteen and one
+pooled maximum thereafter. Bill propagates these upper bounds through
+the nonnegative sums. Each Check module verifies the sheet in blocks
+of up to six diagonals. Join proves the resulting inequalities transfer
+to the original integer recurrence once the four demands are identified.
