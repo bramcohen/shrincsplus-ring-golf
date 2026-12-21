@@ -9073,6 +9073,7 @@ globs = [
   "Uniform2754LightMode",
   "Uniform2754LightModeBridge",
   "Uniform2754LightModeMatrix",
+  "Uniform2754LightNearWindow",
   "Uniform2754LightPackedCheck",
   "Uniform2754LightPackedDot",
   "Uniform2754LightPackedProfiles",
