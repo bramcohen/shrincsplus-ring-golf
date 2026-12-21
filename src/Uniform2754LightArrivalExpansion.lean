@@ -62,6 +62,46 @@ theorem series_coeff (q : ℕ) (gs : List SlotGroup) :
     funext r
     rw [series, factor_coeff, ih, expansion]
 
+/-- A single slot either stays empty, shifts by one early arrival, or
+shifts by one late arrival. The guards rule out truncated subtraction. -/
+def transfer (q a b : ℕ) (v : ℕ → ℕ) (r : ℕ) : ℕ :=
+  v r + a * (if 1 ≤ r then v (r-1) else 0) +
+    b * (if q+1 ≤ r then v (r-(q+1)) else 0)
+
+theorem transfer_mono (q a b : ℕ) {v w : ℕ → ℕ} (h : ∀ r, v r ≤ w r) (r : ℕ) :
+    transfer q a b v r ≤ transfer q a b w r := by
+  unfold transfer
+  refine Nat.add_le_add (Nat.add_le_add (h r) (Nat.mul_le_mul_left _ ?_))
+    (Nat.mul_le_mul_left _ ?_)
+  · split <;> first | exact h _ | exact le_rfl
+  · split <;> first | exact h _ | exact le_rfl
+
+private theorem shifted_coeff (P : Polynomial ℕ) (a d r : ℕ) :
+    (P * (C a * Polynomial.X^d)).coeff r =
+      a * (if d ≤ r then P.coeff (r-d) else 0) := by
+  rw [mul_left_comm, coeff_C_mul, coeff_mul_X_pow']
+
+theorem slot_coeff (P : Polynomial ℕ) (q a b r : ℕ) :
+    (P * (1 + C a * Polynomial.X + C b * Polynomial.X^(q+1))).coeff r =
+      transfer q a b P.coeff r := by
+  have early := shifted_coeff P a 1 r
+  rw [pow_one] at early
+  rw [mul_add, mul_add, mul_one, coeff_add, coeff_add, early, shifted_coeff, transfer]
+
+theorem expansion_succ (q a b m : ℕ) (gs : List SlotGroup) (r : ℕ) :
+    expansion q (⟨m+1,a,b⟩ :: gs) r =
+      transfer q a b (expansion q (⟨m,a,b⟩ :: gs)) r := by
+  rw [← series_coeff, ← series_coeff, series, series]
+  let A : Polynomial ℕ := 1 + C a * Polynomial.X + C b * Polynomial.X^(q+1)
+  change (A^(m+1) * series q gs).coeff r =
+    transfer q a b (A^m * series q gs).coeff r
+  rw [pow_succ, mul_right_comm]
+  exact slot_coeff (A^m * series q gs) q a b r
+
+#print axioms transfer_mono
+#print axioms slot_coeff
+#print axioms expansion_succ
+
 def slots (w : Window) (u b age tag count : ℕ) : List SlotGroup :=
   let part := fun c k => SlotGroup.mk k (rateUnit u b false age (trim w age c))
     (rateUnit u b true age (trim w age c))
