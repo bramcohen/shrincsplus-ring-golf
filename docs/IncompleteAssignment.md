@@ -766,6 +766,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1ClassFold](../src/Uniform2754IncompleteD1ClassFold.lean) computes the class sum by natural number recursion. When the cost vanishes outside high count 1, the sum reduces to one term per positive count.
 
+[D1MomentAudit](../src/Uniform2754IncompleteD1MomentAudit.lean) checks each reversed 352-bit moment field by integer cross multiplication. [D1SingleProfile](../src/Uniform2754IncompleteD1SingleProfile.lean) evaluates the packed polynomial when only high count 1 contributes. [D1SingleAudit](../src/Uniform2754IncompleteD1SingleAudit.lean) proves the resulting room and rational field inequalities for the class sum.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
