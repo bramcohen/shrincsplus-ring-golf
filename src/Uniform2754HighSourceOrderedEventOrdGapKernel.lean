@@ -30,7 +30,7 @@ structure Certified (T : Kernel) (F : ℝ) : Prop where
   last : T.marked ≤ F
   upper : T.cross^2 ≤ (F-T.vacant)*(F-T.marked)
 
-private theorem quadratic {a b c : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c)
+theorem quadratic {a b c : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c)
     (hb : b^2 ≤ a*c) (x y : ℝ) : 0 ≤ a*x^2 + 2*b*x*y + c*y^2 := by
   rcases ha.eq_or_lt with h | h
   · have hz : b = 0 := by nlinarith [sq_nonneg b]
