@@ -7,9 +7,9 @@ Piece (58): the ordered branch with the `1 <= endTicks` input discharged.
 
 `OrderedQuoteCross.endpointPriced_of_ceilings` leaves `CensusMass`, the quote ceilings `R` with `hy`, the class comparison `hc`
 and `one : 1 <= endTicks` on the ordered cells.  `OrderedEndTicksFloor.one_le_endTicks_of_cell` proves `one` for every
-`Link.Cell`.  So:
+`Link.Cell` whose end-table row is stored (`hrow`).  So:
 
-* `endpointPriced_of_ceilings_final`: `Link.EndpointPriced` from `CensusMass`, `R`, `hy`, `hc` only.
+* `endpointPriced_of_ceilings_final`: `Link.EndpointPriced` from `CensusMass`, `R`, `hy`, `hc` and `hrow` (every ordered cell has its row stored).
 
 What remains of the ordered branch is exactly those data items.
 
