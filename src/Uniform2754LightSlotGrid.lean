@@ -127,4 +127,56 @@ theorem packed_digit (B : ℕ) (h : 1 < B) (xs : Rates) (big : mass xs < B)
 #print axioms matches_step
 #print axioms step_mod
 #print axioms read_grid
+
+/-- Shift-and-mask implementation for a binary field of any width. -/
+theorem step_bits (width A E L : ℕ) :
+    (A + ((A*L) <<< (9*width)) + ((A*E) <<< (10*width))) &&&
+      ((1 <<< (81*width)) - 1) = step (2^width) A E L := by
+  simp only [Nat.shiftLeft_eq, one_mul, Nat.and_two_pow_sub_one_eq_mod, step,
+    ← pow_mul]
+  rw [Nat.mul_comm width 9, Nat.mul_comm width 10, Nat.mul_comm width 81,
+    Nat.mul_comm L A, Nat.mul_comm E A]
+
+def lanes (xs : Rates) (i : ℕ) :=
+  if i < 81 ∧ i%9 ≤ i/9 then table xs (i/9) (i%9) else 0
+
+theorem lanes_zero (xs : Rates) (i : ℕ) (hi : 81 ≤ i) : lanes xs i = 0 := by
+  exact if_neg (by omega)
+
+private theorem encode_small (B d x : ℕ) (hx : x < B^d) :
+    encode B d (unpack B x) = x := by
+  induction d generalizing x with
+  | zero =>
+    rw [pow_zero] at hx
+    simp [encode, show x = 0 by omega]
+  | succ d ih =>
+    have pos : 0 < B := by
+      by_contra! h
+      simp [show B = 0 by omega] at hx
+    have hdiv : x / B < B^d := by
+      rw [Nat.div_lt_iff_lt_mul pos]
+      simpa only [pow_succ, Nat.mul_comm] using hx
+    have rec := ih (x/B) hdiv
+    unfold encode at rec ⊢
+    rw [Finset.sum_range_succ']
+    simp only [unpack, pow_succ, ← mul_assoc, ← Finset.sum_mul, rec, pow_zero, mul_one]
+    rw [add_comm, Nat.mul_comm (x/B) B, Nat.mod_add_div]
+
+theorem packed_encode (B : ℕ) (h : 1 < B) (xs : Rates) (big : mass xs < B) :
+    packed B xs = encode B 81 (lanes xs) := by
+  have small : packed B xs < B^81 := by
+    rw [packed_eq B h]
+    exact Nat.mod_lt _ (pow_pos (by omega) _)
+  calc
+    packed B xs = encode B 81 (unpack B (packed B xs)) := (encode_small B 81 _ small).symm
+    _ = encode B 81 (lanes xs) := by
+      unfold encode
+      refine Finset.sum_congr rfl fun i hi => ?_
+      have lt := Finset.mem_range.mp hi
+      have eq := packed_digit B h xs big (i/9) (i%9) (by omega) (by omega)
+      rw [show 9*(i/9)+i%9 = i by omega] at eq
+      simp only [eq, lanes, lt, true_and]
+
+#print axioms step_bits
+#print axioms packed_encode
 end Uniform2754.LightSlotGrid
