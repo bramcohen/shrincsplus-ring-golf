@@ -1,3 +1,4 @@
+import Uniform2754LightSlotMenu
 import Uniform2754LightSlotTail
 import Uniform2754LightCostBridge
 import Uniform2754ChainRadiusProofJointShiftCharge
@@ -87,6 +88,52 @@ theorem step_weight (u b q n e : ℕ) (w : Window) (h : Bool) (F : Paired.Duty.N
   rfl
 
 #print axioms step_weight
+
+/-- Source numerator of a grouped literal, before the common row scales. -/
+def slotTerm (u b k n e : ℕ) (h : Bool) (a : ℕ → ℕ → ℕ)
+    (g s : ℕ) (j : Bool) (t : Fin 4) :=
+  slicedWord 5 u b k e (n-e) s h true j t * a g 0 ^ s * a g 1 ^ (k+n-s)
+
+def slotLiteral (u b q k n e : ℕ) (h : Bool) (a : ℕ → ℕ → ℕ) (g d : ℕ) :=
+  slotPart (k+n) (slotTerm u b k n e h a g) g d *
+    (2^24)^(q-(k+n)) * 4096^(q-n) * (16*radix b)^(q-(k+n))
+
+/-- A common continuation bound transfers the check of each grouped
+literal to a bound on the entire outgoing weight. -/
+theorem slot_literal_bound (u b q n e Z : ℕ) (w : Window) (h : Bool)
+    (F : Paired.Duty.Numeric.Kernel) (a menu M : ℕ → ℕ → ℕ)
+    (hf : ∀ s ≤ w.k+n, ∀ (j : Bool) (t : Fin 4),
+      Z * F j true (Paired.Duty.fullStep w q (w.k+n) s (slotHitIndex (w.k+n) s t)) ≤
+        menu (slotGroupIndex s j) (slotHitIndex (w.k+n) s t) *
+          a (slotGroupIndex s j) 0 ^ s * a (slotGroupIndex s j) 1 ^ (w.k+n-s) *
+            (2^24)^(q-(w.k+n)))
+    (hm : ∀ g < 6, ∀ d < 4, slotLiteral u b q w.k n e h a g d ≤ M g d) :
+    4096^(q-n) * (16*radix b)^(q-(w.k+n)) *
+      (Z * _root_.Uniform2754.LightCost.eWeight w.k n (stepWord u b w h) (stepNext q w F n) e) ≤
+        ∑ g ∈ range 6, ∑ d ∈ range 4, menu g d * M g d := by
+  let U := (2^24 : ℕ)^(q-(w.k+n))
+  let B := 4096^(q-n) * (16*radix b)^(q-(w.k+n))
+  let f := slotTerm u b w.k n e h a
+  rw [step_weight]
+  refine le_trans (b := B * (U * (∑ g ∈ range 6, ∑ d ∈ range 4,
+      menu g d * slotPart (w.k+n) (f g) g d))) ?_ ?_
+  · apply Nat.mul_le_mul_left
+    rw [slot_group_dependent]
+    simp only [mul_sum]
+    refine sum_le_sum fun s hs => sum_le_sum fun j _ => sum_le_sum fun t _ => ?_
+    have p := Nat.mul_le_mul_left (slicedWord 5 u b w.k e (n-e) s h true j t)
+      (hf s (Nat.le_of_lt_succ (mem_range.mp hs)) j t)
+    unfold f slotTerm U
+    unfold slotHitIndex at p ⊢
+    rw [Nat.mul_left_comm Z]
+    exact p.trans_eq (by ring)
+  · simp only [mul_sum]
+    refine sum_le_sum fun g hg => sum_le_sum fun d hd => ?_
+    refine le_trans ?_ (Nat.mul_le_mul_left (menu g d) (hm g (mem_range.mp hg) d (mem_range.mp hd)))
+    unfold B U f slotLiteral
+    exact le_of_eq (by ring)
+
+#print axioms slot_literal_bound
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
