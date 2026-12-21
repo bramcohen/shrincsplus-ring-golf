@@ -389,6 +389,10 @@ The [batch generator](../tools/incomplete_side_batch.py) writes one Lean module 
 
 The generator chooses the digit width from the work width, ten extra bits for the charge and the coefficient shift. At least two lanes are reserved for the final product. The budget controls estimated work per segment. Reducing it shortens each kernel check. In the generated module `Left.chain` and `Right.chain` verify every proposed boundary with `decide +kernel`, `ok` checks the row flags, and `calculated` verifies the final list of products. A smaller `--stop` changes the reversal index and is for tests only. These checks establish the computed values. Applying them to a bill additionally requires the scalar comparison and its size conditions.
 
+[SideCoefficient](../src/Uniform2754IncompleteSideCoefficient.lean) bounds the scalar fee by rounding the base coefficient and the coefficient per return unit upward separately. The theorem `costSize` allows ten extra bits for the result when 1 ≤ p ≤ 12, the shift is at least 15, and the rate is below 32768. [SideCostVector](../src/Uniform2754IncompleteSideCostVector.lean) proves that packed rounding computes this charge digit by digit.
+
+[SideOrdered](../src/Uniform2754IncompleteSideOrdered.lean) proves that a cached price lookup equals pricing the cumulative row at the next threshold, and that dropping higher breakpoints preserves all remaining lookups. [SideLive](../src/Uniform2754IncompleteSideLive.lean) proves that trimming retains precisely the eligible endpoints of a sorted list and that the collected charges remain sorted.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
