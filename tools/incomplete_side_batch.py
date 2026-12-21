@@ -127,6 +127,102 @@ end Uniform2754.SideEval.Wide.{name}""")
     return "\n".join(lines)
 
 
+def bridge(name, length, price, keys, bits, work, shift, stop, budget):
+    """Write the comparison theorems after the computational declarations."""
+    t = max(2, len(keys))
+    w = ((work + shift + 10 + 7)//8)*8
+    n = stop+1
+    height = 10-(length-1).bit_length()
+    top = max(c for _, c in keys).bit_length()
+    caps = [c for _, c in keys]
+    ages = [m for m, _ in keys]
+    lines = []
+    emit = lines.append
+    emit(f"""
+namespace Uniform2754.SideEval.Wide.{name}
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 100000
+set_option Elab.async false
+
+def spec : Batch :=
+  ⟨{stop}, {length}, {height}, {price}, {w}, {work}, {shift}, {bits}, {t}, {top},
+    fun i => ({caps} : List ℕ).getD i 0,
+    fun i => ({ages} : List ℕ).getD i 3⟩
+
+theorem grid : spec.Grid := by
+  constructor <;> simp only [spec] <;> decide
+
+theorem prefixEq (r : ℕ) :
+    prefixOnes (({n}-r)*{t}) = ones {w} (({n}-r)*{t}) :=
+  onesDrop (by decide) (Nat.mul_le_mul_right {t} (Nat.sub_le {n} r))
+
+theorem fitsEq : fits = spec.fits := by
+  funext r z
+  rw [fits,prefixEq]
+  rfl
+
+""")
+    for j in range(11):
+        emit(f"theorem bankEq{j} : bank{j} = spec.stack {j} {t} := by decide +kernel")
+    emit("""theorem weightedEq (v j : ℕ) (hj : j ≤ 10) :
+    weighted v j = spec.weighted v j := by
+  interval_cases j""")
+    for j in range(11):
+        emit(f"  · rw [weighted,multiply{j}Eq,bankEq{j}]; rfl")
+    for j in range(3):
+        block = sum(((1 << w)-1) << (k*w) for k, (m, _) in enumerate(keys)
+                    if m <= max(1, j))
+        emit(f"theorem maskEq{j} : {block} = vec {w} {t} (fun k =>\n"
+             f"    if spec.keep k {j} then 2^{w}-1 else 0) := by decide +kernel")
+    emit(f"""
+theorem allowEq (v j : ℕ) : allow v j = spec.allow v j := by
+  match j with
+  | 0 => rw [allow,maskEq0]; rfl
+  | 1 => rw [allow,maskEq1]; rfl
+  | 2 => rw [allow,maskEq2]; rfl
+  | i+3 => rw [allow,Batch.allow,if_neg (by omega)] <;> omega
+
+theorem costEq : cost = spec.cost := by
+  funext e v
+  simp only [cost,prefixEq,allowEq,weightedEq v _ (Nat.sub_le 10 _),
+    Batch.cost,decode,combine,upward,roundUp,Nat.shiftLeft_eq,one_mul,Nat.mul_assoc]
+  rfl
+""")
+    for side, gap in (("Left", length-1), ("Right", length)):
+        emit(f"""theorem verified{side} : spec.checked {gap} {side}.result := by
+  refine ⟨?_,{side}.ok⟩
+  have h := {side}.chain
+  rw [{side}.runSide,costEq,fitsEq] at h
+  exact h
+""")
+    idx = 0
+    for k, (m, cap) in enumerate(keys):
+        for age in ([0,1] if m == 1 else [m]):
+            out = 1 if age == 0 else 2
+            emit(f"""theorem amount{idx} :
+    spec.amount {k} {age} Left.result Right.result = output.getD {idx} 0 :=
+  congrArg (fun xs => xs.getD {idx} 0) calculated
+theorem fitsL{idx} : fits 0 Left.values.{out} = true := by decide +kernel
+theorem fitsR{idx} : fits 0 Right.values.{out} = true := by decide +kernel""")
+            if stop == 2048-length:
+                emit(f"""theorem bound{idx} :
+    block {age} {length} {height} {cap} {price} (2^{bits}) 0 {n} ≤ output.getD {idx} 0 := by
+  have h := Batch.blockLe (k := {k}) (m := {age}) grid (by decide) (by decide)
+    (by decide) (by decide) verifiedLeft verifiedRight
+    (by rw [←fitsEq]; exact fitsL{idx}) (by rw [←fitsEq]; exact fitsR{idx})
+  have e := h.trans_eq amount{idx}
+  change block {age} spec.L spec.h (spec.cap {k}) spec.p spec.scale 0 (2049-spec.L) ≤ _ at e
+  simp only [Batch.scale, spec, List.getD, List.getElem?_cons_zero,
+    {"List.getElem?_cons_succ, " if k else ""}Option.getD] at e
+  exact e
+#print axioms bound{idx}""")
+            idx += 1
+    emit(f"""#print axioms verifiedLeft
+#print axioms verifiedRight
+end Uniform2754.SideEval.Wide.{name}""")
+    return "\n".join(lines)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("name")
@@ -138,8 +234,19 @@ if __name__ == "__main__":
     parser.add_argument("--shift", type=int, default=29)
     parser.add_argument("--stop", type=int)
     parser.add_argument("--budget", type=int, default=320_000_000)
+    parser.add_argument("--link", metavar="MODULE",
+                        help="emit comparison proofs importing the replay module")
     args = parser.parse_args()
     keys = [tuple(map(int, key.split(","))) for key in args.keys]
     stop = 2048-args.length if args.stop is None else args.stop
-    print(generate(args.name, args.length, args.price, keys, args.bits, args.work,
-                   args.shift, stop, args.budget))
+    params = (args.name, args.length, args.price, keys, args.bits, args.work,
+              args.shift, stop, args.budget)
+    text = generate(*params)
+    if args.link:
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_.]*", args.link):
+            parser.error("expected the imported module name")
+        print("import Uniform2754IncompleteSideBatchTotal")
+        print("import", args.link)
+        print(bridge(*params))
+    else:
+        print(text)
