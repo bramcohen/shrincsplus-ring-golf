@@ -9076,6 +9076,7 @@ globs = [
   "Uniform2754LightPilotBasics",
   "Uniform2754LightPrefixSum",
   "Uniform2754LightRecordChain",
+  "Uniform2754LightRecordPrefix",
   "Uniform2754LightRecordPrice",
   "Uniform2754LightRecordSubtotal",
   "Uniform2754LightRecordTotal",
