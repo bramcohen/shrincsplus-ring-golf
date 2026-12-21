@@ -52,16 +52,18 @@ theorem le_cellsSum_of_mem {S : Finset (ℕ × ℕ × ℕ × ℕ)} {T : ℕ → 
     (hT : ∀ A B C D, 0 ≤ T A B C D) (hP : ∀ f, 0 ≤ Pf f) (q k m : ℕ)
     {x : ℕ × ℕ × ℕ × ℕ} (hx : x ∈ S) :
     cellContribution (T x.1 x.2.1 x.2.2.1 x.2.2.2) Pf q k m x.1 x.2.1 x.2.2.1 x.2.2.2
-      ≤ cellsSum S T Pf q k m :=
-  single_le_sum (f := fun x => cellContribution (T x.1 x.2.1 x.2.2.1 x.2.2.2) Pf q k m x.1 x.2.1 x.2.2.1 x.2.2.2)
+      ≤ cellsSum S T Pf q k m := by
+  unfold cellsSum
+  exact single_le_sum (f := fun x => cellContribution (T x.1 x.2.1 x.2.2.1 x.2.2.2) Pf q k m x.1 x.2.1 x.2.2.1 x.2.2.2)
     (fun x _ => cellContribution_nonneg (hT _ _ _ _) hP _ _ _ _ _ _ _) hx
 
 theorem le_shapesSum_of_mem {σ : Type*} {Sh : Finset σ} {S : σ → Finset (ℕ × ℕ × ℕ × ℕ)}
     {T : σ → ℕ → ℕ → ℕ → ℕ → ℚ} {Pf : σ → ℕ → ℚ}
     (hT : ∀ s A B C D, 0 ≤ T s A B C D) (hP : ∀ s f, 0 ≤ Pf s f) (q : ℕ) (k m : σ → ℕ)
     {s : σ} (hs : s ∈ Sh) :
-    cellsSum (S s) (T s) (Pf s) q (k s) (m s) ≤ shapesSum Sh S T Pf q k m :=
-  single_le_sum (f := fun s => cellsSum (S s) (T s) (Pf s) q (k s) (m s))
+    cellsSum (S s) (T s) (Pf s) q (k s) (m s) ≤ shapesSum Sh S T Pf q k m := by
+  unfold shapesSum
+  exact single_le_sum (f := fun s => cellsSum (S s) (T s) (Pf s) q (k s) (m s))
     (fun s _ => cellsSum_nonneg (S s) (hT s) (hP s) q (k s) (m s)) hs
 
 /-- One placement term of one cell of one shape bounds the whole ordered price from below. -/
