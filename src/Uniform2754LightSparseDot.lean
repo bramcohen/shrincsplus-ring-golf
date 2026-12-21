@@ -1,3 +1,4 @@
+import Uniform2754LightDigitPacked
 import Uniform2754LightDotLoop
 
 /-! UNTESTED. Consume the arrival word from the low end, dividing
@@ -39,5 +40,44 @@ theorem sparseDot_eq (i : Fin 3) (q : ℕ) (h j : Bool) (w : Window) :
   simp only [sparseDot, consumeDigits_eq, Nat.zero_add, lanePay_eq, dotLoop_eq, digitArrival]
 
 #print axioms sparseDot_eq
+open _root_.Uniform2754.LightDigitDot
+
+/-- The packed certificate and the rolling evaluator compute the same window total. -/
+theorem packedProduct_eq_sparseDot (i : Fin 3) (q : ℕ) (h j : Bool) (w : Window) {R C : ℕ}
+    (hp : ∀ x < (q+1)^2, tariffPrice gridUnit i q h j w (x%(q+1)) (x/(q+1)) ≤ C)
+    (big : (∑ x ∈ range ((q+1)^2), digitLane i q w x) * C < R) :
+    _root_.Alias29.Radix.unpack R
+      (_root_.Alias29.Radix.encode R ((q+1)^2) (digitLane i q w) *
+        _root_.Alias29.Radix.encode R ((q+1)^2)
+          (revPrice ((q+1)^2) (fun x => tariffPrice gridUnit i q h j w (x%(q+1)) (x/(q+1)))))
+      ((q+1)^2 - 1) = sparseDot i q h j w := by
+  have zero : ∀ x, (q+1)^2 ≤ x → digitLane i q w x = 0 := by
+    intro x hx
+    simp [digitLane, Nat.not_lt.mpr hx]
+  rw [_root_.Uniform2754.LightDigitDot.extract (by positivity) _ _ zero hp big,
+    sparseDot_eq, dotLoop_eq]
+  refine sum_congr rfl fun x hx => ?_
+  simp only [digitLane, mem_range.mp hx, true_and, JoinedAge.Gate.word_eq, digitArrival]
+  rw [ite_mul, zero_mul]
+
+theorem packedCheck_iff_sparseDot (i : Fin 3) (q : ℕ) (h j : Bool) (w : Window) (limit : ℕ) :
+    PackedCheck i q h j w limit ↔
+      2^144 * sparseDot i q h j w ≤ limit * vDen gridUnit q w (q-w.k-w.x) 0 := by
+  constructor
+  · rintro ⟨R, C, hp, big, check⟩
+    rw [packedProduct_eq_sparseDot i q h j w hp big] at check
+    exact check
+  · intro check
+    let price := fun x : ℕ => tariffPrice gridUnit i q h j w (x%(q+1)) (x/(q+1))
+    let C := ∑ x ∈ range ((q+1)^2), price x
+    let R := (∑ x ∈ range ((q+1)^2), digitLane i q w x) * C + 1
+    have hp : ∀ x < (q+1)^2, price x ≤ C := fun x hx =>
+      single_le_sum (f := price) (fun _ _ => Nat.zero_le _) (mem_range.mpr hx)
+    have big : (∑ x ∈ range ((q+1)^2), digitLane i q w x) * C < R := Nat.lt_succ_self _
+    refine ⟨R, C, hp, big, ?_⟩
+    rw [packedProduct_eq_sparseDot i q h j w hp big]
+    exact check
+
+#print axioms packedCheck_iff_sparseDot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
