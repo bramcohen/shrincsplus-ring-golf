@@ -3197,6 +3197,7 @@ globs = [
   "Uniform2754ChainLateProofDpSubsets",
   "Uniform2754ChainLateProofDpSurviving",
   "Uniform2754ChainLateProofDpTable",
+  "Uniform2754ChainLateProofDpTariff",
   "Uniform2754ChainLateProofDpTerminalInj",
   "Uniform2754ChainLateProofDpTerminalMasks",
   "Uniform2754ChainLateProofDpTerminalState",
