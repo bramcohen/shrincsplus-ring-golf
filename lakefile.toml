@@ -8815,6 +8815,7 @@ globs = [
   "Uniform2754OrderedSingle",
   "Uniform2754OrderedSoundSkeleton",
   "Uniform2754OrderedSoundTerm",
+  "Uniform2754OrderedSumLift",
   "Uniform2754OrderedTerminalFee",
   "Uniform2754OrderedUnionBound",
   "Uniform2754Ordinary",
