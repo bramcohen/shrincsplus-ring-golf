@@ -37,6 +37,16 @@ proofs connect the lightweight recurrence to the original by induction on the ma
 `Coins.Rounded.upper36` proves `Coins.Integers.upper36 fee40 fee36 77`
 in the AnyCut namespace. These are the five B40 sheets and the B36 sheet.
 
+## Date twelve
+
+    python3 -B "$here/datetwelve.py" "$out"
+    (cd "$out" && shasum -a 256 -c "$here/datetwelve.sha256")
+
+This needs no archive. It writes `Uniform2754ChainRepairRoundDateTwelve`, which
+imports the generated Upper module and `Uniform2754OrderedDateTwelveUpper` from src.
+Compile it after Upper. `Uniform2754.OrderedAssign.dateTwelve : DateTwelveBound table8`
+depends on the standard axioms and checks in about 5 CPU s.
+
 ## Regular stages
 
     python3 -B "$here/regular.py" "$archive" "$out"
