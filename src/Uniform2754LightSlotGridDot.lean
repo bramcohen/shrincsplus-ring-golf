@@ -108,4 +108,56 @@ theorem conv_no_carry (M A B : ℕ) (xs : ℕ → Rates) (c : ℕ → ℕ)
   fun r => (conv_le_mass M A xs c hc ha r).trans_lt budget
 
 #print axioms conv_no_carry
+
+open Alias29.Radix
+
+/-- At digit r only arrivals in the last 81 positions can contribute. -/
+def arrivalBand (a : ℕ → ℕ) (r : ℕ) :=
+  ∑ i ∈ range (r+1), if r-i < 81 then a i else 0
+
+theorem conv_le_band (c a : ℕ → ℕ) (C : ℕ)
+    (hc : ∀ i, 81 ≤ i → c i = 0) (bound : ∀ i < 81, c i ≤ C) (r : ℕ) :
+    conv c a r ≤ C * arrivalBand a r := by
+  rw [conv, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, ← sum_range_reflect,
+    arrivalBand, mul_sum]
+  refine sum_le_sum fun i hi => ?_
+  have h := mem_range.mp hi
+  change c (r-i) * a (r-(r-i)) ≤ C * (if r-i < 81 then a i else 0)
+  rw [show r-(r-i) = i by omega]
+  split
+  · exact Nat.mul_le_mul_right _ (bound (r-i) (by omega))
+  · rw [hc (r-i) (by omega), zero_mul, mul_zero] <;> exact le_rfl
+
+theorem conv_lt_guard (c a : ℕ → ℕ) (C g : ℕ)
+    (hc : ∀ i, 81 ≤ i → c i = 0) (bound : ∀ i < 81, c i ≤ C)
+    (budget : ∀ r, C * arrivalBand a r < 2^g) (r : ℕ) :
+    conv c a r < 2^g :=
+  (conv_le_band c a C hc bound r).trans_lt (budget r)
+
+/-- Read the selected product digit after discarding the first 80 lanes.
+The bound holds for all convolution entries, including cross terms. -/
+theorem shifted_digit (c a : ℕ → ℕ) (M m : ℕ) (hm : m < M)
+    (hc : ∀ i, 81 ≤ i → c i = 0) (ha : ∀ i, 81*M ≤ i → a i = 0)
+    (h : ∀ r, conv c a r < 2^351) :
+    ((encode (2^352) 81 c * encode (2^352) (81*M) a) >>> (352*80)) /
+      (2^(81*352))^m % 2^351 = conv c a (80+81*m) := by
+  let B : ℕ := 2^352
+  have big (r : ℕ) : conv c a r < B := (h r).trans (by unfold B; decide)
+  have pos : 0 < B := by unfold B; decide
+  have read := kronecker_digit B 81 (81*M) pos c a hc ha big (80+81*m) (by omega)
+  have digit (v i : ℕ) : unpack B v i = v / B^i % B := by
+    induction i generalizing v with
+    | zero => simp [unpack]
+    | succ i ih => rw [unpack, ih, Nat.div_div_eq_div_mul, pow_succ']
+  rw [digit] at read
+  have denom : (2:ℕ)^(352*80) * (2^(81*352))^m = B^(80+81*m) := by
+    rw [pow_add, pow_mul B 81 m]
+    unfold B
+    rw [← pow_mul (2:ℕ) 352 80, ← pow_mul (2:ℕ) 352 81, Nat.mul_comm 81 352]
+  rw [Nat.shiftRight_eq_div_pow, Nat.div_div_eq_div_mul, denom,
+    ← Nat.mod_mod_of_dvd _ (show (2:ℕ)^351 ∣ B from Nat.pow_dvd_pow 2 (by decide : 351 ≤ 352)),
+    read, Nat.mod_eq_of_lt (h (80+81*m))]
+
+#print axioms conv_lt_guard
+#print axioms shifted_digit
 end Uniform2754.LightSlotGrid
