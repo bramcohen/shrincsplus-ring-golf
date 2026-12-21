@@ -26,7 +26,7 @@ theorem recordPrice_of_checks {q : ℕ} {i : Fin 3} {p : ℕ → Menu} (data : �
         digit coeff cut) = true))
     (m : ℕ) (hm : m ≤ 6) (w : Window) (hw : domain q w) :
     (3999 * 999^m * H q) * slicedPass 5 (Event.width i) b q w false false
-      (walk 5 (Event.width i) q (fourFast gridUnit i q) m) ≤
+      (Reuse.Later.walk 5 (Event.width i) q (fourFast gridUnit i q) m) ≤
     (4000 * 1000^m * rollUnit (Event.width i) q (rowUnit gridUnit q) m) *
       recordPrice (Event.width i) b q (p m) w :=
   recordPrice_bound i q b m (p m) hu hq

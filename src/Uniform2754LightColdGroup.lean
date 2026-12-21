@@ -15,21 +15,21 @@ theorem coldRows_group (n : ℕ) (d d' : Fin 4) (w : Window) (E L x y : ℕ)
     (h : d.val ≤ 1 ↔ d'.val ≤ 1) :
     coldRows n d w E L x y = coldRows n d' w E L x y := by
   have e : (if d.val ≤ 1 then w.z else 0) = (if d'.val ≤ 1 then w.z else 0) := if_congr h rfl rfl
-  unfold coldRows choices billFlag upperProfile
+  unfold coldRows WideFinal.choices billFlag upperProfile
   rw [e]
 
 theorem hotRows_group (n : ℕ) (d d' : Fin 4) (w : Window) (E L x y : ℕ)
     (h : d.val ≤ 1 ↔ d'.val ≤ 1) :
     hotRows n d w E L x y = hotRows n d' w E L x y := by
   have e : (if d.val ≤ 1 then w.z else 0) = (if d'.val ≤ 1 then w.z else 0) := if_congr h rfl rfl
-  unfold hotRows choices billFlag upperProfile
+  unfold hotRows WideFinal.choices billFlag upperProfile
   rw [e]
 
 theorem quietRows_group (n : ℕ) (d d' : Fin 4) (w : Window) (E L x y : ℕ)
     (h : d.val ≤ 1 ↔ d'.val ≤ 1) :
     quietRows n d w E L x y = quietRows n d' w E L x y := by
   have e : (if d.val ≤ 1 then w.z else 0) = (if d'.val ≤ 1 then w.z else 0) := if_congr h rfl rfl
-  unfold quietRows choices billFlag upperProfile
+  unfold quietRows WideFinal.choices billFlag upperProfile
   rw [e]
 
 #print axioms coldRows_group

@@ -10,7 +10,7 @@ open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex Paired
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
-open Reuse
+open Reuse WideFinal
 open scoped Classical
 noncomputable section
 set_option maxHeartbeats 3200000
