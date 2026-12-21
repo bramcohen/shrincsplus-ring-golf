@@ -71,9 +71,40 @@ theorem DateTwelveBound.of_le {t8 t8' : ℕ → ℕ → ℚ} (h : ∀ k h, t8 k 
     (hb : DateTwelveBound t8') : DateTwelveBound t8 :=
   (dateTwelveSum_mono h 77).trans hb
 
+/-- The sum regrouped as `k` outside and `h < N + 1 - k` inside (the shape a term-by-term evaluation
+runs over). -/
+theorem dateTwelveSum_eq (t8 : ℕ → ℕ → ℚ) (N : ℕ) :
+    dateTwelveSum t8 N = ∑ k ∈ range (N + 1), ∑ h ∈ range (N + 1 - k), dateTwelveTerm t8 N k h := by
+  have inner : ∀ k ∈ range (N + 1),
+      ∑ h ∈ range (N + 1), (if k + h ≤ N then dateTwelveTerm t8 N k h else 0) =
+        ∑ h ∈ range (N + 1 - k), dateTwelveTerm t8 N k h := by
+    intro k _
+    rw [← Finset.sum_filter]
+    refine sum_congr ?_ (fun _ _ => rfl)
+    ext h
+    simp only [mem_filter, mem_range]
+    omega
+  unfold dateTwelveSum
+  rw [Finset.sum_filter, Finset.sum_product]
+  exact sum_congr rfl fun k hk => inner k hk
+
+/-- **Term by term**: bound each term by `b k h`; if the `b` sum is at most `2^-25`, so is the date-twelve
+sum.  A numeric evaluation supplies `b` (for instance exact rationals against `Partial.table8`). -/
+theorem dateTwelveBound_of_terms {t8 : ℕ → ℕ → ℚ} (b : ℕ → ℕ → ℚ)
+    (hb : ∀ k h, k + h ≤ 77 → dateTwelveTerm t8 77 k h ≤ b k h)
+    (hsum : ∑ k ∈ range 78, ∑ h ∈ range (78 - k), b k h ≤ 1 / 2 ^ 25) : DateTwelveBound t8 := by
+  unfold DateTwelveBound
+  rw [dateTwelveSum_eq]
+  refine le_trans ?_ hsum
+  refine sum_le_sum fun k hk => sum_le_sum fun h hh => hb k h ?_
+  simp only [mem_range] at hk hh
+  omega
+
 #print axioms tariffT_mono
 #print axioms dateTwelveSum_nonneg
 #print axioms dateTwelveSum_mono
 #print axioms DateTwelveBound.of_le
+#print axioms dateTwelveSum_eq
+#print axioms dateTwelveBound_of_terms
 
 end Uniform2754.OrderedAssign
