@@ -47,7 +47,12 @@ theorem indexLoad_mono {q q' : ℕ} (h : q ≤ q') : indexLoad q ≤ indexLoad q
   unfold indexLoad; split_ifs <;> omega
 
 theorem indexLoad_idem (q : ℕ) : indexLoad (indexLoad q) = indexLoad q := by
-  unfold indexLoad; split_ifs <;> omega
+  by_cases h1 : q ≤ 37
+  · rw [indexLoad_eq_of_le h1, indexLoad_eq_of_le h1]
+  by_cases h2 : 54 ≤ q
+  · rw [indexLoad_eq_of_ge h2, indexLoad_eq_of_ge h2]
+  rcases indexLoad_mem (by omega) (by omega) with h | h | h | h <;> rw [h] <;>
+    first | decide | (unfold indexLoad; norm_num)
 
 theorem promoteFactor_self (q : ℕ) : promoteFactor q q = 1 := by
   unfold promoteFactor; simp

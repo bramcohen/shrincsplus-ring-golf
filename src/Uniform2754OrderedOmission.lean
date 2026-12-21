@@ -62,7 +62,11 @@ theorem contactFactor_nonneg (second : Bool) (q : ℕ) : 0 ≤ contactFactor sec
   · split_ifs <;> norm_num
 
 theorem contactFactor_second (q : ℕ) : contactFactor true q = 2 * contactFactor false q := by
-  unfold contactFactor; simp only [if_true, Bool.false_eq_true, if_false]; ring
+  unfold contactFactor
+  first
+    | (show (2 : ℚ) * q / 1024 = 2 * (2 * q / 2048); ring)
+    | (simp; ring)
+    | simp
 
 theorem contactFactor_mono (second : Bool) {q q' : ℕ} (h : q ≤ q') :
     contactFactor second q ≤ contactFactor second q' := by
