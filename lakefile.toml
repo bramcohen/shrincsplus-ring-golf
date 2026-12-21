@@ -4552,6 +4552,8 @@ globs = [
   "Uniform2754ChainRepairGapStep",
   "Uniform2754ChainRepairGapSurvivor",
   "Uniform2754ChainRepairGapSweep",
+  "Uniform2754ChainRepairGapSweepMap",
+  "Uniform2754ChainRepairGapSweepProof",
   "Uniform2754ChainRepairGapTag",
   "Uniform2754ChainRepairGapTrailImage",
   "Uniform2754ChainRepairGapTrailLedger",
