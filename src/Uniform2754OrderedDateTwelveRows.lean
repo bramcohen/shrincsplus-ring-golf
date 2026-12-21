@@ -14,6 +14,11 @@ checking each index separately, so here is the row form:
 Each row inequality is then a separate evaluation (78 small kernel checks against `Partial.table8` instead of
 one double sum), and the outer sum of the 78 rational row bounds is one cheap `norm_num`/`decide` check.
 
+* `dateTwelveSum_mono_cap`, `DateTwelveBound.of_cap`: the chain's ledgers (`ChainRepairLedger`, `...FinalCap`) carry a
+  table `E` with `table8 a b <= E a b` only for `a + b <= n`; the date-twelve sum only reads `k + h <= 77`, so the
+  obligation for `E` gives it for any table below `E` on that range;
+* `dateTwelveBound_of_cap_rows`: both together, the row form for a capped table `E`.
+
 Consumer: `DateTwelveBound t8`, the overflow debit of the ordered branch.
 
 No `sorry`.
@@ -31,6 +36,28 @@ theorem dateTwelveBound_of_rows {t8 : ℕ → ℕ → ℚ} (r : ℕ → ℚ)
   have := mem_range.mp hk
   omega
 
+theorem dateTwelveSum_mono_cap {t8 E : ℕ → ℕ → ℚ} (cap : ∀ k h, k + h ≤ 77 → t8 k h ≤ E k h) :
+    dateTwelveSum t8 77 ≤ dateTwelveSum E 77 := by
+  unfold dateTwelveSum
+  refine sum_le_sum fun p hp => ?_
+  have hp' := (mem_filter.mp hp).2
+  unfold dateTwelveTerm
+  refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+  unfold tariffT
+  exact div_le_div_of_nonneg_right (cap p.1 p.2 hp') (by positivity)
+
+theorem DateTwelveBound.of_cap {t8 E : ℕ → ℕ → ℚ} (cap : ∀ k h, k + h ≤ 77 → t8 k h ≤ E k h)
+    (hb : DateTwelveBound E) : DateTwelveBound t8 :=
+  (dateTwelveSum_mono_cap cap).trans hb
+
+theorem dateTwelveBound_of_cap_rows {t8 E : ℕ → ℕ → ℚ} (cap : ∀ k h, k + h ≤ 77 → t8 k h ≤ E k h)
+    (r : ℕ → ℚ) (hr : ∀ k, k ≤ 77 → ∑ h ∈ range (78 - k), dateTwelveTerm E 77 k h ≤ r k)
+    (hsum : ∑ k ∈ range 78, r k ≤ 1 / 2 ^ 25) : DateTwelveBound t8 :=
+  DateTwelveBound.of_cap cap (dateTwelveBound_of_rows r hr hsum)
+
 #print axioms dateTwelveBound_of_rows
+#print axioms dateTwelveSum_mono_cap
+#print axioms DateTwelveBound.of_cap
+#print axioms dateTwelveBound_of_cap_rows
 
 end Uniform2754.OrderedAssign
