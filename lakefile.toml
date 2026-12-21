@@ -8910,6 +8910,7 @@ globs = [
   "Uniform2754LightSupersolution",
   "Uniform2754LightSwar",
   "Uniform2754LightTerminalSeven",
+  "Uniform2754LightTerminalSource",
   "Uniform2754LightTicketFees",
   "Uniform2754LightTopDiv",
   "Uniform2754LightTreeLookup",
