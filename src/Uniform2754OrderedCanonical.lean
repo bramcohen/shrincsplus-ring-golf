@@ -38,7 +38,7 @@ theorem completeClass_le_selectedSize (k : Fin 3) (n j : ℕ) (m : Fin 9) (hm : 
 
 theorem physCost_le_canonical (k : Fin 3) (n j : ℕ) (m : Fin 9) (hm : m.val < 8) (hi : j < 44)
     (last : j + min 11 (45 - j) ≤ 44) :
-    Link.physCost k n j m ≤ Load.unitCap k *
+    Link.physCost k n j m ≤ Short2755.Primary.RootGame.Alias29.Load.unitCap k *
       avg (fun y => ∑ g ∈ widthRoutes k j (min 11 (45 - j)) (m.val + 3), roleQuote k y j n hi g) := by
   have h1 : Link.physCost k n j m ≤
       ∑ _u ∈ ({()} : Finset Unit),

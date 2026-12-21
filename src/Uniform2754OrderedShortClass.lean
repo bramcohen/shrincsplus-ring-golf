@@ -32,7 +32,7 @@ open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
 open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
 
 theorem physCost_le_short (k : Fin 3) (n j : ℕ) (m : Fin 9) (hm : m.val < 8) (hi : j < 44) :
-    Link.physCost k n j m ≤ Load.unitCap k *
+    Link.physCost k n j m ≤ Short2755.Primary.RootGame.Alias29.Load.unitCap k *
       avg (fun y => ∑ g ∈ templates (min 11 (45 - j)) (m.val + 3), roleQuote k y j n hi g) :=
   Return.OrbitBill.shortClass k n j (min 11 (45 - j)) (min_le_left ..) hi m hm
 
@@ -44,14 +44,14 @@ theorem lt_eight_of_menu {j q : ℕ} {m : Fin 9}
 
 theorem physCost_le_short_of_menu (k : Fin 3) (n j : ℕ) (m : Fin 9) {q : ℕ}
     (h : Uniform2754.OrderedMenu.orderedMenu (j + 1) (m.val + 3) q) :
-    ∃ hi : j < 44, Link.physCost k n j m ≤ Load.unitCap k *
+    ∃ hi : j < 44, Link.physCost k n j m ≤ Short2755.Primary.RootGame.Alias29.Load.unitCap k *
       avg (fun y => ∑ g ∈ templates (min 11 (45 - j)) (m.val + 3), roleQuote k y j n hi g) := by
   have hj : j < 44 := by have := h.2.1; omega
   exact ⟨hj, physCost_le_short k n j m (lt_eight_of_menu h) hj⟩
 
 theorem bound_of_short (k : Fin 3) (e j : ℕ) (m : Fin 9) {q : ℕ} {P : ℚ}
     (h : Uniform2754.OrderedMenu.orderedMenu (j + 1) (m.val + 3) q)
-    (quote : ∀ hi : j < 44, Link.cellWeight k e j * (Load.unitCap k *
+    (quote : ∀ hi : j < 44, Link.cellWeight k e j * (Short2755.Primary.RootGame.Alias29.Load.unitCap k *
       avg (fun y => ∑ g ∈ templates (min 11 (45 - j)) (m.val + 3), roleQuote k y j (e + 1) hi g)) ≤ P) :
     Link.cellWeight k e j * Link.physCost k (e + 1) j m ≤ P := by
   obtain ⟨hi, hc⟩ := physCost_le_short_of_menu k (e + 1) j m h
