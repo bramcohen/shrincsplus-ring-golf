@@ -800,6 +800,8 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 
 [D1FullAudit](../src/Uniform2754IncompleteD1FullAudit.lean) checks all allowed count and height pairs against the moment fields. [D1FourthBank](../src/Uniform2754IncompleteD1FourthBank.lean) covers all 75 date 4 rows at loads 4 through 28 using both heights. Run `python3 -B tools/d1_fourth_moments.py` to verify the generated modules or add `--write` to regenerate them.
 
+[D1FourthState](../src/Uniform2754IncompleteD1FourthState.lean) identifies the final class and price for each entry of the date 4 matrix. [D1FourthBill](../src/Uniform2754IncompleteD1FourthBill.lean) sums the rational payouts and [D1FourthAnchor](../src/Uniform2754IncompleteD1FourthAnchor.lean) rounds each class once. [D1FourthBounds](../src/Uniform2754IncompleteD1FourthBounds.lean) proves the three anchor bounds, the empty interpolation plan and the 75 moment inequalities for the full count and height profile.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
