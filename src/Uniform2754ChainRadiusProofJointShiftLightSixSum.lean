@@ -76,6 +76,19 @@ def account (P : Panel) (k e l s : ℕ) (off : Bool) (m t : Mask) :=
 def collect (P : Panel) (k e l : ℕ) (off : Bool) :=
   sumTo (fun s => ∑ m,∑ t, account P k e l s off m t) (k+e+l+1)
 
+/-- Charge every row with at least slots units left. Smaller budgets
+    need an empty-front proof only up to the actual remaining budget. -/
+structure RowPricesAt (slots q : ℕ) (P : Panel) : Prop where
+  front : ∀ d : Fin 4, ∀ (b : ℕ) (m : Mask), d ∈ m → ∀ i : Bool,
+    b ≤ q → b < slots → 2*(Partial.due i d m).card ≤ q-b →
+    emptyFront (Partial.due i d m).card q d b m b
+  live : ∀ d : Fin 4, ∀ w : Window, ∀ s m, m ∈ Bands.first d →
+    s ≤ w.k → w.k+w.x ≤ q → w.k+slots ≤ q →
+    cached gridUnit q d w s m 0 ≤ P 0 (min m.card 2) w.k s
+  due : ∀ d : Fin 4, ∀ w : Window, ∀ s m, d ∈ m → ∀ r, (∃ i, (Partial.due i d m).card = r) → 1 ≤ r →
+    s+r ≤ w.k → w.k+w.x ≤ q → w.k+slots ≤ q → 2*r ≤ w.k →
+    cached gridUnit q d w s m r ≤ P r (min m.card 2) w.k s
+
 structure RowPrices (q : ℕ) (P : Panel) : Prop where
   front : ∀ d : Fin 4, ∀ (b : ℕ) (m : Mask), d ∈ m → ∀ i : Bool,
     b ≤ q → b ≤ 1 → 2*(Partial.due i d m).card ≤ q-b →
@@ -126,11 +139,11 @@ theorem collectAt_eq (i : Fin 3) (P : Panel) (k e l : ℕ) (off : Bool) (h : e+l
     collectAt i P k e l off = collect P k e l off := by
   simp only [collectAt,collect,accountAt,account,laneWeight,if_pos h]
 
-theorem combinedAt {q : ℕ} {P : Panel} (ok : RowPrices q P)
+theorem combinedFrom {slots q : ℕ} {P : Panel} (ok : RowPricesAt slots q P)
     (i : Fin 3) (h j : Bool) (w : Window) (e l : ℕ)
     (good : w.k+w.x+e+l ≤ q) :
     (∑ d,contracted 5 gridUnit i q d h j w e l) ≤
-    if w.k+e+l+2 ≤ q then collectAt i P w.k e l (h || j) else 0 := by
+    if w.k+e+l+slots ≤ q then collectAt i P w.k e l (h || j) else 0 := by
   let z := advance w e l
   have zk : z.k=w.k+e+l := rfl
   have zx : z.x=w.x := rfl
@@ -173,6 +186,17 @@ theorem combinedAt {q : ℕ} {P : Panel} (ok : RowPrices q P)
       rw [emptyCache gridUnit q d z s m _ (q-z.k) front le_rfl,mul_zero]
     simp [weight,eligibleWeight,bad]
 
+theorem combinedAt {q : ℕ} {P : Panel} (ok : RowPrices q P)
+    (i : Fin 3) (h j : Bool) (w : Window) (e l : ℕ)
+    (good : w.k+w.x+e+l ≤ q) :
+    (∑ d,contracted 5 gridUnit i q d h j w e l) ≤
+    if w.k+e+l+2 ≤ q then collectAt i P w.k e l (h || j) else 0 := by
+  have rows : RowPricesAt 2 q P := by
+    refine ⟨?_,ok.live,ok.due⟩
+    intro d b m dm i bound small
+    exact ok.front d b m dm i bound (by omega)
+  exact combinedFrom rows i h j w e l good
+
 theorem combined {q : ℕ} {P : Panel} (ok : Prices q P)
     (i : Fin 3) (h j : Bool) (w : Window) (e l : ℕ)
     (good : w.k+w.x+e+l ≤ q) :
@@ -186,6 +210,7 @@ theorem combined {q : ℕ} {P : Panel} (ok : Prices q P)
   rw [if_neg hc] at bound
   rwa [if_neg hc]
 
+#print axioms combinedFrom
 #print axioms combinedAt
 #print axioms combined
 end SmallLane
