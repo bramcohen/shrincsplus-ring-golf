@@ -15,6 +15,10 @@ set_option maxRecDepth 200000
 theorem coverage_holds : Coverage := by
   decide +kernel
 
+theorem size_coverage_holds : SizeCoverage := by
+  decide +kernel
+
 #print axioms coverage_holds
+#print axioms size_coverage_holds
 
 end Uniform2754.PriceBridge
