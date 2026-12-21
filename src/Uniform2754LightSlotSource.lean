@@ -22,7 +22,7 @@ def stepNext (q : ℕ) (w : Window) (F : Paired.Duty.Numeric.Kernel) (n hb s hit
 theorem sliced_bill (u b q : ℕ) (w : Window) (h : Bool) (F : Paired.Duty.Numeric.Kernel)
     (n : ℕ) :
     slicedCost 5 u b q w h true (incomingWord u b q w) F n =
-      billAt q u b (den u b) (16*radix b) w (stepWord u b w h) (stepNext q w F) n := by
+      _root_.Uniform2754.LightSlotTail.billAt q u b (den u b) (16*radix b) w (stepWord u b w h) (stepNext q w F) n := by
   rw [slicedCost_eq_costN] <;> rfl
 
 #print axioms sliced_bill
@@ -40,7 +40,7 @@ theorem sliced_grouped_step {ι : Type} (q cut u b d : ℕ) (hcut : cut ≤ q) (
     (hk : 1999 * (∑ n ∈ range (cut+1),
       slicedCost 5 u b q w h true (incomingWord u b q w) (P (b+1)) n) ≤
         2000 * (advanceUnit u b q 1 * P b h true w))
-    (hr : 2000 * packedSpill q cut (groups w u b q) (groupedCap J menu upper) ≤
+    (hr : 2000 * packedSpill q cut (_root_.Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.RefinedGate.ArrivalExpansion.groups w u b q) (groupedCap J menu upper) ≤
         d * (advanceUnit u b q 1 * P b h true w)) :
     999 * (∑ n ∈ range (q+1),
       slicedCost 5 u b q w h true (incomingWord u b q w) (P (b+1)) n) ≤
@@ -139,7 +139,7 @@ theorem slot_literal_bound (u b q n e Z : ℕ) (w : Window) (h : Bool)
 4096^(q-n) cancels within each summand before summing the kept rows. -/
 theorem kept_packed_cost (q cut u b Z : ℕ) (w : Window) (h : Bool)
     (F : Paired.Duty.Numeric.Kernel) (run coeff : ℕ → ℕ → ℕ)
-    (hcut : cut ≤ q) (hd : 4096 ∣ den u b) (hc : slotCount (groups w u b q) ≤ q)
+    (hcut : cut ≤ q) (hd : 4096 ∣ den u b) (hc : slotCount (_root_.Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.RefinedGate.ArrivalExpansion.groups w u b q) ≤ q)
     (hr : ∀ n ≤ cut, ∀ e ≤ n, 2^32 * incomingWord u b q w (e+(q+1)*(n-e)) ≤
         run n e * (den u b / 4096)^n)
     (hm : ∀ n ≤ cut, w.k+w.x+n ≤ q → ∀ e ≤ n,
@@ -172,7 +172,7 @@ open _root_.Alias29.Radix _root_.Uniform2754.LightSlotRuns
 hypothesis of sliced_grouped_step by a single integer comparison. -/
 theorem kept_packed_check (q cut u b Z target L width g M m : ℕ) (w : Window) (h : Bool)
     (F : Paired.Duty.Numeric.Kernel) (c : ℕ → ℕ) (a : ℕ → ℕ → ℕ)
-    (hcut : cut ≤ q) (hd : 4096 ∣ den u b) (hc : slotCount (groups w u b q) ≤ q)
+    (hcut : cut ≤ q) (hd : 4096 ∣ den u b) (hc : slotCount (_root_.Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.RefinedGate.ArrivalExpansion.groups w u b q) ≤ q)
     (hz : 0 < Z) (len : L = (cut+1)*(cut+1+1)/2) (hL : 0 < L) (hg : g < width) (hm : m < M)
     (zero : ∀ i, L ≤ i → c i = 0)
     (hguard : ∀ r, _root_.Uniform2754.LightKronecker.conv c (fieldDigits L M a) r < 2^g)
