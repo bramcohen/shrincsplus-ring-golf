@@ -452,6 +452,8 @@ Each of 70 replay modules is followed by its comparison proof. [SideCatalog](../
 
 [SideDegreeVector](../src/Uniform2754IncompleteSideDegreeVector.lean) proves two ways to project a packed sweep onto a continuation. Degree coefficients use a shift by one lane and a continuation that vanishes beyond the cutoff. Flag coefficients use disjoint union and shift by inserting a fresh edge flag. Each construction gives a state table from the lane guard checks, terminal seed and per-endpoint coefficient inequalities.
 
+[SideGeometric](../src/Uniform2754IncompleteSideGeometric.lean) proves that adding the empty flag set to the terminal payoff covers both the balanced flag charge and the degree sum evaluated at the same positive price. The inequality holds for any finite set of degrees and the same threshold on both branches. It lets a single marked sweep handle both terms of a mixed offer.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
