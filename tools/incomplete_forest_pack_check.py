@@ -42,6 +42,8 @@ for length in range(1, 5):
             for c in range(7):
                 state = (c, -1, 0, True)
                 base = value(*state, 1) + 1
+                total = sum(1 << i for _, _, i in arcs)
+                assert base <= total**c + 1
                 packed = value(*state, base)
                 for r in range(c+2):
                     assert (packed // base**r) % base == coefficient(*state, r)
