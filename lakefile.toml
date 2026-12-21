@@ -9121,6 +9121,7 @@ globs = [
   "Uniform2754LightTableDot",
   "Uniform2754LightTableWindows",
   "Uniform2754LightTariffAssembly",
+  "Uniform2754LightTariffGrouped",
   "Uniform2754LightTariffLoop",
   "Uniform2754LightTariffMasks",
   "Uniform2754LightTariffTranspose",
