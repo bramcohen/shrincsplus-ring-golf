@@ -22,13 +22,15 @@ open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimi
 
 /-- The size side, over the actual `AtBy` destinations (w5: all fine rows contain size 11, all `j = 32` rows are
 exactly `[9, 10, 11]`): the oversize classes are projected at the loads that cells really have. -/
-def SizeCoverage : Prop :=
-  ∀ k : Fin 3, ∀ i < 98, Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Active k (i + 1) →
+def SizeCoverageAt (k : Fin 3) : Prop :=
+  ∀ i < 98, Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Active k (i + 1) →
     (∀ j < 32, 26 ≤ j → projB k (fineDest k (i + 1) + 1) j (8 : Fin 9) = true) ∧
     (∀ m : Fin 9, 6 ≤ m.val →
       projB k (Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.dest k (i + 1) + 1) 32 m = true)
 
-instance : Decidable SizeCoverage := by unfold SizeCoverage; infer_instance
+instance (k : Fin 3) : Decidable (SizeCoverageAt k) := by unfold SizeCoverageAt; infer_instance
+
+def SizeCoverage : Prop := ∀ k : Fin 3, SizeCoverageAt k
 
 end Uniform2754.PriceBridge
 

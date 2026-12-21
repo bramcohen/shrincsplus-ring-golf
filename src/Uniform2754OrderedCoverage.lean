@@ -41,10 +41,12 @@ def cutOf (k : Fin 3) : ℕ := if k = 0 then 69 else if k = 1 then 73 else 74
 
 /-- Every active class `k`, date `j` in `26..31`, load `n` in `54..cutOf k - 1` and size class `m` is projected
 (w5 checked the 590 table keys: `k = 0` covers `n = 54..68`, `k = 1` `n = 54..72`, `k = 2` `n = 54..73`, sizes `3..11`). -/
-def Coverage : Prop :=
-  ∀ k : Fin 3, ∀ j < 32, 26 ≤ j → ∀ n < cutOf k, 54 ≤ n → ∀ m : Fin 9, projB k n j m = true
+def CoverageAt (k : Fin 3) : Prop :=
+  ∀ j < 32, 26 ≤ j → ∀ n < cutOf k, 54 ≤ n → ∀ m : Fin 9, projB k n j m = true
 
-instance : Decidable Coverage := by unfold Coverage; infer_instance
+instance (k : Fin 3) : Decidable (CoverageAt k) := by unfold CoverageAt; infer_instance
+
+def Coverage : Prop := ∀ k : Fin 3, CoverageAt k
 
 theorem unprojected_load_le_53 (hC : Coverage) {k : Fin 3} {e j : ℕ} {m : Fin 9}
     (hj : j < 32) (hj' : 26 ≤ j) (hc : e + 1 < cutOf k) (hu : ¬ proj k (e + 1) j m) : e + 1 ≤ 53 := by
