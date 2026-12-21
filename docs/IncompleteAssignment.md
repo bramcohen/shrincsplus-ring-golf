@@ -415,6 +415,12 @@ To prove the scalar inequalities, first compile the generated numerical module. 
 
 [SideKey](../src/Uniform2754IncompleteSideKey.lean) turns a `Key` into a primary price with zero degree coefficients. For any q, `Backward.keyChoice a q` proves `StartChoice` for `a.primary`. A menu supplies the required key at count c by applying it to c and proofs of 2 ≤ c and c ≤ q.
 
+### Building the D1 scalar catalog
+
+Run `tools/d1_generate.sh OUT` with a dedicated output directory. It writes Lean source files and prints one module name per line in build order. Compile the modules against the project library with OUT on the Lean search path and each generated olean available before its dependents. The script itself runs no builds. Repeating the command replaces generated files of the same names.
+
+Each of 70 replay modules is followed by its comparison proof. [SideCatalog](../src/Uniform2754IncompleteSideCatalog.lean) separates the numerical fields from their proofs. The generated `D1Catalog` collects 402 quotes, and `Uniform2754.SideEval.D1.bound` in `D1Bound` gives a start choice for every admissible restriction of each quote with the same price, scale exponent and integer amount. `D1Root` imports this bound and the `paidOfStarts` assembly theorem. A total cost bound additionally requires the row choices, stored moment bounds, forest or area checks and the weighted total.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
