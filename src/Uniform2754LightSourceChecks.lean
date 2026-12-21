@@ -208,6 +208,31 @@ open _root_.Uniform2754.LightSlotRuns
 /-- Turn a packed comparison into the kept inequality of
 stage_of_matrix_profile. The same 45-field layout covers q < 8 because
 the extra rows contribute nonnegative terms. -/
+theorem matrix_check_of_field_at (u b q cut N L : ℕ)
+    (rows : cut < N) (len : L = N*(N+1)/2) (hL : 0 < L) (p next : Menu) (digit : ℕ → ℕ → ℕ)
+    (coeff : Window → ℕ → ℕ → ℕ) (w : Window) (h : Bool)
+    (width g M m : ℕ) (c : ℕ → ℕ) (a : ℕ → ℕ → ℕ) (hg : g < width) (hm : m < M)
+    (zero : ∀ i, L ≤ i → c i = 0)
+    (safe : ∀ r, _root_.Uniform2754.LightKronecker.conv c (fieldDigits L M a) r < 2^g)
+    (fields : ∀ n ≤ cut, ∀ e ≤ n,
+      matrixCharge q next digit w h n e * coeff w n e ≤
+        c ((L-1)-(n*(n+1)/2+e)) * a m (n*(n+1)/2+e))
+    (check : 1999 * ((den u b / 4096)^q *
+      (((_root_.Alias29.Radix.encode (2^width) L c *
+         _root_.Alias29.Radix.encode (2^width) (L*M) (fieldDigits L M a)) >>>
+        (width*(L-1))) / (2^(L*width))^m % 2^g)) ≤
+      2^32 * S^(w.x+w.y) * (2000 * budget u b q p h w)) :
+    1999 * ((den u b / 4096)^q * (∑ n ∈ range (cut + 1), ∑ e ∈ range (n+1),
+      matrixCharge q next digit w h n e * coeff w n e)) ≤
+      2^32 * S^(w.x+w.y) * (2000 * budget u b q p h w) := by
+  have read := shifted_triangle N L width g M m len hL hg hm c a zero safe
+  rw [read] at check
+  refine le_trans (Nat.mul_le_mul_left 1999 (Nat.mul_le_mul_left _ ?_)) check
+  have sub : range (cut + 1) ⊆ range N := range_mono (by omega)
+  refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg sub (fun _ _ _ => Nat.zero_le _))
+  exact sum_le_sum fun n hn => sum_le_sum fun e he =>
+    fields n (Nat.le_of_lt_succ (mem_range.mp hn)) e (Nat.le_of_lt_succ (mem_range.mp he))
+
 theorem matrix_check_of_field (u b q : ℕ) (p next : Menu) (digit : ℕ → ℕ → ℕ)
     (coeff : Window → ℕ → ℕ → ℕ) (w : Window) (h : Bool)
     (width g M m : ℕ) (c : ℕ → ℕ) (a : ℕ → ℕ → ℕ) (hg : g < width) (hm : m < M)
@@ -223,15 +248,9 @@ theorem matrix_check_of_field (u b q : ℕ) (p next : Menu) (digit : ℕ → ℕ
       2^32 * S^(w.x+w.y) * (2000 * budget u b q p h w)) :
     1999 * ((den u b / 4096)^q * (∑ n ∈ range (min 8 q + 1), ∑ e ∈ range (n+1),
       matrixCharge q next digit w h n e * coeff w n e)) ≤
-      2^32 * S^(w.x+w.y) * (2000 * budget u b q p h w) := by
-  have read := shifted_triangle 9 45 width g M m rfl (by decide) hg hm c a zero safe
-  rw [show (45:ℕ)-1 = 44 by decide] at read
-  rw [read] at check
-  refine le_trans (Nat.mul_le_mul_left 1999 (Nat.mul_le_mul_left _ ?_)) check
-  have sub : range (min 8 q + 1) ⊆ range 9 := range_mono (by omega)
-  refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg sub (fun _ _ _ => Nat.zero_le _))
-  exact sum_le_sum fun n hn => sum_le_sum fun e he =>
-    fields n (Nat.le_of_lt_succ (mem_range.mp hn)) e (Nat.le_of_lt_succ (mem_range.mp he))
+      2^32 * S^(w.x+w.y) * (2000 * budget u b q p h w) :=
+  matrix_check_of_field_at u b q (min 8 q) 9 45 (by omega) rfl (by decide)
+    p next digit coeff w h width g M m c a hg hm zero safe fields check
 
 #print axioms matrix_check_of_field
 
