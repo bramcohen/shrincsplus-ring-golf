@@ -217,4 +217,24 @@ theorem packed_repeat (B E L n : ℕ) (xs : Rates) :
 
 #print axioms packed_perm
 #print axioms packed_repeat
+
+open Finset
+
+/-- The cropped profile keeps at most the full coefficient mass. -/
+theorem sum_lanes_le (xs : Rates) : (∑ i ∈ range 81, lanes xs i) ≤ mass xs := by
+  let P := gridPoly xs
+  have lane (i : ℕ) (hi : i < 81) : lanes xs i = P.coeff i := by
+    have h := grid_matches xs (i/9) (by omega) (i%9) (by omega)
+    rw [show 9*(i/9)+i%9 = i by omega] at h
+    simpa only [lanes, hi, true_and, P] using h.symm
+  have total := eval_eq_sum_range' (p := P) (n := P.natDegree + 81) (by omega) 1
+  simp only [one_pow, mul_one] at total
+  calc
+    (∑ i ∈ range 81, lanes xs i) = ∑ i ∈ range 81, P.coeff i :=
+      sum_congr rfl fun i hi => lane i (mem_range.mp hi)
+    _ ≤ ∑ i ∈ range (P.natDegree + 81), P.coeff i :=
+      sum_le_sum_of_subset_of_nonneg (range_mono (by omega)) (fun _ _ _ => Nat.zero_le _)
+    _ = mass xs := total.symm.trans (mass_eq xs)
+
+#print axioms sum_lanes_le
 end Uniform2754.LightSlotGrid
