@@ -333,6 +333,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [SideSuffix](../src/Uniform2754IncompleteSideSuffix.lean) uses a table indexed by the current endpoint r and the minimum permitted left endpoint a. The entry at a covers the entry at a+1 plus the contributions of tiles starting at a. Each such tile with endpoint s uses the entry at (s,r+g+1) for the rest of the trail, where g is the permitted gap on this side. [SideBound](../src/Uniform2754IncompleteSideBound.lean) proves the table bounds replay at any depth. The [numerical test](../tools/incomplete_side_suffix_check.py) compares the recurrence with forward enumeration on 1,500 small instances.
 
+[SideArcs](../src/Uniform2754IncompleteSideArcs.lean) builds the cumulative table from nonnegative integer charges with a common positive scale. Each charge covers the tile price times the sum of eligible charges at its endpoint. An endpoint at the stop uses the scale itself. The [rounding test](../tools/incomplete_side_arcs_check.py) checks 500 comparisons against exact rational totals.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
