@@ -9391,6 +9391,8 @@ globs = [
   "Uniform2754OrderedScreen",
   "Uniform2754OrderedSeenRows",
   "Uniform2754OrderedSequenceBound",
+  "Uniform2754OrderedSetBudget",
+  "Uniform2754OrderedSetFit",
   "Uniform2754OrderedShapeInvoice",
   "Uniform2754OrderedShapesSum",
   "Uniform2754OrderedShiftFuture",
