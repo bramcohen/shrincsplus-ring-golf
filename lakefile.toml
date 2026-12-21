@@ -8792,6 +8792,7 @@ globs = [
   "Uniform2754OrderedDominance",
   "Uniform2754OrderedEndpointPriced",
   "Uniform2754OrderedExtensionMenu",
+  "Uniform2754OrderedFinal",
   "Uniform2754OrderedFine",
   "Uniform2754OrderedFirst",
   "Uniform2754OrderedGuard",
