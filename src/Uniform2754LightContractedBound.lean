@@ -45,27 +45,34 @@ theorem contracted_le_rows (C R : ℕ) (i : Fin 3) (n : ℕ) (inc fst : Bool) (w
               (n - (advance w E L).k) (E+L) s (Partial.due inc d m) m * U d s m r := by
   rw [sum_mul]
   have step : ∀ d : Fin 4, contracted C R i n d inc fst w E L * F ≤
-      ∑ r ∈ range 5,
-        ∑ s ∈ range (populationSize w.k (fun t : Bool => if t then L else E) + 1),
+      ∑ s ∈ range (populationSize w.k (fun t : Bool => if t then L else E) + 1),
+        ∑ r ∈ range 5,
           ∑ m ∈ Paired.Duty.selected d inc fst with (Partial.due inc d m).card = r,
             weight C (Event.width i) w.k (fun t : Bool => if t then L else E) n
               (n - (advance w E L).k) (E+L) s (Partial.due inc d m) m * U d s m r := by
     intro d
-    rw [contracted_by_card, sum_mul, sum_comm]
-    refine sum_le_sum fun r _ => ?_
-    rw [sum_mul]
+    rw [contracted_by_card, sum_mul]
     refine sum_le_sum fun s _ => ?_
+    rw [sum_mul]
+    refine sum_le_sum fun r _ => ?_
     rw [sum_mul]
     refine sum_le_sum fun m _ => ?_
     rw [mul_assoc]
     exact Nat.mul_le_mul_left _ (hU d s m r)
   calc ∑ d : Fin 4, contracted C R i n d inc fst w E L * F
-      ≤ ∑ d : Fin 4, ∑ r ∈ range 5,
+      ≤ ∑ d : Fin 4,
+        ∑ s ∈ range (populationSize w.k (fun t : Bool => if t then L else E) + 1),
+          ∑ r ∈ range 5,
+            ∑ m ∈ Paired.Duty.selected d inc fst with (Partial.due inc d m).card = r,
+              weight C (Event.width i) w.k (fun t : Bool => if t then L else E) n
+              (n - (advance w E L).k) (E+L) s (Partial.due inc d m) m * U d s m r :=
+        sum_le_sum fun d _ => step d
+    _ = ∑ d : Fin 4, ∑ r ∈ range 5,
         ∑ s ∈ range (populationSize w.k (fun t : Bool => if t then L else E) + 1),
           ∑ m ∈ Paired.Duty.selected d inc fst with (Partial.due inc d m).card = r,
             weight C (Event.width i) w.k (fun t : Bool => if t then L else E) n
               (n - (advance w E L).k) (E+L) s (Partial.due inc d m) m * U d s m r :=
-        sum_le_sum fun d _ => step d
+        sum_congr rfl fun d _ => sum_comm
     _ = _ := sum_comm
 
 #print axioms contracted_le_rows
