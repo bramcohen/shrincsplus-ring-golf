@@ -8890,6 +8890,7 @@ globs = [
   "Uniform2754LightSlotGrid",
   "Uniform2754LightSlotGridBridge",
   "Uniform2754LightSlotGridDot",
+  "Uniform2754LightSlotMenu",
   "Uniform2754LightSlotRuns",
   "Uniform2754LightSlotSource",
   "Uniform2754LightSlotTail",
