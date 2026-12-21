@@ -8,7 +8,7 @@ Piece (32): `physCost` against `OrbitBill.shortClass`, which needs no `last` hyp
 
 `HighSource.Return.OrbitBill.shortClass` bounds the complete class of size class `j < 8` directly:
 `occurrenceCost (completeClass i h hh j) k n <= unitCap k * avg (fun y => sum_{g in templates h (j + 3)} roleQuote k y i n hi g)`
-for `i < 44` and `h <= 11` only.  `OrderedCanonical.physCost_le_canonical` went through `canonicalSize`, which needs
+for i < 44 and h <= 11 only.  The route through `canonicalSize` needs
 `i + h <= 44`; here every date `j < 44` is covered, in particular dates 34, 35 and 36, with the unfiltered `templates`.
 
 * `physCost_le_short`: for `m < 8` and `j < 44`,

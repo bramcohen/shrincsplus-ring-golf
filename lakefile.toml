@@ -8897,7 +8897,6 @@ globs = [
   "Uniform2754OrderedAssignFee",
   "Uniform2754OrderedAvgStep",
   "Uniform2754OrderedBooking",
-  "Uniform2754OrderedCanonical",
   "Uniform2754OrderedCellMenu",
   "Uniform2754OrderedCellSum",
   "Uniform2754OrderedCellsSum",
