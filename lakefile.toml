@@ -8788,6 +8788,7 @@ globs = [
   "Uniform2754OrderedMenu",
   "Uniform2754OrderedRoster",
   "Uniform2754OrderedSingle",
+  "Uniform2754OrderedTerminalFee",
   "Uniform2754Ordinary",
   "Uniform2754OrdinaryComputed",
   "Uniform2754OrdinaryCreditBoth",
