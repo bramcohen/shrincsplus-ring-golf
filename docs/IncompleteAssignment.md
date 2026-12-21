@@ -424,7 +424,7 @@ tools/d1_generate_all.sh src
 (cd src && shasum -a 256 -c ../docs/d1_generated.sha256)
 ```
 
-For a separate build tree, replace `src` in both commands with its Lean source directory. The script runs Python in isolated mode and generates 57 modules in a temporary tree from the generators and the handwritten alphabet and pooled-load tables. It compares the entire output set with the [SHA-256 manifest](d1_generated.sha256) before copying files. It prints one module name per line in alphabetical order. The Lake configuration includes these modules. The generated sources are excluded from Git.
+For a separate build tree, replace `src` in both commands with its Lean source directory. The script runs Python in isolated mode and generates 57 modules in a temporary tree from the generators and the handwritten alphabet and pooled-load tables. It compares the entire output set with the [SHA-256 manifest](d1_generated.sha256) before copying files. It prints one module name per line in alphabetical order. Lake lists the tracked sources only. The build tree must also contain the generated modules so the Lean imports resolve. Git ignores the generated files in the local source directory.
 
 ### Building the D1 scalar catalog
 
