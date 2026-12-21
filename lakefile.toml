@@ -4193,6 +4193,7 @@ globs = [
   "Uniform2754ChainRadiusProofJointShiftLightSweep9to9",
   "Uniform2754ChainRadiusProofJointShiftLightTable",
   "Uniform2754ChainRadiusProofJointShiftLightThree",
+  "Uniform2754ChainRadiusProofJointShiftLightTicketBounds",
   "Uniform2754ChainRadiusProofJointShiftLightTop",
   "Uniform2754ChainRadiusProofJointShiftLightTotal",
   "Uniform2754ChainRadiusProofJointShiftLightTotalMode",
