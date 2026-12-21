@@ -379,6 +379,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [SideRoot](../src/Uniform2754IncompleteSideRoot.lean) proves `sharedSideEq` for stops below 2048. Minimum ages 0 and 1 can use the same internal sweep. Every internal query has a positive threshold, and an endpoint with positive start has age at least one. The final row reads at zero, so that step uses the requested minimum age.
 
+[SidePlanes](../src/Uniform2754IncompleteSidePlanes.lean) multiplies packed values by rates using one mask per rate bit. [SidePlaneBits](../src/Uniform2754IncompleteSidePlaneBits.lean) proves `productEq` when the input values fit the selected width and the rates have zeros outside the selected bit range. [SidePlaneRound](../src/Uniform2754IncompleteSidePlaneRound.lean) proves `roundUpEq` for upward division by a power of two. Its size hypothesis includes the rounding increment, so the addition cannot carry into a neighboring digit.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
