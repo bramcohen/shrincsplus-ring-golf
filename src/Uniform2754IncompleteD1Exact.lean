@@ -15,7 +15,6 @@ set_option Elab.async false
 open OrbitLimits
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 namespace Stem.D1
-open _root_.Uniform2754.SideEval (Menu)
 variable {t q m : ℕ}
 
 def nonnegPart (a : ℚ) : ℚ≥0 := ⟨max a 0,le_max_right _ _⟩
@@ -26,10 +25,10 @@ theorem partBound (a : ℚ) : a ≤ (nonnegPart a : ℚ) := le_max_left _ _
 def markerValues (q t L c b r e : ℕ) : ℚ≥0 :=
   nonnegPart (nodeBill L b c r (markerGap q t L b) e)
 
-def exactLevel (q L c b : ℕ) (route : {r : Route // Route.allowed t r}) : Term t :=
+def exactLevel (q L c b : ℕ) (route : {r : _root_.Uniform2754.IncompleteRows.Route // _root_.Uniform2754.IncompleteRows.Route.allowed t r}) : Term t :=
   ⟨route.val,route.property,fun r => chord Terminal.grid r (markerValues q t L c b r)⟩
 
-theorem levelChecked (q L c b : ℕ) (route : {r : Route // Route.allowed t r}) :
+theorem levelChecked (q L c b : ℕ) (route : {r : _root_.Uniform2754.IncompleteRows.Route // _root_.Uniform2754.IncompleteRows.Route.allowed t r}) :
     MarkerChecks q t L c b (exactLevel q L c b route) := by
   refine ⟨?_,fun r _ _ _ => ⟨markerValues q t L c b r,partBound _,partBound _,le_rfl⟩⟩
   change _ ≤ (chord Terminal.grid 0 (markerValues q t L c b 0) : ℚ)
@@ -39,7 +38,7 @@ theorem levelChecked (q L c b : ℕ) (route : {r : Route // Route.allowed t r}) 
 /-- The comparison uses one primary price for each reachable count. -/
 abbrev Offer (m q L h c : ℕ) := {a : Primary // Layout.StartChoice m q L h c a}
 
-def menuOffer {L h : ℕ} (xs : Menu m L h q) (c : ℕ) (lo : 2 ≤ c) (hi : c ≤ q) :
+def menuOffer {L h : ℕ} (xs : _root_.Uniform2754.SideEval.Menu m L h q) (c : ℕ) (lo : 2 ≤ c) (hi : c ≤ q) :
     Offer m q L h c :=
   ⟨(xs c lo hi).primary, Layout.Backward.keyChoice (xs c lo hi) q⟩
 
@@ -57,8 +56,8 @@ structure Plan (t q m : ℕ) where
   short : ∀ L, explicitForest L = true → L ≤ 8
   offers : ∀ L, explicitForest L = true → ¬ Layout.Backward.maxTravel m q L < 2048-L →
     ∀ c, 2 ≤ c → c ≤ q → Offer m q L (Secondary.height t L) c
-  path : ℕ → ℕ → ℕ → {r : Route // Route.allowed t r}
-  areaPath : ℕ → {r : Route // Route.allowed t r}
+  path : ℕ → ℕ → ℕ → {r : _root_.Uniform2754.IncompleteRows.Route // _root_.Uniform2754.IncompleteRows.Route.allowed t r}
+  areaPath : ℕ → {r : _root_.Uniform2754.IncompleteRows.Route // _root_.Uniform2754.IncompleteRows.Route.allowed t r}
   tilt : ∀ L : ℕ, Tilt q t (Secondary.height t L) L
   price : ℕ → ℚ≥0
   pos : ∀ L, 0 < price L
@@ -111,7 +110,7 @@ def row (M : ℕ → ℚ≥0) : Row t where
 theorem checked (M : ℕ → ℚ≥0) (lo : 4 ≤ q) (hi : q ≤ 28) (L : ℕ) (hl : 1 ≤ L) :
     StartTable (p.row M) m q L where
   explicit e c hc hq := by
-    refine ⟨fun _ => ?_,List.length_ofFn,?_⟩
+    refine ⟨fun _ => ?_,by simp [row,levels],?_⟩
     · by_cases short : Layout.Backward.maxTravel m q L < 2048-L
       · exact Layout.Backward.emptyChoice _ _ _ _ _ _ hl short
       change Layout.StartChoice m q L (Secondary.height t L) c (p.primary L c)
