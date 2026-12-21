@@ -822,6 +822,8 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 
 [D1MaskDict](../src/Uniform2754IncompleteD1MaskDict.lean) groups masks by phase and active count. The four phases have 1, 5, 40 and 287 states. [D1RouteIndex](../src/Uniform2754IncompleteD1RouteIndex.lean) identifies the applicable check for each open move, and [D1OpenBank](../src/Uniform2754IncompleteD1OpenBank.lean) proves that all 102 choices pass the routing audit. Run `python3 -B tools/d1_mask_routes.py` to verify the generated tables or add `--write` to regenerate them.
 
+[D1OpenLayer](../src/Uniform2754IncompleteD1OpenLayer.lean) rewrites the total rational step for an entire row of masks using the verified routing tables. [D1RouteShape](../src/Uniform2754IncompleteD1RouteShape.lean) verifies the active count of every dictionary entry. [D1RouteRow](../src/Uniform2754IncompleteD1RouteRow.lean) shows that reserving 12 bits per field suffices to separate all contributions while routing the row.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
