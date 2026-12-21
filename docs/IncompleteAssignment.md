@@ -740,6 +740,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1MoveCap](../src/Uniform2754IncompleteD1MoveCap.lean) bounds the shift for every move by the center count plus 98. [D1MoveUnits](../src/Uniform2754IncompleteD1MoveUnits.lean) expresses amounts in units of 2⁻¹⁷⁶ and gives the exact diagonal contribution when every lane survives.
 
+[D1RankKeySum](../src/Uniform2754IncompleteD1RankKeySum.lean) computes a price from a packed input with at most seven masks. The kernel checks the calculation using integer operations. [D1RankProject](../src/Uniform2754IncompleteD1RankProject.lean) proves that inserting the projected masks into packed fields preserves their multiset and [D1RankKeyCost](../src/Uniform2754IncompleteD1RankKeyCost.lean) restores the contribution from zero masks.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
