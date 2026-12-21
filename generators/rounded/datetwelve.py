@@ -52,10 +52,22 @@ end Uniform2754.OrderedAssign
 """
 
 
+EIGHT = f"""import Uniform2754OrderedPinPhysical
+import {PREFIX}DateTwelveSharp
+
+namespace Uniform2754.PriceBridge.OrderedReserve
+theorem certifiedTerminal : OneTerminal := one_of_scalar OrderedAssign.dateTwelveSharp
+theorem certifiedEight : LastEight := last_of_one certifiedTerminal
+#print axioms certifiedEight
+end Uniform2754.PriceBridge.OrderedReserve
+"""
+
+
 def generate(dest):
     dest.mkdir(exist_ok=True, parents=True)
     (dest / f'{NAME}.lean').write_text(TEXT)
     (dest / f'{NAME}Sharp.lean').write_text(SHARP)
+    (dest / f'{PREFIX}LastEight.lean').write_text(EIGHT)
 
 
 if __name__ == '__main__':
