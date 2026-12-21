@@ -67,7 +67,7 @@ theorem slot_group_dependent (c : ℕ) (f : ℕ → ℕ → Bool → Fin 4 → �
   unfold slotPart
   refine sum_congr rfl fun s _ => sum_congr rfl fun j _ => sum_congr rfl fun t _ => ?_
   by_cases h : slotGroupIndex s j = g
-  · rw [h]
+  · simp only [h]
   · simp [h]
 
 #print axioms slot_group_dependent
