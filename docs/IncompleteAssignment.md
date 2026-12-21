@@ -772,6 +772,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1SingleBank](../src/Uniform2754IncompleteD1SingleBank.lean) identifies each checked word with its `Load.pooled` numerator, width, amplitude and short anchor data. [D1SingleBounds](../src/Uniform2754IncompleteD1SingleBounds.lean) proves coverage of the nonempty first-date cells and the rational field bounds for `firstWord` given the single-class profile identity.
 
+[D1QuietDates](../src/Uniform2754IncompleteD1QuietDates.lean) proves that activation weights vanish through date 3 for widths from 2 through 64. [D1QuietReward](../src/Uniform2754IncompleteD1QuietReward.lean) reduces a nonfinal step with no pending pair to its idle reward. [D1QuietSplit](../src/Uniform2754IncompleteD1QuietSplit.lean) and [D1QuietStep](../src/Uniform2754IncompleteD1QuietStep.lean) collect equal survivor splits into one binomial sum when the active list is empty or consists of identical marks on every center.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
