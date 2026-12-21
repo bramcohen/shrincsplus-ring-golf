@@ -27,4 +27,67 @@ theorem slotVec_incomingWord (u b q : ℕ) (w : Window) (n e : ℕ) :
   simp only [slotVec, slotMass_eq, capCode, capBase]
 
 #print axioms slotVec_incomingWord
+
+open Paired.Duty.RefinedGate.ArrivalExpansion
+
+private theorem slot_total (w : Window) (u b age tag count : ℕ)
+    (h : count = 0 → tag = 0) :
+    slotCount (slots w u b age tag count) = count := by
+  simp only [slots, slotCount]
+  by_cases zero : count = 0
+  · simp [zero, h zero]
+  · split <;> omega
+
+private theorem slot_append (xs ys : List SlotGroup) :
+    slotCount (xs ++ ys) = slotCount xs + slotCount ys := by
+  induction xs with
+  | nil => simp [slotCount]
+  | cons g xs ih => simp only [List.cons_append, slotCount, ih, Nat.add_assoc]
+
+private theorem last_to_first (q : ℕ) (g : SlotGroup) (gs : List SlotGroup) :
+    expansion q (gs ++ [g]) = expansion q (g :: gs) := by
+  rw [← series_coeff, ← series_coeff]
+  have aux : series q (gs ++ [g]) = factor q g * series q gs := by
+    induction gs with
+    | nil => rfl
+    | cons x xs ih =>
+      rw [List.cons_append, series, ih, series, mul_left_comm]
+  rw [aux, series]
+
+private noncomputable def coloredSlots (w : Window) (u b : ℕ) :=
+  slots w u b 2 (Paired.Duty.erased w).ty w.y ++
+    slots w u b 3 (Paired.Duty.erased w).tz w.z
+
+private theorem free_entry (u b q free : ℕ) (w : Window) (h : free+w.y+w.z ≤ q)
+    (n e : ℕ) :
+    slotVec q free w.y w.z w.ty w.tz (num u b) (den u b / 4096) n e =
+      entry q (⟨free,num u b,num u b⟩ :: coloredSlots w u b) n e := by
+  let v := { w with k := q-free-w.y-w.z, x := 0 }
+  have hf : q-v.k-v.x-v.y-v.z = free := by
+    simp only [v]
+    omega
+  have eq := slotVec_incomingWord u b q v n e
+  rw [hf, incomingWord_expansion, groups, hf, last_to_first] at eq
+  exact eq
+
+/-- Each new entry depends on at most three old entries. Both free-slot
+arrival weights use the unscaled numerator. -/
+theorem slotVec_free_succ (u b q free : ℕ) (w : Window) (n e : ℕ)
+    (hy : w.y = 0 → (Paired.Duty.erased w).ty = 0)
+    (hz : w.z = 0 → (Paired.Duty.erased w).tz = 0)
+    (hc : free+w.y+w.z < q) (he : e ≤ n) (hn : n ≤ q) :
+    slotVec q (free+1) w.y w.z w.ty w.tz (num u b) (den u b / 4096) n e =
+      advance (num u b) (num u b)
+        (slotVec q free w.y w.z w.ty w.tz (num u b) (den u b / 4096)) n e := by
+  have total : slotCount (coloredSlots w u b) = w.y + w.z := by
+    unfold coloredSlots
+    rw [slot_append, slot_total _ _ _ _ _ _ hy, slot_total _ _ _ _ _ _ hz]
+  have vec : slotVec q free w.y w.z w.ty w.tz (num u b) (den u b / 4096) =
+      entry q (⟨free,num u b,num u b⟩ :: coloredSlots w u b) := by
+    funext i j
+    exact free_entry u b q free w hc.le i j
+  rw [free_entry u b q (free+1) w (by omega), vec]
+  exact entry_succ q (num u b) (num u b) free (coloredSlots w u b) n e (by rw [total]; omega) he hn
+
+#print axioms slotVec_free_succ
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
