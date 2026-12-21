@@ -35,6 +35,30 @@ inlined in the `.lean` sources, so these files are only needed to regenerate or 
 | `u34_gap_moments.csv` | 1,482,574 |
 | `u34_gap_reprice.csv` | 39,054 |
 
+## Reproducing the weighted late inputs
+
+From the repository root run
+`python3 -B generators/Uniform2754LateWeightedInputs.py OUTPUT`
+with a directory outside the source tree. This uses the group endpoints in
+`Uniform2754LateWeightedShare.py`, the rank prices in
+`src/Uniform2754LateWeightedWalk.lean`, and the banks in
+`src/Alias29Pooled.lean`. The script computes template counts from the
+interval recurrence, compiles `Uniform2754LateWeightedSearch.cpp` in a
+temporary directory, and prints both file hashes.
+
+The reference run used arm64 macOS, Python 3.15.2, NumPy 2.5.4 and Homebrew
+Clang 23.1.5 with `-std=c++17 -O3`. The search also requires `timeout` on
+PATH. Compiler and math library differences can change the floating-point
+proposals. The exact repricing stage can be run separately with
+`--prices-only` on a directory containing `LatePlans.txt`. It uses Python's
+standard library and ignores the floating-point diagnostics. Lean checks
+both the plan inequalities and the prices independently.
+
+| External input | SHA-256 |
+|---|---|
+| `LatePlans.txt` | `15c84e50f1114ae831d3ae2e4998fcd9b0d3c1229fac7bcfa0200ead80370009` |
+| `SharedPrices.txt` | `10d325835aa5e01a0589b6135e0c7f3e029f84a4d6a7072d98bf5097e3948b46` |
+
 ## Build timings (`build_timings.csv`)
 
 Per-module compile measurements read by `../tools/schedule.py`. Columns: `module`, `wall_s`,
