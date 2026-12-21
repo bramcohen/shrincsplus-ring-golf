@@ -8092,6 +8092,7 @@ globs = [
   "Uniform2754IncompleteSideFlagFast",
   "Uniform2754IncompleteSideFlagGeometry",
   "Uniform2754IncompleteSideFlagIndex",
+  "Uniform2754IncompleteSideFlagJoin",
   "Uniform2754IncompleteSideFlagLane",
   "Uniform2754IncompleteSideFlagMix",
   "Uniform2754IncompleteSideFlagPay",
