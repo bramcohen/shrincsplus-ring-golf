@@ -425,6 +425,15 @@ Each of 70 replay modules is followed by its comparison proof. [SideCatalog](../
 
 [D1Ledger](../src/Uniform2754IncompleteD1Ledger.lean) assigns integer allowances by load in units of 10⁻⁸ µG. The first three are zero because the invoice serves loads four through 28. Lean checks that their sum is 50,812,908,426 units, or 508.12908426 µG. The theorem `ofCells` proves the 508.13 µG limit given explicit bounds on each weighted row and a check that the integer row allowances fit each load. The allowances specify targets. The sum check alone establishes no bound on a physical row.
 
+[D1Cells](../src/Uniform2754IncompleteD1Cells.lean) supplies the 2,025 integer row targets. The kernel checks the sum at each load. The date is j + 1 and the load is i + 1. The three entries for each date are in tier order. The other cells have target zero.
+
+[D1Assembly](../src/Uniform2754IncompleteD1Assembly.lean) states the conditional theorem `Stem.D1.bound` for `totalCost gapRows ≤ 50813 / 100`. The generated root imports both this theorem and the scalar catalog. To apply the theorem, supply a family of rows D and the following fields of `Stem.D1.Inputs D`.
+
+* `grid` fixes the terminal roots and repair price.
+* `traces` gives a nonnegative cover of the stopped histories for every moment degree, a bound on its average and a comparison after scaling. `TraceBudget.stored` then supplies the stored moments.
+* `lengths` chooses an admissible minimum age per length. An explicit forest needs a checked key or a proof of insufficient travel for each reachable count, the prescribed number of levels and the marker inequalities. An area row needs the residual check when applicable, a tilt and the scaled side inequalities for each required degree.
+* `row` bounds each weighted row of D by its fixed target. The same D must supply all four fields. The theorem handles unserved cells, derives the physical comparison and sums the targets.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.

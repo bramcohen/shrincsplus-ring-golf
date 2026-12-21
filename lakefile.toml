@@ -7654,6 +7654,8 @@ globs = [
   "Uniform2754IncompleteCollapseTop",
   "Uniform2754IncompleteCutDot",
   "Uniform2754IncompleteCutWord",
+  "Uniform2754IncompleteD1Assembly",
+  "Uniform2754IncompleteD1Cells",
   "Uniform2754IncompleteD1Ledger",
   "Uniform2754IncompleteDegrees",
   "Uniform2754IncompleteEdges",

@@ -156,9 +156,11 @@ theorem bound (r : Quote) (hr : r ∈ prices) (m h c : Nat)
 end Uniform2754.SideEval.D1""")
 
 write("D1Root", """import D1Bound
+import Uniform2754IncompleteD1Assembly
 import Uniform2754IncompleteStartTable
 
 #print axioms Uniform2754.SideEval.D1.count
-#print axioms Uniform2754.SideEval.D1.bound""")
+#print axioms Uniform2754.SideEval.D1.bound
+#print axioms Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly.Stem.D1.bound""")
 print("\n".join(order))
 PY
