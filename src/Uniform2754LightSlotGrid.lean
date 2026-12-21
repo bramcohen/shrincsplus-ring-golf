@@ -156,11 +156,14 @@ private theorem encode_small (B d x : ℕ) (hx : x < B^d) :
     have hdiv : x / B < B^d := by
       rw [Nat.div_lt_iff_lt_mul pos]
       simpa only [pow_succ, Nat.mul_comm] using hx
-    have rec := ih (x/B) hdiv
-    unfold encode at rec ⊢
-    rw [Finset.sum_range_succ']
-    simp only [unpack, pow_succ, ← mul_assoc, ← Finset.sum_mul, rec, pow_zero, mul_one]
-    rw [add_comm, Nat.mul_comm (x/B) B, Nat.mod_add_div]
+    have splitDigit :
+        encode B (d+1) (unpack B x) = x%B + B * encode B d (unpack B (x/B)) := by
+      unfold encode
+      rw [Finset.sum_range_succ', Finset.mul_sum, add_comm]
+      simp only [unpack, pow_zero, mul_one]
+      refine congrArg (x%B + ·) (Finset.sum_congr rfl fun i _ => ?_)
+      rw [pow_succ', mul_left_comm]
+    rw [splitDigit, ih (x/B) hdiv, Nat.mod_add_div]
 
 theorem packed_encode (B : ℕ) (h : 1 < B) (xs : Rates) (big : mass xs < B) :
     packed B xs = encode B 81 (lanes xs) := by
