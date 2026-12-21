@@ -392,4 +392,58 @@ theorem profile_guard (M : ℕ) (xs : ℕ → Rates) (c : ℕ → ℕ)
 
 #print axioms lanes_prefix
 #print axioms profile_guard
+
+/-- Equality of packed profiles at arbitrary bases determines the cropped
+mass. Choose a common base larger than both full coefficient sums. -/
+theorem prefix_of_packed {xs ys : Rates} (h : ∀ B, packed B xs = packed B ys) :
+    prefixMass xs 8 = prefixMass ys 8 := by
+  let B := mass xs + mass ys + 2
+  have pos : 1 < B := by unfold B; omega
+  rw [← lanes_prefix, ← lanes_prefix]
+  refine sum_congr rfl fun i hi => ?_
+  have hi' := mem_range.mp hi
+  have hn : i/9 < 9 := by omega
+  have he : i%9 < 9 := by omega
+  have hx := packed_digit B pos xs (by unfold B; omega) (i/9) (i%9) hn he
+  have hy := packed_digit B pos ys (by unfold B; omega) (i/9) (i%9) hn he
+  rw [h B, hy] at hx
+  simpa only [lanes, hi', true_and] using hx.symm
+
+theorem grouped_prefix (u : ℕ) (w : Window) (size : w.k+w.x+w.y+w.z ≤ 16)
+    (ty : w.ty ≤ 3) (tz : w.tz ≤ 3) (hy : w.y = 0 → w.ty = 0) (hz : w.z = 0 → w.tz = 0) :
+    prefixMass (rates (groups w u 6 16)) 8 ≤ 6*2^32 := by
+  have eq := prefix_of_packed (fun B => profile_packed B u w ty tz hy hz)
+  rw [← eq]
+  exact profile_prefix (16-w.k-w.x) w.y w.z w.ty w.tz ty tz (by omega) (by omega)
+
+open Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty (erased eraseThree)
+
+theorem shifted_incoming (M m u : ℕ) (hm : m < M) (ws : ℕ → Window) (c : ℕ → ℕ)
+    (hc : ∀ i, 81 ≤ i → c i = 0) (bound : ∀ i < 81, c i ≤ 999*6*2^300)
+    (size : ∀ i < M, (ws i).k+(ws i).x+(ws i).y+(ws i).z ≤ 16)
+    (ty : ∀ i < M, (ws i).ty ≤ 3) (tz : ∀ i < M, (ws i).tz ≤ 3)
+    (hy : ∀ i < M, (ws i).y = 0 → (ws i).ty = 0)
+    (hz : ∀ i < M, (ws i).z = 0 → (ws i).tz = 0) :
+    let a := runDigits M (fun i => lanes (rates (groups (ws i) u 6 16)))
+    ((encode (2^352) 81 c * encode (2^352) (81*M) a) >>> (352*80)) /
+      (2^(81*352))^m % 2^351 =
+      ∑ n ∈ range 9, ∑ e ∈ range (n+1),
+        c (80-(9*n+e)) * incomingWord u 6 16 (ws m) (e+17*(n-e)) := by
+  let xs := fun i => rates (groups (ws i) u 6 16)
+  have h := profile_guard M xs c hc bound (fun i hi =>
+    grouped_prefix u (ws i) (size i hi) (ty i hi) (tz i hi) (hy i hi) (hz i hi))
+  have cap : slotCount (groups (ws m) u 6 16) ≤ 16 := by
+    have cy := hy m hm
+    have cz := hz m hm
+    rw [count_q16 (ws m) u 6 (size m hm) (fun h => by
+      simp [erased, eraseThree, cy h])
+      (fun h => by
+      simp [erased, eraseThree, cz h])]
+    omega
+  exact (shifted_digit c (runDigits M (fun i => lanes (xs i))) M m hm hc
+    (runDigits_zero M (fun i => lanes (xs i))) h).trans
+    (conv_incoming M m u 6 hm ws c hc cap)
+
+#print axioms grouped_prefix
+#print axioms shifted_incoming
 end Uniform2754.LightSlotGrid
