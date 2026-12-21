@@ -279,9 +279,11 @@ theorem grid_rep (u b q : ℕ) (w : Window) :
     arrivalGrid u b q (profileRep w) = arrivalGrid u b q w := by
   have eq : Paired.Duty.RefinedGate.ArrivalExpansion.groups (profileRep w) u b q =
       Paired.Duty.RefinedGate.ArrivalExpansion.groups w u b q := by
-    simp only [Paired.Duty.RefinedGate.ArrivalExpansion.groups,
-      Paired.Duty.RefinedGate.ArrivalExpansion.slots, Paired.Duty.RefinedGate.trim,
-      Paired.Duty.erased, profileRep, Nat.sub_zero, Nat.sub_sub, Nat.add_assoc]
+    have free : q-(profileRep w).k-(profileRep w).x = q-w.k-w.x := by
+      change q-(w.k+w.x)-0 = q-w.k-w.x
+      omega
+    unfold Paired.Duty.RefinedGate.ArrivalExpansion.groups
+    rw [free] <;> rfl
   unfold arrivalGrid
   rw [eq]
 
@@ -292,8 +294,8 @@ theorem profile_of_representatives (u b q : ℕ) (coeff : Window → ℕ → ℕ
   apply profile_of_windows
   intro w hw
   have validRep : domain q (profileRep w) := by
-    simp only [domain, Reuse.Later.valid, profileRep] at hw ⊢
-    omega
+    obtain ⟨size, _, ty, tz, _, hy, hz⟩ := hw
+    exact ⟨size, show (0:ℕ) < 4 by decide, ty, tz, fun _ => rfl, hy, hz⟩
   have chk := checks (profileRep w) validRep rfl
   have size : q-(profileRep w).k-(profileRep w).x = q-w.k-w.x := by
     simp only [profileRep, Nat.sub_zero, Nat.sub_sub, Nat.add_assoc]
