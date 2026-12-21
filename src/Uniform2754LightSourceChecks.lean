@@ -78,5 +78,36 @@ theorem matrix_weight (u b q : ℕ) (next : Menu) (digit : ℕ → ℕ → ℕ)
 #print axioms price_step
 #print axioms matrix_weight
 
+open _root_.Uniform2754.LightSlotTail
+
+def matrixCharge (q : ℕ) (next : Menu) (digit : ℕ → ℕ → ℕ) (w : Window) (h : Bool)
+    (n e : ℕ) :=
+  ∑ g ∈ range 6, ∑ d ∈ range 4, rowMenu q next w n g d *
+    digit (((2*w.k+h.toNat)*6+g)*4+d) (n*(n+1)/2+e)
+
+theorem kept_of_matrix (u b q : ℕ) (p next : Menu) (digit : ℕ → ℕ → ℕ)
+    (coeff : Window → ℕ → ℕ → ℕ) (hd : 4096 ∣ den u b)
+    (mat : MatrixSource u b q next digit) (prof : ProfileSource u b q coeff)
+    (h : Bool) (w : Window) (hw : domain q w)
+    (check : 1999 * ((den u b / 4096)^q *
+      (∑ n ∈ range (min 8 q + 1), ∑ e ∈ range (n+1),
+        matrixCharge q next digit w h n e * coeff w n e)) ≤
+      2^32 * S^(w.x+w.y) * (2000 * budget u b q p h w)) :
+    1999 * (∑ n ∈ range (min 8 q + 1), cost u b q next h w n) ≤
+      2000 * budget u b q p h w := by
+  have hc := groups_le w u b q hw.1 hw.2.2.2.2.2.1 hw.2.2.2.2.2.2
+  have bound := kept_packed_cost q (min 8 q) u b (S^(w.x+w.y)) w h (P q next)
+    (coeff w) (matrixCharge q next digit w h) (min_le_right _ _) hd hc
+    (fun n hn ok e he => by
+      rw [← arrival_eq]
+      exact prof w hw n (by omega) ok e he)
+    (fun n hn ok e he => matrix_weight u b q next digit mat w h n e (by omega) ok he)
+  have hs : 0 < S := by unfold S; positivity
+  apply Nat.le_of_mul_le_mul_left _ (by positivity : 0 < (2:ℕ)^32 * S^(w.x+w.y))
+  rw [Nat.mul_left_comm _ 1999]
+  exact (Nat.mul_le_mul_left 1999 bound).trans check
+
+#print axioms kept_of_matrix
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
