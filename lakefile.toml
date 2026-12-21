@@ -8937,7 +8937,6 @@ globs = [
   "Uniform2754LightTariffAssembly",
   "Uniform2754LightTariffLoop",
   "Uniform2754LightTariffMasks",
-  "Uniform2754LightTariffPrice",
   "Uniform2754LightTerminalSeven",
   "Uniform2754LightTerminalSource",
   "Uniform2754LightTicketFees",
