@@ -36,8 +36,7 @@ theorem orderedO_eq {price : Fin 3 → ℕ → ℕ → ℕ → ℚ} {k : Fin 3} 
     (h : orderedMenu (j + 1) (m.val + 3) n) :
     orderedO price k n j m = price k j m.val (if j + 1 ≤ 32 then indexLoad n else n) := by
   unfold orderedO
-  rw [orderedPrice_some h]
-  rfl
+  simp only [orderedPrice_some h, Option.getD_some]
 
 /-- **`OrderedSound` from the per-cell bound.** -/
 theorem orderedSound_of_bound (proj : Fin 3 → ℕ → ℕ → Fin 9 → Prop)
