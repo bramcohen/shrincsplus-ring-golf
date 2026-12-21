@@ -209,5 +209,36 @@ theorem matrix_check_of_field (u b q : ℕ) (p next : Menu) (digit : ℕ → ℕ
 
 #print axioms matrix_check_of_field
 
+/-- The arrival calculation only observes k+x, y, z and the last
+two tags. Keep a single representative for every such profile. -/
+def profileRep (w : Window) : Window :=
+  ⟨w.k+w.x, 0, w.y, w.z, 0, w.ty, w.tz⟩
+
+theorem grid_rep (u b q : ℕ) (w : Window) :
+    arrivalGrid u b q (profileRep w) = arrivalGrid u b q w := by
+  have eq : Paired.Duty.RefinedGate.ArrivalExpansion.groups (profileRep w) u b q =
+      Paired.Duty.RefinedGate.ArrivalExpansion.groups w u b q := by
+    simp only [Paired.Duty.RefinedGate.ArrivalExpansion.groups,
+      Paired.Duty.RefinedGate.ArrivalExpansion.slots, Paired.Duty.RefinedGate.trim,
+      Paired.Duty.erased, profileRep, Nat.sub_zero, Nat.sub_sub, Nat.add_assoc]
+  unfold arrivalGrid
+  rw [eq]
+
+theorem profile_of_representatives (u b q : ℕ) (coeff : Window → ℕ → ℕ → ℕ)
+    (same : ∀ w, domain q w → coeff (profileRep w) = coeff w)
+    (checks : ∀ w, domain q w → w.x = 0 → profileCheck u b q coeff w = true) :
+    ProfileSource u b q coeff := by
+  apply profile_of_windows
+  intro w hw
+  have validRep : domain q (profileRep w) := by
+    simp only [domain, Reuse.Later.valid, profileRep] at hw ⊢
+    omega
+  have chk := checks (profileRep w) validRep rfl
+  have size : q-(profileRep w).k-(profileRep w).x = q-w.k-w.x := by
+    simp only [profileRep, Nat.sub_zero, Nat.sub_sub, Nat.add_assoc]
+  simpa only [profileCheck, grid_rep, same w hw, size] using chk
+
+#print axioms profile_of_representatives
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
