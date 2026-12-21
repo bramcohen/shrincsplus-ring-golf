@@ -7698,6 +7698,7 @@ globs = [
   "Uniform2754IncompleteD1Sweep",
   "Uniform2754IncompleteD1SweepBound",
   "Uniform2754IncompleteD1Telescope",
+  "Uniform2754IncompleteD1TraceAmount",
   "Uniform2754IncompleteD1Transfer",
   "Uniform2754IncompleteD1TrimChord",
   "Uniform2754IncompleteDegrees",
