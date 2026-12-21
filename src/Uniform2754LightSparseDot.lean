@@ -79,5 +79,61 @@ theorem packedCheck_iff_sparseDot (i : Fin 3) (q : ℕ) (h j : Bool) (w : Window
     exact check
 
 #print axioms packedCheck_iff_sparseDot
+/-- Divide the word once at a block boundary instead of peeling the whole high
+part once for every low digit. The input need not fit in n+m fields. -/
+theorem consumeDigits_split (B : ℕ) (price : ℕ → ℕ → ℕ) (n m v i : ℕ) :
+    consumeDigits B price n (v % B^n) i +
+      consumeDigits B price m (v / B^n) (i+n) =
+    consumeDigits B price (n+m) v i := by
+  induction n generalizing v i with
+  | zero => simp [consumeDigits]
+  | succ n ih =>
+    rw [Nat.succ_add, consumeDigits, consumeDigits B price (Nat.succ (n+m)),
+      pow_succ', Nat.mod_mod_of_dvd v (dvd_mul_right B (B^n)),
+      Nat.mod_mul_right_div_self, ← Nat.div_div_eq_div_mul, Nat.add_assoc,
+      show i+n.succ = i+1+n by omega, ih]
+
+def splitDigits (B : ℕ) (price : ℕ → ℕ → ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ
+  | 0, n, v, i => consumeDigits B price n v i
+  | d+1, n, v, i =>
+    if v = 0 then 0 else
+    let k := n / 2
+    let p := B^k
+    splitDigits B price d k (v % p) i +
+      splitDigits B price d (n-k) (v / p) (i+k)
+
+theorem splitDigits_eq (B : ℕ) (price : ℕ → ℕ → ℕ) (hz : ∀ x, price x 0 = 0)
+    (d n v i : ℕ) : splitDigits B price d n v i = consumeDigits B price n v i := by
+  have empty : ∀ l x, consumeDigits B price l 0 x = 0 := by
+    intro l
+    induction l with
+    | zero => intro x; rfl
+    | succ l ih => intro x; simp [consumeDigits, hz, ih]
+  induction d generalizing n v i with
+  | zero => rfl
+  | succ d ih =>
+    by_cases h : v = 0
+    · subst v
+      simp only [splitDigits, if_true, empty]
+    · simp only [splitDigits, if_neg h, ih, consumeDigits_split,
+        Nat.add_sub_of_le (Nat.div_le_self n 2)]
+
+/-- A tunable split depth for comparing reduction costs on the same check. -/
+def splitDot (d : ℕ) (i : Fin 3) (q : ℕ) (h j : Bool) (w : Window) :=
+  let B := Paired.Duty.RefinedGate.capBase w (Event.width i) 7 q
+  let v := Paired.Duty.RefinedGate.capCode w (Event.width i) 7 q
+  splitDigits B (fun x digit =>
+    if w.k+w.x+x%(q+1)+x/(q+1) ≤ q then
+      lanePay digit (fun _ => tariffPrice gridUnit i q h j w (x%(q+1)) (x/(q+1)))
+    else 0) d ((q+1)^2) v 0
+
+theorem splitDot_eq (d : ℕ) (i : Fin 3) (q : ℕ) (h j : Bool) (w : Window) :
+    splitDot d i q h j w = sparseDot i q h j w := by
+  unfold splitDot sparseDot
+  apply splitDigits_eq
+  intro x
+  simp [lanePay]
+
+#print axioms splitDot_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
