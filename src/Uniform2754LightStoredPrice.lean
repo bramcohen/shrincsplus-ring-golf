@@ -84,5 +84,30 @@ theorem pairedMenuCheck_iff (q : ℕ) (p next : Menu) (data : ℕ → ℕ) :
 #print axioms terminalMenuCheck_iff
 #print axioms pairedMenuCheck_iff
 
+/-- Check all fields of one terminal word. Its address and the three
+fixed slope powers are independent of z and its tag. -/
+def terminalRowCheck (q : ℕ) (data : ℕ → ℕ) (h : Bool) (k x y tx ty : ℕ) : Bool :=
+  let row := data (addr q h ⟨k, x, y, 0, tx, ty, 0⟩)
+  let a := menuField data (groupOf h k)
+  let base := a 0 ^ k * a 1 ^ x * a 2 ^ y
+  (List.range (q-k-x-y+1)).all fun z =>
+    let slopes := base * a 3 ^ z
+    (List.range (if z = 0 then 1 else 4)).all fun tz =>
+      decide (row / 2^(192*(4*z-3+tz)) % 2^192 * S^(k+x+y+z) ≤
+        4000 * 2^48 * (a (4+16*tx+4*ty+tz) * slopes))
+
+theorem terminal_row_read (q : ℕ) (data : ℕ → ℕ) (h : Bool) (w : Window)
+    (hw : domain q w)
+    (check : terminalRowCheck q data h w.k w.x w.y w.tx w.ty = true) :
+    L7 q data h w * S^(w.k+w.x+w.y+w.z) ≤ 4000 * 2^48 * storedPrice data h w := by
+  have size : w.k+w.x+w.y+w.z ≤ q := hw.1
+  have tz : w.tz < 4 := hw.2.2.2.1
+  have hz : w.z = 0 → w.tz = 0 := hw.2.2.2.2.2.2
+  simp only [terminalRowCheck, List.all_eq_true, List.mem_range, decide_eq_true_eq] at check
+  have hit := check w.z (by omega) w.tz (by split <;> omega)
+  simpa only [L7, addr, storedPrice, Nat.mul_assoc] using hit
+
+#print axioms terminal_row_read
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
