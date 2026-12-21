@@ -9,16 +9,25 @@ from d1_rank_prices import quotes
 from d1_short_rows import ceildiv, payments
 
 
-def costs(width, q, table, prices):
+def masses(width, q, table):
     d = factorial(q)
     for k in range(q+1):
         paid = list(payments(width, q, k)) if k else [0]
-        total = [0, 0]
+        row = []
         for i in range(q+1):
             coeff = sum(value * ((table[j+29 if j == k <= 3 else j] >> (192*i)) % 2**192)
                         for j, value in enumerate(paid))
             assert coeff < 2**576
             mass = (d//factorial(i))*ceildiv(coeff*factorial(i), d << 132)
+            row.append(mass)
+        yield row
+
+
+def costs(width, q, table, prices):
+    d = factorial(q)
+    for k, row in enumerate(masses(width, q, table)):
+        total = [0, 0]
+        for i, mass in enumerate(row):
             rate = prices[16*((16**i-1)//15)+1] if 1 <= i <= 3 else 1 << 48
             total[min(k, int(i != 0))] += (mass*rate) << (28-i)
         for value in total:

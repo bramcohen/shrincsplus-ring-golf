@@ -806,6 +806,8 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 
 [D1FifthPair](../src/Uniform2754IncompleteD1FifthPair.lean) eliminates all direct activations at date 4. [D1FifthStep](../src/Uniform2754IncompleteD1FifthStep.lean) splits the transition into binomial thinning and a fresh pair on the diagonal. [D1FifthFlow](../src/Uniform2754IncompleteD1FifthFlow.lean) identifies the exact charges and successor states when the last date is 5, 6 or 7.
 
+[D1FifthNumbers](../src/Uniform2754IncompleteD1FifthNumbers.lean) combines the idle contribution at each count with the pair contribution from two counts below it. The kernel checks 29 prices per width after rounding the combined charge once. Run `python3 -B tools/d1_fifth_rows.py` to check the tables or add `--write` to regenerate them.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
