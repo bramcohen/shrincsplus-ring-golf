@@ -9053,6 +9053,8 @@ globs = [
   "Uniform2754OrderedAppointment",
   "Uniform2754OrderedArchiveCorrect",
   "Uniform2754OrderedAssignFee",
+  "Uniform2754OrderedAssignedPrice",
+  "Uniform2754OrderedAssignedSlot",
   "Uniform2754OrderedAverage",
   "Uniform2754OrderedAvgStep",
   "Uniform2754OrderedBilled",
