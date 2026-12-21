@@ -70,6 +70,49 @@ SCALAR = (
 )
 
 
+def root_module(modules):
+    imports = [f"import {name}" for name in modules if name.endswith("Link")
+               or name.startswith("D1Mixed")]
+    fields, proofs = [], []
+
+    def field(key, facts):
+        fields.append(f"  {key} : " + " ∧\n    ".join(statement for statement, _ in facts))
+        proofs.append(f"  {key} := ⟨" + ",\n    ".join(proof for _, proof in facts) + "⟩")
+
+    for row in MIXED.splitlines():
+        length, age, cap, price, _ = map(int, row.split())
+        name = f"D1Mixed{length}M{age}C{cap}P{price}"
+        stop = 2048-length
+        facts = []
+        for side in ("Left", "Right"):
+            ns = f"{name}.{side}"
+            facts.extend([
+                (f"Chain {ns}.runSide {stop} emptyFrame {ns}.result", f"{ns}.chain"),
+                (f"{ns}.result.2.2 = true", f"{ns}.ok"),
+                (f"{ns}.plain < 2^{(stop+1)*512}", f"{ns}.plainFits"),
+                (f"{ns}.boundary < 2^{(stop+1)*512}", f"{ns}.boundaryFits"),
+            ])
+        facts.append((f"{name}.total = {name}.output", f"{name}.calculated"))
+        field(f"mixed{length}M{age}C{cap}P{price}", facts)
+    for length, price, bits, caps in SCALAR:
+        name = f"D1Plain{length}P{price}"
+        facts = [(f"{name}.totals = {name}.output", f"{name}.calculated")]
+        for i, cap in enumerate(caps):
+            for age in (0, 1):
+                j = 2*i+age
+                facts.append((f"block {age} {length} {10-(length-1).bit_length()} {cap} "
+                              f"{price} (2^{bits}) 0 {2049-length} ≤ {name}.output.getD {j} 0",
+                              f"{name}.bound{j}"))
+        field(f"scalar{length}P{price}", facts)
+    return "\n".join(imports + [
+        "", "namespace Uniform2754.SideEval.Wide.D1MixedRoot",
+        "set_option maxRecDepth 10000", "set_option maxHeartbeats 5000000",
+        "set_option Elab.async false", "", "structure Checks : Prop where",
+        *fields, "", "theorem checked : Checks where", *proofs,
+        "", "#print axioms checked", "end Uniform2754.SideEval.Wide.D1MixedRoot",
+    ])
+
+
 def write_book(out):
     out.mkdir(parents=True, exist_ok=True)
     modules = []
@@ -94,6 +137,7 @@ def write_book(out):
         write(key + "Link", "import Uniform2754IncompleteSideBatchTotal\n"
               "import Uniform2754IncompleteSideCertificate\n"
               f"import {key}\n" + bridge(*params))
+    write('D1MixedRoot', root_module(modules))
     return modules
 
 

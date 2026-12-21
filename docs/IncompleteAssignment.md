@@ -460,7 +460,9 @@ Each of 70 replay modules is followed by its comparison proof. [SideCatalog](../
 
 [SideFlagDot](../src/Uniform2754IncompleteSideFlagDot.lean) proves the cross-lane convolution formula for 128-bit fields. Four fields separate adjacent positions, enough for all products even after summing over the complete grid.
 
-Run `python3 -B tools/d1_mixed_generate.py OUT` to write the reduced numerical book. It emits 42 four-lane flag checks and seven scalar batches with their seven link modules. The scalar batches contain twelve keys. Each flag check replays both sides, samples the first-interval source contribution at powers of two, checks root widths and evaluates the nine disjoint empty or balanced products. Its output is the numerator over 2^152. These checks establish the numerical recurrences. Connecting the flag computations to geometric offers and checking the combined row bills are separate obligations.
+Run `python3 -B tools/d1_mixed_generate.py OUT` to write the reduced numerical book. It emits 42 four-lane flag checks and seven scalar batches with their seven link modules, followed by `D1MixedRoot`. The root theorem `Uniform2754.SideEval.Wide.D1MixedRoot.checked` collects all 409 numerical checks and scalar bounds. The scalar batches contain twelve keys. Each flag check replays both sides, samples the first-interval source contribution at powers of two, checks root widths and evaluates the nine disjoint empty or balanced products. Its output is the numerator over 2^152. These checks establish the numerical recurrences. Connecting the flag computations to geometric offers and checking the combined row bills are separate obligations.
+
+[SideMarkBoundary](../src/Uniform2754IncompleteSideMarkBoundary.lean) combines source prices with the interior flag table. [SideFlagShift](../src/Uniform2754IncompleteSideFlagShift.lean) proves that moving a mark to its new lane cannot spill into the next group of four. [SideFlagMix](../src/Uniform2754IncompleteSideFlagMix.lean) proves the packed shift, addition and upward rounding equal the componentwise operation under the width bounds.
 
 ### Exact residue counts for the area bonus
 
