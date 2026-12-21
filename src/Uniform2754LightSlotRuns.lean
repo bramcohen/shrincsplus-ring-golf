@@ -47,6 +47,31 @@ theorem encode_blocks (B L M : ℕ) (hL : 0 < L) (a : ℕ → ℕ → ℕ) :
     unfold encode
     rw [sum_range_succ, ← pow_mul B L M, Nat.mul_comm _ (B^(L*M))]
 
+/-- Concatenation for an arbitrary number of fields per profile. -/
+def fieldDigits (L M : ℕ) (a : ℕ → ℕ → ℕ) (i : ℕ) :=
+  if i < L*M then a (i/L) (i%L) else 0
+
+theorem fieldDigits_zero (L M : ℕ) (a : ℕ → ℕ → ℕ) (i : ℕ) (hi : L*M ≤ i) :
+    fieldDigits L M a i = 0 := by
+  rw [fieldDigits, if_neg (by omega)]
+
+theorem runs_encode_at (L width M : ℕ) (hL : 0 < L) (a : ℕ → ℕ → ℕ) (f : ℕ → ℕ)
+    (h : ∀ m < M, f m = encode (2^width) L (a m)) :
+    encode (2^(L*width)) M f = encode (2^width) (L*M) (fieldDigits L M a) := by
+  have eq : encode (2^(L*width)) M f =
+      encode ((2^width)^L) M (fun m => encode (2^width) L (a m)) := by
+    rw [Nat.mul_comm L width, pow_mul]
+    unfold encode
+    exact sum_congr rfl fun m hm =>
+      congrArg (fun x => x * ((2^width)^L)^m) (h m (mem_range.mp hm))
+  rw [eq, encode_blocks (2^width) L M hL a]
+  unfold encode
+  refine sum_congr rfl fun i hi => ?_
+  change a (i/L) (i%L) * (2^width)^i = fieldDigits L M a i * (2^width)^i
+  rw [fieldDigits, if_pos (mem_range.mp hi)]
+
+#print axioms runs_encode_at
+
 def runDigits (M : ℕ) (a : ℕ → ℕ → ℕ) (i : ℕ) :=
   if i < 81*M then a (i/81) (i%81) else 0
 
@@ -57,15 +82,7 @@ theorem runDigits_zero (M : ℕ) (a : ℕ → ℕ → ℕ) (i : ℕ) (hi : 81*M 
 theorem runs_encode (M : ℕ) (a : ℕ → ℕ → ℕ) (f : ℕ → ℕ)
     (h : ∀ m < M, f m = encode (2^352) 81 (a m)) :
     encode (2^(81*352)) M f = encode (2^352) (81*M) (runDigits M a) := by
-  have eq : encode (2^(81*352)) M f =
-      encode ((2^352)^81) M (fun m => encode (2^352) 81 (a m)) := by
-    rw [show (2:ℕ)^(81*352) = (2^352)^81 by rw [← pow_mul, Nat.mul_comm 81 352]]
-    unfold encode
-    exact sum_congr rfl fun m hm =>
-      congrArg (fun x => x * ((2^352)^81)^m) (h m (mem_range.mp hm))
-  rw [eq, encode_blocks (2^352) 81 M (by decide) a]
-  unfold encode
-  exact sum_congr rfl fun i hi => by rw [runDigits, if_pos (mem_range.mp hi)]
+  exact runs_encode_at 81 352 M (by decide) a f h
 
 #print axioms tree_encode
 #print axioms encode_blocks
