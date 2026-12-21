@@ -8792,6 +8792,7 @@ globs = [
   "Uniform2754OrderedCoverage",
   "Uniform2754OrderedCoverageCheck",
   "Uniform2754OrderedDateTwelve",
+  "Uniform2754OrderedDateTwelveRows",
   "Uniform2754OrderedDominance",
   "Uniform2754OrderedEndpointPriced",
   "Uniform2754OrderedExtensionMenu",
