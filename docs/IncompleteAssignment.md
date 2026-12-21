@@ -834,6 +834,8 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 
 [D1PackedMove](../src/Uniform2754IncompleteD1PackedMove.lean) selects opening or closing contributions and checks source bounds. [D1PackedDate](../src/Uniform2754IncompleteD1PackedDate.lean) proves that a checked update bounds the rational step on every nonnegative continuation. [D1PackedRun](../src/Uniform2754IncompleteD1PackedRun.lean) iterates the update through the last date, including a partial final block.
 
+[D1PackedRoot](../src/Uniform2754IncompleteD1PackedRoot.lean) and [D1PackedSeed](../src/Uniform2754IncompleteD1PackedSeed.lean) convert the first four dates’ matrix into packed rows. [D1PackedFit](../src/Uniform2754IncompleteD1PackedFit.lean) derives the input capacity bound from the first update. [D1PackedEnd](../src/Uniform2754IncompleteD1PackedEnd.lean) collects final classes. [D1PackedAnchor](../src/Uniform2754IncompleteD1PackedAnchor.lean) bounds every anchor price by the rounded class total divided by 2^256, conditional on a successful run check.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
