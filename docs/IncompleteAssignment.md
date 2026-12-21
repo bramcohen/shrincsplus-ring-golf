@@ -554,6 +554,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1RouteProfile](../src/Uniform2754IncompleteD1RouteProfile.lean) factors each selected trace price into a nonnegative route weight and a fee profile. The route weight uses the rank calendar and vanishes for illegal traces.
 
+[D1RouteSum](../src/Uniform2754IncompleteD1RouteSum.lean) writes the two route averages and the trace sum as a single sum over triples. Each mass includes the two averaging denominators.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
