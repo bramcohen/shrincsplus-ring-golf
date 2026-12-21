@@ -42,7 +42,7 @@ open scoped Classical
 
 /-- The ordinary prefix count plus the wild count indexed by k. -/
 def firstCount (D : Books) (i : Fin 3) (q e t : ℕ) (w : Window) : ℕ :=
-  prescribed D (Event.width i) q e t 6 ⟨⟨w.k,w.x,w.y,w.z⟩,w.tx,w.ty,w.tz⟩
+  Reuse.prescribed D (Event.width i) q e t 6 ⟨⟨w.k,w.x,w.y,w.z⟩,w.tx,w.ty,w.tz⟩
 
 theorem firstTicket_record (D : Books) (i : Fin 3) (q e t : ℕ)
     (L : Window → ℕ) (src : FirstSource q L) (x : ℕ × ℕ) (pos : 0 < x.2)
@@ -63,7 +63,7 @@ theorem firstTicket_record (D : Books) (i : Fin 3) (q e t : ℕ)
   rw [sum_comm]
   refine sum_congr rfl fun s _ => ?_
   have cnt : firstCount D i q e t (Paired.Duty.start s) =
-      prescribed D (Event.width i) q e t 6 s := by
+      Reuse.prescribed D (Event.width i) q e t 6 s := by
     rcases s with ⟨⟨_,_,_,_⟩,_,_,_⟩
     rfl
   rw [cnt, mul_sum]

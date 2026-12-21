@@ -45,7 +45,7 @@ theorem prefixAmount_bound (q : ℕ) (v : Marked → ℕ) (ordinary : Window →
 
 theorem firstNumerator_prefix (D : Books) (i : Fin 3) (q e t : ℕ) (L ordinary : Window → ℕ)
     (wild : ℕ → ℕ)
-    (checks : ∀ k ≤ q, prefixSlice q k (prescribed D (Event.width i) q e t 6) ordinary wild = true) :
+    (checks : ∀ k ≤ q, prefixSlice q k (Reuse.prescribed D (Event.width i) q e t 6) ordinary wild = true) :
     firstNumerator ((allMarked q).image Paired.Duty.start) (firstCount D i q e t) L ≤
       prefixAmount q ordinary wild L := by
   unfold firstNumerator

@@ -21,7 +21,7 @@ def interiorNumerator (u b q : ℕ) (p : Menu) (v : Marked → ℕ) :=
 theorem interiorTicket_record (D : Books) (i : Fin 3) (q e t a : ℕ)
     (ha : 1 ≤ a) (ha6 : a ≤ 6) (p : Menu)
     (hu : Event.width i ≤ 64) (hq : q ≤ 28)
-    (stored : let v := prescribed D (Event.width i) q e t (7-a-1); Stored q v (encodeYoung q v))
+    (stored : let v := Reuse.prescribed D (Event.width i) q e t (7-a-1); Stored q v (encodeYoung q v))
     (chainBound : ∀ h w, domain q w →
       (3999 * 999^(a-1) * H q) *
           slicedRoll 5 (Event.width i) q (fourFast gridUnit i q) (a-1) h true w ≤
@@ -29,11 +29,11 @@ theorem interiorTicket_record (D : Books) (i : Fin 3) (q e t a : ℕ)
           P q p h true w)
     (x : ℕ × ℕ) (pos : 0 < x.2)
     (record : interiorNumerator (Event.width i) (7-a) q p
-      (prescribed D (Event.width i) q e t (7-a-1)) * x.2 ≤
+      (Reuse.prescribed D (Event.width i) q e t (7-a-1)) * x.2 ≤
       x.1 * (2^192 * advanceUnit (Event.width i) (7-a) q (H q))) :
     (∑ d : Fin 4, finalTicket D gridUnit i q e t d a) ≤
       ((x.1 : ℚ) / x.2) * (4000 / 3999 * (1000 / 999)^(a-1)) := by
-  let v := prescribed D (Event.width i) q e t (7-a-1)
+  let v := Reuse.prescribed D (Event.width i) q e t (7-a-1)
   let b : Fin 11 := ⟨7-a, by omega⟩
   have eq (d : Fin 4) :
       finalTicket D gridUnit i q e t d a =
