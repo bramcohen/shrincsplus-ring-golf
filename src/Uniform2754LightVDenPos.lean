@@ -18,8 +18,9 @@ namespace Sources
 theorem vDen_pos (q : ℕ) (w : Window) (E L : ℕ) : 0 < vDen gridUnit q w E L := by
   unfold vDen
   have h := feeDen_pos q
-  have g : 0 < gridUnit := by unfold gridUnit; positivity
-  positivity
+  have g : 0 < gridUnit := Nat.mul_pos (by decide) (Nat.pow_pos (by decide))
+  exact Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (Nat.pow_pos (by decide)) (by decide))
+    (Nat.pow_pos (by decide))) g) h
 
 #print axioms vDen_pos
 end Sources

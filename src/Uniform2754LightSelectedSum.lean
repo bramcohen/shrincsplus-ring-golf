@@ -40,7 +40,7 @@ theorem selected_card_sum {R : Type*} [AddCommMonoid R] (d : Fin 4) (inc fst : B
         then f m else 0 := by
   unfold Paired.Duty.selected Partial.missing
   rw [Finset.filter_filter, Finset.filter_filter, Finset.sum_filter]
-  refine sum_congr rfl fun m _ => ?_
+  all_goals simp only [and_assoc]
   simp only [and_assoc]
 
 #print axioms selected_card_sum
