@@ -9046,6 +9046,7 @@ globs = [
   "Uniform2754LightFactorSums",
   "Uniform2754LightFeeDenPos",
   "Uniform2754LightFiberSum",
+  "Uniform2754LightFirstAggregate",
   "Uniform2754LightFirstRows",
   "Uniform2754LightFourFast",
   "Uniform2754LightFourFastDiv",
