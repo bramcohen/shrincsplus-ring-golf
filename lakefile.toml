@@ -3061,6 +3061,7 @@ globs = [
   "Uniform2754ChainLateProofDpBankSizes",
   "Uniform2754ChainLateProofDpBankTotal",
   "Uniform2754ChainLateProofDpBankWords",
+  "Uniform2754ChainLateProofDpBill",
   "Uniform2754ChainLateProofDpBinomial",
   "Uniform2754ChainLateProofDpBits",
   "Uniform2754ChainLateProofDpBlockBridge",
