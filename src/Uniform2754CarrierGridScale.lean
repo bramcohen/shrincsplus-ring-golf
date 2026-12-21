@@ -18,15 +18,9 @@ theorem unpack_add {R x y : ℕ} (i : ℕ)
   simpa [Fin.sum_univ_two] using
     unpack_sum (R:=R) (univ : Finset (Fin 2)) ![x,y] i (by simpa [Fin.sum_univ_two] using room)
 
-def low (b m n x : ℕ) : Bool := x &&& mask (2^b) m n == x
-
 theorem low_bound {b m n x : ℕ} (h : m < 2^b) (ok : low b m n x = true)
     (i : ℕ) (hi : i < n) : unpack (2^b) x i ≤ m :=
   unpack_low h (beq_iff_eq.mp ok) i hi
-
-def compareScaled (b n a c mx my x y : ℕ) : Bool :=
-  low (b+1) mx n x && low (b+1) my n y &&
-  decide (a*x ≤ c*y) && low (b+1) (2^b-1) n (c*y-a*x)
 
 private theorem room_of_low {b n a x m L : ℕ} (ha : 0 < a) (hL : L < 2^b)
     (hm : a*m ≤ L) (ok : low b m n x = true) (i : ℕ) (hi : i < n) :

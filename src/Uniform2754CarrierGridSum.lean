@@ -1,3 +1,4 @@
+import Uniform2754CarrierGridBool
 import Alias29Radix
 
 /-! Read a packed sum without carries. Only lower digits and the
@@ -26,10 +27,6 @@ theorem unpack_sum (s : Finset α) (v : α → ℕ) (i : ℕ)
     simp only [unpack] at h ⊢
     rw [split_sum (R:=R) s v, Nat.add_mul_div_left _ _ (by omega), Nat.div_eq_of_lt h, zero_add]
     exact ih (fun a => v a / R) fun j hj => room (j+1) (by omega)
-
-def mask (R m : ℕ) : ℕ → ℕ
-  | 0 => 0
-  | n+1 => m + R * mask R m n
 
 theorem unpack_mask {m : ℕ} (h : m < R) (n i : ℕ) (hi : i < n) :
     unpack R (mask R m n) i = m := by
