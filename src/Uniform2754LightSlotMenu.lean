@@ -57,5 +57,20 @@ theorem slot_group_sum (c : ℕ) (f : ℕ → Bool → Fin 4 → ℕ) (a : ℕ �
   exact sum_congr rfl fun t _ => slot_single c s j t (f s j t) a
 
 #print axioms slot_group_sum
+/-- Each continuation group may use a different pair of coefficients. -/
+theorem slot_group_dependent (c : ℕ) (f : ℕ → ℕ → Bool → Fin 4 → ℕ) (a : ℕ → ℕ → ℕ) :
+    (∑ g ∈ range 6, ∑ d ∈ range 4, a g d * slotPart c (f g) g d) =
+      ∑ s ∈ range (c+1), ∑ j : Bool, ∑ t : Fin 4,
+        a (slotGroupIndex s j) (slotHitIndex c s t) * f (slotGroupIndex s j) s j t := by
+  refine Eq.trans ?_ (slot_group_sum c (fun s j t => f (slotGroupIndex s j) s j t) a)
+  refine sum_congr rfl fun g _ => sum_congr rfl fun d _ => congrArg (a g d * ·) ?_
+  unfold slotPart
+  refine sum_congr rfl fun s _ => sum_congr rfl fun j _ => sum_congr rfl fun t _ => ?_
+  by_cases h : slotGroupIndex s j = g
+  · rw [h]
+  · simp [h]
+
+#print axioms slot_group_dependent
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
