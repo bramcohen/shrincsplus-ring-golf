@@ -7637,6 +7637,7 @@ globs = [
   "Uniform2754ImagesVisit",
   "Uniform2754ImagesWalk",
   "Uniform2754IncompleteAnchor",
+  "Uniform2754IncompleteAreaArcs",
   "Uniform2754IncompleteAreaBonus",
   "Uniform2754IncompleteAreaLayer",
   "Uniform2754IncompleteAreaWidth",

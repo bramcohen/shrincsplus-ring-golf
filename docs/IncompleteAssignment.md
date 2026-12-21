@@ -347,6 +347,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [AreaWidth](../src/Uniform2754IncompleteAreaWidth.lean) proves that each layer below `Secondary.height t L` has at most 513 slots. Theorems `atCut` and `areaAtHeight` apply the cutoff and area formulas at that height without an extra width check.
 
+[AreaArcs](../src/Uniform2754IncompleteAreaArcs.lean) proves `Backward.areaEntries` from two integer transition tables per start and required mark count, the residual check, the zero-label condition and the final comparison after scaling. The tables use the exact follow bonus with the original spot coordinates.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
