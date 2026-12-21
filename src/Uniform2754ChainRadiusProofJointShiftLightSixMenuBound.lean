@@ -31,6 +31,10 @@ open Wide.History2754.Draws
     number of occupied slots, before rounding. -/
 def menuLimit (q on : ℕ) := if on ≤ 5 then on else min q (blockLimit on)
 
+def RoundedMenuFrom (start q r b : ℕ) (d : Fin 4) (m : Mask) (G : GroupPrice) :=
+  ∀ (v : Mask) (on D j a : ℕ), on+r+D ≤ q → start ≤ D → D ≤ b → D+a ≤ q → j ≤ q →
+    groupQuote r q d b (menuLimit q on) m v D j a ≤ G v.card D j a
+
 def RoundedMenuBound (q r b : ℕ) (d : Fin 4) (m : Mask) (G : GroupPrice) :=
   ∀ (v : Mask) (on D j a : ℕ), on+r+D ≤ q → 2 ≤ D → D ≤ b → D+a ≤ q → j ≤ q →
     groupQuote r q d b (menuLimit q on) m v D j a ≤ G v.card D j a
@@ -42,10 +46,10 @@ theorem roundedMenuBound_of_small {q r b : ℕ} {d : Fin 4} {m : Mask} {G : Grou
   rw [if_pos (show on ≤ 5 by omega)]
   exact bound v on D j a (by omega) low budget ex hj
 
-private theorem roundedRowLe {q r b : ℕ} {d : Fin 4} {m : Mask} {G : GroupPrice}
-    (bound : RoundedMenuBound q r b d m G) (z : Cell) (v : Mask) (D k on : ℕ)
+private theorem roundedRowLe {start q r b : ℕ} {d : Fin 4} {m : Mask} {G : GroupPrice}
+    (bound : RoundedMenuFrom start q r b d m G) (z : Cell) (v : Mask) (D k on : ℕ)
     (eq : z.limit = menuLimit q on) (cap : on+r+D ≤ q)
-    (low : 2 ≤ D) (budget : D≤b) (ex : D+z.ctx.extra ≤ q) :
+    (low : start ≤ D) (budget : D≤b) (ex : D+z.ctx.extra ≤ q) :
     (if r=0 then directRow z q d b m v D k else directRowG r z q d b m v D k)
       ≤ menuRow q G z v.card D k := by
   simp only [directRow,directRowG,dotDigit,dotDigitG,menuRow,sumTo_eq]
@@ -61,9 +65,9 @@ private theorem roundedRowLe {q r b : ℕ} {d : Fin 4} {m : Mask} {G : GroupPric
     iterate 3 apply Nat.mul_le_mul_right
     exact h
 
-theorem roundedMenuFeeBound {q r b : ℕ} {d : Fin 4} {m : Mask} {G : GroupPrice}
-    (bound : RoundedMenuBound q r b d m G) (s A p t : ℕ) (a : Bool) (D k : ℕ)
-    (hs : s+r+b ≤ q) (low : 2≤D) (budget : D+p ≤ b) :
+theorem roundedMenuFeeFrom {start q r b : ℕ} {d : Fin 4} {m : Mask} {G : GroupPrice}
+    (bound : RoundedMenuFrom start q r b d m G) (s A p t : ℕ) (a : Bool) (D k : ℕ)
+    (hs : s+r+b ≤ q) (low : start≤D) (budget : D+p ≤ b) :
     quoteFees gridUnit q d m r b s A p t a D k ≤ menuFee q r b s A G p t a D k := by
   rw [quoteFeesEq]
   unfold cubeFees menuFee
@@ -76,6 +80,13 @@ theorem roundedMenuFeeBound {q r b : ℕ} {d : Fin 4} {m : Mask} {G : GroupPrice
   exact roundedRowLe bound (neutral q d s r b A p t j) v D k (q-(q-s-p)) rfl
     (by omega) low (by omega) (by change D+(q-s-p-(b-p)) ≤ q; omega)
 
+theorem roundedMenuFeeBound {q r b : ℕ} {d : Fin 4} {m : Mask} {G : GroupPrice}
+    (bound : RoundedMenuBound q r b d m G) (s A p t : ℕ) (a : Bool) (D k : ℕ)
+    (hs : s+r+b ≤ q) (low : 2≤D) (budget : D+p ≤ b) :
+    quoteFees gridUnit q d m r b s A p t a D k ≤ menuFee q r b s A G p t a D k :=
+  roundedMenuFeeFrom (start := 2) (q := q) (r := r) (b := b) (d := d) (m := m) (G := G)
+    bound s A p t a D k hs low budget
+
 namespace SmallLane
 
 theorem priceBound28 {q r : ℕ} {d : Fin 4} {m : Mask} {G : GroupPrice}
@@ -87,6 +98,45 @@ theorem priceBound28 {q r : ℕ} {d : Fin 4} {m : Mask} {G : GroupPrice}
   exact feesBound _ hq _ _ _ _ fun p t a D k hD hp =>
     roundedMenuFeeBound bound s w.x p t a D k (by omega) hD hp
 
+open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
+
+def feesFrom (L b A : ℕ) (F : OwnerFee) :=
+  ∑ p ∈ range (min 26 (b-L)), ∑ t ∈ admissibleAges b A p,
+    ∑ D ∈ Ico (L+1) (b-p+1), ∑ k ∈ range (D+1),
+      multiply (cold (b-A) (p-t) (D-k)) (fun _ =>
+        multiply (hot A t k false) (fun _ => F p t false D k) +
+        multiply (hot A t k true) (fun _ => F p t true D k))
+
+theorem feesFromBound (L q : ℕ) (hq : q ≤ 28) (d : Fin 4) (w : Window)
+    (G F : OwnerFee)
+    (h : ∀ p t a D k, L+1 ≤ D → D+p ≤ q-w.k →
+      G p t a D k ≤ F p t a D k) :
+    cutLanes q d w (q-w.k) L G ≤ feesFrom L (q-w.k) w.x F := by
+  unfold cutLanes feesFrom
+  refine sum_le_sum fun p hp => sum_le_sum fun t _ =>
+    sum_le_sum fun D hD => sum_le_sum fun k _ => ?_
+  rw [mem_range] at hp
+  rw [mem_Ico] at hD
+  simp only [multiplyEq,← coldEq,← hotEq,← quietEq]
+  exact Nat.mul_le_mul (coldBound q hq _ _ _ _) (Nat.add_le_add
+    (Nat.mul_le_mul (hotBound q _ _ _ _ _) (h _ _ _ _ _ hD.1 (by omega)))
+    (Nat.mul_le_mul (hotBound q _ _ _ _ _) (h _ _ _ _ _ hD.1 (by omega))))
+
+def priceFrom (L q r b s A : ℕ) (G : GroupPrice) :=
+  feesFrom L b A (menuFee q r b s A G)
+
+/-- With L = 0, only the zero-fee front is discarded and D = 1
+    contributes to the panel like any other positive fee. -/
+theorem priceFromBound {L q r : ℕ} {d : Fin 4} {m : Mask} {G : GroupPrice}
+    (w : Window) (bound : RoundedMenuFrom (L+1) q r (q-w.k) d m G)
+    (front : emptyFront r q d (q-w.k) m L)
+    (s : ℕ) (ok : s+r ≤ w.k) (hw : w.k≤q) (hq : q≤28) :
+    cached gridUnit q d w s m r ≤ priceFrom L q r (q-w.k) s w.x G := by
+  refine (quoted _ _ _ _ _ _ _ _ front).trans ?_
+  exact feesFromBound L _ hq _ _ _ _ fun p t a D k hD hp =>
+    roundedMenuFeeFrom bound s w.x p t a D k (by omega) hD hp
+
+#print axioms priceFromBound
 #print axioms roundedMenuBound_of_small
 #print axioms priceBound28
 end SmallLane
