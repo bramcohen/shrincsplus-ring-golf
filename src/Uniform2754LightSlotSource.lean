@@ -155,7 +155,7 @@ theorem kept_packed_cost (q cut u b Z : ℕ) (w : Window) (h : Bool)
   rw [sliced_bill, billAt_eq _ _ _ _ _ _ _ _ hc n hnq, mul_sum, mul_sum]
   refine sum_le_sum fun e he => ?_
   have he' := Nat.le_of_lt_succ (mem_range.mp he)
-  rw [table_entry q _ hc n hnq e he', entry, incomingWord_expansion, weightAt]
+  rw [table_entry q _ hc n hnq e he', _root_.Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.RefinedGate.ArrivalExpansion.entry, incomingWord_expansion, weightAt]
   split
   · rename_i ok
     have p := Nat.mul_le_mul (runs_normalize u b q n e (run n e) w hnq hd (hr n lo ok e he'))
@@ -183,7 +183,7 @@ theorem kept_packed_check (q cut u b Z target L width g M m : ℕ) (w : Window) 
         (Z * _root_.Uniform2754.LightCost.eWeight w.k n (stepWord u b w h) (stepNext q w F n) e) ≤
         c (L-1-(n*(n+1)/2+e)))
     (check : 1999 * ((den u b / 4096)^q *
-      (((encode (2^width) L c * encode (2^width) (L*M) (fieldDigits L M a)) >>>
+      (((_root_.Alias29.Radix.encode (2^width) L c * _root_.Alias29.Radix.encode (2^width) (L*M) (fieldDigits L M a)) >>>
         (width*(L-1))) / (2^(L*width))^m % 2^g)) ≤ 2^32 * Z * (2000 * target)) :
     1999 * (∑ n ∈ range (cut+1), slicedCost 5 u b q w h true (incomingWord u b q w) F n) ≤
       2000 * target := by
