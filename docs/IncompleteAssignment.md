@@ -814,6 +814,8 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 
 [D1ScatterShift](../src/Uniform2754IncompleteD1ScatterShift.lean) extracts selected fields and shifts them to their destinations. [D1ScatterCheck](../src/Uniform2754IncompleteD1ScatterCheck.lean) checks the selectors and multiplicities once per routing table. Its `checkedRead` theorem applies the resulting matrix to any packed row satisfying the input and carry bounds. [D1ScatterTest](../src/Uniform2754IncompleteD1ScatterTest.lean) checks both shift directions, repeated destinations, a missing duplicate and an oversized input field.
 
+[D1MaskStep](../src/Uniform2754IncompleteD1MaskStep.lean) factors a rational step into a scalar move sum and a reusable mask table. It resets the source before counting survivors. [D1MaskRoute](../src/Uniform2754IncompleteD1MaskRoute.lean) indexes the table by phase, center capped at four, selected active count, check and source marks. [D1MaskPay](../src/Uniform2754IncompleteD1MaskPay.lean) sorts the result for an open step and applies the closing price before clearing marks. [D1UniformStep](../src/Uniform2754IncompleteD1UniformStep.lean) also gives the shorter binomial formula for an empty or fully marked center with identical active marks.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
