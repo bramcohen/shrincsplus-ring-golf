@@ -383,6 +383,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [SidePlaneRange](../src/Uniform2754IncompleteSidePlaneRange.lean) proves that a price with c < 2^top has no bits below j+1−h (natural subtraction) or at and above j+top. [SidePlaneLanes](../src/Uniform2754IncompleteSidePlaneLanes.lean) proves `lanePrices`. When t counts share a length and height, digit d·t+k in the interleaved vector contains the scalar price at distance d for count k.
 
+[SideSweep](../src/Uniform2754IncompleteSideSweep.lean) defines a sweep in decreasing endpoint order, including the ordered list of live endpoints, row size checks and the `Chain` of intermediate equalities to be verified. [SideSweepDot](../src/Uniform2754IncompleteSideSweepDot.lean) recovers the middle coefficient of a product using the radix theorem. [SideSweepIsolate](../src/Uniform2754IncompleteSideSweepIsolate.lean) proves `pairedTotalEq` for two interleaved vectors. The digit width must hold each input and the stride across all lanes must hold n² times the largest pairwise product. These arithmetic results leave the comparison between the sweep and the scalar recurrence as a separate obligation.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.

@@ -3,8 +3,8 @@ namespace Uniform2754.SideEval.Wide
 set_option maxHeartbeats 1800000
 variable {w n k s : ℕ} {f : ℕ → ℕ}
 
-theorem upperMask (x k s : ℕ) (hx : x / 2^s < 2^k) :
-    x &&& ((2^k-1)*2^s) = x / 2^s * 2^s := by
+theorem bitWindow (x k s : ℕ) :
+    x &&& ((2^k-1)*2^s) = (x / 2^s % 2^k) * 2^s := by
   have pos : 0 < (2:ℕ)^s := by positivity
   have lo := Nat.mod_lt x pos
   have e : 2^s * (x/2^s) + x%2^s = x := Nat.div_add_mod x _
@@ -20,11 +20,15 @@ theorem upperMask (x k s : ℕ) (hx : x / 2^s < 2^k) :
   rw [bit,bit]
   split
   · simp
-  rw [←Nat.testBit_and,Nat.and_two_pow_sub_one_eq_mod,Nat.mod_eq_of_lt hx]
+  rw [←Nat.testBit_and,Nat.and_two_pow_sub_one_eq_mod]
 
-theorem maskShift (hw : 0 < w) (hk : k+s ≤ w) (hf : ∀ d < n, f d < 2^(k+s)) :
+theorem upperMask (x k s : ℕ) (hx : x / 2^s < 2^k) :
+    x &&& ((2^k-1)*2^s) = x / 2^s * 2^s := by
+  rw [bitWindow,Nat.mod_eq_of_lt hx]
+
+theorem windowShift (hw : 0 < w) (hk : k+s ≤ w) (hf : ∀ d < n, f d < 2^w) :
     (vec w n f >>> s) &&& (ones w n * ((1 <<< k)-1)) =
-      vec w n (fun d => f d / 2^s) := by
+      vec w n (fun d => f d / 2^s % 2^k) := by
   have lim : 2^(k+s) ≤ 2^w := Nat.pow_le_pow_right (by decide) hk
   have small : (2^k-1)*2^s < 2^w := by
     rw [pow_add] at lim
@@ -34,15 +38,24 @@ theorem maskShift (hw : 0 < w) (hk : k+s ≤ w) (hf : ∀ d < n, f d < 2^(k+s)) 
     rw [onesEq w n hw,Nat.shiftLeft_eq,one_mul,mul_comm,times]
     simp
   have e : (vec w n f &&& ((ones w n * ((1 <<< k)-1)) <<< s)) =
-      vec w n (fun d => f d / 2^s) <<< s := by
-    rw [mask,shiftVec,shiftVec,band (fun d hd => (hf d hd).trans_le lim) (fun _ _ => small)]
+      vec w n (fun d => f d / 2^s % 2^k) <<< s := by
+    rw [mask,shiftVec,shiftVec,band hf (fun _ _ => small)]
     apply same
     intro d hd
-    apply upperMask
-    rw [Nat.div_lt_iff_lt_mul (by positivity),←pow_add]
-    exact hf d hd
+    exact bitWindow _ _ _
   have z := congrArg (fun t : ℕ => t >>> s) e
   simpa only [Nat.shiftRight_and_distrib,Nat.shiftLeft_shiftRight] using z
+
+theorem maskShift (hw : 0 < w) (hk : k+s ≤ w) (hf : ∀ d < n, f d < 2^(k+s)) :
+    (vec w n f >>> s) &&& (ones w n * ((1 <<< k)-1)) =
+      vec w n (fun d => f d / 2^s) := by
+  have lim : 2^(k+s) ≤ 2^w := Nat.pow_le_pow_right (by decide) hk
+  rw [windowShift hw hk (fun d hd => (hf d hd).trans_le lim)]
+  apply same
+  intro d hd
+  apply Nat.mod_eq_of_lt
+  rw [Nat.div_lt_iff_lt_mul (by positivity),←pow_add]
+  exact hf d hd
 
 theorem roundUpEq (hw : 0 < w) (hk : k+s ≤ w)
     (hf : ∀ d < n, f d + (2^s-1) < 2^(k+s)) :
