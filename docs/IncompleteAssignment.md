@@ -500,6 +500,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1Pick](../src/Uniform2754IncompleteD1Pick.lean) constructs a cheapest eligible primary charge from the checked catalog at lengths one through six. A proposed upper bound may use any eligible price in the catalog.
 
+[D1Select](../src/Uniform2754IncompleteD1Select.lean) constructs a charge from the checked catalog or uses the zero-marker case. It allows counts up to the length at seven and eight, where the catalog needs no prices.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
