@@ -215,7 +215,9 @@ theorem fitsR{idx} : fits 0 Right.values.{out} = true := by decide +kernel""")
   simp only [Batch.scale, spec, List.getD, List.getElem?_cons_zero,
     {"List.getElem?_cons_succ, " if k else ""}Option.getD] at e
   exact e
-#print axioms bound{idx}""")
+def key{idx} : Key {age} {length} {height} {cap} :=
+  ⟨{price}, {bits}, output.getD {idx} 0, by decide, by decide, by decide, bound{idx}⟩
+#print axioms key{idx}""")
             idx += 1
     emit(f"""#print axioms verifiedLeft
 #print axioms verifiedRight
@@ -246,6 +248,7 @@ if __name__ == "__main__":
         if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_.]*", args.link):
             parser.error("expected the imported module name")
         print("import Uniform2754IncompleteSideBatchTotal")
+        print("import Uniform2754IncompleteSideCertificate")
         print("import", args.link)
         print(bridge(*params))
     else:

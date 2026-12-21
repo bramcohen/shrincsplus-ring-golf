@@ -407,6 +407,8 @@ The generator chooses the digit width from the work width, ten extra bits for th
 
 To prove the scalar inequalities, first compile the generated numerical module. Invoke the generator again with the same arguments and `--link ModuleName`, where `ModuleName` is the Lean import of that replay. Compile this second file with both the replay and `Uniform2754IncompleteSideBatchTotal` on the import path. The proof links the specialized functions to `Batch`, verifies the grid and both root size checks, and proves `bound0`, `bound1`, and so on in output order. Each conclusion bounds the original scalar block by the corresponding entry in `output`. Short tests omit the full block theorems.
 
+[SideCertificate](../src/Uniform2754IncompleteSideCertificate.lean) packages each checked block bound as a `Key`. The generator emits `key0`, `key1` and so on in output order with `--link`. [SideKeyMono](../src/Uniform2754IncompleteSideKeyMono.lean) proves that raising the minimum age and lowering the count cap can only decrease the block sum. Apply `Key.weaken` with the two inequalities to reuse a certificate at the same length and height without replaying the recurrence.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
