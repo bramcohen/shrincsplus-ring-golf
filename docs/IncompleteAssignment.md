@@ -309,6 +309,10 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [ForestMemo](../src/Uniform2754IncompleteForestMemo.lean) verifies a table by the initial values, empty scans and one equality per additional endpoint. [ForestRead](../src/Uniform2754IncompleteForestRead.lean) reads the rational node price from a packed word. [ForestSamples](../src/Uniform2754IncompleteForestSamples.lean) checks the base with a second scan at one. Alternatively, [ForestRoom](../src/Uniform2754IncompleteForestRoom.lean) bounds that scan by a power of the total arc weight, so [ForestSingle](../src/Uniform2754IncompleteForestSingle.lean) needs just one table per node and key at its specified base. These results still require the table entries.
 
+### Small marker tables
+
+[ForestFirst](../src/Uniform2754IncompleteForestFirst.lean) proves that at height one and gap zero the only contributing size is L+1. [ForestSmall](../src/Uniform2754IncompleteForestSmall.lean) gives the first-level prices and shows that all four nodes use the same weights 0 and 1 at height two. The [first-level test](../tools/incomplete_forest_first_check.py) checks that all eight used height-one keys have gap zero.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
