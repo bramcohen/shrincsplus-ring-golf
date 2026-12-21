@@ -395,6 +395,8 @@ The generator chooses the digit width from the work width, ten extra bits for th
 
 [SideFrame](../src/Uniform2754IncompleteSideFrame.lean) compares two frames by their answers to all remaining queries. [SideChain](../src/Uniform2754IncompleteSideChain.lean) proves `replayEq`. Any verified segment chain from the empty frame to row zero has the same final flag and both root outputs as the uninterrupted sweep. This permits different segment budgets without changing the result.
 
+[SideDigits](../src/Uniform2754IncompleteSideDigits.lean) and [SideTally](../src/Uniform2754IncompleteSideTally.lean) show that each row subtotal fits if the full row passes its digit check and the intermediate additions have sufficient space. [SideCollect](../src/Uniform2754IncompleteSideCollect.lean) expresses a collected digit as a sum indexed by live endpoints. [SideOriginal](../src/Uniform2754IncompleteSideOriginal.lean) describes the corresponding scalar sum and proves its endpoint list has no duplicates. [SideSubsum](../src/Uniform2754IncompleteSideSubsum.lean) compares two such sums by matching each positive term to a distinct endpoint.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
