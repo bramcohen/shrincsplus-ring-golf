@@ -696,6 +696,12 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1Promote](../src/Uniform2754IncompleteD1Promote.lean) promotes a funded successor to a live frame. [D1RealizedMove](../src/Uniform2754IncompleteD1RealizedMove.lean) checks the same physical move on the tickets used by the rank invariant. [D1FeeCap](../src/Uniform2754IncompleteD1FeeCap.lean) allows replacement to discard surplus fees. [D1FundStep](../src/Uniform2754IncompleteD1FundStep.lean) and [D1FundSuccessor](../src/Uniform2754IncompleteD1FundSuccessor.lean) use the fee bound, the unchanged lanes and the release conditions to advance funding for every positive completion.
 
+[D1TurnFees](../src/Uniform2754IncompleteD1TurnFees.lean) and [D1ChoiceFees](../src/Uniform2754IncompleteD1ChoiceFees.lean) update the fees of active, waiting and newly selected lanes. [D1FeeBalance](../src/Uniform2754IncompleteD1FeeBalance.lean) bounds their product and proves all other fees unchanged. [D1FeePos](../src/Uniform2754IncompleteD1FeePos.lean) proves positivity. [D1WaitingGap](../src/Uniform2754IncompleteD1WaitingGap.lean) identifies the two waiting offsets and the unit fee of an active departure.
+
+[D1PaidOffset](../src/Uniform2754IncompleteD1PaidOffset.lean) and [D1BusyGap](../src/Uniform2754IncompleteD1BusyGap.lean) identify the fee or selected rebate for each physical offset. [D1ReleaseGap](../src/Uniform2754IncompleteD1ReleaseGap.lean) combines the cases for a touched lane that is free at the next date.
+
+[D1StoredNext](../src/Uniform2754IncompleteD1StoredNext.lean) verifies stored lane payments after release. [D1Physical](../src/Uniform2754IncompleteD1Physical.lean) constructs the child frames and covers every turn for dates through 27. [D1Anchored](../src/Uniform2754IncompleteD1Anchored.lean) uses that cover to bound the packed moments given selected anchor charges, rounding and digit capacity.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
