@@ -367,6 +367,8 @@ Connect the resulting recurrences to the stored tables and prove the average sto
 
 [SeedBill](../src/Uniform2754IncompleteSeedBill.lean) identifies the factorial-scaled word cost with `table8` assuming the survivor formulas for words 9 and 10. [SeedSuffices](../src/Uniform2754IncompleteSeedSuffices.lean) uses the existing table certificate to recover all 435 bounds. [SeedMoment](../src/Uniform2754IncompleteSeedMoment.lean) reduces each survivor formula to equality of the single-word moments after averaging over targets.
 
+[SeedClear](../src/Uniform2754IncompleteSeedClear.lean) shows that the bid test for a valid run agrees with containment of the required mask. [SeedFreq](../src/Uniform2754IncompleteSeedFreq.lean) averages over the compressed comparison distribution. [SeedRate](../src/Uniform2754IncompleteSeedRate.lean) recovers the rate of a single run for either word, including the cost of its direction bits.
+
 The [Python test](../tools/incomplete_wave_seed_check.py) checks the single-label mask weights, signed repair coefficients, factorial factors and denominator exponents. It does not evaluate the full 435 comparisons. Those kernel checks remain deferred.
 
 ### Repair prices
