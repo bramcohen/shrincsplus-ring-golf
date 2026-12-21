@@ -8824,6 +8824,8 @@ globs = [
   "Uniform2754LightRows",
   "Uniform2754LightRowsBridge",
   "Uniform2754LightSlotDP",
+  "Uniform2754LightSlotVec",
+  "Uniform2754LightSlotVecBridge",
   "Uniform2754LightStageSplit",
   "Uniform2754LightSupersolution",
   "Uniform2754LightTerminalSeven",
