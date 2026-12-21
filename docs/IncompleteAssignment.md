@@ -748,6 +748,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1ScaledRows](../src/Uniform2754IncompleteD1ScaledRows.lean) reads a strict binomial transform from one product of packed rows. Interpreting field `k` with weight `q! / k!` leaves all stored values integral, including after rounding. [D1ScaleFields](../src/Uniform2754IncompleteD1ScaleFields.lean) applies different small integer multipliers to the fields with one mask per multiplier bit.
 
+[D1FastKernel](../src/Uniform2754IncompleteD1FastKernel.lean) verifies strict binomial transfers on packed 704-bit fields for up to 28 lanes. [D1RowAudit](../src/Uniform2754IncompleteD1RowAudit.lean) checks field bounds and row padding before applying [D1FieldLe](../src/Uniform2754IncompleteD1FieldLe.lean) to compare the product with the proposed rounded output.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
