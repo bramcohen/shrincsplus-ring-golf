@@ -33,10 +33,12 @@ theorem aggregateFit (B : Budget) (directFits : DirectFits B) (projFits : ProjFi
     refine sum_le_sum fun k _ => sum_le_sum fun i _ => ?_
     change cell j k i ≤ _
     by_cases hi : 3 ≤ i.val+1
-    · simp only [hi, if_true, splitCell]
+    · have hi2 : 2 ≤ i.val := by omega
+      simp only [hi2, if_true, splitCell]
       exact rowOfParts B (combined B) (fun _ _ _ _ => le_rfl)
         directFits projFits incFits j k i ⟨h,hi⟩
-    simp [hi,small j h k i (by omega)]
+    have hi2 : ¬ 2 ≤ i.val := by omega
+    simp [hi2,small j h k i (by omega)]
   simp [h]
 
 #print axioms aggregateFit
