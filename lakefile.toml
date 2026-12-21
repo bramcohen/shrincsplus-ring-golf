@@ -9154,6 +9154,7 @@ globs = [
   "Uniform2754OrderedExitTerminal",
   "Uniform2754OrderedExitWeighted",
   "Uniform2754OrderedExtensionMenu",
+  "Uniform2754OrderedExtraCover",
   "Uniform2754OrderedExtraMean",
   "Uniform2754OrderedExtraSlots",
   "Uniform2754OrderedFine",
