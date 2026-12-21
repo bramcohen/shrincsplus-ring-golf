@@ -28,7 +28,8 @@ private theorem rootTicket_sum (D : Books) (R : ℕ) (i : Fin 3) (q e t : ℕ) :
 private theorem rootUnit_eq (R : ℕ) (i : Fin 3) (q : ℕ) :
     deckUnit R i q 0 =
       advanceUnit (Event.width i) 0 q (rollUnit (Event.width i) q (rowUnit R q) 6) := by
-  rw [deckUnit, if_neg (by decide)]
+  simp only [deckUnit, Fin.val_zero, if_neg (show (0:ℕ) ≠ 7 by decide),
+    show (7:ℕ)-(0+1) = 6 by decide]
 
 private theorem rootWalk_step (u q m A B : ℕ) (F : Paired.Duty.Numeric.Kernel)
     (p : Menu) (hu : u ≤ 64) (hq : q ≤ 28)
