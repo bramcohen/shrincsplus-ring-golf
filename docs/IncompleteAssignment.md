@@ -768,6 +768,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1MomentAudit](../src/Uniform2754IncompleteD1MomentAudit.lean) checks each reversed 352-bit moment field by integer cross multiplication. [D1SingleProfile](../src/Uniform2754IncompleteD1SingleProfile.lean) evaluates the packed polynomial when only high count 1 contributes. [D1SingleAudit](../src/Uniform2754IncompleteD1SingleAudit.lean) proves the resulting room and rational field inequalities for the class sum.
 
+[D1Amplitude](../src/Uniform2754IncompleteD1Amplitude.lean) derives the normalized multiplier from the pooled numerator and proves the first-date rate. [D1Single16](../src/Uniform2754IncompleteD1Single16.lean), [D1Single32](../src/Uniform2754IncompleteD1Single32.lean) and [D1Single64](../src/Uniform2754IncompleteD1Single64.lean) check all 68 nonempty first-date moment words at the supplied price and pooled numerators. Run `python3 -B tools/d1_single_moments.py` to compare those inputs and words with regenerated ones. The route-level assembly still needs to connect these literals to the corresponding definitions.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
