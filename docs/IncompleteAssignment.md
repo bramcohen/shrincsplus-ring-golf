@@ -299,6 +299,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [ForestChord](../src/Uniform2754IncompleteForestChord.lean) proves that the power inequality is preserved by finite sums and products. [ForestReplayChord](../src/Uniform2754IncompleteForestReplayChord.lean) propagates the inequality through the entire marker recurrence. [ForestSupport](../src/Uniform2754IncompleteForestSupport.lean) shows that the constant coefficient ignores marker prices and that every coefficient above the number of steps vanishes.
 
+[ForestMark](../src/Uniform2754IncompleteForestMark.lean) and [ForestCharges](../src/Uniform2754IncompleteForestCharges.lean) give the single-level and full recurrence bounds on the reference grid. [ForestChecked](../src/Uniform2754IncompleteForestChecked.lean) uses one term per level. At size c, `MarkerChecks` requests the constant coefficient at node 4 and two node bounds with their chord comparison for each required degree from 2 through c. It needs no comparison above c. The actual node bounds and the primary side comparison remain inputs.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
