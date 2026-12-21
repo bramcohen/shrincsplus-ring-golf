@@ -12237,6 +12237,7 @@ globs = [
   "Uniform2754WorkerProfileCoef",
   "Uniform2754WorkerProfileFit",
   "Uniform2754WorkerProfileFitAll",
+  "Uniform2754WorkerRangeLoad",
   "Uniform2754WorkerThreeBoxes",
   "Uniform2754WorkerThreeCover",
   "Uniform2754WorkerThreeCubic",
