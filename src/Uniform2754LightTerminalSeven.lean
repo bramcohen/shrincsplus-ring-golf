@@ -34,6 +34,26 @@ private theorem ceil_le_mul_iff (x a B : ℕ) (ha : 0 < a) :
   rw [← Nat.lt_succ_iff, Nat.div_lt_iff_lt_mul ha, Nat.succ_mul]
   omega
 
+/-- Keep the positive scale explicit so a table may use its checked
+literal without normalizing a deck unit in the kernel. -/
+def terminalFeeAt (q a : ℕ) (i : Fin 3) (h j : Bool) (w : Window) : ℕ :=
+  ((∑ d : Fin 4, fast 5 gridUnit i q d h j w) + a - 1) / a
+
+theorem terminalFeeAt_le_iff (q a : ℕ) (ha : 0 < a) (i : Fin 3)
+    (h j : Bool) (w : Window) (B : ℕ) :
+    terminalFeeAt q a i h j w ≤ B ↔
+      (∑ d : Fin 4, fast 5 gridUnit i q d h j w) ≤ B * a :=
+  ceil_le_mul_iff _ _ _ ha
+
+theorem terminalFeeAt_le_deck (q a : ℕ) (i : Fin 3) (ha : 0 < a)
+    (scale : deckUnit gridUnit i q 7 = a * 2^192)
+    (h j : Bool) (w : Window) (B : ℕ) (fee : terminalFeeAt q a i h j w ≤ B) :
+    (∑ d : Fin 4, fast 5 gridUnit i q d h j w) ≤ B * (deckUnit gridUnit i q 7 / 2^192) := by
+  rw [scale, Nat.mul_div_cancel _ (by positivity : 0 < (2:ℕ)^192)]
+  exact (terminalFeeAt_le_iff q a ha i h j w B).mp fee
+
+#print axioms terminalFeeAt_le_deck
+
 theorem terminalFee7_le_iff (i : Fin 3) (hpos : 0 < terminalScale7 i) (h j : Bool) (w : Window) (B : ℕ) :
     terminalFee7 i h j w ≤ B ↔
       (∑ d : Fin 4, fast 5 gridUnit i 7 d h j w) ≤ B * (deckUnit gridUnit i 7 7 / 2^192) :=
