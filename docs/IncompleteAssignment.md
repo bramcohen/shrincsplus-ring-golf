@@ -423,9 +423,9 @@ Each of 70 replay modules is followed by its comparison proof. [SideCatalog](../
 
 ### D1 load allowances
 
-[D1Ledger](../src/Uniform2754IncompleteD1Ledger.lean) assigns integer allowances by load in units of 10⁻⁸ µG. The first three are zero because the invoice serves loads four through 28. Lean checks that their sum is 50,812,908,426 units, or 508.12908426 µG. The theorem `ofCells` proves the 508.13 µG limit given explicit bounds on each weighted row and a check that the integer row allowances fit each load. The allowances specify targets. The sum check alone establishes no bound on a physical row.
+[D1Ledger](../src/Uniform2754IncompleteD1Ledger.lean) assigns integer allowances by load in units of 10⁻⁸ µG. The first three are zero because the invoice serves loads four through 28. Lean checks that their sum is 50,759,109,631 units, or 507.59109631 µG. The theorem `ofCells` proves the 508.13 µG limit given explicit bounds on each weighted row and a check that the integer row allowances fit each load. The allowances specify targets. The sum check alone establishes no bound on a physical row.
 
-[D1Cells](../src/Uniform2754IncompleteD1Cells.lean) supplies the 2,025 integer row targets. The kernel checks the sum at each load. The date is j + 1 and the load is i + 1. The three entries for each date are in tier order. The other cells have target zero.
+[D1Cells](../src/Uniform2754IncompleteD1Cells.lean) supplies the 2,025 integer row targets for the 42 mixed and 12 scalar keys. Each target rounds up the corresponding estimate with a 1% margin and a minimum of one unit. The kernel checks the sum at each load. The date is j + 1 and the load is i + 1. The three entries for each date are in tier order. The other cells have target zero.
 
 [D1Assembly](../src/Uniform2754IncompleteD1Assembly.lean) states the conditional theorem `Stem.D1.bound` for `totalCost gapRows ≤ 50813 / 100`. The generated root imports both this theorem and the scalar catalog. To apply the theorem, supply a family of rows D and the following fields of `Stem.D1.Inputs D`.
 
@@ -485,6 +485,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 [D1ShortForest](../src/Uniform2754IncompleteD1ShortForest.lean) proves that an interval replay with at least two moves and at most the length in moves contributes zero when the allowed gap is at most 5/16 of a step. Coarse intervals end at a half step, and two finer moves leave more than one allowed gap uncovered.
 
 [D1ShortMarker](../src/Uniform2754IncompleteD1ShortMarker.lean) specializes the short replay bound to every marker node at lengths up to eight for dates one through 28 and loads four through 28.
+
+[D1ShortChord](../src/Uniform2754IncompleteD1ShortChord.lean) proves that grid rounding and chord interpolation preserve a zero marker.
 
 ### Exact residue counts for the area bonus
 

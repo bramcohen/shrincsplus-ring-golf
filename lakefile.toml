@@ -7660,6 +7660,7 @@ globs = [
   "Uniform2754IncompleteD1Exact",
   "Uniform2754IncompleteD1Ledger",
   "Uniform2754IncompleteD1Residual",
+  "Uniform2754IncompleteD1ShortChord",
   "Uniform2754IncompleteD1ShortForest",
   "Uniform2754IncompleteD1ShortMarker",
   "Uniform2754IncompleteDegrees",
