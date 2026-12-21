@@ -55,13 +55,18 @@ private theorem firstSum_swap {α : Type} (A : Finset α) (c : α → ℕ)
   refine sum_congr rfl fun d _ => ?_
   rw [div_mul_div_comm]
 
-private theorem firstTicket_sum (D : Books) (i : Fin 3) (q e t : ℕ) :
-    (∑ d : Fin 4, finalTicket D gridUnit i q e t d 0) =
+private theorem firstTicket_sum (R : ℕ) (D : Books) (i : Fin 3) (q e t : ℕ) :
+    (∑ d : Fin 4, finalTicket D R i q e t d 0) =
       ∑ s ∈ allMarked q, ((Reuse.prescribed D (Event.width i) q e t 6 s : ℚ) / 2^192) *
-        (((∑ d, fast 5 gridUnit i q d false true (Paired.Duty.start s) : ℕ) : ℚ) /
-          (rowUnit gridUnit q : ℕ)) :=
-  firstSum_swap (allMarked q) (Reuse.prescribed D (Event.width i) q e t 6)
-    (fun d s => fast 5 gridUnit i q d false true (Paired.Duty.start s)) (rowUnit gridUnit q)
+        (((∑ d, fast 5 R i q d false true (Paired.Duty.start s) : ℕ) : ℚ) /
+          (rowUnit R q : ℕ)) := by
+  rw [← firstSum_swap (allMarked q) (Reuse.prescribed D (Event.width i) q e t 6)
+    (fun d s => fast 5 R i q d false true (Paired.Duty.start s)) (rowUnit R q)]
+  refine sum_congr rfl fun d _ => ?_
+  rw [finalTicket, if_neg (show (0:ℕ) ≠ 7 by decide), if_pos rfl]
+  have unit : deckUnit R i q 7 = rowUnit R q := by
+    rw [deckUnit, if_pos (by decide)]
+  simp only [unit]
 
 private theorem firstCount_start (D : Books) (i : Fin 3) (q e t : ℕ) (s : Marked) :
     firstCount D i q e t (Paired.Duty.start s) = Reuse.prescribed D (Event.width i) q e t 6 s := by
@@ -81,7 +86,7 @@ theorem firstTicket_record (D : Books) (i : Fin 3) (q e t : ℕ)
   have inj : Set.InjOn Paired.Duty.start ↑(allMarked q) := start_injective.injOn
   rw [sum_image inj] at bound
   simp only [firstCount_start] at bound
-  rw [firstTicket_sum]
+  rw [firstTicket_sum gridUnit]
   exact bound
 
 #print axioms firstTicket_record
