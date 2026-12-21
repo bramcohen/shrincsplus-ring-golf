@@ -240,5 +240,31 @@ theorem profile_of_representatives (u b q : ℕ) (coeff : Window → ℕ → ℕ
 
 #print axioms profile_of_representatives
 
+/-- A shard fixes combined occupancy k and varies only y, z and
+their valid tags. Zero counts have just one admissible tag. -/
+def profileBatch (u b q : ℕ) (coeff : Window → ℕ → ℕ → ℕ) (k : ℕ) : Bool :=
+  (List.range (q-k+1)).all fun y =>
+    (List.range (q-k-y+1)).all fun z =>
+      (List.range (if y = 0 then 1 else 4)).all fun ty =>
+        (List.range (if z = 0 then 1 else 4)).all fun tz =>
+          profileCheck u b q coeff ⟨k, 0, y, z, 0, ty, tz⟩
+
+theorem profile_of_batches (u b q : ℕ) (coeff : Window → ℕ → ℕ → ℕ)
+    (same : ∀ w, domain q w → coeff (profileRep w) = coeff w)
+    (checks : ∀ k ≤ q, profileBatch u b q coeff k = true) :
+    ProfileSource u b q coeff := by
+  apply profile_of_representatives u b q coeff same
+  rintro ⟨k,x,y,z,tx,ty,tz⟩ hw hx
+  simp only [domain, Reuse.Later.valid] at hw
+  change x = 0 at hx
+  subst x
+  have htx : tx = 0 := by omega
+  subst tx
+  have test := checks k (by omega)
+  simp only [profileBatch, List.all_eq_true, List.mem_range] at test
+  exact test y (by omega) z (by omega) ty (by split <;> omega) tz (by split <;> omega)
+
+#print axioms profile_of_batches
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
