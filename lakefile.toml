@@ -8913,6 +8913,7 @@ globs = [
   "Uniform2754OrderedDateTwelveSheet",
   "Uniform2754OrderedDateTwelveUpper",
   "Uniform2754OrderedDominance",
+  "Uniform2754OrderedEndTicksPos",
   "Uniform2754OrderedEndpointPriced",
   "Uniform2754OrderedExtensionMenu",
   "Uniform2754OrderedFinal",
