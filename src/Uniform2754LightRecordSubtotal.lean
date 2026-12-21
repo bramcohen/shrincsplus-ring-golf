@@ -32,3 +32,26 @@ theorem subtotal_le_records (D : Books) (H : Thresholds) (t : Fin 28) (p : ℕ) 
 #print axioms subtotal_le_records
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
+
+/-! UNTESTED. Load level: `Later.entire` and `subtotal_le_records` combine into the weighted record bound on the
+measured load for a load t with t+1 > 2, with record bounds `R i p` for each ticket index p < 8 and width i. -/
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
+open Finset Contacts Cover Batch Paths
+open Reentry.Partial Reentry.Partial.Flex Paired
+open PhysicalSum.ChainRim.Duty.LatePair.Joint
+open Paired.Duty.Numeric Reuse Reuse.Later
+open scoped Classical
+noncomputable section
+
+theorem measured_le_records (D : Books) (H : Thresholds) (t : Fin 28) (ht : 2 < t.val + 1)
+    (hm : measured t ≤ ∑ p ∈ range 8, flightStage D H t p) (R : Fin 3 → ℕ → ℚ)
+    (hR : ∀ i : Fin 3, ∀ p < 8,
+      ∑ d : Fin 4, finalTicket D gridUnit i (t.val+1) (H i t).1 (H i t).2 d p ≤ R i p) :
+    measured t ≤ ∑ p ∈ range 8, ∑ i : Fin 3, (Load.commonPrice i t * Load.unitCap i * 10^6) * R i p :=
+  (Reuse.Later.entire D H t hm).trans (sum_le_sum fun p hp => by
+    have := subtotal_le_records D H t p (fun i => R i p) (fun i => hR i p (mem_range.1 hp))
+    rwa [if_neg (by omega)] at this)
+
+#print axioms measured_le_records
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
