@@ -5,7 +5,8 @@ import Uniform2754ChainRadiusProofJointShiftArrPoly
 /-! UNTESTED. The sum of all coefficients bounds every digit, including
 those outside the desired row. This also covers the all-zero weight table. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
-open Contacts Paths Paired Paired.Duty.RefinedGate
+open Contacts Paths Paired.Duty.RefinedGate
+open Paired (Window blockProduct)
 open Uniform2754.LightSlot Uniform2754.LightCost
 open Polynomial Finset
 noncomputable section
@@ -43,14 +44,14 @@ theorem slotDot_eq (u b q n : ℕ) (w : Window) (f : ℕ → ℕ) :
     slotDot q (q-w.k-w.x-w.y-w.z) w.y w.z w.ty w.tz (num u b) (den u b / 4096) n f =
       sumTo (fun e => incomingWord u b q w (e+(q+1)*(n-e)) * f e) (n+1) := by
   let P := arrivalPoly w u b q * dotPoly q n f
-  let R := 1 + integerBlock w u b q 1 1 * sumTo f (n+1)
+  let R := 1 + Paired.Duty.RefinedGate.integerBlock w u b q 1 1 * sumTo f (n+1)
   have big : P.eval 1 < R := by
     simp only [P, eval_mul, arrivalEval, dot_eval, one_pow, mul_one, R]
     omega
   have mass (E L : ℕ) :
       slotMass (q-w.k-w.x-w.y-w.z) w.y w.z w.ty w.tz (num u b) (den u b / 4096) E L =
-        integerBlock w u b q E L := by
-    simp only [integerBlock, blockProduct, Paired.Duty.erased, one_pow, one_mul] <;> rfl
+        Paired.Duty.RefinedGate.integerBlock w u b q E L := by
+    simp only [Paired.Duty.RefinedGate.integerBlock, blockProduct, Paired.Duty.erased, one_pow, one_mul] <;> rfl
   have h := dot_read P R ((q+1)*n) big
   rw [show P = arrivalPoly w u b q * dotPoly q n f from rfl, eval_mul, arrivalEval,
     dot_eval, dot_coeff] at h
