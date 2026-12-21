@@ -8100,6 +8100,7 @@ globs = [
   "Uniform2754IncompleteSideFlagRun",
   "Uniform2754IncompleteSideFlagShift",
   "Uniform2754IncompleteSideFlagSource",
+  "Uniform2754IncompleteSideFlagTable",
   "Uniform2754IncompleteSideFraction",
   "Uniform2754IncompleteSideFrame",
   "Uniform2754IncompleteSideGeometric",
