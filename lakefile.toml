@@ -4563,6 +4563,7 @@ globs = [
   "Uniform2754ChainRepairGapVectorEdges",
   "Uniform2754ChainRepairGapVectorHoles",
   "Uniform2754ChainRepairGapVectorPairs",
+  "Uniform2754ChainRepairGapVectorPolynomial",
   "Uniform2754ChainRepairGapVectorReuse",
   "Uniform2754ChainRepairGapVectorRows",
   "Uniform2754ChainRepairGapVectorScalar",
