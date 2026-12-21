@@ -19,7 +19,8 @@ open _root_.Uniform2754.IncompletePhaseLossData
 
 /-- Check the sweep comparison for arbitrary widths, including widths that
 are not powers of two. -/
-theorem areaHeights (q : ℕ) (lo : 4 ≤ q) (hi : q ≤ 28) : Heights q (current q) := by
+theorem areaHeights (q : ℕ) (lo : 4 ≤ q) (hi : q ≤ 28) :
+    Heights q (_root_.Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic.Discount.current q) := by
   obtain ⟨d,rows,cert⟩ := testedAll q lo hi
   interval_cases q
   · exact heightsOfTable cert T4 lev_4 (by decide +kernel)
@@ -51,7 +52,8 @@ theorem areaHeights (q : ℕ) (lo : 4 ≤ q) (hi : q ≤ 28) : Heights q (curren
 theorem areaResidual {q t h w : ℕ} (lo : 4 ≤ q) (hi : q ≤ 28)
     (pos : 1 ≤ t+h) (time : t+h < 46) : ResidualCheck q t h w := by
   obtain ⟨d,rows,cert⟩ := testedAll q lo hi
-  refine ⟨current q,d,cert.book,?_⟩
+  refine ⟨_root_.Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic.Discount.current q,
+    d,cert.book,?_⟩
   have a := (spanBounds (areaHeights q lo hi) (45-(t+h)) (by omega) w).2
   rw [show 45-(t+h)+1 = 46-(t+h) by omega, show 45-(45-(t+h)) = t+h by omega] at a
   exact a
