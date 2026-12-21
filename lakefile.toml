@@ -8938,6 +8938,7 @@ globs = [
   "Uniform2754OrderedQuoteMax",
   "Uniform2754OrderedReserve",
   "Uniform2754OrderedRoster",
+  "Uniform2754OrderedRowsStored",
   "Uniform2754OrderedShapesSum",
   "Uniform2754OrderedShortClass",
   "Uniform2754OrderedSingle",
