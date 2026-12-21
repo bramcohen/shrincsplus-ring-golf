@@ -38,15 +38,15 @@ def load(word, q):
 
 
 @cache
-def broad(u, b, e, l, i):
+def broad(u, b, e, l, i, omit_empty=False):
     """The broad coefficient is independent of the outgoing bit when seen is true."""
-    r = 255 if b == 1 else 1445
+    r = 255 if b <= 1 else 1445
     R = 2**768
-    start = {16: 3, 32: 2, 64: 1}[u] if b == 1 else 0
+    start = {16: 3, 32: 2, 64: 1}[u] if b == 1 else (4 if b == 0 else 0)
     t = 0
     for tail in product(range(2), repeat=3):
         m = (i, *tail)
-        if any(m[:start]):
+        if (omit_empty and not any(m)) or any(m[:start]):
             continue
         lo = 2 * sum(m[:2])
         hi = 2 * sum(m[2:])
@@ -110,6 +110,8 @@ R = 2**512
 @cache
 def catalogue(b):
     cap, radix, name = (6, 255, "second") if b == 1 else (8, 1445, "middle")
+    if b == 0:
+        cap, radix, name = 7, 255, "top"
     # Each of the four coordinates may be replaced by the sentinel.
     p = int(
         (src / "Alias29Alphabet.lean")
@@ -157,7 +159,7 @@ def catalogue(b):
 
 @cache
 def evaluate(u, b, e, l, maxk):
-    start = {16: 3, 32: 2, 64: 1}[u] if b == 1 else 0
+    start = {16: 3, 32: 2, 64: 1}[u] if b == 1 else (4 if b == 0 else 0)
     radix, rows = catalogue(b)
     output = [[[0] * (maxk + 1) for o in range(2)] for i in range(2)]
     for r, m, center, fees0 in rows:
@@ -199,7 +201,7 @@ def evaluate(u, b, e, l, maxk):
 
 @cache
 def center(b, k):
-    return ((255 if b == 1 else 1445) * (15 + 2**768)) ** k
+    return ((255 if b <= 1 else 1445) * (15 + 2**768)) ** k
 
 
 @cache
@@ -226,7 +228,7 @@ def step(u, b, q, f, exact=False, bits=34):
     # At b >= 2 every width uses the middle alphabet and all four positions.
     a, c = (u, 1) if b == 1 else (16, 2)
     den = denominator(u, b)
-    rx = 16 * (255 if b == 1 else 1445)
+    rx = 16 * (255 if b <= 1 else 1445)
     out = [[], []]
     chosen = [[], []]
     for k in range(q + 1):
