@@ -19,6 +19,7 @@ theorem run_conv (M m : ℕ) (hm : m < M) (c : ℕ → ℕ) (hc : ∀ i, 81 ≤ 
   rw [conv_profile 81 M (by decide) c _ hc m hm, ← sum_range_reflect]
   refine sum_congr rfl fun j hj => ?_
   have hj' := mem_range.mp hj
+  change c (81-1-j) * runDigits M a (81*m+(81-1-(81-1-j))) = c (80-j) * a m j
   have eq : 81-1-(81-1-j) = j := by omega
   rw [eq, runDigits, if_pos (by omega), show (81*m+j)/81 = m by omega,
     show (81*m+j)%81 = j by omega]
@@ -168,6 +169,7 @@ private theorem block_sum_le (M A : ℕ) (xs : ℕ → Rates) (ha : ∀ m < M, (
   · refine le_trans ?_ (ha m hm)
     refine sum_le_sum fun j hj => ?_
     have h := mem_range.mp hj
+    change runDigits M (fun i => lanes (xs i)) (81*m+j) ≤ lanes (xs m) j
     rw [runDigits, if_pos (by omega), show (81*m+j)/81 = m by omega,
       show (81*m+j)%81 = j by omega] <;> exact le_rfl
   · have z : ∀ j ∈ range 81, runDigits M (fun i => lanes (xs i)) (81*m+j) = 0 :=
@@ -198,6 +200,7 @@ theorem band_le_two_sum (M A : ℕ) (xs : ℕ → Rates) (ha : ∀ m < M, (∑ i
     split <;> first | exact le_rfl | exact Nat.zero_le _
   · refine le_trans ?_ (block_sum_le M A xs ha (k+1))
     refine sum_le_sum fun i _ => ?_
+    change f (81*k+(81+i)) ≤ a (81*(k+1)+i)
     rw [show 81*(k+1)+i = 81*k+(81+i) by omega]
     unfold f a
     split <;> first | exact le_rfl | exact Nat.zero_le _
@@ -371,11 +374,13 @@ theorem lanes_prefix (xs : Rates) : (∑ i ∈ range 81, lanes xs i) = prefixMas
       unfold rowMass
       refine sum_congr rfl fun e he => ?_
       have h := mem_range.mp he
+      change table xs n e = lanes xs (9*n+e)
       rw [cell e (by omega), if_pos (by omega)]
     _ = ∑ e ∈ range 9, lanes xs (9*n+e) := by
       refine sum_subset (range_mono (by omega : n+1 ≤ 9)) ?_
       intro e he outside
       have h : ¬ e < n+1 := fun lt => outside (mem_range.mpr lt)
+      change lanes xs (9*n+e) = 0
       rw [cell e (mem_range.mp he), if_neg (by omega)]
 
 theorem profile_guard (M : ℕ) (xs : ℕ → Rates) (c : ℕ → ℕ)
