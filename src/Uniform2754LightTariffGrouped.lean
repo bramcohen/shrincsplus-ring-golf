@@ -32,6 +32,18 @@ theorem evalTariff_grouped (R : ℕ) (i : Fin 3) (q : ℕ) (inc fst : Bool) (w :
   simp only [evalTariffAt_transpose, c1, c3, mul_add, sum_add_distrib]
   ring
 
+theorem tariffPrice_grouped (R : ℕ) (i : Fin 3) (q : ℕ) (inc fst : Bool) (w : Window) (E L : ℕ) :
+    tariffPrice R i q inc fst w E L =
+      (4096*23120)^(q-w.k-w.x-(E+L)) *
+      ∑ ii ∈ range (min 25 (q-(WideFinal.advance w E L).k)+1),
+        ∑ jj ∈ range (q-(WideFinal.advance w E L).k+1),
+          (coldRows q 0 (WideFinal.advance w E L) 0 0 ii jj *
+              (tariffJ R i q inc fst w E L 0 ii jj + tariffJ R i q inc fst w E L 1 ii jj) +
+            coldRows q 2 (WideFinal.advance w E L) 0 0 ii jj *
+              (tariffJ R i q inc fst w E L 2 ii jj + tariffJ R i q inc fst w E L 3 ii jj)) := by
+  rw [tariffPrice, evalTariff_grouped, mul_comm]
+
 #print axioms evalTariff_grouped
+#print axioms tariffPrice_grouped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
