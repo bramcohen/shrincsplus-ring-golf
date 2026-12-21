@@ -18,6 +18,43 @@ set_option maxRecDepth 32000
 def interiorNumerator (u b q : ℕ) (p : Menu) (v : Marked → ℕ) :=
   ∑ s ∈ allMarked q, v s * recordPrice u b q p (Paired.Duty.start s)
 
+private theorem youngPass (u b q : ℕ) (s : Marked) (F : Paired.Duty.Numeric.Kernel) :
+    (∑ n ∈ range (q+1), slicedCost 5 u b q (Paired.Duty.start (young s)) false false
+      (incomingWord u b q (Paired.Duty.start s)) F n) =
+    slicedPass 5 u b q (Paired.Duty.start s) false false F := by
+  unfold slicedPass
+  refine sum_congr rfl fun n _ => ?_
+  simp only [slicedCost, slicedBill, Paired.Duty.fullStep, Paired.Duty.start, young]
+
+private theorem interiorStage_sum (R : ℕ) (i : Fin 3) (q a : ℕ)
+    (ha : 1 ≤ a) (ha6 : a ≤ 6) (hq : q ≤ 28)
+    (v : Marked → ℕ) (hs : Stored q v (encodeYoung q v)) :
+    (∑ d : Fin 4, finalStage R i q d ⟨7-a, by omega⟩ (encodeYoung q v)) =
+    ∑ s ∈ allMarked q, v s * slicedPass 5 (Event.width i) (7-a) q
+      (Paired.Duty.start s) false false
+      (walk 5 (Event.width i) q (fourFast R i q) (a-1)) := by
+  refine (sum_congr rfl fun d _ => finalStage_ungrouped_p R i q d a ha ha6 v hq hs).trans ?_
+  rw [ungrouped_four R i q (7-a) (allMarked q) v
+    (fun s => Paired.Duty.start (young s))
+    (fun s => incomingWord (Event.width i) (7-a) q (Paired.Duty.start s)),
+    show 7-((7-a)+1) = a-1 by omega]
+  exact sum_congr rfl fun s _ => congrArg (v s * ·) (youngPass _ _ _ s _)
+
+private theorem interiorTicket_sum (D : Books) (R : ℕ) (i : Fin 3) (q e t a : ℕ)
+    (ha : 1 ≤ a) (ha6 : a ≤ 6) :
+    (∑ d : Fin 4, finalTicket D R i q e t d a) =
+      ((∑ d : Fin 4, finalStage R i q d ⟨7-a, by omega⟩
+        (encodeYoung q (Reuse.prescribed D (Event.width i) q e t (7-a-1))) : ℕ) : ℚ) /
+        (2^192 * deckUnit R i q ⟨7-a, by omega⟩ : ℕ) := by
+  rw [Nat.cast_sum, Finset.sum_div]
+  refine sum_congr rfl fun d _ => ?_
+  rw [finalTicket, if_neg (show a ≠ 7 by omega), if_neg (show a ≠ 0 by omega)]
+
+private theorem interiorUnit (R : ℕ) (i : Fin 3) (q a : ℕ) (ha : 1 ≤ a) :
+    deckUnit R i q ⟨7-a, by omega⟩ =
+      advanceUnit (Event.width i) (7-a) q (rollUnit (Event.width i) q (rowUnit R q) (a-1)) := by
+  simp only [deckUnit, if_neg (show 7-a ≠ 7 by omega), show 7-((7-a)+1) = a-1 by omega]
+
 theorem interiorTicket_record (D : Books) (i : Fin 3) (q e t a : ℕ)
     (ha : 1 ≤ a) (ha6 : a ≤ 6) (p : Menu)
     (hu : Event.width i ≤ 64) (hq : q ≤ 28)
@@ -34,35 +71,15 @@ theorem interiorTicket_record (D : Books) (i : Fin 3) (q e t a : ℕ)
     (∑ d : Fin 4, finalTicket D gridUnit i q e t d a) ≤
       ((x.1 : ℚ) / x.2) * (4000 / 3999 * (1000 / 999)^(a-1)) := by
   let v := Reuse.prescribed D (Event.width i) q e t (7-a-1)
-  let b : Fin 11 := ⟨7-a, by omega⟩
-  have eq (d : Fin 4) :
-      finalTicket D gridUnit i q e t d a =
-        (finalStage gridUnit i q d b (encodeYoung q v) : ℚ) /
-          (2^192 * deckUnit gridUnit i q b : ℕ) := by
-    rw [finalTicket, if_neg (show a ≠ 7 by omega), if_neg (show a ≠ 0 by omega)]
-  simp only [eq]
-  rw [← Finset.sum_div, ← Nat.cast_sum]
-  by_cases hz : 2^192 * deckUnit gridUnit i q b = 0
+  rw [interiorTicket_sum D gridUnit i q e t a ha ha6, interiorUnit gridUnit i q a ha,
+    interiorStage_sum gridUnit i q a ha ha6 hq v stored]
+  by_cases hz : 2^192 * advanceUnit (Event.width i) (7-a) q
+      (rollUnit (Event.width i) q (rowUnit gridUnit q) (a-1)) = 0
   · rw [hz, Nat.cast_zero, div_zero]
     positivity
-  have hp := Nat.pos_of_ne_zero hz
-  have count : 7-((7-a)+1) = a-1 := by omega
-  have unit : deckUnit gridUnit i q b =
-      advanceUnit (Event.width i) (7-a) q (rollUnit (Event.width i) q (rowUnit gridUnit q) (a-1)) := by
-    unfold deckUnit
-    rw [if_neg (show b.val ≠ 7 by change 7-a ≠ 7; omega)]
-    change advanceUnit _ (7-a) _ (rollUnit _ _ _ (7-((7-a)+1))) = _
-    rw [count]
-  rw [unit] at hp ⊢
-  refine recordScale _ _ _ (a-1) _ _ _ _ x pos hp ?_ record
-  have expand := fun d => finalStage_ungrouped_p gridUnit i q d a ha ha6 v hq stored
-  change (3999 * 999^(a-1) * H q) *
-    (∑ d, finalStage gridUnit i q d ⟨7-a, by omega⟩ (encodeYoung q v)) ≤ _
-  simp only [expand]
-  rw [ungrouped_four gridUnit i q (7-a) (allMarked q) v
-    (fun s => Paired.Duty.start (young s))
-    (fun s => incomingWord (Event.width i) (7-a) q (Paired.Duty.start s)), count,
-    interiorNumerator, mul_sum, mul_sum]
+  refine recordScale (Event.width i) (7-a) q (a-1) (2^192) _ _ _ x pos
+    (Nat.pos_of_ne_zero hz) ?_ record
+  rw [interiorNumerator, mul_sum, mul_sum]
   refine sum_le_sum fun s hs => ?_
   have hw : domain q (Paired.Duty.start s) := by
     obtain ⟨hv, h1, h2, h3, hx, hy, hz'⟩ :=
