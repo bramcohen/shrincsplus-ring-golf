@@ -56,6 +56,38 @@ theorem rationalForwardBound {n j : ℕ} (k : Fin 3) (price : Price) (q : Tariff
   rw [first_node] at h
   simpa only [Node.charge,rootNode,allowance,first,one_mul] using h
 
+/-- Coarse classes can change between dates. Each mass is billed at an
+upper envelope of the continuation on the corresponding class. -/
+def coarseValue {α : Type} (G : Finset α) (m : α → ℚ)
+    (E : α → (State → ℚ) → ℚ) (f : State → ℚ) : ℚ :=
+  ∑ g ∈ G, m g * E g f
+
+/-- The push premise of rationalForwardBound follows from one bound per
+source class and one incoming mass check per destination class. -/
+theorem coarseValue_push {α β : Type} (G : Finset α) (H : Finset β)
+    (m : α → ℚ) (v : β → ℚ) (W : α → β → ℚ)
+    (E : α → (State → ℚ) → ℚ) (F : β → (State → ℚ) → ℚ)
+    (price : Price) (r : Row) (t : ℕ) (f : State → ℚ)
+    (hm : ∀ g ∈ G, 0 ≤ m g) (hf : ∀ h ∈ H, 0 ≤ F h f)
+    (localStep : ∀ g ∈ G, E g (step price r t f) ≤ ∑ h ∈ H, W g h * F h f)
+    (incoming : ∀ h ∈ H, ∑ g ∈ G, m g * W g h ≤ v h) :
+    coarseValue G m E (step price r t f) ≤ coarseValue H v F f := by
+  unfold coarseValue
+  calc
+    _ ≤ ∑ g ∈ G, m g * (∑ h ∈ H, W g h * F h f) :=
+      sum_le_sum fun g hg => mul_le_mul_of_nonneg_left (localStep g hg) (hm g hg)
+    _ = ∑ g ∈ G, ∑ h ∈ H, m g * W g h * F h f := by
+      refine sum_congr rfl fun g _ => ?_
+      rw [mul_sum]
+      exact sum_congr rfl fun h _ => (mul_assoc _ _ _).symm
+    _ = ∑ h ∈ H, ∑ g ∈ G, m g * W g h * F h f := sum_comm
+    _ ≤ ∑ h ∈ H, v h * F h f := by
+      refine sum_le_sum fun h hh => ?_
+      rw [← sum_mul]
+      exact mul_le_mul_of_nonneg_right (incoming h hh) (hf h hh)
+
+#print axioms coarseValue_push
+
 #print axioms rationalForwardBound
 end Frame
 end Prefix
