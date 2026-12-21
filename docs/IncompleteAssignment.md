@@ -832,6 +832,8 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 
 [D1ParcelCap](../src/Uniform2754IncompleteD1ParcelCap.lean) bounds the routed words. [D1ParcelRound](../src/Uniform2754IncompleteD1ParcelRound.lean) and [D1ParcelBill](../src/Uniform2754IncompleteD1ParcelBill.lean) prove that one upward rounding covers a list of contributions to a common destination. [D1ParcelGroup](../src/Uniform2754IncompleteD1ParcelGroup.lean) preserves multiplicity when grouping by a numeric key. [D1ParcelBatch](../src/Uniform2754IncompleteD1ParcelBatch.lean) checks full state and active length equality within each group as well as field capacity. [D1ParcelCollect](../src/Uniform2754IncompleteD1ParcelCollect.lean) proves the combined bound for nonnegative continuations. [D1ParcelPrune](../src/Uniform2754IncompleteD1ParcelPrune.lean) allows zero contributions to be dropped.
 
+[D1PackedMove](../src/Uniform2754IncompleteD1PackedMove.lean) selects opening or closing contributions and checks source bounds. [D1PackedDate](../src/Uniform2754IncompleteD1PackedDate.lean) proves that a checked update bounds the rational step on every nonnegative continuation. [D1PackedRun](../src/Uniform2754IncompleteD1PackedRun.lean) iterates the update through the last date, including a partial final block.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
