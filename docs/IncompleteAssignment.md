@@ -343,6 +343,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [SideKernels](../src/Uniform2754IncompleteSideKernels.lean) identifies the flag and degree transitions with the general scan. [SidePair](../src/Uniform2754IncompleteSidePair.lean) bounds the cost of both trails using an intermediate price for each state. [SideMixed](../src/Uniform2754IncompleteSideMixed.lean) gives `Backward.mixedEntries` for the second branch of `StartChoice`. The flag comparison uses the scalar budget. Each required degree uses its own budget.
 
+[AreaLayer](../src/Uniform2754IncompleteAreaLayer.lean) sums the quotient and remainder of the exact follow count over a layer with at most 2049 slots. [AreaBonus](../src/Uniform2754IncompleteAreaBonus.lean) proves `areaByLayer` by charging all slots at the interior price and correcting both endpoints. The [test](../tools/incomplete_area_layers_check.py) compares 3,000 weighted sums and 200 rational bonuses against direct enumeration.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
