@@ -44,7 +44,24 @@ def compatible8 (z : Leg8) : Prop :=
   ∀ i : Fin 4, r.atSlot i.val=a.atSlot i.val ∧ r.atSlot (4+i.val)=b.atSlot i.val
 instance (z : Leg8) : Decidable (compatible8 z) := by unfold compatible8;dsimp only;infer_instance
 theorem legsOk : ∀ c : Bool, ∀ z ∈ legs8 c, compatible8 z := by decide +kernel
-theorem legsUnique : ∀ c : Bool, ((legs8 c).map combine8).Nodup := by decide +kernel
+/-- Natural-number code of a run (tag, then two indices below 16). Only used to compare
+the finitely many picks below: `List.Nodup.of_map` needs no injectivity proof, the
+`Nodup` of the coded list is what is checked. -/
+private def runCode : Run → ℕ
+  | .dark => 0
+  | .initial j => 1 + 5 * (j + 16 * 0)
+  | .joins i j => 2 + 5 * (i + 16 * j)
+  | .visit i => 3 + 5 * i
+  | .send i => 4 + 5 * i
+
+private def pickCode (z : Pick8) : ℕ :=
+  (if z.1 then 1 else 0) + 2 * runCode z.2.1 + 2 * 1280 * (if z.2.2 then 1 else 0)
+
+private theorem legsCodesUnique :
+    ∀ c : Bool, (((legs8 c).map combine8).map pickCode).Nodup := by decide +kernel
+
+theorem legsUnique : ∀ c : Bool, ((legs8 c).map combine8).Nodup :=
+  fun c => List.Nodup.of_map pickCode (legsCodesUnique c)
 #print axioms legsOk
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial
