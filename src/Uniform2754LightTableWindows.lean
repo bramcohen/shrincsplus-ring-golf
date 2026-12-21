@@ -31,7 +31,8 @@ theorem terminalSource_of_tables (q : ℕ) (L : Bool → Window → ℕ)
     TerminalSource q L :=
   terminalSource_of_digitRows q L fun i h w hw =>
     digitRows_of_table i q h false w _ (T i h w) (bound i h w hw) (by
-      rw [← tableLoop_eq]; exact of_decide_eq_true (windowsAll_sound win w hw) i h)
+      have := of_decide_eq_true (windowsAll_sound win w hw) i h
+      rwa [tableLoop_eq] at this)
 
 theorem firstSource_of_tables (q : ℕ) (L : Window → ℕ)
     (T : Fin 3 → Window → ℕ → ℕ)
@@ -41,7 +42,8 @@ theorem firstSource_of_tables (q : ℕ) (L : Window → ℕ)
     FirstSource q L :=
   firstSource_of_digitRows q L fun i w hw =>
     digitRows_of_table i q false true w _ (T i w) (bound i w hw) (by
-      rw [← tableLoop_eq]; exact of_decide_eq_true (windowsAll_sound win w hw) i)
+      have := of_decide_eq_true (windowsAll_sound win w hw) i
+      rwa [tableLoop_eq] at this)
 
 #print axioms terminalSource_of_tables
 #print axioms firstSource_of_tables
