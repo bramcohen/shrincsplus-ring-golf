@@ -4422,6 +4422,8 @@ globs = [
   "Uniform2754ChainRepairGapCollect",
   "Uniform2754ChainRepairGapConditioned",
   "Uniform2754ChainRepairGapCut",
+  "Uniform2754ChainRepairGapDatedInvoice",
+  "Uniform2754ChainRepairGapDatedPlan",
   "Uniform2754ChainRepairGapDetailedWindow",
   "Uniform2754ChainRepairGapDisintegrate",
   "Uniform2754ChainRepairGapEnvelope",
