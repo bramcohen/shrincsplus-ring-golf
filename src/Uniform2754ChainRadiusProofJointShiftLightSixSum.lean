@@ -78,7 +78,8 @@ def collect (P : Panel) (k e l : ℕ) (off : Bool) :=
 
 structure RowPrices (q : ℕ) (P : Panel) : Prop where
   front : ∀ d : Fin 4, ∀ (b : ℕ) (m : Mask), d ∈ m → ∀ i : Bool,
-    2*(Partial.due i d m).card ≤ q-b → emptyFront (Partial.due i d m).card q d b m 1
+    b ≤ q → b ≤ 1 → 2*(Partial.due i d m).card ≤ q-b →
+    emptyFront (Partial.due i d m).card q d b m b
   live : ∀ d : Fin 4, ∀ w : Window, ∀ s m, m ∈ Bands.first d →
     s ≤ w.k → w.k+w.x ≤ q → w.k+2 ≤ q →
     cached gridUnit q d w s m 0 ≤ P 0 (min m.card 2) w.k s
@@ -88,8 +89,9 @@ structure RowPrices (q : ℕ) (P : Panel) : Prop where
 
 theorem Prices.toRows {q : ℕ} {P : Panel} (ok : Prices q P) : RowPrices q P := by
   refine ⟨?_,ok.live,?_⟩
-  · intro d b m _ i h
-    exact ok.front d b m _ (by omega)
+  · intro d b m _ i _ hb h big x j hj
+    have f := ok.front d b m (Partial.due i d m).card (by omega)
+    exact f big ⟨x.val,by omega⟩ ⟨j.val,by omega⟩ hj
   intro d w s m hm r _
   exact ok.due d w s m hm r
 
@@ -167,8 +169,8 @@ theorem combinedAt {q : ℕ} {P : Panel} (ok : RowPrices q P)
     refine sum_eq_zero fun s _ => sum_eq_zero fun m _ => ?_
     by_cases bad : (Partial.due h d m).card*2 ≤ e+l
     · have dm : d ∈ m := (mem_filter.mp (mem_filter.mp hm).1).2
-      have front := ok.front d (q-z.k) m dm h (by omega)
-      rw [emptyCache gridUnit q d z s m _ 1 front (by omega),mul_zero]
+      have front := ok.front d (q-z.k) m dm h (Nat.sub_le _ _) (by omega) (by omega)
+      rw [emptyCache gridUnit q d z s m _ (q-z.k) front le_rfl,mul_zero]
     simp [weight,eligibleWeight,bad]
 
 theorem combined {q : ℕ} {P : Panel} (ok : Prices q P)

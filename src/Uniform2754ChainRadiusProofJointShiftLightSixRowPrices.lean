@@ -34,16 +34,15 @@ namespace SmallLane
 def FrontSlice (q : ℕ) (c : Fin (q+1)) :=
   ∀ d : Fin 4, ∀ m : Mask, d ∈ m → ∀ i : Bool,
     2*(Partial.due i d m).card ≤ c.val →
-      emptyFront (Partial.due i d m).card q d (q-c.val) m 1
+      emptyFront (Partial.due i d m).card q d (q-c.val) m (min (q-c.val) 1)
 
 theorem front_of_slices {q : ℕ} (front : ∀ c, FrontSlice q c)
     (d : Fin 4) (b : ℕ) (m : Mask) (hm : d ∈ m) (i : Bool)
-    (hr : 2*(Partial.due i d m).card ≤ q-b) :
-    emptyFront (Partial.due i d m).card q d b m 1 := by
-  have h : emptyFront (Partial.due i d m).card q d (q-(q-b)) m 1 :=
+    (hb : b ≤ q) (hr : 2*(Partial.due i d m).card ≤ q-b) :
+    emptyFront (Partial.due i d m).card q d b m (min b 1) := by
+  have h : emptyFront (Partial.due i d m).card q d (q-(q-b)) m (min (q-(q-b)) 1) :=
     front ⟨q-b,by omega⟩ d m hm i hr
-  unfold emptyFront at h ⊢
-  rwa [show q-(q-(q-b)) = q-b by omega] at h
+  rwa [show q-(q-b) = b by omega] at h
 
 /-- A grouped quote can depend on the due count, mask class and population.
     The ceiling only needs to cover feasible values of the first age count. -/
@@ -64,12 +63,15 @@ theorem rowPrices_of_menu {q : ℕ} {P : Panel} {G : GroupTable} (hq : q ≤ 28)
   have empty := front_of_slices front
   have pos (d : Fin 4) (m : Mask) (hm : d ∈ m) : 1 ≤ min m.card 2 :=
     le_min (card_pos.mpr ⟨d,hm⟩) (by decide)
-  refine ⟨empty,?_,?_⟩
+  refine ⟨?_,?_,?_⟩
+  · intro d b m hm i hb low hr
+    have h := empty d b m hm i hb hr
+    rwa [min_eq_left low] at h
   · intro d w s m hm hs hw hc
     have dm : d ∈ m := (mem_filter.mp (mem_filter.mp hm).1).2
     have first : Partial.due false d m = ∅ := (mem_filter.mp hm).2
-    have fe := empty d (q-w.k) m dm false (by rw [first,card_empty]; omega)
-    rw [first,card_empty] at fe
+    have fe := empty d (q-w.k) m dm false (Nat.sub_le _ _) (by rw [first,card_empty]; omega)
+    rw [first,card_empty,min_eq_right (show 1 ≤ q-w.k by omega)] at fe
     refine (priceBound28 w (live d m hm w.k hc) fe
       s (by omega) (by omega) hq).trans ?_
     exact cover 0 (min m.card 2) w.k s
@@ -77,8 +79,8 @@ theorem rowPrices_of_menu {q : ℕ} {P : Panel} {G : GroupTable} (hq : q ≤ 28)
       ⟨w.x,by omega⟩
   intro d w s m hm r reach hr hs hw hc h2
   obtain ⟨i,hi⟩ := reach
-  have fe := empty d (q-w.k) m hm i (by omega)
-  rw [hi] at fe
+  have fe := empty d (q-w.k) m hm i (Nat.sub_le _ _) (by omega)
+  rw [hi,min_eq_right (show 1 ≤ q-w.k by omega)] at fe
   have four : r ≤ 4 := by
     rw [← hi]
     simpa using card_le_univ (Partial.due i d m)
