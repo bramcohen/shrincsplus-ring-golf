@@ -19,6 +19,8 @@ When the stored sheets exist, the theorem is instantiated and the three kinds of
 No `sorry`.
 -/
 namespace Uniform2754.OrderedAssign
+open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
+open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Coins
 open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Coins.Rounded
 
 theorem dateTwelveBound_table8_of_archive (keys : Integers.ready) (a b c d e E : Sheet)
