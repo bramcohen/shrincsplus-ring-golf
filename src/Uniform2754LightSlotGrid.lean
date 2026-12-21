@@ -179,4 +179,39 @@ theorem packed_encode (B : ℕ) (h : 1 < B) (xs : Rates) (big : mass xs < B) :
 
 #print axioms step_bits
 #print axioms packed_encode
+
+private theorem step_mul (B A E L : ℕ) :
+    step B A E L = A * (1 + L*B^9 + E*B^10) % B^81 := by
+  rw [step, Nat.mul_add, Nat.mul_add, Nat.mul_one,
+    ← Nat.mul_assoc A L, ← Nat.mul_assoc A E, Nat.mul_comm A L, Nat.mul_comm A E]
+
+theorem step_comm (B A E L F M : ℕ) :
+    step B (step B A E L) F M = step B (step B A F M) E L := by
+  simp only [step_mul, Nat.mod_mul_mod]
+  rw [mul_right_comm]
+
+/-- The packed word is independent of the order in which slots are visited. -/
+theorem packed_perm (B : ℕ) {xs ys : Rates} (h : List.Perm xs ys) :
+    packed B xs = packed B ys := by
+  induction h with
+  | nil => rfl
+  | cons x h ih =>
+    obtain ⟨a,b⟩ := x
+    rw [packed, packed, ih]
+  | swap x y xs =>
+    obtain ⟨a,b⟩ := x
+    obtain ⟨c,d⟩ := y
+    exact step_comm B (packed B xs) a b c d
+  | trans _ _ h₁ h₂ => exact h₁.trans h₂
+
+theorem packed_repeat (B E L n : ℕ) (xs : Rates) :
+    Nat.rec (motive := fun _ => ℕ) (packed B xs) (fun _ v => step B v E L) n =
+      packed B (List.replicate n (E,L) ++ xs) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [List.replicate_succ, List.cons_append, packed, ← ih] <;> rfl
+
+#print axioms packed_perm
+#print axioms packed_repeat
 end Uniform2754.LightSlotGrid
