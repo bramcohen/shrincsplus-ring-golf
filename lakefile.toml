@@ -8786,6 +8786,8 @@ globs = [
   "Uniform2754OrderedCellMenu",
   "Uniform2754OrderedCellSum",
   "Uniform2754OrderedCellsSum",
+  "Uniform2754OrderedCoverage",
+  "Uniform2754OrderedCoverageCheck",
   "Uniform2754OrderedDateTwelve",
   "Uniform2754OrderedDominance",
   "Uniform2754OrderedEndpointPriced",
