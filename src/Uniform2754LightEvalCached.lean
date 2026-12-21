@@ -87,19 +87,70 @@ theorem evalCached_eq (R q : ℕ) (d : Fin 4) (z : Window) (s : ℕ) (m : Mask) 
   rw [evalCached, evalFee_eq, evalLanes_eq, cachedUpper]
 
 #print axioms evalCached_eq
+/-- Build adjacent sleepy values once per depth, starting with the
+needed prefix of the base sequence. -/
+private def sampleAt (f : ℕ → ℕ) (j : ℕ) : ℕ → List ℕ
+  | 0 => []
+  | n+1 => f j :: sampleAt f (j+1) n
+
+private def adjacent (k : ℕ) (xs : List ℕ) :=
+  List.zipWith (fun x y => 2048*x + (if k = 0 then 1 else 8)*y) xs xs.tail
+
+private theorem adjacent_sample (k : ℕ) (f : ℕ → ℕ) (j len : ℕ) :
+    adjacent k (sampleAt f j (len+1)) =
+      sampleAt (fun i => 2048*f i + (if k = 0 then 1 else 8)*f (i+1)) j len := by
+  induction len generalizing j with
+  | zero => rfl
+  | succ len ih =>
+    exact congrArg (List.cons (2048*f j + (if k = 0 then 1 else 8)*f (j+1))) (ih (j+1))
+
+def sleepRow (f : ℕ → ℕ) (j : ℕ) : ℕ → ℕ → ℕ → List ℕ
+  | 0, _, len => sampleAt f j len
+  | n+1, k, len => adjacent k (sleepRow f j n (k-1) (len+1))
+
+private theorem sleepRow_eq (f : ℕ → ℕ) (j n k len : ℕ) :
+    sleepRow f j n k len = sampleAt (sleepy f n k) j len := by
+  induction n generalizing k len with
+  | zero => rfl
+  | succ n ih =>
+    rw [sleepRow, ih, adjacent_sample] <;> rfl
+
+def sleepAt (f : ℕ → ℕ) (n k j : ℕ) := (sleepRow f j n k 1).headD 0
+
+theorem sleepAt_eq (f : ℕ → ℕ) (n k j : ℕ) : sleepAt f n k j = sleepy f n k j := by
+  rw [sleepAt, sleepRow_eq] <;> rfl
+
+#print axioms sleepAt_eq
+
+def evalJoinedRow (r : ℕ) (z : PhysicalSum.ChainRim.PackedRow.Cell) (q : ℕ)
+    (d : Fin 4) (b : ℕ) (m : Mask) (D k : ℕ) (w : Mask → ℕ) :=
+  _root_.Uniform2754.LightCost.sumTo (fun a =>
+    _root_.Uniform2754.LightCost.sumTo (fun j =>
+      lanePay (sleepAt (bare z.ctx.active) (tailSleep z D k a) (z.ctx.recent-k-a) j)
+        (fun _ => joinedGroup r q d b z.limit m D j a w *
+          (D.factorial * z.ctx.extra.descFactorial a) * 2048^(4*q-(D+a+tailSleep z D k a))))
+      (q+1)) (z.ctx.extra+1)
+
+theorem evalJoinedRow_eq (r : ℕ) (z : PhysicalSum.ChainRim.PackedRow.Cell) (q : ℕ)
+    (d : Fin 4) (b : ℕ) (m : Mask) (D k : ℕ) (w : Mask → ℕ) :
+    evalJoinedRow r z q d b m D k w = joinedRow r z q d b m D k w := by
+  simp only [evalJoinedRow, lightSumTo_eq, lanePay_eq, sleepAt_eq, joinedRow, sumTo_eq, multiplyEq]
+
+#print axioms evalJoinedRow_eq
+
 /-- Share the row calculation across masks. The original direct rank
 must be retained because the cube rank is only an upper bound. -/
 def evalJoinedBase (q : ℕ) (d : Fin 4) (m : Mask) (r b s A p t : ℕ)
     (bit : Bool) (D k : ℕ) :=
   _root_.Uniform2754.LightCost.sumTo (fun j =>
-    WideFinal.joinedRow r (neutral q d s r b A p t j) q d b m D k
+    evalJoinedRow r (neutral q d s r b A p t j) q d b m D k
       (fun v => directRank (2^500) s v p (if bit then t else t-1) j))
     (min q (s+p)+1)
 
 theorem evalJoinedBase_eq (q : ℕ) (d : Fin 4) (m : Mask) (r b s A p t : ℕ)
     (bit : Bool) (D k : ℕ) :
     evalJoinedBase q d m r b s A p t bit D k = unrounded q d m r b s A p t bit D k := by
-  simp only [evalJoinedBase, lightSumTo_eq, WideFinal.joinedRowEq]
+  simp only [evalJoinedBase, lightSumTo_eq, evalJoinedRow_eq, WideFinal.joinedRowEq]
   rw [sum_comm]
   by_cases hr : r = 0
   · subst r
