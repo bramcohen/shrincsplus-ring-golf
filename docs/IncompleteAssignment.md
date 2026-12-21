@@ -804,6 +804,8 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 
 [D1TerminalClass](../src/Uniform2754IncompleteD1TerminalClass.lean) proves that all last-step modes have the same final class. [D1TerminalValue](../src/Uniform2754IncompleteD1TerminalValue.lean) combines their weights and [D1TerminalBill](../src/Uniform2754IncompleteD1TerminalBill.lean) gives the integer price in units of 2⁻⁷⁸. [D1ChargeWord](../src/Uniform2754IncompleteD1ChargeWord.lean) and [D1TerminalSum](../src/Uniform2754IncompleteD1TerminalSum.lean) recover the summed rational payout for each count and height from a packed word under a total mass bound.
 
+[D1FifthPair](../src/Uniform2754IncompleteD1FifthPair.lean) eliminates all direct activations at date 4. [D1FifthStep](../src/Uniform2754IncompleteD1FifthStep.lean) splits the transition into binomial thinning and a fresh pair on the diagonal. [D1FifthFlow](../src/Uniform2754IncompleteD1FifthFlow.lean) identifies the exact charges and successor states when the last date is 5, 6 or 7.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
