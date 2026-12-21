@@ -9053,6 +9053,7 @@ globs = [
   "Uniform2754LightFourFast",
   "Uniform2754LightFourFastDiv",
   "Uniform2754LightFourFastTop",
+  "Uniform2754LightInteriorRecord",
   "Uniform2754LightJoinedSplit",
   "Uniform2754LightKronecker",
   "Uniform2754LightLaneOps",
