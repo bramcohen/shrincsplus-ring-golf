@@ -8073,6 +8073,8 @@ globs = [
   "Uniform2754IncompleteSidePair",
   "Uniform2754IncompleteSidePending",
   "Uniform2754IncompleteSidePlaneBits",
+  "Uniform2754IncompleteSidePlaneLanes",
+  "Uniform2754IncompleteSidePlaneRange",
   "Uniform2754IncompleteSidePlaneRound",
   "Uniform2754IncompleteSidePlanes",
   "Uniform2754IncompleteSidePricing",
