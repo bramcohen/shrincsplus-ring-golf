@@ -12278,6 +12278,7 @@ globs = [
   "Uniform2754WorkerClassEightWideBridge",
   "Uniform2754WorkerClassEightWideDigits",
   "Uniform2754WorkerClassEightWideSound",
+  "Uniform2754WorkerClassEightWideValue",
   "Uniform2754WorkerCoverPack",
   "Uniform2754WorkerCoverPackAlias1",
   "Uniform2754WorkerCoverPackAlias2",
