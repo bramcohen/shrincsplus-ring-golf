@@ -64,5 +64,29 @@ theorem evalJoinedRow_core {q b s A p t D k c : ℕ} (hs : s+b ≤ q) (ht : t �
   ac_rfl
 
 #print axioms evalJoinedRow_core
+def coreBase (q : ℕ) (d : Fin 4) (m : Mask) (r b s p y D gap : ℕ) :=
+  ∑ c ∈ range (s+p+1), coreRow r q d m b s p D gap c
+    (fun v => directRank (2^500) s v p y c)
+
+def coreFee (R q : ℕ) (d : Fin 4) (m : Mask) (r b s p y D gap : ℕ) :=
+  let v := coreBase q d m r b s p y D gap
+  v * R + if v = 0 then 0 else feeDen q
+
+/-- The cold gap is the only dependence on A and k after fixing
+the rank argument y. In particular a zero base pays no rounding tick. -/
+theorem feeUpper_core {q b s A p t D k : ℕ} (hs : s+b ≤ q) (ht : t ≤ p)
+    (hk : k ≤ D) (hot : t+k ≤ A) (cold : A+(p-t)+(D-k) ≤ b) (hp : p+D ≤ b)
+    (R : ℕ) (d : Fin 4) (m : Mask) (r : ℕ) (bit : Bool) :
+    feeUpper R q d m r b s A p t bit D k =
+      coreFee R q d m r b s p (if bit then t else t-1) D (b-A-(p-t)-(D-k)) := by
+  have base : evalJoinedBase q d m r b s A p t bit D k =
+      coreBase q d m r b s p (if bit then t else t-1) D (b-A-(p-t)-(D-k)) := by
+    rw [evalJoinedBase, lightSumTo_eq, min_eq_right (show s+p ≤ q by omega), coreBase]
+    refine sum_congr rfl fun c hc => ?_
+    exact evalJoinedRow_core hs ht hk hot cold hp (Nat.le_of_lt_succ (mem_range.mp hc)) d r m _
+  rw [← evalJoinedFee_eq, evalJoinedFee, coreFee]
+  simp only [base]
+
+#print axioms feeUpper_core
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
