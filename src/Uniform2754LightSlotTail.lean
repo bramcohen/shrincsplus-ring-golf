@@ -89,4 +89,25 @@ theorem full_le (u b D R : ℕ) (w : Window) (W : ℕ → ℕ → ℕ → ℕ �
 
 #print axioms bill_eq
 #print axioms full_le
+
+/-- Reserve one part in 2000 for the omitted rows. Both inputs are
+integer comparisons, with no rounding of either ratio. -/
+theorem combine_limits (full kept rest target : ℕ) (hs : full ≤ kept + rest)
+    (hk : 1999 * kept ≤ 2000 * target) (hr : 2000 * rest ≤ target) :
+    999 * full ≤ 1000 * target := by
+  omega
+
+theorem step_with_spill (q cut u b D R scale target : ℕ) (hcut : cut ≤ q)
+    (w : Window) (W : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (F : ℕ → ℕ → ℕ → ℕ → ℕ)
+    (hc : slotCount (groups w u b q) ≤ q) (cap : ℕ → ℕ)
+    (hcap : ∀ n, cut+1 ≤ n → n ≤ q → ∀ e ≤ n, weightAt q D R w W F n e ≤ cap n)
+    (hk : 1999 * (scale * ∑ n ∈ range (cut+1), billAt q u b D R w W F n) ≤ 2000 * target)
+    (hr : 2000 * (scale * spillAt q cut (rates (groups w u b q)) cap) ≤ target) :
+    999 * (scale * ∑ n ∈ range (q+1), billAt q u b D R w W F n) ≤ 1000 * target := by
+  have h := Nat.mul_le_mul_left scale (full_le_at q cut u b D R hcut w W F hc cap hcap)
+  rw [Nat.mul_add] at h
+  exact combine_limits _ _ _ _ h hk hr
+
+#print axioms combine_limits
+#print axioms step_with_spill
 end Uniform2754.LightSlotTail
