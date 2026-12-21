@@ -21,7 +21,7 @@ theorem tariff_scale_price (i : Fin 3) (q : ℕ) (inc fst : Bool) (w : Window) :
   refine ⟨vDen gridUnit q w (q-w.k-w.x) 0,
     fun x => tariffPrice gridUnit i q inc fst w (x%(q+1)) (x/(q+1)), vDen_pos q w _ _, ?_⟩
   intro x _ hx
-  exact le_of_eq (tariffPrice_eq gridUnit i q inc fst w (x%(q+1)) (x/(q+1)) (by omega))
+  exact le_of_eq (tariffPrice_eq gridUnit i q inc fst w (x%(q+1)) (x/(q+1)) hx)
 
 #print axioms tariff_scale_price
 end

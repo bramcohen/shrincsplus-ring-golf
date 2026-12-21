@@ -24,7 +24,7 @@ theorem digitRows_of_dot (i : Fin 3) (q : ℕ) (h j : Bool) (w : Window) (limit 
   refine ⟨vDen gridUnit q w (q-w.k-w.x) 0,
     fun x => tariffPrice gridUnit i q h j w (x%(q+1)) (x/(q+1)), vDen_pos q w _ _, ?_, dot⟩
   intro x _ hx
-  exact le_of_eq (tariffPrice_eq gridUnit i q h j w (x%(q+1)) (x/(q+1)) (by omega))
+  exact le_of_eq (tariffPrice_eq gridUnit i q h j w (x%(q+1)) (x/(q+1)) hx)
 
 theorem terminalSource_of_dot (q : ℕ) (L : Bool → Window → ℕ)
     (dot : ∀ i h w, domain q w →
