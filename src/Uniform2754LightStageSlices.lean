@@ -5,6 +5,7 @@ import Uniform2754LightDotSlices
 read at their representatives so no table invariance proof is needed. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
 open Finset Paired Reuse Paths
+open _root_.Uniform2754.LightSlotTail
 noncomputable section
 set_option maxHeartbeats 2400000
 
