@@ -325,6 +325,10 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [RateLayers](../src/Uniform2754IncompleteRateLayers.lean) groups excess payments by generation. [RateInterval](../src/Uniform2754IncompleteRateInterval.lean) counts reachable slots by splitting the circular interval at 2049. [RateCeiling](../src/Uniform2754IncompleteRateCeiling.lean) uses the counts to price a given threshold. [RateCut](../src/Uniform2754IncompleteRateCut.lean) proves that cutting at a generation charges the earlier hits at full price and the remaining count at the threshold. Cutting at the height gives a zero threshold. The [numerical test](../tools/incomplete_rate_counts_check.py) checks wrapped intervals and the cutoff formula.
 
+### Reflection across the gap
+
+[RateMirror](../src/Uniform2754IncompleteRateMirror.lean) proves that reversing both coordinates preserves the exact follow multiplicity and the number of hits in each generation. [RateReverse](../src/Uniform2754IncompleteRateReverse.lean) transports a scalar bonus by using the original threshold at the reflected source. [SideMirror](../src/Uniform2754IncompleteSideMirror.lean) proves the identities for clipped intervals and basic prices. The [numerical test](../tools/incomplete_side_mirror_check.py) checks the intervals, counts, threshold charges and weighted trail sums.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
