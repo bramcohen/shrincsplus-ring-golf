@@ -4427,6 +4427,7 @@ globs = [
   "Uniform2754ChainRepairGapDetailedWindow",
   "Uniform2754ChainRepairGapDisintegrate",
   "Uniform2754ChainRepairGapEnvelope",
+  "Uniform2754ChainRepairGapEnvelopeDigits",
   "Uniform2754ChainRepairGapExactCut",
   "Uniform2754ChainRepairGapExactDegree",
   "Uniform2754ChainRepairGapExactJoin",
