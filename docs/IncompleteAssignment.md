@@ -293,6 +293,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [PrefixSideTable](../src/Uniform2754IncompletePrefixSideTable.lean) proves `paidOfSides`. For each row and gap, supply a generation cutoff and the applicable side comparisons. Each active explicit size can use either the scalar bound alone or the flag and degree bounds together. The area branch uses the tilt comparison at a positive evaluation point for each required degree. The proof still takes the suffix and stopped moment checks as inputs. No stored recurrence values are certified here.
 
+[ForestLevels](../src/Uniform2754IncompleteForestLevels.lean) assigns a term to each level in increasing order. For a list of length `Secondary.height t L`, the entry at index i pays level i+1. The proof supplies the level map and discharges the zero label price for all required positive degrees on the reference grid. The [index check](../tools/incomplete_forest_levels_check.py) covers 43,210 marker lookups over 508 distinct keys for loads 4 through 28. The marker inequalities and primary side prices remain inputs.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
@@ -349,7 +351,7 @@ The shared grid uses denominator 2^128−59 for eighth roots of arguments at mos
 
 ## Open proof work
 
-Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the forest index maps and marker checks, and establish the required suffix checks.
+Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the marker prices and the side comparisons for each active row.
 
 ## Deferred data checks
 
