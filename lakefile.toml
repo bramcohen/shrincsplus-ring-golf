@@ -7663,6 +7663,7 @@ globs = [
   "Uniform2754IncompleteD1CellBudget",
   "Uniform2754IncompleteD1CellCheck",
   "Uniform2754IncompleteD1Cells",
+  "Uniform2754IncompleteD1ChosenRebate",
   "Uniform2754IncompleteD1Coarse",
   "Uniform2754IncompleteD1Count",
   "Uniform2754IncompleteD1Direct",
