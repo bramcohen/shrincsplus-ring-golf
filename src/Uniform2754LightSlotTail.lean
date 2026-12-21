@@ -184,4 +184,38 @@ theorem full_le_scaled (q cut u b D R den : ℕ) (hcut : cut ≤ q)
   exact Nat.mul_le_mul_left x (hcap n (by unfold n; omega) hn e (Nat.le_of_lt_succ (mem_range.mp he)))
 
 #print axioms full_le_scaled
+
+/-- A separate upper bound on each component before the menu sum.
+For the packed check the component index is a pair of menu and age indices. -/
+def groupedCap {ι : Type} (J : ℕ → Finset ι) (menu upper : ℕ → ι → ℕ) (n : ℕ) :=
+  ∑ j ∈ J n, menu n j * upper n j
+
+theorem grouped_step {ι : Type} (q cut u b D R den scale target : ℕ)
+    (hcut : cut ≤ q) (hd : 0 < den)
+    (w : Window) (W : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (F : ℕ → ℕ → ℕ → ℕ → ℕ)
+    (hc : slotCount (groups w u b q) ≤ q)
+    (J : ℕ → Finset ι) (menu upper : ℕ → ι → ℕ) (part : ℕ → ℕ → ι → ℕ)
+    (hparts : ∀ n, cut+1 ≤ n → n ≤ q → ∀ e ≤ n,
+      den * weightAt q D R w W F n e ≤ ∑ j ∈ J n, menu n j * part n e j)
+    (hmax : ∀ n, cut+1 ≤ n → n ≤ q → ∀ e ≤ n, ∀ j ∈ J n, part n e j ≤ upper n j)
+    (hk : 1999 * (scale * ∑ n ∈ range (cut+1), billAt q u b D R w W F n) ≤ 2000 * target)
+    (hr : 2000 * (scale * packedSpill q cut (groups w u b q) (groupedCap J menu upper)) ≤
+      den * target) :
+    999 * (scale * ∑ n ∈ range (q+1), billAt q u b D R w W F n) ≤ 1000 * target := by
+  have hcap : ∀ n, cut+1 ≤ n → n ≤ q → ∀ e ≤ n,
+      den * weightAt q D R w W F n e ≤ groupedCap J menu upper n := by
+    intro n lo hi e he
+    refine (hparts n lo hi e he).trans ?_
+    unfold groupedCap
+    exact sum_le_sum fun j hj => Nat.mul_le_mul_left _ (hmax n lo hi e he j hj)
+  have hs := Nat.mul_le_mul_left scale
+    (full_le_scaled q cut u b D R den hcut w W F hc _ hcap)
+  rw [Nat.mul_add, Nat.mul_left_comm scale den, Nat.mul_left_comm scale den] at hs
+  have kept := Nat.mul_le_mul_left den hk
+  rw [Nat.mul_left_comm den 1999, Nat.mul_left_comm den 2000] at kept
+  have result := combine_limits _ _ _ _ hs kept hr
+  rw [Nat.mul_left_comm 999 den, Nat.mul_left_comm 1000 den] at result
+  exact Nat.le_of_mul_le_mul_left result hd
+
+#print axioms grouped_step
 end Uniform2754.LightSlotTail
