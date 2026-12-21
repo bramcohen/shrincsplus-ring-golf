@@ -41,3 +41,27 @@ multiplies it by the exact row ceiling and divides by the tick allocation
 and common coefficient denominator. The Lean proofs check the resulting
 ratio against both the actual weight and the profile grid. No correctness
 assumption about the proposed multiplier is needed.
+
+## Collecting the inequalities
+
+    python3 -B generators/weighted/collect.py src
+
+The 67 modules in COLLECT.sha256 include blocks of at most 60 cells,
+two aggregate lists, the late tick table, and its coverage theorem.
+The generator uses charges.txt. Build Uniform2754LateWeightedHighAll
+and Uniform2754LateWeightedLateCoverage after the billing proofs.
+
+In the Weighted.Billing namespace, checkedHigh proves every entry of
+cellsHigh. Each entry has the width index, load, date, size (3 to 11),
+and ticks. The theorem checkedHigh.high_cell gives the review bound
+from membership. The theorem proj_fits applies the 447 late bills to
+a budget whose projected part covers ticks on the required rows.
+
+For the endpoint assembly, import Uniform2754LateWeightedLinkHigh
+and Uniform2754LateWeightedHighAll. Use projected cellsHigh as the
+selector. It tests membership with the actual EndTable.endTicks, so the
+tick table must include the weighted allocations for those cells to
+be selected. The Checked.endpoint theorem combines the checked list
+with ProjectedSound, OrderedSound and the ordered branch tick bound.
+The load limit follows from the first conjunct of projected, and
+exact_moment supplies the equality for the census comparison.
