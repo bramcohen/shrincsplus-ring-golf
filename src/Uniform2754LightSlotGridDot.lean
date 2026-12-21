@@ -1,3 +1,4 @@
+import Uniform2754LightTriIndex
 import Uniform2754LightSlotGridBridge
 import Uniform2754LightSlotRuns
 import Uniform2754LightTriEncode
@@ -161,6 +162,29 @@ theorem shifted_digit_at (L width g : ℕ) (hg : g < width)
     read, Nat.mod_eq_of_lt (h (L-1+L*m))]
 
 #print axioms shifted_digit_at
+
+/-- Recover a single dot product from a concatenation of profiles.
+The caller supplies the layout by choosing the field count and order. -/
+theorem shifted_fields (L width g M m : ℕ) (hL : 0 < L) (hg : g < width) (hm : m < M)
+    (c : ℕ → ℕ) (a : ℕ → ℕ → ℕ) (hc : ∀ i, L ≤ i → c i = 0)
+    (h : ∀ r, conv c (fieldDigits L M a) r < 2^g) :
+    ((encode (2^width) L c * encode (2^width) (L*M) (fieldDigits L M a)) >>>
+      (width*(L-1))) / (2^(L*width))^m % 2^g =
+        ∑ j ∈ range L, c (L-1-j) * a m j := by
+  rw [shifted_digit_at L width g hg c _ M m hm hc (fieldDigits_zero L M a) h,
+    conv_profile L M hL c _ hc m hm, ← sum_range_reflect]
+  refine sum_congr rfl fun j hj => ?_
+  have lt := mem_range.mp hj
+  have lim : L*m+j < L*M := by
+    have next := Nat.mul_le_mul_left L (show m+1 ≤ M from hm)
+    rw [Nat.mul_succ] at next
+    omega
+  change c (L-1-j) * fieldDigits L M a (L*m+(L-1-(L-1-j))) = c (L-1-j) * a m j
+  rw [show L-1-(L-1-j) = j by omega, fieldDigits, if_pos lim, Nat.add_comm (L*m) j,
+    Nat.add_mul_div_left _ _ hL, Nat.div_eq_of_lt lt, Nat.zero_add,
+    Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt lt]
+
+#print axioms shifted_fields
 
 /-- Read the selected product digit after discarding the first 80 lanes.
 The bound holds for all convolution entries, including cross terms. -/
@@ -518,4 +542,20 @@ theorem row_expansion (gs : List SlotGroup) (n : ℕ) :
           Nat.add_sub_cancel, add_mul, add_assoc]
 
 #print axioms row_expansion
+/-- With the triangular layout, the selected product field is the
+kept sum in row order. The number of rows may be smaller than nine. -/
+theorem shifted_triangle (N L width g M m : ℕ) (len : L = N*(N+1)/2) (hL : 0 < L)
+    (hg : g < width) (hm : m < M) (c : ℕ → ℕ) (a : ℕ → ℕ → ℕ)
+    (hc : ∀ i, L ≤ i → c i = 0) (h : ∀ r, conv c (fieldDigits L M a) r < 2^g) :
+    ((encode (2^width) L c * encode (2^width) (L*M) (fieldDigits L M a)) >>>
+      (width*(L-1))) / (2^(L*width))^m % 2^g =
+        ∑ n ∈ range N, ∑ e ∈ range (n+1),
+          c (L-1-(n*(n+1)/2+e)) * a m (n*(n+1)/2+e) := by
+  rw [shifted_fields L width g M m hL hg hm c a hc h]
+  have eq := Uniform2754.LightTriIndex.tri_sum (fun j => c (L-1-j) * a m j) N
+  rw [← len] at eq
+  exact eq.symm
+
+#print axioms shifted_triangle
+
 end Uniform2754.LightSlotGrid

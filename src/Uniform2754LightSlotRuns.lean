@@ -1,3 +1,4 @@
+import Uniform2754LightKronecker
 import Uniform2754LightLaneOps
 
 /-! UNTESTED. A balanced concatenation of profile words produces one
@@ -87,4 +88,33 @@ theorem runs_encode (M : ℕ) (a : ℕ → ℕ → ℕ) (f : ℕ → ℕ)
 #print axioms tree_encode
 #print axioms encode_blocks
 #print axioms runs_encode
+
+open Uniform2754.LightKronecker
+
+/-- A uniform field maximum and the sum of the reversed weights bound
+every product digit, including those crossing profile boundaries. -/
+theorem field_guard (L M A g : ℕ) (hL : 0 < L) (a : ℕ → ℕ → ℕ) (c : ℕ → ℕ)
+    (hc : ∀ i, L ≤ i → c i = 0)
+    (ha : ∀ m < M, ∀ j < L, a m j ≤ A)
+    (budget : (∑ i ∈ range L, c i) * A < 2^g) (r : ℕ) :
+    conv c (fieldDigits L M a) r < 2^g := by
+  have bound (j : ℕ) : fieldDigits L M a j ≤ A := by
+    unfold fieldDigits
+    split
+    · rename_i hj
+      have hm : j / L < M := (Nat.div_lt_iff_lt_mul hL).mpr (by rw [Nat.mul_comm M L]; exact hj)
+      exact ha _ hm _ (Nat.mod_lt _ hL)
+    · exact Nat.zero_le _
+  have support : (∑ i ∈ range (r+1), c i) ≤ ∑ i ∈ range L, c i := by
+    rcases le_total (r+1) L with small | large
+    · exact sum_le_sum_of_subset_of_nonneg (range_mono small) (fun _ _ _ => Nat.zero_le _)
+    · exact (sum_subset (f := c) (range_mono large) (fun i _ hi =>
+        hc i (by simpa using hi))).symm.le
+  rw [conv, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+  refine lt_of_le_of_lt ?_ ((Nat.mul_le_mul_right A support).trans_lt budget)
+  rw [sum_mul]
+  exact sum_le_sum fun i _ => Nat.mul_le_mul_left (c i) (bound (r-i))
+
+#print axioms field_guard
+
 end Uniform2754.LightSlotRuns

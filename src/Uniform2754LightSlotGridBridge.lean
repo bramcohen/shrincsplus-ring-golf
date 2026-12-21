@@ -82,12 +82,28 @@ private theorem count_age (w : Window) (u b age t n : ℕ) (h : n = 0 → t = 0)
   · simp [z, h z]
   · split <;> omega
 
-theorem count_q16 (w : Window) (u b : ℕ) (size : w.k+w.x+w.y+w.z ≤ 16)
+open Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty (eraseThree)
+
+theorem count_at (w : Window) (u b q : ℕ) (size : w.k+w.x+w.y+w.z ≤ q)
     (hy : w.y = 0 → (erased w).ty = 0) (hz : w.z = 0 → (erased w).tz = 0) :
-    slotCount (groups w u b 16) = 16-w.k-w.x := by
+    slotCount (groups w u b q) = q-w.k-w.x := by
   rw [groups, count_add, count_add, count_age _ _ _ _ _ _ hy, count_age _ _ _ _ _ _ hz]
   simp only [slotCount]
   omega
+
+theorem count_q16 (w : Window) (u b : ℕ) (size : w.k+w.x+w.y+w.z ≤ 16)
+    (hy : w.y = 0 → (erased w).ty = 0) (hz : w.z = 0 → (erased w).tz = 0) :
+    slotCount (groups w u b 16) = 16-w.k-w.x :=
+  count_at w u b 16 size hy hz
+
+theorem groups_le (w : Window) (u b q : ℕ) (size : w.k+w.x+w.y+w.z ≤ q)
+    (hy : w.y = 0 → w.ty = 0) (hz : w.z = 0 → w.tz = 0) :
+    slotCount (groups w u b q) ≤ q := by
+  rw [count_at w u b q size (fun h => by simp [erased, eraseThree, hy h])
+    (fun h => by simp [erased, eraseThree, hz h])]
+  omega
+
+#print axioms groups_le
 
 private theorem length_rates (gs : List SlotGroup) : (rates gs).length = slotCount gs := by
   induction gs with
@@ -197,7 +213,6 @@ private theorem rates_append (xs ys : List SlotGroup) :
   | nil => rfl
   | cons g xs ih => simp only [List.cons_append, rates, ih, List.append_assoc]
 
-open Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty (eraseThree)
 
 private theorem yellow (w : Window) (u : ℕ) (ht : w.ty ≤ 3) (hz : w.y = 0 → w.ty = 0) :
     rates (slots w u 6 2 (erased w).ty w.y) =
@@ -281,4 +296,31 @@ theorem profile_encode (u : ℕ) (w : Window) (size : w.k+w.x+w.y+w.z ≤ 16)
 #print axioms plain_eq
 #print axioms extras_eq
 #print axioms profile_encode
+/-- Compute the first nine rows together, without building a recursive
+table for each entry. The radix is chosen from the full arrival mass. -/
+def arrivalGrid (u b q : ℕ) (w : Window) :=
+  let xs := rates (groups w u b q)
+  let B := mass xs + 2
+  (B, packed B xs)
+
+def gridDigit (grid : ℕ × ℕ) (n e : ℕ) :=
+  grid.2 / grid.1^(9*n+e) % grid.1
+
+theorem arrivalGrid_eq (u b q : ℕ) (w : Window) (hc : slotCount (groups w u b q) ≤ q)
+    (n e : ℕ) (hn : n ≤ 8) (hq : n ≤ q) (he : e ≤ n) :
+    gridDigit (arrivalGrid u b q w) n e = incomingWord u b q w (e+(q+1)*(n-e)) := by
+  let xs := rates (groups w u b q)
+  let B := mass xs + 2
+  have digit (v i : ℕ) : unpack B v i = v / B^i % B := by
+    induction i generalizing v with
+    | zero => simp [unpack]
+    | succ i ih => rw [unpack, ih, Nat.div_div_eq_div_mul, pow_succ']
+  change packed B xs / B^(9*n+e) % B = _
+  rw [← digit, packed_digit B (by unfold B; omega) xs (by unfold B; omega) n e
+    (by omega) (by omega), if_pos he]
+  unfold xs
+  rw [table_entry q _ hc n hq e he, entry, incomingWord_expansion]
+
+#print axioms arrivalGrid_eq
+
 end Uniform2754.LightSlotGrid
