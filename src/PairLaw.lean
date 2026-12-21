@@ -38,7 +38,13 @@ theorem combined :
   simp_rw [show ∀ x : Rank,
     (∑ r : Fin 4, ∑ y : Rank, ∑ s : Fin 4, (amount (bits (digitsOf 14 x.val)) (bits (digitsOf 14 y.val)) r s)^2) =
     ∑ y : Rank, ∑ r : Fin 4, ∑ s : Fin 4, (amount (bits (digitsOf 14 x.val)) (bits (digitsOf 14 y.val)) r s)^2 from fun _ => sum_comm]
-  simp_rw [sumLeaves,←mul_sum]
+  simp_rw [sumLeaves]
+  have key : ∀ (F : Rank → Rank → ℕ) (V : ℕ), (∑ x : Rank, ∑ y : Rank, F x y) = V →
+      (∑ x : Rank, ∑ y : Rank, 4 * F x y) = 4 * V := by
+    intro F V h
+    subst h
+    simp_rw [mul_sum]
+  apply key
   rw [rankWeight (fun x => ∑ y : Rank, score (bits x) (bits (digitsOf 14 y.val)))]
   simp_rw [show ∀ x : Word, (∑ y : Rank, score (bits x) (bits (digitsOf 14 y.val))) =
       (wr.map fun q => q.2 * score (bits x) (bits q.1)).sum from fun x => rankWeight (fun y => score (bits x) (bits y))]
