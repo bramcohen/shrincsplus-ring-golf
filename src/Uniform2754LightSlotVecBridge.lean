@@ -32,8 +32,8 @@ open Paired.Duty.RefinedGate.ArrivalExpansion
 
 private theorem slot_total (w : Window) (u b age tag count : ℕ)
     (h : count = 0 → tag = 0) :
-    slotCount (slots w u b age tag count) = count := by
-  simp only [slots, slotCount]
+    slotCount (ArrivalExpansion.slots w u b age tag count) = count := by
+  simp only [ArrivalExpansion.slots, slotCount]
   by_cases zero : count = 0
   · simp [zero, h zero]
   · split <;> omega
@@ -45,29 +45,29 @@ private theorem slot_append (xs ys : List SlotGroup) :
   | cons g xs ih => simp only [List.cons_append, slotCount, ih, Nat.add_assoc]
 
 private theorem last_to_first (q : ℕ) (g : SlotGroup) (gs : List SlotGroup) :
-    expansion q (gs ++ [g]) = expansion q (g :: gs) := by
+    ArrivalExpansion.expansion q (gs ++ [g]) = ArrivalExpansion.expansion q (g :: gs) := by
   rw [← series_coeff, ← series_coeff]
-  have aux : series q (gs ++ [g]) = factor q g * series q gs := by
+  have aux : ArrivalExpansion.series q (gs ++ [g]) = ArrivalExpansion.factor q g * ArrivalExpansion.series q gs := by
     induction gs with
     | nil => rfl
     | cons x xs ih =>
-      rw [List.cons_append, series, ih, series, mul_left_comm]
-  rw [aux, series]
+      rw [List.cons_append, ArrivalExpansion.series, ih, ArrivalExpansion.series, mul_left_comm]
+  rw [aux, ArrivalExpansion.series]
 
 private noncomputable def coloredSlots (w : Window) (u b : ℕ) :=
-  slots w u b 2 (Paired.Duty.erased w).ty w.y ++
-    slots w u b 3 (Paired.Duty.erased w).tz w.z
+  ArrivalExpansion.slots w u b 2 (Paired.Duty.erased w).ty w.y ++
+    ArrivalExpansion.slots w u b 3 (Paired.Duty.erased w).tz w.z
 
 private theorem free_entry (u b q free : ℕ) (w : Window) (h : free+w.y+w.z ≤ q)
     (n e : ℕ) :
     slotVec q free w.y w.z w.ty w.tz (num u b) (den u b / 4096) n e =
-      entry q (⟨free,num u b,num u b⟩ :: coloredSlots w u b) n e := by
+      ArrivalExpansion.entry q (⟨free,num u b,num u b⟩ :: coloredSlots w u b) n e := by
   let v := { w with k := q-free-w.y-w.z, x := 0 }
   have hf : q-v.k-v.x-v.y-v.z = free := by
     simp only [v]
     omega
   have eq := slotVec_incomingWord u b q v n e
-  rw [hf, incomingWord_expansion, groups, hf, last_to_first] at eq
+  rw [hf, incomingWord_expansion, ArrivalExpansion.groups, hf, last_to_first] at eq
   exact eq
 
 /-- Each new entry depends on at most three old entries. Both free-slot
@@ -77,13 +77,13 @@ theorem slotVec_free_succ (u b q free : ℕ) (w : Window) (n e : ℕ)
     (hz : w.z = 0 → (Paired.Duty.erased w).tz = 0)
     (hc : free+w.y+w.z < q) (he : e ≤ n) (hn : n ≤ q) :
     slotVec q (free+1) w.y w.z w.ty w.tz (num u b) (den u b / 4096) n e =
-      advance (num u b) (num u b)
+      ArrivalExpansion.advance (num u b) (num u b)
         (slotVec q free w.y w.z w.ty w.tz (num u b) (den u b / 4096)) n e := by
   have total : slotCount (coloredSlots w u b) = w.y + w.z := by
     unfold coloredSlots
     rw [slot_append, slot_total _ _ _ _ _ _ hy, slot_total _ _ _ _ _ _ hz]
   have vec : slotVec q free w.y w.z w.ty w.tz (num u b) (den u b / 4096) =
-      entry q (⟨free,num u b,num u b⟩ :: coloredSlots w u b) := by
+      ArrivalExpansion.entry q (⟨free,num u b,num u b⟩ :: coloredSlots w u b) := by
     funext i j
     exact free_entry u b q free w hc.le i j
   rw [free_entry u b q (free+1) w (by omega), vec]
