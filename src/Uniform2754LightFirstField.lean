@@ -19,7 +19,7 @@ theorem firstField_le_iff (m : ℕ) (e : ℤ) (v : ℕ) :
   unfold firstField
   split
   · have hz : (-(e+144)).toNat = 0 := by omega
-    simp [hz]
+    rw [hz, pow_zero, mul_one]
   · have hz : (e+144).toNat = 0 := by omega
     rw [hz, pow_zero, mul_one, ← Nat.lt_succ_iff, Nat.div_lt_iff_lt_mul (by positivity),
       Nat.succ_mul]
