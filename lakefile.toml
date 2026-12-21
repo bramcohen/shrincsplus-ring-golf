@@ -7726,6 +7726,8 @@ globs = [
   "Uniform2754IncompleteD1Transfer",
   "Uniform2754IncompleteD1TrimChord",
   "Uniform2754IncompleteD1TurnCost",
+  "Uniform2754IncompleteD1TurnList",
+  "Uniform2754IncompleteD1TurnPrice",
   "Uniform2754IncompleteDegrees",
   "Uniform2754IncompleteEdges",
   "Uniform2754IncompleteEndFold",
