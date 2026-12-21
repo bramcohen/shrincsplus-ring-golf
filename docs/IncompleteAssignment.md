@@ -496,6 +496,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1PaidBill](../src/Uniform2754IncompleteD1PaidBill.lean) proves `paidBills` by summing the per-length comparisons with exact stopped moments and applying both load factors. It still requires a family of bills and the weighted comparison for every served cell.
 
+[D1Catalog](../src/Uniform2754IncompleteD1Catalog.lean) lists 42 mixed prices and 24 scalar prices from 12 lanes. For lengths one through six it checks the availability of an age-zero price with count cap 28. Regenerate the file with `python3 -B tools/d1_tariffs.py`. After the scalar and mixed links, `python3 -B tools/d1_tariffs.py --proof OUT` writes `D1PriceProof.lean`, whose `Uniform2754.D1.checkedPrices` connects the catalog numerators to the replay results.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.

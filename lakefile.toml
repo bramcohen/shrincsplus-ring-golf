@@ -7656,6 +7656,7 @@ globs = [
   "Uniform2754IncompleteCutWord",
   "Uniform2754IncompleteD1Assembly",
   "Uniform2754IncompleteD1Bill",
+  "Uniform2754IncompleteD1Catalog",
   "Uniform2754IncompleteD1Cells",
   "Uniform2754IncompleteD1Count",
   "Uniform2754IncompleteD1Direct",
