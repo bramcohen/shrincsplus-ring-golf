@@ -9127,6 +9127,7 @@ globs = [
   "Uniform2754OrderedDormantPrice",
   "Uniform2754OrderedDormantTicket",
   "Uniform2754OrderedDormantTime",
+  "Uniform2754OrderedEarlyCarrier",
   "Uniform2754OrderedEarlyGrid",
   "Uniform2754OrderedEarlyPins",
   "Uniform2754OrderedEdgeBase",
