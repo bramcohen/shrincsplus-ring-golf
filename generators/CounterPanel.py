@@ -28,7 +28,7 @@ def special(e, l):
     times the empty term when n coordinates are finite.
     """
     radix, rows = catalogue(2)
-    size = 27 - e - l
+    size = 29 - e - l
     out = [([0] * size, [0] * size) for _ in range(1 + (e + l) // 2)]
     for flags, mass, c, offers in rows:
         n = 4 - sum(flags)
