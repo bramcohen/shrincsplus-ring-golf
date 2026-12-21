@@ -8872,6 +8872,7 @@ globs = [
   "Uniform2754LightCostSwap",
   "Uniform2754LightDigitCeil",
   "Uniform2754LightDigitDot",
+  "Uniform2754LightDigitPacked",
   "Uniform2754LightDigitRows",
   "Uniform2754LightDigitWire",
   "Uniform2754LightDotLoop",
