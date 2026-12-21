@@ -22,7 +22,8 @@ occurrences.  The remaining obligations are (i) the containment `p -> some q i` 
 No `sorry`.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry
-open Finset Contacts
+open Finset Contacts Paths Batch
+open _root_.Alias29.Digest (Ticket)
 open scoped Classical
 
 theorem avg_mono_ord {A : Type} [Fintype A] {f g : A → ℚ} (h : ∀ a, f a ≤ g a) : avg f ≤ avg g := by
@@ -43,10 +44,13 @@ theorem occurrenceCost_union {ι : Type} (s : Finset ι) (p : Occurrence) (q : �
     (h : ∀ a r, p k n a r → ∃ i ∈ s, q i k n a r) :
     occurrenceCost p k n ≤ ∑ i ∈ s, occurrenceCost (q i) k n := by
   unfold occurrenceCost
-  calc _ ≤ avg (fun a => ∑ i ∈ s, Load.unitCap k * avg (fun r => Masks.ind (q i k n a r))) :=
-        avg_mono_ord fun a =>
-          Uniform2754.OrderedUnion.avg_ind_union_scaled _ hU s _ _ (h a)
-    _ = _ := avg_sum_ord s _
+  have h1 : avg (fun a : Bucket n => Load.unitCap k * avg (fun r : Ticket => Masks.ind (p k n a r))) ≤
+      avg (fun a : Bucket n => ∑ i ∈ s, Load.unitCap k * avg (fun r : Ticket => Masks.ind (q i k n a r))) :=
+    avg_mono_ord fun a =>
+      Uniform2754.OrderedUnion.avg_ind_union_scaled _ hU s (fun r => p k n a r) (fun i r => q i k n a r) (h a)
+  have h2 := avg_sum_ord s
+    (fun i (a : Bucket n) => Load.unitCap k * avg (fun r : Ticket => Masks.ind (q i k n a r)))
+  exact h1.trans h2.le
 
 /-- The union bound with the nonnegativity of `unitCap` supplied by `Load.capPos`. -/
 theorem occurrenceCost_union_cap {ι : Type} (s : Finset ι) (p : Occurrence) (q : ι → Occurrence)
