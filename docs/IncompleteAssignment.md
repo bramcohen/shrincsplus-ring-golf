@@ -724,6 +724,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1SurvivorShift](../src/Uniform2754IncompleteD1SurvivorShift.lean) shifts a strict survivor count to the destination center count. [D1StrictChannel](../src/Uniform2754IncompleteD1StrictChannel.lean) and [D1CloseChannels](../src/Uniform2754IncompleteD1CloseChannels.lean) collect the incoming weights before applying the strict binomial transform. [D1StrictMoves](../src/Uniform2754IncompleteD1StrictMoves.lean) bounds each shift, and [D1CloseNumerator](../src/Uniform2754IncompleteD1CloseNumerator.lean) gives exact integer numerators over 2¹²⁸. [D1CloseProduct](../src/Uniform2754IncompleteD1CloseProduct.lean) proves the resulting formula for the actual closing step, keeping all-survive contributions separate.
 
+[D1MassPass](../src/Uniform2754IncompleteD1MassPass.lean) bounds the root cost by the final payout after a sequence of nonnegative forward transfers. Each transfer can combine all incoming contributions before rounding.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
