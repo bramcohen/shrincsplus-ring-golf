@@ -32,26 +32,30 @@ theorem shapesSum_empty (S : σ → Finset (ℕ × ℕ × ℕ × ℕ)) (T : σ �
 theorem shapesSum_nonneg (Sh : Finset σ) (S : σ → Finset (ℕ × ℕ × ℕ × ℕ))
     {T : σ → ℕ → ℕ → ℕ → ℕ → ℚ} {Pf : σ → ℕ → ℚ}
     (hT : ∀ s A B C D, 0 ≤ T s A B C D) (hP : ∀ s f, 0 ≤ Pf s f) (q : ℕ) (k m : σ → ℕ) :
-    0 ≤ shapesSum Sh S T Pf q k m :=
-  sum_nonneg fun s _ => cellsSum_nonneg (S s) (hT s) (hP s) q (k s) (m s)
+    0 ≤ shapesSum Sh S T Pf q k m := by
+  unfold shapesSum
+  exact sum_nonneg fun s _ => cellsSum_nonneg (S s) (hT s) (hP s) q (k s) (m s)
 
 theorem shapesSum_mono_P (Sh : Finset σ) (S : σ → Finset (ℕ × ℕ × ℕ × ℕ))
     {T : σ → ℕ → ℕ → ℕ → ℕ → ℚ} {Pf Pf' : σ → ℕ → ℚ}
     (hT : ∀ s A B C D, 0 ≤ T s A B C D) (h : ∀ s f, Pf s f ≤ Pf' s f) (q : ℕ) (k m : σ → ℕ) :
-    shapesSum Sh S T Pf q k m ≤ shapesSum Sh S T Pf' q k m :=
-  sum_le_sum fun s _ => cellsSum_mono_P (S s) (hT s) (h s) q (k s) (m s)
+    shapesSum Sh S T Pf q k m ≤ shapesSum Sh S T Pf' q k m := by
+  unfold shapesSum
+  exact sum_le_sum fun s _ => cellsSum_mono_P (S s) (hT s) (h s) q (k s) (m s)
 
 theorem shapesSum_mono_T (Sh : Finset σ) (S : σ → Finset (ℕ × ℕ × ℕ × ℕ))
     {T T' : σ → ℕ → ℕ → ℕ → ℕ → ℚ} {Pf : σ → ℕ → ℚ}
     (hP : ∀ s f, 0 ≤ Pf s f) (h : ∀ s A B C D, T s A B C D ≤ T' s A B C D) (q : ℕ) (k m : σ → ℕ) :
-    shapesSum Sh S T Pf q k m ≤ shapesSum Sh S T' Pf q k m :=
-  sum_le_sum fun s _ => cellsSum_mono_T (S s) (hP s) (h s) q (k s) (m s)
+    shapesSum Sh S T Pf q k m ≤ shapesSum Sh S T' Pf q k m := by
+  unfold shapesSum
+  exact sum_le_sum fun s _ => cellsSum_mono_T (S s) (hP s) (h s) q (k s) (m s)
 
 theorem shapesSum_mono_Sh {Sh Sh' : Finset σ} (hSh : Sh ⊆ Sh') (S : σ → Finset (ℕ × ℕ × ℕ × ℕ))
     {T : σ → ℕ → ℕ → ℕ → ℕ → ℚ} {Pf : σ → ℕ → ℚ}
     (hT : ∀ s A B C D, 0 ≤ T s A B C D) (hP : ∀ s f, 0 ≤ Pf s f) (q : ℕ) (k m : σ → ℕ) :
-    shapesSum Sh S T Pf q k m ≤ shapesSum Sh' S T Pf q k m :=
-  sum_le_sum_of_subset_of_nonneg hSh fun s _ _ => cellsSum_nonneg (S s) (hT s) (hP s) q (k s) (m s)
+    shapesSum Sh S T Pf q k m ≤ shapesSum Sh' S T Pf q k m := by
+  unfold shapesSum
+  exact sum_le_sum_of_subset_of_nonneg hSh fun s _ _ => cellsSum_nonneg (S s) (hT s) (hP s) q (k s) (m s)
 
 #print axioms shapesSum_nonneg
 #print axioms shapesSum_mono_P

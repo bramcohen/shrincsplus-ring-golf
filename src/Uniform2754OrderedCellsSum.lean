@@ -27,24 +27,28 @@ theorem cellsSum_empty (T : ℕ → ℕ → ℕ → ℕ → ℚ) (Pf : ℕ → �
 
 theorem cellsSum_nonneg (S : Finset (ℕ × ℕ × ℕ × ℕ)) {T : ℕ → ℕ → ℕ → ℕ → ℚ} {Pf : ℕ → ℚ}
     (hT : ∀ A B C D, 0 ≤ T A B C D) (hP : ∀ f, 0 ≤ Pf f) (q k m : ℕ) :
-    0 ≤ cellsSum S T Pf q k m :=
-  sum_nonneg fun x _ => cellContribution_nonneg (hT _ _ _ _) hP _ _ _ _ _ _ _
+    0 ≤ cellsSum S T Pf q k m := by
+  unfold cellsSum
+  exact sum_nonneg fun x _ => cellContribution_nonneg (hT _ _ _ _) hP _ _ _ _ _ _ _
 
 theorem cellsSum_mono_P (S : Finset (ℕ × ℕ × ℕ × ℕ)) {T : ℕ → ℕ → ℕ → ℕ → ℚ} {Pf Pf' : ℕ → ℚ}
     (hT : ∀ A B C D, 0 ≤ T A B C D) (h : ∀ f, Pf f ≤ Pf' f) (q k m : ℕ) :
-    cellsSum S T Pf q k m ≤ cellsSum S T Pf' q k m :=
-  sum_le_sum fun x _ => cellContribution_mono_P (hT _ _ _ _) h _ _ _ _ _ _ _
+    cellsSum S T Pf q k m ≤ cellsSum S T Pf' q k m := by
+  unfold cellsSum
+  exact sum_le_sum fun x _ => cellContribution_mono_P (hT _ _ _ _) h _ _ _ _ _ _ _
 
 theorem cellsSum_mono_T (S : Finset (ℕ × ℕ × ℕ × ℕ)) {T T' : ℕ → ℕ → ℕ → ℕ → ℚ} {Pf : ℕ → ℚ}
     (hP : ∀ f, 0 ≤ Pf f) (h : ∀ A B C D, T A B C D ≤ T' A B C D) (q k m : ℕ) :
-    cellsSum S T Pf q k m ≤ cellsSum S T' Pf q k m :=
-  sum_le_sum fun x _ => cellContribution_mono_T hP (h _ _ _ _) _ _ _ _ _ _ _
+    cellsSum S T Pf q k m ≤ cellsSum S T' Pf q k m := by
+  unfold cellsSum
+  exact sum_le_sum fun x _ => cellContribution_mono_T hP (h _ _ _ _) _ _ _ _ _ _ _
 
 theorem cellsSum_mono_S {S S' : Finset (ℕ × ℕ × ℕ × ℕ)} (hS : S ⊆ S')
     {T : ℕ → ℕ → ℕ → ℕ → ℚ} {Pf : ℕ → ℚ}
     (hT : ∀ A B C D, 0 ≤ T A B C D) (hP : ∀ f, 0 ≤ Pf f) (q k m : ℕ) :
-    cellsSum S T Pf q k m ≤ cellsSum S' T Pf q k m :=
-  sum_le_sum_of_subset_of_nonneg hS fun x _ _ => cellContribution_nonneg (hT _ _ _ _) hP _ _ _ _ _ _ _
+    cellsSum S T Pf q k m ≤ cellsSum S' T Pf q k m := by
+  unfold cellsSum
+  exact sum_le_sum_of_subset_of_nonneg hS fun x _ _ => cellContribution_nonneg (hT _ _ _ _) hP _ _ _ _ _ _ _
 
 #print axioms cellsSum_nonneg
 #print axioms cellsSum_mono_P

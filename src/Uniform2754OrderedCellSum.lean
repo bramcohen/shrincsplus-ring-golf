@@ -32,20 +32,23 @@ def cellContribution (Tval : ℚ) (Pf : ℕ → ℚ) (q k m A B C D : ℕ) : ℚ
     Tval * assignFee (Pf (assignCount A B C i j)) B C D i j h (freeSlots q k m (assignCount A B C i j))
 
 theorem cellContribution_nonneg {Tval : ℚ} {Pf : ℕ → ℚ} (hT : 0 ≤ Tval) (hP : ∀ f, 0 ≤ Pf f)
-    (q k m A B C D : ℕ) : 0 ≤ cellContribution Tval Pf q k m A B C D :=
-  sum_nonneg fun _ _ => sum_nonneg fun _ _ => sum_nonneg fun _ _ =>
+    (q k m A B C D : ℕ) : 0 ≤ cellContribution Tval Pf q k m A B C D := by
+  unfold cellContribution
+  exact sum_nonneg fun _ _ => sum_nonneg fun _ _ => sum_nonneg fun _ _ =>
     mul_nonneg hT (assignFee_nonneg (hP _) _ _ _ _ _ _ _)
 
 theorem cellContribution_mono_P {Tval : ℚ} {Pf Pf' : ℕ → ℚ} (hT : 0 ≤ Tval) (h : ∀ f, Pf f ≤ Pf' f)
     (q k m A B C D : ℕ) :
-    cellContribution Tval Pf q k m A B C D ≤ cellContribution Tval Pf' q k m A B C D :=
-  sum_le_sum fun _ _ => sum_le_sum fun _ _ => sum_le_sum fun _ _ =>
+    cellContribution Tval Pf q k m A B C D ≤ cellContribution Tval Pf' q k m A B C D := by
+  unfold cellContribution
+  exact sum_le_sum fun _ _ => sum_le_sum fun _ _ => sum_le_sum fun _ _ =>
     mul_le_mul_of_nonneg_left (assignFee_mono (h _) _ _ _ _ _ _ _) hT
 
 theorem cellContribution_mono_T {Tval Tval' : ℚ} {Pf : ℕ → ℚ} (hP : ∀ f, 0 ≤ Pf f) (h : Tval ≤ Tval')
     (q k m A B C D : ℕ) :
-    cellContribution Tval Pf q k m A B C D ≤ cellContribution Tval' Pf q k m A B C D :=
-  sum_le_sum fun _ _ => sum_le_sum fun _ _ => sum_le_sum fun _ _ =>
+    cellContribution Tval Pf q k m A B C D ≤ cellContribution Tval' Pf q k m A B C D := by
+  unfold cellContribution
+  exact sum_le_sum fun _ _ => sum_le_sum fun _ _ => sum_le_sum fun _ _ =>
     mul_le_mul_of_nonneg_right h (assignFee_nonneg (hP _) _ _ _ _ _ _ _)
 
 theorem cellContribution_zero (Pf : ℕ → ℚ) (q k m A B C D : ℕ) :
