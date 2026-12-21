@@ -132,6 +132,42 @@ theorem step_le_classWeight {β : Type} [DecidableEq β]
   exact List.sum_le_sum fun d hd =>
     mul_le_mul_of_nonneg_left (coverNext d hd).2 (amount_nn _ _ _ _ _ _)
 
+/-- Rational mass of the initial centre counts mapped to one class. -/
+def initialClassWeight {β : Type} [DecidableEq β] (r : Row)
+    (classify : State → β) (h : β) : ℚ :=
+  ((List.range (r.lanes+1)).map fun k =>
+    if classify ⟨k,k,false,0,0,{}⟩ = h then
+      (r.lanes.choose k : ℚ) * ((r.width-1 : ℕ) : ℚ)^(r.lanes-k) / (r.width : ℚ)^r.lanes
+    else 0).sum
+
+theorem root_le_coarseValue {β : Type} [DecidableEq β] (H : Finset β)
+    (r : Row) (classify : State → β) (f : State → ℚ) (m : β → ℚ)
+    (E : β → (State → ℚ) → ℚ)
+    (he : ∀ h ∈ H, 0 ≤ E h f)
+    (coverStart : ∀ k ≤ r.lanes,
+      let s : State := ⟨k,k,false,0,0,{}⟩
+      classify s ∈ H ∧ f s ≤ E (classify s) f)
+    (bound : ∀ h ∈ H, initialClassWeight r classify h ≤ m h) :
+    root r f ≤ coarseValue H m E f := by
+  let s := fun k : ℕ => (⟨k,k,false,0,0,{}⟩ : State)
+  let a := fun k : ℕ =>
+    (r.lanes.choose k : ℚ) * ((r.width-1 : ℕ) : ℚ)^(r.lanes-k) / (r.width : ℚ)^r.lanes
+  let c := fun k => classify (s k)
+  have hk : ∀ k ∈ List.range (r.lanes+1), k ≤ r.lanes :=
+    fun k h => Nat.le_of_lt_succ (List.mem_range.mp h)
+  unfold root coarseValue
+  refine le_trans ?_ (sum_le_sum (s := H) fun h hh =>
+    mul_le_mul_of_nonneg_right (bound h hh) (he h hh))
+  refine le_trans ?_ (sum_by_destination H a c (fun h => E h f) (List.range (r.lanes+1))
+    (fun k h => (coverStart k (hk k h)).1)).le
+  have ha : ∀ k, 0 ≤ a k := by
+    intro k
+    unfold a
+    positivity
+  exact List.sum_le_sum fun k h => mul_le_mul_of_nonneg_left (coverStart k (hk k h)).2 (ha k)
+
+#print axioms root_le_coarseValue
+
 #print axioms step_le_classWeight
 
 #print axioms coarseValue_push
