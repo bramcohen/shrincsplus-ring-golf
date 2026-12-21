@@ -22,8 +22,29 @@ def addParcel (p : Parcel) : List (List Parcel) → List (List Parcel)
     if parcelKey p = parcelKey q then (p :: q :: qs) :: rest
     else [p] :: (q :: qs) :: rest
 
+-- Structural recursion keeps grouping reducible in kernel checks.
+def parcelRadix : ℕ → List Parcel → List Parcel
+  | 0, xs => xs
+  | _+1, [] => []
+  | _+1, [p] => [p]
+  | n+1, p :: q :: tail =>
+    let xs := p :: q :: tail
+    let test := fun x => (parcelKey x).testBit n
+    parcelRadix n (xs.filter test) ++ parcelRadix n (xs.filter fun x => !test x)
+
+theorem parcelRadixPerm (n : ℕ) (xs : List Parcel) : (parcelRadix n xs).Perm xs := by
+  induction n generalizing xs with
+  | zero => rfl
+  | succ n ih =>
+    match xs with
+    | [] => rfl
+    | [_] => rfl
+    | p :: q :: tail =>
+      rw [parcelRadix]
+      exact ((ih _).append (ih _)).trans (List.filter_append_perm _ _)
+
 def groupParcels (xs : List Parcel) :=
-  (xs.mergeSort (fun p q => parcelKey p ≤ parcelKey q)).foldr addParcel []
+  (parcelRadix 22 xs).foldr addParcel []
 
 theorem flattenAddParcel (p : Parcel) (ys : List (List Parcel)) :
     (addParcel p ys).flatten = p :: ys.flatten := by
@@ -42,7 +63,7 @@ theorem flattenParcels (xs : List Parcel) :
 
 theorem groupPerm (xs : List Parcel) : (groupParcels xs).flatten.Perm xs := by
   rw [groupParcels,flattenParcels]
-  exact List.mergeSort_perm _ _
+  exact parcelRadixPerm _ _
 
 #print axioms groupPerm
 end LoadFamily
