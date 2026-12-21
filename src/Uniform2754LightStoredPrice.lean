@@ -61,5 +61,28 @@ theorem terminal_of_stored (q : ℕ) (p : Menu) (data : ℕ → ℕ) (hm : Menu7
 
 #print axioms terminal_of_stored
 
+/-- The terminal table shortens only the intercepts. Both tables
+of an earlier stage retain all 256 bits of every coefficient. -/
+def terminalMenuCheck (p : Menu) (data : ℕ → ℕ) : Bool :=
+  (List.range 6).all fun g => (List.range 68).all fun j =>
+    menuField data g j == (if j < 4 then p g j else p g j / 2^68)
+
+def pairedMenuCheck (q : ℕ) (p next : Menu) (data : ℕ → ℕ) : Bool :=
+  (List.range 6).all fun g => (List.range 68).all fun j =>
+    (data (48*(q+1)+g) / 2^(256*j) % 2^256 == p g j) &&
+    (data (48*(q+1)+6+g) / 2^(256*j) % 2^256 == next g j)
+
+theorem terminalMenuCheck_iff (p : Menu) (data : ℕ → ℕ) :
+    terminalMenuCheck p data = true ↔ Menu7 p data := by
+  simp only [terminalMenuCheck, menuField, List.all_eq_true, List.mem_range, beq_iff_eq, Menu7]
+
+theorem pairedMenuCheck_iff (q : ℕ) (p next : Menu) (data : ℕ → ℕ) :
+    pairedMenuCheck q p next data = true ↔ MenuPair q p next data := by
+  simp only [pairedMenuCheck, List.all_eq_true, List.mem_range, Bool.and_eq_true, beq_iff_eq,
+    MenuPair]
+
+#print axioms terminalMenuCheck_iff
+#print axioms pairedMenuCheck_iff
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
