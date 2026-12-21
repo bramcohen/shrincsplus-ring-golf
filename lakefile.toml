@@ -7756,6 +7756,8 @@ globs = [
   "Uniform2754IncompleteD1JumpLeaf",
   "Uniform2754IncompleteD1JumpMasks",
   "Uniform2754IncompleteD1JumpPass",
+  "Uniform2754IncompleteD1JumpRoom",
+  "Uniform2754IncompleteD1JumpRun",
   "Uniform2754IncompleteD1JumpState",
   "Uniform2754IncompleteD1JumpTable",
   "Uniform2754IncompleteD1JumpUnits",
