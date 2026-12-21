@@ -57,7 +57,7 @@ theorem fourFast_div (R : ℕ) (i : Fin 3) (q : ℕ) (h j : Bool) (w : Window) :
   · rw [if_pos hc, rowScale R q w.k (x%(q+1)) (x/(q+1)) _ _ (by omega)]
     unfold rowWeight
     simp only [if_pos hc]
-    rfl
+    try rfl
   · rw [if_neg hc]
     unfold rowWeight
     simp [hc]
