@@ -230,4 +230,55 @@ theorem profile_packed (B u : ℕ) (w : Window) (ty : w.ty ≤ 3) (tz : w.tz ≤
   ac_rfl
 
 #print axioms profile_packed
+
+/-- Any implementation satisfying the packed step equation can process a
+run of identical slots with the natural-number recursor. -/
+theorem repeat_eq (B : ℕ) (update : ℕ → ℕ → ℕ → ℕ)
+    (hu : ∀ v a b, update v a b = step B v a b) (xs : Rates) (a b n : ℕ) :
+    Nat.rec (motive := fun _ => ℕ) (packed B xs) (fun _ v => update v a b) n =
+      packed B (List.replicate n (a,b) ++ xs) := by
+  simp only [hu]
+  exact packed_repeat B a b n xs
+
+theorem plain_eq (B : ℕ) (update : ℕ → ℕ → ℕ → ℕ)
+    (hu : ∀ v a b, update v a b = step B v a b) (y z free : ℕ) :
+    Nat.rec (motive := fun _ => ℕ)
+      (Nat.rec (motive := fun _ => ℕ)
+        (Nat.rec (motive := fun _ => ℕ) 1 (fun _ v => update v 0 2) y)
+        (fun _ v => update v 2 2) z)
+      (fun _ v => update v 1 1) free =
+      packed B (List.replicate free (1,1) ++
+        (List.replicate z (2,2) ++ List.replicate y (0,2))) := by
+  have firstRun := repeat_eq B update hu [] 0 2 y
+  simp only [packed, List.append_nil] at firstRun
+  rw [firstRun, repeat_eq B update hu, repeat_eq B update hu]
+
+theorem extras_eq (B : ℕ) (update : ℕ → ℕ → ℕ → ℕ)
+    (hu : ∀ v a b, update v a b = step B v a b) (xs : Rates)
+    (n t : ℕ) (mid top : ℕ × ℕ) :
+    (if n = 0 ∨ t = 0 then packed B xs
+     else if t = 1 then update (packed B xs) mid.1 mid.2
+     else if t = 2 ∧ 1 < n then
+       update (update (packed B xs) top.1 top.2) mid.1 mid.2
+     else update (packed B xs) top.1 top.2) =
+      packed B (extras n t mid top ++ xs) := by
+  obtain ⟨a,b⟩ := mid
+  obtain ⟨c,d⟩ := top
+  unfold extras
+  split_ifs <;> simp only [hu, List.nil_append, List.cons_append, packed]
+
+theorem profile_encode (u : ℕ) (w : Window) (size : w.k+w.x+w.y+w.z ≤ 16)
+    (ty : w.ty ≤ 3) (tz : w.tz ≤ 3) (hy : w.y = 0 → w.ty = 0) (hz : w.z = 0 → w.tz = 0) :
+    packed (2^352) (profileRates (16-w.k-w.x) w.y w.z w.ty w.tz) =
+      encode (2^352) 81 (lanes (rates (groups w u 6 16))) := by
+  rw [profile_packed _ u w ty tz hy hz]
+  apply encode_q16 w u size
+  · intro h
+    simp [erased, eraseThree, hy h]
+  · intro h
+    simp [erased, eraseThree, hz h]
+
+#print axioms plain_eq
+#print axioms extras_eq
+#print axioms profile_encode
 end Uniform2754.LightSlotGrid
