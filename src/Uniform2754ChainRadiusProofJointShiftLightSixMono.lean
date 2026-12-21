@@ -72,6 +72,29 @@ theorem taggedCount_of_reduced (u b q : ℕ) (F G : CountFee) (hm : MonoRun u b 
   exact (hm h _ ht rfl).trans (ext k (min y.val 2) (min_le_right _ _) (by omega) h)
 
 #print axioms taggedCount_of_reduced
+
+/-- UNTESTED.  `MonoRun` from coefficientwise dominance of the incoming word by the reduced window's
+incoming word (the form checked numerically): the run cost depends on the window only through
+`k`, the cutoff `k + x + n <= q` (weaker for `x = 0`) and the incoming word. -/
+theorem monoRun_of_incoming (u b q : ℕ) (F : CountFee)
+    (hI : ∀ w : Window, tagged q w → w.tx = 0 →
+      ∀ r, incomingWord u b q w r ≤ incomingWord u b q (reduce q w) r) :
+    MonoRun u b q F := by
+  intro h w hw htx
+  unfold countRun
+  rw [sumTo_eq, sumTo_eq]
+  refine sum_le_sum fun n _ => ?_
+  unfold lineCost
+  by_cases hc : w.k+w.x+n ≤ q
+  · have hc' : (reduce q w).k+(reduce q w).x+n ≤ q := by simp only [reduce]; omega
+    rw [if_pos hc, if_pos hc']
+    refine Nat.mul_le_mul_left _ ?_
+    rw [sumTo_eq, sumTo_eq]
+    exact sum_le_sum fun e _ => Nat.mul_le_mul_right _ (hI w hw htx _)
+  · rw [if_neg hc]
+    exact Nat.zero_le _
+
+#print axioms monoRun_of_incoming
 end Six
 end Later
 end Reuse
