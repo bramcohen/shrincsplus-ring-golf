@@ -1,4 +1,5 @@
 import Uniform2754OrderedCoverage
+import Uniform2754OrderedMenuOfCoverage
 /-!
 UNTESTED (not built by the author), and it may FAIL: this is the evaluation of `Coverage` on the archived table.
 If it fails, the table does not project every cell with load 54..73 at dates 27..32, and the ordered menu needs a

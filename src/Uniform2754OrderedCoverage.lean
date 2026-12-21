@@ -1,5 +1,4 @@
 import Uniform2754WorkerPriceBridge
-import Uniform2754OrderedMenu
 /-!
 UNTESTED (not built by the author).
 
@@ -15,9 +14,7 @@ block this module).
 * `unprojected_load_le_53`: under `Coverage`, an unprojected cell at date `j + 1 <= 32` with `e + 1 < cutOf k` has
   `e + 1 <= 53`.  Together with `fineDest` (`e + 1 <= 73` for active `q`) this is the load side of the menu.
 
-* `SizeCoverage`: the size side.  The ordered menu allows `m + 3 <= 10` before date 33 and `m + 3 <= 8` at date 33,
-  so the oversize classes (`m = 8` at `j = 26..31`; `m = 6, 7, 8` at `j = 32`) must be projected for every load
-  `29 <= n < 78` (`n < cutOf k` at `j <= 31`, the `fineDest` range); `unprojected_size_le` is the consequence.
+The size side (`SizeCoverage`) lives in `OrderedMenuOfCoverage`, stated over the actual `AtBy` destinations.
 
 Consumer: the `menu` hypothesis of `OrderedEndpointPriced.endpointPriced_of_ordered_price` for `j = 26..31`.
 
@@ -54,42 +51,7 @@ theorem unprojected_load_le_53 (hC : Coverage) {k : Fin 3} {e j : ℕ} {m : Fin 
   by_contra hn
   exact hu (projB_proj (hC k j hj hj' (e + 1) hc (by omega) m))
 
-def SizeCoverage : Prop :=
-  ∀ k : Fin 3, ∀ n < 78, 29 ≤ n →
-    (∀ j < 32, 26 ≤ j → n < cutOf k → projB k n j (8 : Fin 9) = true) ∧
-    (∀ m : Fin 9, 6 ≤ m.val → projB k n 32 m = true)
-
-instance : Decidable SizeCoverage := by unfold SizeCoverage; infer_instance
-
-theorem unprojected_size_le (hS : SizeCoverage) {k : Fin 3} {e j : ℕ} {m : Fin 9}
-    (hj : j < 33) (hj26 : 26 ≤ j) (hn : 29 ≤ e + 1) (hn' : e + 1 < 78)
-    (hn'' : j < 32 → e + 1 < cutOf k) (hu : ¬ proj k (e + 1) j m) :
-    m.val + 3 ≤ Uniform2754.OrderedMenu.maxSize (j + 1) := by
-  obtain ⟨h1, h2⟩ := hS k (e + 1) hn' hn
-  by_cases hj32 : j < 32
-  · have e1 : Uniform2754.OrderedMenu.maxSize (j + 1) = 10 := by
-      unfold Uniform2754.OrderedMenu.maxSize
-      rw [if_pos (by omega)]
-    by_contra hc
-    rw [e1] at hc
-    have hm : m = (8 : Fin 9) := by
-      apply Fin.ext
-      have := m.isLt
-      show m.val = 8
-      omega
-    subst hm
-    exact hu (projB_proj (h1 j hj32 hj26 (hn'' hj32)))
-  · have hj' : j = 32 := by omega
-    subst hj'
-    have e2 : Uniform2754.OrderedMenu.maxSize (32 + 1) = 8 := by
-      unfold Uniform2754.OrderedMenu.maxSize
-      rw [if_neg (by omega), if_pos (by omega)]
-    by_contra hc
-    rw [e2] at hc
-    exact hu (projB_proj (h2 m (by omega)))
-
 #print axioms projB_proj
 #print axioms unprojected_load_le_53
-#print axioms unprojected_size_le
 
 end Uniform2754.PriceBridge

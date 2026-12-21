@@ -54,8 +54,11 @@ theorem le_cellsSum_of_mem {S : Finset (ℕ × ℕ × ℕ × ℕ)} {T : ℕ → 
     cellContribution (T x.1 x.2.1 x.2.2.1 x.2.2.2) Pf q k m x.1 x.2.1 x.2.2.1 x.2.2.2
       ≤ cellsSum S T Pf q k m := by
   unfold cellsSum
-  exact single_le_sum (f := fun x => cellContribution (T x.1 x.2.1 x.2.2.1 x.2.2.2) Pf q k m x.1 x.2.1 x.2.2.1 x.2.2.2)
-    (fun x _ => cellContribution_nonneg (hT _ _ _ _) hP _ _ _ _ _ _ _) hx
+  let F (y : ℕ × ℕ × ℕ × ℕ) := cellContribution (T y.1 y.2.1 y.2.2.1 y.2.2.2)
+    Pf q k m y.1 y.2.1 y.2.2.1 y.2.2.2
+  have pos (y : ℕ × ℕ × ℕ × ℕ) (_ : y ∈ S) : 0 ≤ F y :=
+    cellContribution_nonneg (hT y.1 y.2.1 y.2.2.1 y.2.2.2) hP q k m y.1 y.2.1 y.2.2.1 y.2.2.2
+  exact single_le_sum (f := F) pos hx
 
 theorem le_shapesSum_of_mem {σ : Type*} {Sh : Finset σ} {S : σ → Finset (ℕ × ℕ × ℕ × ℕ)}
     {T : σ → ℕ → ℕ → ℕ → ℕ → ℚ} {Pf : σ → ℕ → ℚ}

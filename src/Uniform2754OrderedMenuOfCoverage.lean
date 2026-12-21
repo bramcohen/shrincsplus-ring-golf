@@ -17,6 +17,21 @@ Consumer: closes `menu` once `OrderedCoverageCheck` (`coverage_holds`, `size_cov
 
 No `sorry`.
 -/
+namespace Uniform2754.PriceBridge
+open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
+
+/-- The size side, over the actual `AtBy` destinations (w5: all fine rows contain size 11, all `j = 32` rows are
+exactly `[9, 10, 11]`): the oversize classes are projected at the loads that cells really have. -/
+def SizeCoverage : Prop :=
+  ∀ k : Fin 3, ∀ i < 98, Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Active k (i + 1) →
+    (∀ j < 32, 26 ≤ j → projB k (fineDest k (i + 1) + 1) j (8 : Fin 9) = true) ∧
+    (∀ m : Fin 9, 6 ≤ m.val →
+      projB k (Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.dest k (i + 1) + 1) 32 m = true)
+
+instance : Decidable SizeCoverage := by unfold SizeCoverage; infer_instance
+
+end Uniform2754.PriceBridge
+
 namespace Uniform2754.OrderedMenu
 open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
 open Uniform2754.PriceBridge
@@ -44,6 +59,41 @@ theorem cell_range {k : Fin 3} {e j : ℕ} {m : Fin 9} (h : Link.Cell k e j m) :
       (k := k) (e := e) ⟨i, hi, act, hd⟩
     exact ⟨r.1, r.2, fun hj => by omega⟩
 
+theorem unprojected_size_le (hS : SizeCoverage) {k : Fin 3} {e j : ℕ} {m : Fin 9}
+    (h : Link.Cell k e j m) (hu : ¬ proj k (e + 1) j m) : m.val + 3 ≤ maxSize (j + 1) := by
+  obtain ⟨h1, hm⟩ := h
+  rcases h1 with ⟨⟨i, hi, act, hd⟩, a, b⟩ | ⟨⟨i, hi, act, hd⟩, a, b⟩
+  · have e1 : maxSize (j + 1) = 10 := by
+      unfold maxSize
+      rw [if_pos (by omega)]
+    by_contra hc
+    rw [e1] at hc
+    have hm8 : m = (8 : Fin 9) := by
+      apply Fin.ext
+      have := m.isLt
+      show m.val = 8
+      omega
+    subst hm8
+    have g := (hS k i hi act).1 j (by omega) a
+    rw [hd] at g
+    exact hu (projB_proj g)
+  · by_cases hj : 33 ≤ j
+    · have e3 : maxSize (j + 1) = 6 := by
+        unfold maxSize
+        rw [if_neg (by omega), if_neg (by omega)]
+      rw [e3]
+      omega
+    · have hj' : j = 32 := by omega
+      subst hj'
+      have e2 : maxSize (32 + 1) = 8 := by
+        unfold maxSize
+        rw [if_neg (by omega), if_pos (by omega)]
+      by_contra hc
+      rw [e2] at hc
+      have g := (hS k i hi act).2 m (by omega)
+      rw [hd] at g
+      exact hu (projB_proj g)
+
 theorem menu_of_coverage (hC : Coverage) (hS : SizeCoverage) {k : Fin 3} {e j : ℕ} {m : Fin 9}
     (h : Link.Cell k e j m) (hu : ¬ proj k (e + 1) j m) :
     orderedMenu (j + 1) (m.val + 3) (e + 1) := by
@@ -51,7 +101,7 @@ theorem menu_of_coverage (hC : Coverage) (hS : SizeCoverage) {k : Fin 3} {e j : 
   obtain ⟨a, b, _⟩ := cell_bounds h
   by_cases hj : 33 ≤ j
   · exact orderedMenu_of_link_cell_dates34_36 h hj
-  · have hs := unprojected_size_le hS (by omega) a hr1 (by omega) hr3 hu
+  · have hs := unprojected_size_le hS h hu
     by_cases hj32 : j < 32
     · have hl := unprojected_load_le_53 hC hj32 a (hr3 hj32) hu
       have e1 : maxLoad (j + 1) = 53 := by
