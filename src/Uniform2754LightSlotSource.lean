@@ -155,7 +155,8 @@ theorem kept_packed_cost (q cut u b Z : ℕ) (w : Window) (h : Bool)
   rw [sliced_bill, billAt_eq _ _ _ _ _ _ _ _ hc n hnq, mul_sum, mul_sum]
   refine sum_le_sum fun e he => ?_
   have he' := Nat.le_of_lt_succ (mem_range.mp he)
-  rw [table_entry q _ hc n hnq e he', _root_.Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.RefinedGate.ArrivalExpansion.entry, incomingWord_expansion, weightAt]
+  rw [table_entry q _ hc n hnq e he', _root_.Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.RefinedGate.ArrivalExpansion.entry,
+    ← incomingWord_expansion u b q w, weightAt]
   split
   · rename_i ok
     have p := Nat.mul_le_mul (runs_normalize u b q n e (run n e) w hnq hd (hr n lo ok e he'))
