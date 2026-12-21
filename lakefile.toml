@@ -9323,6 +9323,7 @@ globs = [
   "Uniform2754OrderedSeenRows",
   "Uniform2754OrderedShapeInvoice",
   "Uniform2754OrderedShapesSum",
+  "Uniform2754OrderedShiftFuture",
   "Uniform2754OrderedShortClass",
   "Uniform2754OrderedShortMenu",
   "Uniform2754OrderedSingle",
