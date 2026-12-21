@@ -3185,6 +3185,8 @@ globs = [
   "Uniform2754ChainLateProofDpSchedule",
   "Uniform2754ChainLateProofDpSeed",
   "Uniform2754ChainLateProofDpShape",
+  "Uniform2754ChainLateProofDpSharedCharge",
+  "Uniform2754ChainLateProofDpSharedTotal",
   "Uniform2754ChainLateProofDpSiteTurn",
   "Uniform2754ChainLateProofDpSlice",
   "Uniform2754ChainLateProofDpSliceOffer",

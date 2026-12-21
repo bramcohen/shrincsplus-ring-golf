@@ -4,6 +4,22 @@ Small inputs that the generators in `../generators/` read, or that the provenanc
 modules in `../src/` cite. No Lean module reads any file at elaboration time: every table is
 inlined in the `.lean` sources, so these files are only needed to regenerate or re-audit them.
 
+## Weighted projection receipts
+
+Run `python3 -B generators/Uniform2754ChainLateProofDpSharedRows.py SharedPrices.txt OUTPUT`
+alongside the shared late weighted plans. Use an external output directory.
+The optional `--pilot` selects date 32 and width 64 for both generators.
+
+The price file has 447 whitespace-separated records of eleven decimal
+integers. Each gives the date, width index, load, plan load, three factor
+numerators over 4096, the numerator and positive denominator of the
+profile envelope scaled by `2048^load`, the initial ceiling in units of
+`2^-256`, and the allocated ticks. Lean checks the tariff inequalities
+in 24 modules and combines them with the 50 plan modules. The aggregate
+module `Uniform2754ChainLateProofDpSharedRows` checks key coverage and the
+sum of ticks. Its theorem `Rows.weightedProjection` bounds the projected
+component used by `Rows.pooledFit`.
+
 ## Included (each under 2 MiB)
 
 | File | Bytes |
