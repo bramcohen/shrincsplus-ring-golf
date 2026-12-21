@@ -560,6 +560,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1RouteBound](../src/Uniform2754IncompleteD1RouteBound.lean) uses a shared table of route groups to bound all degrees of a row. The group charges may include release fees. Each entry requires both a mass bound and a comparison with the decoded fees.
 
+[D1Rebate](../src/Uniform2754IncompleteD1Rebate.lean) bounds the decoded cost using the actual prior fees of unreimbursed releases. For a rebate set contained in the recent window the remaining profile has rates 1, 2 and 8 determined by the recent and rebate counts.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
