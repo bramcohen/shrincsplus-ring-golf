@@ -46,8 +46,12 @@ theorem slotDot_eq (u b q n : ℕ) (w : Window) (f : ℕ → ℕ) :
   let P := arrivalPoly w u b q * dotPoly q n f
   let R := 1 + Paired.Duty.RefinedGate.integerBlock w u b q 1 1 * sumTo f (n+1)
   have big : P.eval 1 < R := by
-    simp only [P, eval_mul, arrivalEval, dot_eval, one_pow, mul_one, R]
-    omega
+    have fw : (dotPoly q n f).eval 1 = sumTo f (n+1) := by
+      rw [dot_eval]
+      simp only [one_pow, mul_one]
+    unfold P R
+    rw [eval_mul, arrivalEval, one_pow, fw, Nat.add_comm 1]
+    exact Nat.lt_succ_self _
   have mass (E L : ℕ) :
       slotMass (q-w.k-w.x-w.y-w.z) w.y w.z w.ty w.tz (num u b) (den u b / 4096) E L =
         Paired.Duty.RefinedGate.integerBlock w u b q E L := by
