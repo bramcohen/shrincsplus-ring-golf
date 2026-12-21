@@ -12214,6 +12214,7 @@ globs = [
   "Uniform2754TransportWire",
   "Uniform2754TransportWitness",
   "Uniform2754Weighted",
+  "Uniform2754WorkerBookedCovers",
   "Uniform2754WorkerClassEightWide",
   "Uniform2754WorkerClassEightWideBridge",
   "Uniform2754WorkerClassEightWideDigits",
