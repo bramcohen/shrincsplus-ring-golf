@@ -8941,6 +8941,7 @@ globs = [
   "Uniform2754OrderedSumLift",
   "Uniform2754OrderedTerminalFee",
   "Uniform2754OrderedUnionBound",
+  "Uniform2754OrderedViews",
   "Uniform2754Ordinary",
   "Uniform2754OrdinaryComputed",
   "Uniform2754OrdinaryCreditBoth",
