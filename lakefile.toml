@@ -8794,6 +8794,7 @@ globs = [
   "Uniform2754OrderedLaneFee",
   "Uniform2754OrderedLoadIndex",
   "Uniform2754OrderedMenu",
+  "Uniform2754OrderedMenuCheck",
   "Uniform2754OrderedOccurrenceUnion",
   "Uniform2754OrderedOmission",
   "Uniform2754OrderedPrice",
