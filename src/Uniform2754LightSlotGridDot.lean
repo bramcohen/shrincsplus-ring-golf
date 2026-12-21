@@ -217,19 +217,6 @@ theorem band_le_two_sum (M A : ℕ) (xs : ℕ → Rates) (ha : ∀ m < M, (∑ i
     unfold f a
     split <;> first | exact le_rfl | exact Nat.zero_le _
 
-theorem band_le_two (M A : ℕ) (xs : ℕ → Rates) (ha : ∀ m < M, mass (xs m) ≤ A)
-    (r : ℕ) : arrivalBand (runDigits M (fun i => lanes (xs i))) r ≤ A+A :=
-  band_le_two_sum M A xs (fun m hm => (sum_lanes_le (xs m)).trans (ha m hm)) r
-
-theorem guard_of_mass (M A C : ℕ) (xs : ℕ → Rates) (c : ℕ → ℕ)
-    (hc : ∀ i, 81 ≤ i → c i = 0) (bound : ∀ i < 81, c i ≤ C)
-    (ha : ∀ m < M, mass (xs m) ≤ A) (budget : C * (A+A) < 2^351) (r : ℕ) :
-    conv c (runDigits M (fun i => lanes (xs i))) r < 2^351 := by
-  exact conv_lt_guard c _ C 351 hc bound
-    (fun j => (Nat.mul_le_mul_left C (band_le_two M A xs ha j)).trans_lt budget) r
-
-#print axioms guard_of_mass
-
 open Finset
 
 def rowMass (xs : Rates) (n : ℕ) := ∑ e ∈ range (n+1), table xs n e
@@ -325,12 +312,12 @@ private theorem extra_count (n t : ℕ) (mid top : ℕ × ℕ) (ht : t ≤ 3) :
 theorem profile_scaled (N y z ty tz : ℕ) (hty : ty ≤ 3) (htz : tz ≤ 3)
     (size : y+z ≤ N) :
     scaledMass (profileRates N y z ty tz) ≤ 6 * 8^N := by
-  have yellow : scaledMass (extras y ty (0,4) (8,8)) ≤
-      3 * 8^(extras y ty (0,4) (8,8)).length := by
+  have yellow : 2 * scaledMass (extras y ty (0,4) (8,8)) ≤
+      5 * 8^(extras y ty (0,4) (8,8)).length := by
     unfold extras
     split_ifs <;> decide
-  have blue : scaledMass (extras z tz (4,2) (8,2)) ≤
-      2 * 8^(extras z tz (4,2) (8,2)).length := by
+  have blue : 5 * scaledMass (extras z tz (4,2) (8,2)) ≤
+      12 * 8^(extras z tz (4,2) (8,2)).length := by
     unfold extras
     split_ifs <;> decide
   have len : (extras z tz (4,2) (8,2)).length +
@@ -339,10 +326,12 @@ theorem profile_scaled (N y z ty tz : ℕ) (hty : ty ≤ 3) (htz : tz ≤ 3)
     have hz := extra_count z tz (4,2) (8,2) htz
     omega
   simp only [profileRates, scaled_append]
-  refine le_trans (Nat.mul_le_mul blue (Nat.mul_le_mul yellow
+  apply Nat.le_of_mul_le_mul_left _ (by decide : 0 < (10:ℕ))
+  refine le_trans (le_of_eq ?_) (le_trans (Nat.mul_le_mul blue (Nat.mul_le_mul yellow
     (Nat.mul_le_mul (scaled_plain (N-y-z) 1 1 (by decide))
       (Nat.mul_le_mul (scaled_plain (plainCount z tz) 2 2 (by decide))
-        (scaled_plain (plainCount y ty) 0 2 (by decide)))))) ?_
+        (scaled_plain (plainCount y ty) 0 2 (by decide)))))) ?_)
+  · ring
   have hp := congrArg (fun i => (8:ℕ)^i) len
   simp only [pow_add] at hp
   rw [← hp]
@@ -362,7 +351,7 @@ theorem profile_prefix (N y z ty tz : ℕ) (hty : ty ≤ 3) (htz : tz ≤ 3)
   rw [profile_length N y z ty tz hty htz size] at h
   apply Nat.le_of_mul_le_mul_left _ (by positivity : 0 < (4:ℕ)^N)
   refine h.trans ((Nat.mul_le_mul_left _ (profile_scaled N y z ty tz hty htz size)).trans ?_)
-  have fac : (8:ℕ)^N = 4^N * 2^N := by rw [← mul_pow]
+  have fac : (8:ℕ)^N = 4^N * 2^N := by rw [← mul_pow, show (4:ℕ)*2 = 8 by decide]
   rw [fac]
   have two := Nat.pow_le_pow_right (by decide : 0 < 2) small
   calc
@@ -394,6 +383,41 @@ theorem lanes_prefix (xs : Rates) : (∑ i ∈ range 81, lanes xs i) = prefixMas
       have h : ¬ e < n+1 := fun lt => outside (mem_range.mpr lt)
       change lanes xs (9*n+e) = 0
       rw [cell e (mem_range.mp he), if_neg (by omega)]
+
+private theorem prefix_le_mass (xs : Rates) (d : ℕ) : prefixMass xs d ≤ mass xs := by
+  induction xs generalizing d with
+  | nil =>
+    unfold prefixMass
+    rw [sum_range_succ', row_zero]
+    simp [rowMass, table, mass]
+  | cons x xs ih =>
+    obtain ⟨a,b⟩ := x
+    have step : mass ((a,b)::xs) = mass xs + (a+b)*mass xs := by rw [mass]; ring
+    rw [step]
+    cases d with
+    | zero =>
+      have p0 (ys : Rates) : prefixMass ys 0 = 1 := by simp [prefixMass, row_zero]
+      have h := ih 0
+      rw [p0] at h
+      rw [p0]
+      exact h.trans (Nat.le_add_right _ _)
+    | succ d =>
+      rw [prefix_step]
+      exact Nat.add_le_add (ih (d+1)) (Nat.mul_le_mul_left _ (ih d))
+
+theorem band_le_two (M A : ℕ) (xs : ℕ → Rates) (ha : ∀ m < M, mass (xs m) ≤ A)
+    (r : ℕ) : arrivalBand (runDigits M (fun i => lanes (xs i))) r ≤ A+A :=
+  band_le_two_sum M A xs (fun m hm => (lanes_prefix (xs m)).le.trans
+    ((prefix_le_mass (xs m) 8).trans (ha m hm))) r
+
+theorem guard_of_mass (M A C : ℕ) (xs : ℕ → Rates) (c : ℕ → ℕ)
+    (hc : ∀ i, 81 ≤ i → c i = 0) (bound : ∀ i < 81, c i ≤ C)
+    (ha : ∀ m < M, mass (xs m) ≤ A) (budget : C * (A+A) < 2^351) (r : ℕ) :
+    conv c (runDigits M (fun i => lanes (xs i))) r < 2^351 := by
+  exact conv_lt_guard c _ C 351 hc bound
+    (fun j => (Nat.mul_le_mul_left C (band_le_two M A xs ha j)).trans_lt budget) r
+
+#print axioms guard_of_mass
 
 theorem profile_guard (M : ℕ) (xs : ℕ → Rates) (c : ℕ → ℕ)
     (hc : ∀ i, 81 ≤ i → c i = 0) (bound : ∀ i < 81, c i ≤ 999*6*2^300)
