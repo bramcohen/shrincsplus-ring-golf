@@ -17,6 +17,13 @@ theorem encode_congr (R n : Nat) (f g : Nat → Nat) (h : ∀ i, i < n → f i =
   unfold encode
   exact Finset.sum_congr rfl fun i hi => by rw [h i (Finset.mem_range.mp hi)]
 
+theorem encode_mul_const (R n c : Nat) (a : Nat → Nat) :
+    encode R n a * c = encode R n (fun i => a i * c) := by
+  rw [Nat.mul_comm]
+  have := enc_scale R n c a
+  rw [← this]
+  exact encode_congr R n _ _ fun i _ => Nat.mul_comm _ _
+
 theorem encode_zero_lanes (R n : Nat) : encode R n (fun _ => 0) = 0 := by
   simp [encode]
 
@@ -56,5 +63,6 @@ theorem splice (w l d u u' : Nat) (a r : Nat → Nat)
   simp only [Nat.zero_add, Nat.add_sub_cancel_left]
   ring
 
+#print axioms encode_mul_const
 #print axioms splice
 end Uniform2754.LightLaneSplice
