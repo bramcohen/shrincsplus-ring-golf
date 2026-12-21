@@ -135,6 +135,33 @@ theorem conv_lt_guard (c a : ℕ → ℕ) (C g : ℕ)
     conv c a r < 2^g :=
   (conv_le_band c a C hc bound r).trans_lt (budget r)
 
+theorem shifted_digit_at (L width g : ℕ) (hg : g < width)
+    (c a : ℕ → ℕ) (M m : ℕ) (hm : m < M)
+    (hc : ∀ i, L ≤ i → c i = 0) (ha : ∀ i, L*M ≤ i → a i = 0)
+    (h : ∀ r, conv c a r < 2^g) :
+    ((encode (2^width) L c * encode (2^width) (L*M) a) >>> (width*(L-1))) /
+      (2^(L*width))^m % 2^g = conv c a (L-1+L*m) := by
+  let B : ℕ := 2^width
+  have big (r : ℕ) : conv c a r < B :=
+    (h r).trans (Nat.pow_lt_pow_right (by decide : 1 < 2) hg)
+  have pos : 0 < B := by unfold B; positivity
+  have hmul := Nat.mul_le_mul_left L hm.le
+  have read := kronecker_digit B L (L*M) pos c a hc ha big (L-1+L*m) (by omega)
+  have digit (v i : ℕ) : unpack B v i = v / B^i % B := by
+    induction i generalizing v with
+    | zero => simp [unpack]
+    | succ i ih => rw [unpack, ih, Nat.div_div_eq_div_mul, pow_succ']
+  rw [digit] at read
+  have denom : (2:ℕ)^(width*(L-1)) * (2^(L*width))^m = B^(L-1+L*m) := by
+    rw [pow_add, pow_mul B L m]
+    unfold B
+    rw [← pow_mul (2:ℕ) width (L-1), ← pow_mul (2:ℕ) width L, Nat.mul_comm L width]
+  rw [Nat.shiftRight_eq_div_pow, Nat.div_div_eq_div_mul, denom,
+    ← Nat.mod_mod_of_dvd _ (show (2:ℕ)^g ∣ B from Nat.pow_dvd_pow 2 hg.le),
+    read, Nat.mod_eq_of_lt (h (L-1+L*m))]
+
+#print axioms shifted_digit_at
+
 /-- Read the selected product digit after discarding the first 80 lanes.
 The bound holds for all convolution entries, including cross terms. -/
 theorem shifted_digit (c a : ℕ → ℕ) (M m : ℕ) (hm : m < M)
@@ -142,22 +169,7 @@ theorem shifted_digit (c a : ℕ → ℕ) (M m : ℕ) (hm : m < M)
     (h : ∀ r, conv c a r < 2^351) :
     ((encode (2^352) 81 c * encode (2^352) (81*M) a) >>> (352*80)) /
       (2^(81*352))^m % 2^351 = conv c a (80+81*m) := by
-  let B : ℕ := 2^352
-  have big (r : ℕ) : conv c a r < B := (h r).trans (by unfold B; decide)
-  have pos : 0 < B := by unfold B; decide
-  have read := kronecker_digit B 81 (81*M) pos c a hc ha big (80+81*m) (by omega)
-  have digit (v i : ℕ) : unpack B v i = v / B^i % B := by
-    induction i generalizing v with
-    | zero => simp [unpack]
-    | succ i ih => rw [unpack, ih, Nat.div_div_eq_div_mul, pow_succ']
-  rw [digit] at read
-  have denom : (2:ℕ)^(352*80) * (2^(81*352))^m = B^(80+81*m) := by
-    rw [pow_add, pow_mul B 81 m]
-    unfold B
-    rw [← pow_mul (2:ℕ) 352 80, ← pow_mul (2:ℕ) 352 81, Nat.mul_comm 81 352]
-  rw [Nat.shiftRight_eq_div_pow, Nat.div_div_eq_div_mul, denom,
-    ← Nat.mod_mod_of_dvd _ (show (2:ℕ)^351 ∣ B from Nat.pow_dvd_pow 2 (by decide : 351 ≤ 352)),
-    read, Nat.mod_eq_of_lt (h (80+81*m))]
+  exact shifted_digit_at 81 352 351 (by decide) c a M m hm hc ha h
 
 #print axioms conv_lt_guard
 #print axioms shifted_digit
