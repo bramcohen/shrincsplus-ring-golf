@@ -1,0 +1,71 @@
+import Uniform2754LightLaneOps
+
+/-! UNTESTED. A balanced concatenation of profile words produces one
+radix encoding. Depth seven suffices for all 65 q16 profiles. -/
+namespace Uniform2754.LightSlotRuns
+open Alias29.Radix Uniform2754.LightLaneOps Finset
+set_option maxHeartbeats 1200000
+
+/-- Specify the leaves and the two-child join separately so that callers
+can use their own implementation of the tree. -/
+theorem tree_encode (width : ℕ) (f : ℕ → ℕ) (tree : ℕ → ℕ → ℕ → ℕ)
+    (empty : ∀ d j, tree d j 0 = 0)
+    (one : ∀ d j, tree d j 1 = f j)
+    (join : ∀ d j n, 1 < n → tree (d+1) j n =
+      tree d j (n/2) + (tree d (j+n/2) (n-n/2) <<< (width*(n/2))))
+    (d j n : ℕ) (hn : n ≤ 2^d) :
+    tree d j n = encode (2^width) n (fun i => f (j+i)) := by
+  induction d generalizing j n with
+  | zero =>
+    rw [pow_zero] at hn
+    interval_cases n <;> simp [empty, one, encode]
+  | succ d ih =>
+    by_cases small : n ≤ 1
+    · interval_cases n <;> simp [empty, one, encode]
+    rw [pow_succ] at hn
+    have splitEq := encode_split (2^width) (n/2) (n-n/2) (fun i => f (j+i))
+    rw [Nat.add_sub_of_le (by omega : n/2 ≤ n)] at splitEq
+    rw [join d j n (by omega), ih j (n/2) (by omega),
+      ih (j+n/2) (n-n/2) (by omega), Nat.shiftLeft_eq, pow_mul, splitEq]
+    simp only [Nat.add_assoc, Nat.mul_comm]
+
+theorem encode_blocks (B L M : ℕ) (hL : 0 < L) (a : ℕ → ℕ → ℕ) :
+    encode (B^L) M (fun m => encode B L (a m)) =
+      encode B (L*M) (fun i => a (i/L) (i%L)) := by
+  induction M with
+  | zero => simp [encode]
+  | succ M ih =>
+    have last : encode B L (fun i => a ((L*M+i)/L) ((L*M+i)%L)) =
+        encode B L (a M) := by
+      unfold encode
+      refine sum_congr rfl fun i hi => ?_
+      have h := mem_range.mp hi
+      rw [Nat.add_comm (L*M) i, Nat.add_mul_div_left _ _ hL, Nat.div_eq_of_lt h,
+        Nat.zero_add, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt h]
+    rw [Nat.mul_succ, encode_split B (L*M) L, last, ← ih]
+    unfold encode
+    rw [sum_range_succ, ← pow_mul B L M, Nat.mul_comm _ (B^(L*M))]
+
+def runDigits (M : ℕ) (a : ℕ → ℕ → ℕ) (i : ℕ) :=
+  if i < 81*M then a (i/81) (i%81) else 0
+
+theorem runDigits_zero (M : ℕ) (a : ℕ → ℕ → ℕ) (i : ℕ) (hi : 81*M ≤ i) :
+    runDigits M a i = 0 := by
+  rw [runDigits, if_neg (by omega)]
+
+theorem runs_encode (M : ℕ) (a : ℕ → ℕ → ℕ) (f : ℕ → ℕ)
+    (h : ∀ m < M, f m = encode (2^352) 81 (a m)) :
+    encode (2^(81*352)) M f = encode (2^352) (81*M) (runDigits M a) := by
+  have eq : encode (2^(81*352)) M f =
+      encode ((2^352)^81) M (fun m => encode (2^352) 81 (a m)) := by
+    rw [show (2:ℕ)^(81*352) = (2^352)^81 by rw [← pow_mul, Nat.mul_comm 81 352]]
+    unfold encode
+    exact sum_congr rfl fun m hm => by rw [h m (mem_range.mp hm)]
+  rw [eq, encode_blocks (2^352) 81 M (by decide) a]
+  unfold encode
+  exact sum_congr rfl fun i hi => by rw [runDigits, if_pos (mem_range.mp hi)]
+
+#print axioms tree_encode
+#print axioms encode_blocks
+#print axioms runs_encode
+end Uniform2754.LightSlotRuns
