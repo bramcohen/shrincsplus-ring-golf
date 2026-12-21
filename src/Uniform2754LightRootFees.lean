@@ -55,18 +55,37 @@ open Paired.RapidRank
 
 
 namespace Later
+/-- UNTESTED.  The start window of `origin l` is canonical when `l ≤ q`. -/
+theorem canon_origin (l q : ℕ) (h : l ≤ q) : canon (Paired.Duty.start (origin l)) q := by
+  show canon ⟨l,0,0,0,0,0,0⟩ q
+  dsimp only [canon, valid]
+  exact ⟨by omega, by decide, by decide, by decide, fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
+
+/-- UNTESTED.  The start window of a young marking of `allMarked q` is canonical (tags at most one and below
+their counts, `Sound`). -/
+theorem canon_start_young (q : ℕ) (y : Marked) (hy : y ∈ (allMarked q).image young) :
+    canon (Paired.Duty.start y) q := by
+  have hs := ((markedYoung q y).mp hy).1
+  rcases y with ⟨⟨k,x,y',z⟩,a,b,c⟩
+  show canon ⟨k,x,y',z,a,b,c⟩ q
+  dsimp only [canon, valid, Sound, Counts.size] at hs ⊢
+  obtain ⟨h0,h1,h2,h3,h4,h5,h6⟩ := hs
+  exact ⟨by omega, by omega, by omega, by omega, fun hx => by omega, fun hx => by omega,
+    fun hx => by omega⟩
+
 /-- UNTESTED.  The root of a load is bounded by one step on the sixth stage ceiling (`walk_seven_le`). -/
 theorem finalRoot_le_of_fees (R : ℕ) (i : Fin 3) (q : ℕ) (d : Fin 4) (l : ℕ)
     (Φ : ℕ → Paired.Duty.Numeric.Kernel)
-    (h0 : ∀ a x, valid x q → (fun h _ w => fast 5 R i q d h false w) a true x ≤ Φ 0 a true x)
-    (hs : ∀ m, m < 7 → ∀ j w, valid w q →
+    (h0 : ∀ a x, canon x q → (fun h _ w => fast 5 R i q d h false w) a true x ≤ Φ 0 a true x)
+    (hs : ∀ m, m < 7 → ∀ j w, canon w q →
       ∑ n ∈ range (q+1), vectorCost 5 (Event.width i) (7-(m+1)) q w j true
         (incomingWord (Event.width i) (7-(m+1)) q w) (Φ m) n ≤ Φ (m+1) j true w)
-    (B : ℕ)
+    (hl : l ≤ q) (B : ℕ)
     (hroot : ∑ n ∈ range (q+1), vectorCost 5 (Event.width i) 0 q (Paired.Duty.start (origin l)) false false
       (incomingWord (Event.width i) 0 q (Paired.Duty.start (origin l))) (Φ 6) n ≤ B) :
     finalRoot R i q d l ≤ B :=
-  walk_seven_le 5 (Event.width i) q (fun h _ w => fast 5 R i q d h false w) Φ h0 hs false false _ B hroot
+  walk_seven_le 5 (Event.width i) q (fun h _ w => fast 5 R i q d h false w) Φ h0 hs false false _
+    (canon_origin l q hl) B hroot
 
 /-- UNTESTED.  The choose-weighted root sum of the terminal ticket is below the same sum of root bounds. -/
 theorem rootSum_le (R : ℕ) (i : Fin 3) (q : ℕ) (d : Fin 4) (B : ℕ → ℕ)
@@ -79,8 +98,8 @@ theorem rootSum_le (R : ℕ) (i : Fin 3) (q : ℕ) (d : Fin 4) (B : ℕ → ℕ)
 same sum computed with the stage ceiling `Φ (7-(b+1))` in place of the walk is. -/
 theorem finalStage_le_of_fees (R : ℕ) (i : Fin 3) (q : ℕ) (d : Fin 4) (b : Fin 11) (V : Marked → ℕ)
     (Φ : ℕ → Paired.Duty.Numeric.Kernel)
-    (h0 : ∀ a x, valid x q → (fun h _ w => fast 5 R i q d h false w) a true x ≤ Φ 0 a true x)
-    (hs : ∀ m, m < 7 → ∀ j w, valid w q →
+    (h0 : ∀ a x, canon x q → (fun h _ w => fast 5 R i q d h false w) a true x ≤ Φ 0 a true x)
+    (hs : ∀ m, m < 7 → ∀ j w, canon w q →
       ∑ n ∈ range (q+1), vectorCost 5 (Event.width i) (7-(m+1)) q w j true
         (incomingWord (Event.width i) (7-(m+1)) q w) (Φ m) n ≤ Φ (m+1) j true w)
     (T : ℕ)
@@ -92,9 +111,11 @@ theorem finalStage_le_of_fees (R : ℕ) (i : Fin 3) (q : ℕ) (d : Fin 4) (b : F
     (fun m hm i' w hw => hs m hm i' w hw) (7-(b.val+1)) (by omega)
   unfold finalStage
   dsimp only
-  exact (sum_le_sum fun y _ => sum_le_sum fun n _ =>
-    nextLe 5 (Event.width i) b.val q _ false false _ _ _ n hG).trans hstage
+  exact (sum_le_sum fun y hy => sum_le_sum fun n _ =>
+    nextLe 5 (Event.width i) b.val q _ (canon_start_young q y hy) false false _ _ _ n hG).trans hstage
 
+#print axioms canon_origin
+#print axioms canon_start_young
 #print axioms finalRoot_le_of_fees
 #print axioms rootSum_le
 #print axioms finalStage_le_of_fees
