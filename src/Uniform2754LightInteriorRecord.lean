@@ -24,7 +24,10 @@ private theorem youngPass (u b q : ℕ) (s : Marked) (F : Paired.Duty.Numeric.Ke
     slicedPass 5 u b q (Paired.Duty.start s) false false F := by
   unfold slicedPass
   refine sum_congr rfl fun n _ => ?_
-  simp only [slicedCost, slicedBill, Paired.Duty.fullStep, Paired.Duty.start, young]
+  unfold slicedCost
+  by_cases h : s.base.lit+s.base.one+n ≤ q
+  · simp only [Paired.Duty.start, young, if_pos h, slicedBill, Paired.Duty.fullStep] <;> rfl
+  · simp only [Paired.Duty.start, young, if_neg h] <;> rfl
 
 private theorem interiorStage_sum (R : ℕ) (i : Fin 3) (q a : ℕ)
     (ha : 1 ≤ a) (ha6 : a ≤ 6) (hq : q ≤ 28)
@@ -50,7 +53,7 @@ private theorem interiorTicket_sum (D : Books) (R : ℕ) (i : Fin 3) (q e t a : 
   refine sum_congr rfl fun d _ => ?_
   rw [finalTicket, if_neg (show a ≠ 7 by omega), if_neg (show a ≠ 0 by omega)]
 
-private theorem interiorUnit (R : ℕ) (i : Fin 3) (q a : ℕ) (ha : 1 ≤ a) :
+private theorem interiorUnit (R : ℕ) (i : Fin 3) (q a : ℕ) (ha : 1 ≤ a) (ha6 : a ≤ 6) :
     deckUnit R i q ⟨7-a, by omega⟩ =
       advanceUnit (Event.width i) (7-a) q (rollUnit (Event.width i) q (rowUnit R q) (a-1)) := by
   simp only [deckUnit, if_neg (show 7-a ≠ 7 by omega), show 7-((7-a)+1) = a-1 by omega]
@@ -71,7 +74,7 @@ theorem interiorTicket_record (D : Books) (i : Fin 3) (q e t a : ℕ)
     (∑ d : Fin 4, finalTicket D gridUnit i q e t d a) ≤
       ((x.1 : ℚ) / x.2) * (4000 / 3999 * (1000 / 999)^(a-1)) := by
   let v := Reuse.prescribed D (Event.width i) q e t (7-a-1)
-  rw [interiorTicket_sum D gridUnit i q e t a ha ha6, interiorUnit gridUnit i q a ha,
+  rw [interiorTicket_sum D gridUnit i q e t a ha ha6, interiorUnit gridUnit i q a ha ha6,
     interiorStage_sum gridUnit i q a ha ha6 hq v stored]
   by_cases hz : 2^192 * advanceUnit (Event.width i) (7-a) q
       (rollUnit (Event.width i) q (rowUnit gridUnit q) (a-1)) = 0
