@@ -371,6 +371,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [SideBlock](../src/Uniform2754IncompleteSideBlock.lean) computes both sides of each start with the appropriate gap limits. `SideEval.join` adds adjacent blocks, allowing separate kernel checks. `centerBlock` checks the product at start 1021 for length five, height seven, count six, minimum age zero, price 1/1000 and scale 2^256.
 
+[SideTotals](../src/Uniform2754IncompleteSideTotals.lean) gives `Backward.generatedChoice`. For a price p/1000, a positive scale and length, and L·2^h ≤ 2048, it suffices to bound `SideEval.block m L h c p scale 0 (2049-L)` by the scalar budget times the square of the scale. This uses both sides at every start. The two sample checks cover individual starts only.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.

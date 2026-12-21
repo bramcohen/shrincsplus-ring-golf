@@ -8080,6 +8080,7 @@ globs = [
   "Uniform2754IncompleteSideStates",
   "Uniform2754IncompleteSideSuffix",
   "Uniform2754IncompleteSideTotal",
+  "Uniform2754IncompleteSideTotals",
   "Uniform2754IncompleteSideUnits",
   "Uniform2754IncompleteSideZero",
   "Uniform2754IncompleteSides",
