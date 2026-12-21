@@ -61,3 +61,29 @@ pooled maximum thereafter. Bill propagates these upper bounds through
 the nonnegative sums. Each Check module verifies the sheet in blocks
 of up to six diagonals. Join proves the resulting inequalities transfer
 to the original integer recurrence once the four demands are identified.
+
+## Projection certificates
+
+After generating the vectors and both sets of sheets, run
+
+    python3 -B "$here/projections.py" "$out"
+    (cd "$out" && shasum -a 256 -c "$here/projections.sha256")
+
+Compile Uniform2754ChainRepairRoundAlloc, Uniform2754ChainRepairRoundGoals
+and Uniform2754ChainRepairGapProjections in that order. The last module
+also imports the existing Uniform2754ChainRepairFourScope.
+
+RoundAlloc checks the binomial sums against the exact vector entries.
+RoundGoals proves the integer demands from the input match the project's
+demand function at each cap. GapProjections exports the following names
+in AnyCut.Forest.Fold, with Q and B replaced by decimal numerals.
+
+* `roundedQ` and `goodQ` give the archive and the proof of
+  `Coins.Integers.Good Q (OrbitLimits.cap Q) roundedQ`.
+* `projected{Q}B{B} {n : ℕ} (h : n ≤ Q)` proves
+  `Plan.Projected n B (fun i => xs{Q}B{B}.getD i 0)`.
+  For example, `projected29B28` uses `xs29B28`. All fourteen tiers
+  have B28 and B32, and tier 77 additionally has B36.
+
+The generator emits 97 Lean modules in total across the four scripts.
+Only the generators and their SHA-256 manifests are tracked.
