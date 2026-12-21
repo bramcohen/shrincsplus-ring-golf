@@ -81,7 +81,11 @@ theorem mem_image_start (q : ℕ) (w : Window) :
     show valid ⟨k,x,y,z,a,b,c⟩ q ∧ a ≤ 1 ∧ b ≤ 1 ∧ c ≤ 1 ∧ (x = 0 → a = 0) ∧ (y = 0 → b = 0) ∧
       (z = 0 → c = 0)
     simp only [valid]
-    refine ⟨by omega, h5, h6, h7, fun h => by omega, fun h => by omega, fun h => by omega⟩
+    have g1 : k + x + y + z ≤ q := h1
+    have g2 : a ≤ x := h2
+    have g3 : b ≤ y := h3
+    have g4 : c ≤ z := h4
+    refine ⟨g1, h5, h6, h7, fun h => by omega, fun h => by omega, fun h => by omega⟩
   · intro h
     obtain ⟨hv, h1, h2, h3, h4, h5, h6⟩ := h
     rcases w with ⟨k,x,y,z,a,b,c⟩
