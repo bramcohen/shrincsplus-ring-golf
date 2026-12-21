@@ -2,8 +2,8 @@ import Uniform2754ChainRadiusProofJointShiftLightSixRun
 /-!
 UNTESTED (not built by the author).
 
-Interface for lifting the counter route beyond load 6: `MonoRun` is the monotonicity hypothesis on the run cost, and
-`taggedCount_of_extremal` reduces `TaggedCount` to the extremal windows.
+Interface for lifting the counter route beyond load 6: `MonoRun` is the domination hypothesis (every tagged window costs at most its
+reduced window), and `taggedCount_of_reduced` reduces `TaggedCount` to the reduced windows, at most three per `k`.
 No `sorry`.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
@@ -39,38 +39,39 @@ namespace Later
 
 namespace Six
 
-/-- UNTESTED.  Monotonicity of the run cost in the window: for windows with the same `k`, a window
-that is componentwise larger in `(x, y, z, ty, tz)` costs at least as much. -/
-def MonoRun (u b q : ℕ) (F : CountFee) : Prop :=
-  ∀ (h : Bool) (w w' : Window), valid w q → valid w' q → w.tx = 0 → w'.tx = 0 →
-    w.k = w'.k → w.x ≤ w'.x → w.y ≤ w'.y → w.z ≤ w'.z → w.ty ≤ w'.ty → w.tz ≤ w'.tz →
-      countRun u b q F h w ≤ countRun u b q F h w'
+/-- UNTESTED.  The reduced window of a window: no `x`, the `y` part capped at `2`, all remaining
+population in `z`, tags `2` on the nonempty parts (the reduction announced for the terminal route). -/
+def reduce (q : ℕ) (w : Window) : Window :=
+  ⟨w.k,0,min w.y 2,q-w.k-min w.y 2,0,if min w.y 2=0 then 0 else 2,
+    if q-w.k-min w.y 2=0 then 0 else 2⟩
 
-/-- UNTESTED.  With `MonoRun`, `TaggedCount` follows from the extremal windows only: `k+x+y+z = q`
-and the largest tags (`3` when the part is nonempty, `0` otherwise). -/
-theorem taggedCount_of_extremal (u b q : ℕ) (F G : CountFee) (hm : MonoRun u b q F)
-    (ext : ∀ (k x y z : Fin (q+1)), k.val+x.val+y.val+z.val = q → ∀ h : Bool,
-      countRun u b q F h ⟨k,x,y,z,0,if y.val=0 then 0 else 3,if z.val=0 then 0 else 3⟩ ≤ G h k) :
+/-- UNTESTED.  The monotonicity hypothesis: every tagged window with `tx = 0` costs at most its
+reduced window. -/
+def MonoRun (u b q : ℕ) (F : CountFee) : Prop :=
+  ∀ (h : Bool) (w : Window), tagged q w → w.tx = 0 →
+    countRun u b q F h w ≤ countRun u b q F h (reduce q w)
+
+/-- UNTESTED.  With `MonoRun`, `TaggedCount` follows from the windows `x = 0`, `y ≤ 2`, `z = q-k-y`
+with tags `2` on the nonempty parts: at most three per `k`. -/
+theorem taggedCount_of_reduced (u b q : ℕ) (F G : CountFee) (hm : MonoRun u b q F)
+    (ext : ∀ (k : Fin (q+1)) (y : ℕ), y ≤ 2 → k.val+y ≤ q → ∀ h : Bool,
+      countRun u b q F h ⟨k,0,y,q-k-y,0,if y=0 then 0 else 2,if q-k-y=0 then 0 else 2⟩ ≤ G h k) :
     TaggedCount u b q F G := by
   intro k x y z hsum ty tz h hy hz
   have hty : ty.val ≤ 3 := Nat.lt_succ_iff.mp ty.isLt
   have htz : tz.val ≤ 3 := Nat.lt_succ_iff.mp tz.isLt
-  obtain ⟨s, hs⟩ : ∃ s, s = q - (k.val+x.val+y.val+z.val) := ⟨_, rfl⟩
-  have xs : x.val + s < q+1 := by omega
-  have e := ext k ⟨x.val+s,xs⟩ y z (by dsimp only; omega) h
-  refine le_trans (hm h ⟨k,x,y,z,0,ty,tz⟩ ⟨k,x.val+s,y,z,0,
-    if y.val=0 then 0 else 3,if z.val=0 then 0 else 3⟩ ?_ ?_ rfl rfl rfl ?_ le_rfl le_rfl ?_ ?_) e
-  · unfold valid; dsimp only; omega
-  · unfold valid; dsimp only; omega
-  · dsimp only; omega
-  · dsimp only; by_cases h0 : y.val = 0
-    · simp [h0, hy h0]
-    · simp [h0]; omega
-  · dsimp only; by_cases h0 : z.val = 0
-    · simp [h0, hz h0]
-    · simp [h0]; omega
+  have ht : tagged q ⟨k,x,y,z,0,ty,tz⟩ := by
+    refine ⟨?_,?_,?_,?_,?_,?_,?_⟩
+    · unfold valid; dsimp only; omega
+    · dsimp only; omega
+    · dsimp only; omega
+    · dsimp only; omega
+    · intro _; rfl
+    · exact hy
+    · exact hz
+  exact (hm h _ ht rfl).trans (ext k (min y.val 2) (min_le_right _ _) (by omega) h)
 
-#print axioms taggedCount_of_extremal
+#print axioms taggedCount_of_reduced
 end Six
 end Later
 end Reuse
