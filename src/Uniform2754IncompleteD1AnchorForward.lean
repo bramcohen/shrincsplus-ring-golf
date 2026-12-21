@@ -1,5 +1,5 @@
 import Uniform2754IncompleteD1RootBound
-import Uniform2754LatePrefixRationalForward
+import Uniform2754IncompleteD1ZeroMoves
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 open Contacts Finset
@@ -27,7 +27,7 @@ structure AnchorForward (β : Type) [DecidableEq β] (price : Price) (r : Row) w
   nonneg : ∀ t ≤ r.last, ∀ g ∈ groups t, ∀ h ∈ groups (t+1), 0 ≤ weight t g h
   cover : ∀ t ≤ r.last, ∀ g ∈ groups t, ∀ s ∈ states t g, ∀ d ∈ expand r t s,
     let y := target r t (s.reset r t) d.1 d.2
-    assign (t+1) y ∈ groups (t+1) ∧ y ∈ states (t+1) (assign (t+1) y)
+    assign (t+1) y ∈ groups (t+1) ∧ (d.2.weight ≠ 0 → y ∈ states (t+1) (assign (t+1) y))
   stepBound : ∀ t ≤ r.last, ∀ g ∈ groups t, ∀ s ∈ states t g, ∀ h ∈ groups (t+1),
     Frame.classWeight price r t s (assign (t+1)) h ≤ weight t g h
   incoming : ∀ t ≤ r.last, ∀ h ∈ groups (t+1),
@@ -52,7 +52,7 @@ theorem push (t : ℕ) (ht : t ≤ r.last) (f : State → ℚ) :
     (fun h => Frame.envelope (A.states (t+1) h)) price r t f
     (A.nn t (by omega)) (fun _ _ => Frame.envelope_nn _ _) ?_ (A.incoming t ht)
   intro g hg
-  exact Frame.envelope_step _ price r t _ _ (A.assign (t+1)) f _
+  exact sparseEnvelope _ price r t _ _ (A.assign (t+1)) f _
     (A.nonneg t ht g hg) (A.cover t ht g hg) (A.stepBound t ht g hg)
 
 theorem finish (z : ℕ × ℕ) (u t : ℕ) (balance : t+u = r.last+1) :

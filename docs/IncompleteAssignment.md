@@ -712,7 +712,9 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1SweepIndex](../src/Uniform2754IncompleteD1SweepIndex.lean) defines the reachable range of a sweep line and the lookup for a positive endpoint. [D1SweepLine](../src/Uniform2754IncompleteD1SweepLine.lean) turns a line of checked updates into a packed table. [D1SweepLocate](../src/Uniform2754IncompleteD1SweepLocate.lean) reconstructs the slot from its endpoint by stripping factors of two and handles clipping at the right boundary.
 
-[D1AnchorForward](../src/Uniform2754IncompleteD1AnchorForward.lean) uses `Frame.coarseValue_push` and `Frame.envelope_step` to bound `anchorCost` from a checked forward pass. Each final group pays its mass once for each class it contains. [D1ForwardBook](../src/Uniform2754IncompleteD1ForwardBook.lean) supplies a `ClassEnvelope` from one such pass per selected population and bounds every intermediate load by interpolation.
+[D1AnchorForward](../src/Uniform2754IncompleteD1AnchorForward.lean) uses `Frame.coarseValue_push` and the sparse form of `Frame.envelope_step` to bound `anchorCost` from a checked forward pass. Each final group pays its mass once for each class it contains. [D1ForwardBook](../src/Uniform2754IncompleteD1ForwardBook.lean) supplies a `ClassEnvelope` from one such pass per selected population and bounds every intermediate load by interpolation.
+
+[D1ZeroMoves](../src/Uniform2754IncompleteD1ZeroMoves.lean) lets zero-weight transitions omit the successor state from the destination list. [D1IncomingUnits](../src/Uniform2754IncompleteD1IncomingUnits.lean) bounds initial and outgoing rational weights by integer ceilings. [D1IntegerForward](../src/Uniform2754IncompleteD1IntegerForward.lean) checks the incoming sums in units of 2⁻²⁵⁶. [D1IntegerBook](../src/Uniform2754IncompleteD1IntegerBook.lean) supplies the selected anchor bounds for the moment word.
 
 ### Exact residue counts for the area bonus
 
