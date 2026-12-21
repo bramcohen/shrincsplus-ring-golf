@@ -7,12 +7,18 @@ namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
 namespace EventObl
 
 theorem dWq1_5 : dateOK (2 ^ 32) (ppFWq1 5) (aFWq1 5) (bFWq1 5) (GFWq1 5) 5
-    (tabWq1 6) (tabWq1 5) := by
-  decide +kernel
+    (tabWq1 6) (tabWq1 5) :=
+  dateOK_of_first _ _ _ _ _ _ _ _
+    (packedFirst (2 ^ 32) (ppFWq1 5) ((widWq1).getD 6 0) ((rowsWq1).getD 6 0)
+      ((widWq1).getD 5 0) ((rowsWq1).getD 5 0) (by decide +kernel))
+    (by decide +kernel)
 
 theorem dWq1_6 : dateOK (2 ^ 32) (ppFWq1 6) (aFWq1 6) (bFWq1 6) (GFWq1 6) 6
-    (tabWq1 7) (tabWq1 6) := by
-  decide +kernel
+    (tabWq1 7) (tabWq1 6) :=
+  dateOK_of_first _ _ _ _ _ _ _ _
+    (packedFirst (2 ^ 32) (ppFWq1 6) ((widWq1).getD 7 0) ((rowsWq1).getD 7 0)
+      ((widWq1).getD 6 0) ((rowsWq1).getD 6 0) (by decide +kernel))
+    (by decide +kernel)
 
 theorem dWq1_7 : dateOK (2 ^ 32) (ppFWq1 7) (aFWq1 7) (bFWq1 7) (GFWq1 7) 7
     (tabWq1 8) (tabWq1 7) := by
