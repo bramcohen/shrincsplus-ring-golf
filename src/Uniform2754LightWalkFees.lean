@@ -89,8 +89,27 @@ theorem walk_le_of_fees (C u q : ℕ) (F : Paired.Duty.Numeric.Kernel) (Φ : ℕ
     simp only [walk]
     exact (sum_le_sum fun n _ => nextLe C u _ q x a true _ _ _ n ihm).trans (hs m hm7 a x hx)
 
+/-- UNTESTED.  The seventh stage of the walk, at any window and any first two bits (the root of a load uses
+`false false`), is below a bound `B` as soon as one more step computed with the sixth ceiling is. -/
+theorem walk_seven_le (C u q : ℕ) (F : Paired.Duty.Numeric.Kernel) (Φ : ℕ → Paired.Duty.Numeric.Kernel)
+    (h0 : ∀ a x, valid x q → F a true x ≤ Φ 0 a true x)
+    (hs : ∀ m, m < 7 → ∀ i w, valid w q →
+      ∑ n ∈ range (q+1), vectorCost C u (7-(m+1)) q w i true
+        (incomingWord u (7-(m+1)) q w) (Φ m) n ≤ Φ (m+1) i true w)
+    (i j : Bool) (w : Window) (B : ℕ)
+    (hroot : ∑ n ∈ range (q+1), vectorCost C u 0 q w i j (incomingWord u 0 q w) (Φ 6) n ≤ B) :
+    walk C u q F 7 i j w ≤ B := by
+  have h6 := walk_le_of_fees C u q F Φ h0 hs 6 (by omega)
+  calc walk C u q F 7 i j w
+      = ∑ n ∈ range (q+1), vectorCost C u (7-(6+1)) q w i j (incomingWord u (7-(6+1)) q w)
+          (walk C u q F 6) n := rfl
+    _ ≤ ∑ n ∈ range (q+1), vectorCost C u (7-(6+1)) q w i j (incomingWord u (7-(6+1)) q w) (Φ 6) n :=
+        sum_le_sum fun n _ => nextLe C u _ q w i j _ _ _ n h6
+    _ ≤ B := hroot
+
 #print axioms nextLe
 #print axioms walk_le_of_fees
+#print axioms walk_seven_le
 end Later
 end Reuse
 end
