@@ -1,5 +1,7 @@
 import Uniform2754OrderedOmission
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Nat.Choose.Basic
 /-!
 UNTESTED (not built by the author).

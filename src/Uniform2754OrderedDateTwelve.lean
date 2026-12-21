@@ -1,5 +1,7 @@
 import Uniform2754OrderedTerminalFee
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 /-!
 UNTESTED (not built by the author).
 
