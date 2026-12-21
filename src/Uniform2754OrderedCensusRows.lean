@@ -42,7 +42,8 @@ theorem censusMass_of_rows (h : ∀ m ∈ ProfileFit.massRows, RowCensus m) :
   intro k e j m _ hproj hj p hp
   obtain ⟨r, hlk, _⟩ := hproj
   obtain ⟨hmem, hidx, hq, ht⟩ := lookup_spec hlk
-  have hc := List.all_eq_true.mp ProfileFit.covered r hmem
+  have hc : (ProfileFit.massRows.find? fun x => decide (x.idx = r.idx ∧ x.q = r.q ∧ x.t = r.t)).isSome = true :=
+    List.all_eq_true.mp ProfileFit.covered r hmem
   rw [hidx, hq, ht] at hc
   obtain ⟨mrow, hfind⟩ := Option.isSome_iff_exists.mp hc
   have hmr : mrow ∈ ProfileFit.massRows := List.mem_of_find?_eq_some hfind
@@ -50,7 +51,7 @@ theorem censusMass_of_rows (h : ∀ m ∈ ProfileFit.massRows, RowCensus m) :
   have hf : ProfileFit.massFn ProfileFit.massRows k (e + 1) j p = rowMass mrow p := by
     unfold ProfileFit.massFn ProfileFit.entriesOf rowMass
     rw [hfind]
-    rfl
+    try rfl
   rw [hf]
   exact h mrow hmr k e j hkey.1.symm hkey.2.1.symm hkey.2.2.symm hj p hp
 
