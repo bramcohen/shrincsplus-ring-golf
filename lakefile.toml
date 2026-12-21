@@ -9027,6 +9027,7 @@ globs = [
   "Uniform2754LightCachedBound",
   "Uniform2754LightChainChecks",
   "Uniform2754LightChainTerminal",
+  "Uniform2754LightColdGroup",
   "Uniform2754LightContractedBound",
   "Uniform2754LightContractedGroup",
   "Uniform2754LightCost",
