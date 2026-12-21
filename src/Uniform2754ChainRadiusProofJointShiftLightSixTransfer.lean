@@ -210,14 +210,15 @@ def collectRowFrom (slots : ℕ) (i : Fin 3) (q : ℕ) (Z : SmallLane.Panel) (of
 def ReadyEndFrom (slots : ℕ) (i : Fin 3) (q : ℕ) (Z : SmallLane.Panel) (V : CountFee) :=
   ∀ off w, tagged q w → sumTo (collectRowFrom slots i q Z off w) ((q+1)^2) ≤ V off w.k
 
-theorem collectMergedFrom {slots q : ℕ} {Z : SmallLane.Panel} (ok : SmallLane.RowPricesAt slots q Z)
-    (i : Fin 3) (h j : Bool) (w : Window) (x : ℕ) :
+theorem collectMergedWithin {slots q S : ℕ} {Z : SmallLane.Panel} (ok : SmallLane.RowsWithin slots q S Z)
+    (i : Fin 3) (h j : Bool) (w : Window) (x : ℕ)
+    (inside : min q (w.k+w.x+w.y+w.z+x%(q+1)+x/(q+1)) ≤ S) :
     rowWeight q (Event.width i) w x * (∑ t,contracted 5 gridUnit i q t h j w (x%(q+1)) (x/(q+1)))
       ≤ collectRowFrom slots i q Z (h || j) w x := by
   unfold collectRowFrom
   dsimp only
   by_cases hw : w.k+w.x+x%(q+1)+x/(q+1) ≤ q
-  · refine (Nat.mul_le_mul_left _ (SmallLane.combinedFrom ok i h j w _ _ hw)).trans ?_
+  · refine (Nat.mul_le_mul_left _ (SmallLane.combinedWithin ok i h j w _ _ hw inside)).trans ?_
     split
     · next hc =>
       rw [if_pos ⟨hc,hw⟩]
@@ -226,6 +227,42 @@ theorem collectMergedFrom {slots q : ℕ} {Z : SmallLane.Panel} (ok : SmallLane.
   have z : rowWeight q (Event.width i) w x=0 := if_neg hw
   rw [z,zero_mul]
   exact Nat.zero_le _
+
+theorem collectMergedFrom {slots q : ℕ} {Z : SmallLane.Panel} (ok : SmallLane.RowPricesAt slots q Z)
+    (i : Fin 3) (h j : Bool) (w : Window) (x : ℕ) :
+    rowWeight q (Event.width i) w x * (∑ t,contracted 5 gridUnit i q t h j w (x%(q+1)) (x/(q+1)))
+      ≤ collectRowFrom slots i q Z (h || j) w x :=
+  collectMergedWithin ok.withinTop i h j w x (min_le_left _ _)
+
+/-- The panel reads the occupied bound after this row's arrivals. -/
+def entryRowS (slots : ℕ) (i : Fin 3) (q S : ℕ) (Z : ℕ → SmallLane.Panel)
+    (off : Bool) (w : Window) (x : ℕ) :=
+  collectRowFrom slots i q (Z (min q (S+x%(q+1)+x/(q+1)))) off w x
+
+def ReadyEndS (slots : ℕ) (i : Fin 3) (q : ℕ) (Z : ℕ → SmallLane.Panel)
+    (V : Bool → ℕ → ℕ → ℕ) :=
+  ∀ off w, tagged q w →
+    sumTo (entryRowS slots i q (w.k+w.x+w.y+w.z) Z off w) ((q+1)^2) ≤
+      V off w.k (w.k+w.x+w.y+w.z)
+
+theorem merged_le_seedS {slots q : ℕ} {Z : ℕ → SmallLane.Panel} {V : Bool → ℕ → ℕ → ℕ}
+    (i : Fin 3) (prices : ∀ S ≤ q, SmallLane.RowsWithin slots q S (Z S))
+    (cert : ReadyEndS slots i q Z V) (d : Fin 4) (h j : Bool) (w : Window) (hw : tagged q w) :
+    merged (actualCharge q) i d h j w ≤ V (h || j) w.k (w.k+w.x+w.y+w.z) := by
+  refine le_trans ?_ (cert (h || j) w hw)
+  unfold merged actualCharge fast
+  rw [sumTo_eq,sum_comm]
+  refine sum_le_sum fun x _ => ?_
+  rw [←mul_sum]
+  let S := min q (w.k+w.x+w.y+w.z+x%(q+1)+x/(q+1))
+  exact collectMergedWithin (prices S (min_le_left _ _)) i h j w x le_rfl
+
+theorem ReadyEndFrom.constant {slots q : ℕ} {i : Fin 3} {Z : SmallLane.Panel} {V : CountFee}
+    (cert : ReadyEndFrom slots i q Z V) :
+    ReadyEndS slots i q (fun _ => Z) (fun h k _ => V h k) :=
+  fun off w hw => cert off w hw
+
+#print axioms merged_le_seedS
 
 theorem readyInvoiceFrom {slots q : ℕ} {Z : SmallLane.Panel} {V : CountFee}
     (ok : SmallLane.RowPricesAt slots q Z) (lo : 3≤q) (hi : q≤28)
