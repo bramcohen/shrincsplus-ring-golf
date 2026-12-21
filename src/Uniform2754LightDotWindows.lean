@@ -28,10 +28,17 @@ theorem windowsAll_sound {q : ℕ} {P : Window → Bool} (h : windowsAll q P = t
   rcases w with ⟨k, x, y, z, tx, ty, tz⟩
   obtain ⟨hv, a, b, c, d, e, f⟩ := hw
   have hv' : k+x+y+z ≤ q := hv
+  have a' : tx < 4 := a
+  have b' : ty < 4 := b
+  have c' : tz < 4 := c
+  have d' : x = 0 → tx = 0 := d
+  have e' : y = 0 → ty = 0 := e
+  have f' : z = 0 → tz = 0 := f
   have ok : windowOk q ⟨k, x, y, z, tx, ty, tz⟩ = true := by
-    simp [windowOk, hv', a, b, c, d, e, f]
+    simp only [windowOk, Bool.and_eq_true, decide_eq_true_eq]
+    exact ⟨⟨⟨⟨⟨⟨hv', a'⟩, b'⟩, c'⟩, d'⟩, e'⟩, f'⟩
   simp only [windowsAll, List.all_eq_true, List.mem_range] at h
-  have := h k (by omega) x (by omega) y (by omega) z (by omega) tx a ty b tz c
+  have := h k (by omega) x (by omega) y (by omega) z (by omega) tx a' ty b' tz c'
   rw [ok] at this
   simpa using this
 
