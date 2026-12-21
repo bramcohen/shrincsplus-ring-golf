@@ -9123,6 +9123,7 @@ globs = [
   "Uniform2754LightTariffLoop",
   "Uniform2754LightTariffMasks",
   "Uniform2754LightTariffTranspose",
+  "Uniform2754LightTariffTriangle",
   "Uniform2754LightTerminalSeven",
   "Uniform2754LightTerminalSource",
   "Uniform2754LightTicketFees",
