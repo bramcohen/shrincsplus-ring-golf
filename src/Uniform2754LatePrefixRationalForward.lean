@@ -86,6 +86,54 @@ theorem coarseValue_push {α β : Type} (G : Finset α) (H : Finset β)
       rw [← sum_mul]
       exact mul_le_mul_of_nonneg_right (incoming h hh) (hf h hh)
 
+/-- Total rational weight entering a class. Keep list multiplicities,
+including repeated choices with identical targets. -/
+def classWeight {β : Type} [DecidableEq β] (price : Price) (r : Row) (t : ℕ)
+    (s : State) (classify : State → β) (h : β) : ℚ :=
+  ((expand r t s).map fun d =>
+    if classify (target r t (s.reset r t) d.1 d.2) = h then
+      amount price r t (s.reset r t) d.1 d.2 else 0).sum
+
+private theorem sum_by_destination {α β : Type} [DecidableEq β]
+    (H : Finset β) (a : α → ℚ) (c : α → β) (v : β → ℚ)
+    (l : List α) (inside : ∀ x ∈ l, c x ∈ H) :
+    (l.map fun x => a x * v (c x)).sum =
+      ∑ h ∈ H, (l.map fun x => if c x = h then a x else 0).sum * v h := by
+  induction l with
+  | nil => simp
+  | cons x xs ih =>
+    have hx := inside x (by simp)
+    have rest := ih (fun y hy => inside y (List.mem_cons_of_mem _ hy))
+    simp only [List.map_cons, List.sum_cons, add_mul, sum_add_distrib]
+    rw [rest]
+    congr 1
+    rw [sum_eq_single_of_mem (c x) hx]
+    · simp
+    · intro b _ hb
+      simp [Ne.symm hb]
+
+theorem step_le_classWeight {β : Type} [DecidableEq β]
+    (H : Finset β) (price : Price) (r : Row) (t : ℕ) (s : State)
+    (classify : State → β) (f : State → ℚ) (v W : β → ℚ)
+    (hv : ∀ h ∈ H, 0 ≤ v h)
+    (coverNext : ∀ d ∈ expand r t s,
+      let y := target r t (s.reset r t) d.1 d.2
+      classify y ∈ H ∧ f y ≤ v (classify y))
+    (bound : ∀ h ∈ H, classWeight price r t s classify h ≤ W h) :
+    step price r t f s ≤ ∑ h ∈ H, W h * v h := by
+  let y := fun d : Transition => target r t (s.reset r t) d.1 d.2
+  let a := fun d : Transition => amount price r t (s.reset r t) d.1 d.2
+  let c := fun d : Transition => classify (y d)
+  unfold step
+  refine le_trans ?_ (sum_le_sum (s := H) fun h hh =>
+    mul_le_mul_of_nonneg_right (bound h hh) (hv h hh))
+  refine le_trans ?_ (sum_by_destination H a c v (expand r t s)
+    (fun d hd => (coverNext d hd).1)).le
+  exact List.sum_le_sum fun d hd =>
+    mul_le_mul_of_nonneg_left (coverNext d hd).2 (amount_nn _ _ _ _ _ _)
+
+#print axioms step_le_classWeight
+
 #print axioms coarseValue_push
 
 #print axioms rationalForwardBound
