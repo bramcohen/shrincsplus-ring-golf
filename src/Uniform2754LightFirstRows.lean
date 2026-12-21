@@ -60,7 +60,9 @@ theorem fastSum_div (R : ℕ) (i : Fin 3) (q : ℕ) (h j : Bool) (w : Window) :
   rw [e, Nat.cast_sum, Finset.sum_div]
   refine sum_congr rfl fun x _ => ?_
   by_cases hc : w.k+w.x+(x%(q+1))+(x/(q+1)) ≤ q
-  · rw [if_pos hc, rowScale R q w.k (x%(q+1)) (x/(q+1)) _ _ (by omega)]
+  · rw [if_pos hc]
+    unfold rowTermAt
+    rw [rowScale R q w.k (x%(q+1)) (x/(q+1)) _ _ (by omega)]
     unfold rowWeight
     simp only [if_pos hc]
     try rfl
