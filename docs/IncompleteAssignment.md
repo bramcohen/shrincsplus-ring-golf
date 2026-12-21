@@ -594,6 +594,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1FundedBound](../src/Uniform2754IncompleteD1FundedBound.lean) proves the initial and terminal obligations for supported frames. The terminal proof combines the selected rebate set, retained lane fees, rank cost and exact class payout.
 
+[D1PairBudget](../src/Uniform2754IncompleteD1PairBudget.lean) conditions on the three turns for a pending pair. All histories are covered and the eight weighted branches sum to the three mode prices for any continuation.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
