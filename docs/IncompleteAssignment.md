@@ -564,6 +564,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1CaseFee](../src/Uniform2754IncompleteD1CaseFee.lean) constructs the shared route table from the recent and rebate counts and one mass inequality per group. The degree comparisons follow from the decoded release bound.
 
+[D1RebateSlots](../src/Uniform2754IncompleteD1RebateSlots.lean) maps each discounted extra release date to a distinct final flag in positions 1 through 3. This bounds the number of rebates by the high count even for the shortest rows.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
