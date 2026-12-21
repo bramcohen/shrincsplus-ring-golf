@@ -34,8 +34,36 @@ def dateOK (D P a b G t : ℕ) (nx cur : ℕ → Bool → ℕ) : Prop :=
       (D + b) * kS' D P nx d c ≤ D ^ 4 * cur d e) ∧
   (∀ e c : Bool, kS' D P nx (epsv e) c ≤ G)
 
-instance dateOK_dec (D P a b G t : ℕ) (nx cur : ℕ → Bool → ℕ) : Decidable (dateOK D P a b G t nx cur) := by
-  unfold dateOK; infer_instance
+/-- The third conjunct only constrains the two sites `(epsv e + 1025) % 2049` and
+`(epsv e + 1024) % 2049`, so it is checked there directly instead of scanning all `d < 2049`. -/
+private theorem third_iff (D P b t : ℕ) (nx cur : ℕ → Bool → ℕ) :
+    (1 ≤ t → ∀ e c : Bool,
+      (D + b) * kS' D P nx ((epsv e + 1025) % 2049) c ≤ D ^ 4 * cur ((epsv e + 1025) % 2049) e ∧
+      (D + b) * kS' D P nx ((epsv e + 1024) % 2049) c ≤ D ^ 4 * cur ((epsv e + 1024) % 2049) e) ↔
+    (1 ≤ t → ∀ d, d < 2049 → ∀ e c : Bool,
+      (d = (epsv e + 1025) % 2049 ∨ d = (epsv e + 1024) % 2049) →
+        (D + b) * kS' D P nx d c ≤ D ^ 4 * cur d e) := by
+  refine imp_congr Iff.rfl ?_
+  constructor
+  · intro h d _ e c hd
+    rcases hd with rfl | rfl
+    · exact (h e c).1
+    · exact (h e c).2
+  · intro h e c
+    exact ⟨h _ (Nat.mod_lt _ (by norm_num)) e c (Or.inl rfl),
+      h _ (Nat.mod_lt _ (by norm_num)) e c (Or.inr rfl)⟩
+
+instance dateOK_dec (D P a b G t : ℕ) (nx cur : ℕ → Bool → ℕ) : Decidable (dateOK D P a b G t nx cur) :=
+  decidable_of_iff
+    ((∀ d, d < 2049 → ∀ e c : Bool, kS' D P nx d c ≤ D ^ 3 * (cur d e + D)) ∧
+      (1 ≤ t → ∀ e : Bool, D + a ≤ cur (epsv e) e) ∧
+      (1 ≤ t → ∀ e c : Bool,
+        (D + b) * kS' D P nx ((epsv e + 1025) % 2049) c ≤ D ^ 4 * cur ((epsv e + 1025) % 2049) e ∧
+        (D + b) * kS' D P nx ((epsv e + 1024) % 2049) c ≤ D ^ 4 * cur ((epsv e + 1024) % 2049) e) ∧
+      (∀ e c : Bool, kS' D P nx (epsv e) c ≤ G))
+    (by
+      unfold dateOK
+      exact and_congr Iff.rfl (and_congr Iff.rfl (and_congr (third_iff D P b t nx cur) Iff.rfl)))
 
 end
 end EventObl
