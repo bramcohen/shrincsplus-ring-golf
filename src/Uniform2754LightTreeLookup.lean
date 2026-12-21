@@ -30,12 +30,16 @@ theorem fork_odd (l r : Nat → Nat) (i : Nat) (h : i % 2 = 1) : fork l r i = r 
   have hs : Nat.shiftRight i 1 = i / 2 ^ 1 := Nat.shiftRight_eq_div_pow i 1
   unfold fork
   rw [hl, h, hs]
-  simp
+  simp only [pow_one]
+  rfl
 
 theorem level_apply (d : Nat) (vals : Nat → Nat) (k : Nat) (hk : k ≤ d) (j i : Nat) :
     level d vals k j i = vals (j + 2 ^ (d - k) * (i % 2 ^ k)) := by
   induction k generalizing j i with
-  | zero => simp [level, tip]
+  | zero =>
+    have h0 : i % 2 ^ 0 = 0 := by simp
+    rw [h0]
+    simp [level, tip]
   | succ k ih =>
     have hk' : k ≤ d := by omega
     have hdk : d - k = (d - (k + 1)) + 1 := by omega

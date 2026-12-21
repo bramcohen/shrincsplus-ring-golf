@@ -44,8 +44,7 @@ theorem splice (w l d u u' : Nat) (a r : Nat → Nat)
   have s3 := encode_split (2 ^ w) (l + d) u (fun i => if i < l then 0 else if i < l + d then r i else a i)
   have s4 := encode_split (2 ^ w) l d (fun i => if i < l then 0 else if i < l + d then r i else a i)
   have c1 : encode (2 ^ w) l (fun i => if i < l then 0 else if i < l + d then r i else a i) = 0 := by
-    rw [← encode_zero_lanes (2 ^ w) l]
-    exact encode_congr _ _ _ _ fun i hi => by simp [hi]
+    exact (encode_congr (2 ^ w) l _ (fun _ => 0) fun i hi => by simp [hi]).trans (encode_zero_lanes _ _)
   have c2 : encode (2 ^ w) d (fun j => (fun i => if i < l then 0 else if i < l + d then r i else a i) (l + j)) =
       encode (2 ^ w) d (fun j => r (l + j)) := by
     refine encode_congr _ _ _ _ fun j hj => ?_
@@ -62,11 +61,11 @@ theorem splice (w l d u u' : Nat) (a r : Nat → Nat)
   have k1 : encode (2 ^ w) (l + d + u) a - encode (2 ^ w) (l + d) a =
       (2 ^ w) ^ (l + d) * encode (2 ^ w) u (fun j => a (l + d + j)) := by
     rw [s1]
-    exact Nat.add_sub_cancel_left
+    exact Nat.add_sub_cancel_left _ _
   have k2 : encode (2 ^ w) (l + d) r - encode (2 ^ w) l r =
       (2 ^ w) ^ l * encode (2 ^ w) d (fun j => r (l + j)) := by
     rw [s2]
-    exact Nat.add_sub_cancel_left
+    exact Nat.add_sub_cancel_left _ _
   rw [k1, k2]
   ring
 

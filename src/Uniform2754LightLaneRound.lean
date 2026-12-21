@@ -42,6 +42,7 @@ theorem round_lanes (w s k m : Nat) (g : Nat → Nat) (hk : k + s ≤ w) (hz : g
   have e3 : (g i / 2 ^ s + 2 ^ (w - s) * (g (i + 1) % 2 ^ s)) % 2 ^ k = g i / 2 ^ s := by
     rw [e2, Nat.mul_assoc, Nat.add_mul_mod_self_left]
     exact Nat.mod_eq_of_lt (hg i hi')
+  beta_reduce
   rw [e1, e3]
 
 #print axioms round_lanes

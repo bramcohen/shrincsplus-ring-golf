@@ -47,17 +47,16 @@ theorem tri_encode (R : Nat) (f : Nat → Nat → Nat) :
     rw [a1, a2]
     split_ifs <;> simp
   rw [Finset.sum_congr rfl h2]
-  symm
   apply Finset.sum_subset_zero_on_sdiff
   · intro e he
     exact Finset.mem_range.mpr (by have := Finset.mem_range.mp he; omega)
   · intro e he
     have h3 := Finset.mem_sdiff.mp he
-    have h4 : ¬ e < k + 1 := fun h => h3.2 (Finset.mem_range.mpr h)
-    rw [if_neg (by omega)]
+    have h4 : ¬ e ≤ k := fun h => h3.2 (Finset.mem_range.mpr (by omega))
+    simp [h4]
   · intro e he
     have : e ≤ k := by have := Finset.mem_range.mp he; omega
-    rw [if_pos this]
+    simp [this]
 
 #print axioms flatten9
 #print axioms tri_encode
