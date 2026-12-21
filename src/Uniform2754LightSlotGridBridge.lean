@@ -153,4 +153,81 @@ theorem encode_q16 (w : Window) (u : ℕ) (size : w.k+w.x+w.y+w.z ≤ 16)
   omega
 
 #print axioms encode_q16
+
+/-- A tag of three suppresses the middle rate. It reserves one top
+slot and returns the other slot to the plain population. -/
+def plainCount (n t : ℕ) := n - min n (if t = 3 then 1 else t)
+
+def extras (n t : ℕ) (mid top : ℕ × ℕ) : Rates :=
+  if n = 0 ∨ t = 0 then []
+  else if t = 1 then [mid]
+  else if t = 2 ∧ 1 < n then [mid, top]
+  else [top]
+
+private def splitRates (n t : ℕ) (p m h : ℕ × ℕ) : Rates :=
+  let a := if t = 3 then 2 else t
+  let k := min a n
+  let hi := if a = 2 then 1 else 0
+  List.replicate (n-k) p ++ (List.replicate (k-hi) (if t = 3 then p else m) ++
+    List.replicate hi h)
+
+private theorem split_eq (n t : ℕ) (p m h : ℕ × ℕ) (ht : t ≤ 3) (hz : n = 0 → t = 0) :
+    splitRates n t p m h = List.replicate (plainCount n t) p ++ extras n t m h := by
+  cases n with
+  | zero => simp [hz rfl, splitRates, plainCount, extras]
+  | succ n =>
+    cases n with
+    | zero => interval_cases t <;> rfl
+    | succ n =>
+      have last : List.replicate (n+1) p = List.replicate n p ++ [p] := by
+        rw [List.replicate_add] <;> rfl
+      have a : min 1 (n+2) = 1 := min_eq_left (by omega)
+      have b : min 2 (n+2) = 2 := min_eq_left (by omega)
+      have c : min (n+2) 1 = 1 := min_eq_right (by omega)
+      have d : min (n+2) 2 = 2 := min_eq_right (by omega)
+      change splitRates (n+2) t p m h =
+        List.replicate (plainCount (n+2) t) p ++ extras (n+2) t m h
+      interval_cases t <;>
+        simp [splitRates, plainCount, extras, a, b, c, d, last, List.append_assoc,
+          show 1 < n+2 by omega, show n+2-1 = n+1 by omega] <;> rfl
+
+private theorem rates_append (xs ys : List SlotGroup) :
+    rates (xs ++ ys) = rates xs ++ rates ys := by
+  induction xs with
+  | nil => rfl
+  | cons g xs ih => simp only [List.cons_append, rates, ih, List.append_assoc]
+
+open Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty (eraseThree)
+
+private theorem yellow (w : Window) (u : ℕ) (ht : w.ty ≤ 3) (hz : w.y = 0 → w.ty = 0) :
+    rates (slots w u 6 2 (erased w).ty w.y) =
+      List.replicate (plainCount w.y w.ty) (0,2) ++ extras w.y w.ty (0,4) (8,8) := by
+  rw [← split_eq w.y w.ty (0,2) (0,4) (8,8) ht hz]
+  by_cases h : w.ty = 3 <;>
+    simp [slots, rates, splitRates, erased, eraseThree, rateUnit, trim, enter, den, h]
+
+private theorem blue (w : Window) (u : ℕ) (ht : w.tz ≤ 3) (hz : w.z = 0 → w.tz = 0) :
+    rates (slots w u 6 3 (erased w).tz w.z) =
+      List.replicate (plainCount w.z w.tz) (2,2) ++ extras w.z w.tz (4,2) (8,2) := by
+  rw [← split_eq w.z w.tz (2,2) (4,2) (8,2) ht hz]
+  by_cases h : w.tz = 3 <;>
+    simp [slots, rates, splitRates, erased, eraseThree, rateUnit, trim, enter, den, h]
+
+def profileRates (N y z ty tz : ℕ) : Rates :=
+  extras z tz (4,2) (8,2) ++ (extras y ty (0,4) (8,8) ++
+    (List.replicate (N-y-z) (1,1) ++ (List.replicate (plainCount z tz) (2,2) ++
+      List.replicate (plainCount y ty) (0,2))))
+
+theorem profile_packed (B u : ℕ) (w : Window) (ty : w.ty ≤ 3) (tz : w.tz ≤ 3)
+    (hy : w.y = 0 → w.ty = 0) (hz : w.z = 0 → w.tz = 0) :
+    packed B (profileRates (16-w.k-w.x) w.y w.z w.ty w.tz) =
+      packed B (rates (groups w u 6 16)) := by
+  apply packed_perm
+  rw [groups, rates_append, rates_append, yellow w u ty hy, blue w u tz hz]
+  apply Multiset.coe_eq_coe.mp
+  simp only [profileRates, rates, show num u 6 = 1 from rfl,
+    List.append_nil, ← Multiset.coe_add]
+  ac_rfl
+
+#print axioms profile_packed
 end Uniform2754.LightSlotGrid
