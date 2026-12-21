@@ -166,5 +166,35 @@ theorem kept_packed_cost (q cut u b Z : ℕ) (w : Window) (h : Bool)
 
 #print axioms kept_packed_cost
 
+open _root_.Alias29.Radix _root_.Uniform2754.LightSlotRuns
+
+/-- Read the triangular product at profile m and discharge the kept
+hypothesis of sliced_grouped_step by a single integer comparison. -/
+theorem kept_packed_check (q cut u b Z target L width g M m : ℕ) (w : Window) (h : Bool)
+    (F : Paired.Duty.Numeric.Kernel) (c : ℕ → ℕ) (a : ℕ → ℕ → ℕ)
+    (hcut : cut ≤ q) (hd : 4096 ∣ den u b) (hc : slotCount (groups w u b q) ≤ q)
+    (hz : 0 < Z) (len : L = (cut+1)*(cut+1+1)/2) (hL : 0 < L) (hg : g < width) (hm : m < M)
+    (zero : ∀ i, L ≤ i → c i = 0)
+    (hguard : ∀ r, _root_.Uniform2754.LightKronecker.conv c (fieldDigits L M a) r < 2^g)
+    (hr : ∀ n ≤ cut, ∀ e ≤ n, 2^32 * incomingWord u b q w (e+(q+1)*(n-e)) ≤
+        a m (n*(n+1)/2+e) * (den u b / 4096)^n)
+    (hw : ∀ n ≤ cut, w.k+w.x+n ≤ q → ∀ e ≤ n,
+      4096^(q-n) * (16*radix b)^(q-(w.k+n)) *
+        (Z * _root_.Uniform2754.LightCost.eWeight w.k n (stepWord u b w h) (stepNext q w F n) e) ≤
+        c (L-1-(n*(n+1)/2+e)))
+    (check : 1999 * ((den u b / 4096)^q *
+      (((encode (2^width) L c * encode (2^width) (L*M) (fieldDigits L M a)) >>>
+        (width*(L-1))) / (2^(L*width))^m % 2^g)) ≤ 2^32 * Z * (2000 * target)) :
+    1999 * (∑ n ∈ range (cut+1), slicedCost 5 u b q w h true (incomingWord u b q w) F n) ≤
+      2000 * target := by
+  rw [shifted_triangle (cut+1) L width g M m len hL hg hm c a zero hguard] at check
+  have bound := kept_packed_cost q cut u b Z w h F (fun n e => a m (n*(n+1)/2+e))
+    (fun n e => c (L-1-(n*(n+1)/2+e))) hcut hd hc hr hw
+  apply Nat.le_of_mul_le_mul_left _ (by positivity : 0 < (2:ℕ)^32 * Z)
+  rw [Nat.mul_left_comm _ 1999]
+  exact (Nat.mul_le_mul_left 1999 bound).trans check
+
+#print axioms kept_packed_check
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
