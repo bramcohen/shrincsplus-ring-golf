@@ -786,6 +786,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1QuietBill](../src/Uniform2754IncompleteD1QuietBill.lean) sums the scaled first-block payout over the initial center distribution. [D1QuietAnchor](../src/Uniform2754IncompleteD1QuietAnchor.lean) bounds `anchorCost` by any table passing the integer check. [D1QuietTable](../src/Uniform2754IncompleteD1QuietTable.lean) supplies this check at dates 2 and 3 for all three widths.
 
+The six generated `D1Single` modules for last dates 2 and 3 check 148 additional moment words. [D1QuietBank](../src/Uniform2754IncompleteD1QuietBank.lean) proves that the selected `quietWord` passes the check using the actual anchor data, pooled loads and width factors. `python3 -B tools/d1_single_moments.py` checks the generated sources for all three dates.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
