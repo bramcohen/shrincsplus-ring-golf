@@ -9157,6 +9157,7 @@ globs = [
   "Uniform2754OrderedFixedTapes",
   "Uniform2754OrderedFixedWindow",
   "Uniform2754OrderedFlagClasses",
+  "Uniform2754OrderedFlagDepartures",
   "Uniform2754OrderedFreeSuffix",
   "Uniform2754OrderedFullCost",
   "Uniform2754OrderedFullPage",

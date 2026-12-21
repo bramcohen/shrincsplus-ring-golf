@@ -1,3 +1,4 @@
+import Uniform2754OrderedRecentHot
 import Uniform2754OrderedDormantDue
 import Uniform2754OrderedAppointment
 import Uniform2754OrderedGranted
@@ -45,6 +46,12 @@ inductive allowance (w : Contacts.Path) (D : Finset Seed) (s : ℕ) (hot : Bool)
     (charge : Lane → ℚ) (G d : ℕ) : Prop where
   | ordinary (C : Account) (entry : ready w s D C) (initial : C.hot=hot)
       (high : ∀ l, reserve D.card C s l ≤ charge l)
+  | recent (lag date rad : ℕ) (P : ℚ) (entry : Recent w D s lag date rad P)
+      (first : 1 ≤ s)
+      (high : ∀ l,(if l=.none then (D.card:ℚ) else P*releaseRate lag s date rad) ≤ charge l)
+  | liveNow (base : ∀ x∈D,(play x).site s=w.site s) (center : hot=true)
+      (high : 2^46 ≤ charge .centered)
+  | free (unused : (D.card:ℚ) ≤ charge .none) (used : ∀ l,l≠.none → 2^46 ≤ charge l)
   | marked (i j δ cut : ℕ) (P cap : ℚ)
       (site : appointment w D i j δ cut P) (cold : hot=false)
       (lo : 26 ≤ i) (hi : i+1 ≤ 32) (first : i+1 ≤ s) (lag : s ≤ i+1+3)
@@ -65,6 +72,9 @@ theorem allowance.pay (h : B≤44) (dates : calendar s bs) (before : s<36)
   have one := exampleSeed h dates actual k
   cases bill with
   | ordinary C entry initial high => exact ordinarySeed dates before ok one entry initial high
+  | recent lag date rad P entry first high => exact entry.pay first dates before ok one high
+  | liveNow base center high => exact centerSeed dates ok one base center high
+  | free unused used => exact unpinned dates before ok one unused used
   | marked i j δ cut P cap site cold lo hi first lag exceptionDate mass high =>
     have sub : restricted B g bs S j' t k ⊆ S k := filter_subset _ _
     refine (site.honor sub lo hi).dueAt first lag before dates ok one cold ?_
