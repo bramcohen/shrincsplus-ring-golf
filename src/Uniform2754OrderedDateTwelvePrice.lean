@@ -1,4 +1,5 @@
 import Uniform2754OrderedDateTwelveLedger
+import Uniform2754OrderedDateTwelveCeil
 /-!
 UNTESTED (not built by the author), and a PRICING module: it exists to measure one row.
 
@@ -15,7 +16,12 @@ feasible, or a check is false, the build says so; nothing depends on this module
 
 * `rowPrice_0`, `rowPrice_20`, `rowPrice_40`, `rowPrice_77`: rows `k = 0, 20, 40, 77` by `decide +kernel`.
 
-No `sorry`.  Remove this module once the real row checks exist.
+* `outerPrice`: the WHOLE date-twelve evaluation as one closed comparison (the ceiling form of `OrderedDateTwelveCeil`
+  with precision `D = 2^40`): `(sum_{k < 78} rowCeil canonical36 U 77 (2^40) k) * 2^25 <= 2^40` by `decide +kernel`;
+* `dateTwelve_table8`: `DateTwelveBound table8` from `keys : ready` and `outerPrice` (if it builds, the date-12 scalar is
+  closed up to the decidable `ready`).
+
+No `sorry`.  Remove the four row checks once `outerPrice` is priced.
 -/
 namespace Uniform2754.OrderedAssign
 open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
@@ -48,5 +54,16 @@ theorem rowPrice_40 : (∑ j ∈ Finset.range (77 + 1 - 40),
       ((77 : ℕ).factorial / j.factorial)) * 2 ^ 25 ≤
     1 * (U * (40 : ℕ).factorial * 2048 ^ 77 * (77 : ℕ).factorial) := by
   decide +kernel
+
+theorem outerPrice :
+    (∑ k ∈ Finset.range 78, rowCeil canonical36 U 77 (2 ^ 40) k) * 2 ^ 25 ≤ 2 ^ 40 := by
+  decide +kernel
+
+theorem dateTwelve_table8 (keys : Integers.ready) :
+    DateTwelveBound Short2755.Primary.RootGame.Alias29.Reentry.Partial.table8 :=
+  dateTwelveBound_of_completeEnd keys
+    (dateTwelveBound_of_ceil canonical36 U (by unfold U; positivity) (2 ^ 40) (by positivity) outerPrice)
+
+#print axioms dateTwelve_table8
 
 end Uniform2754.OrderedAssign
