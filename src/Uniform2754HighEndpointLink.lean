@@ -114,10 +114,10 @@ def reviewProjected (T : ℚ) (M : ℕ → ℚ) (n j sz : ℕ) : ℚ :=
     else 0
 
 /-- The endpoint cells the review prices, fine and coarse: `D` is `fineDest` on
-dates 25 to 31 and `HighSource.dest` on 32 to 35, and at dates 33 to 35 only
+dates 26 to 31 and `HighSource.dest` on 32 to 35, and at dates 33 to 35 only
 classes 0 to 3. -/
 def Cell (k : Fin 3) (e j : ℕ) (m : Fin 9) : Prop :=
-  ((AtBy fineDest k e ∧ 25 ≤ j ∧ j < 32) ∨ (AtBy HighSource.dest k e ∧ 32 ≤ j ∧ j < 36))
+  ((AtBy fineDest k e ∧ 26 ≤ j ∧ j < 32) ∨ (AtBy HighSource.dest k e ∧ 32 ≤ j ∧ j < 36))
     ∧ (j < 33 ∨ m.val ≤ 3)
 
 /-- The Lean endpoint weight of a cell's grouping. -/
@@ -182,7 +182,7 @@ theorem linkSuffices : LinkSuffices := by
     · rw [if_neg hp] at hb
       exact (hO k e j m hc hp).trans hb
   refine ⟨fun k e hAt hw j h26 h32 m => ?_, fun k e hAt hw j h32 h36 m hr => ?_⟩
-  · have h := key k e j m ⟨Or.inl ⟨hAt, by omega, h32⟩, Or.inl (by omega)⟩
+  · have h := key k e j m ⟨Or.inl ⟨hAt, h26, h32⟩, Or.inl (by omega)⟩
     rw [show cellWeight k e j = weightBy fineDest k e by simp [cellWeight, h32]] at h
     unfold EndTable.endPrice
     exact le_endPrice_of_weighted (lt_of_le_of_ne (weightBy_nonneg _ _ _) (Ne.symm hw)) h
