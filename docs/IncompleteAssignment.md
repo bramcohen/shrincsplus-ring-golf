@@ -434,6 +434,14 @@ Each of 70 replay modules is followed by its comparison proof. [SideCatalog](../
 * `lengths` chooses an admissible minimum age per length. An explicit forest needs a checked key or a proof of insufficient travel for each reachable count, the prescribed number of levels and the marker inequalities. An area row needs the residual check when applicable, a tilt and the scaled side inequalities for each required degree.
 * `row` bounds each weighted row of D by its fixed target. The same D must supply all four fields. The theorem handles unserved cells, derives the physical comparison and sums the targets.
 
+### Using the exact D1 formulas
+
+[D1Residual](../src/Uniform2754IncompleteD1Residual.lean) applies the checked sweep heights to an arbitrary width via `spanBounds`. This supplies the residual comparison used by area rows, including widths other than powers of two.
+
+[D1Exact](../src/Uniform2754IncompleteD1Exact.lean) defines a `Plan` with checked windows, forest or area choices, menus for reachable lengths, allowed routes, tilts and positive prices and evaluation points. Its row uses the exact node bills in each marker chord. For area rows it sets the outside multiplier to one and uses the nonnegative part of the exact charge divided by the evaluation point raised to the marking degree. The key for a count comes directly from the menu when the maximum travel permits a pair.
+
+[D1Direct](../src/Uniform2754IncompleteD1Direct.lean) takes the moment from the full stopped-history ledger. `exactPaid` gives the physical comparison for these rows. The theorem `Stem.D1.direct` needs a family of plans and `Within`, the 2,025 weighted row inequalities for that family. The exact formulas avoid separate certificate assumptions for moment and marker bounds. Evaluating or bounding those formulas is still necessary to prove `Within`.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
