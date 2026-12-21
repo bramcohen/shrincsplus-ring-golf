@@ -160,4 +160,54 @@ theorem shifted_digit (c a : ℕ → ℕ) (M m : ℕ) (hm : m < M)
 
 #print axioms conv_lt_guard
 #print axioms shifted_digit
+
+private theorem block_sum_le (M A : ℕ) (xs : ℕ → Rates) (ha : ∀ m < M, mass (xs m) ≤ A)
+    (m : ℕ) :
+    (∑ j ∈ range 81, runDigits M (fun i => lanes (xs i)) (81*m+j)) ≤ A := by
+  by_cases hm : m < M
+  · refine le_trans ?_ ((sum_lanes_le (xs m)).trans (ha m hm))
+    refine sum_le_sum fun j hj => ?_
+    have h := mem_range.mp hj
+    rw [runDigits, if_pos (by omega), show (81*m+j)/81 = m by omega,
+      show (81*m+j)%81 = j by omega] <;> exact le_rfl
+  · have z : ∀ j ∈ range 81, runDigits M (fun i => lanes (xs i)) (81*m+j) = 0 :=
+      fun j _ => runDigits_zero _ _ _ (by omega)
+    rw [sum_eq_zero z]
+    exact Nat.zero_le _
+
+/-- A window of 81 consecutive digits meets at most two adjacent profiles. -/
+theorem band_le_two (M A : ℕ) (xs : ℕ → Rates) (ha : ∀ m < M, mass (xs m) ≤ A)
+    (r : ℕ) : arrivalBand (runDigits M (fun i => lanes (xs i))) r ≤ A+A := by
+  let k := r/81-1
+  let a := runDigits M (fun i => lanes (xs i))
+  let f := fun i => if r-i < 81 then a i else 0
+  have head : (∑ i ∈ range (81*k), f i) = 0 := by
+    refine sum_eq_zero fun i hi => ?_
+    have lt := mem_range.mp hi
+    unfold f
+    rw [if_neg (by unfold k at lt; omega)]
+  change (∑ i ∈ range (r+1), f i) ≤ A+A
+  have len : r+1 ≤ 81*k+(81+81) := by unfold k; omega
+  refine le_trans (sum_le_sum_of_subset_of_nonneg (range_mono len)
+    (fun i _ _ => Nat.zero_le (f i))) ?_
+  rw [sum_range_add, head, zero_add, sum_range_add]
+  apply Nat.add_le_add
+  · refine le_trans ?_ (block_sum_le M A xs ha k)
+    refine sum_le_sum fun i _ => ?_
+    unfold f a
+    split <;> first | exact le_rfl | exact Nat.zero_le _
+  · refine le_trans ?_ (block_sum_le M A xs ha (k+1))
+    refine sum_le_sum fun i _ => ?_
+    rw [show 81*(k+1)+i = 81*k+(81+i) by omega]
+    unfold f a
+    split <;> first | exact le_rfl | exact Nat.zero_le _
+
+theorem guard_of_mass (M A C : ℕ) (xs : ℕ → Rates) (c : ℕ → ℕ)
+    (hc : ∀ i, 81 ≤ i → c i = 0) (bound : ∀ i < 81, c i ≤ C)
+    (ha : ∀ m < M, mass (xs m) ≤ A) (budget : C * (A+A) < 2^351) (r : ℕ) :
+    conv c (runDigits M (fun i => lanes (xs i))) r < 2^351 := by
+  exact conv_lt_guard c _ C 351 hc bound
+    (fun j => (Nat.mul_le_mul_left C (band_le_two M A xs ha j)).trans_lt budget) r
+
+#print axioms guard_of_mass
 end Uniform2754.LightSlotGrid
