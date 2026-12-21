@@ -31,8 +31,8 @@ private theorem lane_mul {n m : ℕ} {P Q : ℕ[X]}
   exact ⟨i+t, j+k, by omega, by omega⟩
 
 private theorem lane_factor (e u n : ℕ) :
-    LaneSupport n ((Polynomial.C e * X^1 + (Polynomial.C u * X^29 + 1))^n) := by
-  have one : LaneSupport 1 (Polynomial.C e * X^1 + (Polynomial.C u * X^29 + 1)) := by
+    LaneSupport n ((Polynomial.C e * Polynomial.X^1 + (Polynomial.C u * Polynomial.X^29 + 1))^n) := by
+  have one : LaneSupport 1 (Polynomial.C e * Polynomial.X^1 + (Polynomial.C u * Polynomial.X^29 + 1)) := by
     intro a ha
     by_cases h0 : a = 0
     · exact ⟨0, 0, by decide, h0⟩
