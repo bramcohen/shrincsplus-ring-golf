@@ -64,7 +64,6 @@ theorem broadQuote_light (u b : ℕ) (n : Bool → ℕ) (R T L : ℕ) (i seen a 
       _root_.Uniform2754.LightMode.broadQuoteN u b n R T L i seen a c r out tag := by
   unfold broadQuote _root_.Uniform2754.LightMode.broadQuoteN
   simp only [baseSum_light]
-  rfl
 
 /-- UNTESTED.  The heavy broad matrix is the light one. -/
 theorem broadMatrix_light (u b e l R T L : ℕ) (i seen out : Bool) (tag : ℕ) :
