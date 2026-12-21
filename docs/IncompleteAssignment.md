@@ -828,6 +828,8 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 
 [D1RateLimit](../src/Uniform2754IncompleteD1RateLimit.lean) and [D1PriceLimit](../src/Uniform2754IncompleteD1PriceLimit.lean) bound the price by 2^52 using the sixteen possible subsets. [D1DictCap](../src/Uniform2754IncompleteD1DictCap.lean) checks that each eligible dictionary has 1 to 89 lanes. [D1CloseDict](../src/Uniform2754IncompleteD1CloseDict.lean) therefore needs only 65 spare bits for the closing dot product. [D1RowCeiling](../src/Uniform2754IncompleteD1RowCeiling.lean) proves that a single upward rounding of a weighted packed sum covers every destination lane.
 
+[D1Parcel](../src/Uniform2754IncompleteD1Parcel.lean) represents each contribution by a destination, active length, integer weight and packed word. [D1ParcelSum](../src/Uniform2754IncompleteD1ParcelSum.lean) and [D1OpenParcels](../src/Uniform2754IncompleteD1OpenParcels.lean) prove the sum equals the open step scaled by 2^128 when the reset center is at most 30. [D1ParcelRoot](../src/Uniform2754IncompleteD1ParcelRoot.lean) and [D1CloseParcels](../src/Uniform2754IncompleteD1CloseParcels.lean) give the closing identity at scale 2^176 with a single empty mask.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
