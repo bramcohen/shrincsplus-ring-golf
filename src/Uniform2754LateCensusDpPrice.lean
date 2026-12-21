@@ -111,6 +111,21 @@ theorem rawPrice_zero (below : ℕ → ℕ → ℚ) (weight : ℕ → ℚ) (targ
   refine congrArg (weight z * ·) ?_
   rw [List.map_cons, List.prod_cons, Nat.and_zero, unit z, one_mul]
 
+/-- `rawPrice_zero` with the unit hypothesis needed only at the targets the price reads, which is
+the form a table of rows can meet: a row index past the end of the table is never a target. -/
+theorem rawPrice_zero_of_mem (below : ℕ → ℕ → ℚ) (weight : ℕ → ℚ) (targets : List ℕ)
+    (unit : ∀ z ∈ targets, below z 0 = 1) (masks : List ℕ) (fail : ℕ) :
+    rawPrice below weight targets (0 :: masks) fail = rawPrice below weight targets masks fail := by
+  have cov : coveredDates (0 :: masks) = coveredDates masks := by
+    unfold coveredDates
+    simp
+  unfold rawPrice
+  rw [cov]
+  refine congrArg List.sum (List.map_congr_left fun a _ => ?_)
+  refine congrArg _ (congrArg List.sum (List.map_congr_left fun z hz => ?_))
+  refine congrArg (weight z * ·) ?_
+  rw [List.map_cons, List.prod_cons, Nat.and_zero, unit z hz, one_mul]
+
 #print axioms rawPrice_perm
 #print axioms rawPrice_zero
 
@@ -293,8 +308,22 @@ theorem bankPrice_nonneg (B : Bank) (masks : List ℕ) (fail : ℕ) :
 theorem bankPrice_perm (B : Bank) {masks masks' : List ℕ} (h : masks.Perm masks') (fail : ℕ) :
     bankPrice B masks fail = bankPrice B masks' fail := blockPrice_perm _ _ _ h _
 
-theorem bankPrice_zero (B : Bank) (unit : ∀ z, B.below z 0 = 1) (masks : List ℕ) (fail : ℕ) :
-    bankPrice B (0 :: masks) fail = bankPrice B masks fail := blockPrice_zero _ _ _ unit _ _
+/-- A lane eligible nowhere is free under a bank, given that every row of the bank puts the
+whole helper population below its target on the empty date set.  The hypothesis ranges over the
+bank's own targets only: `Bank.below` reads zero past the end of the table, so a hypothesis over
+every index could never be met. -/
+theorem bankPrice_zero (B : Bank) (unit : ∀ z ∈ B.targets, B.below z 0 = 1) (masks : List ℕ)
+    (fail : ℕ) : bankPrice B (0 :: masks) fail = bankPrice B masks fail := by
+  rw [bankPrice, bankPrice, blockPrice, blockPrice,
+    rawPrice_zero_of_mem _ _ _ unit masks fail]
+
+/-- The unit hypothesis of `bankPrice_zero`, read off the rows. -/
+theorem Bank.below_zero_of_rows (B : Bank) (rows : ∀ r ∈ B.rows, r.2 0 = 1) :
+    ∀ z ∈ B.targets, B.below z 0 = 1 := by
+  intro z hz
+  have hlt : z < B.rows.length := List.mem_range.mp hz
+  simp only [Bank.below, List.getElem?_eq_getElem hlt, Option.map_some, Option.getD_some]
+  exact rows _ (List.getElem_mem hlt)
 
 /-- The failure mask of a date: the date's own bit when the block closes on the final date. -/
 def failWord (t : ℕ) (last : Bool) : ℕ := if last then dateMask t else 0
