@@ -16,8 +16,10 @@ theorem total_le (price x : ℕ → ℕ → ℚ) (w : ℕ → ℚ) (s : ℕ → 
       (mul_nonneg (hw i (Finset.mem_range.1 hi)) (hs b (Finset.mem_range.1 hb)))
 
 theorem step_nonneg (b : ℕ) : 0 ≤ (if b < 7 then (4000 : ℚ) / 3999 * (1000 / 999) ^ (6 - b) else 1) := by
+  have a : (0 : ℚ) ≤ 4000 / 3999 := by norm_num
+  have b' : (0 : ℚ) ≤ 1000 / 999 := by norm_num
   split_ifs
-  · exact mul_nonneg (by norm_num) (pow_nonneg (by norm_num) _)
+  · exact mul_nonneg a (pow_nonneg b' _)
   · exact zero_le_one
 
 #print axioms total_le

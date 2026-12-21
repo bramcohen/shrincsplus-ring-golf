@@ -40,7 +40,7 @@ theorem recordPriceRow_eq (u b q : ℕ) (p : Menu) (w : Window) (n : ℕ) :
       slicedCost 5 u b q w false false (incomingWord u b q w) (P q p) n := by
   unfold recordPriceRow slicedCost
   split
-  · refine congrArg (_ * ·) ?_
+  · congr 1
     have group (e : ℕ) :
         (∑ g ∈ range 6, ∑ d ∈ range 4, recordFactor p q w n g d * recordKernel u b p w.k n e g d) =
           ∑ s ∈ range (w.k+n+1), ∑ h : Bool, ∑ t : Fin 4,

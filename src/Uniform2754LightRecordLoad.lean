@@ -10,6 +10,9 @@ open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex Paired
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 open Paired.Duty.Numeric Reuse Reuse.Later
+open Bands.Cohorts.ChainRim.Adjusted.Tight
+open Forward
+open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open scoped Classical
 noncomputable section
 
