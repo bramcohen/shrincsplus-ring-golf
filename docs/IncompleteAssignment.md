@@ -315,6 +315,10 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [ForestEval](../src/Uniform2754IncompleteForestEval.lean) computes the height-two rows using lists. [ForestEvalEq](../src/Uniform2754IncompleteForestEvalEq.lean) proves agreement with the packed recurrence. [ForestTwo](../src/Uniform2754IncompleteForestTwo.lean) checks 348 packed entries for lengths 1 through 8 at gap zero and 5 through 8 at gap one. [ForestTwoPrice](../src/Uniform2754IncompleteForestTwoPrice.lean) gives every coefficient for each node through size 28. Regenerate with `python3 -B tools/incomplete_forest_two.py --write`.
 
+### Thresholds by gap start
+
+[StartThreshold](../src/Uniform2754IncompleteStartThreshold.lean) proves the scalar side bound with thresholds that depend on the gap start, size and source spot. The start belongs to the outline and therefore stays fixed for each invoice. The [threshold test](../tools/incomplete_start_threshold_check.py) checks the sum of the largest rates by cutting at the last selected rate. It includes cases where two starts have disjoint sets of optimal thresholds.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
