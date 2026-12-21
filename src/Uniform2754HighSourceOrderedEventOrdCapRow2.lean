@@ -31,7 +31,8 @@ theorem GC_le_13_10_cap {q : ℚ} {r F : ℕ → ℚ} (hr : RatesOK q r F)
 
 #print axioms GC_le_13_10_cap
 
-theorem row_gc_le2_cap {N N' u q : ℕ} {z : Bool} {tab : ℕ → ℕ → Bool → ℕ} {GamN : ℕ → ℕ} (hN : 0 < N) (hN' : 0 < N') (hu : 0 < u)
+/-- The contribution at zero may be replaced by one because there are no roots there. -/
+theorem row_gc_le2_budget (skip : Bool) (cap : ℚ) {N N' u q : ℕ} {z : Bool} {tab : ℕ → ℕ → Bool → ℕ} {GamN : ℕ → ℕ} (hN : 0 < N) (hN' : 0 < N') (hu : 0 < u)
     (hq : 0 < q)
     (path : ℕ → Site) (bit : ℕ → Bool) (hp : ∀ a, path (a + 1) = step (path a) (bit a))
     (roots : ℕ → Finset Site) (hr0 : roots 0 = ∅)
@@ -39,14 +40,14 @@ theorem row_gc_le2_cap {N N' u q : ℕ} {z : Bool} {tab : ℕ → ℕ → Bool �
     (hpos : ∀ t, t < 46 → 0 < FlN N' (rowWl N' u q z) t ∧ 0 < klN N' (rowWl N' u q z) t)
     (hT : TabOK N tab (specAN N N' u q z) (specBN N N' u q z) (specPP N u q z) GamN)
     (n : ℕ) (hn : n ≤ 46)
-    (hCg : Cg (fun s => (GamN s : ℚ) / (N : ℚ) ^ 4) n 0 ≤ 21 / 20)
+    (hCg : Cg (fun s => if skip ∧ s = 0 then 1 else (GamN s : ℚ) / (N : ℚ) ^ 4) n 0 ≤ cap)
     (hLab2 : LabelledBound2 (q : ℚ) (rowR u z) (Frow (fun t => (q : ℚ) * rowR u z t)) roots
       (fun s => max ((Frow (fun t => (q : ℚ) * rowR u z t) s)⁻¹ - 1) 0)
       (fun s => max (((q : ℚ) * rowR u z s + Frow (fun t => (q : ℚ) * rowR u z t) (s + 1))⁻¹ - 1) 0) n)
     (hwo2 : wo2 (q : ℚ) (rowR u z) (Frow (fun t => (q : ℚ) * rowR u z t)) roots
       (fun s => max ((Frow (fun t => (q : ℚ) * rowR u z t) s)⁻¹ - 1) 0)
       (fun s => max (((q : ℚ) * rowR u z s + Frow (fun t => (q : ℚ) * rowR u z t) (s + 1))⁻¹ - 1) 0) n ≤
-      3 / 10 - 1 / 20) :
+      13 / 10 - cap) :
     GC (q : ℚ) (rowR u z) (Frow (fun t => (q : ℚ) * rowR u z t)) roots
       (fun s => max ((Frow (fun t => (q : ℚ) * rowR u z t) s)⁻¹ - 1) 0)
       (fun s => max (((q : ℚ) * rowR u z s + Frow (fun t => (q : ℚ) * rowR u z t) (s + 1))⁻¹ - 1) 0)
@@ -160,9 +161,48 @@ theorem row_gc_le2_cap {N N' u q : ℕ} {z : Bool} {tab : ℕ → ℕ → Bool �
     (specAN N N' u q z) (specBN N N' u q z) (specPP N u q z) GamN
     (fun s => le_max_right _ _) (fun s => le_max_right _ _) hr0 hrr hr46 hT haN hbN
     (fun t ht => hpp t (by omega))
-  exact GC_le_13_10_cap hr roots (Stab N tab path bit) (fun s => (GamN s : ℚ) / (N : ℚ) ^ 4)
-    (fun s => le_max_right _ _) (fun s => le_max_right _ _) hcard hS0 hΓ1 hGam hHit hEv hGen n hCg hLab2 hwo2
+  let Γ (s : ℕ) : ℚ := if skip ∧ s = 0 then 1 else (GamN s : ℚ) / (N : ℚ) ^ 4
+  have hone (s : ℕ) : 1 ≤ Γ s := by
+    unfold Γ
+    split
+    · exact le_rfl
+    · exact hΓ1 s
+  have h := GC_le_Cg_add_wo2_of_labelled hr roots (Stab N tab path bit) Γ
+    (fun s => le_max_right _ _) (fun s => le_max_right _ _) hcard hS0 hone
+    (by
+      intro t
+      unfold Γ
+      split
+      · rename_i ht
+        simp only [ht.2, hr0, prod_empty, le_refl]
+      · exact hGam t)
+    hHit hEv hGen n hLab2
+  exact h.trans ((add_le_add hCg hwo2).trans (by linarith only))
 
+theorem row_gc_le2_cap {N N' u q : ℕ} {z : Bool} {tab : ℕ → ℕ → Bool → ℕ} {GamN : ℕ → ℕ} (hN : 0 < N) (hN' : 0 < N') (hu : 0 < u)
+    (hq : 0 < q)
+    (path : ℕ → Site) (bit : ℕ → Bool) (hp : ∀ a, path (a + 1) = step (path a) (bit a))
+    (roots : ℕ → Finset Site) (hr0 : roots 0 = ∅)
+    (hrr : ∀ a, roots (a + 1) ⊆ {rt path bit a}) (hcc : ∀ a, (roots a).card ≤ ccf a)
+    (hpos : ∀ t, t < 46 → 0 < FlN N' (rowWl N' u q z) t ∧ 0 < klN N' (rowWl N' u q z) t)
+    (hT : TabOK N tab (specAN N N' u q z) (specBN N N' u q z) (specPP N u q z) GamN)
+    (n : ℕ) (hn : n ≤ 46)
+    (hCg : Cg (fun s => (GamN s : ℚ) / (N : ℚ) ^ 4) n 0 ≤ 21 / 20)
+    (hLab2 : LabelledBound2 (q : ℚ) (rowR u z) (Frow (fun t => (q : ℚ) * rowR u z t)) roots
+      (fun s => max ((Frow (fun t => (q : ℚ) * rowR u z t) s)⁻¹ - 1) 0)
+      (fun s => max (((q : ℚ) * rowR u z s + Frow (fun t => (q : ℚ) * rowR u z t) (s + 1))⁻¹ - 1) 0) n)
+    (hwo2 : wo2 (q : ℚ) (rowR u z) (Frow (fun t => (q : ℚ) * rowR u z t)) roots
+      (fun s => max ((Frow (fun t => (q : ℚ) * rowR u z t) s)⁻¹ - 1) 0)
+      (fun s => max (((q : ℚ) * rowR u z s + Frow (fun t => (q : ℚ) * rowR u z t) (s + 1))⁻¹ - 1) 0) n ≤
+      3 / 10 - 1 / 20) :
+    GC (q : ℚ) (rowR u z) (Frow (fun t => (q : ℚ) * rowR u z t)) roots
+      (fun s => max ((Frow (fun t => (q : ℚ) * rowR u z t) s)⁻¹ - 1) 0)
+      (fun s => max (((q : ℚ) * rowR u z s + Frow (fun t => (q : ℚ) * rowR u z t) (s + 1))⁻¹ - 1) 0)
+      n 0 ∅ ≤ 13 / 10 := by
+  exact row_gc_le2_budget false (21/20) hN hN' hu hq path bit hp roots hr0 hrr hcc hpos hT
+    n hn (by simpa only [Bool.false_eq_true, false_and, if_false] using hCg) hLab2 (by rw [show (13:ℚ)/10 - 21/20 = 3/10 - 1/20 by norm_num]; exact hwo2)
+
+#print axioms row_gc_le2_budget
 #print axioms row_gc_le2_cap
 end
 end EventObl
