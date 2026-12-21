@@ -95,5 +95,30 @@ theorem recordPrice_bound (i : Fin 3) (q b m : ℕ) (p : Menu)
   exact chainBound h v hv
 
 #print axioms recordPrice_bound
+/-- Convert the integer chain estimate and one reduced charge record
+to the rational scale used by a ticket. The mass is the prefix denominator
+for an interior stage and the binomial denominator at the root. -/
+theorem recordScale (u b q m mass V ticket raw : ℕ) (x : ℕ × ℕ)
+    (pos : 0 < x.2) (unit : 0 < mass * advanceUnit u b q V)
+    (bound : (3999 * 999^m * H q) * ticket ≤ (4000 * 1000^m * V) * raw)
+    (record : raw * x.2 ≤ x.1 * (mass * advanceUnit u b q (H q))) :
+    (ticket : ℚ) / (mass * advanceUnit u b q V : ℕ) ≤
+      ((x.1 : ℚ) / x.2) * (4000 / 3999 * (1000 / 999)^m) := by
+  have hH : 0 < H q := by unfold H S; positivity
+  have h : ticket * (x.2 * (3999 * 999^m)) ≤
+      x.1 * (4000 * 1000^m) * (mass * advanceUnit u b q V) := by
+    refine Nat.le_of_mul_le_mul_left ?_ hH
+    calc
+      _ = (3999 * 999^m * H q) * ticket * x.2 := by ac_rfl
+      _ ≤ (4000 * 1000^m * V) * raw * x.2 := Nat.mul_le_mul_right _ bound
+      _ = (4000 * 1000^m * V) * (raw * x.2) := by rw [Nat.mul_assoc]
+      _ ≤ (4000 * 1000^m * V) * (x.1 * (mass * advanceUnit u b q (H q))) :=
+        Nat.mul_le_mul_left _ record
+      _ = _ := by unfold advanceUnit; ac_rfl
+  rw [div_pow, div_mul_div_comm, div_mul_div_comm,
+    div_le_div_iff₀ (by exact_mod_cast unit) (by positivity)]
+  exact_mod_cast h
+
+#print axioms recordScale
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
