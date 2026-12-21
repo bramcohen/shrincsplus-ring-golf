@@ -6,7 +6,7 @@ UNTESTED (not built by the author).
 given only the ordered half.  The projected half is `booked_projected`; what remains is that on the
 cells the table does not select (the ordered cells) the ordered price `O` is inside the booked ticks.
 
-Consumer: `Link.endpointPriced_of_rows` (module `Uniform2754HighEndpointRowsPriced`), whose `booked`
+Consumer: `PriceBridge.endpointPriced_of_table` (module `Uniform2754WorkerEndpointPriced`), whose `booked`
 argument this discharges down to the single ordered-cell inequality `ordered_booked`.
 
 No `sorry`.
