@@ -78,7 +78,8 @@ theorem dateTwelveRow_of_nat (S : ℕ → ℕ → ℕ) (M : ℕ) (hM : 0 < M) (N
   have hpq : (0 : ℚ) < (2048 : ℚ) ^ N := pow_pos (by norm_num) N
   have hpos : (0 : ℚ) < (M : ℚ) * (k.factorial : ℚ) * 2048 ^ N * (N.factorial : ℚ) :=
     mul_pos (mul_pos (mul_pos hMq hkq) hpq) hNq
-  rw [div_le_div_iff₀ hpos (by exact_mod_cast hRd)]
+  have hRq : (0 : ℚ) < (Rd : ℚ) := by exact_mod_cast hRd
+  rw [div_le_div_iff₀ hpos hRq]
   exact_mod_cast h
 
 theorem dateTwelveBound_of_nat_rows (S : ℕ → ℕ → ℕ) (M : ℕ) (hM : 0 < M) (Rn : ℕ → ℕ) (D : ℕ)
@@ -93,7 +94,9 @@ theorem dateTwelveBound_of_nat_rows (S : ℕ → ℕ → ℕ) (M : ℕ) (hM : 0 
   · intro k hk
     exact dateTwelveRow_of_nat S M hM 77 k (Rn k) D hD (rows k hk)
   · have hDq : (0 : ℚ) < (D : ℚ) := by exact_mod_cast hD
-    rw [← Finset.sum_div, ← Nat.cast_sum, div_le_div_iff₀ hDq (by positivity), one_mul]
+    have h25 : (0 : ℚ) < 2 ^ 25 := by norm_num
+    show ∑ k ∈ range 78, (Rn k : ℚ) / (D : ℚ) ≤ 1 / 2 ^ 25
+    rw [← Finset.sum_div, ← Nat.cast_sum, div_le_div_iff₀ hDq h25, one_mul]
     exact_mod_cast outer
 
 #print axioms dateTwelveTerm_nat
