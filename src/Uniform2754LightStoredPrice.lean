@@ -84,5 +84,58 @@ theorem pairedMenuCheck_iff (q : ℕ) (p next : Menu) (data : ℕ → ℕ) :
 #print axioms terminalMenuCheck_iff
 #print axioms pairedMenuCheck_iff
 
+/-- Check all fields of one terminal word. Its address and the three
+fixed slope powers are independent of z and its tag. -/
+def terminalRowCheck (q : ℕ) (data : ℕ → ℕ) (h : Bool) (k x y tx ty : ℕ) : Bool :=
+  let row := data (addr q h ⟨k, x, y, 0, tx, ty, 0⟩)
+  let a := menuField data (groupOf h k)
+  let base := a 0 ^ k * a 1 ^ x * a 2 ^ y
+  (List.range (q-k-x-y+1)).all fun z =>
+    let slopes := base * a 3 ^ z
+    (List.range (if z = 0 then 1 else 4)).all fun tz =>
+      decide (row / 2^(192*(4*z-3+tz)) % 2^192 * S^(k+x+y+z) ≤
+        4000 * 2^48 * (a (4+16*tx+4*ty+tz) * slopes))
+
+theorem terminal_row_read (q : ℕ) (data : ℕ → ℕ) (h : Bool) (w : Window)
+    (hw : domain q w)
+    (check : terminalRowCheck q data h w.k w.x w.y w.tx w.ty = true) :
+    L7 q data h w * S^(w.k+w.x+w.y+w.z) ≤ 4000 * 2^48 * storedPrice data h w := by
+  have size : w.k+w.x+w.y+w.z ≤ q := hw.1
+  have tz : w.tz < 4 := hw.2.2.2.1
+  have hz : w.z = 0 → w.tz = 0 := hw.2.2.2.2.2.2
+  simp only [terminalRowCheck, List.all_eq_true, List.mem_range, decide_eq_true_eq] at check
+  have hit := check w.z (by omega) w.tz (by split <;> omega)
+  simpa only [L7, addr, storedPrice, Nat.mul_assoc] using hit
+
+#print axioms terminal_row_read
+
+/-- One occupancy slice. Empty populations use only tag zero. -/
+def terminalSlice (q : ℕ) (data : ℕ → ℕ) (k : ℕ) : Bool :=
+  (List.range (q-k+1)).all fun x =>
+    (List.range (q-k-x+1)).all fun y =>
+      (List.range (if x = 0 then 1 else 4)).all fun tx =>
+        (List.range (if y = 0 then 1 else 4)).all fun ty =>
+          terminalRowCheck q data false k x y tx ty &&
+          terminalRowCheck q data true k x y tx ty
+
+theorem terminal_of_slices (q : ℕ) (p : Menu) (data : ℕ → ℕ)
+    (menu : terminalMenuCheck p data = true)
+    (slices : ∀ k ≤ q, terminalSlice q data k = true) :
+    TerminalPrice q p (L7 q data) := by
+  apply terminal_of_stored q p data ((terminalMenuCheck_iff p data).mp menu)
+  intro h w hw
+  apply terminal_row_read q data h w hw
+  obtain ⟨size, tx, ty, _, hx, hy, _⟩ := hw
+  change w.k+w.x+w.y+w.z ≤ q at size
+  have check := slices w.k (by omega)
+  simp only [terminalSlice, List.all_eq_true, List.mem_range, Bool.and_eq_true] at check
+  have pair := check w.x (by omega) w.y (by omega)
+    w.tx (by split <;> omega) w.ty (by split <;> omega)
+  cases h
+  · exact pair.1
+  · exact pair.2
+
+#print axioms terminal_of_slices
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
