@@ -37,7 +37,7 @@ theorem level_apply (d : Nat) (vals : Nat → Nat) (k : Nat) (hk : k ≤ d) (j i
     level d vals k j i = vals (j + 2 ^ (d - k) * (i % 2 ^ k)) := by
   induction k generalizing j i with
   | zero =>
-    have h0 : i % 2 ^ 0 = 0 := by simp
+    have h0 : i % 2 ^ 0 = 0 := by rw [pow_zero]; exact Nat.mod_one i
     rw [h0]
     simp [level, tip]
   | succ k ih =>
