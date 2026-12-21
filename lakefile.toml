@@ -6777,6 +6777,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdFrontTerminal",
   "Uniform2754HighSourceOrderedEventOrdGapAncestor",
   "Uniform2754HighSourceOrderedEventOrdGapBound",
+  "Uniform2754HighSourceOrderedEventOrdGapBridge",
   "Uniform2754HighSourceOrderedEventOrdGapChoices",
   "Uniform2754HighSourceOrderedEventOrdGapClaims",
   "Uniform2754HighSourceOrderedEventOrdGapCycle",
