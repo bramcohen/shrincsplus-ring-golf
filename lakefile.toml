@@ -8955,6 +8955,7 @@ globs = [
   "Uniform2754OrderedShapesSum",
   "Uniform2754OrderedShortClass",
   "Uniform2754OrderedSingle",
+  "Uniform2754OrderedSkipCover",
   "Uniform2754OrderedSoundSkeleton",
   "Uniform2754OrderedSoundTerm",
   "Uniform2754OrderedSumLift",
