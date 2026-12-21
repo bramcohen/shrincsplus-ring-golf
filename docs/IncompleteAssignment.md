@@ -425,7 +425,7 @@ Each of 70 replay modules is followed by its comparison proof. [SideCatalog](../
 
 [D1Ledger](../src/Uniform2754IncompleteD1Ledger.lean) assigns integer allowances by load in units of 10⁻⁸ µG. The first three are zero because the invoice serves loads four through 28. Lean checks that their sum is 50,759,109,631 units, or 507.59109631 µG. The theorem `ofCells` proves the 508.13 µG limit given explicit bounds on each weighted row and a check that the integer row allowances fit each load. The allowances specify targets. The sum check alone establishes no bound on a physical row.
 
-[D1Cells](../src/Uniform2754IncompleteD1Cells.lean) supplies the 2,025 integer row targets for the 42 mixed and 12 scalar keys. Each target rounds up the corresponding estimate with a 1% margin and a minimum of one unit. The kernel checks the sum at each load. The date is j + 1 and the load is i + 1. The three entries for each date are in tier order. The other cells have target zero.
+[D1Cells](../src/Uniform2754IncompleteD1Cells.lean) supplies the 2,025 integer row targets for the 42 mixed and 12 scalar keys. The estimates use 150 selected populations across the 81 date and tier pairs. For intermediate loads the pilot scales the cell estimate by its largest moment ratio under the class interpolation bound. The targets round up with a 0.5% margin and a minimum of one unit. The remaining units are distributed proportionally by largest remainder. These estimates guide allocation only. Every cell still requires a proof against its integer target. The kernel checks the sum at each load. The date is j + 1 and the load is i + 1. The three entries for each date are in tier order. The other cells have target zero.
 
 [D1Assembly](../src/Uniform2754IncompleteD1Assembly.lean) states the conditional theorem `Stem.D1.bound` for `totalCost gapRows ≤ 50813 / 100`. The generated root imports both this theorem and the scalar catalog. To apply the theorem, supply a family of rows D and the following fields of `Stem.D1.Inputs D`.
 
@@ -613,6 +613,86 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 [D1IdleCost](../src/Uniform2754IncompleteD1IdleCost.lean) separates the normalized idle contribution from the two kinds of activation. The idle term retains the rank multiplier and the target continuation.
 
 [D1IdleMove](../src/Uniform2754IncompleteD1IdleMove.lean) shows that legal idle steps satisfy the recurrence guard and select the same test and move, including the compulsory final check.
+
+[D1ActionPrice](../src/Uniform2754IncompleteD1ActionPrice.lean) cancels the common mode factor and the fixed-point denominators in direct and paired moves. The remaining coefficients are the near and far rates for each test, or the product of the two pair rates.
+
+[D1Activation](../src/Uniform2754IncompleteD1Activation.lean) separates direct and paired activation costs for each choice of lane pools. It applies the age tests and removes the first label from the second pool when both are the same.
+
+[D1PoolPrice](../src/Uniform2754IncompleteD1PoolPrice.lean) bounds the sum of point prices over candidate labels and the product sum over ordered pairs of distinct labels. It removes exactly one second slot when the two pools coincide.
+
+[D1ActionSums](../src/Uniform2754IncompleteD1ActionSums.lean) sums the individual direct and pair charges over eligible labels and bounds both sums by the corresponding activation terms.
+
+[D1PinCost](../src/Uniform2754IncompleteD1PinCost.lean) bounds the probabilities of direct and paired helper conditions by their point rates and retained fees. The same conditions imply the required age tests.
+
+[D1Convex](../src/Uniform2754IncompleteD1Convex.lean) proves that falling factorials of the population remaining after a reset have increasing first differences. A secant between two populations bounds every intermediate value.
+
+[D1Anchors](../src/Uniform2754IncompleteD1Anchors.lean) proves that nonnegative sums of the reset factors inherit monotonicity and increasing first differences. It bounds a class mass from two anchor prices or a single upper price after restoring the population factor.
+
+[D1Population](../src/Uniform2754IncompleteD1Population.lean) factors each history term into a final population factor and an ordered draw count for lanes released at reset. The resulting finite sum admits both the interpolated and upper-only bounds.
+
+[D1AnchorPlan](../src/Uniform2754IncompleteD1AnchorPlan.lean) lists 150 population anchors for 81 date and width pairs. The bracket selection supplies an upper anchor for every load through 28 and a lower anchor when available.
+
+[D1SelectedPrice](../src/Uniform2754IncompleteD1SelectedPrice.lean) converts upper prices on the selected populations into a price for each load. It uses the upper population alone when the lower anchor is absent or the requested count is too large for it.
+
+[D1AnchorMoment](../src/Uniform2754IncompleteD1AnchorMoment.lean) supplies the grouped moment bound from class envelopes with certified prices only at the selected loads. The prefix argument must show coverage and the shape of each normalized class coefficient.
+
+[D1PinWeight](../src/Uniform2754IncompleteD1PinWeight.lean) lifts the ticket probability bounds to the full product history, replacing either one lane or two distinct lanes.
+
+[D1Products](../src/Uniform2754IncompleteD1Products.lean) proves that products of nonnegative increasing convex coefficients have the same properties. [D1Factors](../src/Uniform2754IncompleteD1Factors.lean) uses this to carry the population factor through ordered draws, a reset, scaling and sums of continuations.
+
+[D1LaneRates](../src/Uniform2754IncompleteD1LaneRates.lean) separates the number of available lanes from the rate per lane before and after the reset. [D1DirectFactors](../src/Uniform2754IncompleteD1DirectFactors.lean) factors direct moves. [D1RootFactors](../src/Uniform2754IncompleteD1RootFactors.lean) extends the binomial sum to a common upper limit using zero terms, so the root inherits a single increasing coefficient that is convex from the terminal count onward.
+
+[D1DoubleFactors](../src/Uniform2754IncompleteD1DoubleFactors.lean) handles the two draws of a paired move, including the case where the second draw has no available slot. [D1ActivationFactors](../src/Uniform2754IncompleteD1ActivationFactors.lean) and [D1ModeFactors](../src/Uniform2754IncompleteD1ModeFactors.lean) combine the actions and thinning choices. [D1StepFactors](../src/Uniform2754IncompleteD1StepFactors.lean) proves that a whole step preserves the factorization for dates through 27 when the reset count and group satisfy their invariants.
+
+[D1FamilyFold](../src/Uniform2754IncompleteD1FamilyFold.lean) sets the continuation to zero on states that violate the reset invariants. This preserves the class factorization and gives an upper bound by the unrestricted rational recurrence. [D1FamilyCover](../src/Uniform2754IncompleteD1FamilyCover.lean) bounds the ticket average by the restricted recurrence when the invariants hold for every positive completion. [D1RootBound](../src/Uniform2754IncompleteD1RootBound.lean) shows that the resulting coefficient can be checked against the unrestricted recurrence at selected populations.
+
+[D1Envelope](../src/Uniform2754IncompleteD1Envelope.lean) combines the physical cover for each relevant population with selected upper bounds for the unrestricted recurrence. The resulting `ClassEnvelope` supplies the hypotheses for `anchorMoments`.
+
+[D1FeeUpdate](../src/Uniform2754IncompleteD1FeeUpdate.lean) separates the stored fees of the lanes used on a turn from the other lane fees. The resulting product identity pays for the new funding record and cancels the old fees in the transition allowance.
+
+[D1BranchRebate](../src/Uniform2754IncompleteD1BranchRebate.lean) proves that the rebate test after reset agrees with the trace calculation and that entering a recipient at the current date preserves all previous recipients.
+
+[D1ExposedRoot](../src/Uniform2754IncompleteD1ExposedRoot.lean) constructs the initial exposure and identifies the move mode for a waiting pair. [D1FixedLane](../src/Uniform2754IncompleteD1FixedLane.lean) tracks agreement on the lane site after a prescribed turn. [D1WaitingSet](../src/Uniform2754IncompleteD1WaitingSet.lean) identifies the waiting set and proves that the turn fixes the sites of busy lanes while leaving all other lane conditions unchanged.
+
+[D1PhysicalCover](../src/Uniform2754IncompleteD1PhysicalCover.lean) derives the frame proof and its reset conditions from a funded cover. Positive completions ensure the busy lanes are counted, and each transition preserves the group condition after reset.
+
+[D1LiveFrame](../src/Uniform2754IncompleteD1LiveFrame.lean) records the funding, exposed lane conditions and shared observation dates for all positive completions of a frame. Every initial owner and lane subset gives such a frame.
+
+[D1ChildCover](../src/Uniform2754IncompleteD1ChildCover.lean) combines lists of child frames and adds their budgets. [D1LaneCover](../src/Uniform2754IncompleteD1LaneCover.lean) sums those budgets over candidate lanes and ordered pairs, with empty covers for unavailable moves.
+
+[D1MoveCover](../src/Uniform2754IncompleteD1MoveCover.lean) combines the available activation choices. [D1BranchCover](../src/Uniform2754IncompleteD1BranchCover.lean) adds the idle action and combines turn cases under the one-step budget.
+
+[D1PhysicalAssembly](../src/Uniform2754IncompleteD1PhysicalAssembly.lean) reduces the physical input to one cover per turn from a live frame. Together with the bounds at selected populations, these covers imply `ClassEnvelope`.
+
+[D1EmptyTurn](../src/Uniform2754IncompleteD1EmptyTurn.lean) discharges turns without a positive completion. [D1PhysicalMoves](../src/Uniform2754IncompleteD1PhysicalMoves.lean) identifies the direct and paired moves of the physical trace. [D1DirectCover](../src/Uniform2754IncompleteD1DirectCover.lean) combines the four direct outcomes and accounts for the discount on departure.
+
+[D1SharedSite](../src/Uniform2754IncompleteD1SharedSite.lean) uses the common owner and earlier turns to show that every parent ticket in a turn case gives the same target sites for both kinds of activation.
+
+[D1TurnFacts](../src/Uniform2754IncompleteD1TurnFacts.lean) identifies the pending status, surviving lanes, mode and mask split for a realized turn. The marked and unmarked survivors account for the whole surviving set.
+
+[D1ChoiceCover](../src/Uniform2754IncompleteD1ChoiceCover.lean) reduces the turn budget to child covers for idle, direct and paired moves. Eligibility records the date, survivor count, minimum age and lane exclusions for each choice.
+
+[D1Available](../src/Uniform2754IncompleteD1Available.lean) proves that a legal trace with the recorded dormant conditions has an eligible move. The direct and paired site constraints imply the age tests, and the paired lanes are distinct.
+
+[D1ChoiceData](../src/Uniform2754IncompleteD1ChoiceData.lean) factors the turn budget into the current weight and the cost for the observed mode. [D1LiveChoice](../src/Uniform2754IncompleteD1LiveChoice.lean) applies the eligibility proof to every positive completion of a live frame.
+
+[D1LeafCases](../src/Uniform2754IncompleteD1LeafCases.lean) combines the three types of child cover for one turn. [D1LeafAssembly](../src/Uniform2754IncompleteD1LeafAssembly.lean) shows that only turn cases with a positive completion need those covers. The live frame supplies the lane inventory, final-date constraint and eligibility proof.
+
+[D1TraceJoin](../src/Uniform2754IncompleteD1TraceJoin.lean) shows that a common choice and parent turn determine the next trace entry. [D1RecoverTurn](../src/Uniform2754IncompleteD1RecoverTurn.lean) recovers the original turn from its lane conditions. [D1CaseJoin](../src/Uniform2754IncompleteD1CaseJoin.lean) proves the forward and reverse implications for the unpinned part of a child frame.
+
+[D1PinnedChoice](../src/Uniform2754IncompleteD1PinnedChoice.lean) pins the selected lanes to the sites required by a direct or paired move. [D1RecoverChoice](../src/Uniform2754IncompleteD1RecoverChoice.lean) recovers the move from the next trace entry and the pins. [D1ChildMatch](../src/Uniform2754IncompleteD1ChildMatch.lean) combines these facts with the parent turn to identify exactly which positive completions the child frame covers.
+
+[D1LeafPrice](../src/Uniform2754IncompleteD1LeafPrice.lean) charges the selected sites against the available lane fees and point rates. [D1ChildAllowance](../src/Uniform2754IncompleteD1ChildAllowance.lean) defines the child factor and proves its weighted allowance fits the price of its move.
+
+[D1SingleChild](../src/Uniform2754IncompleteD1SingleChild.lean) uses one child for a move with a positive completion and no children otherwise. [D1MoveFor](../src/Uniform2754IncompleteD1MoveFor.lean) reconstructs the physical move from the common frame data and the choice.
+
+[D1LeafBound](../src/Uniform2754IncompleteD1LeafBound.lean) matches the charge of each constructed child to the direct, paired or idle budget. [D1LiveLeaf](../src/Uniform2754IncompleteD1LiveLeaf.lean) reduces `physicalLeaves` to preserving `LiveFrame` on the explicit successor of each realized move.
+
+[D1FixedChild](../src/Uniform2754IncompleteD1FixedChild.lean) identifies the lanes involved in the move and fixes their next sites. [D1ObservedStep](../src/Uniform2754IncompleteD1ObservedStep.lean) proves agreement on the touched lanes and the new active set.
+
+[D1SharedHelpers](../src/Uniform2754IncompleteD1SharedHelpers.lean) proves agreement on the pending pair and the helper set used to update rank masks. [D1NextView](../src/Uniform2754IncompleteD1NextView.lean) combines these equalities with the common active set and observation dates.
+
+[D1MakeView](../src/Uniform2754IncompleteD1MakeView.lean) constructs the exposure from the rank and count invariants. [D1LiveAgreement](../src/Uniform2754IncompleteD1LiveAgreement.lean) proves that every positive completion of a successor recovers the same choice and agrees on the data for its next frame.
 
 ### Exact residue counts for the area bonus
 
