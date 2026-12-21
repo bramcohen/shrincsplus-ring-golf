@@ -130,9 +130,11 @@ theorem endpointPriced_of_coverage (hC : Coverage) (hS : SizeCoverage)
     (booking : ∀ (k : Fin 3) e j (m : Fin 9), Link.Cell k e j m → ¬ proj k (e+1) j m →
       1 + ⌈Uniform2754.OrderedSoundSkeleton.orderedO price k (e+1) j m * (1025 * 1024)⌉₊ ≤
         EndTable.endTicks k.val (e+1) j m.val) :
-    Link.EndpointPriced :=
-  endpointPriced_of_ordered_price price row
-    (fun _ _ _ _ h hu => Uniform2754.OrderedMenu.menu_of_coverage hC hS h hu) bound booking
+    Link.EndpointPriced := by
+  have menu : ∀ (k : Fin 3) e j (m : Fin 9), Link.Cell k e j m → ¬ proj k (e+1) j m →
+      Uniform2754.OrderedMenu.orderedMenu (j + 1) (m.val + 3) (e + 1) :=
+    fun k e j m h hu => Uniform2754.OrderedMenu.menu_of_coverage hC hS h hu
+  exact endpointPriced_of_ordered_price price row menu bound booking
 
 #print axioms endpointPriced_of_coverage
 
