@@ -7861,6 +7861,8 @@ globs = [
   "Uniform2754IncompleteD1SelectedPrice",
   "Uniform2754IncompleteD1SharedHelpers",
   "Uniform2754IncompleteD1SharedSite",
+  "Uniform2754IncompleteD1ShortAnchor",
+  "Uniform2754IncompleteD1ShortBill",
   "Uniform2754IncompleteD1ShortChord",
   "Uniform2754IncompleteD1ShortData",
   "Uniform2754IncompleteD1ShortForest",
