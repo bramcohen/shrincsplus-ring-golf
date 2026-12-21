@@ -30,12 +30,12 @@ def transfer : ℚ := (100001/100000)*(1+1/2^14)*(1+1/2^22)
 
 theorem roundingRoom :
     factor13^3*transfer ≤ (1025:ℚ)/1024 := by
-  norm_num [factor13,transfer]
+  unfold factor13 transfer; decide +kernel
 
 theorem scaleRoom {p q u : ℚ} (source : p ≤ factor13^3 * q)
     (leaf : q ≤ transfer * u) (positive : 0≤u) :
     p ≤ (1025:ℚ)/1024 * u := by
-  have a : 0≤factor13 := by norm_num [factor13]
+  have a : 0≤factor13 := by unfold factor13; decide +kernel
   refine source.trans ((mul_le_mul_of_nonneg_left leaf (pow_nonneg a 3)).trans ?_)
   rw [←mul_assoc]
   exact mul_le_mul_of_nonneg_right roundingRoom positive
