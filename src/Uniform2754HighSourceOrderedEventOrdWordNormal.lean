@@ -24,7 +24,7 @@ private theorem hA0 (t : ℕ) : 0 ≤ A t := le_max_right _ _
 private theorem hB0 (t : ℕ) : 0 ≤ B t := le_max_right _ _
 
 include hp in
-theorem normal_le {N : ℕ} (hN : N ≤ 46) : normal R KP N 0 ≤ 21/20 := by
+theorem normal_le_pow {N : ℕ} (hN : N ≤ 46) : normal R KP N 0 ≤ (2001/2000)^46 := by
   have aux (n t : ℕ) (ht : t+n ≤ 46) : normal R KP n t ≤ (2001/2000)^n := by
     induction n generalizing t with
     | zero => simp [normal]
@@ -42,19 +42,27 @@ theorem normal_le {N : ℕ} (hN : N ≤ 46) : normal R KP N 0 ≤ 21/20 := by
         rw [hroot,prod_empty]
         norm_num
   refine (aux N 0 (by omega)).trans ?_
-  apply le_trans (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2001/2000) hN)
-  norm_num
+  exact (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2001/2000) hN)
+
+include hp in
+theorem normal_le {N : ℕ} (hN : N ≤ 46) : normal R KP N 0 ≤ 21/20 := by
+  exact (normal_le_pow large wide z w path hp hN).trans (by norm_num)
 
 def jointCharge {N : ℕ} (Y : Family N) := ForestJoint.joint R B (pinsOf 0 Y) e N
+
+theorem pays_joint_of_normal {N : ℕ} (hN : N ≤ 46) (Y : Family N)
+    {c : ℝ} (hc : normal R KP N 0 ≤ c) :
+    Pays Q r F R A B Y (c * jointCharge large wide z w path Y) := by
+  have h46 : R 46 = ∅ := if_neg (by omega)
+  obtain ⟨V, hv, hle⟩ := ForestJoint.pays (rateOK large wide z) (hA0 large wide z) (hB0 large wide z) h46 hN Y
+  refine ⟨V,hv,hle.trans (mul_le_mul_of_nonneg_right hc ?_)⟩
+  have he : ∀ t x, 0 ≤ e t x := bearing_nonneg (rateOK large wide z) (hB0 large wide z) (table_nonneg (rateOK large wide z) (hA0 large wide z) (hB0 large wide z) 46)
+  exact budget_nonneg he (labels_local (hB0 large wide z) he).nonneg _ _ _
 
 include hp in
 theorem pays_joint {N : ℕ} (hN : N ≤ 46) (Y : Family N) :
     Pays Q r F R A B Y (21/20 * jointCharge large wide z w path Y) := by
-  have h46 : R 46 = ∅ := if_neg (by omega)
-  obtain ⟨V, hv, hle⟩ := ForestJoint.pays (rateOK large wide z) (hA0 large wide z) (hB0 large wide z) h46 hN Y
-  refine ⟨V,hv,hle.trans (mul_le_mul_of_nonneg_right (normal_le large wide z w path hp hN) ?_)⟩
-  have he : ∀ t x, 0 ≤ e t x := bearing_nonneg (rateOK large wide z) (hB0 large wide z) (table_nonneg (rateOK large wide z) (hA0 large wide z) (hB0 large wide z) 46)
-  exact budget_nonneg he (labels_local (hB0 large wide z) he).nonneg _ _ _
+  exact pays_joint_of_normal large wide z w path hN Y (normal_le large wide z w path hp hN)
 
 include hp in
 theorem late_le {N : ℕ} (hN : N ≤ 46)
@@ -68,6 +76,7 @@ theorem late_le {N : ℕ} (hN : N ≤ 46)
       exact sum_le_sum fun Y _ => (pays_joint large wide z w path hp hN Y).bound (rateOK large wide z) (hA0 large wide z) (hB0 large wide z)
     _ ≤ _ := by push_cast; linarith
 
+#print axioms normal_le_pow
 #print axioms normal_le
 #print axioms pays_joint
 #print axioms late_le

@@ -27,8 +27,23 @@ theorem residueKey (m n : ℕ) (s : partKey m=partKey n) (p : m/4%2049=n/4%2049)
     (a : m/4%2=n/4%2) (b : m/2%2=n/2%2) : m=n := by
   unfold partKey at s
   obtain ⟨s,t⟩ := Prod.mk.inj s
-  have f : m/4/2049=n/4/2049 ∨ m/4/2049+1=n/4/2049 ∨ m/4/2049=n/4/2049+1 := by omega
-  rcases f with h|h|h <;> omega
+  have half : m/4/2049/2 = n/4/2049/2 := by simpa only [Nat.div_div_eq_div_mul] using s
+  have odd (x : ℕ) : x%2 = (x/2049 + x%2049)%2 := by
+    conv_lhs => rw [← Nat.div_add_mod x 2049]
+    generalize x/2049 = q
+    generalize x%2049 = r
+    omega
+  have key (q r q' : ℕ) (h : q/2 = q'/2) (e : (q+r)%2 = (q'+r)%2) : q = q' := by omega
+  have same : m/4 = n/4 := by
+    rw [← Nat.div_add_mod (m/4) 2049, ← Nat.div_add_mod (n/4) 2049, p]
+    congr 2
+    apply key _ (n/4%2049) _ half
+    calc (m/4/2049 + n/4%2049)%2 = (m/4/2049 + m/4%2049)%2 := by rw [p]
+      _ = m/4%2 := (odd _).symm
+      _ = n/4%2 := a
+      _ = (n/4/2049 + n/4%2049)%2 := odd _
+  clear s p a half odd key
+  omega
 
 theorem keyUnique (x y : Phys) (e : classKey x=classKey y)
     (s : partKey (encode x).val=partKey (encode y).val) : x=y := by
