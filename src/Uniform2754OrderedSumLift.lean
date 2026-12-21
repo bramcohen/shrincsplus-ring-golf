@@ -22,6 +22,7 @@ No `sorry`.
 -/
 namespace Uniform2754.OrderedAssign
 open Finset
+open scoped Classical
 
 theorem sum_le_sum_of_injOn {ι σ : Type*} (G : Finset ι) (Sh : Finset σ) (phi : ι → σ)
     (f : ι → ℚ) (g : σ → ℚ) (hphi : ∀ a ∈ G, phi a ∈ Sh)
