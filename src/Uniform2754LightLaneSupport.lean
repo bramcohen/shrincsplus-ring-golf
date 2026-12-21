@@ -74,5 +74,33 @@ theorem laneWord_zero (cs : List PhysicalSum.ChainRim.Duty.LatePair.Joint.Group)
   omega
 
 #print axioms laneWord_zero
+open Paired WideFinal
+
+private theorem highLane_zero {n x y : ℕ} (hn : n ≤ 28) (hx : x ≤ 28) (h : n < x+y) :
+    highLane n x y = 0 := by
+  unfold highLane
+  refine laneWord_zero _ _ _ _ ?_ hx ?_ ?_ ?_
+  · simpa [span] using hn
+  · simp
+  · simp
+  · simpa [span] using h
+
+theorem coldRows_zero {q : ℕ} (hq : q ≤ 28) (d : Fin 4) (w : Window)
+    (i j : ℕ) (hi : i ≤ 28) (out : q-w.k-w.x < i+j) :
+    coldRows q d w 0 0 i j = 0 := by
+  rw [← coldEq]
+  exact Nat.eq_zero_of_le_zero ((coldLaneStrong q hq d w i j).trans
+    (highLane_zero (by omega) hi out).le)
+
+theorem hotRows_zero {q : ℕ} (hq : q ≤ 28) (d : Fin 4) (w : Window)
+    (t k : ℕ) (hw : w.x ≤ 28) (ht : t ≤ 28) (out : w.x < t+k) :
+    hotRows q d w 0 0 t k = 0 ∧ quietRows q d w 0 0 t k = 0 := by
+  have z := highLane_zero hw ht out
+  rw [← hotEq, ← quietEq]
+  exact ⟨Nat.eq_zero_of_le_zero ((hotLaneStrong q hq d w t k false).trans z.le),
+    Nat.eq_zero_of_le_zero ((hotLaneStrong q hq d w t k true).trans z.le)⟩
+
+#print axioms coldRows_zero
+#print axioms hotRows_zero
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
