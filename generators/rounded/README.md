@@ -47,6 +47,17 @@ imports the generated Upper module and `Uniform2754OrderedDateTwelveUpper` from 
 Compile it after Upper. `Uniform2754.OrderedAssign.dateTwelve : DateTwelveBound table8`
 depends on the standard axioms and checks in about 5 CPU s.
 
+The same command also writes `Uniform2754ChainRepairRoundDateTwelveSharp`.
+Compile it after Upper and `Uniform2754OrderedDateTwelveAt`. Its theorem
+`Uniform2754.OrderedAssign.dateTwelveSharp` checks the stronger bound
+`286 / 10^10` on the same sheet. This leaves room for the path count
+factor in `Uniform2754OrderedPinCap`.
+
+Finally, compile the generated `Uniform2754ChainRepairRoundLastEight`
+after Sharp and `Uniform2754OrderedPinPhysical`. It supplies
+`certifiedTerminal : OneTerminal` and `certifiedEight : LastEight`
+in `Uniform2754.PriceBridge.OrderedReserve`.
+
 ## Regular stages
 
     python3 -B "$here/regular.py" "$archive" "$out"
