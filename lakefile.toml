@@ -8799,6 +8799,8 @@ globs = [
   "Uniform2754LateWeightedTerminal",
   "Uniform2754LayerAbstraction",
   "Uniform2754Ledger",
+  "Uniform2754LightCost",
+  "Uniform2754LightCostBridge",
   "Uniform2754Limited",
   "Uniform2754Load15A",
   "Uniform2754Load15Defs",
