@@ -8923,7 +8923,6 @@ globs = [
   "Uniform2754OrderedIntervalPiece0",
   "Uniform2754OrderedIntervalPiece52",
   "Uniform2754OrderedIntervalPiece65",
-  "Uniform2754OrderedIntervalProbe",
   "Uniform2754OrderedIntervalRow60",
   "Uniform2754OrderedIntervalRows",
   "Uniform2754OrderedIntervalSplit",
