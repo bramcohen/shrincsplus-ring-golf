@@ -726,6 +726,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1MassPass](../src/Uniform2754IncompleteD1MassPass.lean) bounds the root cost by the final payout after a sequence of nonnegative forward transfers. Each transfer can combine all incoming contributions before rounding.
 
+[D1RankBelow](../src/Uniform2754IncompleteD1RankBelow.lean) proves that the packed four-column comparison counts the same words as `below`. [D1RankTable](../src/Uniform2754IncompleteD1RankTable.lean) verifies every 12-bit field by splitting the table recursively. The three RankData modules certify 31,280 entries in all. Run `python3 tools/d1_rank_columns.py` to compare the generated tables to the checked-in modules, or add `--write` to regenerate them.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
