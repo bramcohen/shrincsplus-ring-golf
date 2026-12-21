@@ -1,4 +1,3 @@
-import Mathlib.Order.Basic
 /-!
 UNTESTED (not built by the author).
 
@@ -22,7 +21,7 @@ theorem dp_bound (g m : ℕ → ℕ) (T : ℕ → ℕ → ℕ) (hT : ∀ a x y, 
   intro a
   induction a with
   | zero => exact h0
-  | succ a ih => exact (hs a).trans ((hT a _ _ ih).trans (hm a))
+  | succ a ih => exact Nat.le_trans (hs a) (Nat.le_trans (hT a _ _ ih) (hm a))
 
 theorem dp_tail (g : ℕ → ℕ) (a0 B : ℕ) (hB : ∀ a, a ≤ a0 → g a ≤ B)
     (hstep : ∀ a, a0 ≤ a → g (a + 1) ≤ g a) : ∀ a, g a ≤ B := by
@@ -32,8 +31,8 @@ theorem dp_tail (g : ℕ → ℕ) (a0 B : ℕ) (hB : ∀ a, a ≤ a0 → g a ≤
   · have key : ∀ d, g (a0 + d) ≤ B := by
       intro d
       induction d with
-      | zero => exact hB a0 le_rfl
-      | succ d ih => exact (hstep (a0 + d) (Nat.le_add_right _ _)).trans ih
+      | zero => exact hB a0 (Nat.le_refl _)
+      | succ d ih => exact Nat.le_trans (hstep (a0 + d) (Nat.le_add_right _ _)) ih
     have h := key (a - a0)
     rwa [Nat.add_sub_of_le (by omega)] at h
 
