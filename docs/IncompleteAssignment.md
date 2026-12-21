@@ -702,6 +702,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1StoredNext](../src/Uniform2754IncompleteD1StoredNext.lean) verifies stored lane payments after release. [D1Physical](../src/Uniform2754IncompleteD1Physical.lean) constructs the child frames and covers every turn for dates through 27. [D1Anchored](../src/Uniform2754IncompleteD1Anchored.lean) uses that cover to bound the packed moments given selected anchor charges, rounding and digit capacity.
 
+[D1PackedParts](../src/Uniform2754IncompleteD1PackedParts.lean) separates the 352-bit moment fields from the packed count terms. [D1SixLengths](../src/Uniform2754IncompleteD1SixLengths.lean) proves that only lengths one through six can contribute to the forest sum. [D1TermWalk](../src/Uniform2754IncompleteD1TermWalk.lean) scans them in descending order, skips zero charges and combines 156-bit scaled quotes with 96-bit scaled markers. The profile sum uses `weightedLaneSum` so that the side-plane and profile proofs can be imported together.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.

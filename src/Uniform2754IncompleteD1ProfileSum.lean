@@ -14,7 +14,7 @@ open OrbitLimits
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 namespace Stem.D1
 
-open _root_.Uniform2754.SideEval.Wide (digit laneSum)
+open _root_.Uniform2754.SideEval.Wide (digit weightedLaneSum)
 open Layout
 
 def profileSum {α : Type} (s : Finset α) (cost : α → ℕ) (v : α → RateCounts) (w : ℕ) :=
@@ -36,7 +36,7 @@ theorem sumEncoded {α : Type} (s : Finset α) (cost : α → ℕ) (v : α → R
     intro j hj
     exact Nat.mul_le_mul_left _ (((enc j hj).size i).trans
       (Nat.pow_le_pow_right (by decide : 0 < 9) (size j hj)))
-  rw [profileSum,laneSum s cost _ w lim,Nat.cast_sum,mul_sum]
+  rw [profileSum,weightedLaneSum s cost _ w lim,Nat.cast_sum,mul_sum]
   apply sum_congr rfl
   intro j hj
   rw [(enc j hj).value,Nat.cast_mul,mul_left_comm]

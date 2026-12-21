@@ -4,7 +4,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 namespace Uniform2754.SideEval.Wide
 open Finset
 
-theorem laneSum {α : Type} (s : Finset α) (a x : α → ℕ) (w : ℕ)
+theorem weightedLaneSum {α : Type} (s : Finset α) (a x : α → ℕ) (w : ℕ)
     (room : ∀ i, ∑ j ∈ s, a j * digit w i (x j) < 2^w) (d : ℕ) :
     digit w d (∑ j ∈ s, a j * x j) = ∑ j ∈ s, a j * digit w d (x j) := by
   classical
@@ -18,5 +18,5 @@ theorem laneSum {α : Type} (s : Finset α) (a x : α → ℕ) (w : ℕ)
     rw [eq,Nat.add_comm]
     exact room i
 
-#print axioms laneSum
+#print axioms weightedLaneSum
 end Uniform2754.SideEval.Wide
