@@ -44,7 +44,7 @@ theorem factor_coeff (q : ℕ) (g : SlotGroup) (P : Polynomial ℕ) (r : ℕ) :
     rw [mul_pow, mul_pow, ← pow_mul, pow_add Polynomial.X e ((q+1)*l)]
     have hC : ∀ m : ℕ, (Polynomial.C m : Polynomial ℕ) = (m : Polynomial ℕ) :=
       fun m => Polynomial.C_eq_natCast m
-    simp only [map_mul, map_pow, hC]
+    simp only [map_mul, map_pow, hC, Nat.cast_mul, Nat.cast_pow]
     ring
   rw [term, coeff_C_mul, coeff_mul_X_pow']
 
