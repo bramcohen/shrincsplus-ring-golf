@@ -66,6 +66,12 @@ def exact_source(name, out, done):
     text = re.sub(r"\bPrefix\b", "Prefix.Exact", text)
     text = re.sub(r"\bprefixMass\b", "exactPrefixMass", text)
     text = re.sub(r"\bprefixRow\b", "exactPrefixRow", text)
+    # Legal is shared with Prefix. Its new lemmas live in Prefix.Exact.Legal,
+    # so dot notation on a Legal proof would search the wrong namespace.
+    text = re.sub(
+        r"\b(h|legal)\.(clear|wait_off|wait_clear|wait_unmarked|decision|inactive|single_age|pair_age|reuse)\b",
+        r"Prefix.Exact.Legal.\2 \1", text,
+    )
     target = name.replace("Uniform2754Late", "Uniform2754LateExact")
     (out / (target + ".lean")).write_text(HEADER + name + ".lean\n" + text)
 
