@@ -1,3 +1,4 @@
+import Uniform2754LightMask
 import Uniform2754T2Sources
 import Uniform2754LightCostBridge
 
@@ -41,13 +42,49 @@ theorem evalLanes_eq (q : ℕ) (d : Fin 4) (z : Window) (b A : ℕ)
       splitLanes q d z 0 0 b A fee := by
   simp only [evalLanes, lightSumTo_eq, lanePay_eq, splitLanes, admissibleAges, sum_filter]
 
+open _root_.Uniform2754.LightCost (maskOf maskSum)
+
+/-- Use the same 16 mask codes and rank loop for the basic and grouped
+tariffs. Delay the row computation until its rank has positive weight. -/
+def evalFeeBase (q : ℕ) (d : Fin 4) (m : Mask) (r b s A p t : ℕ)
+    (bit : Bool) (D k : ℕ) :=
+  sumTo (fun code =>
+    let v := maskOf code
+    sumTo (fun j =>
+      lanePay (directRank (2^500) s v p (if bit then t else t-1) j) fun _ =>
+        let z := neutral q d s r b A p t j
+        if r = 0 then directRow z q d b m v D k else directRowG r z q d b m v D k)
+      (q+1)) 16
+
+theorem evalFeeBase_eq (q : ℕ) (d : Fin 4) (m : Mask) (r b s A p t : ℕ)
+    (bit : Bool) (D k : ℕ) :
+    evalFeeBase q d m r b s A p t bit D k = unrounded q d m r b s A p t bit D k := by
+  by_cases hr : r = 0
+  · subst r
+    rw [unrounded, if_pos rfl, directTable, maskSum]
+    simp only [evalFeeBase, lightSumTo_eq, lanePay_eq, if_true]
+  · rw [unrounded, if_neg hr, directTableG, maskSum]
+    simp only [evalFeeBase, lightSumTo_eq, lanePay_eq, if_neg hr]
+
+def evalFee (R q : ℕ) (d : Fin 4) (m : Mask) (r b s A p t : ℕ)
+    (bit : Bool) (D k : ℕ) :=
+  let v := evalFeeBase q d m r b s A p t bit D k
+  v * R + if v = 0 then 0 else feeDen q
+
+theorem evalFee_eq (R q : ℕ) (d : Fin 4) (m : Mask) (r b s A : ℕ) :
+    evalFee R q d m r b s A = feeUpper R q d m r b s A := by
+  funext p t bit D k
+  simp only [evalFee, evalFeeBase_eq, feeUpper]
+
+#print axioms evalFee_eq
+
 def evalCached (R q : ℕ) (d : Fin 4) (z : Window) (s : ℕ) (m : Mask) (r : ℕ) :=
   evalLanes (q-z.k) z.x (coldRows q d z 0 0) (hotRows q d z 0 0) (quietRows q d z 0 0)
-    (feeUpper R q d m r (q-z.k) s z.x)
+    (evalFee R q d m r (q-z.k) s z.x)
 
 theorem evalCached_eq (R q : ℕ) (d : Fin 4) (z : Window) (s : ℕ) (m : Mask) (r : ℕ) :
-    evalCached R q d z s m r = cachedUpper R q d z s m r :=
-  evalLanes_eq q d z (q-z.k) z.x _
+    evalCached R q d z s m r = cachedUpper R q d z s m r := by
+  rw [evalCached, evalFee_eq, evalLanes_eq, cachedUpper]
 
 #print axioms evalCached_eq
 end
