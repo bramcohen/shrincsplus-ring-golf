@@ -72,5 +72,36 @@ theorem slot_group_dependent (c : ℕ) (f : ℕ → ℕ → Bool → Fin 4 → �
 
 #print axioms slot_group_dependent
 
+/-- A step retains only the part of the old y population that fits.
+Compensate for the discarded part in the row coefficient so that the
+scale on the continuation stays independent of the arrival count. -/
+def slotMenuRow (S q c : ℕ) (w : Paired.Window) (a : ℕ → ℕ → ℕ)
+    (price : ℕ → ℕ → ℕ → ℕ → ℕ) (g d : ℕ) :=
+  let r := min w.y (q-w.x-c)
+  price g d w.tx (if r = 0 then 0 else w.ty) * a g 2 ^ w.x * a g 3 ^ r * S^(w.y-r)
+
+theorem slot_menu_step (S q c s : ℕ) (w : Paired.Window) (j : Bool) (t : Fin 4)
+    (a : ℕ → ℕ → ℕ) (price : ℕ → ℕ → ℕ → ℕ → ℕ) (F : Paired.Duty.Numeric.Kernel)
+    (hf : ∀ (b : Bool) (v : Paired.Window),
+      F b true v = price (slotGroupIndex v.k b) v.tx v.ty v.tz *
+        a (slotGroupIndex v.k b) 0 ^ v.k * a (slotGroupIndex v.k b) 1 ^ v.x *
+        a (slotGroupIndex v.k b) 2 ^ v.y * a (slotGroupIndex v.k b) 3 ^ v.z *
+        S^(q-v.k-v.x-v.y-v.z))
+    (hs : s ≤ c) (hc : w.x+c ≤ q) :
+    S^(w.x+w.y) * F j true (Paired.Duty.fullStep w q c s (slotHitIndex c s t)) =
+      slotMenuRow S q c w a price (slotGroupIndex s j) (slotHitIndex c s t) *
+        a (slotGroupIndex s j) 0 ^ s * a (slotGroupIndex s j) 1 ^ (c-s) * S^(q-c) := by
+  let r := min w.y (q-w.x-c)
+  have ex : w.x+w.y+(q-s-(c-s)-w.x-r) = w.y-r+(q-c) := by unfold r; omega
+  have pow : S^(w.x+w.y) * S^(q-s-(c-s)-w.x-r) = S^(w.y-r) * S^(q-c) := by
+    rw [← pow_add, ← pow_add, ex]
+  unfold r at pow
+  rw [hf]
+  simp only [Paired.Duty.fullStep, slotMenuRow]
+  rw [← Nat.mul_assoc, Nat.mul_right_comm (S^(w.x+w.y)), pow]
+  ring
+
+#print axioms slot_menu_step
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
