@@ -66,8 +66,9 @@ theorem le_shapesSum_of_mem {σ : Type*} {Sh : Finset σ} {S : σ → Finset (�
     {s : σ} (hs : s ∈ Sh) :
     cellsSum (S s) (T s) (Pf s) q (k s) (m s) ≤ shapesSum Sh S T Pf q k m := by
   unfold shapesSum
-  exact single_le_sum (f := fun s => cellsSum (S s) (T s) (Pf s) q (k s) (m s))
-    (fun s _ => cellsSum_nonneg (S s) (hT s) (hP s) q (k s) (m s)) hs
+  let F (t : σ) := cellsSum (S t) (T t) (Pf t) q (k t) (m t)
+  have pos (t : σ) (_ : t ∈ Sh) : 0 ≤ F t := cellsSum_nonneg (S t) (hT t) (hP t) q (k t) (m t)
+  exact single_le_sum (f := F) pos hs
 
 /-- One placement term of one cell of one shape bounds the whole ordered price from below. -/
 theorem le_shapesSum_of_term {σ : Type*} {Sh : Finset σ} {S : σ → Finset (ℕ × ℕ × ℕ × ℕ)}
@@ -77,10 +78,17 @@ theorem le_shapesSum_of_term {σ : Type*} {Sh : Finset σ} {S : σ → Finset (�
     (hi : i ≤ x.2.1) (hj : j ≤ x.2.2.1) (hh : h ≤ x.2.2.2) {X : ℚ}
     (hX : X ≤ T s x.1 x.2.1 x.2.2.1 x.2.2.2 * assignFee (Pf s (assignCount x.1 x.2.1 x.2.2.1 i j))
       x.2.1 x.2.2.1 x.2.2.2 i j h (freeSlots q (k s) (m s) (assignCount x.1 x.2.1 x.2.2.1 i j))) :
-    X ≤ shapesSum Sh S T Pf q k m :=
-  hX.trans <| (le_cellContribution_of_term (hT s _ _ _ _) (hP s) q (k s) (m s) x.1 x.2.1 x.2.2.1 x.2.2.2
-    hi hj hh).trans <| (le_cellsSum_of_mem (hT s) (hP s) q (k s) (m s) hx).trans
-    (le_shapesSum_of_mem hT hP q k m hs)
+    X ≤ shapesSum Sh S T Pf q k m := by
+  have h1 : T s x.1 x.2.1 x.2.2.1 x.2.2.2 * assignFee (Pf s (assignCount x.1 x.2.1 x.2.2.1 i j))
+      x.2.1 x.2.2.1 x.2.2.2 i j h (freeSlots q (k s) (m s) (assignCount x.1 x.2.1 x.2.2.1 i j)) ≤
+      cellContribution (T s x.1 x.2.1 x.2.2.1 x.2.2.2) (Pf s) q (k s) (m s) x.1 x.2.1 x.2.2.1 x.2.2.2 :=
+    le_cellContribution_of_term (hT s _ _ _ _) (hP s) q (k s) (m s) x.1 x.2.1 x.2.2.1 x.2.2.2 hi hj hh
+  have h2 : cellContribution (T s x.1 x.2.1 x.2.2.1 x.2.2.2) (Pf s) q (k s) (m s) x.1 x.2.1 x.2.2.1 x.2.2.2 ≤
+      cellsSum (S s) (T s) (Pf s) q (k s) (m s) :=
+    le_cellsSum_of_mem (hT s) (hP s) q (k s) (m s) hx
+  have h3 : cellsSum (S s) (T s) (Pf s) q (k s) (m s) ≤ shapesSum Sh S T Pf q k m :=
+    le_shapesSum_of_mem hT hP q k m hs
+  exact hX.trans (h1.trans (h2.trans h3))
 
 #print axioms triple_single_le
 #print axioms le_cellContribution_of_term
