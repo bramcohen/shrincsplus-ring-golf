@@ -4486,6 +4486,7 @@ globs = [
   "Uniform2754ChainRepairGapOriginEstimate",
   "Uniform2754ChainRepairGapOriginFolds",
   "Uniform2754ChainRepairGapOriginInitial",
+  "Uniform2754ChainRepairGapOriginLater",
   "Uniform2754ChainRepairGapOriginLinear",
   "Uniform2754ChainRepairGapOriginMulti",
   "Uniform2754ChainRepairGapOriginPacked",
