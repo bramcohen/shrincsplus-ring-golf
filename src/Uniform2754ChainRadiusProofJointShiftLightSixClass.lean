@@ -120,6 +120,58 @@ theorem dotS_mono (u b q k n e : ℕ) (i j : Bool) (F : SFee)
 #print axioms dotS_le
 #print axioms dotS_mono
 
+/-- UNTESTED.  The fee in `dot` is read monotonically. -/
+theorem dot_mono (u b k n e : ℕ) (i j : Bool) (F G : CountFee) (h : ∀ a s, F a s ≤ G a s) :
+    dot u b k n e i j F ≤ dot u b k n e i j G := by
+  unfold dot
+  rw [sumTo_eq, sumTo_eq]
+  refine sum_le_sum fun s _ => ?_
+  exact Nat.add_le_add (Nat.mul_le_mul_left _ (h true s)) (Nat.mul_le_mul_left _ (h false s))
+
+/-- UNTESTED.  `lineCost` is monotone in the fee. -/
+theorem lineCost_mono (u b q : ℕ) (w : Window) (i j : Bool) (M : ℕ → ℕ) (F G : CountFee) (n : ℕ)
+    (h : ∀ a s, F a s ≤ G a s) : lineCost u b q w i j M F n ≤ lineCost u b q w i j M G n := by
+  unfold lineCost
+  split_ifs
+  · refine Nat.mul_le_mul_left _ ?_
+    rw [sumTo_eq, sumTo_eq]
+    exact sum_le_sum fun e _ => Nat.mul_le_mul_left _ (dot_mono u b w.k n e i j F G h)
+  · exact le_rfl
+
+/-- UNTESTED.  The counter run with an `S`-indexed fee: arrival `n` reads the fee at `min q (S+n)`, exactly the
+occupied-population bound of a full step; the rate and the line cost are unchanged. -/
+def countRunS (u b q : ℕ) (F : SFee) (S : ℕ) (h : Bool) (w : Window) : ℕ :=
+  sumTo (fun n => lineCost u b q w h true (incomingWord u b q w) (fun a s => F a s (min q (S+n))) n) (q+1)
+
+/-- UNTESTED.  An `S`-indexed fee below a scalar fee gives a run below the scalar run. -/
+theorem countRunS_le (u b q : ℕ) (F : SFee) (G : CountFee) (S : ℕ) (h : Bool) (w : Window)
+    (hF : ∀ a s S', F a s S' ≤ G a s) : countRunS u b q F S h w ≤ countRun u b q G h w := by
+  unfold countRunS countRun
+  rw [sumTo_eq, sumTo_eq]
+  exact sum_le_sum fun n _ => lineCost_mono u b q w h true _ _ G n (fun a s => hF a s _)
+
+/-- UNTESTED.  A fee monotone in `S` makes the run monotone in `S`. -/
+theorem countRunS_mono (u b q : ℕ) (F : SFee) (h : Bool) (w : Window)
+    (hm : ∀ a s S S', S ≤ S' → F a s S ≤ F a s S') {S S' : ℕ} (hS : S ≤ S') :
+    countRunS u b q F S h w ≤ countRunS u b q F S' h w := by
+  unfold countRunS
+  rw [sumTo_eq, sumTo_eq]
+  refine sum_le_sum fun n _ => lineCost_mono u b q w h true _ _ _ n (fun a s => hm a s _ _ ?_)
+  omega
+
+/-- UNTESTED.  The `S`-indexed tagged step: the run of every tagged window of used population `S = k+x+y+z` is at most
+the next stage's value `G h k S`. -/
+def TaggedCountS (u b q : ℕ) (F G : SFee) : Prop :=
+  ∀ (k x y z : Fin (q+1)), k.val+x.val+y.val+z.val ≤ q →
+    ∀ (ty tz : Fin 4) (h : Bool), (y.val=0 → ty.val=0) → (z.val=0 → tz.val=0) →
+      countRunS u b q F (k.val+x.val+y.val+z.val) h ⟨k,x,y,z,0,ty,tz⟩ ≤
+        G h k.val (k.val+x.val+y.val+z.val)
+
+#print axioms dot_mono
+#print axioms lineCost_mono
+#print axioms countRunS_le
+#print axioms countRunS_mono
+
 end Six
 end Later
 end Reuse
