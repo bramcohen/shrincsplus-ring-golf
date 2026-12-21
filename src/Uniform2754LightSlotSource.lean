@@ -135,5 +135,36 @@ theorem slot_literal_bound (u b q n e Z : ℕ) (w : Window) (h : Bool)
 
 #print axioms slot_literal_bound
 
+/-- Combine the runs and grouped literal certificates. The factor
+4096^(q-n) cancels within each summand before summing the kept rows. -/
+theorem kept_packed_cost (q cut u b Z : ℕ) (w : Window) (h : Bool)
+    (F : Paired.Duty.Numeric.Kernel) (run coeff : ℕ → ℕ → ℕ)
+    (hcut : cut ≤ q) (hd : 4096 ∣ den u b) (hc : slotCount (groups w u b q) ≤ q)
+    (hr : ∀ n ≤ cut, ∀ e ≤ n, 2^32 * incomingWord u b q w (e+(q+1)*(n-e)) ≤
+        run n e * (den u b / 4096)^n)
+    (hm : ∀ n ≤ cut, w.k+w.x+n ≤ q → ∀ e ≤ n,
+      4096^(q-n) * (16*radix b)^(q-(w.k+n)) *
+        (Z * _root_.Uniform2754.LightCost.eWeight w.k n (stepWord u b w h) (stepNext q w F n) e) ≤
+        coeff n e) :
+    2^32 * Z * (∑ n ∈ range (cut+1), slicedCost 5 u b q w h true (incomingWord u b q w) F n) ≤
+      (den u b / 4096)^q * (∑ n ∈ range (cut+1), ∑ e ∈ range (n+1), coeff n e * run n e) := by
+  rw [mul_sum, mul_sum]
+  refine sum_le_sum fun n hn => ?_
+  have lo := Nat.le_of_lt_succ (mem_range.mp hn)
+  have hnq := lo.trans hcut
+  rw [sliced_bill, billAt_eq _ _ _ _ _ _ _ _ hc n hnq, mul_sum, mul_sum]
+  refine sum_le_sum fun e he => ?_
+  have he' := Nat.le_of_lt_succ (mem_range.mp he)
+  rw [table_entry q _ hc n hnq e he', entry, incomingWord_expansion, weightAt]
+  split
+  · rename_i ok
+    have p := Nat.mul_le_mul (runs_normalize u b q n e (run n e) w hnq hd (hr n lo e he'))
+      (hm n lo ok e he')
+    apply Nat.le_of_mul_le_mul_left _ (by positivity : 0 < (4096:ℕ)^(q-n))
+    refine le_trans (le_of_eq ?_) (p.trans_eq ?_) <;> ring
+  · simp
+
+#print axioms kept_packed_cost
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
