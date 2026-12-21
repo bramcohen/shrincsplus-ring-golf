@@ -110,4 +110,51 @@ theorem step_with_spill (q cut u b D R scale target : ℕ) (hcut : cut ≤ q)
 
 #print axioms combine_limits
 #print axioms step_with_spill
+
+/-- A single packed word holds all row totals. Each group contributes
+a power of a linear factor, with no expansion of the individual slots. -/
+def rowCode (R : ℕ) : List SlotGroup → ℕ
+  | [] => 1
+  | g :: gs => (1 + g.early * R + g.late * R)^g.count * rowCode R gs
+
+def packedSpill (q cut : ℕ) (gs : List SlotGroup) (cap : ℕ → ℕ) : ℕ :=
+  let B := rowCode 1 gs + 1
+  let word := rowCode B gs
+  sumTo (fun j => word / B^(cut+1+j) % B * cap (cut+1+j)) (q-cut)
+
+open Polynomial (eval_mul eval_pow eval_add eval_one eval_C eval_X)
+open Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.RefinedGate (readEval)
+open Alias29.Radix (unpack)
+
+private theorem rowCode_eval (gs : List SlotGroup) (R : ℕ) :
+    (series 0 gs).eval R = rowCode R gs := by
+  induction gs with
+  | nil => simp [series, rowCode]
+  | cons g gs ih =>
+    simp only [series, factor, rowCode, eval_mul, eval_pow, eval_add, eval_one, eval_C,
+      eval_X, Nat.zero_add, pow_one, ih]
+
+theorem rowCode_read (gs : List SlotGroup) (n : ℕ) :
+    let B := rowCode 1 gs + 1
+    rowCode B gs / B^n % B = rowMass (rates gs) n := by
+  let B := rowCode 1 gs + 1
+  have h : (series 0 gs).eval 1 < B := by
+    rw [rowCode_eval]
+    exact Nat.lt_succ_self _
+  have digit (z i : ℕ) : unpack B z i = z / B^i % B := by
+    induction i generalizing z with
+    | zero => simp [unpack]
+    | succ i ih => rw [unpack, ih, Nat.div_div_eq_div_mul, pow_succ']
+  have eq := readEval (series 0 gs) B n h
+  rw [digit, rowCode_eval, series_coeff, ← row_expansion] at eq
+  exact eq
+
+theorem packedSpill_eq (q cut : ℕ) (gs : List SlotGroup) (cap : ℕ → ℕ) :
+    packedSpill q cut gs cap = spillAt q cut (rates gs) cap := by
+  simp only [packedSpill, sumTo_eq_range, spillAt]
+  refine sum_congr rfl fun j _ => ?_
+  exact congrArg (fun x => x * cap (cut+1+j)) (rowCode_read gs (cut+1+j))
+
+#print axioms rowCode_read
+#print axioms packedSpill_eq
 end Uniform2754.LightSlotTail
