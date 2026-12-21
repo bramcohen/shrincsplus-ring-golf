@@ -76,111 +76,26 @@ def account (P : Panel) (k e l s : ℕ) (off : Bool) (m t : Mask) :=
 def collect (P : Panel) (k e l : ℕ) (off : Bool) :=
   sumTo (fun s => ∑ m,∑ t, account P k e l s off m t) (k+e+l+1)
 
-/-- Charge every row with at least slots units left. Smaller budgets
-    need an empty-front proof only up to the actual remaining budget. -/
-structure RowPricesAt (slots q : ℕ) (P : Panel) : Prop where
-  front : ∀ d : Fin 4, ∀ (b : ℕ) (m : Mask), d ∈ m → ∀ i : Bool,
-    b ≤ q → b < slots → 2*(Partial.due i d m).card ≤ q-b →
-    emptyFront (Partial.due i d m).card q d b m b
-  live : ∀ d : Fin 4, ∀ w : Window, ∀ s m, m ∈ Bands.first d →
-    s ≤ w.k → w.k+w.x ≤ q → w.k+slots ≤ q →
-    cached gridUnit q d w s m 0 ≤ P 0 (min m.card 2) w.k s
-  due : ∀ d : Fin 4, ∀ w : Window, ∀ s m, d ∈ m → ∀ r, (∃ i, (Partial.due i d m).card = r) → 1 ≤ r →
-    s+r ≤ w.k → w.k+w.x ≤ q → w.k+slots ≤ q → 2*r ≤ w.k →
-    cached gridUnit q d w s m r ≤ P r (min m.card 2) w.k s
-
-/-- Only the windows within the post-arrival occupied bound must fit
-    this panel. The front condition is independent of the window ages. -/
-structure RowsWithin (slots q S : ℕ) (P : Panel) : Prop where
-  front : ∀ d : Fin 4, ∀ (b : ℕ) (m : Mask), d ∈ m → ∀ i : Bool,
-    b ≤ q → b < slots → 2*(Partial.due i d m).card ≤ q-b →
-    emptyFront (Partial.due i d m).card q d b m b
-  live : ∀ d : Fin 4, ∀ w : Window,
-    min q (w.k+w.x+w.y+w.z) ≤ S → ∀ s m, m ∈ Bands.first d →
-    s ≤ w.k → w.k+w.x ≤ q → w.k+slots ≤ q →
-    cached gridUnit q d w s m 0 ≤ P 0 (min m.card 2) w.k s
-  due : ∀ d : Fin 4, ∀ w : Window,
-    min q (w.k+w.x+w.y+w.z) ≤ S → ∀ s m, d ∈ m → ∀ r, (∃ i, (Partial.due i d m).card = r) → 1 ≤ r →
-    s+r ≤ w.k → w.k+w.x ≤ q → w.k+slots ≤ q → 2*r ≤ w.k →
-    cached gridUnit q d w s m r ≤ P r (min m.card 2) w.k s
-
-theorem RowPricesAt.withinTop {slots q : ℕ} {P : Panel} (ok : RowPricesAt slots q P) :
-    RowsWithin slots q q P :=
-  ⟨ok.front,fun d w _ => ok.live d w,fun d w _ => ok.due d w⟩
-
-structure RowPrices (q : ℕ) (P : Panel) : Prop where
-  front : ∀ d : Fin 4, ∀ (b : ℕ) (m : Mask), d ∈ m → ∀ i : Bool,
-    b ≤ q → b ≤ 1 → 2*(Partial.due i d m).card ≤ q-b →
-    emptyFront (Partial.due i d m).card q d b m b
-  live : ∀ d : Fin 4, ∀ w : Window, ∀ s m, m ∈ Bands.first d →
-    s ≤ w.k → w.k+w.x ≤ q → w.k+2 ≤ q →
-    cached gridUnit q d w s m 0 ≤ P 0 (min m.card 2) w.k s
-  due : ∀ d : Fin 4, ∀ w : Window, ∀ s m, d ∈ m → ∀ r, (∃ i, (Partial.due i d m).card = r) → 1 ≤ r →
-    s+r ≤ w.k → w.k+w.x ≤ q → w.k+2 ≤ q → 2*r ≤ w.k →
-    cached gridUnit q d w s m r ≤ P r (min m.card 2) w.k s
-
-theorem Prices.toRows {q : ℕ} {P : Panel} (ok : Prices q P) : RowPrices q P := by
-  refine ⟨?_,ok.live,?_⟩
-  · intro d b m _ i _ hb h big x j hj
-    have f := ok.front d b m (Partial.due i d m).card (by omega)
-    exact f big ⟨x.val,by omega⟩ ⟨j.val,by omega⟩ hj
-  intro d w s m hm r _
-  exact ok.due d w s m hm r
-
-/-- Above five lanes the full coefficient is charged for each selected
-    mask. It cannot be summed over masks as a unit coefficient. -/
-def laneWeight (i : Fin 3) (k e l s : ℕ) (t m : Mask) :=
-  if e+l ≤ 5 then basisWeight 16 k (Paired.lanes e l) t m s else
-    (if t.Nonempty then 1 else 4) *
-      (fullCoeff (Event.width i) 7 k (Paired.lanes e l) t true s +
-       fullCoeff (Event.width i) 7 k (Paired.lanes e l) t false s)
-
-private theorem weight_eq_laneWeight (i : Fin 3) (k e l n b s : ℕ) (t m : Mask) :
-    weight 5 (Event.width i) k (fun a => if a then l else e) n b (e+l) s t m =
-    if s+b+t.card ≤ n ∧ t.card*2 ≤ e+l ∧ e+l < 26+t.card*2 then
-      laneWeight i k e l s t m else 0 := by
-  unfold weight laneWeight
-  by_cases h : e+l ≤ 5
-  · simp only [if_pos h,eligibleWeight] <;> rfl
-  simp only [if_neg h] <;> rfl
-
-def accountAt (i : Fin 3) (P : Panel) (k e l s : ℕ) (off : Bool) (m t : Mask) :=
-  let c := k+e+l
-  let r := t.card
-  if s+r ≤ c ∧ 2*r ≤ e+l ∧ ¬(r=0 ∧ off=true) then
-    laneWeight i k e l s t m * P r (min m.card 2) c s
-  else 0
-
-def collectAt (i : Fin 3) (P : Panel) (k e l : ℕ) (off : Bool) :=
-  sumTo (fun s => ∑ m,∑ t, accountAt i P k e l s off m t) (k+e+l+1)
-
-theorem collectAt_eq (i : Fin 3) (P : Panel) (k e l : ℕ) (off : Bool) (h : e+l ≤ 5) :
-    collectAt i P k e l off = collect P k e l off := by
-  simp only [collectAt,collect,accountAt,account,laneWeight,if_pos h]
-
-theorem combinedWithin {slots q S : ℕ} {P : Panel} (ok : RowsWithin slots q S P)
+theorem combined {q : ℕ} {P : Panel} (ok : Prices q P)
     (i : Fin 3) (h j : Bool) (w : Window) (e l : ℕ)
-    (good : w.k+w.x+e+l ≤ q)
-    (inside : min q (w.k+w.x+w.y+w.z+e+l) ≤ S) :
+    (good : w.k+w.x+e+l ≤ q) :
     (∑ d,contracted 5 gridUnit i q d h j w e l) ≤
-    if w.k+e+l+slots ≤ q then collectAt i P w.k e l (h || j) else 0 := by
+    if w.k+e+l+2 ≤ q then collect P w.k e l (h || j) else 0 := by
+  have hq := ok.high
   let z := advance w e l
-  have used : min q (z.k+z.x+z.y+z.z) ≤ S := by
-    change min q (w.k+e+l+w.x+w.y+w.z) ≤ S
-    rw [show w.k+e+l+w.x+w.y+w.z = w.k+w.x+w.y+w.z+e+l by omega]
-    exact inside
   have zk : z.k=w.k+e+l := rfl
   have zx : z.x=w.x := rfl
   split
   · next hc =>
-    unfold contracted collectAt
+    unfold contracted collect
     dsimp only
     rw [sum_comm,sumTo_eq]
     refine sum_le_sum fun s hs => uniqueInvoice h j _ _ ?_
     intro d m hm
     have hs' : s ≤ w.k+e+l := Nat.le_of_lt_succ (mem_range.mp hs)
-    rw [weight_eq_laneWeight i w.k e l q (q-(advance w e l).k) s (Partial.due h d m) m]
-    unfold accountAt
+    unfold weight
+    rw [if_pos (show e+l ≤ 5 by omega)]
+    unfold eligibleWeight account
     dsimp only
     split
     · next he =>
@@ -195,8 +110,8 @@ theorem combinedWithin {slots q S : ℕ} {P : Panel} (ok : RowsWithin slots q S 
       by_cases empty : Partial.due h d m = ∅
       · obtain ⟨_,_,c⟩ := firstOrDue d h j m hm empty
         rw [empty,card_empty]
-        exact ok.live d z used s m c (by omega) (by omega) (by omega)
-      exact ok.due d z used s m (mem_filter.mp (mem_filter.mp hm).1).2 (Partial.due h d m).card ⟨h,rfl⟩
+        exact ok.live d z s m c (by omega) (by omega) (by omega)
+      exact ok.due d z s m (mem_filter.mp (mem_filter.mp hm).1).2 _
         (card_pos.mpr (nonempty_iff_ne_empty.mpr empty)) (by omega) (by omega) (by omega) (by omega)
     rw [zero_mul];exact Nat.zero_le _
   · next hc =>
@@ -204,46 +119,12 @@ theorem combinedWithin {slots q S : ℕ} {P : Panel} (ok : RowsWithin slots q S 
     unfold contracted
     dsimp only
     refine sum_eq_zero fun s _ => sum_eq_zero fun m _ => ?_
-    by_cases bad : (Partial.due h d m).card*2 ≤ e+l
-    · have dm : d ∈ m := (mem_filter.mp (mem_filter.mp hm).1).2
-      have front := ok.front d (q-z.k) m dm h (Nat.sub_le _ _) (by omega) (by omega)
-      rw [emptyCache gridUnit q d z s m _ (q-z.k) front le_rfl,mul_zero]
+    have hi : (Partial.due h d m).card ≤ 4 := by simpa using card_le_univ (Partial.due h d m)
+    by_cases hx : (Partial.due h d m).card ≤ q-(q-z.k)
+    · rw [emptyCache gridUnit q d z s m _ 1 (ok.front d (q-z.k) m _ hx) (by omega),mul_zero]
+    have bad : ¬ (Partial.due h d m).card*2 ≤ e+l := by omega
     simp [weight,eligibleWeight,bad]
 
-theorem combinedFrom {slots q : ℕ} {P : Panel} (ok : RowPricesAt slots q P)
-    (i : Fin 3) (h j : Bool) (w : Window) (e l : ℕ)
-    (good : w.k+w.x+e+l ≤ q) :
-    (∑ d,contracted 5 gridUnit i q d h j w e l) ≤
-    if w.k+e+l+slots ≤ q then collectAt i P w.k e l (h || j) else 0 :=
-  combinedWithin ok.withinTop i h j w e l good (min_le_left _ _)
-
-theorem combinedAt {q : ℕ} {P : Panel} (ok : RowPrices q P)
-    (i : Fin 3) (h j : Bool) (w : Window) (e l : ℕ)
-    (good : w.k+w.x+e+l ≤ q) :
-    (∑ d,contracted 5 gridUnit i q d h j w e l) ≤
-    if w.k+e+l+2 ≤ q then collectAt i P w.k e l (h || j) else 0 := by
-  have rows : RowPricesAt 2 q P := by
-    refine ⟨?_,ok.live,ok.due⟩
-    intro d b m dm i bound small
-    exact ok.front d b m dm i bound (by omega)
-  exact combinedFrom rows i h j w e l good
-
-theorem combined {q : ℕ} {P : Panel} (ok : Prices q P)
-    (i : Fin 3) (h j : Bool) (w : Window) (e l : ℕ)
-    (good : w.k+w.x+e+l ≤ q) :
-    (∑ d,contracted 5 gridUnit i q d h j w e l) ≤
-    if w.k+e+l+2 ≤ q then collect P w.k e l (h || j) else 0 := by
-  have hq := ok.high
-  have bound := combinedAt ok.toRows i h j w e l good
-  by_cases hc : w.k+e+l+2 ≤ q
-  · rw [if_pos hc,collectAt_eq i P w.k e l (h || j) (by omega)] at bound
-    rwa [if_pos hc]
-  rw [if_neg hc] at bound
-  rwa [if_neg hc]
-
-#print axioms combinedWithin
-#print axioms combinedFrom
-#print axioms combinedAt
 #print axioms combined
 end SmallLane
 end WideFinal

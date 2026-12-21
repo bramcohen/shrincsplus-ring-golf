@@ -46,65 +46,6 @@ open WideFinal.SmallLane
 set_option maxHeartbeats 35000000
 set_option Elab.async false
 
-private theorem entryBlocks (f : ℕ → ℕ) (n b : ℕ) :
-    (∑ x ∈ range (b*n), f x) =
-      ∑ l ∈ range b, ∑ e ∈ range n, f (e+n*l) := by
-  induction b with
-  | zero => simp
-  | succ b ih =>
-    rw [Nat.succ_mul,sum_range_add,ih,sum_range_succ]
-    refine congrArg (fun z => (∑ l ∈ range b, ∑ e ∈ range n, f (e+n*l)) + z) ?_
-    refine sum_congr rfl fun e _ => ?_
-    rw [Nat.mul_comm b n,Nat.add_comm (n*b) e]
-
-/-- The two row guards together cut the square down to e+l < span.
-    For q = 28 even the largest window needs only 378 of 841 cells. -/
-def entrySpan (q : ℕ) (w : Window) := q+1-(w.k+max 2 w.x)
-
-def entryTriangle (i : Fin 3) (q : ℕ) (Z : WideFinal.SmallLane.Panel)
-    (off : Bool) (w : Window) :=
-  sumTo (fun l => sumTo (fun e => collectRowAt i q Z off w (e+(q+1)*l))
-    (entrySpan q w-l)) (entrySpan q w)
-
-theorem entryTriangle_eq (i : Fin 3) (q : ℕ) (Z : WideFinal.SmallLane.Panel)
-    (off : Bool) (w : Window) :
-    entryTriangle i q Z off w = sumTo (collectRowAt i q Z off w) ((q+1)^2) := by
-  have small : entrySpan q w ≤ q+1 := Nat.sub_le _ _
-  have vanish (e l : ℕ) (he : e < q+1) (out : entrySpan q w ≤ e+l) :
-      collectRowAt i q Z off w (e+(q+1)*l) = 0 := by
-    unfold collectRowAt
-    dsimp only
-    rw [Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt he,
-      Nat.add_mul_div_left _ _ (by omega),Nat.div_eq_of_lt he,zero_add]
-    unfold entrySpan at out
-    rcases le_total 2 w.x with h|h
-    · rw [max_eq_right h] at out
-      rw [if_neg (by omega)]
-    rw [max_eq_left h] at out
-    rw [if_neg (by omega)]
-  unfold entryTriangle
-  simp only [sumTo_eq]
-  rw [pow_two,entryBlocks]
-  refine Eq.trans ?_ (sum_subset (range_mono small) ?_)
-  · refine sum_congr rfl fun l _ => ?_
-    refine sum_subset (range_mono (le_trans (Nat.sub_le _ l) small)) ?_
-    intro e he hout
-    exact vanish e l (mem_range.mp he) (by simp only [mem_range] at hout; omega)
-  · intro l _ hout
-    refine sum_eq_zero fun e he => vanish e l (mem_range.mp he) ?_
-    simp only [mem_range] at hout
-    omega
-
-theorem readyEndAt_of_triangle {i : Fin 3} {q : ℕ} {Z : WideFinal.SmallLane.Panel}
-    {V : CountFee}
-    (pay : ∀ off w, tagged q w → entryTriangle i q Z off w ≤ V off w.k) :
-    ReadyEndAt i q Z V := by
-  intro off w hw
-  rw [← entryTriangle_eq]
-  exact pay off w hw
-
-#print axioms readyEndAt_of_triangle
-
 theorem collectedLe (k e l : ℕ) (off : Bool) (h : k+e+l≤4) :
     WideFinal.SmallLane.collect ceiling6 k e l off ≤ WideFinal.SmallLane.budget k e l off := by
   have ok : WideFinal.SmallLane.within e l := by
