@@ -109,5 +109,46 @@ theorem kept_of_matrix (u b q : ℕ) (p next : Menu) (digit : ℕ → ℕ → �
 
 #print axioms kept_of_matrix
 
+def tailMenu (u b q : ℕ) (next : Menu) (w : Window) (n : ℕ) (i : ℕ × ℕ) :=
+  (den u b / 4096)^(q-n) * rowMenu q next w n i.1 i.2
+
+def tailPart (u b q : ℕ) (next : Menu) (h : Bool) (w : Window) (n e : ℕ) (i : ℕ × ℕ) :=
+  if w.k+w.x+n ≤ q then slotLiteral u b q w.k n e h next i.1 i.2 else 0
+
+/-- Apply the source check for a single window, with separate maxima
+over e for each of the 24 components above the packed cutoff. -/
+theorem stage_window (u b q : ℕ) (p next : Menu) (h : Bool) (w : Window)
+    (hw : domain q w) (hd : 4096 ∣ den u b)
+    (upper : ℕ → ℕ × ℕ → ℕ)
+    (hmax : ∀ n, min 8 q + 1 ≤ n → n ≤ q → ∀ e ≤ n, ∀ i ∈ (range 6 ×ˢ range 4),
+      tailPart u b q next h w n e i ≤ upper n i)
+    (kept : 1999 * (∑ n ∈ range (min 8 q + 1), cost u b q next h w n) ≤
+      2000 * budget u b q p h w)
+    (tail : 2000 * packedSpill q (min 8 q)
+        (Paired.Duty.RefinedGate.ArrivalExpansion.groups w u b q)
+        (groupedCap (fun _ => range 6 ×ˢ range 4) (tailMenu u b q next w) upper) ≤
+          S^(w.x+w.y) * budget u b q p h w) :
+    999 * (∑ n ∈ range (q+1), cost u b q next h w n) ≤ 1000 * budget u b q p h w := by
+  have hs : 0 < S := by unfold S; positivity
+  have hc := groups_le w u b q hw.1 hw.2.2.2.2.2.1 hw.2.2.2.2.2.2
+  have parts (n : ℕ) (_ : min 8 q + 1 ≤ n) (_ : n ≤ q) (e : ℕ) (_ : e ≤ n) :
+      S^(w.x+w.y) * weightAt q (den u b) (16*radix b) w (stepWord u b w h)
+        (stepNext q w (P q next)) n e ≤
+      ∑ i ∈ (range 6 ×ˢ range 4), tailMenu u b q next w n i * tailPart u b q next h w n e i := by
+    by_cases ok : w.k+w.x+n ≤ q
+    · simp only [tailMenu, tailPart, if_pos ok]
+      exact slot_tail_parts u b q n e (S^(w.x+w.y)) w h (P q next) next (rowMenu q next w n)
+        hd (fun _ s hsc j t => (price_step q next w n s j t hsc ok).le)
+    · simp [weightAt, ok]
+  have result := grouped_step q (min 8 q) u b (den u b) (16*radix b) (S^(w.x+w.y)) 1
+    (budget u b q p h w) (min_le_right _ _) (by positivity) w (stepWord u b w h)
+    (stepNext q w (P q next)) hc (fun _ => range 6 ×ˢ range 4) (tailMenu u b q next w)
+    upper (tailPart u b q next h w) parts hmax
+  simp only [one_mul] at result
+  simp only [cost, sliced_bill] at kept ⊢
+  exact result kept tail
+
+#print axioms stage_window
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
