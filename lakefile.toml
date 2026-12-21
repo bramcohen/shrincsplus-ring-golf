@@ -8896,6 +8896,7 @@ globs = [
   "Uniform2754Offer",
   "Uniform2754OrderedArchiveCorrect",
   "Uniform2754OrderedAssignFee",
+  "Uniform2754OrderedAverage",
   "Uniform2754OrderedAvgStep",
   "Uniform2754OrderedBooking",
   "Uniform2754OrderedCandidateLimit",
