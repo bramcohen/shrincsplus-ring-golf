@@ -250,6 +250,40 @@ def value (b s m k a c v : Nat) (f : Nat → Nat) :=
   total (fun x => total (fun y => total (fun z => total (fun w =>
     mulTerm (quickDiff b f x y z w)
     ((central b v x y z w)^k * (front s m b v x y z w)^a * (back s m b v x y z w)^c)) n) n) n) n
-def code (b s m k a c : Nat) := value b s m k a c (base^12) (multi b)
+/-! Row-packed evaluation of `code`. `value` takes the fourfold difference `quickDiff` point by
+point, about 15 big-number Int subtractions at each of the 10⁴ grid points. Here each row along `w`
+is packed into one Nat with `rpWidth`-bit fields, the eight neighbouring rows are added, and the `w`
+difference is a shift. So the differencing is a few GMP operations per row, and only Nat arithmetic
+is left per point. `code_eq` in `Alias29FastValue` proves `code` equal to the `value` form. -/
+def rpWidth : Nat := 1700
+def rpAmount (b : Nat) (f : Nat → Nat) (x y z w : Nat) : Nat :=
+  let n := cap b+1
+  if x>n ∨ y>n ∨ z>n ∨ w>n then 0 else canon (cnt b x y z w) f
+def rpRow (b : Nat) (f : Nat → Nat) (x y z : Nat) : Nat :=
+  acc (fun w => rpAmount b f x y z w <<< (rpWidth*w)) (cap b+2)
+def rpRowAt (b : Nat) (f : Nat → Nat) (x y z : Nat) : Nat :=
+  canon x (fun a => canon y (fun c => canon z (fun d => rpRow b f a c d)))
+def rpEven (b : Nat) (f : Nat → Nat) (x y z : Nat) : Nat :=
+  rpRowAt b f x y z + rpRowAt b f (x+1) (y+1) z + rpRowAt b f (x+1) y (z+1) + rpRowAt b f x (y+1) (z+1)
+def rpOdd (b : Nat) (f : Nat → Nat) (x y z : Nat) : Nat :=
+  rpRowAt b f (x+1) y z + rpRowAt b f x (y+1) z + rpRowAt b f x y (z+1) + rpRowAt b f (x+1) (y+1) (z+1)
+def rpPlus (b : Nat) (f : Nat → Nat) (x y z : Nat) : Nat := rpEven b f x y z + (rpOdd b f x y z >>> rpWidth)
+def rpMinus (b : Nat) (f : Nat → Nat) (x y z : Nat) : Nat := rpOdd b f x y z + (rpEven b f x y z >>> rpWidth)
+def rpDigit (N w : Nat) : Nat := (N >>> (rpWidth*w)) % 2^rpWidth
+def rpWeight (b s m k a c v x y z w : Nat) : Nat :=
+  (central b v x y z w)^k * (front s m b v x y z w)^a * (back s m b v x y z w)^c
+def rpPos (b s m k a c v : Nat) (f : Nat → Nat) (x y z w : Nat) : Nat :=
+  let e := rpDigit (rpPlus b f x y z) w
+  let o := rpDigit (rpMinus b f x y z) w
+  if e ≤ o then 0 else (e - o) * rpWeight b s m k a c v x y z w
+def rpNeg (b s m k a c v : Nat) (f : Nat → Nat) (x y z w : Nat) : Nat :=
+  let e := rpDigit (rpPlus b f x y z) w
+  let o := rpDigit (rpMinus b f x y z) w
+  if o ≤ e then 0 else (o - e) * rpWeight b s m k a c v x y z w
+def rpSum (n : Nat) (g : Nat → Nat → Nat → Nat → Nat) : Nat :=
+  acc (fun x => acc (fun y => acc (fun z => acc (fun w => g x y z w) n) n) n) n
+def rpValue (b s m k a c v : Nat) (f : Nat → Nat) : Int :=
+  (rpSum (cap b+2) (rpPos b s m k a c v f) : Int) - (rpSum (cap b+2) (rpNeg b s m k a c v f) : Int)
+def code (b s m k a c : Nat) := rpValue b s m k a c (base^12) (multi b)
 def linear (b s m k a c : Nat) := value b s m k a c 1 id
 end Alias29.FastRows
