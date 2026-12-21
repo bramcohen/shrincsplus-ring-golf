@@ -23,8 +23,8 @@ theorem land_block (m x y u v : Nat) (hx : x < 2 ^ m) (hy : y < 2 ^ m) :
   have e1 : x + 2 ^ m * u = 2 ^ m * u + x := Nat.add_comm _ _
   have e2 : y + 2 ^ m * v = 2 ^ m * v + y := Nat.add_comm _ _
   have e3 : (x &&& y) + 2 ^ m * (u &&& v) = 2 ^ m * (u &&& v) + (x &&& y) := Nat.add_comm _ _
-  rw [e1, e2, e3, Nat.testBit_and, Nat.testBit_mul_pow_two_add u hx,
-    Nat.testBit_mul_pow_two_add v hy, Nat.testBit_mul_pow_two_add (u &&& v) hxy]
+  rw [e1, e2, e3, Nat.testBit_and, Nat.testBit_two_pow_mul_add u hx,
+    Nat.testBit_two_pow_mul_add v hy, Nat.testBit_two_pow_mul_add (u &&& v) hxy]
   by_cases h : j < m
   · simp [h, Nat.testBit_and]
   · simp [h, Nat.testBit_and]
@@ -37,8 +37,8 @@ theorem lor_block (m x y u v : Nat) (hx : x < 2 ^ m) (hy : y < 2 ^ m) :
   have e1 : x + 2 ^ m * u = 2 ^ m * u + x := Nat.add_comm _ _
   have e2 : y + 2 ^ m * v = 2 ^ m * v + y := Nat.add_comm _ _
   have e3 : (x ||| y) + 2 ^ m * (u ||| v) = 2 ^ m * (u ||| v) + (x ||| y) := Nat.add_comm _ _
-  rw [e1, e2, e3, Nat.testBit_or, Nat.testBit_mul_pow_two_add u hx,
-    Nat.testBit_mul_pow_two_add v hy, Nat.testBit_mul_pow_two_add (u ||| v) hxy]
+  rw [e1, e2, e3, Nat.testBit_or, Nat.testBit_two_pow_mul_add u hx,
+    Nat.testBit_two_pow_mul_add v hy, Nat.testBit_two_pow_mul_add (u ||| v) hxy]
   by_cases h : j < m
   · simp [h, Nat.testBit_or]
   · simp [h, Nat.testBit_or]
