@@ -718,6 +718,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1RankOrder](../src/Uniform2754IncompleteD1RankOrder.lean) proves that sorting the masks preserves the rank price and that dates from 8 through 31 can reuse a single alphabet. [D1RankColumn](../src/Uniform2754IncompleteD1RankColumn.lean) extracts one digit from every alphabet word in parallel.
 
+[D1Taylor](../src/Uniform2754IncompleteD1Taylor.lean) and [D1TaylorProduct](../src/Uniform2754IncompleteD1TaylorProduct.lean) multiply factorial-weighted anonymous counts by a reversed factorial kernel. Field `q+j` equals `q! j!` times the binomial sum for `j` survivors. [D1TaylorStrict](../src/Uniform2754IncompleteD1TaylorStrict.lean) omits the all-survive term directly. [D1TaylorRows](../src/Uniform2754IncompleteD1TaylorRows.lean) packs separate count rows at stride `2q+1` and proves both extraction identities under an explicit size bound.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
