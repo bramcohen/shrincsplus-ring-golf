@@ -42,8 +42,8 @@ theorem shift_lanes (w s m : Nat) (g : Nat → Nat) (hs : s ≤ w) (hz : g (m + 
     have : ∀ i ∈ range (m + 1), (g i / 2 ^ s + 2 ^ (w - s) * (g (i + 1) % 2 ^ s)) * (2 ^ w) ^ i =
         (g i / 2 ^ s) * (2 ^ w) ^ i + 2 ^ (w - s) * ((g (i + 1) % 2 ^ s) * (2 ^ w) ^ i) := by
       intro i _; ring
-    rw [Finset.sum_congr rfl this, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_range_succ]
-    rw [hlast]
+    rw [Finset.sum_congr rfl this, Finset.sum_add_distrib, ← Finset.mul_sum,
+      Finset.sum_range_succ (fun i => (g (i + 1) % 2 ^ s) * (2 ^ w) ^ i) m, hlast]
     simp [hA, hB]
   rw [l3, l1, l2, l4]
   have : g 0 % 2 ^ s < 2 ^ s := Nat.mod_lt _ hpos

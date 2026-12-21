@@ -8850,6 +8850,7 @@ globs = [
   "Uniform2754LightTicketFees",
   "Uniform2754LightTreeLookup",
   "Uniform2754LightTriEncode",
+  "Uniform2754LightTriIndex",
   "Uniform2754LightWalkFees",
   "Uniform2754Limited",
   "Uniform2754Load15A",

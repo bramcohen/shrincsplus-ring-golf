@@ -59,8 +59,15 @@ theorem splice (w l d u u' : Nat) (a r : Nat → Nat)
     have h2 : ¬ l + d + j < l + d := by omega
     simp [h1, h2]
   rw [s3, s4, c1, c2, c3]
-  rw [s1, s2] 
-  simp only [Nat.zero_add, Nat.add_sub_cancel_left]
+  have k1 : encode (2 ^ w) (l + d + u) a - encode (2 ^ w) (l + d) a =
+      (2 ^ w) ^ (l + d) * encode (2 ^ w) u (fun j => a (l + d + j)) := by
+    rw [s1]
+    exact Nat.add_sub_cancel_left
+  have k2 : encode (2 ^ w) (l + d) r - encode (2 ^ w) l r =
+      (2 ^ w) ^ l * encode (2 ^ w) d (fun j => r (l + j)) := by
+    rw [s2]
+    exact Nat.add_sub_cancel_left
+  rw [k1, k2]
   ring
 
 #print axioms encode_mul_const

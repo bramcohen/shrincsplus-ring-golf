@@ -16,22 +16,24 @@ theorem flatten9 (h : Nat → Nat) (n : Nat) :
   | zero => simp
   | succ n ih =>
     have e : 9 * (n + 1) = 9 * n + 9 := by ring
-    rw [e, Finset.sum_range_add, ih, Finset.sum_range_succ]
+    rw [e, Finset.sum_range_add, ih, Finset.sum_range_succ (fun k => ∑ e ∈ range 9, h (9 * k + e)) n]
 
 theorem tri_encode (R : Nat) (f : Nat → Nat → Nat) :
     ∑ n ∈ range 9, ∑ e ∈ range (n + 1), f n e * R ^ (80 - (9 * n + e)) =
       encode R 81 (fun j => if (80 - j) % 9 ≤ (80 - j) / 9 then f ((80 - j) / 9) ((80 - j) % 9) else 0) := by
-  unfold encode
-  rw [← Finset.sum_range_reflect]
-  have h1 : ∀ m ∈ range 81,
-      (if (80 - (81 - 1 - m)) % 9 ≤ (80 - (81 - 1 - m)) / 9
-        then f ((80 - (81 - 1 - m)) / 9) ((80 - (81 - 1 - m)) % 9) else 0) * R ^ (81 - 1 - m) =
-      (if m % 9 ≤ m / 9 then f (m / 9) (m % 9) else 0) * R ^ (80 - m) := by
-    intro m hm
+  have hrhs : encode R 81 (fun j => if (80 - j) % 9 ≤ (80 - j) / 9 then f ((80 - j) / 9) ((80 - j) % 9) else 0) =
+      ∑ m ∈ range 81, (if m % 9 ≤ m / 9 then f (m / 9) (m % 9) else 0) * R ^ (80 - m) := by
+    unfold encode
+    refine Eq.trans (Finset.sum_range_reflect
+      (fun j => (if (80 - j) % 9 ≤ (80 - j) / 9 then f ((80 - j) / 9) ((80 - j) % 9) else 0) * R ^ j) 81).symm ?_
+    refine Finset.sum_congr rfl fun m hm => ?_
     have hm' := Finset.mem_range.mp hm
-    have : 80 - (81 - 1 - m) = m := by omega
-    rw [this]
-  rw [Finset.sum_congr rfl h1]
+    have h80 : 80 - (81 - 1 - m) = m := by omega
+    have h81 : 81 - 1 - m = 80 - m := by omega
+    show (if (80 - (81 - 1 - m)) % 9 ≤ (80 - (81 - 1 - m)) / 9
+        then f ((80 - (81 - 1 - m)) / 9) ((80 - (81 - 1 - m)) % 9) else 0) * R ^ (81 - 1 - m) = _
+    rw [h80, h81]
+  rw [hrhs]
   have e81 : (81 : Nat) = 9 * 9 := by norm_num
   rw [e81, flatten9]
   refine Finset.sum_congr rfl fun k hk => ?_
