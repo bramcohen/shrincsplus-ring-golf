@@ -816,6 +816,8 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 
 [D1MaskStep](../src/Uniform2754IncompleteD1MaskStep.lean) factors a rational step into a scalar move sum and a reusable mask table. It resets the source before counting survivors. [D1MaskRoute](../src/Uniform2754IncompleteD1MaskRoute.lean) indexes the table by phase, center capped at four, selected active count, check and source marks. [D1MaskPay](../src/Uniform2754IncompleteD1MaskPay.lean) sorts the result for an open step and applies the closing price before clearing marks. [D1UniformStep](../src/Uniform2754IncompleteD1UniformStep.lean) also gives the shorter binomial formula for an empty or fully marked center with identical active marks.
 
+[D1ScatterPay](../src/Uniform2754IncompleteD1ScatterPay.lean) preserves the sum of rational payments over a list of destinations, including repeated entries. [D1MaskLookup](../src/Uniform2754IncompleteD1MaskLookup.lean) checks the table separately from its input masses. [D1MaskBatch](../src/Uniform2754IncompleteD1MaskBatch.lean) skips zero-weight moves. [D1MaskApply](../src/Uniform2754IncompleteD1MaskApply.lean) proves the open transition formula and the closing dot product with the rank prices.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
