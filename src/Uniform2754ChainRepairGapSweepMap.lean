@@ -1,4 +1,4 @@
-import Uniform2754ChainRepairGapSweep
+import Uniform2754ChainRepairGapPacketSweep
 
 namespace Uniform2754.Packet.Sweep
 open Tape
