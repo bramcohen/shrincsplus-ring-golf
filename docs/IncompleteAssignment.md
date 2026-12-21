@@ -363,6 +363,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [SideNumbers](../src/Uniform2754IncompleteSideNumbers.lean) computes charges using integer arithmetic for prices in thousandths. [SideIndex](../src/Uniform2754IncompleteSideIndex.lean) checks the inverse endpoint lookup for all sources ending before 2048. [SideSample](../src/Uniform2754IncompleteSideSample.lean) computes a left stop of 2043 from the parameters alone with `decide +kernel`. It checks the numerical recurrence. The comparison with the layout bound is a separate proof.
 
+[SideList](../src/Uniform2754IncompleteSideList.lean) proves that a row read covers the sum over any eligible set of distinct right endpoints. The proof allows extra entries in the generated row because every charge is a natural number.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
