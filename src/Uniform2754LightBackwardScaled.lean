@@ -25,19 +25,24 @@ theorem value_le_scaled {σ : Type} (T : ℕ → σ → Finset σ) (w : ℕ → 
   | succ r ih =>
     intro s
     have e : value T w p (r + 1) s = ∑ s' ∈ T r s, w r s s' * value T w p r s' := rfl
-    have h1 : a ^ (r + 1) * value T w p (r + 1) s ≤ a * ∑ s' ∈ T r s, w r s s' * (b ^ r * V r s') := by
-      rw [e, Finset.mul_sum, pow_succ, Nat.mul_comm (a ^ r) a, Nat.mul_assoc, Finset.mul_sum]
-      refine Nat.mul_le_mul_left a ?_
-      refine Finset.sum_le_sum fun s' _ => ?_
-      have := ih s'
-      calc a ^ r * (w r s s' * value T w p r s') = w r s s' * (a ^ r * value T w p r s') := by ring
-        _ ≤ w r s s' * (b ^ r * V r s') := Nat.mul_le_mul_left _ this
-    have h2 : a * ∑ s' ∈ T r s, w r s s' * (b ^ r * V r s') =
-        b ^ r * (a * ∑ s' ∈ T r s, w r s s' * V r s') := by
-      rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+    have h1 : a ^ (r + 1) * value T w p (r + 1) s =
+        a * ∑ s' ∈ T r s, w r s s' * (a ^ r * value T w p r s') := by
+      rw [e]
+      simp only [Finset.mul_sum]
       refine Finset.sum_congr rfl fun s' _ => ?_
       ring
-    calc a ^ (r + 1) * value T w p (r + 1) s ≤ b ^ r * (a * ∑ s' ∈ T r s, w r s s' * V r s') := h2 ▸ h1
+    have h2 : a * ∑ s' ∈ T r s, w r s s' * (b ^ r * V r s') =
+        b ^ r * (a * ∑ s' ∈ T r s, w r s s' * V r s') := by
+      simp only [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun s' _ => ?_
+      ring
+    have h3 : ∑ s' ∈ T r s, w r s s' * (a ^ r * value T w p r s') ≤
+        ∑ s' ∈ T r s, w r s s' * (b ^ r * V r s') :=
+      Finset.sum_le_sum fun s' _ => Nat.mul_le_mul_left _ (ih s')
+    calc a ^ (r + 1) * value T w p (r + 1) s
+        = a * ∑ s' ∈ T r s, w r s s' * (a ^ r * value T w p r s') := h1
+      _ ≤ a * ∑ s' ∈ T r s, w r s s' * (b ^ r * V r s') := Nat.mul_le_mul_left a h3
+      _ = b ^ r * (a * ∑ s' ∈ T r s, w r s s' * V r s') := h2
       _ ≤ b ^ r * (b * V (r + 1) s) := Nat.mul_le_mul_left _ (hstep r s)
       _ = b ^ (r + 1) * V (r + 1) s := by ring
 
