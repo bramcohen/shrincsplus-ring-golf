@@ -29,15 +29,19 @@ open Wide.History2754.Draws
 
 namespace SmallLane
 
-/-- Only the population q-b is read by emptyFront. -/
+/-- Check the two possible incoming flags only for masks containing d.
+    A nonzero lane weight requires two slots per due element. -/
 def FrontSlice (q : ℕ) (c : Fin (q+1)) :=
-  ∀ d : Fin 4, ∀ m : Mask, ∀ r : Fin (c.val+1), emptyFront r.val q d (q-c.val) m 1
+  ∀ d : Fin 4, ∀ m : Mask, d ∈ m → ∀ i : Bool,
+    2*(Partial.due i d m).card ≤ c.val →
+      emptyFront (Partial.due i d m).card q d (q-c.val) m 1
 
 theorem front_of_slices {q : ℕ} (front : ∀ c, FrontSlice q c)
-    (d : Fin 4) (b : ℕ) (m : Mask) (r : ℕ) (hr : r ≤ q-b) :
-    emptyFront r q d b m 1 := by
-  have h : emptyFront r q d (q-(q-b)) m 1 :=
-    front ⟨q-b,by omega⟩ d m ⟨r,by omega⟩
+    (d : Fin 4) (b : ℕ) (m : Mask) (hm : d ∈ m) (i : Bool)
+    (hr : 2*(Partial.due i d m).card ≤ q-b) :
+    emptyFront (Partial.due i d m).card q d b m 1 := by
+  have h : emptyFront (Partial.due i d m).card q d (q-(q-b)) m 1 :=
+    front ⟨q-b,by omega⟩ d m hm i hr
   unfold emptyFront at h ⊢
   rwa [show q-(q-(q-b)) = q-b by omega] at h
 
@@ -52,24 +56,35 @@ theorem rowPrices_of_menu {q : ℕ} {P : Panel} {G : GroupTable} (hq : q ≤ 28)
     (front : ∀ c, FrontSlice q c)
     (live : ∀ d : Fin 4, ∀ m ∈ Bands.first d, ∀ c : ℕ, c+2 ≤ q →
       RoundedMenuBound q 0 (q-c) d m (G 0 (min m.card 2) c))
-    (due : ∀ d : Fin 4, ∀ m : Mask, d ∈ m → ∀ r c : ℕ, 1 ≤ r → 2*r ≤ c → c+2 ≤ q →
+    (due : ∀ d : Fin 4, ∀ m : Mask, d ∈ m → ∀ r c : ℕ,
+      (∃ i, (Partial.due i d m).card = r) → 1 ≤ r → 2*r ≤ c → c+2 ≤ q →
       RoundedMenuBound q r (q-c) d m (G r (min m.card 2) c))
-    (cover : ∀ r f c s : ℕ, 1 ≤ f → f ≤ 2 → 2*r ≤ c → c+2 ≤ q → s+r ≤ c →
+    (cover : ∀ r f c s : ℕ, r ≤ 4 → 1 ≤ f → f ≤ 2 → 2*r ≤ c → c+2 ≤ q → s+r ≤ c →
       PriceCover q P G r f c s) : RowPrices q P := by
   have empty := front_of_slices front
   have pos (d : Fin 4) (m : Mask) (hm : d ∈ m) : 1 ≤ min m.card 2 :=
     le_min (card_pos.mpr ⟨d,hm⟩) (by decide)
   refine ⟨empty,?_,?_⟩
   · intro d w s m hm hs hw hc
-    refine (priceBound28 w (live d m hm w.k hc) (empty d (q-w.k) m 0 (by omega))
+    have dm : d ∈ m := (mem_filter.mp (mem_filter.mp hm).1).2
+    have first : Partial.due false d m = ∅ := (mem_filter.mp hm).2
+    have fe := empty d (q-w.k) m dm false (by rw [first,card_empty]; omega)
+    rw [first,card_empty] at fe
+    refine (priceBound28 w (live d m hm w.k hc) fe
       s (by omega) (by omega) hq).trans ?_
     exact cover 0 (min m.card 2) w.k s
-      (pos d m (mem_filter.mp (mem_filter.mp hm).1).2) (min_le_right _ _) (by omega) hc (by omega)
+      (by decide) (pos d m dm) (min_le_right _ _) (by omega) hc (by omega)
       ⟨w.x,by omega⟩
-  intro d w s m hm r hr hs hw hc h2
-  refine (priceBound28 w (due d m hm r w.k hr h2 hc) (empty d (q-w.k) m r (by omega))
+  intro d w s m hm r reach hr hs hw hc h2
+  obtain ⟨i,hi⟩ := reach
+  have fe := empty d (q-w.k) m hm i (by omega)
+  rw [hi] at fe
+  have four : r ≤ 4 := by
+    rw [← hi]
+    simpa using card_le_univ (Partial.due i d m)
+  refine (priceBound28 w (due d m hm r w.k ⟨i,hi⟩ hr h2 hc) fe
     s hs (by omega) hq).trans ?_
-  exact cover r (min m.card 2) w.k s (pos d m hm) (min_le_right _ _) h2 hc hs ⟨w.x,by omega⟩
+  exact cover r (min m.card 2) w.k s four (pos d m hm) (min_le_right _ _) h2 hc hs ⟨w.x,by omega⟩
 
 #print axioms rowPrices_of_menu
 end SmallLane

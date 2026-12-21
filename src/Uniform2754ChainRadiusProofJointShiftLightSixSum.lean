@@ -77,13 +77,21 @@ def collect (P : Panel) (k e l : ℕ) (off : Bool) :=
   sumTo (fun s => ∑ m,∑ t, account P k e l s off m t) (k+e+l+1)
 
 structure RowPrices (q : ℕ) (P : Panel) : Prop where
-  front : ∀ d : Fin 4, ∀ b m r, r ≤ q-b → emptyFront r q d b m 1
+  front : ∀ d : Fin 4, ∀ (b : ℕ) (m : Mask), d ∈ m → ∀ i : Bool,
+    2*(Partial.due i d m).card ≤ q-b → emptyFront (Partial.due i d m).card q d b m 1
   live : ∀ d : Fin 4, ∀ w : Window, ∀ s m, m ∈ Bands.first d →
     s ≤ w.k → w.k+w.x ≤ q → w.k+2 ≤ q →
     cached gridUnit q d w s m 0 ≤ P 0 (min m.card 2) w.k s
-  due : ∀ d : Fin 4, ∀ w : Window, ∀ s m, d ∈ m → ∀ r, 1 ≤ r →
+  due : ∀ d : Fin 4, ∀ w : Window, ∀ s m, d ∈ m → ∀ r, (∃ i, (Partial.due i d m).card = r) → 1 ≤ r →
     s+r ≤ w.k → w.k+w.x ≤ q → w.k+2 ≤ q → 2*r ≤ w.k →
     cached gridUnit q d w s m r ≤ P r (min m.card 2) w.k s
+
+theorem Prices.toRows {q : ℕ} {P : Panel} (ok : Prices q P) : RowPrices q P := by
+  refine ⟨?_,ok.live,?_⟩
+  · intro d b m _ i h
+    exact ok.front d b m _ (by omega)
+  intro d w s m hm r _
+  exact ok.due d w s m hm r
 
 /-- Above five lanes the full coefficient is charged for each selected
     mask. It cannot be summed over masks as a unit coefficient. -/
@@ -149,7 +157,7 @@ theorem combinedAt {q : ℕ} {P : Panel} (ok : RowPrices q P)
       · obtain ⟨_,_,c⟩ := firstOrDue d h j m hm empty
         rw [empty,card_empty]
         exact ok.live d z s m c (by omega) (by omega) (by omega)
-      exact ok.due d z s m (mem_filter.mp (mem_filter.mp hm).1).2 _
+      exact ok.due d z s m (mem_filter.mp (mem_filter.mp hm).1).2 (Partial.due h d m).card ⟨h,rfl⟩
         (card_pos.mpr (nonempty_iff_ne_empty.mpr empty)) (by omega) (by omega) (by omega) (by omega)
     rw [zero_mul];exact Nat.zero_le _
   · next hc =>
@@ -157,10 +165,10 @@ theorem combinedAt {q : ℕ} {P : Panel} (ok : RowPrices q P)
     unfold contracted
     dsimp only
     refine sum_eq_zero fun s _ => sum_eq_zero fun m _ => ?_
-    have hi : (Partial.due h d m).card ≤ 4 := by simpa using card_le_univ (Partial.due h d m)
-    by_cases hx : (Partial.due h d m).card ≤ q-(q-z.k)
-    · rw [emptyCache gridUnit q d z s m _ 1 (ok.front d (q-z.k) m _ hx) (by omega),mul_zero]
-    have bad : ¬ (Partial.due h d m).card*2 ≤ e+l := by omega
+    by_cases bad : (Partial.due h d m).card*2 ≤ e+l
+    · have dm : d ∈ m := (mem_filter.mp (mem_filter.mp hm).1).2
+      have front := ok.front d (q-z.k) m dm h (by omega)
+      rw [emptyCache gridUnit q d z s m _ 1 front (by omega),mul_zero]
     simp [weight,eligibleWeight,bad]
 
 theorem combined {q : ℕ} {P : Panel} (ok : Prices q P)
@@ -169,7 +177,7 @@ theorem combined {q : ℕ} {P : Panel} (ok : Prices q P)
     (∑ d,contracted 5 gridUnit i q d h j w e l) ≤
     if w.k+e+l+2 ≤ q then collect P w.k e l (h || j) else 0 := by
   have hq := ok.high
-  have bound := combinedAt (q := q) (P := P) ⟨ok.front,ok.live,ok.due⟩ i h j w e l good
+  have bound := combinedAt ok.toRows i h j w e l good
   by_cases hc : w.k+e+l+2 ≤ q
   · rw [if_pos hc,collectAt_eq i P w.k e l (h || j) (by omega)] at bound
     rwa [if_pos hc]
