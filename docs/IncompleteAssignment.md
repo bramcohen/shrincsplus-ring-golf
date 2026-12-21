@@ -413,6 +413,8 @@ To prove the scalar inequalities, first compile the generated numerical module. 
 
 [SideMenu](../src/Uniform2754IncompleteSideMenu.lean) supplies a checked key for each count from two through q. Start with `Menu.empty` at q = 1. Extend a prefix through count r with a single key at cap r. The old counts keep their keys and the new counts use `Key.weaken`. Use `Menu.take` to select a shorter prefix for a row with smaller q.
 
+[SideKey](../src/Uniform2754IncompleteSideKey.lean) turns a `Key` into a primary price with zero degree coefficients. For any q, `Backward.keyChoice a q` proves `StartChoice` for `a.primary`. A menu supplies the required key at count c by applying it to c and proofs of 2 ≤ c and c ≤ q.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.

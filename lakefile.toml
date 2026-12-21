@@ -8081,6 +8081,7 @@ globs = [
   "Uniform2754IncompleteSideIndex",
   "Uniform2754IncompleteSideInteger",
   "Uniform2754IncompleteSideKernels",
+  "Uniform2754IncompleteSideKey",
   "Uniform2754IncompleteSideKeyMono",
   "Uniform2754IncompleteSideKeyScale",
   "Uniform2754IncompleteSideLane",
