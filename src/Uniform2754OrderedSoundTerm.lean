@@ -45,7 +45,11 @@ theorem orderedSound_of_term {σ : Type*} (proj : Fin 3 → ℕ → ℕ → Fin 
   apply orderedSound_of_bound proj _ menu
   intro k e j m hc hp
   obtain ⟨s, hs, x, hx, i, jj, h, hi, hj, hh, hX⟩ := witness k e j m hc hp
-  exact le_shapesSum_of_term (hT k j m.val _) (hP k j m.val _) _ _ _ hs hx hi hj hh hX
+  set N : ℕ := (if j + 1 ≤ 32 then indexLoad (e + 1) else e + 1) with hN
+  have hT' : ∀ t A B C D, 0 ≤ T k j m.val N t A B C D := fun t A B C D => hT k j m.val N t A B C D
+  have hP' : ∀ t f, 0 ≤ Pf k j m.val N t f := fun t f => hP k j m.val N t f
+  exact le_shapesSum_of_term (Sh := Sh k j m.val N) (S := S k j m.val N) (T := T k j m.val N)
+    (Pf := Pf k j m.val N) hT' hP' N (kk k j m.val N) (mm k j m.val N) hs hx hi hj hh hX
 
 #print axioms orderedSound_of_term
 
