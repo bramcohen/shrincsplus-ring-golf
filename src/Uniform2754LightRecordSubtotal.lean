@@ -56,7 +56,8 @@ theorem measured_le_records (D : Books) (H : Thresholds) (t : Fin 28) (ht : 2 < 
     M ≤ ∑ p ∈ range 8, ∑ i : Fin 3, (Load.commonPrice i t * Load.unitCap i * 10^6) * R i p :=
   hM.trans (sum_le_sum fun p hp => by
     have := subtotal_le_records D H t p (fun i => R i p) (fun i => hR i p (mem_range.1 hp))
-    rwa [if_neg (by omega)] at this)
+    rw [if_neg (show ¬ (t.val + 1 ≤ 2) by omega)] at this
+    exact this)
 
 #print axioms measured_le_records
 end
