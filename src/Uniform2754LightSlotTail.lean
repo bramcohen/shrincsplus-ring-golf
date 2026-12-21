@@ -157,4 +157,31 @@ theorem packedSpill_eq (q cut : ℕ) (gs : List SlotGroup) (cap : ℕ → ℕ) :
 
 #print axioms rowCode_read
 #print axioms packedSpill_eq
+
+/-- Allow the row bounds to have a common denominator. Clearing it once
+avoids rounding the cap of each row up to a whole unit. -/
+theorem full_le_scaled (q cut u b D R den : ℕ) (hcut : cut ≤ q)
+    (w : Window) (W : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (F : ℕ → ℕ → ℕ → ℕ → ℕ)
+    (hc : slotCount (groups w u b q) ≤ q) (cap : ℕ → ℕ)
+    (hcap : ∀ n, cut+1 ≤ n → n ≤ q → ∀ e ≤ n, den * weightAt q D R w W F n e ≤ cap n) :
+    den * (∑ n ∈ range (q+1), billAt q u b D R w W F n) ≤
+      den * (∑ n ∈ range (cut+1), billAt q u b D R w W F n) +
+        packedSpill q cut (groups w u b q) cap := by
+  rw [show q+1 = cut+1+(q-cut) by omega, sum_range_add, Nat.mul_add,
+    packedSpill_eq, spillAt]
+  refine Nat.add_le_add le_rfl ?_
+  rw [mul_sum]
+  refine sum_le_sum fun j hj => ?_
+  have hj' := mem_range.mp hj
+  let n := cut+1+j
+  have hn : n ≤ q := by unfold n; omega
+  change den * billAt q u b D R w W F n ≤ rowMass (rates (groups w u b q)) n * cap n
+  rw [billAt_eq q u b D R w W F hc n hn, rowMass, sum_mul, mul_sum]
+  refine sum_le_sum fun e he => ?_
+  let x := table (rates (groups w u b q)) n e
+  change den * (x * weightAt q D R w W F n e) ≤ x * cap n
+  rw [Nat.mul_left_comm den x]
+  exact Nat.mul_le_mul_left x (hcap n (by unfold n; omega) hn e (Nat.le_of_lt_succ (mem_range.mp he)))
+
+#print axioms full_le_scaled
 end Uniform2754.LightSlotTail
