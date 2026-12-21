@@ -446,6 +446,10 @@ Each of 70 replay modules is followed by its comparison proof. [SideCatalog](../
 
 [SideMixedTable](../src/Uniform2754IncompleteSideMixedTable.lean) proves that one mixed table for a fixed length supplies a start choice at every smaller height and count cap, larger minimum age, and residual degree within its range. The right table uses the reflected paid bound while retaining the original edge flag. The table still requires certified flag and degree sums.
 
+[SideVectorRead](../src/Uniform2754IncompleteSideVectorRead.lean) proves that a successful packed sweep pays for any list of distinct eligible endpoints, separately in every chosen digit. The proof identifies the exact stored price list in each active row, so the price operator can depend on other digits. It also checks the terminal seed.
+
+[SideVectorBound](../src/Uniform2754IncompleteSideVectorBound.lean) transfers the digit bounds to both interval orientations. For each state, a nonnegative weighted sum of the digits bounds its continuation price. The proof of `Projection.table` requires the local transition comparison and terminal comparison for those weights.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
