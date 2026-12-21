@@ -1,3 +1,4 @@
+import Uniform2754ChainRadiusProofJointShiftLightTop
 import Uniform2754LightRootFees
 import Uniform2754ChainRadiusProofJointShiftLightStore
 import Uniform2754ChainRadiusProofJointShiftLightStage
@@ -134,14 +135,12 @@ ungrouped sum over all marked states `s` of `v s` times the per-load cost of the
 word, computed at the window of its age class.  This undoes the grouping of `finalStage`. -/
 theorem finalStage_ungrouped (R : ℕ) (i : Fin 3) (q : ℕ) (d : Fin 4) (b : Fin 11) (v : Marked → ℕ)
     (hq : q ≤ 28) (hb : b.val ≤ 7) (hg : Guard (Event.width i) b.val 14)
-    (hv : ∀ y ∈ (allMarked q).image young, ∀ z ≤ ageLimit q y, ∀ t ≤ min z 1,
-      v (withOld y z t) < 2^192) :
+    (hs : Stored q v (encodeYoung q v)) :
     finalStage R i q d b (encodeYoung q v) =
       ∑ s ∈ allMarked q, v s * ∑ n ∈ range (q+1),
         slicedCost 5 (Event.width i) b.val q (Paired.Duty.start (young s)) false false
           (incomingWord (Event.width i) b.val q (Paired.Duty.start s))
           (walk 5 (Event.width i) q (fun k _ w => fast 5 R i q d k false w) (7-(b.val+1))) n := by
-  have hs := encodeStored q v hv
   unfold finalStage
   dsimp only
   have step : ∀ y ∈ (allMarked q).image young,
@@ -176,10 +175,25 @@ theorem finalStage_ungrouped (R : ℕ) (i : Fin 3) (q : ℕ) (d : Fin 4) (b : Fi
         sum_congr rfl fun y _ => sum_congr rfl fun s hs' => by rw [(mem_filter.mp hs').2]
     _ = _ := sum_fiberwise_of_maps_to (fun s hs' => mem_image_of_mem _ hs') _
 
+/-- UNTESTED.  The stage `7 - p`, `p = 1 .. 6`, with the stored encoding of the prescribed weights: the
+guard holds (`gateBound`), so `finalStage_ungrouped` applies at every terminal stage of the ticket. -/
+theorem finalStage_ungrouped_p (R : ℕ) (i : Fin 3) (q : ℕ) (d : Fin 4) (p : ℕ) (hp1 : 1 ≤ p) (hp6 : p ≤ 6)
+    (v : Marked → ℕ) (hq : q ≤ 28) (hs : Stored q v (encodeYoung q v)) :
+    finalStage R i q d ⟨7-p, by omega⟩ (encodeYoung q v) =
+      ∑ s ∈ allMarked q, v s * ∑ n ∈ range (q+1),
+        slicedCost 5 (Event.width i) (7-p) q (Paired.Duty.start (young s)) false false
+          (incomingWord (Event.width i) (7-p) q (Paired.Duty.start s))
+          (walk 5 (Event.width i) q (fun k _ w => fast 5 R i q d k false w) (7-((7-p)+1))) n := by
+  have hg : Guard (Event.width i) (7-p) 14 := by
+    simpa only [show 7-p-1+1 = 7-p by omega] using gateBound i (7-p-1) (by omega)
+  have := finalStage_ungrouped R i q d ⟨7-p, by omega⟩ v hq (show 7-p ≤ 7 by omega) hg hs
+  exact this
+
 #print axioms slicedBill_sum
 #print axioms slicedCost_sum
 #print axioms stage_group
 #print axioms finalStage_ungrouped
+#print axioms finalStage_ungrouped_p
 end Later
 end Reuse
 end
