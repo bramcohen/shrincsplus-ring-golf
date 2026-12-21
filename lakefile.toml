@@ -8055,6 +8055,7 @@ globs = [
   "Uniform2754IncompleteSideMirror",
   "Uniform2754IncompleteSideReplayMirror",
   "Uniform2754IncompleteSideScale",
+  "Uniform2754IncompleteSideStates",
   "Uniform2754IncompleteSideSuffix",
   "Uniform2754IncompleteSides",
   "Uniform2754IncompleteSlotCert00",
