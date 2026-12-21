@@ -45,25 +45,28 @@ theorem assignCount_add {A B C i j : ℕ} (hi : i ≤ B) (hj : j ≤ C) :
 theorem assignFee_nonneg {Pf : ℚ} (hP : 0 ≤ Pf) (B C D i j h n : ℕ) :
     0 ≤ assignFee Pf B C D i j h n := by
   unfold assignFee
-  positivity
+  apply div_nonneg
+  · exact mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hP (Nat.cast_nonneg _)) (Nat.cast_nonneg _))
+      (Nat.cast_nonneg _)) (Nat.cast_nonneg _)
+  · positivity
 
 theorem assignFee_eq_zero_of_lt_B {Pf : ℚ} {B i : ℕ} (hB : B < i) (C D j h n : ℕ) :
     assignFee Pf B C D i j h n = 0 := by
   unfold assignFee
   rw [Nat.descFactorial_eq_zero_iff_lt.mpr hB]
-  simp
+  simp only [Nat.cast_zero, mul_zero, zero_mul, zero_div]
 
 theorem assignFee_eq_zero_of_lt_C {Pf : ℚ} {C j : ℕ} (hC : C < j) (B D i h n : ℕ) :
     assignFee Pf B C D i j h n = 0 := by
   unfold assignFee
   rw [Nat.descFactorial_eq_zero_iff_lt.mpr hC]
-  simp
+  simp only [Nat.cast_zero, mul_zero, zero_mul, zero_div]
 
 theorem assignFee_eq_zero_of_lt_D {Pf : ℚ} {D h : ℕ} (hD : D < h) (B C i j n : ℕ) :
     assignFee Pf B C D i j h n = 0 := by
   unfold assignFee
   rw [Nat.descFactorial_eq_zero_iff_lt.mpr hD]
-  simp
+  simp only [Nat.cast_zero, mul_zero, zero_mul, zero_div]
 
 /-- With every `D` slot marked, the free-position factor and the power of 2048 disappear. -/
 theorem assignFee_full (Pf : ℚ) (B C D i j n : ℕ) :

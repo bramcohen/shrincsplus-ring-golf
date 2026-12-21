@@ -38,8 +38,7 @@ theorem tariffT_nonneg {t8 : ℕ → ℕ → ℚ} (h8 : ∀ k h, 0 ≤ t8 k h) (
 theorem terminalFee_nonneg {t8 : ℕ → ℕ → ℚ} (h8 : ∀ k h, 0 ≤ t8 k h) {Pf : ℚ} (hP : 0 ≤ Pf)
     (k j f : ℕ) : 0 ≤ terminalFee t8 Pf k j f := by
   unfold terminalFee
-  have := tariffT_nonneg h8 k (j + f)
-  positivity
+  exact mul_nonneg (mul_nonneg hP (Nat.cast_nonneg _)) (tariffT_nonneg h8 k (j + f))
 
 /-- No reused owner: the plain tariff `P_f T[k,f]`. -/
 theorem terminalFee_zero (t8 : ℕ → ℕ → ℚ) (Pf : ℚ) (k f : ℕ) :
@@ -67,7 +66,7 @@ theorem terminalFee_mono_P {t8 : ℕ → ℕ → ℚ} (h8 : ∀ k h, 0 ≤ t8 k 
 theorem terminalFee_mono_T {t8 t8' : ℕ → ℕ → ℚ} (h : ∀ k h, t8 k h ≤ t8' k h) {Pf : ℚ}
     (hP : 0 ≤ Pf) (k j f : ℕ) : terminalFee t8 Pf k j f ≤ terminalFee t8' Pf k j f := by
   unfold terminalFee tariffT
-  have h0 : (0 : ℚ) ≤ Pf * ((j + f).descFactorial j : ℚ) := by positivity
+  have h0 : (0 : ℚ) ≤ Pf * ((j + f).descFactorial j : ℚ) := mul_nonneg hP (Nat.cast_nonneg _)
   exact mul_le_mul_of_nonneg_left
     (div_le_div_of_nonneg_right (h k (j + f)) (by positivity)) h0
 

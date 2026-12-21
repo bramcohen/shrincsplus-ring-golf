@@ -1,5 +1,4 @@
 import Mathlib.Order.Basic
-import Mathlib.Tactic.Omega
 /-!
 UNTESTED (not built by the author).
 
