@@ -15,7 +15,7 @@ No `sorry`.
 -/
 namespace Uniform2754.LightSlot
 
-theorem dp_bound (g m : ℕ → ℕ) (T : ℕ → ℕ → ℕ) (hT : ∀ a x y, x ≤ y → T a x ≤ T a y)
+theorem dp_bound (g m : Nat → Nat) (T : Nat → Nat → Nat) (hT : ∀ a x y, x ≤ y → T a x ≤ T a y)
     (h0 : g 0 ≤ m 0) (hs : ∀ a, g (a + 1) ≤ T a (g a)) (hm : ∀ a, T a (m a) ≤ m (a + 1)) :
     ∀ a, g a ≤ m a := by
   intro a
@@ -23,7 +23,7 @@ theorem dp_bound (g m : ℕ → ℕ) (T : ℕ → ℕ → ℕ) (hT : ∀ a x y, 
   | zero => exact h0
   | succ a ih => exact Nat.le_trans (hs a) (Nat.le_trans (hT a _ _ ih) (hm a))
 
-theorem dp_tail (g : ℕ → ℕ) (a0 B : ℕ) (hB : ∀ a, a ≤ a0 → g a ≤ B)
+theorem dp_tail (g : Nat → Nat) (a0 B : Nat) (hB : ∀ a, a ≤ a0 → g a ≤ B)
     (hstep : ∀ a, a0 ≤ a → g (a + 1) ≤ g a) : ∀ a, g a ≤ B := by
   intro a
   by_cases ha : a ≤ a0
@@ -36,12 +36,12 @@ theorem dp_tail (g : ℕ → ℕ) (a0 B : ℕ) (hB : ∀ a, a ≤ a0 → g a ≤
     have h := key (a - a0)
     rwa [Nat.add_sub_of_le (by omega)] at h
 
-theorem dp_bound2 (g m : ℕ → ℕ → ℕ) (T : ℕ → ℕ → ℕ → ℕ) (hT : ∀ b a x y, x ≤ y → T b a x ≤ T b a y)
+theorem dp_bound2 (g m : Nat → Nat → Nat) (T : Nat → Nat → Nat → Nat) (hT : ∀ b a x y, x ≤ y → T b a x ≤ T b a y)
     (h0 : ∀ b, g b 0 ≤ m b 0) (hs : ∀ b a, g b (a + 1) ≤ T b a (g b a))
     (hm : ∀ b a, T b a (m b a) ≤ m b (a + 1)) : ∀ b a, g b a ≤ m b a :=
   fun b => dp_bound (g b) (m b) (T b) (hT b) (h0 b) (hs b) (hm b)
 
-theorem dp_tail2 (g : ℕ → ℕ → ℕ) (a0 : ℕ) (B : ℕ → ℕ) (hB : ∀ b a, a ≤ a0 → g b a ≤ B b)
+theorem dp_tail2 (g : Nat → Nat → Nat) (a0 : Nat) (B : Nat → Nat) (hB : ∀ b a, a ≤ a0 → g b a ≤ B b)
     (hstep : ∀ b a, a0 ≤ a → g b (a + 1) ≤ g b a) : ∀ b a, g b a ≤ B b :=
   fun b => dp_tail (g b) a0 (B b) (hB b) (hstep b)
 
