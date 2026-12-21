@@ -762,7 +762,9 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1ShortAnchor](../src/Uniform2754IncompleteD1ShortAnchor.lean) proves the two-date anchor bound at each of the three widths and load 28. Its `shortChecked` theorem bounds `anchorCost` by the certified class charge divided by 2²⁵⁶. Other loads up to 28 are covered by the unrounded `shortAnchor` formula.
 
-[D1UpperScale](../src/Uniform2754IncompleteD1UpperScale.lean) clears the denominator of the load-28 price exactly when the plan has no additional anchors. [D1UpperMoment](../src/Uniform2754IncompleteD1UpperMoment.lean) uses those integer costs in the moment certificate and verifies the empty plans and price inputs for last date 1 at all three widths.
+[D1UpperScale](../src/Uniform2754IncompleteD1UpperScale.lean) clears the denominator of the load-28 price exactly when the plan has no additional anchors. [D1UpperMoment](../src/Uniform2754IncompleteD1UpperMoment.lean) proves the two price obligations of the moment certificate independently of the route model. It verifies the empty plans for last date 1 at all three widths. The corresponding anchor bounds come from `shortChecked`.
+
+[D1ClassFold](../src/Uniform2754IncompleteD1ClassFold.lean) computes the class sum by natural number recursion. When the cost vanishes outside high count 1, the sum reduces to one term per positive count.
 
 ### Exact residue counts for the area bonus
 
