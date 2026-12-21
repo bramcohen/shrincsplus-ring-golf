@@ -9202,6 +9202,8 @@ globs = [
   "Uniform2754OrderedMarkedSlice",
   "Uniform2754OrderedMarkerAge",
   "Uniform2754OrderedMarkerPoint",
+  "Uniform2754OrderedMarkerRoles",
+  "Uniform2754OrderedMarkerSupply",
   "Uniform2754OrderedMaxPay",
   "Uniform2754OrderedMenu",
   "Uniform2754OrderedMenuCheck",
