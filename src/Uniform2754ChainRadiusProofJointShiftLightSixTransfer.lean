@@ -68,7 +68,7 @@ def scaled (t : Fin 28) (e a : ℕ) (i : Fin 3) (W : Counter) (P : Marked → �
 
 structure TaggedOK (q : ℕ) (i : Fin 3) (W : Counter) (P : Marked → ℕ) : Prop where
   low : 3 ≤ q
-  high : q ≤ 6
+  high : q ≤ 28
   seed : ∀ d h w, tagged q w → merged (actualCharge q) i d h false w ≤ W 0 h w.k
   now : ∀ d s, s ∈ allMarked q →
     merged (actualCharge q) i d false true (Paired.Duty.start s) ≤ P s
@@ -84,7 +84,7 @@ theorem table (ok : TaggedOK q i W P) (d : Fin 4) :
   have hu : Event.width i ≤ 64 := by fin_cases i <;> decide
   unfold tableStep convert
   rw [show 7-(m+1)=6-m by omega]
-  exact taggedCountLe _ _ _ _ _ _ _ hu (by omega) ok.low ok.high hw (ok.step m hm)
+  exact taggedCountLe28 _ _ _ _ _ _ _ hu (by omega) ok.low ok.high hw (ok.step m hm)
 
 theorem root (ok : TaggedOK q i W P) (d : Fin 4) (l : ℕ) (hl : l<q+1) :
     pricedRoot (merged (actualCharge q)) i q d l ≤ countRoot (Event.width i) q l W := by
@@ -96,8 +96,8 @@ theorem root (ok : TaggedOK q i W P) (d : Fin 4) (l : ℕ) (hl : l<q+1) :
   have hw : valid (Paired.Duty.start (origin l)) q := by
     simp [valid,Paired.Duty.start,origin]
     omega
-  exact sum_le_sum fun n _ => lineCostLe _ _ _ _ _ _ _ _ _ (by decide) ok.high
-    (small _ _ _ _ (le_trans ok.high (by decide)) hu hw)
+  exact sum_le_sum fun n _ => lineCostLe28 _ _ _ _ _ _ _ _ _ (by decide) ok.high
+    (small _ _ _ _ ok.high hu hw)
 
 theorem stage (ok : TaggedOK q i W P) (d : Fin 4) (b : Fin 11) (hb : b.val ≤ 7)
     (V : Marked → ℕ) :
@@ -107,7 +107,7 @@ theorem stage (ok : TaggedOK q i W P) (d : Fin 4) (b : Fin 11) (hb : b.val ≤ 7
   dsimp only
   simp only [sumTo_eq]
   exact sum_le_sum fun y hy => sum_le_sum fun n _ =>
-    lineCostLe _ _ _ _ _ _ _ _ _ hb ok.high (incomingSmall _ _ _ _ _ (le_trans ok.high (by decide)) hy)
+    lineCostLe28 _ _ _ _ _ _ _ _ _ hb ok.high (incomingSmall _ _ _ _ _ ok.high hy)
 
 
 theorem ticketLe (ok : TaggedOK q i W P) (e a p : ℕ) :
@@ -159,9 +159,15 @@ theorem collectMerged {q : ℕ} {Z : SmallLane.Panel} (ok : SmallLane.Prices q Z
   rw [z,zero_mul]
   exact Nat.zero_le _
 
-theorem readyInvoice {q : ℕ} {Z : SmallLane.Panel} {V : CountFee} (ok : SmallLane.Prices q Z)
-    (lo : 3≤q) (hi : q≤6) (cert : ReadyEnd q Z V)
+/-- The counter comparison only needs the entry estimate on the rows
+    charged to a tagged window. The small-panel proof below supplies this
+    estimate for its own range, independently of the counter's load bound. -/
+theorem readyInvoice28 {q : ℕ} {Z : SmallLane.Panel} {V : CountFee}
+    (lo : 3≤q) (hi : q≤28) (cert : ReadyEnd q Z V)
     (i : Fin 3) (W : Counter) (eq : W 0 = V)
+    (row : ∀ (h j : Bool) (w : Window), tagged q w → ∀ x < (q+1)^2,
+      rowWeight q (Event.width i) w x * (∑ t,contracted 5 gridUnit i q t h j w (x%(q+1)) (x/(q+1)))
+        ≤ collectRow q Z (h || j) w x)
     (steps : ∀ m < 6, TaggedCount (Event.width i) (6-m) q (W m) (W (m+1))) :
     TaggedOK q i W (firstPrice V) := by
   have bound (d : Fin 4) (h j : Bool) (w : Window) (hw : tagged q w) :
@@ -169,9 +175,9 @@ theorem readyInvoice {q : ℕ} {Z : SmallLane.Panel} {V : CountFee} (ok : SmallL
     refine le_trans ?_ (cert (h || j) w hw)
     unfold rowCharge merged actualCharge fast
     rw [sumTo_eq,sum_comm]
-    refine sum_le_sum fun x _ => ?_
+    refine sum_le_sum fun x hx => ?_
     rw [←mul_sum]
-    exact collectMerged ok i d h j w x
+    exact row h j w hw x (mem_range.mp hx)
   refine ⟨lo,hi,?_,?_,steps⟩
   · intro d h w hw
     rw [eq]
@@ -182,6 +188,15 @@ theorem readyInvoice {q : ℕ} {Z : SmallLane.Panel} {V : CountFee} (ok : SmallL
   simp [tagged,valid,Paired.Duty.start,Sound,Counts.size] at a ⊢
   omega
 
+theorem readyInvoice {q : ℕ} {Z : SmallLane.Panel} {V : CountFee} (ok : SmallLane.Prices q Z)
+    (lo : 3≤q) (hi : q≤6) (cert : ReadyEnd q Z V)
+    (i : Fin 3) (W : Counter) (eq : W 0 = V)
+    (steps : ∀ m < 6, TaggedCount (Event.width i) (6-m) q (W m) (W (m+1))) :
+    TaggedOK q i W (firstPrice V) :=
+  readyInvoice28 lo (by omega) cert i W eq
+    (fun h j w _ x _ => collectMerged ok i 0 h j w x) steps
+
+#print axioms readyInvoice28
 #print axioms readyInvoice
 
 structure WidthBound (t : Fin 28) (H : Thresholds) (i : Fin 3) (W : Counter) (P : Marked → ℕ)
