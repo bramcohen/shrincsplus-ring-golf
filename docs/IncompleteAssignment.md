@@ -458,6 +458,10 @@ Each of 70 replay modules is followed by its comparison proof. [SideCatalog](../
 
 [SideBoundary](../src/Uniform2754IncompleteSideBoundary.lean) allows a separate charge for intervals that start at zero. Every continuation after the first step has a positive lower endpoint, so the extra charge disappears from those continuations. At the root only the sum over boundary intervals remains.
 
+[SideFlagDot](../src/Uniform2754IncompleteSideFlagDot.lean) proves the cross-lane convolution formula for 128-bit fields. Four fields separate adjacent positions, enough for all products even after summing over the complete grid.
+
+Run `python3 -B tools/d1_mixed_generate.py OUT` to write the reduced numerical book. It emits 42 four-lane flag checks and seven scalar batches with their seven link modules. The scalar batches contain twelve keys. Each flag check replays both sides, samples the first-interval source contribution at powers of two, checks root widths and evaluates the nine disjoint empty or balanced products. Its output is the numerator over 2^152. These checks establish the numerical recurrences. Connecting the flag computations to geometric offers and checking the combined row bills are separate obligations.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.

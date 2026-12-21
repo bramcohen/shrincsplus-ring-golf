@@ -8086,6 +8086,7 @@ globs = [
   "Uniform2754IncompleteSideEligibility",
   "Uniform2754IncompleteSideEnvelope",
   "Uniform2754IncompleteSideEval",
+  "Uniform2754IncompleteSideFlagDot",
   "Uniform2754IncompleteSideFraction",
   "Uniform2754IncompleteSideFrame",
   "Uniform2754IncompleteSideGeometric",
