@@ -8918,6 +8918,7 @@ globs = [
   "Uniform2754LightSourceFinal",
   "Uniform2754LightSourceUpper",
   "Uniform2754LightStageSplit",
+  "Uniform2754LightStoredPrice",
   "Uniform2754LightSupersolution",
   "Uniform2754LightSwar",
   "Uniform2754LightTerminalSeven",
