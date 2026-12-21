@@ -150,5 +150,32 @@ theorem stage_window (u b q : ℕ) (p next : Menu) (h : Bool) (w : Window)
 
 #print axioms stage_window
 
+/-- Each omitted row uses its own maximum over early arrivals for
+each component. The menu weights are applied after taking maxima. -/
+def tailPeak (u b q : ℕ) (next : Menu) (h : Bool) (w : Window) (n : ℕ) (i : ℕ × ℕ) :=
+  (range (n+1)).sup fun e => tailPart u b q next h w n e i
+
+theorem stage_of_matrix_profile (u b q : ℕ) (p next : Menu) (digit : ℕ → ℕ → ℕ)
+    (coeff : Window → ℕ → ℕ → ℕ) (hd : 4096 ∣ den u b)
+    (mat : MatrixSource u b q next digit) (prof : ProfileSource u b q coeff)
+    (kept : ∀ h w, domain q w →
+      1999 * ((den u b / 4096)^q * (∑ n ∈ range (min 8 q + 1), ∑ e ∈ range (n+1),
+        matrixCharge q next digit w h n e * coeff w n e)) ≤
+          2^32 * S^(w.x+w.y) * (2000 * budget u b q p h w))
+    (tail : ∀ h w, domain q w →
+      2000 * packedSpill q (min 8 q) (Paired.Duty.RefinedGate.ArrivalExpansion.groups w u b q)
+        (groupedCap (fun _ => range 6 ×ˢ range 4) (tailMenu u b q next w)
+          (tailPeak u b q next h w)) ≤ S^(w.x+w.y) * budget u b q p h w) :
+    Stage u b q p next := by
+  intro h w hw
+  refine stage_window u b q p next h w hw hd (tailPeak u b q next h w) ?_
+    (kept_of_matrix u b q p next digit coeff hd mat prof h w hw (kept h w hw)) (tail h w hw)
+  intro n _ _ e he i _
+  unfold tailPeak
+  exact Finset.le_sup (f := fun j => tailPart u b q next h w n j i)
+    (mem_range.mpr (Nat.lt_succ_of_le he))
+
+#print axioms stage_of_matrix_profile
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
