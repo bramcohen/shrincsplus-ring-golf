@@ -13,9 +13,12 @@ namespace Uniform2754.PriceBridge
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 200000
 
-theorem coverageAt_0 : CoverageAt 0 := by decide +kernel
-theorem coverageAt_1 : CoverageAt 1 := by decide +kernel
-theorem coverageAt_2 : CoverageAt 2 := by decide +kernel
+theorem coverageB_0 : coverageB 0 = true := by decide +kernel
+theorem coverageAt_0 : CoverageAt 0 := coverageB_sound coverageB_0
+theorem coverageB_1 : coverageB 1 = true := by decide +kernel
+theorem coverageAt_1 : CoverageAt 1 := coverageB_sound coverageB_1
+theorem coverageB_2 : coverageB 2 = true := by decide +kernel
+theorem coverageAt_2 : CoverageAt 2 := coverageB_sound coverageB_2
 
 theorem coverage_holds : Coverage := by
   intro k
@@ -35,6 +38,9 @@ theorem size_coverage_holds : SizeCoverage := by
   · exact sizeCoverageAt_1
   · exact sizeCoverageAt_2
 
+#print axioms coverageB_0
+#print axioms coverageB_1
+#print axioms coverageB_2
 #print axioms coverageAt_0
 #print axioms coverageAt_1
 #print axioms coverageAt_2

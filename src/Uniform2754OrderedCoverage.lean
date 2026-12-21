@@ -48,12 +48,45 @@ instance (k : Fin 3) : Decidable (CoverageAt k) := by unfold CoverageAt; infer_i
 
 def Coverage : Prop := ∀ k : Fin 3, CoverageAt k
 
+/-- Cheaper Boolean form: one `lookup` per class, load and date, with the nine size classes tested on the found row. -/
+def rowCovers (k : Fin 3) (n j : ℕ) : Bool :=
+  match lookup k n j with
+  | some r => (List.range 9).all fun m => decide (m + 3 ∈ r.sizes)
+  | none => false
+
+theorem rowCovers_projB {k : Fin 3} {n j : ℕ} (h : rowCovers k n j = true) (m : Fin 9) :
+    projB k n j m = true := by
+  unfold rowCovers at h
+  cases hl : lookup k n j with
+  | none => simp [hl] at h
+  | some r =>
+    simp only [hl, List.all_eq_true, List.mem_range, decide_eq_true_eq] at h
+    unfold projB
+    simp only [hl, decide_eq_true_eq]
+    exact h m.val m.isLt
+
+def coverageB (k : Fin 3) : Bool :=
+  (List.range 32).all fun j => decide (j < 26) ||
+    (List.range (cutOf k)).all fun n => decide (n < 54) || rowCovers k n j
+
+theorem coverageB_sound {k : Fin 3} (h : coverageB k = true) : CoverageAt k := by
+  intro j hj hj' n hn hn' m
+  unfold coverageB at h
+  simp only [List.all_eq_true, List.mem_range, Bool.or_eq_true, decide_eq_true_eq] at h
+  rcases h j hj with h1 | h1
+  · omega
+  · rcases h1 n hn with h2 | h2
+    · omega
+    · exact rowCovers_projB h2 m
+
 theorem unprojected_load_le_53 (hC : Coverage) {k : Fin 3} {e j : ℕ} {m : Fin 9}
     (hj : j < 32) (hj' : 26 ≤ j) (hc : e + 1 < cutOf k) (hu : ¬ proj k (e + 1) j m) : e + 1 ≤ 53 := by
   by_contra hn
   exact hu (projB_proj (hC k j hj hj' (e + 1) hc (by omega) m))
 
 #print axioms projB_proj
+#print axioms rowCovers_projB
+#print axioms coverageB_sound
 #print axioms unprojected_load_le_53
 
 end Uniform2754.PriceBridge
