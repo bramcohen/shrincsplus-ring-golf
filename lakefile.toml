@@ -8860,6 +8860,7 @@ globs = [
   "Uniform2754LightCostFactor",
   "Uniform2754LightCostSwap",
   "Uniform2754LightFactorSums",
+  "Uniform2754LightFirstRows",
   "Uniform2754LightFourFast",
   "Uniform2754LightFourFastDiv",
   "Uniform2754LightFourFastTop",
