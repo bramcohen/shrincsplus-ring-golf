@@ -23,6 +23,7 @@ inlined in the `.lean` sources, so these files are only needed to regenerate or 
 | `UniformSum.json` | 3,663 |
 | `alias29_guard.csv` | 900 |
 | `alias29_high_totals.csv` | 46,923 |
+| `build_timings.csv` | 102,882 |
 | `deep_prefix.txt` | 84,164 |
 | `high_extend_normmom.txt` | 1,101,886 |
 | `pack_high_large.csv` | 1,007,723 |
@@ -33,6 +34,40 @@ inlined in the `.lean` sources, so these files are only needed to regenerate or 
 | `route_hits.txt` | 144,971 |
 | `u34_gap_moments.csv` | 1,482,574 |
 | `u34_gap_reprice.csv` | 39,054 |
+
+## Build timings (`build_timings.csv`)
+
+Per-module compile measurements read by `../tools/schedule.py`. Columns: `module`, `wall_s`,
+`cpu_s` (user + kernel), `peak_mib` (peak resident memory of the `lean` process, MiB), then
+`source` and `match` (provenance; the scheduler ignores them). To use timings from another
+machine, pass a table with the first four columns as `--table`.
+
+Every row is a passing compile of one module with `lean -j 4 -R src -o .build/<M>.olean`
+(the `tools/build.py` command), measured on one Windows 11 machine (18 threads, 32 GiB RAM)
+that was running other Lean builds at the same time. Wall times are therefore inflated by
+contention (24 rows have wall above 1.5 times CPU), and `cpu_s` is the better measure of work.
+`peak_mib` is the peak working set (`PeakWorkingSetSize`). For the six modules of #30-#35 the
+maintainer's maximum RSS (`/usr/bin/time -l`, `lean -j1`) was 2.2 to 2.6 GiB above our number
+(ratio 1.48 to 1.64), consistent with import loading counted there and not here; pass
+`--mem-add-mib 2600` (or `--mem-scale 1.65`) to `schedule.py` to approximate that measure.
+
+`source` names the run and the commit it measured:
+
+| source | processes x `lean -j` | sources measured |
+|---|---|---|
+| `run1219@main` | 3 x 4 | `main` from 56ed083 onward, 2026-12-19/20 (the checkout followed `main` during the run) |
+| `before@7b80eef8`, `before@c7efee41` | 2 x 4 | that commit |
+| `tables1@6bc1efa7` | 1 x 4 | that commit (modules unblocked by the published tables) |
+| `expand@<commit>` | 1-2 x 4 | an import-narrowing branch; used only where `match` is `exact` |
+| `cmem@pr` | 1 x 4 | the post-change sources of #30-#35 (PairBatch0-5, SeamClasses, PairCalc, Alias29PinSix, PairLaw, Alias29PinWeightData), measured before merge |
+
+`match` says how the row relates to the sources at a9886aa:
+`exact` (741 rows) means the module's `tools/build.py` stamp, a hash of its source and of the stamps of its
+imports, equals the stamp at a9886aa, so the module and its whole closure were byte-identical. `post-change` (9 rows)
+is a `cmem@pr` number for a module changed by #30-#35 that has no exact row. `stale` (1,062 rows)
+means the module or something it imports changed since the measurement; the newest row is
+used, from a `main`-based run when there is one. 2,273 of the 4,085 modules whose closure
+reaches no excluded table have no row yet; `schedule.py` gives them a flagged default and lists them.
 
 ## Not included
 
