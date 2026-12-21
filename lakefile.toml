@@ -3128,6 +3128,7 @@ globs = [
   "Uniform2754ChainLateProofTableBill",
   "Uniform2754ChainLateProofTally",
   "Uniform2754ChainLateProofTightCount",
+  "Uniform2754ChainLateProofTraceBudget",
   "Uniform2754ChainLateProofTraceCenter",
   "Uniform2754ChainLateProofTraceCover",
   "Uniform2754ChainLateProofTraceMass",
