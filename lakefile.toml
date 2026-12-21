@@ -8806,6 +8806,7 @@ globs = [
   "Uniform2754LightBroadMatrix",
   "Uniform2754LightCost",
   "Uniform2754LightCostBridge",
+  "Uniform2754LightFactorSums",
   "Uniform2754LightJoinedSplit",
   "Uniform2754LightMarkedNest",
   "Uniform2754LightMarkedNestQ",
