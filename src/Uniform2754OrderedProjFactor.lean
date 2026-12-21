@@ -67,12 +67,14 @@ theorem projFactor_eq_contact_first {t : ℕ} (h : t ≤ 35) (q : ℕ) :
   norm_num
 
 theorem projFactor_36_eq_contact_second (q : ℕ) : projFactor 36 q = contactFactor true q := by
+  have hm : min 11 (46 - 36) = 10 := by decide
   unfold projFactor contactFactor
+  rw [hm]
   norm_num
 
 theorem projFactor_le_contact_second {t : ℕ} (h : t ≤ 36) (q : ℕ) :
     projFactor t q ≤ contactFactor true q :=
-  (projFactor_36_eq_contact_second q) ▸ projFactor_mono_t h q
+  (projFactor_mono_t h q).trans (le_of_eq (projFactor_36_eq_contact_second q))
 
 #print axioms projFactor_nonneg
 #print axioms projFactor_mono_q
