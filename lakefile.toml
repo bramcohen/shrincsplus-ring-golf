@@ -7682,6 +7682,8 @@ globs = [
   "Uniform2754IncompleteD1PaidBill",
   "Uniform2754IncompleteD1Pick",
   "Uniform2754IncompleteD1Premium",
+  "Uniform2754IncompleteD1ProfileRows",
+  "Uniform2754IncompleteD1ProfileSum",
   "Uniform2754IncompleteD1ProfileWord",
   "Uniform2754IncompleteD1Residual",
   "Uniform2754IncompleteD1RootSlack",
