@@ -28,8 +28,8 @@ open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimi
 open Uniform2754.OrderedMenu Uniform2754.OrderedLoad Uniform2754.OrderedPrice
 
 /-- The ordered price `O` of the review from a per-load price `price k j m` (`m` the size index). -/
-def orderedO (price : Fin 3 → ℕ → ℕ → ℕ → ℚ) : Fin 3 → ℕ → ℕ → Fin 9 → ℚ :=
-  fun k n j m => (orderedPrice (j + 1) (m.val + 3) n (price k j m.val)).getD 0
+def orderedO (price : Fin 3 → ℕ → ℕ → ℕ → ℚ) (k : Fin 3) (n j : ℕ) (m : Fin 9) : ℚ :=
+  (orderedPrice (j + 1) (m.val + 3) n (price k j m.val)).getD 0
 
 /-- On a menu cell `orderedO` is the price at the indexed load (the load itself from date 33). -/
 theorem orderedO_eq {price : Fin 3 → ℕ → ℕ → ℕ → ℚ} {k : Fin 3} {n j : ℕ} {m : Fin 9}
