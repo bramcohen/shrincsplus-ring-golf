@@ -91,6 +91,26 @@ The uncompressed rate-bank outputs were reproduced byte for byte for b0, b2, b3 
 The rate-bank input `ordinary.dat` (19,825,347 bytes, 6-block "end" version) is written by
 `../generators/pack_high_prep.py`, which also needs `offblock_rank.dat` (not included, see above).
 
+## Shared late weighted plans
+
+After generating the exact prefix dependencies, run
+`python3 -B generators/Uniform2754LateWeightedShare.py LatePlans.txt OUTPUT`
+with an output directory outside the source tree. The optional `--pilot`
+selects date 32 and width 64, covering loads 10 through 28.
+
+The external input has one whitespace-separated record per plan. The first
+six decimal integers give the last date, width index, load and three factor
+numerators over 4096. Two diagnostic fields are ignored. Each remaining
+field gives the excess, ratio and packed cells for one date, in order from
+zero to the last date inclusive. Separate these three numbers with commas.
+The first two are decimal integers over 65536 and the third is hexadecimal
+in the format of `Uniform2754LateWeightedRecipe`.
+
+Each of 50 modules checks a plan at its largest load and computes a
+separate initial ceiling for each covered load. The 447 resulting
+`Fast.Shared` bounds still need the profile tariff inequalities in
+`Fast.Shared.census_sum` to certify the projected charges.
+
 ## Late projection receipts
 
 Run `python3 -B generators/Uniform2754ChainLateProofDpRows.py INPUT OUTPUT`

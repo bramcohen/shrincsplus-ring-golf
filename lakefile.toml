@@ -9676,6 +9676,8 @@ globs = [
   "Uniform2754LateWeightedSecond",
   "Uniform2754LateWeightedSeries",
   "Uniform2754LateWeightedShape",
+  "Uniform2754LateWeightedShare",
+  "Uniform2754LateWeightedShareCensus",
   "Uniform2754LateWeightedSound",
   "Uniform2754LateWeightedStage",
   "Uniform2754LateWeightedStamp",
