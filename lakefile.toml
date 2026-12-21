@@ -7877,6 +7877,8 @@ globs = [
   "Uniform2754IncompleteD1Single32",
   "Uniform2754IncompleteD1Single64",
   "Uniform2754IncompleteD1SingleAudit",
+  "Uniform2754IncompleteD1SingleBank",
+  "Uniform2754IncompleteD1SingleBounds",
   "Uniform2754IncompleteD1SingleChild",
   "Uniform2754IncompleteD1SingleProfile",
   "Uniform2754IncompleteD1SixLengths",
