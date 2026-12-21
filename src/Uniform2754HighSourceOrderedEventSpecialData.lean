@@ -66,6 +66,18 @@ instance dateOK_dec (D P a b G t : ℕ) (nx cur : ℕ → Bool → ℕ) : Decida
       unfold dateOK
       exact and_congr Iff.rfl (and_congr Iff.rfl (and_congr (third_iff D P b t nx cur) Iff.rfl)))
 
+/-- `dateOK` from its first conjunct and the other three in the form the decision instance checks
+(the third conjunct at its two sites), so a client can prove the first conjunct separately. -/
+theorem dateOK_of_first (D P a b G t : ℕ) (nx cur : ℕ → Bool → ℕ)
+    (hfirst : ∀ d, d < 2049 → ∀ e c : Bool, kS' D P nx d c ≤ D ^ 3 * (cur d e + D))
+    (hrest : (1 ≤ t → ∀ e : Bool, D + a ≤ cur (epsv e) e) ∧
+      (1 ≤ t → ∀ e c : Bool,
+        (D + b) * kS' D P nx ((epsv e + 1025) % 2049) c ≤ D ^ 4 * cur ((epsv e + 1025) % 2049) e ∧
+        (D + b) * kS' D P nx ((epsv e + 1024) % 2049) c ≤ D ^ 4 * cur ((epsv e + 1024) % 2049) e) ∧
+      (∀ e c : Bool, kS' D P nx (epsv e) c ≤ G)) :
+    dateOK D P a b G t nx cur :=
+  ⟨hfirst, hrest.1, (third_iff D P b t nx cur).mp hrest.2.1, hrest.2.2⟩
+
 end
 end EventObl
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
