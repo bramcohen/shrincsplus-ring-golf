@@ -18,6 +18,10 @@ comparison of natural numbers, the shape `decide +kernel` evaluates without rati
 
 Everything is for a variable population `N` (specialize to 77 at the end, never reduce `77` inside a proof).
 
+* `dateTwelveBound_of_nat_rows`: the assembly at population 77 with one common denominator `D`: if for every
+  `k <= 77` the natural-number row comparison `(sum_j numerator_j) * D <= Rn k * (M * k! * 2048^77 * 77!)`
+  holds and `(sum_{k < 78} Rn k) * 2^25 <= D`, then `DateTwelveBound` of the sheet `S / M`.
+
 Consumer: the 78 row bounds of `OrderedDateTwelveRows.dateTwelveBound_of_rows` for `cash canonical36`.
 
 No `sorry`.
@@ -77,7 +81,23 @@ theorem dateTwelveRow_of_nat (S : ℕ → ℕ → ℕ) (M : ℕ) (hM : 0 < M) (N
   rw [div_le_div_iff₀ hpos (by exact_mod_cast hRd)]
   exact_mod_cast h
 
+theorem dateTwelveBound_of_nat_rows (S : ℕ → ℕ → ℕ) (M : ℕ) (hM : 0 < M) (Rn : ℕ → ℕ) (D : ℕ)
+    (hD : 0 < D)
+    (rows : ∀ k, k ≤ 77 → (∑ j ∈ range (77 + 1 - k),
+        S k j * (77 : ℕ).descFactorial (k + j) * 2048 ^ (77 - (k + j)) *
+          ((77 : ℕ).factorial / j.factorial)) * D ≤
+      Rn k * (M * k.factorial * 2048 ^ 77 * (77 : ℕ).factorial))
+    (outer : (∑ k ∈ range 78, Rn k) * 2 ^ 25 ≤ D) :
+    DateTwelveBound (fun a b => (S a b : ℚ) / (M : ℚ)) := by
+  refine dateTwelveBound_of_rows (fun k => (Rn k : ℚ) / (D : ℚ)) ?_ ?_
+  · intro k hk
+    exact dateTwelveRow_of_nat S M hM 77 k (Rn k) D hD (rows k hk)
+  · have hDq : (0 : ℚ) < (D : ℚ) := by exact_mod_cast hD
+    rw [← Finset.sum_div, ← Nat.cast_sum, div_le_div_iff₀ hDq (by positivity), one_mul]
+    exact_mod_cast outer
+
 #print axioms dateTwelveTerm_nat
+#print axioms dateTwelveBound_of_nat_rows
 #print axioms dateTwelveRow_of_nat
 
 end Uniform2754.OrderedAssign

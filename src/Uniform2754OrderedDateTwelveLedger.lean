@@ -1,6 +1,7 @@
 import Uniform2754ChainRepairLedger
 import Uniform2754ChainRepairPairInt
 import Uniform2754OrderedDateTwelveRows
+import Uniform2754OrderedDateTwelveNat
 /-!
 UNTESTED (not built by the author).
 
@@ -16,6 +17,8 @@ The date-twelve obligation of the ordered branch only reads `k + h <= 77`, so:
   (`correct n (cash canonical36)` from `keys : ready`, the decidable check `forall k d, k + d < 18 -> gridOK ..`):
   `keys` and `DateTwelveBound (cash canonical36)` give `DateTwelveBound table8`.
 
+* `dateTwelveBound_table8_of_nat`: the end of the chain, `table8` bounded at date twelve from `keys : ready` and
+  natural-number row comparisons for `S = canonical36`, `M = U = 2^128` (`dateTwelveBound_of_nat_rows`);
 * `dateTwelveTerm_cash`: for a Nat sheet `S`, the term of `cash S = S / 2^128` is the single fraction
   `S k h * (N)_(k+h) / (2^128 * h! * (k! * 2048^(k+h)))`, the shape a Nat-only row evaluation starts from.
 
@@ -43,6 +46,16 @@ theorem dateTwelveBound_of_completeEnd (keys : Integers.ready)
     DateTwelveBound Short2755.Primary.RootGame.Alias29.Reentry.Partial.table8 :=
   dateTwelveBound_of_correct (completeEnd 77 keys) hb
 
+theorem dateTwelveBound_table8_of_nat (keys : Integers.ready) (Rn : ℕ → ℕ) (D : ℕ) (hD : 0 < D)
+    (rows : ∀ k, k ≤ 77 → (∑ j ∈ Finset.range (77 + 1 - k),
+        canonical36 k j * (77 : ℕ).descFactorial (k + j) * 2048 ^ (77 - (k + j)) *
+          ((77 : ℕ).factorial / j.factorial)) * D ≤
+      Rn k * (Integers.U * k.factorial * 2048 ^ 77 * (77 : ℕ).factorial))
+    (outer : (∑ k ∈ Finset.range 78, Rn k) * 2 ^ 25 ≤ D) :
+    DateTwelveBound Short2755.Primary.RootGame.Alias29.Reentry.Partial.table8 :=
+  dateTwelveBound_of_completeEnd keys
+    (dateTwelveBound_of_nat_rows canonical36 Integers.U (by unfold Integers.U; positivity) Rn D hD rows outer)
+
 theorem dateTwelveTerm_cash (S : Integers.Sheet) (N k h : ℕ) :
     dateTwelveTerm (cash S) N k h =
       (S k h : ℚ) * (N.descFactorial (k + h) : ℚ) /
@@ -55,6 +68,7 @@ theorem dateTwelveTerm_cash (S : Integers.Sheet) (N k h : ℕ) :
 
 #print axioms dateTwelveBound_of_correct
 #print axioms dateTwelveTerm_cash
+#print axioms dateTwelveBound_table8_of_nat
 #print axioms dateTwelveBound_of_completeEnd
 
 end Uniform2754.OrderedAssign
