@@ -9048,6 +9048,7 @@ globs = [
   "Uniform2754Offer",
   "Uniform2754OrderedActivationTail",
   "Uniform2754OrderedAligned",
+  "Uniform2754OrderedAlternatePrice",
   "Uniform2754OrderedAnchorStop",
   "Uniform2754OrderedAppointment",
   "Uniform2754OrderedArchiveCorrect",
