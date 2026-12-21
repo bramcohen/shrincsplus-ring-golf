@@ -53,5 +53,24 @@ theorem sliced_grouped_step {ι : Type} (q cut u b d : ℕ) (hcut : cut ≤ q) (
   exact bound hk hr
 
 #print axioms sliced_grouped_step
+/-- Lift the per-digit arrival inequality to a common denominator
+independent of the row number. No division of the arrival count is used. -/
+theorem runs_normalize (u b q n e digit : ℕ) (w : Window) (hn : n ≤ q)
+    (hd : 4096 ∣ den u b)
+    (hr : 2^32 * incomingWord u b q w (e+(q+1)*(n-e)) ≤ digit * (den u b / 4096)^n) :
+    2^32 * (den u b)^(q-n) * incomingWord u b q w (e+(q+1)*(n-e)) ≤
+      (den u b / 4096)^q * (4096^(q-n) * digit) := by
+  let D := den u b / 4096
+  have fac : (den u b)^(q-n) = 4096^(q-n) * D^(q-n) := by
+    rw [← mul_pow, show 4096 * D = den u b from Nat.mul_div_cancel' hd]
+  rw [Nat.mul_comm (2^32), Nat.mul_assoc]
+  refine (Nat.mul_le_mul_left _ hr).trans_eq ?_
+  change (den u b)^(q-n) * (digit * D^n) = D^q * (4096^(q-n) * digit)
+  have powers : D^q = D^(q-n) * D^n := by rw [← pow_add, Nat.sub_add_cancel hn]
+  rw [fac, powers]
+  ring
+
+#print axioms runs_normalize
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
