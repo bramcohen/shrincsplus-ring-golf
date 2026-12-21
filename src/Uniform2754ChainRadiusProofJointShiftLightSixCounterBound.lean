@@ -29,13 +29,13 @@ private theorem power {a b : P} (h : Below a b) (n : ℕ) : Below (a^n) (b^n) :=
   | zero => simp only [pow_zero]; exact same _
   | succ n ih => rw [pow_succ, pow_succ]; exact times ih h
 
-private def pair (q a b : ℕ) : P := 1 + C a * X + C b * X^(q+1)
+private def pair (q a b : ℕ) : P := 1 + Polynomial.C a * Polynomial.X + Polynomial.C b * Polynomial.X^(q+1)
 
 private theorem pair_le {a b c d : ℕ} (q : ℕ) (ha : a ≤ c) (hb : b ≤ d) :
     Below (pair q a b) (pair q c d) := by
   obtain ⟨s,rfl⟩ := Nat.exists_eq_add_of_le ha
   obtain ⟨t,rfl⟩ := Nat.exists_eq_add_of_le hb
-  refine ⟨C s * X + C t * X^(q+1), ?_⟩
+  refine ⟨Polynomial.C s * Polynomial.X + Polynomial.C t * Polynomial.X^(q+1), ?_⟩
   simp only [pair, map_add, add_mul]
   ac_rfl
 
