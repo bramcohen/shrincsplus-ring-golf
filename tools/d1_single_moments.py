@@ -20,17 +20,22 @@ def amplitude(k):
     return positions * cap * 2 * 10**6 / 256
 
 
-def row(u, q, data, amp):
+def row(u, q, data, amp, heights=1):
     # degreeScale for these rows uses the t=11 floor.
     rate = Fraction(u, 2048*(u-1))
     scale = (u-1)**(28-q) * factorial(28) * 2**256
     lane = 2**768
     total = poly = word = 0
-    for c in range(1, q+1):
-        cap = (data >> (272*c)) % 2**272
-        cost = cap * u**(28-q) * (factorial(q)//factorial(q-c)) * factorial(28-c)
-        total += cost
-        poly += cost * (1+8*lane) * (1+2*lane)**(c-1) * (1+lane)**(q-c)
+    for c in range(q+1):
+        for index in range(heights):
+            # Single-height tables only retain height one.
+            h = 1 if heights == 1 else index
+            if h > c:
+                continue
+            cap = (data >> (272*(heights*c+index))) % 2**272
+            cost = cap * u**(28-q) * (factorial(q)//factorial(q-c)) * factorial(28-c)
+            total += cost
+            poly += cost * (1+8*lane)**h * (1+2*lane)**(c-h) * (1+lane)**(q-c)
     assert (1+total)*9**q < lane
     for d in range(q+1):
         value = factorial(d) * (poly % lane) * rate**d * amp / scale
@@ -46,6 +51,8 @@ def inputs(k, last):
     u = 16 << k
     stem = "ShortData" if last == 1 else f"QuietData{u}_{last}"
     name = f"shortData{u}" if last == 1 else f"quietData{u}_{last}"
+    if last == 4:
+        stem, name = f"FourthData{u}", f"fourthData{u}"
     source = (SRC / f"Uniform2754IncompleteD1{stem}.lean").read_text()
     data = int(re.search(rf"{name} : Nat := (0x[0-9a-f]+)", source)[1], 16)
     bank = (SRC / "Alias29Pooled.lean").read_text()
