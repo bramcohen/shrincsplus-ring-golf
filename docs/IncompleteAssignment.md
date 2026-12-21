@@ -826,6 +826,8 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 
 [D1RateDot](../src/Uniform2754IncompleteD1RateDot.lean) extracts a packed dot product with reversed prices. [D1MaskRate](../src/Uniform2754IncompleteD1MaskRate.lean) and [D1MaskClose](../src/Uniform2754IncompleteD1MaskClose.lean) identify the price for each move. [D1CloseRow](../src/Uniform2754IncompleteD1CloseRow.lean) and [D1CloseLayer](../src/Uniform2754IncompleteD1CloseLayer.lean) prove that summing the closing fold over a packed source row requires only one dot product per scalar move, subject to the field capacity and active length bounds.
 
+[D1RateLimit](../src/Uniform2754IncompleteD1RateLimit.lean) and [D1PriceLimit](../src/Uniform2754IncompleteD1PriceLimit.lean) bound the price by 2^52 using the sixteen possible subsets. [D1DictCap](../src/Uniform2754IncompleteD1DictCap.lean) checks that each eligible dictionary has 1 to 89 lanes. [D1CloseDict](../src/Uniform2754IncompleteD1CloseDict.lean) therefore needs only 65 spare bits for the closing dot product. [D1RowCeiling](../src/Uniform2754IncompleteD1RowCeiling.lean) proves that a single upward rounding of a weighted packed sum covers every destination lane.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
