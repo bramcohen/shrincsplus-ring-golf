@@ -365,6 +365,8 @@ Connect the resulting recurrences to the stored tables and prove the average sto
 
 [SeedCommute](../src/Uniform2754IncompleteSeedCommute.lean) moves the repair sum past the second word. [SeedMaskSum](../src/Uniform2754IncompleteSeedMaskSum.lean) then gives the joint terminal cost as a sum over two masks. Each word contributes its mass on failure sets containing the required mask. The [mask test](../tools/incomplete_seed_masks_check.py) checks all 65,536 pairs of failure sets and required masks.
 
+[SeedBill](../src/Uniform2754IncompleteSeedBill.lean) identifies the factorial-scaled word cost with `table8` assuming the survivor formulas for words 9 and 10. [SeedSuffices](../src/Uniform2754IncompleteSeedSuffices.lean) uses the existing table certificate to recover all 435 bounds. [SeedMoment](../src/Uniform2754IncompleteSeedMoment.lean) reduces each survivor formula to equality of the single-word moments after averaging over targets.
+
 The [Python test](../tools/incomplete_wave_seed_check.py) checks the single-label mask weights, signed repair coefficients, factorial factors and denominator exponents. It does not evaluate the full 435 comparisons. Those kernel checks remain deferred.
 
 ### Repair prices
