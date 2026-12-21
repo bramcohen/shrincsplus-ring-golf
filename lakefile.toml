@@ -8071,6 +8071,7 @@ globs = [
   "Uniform2754IncompleteSideNumbers",
   "Uniform2754IncompleteSidePair",
   "Uniform2754IncompleteSidePending",
+  "Uniform2754IncompleteSidePricing",
   "Uniform2754IncompleteSideReplayMirror",
   "Uniform2754IncompleteSideReuse",
   "Uniform2754IncompleteSideSample",

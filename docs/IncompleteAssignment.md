@@ -367,6 +367,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [SideBridge](../src/Uniform2754IncompleteSideBridge.lean) maps a source to its right endpoint and proves injectivity below 2048. The theorem `Backward.generatedBound` bounds replay at any depth by the generated row divided by the scale, given that each generated fee covers the corresponding tile price times an arbitrary natural charge.
 
+[SidePricing](../src/Uniform2754IncompleteSidePricing.lean) proves `generatedSide` for the concrete integer price and `splitQuote` for combining the two sides. The scan uses a full generation while the remaining count exceeds the hits at that generation. It stops at the first rate that fills the count or the minimum rate. Opposite sides use disjoint eligible intervals, so the left and reflected right thresholds can be combined into one function. The [split test](../tools/incomplete_side_split_check.py) checks the separation at lengths one through eight.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
