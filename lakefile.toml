@@ -9078,6 +9078,7 @@ globs = [
   "Uniform2754LightRecordCases",
   "Uniform2754LightRecordCeiling",
   "Uniform2754LightRecordChain",
+  "Uniform2754LightRecordLoad",
   "Uniform2754LightRecordPrefix",
   "Uniform2754LightRecordPrice",
   "Uniform2754LightRecordSubtotal",
