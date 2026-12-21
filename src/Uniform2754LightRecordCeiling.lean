@@ -1,3 +1,4 @@
+import Uniform2754LightRecordCases
 import Mathlib.Tactic
 
 /-! UNTESTED. The 24 integer charges are in ascending stage order,
@@ -69,4 +70,41 @@ theorem total_of_rows (x : ℕ → ℕ → ℕ × ℕ) (w s : ℕ → ℕ × ℕ
   exact row_le _ _ _ _ r
 
 #print axioms total_of_rows
+open Uniform2754.LightRecordCases
+
+def stagePair (b : ℕ) : ℕ × ℕ :=
+  if b < 7 then (4000 * 1000^(6-b), 3999 * 999^(6-b)) else (1,1)
+
+theorem stagePair_eq (p : ℕ) (hp : p < 8) :
+    ((stagePair (7-p)).1 : ℚ) / (stagePair (7-p)).2 = stepOf p := by
+  by_cases hz : p = 0
+  · subst p
+    norm_num [stagePair, stepOf]
+  have hb : 7-p < 7 := by omega
+  have he : 6-(7-p) = (if p = 7 then 6 else p-1) := by split <;> omega
+  simp only [stagePair, if_pos hb, stepOf, if_neg hz, he, Nat.cast_mul, Nat.cast_pow,
+    Nat.cast_ofNat, div_pow, div_mul_div_comm]
+
+def checkedUnits (bill : ℕ → ℕ → (ℕ × ℕ) × ℕ) (weight : ℕ → ℕ × ℕ) (ceiling : ℕ) : Bool :=
+  ((List.range 24).all fun j =>
+    rowOk (bill (j/3) (j%3)).1 (weight (j%3)) (stagePair (j/3)) (bill (j/3) (j%3)).2) &&
+  decide (((List.range 24).map fun j => (bill (j/3) (j%3)).2).sum ≤ ceiling * 10^6)
+
+theorem checkedUnits_sound (bill : ℕ → ℕ → (ℕ × ℕ) × ℕ) (weight : ℕ → ℕ × ℕ)
+    (ceiling : ℕ) (check : checkedUnits bill weight ceiling = true) :
+    (∀ i : Fin 3, ∀ p < 8, (((weight i.val).1 : ℚ) / (weight i.val).2) *
+      recordBound (fun a k => (bill (7-k) a.val).1) i p ≤
+        ((bill (7-p) i.val).2 : ℚ) / 10^15) ∧
+    ((List.range 24).map fun j => (bill (j/3) (j%3)).2).sum ≤ ceiling * 10^6 := by
+  simp only [checkedUnits, Bool.and_eq_true, List.all_eq_true, List.mem_range,
+    decide_eq_true_eq] at check
+  refine ⟨?_, check.2⟩
+  intro i p hp
+  have h := check.1 (3*(7-p)+i.val) (by omega)
+  rw [show (3*(7-p)+i.val)/3 = 7-p by omega, show (3*(7-p)+i.val)%3 = i.val by omega] at h
+  have r := row_le _ _ _ _ h
+  rw [stagePair_eq p hp] at r
+  exact r
+
+#print axioms checkedUnits_sound
 end Uniform2754.LightRecordCeiling
