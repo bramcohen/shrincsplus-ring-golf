@@ -3050,6 +3050,7 @@ globs = [
   "Uniform2754ChainLateProofDpActivation",
   "Uniform2754ChainLateProofDpAdmission",
   "Uniform2754ChainLateProofDpAge",
+  "Uniform2754ChainLateProofDpAggregate",
   "Uniform2754ChainLateProofDpAll",
   "Uniform2754ChainLateProofDpAlphabet",
   "Uniform2754ChainLateProofDpAssignment",
