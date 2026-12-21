@@ -29,7 +29,7 @@ theorem swar_sub (R H l : Nat) (a b : Nat → Nat) (ha : ∀ i, i < l → a i < 
     refine sum_congr rfl fun i hi => ?_
     have h1 := ha i (mem_range.mp hi)
     have h2 : b i + H - a i + a i = b i + H := by omega
-    rw [h2]
+    simp only [h2]
   omega
 
 theorem swar_digit (R H l : Nat) (hR : 0 < R) (hH : 2 * H ≤ R) (a b : Nat → Nat)
