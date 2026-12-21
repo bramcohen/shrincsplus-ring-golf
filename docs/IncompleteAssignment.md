@@ -363,6 +363,8 @@ Connect the resulting recurrences to the stored tables and prove the average sto
 
 [SeedRepair](../src/Uniform2754IncompleteSeedRepair.lean) identifies the unmarked repair polynomial with the exact count of layouts. [SeedGuard](../src/Uniform2754IncompleteSeedGuard.lean) recovers the merged guard invoice by multiplying by the factorial of the fresh guard count. [SeedTransform](../src/Uniform2754IncompleteSeedTransform.lean) sums the finite differences over subsets of the eight failed slots to recover the terminal charge for a fixed failure set.
 
+[SeedCommute](../src/Uniform2754IncompleteSeedCommute.lean) moves the repair sum past the second word. [SeedMaskSum](../src/Uniform2754IncompleteSeedMaskSum.lean) then gives the joint terminal cost as a sum over two masks. Each word contributes its mass on failure sets containing the required mask. The [mask test](../tools/incomplete_seed_masks_check.py) checks all 65,536 pairs of failure sets and required masks.
+
 The [Python test](../tools/incomplete_wave_seed_check.py) checks the single-label mask weights, signed repair coefficients, factorial factors and denominator exponents. It does not evaluate the full 435 comparisons. Those kernel checks remain deferred.
 
 ### Repair prices
