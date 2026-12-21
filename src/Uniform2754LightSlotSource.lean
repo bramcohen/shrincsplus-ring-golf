@@ -72,5 +72,21 @@ theorem runs_normalize (u b q n e digit : ℕ) (w : Window) (hn : n ≤ q)
 
 #print axioms runs_normalize
 
+/-- The small numeric loops in the kept and tail weights range over
+the original outgoing Boolean and all four source hit values. -/
+theorem step_weight (u b q n e : ℕ) (w : Window) (h : Bool) (F : Paired.Duty.Numeric.Kernel) :
+    _root_.Uniform2754.LightCost.eWeight w.k n (stepWord u b w h) (stepNext q w F n) e =
+      ∑ s ∈ range (w.k+n+1), ∑ j : Bool, ∑ t : Fin 4,
+        slicedWord 5 u b w.k e (n-e) s h true j t *
+          F j true (Paired.Duty.fullStep w q (w.k+n) s (if s = w.k+n then 0 else t.val)) := by
+  unfold _root_.Uniform2754.LightCost.eWeight
+  rw [lightSumTo_eq]
+  refine sum_congr rfl fun s _ => ?_
+  simp only [lightSumTo_eq, lightRangeTwo, lightRangeFour, lightBoolSum, lightFinFour,
+    stepWord, stepNext]
+  rfl
+
+#print axioms step_weight
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
