@@ -48,20 +48,30 @@ theorem rowLane7_eq (u b k : ℕ) (i seen : Bool) (n e : ℕ) (he : e ≤ n)
   unfold rowWords7
   by_cases hn : n ≤ 5 <;> simp [Nat.add_sub_of_le he, hn, natRead]
 
-theorem rows7_of_check (u b k : ℕ) (i seen : Bool) (M : _root_.Uniform2754.LightRows.Words) (row : ℕ → ℕ)
-    (words : ∀ n, k+n ≤ 7 → ∀ e ≤ n, ∀ h t,
+theorem rows_of_checkAt (q bits cap u b k : ℕ) (i seen : Bool) (M : _root_.Uniform2754.LightRows.Words) (row : ℕ → ℕ)
+    (words : ∀ n, k+n ≤ q → ∀ e ≤ n, ∀ h t,
       M e (n-e) h t = rowWords7 u b i seen e (n-e) h t)
-    (ok : _root_.Uniform2754.LightRows.check M row k = true)
-    (n : ℕ) (hn : k+n ≤ 7) (e : ℕ) (he : e < n+1) :
-    row (8*n+e) = _root_.Uniform2754.LightRows.packed ((k+n+1)*8) (rowLane7 u b k i seen n e) ∧
-    _root_.Uniform2754.LightCost.sumTo (rowLane7 u b k i seen n e) ((k+n+1)*8) ≤ 2^152 := by
-  unfold _root_.Uniform2754.LightRows.check at ok
+    (ok : _root_.Uniform2754.LightRows.checkAt q bits cap M row k = true)
+    (n : ℕ) (hn : k+n ≤ q) (e : ℕ) (he : e < n+1) :
+    row ((q+1)*n+e) = _root_.Uniform2754.LightRows.packedAt bits ((k+n+1)*8) (rowLane7 u b k i seen n e) ∧
+    _root_.Uniform2754.LightCost.sumTo (rowLane7 u b k i seen n e) ((k+n+1)*8) ≤ cap := by
+  unfold _root_.Uniform2754.LightRows.checkAt at ok
   have h := List.all_eq_true.mp ok n (List.mem_range.mpr (by omega))
   have test := List.all_eq_true.mp h e (List.mem_range.mpr he)
   have le : e ≤ n := by omega
   simpa only [Bool.and_eq_true, decide_eq_true_eq,
     rowLane7_eq u b k i seen n e le M (words n hn e le)] using test
 
+theorem rows7_of_check (u b k : ℕ) (i seen : Bool) (M : _root_.Uniform2754.LightRows.Words) (row : ℕ → ℕ)
+    (words : ∀ n, k+n ≤ 7 → ∀ e ≤ n, ∀ h t,
+      M e (n-e) h t = rowWords7 u b i seen e (n-e) h t)
+    (ok : _root_.Uniform2754.LightRows.check M row k = true)
+    (n : ℕ) (hn : k+n ≤ 7) (e : ℕ) (he : e < n+1) :
+    row (8*n+e) = _root_.Uniform2754.LightRows.packed ((k+n+1)*8) (rowLane7 u b k i seen n e) ∧
+    _root_.Uniform2754.LightCost.sumTo (rowLane7 u b k i seen n e) ((k+n+1)*8) ≤ 2^152 :=
+  rows_of_checkAt 7 448 (2^152) u b k i seen M row words ok n hn e he
+
+#print axioms rows_of_checkAt
 #print axioms rowLane7_eq
 #print axioms rows7_of_check
 end Reuse
