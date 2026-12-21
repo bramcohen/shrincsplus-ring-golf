@@ -85,6 +85,28 @@ def matrixCharge (q : ℕ) (next : Menu) (digit : ℕ → ℕ → ℕ) (w : Wind
   ∑ g ∈ range 6, ∑ d ∈ range 4, rowMenu q next w n g d *
     digit (((2*w.k+h.toNat)*6+g)*4+d) (n*(n+1)/2+e)
 
+theorem kept_of_matrix_at (u b q cut : ℕ) (hcut : cut ≤ min 8 q) (p next : Menu) (digit : ℕ → ℕ → ℕ)
+    (coeff : Window → ℕ → ℕ → ℕ) (hd : 4096 ∣ den u b)
+    (mat : MatrixSource u b q next digit) (prof : ProfileSource u b q coeff)
+    (h : Bool) (w : Window) (hw : domain q w)
+    (check : 1999 * ((den u b / 4096)^q *
+      (∑ n ∈ range (cut + 1), ∑ e ∈ range (n+1),
+        matrixCharge q next digit w h n e * coeff w n e)) ≤
+      2^32 * S^(w.x+w.y) * (2000 * budget u b q p h w)) :
+    1999 * (∑ n ∈ range (cut + 1), cost u b q next h w n) ≤
+      2000 * budget u b q p h w := by
+  have hc := groups_le w u b q hw.1 hw.2.2.2.2.2.1 hw.2.2.2.2.2.2
+  have bound := kept_packed_cost q cut u b (S^(w.x+w.y)) w h (P q next)
+    (coeff w) (matrixCharge q next digit w h) (by omega) hd hc
+    (fun n hn ok e he => by
+      rw [← arrival_eq]
+      exact prof w hw n (by omega) ok e he)
+    (fun n hn ok e he => matrix_weight u b q next digit mat w h n e (by omega) ok he)
+  have hs : 0 < S := by unfold S; positivity
+  apply Nat.le_of_mul_le_mul_left _ (by positivity : 0 < (2:ℕ)^32 * S^(w.x+w.y))
+  rw [Nat.mul_left_comm _ 1999]
+  exact (Nat.mul_le_mul_left 1999 bound).trans check
+
 theorem kept_of_matrix (u b q : ℕ) (p next : Menu) (digit : ℕ → ℕ → ℕ)
     (coeff : Window → ℕ → ℕ → ℕ) (hd : 4096 ∣ den u b)
     (mat : MatrixSource u b q next digit) (prof : ProfileSource u b q coeff)
@@ -94,18 +116,8 @@ theorem kept_of_matrix (u b q : ℕ) (p next : Menu) (digit : ℕ → ℕ → �
         matrixCharge q next digit w h n e * coeff w n e)) ≤
       2^32 * S^(w.x+w.y) * (2000 * budget u b q p h w)) :
     1999 * (∑ n ∈ range (min 8 q + 1), cost u b q next h w n) ≤
-      2000 * budget u b q p h w := by
-  have hc := groups_le w u b q hw.1 hw.2.2.2.2.2.1 hw.2.2.2.2.2.2
-  have bound := kept_packed_cost q (min 8 q) u b (S^(w.x+w.y)) w h (P q next)
-    (coeff w) (matrixCharge q next digit w h) (min_le_right _ _) hd hc
-    (fun n hn ok e he => by
-      rw [← arrival_eq]
-      exact prof w hw n (by omega) ok e he)
-    (fun n hn ok e he => matrix_weight u b q next digit mat w h n e (by omega) ok he)
-  have hs : 0 < S := by unfold S; positivity
-  apply Nat.le_of_mul_le_mul_left _ (by positivity : 0 < (2:ℕ)^32 * S^(w.x+w.y))
-  rw [Nat.mul_left_comm _ 1999]
-  exact (Nat.mul_le_mul_left 1999 bound).trans check
+      2000 * budget u b q p h w :=
+  kept_of_matrix_at u b q (min 8 q) le_rfl p next digit coeff hd mat prof h w hw check
 
 #print axioms kept_of_matrix
 
@@ -117,6 +129,37 @@ def tailPart (u b q : ℕ) (next : Menu) (h : Bool) (w : Window) (n e : ℕ) (i 
 
 /-- Apply the source check for a single window, with separate maxima
 over e for each of the 24 components above the packed cutoff. -/
+theorem stage_window_at (u b q cut : ℕ) (hcut : cut ≤ min 8 q) (p next : Menu) (h : Bool) (w : Window)
+    (hw : domain q w) (hd : 4096 ∣ den u b)
+    (upper : ℕ → ℕ × ℕ → ℕ)
+    (hmax : ∀ n, cut + 1 ≤ n → n ≤ q → ∀ e ≤ n, ∀ i ∈ (range 6 ×ˢ range 4),
+      tailPart u b q next h w n e i ≤ upper n i)
+    (kept : 1999 * (∑ n ∈ range (cut + 1), cost u b q next h w n) ≤
+      2000 * budget u b q p h w)
+    (tail : 2000 * packedSpill q cut
+        (Paired.Duty.RefinedGate.ArrivalExpansion.groups w u b q)
+        (groupedCap (fun _ => range 6 ×ˢ range 4) (tailMenu u b q next w) upper) ≤
+          S^(w.x+w.y) * budget u b q p h w) :
+    999 * (∑ n ∈ range (q+1), cost u b q next h w n) ≤ 1000 * budget u b q p h w := by
+  have hs : 0 < S := by unfold S; positivity
+  have hc := groups_le w u b q hw.1 hw.2.2.2.2.2.1 hw.2.2.2.2.2.2
+  have parts (n : ℕ) (_ : cut + 1 ≤ n) (_ : n ≤ q) (e : ℕ) (_ : e ≤ n) :
+      S^(w.x+w.y) * weightAt q (den u b) (16*radix b) w (stepWord u b w h)
+        (stepNext q w (P q next)) n e ≤
+      ∑ i ∈ (range 6 ×ˢ range 4), tailMenu u b q next w n i * tailPart u b q next h w n e i := by
+    by_cases ok : w.k+w.x+n ≤ q
+    · simp only [tailMenu, tailPart, if_pos ok]
+      exact slot_tail_parts u b q n e (S^(w.x+w.y)) w h (P q next) next (rowMenu q next w n)
+        hd (fun _ s hsc j t => (price_step q next w n s j t hsc ok).le)
+    · simp [weightAt, ok]
+  have result := grouped_step q cut u b (den u b) (16*radix b) (S^(w.x+w.y)) 1
+    (budget u b q p h w) (by omega) (by positivity) w (stepWord u b w h)
+    (stepNext q w (P q next)) hc (fun _ => range 6 ×ˢ range 4) (tailMenu u b q next w)
+    upper (tailPart u b q next h w) parts hmax
+  simp only [one_mul] at result
+  simp only [cost, sliced_bill] at kept ⊢
+  exact result kept tail
+
 theorem stage_window (u b q : ℕ) (p next : Menu) (h : Bool) (w : Window)
     (hw : domain q w) (hd : 4096 ∣ den u b)
     (upper : ℕ → ℕ × ℕ → ℕ)
@@ -128,25 +171,8 @@ theorem stage_window (u b q : ℕ) (p next : Menu) (h : Bool) (w : Window)
         (Paired.Duty.RefinedGate.ArrivalExpansion.groups w u b q)
         (groupedCap (fun _ => range 6 ×ˢ range 4) (tailMenu u b q next w) upper) ≤
           S^(w.x+w.y) * budget u b q p h w) :
-    999 * (∑ n ∈ range (q+1), cost u b q next h w n) ≤ 1000 * budget u b q p h w := by
-  have hs : 0 < S := by unfold S; positivity
-  have hc := groups_le w u b q hw.1 hw.2.2.2.2.2.1 hw.2.2.2.2.2.2
-  have parts (n : ℕ) (_ : min 8 q + 1 ≤ n) (_ : n ≤ q) (e : ℕ) (_ : e ≤ n) :
-      S^(w.x+w.y) * weightAt q (den u b) (16*radix b) w (stepWord u b w h)
-        (stepNext q w (P q next)) n e ≤
-      ∑ i ∈ (range 6 ×ˢ range 4), tailMenu u b q next w n i * tailPart u b q next h w n e i := by
-    by_cases ok : w.k+w.x+n ≤ q
-    · simp only [tailMenu, tailPart, if_pos ok]
-      exact slot_tail_parts u b q n e (S^(w.x+w.y)) w h (P q next) next (rowMenu q next w n)
-        hd (fun _ s hsc j t => (price_step q next w n s j t hsc ok).le)
-    · simp [weightAt, ok]
-  have result := grouped_step q (min 8 q) u b (den u b) (16*radix b) (S^(w.x+w.y)) 1
-    (budget u b q p h w) (min_le_right _ _) (by positivity) w (stepWord u b w h)
-    (stepNext q w (P q next)) hc (fun _ => range 6 ×ˢ range 4) (tailMenu u b q next w)
-    upper (tailPart u b q next h w) parts hmax
-  simp only [one_mul] at result
-  simp only [cost, sliced_bill] at kept ⊢
-  exact result kept tail
+    999 * (∑ n ∈ range (q+1), cost u b q next h w n) ≤ 1000 * budget u b q p h w :=
+  stage_window_at u b q (min 8 q) le_rfl p next h w hw hd upper hmax kept tail
 
 #print axioms stage_window
 
