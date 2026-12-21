@@ -121,7 +121,7 @@ theorem early_zero (q : ℕ) (gs : List SlotGroup) (e l : ℕ)
   induction gs generalizing e l with
   | nil =>
     simp only [slotCount] at he
-    rw [expansion, if_neg (by omega)]
+    simp only [expansion, if_neg (show e+(q+1)*l ≠ 0 by omega)]
   | cons g gs tail =>
     obtain ⟨m,a,b⟩ := g
     induction m generalizing e l with
@@ -130,8 +130,8 @@ theorem early_zero (q : ℕ) (gs : List SlotGroup) (e l : ℕ)
       exact tail e l (by simpa [slotCount] using he) hq
     | succ m ih =>
       simp only [slotCount] at he
-      have keep := ih e l (by simp only [slotCount]; omega) hq
-      have prev := ih (e-1) l (by simp only [slotCount]; omega) (by omega)
+      have keep := ih e l hq (by simp only [slotCount]; omega)
+      have prev := ih (e-1) l (by omega) (by simp only [slotCount]; omega)
       rw [expansion_succ, transfer, keep, if_pos (by omega),
         show e+(q+1)*l-1 = e-1+(q+1)*l by omega, prev]
       have late : (if q+1 ≤ e+(q+1)*l then
@@ -141,7 +141,7 @@ theorem early_zero (q : ℕ) (gs : List SlotGroup) (e l : ℕ)
         | succ l =>
           rw [Nat.mul_succ, if_pos (by omega),
             show e+((q+1)*l+(q+1))-(q+1) = e+(q+1)*l by omega]
-          exact ih e l (by simp only [slotCount]; omega) hq
+          exact ih e l hq (by simp only [slotCount]; omega)
       rw [late, mul_zero, mul_zero, add_zero, add_zero]
 
 def entry (q : ℕ) (gs : List SlotGroup) (n e : ℕ) :=
@@ -241,7 +241,7 @@ open Paired Paired.Duty.RefinedGate
 open Paired.Duty.RefinedGate.ArrivalExpansion
 
 theorem incomingWord_expansion (u b q : ℕ) (w : Window) (r : ℕ) :
-    incomingWord u b q w r = expansion q (groups w u b q) r := by
+    incomingWord u b q w r = expansion q (ArrivalExpansion.groups w u b q) r := by
   rw [incomingWord, arrivalRead, arrival_expansion]
 
 #print axioms incomingWord_expansion
