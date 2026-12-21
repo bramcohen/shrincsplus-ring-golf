@@ -11,7 +11,7 @@ and `one : 1 <= endTicks` on the ordered cells.  `OrderedEndTicksFloor.one_le_en
 
 * `endpointPriced_of_ceilings_final`: `Link.EndpointPriced` from `CensusMass`, `R`, `hy`, `hc` only.
 
-What remains of the ordered branch is exactly those four data items.
+What remains of the ordered branch is exactly those data items.
 
 No `sorry`.
 -/
@@ -30,9 +30,11 @@ theorem endpointPriced_of_ceilings_final
     (hc : ∀ (k : Fin 3) (j mv e e' : ℕ) (m : Fin 9), m.val = mv → Link.Cell k e j m → ¬ proj k (e+1) j m →
       Link.Cell k e' j m → ¬ proj k (e'+1) j m → loadAt j e = loadAt j e' →
       Link.cellWeight k e j * (Short2755.Primary.RootGame.Alias29.Load.unitCap k * R k j mv e) * (1025 * 1024) ≤
-        ((EndTable.endTicks k.val (e'+1) j m.val - 1 : ℕ) : ℚ)) :
+        ((EndTable.endTicks k.val (e'+1) j m.val - 1 : ℕ) : ℚ))
+    (hrow : ∀ (k : Fin 3) (j : ℕ) (e : ℕ) (m : Fin 9), Link.Cell k e j m → ¬ proj k (e+1) j m →
+      EndTable.endRow k.val (e+1) j ≠ []) :
     Link.EndpointPriced :=
-  endpointPriced_of_ceilings a R hy hc fun k j mv e m _ hce _ => one_le_endTicks_of_cell hce
+  endpointPriced_of_ceilings a R hy hc fun k j mv e m _ hce hp => one_le_endTicks_of_cell hce (hrow k j e m hce hp)
 
 #print axioms endpointPriced_of_ceilings_final
 
