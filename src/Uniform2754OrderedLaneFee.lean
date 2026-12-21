@@ -66,12 +66,11 @@ theorem laneFee_le_laneFeeLate (delta l L t u : ℕ) :
   unfold laneFee laneFeeLate guardAge
   have h : min 11 (min delta (44 - t) - u) ≤ min 11 (max delta (l + L) - u) := by omega
   have p : (0 : ℚ) < 2 ^ min 11 (min delta (44 - t) - u) := by positivity
-  rw [div_le_div_iff₀ (by positivity) p]
-  have : (2 : ℚ) ^ min 11 (min delta (44 - t) - u) ≤ 2 ^ min 11 (max delta (l + L) - u) := by
+  have this : (2 : ℚ) ^ min 11 (min delta (44 - t) - u) ≤ 2 ^ min 11 (max delta (l + L) - u) := by
     first
       | exact pow_le_pow_right₀ (by norm_num) h
       | exact pow_le_pow_right (by norm_num) h
-  linarith
+  exact one_div_le_one_div_of_le p this
 
 #print axioms laneFeeAt_early
 #print axioms laneFeeAt_late
