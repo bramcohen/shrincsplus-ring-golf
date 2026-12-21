@@ -140,7 +140,7 @@ theorem slot_literal_bound (u b q n e Z : ℕ) (w : Window) (h : Bool)
 theorem kept_packed_cost (q cut u b Z : ℕ) (w : Window) (h : Bool)
     (F : Paired.Duty.Numeric.Kernel) (run coeff : ℕ → ℕ → ℕ)
     (hcut : cut ≤ q) (hd : 4096 ∣ den u b) (hc : slotCount (_root_.Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.RefinedGate.ArrivalExpansion.groups w u b q) ≤ q)
-    (hr : ∀ n ≤ cut, ∀ e ≤ n, 2^32 * incomingWord u b q w (e+(q+1)*(n-e)) ≤
+    (hr : ∀ n ≤ cut, w.k+w.x+n ≤ q → ∀ e ≤ n, 2^32 * incomingWord u b q w (e+(q+1)*(n-e)) ≤
         run n e * (den u b / 4096)^n)
     (hm : ∀ n ≤ cut, w.k+w.x+n ≤ q → ∀ e ≤ n,
       4096^(q-n) * (16*radix b)^(q-(w.k+n)) *
@@ -158,7 +158,7 @@ theorem kept_packed_cost (q cut u b Z : ℕ) (w : Window) (h : Bool)
   rw [table_entry q _ hc n hnq e he', entry, incomingWord_expansion, weightAt]
   split
   · rename_i ok
-    have p := Nat.mul_le_mul (runs_normalize u b q n e (run n e) w hnq hd (hr n lo e he'))
+    have p := Nat.mul_le_mul (runs_normalize u b q n e (run n e) w hnq hd (hr n lo ok e he'))
       (hm n lo ok e he')
     apply Nat.le_of_mul_le_mul_left _ (by positivity : 0 < (4096:ℕ)^(q-n))
     refine le_trans (le_of_eq ?_) (p.trans_eq ?_) <;> ring
@@ -176,7 +176,7 @@ theorem kept_packed_check (q cut u b Z target L width g M m : ℕ) (w : Window) 
     (hz : 0 < Z) (len : L = (cut+1)*(cut+1+1)/2) (hL : 0 < L) (hg : g < width) (hm : m < M)
     (zero : ∀ i, L ≤ i → c i = 0)
     (hguard : ∀ r, _root_.Uniform2754.LightKronecker.conv c (fieldDigits L M a) r < 2^g)
-    (hr : ∀ n ≤ cut, ∀ e ≤ n, 2^32 * incomingWord u b q w (e+(q+1)*(n-e)) ≤
+    (hr : ∀ n ≤ cut, w.k+w.x+n ≤ q → ∀ e ≤ n, 2^32 * incomingWord u b q w (e+(q+1)*(n-e)) ≤
         a m (n*(n+1)/2+e) * (den u b / 4096)^n)
     (hw : ∀ n ≤ cut, w.k+w.x+n ≤ q → ∀ e ≤ n,
       4096^(q-n) * (16*radix b)^(q-(w.k+n)) *
