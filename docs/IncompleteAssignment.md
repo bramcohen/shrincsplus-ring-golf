@@ -301,6 +301,12 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [ForestMark](../src/Uniform2754IncompleteForestMark.lean) and [ForestCharges](../src/Uniform2754IncompleteForestCharges.lean) give the single-level and full recurrence bounds on the reference grid. [ForestChecked](../src/Uniform2754IncompleteForestChecked.lean) uses one term per level. At size c, `MarkerChecks` requests the constant coefficient at node 4 and two node bounds with their chord comparison for each required degree from 2 through c. It needs no comparison above c. The actual node bounds and the primary side comparison remain inputs.
 
+### Packing marker coefficients
+
+[ForestWeights](../src/Uniform2754IncompleteForestWeights.lean) verifies that all four marker nodes at each of ten levels use integer weights after scaling by 2^64. [ForestPolynomial](../src/Uniform2754IncompleteForestPolynomial.lean) evaluates the product of the marker factors at an integer base x. When x exceeds the value at one, every coefficient fits in a single base-x digit. [ForestExtract](../src/Uniform2754IncompleteForestExtract.lean) divides digit r by the rth power of the common denominator to recover the rational recurrence. The [packing test](../tools/incomplete_forest_pack_check.py) compares the digits with direct coefficient extraction.
+
+[ForestScan](../src/Uniform2754IncompleteForestScan.lean) groups allowed arcs by their left endpoint, starting at the current endpoint plus the gap allowance and scanning downward. [ForestOffsets](../src/Uniform2754IncompleteForestOffsets.lean) proves that the next scan length is the difference between successive right endpoints. The [scan test](../tools/incomplete_forest_scan_check.py) checks individual thresholds and complete small recurrences.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
