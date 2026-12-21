@@ -104,6 +104,115 @@ theorem expansion_succ (q a b m : ℕ) (gs : List SlotGroup) (r : ℕ) :
 #print axioms slot_coeff
 #print axioms expansion_succ
 
+def slotCount : List SlotGroup → ℕ
+  | [] => 0
+  | g :: gs => g.count + slotCount gs
+
+theorem expansion_zero_head (q a b : ℕ) (gs : List SlotGroup) :
+    expansion q (⟨0,a,b⟩ :: gs) = expansion q gs := by
+  rw [← series_coeff, ← series_coeff, series]
+  simp only [factor, pow_zero, one_mul]
+
+/-- Beyond the number of available slots the early coordinate vanishes.
+This prevents a false early predecessor at the start of a late row. -/
+theorem early_zero (q : ℕ) (gs : List SlotGroup) (e l : ℕ)
+    (he : slotCount gs < e) (hq : e ≤ q) :
+    expansion q gs (e+(q+1)*l) = 0 := by
+  induction gs generalizing e l with
+  | nil =>
+    simp only [slotCount] at he
+    rw [expansion, if_neg (by omega)]
+  | cons g gs tail =>
+    obtain ⟨m,a,b⟩ := g
+    induction m generalizing e l with
+    | zero =>
+      rw [expansion_zero_head]
+      exact tail e l (by simpa [slotCount] using he) hq
+    | succ m ih =>
+      simp only [slotCount] at he
+      have keep := ih e l (by simp only [slotCount]; omega) hq
+      have prev := ih (e-1) l (by simp only [slotCount]; omega) (by omega)
+      rw [expansion_succ, transfer, keep, if_pos (by omega),
+        show e+(q+1)*l-1 = e-1+(q+1)*l by omega, prev]
+      have late : (if q+1 ≤ e+(q+1)*l then
+          expansion q (⟨m,a,b⟩ :: gs) (e+(q+1)*l-(q+1)) else 0) = 0 := by
+        cases l with
+        | zero => rw [Nat.mul_zero, if_neg (by omega)]
+        | succ l =>
+          rw [Nat.mul_succ, if_pos (by omega),
+            show e+((q+1)*l+(q+1))-(q+1) = e+(q+1)*l by omega]
+          exact ih e l (by simp only [slotCount]; omega) hq
+      rw [late, mul_zero, mul_zero, add_zero, add_zero]
+
+def entry (q : ℕ) (gs : List SlotGroup) (n e : ℕ) :=
+  expansion q gs (e+(q+1)*(n-e))
+
+def advance (a b : ℕ) (p : ℕ → ℕ → ℕ) (n e : ℕ) :=
+  p n e + a * (if 0 < e then p (n-1) (e-1) else 0) +
+    b * (if e < n then p (n-1) e else 0)
+
+theorem entry_succ (q a b m : ℕ) (gs : List SlotGroup) (n e : ℕ)
+    (hc : m + slotCount gs < q) (he : e ≤ n) (hn : n ≤ q) :
+    entry q (⟨m+1,a,b⟩ :: gs) n e =
+      advance a b (entry q (⟨m,a,b⟩ :: gs)) n e := by
+  let v := expansion q (⟨m,a,b⟩ :: gs)
+  have early : (if 1 ≤ e+(q+1)*(n-e) then v (e+(q+1)*(n-e)-1) else 0) =
+      (if 0 < e then v (e-1+(q+1)*(n-1-(e-1))) else 0) := by
+    by_cases h : 0 < e
+    · rw [if_pos (by omega), if_pos h, show n-1-(e-1) = n-e by omega,
+        show e+(q+1)*(n-e)-1 = e-1+(q+1)*(n-e) by omega]
+    · rw [if_neg h]
+      have hz : e = 0 := by omega
+      subst e
+      cases n with
+      | zero => simp
+      | succ n =>
+        simp only [Nat.sub_zero, Nat.zero_add, Nat.mul_succ]
+        rw [if_pos (by omega), show (q+1)*n+(q+1)-1 = q+(q+1)*n by omega]
+        exact early_zero q (⟨m,a,b⟩ :: gs) q n hc le_rfl
+  have late : (if q+1 ≤ e+(q+1)*(n-e) then v (e+(q+1)*(n-e)-(q+1)) else 0) =
+      (if e < n then v (e+(q+1)*(n-1-e)) else 0) := by
+    by_cases h : e < n
+    · rw [if_pos h, show n-e = (n-1-e)+1 by omega, Nat.mul_succ,
+        if_pos (by omega), show e+((q+1)*(n-1-e)+(q+1))-(q+1) =
+          e+(q+1)*(n-1-e) by omega]
+    · rw [if_neg h, show n-e = 0 by omega, Nat.mul_zero, if_neg (by omega)]
+  unfold advance entry
+  rw [expansion_succ, transfer, early, late]
+
+#print axioms early_zero
+#print axioms entry_succ
+
+/-- Induct over a group of identical slots, keeping only the triangle
+of total counts at most D. Every predecessor lies in this triangle. -/
+theorem entry_bound (q a b count D : ℕ) (gs : List SlotGroup) (p : ℕ → ℕ → ℕ → ℕ)
+    (hc : count + slotCount gs ≤ q) (hd : D ≤ q)
+    (start : ∀ n ≤ D, ∀ e ≤ n, entry q gs n e ≤ p 0 n e)
+    (step : ∀ m < count, ∀ n ≤ D, ∀ e ≤ n, advance a b (p m) n e ≤ p (m+1) n e) :
+    ∀ m ≤ count, ∀ n ≤ D, ∀ e ≤ n, entry q (⟨m,a,b⟩ :: gs) n e ≤ p m n e := by
+  intro m hm
+  induction m with
+  | zero =>
+    intro n hn e he
+    rw [entry, expansion_zero_head]
+    exact start n hn e he
+  | succ m ih =>
+    intro n hn e he
+    rw [entry_succ q a b m gs n e (by omega) he (hn.trans hd)]
+    refine le_trans ?_ (step m hm n hn e he)
+    have prev := ih (by omega)
+    unfold advance
+    refine Nat.add_le_add (Nat.add_le_add (prev n hn e he) (Nat.mul_le_mul_left _ ?_))
+      (Nat.mul_le_mul_left _ ?_)
+    · split
+      · exact prev (n-1) (by omega) (e-1) (by omega)
+      · exact le_rfl
+    · split
+      · exact prev (n-1) (by omega) e (by omega)
+      · exact le_rfl
+
+#print axioms entry_bound
+
 def slots (w : Window) (u b age tag count : ℕ) : List SlotGroup :=
   let part := fun c k => SlotGroup.mk k (rateUnit u b false age (trim w age c))
     (rateUnit u b true age (trim w age c))
