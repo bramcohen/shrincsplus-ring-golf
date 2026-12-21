@@ -140,7 +140,6 @@ theorem sum_allMarked_seven (F : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ →
   refine sum_congr rfl fun b hb => ?_
   rw [_root_.Uniform2754.LightCost.sumTo_eq_range, tagRange z]
   refine sum_congr rfl fun t ht => ?_
-  rfl
 
 #print axioms sum_biUnion_of_fiber
 #print axioms sum_allMarked_nest

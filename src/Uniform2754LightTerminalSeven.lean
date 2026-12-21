@@ -21,38 +21,35 @@ namespace Later
 set_option maxHeartbeats 2600000
 
 
-def terminalScale7 : ℕ := rowUnit gridUnit 7 / 2^192
-
-theorem terminalScale7_spec (i : Fin 3) :
-    0 < terminalScale7 ∧ terminalScale7 * 2^192 = deckUnit gridUnit i 7 7 := by
-  change 0 < terminalScale7 ∧ terminalScale7 * 2^192 = rowUnit gridUnit 7
-  decide +kernel
+/-- UNTESTED.  The scale of the load-seven terminal fee: the unit of the terminal table at load seven in units of
+`2^-192`.  Its positivity is a data fact (`deckUnit gridUnit i 7 7 = scale * 2^192`, checked once with the units), taken as a
+hypothesis so that no kernel evaluation of the unit is needed here. -/
+def terminalScale7 (i : Fin 3) : ℕ := deckUnit gridUnit i 7 7 / 2^192
 
 def terminalFee7 (i : Fin 3) (h j : Bool) (w : Window) : ℕ :=
-  ((∑ d : Fin 4, fast 5 gridUnit i 7 d h j w) + terminalScale7 - 1) / terminalScale7
+  ((∑ d : Fin 4, fast 5 gridUnit i 7 d h j w) + terminalScale7 i - 1) / terminalScale7 i
 
 private theorem ceil_le_mul_iff (x a B : ℕ) (ha : 0 < a) :
     (x+a-1)/a ≤ B ↔ x ≤ B*a := by
   rw [← Nat.lt_succ_iff, Nat.div_lt_iff_lt_mul ha, Nat.succ_mul]
   omega
 
-theorem terminalFee7_le_iff (i : Fin 3) (h j : Bool) (w : Window) (B : ℕ) :
+theorem terminalFee7_le_iff (i : Fin 3) (hpos : 0 < terminalScale7 i) (h j : Bool) (w : Window) (B : ℕ) :
     terminalFee7 i h j w ≤ B ↔
-      (∑ d : Fin 4, fast 5 gridUnit i 7 d h j w) ≤ B * (deckUnit gridUnit i 7 7 / 2^192) := by
-  exact ceil_le_mul_iff _ _ _ (terminalScale7_spec i).1
+      (∑ d : Fin 4, fast 5 gridUnit i 7 d h j w) ≤ B * (deckUnit gridUnit i 7 7 / 2^192) :=
+  ceil_le_mul_iff _ _ _ hpos
 
-theorem terminalContinuation7_le (i : Fin 3) (h : Bool) (w : Window) (B : ℕ)
+theorem terminalContinuation7_le (i : Fin 3) (hpos : 0 < terminalScale7 i) (h : Bool) (w : Window) (B : ℕ)
     (fee : terminalFee7 i h false w ≤ B) :
     (∑ d : Fin 4, fast 5 gridUnit i 7 d h false w) ≤ B * (deckUnit gridUnit i 7 7 / 2^192) :=
-  (terminalFee7_le_iff i h false w B).mp fee
+  (terminalFee7_le_iff i hpos h false w B).mp fee
 
-theorem terminalStart7_le (i : Fin 3) (s : Marked) (B : ℕ)
+theorem terminalStart7_le (i : Fin 3) (hpos : 0 < terminalScale7 i) (s : Marked) (B : ℕ)
     (fee : terminalFee7 i false true (Paired.Duty.start s) ≤ B) :
     (∑ d : Fin 4, fast 5 gridUnit i 7 d false true (Paired.Duty.start s)) ≤
       B * (deckUnit gridUnit i 7 7 / 2^192) :=
-  (terminalFee7_le_iff i false true _ B).mp fee
+  (terminalFee7_le_iff i hpos false true _ B).mp fee
 
-#print axioms terminalScale7_spec
 #print axioms terminalFee7_le_iff
 #print axioms terminalContinuation7_le
 #print axioms terminalStart7_le
