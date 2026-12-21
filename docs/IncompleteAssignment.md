@@ -710,6 +710,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1SweepTable](../src/Uniform2754IncompleteD1SweepTable.lean) bounds the forest replay from local inequalities at live endpoints. [D1SweepWord](../src/Uniform2754IncompleteD1SweepWord.lean) encodes count and degree together and proves that each packed update covers a marked transition. [D1SweepCut](../src/Uniform2754IncompleteD1SweepCut.lean) justifies truncation above the last count and [D1SweepRoom](../src/Uniform2754IncompleteD1SweepRoom.lean) reduces the capacity conditions to bitmask checks. [D1WordTable](../src/Uniform2754IncompleteD1WordTable.lean) turns those updates into the local inequalities.
 
+[D1SweepIndex](../src/Uniform2754IncompleteD1SweepIndex.lean) defines the reachable range of a sweep line and the lookup for a positive endpoint. [D1SweepLine](../src/Uniform2754IncompleteD1SweepLine.lean) turns a line of checked updates into a packed table. [D1SweepLocate](../src/Uniform2754IncompleteD1SweepLocate.lean) reconstructs the slot from its endpoint by stripping factors of two and handles clipping at the right boundary.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
