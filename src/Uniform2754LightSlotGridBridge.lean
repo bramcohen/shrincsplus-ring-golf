@@ -63,4 +63,94 @@ theorem grid_incoming (u b : ℕ) (w : Window)
 
 #print axioms table_entry
 #print axioms grid_incoming
+
+open Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty (erased)
+open Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.RefinedGate (trim)
+open Short2755.Primary.RootGame.Alias29.Reentry.Paired (rateUnit enter)
+open Short2755.Primary.RootGame.Alias29.Reentry (den num)
+
+private theorem count_add (xs ys : List SlotGroup) :
+    slotCount (xs ++ ys) = slotCount xs + slotCount ys := by
+  induction xs with
+  | nil => simp [slotCount]
+  | cons g xs ih => simp only [List.cons_append, slotCount, ih, Nat.add_assoc]
+
+private theorem count_age (w : Window) (u b age t n : ℕ) (h : n = 0 → t = 0) :
+    slotCount (slots w u b age t n) = n := by
+  simp only [slots, slotCount]
+  by_cases z : n = 0
+  · simp [z, h z]
+  · split <;> omega
+
+theorem count_q16 (w : Window) (u b : ℕ) (size : w.k+w.x+w.y+w.z ≤ 16)
+    (hy : w.y = 0 → (erased w).ty = 0) (hz : w.z = 0 → (erased w).tz = 0) :
+    slotCount (groups w u b 16) = 16-w.k-w.x := by
+  rw [groups, count_add, count_add, count_age _ _ _ _ _ _ hy, count_age _ _ _ _ _ _ hz]
+  simp only [slotCount]
+  omega
+
+private theorem length_rates (gs : List SlotGroup) : (rates gs).length = slotCount gs := by
+  induction gs with
+  | nil => rfl
+  | cons g gs ih => simp only [rates, List.length_append, List.length_replicate, ih, slotCount]
+
+private theorem mass_le (xs : Rates) (h : ∀ x ∈ xs, x.1 ≤ 8 ∧ x.2 ≤ 8) :
+    mass xs ≤ 17^xs.length := by
+  induction xs with
+  | nil => exact le_rfl
+  | cons x xs ih =>
+    obtain ⟨a,b⟩ := x
+    obtain ⟨ha,hb⟩ := h (a,b) (by simp)
+    have prev := ih (fun y hy => h y (List.mem_cons_of_mem _ hy))
+    have ea : a * mass xs ≤ 8 * mass xs := Nat.mul_le_mul_right _ ha
+    have eb : b * mass xs ≤ 8 * mass xs := Nat.mul_le_mul_right _ hb
+    rw [mass, List.length_cons, pow_succ]
+    omega
+
+private theorem rates_small (gs : List SlotGroup)
+    (h : ∀ g ∈ gs, g.early ≤ 8 ∧ g.late ≤ 8) :
+    ∀ x ∈ rates gs, x.1 ≤ 8 ∧ x.2 ≤ 8 := by
+  induction gs with
+  | nil => simp [rates]
+  | cons g gs ih =>
+    intro x hx
+    rw [rates, List.mem_append, List.mem_replicate] at hx
+    rcases hx with ⟨_, rfl⟩ | hx
+    · exact h g (by simp)
+    · exact ih (fun j hj => h j (List.mem_cons_of_mem _ hj)) x hx
+
+private theorem rate_bound (w : Window) (u a c : ℕ) (d : Bool) (hc : c ≤ 4) :
+    rateUnit u 6 d a (trim w a c) ≤ 8 := by
+  have ht : trim w a c ≤ 4 := by unfold trim; split <;> omega
+  rw [rateUnit, show den u 6 / 4096 = 1 from rfl, Nat.mul_one]
+  unfold enter
+  split_ifs <;> omega
+
+theorem mass_q16 (w : Window) (u : ℕ) (hc : slotCount (groups w u 6 16) ≤ 16) :
+    mass (rates (groups w u 6 16)) < 2^352 := by
+  have bound : ∀ g ∈ groups w u 6 16, g.early ≤ 8 ∧ g.late ≤ 8 := by
+    intro g hg
+    simp only [groups, slots, List.cons_append, List.nil_append, List.mem_cons,
+      List.not_mem_nil, or_false] at hg
+    rcases hg with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    all_goals first
+      | exact ⟨rate_bound w u _ _ _ (by decide), rate_bound w u _ _ _ (by decide)⟩
+      | exact ⟨show num u 6 ≤ 8 by simp [num], show num u 6 ≤ 8 by simp [num]⟩
+  have h := mass_le _ (rates_small _ bound)
+  rw [length_rates] at h
+  exact h.trans_lt ((Nat.pow_le_pow_right (by decide : 0 < 17) hc).trans_lt (by decide))
+
+#print axioms count_q16
+#print axioms mass_q16
+
+theorem encode_q16 (w : Window) (u : ℕ) (size : w.k+w.x+w.y+w.z ≤ 16)
+    (hy : w.y = 0 → (erased w).ty = 0) (hz : w.z = 0 → (erased w).tz = 0) :
+    packed (2^352) (rates (groups w u 6 16)) =
+      encode (2^352) 81 (lanes (rates (groups w u 6 16))) := by
+  apply packed_encode _ (by decide)
+  apply mass_q16
+  rw [count_q16 w u 6 size hy hz]
+  omega
+
+#print axioms encode_q16
 end Uniform2754.LightSlotGrid
