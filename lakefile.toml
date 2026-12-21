@@ -8060,6 +8060,7 @@ globs = [
   "Uniform2754IncompleteSideCross",
   "Uniform2754IncompleteSideDistance",
   "Uniform2754IncompleteSideFraction",
+  "Uniform2754IncompleteSideInteger",
   "Uniform2754IncompleteSideKernels",
   "Uniform2754IncompleteSideMirror",
   "Uniform2754IncompleteSideMixed",
