@@ -57,6 +57,10 @@ theorem dateTwelveTerm_nat (S : ℕ → ℕ → ℕ) (M : ℕ) (hM : 0 < M) (N k
     | (field_simp; ring)
     | field_simp
 
+theorem dateTwelve_sum_div (f : ℕ → ℚ) (c : ℚ) (s : Finset ℕ) :
+    (∑ j ∈ s, f j) / c = ∑ j ∈ s, f j / c := by
+  simp only [div_eq_mul_inv, Finset.sum_mul]
+
 theorem dateTwelveRow_of_nat (S : ℕ → ℕ → ℕ) (M : ℕ) (hM : 0 < M) (N k : ℕ) (Rn Rd : ℕ) (hRd : 0 < Rd)
     (h : (∑ j ∈ range (N + 1 - k),
         S k j * N.descFactorial (k + j) * 2048 ^ (N - (k + j)) * (N.factorial / j.factorial)) * Rd ≤
@@ -67,7 +71,7 @@ theorem dateTwelveRow_of_nat (S : ℕ → ℕ → ℕ) (M : ℕ) (hM : 0 < M) (N
       ((∑ j ∈ range (N + 1 - k),
         S k j * N.descFactorial (k + j) * 2048 ^ (N - (k + j)) * (N.factorial / j.factorial) : ℕ) : ℚ) /
         ((M : ℚ) * (k.factorial : ℚ) * 2048 ^ N * (N.factorial : ℚ)) := by
-    rw [Nat.cast_sum, Finset.sum_div]
+    rw [Nat.cast_sum, dateTwelve_sum_div]
     refine Finset.sum_congr rfl fun j hj => ?_
     have := Finset.mem_range.mp hj
     exact dateTwelveTerm_nat S M hM N k j (by omega)
@@ -96,7 +100,8 @@ theorem dateTwelveBound_of_nat_rows (S : ℕ → ℕ → ℕ) (M : ℕ) (hM : 0 
   · have hDq : (0 : ℚ) < (D : ℚ) := by exact_mod_cast hD
     have h25 : (0 : ℚ) < 2 ^ 25 := by norm_num
     show ∑ k ∈ range 78, (Rn k : ℚ) / (D : ℚ) ≤ 1 / 2 ^ 25
-    rw [← Finset.sum_div, ← Nat.cast_sum, div_le_div_iff₀ hDq h25, one_mul]
+    rw [← dateTwelve_sum_div (fun k => (Rn k : ℚ)) (D : ℚ) (range 78), ← Nat.cast_sum,
+      div_le_div_iff₀ hDq h25, one_mul]
     exact_mod_cast outer
 
 #print axioms dateTwelveTerm_nat
