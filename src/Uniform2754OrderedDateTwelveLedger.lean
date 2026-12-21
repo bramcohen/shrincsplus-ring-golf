@@ -37,7 +37,6 @@ theorem dateTwelveBound_of_correct {E : ℕ → ℕ → ℚ}
 open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Coins
 open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Coins.Integers
-open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Coins.Visits
 
 theorem dateTwelveBound_of_completeEnd (keys : Integers.ready)
     (hb : DateTwelveBound (cash canonical36)) :
