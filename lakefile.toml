@@ -4480,6 +4480,8 @@ globs = [
   "Uniform2754ChainRepairGapPackage",
   "Uniform2754ChainRepairGapPacket",
   "Uniform2754ChainRepairGapPacketCap",
+  "Uniform2754ChainRepairGapPacketLabels",
+  "Uniform2754ChainRepairGapPacketRank",
   "Uniform2754ChainRepairGapPacketRead",
   "Uniform2754ChainRepairGapPacketRelated",
   "Uniform2754ChainRepairGapPacketRun",
