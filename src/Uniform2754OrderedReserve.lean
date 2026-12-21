@@ -42,7 +42,10 @@ theorem reserveJ_eq : reserveJ = 1941840 := by
 
 theorem reserveH_eq : reserveH = 661779072 := by
   unfold reserveH
-  first | decide +kernel | rfl
+  first
+    | decide +kernel
+    | rfl
+    | norm_num [Finset.sum_range_succ]
 
 theorem reserveSchedule_nonneg {eps : ℚ} (h : 0 ≤ eps) : 0 ≤ reserveSchedule eps := by
   unfold reserveSchedule
