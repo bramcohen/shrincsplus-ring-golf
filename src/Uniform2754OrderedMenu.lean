@@ -45,8 +45,9 @@ theorem maxSize_anti {t t' : ℕ} (h : t ≤ t') : maxSize t' ≤ maxSize t := b
   unfold maxSize; split_ifs <;> omega
 
 
-theorem orderedMenu_size_le {t m q : ℕ} (h : orderedMenu t m q) : m ≤ 10 :=
-  h.2.2.2.1.trans (maxSize_le_ten t)
+theorem orderedMenu_size_le {t m q : ℕ} (h : orderedMenu t m q) : m ≤ 10 := by
+  obtain ⟨_, _, _, h4, _⟩ := h
+  exact h4.trans (maxSize_le_ten t)
 
 theorem orderedMenu_load_le {t m q : ℕ} (h : orderedMenu t m q) : q ≤ 77 := by
   obtain ⟨_, _, _, _, h5⟩ := h

@@ -2,6 +2,9 @@ import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.GCongr
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Algebra.Order.Field.Rat
 /-!
 UNTESTED (not built by the author).
 
@@ -35,7 +38,7 @@ def terminalFee (t8 : ℕ → ℕ → ℚ) (Pf : ℚ) (k j f : ℕ) : ℚ :=
 theorem tariffT_nonneg {t8 : ℕ → ℕ → ℚ} (h8 : ∀ k h, 0 ≤ t8 k h) (k h : ℕ) :
     0 ≤ tariffT t8 k h := by
   unfold tariffT
-  exact div_nonneg (h8 k h) (by positivity)
+  exact div_nonneg (h8 k h) (Nat.cast_nonneg _)
 
 theorem terminalFee_nonneg {t8 : ℕ → ℕ → ℚ} (h8 : ∀ k h, 0 ≤ t8 k h) {Pf : ℚ} (hP : 0 ≤ Pf)
     (k j f : ℕ) : 0 ≤ terminalFee t8 Pf k j f := by

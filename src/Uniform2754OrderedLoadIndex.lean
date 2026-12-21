@@ -1,6 +1,9 @@
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.GCongr
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Algebra.Order.Field.Rat
 /-!
 UNTESTED (not built by the author).
 
@@ -53,7 +56,7 @@ theorem indexLoad_idem (q : ℕ) : indexLoad (indexLoad q) = indexLoad q := by
   · rw [indexLoad_eq_of_le h1, indexLoad_eq_of_le h1]
   by_cases h2 : 54 ≤ q
   · rw [indexLoad_eq_of_ge h2, indexLoad_eq_of_ge h2]
-  rcases indexLoad_mem (by omega) (by omega) with h | h | h | h <;> rw [h] <;>
+  rcases indexLoad_mem (q := q) (by omega) (by omega) with h | h | h | h <;> rw [h] <;>
     first | decide | (unfold indexLoad; norm_num)
 
 theorem promoteFactor_self (q : ℕ) : promoteFactor q q = 1 := by

@@ -1,5 +1,8 @@
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Positivity
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Algebra.Order.Field.Rat
 /-!
 UNTESTED (not built by the author).
 

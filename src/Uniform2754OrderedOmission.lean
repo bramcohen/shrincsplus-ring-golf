@@ -3,6 +3,9 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.GCongr
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Algebra.Order.Field.Rat
 /-!
 UNTESTED (not built by the author).
 
@@ -61,9 +64,9 @@ theorem omissionPlaces_zero (t : ℕ) : omissionPlaces t 0 0 = 0 := by
 
 theorem contactFactor_nonneg (second : Bool) (q : ℕ) : 0 ≤ contactFactor second q := by
   unfold contactFactor
-  apply div_nonneg
-  · positivity
-  · split_ifs <;> norm_num
+  have h1 : (0 : ℚ) ≤ 2 * (q : ℚ) := mul_nonneg (by norm_num) (Nat.cast_nonneg _)
+  have h2 : (0 : ℚ) ≤ (if second = true then 1024 else 2048) := by split_ifs <;> norm_num
+  exact div_nonneg h1 h2
 
 theorem contactFactor_second (q : ℕ) : contactFactor true q = 2 * contactFactor false q := by
   unfold contactFactor

@@ -2,6 +2,9 @@ import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Algebra.Order.Field.Rat
 /-!
 UNTESTED (not built by the author).
 
@@ -47,10 +50,12 @@ theorem assignCount_add {A B C i j : ℕ} (hi : i ≤ B) (hj : j ≤ C) :
 theorem assignFee_nonneg {Pf : ℚ} (hP : 0 ≤ Pf) (B C D i j h n : ℕ) :
     0 ≤ assignFee Pf B C D i j h n := by
   unfold assignFee
-  apply div_nonneg
-  · exact mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hP (Nat.cast_nonneg _)) (Nat.cast_nonneg _))
+  have hnum : (0 : ℚ) ≤ Pf * (B.descFactorial i : ℚ) * (C.descFactorial j : ℚ) * (D.descFactorial h : ℚ)
+      * (n.descFactorial (D - h) : ℚ) :=
+    mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hP (Nat.cast_nonneg _)) (Nat.cast_nonneg _))
       (Nat.cast_nonneg _)) (Nat.cast_nonneg _)
-  · positivity
+  have hden : (0 : ℚ) ≤ 2048 ^ (D - h) := pow_nonneg (by norm_num) _
+  exact div_nonneg hnum hden
 
 theorem assignFee_eq_zero_of_lt_B {Pf : ℚ} {B i : ℕ} (hB : B < i) (C D j h n : ℕ) :
     assignFee Pf B C D i j h n = 0 := by
