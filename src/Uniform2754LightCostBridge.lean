@@ -67,7 +67,7 @@ theorem slicedCost_eq_costN (C u b q : ℕ) (w : Window) (i j : Bool) (M : ℕ �
   unfold slicedCost _root_.Uniform2754.LightCost.costN
   by_cases hc : w.k + w.x + n ≤ q
   · rw [if_pos hc, if_pos hc]
-    refine congrArg (_ * ·) ?_
+    refine congrArg (fun z : ℕ => (den u b)^(q-n) * (16*radix b)^(q-(w.k+n)) * z) ?_
     rw [lightSumTo_eq]
     refine sum_congr rfl fun s _ => ?_
     simp only [lightSumTo_eq, lightRangeTwo, lightRangeFour, lightBoolSum, lightFinFour,
