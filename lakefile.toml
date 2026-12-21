@@ -2627,6 +2627,8 @@ globs = [
   "Uniform2754CarrierSlotEnvelope",
   "Uniform2754CarrierSlotEvaluate",
   "Uniform2754CarrierSlotGroup",
+  "Uniform2754CarrierSlotMachine",
+  "Uniform2754CarrierSlotMachineLink",
   "Uniform2754CarrierSlotMask",
   "Uniform2754CarrierSlotMenu",
   "Uniform2754CarrierSlotPacketPoly",
