@@ -8721,6 +8721,7 @@ globs = [
   "Uniform2754MarkerWide",
   "Uniform2754Menu",
   "Uniform2754Offer",
+  "Uniform2754OrderedAssignFee",
   "Uniform2754OrderedFine",
   "Uniform2754OrderedFirst",
   "Uniform2754OrderedRoster",
