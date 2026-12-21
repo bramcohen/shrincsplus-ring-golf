@@ -55,8 +55,6 @@ open Paired.RapidRank
 
 
 namespace Later
-open Uniform2754.LightCost
-
 /-- UNTESTED.  A sum over a finite union indexed by `S` whose pieces are told apart by the coordinate `φ`
 is the iterated sum. -/
 theorem sum_biUnion_of_fiber {ι κ : Type} [DecidableEq κ] (S : Finset ι) (T : ι → Finset κ) (φ : κ → ι)
@@ -116,31 +114,31 @@ theorem sum_allMarked_nest (q : ℕ) (F : ℕ → ℕ → ℕ → ℕ → ℕ �
 theorem tagRange (i : ℕ) : min i 1 + 1 = if i == 0 then 1 else 2 := by
   by_cases h : i = 0 <;> simp [h] <;> omega
 
-/-- UNTESTED.  The sum over `allMarked 7` in the nested `sumTo` form of the q7 wave: the counts
+/-- UNTESTED.  The sum over `allMarked 7` in the nested `_root_.Uniform2754.LightCost.sumTo` form of the q7 wave: the counts
 `k + x + y + z <= 7` and one tag per nonzero count.  The terms are the fields
 `(lit, one, two, three, tag one, tag two, tag three)` of the marked state. -/
 theorem sum_allMarked_seven (F : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) :
     ∑ s ∈ allMarked 7, F s.base.lit s.base.one s.base.two s.base.three s.one s.two s.three =
-      sumTo (fun k => sumTo (fun x => sumTo (fun y => sumTo (fun z =>
-        sumTo (fun a => sumTo (fun b => sumTo (fun t => F k x y z a b t)
+      _root_.Uniform2754.LightCost.sumTo (fun k => _root_.Uniform2754.LightCost.sumTo (fun x => _root_.Uniform2754.LightCost.sumTo (fun y => _root_.Uniform2754.LightCost.sumTo (fun z =>
+        _root_.Uniform2754.LightCost.sumTo (fun a => _root_.Uniform2754.LightCost.sumTo (fun b => _root_.Uniform2754.LightCost.sumTo (fun t => F k x y z a b t)
           (if z == 0 then 1 else 2)) (if y == 0 then 1 else 2)) (if x == 0 then 1 else 2))
         (8-k-x-y)) (8-k-x)) (8-k)) 8 := by
-  rw [sum_allMarked_nest, sumTo_eq_range]
+  rw [sum_allMarked_nest, _root_.Uniform2754.LightCost.sumTo_eq_range]
   refine sum_congr (by rfl) fun k hk => ?_
   have hk' := mem_range.mp hk
-  rw [sumTo_eq_range, show 7-k+1 = 8-k by omega]
+  rw [_root_.Uniform2754.LightCost.sumTo_eq_range, show 7-k+1 = 8-k by omega]
   refine sum_congr rfl fun x hx => ?_
   have hx' := mem_range.mp hx
-  rw [sumTo_eq_range, show 7-k-x+1 = 8-k-x by omega]
+  rw [_root_.Uniform2754.LightCost.sumTo_eq_range, show 7-k-x+1 = 8-k-x by omega]
   refine sum_congr rfl fun y hy => ?_
   have hy' := mem_range.mp hy
-  rw [sumTo_eq_range, show 7-k-x-y+1 = 8-k-x-y by omega]
+  rw [_root_.Uniform2754.LightCost.sumTo_eq_range, show 7-k-x-y+1 = 8-k-x-y by omega]
   refine sum_congr rfl fun z hz => ?_
-  rw [sumTo_eq_range, tagRange x]
+  rw [_root_.Uniform2754.LightCost.sumTo_eq_range, tagRange x]
   refine sum_congr rfl fun a ha => ?_
-  rw [sumTo_eq_range, tagRange y]
+  rw [_root_.Uniform2754.LightCost.sumTo_eq_range, tagRange y]
   refine sum_congr rfl fun b hb => ?_
-  rw [sumTo_eq_range, tagRange z]
+  rw [_root_.Uniform2754.LightCost.sumTo_eq_range, tagRange z]
   refine sum_congr rfl fun t ht => ?_
   rfl
 
