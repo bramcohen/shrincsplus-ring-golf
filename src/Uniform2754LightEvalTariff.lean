@@ -54,5 +54,32 @@ theorem evalTariff_eq (R : ℕ) (i : Fin 3) (q : ℕ) (inc fst : Bool) (w : Wind
     simp [hne]
 
 #print axioms evalTariff_eq
+/-- All active rows divide the denominator of the last active row.
+The multiplier depends only on the remaining capacity. -/
+theorem vDen_scale (R q : ℕ) (w : Window) (E L N : ℕ) (hn : E+L ≤ N) :
+    vDen R q w N 0 = vDen R q w E L * (4096*23120)^(N-(E+L)) := by
+  have first : (4096:ℕ)^N = 4096^(E+L) * 4096^(N-(E+L)) := by
+    rw [← pow_add, Nat.add_sub_of_le hn]
+  have second : (23120:ℕ)^(w.k+N+1) =
+      23120^(w.k+E+L+1) * 23120^(N-(E+L)) := by
+    rw [← pow_add, show w.k+E+L+1+(N-(E+L)) = w.k+N+1 by omega]
+  unfold vDen
+  simp only [Nat.add_zero]
+  rw [first, second, mul_pow (4096:ℕ) 23120]
+  ring
+
+def tariffPrice (R : ℕ) (i : Fin 3) (q : ℕ) (inc fst : Bool) (w : Window) (E L : ℕ) :=
+  evalTariff R i q inc fst w E L * (4096*23120)^(q-w.k-w.x-(E+L))
+
+theorem tariffPrice_eq (R : ℕ) (i : Fin 3) (q : ℕ) (inc fst : Bool) (w : Window) (E L : ℕ)
+    (active : w.k+w.x+E+L ≤ q) :
+    (∑ r ∈ range 5, V_r R i q inc fst w E L r) * vDen R q w (q-w.k-w.x) 0 =
+      tariffPrice R i q inc fst w E L * vDen R q w E L := by
+  rw [tariffPrice, evalTariff_eq, vDen_scale R q w E L (q-w.k-w.x) (by omega)]
+  ac_rfl
+
+#print axioms vDen_scale
+#print axioms tariffPrice_eq
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
