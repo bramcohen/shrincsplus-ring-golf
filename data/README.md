@@ -90,3 +90,15 @@ The uncompressed rate-bank outputs were reproduced byte for byte for b0, b2, b3 
 
 The rate-bank input `ordinary.dat` (19,825,347 bytes, 6-block "end" version) is written by
 `../generators/pack_high_prep.py`, which also needs `offblock_rank.dat` (not included, see above).
+
+## Late projection receipts
+
+Run `python3 -B generators/Uniform2754ChainLateProofDpRows.py INPUT OUTPUT`
+with the integer prefix weights `W5Upper.csv` and projection allocations
+`W5Bills.csv` in INPUT. These are external products of W5Upper.py and
+W5UpperCheck.py. The generator reads 72,144 weights and 447 budgets.
+Use `--pilot` to emit only the grouped row at date 32, width 64 and load 28.
+Keep OUTPUT outside the source tree. Each generated module checks its
+projection budget by kernel reduction. The aggregate module checks that
+the keys cover the required rows. The forward bound on the supplied
+weights is the separate `Rows.ReceiptMasses` hypothesis.
