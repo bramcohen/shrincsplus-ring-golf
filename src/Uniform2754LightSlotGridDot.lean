@@ -463,4 +463,35 @@ theorem shifted_incoming (M m u : ℕ) (hm : m < M) (ws : ℕ → Window) (c : �
 
 #print axioms grouped_prefix
 #print axioms shifted_incoming
+
+/-- With both arrival types at degree one the digit keeps only the
+total arrival count. The two predecessor coefficients coincide. -/
+theorem row_expansion (gs : List SlotGroup) (n : ℕ) :
+    rowMass (rates gs) n = expansion 0 gs n := by
+  induction gs generalizing n with
+  | nil =>
+    cases n with
+    | zero => simp [row_zero, expansion]
+    | succ n => simp [rowMass, rates, table, expansion]
+  | cons g gs tail =>
+    obtain ⟨m,a,b⟩ := g
+    induction m generalizing n with
+    | zero =>
+      simp only [rates, List.replicate_zero, List.nil_append, expansion_zero_head]
+      exact tail n
+    | succ m ih =>
+      have hr : rates (⟨m+1,a,b⟩ :: gs) = (a,b) :: rates (⟨m,a,b⟩ :: gs) := by
+        simp only [rates, List.replicate_succ, List.cons_append]
+      rw [hr, expansion_succ, transfer]
+      cases n with
+      | zero =>
+        have z := ih 0
+        rw [row_zero] at z
+        simp [row_zero, ← z]
+      | succ n =>
+        rw [row_succ, ih (n+1), ih n]
+        simp only [Nat.zero_add, Nat.succ_le_succ_iff, Nat.zero_le, if_true,
+          Nat.add_sub_cancel, add_mul, add_assoc]
+
+#print axioms row_expansion
 end Uniform2754.LightSlotGrid
