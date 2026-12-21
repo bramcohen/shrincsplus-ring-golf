@@ -10,7 +10,6 @@ open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex Paired
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 open Reuse WideFinal
-open _root_.Uniform2754.LightCost (sumTo)
 open scoped Classical
 noncomputable section
 set_option maxHeartbeats 2400000
@@ -29,9 +28,9 @@ theorem lanePay_eq (weight : ℕ) (price : Unit → ℕ) :
 
 def evalLanes (b A : ℕ) (cold hot quiet : ℕ → ℕ → ℕ)
     (fee : ℕ → ℕ → Bool → ℕ → ℕ → ℕ) :=
-  sumTo (fun p => sumTo (fun t =>
+  _root_.Uniform2754.LightCost.sumTo (fun p => _root_.Uniform2754.LightCost.sumTo (fun t =>
     if t ≤ A ∧ p+A ≤ b+t then
-      sumTo (fun D => sumTo (fun k =>
+      _root_.Uniform2754.LightCost.sumTo (fun D => _root_.Uniform2754.LightCost.sumTo (fun k =>
         lanePay (cold (p-t) (D-k)) fun _ =>
           lanePay (hot t k) (fun _ => fee p t false D k) +
           lanePay (quiet t k) (fun _ => fee p t true D k)) (D+1)) (b-p+1)
@@ -49,9 +48,9 @@ open _root_.Uniform2754.LightCost (maskOf maskSum)
 tariffs. Delay the row computation until its rank has positive weight. -/
 def evalFeeBase (q : ℕ) (d : Fin 4) (m : Mask) (r b s A p t : ℕ)
     (bit : Bool) (D k : ℕ) :=
-  sumTo (fun code =>
+  _root_.Uniform2754.LightCost.sumTo (fun code =>
     let v := maskOf code
-    sumTo (fun j =>
+    _root_.Uniform2754.LightCost.sumTo (fun j =>
       lanePay (directRank (2^500) s v p (if bit then t else t-1) j) fun _ =>
         let z := neutral q d s r b A p t j
         if r = 0 then directRow z q d b m v D k else directRowG r z q d b m v D k)
