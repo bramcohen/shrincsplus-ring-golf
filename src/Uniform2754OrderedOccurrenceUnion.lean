@@ -48,7 +48,14 @@ theorem occurrenceCost_union {ι : Type} (s : Finset ι) (p : Occurrence) (q : �
           Uniform2754.OrderedUnion.avg_ind_union_scaled _ hU s _ _ (h a)
     _ = _ := avg_sum_ord s _
 
+/-- The union bound with the nonnegativity of `unitCap` supplied by `Load.capPos`. -/
+theorem occurrenceCost_union_cap {ι : Type} (s : Finset ι) (p : Occurrence) (q : ι → Occurrence)
+    (k : Fin 3) (n : ℕ) (h : ∀ a r, p k n a r → ∃ i ∈ s, q i k n a r) :
+    occurrenceCost p k n ≤ ∑ i ∈ s, occurrenceCost (q i) k n :=
+  occurrenceCost_union s p q k n (Load.capPos k) h
+
 #print axioms avg_mono_ord
+#print axioms occurrenceCost_union_cap
 #print axioms avg_sum_ord
 #print axioms occurrenceCost_union
 
