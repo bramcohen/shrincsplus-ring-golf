@@ -351,6 +351,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [SideReuse](../src/Uniform2754IncompleteSideReuse.lean) proves that a scalar entry for a larger count and height can serve a smaller one. The new minimum age must be at least the quoted minimum, and the threshold used at the smaller count must equal the one from the quoted count. The [test](../tools/incomplete_side_reuse_check.py) checks 4,000 restrictions.
 
+[SideDistance](../src/Uniform2754IncompleteSideDistance.lean) bounds the possible advance of one tile and proves that a side outside the travel limit has zero replay. [SideZero](../src/Uniform2754IncompleteSideZero.lean) gives `Backward.emptyChoice` for every pair below the required distance. In particular, `fiveChoice` covers minimum age five, length five and loads up to eight for every price and height. The [distance test](../tools/incomplete_side_distance_check.py) checks all eleven age bounds and 10,220 pairs of stops.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
