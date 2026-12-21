@@ -13,7 +13,7 @@ open Finset Alias29.Radix
 theorem shift_lanes (w s m : Nat) (g : Nat → Nat) (hs : s ≤ w) (hz : g (m + 1) = 0) :
     encode (2 ^ w) (m + 1) g / 2 ^ s =
       encode (2 ^ w) (m + 1) (fun i => g i / 2 ^ s + 2 ^ (w - s) * (g (i + 1) % 2 ^ s)) := by
-  have hpos : 0 < 2 ^ s := Nat.pos_pow_of_pos s (by norm_num)
+  have hpos : 0 < 2 ^ s := by positivity
   have hw : 2 ^ w = 2 ^ s * 2 ^ (w - s) := by rw [← pow_add]; congr 1; omega
   have e1 : ∀ i, g i = 2 ^ s * (g i / 2 ^ s) + g i % 2 ^ s := fun i => (Nat.div_add_mod _ _).symm
   have hlast : g (m + 1) % 2 ^ s = 0 := by rw [hz]; simp

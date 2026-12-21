@@ -23,11 +23,11 @@ theorem land_block (m x y u v : Nat) (hx : x < 2 ^ m) (hy : y < 2 ^ m) :
   have e1 : x + 2 ^ m * u = 2 ^ m * u + x := Nat.add_comm _ _
   have e2 : y + 2 ^ m * v = 2 ^ m * v + y := Nat.add_comm _ _
   have e3 : (x &&& y) + 2 ^ m * (u &&& v) = 2 ^ m * (u &&& v) + (x &&& y) := Nat.add_comm _ _
-  rw [e1, e2, e3, Nat.testBit_land, Nat.testBit_mul_pow_two_add u hx,
+  rw [e1, e2, e3, Nat.testBit_and, Nat.testBit_mul_pow_two_add u hx,
     Nat.testBit_mul_pow_two_add v hy, Nat.testBit_mul_pow_two_add (u &&& v) hxy]
   by_cases h : j < m
-  · simp [h, Nat.testBit_land]
-  · simp [h, Nat.testBit_land]
+  · simp [h, Nat.testBit_and]
+  · simp [h, Nat.testBit_and]
 
 theorem lor_block (m x y u v : Nat) (hx : x < 2 ^ m) (hy : y < 2 ^ m) :
     (x + 2 ^ m * u) ||| (y + 2 ^ m * v) = (x ||| y) + 2 ^ m * (u ||| v) := by
@@ -37,11 +37,11 @@ theorem lor_block (m x y u v : Nat) (hx : x < 2 ^ m) (hy : y < 2 ^ m) :
   have e1 : x + 2 ^ m * u = 2 ^ m * u + x := Nat.add_comm _ _
   have e2 : y + 2 ^ m * v = 2 ^ m * v + y := Nat.add_comm _ _
   have e3 : (x ||| y) + 2 ^ m * (u ||| v) = 2 ^ m * (u ||| v) + (x ||| y) := Nat.add_comm _ _
-  rw [e1, e2, e3, Nat.testBit_lor, Nat.testBit_mul_pow_two_add u hx,
+  rw [e1, e2, e3, Nat.testBit_or, Nat.testBit_mul_pow_two_add u hx,
     Nat.testBit_mul_pow_two_add v hy, Nat.testBit_mul_pow_two_add (u ||| v) hxy]
   by_cases h : j < m
-  · simp [h, Nat.testBit_lor]
-  · simp [h, Nat.testBit_lor]
+  · simp [h, Nat.testBit_or]
+  · simp [h, Nat.testBit_or]
 
 theorem encode_lt (R n : Nat) (a : Nat → Nat) (ha : ∀ i, i < n → a i < R) :
     encode R n a < R ^ n := by
@@ -99,7 +99,7 @@ theorem lor_encode (m c : Nat) (a b : Nat → Nat) (ha : ∀ i, i < c → a i < 
 theorem mod_encode (m c Z : Nat) :
     Z % (2 ^ m) ^ c = encode (2 ^ m) c (fun i => Z / (2 ^ m) ^ i % 2 ^ m) := by
   induction c with
-  | zero => simp [encode]
+  | zero => simp [encode, pow_zero, Nat.mod_one]
   | succ c ih =>
     have e : encode (2 ^ m) (c + 1) (fun i => Z / (2 ^ m) ^ i % 2 ^ m) =
         encode (2 ^ m) c (fun i => Z / (2 ^ m) ^ i % 2 ^ m) + (2 ^ m) ^ c * (Z / (2 ^ m) ^ c % 2 ^ m) := by
@@ -135,7 +135,7 @@ theorem masked_le (w g c Z r ones guard vals : Nat) (b : Nat → Nat) (hg : g + 
   have hHR : 2 * 2 ^ g ≤ 2 ^ w := by
     calc 2 * 2 ^ g = 2 ^ (g + 1) := by ring
       _ ≤ 2 ^ w := Nat.pow_le_pow_right (by norm_num) hg
-  have hgpos : 0 < 2 ^ g := Nat.pos_pow_of_pos g (by norm_num)
+  have hgpos : 0 < 2 ^ g := by positivity
   have hR : 0 < 2 ^ w := by omega
   set H := 2 ^ g with hH
   set R := 2 ^ w with hRdef
@@ -158,10 +158,11 @@ theorem masked_le (w g c Z r ones guard vals : Nat) (b : Nat → Nat) (hg : g + 
     have := encode_lt R c (fun _ => H - 1) (fun _ _ => hHm)
     rwa [hRdef, ← pow_mul] at this
   have hlt2 : Z % (2 ^ w) ^ c < 2 ^ (w * c) := by
-    rw [pow_mul] ; exact Nat.mod_lt _ (Nat.pos_pow_of_pos c hR)
+    rw [pow_mul] ; exact Nat.mod_lt _ (by positivity)
   have hleft : Z &&& vals = encode R c (fun i => (Z / R ^ i % R) &&& (H - 1)) := by
     have e1 : Z = Z % (2 ^ w) ^ c + 2 ^ (w * c) * (Z / (2 ^ w) ^ c) := by
-      rw [← pow_mul]; exact hZsplit
+      rw [pow_mul]
+      exact hZsplit
     have e2 : vals = encode R c (fun _ => H - 1) + 2 ^ (w * c) * 0 := by rw [hvals']; simp
     rw [e2]
     conv_lhs => rw [e1]

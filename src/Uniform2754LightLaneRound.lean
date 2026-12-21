@@ -16,12 +16,12 @@ theorem round_lanes (w s k m : Nat) (g : Nat → Nat) (hk : k + s ≤ w) (hz : g
     (encode (2 ^ w) (m + 1) g / 2 ^ s) &&& encode (2 ^ w) (m + 1) (fun _ => 2 ^ k - 1) =
       encode (2 ^ w) (m + 1) (fun i => g i / 2 ^ s) := by
   have hs : s ≤ w := by omega
-  have hpos : 0 < 2 ^ s := Nat.pos_pow_of_pos s (by norm_num)
+  have hpos : 0 < 2 ^ s := by positivity
   have hkw : 2 ^ k ≤ 2 ^ (w - s) := Nat.pow_le_pow_right (by norm_num) (by omega)
   have hP : 2 ^ (w - s) * 2 ^ s = 2 ^ w := by rw [← pow_add]; congr 1; omega
   have hk1 : 2 ^ k - 1 < 2 ^ w := by
     have : 2 ^ k ≤ 2 ^ w := Nat.pow_le_pow_right (by norm_num) (by omega)
-    have h1 : 0 < 2 ^ k := Nat.pos_pow_of_pos k (by norm_num)
+    have h1 : 0 < 2 ^ k := by positivity
     omega
   rw [shift_lanes w s m g hs hz]
   have hd : ∀ i, i < m + 1 → g i / 2 ^ s + 2 ^ (w - s) * (g (i + 1) % 2 ^ s) < 2 ^ w := by
