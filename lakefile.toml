@@ -4127,6 +4127,7 @@ globs = [
   "Uniform2754ChainRadiusProofJointShiftLightSixEntry0",
   "Uniform2754ChainRadiusProofJointShiftLightSixEntryAll",
   "Uniform2754ChainRadiusProofJointShiftLightSixEntryFix",
+  "Uniform2754ChainRadiusProofJointShiftLightSixEntryPanel",
   "Uniform2754ChainRadiusProofJointShiftLightSixEntryRest",
   "Uniform2754ChainRadiusProofJointShiftLightSixFees",
   "Uniform2754ChainRadiusProofJointShiftLightSixLanes",
