@@ -16,6 +16,9 @@ The date-twelve obligation of the ordered branch only reads `k + h <= 77`, so:
   (`correct n (cash canonical36)` from `keys : ready`, the decidable check `forall k d, k + d < 18 -> gridOK ..`):
   `keys` and `DateTwelveBound (cash canonical36)` give `DateTwelveBound table8`.
 
+* `dateTwelveTerm_cash`: for a Nat sheet `S`, the term of `cash S = S / 2^128` is the single fraction
+  `S k h * (N)_(k+h) / (2^128 * h! * (k! * 2048^(k+h)))`, the shape a Nat-only row evaluation starts from.
+
 So what remains of the date-12 scalar is `DateTwelveBound E` for the retained archive table `E`, i.e. 78 row
 bounds (`OrderedDateTwelveRows.dateTwelveBound_of_rows`) on the stored numbers.
 
@@ -41,7 +44,18 @@ theorem dateTwelveBound_of_completeEnd (keys : Integers.ready)
     DateTwelveBound Short2755.Primary.RootGame.Alias29.Reentry.Partial.table8 :=
   dateTwelveBound_of_correct (completeEnd 77 keys) hb
 
+theorem dateTwelveTerm_cash (S : Integers.Sheet) (N k h : ℕ) :
+    dateTwelveTerm (cash S) N k h =
+      (S k h : ℚ) * (N.descFactorial (k + h) : ℚ) /
+        ((2 : ℚ) ^ 128 * (h.factorial : ℚ) * ((k.factorial : ℚ) * 2048 ^ (k + h))) := by
+  unfold dateTwelveTerm tariffT cash Integers.norm Integers.U
+  push_cast
+  first
+    | ring
+    | (field_simp)
+
 #print axioms dateTwelveBound_of_correct
+#print axioms dateTwelveTerm_cash
 #print axioms dateTwelveBound_of_completeEnd
 
 end Uniform2754.OrderedAssign
