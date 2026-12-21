@@ -281,4 +281,75 @@ theorem prefix_bound (xs : Rates) (d : ℕ) :
 
 #print axioms prefix_step
 #print axioms prefix_bound
+
+private theorem scaled_append (xs ys : Rates) :
+    scaledMass (xs ++ ys) = scaledMass xs * scaledMass ys := by
+  induction xs with
+  | nil => simp [scaledMass]
+  | cons x xs ih =>
+    obtain ⟨a,b⟩ := x
+    simp only [List.cons_append, scaledMass, ih, mul_assoc]
+
+private theorem scaled_plain (n a b : ℕ) (h : a+b ≤ 4) :
+    scaledMass (List.replicate n (a,b)) ≤ 8^n := by
+  induction n with
+  | zero => exact le_rfl
+  | succ n ih =>
+    rw [List.replicate_succ, scaledMass, pow_succ']
+    exact Nat.mul_le_mul (by omega) ih
+
+private theorem extra_count (n t : ℕ) (mid top : ℕ × ℕ) (ht : t ≤ 3) :
+    (extras n t mid top).length + plainCount n t = n := by
+  unfold extras plainCount
+  split_ifs <;> simp only [List.length_nil, List.length_cons] <;> omega
+
+theorem profile_scaled (N y z ty tz : ℕ) (hty : ty ≤ 3) (htz : tz ≤ 3)
+    (size : y+z ≤ N) :
+    scaledMass (profileRates N y z ty tz) ≤ 6 * 8^N := by
+  have yellow : scaledMass (extras y ty (0,4) (8,8)) ≤
+      3 * 8^(extras y ty (0,4) (8,8)).length := by
+    unfold extras
+    split_ifs <;> decide
+  have blue : scaledMass (extras z tz (4,2) (8,2)) ≤
+      2 * 8^(extras z tz (4,2) (8,2)).length := by
+    unfold extras
+    split_ifs <;> decide
+  have len : (extras z tz (4,2) (8,2)).length +
+      ((extras y ty (0,4) (8,8)).length + (N-y-z + (plainCount z tz + plainCount y ty))) = N := by
+    have hy := extra_count y ty (0,4) (8,8) hty
+    have hz := extra_count z tz (4,2) (8,2) htz
+    omega
+  simp only [profileRates, scaled_append]
+  refine le_trans (Nat.mul_le_mul blue (Nat.mul_le_mul yellow
+    (Nat.mul_le_mul (scaled_plain (N-y-z) 1 1 (by decide))
+      (Nat.mul_le_mul (scaled_plain (plainCount z tz) 2 2 (by decide))
+        (scaled_plain (plainCount y ty) 0 2 (by decide)))))) ?_
+  have hp := congrArg (fun i => (8:ℕ)^i) len
+  simp only [pow_add] at hp
+  rw [← hp]
+  exact le_of_eq (by ring)
+
+theorem profile_length (N y z ty tz : ℕ) (hty : ty ≤ 3) (htz : tz ≤ 3)
+    (size : y+z ≤ N) : (profileRates N y z ty tz).length = N := by
+  have hy := extra_count y ty (0,4) (8,8) hty
+  have hz := extra_count z tz (4,2) (8,2) htz
+  simp only [profileRates, List.length_append, List.length_replicate]
+  omega
+
+theorem profile_prefix (N y z ty tz : ℕ) (hty : ty ≤ 3) (htz : tz ≤ 3)
+    (size : y+z ≤ N) (small : N ≤ 16) :
+    prefixMass (profileRates N y z ty tz) 8 ≤ 6 * 2^32 := by
+  have h := prefix_bound (profileRates N y z ty tz) 8
+  rw [profile_length N y z ty tz hty htz size] at h
+  apply Nat.le_of_mul_le_mul_left _ (by positivity : 0 < (4:ℕ)^N)
+  refine h.trans ((Nat.mul_le_mul_left _ (profile_scaled N y z ty tz hty htz size)).trans ?_)
+  have fac : (8:ℕ)^N = 4^N * 2^N := by rw [← mul_pow]
+  rw [fac]
+  have two := Nat.pow_le_pow_right (by decide : 0 < 2) small
+  calc
+    _ = 4^N * (4^8 * 6 * 2^N) := by ring
+    _ ≤ 4^N * (4^8 * 6 * 2^16) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ two)
+    _ = _ := by norm_num
+
+#print axioms profile_prefix
 end Uniform2754.LightSlotGrid
