@@ -12122,6 +12122,7 @@ globs = [
   "Uniform2754SmallWire",
   "Uniform2754SmallWitness",
   "Uniform2754Suffix",
+  "Uniform2754T2Sources",
   "Uniform2754Tail",
   "Uniform2754TailPrice",
   "Uniform2754TailWave",
