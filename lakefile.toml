@@ -4452,6 +4452,7 @@ globs = [
   "Uniform2754ChainRepairGapFresh",
   "Uniform2754ChainRepairGapFurther",
   "Uniform2754ChainRepairGapGeometry",
+  "Uniform2754ChainRepairGapHalfCap",
   "Uniform2754ChainRepairGapHalfMarker",
   "Uniform2754ChainRepairGapHalfRow",
   "Uniform2754ChainRepairGapHoles",
