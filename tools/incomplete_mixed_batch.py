@@ -135,10 +135,105 @@ end Uniform2754.SideEval.Wide.{name}""")
     return "\n".join(lines)
 
 
+def link(name, length, age, cap, price):
+    stop = 2048-length
+    n = stop+1
+    lines = []
+    emit = lines.append
+    emit(f"""import Uniform2754IncompleteSideFlagFast
+import Uniform2754IncompleteSideFlagDot
+import {name}
+
+namespace Uniform2754.SideEval.Wide.{name}
+set_option maxRecDepth 100000
+set_option maxHeartbeats 8000000
+set_option exponentiation.threshold 1024
+set_option Elab.async false
+
+def spec : Four.Spec :=
+  ⟨{stop},{length},{10-(length-1).bit_length()},{price},{cap},{age},{cap.bit_length()}⟩
+
+theorem valid : spec.Valid := by
+  refine ⟨?_,by decide⟩
+  constructor <;> simp only [spec,Four.Spec.batch] <;> decide
+
+theorem prefixEq (r : ℕ) :
+    prefixOnes (({n}-r)*4) = ones 128 (({n}-r)*4) :=
+  onesDrop (by decide) (Nat.mul_le_mul_right 4 (Nat.sub_le {n} r))
+
+theorem fitsEq : fits = spec.batch.fits := by
+  funext r z
+  rw [fits,prefixEq]
+  rfl
+""")
+    for j in range(11):
+        emit(f"theorem bankEq{j} : bank{j} = spec.batch.stack {j} 4 := by decide +kernel")
+    emit("""theorem weightedEq (v j : ℕ) (hj : j ≤ 10) :
+    weighted v j = spec.batch.weighted v j := by
+  interval_cases j""")
+    for j in range(11):
+        emit(f"  · rw [weighted,multiply{j}Eq,bankEq{j}]; rfl")
+    emit("""
+theorem costEq : cost = spec.cost := by
+  rw [← Four.Spec.fastEq]
+  funext b v
+  simp only [cost,prefixEq,weightedEq v _ (Nat.sub_le 10 _)]
+  rfl
+""")
+    edges = [1 << i for i in range(1, 11-age)]
+    for side, gap in (("Left", length-1), ("Right", length)):
+        cuts = sorted(set(boundaries(stop,128,4,gap,260000000)) | set(edges), reverse=True)
+        emit(f"""namespace {side}
+theorem verified : Chain (segment spec.cost spec.batch.fits unit 512 {gap})
+    spec.last emptyFrame result ∧ result.2.2 = true := by
+  have h := chain
+  rw [runSide,costEq,fitsEq] at h
+  exact ⟨h,ok⟩
+
+theorem cut0 : Snapshot cost fits unit 512 {gap} {stop} {stop} z0 :=
+  Snapshot.initial""")
+        for i, lo in enumerate(cuts):
+            emit(f"theorem cut{i+1} : Snapshot cost fits unit 512 {gap} {stop} {lo} z{i+1} :=\n"
+                 f"  cut{i}.advance (by decide) check{i}")
+        emit("def sample : Nat → Frame")
+        for j, b in enumerate(edges, 1):
+            emit(f"  | {j} => z{cuts.index(b)+1}")
+        emit("  | _ => emptyFrame")
+        emit(f"""theorem snapshots (j : ℕ) (lo : 1 ≤ j) (hi : j ≤ {len(edges)}) :
+    Snapshot spec.cost spec.batch.fits unit 512 {gap} spec.last (2^j) (sample j) := by
+  rw [←costEq,←fitsEq]
+  interval_cases j""")
+        for b in edges:
+            emit(f"  · exact cut{cuts.index(b)+1}")
+        emit(f"""
+#print axioms snapshots
+#print axioms verified
+end {side}
+""")
+    pairs = []
+    for i in range(8):
+        for j in range(8):
+            if balanced(i, j):
+                a = "plain" if i < 4 else "boundary"
+                b = "plain" if j < 4 else "boundary"
+                pairs.append(f"flagDot {n} {i%4} {j%4} Left.{a} Right.{b}")
+    emit("theorem amount :\n    " + " +\n    ".join(pairs) + " = output := calculated")
+    emit(f"""#print axioms amount
+end Uniform2754.SideEval.Wide.{name}""")
+    return "\n".join(lines)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("name")
     for key in ("length", "age", "cap", "price"):
         parser.add_argument(key, type=int)
     parser.add_argument("--expected", type=int)
-    print(generate(**vars(parser.parse_args())))
+    parser.add_argument("--link", action="store_true")
+    args = vars(parser.parse_args())
+    if args.pop("link"):
+        if args.pop("expected") is not None:
+            parser.error("--expected only applies to numerical replay")
+        print(link(**args))
+    else:
+        print(generate(**args))
