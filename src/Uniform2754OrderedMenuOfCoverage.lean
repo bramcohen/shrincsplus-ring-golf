@@ -52,10 +52,14 @@ theorem cell_range {k : Fin 3} {e j : ℕ} {m : Fin 9} (h : Link.Cell k e j m) :
     have hc : i + 1 < _root_.Short2755.Primary.RootGame.Alias29.Reentry.edgeCut k := act.2
     have hk : 69 ≤ _root_.Short2755.Primary.RootGame.Alias29.Reentry.edgeCut k := by
       fin_cases k <;> decide
-    have u : fineDest k (i + 1) + 1 < cutOf k := by
-      rw [cutOf_eq]
+    have hk2 : _root_.Short2755.Primary.RootGame.Alias29.Reentry.edgeCut k ≤ 74 := by
+      fin_cases k <;> decide
+    have key : fineDest k (i + 1) + 1 < _root_.Short2755.Primary.RootGame.Alias29.Reentry.edgeCut k := by
       unfold fineDest fineEnd
       split_ifs <;> omega
+    have u : fineDest k (i + 1) + 1 < cutOf k := by
+      rw [cutOf_eq]
+      exact key
     exact ⟨by omega, by omega, fun _ => u⟩
   · have r := Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.endpointRange
       (k := k) (e := e) ⟨i, hi, act, hd⟩
