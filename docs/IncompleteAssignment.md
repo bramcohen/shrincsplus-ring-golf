@@ -343,7 +343,7 @@ Use the representative with a or i zero. No extra guard comparisons are needed. 
 
 ### Wave prices
 
-[WaveRound](../src/Uniform2754IncompleteWaveRound.lean) takes **1,620 grouped power comparisons** for degrees r from 2 through 28, differences d from 1 through 4 and marked late counts j from 1 through r. It also takes **27 unit equalities** for the same degrees. Cases d = 0 or j = 0 follow in Lean. [GridWave](../src/Uniform2754IncompleteGridWave.lean) supplies the unit equalities and all grouped comparisons for the shared grid. [GridCuts](../src/Uniform2754IncompleteGridCuts.lean) gives `referenceCuts` for this grid and the reference repair prices. Its remaining hypothesis is `SeedChecks`.
+[WaveRound](../src/Uniform2754IncompleteWaveRound.lean) takes **1,620 grouped power comparisons** for degrees r from 2 through 28, differences d from 1 through 4 and marked late counts j from 1 through r. It also takes **27 unit equalities** for the same degrees. Cases d = 0 or j = 0 follow in Lean. [GridWave](../src/Uniform2754IncompleteGridWave.lean) supplies the unit equalities and all grouped comparisons for the shared grid. [GridCuts](../src/Uniform2754IncompleteGridCuts.lean) gives `referenceCuts` for this grid and the reference repair prices. [SeedCertified](../src/Uniform2754IncompleteSeedCertified.lean) supplies its `SeedChecks` hypothesis.
 
 The shared grid uses denominator 2^128−59 for eighth roots of arguments at most one. With 2^128−1, multiplying individually rounded prices exceeded the single rounded endpoint in 13 cases at degree eight. The [wave check](../tools/incomplete_wave_round_check.py) and [terminal check](../tools/incomplete_terminal_round_check.py) both pass with the revised denominator. The grid monotonicity proof still applies.
 
@@ -369,7 +369,9 @@ Connect the resulting recurrences to the stored tables and prove the average sto
 
 [SeedClear](../src/Uniform2754IncompleteSeedClear.lean) shows that the bid test for a valid run agrees with containment of the required mask. [SeedFreq](../src/Uniform2754IncompleteSeedFreq.lean) averages over the compressed comparison distribution. [SeedRate](../src/Uniform2754IncompleteSeedRate.lean) recovers the rate of a single run for either word, including the cost of its direction bits.
 
-The [Python test](../tools/incomplete_wave_seed_check.py) checks the single-label mask weights, signed repair coefficients, factorial factors and denominator exponents. It does not evaluate the full 435 comparisons. Those kernel checks remain deferred.
+[SeedParts](../src/Uniform2754IncompleteSeedParts.lean) sums the valid runs for incoming centers and fresh labels. [SeedMeans](../src/Uniform2754IncompleteSeedMeans.lean) computes both word moments by averaging over targets. [SeedCertified](../src/Uniform2754IncompleteSeedCertified.lean) proves `seedChecked` for all 435 pairs using these identities.
+
+The [Python test](../tools/incomplete_wave_seed_check.py) checks the single-label mask weights, signed repair coefficients, factorial factors and denominator exponents. It does not evaluate the full 435 comparisons.
 
 ### Repair prices
 
