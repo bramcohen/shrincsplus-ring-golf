@@ -46,4 +46,33 @@ theorem cross_of_quotes (k : Fin 3) (j mv : ℕ) (hj : j < 44) (R : ℕ → ℚ)
 
 #print axioms cross_of_quotes
 
+theorem cell_lt_thirtysix {k : Fin 3} {e j : ℕ} {m : Fin 9} (h : Link.Cell k e j m) : j < 36 := by
+  obtain ⟨h1, _⟩ := h
+  rcases h1 with ⟨_, _, b⟩ | ⟨_, _, b⟩ <;> omega
+
+/-- **The ordered branch from quote ceilings.**  `EndpointPriced` from `CensusMass`, a ceiling `R k j m e` of the template
+quotes of every cell (`hy`), the comparison of each cell's weighted ceiling with the booked ticks of every cell of its load
+class (`hc`), and `1 <= endTicks` (`one`). -/
+theorem endpointPriced_of_ceilings
+    (a : Link.CensusMass proj (ProfileFit.massFn ProfileFit.massRows))
+    (R : Fin 3 → ℕ → ℕ → ℕ → ℚ)
+    (hy : ∀ (k : Fin 3) (j mv e : ℕ) (m : Fin 9), m.val = mv → Link.Cell k e j m → ¬ proj k (e+1) j m →
+      ∀ hi : j < 44, ∀ y : _root_.Alias29.Digest.Ticket,
+        ∑ g ∈ templates (min 11 (45 - j)) (m.val + 3), roleQuote k y j (e + 1) hi g ≤ R k j mv e)
+    (hc : ∀ (k : Fin 3) (j mv e e' : ℕ) (m : Fin 9), m.val = mv → Link.Cell k e j m → ¬ proj k (e+1) j m →
+      Link.Cell k e' j m → ¬ proj k (e'+1) j m → loadAt j e = loadAt j e' →
+      Link.cellWeight k e j * (Short2755.Primary.RootGame.Alias29.Load.unitCap k * R k j mv e) * (1025 * 1024) ≤
+        ((EndTable.endTicks k.val (e'+1) j m.val - 1 : ℕ) : ℚ))
+    (one : ∀ (k : Fin 3) (j mv : ℕ) (e : ℕ) (m : Fin 9), m.val = mv → Link.Cell k e j m →
+      ¬ proj k (e+1) j m → 1 ≤ EndTable.endTicks k.val (e+1) j m.val) :
+    Link.EndpointPriced := by
+  refine endpointPriced_of_cross a ?_ one
+  intro k j mv e e' m hm hce hpe hce' hpe' hl
+  have hj : j < 44 := by have := cell_lt_thirtysix hce; omega
+  exact cross_of_quotes k j mv hj (R k j mv)
+    (fun e m hm hc hp y => hy k j mv e m hm hc hp hj y)
+    (fun e e' m hm hc hp hc' hp' hl => hc k j mv e e' m hm hc hp hc' hp' hl) e e' m hm hce hpe hce' hpe' hl
+
+#print axioms endpointPriced_of_ceilings
+
 end Uniform2754.PriceBridge
