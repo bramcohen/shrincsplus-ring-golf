@@ -2621,6 +2621,7 @@ globs = [
   "Uniform2754CarrierSlotBlock",
   "Uniform2754CarrierSlotBridge",
   "Uniform2754CarrierSlotCompare",
+  "Uniform2754CarrierSlotCompute",
   "Uniform2754CarrierSlotCounts",
   "Uniform2754CarrierSlotDecode",
   "Uniform2754CarrierSlotEnvelope",
