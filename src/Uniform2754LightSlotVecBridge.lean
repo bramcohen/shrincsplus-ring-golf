@@ -11,7 +11,7 @@ set_option maxRecDepth 14000
 private theorem slotMass_eq (u b q : ℕ) (w : Window) (E L : ℕ) :
     slotMass (q-w.k-w.x-w.y-w.z) w.y w.z w.ty w.tz (num u b) (den u b / 4096) E L =
       integerBlock w u b q E L := by
-  simp only [integerBlock, blockProduct, erased, one_pow, one_mul] <;> rfl
+  simp only [integerBlock, blockProduct, Paired.Duty.erased, one_pow, one_mul] <;> rfl
 
 private theorem unpack_digit (R z i : ℕ) :
     _root_.Alias29.Radix.unpack R z i = z / R^i % R := by
