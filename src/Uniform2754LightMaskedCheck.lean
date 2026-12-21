@@ -128,9 +128,8 @@ theorem rep_eq (w c : Nat) (hw : 1 ≤ w) : rep w c = encode (2 ^ w) c (fun _ =>
 theorem masked_le (w g c Z r ones guard vals : Nat) (b : Nat → Nat) (hg : g + 1 ≤ w)
     (hones : ones = rep w c) (hguard : guard = ones <<< g) (hvals : vals = ones * mask g)
     (hb : ∀ i, i < c → b i < 2 ^ g) (hr : r = encode (2 ^ w) c b)
-    (hZ : ∀ i, i < c → Z / (2 ^ w) ^ i % 2 ^ w < 2 ^ g)
     (h : Nat.beq (((r ||| guard) - (Z &&& vals)) &&& guard) guard = true) :
-    ∀ i, i < c → Z / (2 ^ w) ^ i % 2 ^ w ≤ b i := by
+    ∀ i, i < c → Z / (2 ^ w) ^ i % 2 ^ w % 2 ^ g ≤ b i := by
   have hw : 1 ≤ w := by omega
   have hHR : 2 * 2 ^ g ≤ 2 ^ w := by
     calc 2 * 2 ^ g = 2 ^ (g + 1) := by ring
@@ -167,17 +166,19 @@ theorem masked_le (w g c Z r ones guard vals : Nat) (b : Nat → Nat) (hg : g + 
     rw [e2]
     conv_lhs => rw [e1]
     rw [land_block (w * c) _ _ _ _ hlt2 hlt, mod_encode w c Z, land_encode w c _ _ hz (fun _ _ => hHm)]
-    simp
-  have hleft2 : ∀ i, i < c → (Z / R ^ i % R) &&& (H - 1) = Z / R ^ i % R := by
-    intro i hi
+    simp only [Nat.and_zero, Nat.mul_zero, Nat.add_zero]
+    try rfl
+  have hand : ∀ i, (Z / R ^ i % R) &&& (H - 1) = Z / R ^ i % R % H := by
+    intro i
     have := Nat.and_two_pow_sub_one_eq_mod (Z / R ^ i % R) g
     rw [← hH] at this
-    rw [this]
-    exact Nat.mod_eq_of_lt (hZ i hi)
-  have hleft3 : Z &&& vals = encode R c (fun i => Z / R ^ i % R) := by
+    exact this
+  have hleft3 : Z &&& vals = encode R c (fun i => Z / R ^ i % R % H) := by
     rw [hleft]
     unfold encode
-    exact Finset.sum_congr rfl fun i hi => by rw [hleft2 i (Finset.mem_range.mp hi)]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    beta_reduce
+    rw [hand i]
   -- the or with guard is an addition
   have hor : r ||| guard = encode R c b + encode R c (fun _ => H) := by
     rw [hr, hguard', lor_encode w c b (fun _ => H) (fun i hi => Nat.lt_of_lt_of_le (hb i hi) (by omega))
@@ -188,28 +189,29 @@ theorem masked_le (w g c Z r ones guard vals : Nat) (b : Nat → Nat) (hg : g + 
     have := lor_block g (b i) 0 0 1 hbi hgpos
     simp only [Nat.mul_zero, Nat.add_zero, Nat.zero_add, Nat.or_zero, Nat.zero_or, Nat.mul_one] at this
     rw [← hH] at this
+    beta_reduce
     rw [this]
   -- subtract
   have hsub : (r ||| guard) - (Z &&& vals) =
-      encode R c (fun i => b i + H - Z / R ^ i % R) := by
+      encode R c (fun i => b i + H - Z / R ^ i % R % H) := by
     rw [hor, hleft3]
-    exact swar_sub R H c (fun i => Z / R ^ i % R) b (fun i hi => hZ i hi)
-  have hx : ∀ i, i < c → b i + H - Z / R ^ i % R < R := by
+    exact swar_sub R H c (fun i => Z / R ^ i % R % H) b (fun i _ => Nat.mod_lt _ hgpos)
+  have hx : ∀ i, i < c → b i + H - Z / R ^ i % R % H < R := by
     intro i hi; have := hb i hi; omega
-  have hland := land_encode w c (fun i => b i + H - Z / R ^ i % R) (fun _ => H) hx (fun _ _ => by omega)
+  have hland := land_encode w c (fun i => b i + H - Z / R ^ i % R % H) (fun _ => H) hx (fun _ _ => by omega)
   rw [hsub, hguard', hland] at h
-  have heq : encode R c (fun i => (b i + H - Z / R ^ i % R) &&& H) = encode R c (fun _ => H) :=
+  have heq : encode R c (fun i => (b i + H - Z / R ^ i % R % H) &&& H) = encode R c (fun _ => H) :=
     Nat.eq_of_beq_eq_true h
   intro i hi
-  have hxi : (b i + H - Z / R ^ i % R) &&& H = H := by
-    have h1 := congrArg (fun z => unpack R z i) heq
-    simp only at h1
+  have hxi : (b i + H - Z / R ^ i % R % H) &&& H = H := by
+    have h1 : unpack R (encode R c (fun i => (b i + H - Z / R ^ i % R % H) &&& H)) i =
+        unpack R (encode R c (fun _ => H)) i := by rw [heq]
     rw [extract R hR c _ (fun n hn => Nat.lt_of_le_of_lt Nat.and_le_left (hx n hn)) i hi,
       extract R hR c _ (fun _ _ => by omega) i hi] at h1
     exact h1
-  have hle : H ≤ b i + H - Z / R ^ i % R := by
-    calc H = (b i + H - Z / R ^ i % R) &&& H := hxi.symm
-      _ ≤ b i + H - Z / R ^ i % R := Nat.and_le_left
+  have hle : H ≤ b i + H - Z / R ^ i % R % H := by
+    calc H = (b i + H - Z / R ^ i % R % H) &&& H := hxi.symm
+      _ ≤ b i + H - Z / R ^ i % R % H := Nat.and_le_left
   omega
 
 #print axioms land_encode
