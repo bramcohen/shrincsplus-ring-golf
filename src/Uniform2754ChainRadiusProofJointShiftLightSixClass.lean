@@ -83,6 +83,43 @@ theorem dotC_scalar (rc : Bool → Bool → ℕ → ℕ) (rate : Bool → ℕ �
 
 #print axioms dotC_le
 #print axioms dotC_scalar
+/-- UNTESTED.  A fee indexed by the used population `S = k+x+y+z` of the window being priced (the shape w2 asks for):
+`F a s S` is the fee of a successor of population `s`, age flag `a`, when the window had used population `S`. -/
+abbrev SFee := Bool → ℕ → ℕ → ℕ
+
+/-- The line dot product with the fee read at the successor used population `min q (S+n)` (`n` new arrivals). -/
+def dotS (u b q S k n e : ℕ) (i j : Bool) (F : SFee) : ℕ :=
+  sumTo (fun s => rate u b k n e i j s true * F true s (min q (S+n)) +
+    rate u b k n e i j s false * F false s (min q (S+n))) (k+n+1)
+
+/-- A fee that does not depend on `S` gives back the scalar dot product. -/
+theorem dotS_const (u b q S k n e : ℕ) (i j : Bool) (F : SFee) (G : CountFee)
+    (h : ∀ a s S', F a s S' = G a s) : dotS u b q S k n e i j F = dot u b k n e i j G := by
+  unfold dotS dot
+  simp only [h]
+
+/-- An `S`-indexed fee below the scalar fee gives a dot product below the scalar one. -/
+theorem dotS_le (u b q S k n e : ℕ) (i j : Bool) (F : SFee) (G : CountFee)
+    (h : ∀ a s S', F a s S' ≤ G a s) : dotS u b q S k n e i j F ≤ dot u b k n e i j G := by
+  unfold dotS dot
+  rw [sumTo_eq, sumTo_eq]
+  refine sum_le_sum fun s _ => ?_
+  exact Nat.add_le_add (Nat.mul_le_mul_left _ (h true s _)) (Nat.mul_le_mul_left _ (h false s _))
+
+/-- A fee monotone in `S` makes the dot product monotone in the used population `S`. -/
+theorem dotS_mono (u b q k n e : ℕ) (i j : Bool) (F : SFee)
+    (hm : ∀ a s S S', S ≤ S' → F a s S ≤ F a s S') {S S' : ℕ} (hS : S ≤ S') :
+    dotS u b q S k n e i j F ≤ dotS u b q S' k n e i j F := by
+  unfold dotS
+  rw [sumTo_eq, sumTo_eq]
+  refine sum_le_sum fun s _ => ?_
+  have hmin : min q (S+n) ≤ min q (S'+n) := by omega
+  exact Nat.add_le_add (Nat.mul_le_mul_left _ (hm true s _ _ hmin)) (Nat.mul_le_mul_left _ (hm false s _ _ hmin))
+
+#print axioms dotS_const
+#print axioms dotS_le
+#print axioms dotS_mono
+
 end Six
 end Later
 end Reuse
