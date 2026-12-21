@@ -25,7 +25,7 @@ def successorFunds (h : LiveFrame k j z t u) (a : TurnCase q) (c : Choice q)
   ∀ x' y' b', h.requiresMove a c x' y' b' →
     Funded (j:=j) k (x'.1,fun i => (y' i).1,b') w (t+1) (h.successor a c x b)
 
-theorem promote (le : t ≤ j.val) (short : j.val ≤ 27) (p : h.requiresMove a c x y b)
+theorem promote (hq : q ≤ 28) (le : t ≤ j.val) (short : j.val ≤ 27) (p : h.requiresMove a c x y b)
     (w : Funding q) (pay : successorFunds h a c x b w) :
     Nonempty (LiveFrame k j z (t+1) (h.successor a c x b)) := by
   let v := h.successor a c x b
@@ -48,7 +48,7 @@ theorem promote (le : t ≤ j.val) (short : j.val ≤ 27) (p : h.requiresMove a 
     rw [waitEq,waitingAt,waitingAt]
     rfl
   have activeEq' : e.activeSet = LateCount.Full.Alive.Prefix.active k x y b (t+1) := activeEq
-  refine ⟨⟨nn,h.reset.next short q (marksFor h.view a) (moveFor h.view a h.dates c),
+  refine ⟨⟨nn,h.reset.next short q hq (marksFor h.view a) (moveFor h.view a h.dates c),
     w,e,mask,track,pay.1,?_,?_,?_,LateCount.Full.Alive.Prefix.observed k x y b (t+1),?_⟩⟩
   · intro x₁ x₂ hx hy
     exact h.owner x₁ x₂ hx.1 hy.1

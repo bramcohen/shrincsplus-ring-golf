@@ -29,14 +29,14 @@ theorem listRange (f : ℕ → ℚ) (n : ℕ) :
   | zero => simp
   | succ n ih => rw [List.range_succ,List.map_append,List.sum_append,ih,sum_range_succ]; simp
 
-theorem rootShape (hw : 1 < r.width) (h : represents r c F) (N : ℕ) :
-    ∃ g, Shape c g ∧ ∀ q ≤ N, root (atLoad r q) (F q) = basis r.width q c * g q := by
+theorem rootShape (hw : 1 < r.width) (h : represents r c F) :
+    ∃ g, Shape c g ∧ ∀ q ≤ 28, root (atLoad r q) (F q) = basis r.width q c * g q := by
   have init (k : ℕ) := h ⟨k,k,false,0,0,{}⟩
   unfold Factors at init
   choose g hg using init
   let w := fun k : ℕ => 1 / ((k.factorial : ℚ) * ((r.width : ℚ)-1)^k)
   have pos : (1 : ℚ) < r.width := by exact_mod_cast hw
-  refine ⟨_,Shape.sum (range (N+1)) (fun k q => w k * g k q)
+  refine ⟨_,Shape.sum (range (28+1)) (fun k q => w k * g k q)
     (fun k _ => (hg k).1.scale (by unfold w; positivity)),?_⟩
   intro q hq
   unfold root
@@ -46,11 +46,11 @@ theorem rootShape (hw : 1 < r.width) (h : represents r c F) (N : ℕ) :
   refine (Finset.sum_subset (Finset.range_mono (Nat.succ_le_succ hq)) ?_).symm.trans ?_
   · intro k _ hk
     rw [mem_range] at hk
-    rw [mul_left_comm,←(hg k).2.2 q]
+    rw [mul_left_comm,←(hg k).2.2 q hq]
     simp [basis,Nat.descFactorial_eq_zero_iff_lt.mpr (show q < k by omega)]
   apply Finset.sum_congr rfl
   intro k _
-  rw [seedWeight hw,mul_left_comm,←(hg k).2.2 q]
+  rw [seedWeight hw,mul_left_comm,←(hg k).2.2 q hq]
   unfold w
   ring
 

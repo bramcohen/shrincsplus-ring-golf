@@ -34,7 +34,7 @@ theorem shortTermEq {u q k j : ℕ} (hq : q ≤ 28) (hk : k ≤ q) (hj : j ≤ k
     if (k,1) = z then (shortTerm u q k j : ℚ) / 2^76 else 0 := by
   by_cases h : k = 0
   · simp [shortTerm,firstPaid,h]
-  rw [shortPayout u q k j (by omega)]
+  rw [shortPayout u q k j hq (by omega)]
   split
   · rw [mul_one,←mul_div_assoc,shortTerm,Nat.cast_mul,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,
       div_eq_div_iff (by positivity) (by positivity),mul_assoc _ ((2:ℚ)^(28-j)),

@@ -33,14 +33,14 @@ theorem LiveFrame.feeStep (le : t ≤ j.val) (p : h.requiresMove a c x y b) :
     fun _ hi => updatedOff _ _ _ _ hi,fun _ _ _ => h.storedNext a c le p⟩
 
 theorem constructChildren (k : Fin 3) (j : Fin 44) (short : j.val ≤ 27)
-    (q : ℕ) (z : ℕ × ℕ) : actualChildren k j q z := by
+    (q : ℕ) (hq : q ≤ 28) (z : ℕ × ℕ) : actualChildren k j q z := by
   intro t le u h a c x y b p
-  exact promote h a c le short p _
+  exact promote h a c hq le short p _
     (successorStep h a c le p (h.feeStep a c le p))
 
 theorem coverTurns (k : Fin 3) (j : Fin 44) (short : j.val ≤ 27)
-    (q : ℕ) (z : ℕ × ℕ) : physicalTurns k j q z :=
-  (constructChildren k j short q z).leaves.turns
+    (q : ℕ) (hq : q ≤ 28) (z : ℕ × ℕ) : physicalTurns k j q z :=
+  (constructChildren k j short q hq z).leaves.turns
 
 #print axioms constructChildren
 #print axioms coverTurns

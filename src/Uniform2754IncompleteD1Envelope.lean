@@ -28,18 +28,15 @@ def envelope (k : Fin 3) (j : Fin 44) (short : j.val ≤ 27) (z : ℕ × ℕ)
     ClassEnvelope k j z charges := by
   let r : Row := ⟨Event.width k,0,j.val⟩
   have hw : 1 < Event.width k := by fin_cases k <;> decide
-  let N := (28::plan j k).sum
-  have memLe (a : ℕ) (ha : a ∈ 28::plan j k) : a ≤ N :=
-    List.single_le_sum (fun _ _ => Nat.zero_le _) a ha
-  have shape := rootBound price r z hw short N
+  have shape := rootBound price r z hw short
   refine ⟨shape.choose,shape.choose_spec.1,?_,?_⟩
   · intro q hq hz
     obtain ⟨p,ok⟩ := physical q hq hz
     rw [←massBill]
-    have e := (shape.choose_spec.2 q (hq.trans (memLe 28 List.mem_cons_self))).1
+    have e := (shape.choose_spec.2 q hq).1
     exact (LateCount.Full.Alive.Prefix.LoadFamily.familyCover p ok).trans e.le
   intro a ha hc
-  exact (shape.choose_spec.2 a (memLe a ha)).2.trans (checked a ha hc)
+  exact (shape.choose_spec.2 a (anchorLoad j k a ha)).2.trans (checked a ha hc)
 
 #print axioms envelope
 end Stem.D1

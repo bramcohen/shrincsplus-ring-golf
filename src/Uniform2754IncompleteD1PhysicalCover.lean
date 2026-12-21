@@ -21,14 +21,14 @@ def afterReset (k : Fin 3) (j : Fin 44) (t : ℕ) (s : State) :=
   (rowFor k 0 j.val).start < t → s.group = 7
 
 theorem afterReset.next {s : State} (h : afterReset k j t s) (short : j.val ≤ 27)
-    (q : ℕ) (m : Marks) (a : Move) :
+    (q : ℕ) (hq : q ≤ 28) (m : Marks) (a : Move) :
     let r := rowFor k q j.val
     afterReset k j (t+1) (LateCount.Full.Alive.Prefix.target r t (s.reset r t) m a) := by
   intro r ht
   change (s.reset r t).group = 7
   change r.start < t + 1 at ht
   by_cases eq : t = r.start
-  · simp [State.reset,eq,noGroup r short]
+  · simp [State.reset,eq,noGroup r short hq]
   rw [State.reset,if_neg eq]
   exact h (show r.start < t by omega)
 

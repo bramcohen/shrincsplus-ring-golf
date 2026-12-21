@@ -21,7 +21,7 @@ def anchoredClass (k : Fin 3) (j : Fin 44) (short : j.val ≤ 27) (z : ℕ × �
     (checked : ∀ a ∈ 28::plan j k, z.1 ≤ a →
       anchorCost rankPrice ⟨Event.width k,a,j.val⟩ z ≤ charges a) :
     ClassEnvelope k j z charges :=
-  physicalEnvelope short charges (fun q _ _ => coverTurns k j short q z) checked
+  physicalEnvelope short charges (fun q hq _ => coverTurns k j short q hq z) checked
 
 theorem anchoredMoments (k : Fin 3) (j : Fin 44) (short : j.val ≤ 27) (i : Fin 28)
     (prices : ℕ × ℕ → ℕ → ℚ) (cost : ℕ × ℕ → ℕ) (w : ℕ) (scale : ℚ) (hs : 0 ≤ scale)

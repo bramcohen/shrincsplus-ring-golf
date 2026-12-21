@@ -34,7 +34,7 @@ theorem shortRateEq (u q k j : ℕ) :
     if_neg (by omega : j ≠ 3)]
   rfl
 
-theorem shortPayout (u q k j : ℕ) (hk : 0 < k) (z : ℕ × ℕ) :
+theorem shortPayout (u q k j : ℕ) (hq : q ≤ 28) (hk : 0 < k) (z : ℕ × ℕ) :
     step rankPrice (shortRow u q) 1 (payout z) (firstTarget (shortRow u q) k j) =
       (shortRate k j : ℚ) / 2^(j+48) * (if (k,1) = z then 1 else 0) := by
   have reset : (shortState k j).reset (shortRow u q) 1 = shortState k j := by
@@ -46,7 +46,7 @@ theorem shortPayout (u q k j : ℕ) (hk : 0 < k) (z : ℕ × ℕ) :
     · simp only [List.length_replicate]
       omega
     exact Nat.zero_le _
-  rw [shortFirst _ _ _ _ hk]
+  rw [shortFirst _ _ _ _ hq hk]
   exact (lastDiagonal _ _ _ _ reset size).trans (by
     rw [lastIdle _ _ _ rfl,payout,shortClass _ _ _ _ hk,shortRateEq u q]; rfl)
 

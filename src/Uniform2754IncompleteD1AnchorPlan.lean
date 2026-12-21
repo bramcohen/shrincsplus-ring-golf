@@ -21,6 +21,9 @@ theorem planCount :
     extras.length = 81 ∧ (extras.map (fun l => l.length + 1)).sum = 150 ∧
       ∀ l ∈ extras, l.Nodup ∧ ∀ q ∈ l, 4 ≤ q ∧ q < 28 := by decide +kernel
 
+theorem anchorLoad : ∀ j : Fin 44, ∀ k : Fin 3, ∀ a ∈ 28::plan j k, a ≤ 28 := by
+  decide +kernel
+
 def bracket (q : ℕ) : List ℕ → ℕ × ℕ
   | [] => (0,28)
   | a::as => if q ≤ a then (0,a) else
@@ -52,4 +55,5 @@ theorem bracketSpec (q : ℕ) (le : q ≤ 28) (l : List ℕ) :
 
 #print axioms bracketSpec
 #print axioms planCount
+#print axioms anchorLoad
 end Uniform2754.D1.Fresh

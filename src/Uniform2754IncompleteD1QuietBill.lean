@@ -17,7 +17,7 @@ set_option Elab.async false
 def quietBill (u q d : ℕ) (z : ℕ × ℕ) :=
   if z.1 ≤ q ∧ z.2 = 1 then quietTotalCost u q d z.1 else 0
 
-theorem quietTermEq {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64)
+theorem quietTermEq {r : Row} (hq : r.lanes ≤ 28) (lo : 1 < r.width) (hi : r.width ≤ 64)
     (last : r.last ≤ 3) {d : ℕ} (hd : r.last = d+1) {k j : ℕ} (hj : j ≤ k) (hk : k ≤ 28)
     (z : ℕ × ℕ) :
     (firstPaid r k j : ℚ) * unrestricted rankPrice r z (d+1) (firstTarget r k j) =
@@ -27,7 +27,7 @@ theorem quietTermEq {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64)
   by_cases h : k = 0
   · simp [firstPaid,quietPaid,h]
   have pos := Nat.pos_of_ne_zero h
-  rw [quietFirst last (by omega) k j pos,quietValueEq lo hi last z pos
+  rw [quietFirst hq last (by omega) k j pos,quietValueEq lo hi last z pos
     (quietStart k j) (hj.trans hk) (by decide) (by omega : 1+d = r.last)]
   split
   · rw [mul_one,←mul_div_assoc,Nat.cast_mul]
@@ -44,7 +44,7 @@ theorem quietEvalEq {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64)
       (∑ j ∈ range (k+1), (firstPaid r k j : ℚ) *
         unrestricted rankPrice r z (d+1) (firstTarget r k j)) =
       if (k,1) = z then (quietTotalCost r.width r.lanes d k : ℚ) / 2^quietExponent d else 0 := by
-    rw [sum_congr rfl (fun j hj => quietTermEq lo hi last hd
+    rw [sum_congr rfl (fun j hj => quietTermEq hq lo hi last hd
       (Nat.le_of_lt_succ (mem_range.mp hj)) ((Nat.le_of_lt_succ (mem_range.mp hk)).trans hq) z)]
     split
     · simp only [quietTotalCost,foldNatSum,Nat.cast_sum,sum_div]

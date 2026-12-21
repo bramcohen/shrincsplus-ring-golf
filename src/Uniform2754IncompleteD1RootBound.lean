@@ -22,11 +22,11 @@ def anchorCost (price : Price) (r : Row) (z : ℕ × ℕ) :=
   root r (unrestricted price r z (r.last+1))
 
 theorem rootBound (price : Price) (r : Row) (z : ℕ × ℕ)
-    (hw : 1 < r.width) (short : r.last ≤ 27) (N : ℕ) :
-    ∃ g, Shape z.1 g ∧ ∀ q ≤ N,
+    (hw : 1 < r.width) (short : r.last ≤ 27) :
+    ∃ g, Shape z.1 g ∧ ∀ q ≤ 28,
       root (atLoad r q) (familyFold price r z (r.last+1) q) = basis r.width q z.1 * g q ∧
       basis r.width q z.1 * g q ≤ anchorCost price (atLoad r q) z := by
-  obtain ⟨g,shape,eq⟩ := rootShape hw (familyShape price short z (r.last+1)) N
+  obtain ⟨g,shape,eq⟩ := rootShape hw (familyShape price short z (r.last+1))
   refine ⟨g,shape,fun q h => ⟨eq q h,?_⟩⟩
   rw [←eq q h]
   exact rootMono _ (familyLe price r z (r.last+1) q)

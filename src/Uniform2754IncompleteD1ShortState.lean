@@ -20,10 +20,11 @@ def shortMarks (k j : ℕ) : Marks :=
 
 def shortState (k j : ℕ) : State := ⟨j,k,false,8,7,shortMarks k j⟩
 
-theorem shortFirst (u q k j : ℕ) (pos : 0 < k) :
+theorem shortFirst (u q k j : ℕ) (hq : q ≤ 28) (pos : 0 < k) :
     firstTarget (shortRow u q) k j = shortState k j := by
   have h : (rootState k).reset (shortRow u q) 0 = ⟨k,k,false,0,7,{}⟩ := by
-    simp [rootState,State.reset,State.busy,shortRow,Row.start,Row.block,Row.grouped]
+    simp [rootState,State.reset,State.busy,shortRow,Row.start,Row.block,Row.grouped,
+      show ¬ q ≥ 29 by omega]
   have c : closing (shortRow u q) 0 = false := by rfl
   have e : flag (shortRow u q) 0 = 8 := by simp [flag,shortRow,Row.block]
   have a : (shortRow u q).start = 0 := by simp [Row.start,Row.block,shortRow]

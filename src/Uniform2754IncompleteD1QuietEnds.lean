@@ -12,16 +12,18 @@ namespace LoadFamily
 
 set_option Elab.async false
 
-theorem quietFirst {r : Row} (last : r.last ≤ 3) (pos : 0 < r.last) (k j : ℕ) (hk : 0 < k) :
+theorem quietFirst {r : Row} (hq : r.lanes ≤ 28) (last : r.last ≤ 3) (pos : 0 < r.last) (k j : ℕ) (hk : 0 < k) :
     firstTarget r k j = quietState k j (quietBit 0 k 0 j) [] := by
   have h : (rootState k).reset r 0 = ⟨k,k,false,0,7,{}⟩ := by
     have g : r.grouped = false := by
-      simp [Row.grouped,show r.last ≠ 32 by omega,show r.last ≠ 33 by omega]
+      simp [Row.grouped]
+      omega
     simp [rootState,State.reset,State.busy,Row.start,quietBlock last,g]
   have a : r.start = 0 := by simp [Row.start,quietBlock last]
-  have e := shortFirst r.width r.lanes k j hk
+  have e := shortFirst r.width r.lanes k j hq hk
   have h' : (rootState k).reset (shortRow r.width r.lanes) 0 = ⟨k,k,false,0,7,{}⟩ := by
-    simp [rootState,State.reset,State.busy,shortRow,Row.start,Row.block,Row.grouped]
+    simp [rootState,State.reset,State.busy,shortRow,Row.start,Row.block,Row.grouped,
+      show ¬ r.lanes ≥ 29 by omega]
   have he : firstTarget r k j = shortState k j := by
     rw [←e,firstTarget,firstTarget,h,h',target,target]
     simp only [quietOpen last pos,quietFlag last (by decide : 0 ≤ 3),a,quietBlock last]
