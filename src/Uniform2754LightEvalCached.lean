@@ -1,3 +1,4 @@
+import Uniform2754ChainRadiusProofJointShiftLightRow
 import Uniform2754LightMask
 import Uniform2754T2Sources
 import Uniform2754LightCostBridge
@@ -87,5 +88,53 @@ theorem evalCached_eq (R q : ℕ) (d : Fin 4) (z : Window) (s : ℕ) (m : Mask) 
   rw [evalCached, evalFee_eq, evalLanes_eq, cachedUpper]
 
 #print axioms evalCached_eq
+/-- Share the row calculation across masks. The original direct rank
+must be retained because the cube rank is only an upper bound. -/
+def evalJoinedBase (q : ℕ) (d : Fin 4) (m : Mask) (r b s A p t : ℕ)
+    (bit : Bool) (D k : ℕ) :=
+  _root_.Uniform2754.LightCost.sumTo (fun j =>
+    WideFinal.joinedRow r (neutral q d s r b A p t j) q d b m D k
+      (fun v => directRank (2^500) s v p (if bit then t else t-1) j))
+    (min q (s+p)+1)
+
+theorem evalJoinedBase_eq (q : ℕ) (d : Fin 4) (m : Mask) (r b s A p t : ℕ)
+    (bit : Bool) (D k : ℕ) :
+    evalJoinedBase q d m r b s A p t bit D k = unrounded q d m r b s A p t bit D k := by
+  simp only [evalJoinedBase, lightSumTo_eq, WideFinal.joinedRowEq]
+  rw [sum_comm]
+  by_cases hr : r = 0
+  · subst r
+    simp only [unrounded, if_true, directTable]
+    refine sum_congr rfl fun v _ => sum_subset (range_mono (by omega)) ?_
+    intro j hj outside
+    simp only [mem_range] at hj outside
+    rw [directRank, if_neg (by omega), zero_mul]
+  · simp only [unrounded, if_neg hr, directTableG]
+    refine sum_congr rfl fun v _ => sum_subset (range_mono (by omega)) ?_
+    intro j hj outside
+    simp only [mem_range] at hj outside
+    rw [directRank, if_neg (by omega), zero_mul]
+
+#print axioms evalJoinedBase_eq
+
+def evalJoinedFee (R q : ℕ) (d : Fin 4) (m : Mask) (r b s A p t : ℕ)
+    (bit : Bool) (D k : ℕ) :=
+  let v := evalJoinedBase q d m r b s A p t bit D k
+  v * R + if v = 0 then 0 else feeDen q
+
+theorem evalJoinedFee_eq (R q : ℕ) (d : Fin 4) (m : Mask) (r b s A : ℕ) :
+    evalJoinedFee R q d m r b s A = feeUpper R q d m r b s A := by
+  funext p t bit D k
+  simp only [evalJoinedFee, evalJoinedBase_eq, feeUpper]
+
+def evalJoinedCached (R q : ℕ) (d : Fin 4) (z : Window) (s : ℕ) (m : Mask) (r : ℕ) :=
+  evalLanes (q-z.k) z.x (coldRows q d z 0 0) (hotRows q d z 0 0) (quietRows q d z 0 0)
+    (evalJoinedFee R q d m r (q-z.k) s z.x)
+
+theorem evalJoinedCached_eq (R q : ℕ) (d : Fin 4) (z : Window) (s : ℕ) (m : Mask) (r : ℕ) :
+    evalJoinedCached R q d z s m r = cachedUpper R q d z s m r := by
+  rw [evalJoinedCached, evalJoinedFee_eq, evalLanes_eq, cachedUpper]
+
+#print axioms evalJoinedCached_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
