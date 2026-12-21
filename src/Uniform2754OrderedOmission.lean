@@ -56,7 +56,10 @@ theorem omissionPlaces_zero (t : ℕ) : omissionPlaces t 0 0 = 0 := by
   unfold omissionPlaces; split_ifs <;> omega
 
 theorem contactFactor_nonneg (second : Bool) (q : ℕ) : 0 ≤ contactFactor second q := by
-  unfold contactFactor; positivity
+  unfold contactFactor
+  apply div_nonneg
+  · positivity
+  · split_ifs <;> norm_num
 
 theorem contactFactor_second (q : ℕ) : contactFactor true q = 2 * contactFactor false q := by
   unfold contactFactor; simp only [if_true, Bool.false_eq_true, if_false]; ring
@@ -66,7 +69,10 @@ theorem contactFactor_mono (second : Bool) {q q' : ℕ} (h : q ≤ q') :
   unfold contactFactor
   have : (q : ℚ) ≤ q' := by exact_mod_cast h
   have hd : (0 : ℚ) < (if second then 1024 else 2048) := by split_ifs <;> norm_num
-  exact div_le_div_of_nonneg_right (by linarith) hd.le
+  have hn : 2 * (q : ℚ) ≤ 2 * (q' : ℚ) := by linarith
+  first
+    | exact div_le_div_of_nonneg_right hn hd.le
+    | (gcongr)
 
 #print axioms omissionPlaces_early
 #print axioms omissionPlaces_mid

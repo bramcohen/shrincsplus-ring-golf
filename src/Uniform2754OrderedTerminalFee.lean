@@ -67,8 +67,12 @@ theorem terminalFee_mono_T {t8 t8' : ℕ → ℕ → ℚ} (h : ∀ k h, t8 k h �
     (hP : 0 ≤ Pf) (k j f : ℕ) : terminalFee t8 Pf k j f ≤ terminalFee t8' Pf k j f := by
   unfold terminalFee tariffT
   have h0 : (0 : ℚ) ≤ Pf * ((j + f).descFactorial j : ℚ) := mul_nonneg hP (Nat.cast_nonneg _)
-  exact mul_le_mul_of_nonneg_left
-    (div_le_div_of_nonneg_right (h k (j + f)) (by positivity)) h0
+  have hf : (0 : ℚ) ≤ ((j + f).factorial : ℚ) := Nat.cast_nonneg _
+  refine mul_le_mul_of_nonneg_left ?_ h0
+  first
+    | exact div_le_div_of_nonneg_right (h k (j + f)) hf
+    | (gcongr; exact h k (j + f))
+    | gcongr
 
 #print axioms tariffT_nonneg
 #print axioms terminalFee_nonneg

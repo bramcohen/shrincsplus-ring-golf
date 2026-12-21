@@ -44,7 +44,7 @@ theorem reserveH_eq : reserveH = 661779072 := by
 
 theorem reserveSchedule_nonneg {eps : ℚ} (h : 0 ≤ eps) : 0 ≤ reserveSchedule eps := by
   unfold reserveSchedule
-  positivity
+  exact mul_nonneg (Nat.cast_nonneg _) h
 
 theorem reserveSchedule_mono {eps eps' : ℚ} (h : eps ≤ eps') : reserveSchedule eps ≤ reserveSchedule eps' := by
   unfold reserveSchedule

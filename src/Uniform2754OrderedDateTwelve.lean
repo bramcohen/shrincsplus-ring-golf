@@ -50,8 +50,7 @@ theorem tariffT_mono {t8 t8' : ℕ → ℕ → ℚ} (h : ∀ k h, t8 k h ≤ t8'
 theorem dateTwelveTerm_nonneg {t8 : ℕ → ℕ → ℚ} (h8 : ∀ k h, 0 ≤ t8 k h) (N k h : ℕ) :
     0 ≤ dateTwelveTerm t8 N k h := by
   unfold dateTwelveTerm
-  have := tariffT_nonneg h8 k h
-  positivity
+  exact mul_nonneg (tariffT_nonneg h8 k h) (by positivity)
 
 theorem dateTwelveSum_nonneg {t8 : ℕ → ℕ → ℚ} (h8 : ∀ k h, 0 ≤ t8 k h) (N : ℕ) :
     0 ≤ dateTwelveSum t8 N :=
