@@ -46,9 +46,10 @@ private theorem third_iff (D P b t : ℕ) (nx cur : ℕ → Bool → ℕ) :
   refine imp_congr Iff.rfl ?_
   constructor
   · intro h d _ e c hd
-    rcases hd with rfl | rfl
-    · exact (h e c).1
-    · exact (h e c).2
+    obtain ⟨h1, h2⟩ := h e c
+    rcases hd with hd | hd
+    · rw [hd]; exact h1
+    · rw [hd]; exact h2
   · intro h e c
     exact ⟨h _ (Nat.mod_lt _ (by norm_num)) e c (Or.inl rfl),
       h _ (Nat.mod_lt _ (by norm_num)) e c (Or.inr rfl)⟩
