@@ -8871,6 +8871,7 @@ globs = [
   "Uniform2754LightCostFactor",
   "Uniform2754LightCostSwap",
   "Uniform2754LightDigitCeil",
+  "Uniform2754LightDigitRows",
   "Uniform2754LightFactorSums",
   "Uniform2754LightFeeDenPos",
   "Uniform2754LightFiberSum",
