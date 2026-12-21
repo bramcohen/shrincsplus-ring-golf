@@ -140,7 +140,8 @@ def link(name, length, age, cap, price):
     n = stop+1
     lines = []
     emit = lines.append
-    emit(f"""import Uniform2754IncompleteSideFlagFast
+    emit(f"""import Uniform2754IncompleteSideFlagSource
+import Uniform2754IncompleteSideFlagFast
 import Uniform2754IncompleteSideFlagDot
 import {name}
 
@@ -206,6 +207,13 @@ theorem cut0 : Snapshot cost fits unit 512 {gap} {stop} {stop} z0 :=
         for b in edges:
             emit(f"  · exact cut{cuts.index(b)+1}")
         emit(f"""
+theorem sources :
+    boundary = ∑ j ∈ Finset.range {len(edges)}, spec.sourceAt {gap} j := by
+  rw [← Four.Spec.sourceSumEq spec {gap} {len(edges)} sample snapshots]
+  simp only [Four.Spec.sourceSum,Nat.zero_add]
+  rfl
+
+#print axioms sources
 #print axioms snapshots
 #print axioms verified
 end {side}
