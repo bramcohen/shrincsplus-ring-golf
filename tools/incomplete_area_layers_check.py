@@ -43,3 +43,8 @@ for _ in range(200):
                 * (edge if x in (0, width-1) else inside) for x in range(width))
     assert exact == mass(span, start, width, edge, inside)/span
 print("200 rational layer bonuses passed")
+
+for length in range(1, 4097):
+    for i in range(max(0, 10-(length-1).bit_length())):
+        assert (length << i)+1 <= 513
+print("layer widths through length 4096 passed")

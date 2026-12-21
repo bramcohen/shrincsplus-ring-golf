@@ -7639,6 +7639,7 @@ globs = [
   "Uniform2754IncompleteAnchor",
   "Uniform2754IncompleteAreaBonus",
   "Uniform2754IncompleteAreaLayer",
+  "Uniform2754IncompleteAreaWidth",
   "Uniform2754IncompleteAssembly",
   "Uniform2754IncompleteBlockFold",
   "Uniform2754IncompleteBooks",
