@@ -415,6 +415,17 @@ To prove the scalar inequalities, first compile the generated numerical module. 
 
 [SideKey](../src/Uniform2754IncompleteSideKey.lean) turns a `Key` into a primary price with zero degree coefficients. For any q, `Backward.keyChoice a q` proves `StartChoice` for `a.primary`. A menu supplies the required key at count c by applying it to c and proofs of 2 ≤ c and c ≤ q.
 
+### Regenerating D1 source modules
+
+Run [tools/d1_generate_all.sh](../tools/d1_generate_all.sh) with a destination directory before building D1. For example, from the repository root run
+
+```sh
+tools/d1_generate_all.sh src
+(cd src && shasum -a 256 -c ../docs/d1_generated.sha256)
+```
+
+For a separate build tree, replace `src` in both commands with its Lean source directory. The script runs Python in isolated mode and generates 57 modules in a temporary tree from the generators and the handwritten alphabet and pooled-load tables. It compares the entire output set with the [SHA-256 manifest](d1_generated.sha256) before copying files. It prints one module name per line in alphabetical order. The Lake configuration includes these modules. The generated sources are excluded from Git.
+
 ### Building the D1 scalar catalog
 
 Run `tools/d1_generate.sh OUT` with a dedicated output directory. It writes Lean source files and prints one module name per line in build order. Compile the modules against the project library with OUT on the Lean search path and each generated olean available before its dependents. The script itself runs no builds. Repeating the command replaces generated files of the same names.
@@ -496,7 +507,7 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1PaidBill](../src/Uniform2754IncompleteD1PaidBill.lean) proves `paidBills` by summing the per-length comparisons with exact stopped moments and applying both load factors. It still requires a family of bills and the weighted comparison for every served cell.
 
-[D1Catalog](../src/Uniform2754IncompleteD1Catalog.lean) lists 42 mixed prices and 24 scalar prices from 12 lanes. For lengths one through six it checks the availability of an age-zero price with count cap 28. Regenerate the file with `python3 -B tools/d1_tariffs.py`. After the scalar and mixed links, `python3 -B tools/d1_tariffs.py --proof OUT` writes `D1PriceProof.lean`, whose `Uniform2754.D1.checkedPrices` connects the catalog numerators to the replay results.
+`D1Catalog` lists 42 mixed prices and 24 scalar prices from 12 lanes. For lengths one through six it checks the availability of an age-zero price with count cap 28. Regenerate the file with `python3 -B tools/d1_tariffs.py`. After the scalar and mixed links, `python3 -B tools/d1_tariffs.py --proof OUT` writes `D1PriceProof.lean`, whose `Uniform2754.D1.checkedPrices` connects the catalog numerators to the replay results.
 
 [D1Pick](../src/Uniform2754IncompleteD1Pick.lean) constructs a cheapest eligible primary charge from the checked catalog at lengths one through six. A proposed upper bound may use any eligible price in the catalog.
 
@@ -732,7 +743,7 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1RankPacked](../src/Uniform2754IncompleteD1RankPacked.lean) factors out masks that impose no restriction, sorts the remaining masks and sums their products over 192-bit rows. [D1RankRows](../src/Uniform2754IncompleteD1RankRows.lean) justifies bisecting the literal to read rows in a balanced tree.
 
-[D1RankExpand](../src/Uniform2754IncompleteD1RankExpand.lean) proves that summing with run multiplicities agrees with summing the expanded table. [D1RankRunData](../src/Uniform2754IncompleteD1RankRunData.lean) verifies expansion for all three alphabets, reducing 1,955 rows to 689 runs. Run `python3 tools/d1_rank_runs.py --write` to regenerate the run data.
+[D1RankExpand](../src/Uniform2754IncompleteD1RankExpand.lean) proves that summing with run multiplicities agrees with summing the expanded table. `D1RankRunData` verifies expansion for all three alphabets, reducing 1,955 rows to 689 runs. Run `python3 tools/d1_rank_runs.py --write` to regenerate the run data.
 
 [D1RankCache](../src/Uniform2754IncompleteD1RankCache.lean) checks every field in a packed search table. The lookup computes the original function on misses, so correctness is independent of the pattern generator. [D1RankCachedCount](../src/Uniform2754IncompleteD1RankCachedCount.lean) uses 1,348 checked products to compute the inclusion-exclusion sum. Regenerate the tables with `python3 tools/d1_rank_cache.py --write`.
 
@@ -758,7 +769,7 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1CloseBatch](../src/Uniform2754IncompleteD1CloseBatch.lean) and [D1SplitBatch](../src/Uniform2754IncompleteD1SplitBatch.lean) apply the checked packed transform to closing and nonclosing dates. They combine rows reaching the same destination before rounding, leaving the all-survive terms separate.
 
-[D1FinalMove](../src/Uniform2754IncompleteD1FinalMove.lean) reduces the final date to the all-survive term. For two dates, [D1ShortRate](../src/Uniform2754IncompleteD1ShortRate.lean) identifies the mask key and the payout class. [D1ShortData](../src/Uniform2754IncompleteD1ShortData.lean) checks 29 integer charges for each width at load 28. Run `python3 tools/d1_short_rows.py --write` to regenerate them.
+[D1FinalMove](../src/Uniform2754IncompleteD1FinalMove.lean) reduces the final date to the all-survive term. For two dates, [D1ShortRate](../src/Uniform2754IncompleteD1ShortRate.lean) identifies the mask key and the payout class. `D1ShortData` checks 29 integer charges for each width at load 28. Run `python3 tools/d1_short_rows.py --write` to regenerate them.
 
 [D1ShortAnchor](../src/Uniform2754IncompleteD1ShortAnchor.lean) proves the two-date anchor bound at each of the three widths and load 28. Its `shortChecked` theorem bounds `anchorCost` by the certified class charge divided by 2²⁵⁶. Other loads up to 28 are covered by the unrounded `shortAnchor` formula.
 
@@ -768,7 +779,7 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1MomentAudit](../src/Uniform2754IncompleteD1MomentAudit.lean) checks each reversed 352-bit moment field by integer cross multiplication. [D1SingleProfile](../src/Uniform2754IncompleteD1SingleProfile.lean) evaluates the packed polynomial when only high count 1 contributes. [D1SingleAudit](../src/Uniform2754IncompleteD1SingleAudit.lean) proves the resulting room and rational field inequalities for the class sum.
 
-[D1Amplitude](../src/Uniform2754IncompleteD1Amplitude.lean) derives the normalized multiplier from the pooled numerator and proves the first-date rate. [D1Single16](../src/Uniform2754IncompleteD1Single16.lean), [D1Single32](../src/Uniform2754IncompleteD1Single32.lean) and [D1Single64](../src/Uniform2754IncompleteD1Single64.lean) check all 68 nonempty first-date moment words at the supplied price and pooled numerators. Run `python3 -B tools/d1_single_moments.py` to compare those inputs and words with regenerated ones. The route-level assembly still needs to connect these literals to the corresponding definitions.
+[D1Amplitude](../src/Uniform2754IncompleteD1Amplitude.lean) derives the normalized multiplier from the pooled numerator and proves the first-date rate. `D1Single16`, `D1Single32` and `D1Single64` check all 68 nonempty first-date moment words at the supplied price and pooled numerators. Run `python3 -B tools/d1_single_moments.py` to compare those inputs and words with regenerated ones. The route-level assembly still needs to connect these literals to the corresponding definitions.
 
 [D1SingleBank](../src/Uniform2754IncompleteD1SingleBank.lean) identifies each checked word with its `Load.pooled` numerator, width, amplitude and short anchor data. [D1SingleBounds](../src/Uniform2754IncompleteD1SingleBounds.lean) proves coverage of the nonempty first-date cells and the rational field bounds for `firstWord` given the single-class profile identity.
 
@@ -782,15 +793,15 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1QuietValue](../src/Uniform2754IncompleteD1QuietValue.lean) identifies the scaled tail recurrence with the unrestricted payout. [D1QuietNumbers](../src/Uniform2754IncompleteD1QuietNumbers.lean) computes the class bounds from these values. [D1QuietCache](../src/Uniform2754IncompleteD1QuietCache.lean) proves that 33 tail entries per last date suffice to check all three widths at load 28.
 
-[D1QuietCache2](../src/Uniform2754IncompleteD1QuietCache2.lean) and [D1QuietCache3](../src/Uniform2754IncompleteD1QuietCache3.lean) check all 66 shared tail prices. The six `D1QuietData` modules check the load-28 anchor tables at last dates 2 and 3 for widths 16, 32 and 64. Run `python3 -B tools/d1_quiet_rows.py` to compare with regenerated data.
+`D1QuietCache2` and `D1QuietCache3` check all 66 shared tail prices. The six `D1QuietData` modules check the load-28 anchor tables at last dates 2 and 3 for widths 16, 32 and 64. Run `python3 -B tools/d1_quiet_rows.py` to compare with regenerated data.
 
 [D1QuietBill](../src/Uniform2754IncompleteD1QuietBill.lean) sums the scaled first-block payout over the initial center distribution. [D1QuietAnchor](../src/Uniform2754IncompleteD1QuietAnchor.lean) bounds `anchorCost` by any table passing the integer check. [D1QuietTable](../src/Uniform2754IncompleteD1QuietTable.lean) supplies this check at dates 2 and 3 for all three widths.
 
-The six generated `D1Single` modules for last dates 2 and 3 check 148 additional moment words. [D1QuietBank](../src/Uniform2754IncompleteD1QuietBank.lean) proves that the selected `quietWord` passes the check using the actual anchor data, pooled loads and width factors. `python3 -B tools/d1_single_moments.py` checks the generated sources for all three dates.
+The six generated `D1Single` modules for last dates 2 and 3 check 148 additional moment words. `D1QuietBank` proves that the selected `quietWord` passes the check using the actual anchor data, pooled loads and width factors. `python3 -B tools/d1_single_moments.py` checks the generated sources for all three dates.
 
 [D1QuietBounds](../src/Uniform2754IncompleteD1QuietBounds.lean) verifies load coverage, empty additional plans, anchor prices, room and each rational moment inequality for last dates 2 and 3. The field inequalities use the single-class profile identity as a hypothesis.
 
-[D1JumpLeaf](../src/Uniform2754IncompleteD1JumpLeaf.lean) writes the nonfinal block closure as a polynomial in the survivor count. [D1JumpWord](../src/Uniform2754IncompleteD1JumpWord.lean) propagates it through two earlier dates. [D1JumpDigits](../src/Uniform2754IncompleteD1JumpDigits.lean) and [D1JumpCache](../src/Uniform2754IncompleteD1JumpCache.lean) verify extraction of all 29 coefficients in 192-bit fields. [D1JumpTable](../src/Uniform2754IncompleteD1JumpTable.lean) checks 33 rows generated by `tools/d1_jump_rows.py`.
+[D1JumpLeaf](../src/Uniform2754IncompleteD1JumpLeaf.lean) writes the nonfinal block closure as a polynomial in the survivor count. [D1JumpWord](../src/Uniform2754IncompleteD1JumpWord.lean) propagates it through two earlier dates. [D1JumpDigits](../src/Uniform2754IncompleteD1JumpDigits.lean) and [D1JumpCache](../src/Uniform2754IncompleteD1JumpCache.lean) verify extraction of all 29 coefficients in 192-bit fields. `D1JumpTable` checks 33 rows generated by `tools/d1_jump_rows.py`.
 
 [D1JumpState](../src/Uniform2754IncompleteD1JumpState.lean), [D1JumpMasks](../src/Uniform2754IncompleteD1JumpMasks.lean), [D1JumpFlow](../src/Uniform2754IncompleteD1JumpFlow.lean) and [D1JumpClose](../src/Uniform2754IncompleteD1JumpClose.lean) track the states and price of the first nonfinal block. [D1JumpDot](../src/Uniform2754IncompleteD1JumpDot.lean), [D1JumpValue](../src/Uniform2754IncompleteD1JumpValue.lean) and [D1JumpFirst](../src/Uniform2754IncompleteD1JumpFirst.lean) express the resulting continuation as a weighted sum over the survivor count. [D1JumpWide](../src/Uniform2754IncompleteD1JumpWide.lean) widens the fields to 576 bits for the initial weights. [D1JumpUnits](../src/Uniform2754IncompleteD1JumpUnits.lean) and [D1JumpPass](../src/Uniform2754IncompleteD1JumpPass.lean) prove that the rounded matrix bounds the continuation given room for the initial weights.
 
@@ -798,7 +809,7 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 
 [D1FourthNumbers](../src/Uniform2754IncompleteD1FourthNumbers.lean) computes the two possible height prices after the first block when the last date is 4. Each of the three widths has 58 kernel-checked 272-bit entries, ordered by count and then by height. Run `python3 -B tools/d1_fourth_rows.py` to check the generated modules or add `--write` to regenerate them.
 
-[D1FullAudit](../src/Uniform2754IncompleteD1FullAudit.lean) checks all allowed count and height pairs against the moment fields. [D1FourthBank](../src/Uniform2754IncompleteD1FourthBank.lean) covers all 75 date 4 rows at loads 4 through 28 using both heights. Run `python3 -B tools/d1_fourth_moments.py` to verify the generated modules or add `--write` to regenerate them.
+[D1FullAudit](../src/Uniform2754IncompleteD1FullAudit.lean) checks all allowed count and height pairs against the moment fields. `D1FourthBank` covers all 75 date 4 rows at loads 4 through 28 using both heights. Run `python3 -B tools/d1_fourth_moments.py` to verify the generated modules or add `--write` to regenerate them.
 
 [D1FourthState](../src/Uniform2754IncompleteD1FourthState.lean) identifies the final class and price for each entry of the date 4 matrix. [D1FourthBill](../src/Uniform2754IncompleteD1FourthBill.lean) sums the rational payouts and [D1FourthAnchor](../src/Uniform2754IncompleteD1FourthAnchor.lean) rounds each class once. [D1FourthBounds](../src/Uniform2754IncompleteD1FourthBounds.lean) proves the three anchor bounds, the empty interpolation plan and the 75 moment inequalities for the full count and height profile.
 
@@ -808,7 +819,7 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 
 [D1FifthNumbers](../src/Uniform2754IncompleteD1FifthNumbers.lean) combines the idle contribution at each count with the pair contribution from two counts below it. The kernel checks 29 prices per width after rounding the combined charge once. Run `python3 -B tools/d1_fifth_rows.py` to check the tables or add `--write` to regenerate them.
 
-[D1FifthTable](../src/Uniform2754IncompleteD1FifthTable.lean) verifies that the zero-count entry vanishes at every width. [D1FifthBank](../src/Uniform2754IncompleteD1FifthBank.lean) supplies the single-height moment audits for all 75 date 5 rows. The generator `tools/d1_single_moments.py` also checks these rows.
+[D1FifthTable](../src/Uniform2754IncompleteD1FifthTable.lean) verifies that the zero-count entry vanishes at every width. `D1FifthBank` supplies the single-height moment audits for all 75 date 5 rows. The generator `tools/d1_single_moments.py` also checks these rows.
 
 [D1FifthValue](../src/Uniform2754IncompleteD1FifthValue.lean) prices the two remaining steps at a common denominator of 2²⁰². [D1FifthCollect](../src/Uniform2754IncompleteD1FifthCollect.lean) groups the pair and idle paths by final count. [D1FifthAnchor](../src/Uniform2754IncompleteD1FifthAnchor.lean) and [D1FifthBounds](../src/Uniform2754IncompleteD1FifthBounds.lean) bound the anchor for every count through 28 and prove the moment inequalities under the single-height profile identity.
 
@@ -820,7 +831,7 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 
 [D1RouteSort](../src/Uniform2754IncompleteD1RouteSort.lean) proves a kernel-evaluable insertion sort agrees with the mask sort. [D1RouteAudit](../src/Uniform2754IncompleteD1RouteAudit.lean) checks the routing selectors against the actual split list and verifies the destination of every split. [D1RouteKey](../src/Uniform2754IncompleteD1RouteKey.lean) reduces the number of distinct checks. [D1RouteRun](../src/Uniform2754IncompleteD1RouteRun.lean) applies a verified table to any guarded open row.
 
-[D1MaskDict](../src/Uniform2754IncompleteD1MaskDict.lean) groups masks by phase and active count. The four phases have 1, 5, 40 and 287 states. [D1RouteIndex](../src/Uniform2754IncompleteD1RouteIndex.lean) identifies the applicable check for each open move, and [D1OpenBank](../src/Uniform2754IncompleteD1OpenBank.lean) proves that all 102 choices pass the routing audit. Run `python3 -B tools/d1_mask_routes.py` to verify the generated tables or add `--write` to regenerate them.
+`D1MaskDict` groups masks by phase and active count. The four phases have 1, 5, 40 and 287 states. [D1RouteIndex](../src/Uniform2754IncompleteD1RouteIndex.lean) identifies the applicable check for each open move, and `D1OpenBank` proves that all 102 choices pass the routing audit. Run `python3 -B tools/d1_mask_routes.py` to verify the generated tables or add `--write` to regenerate them.
 
 [D1OpenLayer](../src/Uniform2754IncompleteD1OpenLayer.lean) rewrites the total rational step for an entire row of masks using the verified routing tables. [D1RouteShape](../src/Uniform2754IncompleteD1RouteShape.lean) verifies the active count of every dictionary entry. [D1RouteRow](../src/Uniform2754IncompleteD1RouteRow.lean) shows that reserving 12 bits per field suffices to separate all contributions while routing the row.
 
