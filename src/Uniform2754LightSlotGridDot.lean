@@ -1,3 +1,4 @@
+import Uniform2754LightTriIndex
 import Uniform2754LightSlotGridBridge
 import Uniform2754LightSlotRuns
 import Uniform2754LightTriEncode
@@ -541,4 +542,20 @@ theorem row_expansion (gs : List SlotGroup) (n : ℕ) :
           Nat.add_sub_cancel, add_mul, add_assoc]
 
 #print axioms row_expansion
+/-- With the triangular layout, the selected product field is the
+kept sum in row order. The number of rows may be smaller than nine. -/
+theorem shifted_triangle (N L width g M m : ℕ) (len : L = N*(N+1)/2) (hL : 0 < L)
+    (hg : g < width) (hm : m < M) (c : ℕ → ℕ) (a : ℕ → ℕ → ℕ)
+    (hc : ∀ i, L ≤ i → c i = 0) (h : ∀ r, conv c (fieldDigits L M a) r < 2^g) :
+    ((encode (2^width) L c * encode (2^width) (L*M) (fieldDigits L M a)) >>>
+      (width*(L-1))) / (2^(L*width))^m % 2^g =
+        ∑ n ∈ range N, ∑ e ∈ range (n+1),
+          c (L-1-(n*(n+1)/2+e)) * a m (n*(n+1)/2+e) := by
+  rw [shifted_fields L width g M m hL hg hm c a hc h]
+  have eq := Uniform2754.LightTriIndex.tri_sum (fun j => c (L-1-j) * a m j) N
+  rw [← len] at eq
+  exact eq.symm
+
+#print axioms shifted_triangle
+
 end Uniform2754.LightSlotGrid
