@@ -1,3 +1,4 @@
+import Uniform2754IncompleteD1Stored
 import Uniform2754IncompleteD1Exact
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly
@@ -13,16 +14,6 @@ set_option Elab.async false
 open OrbitLimits
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 namespace Stem.D1
-
-/-- Exact moments of the stopped history distribution. -/
-def moments (j : Fin 44) (k : Fin 3) (i : Fin 28) (d : ℕ) : ℚ≥0 :=
-  let a := Layout.allRows j k (Nat.succ_pos i.val)
-  ⟨a.moment d,a.momentNN d⟩
-
-theorem stored (j : Fin 44) (k : Fin 3) (i : Fin 28) :
-    Layout.Stored j k (Nat.succ_pos i.val) (moments j k i) := by
-  intro d _
-  exact (Layout.allMoment j k (Nat.succ_pos i.val) d).symm.le
 
 abbrev Plans := (j : Fin 44) → (k : Fin 3) → (i : Fin 28) →
   Plan (j.val+1) (i.val+1) (Layout.minAge k (j.val+1))
