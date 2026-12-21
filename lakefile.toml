@@ -8937,6 +8937,7 @@ globs = [
   "Uniform2754OrderedPhysicalRows",
   "Uniform2754OrderedPhysicalTail",
   "Uniform2754OrderedPrice",
+  "Uniform2754OrderedProgram",
   "Uniform2754OrderedProjFactor",
   "Uniform2754OrderedQualifierSite",
   "Uniform2754OrderedReserve",
