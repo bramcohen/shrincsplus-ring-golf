@@ -1,0 +1,40 @@
+"""Generate the date-twelve instantiation from the terminal sheets (needs no archive)."""
+import argparse
+from pathlib import Path
+
+from vectors import BASE
+
+PREFIX = BASE + 'Round'
+NAME = f'{PREFIX}DateTwelve'
+
+TEXT = f"""import {PREFIX}Upper
+import Uniform2754OrderedDateTwelveUpper
+
+namespace Uniform2754.OrderedAssign
+open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
+open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Coins
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 16000
+set_option Elab.async false
+
+theorem dateTwelve :
+    DateTwelveBound Short2755.Primary.RootGame.Alias29.Reentry.Partial.table8 :=
+  dateTwelveBound_table8_of_upper Rounded.fee40 Rounded.fee36 Rounded.upper40 Rounded.upper36 (2^40)
+    (by positivity) (by decide +kernel)
+
+#print axioms dateTwelve
+
+end Uniform2754.OrderedAssign
+"""
+
+
+def generate(dest):
+    dest.mkdir(exist_ok=True, parents=True)
+    (dest / f'{NAME}.lean').write_text(TEXT)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('dest', type=Path)
+    args = parser.parse_args()
+    generate(args.dest)
