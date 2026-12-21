@@ -296,4 +296,31 @@ theorem profile_encode (u : ℕ) (w : Window) (size : w.k+w.x+w.y+w.z ≤ 16)
 #print axioms plain_eq
 #print axioms extras_eq
 #print axioms profile_encode
+/-- Compute the first nine rows together, without building a recursive
+table for each entry. The radix is chosen from the full arrival mass. -/
+def arrivalGrid (u b q : ℕ) (w : Window) :=
+  let xs := rates (groups w u b q)
+  let B := mass xs + 2
+  (B, packed B xs)
+
+def gridDigit (grid : ℕ × ℕ) (n e : ℕ) :=
+  grid.2 / grid.1^(9*n+e) % grid.1
+
+theorem arrivalGrid_eq (u b q : ℕ) (w : Window) (hc : slotCount (groups w u b q) ≤ q)
+    (n e : ℕ) (hn : n ≤ 8) (hq : n ≤ q) (he : e ≤ n) :
+    gridDigit (arrivalGrid u b q w) n e = incomingWord u b q w (e+(q+1)*(n-e)) := by
+  let xs := rates (groups w u b q)
+  let B := mass xs + 2
+  have digit (v i : ℕ) : unpack B v i = v / B^i % B := by
+    induction i generalizing v with
+    | zero => simp [unpack]
+    | succ i ih => rw [unpack, ih, Nat.div_div_eq_div_mul, pow_succ']
+  change packed B xs / B^(9*n+e) % B = _
+  rw [← digit, packed_digit B (by unfold B; omega) xs (by unfold B; omega) n e
+    (by omega) (by omega), if_pos he]
+  unfold xs
+  rw [table_entry q _ hc n hq e he, entry, incomingWord_expansion]
+
+#print axioms arrivalGrid_eq
+
 end Uniform2754.LightSlotGrid
