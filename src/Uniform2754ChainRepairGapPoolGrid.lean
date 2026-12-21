@@ -39,12 +39,27 @@ theorem routed (hj : j<26) (w : WindowPlan j i) (hw : w.depth ≤ 11)
     (bill : Grouped.linear (Coins.Integers.census v) (j+12) B m u n W ≤
       D^(need n (j+12) w.depth w.width)*q) :
     RoutedTicket n k hj w hw (fun d => o^d) q := by
-  refine ⟨B,m,v,u,D,o,1,Z,W,cert,cut,route,start,stop,hd,ho,zero_le_one,zero,?_,?_,bill⟩
+  refine .inr ⟨B,m,v,u,D,o,1,Z,W,cert,cut,route,start,stop,hd,ho,zero_le_one,zero,?_,?_,bill⟩
   · intro h _;simp
   intro h t s
   obtain ⟨x,r,hx,nz,⟨nb,P,f,e⟩,z⟩ := rows h t s
   exact ticket (emptyRoster n k hj w hw) P nb e zero_le_one h hx nz (by
     rw [one_mul]; exact (div_le_div_of_nonneg_right f nz.le).trans z)
+theorem directGrid (hj : j < 26) (w : WindowPlan j i) (hw : w.depth ≤ 11)
+    {p D o r q : ℚ} (pos : 0 < j) (route : Route n (j+1) 44 p)
+    (hd : 1 ≤ D) (ho : 0 ≤ o) (Z : Scale)
+    (grid : Grid i w.offset w.width w.depth D o 0 (Grouped.read Z 0) r)
+    (bill : p*r ≤ D^(need n (j+12) w.depth w.width)*q) :
+    RoutedTicket n k hj w hw (fun d => o^d) q := by
+  obtain ⟨nb,P,f,e⟩ := grid
+  obtain ⟨T,ex,le⟩ := fold (emptyRoster n k hj w hw) P nb e
+  refine .inl ⟨pos,p,D,o,1,Z,T,route,hd,ho,zero_le_one,fun _ _ => by simp,ex,?_⟩
+  apply le_trans _ bill
+  apply mul_le_mul_of_nonneg_left _ (pathNN route)
+  rw [one_mul]
+  exact le.trans f
+
+#print axioms directGrid
 #print axioms routed
 end Forest.Walk
 end

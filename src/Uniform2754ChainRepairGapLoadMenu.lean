@@ -45,6 +45,32 @@ theorem menuPaid (lo : 29 ≤ n) (hi : n ≤ 73) (hj : 4*b.val+c < 26) (hc : c <
     rw [←one_mul (avg _),←one_pow (need n (4*b.val+c+12) F.w.depth F.w.width)]
     exact (regional F _ (fun _ _ t => t.2.2) (le_refl (1:ℚ))
       (fun _ _ t => ⟨(),mem_univ _,t.1,t.2.1⟩)).trans (e.trans (mul_le_mul_of_nonneg_left le nc))
+  rcases e with direct | e
+  · obtain ⟨_,p44,D,o,R,Z,J,route,hd,ho,hr,roll,ex,bill⟩ := direct
+    apply cellPrice _ _ _ _ _ _ A inc
+    let C := partBase k M (4*b.val+c) (b.val+1) z s
+    have nn : 0 ≤ C := mul_nonneg (volPos ..).le
+      (prod_nonneg fun a _ => div_nonneg ((Nat.cast_nonneg _).trans (p.stage a).mass) (by positivity))
+    have all : ∀ h,partFee k g₀ b.val c T.card h ≤ R*o^h := by
+      intro h
+      by_cases t : h ≤ n
+      · exact roll _ t
+      rw [partFeeEnd _ _ _ _ _ _ (not_le.mp t)]
+      exact mul_nonneg hr (pow_nonneg ho _)
+    have bound := sweep F (singleRate p hj w hw (b.val+1) s) J
+      (coveredBy _ (layouts ex _)) hd ho (mul_nonneg nn hr) (le_refl (0:ℚ))
+      (fun a => (singleRoll p hj w hw (b.val+1) s hc change a).trans
+        (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (all a) nn))
+      Z 0 (by norm_num)
+    rw [pow_zero,div_one,mul_assoc] at bound
+    have main := Grouped.direct univ (entry F) hd lo hi Z route bound
+    rw [mul_left_comm p44] at main
+    apply le_of_mul_le_mul_left _ (pow_pos (show 0<D by linarith)
+      (need n (4*b.val+c+12) w.depth w.width))
+    rw [mul_left_comm (D^_) (Paired.Forest.volume .. * _)]
+    refine (regional F _ (fun _ _ t => t.2.2) hd
+      (fun _ _ t => ⟨(),mem_univ _,t.1,t.2.1⟩)).trans ?_
+    exact main.trans (mul_le_mul_of_nonneg_left bill nn)
   obtain ⟨B,m,v,u,D,o,R,Z,W,cert,cut,route,start,stop,hd,ho,hr,zero,roll,tiles,bill⟩ := e
   refine boundedCell p hj w hw (b.val+1) s hc change lo hi cert cut (by omega) route
     start stop hd ho hr ?_ Z zero W ?_ bill S inc

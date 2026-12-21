@@ -18,7 +18,7 @@ namespace Forest
 open Paired.Forest
 variable {j : ℕ} {i : Fin 63} {b : Fin 11} {c : ℕ}
 
-def RoutedTicket (n : ℕ) (k : Fin 3) (hj : j < 26) (w : WindowPlan j i) (hw : w.depth ≤ 11)
+def ProjectedTicket (n : ℕ) (k : Fin 3) (hj : j < 26) (w : WindowPlan j i) (hw : w.depth ≤ 11)
     (M : ℕ → ℚ) (q : ℚ) :=
   ∃ (B m : ℕ) (v : ℕ → ℕ) (u D o R : ℚ) (Z : Scale) (W : ℕ → ℚ),
     Plan.Projected n B v ∧ j+12 ≤ B ∧ Route n (j+1) m u ∧ j+1 ≤ m ∧ m ≤ B ∧
@@ -30,6 +30,19 @@ def RoutedTicket (n : ℕ) (k : Fin 3) (hj : j < 26) (w : WindowPlan j i) (hw : 
     Grouped.linear (Coins.Integers.census v) (j+12) B m u n W ≤
       D^(need n (j+12) w.depth w.width)*q
 
+/-- The direct path only needs the zeroth moment of the secondary window. -/
+def DirectTicket (n : ℕ) (k : Fin 3) (hj : j < 26) (w : WindowPlan j i) (hw : w.depth ≤ 11)
+    (M : ℕ → ℚ) (q : ℚ) :=
+  0 < j ∧ ∃ (p D o R : ℚ) (Z : Scale) (T : Finset Layout),
+    Route n (j+1) 44 p ∧ 1 ≤ D ∧ 0 ≤ o ∧ 0 ≤ R ∧
+    (∀ h ≤ n, M h ≤ R * o^h) ∧ Exhaustive n i T ∧
+    p * (R * cost (emptyRoster n k hj w hw) T D o 0 (Grouped.read Z 0)) ≤
+      D^(need n (j+12) w.depth w.width)*q
+
+def RoutedTicket (n : ℕ) (k : Fin 3) (hj : j < 26) (w : WindowPlan j i) (hw : w.depth ≤ 11)
+    (M : ℕ → ℚ) (q : ℚ) :=
+  DirectTicket n k hj w hw M q ∨ ProjectedTicket n k hj w hw M q
+
 def Menu (n : ℕ) (k : Fin 3) (hj : j < 26) (w : WindowPlan j i) (hw : w.depth ≤ 11)
     (l : ℕ) (M : ℕ → ℚ) (q : ℚ) :=
   Receipt n k hj w hw l M q ∨ RoutedTicket n k hj w hw M q
@@ -38,8 +51,10 @@ theorem rootMenu (lo : 29 ≤ n) (hi : n ≤ 73)
     (w : WindowPlan 0 i) (hw : w.depth ≤ 11) {q : ℚ}
     (test : Menu n k (by decide : 0 < 26) w hw 1 (rootM k n) q) :
     occurrenceCost (lengthEvent 0 i) k n ≤ Load.unitCap k * q := by
-  rcases test with e|⟨B,m,v,u,D,o,R,Z,W,cert,cut,route,start,stop,hd,ho,hr,zero,roll,tiles,bill⟩
+  rcases test with e|e
   · exact viaRoot lo hi w hw e
+  rcases e with e|⟨B,m,v,u,D,o,R,Z,W,cert,cut,route,start,stop,hd,ho,hr,zero,roll,tiles,bill⟩
+  · exact (Nat.lt_irrefl 0 e.1).elim
   have all : ∀ h,rootM k n h ≤ R*o^h := by
     intro h
     by_cases t : h ≤ n
