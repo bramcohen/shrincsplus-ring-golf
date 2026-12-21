@@ -162,18 +162,18 @@ theorem collectMerged {q : ℕ} {Z : SmallLane.Panel} (ok : SmallLane.Prices q Z
 /-- The counter comparison only needs the entry estimate on the rows
     charged to a tagged window. The small-panel proof below supplies this
     estimate for its own range, independently of the counter's load bound. -/
-theorem readyInvoice28 {q : ℕ} {Z : SmallLane.Panel} {V : CountFee}
-    (lo : 3≤q) (hi : q≤28) (cert : ReadyEnd q Z V)
+theorem readyInvoiceBy {q : ℕ} (fee : Bool → Window → ℕ → ℕ) {V : CountFee}
+    (lo : 3≤q) (hi : q≤28) (cert : ∀ off w, tagged q w → sumTo (fee off w) ((q+1)^2) ≤ V off w.k)
     (i : Fin 3) (W : Counter) (eq : W 0 = V)
     (row : ∀ (h j : Bool) (w : Window), tagged q w → ∀ x < (q+1)^2,
       rowWeight q (Event.width i) w x * (∑ t,contracted 5 gridUnit i q t h j w (x%(q+1)) (x/(q+1)))
-        ≤ collectRow q Z (h || j) w x)
+        ≤ fee (h || j) w x)
     (steps : ∀ m < 6, TaggedCount (Event.width i) (6-m) q (W m) (W (m+1))) :
     TaggedOK q i W (firstPrice V) := by
   have bound (d : Fin 4) (h j : Bool) (w : Window) (hw : tagged q w) :
       merged (actualCharge q) i d h j w ≤ V (h || j) w.k := by
     refine le_trans ?_ (cert (h || j) w hw)
-    unfold rowCharge merged actualCharge fast
+    unfold merged actualCharge fast
     rw [sumTo_eq,sum_comm]
     refine sum_le_sum fun x hx => ?_
     rw [←mul_sum]
@@ -187,6 +187,55 @@ theorem readyInvoice28 {q : ℕ} {Z : SmallLane.Panel} {V : CountFee}
   have a := (memUniverse s q).mp hs
   simp [tagged,valid,Paired.Duty.start,Sound,Counts.size] at a ⊢
   omega
+
+theorem readyInvoice28 {q : ℕ} {Z : SmallLane.Panel} {V : CountFee}
+    (lo : 3≤q) (hi : q≤28) (cert : ReadyEnd q Z V)
+    (i : Fin 3) (W : Counter) (eq : W 0 = V)
+    (row : ∀ (h j : Bool) (w : Window), tagged q w → ∀ x < (q+1)^2,
+      rowWeight q (Event.width i) w x * (∑ t,contracted 5 gridUnit i q t h j w (x%(q+1)) (x/(q+1)))
+        ≤ collectRow q Z (h || j) w x)
+    (steps : ∀ m < 6, TaggedCount (Event.width i) (6-m) q (W m) (W (m+1))) :
+    TaggedOK q i W (firstPrice V) :=
+  readyInvoiceBy (collectRow q Z) lo hi cert i W eq row steps
+
+/-- The wide panel charges a full coefficient per mask above five lanes.
+    Its certificate therefore uses its own row totals. -/
+def collectRowAt (i : Fin 3) (q : ℕ) (Z : SmallLane.Panel) (off : Bool) (w : Window) (x : ℕ) :=
+  let e := x%(q+1)
+  let l := x/(q+1)
+  if w.k+e+l+2 ≤ q ∧ w.k+w.x+e+l ≤ q then
+    rowWeight q (Event.width i) w x * SmallLane.collectAt i Z w.k e l off
+  else 0
+
+def ReadyEndAt (i : Fin 3) (q : ℕ) (Z : SmallLane.Panel) (V : CountFee) :=
+  ∀ off w, tagged q w → sumTo (collectRowAt i q Z off w) ((q+1)^2) ≤ V off w.k
+
+theorem collectMergedAt {q : ℕ} {Z : SmallLane.Panel} (ok : SmallLane.RowPrices q Z)
+    (i : Fin 3) (h j : Bool) (w : Window) (x : ℕ) :
+    rowWeight q (Event.width i) w x * (∑ t,contracted 5 gridUnit i q t h j w (x%(q+1)) (x/(q+1)))
+      ≤ collectRowAt i q Z (h || j) w x := by
+  unfold collectRowAt
+  dsimp only
+  by_cases hw : w.k+w.x+x%(q+1)+x/(q+1) ≤ q
+  · refine (Nat.mul_le_mul_left _ (SmallLane.combinedAt ok i h j w _ _ hw)).trans ?_
+    split
+    · next hc =>
+      rw [if_pos ⟨hc,hw⟩]
+      exact le_rfl
+    rw [mul_zero];exact Nat.zero_le _
+  have z : rowWeight q (Event.width i) w x=0 := if_neg hw
+  rw [z,zero_mul]
+  exact Nat.zero_le _
+
+theorem readyInvoiceAt {q : ℕ} {Z : SmallLane.Panel} {V : CountFee}
+    (ok : SmallLane.RowPrices q Z) (lo : 3≤q) (hi : q≤28)
+    (i : Fin 3) (cert : ReadyEndAt i q Z V) (W : Counter) (eq : W 0 = V)
+    (steps : ∀ m < 6, TaggedCount (Event.width i) (6-m) q (W m) (W (m+1))) :
+    TaggedOK q i W (firstPrice V) :=
+  readyInvoiceBy (collectRowAt i q Z) lo hi cert i W eq
+    (fun h j w _ x _ => collectMergedAt ok i h j w x) steps
+
+#print axioms readyInvoiceAt
 
 theorem readyInvoice {q : ℕ} {Z : SmallLane.Panel} {V : CountFee} (ok : SmallLane.Prices q Z)
     (lo : 3≤q) (hi : q≤6) (cert : ReadyEnd q Z V)
