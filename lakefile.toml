@@ -8897,6 +8897,7 @@ globs = [
   "Uniform2754LightRootFees",
   "Uniform2754LightRowBound",
   "Uniform2754LightRowTerm",
+  "Uniform2754LightRowTermAt",
   "Uniform2754LightRows",
   "Uniform2754LightRowsBridge",
   "Uniform2754LightShiftCheck",
