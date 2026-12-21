@@ -63,5 +63,37 @@ theorem recordPriceRow_eq (u b q : ℕ) (p : Menu) (w : Window) (n : ℕ) :
   · rfl
 
 #print axioms recordPriceRow_eq
+open Contacts Cover Batch
+open PhysicalSum.ChainRim.Duty.LatePair.Joint
+open Reuse.Later
+
+def recordPrice (u b q : ℕ) (p : Menu) (w : Window) :=
+  ∑ n ∈ range (q+1), recordPriceRow u b q p w n
+
+theorem recordPrice_eq (u b q : ℕ) (p : Menu) (w : Window) :
+    recordPrice u b q p w = slicedPass 5 u b q w false false (P q p) :=
+  sum_congr rfl fun n _ => recordPriceRow_eq u b q p w n
+
+/-- One first transition before the remaining m priced stages. The first
+transition adds no 1000/999 loss. This also covers the root with m = 6. -/
+theorem recordPrice_bound (i : Fin 3) (q b m : ℕ) (p : Menu)
+    (hu : Event.width i ≤ 64) (hq : q ≤ 28)
+    (chainBound : ∀ h v, domain q v →
+      (3999 * 999^m * H q) *
+          slicedRoll 5 (Event.width i) q (fourFast gridUnit i q) m h true v ≤
+        (4000 * 1000^m * rollUnit (Event.width i) q (rowUnit gridUnit q) m) *
+          P q p h true v)
+    (w : Window) (hw : domain q w) :
+    (3999 * 999^m * H q) * slicedPass 5 (Event.width i) b q w false false
+      (walk 5 (Event.width i) q (fourFast gridUnit i q) m) ≤
+    (4000 * 1000^m * rollUnit (Event.width i) q (rowUnit gridUnit q) m) *
+      recordPrice (Event.width i) b q p w := by
+  rw [recordPrice_eq]
+  refine lift_pass ?_ false false w hw
+  intro h v hv
+  rw [walkEq 5 (Event.width i) q (fourFast gridUnit i q) (by decide) hu hq m h true v hv.1]
+  exact chainBound h v hv
+
+#print axioms recordPrice_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
