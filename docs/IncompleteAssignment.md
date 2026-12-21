@@ -762,6 +762,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1ShortAnchor](../src/Uniform2754IncompleteD1ShortAnchor.lean) proves the two-date anchor bound at each of the three widths and load 28. Its `shortChecked` theorem bounds `anchorCost` by the certified class charge divided by 2²⁵⁶. Other loads up to 28 are covered by the unrounded `shortAnchor` formula.
 
+[D1UpperScale](../src/Uniform2754IncompleteD1UpperScale.lean) clears the denominator of the load-28 price exactly when the plan has no additional anchors. [D1UpperMoment](../src/Uniform2754IncompleteD1UpperMoment.lean) uses those integer costs in the moment certificate and verifies the empty plans and price inputs for last date 1 at all three widths.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
