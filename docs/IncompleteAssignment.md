@@ -818,6 +818,8 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 
 [D1ScatterPay](../src/Uniform2754IncompleteD1ScatterPay.lean) preserves the sum of rational payments over a list of destinations, including repeated entries. [D1MaskLookup](../src/Uniform2754IncompleteD1MaskLookup.lean) checks the table separately from its input masses. [D1MaskBatch](../src/Uniform2754IncompleteD1MaskBatch.lean) skips zero-weight moves. [D1MaskApply](../src/Uniform2754IncompleteD1MaskApply.lean) proves the open transition formula and the closing dot product with the rank prices.
 
+[D1RouteSort](../src/Uniform2754IncompleteD1RouteSort.lean) proves a kernel-evaluable insertion sort agrees with the mask sort. [D1RouteAudit](../src/Uniform2754IncompleteD1RouteAudit.lean) checks the routing selectors against the actual split list and verifies the destination of every split. [D1RouteKey](../src/Uniform2754IncompleteD1RouteKey.lean) reduces the number of distinct checks. [D1RouteRun](../src/Uniform2754IncompleteD1RouteRun.lean) applies a verified table to any guarded open row.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
