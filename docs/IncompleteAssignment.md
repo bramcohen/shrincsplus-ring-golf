@@ -504,6 +504,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1Schedule](../src/Uniform2754IncompleteD1Schedule.lean) fills a bill using certified window counts, admissible routes, a normalized tilt and a primary charge for each reachable count. A schedule supplies numerical parameters and route indices.
 
+[D1Invoice](../src/Uniform2754IncompleteD1Invoice.lean) reduces the total to `Covered` for each served cell and `hasPrices` for the catalog. Each cell may use a different schedule. The comparisons with the 2,025 integer targets are still required.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
