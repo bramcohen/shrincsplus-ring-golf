@@ -8152,6 +8152,7 @@ globs = [
   "Uniform2754IncompleteSideSweepDot",
   "Uniform2754IncompleteSideSweepIsolate",
   "Uniform2754IncompleteSideTally",
+  "Uniform2754IncompleteSideTariff",
   "Uniform2754IncompleteSideTotal",
   "Uniform2754IncompleteSideTotals",
   "Uniform2754IncompleteSideUnits",
