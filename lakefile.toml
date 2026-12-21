@@ -8820,6 +8820,7 @@ globs = [
   "Uniform2754LightModeBridge",
   "Uniform2754LightModeMatrix",
   "Uniform2754LightPaidFromCaps",
+  "Uniform2754LightPrefixSum",
   "Uniform2754LightRootFees",
   "Uniform2754LightRows",
   "Uniform2754LightRowsBridge",
