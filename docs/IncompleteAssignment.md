@@ -468,6 +468,8 @@ Run `python3 -B tools/d1_mixed_generate.py OUT` to write the reduced numerical b
 
 [SideFlagPrice](../src/Uniform2754IncompleteSideFlagPrice.lean) compares the integer charges with the rational prices. [SideFlagIndex](../src/Uniform2754IncompleteSideFlagIndex.lean) and [SideFlagGeometry](../src/Uniform2754IncompleteSideFlagGeometry.lean) interpret every successful sweep as a four-state flag table in either orientation. [SideFlagSource](../src/Uniform2754IncompleteSideFlagSource.lean) checks price rounding and digit sums for first intervals. The generated link identifies the packed boundary output with this sum via the snapshot at each power of two.
 
+[SideFlagEdge](../src/Uniform2754IncompleteSideFlagEdge.lean) identifies the initial source charge. [SideFlagRun](../src/Uniform2754IncompleteSideFlagRun.lean) packages a successful replay and its paired integer sum. [SideFlagRoot](../src/Uniform2754IncompleteSideFlagRoot.lean) bounds the initial price by the combined mark and source weights. The optional `--link` output of `tools/incomplete_mixed_batch.py` exposes both runs and their sum. The comparison with the balanced terminal payoff remains open.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.

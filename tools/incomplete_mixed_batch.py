@@ -140,7 +140,7 @@ def link(name, length, age, cap, price):
     n = stop+1
     lines = []
     emit = lines.append
-    emit(f"""import Uniform2754IncompleteSideFlagSource
+    emit(f"""import Uniform2754IncompleteSideFlagRun
 import Uniform2754IncompleteSideFlagFast
 import Uniform2754IncompleteSideFlagDot
 import {name}
@@ -148,7 +148,7 @@ import {name}
 namespace Uniform2754.SideEval.Wide.{name}
 set_option maxRecDepth 100000
 set_option maxHeartbeats 8000000
-set_option exponentiation.threshold 1024
+set_option exponentiation.threshold 1100000
 set_option Elab.async false
 
 def spec : Four.Spec :=
@@ -213,6 +213,10 @@ theorem sources :
   simp only [Four.Spec.sourceSum,Nat.zero_add]
   rfl
 
+def data : Four.Spec.Run spec {gap} :=
+  Four.Spec.Run.ofResult result boundary verified sources plainFits boundaryFits
+
+#print axioms data
 #print axioms sources
 #print axioms snapshots
 #print axioms verified
@@ -226,7 +230,9 @@ end {side}
                 b = "plain" if j < 4 else "boundary"
                 pairs.append(f"flagDot {n} {i%4} {j%4} Left.{a} Right.{b}")
     emit("theorem amount :\n    " + " +\n    ".join(pairs) + " = output := calculated")
-    emit(f"""#print axioms amount
+    emit(f"""theorem totalEq : Left.data.total Right.data = output := amount
+#print axioms totalEq
+#print axioms amount
 end Uniform2754.SideEval.Wide.{name}""")
     return "\n".join(lines)
 
