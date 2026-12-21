@@ -20,11 +20,9 @@ theorem first_row_rat {q : ℕ} {L : Window → ℕ} (src : FirstSource q L) (i 
   have hpos : (0 : ℚ) < (rowUnit gridUnit q : ℕ) := by
     unfold rowUnit gridUnit; positivity
   rw [div_le_div_iff₀ hpos (by positivity)]
-  have h := src i w hw
-  have h' : (((2:ℕ)^144 * ∑ d, fast 5 gridUnit i q d false true w : ℕ) : ℚ) ≤
-      ((L w * rowUnit gridUnit q : ℕ) : ℚ) := by exact_mod_cast h
-  push_cast at h'
-  linarith
+  have h : (∑ d, fast 5 gridUnit i q d false true w) * 2^144 ≤ L w * rowUnit gridUnit q := by
+    rw [mul_comm]; exact src i w hw
+  exact_mod_cast h
 
 theorem first_aggregate_rat {q : ℕ} {L : Window → ℕ} (src : FirstSource q L) (i : Fin 3)
     (S : Finset Window) (hS : ∀ w ∈ S, domain q w) (c : Window → ℚ) (hc : ∀ w ∈ S, 0 ≤ c w) :
