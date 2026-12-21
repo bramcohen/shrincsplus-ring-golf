@@ -88,8 +88,8 @@ theorem consumeDigits_split (B : ℕ) (price : ℕ → ℕ → ℕ) (n m v i : �
   induction n generalizing v i with
   | zero => simp [consumeDigits]
   | succ n ih =>
-    rw [Nat.succ_add, consumeDigits, consumeDigits B price (Nat.succ (n+m)),
-      pow_succ', Nat.mod_mod_of_dvd v (dvd_mul_right B (B^n)),
+    simp only [Nat.succ_add, consumeDigits]
+    rw [pow_succ', Nat.mod_mod_of_dvd v (dvd_mul_right B (B^n)),
       Nat.mod_mul_right_div_self, ← Nat.div_div_eq_div_mul, Nat.add_assoc,
       show i+n.succ = i+1+n by omega, ih]
 
