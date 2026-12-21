@@ -1,11 +1,11 @@
-"""Generate the 6*(q-1) reduced entry totals and one readCount seed.
+"""Generate the reduced entry totals and one readCount seed.
 
     python3 generators/entry_panel.py 7 prices.csv > totals.csv
     python3 generators/entry_panel.py 7 prices.csv --lean > Entry7.lean
     python3 generators/entry_panel.py --check-six
 
 Supply a header k,e,l,off,price and one nonnegative integer price (decimal
-or hex) for every k+e+l <= q-2 and off in {0,1}, including zeroes. Prices
+or hex) for every k+e+l <= q-slots (default slots=2) and off in {0,1}, including zeroes. Prices
 must upper-bound SixEntryPanel.panelPrice. The seed goes to stderr. Both
 the prices and the totals still require Lean certificates.
 """
@@ -17,16 +17,16 @@ import re
 import sys
 
 
-def keys(q):
-    for k in range(q - 1):
-        for l in range(q - 1 - k):
-            for e in range(q - 1 - k - l):
+def keys(q, slots=2):
+    for k in range(q + 1 - slots):
+        for l in range(q + 1 - slots - k):
+            for e in range(q + 1 - slots - k - l):
                 for off in range(2):
                     yield k, e, l, off
 
 
-def read_prices(q, stream):
-    missing = set(keys(q))
+def read_prices(q, stream, slots=2):
+    missing = set(keys(q, slots))
     prices = {}
     reader = csv.reader(stream)
     if next(reader, None) != ["k", "e", "l", "off", "price"]:
@@ -64,13 +64,13 @@ def coefficients(n, y):
     return poly
 
 
-def totals(q, prices):
-    for k in range(q - 1):
+def totals(q, prices, slots=2):
+    for k in range(q + 1 - slots):
         n = q - k
-        for y in range(3):
+        for y in range(min(2, n) + 1):
             sums = [0, 0]
             for (e, l), c in coefficients(n, y).items():
-                if e + l > n - 2:
+                if e + l > n - slots:
                     continue
                 weight = c * 4096 ** (q - e - l) * 23120 ** (n - e - l)
                 for off in range(2):
@@ -176,15 +176,19 @@ def main():
     parser.add_argument("prices", nargs="?", type=Path)
     parser.add_argument("--check-six", action="store_true")
     parser.add_argument("--lean", action="store_true", help="emit a Lean SeedSlice module")
+    parser.add_argument("--slots", type=int, choices=(0, 1, 2), default=2,
+                        help="minimum remaining row budget, default 2")
     args = parser.parse_args()
+    if args.lean and args.slots != 2:
+        parser.error("SeedSlice covers slots=2 only. Omit --lean for other cutoffs.")
     if args.check_six:
         check_six()
         return
     if args.q is None or args.prices is None:
         parser.error("supply q and prices.csv or --check-six")
     with args.prices.open(newline="", encoding="utf-8") as stream:
-        prices = read_prices(args.q, stream)
-    rows = list(totals(args.q, prices))
+        prices = read_prices(args.q, stream, args.slots)
+    rows = list(totals(args.q, prices, args.slots))
     word = seed(rows)
     if args.lean:
         emit_lean(args.q, prices, word)
