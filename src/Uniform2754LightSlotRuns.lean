@@ -40,6 +40,7 @@ theorem encode_blocks (B L M : ℕ) (hL : 0 < L) (a : ℕ → ℕ → ℕ) :
       unfold encode
       refine sum_congr rfl fun i hi => ?_
       have h := mem_range.mp hi
+      change a ((L*M+i)/L) ((L*M+i)%L) * B^i = a M i * B^i
       rw [Nat.add_comm (L*M) i, Nat.add_mul_div_left _ _ hL, Nat.div_eq_of_lt h,
         Nat.zero_add, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt h]
     rw [Nat.mul_succ, encode_split B (L*M) L, last, ← ih]
@@ -60,7 +61,8 @@ theorem runs_encode (M : ℕ) (a : ℕ → ℕ → ℕ) (f : ℕ → ℕ)
       encode ((2^352)^81) M (fun m => encode (2^352) 81 (a m)) := by
     rw [show (2:ℕ)^(81*352) = (2^352)^81 by rw [← pow_mul, Nat.mul_comm 81 352]]
     unfold encode
-    exact sum_congr rfl fun m hm => by rw [h m (mem_range.mp hm)]
+    exact sum_congr rfl fun m hm =>
+      congrArg (fun x => x * ((2^352)^81)^m) (h m (mem_range.mp hm))
   rw [eq, encode_blocks (2^352) 81 M (by decide) a]
   unfold encode
   exact sum_congr rfl fun i hi => by rw [runDigits, if_pos (mem_range.mp hi)]
