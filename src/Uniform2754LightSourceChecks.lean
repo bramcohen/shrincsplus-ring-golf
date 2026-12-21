@@ -181,6 +181,27 @@ each component. The menu weights are applied after taking maxima. -/
 def tailPeak (u b q : ℕ) (next : Menu) (h : Bool) (w : Window) (n : ℕ) (i : ℕ × ℕ) :=
   (range (n+1)).sup fun e => tailPart u b q next h w n e i
 
+theorem stage_with_cuts (u b q : ℕ) (p next : Menu) (digit : ℕ → ℕ → ℕ)
+    (coeff : Window → ℕ → ℕ → ℕ) (hd : 4096 ∣ den u b)
+    (mat : MatrixSource u b q next digit) (prof : ProfileSource u b q coeff)
+    (cut : Window → ℕ) (small : ∀ w, domain q w → cut w ≤ min 8 q)
+    (kept : ∀ h w, domain q w →
+      1999 * ((den u b / 4096)^q * (∑ n ∈ range (cut w + 1), ∑ e ∈ range (n+1),
+        matrixCharge q next digit w h n e * coeff w n e)) ≤
+          2^32 * S^(w.x+w.y) * (2000 * budget u b q p h w))
+    (tail : ∀ h w, domain q w →
+      2000 * packedSpill q (cut w) (Paired.Duty.RefinedGate.ArrivalExpansion.groups w u b q)
+        (groupedCap (fun _ => range 6 ×ˢ range 4) (tailMenu u b q next w)
+          (tailPeak u b q next h w)) ≤ S^(w.x+w.y) * budget u b q p h w) :
+    Stage u b q p next := by
+  intro h w hw
+  refine stage_window_at u b q (cut w) (small w hw) p next h w hw hd (tailPeak u b q next h w) ?_
+    (kept_of_matrix_at u b q (cut w) (small w hw) p next digit coeff hd mat prof h w hw (kept h w hw)) (tail h w hw)
+  intro n _ _ e he i _
+  unfold tailPeak
+  exact Finset.le_sup (f := fun j => tailPart u b q next h w n j i)
+    (mem_range.mpr (Nat.lt_succ_of_le he))
+
 theorem stage_of_matrix_profile (u b q : ℕ) (p next : Menu) (digit : ℕ → ℕ → ℕ)
     (coeff : Window → ℕ → ℕ → ℕ) (hd : 4096 ∣ den u b)
     (mat : MatrixSource u b q next digit) (prof : ProfileSource u b q coeff)
@@ -192,14 +213,9 @@ theorem stage_of_matrix_profile (u b q : ℕ) (p next : Menu) (digit : ℕ → �
       2000 * packedSpill q (min 8 q) (Paired.Duty.RefinedGate.ArrivalExpansion.groups w u b q)
         (groupedCap (fun _ => range 6 ×ˢ range 4) (tailMenu u b q next w)
           (tailPeak u b q next h w)) ≤ S^(w.x+w.y) * budget u b q p h w) :
-    Stage u b q p next := by
-  intro h w hw
-  refine stage_window u b q p next h w hw hd (tailPeak u b q next h w) ?_
-    (kept_of_matrix u b q p next digit coeff hd mat prof h w hw (kept h w hw)) (tail h w hw)
-  intro n _ _ e he i _
-  unfold tailPeak
-  exact Finset.le_sup (f := fun j => tailPart u b q next h w n j i)
-    (mem_range.mpr (Nat.lt_succ_of_le he))
+    Stage u b q p next :=
+  stage_with_cuts u b q p next digit coeff hd mat prof (fun _ => min 8 q)
+    (fun _ _ => le_rfl) kept tail
 
 #print axioms stage_of_matrix_profile
 
