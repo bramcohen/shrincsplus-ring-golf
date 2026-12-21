@@ -1,4 +1,6 @@
 import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.GCongr
 /-!
 UNTESTED (not built by the author).
 
