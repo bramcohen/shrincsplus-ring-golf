@@ -198,6 +198,45 @@ theorem readyInvoice28 {q : ℕ} {Z : SmallLane.Panel} {V : CountFee}
     TaggedOK q i W (firstPrice V) :=
   readyInvoiceBy (collectRow q Z) lo hi cert i W eq row steps
 
+/-- A one-slot invoice keeps D = 1 in the last positive-budget row.
+    The two-slot invoice below is still available for smaller loads. -/
+def collectRowFrom (slots : ℕ) (i : Fin 3) (q : ℕ) (Z : SmallLane.Panel) (off : Bool) (w : Window) (x : ℕ) :=
+  let e := x%(q+1)
+  let l := x/(q+1)
+  if w.k+e+l+slots ≤ q ∧ w.k+w.x+e+l ≤ q then
+    rowWeight q (Event.width i) w x * SmallLane.collectAt i Z w.k e l off
+  else 0
+
+def ReadyEndFrom (slots : ℕ) (i : Fin 3) (q : ℕ) (Z : SmallLane.Panel) (V : CountFee) :=
+  ∀ off w, tagged q w → sumTo (collectRowFrom slots i q Z off w) ((q+1)^2) ≤ V off w.k
+
+theorem collectMergedFrom {slots q : ℕ} {Z : SmallLane.Panel} (ok : SmallLane.RowPricesAt slots q Z)
+    (i : Fin 3) (h j : Bool) (w : Window) (x : ℕ) :
+    rowWeight q (Event.width i) w x * (∑ t,contracted 5 gridUnit i q t h j w (x%(q+1)) (x/(q+1)))
+      ≤ collectRowFrom slots i q Z (h || j) w x := by
+  unfold collectRowFrom
+  dsimp only
+  by_cases hw : w.k+w.x+x%(q+1)+x/(q+1) ≤ q
+  · refine (Nat.mul_le_mul_left _ (SmallLane.combinedFrom ok i h j w _ _ hw)).trans ?_
+    split
+    · next hc =>
+      rw [if_pos ⟨hc,hw⟩]
+      exact le_rfl
+    rw [mul_zero];exact Nat.zero_le _
+  have z : rowWeight q (Event.width i) w x=0 := if_neg hw
+  rw [z,zero_mul]
+  exact Nat.zero_le _
+
+theorem readyInvoiceFrom {slots q : ℕ} {Z : SmallLane.Panel} {V : CountFee}
+    (ok : SmallLane.RowPricesAt slots q Z) (lo : 3≤q) (hi : q≤28)
+    (i : Fin 3) (cert : ReadyEndFrom slots i q Z V) (W : Counter) (eq : W 0 = V)
+    (steps : ∀ m < 6, TaggedCount (Event.width i) (6-m) q (W m) (W (m+1))) :
+    TaggedOK q i W (firstPrice V) :=
+  readyInvoiceBy (collectRowFrom slots i q Z) lo hi cert i W eq
+    (fun h j w _ x _ => collectMergedFrom ok i h j w x) steps
+
+#print axioms readyInvoiceFrom
+
 /-- The wide panel charges a full coefficient per mask above five lanes.
     Its certificate therefore uses its own row totals. -/
 def collectRowAt (i : Fin 3) (q : ℕ) (Z : SmallLane.Panel) (off : Bool) (w : Window) (x : ℕ) :=
