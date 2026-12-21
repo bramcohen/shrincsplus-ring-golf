@@ -2,7 +2,7 @@ import Uniform2754LightSlotGridDot
 import Uniform2754LightCostSwap
 
 /-! UNTESTED. Account for arrivals above the packed cutoff separately.
-Each of the eight omitted rows uses its own bound on the contracted weight,
+Each omitted row uses its own bound on the contracted weight,
 including the normalization powers and the occupancy check. -/
 namespace Uniform2754.LightSlotTail
 open Finset Uniform2754.LightCost Uniform2754.LightSlotGrid
@@ -10,6 +10,54 @@ open Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.RefinedGate.ArrivalE
 open Short2755.Primary.RootGame.Alias29.Reentry.Paired (Window)
 open Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse (incomingWord incomingWord_expansion)
 set_option maxHeartbeats 1400000
+
+def weightAt (q D R : ℕ) (w : Window) (W : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ)
+    (F : ℕ → ℕ → ℕ → ℕ → ℕ) (n e : ℕ) :=
+  if w.k+w.x+n ≤ q then
+    D^(q-n) * R^(q-(w.k+n)) * eWeight w.k n W (F n) e
+  else 0
+
+def billAt (q u b D R : ℕ) (w : Window) (W : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ)
+    (F : ℕ → ℕ → ℕ → ℕ → ℕ) (n : ℕ) :=
+  costN D R q w.k w.x n (incomingWord u b q w) W (F n)
+
+theorem billAt_eq (q u b D R : ℕ) (w : Window) (W : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ)
+    (F : ℕ → ℕ → ℕ → ℕ → ℕ) (hc : slotCount (groups w u b q) ≤ q)
+    (n : ℕ) (hn : n ≤ q) :
+    billAt q u b D R w W F n =
+      ∑ e ∈ range (n+1), table (rates (groups w u b q)) n e * weightAt q D R w W F n e := by
+  rw [billAt, costN_by_e, sumTo_eq_range]
+  by_cases h : w.k+w.x+n ≤ q
+  · rw [if_pos h, mul_sum]
+    refine sum_congr rfl fun e he => ?_
+    change D^(q-n) * R^(q-(w.k+n)) *
+      (incomingWord u b q w (e+(q+1)*(n-e)) * eWeight w.k n W (F n) e) =
+      table (rates (groups w u b q)) n e * weightAt q D R w W F n e
+    rw [weightAt, if_pos h, table_entry q _ hc n hn e (Nat.le_of_lt_succ (mem_range.mp he)),
+      entry, incomingWord_expansion, mul_left_comm]
+  · simp [h, weightAt]
+
+def spillAt (q cut : ℕ) (xs : Rates) (cap : ℕ → ℕ) :=
+  ∑ j ∈ range (q-cut), rowMass xs (cut+1+j) * cap (cut+1+j)
+
+theorem full_le_at (q cut u b D R : ℕ) (hcut : cut ≤ q)
+    (w : Window) (W : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (F : ℕ → ℕ → ℕ → ℕ → ℕ)
+    (hc : slotCount (groups w u b q) ≤ q) (cap : ℕ → ℕ)
+    (hcap : ∀ n, cut+1 ≤ n → n ≤ q → ∀ e ≤ n, weightAt q D R w W F n e ≤ cap n) :
+    (∑ n ∈ range (q+1), billAt q u b D R w W F n) ≤
+      (∑ n ∈ range (cut+1), billAt q u b D R w W F n) + spillAt q cut (rates (groups w u b q)) cap := by
+  rw [show q+1 = cut+1+(q-cut) by omega, sum_range_add, spillAt]
+  refine Nat.add_le_add le_rfl (sum_le_sum fun j hj => ?_)
+  have hj' := mem_range.mp hj
+  let n := cut+1+j
+  have hn : n ≤ q := by unfold n; omega
+  change billAt q u b D R w W F n ≤ rowMass (rates (groups w u b q)) n * cap n
+  rw [billAt_eq q u b D R w W F hc n hn, rowMass, sum_mul]
+  exact sum_le_sum fun e he => Nat.mul_le_mul_left _
+    (hcap n (by unfold n; omega) hn e (Nat.le_of_lt_succ (mem_range.mp he)))
+
+#print axioms billAt_eq
+#print axioms full_le_at
 
 def weight (D R : ℕ) (w : Window) (W : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ)
     (F : ℕ → ℕ → ℕ → ℕ → ℕ) (n e : ℕ) :=
@@ -26,13 +74,7 @@ theorem bill_eq (u b D R : ℕ) (w : Window) (W : ℕ → ℕ → ℕ → ℕ �
     (n : ℕ) (hn : n ≤ 16) :
     bill u b D R w W F n =
       ∑ e ∈ range (n+1), table (rates (groups w u b 16)) n e * weight D R w W F n e := by
-  rw [bill, costN_by_e, sumTo_eq_range]
-  by_cases h : w.k+w.x+n ≤ 16
-  · rw [if_pos h, mul_sum]
-    refine sum_congr rfl fun e he => ?_
-    rw [weight, if_pos h, table_entry 16 _ hc n hn e (Nat.le_of_lt_succ (mem_range.mp he)),
-      entry, incomingWord_expansion, mul_left_comm]
-  · simp [h, weight]
+  exact billAt_eq 16 u b D R w W F hc n hn
 
 def spill (xs : Rates) (cap : ℕ → ℕ) :=
   ∑ j ∈ range 8, rowMass xs (9+j) * cap (9+j)
@@ -43,12 +85,7 @@ theorem full_le (u b D R : ℕ) (w : Window) (W : ℕ → ℕ → ℕ → ℕ �
     (hcap : ∀ n, 9 ≤ n → n ≤ 16 → ∀ e ≤ n, weight D R w W F n e ≤ cap n) :
     (∑ n ∈ range 17, bill u b D R w W F n) ≤
       (∑ n ∈ range 9, bill u b D R w W F n) + spill (rates (groups w u b 16)) cap := by
-  rw [show (17:ℕ) = 9+8 from rfl, sum_range_add, spill]
-  refine Nat.add_le_add le_rfl (sum_le_sum fun j hj => ?_)
-  have hj' := mem_range.mp hj
-  rw [bill_eq u b D R w W F hc (9+j) (by omega), rowMass, sum_mul]
-  exact sum_le_sum fun e he => Nat.mul_le_mul_left _
-    (hcap (9+j) (by omega) (by omega) e (Nat.le_of_lt_succ (mem_range.mp he)))
+  exact full_le_at 16 8 u b D R (by decide) w W F hc cap hcap
 
 #print axioms bill_eq
 #print axioms full_le
