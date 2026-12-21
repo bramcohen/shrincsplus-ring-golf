@@ -8919,6 +8919,7 @@ globs = [
   "Uniform2754OrderedDebitLedger",
   "Uniform2754OrderedDisjoint",
   "Uniform2754OrderedDominance",
+  "Uniform2754OrderedEarlyPins",
   "Uniform2754OrderedEndTicksFloor",
   "Uniform2754OrderedEndpointPriced",
   "Uniform2754OrderedExtensionMenu",
