@@ -68,5 +68,54 @@ theorem evalLanes_transpose (b A : ℕ) (cold hot quiet : ℕ → ℕ → ℕ)
     rw [if_neg (show ¬ (t ≤ A ∧ i+A ≤ b ∧ j ≤ b-(i+t)) by omega), mul_zero]
 
 #print axioms evalLanes_transpose
+/-- After enforcing the support triangle, only the original p limit
+remains in the hot sum. -/
+def triangleKernel (A : ℕ) (hot quiet : ℕ → ℕ → ℕ)
+    (fee : ℕ → ℕ → Bool → ℕ → ℕ → ℕ) (i j : ℕ) :=
+  ∑ t ∈ range (min A (25-i)+1), ∑ k ∈ range (A-t+1),
+    (hot t k * fee (i+t) t false (j+k) k + quiet t k * fee (i+t) t true (j+k) k)
+
+theorem hotKernel_triangle (b A : ℕ) (hot quiet : ℕ → ℕ → ℕ)
+    (fee : ℕ → ℕ → Bool → ℕ → ℕ → ℕ)
+    (support : ∀ t k, t ≤ 25 → A < t+k → hot t k = 0 ∧ quiet t k = 0)
+    (i j : ℕ) (hi : i ≤ 25) (hij : i+j+A ≤ b) :
+    hotKernel b A hot quiet fee i j = triangleKernel A hot quiet fee i j := by
+  unfold hotKernel triangleKernel
+  rw [extendLaneSum (min A (25-i)) (min 25 b-i) (by omega)]
+  refine sum_congr rfl fun t ht => ?_
+  have ht' := mem_range.mp ht
+  by_cases h : t ≤ A
+  · rw [if_pos (show t ≤ A ∧ i+A ≤ b ∧ j ≤ b-(i+t) by omega),
+        if_pos (show t ≤ min A (25-i) by omega)]
+    symm
+    refine sum_subset (range_mono (by omega)) ?_
+    intro k _ hk
+    rw [mem_range] at hk
+    obtain ⟨hh, hq⟩ := support t k (by omega) (by omega)
+    rw [hh, hq, zero_mul, zero_mul, add_zero]
+  · rw [if_neg (show ¬ (t ≤ A ∧ i+A ≤ b ∧ j ≤ b-(i+t)) by omega),
+        if_neg (show ¬ t ≤ min A (25-i) by omega)]
+
+theorem evalLanes_triangle (b A : ℕ) (cold hot quiet : ℕ → ℕ → ℕ)
+    (fee : ℕ → ℕ → Bool → ℕ → ℕ → ℕ) (ha : A ≤ b)
+    (outside : ∀ i j, i ≤ 25 → b-A < i+j → cold i j = 0)
+    (support : ∀ t k, t ≤ 25 → A < t+k → hot t k = 0 ∧ quiet t k = 0) :
+    evalLanes b A cold hot quiet fee =
+      ∑ i ∈ range (min 25 (b-A)+1), ∑ j ∈ range (b-A-i+1),
+        cold i j * triangleKernel A hot quiet fee i j := by
+  rw [evalLanes_transpose, extendLaneSum (min 25 (b-A)) (min 25 b) (by omega)]
+  refine sum_congr rfl fun i hi => ?_
+  have hi' := mem_range.mp hi
+  by_cases ok : i ≤ min 25 (b-A)
+  · rw [if_pos ok, extendLaneSum (b-A-i) b (by omega)]
+    refine sum_congr rfl fun j _ => ?_
+    by_cases hj : j ≤ b-A-i
+    · rw [if_pos hj, hotKernel_triangle b A hot quiet fee support i j (by omega) (by omega)]
+    · rw [if_neg hj, outside i j (by omega) (by omega), zero_mul]
+  · rw [if_neg ok]
+    refine sum_eq_zero fun j _ => ?_
+    rw [outside i j (by omega) (by omega), zero_mul]
+
+#print axioms evalLanes_triangle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
