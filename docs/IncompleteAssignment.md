@@ -810,6 +810,8 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 
 [D1FifthTable](../src/Uniform2754IncompleteD1FifthTable.lean) verifies that the zero-count entry vanishes at every width. [D1FifthBank](../src/Uniform2754IncompleteD1FifthBank.lean) supplies the single-height moment audits for all 75 date 5 rows. The generator `tools/d1_single_moments.py` also checks these rows.
 
+[D1FifthValue](../src/Uniform2754IncompleteD1FifthValue.lean) prices the two remaining steps at a common denominator of 2²⁰². [D1FifthCollect](../src/Uniform2754IncompleteD1FifthCollect.lean) groups the pair and idle paths by final count. [D1FifthAnchor](../src/Uniform2754IncompleteD1FifthAnchor.lean) and [D1FifthBounds](../src/Uniform2754IncompleteD1FifthBounds.lean) bound the anchor for every count through 28 and prove the moment inequalities under the single-height profile identity.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
