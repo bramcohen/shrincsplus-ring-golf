@@ -8861,6 +8861,7 @@ globs = [
   "Uniform2754LightBackwardScaled",
   "Uniform2754LightBroad",
   "Uniform2754LightBroadMatrix",
+  "Uniform2754LightContractedGroup",
   "Uniform2754LightCost",
   "Uniform2754LightCostBridge",
   "Uniform2754LightCostFactor",
