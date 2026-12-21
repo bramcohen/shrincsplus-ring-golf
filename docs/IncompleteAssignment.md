@@ -339,6 +339,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [SideStates](../src/Uniform2754IncompleteSideStates.lean) extends the backward scan to a terminal price and transition charges indexed by an extra state. Any transition that preserves pointwise inequalities can use this bound. The [state test](../tools/incomplete_side_states_check.py) compares the forward and backward sums across both sides for 300 flag and 300 degree examples.
 
+[SideTotal](../src/Uniform2754IncompleteSideTotal.lean) proves that the scalar sum uses the same replay on both sides after reflection. The first side uses gap L−1 and the second uses gap L. [SideChoice](../src/Uniform2754IncompleteSideChoice.lean) gives `Backward.scalarEntries`, which takes integer transition charges per side and start, plus one comparison of the sum of paired charges. These checks suffice for the scalar branch of `StartChoice`.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
