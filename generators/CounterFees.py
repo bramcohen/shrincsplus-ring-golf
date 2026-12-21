@@ -25,7 +25,8 @@ def encode(f):
     a = 0
     for h in (0, 1):
         for k, v in enumerate(f[h]):
-            t = max(v.bit_length() - 35, 0)
+            # SixCounter.compress keeps 34 significant bits plus a carry bit.
+            t = max(v.bit_length() - 34, 0)
             if t >= 8192 or v != (v >> t) << t:
                 raise ValueError("fee does not fit the 35+13 bit readCount field")
             a += ((t << 35) + (v >> t)) << (48 * (2 * k + h))
@@ -221,7 +222,7 @@ def ru(v, bits):
     return ((v + (1 << d) - 1) >> d) << d
 
 
-def step(u, b, q, f, exact=False, bits=35):
+def step(u, b, q, f, exact=False, bits=34):
     # At b >= 2 every width uses the middle alphabet and all four positions.
     a, c = (u, 1) if b == 1 else (16, 2)
     den = denominator(u, b)
@@ -245,7 +246,7 @@ def step(u, b, q, f, exact=False, bits=35):
     return out, chosen
 
 
-def roll(u, q, f, exact=False, bits=35):
+def roll(u, q, f, exact=False, bits=34):
     rows = [f]
     picks = []
     for b in range(6, 0, -1):
