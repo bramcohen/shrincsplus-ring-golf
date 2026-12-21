@@ -736,6 +736,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1RankCache](../src/Uniform2754IncompleteD1RankCache.lean) checks every field in a packed search table. The lookup computes the original function on misses, so correctness is independent of the pattern generator. [D1RankCachedCount](../src/Uniform2754IncompleteD1RankCachedCount.lean) uses 1,348 checked products to compute the inclusion-exclusion sum. Regenerate the tables with `python3 tools/d1_rank_cache.py --write`.
 
+[D1SplitShift](../src/Uniform2754IncompleteD1SplitShift.lean) separates the selected active lanes from the anonymous survivors. [D1SplitChannels](../src/Uniform2754IncompleteD1SplitChannels.lean) sums the strict binomial transfer for each selection and keeps the term where all anonymous lanes survive separate.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
