@@ -55,4 +55,57 @@ theorem conv_incoming (M m u b : ℕ) (hm : m < M) (ws : ℕ → Window)
   exact dot_incoming u b (ws m) c size
 
 #print axioms conv_incoming
+
+private theorem table_le_mass (xs : Rates) (n e : ℕ) : table xs n e ≤ mass xs := by
+  induction xs generalizing n e with
+  | nil =>
+    simp only [table, mass]
+    split <;> decide
+  | cons x xs ih =>
+    obtain ⟨a,b⟩ := x
+    simp only [table, nextTable, mass]
+    rw [Nat.add_right_comm (mass xs)]
+    refine Nat.add_le_add (Nat.add_le_add (ih n e) (Nat.mul_le_mul_left _ ?_))
+      (Nat.mul_le_mul_left _ ?_)
+    · split
+      · exact ih _ _
+      · exact Nat.zero_le _
+    · split
+      · exact ih _ _
+      · exact Nat.zero_le _
+
+theorem lanes_le_mass (xs : Rates) (i : ℕ) : lanes xs i ≤ mass xs := by
+  unfold lanes
+  split
+  · exact table_le_mass xs _ _
+  · exact Nat.zero_le _
+
+/-- Bound every convolution digit, including those between selected profiles.
+Only the sum of the 81 contracted coefficients and a uniform bound on
+the arrival mass are needed. -/
+theorem conv_le_mass (M A : ℕ) (xs : ℕ → Rates) (c : ℕ → ℕ)
+    (hc : ∀ i, 81 ≤ i → c i = 0) (ha : ∀ m < M, mass (xs m) ≤ A) (r : ℕ) :
+    conv c (runDigits M (fun m => lanes (xs m))) r ≤ (∑ i ∈ range 81, c i) * A := by
+  have bound (j : ℕ) : runDigits M (fun m => lanes (xs m)) j ≤ A := by
+    unfold runDigits
+    split
+    · exact (lanes_le_mass _ _).trans (ha (j/81) (by omega))
+    · exact Nat.zero_le _
+  have support : (∑ i ∈ range (r+1), c i) ≤ ∑ i ∈ range 81, c i := by
+    rcases le_total (r+1) 81 with small | large
+    · exact sum_le_sum_of_subset_of_nonneg (range_mono small) (fun _ _ _ => Nat.zero_le _)
+    · exact (sum_subset (f := c) (range_mono large) (fun i _ hi =>
+        hc i (by simpa using hi))).symm.le
+  rw [conv, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+  refine le_trans ?_ (Nat.mul_le_mul_right A support)
+  rw [sum_mul]
+  exact sum_le_sum fun i _ => Nat.mul_le_mul_left (c i) (bound (r-i))
+
+theorem conv_no_carry (M A B : ℕ) (xs : ℕ → Rates) (c : ℕ → ℕ)
+    (hc : ∀ i, 81 ≤ i → c i = 0) (ha : ∀ m < M, mass (xs m) ≤ A)
+    (budget : (∑ i ∈ range 81, c i) * A < B) :
+    ∀ r, conv c (runDigits M (fun m => lanes (xs m))) r < B :=
+  fun r => (conv_le_mass M A xs c hc ha r).trans_lt budget
+
+#print axioms conv_no_carry
 end Uniform2754.LightSlotGrid
