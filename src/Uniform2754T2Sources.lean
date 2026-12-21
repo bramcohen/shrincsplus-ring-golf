@@ -230,3 +230,94 @@ theorem chain {q a b : ℕ} {i : Fin 3} {p : ℕ → Menu}
 end Sources
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
+open Finset Contacts Cover Batch Paths
+open Reentry.Partial Reentry.Partial.Flex Paired
+open PhysicalSum.ChainRim.PackedRow
+open PhysicalSum.ChainRim.Duty.LatePair.Joint
+open scoped Classical
+noncomputable section
+namespace Sources
+
+/-- Integer menu factors use the same grid as the direct tables. -/
+def choiceFactor (j r : ℕ) : ℚ :=
+  (MenuDP.roundUp 1 (min j r) r : ℚ) / MenuDP.precision
+
+def splitFactor (m : ℕ) : ℚ :=
+  1 / (m.factorial : ℚ) + if m < 3 then 0 else 1 / (MenuDP.precision : ℚ)^m
+
+theorem splitFactor_bound (m : ℕ) :
+    (MenuDP.roundUp m 1 m.factorial : ℚ) / (MenuDP.precision : ℚ)^m ≤ splitFactor m := by
+  unfold splitFactor
+  split
+  · rename_i h
+    interval_cases m <;> decide +kernel
+  · exact MenuDP.capRound m 1 _ (Nat.factorial_pos m)
+
+def feeDen (q : ℕ) := PhysicalSum.ChainRim.Duty.LatePair.Joint.common (2^500) q
+
+/-- The numerator before topDiv, with due cardinality r. -/
+def unrounded (q : ℕ) (d : Fin 4) (m : Mask) (r b s A p t : ℕ)
+    (bit : Bool) (D k : ℕ) :=
+  if r=0 then directTable (2^500) q d m s b A p t bit D k
+  else directTableG r (2^500) q d m s b A p t bit D k
+
+/-- One grid tick on every positive entry, in units of 1/(R * feeDen q). -/
+def feeUpper (R q : ℕ) (d : Fin 4) (m : Mask) (r b s A p t : ℕ)
+    (bit : Bool) (D k : ℕ) :=
+  let v := unrounded q d m r b s A p t bit D k
+  v * R + if v = 0 then 0 else feeDen q
+
+theorem chosenFees_le (R q : ℕ) (d : Fin 4) (m : Mask) (r b s A p t : ℕ)
+    (bit : Bool) (D k : ℕ) :
+    chosenFees R q d m r b s A p t bit D k * feeDen q ≤
+      feeUpper R q d m r b s A p t bit D k := by
+  have aux (v c : ℕ) : topDiv v R c * c ≤ v * R + if v = 0 then 0 else c := by
+    unfold topDiv
+    split
+    · rename_i h
+      subst v
+      simp only [zero_mul, zero_add]
+      by_cases z : c = 0
+      · simp [z]
+      rw [Nat.div_eq_of_lt (by omega : c-1 < c), zero_mul]
+    · exact (Nat.div_mul_le_self _ _).trans (Nat.sub_le _ _)
+  unfold feeUpper unrounded chosenFees
+  split <;> exact aux _ _
+
+/-- All splitLanes terms through min 25 (q-z.k), including p > 8. -/
+def cachedUpper (R q : ℕ) (d : Fin 4) (z : Window) (s : ℕ) (m : Mask) (r : ℕ) :=
+  WideFinal.splitLanes q d z 0 0 (q-z.k) z.x (feeUpper R q d m r (q-z.k) s z.x)
+
+theorem cached_le (R q : ℕ) (d : Fin 4) (z : Window) (s : ℕ) (m : Mask) (r : ℕ) :
+    WideFinal.cached R q d z s m r * feeDen q ≤ cachedUpper R q d z s m r := by
+  unfold WideFinal.cached cachedUpper WideFinal.splitLanes
+  simp only [sum_mul, mul_assoc, add_mul]
+  refine sum_le_sum fun p _ => sum_le_sum fun t _ =>
+    sum_le_sum fun D _ => sum_le_sum fun k _ => ?_
+  exact Nat.mul_le_mul_left _ (Nat.add_le_add
+    (Nat.mul_le_mul_left _ (chosenFees_le ..)) (Nat.mul_le_mul_left _ (chosenFees_le ..)))
+
+/-- Numerator of the per-r row in the terminal generator, before multiplying
+    by the arrival digit. The denominator is vDen. Both flags use all eligible
+    rows. The first-payment case uses inc = false and fst = true. -/
+def V_r (R : ℕ) (i : Fin 3) (q : ℕ) (inc fst : Bool) (w : Window) (E L r : ℕ) :=
+  let H := fun t : Bool => if t then L else E
+  let z := WideFinal.advance w E L
+  ∑ d : Fin 4, ∑ s ∈ range (populationSize w.k H+1),
+    ∑ m ∈ (Paired.Duty.selected d inc fst).filter (fun m => (Partial.due inc d m).card = r),
+      WideFinal.weight 5 (Event.width i) w.k H q (q-z.k) (E+L) s (Partial.due inc d m) m *
+        cachedUpper R q d z s m r
+
+def vDen (R q : ℕ) (w : Window) (E L : ℕ) :=
+  4096^(E+L) * 8 * 23120^(w.k+E+L+1) * R * feeDen q
+
+/-- The generator may round upwards at every positive arithmetic operation. -/
+def CoversV (R : ℕ) (i : Fin 3) (q : ℕ) (inc fst : Bool) (w : Window)
+    (E L r : ℕ) (v : ℚ) : Prop :=
+  (V_r R i q inc fst w E L r : ℚ) ≤ v * (vDen R q w E L : ℚ)
+
+end Sources
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
