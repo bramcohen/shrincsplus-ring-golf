@@ -166,6 +166,51 @@ theorem root_le_coarseValue {β : Type} [DecidableEq β] (H : Finset β)
     positivity
   exact List.sum_le_sum fun k h => mul_le_mul_of_nonneg_left (coverStart k (hk k h)).2 (ha k)
 
+/-- A finite cover of a class is a proof witness. The numerical check
+does not need to evaluate the maximum on its individual members. -/
+def envelope (xs : List State) (f : State → ℚ) : ℚ :=
+  xs.foldr (fun s b => max (f s) b) 0
+
+theorem envelope_le (xs : List State) (f : State → ℚ) (b : ℚ) (hb : 0 ≤ b)
+    (all : ∀ s ∈ xs, f s ≤ b) : envelope xs f ≤ b := by
+  induction xs with
+  | nil => exact hb
+  | cons s xs ih =>
+    exact max_le (all s (by simp)) (ih fun y h => all y (List.mem_cons_of_mem _ h))
+
+theorem envelope_nn (xs : List State) (f : State → ℚ) : 0 ≤ envelope xs f := by
+  induction xs with
+  | nil => exact le_rfl
+  | cons s xs ih => exact ih.trans (le_max_right (f s) _)
+
+theorem le_envelope {s : State} {xs : List State} (h : s ∈ xs) (f : State → ℚ) :
+    f s ≤ envelope xs f := by
+  induction xs with
+  | nil => simp at h
+  | cons x xs ih =>
+    rcases List.mem_cons.mp h with rfl | hs
+    · exact le_max_left _ (envelope xs f)
+    · exact (ih hs).trans (le_max_right (f x) _)
+
+/-- Turn a row of class-weight bounds into the local premise of coarseValue_push. -/
+theorem envelope_step {β : Type} [DecidableEq β] (H : Finset β)
+    (price : Price) (r : Row) (t : ℕ) (xs : List State) (ys : β → List State)
+    (classify : State → β) (f : State → ℚ) (W : β → ℚ)
+    (hw : ∀ h ∈ H, 0 ≤ W h)
+    (covered : ∀ s ∈ xs, ∀ d ∈ expand r t s,
+      let y := target r t (s.reset r t) d.1 d.2
+      classify y ∈ H ∧ y ∈ ys (classify y))
+    (bound : ∀ s ∈ xs, ∀ h ∈ H, classWeight price r t s classify h ≤ W h) :
+    envelope xs (step price r t f) ≤ ∑ h ∈ H, W h * envelope (ys h) f := by
+  refine envelope_le _ _ _ (sum_nonneg fun h hh => mul_nonneg (hw h hh) (envelope_nn _ _)) ?_
+  intro s hs
+  refine step_le_classWeight H price r t s classify f (fun h => envelope (ys h) f) W
+    (fun _ _ => envelope_nn _ _) ?_ (bound s hs)
+  intro d hd
+  exact ⟨(covered s hs d hd).1, le_envelope (covered s hs d hd).2 f⟩
+
+#print axioms envelope_step
+
 #print axioms root_le_coarseValue
 
 #print axioms step_le_classWeight
