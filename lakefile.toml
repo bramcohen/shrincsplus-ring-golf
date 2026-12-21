@@ -3143,6 +3143,7 @@ globs = [
   "Uniform2754ChainLateProofDpPlanOffer",
   "Uniform2754ChainLateProofDpPoolBill",
   "Uniform2754ChainLateProofDpPoolRate",
+  "Uniform2754ChainLateProofDpPooled",
   "Uniform2754ChainLateProofDpPools",
   "Uniform2754ChainLateProofDpPositive",
   "Uniform2754ChainLateProofDpPrefixWords",
