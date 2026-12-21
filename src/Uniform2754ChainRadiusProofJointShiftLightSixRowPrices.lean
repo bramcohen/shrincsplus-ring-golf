@@ -123,6 +123,45 @@ theorem rowPrices_of_menu {q : ℕ} {P : Panel} {G : GroupTable} (hq : q ≤ 28)
   exact rows.front d b m dm i hb (by omega)
 
 #print axioms rowPrices_of_menu
+/-- Full-budget panels need no empty-front hypothesis. At a fixed
+    occupied bound S only populations c ≤ S and ages A ≤ S-c occur. -/
+def AllPriceCover (q S : ℕ) (P : Panel) (G : GroupTable) (r f c s : ℕ) :=
+  ∀ A : Fin (S-c+1), allPrice q r (q-c) s A.val (G r f c) ≤ P r f c s
+
+theorem rowsWithin_of_allPrice {q S : ℕ} {P : Panel} {G : GroupTable}
+    (hq : q ≤ 28)
+    (live : ∀ d : Fin 4, ∀ m ∈ Bands.first d, ∀ c ≤ S,
+      RoundedMenuFrom 0 q 0 (q-c) d m (G 0 (min m.card 2) c))
+    (due : ∀ d : Fin 4, ∀ m : Mask, d ∈ m → ∀ r c : ℕ,
+      (∃ i, (Partial.due i d m).card = r) → 1 ≤ r → 2*r ≤ c → c ≤ S →
+      RoundedMenuFrom 0 q r (q-c) d m (G r (min m.card 2) c))
+    (cover : ∀ r f c s : ℕ, r ≤ 4 → 1 ≤ f → f ≤ 2 → 2*r ≤ c → c ≤ S → s+r ≤ c →
+      AllPriceCover q S P G r f c s) : RowsWithin 0 q S P := by
+  have inside (w : Window) (used : min q (w.k+w.x+w.y+w.z) ≤ S)
+      (hw : w.k+w.x ≤ q) : w.k+w.x ≤ S :=
+    (le_min hw (show w.k+w.x ≤ w.k+w.x+w.y+w.z by omega)).trans used
+  have pos (d : Fin 4) (m : Mask) (hm : d ∈ m) : 1 ≤ min m.card 2 :=
+    le_min (card_pos.mpr ⟨d,hm⟩) (by decide)
+  refine ⟨?_,?_,?_⟩
+  · intro d b m hm i hb low
+    exact (Nat.not_lt_zero b low).elim
+  · intro d w used s m hm hs hw _
+    have hx := inside w used hw
+    have dm : d ∈ m := (mem_filter.mp (mem_filter.mp hm).1).2
+    refine (allPriceBound w (live d m hm w.k (by omega)) s (by omega) (by omega) hq).trans ?_
+    exact cover 0 (min m.card 2) w.k s (by decide) (pos d m dm) (min_le_right _ _)
+      (by omega) (by omega) (by omega) ⟨w.x,by omega⟩
+  intro d w used s m hm r reach hr hs hw _ h2
+  have hx := inside w used hw
+  have four : r ≤ 4 := by
+    obtain ⟨i,rfl⟩ := reach
+    simpa using card_le_univ (Partial.due i d m)
+  refine (allPriceBound w (due d m hm r w.k reach hr h2 (by omega))
+    s hs (by omega) hq).trans ?_
+  exact cover r (min m.card 2) w.k s four (pos d m hm) (min_le_right _ _)
+    h2 (by omega) hs ⟨w.x,by omega⟩
+
+#print axioms rowsWithin_of_allPrice
 end SmallLane
 end WideFinal
 end
