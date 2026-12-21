@@ -8078,6 +8078,7 @@ globs = [
   "Uniform2754IncompleteSideCostVector",
   "Uniform2754IncompleteSideCross",
   "Uniform2754IncompleteSideDecode",
+  "Uniform2754IncompleteSideDegreeVector",
   "Uniform2754IncompleteSideDigitVec",
   "Uniform2754IncompleteSideDigits",
   "Uniform2754IncompleteSideDistance",
