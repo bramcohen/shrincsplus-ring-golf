@@ -6120,6 +6120,7 @@ globs = [
   "Uniform2754HighEndpointRouteArcs",
   "Uniform2754HighEndpointSpanTen",
   "Uniform2754HighEndpointWeightedMoments",
+  "Uniform2754HighEndpointWeightedPayment",
   "Uniform2754HighEndpointWeightedWire",
   "Uniform2754HighLoadCarrierAccept",
   "Uniform2754HighLoadCarrierBins",
