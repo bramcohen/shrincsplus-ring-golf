@@ -210,4 +210,75 @@ theorem guard_of_mass (M A C : ℕ) (xs : ℕ → Rates) (c : ℕ → ℕ)
     (fun j => (Nat.mul_le_mul_left C (band_le_two M A xs ha j)).trans_lt budget) r
 
 #print axioms guard_of_mass
+
+open Finset
+
+def rowMass (xs : Rates) (n : ℕ) := ∑ e ∈ range (n+1), table xs n e
+def prefixMass (xs : Rates) (d : ℕ) := ∑ n ∈ range (d+1), rowMass xs n
+
+private theorem row_zero (xs : Rates) : rowMass xs 0 = 1 := by
+  induction xs with
+  | nil => simp [rowMass, table]
+  | cons x xs ih =>
+    obtain ⟨a,b⟩ := x
+    simpa [rowMass, table, nextTable] using ih
+
+private theorem row_succ (xs : Rates) (a b n : ℕ) :
+    rowMass ((a,b)::xs) (n+1) = rowMass xs (n+1) + (a+b) * rowMass xs n := by
+  have early : (∑ e ∈ range (n+1+1),
+      if 0 < e then table xs n (e-1) else 0) = rowMass xs n := by
+    rw [sum_range_succ']
+    simp [rowMass]
+  have late : (∑ e ∈ range (n+1+1),
+      if e < n+1 then table xs n e else 0) = rowMass xs n := by
+    rw [sum_range_succ]
+    simp only [lt_self_iff_false, if_false, add_zero]
+    exact sum_congr rfl fun e h => if_pos (mem_range.mp h)
+  unfold rowMass
+  simp only [table, nextTable, Nat.add_sub_cancel, sum_add_distrib, ← mul_sum]
+  rw [early, late, add_mul, add_assoc] <;> rfl
+
+theorem prefix_step (xs : Rates) (a b d : ℕ) :
+    prefixMass ((a,b)::xs) (d+1) = prefixMass xs (d+1) + (a+b)*prefixMass xs d := by
+  unfold prefixMass
+  rw [sum_range_succ', sum_range_succ' (rowMass xs) (d+1)]
+  simp only [row_zero, row_succ, sum_add_distrib, ← mul_sum]
+  exact add_right_comm _ _ _
+
+/-- Evaluate the counting polynomial at 1/4 with denominators cleared. -/
+def scaledMass : Rates → ℕ
+  | [] => 1
+  | (a,b) :: xs => (4+(a+b))*scaledMass xs
+
+theorem prefix_bound (xs : Rates) (d : ℕ) :
+    4^xs.length * prefixMass xs d ≤ 4^d * scaledMass xs := by
+  induction xs generalizing d with
+  | nil =>
+    have empty : prefixMass [] d = 1 := by
+      unfold prefixMass
+      rw [sum_range_succ', row_zero]
+      simp [rowMass, table]
+    simp only [empty, List.length_nil, pow_zero, scaledMass, mul_one]
+    exact Nat.one_le_pow _ _ (by decide)
+  | cons x xs ih =>
+    obtain ⟨a,b⟩ := x
+    rw [scaledMass, List.length_cons, pow_succ]
+    cases d with
+    | zero =>
+      have p0 (ys : Rates) : prefixMass ys 0 = 1 := by simp [prefixMass, row_zero]
+      have prev := ih 0
+      rw [p0, pow_zero, mul_one, one_mul] at prev
+      rw [p0, pow_zero, mul_one, one_mul, mul_comm]
+      exact Nat.mul_le_mul (by omega) prev
+    | succ d =>
+      rw [prefix_step]
+      calc
+        _ = 4 * (4^xs.length * prefixMass xs (d+1)) +
+            (a+b)*4*(4^xs.length * prefixMass xs d) := by ring
+        _ ≤ 4 * (4^(d+1)*scaledMass xs) + (a+b)*4*(4^d*scaledMass xs) :=
+          Nat.add_le_add (Nat.mul_le_mul_left _ (ih (d+1))) (Nat.mul_le_mul_left _ (ih d))
+        _ = _ := by ring
+
+#print axioms prefix_step
+#print axioms prefix_bound
 end Uniform2754.LightSlotGrid
