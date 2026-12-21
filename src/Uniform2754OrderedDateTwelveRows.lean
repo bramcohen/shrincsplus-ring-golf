@@ -46,12 +46,17 @@ theorem dateTwelveTerm_mono_cap {t8 E : ℕ → ℕ → ℚ} (N k m : ℕ) (c : 
   exact mul_le_mul_of_nonneg_right
     (div_le_div_of_nonneg_right c (Nat.cast_nonneg _)) (dateTwelve_factor_nonneg N k m)
 
-theorem dateTwelveSum_mono_cap {t8 E : ℕ → ℕ → ℚ} (cap : ∀ k h, k + h ≤ 77 → t8 k h ≤ E k h) :
-    dateTwelveSum t8 77 ≤ dateTwelveSum E 77 := by
+theorem dateTwelveSum_mono_cap_gen {t8 E : ℕ → ℕ → ℚ} (N : ℕ)
+    (cap : ∀ k h, k + h ≤ N → t8 k h ≤ E k h) :
+    dateTwelveSum t8 N ≤ dateTwelveSum E N := by
   unfold dateTwelveSum
   refine sum_le_sum fun p hp => ?_
   have hp' := (mem_filter.mp hp).2
-  exact dateTwelveTerm_mono_cap 77 p.1 p.2 (cap p.1 p.2 hp')
+  exact dateTwelveTerm_mono_cap N p.1 p.2 (cap p.1 p.2 hp')
+
+theorem dateTwelveSum_mono_cap {t8 E : ℕ → ℕ → ℚ} (cap : ∀ k h, k + h ≤ 77 → t8 k h ≤ E k h) :
+    dateTwelveSum t8 77 ≤ dateTwelveSum E 77 :=
+  dateTwelveSum_mono_cap_gen 77 cap
 
 theorem DateTwelveBound.of_cap {t8 E : ℕ → ℕ → ℚ} (cap : ∀ k h, k + h ≤ 77 → t8 k h ≤ E k h)
     (hb : DateTwelveBound E) : DateTwelveBound t8 :=
@@ -63,6 +68,7 @@ theorem dateTwelveBound_of_cap_rows {t8 E : ℕ → ℕ → ℚ} (cap : ∀ k h,
   DateTwelveBound.of_cap cap (dateTwelveBound_of_rows r hr hsum)
 
 #print axioms dateTwelveBound_of_rows
+#print axioms dateTwelveSum_mono_cap_gen
 #print axioms dateTwelveSum_mono_cap
 #print axioms DateTwelveBound.of_cap
 #print axioms dateTwelveBound_of_cap_rows
