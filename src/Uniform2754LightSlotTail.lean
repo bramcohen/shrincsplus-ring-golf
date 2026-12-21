@@ -37,6 +37,28 @@ theorem billAt_eq (q u b D R : ℕ) (w : Window) (W : ℕ → ℕ → ℕ → �
       entry, incomingWord_expansion, mul_left_comm]
   · simp [h, weightAt]
 
+/-- A pointwise upper rounding of the weights suffices for the kept
+part of the check. The arrival counts are exact. The scale can include
+the step multiplier, with a shared denominator for the rounded weights. -/
+theorem kept_le (q cut u b D R scale den : ℕ) (hcut : cut ≤ q)
+    (w : Window) (W : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (F : ℕ → ℕ → ℕ → ℕ → ℕ)
+    (hc : slotCount (groups w u b q) ≤ q) (upper : ℕ → ℕ → ℕ)
+    (hu : ∀ n ≤ cut, ∀ e ≤ n, scale * weightAt q D R w W F n e ≤ den * upper n e) :
+    scale * (∑ n ∈ range (cut+1), billAt q u b D R w W F n) ≤
+      den * (∑ n ∈ range (cut+1), ∑ e ∈ range (n+1),
+        upper n e * table (rates (groups w u b q)) n e) := by
+  rw [mul_sum, mul_sum]
+  refine sum_le_sum fun n hn => ?_
+  have hn' := Nat.le_of_lt_succ (mem_range.mp hn)
+  rw [billAt_eq q u b D R w W F hc n (hn'.trans hcut), mul_sum, mul_sum]
+  refine sum_le_sum fun e he => ?_
+  let t := table (rates (groups w u b q)) n e
+  change scale * (t * weightAt q D R w W F n e) ≤ den * (upper n e * t)
+  rw [Nat.mul_comm t, ← Nat.mul_assoc, ← Nat.mul_assoc]
+  exact Nat.mul_le_mul_right t (hu n hn' e (Nat.le_of_lt_succ (mem_range.mp he)))
+
+#print axioms kept_le
+
 def spillAt (q cut : ℕ) (xs : Rates) (cap : ℕ → ℕ) :=
   ∑ j ∈ range (q-cut), rowMass xs (cut+1+j) * cap (cut+1+j)
 
