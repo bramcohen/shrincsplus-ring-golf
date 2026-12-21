@@ -716,6 +716,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1ZeroMoves](../src/Uniform2754IncompleteD1ZeroMoves.lean) lets zero-weight transitions omit the successor state from the destination list. [D1IncomingUnits](../src/Uniform2754IncompleteD1IncomingUnits.lean) bounds initial and outgoing rational weights by integer ceilings. [D1IntegerForward](../src/Uniform2754IncompleteD1IntegerForward.lean) checks the incoming sums in units of 2⁻²⁵⁶. [D1IntegerBook](../src/Uniform2754IncompleteD1IntegerBook.lean) supplies the selected anchor bounds for the moment word.
 
+[D1RankOrder](../src/Uniform2754IncompleteD1RankOrder.lean) proves that sorting the masks preserves the rank price and that dates from 8 through 31 can reuse a single alphabet. [D1RankColumn](../src/Uniform2754IncompleteD1RankColumn.lean) extracts one digit from every alphabet word in parallel.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.

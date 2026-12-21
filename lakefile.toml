@@ -7777,6 +7777,8 @@ globs = [
   "Uniform2754IncompleteD1ProfileSum",
   "Uniform2754IncompleteD1ProfileWord",
   "Uniform2754IncompleteD1Promote",
+  "Uniform2754IncompleteD1RankColumn",
+  "Uniform2754IncompleteD1RankOrder",
   "Uniform2754IncompleteD1RealizedMove",
   "Uniform2754IncompleteD1Rebate",
   "Uniform2754IncompleteD1RebateSlots",
