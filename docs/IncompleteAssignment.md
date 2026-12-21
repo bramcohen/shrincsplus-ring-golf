@@ -335,6 +335,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [SideArcs](../src/Uniform2754IncompleteSideArcs.lean) builds the cumulative table from nonnegative integer charges with a common positive scale. Each charge covers the tile price times the sum of eligible charges at its endpoint. An endpoint at the stop uses the scale itself. The [rounding test](../tools/incomplete_side_arcs_check.py) checks 500 comparisons against exact rational totals.
 
+[SideReplayMirror](../src/Uniform2754IncompleteSideReplayMirror.lean) pairs the eligible tiles at each step to prove equality of the two weighted sums under reflection. [SideScale](../src/Uniform2754IncompleteSideScale.lean) compares the sum of paired integer charges against the scalar budget multiplied by the square of the common scale. The rounding test also checks 100 paired bills with different left and right gap limits.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.

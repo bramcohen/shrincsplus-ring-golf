@@ -49,3 +49,22 @@ for _ in range(500):
     strict += amount < fine
 assert strict > 100
 print(f"500 directed comparisons passed, {strict} strict")
+
+for _ in range(100):
+    limit = rng.randrange(6, 20)
+    length = rng.randint(1, 5)
+    tiles = [(rng.randrange(r), r, Fraction(rng.randrange(10), rng.randrange(2, 20)))
+             for r in rng.choices(range(1, limit+1), k=24)]
+    other = [(limit-r, limit-l, price) for l, r, price in tiles]
+    scale = 1 << 36
+    exact = 0
+    numerator = 0
+    for y in range(limit-length+1):
+        end = limit-length-y
+        exact += forward(tiles, length-1, y)*forward(other, length, end)
+        l = quote(tiles, length-1, y, scale)*scale
+        r = quote(other, length, end, scale)*scale
+        assert l.denominator == r.denominator == 1
+        numerator += l.numerator*r.numerator
+    assert exact <= Fraction(numerator, scale**2)
+print("100 paired bills passed")
