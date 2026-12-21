@@ -776,6 +776,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1QuietMarks](../src/Uniform2754IncompleteD1QuietMarks.lean) tracks the common mask of active lanes and the masks retired by a split. [D1QuietTarget](../src/Uniform2754IncompleteD1QuietTarget.lean) verifies the resulting state for a nonfinal date in the first block. [D1QuietFlow](../src/Uniform2754IncompleteD1QuietFlow.lean) proves that its value is the binomial sum divided by two to the center count, with zero value at an empty center.
 
+[D1QuietEnds](../src/Uniform2754IncompleteD1QuietEnds.lean) proves the initial state and final payout formulas for last dates 1 through 3. The final masks combine the surviving block marks with all retired marks, and the payout class is the initial positive count paired with 1.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.

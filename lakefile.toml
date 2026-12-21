@@ -7800,6 +7800,7 @@ globs = [
   "Uniform2754IncompleteD1ProfileWord",
   "Uniform2754IncompleteD1Promote",
   "Uniform2754IncompleteD1QuietDates",
+  "Uniform2754IncompleteD1QuietEnds",
   "Uniform2754IncompleteD1QuietFlow",
   "Uniform2754IncompleteD1QuietMarks",
   "Uniform2754IncompleteD1QuietReward",
