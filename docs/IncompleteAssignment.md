@@ -295,6 +295,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [ForestLevels](../src/Uniform2754IncompleteForestLevels.lean) assigns a term to each level in increasing order. For a list of length `Secondary.height t L`, the entry at index i pays level i+1. The proof supplies the level map and discharges the zero label price for all required positive degrees on the reference grid. The [index check](../tools/incomplete_forest_levels_check.py) covers 43,210 marker lookups over 508 distinct keys for loads 4 through 28. The marker inequalities and primary side prices remain inputs.
 
+[ForestGrid](../src/Uniform2754IncompleteForestGrid.lean) checks the power inequality between each marker price and its adjacent eighth-root nodes. [ForestRows](../src/Uniform2754IncompleteForestRows.lean) verifies all 243 positive levels and degrees in the range 1 ≤ j ≤ 9 and 2 ≤ r ≤ 28. Level zero uses the zero label price. The [interpolation test](../tools/incomplete_forest_chord_check.py) also checks sample coefficient sums.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
