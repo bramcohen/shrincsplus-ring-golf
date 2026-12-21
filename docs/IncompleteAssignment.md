@@ -349,6 +349,10 @@ Use the representative with a or i zero. No extra guard comparisons are needed. 
 
 The shared grid uses denominator 2^128−59 for eighth roots of arguments at most one. With 2^128−1, multiplying individually rounded prices exceeded the single rounded endpoint in 13 cases at degree eight. The [wave check](../tools/incomplete_wave_round_check.py) and [terminal check](../tools/incomplete_terminal_round_check.py) both pass with the revised denominator. The grid monotonicity proof still applies.
 
+### Reference suffix
+
+[SuffixCertified](../src/Uniform2754IncompleteSuffixCertified.lean) proves `Assembly.referenceSuffix` for loads 4 through 28. A row needs only the equalities identifying its roots with `Terminal.grid` and its repair prices with `repairPrice`. The proof combines the complete early-cut and path certificates.
+
 ## Open proof work
 
 Connect the resulting recurrences to the stored tables and prove the average stopped moment bounds. Supply the marker prices and the side comparisons for each active row.
