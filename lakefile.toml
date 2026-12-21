@@ -6784,6 +6784,7 @@ globs = [
   "Uniform2754HighSourceOrderedEventOrdGapHalf",
   "Uniform2754HighSourceOrderedEventOrdGapInterval",
   "Uniform2754HighSourceOrderedEventOrdGapKernel",
+  "Uniform2754HighSourceOrderedEventOrdGapMixture",
   "Uniform2754HighSourceOrderedEventOrdGapNeighbor",
   "Uniform2754HighSourceOrderedEventOrdGapSaturation",
   "Uniform2754HighSourceOrderedEventOrdGapTwins",
