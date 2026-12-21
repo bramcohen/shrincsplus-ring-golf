@@ -10,7 +10,8 @@ From the text: at review dates `t = 27..32` the branch is used through size ten 
 projected first-marker bound); at `t = 33` ordered sizes go through eight, and at `t = 34..36` through six.
 Sizes start at 3.  The Lean date is `j = t - 1`.
 
-`orderedMenu t m q` says the ordered branch may price size `m` at load `q` and review date `t`.  The
+`orderedMenu t m q` says the ordered branch may price size `m` at load `q` and review date `t` (loads are
+bounded by 53 through date 32 and by the endpoint maximum 77 later).  The
 complement on the cells the review prices at all is the set where the projected bound must be used.
 
 Consumer: the ordered half of `Link.OrderedSound` (pieces (1) `OrderedAssign` fees and (3) the rolling
@@ -66,26 +67,26 @@ theorem orderedMenu_size_earlier {t t' m q : ℕ} (h : orderedMenu t' m q) (ht :
     (hq : q ≤ maxLoad t) : orderedMenu t m q :=
   ⟨h27, ht.trans h.2.1, h.2.2.1, h.2.2.2.1.trans (maxSize_anti ht), hq⟩
 
-theorem menu_t33 {m q : ℕ} : orderedMenu 33 m q ↔ 3 ≤ m ∧ m ≤ 8 := by
+theorem menu_t33 {m q : ℕ} : orderedMenu 33 m q ↔ 3 ≤ m ∧ m ≤ 8 ∧ q ≤ 77 := by
   unfold orderedMenu maxSize maxLoad
   constructor
-  · rintro ⟨_, _, h3, h8, _⟩
-    simp at h8
-    exact ⟨h3, h8⟩
-  · rintro ⟨h3, h8⟩
-    refine ⟨by norm_num, by norm_num, h3, by simpa using h8, by simp⟩
+  · rintro ⟨_, _, h3, h8, hq⟩
+    simp at h8 hq
+    exact ⟨h3, h8, hq⟩
+  · rintro ⟨h3, h8, hq⟩
+    refine ⟨by norm_num, by norm_num, h3, by simpa using h8, by simpa using hq⟩
 
 theorem menu_late {t m q : ℕ} (h34 : 34 ≤ t) (h36 : t ≤ 36) :
-    orderedMenu t m q ↔ 3 ≤ m ∧ m ≤ 6 := by
+    orderedMenu t m q ↔ 3 ≤ m ∧ m ≤ 6 ∧ q ≤ 77 := by
   unfold orderedMenu maxSize maxLoad
   have a : ¬ t ≤ 32 := by omega
   have b : t ≠ 33 := by omega
   simp only [a, b, if_false]
   constructor
-  · rintro ⟨_, _, h3, h6, _⟩
-    exact ⟨h3, h6⟩
-  · rintro ⟨h3, h6⟩
-    exact ⟨by omega, h36, h3, h6, by omega⟩
+  · rintro ⟨_, _, h3, h6, hq⟩
+    exact ⟨h3, h6, hq⟩
+  · rintro ⟨h3, h6, hq⟩
+    exact ⟨by omega, h36, h3, h6, hq⟩
 
 theorem menu_early {t m q : ℕ} (h27 : 27 ≤ t) (h32 : t ≤ 32) :
     orderedMenu t m q ↔ 3 ≤ m ∧ m ≤ 10 ∧ q ≤ 53 := by

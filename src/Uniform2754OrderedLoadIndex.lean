@@ -54,11 +54,15 @@ theorem promoteFactor_self (q : ℕ) : promoteFactor q q = 1 := by
 
 theorem one_le_promoteFactor (q e : ℕ) : 1 ≤ promoteFactor q e := by
   unfold promoteFactor
-  exact one_le_pow₀ (by norm_num)
+  first
+    | exact one_le_pow₀ (by norm_num)
+    | exact one_le_pow_of_one_le (by norm_num) _
 
 theorem promoteFactor_mono {q e e' : ℕ} (h : e ≤ e') : promoteFactor q e ≤ promoteFactor q e' := by
   unfold promoteFactor
-  exact pow_le_pow_right₀ (by norm_num) (by omega)
+  first
+    | exact pow_le_pow_right₀ (by norm_num) (by omega)
+    | exact pow_le_pow_right (by norm_num) (by omega)
 
 theorem promoteFactor_trans {q e e' : ℕ} (h1 : q ≤ e) (h2 : e ≤ e') :
     promoteFactor q e * promoteFactor e e' = promoteFactor q e' := by

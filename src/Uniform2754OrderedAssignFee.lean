@@ -94,7 +94,9 @@ theorem laneFee_pos (delta l L u : ℕ) : 0 < laneFee delta l L u := by
 theorem laneFee_le_one (delta l L u : ℕ) : laneFee delta l L u ≤ 1 := by
   unfold laneFee
   rw [div_le_one (by positivity)]
-  exact one_le_pow₀ (by norm_num)
+  first
+    | exact one_le_pow₀ (by norm_num)
+    | exact one_le_pow_of_one_le (by norm_num) _
 
 #print axioms assignCount_add
 #print axioms assignFee_nonneg
