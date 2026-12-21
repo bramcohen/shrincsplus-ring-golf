@@ -482,6 +482,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [SideTariff](../src/Uniform2754IncompleteSideTariff.lean) puts scalar and mixed replays in one format. At a smaller height or count cap and a greater minimum age, the same numerator and price still bound the primary mass.
 
+[D1ShortForest](../src/Uniform2754IncompleteD1ShortForest.lean) proves that an interval replay with at least two moves and at most the length in moves contributes zero when the allowed gap is at most 5/16 of a step. Coarse intervals end at a half step, and two finer moves leave more than one allowed gap uncovered.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
