@@ -782,6 +782,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1QuietValue](../src/Uniform2754IncompleteD1QuietValue.lean) identifies the scaled tail recurrence with the unrestricted payout. [D1QuietNumbers](../src/Uniform2754IncompleteD1QuietNumbers.lean) computes the class bounds from these values. [D1QuietCache](../src/Uniform2754IncompleteD1QuietCache.lean) proves that 33 tail entries per last date suffice to check all three widths at load 28.
 
+[D1QuietCache2](../src/Uniform2754IncompleteD1QuietCache2.lean) and [D1QuietCache3](../src/Uniform2754IncompleteD1QuietCache3.lean) check all 66 shared tail prices. The six `D1QuietData` modules check the load-28 anchor tables at last dates 2 and 3 for widths 16, 32 and 64. Run `python3 -B tools/d1_quiet_rows.py` to compare with regenerated data.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.

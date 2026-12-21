@@ -11,21 +11,27 @@ def ceildiv(x, y):
     return (x+y-1)//y
 
 
-def costs(width, q, prices):
+def payments(width, q, k):
     d = factorial(q)
     bits = d.bit_length()-1+32
     reciprocal = ceildiv(1 << bits, d)
+    start = ceildiv((1 << 256)*comb(q, k)*(width-1)**(q-k), width**q)
+    for j in range(k+1):
+        if j == k:
+            paid = d * ceildiv(start, 1 << k)
+        else:
+            z = (start << (176-k)) * factorial(k) * (d//factorial(k-j))
+            field = ceildiv(z * reciprocal, 1 << (bits+176))
+            paid = (d//factorial(j)) * field
+        yield paid
+
+
+def costs(width, q, prices):
+    d = factorial(q)
     yield 0
     for k in range(1, q+1):
-        start = ceildiv((1 << 256)*comb(q, k)*(width-1)**(q-k), width**q)
         total = 0
-        for j in range(k+1):
-            if j == k:
-                paid = d * ceildiv(start, 1 << k)
-            else:
-                z = (start << (176-k)) * factorial(k) * (d//factorial(k-j))
-                field = ceildiv(z * reciprocal, 1 << (bits+176))
-                paid = (d//factorial(j)) * field
+        for j, paid in enumerate(payments(width, q, k)):
             if 0 < j <= 3:
                 mask = 3 if k == j else 2
                 key = mask*((16**j-1)//15)
