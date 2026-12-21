@@ -31,7 +31,7 @@ structure Row where
 def Row.block (r : Row) := r.last / 4 * 4
 def Row.start (r : Row) := r.block - (if r.last % 4 < 2 then 12 else 8)
 def Row.grouped (r : Row) : Bool :=
-  (r.last == 32 && r.lanes == 28) || (r.last == 33 && r.lanes >= 27)
+  r.lanes >= 29 || (r.last == 32 && r.lanes == 28) || (r.last == 33 && r.lanes >= 27)
 
 structure Marks where
   active : List Nat := []
