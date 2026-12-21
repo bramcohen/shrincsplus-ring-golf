@@ -313,6 +313,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [ForestFirst](../src/Uniform2754IncompleteForestFirst.lean) proves that at height one and gap zero the only contributing size is L+1. [ForestSmall](../src/Uniform2754IncompleteForestSmall.lean) gives the first-level prices and shows that all four nodes use the same weights 0 and 1 at height two. The [first-level test](../tools/incomplete_forest_first_check.py) checks that all eight used height-one keys have gap zero.
 
+[ForestEval](../src/Uniform2754IncompleteForestEval.lean) computes the height-two rows using lists. [ForestEvalEq](../src/Uniform2754IncompleteForestEvalEq.lean) proves agreement with the packed recurrence. [ForestTwo](../src/Uniform2754IncompleteForestTwo.lean) checks 348 packed entries for lengths 1 through 8 at gap zero and 5 through 8 at gap one. [ForestTwoPrice](../src/Uniform2754IncompleteForestTwoPrice.lean) gives every coefficient for each node through size 28. Regenerate with `python3 -B tools/incomplete_forest_two.py --write`.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
