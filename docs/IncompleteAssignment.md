@@ -534,6 +534,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1SweepBound](../src/Uniform2754IncompleteD1SweepBound.lean) bounds a replay by a decreasing sequence of cumulative charges. Each feasible move must fit the drop at its left endpoint.
 
+[D1Midpoint](../src/Uniform2754IncompleteD1Midpoint.lean) bounds exponent 7 using exponents 6 and 8. A factor of $(1-2^{-64})^r$ on the exponent-7 replay absorbs grid rounding for the $r$ marks.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
