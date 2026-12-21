@@ -1,0 +1,34 @@
+import Uniform2754ChainRadiusProofJointShiftLightTotal
+
+/-! UNTESTED. Width alignment of the record bridge: if the width-i ticket sum of stage p is bounded by `X i`, the public
+`subtotal` is bounded by `10^6 * sum_i commonPrice i t * unitCap i * X i`, the weight w_i of the exact records
+(`Load.commonPrice i t * Load.unitCap i * 10^6`).  No `sorry`. -/
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
+open Finset Contacts Cover Batch Paths
+open Reentry.Partial Reentry.Partial.Flex Paired
+open PhysicalSum.ChainRim.Duty.LatePair.Joint
+open Paired.Duty.Numeric Reuse Reuse.Later
+open scoped Classical
+noncomputable section
+
+theorem subtotal_le_records (D : Books) (H : Thresholds) (t : Fin 28) (p : ℕ) (X : Fin 3 → ℚ)
+    (h : ∀ i, ∑ d : Fin 4, finalTicket D gridUnit i (t.val+1) (H i t).1 (H i t).2 d p ≤ X i) :
+    Reuse.Later.subtotal D H t p ≤
+      if t.val+1 ≤ 2 then 0 else
+        (∑ i : Fin 3, (Load.commonPrice i t * Load.unitCap i * 10^6) * X i) := by
+  unfold Reuse.Later.subtotal
+  split_ifs
+  · exact le_rfl
+  have cp : ∀ i : Fin 3, 0 ≤ Load.commonPrice i t := fun i => by
+    unfold Load.commonPrice Load.common; positivity
+  rw [sum_mul]
+  refine sum_le_sum fun i _ => ?_
+  rw [← mul_sum]
+  have k : Load.unitCap i * ∑ d : Fin 4, finalTicket D gridUnit i (t.val+1) (H i t).1 (H i t).2 d p ≤
+      Load.unitCap i * X i := mul_le_mul_of_nonneg_left (h i) (Load.capPos i).le
+  have k2 := mul_le_mul_of_nonneg_left k (cp i)
+  nlinarith [k2]
+
+#print axioms subtotal_le_records
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
