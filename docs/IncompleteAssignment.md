@@ -708,6 +708,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1MomentFields](../src/Uniform2754IncompleteD1MomentFields.lean) verifies all scaled degrees against the reverse-order moment word, including degrees zero and one for the area premium. [D1AreaFields](../src/Uniform2754IncompleteD1AreaFields.lean) splits the area charge into a premium cap and a scaled dot product at each length. [D1AnchoredCell](../src/Uniform2754IncompleteD1AnchoredCell.lean) constructs a `CellCheck` from the anchor-backed moment fields, the term rows, the area bound and the final integer inequality.
 
+[D1SweepTable](../src/Uniform2754IncompleteD1SweepTable.lean) bounds the forest replay from local inequalities at live endpoints. [D1SweepWord](../src/Uniform2754IncompleteD1SweepWord.lean) encodes count and degree together and proves that each packed update covers a marked transition. [D1SweepCut](../src/Uniform2754IncompleteD1SweepCut.lean) justifies truncation above the last count and [D1SweepRoom](../src/Uniform2754IncompleteD1SweepRoom.lean) reduces the capacity conditions to bitmask checks. [D1WordTable](../src/Uniform2754IncompleteD1WordTable.lean) turns those updates into the local inequalities.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
