@@ -2007,6 +2007,7 @@ globs = [
   "PairBatch3",
   "PairBatch4",
   "PairBatch5",
+  "PairBatchFast",
   "PairBins",
   "PairBlockLaw",
   "PairCalc",
