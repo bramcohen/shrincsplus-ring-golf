@@ -8920,6 +8920,7 @@ globs = [
   "Uniform2754OrderedFine",
   "Uniform2754OrderedFirst",
   "Uniform2754OrderedGuard",
+  "Uniform2754OrderedIntervalProbe",
   "Uniform2754OrderedLaneFee",
   "Uniform2754OrderedLoadIndex",
   "Uniform2754OrderedMenu",
