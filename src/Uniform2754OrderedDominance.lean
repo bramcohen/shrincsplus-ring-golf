@@ -20,31 +20,33 @@ No `sorry`.
 namespace Uniform2754.OrderedAssign
 open Finset
 
+/-- Generic: one term of a nonnegative triple sum is at most the sum (no `assignFee` in sight, so no unfolding). -/
+theorem triple_single_le (F : ℕ → ℕ → ℕ → ℚ) (nn : ∀ i j h, 0 ≤ F i j h) {B C D i j h : ℕ}
+    (hi : i ≤ B) (hj : j ≤ C) (hh : h ≤ D) :
+    F i j h ≤ ∑ i' ∈ range (B + 1), ∑ j' ∈ range (C + 1), ∑ h' ∈ range (D + 1), F i' j' h' := by
+  have hi' : i ∈ range (B + 1) := mem_range.mpr (Nat.lt_succ_of_le hi)
+  have hj' : j ∈ range (C + 1) := mem_range.mpr (Nat.lt_succ_of_le hj)
+  have hh' : h ∈ range (D + 1) := mem_range.mpr (Nat.lt_succ_of_le hh)
+  have s1 : F i j h ≤ ∑ h' ∈ range (D + 1), F i j h' :=
+    single_le_sum (f := fun h' => F i j h') (fun h' _ => nn i j h') hh'
+  have s2 : ∑ h' ∈ range (D + 1), F i j h' ≤ ∑ j' ∈ range (C + 1), ∑ h' ∈ range (D + 1), F i j' h' :=
+    single_le_sum (f := fun j' => ∑ h' ∈ range (D + 1), F i j' h')
+      (fun j' _ => sum_nonneg fun h' _ => nn i j' h') hj'
+  have s3 : ∑ j' ∈ range (C + 1), ∑ h' ∈ range (D + 1), F i j' h' ≤
+      ∑ i' ∈ range (B + 1), ∑ j' ∈ range (C + 1), ∑ h' ∈ range (D + 1), F i' j' h' :=
+    single_le_sum (f := fun i' => ∑ j' ∈ range (C + 1), ∑ h' ∈ range (D + 1), F i' j' h')
+      (fun i' _ => sum_nonneg fun j' _ => sum_nonneg fun h' _ => nn i' j' h') hi'
+  exact s1.trans (s2.trans s3)
+
 theorem le_cellContribution_of_term {Tval : ℚ} {Pf : ℕ → ℚ} (hT : 0 ≤ Tval) (hP : ∀ f, 0 ≤ Pf f)
     (q k m A B C D : ℕ) {i j h : ℕ} (hi : i ≤ B) (hj : j ≤ C) (hh : h ≤ D) :
     Tval * assignFee (Pf (assignCount A B C i j)) B C D i j h (freeSlots q k m (assignCount A B C i j))
       ≤ cellContribution Tval Pf q k m A B C D := by
   unfold cellContribution
-  have hi' : i ∈ range (B + 1) := mem_range.mpr (Nat.lt_succ_of_le hi)
-  have hj' : j ∈ range (C + 1) := mem_range.mpr (Nat.lt_succ_of_le hj)
-  have hh' : h ∈ range (D + 1) := mem_range.mpr (Nat.lt_succ_of_le hh)
-  have nn : ∀ i' j' h', 0 ≤ Tval * assignFee (Pf (assignCount A B C i' j')) B C D i' j' h'
-      (freeSlots q k m (assignCount A B C i' j')) := fun i' j' h' =>
-    mul_nonneg hT (assignFee_nonneg (hP _) _ _ _ _ _ _ _)
-  calc _ ≤ ∑ h' ∈ range (D + 1), Tval * assignFee (Pf (assignCount A B C i j)) B C D i j h'
-        (freeSlots q k m (assignCount A B C i j)) :=
-        single_le_sum (f := fun h' => Tval * assignFee (Pf (assignCount A B C i j)) B C D i j h'
-          (freeSlots q k m (assignCount A B C i j))) (fun h' _ => nn i j h') hh'
-    _ ≤ ∑ j' ∈ range (C + 1), ∑ h' ∈ range (D + 1), Tval * assignFee (Pf (assignCount A B C i j')) B C D i j' h'
-        (freeSlots q k m (assignCount A B C i j')) :=
-        single_le_sum (f := fun j' => ∑ h' ∈ range (D + 1), Tval * assignFee (Pf (assignCount A B C i j')) B C D
-          i j' h' (freeSlots q k m (assignCount A B C i j')))
-          (fun j' _ => sum_nonneg fun h' _ => nn i j' h') hj'
-    _ ≤ _ :=
-        single_le_sum (f := fun i' => ∑ j' ∈ range (C + 1), ∑ h' ∈ range (D + 1),
-          Tval * assignFee (Pf (assignCount A B C i' j')) B C D i' j' h'
-            (freeSlots q k m (assignCount A B C i' j')))
-          (fun i' _ => sum_nonneg fun j' _ => sum_nonneg fun h' _ => nn i' j' h') hi'
+  exact triple_single_le
+    (fun i j h => Tval * assignFee (Pf (assignCount A B C i j)) B C D i j h
+      (freeSlots q k m (assignCount A B C i j)))
+    (fun i' j' h' => mul_nonneg hT (assignFee_nonneg (hP _) _ _ _ _ _ _ _)) hi hj hh
 
 theorem le_cellsSum_of_mem {S : Finset (ℕ × ℕ × ℕ × ℕ)} {T : ℕ → ℕ → ℕ → ℕ → ℚ} {Pf : ℕ → ℚ}
     (hT : ∀ A B C D, 0 ≤ T A B C D) (hP : ∀ f, 0 ≤ Pf f) (q k m : ℕ)
@@ -75,6 +77,7 @@ theorem le_shapesSum_of_term {σ : Type*} {Sh : Finset σ} {S : σ → Finset (�
     hi hj hh).trans <| (le_cellsSum_of_mem (hT s) (hP s) q (k s) (m s) hx).trans
     (le_shapesSum_of_mem hT hP q k m hs)
 
+#print axioms triple_single_le
 #print axioms le_cellContribution_of_term
 #print axioms le_cellsSum_of_mem
 #print axioms le_shapesSum_of_mem
