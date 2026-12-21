@@ -8822,6 +8822,7 @@ globs = [
   "Uniform2754LightPaidFromCaps",
   "Uniform2754LightRootFees",
   "Uniform2754LightStageSplit",
+  "Uniform2754LightTerminalSeven",
   "Uniform2754LightTicketFees",
   "Uniform2754LightWalkFees",
   "Uniform2754Limited",
