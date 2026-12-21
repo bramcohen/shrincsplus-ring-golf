@@ -8812,6 +8812,7 @@ globs = [
   "Uniform2754LightFactorSums",
   "Uniform2754LightJoinedSplit",
   "Uniform2754LightKronecker",
+  "Uniform2754LightLaneOps",
   "Uniform2754LightMarkedNest",
   "Uniform2754LightMarkedNestQ",
   "Uniform2754LightMarkedWindows",
