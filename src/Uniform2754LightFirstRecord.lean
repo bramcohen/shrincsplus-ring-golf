@@ -44,6 +44,30 @@ open scoped Classical
 def firstCount (D : Books) (i : Fin 3) (q e t : ℕ) (w : Window) : ℕ :=
   Reuse.prescribed D (Event.width i) q e t 6 ⟨⟨w.k,w.x,w.y,w.z⟩,w.tx,w.ty,w.tz⟩
 
+private theorem firstSum_swap {α : Type} (A : Finset α) (c : α → ℕ)
+    (f : Fin 4 → α → ℕ) (U : ℕ) :
+    (∑ d : Fin 4, ((∑ s ∈ A, c s * f d s : ℕ) : ℚ) / (2^192 * U : ℕ)) =
+      ∑ s ∈ A, ((c s : ℚ) / 2^192) * (((∑ d, f d s : ℕ) : ℚ) / U) := by
+  simp only [Nat.cast_sum, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, Finset.sum_div]
+  rw [sum_comm]
+  refine sum_congr rfl fun s _ => ?_
+  rw [mul_sum]
+  refine sum_congr rfl fun d _ => ?_
+  rw [div_mul_div_comm]
+
+private theorem firstTicket_sum (D : Books) (i : Fin 3) (q e t : ℕ) :
+    (∑ d : Fin 4, finalTicket D gridUnit i q e t d 0) =
+      ∑ s ∈ allMarked q, ((Reuse.prescribed D (Event.width i) q e t 6 s : ℚ) / 2^192) *
+        (((∑ d, fast 5 gridUnit i q d false true (Paired.Duty.start s) : ℕ) : ℚ) /
+          (rowUnit gridUnit q : ℕ)) :=
+  firstSum_swap (allMarked q) (Reuse.prescribed D (Event.width i) q e t 6)
+    (fun d s => fast 5 gridUnit i q d false true (Paired.Duty.start s)) (rowUnit gridUnit q)
+
+private theorem firstCount_start (D : Books) (i : Fin 3) (q e t : ℕ) (s : Marked) :
+    firstCount D i q e t (Paired.Duty.start s) = Reuse.prescribed D (Event.width i) q e t 6 s := by
+  rcases s with ⟨⟨_,_,_,_⟩,_,_,_⟩
+  rfl
+
 theorem firstTicket_record (D : Books) (i : Fin 3) (q e t : ℕ)
     (L : Window → ℕ) (src : FirstSource q L) (x : ℕ × ℕ) (pos : 0 < x.2)
     (record : firstNumerator ((allMarked q).image Paired.Duty.start) (firstCount D i q e t) L *
@@ -56,19 +80,9 @@ theorem firstTicket_record (D : Books) (i : Fin 3) (q e t : ℕ)
   have bound := firstRecord_bound src i _ dom (firstCount D i q e t) x pos record
   have inj : Set.InjOn Paired.Duty.start ↑(allMarked q) := start_injective.injOn
   rw [sum_image inj] at bound
-  refine le_trans (le_of_eq ?_) bound
-  have unit : deckUnit gridUnit i q 7 = rowUnit gridUnit q := rfl
-  simp only [finalTicket, show (0:ℕ) ≠ 7 by decide, if_false, if_true, unit,
-    Nat.cast_sum, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, Finset.sum_div]
-  rw [sum_comm]
-  refine sum_congr rfl fun s _ => ?_
-  have cnt : firstCount D i q e t (Paired.Duty.start s) =
-      Reuse.prescribed D (Event.width i) q e t 6 s := by
-    rcases s with ⟨⟨_,_,_,_⟩,_,_,_⟩
-    rfl
-  rw [cnt, mul_sum]
-  refine sum_congr rfl fun d _ => ?_
-  rw [div_mul_div_comm]
+  simp only [firstCount_start] at bound
+  rw [firstTicket_sum]
+  exact bound
 
 #print axioms firstTicket_record
 end
