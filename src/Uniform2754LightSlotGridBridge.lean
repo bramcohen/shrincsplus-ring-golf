@@ -122,7 +122,7 @@ private theorem rates_small (gs : List SlotGroup)
 private theorem rate_bound (w : Window) (u a c : ℕ) (d : Bool) (hc : c ≤ 4) :
     rateUnit u 6 d a (trim w a c) ≤ 8 := by
   have ht : trim w a c ≤ 4 := by unfold trim; split <;> omega
-  rw [rateUnit, show den u 6 / 4096 = 1 from rfl, Nat.mul_one]
+  rw [rateUnit, show den u 6 / 4096 = 1 by norm_num [den], Nat.mul_one]
   unfold enter
   split_ifs <;> omega
 
@@ -225,7 +225,7 @@ theorem profile_packed (B u : ℕ) (w : Window) (ty : w.ty ≤ 3) (tz : w.tz ≤
   apply packed_perm
   rw [groups, rates_append, rates_append, yellow w u ty hy, blue w u tz hz]
   apply Multiset.coe_eq_coe.mp
-  simp only [profileRates, rates, show num u 6 = 1 from rfl,
+  simp only [profileRates, rates, show num u 6 = 1 by norm_num [num],
     List.append_nil, ← Multiset.coe_add]
   ac_rfl
 
