@@ -357,6 +357,12 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [SideInteger](../src/Uniform2754IncompleteSideInteger.lean) proves `Backward.integerEntry` from a cutoff per source and an integer comparison per eligible transition. The [generator](../tools/incomplete_side_witness.py) emits JSON for a single stop. Use `python3 -B tools/incomplete_side_witness.py 0 5 7 6 1024 1/1000` for minimum age 0, length 5, height 7, count 6 and left stop 1024. For the matching right stop use 1019 and add `--right`. The triples in `cuts` give generation, coordinate and cutoff. The quadruples in `arcs` give current endpoint, generation, coordinate and charge. Omitted entries are zero. The [independent test](../tools/incomplete_side_witness_check.py) also checks the omitted charges. These scripts do not certify the data in Lean.
 
+### Kernel evaluation of a side
+
+[SideEval](../src/Uniform2754IncompleteSideEval.lean) computes rows in decreasing order of the endpoint. Each step adds the new endpoint, removes tiles whose starts exceed the current reach and reads the retained rows at the next permitted start. [SidePending](../src/Uniform2754IncompleteSidePending.lean) proves the sweep retains every eligible endpoint.
+
+[SideNumbers](../src/Uniform2754IncompleteSideNumbers.lean) computes charges using integer arithmetic for prices in thousandths. [SideIndex](../src/Uniform2754IncompleteSideIndex.lean) checks the inverse endpoint lookup for all sources ending before 2048. [SideSample](../src/Uniform2754IncompleteSideSample.lean) computes a left stop of 2043 from the parameters alone with `decide +kernel`. It checks the numerical recurrence. The comparison with the layout bound is a separate proof.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
