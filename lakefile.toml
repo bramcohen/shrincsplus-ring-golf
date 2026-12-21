@@ -9374,6 +9374,7 @@ globs = [
   "Uniform2754OrderedTallyGrid",
   "Uniform2754OrderedTerminalFee",
   "Uniform2754OrderedThree",
+  "Uniform2754OrderedTicketSupply",
   "Uniform2754OrderedTranslation",
   "Uniform2754OrderedUnionBound",
   "Uniform2754OrderedViews",
