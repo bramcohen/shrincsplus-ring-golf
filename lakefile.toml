@@ -8694,6 +8694,7 @@ globs = [
   "Uniform2754LateAliveProfile",
   "Uniform2754LateAliveRecord",
   "Uniform2754LateBlockFold",
+  "Uniform2754LateCensusDpPrice",
   "Uniform2754LateCensusDpStep",
   "Uniform2754LatePrefixAccount",
   "Uniform2754LatePrefixAccrue",
