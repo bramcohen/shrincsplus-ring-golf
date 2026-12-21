@@ -136,6 +136,39 @@ theorem priceFromBound {L q r : ℕ} {d : Fin 4} {m : Mask} {G : GroupPrice}
   exact feesFromBound L _ hq _ _ _ _ fun p t a D k hD hp =>
     roundedMenuFeeFrom bound s w.x p t a D k (by omega) hD hp
 
+def allFees (b A : ℕ) (F : OwnerFee) :=
+  ∑ p ∈ range (min 25 b+1), ∑ t ∈ admissibleAges b A p,
+    ∑ D ∈ range (b-p+1), ∑ k ∈ range (D+1),
+      multiply (cold (b-A) (p-t) (D-k)) (fun _ =>
+        multiply (hot A t k false) (fun _ => F p t false D k) +
+        multiply (hot A t k true) (fun _ => F p t true D k))
+
+def allPrice (q r b s A : ℕ) (G : GroupPrice) :=
+  allFees b A (menuFee q r b s A G)
+
+/-- No zero-front premise. In particular, at b = 0 the p = D = k = 0
+    term survives. Passing through cutLanes would drop this term. -/
+theorem allPriceBound {q r : ℕ} {d : Fin 4} {m : Mask} {G : GroupPrice}
+    (w : Window) (bound : RoundedMenuFrom 0 q r (q-w.k) d m G)
+    (s : ℕ) (ok : s+r ≤ w.k) (hw : w.k≤q) (hq : q≤28) :
+    cached gridUnit q d w s m r ≤ allPrice q r (q-w.k) s w.x G := by
+  have pay (p t : ℕ) (a : Bool) (D k : ℕ) (budget : D+p ≤ q-w.k) :
+      chosenFees gridUnit q d m r (q-w.k) s w.x p t a D k ≤
+        menuFee q r (q-w.k) s w.x G p t a D k := by
+    have h := roundedMenuFeeFrom bound s w.x p t a D k (by omega) (Nat.zero_le D) budget
+    rw [quoteFeesEq] at h
+    exact (cubeFeesBound _ _ _ _ _ _ _ _ _ _ _ _ _).trans h
+  unfold cached splitLanes allPrice allFees
+  refine sum_le_sum fun p hp => sum_le_sum fun t _ =>
+    sum_le_sum fun D hD => sum_le_sum fun k _ => ?_
+  rw [mem_range] at hp hD
+  have budget : D+p ≤ q-w.k := by omega
+  simp only [multiplyEq,← coldEq,← hotEq,← quietEq]
+  exact Nat.mul_le_mul (coldBound q hq _ _ _ _) (Nat.add_le_add
+    (Nat.mul_le_mul (hotBound q _ _ _ _ _) (pay p t false D k budget))
+    (Nat.mul_le_mul (hotBound q _ _ _ _ _) (pay p t true D k budget)))
+
+#print axioms allPriceBound
 #print axioms priceFromBound
 #print axioms roundedMenuBound_of_small
 #print axioms priceBound28
