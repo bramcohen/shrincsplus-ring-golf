@@ -323,6 +323,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [StartTable](../src/Uniform2754IncompleteStartTable.lean) proves `paidOfStarts` for rows using the reference suffix. It takes the stored moment bounds and a table for each required length. The explicit branch uses the start-dependent primary prices and a marker certificate per level. The area branch uses the exact residue formula.
 
+[RateLayers](../src/Uniform2754IncompleteRateLayers.lean) groups excess payments by generation. [RateInterval](../src/Uniform2754IncompleteRateInterval.lean) counts reachable slots by splitting the circular interval at 2049. [RateCeiling](../src/Uniform2754IncompleteRateCeiling.lean) uses the counts to price a given threshold. [RateCut](../src/Uniform2754IncompleteRateCut.lean) proves that cutting at a generation charges the earlier hits at full price and the remaining count at the threshold. Cutting at the height gives a zero threshold. The [numerical test](../tools/incomplete_rate_counts_check.py) checks wrapped intervals and the cutoff formula.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
