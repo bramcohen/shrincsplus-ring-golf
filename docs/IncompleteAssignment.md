@@ -744,6 +744,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1RankOracle](../src/Uniform2754IncompleteD1RankOracle.lean) proves `rankOracle = rankPrice` for all inputs and supplies `rankAtKeyEq` for packed masks before date 32. The three RankPriceData modules verify 2,903 prices. The cache falls back to the verified calculation on a miss. Run `python3 tools/d1_rank_prices.py --write` to regenerate the price data.
 
+[D1SplitLayer](../src/Uniform2754IncompleteD1SplitLayer.lean) groups the forward step by selections of active lanes. [D1SplitProduct](../src/Uniform2754IncompleteD1SplitProduct.lean) gives the exact strict transform for each destination in units of 2⁻¹⁷⁶, plus the contribution where every anonymous lane survives.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
