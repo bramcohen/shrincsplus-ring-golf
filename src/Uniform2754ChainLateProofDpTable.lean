@@ -43,7 +43,7 @@ theorem total_le_tableMoment (j : Fin 44) (k : Fin 3) (i : Fin 28) (weights : Li
     (mul_le_mul_of_nonneg_left (upper p hp) (Load.capPos k))
     (mul_nonneg (by norm_num : (0:ℚ) ≤ 2) (p.quoteNN k (i.val+1) j.val d))) ?_
   rw [weightedCoeff_eq weights _ d p hd, Profile.quote, div_pow]
-  exact le_of_eq (by field_simp; ring)
+  exact le_of_eq (by field_simp)
 
 theorem tableDegree_eq (h m : ℕ) : tableDegree h m = degree h m := by
   unfold tableDegree degree trim
@@ -60,9 +60,13 @@ theorem dpBill_le_table (j : Fin 44) (k : Fin 3) (i : Fin 28) (weights : List �
   dsimp only
   apply sum_le_sum
   intro c _
-  unfold ordered
-  split_ifs
-  · exact le_rfl
+  by_cases h : ordered j c
+  · rw [if_pos h]
+    unfold ordered at h
+    rw [if_pos h]
+  rw [if_neg h]
+  unfold ordered at h
+  rw [if_neg h]
   refine mul_le_mul_of_nonneg_left ?_ (by unfold scale Load.commonPrice Load.common; positivity)
   unfold projectedBill
   rw [tableSizes_eq]
