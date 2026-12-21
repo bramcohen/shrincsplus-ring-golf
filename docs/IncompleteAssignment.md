@@ -297,6 +297,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [ForestGrid](../src/Uniform2754IncompleteForestGrid.lean) checks the power inequality between each marker price and its adjacent eighth-root nodes. [ForestRows](../src/Uniform2754IncompleteForestRows.lean) verifies all 243 positive levels and degrees in the range 1 ≤ j ≤ 9 and 2 ≤ r ≤ 28. Level zero uses the zero label price. The [interpolation test](../tools/incomplete_forest_chord_check.py) also checks sample coefficient sums.
 
+[ForestChord](../src/Uniform2754IncompleteForestChord.lean) proves that the power inequality is preserved by finite sums and products. [ForestReplayChord](../src/Uniform2754IncompleteForestReplayChord.lean) propagates the inequality through the entire marker recurrence. [ForestSupport](../src/Uniform2754IncompleteForestSupport.lean) shows that the constant coefficient ignores marker prices and that every coefficient above the number of steps vanishes.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
