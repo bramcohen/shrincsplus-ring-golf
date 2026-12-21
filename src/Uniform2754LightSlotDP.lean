@@ -35,7 +35,7 @@ theorem dp_tail (g : ℕ → ℕ) (a0 B : ℕ) (hB : ∀ a, a ≤ a0 → g a ≤
       | zero => exact hB a0 le_rfl
       | succ d ih => exact (hstep (a0 + d) (Nat.le_add_right _ _)).trans ih
     have h := key (a - a0)
-    rwa [Nat.add_sub_cancel' (by omega)] at h
+    rwa [Nat.add_sub_of_le (by omega)] at h
 
 theorem dp_bound2 (g m : ℕ → ℕ → ℕ) (T : ℕ → ℕ → ℕ → ℕ) (hT : ∀ b a x y, x ≤ y → T b a x ≤ T b a y)
     (h0 : ∀ b, g b 0 ≤ m b 0) (hs : ∀ b a, g b (a + 1) ≤ T b a (g b a))
