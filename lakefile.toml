@@ -9060,6 +9060,7 @@ globs = [
   "Uniform2754LightLaneRound",
   "Uniform2754LightLaneShift",
   "Uniform2754LightLaneSplice",
+  "Uniform2754LightLaneSupport",
   "Uniform2754LightLaneTranspose",
   "Uniform2754LightMarkedNest",
   "Uniform2754LightMarkedNestQ",
