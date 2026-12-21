@@ -13,7 +13,7 @@ set_option maxRecDepth 32000
 
 def rootNumerator (u q : ℕ) (p : Menu) :=
   ∑ l ∈ range (q+1), q.choose l * ((u-1)^(q-l) *
-    recordPrice u 0 q p (Paired.Duty.start (origin l)))
+    recordPrice u 0 q p (Paired.Duty.start (Reuse.origin l)))
 
 theorem rootTicket_record (D : Books) (i : Fin 3) (q e t : ℕ) (p : Menu)
     (hu : Event.width i ≤ 64) (hq : q ≤ 28)
@@ -39,9 +39,9 @@ theorem rootTicket_record (D : Books) (i : Fin 3) (q e t : ℕ) (p : Menu)
   refine recordScale _ _ _ 6 _ _ _ _ x pos hp ?_ record
   rw [rootNumerator, mul_sum, mul_sum]
   refine sum_le_sum fun l hl => ?_
-  have hv : domain q (Paired.Duty.start (origin l)) := by
+  have hv : domain q (Paired.Duty.start (Reuse.origin l)) := by
     have he := mem_range.mp hl
-    simp [domain, valid, Paired.Duty.start, origin] <;> omega
+    simp [domain, valid, Paired.Duty.start, Reuse.origin] <;> omega
   rw [walkEq 5 _ _ _ (by decide) hu hq 7 false false _ hv.1, slicedRoll,
     recordPrice_eq]
   rw [mul_left_comm (3999 * 999^6 * H q), mul_left_comm (4000 * 1000^6 * _)]
