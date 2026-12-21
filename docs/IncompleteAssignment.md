@@ -456,6 +456,8 @@ Each of 70 replay modules is followed by its comparison proof. [SideCatalog](../
 
 [SideGeometricKey](../src/Uniform2754IncompleteSideGeometricKey.lean) constructs a start choice and bounds its primary mass by the certified single price times the row premium. This comparison holds for every moment vector. [SideSamples](../src/Uniform2754IncompleteSideSamples.lean) shows that the cumulative row at a checked segment boundary can also supply the continuation for a first interval.
 
+[SideBoundary](../src/Uniform2754IncompleteSideBoundary.lean) allows a separate charge for intervals that start at zero. Every continuation after the first step has a positive lower endpoint, so the extra charge disappears from those continuations. At the root only the sum over boundary intervals remains.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
