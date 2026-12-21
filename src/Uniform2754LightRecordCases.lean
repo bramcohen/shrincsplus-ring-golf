@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Tactic.NormNum
 
 /-! UNTESTED. Case glue for the record bridge: the first-payment bound (ticket 0), the interior bounds (tickets 1..6)
 and the root bound (ticket 7) assemble into the single bound `T i p <= recordBound x i p` for every p < 8, with

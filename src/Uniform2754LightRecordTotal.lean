@@ -1,4 +1,6 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /-! UNTESTED. Summary level of the first-payment records.  If every public stage price `price b i` is bounded by the
