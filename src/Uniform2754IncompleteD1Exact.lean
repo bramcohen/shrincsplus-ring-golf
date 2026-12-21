@@ -36,13 +36,27 @@ theorem levelChecked (q L c b : ℕ) (route : {r : Route // Route.allowed t r}) 
   rw [chord,if_pos rfl]
   exact partBound _
 
+/-- The comparison uses one primary price for each reachable count. -/
+abbrev Offer (m q L h c : ℕ) := {a : Primary // Layout.StartChoice m q L h c a}
+
+def menuOffer {L h : ℕ} (xs : Menu m L h q) (c : ℕ) (lo : 2 ≤ c) (hi : c ≤ q) :
+    Offer m q L h c :=
+  ⟨(xs c lo hi).primary, Layout.Backward.keyChoice (xs c lo hi) q⟩
+
+def mixedOffer (m q L h c : ℕ) (price : ℚ≥0) (pos : 0 < price)
+    (flags degrees : Layout.Threshold) (hf : ∀ y i z, 0 ≤ flags y i z)
+    (hd : ∀ y i z, 0 ≤ degrees y i z) : Offer m q L h c :=
+  ⟨⟨price,pos,nonnegPart (Layout.startFlags m q L h c flags price),
+      fun e => nonnegPart (Layout.startDegrees m q L h c e degrees)⟩,
+    ⟨flags,hf,Or.inr ⟨partBound _,degrees,hd,fun _ _ => partBound _⟩⟩⟩
+
 /-- Choices for a row. The height and minimum age fix the types of the menus. -/
 structure Plan (t q m : ℕ) where
   windows : Windows
   explicitForest : ℕ → Bool
   short : ∀ L, explicitForest L = true → L ≤ 8
-  keys : ∀ L, explicitForest L = true → ¬ Layout.Backward.maxTravel m q L < 2048-L →
-    Menu m L (Secondary.height t L) q
+  offers : ∀ L, explicitForest L = true → ¬ Layout.Backward.maxTravel m q L < 2048-L →
+    ∀ c, 2 ≤ c → c ≤ q → Offer m q L (Secondary.height t L) c
   path : ℕ → ℕ → ℕ → {r : Route // Route.allowed t r}
   areaPath : ℕ → {r : Route // Route.allowed t r}
   tilt : ∀ L : ℕ, Tilt q t (Secondary.height t L) L
@@ -64,7 +78,7 @@ variable (p : Plan t q m)
 def primary (L c : ℕ) : Primary :=
   if h : p.explicitForest L = true ∧ ¬ Layout.Backward.maxTravel m q L < 2048-L ∧
       2 ≤ c ∧ c ≤ q then
-    (p.keys L h.1 h.2.1 c h.2.2.1 h.2.2.2).primary
+    (p.offers L h.1 h.2.1 c h.2.2.1 h.2.2.2).val
   else ⟨1,zero_lt_one,0,fun _ => 0⟩
 
 def levels (L c : ℕ) : List (Term t) :=
@@ -104,7 +118,7 @@ theorem checked (M : ℕ → ℚ≥0) (lo : 4 ≤ q) (hi : q ≤ 28) (L : ℕ) (
       have h : p.explicitForest L = true ∧ ¬ Layout.Backward.maxTravel m q L < 2048-L ∧
           2 ≤ c ∧ c ≤ q := ⟨e,short,hc,hq⟩
       rw [primary,dif_pos h]
-      exact Layout.Backward.keyChoice (p.keys L e short c hc hq) q
+      exact (p.offers L e short c hc hq).property
     · exact checkedList (n := Secondary.height t L) (q := q) (L := L) (c := c)
         (fun i => exactLevel q L c (i.val+1) (p.path L c (i.val+1)))
         (fun i => levelChecked q L c (i.val+1) (p.path L c (i.val+1)))
