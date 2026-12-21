@@ -70,8 +70,8 @@ theorem endpointPriced_of_ceilings
   intro k j mv e e' m hm hce hpe hce' hpe' hl
   have hj : j < 44 := by have := cell_lt_thirtysix hce; omega
   exact cross_of_quotes k j mv hj (R k j mv)
-    (fun e m hm hc hp y => hy k j mv e m hm hc hp hj y)
-    (fun e e' m hm hc hp hc' hp' hl => hc k j mv e e' m hm hc hp hc' hp' hl) e e' m hm hce hpe hce' hpe' hl
+    (fun e m hm c1 p1 y => hy k j mv e m hm c1 p1 hj y)
+    (fun e e' m hm c1 p1 c2 p2 l1 => hc k j mv e e' m hm c1 p1 c2 p2 l1) e e' m hm hce hpe hce' hpe' hl
 
 #print axioms endpointPriced_of_ceilings
 
