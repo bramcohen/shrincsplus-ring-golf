@@ -1,0 +1,57 @@
+import Uniform2754LightSlotTail
+import Uniform2754LightCostBridge
+import Uniform2754ChainRadiusProofJointShiftCharge
+
+/-! UNTESTED. Interpret the kept and omitted rows against the sliced
+source transition, using the same sliced word for every arrival count. -/
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
+open Finset Paths Paired Paired.Duty.Numeric Paired.RapidRank
+open Paired.Duty.RefinedGate.ArrivalExpansion
+open _root_.Uniform2754.LightSlotGrid _root_.Uniform2754.LightSlotTail
+noncomputable section
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 32000
+
+def stepWord (u b : ℕ) (w : Window) (h : Bool) (e l s hb t : ℕ) :=
+  slicedWord 5 u b w.k e l s h true (decide (hb = 1)) ⟨t % 4, Nat.mod_lt _ (by decide)⟩
+
+def stepNext (q : ℕ) (w : Window) (F : Paired.Duty.Numeric.Kernel) (n hb s hit : ℕ) :=
+  F (decide (hb = 1)) true (Paired.Duty.fullStep w q (w.k+n) s hit)
+
+theorem sliced_bill (u b q : ℕ) (w : Window) (h : Bool) (F : Paired.Duty.Numeric.Kernel)
+    (n : ℕ) :
+    slicedCost 5 u b q w h true (incomingWord u b q w) F n =
+      billAt q u b (den u b) (16*radix b) w (stepWord u b w h) (stepNext q w F) n := by
+  rw [slicedCost_eq_costN] <;> rfl
+
+#print axioms sliced_bill
+
+/-- The kept certificate covers the first rows at ratio 1999/2000.
+The remaining rows use a separate grouped envelope with denominator d. -/
+theorem sliced_grouped_step {ι : Type} (q cut u b d : ℕ) (hcut : cut ≤ q) (hd : 0 < d)
+    (w : Window) (h : Bool) (P : ℕ → Paired.Duty.Numeric.Kernel)
+    (size : w.k+w.x+w.y+w.z ≤ q) (hy : w.y = 0 → w.ty = 0) (hz : w.z = 0 → w.tz = 0)
+    (J : ℕ → Finset ι) (menu upper : ℕ → ι → ℕ) (part : ℕ → ℕ → ι → ℕ)
+    (hparts : ∀ n, cut+1 ≤ n → n ≤ q → ∀ e ≤ n,
+      d * weightAt q (den u b) (16*radix b) w (stepWord u b w h) (stepNext q w (P (b+1))) n e ≤
+        ∑ j ∈ J n, menu n j * part n e j)
+    (hmax : ∀ n, cut+1 ≤ n → n ≤ q → ∀ e ≤ n, ∀ j ∈ J n, part n e j ≤ upper n j)
+    (hk : 1999 * (∑ n ∈ range (cut+1),
+      slicedCost 5 u b q w h true (incomingWord u b q w) (P (b+1)) n) ≤
+        2000 * (advanceUnit u b q 1 * P b h true w))
+    (hr : 2000 * packedSpill q cut (groups w u b q) (groupedCap J menu upper) ≤
+        d * (advanceUnit u b q 1 * P b h true w)) :
+    999 * (∑ n ∈ range (q+1),
+      slicedCost 5 u b q w h true (incomingWord u b q w) (P (b+1)) n) ≤
+        1000 * advanceUnit u b q 1 * P b h true w := by
+  simp only [sliced_bill] at hk ⊢
+  rw [Nat.mul_assoc 1000]
+  have bound := grouped_step q cut u b (den u b) (16*radix b) d 1
+    (advanceUnit u b q 1 * P b h true w) hcut hd w (stepWord u b w h)
+    (stepNext q w (P (b+1))) (groups_le w u b q size hy hz) J menu upper part hparts hmax
+  simp only [one_mul] at bound
+  exact bound hk hr
+
+#print axioms sliced_grouped_step
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
