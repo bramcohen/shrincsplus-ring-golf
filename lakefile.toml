@@ -8802,6 +8802,7 @@ globs = [
   "Uniform2754OrderedMenuOfCoverage",
   "Uniform2754OrderedOccurrenceUnion",
   "Uniform2754OrderedOmission",
+  "Uniform2754OrderedPhysUnion",
   "Uniform2754OrderedPrice",
   "Uniform2754OrderedProjFactor",
   "Uniform2754OrderedReserve",
