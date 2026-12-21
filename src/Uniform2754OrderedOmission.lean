@@ -6,6 +6,7 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Tactic.Ring
 /-!
 UNTESTED (not built by the author).
 
