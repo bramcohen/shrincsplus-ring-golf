@@ -576,6 +576,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1TraceFees](../src/Uniform2754IncompleteD1TraceFees.lean) minimizes the remaining release charge over rebate sets of the size indicated by the final flags. The minimum covers every degree and is bounded by the actual discounted charge.
 
+[D1GroupIndex](../src/Uniform2754IncompleteD1GroupIndex.lean) groups the minimized charges by recent count and high-rate count. One upper bound per class suffices for every stored moment degree.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.

@@ -7673,6 +7673,7 @@ globs = [
   "Uniform2754IncompleteD1FeeWord",
   "Uniform2754IncompleteD1FinalCount",
   "Uniform2754IncompleteD1Fresh",
+  "Uniform2754IncompleteD1GroupIndex",
   "Uniform2754IncompleteD1GroupedMarker",
   "Uniform2754IncompleteD1GroupedNodes",
   "Uniform2754IncompleteD1HistoryBound",
