@@ -7687,6 +7687,7 @@ globs = [
   "Uniform2754IncompleteD1ShortMarker",
   "Uniform2754IncompleteD1Stored",
   "Uniform2754IncompleteD1Sweep",
+  "Uniform2754IncompleteD1SweepBound",
   "Uniform2754IncompleteD1Telescope",
   "Uniform2754IncompleteD1TrimChord",
   "Uniform2754IncompleteDegrees",
