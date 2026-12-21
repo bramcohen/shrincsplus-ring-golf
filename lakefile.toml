@@ -6115,6 +6115,7 @@ globs = [
   "Uniform2754HighEndpointRoleCollapse",
   "Uniform2754HighEndpointRouteArcs",
   "Uniform2754HighEndpointSpanTen",
+  "Uniform2754HighEndpointWeightedSelector",
   "Uniform2754HighLoadCarrierAccept",
   "Uniform2754HighLoadCarrierBins",
   "Uniform2754HighLoadCarrierClose",
