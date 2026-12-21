@@ -4419,6 +4419,7 @@ globs = [
   "Uniform2754ChainRepairGapClipTally",
   "Uniform2754ChainRepairGapClipUnion",
   "Uniform2754ChainRepairGapCoarse",
+  "Uniform2754ChainRepairGapCoefficient",
   "Uniform2754ChainRepairGapCollect",
   "Uniform2754ChainRepairGapConditioned",
   "Uniform2754ChainRepairGapCut",
