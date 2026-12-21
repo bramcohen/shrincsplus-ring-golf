@@ -403,6 +403,8 @@ The generator chooses the digit width from the work width, ten extra bits for th
 
 [SideBatch](../src/Uniform2754IncompleteSideBatch.lean) defines the price and size functions for a batch. [SideBatchCost](../src/Uniform2754IncompleteSideBatchCost.lean) proves `pointFee` for every eligible endpoint and lane. [SideBatchBound](../src/Uniform2754IncompleteSideBatchBound.lean) supplies `Lane.Valid` from the batch grid and proves `sideLe`. A checked batch therefore bounds the original scalar side at every stop through the batch limit. A lane configured at minimum age 1 supports both age 0 and age 1 outputs.
 
+[SideBatchTotal](../src/Uniform2754IncompleteSideBatchTotal.lean) proves `Batch.blockLe`. For a batch ending at 2048−L with at least two lanes, the two checked sides and their root size checks bound the full scalar block by the calculated integer amount. The grid size and width conditions imply that the dot product fits across the lanes.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
