@@ -161,11 +161,11 @@ theorem shifted_digit (c a : ℕ → ℕ) (M m : ℕ) (hm : m < M)
 #print axioms conv_lt_guard
 #print axioms shifted_digit
 
-private theorem block_sum_le (M A : ℕ) (xs : ℕ → Rates) (ha : ∀ m < M, mass (xs m) ≤ A)
+private theorem block_sum_le (M A : ℕ) (xs : ℕ → Rates) (ha : ∀ m < M, (∑ i ∈ range 81, lanes (xs m) i) ≤ A)
     (m : ℕ) :
     (∑ j ∈ range 81, runDigits M (fun i => lanes (xs i)) (81*m+j)) ≤ A := by
   by_cases hm : m < M
-  · refine le_trans ?_ ((sum_lanes_le (xs m)).trans (ha m hm))
+  · refine le_trans ?_ (ha m hm)
     refine sum_le_sum fun j hj => ?_
     have h := mem_range.mp hj
     rw [runDigits, if_pos (by omega), show (81*m+j)/81 = m by omega,
@@ -176,7 +176,7 @@ private theorem block_sum_le (M A : ℕ) (xs : ℕ → Rates) (ha : ∀ m < M, m
     exact Nat.zero_le _
 
 /-- A window of 81 consecutive digits meets at most two adjacent profiles. -/
-theorem band_le_two (M A : ℕ) (xs : ℕ → Rates) (ha : ∀ m < M, mass (xs m) ≤ A)
+theorem band_le_two_sum (M A : ℕ) (xs : ℕ → Rates) (ha : ∀ m < M, (∑ i ∈ range 81, lanes (xs m) i) ≤ A)
     (r : ℕ) : arrivalBand (runDigits M (fun i => lanes (xs i))) r ≤ A+A := by
   let k := r/81-1
   let a := runDigits M (fun i => lanes (xs i))
@@ -201,6 +201,10 @@ theorem band_le_two (M A : ℕ) (xs : ℕ → Rates) (ha : ∀ m < M, mass (xs m
     rw [show 81*(k+1)+i = 81*k+(81+i) by omega]
     unfold f a
     split <;> first | exact le_rfl | exact Nat.zero_le _
+
+theorem band_le_two (M A : ℕ) (xs : ℕ → Rates) (ha : ∀ m < M, mass (xs m) ≤ A)
+    (r : ℕ) : arrivalBand (runDigits M (fun i => lanes (xs i))) r ≤ A+A :=
+  band_le_two_sum M A xs (fun m hm => (sum_lanes_le (xs m)).trans (ha m hm)) r
 
 theorem guard_of_mass (M A C : ℕ) (xs : ℕ → Rates) (c : ℕ → ℕ)
     (hc : ∀ i, 81 ≤ i → c i = 0) (bound : ∀ i < 81, c i ≤ C)
@@ -352,4 +356,40 @@ theorem profile_prefix (N y z ty tz : ℕ) (hty : ty ≤ 3) (htz : tz ≤ 3)
     _ = _ := by norm_num
 
 #print axioms profile_prefix
+
+theorem lanes_prefix (xs : Rates) : (∑ i ∈ range 81, lanes xs i) = prefixMass xs 8 := by
+  rw [show (81:ℕ) = 9*9 from rfl, flatten9, prefixMass]
+  refine sum_congr rfl fun n hn => ?_
+  have hn' := mem_range.mp hn
+  have cell (e : ℕ) (he : e < 9) :
+      lanes xs (9*n+e) = if e ≤ n then table xs n e else 0 := by
+    simp only [lanes, show 9*n+e < 81 by omega, true_and,
+      show (9*n+e)/9 = n by omega, show (9*n+e)%9 = e by omega]
+  symm
+  calc
+    rowMass xs n = ∑ e ∈ range (n+1), lanes xs (9*n+e) := by
+      unfold rowMass
+      refine sum_congr rfl fun e he => ?_
+      have h := mem_range.mp he
+      rw [cell e (by omega), if_pos (by omega)]
+    _ = ∑ e ∈ range 9, lanes xs (9*n+e) := by
+      refine sum_subset (range_mono (by omega : n+1 ≤ 9)) ?_
+      intro e he outside
+      have h : ¬ e < n+1 := fun lt => outside (mem_range.mpr lt)
+      rw [cell e (mem_range.mp he), if_neg (by omega)]
+
+theorem profile_guard (M : ℕ) (xs : ℕ → Rates) (c : ℕ → ℕ)
+    (hc : ∀ i, 81 ≤ i → c i = 0) (bound : ∀ i < 81, c i ≤ 999*6*2^300)
+    (ha : ∀ m < M, prefixMass (xs m) 8 ≤ 6*2^32) (r : ℕ) :
+    conv c (runDigits M (fun i => lanes (xs i))) r < 2^351 := by
+  have sumBound : ∀ m < M, (∑ i ∈ range 81, lanes (xs m) i) ≤ 6*2^32 := by
+    intro m hm
+    rw [lanes_prefix]
+    exact ha m hm
+  have budget : (999*6*2^300:ℕ) * (6*2^32+6*2^32) < 2^351 := by decide
+  exact conv_lt_guard c _ (999*6*2^300) 351 hc bound
+    (fun j => (Nat.mul_le_mul_left _ (band_le_two_sum M _ xs sumBound j)).trans_lt budget) r
+
+#print axioms lanes_prefix
+#print axioms profile_guard
 end Uniform2754.LightSlotGrid
