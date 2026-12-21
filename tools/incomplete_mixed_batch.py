@@ -140,7 +140,7 @@ def link(name, length, age, cap, price):
     n = stop+1
     lines = []
     emit = lines.append
-    emit(f"""import Uniform2754IncompleteSideFlagRun
+    emit(f"""import Uniform2754IncompleteSideFlagEvidence
 import Uniform2754IncompleteSideFlagFast
 import Uniform2754IncompleteSideFlagDot
 import {name}
@@ -231,6 +231,9 @@ end {side}
                 pairs.append(f"flagDot {n} {i%4} {j%4} Left.{a} Right.{b}")
     emit("theorem amount :\n    " + " +\n    ".join(pairs) + " = output := calculated")
     emit(f"""theorem totalEq : Left.data.total Right.data = output := amount
+theorem evidence : Four.Spec.Evidence spec output :=
+  ⟨valid,by decide,by decide,rfl,Left.data,Right.data,totalEq⟩
+#print axioms evidence
 #print axioms totalEq
 #print axioms amount
 end Uniform2754.SideEval.Wide.{name}""")

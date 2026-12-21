@@ -476,6 +476,8 @@ Run `python3 -B tools/d1_mixed_generate.py OUT` to write the reduced numerical b
 
 [SideFlagKey](../src/Uniform2754IncompleteSideFlagKey.lean) sums all starts and constructs `Geometric.Key` with value `R.total T / 2^152` from two valid runs. Applying `Geometric.Key.offer` then gives a bound for every admissible moment vector.
 
+Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the numerical book. Compile the printed modules in order with the numerical modules available. The 42 mixed links each prove [Evidence](../src/Uniform2754IncompleteSideFlagEvidence.lean) for one output. `D1MixedStatement` lists the claims independently of the replay data, and `D1MixedEvidence.checked` combines their proofs.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.

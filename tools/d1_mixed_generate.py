@@ -6,7 +6,7 @@ in dependency order. Each proposed integer is checked by the Lean kernel.
 from pathlib import Path
 import argparse
 
-from incomplete_mixed_batch import generate as mixed
+from incomplete_mixed_batch import generate as mixed, link
 from incomplete_side_batch import generate as scalar, bridge
 
 
@@ -141,7 +141,41 @@ def write_book(out):
     return modules
 
 
+def write_links(out):
+    """Link the existing mixed numerical modules to a small shared statement."""
+    out.mkdir(parents=True, exist_ok=True)
+    namespace = "Uniform2754.SideEval.Wide.D1MixedEvidence"
+    modules = []
+    fields, proofs = [], []
+
+    def write(name, body):
+        (out / (name + ".lean")).write_text(body.rstrip() + "\n", encoding="utf-8")
+        modules.append(name)
+
+    for row in MIXED.splitlines():
+        length, age, cap, price, expected = map(int, row.split())
+        key = f"D1Mixed{length}M{age}C{cap}P{price}"
+        write(key + "Link", link(key, length, age, cap, price))
+        height = 10-(length-1).bit_length()
+        spec = f"⟨{2048-length},{length},{height},{price},{cap},{age},{cap.bit_length()}⟩"
+        fields.append(f"  key{len(fields)} : Four.Spec.Evidence {spec} {expected}")
+        proofs.append(f"  key{len(proofs)} := {key}.evidence")
+    write("D1MixedStatement", "\n".join([
+        "import Uniform2754IncompleteSideFlagEvidence", f"namespace {namespace}",
+        "structure Checks : Prop where", *fields, f"end {namespace}",
+    ]))
+    write("D1MixedEvidence", "\n".join([
+        *(f"import {module}" for module in modules), f"namespace {namespace}",
+        "set_option Elab.async false", "set_option maxHeartbeats 5000000",
+        "theorem checked : Checks where", *proofs, "#print axioms checked", f"end {namespace}",
+    ]))
+    return modules
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    print(*write_book(parser.parse_args().output), sep="\n")
+    parser.add_argument("--links", action="store_true",
+                        help="emit the mixed evidence modules after generating the numerical book")
+    args = parser.parse_args()
+    print(*(write_links if args.links else write_book)(args.output), sep="\n")
