@@ -12301,6 +12301,7 @@ globs = [
   "Uniform2754WorkerCoverPackZero",
   "Uniform2754WorkerCuts44",
   "Uniform2754WorkerEndpointPriced",
+  "Uniform2754WorkerOrderedBooked",
   "Uniform2754WorkerPriceBooked",
   "Uniform2754WorkerPriceBridge",
   "Uniform2754WorkerPriceTable",
