@@ -14,9 +14,9 @@ set_option maxHeartbeats 2400000
 def nearWindow (w : Window) : Window := ⟨w.k, w.x, 0, 0, w.tx, 0, 0⟩
 
 theorem choices_nearWindow (n : ℕ) (d : Fin 4) (w : Window) (E L : ℕ) :
-    choices n d w E L near = choices n 0 (nearWindow w) E L near := by
+    WideFinal.choices n d w E L WideFinal.near = WideFinal.choices n 0 (nearWindow w) E L WideFinal.near := by
   ext f
-  simp [choices, billFlag, legalFlag, near, nearWindow] <;> rfl
+  simp [WideFinal.choices, billFlag, legalFlag, WideFinal.near, nearWindow] <;> rfl
 
 theorem hotRows_nearWindow (n : ℕ) (d : Fin 4) (w : Window) (E L : ℕ) :
     hotRows n d w E L = hotRows n 0 (nearWindow w) E L := by

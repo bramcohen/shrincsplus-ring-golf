@@ -2322,7 +2322,6 @@ globs = [
   "ShrincsGolfCandidate.Bgs4.Security.WaveD.ShortR",
   "ShrincsGolfCandidate.Bgs4.Security.WaveD.ShortRAdaptive",
   "ShrincsGolfCandidate.Bgs4.Security.WaveD.WaveDKernel",
-  "ShrincsGolf",
   "Sibling",
   "SiblingAtoms",
   "SiblingEnvelope",
