@@ -851,6 +851,8 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 
 [D1PackedBins](../src/Uniform2754IncompleteD1PackedBins.lean) packs the final class totals into 384-bit fields after checking total mass. [D1PackedSlice](../src/Uniform2754IncompleteD1PackedSlice.lean) verifies one initial count at a time. [D1SliceValue](../src/Uniform2754IncompleteD1SliceValue.lean) and [D1SliceAnchor](../src/Uniform2754IncompleteD1SliceAnchor.lean) combine these checks by summing the corresponding fields over all initial counts before the final division by the lane factorial.
 
+[D1SliceSingle](../src/Uniform2754IncompleteD1SliceSingle.lean) specializes a checked price table to the single-height cost on the required classes. [D1PackedPartsCheck](../src/Uniform2754IncompleteD1PackedPartsCheck.lean) permits splitting each initial count further by survivor index and checks that concatenating the index lists gives the full range. [D1PartsValue](../src/Uniform2754IncompleteD1PartsValue.lean) and [D1PartsAnchor](../src/Uniform2754IncompleteD1PartsAnchor.lean) sum the separate bounds over that partition.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
