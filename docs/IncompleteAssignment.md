@@ -393,6 +393,8 @@ The generator chooses the digit width from the work width, ten extra bits for th
 
 [SideOrdered](../src/Uniform2754IncompleteSideOrdered.lean) proves that a cached price lookup equals pricing the cumulative row at the next threshold, and that dropping higher breakpoints preserves all remaining lookups. [SideLive](../src/Uniform2754IncompleteSideLive.lean) proves that trimming retains precisely the eligible endpoints of a sorted list and that the collected charges remain sorted.
 
+[SideFrame](../src/Uniform2754IncompleteSideFrame.lean) compares two frames by their answers to all remaining queries. [SideChain](../src/Uniform2754IncompleteSideChain.lean) proves `replayEq`. Any verified segment chain from the empty frame to row zero has the same final flag and both root outputs as the uninterrupted sweep. This permits different segment budgets without changing the result.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
