@@ -28,5 +28,24 @@ theorem matrix_of_rows (u b q : ℕ) (next : Menu) (digit : ℕ → ℕ → ℕ)
 
 #print axioms matrix_of_rows
 
+def profileCheck (u b q : ℕ) (coeff : Window → ℕ → ℕ → ℕ) (w : Window) : Bool :=
+  let grid := arrivalGrid u b q w
+  (List.range (min 8 (q-w.k-w.x) + 1)).all fun n =>
+    (List.range (n+1)).all fun e =>
+      decide (2^32 * gridDigit grid n e ≤ coeff w n e * (den u b / 4096)^n)
+
+theorem profile_of_windows (u b q : ℕ) (coeff : Window → ℕ → ℕ → ℕ)
+    (checks : ∀ w, domain q w → profileCheck u b q coeff w = true) :
+    ProfileSource u b q coeff := by
+  intro w hw n hn ok e he
+  have test := checks w hw
+  simp only [profileCheck, List.all_eq_true, List.mem_range, decide_eq_true_eq] at test
+  obtain ⟨size, _, _, _, _, hy, hz⟩ := hw
+  have hc := groups_le w u b q size hy hz
+  rw [arrival_eq, ← arrivalGrid_eq u b q w hc n e hn (by omega) he]
+  exact test n (by omega) e (by omega)
+
+#print axioms profile_of_windows
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
