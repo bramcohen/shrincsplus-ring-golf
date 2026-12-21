@@ -377,6 +377,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [SideWideResidue](../src/Uniform2754IncompleteSideWideResidue.lean) proves that the residue at distance d and level i is −(d·2^i + 1024) modulo 2049. [SideWideHits](../src/Uniform2754IncompleteSideWideHits.lean) recovers the scalar interval count including wraparound. [SideWideRates](../src/Uniform2754IncompleteSideWideRates.lean) proves `ratesEq` for up to 2048 distances, digit width at least 17, j ≤ 10, L·2^h ≤ 2048 and c ≤ 28. One vector serves every x, with stop (2x+1)·2^(10−j) + d. This equality covers the return units before multiplication by the running side values.
 
+[SideRoot](../src/Uniform2754IncompleteSideRoot.lean) proves `sharedSideEq` for stops below 2048. Minimum ages 0 and 1 can use the same internal sweep. Every internal query has a positive threshold, and an endpoint with positive start has age at least one. The final row reads at zero, so that step uses the requested minimum age.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
