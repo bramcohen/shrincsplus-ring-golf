@@ -35,5 +35,24 @@ theorem rateDotEq {w n x b : ℕ} (rate : ℕ → ℕ) (hw : 0 < w) (hb : b ≤ 
   intro i hi
   rw [show n-1-(n-1-i) = i by have := mem_range.mp hi; omega]
 
+-- Padded fields may name masks without a cached price.
+def sparseRates (w n x : ℕ) (rate : ℕ → ℕ) :=
+  reverseRates w n (fun i => if digit w i x = 0 then 0 else rate i)
+
+theorem sparseRateDotEq {w n x b : ℕ} (rate : ℕ → ℕ) (hw : 0 < w) (hb : b ≤ w)
+    (src : guard w n b x = true) (pos : 0 < n) {limit : ℕ}
+    (cap : n*n*(2^b * limit) < 2^w) (bounded : ∀ i < n, rate i ≤ limit) :
+    rateDot w n x (sparseRates w n x rate) = ∑ i ∈ range n, digit w i x * rate i := by
+  have le (i : ℕ) (hi : i < n) :
+      (if digit w i x = 0 then 0 else rate i) ≤ limit := by
+    split
+    · exact Nat.zero_le _
+    exact bounded i hi
+  rw [sparseRates,rateDotEq _ hw hb src pos cap le]
+  apply sum_congr rfl
+  intro i _
+  by_cases h : digit w i x = 0 <;> simp [h]
+
+#print axioms sparseRateDotEq
 #print axioms rateDotEq
 end Uniform2754.D1.Fresh

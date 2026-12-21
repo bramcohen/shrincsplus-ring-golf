@@ -11,11 +11,11 @@ namespace Prefix
 namespace LoadFamily
 
 open _root_.Uniform2754.SideEval.Wide (digit guard)
-open _root_.Uniform2754.D1.Fresh (rateDot reverseRates rateDotEq)
+open _root_.Uniform2754.D1.Fresh (rateDot sparseRates sparseRateDotEq)
 set_option Elab.async false
 
 def closeRow (r : Row) (t : ℕ) (s : State) (ms : ℕ → Marks) (n w x : ℕ) (v : Move) :=
-  rateDot w n x (reverseRates w n (fun i => moveRate r t s v (ms i)))
+  rateDot w n x (sparseRates w n x (fun i => moveRate r t s v (ms i)))
 
 def closePay (r : Row) (t : ℕ) (f : State → ℚ) (s : State) (v : Move) :=
   (v.weight : ℚ) / 2^v.shift / unit * f (target r t s {} v)
@@ -39,7 +39,7 @@ theorem closeRowSum {r : Row} {t : ℕ} (cl : closing r t = true)
     simp only [List.map_cons,List.sum_cons,mul_add,sum_add_distrib]
     rw [ih (fun u hu => bound u (List.mem_cons_of_mem _ hu))]
     apply congrArg (· + _)
-    rw [closeRow,rateDotEq _ hw hb src pos cap (bound v (by simp)),Nat.cast_sum,sum_mul]
+    rw [closeRow,sparseRateDotEq _ hw hb src pos cap (bound v (by simp)),Nat.cast_sum,sum_mul]
     apply sum_congr rfl
     intro i _
     rw [Nat.cast_mul,mul_assoc]
