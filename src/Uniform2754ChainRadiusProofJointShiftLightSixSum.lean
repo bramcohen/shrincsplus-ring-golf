@@ -76,26 +76,64 @@ def account (P : Panel) (k e l s : ℕ) (off : Bool) (m t : Mask) :=
 def collect (P : Panel) (k e l : ℕ) (off : Bool) :=
   sumTo (fun s => ∑ m,∑ t, account P k e l s off m t) (k+e+l+1)
 
-theorem combined {q : ℕ} {P : Panel} (ok : Prices q P)
+structure RowPrices (q : ℕ) (P : Panel) : Prop where
+  front : ∀ d : Fin 4, ∀ b m r, r ≤ q-b → emptyFront r q d b m 1
+  live : ∀ d : Fin 4, ∀ w : Window, ∀ s m, m ∈ Bands.first d →
+    s ≤ w.k → w.k+w.x ≤ q → w.k+2 ≤ q →
+    cached gridUnit q d w s m 0 ≤ P 0 (min m.card 2) w.k s
+  due : ∀ d : Fin 4, ∀ w : Window, ∀ s m, d ∈ m → ∀ r, 1 ≤ r →
+    s+r ≤ w.k → w.k+w.x ≤ q → w.k+2 ≤ q → 2*r ≤ w.k →
+    cached gridUnit q d w s m r ≤ P r (min m.card 2) w.k s
+
+/-- Above five lanes the full coefficient is charged for each selected
+    mask. It cannot be summed over masks as a unit coefficient. -/
+def laneWeight (i : Fin 3) (k e l s : ℕ) (t m : Mask) :=
+  if e+l ≤ 5 then basisWeight 16 k (Paired.lanes e l) t m s else
+    (if t.Nonempty then 1 else 4) *
+      (fullCoeff (Event.width i) 7 k (Paired.lanes e l) t true s +
+       fullCoeff (Event.width i) 7 k (Paired.lanes e l) t false s)
+
+private theorem weight_eq_laneWeight (i : Fin 3) (k e l n b s : ℕ) (t m : Mask) :
+    weight 5 (Event.width i) k (fun a => if a then l else e) n b (e+l) s t m =
+    if s+b+t.card ≤ n ∧ t.card*2 ≤ e+l ∧ e+l < 26+t.card*2 then
+      laneWeight i k e l s t m else 0 := by
+  unfold weight laneWeight
+  by_cases h : e+l ≤ 5
+  · simp only [if_pos h,eligibleWeight] <;> rfl
+  simp only [if_neg h] <;> rfl
+
+def accountAt (i : Fin 3) (P : Panel) (k e l s : ℕ) (off : Bool) (m t : Mask) :=
+  let c := k+e+l
+  let r := t.card
+  if s+r ≤ c ∧ 2*r ≤ e+l ∧ ¬(r=0 ∧ off=true) then
+    laneWeight i k e l s t m * P r (min m.card 2) c s
+  else 0
+
+def collectAt (i : Fin 3) (P : Panel) (k e l : ℕ) (off : Bool) :=
+  sumTo (fun s => ∑ m,∑ t, accountAt i P k e l s off m t) (k+e+l+1)
+
+theorem collectAt_eq (i : Fin 3) (P : Panel) (k e l : ℕ) (off : Bool) (h : e+l ≤ 5) :
+    collectAt i P k e l off = collect P k e l off := by
+  simp only [collectAt,collect,accountAt,account,laneWeight,if_pos h]
+
+theorem combinedAt {q : ℕ} {P : Panel} (ok : RowPrices q P)
     (i : Fin 3) (h j : Bool) (w : Window) (e l : ℕ)
     (good : w.k+w.x+e+l ≤ q) :
     (∑ d,contracted 5 gridUnit i q d h j w e l) ≤
-    if w.k+e+l+2 ≤ q then collect P w.k e l (h || j) else 0 := by
-  have hq := ok.high
+    if w.k+e+l+2 ≤ q then collectAt i P w.k e l (h || j) else 0 := by
   let z := advance w e l
   have zk : z.k=w.k+e+l := rfl
   have zx : z.x=w.x := rfl
   split
   · next hc =>
-    unfold contracted collect
+    unfold contracted collectAt
     dsimp only
     rw [sum_comm,sumTo_eq]
     refine sum_le_sum fun s hs => uniqueInvoice h j _ _ ?_
     intro d m hm
     have hs' : s ≤ w.k+e+l := Nat.le_of_lt_succ (mem_range.mp hs)
-    unfold weight
-    rw [if_pos (show e+l ≤ 5 by omega)]
-    unfold eligibleWeight account
+    rw [weight_eq_laneWeight i w.k e l q (q-(advance w e l).k) s (Partial.due h d m) m]
+    unfold accountAt
     dsimp only
     split
     · next he =>
@@ -125,6 +163,20 @@ theorem combined {q : ℕ} {P : Panel} (ok : Prices q P)
     have bad : ¬ (Partial.due h d m).card*2 ≤ e+l := by omega
     simp [weight,eligibleWeight,bad]
 
+theorem combined {q : ℕ} {P : Panel} (ok : Prices q P)
+    (i : Fin 3) (h j : Bool) (w : Window) (e l : ℕ)
+    (good : w.k+w.x+e+l ≤ q) :
+    (∑ d,contracted 5 gridUnit i q d h j w e l) ≤
+    if w.k+e+l+2 ≤ q then collect P w.k e l (h || j) else 0 := by
+  have hq := ok.high
+  have bound := combinedAt (q := q) (P := P) ⟨ok.front,ok.live,ok.due⟩ i h j w e l good
+  by_cases hc : w.k+e+l+2 ≤ q
+  · rw [if_pos hc,collectAt_eq i P w.k e l (h || j) (by omega)] at bound
+    rwa [if_pos hc]
+  rw [if_neg hc] at bound
+  rwa [if_neg hc]
+
+#print axioms combinedAt
 #print axioms combined
 end SmallLane
 end WideFinal
