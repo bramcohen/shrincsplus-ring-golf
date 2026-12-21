@@ -1,5 +1,6 @@
 import Uniform2754ChainRadiusProofJointShiftArrPoly
 import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Tactic.Ring
 
 /-! UNTESTED. Expand each group of identical slots by the number selected
 and the number of early arrivals. A late arrival has degree q+1. -/
@@ -41,9 +42,10 @@ theorem factor_coeff (q : ℕ) (g : SlotGroup) (P : Polynomial ℕ) (r : ℕ) :
       C (g.count.choose n * n.choose e * g.early^e * g.late^l) *
         (P * Polynomial.X^(e+(q+1)*l)) := by
     rw [mul_pow, mul_pow, ← pow_mul, pow_add Polynomial.X e ((q+1)*l)]
-    rw [map_mul, map_mul, map_mul, map_pow, map_pow]
-    simp only [Polynomial.C_eq_natCast]
-    ac_rfl
+    have hC : ∀ m : ℕ, (Polynomial.C m : Polynomial ℕ) = (m : Polynomial ℕ) :=
+      fun m => Polynomial.C_eq_natCast m
+    simp only [map_mul, map_pow, hC]
+    ring
   rw [term, coeff_C_mul, coeff_mul_X_pow']
 
 def series (q : ℕ) : List SlotGroup → Polynomial ℕ
