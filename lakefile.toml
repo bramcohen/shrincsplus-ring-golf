@@ -8086,6 +8086,7 @@ globs = [
   "Uniform2754IncompleteSideLane",
   "Uniform2754IncompleteSideList",
   "Uniform2754IncompleteSideLive",
+  "Uniform2754IncompleteSideMenu",
   "Uniform2754IncompleteSideMirror",
   "Uniform2754IncompleteSideMixed",
   "Uniform2754IncompleteSideNumbers",
