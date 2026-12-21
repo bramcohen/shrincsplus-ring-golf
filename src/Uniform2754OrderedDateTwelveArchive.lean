@@ -23,15 +23,15 @@ open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimi
 open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Coins
 open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Coins.Rounded
 
-theorem dateTwelveBound_table8_of_archive (keys : Integers.ready) (a b c d e E : Sheet)
-    (ha : Interval (catalogue.fast 0) a 0 (77+1)) (hb : Interval (catalogue.fast 1) b 0 (77+1))
-    (hc : Interval (catalogue.fast 2) c 0 (77+1)) (hd : Interval (catalogue.fast 3) d 0 (77+1))
-    (he : Interval (catalogue.fast 4) e 0 (77+1))
-    (hE : Interval (catalogue.go (front a b c d e) 1) E 0 (77+1))
+theorem dateTwelveBound_table8_of_archive (keys : Integers.ready) (a b c d e E : Rounded.Sheet)
+    (ha : Rounded.Interval (Rounded.catalogue.fast 0) a 0 (77+1)) (hb : Rounded.Interval (Rounded.catalogue.fast 1) b 0 (77+1))
+    (hc : Rounded.Interval (Rounded.catalogue.fast 2) c 0 (77+1)) (hd : Rounded.Interval (Rounded.catalogue.fast 3) d 0 (77+1))
+    (he : Rounded.Interval (Rounded.catalogue.fast 4) e 0 (77+1))
+    (hE : Rounded.Interval (Rounded.catalogue.go (Rounded.front a b c d e) 1) E 0 (77+1))
     (D : ℕ) (hD : 0 < D)
     (outer : (∑ k ∈ Finset.range 78, rowCeil E Integers.U 77 D k) * 2 ^ 25 ≤ D) :
     DateTwelveBound Short2755.Primary.RootGame.Alias29.Reentry.Partial.table8 :=
-  dateTwelveBound_table8_of_sheet E (correct_of_archive keys a b c d e E ha hb hc hd he hE) D hD outer
+  dateTwelveBound_table8_of_sheet E (Rounded.correct_of_archive keys a b c d e E ha hb hc hd he hE) D hD outer
 
 #print axioms dateTwelveBound_table8_of_archive
 
