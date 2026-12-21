@@ -31,16 +31,27 @@ theorem ceilD_add_le (a b d : ℕ) (hd : 0 < d) : ceilD a d + ceilD b d ≤ ceil
   have h2 : (b + d - 1) / d * d ≤ b + d - 1 := Nat.div_mul_le_self _ _
   obtain ⟨p, hp⟩ : ∃ p, p = (a + d - 1) / d := ⟨_, rfl⟩
   obtain ⟨q, hq⟩ : ∃ q, q = (b + d - 1) / d := ⟨_, rfl⟩
+  obtain ⟨r, hr⟩ : ∃ r, r = (a + b + d - 1) / d := ⟨_, rfl⟩
   rw [← hp] at h1 ⊢
   rw [← hq] at h2 ⊢
+  rw [← hr]
   rcases Nat.eq_zero_or_pos (p + q) with h0 | hpos
-  · omega
+  · rw [h0]
+    exact Nat.zero_le _
   · obtain ⟨m, hm⟩ : ∃ m, p + q = m + 1 := ⟨p + q - 1, by omega⟩
     have e1 : (m + 1) * d = m * d + d := Nat.succ_mul m d
     have e2 : (m + 1) * d = p * d + q * d := by rw [← hm, Nat.add_mul]
-    have key : m * d ≤ a + b + d - 1 := by omega
-    have hdiv : m ≤ (a + b + d - 1) / d := (Nat.le_div_iff_mul_le hd).mpr key
-    omega
+    have key : m * d ≤ a + b + d - 1 := by
+      generalize (m + 1) * d = T at e1 e2
+      generalize m * d = Mm at e1 ⊢
+      generalize p * d = P at h1 e2
+      generalize q * d = Q at h2 e2
+      omega
+    have hdiv : m ≤ r := by
+      rw [hr]
+      exact (Nat.le_div_iff_mul_le hd).mpr key
+    rw [hm]
+    exact Nat.add_le_add_right hdiv 1
 
 theorem ceilD_sum_le {ι : Type} (S : Finset ι) (a : ι → ℕ) (d : ℕ) (hd : 0 < d) :
     ∑ i ∈ S, ceilD (a i) d ≤ ceilD (∑ i ∈ S, a i) d + S.card := by
