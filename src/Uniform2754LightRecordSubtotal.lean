@@ -28,7 +28,7 @@ theorem subtotal_le_records (D : Books) (H : Thresholds) (t : Fin 28) (p : ℕ) 
   refine sum_le_sum fun i _ => ?_
   rw [← mul_sum]
   have k : Load.unitCap i * ∑ d : Fin 4, finalTicket D gridUnit i (t.val+1) (H i t).1 (H i t).2 d p ≤
-      Load.unitCap i * X i := mul_le_mul_of_nonneg_left (h i) (Load.capPos i).le
+      Load.unitCap i * X i := mul_le_mul_of_nonneg_left (h i) (Load.capPos i)
   have k2 := mul_le_mul_of_nonneg_left k (cp i)
   nlinarith [k2]
 
