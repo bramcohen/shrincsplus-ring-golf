@@ -89,6 +89,25 @@ structure RowPricesAt (slots q : ℕ) (P : Panel) : Prop where
     s+r ≤ w.k → w.k+w.x ≤ q → w.k+slots ≤ q → 2*r ≤ w.k →
     cached gridUnit q d w s m r ≤ P r (min m.card 2) w.k s
 
+/-- Only the windows within the post-arrival occupied bound must fit
+    this panel. The front condition is independent of the window ages. -/
+structure RowsWithin (slots q S : ℕ) (P : Panel) : Prop where
+  front : ∀ d : Fin 4, ∀ (b : ℕ) (m : Mask), d ∈ m → ∀ i : Bool,
+    b ≤ q → b < slots → 2*(Partial.due i d m).card ≤ q-b →
+    emptyFront (Partial.due i d m).card q d b m b
+  live : ∀ d : Fin 4, ∀ w : Window,
+    min q (w.k+w.x+w.y+w.z) ≤ S → ∀ s m, m ∈ Bands.first d →
+    s ≤ w.k → w.k+w.x ≤ q → w.k+slots ≤ q →
+    cached gridUnit q d w s m 0 ≤ P 0 (min m.card 2) w.k s
+  due : ∀ d : Fin 4, ∀ w : Window,
+    min q (w.k+w.x+w.y+w.z) ≤ S → ∀ s m, d ∈ m → ∀ r, (∃ i, (Partial.due i d m).card = r) → 1 ≤ r →
+    s+r ≤ w.k → w.k+w.x ≤ q → w.k+slots ≤ q → 2*r ≤ w.k →
+    cached gridUnit q d w s m r ≤ P r (min m.card 2) w.k s
+
+theorem RowPricesAt.withinTop {slots q : ℕ} {P : Panel} (ok : RowPricesAt slots q P) :
+    RowsWithin slots q q P :=
+  ⟨ok.front,fun d w _ => ok.live d w,fun d w _ => ok.due d w⟩
+
 structure RowPrices (q : ℕ) (P : Panel) : Prop where
   front : ∀ d : Fin 4, ∀ (b : ℕ) (m : Mask), d ∈ m → ∀ i : Bool,
     b ≤ q → b ≤ 1 → 2*(Partial.due i d m).card ≤ q-b →
@@ -139,12 +158,17 @@ theorem collectAt_eq (i : Fin 3) (P : Panel) (k e l : ℕ) (off : Bool) (h : e+l
     collectAt i P k e l off = collect P k e l off := by
   simp only [collectAt,collect,accountAt,account,laneWeight,if_pos h]
 
-theorem combinedFrom {slots q : ℕ} {P : Panel} (ok : RowPricesAt slots q P)
+theorem combinedWithin {slots q S : ℕ} {P : Panel} (ok : RowsWithin slots q S P)
     (i : Fin 3) (h j : Bool) (w : Window) (e l : ℕ)
-    (good : w.k+w.x+e+l ≤ q) :
+    (good : w.k+w.x+e+l ≤ q)
+    (inside : min q (w.k+w.x+w.y+w.z+e+l) ≤ S) :
     (∑ d,contracted 5 gridUnit i q d h j w e l) ≤
     if w.k+e+l+slots ≤ q then collectAt i P w.k e l (h || j) else 0 := by
   let z := advance w e l
+  have used : min q (z.k+z.x+z.y+z.z) ≤ S := by
+    change min q (w.k+e+l+w.x+w.y+w.z) ≤ S
+    rw [show w.k+e+l+w.x+w.y+w.z = w.k+w.x+w.y+w.z+e+l by omega]
+    exact inside
   have zk : z.k=w.k+e+l := rfl
   have zx : z.x=w.x := rfl
   split
@@ -171,8 +195,8 @@ theorem combinedFrom {slots q : ℕ} {P : Panel} (ok : RowPricesAt slots q P)
       by_cases empty : Partial.due h d m = ∅
       · obtain ⟨_,_,c⟩ := firstOrDue d h j m hm empty
         rw [empty,card_empty]
-        exact ok.live d z s m c (by omega) (by omega) (by omega)
-      exact ok.due d z s m (mem_filter.mp (mem_filter.mp hm).1).2 (Partial.due h d m).card ⟨h,rfl⟩
+        exact ok.live d z used s m c (by omega) (by omega) (by omega)
+      exact ok.due d z used s m (mem_filter.mp (mem_filter.mp hm).1).2 (Partial.due h d m).card ⟨h,rfl⟩
         (card_pos.mpr (nonempty_iff_ne_empty.mpr empty)) (by omega) (by omega) (by omega) (by omega)
     rw [zero_mul];exact Nat.zero_le _
   · next hc =>
@@ -185,6 +209,13 @@ theorem combinedFrom {slots q : ℕ} {P : Panel} (ok : RowPricesAt slots q P)
       have front := ok.front d (q-z.k) m dm h (Nat.sub_le _ _) (by omega) (by omega)
       rw [emptyCache gridUnit q d z s m _ (q-z.k) front le_rfl,mul_zero]
     simp [weight,eligibleWeight,bad]
+
+theorem combinedFrom {slots q : ℕ} {P : Panel} (ok : RowPricesAt slots q P)
+    (i : Fin 3) (h j : Bool) (w : Window) (e l : ℕ)
+    (good : w.k+w.x+e+l ≤ q) :
+    (∑ d,contracted 5 gridUnit i q d h j w e l) ≤
+    if w.k+e+l+slots ≤ q then collectAt i P w.k e l (h || j) else 0 :=
+  combinedWithin ok.withinTop i h j w e l good (min_le_left _ _)
 
 theorem combinedAt {q : ℕ} {P : Panel} (ok : RowPrices q P)
     (i : Fin 3) (h j : Bool) (w : Window) (e l : ℕ)
@@ -210,6 +241,7 @@ theorem combined {q : ℕ} {P : Panel} (ok : Prices q P)
   rw [if_neg hc] at bound
   rwa [if_neg hc]
 
+#print axioms combinedWithin
 #print axioms combinedFrom
 #print axioms combinedAt
 #print axioms combined
