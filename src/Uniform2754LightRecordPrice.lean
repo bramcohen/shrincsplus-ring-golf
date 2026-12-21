@@ -58,7 +58,7 @@ theorem recordPriceRow_eq (u b q : ℕ) (p : Menu) (w : Window) (n : ℕ) :
     rw [sum_comm (s := range (n+1))]
     refine sum_congr rfl fun t _ => sum_congr rfl fun e _ => ?_
     rw [← recordFactor_eq p q w n s h _ (Nat.le_of_lt_succ (mem_range.mp hs))]
-    unfold slotHitIndex lane
+    unfold slotHitIndex Reuse.lane
     ac_rfl
   · rfl
 
