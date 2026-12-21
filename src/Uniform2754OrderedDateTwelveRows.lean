@@ -36,15 +36,22 @@ theorem dateTwelveBound_of_rows {t8 : ℕ → ℕ → ℚ} (r : ℕ → ℚ)
   have := mem_range.mp hk
   omega
 
+theorem dateTwelve_factor_nonneg (N k m : ℕ) :
+    0 ≤ (N.descFactorial (k + m) : ℚ) / ((k.factorial : ℚ) * 2048 ^ (k + m)) :=
+  div_nonneg (Nat.cast_nonneg _) (mul_nonneg (Nat.cast_nonneg _) (pow_nonneg (by norm_num) _))
+
+theorem dateTwelveTerm_mono_cap {t8 E : ℕ → ℕ → ℚ} (N k m : ℕ) (c : t8 k m ≤ E k m) :
+    dateTwelveTerm t8 N k m ≤ dateTwelveTerm E N k m := by
+  unfold dateTwelveTerm tariffT
+  exact mul_le_mul_of_nonneg_right
+    (div_le_div_of_nonneg_right c (Nat.cast_nonneg _)) (dateTwelve_factor_nonneg N k m)
+
 theorem dateTwelveSum_mono_cap {t8 E : ℕ → ℕ → ℚ} (cap : ∀ k h, k + h ≤ 77 → t8 k h ≤ E k h) :
     dateTwelveSum t8 77 ≤ dateTwelveSum E 77 := by
   unfold dateTwelveSum
   refine sum_le_sum fun p hp => ?_
   have hp' := (mem_filter.mp hp).2
-  unfold dateTwelveTerm
-  refine mul_le_mul_of_nonneg_right ?_ (by positivity)
-  unfold tariffT
-  exact div_le_div_of_nonneg_right (cap p.1 p.2 hp') (by positivity)
+  exact dateTwelveTerm_mono_cap 77 p.1 p.2 (cap p.1 p.2 hp')
 
 theorem DateTwelveBound.of_cap {t8 E : ℕ → ℕ → ℚ} (cap : ∀ k h, k + h ≤ 77 → t8 k h ≤ E k h)
     (hb : DateTwelveBound E) : DateTwelveBound t8 :=
