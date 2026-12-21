@@ -9023,6 +9023,8 @@ globs = [
   "Uniform2754LateSurvivalPattern",
   "Uniform2754LateSurvivalState",
   "Uniform2754LateSurvivalStep",
+  "Uniform2754LateWeightedShare",
+  "Uniform2754LateWeightedShareCensus",
   "Uniform2754LateWeightedTerminal",
   "Uniform2754LayerAbstraction",
   "Uniform2754Ledger",
