@@ -9323,6 +9323,7 @@ globs = [
   "Uniform2754OrderedProgramReserve",
   "Uniform2754OrderedProjFactor",
   "Uniform2754OrderedQualifierSite",
+  "Uniform2754OrderedRaiseFee",
   "Uniform2754OrderedReach",
   "Uniform2754OrderedReadRows",
   "Uniform2754OrderedRebidMarks",
