@@ -421,6 +421,10 @@ Run `tools/d1_generate.sh OUT` with a dedicated output directory. It writes Lean
 
 Each of 70 replay modules is followed by its comparison proof. [SideCatalog](../src/Uniform2754IncompleteSideCatalog.lean) separates the numerical fields from their proofs. The generated `D1Catalog` collects 402 quotes, and `Uniform2754.SideEval.D1.bound` in `D1Bound` gives a start choice for every admissible restriction of each quote with the same price, scale exponent and integer amount. `D1Root` imports this bound and the `paidOfStarts` assembly theorem. A total cost bound additionally requires the row choices, stored moment bounds, forest or area checks and the weighted total.
 
+### D1 load allowances
+
+[D1Ledger](../src/Uniform2754IncompleteD1Ledger.lean) assigns integer allowances by load in units of 10⁻⁸ µG. The first three are zero because the invoice serves loads four through 28. Lean checks that their sum is 50,812,908,426 units, or 508.12908426 µG. The theorem `ofCells` proves the 508.13 µG limit given explicit bounds on each weighted row and a check that the integer row allowances fit each load. The allowances specify targets. The sum check alone establishes no bound on a physical row.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
