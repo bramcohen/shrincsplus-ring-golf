@@ -606,6 +606,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1TurnSum](../src/Uniform2754IncompleteD1TurnSum.lean) sums the explicit turn branches over every survivor subset. The result is the original frame weight times the one-step continuation, including marked and unmarked lanes.
 
+[D1TurnHit](../src/Uniform2754IncompleteD1TurnHit.lean) selects the branch determined by the actual ticket turns. It proves membership, history coverage, the survivor set and the mode of a pending pair.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
