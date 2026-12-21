@@ -6105,6 +6105,7 @@ globs = [
   "Uniform2754HighEndpointCoverDP",
   "Uniform2754HighEndpointCoverWired",
   "Uniform2754HighEndpointCovers",
+  "Uniform2754HighEndpointDebit",
   "Uniform2754HighEndpointFine",
   "Uniform2754HighEndpointGlue",
   "Uniform2754HighEndpointLink",
