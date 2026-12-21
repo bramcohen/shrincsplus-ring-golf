@@ -544,6 +544,8 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1ProfileSum](../src/Uniform2754IncompleteD1ProfileSum.lean) verifies a weighted sum of packed profiles using one bound on total weight. [D1ProfileRows](../src/Uniform2754IncompleteD1ProfileRows.lean) expresses the stored moment as a sum over stopped histories with the degree scaling factored out.
 
+[D1Fresh](../src/Uniform2754IncompleteD1Fresh.lean) factors the initial binomial weight into a population factor and a coefficient independent of population size. It tracks fresh draws and the change of count at a reset.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
