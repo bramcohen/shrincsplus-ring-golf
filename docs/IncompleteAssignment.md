@@ -361,6 +361,8 @@ Connect the resulting recurrences to the stored tables and prove the average sto
 
 [WaveSeed](../src/Uniform2754IncompleteWaveSeed.lean) names `SeedChecks`. For all k,h with k+h ≤ 28 compare the unmarked terminal value starting with k specified centers and h further labels to `virt k h`. Both words use unpaid incoming centers, unit prices and `repairPrice`. There are **435 rational comparisons**, shared across rows. [WaveZero](../src/Uniform2754IncompleteWaveZero.lean) removes dependence on marked prices. [TerminalChainBill](../src/Uniform2754IncompleteTerminalChainBill.lean) allows the first word to start with an arbitrary disjoint set of centers.
 
+[SeedRepair](../src/Uniform2754IncompleteSeedRepair.lean) identifies the unmarked repair polynomial with the exact count of layouts. [SeedGuard](../src/Uniform2754IncompleteSeedGuard.lean) recovers the merged guard invoice by multiplying by the factorial of the fresh guard count. [SeedTransform](../src/Uniform2754IncompleteSeedTransform.lean) sums the finite differences over subsets of the eight failed slots to recover the terminal charge for a fixed failure set.
+
 The [Python test](../tools/incomplete_wave_seed_check.py) checks the single-label mask weights, signed repair coefficients, factorial factors and denominator exponents. It does not evaluate the full 435 comparisons. Those kernel checks remain deferred.
 
 ### Repair prices
