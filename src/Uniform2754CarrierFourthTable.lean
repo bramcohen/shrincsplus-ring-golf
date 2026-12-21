@@ -14,7 +14,7 @@ def pathTable (T : Table) (k u : ℕ) (lo hi : ℕ → ℕ) (r : FourthMenu) (ws
   else 0
 
 def menuTable (T : Table) (k u : ℕ) (lo hi : ℕ → ℕ) (r : FourthMenu) : Table :=
-  fun z => ((paths r.menu.input.fs r.a).map fun ws => pathTable T k u lo hi r ws z).sum
+  fun z => ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map fun ws => pathTable T k u lo hi r ws z).sum
 
 def rowTable (T : Table) (k u : ℕ) (lo hi : ℕ → ℕ) (rs : List FourthMenu) : Table :=
   fun z => (rs.map fun r => menuTable T k u lo hi r z).sum

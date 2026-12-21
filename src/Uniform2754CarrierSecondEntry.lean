@@ -15,7 +15,7 @@ def priorLane (T : Table) (H k K x b y : ℕ) (p : Census) (r : SecondMenu) (ws 
       lane false (rawBlock (asRanked r) k i ws) (prior i x h) ⟨k,K-k,b,y,0⟩ else 0
 
 def priorMenu (T : Table) (H k K b y : ℕ) (p : Census) (r : SecondMenu) :=
-  ∑ v ∈ range (b+1), ((paths r.menu.input.fs r.a).map
+  ∑ v ∈ range (b+1), ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map
     (priorLane T H k K (b-v) b y p r)).sum
 
 def priorPrice (T : Table) (H k K b y : ℕ) (p : Census) (rs : List SecondMenu) :=

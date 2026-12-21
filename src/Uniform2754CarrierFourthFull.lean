@@ -16,7 +16,7 @@ def valid (n k u a b : ℕ) (r : FourthMenu) :=
     decide (r.a+r.menu.input.e+r.demand=k+u ∧ a ≤ r.demand ∧ r.demand ≤ b)
 
 def menu (T : Table) (k u a b : ℕ) (lo hi : ℕ → ℕ) (y : ℕ) (r : FourthMenu) :=
-  ((paths r.menu.input.fs r.a).map (path T r k u a b (lo r.group) (hi r.group) y)).sum
+  ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map (path T r k u a b (lo r.group) (hi r.group) y)).sum
 
 theorem menu_le (T : Table) (n k u a b : ℕ) (lo hi : ℕ → ℕ) (y : ℕ) (r : FourthMenu)
     (ok : valid n k u a b r = true) (pay : Paid T r (k+u) (lo r.group) (hi r.group)) :
@@ -27,7 +27,7 @@ theorem menu_le (T : Table) (n k u a b : ℕ) (lo hi : ℕ → ℕ) (y : ℕ) (r
   obtain ⟨hk,_,len,_⟩ := shaped_ok sh (ranked r) (by simp)
   change k ≤ r.a at hk
   change r.menu.input.fs.length ≤ 4 at len
-  have h := gather (paths r.menu.input.fs r.a) (min u b) y
+  have h := gather (_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a) (min u b) y
     (path T r k u a b (lo r.group) (hi r.group) y) (pathCost r (k+u))
     (fun ws hw => path_le T r k u a b _ _ y _ ws hk size grp (by omega)
       (fun i hi' => OnePool.raw_valid sh (r:=ranked r) (by simp) hw hi') pay)

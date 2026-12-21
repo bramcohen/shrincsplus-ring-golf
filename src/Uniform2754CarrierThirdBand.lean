@@ -108,11 +108,11 @@ theorem paths_cost (ι : ℚ →+* R) (A B S D : R)
     · simp [charged,term,selected,hit]
 
 def menuCost (ι : ℚ →+* R) (A B S D : R) (Z : Finset Census) (L k : ℕ) (r : ThirdMenu) :=
-  ((paths r.menu.input.fs r.a).map (charged ι A B S D Z r L k)).sum
+  ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map (charged ι A B S D Z r L k)).sum
 
 def admissibleMenu (k p : ℕ) (r : ThirdMenu) :=
   k ≤ r.a ∧ p = r.a-k+r.menu.input.e ∧ r.menu.input.fs.length ≤ 4 ∧
-    ∀ ws ∈ paths r.menu.input.fs r.a, (indices ws).2.1 ≤ (indices ws).1
+    ∀ ws ∈ _root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a, (indices ws).2.1 ≤ (indices ws).1
 
 theorem row_cost (ι : ℚ →+* R) (A B S D : R)
     (rs : List ThirdMenu) (L k M : ℕ) (hm : M ≤ L)

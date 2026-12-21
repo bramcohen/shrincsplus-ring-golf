@@ -19,7 +19,7 @@ def pathTable (r : ThirdMenu) (L k : ℕ) (ws : List ℕ) (z : Census) :=
   else 0
 
 def menuTable (L k : ℕ) (r : ThirdMenu) (z : Census) :=
-  ((paths r.menu.input.fs r.a).map fun ws => pathTable r L k ws z).sum
+  ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map fun ws => pathTable r L k ws z).sum
 
 def rowTable (L k : ℕ) (rs : List ThirdMenu) (z : Census) :=
   (rs.map fun r => menuTable L k r z).sum

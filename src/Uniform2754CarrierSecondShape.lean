@@ -16,13 +16,13 @@ def priorPathMass (T : Table) (H k x : ℕ) (p : Census) (r : SecondMenu) (ws : 
 
 def priorMass (T : Table) (H k x : ℕ) (p : Census) (rs : List SecondMenu) (σ : Shape) :=
   (rs.map fun r =>
-    ((paths r.menu.input.fs r.a).map fun ws => priorPathMass T H k x p r ws σ).sum).sum
+    ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map fun ws => priorPathMass T H k x p r ws σ).sum).sum
 
 variable {n k K : ℕ} {rs : List SecondMenu}
 
 theorem prior_path_price (A : Finset Shape) (p : Census) (T : Table) (H x j y : ℕ)
     (shape : (rs.map asRanked).all (shaped n k K) = true)
-    {r : SecondMenu} (hr : r ∈ rs) {ws : List ℕ} (hw : ws ∈ paths r.menu.input.fs r.a) :
+    {r : SecondMenu} (hr : r ∈ rs) {ws : List ℕ} (hw : ws ∈ _root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a) :
     (∑ σ ∈ A, lane false (unitOf σ) p ⟨k,K-k,j,y,0⟩ * priorPathMass T H k x p r ws σ) ≤
       priorLane T H k K x j y p r ws := by
   simp only [priorPathMass,priorLane,mul_sum]
@@ -40,7 +40,7 @@ theorem prior_mass_entry (S : Step) (last : S.last = false) (T : Table) (H x j y
     (shape : (rs.map asRanked).all (shaped n k K) = true) (p : Census) (hp : p ∈ S.source)
     (pay : ∀ w ∈ S.menu p, lane false (unitOf (shapeOf w)) p ⟨k,K-k,j,y,0⟩ ≠ 0 →
       menuMass (S.menu p) (shapeOf w) * 2^672 ≤ priorMass T H k x p rs (shapeOf w)) :
-    entry S p ⟨k,K-k,j,y,0⟩ * 2^672 ≤ (rs.map fun r => ((paths r.menu.input.fs r.a).map (priorLane T H k K x j y p r)).sum).sum := by
+    entry S p ⟨k,K-k,j,y,0⟩ * 2^672 ≤ (rs.map fun r => ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map (priorLane T H k K x j y p r)).sum).sum := by
   let z : Census := ⟨k,K-k,j,y,0⟩
   let A := ((S.menu p).map shapeOf).toFinset
   have eq : entry S p z =
@@ -62,15 +62,15 @@ theorem prior_mass_entry (S : Step) (last : S.last = false) (T : Table) (H x j y
     exact mul_le_mul_of_nonneg_left (pay w hw h) (laneNN false (w:=unitOf (shapeOf w))
       ⟨v.1,v.2.1,v.2.2.1,zero_le_one,zero_le_one⟩ _ _)
   · apply price_list false A p z rs (fun r σ =>
-      ((paths r.menu.input.fs r.a).map fun ws => priorPathMass T H k x p r ws σ).sum)
+      ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map fun ws => priorPathMass T H k x p r ws σ).sum)
     intro r hr
     exact price_list false A p z _ (priorPathMass T H k x p r) _ fun _ hw => prior_path_price A p T H x j y shape hr hw
 
 theorem prior_displacement (T : Table) (H k K j y : ℕ) (p : Census) (r : SecondMenu) :
     priorMenu T H k K j y p r =
-      ((paths r.menu.input.fs r.a).map (priorLane T H k K p.a j y p r)).sum := by
+      ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map (priorLane T H k K p.a j y p r)).sum := by
   have miss (x : ℕ) (hne : p.a ≠ x) :
-      ((paths r.menu.input.fs r.a).map (priorLane T H k K x j y p r)).sum = 0 := by
+      ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map (priorLane T H k K x j y p r)).sum = 0 := by
     have z : priorLane T H k K x j y p r = fun _ => 0 := by
       funext ws
       have ne (i h : ℕ) : p ≠ prior i x h := fun e => hne (congrArg Census.a e)

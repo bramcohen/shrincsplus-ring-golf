@@ -35,14 +35,14 @@ theorem raw_eq (r : Ranked) (H k v y : ℕ) (hk : k ≤ r.a) (ws : List ℕ) :
 
 theorem fee_lane (r : Ranked) (H k v y : ℕ) (hk : k ≤ r.a)
     (len : r.menu.input.fs.length ≤ 4) :
-    r.fee H v y = ((paths r.menu.input.fs r.a).map (rawLane r H k v y)).sum := by
+    r.fee H v y = ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map (rawLane r H k v y)).sum := by
   rw [Ranked.fee_paths r H v y len]
   simp only [funext (raw_eq r H k v y hk)]
 
 theorem cost_lane (rs : List Ranked) (H k v y : ℕ)
     (ok : ∀ r ∈ rs, k ≤ r.a ∧ r.menu.input.fs.length ≤ 4) :
     Ranked.cost H v y rs =
-      (rs.map fun r => ((paths r.menu.input.fs r.a).map (rawLane r H k v y)).sum).sum := by
+      (rs.map fun r => ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map (rawLane r H k v y)).sum).sum := by
   induction rs with
   | nil => rfl
   | cons r rs ih =>

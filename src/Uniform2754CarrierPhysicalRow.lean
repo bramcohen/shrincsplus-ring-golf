@@ -9,7 +9,7 @@ noncomputable section
 variable {n H k K j q : ℕ} {rs : List Ranked}
 
 theorem raw_valid (shape : rs.all (shaped n k K) = true) {r : Ranked} (hr : r ∈ rs)
-    {ws : List ℕ} (hw : ws ∈ paths r.menu.input.fs r.a)
+    {ws : List ℕ} (hw : ws ∈ _root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a)
     {i : ℕ} (hi : i ≤ r.a) : (rawBlock r k i ws).valid := by
   obtain ⟨hk,_,_,ok⟩ := shaped_ok shape r hr
   obtain ⟨early,returns⟩ := ok ws hw

@@ -15,7 +15,7 @@ def secondLane (r : SecondMenu) (H k K x b y : ℕ) (ws : List ℕ) :=
       ⟨i,x,h,0,0⟩ ⟨k,K-k,b,y,0⟩
 
 def secondPaths (H k K b y : ℕ) (r : SecondMenu) :=
-  ∑ v ∈ range (b+1), ((paths r.menu.input.fs r.a).map
+  ∑ v ∈ range (b+1), ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map
     (secondLane r H k K (b-v) b y)).sum
 
 theorem second_path (r : SecondMenu) (H k K b y v : ℕ) (hv : v ≤ b)
@@ -56,9 +56,9 @@ theorem second_cost (rs : List SecondMenu) (H k K b y n : ℕ)
     congr 1
     unfold SecondMenu.fee secondRow secondPaths
     refine sum_congr rfl fun v hv => ?_
-    change (∑ l ∈ range 29, (bucket (paths r.menu.input.fs r.a)
+    change (∑ l ∈ range 29, (bucket (_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a)
       (v+r.menu.input.e) r.menu.input.e l : ℚ) * _) = _
-    rw [Ranked.bucket_sum _ _ _ (paths r.menu.input.fs r.a) (fun ws hw => (path_length _ _ _ hw).trans_le len)]
+    rw [Ranked.bucket_sum _ _ _ (_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a) (fun ws hw => (path_length _ _ _ hw).trans_le len)]
     exact congrArg List.sum (List.map_congr_left fun ws hw =>
       second_path r H k K b y v (Nat.le_of_lt_succ (mem_range.mp hv)) hk hK ws (valid ws hw).1)
 

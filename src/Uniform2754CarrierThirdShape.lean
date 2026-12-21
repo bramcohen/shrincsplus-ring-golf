@@ -19,13 +19,13 @@ def pathMass (T : Table) (L k : ℕ) (p : Census) (r : ThirdMenu) (ws : List ℕ
 
 def rawMass (T : Table) (L k : ℕ) (p : Census) (rs : List ThirdMenu) (σ : Shape) :=
   (rs.map fun r =>
-    ((paths r.menu.input.fs r.a).map fun ws => pathMass T L k p r ws σ).sum).sum
+    ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map fun ws => pathMass T L k p r ws σ).sum).sum
 
 variable {n k a : ℕ} {rs : List ThirdMenu}
 
 theorem path_price (A : Finset Shape) (p z : Census) (T : Table) (L : ℕ)
     (shape : (rs.map ranked).all (shaped n k (k+a)) = true)
-    {r : ThirdMenu} (hr : r ∈ rs) {ws : List ℕ} (hw : ws ∈ paths r.menu.input.fs r.a) :
+    {r : ThirdMenu} (hr : r ∈ rs) {ws : List ℕ} (hw : ws ∈ _root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a) :
     (∑ σ ∈ A, lane false (unitOf σ) p z * pathMass T L k p r ws σ) ≤
       sourcePath T L k z p r ws := by
   by_cases hit : (indices ws).2.1 = r.menu.input.e
@@ -70,7 +70,7 @@ theorem mass_entry (S : Step) (last : S.last = false) (T : Table) (L : ℕ) (z :
     exact mul_le_mul_of_nonneg_left (pay w hw h) (laneNN false (w:=unitOf (shapeOf w))
       ⟨v.1,v.2.1,v.2.2.1,zero_le_one,zero_le_one⟩ _ _)
   · apply OnePool.price_list false A p z rs (fun r σ =>
-      ((paths r.menu.input.fs r.a).map fun ws => pathMass T L k p r ws σ).sum)
+      ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map fun ws => pathMass T L k p r ws σ).sum)
     intro r hr
     exact OnePool.price_list false A p z _ (pathMass T L k p r) _ fun _ hw => path_price A p z T L shape hr hw
 

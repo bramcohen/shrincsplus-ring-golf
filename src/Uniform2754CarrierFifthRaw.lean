@@ -18,7 +18,7 @@ structure Bundle where
 
 namespace Bundle
 
-def words (r : Bundle) := paths r.fs r.a
+def words (r : Bundle) := _root_.Uniform2754.CarrierRawMenu.paths r.fs r.a
 
 def block (r : Bundle) (i k : ℕ) (ws : List ℕ) : Block :=
   ⟨k,r.a-k,i,(indices ws).1,(indices ws).2.1,(indices ws).2.2,

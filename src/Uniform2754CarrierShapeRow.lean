@@ -16,7 +16,7 @@ def pathMass (T : Table) (H k : ℕ) (p : Census) (r : Ranked) (ws : List ℕ) (
 
 def rawMass (T : Table) (H k : ℕ) (p : Census) (rs : List Ranked) (σ : Shape) :=
   (rs.map fun r =>
-    ((paths r.menu.input.fs r.a).map fun ws => pathMass T H k p r ws σ).sum).sum
+    ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map fun ws => pathMass T H k p r ws σ).sum).sum
 
 theorem unit_price (e : Bool) (A : Finset Shape) (p z : Census) (w : Block) (valid : w.valid) :
     (∑ σ ∈ A, lane e (unitOf σ) p z * (if shapeOf w = σ then massOf w else 0)) ≤
@@ -30,7 +30,7 @@ variable {n k K : ℕ} {rs : List Ranked}
 
 theorem path_price (A : Finset Shape) (p : Census) (T : Table) (H j : ℕ)
     (shape : rs.all (shaped n k K) = true)
-    {r : Ranked} (hr : r ∈ rs) {ws : List ℕ} (hw : ws ∈ paths r.menu.input.fs r.a) :
+    {r : Ranked} (hr : r ∈ rs) {ws : List ℕ} (hw : ws ∈ _root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a) :
     (∑ σ ∈ A, lane true (unitOf σ) p ⟨k,K-k,j,0,0⟩ * pathMass T H k p r ws σ) ≤
       sourceLane T H k K j p r ws := by
   simp only [pathMass,sourceLane,mul_sum]
@@ -81,7 +81,7 @@ theorem mass_entry (S : Step) (last : S.last = true) (T : Table) (H j : ℕ)
     exact mul_le_mul_of_nonneg_left (pay w hw h) (laneNN true (w:=unitOf (shapeOf w))
       ⟨v.1,v.2.1,v.2.2.1,zero_le_one,zero_le_one⟩ _ _)
   · apply price_list true A p z rs (fun r σ =>
-      ((paths r.menu.input.fs r.a).map fun ws => pathMass T H k p r ws σ).sum)
+      ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map fun ws => pathMass T H k p r ws σ).sum)
     intro r hr
     exact price_list true A p z _ (pathMass T H k p r) _ fun _ hw => path_price A p T H j shape hr hw
 

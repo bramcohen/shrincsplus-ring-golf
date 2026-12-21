@@ -18,7 +18,7 @@ open scoped Classical
 
 def bucketMass (k u : ℕ) (lo hi : ℕ → ℕ) (p : Census) (w : Block) (r : FourthMenu) :=
   if applies k u lo hi p w r then
-    (r.weights p.centers : ℚ) * bucket (paths r.menu.input.fs r.a) w.marks w.early w.returns
+    (r.weights p.centers : ℚ) * bucket (_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a) w.marks w.early w.returns
   else 0
 
 theorem state_path (k u : ℕ) (lo hi : ℕ → ℕ) (p : Census) (w : Block)
@@ -52,7 +52,7 @@ theorem state_mass (k u : ℕ) (lo hi : ℕ → ℕ) (p : Census) (w : Block) (r
   intro r _
   simp only [state_path]
   unfold bucketMass bucket
-  induction paths r.menu.input.fs r.a with
+  induction _root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a with
   | nil => simp
   | cons x xs ih =>
     rw [List.map_cons,List.sum_cons,ih,List.map_cons,List.sum_cons,Nat.cast_add]

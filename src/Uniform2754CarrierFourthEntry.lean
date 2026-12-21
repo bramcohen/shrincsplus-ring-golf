@@ -15,7 +15,7 @@ def sourcePath (k u : ℕ) (lo hi : ℕ → ℕ) (z p : Census) (r : FourthMenu)
   else 0
 
 def sourceMenu (k u : ℕ) (lo hi : ℕ → ℕ) (z p : Census) (r : FourthMenu) :=
-  ((paths r.menu.input.fs r.a).map (sourcePath k u lo hi z p r)).sum
+  ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map (sourcePath k u lo hi z p r)).sum
 
 def sourcePrice (k u : ℕ) (lo hi : ℕ → ℕ) (z p : Census) (rs : List FourthMenu) :=
   (rs.map (sourceMenu k u lo hi z p)).sum
@@ -23,7 +23,7 @@ def sourcePrice (k u : ℕ) (lo hi : ℕ → ℕ) (z p : Census) (rs : List Four
 variable {n k u a b : ℕ} {rs : List FourthMenu}
 
 theorem block_valid {r : FourthMenu} (shape : valid n k u a b r = true)
-    {ws : List ℕ} (hw : ws ∈ paths r.menu.input.fs r.a)
+    {ws : List ℕ} (hw : ws ∈ _root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a)
     {i : ℕ} (hi : i ≤ r.a) : (block r k i ws).valid := by
   have sh : [ranked r].all (shaped n k (r.a+r.menu.input.e)) = true := by
     rw [valid,Bool.and_eq_true] at shape
@@ -32,7 +32,7 @@ theorem block_valid {r : FourthMenu} (shape : valid n k u a b r = true)
 
 theorem collect_path (P : Finset Census) (T : Table) (nn : good T) (lo hi : ℕ → ℕ) (z : Census)
     {r : FourthMenu} (shape : valid n k u a b r = true)
-    {ws : List ℕ} (hw : ws ∈ paths r.menu.input.fs r.a) :
+    {ws : List ℕ} (hw : ws ∈ _root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a) :
     (∑ p ∈ P, T p * 2^0 * sourcePath k u lo hi z p r ws) ≤ pathTable T k u lo hi r ws z := by
   by_cases hit : (indices ws).2.1 = r.menu.input.e
   · simp only [sourcePath,pathTable,hit,if_true,mul_sum,pow_zero,mul_one,blockTable]

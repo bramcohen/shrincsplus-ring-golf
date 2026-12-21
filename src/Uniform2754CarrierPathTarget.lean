@@ -36,17 +36,17 @@ theorem sum_displacements (r : Ranked) (H k K j : ℕ) (ws : List ℕ)
       rw [rawLane,if_neg (by omega)]
 
 def fixedMenu (H k K j : ℕ) (r : Ranked) :=
-  ((paths r.menu.input.fs r.a).map (fixedLane r H k K j)).sum
+  ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map (fixedLane r H k K j)).sum
 
 def matchesTarget (k K : ℕ) (r : Ranked) :=
   k ≤ r.a ∧ K = r.a+r.menu.input.e ∧ r.menu.input.fs.length ≤ 4 ∧
-    ∀ ws ∈ paths r.menu.input.fs r.a, (indices ws).2.1 ≤ (indices ws).1
+    ∀ ws ∈ _root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a, (indices ws).2.1 ≤ (indices ws).1
 
 theorem fee_target (r : Ranked) (H k K j : ℕ) (ok : matchesTarget k K r) :
     (∑ v ∈ range (j+1), r.fee H v (j-v)) = fixedMenu H k K j r := by
   obtain ⟨hk,hK,len,valid⟩ := ok
   simp only [fee_lane r H k _ _ hk len,fixedMenu]
-  generalize paths r.menu.input.fs r.a = ps at valid ⊢
+  generalize _root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a = ps at valid ⊢
   induction ps with
   | nil => simp
   | cons w ws ih =>

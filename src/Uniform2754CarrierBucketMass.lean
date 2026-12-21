@@ -14,7 +14,7 @@ def applicable (T : Table) (H k i b : ℕ) (w : Block) (r : Ranked) :=
 open scoped Classical in
 def bucketMass (T : Table) (H k i b : ℕ) (w : Block) (r : Ranked) :=
   if applicable T H k i b w r then
-    (r.weights i : ℚ) * bucket (paths r.menu.input.fs r.a) w.marks w.early w.returns
+    (r.weights i : ℚ) * bucket (_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a) w.marks w.early w.returns
   else 0
 
 theorem terminal_path (T : Table) (H k i b : ℕ) (w : Block) (r : Ranked) (ws : List ℕ) :
@@ -50,7 +50,7 @@ theorem terminal_mass (T : Table) (H k i b : ℕ) (w : Block) (rs : List Ranked)
   intro r _
   simp only [terminal_path]
   unfold bucketMass applicable bucket
-  induction paths r.menu.input.fs r.a with
+  induction _root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a with
   | nil => simp
   | cons x xs ih =>
     rw [List.map_cons,List.sum_cons,ih,List.map_cons,List.sum_cons,Nat.cast_add]

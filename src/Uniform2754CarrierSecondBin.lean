@@ -16,7 +16,7 @@ def priorApplicable (T : Table) (H k i x b : ℕ) (w : Block) (r : SecondMenu) :
 open scoped Classical in
 def priorBucket (T : Table) (H k i x b : ℕ) (w : Block) (r : SecondMenu) :=
   if priorApplicable T H k i x b w r then
-    (r.weights i : ℚ) * bucket (paths r.menu.input.fs r.a) w.marks w.early w.returns
+    (r.weights i : ℚ) * bucket (_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a) w.marks w.early w.returns
   else 0
 
 theorem prior_path (T : Table) (H k i x b : ℕ) (w : Block) (r : SecondMenu) (ws : List ℕ) :
@@ -53,7 +53,7 @@ theorem prior_mass (T : Table) (H k i x b : ℕ) (w : Block) (rs : List SecondMe
   intro r _
   simp only [prior_path]
   unfold priorBucket priorApplicable bucket
-  induction paths r.menu.input.fs r.a with
+  induction _root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a with
   | nil => simp
   | cons x xs ih =>
     rw [List.map_cons,List.sum_cons,ih,List.map_cons,List.sum_cons,Nat.cast_add]

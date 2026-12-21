@@ -43,10 +43,10 @@ def selected (r : ThirdMenu) (L k j d y v : ℕ) (ws : List ℕ) :=
 theorem fee_paths (r : ThirdMenu) (L k j d y : ℕ) (hk : k ≤ r.a)
     (len : r.menu.input.fs.length ≤ 4) :
     r.fee L j d y = ∑ v ∈ range (d+1),
-      ((paths r.menu.input.fs r.a).map (selected r L k j d y v)).sum := by
+      ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map (selected r L k j d y v)).sum := by
   unfold ThirdMenu.fee secondRow
   refine sum_congr rfl fun v _ => ?_
-  change (∑ l ∈ range 29, (bucket (paths r.menu.input.fs r.a)
+  change (∑ l ∈ range 29, (bucket (_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a)
     (v+r.menu.input.e) r.menu.input.e l : ℚ) * mixed r L j (d-v) y l) = _
   rw [Ranked.bucket_sum _ _ _ _ (fun ws hw => (path_length _ _ _ hw).trans_le len)]
   apply congrArg List.sum

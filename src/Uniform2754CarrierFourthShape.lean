@@ -46,13 +46,13 @@ def pathMass (k u : ℕ) (lo hi : ℕ → ℕ) (p : Census) (r : FourthMenu) (ws
 
 def rawMass (k u : ℕ) (lo hi : ℕ → ℕ) (p : Census) (rs : List FourthMenu) (σ : Shape) :=
   (rs.map fun r =>
-    ((paths r.menu.input.fs r.a).map fun ws => pathMass k u lo hi p r ws σ).sum).sum
+    ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map fun ws => pathMass k u lo hi p r ws σ).sum).sum
 
 variable {n k u a b : ℕ} {rs : List FourthMenu}
 
 theorem path_price (A : Finset Shape) (p z : Census) (lo hi : ℕ → ℕ)
     {r : FourthMenu} (shape : valid n k u a b r = true)
-    {ws : List ℕ} (hw : ws ∈ paths r.menu.input.fs r.a) :
+    {ws : List ℕ} (hw : ws ∈ _root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a) :
     (∑ σ ∈ A, lane false (unitOf σ) p z * pathMass k u lo hi p r ws σ) ≤
       sourcePath k u lo hi z p r ws := by
   rw [unique]
@@ -88,7 +88,7 @@ theorem mass_entry (S : Step) (last : S.last = false) (lo hi : ℕ → ℕ) (z :
     exact mul_le_mul_of_nonneg_left (pay w hw h) (laneNN false (w:=unitOf (shapeOf w))
       ⟨v.1,v.2.1,v.2.2.1,zero_le_one,zero_le_one⟩ _ _)
   · apply OnePool.price_list false A p z rs (fun r σ =>
-      ((paths r.menu.input.fs r.a).map fun ws => pathMass k u lo hi p r ws σ).sum)
+      ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map fun ws => pathMass k u lo hi p r ws σ).sum)
     intro r hr
     exact OnePool.price_list false A p z _ (pathMass k u lo hi p r) _ fun _ hw => path_price A p z lo hi (List.all_eq_true.mp shape r hr) hw
 

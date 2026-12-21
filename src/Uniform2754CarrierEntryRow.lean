@@ -12,7 +12,7 @@ def sourceLane (T : Table) (H k K j : ℕ) (p : Census) (r : Ranked) (ws : List 
       lane true (rawBlock r k i ws) (terminal i b) ⟨k,K-k,j,0,0⟩ else 0
 
 def sourceMenu (T : Table) (H k K j : ℕ) (p : Census) (r : Ranked) :=
-  ((paths r.menu.input.fs r.a).map (sourceLane T H k K j p r)).sum
+  ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map (sourceLane T H k K j p r)).sum
 
 def sourcePrice (T : Table) (H k K j : ℕ) (p : Census) (rs : List Ranked) :=
   (rs.map (sourceMenu T H k K j p)).sum
@@ -39,7 +39,7 @@ variable {n k K : ℕ} {rs : List Ranked}
 
 theorem collect_path (P : Finset Census) (T : Table) (H j : ℕ)
     (shape : rs.all (shaped n k K) = true)
-    {r : Ranked} (hr : r ∈ rs) {ws : List ℕ} (hw : ws ∈ paths r.menu.input.fs r.a) :
+    {r : Ranked} (hr : r ∈ rs) {ws : List ℕ} (hw : ws ∈ _root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a) :
     (∑ p ∈ P, T p * 2^96 * sourceLane T H k K j p r ws) ≤ fixedLane r H k K j ws := by
   simp only [sourceLane,mul_sum,fixedLane]
   rw [sum_comm]

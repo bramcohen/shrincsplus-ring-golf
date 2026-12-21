@@ -18,7 +18,7 @@ def sourcePath (T : Table) (L k : ℕ) (z p : Census) (r : ThirdMenu) (ws : List
   else 0
 
 def sourceMenu (T : Table) (L k : ℕ) (z p : Census) (r : ThirdMenu) :=
-  ((paths r.menu.input.fs r.a).map (sourcePath T L k z p r)).sum
+  ((_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a).map (sourcePath T L k z p r)).sum
 
 def sourcePrice (T : Table) (L k : ℕ) (z p : Census) (rs : List ThirdMenu) :=
   (rs.map (sourceMenu T L k z p)).sum
@@ -26,13 +26,13 @@ def sourcePrice (T : Table) (L k : ℕ) (z p : Census) (rs : List ThirdMenu) :=
 variable {n k a : ℕ} {rs : List ThirdMenu}
 
 theorem block_valid (shape : (rs.map ranked).all (shaped n k (k+a)) = true)
-    {r : ThirdMenu} (hr : r ∈ rs) {ws : List ℕ} (hw : ws ∈ paths r.menu.input.fs r.a)
+    {r : ThirdMenu} (hr : r ∈ rs) {ws : List ℕ} (hw : ws ∈ _root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a)
     {i : ℕ} (hi : i ≤ r.a) : (block r k i ws).valid :=
   OnePool.raw_valid shape (r:=ranked r) (List.mem_map_of_mem hr) hw hi
 
 theorem collect_path (P : Finset Census) (T : Table) (L : ℕ) (z : Census)
     (shape : (rs.map ranked).all (shaped n k (k+a)) = true)
-    {r : ThirdMenu} (hr : r ∈ rs) {ws : List ℕ} (hw : ws ∈ paths r.menu.input.fs r.a) :
+    {r : ThirdMenu} (hr : r ∈ rs) {ws : List ℕ} (hw : ws ∈ _root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a) :
     (∑ p ∈ P, T p * 2^144 * sourcePath T L k z p r ws) ≤ pathTable r L k ws z := by
   by_cases hit : (indices ws).2.1 = r.menu.input.e
   · simp only [sourcePath,pathTable,hit,if_true,mul_sum]

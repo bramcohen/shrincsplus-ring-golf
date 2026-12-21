@@ -24,7 +24,7 @@ structure Products (α : Type) (T : Table) (L k i x b c : ℕ) (w : Block) (rs :
     rank m.val * 2^(rankScale m.val) ≤ (rs.get (pick m)).weights i
   slot_bound : ∀ m : masks, let r := rs.get (pick m)
     slots m.val * 2^(slotScale m.val) ≤
-      bucket (paths r.menu.input.fs r.a) w.marks w.early w.returns
+      bucket (_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a) w.marks w.early w.returns
 
 theorem products_le {α : Type} {T : Table} {L k i x b c : ℕ} {w : Block} {rs : List ThirdMenu}
     (pay : Products α T L k i x b c w rs) :

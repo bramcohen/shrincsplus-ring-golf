@@ -17,7 +17,7 @@ def applies (T : Table) (L k i x b c : ℕ) (w : Block) (r : ThirdMenu) :=
 open scoped Classical in
 def bucketMass (T : Table) (L k i x b c : ℕ) (w : Block) (r : ThirdMenu) :=
   if applies T L k i x b c w r then
-    (r.weights i : ℚ) * bucket (paths r.menu.input.fs r.a) w.marks w.early w.returns
+    (r.weights i : ℚ) * bucket (_root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a) w.marks w.early w.returns
   else 0
 
 open scoped Classical in
@@ -75,7 +75,7 @@ theorem state_mass (T : Table) (L k i x b c : ℕ) (w : Block) (rs : List ThirdM
   intro r _
   simp only [state_path]
   unfold bucketMass bucket
-  induction paths r.menu.input.fs r.a with
+  induction _root_.Uniform2754.CarrierRawMenu.paths r.menu.input.fs r.a with
   | nil => simp
   | cons x xs ih =>
     rw [List.map_cons,List.sum_cons,ih,List.map_cons,List.sum_cons,Nat.cast_add]
