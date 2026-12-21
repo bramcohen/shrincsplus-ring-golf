@@ -373,6 +373,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [SideTotals](../src/Uniform2754IncompleteSideTotals.lean) gives `Backward.generatedChoice`. For a price p/1000, a positive scale and length, and L·2^h ≤ 2048, it suffices to bound `SideEval.block m L h c p scale 0 (2049-L)` by the scalar budget times the square of the scale. This uses both sides at every start. The two sample checks cover individual starts only.
 
+[SideWide](../src/Uniform2754IncompleteSideWide.lean) computes return prices for several stop distances in one natural number, with distance zero in the low digit. [SideWidePack](../src/Uniform2754IncompleteSideWidePack.lean) proves the formulas for repeated ones, consecutive distances and digitwise bitwise AND. [SideWideFlags](../src/Uniform2754IncompleteSideWideFlags.lean) proves that for digits at least 17 bits wide, the flag in bit 16 implements truncated subtraction on 16-bit inputs and reduction modulo 2049 on inputs below 4098. The [numerical check](../tools/incomplete_side_wide_check.py) compares packed prices with scalar prices.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
