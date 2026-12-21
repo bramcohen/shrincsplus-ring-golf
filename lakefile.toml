@@ -9317,6 +9317,8 @@ globs = [
   "Uniform2754OrderedPoolReserve",
   "Uniform2754OrderedPoolScheduled",
   "Uniform2754OrderedPopulation",
+  "Uniform2754OrderedPortionMean",
+  "Uniform2754OrderedPortionPrice",
   "Uniform2754OrderedPortionSupply",
   "Uniform2754OrderedPositions",
   "Uniform2754OrderedPrefixEmbeddings",
