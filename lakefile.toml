@@ -8089,6 +8089,7 @@ globs = [
   "Uniform2754IncompleteSpec",
   "Uniform2754IncompleteStartChoice",
   "Uniform2754IncompleteStartPairs",
+  "Uniform2754IncompleteStartTable",
   "Uniform2754IncompleteStartThreshold",
   "Uniform2754IncompleteStopGeometry",
   "Uniform2754IncompleteStoppedWeights",

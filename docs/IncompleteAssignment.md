@@ -321,6 +321,8 @@ For an area row, [PrefixAreaInvoice](../src/Uniform2754IncompletePrefixAreaInvoi
 
 [StartPairs](../src/Uniform2754IncompleteStartPairs.lean) freezes the threshold at the start of each pair of trails. [StartChoice](../src/Uniform2754IncompleteStartChoice.lean) lets repeated helpers and distinct helpers use separate thresholds at each start. Either the scalar comparison or the combined flag and degree comparisons suffice.
 
+[StartTable](../src/Uniform2754IncompleteStartTable.lean) proves `paidOfStarts` for rows using the reference suffix. It takes the stored moment bounds and a table for each required length. The explicit branch uses the start-dependent primary prices and a marker certificate per level. The area branch uses the exact residue formula.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
