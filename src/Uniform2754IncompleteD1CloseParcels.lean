@@ -13,16 +13,6 @@ namespace LoadFamily
 
 set_option Elab.async false
 
-def closedParcel (r : Row) (t : ℕ) (s : State) (a j w x : ℕ) (v : Move) : Parcel :=
-  let ms := maskDict (t%4) a
-  let pay := closeRow r t s (fun i => ms.getD i {}) ms.length w x v
-  ⟨target r t s {} v, 0, s.center.choose j * v.weight * 2^(128-v.shift) * pay, 1⟩
-
-def closedParcels (r : Row) (t : ℕ) (s : State) (a w x : ℕ) :=
-  (List.range (s.center+1)).flatMap fun j =>
-    if t == r.last && j != s.center then [] else
-      (uniformMoves r t s j).map (closedParcel r t s a j w x)
-
 theorem closedParcelEq {r : Row} {t : ℕ} (cl : closing r t = true)
     (s : State) (a j w x : ℕ) (v : Move) (f : State → ℚ) (hw : 0 < w) (le : v.shift ≤ 128) :
     let ms := maskDict (t%4) a

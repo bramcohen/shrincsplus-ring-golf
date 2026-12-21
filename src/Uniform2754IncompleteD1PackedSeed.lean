@@ -1,3 +1,4 @@
+import Uniform2754IncompleteD1PackedInput
 import Uniform2754IncompleteD1PackedRoot
 import Uniform2754IncompleteD1PackedDate
 import Uniform2754IncompleteD1JumpRun
@@ -14,17 +15,6 @@ namespace LoadFamily
 open _root_.Uniform2754.SideEval.Wide (digit)
 open _root_.Uniform2754.SideEval.Wide.Thinning (mass)
 set_option Elab.async false
-
-def seedMass (r : Row) (c i : ℕ) :=
-  mass r.lanes (jumpFields jumpTable r c) i
-
-def seedEntry (r : Row) (c i : ℕ) : List PackedRow :=
-  let x := seedMass r c i
-  if x = 0 then [] else [⟨jumpOut r c i,0,x⟩]
-
-def seedRows (r : Row) :=
-  (List.range (r.lanes+1)).flatMap fun c =>
-    (List.range (r.lanes+1)).flatMap (seedEntry r c)
 
 theorem seedEntryEq (r : Row) (c i w : ℕ) (f : State → ℚ)
     (fit : seedMass r c i < 2^w) :

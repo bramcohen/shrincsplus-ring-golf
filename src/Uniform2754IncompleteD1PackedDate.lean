@@ -11,19 +11,6 @@ namespace LoadFamily
 
 set_option Elab.async false
 
-def dateParcels (r : Row) (t w : ℕ) (xs : List PackedRow) :=
-  (xs.flatMap (PackedRow.emit r t w)).filter keepParcel
-
-def dateReady (r : Row) (t w b : ℕ) (xs : List PackedRow) :=
-  let s := paidShift r t
-  decide (b+65 ≤ w ∧ s ≤ w) &&
-    xs.all (PackedRow.ready r t w b) &&
-    (groupParcels (dateParcels r t w xs)).all (groupOK (w-s) s (paidBound r t b))
-
-def dateRows (r : Row) (t w : ℕ) (xs : List PackedRow) :=
-  let s := paidShift r t
-  collectRows (paidPhase r t) w (w-s) s (dateParcels r t w xs)
-
 def dateValue (phase w : ℕ) (f : State → ℚ) (xs : List PackedRow) :=
   (xs.map (PackedRow.value phase w f)).sum
 

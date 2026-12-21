@@ -1,3 +1,4 @@
+import Uniform2754IncompleteD1PackedCore
 import Uniform2754IncompleteD1CloseParcels
 import Uniform2754IncompleteD1ParcelCap
 import Uniform2754IncompleteD1ParcelPrune
@@ -14,20 +15,6 @@ namespace LoadFamily
 
 open _root_.Uniform2754.SideEval.Wide (Below digit)
 set_option Elab.async false
-
-def paidPhase (r : Row) (t : ℕ) := if closing r t then 0 else t%4+1
-def paidShift (r : Row) (t : ℕ) := if closing r t then 176 else 128
-def paidBound (r : Row) (t b : ℕ) := if closing r t then 2 else 2^(12+b)
-
-def PackedRow.ready (r : Row) (t w b : ℕ) (x : PackedRow) :=
-  let s := x.state.reset r t
-  decide (x.active ≤ activeLimit (t%4) ∧ x.active ≤ s.center ∧ s.center ≤ 30) &&
-    _root_.Uniform2754.SideEval.Wide.guard w (maskDict (t%4) x.active).length b x.word
-
-def PackedRow.emit (r : Row) (t w : ℕ) (x : PackedRow) :=
-  let s := x.state.reset r t
-  if closing r t then closedParcels r t s x.active w x.word
-  else openParcels r t s x.active w x.word
 
 theorem PackedRow.emitEq {r : Row} {t w b : ℕ} {x : PackedRow}
     (pad : b+65 ≤ w) (ok : ready r t w b x = true) (f : State → ℚ) :

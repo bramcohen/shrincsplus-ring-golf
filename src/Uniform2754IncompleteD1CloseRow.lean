@@ -11,11 +11,8 @@ namespace Prefix
 namespace LoadFamily
 
 open _root_.Uniform2754.SideEval.Wide (digit guard)
-open _root_.Uniform2754.D1.Fresh (rateDot sparseRates sparseRateDotEq)
+open _root_.Uniform2754.D1.Fresh (sparseRateDotEq)
 set_option Elab.async false
-
-def closeRow (r : Row) (t : ℕ) (s : State) (ms : ℕ → Marks) (n w x : ℕ) (v : Move) :=
-  rateDot w n x (sparseRates w n x (fun i => moveRate r t s v (ms i)))
 
 def closePay (r : Row) (t : ℕ) (f : State → ℚ) (s : State) (v : Move) :=
   (v.weight : ℚ) / 2^v.shift / unit * f (target r t s {} v)

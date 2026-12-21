@@ -1,3 +1,4 @@
+import Uniform2754IncompleteD1PackedCore
 import Uniform2754IncompleteD1MaskRate
 import Uniform2754IncompleteD1CloseStep
 import Uniform2754IncompleteD1RankOracle
@@ -12,9 +13,6 @@ namespace Prefix
 namespace LoadFamily
 
 set_option Elab.async false
-
-def moveRate (r : Row) (t : ℕ) (s : State) (v : Move) (m : Marks) :=
-  maskRate (priceDate t) t (t == r.last) s.center v.check m
 
 theorem moveRateEq (r : Row) (t : ℕ) (s : State) (v : Move) (m : Marks) :
     moveRate r t s v m =

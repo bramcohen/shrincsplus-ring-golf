@@ -21,15 +21,6 @@ theorem nextPhase (r : Row) {n : ℕ} (len : n ≤ r.last) :
   simp only [Bool.or_eq_true,beq_iff_eq]
   split_ifs <;> omega
 
-def runRows (r : Row) (w : ℕ) : ℕ → List PackedRow → List PackedRow
-  | 0, xs => xs
-  | n+1, xs => runRows r w n (dateRows r (r.last-n) w xs)
-
-def runReady (r : Row) (w b : ℕ) : ℕ → List PackedRow → Bool
-  | 0, _ => true
-  | n+1, xs => dateReady r (r.last-n) w b xs &&
-      runReady r w b n (dateRows r (r.last-n) w xs)
-
 theorem runRowsLe {r : Row} {w b n : ℕ} {xs : List PackedRow} (z : ℕ × ℕ)
     (len : n ≤ r.last+1) (ok : runReady r w b n xs = true) :
     dateValue (runPhase r n) w (unrestricted rankPrice r z n) xs ≤
