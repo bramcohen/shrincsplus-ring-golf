@@ -8872,6 +8872,7 @@ globs = [
   "Uniform2754LightDigitCeil",
   "Uniform2754LightDigitRows",
   "Uniform2754LightDigitWire",
+  "Uniform2754LightDotLoop",
   "Uniform2754LightEvalCached",
   "Uniform2754LightEvalTariff",
   "Uniform2754LightFactorSums",
