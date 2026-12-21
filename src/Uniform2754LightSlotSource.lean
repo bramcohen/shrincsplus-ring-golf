@@ -196,5 +196,34 @@ theorem kept_packed_check (q cut u b Z target L width g M m : ℕ) (w : Window) 
 
 #print axioms kept_packed_check
 
+/-- Use the same grouped numerator on omitted rows. Only the scalar
+menu multiplier depends on the denominator normalization. -/
+theorem slot_tail_parts (u b q n e Z : ℕ) (w : Window) (h : Bool)
+    (F : Paired.Duty.Numeric.Kernel) (a menu : ℕ → ℕ → ℕ) (hd : 4096 ∣ den u b)
+    (hf : w.k+w.x+n ≤ q → ∀ s ≤ w.k+n, ∀ (j : Bool) (t : Fin 4),
+      Z * F j true (Paired.Duty.fullStep w q (w.k+n) s (slotHitIndex (w.k+n) s t)) ≤
+        menu (slotGroupIndex s j) (slotHitIndex (w.k+n) s t) *
+          a (slotGroupIndex s j) 0 ^ s * a (slotGroupIndex s j) 1 ^ (w.k+n-s) *
+            (2^24)^(q-(w.k+n))) :
+    Z * weightAt q (den u b) (16*radix b) w (stepWord u b w h) (stepNext q w F) n e ≤
+      ∑ p ∈ (range 6 ×ˢ range 4),
+        ((den u b / 4096)^(q-n) * menu p.1 p.2) * slotLiteral u b q w.k n e h a p.1 p.2 := by
+  rw [weightAt, sum_product]
+  split
+  · rename_i ok
+    have bound := slot_literal_bound u b q n e Z w h F a menu (slotLiteral u b q w.k n e h a)
+      (hf ok) (fun _ _ _ _ => le_rfl)
+    let D := den u b / 4096
+    have fac : (den u b)^(q-n) = D^(q-n) * 4096^(q-n) := by
+      rw [← mul_pow, show D * 4096 = den u b from Nat.div_mul_cancel hd]
+    refine le_trans (le_of_eq ?_) ((Nat.mul_le_mul_left (D^(q-n)) bound).trans_eq ?_)
+    · rw [fac]
+      ring
+    · simp only [mul_sum, Nat.mul_assoc, D]
+  · rw [mul_zero]
+    exact Nat.zero_le _
+
+#print axioms slot_tail_parts
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
