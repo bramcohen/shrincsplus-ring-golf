@@ -76,18 +76,95 @@ theorem affordable_encode {p : Profile} {a : Schedule n j} {r : Fin n → ℕ} {
 def traceWeight (p : Profile) (z : Trace n j) :=
   avg fun v => avg fun y => terminalCharge k v y p z
 
-def M (n j : ℕ) (p : Profile) :=
-  Load.unitCap k * ∑ z : Trace n j, traceWeight k p z
+end StopCover
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 
-theorem census_le_M (hn : 0 < n) (hj : j < 44) (p : Profile) :
-    census k hn hj p ≤ M k n j p := by
-  refine bySchedule k hn hj p (univ : Finset (Trace n j))
-    (fun z v y => terminalCharge k v y p z) seen (traceWeight k p)
-    (fun z _ v y => terminalNN k v y p z) ?_ (fun _ _ => le_rfl)
-  intro v y a r s plan peak label
-  exact ⟨encode k v y a,mem_univ _,seen_encode k v y a,affordable_encode k v y plan peak label⟩
+/-! A trace book with a charge at each bucket. Final stops identify
+overlapping regions. The budget for each trace is averaged over both
+the target ticket and the bucket. -/
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
+open Contacts Batch Finset Return.OrbitBill
+open _root_.Alias29.Digest (Ticket)
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2400000
 
-#print axioms census_le_M
+structure TraceBook (k : Fin 3) (n j : ℕ) (hn : 0 < n) (hj : j < 44)
+    (T : Type) [Fintype T] where
+  weight : T → ℚ
+  nonneg : ∀ t, 0 ≤ weight t
+  admits : T → Profile → Prop
+  charge : Ticket → Bucket n → Region n → T
+  stops : T → Fin n → ℕ
+  price : T → Ticket → Bucket n → ℚ
+  priceNN : ∀ t x b, 0 ≤ price t x b
+  labels : ∀ x b H, H ∈ regions k hn hj x → H b →
+    admits (charge x b H) (regionLabel k hn hj x H)
+  matchesStops : ∀ x b H, H ∈ regions k hn hj x → H b →
+    stops (charge x b H) = ends k hn hj x H
+  dominates : ∀ x b H, H ∈ regions k hn hj x → H b →
+    premiumFor k hn hj x H ≤ price (charge x b H) x b
+  budget : ∀ t, avg (fun x => avg (price t x)) ≤ weight t
+
+variable {n j : ℕ} {k : Fin 3} {hn : 0 < n} {hj : j < 44} {T : Type} [Fintype T]
+
+theorem TraceBook.inj (B : TraceBook k n j hn hj T) (x : Ticket) (b : Bucket n)
+    (H : Region n) (mh : H ∈ regions k hn hj x) (hb : H b)
+    (G : Region n) (mg : G ∈ regions k hn hj x) (gb : G b)
+    (e : B.charge x b H = B.charge x b G) : H = G :=
+  sameEnds k hn hj x mh mg hb gb ((B.matchesStops x b H mh hb).symm.trans
+    ((congrArg B.stops e).trans (B.matchesStops x b G mg gb)))
+
+def mass (B : TraceBook k n j hn hj T) (p : Profile) : ℚ :=
+  Load.unitCap k * ∑ t ∈ univ.filter (fun t => B.admits t p), B.weight t
+
+theorem mass_nonneg (B : TraceBook k n j hn hj T) (p : Profile) : 0 ≤ mass B p :=
+  mul_nonneg (Load.capPos k) (sum_nonneg fun t _ => B.nonneg t)
+
+theorem censusLeBook (B : TraceBook k n j hn hj T) (p : Profile) :
+    census k hn hj p ≤ mass B p := by
+  refine StopCover.dominated k hn hj p _ B.stops B.price B.weight
+    (fun t _ => B.priceNN t) ?_ (fun t _ => B.budget t)
+  intro x b H mem
+  obtain ⟨m,hb⟩ := mem_filter.mp mem
+  obtain ⟨mh,hp⟩ := mem_filter.mp m
+  exact ⟨B.charge x b H,mem_filter.mpr ⟨mem_univ _,hp ▸ B.labels x b H mh hb⟩,
+    B.matchesStops x b H mh hb,B.dominates x b H mh hb⟩
+
+namespace StopCover
+abbrev Index (n j : ℕ) := Trace n j × ↥(grid n)
+
+variable (k : Fin 3) (hn : 0 < n) (hj : j < 44)
+def assign (x : Ticket) (b : Bucket n) (H : Region n) : Index n j :=
+  (encode k x b (planFor k hn hj x H),⟨regionLabel k hn hj x H,inGrid _⟩)
+
+def book : TraceBook k n j hn hj (Index n j) where
+  weight t := traceWeight k t.2.val t.1
+  nonneg t := by
+    simp only [traceWeight,avg]
+    exact div_nonneg (sum_nonneg fun x _ =>
+      div_nonneg (sum_nonneg fun b _ => terminalNN k x b _ _) (by positivity)) (by positivity)
+  admits t p := t.2.val = p
+  charge := assign k hn hj
+  stops t := finish t.1
+  price t x b := terminalCharge k x b t.2.val t.1
+  priceNN t x b := terminalNN k x b _ _
+  labels _ _ _ _ _ := rfl
+  matchesStops x b H mem hb := finish_encode k x b (assignedPlan k hn hj x mem hb)
+  dominates x b H mem hb := by
+    obtain ⟨_,_,g⟩ := builtFrom k hn hj x mem
+    have hit : history (representative k hn hj x H).H b := by
+      rw [(represents k hn hj x mem).1]
+      exact hb
+    exact discount k hn hj x mem hb _ (affordable_encode k x b (assignedPlan k hn hj x mem hb)
+      (isPeak g hit) (labelByPeriod g).symm)
+  budget _ := le_rfl
+
+theorem census_le_mass (p : Profile) : census k hn hj p ≤ mass (book k hn hj) p :=
+  censusLeBook _ _
+
+#print axioms census_le_mass
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
