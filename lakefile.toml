@@ -11102,6 +11102,7 @@ globs = [
   "Uniform2754LightScanPeak",
   "Uniform2754LightScreenActual",
   "Uniform2754LightScreenChoice",
+  "Uniform2754LightScreenCredit",
   "Uniform2754LightScreenIdentify",
   "Uniform2754LightScreenLaw",
   "Uniform2754LightScreenMirror",
