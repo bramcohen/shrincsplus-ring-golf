@@ -9284,6 +9284,7 @@ globs = [
   "Uniform2754OrderedGapMass",
   "Uniform2754OrderedGapMoment",
   "Uniform2754OrderedGapMoments",
+  "Uniform2754OrderedGapOpening",
   "Uniform2754OrderedGapOriented",
   "Uniform2754OrderedGapPackedColumns",
   "Uniform2754OrderedGapPackedRead",
