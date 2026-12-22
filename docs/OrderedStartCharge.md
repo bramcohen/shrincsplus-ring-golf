@@ -240,3 +240,13 @@ that is constant on relative keys. `Seeds.liftTails` keeps the eligible
 target suffixes on the right. This lets an archive restrict the original
 target tapes to those that admit it and retain that restriction on the
 remaining bits after enlarging the active pools.
+
+## Renewal with initial live flags
+
+`Seeds.selected` applies each requested live flag on the occupied lanes.
+`Seeds.guardRelative` shows this filter is unchanged by the translation
+in `Uniform2754CompleteRelative`. `Seeds.renewJoint` then uses
+`Density.testRelative` and averages over the bonus bits. It compares
+the sum of renewal counts over eligible target tapes to the expanded
+pools over those same target suffixes. The occupied set must contain
+the terminal team and every lane with a non-idle action.
