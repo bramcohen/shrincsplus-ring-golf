@@ -25,11 +25,33 @@ theorem splitDot_eq (T f : Nat → Nat) (m : Nat) :
   | succ m ih =>
     by_cases h : T m = 0 <;> simp [activeSplits, h, splitDot, sumTo, ih]
 
+private theorem singletonPrice (q k x n y : Nat) (p : Nat → Nat → Nat)
+    (K : Nat → Nat → Nat → Nat) (a c e v : Nat) :
+    v * livePrice q k x n y p K a c e =
+      livePrice q k x n y p (fun _ g d => v * K e g d) a c 0 := by
+  have pull (f g : Nat → Nat) (m : Nat) (h : ∀ j, v * f j = g j) :
+      v * sumTo f m = sumTo g m := by
+    induction m with
+    | zero => simp [sumTo]
+    | succ m ih => rw [sumTo, sumTo g, Nat.mul_add, ih, h]
+  have skip (r s : Nat) : (if s = 0 then 0 else r*s) = r*s := by
+    by_cases z : s = 0 <;> simp [z]
+  simp only [livePrice_eq, price, skip]
+  rw [← Nat.mul_assoc v]
+  apply congrArg (fun z => z * (2^24) ^ (q-k-x-n-y))
+  apply pull
+  intro g
+  rw [← Nat.mul_assoc v]
+  apply congrArg (fun z => z * (p g 2 ^ x * p g 3 ^ y))
+  apply pull
+  intro d
+  exact Nat.mul_left_comm _ _ _
+
 private def priceEntries (q k x n y : Nat) (p : Nat → Nat → Nat)
     (K : Nat → Nat → Nat → Nat) (a c : Nat) (entries : List (Nat × Nat)) :=
   match entries with
   | [] => 0
-  | [(e,v)] => livePrice q k x n y p (fun _ g d => v * K e g d) a c 0
+  | [(e,v)] => v * livePrice q k x n y p K a c e
   | _ => livePrice q k x n y p (fun _ g d => splitDot (fun e => K e g d) entries) a c 0
 
 private theorem priceEntries_eq (q k x n y : Nat) (p : Nat → Nat → Nat)
@@ -42,7 +64,9 @@ private theorem priceEntries_eq (q k x n y : Nat) (p : Nat → Nat → Nat)
     cases pair with
     | mk e v =>
       cases rest with
-      | nil => simp only [priceEntries, splitDot, Nat.zero_add]
+      | nil =>
+        simp only [priceEntries, splitDot, Nat.zero_add]
+        exact singletonPrice q k x n y p K a c e v
       | cons _ _ => rfl
 
 def splitPrice (q k x n y : Nat) (p : Nat → Nat → Nat) (T : Nat → Nat)
