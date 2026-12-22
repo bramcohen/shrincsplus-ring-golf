@@ -10344,6 +10344,7 @@ globs = [
   "Uniform2754LightPairedTile",
   "Uniform2754LightPartialDemand",
   "Uniform2754LightPartialWords",
+  "Uniform2754LightPassLinear",
   "Uniform2754LightPilotBasics",
   "Uniform2754LightPlanBills",
   "Uniform2754LightPlanMirrors",
