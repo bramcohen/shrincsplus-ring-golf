@@ -11108,6 +11108,7 @@ globs = [
   "Uniform2754LightScreenFail",
   "Uniform2754LightScreenFiber",
   "Uniform2754LightScreenFirst",
+  "Uniform2754LightScreenHit",
   "Uniform2754LightScreenIdentify",
   "Uniform2754LightScreenKg",
   "Uniform2754LightScreenLaw",
