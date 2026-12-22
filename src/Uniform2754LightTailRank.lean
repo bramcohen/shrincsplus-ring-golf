@@ -26,6 +26,7 @@ theorem clip_tailPrice (s : Setup) (n : Nat) :
   by_cases h : 9 < k+i
   · simp only [clip, if_pos h]
   · simp only [clip, if_neg h, Flow.trim, read, tailPrice_eq s n (k+i) g c G C (by omega)]
+    rfl
 
 #print axioms clip_tailPrice
 end WarmCore.Intake.Light.Stream
