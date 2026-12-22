@@ -18,9 +18,10 @@ theorem stripe_sound {M : Bank} {u b n : Nat} (ok : stripe M u b n = true)
   unfold stripe at ok
   split at ok
   · have small : e+(n-e) ≤ 5 := by omega
-    have both := Bool.and_eq_true.mp (List.all_eq_true.mp ok e mem)
-    rw [splitCheck, if_pos small]
-    exact Bool.and_eq_true.mpr ⟨six_of_narrow M u b e (n-e) false small both.1,
+    have both := List.all_eq_true.mp ok e mem
+    rw [Bool.and_eq_true] at both
+    rw [splitCheck, if_pos small, Bool.and_eq_true]
+    exact ⟨six_of_narrow M u b e (n-e) false small both.1,
       six_of_narrow M u b e (n-e) true small both.2⟩
   · rw [← broadSix_eq M u b e (n-e) (by omega)]
     exact List.all_eq_true.mp ok e mem
