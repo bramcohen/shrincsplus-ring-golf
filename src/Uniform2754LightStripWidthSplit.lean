@@ -1,3 +1,4 @@
+import Mathlib.Tactic.FinCases
 import Uniform2754LightFitsRow
 
 /-! UNTESTED. The three widths of a row obligation are separated by `Fin 3` case elimination, so each width can bring its own independently
