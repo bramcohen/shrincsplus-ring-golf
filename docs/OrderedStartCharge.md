@@ -215,3 +215,11 @@ over the translated target site before bounding owner densities.
 It applies to fixed relative offsets and remaining bits of the active
 owners. Only the target and the active owners enter this sum. The
 density estimate uses the last mark even if a key recurs.
+
+## Summing relative keys
+
+`Seeds.byRelative` groups each active helper by remaining tape and offset
+from a given target site. Inactive helpers contribute their full pool sizes.
+`Seeds.byJoint` then groups targets by remaining tape and site, and sums
+the shared site inside `jointCount`. Both identities hold for arbitrary
+rational weights on the remaining target tape and active relative keys.
