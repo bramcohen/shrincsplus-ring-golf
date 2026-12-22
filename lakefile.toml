@@ -6243,6 +6243,7 @@ globs = [
   "Uniform2754CompleteFrontBins",
   "Uniform2754CompleteFrontCount",
   "Uniform2754CompleteInvoice",
+  "Uniform2754CompleteMix",
   "Uniform2754CompleteOrdered",
   "Uniform2754CompletePinBound",
   "Uniform2754CompletePins",
