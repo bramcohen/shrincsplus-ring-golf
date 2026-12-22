@@ -1,4 +1,4 @@
-"""Rebuild both rolling ledgers from the public rank and interval tables."""
+"""Rebuild the three rolling ledgers from the public rank and interval tables."""
 from Uniform2754RimArithmeticEnd import read
 from fractions import Fraction
 from math import comb
@@ -23,32 +23,39 @@ def tune(v,order=range(8),width=8):
   curves.append(prices)
  return curves
 
-v = {(i,j):x for i,row in enumerate(read()) for j,x in enumerate(row)}
-p=tune(v,range(9),9)
-u=[[math.ceil(Q*v[c,h])for h in range(79-c)]for c in range(79)]
 def table(a):
  return '[\n  '+',\n  '.join(str(l) for l in a)+']'
-t='''import Uniform2754HighSourceRollingSeal
+for depth, width in ((2, 9), (3, 8)):
+    rows = read(Path(f"Uniform2754HighSourceRollingBounds78_{depth}_8.csv"))
+    v = {(i, j): x for i, row in enumerate(rows) for j, x in enumerate(row)}
+    p = tune(v, range(width), width)
+    u = [[math.ceil(Q * x) for x in row] for row in rows]
+    prefix = "sparse" if depth == 2 else ""
+    def label(name):
+        return prefix + name[0].upper() + name[1:] if prefix else name
+
+    t=f'''import Uniform2754HighSourceRollingSeal
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 noncomputable section
 set_option maxHeartbeats 13000000
 set_option maxRecDepth 29000
 
-def sparseReceipt : Ledger := '''+table(u)+'''
+def {label('receipt')} : Ledger := {table(u)}
 
-def sparseTuned : Ledger := '''+table(p)+'''
+def {label('tuned')} : Ledger := {table(p)}
 
-theorem sparseTested : certified 78 sparseReceipt sparseTuned = true := by decide +kernel
+theorem {label('tested')} : certified 78 {label('receipt')} {label('tuned')} = true := by decide +kernel
 
-theorem sparsePriceTest (k h : ℕ) (q : k+h≤78) :
-    limit sparseReceipt k h ≤ charge radius (fun j => j.factorial * prices sparseTuned (terminal k j)) h :=
-  charged sparseTested k h q
-#print axioms sparseTested
-#print axioms sparsePriceTest
+theorem {label('priceTest')} (k h : ℕ) (q : k+h≤78) :
+    limit {label('receipt')} k h ≤ charge radius (fun j => j.factorial * prices {label('tuned')} (terminal k j)) h :=
+  charged {label('tested')} k h q
+#print axioms {label('tested')}
+#print axioms {label('priceTest')}
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 '''
-Path('Uniform2754HighSourceRollingSparseBook.lean').write_text(t)
+    suffix = "SparseBook" if prefix else "Book"
+    Path(f"Uniform2754HighSourceRolling{suffix}.lean").write_text(t)
 
 data=struct.unpack('<6241d',Path('pack_rank_terminal.bin').read_bytes())
 def exact(i):

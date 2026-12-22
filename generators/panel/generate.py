@@ -1,4 +1,4 @@
-"""Reproduce the 57 SmallPanelComplete dependencies in an external directory."""
+"""Reproduce the 58 SmallPanelComplete dependencies in an external directory."""
 import argparse
 import hashlib
 import os
@@ -17,7 +17,8 @@ def prepare(work, gmp):
     for name in ("Alias29Alphabet.lean", "Alias29Pooled.lean"):
         shutil.copyfile(ROOT / "src" / name, work / name)
     for name in ("pack_join_moments.csv", "pack_rank_terminal.bin",
-                 "Uniform2754HighSourceRollingBounds78_2_8.csv"):
+                 "Uniform2754HighSourceRollingBounds78_2_8.csv",
+                 "Uniform2754HighSourceRollingBounds78_3_8.csv"):
         shutil.copyfile(ROOT / "data" / name, work / name)
     compiler = os.environ.get("CXX", "c++")
     flags = [compiler, "-std=c++17", "-O3"]
@@ -64,7 +65,7 @@ def publish(work, dest):
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Unexpected output for {name}")
         files[name] = path
-    if len(files) != 57:
+    if len(files) != 58:
         raise ValueError("Incomplete panel manifest")
     dest.mkdir(parents=True, exist_ok=True)
     for name, path in files.items():

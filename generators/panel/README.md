@@ -23,9 +23,10 @@ The following inputs are already in the repository.
 * `src/Alias29Alphabet.lean` determines the threshold profiles.
 * `data/pack_join_moments.csv` supplies the scalar guard moments.
 * `src/Alias29Pooled.lean` supplies the three load banks.
-* `data/pack_rank_terminal.bin` and
-  `data/Uniform2754HighSourceRollingBounds78_2_8.csv` supply the rolling
-  ledgers. The sparse ledger uses the exact degree-zero and degree-one
+* `data/pack_rank_terminal.bin`,
+  `data/Uniform2754HighSourceRollingBounds78_2_8.csv` and
+  `data/Uniform2754HighSourceRollingBounds78_3_8.csv` supply the rolling
+  ledgers. Each tuned ledger uses the exact degree-zero and degree-one
   values from `Uniform2754RimArithmeticEnd.py`.
 
 | Generated modules after the Uniform2754 prefix | Count | Construction |
@@ -36,10 +37,10 @@ The following inputs are already in the repository.
 | ChainCompactStoreRoot, ChainCompactStore1–10 | 11 | Dense ranks, tags and shared prototypes |
 | ChainDetailedMean, ChainDetailedData | 2 | Capped root prices at lanes 0 and 16 |
 | ChainGuardSeeds | 1 | Existing guard generator with the scalar recurrence |
-| HighSourceRollingArchive, HighSourceRollingSparseBook | 2 | Dyadic terminal values and positive coefficients |
+| HighSourceRollingArchive, HighSourceRollingBook, HighSourceRollingSparseBook | 3 | Dyadic terminal values and positive coefficients |
 
 Add the output directory to the generated module search path for
 `Uniform2754SmallPanelComplete` and `Uniform2754ChainPhysicalInvoiceFit`.
 The hashes establish reproducibility. Lean checks the actual receipts.
-These 57 sources add 15,920,587 bytes (15.183 MiB) before any compaction.
+These 58 sources add 16,057,816 bytes (15.314 MiB) before any compaction.
 The 32 MiB gate applies to the entire submission.

@@ -16,10 +16,10 @@ def decode(token):
     return int(integral + fractional, 16) * Fraction(2)**(int(exponent) - 4*len(fractional))
 
 
-def read():
+def read(path=Path('Uniform2754HighSourceRollingBounds78_2_8.csv')):
     exact = {(0, 0): Fraction(), (0, 1): Fraction(), (1, 0): Fraction(272861, 3071728980000000)}
     rows = []
-    with Path('Uniform2754HighSourceRollingBounds78_2_8.csv').open() as f:
+    with path.open() as f:
         source = csv.DictReader(f)
         for c in range(79):
             row = []
