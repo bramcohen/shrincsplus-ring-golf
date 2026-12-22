@@ -43,3 +43,20 @@ per early degree, a top check and their aggregate. Each test compares the
 two outgoing flags and all permitted late degrees directly with the literals
 in Uniform2754LateProductRateCacheData. Uniform2754LateProductRateSound
 connects these checks to the original matrix at radix 2^544.
+
+## Census channels at blocks 8 and 9
+
+Use the same C++17/GMP build of rategen as above. Run from a scratch
+directory with `g` set to this generator directory.
+
+```sh
+python3 -B "$g/rateinput.py" 10 16 last >last-terms.txt
+./rategen <last-terms.txt >last.txt
+python3 -B "$g/tail.py" <last.txt
+```
+
+Block class 3 selects Alias29Alphabet.last. The 66 splits through degree
+ten have fixed 544-bit digits and a stride of 29 digits. Each generated
+SatTail module checks the literal values at both outgoing flags by kernel
+reduction of the signed formula. SatTailRead proves that only those
+retained coefficients are needed.

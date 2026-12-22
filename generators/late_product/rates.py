@@ -11,9 +11,9 @@ SRC = pathlib.Path(__file__).resolve().parents[2] / "src"
 
 @functools.cache
 def fields(b):
-    word = ("top", "second", "middle")[b]
-    r = (255,255,1445)[b]
-    n = (8,7,9)[b]
+    word = ("top", "second", "middle", "last")[b]
+    r = (255,255,1445,2025)[b]
+    n = (8,7,9,8)[b]
     src = (SRC / "Alias29Alphabet.lean").read_text()
     packed = int(re.search(rf"def {word} : Nat := (0x[0-9a-f]+)", src)[1], 16)
     hist = collections.Counter(tuple((packed >> (16*j+4*i)) & 15 for i in range(4)) for j in range(r))
@@ -40,7 +40,7 @@ def fields(b):
 
 @functools.cache
 def pieces(u,b,i,o,t):
-    start = (4,{16:3,32:2,64:1}[u],0)[b]
+    start = (4,{16:3,32:2,64:1}[u],0,0)[b]
     r, points = fields(b)
     result = collections.Counter()
     for a,c,h in itertools.product(range(2),repeat=3):
