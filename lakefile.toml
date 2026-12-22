@@ -9836,6 +9836,7 @@ globs = [
   "Uniform2754LightRowTermAt",
   "Uniform2754LightRows",
   "Uniform2754LightRowsBridge",
+  "Uniform2754LightScalarWords",
   "Uniform2754LightSelectedSum",
   "Uniform2754LightSharedCells",
   "Uniform2754LightSharedTariff",
