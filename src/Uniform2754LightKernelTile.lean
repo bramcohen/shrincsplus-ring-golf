@@ -11,7 +11,7 @@ namespace FitMenu
 
 def oneSide (c : ℕ) (f : ℕ → Bool → Fin 4 → ℕ) (g d : ℕ) :=
   let h := decide (3 ≤ g)
-  sumTo (fun s => selectHit c s g d h (f s h)) (c+1)
+  _root_.Uniform2754.LightCost.sumTo (fun s => selectHit c s g d h (f s h)) (c+1)
 
 theorem oneSide_eq (c : ℕ) (f : ℕ → Bool → Fin 4 → ℕ) (g d : ℕ) :
     oneSide c f g d = slotPart c f g d := by
