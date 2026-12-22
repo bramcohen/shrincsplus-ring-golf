@@ -5,7 +5,6 @@ import Uniform2754LightTraceWildCap
 prefix is bounded by `clippedPrefix_le`, the wild suffix by `wildSuffix_le`, and the two are added once. -/
 namespace Uniform2754.LightNumericBill
 open Uniform2754.LightCost Uniform2754.LightPriceDigits Uniform2754.LightCountBill
-open WarmCore.Intake.Light
 
 /-- UNTESTED. `traceSum q i k d b <= cap1 + d.wild b * cap2` for `b > 1`; no `bareCell` obligation arises when the wild count is zero. -/
 theorem traceSum_late_le (q : Nat) (i : Fin 3) (k : Nat) (d : StripInputs) (b : Nat) (hb : 1 < b)
