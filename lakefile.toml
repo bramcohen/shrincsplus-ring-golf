@@ -10155,6 +10155,7 @@ globs = [
   "Uniform2754LightCachedInvoice",
   "Uniform2754LightCachedRow",
   "Uniform2754LightCachedTable",
+  "Uniform2754LightCachedTiles",
   "Uniform2754LightCancelUnit",
   "Uniform2754LightCapAdvance",
   "Uniform2754LightCapBill",
