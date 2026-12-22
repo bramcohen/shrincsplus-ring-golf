@@ -10212,6 +10212,7 @@ globs = [
   "Uniform2754LightFeeSources",
   "Uniform2754LightFeeTable",
   "Uniform2754LightFiberSum",
+  "Uniform2754LightFieldSlice",
   "Uniform2754LightFillAmount",
   "Uniform2754LightFillCaps",
   "Uniform2754LightFiniteBill",
