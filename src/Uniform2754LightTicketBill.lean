@@ -63,5 +63,44 @@ theorem charges (A : TicketInputs) (t : Fin 28) (i : Fin 3) (a : ℕ) (ha : a < 
 #print axioms checked
 #print axioms charges
 end TicketInputs
+
+open Finset
+open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
+open _root_.Uniform2754.LightRecordCases
+set_option maxHeartbeats 3200000
+
+/-- Apply the ticket bill before any storage of grouped prefix counts. -/
+theorem unpacked_load (D : Books) (good : Correct D) (cuts : Thresholds) (t : Fin 28)
+    (ht : 2 < t.val+1) (ok : Reuse.Check D cuts t)
+    (bill : ℕ → ℕ → (ℕ × ℕ) × ℕ) (ceiling : ℕ)
+    (check : checkedUnits bill (billWeight t) ceiling = true)
+    (events : ∀ i : Fin 3, ∀ a < 8,
+      (∑ d : Fin 4, slicedEvent 5 D gridUnit i (t.val+1) (cuts i t).1 (cuts i t).2 d a) ≤
+        recordBound (fun j r => (bill (7-r) j.val).1) i a) :
+    measured t ≤ (ceiling : ℚ) / 10^9 := by
+  let x := fun (i : Fin 3) (a : ℕ) => (bill (7-a) i.val).1
+  let cost := fun (i : Fin 3) (a : ℕ) =>
+    (Load.commonPrice i t * Load.unitCap i * 10^6) * recordBound x i a
+  obtain ⟨rows, budget⟩ := checkedUnits_sound bill (billWeight t) ceiling check
+  refine (loadUpper D good cuts t ok).trans ?_
+  rw [byStage]
+  refine le_trans ?_ (total_le_ceiling cost (fun b i => (bill b i).2) ceiling ?_ budget)
+  · refine sum_le_sum fun a ha => ?_
+    refine (hybridStageBound 5 D cuts t a).trans ?_
+    rw [← slicedStageEq 5 D cuts t a (by decide), slicedStage, if_neg (not_le.mpr ht), sum_mul]
+    refine sum_le_sum fun i _ => ?_
+    rw [← mul_sum]
+    have cp : 0 ≤ Load.commonPrice i t := by unfold Load.commonPrice Load.common; positivity
+    have h := mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_left (events i a (mem_range.mp ha)) (Load.capPos i)) cp
+    refine le_of_le_of_eq (mul_le_mul_of_nonneg_right h (by norm_num : (0:ℚ) ≤ 10^6)) ?_
+    unfold cost x
+    ring
+  · intro i a ha
+    unfold cost
+    rw [billWeight_eq t i]
+    exact rows i a ha
+
+#print axioms unpacked_load
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
