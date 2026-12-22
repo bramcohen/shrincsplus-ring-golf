@@ -6260,6 +6260,7 @@ globs = [
   "Uniform2754CompleteRepeat",
   "Uniform2754CompleteRoute",
   "Uniform2754CompleteRouted",
+  "Uniform2754CompleteRowBins",
   "Uniform2754CompleteRun",
   "Uniform2754CompleteScore",
   "Uniform2754CompleteSeam",
