@@ -979,6 +979,17 @@ the prices for every packed column.
 [D1ProbePacked](../src/Uniform2754IncompleteD1ProbePacked.lean) proves
 `packedProbeLayer`, the two-date identity with these packed prices.
 
+[D1SparseShift](../src/Uniform2754IncompleteD1SparseShift.lean) skips
+prices for empty rows.
+[D1ProbeSparse](../src/Uniform2754IncompleteD1ProbeSparse.lean) uses
+the union formula where applicable and
+[D1ProbeSelect](../src/Uniform2754IncompleteD1ProbeSelect.lean) skips
+payments for mismatched center counts.
+[D1ProbeCore](../src/Uniform2754IncompleteD1ProbeCore.lean) keeps
+the numerical calculation separate from the payment proofs.
+[D1ProbeCoreEq](../src/Uniform2754IncompleteD1ProbeCoreEq.lean) verifies
+that `fastProbe` returns the same packed word as `probeDot`.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
