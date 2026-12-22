@@ -20,13 +20,10 @@ def rank0Fast (s : Setup) : Bank := fun l i g F G =>
 theorem rank_root_closed (s : Setup) (l i F : Nat) :
     s.rank 0 (s.state 0) l i 0 F 0 = Packet.fee l (accumulate (fun n => rootTerm s l i F n) (l+1)) := by
   rw [rank_root_row]
-  congr 1
-  apply Flow.accumulate_congr
-  intro n
+  refine congrArg (Packet.fee l) (Flow.accumulate_congr _ _ (l+1) (fun n => ?_))
   rw [WarmCore.Intake.feed_root]
-  unfold rootTerm
-  congr 1
-  exact Flow.sample_start_root digit s.u s.q s.early s.late _ _ (l-n) i F n
+  exact congrArg (fun x => x * pairs (s.stage 0) l n 0)
+    (Flow.sample_start_root digit s.u s.q s.early s.late _ _ (l-n) i F n)
 
 theorem rank0Fast_eq (s : Setup) (l i g F G : Nat) (e : l < 10) :
     rank0Fast s l i g F G = s.rank 0 (s.state 0) l i g F G := by
