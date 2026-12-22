@@ -10584,6 +10584,7 @@ globs = [
   "Uniform2754LightRootBudget",
   "Uniform2754LightRootCache",
   "Uniform2754LightRootCapCheck",
+  "Uniform2754LightRootClip",
   "Uniform2754LightRootClosed",
   "Uniform2754LightRootCoreShared",
   "Uniform2754LightRootDot",
