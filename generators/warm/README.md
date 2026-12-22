@@ -68,7 +68,8 @@ later stages reuse that matrix.
 
 Each of the six stages checks the proposed fee table against packed
 diagonal samples. It sums the two arms of the clipped fee words to
-verify gross amounts, then checks all debt entries against the two
+verify gross amounts directly on the checked portion of the cache.
+It then checks all debt entries against the two
 packed projections. One module per width and load checks all six stages
 and exports the original state and debt equalities. Three import-only
 modules preserve the load-10 light sweep's stage-five imports. Load 8

@@ -134,4 +134,46 @@ theorem gross_ok {q late : Nat} {r : Bank} {fine closed : List Nat}
   rw [full_ok q late r ok.1.1 k (Nat.le_of_lt_succ (List.mem_range.mp hk)),Nat.add_sub_cancel]
 
 #print axioms gross_ok
+
+open _root_.WarmCore.Intake.Light.Stream
+
+theorem patch_words (q : Nat) (raw r : Bank) (a : Nat → Nat → Nat) (l : Nat)
+    (hl : l ≤ 9) (hq : l ≤ q) :
+    words q (patch q raw r) a l = words q r a l := by
+  simp only [words,Flow.atNat_eq,layer]
+  apply acc_congr; intro g hg
+  apply acc_congr; intro c hc
+  apply acc_congr; intro G hG
+  apply acc_congr; intro C hC
+  simp only [patch,if_pos (show l < 10 ∧ l+g+c ≤ q ∧ G ≤ min g 1 ∧ C ≤ min c 1 by omega)]
+
+/-- Every cell used by the two gross totals lies inside the checked cache.
+The raw rank outside this region is irrelevant to both totals. -/
+theorem patch_gross {q late : Nat} {raw r : Bank} {fine closed : List Nat}
+    (ok : compareGross q late r fine closed = true) :
+    compareGross q late (patch q raw r) fine closed = true := by
+  simp only [compareGross,Bool.and_eq_true,decide_eq_true_eq,good,validLayer,
+    List.all_eq_true,List.mem_range] at ok ⊢
+  have t (k : Nat) (hk : k ∈ List.range (q+1)) :
+      kept q late (patch q raw r) k = kept q late r k ∧
+      full q (patch q raw r) k = full q r k := by
+    rw [List.mem_range] at hk
+    constructor <;> simp only [kept,full] <;> apply acc_congr <;> intro i hi
+    all_goals
+      by_cases h : k+i ≤ 9
+      · simp only [keptArm,fullArm,patch_words q raw r _ (k+i) h (by omega)]
+      · simp only [keptArm,fullArm,h,false_and,if_false]
+  refine ⟨⟨⟨ok.1.1.1,?_⟩,?_⟩,?_⟩
+  · intro l hl g hg c hc G hG C hC
+    unfold patch
+    rw [if_pos (by omega)]
+    exact ok.1.1.2 l hl g hg c hc G hG C hC
+  · rw [←ok.1.2]
+    exact List.map_congr_left (fun k hk => (t k hk).1)
+  · rw [←ok.2]
+    apply List.map_congr_left
+    intro k hk
+    rw [(t k hk).1,(t k hk).2]
+
+#print axioms patch_gross
 end WarmCore.Intake.Light.Bulk

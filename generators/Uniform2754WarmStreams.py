@@ -184,7 +184,9 @@ def d{n+1} := cache bill{n} s.q wild{n+1}
         proof = checkRows(stage, q, n, 3 if q <= 21 else 2, old)
         stage.append(
             f"""theorem rows{n} : (List.range (s.q+1)).all (quickPart s {n} w{n} cached{n} {old}) = true := {proof}
-theorem grossAt{n} : Bulk.compareGross s.q s.late r{n} kept{n+1} low{n} = true := by decide +kernel
+theorem grossAt{n} : Bulk.compareGross s.q s.late r{n} kept{n+1} low{n} = true := by
+  apply Bulk.patch_gross
+  decide +kernel
 theorem fineAt{n+1} : (List.range (s.q+1)).map (gross (eligible w{n+1}) s.q) = kept{n+1} :=
   (Bulk.gross_ok grossAt{n}).1
 theorem lowAt{n} : (List.range (s.q+1)).map (gross (reject w{n+1} r{n}) s.q) = low{n} :=
