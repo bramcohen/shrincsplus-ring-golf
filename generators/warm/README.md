@@ -182,6 +182,10 @@ The generator uses the rank weights from `Uniform2754RimArithmeticGuard`
 to pack the 16 mask counts per rank in base 1024. It checks all 79 centered
 moments against the independent guard count in `Uniform2754WarmReplay.py`.
 The generated modules check the packed rows against the Lean definitions.
+For the six ordered cuts with coordinates at most two, the generator
+also emits the nonzero signed rank counts and the moment pages. Each
+moment occupies a 464-bit field. The largest value uses 438 bits.
+The proof for reversed cuts uses symmetry of the guard moments.
 
 ### Signed support
 
@@ -191,5 +195,19 @@ The generator pairs consecutive signed slots, joins the two early pairs
 at matching cuts and groups the 456 jobs by their 184 rank patterns.
 It computes each proposed endpoint list separately from the four-slot
 recurrence. The generated Lean modules verify the pair banks, job order
-and signed endpoint expansions. The four pair banks also cover the late
-slots starting at the midpoint cuts.
+and signed endpoint expansions. The same four pair banks supply
+the eight late supports starting at the active midpoint cuts. The
+`warmEdges%` elaborator builds compact endpoint literals. Lean checks
+their expansions together against the recurrence.
+
+`Uniform2754WarmReplayMidpoint.middleReplay` reduces the midpoint
+premise to signed digit checks on those eight supports. Its proof
+bounds the total absolute weight by 2^18 and uses 1280-bit fields
+after dividing out the common guard factor 1020^50. The midpoint and
+early digit checks remain separate obligations.
+
+`Uniform2754WarmReplayCache` proposes literal values for the six input
+series and the first 34 shift series. Lean checks these values against
+the definitions and proves that the cached message agrees with the
+original fast message for every group. Outside the checked ranges the
+cache delegates to the original definitions.

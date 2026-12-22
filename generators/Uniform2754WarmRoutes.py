@@ -1,4 +1,4 @@
-"""Generate checked two-slot banks and the 184 early signed routes."""
+"""Generate checked two-slot banks and the early and late signed routes."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -65,13 +65,13 @@ def banks(output):
         cuts = out
 
 
-def jobs():
+def jobs(height=9, cut=(0, 0)):
     left = defaultdict(list)
-    for (p, v, d), w in sorted(two((0, 0), 9).items()):
+    for (p, v, d), w in sorted(two(cut, height).items()):
         left[p, v].append((d, w))
     for (p, v), before in left.items():
         right = defaultdict(list)
-        for (q, u, k), m in sorted(two(v, 7).items()):
+        for (q, u, k), m in sorted(two(v, height - 2).items()):
             right[q].append((u, k, m))
         for q, after in right.items():
             yield p * 64 + q, tuple(before), tuple(after)
@@ -79,6 +79,17 @@ def jobs():
 
 def endpoints(values):
     return "[" + ",".join(f"(({v},{d}),{w})" for v, d, w in values) + "]"
+
+
+def packed_edges(values):
+    # Encode one signed endpoint per 32-bit field, least significant first.
+    word = 0
+    for (a, b), d, weight in reversed(values):
+        assert 0 <= a < 4 and 0 <= b < 4 and 0 <= d < 128
+        assert 0 < abs(weight) < 2**20
+        word = (word << 32) + (a << 30) + (b << 28) + (d << 21)
+        word += ((weight < 0) << 20) + abs(weight)
+    return f"warmEdges% {len(values)} {hex(word)}"
 
 
 def ids(values):
@@ -134,14 +145,23 @@ end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.Ri
     )
 
 
-def support(js, fp):
+def support(js, fp, height=9, cut=(0, 0)):
+    name = f"Support{height}{cut[0]}{cut[1]}"
+    early_stage = height == 9
+    source = "EarlyBank" if early_stage else "Front"
+    banks = f"bank{height} bank{height - 2} {cut}"
+    work = "earlyJobs" if early_stage else f"(jobs {banks})"
+    rewrite = "earlyJobs_eq," if early_stage else ""
+    slots = ",".join(str(height - i) for i in range(4))
+
     def put(s):
         print(s, file=fp)
 
     put(HEADER)
-    put("""import Uniform2754RimArithmeticScaleAdaptiveCover
-import Uniform2754RimArithmeticScaleEarlyBank
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive.Support900
+    put(f"""import Uniform2754WarmRouteLiteral
+import Uniform2754RimArithmeticScaleAdaptiveCover
+import Uniform2754RimArithmeticScale{source}
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive.{name}
 open Pool
 set_option maxRecDepth 32000
 set_option maxHeartbeats 20000000
@@ -151,41 +171,42 @@ set_option exponentiation.threshold 4096""")
     for x, i in b.items():
         put(f"private def d{i} : Hist ℕ := [" + ",".join(map(str, x)) + "]")
     for x, i in a.items():
-        put(f"private def e{i} : Endpoints := " + endpoints(x))
+        put(f"private def e{i} : Endpoints := " + packed_edges(x))
     left = defaultdict(list)
     for p, x, y in sorted(js, key=lambda z: z[0]):
         left[p].append(f"(d{b[x]},e{a[y]})")
     right = {}
-    for pattern, group in rows(9, (0, 0)).items():
+    for pattern, group in rows(height, cut).items():
         p = 0
         for s, x, y in pattern:
             p = 8 * p + 4 * s + 2 * x + y
         right[p] = [(v, d, w) for (v, d), w in sorted(group.items())]
-    assert len(right) == 184 and set(left) == set(right)
+    assert set(left) == set(right)
+    if early_stage:
+        assert len(right) == 184
     for p, lst in left.items():
         put(f"private def left{p} : List Pair := [" + ",".join(lst) + "]")
-        put(f"def right{p} : Endpoints := " + endpoints(right[p]))
-        put(
-            f"private def entry{p} : Certified := ⟨(frontPattern {p},left{p},right{p}),by decide +kernel⟩"
-        )
+        put(f"def right{p} : Endpoints := " + packed_edges(right[p]))
+        put(f"private def entry{p} : Claim := (frontPattern {p},left{p},right{p})")
     put(
-        "private def allClaims : List Certified := ["
+        "private def allClaims : List Claim := ["
         + ",".join(f"entry{p}" for p in left)
         + "]"
     )
     put(
-        """def routes := payload (allClaims.map Subtype.val)
+        f"""private theorem verified : ready allClaims = true := by decide +kernel
+def routes := payload allClaims
 set_option profiler true in
-private theorem order_ok : sorted earlyJobs = lines (allClaims.map Subtype.val) := by
+private theorem order_ok : sorted {work} = lines allClaims := by
   apply eq_of_beq
   decide +kernel
 
-theorem routes_ok : Covers [9,8,7,6] (0, 0) routes := by
-  apply covered bank9 bank7 (0, 0) _ (ready_cert allClaims)
-  rw [earlyJobs_eq,order_ok]
+theorem routes_ok : Covers [{slots}] {cut} routes := by
+  apply covered {banks} _ verified
+  rw [{rewrite}order_ok]
 
 #print axioms routes_ok
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive.Support900"""
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive.{name}"""
     )
 
 
@@ -201,6 +222,12 @@ if __name__ == "__main__":
         names.append(name)
         with (output / f"Uniform2754RimArithmeticScale{name}.lean").open("w") as fp:
             writer(js, fp)
+    cuts = sorted({v for group in rows(9, (0, 0)).values() for v, _ in group})
+    for cut in cuts:
+        name = f"AdaptiveSupport5{cut[0]}{cut[1]}"
+        names.append(name)
+        with (output / f"Uniform2754RimArithmeticScale{name}.lean").open("w") as fp:
+            support(list(jobs(5, cut)), fp, 5, cut)
     for name in names:
         path = output / f"Uniform2754RimArithmeticScale{name}.lean"
         print(sha256(path.read_bytes()).hexdigest(), path.name, sep="  ")

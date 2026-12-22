@@ -1,3 +1,4 @@
+import Uniform2754RimArithmeticScaleReducedSwap
 import Uniform2754RimArithmeticEndReducedPages00
 import Uniform2754RimArithmeticEndReducedPages01
 import Uniform2754RimArithmeticEndReducedPages02
@@ -36,15 +37,15 @@ private theorem reducedPhysical_eq : reducedPhysical = guards := by
     split
     · next he => rw [he]; exact lookup_eq cert02 sorted02 c h hd
     split
-    · next he => rw [he]; exact lookup_eq cert01 sorted10 c h hd
+    · next he => rw [he]; exact (lookup_eq cert01 sorted01 c h hd).trans (guards_swap (1,0) c h)
     split
     · next he => rw [he]; exact lookup_eq cert11 sorted11 c h hd
     split
     · next he => rw [he]; exact lookup_eq cert12 sorted12 c h hd
     split
-    · next he => rw [he]; exact lookup_eq cert02 sorted20 c h hd
+    · next he => rw [he]; exact (lookup_eq cert02 sorted02 c h hd).trans (guards_swap (2,0) c h)
     split
-    · next he => rw [he]; exact lookup_eq cert12 sorted21 c h hd
+    · next he => rw [he]; exact (lookup_eq cert12 sorted12 c h hd).trans (guards_swap (2,1) c h)
     split
     · next he => rw [he]; exact lookup_eq cert22 sorted22 c h hd
     rfl

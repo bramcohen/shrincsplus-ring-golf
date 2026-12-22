@@ -37,8 +37,11 @@ def valid (L : Group) := L.all fun z =>
 
 def size (L : Group) := (L.map fun z => |z.2|).sum
 
-theorem weightSmall (L : Group) (ok : valid L = true) :
-    weight 179 WarmGrid.midpoint L ≤ size L * (2^1000 * 2^330) := by
+theorem weightSmall {A iBits sBits : ℕ} {T : Moments}
+    (entry : ∀ a b : ℕ, a < 4 → b < 4 → inputMass (inputs T (a,b)) ≤ 2^iBits)
+    (shift : ∀ d : ℕ, d < 180 → shiftMass (shifts A d) ≤ 2^sBits)
+    (L : Group) (ok : valid L = true) :
+    weight A T L ≤ size L * (2^iBits * 2^sBits) := by
   induction L with
   | nil => simp [weight,size]
   | cons z L ih =>
@@ -48,15 +51,18 @@ theorem weightSmall (L : Group) (ok : valid L = true) :
     simp only [List.map_cons,List.sum_cons,add_mul]
     apply add_le_add _ e
     apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
-    exact mul_le_mul (inputSmall _ _ ok.1.1 ok.1.2.1) (shiftSmall _ ok.1.2.2)
-      (sum_nonneg fun _ _ => abs_nonneg _) (by decide +kernel)
+    exact mul_le_mul (entry _ _ ok.1.1 ok.1.2.1) (shift _ ok.1.2.2)
+      (sum_nonneg fun _ _ => abs_nonneg _) (pow_nonneg (by decide) _)
 
 def validRoutes (L : Routes) := L.all fun z => decide (z.1.length = 4) && valid z.2
 
 def cost (L : Routes) := (L.map fun z => size z.2).sum
 
-theorem massSmall (L : Routes) (ok : validRoutes L = true) (c : ℕ) :
-    mass 179 WarmGrid.midpoint L c ≤ cost L * (2^646 * (2^1000 * 2^330)) := by
+theorem massSmall {A iBits sBits : ℕ} {T : Moments}
+    (entry : ∀ a b : ℕ, a < 4 → b < 4 → inputMass (inputs T (a,b)) ≤ 2^iBits)
+    (shift : ∀ d : ℕ, d < 180 → shiftMass (shifts A d) ≤ 2^sBits)
+    (L : Routes) (ok : validRoutes L = true) (c : ℕ) :
+    mass A T L c ≤ cost L * (2^646 * (2^iBits * 2^sBits)) := by
   induction L with
   | nil => simp [mass,cost]
   | cons z L ih =>
@@ -66,7 +72,7 @@ theorem massSmall (L : Routes) (ok : validRoutes L = true) (c : ℕ) :
     simp only [List.map_cons,List.sum_cons,add_mul]
     apply add_le_add _ e
     rw [mul_left_comm (size z.2)]
-    apply mul_le_mul (rankSmall z.1 c ok.1.1) (weightSmall z.2 ok.1.2) _ (by decide +kernel)
+    apply mul_le_mul (rankSmall z.1 c ok.1.1) (weightSmall entry shift z.2 ok.1.2) _ (by decide +kernel)
     unfold weight
     apply List.sum_nonneg
     intro x hx
@@ -77,7 +83,7 @@ theorem massSmall (L : Routes) (ok : validRoutes L = true) (c : ℕ) :
 
 theorem noCarry (L : Routes) (ok : validRoutes L = true) (small : cost L ≤ 2^20) (c : ℕ) :
     mass 179 WarmGrid.midpoint L c + 2^2047 < 2^2048 := by
-  have h := (massSmall L ok c).trans (mul_le_mul_of_nonneg_right small (by decide +kernel))
+  have h := (massSmall inputSmall shiftSmall L ok c).trans (mul_le_mul_of_nonneg_right small (by decide +kernel))
   exact lt_of_le_of_lt (add_le_add_left h _) (by decide +kernel)
 
 #print axioms noCarry
