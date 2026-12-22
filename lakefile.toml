@@ -10110,6 +10110,7 @@ globs = [
   "Uniform2754LightArrivalStripe",
   "Uniform2754LightArrivalTable",
   "Uniform2754LightArrivalTail",
+  "Uniform2754LightArrivalTransfer",
   "Uniform2754LightArrivalUnits",
   "Uniform2754LightArrivalZero",
   "Uniform2754LightAutoStock",
