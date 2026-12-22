@@ -9818,6 +9818,7 @@ globs = [
   "Uniform2754LightSharedTariff",
   "Uniform2754LightShiftCheck",
   "Uniform2754LightShiftedHot",
+  "Uniform2754LightSleepyPascal",
   "Uniform2754LightSlotDP",
   "Uniform2754LightSlotDot",
   "Uniform2754LightSlotDotBridge",
