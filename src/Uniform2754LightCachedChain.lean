@@ -44,11 +44,33 @@ theorem CacheThrough.exact {u q : ℕ} {base : ℕ → Menu} {L : Bool → Windo
       (fun h w => 999 * stageCost u (7-(m+1)) q (cached base tags m) h w)
       (tags (m+1)) (checkTags_all (ok.next m (by omega)))
 
+theorem CacheThrough.take {u q : ℕ} {base : ℕ → Menu} {L : Bool → Window → ℕ}
+    {tags : ℕ → ℕ → ℕ} {stop : ℕ} (ok : CacheThrough u q base L tags stop)
+    (n : ℕ) (hn : n ≤ stop) : CacheThrough u q base L tags n :=
+  ⟨ok.last, fun m hm => ok.next m (lt_of_lt_of_le hm hn)⟩
+
+theorem CacheThrough.extend {u q : ℕ} {base : ℕ → Menu} {L : Bool → Window → ℕ}
+    {tags : ℕ → ℕ → ℕ} {stop : ℕ} (ok : CacheThrough u q base L tags stop)
+    (step : checkTags (tags (stop+1))
+      (advanceMenu u (7-(stop+1)) q (base (stop+1)) (cached base tags stop)) 0 384 = true) :
+    CacheThrough u q base L tags (stop+1) := by
+  refine ⟨ok.last, ?_⟩
+  intro m hm
+  by_cases h : m = stop
+  · subst m
+    exact step
+  · exact ok.next m (by omega)
+
+theorem CacheOK.through {u q : ℕ} {base : ℕ → Menu} {L : Bool → Window → ℕ}
+    {tags : ℕ → ℕ → ℕ} (ok : CacheOK u q base L tags) (n : ℕ) (hn : n ≤ 6) :
+    CacheThrough u q base L tags n :=
+  ⟨ok.last, fun m hm => ok.next m (lt_of_lt_of_le hm hn)⟩
+
+#print axioms CacheThrough.extend
 theorem CacheOK.exact {u q : ℕ} {base : ℕ → Menu} {L : Bool → Window → ℕ}
     {tags : ℕ → ℕ → ℕ} (ok : CacheOK u q base L tags) (m : ℕ) (hm : m ≤ 6) :
     cached base tags m = chain u q base L m := by
-  have prefix : CacheThrough u q base L tags 6 := ⟨ok.last, ok.next⟩
-  exact prefix.exact m hm
+  exact (ok.through m hm).exact m le_rfl
 
 #print axioms CacheThrough.exact
 #print axioms CacheOK.exact
