@@ -12,13 +12,13 @@ def tenGuard (s : Setup) (j : Nat) (W : Occupancy) :=
         (List.range (min i 1+1)).all fun F =>
           (List.range (min g 1+1)).all fun G =>
             decide (tenAge W s.q ab.1 ab.2 1 l i g F G < large) &&
-              decide (skipDot (tenSample W s.q ab.1 ab.2) l i g F G
+              decide (narrowDot (tenSample W s.q ab.1 ab.2) l i g F G
                 (bounds (s.stage j) l) + 2^500 ≤ large)
 
 theorem cubeGuard_of_ten (s : Setup) (n : Nat) (hn : 1 < n)
     (h : tenGuard s (n+1) (s.state (n+1)) = true) :
     cubeGuard s (n+1) (s.state (n+1)) = true := by
-  simp only [tenGuard, tenAge_eq s n hn, tenSample_eq s n hn,
+  simp only [tenGuard, tenAge_eq s n hn, tenSample_eq s n hn, narrowDot_eq s (n+1) (by omega),
     skipDot_of _ (bigZero_sample _ (fun k i g c F G C hk => state_succ_big s n k i g c F G C hk)
       s.q (Setup.age s.u (n+1)).1 (Setup.age s.u (n+1)).2)] at h
   unfold cubeGuard
