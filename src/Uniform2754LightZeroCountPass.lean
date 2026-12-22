@@ -38,9 +38,16 @@ theorem splitPass_zero (D R q k x y a c : Nat) (p T : Nat → Nat → Nat) (K : 
   · intro n hn
     by_cases hs : k+x ≤ q
     · exact Nat.le_of_eq (splitPrice_zero _ _ _ _ _ _ _ _ _ _ (h hs n hn))
-    · exact Nat.zero_le _
+    · have hn0 : n = 0 := by omega
+      subst hn0
+      exact Nat.le_of_eq (splitPrice_zero _ _ _ _ _ _ _ _ _ _
+        (fun e he => by
+          have he0 : e = 0 := by omega
+          subst he0
+          exact h0 hs))
   · intro hs
     rw [sumTo_mul_zero (fun n => D^(q-n) * R^(q-(k+n))) (q-k-x+1)]
+    exact le_rfl
   · intro hs
     exact Nat.le_of_eq (by rw [Nat.mul_zero])
 
