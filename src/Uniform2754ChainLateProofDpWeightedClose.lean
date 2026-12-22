@@ -9,7 +9,7 @@ theorem weightedLateAt {D I : ℚ} (d : pooled direct ≤ D) (inc : pooled incom
     Edge.late * 10^6 ≤ batchedTargets.late :=
   pooledFitAt D 89609654 I d weightedProjection inc room
 
-theorem weightedLate (d : pooled direct ≤ 709744959) (inc : pooled incomplete ≤ 94032139) :
+theorem weightedLate (d : pooled direct ≤ 723609753) (inc : pooled incomplete ≤ 384789314) :
     Edge.late * 10^6 ≤ batchedTargets.late :=
   weightedLateAt d inc (by decide +kernel)
 

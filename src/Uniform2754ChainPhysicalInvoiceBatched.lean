@@ -6,7 +6,7 @@ open scoped Classical
 noncomputable section
 
 /-- Late prices use ticks of 2⁻²⁰ μG. This is the only adjustable late cap. -/
-def batchedLateTicks : ℕ := 893386752
+def batchedLateTicks : ℕ := 1199570944
 
 def batchedTargets : Prices exactRows :=
   { Prices.targets exactRows with warm := 951624/1000, late := (batchedLateTicks:ℚ)/2^20 }

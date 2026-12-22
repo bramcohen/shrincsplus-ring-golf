@@ -162,3 +162,18 @@ Keep OUTPUT outside the source tree. Each generated module checks its
 projection budget by kernel reduction. The aggregate module checks that
 the keys cover the required rows. The forward bound on the supplied
 weights is the separate `Rows.ReceiptMasses` hypothesis.
+
+## Late direct scalar targets
+
+Run `python3 -B generators/Uniform2754ChainLateProofDpDirectFees.py OUTPUT`
+with a directory outside the source tree. The 66 inputs in
+`Uniform2754LateDirect.csv` give twelve-date opening numerators and tick
+ceilings for widths 16, 32 and 64 (indices 0, 1 and 2) and loads 7 through
+28. The replay uses the corrected fourth-date prices from load 9 onward.
+It pools continuations above ten active labels and rounds stored values
+upward before reuse. The generator includes the twelve whole-cell
+allowances for loads 3 through 6.
+
+The generated Lean module checks the conversion of each numerator to ticks
+and the sum of all allowances. The two hypotheses of `Rows.weightedDirect`
+still require bounds on the small-load charges and on the direct recurrence.
