@@ -10482,6 +10482,7 @@ globs = [
   "Uniform2754LightPackedInvoice",
   "Uniform2754LightPackedKernel",
   "Uniform2754LightPackedOwners",
+  "Uniform2754LightPackedPriceTerminal",
   "Uniform2754LightPackedPrices",
   "Uniform2754LightPackedProfiles",
   "Uniform2754LightPackedRoute",
