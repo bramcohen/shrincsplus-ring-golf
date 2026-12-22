@@ -28,7 +28,7 @@ structure Valid (S : MatrixSupply) (u b q : ℕ) (p : Menu) : Prop where
 theorem of_fold {u b q : ℕ} {M : Bank} {p : Menu} (S : MatrixSupply)
     (matrix : MatrixValid u b q M)
     (folds : ∀ i, ∀ k ≤ q, ∀ n ≤ q-k, ∀ e ≤ n,
-      foldCheck (continuation M i) p k n e (S.lanes i k n e) = true)
+      foldCheck (_root_.Uniform2754.LightMatrixBank.continuation M i) p k n e (S.lanes i k n e) = true)
     (tails : ∀ k ≤ q, ∀ n ≤ q-k, ∀ e ≤ n,
       S.last k n e = ticketTail M p k n e (min (k+n) 2)) :
     S.Valid u b q p := by
