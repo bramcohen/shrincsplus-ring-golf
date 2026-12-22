@@ -10299,6 +10299,7 @@ globs = [
   "Uniform2754LightPackedSource",
   "Uniform2754LightPaidFromCaps",
   "Uniform2754LightPaidPrefix",
+  "Uniform2754LightPaidTile",
   "Uniform2754LightPairedAmount",
   "Uniform2754LightPairedBlock",
   "Uniform2754LightPairedCaps",
