@@ -4,7 +4,7 @@ namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.
 open Finset
 set_option maxHeartbeats 2500000
 
-set_option exponentiation.threshold 10000
+set_option exponentiation.threshold 32000
 namespace Pack
 variable {ι : Type}
 
@@ -137,34 +137,45 @@ private theorem fieldBound (S : Finset ι) (m y : ι → ℕ) (M j : ℕ)
     Nat.mul_le_mul (hm i hi) (chooseBound (hy i hi) hj))).trans ?_
   simp
 
+theorem fitsAt (S : Finset ι) (r : ι → Row)
+    (M R P : ℕ) (hp : 1 ≤ R)
+    (height : 465 * (M * R^29 * 29^1) < P-1)
+    (width : 465 * (M * 29^3) < R-1)
+    (tagWidth : 465 * (M * 29 * 29^2) < R-1)
+    (len : S.card ≤ 465) (size : ∀ i ∈ S, count r i ≤ 29)
+    (lo : ∀ i ∈ S, (r i).mass ≤ M) :
+    Fits S r (R-1) (P-1) := by
+  constructor
+  · intro j hj
+    have m : ∀ i ∈ S, mass r (R-1+1) i ≤ M * (R)^29 := by
+      intro i hi
+      apply Nat.mul_le_mul (lo i hi)
+      rw [Nat.sub_add_cancel hp]
+      exact Nat.pow_le_pow_right hp (size i hi)
+    have b : ∀ i ∈ S, (r i).b ≤ 29 := fun i hi => (Nat.le_add_right _ _).trans (size i hi)
+    exact (fieldBound S _ _ _ _ m b (by omega : j ≤ 3)).trans_lt
+      ((Nat.mul_le_mul len (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) hj))).trans_lt
+        height)
+  · intro j hj
+    exact (fieldBound S _ _ _ _ lo size hj).trans_lt
+      ((Nat.mul_le_mul len (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) hj))).trans_lt
+        width)
+  · intro j hj
+    have m : ∀ i ∈ S, tag r i ≤ M * 29 := fun i hi =>
+      Nat.mul_le_mul (lo i hi) ((Nat.le_add_right _ _).trans (size i hi))
+    have b : ∀ i ∈ S, count r i - 1 ≤ 29 := fun i hi => (Nat.sub_le _ _).trans (size i hi)
+    exact (fieldBound S _ _ _ _ m b (by omega : j ≤ 3)).trans_lt
+      ((Nat.mul_le_mul len (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) hj))).trans_lt
+        tagWidth)
+
 /-- A slice has at most 465 possible pairs with B+C ≤ 29.
 Allow 192 bits per nonnegative source value and 32 bits of headroom. -/
 theorem fits28 (S : Finset ι) (r : ι → Row)
     (len : S.card ≤ 465) (size : ∀ i ∈ S, count r i ≤ 29)
     (lo : ∀ i ∈ S, (r i).mass ≤ 2^192) :
-    Fits S r (2^224-1) (2^6720-1) := by
-  constructor
-  · intro j hj
-    have m : ∀ i ∈ S, mass r (2^224-1+1) i ≤ 2^192 * (2^224)^29 := by
-      intro i hi
-      apply Nat.mul_le_mul (lo i hi)
-      rw [Nat.sub_add_cancel (by decide : 1 ≤ 2^224)]
-      exact Nat.pow_le_pow_right (by decide) (size i hi)
-    have b : ∀ i ∈ S, (r i).b ≤ 29 := fun i hi => (Nat.le_add_right _ _).trans (size i hi)
-    exact (fieldBound S _ _ _ _ m b (by omega : j ≤ 3)).trans_lt
-      ((Nat.mul_le_mul len (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) hj))).trans_lt
-        (by decide +kernel))
-  · intro j hj
-    exact (fieldBound S _ _ _ _ lo size hj).trans_lt
-      ((Nat.mul_le_mul len (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) hj))).trans_lt
-        (by decide +kernel))
-  · intro j hj
-    have m : ∀ i ∈ S, tag r i ≤ 2^192 * 29 := fun i hi =>
-      Nat.mul_le_mul (lo i hi) ((Nat.le_add_right _ _).trans (size i hi))
-    have b : ∀ i ∈ S, count r i - 1 ≤ 29 := fun i hi => (Nat.sub_le _ _).trans (size i hi)
-    exact (fieldBound S _ _ _ _ m b (by omega : j ≤ 3)).trans_lt
-      ((Nat.mul_le_mul len (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) hj))).trans_lt
-        (by decide +kernel))
+    Fits S r (2^224-1) (2^6720-1) :=
+  fitsAt S r (2^192) (2^224) (2^6720) (by decide) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) len size lo
 
 theorem packedContract (S : Finset ι) (r : ι → Row) (w : Weights)
     (len : S.card ≤ 465) (size : ∀ i ∈ S, count r i ≤ 29)
@@ -176,6 +187,90 @@ theorem packedContract (S : Finset ι) (r : ι → Row) (w : Weights)
     Nat.sub_add_cancel (by decide +kernel : 1 ≤ 2^6720)] at h
   rw [h,contract]
 
-#print axioms packedContract
+/-- A digit of a bounded sequence, starting from its least significant entry. -/
+theorem laneDigit (R : ℕ) (pos : 0 < R) (n s : ℕ) (f : ℕ → ℕ)
+    (hs : s < n) (small : ∀ i < n, f i < R) :
+    digit R s (∑ i ∈ range n, R^i * f i) = f s := by
+  induction s generalizing n f with
+  | zero =>
+    cases n with
+    | zero => omega
+    | succ n =>
+      rw [digit, pow_zero,Nat.div_one,sum_range_succ',add_comm]
+      simp only [pow_zero,one_mul,pow_succ',mul_assoc,←mul_sum]
+      rw [Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt (small 0 hs)]
+  | succ s ih =>
+    cases n with
+    | zero => omega
+    | succ n =>
+      rw [digit,pow_succ',←Nat.div_div_eq_div_mul,sum_range_succ',add_comm]
+      simp only [pow_zero,one_mul,pow_succ',mul_assoc,←mul_sum]
+      rw [Nat.add_mul_div_left _ _ pos,Nat.div_eq_of_lt (small 0 (by omega)),zero_add]
+      exact ih n (fun i => f (i+1)) (by omega) (fun i h => small (i+1) (by omega))
+
+def withMass (r : ι → Row) (m : ι → ℕ) (i : ι) : Row := {r i with mass := m i}
+
+def lanes (m : ℕ → ι → ℕ) (i : ι) :=
+  ∑ l ∈ range 4, (2^224)^l * m l i
+
+def project (l : ℕ) (v : Moments) : Moments where
+  plain n := digit (2^224) l (v.plain n)
+  tagged n := digit (2^224) l (v.tagged n)
+
+private theorem laneSum (S : Finset ι) (m : ℕ → ι → ℕ) (a : ι → ℕ)
+    (len : S.card ≤ 465) (bounds : ∀ l < 4, ∀ i ∈ S, m l i ≤ 2^192)
+    (small : ∀ i ∈ S, a i ≤ 29^3) (l : ℕ) (hl : l < 4) :
+    digit (2^224) l (∑ i ∈ S, lanes m i * a i) = ∑ i ∈ S, m l i * a i := by
+  simp only [lanes,sum_mul,mul_assoc]
+  rw [sum_comm]
+  simp only [←mul_sum]
+  apply laneDigit (2^224) (by decide) 4 l (fun s => ∑ i ∈ S, m s i * a i) hl
+  intro s hs
+  have h := sum_le_sum (s:=S) (g:=fun _ => (2:ℕ)^192 * 29^3)
+    (fun i hi => Nat.mul_le_mul (bounds s hs i hi) (small i hi))
+  rw [sum_const, smul_eq_mul] at h
+  exact h.trans_lt ((Nat.mul_le_mul_right _ len).trans_lt (by decide +kernel))
+
+private theorem fallBound (n j : ℕ) (hn : n ≤ 29) : n.descFactorial j ≤ 29^j := by
+  induction j with
+  | zero => simp
+  | succ j ih =>
+    rw [Nat.descFactorial_succ,pow_succ']
+    exact Nat.mul_le_mul (by omega) ih
+
+theorem four (S : Finset ι) (r : ι → Row) (w : Weights) (m : ℕ → ι → ℕ)
+    (len : S.card ≤ 465) (size : ∀ i ∈ S, count r i ≤ 29)
+    (bounds : ∀ l < 4, ∀ i ∈ S, m l i ≤ 2^192) (l : ℕ) (hl : l < 4) :
+    (∑ i ∈ S, raw w (withMass r (m l) i)) =
+      evaluate w (project l (decode (2^896-1) (2^26880-1)
+        (word S (withMass r (lanes m)) (2^896) (2^26880)))) := by
+  let M : ℕ := ∑ i ∈ range 4, (2^224)^i * 2^192
+  have bound : ∀ i ∈ S, (withMass r (lanes m) i).mass ≤ M := by
+    intro i hi
+    exact sum_le_sum fun s hs => Nat.mul_le_mul_left _ (bounds s (mem_range.mp hs) i hi)
+  have ok := fitsAt S (withMass r (lanes m)) M (2^896) (2^26880)
+    (by decide +kernel) (by unfold M; decide +kernel) (by unfold M; decide +kernel)
+    (by unfold M; decide +kernel) len size bound
+  have h := decode_eq S _ _ _ ok
+  rw [Nat.sub_add_cancel (by decide +kernel : 1 ≤ 2^896),
+    Nat.sub_add_cancel (by decide +kernel : 1 ≤ 2^26880)] at h
+  rw [h,contract]
+  apply congrArg (evaluate w)
+  unfold project collect
+  congr 1
+  · funext n
+    symm
+    apply laneSum S m (fun i => (count r i).descFactorial n.val) len bounds _ l hl
+    intro i hi
+    exact (fallBound _ _ (size i hi)).trans (Nat.pow_le_pow_right (by decide) (by omega))
+  · funext n
+    symm
+    apply laneSum S m (fun i => (r i).b * (count r i-1).descFactorial n.val) len bounds _ l hl
+    intro i hi
+    have b : (r i).b ≤ 29 := (Nat.le_add_right _ _).trans (size i hi)
+    exact (Nat.mul_le_mul b ((fallBound _ _ ((Nat.sub_le _ _).trans (size i hi))).trans
+      (Nat.pow_le_pow_right (by decide) (by omega : n.val ≤ 2)))).trans (by decide)
+
+#print axioms four
 end Pack
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Three.Cubic
