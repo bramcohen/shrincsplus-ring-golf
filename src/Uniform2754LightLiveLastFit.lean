@@ -47,6 +47,21 @@ theorem le_ite_of (P : Prop) [Decidable P] (h : P) (v : Nat) : v ≤ if P then v
 /-- The rounded-up quotient `value / scale`, zero for a zero scale. -/
 def need (s v : Nat) : Nat := if s = 0 then 0 else (v + (s-1)) / s
 
+/-- `need` that answers a zero value before looking at the scale (`need s 0 = 0` for every `s`), so a zero value never
+forces the scale. `need` itself is unchanged. -/
+def needFast (s v : Nat) : Nat := if v = 0 then 0 else need s v
+
+theorem needFast_eq (s v : Nat) : needFast s v = need s v := by
+  unfold needFast
+  by_cases hv : v = 0
+  · subst hv
+    unfold need
+    by_cases hs : s = 0
+    · rw [if_pos rfl, if_pos hs]
+    · rw [if_pos rfl, if_neg hs]
+      exact (Nat.div_eq_of_lt (by omega)).symm
+  · rw [if_neg hv]
+
 theorem le_need_mul (s v : Nat) (hs : s ≠ 0) : v ≤ need s v * s := by
   unfold need
   rw [if_neg hs]
@@ -86,20 +101,24 @@ theorem liveScale_boundary (q D k x y : Nat) (p : Nat → Nat → Nat) (h : Bool
   simp [scaleAt, e]
 
 def cell (h : Bool) (k x y z a c d : Nat) : Nat :=
-  need (liveScale q D k x y z p h) (value h k x y z a c d)
+  needFast (liveScale q D k x y z p h) (value h k x y z a c d)
+
+theorem cell_eq (h : Bool) (k x y z a c d : Nat) :
+    cell q D p value h k x y z a c d = need (liveScale q D k x y z p h) (value h k x y z a c d) :=
+  needFast_eq _ _
 
 /-- The `z` loop with a running unshifted numerator: at `z` the scale is `acc <<< (24 * (q-k-x-y-z))` with
 `acc = prefix * p g 3 ^ z`, and each step multiplies `acc` by `p g 3`, so no power is recomputed. -/
 def zRun (h : Bool) (k x y a c d : Nat) : Nat → Nat → Nat → Nat
   | _, _, 0 => 0
   | z, acc, n+1 =>
-    max (if d < rangeSize z then need (acc <<< (24 * (q-k-x-y-z))) (value h k x y z a c d) else 0)
+    max (if d < rangeSize z then needFast (acc <<< (24 * (q-k-x-y-z))) (value h k x y z a c d) else 0)
       (zRun h k x y a c d (z+1) (acc * p (3*h.toNat + min k 2) 3) n)
 
 /-- On the boundary `q = k + x + y` the `z` range is the single value `z = 0` (and `rangeSize 0 = 1`), so only the label
 `d = 0` carries the single cell and every other label is zero; off the boundary the incremental `z` loop. -/
 def mZ (h : Bool) (k x y a c d : Nat) : Nat :=
-  if q = k + x + y then (if d = 0 then need (scalePrefix D k x y p h) (value h k x y 0 a c d) else 0)
+  if q = k + x + y then (if d = 0 then needFast (scalePrefix D k x y p h) (value h k x y 0 a c d) else 0)
   else zRun q p value h k x y a c d 0 (scalePrefix D k x y p h) (q-k-x-y+1)
 
 theorem zRun_eq_gen (h : Bool) (k x y a c d : Nat) : ∀ n z acc,
@@ -196,7 +215,7 @@ theorem need_le_fitRow (h : Bool) (k x y z a c d : Nat) (hk : k < q+1) (hx : x <
   have hb : (h.toNat == 1) = h := by cases h <;> rfl
   have s0 : need (liveScale q D k x y z p h) (value h k x y z a c d) ≤
       (if d < rangeSize z then cell q D p value h k x y z a c d else 0) := by
-    rw [if_pos hd]
+    rw [if_pos hd, cell_eq]
     exact Nat.le_refl _
   have s1 := ite_le_mZ q D p value h k x y z a c d hz
   have s2 : mZ q D p value h k x y a c d ≤
