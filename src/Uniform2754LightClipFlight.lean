@@ -26,7 +26,8 @@ def reducedFlight (s : Setup) : Bool :=
 theorem reducedFlight_sweep (s : Setup) (h : reducedFlight s = true) :
     sweepAux s 6 0 (s.state 0) = true := by
   unfold reducedFlight at h
-  obtain ⟨hr, ht⟩ := Bool.and_eq_true.mp h
+  simp only [Bool.and_eq_true] at h
+  obtain ⟨hr, ht⟩ := h
   exact sweep_of_root_tail s (rootClosed_test s hr) ht
 
 theorem check_of_reduced (t : Fin 28) (cuts : Thresholds)
