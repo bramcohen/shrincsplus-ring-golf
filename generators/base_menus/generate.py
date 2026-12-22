@@ -11,7 +11,7 @@ SCALE = 1 << 24
 
 
 def indices():
-    for q in range(7, 29):
+    for q in range(4, 29):
         for b in range(7, 0, -1):
             for i in ([-1] if b >= 5 else range(3)):
                 yield q, b, i
@@ -46,7 +46,7 @@ def pack(row, bits):
 def render(rows):
     bits = max(v.bit_length() for row in rows.values() for v in row)
     lines = ["import Uniform2754T2Sources", "", "namespace " + NS, ""]
-    for q in range(7, 29):
+    for q in range(4, 29):
         lines.append(f"private def load{q} : Nat → Nat → Nat")
         for m in range(7):
             b = 7-m
@@ -56,11 +56,11 @@ def render(rows):
                 lines.append(f"  | {m}, {width} => 0x{word:x}")
         lines.extend(["  | _, _ => 0", ""])
     lines.append("private def stage : Nat → Nat → Nat → Nat")
-    lines.extend(f"  | {t} => load{t+1}" for t in range(6, 28))
+    lines.extend(f"  | {t} => load{t+1}" for t in range(3, 28))
     lines.extend(["  | _ => fun _ _ => 0", "",
-                  "/-- Load t+1, width 16*2^i, terminal stage first. Loads below seven use unit slopes. -/",
+                  "/-- Load t+1, width 16*2^i, terminal stage first. Load three uses unit slopes. -/",
                   "def base (t : Fin 28) (i : Fin 3) (m : Nat) : Menu := fun g j =>",
-                  "  if 6 ≤ t.val ∧ m < 7 ∧ g < 6 ∧ j < 4 then",
+                  "  if 3 ≤ t.val ∧ m < 7 ∧ g < 6 ∧ j < 4 then",
                   f"    (stage t.val m i.val >>> ({bits} * (4*g+j))) % 2^{bits}",
                   f"  else {SCALE}", "", "end " + NS, ""])
     return "\n".join(lines).encode()
