@@ -1,3 +1,4 @@
+import Mathlib.Tactic.IntervalCases
 import Uniform2754LightRootSmall21
 import Uniform2754LightThirdZero
 import Uniform2754LightLateBand20
