@@ -63,3 +63,11 @@ prefix regions of the original ticket and uses the forced ticket in the suffix.
 of the 23,776 remaining cells below class eight. The 3,310 remaining cells in
 class eight require a separate estimate because a label may occur twice.
 The comparison against the integer allocations is still required in both cases.
+
+## Triples
+
+[Triple.bound](../src/Uniform2754OrderedStartTriple.lean) specializes the
+filtered sum to three possible routes. When the return floor is zero the
+left and all-depth-one routes each average two forced tickets. The right
+route needs only the unmodified ticket. At floor one only the all-depth-one
+route remains. At larger floors the class is empty.
