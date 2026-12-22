@@ -51,5 +51,20 @@ theorem digitRows_of_checkedWindow {i : Fin 3} {q : ℕ} {inc fst : Bool} {w : W
   · rwa [tableLoop_eq] at total
 
 #print axioms digitRows_of_checkedWindow
+
+/-- Each fixed-k slice ranges only over legal window sizes and tags.
+The proof of the mirror bounds is independent of the packed data check. -/
+theorem firstSource_of_checkedSlices (q : ℕ) (hq : q ≤ 28) (L : Window → ℕ)
+    (F : FeeTable) (fees : FeeTableBound gridUnit q false F)
+    (wit : Fin 3 → Window → ℕ → RowWitness) (B : Fin 3 → Window → ℕ → CellBounds)
+    (valid : ∀ i w, domain q w → ValidWindowBounds F i q false true w (wit i w) (B i w))
+    (ok : ∀ k ≤ q, windowSlice q k (fun w => decide (∀ i : Fin 3,
+      checkWitnessWindow i q w (L w) (wit i w) (B i w) = true)) = true) :
+    FirstSource q L := by
+  refine firstSource_of_digitRows q L fun i w hw => ?_
+  exact digitRows_of_checkedWindow hq fees (valid i w hw)
+    (of_decide_eq_true (windowSlice_sound ok w hw) i)
+
+#print axioms firstSource_of_checkedSlices
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
