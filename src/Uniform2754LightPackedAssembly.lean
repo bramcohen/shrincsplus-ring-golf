@@ -11,8 +11,23 @@ The field `retained` is not a hypothesis: it is discharged by the packed route, 
 Map of the open obligations (field: where it is proved, if anywhere). Entries marked candidate are unchecked.
   three       totalCost tripleRows <= p.three         open on this branch; candidate owner: none found yet
   complete    totalCost otherRows <= p.complete       open on this branch; candidate owner: none found yet
-  incomplete  totalCost gapRows <= p.gap              candidate: IncompleteD1PaidBill
-  late        Edge.late * 10^6 <= p.late              candidate: ChainPrefixProofUnconditional.allNumerical
+  incomplete  totalCost gapRows <= p.gap              candidate, conditional: Physical.Assembly.Stem.D1.paidBills
+              (IncompleteD1PaidBill) gives totalCost gapRows <= 50813/100 = batchedTargets.gap, not the 482 of
+              Prices.targets. Remaining premises: (p : Bills) and
+              check : forall i j k, inRange j -> 4 <= i.val+1 -> weighted p i j k <= (D1.cells i j k : Q)/10^8.
+  late        Edge.late * 10^6 <= p.late              candidate, conditional: Physical.Late.Rows.weightedLate
+              (ChainLateProofDpWeightedClose) gives Edge.late * 10^6 <= batchedTargets.late, so it needs
+              batchedTargets.late <= p.late. Remaining premises:
+                d   : pooled direct <= 723609753     (Rows.weightedDirect, ChainLateProofDpDirectBound, needs
+                      lo : forall k i, 3 <= i+1 -> i+1 <= 6 -> sum over p of PooledRows.charge k i p <= directTicks k i
+                      hi : forall k i, 7 <= i+1 -> acrossDates direct k i <= directFee k i (directNumerator k i))
+                inc : pooled incomplete <= 384789314 (LateIncompleteBound.weightedIncomplete_of_root, needs
+                      LateIncompleteCell.RootBound; LateProductEndRoot.root_of_last gives RootBound from
+                      checks (terminalCheck n u c = true for 7 <= n <= 28), setup (bankOK and fits) and earlier
+                      (the starting-bill bound against price n u c)).
+              Note: ChainLateProofDpWeightedClose imports Uniform2754ChainLateProofDpSharedRows, which has no
+              source file on main or on this branch and no EXCLUDED entry, so weightedLate itself does not
+              build until that module appears.
   retained    sum of retainedAt <= warm+terminal+123/1000   proved here via BankLoad.packed_route_retained
 `Physical.fit` takes this bound to the ledger with the deep, cap and pool hypotheses; it lives in
 `ChainPhysicalInvoiceFit`, which is not imported here. No `sorry`. -/
