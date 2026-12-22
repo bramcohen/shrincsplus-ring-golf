@@ -88,7 +88,7 @@ private theorem highLane_zero {n x y : ℕ} (hn : n ≤ 28) (hx : x ≤ 28) (h :
 theorem coldRows_zero {q : ℕ} (hq : q ≤ 28) (d : Fin 4) (w : Window)
     (i j : ℕ) (hi : i ≤ 28) (out : q-w.k-w.x < i+j) :
     coldRows q d w 0 0 i j = 0 := by
-  rw [← coldEq]
+  rw [← WideFinal.coldEq]
   exact Nat.eq_zero_of_le_zero ((coldLaneStrong q hq d w i j).trans
     (highLane_zero (by omega) hi out).le)
 
@@ -96,7 +96,7 @@ theorem hotRows_zero {q : ℕ} (hq : q ≤ 28) (d : Fin 4) (w : Window)
     (t k : ℕ) (hw : w.x ≤ 28) (ht : t ≤ 28) (out : w.x < t+k) :
     hotRows q d w 0 0 t k = 0 ∧ quietRows q d w 0 0 t k = 0 := by
   have z := highLane_zero hw ht out
-  rw [← hotEq, ← quietEq]
+  rw [← WideFinal.hotEq, ← WideFinal.quietEq]
   exact ⟨Nat.eq_zero_of_le_zero ((hotLaneStrong q hq d w t k false).trans z.le),
     Nat.eq_zero_of_le_zero ((hotLaneStrong q hq d w t k true).trans z.le)⟩
 
