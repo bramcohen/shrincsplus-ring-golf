@@ -5,6 +5,7 @@ import Uniform2754LightFitsRow
 /-! UNTESTED. The three widths of a row obligation are separated by `Fin 3` case elimination, so each width can bring its own independently
 proved certificate. -/
 namespace Uniform2754.LightNumericBill
+open Uniform2754.LightRootRead Uniform2754.LightRowPlan
 
 /-- UNTESTED. A statement for every width from the three widths separately. -/
 theorem forall_width (R : Fin 3 → Prop) (h0 : R 0) (h1 : R 1) (h2 : R 2) : ∀ i, R i := by
