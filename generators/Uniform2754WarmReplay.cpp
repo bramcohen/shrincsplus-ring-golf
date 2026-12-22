@@ -1,6 +1,7 @@
 #include <array>
 #include <cassert>
 #include <ctime>
+#include <fstream>
 #include <gmpxx.h>
 #include <iostream>
 #include <map>
@@ -29,7 +30,7 @@ double cpu() { return double(clock()) / CLOCKS_PER_SEC; }
 // The base is 2^w. A stride of 29 keeps the central coefficient at
 // offset 28 separate from all other differences of indices in [0,28].
 // All three factors use exponential series scaled by D = 28!.
-Grid run(const Grid &t, int A, int w, int C) {
+Grid run(const Grid &t, int A, int w, int C, const string &dir) {
   int l = 29 * w, limit = l * 29;
   map<int, Z> T, E;
   for (auto &[v, table] : t) {
@@ -48,13 +49,17 @@ Grid run(const Grid &t, int A, int w, int C) {
   // For each pattern compute the rank polynomials once for all source cuts.
   int pcount;
   cin >> pcount;
-  map<int, Row> outputs;
+  map<int, Row> outputs, local;
+  int part = 0;
   cerr << A << " patterns " << pcount << " at " << cpu() << endl;
   double totalK = 0, totalM = 0;
   for (int p = 0; p < pcount; p++) {
     double start = cpu();
     int na, nr;
     cin >> na >> nr;
+    int boundary = 0;
+    if (!dir.empty())
+      cin >> boundary;
     Table K;
     for (int j = 0; j < na; j++) {
       int a, b, x, y, weight;
@@ -104,11 +109,33 @@ Grid run(const Grid &t, int A, int w, int C) {
         if (encoded[c] != 0) {
           Z x = M;
           low(x, l * (29 - c));
-          add(dst[c], x, encoded[c]);
+          if (dir.empty()) {
+            add(dst[c], x, encoded[c]);
+          } else {
+            Z term = x * encoded[c];
+            local[v][c] += term;
+            dst[c] += term;
+          }
           low(dst[c], l * (29 - c));
         }
     }
     assert(cin);
+    // Each file proposes one residue per column for one source cut.
+    // Lean checks these independently against the signed messages.
+    if (boundary) {
+      for (auto &[idx, rs] : local) {
+        ofstream out(dir + "/" + to_string(A) + "-" + to_string(part) + "-" +
+                     to_string(idx));
+        for (int c = 0; c < C; c++) {
+          mpz_fdiv_r_2exp(rs[c].get_mpz_t(), rs[c].get_mpz_t(), l * (29 - c));
+          out << rs[c].get_str(16) << "\n";
+        }
+        out.close();
+        assert(out);
+      }
+      local.clear();
+      part++;
+    }
     if (p % 50 == 0 || p == pcount - 1)
       cerr << A << " " << p << " K " << totalK << " M " << totalM << " cpu "
            << cpu() << endl;
@@ -130,7 +157,8 @@ Grid run(const Grid &t, int A, int w, int C) {
       }
   return result;
 }
-int main() {
+int main(int argc, char **argv) {
+  const string dir = argc == 2 ? argv[1] : "";
   fact[0] = R[0] = 1;
   for (int i = 1; i <= n; i++) {
     fact[i] = fact[i - 1] * i;
@@ -147,13 +175,13 @@ int main() {
       for (int h = 0; h <= n - c; h++)
         cin >> guard[10 * a + b][c][h];
   }
-  auto late = run(guard, 56, 1664, 29);
+  auto late = run(guard, 56, 1280, 29, dir);
   for (auto &[u, tab] : late)
     for (int c = 0; c <= n; c++)
       for (int h = 0; h <= n - c; h++)
         cout << u << " " << c << " " << h << " " << tab[c][h] << "\n";
   cout.flush();
-  auto early = run(late, 179, 2304, 6);
+  auto early = run(late, 179, 2048, 6, dir);
   for (int c = 0; c < 6; c++)
     for (int h = 0; h <= n - c; h++)
       cout << 99 << " " << c << " " << h << " " << early.at(0)[c][h] << "\n";

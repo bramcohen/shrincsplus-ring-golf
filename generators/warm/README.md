@@ -211,3 +211,34 @@ series and the first 34 shift series. Lean checks these values against
 the definitions and proves that the cached message agrees with the
 original fast message for every group. Outside the checked ranges the
 cache delegates to the original definitions.
+
+### Exact signed digit certificates
+
+With the same dependencies as the replay generator, run
+
+```sh
+python3 -B generators/Uniform2754WarmDigits.py .build/warm
+(cd .build/warm && shasum -a 256 -c ../../generators/warm/Digits.sha256)
+```
+
+Use `--gmp "$(brew --prefix gmp)"` when needed. This includes the replay
+grid and reproduces its original hash. Keep the generated Lean files
+outside Git. Generate the guard and support modules first for the build.
+
+The four Profiles modules check the 16 possible selection masks. Each
+profile stores two counts and three features per slot. Equal profiles
+can be merged because this preserves every weighted sum. The batch
+modules select the features for each pattern. They check the resulting
+straight-line expressions by reflexivity and the cached signed messages
+against their defining sums. The mask and score fields use 20 bits each.
+The largest projected component or weight is 228825, which uses 18 bits.
+
+The generator partitions patterns in increasing code order, using seven
+early and 39 late batches. The C++ program supplies residues modulo
+`(2^w)^(29*(29-c))` for each batch, source cut and column. The field
+width w is 2048 for the early stage and 1280 for the late stage. The
+Cert modules recompute those residues with the Lean kernel. The Join
+modules combine them by modular addition, identify the concatenated
+routes with the original supports and check each signed digit against
+the replay grid. The only files passed from C++ to Lean are the proposed
+values embedded in the generated modules.

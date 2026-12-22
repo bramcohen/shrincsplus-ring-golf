@@ -183,7 +183,7 @@ def guards(n):
     return result
 
 
-def write_input():
+def write_input(boundaries=None):
     g = guards(28)
     for key, t in sorted(g.items()):
         assert t[0, 0] == t[0, 1] == 0 and t[1, 0] == 2320 * 1020**27
@@ -200,9 +200,12 @@ def write_input():
             for p, r in d.items():
                 hist[p].append((10 * a + b, r))
         print(len(hist))
-        for p, rr in hist.items():
+        for p, rr in sorted(hist.items()):
             zs = atoms(p)
-            print(len(zs), len(rr))
+            if boundaries is None:
+                print(len(zs), len(rr))
+            else:
+                print(len(zs), len(rr), int(p in boundaries[height]))
             for z, w in zs.items():
                 print(*z, w)
             for index, r in rr:
