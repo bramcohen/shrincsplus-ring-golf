@@ -9,7 +9,6 @@ open PhysicalSum.ChainRim.Duty.LatePair.Joint
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
 open Reuse WideFinal
-open _root_.Uniform2754.LightCost (sumTo)
 noncomputable section
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 32000
@@ -20,10 +19,10 @@ variable {F : FeeArrays} {q : ℕ} {d : Fin 4} {m : Mask} {r b s p y D : ℕ}
 /-- The expensive mask lookup is skipped at zero sleep weight.
 For rank below six the common power is independent of a and j. -/
 def low (F : FeeArrays) (q b s D gap c : ℕ) :=
-  sumTo (fun a =>
+  _root_.Uniform2754.LightCost.sumTo (fun a =>
     let n := q-c-(D+a)
     let mass := D.factorial * (q-s-b).descFactorial a
-    sumTo (fun j => lanePay (F.sleep c n (n-gap) j)
+    _root_.Uniform2754.LightCost.sumTo (fun j => lanePay (F.sleep c n (n-gap) j)
       (fun _ => F.dot j a (fun v => F.rank v c) * mass)) (D+a+1))
     (q-s-b+1) * 2048^(3*q+c)
 
