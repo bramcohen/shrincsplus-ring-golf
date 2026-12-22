@@ -10616,6 +10616,7 @@ globs = [
   "Uniform2754LightStoredTiles",
   "Uniform2754LightStreamFlight",
   "Uniform2754LightStripBridge",
+  "Uniform2754LightStripPlan",
   "Uniform2754LightStripeTransfer",
   "Uniform2754LightSupersolution",
   "Uniform2754LightSuppliedPlan",
