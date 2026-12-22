@@ -10096,6 +10096,7 @@ globs = [
   "Uniform2754LateWeightedWide",
   "Uniform2754LayerAbstraction",
   "Uniform2754Ledger",
+  "Uniform2754LedgerConnect",
   "Uniform2754LightActiveBills",
   "Uniform2754LightActiveSplits",
   "Uniform2754LightAdvanceFixed",
