@@ -10270,6 +10270,7 @@ globs = [
   "Uniform2754LightMarkedInvoice",
   "Uniform2754LightMarkedNest",
   "Uniform2754LightMarkedNestQ",
+  "Uniform2754LightMarkedRoot",
   "Uniform2754LightMarkedStep",
   "Uniform2754LightMarkedTiles",
   "Uniform2754LightMarkedWeights",
