@@ -44,6 +44,20 @@ def packedLoads (cuts : Thresholds) (depth : ℕ) (base : Fin 28 → Fin 3 → �
     (t : Fin 28) : FittedLoad :=
   (packedAt cuts depth (base t) t).load t
 
+/-- A mirror may use a different split depth for each row. For loads
+above 19 it must still use the plan's cuts in place of the saved settings. -/
+theorem packedLoads_eq_mirror (cuts : Thresholds) (depth : ℕ)
+    (base : Fin 28 → Fin 3 → ℕ → Menu) (t : Fin 28) (d : ℕ) (M : BankLoad)
+    (mirror : packed t d (base t) = M) :
+    packedLoads cuts depth base t =
+      ({ M with cuts := if t.val ≤ 18 then settingsAt t else cuts } : BankLoad).load t := by
+  calc
+    _ = (packedAt cuts d (base t) t).load t :=
+      (load_depth (packedAt cuts depth (base t) t) t d).symm
+    _ = _ := by unfold packedAt; rw [mirror]
+
+#print axioms packedLoads_eq_mirror
+
 theorem packed_retained {budget : ℚ} (now : Current)
     {K : GridInvoice.WidthPolicy} {Y : GridInvoice.Values}
     (good : GridInvoice.Accepted grid K Y) (cuts : Thresholds)
