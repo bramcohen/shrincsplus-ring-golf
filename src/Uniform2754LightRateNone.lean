@@ -13,6 +13,7 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 32000
 namespace FittedLoad
 
+open _root_.Uniform2754.LightPositiveBatch (batch)
 
 
 /-- Keep no cached batch: every rate is computed from the packed mass. -/
