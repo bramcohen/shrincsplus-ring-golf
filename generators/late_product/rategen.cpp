@@ -51,6 +51,13 @@ int main(){
         }
         assert(cin);
         for(int e=0;e<=(b?n:0);e++)for(int l=0;l<=(b?n-e:0);l++){
+            if(b==3) {
+                Z r=Z(1)<<544;
+                Z z=slab(v,e,l,n-e-l,r,power(r,29));
+                assert(z>=0 && z<power(r,29*(n-e-l+1)));
+                cout<<e<<" "<<l<<" "<<i<<" "<<o<<" "<<t<<" "<<z.get_str(16)<<"\n";
+                continue;
+            }
             Z r=slab(v,e,l,n-e-l,1,1)+1;
             assert(r>=1);
             if(r==1)continue;
