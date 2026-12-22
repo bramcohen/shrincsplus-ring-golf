@@ -10439,6 +10439,7 @@ globs = [
   "Uniform2754LightUnpackedInterior",
   "Uniform2754LightUnpackedRetained",
   "Uniform2754LightUnpackedTickets",
+  "Uniform2754LightUpperTicket",
   "Uniform2754LightUpperTransition",
   "Uniform2754LightVDenPos",
   "Uniform2754LightWalkFees",
