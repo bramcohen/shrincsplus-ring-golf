@@ -13,7 +13,7 @@ set_option maxRecDepth 32000
 namespace FitMenu
 
 def stageCost (u b q : ℕ) (p : Menu) (h : Bool) (w : Window) :=
-  sumTo (fun n =>
+  _root_.Uniform2754.LightCost.sumTo (fun n =>
     costN (den u b) (16*radix b) q w.k w.x n (incomingWord u b q w)
       (fun e l s hb t => slicedWord 5 u b w.k e l s h true (decide (hb = 1))
         ⟨t % 4, Nat.mod_lt _ (by decide)⟩)
