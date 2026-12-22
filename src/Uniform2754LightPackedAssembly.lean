@@ -14,6 +14,10 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
               totalCost tripleRows <= (Prices.targets exactRows).three (= batchedTargets.three) from
               cells : forall i j k, inRange j -> 4 <= i+1 -> 4 < k+j -> 10^6 * commonPrice k i *
               occurrenceCost (shape j 3) k (i+1) <= (u i j k : Q)/10^12 and room : unitTotal u <= 1870230649 * 10^6.
+              Wired in LightPackedThree (needs the w2-three and w4-kh overlays): packed_route_batchedFit_from_books
+              takes three from Project.byBooks (books C, per-load excess bound). Closed assembly over the owners:
+              LightPackedOwners packed_route_from_owners (three, later, bills, check, direct, projection, inc, plan,
+              deep); complete without its own premise: LightPackedComplete packed_route_batchedFit_from_five.
               Owner route (W2, per primary): Project.bySchedule concludes
               totalCost tripleRows <= (Prices.targets exactRows).three directly; it is not yet on main or on this
               branch, so this hypothesis is taken from there when it lands.
