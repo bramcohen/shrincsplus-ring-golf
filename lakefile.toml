@@ -10604,6 +10604,7 @@ globs = [
   "Uniform2754LightFitStripRow",
   "Uniform2754LightFitStripSum",
   "Uniform2754LightFitTraceCeil",
+  "Uniform2754LightFitWarmPaid",
   "Uniform2754LightFitWarmRoot",
   "Uniform2754LightFitsRow",
   "Uniform2754LightFittedBase",
