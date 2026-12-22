@@ -31,10 +31,10 @@ theorem strictDot (q : ℕ) (m : ℕ → ℕ) (f : ℕ → ℚ) :
   exact add_right_cancel e
 
 theorem strictPackedDot {w q n i : ℕ} (m : ℕ → ℕ → ℕ) (hi : i < n)
-    (h : ∀ i < n, fits w q (m i)) (cap : q.factorial < 2^w) (f : ℕ → ℚ) :
+    (h : ∀ i < n, _root_.Uniform2754.SideEval.Wide.Thinning.fits w q (m i)) (cap : q.factorial < 2^w) (f : ℕ → ℚ) :
     ∑ k ∈ range (q+1), (m i k : ℚ) * partialBinomial k f =
       ∑ j ∈ range (q+1),
-        (digit w (q+j) (digit ((2*q+1)*w) i (rows w q n m * strictKernel w q)) : ℚ) /
+        (digit w (q+j) (digit ((2*q+1)*w) i (_root_.Uniform2754.SideEval.Wide.Thinning.rows w q n m * strictKernel w q)) : ℚ) /
           ((q.factorial : ℚ) * j.factorial) * f j := by
   rw [strictDot]
   apply sum_congr rfl
