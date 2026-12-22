@@ -10124,6 +10124,7 @@ globs = [
   "Uniform2754LightColdPacked",
   "Uniform2754LightColdWords",
   "Uniform2754LightCompactPanel",
+  "Uniform2754LightCompleteFour",
   "Uniform2754LightCompletePrice",
   "Uniform2754LightContractedBound",
   "Uniform2754LightContractedGroup",
