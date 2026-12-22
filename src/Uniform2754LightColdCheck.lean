@@ -12,7 +12,7 @@ set_option maxHeartbeats 2400000
 
 def coldField (b Z j : ℕ) := (Z >>> (b*j)) &&& (2^b-1)
 
-theorem coldField_eq (b Z j : ℕ) : coldField b Z j = unpack (2^b) Z j := by
+theorem coldField_eq (b Z j : ℕ) : coldField b Z j = _root_.Alias29.Radix.unpack (2^b) Z j := by
   rw [coldField, Nat.and_two_pow_sub_one_eq_mod, Nat.shiftRight_eq_div_pow, pow_mul,
     _root_.Alias29.Radix.field]
 
