@@ -48,6 +48,7 @@ theorem tariffPrice_le_dots (R : ℕ) (i : Fin 3) (q : ℕ) (inc fst : Bool) (w 
   refine sum_le_sum fun ii hii => sum_le_sum fun jj hjj => ?_
   have a1 := mem_range.mp hii
   have a2 := mem_range.mp hjj
+  simp only [WideFinal.advance] at a1 a2
   have fit : ii+jj+(WideFinal.advance w E L).x ≤ q-(WideFinal.advance w E L).k := by
     change ii+jj+w.x ≤ q-(w.k+E+L)
     omega
