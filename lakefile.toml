@@ -10471,6 +10471,7 @@ globs = [
   "Uniform2754LightRootParts",
   "Uniform2754LightRootPrevious",
   "Uniform2754LightRootRead",
+  "Uniform2754LightRootReadBridge",
   "Uniform2754LightRootRecord",
   "Uniform2754LightRootStep",
   "Uniform2754LightRootSupport",
