@@ -9,7 +9,7 @@ noncomputable section
 set_option maxHeartbeats 750000
 set_option maxRecDepth 13000
 
-private theorem rounded_ge (v d : ℕ) (hd : 0 < d) :
+theorem book_rounded_ge (v d : ℕ) (hd : 0 < d) :
     v ≤ PairLite.Book.rounded v d * d := by
   change v ≤ (v+d-1)/d*d
   rw [mul_comm]
@@ -17,7 +17,7 @@ private theorem rounded_ge (v d : ℕ) (hd : 0 < d) :
   have t := Nat.mod_lt (v+d-1) hd
   omega
 
-private theorem choose_lite (p j : ℕ) : PairLite.choose p j = p.choose j := by
+theorem book_choose_eq (p j : ℕ) : PairLite.choose p j = p.choose j := by
   have f (a : ℕ) : PairLite.fac a = a.factorial := by
     induction a with
     | zero => rfl
@@ -29,7 +29,7 @@ private theorem accumulate_eq (p t n : ℕ) (f : ℕ → ℕ → ℕ) :
   induction n with
   | zero => simp [PairLite.Book.accumulate]
   | succ j ih =>
-    rw [PairLite.Book.accumulate,choose_lite,ih,sum_range_succ];rfl
+    rw [PairLite.Book.accumulate,book_choose_eq,ih,sum_range_succ];rfl
 
 theorem price_le (b k p t : ℕ) (f : ℕ → ℕ → ℕ)
     (h : ∀ j ≤ p, f j (p-j+t) ≤ 8 * 16^(p+t) * denominator b (k+p+t)) :
@@ -70,7 +70,7 @@ theorem book_guard (b k p t : ℕ) (f : ℕ → ℕ → ℕ) :
   have h : 0 < radix b := (limits b).1
   have pos : 0 < PairLite.Book.scale b k p t := by rw [e];unfold denominator;positivity
   have hs (v : ℕ) : Nat.shiftLeft v 61 = v*2^61 := Nat.shiftLeft_eq _ _
-  have g := rounded_ge (Nat.shiftLeft (PairLite.Book.accumulate p t f (p+1)) 61) _ pos
+  have g := book_rounded_ge (Nat.shiftLeft (PairLite.Book.accumulate p t f (p+1)) 61) _ pos
   simp only [Forward.folded,Int.toNat_natCast,PairLite.Book.price,hs,accumulate_eq,e,mul_assoc] at g ⊢
   exact g
 
