@@ -25,15 +25,15 @@ theorem extract {A : Type} [Fintype A] (r : A → LineTriple)
     wordLimb (∑ i, product k l t (r i)) j * (q.choose t * (q-t).choose l) =
       wordLimb (∑ i, (r i).number q) (j+cell q l t) := by
   let F := ∑ i, (r i).left.poly^k * (r i).mid.poly^l * (r i).right.poly^t
-  have bound : F.eval 1 < scale := by
+  have bound : F.eval 1 < _root_.Uniform2754.ChainRimPack.scale := by
     simp only [F, eval_finsetSum]
     apply lt_of_le_of_lt (sum_le_sum (g:=fun _ => 1 * 620000^28) ?_)
     · rw [← sum_mul]
-      exact lt_of_le_of_lt (Nat.mul_le_mul_right _ pop) (by unfold scale; decide +kernel)
+      exact lt_of_le_of_lt (Nat.mul_le_mul_right _ pop) (by unfold _root_.Uniform2754.ChainRimPack.scale; decide +kernel)
     intro i _
     rw [one_mul]
     exact (mass (r i) k l t (fit i)).trans (Nat.pow_le_pow_right (by decide) (by omega))
-  have thin := _root_.Uniform2754.Small.Packed.polynomial_limb F scale bound j
+  have thin := _root_.Uniform2754.Small.Packed.polynomial_limb F _root_.Uniform2754.ChainRimPack.scale bound j
   simp only [F, eval_finsetSum, eval_mul, eval_pow, Linear.digits_eq, finsetSum_coeff] at thin
   have full := batch r (fun _ => 1) fit pop hq h hj
   simp only [one_mul] at full
