@@ -12,20 +12,12 @@ noncomputable section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 16000
 
-/-- One radix and packed matrix per lane pair and transition. -/
-def rates (u b : ℕ) : Deck := fun e l i o t =>
-  let L := 28-(e+l)
-  let R := matrix u b e l 1 1 L i o t + 1
-  (R, matrix u b e l R (R^(L+e+l+1)) L i o t)
-
-def K (u b k e l : ℕ) (i o : Bool) (t s : ℕ) : ℕ :=
-  atCell (rates u b) 28 k e l i o t s
-
 private theorem K_fetch (u b k e l : ℕ) (i o : Bool) (t : Fin 3) (s : ℕ)
     (h : k+e+l ≤ 28) :
     K u b k e l i o t.val s = fetch u b e l (28-(e+l)) i o t k s := by
-  simp only [K, atCell, rates, fetch, slab, radixFor, unpackAt,
+  simp only [K, Raw.readRate, rates, fetch, slab, radixFor, unpackAt,
     show 28-(e+l)+e+l+1 = 28+1 by omega]
+  rfl
 
 theorem subtotal_eq {u b k e l : ℕ} (i : Bool) (h : k+e+l ≤ 28)
     (F : Bool → ℕ → ℕ → ℕ) :
