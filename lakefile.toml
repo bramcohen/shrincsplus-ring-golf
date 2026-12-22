@@ -11510,6 +11510,7 @@ globs = [
   "Uniform2754LightWalkFees",
   "Uniform2754LightWarmCutBounds",
   "Uniform2754LightWarmCuts",
+  "Uniform2754LightWarmFour20",
   "Uniform2754LightWarmPair16",
   "Uniform2754LightWarmPair32",
   "Uniform2754LightWarmPair64",
