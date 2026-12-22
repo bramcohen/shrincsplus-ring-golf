@@ -33,8 +33,8 @@ theorem early_stride (L q : ℕ) (big : Bool) :
   · rfl
 
 theorem front_stride (μ L q : ℕ) (d : Fin 4) (k : ℕ) (m : Mask) (big : Bool) :
-    DueWords.front μ L q d k m big = DueWords.front μ 0 q d k m big := by
-  simp only [DueWords.front, DueWords.first, DueWords.frontLayer,
+    ShiftWords.front μ L q d k m big = ShiftWords.front μ 0 q d k m big := by
+  simp only [ShiftWords.front, ShiftWords.first, ShiftWords.frontLayer,
     early_stride L q big, transfer_stride L q big]
 
 theorem front28_stride (μ L B q : ℕ) (d : Fin 4) (k : ℕ) (m : Mask)
