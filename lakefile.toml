@@ -10013,6 +10013,7 @@ globs = [
   "Uniform2754LightTerminalFive",
   "Uniform2754LightTerminalFour",
   "Uniform2754LightTerminalLimit",
+  "Uniform2754LightTerminalSeed",
   "Uniform2754LightTerminalSeven",
   "Uniform2754LightTerminalSource",
   "Uniform2754LightTerminalThree",
