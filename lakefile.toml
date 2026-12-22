@@ -10836,6 +10836,7 @@ globs = [
   "Uniform2754LightStartTerminal",
   "Uniform2754LightStartZero",
   "Uniform2754LightStateLayers",
+  "Uniform2754LightStateLimit",
   "Uniform2754LightStepInitial",
   "Uniform2754LightStockCapTiles",
   "Uniform2754LightStockCaps",
