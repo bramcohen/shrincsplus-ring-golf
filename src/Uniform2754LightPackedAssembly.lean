@@ -64,6 +64,10 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
               (generators/Uniform2754ChainLateProofDpSharedRows.py, built from SharedPrices.txt), so it has no
               checked-in source file; it is produced at build time.
   retained    sum of retainedAt <= warm+terminal+123/1000   proved here via BankLoad.packed_route_retained
+              Plan constructor for the warm grid: LightGridPlan BankLoad.PackedPlan.ofGrid (width policy K, cuts,
+              flight, depth, base, room). It carries the premise now : Current (ChainRimWarmIdle), which is false
+              as an equality at released 7 0 1 false with flag true (endUnits 8 against Warm.units 4); the warm
+              owner decides the fix, so every PackedPlan built this way is conditional on it until then.
               Alternative closing route for retained: LightBankFinal Physical.bank_route_batchedFit takes any certified
               mirror-bank family per load with per-load caps (BankLoad.retained_of_bank_caps, LightMixedLoads), which is
               the interface for the equality-based mirrors.
