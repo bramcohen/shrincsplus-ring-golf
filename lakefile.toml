@@ -3232,6 +3232,7 @@ globs = [
   "Uniform2754ChainLateProofDpWeight",
   "Uniform2754ChainLateProofDpWeightAdd",
   "Uniform2754ChainLateProofDpWeightPair",
+  "Uniform2754ChainLateProofDpWeightedClose",
   "Uniform2754ChainLateProofDpWeightedCover",
   "Uniform2754ChainLateProofDpWitnessPoint",
   "Uniform2754ChainLateProofDpWord",
