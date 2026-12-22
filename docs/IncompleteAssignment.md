@@ -879,6 +879,18 @@ the weighted evaluation with zero padding. In
 count. With 42 spare bits and at most 30 centers this accounts for all
 strict survivor indices, leaving the diagonal to the original fold.
 
+[D1ThinColumn](../src/Uniform2754IncompleteD1ThinColumn.lean) includes the
+diagonal in a packed binomial column.
+[D1ThinHorner](../src/Uniform2754IncompleteD1ThinHorner.lean) sums all such
+columns by Horner evaluation at `1 + 2^(n*w)`. Each step shifts the tail by
+one row and adds it to the unshifted tail and the current source row.
+For each lane and survivor index `j`, the resulting digit is
+`T[j] = ∑ i, choose i j * x[i]`.
+[D1ThinOld](../src/Uniform2754IncompleteD1ThinOld.lean) proves that
+`(c-j) T[j] - (j+1) T[j+1]` gives the transform with an extra factor
+`c-i` on each source supported on `i ≤ c`. This identity uses exact
+digits before any rounding.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
