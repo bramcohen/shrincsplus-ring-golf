@@ -1,4 +1,4 @@
-import Uniform2754LightFront28
+import Uniform2754LightFrontStride
 import Uniform2754LightBack28
 import Uniform2754LightWordBank
 
@@ -32,7 +32,7 @@ theorem packAt_valid {f : ℕ → ℕ} {w : BatchMenu.Stream} {n : ℕ}
 
 def fastFront (q : ℕ) : Front :=
   fun d k b μ big n => packAt fun B =>
-    front28 μ n B q d (q-b) (LightMaskList.maskOf k) big n
+    front28 μ 0 B q d (q-b) (LightMaskList.maskOf k) big n
 
 def fastBack (q : ℕ) : Back :=
   fun shift lim v big n => packAt fun B =>
@@ -44,6 +44,7 @@ theorem fastFront_ok (q : ℕ) (inc : Bool) (hq : q ≤ 28) : FrontOK q inc (fas
     unfold fastFront
     apply packAt_valid
     intro B
+    rw [← front28_stride μ n B q d (q-b) (LightMaskList.maskOf k) big n hn]
     unfold frontStream
     by_cases h : μ = 0
     · subst μ
