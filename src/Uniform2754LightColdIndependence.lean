@@ -14,7 +14,7 @@ noncomputable section
 
 def zeroCold (w : Window) : Window := {w with z := 0, tz := 0}
 
-private theorem billFlag_cold_free (n : ℕ) (d : Fin 4) (hd : ¬ d.val ≤ 1) (E L : ℕ) (f : Flags)
+private theorem billFlag_cold_free (n : ℕ) (d : Fin 4) (hd : ¬ d.val ≤ 1) (E L : ℕ) (f : _)
     (w₁ w₂ : Window) (hk : w₁.k = w₂.k) (hx : w₁.x = w₂.x) (hy : w₁.y = w₂.y)
     (htx : w₁.tx = w₂.tx) (hty : w₁.ty = w₂.ty) (h : billFlag n d w₁ E L f) :
     billFlag n d w₂ E L f := by
@@ -31,6 +31,8 @@ private theorem billFlag_cold_free (n : ℕ) (d : Fin 4) (hd : ¬ d.val ≤ 1) (
   have pe : ∀ c : Code, (tier c = 1 ∨ tier c = 2) → permitted w₁ c → permitted w₂ c := by
     intro c hc
     rcases hc with hc | hc <;> simp only [permitted, tagAt, hc, htx, hty] <;> simp
+  unfold billFlag legalFlag
+  dsimp only
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_⟩
   · rw [← hx]; exact hh
   · rw [← hy]; exact hw
