@@ -232,3 +232,11 @@ exactly `2^s` histories. The inactive choices remain unchanged.
 `Seeds.compareRelative` combines this identity with `relativeCount` for
 nonnegative weights. The resulting `jointRate` divides the shared-site
 bound by the history count and retains the pivot factor.
+
+## Eligible target tapes
+
+`Seeds.liftRelative` applies the comparison to any nonnegative function
+that is constant on relative keys. `Seeds.liftTails` keeps the eligible
+target suffixes on the right. This lets an archive restrict the original
+target tapes to those that admit it and retain that restriction on the
+remaining bits after enlarging the active pools.
