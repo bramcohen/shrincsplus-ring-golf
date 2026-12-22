@@ -40,6 +40,17 @@ def load (A : BankLoad) (t : Fin 28) : FittedLoad :=
   ⟨A.cuts, CellMirrors.common (A.cells q false) A.depth q false true,
     fun h w => CellMirrors.common (A.cells q h) A.depth q h false w * 3999, A.bases⟩
 
+/-- Choose a cheaper digit split for evaluation without changing the fitted load. -/
+theorem load_depth (A : BankLoad) (t : Fin 28) (d : ℕ) :
+    ({ A with depth := d } : BankLoad).load t = A.load t := by
+  have same (M : Fin 3 → CellMirrors) (q : ℕ) (h fst : Bool) :
+      CellMirrors.common M d q h fst = CellMirrors.common M A.depth q h fst := by
+    funext w
+    simp only [CellMirrors.common, CellMirrors.digit, tableDigit, sparseTable_eq]
+  simp only [load, same] <;> rfl
+
+#print axioms load_depth
+
 structure Valid (A : BankLoad) (q : ℕ) : Prop where
   cut : ∀ gap, A.cut gap ≤ gap
   fees : ∀ h, FeeArrays.Certified (A.bank h) q h
