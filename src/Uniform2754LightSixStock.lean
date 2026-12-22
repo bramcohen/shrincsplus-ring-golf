@@ -29,7 +29,7 @@ theorem sixSupply_test (M : Bank) (p : Menu) (v : ℕ → ℕ → ℕ → ℕ �
     (ok : sixTest M p k n e (v k n e) = true) :
     FitMenu.supplyTest M p (sixSupply M p v) k n e = true := by
   have side (h : Bool) :
-      foldCheck (continuation M h) p k n e ((sixSupply M p v).lanes h k n e) = true := by
+      foldCheck (_root_.Uniform2754.LightMatrixBank.continuation M h) p k n e ((sixSupply M p v).lanes h k n e) = true := by
     simp only [foldCheck, List.all_eq_true, List.mem_range, beq_iff_eq]
     intro g hg d hd
     exact _root_.Uniform2754.LightMatrixBank.sixRead_eq M p k n e _ ok h g d hg hd
