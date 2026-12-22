@@ -10626,6 +10626,7 @@ globs = [
   "Uniform2754LightRootSample",
   "Uniform2754LightRootScan",
   "Uniform2754LightRootSmall20",
+  "Uniform2754LightRootSmall21",
   "Uniform2754LightRootSmall32",
   "Uniform2754LightRootSmall64",
   "Uniform2754LightRootStep",
