@@ -10123,6 +10123,7 @@ globs = [
   "Uniform2754LightCapAdvance",
   "Uniform2754LightCapBill",
   "Uniform2754LightCapCheck",
+  "Uniform2754LightCapField",
   "Uniform2754LightCapSlices",
   "Uniform2754LightCellCheck",
   "Uniform2754LightCellMirrors",
