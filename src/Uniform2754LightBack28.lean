@@ -27,13 +27,13 @@ def rearStack (shift : Bool) (L B q l : ℕ) (big : Bool) (slots : List (Fin 4))
 theorem rearStack_eq (shift : Bool) (L B q l : ℕ) (big : Bool) (slots : List (Fin 4)) (n : ℕ) :
     wordLayer ceilingDepth (fun i => floorDue q (Ordinary2754.cap q) i l)
       (program q 0).late (program q 0).fuel8 (if shift then later4 q big else later q big)
-      (if shift then DueWords.latePass L q big else latePass L q big) one slots n B =
+      (if shift then ShiftWords.latePass L q big else latePass L q big) one slots n B =
       rearStack shift L B q l big slots n := by
   unfold rearStack
   rw [← stack28_eq _ _ _ _ _ _ _ _ _ _ late_enough]
   have h0 : latePass L q big = (fun A => transfer L (lateOffer q big A)) :=
     funext (lateTransfer L q big)
-  have h1 : DueWords.latePass L q big = (fun A => transfer L (shiftOffer q big A)) :=
+  have h1 : ShiftWords.latePass L q big = (fun A => transfer L (shiftOffer q big A)) :=
     funext (shiftTransfer L q big)
   rw [h0, h1]
   cases shift <;> rfl
@@ -46,9 +46,9 @@ def back28 (shift : Bool) (L B q l : ℕ) (m : Mask) (big : Bool) (n : ℕ) :=
   | none => tail
 
 theorem back28_eq (shift : Bool) (L B q l : ℕ) (m : Mask) (big : Bool) (n : ℕ) :
-    (if shift then DueWords.back L q l m big else BatchMenu.back L q l m big) n B =
+    (if shift then ShiftWords.back L q l m big else BatchMenu.back L q l m big) n B =
       back28 shift L B q l m big n := by
-  unfold DueWords.back BatchMenu.back back28
+  unfold ShiftWords.back BatchMenu.back back28
   dsimp only
   cases e : Wide.History2754.firstLoss (fun i => i ∈ m) [0,1,2,3] with
   | none =>
