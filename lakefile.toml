@@ -10721,6 +10721,7 @@ globs = [
   "Uniform2754LightSplitPrefix",
   "Uniform2754LightSplitRows",
   "Uniform2754LightSplitTerminal",
+  "Uniform2754LightSquare16Q20",
   "Uniform2754LightSquareLayers",
   "Uniform2754LightStackRows",
   "Uniform2754LightStageAmounts",
