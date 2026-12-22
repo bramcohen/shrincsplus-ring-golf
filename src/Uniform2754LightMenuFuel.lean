@@ -46,14 +46,15 @@ theorem table_stable (L R : ℕ) (V : ℕ → ℕ → Ticket) (T : Recipe) (w : 
       cases move : T.quote h k with
       | stop => rfl
       | draw =>
-        refine sum_congr rfl fun i _ => congrArg (_ * ·) ?_
+        refine sum_congr rfl fun i _ => congrArg (fun z : ℕ => roundUp 1 (min i k) k * z) ?_
         cases n with
         | zero => rfl
         | succ n =>
           simp only [jump, ih e h (k-i) n l hl (by omega) (by omega)]
       | split c =>
-        split
-        · refine sum_congr rfl fun m _ => congrArg (_ * ·) ?_
+        by_cases hc : k ≤ c*h
+        · simp only [if_pos hc]
+          refine sum_congr rfl fun m _ => congrArg (fun z : ℕ => roundUp m 1 m.factorial * z) ?_
           by_cases last : k ≤ m*h
           · simp only [if_pos last]
           simp only [if_neg last]
@@ -70,7 +71,7 @@ theorem table_stable (L R : ℕ) (V : ℕ → ℕ → Ticket) (T : Recipe) (w : 
             rw [shape] at hl
             simp only [List.length_cons] at hd he
             exact ih e (T.down h) (k-m*h) a rest hl.2.2.2.2.2 (by omega) (by omega)
-        · rfl
+        · simp only [if_neg hc]
 
 #print axioms table_stable
 end MenuDP.BatchMenu.Scalar.Direct.General
