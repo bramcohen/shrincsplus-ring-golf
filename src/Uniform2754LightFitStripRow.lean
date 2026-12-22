@@ -9,7 +9,7 @@ open Uniform2754.LightRootRead Uniform2754.LightRowPlan Uniform2754.LightCost
 open Uniform2754.LightWidthFactors
 
 /-- UNTESTED. The amount of the strip payload at stage `b >= 1` is the strip sum. -/
-theorem fromStrips_amount (q : Nat) (root : Payload) (s : Strips) (b : Nat) (i : Fin 3) :
+theorem fromStrips_amount (q : Nat) (root : Payload) (s : Strips) (b : Nat) (hb : 1 ≤ b) (i : Fin 3) :
     fromStrips q root s i (35+b) = sumTo (s b i) (q+1) := by
   unfold fromStrips
   rw [if_neg (by omega), Nat.add_sub_cancel_left]
@@ -21,7 +21,7 @@ theorem fitsRow_of_strips (P : Packed) (q : Nat) (root : Payload) (s : Strips) (
     (hsum : sumTo ceiling (q+1) ≤ bound) (w : Payload) (hw : w i (35+b) = bound)
     (h : fitsRow P q w b i c = true) : fitsRow P q (fromStrips q root s) b i c = true := by
   apply fitsRow_of_amount_le P q _ w b hb i c _ h
-  rw [fromStrips_amount, hw]
+  rw [fromStrips_amount q root s b hb, hw]
   exact sumTo_le_of_ceiling (s b i) ceiling q bound hk hsum
 
 #print axioms fromStrips_amount
