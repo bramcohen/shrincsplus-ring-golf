@@ -9602,6 +9602,7 @@ globs = [
   "Uniform2754LateProductH",
   "Uniform2754LateProductKH",
   "Uniform2754LateProductRaw",
+  "Uniform2754LateProductSeries",
   "Uniform2754LateProjectedReduce",
   "Uniform2754LateRateBank",
   "Uniform2754LateRateBankShape",
