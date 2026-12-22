@@ -1,0 +1,50 @@
+import Uniform2754ChainWarmProofTraceLagHornerMenuQ8Cell
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight
+open Finset Contacts Cover Batch Paths
+open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired
+open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
+open Wide.History2754.Witness.Discount Paired.History2754Arrival
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 14000
+open Polynomial _root_.Uniform2754.ChainRimPack
+
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+
+open PhysicalSum.ChainRim.PackedRow
+open PhysicalSum.ChainRim.PackedRow.MenuDP
+open PhysicalSum.ChainRim (guide)
+open PhysicalSum.ChainRim.Temperature (jointValid Current)
+
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 26000
+set_option exponentiation.threshold 65536
+open Wide.History2754.Draws
+
+
+namespace EightMenu
+open PhysicalSum.ChainRim.PackedRow.MenuDP.BatchMenu.Scalar.Direct.General
+set_option maxHeartbeats 250000000
+set_option maxRecDepth 60000
+set_option exponentiation.threshold 100000
+def maskPrices : ℕ → ℕ → ℕ
+@maskPrices@
+  | _,_ => 0
+
+def chargeGroup (f g s p y : ℕ) :=
+  readUpper (maskPrices f g) (81*s+9*p+y)
+
+def safeGroup (f g : ℕ) :=
+  (List.range 9).all fun s =>
+    (List.range (9-s)).all fun p =>
+      (List.range (s+p+1)).all fun y =>
+        decide (upperMask f g s p y ≤ chargeGroup f g s p y)
+
+theorem quoteBound {f g s p y : ℕ} (hs : s+p ≤ 8) (hy : y ≤ s+p)
+    (h : safeGroup f g = true) : upperMask f g s p y ≤ chargeGroup f g s p y := by
+  simp only [safeGroup,List.all_eq_true,List.mem_range,decide_eq_true_eq] at h
+  exact h s (by omega) p (by omega) y (by omega)
+
+theorem pilot : safeGroup 1 5 = true := by decide +kernel
+#print axioms pilot
