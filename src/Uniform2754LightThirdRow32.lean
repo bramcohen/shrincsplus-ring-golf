@@ -1,3 +1,4 @@
+import Mathlib.Tactic.IntervalCases
 import Uniform2754LightSquare32Q20
 import Uniform2754LightThirdZero
 import Uniform2754LightLateBand20
