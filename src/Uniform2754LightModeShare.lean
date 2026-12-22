@@ -50,8 +50,7 @@ theorem modeMatrixN_unseen (u b e l R T L : Nat) (out : Bool) (tag : Nat) :
       · exact Or.inl ho
       · right
         have hf : out = false := by simpa using ho
-        by_contra hh
-        exact h ⟨hf, by omega⟩
+        exact Nat.le_of_not_gt (fun ht => h ⟨hf, ht⟩)
     simp only [modeMatrixN]
     simp only [modeQuoteN_seen hcase]
 
