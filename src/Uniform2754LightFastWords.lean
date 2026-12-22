@@ -20,14 +20,14 @@ open PhysicalSum.ChainRim.PackedRow.MenuDP.BatchMenu.Scalar.Direct.General
 namespace TicketWord
 
 def packAt (f : ℕ → ℕ) : TicketWord :=
-  let B := f 1 + 1
+  let B := 2^((f 1).log2+1)
   ⟨B, f B⟩
 
 theorem packAt_valid {f : ℕ → ℕ} {w : BatchMenu.Stream} {n : ℕ}
     (eq : ∀ B, w n B = f B) : (packAt f).Valid w n := by
   constructor
   · rw [eq]
-    exact Nat.lt_succ_self _
+    exact Nat.lt_log2_self
   · exact eq _
 
 def fastFront (q : ℕ) : Front :=
