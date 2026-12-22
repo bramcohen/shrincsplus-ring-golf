@@ -1,5 +1,5 @@
 import Uniform2754LightMixedLoads
-import Uniform2754ChainPhysicalInvoiceSplit
+import Uniform2754ChainPhysicalInvoiceBudget
 
 /-! UNTESTED. The packed route in one statement. Load three uses the explicit result and loads four to
 twenty-eight use the packed checks (`mixedLoads`). The conclusion is exactly the hypothesis
@@ -24,7 +24,7 @@ namespace BankLoad
 /-- The retained ledger is paid by the warm and terminal prices once the pooled ticket ceiling of the mixed
 loads fits beside the grid invoice. -/
 theorem packed_route_retained
-    (p : Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Prices Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.exactRows)
+    {X : Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Quote} (p : Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Prices X)
     (now : Current) {K : GridInvoice.WidthPolicy} {Y : GridInvoice.Values}
     (good : GridInvoice.Accepted grid K Y) (cuts : Thresholds)
     (flight : ∀ t : Fin 28, 19 ≤ t.val → Reuse.Check grid cuts t)
