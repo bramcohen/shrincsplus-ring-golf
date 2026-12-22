@@ -2,7 +2,7 @@ import Uniform2754LedgerSecurity
 import Uniform2754ChainDetailedSeal
 
 /-! UNTESTED. The contest statement from the detailed chain. `ChainDetailed.closed` gives `Fits room` with
-`0 <= room + gain` from a blob `blob` with `Catalog blob`, `Certified blob ChainCompact.Page.Dataset.store`, the screened prices
+`0 <= room + gain` from a blob `blob` with `Catalog blob`, `Certified blob _root_.Uniform2754.ChainCompact.Page.Dataset.store`, the screened prices
 `ClosedHigh.Screened lo hi` and the three numeric bounds `lo <= 4980`, `hi <= 2731`, `lo + hi <= 62378397285/10^7`; with
 `security_of_chain` this concludes `candidate.Security`. The premises left are exactly: the blob and its two certificates,
 the screened prices, the three bounds, and the premises of `Ledger.security` (ideal, out, fund, kg, red). No `sorry`. -/
@@ -21,8 +21,8 @@ open _root_.Alias29.Shortage (Ans)
 open _root_.Alias29.Contest _root_.Alias29.Images ShrincsGolf
 
 theorem security_of_closed {blob : _} {lo hi : ℚ}
-    (cat : Uniform2754.ChainDetailed.Catalog blob)
-    (ok : Uniform2754.ChainDetailed.Certified blob ChainCompact.Page.Dataset.store)
+    (cat : _root_.Uniform2754.ChainDetailed.Catalog blob)
+    (ok : _root_.Uniform2754.ChainDetailed.Certified blob _root_.Uniform2754.ChainCompact.Page.Dataset.store)
     (h : Reentry.Ledger2754.ClosedHigh.Screened lo hi) (low : lo ≤ 4980) (high : hi ≤ 2731)
     (pool : lo+hi ≤ 62378397285/10^7) (ideal : Algorithms)
     (out : ∀ (h : Hash) (p : Program) (input : Input candidate.sizes p),
@@ -32,7 +32,7 @@ theorem security_of_closed {blob : _} {lo hi : ℚ}
     (kg : ∀ h sk, 3 ≤ calls h (ideal .keygen sk))
     (red : ∀ player Q, 3 ≤ Q → Q ≤ 2^127 → Nonempty (Reduction ideal player Q)) :
     candidate.Security :=
-  security_of_chain (Uniform2754.ChainDetailed.closed cat ok h low high pool) ideal out fund kg red
+  security_of_chain (_root_.Uniform2754.ChainDetailed.closed cat ok h low high pool) ideal out fund kg red
 
 #print axioms security_of_closed
 end
