@@ -13,6 +13,7 @@ nothing is claimed for a tape that serves several keys, nor for the key held fix
 namespace Short2755.Primary.RootGame.Alias29.External.Projection
 open ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
+open _root_.Alias29.Digest (Answer)
 open _root_.Alias29.Images _root_.Alias29.Contest _root_.Alias29.TableRun
 open scoped ENNReal Classical
 noncomputable section
