@@ -1020,6 +1020,17 @@ the pair and idle payments in `seedNext`.
 load-28 anchor at date seven by this packed calculation followed by
 the three remaining steps.
 
+[D1YoungMove](../src/Uniform2754IncompleteD1YoungMove.lean) lists
+moves independently of the consumed count at dates below eight.
+[D1YoungSlots](../src/Uniform2754IncompleteD1YoungSlots.lean) proves
+that old draws are disabled there.
+[D1YoungRaw](../src/Uniform2754IncompleteD1YoungRaw.lean) and
+[D1YoungActive](../src/Uniform2754IncompleteD1YoungActive.lean) restore
+the fresh-slot factors, including zero and one available slot.
+[D1YoungMode](../src/Uniform2754IncompleteD1YoungMode.lean) and
+[D1YoungPay](../src/Uniform2754IncompleteD1YoungPay.lean) recover the
+sum of rewards over all modes for any price and continuation.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
