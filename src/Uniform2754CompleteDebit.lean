@@ -46,8 +46,8 @@ theorem expandTotal (S : Fin n → Finset Seed) (c : Fin n → Account)
   simp only [debit,expand,mem_filter,mem_univ,true_and,if_neg h,one_mul]
 
 theorem readyExpand {S : Fin n → Finset Seed} {c : Fin n → Account}
-    (initial : ∀ i,ready w s (S i) (c i)) (z : Lanes n) :
-    ∀ i,ready w s (expand S (active c z) i) (c i) := by
+    (initial : ∀ i,Account.ready w s (S i) (c i)) (z : Lanes n) :
+    ∀ i,Account.ready w s (expand S (active c z) i) (c i) := by
   intro i
   unfold expand
   split
