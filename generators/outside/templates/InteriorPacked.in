@@ -1,0 +1,31 @@
+import Uniform2754OutsideTripleDepleteWholeProbe
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair
+open Finset Contacts Batch
+noncomputable section
+set_option maxHeartbeats 35000000
+set_option maxRecDepth 35000
+
+def pathRadix : ℕ := 64^29
+def relevantAt (b : ℕ) := tokens.filter fun e => decide (WholeHits b e)
+def childrenAt (b p : ℕ) := (relevantAt b).filter fun e => decide (p=0 ∨ ¬WholeHits (p-1) e)
+
+/-- Lookup only after a marker has been selected. -/
+def packedLookup (p b : ℕ) : ℕ :=
+  if 62 ≤ b then 1 else match p with
+@paths@
+
+  | _ => 0
+
+def packedPaths (b p : ℕ) :=
+  if 62 ≤ b then 1 else
+    pathRadix * ((childrenAt b p).map fun e => packedLookup (b+1) (wholeJump e)).sum
+
+def packedOK (b : ℕ) : Bool :=
+  (relevantAt b).length ≤ 64 &&
+    ((relevantAt b).map wholeJump).eraseDups.all (fun z =>
+      packedLookup (b+1) z == packedPaths z (b+1))
+
+theorem interiorPacked : ∀ b : Fin 62, packedOK b.val = true := by decide +kernel
+#print axioms interiorPacked
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

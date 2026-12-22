@@ -4,6 +4,13 @@ Small inputs that the generators in `../generators/` read, or that the provenanc
 modules in `../src/` cite. No Lean module reads any file at elaboration time: every table is
 inlined in the `.lean` sources, so these files are only needed to regenerate or re-audit them.
 
+## Small panel
+
+[Generator and input recipe](../generators/panel/README.md) for the 58
+generated dependencies of `Uniform2754SmallPanelComplete`. The driver
+checks [the output manifest](Uniform2754SmallPanel.sha256) before copying
+the Lean sources to an external directory.
+
 ## Weighted projection receipts
 
 Run `python3 -B generators/Uniform2754ChainLateProofDpSharedRows.py SharedPrices.txt OUTPUT`

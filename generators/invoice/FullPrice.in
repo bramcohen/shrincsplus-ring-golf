@@ -1,0 +1,28 @@
+import Alias29CostTight
+namespace Short2755.Primary.RootGame.Alias29.Reentry
+open Finset Contacts Paths Batch
+noncomputable section
+set_option maxHeartbeats 18000000
+set_option maxRecDepth 40000
+set_option exponentiation.threshold 65000
+-- Candidate literals only. The changed values still require recurrence certificates.
+def fullEarlyLiteral (k i : ℕ) : ℕ × ℕ :=
+  match k,i with
+@rows@
+  | _,_ => (0,0)
+def fullEarlyPrice (m : Bool) : Rates := fun k i =>
+  let x := fullEarlyLiteral k.val i.val
+  Load.unitCap k * (dyad (if m then x.1 else x.2) / (Event.width k:ℚ)^(i.val+1))
+
+theorem fullEarlyMean : tableCost (fullEarlyPrice true) ≤ tableCost (literalPrice true) := by
+  decide +kernel
+
+theorem fullEarlyUpper : tableCost (fullEarlyPrice false) ≤ 1143258794/10^11 := by
+  decide +kernel
+theorem fullEarlyRoom :
+    (151/138 : ℚ) * (tableCost (fullEarlyPrice false)*10^6 + 1 + 2/10^10)
+    + 2510 + 3089 + 1136 + 86 + 101 + 99998/10^10 + 296733492/10^5 ≤ 22400 := by
+  decide +kernel
+#print axioms fullEarlyRoom
+end
+end Short2755.Primary.RootGame.Alias29.Reentry

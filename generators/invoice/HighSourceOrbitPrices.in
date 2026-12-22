@@ -1,0 +1,46 @@
+import Uniform2754HighSourceBill
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.OrbitPrices
+open Finset Contacts Batch
+noncomputable section
+set_option maxHeartbeats 5000000
+set_option maxRecDepth 22000
+def reduced (i q : ℕ) :=
+  match i,q with
+@rows@
+  | _,_ => (allocation i q).complete
+
+def current (i q : ℕ) :=
+    reduced i q + (allocation i q).gap + (allocation i q).prune
+def ticks := ∑ k : Fin 3, ∑ i ∈ range 98, (current k.val (i+1) + (allocation k.val (i+1)).late)
+theorem count : ticks = 1087211669 := by decide +kernel
+def reserve := correction + 7942808460/(2:ℚ)^40
+theorem price : (ticks:ℚ) / 2^20 + reserve ≤ 1037 := by
+  rw [count]
+  norm_num [reserve,correction]
+
+theorem repriced (extra : Fin 3 → ℕ → ℚ)
+    (early : ∀ k i, i < 98 → EarlyQuote k (i+1) (extra k i))
+    (joint : ∀ k i (h : i < 98), (early k i h).complete ≤ reduced k.val (i+1) / (2:ℚ)^20)
+    (late : ∀ k e, e < 98 → LateBound k e)
+    (corr : (∑ k : Fin 3, ∑ i ∈ range 98, extra k i) ≤ reserve) :
+    largeBill (during deepRate) ≤ 1037/10^6 := by
+  rw [le_div_iff₀ (by norm_num : (0:ℚ)<10^6),mul_comm,billIdentity]
+  refine le_trans ?_ price
+  refine le_trans ?_ (add_le_add_right corr ((ticks:ℚ)/2^20))
+  unfold ticks
+  push_cast
+  simp only [sum_div,←sum_add_distrib]
+  apply sum_le_sum
+  intro k _
+  apply sum_le_sum
+  intro i hi
+  have l := late k i (mem_range.mp hi)
+  unfold LateBound at l
+  let e := early k i (mem_range.mp hi)
+  have g : e.complete ≤ reduced k.val (i+1) / (2:ℚ)^20 := joint k i (mem_range.mp hi)
+  unfold current
+  push_cast
+  linarith only [e.cover,g,e.gapOK,e.skipOK,l]
+#print axioms repriced
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.OrbitPrices

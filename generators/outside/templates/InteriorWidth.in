@@ -1,0 +1,30 @@
+import Uniform2754OutsideTripleDepleteWholeProbe
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Narrow
+open Contacts Batch
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 20000000
+set_option maxRecDepth 28000
+
+def boundAt (n : ℕ) : ℕ := match n with
+@boundAt@
+  | _ => Wave.cap28
+
+def baseWidth (n : ℕ) : ℕ := match n with
+@baseWidth@
+  | _ => 37
+
+def width (n j : ℕ) : ℕ := min (baseWidth n)
+  (if j≤10 then 37 else if j≤22 then 32 else if j≤24 then 31 else if j≤26 then 30 else 29)
+
+theorem capCheck : ∀ q : Fin 29, Wave.valid q.val (boundAt q.val) := by decide +kernel
+
+theorem testCheck : ∀ q : Fin 29, ∀ t : Fin 28,
+    width q.val t.val ≤ 37 ∧
+    Wave.window q.val (boundAt q.val) (35-t.val) (width q.val t.val) < width q.val t.val :=
+  by decide +kernel
+
+#print axioms testCheck
+#print axioms capCheck
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Narrow
