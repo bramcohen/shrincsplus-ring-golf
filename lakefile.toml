@@ -10303,6 +10303,7 @@ globs = [
   "Uniform2754LightScalarWords",
   "Uniform2754LightSelectedSum",
   "Uniform2754LightSharedCells",
+  "Uniform2754LightSharedTags",
   "Uniform2754LightSharedTariff",
   "Uniform2754LightShiftCheck",
   "Uniform2754LightShiftStack",
