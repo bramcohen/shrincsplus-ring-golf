@@ -1,4 +1,5 @@
 import Uniform2754LightRootFlagOne
+import Uniform2754ChainWarmProofTraceStreamSupport
 
 /-! UNTESTED. Consequence of `root_flag_one` for the fast rank of the root: every `rootTerm` with flag `F = 1` vanishes, so
 `rank0Fast` is zero at `F = 1` for `l < 10`. A consumer of `rank0Fast_eq` can skip the flag-one rows. No `sorry`. -/
@@ -32,6 +33,13 @@ theorem rank0Fast_flag_one (s : Setup) (l i g G : Nat) (hfee : Packet.fee l 0 = 
   · rw [if_pos h, accumulate_flag_one, hfee]
   · rw [if_neg h]
 
+/-- The rank of the root state vanishes at flag one on the ten-layer rows. -/
+theorem rank_root_flag_one (s : Setup) (l i g G : Nat) (e : l < 10) :
+    s.rank 0 (s.state 0) l i g 1 G = 0 := by
+  rw [← rank0Fast_eq s l i g 1 G e]
+  exact rank0Fast_flag_one s l i g G (Stream.feeZero l e)
+
+#print axioms rank_root_flag_one
 #print axioms rootTerm_flag_one
 #print axioms rank0Fast_flag_one
 #print axioms accumulate_flag_one
