@@ -11,7 +11,7 @@ Static snapshot of main `4251bce8` and `bramcohen/amine` `5af90075`. Branch name
 | three | `totalCost tripleRows ≤ 1870230649/10^6` | W2 | **Open** — give certificates and the per-load excess bound on `w2-three` |
 | complete | `totalCost otherRows ≤ 376549258/10^6` | W4 | **Open** — supply `Paid` for loads 5–28 on `w4-kh` |
 | incomplete / gap | `totalCost gapRows ≤ 50813/100` | W3 | **Open** — assemble nonempty D1 cell checks on `w3-d1` |
-| late | `Edge.late * 10^6 ≤ 1199570944/2^20` | W6, W5, ? | **Open** — low direct charges lack an identified proof. Link high census and incomplete series |
+| late | `Edge.late * 10^6 ≤ 1199570944/2^20` | W6, W5 | **Open** — low direct charges lack an identified proof. Link high census and incomplete series |
 | retained / plan | `∑ i : Fin 26, retainedAt i ≤ warm + terminal + 123/1000` | Amine, W7, W6 | **Open** — instantiate the plan with a compatible Current proof, flight, row caps and room |
 | deep | `largeBill (during deepRate) ≤ (1012982/1000)/10^6` | W5, W3 | **Open** — discharge the accounts below on `w5-owner-followups` and `w3-deep-start` |
 
@@ -37,7 +37,7 @@ Static snapshot of main `4251bce8` and `bramcohen/amine` `5af90075`. Branch name
 |---|---|---|
 | `pooled projected ≤ 89609654` | W6 [shared rows](../generators/Uniform2754ChainLateProofDpSharedRows.py) `f9fce549` | **Main** generated `weightedProjection`. Already applied by `weightedLate`, explicit in Amine's `packed_route_from_owners` |
 | `pooled direct ≤ 723609753` | W6 [weightedDirect](../src/Uniform2754ChainLateProofDpDirectBound.lean) `ab0e9ea4` | **Main** conditional on both following rows. Generated `directAmounts` and `directTotals` check the scalar budget |
-| `lo` for every `k,i` with `3 ≤ i.val+1 ≤ 6` | **?** | **Open** — `∑ p, PooledRows.charge k i p ≤ directTicks k i`. The fitted warm menu rows use a different bill. Assign this direct estimate separately |
+| `lo` for every `k,i` with `3 ≤ i.val+1 ≤ 6` | W6 | **Open** — `∑ p, PooledRows.charge k i p ≤ directTicks k i`. The fitted warm menu rows use a different bill. Tracked on `w6-late-direct`.|
 | `hi` for every `k,i` with `7 ≤ i.val+1` | W6 `w6-sat-census-main` `cecf6973` | **Branch** generated `SatHighLoads.highLoads` yields `acrossDates direct k i ≤ directFee k i (directNumerator k i)` from `Fast.FixedMatrices`. **Open** import and apply with the main proof below |
 | `Fast.FixedMatrices` | W4 [RateIdentity.cache_fixed](../src/Uniform2754LateProductRateIdentity.lean) `f070d5a2` | **Main**. `Box.certified Box.colZ0 Box.allChecked` has this type. The binders of `cache_fixed` also match [RateTransfer](../src/Uniform2754LateProductRateTransfer.lean). The active rates cover b=0 at width 64 with zero degree and false flag, b=1 for all widths with false flag, and b=2 at width 64, with `e+l ≤ 28`, `t < 3` |
 | `pooled incomplete ≤ 384789314` | W5 [weightedIncomplete_of_series](../src/Uniform2754LateIncompleteSeries.lean) `70da3178`, `w5-late-incomplete` merged at `f0590b9f` | **Main** reduction. **Open** final application of the existing components below |
