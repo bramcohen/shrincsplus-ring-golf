@@ -17,3 +17,16 @@ Fit tables.
 The JSON inputs are candidate numbers recovered from the development
 tables. The hashes check reproducibility. The Lean consumers check the
 arithmetic and proof obligations.
+
+## Incomplete series
+
+Run `timeout 90 python3 -B generators/late_base/generate.py OUT --series`
+to include 30 more files checked against SERIES.sha256. This option adds
+the two historical offers required by Uniform2753ScalarCost and calls
+the existing Uniform2753SidesGen.py for all 28 gaps. The CSV inputs give
+the pooled proposal, the revised tail schedule from load 20 and an
+independent check on the difference per load. These earlier schedules
+are used by imported lemmas. The final direct charge uses DirectFees.
+
+Uniform2754LateIncompleteSeries also imports the low-load prefix tables
+from the late_direct generator and the Fit prerequisites.
