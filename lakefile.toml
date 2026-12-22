@@ -9454,6 +9454,8 @@ globs = [
   "Uniform2754LateCensusDpStep",
   "Uniform2754LateIncompleteBudget",
   "Uniform2754LateIncompleteDates",
+  "Uniform2754LateIncompleteDay",
+  "Uniform2754LateIncompleteDirect",
   "Uniform2754LateIncompleteEnvelope",
   "Uniform2754LatePrefixAccount",
   "Uniform2754LatePrefixAccrue",
