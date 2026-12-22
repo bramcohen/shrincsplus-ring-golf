@@ -44,16 +44,16 @@ private theorem tail_dates (x y : ℕ) :
   simp only [h,sum_add_distrib,← sum_mul]
   congr 2
 
-theorem gapFee_covered
+theorem schedule_covered (book : ℕ → ℕ → List ℕ)
     (lines : ∀ k n, 29 ≤ n → n ≤ 73 → Active k n → ∀ j, j < 26 →
-      smallGap k n j ≤ (((Dated.book k.val n)[j]?.getD 0 : ℕ) : ℚ) / 2^20) :
-    EarlyGap gapFee := by
+      smallGap k n j ≤ (((book k.val n)[j]?.getD 0 : ℕ) : ℚ) / 2^20) :
+    EarlyGap (fun k n => (book k.val n).sum + tailFee k n) := by
   intro k n lo hi a
-  let row := Dated.book k.val n
+  let row := book k.val n
   let charge := fun j : Fin 44 => row[j.val]?.getD 0 +
     (if j.val < 26 then dateTicks k n j.val else 0)
-  have paid : ∑ j : Fin 44, charge j ≤ gapFee k n := by
-    simp only [charge,sum_add_distrib,dateTicks,tail_dates,gapFee,tailFee,if_pos a]
+  have paid : ∑ j : Fin 44, charge j ≤ row.sum + tailFee k n := by
+    simp only [charge,sum_add_distrib,dateTicks,tail_dates,tailFee,if_pos a]
     refine Nat.add_le_add_right ?_ _
     rw [Fin.sum_univ_eq_sum_range (fun j => row[j]?.getD 0)]
     exact take_fee row 44
@@ -66,6 +66,12 @@ theorem gapFee_covered
     exact add_le_add (lines k n lo hi a j.val h) le_rfl
   rw [if_neg h]
   positivity
+
+theorem gapFee_covered
+    (lines : ∀ k n, 29 ≤ n → n ≤ 73 → Active k n → ∀ j, j < 26 →
+      smallGap k n j ≤ (((Dated.book k.val n)[j]?.getD 0 : ℕ) : ℚ) / 2^20) :
+    EarlyGap gapFee :=
+  schedule_covered Dated.book lines
 
 #print axioms gapFee_sum
 #print axioms gapFee_covered
