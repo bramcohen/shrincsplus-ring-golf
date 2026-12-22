@@ -10608,6 +10608,7 @@ globs = [
   "Uniform2754LightSleepChord",
   "Uniform2754LightSleepDrop",
   "Uniform2754LightSleepyPascal",
+  "Uniform2754LightSlicePeak",
   "Uniform2754LightSliceRanks",
   "Uniform2754LightSlicedFixed",
   "Uniform2754LightSlicedFixedBridge",
