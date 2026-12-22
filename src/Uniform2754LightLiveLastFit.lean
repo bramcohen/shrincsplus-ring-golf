@@ -47,8 +47,28 @@ variable (q D : Nat) (p : Nat → Nat → Nat)
 def cell (h : Bool) (k x y z a c d : Nat) : Nat :=
   need (liveScale q D k x y z p h) (value h k x y z a c d)
 
+/-- On the boundary `q = k + x + y` the `z` range is the single value `z = 0` (and `rangeSize 0 = 1`), so only the label
+`d = 0` carries the single cell and every other label is zero; off the boundary the maximum over `z`. -/
 def mZ (h : Bool) (k x y a c d : Nat) : Nat :=
-  maxTo (fun z => if d < rangeSize z then cell q D p value h k x y z a c d else 0) (q-k-x-y+1)
+  if q = k + x + y then (if d = 0 then cell q D p value h k x y 0 a c d else 0)
+  else maxTo (fun z => if d < rangeSize z then cell q D p value h k x y z a c d else 0) (q-k-x-y+1)
+
+theorem ite_le_mZ (h : Bool) (k x y z a c d : Nat) (hz : z < q-k-x-y+1) :
+    (if d < rangeSize z then cell q D p value h k x y z a c d else 0) ≤ mZ q D p value h k x y a c d := by
+  by_cases hd : d < rangeSize z
+  · unfold mZ
+    by_cases hq : q = k + x + y
+    · have z0 : z = 0 := by omega
+      subst z0
+      have r0 : rangeSize 0 = 1 := by decide
+      have d0 : d = 0 := by omega
+      rw [if_pos hq, if_pos d0, if_pos hd]
+      exact Nat.le_refl _
+    · rw [if_neg hq]
+      exact le_maxTo (fun z => if d < rangeSize z then cell q D p value h k x y z a c d else 0)
+        z (q-k-x-y+1) hz
+  · rw [if_neg hd]
+    exact Nat.zero_le _
 
 def mY (h : Bool) (k x a c d : Nat) : Nat :=
   maxTo (fun y => if c < rangeSize y then mZ q D p value h k x y a c d else 0) (q-k-x+1)
@@ -99,8 +119,7 @@ theorem need_le_fitRow (h : Bool) (k x y z a c d : Nat) (hk : k < q+1) (hx : x <
       (if d < rangeSize z then cell q D p value h k x y z a c d else 0) := by
     rw [if_pos hd]
     exact Nat.le_refl _
-  have s1 := le_maxTo (fun z => if d < rangeSize z then cell q D p value h k x y z a c d else 0)
-    z (q-k-x-y+1) hz
+  have s1 := ite_le_mZ q D p value h k x y z a c d hz
   have s2 : mZ q D p value h k x y a c d ≤
       (if c < rangeSize y then mZ q D p value h k x y a c d else 0) := le_ite_of _ hc _
   have s3 := le_maxTo (fun y => if c < rangeSize y then mZ q D p value h k x y a c d else 0)
