@@ -9,7 +9,6 @@ open Reentry.Partial Reentry.Partial.Flex Paired
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 open Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
 open Reuse WideFinal
-open _root_.Uniform2754.LightCost (sumTo)
 noncomputable section
 set_option maxHeartbeats 2800000
 
@@ -27,7 +26,7 @@ def lowFees (q : ℕ) (G : GroupCache) (c : ℕ) : FeeTable :=
 def tailFees (q : ℕ) (G : GroupCache) : RankTailTable :=
   fun d m b s p y D =>
     sparseHigh (G d m b (laneLimit q (s+p))) q b s D
-      (fun v => sumTo (fun j => directRank (2^500) s v p y (6+j)) (s+p+1-6))
+      (fun v => _root_.Uniform2754.LightCost.sumTo (fun j => directRank (2^500) s v p y (6+j)) (s+p+1-6))
 
 theorem cache_fees (R q : ℕ) (inc : Bool) (G : GroupCache) (ok : CacheBound q inc G) :
     FeeTableBound R q inc (rankFeeTable R q (lowFees q G) (tailFees q G)) := by
@@ -42,7 +41,7 @@ theorem cache_fees (R q : ℕ) (inc : Bool) (G : GroupCache) (ok : CacheBound q 
 
 def indexedFee (R q : ℕ) (G : GroupCache) (d : Fin 4) (b s k p y D gap : ℕ) :=
   let m := LightMaskList.maskOf k
-  let v := sumTo (fun c => lowFees q G c d m b s p y D gap) (min 6 (s+p+1)) +
+  let v := _root_.Uniform2754.LightCost.sumTo (fun c => lowFees q G c d m b s p y D gap) (min 6 (s+p+1)) +
     tailFees q G d m b s p y D
   v * R + if v = 0 then 0 else feeDen q
 
@@ -76,7 +75,7 @@ structure Valid (F : FeeArrays) (q : ℕ) (d : Fin 4) (m : Mask) (r b s p y D : 
     F.sleep c n k j = sleepy (bare c) n k j
 
 def dot (F : FeeArrays) (j a : ℕ) (w : ℕ → ℕ) :=
-  sumTo (fun v => lanePay (w v) (fun _ => F.group v j a)) 16
+  _root_.Uniform2754.LightCost.sumTo (fun v => lanePay (w v) (fun _ => F.group v j a)) 16
 
 variable {F : FeeArrays} {q : ℕ} {d : Fin 4} {m : Mask} {r b s p y D : ℕ}
 
@@ -109,11 +108,11 @@ theorem beyond (q : ℕ) (d : Fin 4) (m : Mask) (r b lim D j a : ℕ)
 /-- All ranks at least six have the same sleep factor. Only
 column zero contributes. The rank sum is independent of a. -/
 def tail (F : FeeArrays) (s p v : ℕ) :=
-  sumTo (fun j => F.rank v (6+j)) (s+p+1-6)
+  _root_.Uniform2754.LightCost.sumTo (fun j => F.rank v (6+j)) (s+p+1-6)
 
 def high (F : FeeArrays) (q b s p D : ℕ) :=
   if s+p < 6 then 0 else
-    sumTo (fun a => F.dot 0 a (F.tail s p) * (D.factorial * (q-s-b).descFactorial a) *
+    _root_.Uniform2754.LightCost.sumTo (fun a => F.dot 0 a (F.tail s p) * (D.factorial * (q-s-b).descFactorial a) *
       (denominator 0 * 2048^(4*q-(D+a)))) (q-s-b+1)
 
 theorem Valid.tail_eq (ok : F.Valid q d m r b s p y D) (v : ℕ) (hv : v < 16) :
