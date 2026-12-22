@@ -10237,6 +10237,7 @@ globs = [
   "Uniform2754LightDotOnly",
   "Uniform2754LightDotRun22",
   "Uniform2754LightDotSlices",
+  "Uniform2754LightDotTail",
   "Uniform2754LightDotWindows",
   "Uniform2754LightEmptyTerminal",
   "Uniform2754LightEndBands",
