@@ -6225,6 +6225,7 @@ globs = [
   "Uniform2754CompleteAuxiliary",
   "Uniform2754CompleteCarrier",
   "Uniform2754CompleteCut",
+  "Uniform2754CompleteForced",
   "Uniform2754CompleteInvoice",
   "Uniform2754CompleteOrdered",
   "Uniform2754CompletePins",
