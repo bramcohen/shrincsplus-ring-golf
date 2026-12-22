@@ -17,9 +17,11 @@ def pairedPass (u b q : ℕ) (T W : WeightTable) (w : Window) :=
         let a := T (firstZero w) n e
         if a = 0 then 0 else a * W (weightKey q n w) n e) (n+1)) (q-w.k-w.x+1)
 
-theorem pairedPass_eq {u b q : ℕ} {p : Menu} {i j : Bool} {T W : WeightTable}
+theorem pairedPass_of_live {u b q : ℕ} {p : Menu} {i j : Bool} {T W : WeightTable}
     (arr : ∀ k ≤ q, arrivalSlice u b q T k = true)
-    (weights : WeightValid u b q p i j W) (w : Window) (hw : domain q w) :
+    (w : Window) (hw : domain q w)
+    (live : ∀ n ≤ q-w.k-w.x, ∀ e ≤ n, T (firstZero w) n e ≠ 0 →
+      W (weightKey q n w) n e = laneWeight u b q p i j w n e) :
     pairedPass u b q T W w = sparsePass u b q p i j w := by
   rw [← tablePass_of_slices u b q T arr p i j w hw]
   rw [pairedPass, tablePass, lightSumTo_eq, lightSumTo_eq]
@@ -34,13 +36,20 @@ theorem pairedPass_eq {u b q : ℕ} {p : Menu} {i j : Bool} {T W : WeightTable}
   change (if T (firstZero w) n e = 0 then 0 else
     T (firstZero w) n e * W (weightKey q n w) n e) =
       T (firstZero w) n ((e+(q+1)*(n-e))%(q+1)) * laneWeight u b q p i j w n e
-  rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (show e < q+1 by omega),
-    weights.read w hw n e hn' he']
+  rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (show e < q+1 by omega)]
   split
   · rename_i z
     rw [z, zero_mul]
-  · rfl
+  · rename_i nz
+    rw [live n hn' e he' nz]
 
+theorem pairedPass_eq {u b q : ℕ} {p : Menu} {i j : Bool} {T W : WeightTable}
+    (arr : ∀ k ≤ q, arrivalSlice u b q T k = true)
+    (weights : WeightValid u b q p i j W) (w : Window) (hw : domain q w) :
+    pairedPass u b q T W w = sparsePass u b q p i j w := by
+  exact pairedPass_of_live arr w hw (fun n hn e he _ => weights.read w hw n e hn he)
+
+#print axioms pairedPass_of_live
 #print axioms pairedPass_eq
 end FitMenu
 end
