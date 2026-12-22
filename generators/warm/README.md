@@ -67,10 +67,17 @@ checks the weighted rows of Book16B7 once. All three widths and all five
 later stages reuse that matrix.
 
 Each of the six stages checks the proposed fee table against packed
-diagonal samples. It sums the two arms of the clipped fee words to
+diagonal samples. The diagonal holds at most 110 samples of 256
+bits each. Consecutive pairs share a shift, and bands omit only
+suffixes proved zero. An oversized sample forces the word to at least
+2^28160, so the size test and the dot products share the same packing.
+After the root stage, the previous gross check certifies the packed
+digit cutoff used to compute the next age sums.
+
+Each stage sums the two arms of the clipped fee words to
 verify gross amounts directly on the checked portion of the cache.
-It then checks all debt entries against the two
-packed projections. One module per width and load checks all six stages
+It then checks all debt entries against the two packed projections.
+One module per width and load checks all six stages
 and exports the original state and debt equalities. Three import-only
 modules preserve the load-10 light sweep's stage-five imports. Load 8
 keeps its original direct verification.

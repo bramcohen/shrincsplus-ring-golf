@@ -179,8 +179,8 @@ def wild{n+1} := warmSpent% {q+1} invoice{n}
 def bill{n} := pin s {n} w{n} r{n} d{n} kept{n} low{n}
 def d{n+1} := cache bill{n} s.q wild{n+1}
 """)
-        old = "cached0" if n == 0 else f"r{n-1}"
-        link = "Or.inl rfl" if n == 0 else "Or.inr rfl"
+        old = "cached0" if n == 0 else prev
+        link = "Or.inl rfl" if n == 0 else f"ready_of_gross (s := s) grossAt{n-1}"
         proof = checkRows(stage, q, n, 3 if q <= 21 else 2, old)
         stage.append(
             f"""theorem rows{n} : (List.range (s.q+1)).all (quickPart s {n} w{n} cached{n} {old}) = true := {proof}

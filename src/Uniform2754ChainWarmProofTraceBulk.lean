@@ -6,26 +6,45 @@ set_option maxHeartbeats 3000000
 set_option maxRecDepth 12000
 set_option exponentiation.threshold 65536
 
-def validSamples (V : Samples) : Samples := fun k i g F G m =>
-  if G ≤ g then V k i g F G m else 0
-
-theorem valid_entries (V : Samples) (l i g F G : Nat) (hg : G ≤ g) :
-    entries (validSamples V) l i g F G = entries V l i g F G := by
-  funext n t
+/-- Each dot product reads only samples from the verified part of the cache. -/
+theorem valid_dot (s : Setup) (n : Nat) (w : Occupancy) (r : Bank) (a b : Nat)
+    (h : Ready s n w r) (hw : w = s.state n) (l i g F G : Nat) (hg : G ≤ g) (hq : l+i+g ≤ s.q)
+    (A : Sheet) :
+    dot l (entries (together s n w r a b) l i g F G) A =
+    dot l (entries (Sparse.sample w s.q a b) l i g F G) A := by
+  rw [←shortSample_eq s n _ _ w hw]
+  unfold dot
+  apply Bulk.acc_congr; intro j hj
+  apply Bulk.acc_congr; intro t ht
+  apply congrArg (fun x => x * A j t)
   unfold entries
-  have h (j : Nat) (hj : j ≤ min t 1+1) :
-      accumulate (feed (validSamples V) l i g F G n t) j =
-        accumulate (feed V l i g F G n t) j := by
-    induction j with
-    | zero => rfl
-    | succ j ih =>
-      rw [accumulate,accumulate,ih (by omega)]
-      simp only [feed,validSamples,if_pos (show G+j ≤ g+t by omega)]
-  exact h _ (by omega)
+  apply Bulk.acc_congr; intro H hH
+  unfold feed
+  split
+  · rfl
+  rw [together_eq _ _ _ _ _ _ h _ _ _ _ _ _ (by omega) (by omega)]
 
-def cheap (V : Samples) (r i F : Nat) :=
+theorem valid_sparse (s : Setup) (n : Nat) (w : Occupancy) (r : Bank) (a b : Nat)
+    (hw : w = s.state n) : Bulk.SparseAt n (together s n w r a b) := by
+  intro k i g F G m h
+  unfold together
+  split
+  next he =>
+    subst n
+    have z := ageZero (support s 0 i g (by simp [gone]; omega)) s.q a b large k 0 F G
+    simp only [Nat.add_zero] at z
+    simp only [shortSample,hw,shortFold_eq s 0,Flow.memo_eq,z,Bits.part,
+      Nat.zero_shiftRight,Nat.zero_mod,Nat.zero_add,divzero]
+  next he =>
+    have hz : (0 < n ∧ 9 < k+i) ∨ (1 < n ∧ 9 < g) := by omega
+    simp only [windowSample,window,Flow.atNat_eq,if_pos hz,extract,Bulk.digitAt,Bits.part,
+      Nat.zero_shiftRight,Nat.zero_mod]
+    change (0+(a^(s.q-(k+i+g))-1))/a^(s.q-(k+i+g)) = 0
+    rw [Nat.zero_add,divzero]
+
+def cheap (n : Nat) (V : Samples) (r i F : Nat) :=
   Bulk.atIndex r fun r => Bulk.atIndex i fun i => Bulk.atIndex F fun F =>
-    Bulk.small V r i F
+    Bulk.small n V r i F
 
 def checkBound (A : Cube) (l g G : Nat) :=
   Bulk.atIndex l fun l => Bulk.atIndex g fun g => Bulk.atIndex G fun G =>
@@ -35,14 +54,14 @@ def quick (s : Setup) (n : Nat) (w : Occupancy) (cached old : Bank) (l i g F G :
   if gone n i g || decide (9<l ∨ g<G) then cell s n w cached l i g F G else
   let a := (Setup.age s.u n).1
   let b := (Setup.age s.u n).2
-  let V := validSamples (together s n w old a b)
+  let V := together s n w old a b
   (decide (0 < n ∧ s.q ≤ 28 ∧ a ≤ 2048 ∧ b ≤ 2048) ||
     decide (Sparse.fold w s.q a b 1 l i g F G < large)) &&
-    cheap V (l+g) i F && checkBound (bounds (s.stage n)) l g G &&
-      (Packet.fee l (Bulk.quote V (pairs (s.stage n)) l i g F G) == cached l i g F G)
+    cheap n V (l+g) i F && checkBound (bounds (s.stage n)) l g G &&
+      (Packet.fee l (Bulk.quote n V (pairs (s.stage n)) l i g F G) == cached l i g F G)
 
 theorem quick_ok {s : Setup} {n : Nat} {w : Occupancy} {cached old : Bank} {l i g F G : Nat}
-    (hw : w = s.state n) (ho : n = 0 ∨ w = clip s.late old) (h : quick s n w cached old l i g F G = true) : cell s n w cached l i g F G = true := by
+    (hw : w = s.state n) (ho : Ready s n w old) (hq : l+i+g ≤ s.q) (h : quick s n w cached old l i g F G = true) : cell s n w cached l i g F G = true := by
   unfold quick at h
   split at h
   · exact h
@@ -50,11 +69,11 @@ theorem quick_ok {s : Setup} {n : Nat} {w : Occupancy} {cached old : Bank} {l i 
     simp only [Bool.or_eq_true,decide_eq_true_eq,not_or] at e
     simp only [Bool.and_eq_true,cheap,checkBound,Bulk.atIndex_eq] at h
     have hl : l ≤ 9 := by omega
-    rw [together_eq _ _ _ _ _ _ ho,shortSample_eq s n _ _ w hw] at h
-    have bound := Bulk.enough _ _ l i g F G hl h.1.1.2 h.1.2
+    have hv := valid_sparse s n w old (Setup.age s.u n).1 (Setup.age s.u n).2 hw
+    have bound := Bulk.enough n _ _ l i g F G hl hv h.1.1.2 h.1.2
     have hg : G ≤ g := by omega
-    rw [Bulk.quote_eq _ _ l i g F G hl h.1.1.2,valid_entries _ _ _ _ _ _ hg] at h
-    rw [valid_entries _ _ _ _ _ _ hg] at bound
+    rw [Bulk.quote_eq n _ _ l i g F G hl hv h.1.1.2,valid_dot s n w old _ _ ho hw l i g F G hg hq] at h
+    rw [valid_dot s n w old _ _ ho hw l i g F G hg hq] at bound
     simp only [cell,if_neg e.1,h.1.1.1,Bool.true_and,Sparse.dot_eq,
       decide_eq_true bound,h.2,Bool.or_true]
 
@@ -67,7 +86,7 @@ def quickPart (s : Setup) (n : Nat) (w : Occupancy) (cached old : Bank) (r : Nat
 
 theorem quick_advance {s : Setup} {n : Nat} {w : Occupancy} {debt : Nat → Nat} {cached old : Bank}
     (h : Saved s n w debt) (hq : 9 ≤ s.q)
-    (ho : n = 0 ∨ w = clip s.late old)
+    (ho : Ready s n w old)
     (ok : (List.range (s.q+1)).all (quickPart s n w cached old) = true) :
     let r := patch s.q (s.rank n w) cached
     Saved s (n+1) (clip s.late r) (nextLoss s n w r debt) := by
@@ -76,7 +95,7 @@ theorem quick_advance {s : Setup} {n : Nat} {w : Occupancy} {debt : Nat → Nat}
   intro l hl i hi g hg F hF G hG
   have z := ok (l+g) (by omega) i (by omega) F hF l (by omega) G (by omega)
   rw [Nat.add_sub_cancel_left] at z
-  exact quick_ok h.seen ho z
+  exact quick_ok h.seen ho (by omega) z
 
 #print axioms quick_advance
 end WarmCore.Intake.Light.Stream
