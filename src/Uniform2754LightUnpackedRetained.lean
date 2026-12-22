@@ -18,7 +18,6 @@ open PhysicalSum.ChainRim.PackedRow
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid)
 open PhysicalSum.ChainRim.Temperature (Current)
-open Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical (batchedTargets)
 
 namespace FittedLoad
 
@@ -39,16 +38,19 @@ theorem Unpacked.joined_le {A : FittedLoad} {t : Fin 28} (ok : A.Unpacked t) (lo
   · intro i m hm
     exact FitMenu.step i _ _ _ m hm (ok.bases i (m+1) hm)
 
-theorem retained_unpacked (now : Current) {K : GridInvoice.WidthPolicy} {Y : GridInvoice.Values}
+def pooledCeiling (A : Fin 28 → FittedLoad) : ℕ :=
+  ∑ t : Fin 28, if 2 ≤ t.val then ((A t).inputs t).ceiling t else 0
+
+theorem retained_unpacked {budget : ℚ} (now : Current) {K : GridInvoice.WidthPolicy} {Y : GridInvoice.Values}
     (good : GridInvoice.Accepted grid K Y) (A : Fin 28 → FittedLoad)
     (ok : ∀ t : Fin 28, 2 ≤ t.val → (A t).Unpacked t)
     (room : GridInvoice.charge grid K Y +
-      (TicketInputs.pooled (fun t => (A t).inputs t) : ℚ) / 10^9 ≤
-      batchedTargets.warm + batchedTargets.terminal) :
-    (∑ i : Fin 26, retainedAt i) ≤ batchedTargets.warm + batchedTargets.terminal + 123/1000 := by
+      (pooledCeiling A : ℚ) / 10^9 ≤
+      budget) :
+    (∑ i : Fin 26, retainedAt i) ≤ budget + 123/1000 := by
   have total : (∑ t, joined t) ≤
-      (TicketInputs.pooled (fun t => (A t).inputs t) : ℚ) / 10^9 := by
-    unfold TicketInputs.pooled
+      (pooledCeiling A : ℚ) / 10^9 := by
+    unfold pooledCeiling
     rw [Nat.cast_sum, Finset.sum_div]
     refine sum_le_sum fun t _ => ?_
     by_cases lo : 2 ≤ t.val
