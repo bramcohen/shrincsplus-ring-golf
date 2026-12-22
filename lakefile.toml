@@ -9704,6 +9704,7 @@ globs = [
   "Uniform2754LightBackwardScaled",
   "Uniform2754LightBankLoad",
   "Uniform2754LightBareStrip",
+  "Uniform2754LightBaseChord",
   "Uniform2754LightBatchedRetained",
   "Uniform2754LightBroad",
   "Uniform2754LightBroadMatrix",
