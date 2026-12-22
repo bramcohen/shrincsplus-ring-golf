@@ -71,3 +71,19 @@ filtered sum to three possible routes. When the return floor is zero the
 left and all-depth-one routes each average two forced tickets. The right
 route needs only the unmodified ticket. At floor one only the all-depth-one
 route remains. At larger floors the class is empty.
+
+## Relative positions
+
+`relative` (namespace `Uniform2754.OrderedStart.Pivot`)
+sums one owner's mass over all candidate target sites. Choosing an owner
+of largest excess gives an upper bound of one plus a sum over subsets
+of size at least two. Each summand is the product of excesses divided
+by their maximum, with zero contribution when all excesses vanish.
+
+`shifted` in `Uniform2754OrderedStartShift` uses a permutation of sites
+per owner. For a gap D and last marked depth l ≤ D the cap is
+2^(-min(D-l,11)), so the excess at D = 10 is 2^l - 1.
+`total` in `Uniform2754OrderedStartCount` sums the factor over h-subsets
+of q owners. A fixed r-subset occurs choose(q-r,h-r) times if r ≤ h
+and zero times otherwise. The distribution hypotheses and the link
+to the suffix event remain separate obligations.
