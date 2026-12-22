@@ -1,3 +1,4 @@
+import Uniform2754LightDotSlices
 import Uniform2754LightTicketBudget
 
 /-! UNTESTED. The largest admissible digit is the minimum of three
@@ -43,6 +44,25 @@ theorem valid_limit_iff (A : TicketInputs) (t : Fin 28) (cuts : Thresholds) :
       (Nat.mul_le_mul_right _ ((A.price_iff _ Z).1 ok.price h w hw))
   · exact fun ok => ⟨_, ok⟩
 
+/-- Share the source across widths and compare before division. -/
+def terminalWindow (q : ℕ) (r : Fin 3 → ℕ → Menu) (Z : Bool → Window → ℕ)
+    (h : Bool) (w : Window) : Bool :=
+  let price := fun i => P q (r i 0) h true w
+  decide (Z h w * H q ≤ 4000 * 2^144 * min (price 0) (min (price 1) (price 2)))
+
+theorem terminal_of_windows (q : ℕ) (r : Fin 3 → ℕ → Menu) (Z : Bool → Window → ℕ)
+    (checks : ∀ h, ∀ k ≤ q, windowSlice q k (terminalWindow q r Z h) = true) :
+    ∀ i, TerminalPrice q (r i 0) Z := by
+  intro i h w hw
+  have check := windowSlice_sound (checks h) w hw
+  simp only [terminalWindow, decide_eq_true_eq] at check
+  refine check.trans (Nat.mul_le_mul_left _ ?_)
+  fin_cases i
+  · exact min_le_left _ _
+  · exact (min_le_right _ _).trans (min_le_left _ _)
+  · exact (min_le_right _ _).trans (min_le_right _ _)
+
+#print axioms terminal_of_windows
 #print axioms price_iff
 #print axioms valid_limit_iff
 end TicketInputs
