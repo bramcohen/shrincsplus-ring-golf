@@ -34,7 +34,7 @@ theorem joined_pooled (A : Fin 28 → TicketInputs)
   · obtain ⟨cuts, Z, valid⟩ := ok t lo
     rw [if_pos lo]
     exact joined_le lo valid
-  · rw [if_neg lo, joined_small t (by omega), Nat.cast_zero, zero_div, le_refl]
+  · simp only [if_neg lo, joined_small t (by omega), Nat.cast_zero, zero_div, le_refl]
 
 theorem batched_retained (now : Current) {K : GridInvoice.WidthPolicy} {Y : GridInvoice.Values}
     (good : GridInvoice.Accepted grid K Y) (A : Fin 28 → TicketInputs)
