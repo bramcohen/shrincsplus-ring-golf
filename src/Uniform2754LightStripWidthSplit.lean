@@ -1,3 +1,4 @@
+import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.FinCases
 import Uniform2754LightFitsRow
 
