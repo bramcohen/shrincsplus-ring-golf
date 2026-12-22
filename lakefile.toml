@@ -9597,6 +9597,7 @@ globs = [
   "Uniform2754LatePrefixWindows",
   "Uniform2754LatePrefixWork",
   "Uniform2754LateProductArray",
+  "Uniform2754LateProductBanks",
   "Uniform2754LateProductCache",
   "Uniform2754LateProductData",
   "Uniform2754LateProductDigits",
