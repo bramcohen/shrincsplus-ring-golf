@@ -10785,6 +10785,7 @@ globs = [
   "Uniform2754LightTariffTable",
   "Uniform2754LightTariffTranspose",
   "Uniform2754LightTariffTriangle",
+  "Uniform2754LightTenAge",
   "Uniform2754LightTenStripes",
   "Uniform2754LightTerminalLimit",
   "Uniform2754LightTerminalSeven",
