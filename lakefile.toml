@@ -11535,6 +11535,7 @@ globs = [
   "Uniform2754LightWarmSplit",
   "Uniform2754LightWarmTails",
   "Uniform2754LightWarmTerminal",
+  "Uniform2754LightWarmTestJoin",
   "Uniform2754LightWarmTests16",
   "Uniform2754LightWarmTests32",
   "Uniform2754LightWarmTests64",
