@@ -23,14 +23,14 @@ theorem firstSource_of_fees (q : ℕ) (hq : q ≤ 28) (L : Window → ℕ) (F : 
   firstSource_of_tables q L (fun i w => feeRowTable F i q false true w)
     (fun i w _ => feeRowTable_bound i q false true w hq F ok) win
 
-theorem terminalSource_of_fees (q : ℕ) (hq : q ≤ 28) (L : Bool → Window → ℕ) (F : FeeTable)
-    (ok : ∀ h, FeeTableBound gridUnit q h F)
+theorem terminalSource_of_fees (q : ℕ) (hq : q ≤ 28) (L : Bool → Window → ℕ) (F : Bool → FeeTable)
+    (ok : ∀ h, FeeTableBound gridUnit q h (F h))
     (win : windowsAll q (fun w => decide (∀ (i : Fin 3) (h : Bool),
-      2^144 * tableLoop i q w (feeRowTable F i q h false w) ≤
+      2^144 * tableLoop i q w (feeRowTable (F h) i q h false w) ≤
         (L h w / 3999) * vDen gridUnit q w (q-w.k-w.x) 0)) = true) :
     TerminalSource q L :=
-  terminalSource_of_tables q L (fun i h w => feeRowTable F i q h false w)
-    (fun i h w _ => feeRowTable_bound i q h false w hq F (ok h)) win
+  terminalSource_of_tables q L (fun i h w => feeRowTable (F h) i q h false w)
+    (fun i h w _ => feeRowTable_bound i q h false w hq (F h) (ok h)) win
 
 #print axioms firstSource_of_fees
 #print axioms terminalSource_of_fees
