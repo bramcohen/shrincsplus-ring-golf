@@ -10099,6 +10099,7 @@ globs = [
   "Uniform2754LightActiveBills",
   "Uniform2754LightArrivalCaps",
   "Uniform2754LightArrivalExpansion",
+  "Uniform2754LightArrivalInvoice",
   "Uniform2754LightArrivalPair",
   "Uniform2754LightArrivalReuse",
   "Uniform2754LightArrivalRoot",
