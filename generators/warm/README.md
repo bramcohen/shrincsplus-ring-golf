@@ -34,3 +34,15 @@ the connection to the width basis are checked in Lean.
 The menu command also generates SixMenus and SevenMenus. Both use the
 tight scaling of the fresh term. Load 7 only includes front degrees
 that fit alongside the incoming count, as required by its menu check.
+
+Generate the checks for the two small-load witnesses using
+
+```sh
+python3 -B generators/Uniform2754WarmSmall.py .build/warm
+(cd .build/warm && shasum -a 256 -c ../../generators/warm/SMALL.sha256)
+```
+
+This emits both wide schedules, front and rear checks, mask-price checks,
+cash equations and the final loads. The Lean modules compute the frozen
+invoices from each mask's cost function. The last two checks compare
+the resulting prices with the proposed load ceilings.

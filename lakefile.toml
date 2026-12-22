@@ -5378,6 +5378,7 @@ globs = [
   "Uniform2754ChainSupportRows",
   "Uniform2754ChainTerminal",
   "Uniform2754ChainWarmProof",
+  "Uniform2754ChainWarmProofAfterEleven",
   "Uniform2754ChainWarmProofAfterFour",
   "Uniform2754ChainWarmProofAfterNine",
   "Uniform2754ChainWarmProofBatch",
