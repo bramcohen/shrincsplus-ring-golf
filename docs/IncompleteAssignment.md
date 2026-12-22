@@ -1037,6 +1037,8 @@ sum of rewards over all modes for any price and continuation.
 
 [D1SevenLimit](../src/Uniform2754IncompleteD1SevenLimit.lean) proves that at most four further lanes can be drawn. [D1SevenBook](../src/Uniform2754IncompleteD1SevenBook.lean) specifies five coefficients per center for the idle and waiting states and a further five for marked centers of size at most three. [D1SevenRatio](../src/Uniform2754IncompleteD1SevenRatio.lean) cancels the ordered draw factor against the incoming factorial, leaving a single factorial for the requested final count.
 
+[D1SevenRead](../src/Uniform2754IncompleteD1SevenRead.lean) and [D1SevenWait](../src/Uniform2754IncompleteD1SevenWait.lean) convert idle and pending seed payments to table entries. [D1SevenCollect](../src/Uniform2754IncompleteD1SevenCollect.lean) brings the sums to the common denominator 2^470 times the remaining factorial and 28! at load 28. [D1SevenAnchor](../src/Uniform2754IncompleteD1SevenAnchor.lean) proves that a table satisfying `SevenReady` gives an upper price for every eligible final class at load 28 and date seven, with one ceiling after summation.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
