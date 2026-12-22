@@ -11477,6 +11477,8 @@ globs = [
   "Uniform2754LightTraceLateCap",
   "Uniform2754LightTraceOne",
   "Uniform2754LightTraceOneWild",
+  "Uniform2754LightTracePrefixLast",
+  "Uniform2754LightTracePrefixMid",
   "Uniform2754LightTraceQ10All",
   "Uniform2754LightTraceQ11All",
   "Uniform2754LightTraceQ12All",
