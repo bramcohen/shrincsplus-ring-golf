@@ -1000,6 +1000,16 @@ evaluation with `jumpMatrix`.
 this list covers the anchor plan and proves the starting bound
 `plannedStart` for dates 4 through 27.
 
+[D1SeedShift](../src/Uniform2754IncompleteD1SeedShift.lean) scales the
+packed seed rows to a common thinning denominator of `2^28`.
+[D1SeedThin](../src/Uniform2754IncompleteD1SeedThin.lean) applies the
+all-center transform to positive centers, and
+[D1SeedSplit](../src/Uniform2754IncompleteD1SeedSplit.lean) separates
+full survival for cohorts of size at most three.
+[D1SeedIdle](../src/Uniform2754IncompleteD1SeedIdle.lean) and
+[D1SeedIdleSum](../src/Uniform2754IncompleteD1SeedIdleSum.lean) recover
+the exact idle term at date four for rows ending at dates 5 through 7.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
