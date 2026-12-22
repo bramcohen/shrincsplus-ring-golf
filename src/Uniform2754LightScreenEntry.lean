@@ -20,7 +20,7 @@ noncomputable section
 set_option maxHeartbeats 400000
 set_option maxRecDepth 3600
 
-variable (a : Player) (Q : Nat) (loss : Pay D) {D : Finset Query}
+variable {D : Finset Query} (a : Player) (Q : Nat) (loss : Pay D)
 
 /-- UNTESTED. No recorded entry: the expense is zero. -/
 theorem expenseAt_none (z : Seed D) (h : (Sites → Ans) → Ans → Hash) (tp : Coins) :
