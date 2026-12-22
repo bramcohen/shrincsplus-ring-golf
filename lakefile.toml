@@ -9322,6 +9322,7 @@ globs = [
   "Uniform2754OrderedGapScatter",
   "Uniform2754OrderedGapSeed",
   "Uniform2754OrderedGapSeedEq",
+  "Uniform2754OrderedGapSeedLite",
   "Uniform2754OrderedGapShortLite",
   "Uniform2754OrderedGapShortSigned",
   "Uniform2754OrderedGapShortTerminal",
