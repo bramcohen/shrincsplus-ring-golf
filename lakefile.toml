@@ -10394,6 +10394,7 @@ globs = [
   "Uniform2754LightPooledTicket",
   "Uniform2754LightPositiveBatch",
   "Uniform2754LightPositiveBridge",
+  "Uniform2754LightPositiveSound",
   "Uniform2754LightPositiveTen",
   "Uniform2754LightPrefixDigits",
   "Uniform2754LightPrefixSum",
