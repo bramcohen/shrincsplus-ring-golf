@@ -10219,6 +10219,7 @@ globs = [
   "Uniform2754LightEvalCached",
   "Uniform2754LightEvalTariff",
   "Uniform2754LightExactHits",
+  "Uniform2754LightExactSources",
   "Uniform2754LightFactorSums",
   "Uniform2754LightFactoredStage",
   "Uniform2754LightFastWords",
