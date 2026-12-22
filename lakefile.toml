@@ -6230,6 +6230,7 @@ globs = [
   "Uniform2754CompleteBlendRead",
   "Uniform2754CompleteBridge",
   "Uniform2754CompleteCarrier",
+  "Uniform2754CompleteCarrierTable",
   "Uniform2754CompleteCensus",
   "Uniform2754CompleteCharge",
   "Uniform2754CompleteCost",
