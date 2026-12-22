@@ -20,7 +20,8 @@ def TraceRows.ofSeven {z : Setup} (w0 w1 w2 w3 w4 w5 w6 : Occupancy)
   valid := by
     intro j
     obtain ⟨j, hj⟩ := j
-    interval_cases j
+    have e : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 := by omega
+    rcases e with rfl | rfl | rfl | rfl | rfl | rfl | rfl
     · exact h0
     · exact h1
     · exact h2
