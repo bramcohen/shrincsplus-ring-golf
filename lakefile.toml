@@ -10430,6 +10430,7 @@ globs = [
   "Uniform2754LightThreeExactTag",
   "Uniform2754LightThreeFive",
   "Uniform2754LightThreeGroupedBill",
+  "Uniform2754LightThreeLocalBudget",
   "Uniform2754LightThreeReducedTotal",
   "Uniform2754LightThreeRestart",
   "Uniform2754LightThreeRows",
