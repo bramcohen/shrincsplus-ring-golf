@@ -10298,6 +10298,7 @@ globs = [
   "Uniform2754LightPairedCaps",
   "Uniform2754LightPairedRoot",
   "Uniform2754LightPairedTail",
+  "Uniform2754LightPairedTile",
   "Uniform2754LightPartialWords",
   "Uniform2754LightPilotBasics",
   "Uniform2754LightPlanBills",
