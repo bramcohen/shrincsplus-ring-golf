@@ -99,3 +99,16 @@ Both ledgers use the maximum of the four starting costs and seven
 successive fallback steps, rounding each result up to a multiple of
 2^(-360). The first five steps share their prices across widths.
 The load-4 rate module packs prices at scale 2^500 into 512-bit limbs.
+
+## Rank catalogue modules
+
+```sh
+python3 -B generators/Uniform2754ChainRimHistGen.py .build/warm
+(cd .build/warm && shasum -a 256 -c ../../generators/warm/Hist.sha256)
+```
+
+This writes the two top catalogues and the 36 groups of slots imported by
+the nine existing `Uniform2754ChainRimHistU*` index modules. The histogram
+and book generators share the rank calculation from `src/Alias29Alphabet.lean`.
+The emitted Lean proofs check the original sequence in slices of up to
+80 entries and verify the packed frequency counts separately.
