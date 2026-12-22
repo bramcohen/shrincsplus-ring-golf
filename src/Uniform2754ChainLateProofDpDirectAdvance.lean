@@ -53,7 +53,7 @@ theorem step (C : Switches) (hu : Width u) (hn : n ≤ N)
     Checks (pad (advance T v s u b n refs.page C) extra)
       (spare (nextSheet u b n bits B C (boosted S)) extra) := by
   apply padOK
-  exact advanceOK T v s u b n refs.page C hu hn a d rates
+  exact advanceOK T v s u b n refs.page C hu hn a d (S := boosted S) rates
     (verifiedOK h.left h.right ok w) bits
 
 #print axioms step
