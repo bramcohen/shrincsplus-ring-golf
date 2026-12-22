@@ -294,3 +294,11 @@ helpers by any finite cover of such rows. Each row pays its prefix
 count and the sum of the joint opening fees over the initial live flags.
 The target tapes come from actual tickets in the target predicate.
 Exposure ensures that changing the last two turns preserves eligibility.
+
+## Grouping by occupied set
+
+`Seeds.exactSet` shows that the sum of table entries for one prescribed
+set of occupied lanes depends only on its cardinality. It is exactly
+`CarrierEncode.degreeRate` at that degree. `PhysicalRow.bySet` uses
+this to sum over the live flags and replace each active reserve by
+`2^46`. The other lanes contribute their actual seed counts.
