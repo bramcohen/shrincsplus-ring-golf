@@ -39,5 +39,49 @@ theorem ticketRoot_eq (u q : ℕ) (p : Menu) :
 
 #print axioms ticketPrice_eq
 #print axioms ticketRoot_eq
+
+open Contacts Cover Batch
+open PhysicalSum.ChainRim.Duty.LatePair.Joint
+open Bands.Cohorts.ChainRim.Adjusted.Tight
+open Forward
+open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
+
+/-- Check one ticket independently. The root needs no prefix column. -/
+def ticketCharge (u q : ℕ) (L : Window → ℕ) (p : ℕ → Menu)
+    (x : ℕ → ℕ × ℕ) (ordinary : ℕ → Window → ℕ) (wild : ℕ → ℕ → ℕ) (a : ℕ) : Bool :=
+  if a = 0 then
+    decide (prefixAmount q (ordinary 6) (wild 6) L * (x 0).2 ≤ (x 0).1 * 2^(192+144))
+  else if a = 7 then
+    decide (ticketRoot u q (p 6) * (x 7).2 ≤ (x 7).1 * (u^q * advanceUnit u 0 q (H q)))
+  else
+    decide (prefixAmount q (ordinary (7-a-1)) (wild (7-a-1))
+      (ticketPrice u (7-a) q (p (a-1))) * (x a).2 ≤
+      (x a).1 * (2^192 * advanceUnit u (7-a) q (H q)))
+
+theorem TicketRecords.of_charges (D : Books) (cuts : Thresholds) (t : Fin 28)
+    (ready : Reuse.ready D cuts t) (i : Fin 3) (L : Window → ℕ) (p : ℕ → Menu)
+    (x : ℕ → ℕ × ℕ) (ordinary : ℕ → Window → ℕ) (wild : ℕ → ℕ → ℕ)
+    (prefixes : ∀ j ≤ 6, ∀ k ≤ t.val+1, prefixSlice (t.val+1) k
+      (Reuse.prescribed D (Event.width i) (t.val+1) (cuts i t).1 (cuts i t).2 j)
+      (ordinary j) (wild j) = true)
+    (charges : ∀ a < 8, ticketCharge (Event.width i) (t.val+1) L p x ordinary wild a = true) :
+    TicketRecords D i (t.val+1) (cuts i t).1 (cuts i t).2 L p x := by
+  refine TicketRecords.of_ready D cuts t ready i L p x ordinary wild prefixes ?_ ?_ ?_
+  · have h := charges 0 (by decide)
+    rw [ticketCharge, if_pos rfl, decide_eq_true_eq] at h
+    exact h
+  · intro a ha ha6
+    have h := charges a (by omega)
+    rw [ticketCharge, if_neg (show a ≠ 0 by omega), if_neg (show a ≠ 7 by omega),
+      decide_eq_true_eq, show ticketPrice (Event.width i) (7-a) (t.val+1) (p (a-1)) =
+        recordPrice (Event.width i) (7-a) (t.val+1) (p (a-1)) from
+          funext (ticketPrice_eq _ _ _ _)] at h
+    exact h
+  · have h := charges 7 (by decide)
+    rw [ticketCharge, if_neg (show (7:ℕ) ≠ 0 by decide), if_pos rfl,
+      decide_eq_true_eq, ticketRoot_eq] at h
+    exact h
+
+#print axioms TicketRecords.of_charges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
