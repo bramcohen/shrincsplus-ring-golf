@@ -10622,6 +10622,7 @@ globs = [
   "Uniform2754LightSourceChecks",
   "Uniform2754LightSourceDepth",
   "Uniform2754LightSourceDigit",
+  "Uniform2754LightSourceEither",
   "Uniform2754LightSourceFinal",
   "Uniform2754LightSourcePrices",
   "Uniform2754LightSourceTile",
