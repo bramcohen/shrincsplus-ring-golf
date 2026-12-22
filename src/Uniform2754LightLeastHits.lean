@@ -1,4 +1,4 @@
-import Uniform2754LightRootCapCheck
+import Uniform2754LightExactHits
 import Uniform2754LightSparseFold
 
 /-! UNTESTED. Fit just the queried hit fields. The result is the least accepted hit vector on the 24 active indices. -/
@@ -17,19 +17,18 @@ namespace FitMenu
 
 
 def leastHits (u q : ℕ) (base upper : Menu) (n : ℕ) :=
-  fit q (1000 * advanceUnit u 1 q 1) base
-    (fun h w => 999 * foldedSparse u 1 q upper h true w) (n/4) (4+16*(n%4))
+  liveField (need q (1000 * advanceUnit u 1 q 1) base
+    (fun h w => 999 * foldedSparse u 1 q upper h true w)) q (n/4) (16*(n%4))
+
+theorem leastHits_eq (u q : ℕ) (base upper : Menu) :
+    leastHits u q base upper = exactHits u q base upper := by
+  funext n
+  simp only [leastHits, exactHits, foldedSparse_eq]
 
 theorem checkRootCaps_iff_least (u q : ℕ) (base upper : Menu) (hits : ℕ → ℕ) :
     checkRootCaps u q base upper hits = true ↔
       ∀ n < 24, leastHits u q base upper n ≤ hits n := by
-  simp only [checkRootCaps, List.all_eq_true, List.mem_range]
-  apply forall_congr'
-  intro n
-  apply forall_congr'
-  intro hn
-  rw [checkFieldCap_iff _ _ _ _ (n/4) (16*(n%4)) (hits n) (by omega) (by omega)]
-  simp only [leastHits, foldedSparse_eq]
+  rw [leastHits_eq, checkRootCaps_iff_hits]
 
 theorem leastHits_ok (u q : ℕ) (base upper : Menu) :
     checkRootCaps u q base upper (leastHits u q base upper) = true :=
