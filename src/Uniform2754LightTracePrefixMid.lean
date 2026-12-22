@@ -4,7 +4,6 @@ import Uniform2754LightFitStripSum
 /-! UNTESTED. For `1 < b < 7` `stripCell` reads only `ordinary b x`, `wild b`, `counts b x`, `menu b` and `lanes b`. -/
 namespace Uniform2754.LightNumericBill
 open Uniform2754.LightCost Uniform2754.LightPriceDigits Uniform2754.LightCountBill
-open WarmCore.Intake.Light
 
 /-- UNTESTED. `stripCell` at stages two to six from matching data at `x`. -/
 theorem stripCell_mid_eq (q : Nat) (i : Fin 3) (k : Nat) (d d' : StripInputs) (b x : Nat) (hb : b < 7)
