@@ -12,8 +12,7 @@ noncomputable section
 set_option maxHeartbeats 2800000
 namespace FitMenu
 
-theorem pairedAmount_live {u b q : ℕ} {p : Menu} {T W : WeightTable}
-    (arr : ∀ k ≤ q, arrivalSlice u b q T k = true)
+theorem pairedAmount_partial {u b q : ℕ} {p : Menu} {T W : WeightTable}
     (ordinary : Window → ℕ) (wild : ℕ → ℕ)
     (live : ∀ w, domain q w → w.tx < 2 → w.ty < 2 → ordinary w + wild w.k ≠ 0 →
       ∀ n ≤ q-w.k-w.x, ∀ e ≤ n, T (firstZero w) n e ≠ 0 →
@@ -33,7 +32,24 @@ theorem pairedAmount_live {u b q : ℕ} {p : Menu} {T W : WeightTable}
   have hw : domain q w := ⟨hv, by unfold w; omega, by unfold w; omega,
     by unfold w; omega, hx, hy, hz⟩
   have same := live w hw (Nat.lt_succ_of_le a) (Nat.lt_succ_of_le c) zero
-  rw [pairedPass_of_live arr w hw same, tablePass_of_slices u b q T arr p false false w hw]
+  rw [pairedPass_table w hw same]
+
+theorem pairedAmount_live {u b q : ℕ} {p : Menu} {T W : WeightTable}
+    (arr : ∀ k ≤ q, arrivalSlice u b q T k = true)
+    (ordinary : Window → ℕ) (wild : ℕ → ℕ)
+    (live : ∀ w, domain q w → w.tx < 2 → w.ty < 2 → ordinary w + wild w.k ≠ 0 →
+      ∀ n ≤ q-w.k-w.x, ∀ e ≤ n, T (firstZero w) n e ≠ 0 →
+        W (weightKey q n w) n e = laneWeight u b q p false false w n e) :
+    pairedAmount u b q T W ordinary wild = tableAmount u b q p T ordinary wild := by
+  exact pairedAmount_partial ordinary wild live
+
+theorem MarkedWeights.partialAmount {u b q : ℕ} {p : Menu} {T W : WeightTable}
+    (ok : MarkedWeights u b q p W) (ordinary : Window → ℕ) (wild : ℕ → ℕ) :
+    pairedAmount u b q T W ordinary wild = tableAmount u b q p T ordinary wild :=
+  pairedAmount_partial ordinary wild fun w hw hx hy _ n hn e he _ =>
+    ok.read w hw hx hy n e hn he
+
+#print axioms MarkedWeights.partialAmount
 
 theorem MarkedWeights.amount {u b q : ℕ} {p : Menu} {T W : WeightTable}
     (ok : MarkedWeights u b q p W) (arr : ∀ k ≤ q, arrivalSlice u b q T k = true)
