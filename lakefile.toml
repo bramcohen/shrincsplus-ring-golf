@@ -10888,6 +10888,7 @@ globs = [
   "Uniform2754LightWarmCutBounds",
   "Uniform2754LightWarmCuts",
   "Uniform2754LightWarmPlan",
+  "Uniform2754LightWarmReceipt",
   "Uniform2754LightWarmTerminal",
   "Uniform2754LightWeightKey",
   "Uniform2754LightWeightPass",
