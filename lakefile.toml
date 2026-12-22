@@ -10233,6 +10233,7 @@ globs = [
   "Uniform2754LightDirectSources",
   "Uniform2754LightDirectStrips",
   "Uniform2754LightDirectTerminal",
+  "Uniform2754LightDotCell20",
   "Uniform2754LightDotLast20",
   "Uniform2754LightDotLoop",
   "Uniform2754LightDotOnly",
