@@ -6,7 +6,7 @@ namespace Uniform2754.LateProduct.Fast
 open Alias29.Radix Finset Uniform2754.DirectKernel
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 16000
-set_option exponentiation.threshold 1024
+set_option exponentiation.threshold 4096
 
 theorem sum_digits (f : ℕ → ℕ) (n : ℕ) :
     Raw.digits f n = ∑ i ∈ range n, f i := by
@@ -41,6 +41,26 @@ private theorem as_bundle (A m L : ℕ) (ha : A < 2^(768*(m*L))) :
   simp only [bundle, read_eq, ← Fin.sum_univ_eq_sum_range] at *
   exact h.symm
 
+private theorem prices_eq (X P : ℕ) (C : Bool → ℕ) (j s : ℕ) :
+    prices X P C j s <<< (3072*s) =
+      ∑ t ∈ range 4, lane X P C j (s*4+t) * (2^768)^(s*4+t) := by
+    have div (t : ℕ) (ht : t < 4) : (s*4+t)/4 = s := by omega
+    have rem (t : ℕ) (ht : t < 4) : (s*4+t)%4 = t := by omega
+    have low (t : ℕ) : (s*4+t)%2 = t%2 := by omega
+    have sh (t : ℕ) : (2^768:ℕ)^(s*4+t) = 2^(768*t) * 2^(3072*s) := by
+      rw [← pow_mul, ← pow_add, show 768*(s*4+t) = 768*t+3072*s by omega]
+    have idx (t : ℕ) (h : t < 4) : lane X P C j (s*4+t) =
+        let v := read (C (decide (t ≥ 2))) s * (X^(j-s) <<< 64)
+        if t%2 = 0 then up v (22*(j-s)) else up (v*P) (22*(j-s+1)) := by
+      unfold lane
+      rw [div t h, rem t h, low]
+      simp only [Nat.shiftLeft_eq, mul_assoc]
+    simp only [sum_range_succ, sum_range_zero, zero_add, sh]
+    rw [idx 0 (by decide), idx 1 (by decide), idx 2 (by decide), idx 3 (by decide)]
+    unfold prices
+    simp only [Nat.shiftLeft_eq, add_mul, mul_assoc, mul_zero, pow_zero, one_mul]
+    rfl
+
 private theorem as_vector (X P : ℕ) (C : Bool → ℕ) (j : ℕ) :
     vector X P C j =
       DirectKernel.columns (2^768)
@@ -48,7 +68,10 @@ private theorem as_vector (X P : ℕ) (C : Bool → ℕ) (j : ℕ) :
   let L := 4*(j+1)
   let f := fun r => lane X P C j r * (2^768)^r
   have eq : vector X P C j = ∑ r ∈ range L, f r := by
-    simp only [vector, sum_digits, Nat.shiftLeft_eq, f, pow_mul, L]
+    rw [vector, sum_digits, show L = (j+1)*4 by unfold L; omega, chunks f (j+1) 4]
+    apply sum_congr rfl
+    intro s _
+    exact prices_eq X P C j s
   rw [eq, ← sum_range_reflect f L, ← Fin.sum_univ_eq_sum_range]
   rfl
 
@@ -57,7 +80,7 @@ theorem entry_eq {u b k d A X P : ℕ} {i : Bool} {C : Bool → ℕ}
     {e : ℕ} (he : e < d+1) :
     entry A X P C (k+d) e = up
       (∑ r ∈ range (4*(k+d+1)),
-        read A (e*(4*(k+d+1))+(4*(k+d+1)-1-r)) * lane X P C (k+d) r) 384 := by
+        read A (e*(4*(k+d+1))+(4*(k+d+1)-1-r)) * lane X P C (k+d) r) 368 := by
   let L := 4*(k+d+1)
   let v := fun g : Fin (d+1) => fun r : Fin L => read A (g.val*L+r.val)
   let a := fun r : Fin L => fun _ : ℕ => lane X P C (k+d) (L-1-r.val)
@@ -74,9 +97,9 @@ theorem entry_eq {u b k d A X P : ℕ} {i : Bool} {C : Bool → ℕ}
   have eq := bundleMatrix 768 1 v a (by unfold L; omega) lim ⟨e,he⟩
   simp only [encode, sum_range_one, pow_zero, mul_one] at eq
   let f := fun r => read A (e*L+(L-1-r)) * lane X P C (k+d) r
-  change up (read (A * vector X P C (k+d)) (e*L+(L-1))) 384 =
-    up (∑ r ∈ range L, f r) 384
-  apply congrArg (fun z => up z 384)
+  change up (read (A * vector X P C (k+d)) (e*L+(L-1))) 368 =
+    up (∑ r ∈ range L, f r) 368
+  apply congrArg (fun z => up z 368)
   rw [← sum_range_reflect f L, ← Fin.sum_univ_eq_sum_range]
   have first : A = bundle (2^768) v := as_bundle _ _ _ ha.1
   have second : vector X P C (k+d) = DirectKernel.columns (2^768) (fun r => a r 0) :=

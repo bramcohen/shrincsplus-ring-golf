@@ -24,3 +24,12 @@ the lanes and emits the numeric word lookup Transposed.lookup k d.
 Generate each bank in its own directory. This is a proposal generator.
 The required certificate for each word is Fast.RateOK from
 Uniform2754LateProductRateSpec.
+
+## Finite row checks
+
+From the checkout root run `python3 -B generators/late_product/rows.py`.
+The script enumerates degrees 7 through 28, widths 16, 32 and 64, and both
+values of c. The generated Uniform2754LateProductRows modules import
+Uniform2754LateProductRateWords and the Lean setup and cost definitions.
+Their proofs check all k from zero through the degree using kernel reduction.
+The aggregate exports Fast.allRows. The proof of rate adequacy is separate.
