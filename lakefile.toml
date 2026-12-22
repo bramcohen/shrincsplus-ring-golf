@@ -10257,6 +10257,7 @@ globs = [
   "Uniform2754LightFirstThree",
   "Uniform2754LightFirstTotal",
   "Uniform2754LightFitBlock",
+  "Uniform2754LightFitsRow",
   "Uniform2754LightFittedBase",
   "Uniform2754LightFittedFour",
   "Uniform2754LightFittedLoad",
