@@ -24,7 +24,7 @@ private theorem pass_sum (D R q k x y a c : ℕ) (W : Prices) (size : k+x ≤ q)
   simpa only [one_mul] using pass_linear D R q k x y a c W size m (fun _ => 1) T
 
 theorem pooledSum_eq (D R q k x : ℕ) (ordinary : Labels) (wild : ℕ)
-    (T : Counts) (W : Prices) (size : k+x ≤ q) :
+    (T : _root_.Uniform2754.LightCountBill.Counts) (W : Prices) (size : k+x ≤ q) :
     pooledSum D R q k x ordinary wild T W = ticketSum D R q k x ordinary wild T W := by
   have skip (v r : ℕ) : (if v == 0 then 0 else v * r) = v * r := by
     by_cases h : v = 0 <;> simp [h]
