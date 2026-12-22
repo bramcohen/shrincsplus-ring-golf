@@ -10592,6 +10592,7 @@ globs = [
   "Uniform2754LightRowTermAt",
   "Uniform2754LightRows",
   "Uniform2754LightRowsBridge",
+  "Uniform2754LightSavedEmpty",
   "Uniform2754LightSavedRows",
   "Uniform2754LightScalarWords",
   "Uniform2754LightSelectedStrip",
