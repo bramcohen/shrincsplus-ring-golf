@@ -10378,6 +10378,7 @@ globs = [
   "Uniform2754LightLoadReceipts",
   "Uniform2754LightLocalBudget",
   "Uniform2754LightLocalChecks",
+  "Uniform2754LightLoopBound",
   "Uniform2754LightMarkedAllocation",
   "Uniform2754LightMarkedAmount",
   "Uniform2754LightMarkedBudget",
