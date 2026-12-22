@@ -6,7 +6,7 @@ more than its own allocation. The roster contains 5,716 cells with
 
 **Conditional checkpoint.** The manifest pins the forecast replay and
 provisional omissions. The forecast uses a floating prefix, with the first
-four available directed omission entries substituted in the loss file.
+five available directed omission entries substituted in the loss file.
 The conditional theorem saves 76,035,747 ticks assuming the stated
 premises. The final directed inputs and physical proofs are pending.
 
