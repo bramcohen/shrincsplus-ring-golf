@@ -13,7 +13,7 @@ set_option maxHeartbeats 2000000
 
 private theorem stored_mod (R x n : ℕ) : x % R^n = _root_.Alias29.Radix.encode R n (_root_.Alias29.Radix.unpack R x) := by
   induction n with
-  | zero => simp [_root_.Alias29.Radix.encode]
+  | zero => simp [_root_.Alias29.Radix.encode, Nat.mod_one]
   | succ n ih =>
     rw [pow_succ, Nat.mod_mul, ih]
     simp only [_root_.Alias29.Radix.encode, sum_range_succ]
