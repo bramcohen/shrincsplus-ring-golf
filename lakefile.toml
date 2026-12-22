@@ -8033,6 +8033,7 @@ globs = [
   "Uniform2754IncompleteD1TerminalClass",
   "Uniform2754IncompleteD1TerminalSum",
   "Uniform2754IncompleteD1TerminalValue",
+  "Uniform2754IncompleteD1ThinClip",
   "Uniform2754IncompleteD1ThinColumn",
   "Uniform2754IncompleteD1ThinDot",
   "Uniform2754IncompleteD1ThinHorner",

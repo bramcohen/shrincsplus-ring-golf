@@ -891,6 +891,11 @@ For each lane and survivor index `j`, the resulting digit is
 `c-i` on each source supported on `i ≤ c`. This identity uses exact
 digits before any rounding.
 
+[D1ThinClip](../src/Uniform2754IncompleteD1ThinClip.lean) retains the first
+`r` rows at each Horner step. This gives the same digits below row `r` as
+the full transform. In particular, four rows suffice whenever only
+survivor counts zero through three contribute.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
