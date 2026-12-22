@@ -49,7 +49,7 @@ theorem jointCell (W : Library) (ready : W.Ready) {n : ℕ} (lo : 3 ≤ n) (hi :
   exact ready.rear n lo hi d x.limit cap v b a (by omega) j hj
 
 set_option maxHeartbeats 700000 in
-theorem jointValid [Fact _root_.Uniform2754.WarmReplay] (now : Current) (W : Library) (ready : W.Ready) :
+theorem jointValid (now : Current) (W : Library) (ready : W.Ready) :
     ∀ j : Band,j.val < 3 → ∀ i n,3 ≤ n → n ≤ 28 → ∀ d,
     Cohorts.Offset.GuideCheck ChainRim.guide i n d j (joint W n d) := by
   intro j hj i n lo hi d a g well m hm r hr tr act z hz endA pay tagOk

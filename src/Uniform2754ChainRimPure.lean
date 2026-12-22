@@ -144,7 +144,7 @@ theorem firstPositive (d : Fin 4) (s : Bool) (n : ℕ) : 0 ≤ firstMenu d s n t
 def finalPrice (ctx : Context) (d : Fin 4) (shift : Bool)
     (tags : List ℕ) (u v : Cards) := listPrice ctx u v.reverse (input d shift tags u)
 
-theorem onePair [Fact _root_.Uniform2754.WarmReplay] (p : Prices h d) (hu : Width u) (dom : Paired.History2754Arrival.domain 7 g)
+theorem onePair (p : Prices h d) (hu : Width u) (dom : Paired.History2754Arrival.domain 7 g)
     (size : Fintype.card H ≤ 28) (fresh0 : ∀ j ∈ Assignment.extra r b,∀ t : Wide.Ticket,
       t.rate u 8 (status g r b j) ≤ (slotUnits w t : ℚ) / 2048)
     {t : Scored H} {tags : List ℕ} {A Z : Chart} {a z : Cards}

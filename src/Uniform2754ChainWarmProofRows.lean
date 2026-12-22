@@ -52,7 +52,7 @@ theorem glue {unit : ℕ} {y : Fin 28 → ℚ}
 /-- Record signed differences from planning ceilings. Negative differences are allowed. -/
 def slippage (delta : Fin 28 → ℚ) := (∑ i,delta i) - 1019366/10^9
 
-theorem signedInvoice [Fact _root_.Uniform2754.WarmReplay] (now : Current) {unit : ℕ} (hu : 0<unit)
+theorem signedInvoice (now : Current) {unit : ℕ} (hu : 0<unit)
     (delta : Fin 28 → ℚ) (zero : ∀ i : Fin 28,i.val+1 ≤ 2 → delta i = 0)
     (ok : ∀ i : Fin 28, 3 ≤ i.val+1 → Witness unit i (cap i + delta i))
     {E : LossDeck} (due : Due guide E) :

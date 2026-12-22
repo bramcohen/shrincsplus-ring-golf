@@ -71,7 +71,7 @@ theorem flagTotal (W : FullGrid) {w : Window} {E L : ℕ} {freq : Code → ℕ}
   sum_le_sum fun m _ => sum_le_sum fun s _ =>
     Nat.mul_le_mul_left _ (envelopeValue P ed W m s)
 
-theorem flagPrice [Fact _root_.Uniform2754.WarmReplay] (W : FullGrid) (paid : DegreePaid W)
+theorem flagPrice (W : FullGrid) (paid : DegreePaid W)
     {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 22)}
     (h : Tagged 7 g w) (hp : Paired.weight g 16 7 p ≠ 0) :
     terminalPanel 16 26 0 (netComputed guide 0 22 0) false false g p ≤

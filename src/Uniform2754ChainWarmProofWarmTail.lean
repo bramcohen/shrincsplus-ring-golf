@@ -26,7 +26,7 @@ open Wide.History2754.Draws
 namespace Bulk.WarmTail
 
 /-- Keep the five endpoint witnesses independent of the tail strategy. -/
-theorem advanceNine [Fact _root_.Uniform2754.WarmReplay]
+theorem advanceNine
     (five : Tight.Witness (2^500) 4 (362714329/10^9))
     (six : Tight.Witness (2^500) 5 (670876215/10^9))
     (seven : Tight.Witness (2^500) 6 (3953141624/10^9))

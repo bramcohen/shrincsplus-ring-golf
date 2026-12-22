@@ -64,7 +64,7 @@ variable {p : Paired.Pick (Fin n)} {incoming first : Bool} {w : Window}
 
 namespace Duty
 
-theorem integerAsk [Fact _root_.Uniform2754.WarmReplay] (lim : n ≤ 28) (h : Tagged 7 g w) (D : Menu)
+theorem integerAsk (lim : n ≤ 28) (h : Tagged 7 g w) (D : Menu)
     {scale : ℕ} (hs : 0 < scale)
     (cert : ∀ p : Paired.Pick (Fin n), Paired.weight g (Event.width i) 7 p ≠ 0 →
       ∃ f : Ticks, IntegerChecks i d g p incoming first scale f ∧

@@ -1,3 +1,4 @@
+import Uniform2754WarmReplayChecked
 import Uniform2754ChainRimBridge
 import Uniform2754OrdinaryHistoryProbePickGuide
 
@@ -11,6 +12,8 @@ def WarmReplay : Prop :=
     RimArithmetic.numerator c j = (Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.get
       (lookup RimArithmetic.candidate78 c) j : ℤ)
 
+theorem warmReplay : WarmReplay := RimArithmetic.WarmContract.confirmed
+
 end Uniform2754
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
@@ -22,8 +25,8 @@ set_option maxHeartbeats 2100000
 set_option maxRecDepth 18000
 noncomputable section
 
-theorem finalPrice (replay : _root_.Uniform2754.WarmReplay) (c i : ℕ) (hi : c+i ≤ 28) :
-    rateTable c i = price c i := priceEq replay c i hi
+theorem finalPrice (c i : ℕ) (hi : c+i ≤ 28) :
+    rateTable c i = price c i := priceEq _root_.Uniform2754.warmReplay c i hi
 
 theorem netLength {n : ℕ} (first : Bool) (fee : Fin n → Bool → ℚ) :
     (netList first fee).length = n := by
@@ -31,12 +34,12 @@ theorem netLength {n : ℕ} (first : Bool) (fee : Fin n → Bool → ℚ) :
   | zero => rfl
   | succ n ih => rw [netList,List.length_cons,ih]
 
-theorem exactNet [verified : Fact _root_.Uniform2754.WarmReplay] {n c : ℕ} (fee : Fin n → Bool → ℚ) (h : c+n ≤ 28) :
+theorem exactNet {n c : ℕ} (fee : Fin n → Bool → ℚ) (h : c+n ≤ 28) :
     mix (netList true fee) (rateTable c) 0 = mix (netList true fee) (price c) 0 := by
   apply mixAgree
   intro j hj
   rw [netLength] at hj
-  exact finalPrice verified.out c j (by omega)
+  exact finalPrice c j (by omega)
 
 variable {H D : Type} [Fintype H] [DecidableEq H] [Fintype D]
     {r : H → Choice} {b : H → Run}
@@ -52,7 +55,7 @@ def chargeRow (y : Named D early.D late.D r b) (order : bookings g r b) :=
   mix (rawRow d root score early late u g y order)
     (price (Fintype.card {j : H // BatchData.active g r b j})) 0
 
-theorem rowEq [Fact _root_.Uniform2754.WarmReplay] (bound : Fintype.card H ≤ 28) (y : Named D early.D late.D r b)
+theorem rowEq (bound : Fintype.card H ≤ 28) (y : Named D early.D late.D r b)
     (order : bookings g r b) :
     numericFee d root score early late u g y order =
       chargeRow d root score early late u g y order := by
@@ -63,7 +66,7 @@ theorem rowEq [Fact _root_.Uniform2754.WarmReplay] (bound : Fintype.card H ≤ 2
   have ha := Fintype.card_subtype_le (BatchData.active g r b)
   omega
 
-theorem accept [Fact _root_.Uniform2754.WarmReplay] (bound : Fintype.card H ≤ 28) (sort : Named D early.D late.D r b → bookings g r b)
+theorem accept (bound : Fintype.card H ≤ 28) (sort : Named D early.D late.D r b → bookings g r b)
     (v : ℚ) (h : (∑ y,chargeRow d root score early late u g y (sort y)) ≤ v) :
     best d root score early late u g r b ≤ v := by
   apply (bestIff _ _ _ _ _ _ _ _ _ _).mp

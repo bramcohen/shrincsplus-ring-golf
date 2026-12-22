@@ -74,7 +74,7 @@ theorem profileSlot22 {w : Window} {E L : ℕ} {freq : Code → ℕ}
 
 variable {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 22)}
 
-theorem profilePanel22 [Fact _root_.Uniform2754.WarmReplay] (h : Tagged 7 g w) (hp : Paired.weight g 16 7 p ≠ 0)
+theorem profilePanel22 (h : Tagged 7 g w) (hp : Paired.weight g 16 7 p ≠ 0)
     (eb : mass (pickFrequency 0 g p) (fun _ => 1) = 8)
     (ea : mass (pickFrequency 0 g p) (fun c => c.2.2.2) = 0) :
     terminalPanel 16 26 0 (netComputed guide 0 22 0) false false g p ≤
@@ -102,7 +102,7 @@ theorem profilePanel22 [Fact _root_.Uniform2754.WarmReplay] (h : Tagged 7 g w) (
   exact (le x z y eq low).trans (step _ _)
 
 
-theorem general22 [Fact _root_.Uniform2754.WarmReplay] {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 22)}
+theorem general22 {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 22)}
     (h : Tagged 7 g w) (hp : Paired.weight g 16 7 p ≠ 0)
     (eb : mass (pickFrequency 0 g p) (fun _ => 1) = 8)
     (ea : mass (pickFrequency 0 g p) (fun c => c.2.2.2) = 0) :

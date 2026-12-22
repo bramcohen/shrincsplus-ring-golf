@@ -48,7 +48,7 @@ variable {u : ℕ} {d : Fin 4} {s : Selection}
     (size : Fintype.card H ≤ 28)
 
 include ready pos part fresh0 size in
-theorem checked [Fact _root_.Uniform2754.WarmReplay] (root : (D ↪ H) → Option H) (score : (D ↪ H) → H → ℕ)
+theorem checked (root : (D ↪ H) → Option H) (score : (D ↪ H) → H → ℕ)
     (lo : ∀ i,∀ t ∈ A.menu i,d.val ≤ t.d.val)
     (fees : D ⊕ A.D → Bool → ℚ) (consistent : ∀ y : Named D A.D Z.D r b,
       earlyMenu d root score A Z y = fees)
@@ -72,7 +72,7 @@ theorem checked [Fact _root_.Uniform2754.WarmReplay] (root : (D ↪ H) → Optio
   exact check
 
 include ready pos part fresh0 size in
-theorem chartRecover [Fact _root_.Uniform2754.WarmReplay] {m : Mask} {n : ℕ} {f : Mask → ℚ} (P Q : Board H)
+theorem chartRecover {m : Mask} {n : ℕ} {f : Mask → ℚ} (P Q : Board H)
     (priced : ∀ x (t : Scored H) tag,Tags t tag → ∀ a z,EligibleCharts (b:=b) d m x a z →
       Calculated (g:=g) (r:=r) (b:=b) cs w a z (plainCosts (a:=t) d a tag) (P x t a z) ∧
       Calculated (g:=g) (r:=r) (b:=b) cs w a z (shiftCosts (a:=t) d a tag) (Q x t a z))

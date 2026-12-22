@@ -149,7 +149,7 @@ theorem compactReceipt (dom : Paired.History2754Arrival.domain 7 g) :
   conv_lhs => rw [←e]
   exact le_sup' (fun k => histTotal _ _ _ _ _ _ (l.card+k)) mem
 
-theorem compactPanel [Fact _root_.Uniform2754.WarmReplay] {incoming first : Bool} (lim : n ≤ 28) (h : Tagged 7 g w)
+theorem compactPanel {incoming first : Bool} (lim : n ≤ 28) (h : Tagged 7 g w)
     (hp : Paired.weight g (Event.width i) 7 p ≠ 0) :
     terminalPanel (Event.width i) 26 d (netComputed guide i n d) incoming first g p ≤
       billEnd (Event.width i) w.k (Paired.load p) d incoming first
@@ -195,7 +195,7 @@ def tenMenus : Menus :=
     (insert 0 ((addresses n d w E L).image (invoice i n d incoming first w E L))).max'
       (insert_nonempty _ _)
 
-theorem tenSupport [Fact _root_.Uniform2754.WarmReplay] {i : Fin 3} {n : ℕ} {d : Fin 4} {w : Window}
+theorem tenSupport {i : Fin 3} {n : ℕ} {d : Fin 4} {w : Window}
     {g : Fin n → Status} {incoming first : Bool} (hi : n ≤ 28) (h : Paired.Duty.Tagged 7 g w) :
     Paired.Duty.Supports (Event.width i) 26 d (netComputed PhysicalSum.ChainRim.guide i n d)
       incoming first g w (tenMenus i n d) := by
@@ -217,7 +217,7 @@ theorem tenSupport [Fact _root_.Uniform2754.WarmReplay] {i : Fin 3} {n : ℕ} {d
   rw [eq,←val]
   exact le_max' _ _ (mem_insert_of_mem (mem_image_of_mem (invoice i n d incoming first w E L) mem))
 
-theorem tenDue [Fact _root_.Uniform2754.WarmReplay] : Due PhysicalSum.ChainRim.guide (deck (continuation tenMenus) (onLast tenMenus)) := by
+theorem tenDue : Due PhysicalSum.ChainRim.guide (deck (continuation tenMenus) (onLast tenMenus)) := by
   apply dutyMenus
   intro i n lo hi d
   constructor

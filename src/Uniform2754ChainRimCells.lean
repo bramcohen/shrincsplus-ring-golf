@@ -61,7 +61,7 @@ def physical (p : Prices h d) (q w : ℕ) : Cell :=
 def Check (q : ℕ) (d : Fin 4) (m : Mask) (s : Selection) (f : Mask → ℚ) (c : Cell) :=
   ∀ v,c.bill q d m v s ≤ max 0 (f v)
 
-theorem dutyCell [Fact _root_.Uniform2754.WarmReplay] {q : ℕ} {m : Mask} {s : Selection} {f : Mask → ℚ}
+theorem dutyCell {q : ℕ} {m : Mask} {s : Selection} {f : Mask → ℚ}
     (hu : Width u) (dom : Paired.History2754Arrival.domain 7 g)
     (size : Fintype.card H ≤ 28) (dom' : Paired.History2754Arrival.domain 8 (afterwards 7 g defer r))
     (hb : b ∈ Wide.available u 8 (afterwards 7 g defer r))
@@ -82,7 +82,7 @@ def CellArithmetic (choose : Guide) (Y : Band → Tables) :=
         (fun v => Bands.Cohorts.profile z (Bands.Cohorts.moved 7 g r) (Bands.Cohorts.lookup g r m (Y j i n d) v))
         (physical (exactPrices (clearLast (r:=Choice.plain ∘ r) hz) d) n 2)
 
-theorem directByCell [Fact _root_.Uniform2754.WarmReplay] {choose : Guide} {Y : Band → Tables} (h : CellArithmetic choose Y) :
+theorem directByCell {choose : Guide} {Y : Band → Tables} (h : CellArithmetic choose Y) :
     Bands.Cohorts.ChainRim.Direct choose Y := by
   intro j hj i n lo hi d a g well m hm r hr tr act z hz endA pay tagOk
   have hu : Width (Event.width i) := by fin_cases i <;> unfold Width <;> decide

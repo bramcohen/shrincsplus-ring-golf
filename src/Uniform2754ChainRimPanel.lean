@@ -101,7 +101,7 @@ def Panel (q c : ℕ) (a : Full D G N W → Fin n → Bool → ℚ)
       ((List.ofFn K).map Prod.fst).prod = (∏ j ∈ support x,m j)*Assignment.paid g (earlyShared x) L) ∧
       cell (Fintype.card D) (Fintype.card G) B.card (Fintype.card W) r cs (L.map g) Y X c ≤ price
 
-theorem terminal [Fact _root_.Uniform2754.WarmReplay] (small : n ≤ q) (size : q ≤ 28)
+theorem terminal (small : n ≤ q) (size : q ≤ 28)
     (c : ℕ) (length : c+n ≤ 28) (a : Full D G N W → Fin n → Bool → ℚ) (P : Finset G → ℕ → ℚ)
     (limit : ∀ B : Finset G,∀ r ∈ range (Fintype.card D+1),
       feasible (Fintype.card D) (Fintype.card G) B.card (Fintype.card N) (Fintype.card W) r →
@@ -125,7 +125,7 @@ variable {H : Type} [Fintype H] [DecidableEq H] (d : Fin 4)
     (score : (D ↪ H) → H → ℕ) (early late : Chart)
     (u : ℕ) (g : H → Status) (r : H → Choice) (b : H → Run)
 
-theorem terminalBest [Fact _root_.Uniform2754.WarmReplay] (size : Fintype.card H ≤ 28)
+theorem terminalBest (size : Fintype.card H ≤ 28)
     (order : namedRows D early late r b → bookings g r b)
     (P : Finset late.D → ℕ → ℚ)
     (limit : ∀ B : Finset late.D,∀ r0 ∈ range (Fintype.card (D ⊕ early.D)+1),

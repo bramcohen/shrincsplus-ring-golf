@@ -6,7 +6,7 @@ noncomputable section
 set_option maxRecDepth 26000
 set_option maxHeartbeats 2400000
 
-theorem afterFour [Fact _root_.Uniform2754.WarmReplay] : Funded 4 (931712105248/10^9) := by
+theorem afterFour : Funded 4 (931712105248/10^9) := by
   have h := fundedThree.advance (q:=(3 : Fin 28)) FourPool.loadFour
   have eq : (931674851055/10^9:ℚ) + (37353309/10^9 - groupedCaps 3) =
       931712105248/10^9 := by decide +kernel

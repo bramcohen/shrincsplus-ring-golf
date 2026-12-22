@@ -154,7 +154,7 @@ theorem Library.cell (W : Library) (ready : W.Ready) {n : ℕ} (lo : 3 ≤ n) (h
   exact ready.rear n lo hi d x.limit cap v b a (by omega) j hj
 
 set_option maxHeartbeats 700000 in
-theorem Library.valid [Fact _root_.Uniform2754.WarmReplay] (W : Library) (ready : W.Ready) :
+theorem Library.valid (W : Library) (ready : W.Ready) :
     Bands.Cohorts.ChainRim.Direct guide (fun _ _ q d => W.word q d) := by
   intro j hj i n lo hi d a g well m hm r hr tr act z hz endA pay tagOk
   have hu : Width (Event.width i) := by fin_cases i <;> unfold Width <;> decide

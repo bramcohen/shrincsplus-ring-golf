@@ -46,7 +46,7 @@ theorem permitted {D : Books} {C : WarmCore.Cube} (ok : Correct D) (hc : Send.En
   intro l hl
   exact sum_le_sum fun d _ => Send.looseUpper ok.m hc (by omega) d hl
 
-theorem charged [Fact _root_.Uniform2754.WarmReplay] (now : Current) {E : LossDeck} (due : Due guide E)
+theorem charged (now : Current) {E : LossDeck} (due : Due guide E)
     {D : Books} {C : WarmCore.Cube} (ok : Correct D) (hc : Send.EndOK C) (K : WidthPolicy) :
     (∑ i : Fin 26,retainedAt i) ≤ charge D K (bill D C) + dutyPrice E + 123/1000 :=
   invoice now due ok (permitted ok hc K)

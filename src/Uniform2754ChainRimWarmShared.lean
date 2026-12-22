@@ -31,13 +31,13 @@ open PhysicalSum.ChainRim.PackedRow.MenuDP
 open PhysicalSum.ChainRim (guide)
 open PhysicalSum.ChainRim.Temperature (jointValid Current)
 
-theorem sharedFormula [Fact _root_.Uniform2754.WarmReplay] (now : Current) {unit : ℕ} (hu : 0<unit) {E : LossDeck} (due : Due guide E) :
+theorem sharedFormula (now : Current) {unit : ℕ} (hu : 0<unit) {E : LossDeck} (due : Due guide E) :
     (∑ i : Fin 26,retainedAt i) ≤
       directPrice unit (fun _ q d => PhysicalSum.ChainRim.Temperature.joint sharedRaw.expand q d) + dutyPrice E + 123/1000 :=
   (retained (Y:=fun _ _ q d => PhysicalSum.ChainRim.Temperature.joint sharedRaw.expand q d) (jointValid now sharedRaw.expand sharedReady) due).trans
     (combinedPrice hu _ E)
 
-theorem sharedInvoice [Fact _root_.Uniform2754.WarmReplay] (now : Current) {unit : ℕ} (hu : 0<unit) {W : Plans}
+theorem sharedInvoice (now : Current) {unit : ℕ} (hu : 0<unit) {W : Plans}
     (ck : Checks W unit (fun _ q d => PhysicalSum.ChainRim.Temperature.joint sharedRaw.expand q d)) {E : LossDeck} (due : Due guide E) :
     (∑ i : Fin 26,retainedAt i) ≤
       tableCost (planRate W) * 10^6 + dutyPrice E + 123/1000 :=

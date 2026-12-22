@@ -168,9 +168,10 @@ It uses stride 29 and extracts the central coefficient at offset 28.
 The eight midpoint tables use the index j(j+1)/2+i for sorted cuts
 (i,j), leaving slots (2,2) and (3,3) empty.
 
-The generated file supplies candidate values only. The exact replay
-premise in `Uniform2754ChainRimAccepted` still requires a proof connecting
-both contractions to the original numerator. The separate
+The generated grid supplies candidate values only. The digit certificate
+command below also generates the proofs for the two contractions.
+`Uniform2754WarmReplayChecked` connects them to the original numerator
+used by `Uniform2754ChainRimAccepted`. The separate
 `Uniform2754WarmReplayDigit` lemmas establish bounds and uniqueness for
 a signed coefficient and show why the central indices coincide.
 
@@ -203,8 +204,8 @@ their expansions together against the recurrence.
 `Uniform2754WarmReplayMidpoint.middleReplay` reduces the midpoint
 premise to signed digit checks on those eight supports. Its proof
 bounds the total absolute weight by 2^18 and uses 1280-bit fields
-after dividing out the common guard factor 1020^50. The midpoint and
-early digit checks remain separate obligations.
+after dividing out the common guard factor 1020^50. The early check uses
+the certified midpoint values as its input.
 
 `Uniform2754WarmReplayCache` proposes literal values for the six input
 series and the first 34 shift series. Lean checks these values against

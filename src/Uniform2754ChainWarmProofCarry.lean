@@ -30,7 +30,7 @@ def Funded (q : ℕ) (price : ℚ) : Prop :=
     (∀ i : Fin 28, q < i.val+1 → Tight.Witness (2^500) i (groupedCaps i + delta i)) →
     (∑ i : Fin 26,retainedAt i) ≤ price + (∑ i,delta i) + dutyPrice E + 123/1000
 
-theorem fundedThree [Fact _root_.Uniform2754.WarmReplay] : Funded 3 (931674851055/10^9) :=
+theorem fundedThree : Funded 3 (931674851055/10^9) :=
   fun now _ due delta zero ok => afterThree now due delta zero ok
 
 theorem Funded.advance {q : Fin 28} {price new : ℚ}

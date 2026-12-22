@@ -27,7 +27,7 @@ def Charges (v : ℚ) : Prop :=
     (∑ i ∈ range 4, postedPart (Fintype.card (D ⊕ early.D)) (Fintype.card late.D)
         (Assignment.common r b).card (Assignment.extra r b).card P i) ≤ v
 
-theorem chargesBound [Fact _root_.Uniform2754.WarmReplay] (size : Fintype.card H ≤ 28) {v : ℚ}
+theorem chargesBound (size : Fintype.card H ≤ 28) {v : ℚ}
     (paid : Charges d root score early late u g r b v) :
     best d root score early late u g r b ≤ v := by
   obtain ⟨order,P,limit,p⟩ := paid
@@ -42,7 +42,7 @@ def Menus (m : Mask) (s : Selection) (f : Mask → ℚ) (n : ℕ) :=
         (fun v => t.apply (Assignment.separate v).2 (fun _ => 0)) a z u g r b (B x t a z)) ∧
     ∀ x,atRow n d m r b s A B x ≤ max 0 (f (maskOf 8 (Choice.plain ∘ b) x))
 
-theorem tariffs [Fact _root_.Uniform2754.WarmReplay] (size : Fintype.card H ≤ 28) {m : Mask} {s : Selection} {f : Mask → ℚ} {n : ℕ}
+theorem tariffs (size : Fintype.card H ≤ 28) {m : Mask} {s : Selection} {f : Mask → ℚ} {n : ℕ}
     (p : Menus d u g r b m s f n) : Tariffs u n d m g r b s f := by
   obtain ⟨A,B,checks,pay⟩ := p
   refine ⟨A,B,?_,pay⟩
@@ -61,7 +61,7 @@ def Audit (choose : Guide) (Y : Band → Tables) :=
       Menus d u g (Choice.plain ∘ r) z m (choose i n d m g (Choice.plain ∘ r) z)
         (fun v => Bands.Cohorts.profile z (Bands.Cohorts.moved 7 g r) (Bands.Cohorts.lookup g r m (Y j i n d) v)) n
 
-theorem direct [Fact _root_.Uniform2754.WarmReplay] {choose : Guide} {Y : Band → Tables} (h : Audit choose Y) :
+theorem direct {choose : Guide} {Y : Band → Tables} (h : Audit choose Y) :
     Bands.Cohorts.ChainRim.Direct choose Y := by
   intro j hj i n lo hi d a g well m hm r hr tr act z hz endA pay tagOk
   exact tariffs _ _ _ _ _ (by simpa using hi)

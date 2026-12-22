@@ -41,7 +41,7 @@ theorem gridEndBill (W : FullGrid) (freq : Code → ℕ) (k : ℕ) (L : Bool →
   rw [mul_comm (2:ℚ),div_mul_eq_div_div,add_div]
   linarith only [plus]
 
-theorem gridPay22 [Fact _root_.Uniform2754.WarmReplay] (W : FullGrid) (paid : DegreePaid W)
+theorem gridPay22 (W : FullGrid) (paid : DegreePaid W)
     {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 22)}
     (h : Tagged 7 g w) (hp : Paired.weight g 16 7 p ≠ 0) :
     terminalPanel 16 26 0 (netComputed guide 0 22 0) false false g p ≤

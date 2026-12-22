@@ -17,7 +17,7 @@ abbrev priceDue (D : QuotesByLoad) :=
 
 /-- Shared guide across all five bands. Both input prices include their own
     truncations. The outside price is in full units, with no baseline deduction. -/
-theorem ordinaryBill [Fact _root_.Uniform2754.WarmReplay] {choose : Guide} {Y : Band → Tables} {D : QuotesByLoad}
+theorem ordinaryBill {choose : Guide} {Y : Band → Tables} {D : QuotesByLoad}
     {outside : ℚ} (plain : Audit choose Y) (duty : invoice choose D)
     (rest : tableCost otherLayers * 10^6 ≤ outside) :
     smallBill deepRate ≤ (Bands.Cohorts.ChainRim.retainedPrice Y (priceDue D) + outside) / 10^6 := by

@@ -66,7 +66,7 @@ theorem closeCells {D : QuotesByLoad} (h : Numeric D) : cellsChecked guide D := 
   obtain ⟨F,c,e⟩ := b g fit p pos
   exact ⟨F,toEnd c,e⟩
 
-theorem numericBill [Fact _root_.Uniform2754.WarmReplay] {D : QuotesByLoad} {outside : ℚ} (h : Numeric D)
+theorem numericBill {D : QuotesByLoad} {outside : ℚ} (h : Numeric D)
     (rest : tableCost otherLayers * 10^6 ≤ outside) :
     smallBill deepRate ≤ (Bands.Cohorts.ChainRim.retainedPrice PackedRow.candidate (priceDue D) + outside) / 10^6 :=
   candidateBill (closeCells h) rest

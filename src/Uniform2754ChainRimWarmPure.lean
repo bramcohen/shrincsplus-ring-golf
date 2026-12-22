@@ -68,7 +68,7 @@ variable {h : Clear g r b}
 def finalPrice (ctx : Context) (d : Fin 4) (shift : Bool)
     (tags : List ℕ) (u v : Cards) := listPrice ctx u v.reverse (input d shift tags u)
 
-theorem onePair [Fact _root_.Uniform2754.WarmReplay] (idle : IdleBound u g r b) (p : Prices h d) (hu : Width u) (dom : Paired.History2754Arrival.domain 7 g)
+theorem onePair (idle : IdleBound u g r b) (p : Prices h d) (hu : Width u) (dom : Paired.History2754Arrival.domain 7 g)
     (size : Fintype.card H ≤ 28) (fresh0 : ∀ j ∈ Assignment.extra r b,∀ t : Wide.Ticket,
       t.rate u 8 (status g r b j) ≤ (slotUnits w t : ℚ) / 2048)
     {t : Scored H} {tags : List ℕ} {A Z : Chart} {a z : Cards}
@@ -120,7 +120,7 @@ def run (ctx : Context) (q limit withheldCount : ℕ) (debits : Fin 4 → ℕ)
   scList s.first s.depth 254 (256-Wave.window q z (36-(28+d.val+1)) 256-q*2-withheldCount)
     (oneMask ctx q z limit debits d m v s true)
 
-theorem realized [Fact _root_.Uniform2754.WarmReplay] (idle : IdleBound u g r b) (p : Prices h d) (hu : Width u) (dom : Paired.History2754Arrival.domain 7 g)
+theorem realized (idle : IdleBound u g r b) (p : Prices h d) (hu : Width u) (dom : Paired.History2754Arrival.domain 7 g)
     (size : Fintype.card H ≤ 28) (fresh0 : ∀ j ∈ Assignment.extra r b,∀ t : Wide.Ticket,
       t.rate u 8 (status g r b j) ≤ (slotUnits w t : ℚ)/2048)
     (q : ℕ) (m : Mask) (s : Selection) (x : Row H 8) :
@@ -149,7 +149,7 @@ theorem realized [Fact _root_.Uniform2754.WarmReplay] (idle : IdleBound u g r b)
     exact (onePair idle p hu dom size fresh0 ht sa sz
       (lowerSlot (d:=d) (m:=m) (b:=b) (x:=x) (A:=A) (Z:=Z) ⟨ha,hz⟩) x).2
 
-theorem tariffsFromRun [Fact _root_.Uniform2754.WarmReplay] (idle : IdleBound u g r b) (p : Prices h d) (hu : Width u) (dom : Paired.History2754Arrival.domain 7 g)
+theorem tariffsFromRun (idle : IdleBound u g r b) (p : Prices h d) (hu : Width u) (dom : Paired.History2754Arrival.domain 7 g)
     (size : Fintype.card H ≤ 28) (fresh0 : ∀ j ∈ Assignment.extra r b,∀ t : Wide.Ticket,
       t.rate u 8 (status g r b j) ≤ (slotUnits w t : ℚ)/2048)
     {q : ℕ} {m : Mask} {s : Selection} {f : Mask → ℚ}

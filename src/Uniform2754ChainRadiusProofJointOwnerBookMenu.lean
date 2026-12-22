@@ -75,7 +75,7 @@ def familyMenus : Menus :=
     (insert 0 (((univ : Finset Flags).filter (billFlag n d w E L)).image
       (bookEntry R B i n d incoming first w E L))).max' (insert_nonempty _ _)
 
-theorem familySupport [Fact _root_.Uniform2754.WarmReplay] (paid : TariffBookPaid R B) {i : Fin 3} {n : ℕ} {d : Fin 4} {w : Window}
+theorem familySupport (paid : TariffBookPaid R B) {i : Fin 3} {n : ℕ} {d : Fin 4} {w : Window}
     {g : Fin n → Status} {incoming first : Bool} (lo : 3 ≤ n) (hi : n ≤ 28)
     (h : Paired.Duty.Tagged 7 g w) :
     Paired.Duty.Supports (Event.width i) 26 d (netComputed PhysicalSum.ChainRim.guide i n d)
@@ -97,7 +97,7 @@ theorem familySupport [Fact _root_.Uniform2754.WarmReplay] (paid : TariffBookPai
   exact panelByCell hi h hp (bookOK paid H (actualDecode h hp d) lo hi i incoming first)
 
 def familyDeck : LossDeck := deck (continuation (familyMenus R B)) (onLast (familyMenus R B))
-theorem familyChecked [Fact _root_.Uniform2754.WarmReplay] (paid : TariffBookPaid R B) :
+theorem familyChecked (paid : TariffBookPaid R B) :
     Due PhysicalSum.ChainRim.guide (familyDeck R B) := by
   apply dutyMenus
   intro i n lo hi d
@@ -107,7 +107,7 @@ theorem familyChecked [Fact _root_.Uniform2754.WarmReplay] (paid : TariffBookPai
   intro g h
   exact familySupport R B paid lo hi (Paired.Duty.Tagged.start ⟨Paired.Duty.fits h,h.ready,h.marks⟩)
 
-theorem familyRetain [Fact _root_.Uniform2754.WarmReplay] (paid : TariffBookPaid R B) {unit : ℕ} (hu : 0 < unit) :
+theorem familyRetain (paid : TariffBookPaid R B) {unit : ℕ} (hu : 0 < unit) :
     (∑ i : Fin 26,retainedAt i) ≤
       directPrice unit (fun _ q d => directWord q d) + dutyPrice (familyDeck R B) + 123/1000 :=
   exactPrice hu (familyChecked R B paid)

@@ -38,7 +38,7 @@ def reference (i : Fin 28) : ℚ :=
 
 theorem tailSum : ∑ i,reference i = 931674604414/10^9 := by decide +kernel
 
-theorem invoice [Fact _root_.Uniform2754.WarmReplay] (now : Current) {E : LossDeck} (due : Due guide E) (K : Fin 28 → Local) :
+theorem invoice (now : Current) {E : LossDeck} (due : Due guide E) (K : Fin 28 → Local) :
     (∑ i : Fin 26,retainedAt i) ≤ charge K + dutyPrice E + 123/1000 := by
   let delta := fun i => price K i - reference i
   have zero : ∀ i : Fin 28,i.val+1 ≤ 4 → delta i = 0 := by
@@ -55,7 +55,7 @@ theorem invoice [Fact _root_.Uniform2754.WarmReplay] (now : Current) {E : LossDe
   rw [sum_sub_distrib,tailSum]
   ring
 
-theorem capped [Fact _root_.Uniform2754.WarmReplay] (now : Current) {E : LossDeck} (due : Due guide E)
+theorem capped (now : Current) {E : LossDeck} (due : Due guide E)
     (K : Fin 28 → Local) {z : ℚ} (check : charge K ≤ z) :
     (∑ i : Fin 26,retainedAt i) ≤ z + dutyPrice E + 123/1000 :=
   (invoice now due K).trans (add_le_add (add_le_add check le_rfl) le_rfl)

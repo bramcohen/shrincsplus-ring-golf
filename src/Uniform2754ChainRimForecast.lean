@@ -49,13 +49,13 @@ theorem combinedPrice {unit : ℕ} (hu : 0 < unit) (Y : Tables) (E : LossDeck) :
   unfold dutyPrice secondaryBands
   exact sum_le_sum fun j hj => by rw [amount,if_neg (mem_filter.mp hj).2]
 
-theorem packedPrice [Fact _root_.Uniform2754.WarmReplay] (W : Library) (ready : W.Ready) {unit : ℕ} (hu : 0 < unit)
+theorem packedPrice (W : Library) (ready : W.Ready) {unit : ℕ} (hu : 0 < unit)
     {E : LossDeck} (due : Due guide E) :
     (∑ i : Fin 26,retainedAt i) ≤
       directPrice unit (fun _ q d => W.word q d) + dutyPrice E + 123/1000 :=
   (retained (W.valid ready) due).trans (combinedPrice hu _ E)
 
-theorem exactPrice [Fact _root_.Uniform2754.WarmReplay] {unit : ℕ} (hu : 0 < unit) {E : LossDeck} (due : Due guide E) :
+theorem exactPrice {unit : ℕ} (hu : 0 < unit) {E : LossDeck} (due : Due guide E) :
     (∑ i : Fin 26,retainedAt i) ≤
       directPrice unit (fun _ q d => directWord q d) + dutyPrice E + 123/1000 :=
   (retained validated due).trans (combinedPrice hu _ E)

@@ -48,7 +48,7 @@ theorem Library.offsetCell (W : Library) (ready : W.Ready) {n : ℕ} (lo : 3 ≤
   exact ready.rear n lo hi d x.limit cap v b a (by omega) j hj
 
 set_option maxHeartbeats 700000 in
-theorem Library.offsetValid [Fact _root_.Uniform2754.WarmReplay] (W : Library) (ready : W.Ready) :
+theorem Library.offsetValid (W : Library) (ready : W.Ready) :
     ∀ j : Band,j.val < 3 → ∀ i n,3 ≤ n → n ≤ 28 → ∀ d,
     Cohorts.Offset.GuideCheck guide i n d j (W.shifted n d) := by
   intro j hj i n lo hi d a g well m hm r hr tr act z hz endA pay tagOk

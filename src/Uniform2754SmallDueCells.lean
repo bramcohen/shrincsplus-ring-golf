@@ -26,7 +26,7 @@ def cellChecks (choose : Guide) (i : Fin 3) (d : Fin 4) (m : Mask)
     Check n d m (choose i n d m g r z)
       (fun v => V v (entered t z) (live (moved 8 t z)).card) (PackedRow.physical (exactPrices (clearLast (g:=g) (r:=r) hz) d) n 4)
 
-theorem byCells [Fact _root_.Uniform2754.WarmReplay] {V : Price8 n} (lim : n ≤ 28)
+theorem byCells {V : Price8 n} (lim : n ≤ 28)
     (old : Paired.History2754Arrival.domain 7 g)
     (dom : Paired.History2754Arrival.domain 8 (afterwards 7 g defer r))
     (cert : cellChecks choose i d m g r V) : dutyReceipt choose i d m g r V := by
@@ -49,7 +49,7 @@ def EndCells (choose : Guide) (i : Fin 3) (d : Fin 4) (g : Fin n → Status)
         total8 (afterwards 7 g defer (Paired.picked y)) (Event.width i) V ≤
           F m (Paired.tagOf l (Paired.picked y)) (Paired.stays (Paired.picked y))
 
-theorem stackCells [Fact _root_.Uniform2754.WarmReplay] (lim : n ≤ 28) (fit : FullFits 7 g w) (dom : Paired.History2754Arrival.domain 7 g)
+theorem stackCells (lim : n ≤ 28) (fit : FullFits 7 g w) (dom : Paired.History2754Arrival.domain 7 g)
     (hp : Paired.weight g (Event.width i) 7 p ≠ 0) {F : Stack}
     (cert : EndCells choose i d g p incoming first F) :
     terminalPanel (Event.width i) 26 d (netComputed choose i n d) incoming first g p ≤
@@ -70,7 +70,7 @@ def cellsChecked (choose : Guide) (D : QuotesByLoad) :=
     (∀ incoming g w, LegalFits 7 g w → cellAt choose D i n d incoming false g w) ∧
     (∀ g, Well 7 g → cellAt choose D i n d false true g (Duty.start (detail 7 g)))
 
-theorem fromCells [Fact _root_.Uniform2754.WarmReplay] {D : QuotesByLoad} (h : cellsChecked choose D) :
+theorem fromCells {D : QuotesByLoad} (h : cellsChecked choose D) :
     Bands.Cohorts.ChainRim.Due choose (priceDue D) := by
   apply Bands.Cohorts.ChainRim.dutyMenus
   intro i n lo hi d
@@ -84,7 +84,7 @@ theorem fromCells [Fact _root_.Uniform2754.WarmReplay] {D : QuotesByLoad} (h : c
   exact (stackCells hi (Duty.fits hg) hg.ready v pay).trans cost
 /-- Shared guide across all five bands. Both input prices include their own
     truncations. The outside price is in full units, with no baseline deduction. -/
-theorem cellBill [Fact _root_.Uniform2754.WarmReplay] {choose : Guide} {Y : Band → Tables} {D : QuotesByLoad}
+theorem cellBill {choose : Guide} {Y : Band → Tables} {D : QuotesByLoad}
     {outside : ℚ} (plain : CellArithmetic choose Y) (duty : cellsChecked choose D)
     (rest : tableCost otherLayers * 10^6 ≤ outside) :
     smallBill deepRate ≤ (Bands.Cohorts.ChainRim.retainedPrice Y (priceDue D) + outside) / 10^6 := by

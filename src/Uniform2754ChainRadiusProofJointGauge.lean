@@ -116,7 +116,7 @@ end Joint
 namespace Joint
 open Paired.Duty
 
-theorem boundedPanel [Fact _root_.Uniform2754.WarmReplay] {incoming first : Bool} {w : Window} {p : Paired.Pick (Fin n)}
+theorem boundedPanel {incoming first : Bool} {w : Window} {p : Paired.Pick (Fin n)}
     (lim : n ≤ 28) (h : Tagged 7 g w)
     (hp : Paired.weight g (Event.width i) 7 p ≠ 0)
     (a : Sheet n (Event.width i) d w (Paired.load p false) (Paired.load p true)
