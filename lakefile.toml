@@ -9122,6 +9122,7 @@ globs = [
   "Uniform2754LightSupersolution",
   "Uniform2754LightSwar",
   "Uniform2754LightTableDot",
+  "Uniform2754LightTableFee",
   "Uniform2754LightTableWindows",
   "Uniform2754LightTariffAssembly",
   "Uniform2754LightTariffDots",
