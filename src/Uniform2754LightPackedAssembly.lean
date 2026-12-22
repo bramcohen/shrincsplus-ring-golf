@@ -13,9 +13,9 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
               tripleRows_rebate); the numeric cap against p.three is still open
   complete    totalCost otherRows <= p.complete       exact identity only: LightCompletePrice (completeRows_actual);
               the numeric cap against p.complete is still open
-  incomplete  totalCost gapRows <= p.gap              candidate, conditional: Physical.Assembly.Stem.D1.paidBills
+  incomplete  totalCost gapRows <= p.gap              LightIncompletePrice gives the exact identity; candidate, conditional: Physical.Assembly.Stem.D1.paidBills
               (IncompleteD1PaidBill) gives totalCost gapRows <= 50813/100 = batchedTargets.gap, not the 482 of
-              Prices.targets. Deeper route on main (reported by the peer, unchecked): IncompleteD1Invoice.invoice
+              batchedTargets.gap. Deeper route on main (reported by the peer, unchecked): IncompleteD1Invoice.invoice
               supplies Bills by choosing schedules, then IncompleteD1CellCheck.checkedInvoice needs only
               (book : hasPrices) and (input : forall i j k, inRange j -> 4 <= i.val+1 -> (i,j,k) notin emptyCases ->
               Nonempty (CellCheck book i j k)). Direct premises of paidBills: (p : Bills) and
@@ -30,9 +30,9 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
                       LateIncompleteCell.RootBound; LateProductEndRoot.root_of_last gives RootBound from
                       checks (terminalCheck n u c = true for 7 <= n <= 28), setup (bankOK and fits) and earlier
                       (the starting-bill bound against price n u c)).
-              Note: ChainLateProofDpWeightedClose imports Uniform2754ChainLateProofDpSharedRows, which has no
-              source file on main or on this branch and no EXCLUDED entry, so weightedLate itself does not
-              build until that module appears.
+              Note: ChainLateProofDpWeightedClose imports Uniform2754ChainLateProofDpSharedRows, a generated module
+              (generators/Uniform2754ChainLateProofDpSharedRows.py, built from SharedPrices.txt), so it has no
+              checked-in source file; it is produced at build time.
   retained    sum of retainedAt <= warm+terminal+123/1000   proved here via BankLoad.packed_route_retained
 `Physical.fit` takes this bound to the ledger with the deep, cap and pool hypotheses; it lives in
 `ChainPhysicalInvoiceFit`, which is not imported here. No `sorry`. -/
