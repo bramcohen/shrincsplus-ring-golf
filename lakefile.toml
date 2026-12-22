@@ -6247,6 +6247,7 @@ globs = [
   "Uniform2754CompleteEntry",
   "Uniform2754CompleteEvaluate",
   "Uniform2754CompleteExactMasks",
+  "Uniform2754CompleteFactored",
   "Uniform2754CompleteFastSide",
   "Uniform2754CompleteFeasible",
   "Uniform2754CompleteFoldPack",
