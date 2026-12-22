@@ -10687,6 +10687,7 @@ globs = [
   "Uniform2754LightInitRootFields",
   "Uniform2754LightInitStripCap",
   "Uniform2754LightInitViewCell",
+  "Uniform2754LightInitViewFull",
   "Uniform2754LightInitViewHead",
   "Uniform2754LightInitViewTail",
   "Uniform2754LightInitZeroWild",
