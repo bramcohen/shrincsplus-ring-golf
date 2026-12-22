@@ -10179,6 +10179,7 @@ globs = [
   "Uniform2754LightComputedSupply",
   "Uniform2754LightContractedBound",
   "Uniform2754LightContractedGroup",
+  "Uniform2754LightCoreUnits",
   "Uniform2754LightCost",
   "Uniform2754LightCostBridge",
   "Uniform2754LightCostFactor",
