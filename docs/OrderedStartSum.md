@@ -42,8 +42,12 @@ The generated modules are Roster, Loss and Bucket.
 
 ```
 Overflow OverflowTotals Cap Roster Pooled Loss Omissions
-Directed Fold Bucket Receipt
+Directed Fold Bucket Receipt Terminal
 ```
+
+Before checking Terminal, build `Uniform2754ChainRepairRoundLastEight`
+from the rounded archive and add its output to the import path.
+See the [rounding replay instructions](../generators/rounded/README.md).
 
 ## What the proofs establish
 
@@ -51,8 +55,9 @@ Directed Fold Bucket Receipt
   disjoint cells first gives one charge per width and load. The dates are
   12, 16, 20, 24 and 28. `liveCap` handles earlier aligned dates by
   inclusion at date 12. Overflow takes at most 119 ticks under Terminal12.
-* Terminal12 remains an explicit premise. The rounded archive through
-  `Uniform2754ChainRepairRoundLastEight` supplies the 77-helper bound.
+* `checkedTerminal` supplies Terminal12 for every listed width and load.
+  It extends the certified 77-helper bound to those loads using
+  monotonicity in population and invariance in width.
 * `decompose` reduces the ordinary comparison to one retained cover
   and one bound for dropped states per width and load. The removed mass
   can be bounded before the winning cell is known. The weighted sum of

@@ -10499,6 +10499,7 @@ globs = [
   "Uniform2754OrderedStartOverflowTotals",
   "Uniform2754OrderedStartPooled",
   "Uniform2754OrderedStartReceipt",
+  "Uniform2754OrderedStartTerminal",
   "Uniform2754OrderedStopCharge",
   "Uniform2754OrderedStopInput",
   "Uniform2754OrderedStopSelect",
