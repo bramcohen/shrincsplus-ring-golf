@@ -33,7 +33,10 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
               target, not the 482 of Prices.targets. Deeper route on main (reported by the peer, unchecked): IncompleteD1Invoice.invoice
               supplies Bills by choosing schedules, then IncompleteD1CellCheck.checkedInvoice needs only
               (book : hasPrices) and (input : forall i j k, inRange j -> 4 <= i.val+1 -> (i,j,k) notin emptyCases ->
-              Nonempty (CellCheck book i j k)). Direct premises of paidBills: (p : Bills) and
+              Nonempty (CellCheck book i j k)).
+              Active-cell form: LightActiveBills Physical.Assembly.Stem.D1.paid_active, the same Bills and weighted
+              comparison with the extra antecedent Major.threshold k j <= i+1 (no D1 estimate below the threshold).
+              Direct premises of paidBills: (p : Bills) and
               check : forall i j k, inRange j -> 4 <= i.val+1 -> weighted p i j k <= (D1.cells i j k : Q)/10^8.
   late        Edge.late * 10^6 <= p.late              candidate, conditional: Physical.Late.Rows.weightedLate
               (ChainLateProofDpWeightedClose) gives Edge.late * 10^6 <= batchedTargets.late, so it needs
@@ -49,6 +52,9 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
               (generators/Uniform2754ChainLateProofDpSharedRows.py, built from SharedPrices.txt), so it has no
               checked-in source file; it is produced at build time.
   retained    sum of retainedAt <= warm+terminal+123/1000   proved here via BankLoad.packed_route_retained
+              Alternative closing route for retained: LightBankFinal Physical.bank_route_batchedFit takes any certified
+              mirror-bank family per load with per-load caps (BankLoad.retained_of_bank_caps, LightMixedLoads), which is
+              the interface for the equality-based mirrors.
 `Physical.fit` takes this bound to the ledger with the deep, cap and pool hypotheses; it lives in
 `ChainPhysicalInvoiceFit`, which is not imported here. No `sorry`. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
