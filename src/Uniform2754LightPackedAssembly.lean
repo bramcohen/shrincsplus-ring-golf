@@ -21,8 +21,10 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
               ChainRepairPhysicalPool/Bill (<= program G p last/10^6, ChainRepairGapLoadBudget with 1582594199 ticks).
               The target is a budget share (62378397285/10^7 minus batchedUpper minus 1012.982 leaves batchedReserve),
               not a proved quote, so deep needs a high-load owner result about 786/10^6 below trimQuote. Open.
-              Wired in LightPackedThree (needs the w2-three and w4-kh overlays): packed_route_batchedFit_from_books
-              takes three from Project.byBooks (books C, per-load excess bound). Closed assembly over the owners:
+              three at the use site (with the w2-three and w4-kh overlays): apply Project.byBooks (books C, per-load
+              excess bound) to supply the three hypothesis; no wrapper module imports it. Likewise the fitted bases:
+              pass Sources.BaseMenus.base (w6-base-menus overlay) as the base argument of PackedPlan.ofRows. Closed
+              assembly over the owners:
               LightPackedOwners packed_route_from_owners (three, later, bills, check, direct, projection, inc, plan,
               deep); complete without its own premise: LightPackedComplete packed_route_batchedFit_from_five.
               Owner route (W2, per primary): Project.bySchedule concludes
