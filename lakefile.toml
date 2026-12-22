@@ -10209,6 +10209,7 @@ globs = [
   "Uniform2754LightCompactChecks",
   "Uniform2754LightCompactLate",
   "Uniform2754LightCompactPanel",
+  "Uniform2754LightCompactReceipt",
   "Uniform2754LightCompactTen",
   "Uniform2754LightCompactTotal",
   "Uniform2754LightCompleteFour",
