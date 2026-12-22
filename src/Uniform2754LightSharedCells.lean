@@ -12,9 +12,17 @@ open Reuse WideFinal
 noncomputable section
 set_option maxHeartbeats 2600000
 
+/-- The second cold group can read the first group's table at a
+window with no cold budget. Only one cold mirror needs certification. -/
+theorem coldRows_two_from_zero (q : ℕ) (z : Window) (E L a j : ℕ) :
+    coldRows q 2 z E L a j = coldRows q 0 (zeroCold z) E L a j := by
+  rw [coldRows_zeroCold q 2 (by decide)]
+  simp only [coldRows, WideFinal.choices, billFlag, upperProfile, zeroCold, ite_self]
+
+#print axioms coldRows_two_from_zero
+
 structure SharedCells where
   cold0 : Window → ℕ → ℕ → ℕ
-  cold2 : Window → ℕ → ℕ → ℕ
   price01 : Window → ℕ → ℕ → ℕ → ℕ → ℕ
   price23 : Window → ℕ → ℕ → ℕ → ℕ → ℕ
 
@@ -22,14 +30,12 @@ def SharedCells.atRow (S : SharedCells) (q : ℕ) (w : Window) (x : ℕ) : CellB
   let e := x%(q+1)
   let l := x/(q+1)
   let z := WideFinal.advance w e l
-  ⟨S.cold0 z, S.cold2 (zeroCold z), S.price01 (nearWindow w) e l, S.price23 (nearWindow w) e l⟩
+  ⟨S.cold0 z, S.cold0 (zeroCold z), S.price01 (nearWindow w) e l, S.price23 (nearWindow w) e l⟩
 
 theorem sharedCells_valid (S : SharedCells) (F : FeeTable) (i : Fin 3) (q : ℕ)
     (inc fst : Bool) (w : Window)
     (cold : ∀ z : Window, z.k+z.x ≤ q → ∀ a j, a ≤ 25 → a+j+z.x ≤ q-z.k →
       coldRows q 0 z 0 0 a j ≤ S.cold0 z a j)
-    (warm : ∀ z : Window, z.z = 0 → z.tz = 0 → z.k+z.x ≤ q →
-      ∀ a j, a ≤ 25 → a+j+z.x ≤ q-z.k → coldRows q 2 z 0 0 a j ≤ S.cold2 z a j)
     (price : ∀ v : Window, nearWindow v = v → ∀ e l, v.k+v.x+e+l ≤ q →
       ∀ a j, a ≤ 25 → a+j+v.x ≤ q-(v.k+e+l) →
       let T := tableJ F i q inc fst v e l
@@ -47,8 +53,8 @@ theorem sharedCells_valid (S : SharedCells) (F : FeeTable) (i : Fin 3) (q : ℕ)
     omega
   have cap : a ≤ 25 := by omega
   refine ⟨cold z active a j cap fit, ?_, price (nearWindow w) rfl (x%(q+1)) (x/(q+1)) act a j cap fit⟩
-  rw [coldRows_zeroCold q 2 (by decide)]
-  exact warm (zeroCold z) rfl rfl active a j cap fit
+  rw [coldRows_two_from_zero]
+  exact cold (zeroCold z) active a j cap fit
 
 #print axioms sharedCells_valid
 end
