@@ -1,3 +1,4 @@
+import Mathlib.Tactic.IntervalCases
 import Uniform2754LightLateGridCells
 
 /-! UNTESTED. Rows of the dot cube restricted to the cells with `l + i + g <= s.q`. `ClippedRow s j W l` is the row at `l`;
