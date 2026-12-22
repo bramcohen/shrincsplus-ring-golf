@@ -2,8 +2,7 @@ import Uniform2754LightRootClip
 
 /-! UNTESTED. A forced default of the root price columns. The digit table has `digits l true = 0` for every `l`, so
 `digit l j 1 = 0` (`digit_flag_one`); the closed start then vanishes for `F = 1` (`start_flag_one`), hence the root state
-(`root_flag_one`) and every root price term with `F = 1` (`rootTerm_flag_one`). A consumer need not run the `F = 1` rows of
-the root checks. No `sorry`. -/
+(`root_flag_one`), so a consumer need not run the `F = 1` start values of the root checks. No `sorry`. -/
 namespace WarmCore.Intake.Light
 open Token
 
