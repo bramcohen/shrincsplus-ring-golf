@@ -10678,6 +10678,7 @@ globs = [
   "Uniform2754LightSlotGridBridge",
   "Uniform2754LightSlotGridDot",
   "Uniform2754LightSlotMenu",
+  "Uniform2754LightSlotReads",
   "Uniform2754LightSlotRuns",
   "Uniform2754LightSlotSelect",
   "Uniform2754LightSlotSource",
