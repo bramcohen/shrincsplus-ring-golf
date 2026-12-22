@@ -10520,6 +10520,7 @@ globs = [
   "Uniform2754LightRankLimbs",
   "Uniform2754LightRankSlice",
   "Uniform2754LightRateCache",
+  "Uniform2754LightRateNone",
   "Uniform2754LightReceiptPlan",
   "Uniform2754LightRecordCases",
   "Uniform2754LightRecordCeiling",
