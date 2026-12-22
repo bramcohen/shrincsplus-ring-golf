@@ -1,4 +1,4 @@
-import Uniform2754CompleteFrontBins
+import Uniform2754CompleteQuotientBins
 import Uniform2754ChainThreeUniform
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Three
 open Finset Contacts Batch
@@ -27,35 +27,7 @@ abbrev Data (n : ℕ) := (Owner × (Fin n → Owner)) × DrawRanks n × Directio
 def record (z : Ticket × Bucket n) : Data n :=
   ((z.1.1.1,fun i => (z.2 i).1.1),(z.1.2,fun i => (z.2 i).2),turnTape z.1,fun i => turnTape (z.2 i))
 
-def root (k : Fin 3) (u : Owner) : Site :=
-  ⟨u.val % Event.width k,lt_of_lt_of_le (Nat.mod_lt _ (Event.limits k).1)
-    ((Event.limits k).2.trans (by decide))⟩
-
-def offset (k : Fin 3) (u v : Owner) := normal (root k u) 0 0 (root k v)
-
-theorem track (k : Fin 3) (r x : Ticket) (d : ℕ) (hi : d ≤ 46) :
-    (Coins.through (turnTape x) (offset k r.1.1 x.1.1)).site d =
-      normal ((Event.path k r).site 0) 0 d ((Event.path k x).site d) := by
-  induction d with
-  | zero => rfl
-  | succ d ih =>
-    rw [Path.follows,Path.follows (Event.path k x),normalStep _ (by omega),ih (by omega)]
-    have bit : Coins.bitAt (turnTape x) d = Event.turn x d := by
-      simp only [Coins.bitAt,turnTape,show 45-(45-d)=d by omega]
-    exact congrArg _ bit
-
-/-- The physical turn tape determines the whole lane. Rewinding from
-its first contact recovers the difference of the original owner sites. -/
-theorem startEq {v : Role} {r x : Ticket} (cf : firstContact k 0 r x v) :
-    Coins.start 0 (turnTape x) v = offset k r.1.1 x.1.1 := by
-  have hi := fc_land cf (by decide)
-  have h := Coins.siteSame (tracks_of_contact cf.1)
-    (exposes_turn cf.1.2.2 cf.1.1.2.1) le_rfl
-    (show 0+v.lag ≤ 46 by omega)
-  exact (Coins.travel _ (0+v.lag)).injective
-    (h.trans (track k r x _ (by omega)).symm)
-
-#print axioms startEq
+open CarrierEncode.OwnerCode (offset quotients)
 
 def round (k : Fin 3) (z : Data n) : Coins.Round n :=
   (z.2.1,z.2.2.1,fun i => (offset k z.1.1 (z.1.2 i),z.2.2.2 i))
@@ -64,7 +36,7 @@ theorem roundEq (r : Ticket) (b : Bucket n) (vs : Fin n → Role)
     (cf : ∀ i,firstContact k 0 r (b i) (vs i)) :
     roundOf 0 b r vs = round k (record (r,b)) := by
   refine Prod.ext rfl (Prod.ext rfl (funext fun i => Prod.ext ?_ rfl))
-  exact startEq (cf i)
+  exact CarrierEncode.OwnerCode.startEq (cf i)
 
 #print axioms roundEq
 
@@ -115,7 +87,7 @@ open Rolling
 open CarrierTapePaid CarrierClose CarrierSupply CarrierRolled CarrierAccept
 
 /-- One row of the weighted cover. The code set remembers joint rank
-and owner conditions. The seed sets are allowed to depend on the target tape. -/
+and owner quotient conditions. The seed sets are allowed to depend on the target tape. -/
 structure Pool (n : ℕ) where
   seeds : Directions → Fin n → Finset Coins.Seed
   hot : Fin n → Bool
@@ -133,7 +105,7 @@ def physicalSeeds (k : Fin 3) (b : Bucket n) (r : Ticket) :=
   (round k (record (r,b))).2.2
 
 def Pool.contains (p : Pool n) (k : Fin 3) (s : ℕ) (b : Bucket n) (r : Ticket) :=
-  (∀ u, (owners (b,r), CarrierEncode.front s (drawOf (b,r)) u) ∈ p.codes) ∧
+  (∀ u, (quotients k (b,r), CarrierEncode.front s (drawOf (b,r)) u) ∈ p.codes) ∧
   p.hot = (fun i => live (play (physicalSeeds k b r i)) (goal 0 (turnTape r)) s) ∧
   ∀ i, physicalSeeds k b r i ∈ p.seeds (turnTape r) i
 
@@ -153,14 +125,13 @@ theorem Pool.paid (p : Pool n) (hj : j.val ≤ 27) (ok : p.valid (alignedStart j
     (bound : ∀ d∈datesFrom (alignedStart j), BinBound (n:=n) g q f d M (W d)) :
     occurrenceCost (rowEvent (p.event k j)) k n ≤ p.price k (alignedStart j) W := by
   obtain ⟨lo,hi,four,_⟩ := alignedBounds hj
-  have h := frontBins (k:=k) (s:=alignedStart j) (B:=0) (n:=n) four (by omega)
-    (by omega) (by decide) lo (rowEvent (p.event k j))
+  have h := quotientBins (k:=k) (s:=alignedStart j) (n:=n) four (by omega) lo (rowEvent (p.event k j))
     (fun _ : Unit => p.seeds) (fun _ => p.hot) (fun _ => p.codes)
     (fun b x m => ((atRow _ b x).mp m).2) (by
       intro b x m vs cf
       refine ⟨(),?_⟩
       have e : seedsOf 0 b vs = physicalSeeds k b x := congrArg (fun z => z.2.2) (roundEq x b vs cf)
-      unfold frontFits
+      unfold quotientFits
       rw [e]
       exact ((atRow _ b x).mp m).1)
     (fun _ => p.initial) ok.1 (fun _ => p.density) (fun _ => ok.2) wave g M W bound
