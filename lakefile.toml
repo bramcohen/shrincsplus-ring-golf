@@ -10744,6 +10744,7 @@ globs = [
   "Uniform2754LightTiledSharedTotal",
   "Uniform2754LightTopDiv",
   "Uniform2754LightTraceAmounts",
+  "Uniform2754LightTraceQ9",
   "Uniform2754LightTraceRows",
   "Uniform2754LightTraceSaved",
   "Uniform2754LightTraceStream64Q9",
