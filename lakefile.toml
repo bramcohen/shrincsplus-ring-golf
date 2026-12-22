@@ -6323,6 +6323,7 @@ globs = [
   "Uniform2754CompleteSizes",
   "Uniform2754CompleteSlotFee",
   "Uniform2754CompleteSlotPacket",
+  "Uniform2754CompleteSlotProduct",
   "Uniform2754CompleteSlotRecords",
   "Uniform2754CompleteSlotRoute",
   "Uniform2754CompleteSlotSupport",
