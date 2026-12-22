@@ -34,6 +34,28 @@ theorem cached_ceiling (A : FittedLoad) (t : Fin 28) (tags : Tags)
   rw [(checked i).exact m hm]
   exact le_rfl
 
+/-- Each cached stage can be checked independently. The final sum
+uses the supplied row bounds without evaluating the tag recurrence. -/
+theorem pooled_of_cached_rows (A : Fin 28 → FittedLoad) (tags : Fin 28 → Tags)
+    (rows : Fin 28 → ℕ → ℕ → ℕ) (cap : Fin 28 → ℕ)
+    (cache : ∀ t : Fin 28, 2 ≤ t.val → ∀ i,
+      FitMenu.CacheOK (Event.width i) (t.val+1) ((A t).base i) (A t).last (tags t i))
+    (checked : ∀ t : Fin 28, 2 ≤ t.val → ∀ b < 8, ∀ i < 3,
+      (((A t).cachedInputs t (tags t)).bill t b i).2 ≤ rows t b i)
+    (totals : ∀ t : Fin 28, 2 ≤ t.val →
+      ((List.range 24).map fun j => rows t (j/3) (j%3)).sum ≤ cap t * 10^6) :
+    pooledCeiling A ≤ ∑ t, cap t := by
+  unfold pooledCeiling
+  refine sum_le_sum fun t _ => ?_
+  split
+  · rename_i lo
+    exact ((A t).cached_ceiling t (tags t) (cache t lo)).trans
+      (TicketInputs.ceiling_of_rows ((A t).cachedInputs t (tags t))
+        t (rows t) (cap t) (checked t lo) (totals t lo))
+  · exact Nat.zero_le _
+
+#print axioms pooled_of_cached_rows
+
 theorem retained_cached {budget : ℚ} (now : Current) {K : GridInvoice.WidthPolicy} {Y : GridInvoice.Values}
     (good : GridInvoice.Accepted grid K Y) (A : Fin 28 → FittedLoad) (cap : Fin 28 → ℕ)
     (ok : ∀ t : Fin 28, 2 ≤ t.val → (A t).Unpacked t)
