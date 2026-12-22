@@ -9932,6 +9932,7 @@ globs = [
   "Uniform2754LightPackedCheck",
   "Uniform2754LightPackedDot",
   "Uniform2754LightPackedProfiles",
+  "Uniform2754LightPackedSource",
   "Uniform2754LightPaidFromCaps",
   "Uniform2754LightPartialWords",
   "Uniform2754LightPilotBasics",
