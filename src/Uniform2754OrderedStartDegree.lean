@@ -52,14 +52,14 @@ theorem degreeNN (h : ℕ) (Y : Rolling.Table) (pos : Rolling.good Y) :
 namespace PhysicalRow
 open _root_.Uniform2754.OrderedStart.Pivot (excess excessNN baseNN corrections slot liveSlot)
 
-def coefficientAt (a : PhysicalRow k n j) (h : ℕ) :=
-  let D := censusDate j - (j+1)
+def coefficientAt (a : PhysicalRow k n j s) (h : ℕ) :=
+  let D := s - (j+1)
   _root_.Uniform2754.OrderedStart.Pivot.base D ^ h *
     ((n.choose h : ℚ) + _root_.Uniform2754.OrderedStart.Pivot.corrections n h a.xs.toFinset (fun z => _root_.Uniform2754.OrderedStart.Pivot.excess D z.i))
 
-theorem spreadSum (a : PhysicalRow k n j) (h : ℕ) :
+theorem spreadSum (a : PhysicalRow k n j s) (h : ℕ) :
     ∑ R ∈ (univ : Finset (Fin n)).powersetCard h, a.spread R ≤ a.coefficientAt h := by
-  let D := censusDate j - (j+1)
+  let D := s - (j+1)
   let Q := (univ : Finset (Fin n))
   have live (i : Fin n) (_ : i ∈ Q)
       (ne : _root_.Uniform2754.OrderedStart.Pivot.excess D (_root_.Uniform2754.OrderedStart.Pivot.depth a.xs i) ≠ 0) :
@@ -83,14 +83,14 @@ theorem spreadSum (a : PhysicalRow k n j) (h : ℕ) :
   unfold spread
   rw [(mem_powersetCard.mp hr).2]
 
-theorem chargeSum (a : PhysicalRow k n j) (hj : j < 26) (h : ℕ) :
+theorem chargeSum (a : PhysicalRow k n j s) (hj : j < 26) (h : ℕ) :
     ∑ R ∈ (univ : Finset (Fin n)).powersetCard h, a.charge R ≤ a.size * a.coefficientAt h := by
   refine le_trans ?_ (mul_le_mul_of_nonneg_left (a.spreadSum h) a.sizeNN)
   rw [mul_sum]
   exact sum_le_sum fun R _ => a.chargeBound hj R
 
-theorem totalCap (a : PhysicalRow k n j) (hj : j < 26) (L : ℕ → Rolling.Step) (F : ℕ → ℚ)
-    (cap : ∀ h ≤ n, degreeRate h (rawTable (censusDate j) L) ≤ F h) :
+theorem totalCap (a : PhysicalRow k n j s) (hj : j < 26) (L : ℕ → Rolling.Step) (F : ℕ → ℚ)
+    (cap : ∀ h ≤ n, degreeRate h (rawTable s L) ≤ F h) :
     a.totalFee L ≤ a.size * ∑ h ∈ range (n+1), a.coefficientAt h * F h := by
   have map (R : Finset (Fin n)) (_ : R ∈ univ) : R.card ∈ range (n+1) := by
     exact mem_range.mpr (Nat.lt_succ_of_le (by simpa using card_le_univ R))
@@ -105,7 +105,7 @@ theorem totalCap (a : PhysicalRow k n j) (hj : j < 26) (L : ℕ → Rolling.Step
   have nn : 0 ≤ ∑ R ∈ (univ : Finset (Fin n)).powersetCard h, a.charge R :=
     sum_nonneg fun R _ => mul_nonneg (jointRateNN ..)
       (mul_nonneg (prod_nonneg fun _ _ => Nat.cast_nonneg _) (by positivity))
-  have dn := degreeNN h (rawTable (censusDate j) L)
+  have dn := degreeNN h (rawTable s L)
     (fun p => mul_nonneg (Nat.cast_nonneg _) (rolledGood L _ p))
   refine le_trans ?_ (mul_le_mul (a.chargeSum hj h) (cap h (Nat.le_of_lt_succ (mem_range.mp hh)))
     dn (nn.trans (a.chargeSum hj h)))

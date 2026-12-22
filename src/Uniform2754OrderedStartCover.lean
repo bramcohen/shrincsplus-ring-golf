@@ -48,9 +48,9 @@ namespace Prefix
 variable {m : Fin 9}
 attribute [local irreducible] support codes
 
-theorem rowCovers (hj : j < 26) (b : Bucket n) (x : Ticket)
+theorem rowCovers (hj : j < 26) (hc : validCut j s) (b : Bucket n) (x : Ticket)
     (h : completeClass j (span j) (span_le j) m k n b x) :
-    ∃ a : ↥(support k n j m), (row hj a).coded b x := by
+    ∃ a : ↥(support k n j m), (row hj hc a).coded b x := by
   let z := (b,x)
   let a : ↥(support k n j m) := ⟨pattern k j z,memSupport.mpr ⟨z,h,rfl⟩⟩
   refine ⟨a,⟨zeroRank x,fixedSelf _ _,rfl,rfl⟩,?_,?_⟩
@@ -67,22 +67,22 @@ theorem rowCovers (hj : j < 26) (b : Bucket n) (x : Ticket)
     rw [sameFrame k same]
     exact mr
   intro u
-  change (CarrierEncode.owners z,CarrierEncode.front (censusDate j) (drawOf z) u) ∈ codes k m a.val
+  change (CarrierEncode.owners z,CarrierEncode.front s (drawOf z) u) ∈ codes s k m a.val
   unfold codes
   exact mem_filter.mpr ⟨mem_univ _,z,⟨h,rfl⟩,u,rfl⟩
 
-def invoice (k : Fin 3) (n j : ℕ) (m : Fin 9) (hj : j < 26) (F : ℕ → ℚ) :=
-  ∑ a : ↥(support k n j m), (row hj a).estimate F
+def invoice (k : Fin 3) (n j : ℕ) (m : Fin 9) (hj : j < 26) (hc : validCut j s) (F : ℕ → ℚ) :=
+  ∑ a : ↥(support k n j m), (row hj hc a).estimate F
 
-theorem invoiceBound (k : Fin 3) (hn : 0 < n) (hj : j < 26) (m : Fin 9)
+theorem invoiceBound (k : Fin 3) (hn : 0 < n) (hj : j < 26) (hc : validCut j s) (m : Fin 9)
     (wave : WaveCap n q f) (g : ℕ) (M : Policies)
     (W : ℕ → Rolling.Census → CarrierAccept.Shape → ℚ)
-    (budget : ∀ d ∈ datesFrom (censusDate j), CarrierSupply.BinBound (n:=n) g q f d M (W d))
+    (budget : ∀ d ∈ datesFrom s, CarrierSupply.BinBound (n:=n) g q f d M (W d))
     (F : ℕ → ℚ) (cap : ∀ h ≤ n, degreeRate h
-      (rawTable (censusDate j) (fun d => (binTable n (W d)).step d)) ≤ F h) :
+      (rawTable s (fun d => (binTable n (W d)).step d)) ≤ F h) :
     piece k n j m ≤ Load.unitCap k *
-      (invoice k n j m hj F / Fintype.card Ticket) / Fintype.card (Bucket n) :=
-  PhysicalRow.codedNumeric hn hj m (row (k:=k) (n:=n) (m:=m) hj) (rowCovers hj)
+      (invoice k n j m hj hc F / Fintype.card Ticket) / Fintype.card (Bucket n) :=
+  PhysicalRow.codedNumeric hn hj hc m (row (k:=k) (n:=n) (m:=m) hj hc) (rowCovers hj hc)
     wave g M W budget F cap
 
 #print axioms invoiceBound

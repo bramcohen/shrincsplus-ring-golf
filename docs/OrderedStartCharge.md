@@ -332,3 +332,12 @@ site and the sibling frame. Representatives set each rank word to zero.
 of events realizing the row. `Prefix.invoiceBound` discharges the cover
 hypothesis of `codedNumeric`. The remaining numerical work includes
 bounding the sum over realized patterns and certifying the degree rates.
+
+## Choosing a later cut
+
+For a terminal estimate the date s can now vary by cell. A proof of
+`validCut j s` requires a multiple of four at most 36 and at least ten
+turns after j+1. The same s determines the prefix rank projection,
+the marked coefficients and the first rolled table. `defaultCut hj`
+recovers the earliest such date. `Prefix.invoiceBound` works at any
+one valid date without summing the prices of alternative dates.

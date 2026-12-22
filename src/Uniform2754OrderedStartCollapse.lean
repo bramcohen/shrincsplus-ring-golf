@@ -69,18 +69,18 @@ theorem reserveAt (N B s : ℕ) (p : Lane) (h : Bool)
 
 namespace PhysicalRow
 
-def charge (a : PhysicalRow k n j) (R : Finset (Fin n)) :=
-  jointRate k (censusDate j) j a.P a.H a.w a.xs R *
+def charge (a : PhysicalRow k n j s) (R : Finset (Fin n)) :=
+  jointRate k s j a.P a.H a.w a.xs R *
     (inactive a.pools R * ((2:ℚ)^46)^R.card)
 
-theorem openEq (a : PhysicalRow k n j) (b : Lanes n) (h : Fin n → Bool)
+theorem openEq (a : PhysicalRow k n j s) (b : Lanes n) (h : Fin n → Bool)
     (m : b ∈ startSet h) :
-    opening k (censusDate j) j a.P a.H a.w a.xs a.pools h b = a.charge (occupied b) := by
+    opening k s j a.P a.H a.w a.xs a.pools h b = a.charge (occupied b) := by
   unfold opening charge
   congr 1
   unfold inactive
   rw [←prod_const,←prod_sdiff (f:=fun i => Account.reserve (a.pools i).card
-    (initialAccounts (j+1) (censusDate j) h i) (censusDate j) (b i)) (subset_univ (occupied b))]
+    (initialAccounts (j+1) s h i) s (b i)) (subset_univ (occupied b))]
   congr 1
   · apply prod_congr rfl
     intro i hi
@@ -90,10 +90,9 @@ theorem openEq (a : PhysicalRow k n j) (b : Lanes n) (h : Fin n → Bool)
   intro i hi
   rw [initialAccounts,reserveAt _ _ _ _ _ ((mem_filter.mp m).2 i),if_neg (mem_filter.mp hi).2]
 
-theorem bySet (a : PhysicalRow k n j) (L : ℕ → Rolling.Step) :
+theorem bySet (a : PhysicalRow k n j s) (L : ℕ → Rolling.Step) :
     a.totalFee L = ∑ R : Finset (Fin n), a.charge R *
-      degreeRate R.card (rawTable (censusDate j) L) := by
-  let s := censusDate j
+      degreeRate R.card (rawTable s L) := by
   let Y := rawTable s L
   trans ∑ b ∈ states n, a.charge (occupied b) * Y (Account.census b)
   · rw [←sum_fiberwise (s:=states n) (g:=CarrierEncode.flags)]

@@ -67,9 +67,9 @@ theorem memSupport {a : Pattern n j} :
     a ∈ support k n j m ↔ ∃ z, realizes k m a z := by
   simp only [support,mem_image,mem_filter,mem_univ,true_and,realizes]
 
-def codes (k : Fin 3) (m : Fin 9) (a : Pattern n j) : Finset (PrefixCode n) :=
+def codes (s : ℕ) (k : Fin 3) (m : Fin 9) (a : Pattern n j) : Finset (PrefixCode n) :=
   univ.filter fun c => ∃ z, realizes k m a z ∧ ∃ u,
-    (CarrierEncode.owners z, CarrierEncode.front (censusDate j) (drawOf z) u) = c
+    (CarrierEncode.owners z, CarrierEncode.front s (drawOf z) u) = c
 
 theorem selectedShape (hj : j < 26) (z : Bucket n × Ticket) {a : Pattern n j}
     (h : realizes k m a z) :
@@ -94,13 +94,14 @@ def origin (a : ↥(support k n j m)) : Bucket n × Ticket :=
 theorem originOk (a : ↥(support k n j m)) : realizes k m a.val (origin a) :=
   (memSupport.mp a.property).choose_spec
 
-def row (hj : j < 26) (a : ↥(support k n j m)) : PhysicalRow k n j where
+def row (hj : j < 26) (hc : validCut j s) (a : ↥(support k n j m)) : PhysicalRow k n j s where
   y := (Event.path k (origin a).2).site (j+1)
   P := fixed a.val.target
   H := fun i => fixed (a.val.helper i)
   w := Event.path k (origin a).2
   xs := a.val.marks
-  codes := codes k m a.val
+  cut := hc
+  codes := codes s k m a.val
   exposed := fixedExposure k (by omega) _
   site := fun x hx => sameSite k (hx.2.trans
     (congrArg Pattern.target (originOk a).2).symm) _ le_rfl

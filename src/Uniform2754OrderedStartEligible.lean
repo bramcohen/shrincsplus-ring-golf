@@ -81,7 +81,13 @@ theorem goalRepr (lo : B ≤ s) (hi : s < 46)
     (exposes_turn (readBitsOk x B (46-B)).2
       (by rw [(readBitsOk x B (46-B)).1];omega)) lo hi).1
 
-structure PhysicalRow (k : Fin 3) (n j : ℕ) where
+def validCut (j s : ℕ) := s % 4 = 0 ∧ s ≤ 36 ∧ j+1+10 ≤ s
+
+theorem defaultCut (hj : j < 26) : validCut j (censusDate j) :=
+  ⟨(window hj).1,(window hj).2.1,(window hj).2.2.1⟩
+
+structure PhysicalRow (k : Fin 3) (n j s : ℕ) where
+  cut : validCut j s
   y : Site
   P : Ticket → Prop
   H : Fin n → Ticket → Prop
@@ -95,14 +101,14 @@ structure PhysicalRow (k : Fin 3) (n j : ℕ) where
 
 namespace PhysicalRow
 
-def ownersAt (a : PhysicalRow k n j) :=
+def ownersAt (a : PhysicalRow k n j s) :=
   _root_.Uniform2754.OrderedStart.Pivot.prior k j a.w a.xs a.H
 
-def pools (a : PhysicalRow k n j) (i : Fin n) :=
-  family k (j+1) (censusDate j) a.y (a.ownersAt i)
+def pools (a : PhysicalRow k n j s) (i : Fin n) :=
+  family k (j+1) s a.y (a.ownersAt i)
 
-def fee (a : PhysicalRow k n j) (h : Fin n → Bool) (L : ℕ → Rolling.Step) :=
-  initialCost k (censusDate j) j a.P a.H a.w a.xs a.pools h L
+def fee (a : PhysicalRow k n j s) (h : Fin n → Bool) (L : ℕ → Rolling.Step) :=
+  initialCost k s j a.P a.H a.w a.xs a.pools h L
 
 end PhysicalRow
 

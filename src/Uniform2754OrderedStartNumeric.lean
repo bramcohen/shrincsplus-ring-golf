@@ -45,47 +45,47 @@ open Coins.Account.CarrierSupply Coins.Account.CarrierRolled Coins.Account.Carri
 
 namespace PhysicalRow
 
-def estimate (a : PhysicalRow k n j) (F : ℕ → ℚ) :=
+def estimate (a : PhysicalRow k n j s) (F : ℕ → ℚ) :=
   tickets a.P * (∏ i, tickets (a.ownersAt i)) *
     (∑ h ∈ range (n+1), a.coefficientAt h * F h) * a.codes.card
 
-theorem estimateBound (a : PhysicalRow k n j) (hj : j < 26) (L : ℕ → Rolling.Step)
-    (F : ℕ → ℚ) (cap : ∀ h ≤ n, degreeRate h (rawTable (censusDate j) L) ≤ F h) :
+theorem estimateBound (a : PhysicalRow k n j s) (hj : j < 26) (L : ℕ → Rolling.Step)
+    (F : ℕ → ℚ) (cap : ∀ h ≤ n, degreeRate h (rawTable s L) ≤ F h) :
     a.totalFee L * Fintype.card Tape * a.codes.card ≤ a.estimate F := by
   apply mul_le_mul_of_nonneg_right _ (Nat.cast_nonneg _)
   refine (mul_le_mul_of_nonneg_right (a.totalCap hj L F cap) (Nat.cast_nonneg _)).trans_eq ?_
   have eq : (Fintype.card Tape : ℚ) = 2^46 := by norm_num [Tape]
   rw [eq,size,mul_right_comm,mul_right_comm _ _ ((2:ℚ)^46),div_mul_cancel₀ _ (by positivity)]
 
-theorem numeric {J : Type} [Fintype J] (hn : 0 < n) (hj : j < 26) (m : Fin 9)
-    (rows : J → PhysicalRow k n j)
+theorem numeric {J : Type} [Fintype J] (hn : 0 < n) (hj : j < 26) (hc : validCut j s) (m : Fin 9)
+    (rows : J → PhysicalRow k n j s)
     (cover : ∀ b x, completeClass j (span j) (span_le j) m k n b x →
       ∃ i, (rows i).covers b x)
     (wave : WaveCap n q f) (g : ℕ) (M : Policies)
     (W : ℕ → Rolling.Census → CarrierAccept.Shape → ℚ)
-    (budget : ∀ d ∈ datesFrom (censusDate j), CarrierSupply.BinBound (n:=n) g q f d M (W d))
+    (budget : ∀ d ∈ datesFrom s, CarrierSupply.BinBound (n:=n) g q f d M (W d))
     (F : ℕ → ℚ) (cap : ∀ h ≤ n, degreeRate h
-      (rawTable (censusDate j) (fun d => (binTable n (W d)).step d)) ≤ F h) :
+      (rawTable s (fun d => (binTable n (W d)).step d)) ≤ F h) :
     piece k n j m ≤ Load.unitCap k *
       ((∑ i, (rows i).estimate F) / Fintype.card Ticket) / Fintype.card (Bucket n) := by
-  refine (price hn hj m rows cover wave g M W budget).trans ?_
+  refine (price hn hj hc m rows cover wave g M W budget).trans ?_
   apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
   apply mul_le_mul_of_nonneg_left _ (Load.capPos k)
   apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
   exact sum_le_sum fun i _ => (rows i).estimateBound hj _ F cap
 
-theorem codedNumeric {J : Type} [Fintype J] (hn : 0 < n) (hj : j < 26) (m : Fin 9)
-    (rows : J → PhysicalRow k n j)
+theorem codedNumeric {J : Type} [Fintype J] (hn : 0 < n) (hj : j < 26) (hc : validCut j s) (m : Fin 9)
+    (rows : J → PhysicalRow k n j s)
     (cover : ∀ b x, completeClass j (span j) (span_le j) m k n b x →
       ∃ i, (rows i).coded b x)
     (wave : WaveCap n q f) (g : ℕ) (M : Policies)
     (W : ℕ → Rolling.Census → CarrierAccept.Shape → ℚ)
-    (budget : ∀ d ∈ datesFrom (censusDate j), CarrierSupply.BinBound (n:=n) g q f d M (W d))
+    (budget : ∀ d ∈ datesFrom s, CarrierSupply.BinBound (n:=n) g q f d M (W d))
     (F : ℕ → ℚ) (cap : ∀ h ≤ n, degreeRate h
-      (rawTable (censusDate j) (fun d => (binTable n (W d)).step d)) ≤ F h) :
+      (rawTable s (fun d => (binTable n (W d)).step d)) ≤ F h) :
     piece k n j m ≤ Load.unitCap k *
       ((∑ i, (rows i).estimate F) / Fintype.card Ticket) / Fintype.card (Bucket n) := by
-  refine (codedPrice hn hj m rows cover wave g M W budget).trans ?_
+  refine (codedPrice hn hj hc m rows cover wave g M W budget).trans ?_
   apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
   apply mul_le_mul_of_nonneg_left _ (Load.capPos k)
   apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)

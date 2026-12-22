@@ -56,15 +56,15 @@ theorem divideMass (hi : s ≤ 46) (P : Ticket → Prop) :
 
 namespace PhysicalRow
 
-def spread (a : PhysicalRow k n j) (R : Finset (Fin n)) :=
-  _root_.Uniform2754.OrderedStart.Pivot.base (censusDate j - (j+1)) ^ R.card *
+def spread (a : PhysicalRow k n j s) (R : Finset (Fin n)) :=
+  _root_.Uniform2754.OrderedStart.Pivot.base (s - (j+1)) ^ R.card *
     _root_.Uniform2754.OrderedStart.Pivot.factor (fun i =>
-      _root_.Uniform2754.OrderedStart.Pivot.excess (censusDate j - (j+1)) (_root_.Uniform2754.OrderedStart.Pivot.depth a.xs i)) R
+      _root_.Uniform2754.OrderedStart.Pivot.excess (s - (j+1)) (_root_.Uniform2754.OrderedStart.Pivot.depth a.xs i)) R
 
-def size (a : PhysicalRow k n j) :=
+def size (a : PhysicalRow k n j s) :=
   (tickets a.P / 2^46) * ∏ i, tickets (a.ownersAt i)
 
-theorem sizeNN (a : PhysicalRow k n j) : 0 ≤ a.size :=
+theorem sizeNN (a : PhysicalRow k n j s) : 0 ≤ a.size :=
   mul_nonneg (div_nonneg (Nat.cast_nonneg _) (by positivity))
     (prod_nonneg fun _ _ => Nat.cast_nonneg _)
 
@@ -73,10 +73,9 @@ private theorem rearrange (a b c d e f g : ℚ) :
   rw [div_mul_eq_div_div]
   ring
 
-theorem chargeBound (a : PhysicalRow k n j) (hj : j < 26) (R : Finset (Fin n)) :
+theorem chargeBound (a : PhysicalRow k n j s) (_hj : j < 26) (R : Finset (Fin n)) :
     a.charge R ≤ a.size * a.spread R := by
-  let s := censusDate j
-  have hs : s ≤ 46 := (window hj).2.1.trans (by decide)
+  have hs : s ≤ 46 := a.cut.2.1.trans (by decide)
   have active : ((∏ i ∈ R, Seeds.mass s (a.ownersAt i)) / ((2:ℚ)^s)^R.card) *
       ((2:ℚ)^46)^R.card = ∏ i ∈ R, tickets (a.ownersAt i) := by
     rw [←prod_const ((2:ℚ)^s),←prod_div_distrib,←prod_const ((2:ℚ)^46),←prod_mul_distrib]
@@ -86,8 +85,8 @@ theorem chargeBound (a : PhysicalRow k n j) (hj : j < 26) (R : Finset (Fin n)) :
   have idle : inactive a.pools R ≤ ∏ i ∈ univ \ R, tickets (a.ownersAt i) := by
     apply prod_le_prod (fun _ _ => Nat.cast_nonneg _)
     intro i _
-    obtain ⟨f,p,h⟩ := a.complete
-    exact Nat.cast_le.mpr (markedBound hj a.w a.y h a.past i).2.2
+    exact Nat.cast_le.mpr (sizeBound (T:=a.pools i) (B:=j+1) (y:=a.y) (k:=k)
+      (P:=a.ownersAt i) hs (fun _ h => memFamily.mp h))
   have sp : 0 ≤ a.spread R :=
     mul_nonneg (pow_nonneg (_root_.Uniform2754.OrderedStart.Pivot.baseNN _) _) (add_nonneg zero_le_one (sum_nonneg fun _ h =>
       _root_.Uniform2754.OrderedStart.Pivot.extraNN (fun _ _ => _root_.Uniform2754.OrderedStart.Pivot.excessNN _ _)
