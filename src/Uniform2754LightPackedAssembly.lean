@@ -14,6 +14,8 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
               totalCost tripleRows <= (Prices.targets exactRows).three (= batchedTargets.three) from
               cells : forall i j k, inRange j -> 4 <= i+1 -> 4 < k+j -> 10^6 * commonPrice k i *
               occurrenceCost (shape j 3) k (i+1) <= (u i j k : Q)/10^12 and room : unitTotal u <= 1870230649 * 10^6.
+              Against the ordered price on main: LightTripleOrdered.three_of_orderedTriple (cells against
+              Load.unitCap k * avg of the filtered draw prices, from CompleteOrdered.Forest.Physical.orderedTriple).
   complete    totalCost otherRows <= p.complete       exact identity only: LightCompletePrice (completeRows_actual);
               Reduced to cells: Physical.complete_of_cells (u v : CellUnits) from shortPay (minor rows, 5 <= i+1,
               8 < k+j+(i+1)) and longPay (long rows, 10 <= i+1) of the same cell form and
@@ -21,6 +23,10 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
               Direct route on main (public main 4251bce8): Physical.CompleteInvoice.complete
               (h : forall i, exists ticks, Paid i ticks) : totalCost otherRows <= (Prices.targets exactRows).complete
               (Uniform2754CompleteInvoice; also CompleteOrdered, CompleteSizes). Remaining premise: the Paid obligations.
+              Wrappers: LightCompleteFour (paid_four: load four costs zero ticks), LightCompletePool
+              (complete_pooled, 949 unused load-four ticks shared), LightCompleteOrdered (pooled price reduced to
+              upper bounds on ordered and alias fees, linking CompleteOrdered.residualBound). Certificates for loads
+              5..28 belong to the W4 worker (CompletePolicy, GridSteps).
   incomplete  totalCost gapRows <= p.gap              LightIncompletePrice gives the exact identity and Physical.gap_of_active_cells (pay on cells with
               inRange j, 4 <= i+1 and Major.threshold k j <= i+1 against D1.cells i j k / 10^8); candidate, conditional: Physical.Assembly.Stem.D1.paidBills
               (IncompleteD1PaidBill) gives totalCost gapRows <= 50813/100 = batchedTargets.gap (508.13), the real final
