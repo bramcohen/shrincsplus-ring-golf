@@ -24,6 +24,15 @@ theorem accumulate_flag_one (s : Setup) (l i m : Nat) :
   unfold accumulate
   simp [rootTerm_flag_one]
 
+/-- With the stream's `Packet.fee l 0 = 0` (`Stream.feeZero`, for `l < 10`) as hypothesis, the fast root rank is zero at flag one. -/
+theorem rank0Fast_flag_one (s : Setup) (l i g G : Nat) (hfee : Packet.fee l 0 = 0) :
+    rank0Fast s l i g 1 G = 0 := by
+  unfold rank0Fast
+  by_cases h : g = 0 ∧ G = 0
+  · rw [if_pos h, accumulate_flag_one, hfee]
+  · rw [if_neg h]
+
 #print axioms rootTerm_flag_one
+#print axioms rank0Fast_flag_one
 #print axioms accumulate_flag_one
 end WarmCore.Intake.Light
