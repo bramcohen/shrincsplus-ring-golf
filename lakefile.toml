@@ -10941,6 +10941,7 @@ globs = [
   "Uniform2754LightPrefixDigits",
   "Uniform2754LightPrefixRoute",
   "Uniform2754LightPrefixSum",
+  "Uniform2754LightPriceActive",
   "Uniform2754LightPriceDigits",
   "Uniform2754LightPriceDigitsBridge",
   "Uniform2754LightPriceForms",
