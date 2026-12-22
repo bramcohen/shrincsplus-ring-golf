@@ -16,7 +16,7 @@ namespace FittedLoad
 open _root_.Uniform2754.LightMatrixBank
 
 theorem matrixInvoice (A : TicketInputs) (t : Fin 28) (b : ℕ) (i : Fin 3)
-    (M : Bank) (p : FitMenu.Menu) (K : Bool → FitMenu.LaneTable)
+    (M : Bank) (p : Menu) (K : Bool → FitMenu.LaneTable)
     (B : ℕ → ℕ → ℕ → _root_.Uniform2754.LightKernelWords.Block)
     (matrix : FitMenu.MatrixValid (Event.width i) b (t.val+1) M)
     (exactTiles : FitMenu.ContinuationTiles M (t.val+1) p K)
