@@ -933,6 +933,16 @@ fresh cutoff with one low-bit mask per row.
 [D1FastDraw](../src/Uniform2754IncompleteD1FastDraw.lean) proves that the
 resulting `fastDraw` agrees with `drawWord` for every positive field width.
 
+[D1CloseProbe](../src/Uniform2754IncompleteD1CloseProbe.lean) reduces
+the closing price to five cases. Skip and append depend only on the
+combined marks. Updating an old cohort of size one, two or three uses
+one further case for each size.
+[D1ProbeRow](../src/Uniform2754IncompleteD1ProbeRow.lean) gives the
+corresponding row identity and proves invariance under repartition for
+the first two prices. [D1ProbePay](../src/Uniform2754IncompleteD1ProbePay.lean)
+writes the entire closing step as a sum of these five prices, each times
+a payment that is independent of the supplied marks.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
