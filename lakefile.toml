@@ -9028,6 +9028,7 @@ globs = [
   "Uniform2754LightChainChecks",
   "Uniform2754LightChainTerminal",
   "Uniform2754LightColdGroup",
+  "Uniform2754LightColdMasks",
   "Uniform2754LightColdPacked",
   "Uniform2754LightColdWords",
   "Uniform2754LightContractedBound",
