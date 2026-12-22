@@ -9,10 +9,8 @@ noncomputable section
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 20000
 
-open _root_.Uniform2754.LateProduct
-
 def degreePrice (n u c d : ℕ) : ℚ :=
-  (((price n u c : ℚ) + 1) / 2^192) / ((_root_.Uniform2754.LateProduct.V n u c d : ℚ) / 65536)
+  (((_root_.Uniform2754.LateProduct.price n u c : ℚ) + 1) / 2^192) / ((_root_.Uniform2754.LateProduct.V n u c d : ℚ) / 65536)
 
 def amount (c : ℕ) (x : Cell) (d : ℕ) : ℚ :=
   Load.unitCap x.1 * degreePrice (x.2.val+1) (Event.width x.1) c d
