@@ -10284,6 +10284,7 @@ globs = [
   "Uniform2754LightFrontCoeff",
   "Uniform2754LightFrontStride",
   "Uniform2754LightFrontWords",
+  "Uniform2754LightFullAuto",
   "Uniform2754LightFullMatrix",
   "Uniform2754LightGapLoad",
   "Uniform2754LightGapPrice",
