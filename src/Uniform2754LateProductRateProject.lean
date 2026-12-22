@@ -17,7 +17,7 @@ def testRow (src : Slab) (A k d b : Nat) :=
       let f := fun t => Raw.readRate (src e o t) k (r/4)
       decide (v ≤ 2^408 ∧ (if r%2 = 0 then f 0 else f 1 + f 2)*2^304 ≤ v*D)
 
-private theorem read_block (A e L j : Nat) (hj : j < L) :
+theorem read_block (A e L j : Nat) (hj : j < L) :
     read ((A >>> (768*(e*L))) &&& (2^(768*L)-1)) j = read A (e*L+j) := by
   have h : L = (L-j)+j := by omega
   have eq : 2^(768*L) = 2^(768*(L-j)) * 2^(768*j) := by
