@@ -10808,6 +10808,7 @@ globs = [
   "Uniform2754LightTraceStream64Q9",
   "Uniform2754LightTraceStrip",
   "Uniform2754LightTraceSum",
+  "Uniform2754LightTraceSweep",
   "Uniform2754LightTraceTerminal",
   "Uniform2754LightTraceTests",
   "Uniform2754LightTreeLookup",
