@@ -54,5 +54,29 @@ theorem dotsUpper_le_packed (q : ℕ) (w : Window) (E L : ℕ) (U V : ℕ → �
   exact sum_le_sum fun i hi => sum_le_sum fun j hj => cells i (mem_range.mp hi) j (mem_range.mp hj)
 
 #print axioms dotsUpper_le_packed
+
+/-- Compute the start of a paired row without reducing a finite sum.
+The endpoint one past the last row is also valid. -/
+theorem pairOffset_closed (M i : ℕ) (hi : i ≤ M+1) :
+    pairOffset M i = i * (2*M+3-i) := by
+  induction i with
+  | zero => simp [pairOffset]
+  | succ i ih =>
+    have step : pairOffset M (i+1) = pairOffset M i + ((M-i+1) + (M-i+1)) := by
+      simp only [pairOffset, sum_range_succ]
+    rw [step, ih (by omega)]
+    obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le (show i ≤ M by omega)
+    subst M
+    rw [show i+k-i = k by omega,
+        show 2*(i+k)+3-i = i+2*k+3 by omega,
+        show 2*(i+k)+3-(i+1) = i+2*k+2 by omega]
+    ring
+
+theorem pairSize_closed (M : ℕ) :
+    pairSize M = (min 25 M+1) * (2*M+3-(min 25 M+1)) :=
+  pairOffset_closed M _ (by omega)
+
+#print axioms pairOffset_closed
+#print axioms pairSize_closed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
