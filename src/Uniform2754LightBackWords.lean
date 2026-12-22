@@ -19,7 +19,7 @@ namespace TicketWord
 def backStream (q : ℕ) (shift : Bool) (lim v : ℕ) (big : Bool) (n : ℕ) :=
   let k := indexLimit v lim
   let m := LightMaskList.maskOf v
-  if shift then BatchMenu.DueWords.back n q k m big else BatchMenu.back n q k m big
+  if shift then BatchMenu.ShiftWords.back n q k m big else BatchMenu.back n q k m big
 
 abbrev Back := Bool → ℕ → ℕ → Rows
 
@@ -42,7 +42,7 @@ theorem BackOK.covers_all {q : ℕ} {Z : Back} (ok : BackOK q Z)
   · exact covers _ a q (backStream q false lim v) (fun big => finalRows q k m big)
       (fun big n => BatchMenu.backOk n q k m big) valid
   · exact covers _ a q (backStream q true lim v) (fun big => finalRows4 q k m big)
-      (fun big n => BatchMenu.DueWords.backOk n q k m big) valid
+      (fun big n => BatchMenu.ShiftWords.backOk n q k m big) valid
 
 def computeBack (q : ℕ) : Back :=
   fun shift lim v big n => compute (backStream q shift lim v big n) n
