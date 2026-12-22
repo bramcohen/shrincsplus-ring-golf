@@ -47,10 +47,10 @@ theorem squareFast_eq (s : Setup) : squareFast s = squareGuard s 1 (s.state 1) :
   simp only [squareFast, squareGuard, fastGuard_eq]
 
 theorem squareFast_test (s : Setup) (h : squareFast s = true) : s.test 1 = true := by
-  have h' : squareGuard s (0+1) (s.state (0+1)) = true := by
+  have h2 : squareGuard s 1 (s.state 1) = true := by
     rw [← squareFast_eq]
     exact h
-  exact squareGuard_next s 0 h'
+  exact squareGuard_next s 0 h2
 
 #print axioms squareFast_test
 end WarmCore.Intake.Light.Stream
