@@ -10593,6 +10593,7 @@ globs = [
   "Uniform2754LightRootRead",
   "Uniform2754LightRootReadBridge",
   "Uniform2754LightRootRecord",
+  "Uniform2754LightRootScan",
   "Uniform2754LightRootStep",
   "Uniform2754LightRootSupport",
   "Uniform2754LightRootTables",
