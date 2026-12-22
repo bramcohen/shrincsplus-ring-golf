@@ -14,11 +14,11 @@ open _root_.Uniform2754.LightPriceDigits (price lanePass)
 private theorem projected_live (q k x y a c n e : ℕ) (p : Menu) (K : LaneTable) :
     let j := min y (q-x-(k+n))
     numericPrices q k x p K j a (if j = 0 then 0 else c) n e =
-      price q k x n j p (K k n) a (if j = 0 then 0 else c) e := by
+      _root_.Uniform2754.LightPriceDigits.price q k x n j p (K k n) a (if j = 0 then 0 else c) e := by
   let j := min y (q-x-(k+n))
   have bound : j ≤ q-k-x-n := by unfold j; omega
   change numericPrices q k x p K j a (if j = 0 then 0 else c) n e =
-    price q k x n j p (K k n) a (if j = 0 then 0 else c) e
+    _root_.Uniform2754.LightPriceDigits.price q k x n j p (K k n) a (if j = 0 then 0 else c) e
   by_cases h : j = 0
   · simp only [numericPrices, min_eq_left bound, if_pos h]
   · simp only [numericPrices, min_eq_left bound, if_neg h]
