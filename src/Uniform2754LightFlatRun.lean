@@ -24,7 +24,7 @@ theorem flatFit_eq (q D : ℕ) (p : Menu) (f : Bool → Window → ℕ)
 
 def flatRun (u : ℕ) (base : ℕ → Menu) : ℕ → Menu
   | 0 => flatFit 3 (1000 * advanceUnit u 6 3 1) (base 1)
-      (fun h w => 999 * sumTo (threeCost u 6 w h true) 4)
+      (fun h w => 999 * _root_.Uniform2754.LightCost.sumTo (threeCost u 6 w h true) 4)
   | n+1 =>
     let b := 7-(1+n+1)
     let prev := flatRun u base n
