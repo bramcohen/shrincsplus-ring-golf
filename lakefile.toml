@@ -10425,6 +10425,7 @@ globs = [
   "Uniform2754LightMenuPeak",
   "Uniform2754LightMenuPrice",
   "Uniform2754LightMenuPriceBridge",
+  "Uniform2754LightMenuProject",
   "Uniform2754LightMiddleAmount",
   "Uniform2754LightMiddleAmountBridge",
   "Uniform2754LightMiddleStrip",
