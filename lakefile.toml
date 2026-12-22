@@ -10470,6 +10470,7 @@ globs = [
   "Uniform2754LightWeightKey",
   "Uniform2754LightWeightPass",
   "Uniform2754LightWeightTile",
+  "Uniform2754LightWeightYTile",
   "Uniform2754LightWindowCheck",
   "Uniform2754LightWindowComplete",
   "Uniform2754LightWindowTile",
