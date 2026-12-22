@@ -40,7 +40,7 @@ theorem terminalPrice_five_grouped :
   · have e : groupOf false w.k = min w.k 2 := by simp [groupOf, Bool.toNat]
     rw [e, fiveGroupLimit, if_pos (by omega)]
     by_cases hk : w.k ≤ 2
-    · rw [min_eq_left hk]
+    · rw [min_eq_left hk] <;> exact le_rfl
     · rw [min_eq_right (by omega : 2 ≤ w.k)]
       by_cases h3 : w.k = 3
       · rw [h3]
@@ -50,7 +50,7 @@ theorem terminalPrice_five_grouped :
   · by_cases hk : w.k ≤ 1
     · have e : groupOf true w.k = 3 + w.k := by
         simp [groupOf, Bool.toNat, min_eq_left (by omega : w.k ≤ 2)]
-      rw [e, fiveGroupLimit, if_neg (by omega), Nat.add_sub_cancel_left]
+      rw [e, fiveGroupLimit, if_neg (by omega), Nat.add_sub_cancel_left] <;> exact le_rfl
     · rw [terminalFive_true_zero w.k (by omega)]
       exact Nat.zero_le _
 
