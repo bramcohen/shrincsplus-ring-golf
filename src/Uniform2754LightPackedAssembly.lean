@@ -77,6 +77,14 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
               has the exact late type, so packed_route_batchedFit_from_five three later (D1.paid_active bills check)
               Late.Rows.weightedLateClosed plan deep needs no wrapper; only three, later (W4 Paid), plan and deep
               remain external.
+              Final call (use site, with the overlays w2-three, w4-kh, w6-complete-prefix 88cafe22, w6-late-assembly
+              375d6f7b, w7 a1187563 and pairrate 03c2623b): packed_route_batchedFit_from_five three later with
+              later from CompleteInvoice.completeBooked (four : Paid 0 ..., rows : route obligations O and P,
+              conclusion totalCost otherRows <= (Prices.targets exactRows).complete, the complete field), incomplete
+              from D1.paid_active, late from Late.Rows.weightedLateClosed, retained from
+              BankLoad.retained_of_warm_terminal (WarmTail.warmRetained warmCurrent%) (natural_terminal_of_mirrors
+              late.cuts late.flight fittedBase% ...) room with the sum of caps at most 117578906000, and deep as the
+              explicit premise.
               Row checks of a plan: LightPlanSix PackedPlan.ofSix (row-cap plan; load three from rows b < 6,
               its neutral stage-six price and neutral bases via LightThreeRows three_checked_of_six, later loads
               by the mirror premise of LightMixedSix mixed_checked_of_six); LightProbeRow bill_le_of_probe moves a
