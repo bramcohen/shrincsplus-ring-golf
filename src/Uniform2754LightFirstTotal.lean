@@ -13,14 +13,18 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 32000
 namespace TicketInputs
 
-theorem total_le_firstCache (A : TicketInputs) (t : Fin 28) (cache : Window → ℕ)
-    (checks : ∀ k ≤ t.val+1, FitMenu.firstCacheSlice (t.val+1) A.first cache k = true) :
+theorem total_le_firstAmounts (A : TicketInputs) (t : Fin 28) (cache : Window → ℕ)
+    (checks : ∀ i, prefixAmount (t.val+1) (A.ordinary i 6) (A.wild i 6) A.first ≤
+      prefixAmount (t.val+1) (A.ordinary i 6) (A.wild i 6) cache) :
     A.total t ≤ ({ A with first := cache } : TicketInputs).total t := by
   let B := { A with first := cache }
   have row (b j : ℕ) (hj : j < 3) : (A.bill t b j).2 ≤ (B.bill t b j).2 := by
     by_cases h : b = 7
     · subst b
-      exact FitMenu.firstCache_bill A t cache checks ⟨j,hj⟩
+      simp only [bill, autoBill]
+      apply FitMenu.unit_mono
+      simp only [ratio, B, dif_pos hj, ticketRatio, if_pos rfl]
+      exact ⟨checks ⟨j,hj⟩, rfl⟩
     · simp only [bill, autoBill, ratio, B, dif_pos hj, ticketRatio, if_neg h, le_refl]
   unfold total
   generalize List.range 24 = xs
@@ -29,6 +33,12 @@ theorem total_le_firstCache (A : TicketInputs) (t : Fin 28) (cache : Window → 
   | cons j xs ih =>
     simp only [List.map_cons, List.sum_cons]
     exact Nat.add_le_add (row (j/3) (j%3) (Nat.mod_lt _ (by decide))) ih
+
+theorem total_le_firstCache (A : TicketInputs) (t : Fin 28) (cache : Window → ℕ)
+    (checks : ∀ k ≤ t.val+1, FitMenu.firstCacheSlice (t.val+1) A.first cache k = true) :
+    A.total t ≤ ({ A with first := cache } : TicketInputs).total t := by
+  exact A.total_le_firstAmounts t cache fun i =>
+    FitMenu.firstCache_bound _ _ _ (A.ordinary i 6) (A.wild i 6) checks
 
 #print axioms total_le_firstCache
 end TicketInputs
