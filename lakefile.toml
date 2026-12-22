@@ -9240,6 +9240,7 @@ globs = [
   "Uniform2754OrderedGapPrices",
   "Uniform2754OrderedGapRate",
   "Uniform2754OrderedGapRead",
+  "Uniform2754OrderedGapRemainder",
   "Uniform2754OrderedGapTiers",
   "Uniform2754OrderedGapUnion",
   "Uniform2754OrderedGapWindow",

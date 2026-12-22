@@ -13,7 +13,7 @@ def degreeMass (g : Fin n → Status) (u b r : ℕ) : ℚ :=
   ∑ p : Pick (Fin n), if load p false + load p true = r
     then weight g u b p * 16^r else 0
 
-private theorem mass_eq (g : Fin n → Status) (u b r : ℕ) :
+theorem mass_eq (g : Fin n → Status) (u b r : ℕ) :
     degreeMass g u b r = (∏ j : Fin n, (1 + C (loadRate g u b j) * Polynomial.X)).coeff r := by
   have e := polynomial (C : ℚ →+* Polynomial ℚ) (C 16 * Polynomial.X) (C 16 * Polynomial.X) g u b
   have id (j : Fin n) :
