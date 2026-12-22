@@ -9106,6 +9106,7 @@ globs = [
   "Uniform2754OrderedContract",
   "Uniform2754OrderedContractCenter",
   "Uniform2754OrderedContractExpand",
+  "Uniform2754OrderedContractFiber",
   "Uniform2754OrderedContractRows",
   "Uniform2754OrderedContractRun",
   "Uniform2754OrderedConvolution",
