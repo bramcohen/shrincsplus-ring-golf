@@ -36,7 +36,7 @@ def advanceMenu (u b q : ℕ) (base p : Menu) :=
 theorem advanceMenu_eq (u q m : ℕ) (base : ℕ → Menu) (L : Bool → Window → ℕ) :
     advanceMenu u (7-(m+1)) q (base (m+1)) (chain u q base L m) =
       chain u q base L (m+1) := by
-  rw [chain u q base L (m+1)]
+  conv_rhs => rw [chain]
   simp only [advanceMenu, stageCost_eq]
 
 #print axioms advanceMenu_eq
