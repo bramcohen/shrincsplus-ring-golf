@@ -321,3 +321,14 @@ Only the direction tape and physical path of each representative have
 to agree with the original. The prefix code is still read from the
 original tickets. This permits fixing the representative rank word when
 the prefix code already counts the rank choices.
+
+## Constructing the prefix cover
+
+`Prefix.word` records the owner and directions through the turn at j.
+Each row groups physical events by the target and helper words and
+the actual selected mark list. Earlier directions fix both the starting
+site and the sibling frame. Representatives set each rank word to zero.
+`Prefix.codes` keeps the original owner tuple and front rank projections
+of events realizing the row. `Prefix.invoiceBound` discharges the cover
+hypothesis of `codedNumeric`. The remaining numerical work includes
+bounding the sum over realized patterns and certifying the degree rates.
