@@ -112,3 +112,28 @@ the nine existing `Uniform2754ChainRimHistU*` index modules. The histogram
 and book generators share the rank calculation from `src/Alias29Alphabet.lean`.
 The emitted Lean proofs check the original sequence in slices of up to
 80 entries and verify the packed frequency counts separately.
+
+## Degree-28 signed replay
+
+Run this command with Python 3.10+, NumPy, a C++17 compiler and GMP
+including its C++ bindings. On Homebrew add `--gmp "$(brew --prefix gmp)"`
+if the compiler cannot find the headers or libraries.
+
+```sh
+python3 -B generators/Uniform2754WarmReplay.py .build/warm
+(cd .build/warm && shasum -a 256 -c ../../generators/warm/Replay.sha256)
+```
+
+The Python stage reads the guard ranks, enumerates the signed four-slot
+trees, groups identical rank tuples and computes the guard moments.
+The single-threaded C++ stage packs the three exponential generating
+series for rank, shift and input moments with common factorial 28!.
+It uses stride 29 and extracts the central coefficient at offset 28.
+The eight midpoint tables use the index j(j+1)/2+i for sorted cuts
+(i,j), leaving slots (2,2) and (3,3) empty.
+
+The generated file supplies candidate values only. The exact replay
+premise in `Uniform2754ChainRimAccepted` still requires a proof connecting
+both contractions to the original numerator. The separate
+`Uniform2754WarmReplayDigit` lemmas establish bounds and uniqueness for
+a signed coefficient and show why the central indices coincide.
