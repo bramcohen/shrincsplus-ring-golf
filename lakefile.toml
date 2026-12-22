@@ -10725,6 +10725,7 @@ globs = [
   "Uniform2754LightStageOneRank",
   "Uniform2754LightStageOneSkip",
   "Uniform2754LightStageOneUnroll",
+  "Uniform2754LightStageScan",
   "Uniform2754LightStageSlices",
   "Uniform2754LightStageSplit",
   "Uniform2754LightStageTwoGuard",
