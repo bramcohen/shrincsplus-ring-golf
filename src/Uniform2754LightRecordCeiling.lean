@@ -1,5 +1,11 @@
 import Uniform2754LightRecordCases
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-! UNTESTED. The 24 integer charges are in ascending stage order,
 three widths per stage. Ticket indices run in reverse order. -/
