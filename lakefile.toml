@@ -10227,6 +10227,7 @@ globs = [
   "Uniform2754LightEndBands",
   "Uniform2754LightEndFit",
   "Uniform2754LightEndLanes",
+  "Uniform2754LightEndPayload",
   "Uniform2754LightEvalCached",
   "Uniform2754LightEvalTariff",
   "Uniform2754LightExactHits",
