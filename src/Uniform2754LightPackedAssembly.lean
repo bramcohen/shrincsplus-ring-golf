@@ -71,6 +71,11 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
               Flight premise (loads 19 and later): LightFlight (nine late loads, three widths, from W7 allStages) and
               LightStreamFlight (instantiation at q19..q28; with the W7 stream overlay, take late.cuts and
               late.flight). Row caps instead of the pooled ceiling: LightPlanRows BankLoad.PackedPlan.ofRows.
+              Row facts for the base menus: the row b = 7 of any fitted load ignores base and last (LightBaseFree
+              FittedLoad.bill_seven, bill_seven_base); load three has bill row 7 equal to zero, so its checks reduce
+              to b < 7 (LightThreeSeven FittedLoad.three_checked_of_lt_seven). Validity needs no condition on base
+              (packed_valid, three_valid); base only enters through the row caps. Planned source of base:
+              Uniform2754LightBaseMenus Sources.BaseMenus.base (W6), not yet on a branch.
               Alternative closing route for retained: LightBankFinal Physical.bank_route_batchedFit takes any certified
               mirror-bank family per load with per-load caps (BankLoad.retained_of_bank_caps, LightMixedLoads), which is
               the interface for the equality-based mirrors.
