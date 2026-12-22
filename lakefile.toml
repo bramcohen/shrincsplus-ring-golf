@@ -10808,6 +10808,7 @@ globs = [
   "Uniform2754LightShiftWords",
   "Uniform2754LightShiftedHot",
   "Uniform2754LightShortCube",
+  "Uniform2754LightShortDot",
   "Uniform2754LightShortField",
   "Uniform2754LightShortProduct",
   "Uniform2754LightSideBank",
