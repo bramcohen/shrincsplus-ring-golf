@@ -23,15 +23,34 @@ theorem splitDot_eq (T f : Nat → Nat) (m : Nat) :
   | succ m ih =>
     by_cases h : T m = 0 <;> simp [activeSplits, h, splitDot, sumTo, ih]
 
+private def priceEntries (q k x n y : Nat) (p : Nat → Nat → Nat)
+    (K : Nat → Nat → Nat → Nat) (a c : Nat) (entries : List (Nat × Nat)) :=
+  match entries with
+  | [] => 0
+  | [(e,v)] => livePrice q k x n y p (fun _ g d => v * K e g d) a c 0
+  | _ => livePrice q k x n y p (fun _ g d => splitDot (fun e => K e g d) entries) a c 0
+
+private theorem priceEntries_eq (q k x n y : Nat) (p : Nat → Nat → Nat)
+    (K : Nat → Nat → Nat → Nat) (a c : Nat) (entries : List (Nat × Nat)) :
+    priceEntries q k x n y p K a c entries =
+      livePrice q k x n y p (fun _ g d => splitDot (fun e => K e g d) entries) a c 0 := by
+  cases entries with
+  | nil => simp [priceEntries, livePrice, splitDot, liveGroup, sumTo, Nat.shiftLeft_eq]
+  | cons pair rest =>
+    cases pair with
+    | mk e v =>
+      cases rest with
+      | nil => simp only [priceEntries, splitDot, Nat.zero_add]
+      | cons _ _ => rfl
+
 def splitPrice (q k x n y : Nat) (p : Nat → Nat → Nat) (T : Nat → Nat)
     (K : Nat → Nat → Nat → Nat) (a c : Nat) :=
-  let entries := activeSplits T (n+1)
-  livePrice q k x n y p (fun _ g d => splitDot (fun e => K e g d) entries) a c 0
+  priceEntries q k x n y p K a c (activeSplits T (n+1))
 
 theorem splitPrice_eq (q k x n y : Nat) (p : Nat → Nat → Nat) (T : Nat → Nat)
     (K : Nat → Nat → Nat → Nat) (a c : Nat) :
     splitPrice q k x n y p T K a c = weightedPrice q k x n y p T K a c := by
-  simp only [splitPrice, livePrice_eq, splitDot_eq, weightedPrice, weighted]
+  simp only [splitPrice, priceEntries_eq, livePrice_eq, splitDot_eq, weightedPrice, weighted]
 
 #print axioms splitPrice_eq
 end Uniform2754.LightPriceDigits
