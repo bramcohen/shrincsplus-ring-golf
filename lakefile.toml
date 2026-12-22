@@ -11031,6 +11031,7 @@ globs = [
   "Uniform2754LightWordsReuse",
   "Uniform2754LightZeroRun20",
   "Uniform2754LightZeroRun22",
+  "Uniform2754LightZeroRun23",
   "Uniform2754Limited",
   "Uniform2754Load15A",
   "Uniform2754Load15Defs",
