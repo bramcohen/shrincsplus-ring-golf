@@ -9109,6 +9109,8 @@ globs = [
   "Uniform2754OrderedContractFiber",
   "Uniform2754OrderedContractRows",
   "Uniform2754OrderedContractRun",
+  "Uniform2754OrderedContractScale",
+  "Uniform2754OrderedContractSeparate",
   "Uniform2754OrderedConvolution",
   "Uniform2754OrderedCountActual",
   "Uniform2754OrderedCountGuarded",
