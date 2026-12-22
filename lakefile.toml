@@ -10285,6 +10285,7 @@ globs = [
   "Uniform2754LightRecordTotal",
   "Uniform2754LightResumeMenu",
   "Uniform2754LightRetainedBudget",
+  "Uniform2754LightRootCache",
   "Uniform2754LightRootFees",
   "Uniform2754LightRootHits",
   "Uniform2754LightRootRecord",
