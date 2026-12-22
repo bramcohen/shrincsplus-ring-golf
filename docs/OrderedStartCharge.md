@@ -359,3 +359,17 @@ lanes. `mixedCovers` derives it given terminal obligations for the markers.
 `feeRolling` takes the fee through the archive and team sums to the
 rolling table. Each step after the opening uses the existing transfer.
 The marker prices and the physical prefix comparison require further proofs.
+
+## First-use charges at the aligned start
+
+`Opening.first` applies `FirstUse.admit` to one label of an admitted
+archive. It proves both the unused seed count and the terminal input
+bound. `Opening.markerRolling` combines all the markers with the
+density comparison on the other labels. The failure date d and start
+date s must satisfy d ≤ s ≤ d+3.
+
+`CarrierEncode.markerQuotientBins` applies this comparison to a cover
+by rows with quotient owner codes. It bounds the physical occurrence
+cost for rows satisfying the stated cover, account, marker and rolling
+bin hypotheses. Constructing the rows for a transformed carrier event
+and pricing the resulting sum are separate obligations.
