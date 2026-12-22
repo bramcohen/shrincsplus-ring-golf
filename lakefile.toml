@@ -9751,6 +9751,7 @@ globs = [
   "Uniform2754LightGroupDot",
   "Uniform2754LightInteriorRecord",
   "Uniform2754LightJoinedSplit",
+  "Uniform2754LightJoinedTickets",
   "Uniform2754LightKronecker",
   "Uniform2754LightLaneOps",
   "Uniform2754LightLaneRound",
