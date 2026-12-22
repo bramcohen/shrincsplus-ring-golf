@@ -341,3 +341,21 @@ turns after j+1. The same s determines the prefix rank projection,
 the marked coefficients and the first rolled table. `defaultCut hj`
 recovers the earliest such date. `Prefix.invoiceBound` works at any
 one valid date without summing the prices of alternative dates.
+
+## Opening fees at the first aligned boundary
+
+`Opening.Entry` separates a terminal obligation for one label into a
+cardinality bound if idle and a terminal input bound if used.
+`Opening.ordinary` discharges that obligation for an ordinary account.
+`Opening.invoice` combines the labels with the terminal team cost.
+
+`Opening.mixedAdmission` expands only the fresh, active labels outside
+the marker set. It retains the marker pools when applying the density
+bound. The resulting fee is the product of the per-marker prices and
+the ordinary debits for all other labels.
+
+`Opening.Covers` states the archive inequality for a fee on a vector of
+lanes. `mixedCovers` derives it given terminal obligations for the markers.
+`feeRolling` takes the fee through the archive and team sums to the
+rolling table. Each step after the opening uses the existing transfer.
+The marker prices and the physical prefix comparison require further proofs.
