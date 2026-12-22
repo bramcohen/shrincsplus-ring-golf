@@ -37,5 +37,38 @@ theorem scanPeak_eq (skip : Nat → Bool) (s v : Nat → Nat) (n : Nat) :
     rw [scanPeak, maxTo, ih]
     cases h : skip n <;> simp [h, raisePeak_eq]
 
+/-- Carry the unshifted scale and the maximum at the same time.
+The next z only needs one multiplication by the fourth base. -/
+def scanPowers (a b width : Nat) (skip : Nat → Bool) (v : Nat → Nat) :
+    Nat → Nat × Nat
+  | 0 => (a, 0)
+  | n+1 =>
+    let state := scanPowers a b width skip v n
+    (state.1 * b, if skip n then state.2 else
+      raisePeak state.2 (state.1 <<< (24*(width-n))) (v n))
+
+theorem scanPowers_eq (a b width : Nat) (skip : Nat → Bool) (v : Nat → Nat) (n : Nat) :
+    scanPowers a b width skip v n =
+      (a * b^n, scanPeak skip (fun z => (a * b^z) <<< (24*(width-z))) v n) := by
+  induction n with
+  | zero => simp [scanPowers, scanPeak]
+  | succ n ih =>
+    simp only [scanPowers, ih, scanPeak, Nat.pow_succ, Nat.mul_assoc]
+
+def scanSlice (q scale k x y : Nat) (p : Nat → Nat → Nat) (h : Bool)
+    (skip : Nat → Bool) (v : Nat → Nat) :=
+  let width := q-k-x-y
+  (scanPowers (scalePrefix scale k x y p h) (p (3*h.toNat + min k 2) 3)
+    width skip v (width+1)).2
+
+theorem scanSlice_eq (q scale k x y : Nat) (p : Nat → Nat → Nat) (h : Bool)
+    (skip : Nat → Bool) (v : Nat → Nat) :
+    scanSlice q scale k x y p h skip v =
+      scanPeak skip (fun z => Uniform2754.LightPriceDigits.liveScale q scale k x y z p h)
+        v (q-k-x-y+1) := by
+  unfold scanSlice
+  rw [scanPowers_eq] <;> rfl
+
 #print axioms scanPeak_eq
+#print axioms scanSlice_eq
 end Uniform2754.LightLiveFit
