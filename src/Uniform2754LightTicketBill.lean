@@ -70,6 +70,19 @@ private theorem mapped_bound (f g : ℕ → ℕ) (xs : List ℕ)
     exact Nat.add_le_add (bound j (by simp))
       (ih (fun k hk => bound k (List.mem_cons.mpr (Or.inr hk))))
 
+/-- Checking one supplied unit cap only requires the cross product.
+This also works when the menu comes from cached tags. -/
+theorem bill_le_of_rowOk (A : TicketInputs) (t : Fin 28) (b i cap : ℕ)
+    (ok : rowOk (A.ratio t b i) (billWeight t i) (stagePair b) cap = true) :
+    (A.bill t b i).2 ≤ cap := by
+  simp only [rowOk, decide_eq_true_eq] at ok
+  change leastUnit (A.ratio t b i) (billWeight t i) (stagePair b) ≤ cap
+  rw [leastUnit, ← Nat.lt_succ_iff, Nat.div_lt_iff_lt_mul ok.1, Nat.succ_mul]
+  obtain ⟨hd, hcap⟩ := ok
+  omega
+
+#print axioms bill_le_of_rowOk
+
 /-- Check each of the eight stages at each width separately.
 Only the 24 supplied integers enter the last rounding step. -/
 theorem ceiling_of_rows (A : TicketInputs) (t : Fin 28) (r : ℕ → ℕ → ℕ) (cap : ℕ)
