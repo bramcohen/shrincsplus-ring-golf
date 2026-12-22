@@ -20,16 +20,16 @@ theorem secondCube32 : cubeGuard smallSetup32 2 (smallSetup32.state 2) = true :=
   intro l hl
   have lt : l < 10 := List.mem_range.mp hl
   match l with
-  | 0 => shortRow32_0
-  | 1 => shortRow32_1
-  | 2 => shortRow32_2
-  | 3 => shortRow32_3
-  | 4 => shortRow32_4
-  | 5 => shortRow32_5
-  | 6 => shortRow32_6
-  | 7 => shortRow32_7
-  | 8 => shortRow32_8
-  | 9 => shortRow32_9
+  | 0 => exact shortRow32_0
+  | 1 => exact shortRow32_1
+  | 2 => exact shortRow32_2
+  | 3 => exact shortRow32_3
+  | 4 => exact shortRow32_4
+  | 5 => exact shortRow32_5
+  | 6 => exact shortRow32_6
+  | 7 => exact shortRow32_7
+  | 8 => exact shortRow32_8
+  | 9 => exact shortRow32_9
   | _+10 => omega
 
 #print axioms secondCube32
