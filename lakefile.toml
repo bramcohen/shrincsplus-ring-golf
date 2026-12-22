@@ -10120,6 +10120,7 @@ globs = [
   "Uniform2754LightCachedChain",
   "Uniform2754LightCachedInvoice",
   "Uniform2754LightCachedRow",
+  "Uniform2754LightCapCheck",
   "Uniform2754LightCellCheck",
   "Uniform2754LightCellMirrors",
   "Uniform2754LightChainChecks",
