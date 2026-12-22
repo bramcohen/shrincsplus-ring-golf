@@ -2,7 +2,7 @@ import Uniform2754LightFoldedFields
 import Uniform2754LightOptRow
 
 /-! UNTESTED. Load three: cache the five stage tag rows before the hits are computed. `foldedRow p i m n` is the tag of
-stage `m` at slot `n = 64 * g + t`; `cachedTags p cache` reads each retained row `(width, packed)` through `optRow`
+stage `m` at slot `n = 64 * g + j` (columns `j < 64` of `foldedTags`, which already skips the four base columns); `cachedTags p cache` reads each retained row `(width, packed)` through `optRow`
 (shift and mask, zero width absent) and computes the rest; `cachedTags_eq` shows it equals `foldedTags p` once the retained
 digits are checked, and `cachedHits` is `foldedHits` built from the cached tags, equal by `cachedHits_eq`, so the chain
 that reconstructs every earlier stage is skipped for cached rows. No `sorry`. -/
@@ -22,12 +22,12 @@ namespace FittedLoad
 variable (p : Fin 3 → ℕ → Menu)
 
 /-- The tag row of stage `m` as a function of its 384 tag slots `n = 64 * g + t`. -/
-def foldedRow (i : Fin 3) (m n : ℕ) : ℕ := foldedTags p i m (n/64) (4 + n%64)
+def foldedRow (i : Fin 3) (m n : ℕ) : ℕ := foldedTags p i m (n/64) (n%64)
 
 /-- The load-three tag menus with each retained row read through `optRow` (shift and mask), the other entries computed. -/
 def cachedTags (cache : Fin 3 → ℕ → ℕ × ℕ) (i : Fin 3) (m : ℕ) : Menu := fun g j =>
-  if g < 6 ∧ 4 ≤ j ∧ j < 68 then
-    _root_.Uniform2754.LightLiveFit.optRow (cache i m).1 (cache i m).2 384 (foldedRow p i m) (64*g + (j-4))
+  if g < 6 ∧ j < 64 then
+    _root_.Uniform2754.LightLiveFit.optRow (cache i m).1 (cache i m).2 384 (foldedRow p i m) (64*g + j)
   else foldedTags p i m g j
 
 theorem cachedTags_eq (cache : Fin 3 → ℕ → ℕ × ℕ)
@@ -36,10 +36,10 @@ theorem cachedTags_eq (cache : Fin 3 → ℕ → ℕ × ℕ)
     cachedTags p cache = foldedTags p := by
   funext i m g j
   unfold cachedTags
-  by_cases h : g < 6 ∧ 4 ≤ j ∧ j < 68
+  by_cases h : g < 6 ∧ j < 64
   · rw [if_pos h, _root_.Uniform2754.LightLiveFit.optRow_eq _ _ _ _ (ok i m)]
     simp only [foldedRow]
-    rw [show (64*g + (j-4))/64 = g by omega, show 4 + (64*g + (j-4))%64 = j by omega]
+    rw [show (64*g + j)/64 = g by omega, show (64*g + j)%64 = j by omega]
   · rw [if_neg h]
 
 /-- The load-three hits computed from the cached tag rows instead of the earlier-stage chain. -/
