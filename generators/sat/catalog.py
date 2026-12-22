@@ -27,7 +27,7 @@ def prices(folder, n):
     return rows
 
 
-def tables(group,span,raw):
+def tables(group,n,block):
     keys = sorted(group)
     amounts = [sum(group[key].values()) for key in keys]
     bits = max(v.bit_length() for v in amounts)
@@ -42,4 +42,36 @@ def tables(group,span,raw):
   amounts := {literal(pack(amounts,bits))}
 
 """
-    return body+span("valid",f"entries.validAt {raw}",len(keys),max(8,min(128,12000//len(keys))))
+    for c in range(4):
+        if c == 3:
+            path = f"Memo.Portable.Q{n}P{4*block+c}"
+            fine = f"(Memo.concat {path}.F)"
+            pool = f"(Memo.concat {path}.{'Gp' if n < 9 else 'M'})"
+        else:
+            path = f"Memo.FramesQ{n}T{4*block+c+1}BP"
+            fine, pool = f"{path}.kept", f"{path}.other"
+        word = pack((group[key][c] for key in keys),bits)
+        body += f"""def v{c} : ℕ := {literal(word)}
+theorem col{c} : entries.column {fine} {pool} v{c} = true := by decide +kernel
+
+"""
+    body += f"""def values (c : Fin 4) := match c.val with
+  | 0 => v0
+  | 1 => v1
+  | 2 => v2
+  | _ => v3
+
+theorem valid : ∀ j < entries.size, entries.validAt
+    (Billing.combine fun c => Sparse.Index.Final{n}.terminals (stamp {block} c)) j := by
+  apply Billing.Catalog.four (v := values)
+  · intro c
+    fin_cases c
+    · exact Billing.Catalog.column_eq col0
+    · exact Billing.Catalog.column_eq col1
+    · exact Billing.Catalog.column_eq col2
+    · exact Billing.Catalog.column_eq col3
+  decide +kernel
+
+#print axioms valid
+"""
+    return body
