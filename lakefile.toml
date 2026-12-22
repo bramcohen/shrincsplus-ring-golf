@@ -10328,6 +10328,7 @@ globs = [
   "Uniform2754LightModeMatrix",
   "Uniform2754LightModeQuote",
   "Uniform2754LightModeShare",
+  "Uniform2754LightNarrowPairs",
   "Uniform2754LightNaturalTerminal",
   "Uniform2754LightNearDifference",
   "Uniform2754LightNearInputs",
