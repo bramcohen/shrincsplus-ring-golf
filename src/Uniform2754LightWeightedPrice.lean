@@ -13,13 +13,13 @@ open _root_.Uniform2754.LightPriceDigits (price weighted weightedPrice)
 
 theorem weightedPrice_eq (q k x n y : ℕ) (p : Menu) (T : ℕ → ℕ)
     (K : ℕ → ℕ → ℕ → ℕ) (a c : ℕ) :
-    sumTo (fun e => if T e = 0 then 0 else T e * price q k x n y p K a c e) (n+1) =
+    _root_.Uniform2754.LightCost.sumTo (fun e => if T e = 0 then 0 else T e * _root_.Uniform2754.LightPriceDigits.price q k x n y p K a c e) (n+1) =
       weightedPrice q k x n y p T K a c := by
   have left (v w : ℕ) : (if v = 0 then 0 else v*w) = v*w := by
     by_cases h : v = 0 <;> simp [h]
   have right (v w : ℕ) : (if v = 0 then 0 else w*v) = w*v := by
     by_cases h : v = 0 <;> simp [h]
-  simp only [weightedPrice, price, weighted, lightSumTo_eq, left, right]
+  simp only [weightedPrice, _root_.Uniform2754.LightPriceDigits.price, weighted, lightSumTo_eq, left, right]
   simp only [sum_mul, mul_sum]
   rw [sum_comm (s := range (n+1))]
   refine sum_congr rfl fun g _ => ?_
