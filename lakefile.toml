@@ -10423,6 +10423,7 @@ globs = [
   "Uniform2754LightPairedInvoice",
   "Uniform2754LightPairedPacked",
   "Uniform2754LightPairedRoot",
+  "Uniform2754LightPairedStock",
   "Uniform2754LightPairedTail",
   "Uniform2754LightPairedTile",
   "Uniform2754LightPartialDemand",
