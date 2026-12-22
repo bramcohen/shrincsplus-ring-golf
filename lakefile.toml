@@ -6252,6 +6252,7 @@ globs = [
   "Uniform2754CompletePins",
   "Uniform2754CompletePlacement",
   "Uniform2754CompletePoint",
+  "Uniform2754CompletePolicy",
   "Uniform2754CompletePoolBins",
   "Uniform2754CompletePoolRate",
   "Uniform2754CompletePost",
