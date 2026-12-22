@@ -6222,6 +6222,7 @@ globs = [
   "Uniform2754ChainWarmProofYoung",
   "Uniform2754ChainWitness",
   "Uniform2754Checks",
+  "Uniform2754CompleteCarrier",
   "Uniform2754CompleteCut",
   "Uniform2754CompleteInvoice",
   "Uniform2754CompleteOrdered",
