@@ -13,17 +13,20 @@ theorem rootTerm_flag_one (s : Setup) (l i n : Nat) : rootTerm s l i 1 n = 0 := 
       ((Setup.age s.u 0).1 + (Setup.age s.u 0).2*large)^(s.q-((l-n)+i))) n = 0 := by
     simp [Bits.part]
   rw [h0]
-  have h1 : ((Setup.age s.u 0).1^(s.q-((l-n)+i+0)) - 1) /
-      (Setup.age s.u 0).1^(s.q-((l-n)+i+0)) = 0 := by
-    by_cases hd : (Setup.age s.u 0).1^(s.q-((l-n)+i+0)) = 0
-    · rw [hd]; rfl
+  have hdiv : ∀ a : Nat, (a - 1) / a = 0 := by
+    intro a
+    by_cases hd : a = 0
+    · simp [hd]
     · exact Nat.div_eq_of_lt (by omega)
-  simp [h1]
+  simp [hdiv]
 
 theorem accumulate_flag_one (s : Setup) (l i m : Nat) :
     accumulate (fun n => rootTerm s l i 1 n) m = 0 := by
-  unfold accumulate
-  simp [rootTerm_flag_one]
+  have hf : (fun n => rootTerm s l i 1 n) = fun _ => 0 := funext (rootTerm_flag_one s l i)
+  rw [hf]
+  induction m with
+  | zero => simp [accumulate]
+  | succ j ih => simp [accumulate, ih]
 
 /-- With the stream's `Packet.fee l 0 = 0` (`Stream.feeZero`, for `l < 10`) as hypothesis, the fast root rank is zero at flag one. -/
 theorem rank0Fast_flag_one (s : Setup) (l i g G : Nat) (hfee : Packet.fee l 0 = 0) :
