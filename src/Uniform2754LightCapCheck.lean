@@ -25,6 +25,16 @@ def withinCap (q D : ℕ) (p : Menu) (f : Bool → Window → ℕ) (row : ℕ �
   let v := factor q D p h w
   decide (v = 0 ∨ f h w ≤ row (64 * groupOf h w.k + (tag w-4)) * v)
 
+theorem fit_tag_le_iff (q D : ℕ) (p : Menu) (f : Bool → Window → ℕ)
+    (g t a : ℕ) :
+    fit q D p f g (4+t) ≤ a ↔
+      ∀ h w, domain q w → groupOf h w.k = g → tag w = 4+t →
+        factor q D p h w = 0 ∨ f h w ≤ a * factor q D p h w := by
+  rw [fit, if_neg (show ¬ 4+t < 4 by omega), field_le]
+  simp only [need_cap_iff]
+
+#print axioms fit_tag_le_iff
+
 theorem fit_le_restore (q D : ℕ) (p : Menu) (f : Bool → Window → ℕ) (row : ℕ → ℕ)
     (ok : ∀ h w, domain q w → withinCap q D p f row h w = true) :
     ∀ g j, fit q D p f g j ≤ restore p row g j := by
