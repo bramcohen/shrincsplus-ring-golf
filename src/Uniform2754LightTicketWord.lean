@@ -21,7 +21,22 @@ structure TicketWord where
 
 namespace TicketWord
 
-def atSize (z : TicketWord) (n s j : ℕ) := limb z.base z.value (s*(n+1)+j)
+def atSize (z : TicketWord) (n s j : ℕ) :=
+  let i := s*(n+1)+j
+  let width := z.base.log2
+  if z.base = 2^width then (z.value >>> (width*i)) % z.base
+  else limb z.base z.value i
+
+theorem atSize_eq (z : TicketWord) (n s j : ℕ) :
+    z.atSize n s j = limb z.base z.value (s*(n+1)+j) := by
+  simp only [atSize]
+  split
+  · rename_i h
+    have power : 2^(z.base.log2*(s*(n+1)+j)) = z.base^(s*(n+1)+j) := by
+      rw [pow_mul, ← h]
+    rw [Nat.shiftRight_eq_div_pow, power]
+    rfl
+  · rfl
 
 def Valid (z : TicketWord) (w : BatchMenu.Stream) (n : ℕ) : Prop :=
   w n 1 < z.base ∧ w n z.base = z.value
@@ -36,7 +51,7 @@ theorem compute_valid (w : BatchMenu.Stream) (n : ℕ) :
 theorem Valid.read {z : TicketWord} {w : BatchMenu.Stream} {x : Tickets} {n : ℕ}
     (ok : z.Valid w n) (rep : BatchMenu.Rep n x w) (s j : ℕ) (hs : s ≤ n) (hj : j ≤ n) :
     z.atSize n s j = x n s j := by
-  rw [atSize, ← ok.2]
+  rw [atSize_eq, ← ok.2]
   exact BatchMenu.read rep _ n s j le_rfl hs hj ok.1
 
 /-- The fee table needs the small side only up to size twelve. -/
