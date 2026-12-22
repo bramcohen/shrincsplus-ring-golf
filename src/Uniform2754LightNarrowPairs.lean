@@ -42,15 +42,18 @@ theorem narrowLowPair_eq (u b e l R T L : Nat) (h : Bool) :
       (modeMatrixN u b e l R T L false true h 0, modeMatrixN u b e l R T L false true h 1) := by
   rw [modeMatrixN_low u b e l R T L true h 0 (by decide),
     modeMatrixN_low u b e l R T L true h 1 (by decide)]
-  simp [narrowLowPair, narrowGather, narrowMask, modeQuoteN]
+  unfold narrowLowPair narrowGather narrowMask modeQuoteN
+  simp
 
 theorem narrowTwo_eq (u b e l R T L : Nat) (i h : Bool) :
     modeMatrixN u b e l R T L i true h 2 = narrowTwo u b e l R T L i h := by
-  simp [modeMatrixN, modeQuoteN, narrowTwo, narrowSum, narrowTwoTerm, narrowGather, narrowMask]
+  unfold modeMatrixN modeQuoteN narrowTwo narrowSum narrowTwoTerm narrowGather narrowMask
+  simp
 
 theorem narrowThree_eq (u b e l R T L : Nat) (i h : Bool) :
     modeMatrixN u b e l R T L i true h 3 = narrowThree u b e l R T L i h := by
-  simp [modeMatrixN, modeQuoteN, narrowThree, narrowSum, narrowThreeTerm, narrowGather, narrowMask]
+  unfold modeMatrixN modeQuoteN narrowThree narrowSum narrowThreeTerm narrowGather narrowMask
+  simp
 
 #print axioms narrowLowPair_eq
 #print axioms narrowTwo_eq
@@ -74,10 +77,10 @@ theorem six_of_narrow (M : Bank) (u b e l : Nat) (h : Bool) (small : e+l ≤ 5)
   have lo := narrowLowPair_eq u b e l (2^512) (2^14848) (28-e-l) h
   have e0 : value u b e l false h 0 =
       (narrowLowPair u b e l (2^512) (2^14848) (28-e-l) h).1 := by
-    unfold value; rw [if_pos small, lo]
+    unfold value; rw [if_pos small, lo]; rfl
   have e1 : value u b e l false h 1 =
       (narrowLowPair u b e l (2^512) (2^14848) (28-e-l) h).2 := by
-    unfold value; rw [if_pos small, lo]
+    unfold value; rw [if_pos small, lo]; rfl
   have e2 : value u b e l false h 2 = narrowTwo u b e l (2^512) (2^14848) (28-e-l) false h := by
     unfold value; rw [if_pos small]; exact narrowTwo_eq _ _ _ _ _ _ _ _ _
   have e3 : value u b e l false h 3 = narrowThree u b e l (2^512) (2^14848) (28-e-l) false h := by
