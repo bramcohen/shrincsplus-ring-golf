@@ -11,7 +11,7 @@ theorem receiptCheck_congr (c c' : Nat → Nat) (h : ∀ q, 3 ≤ q → q ≤ 28
     receiptCheck c = receiptCheck c' := by
   unfold receiptCheck
   have e : sumTo (fun j => c (3+j+1)) 25 = sumTo (fun j => c' (3+j+1)) 25 :=
-    sumTo_congr_lt _ _ 25 (fun j hj => h (3+j+1) (by omega) (by omega))
+    Uniform2754.LightPriceDigits.sumTo_congr_lt _ _ 25 (fun j hj => h (3+j+1) (by omega) (by omega))
   rw [e, h 3 (Nat.le_refl _) (by omega)]
 
 /-- UNTESTED. The schedule stitched from independently stored parts, a value at load three, early loads below `m` and late loads from `m` on,
