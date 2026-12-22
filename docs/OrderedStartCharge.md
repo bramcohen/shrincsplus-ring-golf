@@ -206,3 +206,12 @@ site, so the earlier relative-position results remain separate.
 for each target tape before averaging. This retains the average of the
 product, so a row can restrict the eligible prefixes. The active site
 caps are still individual in this estimate.
+
+## Relative key counts
+
+`Start.Seeds.perKey` fixes the remaining direction bits and keeps
+the actual distribution of the owner's site. `relativeCount` sums
+over the translated target site before bounding owner densities.
+It applies to fixed relative offsets and remaining bits of the active
+owners. Only the target and the active owners enter this sum. The
+density estimate uses the last mark even if a key recurs.
