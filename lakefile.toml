@@ -10391,6 +10391,7 @@ globs = [
   "Uniform2754LightThreeBillLe",
   "Uniform2754LightThreeBillsChain",
   "Uniform2754LightThreeCachedUnits",
+  "Uniform2754LightThreeChainTotal",
   "Uniform2754LightThreeCost",
   "Uniform2754LightThreeExactCost",
   "Uniform2754LightThreeExactRatio",
