@@ -10176,6 +10176,7 @@ globs = [
   "Uniform2754LightCheckedSplit",
   "Uniform2754LightCheckpointInputs",
   "Uniform2754LightClipCheck",
+  "Uniform2754LightClipSweep",
   "Uniform2754LightClippedSum",
   "Uniform2754LightClosedPacked",
   "Uniform2754LightCoefficientBank",
