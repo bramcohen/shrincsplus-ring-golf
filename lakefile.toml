@@ -9607,6 +9607,8 @@ globs = [
   "Uniform2754LateProductPeakRaw",
   "Uniform2754LateProductPriceRaw",
   "Uniform2754LateProductRoot",
+  "Uniform2754LateProductRun",
+  "Uniform2754LateProductRunRaw",
   "Uniform2754LateProductSlots",
   "Uniform2754LateProductStep",
   "Uniform2754LateProductWeights",
