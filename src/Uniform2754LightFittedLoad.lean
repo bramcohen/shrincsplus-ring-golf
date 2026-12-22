@@ -1,6 +1,5 @@
 import Uniform2754LightMenuChain
 import Uniform2754LightGrossFits
-import Uniform2754LightBatchedRetained
 
 /-! UNTESTED. The fitted invoice uses four positive occupancy bases
 per group. All tag fields, transitions and ticket bills are determined.
@@ -12,12 +11,10 @@ open PhysicalSum.ChainRim.Duty.LatePair.Joint
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid)
-open PhysicalSum.ChainRim.Temperature (Current)
 open Forward
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open Paired.Duty.Numeric Reuse Reuse.Later
 open LeanBridge (binding)
-open Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical (batchedTargets)
 noncomputable section
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 32000
@@ -55,18 +52,7 @@ theorem valid_inputs {A : FittedLoad} {t : Fin 28} (ok : A.Valid t) :
   · intro i m hm
     exact FitMenu.step i _ _ _ m hm (ok.bases i (m+1) hm)
 
-theorem retained (now : Current) {K : GridInvoice.WidthPolicy} {Y : GridInvoice.Values}
-    (good : GridInvoice.Accepted grid K Y) (A : Fin 28 → FittedLoad)
-    (ok : ∀ t : Fin 28, 2 ≤ t.val → (A t).Valid t)
-    (room : GridInvoice.charge grid K Y +
-      (TicketInputs.pooled (fun t => (A t).inputs t) : ℚ) / 10^9 ≤
-      batchedTargets.warm + batchedTargets.terminal) :
-    (∑ i : Fin 26, retainedAt i) ≤ batchedTargets.warm + batchedTargets.terminal + 123/1000 :=
-  TicketInputs.batched_retained now good (fun t => (A t).inputs t)
-    (fun t lo => ⟨(A t).cuts, (A t).last, valid_inputs (ok t lo)⟩) room
-
 #print axioms valid_inputs
-#print axioms retained
 end FittedLoad
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
