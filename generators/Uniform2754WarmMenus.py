@@ -330,7 +330,7 @@ def suggest(front, q=5, tight=False):
                 else finish(q, c, 2, 104, m, True)
             )
             for (a, h, s), v in row.items():
-                if not v or s > q - 2:
+                if not v or s > q - 2 or (q == 7 and front and a + c > q):
                     continue
                 e = (
                     v * (65536 + 1) * (1 << (32 * a + (0 if tight else 11 * s)))
@@ -425,8 +425,8 @@ def prices(q, left, right):
     return out
 
 
-def five(front, tight=False):
-    entries = suggest(front, 5, tight)
+def coefficients(q, front, tight=True):
+    entries = suggest(front, q, tight)
     return {k + (j,): x for k, xs in entries.items() for j, x in enumerate(xs)}
 
 
@@ -435,11 +435,13 @@ def emit(out, name, load=None, **tables):
     path = Path(__file__).with_name("warm") / (template + ".lean.in")
     body = path.read_text()
     if load:
-        body = body.replace("Small.L9", f"Small.L{load}").replace("⟨9,by", f"⟨{load},by")
+        body = body.replace("Small.L9", f"Small.L{load}").replace(
+            "⟨9,by", f"⟨{load},by"
+        )
     for key, rows in tables.items():
         lines = []
         for args, value in (
-            sorted(rows.items()) if name != "FiveMenus" else rows.items()
+            sorted(rows.items()) if not name.endswith("Menus") else rows.items()
         ):
             arg = ", ".join(map(str, args))
             literal = str(value) if len(args) > 2 else hex(value)
@@ -457,8 +459,14 @@ def emit(out, name, load=None, **tables):
 
 def generate(out):
     yield emit(
-        out, "FiveMenus", upF=five(True), upG=five(False), tight=five(False, True)
+        out,
+        "FiveMenus",
+        upF=coefficients(5, True),
+        upG=coefficients(5, False, False),
+        tight=coefficients(5, False),
     )
+    for q, name in [(6, "SixMenus"), (7, "SevenMenus")]:
+        yield emit(out, name, upF=coefficients(q, True), upG=coefficients(q, False))
     for q in (8, 9, 10, 11):
         left, right = menus(q, True), menus(q, False)
         quotes = prices(q, left, right)

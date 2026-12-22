@@ -30,3 +30,7 @@ The three integer weights per load in `data/Uniform2754WarmWidths.csv`
 are proposals. TraceLagWidth independently normalizes the rational
 weights using their greatest common divisor. The cohort identities and
 the connection to the width basis are checked in Lean.
+
+The menu command also generates SixMenus and SevenMenus. Both use the
+tight scaling of the fresh term. Load 7 only includes front degrees
+that fit alongside the incoming count, as required by its menu check.
