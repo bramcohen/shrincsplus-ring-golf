@@ -73,6 +73,10 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
               Flight premise (loads 19 and later): LightFlight (nine late loads, three widths, from W7 allStages) and
               LightStreamFlight (instantiation at q19..q28; with the W7 stream overlay, take late.cuts and
               late.flight). Row caps instead of the pooled ceiling: LightPlanRows BankLoad.PackedPlan.ofRows.
+              Row checks of a plan: LightPlanSix PackedPlan.ofSix (row-cap plan; load three from rows b < 6,
+              its neutral stage-six price and neutral bases via LightThreeRows three_checked_of_six, later loads
+              by the mirror premise of LightMixedSix mixed_checked_of_six); LightProbeRow bill_le_of_probe moves a
+              row bound from an unpacked probe base (LightBillCongr, LightChainCongr) to the fitted load.
               Row facts for the base menus: the row b = 7 of any fitted load ignores base and last (LightBaseFree
               FittedLoad.bill_seven, bill_seven_base); load three has bill row 7 equal to zero, so its checks reduce
               to b < 7 (LightThreeSeven FittedLoad.three_checked_of_lt_seven). Validity needs no condition on base
