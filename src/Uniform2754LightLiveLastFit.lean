@@ -28,6 +28,18 @@ theorem le_maxTo (f : Nat → Nat) (i n : Nat) (h : i < n) : f i ≤ maxTo f n :
       subst e
       exact Nat.le_max_right _ _
 
+theorem maxTo_cons (g : Nat → Nat) (n : Nat) :
+    maxTo g (n+1) = max (g 0) (maxTo (fun j => g (j+1)) n) := by
+  induction n with
+  | zero =>
+    show max (maxTo g 0) (g 0) = max (g 0) (maxTo (fun j => g (j+1)) 0)
+    show max 0 (g 0) = max (g 0) 0
+    omega
+  | succ n ih =>
+    show max (maxTo g (n+1)) (g (n+1)) = max (g 0) (max (maxTo (fun j => g (j+1)) n) (g (n+1)))
+    rw [ih]
+    omega
+
 theorem le_ite_of (P : Prop) [Decidable P] (h : P) (v : Nat) : v ≤ if P then v else 0 := by
   rw [if_pos h]
   exact Nat.le_refl _
@@ -76,11 +88,47 @@ theorem liveScale_boundary (q D k x y : Nat) (p : Nat → Nat → Nat) (h : Bool
 def cell (h : Bool) (k x y z a c d : Nat) : Nat :=
   need (liveScale q D k x y z p h) (value h k x y z a c d)
 
+/-- The `z` loop with a running unshifted numerator: at `z` the scale is `acc <<< (24 * (q-k-x-y-z))` with
+`acc = prefix * p g 3 ^ z`, and each step multiplies `acc` by `p g 3`, so no power is recomputed. -/
+def zRun (h : Bool) (k x y a c d : Nat) : Nat → Nat → Nat → Nat
+  | _, _, 0 => 0
+  | z, acc, n+1 =>
+    max (if d < rangeSize z then need (acc <<< (24 * (q-k-x-y-z))) (value h k x y z a c d) else 0)
+      (zRun h k x y a c d (z+1) (acc * p (3*h.toNat + min k 2) 3) n)
+
 /-- On the boundary `q = k + x + y` the `z` range is the single value `z = 0` (and `rangeSize 0 = 1`), so only the label
-`d = 0` carries the single cell and every other label is zero; off the boundary the maximum over `z`. -/
+`d = 0` carries the single cell and every other label is zero; off the boundary the incremental `z` loop. -/
 def mZ (h : Bool) (k x y a c d : Nat) : Nat :=
   if q = k + x + y then (if d = 0 then need (scalePrefix D k x y p h) (value h k x y 0 a c d) else 0)
-  else maxTo (fun z => if d < rangeSize z then cell q D p value h k x y z a c d else 0) (q-k-x-y+1)
+  else zRun q p value h k x y a c d 0 (scalePrefix D k x y p h) (q-k-x-y+1)
+
+theorem zRun_eq_gen (h : Bool) (k x y a c d : Nat) : ∀ n z acc,
+    acc = scalePrefix D k x y p h * p (3*h.toNat + min k 2) 3 ^ z →
+    zRun q p value h k x y a c d z acc n =
+      maxTo (fun j => if d < rangeSize (z+j) then cell q D p value h k x y (z+j) a c d else 0) n := by
+  intro n
+  induction n with
+  | zero => intro z acc _; rfl
+  | succ n ih =>
+    intro z acc hacc
+    have hacc' : acc * p (3*h.toNat + min k 2) 3 =
+        scalePrefix D k x y p h * p (3*h.toNat + min k 2) 3 ^ (z+1) := by
+      rw [hacc, Nat.pow_succ, Nat.mul_assoc]
+    have hF : (fun j => if d < rangeSize (z+(j+1)) then cell q D p value h k x y (z+(j+1)) a c d else 0) =
+        (fun j => if d < rangeSize (z+1+j) then cell q D p value h k x y (z+1+j) a c d else 0) := by
+      funext j
+      rw [show z+(j+1) = z+1+j by omega]
+    rw [maxTo_cons, hF, ← ih (z+1) _ hacc']
+    show max _ _ = max _ _
+    congr 1
+    subst hacc
+    rfl
+
+theorem zRun_eq (h : Bool) (k x y a c d n : Nat) :
+    zRun q p value h k x y a c d 0 (scalePrefix D k x y p h) n =
+      maxTo (fun z => if d < rangeSize z then cell q D p value h k x y z a c d else 0) n := by
+  rw [zRun_eq_gen q D p value h k x y a c d n 0 _ (by rw [Nat.pow_zero, Nat.mul_one])]
+  simp only [Nat.zero_add]
 
 theorem ite_le_mZ (h : Bool) (k x y z a c d : Nat) (hz : z < q-k-x-y+1) :
     (if d < rangeSize z then cell q D p value h k x y z a c d else 0) ≤ mZ q D p value h k x y a c d := by
@@ -95,7 +143,7 @@ theorem ite_le_mZ (h : Bool) (k x y z a c d : Nat) (hz : z < q-k-x-y+1) :
       unfold cell
       rw [liveScale_boundary q D k x y p h hq]
       exact Nat.le_refl _
-    · rw [if_neg hq]
+    · rw [if_neg hq, zRun_eq]
       exact le_maxTo (fun z => if d < rangeSize z then cell q D p value h k x y z a c d else 0)
         z (q-k-x-y+1) hz
   · rw [if_neg hd]
