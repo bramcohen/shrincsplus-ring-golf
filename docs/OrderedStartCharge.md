@@ -1,0 +1,33 @@
+# Deep Start cell allocations
+
+[Start.fromCells](../src/Uniform2754OrderedStartCharge.lean) uses the actual
+class costs as the price function. It reduces `StartBound startAllowance piece`
+to `Start.covers ticks`. For each active load, date and class this asks for the
+common price times the class cost to be at most the allocated ticks divided by
+2²⁰. The first class is already covered when the return floor exceeds one.
+
+[The CSV](../data/Uniform2754OrderedStart.csv) has no header. Each record begins
+with the width index k (0, 1, 2 for widths 16, 32, 64) and load n. The remaining
+234 integers are in date order j = 0 through 25, then class order m = 0 through 8.
+They are the minimum of the ordered and terminal allocations for that cell in
+the [stopped carrier export](../generators/Uniform2754CarrierStopCells.py).
+The class index is the export class minus three.
+
+[The generator](../generators/Uniform2754OrderedStart.py) packs each row in
+32-bit fields. The kernel checks that each of the 129 active rows, with
+one additional tick per date, equals the corresponding start allowance in
+`Uniform2754OrderedDeepTicks`. The total is 513,892,521 ticks. This checks
+allocation arithmetic only. The remaining coverage inequalities are open.
+
+From the repository root run
+
+```sh
+out=$(mktemp -d)
+python3 -I -B generators/Uniform2754OrderedStart.py data/Uniform2754OrderedStart.csv "$out"
+head -1 docs/OrderedStartCharge.sha256 | shasum -a 256 -c -
+tail -1 docs/OrderedStartCharge.sha256 | (cd "$out" && shasum -a 256 -c -)
+```
+
+Build the generated `Uniform2754OrderedStartTicks` after
+`Uniform2754OrderedDeepTicks`. Then build `Uniform2754OrderedStartCharge` with
+that output and `Uniform2754OrderedStartBound` on the import path.
