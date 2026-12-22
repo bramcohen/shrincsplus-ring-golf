@@ -9778,6 +9778,7 @@ globs = [
   "Uniform2754LightGroupKeys",
   "Uniform2754LightGroupLift",
   "Uniform2754LightGroupMenu",
+  "Uniform2754LightGroupOffset",
   "Uniform2754LightGroupPair",
   "Uniform2754LightGroupSide",
   "Uniform2754LightGroupSources",
