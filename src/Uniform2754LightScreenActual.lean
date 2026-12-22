@@ -14,23 +14,23 @@ set_option exponentiation.threshold 10000
 open Alt131.Bucket
 open _root_.Alias29.Shortage (Ans)
 
-variable {I K : Type} (Q : ℕ) (lower : K → ProbComp I)
+variable {I K : Type} {Q : ℕ} (lower : K → ProbComp I)
   (plan : I → Column.Top.Plan Sites) (reward reward' : I → (Sites → Ans) → Ans → ℚ)
 
 /-- UNTESTED. A pointwise larger reward gives a larger payoff. -/
-theorem payoff_mono (h : ∀ i x y, reward i x y ≤ reward' i x y) (i : I) (c : Cell Q) :
+theorem payoff_mono (h : ∀ i x y, reward i x y ≤ reward' i x y) (i : I) (c : Cell (Q := Q)) :
     payoff plan reward i c ≤ payoff plan reward' i c :=
   Column.projected_mono _ _ _ (h i) _ _ _
 
 /-- UNTESTED. A pointwise larger reward gives a larger actual value, for every key. -/
 theorem actual_mono (h : ∀ i x y, reward i x y ≤ reward' i x y) (k : K) :
-    actual Q lower plan reward k ≤ actual Q lower plan reward' k := by
+    actual (Q := Q) lower plan reward k ≤ actual (Q := Q) lower plan reward' k := by
   unfold actual
   apply expectedValue_mono
   intro i
   apply expectedValue_mono
   intro c
-  exact ENNReal.ofReal_le_ofReal (by exact_mod_cast payoff_mono Q plan reward reward' h i c)
+  exact ENNReal.ofReal_le_ofReal (by exact_mod_cast payoff_mono plan reward reward' h i c)
 
 #print axioms actual_mono
 end
