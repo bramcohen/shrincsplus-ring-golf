@@ -6247,6 +6247,8 @@ globs = [
   "Uniform2754CompleteSeam",
   "Uniform2754CompleteSizes",
   "Uniform2754CompleteSuffix",
+  "Uniform2754CompleteSuffixBins",
+  "Uniform2754CompleteSuffixCount",
   "Uniform2754CompleteSum",
   "Uniform2754CompleteTransfer",
   "Uniform2754DeltaReturn",
