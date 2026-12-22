@@ -13,8 +13,8 @@ def kernelPrice (q : ℕ) (p : Menu) (K : LaneTable) : WeightTable :=
   fun w n e =>
     let y := min w.y (q-w.k-w.x-n)
     let t := if y = 0 then 0 else w.ty
-    sumTo (fun g =>
-      sumTo (fun d =>
+    _root_.Uniform2754.LightCost.sumTo (fun g =>
+      _root_.Uniform2754.LightCost.sumTo (fun d =>
         let v := K w.k n e g d
         if v = 0 then 0 else p g (4+16*d+4*w.tx+t) * v) 4 *
       (p g 2 ^ w.x * p g 3 ^ y * S ^ (q-w.k-w.x-n-y))) 6
