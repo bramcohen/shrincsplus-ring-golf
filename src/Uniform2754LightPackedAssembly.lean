@@ -9,11 +9,16 @@ The field `retained` is not a hypothesis: it is discharged by the packed route, 
 (the grid invoice, thresholds, packed depth and bases, and the room inequality of `packed_route_retained`).
 
 Map of the open obligations (field: where it is proved, if anywhere). Entries marked candidate are unchecked.
-  three       totalCost tripleRows <= p.three         open on this branch; candidate owner: none found yet
-  complete    totalCost otherRows <= p.complete       open on this branch; candidate owner: none found yet
+  three       totalCost tripleRows <= p.three         exact identity only: LightTriplePrice (Physical.tripleRows_actual,
+              tripleRows_rebate); the numeric cap against p.three is still open
+  complete    totalCost otherRows <= p.complete       exact identity only: LightCompletePrice (completeRows_actual);
+              the numeric cap against p.complete is still open
   incomplete  totalCost gapRows <= p.gap              candidate, conditional: Physical.Assembly.Stem.D1.paidBills
               (IncompleteD1PaidBill) gives totalCost gapRows <= 50813/100 = batchedTargets.gap, not the 482 of
-              Prices.targets. Remaining premises: (p : Bills) and
+              Prices.targets. Deeper route on main (reported by the peer, unchecked): IncompleteD1Invoice.invoice
+              supplies Bills by choosing schedules, then IncompleteD1CellCheck.checkedInvoice needs only
+              (book : hasPrices) and (input : forall i j k, inRange j -> 4 <= i.val+1 -> (i,j,k) notin emptyCases ->
+              Nonempty (CellCheck book i j k)). Direct premises of paidBills: (p : Bills) and
               check : forall i j k, inRange j -> 4 <= i.val+1 -> weighted p i j k <= (D1.cells i j k : Q)/10^8.
   late        Edge.late * 10^6 <= p.late              candidate, conditional: Physical.Late.Rows.weightedLate
               (ChainLateProofDpWeightedClose) gives Edge.late * 10^6 <= batchedTargets.late, so it needs
