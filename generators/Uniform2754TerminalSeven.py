@@ -147,17 +147,18 @@ end {ns}
     return out
 
 
-def columns(b, keys, n=7):
+# The paged fourth-date lookup groups by x and tag activity before y+z and k.
+def grouped(key):
+    k, x, y, z = ((key >> shift) & 31 for shift in (1, 6, 11, 16))
+    tag = key >> 21
+    active = int(tag // 3 % 3 > 0) + int(tag // 9 > 0)
+    return x, tag % 3 > 0, active, y + z, k, key % 2, key
+
+
+def columns(b, keys, n=7, width=8, stride=16):
     date = b*4 + 3
     ns = MEMO + f".Portable.Q{n}P{date}"
     fine, pool = keys[str(b)]
-    # The paged fourth-date lookup groups by x and tag activity before y+z and k.
-    def grouped(key):
-        k, x, y, z = ((key >> shift) & 31 for shift in (1, 6, 11, 16))
-        tag = key >> 21
-        active = int(tag // 3 % 3 > 0) + int(tag // 9 > 0)
-        return x, tag % 3 > 0, active, y + z, k, key % 2, key
-
     fine = sorted(fine, key=grouped)
     return imports("PoolSeries", "Reverse", "Paged") + f"""namespace {ns}
 open {ORDERED}
@@ -170,10 +171,10 @@ set_option exponentiation.threshold 20000000
 set_option Elab.async false
 open Contract
 def frozen := freezeCaps {n} {date}
-poolSeries frozen memoPool {n} 16
+poolSeries frozen memoPool {n} {stride}
 def columns := saveReverse memoPool
 macro "fourthFine{n}x{b} " s:ident : term =>
-  `(pagedFine $s 8 {len(fine)} {pack(fine)})
+  `(pagedFine $s {width} {len(fine)} {pack(fine)})
 macro "fourthPool{n}x{b} " s:ident : term =>
   `([{batches(pool, 'lastPool $s', '  ')}])
 #print axioms memoPool
