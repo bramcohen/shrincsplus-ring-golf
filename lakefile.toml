@@ -10193,6 +10193,7 @@ globs = [
   "Uniform2754LightFiniteMenu",
   "Uniform2754LightFirstAggregate",
   "Uniform2754LightFirstField",
+  "Uniform2754LightFirstPriceTile",
   "Uniform2754LightFirstRecord",
   "Uniform2754LightFirstRows",
   "Uniform2754LightFirstThree",
