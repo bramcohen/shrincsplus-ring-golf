@@ -9152,6 +9152,7 @@ globs = [
   "Uniform2754OrderedDateTwelveUpper",
   "Uniform2754OrderedDebitLedger",
   "Uniform2754OrderedDebits",
+  "Uniform2754OrderedDeepBudget",
   "Uniform2754OrderedDelta",
   "Uniform2754OrderedDeltaBooked",
   "Uniform2754OrderedDeltaCell",

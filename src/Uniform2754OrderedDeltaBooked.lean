@@ -40,7 +40,7 @@ theorem priced (S : Schedule)
       p.val < 32 → Booked k e p m)
     (late : ∀ k e (p : Fin 44) m, Link.Cell k e p.val m → ¬ proj k (e+1) p.val m →
       32 ≤ p.val → p.val < 36 → GridFit k e p m) : DeltaPriced := by
-  refine delta_of_assignments S charge charge_nn within ?_ late
+  refine delta_of_assignments S charge charge_nn total_le ?_ late
   intro k e p m hc ho hj
   obtain ⟨b,c,V,Q,eq,lt,pos,r,grid,last,fit⟩ := early k e p m hc ho hj
   refine ⟨b,c,V,Q,eq,lt,pos,r,grid,last,?_⟩

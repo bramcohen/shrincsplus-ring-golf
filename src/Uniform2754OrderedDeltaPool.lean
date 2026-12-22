@@ -24,7 +24,7 @@ theorem pool_net_delta (G : Fin 3 → ℕ → ℕ) (p : Fin 3 → ℕ → ℕ �
     (short : ∀ k e,AtEndpoint k e →
       ∀ j,32≤j → j<34 → occurrenceCost (partialAt j 11) k (e+1) ≤ last k (e+1) j) :
     largeBill (during deepRate) * 10^6 + (∑ x ∈ EndTable.reserveCells, ticks x 2) / 2^20 ≤
-      programFine G (coarseBase p) endpointPriceFine last lastF + 1886773 / 2^20 + 1 := by
+      programFine G (coarseBase p) endpointPriceFine last lastF + 1886773 / 2^20 + 993375 / 2^20 := by
   obtain ⟨S,δ,nn,limited,h⟩ := hr
   let D := _root_.Uniform2754.PriceBridge.OrderedReserve.discard S
   have price := delta_cell hp nn h

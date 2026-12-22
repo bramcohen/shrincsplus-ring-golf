@@ -25,7 +25,7 @@ def netDelta (S : Schedule) (δ : Delta) (k : Fin 3) (e j : ℕ) (m : Fin 9) :=
       Link.cellWeight k e j * (if j < 32 then δ k (e+1) j m else 0)
 
 def DeltaPriced : Prop :=
-  ∃ (S : Schedule) (δ : Delta), (∀ k n j m, 0 ≤ δ k n j m) ∧ deltaTotal δ ≤ 1 ∧
+  ∃ (S : Schedule) (δ : Delta), (∀ k n j m, 0 ≤ δ k n j m) ∧ deltaTotal δ ≤ 993375 / 2^20 ∧
     ∀ k e j m, Link.Cell k e j m → ¬ proj k (e+1) j m → netDelta S δ k e j m
 
 theorem delta_cell {S : Schedule} {δ : Delta} (hp : ProjectedCells proj)

@@ -36,7 +36,7 @@ def assignmentDelta (δ : Delta) (k : Fin 3) (e : ℕ) (p : Fin 44) (m : Fin 9) 
         Link.cellWeight k e p.val * δ k (e+1) p.val m
 
 theorem delta_of_assignments (S : Schedule) (δ : Delta)
-    (nn : ∀ k n j m, 0 ≤ δ k n j m) (limited : deltaTotal δ ≤ 1)
+    (nn : ∀ k n j m, 0 ≤ δ k n j m) (limited : deltaTotal δ ≤ 993375 / 2^20)
     (early : ∀ k e (p : Fin 44) m, Link.Cell k e p.val m → ¬ proj k (e+1) p.val m →
       p.val < 32 → assignmentDelta δ k e p m)
     (late : ∀ k e (p : Fin 44) m, Link.Cell k e p.val m → ¬ proj k (e+1) p.val m →
