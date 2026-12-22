@@ -10447,6 +10447,7 @@ globs = [
   "Uniform2754LightPointRow",
   "Uniform2754LightPooledCounts",
   "Uniform2754LightPooledLane",
+  "Uniform2754LightPooledRows",
   "Uniform2754LightPooledSum",
   "Uniform2754LightPooledTicket",
   "Uniform2754LightPositiveBatch",
