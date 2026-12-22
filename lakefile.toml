@@ -11211,6 +11211,7 @@ globs = [
   "Uniform2754LightSplitBridge",
   "Uniform2754LightSplitCut",
   "Uniform2754LightSplitDomain",
+  "Uniform2754LightSplitDotCap",
   "Uniform2754LightSplitPassCap",
   "Uniform2754LightSplitPrefix",
   "Uniform2754LightSplitRows",
