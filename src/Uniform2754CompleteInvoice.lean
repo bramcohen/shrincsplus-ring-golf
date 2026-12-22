@@ -50,6 +50,16 @@ structure Paid (i : Fin 25) (ticks : Ticks) : Prop where
     charge i j k m ≤ (ticks j k m : ℚ)/2^20
   total : (∑ j, ∑ k, ∑ m, ticks j k m) ≤ completeTicks i
 
+/-- No short cover can leave an unused label at load four, and a
+larger cover would exceed the two extra positions. -/
+theorem paidFour : Paid 0 (fun _ _ _ => 0) := by
+  constructor
+  · intro j _ k m h
+    change Sizes.possible j.val 4 k m at h
+    unfold Sizes.possible at h
+    split at h <;> omega
+  simp
+
 theorem row {i : Fin 25} {ticks : Ticks} (h : Paid i ticks) :
     cost otherRows (interiorLoad i) ≤ completeCap i := by
   have total : ((∑ j, ∑ k, ∑ m, ticks j k m : ℕ) : ℚ)/2^20 ≤ completeCap i := by
