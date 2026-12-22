@@ -3130,6 +3130,7 @@ globs = [
   "Uniform2754ChainLateProofDpDirectResult",
   "Uniform2754ChainLateProofDpDirectRows",
   "Uniform2754ChainLateProofDpDirectScale",
+  "Uniform2754ChainLateProofDpDirectSplit",
   "Uniform2754ChainLateProofDpDirectStep",
   "Uniform2754ChainLateProofDpDirectSupport",
   "Uniform2754ChainLateProofDpDirectWeights",
