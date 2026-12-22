@@ -258,3 +258,12 @@ assigned none ends outside the terminal team and executes only idle
 actions. `Seeds.admitTails` translates an admission witness to each
 tape with the same remaining bits, restoring a seed for every lane at
 the translated site and preserving the terminal live flags.
+
+## Archive cost after joint enlargement
+
+`Seeds.jointAdmission` applies the comparison to one archive on a
+nonempty set of target tapes admitting the archive. Its occupied lanes
+use the specified live flags. Inactive lanes keep their original seed sets.
+After enlargement, the uniform centered account has fee `2^46` and
+the usual admission bound applies on every eligible suffix. Multiplying
+the archive price by `jointRate` retains the shared-site bound.
