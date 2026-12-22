@@ -17,6 +17,14 @@ set_option maxRecDepth 32000
 
 namespace FittedLoad
 
+theorem advance_pos (i : Fin 3) (b q : ℕ) (hb : b < 11) :
+    0 < 1000 * advanceUnit (Event.width i) b q 1 := by
+  have hu : Width (Event.width i) := by fin_cases i <;> unfold Width <;> decide
+  have hd := (Paired.validUnit hu hb).1
+  have hr : 0 < radix b := by unfold radix; split_ifs <;> decide
+  unfold advanceUnit Paired.Duty.Numeric.scale
+  positivity
+
 theorem three_menu_one_le (base : Fin 3 → ℕ → Menu) (i : Fin 3) (p : Menu)
     (neutral : ∀ g, ∀ j < 4, base i 0 g j = S)
     (same : ∀ g, ∀ j < 4, p g j = max 1 (base i 1 g j))
@@ -34,7 +42,7 @@ theorem three_menu_one_le (base : Fin 3 → ℕ → Menu) (i : Fin 3) (p : Menu)
   have stage := stage_six_three (Event.width i) p rows
   change ∀ g j, FitMenu.chain (Event.width i) 3 ((three base).base i) Lthree 1 g j ≤ p g j
   rw [FitMenu.chain]
-  refine FitMenu.fit_le _ ((three_valid base).bases i 1 (by decide)) (by decide) p ?_ ?_
+  refine FitMenu.fit_le _ ((three_valid base).bases i 1 (by decide)) (advance_pos i 6 3 (by omega)) p ?_ ?_
   · intro g j hj
     rw [same g j hj]
     rfl
@@ -67,6 +75,7 @@ theorem three_bill_five (base : Fin 3 → ℕ → Menu) (i : Fin 3) (p : Menu)
     prefixAmount 3 (A.ordinary i 4) (A.wild i 4) (ticketPrice u 5 3 p)
   exact FitMenu.prefix_mono _ _ _ (FitMenu.ticket_mono le1 u 5 3)
 
+#print axioms advance_pos
 #print axioms three_menu_one_le
 #print axioms three_bill_five
 end FittedLoad
