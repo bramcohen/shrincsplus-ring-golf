@@ -11335,6 +11335,7 @@ globs = [
   "Uniform2754LightTagPoint",
   "Uniform2754LightTagRange",
   "Uniform2754LightTagWitness",
+  "Uniform2754LightTail45Edges",
   "Uniform2754LightTail45Join",
   "Uniform2754LightTail45Reduce",
   "Uniform2754LightTailCached",
