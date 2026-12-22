@@ -10636,6 +10636,7 @@ globs = [
   "Uniform2754LightSparseDot",
   "Uniform2754LightSparseFold",
   "Uniform2754LightSparseGroup",
+  "Uniform2754LightSparseNone",
   "Uniform2754LightSparsePass",
   "Uniform2754LightSparseState",
   "Uniform2754LightSparseStock",
