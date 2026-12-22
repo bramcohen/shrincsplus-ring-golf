@@ -38,6 +38,7 @@ theorem classPeak_pass (k x : Nat) (h : Bool) (t : Nat)
   refine Nat.le_trans ?_ (le_byClass q k _ (by omega))
   refine Nat.le_trans ?_ (le_maxTo _ x _ (by omega))
   rw [if_neg active, side]
+  exact Nat.le_refl _
 
 def bandPeak (width : Nat) (key : Nat → Nat) (n : Nat) :=
   classPeak D R q scale p prev T K (n/width) (key n)
