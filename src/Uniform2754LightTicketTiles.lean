@@ -59,6 +59,15 @@ theorem ticketCharge_of_tiles (u q : ℕ) (L : Window → ℕ) (p : ℕ → Menu
 
 open _root_.Uniform2754.LightRecordCeiling
 
+private theorem bill_le_of_numerator (A : TicketInputs) (t : Fin 28) (b i n cap : ℕ)
+    (bound : (A.ratio t b i).1 ≤ n)
+    (ok : rowOk (n, (A.ratio t b i).2) (billWeight t i) (stagePair b) cap = true) :
+    (A.bill t b i).2 ≤ cap := by
+  apply A.bill_le_of_rowOk
+  simp only [rowOk, decide_eq_true_eq] at ok ⊢
+  exact ⟨ok.1, (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
+    (Nat.mul_le_mul_right _ bound))).trans ok.2⟩
+
 /-- The unit check reads the small tile totals and the denominator.
 The full prefix numerator is only used symbolically. -/
 theorem TicketInputs.bill_le_of_tiles (A : TicketInputs) (t : Fin 28) (i : Fin 3)
@@ -79,11 +88,28 @@ theorem TicketInputs.bill_le_of_tiles (A : TicketInputs) (t : Fin 28) (i : Fin 3
     · simp only [if_neg h] at tiles
       simp only [ticketRatio, if_neg h, if_neg (Nat.ne_of_gt hb)]
       exact prefixAmount_le_tiles (t.val+1) _ _ _ v tiles
-  apply A.bill_le_of_rowOk
-  simp only [rowOk, decide_eq_true_eq] at ok ⊢
-  exact ⟨ok.1, (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
-    (Nat.mul_le_mul_right _ bound))).trans ok.2⟩
+  exact bill_le_of_numerator A t b i.val _ cap bound ok
 
+def rootTotal (u q : ℕ) (v : ℕ → ℕ) :=
+  sumTo (fun l => q.choose l * ((u-1)^(q-l) * v l)) (q+1)
+
+/-- At stage zero each origin can be priced separately. -/
+theorem TicketInputs.bill_le_of_origins (A : TicketInputs) (t : Fin 28) (i : Fin 3)
+    (v : ℕ → ℕ) (cap : ℕ)
+    (prices : ∀ l ≤ t.val+1, ticketPrice (Event.width i) 0 (t.val+1) (A.menus i 6)
+      (Paired.Duty.start (Reuse.origin l)) ≤ v l)
+    (ok : rowOk (rootTotal (Event.width i) (t.val+1) v, (A.ratio t 0 i.val).2)
+      (billWeight t i.val) (stagePair 0) cap = true) :
+    (A.bill t 0 i.val).2 ≤ cap := by
+  refine bill_le_of_numerator A t 0 i.val _ cap ?_ ok
+  rw [TicketInputs.ratio, dif_pos i.isLt]
+  change ticketRoot (Event.width i) (t.val+1) (A.menus i 6) ≤ _
+  simp only [ticketRoot, rootTotal, lightSumTo_eq]
+  refine sum_le_sum fun l hl => ?_
+  rw [mem_range] at hl
+  exact Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (prices l (by omega)))
+
+#print axioms TicketInputs.bill_le_of_origins
 #print axioms TicketInputs.bill_le_of_tiles
 #print axioms prefixAmount_le_tiles
 #print axioms ticketCharge_of_tiles
