@@ -15,6 +15,7 @@ open Short2755.Primary.RootGame.Alias29.External.Experiment
 open Short2755.Primary.RootGame.Alias29.External.Projection
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
 open Final Alias29.Contest
+open ShrincsGolfCandidate.Match ShrincsGolfCandidate.Match.Shp
 open _root_.Alias29.Digest (Answer)
 open scoped Classical ENNReal
 noncomputable section
