@@ -12,6 +12,7 @@ import Uniform2754LightClippedRows
 
 /-! UNTESTED. The stage 5 first row at load 20 width 16 as a `ClippedRow` at `l = 0`: the pilot column zero and the nine new columns, with no added cell assumptions. -/
 namespace WarmCore.Intake.Light.Stream
+open Uniform2754.LightNumericBill
 
 /-- UNTESTED. Stage 5, layer zero, load 20 width 16. -/
 theorem fifthRow20 : ClippedRow smallSetup20 5 (fifthSlots smallSetup20) 0 := by
