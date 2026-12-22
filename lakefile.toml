@@ -10098,7 +10098,6 @@ globs = [
   "Uniform2754Ledger",
   "Uniform2754LedgerBatched",
   "Uniform2754LedgerConnect",
-  "Uniform2754LedgerDetailed",
   "Uniform2754LedgerPanel",
   "Uniform2754LedgerSecurity",
   "Uniform2754LightActiveBills",
