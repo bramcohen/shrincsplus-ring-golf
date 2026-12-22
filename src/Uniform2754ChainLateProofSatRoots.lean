@@ -17,7 +17,7 @@ variable {u n b : ℕ} {D : ℕ → Deck} {S : ℕ → Fin 4 → Sheet}
     {I : ℕ → Page} {Q : Page} {A : Deck}
 
 theorem terminalFine (ok : Invoices n S I) (hb : b ≤ 10)
-    (u : ℕ) (D : ℕ → Deck) (i : Bool) {age : ℕ} {w v : Window} (hv : Covers n age w v) :
+    (u : ℕ) (D : ℕ → Deck) (i : Bool) {age : ℕ} {w v : Window} (hv : WindowCovers n age w v) :
     (if 8 ≤ b then ∑ c : Fin 4, (book u n D S b (stamp b c)).kept i w else 0) ≤
       price b (I b) i age v := by
   simp only [endBook u n D S hb]
@@ -57,7 +57,7 @@ theorem costPool (hu : Width u) (hb : b ≤ 10) (hn : n ≤ 28)
 theorem costFine (hu : Width u) (hb : b ≤ 10) (hn : n ≤ 28)
     (ok : Agrees A 28 u b) (d : Agrees (D b) n u b)
     (h : Majorant n (b+1) (book u n D S (b+1)) Q)
-    (i : Bool) {age : ℕ} {w v : Window} (hw : Badges.boost w = w) (hv : Covers n age w v) :
+    (i : Bool) {age : ℕ} {w v : Window} (hw : Badges.boost w = w) (hv : WindowCovers n age w v) :
     (∑ p ∈ dates (b+1), (book u n D S b p).kept i w) ≤
       (if b = 10 then 0 else Packed.upward
         (low u b n A Q i age v + high u b n A Q i v.k (cut b n v.k)) (Packed.scale u b n 1)) + 12 := by
@@ -132,7 +132,7 @@ theorem roots (hu : Width u) (hn : n ≤ 28) (A D : ℕ → Deck)
   rw [←mul_sum,←mul_sum,Nat.mul_assoc]
   apply Nat.mul_le_mul_left
   apply Nat.mul_le_mul_left
-  have good : Covers n 3 (origin k) (origin k) :=
+  have good : WindowCovers n 3 (origin k) (origin k) :=
     ⟨by simp only [origin]; have := mem_range.mp hk; omega,
      rfl,rfl,rfl,Or.inr (Or.inr ⟨rfl,rfl⟩)⟩
   have e := h false 3 _ _ rfl good

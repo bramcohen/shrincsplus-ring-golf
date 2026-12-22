@@ -67,11 +67,11 @@ def price (b : ℕ) (Q : Page) (i : Bool) (age : ℕ) (v : Window) :=
   if b ≠ 0 ∧ 10 < v.k then Q.pool i v.k else Q.fine i age v
 
 def FineBound (n b : ℕ) (s : Finset ι) (F : ι → Sheet) (Q : Page) :=
-  ∀ i age w v, Badges.boost w = w → Covers n age w v →
+  ∀ i age w v, Badges.boost w = w → WindowCovers n age w v →
     (∑ j ∈ s, (F j).kept i w) ≤ price b Q i age v
 
 theorem nextBound {F : ι → Sheet} {Q : Page} (h : FineBound n (b+1) s F Q)
-    {age : ℕ} {w v : Window} (hw : Badges.boost w = w) (hv : Covers n age w v)
+    {age : ℕ} {w v : Window} (hw : Badges.boost w = w) (hv : WindowCovers n age w v)
     (j : ℕ) (o : Bool) (a x : ℕ) (hx : x ≤ j) (hj : j+v.x ≤ n) :
     (∑ t ∈ s, (boosted (F t)).kept o (move w n j x a)) ≤ next n b Q age v j o a x := by
   have e := hv.step b j a x hx hj
@@ -86,7 +86,7 @@ theorem nextBound {F : ι → Sheet} {Q : Page} (h : FineBound n (b+1) s F Q)
 
 theorem lowBound (hu : Width u) (hb : b < 11) (hn : n ≤ 28) (ok : Agrees A 28 u b)
     {F : ι → Sheet} {Q : Page} (h : FineBound n (b+1) s F Q)
-    {age : ℕ} {w v : Window} (hw : Badges.boost w = w) (hv : Covers n age w v)
+    {age : ℕ} {w v : Window} (hw : Badges.boost w = w) (hv : WindowCovers n age w v)
     (i : Bool) :
     (∑ t ∈ s, Packed.low u b n w i false (detailTable (boosted (F t)).kept) (cut b n w.k)) ≤
       low u b n A Q i age v := by

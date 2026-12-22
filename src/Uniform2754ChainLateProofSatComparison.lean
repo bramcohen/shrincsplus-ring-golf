@@ -7,7 +7,7 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 12000
 
 /-- w is the concrete window, v the window passed to the verifier. -/
-structure Covers (n age : ℕ) (w v : Window) : Prop where
+structure WindowCovers (n age : ℕ) (w v : Window) : Prop where
   size : v.k+v.x+v.y+v.z ≤ n
   center : w.k = v.k
   recent : w.x = v.x
@@ -17,11 +17,11 @@ structure Covers (n age : ℕ) (w v : Window) : Prop where
 
 variable {n age : ℕ} {w v : Window}
 
-theorem Covers.count (h : Covers n age w v) : w.x+w.y+w.z ≤ v.x+v.y+v.z := by
+theorem WindowCovers.count (h : WindowCovers n age w v) : w.x+w.y+w.z ≤ v.x+v.y+v.z := by
   have := h.recent
   rcases h.tail with h|h|⟨_,rfl⟩ <;> omega
 
-theorem Covers.concrete (h : Covers n age w v) : w.k+w.x+w.y+w.z ≤ n := by
+theorem WindowCovers.concrete (h : WindowCovers n age w v) : w.k+w.x+w.y+w.z ≤ n := by
   have := h.count
   have := h.center
   have := h.size
@@ -29,8 +29,8 @@ theorem Covers.concrete (h : Covers n age w v) : w.k+w.x+w.y+w.z ≤ n := by
 
 theorem up4_ge (x : ℕ) : x ≤ up4 x := by unfold up4; omega
 
-theorem Covers.step (h : Covers n age w v) (b j a s : ℕ) (hs : s ≤ j) (hj : j+v.x ≤ n) :
-    Covers n (depth b age v j) (move w n j s (Badges.raise a))
+theorem WindowCovers.step (h : WindowCovers n age w v) (b j a s : ℕ) (hs : s ≤ j) (hj : j+v.x ≤ n) :
+    WindowCovers n (depth b age v j) (move w n j s (Badges.raise a))
       (shift n age v j a s (depth b age v j)) := by
   have ex := h.recent
   have et := h.mark
@@ -55,7 +55,7 @@ theorem Covers.step (h : Covers n age w v) (b j a s : ℕ) (hs : s ≤ j) (hj : 
   refine ⟨?_,rfl,rfl,rfl,Or.inl ⟨rfl,rfl,?_⟩⟩ <;>
     simp only [shift,move,if_true] <;> omega
 
-#print axioms Covers.step
+#print axioms WindowCovers.step
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sat
 
@@ -68,7 +68,7 @@ set_option maxRecDepth 12000
 open Coarse (each)
 variable {u b n age : ℕ} {w v : Window}
 
-theorem rateLen (u b : ℕ) (h : Covers n age w v) :
+theorem rateLen (u b : ℕ) (h : WindowCovers n age w v) :
     (rates u b n age v).length = n-v.k-v.x := by
   have cohort (a t m : ℕ) : (Packed.cohort (den u b) a t m).length = m := by
     cases m <;> simp [Packed.cohort]
@@ -100,7 +100,7 @@ theorem eqBoth (u b z L : ℕ) (hd : 0 < den u b) :
       Packed.scaledBand hd (Packed.divisible u b) 0 0 4]
     norm_num [show min 1 (z+1) = 1 by omega,Fine.quoteRate,each,List.replicate_succ]
 
-theorem gridLe (hu : Width u) (hb : b < 11) (h : Covers n age w v) :
+theorem gridLe (hu : Width u) (hb : b < 11) (h : WindowCovers n age w v) :
     Below (Fine.grid n u b w) ((rates u b n age v).map (Packed.fraction (den u b))) := by
   have hd := Packed.denPos hu b
   have z := h.size
@@ -210,7 +210,7 @@ theorem menuOther (n : ℕ) (S : Sheet) (i : Bool) (w : Window) (r : ℕ)
 
 theorem menuBound {n b : ℕ} {S : ℕ → Fin 4 → Sheet} {I : ℕ → Page}
     (ok : Invoices n S I) (lo : 8 ≤ b) (hi : b ≤ 10)
-    {age : ℕ} {w v : Window} (h : Covers n age w v) (i : Bool) :
+    {age : ℕ} {w v : Window} (h : WindowCovers n age w v) (i : Bool) :
     (∑ c : Fin 4, (menu n (S b c)).kept i w) ≤ (I b).fine i age v := by
   have e : 1 ≤ age ∧ age ≤ 3 := by rcases h.tail with h|h|h <;> omega
   rcases (ok b lo hi).1 i age v e.1 e.2 h.size with ⟨rfl,hk⟩|⟨r,hr,hm,hp⟩
