@@ -10602,6 +10602,7 @@ globs = [
   "Uniform2754LightFitRootPrefix",
   "Uniform2754LightFitStripRow",
   "Uniform2754LightFitStripSum",
+  "Uniform2754LightFitTraceCeil",
   "Uniform2754LightFitsRow",
   "Uniform2754LightFittedBase",
   "Uniform2754LightFittedFour",
