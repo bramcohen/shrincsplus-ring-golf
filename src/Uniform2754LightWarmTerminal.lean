@@ -1,7 +1,7 @@
 import Uniform2754LightNaturalTerminal
 import Uniform2754ChainPhysicalInvoiceBatched
 
-/-! UNTESTED. Apply this to WarmTail.warmRetained replay now and
+/-! UNTESTED. Apply this to WarmTail.warmRetained now and
 natural_terminal_of_rows. No grid price or width policy is required. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
 open Finset Contacts Cover Batch Paths Paired
@@ -35,6 +35,17 @@ theorem retained_of_warm_terminal
     (add_le_add (add_le_add le_rfl paid) le_rfl)
 
 #print axioms retained_of_warm_terminal
+
+open Lean
+
+/-- With the completed warm invoice and pair-rate correction imported,
+`warmRetained% terminal room` supplies the retained field from the natural
+deck bound and the integer cap sum. The replay is internal to the invoice. -/
+macro "warmRetained% " terminal:term:max room:term:max : term => do
+  let warm := mkIdent `Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.WarmTail.warmRetained
+  let now := mkIdent `Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.Temperature.current
+  `(retained_of_warm_terminal (fun {E} due => $warm $now due) $terminal $room)
+
 end BankLoad
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
