@@ -10266,6 +10266,7 @@ globs = [
   "Uniform2754LightLargeTickets",
   "Uniform2754LightLaterSupplied",
   "Uniform2754LightLimitedArrival",
+  "Uniform2754LightLimitedDigits",
   "Uniform2754LightLimitedTotal",
   "Uniform2754LightLiveCache",
   "Uniform2754LightLiveField",
