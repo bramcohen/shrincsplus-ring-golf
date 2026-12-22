@@ -5,7 +5,7 @@ import Uniform2754ChainPhysicalInvoiceBatched
 `Fits room` with `0 <= room + gain` from `Physical.Inputs batchedTargets` (gap 508.13, warm 951.624, late
 `batchedLateTicks / 2^20`) and the deep bill bound `largeBill (during deepRate) <= batchedDeep / 10^6`, with `batchedRoom`
 checking the budget. With `security_of_chain` this concludes `candidate.Security`. This is the statement to prefer over
-`security_of_live`, whose targets (gap 482) are below what the incomplete-invoice route proves. No `sorry`. -/
+`security_of_live`, whose targets (gap 482) are below what the incomplete-invoice route proves. `candidate` is the fixed candidate of `Alias29Images` (signature size 2755), so this is not a statement about a 2754 instance. No `sorry`. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical
 open Short2755.Primary.RootGame.Alias29.External
 open Contacts
