@@ -159,3 +159,10 @@ predicate includes every mark for the key. `seenExposure` proves that
 these conditions are exposed by the last marked visit. The target
 history must already be exposed at j+1. The sum treats one prescribed
 vector of offsets per active set.
+
+## Relative positions of rolling seeds
+
+`Start.offset` identifies the relative position of each rolling seed
+at the aligned census with the physical owner's position relative to
+the target. The first-contact lag is at most ten, so the lane and
+target have both reached the same system of coordinates by that date.
