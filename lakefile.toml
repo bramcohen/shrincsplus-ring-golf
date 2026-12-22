@@ -9233,6 +9233,7 @@ globs = [
   "Uniform2754OrderedGapGrowth",
   "Uniform2754OrderedGapHistogram",
   "Uniform2754OrderedGapInvoice",
+  "Uniform2754OrderedGapKernels",
   "Uniform2754OrderedGapLines",
   "Uniform2754OrderedGapLocal",
   "Uniform2754OrderedGapMass",
