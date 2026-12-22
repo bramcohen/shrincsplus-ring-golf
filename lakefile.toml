@@ -9234,6 +9234,7 @@ globs = [
   "Uniform2754OrderedGapArrival",
   "Uniform2754OrderedGapBatch",
   "Uniform2754OrderedGapCost",
+  "Uniform2754OrderedGapDirected",
   "Uniform2754OrderedGapFees",
   "Uniform2754OrderedGapGrowth",
   "Uniform2754OrderedGapHistogram",
