@@ -9805,6 +9805,7 @@ globs = [
   "Uniform2754LightPrefixSum",
   "Uniform2754LightRankFeeTable",
   "Uniform2754LightRankLimbs",
+  "Uniform2754LightRankSlice",
   "Uniform2754LightRecordCases",
   "Uniform2754LightRecordCeiling",
   "Uniform2754LightRecordChain",
