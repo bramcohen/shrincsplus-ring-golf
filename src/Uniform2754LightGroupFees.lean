@@ -53,5 +53,58 @@ theorem indexedFee_eq (R q : ℕ) (G : GroupCache) (d : Fin 4) (b s k p y D gap 
 
 #print axioms cache_fees
 #print axioms indexedFee_eq
+
+open Bands.Cohorts.ChainRim.Adjusted.Tight
+
+/-- Numeric fee tables at fixed q, d, mask, r, b, s, p, y and D.
+All gaps use the same three lookups. -/
+structure FeeArrays where
+  rank : ℕ → ℕ → ℕ
+  group : ℕ → ℕ → ℕ → ℕ
+  sleep : ℕ → ℕ → ℕ → ℕ → ℕ
+
+namespace FeeArrays
+
+structure Valid (F : FeeArrays) (q : ℕ) (d : Fin 4) (m : Mask) (r b s p y D : ℕ) : Prop where
+  rank : ∀ v < 16, ∀ c ≤ s+p,
+    F.rank v c = directRank (2^500) s (LightMaskList.maskOf v) p y c
+  group : ∀ v < 16, ∀ a ≤ q-s-b, ∀ j ≤ D+a,
+    F.group v j a =
+      if r = 0 then integerGroup q d b (laneLimit q (s+p)) m (LightMaskList.maskOf v) D j a
+      else integerGroupG r q d b (laneLimit q (s+p)) m (LightMaskList.maskOf v) D j a
+  sleep : ∀ c < min 6 (s+p+1), ∀ n ≤ q-c, ∀ k ≤ n, ∀ j ≤ q-c-n,
+    F.sleep c n k j = sleepy (bare c) n k j
+
+def dot (F : FeeArrays) (j a : ℕ) (w : ℕ → ℕ) :=
+  sumTo (fun v => lanePay (w v) (fun _ => F.group v j a)) 16
+
+variable {F : FeeArrays} {q : ℕ} {d : Fin 4} {m : Mask} {r b s p y D : ℕ}
+
+theorem Valid.dot_eq (ok : F.Valid q d m r b s p y D) (a j : ℕ)
+    (ha : a ≤ q-s-b) (hj : j ≤ D+a) (w : ℕ → ℕ) (W : Mask → ℕ)
+    (hw : ∀ v < 16, w v = W (LightMaskList.maskOf v)) :
+    F.dot j a w = joinedGroup r q d b (laneLimit q (s+p)) m D j a W := by
+  rw [dot, lightSumTo_eq, joinedGroupEq, LightMaskList.sum_masks]
+  refine sum_congr rfl fun v hv => ?_
+  rw [mem_range] at hv
+  rw [lanePay_eq, hw v hv, ok.group v hv a ha j hj]
+
+theorem beyond (q : ℕ) (d : Fin 4) (m : Mask) (r b lim D j a : ℕ)
+    (w : Mask → ℕ) (high : D+a < j) : joinedGroup r q d b lim m D j a w = 0 := by
+  rw [joinedGroupEq]
+  refine sum_eq_zero fun v _ => ?_
+  have shifted : integerGroupG r q d b lim m v D j a = 0 := by
+    simp only [integerGroupG, sparseCell, loopEq]
+    refine sum_eq_zero fun B _ => sum_eq_zero fun z _ => sum_eq_zero fun x _ =>
+      sum_eq_zero fun h hh => ?_
+    rw [mem_range] at hh
+    split
+    · omega
+    · rfl
+  simp only [shifted, narrowGroup q d b lim m v D j a high, ite_self, mul_zero]
+
+#print axioms Valid.dot_eq
+#print axioms beyond
+end FeeArrays
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
