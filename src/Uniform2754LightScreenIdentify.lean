@@ -1,3 +1,4 @@
+import ShrincsGolfCandidate.Bgs4.Ext2899.DetachedGameR97
 import Uniform2754LightScreenTake
 
 /-! UNTESTED. Strong-branch statement for `screencompare`: a `Comparison` for the game and adversary named by a `Charged` field follows from `Local.assess_le` once the
