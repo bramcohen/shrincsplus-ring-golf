@@ -35,7 +35,7 @@ theorem record_direct {s r c : ℕ} {a : Fin 4} (xs : Sizes) :
   simp only [recordPrice,sketchCost,sketchFee,one_mul,pairCharge,charge]
 
 def recordFold (s q : ℕ) (a : Fin 4) (policy : Policy) (r g c : ℕ) (E : ResultFee) :=
-  (if 0 < g then ∑ xs ∈ pairSizes (stampVisit s a 0) 1,
+  (if 0 < g ∧ ¬(Hybrid.feasible q s a 1 g ∧ Hybrid.stop policy 1 r g = some 0) then ∑ xs ∈ pairSizes (stampVisit s a 0) 1,
     pairCharge (stampVisit s a 0) xs * E xs (c+1) else 0) +
   routeFold s q a policy (Wide.Repair.cut s a+r+1) 1 r g c
     (fun b h l xs t => packetFold s a b l h t (queued E xs))

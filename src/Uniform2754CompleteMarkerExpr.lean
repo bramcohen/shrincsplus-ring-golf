@@ -52,7 +52,7 @@ def ordered (s q : ℕ) (a : Fin 4) (policy : Policy) :
     else .zero
 
 def singleSlot (s q : ℕ) (a : Fin 4) (policy : Policy) (r g : ℕ) : MarkerExpr :=
-  .plus (if 0 < g then .group (stampVisit s a 0) 1 .unit else .zero)
+  .plus (if 0 < g ∧ ¬(Hybrid.feasible q s a 1 g ∧ Hybrid.stop policy 1 r g = some 0) then .group (stampVisit s a 0) 1 .unit else .zero)
     (ordered s q a policy (Wide.Repair.cut s a+r+1) 1 r g)
 
 def Agrees (E : ResultFee) (c : ℕ) (F : MarkerTest) :=

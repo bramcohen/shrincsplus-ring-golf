@@ -42,7 +42,8 @@ def orderedRow (U s i q : Nat) (p : Policy) : Nat → Nat → Nat → Nat → Ro
     else []
 
 def slotRow (U s i q : Nat) (p : Policy) (r g : Nat) :=
-  (if 0 < g then visitRow s i 0 1 (unitRow U) else []) ++
+  (if 0 < g ∧ ¬((0 < g → 1 < cutoff s i ∧ g ≤ q * credit s i 1) ∧
+      stopAt p 1 r g = some 0) then visitRow s i 0 1 (unitRow U) else []) ++
   orderedRow U s i q p (cutoff s i+r+1) 1 r g
 
 end Uniform2754.MarkerRaw

@@ -79,8 +79,14 @@ theorem slot_sound (U s q : ℕ) (hu : 0 < U) (hs : s+4 ≤ 36) (a : Fin 4)
     Encloses U (MarkerRaw.slotRow U s a.val q p r g) (singleSlot s q a p r g) := by
   rw [MarkerRaw.slotRow,singleSlot]
   refine Encloses.add ?_ (ordered_sound U s q hu hs a p _ 1 r g)
-  split
-  · exact (encloses_unit hu).visit hs a 0 1
+  by_cases h : 0 < g ∧ ¬(Hybrid.feasible q s a 1 g ∧ Hybrid.stop p 1 r g = some 0)
+  · have direct : 0 < g ∧ ¬((0 < g → 1 < MarkerRaw.cutoff s a.val ∧
+        g ≤ q * MarkerRaw.credit s a.val 1) ∧ MarkerRaw.stopAt p 1 r g = some 0) := h
+    rw [if_pos direct,if_pos h]
+    exact (encloses_unit hu).visit hs a 0 1
+  have waive : ¬(0 < g ∧ ¬((0 < g → 1 < MarkerRaw.cutoff s a.val ∧
+      g ≤ q * MarkerRaw.credit s a.val 1) ∧ MarkerRaw.stopAt p 1 r g = some 0)) := h
+  rw [if_neg waive,if_neg h]
   exact encloses_zero U
 
 #print axioms slot_sound

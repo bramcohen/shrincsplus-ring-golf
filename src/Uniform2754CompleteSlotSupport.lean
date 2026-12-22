@@ -41,7 +41,7 @@ theorem slotSupport_mem {t : Colors.Strip} (h : t ∈ strips g q f d M z p σ) :
   change _ ∈ slotCodes d g q f _ _ ((chart g d b).w.k+(chart g d b).w.fresh)
   rw [← e]
   obtain ⟨u,_,v,rfl⟩ := av
-  exact slotCodes_mem (groupOf g d u).M v.2.2.1
+  exact slotCodes_mem (groupOf g d u).M v.2.2.1 v.2.1
 
 #print axioms slotSupport_mem
 
