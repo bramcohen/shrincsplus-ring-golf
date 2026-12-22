@@ -10097,6 +10097,7 @@ globs = [
   "Uniform2754LayerAbstraction",
   "Uniform2754Ledger",
   "Uniform2754LightActiveBills",
+  "Uniform2754LightActiveSplits",
   "Uniform2754LightArrivalCaps",
   "Uniform2754LightArrivalExpansion",
   "Uniform2754LightArrivalInvoice",
