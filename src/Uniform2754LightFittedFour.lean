@@ -1,9 +1,8 @@
-import Uniform2754LightTerminalFour
+import Uniform2754LightPackedSource
 import Uniform2754LightFittedLoad
 
-/-! UNTESTED. A zero field is raised to one. Positive occupancy
-bases are unchanged and no prices, transitions or extra prefix
-tables have to be supplied. The final ceiling is still symbolic. -/
+/-! UNTESTED. The first and terminal limits may vary by window.
+Both are certified by the packed row checks. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
 open Finset Contacts Cover Batch Paths Paired
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
@@ -33,16 +32,18 @@ theorem savedLoad_valid (t : Fin 28) (hi : t.val ≤ 18)
   · intro bad
     exact False.elim ((Nat.not_lt_of_ge hi) bad)
 
-def four (bases : Fin 3 → ℕ → Menu) :=
-  savedLoad 3 (fun w => firstFourLimit w.k) (fun h w => terminalFourLimit h w.k) bases
+def four (L : Window → ℕ) (Z : Bool → Window → ℕ) (bases : Fin 3 → ℕ → Menu) :=
+  savedLoad 3 L Z bases
 
-theorem four_valid (bases : Fin 3 → ℕ → Menu) : (four bases).Valid 3 :=
-  savedLoad_valid 3 (by decide) (fun w => firstFourLimit w.k)
-    (fun h w => terminalFourLimit h w.k) firstSource_four terminalSource_four bases
+theorem four_valid {L : Window → ℕ} {Z : Bool → Window → ℕ}
+    (first : PackedFirst 4 L) (last : PackedTerminal 4 Z) (bases : Fin 3 → ℕ → Menu) :
+    (four L Z bases).Valid 3 :=
+  savedLoad_valid 3 (by decide) L Z first.source last.source bases
 
-theorem joined_four (bases : Fin 3 → ℕ → Menu) :
-    joined 3 ≤ (((four bases).inputs 3).ceiling 3 : ℚ) / 10^9 :=
-  TicketInputs.joined_le (t := 3) (by decide) (valid_inputs (four_valid bases))
+theorem joined_four {L : Window → ℕ} {Z : Bool → Window → ℕ}
+    (first : PackedFirst 4 L) (last : PackedTerminal 4 Z) (bases : Fin 3 → ℕ → Menu) :
+    joined 3 ≤ (((four L Z bases).inputs 3).ceiling 3 : ℚ) / 10^9 :=
+  TicketInputs.joined_le (t := 3) (by decide) (valid_inputs (four_valid first last bases))
 
 #print axioms joined_four
 end FittedLoad
