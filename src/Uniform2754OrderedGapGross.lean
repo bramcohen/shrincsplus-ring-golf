@@ -1,4 +1,4 @@
-import Uniform2754OrderedGapPiece
+import Uniform2754OrderedGapBitSplit
 import Uniform2754OrderedGapJoinStep
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Forward
 open Contacts Paths Batch Finset _root_.Alias29 _root_.Alias29.PairLite
@@ -29,17 +29,17 @@ private theorem by_four (f : ℕ → ℕ) (j l : ℕ) :
       Bool.toNat_true,Bool.toNat_false,mul_one,mul_zero,zero_add,add_zero,←add_assoc]
     ring
 
-theorem gross_eq {k X Y r : ℕ} (x : Room (Book.offset k m) X) (y : Room (Book.offset k m) Y)
+theorem gross_sized {k X r : ℕ} (x : Sized (Book.offset k m) X)
     (hr : r < m) (lim : k+m ≤ 25) (pop : k+m ≤ n+1) :
-    gross k (X+Y) r = ∑ z : Port, ∑ d ∈ range (n+1), amount k (X+Y) r z d := by
+    gross k X r = ∑ z : Port, ∑ d ∈ range (n+1), amount k X r z d := by
   have t := (Book.increasing k).monotone hr
   rw [Book.step] at t
   let j := Book.offset k r
   let l := 2*(k+r+1)
   have hl : l ≤ 50 := by unfold l; omega
   have h : j+l+l ≤ Book.offset k m := by unfold j l; omega
-  change _root_.Uniform2754.Small.Packed.Columns.piece (X+Y) j l + _root_.Uniform2754.Small.Packed.Columns.piece (X+Y) (j+l) l = _
-  rw [piece_sum (j:=j) x y hl (by omega),piece_sum x y hl h]
+  change _root_.Uniform2754.Small.Packed.Columns.piece X j l + _root_.Uniform2754.Small.Packed.Columns.piece X (j+l) l = _
+  rw [x.sum (j:=j) hl (by omega),x.sum hl h]
   simp only [add_assoc j l]
   rw [←sum_range_add,show l+l=4*(k+r+1) by unfold l;omega,
     by_four,sum_comm]
@@ -49,6 +49,11 @@ theorem gross_eq {k X Y r : ℕ} (x : Room (Book.offset k m) X) (y : Room (Book.
     simp only [mem_filter,mem_range]
     omega
   simp only [amount,←sum_filter,a,Book.port,j]
+
+theorem gross_eq {k X Y r : ℕ} (x : Room (Book.offset k m) X) (y : Room (Book.offset k m) Y)
+    (hr : r < m) (lim : k+m ≤ 25) (pop : k+m ≤ n+1) :
+    gross k (X+Y) r = ∑ z : Port, ∑ d ∈ range (n+1), amount k (X+Y) r z d :=
+  gross_sized (x.sized y) hr lim pop
 
 #print axioms gross_eq
 
