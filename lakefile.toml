@@ -11652,6 +11652,7 @@ globs = [
   "Uniform2754LightWitnessWindow",
   "Uniform2754LightWordBank",
   "Uniform2754LightWordsReuse",
+  "Uniform2754LightZeroCountPass",
   "Uniform2754LightZeroRun20",
   "Uniform2754LightZeroRun22",
   "Uniform2754LightZeroRun2232",
