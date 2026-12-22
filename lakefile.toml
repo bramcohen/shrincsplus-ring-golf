@@ -10598,6 +10598,7 @@ globs = [
   "Uniform2754LightProductBank",
   "Uniform2754LightProjectedPrice",
   "Uniform2754LightPublicLayers16",
+  "Uniform2754LightPublicLayers3264",
   "Uniform2754LightRange16",
   "Uniform2754LightRange3264",
   "Uniform2754LightRankBins",
