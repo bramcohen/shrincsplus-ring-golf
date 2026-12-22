@@ -9105,6 +9105,7 @@ globs = [
   "Uniform2754OrderedContinuingTickets",
   "Uniform2754OrderedContract",
   "Uniform2754OrderedContractCenter",
+  "Uniform2754OrderedContractExpand",
   "Uniform2754OrderedContractRows",
   "Uniform2754OrderedContractRun",
   "Uniform2754OrderedConvolution",
