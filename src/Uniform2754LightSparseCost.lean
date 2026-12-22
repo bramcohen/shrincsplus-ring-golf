@@ -16,6 +16,7 @@ theorem sparseBill_eq (q n : Nat) (M : Nat → Nat)
   unfold sparseBill billN
   apply congrArg (fun f => sumTo f (n+1))
   funext e
+  dsimp only
   split
   · rename_i h
     rw [h, Nat.zero_mul]
