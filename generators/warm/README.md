@@ -66,3 +66,16 @@ ceilings from `proposal` in `src/Uniform2754ChainWarmProofWarmTail.lean`.
 The proof target is `Uniform2754ChainWarmProofCompleteWarm`. Generating
 and hashing the files does not check the load inequalities. They require
 building the Lean modules with all upstream tables available.
+
+## Rank books and root prices
+
+```sh
+python3 -B generators/Uniform2754WarmBooks.py .build/warm
+(cd .build/warm && shasum -a 256 -c ../../generators/warm/Books.sha256)
+```
+
+The generator uses the four-coordinate alphabet in `src/Alias29Alphabet.lean`.
+It counts ranks by prefix sums, groups identical rows in first-occurrence
+order and packs their frequencies into 11-bit slots. For each root load
+through 28 it computes the alternating sum over masks and rounds upward
+at scale 2^500. The root template checks every limb against the catalogue.

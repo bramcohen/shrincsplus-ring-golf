@@ -5467,6 +5467,7 @@ globs = [
   "Uniform2754ChainWarmProofMenuScalar",
   "Uniform2754ChainWarmProofMenuTrial",
   "Uniform2754ChainWarmProofMenuZero",
+  "Uniform2754ChainWarmProofMini",
   "Uniform2754ChainWarmProofPacked",
   "Uniform2754ChainWarmProofPool",
   "Uniform2754ChainWarmProofPooledPackets",
