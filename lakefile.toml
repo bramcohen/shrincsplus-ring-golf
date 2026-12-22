@@ -9794,6 +9794,7 @@ globs = [
   "Uniform2754LightMaskedCheck",
   "Uniform2754LightMenuAdvance",
   "Uniform2754LightMenuBill",
+  "Uniform2754LightMenuCache",
   "Uniform2754LightMenuChain",
   "Uniform2754LightMenuFit",
   "Uniform2754LightMenuLeast",
