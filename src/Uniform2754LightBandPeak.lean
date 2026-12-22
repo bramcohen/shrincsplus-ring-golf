@@ -9,12 +9,22 @@ open Uniform2754.LightLiveFit (maxTo le_maxTo)
 variable (D R q scale : Nat) (p prev : Nat → Nat → Nat)
   (T : Nat → Nat → Counts) (K : Nat → Bool → Lanes)
 
+private def byClass (q m : Nat) (f : Nat → Nat) :=
+  if m < 2 then (if m ≤ q then f m else 0)
+  else maxTo (fun j => f (j+2)) (q-1)
+
+private theorem le_byClass (q k : Nat) (f : Nat → Nat) (hk : k ≤ q) :
+    f k ≤ byClass q (min k 2) f := by
+  by_cases small : k < 2
+  · rw [byClass, Nat.min_eq_left (by omega : k ≤ 2), if_pos small, if_pos hk] <;> exact Nat.le_refl _
+  · rw [byClass, Nat.min_eq_right (by omega : 2 ≤ k), if_neg (by decide : ¬ 2 < 2)]
+    have h := le_maxTo (fun j => f (j+2)) (k-2) (q-1) (by omega)
+    simpa only [show k-2+2 = k by omega] using h
+
 def classPeak (g t : Nat) :=
-  maxTo (fun k =>
-    if min k 2 = g%3 then
-      maxTo (fun x => if x < tagFloor (t/16) then 0 else
-        slicePeak D R q scale k x p prev (T k x) (K k) (decide (3 ≤ g)) t) (q+1-k)
-    else 0) (q+1)
+  byClass q (g%3) fun k =>
+    maxTo (fun x => if x < tagFloor (t/16) then 0 else
+      slicePeak D R q scale k x p prev (T k x) (K k) (decide (3 ≤ g)) t) (q+1-k)
 
 theorem classPeak_pass (k x : Nat) (h : Bool) (t : Nat)
     (lim : k+x ≤ q) (active : ¬ x < tagFloor (t/16)) :
@@ -24,9 +34,8 @@ theorem classPeak_pass (k x : Nat) (h : Bool) (t : Nat)
   have side : decide (3 ≤ 3*h.toNat + min k 2) = h := by
     cases h <;> simp [Bool.toNat] <;> omega
   have grp : min k 2 = (3*h.toNat + min k 2)%3 := by omega
-  unfold classPeak
-  refine Nat.le_trans ?_ (le_maxTo _ k _ (by omega))
-  rw [if_pos grp]
+  rw [classPeak, ← grp]
+  refine Nat.le_trans ?_ (le_byClass q k _ (by omega))
   refine Nat.le_trans ?_ (le_maxTo _ x _ (by omega))
   rw [if_neg active, side]
 
