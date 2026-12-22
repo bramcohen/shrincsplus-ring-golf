@@ -41,7 +41,7 @@ theorem terminal_of_payload {ι : Type} (rates : KeepRate) (X : PositiveData)
       payloadSlice (t.val+1) (v (t.val+1)) = payloadSlice (t.val+1) (packBill
         (pooledInputs t ((data t).load t (base (pick t))) (data t).hits
           (fun b i => tileTotal (t.val+1) ((data t).bounds b i)))))
-    (room : budget P (fun q => readBill w q (v q)) = true) :
+    (room : _root_.Uniform2754.LightNumericBill.budget P (fun q => readBill w q (v q)) = true) :
     ∃ c : Fin 28 → ℕ,
       dutyPrice (naturalDeck gridUnit) ≤ ((∑ t, c t : ℕ) : ℚ) / 10^9 ∧
       (∑ t, c t) ≤ 117578906000 := by
