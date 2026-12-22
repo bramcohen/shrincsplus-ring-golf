@@ -10655,6 +10655,7 @@ globs = [
   "Uniform2754LightSecondEight20",
   "Uniform2754LightSecondFive20",
   "Uniform2754LightSecondFour20",
+  "Uniform2754LightSecondNine20",
   "Uniform2754LightSecondSeven20",
   "Uniform2754LightSecondSix20",
   "Uniform2754LightSecondThree20",
