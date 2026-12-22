@@ -10605,6 +10605,7 @@ globs = [
   "Uniform2754LightSlotVec",
   "Uniform2754LightSlotVecBridge",
   "Uniform2754LightSmallLoads",
+  "Uniform2754LightSmallRows",
   "Uniform2754LightSourceBlock",
   "Uniform2754LightSourceCheck",
   "Uniform2754LightSourceChecks",
