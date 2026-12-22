@@ -15,12 +15,12 @@ open _root_.Uniform2754.LightKernelWords
 
 def ContinuationTiles (M : Bank) (q : ℕ) (p : Menu) (K : Bool → LaneTable) : Prop :=
   ∀ i, ∀ k ≤ q, ∀ n ≤ q-k, ∀ e ≤ n,
-    shortCheck (continuation M i) p k n e (K i k n e) = true
+    shortCheck (_root_.Uniform2754.LightMatrixBank.continuation M i) p k n e (K i k n e) = true
 
 theorem MatrixValid.kernels {u b q : ℕ} {M : Bank} {p : Menu} {K : Bool → LaneTable}
     (ok : MatrixValid u b q M) (tiles : ContinuationTiles M q p K) (i : Bool) :
     KernelValid u b q p i true (K i) := by
-  apply KernelValid.of_words (continuation M i) (ok.continuationWords i)
+  apply KernelValid.of_words (_root_.Uniform2754.LightMatrixBank.continuation M i) (ok.continuationWords i)
   intro k hk n hn e he
   rw [← shortCheck_eq]
   exact tiles i k hk n hn e he
