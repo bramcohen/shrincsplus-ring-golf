@@ -10888,6 +10888,7 @@ globs = [
   "Uniform2754LightThirdFirst20",
   "Uniform2754LightThirdOrigin20",
   "Uniform2754LightThirdSlots",
+  "Uniform2754LightThirdZero",
   "Uniform2754LightThreeAllocation",
   "Uniform2754LightThreeBaseline",
   "Uniform2754LightThreeBillFour",
