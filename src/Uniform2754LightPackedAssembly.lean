@@ -18,6 +18,9 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
               Reduced to cells: Physical.complete_of_cells (u v : CellUnits) from shortPay (minor rows, 5 <= i+1,
               8 < k+j+(i+1)) and longPay (long rows, 10 <= i+1) of the same cell form and
               room : unitTotal u + unitTotal v <= 376549258 * 10^6. The cell certificates are still open.
+              Direct route on main (public main 4251bce8): Physical.CompleteInvoice.complete
+              (h : forall i, exists ticks, Paid i ticks) : totalCost otherRows <= (Prices.targets exactRows).complete
+              (Uniform2754CompleteInvoice; also CompleteOrdered, CompleteSizes). Remaining premise: the Paid obligations.
   incomplete  totalCost gapRows <= p.gap              LightIncompletePrice gives the exact identity and Physical.gap_of_active_cells (pay on cells with
               inRange j, 4 <= i+1 and Major.threshold k j <= i+1 against D1.cells i j k / 10^8); candidate, conditional: Physical.Assembly.Stem.D1.paidBills
               (IncompleteD1PaidBill) gives totalCost gapRows <= 50813/100 = batchedTargets.gap (508.13), the real final
