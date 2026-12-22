@@ -24,7 +24,7 @@ def threeBill (p tags : Fin 3 → ℕ → Menu) (hits : Fin 3 → ℕ → ℕ) :
 
 theorem numeric_three_row (P : RootPack) (p tags : Fin 3 → ℕ → Menu)
     (hits : Fin 3 → ℕ → ℕ) (b : ℕ) (hb : b < 7) (i : Fin 3) :
-    rows P 3 (threeBill p tags hits) b i =
+    _root_.Uniform2754.LightNumericBill.rows P 3 (threeBill p tags hits) b i =
       packedRows P (FittedLoad.three p) 2 hits (storedUnits p tags hits) b i := by
   by_cases zero : b = 0
   · subst b
@@ -33,14 +33,14 @@ theorem numeric_three_row (P : RootPack) (p tags : Fin 3 → ℕ → Menu)
   by_cases last : b = 6
   · subst b
     rfl
-  · simp only [rows, _root_.Uniform2754.LightNumericBill.ratio, threeBill, billInputs,
+  · simp only [_root_.Uniform2754.LightNumericBill.rows, _root_.Uniform2754.LightNumericBill.ratio, threeBill, billInputs,
       packedRows, storedUnits, storedRatio, if_neg zero, if_neg last, if_neg (show b ≠ 7 by omega)]
     <;> rfl
 
 theorem numeric_three (P : RootPack) (p tags : Fin 3 → ℕ → Menu) (hits : Fin 3 → ℕ → ℕ) :
-    cap 3 (rows P 3 (threeBill p tags hits)) =
-      cap 3 (packedRows P (FittedLoad.three p) 2 hits (storedUnits p tags hits)) := by
-  unfold cap
+    _root_.Uniform2754.LightRowPlan.cap 3 (_root_.Uniform2754.LightNumericBill.rows P 3 (threeBill p tags hits)) =
+      _root_.Uniform2754.LightRowPlan.cap 3 (packedRows P (FittedLoad.three p) 2 hits (storedUnits p tags hits)) := by
+  unfold _root_.Uniform2754.LightRowPlan.cap
   apply congrArg (fun z : ℕ => (z + 10^6 - 1) / 10^6)
   unfold _root_.Uniform2754.LightRowPlan.total
   apply congrArg List.sum
