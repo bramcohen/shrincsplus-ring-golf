@@ -10484,6 +10484,7 @@ globs = [
   "Uniform2754LightPackedProfiles",
   "Uniform2754LightPackedRoute",
   "Uniform2754LightPackedSource",
+  "Uniform2754LightPackedTagBlocks",
   "Uniform2754LightPackedUnits",
   "Uniform2754LightPaidBlock",
   "Uniform2754LightPaidFromCaps",
