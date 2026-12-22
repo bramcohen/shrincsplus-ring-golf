@@ -44,8 +44,7 @@ theorem hotRows_shifted (q : ℕ) (hq : q ≤ 28) (d : Fin 4) (w : Window) (E L 
     cases f 1
     · rw [if_neg (by decide : false ≠ true)]
       exact Nat.zero_mul _
-    · rw [if_pos rfl]
-      rfl
+    · rfl
   unfold hotRows shiftedHot
   by_cases hx : x = 0
   · rw [if_pos hx]
