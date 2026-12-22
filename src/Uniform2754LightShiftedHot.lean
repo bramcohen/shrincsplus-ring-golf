@@ -38,7 +38,14 @@ theorem hotRows_shifted (q : ℕ) (hq : q ≤ 28) (d : Fin 4) (w : Window) (E L 
     have one : g (8,0,8,1) ≤ 1 := by rw [last]; cases f 1 <;> decide
     refine (nearDifference_word g sz one x y).trans ?_
     rw [last]
-    cases e : f 1 <;> simp [e]
+    by_cases hx : x = 0
+    · rw [if_pos hx, if_pos hx]
+    rw [if_neg hx, if_neg hx]
+    cases f 1
+    · rw [if_neg (by decide : false ≠ true)]
+      exact Nat.zero_mul _
+    · rw [if_pos rfl]
+      rfl
   unfold hotRows shiftedHot
   by_cases hx : x = 0
   · rw [if_pos hx]
