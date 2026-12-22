@@ -10311,6 +10311,7 @@ globs = [
   "Uniform2754LightMatrixInvoice",
   "Uniform2754LightMatrixKernels",
   "Uniform2754LightMatrixRead",
+  "Uniform2754LightMatrixStripe",
   "Uniform2754LightMenuAdvance",
   "Uniform2754LightMenuBill",
   "Uniform2754LightMenuCache",
