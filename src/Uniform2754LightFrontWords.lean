@@ -73,6 +73,7 @@ def computeFront (q : ℕ) : Front :=
   fun d k b μ big n => compute (frontStream q d k b μ big n) n
 
 theorem computeFront_ok (q : ℕ) (inc : Bool) : FrontOK q inc (computeFront q) := by
+  simp only [FrontOK]
   intro d k b _ _ _ t _ big n _ _
   exact compute_valid (frontStream q d k b (duePop inc d k+t) big n) n
 
