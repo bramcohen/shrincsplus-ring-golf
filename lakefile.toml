@@ -11129,6 +11129,7 @@ globs = [
   "Uniform2754LightScreenPath",
   "Uniform2754LightScreenPhysical",
   "Uniform2754LightScreenPkRoot",
+  "Uniform2754LightScreenPlain",
   "Uniform2754LightScreenProject",
   "Uniform2754LightScreenRefresh",
   "Uniform2754LightScreenRemaining",
