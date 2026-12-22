@@ -15,8 +15,18 @@ def cohort(q, weights, out):
     streams = [f"Stream{width}Q{q}" for width in (16, 32, 64)]
     args = []
     for stream, weight in zip(streams, weights):
-        base = ROOT / "src" if q < 20 else out
-        stage = (base / f"{STEM}{stream}S5.lean").read_text()
+        split_stage = ROOT / "src" / f"{STEM}{stream}S5.lean"
+        if q < 20 and split_stage.is_file():
+            stage = split_stage.read_text()
+        else:
+            grouped = out / f"{STEM}StreamsQ{q}.lean"
+            if not grouped.is_file():
+                grouped = ROOT / "src" / grouped.name
+            section = f"WarmCore.Intake.Light.Stream.{stream}"
+            _, marker, stage = grouped.read_text().partition(f"namespace {section}\n")
+            if not marker:
+                raise ValueError(f"missing stream section for {stream} in {grouped}")
+            stage = stage.split(f"end {section}\n", 1)[0]
         late = re.search(
             r"def cached5 : Bank := warm(?:Cache|Stage) \d+ \d+ \d+ (\d+) 5(?: cached4)?",
             stage,
