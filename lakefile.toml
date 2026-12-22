@@ -10536,6 +10536,7 @@ globs = [
   "Uniform2754LightPooledFixed",
   "Uniform2754LightPooledFixedBridge",
   "Uniform2754LightPooledLane",
+  "Uniform2754LightPooledPositive",
   "Uniform2754LightPooledRows",
   "Uniform2754LightPooledSum",
   "Uniform2754LightPooledTicket",
