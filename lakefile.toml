@@ -10893,6 +10893,7 @@ globs = [
   "Uniform2754LightWarmRoot16Q20",
   "Uniform2754LightWarmRoot32Q20",
   "Uniform2754LightWarmRoot64Q20",
+  "Uniform2754LightWarmRootQ21",
   "Uniform2754LightWarmTerminal",
   "Uniform2754LightWeightKey",
   "Uniform2754LightWeightPass",
