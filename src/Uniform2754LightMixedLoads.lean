@@ -22,6 +22,31 @@ def mixedLoads (cuts : Thresholds) (depth : ℕ) (base : Fin 28 → Fin 3 → �
     (t : Fin 28) : FittedLoad :=
   if t = 2 then FittedLoad.three (base 2) else packedLoads cuts depth base t
 
+/-- Keep the dedicated three-load check. Each later row can choose its own
+mirror and evaluation depth without changing the plan or its grid cuts. -/
+theorem mixed_checked_of_mirrors (cuts : Thresholds) (depth : ℕ)
+    (base : Fin 28 → Fin 3 → ℕ → Menu) (rows : Fin 28 → ℕ → ℕ → ℕ)
+    (three : ∀ b < 8, ∀ i < 3,
+      (((FittedLoad.three (base 2)).inputs 2).bill 2 b i).2 ≤ rows 2 b i)
+    (later : ∀ t : Fin 28, 3 ≤ t.val → ∀ b < 8, ∀ i < 3,
+      ∃ (d : ℕ) (M : BankLoad), packed t d (base t) = M ∧
+        (((({ M with cuts := if t.val ≤ 18 then settingsAt t else cuts } : BankLoad).load t).inputs t).bill t b i).2 ≤
+          rows t b i) :
+    ∀ t : Fin 28, 2 ≤ t.val → ∀ b < 8, ∀ i < 3,
+      (((mixedLoads cuts depth base t).inputs t).bill t b i).2 ≤ rows t b i := by
+  intro t lo b hb i hi
+  unfold mixedLoads
+  by_cases h : t = 2
+  · subst t
+    rw [if_pos rfl]
+    exact three b hb i hi
+  · have ne : t.val ≠ 2 := fun eq => h (Fin.ext eq)
+    obtain ⟨d, M, mirror, bound⟩ := later t (by omega) b hb i hi
+    rw [if_neg h, packedLoads_eq_mirror cuts depth base t d M mirror]
+    exact bound
+
+#print axioms mixed_checked_of_mirrors
+
 theorem mixed_valid (cuts : Thresholds) (depth : ℕ) (base : Fin 28 → Fin 3 → ℕ → Menu)
     (t : Fin 28) (flight : 19 ≤ t.val → Reuse.Check grid cuts t) :
     (mixedLoads cuts depth base t).Unpacked t := by
