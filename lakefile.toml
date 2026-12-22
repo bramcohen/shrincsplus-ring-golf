@@ -10297,6 +10297,7 @@ globs = [
   "Uniform2754LightPaidFromCaps",
   "Uniform2754LightPairedAmount",
   "Uniform2754LightPairedCaps",
+  "Uniform2754LightPairedInvoice",
   "Uniform2754LightPairedRoot",
   "Uniform2754LightPairedTail",
   "Uniform2754LightPairedTile",
