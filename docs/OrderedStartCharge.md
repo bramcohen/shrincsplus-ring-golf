@@ -185,3 +185,17 @@ and the shape conditions. `markedBound` supplies stability under the two
 bonus turns, the density bound at the owner's last marked date, and a
 cardinality bound for inactive lanes. It allows any earlier owner
 predicate exposed by date j+1.
+
+## Rolling prices
+
+`Start.Seeds.rows` uses W4's `rowBins` with tape-indexed owner
+predicates. The row supplies its initial target site and earlier rank
+and owner codes. The predicates must be exposed by their assigned
+dates and invariant under swapping the last two target bits. Membership
+on the physical event suffices for coverage.
+
+`Start.Seeds.mixCap` applies an individual site bound for each active
+owner and the ticket count for each inactive owner. It takes a common
+count ceiling over target tapes and a degree bound on the rolling
+table. This estimate can lose the saving from summing over the target
+site, so the earlier relative-position results remain separate.
