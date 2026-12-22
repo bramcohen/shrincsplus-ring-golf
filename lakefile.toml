@@ -10123,6 +10123,7 @@ globs = [
   "Uniform2754LightBillFold",
   "Uniform2754LightBroad",
   "Uniform2754LightBroadMatrix",
+  "Uniform2754LightBroadShare",
   "Uniform2754LightBudgetBlock",
   "Uniform2754LightCacheAppend",
   "Uniform2754LightCachedBound",
