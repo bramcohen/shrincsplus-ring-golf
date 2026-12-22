@@ -19,7 +19,9 @@ private theorem headAndTail_eq (r : Nat) (f g : Nat → Nat) (n : Nat)
     induction m with
     | zero => simp [sumTo]
     | succ m ih =>
-      rw [sumTo, ih, rest m, sumTo (fun j => g (j+1)), Nat.mul_add, Nat.add_assoc]
+      rw [sumTo, ih, rest m,
+        show sumTo (fun j => g (j+1)) (m+1) =
+          sumTo (fun j => g (j+1)) m + g (m+1) by rfl, Nat.mul_add, Nat.add_assoc]
   cases n with
   | zero => rfl
   | succ n =>
@@ -58,8 +60,14 @@ theorem initialCell_eq {z : Setup} (r : TraceRows z) (q : Nat) (i : Fin 3) (k : 
     intro n l
     by_cases z : d.wild 1 = 0 <;> simp [initialDigit, z]
   rw [initialCell, headAndTail_eq _ _ _ _ rest]
-  simp only [firstPart, stripCell, e, if_neg (by decide : (1:Nat) ≠ 7),
-    splitPrefix, pooled_initial, retainedSum]
+  have digits (y a c : Nat) :
+      pooledDigit q k x (z.state 0 k x) (d.wild 1) (d.counts 1 x) y a c =
+        initialDigit q k x (fun j => z.state 0 k x 0 0 j 0 0) (d.wild 1) (d.counts 1 x) y a c := by
+    funext n l
+    exact pooled_initial z q k x _ _ y a c n l
+  unfold firstPart
+  simp only [stripCell, e, if_neg (by decide : (1:Nat) ≠ 7),
+    splitPrefix, digits, retainedSum]
 
 def traceSum (q : Nat) (i : Fin 3) (k : Nat) (d : StripInputs) (b : Nat) :=
   if b = 1 then sumTo (initialCell q i k d) (q+1-k)
@@ -72,7 +80,7 @@ theorem traceSum_eq {z : Setup} (r : TraceRows z) (q : Nat) (i : Fin 3) (k : Nat
   · subst b
     have e : initialCell q i k d = stripCell q i k d 1 :=
       funext (initialCell_eq r q i k d h)
-    simp only [traceSum, if_pos rfl, e, stripSum]
+    simp only [traceSum, if_true, e, stripSum]
   · rw [traceSum, if_neg hb]
     apply clippedSum_eq
     intro lo x hx
