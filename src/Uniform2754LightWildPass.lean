@@ -11,7 +11,8 @@ private theorem hornerScale (r scale : Nat) (f g : Nat → Nat)
   induction j with
   | zero => exact eq 0
   | succ j ih =>
-    rw [accumulate, accumulate scale g, ih, eq (j+1), Nat.mul_assoc, Nat.mul_add]
+    simp only [accumulate, ih, eq (j+1)]
+    rw [Nat.mul_assoc, Nat.mul_add]
 
 theorem splitPass_scale (r D R q k x y a c : Nat) (p T U : Nat → Nat → Nat) (K : Lanes)
     (eq : ∀ n e, T n e = r * U n e) :
