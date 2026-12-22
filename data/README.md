@@ -177,3 +177,20 @@ allowances for loads 3 through 6.
 The generated Lean module checks the conversion of each numerator to ticks
 and the sum of all allowances. The two hypotheses of `Rows.weightedDirect`
 still require bounds on the small-load charges and on the direct recurrence.
+
+## Load-seven terminal pages
+
+Run `python3 -B generators/Uniform2754TerminalSeven.py OUTPUT` with an
+external output directory on the Lean search path. The generator checks
+the 18 output modules against `data/Uniform2754TerminalSeven.sha256`
+before writing them. Build `Uniform2754ChainOrderedProofNativePortableJoin7`
+to obtain `Sparse.Index.Final7.terminalPrices` and `roundedPrices` for
+the twelve dates. The load-seven slice of the nine earlier columns is
+in `Uniform2754ChainOrderedProofNativeNine7`.
+
+The JSON contains the two partial rate banks from the load-six calculation,
+the sparse degree-three deck and the load-seven terminal keys. Each key
+is the integer encoding used by `Sparse.Index.rank` or `pairRank`, grouped
+by block and then by kept and pooled rows. The fourth column visits the
+same kept keys in groups ordered by x and y+z. The generated modules check
+the rate proposals in Lean. The manifest is a reproducibility check.
