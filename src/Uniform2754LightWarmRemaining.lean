@@ -1,6 +1,7 @@
 import Uniform2754LightWarmTestJoin
 import Uniform2754LightWarmFour20
 import Uniform2754LightLateRows
+import Uniform2754LightTraceTests
 
 /-! UNTESTED. The late flight check from the warm trace setup tests. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
@@ -32,9 +33,7 @@ theorem warmCheck_of_rest
   apply flight_of_trace
   intro i
   apply TraceRows.ofTests
-  apply List.all_eq_true.mpr
-  intro n hn
-  have hn6 : n < 6 := List.mem_range.mp hn
+  intro n hn6
   by_cases h2 : n ≤ 2
   · exact warmTests t h i n h2
   · by_cases hc : t = 19 ∧ i = 0 ∧ n = 3
