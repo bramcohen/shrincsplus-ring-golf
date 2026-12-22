@@ -7,10 +7,21 @@ def bills(n):
     suffix = "Joint" if n >= 9 else ""
     module = f"Uniform2754ChainOrderedProofNativePortable{suffix}Join{n}"
     body = OPEN + f"""
-def invoice := Billing.bills 16 {n} Sparse.Index.Final{n}.terminals
+def books : ℕ → Billing.Catalog
+  | 8 => N{n}Catalog8.entries
+  | 9 => N{n}Catalog9.entries
+  | _ => N{n}Catalog10.entries
 
-theorem valid (u : ℕ) : Invoices {n} (satSheet u {n}) invoice :=
-  Billing.commonBills u {n} _ (Sparse.Index.Final{n}.terminalPrices 16)
+def invoice := Billing.bills 16 {n} books
+
+theorem valid (u : ℕ) : Invoices {n} (satSheet u {n}) invoice := by
+  refine Billing.commonBills u {n} Sparse.Index.Final{n}.terminals books ?_
+    (Sparse.Index.Final{n}.terminalPrices 16)
+  intro b lo hi
+  interval_cases b
+  · exact N{n}Catalog8.valid
+  · exact N{n}Catalog9.valid
+  · exact N{n}Catalog10.valid
 
 #print axioms valid
 """

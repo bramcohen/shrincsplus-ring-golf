@@ -3422,6 +3422,7 @@ globs = [
   "Uniform2754ChainLateProofSatBilling",
   "Uniform2754ChainLateProofSatCache",
   "Uniform2754ChainLateProofSatCacheTail",
+  "Uniform2754ChainLateProofSatCatalog",
   "Uniform2754ChainLateProofSatChannels",
   "Uniform2754ChainLateProofSatCloseJob",
   "Uniform2754ChainLateProofSatCodeQuota",
