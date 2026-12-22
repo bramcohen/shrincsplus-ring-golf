@@ -10465,6 +10465,7 @@ globs = [
   "Uniform2754LightWalkFees",
   "Uniform2754LightWarmPlan",
   "Uniform2754LightWarmTerminal",
+  "Uniform2754LightWeightKey",
   "Uniform2754LightWindowCheck",
   "Uniform2754LightWindowComplete",
   "Uniform2754LightWindowTile",
