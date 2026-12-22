@@ -9898,6 +9898,7 @@ globs = [
   "Uniform2754LightTicketRatio",
   "Uniform2754LightTicketRecords",
   "Uniform2754LightTicketTiles",
+  "Uniform2754LightTicketWord",
   "Uniform2754LightTopDiv",
   "Uniform2754LightTreeLookup",
   "Uniform2754LightTriEncode",
