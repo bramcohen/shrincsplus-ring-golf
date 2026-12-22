@@ -10716,6 +10716,7 @@ globs = [
   "Uniform2754LightTagBlocks",
   "Uniform2754LightTagCache",
   "Uniform2754LightTagDomain",
+  "Uniform2754LightTagFast",
   "Uniform2754LightTagPack",
   "Uniform2754LightTagPoint",
   "Uniform2754LightTagRange",
