@@ -10695,6 +10695,7 @@ globs = [
   "Uniform2754LightInitViewHead",
   "Uniform2754LightInitViewTail",
   "Uniform2754LightInitZeroWild",
+  "Uniform2754LightInitialActive",
   "Uniform2754LightInitialDigit",
   "Uniform2754LightInitialView",
   "Uniform2754LightInteriorFee",
