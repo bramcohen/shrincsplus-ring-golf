@@ -33,8 +33,9 @@ theorem fixedWidth_pos (i : Fin 3) : 0 < fixedWidth i := by
   exact Nat.mul_pos (by decide) (Nat.two_pow_pos _)
 
 theorem fixedRadix16_pos (b : Nat) : 0 < fixedRadix16 b := by
-  unfold fixedRadix16
-  split <;> omega
+  by_cases h1 : b < 2
+  · simp [fixedRadix16, h1]
+  · by_cases h2 : b < 8 <;> simp [fixedRadix16, h1, h2]
 
 #print axioms fixedWidth_pos
 #print axioms fixedRadix16_pos
