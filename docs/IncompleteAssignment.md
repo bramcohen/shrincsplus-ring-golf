@@ -1066,6 +1066,8 @@ proves `seventhPrices` and `SliceSeventhBounds` supplies `seventhPlan` and
 
 [D1EighthCore](../src/Uniform2754IncompleteD1EighthCore.lean) represents terminal classes with at most three occupied levels. [D1EighthEnd](../src/Uniform2754IncompleteD1EighthEnd.lean) proves the terminal numerator for centers up to 34. [D1EighthTail](../src/Uniform2754IncompleteD1EighthTail.lean) combines dates five through eight, giving a common denominator of 2^624 and the ordered draw factor.
 
+[D1ClassLanes](../src/Uniform2754IncompleteD1ClassLanes.lean), [D1ClassShift](../src/Uniform2754IncompleteD1ClassShift.lean) and [D1ClassUnit](../src/Uniform2754IncompleteD1ClassUnit.lean) recover a count and height from packed fields. The same calculation with field width zero adds all contributions into a single mass. If this mass fits in one field, addition and multiplication preserve every field. [D1MiddlePack](../src/Uniform2754IncompleteD1MiddlePack.lean) and [D1LaneFold](../src/Uniform2754IncompleteD1LaneFold.lean) lift the identity over moves, retained marks and anonymous survivors. [D1EighthPack](../src/Uniform2754IncompleteD1EighthPack.lean) applies it to the date-eight continuation.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
