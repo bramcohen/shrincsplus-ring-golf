@@ -10134,6 +10134,7 @@ globs = [
   "Uniform2754LightBroadHighPair",
   "Uniform2754LightBroadLowPair",
   "Uniform2754LightBroadMatrix",
+  "Uniform2754LightBroadPair",
   "Uniform2754LightBroadShare",
   "Uniform2754LightBroadShift",
   "Uniform2754LightBroadSix",
