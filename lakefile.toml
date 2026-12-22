@@ -10120,6 +10120,7 @@ globs = [
   "Uniform2754LightBackWords",
   "Uniform2754LightBackwardFee",
   "Uniform2754LightBackwardScaled",
+  "Uniform2754LightBandTile",
   "Uniform2754LightBankFinal",
   "Uniform2754LightBankLoad",
   "Uniform2754LightBareStrip",
