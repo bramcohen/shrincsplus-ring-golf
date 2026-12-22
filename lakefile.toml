@@ -9266,6 +9266,7 @@ globs = [
   "Uniform2754OrderedGapTiers",
   "Uniform2754OrderedGapTopTable",
   "Uniform2754OrderedGapUnion",
+  "Uniform2754OrderedGapWeightTicket",
   "Uniform2754OrderedGapWindow",
   "Uniform2754OrderedGranted",
   "Uniform2754OrderedGridNet",
