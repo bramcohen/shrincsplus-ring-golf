@@ -11,11 +11,12 @@ STEM = "Uniform2754ChainWarmProofTrace"
 WEIGHTS = "data/Uniform2754WarmWidths.csv"
 
 
-def cohort(q, weights):
+def cohort(q, weights, out):
     streams = [f"Stream{width}Q{q}" for width in (16, 32, 64)]
     args = []
     for stream, weight in zip(streams, weights):
-        stage = (ROOT / "src" / f"{STEM}{stream}S5.lean").read_text()
+        base = ROOT / "src" if q < 20 else out
+        stage = (base / f"{STEM}{stream}S5.lean").read_text()
         late = re.search(
             r"def cached5 : Bank := warm(?:Cache|Stage) \d+ \d+ \d+ (\d+) 5(?: cached4)?",
             stage,
@@ -70,6 +71,9 @@ def cohort(q, weights):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
+    parser.add_argument(
+        "--tail", action="store_true", help="emit loads 12–28 after WarmStreams"
+    )
     args = parser.parse_args()
     args.out.mkdir(exist_ok=True, parents=True)
     with (ROOT / WEIGHTS).open() as file:
@@ -77,9 +81,9 @@ if __name__ == "__main__":
         next(reader)
         for load, *units in reader:
             q = int(load)
-            if 8 <= q <= 11:
+            if (q >= 12) == args.tail:
                 path = args.out / f"{STEM}LagTri{q}.lean"
-                path.write_text(cohort(q, units))
+                path.write_text(cohort(q, units, args.out))
                 print(
                     hashlib.sha256(path.read_bytes()).hexdigest(), path.name, sep="  "
                 )

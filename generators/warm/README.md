@@ -46,3 +46,23 @@ This emits both wide schedules, front and rear checks, mask-price checks,
 cash equations and the final loads. The Lean modules compute the frozen
 invoices from each mask's cost function. The last two checks compare
 the resulting prices with the proposed load ceilings.
+
+For the full tail, run the following after the small-load commands.
+
+```sh
+python3 -B generators/Uniform2754WarmStreams.py .build/warm
+python3 -B generators/Uniform2754WarmCohorts.py --tail .build/warm
+python3 -B generators/Uniform2754WarmSmall.py --tail .build/warm
+(cd .build/warm && shasum -a 256 -c ../../generators/warm/STREAMS.sha256 ../../generators/warm/TAIL.sha256)
+```
+
+WarmStreams checks the three threshold pairs against all twelve existing
+stream setups from load 8 to load 19 before emitting loads 20–28. Each
+new stream computes its own intermediate debt lists. The six stages
+use the same list comparisons as the existing load 19 proof.
+
+The tail command uses the shared mask fee for loads 12–28. It reads the
+ceilings from `proposal` in `src/Uniform2754ChainWarmProofWarmTail.lean`.
+The proof target is `Uniform2754ChainWarmProofCompleteWarm`. Generating
+and hashing the files does not check the load inequalities. They require
+building the Lean modules with all upstream tables available.

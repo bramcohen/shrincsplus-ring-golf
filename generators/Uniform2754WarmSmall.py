@@ -20,6 +20,8 @@ def write(k, t):
         "generators/warm/TraceLagHornerAnyQ9.lean.in.\n"
     )
     dest = out / (P + k + ".lean")
+    if args.tail:
+        header += "-- Target from src/Uniform2754ChainWarmProofWarmTail.lean.\n"
     dest.write_text(header + t.rstrip() + "\n")
     print(hashlib.sha256(dest.read_bytes()).hexdigest(), dest.name, sep="  ")
     return k
@@ -250,7 +252,7 @@ theorem lateMenu (v : Mask) (c : ℕ) (hc : c ≤ {q}) : menu.Back (lateClass v 
     yield write(key + "Ready", text)
 
 
-def bill(q, cap, num):
+def bill(q, cap, num, large=False):
     key = base(q)
     text = (
         imports(
@@ -291,7 +293,7 @@ def check (m : Nat) := (List.range {cap+1}).all (audit (owner m) m)
         "import Uniform2754WarmNumerals\n"
         + imports(
             [
-                key,
+                "TraceLagHornerAnyShare" if large else key,
                 "TraceLagWidth",
                 "TraceFrameQ" + str(q),
                 "TraceLagHornerWideBatch" + str(q),
@@ -327,6 +329,11 @@ def compute (d : Fin 4) (k m : ℕ) :=
 def billAt (m k : ℕ) := compute (selector m) k m
 
 """
+    if large:
+        text = text.replace(f"menu.sumCost {cap}", f"subtotal {q} {cap}").replace(
+            "(table2 d.val) k m",
+            "(table2 d.val) (Large.Generated.shared " + str(q) + ") k m",
+        )
     for m in range(1, 16):
         text += f"private def frozen{m} : Array ℕ := warmArray% {q+1} (billAt {m})\n"
     text += "\ndef frozen : ℕ → ℕ → ℕ\n"
@@ -345,7 +352,7 @@ def billAt (m k : ℕ) := compute (selector m) k m
         yield write(key + "Cash" + str(m), part)
     text = (
         imports(
-            [key + "Bands", key + "Ready"]
+            ([key + "Bands"] if large else [key + "Bands", key + "Ready"])
             + [key + "Cash" + str(m) for m in range(1, 16)]
         )
         + ctx
@@ -409,14 +416,44 @@ theorem load{q} : Tight.Witness (2^500) {q-1} ({num}/10^9) :=
 
 #print axioms load{q}
 """
+    if large:
+        text = (
+            text.replace("total menu.q", f"total {q}")
+            .replace("menu.tariff", f"(Large.Generated.shared {q})")
+            .replace("menu.totalEq,←suppliedEq", "←suppliedEq")
+            .replace(
+                "(menu.permit menuOk pricesOk)",
+                f"(Large.Generated.sharedOk (q:={q}) (by decide))",
+            )
+        )
     yield write(key + "Load", text)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
-    out = parser.parse_args().out
+    parser.add_argument(
+        "--tail", action="store_true", help="emit the mode −5 proofs for loads 12–28"
+    )
+    args = parser.parse_args()
+    out = args.out
     out.mkdir(exist_ok=True, parents=True)
+    if args.tail:
+        import re
+
+        path = Path(__file__).resolve().parents[1] / "src" / (P + "WarmTail.lean")
+        prices = [
+            int(n)
+            for n in re.search(
+                r"def proposal .*?\[([0-9,\s]+)\]", path.read_text(), re.S
+            )[1].split(",")
+        ]
+        assert len(prices) == 28
+        for q in range(12, 29):
+            cap = 7 if q <= 16 else 8 if q <= 23 else 9
+            wide(q, cap)
+            list(bill(q, cap, prices[q - 1], large=True))
+        raise SystemExit(0)
     for q, price in [(10, 2562917908), (11, 7066327100)]:
         wide(q, 6)
         list(files(q))
