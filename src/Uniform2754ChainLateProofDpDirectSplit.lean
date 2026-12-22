@@ -2,7 +2,7 @@ import Uniform2754ChainPrefixProofMatRow
 import Uniform2754ChainLateProofDpDirectGridRead
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sat
-open Finset Uniform2754.DirectKernel
+open Finset
 set_option maxHeartbeats 1800000
 
 /-- Each output flag has two classes, unmarked and marked. -/
@@ -53,17 +53,17 @@ theorem splitGrid {G : ℕ} (A : Deck) (k d : ℕ) (i : Bool) (W : Gain)
     (a : Fin (d+1) → Fin (4*(k+d+1)) → ℕ)
     {cap : ℕ} (hv : ∀ g q, v g q ≤ cap)
     (room : cap * (∑ e, ∑ j, a e j) < 2^bits)
-    {z : ℕ} (ok : grab bits (4*(k+d+1)) ((d+1)*G)
-       (bundle (2^bits) v * gridRates (2^bits) G a) = z)
+    {z : ℕ} (ok : _root_.Uniform2754.DirectKernel.grab bits (4*(k+d+1)) ((d+1)*G)
+       (_root_.Uniform2754.DirectKernel.bundle (2^bits) v * _root_.Uniform2754.DirectKernel.gridRates (2^bits) G a) = z)
     (e : Fin (d+1)) (g : Fin G)
     (same : ∀ o s, s < k+d+1 → W o 2 s = W o 1 s)
     (rate : ∀ q : Fin (4*(k+d+1)), lane (k+d+1) (atCell A 28 k e.val (d-e.val) i) q.val = a e q)
     (cover : ∀ q, a e q ≠ 0 → entry (k+d+1) W q.val ≤ v g q * unit) :
     applyPacked A 0 28 k d i W e.val ≤
-      slice (bits*(4*(k+d+1))) (e.val*G+g.val) z * unit := by
+      _root_.Uniform2754.DirectKernel.slice (bits*(4*(k+d+1))) (e.val*G+g.val) z * unit := by
   rw [applyPacked,_root_.Alias29.PairLite.dotEq _ _ _ _ _ _ e.isLt,
     _root_.Alias29.PairLite.flatten, laneSum _ _ _ same,
-    gridRead bits v a hv room ok e g (by omega), sum_mul]
+    _root_.Uniform2754.DirectKernel.gridRead bits v a hv room ok e g (by omega), sum_mul]
   refine sum_le_sum fun q _ => ?_
   rw [rate q]
   by_cases h : a e q = 0
