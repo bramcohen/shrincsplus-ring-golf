@@ -853,6 +853,20 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 
 [D1SliceSingle](../src/Uniform2754IncompleteD1SliceSingle.lean) specializes a checked price table to the single-height cost on the required classes. [D1PackedPartsCheck](../src/Uniform2754IncompleteD1PackedPartsCheck.lean) permits splitting each initial count further by survivor index and checks that concatenating the index lists gives the full range. [D1PartsValue](../src/Uniform2754IncompleteD1PartsValue.lean) and [D1PartsAnchor](../src/Uniform2754IncompleteD1PartsAnchor.lean) sum the separate bounds over that partition.
 
+### Checking the date-six D1 anchors
+
+The date-six run uses the three widths 16, 32 and 64 at load 28. Generate its certificates separately from the 57 source modules above. From the repository root, run
+
+```sh
+mkdir -p .build/d1-six
+python3 -I -B tools/d1_slices.py .build/d1-six all > .build/d1-six/modules
+(cd .build/d1-six && shasum -a 256 -c ../../docs/d1_slices.sha256)
+```
+
+The [generator](../tools/d1_slices.py) prints the 34 module names in dependency order. Build them in that order with the ordinary D1 object files and the new output directory on `LEAN_PATH`. The [manifest](d1_slices.sha256) covers only generated Lean sources. These optional numerical checks have no Lake glob entries.
+
+Each initial count from 0 to 28 contributes one checked class total per width. At width 64 the generator partitions the survivor indices for smaller kernel checks. The three tables compare all 29 counts and four heights with the final factorial ceilings. `SliceSixthAnchor` proves `sixthPrices` on the required classes. `SliceSixthBounds` combines the 75 moment checks for loads 4 through 28, conditional on the single-height profile identity. The separate area and marker estimates are still required to certify a complete cell.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
