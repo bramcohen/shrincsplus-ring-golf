@@ -85,8 +85,11 @@ theorem readStep (C : Switches) {P : PartialPage} (hu : Width u) (hn : n ≤ N)
     (a : Agrees A N u b) {B : Deck} (d : Agrees B n u b) {S : Sheet}
     (h : Checks P S) (bits v : ℕ) {F : Index.Block}
     (ok : Index.Accepted F (pad (advance s u b n N A C (raisePage P)) v)) :
-    Checks (Index.readRows F) (spare (nextSheet u b n bits B C S) v) :=
-  Index.readOK (padOK (advanceOK s u b n N A C _ hu hn a d (raiseOK h) bits) v) ok
+    Checks (Index.readRows F) (spare (nextSheet u b n bits B C (boosted S)) v) := by
+  have next : Checks (advance s u b n N A C (raisePage P))
+      (nextSheet u b n bits B C (boosted S)) :=
+    advanceOK s u b n N A C (raisePage P) hu hn a d (raiseOK h) bits
+  exact Index.readOK (b := F) (padOK next v) ok
 
 #print axioms advanceOK
 #print axioms readStep
