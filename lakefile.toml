@@ -10741,6 +10741,8 @@ globs = [
   "Uniform2754LightScanAll",
   "Uniform2754LightScanPeak",
   "Uniform2754LightSecondCube20",
+  "Uniform2754LightSecondCube32",
+  "Uniform2754LightSecondCube64",
   "Uniform2754LightSecondEight20",
   "Uniform2754LightSecondEight32",
   "Uniform2754LightSecondEight64",
