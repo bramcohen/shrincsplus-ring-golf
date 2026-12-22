@@ -10471,6 +10471,7 @@ globs = [
   "Uniform2754LightThreeUpperTotal",
   "Uniform2754LightTicketBill",
   "Uniform2754LightTicketBudget",
+  "Uniform2754LightTicketCheck",
   "Uniform2754LightTicketFees",
   "Uniform2754LightTicketPrefix",
   "Uniform2754LightTicketPrice",
