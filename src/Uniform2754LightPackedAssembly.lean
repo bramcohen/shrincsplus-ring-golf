@@ -14,8 +14,8 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
   complete    totalCost otherRows <= p.complete       exact identity only: LightCompletePrice (completeRows_actual);
               the numeric cap against p.complete is still open
   incomplete  totalCost gapRows <= p.gap              LightIncompletePrice gives the exact identity; candidate, conditional: Physical.Assembly.Stem.D1.paidBills
-              (IncompleteD1PaidBill) gives totalCost gapRows <= 50813/100 = batchedTargets.gap, not the 482 of
-              batchedTargets.gap. Deeper route on main (reported by the peer, unchecked): IncompleteD1Invoice.invoice
+              (IncompleteD1PaidBill) gives totalCost gapRows <= 50813/100 = batchedTargets.gap (508.13), the real final
+              target, not the 482 of Prices.targets. Deeper route on main (reported by the peer, unchecked): IncompleteD1Invoice.invoice
               supplies Bills by choosing schedules, then IncompleteD1CellCheck.checkedInvoice needs only
               (book : hasPrices) and (input : forall i j k, inRange j -> 4 <= i.val+1 -> (i,j,k) notin emptyCases ->
               Nonempty (CellCheck book i j k)). Direct premises of paidBills: (p : Bills) and
