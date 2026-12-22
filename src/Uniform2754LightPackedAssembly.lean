@@ -14,6 +14,13 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
               totalCost tripleRows <= (Prices.targets exactRows).three (= batchedTargets.three) from
               cells : forall i j k, inRange j -> 4 <= i+1 -> 4 < k+j -> 10^6 * commonPrice k i *
               occurrenceCost (shape j 3) k (i+1) <= (u i j k : Q)/10^12 and room : unitTotal u <= 1870230649 * 10^6.
+  deep        largeBill (during deepRate) <= batchedDeep/10^6 = 1012.982/10^6. No owner result reaches this on main.
+              Closest on main (premises gap/complete/late/enough over Forest, Active, sharedInvoice, EndpointQuote):
+              ChainRepairGapTrimQuote.trimQuote <= 1798.64/10^6, ChainRepairGapPoolLedger.sharedQuote and
+              ChainRepairGapClipQuoted.restoredQuote <= 1968.10/10^6, and the general program bounds
+              ChainRepairPhysicalPool/Bill (<= program G p last/10^6, ChainRepairGapLoadBudget with 1582594199 ticks).
+              The target is a budget share (62378397285/10^7 minus batchedUpper minus 1012.982 leaves batchedReserve),
+              not a proved quote, so deep needs a high-load owner result about 786/10^6 below trimQuote. Open.
               Wired in LightPackedThree (needs the w2-three and w4-kh overlays): packed_route_batchedFit_from_books
               takes three from Project.byBooks (books C, per-load excess bound). Closed assembly over the owners:
               LightPackedOwners packed_route_from_owners (three, later, bills, check, direct, projection, inc, plan,
