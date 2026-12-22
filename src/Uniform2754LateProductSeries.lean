@@ -1,6 +1,6 @@
-import Uniform2754LateProductDot
+import Uniform2754LateProductFast
 import Uniform2754LateProductRoot
-import Uniform2754LateProductSetup
+import Uniform2754LateProductRowChecks
 import Uniform2754LateProductRates
 
 /-! Lift the checked integer recurrence at blocks zero through seven to the
@@ -20,8 +20,13 @@ def stepCost (n u c b : ℕ) : Cost := fun i k =>
 
 structure SeriesChecks (n u c : ℕ) : Prop where
   setup : setupOK n u c = true
-  rows : ∀ b, 1 ≤ b → b < 8 → ∀ i k, k ≤ n → fullOK dot n u c b i k = true
-  initial : ∀ k ≤ n, firstOK dotZero n u c k = true
+  proof : ∃ A : Fast.Bank, Fast.ValidRates A ∧
+    (∀ b, 1 ≤ b → b < 8 → ∀ i k, k ≤ n → fullOK (Fast.run A) n u c b i k = true) ∧
+    ∀ k ≤ n, firstOK (Fast.zero A) n u c k = true
+
+theorem SeriesChecks.ofRows {n u c : ℕ} {A : Fast.Bank}
+    (valid : Fast.ValidRates A) (checks : Fast.RowChecks A n u c) : SeriesChecks n u c :=
+  ⟨checks.setup, A, valid, checks.rows, checks.initial⟩
 
 theorem SeriesChecks.terminal_setup {n u c : ℕ} (checks : SeriesChecks n u c) :
     bankOK (proposed n u c 8) ∧
@@ -45,10 +50,11 @@ private theorem allowance {v w S : ℕ} (h : v+1 ≤ w) (hs : 2^212 ≤ S) :
   exact div_le_div_of_nonneg_right hv (by positivity)
 
 private theorem checked_row {n u b k S : ℕ} {i : Bool} {a d : Params} {C : Witness}
-    (hn : n ≤ 28) (hk : k ≤ n) (hb : b < 8) (hs : 2^212 ≤ S)
+    {A : Fast.Bank} (valid : Fast.ValidRates A) (hu : Width u)
+    (hn : n ≤ 28) (hk : k ≤ n) (hb : b < 8) (pos : 1 ≤ b) (hs : 2^212 ≤ S)
     (fit : (factorsToRates (ordinaryFactors a d) u b).plain.fits)
     (ok : accepts (factorsToRates (ordinaryFactors a d) u b) (n-k) (costAt C b i k)
-      (dot n u b k i d.X d.P (C (b+1))) = true) :
+      (Fast.run A n u b k i d.X d.P (C (b+1))) = true) :
     ∃ cap : ℚ, Certified (n-k) u b (ratio a.bank d.bank)
       (contraction K u b k i d.bank (fun o s => (costAt C (b+1) o s : ℚ)/2^212)) cap ∧
         cap + 1/(S:ℚ) ≤ (costAt C b i k : ℚ)/2^212 := by
@@ -63,7 +69,7 @@ private theorem checked_row {n u b k S : ℕ} {i : Bool} {a d : Params} {C : Wit
       rw [← regularRatio]
       refine certify (ordinaryFactors a d).safe (adequate _ u b fit) ?_ hv
       intro e l h
-      exact dot_bound hn hk hb hw d.bank rfl rfl e l (by omega)
+      exact Fast.run_bound valid hu hn hb pos hw d.bank rfl rfl e l (by omega)
 
 private theorem start_spec {w : Option ℕ} {v : ℕ} (ok : startOK v w = true) :
     ∃ y, w = some y ∧ Digits.get (2^768) y 0 + 1 ≤ v := by
@@ -72,13 +78,14 @@ private theorem start_spec {w : Option ℕ} {v : ℕ} (ok : startOK v w = true) 
   | some y => exact ⟨y, rfl, of_decide_eq_true ok⟩
 
 private theorem checked_start {n u k S : ℕ} {a : Params} {C : Witness}
+    {A : Fast.Bank} (valid : Fast.ValidRates A) (hu : Width u)
     (hn : n ≤ 28) (hk : k ≤ n) (hs : 2^212 ≤ S)
-    (ok : startOK (costAt C 0 false k) (dotZero n u k a.X a.P (C 1)) = true) :
+    (ok : startOK (costAt C 0 false k) (Fast.zero A n u k a.X a.P (C 1)) = true) :
     contraction K u 0 k false a.bank (fun o s => (costAt C 1 o s : ℚ)/2^212) 0 0 +
       1/(S:ℚ) ≤ (costAt C 0 false k : ℚ)/2^212 := by
   obtain ⟨w,hw,le⟩ := start_spec ok
   refine le_trans ?_ (allowance le hs)
-  exact add_le_add_left (dotZero_bound hn hk hw a.bank rfl rfl) _
+  exact add_le_add_left (Fast.zero_bound valid hu hn hk hw a.bank rfl rfl) _
 
 private theorem sum_cells (f : ℕ → ℕ) (n : ℕ) :
     addCells f n = ∑ k ∈ range n, f k := by
@@ -112,6 +119,7 @@ theorem series_start {n u c S : ℕ} {T : Packed.Page} (hu : Width u) (hn : n �
   simp only [setupOK, Bool.and_eq_true, List.all_eq_true, List.mem_range,
     decide_eq_true_eq, beq_iff_eq] at ok
   obtain ⟨⟨⟨banks, links⟩, _⟩, priceOK'⟩ := ok
+  obtain ⟨A, valid, rows, initial⟩ := checks.proof
   have spec : KernelSpec K := ⟨subtotal_eq, K_lt⟩
   refine le_trans (root_le (B := fun b => (proposed n u c b).bank)
     (C := stepCost n u c) (T := T) spec hu hn (lt_of_lt_of_le (by positivity) hs) ?_ last)
@@ -129,11 +137,11 @@ theorem series_start {n u c S : ℕ} {T : Packed.Page} (hu : Width u) (hn : n �
     positivity
   · intro b h hb i k hk
     obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : b ≠ 0)
-    exact checked_row (C := costs n u c) hn hk hb hs (links j (by omega)).2
-      (checks.rows _ h hb i k hk)
+    exact checked_row (C := costs n u c) valid hu hn hk hb h hs (links j (by omega)).2
+      (rows _ h hb i k hk)
   · intro k hk
-    exact checked_start (C := costs n u c) (a := proposed n u c 1) hn hk hs
-      (checks.initial k hk)
+    exact checked_start (C := costs n u c) (a := proposed n u c 1) valid hu hn hk hs
+      (initial k hk)
 
 #print axioms series_start
 end Uniform2754.LateProduct
