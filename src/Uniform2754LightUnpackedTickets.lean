@@ -24,9 +24,12 @@ theorem unpacked_end (D : Books) (i : Fin 3) (q e t a : ℕ)
     (∑ d, slicedEvent 5 D gridUnit i q e t d a) ≤
       ∑ d, finalTicket D gridUnit i q e t d a := by
   refine sum_le_sum fun d _ => ?_
-  have h := finalTicketBound D gridUnit i q e t d a
-  rw [ticketEq D gridUnit i q e t d a hq, flight, if_pos edge] at h
-  exact h
+  have same : Reuse.flight D gridUnit i q e t d a =
+      slicedEvent 5 D gridUnit i q e t d a := by
+    unfold Reuse.flight
+    exact if_pos edge
+  have eq := (Reuse.Later.ticketEq D gridUnit i q e t d a hq).trans same
+  exact eq.symm.le.trans (Reuse.Later.finalTicketBound D gridUnit i q e t d a)
 
 theorem TicketInputs.joined_unpacked (A : TicketInputs) (t : Fin 28) (lo : 19 ≤ t.val)
     (cuts : Thresholds) (ok : Reuse.Check grid cuts t) (Z : Bool → Window → ℕ)
