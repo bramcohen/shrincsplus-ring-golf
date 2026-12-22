@@ -1,0 +1,35 @@
+import Uniform2754OutsideTripleDepleteWholeProbe
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair
+open Finset Contacts Batch _root_.Short2755.Primary.RootGame.Alias29.Geometry
+open _root_.Alias29.Digest (Ticket)
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 3500000
+set_option maxRecDepth 25000
+
+set_option maxHeartbeats 35000000
+def wholeRow : ℕ → ℕ
+@wholeRow@
+  | _ => 0
+
+def wholeFee (b p : ℕ) : ℕ :=
+  if b < 62 then (wholeRow b >>> (49*p)) % 562949953421312 else scale
+
+def wholeEligible (p : ℕ) (e : Token) := p=0 ∨ ¬WholeHits (p-1) e
+instance (p : ℕ) (e : Token) : Decidable (wholeEligible p e) := by unfold wholeEligible; infer_instance
+
+def wholeDue (b p : ℕ) (e : Token) : ℕ :=
+  if wholeEligible p e then wholeFee (wholeJump e) (b+1) else 0
+
+def wholeRelevant (b : ℕ) := tokens.filter fun e => decide (WholeHits b e)
+
+def wholeStep (b p : ℕ) : Prop :=
+  wholeFee b p = scale ∨
+    41 * ((wholeRelevant b).map (wholeDue b p)).sum ≤ 2048 * wholeFee b p
+instance (b p : ℕ) : Decidable (wholeStep b p) := by unfold wholeStep; infer_instance
+
+theorem wholeTable : ∀ b : Fin 62, ∀ p : Fin 62, wholeStep b.val p.val := by decide +kernel
+theorem wholeInitial : 1000 * wholeFee 0 0 ≤ scale := by decide +kernel
+#print axioms wholeTable
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

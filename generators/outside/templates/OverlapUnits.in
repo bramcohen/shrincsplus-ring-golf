@@ -1,0 +1,68 @@
+import Uniform2754OutsideTripleDepleteWholeTable
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Units
+open Finset Contacts Batch
+open _root_.Alias29.Digest (Ticket)
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 120000000
+set_option maxRecDepth 26000
+
+def indexRow : ℕ → ℕ
+@indexRow@
+  | _ => 0
+
+def reprRow : ℕ → ℕ
+@reprRow@
+  | _ => 0
+
+def costRow : ℕ → ℕ
+@costRow@
+  | _ => 0
+
+def nReps : ℕ → ℕ
+@nReps@
+  | _ => 0
+
+def billRow : ℕ → ℕ
+@billRow@
+  | _ => 0
+
+def cents : ℕ → ℕ
+@cents@
+  | _ => 0
+
+
+def ix (b p : ℕ) := (indexRow b >>> (3*p)) % 8
+def rep (b i : ℕ) := (reprRow b >>> (6*i)) % 64
+def raw (b i m : ℕ) := (costRow b >>> (49*(21*i+m))) % 562949953421312
+def fee (m b p : ℕ) := if b+3*m < 62 then raw b (ix b p) m else scale
+def bill (h m : ℕ) := if m < 21 then (billRow h >>> (49*m)) % 562949953421312 else scale
+
+def due (m b p : ℕ) (e : Token) :=
+  if wholeEligible p e then fee m (wholeJump e) (b+1) else 0
+
+def test (b i m : ℕ) := i ≥ nReps b ∨ 62 ≤ b+3*m ∨ raw b i m = scale ∨
+    (26 * ((wholeRelevant b).map (due m b (rep b i))).sum ≤ 2047 * raw b i m ∧
+    (1 ≤ m → fee (m-1) (b+3*1) (rep b i) ≤ raw b i m) ∧
+    (2 ≤ m → fee (m-2) (b+3*2) (rep b i) ≤ raw b i m) ∧
+    (4 ≤ m → fee (m-4) (b+3*4) (rep b i) ≤ raw b i m) ∧
+    (6 ≤ m → fee (m-6) (b+3*6) (rep b i) ≤ raw b i m) ∧
+    (12 ≤ m → fee (m-12) (b+3*12) (rep b i) ≤ raw b i m))
+instance (b i m : ℕ) : Decidable (test b i m) := by unfold test; infer_instance
+
+theorem lookup : ∀ b p : Fin 62, p.val ≤ b.val →
+    ix b p < nReps b ∧ ix b p < 8 ∧ rep b (ix b p) ≤ p.val := by decide +kernel
+
+theorem start : ∀ m : Fin 21, fee m 0 0 = bill 0 m := by decide +kernel
+theorem endCost : ∀ h : Fin 9, 1000000 * bill h 0 ≤ scale * cents h := by decide +kernel
+theorem mono : ∀ h : Fin 9, ∀ m : Fin 21, bill h m ≤ bill h (m.val+1) := by decide +kernel
+theorem advance : ∀ h : Fin 8, ∀ m : Fin 21,
+    1795 * bill h (m.val+1) + 192 * bill h (m.val+2) + 32 * bill h (m.val+4) +
+    16 * bill h (m.val+6) + 12 * bill h (m.val+12) ≤ 2047 * bill (h.val+1) m :=
+  by decide +kernel
+
+#print axioms advance
+
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Units
