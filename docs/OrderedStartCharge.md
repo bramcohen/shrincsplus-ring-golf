@@ -373,3 +373,11 @@ by rows with quotient owner codes. It bounds the physical occurrence
 cost for rows satisfying the stated cover, account, marker and rolling
 bin hypotheses. Constructing the rows for a transformed carrier event
 and pricing the resulting sum are separate obligations.
+
+## Pricing marker pools
+
+`Opening.pricedVisit` converts a density bound on an ordinary marker
+pool to a first-use price. `pricedOff` supplies this density from the
+owner width when the helper starts off the target. `pricedDormant`
+prices the redirected pool after the near marker spends its outgoing
+bit. `markersOfPools` assembles individual prices at the aligned cut.
