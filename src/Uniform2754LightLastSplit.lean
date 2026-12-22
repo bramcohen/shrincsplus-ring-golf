@@ -5,7 +5,6 @@ import Uniform2754LightTraceLateCap
 through `bareLast_le_cap`. The suffix is skipped when the wild count vanishes, because `traceSum_late_le` asks for its data only for a nonzero wild. -/
 namespace Uniform2754.LightNumericBill
 open Uniform2754.LightCost Uniform2754.LightPriceDigits Uniform2754.LightCountBill
-open WarmCore.Intake.Light
 
 /-- UNTESTED. Stage seven `stripCell` from local product ceilings on the finite labels. -/
 theorem stripCell_seven_le (q : Nat) (i : Fin 3) (k : Nat) (d : StripInputs) (x : Nat) (V F : Labels) (cap : Nat)
