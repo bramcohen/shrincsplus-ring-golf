@@ -30,14 +30,16 @@ theorem fastGuardZero_eq_dot (s : Setup) (h : AgeBound s) (l i : Nat) :
     apply List.all_eq_true.mpr
     intro F hF
     have e := List.all_eq_true.mp (List.all_eq_true.mp hz g hg) F hF
-    exact (Bool.and_eq_true_iff.mp e).2
+    simp only [Bool.and_eq_true] at e
+    exact e.2
   · intro hd
     apply List.all_eq_true.mpr
     intro g hg
     apply List.all_eq_true.mpr
     intro F hF
     have e := List.all_eq_true.mp (List.all_eq_true.mp hd g hg) F hF
-    exact Bool.and_eq_true_iff.mpr ⟨decide_eq_true (h l i g F), e⟩
+    simp only [Bool.and_eq_true]
+    exact ⟨decide_eq_true (h l i g F), e⟩
 
 def squareDot (s : Setup) : Bool :=
   (List.range (min s.q 9 + 1)).all fun l =>
