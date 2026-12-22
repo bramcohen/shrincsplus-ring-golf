@@ -19,7 +19,7 @@ namespace TicketWord
 def frontStream (q : ℕ) (d : Fin 4) (k b μ : ℕ) (big : Bool) (n : ℕ) :=
   let m := LightMaskList.maskOf k
   if μ = 0 then BatchMenu.front n q d (q-b) m big
-  else BatchMenu.DueWords.front μ n q d (q-b) m big
+  else BatchMenu.ShiftWords.front μ n q d (q-b) m big
 
 abbrev Front := Fin 4 → ℕ → ℕ → ℕ → Rows
 
@@ -66,7 +66,7 @@ theorem FrontOK.covers_all {q : ℕ} {inc : Bool} {Z : Front} (ok : FrontOK q in
     have h := row t (by omega) big n hn small
     have pos : duePop inc d k+t ≠ 0 := by omega
     simp only [frontStream, if_neg pos] at h
-    exact h.read (BatchMenu.DueWords.frontOk (duePop inc d k+t) n q d (q-b)
+    exact h.read (BatchMenu.ShiftWords.frontOk (duePop inc d k+t) n q d (q-b)
       (LightMaskList.maskOf k) big) 0 j (Nat.zero_le _) hj
 
 def computeFront (q : ℕ) : Front :=
