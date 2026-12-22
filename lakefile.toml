@@ -3360,6 +3360,7 @@ globs = [
   "Uniform2754ChainLateProofSatDirect",
   "Uniform2754ChainLateProofSatGrid",
   "Uniform2754ChainLateProofSatInvoice",
+  "Uniform2754ChainLateProofSatPooled",
   "Uniform2754ChainLateProofSatRec",
   "Uniform2754ChainLateProofSatRoots",
   "Uniform2754ChainLateProofSatRowCheck",
