@@ -17,13 +17,11 @@ def pairedPass (u b q : ℕ) (T W : WeightTable) (w : Window) :=
         let a := T (firstZero w) n e
         if a = 0 then 0 else a * W (weightKey q n w) n e) (n+1)) (q-w.k-w.x+1)
 
-theorem pairedPass_of_live {u b q : ℕ} {p : Menu} {i j : Bool} {T W : WeightTable}
-    (arr : ∀ k ≤ q, arrivalSlice u b q T k = true)
+theorem pairedPass_table {u b q : ℕ} {p : Menu} {i j : Bool} {T W : WeightTable}
     (w : Window) (hw : domain q w)
     (live : ∀ n ≤ q-w.k-w.x, ∀ e ≤ n, T (firstZero w) n e ≠ 0 →
       W (weightKey q n w) n e = laneWeight u b q p i j w n e) :
-    pairedPass u b q T W w = sparsePass u b q p i j w := by
-  rw [← tablePass_of_slices u b q T arr p i j w hw]
+    pairedPass u b q T W w = tablePass u b q p i j w (T (firstZero w)) := by
   rw [pairedPass, tablePass, lightSumTo_eq, lightSumTo_eq]
   refine sum_congr rfl fun n hn => ?_
   have hn' := Nat.le_of_lt_succ (mem_range.mp hn)
@@ -42,6 +40,17 @@ theorem pairedPass_of_live {u b q : ℕ} {p : Menu} {i j : Bool} {T W : WeightTa
     rw [z, zero_mul]
   · rename_i nz
     rw [live n hn' e he' nz]
+
+theorem pairedPass_of_live {u b q : ℕ} {p : Menu} {i j : Bool} {T W : WeightTable}
+    (arr : ∀ k ≤ q, arrivalSlice u b q T k = true)
+    (w : Window) (hw : domain q w)
+    (live : ∀ n ≤ q-w.k-w.x, ∀ e ≤ n, T (firstZero w) n e ≠ 0 →
+      W (weightKey q n w) n e = laneWeight u b q p i j w n e) :
+    pairedPass u b q T W w = sparsePass u b q p i j w := by
+  rw [← tablePass_of_slices u b q T arr p i j w hw]
+  exact pairedPass_table w hw live
+
+#print axioms pairedPass_table
 
 theorem pairedPass_eq {u b q : ℕ} {p : Menu} {i j : Bool} {T W : WeightTable}
     (arr : ∀ k ≤ q, arrivalSlice u b q T k = true)
