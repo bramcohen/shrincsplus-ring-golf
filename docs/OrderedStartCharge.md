@@ -87,3 +87,25 @@ per owner. For a gap D and last marked depth l ≤ D the cap is
 of q owners. A fixed r-subset occurs choose(q-r,h-r) times if r ≤ h
 and zero times otherwise. The distribution hypotheses and the link
 to the suffix event remain separate obligations.
+
+## Census bound
+
+`Start.terminal` applies the guard census to the actual load and price.
+`Start.terminalEight` specializes it to the eleven-owner class. It
+requires both a moment bound and a projected cost within the cell's
+allocation. For tight cells additional sibling constraints are needed.
+
+## Last visits and the suffix price
+
+`Pivot.marked` assigns each owner with positive excess to one marked
+slot carrying that excess. The owner map is a left inverse on these
+slots, even when the same owner has several visits. This bounds the
+correction by a sum over marked subsets.
+
+`Pivot.sparseRelative` uses `Partial.pin`, `ceilingPower` and
+`sparseCount` on a family with a fixed initial site. It normalizes by
+the sparse bound, so the resulting mass can be below one.
+`Pivot.bulk` combines this with the marked sum for a nonnegative suffix
+price indexed by relative positions. The remaining inputs include
+the fixed-site histories, the event decomposition and a uniform bound
+on the price sum for each active set of the same size.
