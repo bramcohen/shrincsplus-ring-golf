@@ -1,0 +1,230 @@
+import Uniform2754LateWeightedInitial
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Weighted
+
+namespace Fast.R29K1N29
+
+set_option maxHeartbeats 50000000
+set_option maxRecDepth 30000
+
+def row : Row := ⟨32,29,29⟩
+def factors := Factors.ofNum 5476 10506 6188
+
+private def p29 : Recipe := ⟨0,65537,0xd3014856b0e6bd3000000000000000000000000000000000000d5014856b0e6bd3000000000000000000000000000000000000d7014856b0e6bd300d3217161870394d00cf014856b0e6bd300d5217161870394d00d1014856b0e6bd300d7217161870394d00d3014856b0e6bd300d9217161870394d00d5014856b0e6bd300db217161870394d00d7014856b0e6bd300dd217161870394d00d9014856b0e6bd3000000000000000000000000000000000000d549f515adbeea8000000000000000000000000000000000000d749f515adbeea8000000000000000000000000000000000000d949f515adbeea800d19c725b192ea5300d149f515adbeea800d39c725b192ea5300d349f515adbeea800d59c725b192ea5300d549f515adbeea800d79c725b192ea5300d749f515adbeea800d99c725b192ea5300d949f515adbeea800db9c725b192ea5300d9014856b0e6bd3⟩
+private def g29 := p29.grid factors row 29 Table.last
+private def v29 := p29.nextRatio factors row 29
+private theorem ck29 : p29.check factors row 29 Table.last (F.ofN 1) = true := by decide +kernel
+private theorem h29 : Suffix factors row 29 g29 v29 :=
+  Suffix.extend p29 (by decide) (Suffix.last _ _) ck29
+
+private def p28 : Recipe := ⟨674,65538,0xd76bd53434347d300d74219585c029ca00d7e595619fe135900d7adf96c885f39d00d9436c4af0669c700d91ce69c68cdb9700d9acb5735d7ae6000d973ad472e0048200db14026cdbf546300d9b885a81df652900db08668770414e400d1b625a4e5f68bc⟩
+private def g28 := p28.grid factors row 28 g29
+private def v28 := p28.nextRatio factors row 28
+private theorem ck28 : p28.check factors row 28 g29 v29 = true := by decide +kernel
+private theorem h28 : Suffix factors row 28 g28 v28 :=
+  Suffix.extend p28 (by decide) h29 ck28
+
+private def p27 : Recipe := ⟨460,65538,0xd95a900a9a1d99c00d95d15422d6f64900d95ebd04c56261300d91bc0fd581a08000d928e4aa181413200d930613d8db5acc00d303066f0b1b14600d57cc3757b8009800d70290abe4a349300dd6384938348a7e00d9468a57b03e7d100dd80576c6f32bda00d95e73ed7e3f2f700dd8d6d4b0c4279e00d95fddb93c472fa00dd78a2110e780c300d935216e4c9c8fb00dd14a823358953600d72c4b3dc15d4c900d5be68761067cca00cd138824b9aee8000d95bf5bac3c542e00d95e7af257170da00d96022b4ef0a0a500d91d1af0ca60ac300d92a3e9d8a5ab7600d931bb30fffc50f00d30b389c32a144700d580dc8c0f4321900d7049d372e84d5300dbf788ab529f4a500d947b7937ac320800dd1096dad5ef6ba00d95fc41fb95d19300dd1a60b0b54017600d961436965eed8b00dd0c66a9bd6b37700d9367b61bee333e00db8a451844b757a00d72e57c90b3ed8800d52cf057161428400cd1baa94c5b5c8a⟩
+private def g27 := p27.grid factors row 27 g28
+private def v27 := p27.nextRatio factors row 27
+private theorem ck27 : p27.check factors row 27 g28 v28 = true := by decide +kernel
+private theorem h27 : Suffix factors row 27 g27 v27 :=
+  Suffix.extend p27 (by decide) h28 ck27
+
+private def p26 : Recipe := ⟨360,69821,0xd7aa7bf073971f000d7aef8d5402860c0000000000000000000d5f552a642b98f600d70a6b117258d280000000000000000000cf85a0fb7c5239800d1d6d2f282cac2300dd5f014e2d825ca00d93250e8c2d8ee400dd3fb9df60d2fc700d91236409f4b23200dd0c6182a89312000d7b20cf82f0e25900db884d148597ad200d714a85fc0d7c3f00d99744460a6110200d35c3af9f00c1e200d16f5a95add34c500c90b933f3fa6aeb0000000000000000000d7ae3658823ddaf00d7b2b7600fb44450000000000000000000d5fa5f324b886ec00d70cff358d047d00000000000000000000cf909d20503024700d1dd9427febdd6800dbf64b81985db0f00d934b312dd8b43600dbcb13a45bac0ae00d9146fdc614339000db82a48f21d30db00d7b5ce5450f2c2000db1bfcca980dc2900d71745509d88eaa00d927cbde99b65af00d35ffe7648965a300d104191d56b934400c90252563daa409⟩
+private def g26 := p26.grid factors row 26 g27
+private def v26 := p26.nextRatio factors row 26
+private theorem ck26 : p26.check factors row 26 g27 v27 = true := by decide +kernel
+private theorem h26 : Suffix factors row 26 g26 v26 :=
+  Suffix.extend p26 (by decide) h27 ck26
+
+private def p25 : Recipe := ⟨343,77899,0xd5742f899494517000000000000000000000000000000000000d36f7e6afa7633f000000000000000000000000000000000000cd3e3674d80795300dba5ce5a5c00b3c00d761ef14610de8000db559e2d8ec703e00d717ada7f121ec300d9f26952312d56a00d5786fca3c16a5c00d93450d93968e6100d3878ef19e3b7e400d5ffd808ba2912600cf4d2d13df393d200cd85e47edcdaa7c00c3e43e8a8bf718f000000000000000000000000000000000000d579002ced6ff1e000000000000000000000000000000000000d3746f0fb738fe0000000000000000000000000000000000000cd43b361fa50b0400db301393c1b292d00d7663bb5825b2f000d9eec6bdd69151300d71b2981b33a83b00d96a562ff126be000d57d48c48cda8e700d7c30f3bcd4aac100d38caa6bebf463d00d578b7fe231f43d00cf51265d02c8a0b00cd19901dea127bd00c3d85837427bac7⟩
+private def g25 := p25.grid factors row 25 g26
+private def v25 := p25.nextRatio factors row 25
+private theorem ck25 : p25.check factors row 25 g26 v26 = true := by decide +kernel
+private theorem h25 : Suffix factors row 25 g25 v25 :=
+  Suffix.extend p25 (by decide) h26 ck25
+
+private def p24 : Recipe := ⟨555,84023,0xd90e9d316847dbf00d534c9c4116fc2800d7963c587e87ce400d3bf3aed4718f4d00d70d08d2adf4ff600d30abe5e55e2e6600d526bfa75a15f5700cfd1613342dcc8600d192a3b3830bd1700c9ec01ce876148400c902bc9a4409cf400bf55387b3b02683⟩
+private def g24 := p24.grid factors row 24 g25
+private def v24 := p24.nextRatio factors row 24
+private theorem ck24 : p24.check factors row 24 g25 v25 = true := by decide +kernel
+private theorem h24 : Suffix factors row 24 g24 v24 :=
+  Suffix.extend p24 (by decide) h25 ck24
+
+private def p23 : Recipe := ⟨616,89063,0xcf2a3ab333ab3f400cf33ab15dc8a89400cf39de192402f2b00cb68ffe3def923500cbaacea16f9039900cbd04dac6aa299538c315b15a8e0058f00c59aaaa0d49e50100c7197c42b0cec6200d713504998909c100d1b663ff395f60200d5814f89eb6616d00d127a0011634ba000d3d218f5c15c69c00cf3e1751c471f4300d1c1eb29e52119400cbe818e1c5411d600cdee14fcdf3d5ac00c74817547782f1400c514a05cfeed2e700bb8651c4647a12d00cf2cb8a47cc5e8600cf36290725a532600cf3c5c0a6d1d9be00cb6d9bbfb87916400cbaf6a7d49102c700cbd4e98844228c238c32ed790ce6e04500c5a2d08a020660800c71d8f374782ce600d716728a2344c2000d1b95395a22171b00d5882e1fec0a55900d129ae9c34668bf00d3dd14e057d1f4500cf4095430d8c9d700d1d1cd8cc5b88c300cbecb4bd9ec110400cf077148e5749e200c74c2a490e36f9900c520fdefd3b32f000bb91c6ce6362c41⟩
+private def g23 := p23.grid factors row 23 g24
+private def v23 := p23.nextRatio factors row 23
+private theorem ck23 : p23.check factors row 23 g24 v24 = true := by decide +kernel
+private theorem h23 : Suffix factors row 23 g23 v23 :=
+  Suffix.extend p23 (by decide) h24 ck23
+
+private def p22 : Recipe := ⟨672,92902,0xcb4fa50dcc9dc8500cb5a2463c0bfdcb0000000000000000000c79818c70601aba00c7e0efd87b041190000000000000000000bf934527b703df900c1f3d9924fe97f200d357d0568e33d5100cf0d105cbc4cbf500d1ccd4826f82a4700cd5aabbecf8fd0400d109ec58922ceb100cb6173b8bac6ac300cdf21b76807540c00c908c901fdf49fd00cb25b82723eb57400c3768d830554c6200c13c46e7010e22f00b7bb7e65421f1ef0000000000000000000cb558c0b577ade600cb601a21e72c3b60000000000000000000c7a239786c1443100c7eb6f20e125e330000000000000000000bfc21f6ed1f19fb00c304107c5c4901800d35cc48df01481f00cf10eac1c86263b00d1d6954c1a971ee00cd5fe7cf4960fe300d110ecaaf66470a00cb677383db7098900cf01f753993678800c90e26a92d49e6e00cb357ea279da94b00c38175d179d266600c14bbe7988e5c2c00b7cf88ec47c764c⟩
+private def g22 := p22.grid factors row 22 g23
+private def v22 := p22.nextRatio factors row 22
+private theorem ck22 : p22.check factors row 22 g23 v23 = true := by decide +kernel
+private theorem h22 : Suffix factors row 22 g22 v22 :=
+  Suffix.extend p22 (by decide) h23 ck22
+
+private def p21 : Recipe := ⟨712,94940,0xc77a5a7ceef90c4000000000000000000000000000000000000c3eee130d42cd3c000000000000000000000000000000000000bd3be83de48965400cf8c382d72094f600cb334a30a32fa7e00cf0422ce042c99a00c983e00233753e800cd26934e1b00be600c783cfc08753a9400cb112ce696dfab800c51bf7d9b53158a00c744e1ac40603f100bf59316996fc86f00bd5a694be76f27700b3987efe2f1e8e5000000000000000000000000000000000000c784f883c04429e000000000000000000000000000000000000c500a99f5c504f5000000000000000000000000000000000000bd61bb771a25a6000cf928c9a0d8ca4900cb3a66705eaf93500cf0a0865a29712b00c98d681850ffe7000cd2e9dfb52e76c900c78e8b71c591c3700cb1adc6eac562c700c52594c84573f2100c75505630231e3500bf6c89bbb66e48b00bd6c2d99370acd000b3b764df955f98f⟩
+private def g21 := p21.grid factors row 21 g22
+private def v21 := p21.nextRatio factors row 21
+private theorem ck21 : p21.check factors row 21 g22 v22 = true := by decide +kernel
+private theorem h21 : Suffix factors row 21 g21 v21 :=
+  Suffix.extend p21 (by decide) h22 ck21
+
+private def p20 : Recipe := ⟨943,96016,0xcf87f38fd8b0d6d00c76409ce9d2b27500cdfc85761486e8400c5bcd39f63e6e2600cd1b2f0a3af977100c3b5faf1679637000c9fdcf5584dae0600c12fe5a3eee25b400c71865727a0969200bb1a5e8e0dba39800bd1b85e10f278ad00af6e2c5a662d6fc⟩
+private def g20 := p20.grid factors row 20 g21
+private def v20 := p20.nextRatio factors row 20
+private theorem ck20 : p20.check factors row 20 g21 v21 = true := by decide +kernel
+private theorem h20 : Suffix factors row 20 g20 v20 :=
+  Suffix.extend p20 (by decide) h21 ck20
+
+private def p19 : Recipe := ⟨1379,97036,0xbfa2790ace7f66c00bfb1f8a1941151100bfbc266e1b7be9400bbc8ef8ac93d6b200bd0f70d744367e300bd27ed19b29f4cf00b39e9fb287e88f200b5eef86b491485f00b74ee506446614000c7f501c5f3599b200c38109b500ae2f400c740cb310b5c35e00c1d838ac97bfc3100c55d916a02ffe1900bfc315be5444d4200c32f1fd08f144f300bd3776b68d009a100bf30ea9e56a490b00b78463d24b0633500b579ffd02b84aa200abeb50ff027d9ad00bfa2790ace7f66c00bfb1f8a1941151100bfbc266e1b7be9400bbc8ef8ac93d6b200bd0f70d744367e300bd27ed19b29f4cf00b39e9fb287e88f200b5eef86b491485f00b74ee506446614000c7f501c5f3599b200c38109b500ae2f400c740cb310b5c35e00c1d838ac97bfc3100c55d916a02ffe1900bfc315be5444d4200c32f1fd08f144f300bd3776b68d009a100bf30ea9e56a490b00b78463d24b0633500b579ffd02b84aa200abeb50ff027d9ad⟩
+private def g19 := p19.grid factors row 19 g20
+private def v19 := p19.nextRatio factors row 19
+private theorem ck19 : p19.check factors row 19 g20 v20 = true := by decide +kernel
+private theorem h19 : Suffix factors row 19 g19 v19 :=
+  Suffix.extend p19 (by decide) h20 ck19
+
+private def p18 : Recipe := ⟨577,97870,0xbbb8735c401fde300bbc80a4d62784910000000000000000000b7f7f5c7bade90c00b92af66c4e233680000000000000000000b110f33716c07f600b32efbd191df4a000c5069cf4f9aac6700bf9227a4145281500c34dc7556a09a6b00bde9d226b61826000c16aab1cf1d8cab00bbd2ebc03e56fc600bf409334fc5514600b94a59d6794974500bb67219baf7bbb000b3c042452dae8f500b196551c934ec4e00a90dc78fc73ca970000000000000000000bbb8735c401fde300bbc80a4d62784910000000000000000000b7f7f5c7bade90c00b92af66c4e233680000000000000000000b110f33716c07f600b32efbd191df4a000c5069cf4f9aac6700bf9227a4145281500c34dc7556a09a6b00bde9d226b61826000c16aab1cf1d8cab00bbd2ebc03e56fc600bf409334fc5514600b94a59d6794974500bb67219baf7bbb000b3c042452dae8f500b196551c934ec4e00a90dc78fc73ca97⟩
+private def g18 := p18.grid factors row 18 g19
+private def v18 := p18.nextRatio factors row 18
+private theorem ck18 : p18.check factors row 18 g19 v19 = true := by decide +kernel
+private theorem h18 : Suffix factors row 18 g18 v18 :=
+  Suffix.extend p18 (by decide) h19 ck18
+
+private def p17 : Recipe := ⟨618,97871,0xb7df562e290502e000000000000000000000000000000000000b52e5b96921618a000000000000000000000000000000000000ad9af1f549647e200c11180d6ab325a900bba2d3b9d29191500bf5c42ff22b3cbd00b9ffda6ef9a695100bd7d07c251582a100b7ec7800548229800bb561fed077bc7500b55ce86a8529e5e00b78bbda0904d62200afa31130c44404b00adb64c7b868311400a50026f997dabc2000000000000000000000000000000000000b7df562e290502e000000000000000000000000000000000000b52e5b96921618a000000000000000000000000000000000000ad9af1f549647e200c11180d6ab325a900bba2d3b9d29191500bf5c42ff22b3cbd00b9ffda6ef9a695100bd7d07c251582a100b7ec7800548229800bb561fed077bc7500b55ce86a8529e5e00b78bbda0904d62200afa31130c44404b00adb64c7b868311400a50026f997dabc2⟩
+private def g17 := p17.grid factors row 17 g18
+private def v17 := p17.nextRatio factors row 17
+private theorem ck17 : p17.check factors row 17 g18 v18 = true := by decide +kernel
+private theorem h17 : Suffix factors row 17 g17 v17 :=
+  Suffix.extend p17 (by decide) h18 ck17
+
+private def p16 : Recipe := ⟨773,97702,0xbd1e7ebf1b757de00b7b70ba40320b5000bb6d42c57a2e13900b70c881b3625ba100b98f0b88df936bd00b500f345312b22f00b7611218c6ae26700b158bf161a053df00b380f98f5e9330b00ab33736086c85af00a98e3f22746ff91009f84f8b5e89de71⟩
+private def g16 := p16.grid factors row 16 g17
+private def v16 := p16.nextRatio factors row 16
+private theorem ck16 : p16.check factors row 16 g17 v17 = true := by decide +kernel
+private theorem h16 : Suffix factors row 16 g16 v16 :=
+  Suffix.extend p16 (by decide) h17 ck16
+
+private def p15 : Recipe := ⟨402,121810,0xb1ffceb6e7755f500b30ac45ca40209f00b311e6d89f7e48b00adaccf27a9760ea00af01f86943dc00f00af1acb24c91d04838a3dcfb77509e08400a756e98f397724800a7d626b3fd99a7500bd559c4341ae9b500b782d0ce105fd0300bb5c4d3ba816fa800b577f81db1638d200b92a6741979642900b316c337bbc09a600b59522b7cabd6f800af2a8ba10aab3b100b13971feb21248e00a91202de7943be200a5ef0eab9b25afd009be138d5160d332⟩
+private def g15 := p15.grid factors row 15 g16
+private def v15 := p15.nextRatio factors row 15
+private theorem ck15 : p15.check factors row 15 g16 v16 = true := by decide +kernel
+private theorem h15 : Suffix factors row 15 g15 v15 :=
+  Suffix.extend p15 (by decide) h16 ck15
+
+private def p14 : Recipe := ⟨292,118604,0xadef1cbeb48a94900af019e3d69575330000000000000000000a9bafb20c909a9d00ab0bbdb4a8097c10000000000000000000a151daddf880e5200a39be39ae17e54d00b9305f8cde5cb4700b35974103c8008700b73e858f38cce3200b158fcdbbd1841400b519ae32b14888800af08a7bc50c77f000b192573a379509500ab2aafc541a807300ad633085ff18c8200a5360bbe6f6ba7200a31741eb5a4a35f009910473b1ab4ac3⟩
+private def g14 := p14.grid factors row 14 g15
+private def v14 := p14.nextRatio factors row 14
+private theorem ck14 : p14.check factors row 14 g15 v15 = true := by decide +kernel
+private theorem h14 : Suffix factors row 14 g14 v14 :=
+  Suffix.extend p14 (by decide) h15 ck14
+
+private def p13 : Recipe := ⟨317,116796,0xa9fa385bd1ae5ff000000000000000000000000000000000000a5fcc25940e9a4e0000000000000000000000000000000000009dfda0e2256dfda00b51e8c92fbb845a00af4526c47c9a54100b330fc6581e13e600ad4b02a337432ee00b11431a323ecc7c00ab0501e169c21d700ad972ffebc3add900a72ada61d54d19600a97b18c94d3caea00a11864ab642a1ef009f2d903638044680093ef12a82c2b892⟩
+private def g13 := p13.grid factors row 13 g14
+private def v13 := p13.nextRatio factors row 13
+private theorem ck13 : p13.check factors row 13 g14 v14 = true := by decide +kernel
+private theorem h13 : Suffix factors row 13 g13 v13 :=
+  Suffix.extend p13 (by decide) h14 ck13
+
+private def p12 : Recipe := ⟨348,115862,0xb11947b529d731100ab3de1930e6b97500af2db126de2a2fa00a94635913d050b400ad1305177bb8ba700a7023426d0fdeb200a992bb31aaeb7a900a318f242c96e96a00a5651d16fa3bc7f009b7a815f9be8245009b144a3efe607a4008f52b3d9021ae5b⟩
+private def g12 := p12.grid factors row 12 g13
+private def v12 := p12.nextRatio factors row 12
+private theorem ck12 : p12.check factors row 12 g13 v13 = true := by decide +kernel
+private theorem h12 : Suffix factors row 12 g12 v12 :=
+  Suffix.extend p12 (by decide) h13 ck12
+
+private def p11 : Recipe := ⟨302,116370,0xa1ca8e9a46efcef00a1dcd4a675775d400a1e8d50ede5b679009d8ad2b7457066f009dda4739a699903009f03c67c257a8473893b445327eb00c200973c82ae4d535c30097b1adf2efa707600ad19a05ee053b8100a73b10e2fcc992500ab2bb3f7f94aa7800a53fda5ea05952400a90c57e5a7368df00a1f10244db52ff700a579505a815d2f8009f1223b4013d4d200a12862f3680b7760097f9634d7cd93ee0095cd6bec7be3678008bc479a80f7ad4e⟩
+private def g11 := p11.grid factors row 11 g12
+private def v11 := p11.nextRatio factors row 11
+private theorem ck11 : p11.check factors row 11 g12 v12 = true := by decide +kernel
+private theorem h11 : Suffix factors row 11 g11 v11 :=
+  Suffix.extend p11 (by decide) h12 ck11
+
+private def p10 : Recipe := ⟨247,117064,0x9dc90a5ac5d2725009dda9da0586a7600000000000000000000999c156e5536c230099f0bd49aa25d9b0000000000000000000913df62bf16fec800937f430298d382500a91658f99bf24b200a3345f27777ba5d00a726eeee9a8a35a00a1381b64a967c9a00a50898ec5e2965a009de6e54b87c4bc200a17d94a01839a23009b14af75fad9282009d51bebeb24e11000951f901d0bb205b009310528cb7c3d520089036329a482770⟩
+private def g10 := p10.grid factors row 10 g11
+private def v10 := p10.nextRatio factors row 10
+private theorem ck10 : p10.check factors row 10 g11 v11 = true := by decide +kernel
+private theorem h10 : Suffix factors row 10 g10 v10 :=
+  Suffix.extend p10 (by decide) h11 ck10
+
+private def p9 : Recipe := ⟨275,117011,0x99db02a6457e6e800000000000000000000000000000000000095dd15b5f1a6e290000000000000000000000000000000000008de3c8a286a5f7500a514a4522a9aa2c009f30bd0fac253cd00a325df7077e6b41009d35d2d01f2c54d00a109fc0d5ec5a5f0099e9314fe38a6a3009d87251ebde446500971769e4c196ee700996ae0656e1512a00910674c0f5ff893008f28380c4a83ac00083db237e5b69314⟩
+private def g9 := p9.grid factors row 9 g10
+private def v9 := p9.nextRatio factors row 9
+private theorem ck9 : p9.check factors row 9 g10 v10 = true := by decide +kernel
+private theorem h9 : Suffix factors row 9 g9 v9 :=
+  Suffix.extend p9 (by decide) h10 ck9
+
+private def p8 : Recipe := ⟨0,116904,0xa1177867cbbe8e3009b31f58fdbcb244009f291d5c41f0d6b0099375b2bfd0b17a009d0cc98cfff13220095e9ebc7d6b923500998696d22bf5d8100930934ac49ec8d00095586a45e7c83aa008b68b5434357608008b074094400e5a2007f42c270c0a97c0⟩
+private def g8 := p8.grid factors row 8 g9
+private def v8 := p8.nextRatio factors row 8
+private theorem ck8 : p8.check factors row 8 g9 v9 = true := by decide +kernel
+private theorem h8 : Suffix factors row 8 g8 v8 :=
+  Suffix.extend p8 (by decide) h9 ck8
+
+private def p7 : Recipe := ⟨0,117513,0x91bcd52214d4b580091cd6e020bcee7c0091d8817e542030d008d873256878c2d0008dcf89dd211b1de008df86f559c6673b0083e20c901e9045c0087485675bbf5aec0087b07640683a19d009d19aac506cd5a2009733b1e66a8f789009b28edf4d78688c0095358c509c70b42009908226b6dd33530091dfd73da2ac7d4009571c3805ba4c26008f0911719fd05a600912525a0b6b2e960087f28090a1479d80085b5e96e09cc025007bbe9bb1e167423⟩
+private def g7 := p7.grid factors row 7 g8
+private def v7 := p7.nextRatio factors row 7
+private theorem ck7 : p7.check factors row 7 g8 v8 = true := by decide +kernel
+private theorem h7 : Suffix factors row 7 g7 v7 :=
+  Suffix.extend p7 (by decide) h8 ck7
+
+private def p6 : Recipe := ⟨0,117830,0x8db64765ba7c6d1008dc6a749c6f3c220000000000000000000898dcb199662f660089dcec82add062b00000000000000000007fe905d91b7d6f00083688f6e2576c5200991145d3c0ef892009329b5b2caa313900971f709d5d397ce00912b38e2e13e827009500a5f1f9e9bf8008dd1f09f461dd09009170bd055543c6a008b087c007122a5e008d45fe75bb5ed7b00850e83ff95cdfe90081392b45d4736e000716a24c4d8b5e44⟩
+private def g6 := p6.grid factors row 6 g7
+private def v6 := p6.nextRatio factors row 6
+private theorem ck6 : p6.check factors row 6 g7 v7 = true := by decide +kernel
+private theorem h6 : Suffix factors row 6 g6 v6 :=
+  Suffix.extend p6 (by decide) h7 ck6
+
+private def p5 : Recipe := ⟨0,117517,0x89b74d44a0b9a0600000000000000000000000000000000000085afcc98133089e0000000000000000000000000000000000007bf711fc40952ae009505d963ff6722f008f1d3b604f642e7009314714a85260b6008d202dc060a0331008ff17f587b36f1c0089c460308062ccb008d6a6c42d31258a0085fc945e92c2e090089474299fd3643a007fa8dc4a9f6740b007733ec2a9c63a8a00691210fe4e808db⟩
+private def g5 := p5.grid factors row 5 g6
+private def v5 := p5.nextRatio factors row 5
+private theorem ck5 : p5.check factors row 5 g6 v6 = true := by decide +kernel
+private theorem h5 : Suffix factors row 5 g5 v5 :=
+  Suffix.extend p5 (by decide) h6 ck5
+
+private def p4 : Recipe := ⟨0,117393,0x8ff8419356ff9ca008b12c24a1a3ba3e008f0a127e0c06d930089152d95bbb9960008bdbf0261bffa8f0085ad3ed4c7da38d00895159d4f5061390081b8395ac038cd90085120144d04deb7007924f5fc8e83241006d1de153f67dee700000000000000000⟩
+private def g4 := p4.grid factors row 4 g5
+private def v4 := p4.nextRatio factors row 4
+private theorem ck4 : p4.check factors row 4 g5 v5 = true := by decide +kernel
+private theorem h4 : Suffix factors row 4 g4 v4 :=
+  Suffix.extend p4 (by decide) h5 ck4
+
+private def p3 : Recipe := ⟨0,118677,0x81512e1b7a56b2000816506c9314ed7f008170437b8b8f2a4007bc7d5db864f4b2007d2ee9b11cc781c007d53d59a5643f42006f69fea4b66ada40073baaa46addb99900752eff966309924008bde68fdd47f4fe0087037363b558aaa0089f067054a406dd0083ffc9562cbe1280087ab0fe914614fb008177eb9af92be9e0085160f8fe936cd9007d6b28dd6b8a41f007f54ace668ecff600755f4758a52bcfc0000000000000000000000000000000000⟩
+private def g3 := p3.grid factors row 3 g4
+private def v3 := p3.nextRatio factors row 3
+private theorem ck3 : p3.check factors row 3 g4 v4 = true := by decide +kernel
+private theorem h3 : Suffix factors row 3 g3 v3 :=
+  Suffix.extend p3 (by decide) h4 ck3
+
+private def p2 : Recipe := ⟨0,120754,0x7d233c9963225c8007d3391f3f529ed50000000000000000000777390ff497c57c0077fe6886e11dee700000000000000000006b10ab751b26ecf006fc876640a8fe360087b006ab5c1d5110081d10eb3232d5710085b7c008116c0db007fc0d1e66b2c0e2008371357dd12fe93007d3e62736e4864a007fd9c4eda7d6efc007929f36e85f2ddd007b3e50632fda48800716a3a45215b7000000000000000000000000000000000000⟩
+private def g2 := p2.grid factors row 2 g3
+private def v2 := p2.nextRatio factors row 2
+private theorem ck2 : p2.check factors row 2 g3 v3 = true := by decide +kernel
+private theorem h2 : Suffix factors row 2 g2 v2 :=
+  Suffix.extend p2 (by decide) h3 ck2
+
+private def p1 : Recipe := ⟨0,122329,0x77fc3c23030181c0000000000000000000000000000000000007364520bcaec96500000000000000000000000000000000000067192b2503094e800837767eabb5419c007d91cf6def07118008179144387cfbf3007b7e4963edfcd82007f37f66426fb111007909c96fa053a44007b8d7cbcb28eea40073dc85b4b57eb0500771c7e79cb4447d006d10d85ee9a30d00000000000000000000000000000000000⟩
+private def g1 := p1.grid factors row 1 g2
+private def v1 := p1.nextRatio factors row 1
+private theorem ck1 : p1.check factors row 1 g2 v2 = true := by decide +kernel
+private theorem h1 : Suffix factors row 1 g1 v1 :=
+  Suffix.extend p1 (by decide) h2 ck1
+
+private def p0 : Recipe := ⟨0,123531,0x7f3d95cd851fea900795273ee4680490007d3b7e3b883399100773ded572ae7b1a007b00aa9a3d1acc90073ae791362d7dcb00773d36f3ad0ba6b006f528d6d903f0270071b08d65cd6d44a006350216a35db1450000000000000000000000000000000000⟩
+private def g0 := p0.grid factors row 0 g1
+private def v0 := p0.nextRatio factors row 0
+private theorem ck0 : p0.check factors row 0 g1 v1 = true := by decide +kernel
+private theorem h0 : Suffix factors row 0 g0 v0 :=
+  Suffix.extend p0 (by decide) h1 ck0
+
+def ceiling : ℕ := 10967418605920242143633735929732316823440285740067346538117578
+
+theorem bound : Bound factors row ceiling :=
+  h0.bound ceiling (by decide +kernel)
+
+#print axioms bound
+end Fast.R29K1N29
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Weighted

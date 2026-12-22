@@ -1,0 +1,19 @@
+import Uniform2754LateWeightedBilling
+import Uniform2754LateWeightedR30K2N49
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Weighted
+open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical
+open OrbitLimits.Suffix.AnyCut.Forest.Physical.Link
+namespace Fast.R30K2N49
+
+set_option maxHeartbeats 50000000
+set_option maxRecDepth 30000
+
+theorem paid11 : Billing.high 2 49 30 11 2 :=
+  fun hn hj => Endpoint.fit 2 49 30 11 R30K2N49.ceiling 2 7902833217616385679353413001056451190364776163483192332085607960571903174520104545834681011465588719627410438165827724612689083940323875131949421464253052819347381591796875 6171435919138065194920231601752818604486940343262050470091916307132442946164797783528974413640545024621015705685252574785566676263145671408257142841761951896777641034898166836907258257895784367755773280070278071810148478356415852375285894760034583336575704498480696961711535371010914763064671509025898817519959793155951573336064 4932 8418 5500
+    (cellWeight 2 48 30) hn hj (by decide)
+    (by decide +kernel) R30K2N49.bound (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+end Fast.R30K2N49
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Weighted
