@@ -344,8 +344,12 @@ theorem sixthPrices {{u q : ℕ}} (hu : u = 16 ∨ u = 32 ∨ u = 64) (le : q �
 #print axioms sixthPrices
 end {NAMESPACE}
 """)
-    write("SliceSixthBounds", """import SliceSixthBank
-import SliceSixthAnchor
+    write("SliceSixthBounds", single_bounds("sixth", 6))
+
+
+def single_bounds(title, last):
+    return f"""import Slice{title.title()}Bank
+import Slice{title.title()}Anchor
 import Uniform2754IncompleteD1EmptyCases
 
 namespace Uniform2754.D1.Fresh
@@ -360,31 +364,31 @@ set_option maxHeartbeats 3000000
 set_option exponentiation.threshold 4096
 set_option maxRecDepth 16000
 
-theorem sixthPlan : ∀ k : Fin 3, plan 6 k = [] := by decide +kernel
+theorem {title}Plan : ∀ k : Fin 3, plan {last} k = [] := by decide +kernel
 
-def sixthCellsCost (i : Fin 28) (k : Fin 3) :=
-  upperTable (16*2^k.val) (i.val+1) (singleCap (sixthData (16*2^k.val)))
+def {title}CellsCost (i : Fin 28) (k : Fin 3) :=
+  upperTable (16*2^k.val) (i.val+1) (singleCap ({title}Data (16*2^k.val)))
 
-theorem sixthBounds (i : Fin 28) (k : Fin 3) (h : 4 ≤ i.val+1)
+theorem {title}Bounds (i : Fin 28) (k : Fin 3) (h : 4 ≤ i.val+1)
     (profile : ℕ × ℕ → ℕ) (hp : ∀ c, profile (c,1) = singleProfile (i.val+1) 768 c) :
-    (1 + ∑ z ∈ classPairs (i.val+1), sixthCellsCost i k z) * 9^(i.val+1) < 2^768 ∧
+    (1 + ∑ z ∈ classPairs (i.val+1), {title}CellsCost i k z) * 9^(i.val+1) < 2^768 ∧
     ∀ d ≤ i.val+1, (d.factorial : ℚ) * digit 768 d
-      (∑ z ∈ classPairs (i.val+1), sixthCellsCost i k z * profile z) *
-      (degreeScale k.val 7 / 2048)^d *
+      (∑ z ∈ classPairs (i.val+1), {title}CellsCost i k z * profile z) *
+      (degreeScale k.val {last+1} / 2048)^d *
       (Load.commonPrice k i * (Load.unitCap k * 2) * 10^6 * 2^192) ≤
-        (digit 352 (i.val+1-d) (sixthWord i k) : ℚ) * upperScale (16*2^k.val) (i.val+1) := by
+        (digit 352 (i.val+1-d) ({title}Word i k) : ℚ) * upperScale (16*2^k.val) (i.val+1) := by
   have ht : 0 < 2048*(16*2^k.val-1) := by fin_cases k <;> decide
-  have rate : degreeScale k.val 7 = degreeScale k.val 2 := by
+  have rate : degreeScale k.val {last+1} = degreeScale k.val 2 := by
     unfold degreeScale
-    rw [max_eq_right (by decide : 7 ≤ (11:ℕ)),max_eq_right (by decide : 2 ≤ (11:ℕ))]
+    rw [max_eq_right (by decide : {last+1} ≤ (11:ℕ)),max_eq_right (by decide : 2 ≤ (11:ℕ))]
   rw [rate]
   exact singleSound (by omega : i.val+1 ≤ 28) ht (ampDenPos k) (shortRateExact k) (ampPooled i k)
-    profile hp (sixthBank i k h)
+    profile hp ({title}Bank i k h)
 
-#print axioms sixthPlan
-#print axioms sixthBounds
+#print axioms {title}Plan
+#print axioms {title}Bounds
 end Uniform2754.D1.Fresh
-""")
+"""
 
 
 if __name__ == "__main__":

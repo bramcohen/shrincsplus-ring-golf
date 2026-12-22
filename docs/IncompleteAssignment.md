@@ -1041,6 +1041,25 @@ sum of rewards over all modes for any price and continuation.
 
 [D1SevenCache](../src/Uniform2754IncompleteD1SevenCache.lean) tabulates the date-six continuation when the active list is empty and the retired list is empty or contains only the date-five mark. The other cases use the original step. [D1SevenRows](../src/Uniform2754IncompleteD1SevenRows.lean) proves `SevenReady` from the cache checks and five coefficients for each applicable mode at each center.
 
+#### Rebuilding the date-seven tables
+
+Generate the tables outside the source tree after generating the ordinary D1 inputs.
+
+```sh
+mkdir -p .build/d1-seven
+python3 -I -B tools/d1_seven.py .build/d1-seven all > .build/d1-seven/modules
+(cd .build/d1-seven && shasum -a 256 -c ../../docs/d1_seven.sha256)
+```
+
+The [generator](../tools/d1_seven.py) prints 28 module names in dependency order.
+Build them in that order with the output directory and the ordinary D1 object files
+on `LEAN_PATH`. Each width has 372 date-six cache entries and 310 date-five
+coefficients. The row proofs check both sets against the recurrence in Lean.
+The price checks cover all 29 counts and four heights. `SliceSeventhAnchor`
+proves `seventhPrices` and `SliceSeventhBounds` supplies `seventhPlan` and
+`seventhBounds`. The latter covers 75 moment words for loads four through
+28 under the single-height profile equality.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
