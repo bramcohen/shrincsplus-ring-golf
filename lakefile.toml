@@ -10100,6 +10100,7 @@ globs = [
   "Uniform2754LightActiveSplits",
   "Uniform2754LightAdvanceFixed",
   "Uniform2754LightAdvanceFixedBridge",
+  "Uniform2754LightAgeBoundOf",
   "Uniform2754LightAgeCells",
   "Uniform2754LightAgeGuard",
   "Uniform2754LightAgeLimit",
