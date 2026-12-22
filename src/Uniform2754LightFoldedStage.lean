@@ -8,7 +8,8 @@ the flags `i j`, the six window fields and the menu price. `foldedStage u b i j 
 `foldedFlat` with `D = denFixed u b`, `R = 16*radixFixed b`, `incomingGen` and `slicedStage`. The menu price
 `price n hb s hit` is the only data. No Mathlib, no `sorry`. -/
 namespace Uniform2754.LightCost
-open Uniform2754.LightIncomingFixed Uniform2754.LightSlicedFixed Uniform2754.LightPriceDigits (denFixed radixFixed)
+open Uniform2754.LightIncomingFixed Uniform2754.LightSlicedFixed
+open Uniform2754.LightPriceDigits (denFixed radixFixed)
 
 def foldedStage (u b : Nat) (i j : Bool) (wk wx wy wz wty wtz : Nat)
     (price : Nat → Nat → Nat → Nat → Nat) : Nat :=
