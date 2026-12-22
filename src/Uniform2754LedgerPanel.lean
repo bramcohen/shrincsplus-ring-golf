@@ -5,7 +5,7 @@ import Uniform2754SmallPanelComplete
 `0 <= room + gain` from the screened prices alone (`ClosedHigh.Screened lo hi`, `hi <= 273258277/10^5`,
 `lo + hi <= 62378397285/10^7`), with the blob certificates already supplied by `pendingPaid`. With `security_of_chain` this
 concludes `candidate.Security`; the remaining premises are the screened prices, the two bounds and those of `Ledger.security`
-(ideal, out, fund, kg, red). No `sorry`. -/
+(ideal, out, fund, kg, red). `candidate` is the fixed candidate of `Alias29Images` (signature size 2755), so this is not a statement about a 2754 instance. No `sorry`. -/
 namespace Short2755.Primary.RootGame.Alias29.External
 open Windows RateAudit Finset
 open Counter92 (Salt)
