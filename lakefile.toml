@@ -10561,6 +10561,7 @@ globs = [
   "Uniform2754LightTicketRecords",
   "Uniform2754LightTicketSupport",
   "Uniform2754LightTicketTable",
+  "Uniform2754LightTicketTail",
   "Uniform2754LightTicketTiles",
   "Uniform2754LightTicketUpper",
   "Uniform2754LightTicketWord",
