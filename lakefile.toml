@@ -10382,6 +10382,7 @@ globs = [
   "Uniform2754LightNearWindow",
   "Uniform2754LightNeutralNeed",
   "Uniform2754LightNumericBill",
+  "Uniform2754LightNumericRows",
   "Uniform2754LightOriginCheck",
   "Uniform2754LightOriginCore",
   "Uniform2754LightOriginFactor",
