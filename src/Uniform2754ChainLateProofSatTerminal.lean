@@ -1,4 +1,4 @@
-import Uniform2754ChainLateProofSatBilling
+import Uniform2754ChainLateProofSatCatalog
 import Uniform2754ChainLateProofSatBill
 import Uniform2754ChainOrderedProofNativeJointFourthSheet
 import Uniform2754ChainFootprintUniversalLate
@@ -20,15 +20,18 @@ def target (u n : ℕ) (p : Fin 44) : Sheet :=
   if n ≤ 8 then readySheet p (blockAt p) (p.val%4) u n
   else Memo.Joint.target Gather.Universal.Late.fourth (if n < 20 then 4 else 3) n p u
 
-def bills (u n : ℕ) (P : Fin 44 → PartialPage) : ℕ → Page :=
-  invoice n (fun b c => target u n (stamp b c)) (fun b => combine (fun c => P (stamp b c)))
+def bills (u n : ℕ) (C : ℕ → Catalog) : ℕ → Page :=
+  invoice n (fun b c => target u n (stamp b c)) (fun b => (C b).page)
 
-theorem billsOK (u n : ℕ) (P : Fin 44 → PartialPage)
+theorem billsOK (u n : ℕ) (P : Fin 44 → PartialPage) (C : ℕ → Catalog)
+    (valid : ∀ b, 8 ≤ b → b ≤ 10 → ∀ j < (C b).size,
+      (C b).validAt (combine (fun c => P (stamp b c))) j)
     (checks : ∀ p ∈ activeDates, Checks (P p) (target u n p)) :
-    Invoices n (satSheet u n) (bills u n P) := by
+    Invoices n (satSheet u n) (bills u n C) := by
   unfold bills
   apply invoiceOK
   · intro b lo hi
+    apply Catalog.sound (valid b lo hi)
     apply combineOK
     intro c
     exact checks _ (mem_filter.mpr ⟨mem_univ _, active lo hi c⟩)
@@ -49,9 +52,11 @@ theorem billsOK (u n : ℕ) (P : Fin 44 → PartialPage)
     · exact le_rfl
     rw [Memo.Joint.pooled]
 
-theorem commonBills (u n : ℕ) (P : Fin 44 → PartialPage)
+theorem commonBills (u n : ℕ) (P : Fin 44 → PartialPage) (C : ℕ → Catalog)
+    (valid : ∀ b, 8 ≤ b → b ≤ 10 → ∀ j < (C b).size,
+      (C b).validAt (combine (fun c => P (stamp b c))) j)
     (checks : ∀ p ∈ activeDates, Checks (P p) (target 16 n p)) :
-    Invoices n (satSheet u n) (bills 16 n P) := by
+    Invoices n (satSheet u n) (bills 16 n C) := by
   intro b lo hi
   have eq : satSheet u n b = satSheet 16 n b := by
     funext c
@@ -64,7 +69,7 @@ theorem commonBills (u n : ℕ) (P : Fin 44 → PartialPage)
     · exact Memo.widthEq _ _ _ _ _ _ hb
     exact Memo.Contract.width _ _ _ _ _ _ _ hb
   rw [eq]
-  exact billsOK 16 n P checks b lo hi
+  exact billsOK 16 n P C valid checks b lo hi
 
 #print axioms commonBills
 #print axioms billsOK

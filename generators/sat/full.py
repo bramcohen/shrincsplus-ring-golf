@@ -10,6 +10,7 @@ from emit import atlas, routing, rates, literal
 from layout import pack
 from table import Page
 import connect
+import catalog
 import finish
 
 PREFIX = "Uniform2754ChainLateProofSat"
@@ -48,10 +49,10 @@ def combine(items, join):
     return f"({join} {combine(items[:m],join)}\n    {combine(items[m:],join)})"
 
 
-def span(name, pred, length):
+def span(name, pred, length, width=160):
     lines, proofs = [], []
-    for lo in range(0, length, 160):
-        hi = min(length, lo+160)
+    for lo in range(0, length, width):
+        hi = min(length, lo+width)
         proofs.append(f"{name}{lo}")
         lines.append(f"""theorem {name}{lo} : Span ({pred}) {lo} {hi} :=
   Span.part (lo := {lo}) (count := {hi-lo}) (by decide +kernel)
@@ -134,7 +135,7 @@ theorem fixed{lo} : (List.range {count}).all
         emit(out, base, [name, f"Rates{m}"], base, body)
 
 
-def load(data, out, tmp, n):
+def load(data, out, tmp, n, terminals):
     pages = {}
     with tarfile.open(data/f"load{n}.tar.xz","r:xz") as tar:
         for u in (16,32,64):
@@ -149,7 +150,13 @@ def load(data, out, tmp, n):
     for l in range(4,-1,-1):
         structure(out,n,pages,l)
     module,body = finish.bills(n)
-    emit(out,f"N{n}Bills",["Terminal",module],f"N{n}Bills",body)
+    deps = []
+    for b,group in catalog.prices(terminals,n).items():
+        name = f"N{n}Catalog{b}"
+        raw = f"(Billing.combine fun c => Sparse.Index.Final{n}.terminals (stamp {b} c))"
+        emit(out,name,["Terminal",module],name,catalog.tables(group,span,raw))
+        deps.append(name)
+    emit(out,f"N{n}Bills",deps,f"N{n}Bills",body)
     for u,b in pages:
         dynamic(out,tmp,n,pages,u,b)
     for u in (16,32,64):
@@ -163,6 +170,7 @@ def main():
     args = ArgumentParser(description=__doc__)
     args.add_argument("output", type=Path)
     args.add_argument("--data", type=Path, required=True, help="directory produced by archive.py")
+    args.add_argument("--terminals", type=Path, help="terminal CSVs (default: parent of --data)")
     args.add_argument("--first", type=int, default=7)
     args.add_argument("--through", type=int, default=28)
     opt = args.parse_args()
@@ -177,7 +185,7 @@ def main():
         banks(opt.data, opt.output, Path(folder))
     for n in range(opt.first, opt.through+1):
         with TemporaryDirectory() as folder:
-            load(opt.data, opt.output, Path(folder), n)
+            load(opt.data, opt.output, Path(folder), n, opt.terminals or opt.data.parent)
     if opt.first == 7 and opt.through == 28:
         deps,body = finish.high()
         emit(opt.output,"HighLoads",deps,"Complete",body)
