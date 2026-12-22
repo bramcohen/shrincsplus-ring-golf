@@ -10258,6 +10258,7 @@ globs = [
   "Uniform2754LightFittedBase",
   "Uniform2754LightFittedFour",
   "Uniform2754LightFittedLoad",
+  "Uniform2754LightFittedStrip",
   "Uniform2754LightFittedThree",
   "Uniform2754LightFixedInputs",
   "Uniform2754LightFixedInputsBridge",
