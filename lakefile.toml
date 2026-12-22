@@ -10266,6 +10266,7 @@ globs = [
   "Uniform2754LightFirstAggregate",
   "Uniform2754LightFirstBasis20",
   "Uniform2754LightFirstBasis32",
+  "Uniform2754LightFirstBasis64",
   "Uniform2754LightFirstChoice",
   "Uniform2754LightFirstField",
   "Uniform2754LightFirstLayers16",
