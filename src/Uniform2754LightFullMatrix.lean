@@ -77,5 +77,39 @@ theorem stage_adaptive (u b q : ℕ) (p next : Menu) (digit : ℕ → ℕ → �
       (mem_range.mpr (Nat.lt_succ_of_le he))
 
 #print axioms stage_adaptive
+
+/-- Apply the powers once per group across all hits and splits of n. -/
+def factoredRow (q : ℕ) (next : Menu) (digit : ℕ → ℕ → ℕ)
+    (w : Window) (h : Bool) (coeff : ℕ → ℕ → ℕ) (n : ℕ) :=
+  let r := min w.y (q-w.x-(w.k+n))
+  let t := if r = 0 then 0 else w.ty
+  _root_.Uniform2754.LightCost.sumTo (fun g =>
+    (next g 2 ^ w.x * next g 3 ^ r * S^(w.y-r)) *
+      _root_.Uniform2754.LightCost.sumTo (fun e => coeff n e *
+        _root_.Uniform2754.LightCost.sumTo (fun d => next g (4+16*d+4*w.tx+t) *
+          digit (((2*w.k+h.toNat)*6+g)*4+d) (n*(n+1)/2+e)) 4) (n+1)) 6
+
+theorem factoredRow_eq (q : ℕ) (next : Menu) (digit : ℕ → ℕ → ℕ)
+    (w : Window) (h : Bool) (coeff : ℕ → ℕ → ℕ) (n : ℕ) :
+    factoredRow q next digit w h coeff n =
+      ∑ e ∈ range (n+1), matrixCharge q next digit w h n e * coeff n e := by
+  simp only [factoredRow, lightSumTo_eq, matrixCharge, Finset.mul_sum, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  refine sum_congr rfl fun e _ => sum_congr rfl fun g _ => sum_congr rfl fun d _ => ?_
+  simp only [rowMenu, slotMenuRow]
+  ac_rfl
+
+def matrixTotal (q cut : ℕ) (next : Menu) (digit : ℕ → ℕ → ℕ)
+    (w : Window) (h : Bool) (coeff : ℕ → ℕ → ℕ) :=
+  _root_.Uniform2754.LightCost.sumTo (factoredRow q next digit w h coeff) (cut+1)
+
+theorem matrixTotal_eq (q cut : ℕ) (next : Menu) (digit : ℕ → ℕ → ℕ)
+    (w : Window) (h : Bool) (coeff : ℕ → ℕ → ℕ) :
+    matrixTotal q cut next digit w h coeff =
+      ∑ n ∈ range (cut+1), ∑ e ∈ range (n+1), matrixCharge q next digit w h n e * coeff n e := by
+  rw [matrixTotal, lightSumTo_eq]
+  exact sum_congr rfl fun n _ => factoredRow_eq q next digit w h coeff n
+
+#print axioms matrixTotal_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
