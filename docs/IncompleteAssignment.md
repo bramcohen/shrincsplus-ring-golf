@@ -1031,6 +1031,8 @@ the fresh-slot factors, including zero and one available slot.
 [D1YoungPay](../src/Uniform2754IncompleteD1YoungPay.lean) recover the
 sum of rewards over all modes for any price and continuation.
 
+[D1YoungFactor](../src/Uniform2754IncompleteD1YoungFactor.lean) combines successive ordered draws into one falling factorial for the requested count. [D1YoungFit](../src/Uniform2754IncompleteD1YoungFit.lean) bounds the new center and the number of active marks, including partially marked centers. [D1YoungRoute](../src/Uniform2754IncompleteD1YoungRoute.lean) separates the count from the destination on dates five and six when the last date is seven. [D1YoungEnd](../src/Uniform2754IncompleteD1YoungEnd.lean) gives the terminal numerator with denominator 2^82 for centers up to 32. [D1YoungScalar](../src/Uniform2754IncompleteD1YoungScalar.lean) absorbs each preceding move into 132 further bits of denominator.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
