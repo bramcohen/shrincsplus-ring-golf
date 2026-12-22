@@ -10447,6 +10447,7 @@ globs = [
   "Uniform2754LightTriangleCore",
   "Uniform2754LightTriplePrice",
   "Uniform2754LightTwoCaps",
+  "Uniform2754LightTwoRootCaps",
   "Uniform2754LightTwoTagTable",
   "Uniform2754LightUnpackedDeck",
   "Uniform2754LightUnpackedInterior",
