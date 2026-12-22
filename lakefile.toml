@@ -9230,6 +9230,7 @@ globs = [
   "Uniform2754OrderedGapFees",
   "Uniform2754OrderedGapInvoice",
   "Uniform2754OrderedGapLines",
+  "Uniform2754OrderedGapLocal",
   "Uniform2754OrderedGapMoment",
   "Uniform2754OrderedGapPrices",
   "Uniform2754OrderedGapUnion",
