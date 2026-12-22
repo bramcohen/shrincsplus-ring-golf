@@ -25,8 +25,8 @@ def pooledInputs (t : Fin 28) (F : FittedLoad) (hits : Fin 3 → ℕ → ℕ)
 
 theorem pooledRows_eq (P : RootPack) (t : Fin 28) (F : FittedLoad)
     (hits : Fin 3 → ℕ → ℕ) (amount : ℕ → Fin 3 → ℕ) :
-    rows P (t.val+1) (pooledInputs t F hits amount) =
-      rows P (t.val+1) (billInputs t F hits amount) := by
+    _root_.Uniform2754.LightNumericBill.rows P (t.val+1) (pooledInputs t F hits amount) =
+      _root_.Uniform2754.LightNumericBill.rows P (t.val+1) (billInputs t F hits amount) := by
   rw [fixedInputs_eq]
   funext b i
   have right : 0 < (billWeight t i.val).2 := by
@@ -39,8 +39,8 @@ theorem pooledRows_eq (P : RootPack) (t : Fin 28) (F : FittedLoad)
 theorem pooledCap_eq (P : RootPack) (t : Fin 28) (F : FittedLoad)
     (hits : Fin 3 → ℕ → ℕ) (amount : ℕ → Fin 3 → ℕ) (A : BillInputs)
     (ok : Agree (t.val+1) A (pooledInputs t F hits amount)) :
-    _root_.Uniform2754.LightRowPlan.cap (t.val+1) (rows P (t.val+1) A) =
-      _root_.Uniform2754.LightRowPlan.cap (t.val+1) (rows P (t.val+1) (billInputs t F hits amount)) := by
+    _root_.Uniform2754.LightRowPlan.cap (t.val+1) (_root_.Uniform2754.LightNumericBill.rows P (t.val+1) A) =
+      _root_.Uniform2754.LightRowPlan.cap (t.val+1) (_root_.Uniform2754.LightNumericBill.rows P (t.val+1) (billInputs t F hits amount)) := by
   rw [ok.cap_eq P, pooledRows_eq]
 
 #print axioms pooledCap_eq
