@@ -10385,6 +10385,7 @@ globs = [
   "Uniform2754LightTicketFees",
   "Uniform2754LightTicketPrefix",
   "Uniform2754LightTicketPrice",
+  "Uniform2754LightTicketProjection",
   "Uniform2754LightTicketRatio",
   "Uniform2754LightTicketRecords",
   "Uniform2754LightTicketSupport",
