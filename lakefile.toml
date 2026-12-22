@@ -10669,6 +10669,7 @@ globs = [
   "Uniform2754LightSecondTwo64",
   "Uniform2754LightSecondZero20",
   "Uniform2754LightSecondZero32",
+  "Uniform2754LightSecondZero64",
   "Uniform2754LightSelectedStrip",
   "Uniform2754LightSelectedSum",
   "Uniform2754LightSharedArrivals",
