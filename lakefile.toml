@@ -10803,6 +10803,7 @@ globs = [
   "Uniform2754LightStageSlices",
   "Uniform2754LightStageSplit",
   "Uniform2754LightStageTwoFast",
+  "Uniform2754LightStageTwoFlag",
   "Uniform2754LightStageTwoGuard",
   "Uniform2754LightStageTwoSkip",
   "Uniform2754LightStartTerminal",
