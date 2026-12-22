@@ -42,8 +42,8 @@ theorem rootClosed_rootCheap (s : Setup) (h : rootClosed s = true) : rootCheap s
     apply Flow.accumulate_congr
     intro n
     rw [WarmCore.Intake.feed_root]
-    congr 1
-    exact Flow.sample_start_root digit s.u s.q s.early s.late _ _ (l-n) i F n
+    exact congrArg (fun x => x * bounds (s.stage 0) l n 0)
+      (Flow.sample_start_root digit s.u s.q s.early s.late _ _ (l-n) i F n)
   rw [cong]
   exact row
 
