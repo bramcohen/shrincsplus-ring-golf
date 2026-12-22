@@ -9929,6 +9929,7 @@ globs = [
   "Uniform2754LightNearDifference",
   "Uniform2754LightNearInputs",
   "Uniform2754LightNearWindow",
+  "Uniform2754LightPackedBudget",
   "Uniform2754LightPackedCheck",
   "Uniform2754LightPackedDot",
   "Uniform2754LightPackedInvoice",
