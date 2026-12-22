@@ -75,5 +75,27 @@ theorem TicketInputs.joined_unpacked (A : TicketInputs) (t : Fin 28) (lo : 19 �
     exact h
 
 #print axioms TicketInputs.joined_unpacked
+
+/-- Read the actual grid state for every prefix. Small loads reuse
+the saved proof and large loads never pack a column. -/
+theorem TicketInputs.joined_grid (t : Fin 28) (lo : 2 ≤ t.val)
+    (cuts : Thresholds) (L : Window → ℕ) (p : Fin 3 → ℕ → Menu) (Z : Bool → Window → ℕ)
+    (first : FirstSource (t.val+1) L) (terminal : TerminalSource (t.val+1) Z)
+    (price : ∀ i, TerminalPrice (t.val+1) (p i 0) Z)
+    (step : ∀ i, ∀ m < 6, Stage (Event.width i) (7-(m+1)) (t.val+1) (p i (m+1)) (p i m))
+    (saved : t.val ≤ 18 → cuts = settingsAt t)
+    (flight : 19 ≤ t.val → Reuse.Check grid cuts t) :
+    joined t ≤ ((TicketInputs.ofGrid t cuts L p).ceiling t : ℚ) / 10^9 := by
+  by_cases small : t.val ≤ 18
+  · exact TicketInputs.joined_le lo (TicketInputs.valid_ofGrid t cuts L p Z
+      first terminal price step saved flight (fun h => False.elim (by omega)))
+  refine TicketInputs.joined_unpacked (TicketInputs.ofGrid t cuts L p) t (by omega)
+    cuts (flight (by omega)) Z first terminal price step ?_
+  intro i j _ k _
+  simp only [prefixSlice, List.all_eq_true, decide_eq_true_eq]
+  intro x _ y _ z _ a _ b _ c _
+  exact le_rfl
+
+#print axioms TicketInputs.joined_grid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
