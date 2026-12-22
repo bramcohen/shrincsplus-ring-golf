@@ -9783,6 +9783,7 @@ globs = [
   "Uniform2754LightGroupSide",
   "Uniform2754LightGroupSources",
   "Uniform2754LightGroupTickets",
+  "Uniform2754LightGroupTriangle",
   "Uniform2754LightInteriorRecord",
   "Uniform2754LightJoinedSplit",
   "Uniform2754LightJoinedTickets",
