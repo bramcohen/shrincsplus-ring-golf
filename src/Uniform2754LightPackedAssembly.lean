@@ -10,10 +10,16 @@ The field `retained` is not a hypothesis: it is discharged by the packed route, 
 
 Map of the open obligations (field: where it is proved, if anywhere). Entries marked candidate are unchecked.
   three       totalCost tripleRows <= p.three         exact identity only: LightTriplePrice (Physical.tripleRows_actual,
-              tripleRows_rebate); the numeric cap against p.three is still open
+              tripleRows_rebate). Reduced to cells: Physical.three_of_cells (u : CellUnits) concludes
+              totalCost tripleRows <= (Prices.targets exactRows).three (= batchedTargets.three) from
+              cells : forall i j k, inRange j -> 4 <= i+1 -> 4 < k+j -> 10^6 * commonPrice k i *
+              occurrenceCost (shape j 3) k (i+1) <= (u i j k : Q)/10^12 and room : unitTotal u <= 1870230649 * 10^6.
   complete    totalCost otherRows <= p.complete       exact identity only: LightCompletePrice (completeRows_actual);
-              the numeric cap against p.complete is still open
-  incomplete  totalCost gapRows <= p.gap              LightIncompletePrice gives the exact identity; candidate, conditional: Physical.Assembly.Stem.D1.paidBills
+              Reduced to cells: Physical.complete_of_cells (u v : CellUnits) from shortPay (minor rows, 5 <= i+1,
+              8 < k+j+(i+1)) and longPay (long rows, 10 <= i+1) of the same cell form and
+              room : unitTotal u + unitTotal v <= 376549258 * 10^6. The cell certificates are still open.
+  incomplete  totalCost gapRows <= p.gap              LightIncompletePrice gives the exact identity and Physical.gap_of_active_cells (pay on cells with
+              inRange j, 4 <= i+1 and Major.threshold k j <= i+1 against D1.cells i j k / 10^8); candidate, conditional: Physical.Assembly.Stem.D1.paidBills
               (IncompleteD1PaidBill) gives totalCost gapRows <= 50813/100 = batchedTargets.gap (508.13), the real final
               target, not the 482 of Prices.targets. Deeper route on main (reported by the peer, unchecked): IncompleteD1Invoice.invoice
               supplies Bills by choosing schedules, then IncompleteD1CellCheck.checkedInvoice needs only
