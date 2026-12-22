@@ -9865,6 +9865,7 @@ globs = [
   "Uniform2754LightFirstThree",
   "Uniform2754LightFittedFour",
   "Uniform2754LightFittedLoad",
+  "Uniform2754LightFittedThree",
   "Uniform2754LightFourFast",
   "Uniform2754LightFourFastDiv",
   "Uniform2754LightFourFastTop",
