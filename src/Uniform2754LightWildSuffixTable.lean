@@ -4,7 +4,6 @@ import Uniform2754LightClippedSum
 the suffix can be taken from a per-strip table indexed by `x`, without evaluating ordinary labels or counts. -/
 namespace Uniform2754.LightNumericBill
 open Uniform2754.LightCost Uniform2754.LightPriceDigits Uniform2754.LightCountBill
-open WarmCore.Intake.Light
 
 /-- UNTESTED. `bareCell` at `b = 7` is `bareLast` of the first labels. -/
 theorem bareCell_seven (q : Nat) (i : Fin 3) (k : Nat) (d : StripInputs) (x : Nat) :
