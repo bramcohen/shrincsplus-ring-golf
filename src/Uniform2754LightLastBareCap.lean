@@ -2,6 +2,7 @@ import Uniform2754LightLastSupport
 
 /-! UNTESTED. `bareLast` bounded by fee ceilings given only on the finite label domain, for the stage seven suffix cells. -/
 namespace Uniform2754.LightPriceDigits
+open Uniform2754.LightCountBill
 
 /-- UNTESTED. `bareLast <= cap` from fee ceilings on the label domain and a cap on the ceiling total. -/
 theorem bareLast_le_cap (q k x : Nat) (fee ceil : Labels) (cap : Nat)
