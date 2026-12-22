@@ -17,12 +17,12 @@ def MatrixValid (u b q : ℕ) (M : Bank) : Prop :=
     splitCheck M (widthAt (kindAt u b)) (blockAt (kindAt u b)) e (n-e) = true
 
 theorem MatrixValid.ticketWords {u b q : ℕ} {M : Bank} (ok : MatrixValid u b q M) :
-    ∀ n ≤ q, ∀ e ≤ n, ∀ h t, ticket M e (n-e) h t = rowWords7 u b false false e (n-e) h t :=
+    ∀ n ≤ q, ∀ e ≤ n, ∀ h t, _root_.Uniform2754.LightMatrixBank.ticket M e (n-e) h t = rowWords7 u b false false e (n-e) h t :=
   fun n hn e he h t => ticket_eq (ok n hn e he) h t
 
 theorem MatrixValid.continuationWords {u b q : ℕ} {M : Bank} (ok : MatrixValid u b q M)
     (i : Bool) :
-    ∀ n ≤ q, ∀ e ≤ n, ∀ h t, continuation M i e (n-e) h t = rowWords7 u b i true e (n-e) h t :=
+    ∀ n ≤ q, ∀ e ≤ n, ∀ h t, _root_.Uniform2754.LightMatrixBank.continuation M i e (n-e) h t = rowWords7 u b i true e (n-e) h t :=
   fun n hn e he h t => continuation_eq (ok n hn e he) i h t
 
 #print axioms MatrixValid.ticketWords
