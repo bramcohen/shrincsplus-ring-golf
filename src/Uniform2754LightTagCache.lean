@@ -9,7 +9,11 @@ open Uniform2754.LightPriceDigits Uniform2754.LightCountBill
 abbrev TagCache := Nat → Nat → Option Nat
 
 def readTag (c : TagCache) (m : Nat) (row : Nat → Nat) (n : Nat) :=
-  if m < 5 ∧ n < 384 then (c m n).getD (row n) else row n
+  if m < 5 ∧ n < 384 then
+    match c m n with
+    | some v => v
+    | none => row n
+  else row n
 
 def savedTag (c : TagCache) (m : Nat) (row : Nat → Nat) (n : Nat) :=
   match c m n with
