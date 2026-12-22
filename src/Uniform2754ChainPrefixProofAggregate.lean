@@ -29,10 +29,10 @@ theorem fit (q : Fin 3 → Fin 28 → ℕ)
     (ok : (∑ k, ∑ i, q k i) ≤ 870209284)
     (rows : ∀ k (i : Fin 28), 3 ≤ i.val+1 → (∑ p, charge k i p) ≤ q k i) :
     Edge.late * 10^6 ≤ batchedTargets.late := by
-  change Edge.late * 10^6 ≤ 870209284 / 2^20
+  change Edge.late * 10^6 ≤ (batchedLateTicks:ℚ) / 2^20
   rw [le_div_iff₀ (by norm_num : (0:ℚ) < 2^20),combined]
   have h : (∑ k, ∑ i, (q k i:ℚ)) ≤ 870209284 := by exact_mod_cast ok
-  refine le_trans ?_ h
+  refine le_trans ?_ (h.trans batchedLegacy)
   refine sum_le_sum fun k _ => sum_le_sum fun i _ => ?_
   by_cases hi : 3 ≤ i.val+1
   · exact rows k i hi
