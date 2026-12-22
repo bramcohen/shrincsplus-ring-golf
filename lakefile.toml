@@ -10443,6 +10443,7 @@ globs = [
   "Uniform2754LightPartialWords",
   "Uniform2754LightPassLinear",
   "Uniform2754LightPayloadBridge",
+  "Uniform2754LightPayloadTerminal",
   "Uniform2754LightPilotBasics",
   "Uniform2754LightPlanBills",
   "Uniform2754LightPlanMirrors",
