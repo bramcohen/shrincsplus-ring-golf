@@ -10248,6 +10248,7 @@ globs = [
   "Uniform2754LightKernelBridge",
   "Uniform2754LightKernelMarked",
   "Uniform2754LightKernelPrice",
+  "Uniform2754LightKernelReuse",
   "Uniform2754LightKernelTile",
   "Uniform2754LightKernelValid",
   "Uniform2754LightKernelWords",
