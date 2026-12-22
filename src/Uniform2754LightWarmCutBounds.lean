@@ -16,7 +16,7 @@ set_option maxHeartbeats 3400000
 set_option maxRecDepth 32000
 namespace BankLoad
 
-def warmUnit_pos (i : Fin 3) : 0 < warmUnit i := by
+theorem warmUnit_pos (i : Fin 3) : 0 < warmUnit i := by
   fin_cases i <;> decide +kernel
 
 theorem warmDivisor_pos (i : Fin 3) (q : ℕ) (h8 : 8 ≤ q) (h28 : q ≤ 28) : 0 < warmDivisor i q := by
