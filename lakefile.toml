@@ -11111,6 +11111,7 @@ globs = [
   "Uniform2754LightScreenHit",
   "Uniform2754LightScreenIdentify",
   "Uniform2754LightScreenKg",
+  "Uniform2754LightScreenKgActual",
   "Uniform2754LightScreenLaw",
   "Uniform2754LightScreenLeaf",
   "Uniform2754LightScreenLinks",
