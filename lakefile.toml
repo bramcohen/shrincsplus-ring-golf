@@ -10203,6 +10203,7 @@ globs = [
   "Uniform2754LightColdWords",
   "Uniform2754LightColumnCut",
   "Uniform2754LightCompactArrival",
+  "Uniform2754LightCompactChecks",
   "Uniform2754LightCompactLate",
   "Uniform2754LightCompactPanel",
   "Uniform2754LightCompactTen",
