@@ -10560,6 +10560,7 @@ globs = [
   "Uniform2754LightRowsBridge",
   "Uniform2754LightSavedRows",
   "Uniform2754LightScalarWords",
+  "Uniform2754LightSelectedStrip",
   "Uniform2754LightSelectedSum",
   "Uniform2754LightSharedArrivals",
   "Uniform2754LightSharedCaps",
