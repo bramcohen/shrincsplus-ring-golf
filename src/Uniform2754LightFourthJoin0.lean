@@ -1,3 +1,4 @@
+import Mathlib.Tactic.IntervalCases
 import Uniform2754LightFourthPilot20
 import Uniform2754LightFourthRow20C1
 import Uniform2754LightFourthRow20C2
