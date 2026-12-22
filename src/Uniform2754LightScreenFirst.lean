@@ -23,7 +23,7 @@ theorem usedAt_eq_plan {A : Type} {d : Plan A} {top : A → MachineState → Pro
   have run : _root_.Alias29.Contest.calls h (candidate.run .sign (sk,m)) =
       hashCalls h (d.program (initialState candidate .sign (sk,m))) := by
     unfold Submission.run
-    rw [_root_.Alias29.Contest.calls_bind,_root_.Alias29.Contest.calls_pure,Nat.add_zero]
+    simp only [_root_.Alias29.Contest.calls_bind,_root_.Alias29.Contest.calls_pure,Nat.add_zero]
     exact (ExecSim.hashCalls_eq (Startup.execute (valid sk m) L) h)
   show _root_.Alias29.Contest.calls h (_root_.Alias29.Contest.machinePrograms candidate .sign (sk,m)) = _
   simp only [_root_.Alias29.Contest.machinePrograms,_root_.Alias29.Contest.calls_map]
