@@ -10465,6 +10465,7 @@ globs = [
   "Uniform2754LightThreeGroupedBill",
   "Uniform2754LightThreeInner",
   "Uniform2754LightThreeLocalBudget",
+  "Uniform2754LightThreePaid",
   "Uniform2754LightThreeReducedTotal",
   "Uniform2754LightThreeRestart",
   "Uniform2754LightThreeRows",
