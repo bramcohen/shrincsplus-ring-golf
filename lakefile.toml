@@ -10364,6 +10364,7 @@ globs = [
   "Uniform2754LightLiveFullBridge",
   "Uniform2754LightLiveLast",
   "Uniform2754LightLiveLastBridge",
+  "Uniform2754LightLiveLastFit",
   "Uniform2754LightLivePrice",
   "Uniform2754LightLiveTile",
   "Uniform2754LightLoadPlan",
