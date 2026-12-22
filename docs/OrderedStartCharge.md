@@ -176,3 +176,12 @@ fixed, the remaining directions can be varied freely. The resulting
 tickets inject into a single site fiber. If P is exposed at d and the
 census is at s, the density bound is the number of tickets satisfying
 P divided by 2^46 and multiplied by 2^(-min(s-d,11)).
+
+## Marked seed families
+
+`Start.Seeds.family` contains all seeds represented by a ticket in the
+row. `marked` proves membership for the physical seed under first contact
+and the shape conditions. `markedBound` supplies stability under the two
+bonus turns, the density bound at the owner's last marked date, and a
+cardinality bound for inactive lanes. It allows any earlier owner
+predicate exposed by date j+1.
