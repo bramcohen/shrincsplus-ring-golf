@@ -1,6 +1,6 @@
-import Uniform2854LightTestLayers
-import Uniform2854LightDotRun2832
-import Uniform2854LightDotCube2832
+import Uniform2754LightTestLayers
+import Uniform2754LightDotRun2832
+import Uniform2754LightDotCube2832
 
 /-! UNTESTED. Tests zero, one and two at width thirty-two and load twenty-eight, as `TripleChecks28`: tests zero and one come from the root
 check `rootClosed_smallSetup28W32` and the first successor `smallSetup28W32_one_dot` through `test_layers`, test two is the second cube guard

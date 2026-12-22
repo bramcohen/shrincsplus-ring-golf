@@ -1,5 +1,5 @@
-import Uniform2854LightShortDot
-import Uniform2854LightRootSmall2832
+import Uniform2754LightShortDot
+import Uniform2754LightRootSmall2832
 
 /-! UNTESTED. The dot cell row at index eight for the width thirty-two ten-layer setup at load twenty-eight: `shortDot smallSetup28W32 8`
 for the ten cells `i = 0 .. 9`, one of the ten rows of `secondCube28W32`. No `sorry`. -/

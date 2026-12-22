@@ -1,14 +1,14 @@
-import Uniform2854LightDotRowZero2832
-import Uniform2854LightDotRowOne2832
-import Uniform2854LightDotRowTwo2832
-import Uniform2854LightDotRowThree2832
-import Uniform2854LightDotRowFour2832
-import Uniform2854LightDotRowFive2832
-import Uniform2854LightDotRowSix2832
-import Uniform2854LightDotRowSeven2832
-import Uniform2854LightDotRowEight2832
-import Uniform2854LightDotRowNine2832
-import Uniform2854LightShortDotTen
+import Uniform2754LightDotRowZero2832
+import Uniform2754LightDotRowOne2832
+import Uniform2754LightDotRowTwo2832
+import Uniform2754LightDotRowThree2832
+import Uniform2754LightDotRowFour2832
+import Uniform2754LightDotRowFive2832
+import Uniform2754LightDotRowSix2832
+import Uniform2754LightDotRowSeven2832
+import Uniform2754LightDotRowEight2832
+import Uniform2754LightDotRowNine2832
+import Uniform2754LightShortDotTen
 
 /-! UNTESTED. The second cube guard at width thirty-two and load twenty-eight from the ten dot rows `dotRow28W32_0` to `dotRow28W32_9`
 through `shortDots_cube_ten`, with `q = 28` and the stage two ages `(62, 63)` (sum `128 <= 4096`). No `sorry`. -/
