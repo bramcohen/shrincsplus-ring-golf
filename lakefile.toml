@@ -10534,6 +10534,7 @@ globs = [
   "Uniform2754LightJoin21",
   "Uniform2754LightJoin22",
   "Uniform2754LightJoin23",
+  "Uniform2754LightJoinRange",
   "Uniform2754LightJoinedSplit",
   "Uniform2754LightJoinedTickets",
   "Uniform2754LightJointStrip",
