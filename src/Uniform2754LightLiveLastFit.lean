@@ -57,6 +57,15 @@ def scaleAt (q D k x y z : Nat) (p : Nat → Nat → Nat) (h : Bool) : Nat :=
 theorem liveScale_factor (q D k x y z : Nat) (p : Nat → Nat → Nat) (h : Bool) :
     liveScale q D k x y z p h = scaleAt q D k x y z p h := rfl
 
+/-- Incremental form for the `z` loop: one more `z` multiplies the unshifted part by `p g 3` and removes `24` from the
+shift, so `scaleAt (z+1)` shifted left by `24` is `p g 3` times `scaleAt z`. -/
+theorem scaleAt_succ_shift (q D k x y z : Nat) (p : Nat → Nat → Nat) (h : Bool) (hz : z + 1 ≤ q-k-x-y) :
+    scaleAt q D k x y (z+1) p h <<< 24 = p (3*h.toNat + min k 2) 3 * scaleAt q D k x y z p h := by
+  have e : 24 * (q-k-x-y-z) = 24 * (q-k-x-y-(z+1)) + 24 := by omega
+  simp only [scaleAt, Nat.shiftLeft_eq]
+  rw [e, Nat.pow_add, Nat.pow_succ]
+  ac_rfl
+
 /-- On the boundary `q = k + x + y` with `z = 0` the scale is the prefix itself. -/
 theorem liveScale_boundary (q D k x y : Nat) (p : Nat → Nat → Nat) (h : Bool) (hq : q = k + x + y) :
     liveScale q D k x y 0 p h = scalePrefix D k x y p h := by
