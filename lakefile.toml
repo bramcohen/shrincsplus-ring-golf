@@ -9840,6 +9840,7 @@ globs = [
   "Uniform2754LightSharedCells",
   "Uniform2754LightSharedTariff",
   "Uniform2754LightShiftCheck",
+  "Uniform2754LightShiftStamp",
   "Uniform2754LightShiftedHot",
   "Uniform2754LightSideBank",
   "Uniform2754LightSleepChord",
