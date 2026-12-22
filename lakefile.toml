@@ -10631,6 +10631,7 @@ globs = [
   "Uniform2754LightSavedEmpty",
   "Uniform2754LightSavedRows",
   "Uniform2754LightScalarWords",
+  "Uniform2754LightScanAll",
   "Uniform2754LightScanPeak",
   "Uniform2754LightSelectedStrip",
   "Uniform2754LightSelectedSum",
