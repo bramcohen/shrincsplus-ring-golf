@@ -17,10 +17,10 @@ set_option Elab.async false
 set_option maxRecDepth 16000
 
 theorem seedPlan : ∀ j : Fin 44, j.val ≤ 27 → ∀ k : Fin 3,
-    ∀ q ∈ 28::plan j k, q ∈ seedLoads (Event.width k) := by decide +kernel
+    ∀ q ∈ 28::_root_.Uniform2754.D1.Fresh.plan j k, q ∈ seedLoads (Event.width k) := by decide +kernel
 
 theorem plannedStart {j : Fin 44} (short : j.val ≤ 27) (last : 4 ≤ j.val) (k : Fin 3)
-    {q w : ℕ} (mem : q ∈ 28::plan j k) (pad : 448 ≤ w) (z : ℕ × ℕ) :
+    {q w : ℕ} (mem : q ∈ 28::_root_.Uniform2754.D1.Fresh.plan j k) (pad : 448 ≤ w) (z : ℕ × ℕ) :
     let r := rowFor k q j.val
     anchorCost rankPrice r z ≤
       slotValue r w (slotSeed r w) (unrestricted rankPrice r z (r.last-3)) / 2^256 := by

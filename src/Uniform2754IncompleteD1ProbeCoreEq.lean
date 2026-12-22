@@ -14,7 +14,7 @@ set_option Elab.async false
 
 theorem fastProbeEq (r : Row) (t k h a : ℕ) (test : Check) (w cols x i : ℕ) :
     fastProbe r t k h a test w cols x i = sparseProbe r t k h a test w cols x i := by
-  simp only [fastProbe,sparseProbe,fastProbePrice,shortRate,routeProbe,pullPrice,routeSortedEq]
+  simp only [fastProbe,sparseProbe,fastProbePrice,probeShortRate,routeProbe,pullPrice,routeSortedEq]
 
 theorem fastProbeDot (r : Row) (t k h a : ℕ) (test : Check) (w cols x i : ℕ)
     (ha : a ≤ activeLimit (t%4)) :

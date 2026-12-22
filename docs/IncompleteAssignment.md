@@ -1072,6 +1072,29 @@ proves `seventhPrices` and `SliceSeventhBounds` supplies `seventhPlan` and
 
 [D1EighthFast](../src/Uniform2754IncompleteD1EighthFast.lean) reduces the terminal price for an empty mark list to five cases. [D1EighthRates](../src/Uniform2754IncompleteD1EighthRates.lean) shares the date-seven price across moves with the same check. The two reductions preserve `laneSeven`.
 
+### Checking D1 in isolation
+
+[The bundle generator](../tools/d1_bundle.py) combines the 498 D1 modules in
+the Lake list with 119 regenerated modules. It checks the three input manifests
+and emits 49 flat Lean files in dependency order. Use a fresh directory outside
+`src/`. From the repository root run
+
+```sh
+out=$(mktemp -d)
+python3 -I -B tools/d1_bundle.py "$out" > "$out/modules"
+manifest="$PWD/docs/d1_bundle.sha256"
+(cd "$out/src" && shasum -a 256 -c "$manifest")
+python3 -I -B "$out/tools/buildable.py" --check-globs
+```
+
+Keep the external project dependencies on `LEAN_PATH`. Put the output directory
+for the new oleans first and compile the names in `$out/modules` in file order
+with `-R "$out/src"`. Use the bundles in place of the original D1 modules for
+this check. Both sets define the same declarations. Each embedded source starts
+with its original module name in a comment and has a separate Lean section.
+The staging directory has its own Lake globs. Only the generator and the
+[output manifest](d1_bundle.sha256) need to be kept in Git for this step.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
