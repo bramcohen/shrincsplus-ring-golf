@@ -5,7 +5,6 @@ import Uniform2754LightFitStripSum
 suffix is kept separate. -/
 namespace Uniform2754.LightNumericBill
 open Uniform2754.LightCost Uniform2754.LightPriceDigits Uniform2754.LightCountBill
-open WarmCore.Intake.Light
 
 /-- UNTESTED. The prefix `sumTo (stripCell q i k d b) m` with `m = min (q+1-k) (10-k)` is at most `cap` from termwise ceilings. -/
 theorem clippedPrefix_le (q : Nat) (i : Fin 3) (k : Nat) (d : StripInputs) (b : Nat) (ceil : Nat → Nat) (cap : Nat)
