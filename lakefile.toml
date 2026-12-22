@@ -10248,6 +10248,7 @@ globs = [
   "Uniform2754LightMarkedNestQ",
   "Uniform2754LightMarkedStep",
   "Uniform2754LightMarkedTiles",
+  "Uniform2754LightMarkedWeights",
   "Uniform2754LightMarkedWindows",
   "Uniform2754LightMarkedWitness",
   "Uniform2754LightMask",
