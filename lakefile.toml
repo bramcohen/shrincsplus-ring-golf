@@ -9254,6 +9254,7 @@ globs = [
   "Uniform2754OrderedGapPeak",
   "Uniform2754OrderedGapPolynomial",
   "Uniform2754OrderedGapPrices",
+  "Uniform2754OrderedGapRadix",
   "Uniform2754OrderedGapRate",
   "Uniform2754OrderedGapRead",
   "Uniform2754OrderedGapRemainder",
