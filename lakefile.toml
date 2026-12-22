@@ -3098,6 +3098,8 @@ globs = [
   "Uniform2754ChainLateProofDpDebit",
   "Uniform2754ChainLateProofDpDigits",
   "Uniform2754ChainLateProofDpDirectAdvance",
+  "Uniform2754ChainLateProofDpDirectBundle",
+  "Uniform2754ChainLateProofDpDirectBundleDigits",
   "Uniform2754ChainLateProofDpDirectColumns",
   "Uniform2754ChainLateProofDpDirectContract",
   "Uniform2754ChainLateProofDpDirectCosts",
