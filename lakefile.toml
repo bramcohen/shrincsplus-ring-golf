@@ -10565,6 +10565,7 @@ globs = [
   "Uniform2754LightSleepDrop",
   "Uniform2754LightSleepyPascal",
   "Uniform2754LightSliceRanks",
+  "Uniform2754LightSlicedFixed",
   "Uniform2754LightSlotDP",
   "Uniform2754LightSlotDot",
   "Uniform2754LightSlotDotBridge",
