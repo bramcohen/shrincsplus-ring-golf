@@ -10237,6 +10237,7 @@ globs = [
   "Uniform2754LightDotLast20",
   "Uniform2754LightDotLoop",
   "Uniform2754LightDotOnly",
+  "Uniform2754LightDotRowTwo22",
   "Uniform2754LightDotRun22",
   "Uniform2754LightDotRun2332",
   "Uniform2754LightDotRun2364",
