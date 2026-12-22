@@ -275,3 +275,12 @@ the archive price by `jointRate` retains the shared-site bound.
 applies the admission bound on the tapes using that archive.
 `Seeds.jointTight` divides out the tape count, giving one charge per
 distinct archive for each fixed draw of ranks.
+
+## Rank and team sums
+
+`Seeds.jointMerge` averages the archive cover over ranks using the marked
+rate. `Seeds.jointTeams` combines terminal teams. `Seeds.evaluateJoint`
+factors out the opening cost for every common lane assignment before
+summing routes. `Seeds.initialBound` applies the bin budget to bound the
+whole mean for one set of live flags and eligible target tapes. It
+requires the target tape restriction to survive the bonus shift.
