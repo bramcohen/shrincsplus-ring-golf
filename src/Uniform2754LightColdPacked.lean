@@ -1,0 +1,58 @@
+import Uniform2754LightTariffTable
+import Uniform2754LightDigitDot
+
+/-! UNTESTED. Store the two cold groups side by side in each row,
+with no padding beyond the triangle. One reversed product bounds both dots. -/
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
+open Finset Contacts Cover Batch Paths
+open Reentry.Partial Reentry.Partial.Flex Paired
+open Reuse WideFinal
+open _root_.Uniform2754.LightDigitDot _root_.Alias29.Radix
+noncomputable section
+set_option maxHeartbeats 2400000
+
+def pairOffset (M i : ℕ) := ∑ a ∈ range i, ((M-a+1) + (M-a+1))
+
+theorem pairOffset_sum (M n : ℕ) (f : ℕ → ℕ) :
+    (∑ x ∈ range (pairOffset M n), f x) =
+      ∑ i ∈ range n, ∑ j ∈ range (M-i+1),
+        (f (pairOffset M i+j) + f (pairOffset M i+(M-i+1+j))) := by
+  induction n with
+  | zero => simp [pairOffset]
+  | succ n ih =>
+    have step : pairOffset M (n+1) = pairOffset M n + ((M-n+1)+(M-n+1)) := by
+      simp only [pairOffset, sum_range_succ]
+    rw [step, sum_range_add f, ih, sum_range_succ _ n]
+    rw [sum_range_add (fun x => f (pairOffset M n+x)) (M-n+1) (M-n+1),
+      sum_add_distrib]
+
+def pairSize (M : ℕ) := pairOffset M (min 25 M+1)
+
+theorem pairSize_pos (M : ℕ) : 0 < pairSize M := by
+  unfold pairSize pairOffset
+  rw [sum_range_succ]
+  omega
+
+def pairProduct (M R : ℕ) (a p : ℕ → ℕ) :=
+  unpack R (encode R (pairSize M) a * encode R (pairSize M) (revPrice (pairSize M) p))
+    (pairSize M-1)
+
+theorem dotsUpper_le_packed (q : ℕ) (w : Window) (E L : ℕ) (U V : ℕ → ℕ → ℕ)
+    (M R C : ℕ) (a p : ℕ → ℕ)
+    (size : M = q-(WideFinal.advance w E L).k-(WideFinal.advance w E L).x)
+    (ha : ∀ x, pairSize M ≤ x → a x = 0) (hp : ∀ x < pairSize M, p x ≤ C)
+    (big : (∑ x ∈ range (pairSize M), a x) * C < R)
+    (cells : ∀ i < min 25 M+1, ∀ j < M-i+1,
+      coldRows q 0 (WideFinal.advance w E L) 0 0 i j * U i j +
+      coldRows q 2 (WideFinal.advance w E L) 0 0 i j * V i j ≤
+        a (pairOffset M i+j) * p (pairOffset M i+j) +
+        a (pairOffset M i+(M-i+1+j)) * p (pairOffset M i+(M-i+1+j))) :
+    dotsUpper q w E L U V ≤ pairProduct M R a p * (4096*23120)^(q-w.k-w.x-(E+L)) := by
+  unfold dotsUpper pairProduct
+  refine Nat.mul_le_mul_right _ ?_
+  rw [_root_.Uniform2754.LightDigitDot.extract (pairSize_pos M) a p ha hp big, pairSize, pairOffset_sum, ← size]
+  exact sum_le_sum fun i hi => sum_le_sum fun j hj => cells i (mem_range.mp hi) j (mem_range.mp hj)
+
+#print axioms dotsUpper_le_packed
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
