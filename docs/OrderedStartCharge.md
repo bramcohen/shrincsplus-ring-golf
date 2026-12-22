@@ -250,3 +250,11 @@ in `Uniform2754CompleteRelative`. `Seeds.renewJoint` then uses
 the sum of renewal counts over eligible target tapes to the expanded
 pools over those same target suffixes. The occupied set must contain
 the terminal team and every lane with a non-idle action.
+
+## Occupied lanes and admission
+
+`Seeds.occupiedOrders` reads the backward lane assignment. A lane
+assigned none ends outside the terminal team and executes only idle
+actions. `Seeds.admitTails` translates an admission witness to each
+tape with the same remaining bits, restoring a seed for every lane at
+the translated site and preserving the terminal live flags.
