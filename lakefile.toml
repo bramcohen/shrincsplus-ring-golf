@@ -10283,6 +10283,7 @@ globs = [
   "Uniform2754LightGroupTickets",
   "Uniform2754LightGroupTriangle",
   "Uniform2754LightHybridTerminal",
+  "Uniform2754LightIncomingFixed",
   "Uniform2754LightIncompletePrice",
   "Uniform2754LightInteriorFee",
   "Uniform2754LightInteriorFeeBridge",
