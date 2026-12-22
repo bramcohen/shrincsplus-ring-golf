@@ -10560,6 +10560,7 @@ globs = [
   "Uniform2754LightTicketProjection",
   "Uniform2754LightTicketRatio",
   "Uniform2754LightTicketRecords",
+  "Uniform2754LightTicketReuse",
   "Uniform2754LightTicketSupport",
   "Uniform2754LightTicketTable",
   "Uniform2754LightTicketTail",
