@@ -11540,6 +11540,7 @@ globs = [
   "Uniform2754LightWarmDotCheck",
   "Uniform2754LightWarmFour20",
   "Uniform2754LightWarmLateTerminal",
+  "Uniform2754LightWarmLocalRows",
   "Uniform2754LightWarmPair16",
   "Uniform2754LightWarmPair32",
   "Uniform2754LightWarmPair64",
