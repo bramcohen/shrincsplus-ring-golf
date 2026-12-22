@@ -105,6 +105,41 @@ theorem beyond (q : ℕ) (d : Fin 4) (m : Mask) (r b lim D j a : ℕ)
 
 #print axioms Valid.dot_eq
 #print axioms beyond
+
+/-- All ranks at least six have the same sleep factor. Only
+column zero contributes. The rank sum is independent of a. -/
+def tail (F : FeeArrays) (s p v : ℕ) :=
+  sumTo (fun j => F.rank v (6+j)) (s+p+1-6)
+
+def high (F : FeeArrays) (q b s p D : ℕ) :=
+  if s+p < 6 then 0 else
+    sumTo (fun a => F.dot 0 a (F.tail s p) * (D.factorial * (q-s-b).descFactorial a) *
+      (denominator 0 * 2048^(4*q-(D+a)))) (q-s-b+1)
+
+theorem Valid.tail_eq (ok : F.Valid q d m r b s p y D) (v : ℕ) (hv : v < 16) :
+    F.tail s p v = ∑ c ∈ Ico 6 (s+p+1), directRank (2^500) s (LightMaskList.maskOf v) p y c := by
+  rw [tail, lightSumTo_eq, sum_Ico_eq_sum_range]
+  refine sum_congr rfl fun j hj => ?_
+  rw [mem_range] at hj
+  exact ok.rank v hv (6+j) (by omega)
+
+theorem Valid.high_eq (ok : F.Valid q d m r b s p y D) :
+    F.high q b s p D = highRow r q d m b s p D
+      (fun v => ∑ c ∈ Ico 6 (s+p+1), directRank (2^500) s v p y c) := by
+  unfold high
+  split
+  · rename_i small
+    have empty : Ico 6 (s+p+1) = ∅ := by
+      ext j
+      simp <;> omega
+    simp [empty, highRow, joinedGroupEq]
+  · rw [lightSumTo_eq, highRow]
+    refine sum_congr rfl fun a ha => ?_
+    rw [mem_range] at ha
+    rw [ok.dot_eq a 0 (by omega) (Nat.zero_le _) (F.tail s p)
+      (fun v => ∑ c ∈ Ico 6 (s+p+1), directRank (2^500) s v p y c) ok.tail_eq]
+
+#print axioms Valid.high_eq
 end FeeArrays
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
