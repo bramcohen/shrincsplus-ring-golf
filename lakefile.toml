@@ -10193,6 +10193,7 @@ globs = [
   "Uniform2754LightChainTerminal",
   "Uniform2754LightChainWarm",
   "Uniform2754LightChargeCross",
+  "Uniform2754LightChargedMono",
   "Uniform2754LightCheckedBlock",
   "Uniform2754LightCheckedSplit",
   "Uniform2754LightCheckpointInputs",
