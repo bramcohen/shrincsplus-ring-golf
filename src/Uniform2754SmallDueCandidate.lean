@@ -19,7 +19,7 @@ open PackedRow
 
 /-- Shared guide across all five bands. Both input prices include their own
     truncations. The outside price is in full units, with no baseline deduction. -/
-theorem candidateBill {D : QuotesByLoad}
+theorem candidateBill [Fact _root_.Uniform2754.WarmReplay] {D : QuotesByLoad}
     {outside : ℚ} (duty : cellsChecked guide D)
     (rest : tableCost otherLayers * 10^6 ≤ outside) :
     smallBill deepRate ≤ (Bands.Cohorts.ChainRim.retainedPrice PackedRow.candidate (priceDue D) + outside) / 10^6 := by

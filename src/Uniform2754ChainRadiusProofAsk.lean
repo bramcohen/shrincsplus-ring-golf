@@ -48,7 +48,7 @@ theorem toSplit {prior : Bool} {scale : ℕ} {f : Bool → Ticks}
   obtain ⟨rcpt⟩ := rows v z hz small
   exact rcpt.pay dom hz small
 
-theorem rankAsk (prior : Bool) (lim : n ≤ 28) (h : Tagged 7 g w) (D : Menu)
+theorem rankAsk [Fact _root_.Uniform2754.WarmReplay] (prior : Bool) (lim : n ≤ 28) (h : Tagged 7 g w) (D : Menu)
     {scale : ℕ} (hs : 0 < scale)
     (cert : ∀ p : Paired.Pick (Fin n), Paired.weight g (Event.width i) 7 p ≠ 0 →
       ∃ f : Bool → Ticks, RankChecks prior i d g p incoming first scale f ∧

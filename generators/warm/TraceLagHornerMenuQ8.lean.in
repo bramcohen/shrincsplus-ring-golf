@@ -1,0 +1,74 @@
+import Uniform2754ChainWarmProofTraceLagHornerMenuRound
+import Uniform2754ChainWarmProofTraceLagHornerMenuGroup
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight
+open Finset Contacts Cover Batch Paths
+open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired
+open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
+open Wide.History2754.Witness.Discount Paired.History2754Arrival
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 14000
+open Polynomial _root_.Uniform2754.ChainRimPack
+
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+
+open PhysicalSum.ChainRim.PackedRow
+open PhysicalSum.ChainRim.PackedRow.MenuDP
+open PhysicalSum.ChainRim (guide)
+open PhysicalSum.ChainRim.Temperature (jointValid Current)
+
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 26000
+set_option exponentiation.threshold 65536
+open Wide.History2754.Draws
+
+
+namespace EightMenu
+open PhysicalSum.ChainRim.PackedRow.MenuDP.BatchMenu.Scalar.Direct.General
+set_option maxHeartbeats 250000000
+set_option maxRecDepth 60000
+set_option exponentiation.threshold 100000
+def left : ℕ → ℕ → ℕ
+@left@
+  | _,_ => 0
+def right : ℕ → ℕ → ℕ
+@right@
+  | _,_ => 0
+
+def key (v : Mask) := if isolated v then 5 else v.card
+def upF (m : Mask) (a h : ℕ) := readUpper (left m.card a) h
+def upG (v : Mask) (s e j : ℕ) := readUpper (right (key v) e) (s*(e+1)+j)
+def Front (d : Fin 4) (m : Mask) : Prop :=
+  ∀ k a h : ℕ, k+a ≤ 8 → h ≤ a → initialRows 8 d k m false a 0 h ≤ upF m a h
+def Back (l : ℕ) (v : Mask) : Prop :=
+  ∀ s e j : ℕ,e ≤ 8 → s ≤ e → j ≤ e → finalRows 8 l v false e s j ≤ upG v s e j
+
+theorem frontFrom {d : Fin 4} {m : Mask}
+    (ok : (List.range 9).all (fun k => earlyCheck 8 d k m false (left m.card)) = true) :
+    Front d m := by
+  intro k a h hk hh
+  exact earlyOk (by decide : 8≤28)
+    (List.all_eq_true.mp ok k (List.mem_range.mpr (by omega))) a h hk hh
+
+theorem frontZero {m : Mask} (ok : earlyCheck 8 0 0 m false (left m.card) = true) :
+    Front 0 m := by
+  intro k a h hk hh
+  have he : initialRows 8 0 k m false = initialRows 8 0 0 m false := by
+    simp [initialRows]
+  rw [he]
+  exact earlyOk (by decide : 8≤28) ok a h (by omega) hh
+
+theorem backFrom {v : Mask} {l : ℕ}
+    (ok : rearCheck 8 l v false (right (key v)) = true) :
+    Back l v := by
+  intro s e j he hs hj
+  exact rearOk (by decide : 8≤28) ok e s j he hs hj
+
+def owner8 (x : Fin 16) : Fin 4 :=
+  if x.val.testBit 0 then 0 else if x.val.testBit 1 then 1 else if x.val.testBit 2 then 2 else 3
+
+theorem ordered : ∀ (x : Fin 16) (d : Fin 4), masked x ∈ Bands.first d → x ≠ 0 ∧ owner8 x = d := by
+  decide +kernel
+#print axioms frontFrom
+#print axioms backFrom

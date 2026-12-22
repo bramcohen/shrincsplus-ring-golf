@@ -1,0 +1,49 @@
+import Uniform2754ChainWarmProofQ3Panel
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight
+open Finset Contacts Cover Batch Paths
+open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired
+open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
+open Wide.History2754.Witness.Discount Paired.History2754Arrival
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 14000
+open Polynomial _root_.Uniform2754.ChainRimPack
+
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+
+open PhysicalSum.ChainRim.PackedRow
+open PhysicalSum.ChainRim.PackedRow.MenuDP
+open PhysicalSum.ChainRim (guide)
+open PhysicalSum.ChainRim.Temperature (jointValid Current)
+
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 26000
+set_option exponentiation.threshold 65536
+open Wide.History2754.Draws
+
+namespace Bulk
+def ledgerQ3 : ℕ → ℕ → ℕ → ℚ
+@ledgerQ3@
+  | _, _, _ => 0
+
+def cutoffQ3 (i : Fin 3) := ledgerQ3 i.val
+
+def startQ3 (d : Fin 4) (l : ℕ) :=
+  ∑ m ∈ Bands.first d, banded (3-l) (min (3-l) 2) fun n =>
+    ∑ v ∈ range (l+n+1),
+      peak n (fun t => A3 16 7 m l n t v false + A3 16 7 m l n t v true) *
+        max 0 (panel (l+n) v m.card)
+
+def localStart (i : Fin 3) : Prop :=
+  ∀ d : Fin 4, ∀ l : Fin 4, max 0 (startQ3 d l.val) ≤ cutoffQ3 i 0 l.val
+
+def localSweep (i : Fin 3) : Prop :=
+  ∀ p : Fin 7, ∀ l : Fin 4,
+    max 0 (fallback 3 26 l.val (majorant (A3 (Event.width i)) p.val l.val) (cutoffQ3 i p.val)) ≤
+    cutoffQ3 i (p.val+1) l.val
+
+def finalInvoice :=
+  (∑ i : Fin 3,Load.commonPrice i 2 *
+    (∑ _ : Fin 4, Load.unitCap i * rootMix (Event.width i) 3
+      (fun l => if l=0 then 0 else cutoffQ3 i 7 l))) * 10^6

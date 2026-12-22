@@ -57,7 +57,7 @@ theorem perLoad {W : Plans} (ok : ∀ i : Fin 28, 3 ≤ i.val+1 → charge W i �
     positivity
   exact ok i (by omega)
 
-theorem invoice (now : Current) {unit : ℕ} (hu : 0<unit) (keep : Policy)
+theorem invoice [Fact _root_.Uniform2754.WarmReplay] (now : Current) {unit : ℕ} (hu : 0<unit) (keep : Policy)
     (ok : ∀ i : Fin 28, 3 ≤ i.val+1 → charge (scheduled unit keep) i ≤ cap i)
     {E : LossDeck} (due : Due guide E) :
     (∑ i : Fin 26,retainedAt i) ≤ 920097/1000 + dutyPrice E + 123/1000 :=

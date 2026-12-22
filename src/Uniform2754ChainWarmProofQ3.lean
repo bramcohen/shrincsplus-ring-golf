@@ -40,7 +40,7 @@ def groupedCaps (i : Fin 28) :=
 
 theorem groupedTotal : ∑ i, groupedCaps i = 931674851055 / 10^9 := by decide +kernel
 
-theorem afterThree (now : Current) {E : LossDeck} (due : Due guide E)
+theorem afterThree [Fact _root_.Uniform2754.WarmReplay] (now : Current) {E : LossDeck} (due : Due guide E)
     (delta : Fin 28 → ℚ) (zero : ∀ i : Fin 28,i.val+1 ≤ 3 → delta i = 0)
     (ok : ∀ i : Fin 28, 4 ≤ i.val+1 → Tight.Witness (2^500) i (groupedCaps i + delta i)) :
     (∑ i : Fin 26,retainedAt i) ≤ 931674851055/10^9 + (∑ i,delta i) + dutyPrice E + 123/1000 := by

@@ -37,24 +37,24 @@ theorem componentSum (B : TariffBook) :
   refine sum_congr rfl fun j _ => ?_
   rw [←sum_mul,sum_comm]
 
-theorem bookRetain (B : TariffBook) (h : TariffBookPaid gridUnit B)
+theorem bookRetain [Fact _root_.Uniform2754.WarmReplay] (B : TariffBook) (h : TariffBookPaid gridUnit B)
     {unit : ℕ} (hu : 0 < unit) :
     (∑ i : Fin 26, retainedAt i) ≤ directPrice unit (fun _ q d => directWord q d)
       + (∑ i,componentCost B i) + 123/1000 := by
   rw [←componentSum]
   exact familyRetain gridUnit B h hu
 
-theorem baselineRetain {unit : ℕ} (hu : 0 < unit) :
+theorem baselineRetain [Fact _root_.Uniform2754.WarmReplay] {unit : ℕ} (hu : 0 < unit) :
     (∑ i : Fin 26, retainedAt i) ≤ directPrice unit (fun _ q d => directWord q d)
       + (∑ i,componentCost baselineBook i) + 123/1000 :=
   bookRetain baselineBook baselinePaid hu
 
-theorem withGridRetain {W : FullGrid} (paid : DegreePaid W) {unit : ℕ} (hu : 0 < unit) :
+theorem withGridRetain [Fact _root_.Uniform2754.WarmReplay] {W : FullGrid} (paid : DegreePaid W) {unit : ℕ} (hu : 0 < unit) :
     (∑ i : Fin 26, retainedAt i) ≤ directPrice unit (fun _ q d => directWord q d)
       + (∑ i,componentCost (insertGrid W baselineBook) i) + 123/1000 :=
   bookRetain _ (joinPaid paid baselinePaid) hu
 
-theorem ownerTarget {B : TariffBook} (h : TariffBookPaid gridUnit B) {q : Fin 28 → ℚ}
+theorem ownerTarget [Fact _root_.Uniform2754.WarmReplay] {B : TariffBook} (h : TariffBookPaid gridUnit B) {q : Fin 28 → ℚ}
     (cost : ∀ i : Fin 28, 3 ≤ i.val+1 → componentCost B i ≤ q i)
     (budget : (∑ i ∈ univ.filter (fun i : Fin 28 => 3 ≤ i.val+1),q i) ≤ target)
     {unit : ℕ} (hu : 0 < unit) :

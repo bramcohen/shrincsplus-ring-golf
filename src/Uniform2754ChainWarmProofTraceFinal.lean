@@ -56,7 +56,7 @@ theorem witness {D : Books} (ok : Correct D) {K : WidthPolicy} {Y : Values} (goo
   rw [e]
   exact mergeCap _ _ (good i hi).1 (good i hi).2
 
-theorem invoice (now : Current) {E : LossDeck} (due : Due guide E)
+theorem invoice [Fact _root_.Uniform2754.WarmReplay] (now : Current) {E : LossDeck} (due : Due guide E)
     {D : Books} (ok : Correct D) {K : WidthPolicy} {Y : Values} (good : Accepted D K Y) :
     (∑ i : Fin 26,retainedAt i) ≤ charge D K Y + dutyPrice E + 123/1000 := by
   let delta := fun i => line D K Y i - PackedInvoice.reference i

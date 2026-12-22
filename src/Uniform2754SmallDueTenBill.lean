@@ -71,7 +71,7 @@ theorem toNumeric {D : QuotesByLoad} (h : Ten D) : Numeric D := by
   obtain ⟨F,c,e⟩ := b g fit p pos
   exact ⟨F,tenBounds fit.ready c.1 c.2,e⟩
 
-theorem tenBill {D : QuotesByLoad} {outside : ℚ} (h : Ten D)
+theorem tenBill [Fact _root_.Uniform2754.WarmReplay] {D : QuotesByLoad} {outside : ℚ} (h : Ten D)
     (rest : tableCost otherLayers * 10^6 ≤ outside) :
     smallBill deepRate ≤ (Bands.Cohorts.ChainRim.retainedPrice PackedRow.candidate (priceDue D) + outside) / 10^6 :=
   numericBill (toNumeric h) rest

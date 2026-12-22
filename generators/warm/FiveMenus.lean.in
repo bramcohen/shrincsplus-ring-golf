@@ -1,0 +1,80 @@
+import Uniform2754ChainWarmProofMenuPack
+import Uniform2754ChainWarmProofPrune
+import Uniform2754ChainWarmProofMenu
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight
+open Finset Contacts Cover Batch Paths
+open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired
+open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
+open Wide.History2754.Witness.Discount Paired.History2754Arrival
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 14000
+open Polynomial _root_.Uniform2754.ChainRimPack
+
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+
+open PhysicalSum.ChainRim.PackedRow
+open PhysicalSum.ChainRim.PackedRow.MenuDP
+open PhysicalSum.ChainRim (guide)
+open PhysicalSum.ChainRim.Temperature (jointValid Current)
+
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 26000
+set_option exponentiation.threshold 65536
+open Wide.History2754.Draws
+
+namespace FivePool
+open PhysicalSum.ChainRim.PackedRow.MenuDP.BatchMenu
+def upF : ℕ → ℕ → ℕ → ℕ
+@upF@
+  | _, _, _ => 0
+def upG : ℕ → ℕ → ℕ → ℕ → ℕ
+@upG@
+  | _, _, _, _ => 0
+def Front (d : Fin 4) (m : Mask) : Prop :=
+  ∀ c a h : Fin 6, h.val ≤ a.val → frontRow 5 d c.val m false a.val h.val ≤ upF m.card a.val h.val
+
+def Rear (l : ℕ) (m : Mask) : Prop :=
+  ∀ s : Fin 4, ∀ e j : Fin 6, s.val ≤ e.val → j.val ≤ e.val →
+    backRow 5 l m false s.val e.val j.val ≤ upG m.card s.val e.val j.val
+
+
+def checkFront (d : Fin 4) (m : Mask) (c : ℕ) : Prop :=
+  ∀ a : Fin 6,
+    let y := BatchMenu.front a.val 5 d c m false
+    y a.val 1 < BatchMenu.radix a.val ∧
+      ∀ h : Fin 6, h.val ≤ a.val → pull y a.val 0 h.val ≤ upF m.card a.val h.val
+
+def checkRear (l : ℕ) (m : Mask) : Prop :=
+  ∀ e : Fin 6,
+    let y := BatchMenu.back e.val 5 l m false
+    y e.val 1 < BatchMenu.radix e.val ∧
+      ∀ s : Fin 4, ∀ j : Fin 6, s.val ≤ e.val → j.val ≤ e.val →
+        pull y e.val s.val j.val ≤ upG m.card s.val e.val j.val
+
+theorem frontOK (d : Fin 4) (m : Mask) (ok : ∀ c : Fin 6,checkFront d m c.val) : Front d m := by
+  intro c a h hh
+  unfold frontRow
+  rw [if_neg (by omega)]
+  change initialRows 5 d c.val m false a.val 0 h.val ≤ upF m.card a.val h.val
+  rw [frontRead 5 d c.val m false a.val h.val hh (ok c a).1]
+  exact (ok c a).2 h hh
+
+theorem rearOK (l : ℕ) (m : Mask) (ok : checkRear l m) : Rear l m := by
+  intro s e j hs hj
+  unfold backRow
+  rw [if_neg (by omega)]
+  rw [backRead 5 l m false e.val s.val j.val hs hj (ok e).1]
+  exact (ok e).2 s j hs hj
+
+#print axioms frontOK
+#print axioms rearOK
+
+end FivePool
+
+namespace FiveTightPool
+
+def upG : ℕ → ℕ → ℕ → ℕ → ℕ
+@tight@
+  | _, _, _, _ => 0

@@ -1,0 +1,132 @@
+import Uniform2754ChainWarmProofFourTail
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight
+open Finset Contacts Cover Batch Paths
+open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired
+open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
+open Wide.History2754.Witness.Discount Paired.History2754Arrival
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 14000
+open Polynomial _root_.Uniform2754.ChainRimPack
+
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+
+open PhysicalSum.ChainRim.PackedRow
+open PhysicalSum.ChainRim.PackedRow.MenuDP
+open PhysicalSum.ChainRim (guide)
+open PhysicalSum.ChainRim.Temperature (jointValid Current)
+
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 26000
+set_option exponentiation.threshold 65536
+open Wide.History2754.Draws
+
+namespace FourPool
+def panel : ℕ → ℕ → ℕ → ℚ
+@panel@
+  | _, _, _ => 0
+
+def ledgerQ4 : ℕ → ℕ → ℕ → ℚ
+@ledgerQ4@
+  | _, _, _ => 0
+
+def cutoffQ4 (i : Fin 3) := ledgerQ4 i.val
+
+def startQ4 (d : Fin 4) (l : ℕ) :=
+  ∑ m ∈ Bands.first d, banded (4-l) (min (4-l) 2) fun n =>
+    ∑ v ∈ range (l+n+1),
+      peak n (fun t => A3 16 7 m l n t v false + A3 16 7 m l n t v true) *
+        max 0 (panel (l+n) v m.card)
+
+def localStart (i : Fin 3) : Prop :=
+  ∀ d : Fin 4, ∀ l : Fin 5, max 0 (startQ4 d l.val) ≤ cutoffQ4 i 0 l.val
+
+def localSweep (i : Fin 3) : Prop :=
+  ∀ p : Fin 7, ∀ l : Fin 5,
+    max 0 (fallback 4 26 l.val (majorant (A3 (Event.width i)) p.val l.val) (cutoffQ4 i p.val)) ≤
+    cutoffQ4 i (p.val+1) l.val
+
+def finalInvoice :=
+  (∑ i : Fin 3,Load.commonPrice i 3 *
+    (∑ _ : Fin 4, Load.unitCap i * rootMix (Event.width i) 4
+      (fun l => if l=0 then 0 else cutoffQ4 i 7 l))) * 10^6
+
+
+
+
+def PanelChecks :=
+  ∀ c ≤ 4, ∀ v ≤ c, ∀ f, 1 ≤ f → f ≤ 4 → tail c v f ≤ panel c v f
+
+theorem startBound (menus : MenuChecks) (panels : PanelChecks)
+    (u : ℕ) (d : Fin 4) (l : ℕ) (hl : l ≤ 4) :
+    Tight.roughCost sharedRaw.expand 4 26 d (A3 u) D3 l ≤ startQ4 d l := by
+  apply sum_le_sum
+  intro m hm
+  have size : 1 ≤ m.card ∧ m.card ≤ 4 := by
+    have a : d ∈ m := (mem_filter.mp (mem_filter.mp hm).1).2
+    exact ⟨Finset.card_pos.mpr ⟨d,a⟩,by simpa using card_le_univ m⟩
+  apply bandMono (min_le_left ..)
+  intro n hn
+  rw [if_pos (show n<26 by omega)]
+  apply sum_le_sum
+  intro v hv
+  rw [mem_range] at hv
+  have same : ∀ t z, A3 u 7 m l n t v z = A3 16 7 m l n t v z := by
+    intro t z
+    simp [A3,lanes,shelf]
+  simp_rw [same]
+  have h := tailBound menus (c:=l+n) (v:=v) (by omega) (by omega) d m hm
+  exact mul_le_mul_of_nonneg_left
+    (max_le_max le_rfl (h.trans (panels (l+n) (by omega) v (by omega) _ size.1 size.2))) (peakNN ..)
+
+theorem rollBound (menus : MenuChecks) (panels : PanelChecks)
+    (i : Fin 3) (init : localStart i) (roll : localSweep i) (d : Fin 4)
+    (p : ℕ) (hp : p ≤ 7) :
+    ∀ l ≤ 4,loose 26 4 d (A3 (Event.width i)) D3 sharedRaw.expand p l ≤ cutoffQ4 i p l := by
+  induction p with
+  | zero =>
+    intro l hl
+    rw [loose]
+    exact (max_le_max le_rfl (startBound menus panels _ d l hl)).trans (init d ⟨l,by omega⟩)
+  | succ p ih =>
+    intro l hl
+    rw [loose]
+    refine le_trans ?_ (roll ⟨p,by omega⟩ ⟨l,by omega⟩)
+    refine max_le_max le_rfl ?_
+    apply bandMono (min_le_left ..)
+    intro n hn
+    simp only [if_pos (show n<26 by omega)]
+    apply sum_le_sum
+    intro j hj
+    rw [mem_range] at hj
+    exact mul_le_mul_of_nonneg_left (ih (by omega) _ (by omega)) (peakNN ..)
+
+def poolPolicy : Local := fun _ _ _ _ => false
+
+theorem pooledInvoice (menus : MenuChecks) (panels : PanelChecks)
+    (init : ∀ i,localStart i) (roll : ∀ i,localSweep i) :
+    localCharge (2^500) 3 poolPolicy ≤ finalInvoice := by
+  unfold localCharge charge finalInvoice
+  apply mul_le_mul_of_nonneg_right _ (by positivity)
+  apply sum_le_sum
+  intro i _
+  apply mul_le_mul_of_nonneg_left _ (by unfold Load.commonPrice Load.common; positivity)
+  unfold planRate
+  rw [if_neg (by decide)]
+  apply sum_le_sum
+  intro d _
+  apply mul_le_mul_of_nonneg_left _ (Load.capPos i)
+  unfold rootMix
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  apply sum_le_sum
+  intro l hl
+  rw [mem_range] at hl
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  simp only [scheduled,canonical,RowPlan.initial,RowPlan.read,poolPolicy,Bool.false_eq_true,↓reduceIte]
+  split
+  · exact le_rfl
+  exact rollBound menus panels i (init i) (roll i) d 7 le_rfl l (by change l < 5 at hl;omega)
+
+#print axioms pooledInvoice
