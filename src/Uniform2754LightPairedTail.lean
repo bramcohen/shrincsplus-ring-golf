@@ -20,9 +20,8 @@ def pairedTail (u q : ℕ) (base : Menu) (T : WeightTable) (W : Bool → WeightT
   ((List.range 48).all fun n => pairedTailCap u q base T W (n/8)
     (16*(n/2%4)+4*(n%2)+1) (extra n))
 
-theorem arrivalTail_of_paired {u q : ℕ} {base prev : Menu} {T : WeightTable}
+theorem arrivalTail_of_partial {u q : ℕ} {base prev : Menu} {T : WeightTable}
     {W : Bool → WeightTable} {slots extra : ℕ → ℕ}
-    (arr : ∀ k ≤ q, arrivalSlice u 2 q T k = true)
     (weights : ∀ h, WeightValid u 2 q prev h true (W h))
     (ok : pairedTail u q base T W slots extra = true) :
     arrivalTail u q base prev T slots extra = true := by
@@ -34,13 +33,24 @@ theorem arrivalTail_of_paired {u q : ℕ} {base prev : Menu} {T : WeightTable}
     rw [checkFieldCap_iff _ _ _ _ g t a hg ht, fit_tag_le_iff] at cap ⊢
     intro h w hw group key
     have here := cap h w hw group key
-    rw [pairedPass_eq arr (weights h) w hw] at here
-    rw [tablePass_of_slices u 2 q T arr prev h true w hw]
+    have eq : pairedPass u 2 q T (W h) w =
+        tablePass u 2 q prev h true w (T (firstZero w)) :=
+      pairedPass_table w hw (fun n hn e he _ => (weights h).read w hw n e hn he)
+    rw [eq] at here
     exact here
   simp only [pairedTail, arrivalTail, Bool.and_eq_true, List.all_eq_true, List.mem_range] at ok ⊢
   exact ⟨fun n hn => fieldOk (n/16) (4*(n%16)) _ (by omega) (by omega) (ok.1 n hn),
     fun n hn => fieldOk (n/8) (16*(n/2%4)+4*(n%2)+1) _ (by omega) (by omega) (ok.2 n hn)⟩
 
+theorem arrivalTail_of_paired {u q : ℕ} {base prev : Menu} {T : WeightTable}
+    {W : Bool → WeightTable} {slots extra : ℕ → ℕ}
+    (arr : ∀ k ≤ q, arrivalSlice u 2 q T k = true)
+    (weights : ∀ h, WeightValid u 2 q prev h true (W h))
+    (ok : pairedTail u q base T W slots extra = true) :
+    arrivalTail u q base prev T slots extra = true := by
+  exact arrivalTail_of_partial weights ok
+
+#print axioms arrivalTail_of_partial
 #print axioms arrivalTail_of_paired
 end FitMenu
 end
