@@ -267,3 +267,11 @@ use the specified live flags. Inactive lanes keep their original seed sets.
 After enlargement, the uniform centered account has fee `2^46` and
 the usual admission bound applies on every eligible suffix. Multiplying
 the archive price by `jointRate` retains the shared-site bound.
+
+## Collecting the archive cover
+
+`Seeds.paidAt` retains a witness for each archive used at a target tape.
+`Seeds.collectPrice` exchanges the sums over tapes and archives, then
+applies the admission bound on the tapes using that archive.
+`Seeds.jointTight` divides out the tape count, giving one charge per
+distinct archive for each fixed draw of ranks.
