@@ -10580,6 +10580,7 @@ globs = [
   "Uniform2754LightRootCache",
   "Uniform2754LightRootCapCheck",
   "Uniform2754LightRootCoreShared",
+  "Uniform2754LightRootDot",
   "Uniform2754LightRootFast",
   "Uniform2754LightRootFees",
   "Uniform2754LightRootFields",
