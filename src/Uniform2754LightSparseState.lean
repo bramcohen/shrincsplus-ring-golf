@@ -16,7 +16,8 @@ theorem state_zero_sparse (s : Setup) (k x y z a c t : Nat)
 
 theorem state_zero_support (s : Setup) (k x y z a c t : Nat) (h : s.state 0 k x y z a c t ≠ 0) :
     y = 0 ∧ z = 0 ∧ c = 0 ∧ t = 0 ∧ 0 < k + x := by
-  by_contra hn
+  apply Classical.byContradiction
+  intro hn
   apply h
   apply state_zero_sparse
   by_cases hy : y = 0
