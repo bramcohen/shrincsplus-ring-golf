@@ -10234,6 +10234,7 @@ globs = [
   "Uniform2754LightLiveCache",
   "Uniform2754LightLiveField",
   "Uniform2754LightLiveFit",
+  "Uniform2754LightMarkedCaps",
   "Uniform2754LightMarkedNest",
   "Uniform2754LightMarkedNestQ",
   "Uniform2754LightMarkedStep",
