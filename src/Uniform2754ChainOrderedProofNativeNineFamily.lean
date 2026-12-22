@@ -12,12 +12,12 @@ set_option Elab.async false
 
 structure TerminalRow (n : ℕ) (p : Fin 44) where
   inputs : PartialPage
-  checked : ∀ u, Checks inputs (selectedSheet 4 p (blockAt p) (p.val%4) u n)
+  checked : ∀ u, Checks inputs (selectedSheet (if n < 20 then 4 else 3) p (blockAt p) (p.val%4) u n)
 
 variable {n : ℕ} {p : Fin 44}
 
 def TerminalRow.ofBatches {S : Sheet}
-    (h : ∀ u, S = selectedSheet 4 p (blockAt p) (p.val%4) u n)
+    (h : ∀ u, S = selectedSheet (if n < 20 then 4 else 3) p (blockAt p) (p.val%4) u n)
     (F : List (Memo.Frame (Memo.fineCheck S)))
     (G : List (Memo.Frame (Memo.poolCheck S))) : TerminalRow n p where
   inputs := fromRows (Memo.concat F) (Memo.concat G)
@@ -27,7 +27,7 @@ def TerminalRow.ofBatches {S : Sheet}
 
 theorem TerminalRow.roundedPrice (r : TerminalRow n p) (u : ℕ) :
     Checks (allowRounded n r.inputs)
-      (rounded n r.inputs (selectedSheet 4 p (blockAt p) (p.val%4) u n)) :=
+      (rounded n r.inputs (selectedSheet (if n < 20 then 4 else 3) p (blockAt p) (p.val%4) u n)) :=
   allowRoundedOK n (r.checked u)
 
 structure NineFamily (n : ℕ) where
@@ -56,7 +56,7 @@ def terminals (p : Fin 44) : PartialPage :=
   fromRows [] []
 
 theorem terminalPrices (u : ℕ) (p : Fin 44) (hp : p ∈ activeDates) (h : p.val%4≠3) :
-    Checks (Y.terminals p) (selectedSheet 4 p (blockAt p) (p.val%4) u n) := by
+    Checks (Y.terminals p) (selectedSheet (if n < 20 then 4 else 3) p (blockAt p) (p.val%4) u n) := by
   rw [←twelveSet,List.mem_toFinset] at hp
   simp only [allTwelve,List.mem_cons,List.not_mem_nil,or_false] at hp
   rcases hp with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
@@ -75,7 +75,7 @@ theorem terminalPrices (u : ℕ) (p : Fin 44) (hp : p ∈ activeDates) (h : p.va
 
 theorem roundedPrices (u : ℕ) (p : Fin 44) (hp : p ∈ activeDates) (h : p.val%4≠3) :
     Checks (allowRounded n (Y.terminals p))
-      (rounded n (Y.terminals p) (selectedSheet 4 p (blockAt p) (p.val%4) u n)) :=
+      (rounded n (Y.terminals p) (selectedSheet (if n < 20 then 4 else 3) p (blockAt p) (p.val%4) u n)) :=
   allowRoundedOK n (Y.terminalPrices u p hp h)
 #print axioms roundedPrices
 end NineFamily
