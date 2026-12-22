@@ -21,8 +21,10 @@ def build(output, series):
     if series:
         for path in [*BASE.glob("*.csv"), ROOT / "src/Uniform2754ChainPrefixProofDetailedOffer.lean"]:
             shutil.copyfile(path, path.name)
-        scripts.extend(["offer", "tail", "sides"])
+        scripts.extend(["offer", "tail", "sides", "window"])
         files.append(BASE / "SERIES.sha256")
+        files.append(BASE / "WINDOW.sha256")
+        shutil.copyfile(ROOT / "src/Alias29ContactsRanks.lean", "Alias29ContactsRanks.lean")
     lines = [line for path in files for line in path.read_text().splitlines()]
     output.mkdir(parents=True, exist_ok=True)
     for path in (ROOT / "src/Alias29PinAllInvoice.lean", ROOT / "src/Alias29WaveNumbers.lean",

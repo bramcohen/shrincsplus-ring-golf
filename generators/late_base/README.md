@@ -30,3 +30,9 @@ are used by imported lemmas. The final direct charge uses DirectFees.
 
 Uniform2754LateIncompleteSeries also imports the low-load prefix tables
 from the late_direct generator and the Fit prerequisites.
+
+The same `--series` run also generates Uniform2754ChainCompactWindowBank,
+checked against WINDOW.sha256, for the weighted projection. This brings
+the combined output to 57 modules. The generator computes the center
+counts from Alias29ContactsRanks and checks each power sum against the
+cardinality recurrence.
