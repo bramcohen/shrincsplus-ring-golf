@@ -10344,6 +10344,7 @@ globs = [
   "Uniform2754LightLateOfFlight",
   "Uniform2754LightLateRows",
   "Uniform2754LightLaterSupplied",
+  "Uniform2754LightLeastHits",
   "Uniform2754LightLimitedArrival",
   "Uniform2754LightLimitedDigits",
   "Uniform2754LightLimitedTotal",
