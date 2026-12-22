@@ -78,8 +78,9 @@ theorem allRemaining (i : Fin 28) (hi : 9 ≤ i.val) :
   · exact L27.load27
   · exact L28.load28
 
-theorem warmRetained (now : Current) {E : LossDeck} (due : Due guide E) :
-    (∑ i : Fin 26, retainedAt i) ≤ 958920/1000 + dutyPrice E + 123/1000 :=
-  close afterNine now due allRemaining
+theorem warmRetained (replay : _root_.Uniform2754.WarmReplay) (now : Current) {E : LossDeck} (due : Due guide E) :
+    (∑ i : Fin 26, retainedAt i) ≤ 958920/1000 + dutyPrice E + 123/1000 := by
+  letI : Fact _root_.Uniform2754.WarmReplay := ⟨replay⟩
+  exact close afterNine now due allRemaining
 
 #print axioms warmRetained

@@ -36,13 +36,13 @@ theorem planLimit {unit : ℕ} (hu : 0 < unit) {W : Plans} {Y : Tables} (ck : Ch
     directPrice unit Y ≤ tableCost (planRate W) * 10^6 :=
   mul_le_mul_of_nonneg_right (priceByPlan (ledger allRanks HistU16B8N1.checked hu) ck) (by norm_num)
 
-theorem planInvoice {unit : ℕ} (hu : 0 < unit) {W : Plans} {L : Library} (ready : L.Ready)
+theorem planInvoice [Fact _root_.Uniform2754.WarmReplay] {unit : ℕ} (hu : 0 < unit) {W : Plans} {L : Library} (ready : L.Ready)
     (ck : Checks W unit (fun _ q d => L.word q d)) {E : LossDeck} (due : Due guide E) :
     (∑ i : Fin 26,retainedAt i) ≤
       tableCost (planRate W) * 10^6 + dutyPrice E + 123/1000 :=
   (packedPrice L ready hu due).trans (add_le_add (add_le_add (planLimit hu ck) le_rfl) le_rfl)
 
-theorem exactInvoice {unit : ℕ} (hu : 0 < unit) {W : Plans}
+theorem exactInvoice [Fact _root_.Uniform2754.WarmReplay] {unit : ℕ} (hu : 0 < unit) {W : Plans}
     (ck : Checks W unit (fun _ q d => directWord q d)) {E : LossDeck} (due : Due guide E) :
     (∑ i : Fin 26,retainedAt i) ≤
       tableCost (planRate W) * 10^6 + dutyPrice E + 123/1000 :=

@@ -147,7 +147,7 @@ def Priced (h : Clear g r b) (d : Fin 4) (m : Mask) (s : Selection)
 
 variable {u n : ℕ} {d : Fin 4} {m : Mask} {s : Selection} {f : Mask → ℚ}
 
-theorem assessed (hu : Width u) (dom : Paired.History2754Arrival.domain 7 g)
+theorem assessed [Fact _root_.Uniform2754.WarmReplay] (hu : Width u) (dom : Paired.History2754Arrival.domain 7 g)
     (size : Fintype.card H ≤ 28) (h : Clear g r b) (w : ℕ)
     (fresh0 : ∀ j ∈ Assignment.extra r b,∀ t : Wide.Ticket,
       t.rate u 8 (status g r b j) ≤ (slotUnits w t : ℚ) / 2048)
@@ -157,14 +157,14 @@ theorem assessed (hu : Width u) (dom : Paired.History2754Arrival.domain 7 g)
   exact chartRecover h (charge g r b d) (buckets h d) w (activeStart hu dom h d)
     (fun _ => by unfold charge;positivity) (ChainRim.partition h d) fresh0 size P Q checks row
 
-theorem paidDuty (hu : Width u) (dom : Paired.History2754Arrival.domain 7 g)
+theorem paidDuty [Fact _root_.Uniform2754.WarmReplay] (hu : Width u) (dom : Paired.History2754Arrival.domain 7 g)
     (size : Fintype.card H ≤ 28) (dom' : Paired.History2754Arrival.domain 8 (afterwards 7 g defer r))
     (hb : b ∈ Wide.available u 8 (afterwards 7 g defer r))
     (paid : Priced (clearLast hb) d m s f n 4) :
     Tariffs u n d m g r b s f :=
   assessed hu dom size (clearLast hb) 4 (fun _ hj => dutySlot hu dom' hb hj) paid
 
-theorem paidPlain (hu : Width u) (dom : Well 7 g)
+theorem paidPlain [Fact _root_.Uniform2754.WarmReplay] (hu : Width u) (dom : Well 7 g)
     (size : Fintype.card H ≤ 28) {p : H → Run} (hr : p ∈ Wide.available u 7 g)
     (hb : b ∈ Wide.available u 8 (Cohorts.moved 7 g p))
     (paid : Priced (clearLast (r:=Choice.plain ∘ p) hb) d m s f n 2) :
@@ -182,7 +182,7 @@ def Arithmetic (choose : Guide) (Y : Band → Tables) :=
       Priced (clearLast (r:=Choice.plain ∘ r) hz) d m (choose i n d m g (Choice.plain ∘ r) z)
         (fun v => Bands.Cohorts.profile z (Bands.Cohorts.moved 7 g r) (Bands.Cohorts.lookup g r m (Y j i n d) v)) n 2
 
-theorem directByPrice {choose : Guide} {Y : Band → Tables} (h : Arithmetic choose Y) :
+theorem directByPrice [Fact _root_.Uniform2754.WarmReplay] {choose : Guide} {Y : Band → Tables} (h : Arithmetic choose Y) :
     Bands.Cohorts.ChainRim.Direct choose Y := by
   intro j hj i n lo hi d a g well m hm r hr tr act z hz endA pay tagOk
   have hu : Width (Event.width i) := by fin_cases i <;> unfold Width <;> decide

@@ -144,7 +144,7 @@ theorem witness {D : Books} (ok : Correct D) {K : WidthPolicy} {Y : Values} (goo
   rw [e]
   exact mergeCap _ _ (good i hi).1 (good i hi).2
 
-theorem invoice (now : Current) {E : LossDeck} (due : Due guide E)
+theorem invoice [Fact _root_.Uniform2754.WarmReplay] (now : Current) {E : LossDeck} (due : Due guide E)
     {D : Books} (ok : Correct D) {K : WidthPolicy} {Y : Values} (good : Accepted D K Y) :
     (∑ i : Fin 26,retainedAt i) ≤ charge D K Y + dutyPrice E + 123/1000 := by
   let delta := fun i => line D K Y i - PackedInvoice.reference i
@@ -174,7 +174,7 @@ theorem permitted {D : Books} {C : WarmCore.Cube} (ok : Correct D) (hc : Send.En
   intro l hl
   exact sum_le_sum fun d _ => Send.looseUpper ok.m hc (by omega) d hl
 
-theorem charged (now : Current) {E : LossDeck} (due : Due guide E)
+theorem charged [Fact _root_.Uniform2754.WarmReplay] (now : Current) {E : LossDeck} (due : Due guide E)
     {D : Books} {C : WarmCore.Cube} (ok : Correct D) (hc : Send.EndOK C) (K : WidthPolicy) :
     (∑ i : Fin 26,retainedAt i) ≤ charge D K (GridInvoice.bill D C) + dutyPrice E + 123/1000 :=
   invoice now due ok (permitted ok hc K)
@@ -182,7 +182,7 @@ theorem charged (now : Current) {E : LossDeck} (due : Due guide E)
 #print axioms charged
 
 
-theorem withFinal (now : Current) {E : LossDeck} (due : Due guide E)
+theorem withFinal [Fact _root_.Uniform2754.WarmReplay] (now : Current) {E : LossDeck} (due : Due guide E)
     {D : Books} (ok : Correct D) (K : WidthPolicy) :
     (∑ i : Fin 26,retainedAt i) ≤ charge D K (GridInvoice.bill D WarmCore.Cube16B8.data) +
       dutyPrice E + 123/1000 :=

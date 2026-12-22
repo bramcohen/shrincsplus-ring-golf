@@ -126,7 +126,7 @@ def directWord (q : ℕ) (d : Fin 4) : Cohorts.Offset.WordPrice :=
 
 def candidate : Band → Cohorts.Offset.Tables := fun _ _ q d => directWord q d
 
-theorem validated : ∀ j : Band,j.val < 3 → ∀ i n,3 ≤ n → n ≤ 28 → ∀ d,
+theorem validated [Fact _root_.Uniform2754.WarmReplay] : ∀ j : Band,j.val < 3 → ∀ i n,3 ≤ n → n ≤ 28 → ∀ d,
     Cohorts.Offset.GuideCheck guide i n d j (candidate j i n d) := by
   intro j hj i n lo hi d a g well m hm r hr tr act z hz endA pay tagOk
   have hu : Width (Event.width i) := by fin_cases i <;> unfold Width <;> decide

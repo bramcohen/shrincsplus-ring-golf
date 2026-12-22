@@ -225,7 +225,7 @@ variable {u : ℕ} {d : Fin 4} {s : Selection}
     (size : Fintype.card H ≤ 28)
 
 include ready pos part fresh0 size in
-theorem checked (idle : IdleBound u g r b) (root : (D ↪ H) → Option H) (score : (D ↪ H) → H → ℕ)
+theorem checked [Fact _root_.Uniform2754.WarmReplay] (idle : IdleBound u g r b) (root : (D ↪ H) → Option H) (score : (D ↪ H) → H → ℕ)
     (lo : ∀ i,∀ t ∈ A.menu i,d.val ≤ t.d.val)
     (fees : D ⊕ A.D → Bool → ℚ) (consistent : ∀ y : Named D A.D Z.D r b,
       earlyMenu d root score A Z y = fees)

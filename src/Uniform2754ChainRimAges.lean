@@ -641,7 +641,7 @@ def directWord (q : ℕ) (d : Fin 4) : WordPrice :=
 
 def candidate : Band → Tables := fun _ _ q d => directWord q d
 
-theorem validated : Bands.Cohorts.ChainRim.Direct guide candidate := by
+theorem validated [Fact _root_.Uniform2754.WarmReplay] : Bands.Cohorts.ChainRim.Direct guide candidate := by
   intro j hj i n lo hi d a g well m hm r hr tr act z hz endA pay tagOk
   have hu : Width (Event.width i) := by fin_cases i <;> unfold Width <;> decide
   obtain ⟨P,hP⟩ := toTerminal (d:=d) well hr hz pay
