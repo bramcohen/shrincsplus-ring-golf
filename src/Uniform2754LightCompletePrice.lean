@@ -26,6 +26,22 @@ theorem completeRows_actual :
     simp only [if_neg lo, if_neg (show ¬10 ≤ i.val+1 by omega), add_zero]
   simp only [served, insideRow, h, false_and, if_false, add_zero]
 
+open _root_.Alias29.Digest (Ticket)
+
+/-- Every minor witness uses at least four places and leaves one more
+unoccupied. Its age also rules out the earliest columns. -/
+theorem minor_inactive (j : Fin 44) (hj : inRange j) (k : Fin 3) (i : Fin 28)
+    (off : ¬ (5 ≤ i.val+1 ∧ 8 < k.val+j.val+(i.val+1))) :
+    occurrenceCost (minor j.val) k (i.val+1) = 0 := by
+  have no (a : Bucket (i.val+1)) (r : Ticket) : ¬minor j.val k (i.val+1) a r := by
+    intro e
+    obtain ⟨m, lo, hi, h⟩ := minorWitness e
+    have strict := Major.strictShape h (by omega) (hj.2.trans (by decide)) i.isLt
+    have age := shapeAge h
+    exact off (by omega)
+  simp [occurrenceCost, Masks.ind, no, avgConst]
+
+#print axioms minor_inactive
 #print axioms completeRows_actual
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical
