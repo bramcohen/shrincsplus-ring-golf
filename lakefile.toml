@@ -9233,6 +9233,8 @@ globs = [
   "Uniform2754OrderedGapAdjusted",
   "Uniform2754OrderedGapArrival",
   "Uniform2754OrderedGapBatch",
+  "Uniform2754OrderedGapBook",
+  "Uniform2754OrderedGapBookEq",
   "Uniform2754OrderedGapCost",
   "Uniform2754OrderedGapDiagonal",
   "Uniform2754OrderedGapDirected",
