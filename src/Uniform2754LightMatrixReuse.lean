@@ -21,7 +21,7 @@ theorem MatrixValid.reused {u b q : ℕ} {M : Bank} {p : Menu} {K : Bool → Lan
     (tails : ∀ k ≤ q, ∀ n ≤ q-k, ∀ e ≤ n,
       last k n e = ticketTail M p k n e (min (k+n) 2)) :
     KernelValid u b q p false false (reusedTicket (K false) last) := by
-  apply KernelValid.of_words (ticket M) ok.ticketWords
+  apply KernelValid.of_words (_root_.Uniform2754.LightMatrixBank.ticket M) ok.ticketWords
   intro k hk n hn e he
   have saved := tiles false k hk n hn e he
   rw [shortCheck_eq] at saved
