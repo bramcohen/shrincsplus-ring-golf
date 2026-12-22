@@ -10522,6 +10522,7 @@ globs = [
   "Uniform2754LightStageSplit",
   "Uniform2754LightStockCapTiles",
   "Uniform2754LightStockCaps",
+  "Uniform2754LightStockLanes",
   "Uniform2754LightStockPlan",
   "Uniform2754LightStockPrefix",
   "Uniform2754LightStockPrices",
