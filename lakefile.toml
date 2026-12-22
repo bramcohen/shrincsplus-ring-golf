@@ -10922,6 +10922,7 @@ globs = [
   "Uniform2754LightSquareRows20",
   "Uniform2754LightSquareZero",
   "Uniform2754LightStackRows",
+  "Uniform2754LightStage2Join",
   "Uniform2754LightStageAges",
   "Uniform2754LightStageAmounts",
   "Uniform2754LightStageOneAmount",
