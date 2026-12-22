@@ -243,3 +243,17 @@ modules combine them by modular addition, identify the concatenated
 routes with the original supports and check each signed digit against
 the replay grid. The only files passed from C++ to Lean are the proposed
 values embedded in the generated modules.
+
+### Packed input modules for the warm proofs
+
+The proof sources use the canonical grouped stream modules. The
+per-width modules for loads 20 through 28 import the grouped stream
+for their load and preserve the existing cohort imports.
+
+Generate the menus and the replay grid before running the static
+import audit or building. This branch lists its packed inputs in
+`PhantomInputs.sha256`. For branches using the signed digit proofs,
+run WarmDigits to produce the grid and the packed residue certificates.
+Check those outputs with `shasum -a 256 -c PhantomInputs.sha256` from
+the output directory, passing the path to the tracked manifest. Supply
+the generated modules to the build and import audit as staging inputs.
