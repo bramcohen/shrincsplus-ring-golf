@@ -11,14 +11,13 @@ open PhysicalSum.ChainRim.Duty.LatePair.Joint
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
 open Reuse WideFinal
-open _root_.Uniform2754.LightCost (sumTo)
 noncomputable section
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 32000
 
 namespace FeeArrays
 def base (F : FeeArrays) (q b s p D gap : ℕ) :=
-  sumTo (F.low q b s D gap) (min 6 (s+p+1)) + F.high q b s p D
+  _root_.Uniform2754.LightCost.sumTo (F.low q b s D gap) (min 6 (s+p+1)) + F.high q b s p D
 
 def fee (F : FeeArrays) (R q b s p D gap : ℕ) :=
   let v := F.base q b s p D gap
