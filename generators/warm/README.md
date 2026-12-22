@@ -22,6 +22,8 @@ The same command includes the load-10 and load-11 menus. To rebuild
 the cohort inputs for loads 8 through 11, also run
 
 ```sh
+python3 -B generators/Uniform2754WarmStreams.py .build/warm
+(cd .build/warm && shasum -a 256 -c ../../generators/warm/STREAMS.sha256)
 python3 -B generators/Uniform2754WarmCohorts.py .build/warm
 (cd .build/warm && shasum -a 256 -c ../../generators/warm/COHORTS.sha256)
 ```
@@ -50,16 +52,23 @@ the resulting prices with the proposed load ceilings.
 For the full tail, run the following after the small-load commands.
 
 ```sh
-python3 -B generators/Uniform2754WarmStreams.py .build/warm
 python3 -B generators/Uniform2754WarmCohorts.py --tail .build/warm
 python3 -B generators/Uniform2754WarmSmall.py --tail .build/warm
-(cd .build/warm && shasum -a 256 -c ../../generators/warm/STREAMS.sha256 ../../generators/warm/TAIL.sha256)
+(cd .build/warm && shasum -a 256 -c ../../generators/warm/TAIL.sha256)
 ```
 
-WarmStreams checks the three threshold pairs against all twelve existing
-stream setups from load 8 to load 19 before emitting loads 20–28. Each
-new stream computes its own intermediate debt lists. The six stages
-use the same list comparisons as the existing load 19 proof.
+WarmStreams checks the three threshold pairs at load 8 against the
+tracked setup and generates the streams for loads 9–28. Generate the
+streams before checking any of these loads, including the smaller ones.
+The four shared books check the two evaluations of each debt row at
+1 and 2^1024. The first stage uses its width-specific book and the
+later stages share Book16B7.
+
+Each of the six stages checks the proposed fee table against packed
+diagonal samples. It sums the two arms of the clipped fee words to
+verify gross amounts, then checks all debt entries against the two
+packed projections. The last module exports the original state and
+debt equalities. Load 8 keeps its original direct verification.
 
 The tail command uses the shared mask fee for loads 12–28. It reads the
 ceilings from `proposal` in `src/Uniform2754ChainWarmProofWarmTail.lean`.

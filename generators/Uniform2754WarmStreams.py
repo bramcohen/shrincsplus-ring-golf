@@ -1,8 +1,8 @@
-"""Generate six checked stream steps at each of three widths for loads 20–28.
+"""Generate six checked stream steps at each of three widths for loads 9–28.
 
 Recover the common width scale from the checked load-eight basis, then
 use the pooled weights to set the same integer retention thresholds as
-the existing load 8–19 streams. Lean calculates and verifies each debt.
+the tracked load 8 streams. Lean calculates and verifies each debt.
 """
 
 import argparse
@@ -43,12 +43,12 @@ def setup():
             u = 16 << i
             w = rate * int(unit) * bank[q] / bank[8]
             e, t = ceil(10000 * u**q / w), ceil(10000 * 2**192 / w)
-            if q < 20:
+            if q == 8:
                 source = (ROOT / "src" / f"{p}Stream{u}Q{q}S0.lean").read_text()
                 if f"⟨{u},{q},{e},{t}," not in source:
                     raise ValueError(f"setup mismatch at load {q}, width {u}")
             spec.append((u, e, t))
-        if q >= 20:
+        if q >= 9:
             yield q, spec
 
 
@@ -62,13 +62,13 @@ def vec(xs):
     return "[" + ",".join(map(str, xs)) + "]"
 
 
-def checkRows(stage, q, n, step):
+def checkRows(stage, q, n, step, old):
     if not step:
         return "by decide +kernel"
     step = min(step, q + 1)
     blocks = [vec(list(range(k, min(q + 1, k + step)))) for k in range(0, q + 1, step)]
     pieces = [
-        f"theorem check{n}L{i} : List.all {block} (part s {n} w{n} cached{n}) = true := by decide +kernel"
+        f"theorem check{n}L{i} : List.all {block} (quickPart s {n} w{n} cached{n} {old}) = true := by decide +kernel"
         for i, block in enumerate(blocks)
     ]
     stage.extend(pieces)
@@ -81,79 +81,95 @@ def checkRows(stage, q, n, step):
     )
 
 
-def confirm(tag, argument, ref, q, step):
-    xs = list(range(q + 1))
-    h = f"theorem {tag} : (List.range (s.q+1)).map ({argument}) = {ref} := by"
-    if step <= 0 or step >= q + 1:
-        return h + " decide +kernel"
-    fragments = [xs[i : i + step] for i in range(0, q + 1, step)]
-    lemmas = []
-    pieces = []
-    for j, fragment in enumerate(fragments):
-        label = f"{tag}Block{j}"
-        a = fragment[0]
-        args = f"({argument})"
-        lemmas.append(
-            f"theorem {label} : List.map {args} {vec(fragment)} = ({ref}.drop {a}).take {len(fragment)} := by decide +kernel"
+def book(u, b):
+    label = f"Book{u}B{b}"
+    a = [
+        "import Uniform2754ChainWarmProofTraceBulkProposal",
+        f"namespace WarmCore.Intake.Light.Bulk.{label}",
+        "set_option maxHeartbeats 50000000",
+        "set_option exponentiation.threshold 65536",
+        "set_option maxRecDepth 32000",
+        f"def data : Book := warmBook% {u} {b}",
+    ]
+    blocks = [list(range(k, min(29, k + 3))) for k in range(0, 29, 3)]
+    check = f"tierOK Cube{u}B{b}.data data"
+    for i, block in enumerate(blocks):
+        a.append(
+            f"private theorem tier{i} : List.all {block} ({check}) = true := by decide +kernel"
         )
-        pieces.append(label)
-    return "\n".join(
-        lemmas
-        + [
-            h,
-            "  rw [show List.range (s.q+1) = ("
-            + " ++ ".join(map(vec, fragments))
-            + ") by decide +kernel]",
-            "  simp only [List.map_append," + ",".join(pieces) + "]",
-            "  decide +kernel",
-        ]
-    )
+    a += [
+        f"theorem ready : Ready Cube{u}B{b}.data data := by",
+        "  unfold Ready",
+        "  rw [show List.range 29 = ("
+        + " ++ ".join(map(str, blocks))
+        + ") by decide +kernel]",
+        "  simp only [List.all_append,"
+        + ",".join(f"tier{i}" for i in range(len(blocks)))
+        + ",Bool.and_self]",
+        "#print axioms ready",
+        f"end WarmCore.Intake.Light.Bulk.{label}",
+    ]
+    return "\n".join(a) + "\n"
 
 
 def generate(q, u, e, t):
-    step, debt, count = 1, 2, 6
     label = f"Stream{u}Q{q}"
-    base = "StreamFast"
-    for n in range(count):
-        stage = [f"""import Uniform2754WarmNumerals
-import {p}{base}
-import {p}StreamDebt
-namespace WarmCore.Intake.Light.Stream.{label}
+    for n in range(6):
+        book = f"Book{u}B1" if n == 0 else "Book16B7"
+        base = "" if n == 0 else f"import {p}{label}S{n-1}\n"
+        stage = [f"""import {p}Bulk
+import {p}BulkRoot
+import {p}BulkGross
+import {p}Bulk{book}
+{base}namespace WarmCore.Intake.Light.Stream.{label}
 set_option maxHeartbeats 300000000
 set_option maxRecDepth 35000
 set_option exponentiation.threshold 65536
 """]
         if n == 0:
-            stage += [
+            stage.append(
                 f"""def s : Setup := ⟨{u},{q},{e},{t},Cube{u}B1.data,Cube16B7.data⟩
 def w0 := s.state 0
-def wild0 := (warmArray% {q+1} (s.old 0)).toList
+def wild0 := warmSpent% {q+1} (s.old 0)
 def d0 := cache (s.old 0) s.q wild0
-theorem h0 : Saved s 0 w0 d0 := initial (by decide +kernel)"""
-            ]
+theorem h0 : Saved s 0 w0 d0 := initial (by decide +kernel)
+def kept0 := warmSpent% {q+1} (Bulk.rootGross s)
+theorem fineAt0 : (List.range (s.q+1)).map (gross (eligible w0) s.q) = kept0 := by
+  unfold w0
+  rw [Bulk.rootGross_eq]
+  decide +kernel"""
+            )
         prev = "dummy" if n == 0 else f"cached{n-1}"
-        stage += [f"""def cached{n} : Bank := warmStage {u} {q} {e} {t} {n} {prev}
+        stage.append(f"""def cached{n} : Bank := warmStage {u} {q} {e} {t} {n} {prev}
 def r{n} := patch s.q (s.rank {n} w{n}) cached{n}
 def w{n+1} := clip s.late r{n}
-def kept{n} := (warmArray% {q+1} (gross (eligible w{n}) s.q)).toList
-def low{n} := (warmArray% {q+1} (gross (reject w{n+1} r{n}) s.q)).toList
+def kept{n+1} := warmGross% {q} {t} 0 cached{n}
+def low{n} := warmGross% {q} {t} 1 cached{n}
+def invoice{n} := Bulk.bill s {n} Bulk.{book}.data d{n} kept{n} low{n}
+def wild{n+1} := warmSpent% {q+1} invoice{n}
 def bill{n} := pin s {n} w{n} r{n} d{n} kept{n} low{n}
-def wild{n+1} := (warmArray% {q+1} bill{n}).toList
 def d{n+1} := cache bill{n} s.q wild{n+1}
-"""]
-        proof = checkRows(stage, q, n, step)
-        stage += [
-            f"theorem rows{n} : (List.range (s.q+1)).all (part s {n} w{n} cached{n}) = true := {proof}"
-        ]
-        stage += [
-            confirm(f"fineAt{n}", f"gross (eligible w{n}) s.q", f"kept{n}", q, debt),
-            confirm(f"lowAt{n}", f"gross (reject w{n+1} r{n}) s.q", f"low{n}", q, debt),
-            confirm(f"billAt{n}", f"bill{n}", f"wild{n+1}", q, debt),
-        ]
-        stage += [f"""theorem h{n+1} : Saved s {n+1} w{n+1} d{n+1} :=
-  pinned (advance h{n} (by decide) rows{n}) fineAt{n} lowAt{n} billAt{n}
+""")
+        old = "cached0" if n == 0 else f"r{n-1}"
+        link = "Or.inl rfl" if n == 0 else "Or.inr rfl"
+        proof = checkRows(stage, q, n, 3 if q <= 21 else 2, old)
+        stage.append(
+            f"""theorem rows{n} : (List.range (s.q+1)).all (quickPart s {n} w{n} cached{n} {old}) = true := {proof}
+theorem grossAt{n} : Bulk.compareGross s.q s.late r{n} kept{n+1} low{n} = true := by decide +kernel
+theorem fineAt{n+1} : (List.range (s.q+1)).map (gross (eligible w{n+1}) s.q) = kept{n+1} :=
+  (Bulk.gross_ok grossAt{n}).1
+theorem lowAt{n} : (List.range (s.q+1)).map (gross (reject w{n+1} r{n}) s.q) = low{n} :=
+  (Bulk.gross_ok grossAt{n}).2
+theorem billAt{n} : (List.range (s.q+1)).map bill{n} = wild{n+1} := by
+  have check : Bulk.checks s {n} Bulk.{book}.data d{n} kept{n} = true := by decide +kernel
+  apply (Bulk.bills (s := s) (n := {n}) (T := Bulk.{book}.data) (debt := d{n})
+    (fine := kept{n}) (closed := low{n}) Bulk.{book}.ready check w{n} r{n}).trans
+  decide +kernel
+theorem h{n+1} : Saved s {n+1} w{n+1} d{n+1} :=
+  pinned (quick_advance (old := {old}) h{n} (by decide) ({link}) rows{n}) fineAt{n} lowAt{n} billAt{n}
 #print axioms h{n+1}
-"""]
+"""
+        )
         base = label + "S" + str(n)
         save(base, "\n".join(stage))
     save(
@@ -162,7 +178,13 @@ def d{n+1} := cache bill{n} s.q wild{n+1}
 namespace WarmCore.Intake.Light.Stream.{label}
 set_option maxHeartbeats 300000000
 set_option maxRecDepth 35000
+def fine := kept6
 def wild := wild6
+theorem allStages : (List.range 6).all s.test = true :=
+  List.all_eq_true.mpr (fun i hi => h6.passed i (List.mem_range.mp hi))
+theorem paid : (List.range {q+1}).map (gross (eligible (s.state 6)) {q}) = fine := by
+  rw [← h6.seen]
+  exact fineAt6
 theorem lost : (List.range {q+1}).map (s.old 6) = wild := by
   rw [← h6.costs]
   decide +kernel
@@ -209,7 +231,10 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path)
     out = parser.parse_args().out
     out.mkdir(exist_ok=True, parents=True)
+    for u, b in [(16, 1), (32, 1), (64, 1), (16, 7)]:
+        save(f"BulkBook{u}B{b}", book(u, b))
     for q, spec in setup():
         for u, e, t in spec:
             generate(q, u, e, t)
-        frame(q, spec)
+        if q >= 20:
+            frame(q, spec)

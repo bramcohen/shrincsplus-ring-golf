@@ -1,4 +1,4 @@
-import Uniform2754ChainWarmProofTraceBulkAge
+import Uniform2754ChainWarmProofTraceBulkWindow
 import Uniform2754ChainWarmProofTraceBulkMat
 namespace WarmCore.Intake.Light.Stream
 open Token
@@ -31,17 +31,18 @@ def checkBound (A : Cube) (l g G : Nat) :=
   Bulk.atIndex l fun l => Bulk.atIndex g fun g => Bulk.atIndex G fun G =>
     Bulk.safe A l g G
 
-def quick (s : Setup) (n : Nat) (w : Occupancy) (cached : Bank) (l i g F G : Nat) :=
+def quick (s : Setup) (n : Nat) (w : Occupancy) (cached old : Bank) (l i g F G : Nat) :=
   if gone n i g || decide (9<l ∨ g<G) then cell s n w cached l i g F G else
   let a := (Setup.age s.u n).1
   let b := (Setup.age s.u n).2
-  let V := validSamples (shortSample w n s.q a b)
-  decide (0 < n ∧ s.q ≤ 28 ∧ a ≤ 2048 ∧ b ≤ 2048) &&
+  let V := validSamples (together s n w old a b)
+  (decide (0 < n ∧ s.q ≤ 28 ∧ a ≤ 2048 ∧ b ≤ 2048) ||
+    decide (Sparse.fold w s.q a b 1 l i g F G < large)) &&
     cheap V (l+g) i F && checkBound (bounds (s.stage n)) l g G &&
       (Packet.fee l (Bulk.quote V (pairs (s.stage n)) l i g F G) == cached l i g F G)
 
-theorem quick_ok {s : Setup} {n : Nat} {w : Occupancy} {cached : Bank} {l i g F G : Nat}
-    (hw : w = s.state n) (h : quick s n w cached l i g F G = true) : cell s n w cached l i g F G = true := by
+theorem quick_ok {s : Setup} {n : Nat} {w : Occupancy} {cached old : Bank} {l i g F G : Nat}
+    (hw : w = s.state n) (ho : n = 0 ∨ w = clip s.late old) (h : quick s n w cached old l i g F G = true) : cell s n w cached l i g F G = true := by
   unfold quick at h
   split at h
   · exact h
@@ -49,24 +50,25 @@ theorem quick_ok {s : Setup} {n : Nat} {w : Occupancy} {cached : Bank} {l i g F 
     simp only [Bool.or_eq_true,decide_eq_true_eq,not_or] at e
     simp only [Bool.and_eq_true,cheap,checkBound,Bulk.atIndex_eq] at h
     have hl : l ≤ 9 := by omega
-    rw [shortSample_eq s n _ _ w hw (of_decide_eq_true h.1.1.1).1] at h
+    rw [together_eq _ _ _ _ _ _ ho,shortSample_eq s n _ _ w hw] at h
     have bound := Bulk.enough _ _ l i g F G hl h.1.1.2 h.1.2
     have hg : G ≤ g := by omega
     rw [Bulk.quote_eq _ _ l i g F G hl h.1.1.2,valid_entries _ _ _ _ _ _ hg] at h
     rw [valid_entries _ _ _ _ _ _ hg] at bound
-    simp only [cell,if_neg e.1,h.1.1.1,Bool.true_or,Bool.true_and,Sparse.dot_eq,
+    simp only [cell,if_neg e.1,h.1.1.1,Bool.true_and,Sparse.dot_eq,
       decide_eq_true bound,h.2,Bool.or_true]
 
 /-- Check all rows with the same l+g together so the kernel shares the packed word. -/
-def quickPart (s : Setup) (n : Nat) (w : Occupancy) (cached : Bank) (r : Nat) :=
+def quickPart (s : Setup) (n : Nat) (w : Occupancy) (cached old : Bank) (r : Nat) :=
   (List.range (s.q-r+1)).all fun i =>
     (List.range (min i 1+1)).all fun F =>
       (List.range (r+1)).all fun l =>
-        (List.range (min (r-l) 1+1)).all fun G => quick s n w cached l i (r-l) F G
+        (List.range (min (r-l) 1+1)).all fun G => quick s n w cached old l i (r-l) F G
 
-theorem quick_advance {s : Setup} {n : Nat} {w : Occupancy} {debt : Nat → Nat} {cached : Bank}
+theorem quick_advance {s : Setup} {n : Nat} {w : Occupancy} {debt : Nat → Nat} {cached old : Bank}
     (h : Saved s n w debt) (hq : 9 ≤ s.q)
-    (ok : (List.range (s.q+1)).all (quickPart s n w cached) = true) :
+    (ho : n = 0 ∨ w = clip s.late old)
+    (ok : (List.range (s.q+1)).all (quickPart s n w cached old) = true) :
     let r := patch s.q (s.rank n w) cached
     Saved s (n+1) (clip s.late r) (nextLoss s n w r debt) := by
   apply advance h hq
@@ -74,7 +76,7 @@ theorem quick_advance {s : Setup} {n : Nat} {w : Occupancy} {debt : Nat → Nat}
   intro l hl i hi g hg F hF G hG
   have z := ok (l+g) (by omega) i (by omega) F hF l (by omega) G (by omega)
   rw [Nat.add_sub_cancel_left] at z
-  exact quick_ok h.seen z
+  exact quick_ok h.seen ho z
 
 #print axioms quick_advance
 end WarmCore.Intake.Light.Stream
