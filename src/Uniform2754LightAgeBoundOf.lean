@@ -11,7 +11,8 @@ namespace WarmCore.Intake.Light.Stream
 theorem ageBound_of (s : Setup) (hq : s.q ≤ 28)
     (hab : (Setup.age s.u 1).1 + (Setup.age s.u 1).2 ≤ 4096) : AgeBound s := by
   intro l i g F
-  have h := age_guard_lt s 0 (Setup.age s.u 1).1 (Setup.age s.u 1).2 l i g F 0 hq hab
+  have h : foldAge (s.state 1) s.q (Setup.age s.u 1).1 (Setup.age s.u 1).2 1 l i g F 0 < large :=
+    age_guard_lt s 0 (Setup.age s.u 1).1 (Setup.age s.u 1).2 l i g F 0 hq hab
   have e := foldAge_state_one s (Setup.age s.u 1).1 (Setup.age s.u 1).2 1 l i g F 0
   rw [e] at h
   exact h
