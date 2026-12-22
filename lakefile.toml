@@ -10885,6 +10885,7 @@ globs = [
   "Uniform2754LightUpperTransition",
   "Uniform2754LightVDenPos",
   "Uniform2754LightWalkFees",
+  "Uniform2754LightWarmCuts",
   "Uniform2754LightWarmPlan",
   "Uniform2754LightWarmTerminal",
   "Uniform2754LightWeightKey",
