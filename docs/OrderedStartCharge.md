@@ -109,3 +109,13 @@ the sparse bound, so the resulting mass can be below one.
 price indexed by relative positions. The remaining inputs include
 the fixed-site histories, the event decomposition and a uniform bound
 on the price sum for each active set of the same size.
+
+## Stopped carrier
+
+`Start.Carrier.bound` uses the ordered transfer for every m < 8 and
+j < 26 in the active load range. The score requires the carrier test
+and the routed seam. On survival it also requires the physical suffix
+with the original ticket recovered from the pair. The recovery proof
+leaves the other owners unchanged. `Start.Carrier.triple` eliminates
+floors above one and reduces the remaining triple cost to that score.
+This module imports W4's `Uniform2754CompleteRouted`.
