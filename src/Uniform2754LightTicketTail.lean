@@ -33,7 +33,8 @@ theorem ticket_low (M : Bank) (p : Nat → Nat → Nat) (k n e g d : Nat)
   rw [sumTo, vanish _ (k+n) ?_, Nat.zero_add]
   · by_cases group : min (k+n) 2 = g
     · by_cases zero : d = 0 <;>
-        simp [hit, Bool.toNat, group, zero, ticket_slot, ticketTail, Nat.add_mul]
+        simp [hit, Bool.toNat, group, zero, ticket_slot, ticketTail, Nat.add_mul,
+          show ¬ (3 : Fin 4).val < 2 by decide]
     · simp [hit, Bool.toNat, group]
   · intro s hs
     have ne : s ≠ k+n := by omega
