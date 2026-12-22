@@ -10595,6 +10595,7 @@ globs = [
   "Uniform2754LightFitCapMono",
   "Uniform2754LightFitInitialRow",
   "Uniform2754LightFitPositive",
+  "Uniform2754LightFitRootParts",
   "Uniform2754LightFitRootPrefix",
   "Uniform2754LightFitStripRow",
   "Uniform2754LightFitStripSum",
