@@ -17,6 +17,17 @@ from build import header_imports
 PREFIX = 'Uniform2754IncompleteD1'
 BUNDLE = 'Uniform2754D1Bundle'
 
+# Load the canonical equation lemmas before the first bundle that rewrites
+# the corresponding definitions. Otherwise Lean can generate duplicate
+# declarations when independent branches meet in a later import.
+PREFIX_IMPORTS = {
+    'Ranks': ('Count',),
+    'Draws': ('Old', 'Reset'),
+    'Moves': ('Accrue', 'Flags'),
+    'Replay': ('RationalForward',),
+    'Turn': ('Extra',),
+}
+
 # Each line takes the as-yet unassigned dependencies of the listed roots.
 # Keep numerical checks apart from the physical proof and its larger imports.
 LIGHT = """
@@ -130,7 +141,9 @@ def generate(out, sources):
     dest.mkdir(parents=True, exist_ok=True)
     closure = {}
     for name, members in groups.items():
-        needed, parts = set(), []
+        needed = {'Uniform2754LatePrefix' + x
+                  for x in PREFIX_IMPORTS.get(name[len(BUNDLE):], ())}
+        parts = []
         for n in members:
             text = sources[n]
             imports = re.findall(r'^import (\S+) *$', text, re.M)
