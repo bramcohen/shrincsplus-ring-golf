@@ -13,7 +13,8 @@ def lateOccupancy (s : Setup) : Nat → Occupancy
 theorem lateOccupancy_eq (s : Setup) (j : Nat) (h3 : 3 ≤ j) (h5 : j ≤ 5) : lateOccupancy s j = s.state j := by
   have h : j = 3 ∨ j = 4 ∨ j = 5 := by omega
   rcases h with rfl | rfl | rfl
-  · rw [lateOccupancy, thirdZero_eq, thirdSlots_eq]
+  · show thirdZero s = s.state 3
+    rw [thirdZero_eq, thirdSlots_eq]
   · exact fourthSlots_eq s
   · exact fifthSlots_eq s
 
