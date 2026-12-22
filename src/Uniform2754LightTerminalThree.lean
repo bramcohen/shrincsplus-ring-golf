@@ -78,6 +78,44 @@ theorem terminalSource_three_explicit : TerminalSource 3 Lthree :=
 #print axioms seedCap_le_Lthree
 #print axioms terminalSource_three_explicit
 
+theorem pow_mix (a m : ℕ) (hm : m ≤ 3) (ha : S ≤ a) : S^3 ≤ a^m * S^(3-m) := by
+  calc S^3 = S^m * S^(3-m) := by rw [← pow_add]; congr 1; omega
+    _ ≤ a^m * S^(3-m) := Nat.mul_le_mul_right _ (Nat.pow_le_pow_left ha m)
+
+theorem Lthree_le (h : Bool) (w : Window) : Lthree h w ≤ 4 * 3999 * 2^144 / 10^14 + 1 := by
+  by_cases hh : h = true
+  · simp [Lthree, hh]
+  · simp only [Lthree, hh, Bool.false_eq_true, ↓reduceIte]
+    unfold Lcap
+    split_ifs
+    · exact Nat.add_le_add_right (Nat.div_le_div_left (by norm_num) (by norm_num)) 1
+    · exact le_rfl
+    · exact Nat.zero_le _
+
+/-- A constant menu of  entries pays every terminal limit at load three. -/
+theorem terminalPrice_three : TerminalPrice 3 (fun _ _ => 2^127) Lthree := by
+  intro h w hw
+  have hm : w.k + w.x + w.y + w.z ≤ 3 := hw.1
+  have hP : S^3 * 2^127 ≤ P 3 (fun _ _ => 2^127) h true w := by
+    have mix := pow_mix (2^127) (w.k + w.x + w.y + w.z) hm (by unfold S; norm_num)
+    have e2 : 3 - w.k - w.x - w.y - w.z = 3 - (w.k + w.x + w.y + w.z) := by omega
+    unfold P
+    dsimp only
+    rw [e2]
+    calc S^3 * 2^127 ≤ ((2^127)^(w.k + w.x + w.y + w.z) * S^(3 - (w.k + w.x + w.y + w.z))) * 2^127 :=
+          Nat.mul_le_mul_right _ mix
+      _ = 2^127 * (2^127)^w.k * (2^127)^w.x * (2^127)^w.y * (2^127)^w.z *
+            S^(3 - (w.k + w.x + w.y + w.z)) := by ring
+  calc Lthree h w * H 3 = Lthree h w * 2^164 * S^3 := by unfold H; ring
+    _ ≤ (4 * 3999 * 2^144 / 10^14 + 1) * 2^164 * S^3 := by
+          apply Nat.mul_le_mul_right; apply Nat.mul_le_mul_right; exact Lthree_le h w
+    _ ≤ (4000 * 2^144 * 2^127) * S^3 := by
+          apply Nat.mul_le_mul_right; norm_num
+    _ = 4000 * 2^144 * (S^3 * 2^127) := by ring
+    _ ≤ 4000 * 2^144 * P 3 (fun _ _ => 2^127) h true w := Nat.mul_le_mul_left _ hP
+
+#print axioms terminalPrice_three
+
 #print axioms charge_three_le
 #print axioms terminalSource_three
 end Sources
