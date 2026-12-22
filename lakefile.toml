@@ -9642,6 +9642,8 @@ globs = [
   "Uniform2754LateProductRateFold",
   "Uniform2754LateProductRateFoldEq",
   "Uniform2754LateProductRateFoldRead",
+  "Uniform2754LateProductRateIdentity",
+  "Uniform2754LateProductRateSound",
   "Uniform2754LateProductRateSpec",
   "Uniform2754LateProductRateTest",
   "Uniform2754LateProductRaw",
