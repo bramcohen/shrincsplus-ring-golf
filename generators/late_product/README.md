@@ -33,3 +33,13 @@ values of c. The generated Uniform2754LateProductRows modules import
 Uniform2754LateProductRateWords and the Lean setup and cost definitions.
 Their proofs check all k from zero through the degree using kernel reduction.
 The aggregate exports Fast.allRows. The proof of rate adequacy is separate.
+
+## Fixed matrix identity
+
+Run `python3 -B generators/late_product/identity.py` from the checkout root.
+The script enumerates the five non-top branches and the single top case
+of Fast.cache, using the ranges in the script. It generates one Lean module
+per early degree, a top check and their aggregate. Each test compares the
+two outgoing flags and all permitted late degrees directly with the literals
+in Uniform2754LateProductRateCacheData. Uniform2754LateProductRateSound
+connects these checks to the original matrix at radix 2^544.
