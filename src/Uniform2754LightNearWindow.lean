@@ -16,7 +16,7 @@ def nearWindow (w : Window) : Window := ⟨w.k, w.x, 0, 0, w.tx, 0, 0⟩
 theorem choices_nearWindow (n : ℕ) (d : Fin 4) (w : Window) (E L : ℕ) :
     WideFinal.choices n d w E L WideFinal.near = WideFinal.choices n 0 (nearWindow w) E L WideFinal.near := by
   ext f
-  simp [WideFinal.choices, billFlag, legalFlag, WideFinal.near, nearWindow] <;> rfl
+  simp [WideFinal.choices, billFlag, legalFlag, WideFinal.near, nearWindow] <;> intros <;> rfl
 
 theorem hotRows_nearWindow (n : ℕ) (d : Fin 4) (w : Window) (E L : ℕ) :
     hotRows n d w E L = hotRows n 0 (nearWindow w) E L := by
