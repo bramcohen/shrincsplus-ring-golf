@@ -6272,6 +6272,8 @@ globs = [
   "Uniform2754CompleteSuffixBins",
   "Uniform2754CompleteSuffixCount",
   "Uniform2754CompleteSum",
+  "Uniform2754CompleteTerminalBook",
+  "Uniform2754CompleteTerminalGrid",
   "Uniform2754CompleteTransfer",
   "Uniform2754CompleteTrial",
   "Uniform2754DeltaReturn",
