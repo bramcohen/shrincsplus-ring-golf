@@ -3,7 +3,7 @@ import Uniform2754LightBarePassCap
 
 /-! UNTESTED. `barePrefix` through the sparse pass ceiling on the true retained indices; the nonfinal wild suffix obligation is discharged from these sparse bounds. -/
 namespace Uniform2754.LightPriceDigits
-open Uniform2754.LightCost Uniform2754.LightCountBill WarmCore.Intake.Light
+open Uniform2754.LightCost Uniform2754.LightCountBill
 
 /-- UNTESTED. `barePrefix <= cap` from sparse entry ceilings `g y a c n` at the exact `n` range and selected lane of each active `y, a, c`, whose weighted totals
 are below `ceil y a c`, and a cap on the retained total. -/

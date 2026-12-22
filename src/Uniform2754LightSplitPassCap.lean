@@ -3,7 +3,7 @@ import Uniform2754LightSplitPrefix
 
 /-! UNTESTED. `splitPrefix` for the nonfinal stages bounded through the active `splitPass` terms by the retained sum of ceilings. -/
 namespace Uniform2754.LightPriceDigits
-open Uniform2754.LightCost Uniform2754.LightCountBill WarmCore.Intake.Light
+open Uniform2754.LightCost Uniform2754.LightCountBill
 
 /-- UNTESTED. `splitPrefix <= cap` from per-coordinate `splitPass` ceilings on the active `y, a, c` and a cap on their retained sum. -/
 theorem splitPrefix_le_cap (D R q k x : Nat) (ordinary : Labels) (wild : Nat) (T : Counts)

@@ -3,7 +3,7 @@ import Uniform2754LightWildPrefix
 
 /-! UNTESTED. `barePrefix` bounded by the retained sum of local `splitPass` ceilings on the true active indices, for the bare stages below seven. -/
 namespace Uniform2754.LightPriceDigits
-open Uniform2754.LightCost Uniform2754.LightCountBill WarmCore.Intake.Light
+open Uniform2754.LightCost Uniform2754.LightCountBill
 
 /-- UNTESTED. `barePrefix <= cap` from per-coordinate `splitPass` ceilings on the active `y, a, c` and a cap on their retained sum. -/
 theorem barePrefix_le_cap (D R q k x : Nat) (T : Counts) (p : Nat → Nat → Nat) (K : Lanes)

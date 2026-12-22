@@ -3,7 +3,7 @@ import Uniform2754LightSplitPassCap
 
 /-! UNTESTED. The analogous active-entry bound for `splitPrefix` reading pooled counts, consumed by the nonfinal trace prefix; only ordinary labels enter the prefix. -/
 namespace Uniform2754.LightPriceDigits
-open Uniform2754.LightCost Uniform2754.LightCountBill WarmCore.Intake.Light
+open Uniform2754.LightCost Uniform2754.LightCountBill
 
 /-- UNTESTED. `splitPrefix <= cap` from sparse entry ceilings `g y a c n` at the exact `n` range and selected lane of each active `y, a, c`, whose weighted totals
 are below `ceil y a c`, and a cap on the retained total. -/

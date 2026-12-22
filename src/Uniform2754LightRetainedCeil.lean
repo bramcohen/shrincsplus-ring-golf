@@ -4,7 +4,7 @@ import Uniform2754LightFitStripSum
 /-! UNTESTED. The bounded inequality counterpart of the `retainedSum` congruence: per-coordinate ceilings on the actual `y, a, c` ranges bound the
 retained sum, from `sumTo_le_sumTo`; for positive stage strip costs. -/
 namespace Uniform2754.LightPriceDigits
-open Uniform2754.LightCost Uniform2754.LightCountBill WarmCore.Intake.Light
+open Uniform2754.LightCost Uniform2754.LightCountBill
 
 /-- UNTESTED. `retainedSum` is monotone in its summand on the retained ranges. -/
 theorem retainedSum_le (q k x : Nat) (v w : Nat → Nat → Nat → Nat)
