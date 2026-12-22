@@ -9,7 +9,7 @@ theorem sumScale (r : Nat) (f g : Nat → Nat) (m : Nat)
     (eq : ∀ j, f j = r * g j) : sumTo f m = r * sumTo g m := by
   induction m with
   | zero => simp [sumTo]
-  | succ m ih => rw [sumTo, sumTo g, ih, eq m, Nat.mul_add]
+  | succ m ih => simp only [sumTo, ih, eq m, Nat.mul_add]
 
 private theorem skipLeft (a b : Nat) : (if a = 0 then 0 else a*b) = a*b := by
   by_cases h : a = 0 <;> simp [h]
