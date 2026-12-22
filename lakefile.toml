@@ -10940,6 +10940,7 @@ globs = [
   "Uniform2754LightRecordPrice",
   "Uniform2754LightRecordSubtotal",
   "Uniform2754LightRecordTotal",
+  "Uniform2754LightReduceFirstRows",
   "Uniform2754LightResumeMenu",
   "Uniform2754LightRetainedBudget",
   "Uniform2754LightRootBank",
