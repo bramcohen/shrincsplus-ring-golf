@@ -1035,6 +1035,8 @@ sum of rewards over all modes for any price and continuation.
 
 [D1SevenKernel](../src/Uniform2754IncompleteD1SevenKernel.lean) calculates a numerator from the incoming marks and the additional count requested, independently of the starting count. [D1YoungReward](../src/Uniform2754IncompleteD1YoungReward.lean) proves the identity for one move and [D1YoungStep](../src/Uniform2754IncompleteD1YoungStep.lean) sums over the retained marks and anonymous survivors. [D1SevenTail](../src/Uniform2754IncompleteD1SevenTail.lean) proves that the three dates starting at five have value equal to this numerator times the ordered draw factor divided by 2^346 for the matching terminal class, and zero otherwise.
 
+[D1SevenLimit](../src/Uniform2754IncompleteD1SevenLimit.lean) proves that at most four further lanes can be drawn. [D1SevenBook](../src/Uniform2754IncompleteD1SevenBook.lean) specifies five coefficients per center for the idle and waiting states and a further five for marked centers of size at most three. [D1SevenRatio](../src/Uniform2754IncompleteD1SevenRatio.lean) cancels the ordered draw factor against the incoming factorial, leaving a single factorial for the requested final count.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
