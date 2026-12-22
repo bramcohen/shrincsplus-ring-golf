@@ -17,7 +17,8 @@ window with no cold budget. Only one cold mirror needs certification. -/
 theorem coldRows_two_from_zero (q : ℕ) (z : Window) (E L a j : ℕ) :
     coldRows q 2 z E L a j = coldRows q 0 (zeroCold z) E L a j := by
   rw [coldRows_zeroCold q 2 (by decide)]
-  simp only [coldRows, WideFinal.choices, billFlag, upperProfile, zeroCold, ite_self]
+  simp only [coldRows, WideFinal.choices, billFlag, upperProfile, zeroCold, ite_self] <;>
+    simp [show ((2 : Fin 4) : ℕ) = 2 from rfl, show ((0 : Fin 4) : ℕ) = 0 from rfl]
 
 #print axioms coldRows_two_from_zero
 
