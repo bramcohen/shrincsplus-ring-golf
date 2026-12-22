@@ -1,0 +1,24 @@
+import Uniform2754ChainOrderedProofNativeKeySet28
+import Uniform2754ChainOrderedProofNativeCombinedQ28C2B9Columns
+import Uniform2754ChainOrderedProofNativeLines28
+import Uniform2754ChainOrderedProofNativeRolling
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Memo.FramesQ28T39BP
+open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
+open scoped Classical
+noncomputable section
+set_option exponentiation.threshold 20000000
+set_option maxRecDepth 40000
+set_option maxHeartbeats 300000000
+set_option Elab.async false
+def S := Contract.rollSheet columns 3 9 2 16 Lines28.X Lines28.table
+theorem checked (u : ℕ) : S = Census.selectedSheet 3 38 9 2 u 28 := by
+  rw [S,Contract.rollSheetEq columns 3 9 2 16 (by decide) Lines28.ok Lines28.tableOK,Contract.width 3 38 9 2 16 u 28 (by decide)]
+def keptBatches : List (Frame (fineCheck S)) := fine28x9 S 1
+def otherBatches : List (Frame (poolCheck S)) := pool28x9 S
+def kept := concat keptBatches
+def other := concat otherBatches
+def row : Sparse.Index.TerminalRow 28 38 :=
+  Sparse.Index.TerminalRow.ofBatches (S:=S) checked keptBatches otherBatches
+#print axioms row
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Memo.FramesQ28T39BP
