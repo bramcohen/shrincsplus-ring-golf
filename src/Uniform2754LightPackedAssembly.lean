@@ -73,6 +73,10 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
               Flight premise (loads 19 and later): LightFlight (nine late loads, three widths, from W7 allStages) and
               LightStreamFlight (instantiation at q19..q28; with the W7 stream overlay, take late.cuts and
               late.flight). Row caps instead of the pooled ceiling: LightPlanRows BankLoad.PackedPlan.ofRows.
+              late: W6 Late.Rows.weightedLateClosed (Uniform2754ChainLateProofDpWeightedFinal, branch w6-late-assembly)
+              has the exact late type, so packed_route_batchedFit_from_five three later (D1.paid_active bills check)
+              Late.Rows.weightedLateClosed plan deep needs no wrapper; only three, later (W4 Paid), plan and deep
+              remain external.
               Row checks of a plan: LightPlanSix PackedPlan.ofSix (row-cap plan; load three from rows b < 6,
               its neutral stage-six price and neutral bases via LightThreeRows three_checked_of_six, later loads
               by the mirror premise of LightMixedSix mixed_checked_of_six); LightProbeRow bill_le_of_probe moves a
