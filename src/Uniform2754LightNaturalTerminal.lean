@@ -45,6 +45,30 @@ theorem natural_terminal_of_rows (cuts : Thresholds)
     TicketInputs.ceiling_of_rows ((mixedLoads cuts depth base t).inputs t)
       t (rows t) (cap t) (checked t lo) (totals t lo)
 
+/-- Supply the mirror identity once. Only the dedicated load three total
+and one sum of evaluated bills for each later load remain. -/
+theorem natural_terminal_of_mirrors (cuts : Thresholds)
+    (flight : ∀ t : Fin 28, 19 ≤ t.val → Reuse.Check grid cuts t)
+    (base : Fin 28 → Fin 3 → ℕ → Menu) (cap : Fin 28 → ℕ)
+    (mirror : Fin 28 → ℕ → (Fin 3 → ℕ → Menu) → BankLoad)
+    (eq : ∀ t d p, packed t d p = mirror t d p)
+    (depth : Fin 28 → ℕ → ℕ)
+    (three : ((FittedLoad.three (base 2)).inputs 2).total 2 ≤ cap 2 * 10^6)
+    (later : ∀ t : Fin 28, 3 ≤ t.val →
+      ((List.range 24).map fun j =>
+        let M := mirror t (depth t j) (base t)
+        let A := { M with cuts := if t.val ≤ 18 then settingsAt t else cuts }
+        (((A.load t).inputs t).bill t (j/3) (j%3)).2).sum ≤ cap t * 10^6) :
+    dutyPrice (naturalDeck gridUnit) ≤ ((∑ t, cap t : ℕ) : ℚ) / 10^9 := by
+  refine natural_terminal_of_rows cuts flight 0 base
+    (fun t b i => (((mixedLoads cuts 0 base t).inputs t).bill t b i).2)
+    cap (fun _ _ _ _ _ _ => le_rfl) ?_
+  apply mixed_totals_of_mirrors cuts 0 base cap three
+  intro t lo
+  exact ⟨depth t, fun j => mirror t (depth t j) (base t),
+    fun j _ => eq t (depth t j) (base t), later t lo⟩
+
+#print axioms natural_terminal_of_mirrors
 #print axioms natural_terminal_of_caps
 #print axioms natural_terminal_of_rows
 end BankLoad
