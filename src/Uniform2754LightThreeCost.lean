@@ -14,7 +14,7 @@ private theorem freeGroup (g : ℕ) (hg : 2 ≤ g) : groupPrice (Lcap g) = 0 := 
   decide
 
 def threeBill (u b : ℕ) (w : Window) (i j : Bool) (n s : ℕ) (t : Fin 4) :=
-  _root_.Uniform2754.LightCost.sumTo (fun e => incomingWord u b 3 w (lane 3 n e) *
+  _root_.Uniform2754.LightCost.sumTo (fun e => incomingWord u b 3 w (Reuse.lane 3 n e) *
     slicedWord 5 u b w.k e (n-e) s i j false t) (n+1)
 
 def threeRow (u b : ℕ) (w : Window) (i j : Bool) (n s : ℕ) :=
@@ -36,8 +36,14 @@ theorem threeRow_eq (u b : ℕ) (w : Window) (i j : Bool) (n s : ℕ)
   have off : groupPrice (Lcap (groupOf true s)) = 0 :=
     freeGroup _ (by simp [groupOf, Bool.toNat] <;> omega)
   have onTag : groupOf false s = min s 2 := by simp [groupOf, Bool.toNat]
-  simp only [paid, lightBoolSum, off, zero_mul, mul_zero, sum_const_zero, add_zero,
-    onTag, lightFinFour, threeRow, threeBill, lightSumTo_eq, slicedBill, add_mul]
+  have hg (h : Bool) : groupPrice (Lcap (groupOf h s)) =
+      if h then 0 else groupPrice (Lcap (min s 2)) := by
+    cases h
+    · simp [onTag]
+    · simp [off]
+  simp only [paid, hg, lightBoolSum, zero_mul, mul_zero, sum_const_zero, add_zero,
+    lightFinFour, threeRow, threeBill, lightSumTo_eq, slicedBill, add_mul,
+    Bool.false_eq_true, if_false, if_true, ↓reduceIte]
 
 def threeCost (u b : ℕ) (w : Window) (i j : Bool) (n : ℕ) :=
   if w.k+w.x+n ≤ 3 then
