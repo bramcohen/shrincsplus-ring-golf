@@ -9241,6 +9241,8 @@ globs = [
   "Uniform2754OrderedGapDirectedTail",
   "Uniform2754OrderedGapFees",
   "Uniform2754OrderedGapFolded",
+  "Uniform2754OrderedGapForwardBill",
+  "Uniform2754OrderedGapForwardReceipt",
   "Uniform2754OrderedGapGrowth",
   "Uniform2754OrderedGapHistogram",
   "Uniform2754OrderedGapIndex",

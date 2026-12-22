@@ -103,7 +103,9 @@ private theorem binom (p j : ℕ) : PairLite.choose p j = p.choose j := by
   rw [PairLite.choose,RapidRank.fallLite,f,Nat.choose_eq_descFactorial_div_factorial]
 
 theorem late_guard (ny t v : ℕ) : v * ny.choose t ≤ Book.late ny t v * 128^t := by
-  rw [Book.late,Nat.mul_eq,binom]
+  by_cases e : ny < t
+  · simp [Book.late,e,Nat.choose_eq_zero_of_lt e]
+  rw [Book.late,if_neg e,Nat.mul_eq,binom]
   have d : 0 < 128^t := by positivity
   let q := v*ny.choose t
   change q ≤ (q+128^t-1)/128^t*128^t
@@ -123,7 +125,9 @@ theorem late_limit {ny t v : ℕ} (hn : ny ≤ 128) : Book.late ny t v ≤ v := 
   have e : ny.choose t ≤ 128^t := by
     rw [Nat.choose_eq_descFactorial_div_factorial]
     exact (Nat.div_le_self _ _).trans (h t)
-  rw [Book.late,Nat.mul_eq,binom]
+  by_cases bad : ny < t
+  · simp [Book.late,bad]
+  rw [Book.late,if_neg bad,Nat.mul_eq,binom]
   change (v*ny.choose t+128^t-1)/128^t ≤ v
   apply Nat.le_of_lt_succ
   rw [Nat.div_lt_iff_lt_mul d,Nat.succ_mul]

@@ -1,7 +1,8 @@
 import Uniform2754OrderedGapBook
 namespace Alias29.PairLite.Book
 
-def late (ny t v : Nat) := rounded (Nat.mul v (choose ny t)) (128^t)
+def late (ny t v : Nat) :=
+  if ny < t then 0 else rounded (Nat.mul v (choose ny t)) (128^t)
 
 def early (u b k ny : Nat) (i : Bool) (a c p t : Nat) :=
   if min 1 (k+p+t)=a then late ny t (endAt u b c k p t i) else 0
