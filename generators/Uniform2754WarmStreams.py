@@ -279,4 +279,6 @@ if __name__ == "__main__":
         matrix(q)
         streams(q, spec)
         if q >= 20:
+            for width, _, _ in spec:
+                save(f"Stream{width}Q{q}", f"import {p}StreamsQ{q}")
             frame(q, spec)
