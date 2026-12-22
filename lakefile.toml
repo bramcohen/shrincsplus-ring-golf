@@ -9761,6 +9761,7 @@ globs = [
   "Uniform2754LightFourFastDiv",
   "Uniform2754LightFourFastTop",
   "Uniform2754LightFullMatrix",
+  "Uniform2754LightGapPrice",
   "Uniform2754LightGrossFits",
   "Uniform2754LightGroupCoefficient",
   "Uniform2754LightGroupDot",
