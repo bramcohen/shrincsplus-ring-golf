@@ -10634,6 +10634,7 @@ globs = [
   "Uniform2754LightStockStripes",
   "Uniform2754LightStockTests",
   "Uniform2754LightStockTile",
+  "Uniform2754LightStoredMenu",
   "Uniform2754LightStoredPrice",
   "Uniform2754LightStoredTiles",
   "Uniform2754LightStreamFlight",
