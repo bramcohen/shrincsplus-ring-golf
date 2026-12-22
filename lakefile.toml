@@ -10310,6 +10310,7 @@ globs = [
   "Uniform2754LightPointCache",
   "Uniform2754LightPointRow",
   "Uniform2754LightPrefixSum",
+  "Uniform2754LightPriceTiles",
   "Uniform2754LightProbePrefix",
   "Uniform2754LightProbeRow",
   "Uniform2754LightProbeRows",
