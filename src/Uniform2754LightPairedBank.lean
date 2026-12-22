@@ -20,7 +20,18 @@ def pairedSlot (u b e l : Nat) (h : Bool) (r : Nat) : Nat :=
 theorem pairedSlot_eq (u b e l : Nat) (hn : e+l ≤ 5) (h : Bool) (r : Nat) :
     pairedSlot u b e l h r = slotValue u b e l h r := by
   unfold pairedSlot slotValue
-  split_ifs <;> simp only [value, if_pos hn] <;> rfl
+  dsimp only
+  by_cases h0 : r = 0
+  · simp only [if_pos h0, value, if_pos hn] <;> rfl
+  by_cases h1 : r = 1
+  · simp only [if_neg h0, if_pos h1, value, if_pos hn] <;> rfl
+  by_cases h2 : r = 2
+  · simp only [if_neg h0, if_neg h1, if_pos h2, value, if_pos hn] <;> rfl
+  by_cases h3 : r = 3
+  · simp only [if_neg h0, if_neg h1, if_neg h2, if_pos h3, value, if_pos hn] <;> rfl
+  by_cases h4 : r = 4
+  · simp only [if_neg h0, if_neg h1, if_neg h2, if_neg h3, if_pos h4, value, if_pos hn] <;> rfl
+  simp only [if_neg h0, if_neg h1, if_neg h2, if_neg h3, if_neg h4, value, if_pos hn] <;> rfl
 
 def pairedBank (u b : Nat) : Bank := fun e l j =>
   if e+l ≤ 5 then pairedSlot u b e l (decide (6 ≤ j)) (j % 6) else derivedBank u b e l j
