@@ -153,8 +153,7 @@ def load(data, out, tmp, n, terminals):
     deps = []
     for b,group in catalog.prices(terminals,n).items():
         name = f"N{n}Catalog{b}"
-        raw = f"(Billing.combine fun c => Sparse.Index.Final{n}.terminals (stamp {b} c))"
-        emit(out,name,["Terminal",module],name,catalog.tables(group,span,raw))
+        emit(out,name,["Terminal","CatalogScan",module],name,catalog.tables(group,n,b))
         deps.append(name)
     emit(out,f"N{n}Bills",deps,f"N{n}Bills",body)
     for u,b in pages:
