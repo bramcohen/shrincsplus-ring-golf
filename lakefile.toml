@@ -10712,6 +10712,7 @@ globs = [
   "Uniform2754LightTableFee",
   "Uniform2754LightTableWindows",
   "Uniform2754LightTagBlocks",
+  "Uniform2754LightTagCache",
   "Uniform2754LightTagDomain",
   "Uniform2754LightTagPoint",
   "Uniform2754LightTagRange",
