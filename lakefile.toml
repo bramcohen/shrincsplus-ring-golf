@@ -6350,6 +6350,7 @@ globs = [
   "Uniform2754CompleteIdleArchive",
   "Uniform2754CompleteOccupiedPrice",
   "Uniform2754CompleteArchiveCost",
+  "Uniform2754CompleteCylinderAnchor",
   "Uniform2754CompleteTailFiber",
   "Uniform2754CompletePeakFiber",
   "Uniform2754CompleteTailMono",
