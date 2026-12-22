@@ -56,12 +56,29 @@ def mY (h : Bool) (k x a c d : Nat) : Nat :=
 def mX (h : Bool) (k a c d : Nat) : Nat :=
   maxTo (fun x => if a < rangeSize x then mY q D p value h k x a c d else 0) (q+1-k)
 
+/-- Classes `m = 0` and `m = 1` of `min k 2` have the single solution `k = m`, so they read `mX` there directly (guard
+`m <= q`); only class 2 maximizes over `k`. -/
 def mK (h : Bool) (m a c d : Nat) : Nat :=
-  maxTo (fun k => if min k 2 = m then mX q D p value h k a c d else 0) (q+1)
+  if m < 2 then (if m ≤ q then mX q D p value h m a c d else 0)
+  else maxTo (fun k => if min k 2 = m then mX q D p value h k a c d else 0) (q+1)
 
 /-- The computed tag row of the last stage: decode the index, then take the maximum over `k, x, y, z`. -/
 def fitRow (idx : Nat) : Nat :=
   mK q D p value ((idx/64/3) == 1) ((idx/64)%3) ((idx%64)/16) ((idx%16)/4) (idx%4)
+
+theorem mX_le_mK (h : Bool) (k a c d : Nat) (hk : k < q+1) :
+    mX q D p value h k a c d ≤ mK q D p value h (min k 2) a c d := by
+  unfold mK
+  by_cases hm : min k 2 < 2
+  · have e : min k 2 = k := by omega
+    rw [if_pos hm, e, if_pos (by omega)]
+    exact Nat.le_refl _
+  · rw [if_neg hm]
+    have s6 : mX q D p value h k a c d ≤
+        (if min k 2 = min k 2 then mX q D p value h k a c d else 0) := le_ite_of _ rfl _
+    have s7 := le_maxTo (fun k' => if min k' 2 = min k 2 then mX q D p value h k' a c d else 0)
+      k (q+1) hk
+    exact Nat.le_trans s6 s7
 
 theorem need_le_fitRow (h : Bool) (k x y z a c d : Nat) (hk : k < q+1) (hx : x < q+1-k)
     (hy : y < q-k-x+1) (hz : z < q-k-x-y+1) (ha : a < rangeSize x) (hc : c < rangeSize y)
@@ -92,14 +109,10 @@ theorem need_le_fitRow (h : Bool) (k x y z a c d : Nat) (hk : k < q+1) (hx : x <
       (if a < rangeSize x then mY q D p value h k x a c d else 0) := le_ite_of _ ha _
   have s5 := le_maxTo (fun x => if a < rangeSize x then mY q D p value h k x a c d else 0)
     x (q+1-k) hx
-  have s6 : mX q D p value h k a c d ≤
-      (if min k 2 = min k 2 then mX q D p value h k a c d else 0) := le_ite_of _ rfl _
-  have s7 := le_maxTo (fun k' => if min k' 2 = min k 2 then mX q D p value h k' a c d else 0)
-    k (q+1) hk
   unfold fitRow
   rw [d1, d2, d3, d4, d5, hb]
   exact Nat.le_trans s0 (Nat.le_trans s1 (Nat.le_trans s2 (Nat.le_trans s3 (Nat.le_trans s4
-    (Nat.le_trans s5 (Nat.le_trans s6 s7))))))
+    (Nat.le_trans s5 (mX_le_mK q D p value h k a c d hk))))))
 
 theorem liveLastTile_fit (k x : Nat) (hkx : k + x ≤ q) :
     liveLastTile q D k x p value (fitRow q D p value) = true := by
