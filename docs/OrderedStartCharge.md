@@ -49,3 +49,17 @@ This eliminates all classes when n ≤ 2^d, and classes m below eight when
 m+3 ≤ 2^d. Exactly 3,100 allocations satisfy this test, including six
 class-eight allocations with n equal to 2^d or 2^d−1. The theorem
 `Start.fromRemaining` leaves 27,086 weighted inequalities.
+
+## Filtered routes
+
+[Start.filteredBound](../src/Uniform2754OrderedStartRoutes.lean) applies the
+stopping law to the original physical class witness. For classes zero through
+seven the ordered draw estimate uses distinct labels. On each route, average
+over the first departure from the target direction, including the case with
+no departure. [forcedRegions](../src/Uniform2754CompleteForced.lean) keeps the
+prefix regions of the original ticket and uses the forced ticket in the suffix.
+
+`Start.combine` allows a direct bound or the resulting filtered bill for each
+of the 23,776 remaining cells below class eight. The 3,310 remaining cells in
+class eight require a separate estimate because a label may occur twice.
+The comparison against the integer allocations is still required in both cases.
