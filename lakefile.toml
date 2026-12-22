@@ -9825,6 +9825,7 @@ globs = [
   "Uniform2754LightPaidFromCaps",
   "Uniform2754LightPilotBasics",
   "Uniform2754LightPrefixSum",
+  "Uniform2754LightProductBank",
   "Uniform2754LightRankBins",
   "Uniform2754LightRankFeeTable",
   "Uniform2754LightRankLimbs",
