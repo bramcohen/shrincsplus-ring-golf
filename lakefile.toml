@@ -10515,6 +10515,7 @@ globs = [
   "Uniform2754LightStockCapTiles",
   "Uniform2754LightStockCaps",
   "Uniform2754LightStockPlan",
+  "Uniform2754LightStockPrefix",
   "Uniform2754LightStockPrices",
   "Uniform2754LightStockRow",
   "Uniform2754LightStockStripes",
