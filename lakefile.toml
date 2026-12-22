@@ -9598,6 +9598,7 @@ globs = [
   "Uniform2754LatePrefixWork",
   "Uniform2754LateProductData",
   "Uniform2754LateProductDigits",
+  "Uniform2754LateProductGrid",
   "Uniform2754LateProductLanes",
   "Uniform2754LateProductSlots",
   "Uniform2754LateProjectedReduce",
