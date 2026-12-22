@@ -10378,6 +10378,7 @@ globs = [
   "Uniform2754LightOriginFold",
   "Uniform2754LightOriginPass",
   "Uniform2754LightOriginSum",
+  "Uniform2754LightOriginZero",
   "Uniform2754LightPackedAssembly",
   "Uniform2754LightPackedBudget",
   "Uniform2754LightPackedCheck",
