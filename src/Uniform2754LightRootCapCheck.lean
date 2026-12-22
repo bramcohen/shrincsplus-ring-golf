@@ -16,14 +16,10 @@ def checkRootCaps (u q : ℕ) (base upper : Menu) (hits : ℕ → ℕ) :=
     checkFieldCap q (1000 * advanceUnit u 1 q 1) base
       (fun h w => 999 * sparsePass u 1 q upper h true w) (n/4) (16*(n%4)) (hits n)
 
-theorem root_le_of_caps (u q : ℕ) (base : ℕ → Menu) (L : Bool → Window → ℕ)
-    (upper : Menu) (hits : ℕ → ℕ)
-    (saved : ∀ g j, chain u q base L 5 g j ≤ upper g j)
-    (checked : checkRootCaps u q (base 6) upper hits = true) :
-    ticketRoot u q (chain u q base L 6) ≤ ticketRoot u q (rootMenu (base 6) hits) := by
-  have step : chain u q base L 6 = advanceMenu u 1 q (base 6) (chain u q base L 5) :=
-    (advanceMenu_eq u q 5 base L).symm
-  rw [step]
+theorem step_root_le_caps (u q : ℕ) (base p upper : Menu) (hits : ℕ → ℕ)
+    (saved : ∀ g j, p g j ≤ upper g j)
+    (checked : checkRootCaps u q base upper hits = true) :
+    ticketRoot u q (advanceMenu u 1 q base p) ≤ ticketRoot u q (rootMenu base hits) := by
   apply ticketRoot_le_hits
   · intro g _ j hj
     simp only [advanceMenu, fit, if_pos (show j < 4 by omega), le_refl]
@@ -41,6 +37,16 @@ theorem root_le_of_caps (u q : ℕ) (base : ℕ → Menu) (L : Bool → Window �
     refine Or.inr (le_trans (Nat.mul_le_mul_left 999 ?_) cap)
     rw [stageCost_eq, stageCost_eq]
     exact sum_le_sum fun n _ => slice_mono saved u 1 q w h true n
+
+theorem root_le_of_caps (u q : ℕ) (base : ℕ → Menu) (L : Bool → Window → ℕ)
+    (upper : Menu) (hits : ℕ → ℕ)
+    (saved : ∀ g j, chain u q base L 5 g j ≤ upper g j)
+    (checked : checkRootCaps u q (base 6) upper hits = true) :
+    ticketRoot u q (chain u q base L 6) ≤ ticketRoot u q (rootMenu (base 6) hits) := by
+  have step : chain u q base L 6 = advanceMenu u 1 q (base 6) (chain u q base L 5) :=
+    (advanceMenu_eq u q 5 base L).symm
+  rw [step]
+  exact step_root_le_caps u q (base 6) _ upper hits saved checked
 
 #print axioms root_le_of_caps
 end FitMenu
