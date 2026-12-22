@@ -4335,6 +4335,7 @@ globs = [
   "Uniform2754ChainRadiusProofJointShiftLightDueComplete",
   "Uniform2754ChainRadiusProofJointShiftLightDueHigh",
   "Uniform2754ChainRadiusProofJointShiftLightDueJoin",
+  "Uniform2754ChainRadiusProofJointShiftLightDueMenus",
   "Uniform2754ChainRadiusProofJointShiftLightDueOne2",
   "Uniform2754ChainRadiusProofJointShiftLightDueOne3",
   "Uniform2754ChainRadiusProofJointShiftLightDueOne4",
