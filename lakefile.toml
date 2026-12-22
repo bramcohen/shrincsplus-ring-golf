@@ -9263,6 +9263,7 @@ globs = [
   "Uniform2754OrderedGapShortSigned",
   "Uniform2754OrderedGapSlice",
   "Uniform2754OrderedGapSlope",
+  "Uniform2754OrderedGapStripe",
   "Uniform2754OrderedGapSuffix",
   "Uniform2754OrderedGapTerminalGroup",
   "Uniform2754OrderedGapTiers",
