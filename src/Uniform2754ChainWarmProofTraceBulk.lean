@@ -1,5 +1,66 @@
+import Uniform2754ChainWarmProofTraceBulkProposal
 import Uniform2754ChainWarmProofTraceBulkWindow
 import Uniform2754ChainWarmProofTraceBulkMat
+namespace WarmCore.Intake.Light.Bulk
+
+open Lean Elab Term
+
+abbrev CachedMat := Nat → Nat → Nat → Mat
+def readMats (xs : List (List Mat)) : CachedMat := fun l g G =>
+  (xs.getD l []).getD (2*g+G) .stop
+
+def literalMat : Mat → Expr
+  | .stop => mkConst ``Mat.stop
+  | .cell j c tail => mkApp3 (mkConst ``Mat.cell) (mkRawNatLit j) (mkRawNatLit c) (literalMat tail)
+
+/-- Propose the middle cube's repeated matrix rows. The book checks
+each offset and coefficient via checkedMats before any use. -/
+elab "warmPayRows%" : term => do
+  let v := Cube16B7.data
+  let ty := Lean.mkConst ``Mat
+  let rows ← (List.range 10).mapM fun l => do
+    Meta.mkListLit ty ((List.range 20).map fun i =>
+      literalMat (make (pairs v l) l (i/2) (i%2)))
+  let data ← Meta.mkListLit (mkApp (mkConst ``List [.zero]) ty) rows
+  return mkApp (Lean.mkConst ``readMats) data
+
+def matSame : Mat → Mat → Bool
+  | .stop,.stop => true
+  | .cell j c t,.cell k d u => j == k && c == d && matSame t u
+  | _,_ => false
+
+theorem matSame_eq (m k : Mat) (h : matSame m k = true) : m = k := by
+  induction m generalizing k with
+  | stop => cases k <;> simp [matSame] at h ⊢
+  | cell j c t ih =>
+    cases k with
+    | stop => simp [matSame] at h
+    | cell l d r =>
+      simp only [matSame,Bool.and_eq_true,beq_iff_eq] at h
+      rw [h.1.1,h.1.2,ih r h.2]
+
+def checkedMats (A : Cube) (T : CachedMat) :=
+  (List.range 10).all fun l => (List.range 10).all fun g =>
+    (List.range (min g 1+1)).all fun G => matSame (T l g G) (matrix (pairs A) l g G)
+
+/-- The root uses a width-specific cube. Above g = 9 the first middle
+stage can still need rows outside the shared table. -/
+def cachedMat (s : Setup) (T : CachedMat) (n l g G : Nat) :=
+  atIndex l fun l => atIndex g fun g => atIndex G fun G =>
+    if 0 < n ∧ g ≤ 9 then T l g G else matrix (pairs (s.stage n)) l g G
+
+theorem cached_eq (s : Setup) (T : CachedMat) (n l g G : Nat)
+    (hl : l ≤ 9) (hg : G ≤ min g 1) (ok : checkedMats s.middle T = true) :
+    cachedMat s T n l g G = matrix (pairs (s.stage n)) l g G := by
+  simp only [cachedMat,atIndex_eq]
+  split
+  next h =>
+    simp only [checkedMats,List.all_eq_true,List.mem_range] at ok
+    rw [Setup.stage,if_neg (by omega)]
+    exact matSame_eq _ _ (ok l (by omega) g (by omega) G (by omega))
+  rfl
+end WarmCore.Intake.Light.Bulk
+
 namespace WarmCore.Intake.Light.Stream
 open Token
 set_option maxHeartbeats 3000000
@@ -56,7 +117,7 @@ def matrixBounds (A : Cube) :=
   (List.range 10).all fun l => (List.range (29-l)).all fun g =>
     (List.range (min g 1+1)).all fun G => checkBound (bounds A) l g G
 
-def quick (s : Setup) (n : Nat) (w : Occupancy) (cached old : Bank) (l i g F G : Nat) :=
+def quick (s : Setup) (T : Bulk.CachedMat) (n : Nat) (w : Occupancy) (cached old : Bank) (l i g F G : Nat) :=
   if gone n i g || decide (9<l ∨ g<G) then cell s n w cached l i g F G else
   let a := (Setup.age s.u n).1
   let b := (Setup.age s.u n).2
@@ -64,12 +125,14 @@ def quick (s : Setup) (n : Nat) (w : Occupancy) (cached old : Bank) (l i g F G :
   (decide (0 < n ∧ s.q ≤ 28 ∧ a ≤ 2048 ∧ b ≤ 2048) ||
     decide (Sparse.fold w s.q a b 1 l i g F G < large)) &&
     cheap n V (l+g) i F &&
-      (Packet.fee l (Bulk.quote n V (pairs (s.stage n)) l i g F G) == cached l i g F G)
+      (Packet.fee l (Bulk.evalBatch (Bulk.diagonal n V (l+g) i F)
+        (Bulk.batch (Bulk.cachedMat s T n l g G))) == cached l i g F G)
 
-theorem quick_ok {s : Setup} {n : Nat} {w : Occupancy} {cached old : Bank} {l i g F G : Nat}
+theorem quick_ok {s : Setup} {T : Bulk.CachedMat}
+    (mat : Bulk.checkedMats s.middle T = true) {n : Nat} {w : Occupancy} {cached old : Bank} {l i g F G : Nat}
     (hw : w = s.state n) (ho : Ready s n w old) (hq : l+i+g ≤ s.q) (hG : G ≤ 1)
     (upper : s.q ≤ 28) (limit : matrixBounds (s.stage n) = true)
-    (h : quick s n w cached old l i g F G = true) : cell s n w cached l i g F G = true := by
+    (h : quick s T n w cached old l i g F G = true) : cell s n w cached l i g F G = true := by
   unfold quick at h
   split at h
   · exact h
@@ -82,22 +145,25 @@ theorem quick_ok {s : Setup} {n : Nat} {w : Occupancy} {cached old : Bank} {l i 
     have bound := Bulk.enough n _ _ l i g F G hl hv h.1.2
       (limit l (by omega) g (by omega) G (by omega))
     have hg : G ≤ g := by omega
+    rw [Bulk.cached_eq s T n l g G hl (by omega) mat] at h
+    rw [←Bulk.quote] at h
     rw [Bulk.quote_eq n _ _ l i g F G hl hv h.1.2,valid_dot s n w old _ _ ho hw l i g F G hg hq] at h
     rw [valid_dot s n w old _ _ ho hw l i g F G hg hq] at bound
     simp only [cell,if_neg e.1,h.1.1,Bool.true_and,Sparse.dot_eq,
       decide_eq_true bound,h.2,Bool.or_true]
 
 /-- Check all rows with the same l+g together so the kernel shares the packed word. -/
-def quickPart (s : Setup) (n : Nat) (w : Occupancy) (cached old : Bank) (r : Nat) :=
+def quickPart (s : Setup) (T : Bulk.CachedMat) (n : Nat) (w : Occupancy) (cached old : Bank) (r : Nat) :=
   (List.range (s.q-r+1)).all fun i =>
     (List.range (min i 1+1)).all fun F =>
       (List.range (r+1)).all fun l =>
-        (List.range (min (r-l) 1+1)).all fun G => quick s n w cached old l i (r-l) F G
+        (List.range (min (r-l) 1+1)).all fun G => quick s T n w cached old l i (r-l) F G
 
-theorem quick_advance {s : Setup} {n : Nat} {w : Occupancy} {debt : Nat → Nat} {cached old : Bank}
+theorem quick_advance {s : Setup} {T : Bulk.CachedMat}
+    (mat : Bulk.checkedMats s.middle T = true) {n : Nat} {w : Occupancy} {debt : Nat → Nat} {cached old : Bank}
     (h : Saved s n w debt) (hq : 9 ≤ s.q ∧ s.q ≤ 28) (limit : matrixBounds (s.stage n) = true)
     (ho : Ready s n w old)
-    (ok : (List.range (s.q+1)).all (quickPart s n w cached old) = true) :
+    (ok : (List.range (s.q+1)).all (quickPart s T n w cached old) = true) :
     let r := patch s.q (s.rank n w) cached
     Saved s (n+1) (clip s.late r) (nextLoss s n w r debt) := by
   apply advance h hq.1
@@ -105,7 +171,7 @@ theorem quick_advance {s : Setup} {n : Nat} {w : Occupancy} {debt : Nat → Nat}
   intro l hl i hi g hg F hF G hG
   have z := ok (l+g) (by omega) i (by omega) F hF l (by omega) G (by omega)
   rw [Nat.add_sub_cancel_left] at z
-  exact quick_ok h.seen ho (by omega) (by omega) hq.2 limit z
+  exact quick_ok mat h.seen ho (by omega) (by omega) hq.2 limit z
 
 #print axioms quick_advance
 end WarmCore.Intake.Light.Stream
@@ -160,8 +226,8 @@ def Zeros (n q : Nat) (r : Bank) :=
     gone n i g = true → r l i g F G = 0
 
 /-- Inactive entries were already checked against zero by the rank proof. -/
-theorem zeros {s : Setup} {n : Nat} {w : Occupancy} {r old : Bank}
-    (ok : (List.range (s.q+1)).all (quickPart s n w r old) = true) :
+theorem zeros {s : Setup} {T : CachedMat} {n : Nat} {w : Occupancy} {r old : Bank}
+    (ok : (List.range (s.q+1)).all (quickPart s T n w r old) = true) :
     Zeros n s.q r := by
   intro l i g F G hl hq hF hG h
   simp only [quickPart,List.all_eq_true,List.mem_range] at ok

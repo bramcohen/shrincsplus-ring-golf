@@ -64,13 +64,16 @@ The four shared books check the two evaluations of each debt row at
 1 and 2^1024. The first stage uses its width-specific book and the
 later stages share Book16B7. Each book also checks its matrix coefficient
 bounds for all supported row indices through load 28. At each load, a
-separate BulkMatrix module
-checks the weighted rows of Book16B7 once. All three widths and all five
-later stages reuse that matrix.
+separate BulkMatrix module checks the weighted rows of Book16B7 once.
+All three widths and all five later stages reuse that matrix.
+Book16B7 also proposes the common fee rows through g = 9. Lean
+compares every offset and multiplier to the defining matrix before
+reusing a row. Root rows and larger g still use the defining matrix.
 
 Each of the six stages checks the proposed fee table against packed
-diagonal samples. The diagonal holds at most 110 samples of 256
-bits each. Consecutive pairs share a shift, and bands omit only
+diagonal samples. Groups of eight consecutive diagonals share age
+calculations during kernel reduction. Each diagonal holds up to 110
+samples of 256 bits. Pairs share a shift, and bands omit only
 suffixes proved zero. An oversized sample forces the word to at least
 2^28160, so the size test and the dot products share the same packing.
 After the root stage, the previous gross check certifies the packed
@@ -83,7 +86,7 @@ verify gross amounts directly on the checked portion of the cache.
 The rank checks already certify that the inactive entries are zero,
 so the gross sums omit them. At stage zero only g = 0 can contribute.
 Later stages require i ≤ 9, and from stage two they also require g ≤ 9.
-It then checks all debt entries against the two packed projections.
+Each stage checks all debt entries against the two packed projections.
 One StreamsQ module per load checks all six stages at each of the three
 widths and exports the original state and debt equalities in separate
 namespaces. The frames and the load-10 light sweeps import these

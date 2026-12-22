@@ -68,7 +68,7 @@ def checkRows(stage, q, n, step, old):
     step = min(step, q + 1)
     blocks = [vec(list(range(k, min(q + 1, k + step)))) for k in range(0, q + 1, step)]
     pieces = [
-        f"theorem check{n}L{i} : List.all {block} (quickPart s {n} w{n} cached{n} {old}) = true := by decide +kernel"
+        f"theorem check{n}L{i} : List.all {block} (quickPart s Bulk.Book16B7.payRows {n} w{n} cached{n} {old}) = true := by decide +kernel"
         for i, block in enumerate(blocks)
     ]
     stage.extend(pieces)
@@ -110,8 +110,14 @@ def book(u, b):
         "#print axioms ready",
         f"theorem safeRows : WarmCore.Intake.Light.Stream.matrixBounds Cube{u}B{b}.data = true := by decide +kernel",
         "#print axioms safeRows",
-        f"end WarmCore.Intake.Light.Bulk.{label}",
     ]
+    if b == 7:
+        a += [
+            "def payRows : CachedMat := warmPayRows%",
+            "theorem payRows_ok : checkedMats Cube16B7.data payRows = true := by decide +kernel",
+            "#print axioms payRows_ok",
+        ]
+    a.append(f"end WarmCore.Intake.Light.Bulk.{label}")
     return "\n".join(a) + "\n"
 
 
@@ -178,9 +184,9 @@ def d{n+1} := cache bill{n} s.q wild{n+1}
 """)
         old = "cached0" if n == 0 else prev
         link = "Or.inl rfl" if n == 0 else f"ready_of_gross (s := s) grossAt{n-1}"
-        proof = checkRows(stage, q, n, 3 if q <= 21 else 2, old)
+        proof = checkRows(stage, q, n, 8, old)
         stage.append(
-            f"""theorem rows{n} : (List.range (s.q+1)).all (quickPart s {n} w{n} cached{n} {old}) = true := {proof}
+            f"""theorem rows{n} : (List.range (s.q+1)).all (quickPart s Bulk.Book16B7.payRows {n} w{n} cached{n} {old}) = true := {proof}
 theorem grossAt{n} : Bulk.compareGross s.q s.late r{n} kept{n+1} low{n} = true := by
   apply Bulk.patch_gross
   apply Bulk.scan_ok (Bulk.zeros rows{n})
@@ -195,7 +201,7 @@ theorem billAt{n} : (List.range (s.q+1)).map bill{n} = wild{n+1} := by
     (fine := kept{n}) (closed := low{n}) Bulk.{book}.ready {ready}check w{n} r{n}).trans
   decide +kernel
 theorem h{n+1} : Saved s {n+1} w{n+1} d{n+1} :=
-  pinned (quick_advance (old := {old}) h{n} (by decide) Bulk.{book}.safeRows ({link}) rows{n}) fineAt{n} lowAt{n} billAt{n}
+  pinned (quick_advance (s := s) (T := Bulk.Book16B7.payRows) Bulk.Book16B7.payRows_ok (old := {old}) h{n} (by decide) Bulk.{book}.safeRows ({link}) rows{n}) fineAt{n} lowAt{n} billAt{n}
 #print axioms h{n+1}
 """
         )
