@@ -9612,6 +9612,8 @@ globs = [
   "Uniform2754LatePrefixWindows",
   "Uniform2754LatePrefixWork",
   "Uniform2754LateProductRateProject",
+  "Uniform2754LateProductRateShare",
+  "Uniform2754LateProductRateWords",
   "Uniform2754LateProjectedReduce",
   "Uniform2754LateRateBank",
   "Uniform2754LateRateBankShape",
