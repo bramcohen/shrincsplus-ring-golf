@@ -4,9 +4,11 @@ import Uniform2754LightCost
 /-! UNTESTED. Init-only. A computed fitting tag row for `liveLastTile`. For the last-stage cap the tile asks, for every
 window `(k, x, y, z, a, c, d)` and side `h`, that `liveScale = 0` or `value h k x y z a c d <= row idx * liveScale`, where
 `idx = 64 * (3 * h.toNat + min k 2) + (16 * a + 4 * c + d)`. `fitRow idx` decodes `idx` directly into the side, `min k 2` and
-`a, c, d`, and takes the maximum of the rounded-up quotients `need scale value` over the remaining `k, x, y, z`;
-`liveLastTile_fit` shows this row passes the tile for every `value`, whenever `k + x <= q`. So the tag cache of the last stage
-can be computed from `value` instead of supplied, and the row is tight (a maximum, not a sum). No `sorry`. -/
+`a, c, d`, and takes the maximum of the rounded-up quotients `need scale value` over the remaining `k, x, y, z`. The
+loops skip whole subtrees that cannot occur: the `x` loop is empty unless `a < rangeSize x`, the `y` loop unless
+`c < rangeSize y`, the `z` loop unless `d < rangeSize z`. `liveLastTile_fit` shows this row passes the tile for every
+`value`, whenever `k + x <= q`. So the tag cache of the last stage can be computed from `value` instead of supplied, and
+the row is tight (a maximum, not a sum). No `sorry`. -/
 namespace Uniform2754.LightLiveFit
 open Uniform2754.LightPriceDigits (liveScale rangeSize rangeSize_le liveLastTile)
 open Uniform2754.LightCost (sumTo)
@@ -26,6 +28,10 @@ theorem le_maxTo (f : Nat → Nat) (i n : Nat) (h : i < n) : f i ≤ maxTo f n :
       subst e
       exact Nat.le_max_right _ _
 
+theorem le_ite_of (P : Prop) [Decidable P] (h : P) (v : Nat) : v ≤ if P then v else 0 := by
+  rw [if_pos h]
+  exact Nat.le_refl _
+
 /-- The rounded-up quotient `value / scale`, zero for a zero scale. -/
 def need (s v : Nat) : Nat := if s = 0 then 0 else (v + (s-1)) / s
 
@@ -39,17 +45,16 @@ variable (q D : Nat) (p : Nat → Nat → Nat)
   (value : Bool → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat)
 
 def cell (h : Bool) (k x y z a c d : Nat) : Nat :=
-  if a < rangeSize x ∧ c < rangeSize y ∧ d < rangeSize z then
-    need (liveScale q D k x y z p h) (value h k x y z a c d) else 0
+  need (liveScale q D k x y z p h) (value h k x y z a c d)
 
 def mZ (h : Bool) (k x y a c d : Nat) : Nat :=
-  maxTo (fun z => cell q D p value h k x y z a c d) (q-k-x-y+1)
+  maxTo (fun z => if d < rangeSize z then cell q D p value h k x y z a c d else 0) (q-k-x-y+1)
 
 def mY (h : Bool) (k x a c d : Nat) : Nat :=
-  maxTo (fun y => mZ q D p value h k x y a c d) (q-k-x+1)
+  maxTo (fun y => if c < rangeSize y then mZ q D p value h k x y a c d else 0) (q-k-x+1)
 
 def mX (h : Bool) (k a c d : Nat) : Nat :=
-  maxTo (fun x => mY q D p value h k x a c d) (q+1-k)
+  maxTo (fun x => if a < rangeSize x then mY q D p value h k x a c d else 0) (q+1-k)
 
 def mK (h : Bool) (m a c d : Nat) : Nat :=
   maxTo (fun k => if min k 2 = m then mX q D p value h k a c d else 0) (q+1)
@@ -73,21 +78,28 @@ theorem need_le_fitRow (h : Bool) (k x y z a c d : Nat) (hk : k < q+1) (hx : x <
   have d4 : ((64*(3*h.toNat + min k 2) + (16*a+4*c+d))%16)/4 = c := by omega
   have d5 : (64*(3*h.toNat + min k 2) + (16*a+4*c+d))%4 = d := by omega
   have hb : (h.toNat == 1) = h := by cases h <;> rfl
-  have e0 : need (liveScale q D k x y z p h) (value h k x y z a c d) ≤
-      cell q D p value h k x y z a c d := by
-    unfold cell
-    rw [if_pos ⟨ha, hc, hd⟩]
+  have s0 : need (liveScale q D k x y z p h) (value h k x y z a c d) ≤
+      (if d < rangeSize z then cell q D p value h k x y z a c d else 0) := by
+    rw [if_pos hd]
     exact Nat.le_refl _
-  have e1 := le_maxTo (fun z => cell q D p value h k x y z a c d) z (q-k-x-y+1) hz
-  have e2 := le_maxTo (fun y => mZ q D p value h k x y a c d) y (q-k-x+1) hy
-  have e3 := le_maxTo (fun x => mY q D p value h k x a c d) x (q+1-k) hx
-  have e4 := le_maxTo (fun k' => if min k' 2 = min k 2 then mX q D p value h k' a c d else 0) k (q+1) hk
+  have s1 := le_maxTo (fun z => if d < rangeSize z then cell q D p value h k x y z a c d else 0)
+    z (q-k-x-y+1) hz
+  have s2 : mZ q D p value h k x y a c d ≤
+      (if c < rangeSize y then mZ q D p value h k x y a c d else 0) := le_ite_of _ hc _
+  have s3 := le_maxTo (fun y => if c < rangeSize y then mZ q D p value h k x y a c d else 0)
+    y (q-k-x+1) hy
+  have s4 : mY q D p value h k x a c d ≤
+      (if a < rangeSize x then mY q D p value h k x a c d else 0) := le_ite_of _ ha _
+  have s5 := le_maxTo (fun x => if a < rangeSize x then mY q D p value h k x a c d else 0)
+    x (q+1-k) hx
+  have s6 : mX q D p value h k a c d ≤
+      (if min k 2 = min k 2 then mX q D p value h k a c d else 0) := le_ite_of _ rfl _
+  have s7 := le_maxTo (fun k' => if min k' 2 = min k 2 then mX q D p value h k' a c d else 0)
+    k (q+1) hk
   unfold fitRow
   rw [d1, d2, d3, d4, d5, hb]
-  refine Nat.le_trans e0 (Nat.le_trans e1 (Nat.le_trans e2 (Nat.le_trans e3 ?_)))
-  have e5 : mX q D p value h k a c d ≤ (fun k' => if min k' 2 = min k 2 then mX q D p value h k' a c d else 0) k := by
-    simp
-  exact Nat.le_trans e5 e4
+  exact Nat.le_trans s0 (Nat.le_trans s1 (Nat.le_trans s2 (Nat.le_trans s3 (Nat.le_trans s4
+    (Nat.le_trans s5 (Nat.le_trans s6 s7))))))
 
 theorem liveLastTile_fit (k x : Nat) (hkx : k + x ≤ q) :
     liveLastTile q D k x p value (fitRow q D p value) = true := by
