@@ -10215,6 +10215,7 @@ globs = [
   "Uniform2754LightJoinedTickets",
   "Uniform2754LightKeyBank",
   "Uniform2754LightKronecker",
+  "Uniform2754LightLaneAgreement",
   "Uniform2754LightLaneOps",
   "Uniform2754LightLaneRound",
   "Uniform2754LightLaneShift",
