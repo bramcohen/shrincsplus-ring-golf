@@ -313,3 +313,11 @@ The coefficient at h is the h-th power of the base rate times the
 binomial count plus the marked correction inside the same parentheses.
 The target tape cardinality cancels against its uniform denominator.
 This formula still requires a cover and verified degree rates.
+
+## Rank representatives
+
+`PhysicalRow.codedNumeric` accepts a cover by representative tickets.
+Only the direction tape and physical path of each representative have
+to agree with the original. The prefix code is still read from the
+original tickets. This permits fixing the representative rank word when
+the prefix code already counts the rank choices.

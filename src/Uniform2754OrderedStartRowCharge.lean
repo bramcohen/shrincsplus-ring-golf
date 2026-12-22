@@ -68,10 +68,30 @@ def covers (a : PhysicalRow k n j) (b : Bucket n) (x : Ticket) :=
   a.P x ∧ (∀ i, a.ownersAt i (b i)) ∧
     ∀ u, (CarrierEncode.owners (b,x), CarrierEncode.front (censusDate j) (drawOf (b,x)) u) ∈ a.codes
 
-theorem price {J : Type} [Fintype J] (hn : 0 < n) (hj : j < 26) (m : Fin 9)
+def standsFor (k : Fin 3) (P : Ticket → Prop) (x : Ticket) :=
+  ∃ z, P z ∧ turnTape z = turnTape x ∧ Event.path k z = Event.path k x
+
+def coded (a : PhysicalRow k n j) (b : Bucket n) (x : Ticket) :=
+  standsFor k a.P x ∧ (∀ i, standsFor k (a.ownersAt i) (b i)) ∧
+    ∀ u, (CarrierEncode.owners (b,x), CarrierEncode.front (censusDate j) (drawOf (b,x)) u) ∈ a.codes
+
+theorem substitute (hj : j < 26) (i : Fin n)
+    (cf : firstContact k (j+1) x (b i) (vs i)) (hp : standsFor k P (b i)) :
+    seedsOf (j+1) b vs i ∈ family k (j+1) (censusDate j) ((Event.path k x).site (j+1)) P := by
+  obtain ⟨z,p,tape,path⟩ := hp
+  obtain ⟨_,hs,lo,_⟩ := window hj
+  obtain ⟨v,hv,lag⟩ := fc_cover (k:=k) (B:=j+1) (r:=x) (y:=b i) (by omega)
+  have h := cf.2.1 v hv
+  have lane := lane_copies (t:=censusDate j) cf.1
+    (exposes_turn cf.1.2.2 cf.1.1.2.1) (by omega) (by omega)
+  refine memFamily.mpr ⟨z,p,tape,?_⟩
+  rw [path]
+  exact lane.1
+
+theorem codedPrice {J : Type} [Fintype J] (hn : 0 < n) (hj : j < 26) (m : Fin 9)
     (rows : J → PhysicalRow k n j)
     (cover : ∀ b x, completeClass j (span j) (span_le j) m k n b x →
-      ∃ i, (rows i).covers b x)
+      ∃ i, (rows i).coded b x)
     (wave : WaveCap n q f) (g : ℕ) (M : Policies)
     (W : ℕ → Rolling.Census → CarrierAccept.Shape → ℚ)
     (budget : ∀ d ∈ datesFrom (censusDate j), CarrierSupply.BinBound (n:=n) g q f d M (W d)) :
@@ -89,15 +109,31 @@ theorem price {J : Type} [Fintype J] (hn : 0 < n) (hj : j < 26) (m : Fin 9)
     exact ⟨fun t _ l => p.1.1.1.1 t l,p.1.1.1.2⟩
   · intro b x p vs cf
     obtain ⟨i,px,own,code⟩ := cover b x p
+    obtain ⟨z,hz,tape,path⟩ := px
     have ht : turnTape x ∈ eligible (rows i).P :=
-      memEligible.mpr ⟨x,px,rfl⟩
+      memEligible.mpr ⟨z,hz,tape⟩
     refine ⟨(i,fun l => Account.live (play (seedsOf (j+1) b vs l)) (goal (j+1) (turnTape x))
       (censusDate j)),code,rfl,fun l => ?_⟩
     dsimp only
-    rw [allowed,if_pos ht,pools,←(rows i).site x px]
-    exact Seeds.fits hj l (cf l) (own l)
+    rw [allowed,if_pos ht,pools,←(rows i).site z hz,path]
+    exact substitute hj l (cf l) (own l)
   rw [Fintype.sum_prod_type]
   simp only [←sum_mul,totalFee]
+
+theorem price {J : Type} [Fintype J] (hn : 0 < n) (hj : j < 26) (m : Fin 9)
+    (rows : J → PhysicalRow k n j)
+    (cover : ∀ b x, completeClass j (span j) (span_le j) m k n b x →
+      ∃ i, (rows i).covers b x)
+    (wave : WaveCap n q f) (g : ℕ) (M : Policies)
+    (W : ℕ → Rolling.Census → CarrierAccept.Shape → ℚ)
+    (budget : ∀ d ∈ datesFrom (censusDate j), CarrierSupply.BinBound (n:=n) g q f d M (W d)) :
+    piece k n j m ≤ Load.unitCap k *
+      ((∑ i, (rows i).totalFee (fun d => (binTable n (W d)).step d) *
+        Fintype.card Tape * (rows i).codes.card) / Fintype.card Ticket) / Fintype.card (Bucket n) := by
+  refine codedPrice hn hj m rows ?_ wave g M W budget
+  intro b x h
+  obtain ⟨i,p,r,l⟩ := cover b x h
+  exact ⟨i,⟨x,p,rfl,rfl⟩,fun j => ⟨b j,r j,rfl,rfl⟩,l⟩
 
 #print axioms price
 end PhysicalRow

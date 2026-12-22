@@ -74,7 +74,25 @@ theorem numeric {J : Type} [Fintype J] (hn : 0 < n) (hj : j < 26) (m : Fin 9)
   apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
   exact sum_le_sum fun i _ => (rows i).estimateBound hj _ F cap
 
+theorem codedNumeric {J : Type} [Fintype J] (hn : 0 < n) (hj : j < 26) (m : Fin 9)
+    (rows : J → PhysicalRow k n j)
+    (cover : ∀ b x, completeClass j (span j) (span_le j) m k n b x →
+      ∃ i, (rows i).coded b x)
+    (wave : WaveCap n q f) (g : ℕ) (M : Policies)
+    (W : ℕ → Rolling.Census → CarrierAccept.Shape → ℚ)
+    (budget : ∀ d ∈ datesFrom (censusDate j), CarrierSupply.BinBound (n:=n) g q f d M (W d))
+    (F : ℕ → ℚ) (cap : ∀ h ≤ n, degreeRate h
+      (rawTable (censusDate j) (fun d => (binTable n (W d)).step d)) ≤ F h) :
+    piece k n j m ≤ Load.unitCap k *
+      ((∑ i, (rows i).estimate F) / Fintype.card Ticket) / Fintype.card (Bucket n) := by
+  refine (codedPrice hn hj m rows cover wave g M W budget).trans ?_
+  apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
+  apply mul_le_mul_of_nonneg_left _ (Load.capPos k)
+  apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
+  exact sum_le_sum fun i _ => (rows i).estimateBound hj _ F cap
+
 #print axioms numeric
+#print axioms codedNumeric
 end PhysicalRow
 end Seeds
 end Forest.Physical.Start
