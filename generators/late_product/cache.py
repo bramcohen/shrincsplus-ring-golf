@@ -48,8 +48,9 @@ def proof(key, b, d):
     result = ''
     for k in range(29-d):
         name = f'checked{key}_{d}_{k}'
-        statements.append(f'private theorem {name} : testRow slab{key}{d} (lookup{key} {k} {d}) {k} {d} {b} = true := by\n  decide +kernel\n')
-        result = f'⟨{result},{name}⟩' if k else name
+        statements.append(f'private theorem {name} : groupedRow slab{key}{d} (lookup{key} {k} {d}) {k} {d} {b} = true := by\n  decide +kernel\n')
+        term = f'grouped_sound {name}'
+        result = f'⟨{result}, {term}⟩' if k else term
     statements.append(f'theorem project{key}_{d} : Through (fun k => testRow slab{key}{d} (lookup{key} k {d}) k {d} {b} = true) {28-d} :=\n  {result}\n')
     return '\n'.join(statements)
 
@@ -66,7 +67,7 @@ def main(banks, dest):
             (dest / (module+'.lean')).write_text(text)
             manifest.append(f'{hashlib.sha256(text.encode()).hexdigest()}  {module}.lean\n')
             check = PREFIX + f'Cells{key}{index}'
-            first = f'import {module}\nimport Uniform2754LateProductRateRange\nimport Uniform2754LateProductRateWords\n'
+            first = f'import {module}\nimport Uniform2754LateProductRateFour\nimport Uniform2754LateProductRateRange\nimport Uniform2754LateProductRateWords\n'
             text = (HEADER+first+f'\nnamespace {SPACE}\n'+CONFIG+'\n'
                     + '\n'.join(proof(key, b, d) for d, _ in rows)+f'end {SPACE}\n')
             (dest / (check+'.lean')).write_text(text)

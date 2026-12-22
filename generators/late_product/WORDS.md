@@ -55,7 +55,8 @@ cmp "$w/generated/Uniform2754LateProductRateFixed.sha256" tables/Uniform2754Late
 
 Each line of `pairs` names a literal module and its dependent check
 module. Compile the former with RateProject and WideNat available.
-The latter also needs RateWords and RateRange. Each row proof checks
-the rounded words against the proposed fixed-radix coefficients.
+The latter also needs RateWords, RateRange and RateFour. Each row proof
+checks four lanes for each survivor count against six fixed-radix slices.
+The theorem `grouped_sound` recovers the original per-lane inequalities.
 Identifying those coefficients with the defining matrix is a separate
 proof obligation.

@@ -9616,6 +9616,7 @@ globs = [
   "Uniform2754LateProductRateCertified",
   "Uniform2754LateProductRateChecked",
   "Uniform2754LateProductRateFixedRead",
+  "Uniform2754LateProductRateFour",
   "Uniform2754LateProductRateLift",
   "Uniform2754LateProductRateProject",
   "Uniform2754LateProductRateRadix",
