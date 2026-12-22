@@ -1,0 +1,16 @@
+import Uniform2754LightShortDot
+import Uniform2754LightRootSmall2664
+
+/-! UNTESTED. The dot cell row at index nine for the width sixty-four ten-layer setup at load twenty-six: `shortDot smallSetup26W64 9`
+for the ten cells `i = 0 .. 9`, one of the ten rows of `secondCube26W64`. No `sorry`. -/
+namespace WarmCore.Intake.Light.Stream
+
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 35000
+set_option exponentiation.threshold 65536
+
+theorem dotRow26W64_9 : (List.range 10).all (shortDot smallSetup26W64 9) = true := by
+  decide +kernel
+
+#print axioms dotRow26W64_9
+end WarmCore.Intake.Light.Stream
