@@ -971,6 +971,14 @@ that those two prices alone suffice for closing states above three
 centers. Each other price has zero payment away from its own center
 count.
 
+[D1ProbeLimit](../src/Uniform2754IncompleteD1ProbeLimit.lean) bounds each
+price summed over routes by `2^56` for at most four active marks.
+[D1ProbeDot](../src/Uniform2754IncompleteD1ProbeDot.lean) uses this bound
+and the dictionary size to prove that 63 spare bits suffice to evaluate
+the prices for every packed column.
+[D1ProbePacked](../src/Uniform2754IncompleteD1ProbePacked.lean) proves
+`packedProbeLayer`, the two-date identity with these packed prices.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
