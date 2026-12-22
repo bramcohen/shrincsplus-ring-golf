@@ -3138,6 +3138,7 @@ globs = [
   "Uniform2754ChainLateProofDpDirectGrid",
   "Uniform2754ChainLateProofDpDirectGridRead",
   "Uniform2754ChainLateProofDpDirectKernel",
+  "Uniform2754ChainLateProofDpDirectLow",
   "Uniform2754ChainLateProofDpDirectPacket",
   "Uniform2754ChainLateProofDpDirectPaid",
   "Uniform2754ChainLateProofDpDirectPrice",
