@@ -42,5 +42,40 @@ theorem stage_fullMatrix (u b q : ℕ) (p next : Menu) (digit : ℕ → ℕ → 
   exact (Nat.mul_le_mul_left 999 bound).trans (of_decide_eq_true check h)
 
 #print axioms stage_fullMatrix
+
+/-- Use the tail tables only where the full arrival count exceeds eight. -/
+def adaptiveWindow (u b q : ℕ) (p next : Menu) (digit : ℕ → ℕ → ℕ)
+    (coeff : Window → ℕ → ℕ → ℕ) (cut : Window → ℕ) (w : Window) : Bool :=
+  if q-w.k-w.x ≤ 8 then
+    fullMatrixCheck u b q p next digit (fun v => coeff (profileRep v)) w
+  else stageWindowCheck u b q p next digit coeff cut w
+
+theorem stage_adaptive (u b q : ℕ) (p next : Menu) (digit : ℕ → ℕ → ℕ)
+    (coeff : Window → ℕ → ℕ → ℕ) (cut : Window → ℕ) (hd : 4096 ∣ den u b)
+    (matrix : ∀ k ≤ q, matrixSlice u b q next digit k = true)
+    (profiles : ∀ k ≤ q, profileBatch u b q (fun w => coeff (profileRep w)) k = true)
+    (windows : ∀ k ≤ q, windowSlice q k (adaptiveWindow u b q p next digit coeff cut) = true) :
+    Stage u b q p next := by
+  have mat := matrix_of_slices u b q next digit matrix
+  have prof := profile_of_batches u b q (fun w => coeff (profileRep w))
+    (fun _ _ => rfl) profiles
+  intro h w hw
+  have ok := windowSlice_sound windows w hw
+  unfold adaptiveWindow at ok
+  by_cases small : q-w.k-w.x ≤ 8
+  · rw [if_pos small] at ok
+    exact stage_fullMatrix u b q p next digit _ hd mat prof h w hw small ok
+  · rw [if_neg small] at ok
+    unfold stageWindowCheck at ok
+    have bounds := of_decide_eq_true ok h
+    have hc : min (cut w) (min 8 q) ≤ min 8 q := min_le_right _ _
+    refine stage_window_at u b q _ hc p next h w hw hd (tailPeak u b q next h w) ?_
+      (kept_of_matrix_at u b q _ hc p next digit _ hd mat prof h w hw bounds.1) bounds.2
+    intro n _ _ e he i _
+    unfold tailPeak
+    exact Finset.le_sup (f := fun j => tailPart u b q next h w n j i)
+      (mem_range.mpr (Nat.lt_succ_of_le he))
+
+#print axioms stage_adaptive
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
