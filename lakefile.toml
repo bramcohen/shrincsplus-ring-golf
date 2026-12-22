@@ -11400,6 +11400,7 @@ globs = [
   "Uniform2754LightWindowCheck",
   "Uniform2754LightWindowComplete",
   "Uniform2754LightWindowTile",
+  "Uniform2754LightWitnessBound",
   "Uniform2754LightWitnessWindow",
   "Uniform2754LightWordBank",
   "Uniform2754LightWordsReuse",
