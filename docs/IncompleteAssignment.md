@@ -896,6 +896,15 @@ digits before any rounding.
 the full transform. In particular, four rows suffice whenever only
 survivor counts zero through three contribute.
 
+[D1StripeMask](../src/Uniform2754IncompleteD1StripeMask.lean) repeats a
+selector for each copy of a count row.
+[D1StripeScale](../src/Uniform2754IncompleteD1StripeScale.lean) combines
+five such selectors to multiply each column by its own factor below 32.
+[D1StripePair](../src/Uniform2754IncompleteD1StripePair.lean) specializes
+this to the available old slots. Two applications, with the busy count
+incremented on the second, produce the falling factorial of order two.
+The two steps use ten spare bits in total.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
