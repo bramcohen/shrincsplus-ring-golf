@@ -11402,6 +11402,7 @@ globs = [
   "Uniform2754LightWindowTile",
   "Uniform2754LightWitnessBound",
   "Uniform2754LightWitnessIdeal",
+  "Uniform2754LightWitnessSubmission",
   "Uniform2754LightWitnessWindow",
   "Uniform2754LightWordBank",
   "Uniform2754LightWordsReuse",
