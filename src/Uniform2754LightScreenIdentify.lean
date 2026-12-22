@@ -31,7 +31,7 @@ theorem comparison_of_identified (law : 𝒮[accDist (config g)] = 𝒮[decodeLa
     (retry : Starts → DigTab → ℝ≥0∞)
     (factor : ∀ r ∈ support (saltSupply g), ∀ T ∈ support (ST dec),
       credit r T ≤ 1 ∧ (retry r T = 1 ∨ LocalTest w sk a Q L s pk g G credit aux r T))
-    (g' : Game Answer) (hg : g' = g) (adv' : Adv Salt Message Answer) (hadv : adv' = (opponent w a pk s).player)
+    (g' : Game Answer) (hg : g' = g) (adv' : _) (hadv : adv' = (opponent w a pk s).player)
     {y : ℝ≥0∞} (hy : y ≤ takeEV g dec (wonAt w sk a Q G credit) - takeEV g dec retry) :
     Comparison g' adv' (Q-2) L row y := by
   subst hg hadv
