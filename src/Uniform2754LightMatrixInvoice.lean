@@ -21,14 +21,14 @@ theorem matrixInvoice (A : TicketInputs) (t : Fin 28) (b : ℕ) (i : Fin 3)
     (matrix : FitMenu.MatrixValid (Event.width i) b (t.val+1) M)
     (exactTiles : FitMenu.ContinuationTiles M (t.val+1) p K)
     (upperTiles : ∀ k ≤ t.val+1, ∀ n ≤ t.val+1-k, ∀ e ≤ n,
-      (B k n e).accepts (ticket M) (A.menus i (6-b)) k n e = true) :
+      (B k n e).accepts (_root_.Uniform2754.LightMatrixBank.ticket M) (A.menus i (6-b)) k n e = true) :
     (∀ T, TicketCheck A t b i T
       (FitMenu.kernelPrice (t.val+1) (A.menus i (6-b)) (roundedTable B))) ∧
     (∀ h, FitMenu.WeightValid (Event.width i) b (t.val+1) p h true
       (FitMenu.kernelPrice (t.val+1) p (K h))) ∧
     (∀ h, FitMenu.WeightRoot (Event.width i) b (t.val+1) p h true
       (FitMenu.kernelPrice (t.val+1) p (K h))) :=
-  ⟨fun T => TicketCheck.of_blocks A t b i T (ticket M) B matrix.ticketWords upperTiles,
+  ⟨fun T => TicketCheck.of_blocks A t b i T (_root_.Uniform2754.LightMatrixBank.ticket M) B matrix.ticketWords upperTiles,
     matrix.prices exactTiles⟩
 
 #print axioms matrixInvoice
