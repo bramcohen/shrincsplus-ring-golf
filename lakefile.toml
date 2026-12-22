@@ -10600,6 +10600,7 @@ globs = [
   "Uniform2754LightRootPartial",
   "Uniform2754LightRootParts",
   "Uniform2754LightRootPrevious",
+  "Uniform2754LightRootRank",
   "Uniform2754LightRootRead",
   "Uniform2754LightRootReadBridge",
   "Uniform2754LightRootRecord",
