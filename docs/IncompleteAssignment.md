@@ -926,6 +926,13 @@ single and ordered pair totals in `activate` from this operation and the
 point rates under `uniformAt`. A draw past the population limit contributes
 zero.
 
+[D1ShiftMask](../src/Uniform2754IncompleteD1ShiftMask.lean) shifts a common
+selector to account for the busy slots and
+[D1FreshMask](../src/Uniform2754IncompleteD1FreshMask.lean) computes the
+fresh cutoff with one low-bit mask per row.
+[D1FastDraw](../src/Uniform2754IncompleteD1FastDraw.lean) proves that the
+resulting `fastDraw` agrees with `drawWord` for every positive field width.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
