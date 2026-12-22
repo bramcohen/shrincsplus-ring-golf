@@ -1,0 +1,37 @@
+import Uniform2754ChainRepairPrecision
+import Uniform2754ChainRepairFastVisit
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Coins.Visits.Data
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 24000
+set_option linter.unusedVariables false
+
+def lane : Nat → Nat
+@rows@
+  | _ => 0
+open _root_.Alias29 _root_.Short2755.Primary.RootGame.Alias29
+def cellWay (h i : Nat) := (lane h >>> (208*i))%2^208
+def extendWay (h i : Nat) :=
+  FastRows.acc (fun j => cellWay h j * FastEnd.layouts (i-j)) (i+1)
+theorem constantWay : sweep (fun i => cellWay 0 i == if i=0 then 1 else 0) 78 = true := by decide +kernel
+theorem stepWay : sweep (fun h => sweep (fun i =>
+    cellWay (h+1) i == extendWay h i) 78) 8 = true := by decide +kernel
+theorem waysValid (h i : Nat) (a : h<9) (b : i<78) :
+    cellWay h i=FastEnd.ways h i := by
+  induction h generalizing i with
+  | zero =>
+    have e := (sweepEq _ _).mp constantWay i b
+    simpa [beq_iff_eq,FastEnd.ways] using e
+  | succ h ih =>
+    have e := (sweepEq _ _).mp ((sweepEq _ _).mp stepWay h (by omega)) i b
+    rw [beq_iff_eq] at e
+    rw [e,extendWay,FastEnd.ways,Paths.accFast,CDF.acc_eq,CDF.acc_eq]
+    refine Finset.sum_congr rfl fun j m => ?_
+    rw [ih j (by omega) (by have := Finset.mem_range.mp m;omega)]
+def ways (h i : Nat) :=
+  if a : h<9 then if b : i<78 then cellWay h i else FastEnd.ways h i else FastEnd.ways h i
+
+theorem waysEq (h i : Nat) : ways h i=FastEnd.ways h i := by
+  unfold ways
+  split_ifs <;> first | rfl | apply waysValid <;> omega
+#print axioms waysEq
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Coins.Visits.Data

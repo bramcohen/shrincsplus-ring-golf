@@ -1,0 +1,27 @@
+import Uniform2754ChainRepairSynth
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Coins.Visits.Data
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 24000
+set_option linter.unusedVariables false
+
+def book : Nat → Nat → Nat → Nat
+@rows@
+
+  | _,_,_ => 0
+
+def readExact (b k d m : Nat) :=
+  let n := 144*(k+d+1)
+  (book b k d >>> (n*m)) % 2^n
+def stored (x : Source) (k d : Nat) : Nat → Nat :=
+  match x with
+  | none => visit k d
+  | some j => readExact j.val k d
+def testExact (j : Fin 11) (k d : Nat) :=
+  scan (some j) k d (2^144) (stored (some j) k d)
+def testRange (p : Nat → Nat → Bool) (a : Nat) :=
+  sweep (fun k => p k (a-k)) (a+1)
+theorem testOK {p : Nat → Nat → Bool} {k d : Nat} (h : testRange p (k+d)=true) :
+    p k d=true := by
+  have z := (sweepEq _ _).mp h k (by omega)
+  simpa using z
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Coins.Visits.Data

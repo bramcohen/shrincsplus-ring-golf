@@ -1,0 +1,20 @@
+import Uniform2754ChainRepairGapLoadBudget
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.RepairTotal.Restored
+set_option maxHeartbeats 18000000
+set_option maxRecDepth 21000
+
+def scheduled : ℕ → ℕ → ℕ
+@rows@
+  | _,_ => 0
+
+def plan (k : Fin 3) := scheduled k.val
+
+theorem summed : ticks plan = 481070420 := by decide +kernel
+
+theorem priced :
+    (((1582594199 + ticks plan : ℕ):ℚ)/2^20 + Direct.reserve)/10^6 ≤
+      (1968099845/10^6 : ℚ)/10^6 := by
+  rw [summed]
+  norm_num [Direct.reserve,correction]
+#print axioms priced
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.RepairTotal.Restored
