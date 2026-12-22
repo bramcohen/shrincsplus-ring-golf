@@ -10245,6 +10245,7 @@ globs = [
   "Uniform2754LightInvoiceCells",
   "Uniform2754LightJoinedSplit",
   "Uniform2754LightJoinedTickets",
+  "Uniform2754LightKernelTile",
   "Uniform2754LightKeyBank",
   "Uniform2754LightKronecker",
   "Uniform2754LightLaneAgreement",
