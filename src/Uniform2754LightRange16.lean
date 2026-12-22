@@ -40,12 +40,12 @@ theorem range16 (t : Nat) (h20 : 20 ≤ t) (h28 : t ≤ 28) {A B : Cube}
   · exact trio16 a b
   · exact trio21W16 a b
   · exact layers_pair a b rootClosed_small22 smallSetup22_one
-  · exact layers_pair a b rootClosed_small23 smallSetup23_one
-  · exact layers_pair a b rootClosed_small24 smallSetup24_one
-  · exact layers_pair a b rootClosed_small25 smallSetup25_one
-  · exact layers_pair a b rootClosed_small26 smallSetup26_one
-  · exact layers_pair a b rootClosed_small27 smallSetup27_one
-  · exact layers_pair a b rootClosed_small28 smallSetup28_one
+  · exact layers_pair a b rootClosed_smallSetup23 smallSetup23_one
+  · exact layers_pair a b rootClosed_smallSetup24 smallSetup24_one
+  · exact layers_pair a b rootClosed_smallSetup25 smallSetup25_one
+  · exact layers_pair a b rootClosed_smallSetup26 smallSetup26_one
+  · exact layers_pair a b rootClosed_smallSetup27 smallSetup27_one
+  · exact layers_pair a b rootClosed_smallSetup28 smallSetup28_one
 
 #print axioms range16
 end WarmCore.Intake.Light.Stream
