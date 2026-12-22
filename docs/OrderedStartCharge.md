@@ -138,3 +138,14 @@ and it is at most 36. The cover obligation sees the full physical list
 of marks, its class and shape, and the first contacts from j+1.
 The row price uses `wholeMean'` with the earlier ranks together with
 owner labels in `PrefixCode`. This uses `Uniform2754CompleteFrontCount`.
+
+## High loads
+
+`Start.HighLoad.cell` proves 48 additional inequalities directly against
+the allocation. For width 64 and dates 10 through 25, these are class
+7 at load 72 and classes 6 and 7 at load 73. The single-marker bound
+is 1/2048. The checked cover counts for nine and ten markers give
+upper bounds of 3,593 and 12,932 templates respectively. Charging the
+remaining conditional probability at one suffices for the two ticks
+in each of these cells. `Start.HighLoad.reduce` leaves 27,038 cells
+after these and the geometric exclusions.
