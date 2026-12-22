@@ -7,6 +7,8 @@ the hot and warm codes (`tx`, `ty`), and `upperProfile` uses `0` for the cold co
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
 open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex Paired
+open PhysicalSum.ChainRim.Duty
+open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 open Reuse WideFinal
 open scoped Classical
