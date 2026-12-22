@@ -961,6 +961,16 @@ price vector to evaluate all columns by one product.
 one packed row at a time and sums the scaled rows. It needs only a field
 bound and room for the sum of products in each column.
 
+[D1ProbeCount](../src/Uniform2754IncompleteD1ProbeCount.lean) counts the
+active subsets that retain exactly `h` marks.
+[D1ProbeUnion](../src/Uniform2754IncompleteD1ProbeUnion.lean) proves
+that every such subset makes the same contribution to each of the two
+union prices, provided an old check retains the full cohort.
+[D1ProbeSupport](../src/Uniform2754IncompleteD1ProbeSupport.lean) proves
+that those two prices alone suffice for closing states above three
+centers. Each other price has zero payment away from its own center
+count.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
