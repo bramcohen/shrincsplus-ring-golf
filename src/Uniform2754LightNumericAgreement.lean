@@ -21,7 +21,7 @@ theorem Agree.row {q : Nat} {A B : Inputs} (h : Agree q A B)
   rw [rows, rows, h.weight i]
   by_cases zero : b = 0
   · subst b
-    simp only [ratio, if_pos rfl, h.width i, h.radix 0 (by decide),
+    simp only [ratio, if_true, h.width i, h.radix 0 (by decide),
       packedFold_support (h.base i) (h.hits i)]
   have pos : 1 ≤ b := by omega
   by_cases last : b = 7
