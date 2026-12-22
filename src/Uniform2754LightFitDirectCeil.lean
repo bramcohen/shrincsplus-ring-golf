@@ -48,7 +48,7 @@ theorem receiptFields_amount_le (cuts : Fin 28 → Thresholds) (rows : LateRows 
     (hsum : sumTo ceiling (t.val+1+1) ≤ cap) :
     receiptFields base cuts rows p t i (35+b) ≤ cap := by
   unfold receiptFields
-  rw [if_neg (by omega), fromStrips_amount]
+  rw [if_neg (by omega), fromStrips_amount _ _ _ b hb]
   exact directTotals_sum_le base (fittedTiles base cuts) rows t lo b i ceiling cap hk hsum
 
 #print axioms directTotals_sum_le
