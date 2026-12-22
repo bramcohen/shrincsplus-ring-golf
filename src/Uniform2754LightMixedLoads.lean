@@ -47,6 +47,37 @@ theorem mixed_checked_of_mirrors (cuts : Thresholds) (depth : ℕ)
 
 #print axioms mixed_checked_of_mirrors
 
+/-- Discharge the totals in ofBills without evaluating the original packed
+sources. Each of the 24 summands may use a different split depth. -/
+theorem mixed_totals_of_mirrors (cuts : Thresholds) (depth : ℕ)
+    (base : Fin 28 → Fin 3 → ℕ → Menu) (cap : Fin 28 → ℕ)
+    (three : ((FittedLoad.three (base 2)).inputs 2).total 2 ≤ cap 2 * 10^6)
+    (later : ∀ t : Fin 28, 3 ≤ t.val →
+      ∃ (d : ℕ → ℕ) (M : ℕ → BankLoad),
+        (∀ j < 24, packed t (d j) (base t) = M j) ∧
+        ((List.range 24).map fun j =>
+          let A := { (M j) with cuts := if t.val ≤ 18 then settingsAt t else cuts }
+          (((A.load t).inputs t).bill t (j/3) (j%3)).2).sum ≤ cap t * 10^6) :
+    ∀ t : Fin 28, 2 ≤ t.val →
+      ((mixedLoads cuts depth base t).inputs t).total t ≤ cap t * 10^6 := by
+  intro t lo
+  unfold mixedLoads
+  by_cases h : t = 2
+  · subst t
+    rw [if_pos rfl]
+    exact three
+  · have ne : t.val ≠ 2 := fun eq => h (Fin.ext eq)
+    obtain ⟨d, M, mirror, bound⟩ := later t (by omega)
+    rw [if_neg h, TicketInputs.total]
+    refine le_trans (le_of_eq ?_) bound
+    apply congrArg List.sum
+    apply List.map_congr_left
+    intro j hj
+    rw [packedLoads_eq_mirror cuts depth base t (d j) (M j)
+      (mirror j (List.mem_range.mp hj))]
+
+#print axioms mixed_totals_of_mirrors
+
 theorem mixed_valid (cuts : Thresholds) (depth : ℕ) (base : Fin 28 → Fin 3 → ℕ → Menu)
     (t : Fin 28) (flight : 19 ≤ t.val → Reuse.Check grid cuts t) :
     (mixedLoads cuts depth base t).Unpacked t := by
