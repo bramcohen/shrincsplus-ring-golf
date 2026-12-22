@@ -1062,6 +1062,8 @@ proves `seventhPrices` and `SliceSeventhBounds` supplies `seventhPlan` and
 
 [D1MiddleSeed](../src/Uniform2754IncompleteD1MiddleSeed.lean) proves that the date-four transition into a later block uses the same draws and retained marks as the date-seven seed calculation, with flags cleared in the continuation. [D1MiddleStart](../src/Uniform2754IncompleteD1MiddleStart.lean) applies the resulting bound to final dates eight through thirteen for the checked loads.
 
+[D1MiddleCore](../src/Uniform2754IncompleteD1MiddleCore.lean) carries flags between dates and applies the rank price at a block boundary. [D1MiddleScalar](../src/Uniform2754IncompleteD1MiddleScalar.lean) accounts for an extra 48 bits in the denominator. [D1MiddleReward](../src/Uniform2754IncompleteD1MiddleReward.lean) and [D1MiddleFold](../src/Uniform2754IncompleteD1MiddleFold.lean) verify the resulting integer recurrence through date seven for centers up to 34, away from the reset and final dates.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
