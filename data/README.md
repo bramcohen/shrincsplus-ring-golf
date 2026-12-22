@@ -4,6 +4,22 @@ Small inputs that the generators in `../generators/` read, or that the provenanc
 modules in `../src/` cite. No Lean module reads any file at elaboration time: every table is
 inlined in the `.lean` sources, so these files are only needed to regenerate or re-audit them.
 
+## Weighted projection receipts
+
+Run `python3 -B generators/Uniform2754ChainLateProofDpSharedRows.py SharedPrices.txt OUTPUT`
+alongside the shared late weighted plans. Use an external output directory.
+The optional `--pilot` selects date 32 and width 64 for both generators.
+
+The price file has 447 whitespace-separated records of eleven decimal
+integers. Each gives the date, width index, load, plan load, three factor
+numerators over 4096, the numerator and positive denominator of the
+profile envelope scaled by `2048^load`, the initial ceiling in units of
+`2^-256`, and the allocated ticks. Lean checks the tariff inequalities
+in 24 modules and combines them with the 50 plan modules. The aggregate
+module `Uniform2754ChainLateProofDpSharedRows` checks key coverage and the
+sum of ticks. Its theorem `Rows.weightedProjection` bounds the projected
+component used by `Rows.pooledFit`.
+
 ## Included (each under 2 MiB)
 
 | File | Bytes |
@@ -34,6 +50,30 @@ inlined in the `.lean` sources, so these files are only needed to regenerate or 
 | `route_hits.txt` | 144,971 |
 | `u34_gap_moments.csv` | 1,482,574 |
 | `u34_gap_reprice.csv` | 39,054 |
+
+## Reproducing the weighted late inputs
+
+From the repository root run
+`python3 -B generators/Uniform2754LateWeightedInputs.py OUTPUT`
+with a directory outside the source tree. This uses the group endpoints in
+`Uniform2754LateWeightedShare.py`, the rank prices in
+`src/Uniform2754LateWeightedWalk.lean`, and the banks in
+`src/Alias29Pooled.lean`. The script computes template counts from the
+interval recurrence, compiles `Uniform2754LateWeightedSearch.cpp` in a
+temporary directory, and prints both file hashes.
+
+The reference run used arm64 macOS, Python 3.15.2, NumPy 2.5.4 and Homebrew
+Clang 23.1.5 with `-std=c++17 -O3`. The search also requires `timeout` on
+PATH. Compiler and math library differences can change the floating-point
+proposals. The exact repricing stage can be run separately with
+`--prices-only` on a directory containing `LatePlans.txt`. It uses Python's
+standard library and ignores the floating-point diagnostics. Lean checks
+both the plan inequalities and the prices independently.
+
+| External input | SHA-256 |
+|---|---|
+| `LatePlans.txt` | `15c84e50f1114ae831d3ae2e4998fcd9b0d3c1229fac7bcfa0200ead80370009` |
+| `SharedPrices.txt` | `10d325835aa5e01a0589b6135e0c7f3e029f84a4d6a7072d98bf5097e3948b46` |
 
 ## Build timings (`build_timings.csv`)
 
@@ -90,3 +130,35 @@ The uncompressed rate-bank outputs were reproduced byte for byte for b0, b2, b3 
 
 The rate-bank input `ordinary.dat` (19,825,347 bytes, 6-block "end" version) is written by
 `../generators/pack_high_prep.py`, which also needs `offblock_rank.dat` (not included, see above).
+
+## Shared late weighted plans
+
+After generating the exact prefix dependencies, run
+`python3 -B generators/Uniform2754LateWeightedShare.py LatePlans.txt OUTPUT`
+with an output directory outside the source tree. The optional `--pilot`
+selects date 32 and width 64, covering loads 10 through 28.
+
+The external input has one whitespace-separated record per plan. The first
+six decimal integers give the last date, width index, load and three factor
+numerators over 4096. Two diagnostic fields are ignored. Each remaining
+field gives the excess, ratio and packed cells for one date, in order from
+zero to the last date inclusive. Separate these three numbers with commas.
+The first two are decimal integers over 65536 and the third is hexadecimal
+in the format of `Uniform2754LateWeightedRecipe`.
+
+Each of 50 modules checks a plan at its largest load and computes a
+separate initial ceiling for each covered load. The 447 resulting
+`Fast.Shared` bounds still need the profile tariff inequalities in
+`Fast.Shared.census_sum` to certify the projected charges.
+
+## Late projection receipts
+
+Run `python3 -B generators/Uniform2754ChainLateProofDpRows.py INPUT OUTPUT`
+with the integer prefix weights `W5Upper.csv` and projection allocations
+`W5Bills.csv` in INPUT. These are external products of W5Upper.py and
+W5UpperCheck.py. The generator reads 72,144 weights and 447 budgets.
+Use `--pilot` to emit only the grouped row at date 32, width 64 and load 28.
+Keep OUTPUT outside the source tree. Each generated module checks its
+projection budget by kernel reduction. The aggregate module checks that
+the keys cover the required rows. The forward bound on the supplied
+weights is the separate `Rows.ReceiptMasses` hypothesis.
