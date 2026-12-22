@@ -10162,6 +10162,7 @@ globs = [
   "Uniform2754LightCompleteOrdered",
   "Uniform2754LightCompletePool",
   "Uniform2754LightCompletePrice",
+  "Uniform2754LightComputedSupply",
   "Uniform2754LightContractedBound",
   "Uniform2754LightContractedGroup",
   "Uniform2754LightCost",
