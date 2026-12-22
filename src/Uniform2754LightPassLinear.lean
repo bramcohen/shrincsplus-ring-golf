@@ -24,8 +24,8 @@ private theorem pass_expand (D R q k x y a c : ℕ) (T : ℕ → ℕ → ℕ) (W
 
 theorem pass_linear (D R q k x y a c : ℕ) (W : Prices) (size : k+x ≤ q)
     (m : ℕ) (v : ℕ → ℕ) (T : ℕ → ℕ → ℕ → ℕ) :
-    sumTo (fun z => v z * pass D R q k x y a c (T z) W) m =
-      pass D R q k x y a c (fun n e => sumTo (fun z => v z * T z n e) m) W := by
+    _root_.Uniform2754.LightCost.sumTo (fun z => v z * pass D R q k x y a c (T z) W) m =
+      pass D R q k x y a c (fun n e => _root_.Uniform2754.LightCost.sumTo (fun z => v z * T z n e) m) W := by
   simp only [pass_expand _ _ _ _ _ _ _ _ _ _ size, lightSumTo_eq, sum_mul, mul_sum]
   rw [sum_comm (s := range m)]
   refine sum_congr rfl fun n _ => ?_
