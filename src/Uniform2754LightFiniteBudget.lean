@@ -27,7 +27,7 @@ theorem finite_budget {P : RootPack} (ok : P.Valid)
     (later : ∀ t : Fin 28, 3 ≤ t.val → Agree (t.val+1) (A (t.val+1))
       (pooledInputs t ((data t).load t (base t)) (data t).hits
         (fun b i => tileTotal (t.val+1) ((data t).bounds b i)))) :
-    budget P A = loadPlanCheck (tileBudget p tags hits base data) := by
+    _root_.Uniform2754.LightNumericBill.budget P A = loadPlanCheck (tileBudget p tags hits base data) := by
   let B : ℕ → BillInputs := fun q =>
     if h : 4 ≤ q ∧ q ≤ 28 then
       let t : Fin 28 := ⟨q-1, by omega⟩
@@ -37,18 +37,18 @@ theorem finite_budget {P : RootPack} (ok : P.Valid)
   have rest (t : Fin 28) (lo : 3 ≤ t.val) :
       B (t.val+1) = tileBill t ((data t).load t (base t)) (data t).hits (data t).bounds := by
     simp only [B, dif_pos (show 4 ≤ t.val+1 ∧ t.val+1 ≤ 28 by omega)] <;> rfl
-  have eq3 : cap 3 (rows P 3 (A 3)) = cap 3 (rows P 3 (B 3)) := by
+  have eq3 : _root_.Uniform2754.LightRowPlan.cap 3 (_root_.Uniform2754.LightNumericBill.rows P 3 (A 3)) = _root_.Uniform2754.LightRowPlan.cap 3 (_root_.Uniform2754.LightNumericBill.rows P 3 (B 3)) := by
     rw [start]
     exact pooledCap_eq P 2 (FittedLoad.three p) hits
       (fun b i => (FittedLoad.storedRatio p tags hits b i).1) (A 3) first
   have eq (t : Fin 28) (lo : 3 ≤ t.val) :
-      cap (t.val+1) (rows P (t.val+1) (A (t.val+1))) =
-        cap (t.val+1) (rows P (t.val+1) (B (t.val+1))) := by
+      _root_.Uniform2754.LightRowPlan.cap (t.val+1) (_root_.Uniform2754.LightNumericBill.rows P (t.val+1) (A (t.val+1))) =
+        _root_.Uniform2754.LightRowPlan.cap (t.val+1) (_root_.Uniform2754.LightNumericBill.rows P (t.val+1) (B (t.val+1))) := by
     rw [rest t lo]
     exact pooledCap_eq P t ((data t).load t (base t)) (data t).hits
       (fun b i => tileTotal (t.val+1) ((data t).bounds b i)) _ (later t lo)
   let tail (X : ℕ → BillInputs) := _root_.Uniform2754.LightCost.sumTo
-    (fun j => cap (3+j+1) (rows P (3+j+1) (X (3+j+1)))) 25
+    (fun j => _root_.Uniform2754.LightRowPlan.cap (3+j+1) (_root_.Uniform2754.LightNumericBill.rows P (3+j+1) (X (3+j+1)))) 25
   have same : tail A = tail B := by
     unfold tail
     rw [lightSumTo_eq, lightSumTo_eq]
@@ -56,7 +56,7 @@ theorem finite_budget {P : RootPack} (ok : P.Valid)
     have bound := mem_range.mp hj
     exact eq ⟨3+j, by omega⟩ (by change 3 ≤ 3+j; omega)
   rw [← numeric_budget ok p tags hits base data B start rest]
-  unfold budget _root_.Uniform2754.LightRowPlan.check
+  unfold _root_.Uniform2754.LightNumericBill.budget _root_.Uniform2754.LightRowPlan.check
   unfold tail at same
   rw [eq3, same]
 
