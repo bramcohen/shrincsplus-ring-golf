@@ -44,13 +44,33 @@ theorem le_need_mul (s v : Nat) (hs : s ≠ 0) : v ≤ need s v * s := by
 variable (q D : Nat) (p : Nat → Nat → Nat)
   (value : Bool → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat)
 
+/-- The part of `liveScale` common to every `z` for fixed `h, k, x, y`. -/
+def scalePrefix (D k x y : Nat) (p : Nat → Nat → Nat) (h : Bool) : Nat :=
+  let g := 3*h.toNat + min k 2
+  D * p g 0 ^ k * p g 1 ^ x * p g 2 ^ y
+
+/-- `liveScale` as the shared prefix times `p g 3 ^ z`, then the shift. -/
+def scaleAt (q D k x y z : Nat) (p : Nat → Nat → Nat) (h : Bool) : Nat :=
+  let g := 3*h.toNat + min k 2
+  (scalePrefix D k x y p h * p g 3 ^ z) <<< (24 * (q-k-x-y-z))
+
+theorem liveScale_factor (q D k x y z : Nat) (p : Nat → Nat → Nat) (h : Bool) :
+    liveScale q D k x y z p h = scaleAt q D k x y z p h := rfl
+
+/-- On the boundary `q = k + x + y` with `z = 0` the scale is the prefix itself. -/
+theorem liveScale_boundary (q D k x y : Nat) (p : Nat → Nat → Nat) (h : Bool) (hq : q = k + x + y) :
+    liveScale q D k x y 0 p h = scalePrefix D k x y p h := by
+  have e : q-k-x-y = 0 := by omega
+  rw [liveScale_factor]
+  simp [scaleAt, e]
+
 def cell (h : Bool) (k x y z a c d : Nat) : Nat :=
   need (liveScale q D k x y z p h) (value h k x y z a c d)
 
 /-- On the boundary `q = k + x + y` the `z` range is the single value `z = 0` (and `rangeSize 0 = 1`), so only the label
 `d = 0` carries the single cell and every other label is zero; off the boundary the maximum over `z`. -/
 def mZ (h : Bool) (k x y a c d : Nat) : Nat :=
-  if q = k + x + y then (if d = 0 then cell q D p value h k x y 0 a c d else 0)
+  if q = k + x + y then (if d = 0 then need (scalePrefix D k x y p h) (value h k x y 0 a c d) else 0)
   else maxTo (fun z => if d < rangeSize z then cell q D p value h k x y z a c d else 0) (q-k-x-y+1)
 
 theorem ite_le_mZ (h : Bool) (k x y z a c d : Nat) (hz : z < q-k-x-y+1) :
@@ -63,6 +83,8 @@ theorem ite_le_mZ (h : Bool) (k x y z a c d : Nat) (hz : z < q-k-x-y+1) :
       have r0 : rangeSize 0 = 1 := by decide
       have d0 : d = 0 := by omega
       rw [if_pos hq, if_pos d0, if_pos hd]
+      unfold cell
+      rw [liveScale_boundary q D k x y p h hq]
       exact Nat.le_refl _
     · rw [if_neg hq]
       exact le_maxTo (fun z => if d < rangeSize z then cell q D p value h k x y z a c d else 0)
