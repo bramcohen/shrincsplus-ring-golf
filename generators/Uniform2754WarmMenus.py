@@ -357,7 +357,7 @@ def encode(x):
 
 
 def band(q, m, k):
-    if q == 9:
+    if q >= 9:
         if m == 8 and k >= 5:
             return 6
         if (m == 8 and k >= 2) or (m == 4 and k >= 4):
@@ -430,9 +430,12 @@ def five(front, tight=False):
     return {k + (j,): x for k, xs in entries.items() for j, x in enumerate(xs)}
 
 
-def emit(out, name, **tables):
-    path = Path(__file__).with_name("warm") / (name + ".lean.in")
+def emit(out, name, load=None, **tables):
+    template = "TraceLagHornerAnyQ9" if load else name
+    path = Path(__file__).with_name("warm") / (template + ".lean.in")
     body = path.read_text()
+    if load:
+        body = body.replace("Small.L9", f"Small.L{load}").replace("⟨9,by", f"⟨{load},by")
     for key, rows in tables.items():
         lines = []
         for args, value in (
@@ -456,7 +459,7 @@ def generate(out):
     yield emit(
         out, "FiveMenus", upF=five(True), upG=five(False), tight=five(False, True)
     )
-    for q in (8, 9):
+    for q in (8, 9, 10, 11):
         left, right = menus(q, True), menus(q, False)
         quotes = prices(q, left, right)
         if q == 8:
@@ -465,7 +468,8 @@ def generate(out):
         else:
             yield emit(
                 out,
-                "TraceLagHornerAnyQ9",
+                f"TraceLagHornerAnyQ{q}",
+                load=q,
                 earlyData=left,
                 lateData=right,
                 prices=quotes,

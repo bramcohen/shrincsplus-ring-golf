@@ -17,3 +17,16 @@ Loads 8 and 9 use rounded integer steps and pack each upper bound in a
 40-bit slot with a 28-bit mantissa and the exponent starting at bit 29.
 The mask prices convolve the decoded bounds before a second upward rounding.
 The generator proposes witnesses. Lean checks the menu and price inequalities.
+
+The same command includes the load-10 and load-11 menus. To rebuild
+the cohort inputs for loads 8 through 11, also run
+
+```sh
+python3 -B generators/Uniform2754WarmCohorts.py .build/warm
+(cd .build/warm && shasum -a 256 -c ../../generators/warm/COHORTS.sha256)
+```
+
+The three integer weights per load in `data/Uniform2754WarmWidths.csv`
+are proposals. TraceLagWidth independently normalizes the rational
+weights using their greatest common divisor. The cohort identities and
+the connection to the width basis are checked in Lean.
