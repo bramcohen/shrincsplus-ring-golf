@@ -199,3 +199,10 @@ owner and the ticket count for each inactive owner. It takes a common
 count ceiling over target tapes and a degree bound on the rolling
 table. This estimate can lose the saving from summing over the target
 site, so the earlier relative-position results remain separate.
+
+## Averaging prefix counts
+
+`Start.Seeds.joint` factors the owner counts out of the degree mix
+for each target tape before averaging. This retains the average of the
+product, so a row can restrict the eligible prefixes. The active site
+caps are still individual in this estimate.
