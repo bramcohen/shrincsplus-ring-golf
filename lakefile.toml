@@ -6335,6 +6335,8 @@ globs = [
   "Uniform2754CompleteContraction",
   "Uniform2754CompleteExactMax",
   "Uniform2754CompleteOmit",
+  "Uniform2754CompleteOccupancy",
+  "Uniform2754CompletePolynomial",
   "Uniform2754CompleteInvoice",
   "Uniform2754CompletePieces",
   "Uniform2754CompletePartRate",
