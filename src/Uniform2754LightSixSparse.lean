@@ -25,7 +25,9 @@ theorem sumTo_all_zero (f : Nat → Nat) (n : Nat) (h : ∀ j, j < n → f j = 0
 
 theorem sumTo_first (f : Nat → Nat) (n : Nat) (hn : 1 ≤ n) (h : ∀ j, 1 ≤ j → j < n → f j = 0) :
     sumTo f n = f 0 := by
-  rw [sumTo_trunc f 1 n hn h, sumTo_succ, sumTo_zero, Nat.zero_add]
+  rw [sumTo_trunc f 1 n hn h]
+  show sumTo f 0 + f 0 = f 0
+  rw [sumTo_zero, Nat.zero_add]
 
 theorem sixAmount_sparse (q : Nat) (ord : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat) (wild : Nat → Nat)
     (fee : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat)
