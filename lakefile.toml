@@ -10252,6 +10252,7 @@ globs = [
   "Uniform2754LightPilotBasics",
   "Uniform2754LightPlanRows",
   "Uniform2754LightPrefixSum",
+  "Uniform2754LightProbeRow",
   "Uniform2754LightProductBank",
   "Uniform2754LightRankBins",
   "Uniform2754LightRankFeeTable",
