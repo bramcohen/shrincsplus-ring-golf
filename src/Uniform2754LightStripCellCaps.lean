@@ -6,7 +6,6 @@ import Uniform2754LightClippedSum
 `stripCell` through `splitPrefix` and `bareCell` through `barePrefix`. Stage seven stays separate and uses no pass bound. -/
 namespace Uniform2754.LightNumericBill
 open Uniform2754.LightCost Uniform2754.LightPriceDigits Uniform2754.LightCountBill
-open WarmCore.Intake.Light
 
 /-- UNTESTED. The low part, `stripCell` for `b < 7`, from `splitPass` ceilings. -/
 theorem stripCell_le_cap (q : Nat) (i : Fin 3) (k : Nat) (d : StripInputs) (b x : Nat) (hb : b < 7)
