@@ -10510,6 +10510,7 @@ globs = [
   "Uniform2754LightShortField",
   "Uniform2754LightShortProduct",
   "Uniform2754LightSideBank",
+  "Uniform2754LightSixSide",
   "Uniform2754LightSleepChord",
   "Uniform2754LightSleepDrop",
   "Uniform2754LightSleepyPascal",
