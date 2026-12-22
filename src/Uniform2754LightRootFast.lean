@@ -18,6 +18,7 @@ def rootFast (s : Setup) : Bool :=
               (bounds (s.stage 0)) l i 0 F 0)
 
 theorem rootFast_rootTest (s : Setup) (h : rootFast s = true) : rootTest s = true := by
+  unfold rootFast at h
   unfold rootTest
   apply List.all_eq_true.mpr
   intro l hl
@@ -25,8 +26,7 @@ theorem rootFast_rootTest (s : Setup) (h : rootFast s = true) : rootTest s = tru
   intro i hi
   apply List.all_eq_true.mpr
   intro F hF
-  have row := List.all_eq_true.mp (List.all_eq_true.mp (List.all_eq_true.mp
-    (by unfold rootFast at h; exact h) l hl) i hi) F hF
+  have row := List.all_eq_true.mp (List.all_eq_true.mp (List.all_eq_true.mp h l hl) i hi) F hF
   have fa : foldAge (s.state 0) s.q (Setup.age s.u 0).1 (Setup.age s.u 0).2 1 l i 0 F 0 =
       Flow.start digit s.u s.q s.early s.late l i 0 0 F 0 0 *
         ((Setup.age s.u 0).1 + (Setup.age s.u 0).2*1)^(s.q-(l+i)) :=
