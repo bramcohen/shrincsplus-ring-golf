@@ -60,5 +60,39 @@ theorem cacheBound_of_keys (q : ℕ) (inc : Bool) (G : GroupCache)
   simpa only [keyed, integerGroup, integerGroupG, same] using bound
 
 #print axioms cacheBound_of_keys
+
+/-- The numeric cache can choose the class without forming a mask.
+The only nonconstant lanes are bits two and three in isolation. -/
+def indexLimit (v lim : ℕ) := if v = 4 ∨ v = 8 then min 11 lim else 0
+
+theorem indexLimit_eq (v lim : ℕ) (hv : v < 16) :
+    indexLimit v lim = groupKey (LightMaskList.maskOf v) lim := by
+  have bit2 : LightMaskList.maskOf 4 = {2} := by decide +kernel
+  have bit3 : LightMaskList.maskOf 8 = {3} := by decide +kernel
+  have same : (LightMaskList.maskOf v = {2} ∨ LightMaskList.maskOf v = {3}) ↔
+      (v = 4 ∨ v = 8) := by
+    constructor
+    · rintro (h | h)
+      · exact Or.inl (LightMaskList.maskOf_inj v hv 4 (by decide) (h.trans bit2.symm))
+      · exact Or.inr (LightMaskList.maskOf_inj v hv 8 (by decide) (h.trans bit3.symm))
+    · rintro (rfl | rfl)
+      · exact Or.inl bit2
+      · exact Or.inr bit3
+  simp only [groupKey, same, indexLimit]
+
+theorem index_group_eq (r q : ℕ) (d : Fin 4) (b lim : ℕ) (m : Mask) (v D j a : ℕ)
+    (hv : v < 16) :
+    let w := LightMaskList.maskOf v
+    let k := indexLimit v lim
+    (if r = 0 then integerGroup q d b k m w D j a else integerGroupG r q d b k m w D j a) =
+    (if r = 0 then integerGroup q d b lim m w D j a else integerGroupG r q d b lim m w D j a) := by
+  have key : lateClass (LightMaskList.maskOf v) (indexLimit v lim) =
+      lateClass (LightMaskList.maskOf v) lim := by
+    rw [indexLimit_eq v lim hv, groupKey_eq]
+    unfold lateClass
+    split_ifs <;> omega
+  simp only [integerGroup, integerGroupG, key]
+
+#print axioms index_group_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
