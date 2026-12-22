@@ -9,12 +9,11 @@ open Reentry.Partial Reentry.Partial.Flex Paired
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 open Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
 open Reuse WideFinal
-open _root_.Uniform2754.LightCost (sumTo)
 noncomputable section
 set_option maxHeartbeats 2600000
 
 def sparseGroup (G : GroupDigits) (D j a : ℕ) (w : Mask → ℕ) :=
-  sumTo (fun k =>
+  _root_.Uniform2754.LightCost.sumTo (fun k =>
     let v := LightMaskList.maskOf k
     lanePay (w v) (fun _ => G v D j a)) 16
 
@@ -24,12 +23,12 @@ theorem sparseGroup_eq (G : GroupDigits) (D j a : ℕ) (w : Mask → ℕ) :
   simp only [sparseGroup, lightSumTo_eq, lanePay_eq]
 
 def sparseLow (G : GroupDigits) (q b s D gap c : ℕ) (w : Mask → ℕ) :=
-  sumTo (fun a =>
-    sumTo (fun j => lanePay (laneCore q gap (D+a) c j) fun _ =>
+  _root_.Uniform2754.LightCost.sumTo (fun a =>
+    _root_.Uniform2754.LightCost.sumTo (fun j => lanePay (laneCore q gap (D+a) c j) fun _ =>
       sparseGroup G D j a w * (D.factorial * (q-s-b).descFactorial a)) (q+1)) (q-s-b+1)
 
 def sparseHigh (G : GroupDigits) (q b s D : ℕ) (w : Mask → ℕ) :=
-  sumTo (fun a => sparseGroup G D 0 a w * (D.factorial * (q-s-b).descFactorial a) *
+  _root_.Uniform2754.LightCost.sumTo (fun a => sparseGroup G D 0 a w * (D.factorial * (q-s-b).descFactorial a) *
     (denominator 0 * 2048^(4*q-(D+a)))) (q-s-b+1)
 
 variable {r q : ℕ} {d : Fin 4} {b : ℕ} {m : Mask} {G : GroupDigits}
