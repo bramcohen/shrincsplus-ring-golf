@@ -10721,6 +10721,7 @@ globs = [
   "Uniform2754LightWeightYTile",
   "Uniform2754LightWeightedLanes",
   "Uniform2754LightWeightedPrice",
+  "Uniform2754LightWidthFactors",
   "Uniform2754LightWidthWeight",
   "Uniform2754LightWindowCheck",
   "Uniform2754LightWindowComplete",
