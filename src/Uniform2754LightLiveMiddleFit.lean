@@ -10,7 +10,7 @@ every `k + x <= q`, for any count tables `T k x` and lane tables `K k` that depe
 namespace Uniform2754.LightLiveFit
 open Uniform2754.LightPriceDigits (liveScale rangeSize rangeSize_le liveTile liveGate livePass)
 open Uniform2754.LightCountBill (Counts)
-open Uniform2754.LightWeightedLanes (Lanes)
+open Uniform2754.LightPriceDigits (Lanes)
 
 /-- The numerator of the middle stage gate, as a function of all window coordinates. -/
 def middleValue (D R q : Nat) (prev : Nat → Nat → Nat) (TT : Nat → Nat → Counts)
