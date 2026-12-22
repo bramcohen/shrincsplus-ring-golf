@@ -28,5 +28,20 @@ theorem digitRows_of_mirrorSlices {depth : ℕ} {i : Fin 3} {q : ℕ} {inc fst :
     (checkWitnessWindow_of_split (show w.k+w.x ≤ q by omega) (windowSlice_sound slices w hw))
 
 #print axioms digitRows_of_mirrorSlices
+
+/-- Use the packed terminal check directly as the source premise for
+the six-stage chain. Each flag has its own fee table. -/
+theorem terminalSource_of_mirrorSlices (depth q : ℕ) (hq : q ≤ 28)
+    (L : Bool → Window → ℕ) (T : Bool → FeeTable)
+    (M : Fin 3 → Bool → CellMirrors) (wit : Fin 3 → Bool → Window → ℕ → RowWitness)
+    (fees : ∀ h, FeeTableBound gridUnit q h (T h))
+    (valid : ∀ i h, (M i h).Valid (T h) i q h false)
+    (slices : ∀ i h, ∀ k ≤ q,
+      mirrorSlice depth i q h false (M i h) (fun w => L h w / 3999) (wit i h) k = true) :
+    TerminalSource q L :=
+  terminalSource_of_digitRows q L fun i h =>
+    digitRows_of_mirrorSlices hq (fees h) (valid i h) (slices i h)
+
+#print axioms terminalSource_of_mirrorSlices
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
