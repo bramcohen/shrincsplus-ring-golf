@@ -11520,6 +11520,7 @@ globs = [
   "Uniform2754LightWarmPair64",
   "Uniform2754LightWarmPlan",
   "Uniform2754LightWarmReceipt",
+  "Uniform2754LightWarmRemaining",
   "Uniform2754LightWarmRoot16Q20",
   "Uniform2754LightWarmRoot32Q20",
   "Uniform2754LightWarmRoot64Q20",
