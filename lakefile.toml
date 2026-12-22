@@ -10180,6 +10180,7 @@ globs = [
   "Uniform2754LightFullMatrix",
   "Uniform2754LightGapLoad",
   "Uniform2754LightGapPrice",
+  "Uniform2754LightGridPlan",
   "Uniform2754LightGrossFits",
   "Uniform2754LightGroupCoefficient",
   "Uniform2754LightGroupDot",
