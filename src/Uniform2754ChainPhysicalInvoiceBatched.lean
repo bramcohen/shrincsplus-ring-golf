@@ -14,20 +14,25 @@ def batchedTargets : Prices exactRows :=
 /-- Round the total upward to a thousandth of a μG. -/
 def batchedUpper : ℚ := (⌈batchedTargets.total * 1000⌉ : ℚ) / 1000
 
-def batchedReserve : ℚ := 62378397285/10^7 - batchedUpper - 1011982/1000
+/-- The high-load allowance includes one μG for the ordered early cells. -/
+def batchedDeep : ℚ := 1012982/1000
+
+def batchedReserve : ℚ := 62378397285/10^7 - batchedUpper - batchedDeep
 
 theorem batchedLegacy : (870209284 : ℚ) ≤ batchedLateTicks := by decide +kernel
 
 theorem batchedRoom :
     batchedTargets.warm - (Prices.targets exactRows).warm = 31527/1000 ∧
     batchedTargets.total ≤ batchedUpper ∧
-    batchedUpper + 1011982/1000 + batchedReserve = 62378397285/10^7 ∧
+    batchedUpper + batchedDeep + batchedReserve = 62378397285/10^7 ∧
     0 ≤ batchedReserve := by decide +kernel
 
+theorem batchedDeepCap : batchedDeep ≤ 273258277/10^5 := by decide +kernel
+
 theorem batchedFit (h : Inputs batchedTargets)
-    (deep : largeBill (during deepRate) ≤ (1011982/1000) / 10^6) :
+    (deep : largeBill (during deepRate) ≤ (batchedDeep) / 10^6) :
     ∃ room, Ledger2754.Fits room ∧ 0 ≤ room + Draw2754.gain := by
-  refine fit h deep Prices.room.1 ?_
+  refine fit h deep batchedDeepCap ?_
   linarith only [batchedRoom.2.1,batchedRoom.2.2.1,batchedRoom.2.2.2]
 #print axioms batchedFit
 end
