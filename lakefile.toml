@@ -9705,6 +9705,7 @@ globs = [
   "Uniform2754LightBroadMatrix",
   "Uniform2754LightCachedBound",
   "Uniform2754LightCellCheck",
+  "Uniform2754LightCellMirrors",
   "Uniform2754LightChainChecks",
   "Uniform2754LightChainTerminal",
   "Uniform2754LightCheckedSplit",
