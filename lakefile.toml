@@ -10609,6 +10609,7 @@ globs = [
   "Uniform2754LightTicketTiles",
   "Uniform2754LightTicketUpper",
   "Uniform2754LightTicketWord",
+  "Uniform2754LightTiledLocal",
   "Uniform2754LightTiledSharedTotal",
   "Uniform2754LightTopDiv",
   "Uniform2754LightTreeLookup",
