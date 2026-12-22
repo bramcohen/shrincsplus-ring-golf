@@ -9781,6 +9781,7 @@ globs = [
   "Uniform2754LightGroupMenu",
   "Uniform2754LightGroupOffset",
   "Uniform2754LightGroupPair",
+  "Uniform2754LightGroupProduct",
   "Uniform2754LightGroupSide",
   "Uniform2754LightGroupSources",
   "Uniform2754LightGroupTickets",
