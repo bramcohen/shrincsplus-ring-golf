@@ -146,3 +146,14 @@ The generator uses the rank weights from `Uniform2754RimArithmeticGuard`
 to pack the 16 mask counts per rank in base 1024. It checks all 79 centered
 moments against the independent guard count in `Uniform2754WarmReplay.py`.
 The generated modules check the packed rows against the Lean definitions.
+
+### Signed support
+
+Run `python3 -B generators/Uniform2754WarmRoutes.py OUTPUT` with NumPy
+installed and compare stdout with `generators/warm/Routes.sha256`.
+The generator pairs consecutive signed slots, joins the two early pairs
+at matching cuts and groups the 456 jobs by their 184 rank patterns.
+It computes each proposed endpoint list separately from the four-slot
+recurrence. The generated Lean modules verify the pair banks, job order
+and signed endpoint expansions. The four pair banks also cover the late
+slots starting at the midpoint cuts.
