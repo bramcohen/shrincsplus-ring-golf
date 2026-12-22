@@ -14,7 +14,7 @@ open _root_.Uniform2754.PriceBridge (proj)
 theorem deep_of_program (G : Fin 3 → ℕ → ℕ) (p : Fin 3 → ℕ → ℕ → Fin 9 → ℚ)
     (last lastF : Fin 3 → ℕ → ℕ → ℚ)
     (hp : ProjectedCells proj) (hr : DeltaPriced) (ht : OneTerminal)
-    (gap : ∀ k n,29 ≤ n → n ≤ 73 → Active k n → sharedInvoice k n (G k n))
+    (gap : BeforePaid G)
     (start : ∀ k n,29 ≤ n → n ≤ 73 → Active k n →
       ∀ j,j<26 → ∀ m,piece k n j m ≤ p k n j m)
     (shortFine : ∀ k e, AtBy fineDest k e →
@@ -26,7 +26,7 @@ theorem deep_of_program (G : Fin 3 → ℕ → ℕ) (p : Fin 3 → ℕ → ℕ �
     (amount : programFine G (coarseBase p) endpointPriceFine last lastF ≤
       (1059256222 : ℚ) / 2^20) :
     largeBill (during deepRate) ≤ (1012982/1000) / 10^6 := by
-  have h := pool_net_delta G p last lastF hp hr ht gap start shortFine other short
+  have h := pool_net_delta_paid G p last lastF hp hr ht gap start shortFine other short
   have nn : 0 ≤ (∑ x ∈ EndTable.reserveCells, ticks x 2) / 2^20 := by
     apply div_nonneg _ (by norm_num)
     exact sum_nonneg fun x _ => by unfold _root_.Uniform2754.PriceBridge.OrderedReserve.ticks; positivity
