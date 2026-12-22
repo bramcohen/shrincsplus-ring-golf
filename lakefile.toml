@@ -6333,6 +6333,8 @@ globs = [
   "Uniform2754ChainWitness",
   "Uniform2754Checks",
   "Uniform2754CompleteInvoice",
+  "Uniform2754CompletePrefix",
+  "Uniform2754CompletePrefixInvoice",
   "Uniform2754CompleteOrdered",
   "Uniform2754CompleteSizes",
   "Uniform2754DeltaReturn",
