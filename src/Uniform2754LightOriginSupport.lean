@@ -24,7 +24,10 @@ theorem packedFold_support {p r : Nat → Nat → Nat} {a b : Nat → Nat}
     (base : ∀ g < 6, ∀ j < 2, p g j = r g j)
     (hits : ∀ j < 24, a j = b j) (P : Packed) (q u R : Nat) :
     packedFold P q u R p a = packedFold P q u R r b := by
-  simp only [packedFold_eq, sixCore, sixRow, sixSide_support base hits]
+  have row : sixRow p a P.read = sixRow r b P.read := by
+    funext k
+    simp only [sixRow, sixSide_support base hits]
+  simp only [packedFold_eq, sixCore, row]
 
 #print axioms packedFold_support
 end Uniform2754.LightOriginFold
