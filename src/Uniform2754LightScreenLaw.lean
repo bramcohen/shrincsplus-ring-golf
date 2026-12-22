@@ -22,13 +22,13 @@ open CellChoice.Build CellChoice.Build.KeyTail
 /-- UNTESTED. A decoder for the strong game, from `Projection.law`. -/
 theorem strong_accDist (u : Key) (f : Failures) (h : strong f) :
     ∃ dec : BitVec 256 → Option Answer,
-      𝒮[Projection.accDist (config (strongKey u f h).model.game)] = 𝒮[Projection.decodeLaw dec] :=
+      𝒮[_root_.Alias29.TableRun.accDist (config (strongKey u f h).model.game)] = 𝒮[Projection.decodeLaw dec] :=
   ⟨Projection.classify _ _, Projection.law _ _⟩
 
 /-- UNTESTED. A decoder for the wide game, from `Projection.wideLaw`. -/
 theorem wide_accDist (u : Key) (a : Wide.SetData) :
     ∃ dec : BitVec 256 → Option Answer,
-      𝒮[Projection.accDist (config (Wide.game a u))] = 𝒮[Projection.decodeLaw dec] :=
+      𝒮[_root_.Alias29.TableRun.accDist (config (Wide.game a u))] = 𝒮[Projection.decodeLaw dec] :=
   ⟨Projection.wideClassify u.t a, Projection.wideLaw _ _⟩
 
 #print axioms strong_accDist
