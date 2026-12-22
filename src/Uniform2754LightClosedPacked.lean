@@ -21,7 +21,7 @@ set_option maxRecDepth 32000
 namespace BankLoad
 open _root_.Uniform2754.LightNumericBill (fitsRow receiptCheck sweepAux initialPayload)
 open _root_.Uniform2754.LightRootRead (pairedPacked)
-open _root_.Uniform2754.LightRowPlan (Rows total)
+open _root_.Uniform2754.LightRowPlan (Rows)
 
 theorem terminal_of_zero_width (base : Fin 28 → Fin 3 → ℕ → Menu)
     (cuts : Fin 28 → Thresholds) (p : Fin 3 → ℕ → Menu)
@@ -34,7 +34,7 @@ theorem terminal_of_zero_width (base : Fin 28 → Fin 3 → ℕ → Menu)
         (lateOfSweeps (data := cachedTiles base cuts emptyPacked.tagRows) sweeps)
         emptyPacked.stripRows t) b i (limits t b i) = true)
     (loads : ∀ t : Fin 28, 2 ≤ t.val →
-      total (t.val+1) (limits t) ≤ caps (t.val+1) * 10^6)
+      _root_.Uniform2754.LightRowPlan.total (t.val+1) (limits t) ≤ caps (t.val+1) * 10^6)
     (room : receiptCheck caps = true) :
     ∃ c : Fin 28 → ℕ,
       dutyPrice (naturalDeck gridUnit) ≤ ((∑ t, c t : ℕ) : ℚ) / 10^9 ∧

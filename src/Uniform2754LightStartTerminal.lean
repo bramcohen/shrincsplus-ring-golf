@@ -21,7 +21,7 @@ namespace BankLoad
 open _root_.Uniform2754.LightNumericBill (Payload EndRows traceSum fitsRow receiptCheck)
 open _root_.Uniform2754.LightLiveFit (unpackFast)
 open _root_.Uniform2754.LightRootRead (pairedPacked)
-open _root_.Uniform2754.LightRowPlan (Rows total)
+open _root_.Uniform2754.LightRowPlan (Rows)
 
 theorem terminal_of_cached_start (base : Fin 28 → Fin 3 → ℕ → Menu)
     (cuts : Fin 28 → Thresholds) (P : PackedPrices)
@@ -40,7 +40,7 @@ theorem terminal_of_cached_start (base : Fin 28 → Fin 3 → ℕ → Menu)
     (later : ∀ t : Fin 28, ∀ lo : 3 ≤ t.val, ∀ b < 8, ∀ i, fitsRow pairedPacked (t.val+1)
       (endPayload base cuts P rows E t lo) b i (limits t b i) = true)
     (loads : ∀ t : Fin 28, 2 ≤ t.val →
-      total (t.val+1) (limits t) ≤ caps (t.val+1) * 10^6)
+      _root_.Uniform2754.LightRowPlan.total (t.val+1) (limits t) ≤ caps (t.val+1) * 10^6)
     (room : receiptCheck caps = true) :
     ∃ c : Fin 28 → ℕ,
       dutyPrice (naturalDeck gridUnit) ≤ ((∑ t, c t : ℕ) : ℚ) / 10^9 ∧
