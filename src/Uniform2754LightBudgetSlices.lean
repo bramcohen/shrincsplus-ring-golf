@@ -18,16 +18,16 @@ namespace BankLoad
 open _root_.Uniform2754.LightCost
 
 def sliceCost (cap : ℕ → ℕ) (lo n : ℕ) :=
-  sumTo (fun j => cap (lo+j)) n
+  _root_.Uniform2754.LightCost.sumTo (fun j => cap (lo+j)) n
 
 theorem sliceCost_append (cap : ℕ → ℕ) (lo m n : ℕ) :
     sliceCost cap lo (m+n) = sliceCost cap lo m + sliceCost cap (lo+m) n := by
   unfold sliceCost
   induction n with
-  | zero => simp [sumTo]
+  | zero => simp [_root_.Uniform2754.LightCost.sumTo]
   | succ n ih =>
-    rw [Nat.add_succ, sumTo, ih, sumTo (fun j => cap (lo+m+j)) (n+1),
-      Nat.add_assoc (sumTo (fun j => cap (lo+j)) m), Nat.add_assoc lo m n]
+    rw [Nat.add_succ, _root_.Uniform2754.LightCost.sumTo, ih, _root_.Uniform2754.LightCost.sumTo (fun j => cap (lo+m+j)) (n+1),
+      Nat.add_assoc (_root_.Uniform2754.LightCost.sumTo (fun j => cap (lo+j)) m), Nat.add_assoc lo m n]
 
 theorem sliceCost_join {cap : ℕ → ℕ} {lo m n a b : ℕ}
     (left : sliceCost cap lo m ≤ a) (right : sliceCost cap (lo+m) n ≤ b) :
@@ -42,7 +42,7 @@ theorem loadPlanCheck_iff_slice (cap : ℕ → ℕ) :
   have shift : (fun j : ℕ => cap (3+j+1)) = (fun j => cap (3+1+j)) := by
     funext j
     exact congrArg cap (by omega)
-  rw [shift, show sliceCost cap 3 1 = cap 3 by simp [sliceCost, sumTo]]
+  rw [shift, show sliceCost cap 3 1 = cap 3 by simp [sliceCost, _root_.Uniform2754.LightCost.sumTo]]
 
 #print axioms sliceCost_join
 #print axioms loadPlanCheck_iff_slice
