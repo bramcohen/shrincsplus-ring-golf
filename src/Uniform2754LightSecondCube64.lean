@@ -20,16 +20,16 @@ theorem secondCube64 : cubeGuard smallSetup64 2 (smallSetup64.state 2) = true :=
   intro l hl
   have lt : l < 10 := List.mem_range.mp hl
   match l with
-  | 0 => shortRow64_0
-  | 1 => shortRow64_1
-  | 2 => shortRow64_2
-  | 3 => shortRow64_3
-  | 4 => shortRow64_4
-  | 5 => shortRow64_5
-  | 6 => shortRow64_6
-  | 7 => shortRow64_7
-  | 8 => shortRow64_8
-  | 9 => shortRow64_9
+  | 0 => exact shortRow64_0
+  | 1 => exact shortRow64_1
+  | 2 => exact shortRow64_2
+  | 3 => exact shortRow64_3
+  | 4 => exact shortRow64_4
+  | 5 => exact shortRow64_5
+  | 6 => exact shortRow64_6
+  | 7 => exact shortRow64_7
+  | 8 => exact shortRow64_8
+  | 9 => exact shortRow64_9
   | _+10 => omega
 
 #print axioms secondCube64
