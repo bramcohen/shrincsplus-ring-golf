@@ -131,11 +131,20 @@ end WarmCore.Intake.Light.Bulk.Matrix{q}
 
 def generate(q, u, e, t):
     label = f"Stream{u}Q{q}"
+    stage = [f"""import {p}Bulk
+import {p}BulkRoot
+import {p}BulkGross
+import {p}BulkBook{u}B1
+import {p}BulkBook16B7
+import {p}BulkMatrix{q}
+namespace WarmCore.Intake.Light.Stream.{label}
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 35000
+set_option exponentiation.threshold 65536
+"""]
     for n in range(6):
         book = f"Book{u}B1" if n == 0 else "Book16B7"
-        base = "" if n == 0 else f"import {p}{label}S{n-1}\n"
         if n:
-            base += f"import {p}BulkMatrix{q}\n"
             invoice = f"Bulk.invoice {q} Bulk.Matrix{q}.data"
             check = f"Bulk.boundsOK {q} Bulk.Matrix{q}.data"
             theorem = "Bulk.invoices"
@@ -146,15 +155,6 @@ def generate(q, u, e, t):
             check = f"Bulk.checks s 0 Bulk.{book}.data"
             theorem = "Bulk.bills"
             extra = ready = ""
-        stage = [f"""import {p}Bulk
-import {p}BulkRoot
-import {p}BulkGross
-import {p}Bulk{book}
-{base}namespace WarmCore.Intake.Light.Stream.{label}
-set_option maxHeartbeats 300000000
-set_option maxRecDepth 35000
-set_option exponentiation.threshold 65536
-"""]
         if n == 0:
             stage.append(
                 f"""def s : Setup := ⟨{u},{q},{e},{t},Cube{u}B1.data,Cube16B7.data⟩
@@ -199,15 +199,7 @@ theorem h{n+1} : Saved s {n+1} w{n+1} d{n+1} :=
 #print axioms h{n+1}
 """
         )
-        base = label + "S" + str(n)
-        save(base, "\n".join(stage))
-    save(
-        label,
-        f"""import {p}{base}
-namespace WarmCore.Intake.Light.Stream.{label}
-set_option maxHeartbeats 300000000
-set_option maxRecDepth 35000
-def fine := kept6
+    stage.append(f"""def fine := kept6
 def wild := wild6
 theorem allStages : (List.range 6).all s.test = true :=
   List.all_eq_true.mpr (fun i hi => h6.passed i (List.mem_range.mp hi))
@@ -218,8 +210,11 @@ theorem lost : (List.range {q+1}).map (s.old 6) = wild := by
   rw [← h6.costs]
   decide +kernel
 #print axioms lost
-""",
-    )
+""")
+    save(label, "\n".join(stage))
+    # The light sweep imports the last stage directly at load ten.
+    if q == 10:
+        save(label + "S5", f"import {p}{label}")
 
 
 def frame(q, spec):
