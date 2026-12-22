@@ -38,7 +38,7 @@ theorem warmPass_of_parts
     (tails : WarmTails) : WarmPass := by
   intro t ht i
   unfold reducedFlight
-  apply Bool.and_eq_true.mpr
+  rw [Bool.and_eq_true]
   refine ⟨?_, tails t ht i⟩
   by_cases h : 20 ≤ t.val
   · exact roots t h i
