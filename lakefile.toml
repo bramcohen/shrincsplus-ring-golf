@@ -10473,6 +10473,7 @@ globs = [
   "Uniform2754LightThreePaid",
   "Uniform2754LightThreeReducedTotal",
   "Uniform2754LightThreeRestart",
+  "Uniform2754LightThreeRootRow",
   "Uniform2754LightThreeRows",
   "Uniform2754LightThreeRowsTotal",
   "Uniform2754LightThreeSeven",
