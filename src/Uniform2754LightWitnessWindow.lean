@@ -66,5 +66,22 @@ theorem firstSource_of_checkedSlices (q : ℕ) (hq : q ≤ 28) (L : Window → �
     (of_decide_eq_true (windowSlice_sound ok w hw) i)
 
 #print axioms firstSource_of_checkedSlices
+
+/-- Terminal checks use both incoming flags and reserve the factor
+3999 before comparison, as required by the terminal digit bound. -/
+theorem terminalSource_of_checkedSlices (q : ℕ) (hq : q ≤ 28) (L : Bool → Window → ℕ)
+    (F : Bool → FeeTable) (fees : ∀ h, FeeTableBound gridUnit q h (F h))
+    (wit : Fin 3 → Bool → Window → ℕ → RowWitness)
+    (B : Fin 3 → Bool → Window → ℕ → CellBounds)
+    (valid : ∀ i h w, domain q w →
+      ValidWindowBounds (F h) i q h false w (wit i h w) (B i h w))
+    (ok : ∀ k ≤ q, windowSlice q k (fun w => decide (∀ (i : Fin 3) (h : Bool),
+      checkWitnessWindow i q w (L h w / 3999) (wit i h w) (B i h w) = true)) = true) :
+    TerminalSource q L := by
+  refine terminalSource_of_digitRows q L fun i h w hw => ?_
+  exact digitRows_of_checkedWindow hq (fees h) (valid i h w hw)
+    (of_decide_eq_true (windowSlice_sound ok w hw) i h)
+
+#print axioms terminalSource_of_checkedSlices
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
