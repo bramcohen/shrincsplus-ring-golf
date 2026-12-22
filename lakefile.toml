@@ -6228,6 +6228,7 @@ globs = [
   "Uniform2754CompleteOrdered",
   "Uniform2754CompletePins",
   "Uniform2754CompletePost",
+  "Uniform2754CompleteRegions",
   "Uniform2754CompleteSizes",
   "Uniform2754DeltaReturn",
   "Uniform2754Draw",
