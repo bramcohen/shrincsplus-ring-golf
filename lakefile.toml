@@ -10785,6 +10785,7 @@ globs = [
   "Uniform2754LightStageOneAmount",
   "Uniform2754LightStageOneFlag",
   "Uniform2754LightStageOneFold",
+  "Uniform2754LightStageOneFoldFlag",
   "Uniform2754LightStageOneGuard",
   "Uniform2754LightStageOneOff",
   "Uniform2754LightStageOneRank",
