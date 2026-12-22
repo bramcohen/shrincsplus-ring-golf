@@ -128,3 +128,13 @@ visit has depth ten. All other owners use their first visit or depth
 zero if absent. `Pivot.ticketBulk` applies the correction sum directly
 to these ticket counts for a complete eleven-level cover. Its sparse
 history and suffix price assumptions are explicit.
+
+## Joint rank and owner restrictions
+
+`Start.frontRows` applies W4's `CarrierEncode.frontPrice` to every
+physical class with j < 26. The census date is the first multiple of
+four at least ten dates after j+1. Its gap is between ten and thirteen,
+and it is at most 36. The cover obligation sees the full physical list
+of marks, its class and shape, and the first contacts from j+1.
+The row price uses `wholeMean'` with the earlier ranks together with
+owner labels in `PrefixCode`. This uses `Uniform2754CompleteFrontCount`.
