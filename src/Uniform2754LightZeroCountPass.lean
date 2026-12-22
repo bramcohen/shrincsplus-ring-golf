@@ -47,7 +47,7 @@ theorem splitPass_zero (D R q k x y a c : Nat) (p T : Nat → Nat → Nat) (K : 
           exact h0 hs))
   · intro hs
     rw [sumTo_mul_zero (fun n => D^(q-n) * R^(q-(k+n))) (q-k-x+1)]
-    exact le_rfl
+    exact Nat.le_refl _
   · intro hs
     exact Nat.le_of_eq (by rw [Nat.mul_zero])
 
