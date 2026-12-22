@@ -10646,6 +10646,7 @@ globs = [
   "Uniform2754LightScalarWords",
   "Uniform2754LightScanAll",
   "Uniform2754LightScanPeak",
+  "Uniform2754LightSecondClip",
   "Uniform2754LightSecondOne20",
   "Uniform2754LightSecondRow20",
   "Uniform2754LightSecondSlots",
