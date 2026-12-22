@@ -39,17 +39,22 @@ def generate():
         'set_option maxRecDepth 18000',
         '',
     ]
-    for q in range(6, 30):
+    for q in range(6, 55):
         lines.append(f'def packed{q} : ℕ := {witness(q)}')
         lines.append(f'theorem checked{q} : valid {q} packed{q} := by decide +kernel')
     lines.extend(['', 'def packed : ℕ → ℕ'])
-    for q in range(6, 30):
+    for q in range(6, 55):
         lines.append(f'  | {q} => packed{q}')
     lines.extend(['  | _ => 0', '', 'theorem checked {q : ℕ} (lo : 6 ≤ q) (hi : q ≤ 29) :',
                   '    valid q (packed q) := by', '  interval_cases q'])
     for q in range(6, 30):
         lines.append(f'  · exact checked{q}')
-    lines.extend(['', '#print axioms checked',
+    lines.extend(['', 'theorem checkedTo54 {q : ℕ} (lo : 6 ≤ q) (hi : q ≤ 54) :',
+                  '    valid q (packed q) := by', '  by_cases h : q ≤ 29',
+                  '  · exact checked lo h', '  have h30 : 30 ≤ q := by omega', '  interval_cases q'])
+    for q in range(30, 55):
+        lines.append(f'  · exact checked{q}')
+    lines.extend(['', '#print axioms checkedTo54',
                   'end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Complete', ''])
     filename.write_text('\n'.join(lines))
 
