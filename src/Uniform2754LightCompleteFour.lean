@@ -27,6 +27,39 @@ theorem complete_from_five
     exact ⟨_, paid_four⟩
   exact later i (by omega)
 
+/-- Load five has a single possible size group. The early dates
+below the major threshold need no check. -/
+theorem paid_five (u : Fin 44 → Fin 3 → ℕ)
+    (pay : ∀ j : Fin 44, inRange j → ∀ k : Fin 3, 5 ≤ k.val+j.val →
+      10^6 * Load.commonPrice k (interiorLoad 1) * occurrenceCost (shape j.val 4) k 5 ≤
+        (u j k : ℚ) / 2^20)
+    (room : (∑ j, ∑ k, u j k) ≤ 1831) :
+    Paid 1 (fun j k m => if m = 0 then u j k else 0) := by
+  constructor
+  · intro j hj k m possible
+    have floor : Major.threshold k.val j.val ≤ 5 := possible.1
+    have date : 5 ≤ k.val+j.val := by
+      unfold Major.threshold at floor
+      split at floor <;> omega
+    have shapeOnly := possible.2.2
+    change (if m.val = 7 then 10 ≤ (5 : ℕ) else
+      m.val+4 < 5 ∧ 8 ≤ k.val+j.val+(m.val+4)) at shapeOnly
+    have eq : m = 0 := by
+      apply Fin.ext
+      change m.val = 0
+      split at shapeOnly <;> omega
+    subst m
+    rw [if_pos rfl]
+    have inside : interior j.val := ⟨hj.1, hj.2.trans (by decide)⟩
+    refine le_trans ?_ (pay j hj k date)
+    unfold charge
+    exact mul_le_mul_of_nonneg_left
+      (Sizes.bounded (m := 0) (k := k) (n := 5) inside (by decide))
+      (by unfold Load.commonPrice Load.common; positivity)
+  · change (∑ j, ∑ k, ∑ m : Fin 8, if m = 0 then u j k else 0) ≤ 1831
+    simpa using room
+
+#print axioms paid_five
 #print axioms paid_four
 #print axioms complete_from_five
 end CompleteInvoice
