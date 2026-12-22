@@ -6,7 +6,7 @@ import Uniform2754LightPackedComplete
 `CompleteInvoice.Paid` obligations for loads five and later), `incomplete` (`totalCost gapRows <= batchedTargets.gap`), `late`
 (`Edge.late * 10^6 <= batchedTargets.late`), a `BankLoad.PackedPlan batchedTargets` (which carries the retained field) and the deep
 bill bound. With `security_of_chain` this concludes `candidate.Security`: each premise is one owner result, so this is the statement
-that closes the ledger path once those five land. No `sorry`. -/
+that closes the ledger path once those five land. `candidate` is the fixed candidate of `Alias29Images` (signature size 2755), so this is not a statement about a 2754 instance. No `sorry`. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical
 open Short2755.Primary.RootGame.Alias29.External
 open Contacts
