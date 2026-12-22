@@ -65,6 +65,39 @@ theorem retained (now : Current) {K : GridInvoice.WidthPolicy} {Y : GridInvoice.
 
 #print axioms joined_le
 #print axioms retained
+
+open LeanBridge (binding)
+
+/-- Read the occupation and wild counts already defined by the grid.
+No second copy of the seven prefix columns is required. -/
+def ofGrid (t : Fin 28) (cuts : Thresholds) (L : Window → ℕ) (p : Fin 3 → ℕ → Menu) :
+    TicketInputs where
+  first := L
+  menus := p
+  ordinary := fun i j w =>
+    let z := binding grid (Event.width i) (t.val+1) (cuts i t).1 (cuts i t).2
+    z.state j w.k w.x w.y w.z w.tx w.ty w.tz
+  wild := fun i j =>
+    (binding grid (Event.width i) (t.val+1) (cuts i t).1 (cuts i t).2).old j
+
+theorem valid_ofGrid (t : Fin 28) (cuts : Thresholds) (L : Window → ℕ)
+    (p : Fin 3 → ℕ → Menu) (Z : Bool → Window → ℕ)
+    (first : FirstSource (t.val+1) L) (terminal : TerminalSource (t.val+1) Z)
+    (price : ∀ i, TerminalPrice (t.val+1) (p i 0) Z)
+    (step : ∀ i, ∀ m < 6, Stage (Event.width i) (7-(m+1)) (t.val+1) (p i (m+1)) (p i m))
+    (saved : t.val ≤ 18 → cuts = settingsAt t)
+    (flight : 19 ≤ t.val → Reuse.Check grid cuts t)
+    (fits : 19 ≤ t.val → ∀ (i : Fin 3) (j : Fin 6), ∀ k ≤ t.val+1,
+      let z := binding grid (Event.width i) (t.val+1) (cuts i t).1 (cuts i t).2
+      fitsColumn (t.val+1) (jointSource (z.state j.val) (z.old j.val)) k = true) :
+    (ofGrid t cuts L p).Valid t cuts Z := by
+  refine ⟨first, terminal, price, step, ?_, saved, flight, fits⟩
+  intro i j _ k _
+  simp only [prefixSlice, List.all_eq_true, decide_eq_true_eq]
+  intro x _ y _ z _ a _ b _ c _
+  exact le_rfl
+
+#print axioms valid_ofGrid
 end TicketInputs
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
