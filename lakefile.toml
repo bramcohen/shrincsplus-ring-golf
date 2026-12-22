@@ -10177,6 +10177,7 @@ globs = [
   "Uniform2754LightDotWindows",
   "Uniform2754LightEvalCached",
   "Uniform2754LightEvalTariff",
+  "Uniform2754LightExactHits",
   "Uniform2754LightFactorSums",
   "Uniform2754LightFactoredStage",
   "Uniform2754LightFastWords",
