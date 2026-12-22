@@ -10,7 +10,7 @@ theorem large_ge_500 : 2^500 ≤ large := by
   unfold large
   exact Nat.pow_le_pow_right (by decide) (by decide)
 
-theorem large_pos' : 0 < large := lt_of_lt_of_le (Nat.pos_pow_of_pos 500 (by decide)) large_ge_500
+theorem large_pos' : 0 < large := Nat.lt_of_lt_of_le (Nat.two_pow_pos 500) large_ge_500
 
 theorem guardCell_flag_one (s : Setup) (a b : Nat) (l i g F : Nat) :
     (decide (s.state 1 l i g 0 F 1 0 * (a + b*1)^(s.q-(l+i+g)) < large) &&
