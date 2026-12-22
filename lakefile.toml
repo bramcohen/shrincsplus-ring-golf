@@ -10703,6 +10703,8 @@ globs = [
   "Uniform2754LightLargeTickets",
   "Uniform2754LightLastCubes",
   "Uniform2754LightLastThree20",
+  "Uniform2754LightLateBand20",
+  "Uniform2754LightLateCells20",
   "Uniform2754LightLateDots",
   "Uniform2754LightLateOfFlight",
   "Uniform2754LightLateRank",
