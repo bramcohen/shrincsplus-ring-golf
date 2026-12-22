@@ -12,17 +12,17 @@ namespace FitMenu
 open _root_.Uniform2754.LightCountBill
 open _root_.Uniform2754.LightPriceDigits (lanePass)
 
-def pooledLane (D R q k x : ℕ) (ordinary : Labels) (wild : ℕ) (T : Counts)
+def pooledLane (D R q k x : ℕ) (ordinary : Labels) (wild : ℕ) (T : _root_.Uniform2754.LightCountBill.Counts)
     (p : Menu) (K : LaneTable) (y a c : ℕ) :=
   lanePass D R q k x y a c p (pooledDigit q k x ordinary wild T y a c) (K k)
 
-theorem pooledLane_eq (D R q k x : ℕ) (ordinary : Labels) (wild : ℕ) (T : Counts)
+theorem pooledLane_eq (D R q k x : ℕ) (ordinary : Labels) (wild : ℕ) (T : _root_.Uniform2754.LightCountBill.Counts)
     (p : Menu) (K : LaneTable) :
     pooledSum D R q k x ordinary wild T (numericPrices q k x p K) =
       retainedSum q k x (pooledLane D R q k x ordinary wild T p K) := by
   simp only [pooledSum, retainedSum, pooledLane, lanePass_eq]
 
-theorem pooledLane_bound (D R q k x : ℕ) (ordinary : Labels) (wild : ℕ) (T : Counts)
+theorem pooledLane_bound (D R q k x : ℕ) (ordinary : Labels) (wild : ℕ) (T : _root_.Uniform2754.LightCountBill.Counts)
     (p : Menu) (K : LaneTable) (v : ℕ → ℕ → ℕ → ℕ)
     (rows : ∀ y < q+1-k-x, ∀ a < (if x == 0 then 1 else 2), ∀ c < (if y == 0 then 1 else 2),
       pooledLane D R q k x ordinary wild T p K y a c ≤ v y a c) :
