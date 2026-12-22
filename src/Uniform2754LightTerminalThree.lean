@@ -34,6 +34,50 @@ theorem terminalSource_three (L : Bool → Window → ℕ)
   intro i h w hw
   exact (Nat.mul_le_mul_left (3999 * 2^144) (charge_three_le i h w hw)).trans (hL h w hw)
 
+theorem ceil_mul_le (c m s R : ℕ) (hm : 0 < m) (h : m * s ≤ R) : c * s ≤ (c / m + 1) * R := by
+  have e := Nat.div_add_mod c m
+  have lt := Nat.mod_lt c hm
+  have h1 : c ≤ (c / m + 1) * m := by nlinarith [e, lt]
+  calc c * s ≤ ((c / m + 1) * m) * s := Nat.mul_le_mul_right s h1
+    _ = (c / m + 1) * (m * s) := by ring
+    _ ≤ (c / m + 1) * R := Nat.mul_le_mul_left _ h
+
+def Lcap (k : ℕ) : ℕ :=
+  if k = 0 then 4 * 3999 * 2^144 / 10^15 + 1 else if k = 1 then 4 * 3999 * 2^144 / 10^14 + 1 else 0
+
+def Lthree (h : Bool) (w : Window) : ℕ := if h then 0 else Lcap w.k
+
+theorem seedCap_le_Lthree (h : Bool) (w : Window) :
+    3999 * 2^144 * (4 * seedCap h w) ≤ Lthree h w * rowUnit gridUnit 3 := by
+  cases h
+  · simp only [Lthree, seedCap, Bool.false_eq_true, ↓reduceIte]
+    rcases (by omega : w.k = 0 ∨ w.k = 1 ∨ 2 ≤ w.k) with k0 | k1 | k2
+    · have e1 : taggedCap w.k = rowUnit gridUnit 3 / 10^15 := by simp [taggedCap, k0]
+      have e2 : Lcap w.k = 4 * 3999 * 2^144 / 10^15 + 1 := by simp [Lcap, k0]
+      rw [e1, e2]
+      have := ceil_mul_le (4 * 3999 * 2^144) (10^15) (rowUnit gridUnit 3 / 10^15) (rowUnit gridUnit 3)
+        (by norm_num) (Nat.mul_div_le _ _)
+      calc 3999 * 2^144 * (4 * (rowUnit gridUnit 3 / 10^15))
+          = 4 * 3999 * 2^144 * (rowUnit gridUnit 3 / 10^15) := by ring
+        _ ≤ _ := this
+    · have e1 : taggedCap w.k = rowUnit gridUnit 3 / 10^14 := by simp [taggedCap, k1]
+      have e2 : Lcap w.k = 4 * 3999 * 2^144 / 10^14 + 1 := by simp [Lcap, k1]
+      rw [e1, e2]
+      have := ceil_mul_le (4 * 3999 * 2^144) (10^14) (rowUnit gridUnit 3 / 10^14) (rowUnit gridUnit 3)
+        (by norm_num) (Nat.mul_div_le _ _)
+      calc 3999 * 2^144 * (4 * (rowUnit gridUnit 3 / 10^14))
+          = 4 * 3999 * 2^144 * (rowUnit gridUnit 3 / 10^14) := by ring
+        _ ≤ _ := this
+    · have e1 : taggedCap w.k = 0 := by simp [taggedCap]; omega
+      rw [e1]; simp
+  · simp [Lthree, seedCap]
+
+theorem terminalSource_three_explicit : TerminalSource 3 Lthree :=
+  terminalSource_three Lthree fun h w _ => seedCap_le_Lthree h w
+
+#print axioms seedCap_le_Lthree
+#print axioms terminalSource_three_explicit
+
 #print axioms charge_three_le
 #print axioms terminalSource_three
 end Sources
