@@ -9265,6 +9265,8 @@ globs = [
   "Uniform2754OrderedGapExpShared",
   "Uniform2754OrderedGapExpStack",
   "Uniform2754OrderedGapExpTail",
+  "Uniform2754OrderedGapFastBand",
+  "Uniform2754OrderedGapFastPack",
   "Uniform2754OrderedGapFees",
   "Uniform2754OrderedGapFolded",
   "Uniform2754OrderedGapForwardBill",
