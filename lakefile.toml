@@ -10590,6 +10590,7 @@ globs = [
   "Uniform2754LightFrontWords",
   "Uniform2754LightFullAuto",
   "Uniform2754LightFullMatrix",
+  "Uniform2754LightGainRoom",
   "Uniform2754LightGapLoad",
   "Uniform2754LightGapPrice",
   "Uniform2754LightGridPlan",
