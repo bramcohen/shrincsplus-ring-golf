@@ -14,7 +14,9 @@ theorem sixTerm_eq (ord : Nat → Nat → Nat → Nat → Nat → Nat → Nat �
   unfold sixTerm
   by_cases h : ord k x y z a b t + wild k = 0
   · simp [h]
-  · simp [h]
+  · simp
+    intro h1 h2
+    omega
 
 theorem sumTo_add (f g : Nat → Nat) (n : Nat) : sumTo (fun i => f i + g i) n = sumTo f n + sumTo g n := by
   induction n with
