@@ -9763,6 +9763,7 @@ globs = [
   "Uniform2754LightFourFast",
   "Uniform2754LightFourFastDiv",
   "Uniform2754LightFourFastTop",
+  "Uniform2754LightFrontWords",
   "Uniform2754LightFullMatrix",
   "Uniform2754LightGapLoad",
   "Uniform2754LightGapPrice",
