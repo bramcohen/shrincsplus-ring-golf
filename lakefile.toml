@@ -10224,6 +10224,7 @@ globs = [
   "Uniform2754LightFlatSlot",
   "Uniform2754LightFlatTest",
   "Uniform2754LightFlight",
+  "Uniform2754LightFoldCell",
   "Uniform2754LightFourFast",
   "Uniform2754LightFourFastDiv",
   "Uniform2754LightFourFastTop",
