@@ -18,5 +18,15 @@ def check (q k x n y : Nat) (p : Nat → Nat → Nat) (K W : Nat → Nat → Nat
   (List.range (if y = 0 then 1 else 4)).all fun c =>
   (List.range (n+1)).all fun e => W a c e == price q k x n y p K a c e
 
+def limited (q k x n y : Nat) (p : Nat → Nat → Nat) (K W : Nat → Nat → Nat → Nat)
+    (nx ny : Nat) :=
+  (List.range nx).all fun a => (List.range ny).all fun c =>
+  (List.range (n+1)).all fun e => W a c e == price q k x n y p K a c e
+
+theorem limited_full (q k x n y : Nat) (p : Nat → Nat → Nat) (K W : Nat → Nat → Nat → Nat) :
+    limited q k x n y p K W (if x = 0 then 1 else 4) (if y = 0 then 1 else 4) =
+      check q k x n y p K W := rfl
+
+#print axioms limited_full
 #print axioms check
 end Uniform2754.LightPriceDigits
