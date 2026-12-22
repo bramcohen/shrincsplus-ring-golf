@@ -119,3 +119,12 @@ with the original ticket recovered from the pair. The recovery proof
 leaves the other owners unchanged. `Start.Carrier.triple` eliminates
 floors above one and reduces the remaining triple cost to that score.
 This module imports W4's `Uniform2754CompleteRouted`.
+
+## Ticket counts for a physical cover
+
+`Pivot.fiberMass` counts target and owner tickets with prescribed offsets
+at the census date. `Pivot.returned` shows that a returning owner's last
+visit has depth ten. All other owners use their first visit or depth
+zero if absent. `Pivot.ticketBulk` applies the correction sum directly
+to these ticket counts for a complete eleven-level cover. Its sparse
+history and suffix price assumptions are explicit.
