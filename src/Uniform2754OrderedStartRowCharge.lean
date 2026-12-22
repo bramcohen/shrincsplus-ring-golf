@@ -1,0 +1,107 @@
+import Uniform2754OrderedStartEligible
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
+open Finset Contacts Cover Batch
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+open _root_.Alias29.Digest (Ticket)
+open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
+open Reentry.Partial Reentry.Partial.Flex Reentry.Partial.Flex.Wide.Repair
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 2800000
+set_option maxRecDepth 18000
+set_option Elab.async false
+
+namespace Forest.Physical.Start
+open Coins Coins.Account Coins.Account.CarrierEncode
+open Paired PhysicalRanks Paths Coins.Account.CarrierPaid Coins.Account.CarrierFits
+open Coins.Account.CarrierAlign Coins.Account.CarrierValid Coins.Account.CarrierFirst
+open Coins.Account.CarrierEvent
+open HighSource.Return.OrbitBill
+
+open _root_.Short2755.Primary.RootGame.Alias29 (Site)
+
+open _root_.Uniform2754.OrderedStart.Pivot (prior depth seenExposure bounded)
+
+namespace Seeds
+
+variable {k : Fin 3} {d s : ℕ} {P : Ticket → Prop} {T : Finset Seed}
+
+
+variable {B : ℕ} {y : Site}
+
+
+variable {n j : ℕ} {b : Bucket n} {x : Ticket} {vs : Fin n → Role}
+
+
+
+open Wide.Repair.Hybrid Coins.Account.CarrierTapePaid
+
+variable {bs : List ℕ} {g : ℕ} {K T : Finset (Fin n)} {v : DrawRanks n}
+    {S : Fin n → Finset Seed} {t : Tape} {q f : ℕ} {R : Ranks (Fin n)}
+    {M : Policies} {u : Archive n} {flags : Fin n → Bool}
+
+open HighSource.Rolling Coins.Account.Colors Coins.Account.CarrierClose
+open Coins.Account.CarrierSupply Coins.Account.CarrierRolled Coins.Account.CarrierAccept
+
+attribute [local irreducible] family eligible
+namespace PhysicalRow
+
+theorem paid (a : PhysicalRow k n j) (hn : 0 < n) (hj : j < 26) (h : Fin n → Bool)
+    (wave : WaveCap n q f) (g : ℕ) (M : Policies)
+    (W : ℕ → Rolling.Census → CarrierAccept.Shape → ℚ)
+    (budget : ∀ d ∈ datesFrom (censusDate j), CarrierSupply.BinBound (n:=n) g q f d M (W d)) :
+    wholeMean' (allowed (eligible a.P) a.pools) (fun z => Contacts.Masks.ind
+      (allEvent univ (censusDate j) (j+1) q f (datesFrom (censusDate j)) h z)) ≤
+      a.fee h (fun d => (binTable n (W d)).step d) := by
+  obtain ⟨h4,hs,lo,_⟩ := window hj
+  obtain ⟨frame,p,e⟩ := a.complete
+  rw [maskMean hn]
+  exact initialBound a.w e hj lo (by omega) a.exposed a.past
+    (goalRepr (by omega) (by omega) a.site) (S:=a.pools)
+    (fun _ _ m => memFamily.mp m) h h4 hs
+    (fun i => (markedBound hj a.w a.y e a.past i).1)
+    (invEligible a.exposed (by omega)) wave g M W budget
+
+def totalFee (a : PhysicalRow k n j) (L : ℕ → Rolling.Step) := ∑ h, a.fee h L
+
+def covers (a : PhysicalRow k n j) (b : Bucket n) (x : Ticket) :=
+  a.P x ∧ (∀ i, a.ownersAt i (b i)) ∧
+    ∀ u, (CarrierEncode.owners (b,x), CarrierEncode.front (censusDate j) (drawOf (b,x)) u) ∈ a.codes
+
+theorem price {J : Type} [Fintype J] (hn : 0 < n) (hj : j < 26) (m : Fin 9)
+    (rows : J → PhysicalRow k n j)
+    (cover : ∀ b x, completeClass j (span j) (span_le j) m k n b x →
+      ∃ i, (rows i).covers b x)
+    (wave : WaveCap n q f) (g : ℕ) (M : Policies)
+    (W : ℕ → Rolling.Census → CarrierAccept.Shape → ℚ)
+    (budget : ∀ d ∈ datesFrom (censusDate j), CarrierSupply.BinBound (n:=n) g q f d M (W d)) :
+    piece k n j m ≤ Load.unitCap k *
+      ((∑ i, (rows i).totalFee (fun d => (binTable n (W d)).step d) *
+        Fintype.card Tape * (rows i).codes.card) / Fintype.card Ticket) / Fintype.card (Bucket n) := by
+  obtain ⟨h4,hs,lo,_⟩ := window hj
+  refine (frontPrice (k:=k) (B:=j+1) (j:=j) h4 hs (by omega) (by omega) (by omega)
+    (completeClass j (span j) (span_le j) m)
+    (fun i : J × (Fin n → Bool) => allowed (eligible (rows i.1).P) (rows i.1).pools)
+    Prod.snd (fun i => (rows i.1).codes) (fun i => (rows i.1).fee i.2
+      (fun d => (binTable n (W d)).step d)) ?_ ?_
+    (fun i => (rows i.1).paid hn hj i.2 wave g M W budget)).trans_eq ?_
+  · intro b x p
+    exact ⟨fun t _ l => p.1.1.1.1 t l,p.1.1.1.2⟩
+  · intro b x p vs cf
+    obtain ⟨i,px,own,code⟩ := cover b x p
+    have ht : turnTape x ∈ eligible (rows i).P :=
+      memEligible.mpr ⟨x,px,rfl⟩
+    refine ⟨(i,fun l => Account.live (play (seedsOf (j+1) b vs l)) (goal (j+1) (turnTape x))
+      (censusDate j)),code,rfl,fun l => ?_⟩
+    dsimp only
+    rw [allowed,if_pos ht,pools,←(rows i).site x px]
+    exact Seeds.fits hj l (cf l) (own l)
+  rw [Fintype.sum_prod_type]
+  simp only [←sum_mul,totalFee]
+
+#print axioms price
+end PhysicalRow
+end Seeds
+end Forest.Physical.Start
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -284,3 +284,13 @@ factors out the opening cost for every common lane assignment before
 summing routes. `Seeds.initialBound` applies the bin budget to bound the
 whole mean for one set of live flags and eligible target tapes. It
 requires the target tape restriction to survive the bonus shift.
+
+## Physical rows
+
+A `PhysicalRow` fixes the target site, the exposed target and owner
+predicates, a complete mark list, and the permitted prefix codes.
+`PhysicalRow.price` bounds the physical piece for a positive number of
+helpers by any finite cover of such rows. Each row pays its prefix
+count and the sum of the joint opening fees over the initial live flags.
+The target tapes come from actual tickets in the target predicate.
+Exposure ensures that changing the last two turns preserves eligibility.
