@@ -10333,6 +10333,7 @@ globs = [
   "Uniform2754LightTableFee",
   "Uniform2754LightTableWindows",
   "Uniform2754LightTagBlocks",
+  "Uniform2754LightTagRange",
   "Uniform2754LightTariffAssembly",
   "Uniform2754LightTariffDots",
   "Uniform2754LightTariffGrouped",
