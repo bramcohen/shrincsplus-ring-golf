@@ -1,3 +1,4 @@
+import Uniform2754LightFitStripSum
 import Uniform2754LightCapBlock
 
 /-! UNTESTED. The `receiptCheck` premise from three independent block ceilings and their total: the initial cap, the early block of loads four through
