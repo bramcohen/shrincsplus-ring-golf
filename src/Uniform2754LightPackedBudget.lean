@@ -55,6 +55,23 @@ theorem packed_retained {budget : ℚ} (now : Current)
   FittedLoad.retained_unpacked now good (packedLoads cuts depth base)
     (fun t _ => packedAt_valid cuts depth (base t) t (flight t)) room
 
+theorem pooledCeiling_le_of_rows (A : Fin 28 → FittedLoad)
+    (rows : Fin 28 → ℕ → ℕ → ℕ) (cap : Fin 28 → ℕ)
+    (checked : ∀ t : Fin 28, 2 ≤ t.val → ∀ b < 8, ∀ i < 3,
+      (((A t).inputs t).bill t b i).2 ≤ rows t b i)
+    (totals : ∀ t : Fin 28, 2 ≤ t.val →
+      ((List.range 24).map fun j => rows t (j/3) (j%3)).sum ≤ cap t * 10^6) :
+    FittedLoad.pooledCeiling (A) ≤ ∑ t, cap t := by
+  unfold FittedLoad.pooledCeiling
+  refine sum_le_sum fun t _ => ?_
+  split
+  · rename_i lo
+    exact TicketInputs.ceiling_of_rows ((A t).inputs t)
+      t (rows t) (cap t) (checked t lo) (totals t lo)
+  · exact Nat.zero_le _
+
+#print axioms pooledCeiling_le_of_rows
+
 /-- The expensive comparisons are independent for each load, stage
 and width. The final budget uses only small integer totals. -/
 theorem packed_retained_of_rows {budget : ℚ} (now : Current)
@@ -69,14 +86,7 @@ theorem packed_retained_of_rows {budget : ℚ} (now : Current)
       ((List.range 24).map fun j => rows t (j/3) (j%3)).sum ≤ cap t * 10^6)
     (room : GridInvoice.charge grid K Y + ((∑ t, cap t : ℕ) : ℚ) / 10^9 ≤ budget) :
     (∑ i : Fin 26, retainedAt i) ≤ budget + 123/1000 := by
-  have pooled : FittedLoad.pooledCeiling (packedLoads cuts depth base) ≤ ∑ t, cap t := by
-    unfold FittedLoad.pooledCeiling
-    refine sum_le_sum fun t _ => ?_
-    split
-    · rename_i lo
-      exact TicketInputs.ceiling_of_rows ((packedLoads cuts depth base t).inputs t)
-        t (rows t) (cap t) (checked t lo) (totals t lo)
-    · exact Nat.zero_le _
+  have pooled := pooledCeiling_le_of_rows (packedLoads cuts depth base) rows cap checked totals
   refine packed_retained now good cuts flight depth base (le_trans (add_le_add le_rfl ?_) room)
   exact div_le_div_of_nonneg_right (by exact_mod_cast pooled) (by positivity)
 
