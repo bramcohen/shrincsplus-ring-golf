@@ -11124,6 +11124,7 @@ globs = [
   "Uniform2754LightScreenLeftTag",
   "Uniform2754LightScreenLinks",
   "Uniform2754LightScreenMirror",
+  "Uniform2754LightScreenOutside",
   "Uniform2754LightScreenPaid",
   "Uniform2754LightScreenPhysical",
   "Uniform2754LightScreenPkRoot",
