@@ -1,3 +1,4 @@
+import Uniform2754LightThreeCost
 import Uniform2754LightJoinedTickets
 import Uniform2754LightGroupMenu
 import Uniform2754LightFirstThree
@@ -55,5 +56,41 @@ theorem joined_three_of_charges (p : Fin 3 → ℕ → Menu)
     exact h
 
 #print axioms joined_three_of_charges
+
+/-- Prefix amounts observe a fee only on legal marked windows. -/
+theorem prefixAmount_congr (q : ℕ) (ordinary : Window → ℕ) (wild : ℕ → ℕ)
+    (f g : Window → ℕ) (same : ∀ w, domain q w → f w = g w) :
+    prefixAmount q ordinary wild f = prefixAmount q ordinary wild g := by
+  unfold prefixAmount
+  rw [← sum_allMarked_amountAt, ← sum_allMarked_amountAt]
+  refine sum_congr rfl fun s hs => ?_
+  have hw : domain q (Paired.Duty.start s) := by
+    obtain ⟨hv, h1, h2, h3, hx, hy, hz⟩ :=
+      (mem_image_start q _).mp (mem_image_of_mem Paired.Duty.start hs)
+    exact ⟨hv, by omega, by omega, by omega, hx, hy, hz⟩
+  let w := Paired.Duty.start s
+  let n := ordinary w + wild w.k
+  change (if n == 0 then 0 else n * f w) = (if n == 0 then 0 else n * g w)
+  rw [same w hw]
+
+def threeInterior (u : ℕ) (w : Window) :=
+  _root_.Uniform2754.LightCost.sumTo (threeCost u 6 w false false) 4
+
+theorem threeInterior_eq (u : ℕ) (w : Window) (hw : domain 3 w) :
+    threeInterior u w = ticketPrice u 6 3 (groupMenu Lcap) w := by
+  rw [threeInterior, lightSumTo_eq, ticketPrice_eq, recordPrice_eq, slicedPass]
+  exact sum_congr rfl fun n _ => threeCost_eq u 6 w false false n hw
+
+theorem ticketCharge_three_one (u : ℕ) (p : ℕ → Menu) (base : p 0 = groupMenu Lcap)
+    (x : ℕ → ℕ × ℕ) (ordinary : ℕ → Window → ℕ) (wild : ℕ → ℕ → ℕ)
+    (bound : prefixAmount 3 (ordinary 5) (wild 5) (threeInterior u) * (x 1).2 ≤
+      (x 1).1 * (2^192 * advanceUnit u 6 3 (H 3))) :
+    ticketCharge u 3 (fun _ => 0) p x ordinary wild 1 = true := by
+  rw [prefixAmount_congr 3 (ordinary 5) (wild 5) _ _ (threeInterior_eq u), ← base] at bound
+  rw [ticketCharge, if_neg (show (1:ℕ) ≠ 0 by decide),
+    if_neg (show (1:ℕ) ≠ 7 by decide), decide_eq_true_eq]
+  exact bound
+
+#print axioms ticketCharge_three_one
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
