@@ -10387,6 +10387,7 @@ globs = [
   "Uniform2754LightRowBound",
   "Uniform2754LightRowChoice",
   "Uniform2754LightRowPlan",
+  "Uniform2754LightRowPlanBridge",
   "Uniform2754LightRowTerm",
   "Uniform2754LightRowTermAt",
   "Uniform2754LightRows",
