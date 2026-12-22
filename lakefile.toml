@@ -10306,6 +10306,7 @@ globs = [
   "Uniform2754LightSharedRow",
   "Uniform2754LightSharedTags",
   "Uniform2754LightSharedTariff",
+  "Uniform2754LightSharedTerminal",
   "Uniform2754LightSharedTotal",
   "Uniform2754LightShiftCheck",
   "Uniform2754LightShiftStack",
