@@ -10286,6 +10286,7 @@ globs = [
   "Uniform2754LightInteriorFee",
   "Uniform2754LightInteriorFeeBridge",
   "Uniform2754LightInteriorFixed",
+  "Uniform2754LightInteriorFixedBridge",
   "Uniform2754LightInteriorRecord",
   "Uniform2754LightInvoiceAmounts",
   "Uniform2754LightInvoiceBank",
