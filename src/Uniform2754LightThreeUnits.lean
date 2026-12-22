@@ -1,0 +1,62 @@
+import Uniform2754LightThreeSupplied
+import Uniform2754LightAutoUnits
+
+/-! UNTESTED. The root uses sparse hits, the five middle rows use stored menus and the final row is independent of both. -/
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
+open Contacts Cover Batch Paths Paired
+open PhysicalSum.ChainRim.Duty.LatePair.Joint
+open Paired.Duty.Numeric Reuse Reuse.Later
+open _root_.Uniform2754.LightRecordCeiling
+noncomputable section
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 32000
+namespace FittedLoad
+
+
+def storedRatio (base tags : Fin 3 → ℕ → Menu) (hits : Fin 3 → ℕ → ℕ)
+    (b : ℕ) (i : Fin 3) : ℕ × ℕ :=
+  let u := Event.width i
+  if b = 0 then
+    (rootSparse u (rootMenu ((three base).base i 6) (hits i)), u^3 * advanceUnit u 0 3 (H 3))
+  else if b = 6 then threeRatioSix sixBase i
+  else middleCharge b i (threeStored base tags i (6-b))
+
+def storedUnits (base tags : Fin 3 → ℕ → Menu) (hits : Fin 3 → ℕ → ℕ)
+    (b : ℕ) (i : Fin 3) :=
+  leastUnit (storedRatio base tags hits b i) (billWeight 2 i.val) (stagePair b)
+
+theorem storedRows (base tags : Fin 3 → ℕ → Menu) (hits : Fin 3 → ℕ → ℕ) :
+    let a := storedUnits base tags hits
+    (∀ i, rootRow (Event.width i) (hits i) ((three base).base i 6) i (a 0 i) = true) ∧
+    (∀ i, middleStrip base tags a i = true) ∧ sixChecks (a 6) = true := by
+  have paid (b : ℕ) (hb : b < 7) (i : Fin 3) :
+      rowOk (storedRatio base tags hits b i) (billWeight 2 i.val) (stagePair b)
+        (storedUnits base tags hits b i) = true := by
+    refine rowOk_leastUnit (storedRatio base tags hits b i) (billWeight 2 i.val)
+      (stagePair b) ?_ ?_ (stagePair_den_pos b)
+    · let F := three base
+      have hd := ticketRatio_pos i 3 F.first (F.base i)
+        ((F.inputs 2).ordinary i) ((F.inputs 2).wild i) b (by omega)
+      by_cases root : b = 0
+      · subst b
+        exact hd
+      by_cases last : b = 6
+      · subst b
+        exact hd
+      simpa only [storedRatio, middleCharge, ticketRatio, if_neg root, if_neg last,
+        if_neg (show b ≠ 7 by omega)] using hd
+    · rw [billWeight, dif_pos i.isLt]
+      exact (Load.commonPrice i 2 * Load.unitCap i * 10^6).den_pos
+  refine ⟨fun i => paid 0 (by decide) i, ?_, ?_⟩
+  · intro i
+    apply (middleStrip_iff _ _ _ _).mpr
+    intro b lo hi
+    simpa only [middleCheck, threeExtend, if_neg (show 6-b ≠ 6 by omega), storedRatio,
+      if_neg (show b ≠ 0 by omega), if_neg (show b ≠ 6 by omega)] using paid b (by omega) i
+  · simp only [sixChecks, Bool.and_eq_true]
+    exact ⟨⟨paid 6 (by decide) 0, paid 6 (by decide) 1⟩, paid 6 (by decide) 2⟩
+
+#print axioms storedRows
+end FittedLoad
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
