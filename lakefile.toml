@@ -10283,6 +10283,7 @@ globs = [
   "Uniform2754LightPlanMirrors",
   "Uniform2754LightPlanRows",
   "Uniform2754LightPlanSix",
+  "Uniform2754LightPointCache",
   "Uniform2754LightPointRow",
   "Uniform2754LightPrefixSum",
   "Uniform2754LightProbePrefix",
