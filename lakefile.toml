@@ -10267,6 +10267,7 @@ globs = [
   "Uniform2754LightFoldedFlat",
   "Uniform2754LightFoldedFlatBridge",
   "Uniform2754LightFoldedInner",
+  "Uniform2754LightFoldedResume",
   "Uniform2754LightFoldedStage",
   "Uniform2754LightFoldedStageBridge",
   "Uniform2754LightFoldedStored",
