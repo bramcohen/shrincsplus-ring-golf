@@ -70,6 +70,23 @@ private theorem mapped_bound (f g : ℕ → ℕ) (xs : List ℕ)
     exact Nat.add_le_add (bound j (by simp))
       (ih (fun k hk => bound k (List.mem_cons.mpr (Or.inr hk))))
 
+/-- In particular, load three needs no prefix reduction at stage seven. -/
+theorem bill_seven_zero (A : TicketInputs) (t : Fin 28) (i : Fin 3)
+    (zero : A.first = fun _ => 0) : (A.bill t 7 i.val).2 = 0 := by
+  have amount (q : ℕ) (ordinary : Window → ℕ) (wild : ℕ → ℕ) :
+      prefixAmount q ordinary wild (fun _ => 0) = 0 := by
+    simp [prefixAmount, amountAt, _root_.Uniform2754.LightCost.sumTo_eq_range]
+  have num : (A.ratio t 7 i.val).1 = 0 := by
+    rw [ratio, dif_pos i.isLt, zero]
+    exact amount (t.val+1) (A.ordinary i 6) (A.wild i 6)
+  have rounded (d : ℕ) : (d-1) / d = 0 := by
+    cases d with
+    | zero => rfl
+    | succ d => exact Nat.div_eq_of_lt (by omega)
+  simp only [bill, autoBill, leastUnit, num, zero_mul, zero_add, rounded]
+
+#print axioms bill_seven_zero
+
 /-- Checking one supplied unit cap only requires the cross product.
 This also works when the menu comes from cached tags. -/
 theorem bill_le_of_rowOk (A : TicketInputs) (t : Fin 28) (b i cap : ℕ)
