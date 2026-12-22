@@ -302,3 +302,14 @@ set of occupied lanes depends only on its cardinality. It is exactly
 `CarrierEncode.degreeRate` at that degree. `PhysicalRow.bySet` uses
 this to sum over the live flags and replace each active reserve by
 `2^46`. The other lanes contribute their actual seed counts.
+
+## Numerical form
+
+`PhysicalRow.numeric` takes an upper bound F on the rolled degree rates.
+For each row, `estimate` multiplies the target ticket count, the product
+of the owner ticket counts including marked visits, the prefix code
+count, and the sum over degrees of `coefficientAt h * F h`.
+The coefficient at h is the h-th power of the base rate times the
+binomial count plus the marked correction inside the same parentheses.
+The target tape cardinality cancels against its uniform denominator.
+This formula still requires a cover and verified degree rates.
