@@ -10251,6 +10251,7 @@ globs = [
   "Uniform2754LightIncompletePrice",
   "Uniform2754LightInteriorRecord",
   "Uniform2754LightInvoiceAmounts",
+  "Uniform2754LightInvoiceBank",
   "Uniform2754LightInvoiceCells",
   "Uniform2754LightJoinedSplit",
   "Uniform2754LightJoinedTickets",
