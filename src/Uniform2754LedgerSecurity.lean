@@ -5,7 +5,7 @@ import Alias29ColumnSecurity
 hypothesis; `ledger_of_fits` (in `Uniform2754LedgerConnect`) builds one from `Fits room` with `0 <= room + gain`, the output of
 the chain theorems (`ChainDetailed.S9.pooled` and `ChainBins.pooledMemo`). The remaining hypotheses are those of
 `Ledger.security`: the ideal programs and their output and call comparisons, the keygen call count, and the reductions.
-No `sorry`. -/
+`candidate` is the fixed candidate of `Alias29Images` (signature size 2755), so this is not a statement about a 2754 instance. No `sorry`. -/
 namespace Short2755.Primary.RootGame.Alias29.External
 open Windows RateAudit Finset
 open Counter92 (Salt)
