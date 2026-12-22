@@ -1,7 +1,7 @@
 import Uniform2754LightSelectedStrip
 import Uniform2754LightThreeTraceRows
 import Uniform2754LightStripTerminal
-import Uniform2754LightLateRows
+import Uniform2754LightLateOfFlight
 
 /-! UNTESTED. Use the public stream families for loads three through nineteen. The supplied late rows also discharge the flight checks. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
@@ -17,10 +17,6 @@ set_option maxHeartbeats 3400000
 set_option maxRecDepth 32000
 namespace BankLoad
 
-
-def lateOfFlight {data : Fin 28 → TileData}
-    (flight : ∀ t : Fin 28, 19 ≤ t.val → Reuse.Check grid (data t).cuts t) :
-    LateRows data := fun t lo => rowsOfCheck (flight t lo) (by omega)
 
 open _root_.Uniform2754.LightNumericBill
   (Payload Strips rootFields threeFields fromStrips receipt receiptCheck)
