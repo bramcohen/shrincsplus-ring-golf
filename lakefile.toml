@@ -10330,6 +10330,7 @@ globs = [
   "Uniform2754LightLivePrice",
   "Uniform2754LightLiveTile",
   "Uniform2754LightLoadPlan",
+  "Uniform2754LightLoadReceipts",
   "Uniform2754LightLocalBudget",
   "Uniform2754LightLocalChecks",
   "Uniform2754LightMarkedAllocation",
