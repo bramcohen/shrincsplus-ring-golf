@@ -10473,6 +10473,7 @@ globs = [
   "Uniform2754LightRootUnits",
   "Uniform2754LightRootUpper",
   "Uniform2754LightRootWitness",
+  "Uniform2754LightRootWord",
   "Uniform2754LightRoundedCells",
   "Uniform2754LightRoundedTicket",
   "Uniform2754LightRowBound",
