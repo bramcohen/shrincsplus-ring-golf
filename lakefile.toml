@@ -10324,6 +10324,7 @@ globs = [
   "Uniform2754LightGroupTickets",
   "Uniform2754LightGroupTriangle",
   "Uniform2754LightGuardClip",
+  "Uniform2754LightGuardCube",
   "Uniform2754LightHighTail",
   "Uniform2754LightHybridTerminal",
   "Uniform2754LightIncomingFixed",
