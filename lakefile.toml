@@ -9601,6 +9601,7 @@ globs = [
   "Uniform2754LatePrefixWaive",
   "Uniform2754LatePrefixWindows",
   "Uniform2754LatePrefixWork",
+  "Uniform2754LateProductEndRows",
   "Uniform2754LateProjectedReduce",
   "Uniform2754LateRateBank",
   "Uniform2754LateRateBankShape",
