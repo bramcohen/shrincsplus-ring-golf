@@ -15,7 +15,7 @@ open scoped Classical
 noncomputable section
 namespace Sources
 
-theorem tagged_of_domain (w : Window) (h : domain 3 w) : tagged 3 w := by
+theorem tagged_of_domain (w : Window) (h : domain 3 w) : Reuse.Later.tagged 3 w := by
   obtain ⟨v, a, b, c, d1, d2, d3⟩ := h
   exact ⟨v, by omega, by omega, by omega, d1, d2, d3⟩
 
