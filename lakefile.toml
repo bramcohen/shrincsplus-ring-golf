@@ -6354,6 +6354,8 @@ globs = [
   "Uniform2754CompleteCylinderMerge",
   "Uniform2754CompleteCylinderEvaluate",
   "Uniform2754CompleteCylinderTeams",
+  "Uniform2754CompleteCylinderDegree",
+  "Uniform2754CompleteCylinderCollect",
   "Uniform2754CompleteTailFiber",
   "Uniform2754CompletePeakFiber",
   "Uniform2754CompleteTailMono",
