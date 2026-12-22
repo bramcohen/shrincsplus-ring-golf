@@ -62,7 +62,9 @@ tracked setup and generates the streams for loads 9–28. Generate the
 streams before checking any of these loads, including the smaller ones.
 The four shared books check the two evaluations of each debt row at
 1 and 2^1024. The first stage uses its width-specific book and the
-later stages share Book16B7.
+later stages share Book16B7. At each load, a separate BulkMatrix module
+checks the weighted rows of Book16B7 once. All three widths and all five
+later stages reuse that matrix.
 
 Each of the six stages checks the proposed fee table against packed
 diagonal samples. It sums the two arms of the clipped fee words to

@@ -112,11 +112,40 @@ def book(u, b):
     return "\n".join(a) + "\n"
 
 
+def matrix(q):
+    save(
+        f"BulkMatrix{q}",
+        f"""import {p}BulkMatrix
+import {p}BulkBook16B7
+namespace WarmCore.Intake.Light.Bulk.Matrix{q}
+set_option maxHeartbeats 80000000
+set_option maxRecDepth 35000
+set_option exponentiation.threshold 65536
+def data : Matrix := warmMatrix% {q}
+theorem ready : certified Cube16B7.data Book16B7.data {q} data = true := by decide +kernel
+#print axioms ready
+end WarmCore.Intake.Light.Bulk.Matrix{q}
+""",
+    )
+
+
 def generate(q, u, e, t):
     label = f"Stream{u}Q{q}"
     for n in range(6):
         book = f"Book{u}B1" if n == 0 else "Book16B7"
         base = "" if n == 0 else f"import {p}{label}S{n-1}\n"
+        if n:
+            base += f"import {p}BulkMatrix{q}\n"
+            invoice = f"Bulk.invoice {q} Bulk.Matrix{q}.data"
+            check = f"Bulk.boundsOK {q} Bulk.Matrix{q}.data"
+            theorem = "Bulk.invoices"
+            extra = f"(M := Bulk.Matrix{q}.data) "
+            ready = f"Bulk.Matrix{q}.ready "
+        else:
+            invoice = f"Bulk.bill s 0 Bulk.{book}.data"
+            check = f"Bulk.checks s 0 Bulk.{book}.data"
+            theorem = "Bulk.bills"
+            extra = ready = ""
         stage = [f"""import {p}Bulk
 import {p}BulkRoot
 import {p}BulkGross
@@ -145,7 +174,7 @@ def r{n} := patch s.q (s.rank {n} w{n}) cached{n}
 def w{n+1} := clip s.late r{n}
 def kept{n+1} := warmGross% {q} {t} 0 cached{n}
 def low{n} := warmGross% {q} {t} 1 cached{n}
-def invoice{n} := Bulk.bill s {n} Bulk.{book}.data d{n} kept{n} low{n}
+def invoice{n} := {invoice} d{n} kept{n} low{n}
 def wild{n+1} := warmSpent% {q+1} invoice{n}
 def bill{n} := pin s {n} w{n} r{n} d{n} kept{n} low{n}
 def d{n+1} := cache bill{n} s.q wild{n+1}
@@ -161,9 +190,9 @@ theorem fineAt{n+1} : (List.range (s.q+1)).map (gross (eligible w{n+1}) s.q) = k
 theorem lowAt{n} : (List.range (s.q+1)).map (gross (reject w{n+1} r{n}) s.q) = low{n} :=
   (Bulk.gross_ok grossAt{n}).2
 theorem billAt{n} : (List.range (s.q+1)).map bill{n} = wild{n+1} := by
-  have check : Bulk.checks s {n} Bulk.{book}.data d{n} kept{n} = true := by decide +kernel
-  apply (Bulk.bills (s := s) (n := {n}) (T := Bulk.{book}.data) (debt := d{n})
-    (fine := kept{n}) (closed := low{n}) Bulk.{book}.ready check w{n} r{n}).trans
+  have check : {check} d{n} kept{n} = true := by decide +kernel
+  apply ({theorem} (s := s) (n := {n}) (T := Bulk.{book}.data) {extra}(debt := d{n})
+    (fine := kept{n}) (closed := low{n}) Bulk.{book}.ready {ready}check w{n} r{n}).trans
   decide +kernel
 theorem h{n+1} : Saved s {n+1} w{n+1} d{n+1} :=
   pinned (quick_advance (old := {old}) h{n} (by decide) ({link}) rows{n}) fineAt{n} lowAt{n} billAt{n}
@@ -234,6 +263,7 @@ if __name__ == "__main__":
     for u, b in [(16, 1), (32, 1), (64, 1), (16, 7)]:
         save(f"BulkBook{u}B{b}", book(u, b))
     for q, spec in setup():
+        matrix(q)
         for u, e, t in spec:
             generate(q, u, e, t)
         if q >= 20:

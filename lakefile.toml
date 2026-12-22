@@ -5563,6 +5563,7 @@ globs = [
   "Uniform2754ChainWarmProofTraceBulkLedger",
   "Uniform2754ChainWarmProofTraceBulkLimbs",
   "Uniform2754ChainWarmProofTraceBulkMat",
+  "Uniform2754ChainWarmProofTraceBulkMatrix",
   "Uniform2754ChainWarmProofTraceBulkPack",
   "Uniform2754ChainWarmProofTraceBulkPlace",
   "Uniform2754ChainWarmProofTraceBulkProposal",
