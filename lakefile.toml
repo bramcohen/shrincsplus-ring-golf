@@ -9601,6 +9601,7 @@ globs = [
   "Uniform2754LateProductGrid",
   "Uniform2754LateProductLanes",
   "Uniform2754LateProductSlots",
+  "Uniform2754LateProductStep",
   "Uniform2754LateProductWeights",
   "Uniform2754LateProjectedReduce",
   "Uniform2754LateRateBank",
