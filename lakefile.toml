@@ -10763,6 +10763,7 @@ globs = [
   "Uniform2754LightSplitTerminal",
   "Uniform2754LightSquare16Q20",
   "Uniform2754LightSquare16Q21",
+  "Uniform2754LightSquare2132",
   "Uniform2754LightSquare32Q20",
   "Uniform2754LightSquare64Q20",
   "Uniform2754LightSquareHigh20",
