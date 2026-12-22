@@ -9111,6 +9111,8 @@ globs = [
   "Uniform2754OrderedContractRun",
   "Uniform2754OrderedContractScale",
   "Uniform2754OrderedContractSeparate",
+  "Uniform2754OrderedContractTally",
+  "Uniform2754OrderedContractTotal",
   "Uniform2754OrderedConvolution",
   "Uniform2754OrderedCountActual",
   "Uniform2754OrderedCountGuarded",
