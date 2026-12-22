@@ -9755,6 +9755,7 @@ globs = [
   "Uniform2754LightGrossFits",
   "Uniform2754LightGroupCoefficient",
   "Uniform2754LightGroupDot",
+  "Uniform2754LightGroupFees",
   "Uniform2754LightGroupMenu",
   "Uniform2754LightInteriorRecord",
   "Uniform2754LightJoinedSplit",
