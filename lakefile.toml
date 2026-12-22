@@ -10738,6 +10738,7 @@ globs = [
   "Uniform2754LightTiledLocal",
   "Uniform2754LightTiledSharedTotal",
   "Uniform2754LightTopDiv",
+  "Uniform2754LightTraceRows",
   "Uniform2754LightTreeLookup",
   "Uniform2754LightTriEncode",
   "Uniform2754LightTriIndex",
