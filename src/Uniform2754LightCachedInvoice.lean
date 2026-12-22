@@ -34,6 +34,27 @@ theorem cached_ceiling (A : FittedLoad) (t : Fin 28) (tags : Tags)
   rw [(checked i).exact m hm]
   exact le_rfl
 
+/-- A feasible menu with the same four bases can overpay individual
+tags. Stage and terminal bounds suffice, so no maxima need to be rebuilt. -/
+theorem ceiling_of_upper_rows (A : FittedLoad) (t : Fin 28) (valid : A.Unpacked t)
+    (r : Fin 3 → ℕ → Menu) (rows : ℕ → ℕ → ℕ) (cap : ℕ)
+    (same : ∀ i, ∀ m ≤ 6, ∀ g, ∀ j < 4, r i m g j = A.base i m g j)
+    (last : ∀ i, TerminalPrice (t.val+1) (r i 0) A.last)
+    (steps : ∀ i, ∀ m < 6, Stage (Event.width i) (7-(m+1)) (t.val+1)
+      (r i (m+1)) (r i m))
+    (checked : ∀ b < 8, ∀ i < 3,
+      ((TicketInputs.ofGrid t A.cuts A.first r).bill t b i).2 ≤ rows b i)
+    (total : ((List.range 24).map fun j => rows (j/3) (j%3)).sum ≤ cap * 10^6) :
+    (A.inputs t).ceiling t ≤ cap := by
+  have le : ∀ i, ∀ m ≤ 6, ∀ g j, (A.inputs t).menus i m g j ≤ r i m g j :=
+    fun i => FitMenu.chain_le i (t.val+1) (A.base i) (r i) A.last
+      (valid.bases i) (same i) (last i) (steps i)
+  exact (FitMenu.ceiling_mono (A.inputs t) r t le).trans
+    (TicketInputs.ceiling_of_rows (TicketInputs.ofGrid t A.cuts A.first r)
+      t rows cap checked total)
+
+#print axioms ceiling_of_upper_rows
+
 /-- Each cached stage can be checked independently. The final sum
 uses the supplied row bounds without evaluating the tag recurrence. -/
 theorem pooled_of_cached_rows (A : Fin 28 → FittedLoad) (tags : Fin 28 → Tags)
