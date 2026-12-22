@@ -10460,6 +10460,7 @@ globs = [
   "Uniform2754LightNumericBudget",
   "Uniform2754LightNumericRows",
   "Uniform2754LightNumericThree",
+  "Uniform2754LightOptRow",
   "Uniform2754LightOriginCheck",
   "Uniform2754LightOriginCore",
   "Uniform2754LightOriginFactor",
