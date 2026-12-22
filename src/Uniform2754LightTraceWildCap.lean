@@ -5,7 +5,6 @@ import Uniform2754LightFitStripSum
 exact range `n - m`. When the wild count is zero no `bareCell` proof is needed. -/
 namespace Uniform2754.LightNumericBill
 open Uniform2754.LightCost Uniform2754.LightPriceDigits Uniform2754.LightCountBill
-open WarmCore.Intake.Light
 
 /-- UNTESTED. The wild suffix at offset `m` over `n - m` cells is at most `d.wild b * cap` from termwise ceilings, the ceilings being needed
 only when `d.wild b` is not zero. -/
