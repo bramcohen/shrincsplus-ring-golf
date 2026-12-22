@@ -10588,6 +10588,7 @@ globs = [
   "Uniform2754LightRootFromSlots",
   "Uniform2754LightRootGuard",
   "Uniform2754LightRootHits",
+  "Uniform2754LightRootJoin",
   "Uniform2754LightRootPacked",
   "Uniform2754LightRootPartial",
   "Uniform2754LightRootParts",
