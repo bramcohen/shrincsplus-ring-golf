@@ -28,7 +28,7 @@ variable (a : Player) (Q : Nat) (loss : Pay D)
 /-- UNTESTED. The reward of the aggregate step is nonnegative. -/
 theorem remaining_nonneg (order : Order D) :
     ∀ i z v, 0 ≤ remaining (machinePrograms candidate) a Q D order loss i z v :=
-  fun _ _ _ => zero_le _
+  fun _ _ _ => le_max_left _ _
 
 /-- UNTESTED. Average actual payoff of the experiment is at most the average stake, over the extended keys. -/
 theorem actual_le_stake (pos : ∀ z v y, 0 ≤ loss z v y) (complete : Extends D) :
