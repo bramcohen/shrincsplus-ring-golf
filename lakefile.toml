@@ -11130,6 +11130,7 @@ globs = [
   "Uniform2754LightScreenRenew",
   "Uniform2754LightScreenRetry",
   "Uniform2754LightScreenRoot",
+  "Uniform2754LightScreenSaltRead",
   "Uniform2754LightScreenSigned",
   "Uniform2754LightScreenStake",
   "Uniform2754LightScreenStartLaw",
