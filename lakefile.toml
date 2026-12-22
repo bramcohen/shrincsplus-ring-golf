@@ -9599,6 +9599,8 @@ globs = [
   "Uniform2754LateProductDot",
   "Uniform2754LateProductDotPack",
   "Uniform2754LateProductDotRaw",
+  "Uniform2754LateProductFastCarry",
+  "Uniform2754LateProductFastRaw",
   "Uniform2754LateProductH",
   "Uniform2754LateProductKH",
   "Uniform2754LateProductRateSpec",
