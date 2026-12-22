@@ -166,3 +166,13 @@ vector of offsets per active set.
 at the aligned census with the physical owner's position relative to
 the target. The first-contact lag is at most ten, so the lane and
 target have both reached the same system of coordinates by that date.
+
+## Density of a physical seed pool
+
+`Start.Seeds.bound` supplies `Coins.Density.bounded` directly. For fixed
+target site at the initial child, each seed in a row must come from an
+owner ticket satisfying an exposed predicate P. With the census key
+fixed, the remaining directions can be varied freely. The resulting
+tickets inject into a single site fiber. If P is exposed at d and the
+census is at s, the density bound is the number of tickets satisfying
+P divided by 2^46 and multiplied by 2^(-min(s-d,11)).
