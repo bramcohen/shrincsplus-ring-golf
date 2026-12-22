@@ -1,0 +1,22 @@
+import Uniform2754ChainPrefixProofIndexSlice
+import Uniform2754ChainPrefixProofIndexSecond
+import Uniform2754ChainPrefixProofDeckB4N6
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Index.Test6
+noncomputable section
+set_option maxRecDepth 50000
+set_option maxHeartbeats 600000000
+set_option exponentiation.threshold 20000000
+set_option Elab.async false
+def v3 : Block := @v3@
+def d2 : Page := @d2@
+def cuts2 : Switches := fun b i w =>
+  if b<2 then cuts b i w else (query d2 point rank (i,w)).getD 0
+def table2 (j : ℕ) : Deck := if j<2 then table j else Block4N6.table
+def data2 : Cache := fun j => if j<3 then data j else v3
+def target := pad (Higher.advance 16 2 6 6 (table2 2) cuts2 (raisePage (loadStep data2 3))) 12
+theorem firstTwo : audit 16 6 6 2 table2 cuts2 data2 (loadStep data2 2) 12 2 = true := by
+  rw [audit,Bool.and_eq_true,audit,Bool.and_eq_true]
+  exact ⟨⟨rfl,second⟩,start⟩
+#print axioms firstTwo
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Index.Test6

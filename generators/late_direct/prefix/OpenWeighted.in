@@ -1,0 +1,41 @@
+import Uniform2754ChainPrefixProofOpenEnd
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
+open Finset Contacts Cover Batch
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry
+open _root_.Alias29.Digest (Ticket)
+open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
+open Reentry.Partial Reentry.Partial.Flex Reentry.Partial.Flex.Wide.Repair
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 120000000
+set_option maxRecDepth 50000
+variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
+
+
+namespace GapEdges.Weighted
+
+
+def steps (z : ℤ) : ℕ :=
+  (@steps@ >>> (8*z.toNat)) % 256
+
+def hop (i : ℕ) (l r : ℤ) : Prop :=
+  let a := max 0 (l-6)
+  ∀ d < (r-a).toNat, steps r ≤ steps (a+d)+(if i=10 then 1 else 2)
+instance (i : ℕ) (l r : ℤ) : Decidable (hop i l r) := by unfold hop; dsimp only;infer_instance
+
+theorem endCost : ∀ g : ℕ, g ≤ 6 → 0 < g →
+    ∀ y ≤ 2048-g, 16 ≤ steps y + steps (2048-(y:ℤ)-g) := by
+  intro g hg hp
+  have e : ∀ a ≤ 6, 0<a → ∀ y ≤ 2048-a,
+      16 ≤ steps (y:ℕ) + steps (2048-(y:ℤ)-(a:ℕ)) := by decide +kernel
+  exact e g hg hp
+
+theorem bothHops : ∀ i < 11, ∀ x ≤ (2^i : ℕ),
+    hop i (Cover.L 11 i x) (Cover.R 11 i x) ∧ hop i (2048-Cover.R 11 i x) (2048-Cover.L 11 i x) := by
+  decide +kernel
+
+#print axioms bothHops
+#print axioms endCost
+end GapEdges.Weighted
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

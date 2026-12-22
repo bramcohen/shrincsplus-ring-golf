@@ -43,6 +43,14 @@ def main(output):
             import end
             end.main()
             publish("end", output, start)
+            start = time.process_time()
+            sys.path.insert(0, str(BASE / "prefix"))
+            for width in (16, 32, 64):
+                file = ROOT / f"src/Uniform2754ChainPrefixProofTrace3U{width}Deck.lean"
+                shutil.copyfile(file, file.name)
+            import prefix
+            prefix.main()
+            publish("prefix", output, start)
         finally:
             os.chdir(previous)
 
