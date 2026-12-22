@@ -1,4 +1,4 @@
-import Uniform2754ChainWarmProofTraceStream32Q10S5
+import Uniform2754ChainWarmProofTraceStreamsQ10
 namespace WarmCore.Intake.Light.Stream.Stream32Q10
 set_option maxHeartbeats 180000000
 set_option maxRecDepth 32000

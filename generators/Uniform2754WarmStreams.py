@@ -131,13 +131,7 @@ end WarmCore.Intake.Light.Bulk.Matrix{q}
 
 def generate(q, u, e, t):
     label = f"Stream{u}Q{q}"
-    stage = [f"""import {p}Bulk
-import {p}BulkRoot
-import {p}BulkGross
-import {p}BulkBook{u}B1
-import {p}BulkBook16B7
-import {p}BulkMatrix{q}
-namespace WarmCore.Intake.Light.Stream.{label}
+    stage = [f"""namespace WarmCore.Intake.Light.Stream.{label}
 set_option maxHeartbeats 300000000
 set_option maxRecDepth 35000
 set_option exponentiation.threshold 65536
@@ -212,18 +206,30 @@ theorem lost : (List.range {q+1}).map (s.old 6) = wild := by
   rw [← h6.costs]
   decide +kernel
 #print axioms lost
+end WarmCore.Intake.Light.Stream.{label}
 """)
-    save(label, "\n".join(stage))
-    # The light sweep imports the last stage directly at load ten.
-    if q == 10:
-        save(label + "S5", f"import {p}{label}")
+    return "\n".join(stage)
+
+
+def streams(q, spec):
+    imports = f"""import {p}Bulk
+import {p}BulkRoot
+import {p}BulkGross
+import {p}BulkBook16B1
+import {p}BulkBook32B1
+import {p}BulkBook64B1
+import {p}BulkBook16B7
+import {p}BulkMatrix{q}
+"""
+    stages = [generate(q, u, e, t) for u, e, t in spec]
+    save(f"StreamsQ{q}", "\n".join([imports, *stages]))
 
 
 def frame(q, spec):
     h = (ROOT / "src" / (p + "Frame.lean")).read_text()
     txt = "import " + p + "Frame\n"
     names = [f"Stream{u}Q{q}" for u in [16, 32, 64]]
-    txt += "".join(f"import {p}{n}\n" for n in names)
+    txt += f"import {p}StreamsQ{q}\n"
     txt += h[h.index("namespace Short") : h.index("def finalState")]
     txt += f"namespace WarmLoad{q}\nopen WarmCore.Intake.Light.Stream\n"
     for line, name in zip(spec, names):
@@ -261,7 +267,6 @@ if __name__ == "__main__":
         save(f"BulkBook{u}B{b}", book(u, b))
     for q, spec in setup():
         matrix(q)
-        for u, e, t in spec:
-            generate(q, u, e, t)
+        streams(q, spec)
         if q >= 20:
             frame(q, spec)

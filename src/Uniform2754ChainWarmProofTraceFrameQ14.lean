@@ -1,7 +1,5 @@
 import Uniform2754ChainWarmProofTraceFrame
-import Uniform2754ChainWarmProofTraceStream16Q14
-import Uniform2754ChainWarmProofTraceStream32Q14
-import Uniform2754ChainWarmProofTraceStream64Q14
+import Uniform2754ChainWarmProofTraceStreamsQ14
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight
 open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired
