@@ -10260,6 +10260,7 @@ globs = [
   "Uniform2754LightMarkedWeights",
   "Uniform2754LightMarkedWindows",
   "Uniform2754LightMarkedWitness",
+  "Uniform2754LightMarkedYTile",
   "Uniform2754LightMask",
   "Uniform2754LightMaskList",
   "Uniform2754LightMaskedCheck",
