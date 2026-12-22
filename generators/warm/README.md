@@ -137,3 +137,12 @@ premise in `Uniform2754ChainRimAccepted` still requires a proof connecting
 both contractions to the original numerator. The separate
 `Uniform2754WarmReplayDigit` lemmas establish bounds and uniqueness for
 a signed coefficient and show why the central indices coincide.
+
+### Guard certificates for the midpoint calculation
+
+Run `python3 -B generators/Uniform2754WarmGuards.py OUTPUT` with NumPy
+installed. Compare stdout with `generators/warm/Guards.sha256`.
+The generator uses the rank weights from `Uniform2754RimArithmeticGuard`
+to pack the 16 mask counts per rank in base 1024. It checks all 79 centered
+moments against the independent guard count in `Uniform2754WarmReplay.py`.
+The generated modules check the packed rows against the Lean definitions.
