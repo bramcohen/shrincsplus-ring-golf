@@ -33,6 +33,21 @@ theorem bill_le_upperTicket (F : FittedLoad) (t : Fin 28) (b : ℕ) (i : Fin 3)
   exact ok
 
 #print axioms bill_le_upperTicket
+/-- The sixth bill does not require an upper predecessor. Only the
+marked hits of the terminal fit enter its price. -/
+theorem bill_six_le_upperTicket (F : FittedLoad) (t : Fin 28) (i : Fin 3)
+    (data : ℕ → ℕ)
+    (ok : FitMenu.checkMarkedCaps (t.val+1) (4000 * 2^144) (F.base i 0)
+      (fun h w => F.last h w * H (t.val+1)) data = true) :
+    ((F.inputs t).bill t 6 i.val).2 ≤ F.upperTicket t 6 i data := by
+  refine TicketInputs.bill_le_ticketUpper (F.inputs t) t 6 (by decide) (by decide) i
+    (markedMenu (F.base i 0) data) ?_
+  change TicketUpper (FitMenu.chain (Event.width i) (t.val+1) (F.base i) F.last 0)
+    (markedMenu (F.base i 0) data)
+  rw [FitMenu.chain]
+  exact FitMenu.markedCaps_upper _ _ _ _ _ ok
+
+#print axioms bill_six_le_upperTicket
 end FittedLoad
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
