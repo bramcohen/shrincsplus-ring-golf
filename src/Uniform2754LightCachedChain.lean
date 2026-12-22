@@ -22,8 +22,15 @@ structure CacheOK (u q : ℕ) (base : ℕ → Menu) (L : Bool → Window → ℕ
   next : ∀ m < 6, checkTags (tags (m+1))
     (advanceMenu u (7-(m+1)) q (base (m+1)) (cached base tags m)) 0 384 = true
 
-theorem CacheOK.exact {u q : ℕ} {base : ℕ → Menu} {L : Bool → Window → ℕ}
-    {tags : ℕ → ℕ → ℕ} (ok : CacheOK u q base L tags) (m : ℕ) (hm : m ≤ 6) :
+structure CacheThrough (u q : ℕ) (base : ℕ → Menu) (L : Bool → Window → ℕ)
+    (tags : ℕ → ℕ → ℕ) (stop : ℕ) : Prop where
+  last : checkTags (tags 0)
+    (fit q (4000 * 2^144) (base 0) (fun h w => L h w * H q)) 0 384 = true
+  next : ∀ m < stop, checkTags (tags (m+1))
+    (advanceMenu u (7-(m+1)) q (base (m+1)) (cached base tags m)) 0 384 = true
+
+theorem CacheThrough.exact {u q : ℕ} {base : ℕ → Menu} {L : Bool → Window → ℕ}
+    {tags : ℕ → ℕ → ℕ} {stop : ℕ} (ok : CacheThrough u q base L tags stop) (m : ℕ) (hm : m ≤ stop) :
     cached base tags m = chain u q base L m := by
   induction m with
   | zero =>
@@ -37,6 +44,13 @@ theorem CacheOK.exact {u q : ℕ} {base : ℕ → Menu} {L : Bool → Window →
       (fun h w => 999 * stageCost u (7-(m+1)) q (cached base tags m) h w)
       (tags (m+1)) (checkTags_all (ok.next m (by omega)))
 
+theorem CacheOK.exact {u q : ℕ} {base : ℕ → Menu} {L : Bool → Window → ℕ}
+    {tags : ℕ → ℕ → ℕ} (ok : CacheOK u q base L tags) (m : ℕ) (hm : m ≤ 6) :
+    cached base tags m = chain u q base L m := by
+  have prefix : CacheThrough u q base L tags 6 := ⟨ok.last, ok.next⟩
+  exact prefix.exact m hm
+
+#print axioms CacheThrough.exact
 #print axioms CacheOK.exact
 end FitMenu
 end
