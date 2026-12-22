@@ -1,3 +1,4 @@
+import Uniform2754LightTicketBill
 import Uniform2754LightTicketPrice
 
 /-! UNTESTED. Factor the seven prefix bills by (k,x), so each check
@@ -56,6 +57,34 @@ theorem ticketCharge_of_tiles (u q : ℕ) (L : Window → ℕ) (p : ℕ → Menu
     rw [ticketCharge, if_neg h, if_neg (show a ≠ 7 by omega), decide_eq_true_eq]
     exact (Nat.mul_le_mul_right _ (prefixAmount_le_tiles q _ _ _ v tiles)).trans total
 
+open _root_.Uniform2754.LightRecordCeiling
+
+/-- The unit check reads the small tile totals and the denominator.
+The full prefix numerator is only used symbolically. -/
+theorem TicketInputs.bill_le_of_tiles (A : TicketInputs) (t : Fin 28) (i : Fin 3)
+    (b : ℕ) (hb : 0 < b) (v : ℕ → ℕ → ℕ) (cap : ℕ)
+    (tiles : ∀ k ≤ t.val+1, ∀ j ≤ t.val+1-k,
+      prefixTile (t.val+1) (A.ordinary i (b-1)) (A.wild i (b-1))
+        (if b = 7 then A.first else
+          ticketPrice (Event.width i) b (t.val+1) (A.menus i (6-b))) k j ≤ v k j)
+    (ok : rowOk (tileTotal (t.val+1) v, (A.ratio t b i.val).2)
+      (billWeight t i.val) (stagePair b) cap = true) :
+    (A.bill t b i.val).2 ≤ cap := by
+  have bound : (A.ratio t b i.val).1 ≤ tileTotal (t.val+1) v := by
+    rw [TicketInputs.ratio, dif_pos i.isLt]
+    by_cases h : b = 7
+    · subst b
+      simp only [if_pos rfl] at tiles
+      exact prefixAmount_le_tiles (t.val+1) (A.ordinary i 6) (A.wild i 6) A.first v tiles
+    · simp only [if_neg h] at tiles
+      simp only [ticketRatio, if_neg h, if_neg (Nat.ne_of_gt hb)]
+      exact prefixAmount_le_tiles (t.val+1) _ _ _ v tiles
+  apply A.bill_le_of_rowOk
+  simp only [rowOk, decide_eq_true_eq] at ok ⊢
+  exact ⟨ok.1, (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
+    (Nat.mul_le_mul_right _ bound))).trans ok.2⟩
+
+#print axioms TicketInputs.bill_le_of_tiles
 #print axioms prefixAmount_le_tiles
 #print axioms ticketCharge_of_tiles
 end
