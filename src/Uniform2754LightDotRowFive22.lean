@@ -1,0 +1,16 @@
+import Uniform2754LightShortDot
+import Uniform2754LightRootSmall22
+
+/-! UNTESTED. The dot cell row at index five for the width sixteen ten-layer setup at load twenty-two: `shortDot smallSetup22 5`
+for the ten cells `i = 0 .. 9`, one of the ten rows of `secondCube22`. No `sorry`. -/
+namespace WarmCore.Intake.Light.Stream
+
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 35000
+set_option exponentiation.threshold 65536
+
+theorem dotRow22_5 : (List.range 10).all (shortDot smallSetup22 5) = true := by
+  decide +kernel
+
+#print axioms dotRow22_5
+end WarmCore.Intake.Light.Stream
