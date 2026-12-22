@@ -11,6 +11,31 @@ noncomputable section
 set_option maxHeartbeats 3000000
 namespace FitMenu
 
+theorem fit_mono (q D : ℕ) (p : Menu) (f r : Bool → Window → ℕ)
+    (le : ∀ h w, domain q w → f h w ≤ r h w) :
+    ∀ g j, fit q D p f g j ≤ fit q D p r g j := by
+  intro g j
+  by_cases hj : j < 4
+  · simp only [fit, if_pos hj, le_refl]
+  obtain ⟨t, rfl⟩ : ∃ t, j = 4+t := ⟨j-4, by omega⟩
+  apply (fit_tag_le_iff _ _ _ _ _ _ _).mpr
+  intro h w hw hg ht
+  have cap := (fit_tag_le_iff q D p r g t _).mp le_rfl h w hw hg ht
+  rcases cap with zero | bound
+  · exact Or.inl zero
+  · exact Or.inr ((le h w hw).trans bound)
+
+theorem advance_mono (u b q : ℕ) (base p r : Menu) (le : ∀ g j, p g j ≤ r g j) :
+    ∀ g j, advanceMenu u b q base p g j ≤ advanceMenu u b q base r g j := by
+  unfold advanceMenu
+  apply fit_mono
+  intro h w _
+  apply Nat.mul_le_mul_left
+  rw [stageCost_eq, stageCost_eq]
+  exact sum_le_sum fun n _ => slice_mono le u b q w h true n
+
+#print axioms advance_mono
+
 theorem advance_le_caps (u b q : ℕ) (base p r : Menu) (row : ℕ → ℕ)
     (le : ∀ g j, p g j ≤ r g j)
     (ok : ∀ h w, domain q w → withinCap q (1000 * advanceUnit u b q 1) base
