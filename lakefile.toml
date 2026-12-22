@@ -10882,6 +10882,7 @@ globs = [
   "Uniform2754LightWildPass",
   "Uniform2754LightWildPrefix",
   "Uniform2754LightWildScale",
+  "Uniform2754LightWildShare",
   "Uniform2754LightWindowCheck",
   "Uniform2754LightWindowComplete",
   "Uniform2754LightWindowTile",
