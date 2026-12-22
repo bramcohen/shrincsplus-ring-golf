@@ -9699,6 +9699,7 @@ globs = [
   "Uniform2754LayerAbstraction",
   "Uniform2754Ledger",
   "Uniform2754LightArrivalExpansion",
+  "Uniform2754LightAutoUnits",
   "Uniform2754LightBackwardFee",
   "Uniform2754LightBackwardScaled",
   "Uniform2754LightBroad",
