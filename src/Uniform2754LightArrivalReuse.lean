@@ -38,6 +38,25 @@ theorem tableAmount_eq (u b q : ℕ) (prev : Menu) (T : Window → ℕ → ℕ �
 
 #print axioms tableStep_eq
 #print axioms tableAmount_eq
+
+/-- Index m prices ticket 6-m and creates menu m+1. An already proved
+menu identity suffices, regardless of how that menu was obtained. -/
+theorem tablePair (u q : ℕ) (base : ℕ → Menu) (L : Bool → Window → ℕ)
+    (m : ℕ) (hm : m < 6) (prev : Menu) (saved : prev = chain u q base L m)
+    (T : Window → ℕ → ℕ → ℕ) (ok : ∀ k ≤ q, arrivalSlice u (6-m) q T k = true)
+    (first : Window → ℕ) (ordinary : ℕ → Window → ℕ) (wild : ℕ → ℕ → ℕ) :
+    ticketRatio u q first (chain u q base L) ordinary wild (6-m) =
+      (tableAmount u (6-m) q prev T (ordinary (5-m)) (wild (5-m)),
+        2^192 * advanceUnit u (6-m) q (H q)) ∧
+    tableStep u (6-m) q (base (m+1)) prev T = chain u q base L (m+1) := by
+  constructor
+  · rw [tableAmount_eq u (6-m) q prev T ok, saved, ticketRatio,
+      if_neg (show 6-m ≠ 7 by omega), if_neg (show 6-m ≠ 0 by omega),
+      show 6-(6-m)=m by omega, show 6-m-1=5-m by omega]
+  · rw [tableStep_eq u (6-m) q _ prev T ok, saved, show 6-m=7-(m+1) by omega]
+    exact advanceMenu_eq u q m base L
+
+#print axioms tablePair
 end FitMenu
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
