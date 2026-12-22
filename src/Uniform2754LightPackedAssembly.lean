@@ -79,6 +79,34 @@ theorem PackedPlan.retained
     (∑ i : Fin 26, retainedAt i) ≤ p.warm + p.terminal + 123/1000 :=
   packed_route_retained p plan.now plan.good plan.cuts plan.flight plan.depth plan.base plan.room
 
+/-- A plan from the split upper-row caps: the pooled proof is `mixed_pooled_le_of_upper`. -/
+def PackedPlan.ofUpper
+    {X : Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Quote}
+    {p : Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Prices X}
+    (now : Current) {K : GridInvoice.WidthPolicy} {Y : GridInvoice.Values}
+    (good : GridInvoice.Accepted grid K Y)
+    (cuts : Thresholds)
+    (flight : ∀ t : Fin 28, 19 ≤ t.val → Reuse.Check grid cuts t)
+    (depth : ℕ) (base : Fin 28 → Fin 3 → ℕ → Menu)
+    (r : Fin 28 → Fin 3 → ℕ → Menu) (rows : Fin 28 → ℕ → ℕ → ℕ) (cap : Fin 28 → ℕ)
+    (same : ∀ t : Fin 28, 2 ≤ t.val → ∀ i, ∀ m ≤ 6, ∀ g, ∀ j < 4,
+      r t i m g j = (mixedLoads cuts depth base t).base i m g j)
+    (last : ∀ t : Fin 28, 2 ≤ t.val → ∀ i,
+      TerminalPrice (t.val+1) (r t i 0) (mixedLoads cuts depth base t).last)
+    (steps : ∀ t : Fin 28, 2 ≤ t.val → ∀ i, ∀ m < 6,
+      Stage (Event.width i) (7-(m+1)) (t.val+1) (r t i (m+1)) (r t i m))
+    (checked : ∀ t : Fin 28, 2 ≤ t.val → ∀ b < 8, ∀ i < 3,
+      ((TicketInputs.ofGrid t (mixedLoads cuts depth base t).cuts
+        (mixedLoads cuts depth base t).first (r t)).bill t b i).2 ≤ rows t b i)
+    (totals : ∀ t : Fin 28, 2 ≤ t.val →
+      ((List.range 24).map fun j => rows t (j/3) (j%3)).sum ≤ cap t * 10^6)
+    (room : GridInvoice.charge grid K Y + ((∑ t, cap t : ℕ) : ℚ) / 10^9 ≤ p.warm + p.terminal) :
+    PackedPlan p :=
+  { now := now, K := K, Y := Y, good := good, cuts := cuts, flight := flight, depth := depth, base := base
+    room := le_trans (add_le_add le_rfl (div_le_div_of_nonneg_right
+      (by exact_mod_cast mixed_pooled_le_of_upper cuts flight depth base r rows cap same last steps checked totals)
+      (by positivity))) room }
+
 end BankLoad
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
