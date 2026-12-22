@@ -10163,6 +10163,7 @@ globs = [
   "Uniform2754LightCellMirrors",
   "Uniform2754LightChainChecks",
   "Uniform2754LightChainCongr",
+  "Uniform2754LightChainFields",
   "Uniform2754LightChainStep",
   "Uniform2754LightChainTerminal",
   "Uniform2754LightChargeCross",
