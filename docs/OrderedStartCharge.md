@@ -223,3 +223,12 @@ from a given target site. Inactive helpers contribute their full pool sizes.
 `Seeds.byJoint` then groups targets by remaining tape and site, and sums
 the shared site inside `jointCount`. Both identities hold for arbitrary
 rational weights on the remaining target tape and active relative keys.
+
+## Comparison with uniform seeds
+
+`Seeds.fullRelative` counts the histories for a fixed remaining target tape
+and active relative keys. Each active helper and the target contribute
+exactly `2^s` histories. The inactive choices remain unchanged.
+`Seeds.compareRelative` combines this identity with `relativeCount` for
+nonnegative weights. The resulting `jointRate` divides the shared-site
+bound by the history count and retains the pivot factor.
