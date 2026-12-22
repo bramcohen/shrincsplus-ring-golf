@@ -10701,6 +10701,7 @@ globs = [
   "Uniform2754LightSupportedJ",
   "Uniform2754LightSupportedRows",
   "Uniform2754LightSwar",
+  "Uniform2754LightSweepCheck",
   "Uniform2754LightTableCapTile",
   "Uniform2754LightTableDot",
   "Uniform2754LightTableFee",
