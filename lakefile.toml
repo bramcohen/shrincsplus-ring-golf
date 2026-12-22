@@ -10434,6 +10434,7 @@ globs = [
   "Uniform2754LightStoredTiles",
   "Uniform2754LightStreamFlight",
   "Uniform2754LightSupersolution",
+  "Uniform2754LightSuppliedPlan",
   "Uniform2754LightSupportedJ",
   "Uniform2754LightSupportedRows",
   "Uniform2754LightSwar",
