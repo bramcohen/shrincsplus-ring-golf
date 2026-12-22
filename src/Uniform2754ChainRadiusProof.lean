@@ -74,7 +74,7 @@ def radiusPrice (d : Fin 4) (m : Mask) (g : Fin n → Status) (r : Fin n → Cho
   fun v S j => max 0 ((adjust (radiusAt r) (indexedCell d g r (lateSet (afterwards 7 g defer r) S) j)).bill
     n d m v (program n d))
 
-theorem radiusReceipt (lim : n ≤ 28)
+theorem radiusReceipt [Fact _root_.Uniform2754.WarmReplay] (lim : n ≤ 28)
     (old : Paired.History2754Arrival.domain 7 g)
     (dom : Paired.History2754Arrival.domain 8 (afterwards 7 g defer r)) :
     dutyReceipt guide i d m g r (radiusPrice d m g r) := by

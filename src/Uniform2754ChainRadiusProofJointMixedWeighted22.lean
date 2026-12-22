@@ -77,7 +77,7 @@ theorem mixedBill22 (k e : ℕ) (W : MixedGrid) (freq : Code → ℕ)
     sum_add_distrib,←sum_div,sum_sub_distrib,mixedSum22 k e _ W freq h]
   ring
 
-theorem weightedMixed22 {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 22)}
+theorem weightedMixed22 [Fact _root_.Uniform2754.WarmReplay] {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 22)}
     (h : Tagged 7 g w) (hp : Paired.weight g 16 7 p ≠ 0)
     (eb : mass (pickFrequency 0 g p) (fun _ => 1) = 8)
     (W : MixedGrid) (fc : WeightedPrices W) :

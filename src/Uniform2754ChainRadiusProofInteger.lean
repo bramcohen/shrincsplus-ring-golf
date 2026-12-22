@@ -37,7 +37,7 @@ def IntegerChecks (i : Fin 3) (d : Fin 4) (g : Fin n → Status)
           priceRow (Event.width i) d m g r v x * scale ≤ (M v x : ℚ)) ∧
         forwardingTotal (tenFrequency d g r) M ≤ f m (Paired.tagOf l r) (Paired.stays r)
 
-theorem integerStackBound (lim : n ≤ 28) (h : Tagged 7 g w)
+theorem integerStackBound [Fact _root_.Uniform2754.WarmReplay] (lim : n ≤ 28) (h : Tagged 7 g w)
     (hp : Paired.weight g (Event.width i) 7 p ≠ 0) {f : Ticks} {scale : ℕ}
     (hs : 0 < scale) (cert : IntegerChecks i d g p incoming first scale f) :
     terminalPanel (Event.width i) 26 d (netComputed guide i n d) incoming first g p ≤

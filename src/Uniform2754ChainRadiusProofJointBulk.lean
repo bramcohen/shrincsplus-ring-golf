@@ -53,7 +53,7 @@ theorem fitsQuote {u count : ℕ} {F : Stack}
     omega
   exact nn
 
-theorem panelByCell (hi : n ≤ 28) (h : Tagged 7 g w) (hp : Paired.weight g (Event.width i) 7 p ≠ 0)
+theorem panelByCell [Fact _root_.Uniform2754.WarmReplay] (hi : n ≤ 28) (h : Tagged 7 g w) (hp : Paired.weight g (Event.width i) 7 p ≠ 0)
     {F : Stack}
     (a : ValidCell n (Event.width i) d incoming first (Paired.load p false+Paired.load p true)
       (pickFrequency d g p) F) :

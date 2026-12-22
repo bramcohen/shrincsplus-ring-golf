@@ -71,7 +71,7 @@ theorem billSum22 (k e : ℕ) (W : ℕ → ℕ → ℕ) (freq : Code → ℕ)
     sum_add_distrib,←sum_div,sum_sub_distrib,sumTicket22 k e _ W freq h]
   ring
 
-theorem weightedStay22 {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 22)}
+theorem weightedStay22 [Fact _root_.Uniform2754.WarmReplay] {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 22)}
     (h : Tagged 7 g w) (hp : Paired.weight g 16 7 p ≠ 0)
     (eb : mass (pickFrequency 0 g p) (fun _ => 1) = 8)
     (ea : mass (pickFrequency 0 g p) (fun c => c.2.2.2) = 0)

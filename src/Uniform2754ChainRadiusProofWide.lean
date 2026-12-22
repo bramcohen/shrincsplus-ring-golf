@@ -258,7 +258,7 @@ theorem supReceipt (dom : Paired.History2754Arrival.domain 7 g) :
   exact le_trans (le_sup' _ (mem_range.mpr (Nat.lt_succ_of_le (muteCap y)))) (le_max_right ..)
 
 open Paired.Duty in
-theorem supPanel {w : Window} (lim : n ≤ 28) (h : Tagged 7 g w)
+theorem supPanel [Fact _root_.Uniform2754.WarmReplay] {w : Window} (lim : n ≤ 28) (h : Tagged 7 g w)
     (hp : Paired.weight g (Event.width i) 7 p ≠ 0) :
     terminalPanel (Event.width i) 26 d (netComputed guide i n d) incoming first g p ≤
       billEnd (Event.width i) w.k (Paired.load p) d incoming first

@@ -23,7 +23,7 @@ def prunedMenus : Menus :=
     (insert 0 ((addresses n d w E L).image (prunedInvoice i n d incoming first w E L))).max'
       (insert_nonempty _ _)
 
-theorem prunedSupport {i : Fin 3} {n : ℕ} {d : Fin 4} {w : Window}
+theorem prunedSupport [Fact _root_.Uniform2754.WarmReplay] {i : Fin 3} {n : ℕ} {d : Fin 4} {w : Window}
     {g : Fin n → Status} {incoming first : Bool} (hi : n ≤ 28) (h : Paired.Duty.Tagged 7 g w) :
     Paired.Duty.Supports (Event.width i) 26 d (netComputed PhysicalSum.ChainRim.guide i n d)
       incoming first g w (prunedMenus i n d) := by
@@ -45,7 +45,7 @@ theorem prunedSupport {i : Fin 3} {n : ℕ} {d : Fin 4} {w : Window}
   rw [eq,←val]
   exact le_max' _ _ (mem_insert_of_mem (mem_image_of_mem (prunedInvoice i n d incoming first w E L) mem))
 
-theorem prunedDue : Due PhysicalSum.ChainRim.guide (deck (continuation prunedMenus) (onLast prunedMenus)) := by
+theorem prunedDue [Fact _root_.Uniform2754.WarmReplay] : Due PhysicalSum.ChainRim.guide (deck (continuation prunedMenus) (onLast prunedMenus)) := by
   apply dutyMenus
   intro i n lo hi d
   constructor
@@ -95,7 +95,7 @@ theorem prunedAllocation {q : Fin 28 → ℚ}
     zeroPruned i (by have := (mem_filter.mp hi).2;omega)),add_zero]
   exact (sum_le_sum fun i hi => cost i (mem_filter.mp hi).2).trans budget
 
-theorem prunedRetain {unit : ℕ} (hu : 0 < unit) :
+theorem prunedRetain [Fact _root_.Uniform2754.WarmReplay] {unit : ℕ} (hu : 0 < unit) :
     (∑ i : Fin 26,retainedAt i) ≤
       directPrice unit (fun _ q d => directWord q d) + (∑ i, prunedCharge i) + 123/1000 := by
   rw [←prunedCharges]

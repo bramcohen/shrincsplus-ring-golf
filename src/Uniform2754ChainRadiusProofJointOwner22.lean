@@ -100,7 +100,7 @@ theorem mixedCharge22 (k e : ℕ) (v : Bool) (W : MixedGrid) (freq : Code → �
 def closedOwner22 (k e : ℕ) (freq : Code → ℕ) :=
   payOwner22 k e true mixedFees freq + payOwner22 k e false mixedFees freq
 
-theorem mixedBound22 {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 22)}
+theorem mixedBound22 [Fact _root_.Uniform2754.WarmReplay] {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 22)}
     (h : Tagged 7 g w) (hp : Paired.weight g 16 7 p ≠ 0)
     (eb : mass (pickFrequency 0 g p) (fun _ => 1) = 8) :
     terminalPanel 16 26 0 (netComputed guide 0 22 0) false false g p ≤

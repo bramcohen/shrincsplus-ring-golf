@@ -46,7 +46,7 @@ theorem slot22 {w : Window} {E L : ℕ} {freq : Code → ℕ}
 
 variable {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 22)}
 
-theorem panel22 (h : Tagged 7 g w) (hp : Paired.weight g 16 7 p ≠ 0)
+theorem panel22 [Fact _root_.Uniform2754.WarmReplay] (h : Tagged 7 g w) (hp : Paired.weight g 16 7 p ≠ 0)
     (eb : mass (pickFrequency 0 g p) (fun _ => 1) = 8)
     (ea : mass (pickFrequency 0 g p) (fun c => c.2.2.2) = 0) :
     terminalPanel 16 26 0 (netComputed guide 0 22 0) false false g p ≤

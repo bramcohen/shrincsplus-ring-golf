@@ -31,7 +31,7 @@ def RadiusChecks (i : Fin 3) (d : Fin 4) (g : Fin n → Status)
         total8 (afterwards 7 g defer (Paired.picked y)) (Event.width i) V ≤
           F m (Paired.tagOf l (Paired.picked y)) (Paired.stays (Paired.picked y))
 
-theorem radiusStackBound (lim : n ≤ 28) (h : Tagged 7 g w)
+theorem radiusStackBound [Fact _root_.Uniform2754.WarmReplay] (lim : n ≤ 28) (h : Tagged 7 g w)
     (hp : Paired.weight g (Event.width i) 7 p ≠ 0) {F : Stack}
     (cert : RadiusChecks i d g p incoming first F) :
     terminalPanel (Event.width i) 26 d (netComputed guide i n d) incoming first g p ≤

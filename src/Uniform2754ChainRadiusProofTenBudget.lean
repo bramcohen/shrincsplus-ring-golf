@@ -38,7 +38,7 @@ theorem allocation {q : Fin 28 → ℚ}
     zeroCharge i (by have := (mem_filter.mp hi).2;omega)),add_zero]
   exact (sum_le_sum fun i hi => cost i (mem_filter.mp hi).2).trans budget
 
-theorem retain {unit : ℕ} (hu : 0 < unit) :
+theorem retain [Fact _root_.Uniform2754.WarmReplay] {unit : ℕ} (hu : 0 < unit) :
     (∑ i : Fin 26,retainedAt i) ≤
       directPrice unit (fun _ q d => directWord q d) + (∑ i, rowCharge i) + 123/1000 := by
   rw [←charges]

@@ -105,7 +105,7 @@ theorem tightReceipt (dom : Paired.History2754Arrival.domain 7 g) :
   conv_lhs => rw [←e]
   exact le_sup' (fun k => histTotal _ _ _ _ _ _ (l.card+k)) mem
 
-theorem tightPanel {incoming first : Bool} (lim : n ≤ 28) (h : Tagged 7 g w)
+theorem tightPanel [Fact _root_.Uniform2754.WarmReplay] {incoming first : Bool} (lim : n ≤ 28) (h : Tagged 7 g w)
     (hp : Paired.weight g (Event.width i) 7 p ≠ 0) :
     terminalPanel (Event.width i) 26 d (netComputed guide i n d) incoming first g p ≤
       billEnd (Event.width i) w.k (Paired.load p) d incoming first

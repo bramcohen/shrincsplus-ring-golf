@@ -29,7 +29,7 @@ def Accepted (V : Menus) :=
     prunedMenus i n d incoming first w E L ≤ V i n d incoming first w E L ∨
     Receipted i n d incoming first w E L (V i n d incoming first w E L)
 
-theorem approve {V : Menus} (ok : Accepted V)
+theorem approve [Fact _root_.Uniform2754.WarmReplay] {V : Menus} (ok : Accepted V)
     {i : Fin 3} {n : ℕ} {d : Fin 4} {w : Window}
     {g : Fin n → Status} {incoming first : Bool} (hi : n ≤ 28) (h : Paired.Duty.Tagged 7 g w) :
     Paired.Duty.Supports (Event.width i) 26 d (netComputed PhysicalSum.ChainRim.guide i n d)
@@ -55,7 +55,7 @@ theorem approve {V : Menus} (ok : Accepted V)
 
 def mixedDeck (V : Menus) : LossDeck := deck (continuation V) (onLast V)
 
-theorem mixedDue {V : Menus} (ok : Accepted V) :
+theorem mixedDue [Fact _root_.Uniform2754.WarmReplay] {V : Menus} (ok : Accepted V) :
     Due PhysicalSum.ChainRim.guide (mixedDeck V) := by
   apply dutyMenus
   intro i n lo hi d
@@ -65,7 +65,7 @@ theorem mixedDue {V : Menus} (ok : Accepted V) :
   intro g h
   exact approve ok hi (Paired.Duty.Tagged.start ⟨Paired.Duty.fits h,h.ready,h.marks⟩)
 
-theorem mixedRetain {V : Menus} (ok : Accepted V) {unit : ℕ} (hu : 0 < unit) :
+theorem mixedRetain [Fact _root_.Uniform2754.WarmReplay] {V : Menus} (ok : Accepted V) {unit : ℕ} (hu : 0 < unit) :
     (∑ i : Fin 26,retainedAt i) ≤
       directPrice unit (fun _ q d => directWord q d) + dutyPrice (mixedDeck V) + 123/1000 :=
   exactPrice hu (mixedDue ok)
