@@ -15,7 +15,7 @@ private theorem lowTwo (f g : Nat → Nat) (same : ∀ s, 2 ≤ s → f s = g s)
     cases k with
     | zero => simp [sumTo, zero, one]
     | succ j =>
-      rw [sumTo, ih, sumTo g (j+1+1+1), same (j+1+1) (by omega)]
+      rw [sumTo, ih, show sumTo g (j+1+1+1) = sumTo g (j+1+1) + g (j+1+1) by rfl, same (j+1+1) (by omega)]
       simp only [Nat.succ_ne_zero, if_false, Nat.add_assoc]
 
 def sideFold (p : Nat → Nat → Nat) (hits : Nat → Nat) (W : Reader) (k : Nat) (h : Bool) :=
