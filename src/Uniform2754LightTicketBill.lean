@@ -60,6 +60,32 @@ theorem charges (A : TicketInputs) (t : Fin 28) (i : Fin 3) (a : ℕ) (ha : a < 
   rw [eq]
   exact ticketCharge_ratio _ _ _ _ _ _ a ha
 
+private theorem mapped_bound (f g : ℕ → ℕ) (xs : List ℕ)
+    (bound : ∀ j ∈ xs, f j ≤ g j) :
+    (xs.map f).sum ≤ (xs.map g).sum := by
+  induction xs with
+  | nil => exact le_rfl
+  | cons j js ih =>
+    simp only [List.map_cons, List.sum_cons]
+    exact Nat.add_le_add (bound j (by simp))
+      (ih (fun k hk => bound k (List.mem_cons.mpr (Or.inr hk))))
+
+/-- Check each of the eight stages at each width separately.
+Only the 24 supplied integers enter the last rounding step. -/
+theorem ceiling_of_rows (A : TicketInputs) (t : Fin 28) (r : ℕ → ℕ → ℕ) (cap : ℕ)
+    (rows : ∀ b < 8, ∀ i < 3, (A.bill t b i).2 ≤ r b i)
+    (totalCap : ((List.range 24).map fun j => r (j/3) (j%3)).sum ≤ cap * 10^6) :
+    A.ceiling t ≤ cap := by
+  have h : A.total t ≤ cap * 10^6 := by
+    refine le_trans (mapped_bound (fun j => (A.bill t (j/3) (j%3)).2)
+      (fun j => r (j/3) (j%3)) (List.range 24) ?_) totalCap
+    intro j hj
+    rw [List.mem_range] at hj
+    exact rows (j/3) (by omega) (j%3) (by omega)
+  rw [ceiling, ← Nat.lt_succ_iff, Nat.div_lt_iff_lt_mul (by decide : 0 < 10^6), Nat.succ_mul]
+  omega
+
+#print axioms ceiling_of_rows
 #print axioms checked
 #print axioms charges
 end TicketInputs
