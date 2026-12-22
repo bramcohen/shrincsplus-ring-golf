@@ -9737,6 +9737,7 @@ globs = [
   "Uniform2754LightEvalTariff",
   "Uniform2754LightFactorSums",
   "Uniform2754LightFactoredStage",
+  "Uniform2754LightFeeArrayLow",
   "Uniform2754LightFeeCheck",
   "Uniform2754LightFeeCore",
   "Uniform2754LightFeeDenPos",
