@@ -14,8 +14,9 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
               totalCost tripleRows <= (Prices.targets exactRows).three (= batchedTargets.three) from
               cells : forall i j k, inRange j -> 4 <= i+1 -> 4 < k+j -> 10^6 * commonPrice k i *
               occurrenceCost (shape j 3) k (i+1) <= (u i j k : Q)/10^12 and room : unitTotal u <= 1870230649 * 10^6.
-              Against the ordered price on main: LightTripleOrdered.three_of_orderedTriple (cells against
-              Load.unitCap k * avg of the filtered draw prices, from CompleteOrdered.Forest.Physical.orderedTriple).
+              Owner route (W2, per primary): Project.bySchedule concludes
+              totalCost tripleRows <= (Prices.targets exactRows).three directly; it is not yet on main or on this
+              branch, so this hypothesis is taken from there when it lands.
   complete    totalCost otherRows <= p.complete       exact identity only: LightCompletePrice (completeRows_actual);
               Reduced to cells: Physical.complete_of_cells (u v : CellUnits) from shortPay (minor rows, 5 <= i+1,
               8 < k+j+(i+1)) and longPay (long rows, 10 <= i+1) of the same cell form and
