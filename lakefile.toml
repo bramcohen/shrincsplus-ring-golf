@@ -10680,6 +10680,7 @@ globs = [
   "Uniform2754LightSparseBlocks",
   "Uniform2754LightSparseCost",
   "Uniform2754LightSparseDot",
+  "Uniform2754LightSparseEnough",
   "Uniform2754LightSparseExact",
   "Uniform2754LightSparseFold",
   "Uniform2754LightSparseGroup",
