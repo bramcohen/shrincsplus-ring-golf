@@ -10566,6 +10566,7 @@ globs = [
   "Uniform2754LightRankBins",
   "Uniform2754LightRankFeeTable",
   "Uniform2754LightRankLimbs",
+  "Uniform2754LightRankSkip",
   "Uniform2754LightRankSlice",
   "Uniform2754LightRateCache",
   "Uniform2754LightRateNone",
