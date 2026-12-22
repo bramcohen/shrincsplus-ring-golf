@@ -29,7 +29,7 @@ theorem start28_eq (μ L B q : ℕ) (d : Fin 4) (m : Mask) (big : Bool) :
   rw [← stack28_eq _ _ _ _ _ _ _ _ _ _ early_enough, ← shiftedStart_eq]
   have hv : earlyPass L q big = (fun A => transfer L (earlyOffer q big A)) :=
     funext (earlyTransfer L q big)
-  rw [DueWords.frontLayer, hv]
+  rw [ShiftWords.frontLayer, hv]
   all_goals rfl
 
 def front28 (μ L B q : ℕ) (d : Fin 4) (k : ℕ) (m : Mask) (big : Bool) (n : ℕ) :=
@@ -43,7 +43,7 @@ def front28 (μ L B q : ℕ) (d : Fin 4) (k : ℕ) (m : Mask) (big : Bool) (n : 
 
 theorem front28_shift (μ L B q : ℕ) (d : Fin 4) (k : ℕ) (m : Mask) (big : Bool)
     (n : ℕ) (hn : n ≤ 28) :
-    DueWords.front μ L q d k m big n B = front28 μ L B q d k m big n := by
+    ShiftWords.front μ L q d k m big n B = front28 μ L B q d k m big n := by
   rw [shiftedPrice_eq _ _ _ _ _ _ _ _ _ hn]
   simp only [shiftedPrice, start28_eq, front28]
 
@@ -51,7 +51,7 @@ theorem front28_plain (L B q : ℕ) (d : Fin 4) (k : ℕ) (m : Mask) (big : Bool
     (n : ℕ) (hn : n ≤ 28) :
     BatchMenu.front L q d k m big n B = front28 0 L B q d k m big n := by
   rw [← front28_shift _ _ _ _ _ _ _ _ _ hn]
-  simp only [DueWords.front, DueWords.first, DueWords.frontLayer, BatchMenu.front,
+  simp only [ShiftWords.front, ShiftWords.first, ShiftWords.frontLayer, BatchMenu.front,
     BatchMenu.first, frontLayer, Nat.zero_mul, Nat.add_zero, Nat.sub_zero]
 
 #print axioms front28_plain
