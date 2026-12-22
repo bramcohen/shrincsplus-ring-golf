@@ -1,6 +1,4 @@
-import Uniform2754LightLivePrice
-import Uniform2754LightWeightedLanes
-import Uniform2754LightCountBill
+import Uniform2754LightSplitPrefix
 
 /-! UNTESTED. Compute both scales outside the three label loops.
 The numeric tile consumes only the lanes for the current k. -/
@@ -8,15 +6,11 @@ namespace Uniform2754.LightPriceDigits
 open Uniform2754.LightBillFold Uniform2754.LightCountBill
 
 def livePass (D R q k x y a c : Nat) (p T : Nat → Nat → Nat) (K : Lanes) :=
-  let f := fun n =>
-    let j := min y (q-x-(k+n))
-    livePrice q k x n j p (fun _ => weighted n (T n) (K n)) a (if j = 0 then 0 else c) 0
-  if k+x ≤ q then bill D R q k x f
-  else D^q * R^(q-k) * f 0
+  splitPass D R q k x y a c p T K
 
 theorem livePass_eq (D R q k x y a c : Nat) (p T : Nat → Nat → Nat) (K : Lanes) :
     livePass D R q k x y a c p T K = lanePass D R q k x y a c p T K := by
-  simp only [livePass, lanePass, livePrice_eq, weightedPrice]
+  exact splitPass_eq D R q k x y a c p T K
 
 def liveScale (q scale k x y z : Nat) (p : Nat → Nat → Nat) (h : Bool) :=
   let g := 3*h.toNat + min k 2
