@@ -10279,6 +10279,7 @@ globs = [
   "Uniform2754LightFlight",
   "Uniform2754LightFoldCell",
   "Uniform2754LightFoldTiles",
+  "Uniform2754LightFoldedCache",
   "Uniform2754LightFoldedFields",
   "Uniform2754LightFoldedFlat",
   "Uniform2754LightFoldedFlatBridge",
