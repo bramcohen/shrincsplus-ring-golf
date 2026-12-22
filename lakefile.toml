@@ -11280,6 +11280,7 @@ globs = [
   "Uniform2754LightStripCache",
   "Uniform2754LightStripCellCaps",
   "Uniform2754LightStripCert",
+  "Uniform2754LightStripCutPay",
   "Uniform2754LightStripDigitBridge",
   "Uniform2754LightStripDigits",
   "Uniform2754LightStripFree",
