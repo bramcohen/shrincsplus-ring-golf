@@ -10593,6 +10593,7 @@ globs = [
   "Uniform2754LightFitAmountMono",
   "Uniform2754LightFitBlock",
   "Uniform2754LightFitCapMono",
+  "Uniform2754LightFitPositive",
   "Uniform2754LightFitsRow",
   "Uniform2754LightFittedBase",
   "Uniform2754LightFittedFour",
