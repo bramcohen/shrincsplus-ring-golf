@@ -1,5 +1,5 @@
 import Uniform2754LightSideBank
-import Uniform2754ChainRadiusProofJointShiftLightDueWords
+import Uniform2754LightShiftWords
 
 /-! UNTESTED. Check the mass and the packed value separately.
 Choosing mass+1 works even when the fixed radix would overflow. -/
