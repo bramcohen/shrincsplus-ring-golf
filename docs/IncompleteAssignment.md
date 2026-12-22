@@ -867,6 +867,18 @@ The [generator](../tools/d1_slices.py) prints the 34 module names in dependency 
 
 Each initial count from 0 to 28 contributes one checked class total per width. At width 64 the generator partitions the survivor indices for smaller kernel checks. The three tables compare all 29 counts and four heights with the final factorial ceilings. `SliceSixthAnchor` proves `sixthPrices` on the required classes. `SliceSixthBounds` combines the 75 moment checks for loads 4 through 28, conditional on the single-height profile identity. The separate area and marker estimates are still required to certify a complete cell.
 
+[D1SurvivorWord](../src/Uniform2754IncompleteD1SurvivorWord.lean) and
+[D1SurvivorField](../src/Uniform2754IncompleteD1SurvivorField.lean) pack the
+strict part of one binomial column in a single product. The top term is
+removed before multiplication so the diagonal can use its own moves.
+[D1SurvivorValue](../src/Uniform2754IncompleteD1SurvivorValue.lean) and
+[D1SurvivorChunk](../src/Uniform2754IncompleteD1SurvivorChunk.lean) prove
+the weighted evaluation with zero padding. In
+[D1SurvivorMove](../src/Uniform2754IncompleteD1SurvivorMove.lean),
+`strictParcelsEq` routes the mask once per move and fixed active survivor
+count. With 42 spare bits and at most 30 centers this accounts for all
+strict survivor indices, leaving the diagonal to the original fold.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
