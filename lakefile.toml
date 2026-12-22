@@ -9133,6 +9133,8 @@ globs = [
   "Uniform2754OrderedDelta",
   "Uniform2754OrderedDeltaCell",
   "Uniform2754OrderedDeltaPool",
+  "Uniform2754OrderedDeltaRoute",
+  "Uniform2754OrderedDeltaTicks",
   "Uniform2754OrderedDisjoint",
   "Uniform2754OrderedDominance",
   "Uniform2754OrderedDormant",
