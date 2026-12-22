@@ -1070,6 +1070,8 @@ proves `seventhPrices` and `SliceSeventhBounds` supplies `seventhPlan` and
 
 [D1LaneStore](../src/Uniform2754IncompleteD1LaneStore.lean) checks each stored word and its total mass. A lookup compares the requested state with the full stored state and falls back to the recurrence on a miss. [D1LaneRanges](../src/Uniform2754IncompleteD1LaneRanges.lean) joins adjacent batches of checks. [D1EighthStore](../src/Uniform2754IncompleteD1EighthStore.lean) proves that the three successive tables recover the date-eight continuation.
 
+[D1EighthFast](../src/Uniform2754IncompleteD1EighthFast.lean) reduces the terminal price for an empty mark list to five cases. [D1EighthRates](../src/Uniform2754IncompleteD1EighthRates.lean) shares the date-seven price across moves with the same check. The two reductions preserve `laneSeven`.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
