@@ -10408,6 +10408,7 @@ globs = [
   "Uniform2754LightTagPoint",
   "Uniform2754LightTagRange",
   "Uniform2754LightTagWitness",
+  "Uniform2754LightTailSelection",
   "Uniform2754LightTariffAssembly",
   "Uniform2754LightTariffDots",
   "Uniform2754LightTariffGrouped",
