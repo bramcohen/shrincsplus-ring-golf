@@ -1,4 +1,4 @@
-import Uniform2754CompletePrefix
+import Uniform2754CompletePartRate
 import Uniform2754CompleteSum
 import Uniform2754CompleteCensus
 
@@ -18,6 +18,11 @@ inductive PrefixCell (G : ℕ → ℕ → ℕ → ℕ) (i : Fin 25) (j : Fin 44)
   | projected {J : Type} [Fintype J]
       (R : PrefixRows ((interiorLoad i).val+1) j.val k m J)
       (price : 10^6 * Load.commonPrice k (interiorLoad i) * R.price G ≤ (z : ℚ)/2^20)
+  | byOwners (v : ℕ × ℕ → ℚ)
+      (rates : ∀ p ∈ Projected.pieces ((interiorLoad i).val+1) m,
+        Projected.PieceRate G j.val ((interiorLoad i).val+1) k p (v p))
+      (price : 10^6 * Load.commonPrice k (interiorLoad i) *
+        (∑ p ∈ Projected.pieces ((interiorLoad i).val+1) m, v p) ≤ (z : ℚ)/2^20)
   | ordered (small : m.val < 7)
       (price : routeCell i j k m ≤ (z : ℚ)/2^20)
   | terminal (T : ℚ) (M : ℕ → ℚ)
@@ -29,13 +34,17 @@ variable {G : ℕ → ℕ → ℕ → ℕ}
 theorem PrefixCell.bound (cap : DegreeCap G) {i : Fin 25} (pos : 0 < i.val)
     {j : Fin 44} (hj : inRange j) {k : Fin 3} {m : Fin 8} {z : ℕ}
     (cell : PrefixCell G i j k m z) : charge i j k m ≤ (z : ℚ)/2^20 := by
+  have inside : interior j.val := ⟨hj.1,hj.2.trans (by decide)⟩
+  have low : 5 ≤ (interiorLoad i).val+1 := by simp only [interiorLoad]; omega
+  have high : (interiorLoad i).val+1 ≤ 28 := (interiorLoad i).isLt
   cases cell with
   | projected R price =>
-    have inside : interior j.val := ⟨hj.1,hj.2.trans (by decide)⟩
-    have low : 5 ≤ (interiorLoad i).val+1 := by simp only [interiorLoad]; omega
-    have high : (interiorLoad i).val+1 ≤ 28 := (interiorLoad i).isLt
     unfold charge
     exact (mul_le_mul_of_nonneg_left (R.bound cap low high inside)
+      (by unfold Load.commonPrice Load.common; positivity)).trans price
+  | byOwners v rates price =>
+    unfold charge
+    exact (mul_le_mul_of_nonneg_left (Projected.sumRates cap low high inside v rates)
       (by unfold Load.commonPrice Load.common; positivity)).trans price
   | ordered small price => exact (orderedCell i j hj k m small).trans price
   | terminal T M rates price => exact (terminalCell i j hj k m T M rates).trans price
