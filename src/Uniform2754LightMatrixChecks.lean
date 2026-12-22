@@ -24,7 +24,8 @@ def splitCheck (M : Bank) (u b e l : Nat) :=
 theorem side_checked {M : Bank} {u b e l : Nat} (ok : splitCheck M u b e l = true) (h : Bool) :
     six M u b e l (side e l h) = true := by
   unfold splitCheck at ok
-  have both := Bool.and_eq_true.mp ok
+  rw [Bool.and_eq_true] at ok
+  have both := ok
   unfold side
   by_cases small : e+l ≤ 5
   · rw [if_pos small]
