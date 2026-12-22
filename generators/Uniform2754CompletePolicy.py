@@ -1,4 +1,4 @@
-"""Rebuild the complete carrier policy at tiers 6 through 29.
+"""Rebuild the complete carrier policy at tiers 6 through 54.
 
 Run python3 -B generators/Uniform2754CompletePolicy.py --check from the root
 or omit --check to print the replacement table. See Uniform2754HighLoadCarrierPolicy.md
@@ -13,7 +13,7 @@ import sys
 
 DATES = (5, 6, 7, 8, 35, 36)
 PENALTIES = (3, 8, 15)
-TIERS = range(6, 30)
+TIERS = range(6, 55)
 ONE = {(0, 0, 0): Fraction(1)}
 BEGIN = "-- BEGIN TABLE"
 END = "-- END TABLE"
@@ -60,9 +60,9 @@ def sweep(date, penalty):
 
     def visit(q, i, g, horizon):
         if g <= 0:
-            return ONE, 30, None
+            return ONE, TIERS.stop, None
         if i == len(widths):
-            return {}, 30, None
+            return {}, TIERS.stop, None
         w = widths[i]
         if q*w < g:
             return {}, (g+w-1)//w, None
@@ -70,7 +70,7 @@ def sweep(date, penalty):
         if key in states and q < states[key][1]:
             return states[key]
         cost, code, row = best(i, g)
-        expiry = 30
+        expiry = TIERS.stop
         if horizon:
             prefix, total = ONE, Counter()
             for m in range(min(horizon, (g+w-1)//w) + 1):
@@ -108,7 +108,7 @@ def generate():
                 lo = 6
                 for hi in TIERS:
                     runs = tables[lo][i, horizon]
-                    if hi == 29 or tables[hi+1][i, horizon] != runs:
+                    if hi == TIERS[-1] or tables[hi+1][i, horizon] != runs:
                         body = ','.join(map(str, runs))
                         lines.append(f'  ({key},{lo},{hi},[{body}])')
                         lo = hi+1
