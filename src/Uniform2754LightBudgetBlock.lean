@@ -47,6 +47,19 @@ theorem BudgetBlock.join {lo mid hi a b : ℕ}
 
 #print axioms LocalBudget.block
 #print axioms BudgetBlock.join
+/-- Supply the two arguments of the warm retained bound without importing
+the batched invoice or exposing a single global source table. -/
+theorem BudgetBlock.terminal {a b : ℕ} (three : LocalBudget 2 a)
+    (later : BudgetBlock 3 28 b) (room : a + b ≤ 117578906000) :
+    ∃ cap : Fin 28 → ℕ,
+      dutyPrice (naturalDeck gridUnit) ≤ ((∑ t, cap t : ℕ) : ℚ) / 10^9 ∧
+      (∑ t, cap t) ≤ 117578906000 := by
+  have start : BudgetBlock 2 3 a := three.block
+  obtain ⟨cap, total, loads⟩ := start.join later
+  exact ⟨cap, natural_terminal_of_local cap (fun t lo => loads t lo t.isLt), total.trans room⟩
+
+#print axioms BudgetBlock.terminal
+
 end BankLoad
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
