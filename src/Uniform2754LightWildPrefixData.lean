@@ -4,7 +4,6 @@ import Uniform2754LightClippedSum
 labels, no wild count, no first labels. -/
 namespace Uniform2754.LightNumericBill
 open Uniform2754.LightCost Uniform2754.LightPriceDigits Uniform2754.LightCountBill
-open WarmCore.Intake.Light
 
 /-- UNTESTED. `bareCell` at stages two to six from equal counts at `x`, menu and lanes. -/
 theorem bareCell_data_eq (q : Nat) (i : Fin 3) (k : Nat) (d d' : StripInputs) (b x : Nat) (hb : b < 7)
