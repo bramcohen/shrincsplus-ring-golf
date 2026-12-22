@@ -990,6 +990,16 @@ the numerical calculation separate from the payment proofs.
 [D1ProbeCoreEq](../src/Uniform2754IncompleteD1ProbeCoreEq.lean) verifies
 that `fastProbe` returns the same packed word as `probeDot`.
 
+[D1SlotSeed](../src/Uniform2754IncompleteD1SlotSeed.lean) packs the
+four-date output by count after factorial normalization.
+[D1SlotStart](../src/Uniform2754IncompleteD1SlotStart.lean) identifies its
+evaluation with `jumpMatrix`.
+[D1SeedLoads](../src/Uniform2754IncompleteD1SeedLoads.lean) checks that all
+25 required width and load combinations fit in 448 bits per field.
+[D1SeedPlan](../src/Uniform2754IncompleteD1SeedPlan.lean) verifies that
+this list covers the anchor plan and proves the starting bound
+`plannedStart` for dates 4 through 27.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
