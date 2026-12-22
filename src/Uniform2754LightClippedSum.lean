@@ -17,7 +17,9 @@ private theorem suffixScale (f g : Nat → Nat) (m n r : Nat)
   induction n with
   | zero => simp [sumTo]
   | succ n ih =>
-    rw [Nat.add_succ, sumTo, ih (fun j hj => eq j (by omega)), sumTo (fun j => g (m+j)), eq n (by omega), Nat.mul_add, Nat.add_assoc]
+    rw [Nat.add_succ, sumTo, ih (fun j hj => eq j (by omega)),
+      show sumTo (fun j => g (m+j)) (n+1) = sumTo (fun j => g (m+j)) n + g (m+n) by rfl,
+      eq n (by omega), Nat.mul_add, Nat.add_assoc]
 
 def clippedSum (q : Nat) (i : Fin 3) (k : Nat) (d : StripInputs) (b : Nat) :=
   let n := q+1-k
