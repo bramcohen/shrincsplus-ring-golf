@@ -6312,6 +6312,7 @@ globs = [
   "Uniform2754CompleteTranslatedEnd",
   "Uniform2754CompleteTrial",
   "Uniform2754CompleteUnique",
+  "Uniform2754CompleteWave",
   "Uniform2754DeltaReturn",
   "Uniform2754Draw",
   "Uniform2754DrawBatch",
