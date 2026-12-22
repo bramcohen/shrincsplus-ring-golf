@@ -1,6 +1,6 @@
 # Batched Fit proof obligations
 
-Static snapshot of main `4251bce8` and `bramcohen/amine` `8ac0f861`. Branch names below omit `bramcohen/`. **Main** and **Branch** mean that the cited source or generator supplies a proof of the stated result, with any premises shown separately. **Open** means that the inspected sources still need a witness, comparison or application. This inventory does not certify elaboration or replace the strict build. In particular, the Light assembly files are marked untested.
+Static snapshot of main `4251bce8` and `bramcohen/amine` `86b98675`. Branch names below omit `bramcohen/`. **Main** and **Branch** mean that the cited source or generator supplies a proof of the stated result, with any premises shown separately. **Open** means that the inspected sources still need a witness, comparison or application. This inventory does not certify elaboration or replace the strict build. In particular, the Light assembly files are marked untested.
 
 ## Closing order
 
@@ -9,7 +9,7 @@ Static snapshot of main `4251bce8` and `bramcohen/amine` `8ac0f861`. Branch name
 | Field | Exact main target | Owner | Status and next proof |
 |---|---|---|---|
 | three | `totalCost tripleRows ≤ 1870230649/10^6` | W2 | **Open** — give certificates and the per-load excess bound on `w2-three` |
-| complete | `totalCost otherRows ≤ 376549258/10^6` | W4 | **Open** — supply `Paid` for loads 5–28 on `w4-kh` |
+| complete | `totalCost otherRows ≤ 376549258/10^6` | W4, W6, W7 | **Open** — supply degree ceilings and projected or ordered cell witnesses for loads 5–28 |
 | incomplete / gap | `totalCost gapRows ≤ 50813/100` | W3 | **Open** — assemble nonempty D1 cell checks on `w3-d1` |
 | late | `Edge.late * 10^6 ≤ 1199570944/2^20` | W6, W5 | **Branch** — `Rows.weightedLateClosed` on `w6-late-assembly` `375d6f7b`. Strict build pending |
 | retained / plan | `∑ i : Fin 26, retainedAt i ≤ warm + terminal + 123/1000` | Amine, W7, W6 | **Open** — instantiate the plan with a compatible Current proof, flight, row caps and room |
@@ -29,6 +29,13 @@ Static snapshot of main `4251bce8` and `bramcohen/amine` `8ac0f861`. Branch name
 | `∀ i j k, inRange j → 4 ≤ i.val+1 → (i,j,k) ∉ emptyCases → Nonempty (CellCheck book i j k)` | W3 [checkedInvoice](../src/Uniform2754IncompleteD1CellCheck.lean) `9db866f8`, `w3-d1` `6511d3aa` | **Open** assembly. **Main** handles nine empty cases. For each other cell provide schedule, moment, term and area words, packed forest inputs, scaled area bound and final `fits` comparison |
 | Alternative D1 interface | W3 `IncompleteD1PaidBill.paidBills`, Amine `LightActiveBills.paid_active` | **Main** reduction via `Bills` and `weighted bills i j k ≤ D1.cells i j k / 10^8`. **Branch** variant checks only cells satisfying `Major.threshold k.val j.val ≤ i.val+1`. Choose one route |
 
+### Complete prefix routes
+
+W6 `w6-complete-prefix` at `70aff9b1` provides `CompleteInvoice.complete_of_prefix`. This needs W4 `w4-kh` at `4b954c12` for `fullRows`, `paidFour`, `orderedCell` and `terminalCell`. Two obligations remain.
+
+1. W4 must certify `DegreeCap G` for loads 5–28, cuts 4–36 in steps of four, degrees 0 through the load. The integer scale is 2⁵¹². The degree rate already includes the factorial.
+2. For each positive load index provide a `PrefixLedger` covering all eligible cells within that load's tick budget. W7 owns the ordered route, including the auxiliary carrier. W6 owns the projected route. `Projected.addParts` splits a cell by distinct owners and repeat count before choosing the guard or a cut. `Projected.polynomial` turns occupied-set bounds into contractions. W2 `w2-first-use` at `01cf74f5` gives `Coins.Density.averagedEnlarge` for a single occupied helper. Applying it requires matching shifted keys and proving the fiber bounds. The physical prefix application, directed numerical checks and allocation of exceptions remain open.
+
 ## Late and the direct census
 
 [Rows.weightedLate](../src/Uniform2754ChainLateProofDpWeightedClose.lean) on main `03d0d0ce` consumes direct and incomplete. W6 `w6-late-assembly` `375d6f7b` adds `Uniform2754ChainLateProofDpWeightedFinal`. It uses the same checked matrices for the high direct census and for the incomplete series. The three tick limits add to 1,198,008,721, leaving 1,562,223 ticks under `batchedLateTicks`.
@@ -46,9 +53,13 @@ Static snapshot of main `4251bce8` and `bramcohen/amine` `8ac0f861`. Branch name
 
 W6 `w6-late-base` `1f20e3da` adds `generators/late_base/generate.py OUT --series`. It emits 26 modules for PrefixProofAggregate, 30 for the incomplete series and one for the weighted projection. All 57 original digests matched. The low proof adds 220 generated imports over PrefixProofAggregate. Run `generators/late_direct/generate.py` for 190 end and 26 prefix modules, `Uniform2754TerminalSeven.py` for three shared modules and `Uniform2754ChainLateProofDpDirectFees.py` for the ticks. The complete import graph needs a strict build.
 
-The high census also requires W6 `w6-sat-low-main` `7660c5fa`, `w6-terminal-joint-main` `afcba3cd`, W2 `w2-row-pack` `ead12c1e` for `SatCodes`, `SatKey` and `SatProfileUpper`, and W4 `w4-kh` for `SatCached`, `SatCachedRaw`, `SatChannelRead` and `SatTailRead` (`0549b257`, `d3f514ed`). The 644 terminal and 2,258 census modules require generation and strict checking. Projection also needs 124 exact prefix and rank modules and 75 shared plan and receipt modules. See [the plan inputs](../data/README.md) and [the rate generator](../generators/late_product/WORDS.md).
+The high census also requires W6 `w6-sat-low-main` `7660c5fa`, `w6-terminal-joint-main` `afcba3cd`, W2 `w2-row-pack` `ead12c1e` for `SatCodes`, `SatKey` and `SatProfileUpper`, and W4 `w4-kh` for `SatCached`, `SatCachedRaw`, `SatChannelRead` `SatChannelBand` and `SatTailRead` (`0549b257`, `d3f514ed`). The 644 terminal and 2,258 census modules require generation and strict checking. Projection also needs 124 exact prefix and rank modules and 75 shared plan and receipt modules. See [the plan inputs](../data/README.md) and [the rate generator](../generators/late_product/WORDS.md).
+
+W6 `w6-window-covers` at `1281f3c1` resolves the window declaration collision. The late import scan covered 11,529 modules with zero missing imports or duplicate declaration candidates. All 59 rate digests matched. These are source checks only.
 
 ## Retained, warm and terminal
+
+Amine `86b98675` adds `BankLoad.retained_of_warm_terminal` as a second route. It needs the warm inequality for every due deck, the natural deck bound from the mixed rows, and a summed terminal cap of at most 117578906000 in units of 10⁻⁹. The earlier plan route follows.
 
 Use Amine `8ac0f861`, `LightPackedAssembly.PackedPlan.retained`, `LightGridPlan` and `LightPlanRows.PackedPlan.ofRows`. The plan pays the warm and terminal lines jointly. No independent terminal estimate appears at this interface. `LightWarmPlan` adds `warmPlan%` to apply the corrected `Current` and the two fields of the same `LateFlight` at the call site.
 
@@ -85,6 +96,17 @@ W5 `w5-owner-followups` `376a17f5`, `Uniform2754OrderedDeepAccounts.deep_of_acco
 | `other` | W5 `OrderedDeepAccounts` | **Open**. At endpoints on dates 32–43 show `piece k (e+1) j m ≤ late k (e+1) j m` for `m : Fin 9` outside `j < 36 ∧ (j < 33 ∨ m.val ≤ 3)` |
 | `fine`, `coarse` | W5 `OrderedDeepAccounts` | **Open** for `i < 98` on the respective destination predicates. Bound `weightBy * partBill` for `endpointPriceFine,lastF` on 26–31 and `coarseBase late,last` on 32–43 by `F k (i+1)/2^20` and `C k (i+1)/2^20` |
 | `cap` | W5 `OrderedDeepTicks`, `OrderedDeepAmount` | **Open** for the chosen tables. `RepairTotal.ticks S + RepairTotal.ticks F + RepairTotal.ticks C ≤ 557441825`. **Branch** `deep_of_allocated` alternatively allows any `G` with `BeforePaid G` and a four-table cap of 1059256222. See the adjusted route below |
+
+### Ordered receipt
+
+W3 reports the following remaining inputs to `Start.Pooled.Receipt.paid` and `.saving`. The roster, integer grouping, bucket dot product and 119-tick overflow debit are reported checked. The receipt and final names still need integration.
+
+- Bound ordinary cost over the 5,716 selected cells excluding overflow by `∑ i, X i * Y i` plus loss.
+- Prove `X i ≤ U i / (2^160 * 64^(f i))` and `0 ≤ Y i ≤ V i * 64^(f i) / 2^100`. The latter includes the common price and unit cap.
+- For each of 4,096 buckets j, bound the sum of `2^offset(U i) * V i` over indices assigned to j by the recorded bucket. Here `offset(x) = log2(x) - 11` uses truncated subtraction and the bucket index is `(x - 1) / 2^offset(x)` with integer division.
+- Bound loss by the provisional 3 / 2²⁰ μG allowance.
+
+The terminal premise for loads 29–53 is supplied by **Main** through [datetwelve.py](../generators/rounded/datetwelve.py). It generates `Uniform2754ChainRepairRoundLastEight`, where `Uniform2754.PriceBridge.OrderedReserve.certifiedTerminal : OneTerminal` follows from `OrderedAssign.dateTwelveSharp`.
 
 ### Adjusted gap schedule
 
