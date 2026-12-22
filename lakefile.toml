@@ -10262,6 +10262,7 @@ globs = [
   "Uniform2754LightLiveField",
   "Uniform2754LightLiveFit",
   "Uniform2754LightLocalBudget",
+  "Uniform2754LightMarkedAllocation",
   "Uniform2754LightMarkedAmount",
   "Uniform2754LightMarkedBudget",
   "Uniform2754LightMarkedCaps",
