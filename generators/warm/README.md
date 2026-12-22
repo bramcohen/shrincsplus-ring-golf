@@ -7,7 +7,7 @@ python3 -B generators/Uniform2754WarmMenus.py .build/warm
 (cd .build/warm && shasum -a 256 -c ../../generators/warm/SHA256SUMS)
 ```
 
-Use the four outputs as Lean sources when building the warm loads. Keep
+Use the ten outputs as Lean sources when building the warm loads. Keep
 them outside Git. The module templates contain the proof interfaces. The
 only numerical input file is `src/Uniform2754OrdinaryGapLimits.lean`.
 
@@ -79,3 +79,23 @@ It counts ranks by prefix sums, groups identical rows in first-occurrence
 order and packs their frequencies into 11-bit slots. For each root load
 through 28 it computes the alternating sum over masks and rounds upward
 at scale 2^500. The root template checks every limb against the catalogue.
+
+## Pooled loads 3 and 4
+
+```sh
+python3 -B generators/Uniform2754WarmPooled.py .build/warm
+(cd .build/warm && shasum -a 256 -c ../../generators/warm/Pooled.sha256)
+```
+
+The menu generator rounds the load-3 and load-4 coefficients up to
+powers of two. The pooled generator uses the existing load-3 panel.
+For load 4 it evaluates the two menus against the last rank catalogue
+using the twelve entries of `data/Uniform2754WarmMoments.txt`. These
+are the degree-at-most-four entries with first index at most two from
+the exact height-78 replay, in the order (first index, degree, numerator).
+The common denominator before taking differences is (1020 × 32400²)^79.
+
+Both ledgers use the maximum of the four starting costs and seven
+successive fallback steps, rounding each result up to a multiple of
+2^(-360). The first five steps share their prices across widths.
+The load-4 rate module packs prices at scale 2^500 into 512-bit limbs.

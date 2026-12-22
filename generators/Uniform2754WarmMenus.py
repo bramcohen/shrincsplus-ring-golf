@@ -337,6 +337,9 @@ def suggest(front, q=5, tight=False):
                     + (1 << 176)
                     - 1
                 ) >> 176
+                if q <= 4:
+                    exponent = (v - 1).bit_length() - 160 - 10 * a
+                    e = 1 << (42 * a + 11 * s + exponent)
                 if not a:
                     e = 1
                 k = (m.bit_count(), a) if front else (m.bit_count(), s, a)
@@ -441,7 +444,9 @@ def emit(out, name, load=None, **tables):
     for key, rows in tables.items():
         lines = []
         for args, value in (
-            sorted(rows.items()) if not name.endswith("Menus") else rows.items()
+            sorted(rows.items())
+            if name != "Four" and not name.endswith("Menus")
+            else rows.items()
         ):
             arg = ", ".join(map(str, args))
             literal = str(value) if len(args) > 2 else hex(value)
@@ -458,6 +463,8 @@ def emit(out, name, load=None, **tables):
 
 
 def generate(out):
+    for q, name in [(3, "Bulk"), (4, "Four")]:
+        yield emit(out, name, upF=coefficients(q, True), upG=coefficients(q, False))
     yield emit(
         out,
         "FiveMenus",
