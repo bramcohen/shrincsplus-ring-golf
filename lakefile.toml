@@ -10521,6 +10521,7 @@ globs = [
   "Uniform2754LightSparsePass",
   "Uniform2754LightSparseTable",
   "Uniform2754LightSparseTransition",
+  "Uniform2754LightSplitPrefix",
   "Uniform2754LightSplitRows",
   "Uniform2754LightSplitTerminal",
   "Uniform2754LightStackRows",
