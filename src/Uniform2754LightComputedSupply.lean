@@ -12,7 +12,7 @@ open _root_.Uniform2754.LightMatrixBank
 open _root_.Uniform2754.LightKernelWords
 
 def computedSupply (M : Bank) (p : Menu) : MatrixSupply where
-  lanes := fun i => foldCell (continuation M i) p
+  lanes := fun i => foldCell (_root_.Uniform2754.LightMatrixBank.continuation M i) p
   last := fun k n e => ticketTail M p k n e (min (k+n) 2)
 
 theorem computedSupply_test (M : Bank) (p : Menu) (k n e : ℕ) :
