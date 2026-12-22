@@ -12,22 +12,22 @@ premises. The final directed inputs and physical proofs are pending.
 
 ## Reproduction
 
-Use the generated `Uniform2754OrderedStartTicks` from the
-[ordered start allocation](OrderedStartCharge.md). Its sources are on
-`bramcohen/w3-deep-start`.
-
-Set `inputs` to the directory containing the three external inputs.
-Use a fresh output directory outside src. From the repository root run
+The public branch includes the tick and schedule generators and their
+CSV inputs. The forecast and rounded archive replay scripts are on the
+private `bramcohen/w3-ordered` branch at
+`917b631d92cef435850c83400e21918cb8e2be96`, under
+`uniform2754/w3-ordered`. Follow its `certificate/README.md` to create
+the replay and archive directories. The staging script verifies their
+hashes before generating Lean inputs in a fresh directory outside src.
 
 ```sh
-out=$(mktemp -d)
-manifest=$PWD/docs/OrderedStartSum.sha256
-head -3 "$manifest" | (cd "$inputs" && shasum -a 256 -c -)
-python3 -I -B generators/Uniform2754OrderedStartGather.py \
-  "$inputs/Uniform2754CarrierStopCells.csv" "$inputs/pairs.txt" "$out"
-python3 -I -B generators/Uniform2754OrderedStartLoss.py "$inputs/forecast-loss.csv" "$out"
-tail -3 "$manifest" | (cd "$out" && shasum -a 256 -c -)
+nice bash generators/ordered_start_stage.sh "$replay" "$archive" "$out"
 ```
+
+For the import audit, include the resulting Lean files in the generated
+source staging set. The public branch tracks the scripts and reproducible
+inputs. The generated modules and intermediate replay artifacts stay in
+the staging directories.
 
 The roster uses rows with via equal to ordered. The integer stream gives
 one nonnegative U and V per line, separated by whitespace. Zero products
