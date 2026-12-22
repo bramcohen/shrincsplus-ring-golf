@@ -38,19 +38,41 @@ def fastBack (q : ℕ) : Back :=
   fun shift lim v big n => packAt fun B =>
     back28 shift n B q (indexLimit v lim) (LightMaskList.maskOf v) big n
 
+theorem frontStream_scalar (q : ℕ) (d : Fin 4) (k b μ : ℕ) (big : Bool)
+    (n : ℕ) (hn : n ≤ 28) (B : ℕ) :
+    frontStream q d k b μ big n n B =
+      front28 μ 0 B q d (q-b) (LightMaskList.maskOf k) big n := by
+  rw [← front28_stride μ n B q d (q-b) (LightMaskList.maskOf k) big n hn]
+  unfold frontStream
+  by_cases h : μ = 0
+  · subst μ
+    exact front28_plain n B q d (q-b) (LightMaskList.maskOf k) big n hn
+  · simp only [if_neg h]
+    exact front28_shift μ n B q d (q-b) (LightMaskList.maskOf k) big n hn
+
+theorem valid_front_scalar (z : TicketWord) (q : ℕ) (d : Fin 4) (k b μ : ℕ)
+    (big : Bool) (n : ℕ) (hn : n ≤ 28) :
+    z.Valid (frontStream q d k b μ big n) n ↔
+      front28 μ 0 1 q d (q-b) (LightMaskList.maskOf k) big n < z.base ∧
+      front28 μ 0 z.base q d (q-b) (LightMaskList.maskOf k) big n = z.value := by
+  simp only [Valid, frontStream_scalar q d k b μ big n hn]
+
+theorem valid_back_scalar (z : TicketWord) (q : ℕ) (shift : Bool) (lim v : ℕ)
+    (big : Bool) (n : ℕ) :
+    z.Valid (backStream q shift lim v big n) n ↔
+      back28 shift n 1 q (indexLimit v lim) (LightMaskList.maskOf v) big n < z.base ∧
+      back28 shift n z.base q (indexLimit v lim) (LightMaskList.maskOf v) big n = z.value := by
+  have h (B : ℕ) : backStream q shift lim v big n n B =
+      back28 shift n B q (indexLimit v lim) (LightMaskList.maskOf v) big n :=
+    back28_eq shift n B q (indexLimit v lim) (LightMaskList.maskOf v) big n
+  simp only [Valid, h]
+
 theorem fastFront_ok (q : ℕ) (inc : Bool) (hq : q ≤ 28) : FrontOK q inc (fastFront q) := by
   have valid (d : Fin 4) (k b μ : ℕ) (big : Bool) (n : ℕ) (hn : n ≤ 28) :
       (fastFront q d k b μ big n).Valid (frontStream q d k b μ big n) n := by
     unfold fastFront
     apply packAt_valid
-    intro B
-    rw [← front28_stride μ n B q d (q-b) (LightMaskList.maskOf k) big n hn]
-    unfold frontStream
-    by_cases h : μ = 0
-    · subst μ
-      exact front28_plain n B q d (q-b) (LightMaskList.maskOf k) big n hn
-    · simp only [if_neg h]
-      exact front28_shift μ n B q d (q-b) (LightMaskList.maskOf k) big n hn
+    exact frontStream_scalar q d k b μ big n hn
   simp only [FrontOK]
   intro d k b _ _ hb t _ big n hn _
   exact valid d k b _ big n (hn.trans (hb.trans hq))
