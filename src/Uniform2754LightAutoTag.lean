@@ -3,16 +3,16 @@ import Uniform2754LightLiveHeadFit
 /-! UNTESTED. Init-only. `autoTag u q lastBase lastValue base T K` is the recursive tag family of `liveFullFixed`: tag 0 is
 `fitRow` of the last-stage value, and tag `m+1` is `middleRow` of stage `7-(m+1)` whose previous menu is `autoStock` built
 from the previous tag, with the non-root `JointStrip.stock` formula
-`fun g j => if j < 4 then base (6-b) g j else if g < 6 ∧ j < 68 then tag (6-b) (64*g+(j-4)) else 0`
+`fun g j => if j < 4 then base (6-b) g j else if g < 6 ∧ j < 68 then tag (64*g+(j-4)) else 0`
 (for stages `b = 6, 5, 4, 3` this reads tag `6-b = m`, the previous tag). `liveHead_auto` is `liveHead_fit` for `autoTag`
 when the stock of the four middle stages is `autoStock`. No `sorry`. -/
 namespace Uniform2754.LightLiveFit
 open Uniform2754.LightPriceDigits (Lanes liveLastTile liveTile denFixed radixFixed advanceFixed)
 open Uniform2754.LightCountBill (Counts)
 
-/-- The non-root stock of stage `b` read from the base menus and the tag rows. -/
-def autoStock (base : Nat → Nat → Nat → Nat) (tag : Nat → Nat → Nat) (b : Nat) : Nat → Nat → Nat :=
-  fun g j => if j < 4 then base (6-b) g j else if g < 6 ∧ j < 68 then tag (6-b) (64*g+(j-4)) else 0
+/-- The non-root stock of stage b read from the base menus and the previous tag row. -/
+def autoStock (base : Nat → Nat → Nat → Nat) (tag : Nat → Nat) (b : Nat) : Nat → Nat → Nat :=
+  fun g j => if j < 4 then base (6-b) g j else if g < 6 ∧ j < 68 then tag (64*g+(j-4)) else 0
 
 /-- The computed tag rows: the last-stage row, then each middle stage from the previous tag. -/
 def autoTag (u q : Nat) (lastBase : Nat → Nat → Nat)
