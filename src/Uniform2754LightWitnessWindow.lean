@@ -41,7 +41,10 @@ theorem digitRows_of_checkedWindow {i : Fin 3} {q : ℕ} {inc fst : Bool} {w : W
   refine digitRows_of_table i q inc fst w limit (witnessTable q w wit) ?_ ?_
   · refine tableBound_of_witnesses i q inc fst w hq F fees wit ?_
     intro x hx act nz
-    have h := rows (x%(q+1)) (by omega) (x/(q+1)) (by omega)
+    have triangle (e l : ℕ) (ha : w.k+w.x+e+l ≤ q) :
+        e < q-w.k-w.x+1 ∧ l < q-w.k-w.x-e+1 := by omega
+    obtain ⟨he, hl⟩ := triangle (x%(q+1)) (x/(q+1)) act
+    have h := rows (x%(q+1)) he (x/(q+1)) hl
     rw [Nat.mod_add_div, if_neg nz] at h
     simp only [Bool.and_eq_true, decide_eq_true_eq] at h
     obtain ⟨⟨size, carry⟩, cells⟩ := h
