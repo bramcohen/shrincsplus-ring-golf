@@ -6349,6 +6349,8 @@ globs = [
   "Uniform2754CompleteTailMono",
   "Uniform2754CompleteLaneDensity",
   "Uniform2754CompleteInvoice",
+  "Uniform2754CompletePackedTicks",
+  "Uniform2754CompletePooled",
   "Uniform2754CompletePieces",
   "Uniform2754CompletePartRate",
   "Uniform2754CompletePrefix",
