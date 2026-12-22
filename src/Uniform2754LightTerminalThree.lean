@@ -68,7 +68,8 @@ theorem seedCap_le_Lthree (h : Bool) (w : Window) :
       calc 3999 * 2^144 * (4 * (rowUnit gridUnit 3 / 10^14))
           = 4 * 3999 * 2^144 * (rowUnit gridUnit 3 / 10^14) := by ring
         _ ≤ _ := this
-    · have e1 : taggedCap w.k = 0 := by simp [taggedCap]; omega
+    · have e1 : taggedCap w.k = 0 := by
+        simp [taggedCap, show w.k ≠ 0 by omega, show w.k ≠ 1 by omega]
       rw [e1]; simp
   · simp [Lthree, seedCap]
 
