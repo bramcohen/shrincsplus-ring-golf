@@ -63,5 +63,32 @@ theorem load_of_ticketRecords (D : Books) (cuts : Thresholds) (t : Fin 28)
       (x i 7) (pos i 7 (by decide)) (records i).root
 
 #print axioms load_of_ticketRecords
+
+open _root_.Uniform2754.LightRecordCeiling
+
+/-- The same checked bill supplies the ticket denominators, all 24
+weighted inequalities, and the total budget in the opposite stage order. -/
+theorem load_of_checkedUnits (D : Books) (cuts : Thresholds) (t : Fin 28)
+    (ht : 2 < t.val+1) (M : ℚ) (hM : M ≤ ∑ a ∈ range 8, Reuse.Later.subtotal D cuts t a)
+    (L : Window → ℕ) (Z : Bool → Window → ℕ) (p : Fin 3 → ℕ → Menu)
+    (first : FirstSource (t.val+1) L) (terminal : TerminalSource (t.val+1) Z)
+    (price : ∀ i, TerminalPrice (t.val+1) (p i 0) Z)
+    (step : ∀ i, ∀ m < 6, Stage (Event.width i) (7-(m+1)) (t.val+1) (p i (m+1)) (p i m))
+    (bill : ℕ → ℕ → (ℕ × ℕ) × ℕ) (weight : ℕ → ℕ × ℕ) (ceiling : ℕ)
+    (records : ∀ i, TicketRecords D i (t.val+1) (cuts i t).1 (cuts i t).2 L (p i)
+      (fun a => (bill (7-a) i.val).1))
+    (weights : ∀ i : Fin 3, Load.commonPrice i t * Load.unitCap i * 10^6 =
+      ((weight i.val).1 : ℚ) / (weight i.val).2)
+    (check : checkedUnits bill weight ceiling = true) :
+    M ≤ (ceiling : ℚ) / 10^9 := by
+  obtain ⟨rows, budget⟩ := checkedUnits_sound bill weight ceiling check
+  refine load_of_ticketRecords D cuts t ht M hM L Z p first terminal price step
+    (fun i a => (bill (7-a) i.val).1) (checkedUnits_pos check) records
+    (fun b i => (bill b i).2) ceiling ?_ budget
+  intro i a ha
+  rw [weights i]
+  exact rows i a ha
+
+#print axioms load_of_checkedUnits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
