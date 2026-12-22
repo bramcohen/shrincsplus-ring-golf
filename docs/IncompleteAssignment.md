@@ -943,6 +943,16 @@ the first two prices. [D1ProbePay](../src/Uniform2754IncompleteD1ProbePay.lean)
 writes the entire closing step as a sum of these five prices, each times
 a payment that is independent of the supplied marks.
 
+[D1ProbeRoute](../src/Uniform2754IncompleteD1ProbeRoute.lean) sums the
+five prices over the mask routes of the previous step.
+[D1ProbeFloor](../src/Uniform2754IncompleteD1ProbeFloor.lean) and
+[D1ProbeFit](../src/Uniform2754IncompleteD1ProbeFit.lean) show that
+the active marks always fit the destination center count for these moves.
+[D1ProbeLayer](../src/Uniform2754IncompleteD1ProbeLayer.lean) then proves
+`probeLayer`, an exact identity for an open step followed by a close.
+The right side applies five price sums to the source row, so it does
+not require a table of intermediate mask masses.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
