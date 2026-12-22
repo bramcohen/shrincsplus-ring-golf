@@ -33,7 +33,7 @@ private theorem singletonPrice (q k x n y : Nat) (p : Nat → Nat → Nat)
       v * sumTo f m = sumTo g m := by
     induction m with
     | zero => simp [sumTo]
-    | succ m ih => rw [sumTo, sumTo g, Nat.mul_add, ih, h]
+    | succ m ih => simp only [sumTo, Nat.mul_add, ih, h]
   have skip (r s : Nat) : (if s = 0 then 0 else r*s) = r*s := by
     by_cases z : s = 0 <;> simp [z]
   simp only [livePrice_eq, price, skip]
@@ -76,7 +76,8 @@ def splitPrice (q k x n y : Nat) (p : Nat → Nat → Nat) (T : Nat → Nat)
 theorem splitPrice_eq (q k x n y : Nat) (p : Nat → Nat → Nat) (T : Nat → Nat)
     (K : Nat → Nat → Nat → Nat) (a c : Nat) :
     splitPrice q k x n y p T K a c = weightedPrice q k x n y p T K a c := by
-  simp only [splitPrice, priceEntries_eq, livePrice_eq, splitDot_eq, weightedPrice, weighted]
+  simp only [splitPrice, priceEntries_eq, livePrice_eq, splitDot_eq, weightedPrice]
+  rfl
 
 #print axioms splitPrice_eq
 end Uniform2754.LightPriceDigits
