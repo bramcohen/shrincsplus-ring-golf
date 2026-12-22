@@ -21,7 +21,7 @@ open _root_.Uniform2754.LightNumericBill (Payload Strips packBill fromStrips fro
 open _root_.Uniform2754.LightCost (sumTo)
 
 def stripTest (q : ℕ) (v : PrefixBounds) (s : Strips) (b : ℕ) (i : Fin 3) (k : ℕ) :=
-  decide (s b i k = sumTo (v b i k) (q+1-k))
+  decide (s b i k = _root_.Uniform2754.LightCost.sumTo (v b i k) (q+1-k))
 
 theorem strips_payload (t : Fin 28) (F : FittedLoad) (hits : Fin 3 → ℕ → ℕ)
     (v : PrefixBounds) (root : Payload) (s : Strips)
@@ -41,7 +41,7 @@ theorem strips_payload (t : Fin 28) (F : FittedLoad) (hits : Fin 3 → ℕ → �
   · intro j m hm
     rw [front j m hm, packBill, if_pos hm] <;> rfl
   · intro b lo hi j
-    change sumTo (s b j) (t.val+1+1) = tileTotal (t.val+1) (v b j)
+    change _root_.Uniform2754.LightCost.sumTo (s b j) (t.val+1+1) = tileTotal (t.val+1) (v b j)
     rw [tileTotal, lightSumTo_eq, lightSumTo_eq]
     refine sum_congr rfl fun k hk => ?_
     have bound := mem_range.mp hk
