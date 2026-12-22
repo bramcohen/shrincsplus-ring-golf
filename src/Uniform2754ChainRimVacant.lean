@@ -33,12 +33,13 @@ theorem vacant (off : j ∉ firstOwners r b y)
     quoted k (unitFee d root score A B y u g j) (1,unspentFee a) := by
   by_cases h : (picks A B).Nonempty
   · simp only [quoted,unclaimed d root score A B y u g j off e l h,unspentFee,one_mul]
-    refine ⟨zero_le_one,Flex.assignedNN _ zero_le_one,zero_le_one,le_rfl,?_,cap⟩
+    have warm := (Warm.discount (status g r b j) true).trans cap
+    refine ⟨zero_le_one,Warm.assignedNN _ zero_le_one,zero_le_one,le_rfl,?_,warm⟩
     have bound : (a:ℚ) ≤ 8 := by exact_mod_cast ha
     have bound' : (k:ℚ) ≤ 256 := by exact_mod_cast hk
-    have n : 0 ≤ basicWeight (status g r b j) 1 true := Flex.assignedNN _ zero_le_one
+    have n : 0 ≤ Warm.basicWeight (status g r b j) 1 true := Warm.assignedNN _ zero_le_one
     refine (mul_le_mul_of_nonneg_right bound' n).trans ?_
-    linarith
+    linarith only [warm,bound]
   simp only [quoted,empty _ _ _ _ _ _ _ _ h,unspentFee,one_mul,mul_zero]
   exact ⟨le_rfl,le_rfl,zero_le_one,zero_le_one,zero_le_one,by positivity⟩
 

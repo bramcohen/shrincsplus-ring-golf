@@ -20,9 +20,13 @@ variable {g : H → Status} {u : ℕ}
 
 
 
-/-- The only equality that changes when installing the updated pairRate branch. -/
+/-- The no-ticket branch uses the tighter age bound. -/
 def Current := ∀ (v : Status) (u : ℕ) (flag : Bool),
   pairRate v u none none flag = Warm.basicWeight v 1 flag
+
+theorem current : Current := by
+  intro v u flag
+  rfl
 
 theorem activated (now : Current) {p : H → Run} (ok : Well 7 g) (hr : p ∈ Wide.available u 7 g) :
     IdleBound u g (Choice.plain ∘ p) b := by
