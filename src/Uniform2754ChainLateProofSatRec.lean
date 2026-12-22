@@ -49,12 +49,16 @@ def high (u b n : ℕ) (A : Deck) (Q : Page) (i : Bool) (k c : ℕ) :=
   let f := Larger.poolRows u b n 0 28 A k (n-k) i (fun o s _ => Q.pool o s)
   f (n+1) - f c
 
+def unitSize (n : ℕ) := 2^(38*n+89-240)
+
+def roundUp (n v : ℕ) := unitSize n * Packed.upward v (unitSize n)
+
 def advance (u b n : ℕ) (A : Deck) (I Q : Page) : Page where
-  fine i age w := I.fine i age w + (if b = 10 then 0 else
+  fine i age w := roundUp n (I.fine i age w + (if b = 10 then 0 else
     Packed.upward (low u b n A Q i age w + high u b n A Q i w.k (cut b n w.k))
-      (Packed.scale u b n 1)) + 12
-  pool i k := I.pool i k + (if b = 10 then 0 else
-    Packed.upward (high u b n A Q i k 0) (Packed.scale u b n 1)) + 12
+      (Packed.scale u b n 1)) + 12)
+  pool i k := roundUp n (I.pool i k + (if b = 10 then 0 else
+    Packed.upward (high u b n A Q i k 0) (Packed.scale u b n 1)) + 12)
 
 def run (u n : ℕ) (A : ℕ → Deck) (I : ℕ → Page) : ℕ → Page
   | 0 => advance u 10 n (A 10) (I 10) zero
