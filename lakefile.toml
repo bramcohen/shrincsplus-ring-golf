@@ -10343,6 +10343,7 @@ globs = [
   "Uniform2754LightGuardClip",
   "Uniform2754LightGuardCube",
   "Uniform2754LightGuardFlag",
+  "Uniform2754LightGuardZero",
   "Uniform2754LightHighTail",
   "Uniform2754LightHybridTerminal",
   "Uniform2754LightIncomingFixed",
