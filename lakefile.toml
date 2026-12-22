@@ -9048,6 +9048,7 @@ globs = [
   "Uniform2754LightFeeCore",
   "Uniform2754LightFeeDenPos",
   "Uniform2754LightFeeRows",
+  "Uniform2754LightFeeSources",
   "Uniform2754LightFeeTable",
   "Uniform2754LightFiberSum",
   "Uniform2754LightFirstAggregate",
