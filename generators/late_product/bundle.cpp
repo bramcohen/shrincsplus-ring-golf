@@ -32,7 +32,7 @@ int main(int argc,char**argv){
         Z D=4*power(16*(block<2?255:1445),j+1);
         Z W=0;
         for(int s=0;s<=j;s++)for(int h=0;h<4;h++)for(int e=d;e>=0;e--){
-            Z v=((a[k][e][d-e][h][s]<<320)+D-1)/D;
+            Z v=((a[k][e][d-e][h][s]<<304)+D-1)/D;
             mx=max(mx,(int)mpz_sizeinbase(v.get_mpz_t(),2));if(v>=(Z(1)<<768))return 4;
             W<<=768;W+=v;
         }

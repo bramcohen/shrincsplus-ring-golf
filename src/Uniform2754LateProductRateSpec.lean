@@ -19,6 +19,6 @@ def RateOK (u b k d : ℕ) (i : Bool) (A : ℕ) : Prop :=
   A < 2^(768*((d+1)*L)) ∧
     ∀ e < d+1, ∀ r < L,
       let v := read A (e*L+(L-1-r))
-      v ≤ 2^408 ∧ count u b k d e i r * 2^320 ≤ v * Dot.unit b (k+d)
+      v ≤ 2^408 ∧ count u b k d e i r * 2^304 ≤ v * Dot.unit b (k+d)
 
 end Uniform2754.LateProduct.Fast
