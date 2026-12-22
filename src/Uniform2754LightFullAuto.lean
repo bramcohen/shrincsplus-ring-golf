@@ -29,7 +29,8 @@ theorem full_auto (k x : Nat) (lim : k+x ≤ q) :
     T K (fun m lt => by
       rw [fittedStock, if_neg (by omega), show 6-(7-(m+1)) = m by omega])
   unfold liveFullFixed liveFull
-  exact Bool.and_eq_true.mpr ⟨Bool.and_eq_true.mpr head,
+  rw [Bool.and_eq_true, Bool.and_eq_true]
+  exact ⟨head,
     fitEnds_pass u q base (tailInput u q last base T K) T K k x lim⟩
 
 #print axioms full_auto
