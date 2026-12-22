@@ -85,6 +85,7 @@ def book(u, b):
     label = f"Book{u}B{b}"
     a = [
         "import Uniform2754ChainWarmProofTraceBulkProposal",
+        "import Uniform2754ChainWarmProofTraceBulk",
         f"namespace WarmCore.Intake.Light.Bulk.{label}",
         "set_option maxHeartbeats 50000000",
         "set_option exponentiation.threshold 65536",
@@ -107,6 +108,8 @@ def book(u, b):
         + ",".join(f"tier{i}" for i in range(len(blocks)))
         + ",Bool.and_self]",
         "#print axioms ready",
+        f"theorem safeRows : WarmCore.Intake.Light.Stream.matrixBounds Cube{u}B{b}.data = true := by decide +kernel",
+        "#print axioms safeRows",
         f"end WarmCore.Intake.Light.Bulk.{label}",
     ]
     return "\n".join(a) + "\n"
@@ -191,7 +194,7 @@ theorem billAt{n} : (List.range (s.q+1)).map bill{n} = wild{n+1} := by
     (fine := kept{n}) (closed := low{n}) Bulk.{book}.ready {ready}check w{n} r{n}).trans
   decide +kernel
 theorem h{n+1} : Saved s {n+1} w{n+1} d{n+1} :=
-  pinned (quick_advance (old := {old}) h{n} (by decide) ({link}) rows{n}) fineAt{n} lowAt{n} billAt{n}
+  pinned (quick_advance (old := {old}) h{n} (by decide) Bulk.{book}.safeRows ({link}) rows{n}) fineAt{n} lowAt{n} billAt{n}
 #print axioms h{n+1}
 """
         )

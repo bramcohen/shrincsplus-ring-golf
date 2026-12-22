@@ -62,7 +62,9 @@ tracked setup and generates the streams for loads 9–28. Generate the
 streams before checking any of these loads, including the smaller ones.
 The four shared books check the two evaluations of each debt row at
 1 and 2^1024. The first stage uses its width-specific book and the
-later stages share Book16B7. At each load, a separate BulkMatrix module
+later stages share Book16B7. Each book also checks its matrix coefficient
+bounds for all supported row indices through load 28. At each load, a
+separate BulkMatrix module
 checks the weighted rows of Book16B7 once. All three widths and all five
 later stages reuse that matrix.
 
@@ -72,7 +74,9 @@ bits each. Consecutive pairs share a shift, and bands omit only
 suffixes proved zero. An oversized sample forces the word to at least
 2^28160, so the size test and the dot products share the same packing.
 After the root stage, the previous gross check certifies the packed
-digit cutoff used to compute the next age sums.
+digit cutoff used to compute the next age sums. Four complete pairs
+of age contributions are evaluated together, with the original sum
+used for the remaining terms.
 
 Each stage sums the two arms of the clipped fee words to
 verify gross amounts directly on the checked portion of the cache.

@@ -8,7 +8,8 @@ set_option exponentiation.threshold 65536
 
 inductive Age where
   | stop
-  | item (x p : Nat) (tail : Age)
+  | one (x p : Nat) (tail : Age)
+  | item (x y p q : Nat) (tail : Age)
 
 def factorAge (d a b c C : Nat) :=
   Flow.atNat d fun d => a^c * ((1+4*large)^C *
@@ -17,12 +18,16 @@ def factorAge (d a b c C : Nat) :=
 def buildAge (r : Bank) (l g G d a b : Nat) : Nat → Age
   | 0 => .stop
   | c+1 =>
-    let t := Age.item (r l g c G 0) (factorAge d a b c 0) (buildAge r l g G d a b c)
-    if c = 0 then t else Age.item (r l g c G 1) (factorAge d a b c 1) t
+    if c=0 then .one (r l g c G 0) (factorAge d a b c 0) (buildAge r l g G d a b c)
+    else .item (r l g c G 0) (r l g c G 1)
+      (factorAge d a b c 0) (factorAge d a b c 1) (buildAge r l g G d a b c)
 
 def runAge (j : Nat) : Age → Nat
   | .stop => 0
-  | .item x p t => Nat.add (runAge j t) (Nat.mul (Nat.land (Nat.shiftRight x (1024*j)) (2^1024-1)) p)
+  | .one x p t => Nat.add (runAge j t) (Nat.mul (Nat.land (Nat.shiftRight x j) (2^1024-1)) p)
+  | .item x y p q t => Nat.add (runAge j t)
+      (Nat.add (Nat.mul (Nat.land (Nat.shiftRight x j) (2^1024-1)) p)
+        (Nat.mul (Nat.land (Nat.shiftRight y j) (2^1024-1)) q))
 
 def armIdx (l k F : Nat) := if F=1 then l+1+k else k
 
@@ -31,29 +36,63 @@ theorem extract (x j : Nat) :
   Nat.and_two_pow_sub_one_eq_mod _ _
 
 theorem run_build (r : Bank) (k i g F G q a b m : Nat) :
-    runAge (armIdx (k+i) k F) (buildAge r (k+i) g G (q-(k+i+g)) a b m) =
+    runAge (1024*armIdx (k+i) k F) (buildAge r (k+i) g G (q-(k+i+g)) a b m) =
     accumulate (fun c => accumulate (fun C =>
       Bulk.digitAt (r (k+i) g c G C) (armIdx (k+i) k F) * (a^c * ((1+4*large)^C *
       ((1+2*large)^(c-C) * (a+b*large)^(q-(k+i+g+c))))))
       (min c 1+1)) m := by
+  have plus (x y : Nat) : Nat.add x y = x+y := rfl
+  have times (x y : Nat) : Nat.mul x y = x*y := rfl
   induction m with
   | zero => rfl
   | succ c ih =>
     rw [buildAge,accumulate]
     by_cases hc : c=0
     · subst c
-      simp only [if_true,runAge,ih,extract,factorAge,Flow.atNat_eq,
+      simp only [if_true,runAge,plus,times,ih,extract,factorAge,Flow.atNat_eq,
         show min 0 1 = 0 by decide,accumulate,Nat.zero_add,Nat.sub_sub]
-      exact Nat.zero_add _
-    · simp only [if_neg hc,runAge,ih,extract,factorAge,Flow.atNat_eq,
+    · simp only [if_neg hc,runAge,plus,times,ih,extract,factorAge,Flow.atNat_eq,
         show min c 1 = 1 by omega,accumulate,Nat.zero_add,Nat.sub_sub]
-      exact Nat.add_assoc _ _ _
+
+/-- Read four complete pairs, then leave the short tail to runAge. -/
+inductive AgeBatch where
+  | last (t : Age)
+  | row (x0 y0 p0 q0 x1 y1 p1 q1 x2 y2 p2 q2 x3 y3 p3 q3 : Nat) (more : AgeBatch)
+
+def blocks : Age → AgeBatch
+  | (.item x0 y0 p0 q0 (.item x1 y1 p1 q1 (.item x2 y2 p2 q2 (.item x3 y3 p3 q3 t)))) =>
+    .row x0 y0 p0 q0 x1 y1 p1 q1 x2 y2 p2 q2 x3 y3 p3 q3 (blocks t)
+  | t => .last t
+
+def score (j : Nat) : AgeBatch → Nat
+  | .last t => runAge j t
+  | .row x0 y0 p0 q0 x1 y1 p1 q1 x2 y2 p2 q2 x3 y3 p3 q3 t =>
+    Nat.add (Nat.add (Nat.add (Nat.add (score j t)
+      (Nat.add (Nat.mul (Nat.land (Nat.shiftRight x3 j) (2^1024-1)) p3)
+        (Nat.mul (Nat.land (Nat.shiftRight y3 j) (2^1024-1)) q3)))
+      (Nat.add (Nat.mul (Nat.land (Nat.shiftRight x2 j) (2^1024-1)) p2)
+        (Nat.mul (Nat.land (Nat.shiftRight y2 j) (2^1024-1)) q2)))
+      (Nat.add (Nat.mul (Nat.land (Nat.shiftRight x1 j) (2^1024-1)) p1)
+        (Nat.mul (Nat.land (Nat.shiftRight y1 j) (2^1024-1)) q1)))
+      (Nat.add (Nat.mul (Nat.land (Nat.shiftRight x0 j) (2^1024-1)) p0)
+        (Nat.mul (Nat.land (Nat.shiftRight y0 j) (2^1024-1)) q0))
+
+theorem blocks_eq (j : Nat) (t : Age) : score j (blocks t) = runAge j t := by
+  induction t using blocks.induct with
+  | case1 =>
+    rename_i ih
+    rw [blocks,score,ih]
+    rfl
+  | case2 =>
+    rw [blocks]
+    · rfl
+    assumption
 
 def window (r : Bank) (late n q a b l g G j : Nat) :=
   Flow.atNat l fun l => Flow.atNat g fun g => Flow.atNat G fun G => Flow.atNat j fun j =>
     if (0 < n ∧ 9 < l) ∨ (1 < n ∧ 9 < g) then 0 else
       let d := q-(l+g)
-      runAge j (buildAge (fun l g c G C => Bulk.keep l late (r l g c G C)) l g G d a b (cap n d + 1))
+      score (1024*j) (blocks (buildAge (fun l g c G C => Bulk.keep l late (r l g c G C)) l g G d a b (cap n d + 1)))
 
 theorem window_eq (r raw : Bank) (late n q a b k i g F G : Nat) (hn : 0 < n)
     (hq : k+i+g ≤ q) (hG : G ≤ min g 1)
@@ -67,7 +106,7 @@ theorem window_eq (r raw : Bank) (late n q a b k i g F G : Nat) (hn : 0 < n)
     have hl : k+i ≤ 9 := by omega
     simp only [Bulk.good,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true,List.mem_range,
       Bulk.validLayer] at ok
-    rw [run_build]
+    rw [blocks_eq,run_build]
     apply Bulk.acc_congr; intro c hc
     apply Bulk.acc_congr; intro C hC
     have hc' := cap_le n (q-(k+i+g))
