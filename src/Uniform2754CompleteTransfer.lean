@@ -17,7 +17,7 @@ variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
 namespace Auxiliary
 
 open Reentry.Paired Reentry.Partial
-variable {p : Fin 44} {m : Fin 8} {g : List Tile}
+variable {p : Fin 44} {m : Fin 9} {g : List Tile}
 
 abbrev Score (n : ℕ) := Ticket → Region n → Bucket n × Ticket → ℚ
 
@@ -30,8 +30,8 @@ def fee (k : Fin 3) (p : Fin 44) (h : g.length ≤ n) (hn : 0 < n)
 
 /-- A single positive charge per prefix region may be used for all
 departures. The physical slot is exchanged precisely on survival. -/
-theorem transfer (hi : p.val ≤ 27) (small : m.val < 7)
-    (mem : g ∈ filtered k n p.val m.succ) (h : g.length ≤ n) (hn : 0 < n)
+theorem transfer (hi : p.val ≤ 27) (small : m.val < 8)
+    (mem : g ∈ filtered k n p.val m) (h : g.length ≤ n) (hn : 0 < n)
     (near : Fin g.length) (key : g.get near = (generation g,size (generation g)))
     (F : Score n)
     (pay : ∀ d ≤ generation g, ∀ x, ∀ R ∈ regions k hn p.isLt x,
@@ -42,8 +42,7 @@ theorem transfer (hi : p.val ≤ 27) (small : m.val < 7)
         avg (fun z => F x R (place (Fin.castLEEmb h near) p (generation g) d k y a
           (force p.val d (len (generation g) d) z)))) :
     avg (drawPrice k n p.val g) ≤ avg (fee k p h hn F) := by
-  have sz : m.succ.val < 8 := by rw [Fin.val_succ];omega
-  have gen := (nearSlot mem sz).2.1
+  have gen := (nearSlot mem small).2.1
   have last : p.val+1+generation g < 46 := by omega
   have legal := (mem_filter.mp mem).2.1
   have bound := carrierBridge hi small mem (fun _ z => fee k p h hn F z)

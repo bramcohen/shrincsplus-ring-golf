@@ -17,17 +17,16 @@ open _root_.Short2755.Primary.RootGame.Alias29.Geometry Cover
 branch the same relative run is forced on the target on the left and
 on the auxiliary ticket on the right. Both averages then use exactly
 the same stopping weights, including the branch with no departure. -/
-theorem carrierBridge {k : Fin 3} {n : ℕ} {j : Fin 44} {m : Fin 8}
-    {g : List Tile} (hi : j.val ≤ 27) (hm : m.val < 7)
-    (hg : g ∈ filtered k n j.val m.succ)
+theorem carrierBridge {k : Fin 3} {n : ℕ} {j : Fin 44} {m : Fin 9}
+    {g : List Tile} (hi : j.val ≤ 27) (hm : m.val < 8)
+    (hg : g ∈ filtered k n j.val m)
     (fee : Bucket n → Ticket → ℚ)
     (branch : ∀ d ≤ generation g,
       let pin := force j.val d (len (generation g) d)
       avg (fun r => drawPrice k n j.val g (pin r)) ≤
         avg (fun v => avg (fun X => fee X (pin v)))) :
     avg (drawPrice k n j.val g) ≤ avg (fun v => avg (fun X => fee X v)) := by
-  have size : m.succ.val < 8 := by rw [Fin.val_succ]; omega
-  have gen := (nearSlot hg size).2.1
+  have gen := (nearSlot hg hm).2.1
   have endAt : j.val + 1 + generation g ≤ 46 := by omega
   rw [← stopped_eq _ _ _ endAt, ← stopped_eq j.val (generation g)
     (fun v => avg (fun X => fee X v)) endAt]
@@ -48,7 +47,8 @@ theorem carrierGroup {k : Fin 3} {n : ℕ} {j : Fin 44} {m : Fin 8}
         avg (fun v => avg (fun X => fee g X v)) := by
   refine (orderedGroup hj m hm).trans (mul_le_mul_of_nonneg_left ?_ (Load.capPos k))
   conv_lhs => unfold avg; rw [sum_comm, sum_div]
-  exact sum_le_sum fun g hg => carrierBridge hi hm hg (fee g) (branch g hg)
+  have short : m.succ.val < 8 := by rw [Fin.val_succ];omega
+  exact sum_le_sum fun g hg => carrierBridge hi short hg (fee g) (branch g hg)
 
 #print axioms carrierGroup
 end

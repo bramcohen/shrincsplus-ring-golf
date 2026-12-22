@@ -17,7 +17,7 @@ variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
 namespace Auxiliary
 
 open Reentry.Partial
-variable {g : List Tile} {p : Fin 44} {m : Fin 8}
+variable {g : List Tile} {p : Fin 44} {m : Fin 9}
 
 def carrierScore (i : Fin n) (p : Fin 44) (s : ℕ) (k : Fin 3) : Score n :=
   fun x _ z => Masks.ind (test i p s k x z)
@@ -39,13 +39,12 @@ theorem nearStart (v : Population k n p.val x) (h : g.length ≤ n)
 /-- One fresh ticket suffices for the stopped carrier. On survival,
 read the physical continuation from the selected side of the pair
 starting at the common child. -/
-theorem carrierCost (hi : p.val ≤ 27) (small : m.val < 7)
-    (mem : g ∈ filtered k n p.val m.succ) (h : g.length ≤ n) (hn : 0 < n)
+theorem carrierCost (hi : p.val ≤ 27) (small : m.val < 8)
+    (mem : g ∈ filtered k n p.val m) (h : g.length ≤ n) (hn : 0 < n)
     (near : Fin g.length) (key : g.get near = (generation g,size (generation g))) :
     avg (drawPrice k n p.val g) ≤
       avg (fee k p h hn (carrierScore (Fin.castLEEmb h near) p (generation g) k)) := by
-  have sz : m.succ.val < 8 := by rw [Fin.val_succ];omega
-  have gen := (nearSlot mem sz).2.1
+  have gen := (nearSlot mem small).2.1
   have last : p.val+1+generation g < 44 := by omega
   apply transfer hi small mem h hn near key
   intro d hd x R _ y a ha
