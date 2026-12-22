@@ -10956,6 +10956,7 @@ globs = [
   "Uniform2754LightRateCache",
   "Uniform2754LightRateNone",
   "Uniform2754LightReceiptCeilings",
+  "Uniform2754LightReceiptJoin",
   "Uniform2754LightReceiptLimits",
   "Uniform2754LightReceiptPlan",
   "Uniform2754LightRecordCases",
