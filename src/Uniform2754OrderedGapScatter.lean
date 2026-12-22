@@ -23,11 +23,11 @@ theorem scatter_eq {s m : ℕ} {f : ℕ → ℕ → ℕ} (h : Bounded s m f)
   simp only [mul_sum,sum_mul,mul_assoc]
 
 theorem payment_cap {s m : ℕ} {f : ℕ → ℕ → ℕ} (h : Bounded s m f)
-    {K : ℕ → ℕ → ℕ} {j : ℕ} (hk : ∀ p < m, K p j ≤ 2^136) :
+    {K : ℕ → ℕ → ℕ} {j : ℕ} (hk : ∀ p < m, K p j ≤ 2^64) :
     payment s m f K j < base := by
-  have cap (p) (hp : p < m) : (∑ z ∈ range s, f p z) ≤ 25*2^288 := by
+  have cap (p) (hp : p < m) : (∑ z ∈ range s, f p z) ≤ 25*2^176 := by
     refine le_trans (sum_le_sum fun z hz => h.size p hp z (mem_range.mp hz)) ?_
-    simpa only [sum_const,card_range,smul_eq_mul] using Nat.mul_le_mul_right (2^288) h.states
+    simpa only [sum_const,card_range,smul_eq_mul] using Nat.mul_le_mul_right (2^176) h.states
   unfold payment
   refine lt_of_le_of_lt (sum_le_sum fun p hp =>
     Nat.mul_le_mul (cap p (mem_range.mp hp)) (hk p (mem_range.mp hp))) ?_
@@ -35,7 +35,7 @@ theorem payment_cap {s m : ℕ} {f : ℕ → ℕ → ℕ} (h : Bounded s m f)
   exact lt_of_le_of_lt (Nat.mul_le_mul_right _ h.cols) (by decide +kernel)
 
 theorem scatter_limb {s m : ℕ} {f : ℕ → ℕ → ℕ} (h : Bounded s m f)
-    {N : ℕ} {K : ℕ → ℕ → ℕ} (hk : ∀ p < m, ∀ j < N, K p j ≤ 2^136)
+    {N : ℕ} {K : ℕ → ℕ → ℕ} (hk : ∀ p < m, ∀ j < N, K p j ≤ 2^64)
     {j : ℕ} (hj : j < N) :
     limb base (scatter s m (word base s m f) (fun p => encode base N (K p))) j =
       payment s m f K j := by

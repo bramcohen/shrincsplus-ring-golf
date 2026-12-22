@@ -105,47 +105,56 @@ set_option maxHeartbeats 2600000
 set_option maxRecDepth 16000
 set_option exponentiation.threshold 512
 
-private theorem sum_cap {n A : ℕ} (hn : n ≤ 25) (f : ℕ → ℕ) (h : ∀ i < n, f i ≤ A) :
-    (∑ i ∈ range n, f i) ≤ 25 * A := by
+private theorem sum_cap {n A k : ℕ} (hn : n ≤ k) (f : ℕ → ℕ) (h : ∀ i < n, f i ≤ A) :
+    (∑ i ∈ range n, f i) ≤ k * A := by
   refine le_trans (sum_le_sum (fun i hi => h i (mem_range.mp hi))) ?_
   simpa only [sum_const,card_range,smul_eq_mul] using Nat.mul_le_mul_right A hn
 
-def base : ℕ := 2^448
+def base : ℕ := 2^256
 
 variable {s m : ℕ} {f : ℕ → ℕ → ℕ} {H : ℕ → ℕ → ℕ → ℕ}
 
 structure Bounded (s m : ℕ) (f : ℕ → ℕ → ℕ) : Prop where
   states : s ≤ 25
   cols : m ≤ 25
-  size : ∀ p < m, ∀ z < s, f p z ≤ 2^288
+  size : ∀ p < m, ∀ z < s, f p z ≤ 2^176
+
+/-- Bounds on the two factors suffice even when their product is packed
+directly from the per-state table. -/
+theorem bounded_of_factors (v : ℕ → ℕ) (T : ℕ → ℕ → ℕ)
+    (hs : s ≤ 25) (hm : m ≤ 25)
+    (hv : ∀ z < s, v z ≤ 2^104) (ht : ∀ z < s, ∀ p < m, T z p ≤ 2^72) :
+    Bounded s m (fun p z => v z * T z p) := by
+  refine ⟨hs,hm,fun p hp z hz => ?_⟩
+  exact (Nat.mul_le_mul (hv z hz) (ht z hz p hp)).trans (by decide +kernel)
 
 theorem Bounded.fit (h : Bounded s m f) :
     ∀ p < m, ∀ z < s, f p z < base :=
   fun p hp z hz => (h.size p hp z hz).trans_lt (by decide +kernel)
 
 theorem Bounded.cap (h : Bounded s m f)
-    (hh : ∀ c < 2, ∀ p < m, ∀ t < m-p, H c p t ≤ 2^136) :
+    (hh : ∀ c < 2, ∀ p < m, ∀ t < m-p, H c p t ≤ 2^64) :
     (priced s m f H).eval 1 < base := by
   simp only [priced,terms,eval_finsetSum,eval_mul,eval_C,eval_pow,eval_X,one_pow,mul_one]
-  refine lt_of_le_of_lt (sum_cap h.cols _ (A:=(25*2^288)*(25*(25*2^136))) ?_)
+  refine lt_of_le_of_lt (sum_cap h.cols _ (A:=(25*2^176)*(2*(25*2^64))) ?_)
     (by decide +kernel)
   intro p hp
   exact Nat.mul_le_mul (sum_cap h.states _ (h.size p hp))
-    (sum_cap (by decide : 2 ≤ 25) _ fun c hc =>
+    (sum_cap (le_refl 2) _ fun c hc =>
       sum_cap ((Nat.sub_le m p).trans h.cols) _ (hh c hc p hp))
 
 theorem Bounded.short (h : Bounded s m f)
-    (hh : ∀ c < 2, ∀ p < m, ∀ t < m-p, H c p t ≤ 2^136)
+    (hh : ∀ c < 2, ∀ p < m, ∀ t < m-p, H c p t ≤ 2^64)
     {c d : ℕ} (hc : c < 2) (hd : d < s+m-1) :
     limb base (packedShort base s m (word base s m f) H) (d+c*(s+m-1)) =
       bucket s m f H c d :=
   short_eq f H (by decide +kernel) h.fit (h.cap hh) hc hd
 
 def packedSum (s x : ℕ) :=
-  (x * ((base^s-1)/(base-1))) >>> (448*(s-1))
+  (x * ((base^s-1)/(base-1))) >>> (256*(s-1))
 
 def select (s x p : ℕ) :=
-  (packedSum s x >>> (448*s*p)) &&& (2^304-1)
+  (packedSum s x >>> (256*s*p)) &&& (2^192-1)
 
 theorem Bounded.select_eq (h : Bounded s m f) {p : ℕ} (hp : p < m) :
     select s (word base s m f) p = ∑ z ∈ range s, f p z := by
@@ -154,16 +163,16 @@ theorem Bounded.select_eq (h : Bounded s m f) {p : ℕ} (hp : p < m) :
       (sum_cap h.cols _ (fun r hr => sum_cap h.states _ (h.size r hr))) h.states)
       (by decide +kernel)
   have b := column_sum f (by decide +kernel : 1 < base) cap hp
-  have fit : (∑ z ∈ range s, f p z) < 2^304 :=
+  have fit : (∑ z ∈ range s, f p z) < 2^192 :=
     lt_of_le_of_lt (sum_cap h.states _ (h.size p hp)) (by decide +kernel)
   unfold select packedSum
   rw [Nat.and_two_pow_sub_one_eq_mod,Nat.shiftRight_eq_div_pow,Nat.shiftRight_eq_div_pow,
-      Nat.div_div_eq_div_mul,←pow_add,show 448*(s-1)+448*s*p=448*(p*s+(s-1)) by ring,
+      Nat.div_div_eq_div_mul,←pow_add,show 256*(s-1)+256*s*p=256*(p*s+(s-1)) by ring,
       pow_mul]
   let x := word base s m f * ((base^s-1)/(base-1))
-  change x / base^(p*s+(s-1)) % 2^304 = _
-  rw [←Nat.mod_mod_of_dvd _ (show 2^304 ∣ base by exact pow_dvd_pow 2 (by decide : 304 ≤ 448))]
-  change limb base x (p*s+(s-1)) % 2^304 = _
+  change x / base^(p*s+(s-1)) % 2^192 = _
+  rw [←Nat.mod_mod_of_dvd _ (show 2^192 ∣ base by exact pow_dvd_pow 2 (by decide : 192 ≤ 256))]
+  change limb base x (p*s+(s-1)) % 2^192 = _
   rw [b,Nat.mod_eq_of_lt fit]
 
 #print axioms Bounded.short
