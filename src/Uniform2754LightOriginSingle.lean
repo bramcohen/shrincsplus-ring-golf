@@ -30,7 +30,7 @@ theorem origin_single (u q k : ℕ) (hk : k ≤ q) (p : Menu) (K : LaneTable)
     _root_.Uniform2754.LightPriceDigits.splitPass_eq]
   refine (pairedPass_lanes u 0 q p T K w).symm.trans ?_
   rw [pairedPass, lightSumTo_eq, sum_eq_single_of_mem 0 (mem_range.mpr (Nat.succ_pos _))]
-  · simp [sumTo, T, originDigit, weightKey, w, Paired.Duty.start, Reuse.origin]
+  · simp [_root_.Uniform2754.LightCost.sumTo, T, originDigit, weightKey, w, Paired.Duty.start, Reuse.origin]
   · intro n _ hn
     simp [T, originDigit, hn, lightSumTo_eq]
 
