@@ -10164,6 +10164,7 @@ globs = [
   "Uniform2754LightCostFactor",
   "Uniform2754LightCostSwap",
   "Uniform2754LightCountBill",
+  "Uniform2754LightCountBridge",
   "Uniform2754LightDemandCheck",
   "Uniform2754LightDemandTile",
   "Uniform2754LightDemandUpper",
