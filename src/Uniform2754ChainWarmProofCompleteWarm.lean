@@ -1,3 +1,4 @@
+import Uniform2754ChainPhysicalInvoiceBatched
 import Uniform2754ChainWarmProofAfterNine
 import Uniform2754ChainWarmProofTraceLagHornerAnyQ10Load
 import Uniform2754ChainWarmProofTraceLagHornerAnyQ11Load
@@ -78,9 +79,28 @@ theorem allRemaining (i : Fin 28) (hi : 9 ≤ i.val) :
   · exact L27.load27
   · exact L28.load28
 
-theorem warmRetained (replay : _root_.Uniform2754.WarmReplay) (now : Current) {E : LossDeck} (due : Due guide E) :
-    (∑ i : Fin 26, retainedAt i) ≤ 958920/1000 + dutyPrice E + 123/1000 := by
-  letI : Fact _root_.Uniform2754.WarmReplay := ⟨replay⟩
+open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical
+  (batchedTargets)
+
+theorem warmRetained (replay : _root_.Uniform2754.WarmReplay) (now : Current)
+    {E : LossDeck} (due : Due guide E) :
+    (∑ i : Fin 26, retainedAt i) ≤ batchedTargets.warm + dutyPrice E + 123/1000 := by
+  let : Fact _root_.Uniform2754.WarmReplay := ⟨replay⟩
   exact close afterNine now due allRemaining
 
+/-- Remove the separately priced terminal and layer-zero charges. -/
+theorem warmNet (replay : _root_.Uniform2754.WarmReplay) (now : Current)
+    {E : LossDeck} (due : Due guide E) :
+    (∑ i : Fin 26, retainedAt i) - 123/1000 - dutyPrice E ≤ batchedTargets.warm := by
+  rw [sub_le_iff_le_add, sub_le_iff_le_add]
+  exact warmRetained replay now due
+
+/-- The retained line of the batched physical invoice. -/
+theorem batchedRetained (replay : _root_.Uniform2754.WarmReplay) (now : Current)
+    {E : LossDeck} (due : Due guide E) (terminal : dutyPrice E ≤ batchedTargets.terminal) :
+    (∑ i : Fin 26, retainedAt i) ≤ batchedTargets.warm + batchedTargets.terminal + 123/1000 :=
+  (warmRetained replay now due).trans (add_le_add (add_le_add le_rfl terminal) le_rfl)
+
 #print axioms warmRetained
+#print axioms warmNet
+#print axioms batchedRetained

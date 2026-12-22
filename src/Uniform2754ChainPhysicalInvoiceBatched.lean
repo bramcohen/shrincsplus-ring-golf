@@ -11,7 +11,7 @@ def batchedLateTicks : ℕ := 1199570944
 def batchedTargets : Prices exactRows :=
   { Prices.targets exactRows with
     gap := 50813/100
-    warm := 951624/1000
+    warm := 958920/1000
     late := (batchedLateTicks:ℚ)/2^20 }
 
 /-- Round the total upward to a thousandth of a μG. -/
@@ -25,7 +25,7 @@ def batchedReserve : ℚ := 62378397285/10^7 - batchedUpper - batchedDeep
 theorem batchedLegacy : (870209284 : ℚ) ≤ batchedLateTicks := by decide +kernel
 
 theorem batchedRoom :
-    batchedTargets.warm - (Prices.targets exactRows).warm = 31527/1000 ∧
+    batchedTargets.warm - (Prices.targets exactRows).warm = 38823/1000 ∧
     batchedTargets.total ≤ batchedUpper ∧
     batchedUpper + batchedDeep + batchedReserve = 62378397285/10^7 ∧
     0 ≤ batchedReserve := by decide +kernel
