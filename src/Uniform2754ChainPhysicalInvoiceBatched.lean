@@ -9,7 +9,10 @@ noncomputable section
 def batchedLateTicks : ℕ := 1199570944
 
 def batchedTargets : Prices exactRows :=
-  { Prices.targets exactRows with warm := 951624/1000, late := (batchedLateTicks:ℚ)/2^20 }
+  { Prices.targets exactRows with
+    gap := 50813/100
+    warm := 951624/1000
+    late := (batchedLateTicks:ℚ)/2^20 }
 
 /-- Round the total upward to a thousandth of a μG. -/
 def batchedUpper : ℚ := (⌈batchedTargets.total * 1000⌉ : ℚ) / 1000
