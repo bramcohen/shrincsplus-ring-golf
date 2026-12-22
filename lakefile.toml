@@ -10453,6 +10453,7 @@ globs = [
   "Uniform2754LightWarmPlan",
   "Uniform2754LightWarmTerminal",
   "Uniform2754LightWindowCheck",
+  "Uniform2754LightWindowComplete",
   "Uniform2754LightWitnessWindow",
   "Uniform2754LightWordBank",
   "Uniform2754Limited",
