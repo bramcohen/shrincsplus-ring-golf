@@ -1,5 +1,6 @@
 import Uniform2754LateProductH
 import Uniform2754ChainPrefixProofMatRow
+import Uniform2754ChainPrefixProofShortRead
 import Uniform2754ChainRadiusProofJointShiftLastTag
 
 /-! Coefficients of the mixed subtotal grouped by outgoing bit, tag and survivor count. -/
@@ -56,6 +57,25 @@ theorem K_lt {u b k e l t s : ℕ} {i o : Bool} (h : k+e+l ≤ 28)
       simp [Mixed.Kernel.lineItem, hm, hz, z]
   · rfl
 
+open Mixed.Ending in
+theorem H_support {c k e l : ℕ} (i o : Bool) (s : Fin 29) (hc : c < 2)
+    (_h : k+e+l ≤ 28) (hs : k+e+l < s.val) :
+    library 28 8 c k i e l o s = 0 := by
+  let p := fun j : Bool => if j then l else e
+  have eq : unsigned 8 c 0 k i p o false = pair 8 c k e l i o false := by
+    funext x
+    exact sumBits 8 c 0 k p x i o false (by decide) (by omega)
+  have bound := unsignedDegree 8 c 0 k i p o false
+  rw [eq, show populationSize k p = k+e+l by rfl] at bound
+  have hi : pair 8 c k e l i o false 1 < size (pair 8 c k e l i o) := by
+    unfold size
+    omega
+  have lim := packLimit _ bound hi
+  rw [library, Mixed.Ending.valueAt, Mixed.Ending.digit, unpackAt,
+    Nat.div_eq_of_lt (lim.trans_le (Nat.pow_le_pow_right (by omega) hs)),
+    Nat.zero_mod, Nat.zero_sub]
+
+#print axioms H_support
 #print axioms subtotal_eq
 #print axioms K_lt
 end
