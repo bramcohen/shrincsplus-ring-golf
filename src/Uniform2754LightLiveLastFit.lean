@@ -90,7 +90,7 @@ theorem scaleAt_succ_shift (q D k x y z : Nat) (p : Nat → Nat → Nat) (h : Bo
     scaleAt q D k x y (z+1) p h <<< 24 = p (3*h.toNat + min k 2) 3 * scaleAt q D k x y z p h := by
   have e : 24 * (q-k-x-y-z) = 24 * (q-k-x-y-(z+1)) + 24 := by omega
   simp only [scaleAt, Nat.shiftLeft_eq]
-  rw [e, Nat.pow_add, Nat.pow_succ]
+  rw [e, Nat.pow_succ, Nat.pow_add 2 (24 * (q-k-x-y-(z+1))) 24]
   ac_rfl
 
 /-- On the boundary `q = k + x + y` with `z = 0` the scale is the prefix itself. -/
