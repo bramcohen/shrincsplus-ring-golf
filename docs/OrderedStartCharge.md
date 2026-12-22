@@ -31,3 +31,21 @@ tail -1 docs/OrderedStartCharge.sha256 | (cd "$out" && shasum -a 256 -c -)
 Build the generated `Uniform2754OrderedStartTicks` after
 `Uniform2754OrderedDeepTicks`. Then build `Uniform2754OrderedStartCharge` with
 that output and `Uniform2754OrderedStartBound` on the import path.
+
+## Early zero classes
+
+[Start.shortZero](../src/Uniform2754OrderedStartGeometry.lean) uses
+`d = Return.floor k j`. An allowed mark has depth at least d, so its
+interval covers at most 2^(11−d) sites. The first interval covers strictly
+fewer. Every complete cover therefore has more than 2^d marks.
+
+The load n must also exceed 2^d. Count the first ten sites twice. A mark
+of depth at most nine still advances by at most 2^(11−d) in this count,
+and each owner supplies at most one such mark. A depth-ten mark advances
+by at most four. There are at most n+2 marks altogether, so their total
+advance is at most n·2^(11−d)+8. It must reach 2,058.
+
+This eliminates all classes when n ≤ 2^d, and classes m below eight when
+m+3 ≤ 2^d. Exactly 3,100 allocations satisfy this test, including six
+class-eight allocations with n equal to 2^d or 2^d−1. The theorem
+`Start.fromRemaining` leaves 27,086 weighted inequalities.

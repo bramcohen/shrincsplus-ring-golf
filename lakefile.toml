@@ -10192,6 +10192,7 @@ globs = [
   "Uniform2754OrderedSoundTerm",
   "Uniform2754OrderedStageBox",
   "Uniform2754OrderedStartCharge",
+  "Uniform2754OrderedStartGeometry",
   "Uniform2754OrderedStopCharge",
   "Uniform2754OrderedStopInput",
   "Uniform2754OrderedStopSelect",
