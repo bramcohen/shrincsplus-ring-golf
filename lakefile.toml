@@ -10516,6 +10516,7 @@ globs = [
   "Uniform2754LightPaidLoop",
   "Uniform2754LightPaidPrefix",
   "Uniform2754LightPaidTile",
+  "Uniform2754LightPairChecks20",
   "Uniform2754LightPairPast",
   "Uniform2754LightPairedAmount",
   "Uniform2754LightPairedBank",
