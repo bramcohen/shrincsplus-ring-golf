@@ -20,7 +20,7 @@ theorem sweepSkip {g d l y : ℤ} {b : ℕ}
   have e : moves g b d l y = moves g b d (l+1) y := by
     ext x
     specialize no x
-    simp only [moves,mem_filter] at no ⊢
+    simp only [sweepMoves,mem_filter] at no ⊢
     constructor
     · intro h
       have := no h
@@ -45,7 +45,7 @@ theorem sweepCeiling {g d l y : ℤ} {b : ℕ} (hl : 0 ≤ l) (w : Spot → ℚ)
     intro i hi top
     have e : moves g b d i y = ∅ := by
       ext z
-      simp only [moves,mem_filter,notMem_empty,iff_false]
+      simp only [sweepMoves,mem_filter,notMem_empty,iff_false]
       intro hz
       omega
     rw [replay,e,sum_empty]
@@ -58,7 +58,7 @@ theorem sweepCeiling {g d l y : ℤ} {b : ℕ} (hl : 0 ≤ l) (w : Spot → ℚ)
     by_cases e : ∃ z ∈ moves g b d i y, (arcs g b).left z = i+1
     · obtain ⟨z,hz,eq⟩ := e
       have hz' : z ∈ moves g b d l y := by
-        simp only [moves,mem_filter] at hz ⊢
+        simp only [sweepMoves,mem_filter] at hz ⊢
         exact ⟨hz.1,hz.2.1,by omega,hz.2.2.2⟩
       have pay := charge z hz'
       rw [eq,add_sub_cancel_right] at pay

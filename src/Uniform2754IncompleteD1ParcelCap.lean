@@ -30,7 +30,7 @@ theorem scatterCap {w n k b x : ℕ} (p : ℕ → Scatter)
 theorem openParcelCap {r : Row} {t : ℕ} (op : closing r t = false)
     {s : State} {a w x b : ℕ} (ha : a ≤ activeLimit (t%4)) (le : a ≤ s.center)
     (pad : 12+b ≤ w)
-    (src : guard w (maskDict (t%4) a).length b x = true)
+    (src : _root_.Uniform2754.SideEval.Wide.guard w (maskDict (t%4) a).length b x = true)
     {q : Parcel} (mem : q ∈ openParcels r t s a w x) :
     Below w (2^(12+b)) q.word := by
   obtain ⟨h,hh,hj⟩ := List.mem_flatMap.mp mem

@@ -424,7 +424,7 @@ tools/d1_generate_all.sh src
 (cd src && shasum -a 256 -c ../docs/d1_generated.sha256)
 ```
 
-For a separate build tree, replace `src` in both commands with its Lean source directory. The script runs Python in isolated mode and generates 57 modules in a temporary tree from the generators and the handwritten alphabet and pooled-load tables. It compares the entire output set with the [SHA-256 manifest](d1_generated.sha256) before copying files. It prints one module name per line in alphabetical order. The Lake configuration includes these modules. The generated sources are excluded from Git.
+For a separate build tree, replace `src` in both commands with its Lean source directory. The script runs Python in isolated mode and generates 57 modules in a temporary tree from the generators and the handwritten alphabet and pooled-load tables. It compares the entire output set with the [SHA-256 manifest](d1_generated.sha256) before copying files. It prints one module name per line in alphabetical order. Lake lists the tracked sources only. The build tree must also contain the generated modules so the Lean imports resolve. Git ignores the generated files in the local source directory.
 
 ### Building the D1 scalar catalog
 
@@ -848,6 +848,252 @@ The six generated `D1Single` modules for last dates 2 and 3 check 148 additional
 [D1PackedRoot](../src/Uniform2754IncompleteD1PackedRoot.lean) and [D1PackedSeed](../src/Uniform2754IncompleteD1PackedSeed.lean) convert the first four dates’ matrix into packed rows. [D1PackedFit](../src/Uniform2754IncompleteD1PackedFit.lean) derives the input capacity bound from the first update. [D1PackedEnd](../src/Uniform2754IncompleteD1PackedEnd.lean) collects final classes. [D1PackedAnchor](../src/Uniform2754IncompleteD1PackedAnchor.lean) bounds every anchor price by the rounded class total divided by 2^256, conditional on a successful run check.
 
 [D1PackedCore](../src/Uniform2754IncompleteD1PackedCore.lean) and [D1PackedInput](../src/Uniform2754IncompleteD1PackedInput.lean) keep the executable update and its initial rows separate from the heavier rational comparison proofs. Numerical certificates can import the smaller dependency set.
+
+[D1PackedBins](../src/Uniform2754IncompleteD1PackedBins.lean) packs the final class totals into 384-bit fields after checking total mass. [D1PackedSlice](../src/Uniform2754IncompleteD1PackedSlice.lean) verifies one initial count at a time. [D1SliceValue](../src/Uniform2754IncompleteD1SliceValue.lean) and [D1SliceAnchor](../src/Uniform2754IncompleteD1SliceAnchor.lean) combine these checks by summing the corresponding fields over all initial counts before the final division by the lane factorial.
+
+[D1SliceSingle](../src/Uniform2754IncompleteD1SliceSingle.lean) specializes a checked price table to the single-height cost on the required classes. [D1PackedPartsCheck](../src/Uniform2754IncompleteD1PackedPartsCheck.lean) permits splitting each initial count further by survivor index and checks that concatenating the index lists gives the full range. [D1PartsValue](../src/Uniform2754IncompleteD1PartsValue.lean) and [D1PartsAnchor](../src/Uniform2754IncompleteD1PartsAnchor.lean) sum the separate bounds over that partition.
+
+### Checking the date-six D1 anchors
+
+The date-six run uses the three widths 16, 32 and 64 at load 28. Generate its certificates separately from the 57 source modules above. From the repository root, run
+
+```sh
+mkdir -p .build/d1-six
+python3 -I -B tools/d1_slices.py .build/d1-six all > .build/d1-six/modules
+(cd .build/d1-six && shasum -a 256 -c ../../docs/d1_slices.sha256)
+```
+
+The [generator](../tools/d1_slices.py) prints the 34 module names in dependency order. Build them in that order with the ordinary D1 object files and the new output directory on `LEAN_PATH`. The [manifest](d1_slices.sha256) covers only generated Lean sources. These optional numerical checks have no Lake glob entries.
+
+Each initial count from 0 to 28 contributes one checked class total per width. At width 64 the generator partitions the survivor indices for smaller kernel checks. The three tables compare all 29 counts and four heights with the final factorial ceilings. `SliceSixthAnchor` proves `sixthPrices` on the required classes. `SliceSixthBounds` combines the 75 moment checks for loads 4 through 28, conditional on the single-height profile identity. The separate area and marker estimates are still required to certify a complete cell.
+
+[D1SurvivorWord](../src/Uniform2754IncompleteD1SurvivorWord.lean) and
+[D1SurvivorField](../src/Uniform2754IncompleteD1SurvivorField.lean) pack the
+strict part of one binomial column in a single product. The top term is
+removed before multiplication so the diagonal can use its own moves.
+[D1SurvivorValue](../src/Uniform2754IncompleteD1SurvivorValue.lean) and
+[D1SurvivorChunk](../src/Uniform2754IncompleteD1SurvivorChunk.lean) prove
+the weighted evaluation with zero padding. In
+[D1SurvivorMove](../src/Uniform2754IncompleteD1SurvivorMove.lean),
+`strictParcelsEq` routes the mask once per move and fixed active survivor
+count. With 42 spare bits and at most 30 centers this accounts for all
+strict survivor indices, leaving the diagonal to the original fold.
+
+[D1ThinColumn](../src/Uniform2754IncompleteD1ThinColumn.lean) includes the
+diagonal in a packed binomial column.
+[D1ThinHorner](../src/Uniform2754IncompleteD1ThinHorner.lean) sums all such
+columns by Horner evaluation at `1 + 2^(n*w)`. Each step shifts the tail by
+one row and adds it to the unshifted tail and the current source row.
+For each lane and survivor index `j`, the resulting digit is
+`T[j] = ∑ i, choose i j * x[i]`.
+[D1ThinOld](../src/Uniform2754IncompleteD1ThinOld.lean) proves that
+`(c-j) T[j] - (j+1) T[j+1]` gives the transform with an extra factor
+`c-i` on each source supported on `i ≤ c`. This identity uses exact
+digits before any rounding.
+
+[D1ThinClip](../src/Uniform2754IncompleteD1ThinClip.lean) retains the first
+`r` rows at each Horner step. This gives the same digits below row `r` as
+the full transform. In particular, four rows suffice whenever only
+survivor counts zero through three contribute.
+
+[D1StripeMask](../src/Uniform2754IncompleteD1StripeMask.lean) repeats a
+selector for each copy of a count row.
+[D1StripeScale](../src/Uniform2754IncompleteD1StripeScale.lean) combines
+five such selectors to multiply each column by its own factor below 32.
+[D1StripePair](../src/Uniform2754IncompleteD1StripePair.lean) specializes
+this to the available old slots. Two applications, with the busy count
+incremented on the second, produce the falling factorial of order two.
+The two steps use ten spare bits in total.
+
+[D1StripeShift](../src/Uniform2754IncompleteD1StripeShift.lean) masks out
+source columns that would overflow before shifting by the number of
+fresh draws. [D1SlotNorm](../src/Uniform2754IncompleteD1SlotNorm.lean)
+shows that multiplying each mass at count `c` by `(q-c)!` absorbs the
+falling factorial of fresh draws into this shift.
+[D1SlotReset](../src/Uniform2754IncompleteD1SlotReset.lean) uses a
+reversed dot product to reset the count to the busy population `h`.
+On supported rows its result is the sum of the original masses
+multiplied by `(q-h)!`.
+
+[D1DrawWord](../src/Uniform2754IncompleteD1DrawWord.lean) first multiplies
+by the falling factorial of the old slots and then shifts the count for
+fresh draws. [D1DrawNorm](../src/Uniform2754IncompleteD1DrawNorm.lean)
+tracks the factorial normalization from source to destination, allowing a
+common denominator for rounded input.
+[D1DrawSingle](../src/Uniform2754IncompleteD1DrawSingle.lean) and
+[D1DrawPair](../src/Uniform2754IncompleteD1DrawPair.lean) recover the
+single and ordered pair totals in `activate` from this operation and the
+point rates under `uniformAt`. A draw past the population limit contributes
+zero.
+
+[D1ShiftMask](../src/Uniform2754IncompleteD1ShiftMask.lean) shifts a common
+selector to account for the busy slots and
+[D1FreshMask](../src/Uniform2754IncompleteD1FreshMask.lean) computes the
+fresh cutoff with one low-bit mask per row.
+[D1FastDraw](../src/Uniform2754IncompleteD1FastDraw.lean) proves that the
+resulting `fastDraw` agrees with `drawWord` for every positive field width.
+
+[D1CloseProbe](../src/Uniform2754IncompleteD1CloseProbe.lean) reduces
+the closing price to five cases. Skip and append depend only on the
+combined marks. Updating an old cohort of size one, two or three uses
+one further case for each size.
+[D1ProbeRow](../src/Uniform2754IncompleteD1ProbeRow.lean) gives the
+corresponding row identity and proves invariance under repartition for
+the first two prices. [D1ProbePay](../src/Uniform2754IncompleteD1ProbePay.lean)
+writes the entire closing step as a sum of these five prices, each times
+a payment that is independent of the supplied marks.
+
+[D1ProbeRoute](../src/Uniform2754IncompleteD1ProbeRoute.lean) sums the
+five prices over the mask routes of the previous step.
+[D1ProbeFloor](../src/Uniform2754IncompleteD1ProbeFloor.lean) and
+[D1ProbeFit](../src/Uniform2754IncompleteD1ProbeFit.lean) show that
+the active marks always fit the destination center count for these moves.
+[D1ProbeLayer](../src/Uniform2754IncompleteD1ProbeLayer.lean) then proves
+`probeLayer`, an exact identity for an open step followed by a close.
+The right side applies five price sums to the source row, so it does
+not require a table of intermediate mask masses.
+
+[D1BlockDigit](../src/Uniform2754IncompleteD1BlockDigit.lean) identifies a
+column of a packed row with its digit in the whole table.
+[D1BlockDot](../src/Uniform2754IncompleteD1BlockDot.lean) uses a reversed
+price vector to evaluate all columns by one product.
+[D1ShiftDot](../src/Uniform2754IncompleteD1ShiftDot.lean) instead extracts
+one packed row at a time and sums the scaled rows. It needs only a field
+bound and room for the sum of products in each column.
+
+[D1ProbeCount](../src/Uniform2754IncompleteD1ProbeCount.lean) counts the
+active subsets that retain exactly `h` marks.
+[D1ProbeUnion](../src/Uniform2754IncompleteD1ProbeUnion.lean) proves
+that every such subset makes the same contribution to each of the two
+union prices, provided an old check retains the full cohort.
+[D1ProbeSupport](../src/Uniform2754IncompleteD1ProbeSupport.lean) proves
+that those two prices alone suffice for closing states above three
+centers. Each other price has zero payment away from its own center
+count.
+
+[D1ProbeLimit](../src/Uniform2754IncompleteD1ProbeLimit.lean) bounds each
+price summed over routes by `2^56` for at most four active marks.
+[D1ProbeDot](../src/Uniform2754IncompleteD1ProbeDot.lean) uses this bound
+and the dictionary size to prove that 63 spare bits suffice to evaluate
+the prices for every packed column.
+[D1ProbePacked](../src/Uniform2754IncompleteD1ProbePacked.lean) proves
+`packedProbeLayer`, the two-date identity with these packed prices.
+
+[D1SparseShift](../src/Uniform2754IncompleteD1SparseShift.lean) skips
+prices for empty rows.
+[D1ProbeSparse](../src/Uniform2754IncompleteD1ProbeSparse.lean) uses
+the union formula where applicable and
+[D1ProbeSelect](../src/Uniform2754IncompleteD1ProbeSelect.lean) skips
+payments for mismatched center counts.
+[D1ProbeCore](../src/Uniform2754IncompleteD1ProbeCore.lean) keeps
+the numerical calculation separate from the payment proofs.
+[D1ProbeCoreEq](../src/Uniform2754IncompleteD1ProbeCoreEq.lean) verifies
+that `fastProbe` returns the same packed word as `probeDot`.
+
+[D1SlotSeed](../src/Uniform2754IncompleteD1SlotSeed.lean) packs the
+four-date output by count after factorial normalization.
+[D1SlotStart](../src/Uniform2754IncompleteD1SlotStart.lean) identifies its
+evaluation with `jumpMatrix`.
+[D1SeedLoads](../src/Uniform2754IncompleteD1SeedLoads.lean) checks that all
+25 required width and load combinations fit in 448 bits per field.
+[D1SeedPlan](../src/Uniform2754IncompleteD1SeedPlan.lean) verifies that
+this list covers the anchor plan and proves the starting bound
+`plannedStart` for dates 4 through 27.
+
+[D1SeedShift](../src/Uniform2754IncompleteD1SeedShift.lean) scales the
+packed seed rows to a common thinning denominator of `2^28`.
+[D1SeedThin](../src/Uniform2754IncompleteD1SeedThin.lean) applies the
+all-center transform to positive centers, and
+[D1SeedSplit](../src/Uniform2754IncompleteD1SeedSplit.lean) separates
+full survival for cohorts of size at most three.
+[D1SeedIdle](../src/Uniform2754IncompleteD1SeedIdle.lean) and
+[D1SeedIdleSum](../src/Uniform2754IncompleteD1SeedIdleSum.lean) recover
+the exact idle term at date four for rows ending at dates 5 through 7.
+
+[D1SeedPair](../src/Uniform2754IncompleteD1SeedPair.lean) shifts the
+seed rows by two counts and weights them by the pair rate.
+[D1SeedWait](../src/Uniform2754IncompleteD1SeedWait.lean) verifies the
+corresponding payment with its new factorial scale.
+[D1SeedAdvance](../src/Uniform2754IncompleteD1SeedAdvance.lean) combines
+the pair and idle payments in `seedNext`.
+[D1SevenStart](../src/Uniform2754IncompleteD1SevenStart.lean) bounds the
+load-28 anchor at date seven by this packed calculation followed by
+the three remaining steps.
+
+[D1YoungMove](../src/Uniform2754IncompleteD1YoungMove.lean) lists
+moves independently of the consumed count at dates below eight.
+[D1YoungSlots](../src/Uniform2754IncompleteD1YoungSlots.lean) proves
+that old draws are disabled there.
+[D1YoungRaw](../src/Uniform2754IncompleteD1YoungRaw.lean) and
+[D1YoungActive](../src/Uniform2754IncompleteD1YoungActive.lean) restore
+the fresh-slot factors, including zero and one available slot.
+[D1YoungMode](../src/Uniform2754IncompleteD1YoungMode.lean) and
+[D1YoungPay](../src/Uniform2754IncompleteD1YoungPay.lean) recover the
+sum of rewards over all modes for any price and continuation.
+
+[D1YoungFactor](../src/Uniform2754IncompleteD1YoungFactor.lean) combines successive ordered draws into one falling factorial for the requested count. [D1YoungFit](../src/Uniform2754IncompleteD1YoungFit.lean) bounds the new center and the number of active marks, including partially marked centers. [D1YoungRoute](../src/Uniform2754IncompleteD1YoungRoute.lean) separates the count from the destination on dates five and six when the last date is seven. [D1YoungEnd](../src/Uniform2754IncompleteD1YoungEnd.lean) gives the terminal numerator with denominator 2^82 for centers up to 32. [D1YoungScalar](../src/Uniform2754IncompleteD1YoungScalar.lean) absorbs each preceding move into 132 further bits of denominator.
+
+[D1SevenKernel](../src/Uniform2754IncompleteD1SevenKernel.lean) calculates a numerator from the incoming marks and the additional count requested, independently of the starting count. [D1YoungReward](../src/Uniform2754IncompleteD1YoungReward.lean) proves the identity for one move and [D1YoungStep](../src/Uniform2754IncompleteD1YoungStep.lean) sums over the retained marks and anonymous survivors. [D1SevenTail](../src/Uniform2754IncompleteD1SevenTail.lean) proves that the three dates starting at five have value equal to this numerator times the ordered draw factor divided by 2^346 for the matching terminal class, and zero otherwise.
+
+[D1SevenLimit](../src/Uniform2754IncompleteD1SevenLimit.lean) proves that at most four further lanes can be drawn. [D1SevenBook](../src/Uniform2754IncompleteD1SevenBook.lean) specifies five coefficients per center for the idle and waiting states and a further five for marked centers of size at most three. [D1SevenRatio](../src/Uniform2754IncompleteD1SevenRatio.lean) cancels the ordered draw factor against the incoming factorial, leaving a single factorial for the requested final count.
+
+[D1SevenRead](../src/Uniform2754IncompleteD1SevenRead.lean) and [D1SevenWait](../src/Uniform2754IncompleteD1SevenWait.lean) convert idle and pending seed payments to table entries. [D1SevenCollect](../src/Uniform2754IncompleteD1SevenCollect.lean) brings the sums to the common denominator 2^470 times the remaining factorial and 28! at load 28. [D1SevenAnchor](../src/Uniform2754IncompleteD1SevenAnchor.lean) proves that a table satisfying `SevenReady` gives an upper price for every eligible final class at load 28 and date seven, with one ceiling after summation.
+
+[D1SevenCache](../src/Uniform2754IncompleteD1SevenCache.lean) tabulates the date-six continuation when the active list is empty and the retired list is empty or contains only the date-five mark. The other cases use the original step. [D1SevenRows](../src/Uniform2754IncompleteD1SevenRows.lean) proves `SevenReady` from the cache checks and five coefficients for each applicable mode at each center.
+
+#### Rebuilding the date-seven tables
+
+Generate the tables outside the source tree after generating the ordinary D1 inputs.
+
+```sh
+mkdir -p .build/d1-seven
+python3 -I -B tools/d1_seven.py .build/d1-seven all > .build/d1-seven/modules
+(cd .build/d1-seven && shasum -a 256 -c ../../docs/d1_seven.sha256)
+```
+
+The [generator](../tools/d1_seven.py) prints 28 module names in dependency order.
+Build them in that order with the output directory and the ordinary D1 object files
+on `LEAN_PATH`. Each width has 372 date-six cache entries and 310 date-five
+coefficients. The row proofs check both sets against the recurrence in Lean.
+The price checks cover all 29 counts and four heights. `SliceSeventhAnchor`
+proves `seventhPrices` and `SliceSeventhBounds` supplies `seventhPlan` and
+`seventhBounds`. The latter covers 75 moment words for loads four through
+28 under the single-height profile equality.
+
+[D1MiddleSeed](../src/Uniform2754IncompleteD1MiddleSeed.lean) proves that the date-four transition into a later block uses the same draws and retained marks as the date-seven seed calculation, with flags cleared in the continuation. [D1MiddleStart](../src/Uniform2754IncompleteD1MiddleStart.lean) applies the resulting bound to final dates eight through thirteen for the checked loads.
+
+[D1MiddleCore](../src/Uniform2754IncompleteD1MiddleCore.lean) carries flags between dates and applies the rank price at a block boundary. [D1MiddleScalar](../src/Uniform2754IncompleteD1MiddleScalar.lean) accounts for an extra 48 bits in the denominator. [D1MiddleReward](../src/Uniform2754IncompleteD1MiddleReward.lean) and [D1MiddleFold](../src/Uniform2754IncompleteD1MiddleFold.lean) verify the resulting integer recurrence through date seven for centers up to 34, away from the reset and final dates.
+
+[D1EighthCore](../src/Uniform2754IncompleteD1EighthCore.lean) represents terminal classes with at most three occupied levels. [D1EighthEnd](../src/Uniform2754IncompleteD1EighthEnd.lean) proves the terminal numerator for centers up to 34. [D1EighthTail](../src/Uniform2754IncompleteD1EighthTail.lean) combines dates five through eight, giving a common denominator of 2^624 and the ordered draw factor.
+
+[D1ClassLanes](../src/Uniform2754IncompleteD1ClassLanes.lean), [D1ClassShift](../src/Uniform2754IncompleteD1ClassShift.lean) and [D1ClassUnit](../src/Uniform2754IncompleteD1ClassUnit.lean) recover a count and height from packed fields. The same calculation with field width zero adds all contributions into a single mass. If this mass fits in one field, addition and multiplication preserve every field. [D1MiddlePack](../src/Uniform2754IncompleteD1MiddlePack.lean) and [D1LaneFold](../src/Uniform2754IncompleteD1LaneFold.lean) lift the identity over moves, retained marks and anonymous survivors. [D1EighthPack](../src/Uniform2754IncompleteD1EighthPack.lean) applies it to the date-eight continuation.
+
+[D1LaneStore](../src/Uniform2754IncompleteD1LaneStore.lean) checks each stored word and its total mass. A lookup compares the requested state with the full stored state and falls back to the recurrence on a miss. [D1LaneRanges](../src/Uniform2754IncompleteD1LaneRanges.lean) joins adjacent batches of checks. [D1EighthStore](../src/Uniform2754IncompleteD1EighthStore.lean) proves that the three successive tables recover the date-eight continuation.
+
+[D1EighthFast](../src/Uniform2754IncompleteD1EighthFast.lean) reduces the terminal price for an empty mark list to five cases. [D1EighthRates](../src/Uniform2754IncompleteD1EighthRates.lean) shares the date-seven price across moves with the same check. The two reductions preserve `laneSeven`.
+
+### Checking D1 in isolation
+
+[The bundle generator](../tools/d1_bundle.py) combines the 498 D1 modules in
+the Lake list with 119 regenerated modules. It checks the three input manifests
+and emits 49 flat Lean files in dependency order. Use a fresh directory outside
+`src/`. From the repository root run
+
+```sh
+out=$(mktemp -d)
+python3 -I -B tools/d1_bundle.py "$out" > "$out/modules"
+manifest="$PWD/docs/d1_bundle.sha256"
+(cd "$out/src" && shasum -a 256 -c "$manifest")
+python3 -I -B "$out/tools/buildable.py" --check-globs
+```
+
+Keep the external project dependencies on `LEAN_PATH`. Put the output directory
+for the new oleans first and compile the names in `$out/modules` in file order
+with `-R "$out/src"`. Use the bundles in place of the original D1 modules for
+this check. Both sets define the same declarations. Each embedded source starts
+with its original module name in a comment and has a separate Lean section.
+The staging directory has its own Lake globs. Only the generator and the
+[output manifest](d1_bundle.sha256) need to be kept in Git for this step.
 
 ### Exact residue counts for the area bonus
 

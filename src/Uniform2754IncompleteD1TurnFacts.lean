@@ -23,7 +23,7 @@ theorem queuedAt (x : Ticket) (tr : Trace n j) (t : ℕ) :
     | some a => cases a <;> simp [waitingAt,queued,paired,h]
 
 def turnMarks (e : Frame.Exposure k t u) (z : TurnCase n) :=
-  partitionMarks e.mask (z.kept ∩ e.marked.toFinset) e.marked
+  Prefix.partitionMarks e.mask (z.kept ∩ e.marked.toFinset) e.marked
 
 theorem turnCount (e : Frame.Exposure k t u) (z : TurnCase n) :
     z.kept.card = (z.kept \ e.marked.toFinset).card + (turnMarks e z).active.length := by

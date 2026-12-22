@@ -9,7 +9,7 @@ set_option maxHeartbeats 3000000
 namespace Prefix
 namespace LoadFamily
 
-open _root_.Uniform2754.SideEval.Wide (digit guard)
+open _root_.Uniform2754.SideEval.Wide (digit)
 open _root_.Uniform2754.D1.Fresh (Scatter)
 set_option Elab.async false
 
@@ -23,7 +23,7 @@ theorem bankOpen {r : Row} {t : ℕ} (op : closing r t = false)
     (p : Price) (f : State → ℚ) (s : State) (a h : ℕ) (v : Move)
     (ha : a ≤ activeLimit (t%4)) (le : a ≤ s.center) (keep : h ≤ a)
     (all : v.check = .old → h = a) {w x b : ℕ} (hw : 0 < w) (hb : b ≤ w)
-    (src : guard w (maskDict (t%4) a).length b x = true)
+    (src : _root_.Uniform2754.SideEval.Wide.guard w (maskDict (t%4) a).length b x = true)
     (cap : let e := openCell (t%4) a (routeNumber a s.center h v.check)
            Scatter.weightSum e.shifts.length e.selector * 2^b < 2^w) :
     let i := routeNumber a s.center h v.check
