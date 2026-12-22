@@ -11126,6 +11126,7 @@ globs = [
   "Uniform2754LightScreenProject",
   "Uniform2754LightScreenRefresh",
   "Uniform2754LightScreenRemaining",
+  "Uniform2754LightScreenRenew",
   "Uniform2754LightScreenRetry",
   "Uniform2754LightScreenRoot",
   "Uniform2754LightScreenSigned",
