@@ -67,6 +67,7 @@ theorem scanSlice_eq (q scale k x y : Nat) (p : Nat → Nat → Nat) (h : Bool)
       scanPeak skip (fun z => Uniform2754.LightPriceDigits.liveScale q scale k x y z p h)
         v (q-k-x-y+1) := by
   unfold scanSlice
+  dsimp only
   rw [scanPowers_eq] <;> rfl
 
 #print axioms scanPeak_eq
