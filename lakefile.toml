@@ -9287,6 +9287,8 @@ globs = [
   "Uniform2754OrderedGapRead",
   "Uniform2754OrderedGapRemainder",
   "Uniform2754OrderedGapReserve",
+  "Uniform2754OrderedGapRoute",
+  "Uniform2754OrderedGapRoutePool",
   "Uniform2754OrderedGapRouteWords",
   "Uniform2754OrderedGapScatter",
   "Uniform2754OrderedGapShortLite",
