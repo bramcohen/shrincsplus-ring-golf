@@ -9157,6 +9157,7 @@ globs = [
   "Uniform2754LightTriangleCore",
   "Uniform2754LightVDenPos",
   "Uniform2754LightWalkFees",
+  "Uniform2754LightWindowCheck",
   "Uniform2754Limited",
   "Uniform2754Load15A",
   "Uniform2754Load15Defs",
