@@ -11,7 +11,6 @@ open PhysicalSum.ChainRim.Duty.LatePair.Joint
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
 open Reuse WideFinal
-open _root_.Uniform2754.LightCost (sumTo)
 noncomputable section
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 32000
@@ -19,9 +18,9 @@ set_option maxRecDepth 32000
 namespace FeeArrays
 
 def pascal (B : ℕ → ℕ → ℕ) (c n k j : ℕ) :=
-  sumTo (fun a =>
+  _root_.Uniform2754.LightCost.sumTo (fun a =>
     let first := k.choose a * 2048^(k-a) * 8^a
-    sumTo (fun b => first * ((n-k).choose b * 2048^(n-k-b)) * B c (j+a+b))
+    _root_.Uniform2754.LightCost.sumTo (fun b => first * ((n-k).choose b * 2048^(n-k-b)) * B c (j+a+b))
       (n-k+1)) (k+1)
 
 def ofBare (rank : ℕ → ℕ → ℕ) (group : ℕ → ℕ → ℕ → ℕ) (B : ℕ → ℕ → ℕ) : FeeArrays :=
