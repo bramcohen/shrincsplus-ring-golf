@@ -9766,6 +9766,7 @@ globs = [
   "Uniform2754LightGroupFees",
   "Uniform2754LightGroupKeys",
   "Uniform2754LightGroupMenu",
+  "Uniform2754LightGroupSide",
   "Uniform2754LightGroupSources",
   "Uniform2754LightInteriorRecord",
   "Uniform2754LightJoinedSplit",
