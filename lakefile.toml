@@ -10337,6 +10337,7 @@ globs = [
   "Uniform2754LightTriEncode",
   "Uniform2754LightTriIndex",
   "Uniform2754LightTriangleCore",
+  "Uniform2754LightTripleOrdered",
   "Uniform2754LightTriplePrice",
   "Uniform2754LightUnpackedDeck",
   "Uniform2754LightUnpackedInterior",
