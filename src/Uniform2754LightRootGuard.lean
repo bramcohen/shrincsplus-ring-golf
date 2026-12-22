@@ -40,13 +40,13 @@ theorem rootTest_test (s : Setup) (h : rootTest s = true) : s.test 0 = true := b
     subst hG0
     unfold rootTest at h
     exact List.all_eq_true.mp (List.all_eq_true.mp (List.all_eq_true.mp h l hl) i hi) F hF
-  · apply Bool.and_eq_true.mpr
+  · rw [Bool.and_eq_true]
     constructor
     · rw [e, Flow.foldAge_start_zero digit s.u s.q s.early s.late _ _ 1 l i g F G (Or.inl g0)]
       apply decide_eq_true
       unfold large
       exact Nat.pow_pos (by decide)
-    · apply Bool.or_eq_true.mpr
+    · rw [Bool.or_eq_true]
       right
       apply Flow.enough_sample_bounded
       intro l' g' G' _ hg0 _ _ _
