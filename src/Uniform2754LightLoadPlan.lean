@@ -19,18 +19,18 @@ open _root_.Uniform2754.LightCost
 
 theorem BudgetBlock.of_cells (lo n : ℕ) (cap : ℕ → ℕ)
     (cells : ∀ j < n, BudgetBlock (lo+j) (lo+j+1) (cap (lo+j+1))) :
-    BudgetBlock lo (lo+n) (sumTo (fun j => cap (lo+j+1)) n) := by
+    BudgetBlock lo (lo+n) (_root_.Uniform2754.LightCost.sumTo (fun j => cap (lo+j+1)) n) := by
   induction n with
   | zero =>
-    refine ⟨fun _ => 0, by simp [sumTo], ?_⟩
+    refine ⟨fun _ => 0, by simp [_root_.Uniform2754.LightCost.sumTo], ?_⟩
     intro t low high
     omega
   | succ n ih =>
-    rw [sumTo, Nat.add_succ]
+    rw [_root_.Uniform2754.LightCost.sumTo, Nat.add_succ]
     exact (ih (fun j hj => cells j (by omega))).join (cells n (by omega))
 
 def loadPlanCheck (cap : ℕ → ℕ) :=
-  decide (cap 3 + sumTo (fun j => cap (3+j+1)) 25 ≤ 117578906000)
+  decide (cap 3 + _root_.Uniform2754.LightCost.sumTo (fun j => cap (3+j+1)) 25 ≤ 117578906000)
 
 theorem terminal_of_load_plan (cap : ℕ → ℕ) (three : LocalBudget 2 (cap 3))
     (later : ∀ t : Fin 28, 3 ≤ t.val → BudgetBlock t.val (t.val+1) (cap (t.val+1)))
