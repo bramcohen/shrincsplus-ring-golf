@@ -9780,6 +9780,7 @@ globs = [
   "Uniform2754LightMaskedCheck",
   "Uniform2754LightMenuChain",
   "Uniform2754LightMenuFit",
+  "Uniform2754LightMenuLeast",
   "Uniform2754LightMenuPeak",
   "Uniform2754LightMirrorSlices",
   "Uniform2754LightMode",
