@@ -15,7 +15,7 @@ private theorem firstScale (r v : Nat) (f g : Nat → Nat)
     cases m with
     | zero => simp [sumTo, start]
     | succ j =>
-      rw [sumTo, ih, rest j, sumTo g (j+1+1), Nat.mul_add]
+      rw [sumTo, ih, rest j, show sumTo g (j+1+1) = sumTo g (j+1) + g (j+1) by rfl, Nat.mul_add]
       simp only [Nat.succ_ne_zero, if_false, Nat.add_assoc]
 
 def initialDigit (q k x : Nat) (root : Nat → Nat) (r : Nat) (T : Counts)
