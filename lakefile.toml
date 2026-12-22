@@ -9879,6 +9879,7 @@ globs = [
   "Uniform2754LightTriangleCore",
   "Uniform2754LightUnpackedDeck",
   "Uniform2754LightUnpackedInterior",
+  "Uniform2754LightUnpackedTickets",
   "Uniform2754LightVDenPos",
   "Uniform2754LightWalkFees",
   "Uniform2754LightWindowCheck",
