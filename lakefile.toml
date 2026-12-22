@@ -10505,6 +10505,7 @@ globs = [
   "Uniform2754LightWeightPass",
   "Uniform2754LightWeightRoot",
   "Uniform2754LightWeightTile",
+  "Uniform2754LightWeightUpper",
   "Uniform2754LightWeightYTile",
   "Uniform2754LightWindowCheck",
   "Uniform2754LightWindowComplete",
