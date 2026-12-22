@@ -36,7 +36,7 @@ theorem tableFromPacked_eq (tag : Nat → Nat → Nat) (P : TailPacks)
       unpackFast P.hits.1 P.hits.2 n = (tableFromTags q i d tag).hits n) :
     tableFromPacked q i d tag P = tableFromTags q i d tag := by
   unfold tableFromPacked
-  rw [optRow_eq _ _ _ _ hs, optRow_eq _ _ _ _ he, optRow_eq _ _ _ _ hh]
+  simp only [optRow_eq _ _ _ _ hs, optRow_eq _ _ _ _ he, optRow_eq _ _ _ _ hh]
 
 def TailPacks.absent : TailPacks where
   slots := (0, 0)
