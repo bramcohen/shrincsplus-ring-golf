@@ -9801,6 +9801,7 @@ globs = [
   "Uniform2754LightMenuCache",
   "Uniform2754LightMenuChain",
   "Uniform2754LightMenuFit",
+  "Uniform2754LightMenuFuel",
   "Uniform2754LightMenuLeast",
   "Uniform2754LightMenuPeak",
   "Uniform2754LightMirrorSlices",
