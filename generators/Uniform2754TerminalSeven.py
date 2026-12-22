@@ -93,33 +93,51 @@ def batches(keys, command, indent=""):
     return (",\n" + indent).join(f"{command} {len(row)} {pack(row)}" for row in chunks)
 
 
-def combined(c, keys):
-    if c < 2:
-        out = imports("Frame", "HeadBank7", "Narrow")
-        method, bank = "fast", f"Rates7c{c}"
+def combined(c, keys, n=7):
+    if n == 8 and c == 1:
+        out = imports("Capsule", "Frame", "HeadBank8")
+    elif c < 2:
+        out = imports("Frame", f"HeadBank{n}", "Narrow")
+        method, bank = "fast", f"Rates{n}c{c}"
+    elif n == 8:
+        out = imports("Capsule", "Frame", "Lines8")
     else:
         out = imports("BankD7", "Brief", "Frame")
         method, bank = "view", "ThirdBank7"
     for b in (8, 9, 10):
         date = 4*b + c
-        ns = MEMO + f".FramesQ7T{date+1}BP"
+        ns = MEMO + f".FramesQ{n}T{date+1}BP"
         fine, pool = keys[str(b)]
         args = f"{date} {b} {c}"
         out += f"namespace {ns}\nopen {ORDERED}\n" + OPTIONS
-        out += f"""def S := Brief.{method} {args} 16 7 (cache {c} {bank}.rows)
-theorem checked (u : ℕ) : S = Census.readySheet {args} u 7 := by
-  rw [S,Brief.{method}Eq {args} 16 7 (by decide) (cacheEq {c} {bank}.rows),widthEq {args} 16 u 7 (by decide)]
-def keptBatches : List (Frame (fineCheck S)) := [
+        if n == 8 and c == 1:
+            out += f"""def frozen := freezeCaps 8 {date}
+def S := Contract.early frozen {b} 1 16 (cache 1 Rates8c1.rows)
+theorem checked (u : ℕ) : S = Census.readySheet {args} u 8 := by
+  rw [S,Contract.earlyEq frozen {b} 1 16 (by decide) (cacheEq 1 Rates8c1.rows),widthEq {args} 16 u 8 (by decide)]
+"""
+        elif n == 8 and c == 2:
+            out += f"""def frozen := freezeCaps 8 {date}
+def S := Contract.late frozen {b} 2 16 Lines8.X Lines8.table
+theorem checked (u : ℕ) : S = Census.readySheet {args} u 8 := by
+  rw [S,Contract.lateEq frozen {b} 2 16 (by decide) Lines8.ok Lines8.tableOK,widthEq {args} 16 u 8 (by decide)]
+"""
+        else:
+            out += f"""def S := Brief.{method} {args} 16 {n} (cache {c} {bank}.rows)
+theorem checked (u : ℕ) : S = Census.readySheet {args} u {n} := by
+  rw [S,Brief.{method}Eq {args} 16 {n} (by decide) (cacheEq {c} {bank}.rows),widthEq {args} 16 u {n} (by decide)]
+"""
+        out += f"""def keptBatches : List (Frame (fineCheck S)) := [
 {batches(fine, "lastFine S")}]
 def kept := concat keptBatches
-theorem keptEq (u : ℕ) : ∀ x ∈ kept, (Census.readySheet {args} u 7).kept x.1 x.2.1=x.2.2 := by
+theorem keptEq (u : ℕ) : ∀ x ∈ kept, (Census.readySheet {args} u {n}).kept x.1 x.2.1=x.2.2 := by
   rw [←checked]
   exact concatOK keptBatches
 #print axioms keptEq
 def otherBatches : List (Frame (poolCheck S)) := [
 {batches(pool, "lastPool S")}]
 def other := concat otherBatches
-theorem otherEq (u : ℕ) : ∀ x ∈ other, (Census.readySheet {args} u 7).other x.1 x.2.1 x.2.2.1=x.2.2.2 := by
+theorem otherEq (u : ℕ) : ∀ x ∈ other, (Census.readySheet {args} u {n}).other x.1 x.2.1 x.2.2.1=x.2.2.2 := by
   rw [←checked]
   exact concatOK otherBatches
 #print axioms otherEq
@@ -129,14 +147,16 @@ end {ns}
     return out
 
 
-def columns(b, keys):
+def columns(b, keys, n=7):
     date = b*4 + 3
-    ns = MEMO + f".Portable.Q7P{date}"
+    ns = MEMO + f".Portable.Q{n}P{date}"
     fine, pool = keys[str(b)]
-    # The paged fourth-date lookup groups equal x and y+z before k.
+    # The paged fourth-date lookup groups by x and tag activity before y+z and k.
     def grouped(key):
         k, x, y, z = ((key >> shift) & 31 for shift in (1, 6, 11, 16))
-        return x, y + z, k, key
+        tag = key >> 21
+        active = int(tag // 3 % 3 > 0) + int(tag // 9 > 0)
+        return x, tag % 3 > 0, active, y + z, k, key % 2, key
 
     fine = sorted(fine, key=grouped)
     return imports("PoolSeries", "Reverse", "Paged") + f"""namespace {ns}
@@ -149,12 +169,12 @@ set_option maxRecDepth 40000
 set_option exponentiation.threshold 20000000
 set_option Elab.async false
 open Contract
-def frozen := freezeCaps 7 {date}
-poolSeries frozen memoPool 7 16
+def frozen := freezeCaps {n} {date}
+poolSeries frozen memoPool {n} 16
 def columns := saveReverse memoPool
-macro "fourthFine7x{b} " s:ident : term =>
+macro "fourthFine{n}x{b} " s:ident : term =>
   `(pagedFine $s 8 {len(fine)} {pack(fine)})
-macro "fourthPool7x{b} " s:ident : term =>
+macro "fourthPool{n}x{b} " s:ident : term =>
   `([{batches(pool, 'lastPool $s', '  ')}])
 #print axioms memoPool
 end
