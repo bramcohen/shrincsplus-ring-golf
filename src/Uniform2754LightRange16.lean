@@ -1,3 +1,4 @@
+import Uniform2754LightTrioTests20
 import Uniform2754LightTrioTests21
 import Uniform2754LightZeroRun22
 import Uniform2754LightZeroRun23
