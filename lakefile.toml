@@ -10302,6 +10302,7 @@ globs = [
   "Uniform2754LightMaskedCheck",
   "Uniform2754LightMatrixBank",
   "Uniform2754LightMatrixChecks",
+  "Uniform2754LightMatrixRead",
   "Uniform2754LightMenuAdvance",
   "Uniform2754LightMenuBill",
   "Uniform2754LightMenuCache",
