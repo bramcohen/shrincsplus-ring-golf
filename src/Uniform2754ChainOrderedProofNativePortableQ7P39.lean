@@ -1,0 +1,25 @@
+import Uniform2754ChainOrderedProofNativePaged
+import Uniform2754ChainOrderedProofNativeRolling
+import Uniform2754ChainOrderedProofNativePortableBank7
+import Uniform2754ChainOrderedProofNativePortableQ7P39Columns
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Memo.Portable.Q7P39
+open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
+open scoped Classical
+open Finset
+noncomputable section
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 40000
+set_option exponentiation.threshold 20000000
+set_option Elab.async false
+def S := Contract.late frozen 9 3 16 X Grade7.table
+theorem checked (u : ℕ) : S = Census.readySheet 39 9 3 u 7 := by
+  rw [S,Contract.lateEq frozen 9 3 16 (X:=X) (by decide) ok Grade7.tableOK,widthEq 39 9 3 16 u 7 (by decide)]
+def F : List (Frame (fineCheck S)) := fourthFine7x9 S
+def Gp : List (Frame (poolCheck S)) := fourthPool7x9 S
+def page := Sparse.fromRows (concat F) (concat Gp)
+theorem price (u : ℕ) : Sparse.Checks page (Census.readySheet 39 9 3 u 7) := by
+  rw [←checked]
+  exact Sparse.fromRowsOK _ _ (concatOK F) (concatOK Gp)
+#print axioms price
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Memo.Portable.Q7P39
