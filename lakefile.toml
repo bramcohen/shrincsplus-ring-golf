@@ -10631,6 +10631,7 @@ globs = [
   "Uniform2754LightRootRecord",
   "Uniform2754LightRootSample",
   "Uniform2754LightRootScan",
+  "Uniform2754LightRootSlotsFlag",
   "Uniform2754LightRootSmall20",
   "Uniform2754LightRootSmall21",
   "Uniform2754LightRootSmall2132",
