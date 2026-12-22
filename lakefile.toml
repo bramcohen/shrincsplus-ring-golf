@@ -10289,6 +10289,7 @@ globs = [
   "Uniform2754LightLaneBound",
   "Uniform2754LightLaneKernel",
   "Uniform2754LightLaneOps",
+  "Uniform2754LightLanePass",
   "Uniform2754LightLaneRound",
   "Uniform2754LightLaneShare",
   "Uniform2754LightLaneShift",
