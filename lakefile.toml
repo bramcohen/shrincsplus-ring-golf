@@ -10140,6 +10140,7 @@ globs = [
   "Uniform2754LightChainCongr",
   "Uniform2754LightChainStep",
   "Uniform2754LightChainTerminal",
+  "Uniform2754LightCheckedBlock",
   "Uniform2754LightCheckedSplit",
   "Uniform2754LightCheckpointInputs",
   "Uniform2754LightCoefficientBank",
