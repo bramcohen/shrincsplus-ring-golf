@@ -915,6 +915,17 @@ reversed dot product to reset the count to the busy population `h`.
 On supported rows its result is the sum of the original masses
 multiplied by `(q-h)!`.
 
+[D1DrawWord](../src/Uniform2754IncompleteD1DrawWord.lean) first multiplies
+by the falling factorial of the old slots and then shifts the count for
+fresh draws. [D1DrawNorm](../src/Uniform2754IncompleteD1DrawNorm.lean)
+tracks the factorial normalization from source to destination, allowing a
+common denominator for rounded input.
+[D1DrawSingle](../src/Uniform2754IncompleteD1DrawSingle.lean) and
+[D1DrawPair](../src/Uniform2754IncompleteD1DrawPair.lean) recover the
+single and ordered pair totals in `activate` from this operation and the
+point rates under `uniformAt`. A draw past the population limit contributes
+zero.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
