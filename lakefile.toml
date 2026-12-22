@@ -10547,6 +10547,7 @@ globs = [
   "Uniform2754LightShortProduct",
   "Uniform2754LightSideBank",
   "Uniform2754LightSixAmount",
+  "Uniform2754LightSixAmountBridge",
   "Uniform2754LightSixBudget",
   "Uniform2754LightSixCore",
   "Uniform2754LightSixRow",
