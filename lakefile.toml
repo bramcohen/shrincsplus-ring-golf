@@ -9838,6 +9838,7 @@ globs = [
   "Uniform2754LightTerminalThree",
   "Uniform2754LightTicketFees",
   "Uniform2754LightTicketPrefix",
+  "Uniform2754LightTicketPrice",
   "Uniform2754LightTicketRecords",
   "Uniform2754LightTopDiv",
   "Uniform2754LightTreeLookup",
