@@ -10954,6 +10954,7 @@ globs = [
   "Uniform2754LightTriIndex",
   "Uniform2754LightTriangleCore",
   "Uniform2754LightTrioTests20",
+  "Uniform2754LightTrioTests21",
   "Uniform2754LightTriplePrice",
   "Uniform2754LightTwoCaps",
   "Uniform2754LightTwoRootCaps",
