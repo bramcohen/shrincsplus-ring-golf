@@ -11499,6 +11499,7 @@ globs = [
   "Uniform2754LightThirdLayerTwoCol8",
   "Uniform2754LightThirdLayerTwoCol9",
   "Uniform2754LightThirdLow21",
+  "Uniform2754LightThirdLow32",
   "Uniform2754LightThirdMiddle20",
   "Uniform2754LightThirdNext20",
   "Uniform2754LightThirdOrigin20",
