@@ -10230,6 +10230,7 @@ globs = [
   "Uniform2754LightMenuPeak",
   "Uniform2754LightMirrorSlices",
   "Uniform2754LightMixedLoads",
+  "Uniform2754LightMixedSix",
   "Uniform2754LightMode",
   "Uniform2754LightModeBridge",
   "Uniform2754LightModeMatrix",
