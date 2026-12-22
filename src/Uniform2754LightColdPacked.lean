@@ -34,7 +34,7 @@ theorem pairSize_pos (M : ℕ) : 0 < pairSize M := by
   omega
 
 def pairProduct (M R : ℕ) (a p : ℕ → ℕ) :=
-  unpack R (encode R (pairSize M) a * encode R (pairSize M) (revPrice (pairSize M) p))
+  _root_.Alias29.Radix.unpack R (_root_.Alias29.Radix.encode R (pairSize M) a * _root_.Alias29.Radix.encode R (pairSize M) (revPrice (pairSize M) p))
     (pairSize M-1)
 
 theorem dotsUpper_le_packed (q : ℕ) (w : Window) (E L : ℕ) (U V : ℕ → ℕ → ℕ)
