@@ -49,24 +49,25 @@ def restoredMenu (p : Fin 3 → ℕ → Menu) (i : Fin 3) (m : ℕ) (row : ℕ �
 
 theorem foldedMenu_restore (p : Fin 3 → ℕ → Menu) (i : Fin 3) (m : ℕ) :
     foldedMenu p i m = restoredMenu p i m (foldedRow p i m) := by
-  funext g j
   have hm : ∃ T, foldedMenu p i m = FitMenu.restore ((three p).base i (1+m)) T := by
     cases m with
     | zero => exact ⟨_, rfl⟩
     | succ n => exact ⟨_, rfl⟩
   obtain ⟨T, hT⟩ := hm
-  rw [hT]
-  unfold restoredMenu FitMenu.restore
+  funext g j
   by_cases hj : j < 4
-  · simp only [if_pos hj]
-  · rw [if_neg hj, if_neg hj]
-    by_cases hg : g < 6 ∧ j < 68
-    · rw [if_pos hg, if_pos hg]
-      have := congrFun (congrFun hT g) (4 + (j-4))
-      simp only [foldedRow, foldedTags_menu, hT, FitMenu.restore]
-      rw [show (64*g+(j-4))/64 = g by omega, show (64*g+(j-4))%64 = j-4 by omega,
-        if_neg (by omega), if_pos ⟨hg.1, by omega⟩, show 4 + (j-4) - 4 = j-4 by omega]
-    · rw [if_neg hg, if_neg hg]
+  · rw [hT]
+    simp only [restoredMenu, FitMenu.restore, if_pos hj]
+  · by_cases hg : g < 6 ∧ j < 68
+    · have e : foldedRow p i m (64*g+(j-4)) = foldedMenu p i m g j := by
+        show foldedTags p i m ((64*g+(j-4))/64) ((64*g+(j-4))%64) = _
+        rw [show (64*g+(j-4))/64 = g by omega, show (64*g+(j-4))%64 = j-4 by omega,
+          foldedTags_menu, show 4+(j-4) = j by omega]
+      have r : restoredMenu p i m (foldedRow p i m) g j = foldedRow p i m (64*g+(j-4)) := by
+        simp only [restoredMenu, FitMenu.restore, if_neg hj, if_pos hg]
+      rw [r, e]
+    · rw [hT]
+      simp only [restoredMenu, FitMenu.restore, if_neg hj, if_neg hg]
 
 /-- The cached menu of stage `m`: the tag row read through `optRow`, restored over the base columns. -/
 def cachedMenu (p : Fin 3 → ℕ → Menu) (cache : Fin 3 → ℕ → ℕ × ℕ) (i : Fin 3) (m : ℕ) : Menu :=
@@ -84,10 +85,10 @@ theorem cachedMenu_eq (p : Fin 3 → ℕ → Menu) (cache : Fin 3 → ℕ → �
   induction m with
   | zero =>
     unfold cachedMenu
-    rw [optRow_eq _ _ _ _ ((ok i).1), ← foldedMenu_restore]
+    rw [optRow_eq (cache i 0).1 (cache i 0).2 384 (foldedRow p i 0) ((ok i).1), ← foldedMenu_restore]
   | succ m ih =>
     unfold cachedMenu
-    rw [optRow_eq _ _ _ _ (fun hw n hn => by
+    rw [optRow_eq (cache i (m+1)).1 (cache i (m+1)).2 384 (foldedRow p i (m+1)) (fun hw n hn => by
       rw [(ok i).2 m hw n hn, ih]
       simp only [foldedRow, foldedTags_menu, foldedMenu_succ]), ← foldedMenu_restore]
 
