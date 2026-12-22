@@ -10192,6 +10192,7 @@ globs = [
   "Uniform2754LightClipCheck",
   "Uniform2754LightClipFlight",
   "Uniform2754LightClipSweep",
+  "Uniform2754LightClippedRows",
   "Uniform2754LightClippedSum",
   "Uniform2754LightClosedPacked",
   "Uniform2754LightCoefficientBank",
