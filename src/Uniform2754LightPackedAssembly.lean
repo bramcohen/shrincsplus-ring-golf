@@ -68,6 +68,9 @@ Map of the open obligations (field: where it is proved, if anywhere). Entries ma
               flight, depth, base, room). It carries the premise now : Current (ChainRimWarmIdle), which is false
               as an equality at released 7 0 1 false with flag true (endUnits 8 against Warm.units 4); the warm
               owner decides the fix, so every PackedPlan built this way is conditional on it until then.
+              Flight premise (loads 19 and later): LightFlight (nine late loads, three widths, from W7 allStages) and
+              LightStreamFlight (instantiation at q19..q28; with the W7 stream overlay, take late.cuts and
+              late.flight). Row caps instead of the pooled ceiling: LightPlanRows BankLoad.PackedPlan.ofRows.
               Alternative closing route for retained: LightBankFinal Physical.bank_route_batchedFit takes any certified
               mirror-bank family per load with per-load caps (BankLoad.retained_of_bank_caps, LightMixedLoads), which is
               the interface for the equality-based mirrors.
