@@ -149,3 +149,13 @@ upper bounds of 3,593 and 12,932 templates respectively. Charging the
 remaining conditional probability at one suffices for the two ticks
 in each of these cells. `Start.HighLoad.reduce` leaves 27,038 cells
 after these and the geometric exclusions.
+
+## Earlier ticket histories
+
+`Pivot.historySum` covers earlier predicates that are invariant under
+replacement of future direction bits (`HighSource.Exposed`). Neither
+an initial site nor positive conditioning mass is required. The owner
+predicate includes every mark for the key. `seenExposure` proves that
+these conditions are exposed by the last marked visit. The target
+history must already be exposed at j+1. The sum treats one prescribed
+vector of offsets per active set.
