@@ -109,3 +109,155 @@ theorem quick_advance {s : Setup} {n : Nat} {w : Occupancy} {debt : Nat → Nat}
 
 #print axioms quick_advance
 end WarmCore.Intake.Light.Stream
+
+namespace WarmCore.Intake.Light.Bulk
+open Token
+open _root_.WarmCore.Intake.Light.Stream
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 12000
+set_option exponentiation.threshold 65536
+
+/-- Initially only g = 0 is live. The i bound applies after the first
+transition and the g bound after the second. -/
+def stopI (n d : Nat) := if n = 0 then d else min d 9
+def stopG (n d : Nat) := if n = 0 then 0 else if n = 1 then d else min d 9
+
+def scanGood (n q late : Nat) (r : Bank) :=
+  decide (q ≤ 28 ∧ late ≤ high) &&
+    (List.range (min q 9+1)).all fun l =>
+    (List.range (stopI n (q-l)+1)).all fun i =>
+    (List.range (stopG n (q-l-i)+1)).all fun g =>
+    (List.range (min i 1+1)).all fun F =>
+    (List.range (min g 1+1)).all fun G => bounded l (r l i g F G)
+
+def scanWords (n q : Nat) (r : Bank) (a : Nat → Nat → Nat) (l : Nat) :=
+  Flow.atNat l fun l =>
+    accumulate (fun i => accumulate (fun g => accumulate (fun F =>
+      accumulate (fun G => a l (r l i g F G)) (min g 1+1))
+      (min i 1+1)) (stopG n (q-l-i)+1)) (stopI n (q-l)+1)
+
+def scanKeep (n q late : Nat) (r : Bank) (k : Nat) :=
+  accumulate (fun i =>
+    if k+i ≤ 9 then
+      let x := scanWords n q r (fun l => keep l late) (k+i)
+      digitAt x k + if i=0 then 0 else digitAt x (k+i+1+k)
+    else 0) (q-k+1)
+
+def scanFull (n q : Nat) (r : Bank) (k : Nat) :=
+  accumulate (fun i =>
+    if k+i ≤ 9 then
+      let x := scanWords n q r (fun _ x => x) (k+i)
+      digitAt x k + digitAt x (k+i+1+k)
+    else 0) (q-k+1)
+
+def scanGross (n q late : Nat) (r : Bank) (fine closed : List Nat) :=
+  scanGood n q late r &&
+    decide ((List.range (q+1)).map (scanKeep n q late r) = fine) &&
+    decide ((List.range (q+1)).map (fun k => scanFull n q r k - scanKeep n q late r k) = closed)
+
+def Zeros (n q : Nat) (r : Bank) :=
+  ∀ l i g F G, l ≤ 9 → l+i+g ≤ q → F ≤ min i 1 → G ≤ min g 1 →
+    gone n i g = true → r l i g F G = 0
+
+/-- Inactive entries were already checked against zero by the rank proof. -/
+theorem zeros {s : Setup} {n : Nat} {w : Occupancy} {r old : Bank}
+    (ok : (List.range (s.q+1)).all (quickPart s n w r old) = true) :
+    Zeros n s.q r := by
+  intro l i g F G hl hq hF hG h
+  simp only [quickPart,List.all_eq_true,List.mem_range] at ok
+  have t := ok (l+g) (by omega) i (by omega) F (by omega) l (by omega) G (by omega)
+  rw [Nat.add_sub_cancel_left] at t
+  simpa [quick,h,cell,show ¬9<l by omega] using t
+
+theorem offI (n d i g : Nat) (hi : stopI n d < i) (hd : i ≤ d) : gone n i g = true := by
+  unfold stopI at hi
+  unfold gone
+  split at hi <;> split <;> simp <;> omega
+
+theorem offG (n d i g : Nat) (hg : stopG n d < g) (hd : g ≤ d) : gone n i g = true := by
+  unfold stopG at hg
+  unfold gone
+  split
+  next e => simp [e] at hg ⊢; omega
+  next e =>
+    rw [if_neg e] at hg
+    simp
+    split at hg <;> omega
+
+theorem scan_good {n q late : Nat} {r : Bank} (z : Zeros n q r)
+    (ok : scanGood n q late r = true) : good q late r = true := by
+  simp only [scanGood,good,validLayer,Bool.and_eq_true,List.all_eq_true,List.mem_range] at ok ⊢
+  refine ⟨ok.1,?_⟩
+  intro l hl i hi g hg F hF G hG
+  by_cases h : i ≤ stopI n (q-l) ∧ g ≤ stopG n (q-l-i)
+  · exact ok.2 l hl i (by omega) g (by omega) F hF G hG
+  have bad : gone n i g = true := by
+    by_cases a : i ≤ stopI n (q-l)
+    · exact offG n (q-l-i) i g (by omega) (by omega)
+    exact offI n (q-l) i g (by omega) (by omega)
+  rw [z l i g F G (by omega) (by omega) (by omega) (by omega) bad]
+  simp [bounded]
+
+theorem acc_empty (f : Nat → Nat) (n : Nat) (h : ∀ i, i < n → f i = 0) :
+    accumulate f n = 0 := by
+  exact (acc_congr f (fun _ => 0) n h).trans (accZero _ n (fun _ => rfl))
+
+theorem scan_words (n q : Nat) (r : Bank) (a : Nat → Nat → Nat) (l : Nat)
+    (hl : l ≤ 9) (hq : l ≤ q) (z : Zeros n q r) (zero : a l 0 = 0) :
+    scanWords n q r a l = words q r a l := by
+  simp only [scanWords,words,Flow.atNat_eq,layer]
+  have left : stopI n (q-l) ≤ q-l := by unfold stopI; split <;> omega
+  have right (d : Nat) : stopG n d ≤ d := by
+    unfold stopG
+    split
+    · omega
+    split <;> omega
+  symm
+  refine Eq.trans (acc_cut _ _ (stopI n (q-l)+1) (by omega) ?_).symm ?_
+  · intro i hi hi'
+    have h := offI n (q-l) i
+    apply acc_empty; intro g hg
+    have bad := h g (by omega) (by omega)
+    apply acc_empty; intro F hF
+    apply acc_empty; intro G hG
+    rw [z l i g F G hl (by omega) (by omega) (by omega) bad,zero]
+  apply acc_congr; intro i hi
+  symm
+  apply acc_cut
+  · exact Nat.succ_le_succ (right _)
+  intro g hg hg'
+  have bad := offG n (q-l-i) i g (by omega) (by omega)
+  apply acc_empty; intro F hF
+  apply acc_empty; intro G hG
+  rw [z l i g F G hl (by omega) (by omega) (by omega) bad,zero]
+
+/-- Reuse the checked zero region for the fee bound and both totals. -/
+theorem scan_ok {n q late : Nat} {r : Bank} {fine closed : List Nat}
+    (z : Zeros n q r) (ok : scanGross n q late r fine closed = true) :
+    compareGross q late r fine closed = true := by
+  have t (k : Nat) (hk : k ∈ List.range (q+1)) :
+      kept q late r k = scanKeep n q late r k ∧ full q r k = scanFull n q r k := by
+    rw [List.mem_range] at hk
+    constructor
+    · unfold kept scanKeep
+      apply acc_congr; intro i hi
+      by_cases h : k+i ≤ 9
+      · rw [if_pos h,scan_words n q r _ _ h (by omega) z (by simp [keep])]
+        cases i <;> simp [keptArm,h,position] <;> omega
+      simp [keptArm,h]
+    unfold full scanFull
+    apply acc_congr; intro i hi
+    by_cases h : k+i ≤ 9
+    · rw [if_pos h,scan_words n q r _ _ h (by omega) z rfl]
+      simp [fullArm,h,position]
+    simp [fullArm,h]
+  simp only [scanGross,compareGross,Bool.and_eq_true,decide_eq_true_eq] at ok ⊢
+  refine ⟨⟨scan_good z ok.1.1,?_⟩,?_⟩
+  · rw [←ok.1.2]
+    exact List.map_congr_left (fun k hk => (t k hk).1)
+  rw [←ok.2]
+  apply List.map_congr_left; intro k hk
+  rw [(t k hk).1,(t k hk).2]
+
+#print axioms scan_ok
+end WarmCore.Intake.Light.Bulk

@@ -80,6 +80,9 @@ used for the remaining terms.
 
 Each stage sums the two arms of the clipped fee words to
 verify gross amounts directly on the checked portion of the cache.
+The rank checks already certify that the inactive entries are zero,
+so the gross sums omit them. At stage zero only g = 0 can contribute.
+Later stages require i ≤ 9, and from stage two they also require g ≤ 9.
 It then checks all debt entries against the two packed projections.
 One StreamsQ module per load checks all six stages at each of the three
 widths and exports the original state and debt equalities in separate

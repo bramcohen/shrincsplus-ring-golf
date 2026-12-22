@@ -183,6 +183,7 @@ def d{n+1} := cache bill{n} s.q wild{n+1}
             f"""theorem rows{n} : (List.range (s.q+1)).all (quickPart s {n} w{n} cached{n} {old}) = true := {proof}
 theorem grossAt{n} : Bulk.compareGross s.q s.late r{n} kept{n+1} low{n} = true := by
   apply Bulk.patch_gross
+  apply Bulk.scan_ok (Bulk.zeros rows{n})
   decide +kernel
 theorem fineAt{n+1} : (List.range (s.q+1)).map (gross (eligible w{n+1}) s.q) = kept{n+1} :=
   (Bulk.gross_ok grossAt{n}).1
