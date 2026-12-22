@@ -37,7 +37,7 @@ theorem terminal_of_end_rows (base : Fin 28 → Fin 3 → ℕ → Menu)
     (later : ∀ t : Fin 28, ∀ lo : 3 ≤ t.val, ∀ b < 8, ∀ i, fitsRow pairedPacked (t.val+1)
       (endPayload base cuts P rows E t lo) b i (limits t b i) = true)
     (loads : ∀ t : Fin 28, 2 ≤ t.val →
-      total (t.val+1) (limits t) ≤ caps (t.val+1) * 10^6)
+      _root_.Uniform2754.LightRowPlan.total (t.val+1) (limits t) ≤ caps (t.val+1) * 10^6)
     (room : receiptCheck caps = true) :
     ∃ c : Fin 28 → ℕ,
       dutyPrice (naturalDeck gridUnit) ≤ ((∑ t, c t : ℕ) : ℚ) / 10^9 ∧
