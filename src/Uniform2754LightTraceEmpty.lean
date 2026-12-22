@@ -12,7 +12,7 @@ theorem traceSum_full_prefix (q : Nat) (i : Fin 3) (k : Nat) (d : StripInputs) (
     (hfull : q+1-k ≤ 10-k) : traceSum q i k d b = sumTo (stripCell q i k d b) (q+1-k) := by
   have hm : min (q+1-k) (10-k) = q+1-k := Nat.min_eq_left hfull
   have h1 : b ≠ 1 := by omega
-  simp only [traceSum, clippedSum, if_neg h1, hb, if_true, hm, Nat.sub_self, sumTo, Nat.mul_zero, if_t_t, Nat.add_zero]
+  simp only [traceSum, clippedSum, if_neg h1, hb, if_true, hm, Nat.sub_self, sumTo, Nat.mul_zero, ite_self, Nat.add_zero]
   try rfl
 
 /-- UNTESTED. The bound for the late strip checks without a suffix witness. -/
