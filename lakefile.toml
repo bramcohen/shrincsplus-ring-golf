@@ -10290,6 +10290,7 @@ globs = [
   "Uniform2754LightFoldedResume",
   "Uniform2754LightFoldedStage",
   "Uniform2754LightFoldedStageBridge",
+  "Uniform2754LightFoldedStep",
   "Uniform2754LightFoldedStored",
   "Uniform2754LightFourFast",
   "Uniform2754LightFourFastDiv",
