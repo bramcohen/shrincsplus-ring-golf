@@ -10005,6 +10005,7 @@ globs = [
   "Uniform2754LightTariffTranspose",
   "Uniform2754LightTariffTriangle",
   "Uniform2754LightTerminalCeiling",
+  "Uniform2754LightTerminalFour",
   "Uniform2754LightTerminalLimit",
   "Uniform2754LightTerminalSeven",
   "Uniform2754LightTerminalSource",
