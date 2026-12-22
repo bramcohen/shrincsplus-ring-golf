@@ -10101,6 +10101,7 @@ globs = [
   "Uniform2754LightArrivalExpansion",
   "Uniform2754LightArrivalPair",
   "Uniform2754LightArrivalReuse",
+  "Uniform2754LightArrivalRoot",
   "Uniform2754LightArrivalSlices",
   "Uniform2754LightArrivalTable",
   "Uniform2754LightAutoUnits",
