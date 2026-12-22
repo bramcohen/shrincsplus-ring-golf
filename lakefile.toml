@@ -11100,6 +11100,7 @@ globs = [
   "Uniform2754LightScalarWords",
   "Uniform2754LightScanAll",
   "Uniform2754LightScanPeak",
+  "Uniform2754LightScreenRemaining",
   "Uniform2754LightScreenWin",
   "Uniform2754LightSecondCube20",
   "Uniform2754LightSecondCube21",
