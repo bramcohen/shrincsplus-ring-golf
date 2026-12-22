@@ -21,8 +21,9 @@ def leastUnit (x w s : ℕ × ℕ) : ℕ :=
 theorem rowOk_leastUnit (x w s : ℕ × ℕ) (hx : 0 < x.2) (hw : 0 < w.2) (hs : 0 < s.2) :
     rowOk x w s (leastUnit x w s) = true := by
   have hd : 0 < x.2*w.2*s.2 := Nat.mul_pos (Nat.mul_pos hx hw) hs
-  simp only [rowOk, leastUnit, decide_eq_true_eq]
-  exact ⟨hd, ceil_mul_ge _ _ hd⟩
+  have h2 : x.1*w.1*s.1*10^15 ≤ leastUnit x w s * (x.2*w.2*s.2) := ceil_mul_ge _ _ hd
+  unfold rowOk
+  exact decide_eq_true ⟨hd, h2⟩
 
 theorem stagePair_den_pos (b : ℕ) : 0 < (stagePair b).2 := by
   unfold stagePair
