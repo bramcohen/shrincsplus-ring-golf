@@ -10227,6 +10227,7 @@ globs = [
   "Uniform2754LightFillAmount",
   "Uniform2754LightFillCaps",
   "Uniform2754LightFiniteBill",
+  "Uniform2754LightFiniteBudget",
   "Uniform2754LightFiniteMenu",
   "Uniform2754LightFirstAggregate",
   "Uniform2754LightFirstChoice",
