@@ -25,14 +25,14 @@ def checkWitnessWindow (i : Fin 3) (q : ℕ) (w : Window) (limit : ℕ)
     limit * vDen gridUnit q w n 0)
 
 def ValidWindowBounds (F : FeeTable) (i : Fin 3) (q : ℕ) (inc fst : Bool) (w : Window)
-    (wit : ℕ → RowWitness) (B : ℕ → CellBounds) : Prop :=
+    (B : ℕ → CellBounds) : Prop :=
   ∀ x < (q+1)^2, w.k+w.x+x%(q+1)+x/(q+1) ≤ q → digitArrival i q w x ≠ 0 →
-    (B x).Valid F i q inc fst w x (wit x).M
+    (B x).Valid F i q inc fst w x (q-w.k-w.x-x%(q+1)-x/(q+1))
 
 theorem digitRows_of_checkedWindow {i : Fin 3} {q : ℕ} {inc fst : Bool} {w : Window}
     {limit : ℕ} {F : FeeTable} {wit : ℕ → RowWitness} {B : ℕ → CellBounds}
     (hq : q ≤ 28) (fees : FeeTableBound gridUnit q inc F)
-    (valid : ValidWindowBounds F i q inc fst w wit B)
+    (valid : ValidWindowBounds F i q inc fst w B)
     (ok : checkWitnessWindow i q w limit wit B = true) :
     DigitRows i q inc fst w limit := by
   simp only [checkWitnessWindow, Bool.and_eq_true, decide_eq_true_eq,
@@ -45,7 +45,9 @@ theorem digitRows_of_checkedWindow {i : Fin 3} {q : ℕ} {inc fst : Bool} {w : W
     rw [Nat.mod_add_div, if_neg nz] at h
     simp only [Bool.and_eq_true, decide_eq_true_eq] at h
     obtain ⟨⟨size, carry⟩, cells⟩ := h
-    refine ⟨carry, ?_, rowCells_of_check (valid x hx act nz) cells⟩
+    have bounds := valid x hx act nz
+    rw [← size] at bounds
+    refine ⟨carry, ?_, rowCells_of_check bounds cells⟩
     change (wit x).M = q-(w.k+x%(q+1)+x/(q+1))-w.x
     omega
   · rwa [tableLoop_eq] at total
@@ -57,7 +59,7 @@ The proof of the mirror bounds is independent of the packed data check. -/
 theorem firstSource_of_checkedSlices (q : ℕ) (hq : q ≤ 28) (L : Window → ℕ)
     (F : FeeTable) (fees : FeeTableBound gridUnit q false F)
     (wit : Fin 3 → Window → ℕ → RowWitness) (B : Fin 3 → Window → ℕ → CellBounds)
-    (valid : ∀ i w, domain q w → ValidWindowBounds F i q false true w (wit i w) (B i w))
+    (valid : ∀ i w, domain q w → ValidWindowBounds F i q false true w (B i w))
     (ok : ∀ k ≤ q, windowSlice q k (fun w => decide (∀ i : Fin 3,
       checkWitnessWindow i q w (L w) (wit i w) (B i w) = true)) = true) :
     FirstSource q L := by
@@ -74,7 +76,7 @@ theorem terminalSource_of_checkedSlices (q : ℕ) (hq : q ≤ 28) (L : Bool → 
     (wit : Fin 3 → Bool → Window → ℕ → RowWitness)
     (B : Fin 3 → Bool → Window → ℕ → CellBounds)
     (valid : ∀ i h w, domain q w →
-      ValidWindowBounds (F h) i q h false w (wit i h w) (B i h w))
+      ValidWindowBounds (F h) i q h false w (B i h w))
     (ok : ∀ k ≤ q, windowSlice q k (fun w => decide (∀ (i : Fin 3) (h : Bool),
       checkWitnessWindow i q w (L h w / 3999) (wit i h w) (B i h w) = true)) = true) :
     TerminalSource q L := by

@@ -25,7 +25,7 @@ def SharedCells.atRow (S : SharedCells) (q : ℕ) (w : Window) (x : ℕ) : CellB
   ⟨S.cold0 z, S.cold2 (zeroCold z), S.price01 (nearWindow w) e l, S.price23 (nearWindow w) e l⟩
 
 theorem sharedCells_valid (S : SharedCells) (F : FeeTable) (i : Fin 3) (q : ℕ)
-    (inc fst : Bool) (w : Window) (wit : ℕ → RowWitness)
+    (inc fst : Bool) (w : Window)
     (cold : ∀ z : Window, z.k+z.x ≤ q → ∀ a j, a ≤ 25 → a+j+z.x ≤ q-z.k →
       coldRows q 0 z 0 0 a j ≤ S.cold0 z a j)
     (warm : ∀ z : Window, z.z = 0 → z.tz = 0 → z.k+z.x ≤ q →
@@ -33,14 +33,11 @@ theorem sharedCells_valid (S : SharedCells) (F : FeeTable) (i : Fin 3) (q : ℕ)
     (price : ∀ v : Window, nearWindow v = v → ∀ e l, v.k+v.x+e+l ≤ q →
       ∀ a j, a ≤ 25 → a+j+v.x ≤ q-(v.k+e+l) →
       let T := tableJ F i q inc fst v e l
-      T 0 a j + T 1 a j ≤ S.price01 v e l a j ∧ T 2 a j + T 3 a j ≤ S.price23 v e l a j)
-    (size : ∀ x < (q+1)^2, w.k+w.x+x%(q+1)+x/(q+1) ≤ q → digitArrival i q w x ≠ 0 →
-      (wit x).M = q-w.k-w.x-x%(q+1)-x/(q+1)) :
-    ValidWindowBounds F i q inc fst w wit (S.atRow q w) := by
-  intro x hx act nz
+      T 0 a j + T 1 a j ≤ S.price01 v e l a j ∧ T 2 a j + T 3 a j ≤ S.price23 v e l a j) :
+    ValidWindowBounds F i q inc fst w (S.atRow q w) := by
+  intro x _ act _
   simp only [CellBounds.Valid]
   intro a ha j hj
-  have len := size x hx act nz
   let z := WideFinal.advance w (x%(q+1)) (x/(q+1))
   have active : z.k+z.x ≤ q := by
     change w.k+x%(q+1)+x/(q+1)+w.x ≤ q
