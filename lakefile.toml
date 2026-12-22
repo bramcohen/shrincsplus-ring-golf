@@ -10203,6 +10203,7 @@ globs = [
   "Uniform2754LightDerivedBank",
   "Uniform2754LightDigitCeil",
   "Uniform2754LightDigitDot",
+  "Uniform2754LightDigitLoop",
   "Uniform2754LightDigitPacked",
   "Uniform2754LightDigitRows",
   "Uniform2754LightDigitWire",
