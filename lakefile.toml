@@ -10331,6 +10331,7 @@ globs = [
   "Uniform2754LightRootCapCheck",
   "Uniform2754LightRootFees",
   "Uniform2754LightRootHits",
+  "Uniform2754LightRootPartial",
   "Uniform2754LightRootPrevious",
   "Uniform2754LightRootRecord",
   "Uniform2754LightRootStep",
