@@ -3439,6 +3439,7 @@ globs = [
   "Uniform2754ChainOrderedProofNative36",
   "Uniform2754ChainOrderedProofNative40",
   "Uniform2754ChainOrderedProofNative44",
+  "Uniform2754ChainOrderedProofNativeAfter",
   "Uniform2754ChainOrderedProofNativeAir",
   "Uniform2754ChainOrderedProofNativeAudit",
   "Uniform2754ChainOrderedProofNativeBits",
