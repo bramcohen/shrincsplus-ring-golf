@@ -10374,6 +10374,7 @@ globs = [
   "Uniform2754LightNearInputs",
   "Uniform2754LightNearWindow",
   "Uniform2754LightNeutralNeed",
+  "Uniform2754LightOriginFold",
   "Uniform2754LightOriginPass",
   "Uniform2754LightPackedAssembly",
   "Uniform2754LightPackedBudget",
