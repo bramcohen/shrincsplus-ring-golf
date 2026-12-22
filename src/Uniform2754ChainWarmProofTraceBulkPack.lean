@@ -98,7 +98,7 @@ def band (V : Samples) (i F g s start : Nat) : Nat → Nat
   | k+1 =>
     let a := V k i g F 0 (s-k)
     let b := V k i g F 1 (s-k)
-    if a < width ∧ b < width then
+    if Nat.blt (Nat.lor a b) width then
       Nat.add (band V i F g s start k)
         (Nat.shiftLeft (Nat.add a (Nat.shiftLeft b 256)) (256*address s k 0))
     else sentinel
@@ -157,7 +157,9 @@ theorem band_ok (stage : Nat) (V : Samples) (r i F s start : Nat)
         split at ht
         next h =>
           rw [if_pos h]
-          exact (ih (by omega) (Nat.lt_of_le_of_lt (Nat.le_add_right _ _) ht)).pair a b h
+          rw [Nat.blt_eq] at h
+          exact (ih (by omega) (Nat.lt_of_le_of_lt (Nat.le_add_right _ _) ht)).pair a b
+            ⟨Nat.lt_of_le_of_lt Nat.left_le_or h, Nat.lt_of_le_of_lt Nat.right_le_or h⟩
         exact False.elim (Nat.lt_irrefl _ ht)
       · rw [Nat.min_eq_right (by omega)] at ht ⊢
         rw [Nat.min_eq_right (by omega)] at ih

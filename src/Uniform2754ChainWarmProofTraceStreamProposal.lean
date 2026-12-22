@@ -51,8 +51,13 @@ def build (s : Setup) : Nat → Data
   | k+1 => compute s (k+1) (clip s.late (fromData s.q (build s k)))
 
 abbrev Grid := List (List (List (List Nat)))
+def fetch {α : Type} (z : α) : List α → Nat → α
+  | [], _ => z
+  | a :: _, 0 => a
+  | _ :: as, n+1 => fetch z as n
+
 def retrieve (a : Grid) : Bank := fun l i g F G =>
-  ((((a.getD l []).getD i []).getD g []).getD (F*2+G) 0)
+  fetch 0 (fetch [] (fetch [] (fetch [] a l) i) g) (F*2+G)
 
 def shorten {α : Type} [BEq α] (z : α) (xs : List α) : List α :=
   (xs.reverse.dropWhile (· == z)).reverse

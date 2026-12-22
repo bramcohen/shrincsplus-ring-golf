@@ -98,7 +98,7 @@ theorem valid_sparse (s : Setup) (n : Nat) (w : Occupancy) (r : Bank) (a b : Nat
       Nat.zero_shiftRight,Nat.zero_mod,Nat.zero_add,divzero]
   next he =>
     have hz : (0 < n ∧ 9 < k+i) ∨ (1 < n ∧ 9 < g) := by omega
-    simp only [windowSample,window,Flow.atNat_eq,if_pos hz,extract,Bulk.digitAt,Bits.part,
+    simp only [windowSample,window,Flow.atNat_eq,if_pos hz,ceilSample_eq,Bulk.digitAt,Bits.part,
       Nat.zero_shiftRight,Nat.zero_mod]
     change (0+(a^(s.q-(k+i+g))-1))/a^(s.q-(k+i+g)) = 0
     rw [Nat.zero_add,divzero]
@@ -327,3 +327,235 @@ theorem scan_ok {n q late : Nat} {r : Bank} {fine closed : List Nat}
 
 #print axioms scan_ok
 end WarmCore.Intake.Light.Bulk
+
+namespace WarmCore.Intake.Light.Bulk
+open Token
+set_option maxRecDepth 18000
+set_option exponentiation.threshold 65536
+set_option maxHeartbeats 4000000
+
+/-- Filter aligned offsets below the first potentially nonzero band. -/
+def above (j : Nat) : Mat → Mat
+  | .stop => .stop
+  | .cell k c tail =>
+    if k < 256*j ∧ k%256=0 then above j tail else .cell k c (above j tail)
+
+theorem run_above (j x : Nat) (m : Mat) (h : ∀ k, k < j → get x k = 0) :
+    run x (above j m) = run x m := by
+  induction m with
+  | stop => rfl
+  | cell k c t ih =>
+    rw [above,run]
+    split
+    next e =>
+      have hz : Nat.land (Nat.shiftRight x k) (2^256-1) = 0 := by
+        have z := h (k/256) (by omega)
+        unfold get at z
+        rw [show 256*(k/256)=k by omega] at z
+        exact z
+      rw [ih,hz]
+      change run x t = 0*c + run x t
+      simp
+    rw [run,ih]
+
+/-- At the root only g = 0 contributes. After stage one, g is at most nine. -/
+def startBand (stage r : Nat) := min 9 (if stage=0 then r else if stage>1 then r-9 else 0)
+def clipped (stage r : Nat) (m : Mat) :=
+  let s := startBand stage r
+  if s=0 then m else above (s*(s+1)) m
+
+theorem below (s j : Nat) (hs : s ≤ 9) (hj : j < s*(s+1)) : level j < s := by
+  have tab : (List.range 10).all (fun a => (List.range (a*(a+1))).all fun b =>
+      decide (level b < a)) = true := by decide +kernel
+  exact of_decide_eq_true (List.all_eq_true.mp
+    (List.all_eq_true.mp tab s (List.mem_range.mpr (by omega))) j (List.mem_range.mpr hj))
+
+theorem clipped_ok (stage : Nat) (V : Samples) (r i F : Nat) (m : Mat)
+    (hv : SparseAt stage V) (ok : small stage V r i F = true) :
+    evalBatch (diagonal stage V r i F) (batch (clipped stage r m)) =
+    evalBatch (diagonal stage V r i F) (batch m) := by
+  rw [batch_eq,batch_eq]
+  simp only [clipped]
+  split
+  · rfl
+  apply run_above
+  intro k hk
+  have lo := below _ k (show startBand stage r ≤ 9 from Nat.min_le_left _ _) hk
+  have h : startBand stage r ≤ min r 9 := by
+    unfold startBand
+    split
+    · omega
+    split <;> omega
+  have hk' : k < (min r 9 + 1)*(min r 9 + 1 + 1) :=
+    Nat.lt_of_lt_of_le hk (Nat.mul_le_mul (by omega) (by omega))
+  have z : diagonal stage V r i F < sentinel := of_decide_eq_true ok
+  simp only [diagonal,Flow.atNat_eq] at z ⊢
+  have b := diag_ok stage V r i F _ hv (by omega) z
+  rw [b.1,get_eq,pack_get _ _ _ b.2 hk']
+  simp only [lane,Flow.atNat_eq]
+  have nd : ¬ r < (decode k).1 := by change ¬ r < level k; omega
+  rw [if_neg nd]
+  apply hv
+  change (stage = 0 ∧ 0 < r-level k) ∨ (0 < stage ∧ 9 < (decode k).2.1+i) ∨ (1 < stage ∧ 9 < r-level k)
+  unfold startBand at lo
+  split at lo
+  · omega
+  split at lo <;> omega
+#print axioms clipped_ok
+
+end WarmCore.Intake.Light.Bulk
+
+namespace WarmCore.Intake.Light.Stream
+open Token Bulk
+set_option maxRecDepth 18000
+set_option exponentiation.threshold 65536
+set_option maxHeartbeats 4000000
+
+/-- Fill the inactive cells from the known support instead of reading their proposals. -/
+def protectedBank (n : Nat) (r : Bank) : Bank := fun l i g F G =>
+  if gone n i g then 0 else r l i g F G
+
+def rootRow (s : Setup) (T : CachedMat) (w : Occupancy) (cached old : Bank) (r : Nat) :=
+  (List.range (s.q-r+1)).all fun i =>
+    (List.range (min i 1+1)).all fun F => quick s T 0 w cached old r i 0 F 0
+
+theorem root_ok {s : Setup} {T : CachedMat} {w : Occupancy} {cached old : Bank}
+    (h : (List.range (s.q+1)).all (rootRow s T w cached old) = true) :
+    (List.range (s.q+1)).all (quickPart s T 0 w (protectedBank 0 cached) old) = true := by
+  simp only [quickPart,rootRow,List.all_eq_true,List.mem_range] at h ⊢
+  intro r hr i hi F hF l hl G hG
+  by_cases e : l=r
+  · subst l
+    have hg : G = 0 := by omega
+    subst G
+    simpa [quick,gone,cell,protectedBank] using h r hr i hi F hF
+  have hg : r-l ≠ 0 := by omega
+  simp [quick,cell,gone,protectedBank,hg]
+
+theorem first_fold (s : Setup) (a b l i F : Nat) :
+    Sparse.fold (s.state 0) s.q a b 1 l i 0 F 0 =
+    s.state 0 l i 0 0 F 0 0 * (a+b)^(s.q-(l+i)) := by
+  unfold Sparse.fold
+  rw [←acc_cut _ _ 1 (by omega)]
+  · simp [accumulate,Sparse.times_eq]
+  intro j hj _
+  apply accZero
+  intro C
+  simp [Sparse.times_eq,Setup.state,root,Flow.start,show j ≠ 0 by omega]
+
+def fastRoot (s : Setup) (T : CachedMat) (w : Occupancy) (cached old : Bank) (r : Nat) :=
+  (List.range (s.q-r+1)).all fun i =>
+    (List.range (min i 1+1)).all fun F =>
+      let a := (Setup.age s.u 0).1
+      let b := (Setup.age s.u 0).2
+      let V := together s 0 w old a b
+      decide (w r i 0 0 F 0 0 * (a+b)^(s.q-(r+i)) < large) &&
+      (decide (9<r) || (cheap 0 V r i F &&
+        (Packet.fee r (evalBatch (diagonal 0 V r i F)
+          (batch (clipped 0 r (cachedMat s T 0 r 0 0)))) == cached r i 0 F 0)))
+
+theorem fastRoot_ok {s : Setup} {T : CachedMat} {cached old : Bank}
+    (h : (List.range (s.q+1)).all (fastRoot s T (s.state 0) cached old) = true) :
+    (List.range (s.q+1)).all (quickPart s T 0 (s.state 0) (protectedBank 0 cached) old) = true := by
+  apply root_ok
+  simp only [rootRow,fastRoot,List.all_eq_true,List.mem_range] at h ⊢
+  intro r hr i hi F hF
+  by_cases e : 9 < r
+  · simpa [quick,gone,cell,first_fold,e] using h r hr i hi F hF
+  have t := h r hr i hi F hF
+  simp only [Bool.and_eq_true,decide_eq_false e,Bool.false_or] at t
+  have hv := valid_sparse s 0 (s.state 0) old (Setup.age s.u 0).1 (Setup.age s.u 0).2 rfl
+  have fine := t.2.1
+  simp only [cheap,Bulk.atIndex_eq] at fine
+  rw [clipped_ok _ _ _ _ _ _ hv fine] at t
+  simpa [quick,gone,first_fold,e,and_assoc] using t
+
+def clippedActive (s : Setup) (T : CachedMat) (n : Nat) (w : Occupancy) (cached old : Bank) (r : Nat) :=
+  if n=0 then fastRoot s T w cached old r else
+  if 1<n ∧ 18<r then true else
+  (List.range (min 9 (s.q-r)+1)).all fun i =>
+    (List.range (min i 1+1)).all fun F =>
+      let a := (Setup.age s.u n).1
+      let b := (Setup.age s.u n).2
+      let V := together s n w old a b
+      cheap n V r i F &&
+      (List.range (min r 9+1)).all fun l =>
+        let g := r-l
+        if 1<n ∧ 9<g then true else
+        (List.range (min g 1 + 1)).all fun G =>
+          Packet.fee l (evalBatch (diagonal n V r i F) (batch (clipped n r (cachedMat s T n l g G)))) == cached l i g F G
+
+theorem clippedRows {s : Setup} {T : CachedMat} {n : Nat} {w : Occupancy} {cached old : Bank}
+    (hw : w = s.state n)
+    (small : s.q ≤ 28 ∧ (Setup.age s.u n).1 ≤ 2048 ∧ (Setup.age s.u n).2 ≤ 2048)
+    (ok : (List.range (s.q+1)).all (clippedActive s T n w cached old) = true) :
+    (List.range (s.q+1)).all (quickPart s T n w (protectedBank n cached) old) = true := by
+  by_cases hn : n = 0
+  · subst n
+    subst w
+    apply fastRoot_ok
+    simpa only [List.all_eq_true,clippedActive,if_true] using ok
+  simp only [clippedActive,if_neg hn,List.all_eq_true,List.mem_range] at ok
+  simp only [quickPart,List.all_eq_true,List.mem_range]
+  intro r hr i hi F hF l hl G hG
+  have age : (0 < n ∧ s.q ≤ 28 ∧ (Setup.age s.u n).1 ≤ 2048 ∧ (Setup.age s.u n).2 ≤ 2048) :=
+    ⟨by omega,small⟩
+  by_cases goneCell : gone n i (r-l) = true
+  · simp [quick,cell,protectedBank,goneCell]
+  by_cases high : 9 < l
+  · simp [quick,cell,high,age,goneCell]
+  have live : ¬ (9<i ∨ (1<n ∧ 9<r-l)) := by simpa [gone,hn] using goneCell
+  have d := ok r hr
+  rw [if_neg (by omega)] at d
+  simp only [List.all_eq_true,List.mem_range,Bool.and_eq_true] at d
+  have e := d i (by omega) F hF
+  have z := e.2 l (by omega)
+  rw [if_neg (by omega)] at z
+  have fee := List.all_eq_true.mp z G (List.mem_range.mpr hG)
+  have hv := valid_sparse s n w old (Setup.age s.u n).1 (Setup.age s.u n).2 hw
+  have fine := e.1
+  simp only [cheap,Bulk.atIndex_eq] at fine
+  rw [clipped_ok _ _ _ _ _ _ hv fine] at fee
+  have sum : l+(r-l) = r := by omega
+  simp only [quick,protectedBank,decide_eq_true age,
+    Bool.true_or,Bool.true_and,sum,e.1,fee,show gone n i (r-l) = false by simp [goneCell],
+    show decide (9 < l ∨ r-l < G) = false by simp; omega,Bool.false_or,Bool.false_eq_true,if_false]
+
+#print axioms clippedRows
+
+theorem protected_read (n d e : Nat) (r : Bank) (l i g F G : Nat)
+    (hi : i < stopI n d+1) (hg : g < stopG n e+1) :
+    protectedBank n r l i g F G = r l i g F G := by
+  by_cases h : n = 0
+  · simp [stopG,h] at hg
+    simp [protectedBank,gone,h,show g = 0 by omega]
+  have ok : ¬ (9 < i ∨ (1 < n ∧ 9 < g)) := by
+    simp only [stopI,stopG,if_neg h] at hi hg
+    split at hg <;> omega
+  simp [protectedBank,gone,h,ok]
+
+theorem rawWords (n q : Nat) (r : Bank) (a : Nat → Nat → Nat) (l : Nat) :
+    scanWords n q (protectedBank n r) a l = scanWords n q r a l := by
+  simp only [scanWords,Flow.atNat_eq]
+  apply acc_congr; intro i hi
+  apply acc_congr; intro g hg
+  apply acc_congr; intro F _
+  apply acc_congr; intro G _
+  rw [protected_read n _ _ r l i g F G hi hg]
+
+theorem rawScan {n q late : Nat} {r : Bank} {fine closed : List Nat}
+    (ok : scanGross n q late r fine closed = true) :
+    scanGross n q late (protectedBank n r) fine closed = true := by
+  have eq : scanKeep n q late (protectedBank n r) = scanKeep n q late r := by
+    funext k
+    simp only [scanKeep,rawWords]
+  rw [scanGross,eq]
+  simp only [scanGross,scanGood,scanKeep,scanFull,Bool.and_eq_true,List.all_eq_true,List.mem_range,
+    rawWords] at ok ⊢
+  refine ⟨⟨⟨ok.1.1.1,?_⟩,ok.1.2⟩,ok.2⟩
+  intro l hl i hi g hg F hF G hG
+  rw [protected_read n _ _ r l i g F G hi hg]
+  exact ok.1.1.2 l hl i hi g hg F hF G hG
+#print axioms rawScan
+
+end WarmCore.Intake.Light.Stream

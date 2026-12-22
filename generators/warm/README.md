@@ -73,8 +73,12 @@ reusing a row. Root rows and larger g still use the defining matrix.
 Each of the six stages checks the proposed fee table against packed
 diagonal samples. Groups of eight consecutive diagonals share age
 calculations during kernel reduction. Each diagonal holds up to 110
-samples of 256 bits. Pairs share a shift, and bands omit only
-suffixes proved zero. An oversized sample forces the word to at least
+samples of 256 bits. Pairs share a shift and a combined size check.
+On diagonal r, band s reads g = r − s. The matrix can skip bands
+below r at the root and below r − 9 after stage one. The proof
+checks the offset alignment and shows that each omitted lane is zero.
+The initial age sum has just one term because c = 0 at the root.
+An oversized sample forces the word to at least
 2^28160, so the size test and the dot products share the same packing.
 After the root stage, the previous gross check certifies the packed
 digit cutoff used to compute the next age sums. Four complete pairs
@@ -83,8 +87,9 @@ used for the remaining terms.
 
 Each stage sums the two arms of the clipped fee words to
 verify gross amounts directly on the checked portion of the cache.
-The rank checks already certify that the inactive entries are zero,
-so the gross sums omit them. At stage zero only g = 0 can contribute.
+The rank check fills inactive entries with zero. Lean verifies that the
+gross sums read only active cells, so they can use the proposed words
+directly. At stage zero only g = 0 can contribute.
 Later stages require i ≤ 9, and from stage two they also require g ≤ 9.
 Each stage checks all debt entries against the two packed projections.
 One StreamsQ module per load checks all six stages at each of the three

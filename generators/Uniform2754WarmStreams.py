@@ -68,7 +68,7 @@ def checkRows(stage, q, n, step, old):
     step = min(step, q + 1)
     blocks = [vec(list(range(k, min(q + 1, k + step)))) for k in range(0, q + 1, step)]
     pieces = [
-        f"theorem check{n}L{i} : List.all {block} (quickPart s Bulk.Book16B7.payRows {n} w{n} cached{n} {old}) = true := by decide +kernel"
+        f"theorem check{n}L{i} : List.all {block} (clippedActive s Bulk.Book16B7.payRows {n} w{n} cached{n} {old}) = true := by decide +kernel"
         for i, block in enumerate(blocks)
     ]
     stage.extend(pieces)
@@ -173,7 +173,7 @@ theorem fineAt0 : (List.range (s.q+1)).map (gross (eligible w0) s.q) = kept0 := 
             )
         prev = "dummy" if n == 0 else f"cached{n-1}"
         stage.append(f"""def cached{n} : Bank := warmStage {u} {q} {e} {t} {n} {prev}
-def r{n} := patch s.q (s.rank {n} w{n}) cached{n}
+def r{n} := patch s.q (s.rank {n} w{n}) (protectedBank {n} cached{n})
 def w{n+1} := clip s.late r{n}
 def kept{n+1} := warmGross% {q} {t} 0 cached{n}
 def low{n} := warmGross% {q} {t} 1 cached{n}
@@ -182,14 +182,17 @@ def wild{n+1} := warmSpent% {q+1} invoice{n}
 def bill{n} := pin s {n} w{n} r{n} d{n} kept{n} low{n}
 def d{n+1} := cache bill{n} s.q wild{n+1}
 """)
-        old = "cached0" if n == 0 else prev
+        old = "cached0" if n == 0 else f"(protectedBank {n-1} {prev})"
         link = "Or.inl rfl" if n == 0 else f"ready_of_gross (s := s) grossAt{n-1}"
         proof = checkRows(stage, q, n, 8, old)
         stage.append(
-            f"""theorem rows{n} : (List.range (s.q+1)).all (quickPart s Bulk.Book16B7.payRows {n} w{n} cached{n} {old}) = true := {proof}
+            f"""theorem active{n} : (List.range (s.q+1)).all (clippedActive s Bulk.Book16B7.payRows {n} w{n} cached{n} {old}) = true := {proof}
+theorem rows{n} : (List.range (s.q+1)).all (quickPart s Bulk.Book16B7.payRows {n} w{n} (protectedBank {n} cached{n}) {old}) = true :=
+  clippedRows h{n}.seen (by decide +kernel) active{n}
 theorem grossAt{n} : Bulk.compareGross s.q s.late r{n} kept{n+1} low{n} = true := by
   apply Bulk.patch_gross
   apply Bulk.scan_ok (Bulk.zeros rows{n})
+  apply rawScan
   decide +kernel
 theorem fineAt{n+1} : (List.range (s.q+1)).map (gross (eligible w{n+1}) s.q) = kept{n+1} :=
   (Bulk.gross_ok grossAt{n}).1

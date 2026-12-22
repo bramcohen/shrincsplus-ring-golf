@@ -15,11 +15,14 @@ def factorAge (d a b c C : Nat) :=
   Flow.atNat d fun d => a^c * ((1+4*large)^C *
       ((1+2*large)^(c-C) * (a+b*large)^(d-c)))
 
+def pushAge (x y p q : Nat) (t : Age) :=
+  if (x == 0) && (y == 0) then t else Age.item x y p q t
+
 def buildAge (r : Bank) (l g G d a b : Nat) : Nat → Age
   | 0 => .stop
   | c+1 =>
     if c=0 then .one (r l g c G 0) (factorAge d a b c 0) (buildAge r l g G d a b c)
-    else .item (r l g c G 0) (r l g c G 1)
+    else pushAge (r l g c G 0) (r l g c G 1)
       (factorAge d a b c 0) (factorAge d a b c 1) (buildAge r l g G d a b c)
 
 def runAge (j : Nat) : Age → Nat
@@ -28,6 +31,16 @@ def runAge (j : Nat) : Age → Nat
   | .item x y p q t => Nat.add (runAge j t)
       (Nat.add (Nat.mul (Nat.land (Nat.shiftRight x j) (2^1024-1)) p)
         (Nat.mul (Nat.land (Nat.shiftRight y j) (2^1024-1)) q))
+
+theorem run_push (j x y p q : Nat) (t : Age) :
+    runAge j (pushAge x y p q t) = runAge j t +
+      ((x >>> j &&& (2^1024-1))*p + (y >>> j &&& (2^1024-1))*q) := by
+  unfold pushAge
+  split
+  next h =>
+    simp only [Bool.and_eq_true,beq_iff_eq] at h
+    simp [h.1,h.2]
+  rfl
 
 def armIdx (l k F : Nat) := if F=1 then l+1+k else k
 
@@ -51,7 +64,7 @@ theorem run_build (r : Bank) (k i g F G q a b m : Nat) :
     · subst c
       simp only [if_true,runAge,plus,times,ih,extract,factorAge,Flow.atNat_eq,
         show min 0 1 = 0 by decide,accumulate,Nat.zero_add,Nat.sub_sub]
-    · simp only [if_neg hc,runAge,plus,times,ih,extract,factorAge,Flow.atNat_eq,
+    · simp only [if_neg hc,run_push,ih,show ∀ x j, ((x >>> (1024*j)) &&& (2^1024-1)) = Bulk.digitAt x j from extract,factorAge,Flow.atNat_eq,
         show min c 1 = 1 by omega,accumulate,Nat.zero_add,Nat.sub_sub]
 
 /-- Read four complete pairs, then leave the short tail to runAge. -/
@@ -131,11 +144,22 @@ theorem ready_of_gross {s : Setup} {n : Nat} {r raw : Bank} {fine closed : List 
     simp only [Bulk.compareGross,Bool.and_eq_true] at h
     exact Or.inr ⟨raw,rfl,h.1.1⟩
 
+def ceilSample (a m x d : Nat) :=
+  let y := Nat.land (Nat.shiftRight x (1024*m)) (2^1024-1)
+  if a = 1 then y else Nat.div (Nat.add y (d-1)) d
+
+theorem ceilSample_eq (a m x z : Nat) :
+    ceilSample a m x (a^z) = (Bulk.digitAt x m + (a^z-1))/(a^z) := by
+  simp only [ceilSample,extract]
+  split
+  next e => simp [e]
+  rfl
+
 def windowSample (r : Bank) (late n q a b : Nat) : Samples := fun k i g F G m =>
   let l := k+i
   let d := a^(q-(l+g))
   let x := window r late n q a b l g G (armIdx l k F)
-  Nat.div (Nat.add (Nat.land (Nat.shiftRight x (1024*m)) (2^1024-1)) (d-1)) d
+  ceilSample a m x d
 
 def together (s : Setup) (n : Nat) (w : Occupancy) (r : Bank) (a b : Nat) : Samples :=
   if n = 0 then shortSample w n s.q a b else windowSample r s.late n s.q a b
@@ -148,9 +172,8 @@ theorem together_eq (s : Setup) (n : Nat) (w : Occupancy) (r : Bank) (a b : Nat)
   · rfl
   next he =>
     obtain ⟨raw,rfl,ok⟩ := h.resolve_left he
-    simp only [windowSample,shortSample,Flow.memo_eq,extract,window_eq r raw _ _ _ a b k i g F G
+    simp only [windowSample,shortSample,Flow.memo_eq,ceilSample_eq,window_eq r raw _ _ _ a b k i g F G
       (by omega : 0 < n) hq hg ok]
-    rfl
 
 #print axioms together_eq
 end WarmCore.Intake.Light.Stream

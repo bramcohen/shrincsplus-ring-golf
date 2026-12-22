@@ -1,3 +1,4 @@
+import Uniform2754ChainWarmProofTraceBulkGross
 import Uniform2754ChainWarmProofTraceBulkLedger
 import Uniform2754ChainWarmProofTraceStreamFast
 import Uniform2754WarmNumerals
@@ -51,9 +52,18 @@ elab "warmGross% " q:num late:num lost:num bank:ident : term => do
   let info ← getConstInfo (← resolveGlobalConstNoOverload bank)
   let some grid := info.value? | throwError "missing bank proposal"
   let r := fromData q.getNat (memo q.getNat (retrieve (oldGrid grid)))
-  let w := clip late.getNat r
-  let target := if lost.getNat = 0 then eligible w else reject w r
-  Meta.mkListLit (Lean.mkConst ``Nat)
-    ((List.range (q.getNat+1)).map fun k => mkRawNatLit (gross target q.getNat k))
+  let q := q.getNat
+  let tier := ((List.range 10).map fun l =>
+    (words q r (fun j => keep j late.getNat) l,
+      if lost.getNat = 0 then 0 else words q r (fun _ x => x) l)).toArray
+  let amounts := (List.range (q+1)).map fun k => Id.run do
+    let mut total := 0
+    for l in [k:min 10 (q+1)] do
+      let (paid,all) := tier[l]!
+      let live := digitAt paid k + if k=l then 0 else digitAt paid (l+1+k)
+      total := total + if lost.getNat = 0 then live else
+        digitAt all k + digitAt all (l+1+k) - live
+    return mkRawNatLit total
+  Meta.mkListLit (Lean.mkConst ``Nat) amounts
 
 end WarmCore.Intake.Light.Bulk
