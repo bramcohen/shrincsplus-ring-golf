@@ -10955,6 +10955,7 @@ globs = [
   "Uniform2754LightThirdBands20",
   "Uniform2754LightThirdColumn20",
   "Uniform2754LightThirdFirst20",
+  "Uniform2754LightThirdMiddle20",
   "Uniform2754LightThirdNext20",
   "Uniform2754LightThirdOrigin20",
   "Uniform2754LightThirdSlots",
