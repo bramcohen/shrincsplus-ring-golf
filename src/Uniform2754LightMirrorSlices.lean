@@ -43,5 +43,19 @@ theorem terminalSource_of_mirrorSlices (depth q : ℕ) (hq : q ≤ 28)
     digitRows_of_mirrorSlices hq (fees h) (valid i h) (slices i h)
 
 #print axioms terminalSource_of_mirrorSlices
+
+/-- First payments use the same slice check with no terminal scaling
+and no incoming flag. This supplies the source used by firstTicket_record. -/
+theorem firstSource_of_mirrorSlices (depth q : ℕ) (hq : q ≤ 28)
+    (L : Window → ℕ) (T : FeeTable) (M : Fin 3 → CellMirrors)
+    (wit : Fin 3 → Window → ℕ → RowWitness)
+    (fees : FeeTableBound gridUnit q false T)
+    (valid : ∀ i, (M i).Valid T i q false true)
+    (slices : ∀ i, ∀ k ≤ q, mirrorSlice depth i q false true (M i) L (wit i) k = true) :
+    FirstSource q L :=
+  firstSource_of_digitRows q L fun i =>
+    digitRows_of_mirrorSlices hq fees (valid i) (slices i)
+
+#print axioms firstSource_of_mirrorSlices
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
