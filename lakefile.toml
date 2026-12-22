@@ -11281,6 +11281,7 @@ globs = [
   "Uniform2754LightStripCert",
   "Uniform2754LightStripDigitBridge",
   "Uniform2754LightStripDigits",
+  "Uniform2754LightStripFree",
   "Uniform2754LightStripPack",
   "Uniform2754LightStripPlan",
   "Uniform2754LightStripTerminal",
