@@ -10683,6 +10683,7 @@ globs = [
   "Uniform2754LightInitCounts",
   "Uniform2754LightInitFinite",
   "Uniform2754LightInitRootFields",
+  "Uniform2754LightInitStripCap",
   "Uniform2754LightInitZeroWild",
   "Uniform2754LightInitialDigit",
   "Uniform2754LightInteriorFee",
