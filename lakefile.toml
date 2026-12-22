@@ -9844,6 +9844,7 @@ globs = [
   "Uniform2754LightTerminalSeven",
   "Uniform2754LightTerminalSource",
   "Uniform2754LightTerminalThree",
+  "Uniform2754LightThreeTickets",
   "Uniform2754LightTicketFees",
   "Uniform2754LightTicketPrefix",
   "Uniform2754LightTicketPrice",
