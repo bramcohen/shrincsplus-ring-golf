@@ -9740,6 +9740,7 @@ globs = [
   "Uniform2754LightFirstField",
   "Uniform2754LightFirstRecord",
   "Uniform2754LightFirstRows",
+  "Uniform2754LightFirstThree",
   "Uniform2754LightFourFast",
   "Uniform2754LightFourFastDiv",
   "Uniform2754LightFourFastTop",
