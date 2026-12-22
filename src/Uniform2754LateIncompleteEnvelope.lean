@@ -31,7 +31,7 @@ theorem openCovered (j : Fin 44) (h : OpenEnvelope j) :
   split <;> positivity
 
 theorem incomplete_of_envelopes (a : OpenEnvelope 32) (b : OpenEnvelope 33) :
-    pooled incomplete ≤ (94032139 : ℚ) := by
+    pooled incomplete ≤ (384789314 : ℚ) := by
   apply incompleteBudget
   intro j hj
   simp only [mem_insert, mem_singleton] at hj

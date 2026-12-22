@@ -26,7 +26,13 @@ the widths and loads before taking the maximum over the 29 degrees.
 `Uniform2753Geometric` turns that maximum into a price for each gap.
 `Uniform2753SideBudget.collapse` sums the gap prices using the checked side costs.
 
-The date caps 4061488538753716463236 and 1082865549382424873639 come from
-the archived width-fold calculation. At the side multiplier 181303504 / 10²²
-their sum costs 93268942.199581 ticks rounded up to six decimal places.
-This comparison alone does not certify that the profile masses fit the caps.
+The proposed date caps 17845658294766164182863 and 3377831883234823697443
+are the upward-rounded mapped census estimates for dates 32 and 33.
+At the side multiplier 181303504 / 10²² their sum costs 384789313.638117
+ticks rounded up to six decimal places. The packet calculation uses the
+nonempty mask to decide whether the current premium applies. Use
+`Rows.incomplete_of_days` with direct boundary prices for these estimates.
+
+`Rows.incomplete_of_envelopes` is a conditional alternative. Its profile
+uses a different indicator for the current premium. The packet prices
+alone do not establish the two `OpenEnvelope` hypotheses.

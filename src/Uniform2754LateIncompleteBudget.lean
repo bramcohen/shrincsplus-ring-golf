@@ -22,12 +22,12 @@ theorem incompleteDay (j : Fin 44) (lo : 32 ≤ j.val) (hi : j.val < 34)
   exact pooledOpen lo hi (mem_Icc.mp hg).1 (mem_Icc.mp hg).2 s (ok g hg)
 
 def openCap (j : ℕ) : ℚ :=
-  if j = 32 then 4061488538753716463236 else 1082865549382424873639
+  if j = 32 then 17845658294766164182863 else 3377831883234823697443
 
 theorem incompleteBudget
     (ok : ∀ j ∈ ({32,33} : Finset ℕ), ∀ g ∈ Icc 1 28,
       Covered j g (simplePrice (openCap j) g)) :
-    pooled incomplete ≤ (94032139 : ℚ) := by
+    pooled incomplete ≤ (384789314 : ℚ) := by
   rw [incompleteUpper]
   refine le_trans (add_le_add
     (incompleteDay 32 (by decide) (by decide) (openCap 32) (by decide +kernel) (ok 32 (by decide)))
