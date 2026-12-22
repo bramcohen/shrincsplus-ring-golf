@@ -11118,6 +11118,7 @@ globs = [
   "Uniform2754LightScreenRoot",
   "Uniform2754LightScreenSigned",
   "Uniform2754LightScreenTake",
+  "Uniform2754LightScreenUnframed",
   "Uniform2754LightScreenWin",
   "Uniform2754LightSecondCube20",
   "Uniform2754LightSecondCube21",
