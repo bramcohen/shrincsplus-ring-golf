@@ -10658,6 +10658,7 @@ globs = [
   "Uniform2754LightRootSmall25",
   "Uniform2754LightRootSmall26",
   "Uniform2754LightRootSmall27",
+  "Uniform2754LightRootSmall28",
   "Uniform2754LightRootSmall32",
   "Uniform2754LightRootSmall64",
   "Uniform2754LightRootStep",
