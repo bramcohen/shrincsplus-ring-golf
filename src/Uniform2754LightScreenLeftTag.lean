@@ -27,7 +27,7 @@ theorem qLow_ne_two_of_plain {q : Query} (h : Salted.saltFrame q = none) : qLow 
   intro e
   unfold Salted.saltFrame at h
   rw [if_pos e] at h
-  exact Option.noConfusion h
+  cases h
 
 /-- UNTESTED. Every pick of the physical placement is a plain query. -/
 theorem physical_pick_plain {D : Finset Query} (inc : siteBook ⊆ D) (v : Lower D) (t : D → Ans) (j : TopSites) :
