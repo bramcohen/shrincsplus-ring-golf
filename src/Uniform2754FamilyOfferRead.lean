@@ -30,7 +30,7 @@ theorem word (x : Offer) {j : Nat} (hj : j < 8) :
       (x.leaf % 4096) * 2 ^ 12 + (0 % 2 ^ 24) * 2 ^ 24 + nodeHiBit x.a * 2 ^ 48 + nodeHiBit x.b * 2 ^ 49)
       else if j = 1 then BitVec.ofNat 64 x.tree else if j = 2 then nodeLo0 x.a else if j = 3 then nodeLo1 x.a
       else if j = 4 then nodeLo0 x.b else if j = 5 then nodeLo1 x.b else 0) := by
-  rw [query, wireHWots, query_word 1 (by decide) _ hj]
+  rw [query, Sr.wireHWots, query_word 1 (by decide) _ hj]
 
 /-- UNTESTED. Position 0 of the offer reader tests the left child. -/
 theorem nodeAt48_left {x : Offer} (h : x.ok) (y : Node) : nodeAt48 x.query 0 y = true ↔ x.a = y := by
@@ -40,8 +40,8 @@ theorem nodeAt48_left {x : Offer} (h : x.ok) (y : Node) : nodeAt48 x.query 0 y =
     rw [header h, Nat.shiftRight_eq_div_pow, Alias29.Shortage.Site.nodeHiBit_toNat, tag]
     unfold ok at h
     omega
-  have w2 : unpackWord x.query.2 (2 + 2 * 0) = nodeLo0 x.a := by rw [word x (by decide)]; rfl
-  have w3 : unpackWord x.query.2 (3 + 2 * 0) = nodeLo1 x.a := by rw [word x (by decide)]; rfl
+  have w2 : unpackWord x.query.2 (2 + 2 * 0) = nodeLo0 x.a := by rw [word x (j := 2 + 2 * 0) (by decide)]; rfl
+  have w3 : unpackWord x.query.2 (3 + 2 * 0) = nodeLo1 x.a := by rw [word x (j := 3 + 2 * 0) (by decide)]; rfl
   unfold nodeAt48
   rw [w0, w2, w3]
   simp only [Bool.and_eq_true, beq_iff_eq]
@@ -60,8 +60,8 @@ theorem nodeAt48_right {x : Offer} (h : x.ok) (y : Node) : nodeAt48 x.query 1 y 
     rw [header h, Nat.shiftRight_eq_div_pow, Alias29.Shortage.Site.nodeHiBit_toNat, tag]
     unfold ok at h
     omega
-  have w2 : unpackWord x.query.2 (2 + 2 * 1) = nodeLo0 x.b := by rw [word x (by decide)]; rfl
-  have w3 : unpackWord x.query.2 (3 + 2 * 1) = nodeLo1 x.b := by rw [word x (by decide)]; rfl
+  have w2 : unpackWord x.query.2 (2 + 2 * 1) = nodeLo0 x.b := by rw [word x (j := 2 + 2 * 1) (by decide)]; rfl
+  have w3 : unpackWord x.query.2 (3 + 2 * 1) = nodeLo1 x.b := by rw [word x (j := 3 + 2 * 1) (by decide)]; rfl
   unfold nodeAt48
   rw [w0, w2, w3]
   simp only [Bool.and_eq_true, beq_iff_eq]
