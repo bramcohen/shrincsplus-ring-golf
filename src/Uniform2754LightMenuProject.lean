@@ -63,7 +63,7 @@ theorem positive_flatBase (r : ℕ → ℕ) (t : Fin 28) (i : Fin 3) (m : ℕ) :
 
 theorem flatBase_low (r : ℕ → ℕ) (t : Fin 28) (i : Fin 3) (m g j : ℕ) (h : j < 4) :
     flatBase r t i m g j = max 1 (r (flatIndex t i m g j)) :=
-  projectMenu_low _ g j h
+  projectMenu_low (fun g j => max 1 (r (flatIndex t i m g j))) g j h
 
 #print axioms positive_flatBase
 #print axioms flatIndex_inj
