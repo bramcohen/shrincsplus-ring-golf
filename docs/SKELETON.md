@@ -801,6 +801,18 @@ for the 2,753 design before compatibility can be asserted: this is the size of t
 not new theory. Second test: a predictable prefix is possible, from a chronological
 padded simulator with first-only ownership; classification is a separate question.
 
+**Lemma 20 on the cleaner route: the obstruction, stated (W2; open).** The kept award is
+`1[actual dispatch win ∧ keep]`, not the paper's `Z`. If the unrestricted dispatch win
+has the observed law, the global gap is exactly **`Pr[usable ∧ win ∧ ¬keep]`**: the
+chance of a real win that `keep` throws away. The largest admissible `keep` rejects a
+winning tuple when *some* compatible decomposition and *some* coupled witness violates
+`valid` or `compare`, so what must be bounded is the probability of an existential
+projection. Neither an average over sampled tables and tapes nor the old bound on `Z`
+bounds that. Constraint on any fix: protected and hidden events stay paid inside the
+retained proof; only genuine residual exceptions may be removed by `keep`. W2 is writing
+the precise criterion. This is now the sharpest open math item on the reduction side.
+(`Uniform2753KeptA.md` at `e4449f60c` files the compatibility test in full.)
+
 **The 17 premises of `fundedRun21`, by supplier on main (Amine, reading only).** None
 has a hypothesis-free supplier. Five need none (three are arithmetic on free prices,
 two are parameters of the claim). The rest: `prior`, `matchKeys` (structural, not
