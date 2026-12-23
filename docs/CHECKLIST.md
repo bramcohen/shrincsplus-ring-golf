@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 43 of 251 leaf items checked; 78 more partly there.**
+**Count, 23 December: 44 of 252 leaf items checked; 79 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -128,6 +128,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [ ] raise main's warm target by 7.296 μG and re-prove the batched total
   - [ ] lands on `main` with no hypotheses
 - [ ] 2.1.3 `three` (1,870.2 μG)
+  - [x] the branch `bramcohen/w2-three` (73 modules, the three-grid opening) builds sound in isolation (6,396 modules, 0 failures, 0 private-only imports) and is merged on public `main` at `211d92210`, 23 Dec. This attaches the root's files to `main`; it does not by itself say the root's price is proved
   - [~] grid (W2's branch; building)
   - [ ] grid cap and excess proof
   - [ ] lands on `main` with no hypotheses
