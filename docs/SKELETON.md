@@ -139,6 +139,23 @@ are restated over a generic image (the pattern `CheckFull.full` already uses), v
 coverage goes from 2 to 10 of 30 sections and from about 377 to about 613 of 1,843 words.
 The uncovered core (`unpack_sig`, `bgs_verify`, `ht_verify`, `path_slots`) is untouched.
 
+*Follow-up (Dan, `eade5c3bf`; decoding computed, theorem hypotheses read).* **Nothing
+has to be restated:** all eight routines already have a theorem over an arbitrary image
+with a `CodeAt image base CODE` hypothesis on main (`houtNodeM_spec`, `merge_run`,
+`runChain_spec`, `leafPos_spec`, `divmod128_64_spec`, `Dp.build_run`, `foldBuf_of`,
+`runFoldHigh_of` / `runFoldLow_of`); the sign files only instantiate them. What verify
+lacks is the instantiation, about one line each, using the location lemmas `Sections`
+already has for all 30 labels. Decoding: no `jal` inside any of the eight (calls out are
+by `ecall`); each ends in one `jalr x0, x1, 0`, a plain return; all conditional branches
+stay inside their routine except one, `run_fold` to `fold_go`, a single `jal` whose word
+differs per image because it jumps back to `run_chain` at a different distance. That is
+the one image-specific hypothesis (`FoldAt`, for the low path of `run_fold`), supplied in
+sign and keygen as a literal with two `rfl`. None of the hypotheses names the sign image,
+the sign-only table or a return-address constant. Not checked: that the fixed absolute
+addresses in `hout_nodem`, `hash_merge_m` and the table addresses of `build_dp0_only`
+are valid in the verify data layout beyond the common block, and that verify calls
+`leaf_pos` and `build_dp0_only` with the same layer tables.
+
 *Sign cycles: room exists under a cutoff already on main (W2, same day, reading).*
 `Alias29Cycles:82-83` has a sign bound with the block count cut at 94,561,149 that leaves
 19.6 billion cycles of room, and `Alias29Powers:85` with `Alias29Retry.cutoff_finite`
