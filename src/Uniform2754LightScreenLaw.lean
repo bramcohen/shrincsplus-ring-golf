@@ -23,14 +23,28 @@ open CellChoice.Build CellChoice.Build.KeyTail
 /-- UNTESTED. A decoder for the strong game, from `Projection.law`. -/
 theorem strong_accDist (u : Key) (f : Failures) (h : strong f) :
     ∃ dec : BitVec 256 → Option Answer,
-      𝒮[_root_.Alias29.TableRun.accDist (config (strongKey u f h).model.game)] = 𝒮[Projection.decodeLaw dec] :=
-  ⟨Projection.classify _ _, Projection.law _ _⟩
+      𝒮[_root_.Alias29.TableRun.accDist (config (strongKey u f h).model.game)] = 𝒮[Projection.decodeLaw dec] := by
+  have e : _root_.Alias29.TableRun.accDist (config (strongKey u f h).model.game) =
+      Projection.drawIf (pass (strongKey u f h).m u.t) (dist (strongKey u f h).m u.t) := by
+    unfold _root_.Alias29.TableRun.accDist Projection.drawIf
+    simp only [config, params, Model.game, Key.model, map_eq_bind_pure_comp]
+    try rfl
+  refine ⟨Projection.classify (strongKey u f h).m u.t, ?_⟩
+  rw [e]
+  exact Projection.law _ _
 
 /-- UNTESTED. A decoder for the wide game, from `Projection.wideLaw`. -/
 theorem wide_accDist (u : Key) (a : Wide.SetData) :
     ∃ dec : BitVec 256 → Option Answer,
-      𝒮[_root_.Alias29.TableRun.accDist (config (Wide.game a u))] = 𝒮[Projection.decodeLaw dec] :=
-  ⟨Projection.wideClassify u.t a, Projection.wideLaw _ _⟩
+      𝒮[_root_.Alias29.TableRun.accDist (config (Wide.game a u))] = 𝒮[Projection.decodeLaw dec] := by
+  have e : _root_.Alias29.TableRun.accDist (config (Wide.game a u)) =
+      Projection.drawIf (Wide.pass a u.t) (Wide.dist a u.t) := by
+    unfold _root_.Alias29.TableRun.accDist Projection.drawIf
+    simp only [config, params, Wide.game, map_eq_bind_pure_comp]
+    try rfl
+  refine ⟨Projection.wideClassify u.t a, ?_⟩
+  rw [e]
+  exact Projection.wideLaw _ _
 
 #print axioms strong_accDist
 #print axioms wide_accDist
