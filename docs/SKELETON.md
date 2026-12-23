@@ -119,7 +119,18 @@ None supplies the mask law, physical placement, execution or release for the new
 Bram: "This is a bit of a linear constraint problem on signature time, verification
 time, signature size, and security level." So the hypertree choices are to be read off
 one sheet: each limit with its slack, and each design knob with what it moves in every
-limit. Slack under the adopted design, from today's figures (all estimates on paper
+limit.
+
+**The objective, in two phases (Bram).** First, in the construction: get every
+constraint running right up against its limit, so that security is maximised; slack left
+in size, signing time or verification time is security not bought. Second, when
+proving: trade as much proven security as possible for a simpler, faster, smaller
+proof. Proof size and checking time are constraints of the same kind (32 MiB and 1,000
+entries, 20 thread-hours, 24 GiB).
+
+Read against that, the adopted design is **not yet tuned**: it leaves 7.19 billion sign
+cycles, 627 and 233 compressions and the verify rows unspent, while security room is
+what phase two needs most. Slack under the adopted design, from today's figures (all estimates on paper
 unless marked):
 
 | limit | cap | slack now | source |
@@ -133,6 +144,8 @@ unless marked):
 | keygen cycles | 2^36 | large (0.17 billion used in the 2,755 model) | `Alias29Cycles.fixed` |
 | verify hash calls | 2,258 | not restated for the adopted design | open |
 | verify cycles | limit | unmeasured | open |
+| proof size | 32 MiB, 1,000 entries | far over on the table route (528 MiB closure); needs under 1 MiB of the excluded corpus on the ledger route | memory; phase two |
+| proof check time | 20 thread-hours, 24 GiB | over (35.5 h, one module above the memory cap) | memory; phase two |
 
 Knobs with known exchange rates so far: moduli 124/56 → 120/58 (+0.0033 bits, +91 sign
 compressions, −64 keygen compressions); limit on largest digits 2 → 3 (+0.0068 bits of
