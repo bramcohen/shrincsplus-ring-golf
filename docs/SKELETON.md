@@ -1035,6 +1035,31 @@ Proof from the premises uses only theorems on main plus one generalization
 enter before the schedule split; the receipts route spends the whole per-action
 allowance and `δ` is never added to it.
 
+**Size of the re-instantiation for premise group 4 (Dan, computed by script over main's
+13,997 modules; token matching, so approximate).** The design constants are
+concentrated and hand-written, not generated:
+
+| what changes | modules mentioning it | of which generated |
+|---|---|---|
+| size 2754 | 4 | 0 |
+| the four sums (one definition, `Alt131.lean:29`; literal copies in `Alias29Cycles:97`, `Alias29DpMath:53`, and as immediates in the code images) | 10 with 435, 22 with 396, 6 with both | 1 |
+| `16773` | 18 | 0 |
+| `skipOK` / `Family.test` | 11 / 1 | 0 |
+| `2^26` (fuel and unrelated uses mixed) | 83 | 1 |
+
+202 modules name `Alt131` but only by name. Import closure of `ImagesKeptLazy`: 1,651
+modules, 8.13 MiB, including 22 from the excluded tree. So the port is on the order of
+tens of hand-written modules to edit and about 1,650 to rebuild, plus the code images,
+since the sums appear as immediates there. `2^26` is the diffuse one.
+
+**Verify, shared routines: layout and call sites checked (Dan, computed).** The fixed
+addresses are valid and identical in the verify image (`0x80003200` is a register value,
+not an address); `build_dp0_only` is called twice in verify with argument sequences
+identical to sign, so the tables are the same constants; the eight location lemmas
+exist in the form the generic theorems name; a checklist of the eight instantiations is
+in his `LINKS_VERIFY.md`. One open point: `leaf_pos`'s second argument is loaded from
+offset 104 of a record whose location in the verify image is not traced.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
