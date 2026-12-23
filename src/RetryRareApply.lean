@@ -2,7 +2,7 @@ import RetryScanGap
 import RootGameRareUnion
 namespace Short2755.Primary.RootGame.RetryBudget
 open Windows RateAudit FitsCert ShrincsGolfCandidate.CodeW CountCert
-open Offer (Frozen)
+open Short2755.Primary.Grid.Join.CoverageSplit.RootInput.Offer (Frozen)
 noncomputable section
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5000
