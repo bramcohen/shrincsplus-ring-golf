@@ -1,5 +1,6 @@
 import Uniform2754LightSlicedFixed
 import Uniform2754LightIncomingFixedBridge
+import Uniform2754LightBroadMatrix
 
 /-! UNTESTED. Bridge from `slicedFixed` to `slicedWord 5 u 6 k e l s false false false t` through
 `slicedWord_light`, then `interiorFull_eq`: the fully Init-only interior fee equals `threeInterior u w`
