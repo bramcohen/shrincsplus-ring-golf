@@ -2485,6 +2485,7 @@ globs = [
   "SimRunReject",
   "SimRunStepsSound",
   "SimRunTerminal",
+  "SimRunThenSound",
   "SimVerificationLimits",
   "SingleWord",
   "SmallFinish",
