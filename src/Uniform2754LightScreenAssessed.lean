@@ -23,7 +23,7 @@ open Stopped Windows RateAudit Experiment Alias29.Shortage.Replay
 variable {S : Type} (w : Env S) (sk : SecretKey) (a : Player) (Q L : ℕ) (s : S) (pk : PublicKey)
 variable (g : Game Answer) (dec : BitVec 256 → Option Answer) (row : Row)
 
-theorem Local.comparison_refreshed {D : Finset Query} (sites : siteBook ⊆ D) (roots : book ⊆ D) (cb : Callback)
+def Local.comparison_refreshed {D : Finset Query} (sites : siteBook ⊆ D) (roots : book ⊆ D) (cb : Callback)
     (loss : Pay D) (ok : Salted.Contains D) (x : Snapshot D) (v : Sites → Ans) (yy : Ans)
     (hx : x.2.2 = some (v,yy)) (fib : FibTab) (hsk : x.1.1 = sk)
     (law : 𝒮[accDist (config g)] = 𝒮[decodeLaw dec]) (perm : permitted (Q-2) L)
