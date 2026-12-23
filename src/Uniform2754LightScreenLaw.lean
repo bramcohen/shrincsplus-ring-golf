@@ -27,7 +27,7 @@ theorem strong_accDist (u : Key) (f : Failures) (h : strong f) :
   have e : _root_.Alias29.TableRun.accDist (config (strongKey u f h).model.game) =
       Projection.drawIf (pass (strongKey u f h).m u.t) (dist (strongKey u f h).m u.t) := by
     unfold _root_.Alias29.TableRun.accDist Projection.drawIf
-    simp only [config, params, Model.game, Key.model, map_eq_bind_pure_comp]
+    simp only [config, Counter92.params, Model.game, Key.model, map_eq_bind_pure_comp]
     try rfl
   refine ⟨Projection.classify (strongKey u f h).m u.t, ?_⟩
   rw [e]
@@ -40,7 +40,7 @@ theorem wide_accDist (u : Key) (a : Wide.SetData) :
   have e : _root_.Alias29.TableRun.accDist (config (Wide.game a u)) =
       Projection.drawIf (Wide.pass a u.t) (Wide.dist a u.t) := by
     unfold _root_.Alias29.TableRun.accDist Projection.drawIf
-    simp only [config, params, Wide.game, map_eq_bind_pure_comp]
+    simp only [config, Counter92.params, Wide.game, map_eq_bind_pure_comp]
     try rfl
   refine ⟨Projection.wideClassify u.t a, ?_⟩
   rw [e]
