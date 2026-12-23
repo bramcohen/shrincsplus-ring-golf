@@ -24,6 +24,13 @@ compression budget, the sign cycle bound), changing the design there is a legiti
 move, to be weighed against proving the design as frozen. `Uniform2753Frozen.md` is the
 current candidate, not a constraint.
 
+Why (Bram): the ring layer structure is the idea of this project; the hypertree part has
+always been "do some stuff, copy whatever tricks the leader is using", so it has had far
+less focus and guidance. Working rule drawn from that by the lead: the ring layer gets
+the original proof effort; the hypertree side should stay as close to the leader's as
+possible so that their proofs can be cited, deviating only where a deviation buys bytes
+the target needs.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
