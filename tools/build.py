@@ -21,6 +21,8 @@ ShrincsGolf modules get `-DautoImplicit=false`, the option upstream builds them 
 
 Options:
     --plan            print the number of modules and stop
+    --source-size     measure the local source closure without Lean (exit 0 within limits,
+                      1 over a size or entry limit, 2 incomplete or conflicting options)
     --check-imports   only verify that every import resolves (src/ or an .olean on LEAN_PATH)
     --lake-globs      print the TOML `globs` list of the Uniform2754 library in lakefile.toml
                       (all modules in src/ except the vendored ShrincsGolf ones)
@@ -77,6 +79,9 @@ def header_imports(text):
 VENDORED_ROOT = 'ShrincsGolf'
 VENDORED_ARGS = ['-DautoImplicit=false']
 
+# Non-local import roots recognized by the source inventory, buildable set and scheduler.
+EXTERNAL_ROOTS = ('Init', 'Lean', 'Std', 'Mathlib', 'VCVio', 'RiscvZkvm')
+
 
 def is_vendored(mod):
     return mod == VENDORED_ROOT or mod.startswith(VENDORED_ROOT + '.')
@@ -107,8 +112,43 @@ def all_modules():
     return sorted('.'.join(p.relative_to(SRC).with_suffix('').parts) for p in SRC.rglob('*.lean'))
 
 
+def source_size(order, absent, external):
+    """Measure local Lean sources only, not an assembled submission or its dependencies."""
+    max_entries, max_file, max_total = 1000, 8 * 1024**2, 32 * 1024**2
+    sizes = {}
+    directories = set()
+    for mod in order:
+        path = src_path(mod)
+        rel = path.relative_to(SRC)
+        sizes[rel] = path.stat().st_size
+        directories.update(rel.parents)
+    directories.discard(Path('.'))  # Exclude src/ itself.
+    entries = len(sizes) + len(directories)
+    total = sum(sizes.values())
+    largest = max(sizes.values(), default=0)
+    print(f'{entries}/{max_entries} entries ({len(sizes)} files, {len(directories)} directories)')
+    print(f'{total}/{max_total} bytes total; {largest}/{max_file} bytes largest file')
+    for path, size in sorted(sizes.items()):
+        if size > max_file:
+            print(f'oversized: {path} ({size} bytes)')
+
+    # An absent local import must not silently count as an external dependency.
+    unknown = {m for m in external if m.split('.')[0] not in EXTERNAL_ROOTS}
+    if absent or unknown:
+        print('incomplete: counts are lower bounds for the local source closure')
+        for label, names in [('excluded tables', absent), ('unknown imports', unknown)]:
+            if names:
+                sample = ', '.join(sorted(names)[:10])
+                print(f'{len(names)} {label}:', sample + (' ...' if len(names) > 10 else ''))
+        return 2
+    return int(entries > max_entries or total > max_total or largest > max_file)
+
+
 def main(argv):
     flags = {a for a in argv if a.startswith('--')}
+    if '--source-size' in flags and len(flags) > 1:
+        print('--source-size cannot be combined with other modes')
+        sys.exit(2)
     if '--lake-globs' in flags:
         print('globs = [\n' + ''.join(f'  "{m}",\n' for m in all_modules() if not is_vendored(m)) + ']')
         return
@@ -120,7 +160,7 @@ def main(argv):
     targets = [a for a in argv if not a.startswith('--')] or ['Uniform2754Roots']
     if flags & {'--check-imports', '--missing-tables'} and not [a for a in argv if not a.startswith('--')]:
         targets = all_modules()
-    dirs = lean_path_dirs()
+    dirs = [] if '--source-size' in flags else lean_path_dirs()
     tables = excluded_tables()
     deps, external, missing, absent, pending = {}, {}, {}, {}, list(targets)
     while pending:
@@ -129,6 +169,9 @@ def main(argv):
         if not src_path(k).exists():
             if k in tables:  # a target that is itself an excluded table
                 absent.setdefault(k, set()).add('(target)'); deps[k] = []; continue
+            if '--source-size' in flags:
+                print('incomplete: missing target', k)
+                sys.exit(2)
             sys.exit('Missing module ' + k)
         local = []
         for imp in header_imports(src_path(k).read_text(errors='replace')):
@@ -140,6 +183,8 @@ def main(argv):
         deps[k] = sorted(set(local)); pending.extend(deps[k])
     deps = {k: v for k, v in deps.items() if src_path(k).exists()}
     order = list(TopologicalSorter(deps).static_order())
+    if '--source-size' in flags:
+        sys.exit(source_size(order, absent, external))
     # modules whose closure reaches an excluded table
     direct = {m for by in absent.values() for m in by if m != '(target)'}
     rdeps = {}
