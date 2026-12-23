@@ -66,12 +66,26 @@ Fields of `Screen` (`Alias29ColumnScreen.lean:18`), with what `bramcohen/amine` 
 
 | sub-leaf | field | written | numeric evidence |
 |---|---|---|---|
-| R1 | `D`, `includes`: the query set contains everything the images can ask | no | not identified |
-| R2 | `setup`, `keys`, `lower`, `prior`: sampling matches the original | uses main's `factory`; `prior` not addressed | not identified |
-| R3 | `other`, `pos`, `bound`: queries outside the search are paid for | assumed | not identified |
-| R4 | `laws` | assumed | not identified |
-| R5 | `traces`: the abstract game dominates what the images do | assumed, for a stake and not the actual payoff | not identified |
-| R6 | `rest`, `small`: the two loss terms fit their budgets | assumed | player-path exception: expected q·2^-128, unproved |
+| R1 | `D`, `includes`: the query set contains everything the images can ask | no | none |
+| R2 | `setup`, `keys`, `lower`, `prior`: sampling matches the original | `factory` for `setup`; `Replay.extPrior` (`Alias29ColumnBranching.lean:21`) is exactly `prior`, given R1 | none |
+| R3 | `other`, `pos`, `bound`: queries outside the search are paid for | assumed | the number only: `Stopped.budget` proves `extras Q ≤ 2.791/2^128` on main; nothing checks that it is the right number |
+| R4 | `laws` | assumed | none |
+| R5 | `traces`: the abstract game dominates what the images do | assumed for a stake whose average dominates; per key that is a different quantity from the payoff | none |
+| R6 | `rest`, `small`: the two loss terms fit their budgets | assumed | none, including the player-path exception q·2^-128 |
+
+Evidence column per Amine's search of 23 December: every `.py`, `.sh`, `.md` and `.csv` on
+`main` and his branch for the six quantities involved, and a read of the four
+`generators/alias29*.py` scripts. Nothing was run. No script mentions any of them.
+
+**Open gap in R5.** `Screen.traces` is per key. The written work bounds an average. Amine's
+reading: an average that dominates cannot be turned into the per-key statement, because the
+stake at a key has no relation to the real game at that key. Two ways out, neither proved:
+
+- (a) a new per-key statement: the real game's chance at `k` is at most
+  `stake k - gap k - exceptional k`;
+- (b) change `Screen` so the premise is an inequality between averages. The one theorem
+  that consumes `traces`, `Ledger.stoppedTop`, splits keys into strong and usable per key,
+  so that step would be redone on averages. Not checked to be possible.
 
 #### Where the upper trees are (reader's trace, 23 December; statements read, nothing built)
 
