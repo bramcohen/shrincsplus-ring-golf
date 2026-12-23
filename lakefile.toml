@@ -2217,6 +2217,7 @@ globs = [
   "RootFundOne",
   "RootFundPad",
   "RootFundPrior",
+  "RootFundPriorAt",
   "RootFundRetry",
   "RootFundRetryShort",
   "RootFundScheme",
