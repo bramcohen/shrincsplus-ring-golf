@@ -901,6 +901,24 @@ reduces to supplying four things to `underAverage`:** `Screened` at the caps (pr
 (the physical observation equality: the paper reduction), and the two outer bounds
 (`loss`, `top`). This replaces the six-input statement above as the target.
 
+The public ledger field by field (Amine, same day, reading only), for what carries to
+2,753:
+
+| field | statement | tied to |
+|---|---|---|
+| pool | `a + d ≤ 22400` | budget constant; the 2,754 margin `scale = 4379/4002`, `gain` |
+| hd | `d ≤ 3200` | budget constant |
+| mean | `g.sumFee linearFee ≤ 40000/10^6` | the grid (three tiers, 28 indices), constant 40,000 |
+| reg | `g.sumFee directFee + reserve ≤ a/10^6` | the grid; holds by definition (`ring`) |
+| hc | `c.pooledCost + 2/10^16 ≤ d/10^6` | the heavy caps (`npos`, `Zm`, `remainder`, `acc·2^127`), `pad` |
+| nx, ny | scores nonnegative | nothing, in form |
+| localPrice | `regular ≤ x.score + y.score` | the 44 slots, guard terminal, the ticket type; holds with equality, split at `n = 28` |
+
+Everything a field is tied to is a lower-block object (grid, slots, loads, caps) or a
+budget constant; none mentions tree-path digits or hypertree widths. The one thing to
+watch is the ticket type, which follows the digest parameters. Not read: the values of
+`npos`, `Zm`, `remainder` and the definition of `physical`.
+
 Decode and reduce lower counts (Amine, same day, reading only): the smallest fibre of
 `decode` has density at least `1 − 65/2^64` and of `reduce` at least `1 − 2^-128`, so both
 constants in the chain hold; the hand arithmetic cross-checks against `rate` in
