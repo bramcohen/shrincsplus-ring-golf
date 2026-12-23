@@ -2445,6 +2445,7 @@ globs = [
   "TerminalBridge",
   "TerminalPool",
   "TerminationCases",
+  "TerminationFromExecute",
   "TerminationNoUnfinished",
   "Tight",
   "TightCoverage",
