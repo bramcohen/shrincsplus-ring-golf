@@ -5,7 +5,7 @@ counter returns exactly a failure: the state unchanged, zero cycles and zero com
 the `none` branch of `fetch` in the definition of `execute`, which charges nothing. -/
 
 namespace ShrincsGolf.Riscv
-open OracleComp
+open OracleComp RiscvZkvm.Rv64
 
 theorem evaluated_fetch_none {image : Image} {s : MachineState} (hash : Hash) (fuel : Nat)
     (hf : fetch image s = none) :
