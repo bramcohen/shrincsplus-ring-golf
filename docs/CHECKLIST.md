@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 54 of 273 leaf items checked; 78 more partly there.**
+**Count, 23 December: 54 of 275 leaf items checked; 79 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -318,6 +318,8 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [ ] a checker that fits the time gate: 8.55 million checks and 27.8 MiB as files today, 60 hours at the measured rate
     - [~] `other`, on paper (greimela, `5691500af`, 23 Dec): the name covers two things. The boolean mean in `FinalEvent.Input` is immediate on `pure false`. The real item is the shape inequality: with late = piece it reduces to a weighted sum over 224 joint shape columns, plus an ordered guard comparison for arbitrary load (256 sums over 1,856 `Census.cellValue` terms); 96 later class-8 cells and 416 small guard cells are empty by count. Not yet read by a second party
     - [ ] `other`: numerical certificates for the 224 shape rows (fit running, local Opus agent) and for the guard sums (first evaluation attempt NOT FOUND, local Opus agent, 23 Dec, `deepterms/guard/REPORT.md`: the fold averages over every ticket and its rates depend on the ticket's path, so there is no ticket-free transition system to run or fit; candidate routes are a label-only majorant of `routeRate` with a monotonicity lemma, or extending the `NativePaid` route past load 28; back with greimela): NO upper evaluation of the `cellValue` folds exists on any tree (Dan, `seam/CENSUS_UPPER_SEARCH.md`): everything is symbolic; the guard tick tables are transcribed archive values with no theorem relating them to `cellValue`, and their own header names `GuardSound` as the missing piece
+    - [~] guard on paper for arbitrary load (greimela, `7bc1ae254`, 23 Dec): the guard event cost is at most L times the root of a receipt satisfying four inequality sets; no numerical rows; unread by a second party
+    - [ ] NAMED INPUT, not proved: the receipts themselves. None is constructed on any tree, including for loads up to 28 (`Receipt.valid` and `settle` take them as hypotheses). Either build them or replace by the profile-maximum bound now being evaluated (alternate (3))
     - [x] soundness flag resolved from source (local Fable agent, `CENSUS_MASS.md` section 10; read, nothing run): Lean has two folds. The grouped fold (`Uniform2754LatePrefixFold`, public) is what `census_le_prefix_general` bounds and what the splice and LP figures are certified against. The exact-stale fold (`Uniform2754LateExactPrefixFold`, recovered sources, not on public `main`) is the one the Lean Dual is proved against; the marked dual used its rule
     - [ ] a Lean link from a dual certificate to the census on the fold actually used: exists for the exact-stale fold (`unrounded`, `Fast.Bound.census_sum`); no grouped-fold analogue found
     - [ ] the LP checker's chain coefficients dominate the fold's moves, move by move (argued and checked only in total so far)
