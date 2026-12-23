@@ -26,7 +26,7 @@ def nodeAt48 (q : Query) (i : Nat) (y : Node) : Bool :=
     (((unpackWord q.2 0).toNat >>> 48) / 2 ^ i) % 2 == nodeHiBit y
 
 theorem word (x : Offer) {j : Nat} (hj : j < 8) :
-    unpackWord x.query.2 j = (if j = 0 then BitVec.ofNat 64 (TAG_H_WOTS + (x.l % 16) * 2 ^ 8 +
+    unpackWord x.query.2 j = (if j = 0 then BitVec.ofNat 64 (Sr.TAG_H_WOTS + (x.l % 16) * 2 ^ 8 +
       (x.leaf % 4096) * 2 ^ 12 + (0 % 2 ^ 24) * 2 ^ 24 + nodeHiBit x.a * 2 ^ 48 + nodeHiBit x.b * 2 ^ 49)
       else if j = 1 then BitVec.ofNat 64 x.tree else if j = 2 then nodeLo0 x.a else if j = 3 then nodeLo1 x.a
       else if j = 4 then nodeLo0 x.b else if j = 5 then nodeLo1 x.b else 0) := by
