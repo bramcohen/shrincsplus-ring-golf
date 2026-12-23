@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 9 of 83 leaf items checked; 20 more partly there.** Update this line whenever a box
+**Count, 22 December: 9 of 83 leaf items checked; 21 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -107,7 +107,7 @@ Background and the record of findings: `docs/SKELETON.md`. The reduction as one 
   - [ ] byte binding for the concrete verifier
   - [ ] signer scan length `T = 2^25` used consistently
     - [x] retry certificate survives at `2^25` (`R^(2^25) = 2^-403.4`; bound `≤ 2^-389` unchanged)
-    - [ ] every other `T`-specific inequality checked at `2^25`
+    - [~] every other `T`-specific inequality checked at `2^25` (W2 audit by script: 66 review targets, live scalar checks pass; three legacy fuel tests stay at `2^26`, no consumers; not yet rerun by the lead)
     - [ ] the ~70 modules and the sign image changed
 - [ ] 2.2.5 Group 3: the comparison of observed wins with kept wins
   - [ ] bound on wins that the filter discards (preferred route), or
