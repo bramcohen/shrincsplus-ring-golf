@@ -15884,6 +15884,7 @@ globs = [
   "VerifyInitialReadback",
   "VerifyInitialSignature",
   "VerifyNeverUnfinished",
+  "VerifyStartInvariant",
   "WeakMask",
   "WeakMean",
   "WeakRate",
