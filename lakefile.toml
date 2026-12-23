@@ -1900,6 +1900,7 @@ globs = [
   "EvaluatedFetchNone",
   "EvaluatedHalt",
   "EvaluatedOrdinaryFailure",
+  "EvaluatedOrdinaryStep",
   "EvaluatedPrefixFailure",
   "EvaluatedPrefixHalt",
   "ExactBit",
