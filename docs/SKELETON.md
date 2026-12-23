@@ -28,7 +28,7 @@ moves a cell.
 | P3 `incomplete` | first moment, cell checks | replay agrees, 508.13 | written | conditional on main; catalogue generated |
 | P4 `late` | first moment, weighted closed form | replay agrees, 1,144.000 | written | closed on a branch, compiling |
 | P5 `retained` | first moment, warm and terminal | replay agrees, 951.624 / 117.579; a branch pins 958.920 | written | branch, compiling |
-| P6 `deep` | ordered accounts | none identified; proved 1,798.640 against 1,012.982 needed | ten hypotheses, support unknown (W5 asked) | conditional on a branch |
+| P6 `deep` | ordered accounts | **open**: no single assignment satisfies all eleven premises; two fail as booked; floating forecast after rebooking about +1 μG | conditional; premises must be restated after rebooking | conditional on a branch |
 | R1 `includes` | queries of the images lie in the declared set | none | none | none |
 | R2 `setup`, `prior` | sampling matches the original | none | `prior` follows from R1 | `factory`, `extPrior` on main |
 | R3 `other`, `bound` | outside queries paid by a one-time allowance | arithmetic only (`Stopped.budget`) | none | the arithmetic |
@@ -102,7 +102,7 @@ this list.
 |---|---|---|---|---|---|
 | 1 | R5: `traces` is per key, the written work bounds an average | no argument exists; the security field rests on it | neither a per-key statement nor an averaged `Screen` can be proved | write the argument for (a) or (b) on paper | W2: (a) is false, (b) works with three new `Screen` fields and `stoppedTop` unchanged; unreviewed. Remaining: the per-key charge of the stake |
 | 2 | R6: the secret-address event (player path) | if it is not paid by the per-query charge `c`, it costs about half the whole allowance, against a 22,400 μG pool | the event is not inside the charged "other" event | show the event is charged by the 1/2^128 term already inside `c` (`Alt131.guard`), or restate the game so it is | accounting done (below): affordable only as part of `oth`; the real `oth` is not written down |
-| 3 | P6 `deep` | proved 1,798.640; needed 1,012.982; the difference, 785.658, is three times the 247.423 reserve | the ten hypotheses of `deep_of_accounts` do not all hold numerically | evaluate each of the ten numerically from the workbook | not started |
+| 3 | P6 `deep` | proved 1,798.640; needed 1,012.982; the difference, 785.658, is three times the 247.423 reserve | the ten hypotheses of `deep_of_accounts` do not all hold numerically | evaluate each of the ten numerically from the workbook | audited by W5: two premises fail as booked, three have no bound; one exact common assignment is the next step |
 | 4 | the 2,753 scheme itself | everything about the candidate is redone for it | the parameters do not fit, or the upper-tree chain's hypotheses fail | parameter check runs and passes (below); read the `Uniform2753*` chain and add its open hypotheses as leaves | check run; chain not yet read |
 | 5 | I2: keygen compression budget | proved deterministic bound 491,162 is above the budget 395,263 | the expectation is also above budget | compute the expected keygen compressions | not started |
 | 6 | I3, I5: verify cost | verify is the least covered image; allowed 2,258 calls and 550,600 cycles at 2,753 | the real image exceeds either | measure the verify image on the emulator, worst case | not started |
@@ -139,6 +139,27 @@ missing is the real `oth`: no `Key`, `Screen` or `Reduction` is constructed, so 
 not say what `oth` is. The derisking statement is now precise: **write down the real
 per-query bad event as a union of named events, and show its probability is at most
 0.948/2^128 + 1/2^128 + 1/2^184.** `c` depends on the upper trees, so this is redone for 2,753.
+
+Item 3, `deep`, numeric audit by W5 (23 December; `W5DeepEvidence.md` and `.py` on private
+`bramcohen/w5-census` `ad6582e23`; not rerun by the lead). `deep_of_accounts` has eleven
+named premises. In ticks (2^20 ticks = 1 μG):
+
+| premise | result | margin |
+|---|---|---|
+| `ht` terminal | supported | +1.19e-8 final |
+| `cap` (S+F+C ≤ 557,441,825) | supported with the archived allocations | +15,206,200 |
+| `hr` | supported as an archive diagnostic; one physical schedule unverified | 0 against the delta cap |
+| fine / coarse | supported, conditional on archived end prices | +9.05, +17.22 |
+| `start` | partial: 0 by construction; no full physical class cover | |
+| `hp` | **does not hold with the booked budgets**: needs 193,141,888 more ticks (184.2 μG) | |
+| `gap` | **literal form fails**: −4,802 at the worst load, 18 failing loads, 576 failing dates; an adjusted invoice fits | +0.537 adjusted |
+| `shortFine`, `other`, `short` | no standalone bound | none |
+
+The premises interact. Rebooking `hp` exactly, holding the rest fixed, takes `cap` to
+−177,935,688. A scout rebooking of everything leaves `cap` at +1,069,161 (about 1.02 μG)
+as a floating-point forecast. **No single assignment satisfying all premises exists yet.**
+So `deep` at 1,012.982 is not shown false, and is not supported: the estimate-of-truth
+stage is open, with a forecast margin near 1 μG.
 
 Item 4, parameter check (run 23 December, `uniform2753_check.py uniform2753_input.json`):
 the integer product has positive spare bits for the listed moduli (for example 0.0072 at
