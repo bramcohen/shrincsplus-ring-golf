@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 10 of 156 leaf items checked; 48 more partly there.** Update this line whenever a box
+**Count, 22 December: 12 of 159 leaf items checked; 47 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -68,7 +68,10 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
 - [x] 1.2 Hypertree parameters fixed: moduli 124/56, digits 21/22/21/22, sums 436/396/434/397, skip the two largest digit values
 - [x] 1.3 Few-time signature: unchanged from the present design
 - [ ] 1.3a Hypertree count screen restored (adopted 22 Dec: local-width start count at most 2 at all selectors, signer and key selection only; zero wire bits, verifier unchanged; acceptance ratios 0.99967 / 0.99793 / 0.99968 / 0.99784 by layer; supplies the premise the carried accounting argument needs)
-  - [~] exact census and wire delta (W2; not yet reproduced)
+  - [x] exact census: accepted counts, hit ratios and new search quotas reproduced, and recounted by an independent direct DP (lead subagent, `lead-build/guardcheck/REPORT.md`)
+  - [x] hash budget with the screen: signing reserve 977 → 627, keygen 233, reproduced by rerun (price model itself not audited)
+  - [ ] wire delta zero: by reading only (the codec inputs are untouched); no script checks it with the screen in
+  - [ ] the script's screen predicate matches the Lean definitions (`Admissible`, `skipOK_iff`, local top at layer 3)
   - [ ] retry bound and signing cycle model re-priced with the screen (the old search-budget gate fails on all four layers; replacement ceilings proposed)
   - [ ] new search and budget proofs
 - [ ] 1.4 Narrowed accepted index range: choose the cutoff `u` (last, after the signing model prices the skip rule)
