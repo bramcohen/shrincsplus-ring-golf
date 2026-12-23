@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 9 of 83 leaf items checked; 21 more partly there.** Update this line whenever a box
+**Count, 22 December: 9 of 86 leaf items checked; 21 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -36,11 +36,11 @@ written and reproduced, whatever the state of its Lean.
 
 | # | item | what is unknown | owner |
 |---|---|---|---|
-| R1 | 2.2.5 comparison of observed wins with kept wins | **attempted 22 Dec, obstruction named, still open** (W2, `Uniform2753R1Replay.md` `9681244c7`): for a fixed prefix, an exterior answer is independent of the starts, and the outside-read condition forces the projection to equal it; qualifying comparisons where it differs are necessarily discarded, and neither a joint win estimate nor a receipts classification follows from the prefix identities. Not a disproof of the global inequality. Needed: the missing inequality as a standalone statement. **Route proposed 22 Dec (W2, being written):** follow the leader, which counts a bad check as a detached win and prices it instead of deleting it (`RedPkGAns.closed_ans`, `RedPkJMain`, `S54/Replay.split_bill` at `7f158394`): widen the kept event to include these reads and add an indicator of a `secretAt` read on the comparison path to the retained fee, averaged over the detached path and paid per tag-2 ask from room `MeterBound.other_bound` has | W2 |
+| R1 | 2.2.5 comparison of observed wins with kept wins | **attempted 22 Dec, obstruction named, still open** (W2, `Uniform2753R1Replay.md` `9681244c7`): for a fixed prefix, an exterior answer is independent of the starts, and the outside-read condition forces the projection to equal it; qualifying comparisons where it differs are necessarily discarded, and neither a joint win estimate nor a receipts classification follows from the prefix identities. Not a disproof of the global inequality. Needed: the missing inequality as a standalone statement. **Route written 22 Dec (W2, `Uniform2753R1Detached.md` `48b8dd55a`; not yet read by a second party; remaining scope named in its last paragraph):** follow the leader, which counts a bad check as a detached win and prices it instead of deleting it (`RedPkGAns.closed_ans`, `RedPkJMain`, `S54/Replay.split_bill` at `7f158394`): widen the kept event to include these reads and add an indicator of a `secretAt` read on the comparison path to the retained fee, averaged over the detached path and paid per tag-2 ask from room `MeterBound.other_bound` has | W2 |
 | R2 | 2.2.4 verifier descent, physical premises | **first pass 22 Dec, still open** (W2, `Uniform2753R2Physical.md` `ab5a65d15`): the largest sound grant is the intersection of authorized forward sets over reachable issues with the same inputs, history and message; needed and missing: response visibility from the closure of that intersection plus prior releases (failure cases included); owner packet equality before `Root.unique`; and the service's `check` is an arbitrary callback that admits an empty internal log | W2 |
 | R3 | 2.2.6 `LocalMatches` | never proved for any service; whether the argument written for 2,754 survives the 2,753 changes | W2, sizing by Dan |
 | R4 | 2.3.2 hypertree laws for the 2,753 trees | eight witnesses missing out of 35 paper items | W2 |
-| R5 | 2.1.6 `deep` | three short terms have no numbers at all | lead (compute), W2 |
+| R5 | 2.1.6 `deep` | **sharpened 22 Dec** (local study, `lead-build/deepterms/REPORT.md`): the three terms are the hypotheses `shortFine`, `other`, `short` of `deep_of_accounts` (558 + 2,784 + 64 cells, loads 29 to 77). Model numbers exist (17.97 μG, already inside the 1,011.37 assignment); what is missing is **any proved bound on the physical events** for these ranges: the nearest theorems stop at `j < 26` or load 28. Second unknown: under the fresh exact-fold moments `shortFine` rises by 30 to 55 μG (reserve covers it) and `other` cannot be priced at all (no fresh rows at its dates) | needs an owner |
 | R6 | 1.5.3 verify cycles | exactly at the call limit; never measured | lead |
 | R7 | 2.1.2 `retained` | main's warm target is 7.296 μG short of the only proof | lead |
 | R8 | 4.1 to 4.3 submission gates | 528 MiB against 32; no route to fit is demonstrated | held behind the proof |
@@ -98,7 +98,11 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
 - [ ] 2.1.6 `deep` (1,013.0 μG)
   - [x] exact common assignment exists on paper (1,011.37 μG)
   - [ ] regenerated endpoint table, or the looser table at +170.7 μG
-  - [ ] the three short terms, which have no numbers yet
+  - [ ] the three short terms (`shortFine`, `other`, `short` of `deep_of_accounts`; model total 17.97 μG)
+    - [ ] a theorem bounding `occurrenceCost` at the partial placements `j = 26..33` for loads 29 to 77 (extend `gapPrice`, which stops at `j < 26`)
+    - [ ] a theorem bounding `piece` at `j = 33..43` (the 2,784 `other` cells; 128 have no model number of their own)
+    - [ ] decide archived or fresh moments; if fresh, exact-fold rows at dates 34 to 40
+    - [ ] `deep_of_accounts` brought to main (now on the `w5-owner-followups` branch)
   - [ ] accounts proof on `main`
 - [ ] 2.1.7 Assembly: the six give `Screened lo hi` under the two caps
 - [ ] 2.1.8 Optional margin: direct outer bound, +60.65 μG (theorem stated on paper; all nine windows checked)
