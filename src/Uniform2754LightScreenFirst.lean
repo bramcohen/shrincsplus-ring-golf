@@ -1,5 +1,6 @@
 import Alias29SignPhysical
 import Alias29ColumnHandler
+import Alias29ColumnMatch
 
 /-! UNTESTED. The calls charged to the machine signer, from the plan that simulates it.
 
@@ -14,30 +15,17 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base ShrincsGolfCandidate.S2795.Scheme
 noncomputable section
 
-/-- UNTESTED. For any submission the calls of a run are those of its execution; generic, so nothing concrete is unfolded. -/
-theorem calls_run (sub : ShrincsGolf.Submission) (program : ShrincsGolf.Program) (input : ShrincsGolf.Input sub.sizes program) (h : Hash) :
-    _root_.Alias29.Contest.calls h (sub.run program input) =
-      _root_.Alias29.Contest.calls h
-        (Riscv.execute (sub.image program) CYCLE_LIMIT (initialState sub program input)) := by
-  unfold ShrincsGolf.Submission.run
-  rw [_root_.Alias29.Contest.calls_bind]
-  simp only [_root_.Alias29.Contest.calls_pure, Nat.add_zero]
-
 /-- UNTESTED. For a plan linked to the initial state, the calls charged to the machine signer are those of the plan program, on every answer path. -/
 theorem usedAt_eq_plan {A : Type} {d : Plan A} {top : A → MachineState → Prop}
     {P : A → BitVec 256 → Loop.Guard} (h : Hash) (sk : SecretKey) (m : Message)
     (L : Links d (initialState candidate .sign (sk,m)) top P) :
     Short2755.Primary.RootGame.Alias29.External.Projection.usedAt h sk m =
       hashCalls h (d.program (initialState candidate .sign (sk,m))) := by
-  have run : _root_.Alias29.Contest.calls h (candidate.run .sign (sk,m)) =
-      hashCalls h (d.program (initialState candidate .sign (sk,m))) := by
-    have e : ∀ {α : Type} (p : OracleComp HashSpec α),
-        _root_.Alias29.Contest.calls h p = hashCalls h p := fun _ => rfl
-    rw [calls_run, e]
-    exact (ExecSim.hashCalls_eq (Startup.execute (valid sk m) L) h)
-  simp only [Short2755.Primary.RootGame.Alias29.External.Projection.usedAt,
-    _root_.Alias29.Contest.machinePrograms,_root_.Alias29.Contest.calls_map]
-  exact run
+  have e : ∀ {α : Type} (p : OracleComp HashSpec α),
+      _root_.Alias29.Contest.calls h p = hashCalls h p := fun _ => rfl
+  simp only [Short2755.Primary.RootGame.Alias29.External.Projection.usedAt]
+  rw [_root_.Alias29.Images.KeyFloor.matchRun h candidate .sign (sk,m), e]
+  exact (ExecSim.hashCalls_eq (Startup.execute (valid sk m) L) h)
 
 /-- UNTESTED. The calls of the plan root are charged to the signer. -/
 theorem usedAt_ge_root {A : Type} {d : Plan A} {top : A → MachineState → Prop}
