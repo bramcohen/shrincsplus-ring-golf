@@ -19,7 +19,7 @@ private theorem pass_expand (D R q k x y a c : ℕ) (T : ℕ → ℕ → ℕ) (W
           W (min y (q-x-(k+n))) a (if min y (q-x-(k+n)) = 0 then 0 else c) n e := by
   have clear (v w : ℕ) : (if v = 0 then 0 else v * w) = v * w := by
     by_cases h : v = 0 <;> simp [h]
-  simp only [pass, if_pos size, _root_.Uniform2754.LightBillFold.bill_eq _ _ _ _ _ _ size,
+  simp only [_root_.Uniform2754.LightCountBill.pass, if_pos size, _root_.Uniform2754.LightBillFold.bill_eq _ _ _ _ _ _ size,
     lightSumTo_eq, clear]
 
 theorem pass_linear (D R q k x y a c : ℕ) (W : Prices) (size : k+x ≤ q)
