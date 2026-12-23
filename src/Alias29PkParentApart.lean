@@ -27,6 +27,7 @@ theorem wireCircuit_ne_merge (blocks : Nat) (hb : 1 ≤ blocks) (kind layer word
   rw [query_word blocks hb _ (show 0 < 8 * blocks by omega)] at a
   have b : unpackWord (Pk.merge p).2 0 = 0x80003200#64 := by
     rw [Pk.merge, query_word 1 (by decide) _ (show 0 < 8 * 1 by omega)]
+    rfl
   rw [b] at a
   first | rw [if_pos rfl] at a | skip
   exact packHdr0_ne_merge_header TAG_CIRCUIT kind layer idx1 idx2 step _ h (by simpa [wireCircuit] using a)
