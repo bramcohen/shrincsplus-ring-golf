@@ -35,7 +35,7 @@ moves a cell.
 | R4 `laws` | tail laws on tree positions; redone for 2,753 | none | none | none |
 | R5 `traces` | averaged bridge with a target (W2), consuming theorem unchanged | none | bridge argued by W2 and checked against sources by Amine; the content, `E[actual] ≤ E[chance] + E[gap] + E[exceptional]`, has no argument | lemmas on Amine's branch, uncompiled |
 | R6 `rest`, `small` | secret-address event must sit inside the per-query bad event | accounting read: no slack outside `c` | the real bad event is written nowhere | none |
-| I1–I5 images | whole-run theorems per image | keygen bound 491,162 above budget 395,263; verify unmeasured | keygen written; sign conditional on `Links`; verify three sections | keygen on main |
+| I1–I5 images | whole-run theorems per image | keygen bound 491,162 above budget 395,263; verify unmeasured | keygen written; sign reduces to one routine (`pack_sig`, `PackOk`) in the private tree; verify: 2 of 30 sections proved, about 377 of 1,843 words | keygen on main |
 | A admission | direct | n/a | n/a | proved for 2,755 |
 
 Counts: 16 parts; approach stated 15, estimate present 6, math complete 3
@@ -460,7 +460,7 @@ by the lead at `Alias29SrVerified.lean:25`). Statements were read, not proof bod
 | image | whole-run theorem on main | gives | open |
 |---|---|---|---|
 | keygen | `keygenPhysical`, no hypotheses | output = ideal key; compressions ≤ 491,162; cycles ≤ `Cycles.keygen` < 2^36 | nothing for termination beyond a short corollary |
-| sign | `SignPhysical.run` (`Alias29SignPhysical.lean:29`) | output = ideal program; compressions = ideal's; cycles < `CYCLE_LIMIT` | hypothesis `Links` for the initial sign state; nothing on main concludes it |
+| sign | `SignPhysical.run` (`Alias29SignPhysical.lean:29`) | output = ideal program; compressions = ideal's; cycles < `CYCLE_LIMIT` | hypothesis `Links` for the initial sign state. Corrected 23 December (Dan): `Shared.links` (`Alias29TreeCommon.lean:69`, main) concludes it, given `attempts` and `guard` |
 | verify | none | three section theorems only (520 cycles, 119 steps, 283 steps / 397 cycles) | the whole run |
 
 Per field:
@@ -471,6 +471,30 @@ Per field:
 | I3, I5 verification cycles and compressions | n/a | n/a | absent; no `C` chosen; gates are `C ≤ 551,000` and compressions ≤ 2,259 |
 | I2 compression budgets | deterministic bound 491,162 is above `BUDGET_KEYGEN` 395,263, so a moment statement is needed; none exists | numeric certificate exists (`moment_lt`), expectation statement absent | n/a |
 | I1 completeness | keygen success proved | matches ideal under `Links` | no statement that verify accepts what sign outputs |
+
+**Sign and verify, field by field (Dan, `seam/LINKS_VERIFY.md`, `60acf4ed9`; statements
+only; the lead verified `Shared.links` on main and nothing else).**
+
+Sign. `Links` has three fields: `tree`, `attempts`, `guard`.
+- `tree`: `sharedPhysical` (main, no hypotheses) through `Shared.links`.
+- `attempts`: generically from `Contracts.implements` (main), from a record ending in `PackOk`.
+- In the private tree, not on main and never built by the lead: `Alias29HtsLink.connection`
+  concludes the full `Links` from `SparseHtSignSpec` and `PackProof`; `HtsFull.sign_run`
+  proves the first with no hypotheses; `RetainLinks.links` discharges `guard`; and
+  `HtsProgram.throughPack` states the whole sign run from the single hypothesis `PackProof`.
+- **`PackProof` is one routine:** `pack_sig`, entered with return address 5220, runs at
+  most 80,000 steps and leaves exactly the formatted signature in the output buffer. No
+  theorem in either tree concludes it.
+
+Verify. 1,843 words, 30 labelled sections.
+- 2 with a full step theorem (`check_hmsg`, `decode_hmsg_fields`), 1 partial, 1 located only, 26 with nothing.
+- Of the 26, 8 share a label with routines proved for the sign image, but those theorems
+  are stated for the sign image, not generic over the image.
+- By address about 377 of 1,843 words are proved; the core from `unpack_sig` to
+  `fold_buf`, about 750 words, has no theorem.
+
+So for the images: sign is one routine short, in modules that must first be found and
+built; verify is the large gap, and it carries three of the five image fields.
 
 Coverage by image, files with step theorems: keygen 8, sign 46, verify 3. The verify image
 is the least covered and carries three of the five fields.
