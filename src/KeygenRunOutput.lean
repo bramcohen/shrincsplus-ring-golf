@@ -19,7 +19,7 @@ theorem Submission.keygen_run_output_of_final (submission : Submission) (hash : 
     (evalWithAnswerFn hash (submission.run .keygen secretKey)).output = some pk := by
   subst he
   rw [Submission.run_output_of_success submission hash .keygen secretKey hx]
-  unfold readOutput
+  simp only [readOutput]
   rw [readBuffer_eq_of_bytes _ _ _ pk hm]
 
 #print axioms Submission.keygen_run_output_of_final
