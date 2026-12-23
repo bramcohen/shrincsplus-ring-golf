@@ -2480,6 +2480,7 @@ globs = [
   "SignInitialValid",
   "SignInitialZero",
   "SignPartialStrict",
+  "SignPlanOutput",
   "SignRunOutput",
   "SignRunResult",
   "SignSharedLinks",
