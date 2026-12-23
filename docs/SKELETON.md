@@ -581,6 +581,15 @@ averaged fixed-row bound; "unchanged `stoppedTop` through the stake alone" stays
 unjustified. It requires the actual plant, descent and compiler, the masks, and the
 fixed-row estimates.
 
+Second read of step 1 (Amine, same day, reading only). The factor-at-most-1 half looks
+available: `Column.cell` vanishes on invalid cells, `Column.orbit` is exact, and
+`RootGameQuotient.generic` gives the guarded sum; the equivalence of its guard with the
+cell's column bound was not traced. The minimum-fibre reversal is **not on main**: every
+transfer lemma there is one-sided with a maximum fibre ratio (`Fiber.transfer`,
+`maxRatio`, `rootBound`). Step 1 needs three new statements: a lower fibre count for
+decode, one for reduce, and a reverse transfer lemma. The constants `131/2^64` and
+`2^-128` were not checked.
+
 Implementation note from W2 (for the Lean stage, not now): in `Alias29ColumnStopped:39`,
 strengthen `splitRisk` to an infimum over `L`, permitted and `w` of `splitBill`; keep the
 old inequality as a lemma; `allQueries` then proves the mixed bound and only
