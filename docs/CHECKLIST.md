@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 18 of 178 leaf items checked; 57 more partly there.** Update this line whenever a box
+**Count, 22 December: 18 of 183 leaf items checked; 58 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -65,7 +65,7 @@ written and reproduced, whatever the state of its Lean.
 |---|---|---|---|
 | R1 | 2.2.5 comparison of observed wins with kept wins | **route on paper 22 Dec**: the filter is dropped and replaced by a sampled comparison with strikes (leader's treatment); 25 lemmas with written arguments, one second-read so far; **11 physical obligations with no argument yet** (see 2.2.5). Leaves this list when the 25 are second-read and the 11 each have an argument | W2, second read Amine |
 | R2 | 2.2.4 verifier descent, physical premises | **on paper and second-read 22 Dec: no escape found, five gaps, none breaking the route** (W2 notes `Uniform2753R2*`; skeptical review `lead-build/mine/R2_REVIEW.md`). Gaps: (1) the upper join charges a hidden chain-start word whose hiddenness rests on a row the R1 accounting note leaves open; (2) the log note does not say which cache "first use" refers to; (3) "decoder gives some v" needs a lemma; (4) the owner step needs a new mark on merge ticks where marks are forbidden today; (5) the verifier's 2,258 reads must be metered, so the query count moves. Scope: a theorem about the ideal scheme until image correspondence lands. Leaves this list when the five are repaired | W2 |
-| R3 | 2.2.6 `LocalMatches` | **on paper 22 Dec, unread** (W2: `Uniform2753R3Scope`, `R3Visit`, `R3Bills`, `R3Port`): per-visit table with exact retries; a guarded long copy for cost only; the seven program changes mapped. Skeptical read and an independent rerun of the bills in progress | W2; local Fable reader |
+| R3 | 2.2.6 `LocalMatches` | **on paper and second-read 22 Dec: no wrong or route-fails finding** (W2: `Uniform2753R3Scope`, `R3Visit`, `R3Bills`, `R3Port`; review `lead-build/mine/R3_REVIEW.md`). Five gaps listed under 2.2.6, the weightiest being that the paid-lower property for the short signer needs a lemma the notes do not have. The budget repair it relies on was reproduced independently (1.3a). Leaves this list when the gaps are repaired | W2 |
 | R4 | 2.3 hypertree laws for the 2,753 trees | **on paper 22 Dec, unread** (W2, `Uniform2753R4Laws.md`): seven subset laws stated directly on the installed control variable; all original denominators survive. The earlier "eight missing witnesses" were eight endpoint groups: five have paper routes, three remain (see 2.3.2) | W2; skeptical read queued |
 | R5 | 2.1.6 `deep` | **reduced, not closed** (local Fable study, `lead-build/deepterms/R5_ROUTE.md` sections 1 to 5; paper, unverified). Three pieces have routes. The real gap, `other` at sizes 3 to 6, dates 36 to 43, is reduced (Lemma D) to two tables for cuts 40 and 44 and two finite geometric checks, **not yet priced**; three cruder approaches failed. The shared dependency is one numeric statement, `CensusMass` (census ≤ mass per profile); its structure is on main, neither supplier is closed. **Cost if it closes:** on fresh moments `deep` is 1,090 to 1,157 μG against 1,013.0 booked, i.e. 77 to 144 μG out of the 247 reserve (partly extrapolated from one date) | local Fable subagent; tables to an Opus subagent once specified |
 | R6 | 1.5.3 verify cycles | exactly at the call limit; never measured | lead |
@@ -192,7 +192,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [ ] Paper arguments (from W2's `R1Checklist`, `c4a809990`)
       - [ ] R1Detached · A closed-read discrepancy may be paid on the detached path before averaging, with no projection over witnesses.
     - [~] R1Detached · The original comparison budget admits the fixed slack divided by biasFactor once, after reserving the retry debit.
-    - [~] R1Control · Signing memory words 0 and 8 encode the two low key limbs and secretAt words 1 and 2 recover them.
+    - [~] R1Control · Signing memory words 0 and 8 encode the two low key limbs and secretAt words 1 and 2 recover them. First half in Lean on `main` at `845b16135`, 23 Dec: `lowLimbsAt` in `Alias29TreeLowLimbs` (Amine); sound build, 122 modules, 0 failures.
     - [~] R1Control · A tag-2 ask is Outside, has frame none, incurs zero old price and cannot mark.
     - [~] R1Control · At fixed common answers, low replacement preserves topOps, root, cached and prep.
     - [~] R1Detached · Averaging the low half on a common detached path pays the salt flag by floorQ per tag-2 ask.
@@ -262,8 +262,13 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [ ] R2 · Prove the accepting log forces the descent and byte-binding conclusions, or provide a priced event for each additional discrepancy.
     - [ ] Integration · Combine the covers with the common schedule, fixed losses and retry bound, leaving no positive unpriced residual.
 - [ ] 2.2.6 Group 4: `LocalMatches` for the 2,753 service (never proved for any service)
+  - [~] paper argument (W2, `Uniform2753R3Scope`, `R3Visit`, `R3Bills`, `R3Port`), second-read 22 Dec with no breaking finding (`lead-build/mine/R3_REVIEW.md`). The predicate is per visit, over every context, with no horizon, and every consumer uses only the call count, so pricing against a guarded long copy is legitimate. Retry agreement holds by construction; only the call inequality has content
+  - [ ] review gap: the paid-lower property for the short body does not follow from the pointwise call inequality without a patch-restriction lemma
+  - [ ] review gap: what the route consumes is `Retains ∧ LocalPrice` for the guarded visit, unproved
+  - [ ] review gap: fuel and nonce offset must change together for the short-below-long inequality (check against the assembly)
+  - [ ] review gap: the port list omits the users of `makeRanks` (six `Uniform2753*` failure-law files, `CSSumNewSchedule`, `CSNewRounds`, `CSGroupNewAfterChoose`)
+  - [ ] review gap: the owner fee deltas in the guard note (+2, +1, +2) disagree with the tariff and the bills (+2, +2, +2)
   - [ ] port codec, sums, gates, signer and call proofs (tens of hand-written modules; ~1,650 to rebuild)
-  - [ ] call bound and retry agreement for every context
 - [ ] 2.2.7 Second read of the paper lemmas (4 of 30 done)
 
 ### 2.3 Hypertree failure laws for the 2,753 trees
