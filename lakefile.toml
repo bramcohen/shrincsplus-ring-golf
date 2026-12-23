@@ -2494,6 +2494,7 @@ globs = [
   "SimRunBindSound",
   "SimRunFetchNone",
   "SimRunHashSound",
+  "SimRunOutput",
   "SimRunReject",
   "SimRunStepsSound",
   "SimRunTerminal",
