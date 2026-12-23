@@ -5,7 +5,7 @@ carry `ExecCost.Sound` (steps at most cycles, blocks charged), the bound run's t
 the original one together with `c.Sound`, using `ExecCost.sound_add` on `c = c₁.add c₂`. -/
 
 namespace ShrincsGolfCandidate.S2795.Machine.Base
-open ShrincsGolf ShrincsGolf.Riscv
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 
 theorem SimRun.bind_sound {image : Image} {s : MachineState} {α β : Type}
     {ideal₁ : OracleComp HashSpec α} {ideal₂ : α → OracleComp HashSpec β}
