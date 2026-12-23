@@ -165,7 +165,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
 ### 2.2 Reduction (the game argument): one conditional theorem, five premise groups
 
 - [ ] 2.2.1 Leaf theorem taking the pooled price pair
-  - [~] three variants written (Amine's branch; building)
+  - [~] three variants written (Amine's long-lived branch `bramcohen/amine`; first full build of the merge at `2bef41aff`, 23 Dec: 11,372 modules build, 19 fail directly (16 new files on the branch, mostly one stale interface in the `LightScreen*` family; 3 files already on `main`), 1,163 skipped behind them. Not merged; fixes with Amine)
   - [x] outer bound generalized to a fixed loss of up to `2·2^-127` (`Uniform2754FinalFixedLoss`, Amine; on `main` at `79a57d612`, 23 Dec; sound build, 3,356 modules, 0 failures)
 - [ ] 2.2.2 Interface repair: consistency required only on selected, seen queries
   - [~] patch written, five modules (`bramcohen/valid-local`; building, 13,710 modules in scope)
