@@ -12,7 +12,10 @@ theorem table_short_rat (G : ℕ → ℕ → ℚ) (a b : ℚ) (ha : 1/120000 ≤
     (le : a ≤ b) (unit : b ≤ 1) (start : ∀ k, G 0 k ≤ 1) (stop : ∀ n, G n 0 ≤ 1)
     (recurrence : ∀ n k, G (n + 1) (k + 1) ≤ (1 - b) * G n (k + 1) + (b - a) * G n k) :
     G (2^25) 26 ≤ 1/2^395 := by
-  have ha' : (1/120000 : ℝ) ≤ a := by exact_mod_cast ha
+  have ha' : (1/120000 : ℝ) ≤ a := by
+    have h0 := (Rat.cast_le (K := ℝ)).mpr ha
+    push_cast at h0
+    exact h0
   have hb' : (b : ℝ) - a ≤ b/65536 := by exact_mod_cast hb
   have le' : (a : ℝ) ≤ b := by exact_mod_cast le
   have unit' : (b : ℝ) ≤ 1 := by exact_mod_cast unit
@@ -31,9 +34,9 @@ theorem table_short_rat (G : ℕ → ℕ → ℚ) (a b : ℚ) (ha : 1/120000 ≤
         (1 - (b : ℝ)) * ((G n (26 - j) : ℚ) : ℝ) + ((b : ℝ) - a) * ((G n (26 - (j + 1)) : ℚ) : ℝ)
       rw [show 26 - j = (26 - (j + 1)) + 1 by omega]
       have r : ((G (n + 1) (26 - (j + 1) + 1) : ℚ) : ℝ) ≤
-          (((1 - b) * G n (26 - (j + 1) + 1) + (b - a) * G n (26 - (j + 1)) : ℚ) : ℝ) := by
+          (1 - (b : ℝ)) * ((G n (26 - (j + 1) + 1) : ℚ) : ℝ) +
+            ((b : ℝ) - a) * ((G n (26 - (j + 1)) : ℚ) : ℝ) := by
         exact_mod_cast recurrence n (26 - (j + 1))
-      push_cast at r
       exact r)
     (2^25) 0
   have t := key.trans shortChance_25
