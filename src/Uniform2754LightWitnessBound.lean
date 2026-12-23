@@ -32,9 +32,9 @@ theorem EventWitness.bound {Q : ℕ} {actual : ℝ≥0∞} (w : EventWitness Q a
   have normalize : ENNReal.ofReal (((Q : ℚ) * (1/2^127)) : ℝ) =
       (Q : ℝ≥0∞) / 2 ^ SECURITY_BITS := by
     unfold SECURITY_BITS
-    rw [mul_one_div, Rat.cast_div, Rat.cast_natCast, Rat.cast_pow, Rat.cast_ofNat,
-      ENNReal.ofReal_div_of_pos (by positivity), ENNReal.ofReal_natCast,
-      ENNReal.ofReal_pow (by norm_num), ENNReal.ofReal_ofNat]
+    push_cast
+    rw [mul_one_div, ENNReal.ofReal_div_of_pos (by positivity)]
+    simp [ENNReal.ofReal_pow]
   rw [← normalize]
   exact h
 
