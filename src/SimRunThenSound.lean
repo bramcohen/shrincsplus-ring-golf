@@ -6,7 +6,7 @@ keeps `c.Sound` on the extended cost `c.add ⟨k, cyc, 0, 0⟩`, using `Steps.le
 one-line consequence of the existing lemma, which has no soundness conjunct. -/
 
 namespace ShrincsGolfCandidate.S2795.Machine.Base
-open ShrincsGolf ShrincsGolf.Riscv
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 
 theorem SimRun.then_steps_var_sound {image : Image} {s : MachineState} {α : Type}
     {ideal : OracleComp HashSpec α} {m M : Nat}
