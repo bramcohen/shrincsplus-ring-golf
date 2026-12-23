@@ -31,7 +31,7 @@ theorem sixSide_eq (p : Menu) (hits : ℕ → ℕ) (W : Reader) (k s : ℕ)
       mul_zero, zero_mul, zero_add, two, three, Nat.add_mul, Nat.mul_assoc] <;> rfl
   · have zero : W k s true 0 = rootWord k s true 0 := ok s hs true 0 (Or.inl rfl)
     have one : W k s true 1 = rootWord k s true 1 := ok s hs true 1 (Or.inl rfl)
-    simp only [if_pos rfl, slotGroupIndex, slotHitIndex,
+    simp only [↓reduceIte, if_true, slotGroupIndex, slotHitIndex,
       zero, one, two, three, Nat.add_mul, Nat.mul_assoc] <;> rfl
 
 #print axioms sixSide_eq
