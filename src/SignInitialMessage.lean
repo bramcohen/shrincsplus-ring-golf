@@ -22,7 +22,8 @@ theorem initialState_sign_getByte_message (submission : Submission)
   simp only at ha hs
   have hlen : (bytes message).length = 32 := by simp [bytes]
   have hal' : (BitVec.ofNat 64 submission.layout.message).toNat % 8 = 0 := by
-    rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega)]; exact ha
+    rw [BitVec.toNat_ofNat,
+      Nat.mod_eq_of_lt (show submission.layout.message < 2 ^ 64 by omega)]; exact ha
   have hb' : (BitVec.ofNat 64 submission.layout.message).toNat + (bytes message).length + 8
       < 2 ^ 64 := by
     rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega), hlen]; omega
