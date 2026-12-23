@@ -58,7 +58,7 @@ moves a cell.
 | R4 `laws` | tail laws on tree positions; redone for 2,753 | none | none | none |
 | R5 `traces` | replace per-key `Charged` by an averaged fixed-row bound: actual → raw game → chance given the released plant → charge at a row chosen before averaging | none | lemmas 7, 9, 10, 13, 15, 18–26 of the thirty; unreviewed; rests on the plant, descent and compiler, which are paper only | lemmas on Amine's branch, uncompiled |
 | R6 `rest`, `small` | typed per-query charge: every query type pays `(a, b)` with `a + b ≤ c`; second-order terms into `lossCap` | accounting read: no slack outside `c`; the table's rows are exact rationals | written in private `Alias29Game{Bind,Fixed,Transport}.md` (W2's summary); unreviewed | `Alt131.charges`, `Alt131.guard` only |
-| I1–I5 images | whole-run theorems per image | keygen bound 491,162 above budget 395,263; verify unmeasured | keygen written; sign reduces to one routine (`pack_sig`, `PackOk`) in the private tree; verify: 2 of 30 sections proved, about 377 of 1,843 words | keygen on main |
+| I1–I5 images | whole-run theorems per image | keygen: priced count 394,883 < 395,263 and the moment inequality `keygen_le` are on main (491,162 is the worst-case cap used for cycles); verify unmeasured | keygen written; sign reduces to one routine (`pack_sig`, `PackOk`) in the private tree; verify: 2 of 30 sections proved, about 377 of 1,843 words | keygen on main |
 | A admission | direct | n/a | n/a | proved for 2,755 |
 
 Counts: 16 parts; approach stated 15, estimate present 6, math complete 3
@@ -304,7 +304,7 @@ this list.
 | 2 | R6: the secret-address event (player path) | if it is not paid by the per-query charge `c`, it costs about half the whole allowance, against a 22,400 μG pool | the event is not inside the charged "other" event | show the event is charged by the 1/2^128 term already inside `c` (`Alt131.guard`), or restate the game so it is | paper route found (W2, private `Alias29Game*.md`): the event is the `(f, 0)` row of a typed table, every row within `c`; unreviewed, not in Lean |
 | 3 | P6 `deep` | proved 1,798.640; needed 1,012.982; the difference, 785.658, is three times the 247.423 reserve | the ten hypotheses of `deep_of_accounts` do not all hold numerically | evaluate each of the ten numerically from the workbook | audited by W5: two premises fail as booked, three have no bound; one exact common assignment is the next step |
 | 4 | the 2,753 scheme itself | everything about the candidate is redone for it | the parameters do not fit, or the upper-tree chain's hypotheses fail | parameter check runs and passes (below); read the `Uniform2753*` chain and add its open hypotheses as leaves | check run; chain not yet read |
-| 5 | I2: keygen compression budget | proved deterministic bound 491,162 is above the budget 395,263 | the expectation is also above budget | compute the expected keygen compressions | not started |
+| 5 | I2: keygen compression budget | **downgraded 23 Dec.** Not a failed budget: `Alias29Cycles.fixed` proves deterministic core + priced top search (12,511) = 394,883 < 395,263, and `Alias29Powers.keygen_le` proves the moment inequality `rate 395263 ^ (tree 3 + 12511 + 3) < 2^16`. 491,162 is the worst-case cap, used for the cycle bound | the statement tying the image's compressions to that moment is absent; for 2,753 the changed top, packets and execution must be repriced | write the expectation statement; reprice for 2,753 | numeric side done for 2,755 |
 | 6 | I3, I5: verify cost | verify is the least covered image; allowed 2,258 calls and 550,600 cycles at 2,753 | the real image exceeds either | measure the verify image on the emulator, worst case | not started |
 | 7 | R1, R4: `includes`, `laws` | no evidence of any kind; `laws` moves with the upper trees, so it is redone for 2,753 | a query the images make is outside `D`; a tail law fails | state each; check `laws` numerically | not started |
 | 8 | P2 `complete` | no numeric evidence identified | a row exceeds its cap | find or write the replay for the 25 rows | not started |
@@ -532,8 +532,9 @@ sign as it stands**: 40.5 billion on top of a 67.86 billion bound exceeds the li
 the sign bound would have to be repriced from scratch, net of the grouped-packet work it
 replaces. A cheap halving exists (points `±i`, even and odd halves evaluated once at
 `i²`), needing a new indexing proof; no general NTT. Separately, the 282 saved PRF calls
-do not close the keygen compression gap (491,162 against 395,263): compressions and
-cycles are separate limits.
+are small beside the keygen count. (Correction, W2, checked on main: there is no keygen
+compression gap. 394,883 < 395,263 is proved with the top search priced at 12,511 and a
+moment inequality; 491,162 is the worst-case cap used for cycles.)
 
 *Like for like, and the result (W2, same day, paper and exact arithmetic; no build).*
 Both schemes need the same starts on a full path (HT0–HT2: 10,752 / 21,824 / 10,752, and
