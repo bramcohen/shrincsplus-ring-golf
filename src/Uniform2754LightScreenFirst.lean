@@ -22,11 +22,16 @@ theorem usedAt_eq_plan {A : Type} {d : Plan A} {top : A → MachineState → Pro
       hashCalls h (d.program (initialState candidate .sign (sk,m))) := by
   have run : _root_.Alias29.Contest.calls h (candidate.run .sign (sk,m)) =
       hashCalls h (d.program (initialState candidate .sign (sk,m))) := by
-    unfold Submission.run
-    simp only [_root_.Alias29.Contest.calls_bind,_root_.Alias29.Contest.calls_pure,Nat.add_zero]
     have e : ∀ {α : Type} (p : OracleComp HashSpec α),
         _root_.Alias29.Contest.calls h p = hashCalls h p := fun _ => rfl
-    rw [e]
+    have hb : _root_.Alias29.Contest.calls h (candidate.run .sign (sk,m)) =
+        _root_.Alias29.Contest.calls h
+          (Riscv.execute Sign.image CYCLE_LIMIT (initialState candidate .sign (sk,m))) := by
+      unfold Submission.run
+      rw [_root_.Alias29.Contest.calls_bind]
+      simp only [_root_.Alias29.Contest.calls_pure,Nat.add_zero]
+      rfl
+    rw [hb, e]
     exact (ExecSim.hashCalls_eq (Startup.execute (valid sk m) L) h)
   simp only [Short2755.Primary.RootGame.Alias29.External.Projection.usedAt,
     _root_.Alias29.Contest.machinePrograms,_root_.Alias29.Contest.calls_map]
