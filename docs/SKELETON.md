@@ -723,6 +723,13 @@ or `Evidence` instance was found on main. Final theorems by explicit premises:
 Lean skeleton's security leaf should be rebased onto `fundedRun21`**, whose premises
 are the price data, `Evidence` per usable key, and the top step.
 
+*Correction (W2):* `fundedRun21` is a template, not a drop-in leaf. Its price block
+(`FinalRun21:60-69`) asks for the older `PhysicalSum.Ledger` with low ≤ 4,980,
+high ≤ 2,731 and pool ≤ 5,765.19, and the current batched figure 5,990.42 exceeds that
+pool by 225.23 μG. So: keep its run and `Evidence` wrapper, and rebase its price block
+on the current `pooledBoth` with `underAverage`. That is a new theorem to state, small,
+and is the Lean skeleton's security leaf.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
