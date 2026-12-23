@@ -24,7 +24,7 @@ theorem extraRetry_le (hn : n ≤ 2^41) (f : Failures) :
   next h =>
     apply ENNReal.ofReal_le_ofReal
     exact_mod_cast Search.retries (strongKey u f h) n hn
-  · exact zero_le _
+  · exact zero_le
 
 /-- UNTESTED. The wide-branch retry term is at most `1/2^231`. -/
 theorem wideRetry_le {f : Failures} (h : usable f) (hn : n ≤ 2^41) :
