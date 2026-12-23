@@ -146,7 +146,10 @@ theorem riskReal25 [Fintype Msg] (low : 1 ≤ q) (hi : q ≤ 2^127)
   have a0 := allowancePos q
   have h := riskBoundShort keys F q oth adv low hi n hn key hc hv hu test z pos hz hm out hp later
   have w : ((allowanceAt q+1/2^160+1/2^354 : ℚ):ℝ) ≤ ((allowanceAt q+1/2^160+1/2^348 : ℚ):ℝ) :=
-    Rat.cast_le.mpr (add_le_add_left (by norm_num) _)
+    by
+      apply Rat.cast_le.mpr
+      have e : (1/2^354 : ℚ) ≤ 1/2^348 := by norm_num
+      linarith
   exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans
     ((ENNReal.toReal_ofReal (Rat.cast_nonneg.mpr (by positivity))).le.trans w)
 
