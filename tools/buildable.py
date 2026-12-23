@@ -26,6 +26,7 @@ if str(_TOOLS_DIR) not in sys.path:
 
 from build import (  # noqa: E402
     ROOT,
+    EXTERNAL_ROOTS as EXTERNAL_PREFIXES,
     all_modules,
     excluded_tables,
     header_imports,
@@ -33,7 +34,6 @@ from build import (  # noqa: E402
     src_path,
 )
 
-EXTERNAL_PREFIXES = ("Lean", "Mathlib", "RiscvZkvm", "Std", "VCVio", "Init")
 
 
 def _is_external(mod: str) -> bool:

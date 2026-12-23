@@ -92,6 +92,19 @@ order and skips modules whose source and imports are unchanged. Pass any module 
 just its closure. `--plan` prints the module count, and `--check-imports` only verifies that every
 import resolves. `UNIFORM_LEAN_THREADS` sets `lean -j` (default 4).
 
+To measure the local Lean sources for one or more roots without compiling, run:
+
+```sh
+python3 tools/build.py --source-size Uniform2754ChainCount Uniform2754ChainSlot
+```
+
+The report counts each reachable `.lean` file (including vendored sources) and directory
+below `src/` once. It excludes external packages and non-Lean files. Exit status is 0 within
+the limits (1,000 entries, 8 MiB per file, 32 MiB total), 1 over a limit, or 2 if the
+inventory is incomplete or the options conflict. Missing tables and unknown imports make
+the counts lower bounds, even when already over a limit. This does not check package
+availability, proof correctness, or the layout of a final submission.
+
 ## Proof conventions
 
 - No `sorry`, no `axiom` declarations and no `native_decide`. Every theorem should depend on at
