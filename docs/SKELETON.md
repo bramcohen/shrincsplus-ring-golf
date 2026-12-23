@@ -16,7 +16,7 @@ this list.
 
 | # | risk | why it ranks here | what would kill it | derisking action | state |
 |---|---|---|---|---|---|
-| 1 | R5: `traces` is per key, the written work bounds an average | no argument exists; the security field rests on it | neither a per-key statement nor an averaged `Screen` can be proved | write the argument for (a) or (b) on paper | not started |
+| 1 | R5: `traces` is per key, the written work bounds an average | no argument exists; the security field rests on it | neither a per-key statement nor an averaged `Screen` can be proved | write the argument for (a) or (b) on paper | W2: (a) is false, (b) works with three new `Screen` fields and `stoppedTop` unchanged; unreviewed. Remaining: the per-key charge of the stake |
 | 2 | R6: the secret-address event (player path) | if it is not paid by the per-query charge `c`, it costs about half the whole allowance, against a 22,400 μG pool | the event is not inside the charged "other" event | show the event is charged by the 1/2^128 term already inside `c` (`Alt131.guard`), or restate the game so it is | accounting done (below): affordable only as part of `oth`; the real `oth` is not written down |
 | 3 | P6 `deep` | proved 1,798.640; needed 1,012.982; the difference, 785.658, is three times the 247.423 reserve | the ten hypotheses of `deep_of_accounts` do not all hold numerically | evaluate each of the ten numerically from the workbook | not started |
 | 4 | the 2,753 scheme itself | everything about the candidate is redone for it | the parameters do not fit, or the upper-tree chain's hypotheses fail | parameter check runs and passes (below); read the `Uniform2753*` chain and add its open hypotheses as leaves | check run; chain not yet read |
@@ -142,6 +142,25 @@ stake at a key has no relation to the real game at that key. Two ways out, neith
 - (b) change `Screen` so the premise is an inequality between averages. The one theorem
   that consumes `traces`, `Ledger.stoppedTop`, splits keys into strong and usable per key,
   so that step would be redone on averages. Not checked to be possible.
+
+**W2's paper argument for R5 (23 December, not compiled, not yet checked by a second reader).**
+
+1. Way (a) is false except in a degenerate case. The actual payoff at a key depends only
+   on the seed `z` (`Kernel.actual` integrates a new `sampleCell`). The stake at a key
+   depends on the other coordinates too, and is 0 when the option coordinate is `none`
+   (`DueAt.optionPay none = 0`). `Screen` quantifies every key, so per-key domination
+   would force the actual payoff to be 0 for every seed.
+2. Way (b) works without touching `Ledger.stoppedTop`. Add three fields to `Screen`: a
+   target `T : K → ENNReal`, `E[T] ≠ ∞`, and `E[A] ≤ E[T]` under the same extended law.
+   Replace `A` by `T` in `traces` only, threaded through `Screen.audit`, `Audit.reduce`,
+   `Reduction` and `Ledger.security`. Take `T` = the stake. Amine's branch already has the
+   three pieces: `actual_le_stake`, `stake_avg_ne_top`, `externalSearchBound_target`.
+   `stoppedTop` is then invoked with its parameter `actual := T`.
+3. Sign correction to this document: covering `A` by a charged amount `C` needs
+   `A ≤ C + gap + exceptional`, not the inequality printed under (a) above.
+
+State of R5 after this: route chosen on paper (b); the per-key charge of the stake itself
+(`Charged … (T − gap − exceptional)`) is still the assumed premise `traces`.
 
 #### Where the upper trees are (reader's trace, 23 December; statements read, nothing built)
 
