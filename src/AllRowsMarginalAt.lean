@@ -45,8 +45,18 @@ theorem successfulAt_model (n : ℕ) (g : K × Sample P → ℚ) :
         (CountCert.positiveAt ν bad F o n w)) w).ev g :=
   (marginalAt ν bad F o w n g).trans (CountCert.onSuccessAt ν bad F o n w g)
 
+/-- UNTESTED. Under the success posterior at fuel n+1 the expected score sum of the readout is at most the
+inactive-pool bound of a `tightTable` row, from `marginalAt` and `CountCert.scanCountsAt`. -/
+theorem successfulAt_score (n : ℕ) (hw : w ∈ tightTable) (g : ℚ → ℚ) (hz : g 0 = 0)
+    (hg : ∀ v, 0 ≤ v → 0 ≤ g v) :
+    (successfulAt ν bad F o w n).ev (fun s => ∑ j, g (score (layout ν bad) j (readoutAt F w (n+1) s))) ≤
+      RootInactive.both w g :=
+  (marginalAt ν bad F o w n (fun i => ∑ j, g (score (layout ν bad) j i))).trans_le
+    (CountCert.scanCountsAt ν bad F o n w hw g hz hg).2
+
 #print axioms positiveFuel
 #print axioms marginalAt
 #print axioms successfulAt_model
+#print axioms successfulAt_score
 end
 end Short2755.Primary.RootGame.AllRows
