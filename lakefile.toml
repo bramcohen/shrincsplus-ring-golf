@@ -15816,6 +15816,7 @@ globs = [
   "Whole",
   "WholeChoice",
   "WholeFinish",
+  "WholeFinishProcess",
   "WholeTrim",
   "WideAllowance",
   "WideFinish",
