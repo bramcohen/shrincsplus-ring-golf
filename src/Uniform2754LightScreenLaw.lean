@@ -14,7 +14,7 @@ open OracleComp OracleSpec OracleComp.EvalDist
 open scoped ENNReal Classical
 noncomputable section
 set_option maxHeartbeats 850000
-set_option maxRecDepth 16000
+set_option maxRecDepth 200000
 set_option exponentiation.threshold 10000
 open _root_.Alias29.Digest Batch
 open Coverage Credit Shared Grid.Join.CoverageSplit Moment AllRows Gain CellChoice.Prefix Distinct
