@@ -2120,6 +2120,7 @@ globs = [
   "Residual",
   "RetryBatch",
   "RetryBudget",
+  "RetryBudget25",
   "RetryRates",
   "RetryScan",
   "RetryState",
