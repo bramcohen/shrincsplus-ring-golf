@@ -386,8 +386,29 @@ forms are open. Room: 584.63 μG, or about 675.5 with candidate B.
 | Dual with a 5-load-bin dyadic envelope | 476.55 μG in place of 187.21 | most of the 599 per-row modules; unproved |
 | probability ≤ 1 for the short terms | fails by orders of magnitude | n/a |
 
-Both first rows together cost 507.93 μG and leave 76.69 of 584.63 (167.6 with B). With
-the width grouping: 330.56, leaving 254.07 (345.0 with B).
+**Correction when filed (`Uniform2753ProofTrades.md`, `uniform2753_coarse_screen.py`,
+`cc6d0bba4`): the room is smaller than it looked.** The 584.63 μG is measured against
+the 2,753 quote; the batched lower targets that the Lean actually proves already spend
+336.21 μG of it. So:
+
+| | without B | with B (+90.92) |
+|---|---|---|
+| room against the quote | 584.63 | 675.55 |
+| after the batched targets | 248.42 | 339.35 |
+| after Dual (170.71) and the width-grouped short terms (159.85) | **−82.14** | **+8.78** |
+
+Before any overlap between these charges is credited. So candidate B is not optional if
+`deep` goes the coarse way, and the coarse route for `deep` then uses essentially all of
+the room, leaving nothing for coarsening the block tables. Phase two needs a ranking
+across all six prices before anything is spent.
+
+Candidate B in Lean terms (Amine, reading): `Q2` enters only `copies`, the carry and
+layout types (`Fin 16773`) and the acceptance literal; it is not in the ticket, route,
+ranks or mask mass. The three scaling theorems go through with
+`scale = 4379·Q/(4002·16773)` provided copies and acceptance move together; the old
+price proofs stay valid at the old `Q2`. To redo: the types and cardinality equalities,
+the limb check, `countLive`. The division back to the old ledger needs
+`scale ≥ about 1.0024`; at `Q = 16699` the scale is 1.0894, so it holds.
 
 ## Status by stage
 
