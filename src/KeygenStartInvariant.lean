@@ -1,0 +1,39 @@
+import KeygenInitialKey
+import KeygenInitialData
+import InitialStateStackPointer
+import ReadBufferExt
+import Alias29StartAfter
+
+/-! UNTESTED. The initial state of the keygen program as one invariant: the secret key reads back
+as the supplied value, the stack pointer is `dataBase`, the program counter is the entry address,
+and the embedded image data is unchanged. Valid layout and an image under the size limit; nothing
+about the instructions. -/
+
+namespace ShrincsGolfCandidate.S2795.Machine.Base
+
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
+open ShrincsGolfCandidate.S2795
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+
+structure KeygenStart (submission : Submission) (input : Input submission.sizes .keygen)
+    (s : MachineState) : Prop where
+  secretKey : readBuffer s submission.layout.secretKey 32 = input
+  sp : s.getReg .x2 = BitVec.ofNat 64 (Riscv.dataBase (submission.image .keygen))
+  pc : s.pc = 4096#64
+  data : ∀ j (hj : j < (submission.image .keygen).data.length),
+    s.getByte (BitVec.ofNat 64 (Riscv.dataBase (submission.image .keygen) + j)) =
+      (submission.image .keygen).data[j]
+
+theorem keygenStart_initialState (submission : Submission)
+    (input : Input submission.sizes .keygen)
+    (h : LayoutValid submission.layout submission.sizes (submission.image .keygen))
+    (hsz : (submission.image .keygen).byteSize < MAX_PROGRAM_BYTES) :
+    KeygenStart submission input (initialState submission .keygen input) :=
+  ⟨readBuffer_eq_of_bytes _ _ _ _ fun j hj =>
+      initialState_keygen_getByte_secretKey submission input h j hj,
+    ShrincsGolf.initialState_getReg_sp submission .keygen input,
+    Alias29.Images.Startup.pcInitial submission .keygen input,
+    fun j hj => initialState_keygen_getByte_data submission input h hsz j hj⟩
+
+#print axioms keygenStart_initialState
+end ShrincsGolfCandidate.S2795.Machine.Base
