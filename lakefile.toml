@@ -13109,6 +13109,7 @@ globs = [
   "Uniform2754Owner",
   "Uniform2754PackHdrLayer",
   "Uniform2754PackHdrLeaf12",
+  "Uniform2754PackHdrLeafSecond",
   "Uniform2754PackHdrLeafTip",
   "Uniform2754PackHdrMask24",
   "Uniform2754PackHdrMaskBit",
