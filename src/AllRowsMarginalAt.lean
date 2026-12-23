@@ -37,7 +37,16 @@ theorem marginalAt (n : ℕ) : Assemble.scanMarginal (CountCert.scansAt ν bad F
   intro g
   rw [successfulAt,CountCert.posteriorEv,unconditionedAt ν bad F o w (n+1),massAt ν bad F o w (n+1)]
 
+/-- UNTESTED. The normalized success expectation of a readout at fuel n+1 is the expectation under the updated
+`scansAt (n+1)` model. -/
+theorem successfulAt_model (n : ℕ) (g : K × Sample P → ℚ) :
+    (successfulAt ν bad F o w n).ev (fun s => g (readoutAt F w (n+1) s)) =
+      (CountCert.model (CountCert.updated (CountCert.scansAt ν bad F o (n+1)) w
+        (CountCert.positiveAt ν bad F o n w)) w).ev g :=
+  (marginalAt ν bad F o w n g).trans (CountCert.onSuccessAt ν bad F o n w g)
+
 #print axioms positiveFuel
 #print axioms marginalAt
+#print axioms successfulAt_model
 end
 end Short2755.Primary.RootGame.AllRows
