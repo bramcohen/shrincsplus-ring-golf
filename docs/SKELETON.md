@@ -28,7 +28,32 @@ bound was hopeless. The heavy/light split (heavy configurations by first moment,
 by second) was named as worth measuring and was not followed up. The size model then
 gave 2,753 by first moment and 2,745 by centred second moment.
 
-Open route question, not yet assigned a number below: is there a comparison statement
+What reuse would mean, read from the leader's source on main: their top theorem
+(`ideal_secure_maxform_r97_avg`, `EarlyTailBridge2899.lean`) is abstract in the scheme
+`P` and the predicate `covered`. It bounds `Pr[detBad]` by
+`Q·B + e^-255 + θ·(Q·q + (Q·q)²) + m₂/θ` given two statements about coverage at an iid
+tape of digests:
+
+- `MaxFormHyp`: `E[max(c, Ycov)] ≤ B` (`BlindBoundMaxForm.lean:310`);
+- `Cov2Hyp`: `E[cov²] ≤ m₂` (`EarlyTailBridge2899.lean:357`).
+
+Outside the vendored modules nothing on main mentions either (0 files; 27 use `detGame`).
+If our scheme fits their `P`, security reduces to those two statements about our coverage.
+Whether it fits is not established: their closed instance fixes the group `ZMod 2^94`
+and a line `r + i`, and our lifetime structure, blocks and linking may not match an iid tape.
+
+**Derisking item 0 (Bram, 23 December: comparison first).** Assigned to W2, paper only:
+does our scheme fit their `P`; what `B` and `m₂` are needed and are they plausible given
+the measured moments; is there a domination statement, per block or after a heavy/light
+split, that replaces the tables behind P1–P6; where does it fail.
+
+Second reading of R5 by Amine (nothing compiled): agrees per-key domination should not
+be expected. With `gap` free, statement (a) is vacuous and its content moves to
+`E[(stake − chance)⁺] ≤ lossCap`, which average domination does not give. `adv`, `u`,
+`f`, `gap`, `exceptional` are supplied by nobody, so the pair is not yet defined for the
+actual player.
+
+The question as first recorded: is there a comparison statement
 (our coverage law dominated by a law the leader's argument already handles, per block or
 after the heavy/light split) that would replace the tables behind P1–P6?
 
