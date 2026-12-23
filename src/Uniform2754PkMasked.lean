@@ -12,7 +12,7 @@ open ShrincsGolfCandidate.S2795.Wire ShrincsGolfCandidate.S2795.Scheme
 open Alias29.Images
 
 /-- UNTESTED. Word 0 of the merge query. -/
-theorem pkMerge_word0 (p : Node × Node) : (unpackWord (Pk.merge p).2 0).toNat = 2147496448 := by
+theorem pkMerge_word0 (p : Startup.Node × Startup.Node) : (unpackWord (Pk.merge p).2 0).toNat = 2147496448 := by
   simp only [Pk.merge, query_word 1 (by decide) _ (j := 0) (by decide)]
   rfl
 
@@ -23,7 +23,7 @@ theorem pkRepeat_word0 (j : Nat) (a : BitVec 256) :
 
 /-- UNTESTED. A circuit header with second index below 8 differs from the merge header in its low 40 bits. -/
 theorem wireCircuit_low40_ne_merge (blocks : Nat) (hb : 1 ≤ blocks) (kind layer word1 idx1 idx2 step : Nat)
-    (nodes : List Node) (h2 : idx2 < 8) (p : Node × Node) :
+    (nodes : List Node) (h2 : idx2 < 8) (p : Startup.Node × Startup.Node) :
     (unpackWord (wireCircuit blocks hb kind layer word1 idx1 idx2 step nodes).2 0).toNat % 2 ^ 40 ≠
       (unpackWord (Pk.merge p).2 0).toNat % 2 ^ 40 := by
   rw [wireCircuit_word0, packHdr0_low40, pkMerge_word0]
@@ -39,7 +39,7 @@ theorem wireCircuit_low40_ne_repeat (blocks : Nat) (hb : 1 ≤ blocks) (kind lay
 
 /-- UNTESTED. A replay header with second index below 8 differs from the merge header in its low 40 bits. -/
 theorem wireRep_low40_ne_merge (kind layer word1 idx1 idx2 j : Nat) (x : BitVec 256) (h2 : idx2 < 8)
-    (p : Node × Node) :
+    (p : Startup.Node × Startup.Node) :
     (unpackWord (wireRep kind layer word1 idx1 idx2 j x).2 0).toNat % 2 ^ 40 ≠
       (unpackWord (Pk.merge p).2 0).toNat % 2 ^ 40 := by
   rw [wireRep_word0, packHdr0_low40, pkMerge_word0]
