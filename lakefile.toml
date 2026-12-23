@@ -2470,6 +2470,7 @@ globs = [
   "SignInitialZero",
   "SignRunOutput",
   "SignRunResult",
+  "SignSharedLinks",
   "SignStartInvariant",
   "Signal",
   "Signing131",
