@@ -58,6 +58,14 @@ theorem lower49 (o : Ordinary F a) (n : ℕ) (s : Offer.State) (hs : clean a s)
       dsimp [u,v] at t
       linarith only [t,b]
 
+/-- UNTESTED. Ordinary per-request failure at fuel 2^25 is at most 1/2^395, from `lower49` at the empty state with
+26 rejections left and `loss49_25`. -/
+theorem ordinaryFailureShort (o : Ordinary F a) :
+    1-CountCert.play F unitPay (2^25) ≤ 1/2^395 := by
+  apply le_trans _ loss49_25
+  exact sub_le_comm.mp (lower49 o _ {} (clean_empty a) 26 (by decide))
+
 #print axioms lower49
+#print axioms ordinaryFailureShort
 end
 end Short2755.Primary.RootGame.RetryBudget
