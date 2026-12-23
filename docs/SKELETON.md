@@ -104,6 +104,15 @@ budgets come out equal. What is exact: H is the window that binds our final ineq
 to 18,284 μG. So the ledger caps (22,400 / 3,200 / 40,000) are fitted to the headroom at
 H, and the price room is room inside those caps.
 
+**Rule (Bram, 23 December): "For the design we should be looking at truth."** The
+figures in this subsection are ceilings from our present proofs, some of which are
+known to be loose, so they measure the proofs and not the construction. Design and
+parameter choices are to be ranked on estimates of true coverage; the proved figures
+say how much of that truth the proofs currently capture, which is a proving-phase
+question. The radix table below keeps its arithmetic (floor and wire bits per radix are
+exact) but its "excess" column is to be compared with an estimate of the ring layer's
+true charge, not with the 22,796 μG our proofs budget.
+
 **The exchange rate between ring-layer coverage charge and hypertree wire bits (W2,
 exact arithmetic at window H; `Uniform2753Windows.md`, `uniform2753_windows.py`,
 `88e93670d`; no claim that other radices satisfy the proof).** Holding the total at the
