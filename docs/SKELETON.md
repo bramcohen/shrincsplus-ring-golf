@@ -488,6 +488,14 @@ cap. Headroom in 1,144 is 1.49 μG; `Batched:25` is only a legacy floor. So the 
 late route costs 312.6 μG more than the legacy factored quote of 829.9. That is a
 phase-two trade already made: room spent for a route that closes.
 
+Integration item for `retained` (W2, source audit of W7's branch at `a1187563`): that
+branch's `warmRetained` closes at warm = 958.920, and its own copy of the batched targets
+is set to 958.920 to match, while main's batched target is 951.624. So merging the
+retained proof into main needs the warm target raised by 7.296 μG and the batched total
+and reserve re-proved; the 247.42 μG reserve covers it. The lead's `w7mid` build lane is
+compiling that branch as it stands, so a green lane there does not mean it fits main's
+targets.
+
 Before any overlap between these charges is credited. So candidate B is not optional if
 `deep` goes the coarse way, and the coarse route for `deep` then uses essentially all of
 the room, leaving nothing for coarsening the block tables. Phase two needs a ranking
