@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 10 of 123 leaf items checked; 50 more partly there.** Update this line whenever a box
+**Count, 22 December: 10 of 156 leaf items checked; 48 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -158,8 +158,8 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   with strikes, as the leader treats first disagreement; **the universal kept filter is
   dropped**, so no discarded-win term arises. The earlier projected bound stays unproved
   and is no longer needed. Notes are `Uniform2753R1*.md` on W2's private branch.
-  - [ ] lemmas with a paper argument (`[~]` = written, awaiting second read)
-    - [~] R1Detached · A closed-read discrepancy may be paid on the detached path before averaging, with no projection over witnesses.
+  - [ ] Paper arguments (from W2's `R1Checklist`, `c4a809990`)
+      - [ ] R1Detached · A closed-read discrepancy may be paid on the detached path before averaging, with no projection over witnesses.
     - [~] R1Detached · The original comparison budget admits the fixed slack divided by biasFactor once, after reserving the retry debit.
     - [~] R1Control · Signing memory words 0 and 8 encode the two low key limbs and secretAt words 1 and 2 recover them.
     - [~] R1Control · A tag-2 ask is Outside, has frame none, incurs zero old price and cannot mark.
@@ -184,8 +184,42 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [~] R1Exchange · Combined middle and unused-default scheduling satisfies before, distinct and OpenOn.
     - [~] R1Exchange · Reindexing the masked installed reward and splitting at first difference gives the inclusive comparison.
     - [~] R1Detached · Apply recovery and scheduled bounds on invariant fibres, carrying the mean debit once before mixed_horizon.
-  - [ ] physical obligations, no argument yet
-    - [~] Data · Couple the installed trial, failure keys, masks, player coins, canonical packet and reconstructed raw tables on one law. (Argument written, `Uniform2753R1Law.md` `4cc635be5`; needs four source checks: fixed-request placement separation, lost/detail identity, common upper success across paths, local separation)
+  - [ ] Second-read implementation details (from W2's `R1Checklist`, `c4a809990`)
+      - [ ] R1Detached · Define the post-strike payoff and salt indicator on the coupled tape.
+    - [ ] R1Detached · Show that common starts and player coins give the same complete ask list under low replacement, including verification.
+    - [ ] R1Control · Derive the base-zero low limbs from the actual sign input.
+    - [ ] R1Control · Connect request and addr to Outside directly by packet cases and transfer to no_event.
+    - [ ] R1Control · Restrict the key and signer callbacks to high seed and authorized inputs.
+    - [ ] R1Control · Prove the cache and preparation induction for that callback.
+    - [ ] R1Control · Define the global exterior fee and split fresh_move at the tag-2 branch.
+    - [ ] R1Exchange · Define the tape-backed response with a structural default-source predicate.
+    - [ ] R1Exchange · Define the history-dependent schedule on tagged cells with an injective physical default key.
+    - [ ] R1Exchange · Reprove prefix timing, distinctness, assignment stability and local equivalence.
+    - [ ] R1Exchange · Lift opened, kept, averageCompare and signal_trim to the product.
+    - [ ] R1Exchange · Define Dwin and prove the finite first-difference inequality.
+    - [ ] R1Release · Extract the four lower packet indices and prove disjoint blocks.
+    - [ ] R1Release · Prove the conditional product law for adaptive placement in dependency order.
+    - [ ] R1Release · Define the internal issue history J.
+    - [ ] R1Release · Define the ticket-aware sign continuation and the fixed-opening local service.
+    - [ ] R1Release · Prove persistence of signed tickets and synchronized evaluation with Timed at fixed J.
+    - [ ] R1Release · Define primitive sends and the projected grant from the lower chains.
+    - [ ] R1Release · Prove the closure and unreleased-prefix inductions including cross-issue joins.
+    - [ ] R1Quarter · Define canonical nonce coordinates and a conditional lift bank by label.
+    - [ ] R1Quarter · Prove vacancy and simultaneous redraw of unexamined nonces.
+    - [ ] R1Quarter · Define the explicit two-endpoint degree-seven boundary grant.
+    - [ ] R1Quarter · Prove the nonce loss and selected visibility statements separately from middle outputs.
+    - [ ] R1Quarter · Transfer zero price across rows and strengthen global tick_pay for the quarter fee.
+    - [ ] R1Owner · Define I on the offered packets and prove coarse injectivity on truncated labels.
+    - [ ] R1Owner · Prove I invariant under replay and vacancy, including owner routing.
+    - [ ] R1Owner · Prove delivered factors through truncation and disintegrate the full-product fibres.
+    - [ ] R1Owner · Define the joined owner override and keep it out of Config.good.
+    - [ ] R1Owner · Carry I equality through setup, omission, fallback, timing, alignment and replay.
+    - [ ] R1Splice · Define the exterior-indexed inactive bank and the restricted selector.
+    - [ ] R1Splice · Prove the complementary diagonal involution and the uniform conditional marginal.
+    - [ ] R1Splice · Define the retained N and D sets and prove their joint stability by cursor induction.
+    - [ ] R1Splice · Prove the active complement swap preserves the chunk and selected data.
+  - [ ] Physical obligations still requiring evidence (from W2's `R1Checklist`, `c4a809990`)
+      - [ ] Data · Couple the installed trial, failure keys, masks, player coins, canonical packet and reconstructed raw tables on one law.
     - [ ] Data · Check all invoked packet positions and reductions on the 2,753 port, including domain coverage and any changes to legacy tips.
     - [~] Execution · Prove the concrete public key and detached local signer factor through the high seed and authorized data at fixed starts. (Yes on paper for the actual scheme: `Uniform2753R1HighSeed.md` `e90aed7b9`; awaiting second read)
     - [ ] Execution · Show all selected-row consistency, pk, budget and call premises on positive raw rows.
