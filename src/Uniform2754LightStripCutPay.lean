@@ -24,7 +24,8 @@ theorem sumTo_prefix_wild_le (f c : Nat → Nat) (wild : Nat → Prop) [Decidabl
     by_cases hw : wild (m+j)
     · rw [if_pos hw]
       exact hwild (m+j) (by omega) (by omega) hw
-    · rw [if_neg hw, hzero (m+j) (by omega) (by omega) hw]
+    · rw [if_neg hw]
+      exact Nat.le_of_eq (hzero (m+j) (by omega) (by omega) hw)
 
 /-- UNTESTED. With a cap on the prefix and on the wild terms, the whole amount is at most the sum of the caps. -/
 theorem sumTo_prefix_wild_cap (f c : Nat → Nat) (wild : Nat → Prop) [DecidablePred wild] (q m cap1 cap2 : Nat) (hm : m ≤ q+1)
