@@ -1821,6 +1821,7 @@ globs = [
   "AllRows",
   "AllRowsAt",
   "AllRowsExtendAt",
+  "AllRowsFinishAt",
   "AllRowsMarginalAt",
   "AllRowsRunAt",
   "AllRowsShort",
