@@ -21,6 +21,7 @@ theorem evaluated_execute_stable (image : Image) (hash : Hash) :
       (evalWithAnswerFn hash (Riscv.execute image fuel s)).exit ≠ .unfinished →
       evalWithAnswerFn hash (Riscv.execute image (fuel + extra) s) =
         evalWithAnswerFn hash (Riscv.execute image fuel s) := by
+  classical
   intro fuel
   induction fuel with
   | zero =>
