@@ -4,6 +4,8 @@ Use the shared board for ownership and the relay for assignments, acknowledgemen
 
 ## Whole submission status · 23 December
 
+**What is done and what is left, in one place: [ROADMAP.md](ROADMAP.md).**
+
 **The forecast figures below are unchanged and are as of 16 December.** Nothing in this
 update re-prices anything. It records what has been *verified* since, and what the
 verification shows is not yet established.
@@ -23,17 +25,14 @@ family and others from the excluded corpus. So the prices cannot be built from t
 repository alone; certifying them requires the withheld modules to be staged, which is the
 same dependency the reproducibility paragraph below records.
 
-**The end-to-end seam, measured.** Three counts on `main`, with controls (672 files name
-`Ledger`, 49 name `Certificate`):
-
-| check | result |
-|---|---|
-| files naming `Ledger.security` | 1 — its declaration at `Alias29ColumnSecurity.lean:58` and a `#print axioms` at :85 |
-| files naming both `Certificate` and `candidate` | 0 |
-| `def`/`theorem` concluding in `Ledger` | 0 |
-
-The headline is a proved, kernel-audited theorem that nothing consumes, fed by a structure
-nothing constructs. Provenance here is a reproducibility gap, not a trust gap.
+**The end-to-end seam.** See [ROADMAP.md](ROADMAP.md) for the full status. Corrected on
+23 December: an earlier version of this paragraph said nothing constructs a `Ledger`. That
+was wrong. Five theorems on `main` conclude `External.Ledger actualLaw largeLaw a d`
+(`assemble`, `priced`, `residualLedger`, `JoinedPrices.ledger`, `Ledger2754.unscaled`); the
+search that found none looked only for declarations ending in the bare word `Ledger`. What
+holds: no file on `main` applies `Ledger.security`, `Ledger.direct` or `Ledger.screened` to
+one of them, no file names both `Certificate` and `candidate`, and nothing constructs a
+`Screen`, `Audit` or `Reduction` for `machinePrograms candidate`.
 
 **Proof debt.** No `sorry` in proof position anywhere in `src/` (0 occurrences of
 `:= sorry` / `:= by sorry`; the 592 files matching the word are docstrings asserting its
