@@ -50,7 +50,7 @@ This is small next to the tables it reads. An estimate, not a measurement: 1 to 
 
 1. The 60 end tables at cuts 36 and 40 and the closed form at 44, in the manner of `E28` and `E32`. Measured cost of the two that exist: 11 minutes of kernel time for the cut-32 step and 16.5 minutes for the cut-28 entry. No end table has been built, so their cost is unknown; if each costs as much as a `wave` fold, the 60 take 15 to 25 hours.
 2. The five families above, each either derived in Lean or taken as a named input.
-3. The physical half, `IncompleteProcessFold`: that the probability of `gapAt` is at most the row. This is the ownership argument of [GapOwnership](Uniform2754ChainRimPostLagGapOwnership.md), on paper only. The Lean side has the geometry ([gapControl](../src/Uniform2754OrdinaryGap.lean)) and no probability statement.
+3. The physical half, `IncompleteProcessFold`: that the probability of `gapAt` is at most the row. This is the ownership argument of [GapOwnership](archive/Uniform2754ChainRimPostLagGapOwnership.md), on paper only. The Lean side has the geometry ([gapControl](../src/Uniform2754OrdinaryGap.lean)) and no probability statement.
 
 ## A closed form for the end tables
 

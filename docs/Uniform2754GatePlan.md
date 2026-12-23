@@ -21,7 +21,7 @@ All paths below are in the source directory `src/` unless noted.
 | Term | Meaning |
 |---|---|
 | Gate | A contest submission limit (`RULES.md:240`): at most 1,000 entries including directories, 8 MiB per file, 32 MiB in total. A clean build plus kernel replay must fit 10 h on 2 CPUs and 24 GiB. |
-| Family | A group of generated modules made by one generator; names follow the gate inventory (`Uniform2754GateInventory.md`). |
+| Family | A group of generated modules made by one generator; names follow the gate inventory (`archive/Uniform2754GateInventory.md`). |
 | Literal | A large hex or decimal number pasted into a `.lean` file by a Python or C++ generator. |
 | Route K (kernel recompute) | Delete the literal and use the Lean function that computes it. The kernel evaluates the function wherever a proof needs the value. The kernel keeps no cache across declarations, so K is cheap only where the value is read once. |
 | Route E (`eval%`) | Write `def t := eval% f args` (Mathlib `Mathlib.Tactic.Eval`). The Lean interpreter runs `f` at build time and puts the resulting literal into the compiled `.olean` file, not into the source. The kernel then checks exactly what it checks today. |

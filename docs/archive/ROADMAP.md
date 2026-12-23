@@ -1,7 +1,10 @@
+> Superseded on 23 December 2026 by [docs/CHECKLIST.md](../CHECKLIST.md), which is the status view.
+> Kept as a record; do not update it.
+
 # Roadmap: what is done and what is left
 
 Status as of 23 December, read from `main` at `9360cfe90` and the unmerged branches named
-below. This page is the single status view. `CHAIN_PLAN.md` remains the price sheet.
+below. `CHAIN_PLAN.md` remains the price sheet.
 
 **The target** is one Lean term: `ShrincsGolf.Certificate candidate C`
 (`src/ShrincsGolf/Statements.lean:69`), eight fields, inside three packaging gates.

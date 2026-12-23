@@ -1,10 +1,12 @@
 # Uniform2754 | Block calculation
 
+> **This is the μG price sheet, not a status document.** Status, the overview and the list of documents are in [CHECKLIST.md](CHECKLIST.md).
+
 Use the shared board for ownership and the relay for assignments, acknowledgements and the coworker prompt. An item stays open until its consumer accepts the result. Local Lean results below cover individual statements only.
 
 ## Whole submission status · 23 December
 
-**What is done and what is left, in one place: [ROADMAP.md](ROADMAP.md).**
+**What is done and what is left, in one place: [CHECKLIST.md](CHECKLIST.md).**
 
 **The forecast figures below are unchanged and are as of 16 December.** Nothing in this
 update re-prices anything. It records what has been *verified* since, and what the
@@ -25,7 +27,7 @@ family and others from the excluded corpus. So the prices cannot be built from t
 repository alone; certifying them requires the withheld modules to be staged, which is the
 same dependency the reproducibility paragraph below records.
 
-**The end-to-end seam.** See [ROADMAP.md](ROADMAP.md) for the full status. Corrected on
+**The end-to-end seam.** See [CHECKLIST.md](CHECKLIST.md) for the status (the earlier view, now archived: [archive/ROADMAP.md](archive/ROADMAP.md)). Corrected on
 23 December: an earlier version of this paragraph said nothing constructs a `Ledger`. That
 was wrong. Five theorems on `main` conclude `External.Ledger actualLaw largeLaw a d`
 (`assemble`, `priced`, `residualLedger`, `JoinedPrices.ledger`, `Ledger2754.unscaled`); the
@@ -61,7 +63,7 @@ term but has **zero Lean consumers**, so that headroom is arithmetic, not wired 
 
 ## Whole submission status · 16 December
 
-**Mathematical forecast — 581.362853 μG remaining.** The [12 charges](#current-mathematical-forecast) add up to 5,656.476875 μG out of 6,237.8397285. Larger remaining amounts are better. The [paper argument](Uniform2754ChainAssembly.md) joins the screened program, load calculation and public budget. A forecast uses calculated prices. Only Lean results for the exact inputs can certify them.
+**Mathematical forecast — 581.362853 μG remaining.** The [12 charges](#current-mathematical-forecast) add up to 5,656.476875 μG out of 6,237.8397285. Larger remaining amounts are better. The [paper argument](archive/Uniform2754ChainAssembly.md) joins the screened program, load calculation and public budget. A forecast uses calculated prices. Only Lean results for the exact inputs can certify them.
 
 **Lean progress** — Current workbook shows 2 of 12 complete prices and the latest checked warm load prices. Each verified price replaces its estimate once. Module timings and peak memory cover 4888 new modules. [factoredFit](../src/Uniform2754ChainPhysicalInvoiceFactored.lean) consumes five lower-load inequalities and one higher-load inequality.
 
@@ -69,13 +71,13 @@ term but has **zero Lean consumers**, so that headroom is arithmetic, not wired 
 |---|---|---|
 | Ordinary local transitions | Lean checks for 392 shapes and 567 price pages | Reuse the checked pages with the final archive |
 | Combine prices | Lean allPagesFit with explicit premises | Supply both actual bills to Screened |
-| High loads D1 | [129 active rows](Uniform2754ChainDirectFixGap.md), [overflow](Uniform2754ChainMixedFixTerminal.md), late and complete cases priced | Physical prefix and endpoint lemmas, directed arithmetic certificates |
-| Lower loads D2 outside the retained words | [Physical partition](Uniform2754ChainMixedFixCoverage.md) and prices at all loads | Replace Lag.Valid, certify ordinary, exceptional, incomplete and late tables |
-| Lower loads D2 retained words | [Warm](Uniform2754ChainMixedFixWarm.md), [terminal](Uniform2754ChainDueTransfer.md), [radius](Uniform2754ChainRadius.md) audited | Formalize the cohort refinements, support and numerical inequalities |
-| Execution E1–E5 | [Joint expectation](Uniform2754ChainNonmixedFixJoin.md), [release](Uniform2754ChainRelease.md) and [descent](Uniform2754ChainNonmixedFixDescent.md) on paper | Implement the stateful reader, swap, marks, fixed-list meter and agreement proofs |
-| All budgets E6 | [Assembly](Uniform2754ChainAssembly.md) with one reserved tick | Instantiate underAverage with the same program and all previous proofs |
-| Ideal program F1–F4 | Isolated precise retry proof and prior writer proofs. [Screened retry](Uniform2754ChainOpening.md) on paper | Port precise stop and duplicate screen across all callers. Recheck correctness, flags and work |
-| Images F5 and certificate G1–G8 | [Ideal program estimates](Uniform2754ChainNonmixedFixProgram.md) | Implement three images. Prove simulation, resource bounds and eight fields. Machine costs remain estimates |
+| High loads D1 | [129 active rows](archive/Uniform2754ChainDirectFixGap.md), [overflow](archive/Uniform2754ChainMixedFixTerminal.md), late and complete cases priced | Physical prefix and endpoint lemmas, directed arithmetic certificates |
+| Lower loads D2 outside the retained words | [Physical partition](archive/Uniform2754ChainMixedFixCoverage.md) and prices at all loads | Replace Lag.Valid, certify ordinary, exceptional, incomplete and late tables |
+| Lower loads D2 retained words | [Warm](archive/Uniform2754ChainMixedFixWarm.md), [terminal](archive/Uniform2754ChainDueTransfer.md), [radius](archive/Uniform2754ChainRadius.md) audited | Formalize the cohort refinements, support and numerical inequalities |
+| Execution E1–E5 | [Joint expectation](archive/Uniform2754ChainNonmixedFixJoin.md), [release](archive/Uniform2754ChainRelease.md) and [descent](archive/Uniform2754ChainNonmixedFixDescent.md) on paper | Implement the stateful reader, swap, marks, fixed-list meter and agreement proofs |
+| All budgets E6 | [Assembly](archive/Uniform2754ChainAssembly.md) with one reserved tick | Instantiate underAverage with the same program and all previous proofs |
+| Ideal program F1–F4 | Isolated precise retry proof and prior writer proofs. [Screened retry](archive/Uniform2754ChainOpening.md) on paper | Port precise stop and duplicate screen across all callers. Recheck correctness, flags and work |
+| Images F5 and certificate G1–G8 | [Ideal program estimates](archive/Uniform2754ChainNonmixedFixProgram.md) | Implement three images. Prove simulation, resource bounds and eight fields. Machine costs remain estimates |
 | Packaging H1–H4 | Partial measurements | Reduce sources, check size, schedule two workers within memory, clean replay and submit |
 
 The older dependency audit describes the earlier route. Use this table and the linked arguments for the current route. Lean coverage is uneven. Counts of checked rows do not measure overall completion.
@@ -86,11 +88,11 @@ The older dependency audit describes the earlier route. Use this table and the l
 
 **Conditional mathematical forecast.** Positive room means the model fits. The calculations are still being checked against the actual construction. None is an end-to-end Lean result.
 
-The [whole three-role calculation](Uniform2754ChainWholeThree.md) covers all 2,025 cells. It keeps 375 prior direct prices, replaces 1,500 ordinary prices and proves 150 cells empty on paper. The new branch pays 1,870.230648 μG including 62.978091 μG old reserves, 2 μG for extra pruning and upward rounding of the 1,500 prices. This saves 124.424155 μG. Physical transfer and arithmetic certification are still required.
+The [whole three-role calculation](archive/Uniform2754ChainWholeThree.md) covers all 2,025 cells. It keeps 375 prior direct prices, replaces 1,500 ordinary prices and proves 150 cells empty on paper. The new branch pays 1,870.230648 μG including 62.978091 μG old reserves, 2 μG for extra pruning and upward rounding of the 1,500 prices. This saves 124.424155 μG. Physical transfer and arithmetic certification are still required.
 
-The [high-load late replay](Uniform2754ChainRimPostLagHigh.md) uses 18.018 μG across 942 rows. Replacing the archived remainder costs +6.071 μG. The alternative 7.255 μG estimate is excluded pending its additional comparison.
+The [high-load late replay](archive/Uniform2754ChainRimPostLagHigh.md) uses 18.018 μG across 942 rows. Replacing the archived remainder costs +6.071 μG. The alternative 7.255 μG estimate is excluded pending its additional comparison.
 
-The [physical interior invoice](Uniform2754ChainMixedFixCoverage.md) uses actualSplit and outsideSigned directly. It removes the 14.910061 μG sensitivity for a superseded calculation. No ordered rebate is claimed.
+The [physical interior invoice](archive/Uniform2754ChainMixedFixCoverage.md) uses actualSplit and outsideSigned directly. It removes the 14.910061 μG sensitivity for a superseded calculation. No ordered rebate is claimed.
 
 The step 36 estimate adds 3.051477 μG after reserve and rounding. The fallback sweep adds another 2.452975 μG at threshold 100 across all 936 rows. Both remain estimates.
 
@@ -104,7 +106,7 @@ Load 5 uses the [checked terminal price](../src/Uniform2754ChainRadiusProofJoint
 
 Reserve 0.003198624 μG in early complete for 129 × 26 prefix rounding ticks. Remove this reserve if confirmed already paid.
 
-**Terminal update.** The five-contact replay supplies estimates at loads 6–28. The forecast reserves 117.578906 μG pending the load 6 and later proofs. The underlying replay has 114.847206 retained, 0.806031 [overflow](Uniform2754ChainCompactWindowLedgerDueTail.md) and 0.000314 pruning. The separate 0.123 μG remains counted once. This costs +3.346580 μG. The [prior mixed-price issues](Uniform2754ChainRimPostLagFiveAudit.md) are bypassed here.
+**Terminal update.** The five-contact replay supplies estimates at loads 6–28. The forecast reserves 117.578906 μG pending the load 6 and later proofs. The underlying replay has 114.847206 retained, 0.806031 [overflow](archive/Uniform2754ChainCompactWindowLedgerDueTail.md) and 0.000314 pruning. The separate 0.123 μG remains counted once. This costs +3.346580 μG. The [prior mixed-price issues](archive/Uniform2754ChainRimPostLagFiveAudit.md) are bypassed here.
 
 **Current stop scenario** uses 1,011.985 μG for higher loads and 4,644.492 μG for lower loads, leaving **+581.363 μG** of the 6,237.840 μG pool. The [combined ledger](../src/Uniform2754ChainDetailedLedger.lean) also requires the higher charge to fit 2,732.583 μG. Its separate margin is 1,720.598 μG. Both conditions fit numerically.
 
@@ -125,7 +127,7 @@ Reserve 0.003198624 μG in early complete for 129 × 26 prefix rounding ticks. R
 | | **Total** | **5,656.476875** |
 | | **Remaining** | **+581.362853** |
 
-The [direct late replay](Uniform2754ChainRimPostLagLate.md) replaces 910.307 μG once with 829.896 μG across all 936 rows. It retains 9.199 μG for layer zero. This adds +80.411 μG to each scenario below. Charging the full late continuation instead costs 1,009.976 μG and leaves +401.283 μG in the first scenario. All figures are conditional on the numerical and physical comparisons.
+The [direct late replay](archive/Uniform2754ChainRimPostLagLate.md) replaces 910.307 μG once with 829.896 μG across all 936 rows. It retains 9.199 μG for layer zero. This adds +80.411 μG to each scenario below. Charging the full late continuation instead costs 1,009.976 μG and leaves +401.283 μG in the first scenario. All figures are conditional on the numerical and physical comparisons.
 
 | Early scenario | Ordinary, μG | Complete, μG | Incomplete, μG | Room with late stop, μG | Room with full late cost, μG |
 |---|---:|---:|---:|---:|---:|
@@ -138,11 +140,11 @@ The [direct late replay](Uniform2754ChainRimPostLagLate.md) replaces 910.307 μG
 | Stop · Earlier ordered limit of eight | 1,870.231 | 543.204 | 482 | +414.708 | +234.628 |
 | Stop · Individual prefix ceilings | 1,870.231 | 376.549 | 354 | +709.363 | +529.283 |
 
-Each row is an alternative. Positive margins depend on the [carrier argument](Uniform2754ChainRepairPhysicalCarrier.md), the incomplete suffix, physical transfer and numerical certification. The alternative incomplete allowances cover different prefix estimates and do not bound all remaining risk.
+Each row is an alternative. Positive margins depend on the [carrier argument](archive/Uniform2754ChainRepairPhysicalCarrier.md), the incomplete suffix, physical transfer and numerical certification. The alternative incomplete allowances cover different prefix estimates and do not bound all remaining risk.
 
 #### Previous comparison using the older ordinary estimate
 
-All rows pay 2,154.278 μG for [ordinary cases](Uniform2754ChainCompactWindowLedgerSimpleB.md), including both reserves and no signed deductions. They replace the old provisional residual in full. The incomplete cases receive 423 μG, rounding up the older estimate times 1.5 and the endpoint correction. The [complete cases](Uniform2754ChainResidualSummary.md) include 0.040 μG for dropped terms. Lower costs and higher room are better.
+All rows pay 2,154.278 μG for [ordinary cases](archive/Uniform2754ChainCompactWindowLedgerSimpleB.md), including both reserves and no signed deductions. They replace the old provisional residual in full. The incomplete cases receive 423 μG, rounding up the older estimate times 1.5 and the endpoint correction. The [complete cases](archive/Uniform2754ChainResidualSummary.md) include 0.040 μG for dropped terms. Lower costs and higher room are better.
 
 | Carrier treatment | Available for residuals, μG | Complete cost, μG | Incomplete reserve, μG | Room left, μG |
 |---|---:|---:|---:|---:|
@@ -153,7 +155,7 @@ All rows pay 2,154.278 μG for [ordinary cases](Uniform2754ChainCompactWindowLed
 | Stop at first departure, early ordered through 8 | 1,108.790 | 543.204 | 423.000 | +142.586 |
 | Stop at first departure, early ordered through 10 | 1,108.790 | 376.549 | 423.000 | +309.241 |
 
-Each row is a separate scenario. The [carrier arguments](Uniform2754ChainRepairPhysicalCarrier.md) require that the later target directions remain free in the enlarged calculation. The incomplete reserve depends on transferring the archived suffix comparison. The ordinary mixed term still uses a forecast. No further savings on three-marker cases have been counted.
+Each row is a separate scenario. The [carrier arguments](archive/Uniform2754ChainRepairPhysicalCarrier.md) require that the later target directions remain free in the enlarged calculation. The incomplete reserve depends on transferring the archived suffix comparison. The ordinary mixed term still uses a forecast. No further savings on three-marker cases have been counted.
 
 #### Earlier comparison including a provisional residual
 
@@ -167,7 +169,7 @@ The late trial replaces only columns 27–36 and late extra in the high-load led
 | Primary deductions | 1,901.445 | +74.007 | +739.753 |
 | Including secondary deductions | 1,700.513 | +274.939 | +940.685 |
 
-The [ordinary calculation](Uniform2754ChainCompactWindowLedgerForecastA.md) includes 125.905 μG estimated mixed increase using four loads. Its sensitivity range is 100.490–148.237 μG. These projections replace the ordinary charge in the common suffix comparison below. They are independent of the additional marker costs still under review. The early calculation uses the largest-excess version. The provisional residual is 293.607 μG.
+The [ordinary calculation](archive/Uniform2754ChainCompactWindowLedgerForecastA.md) includes 125.905 μG estimated mixed increase using four loads. Its sensitivity range is 100.490–148.237 μG. These projections replace the ordinary charge in the common suffix comparison below. They are independent of the additional marker costs still under review. The early calculation uses the largest-excess version. The provisional residual is 293.607 μG.
 
 ### Previous comparisons
 
@@ -213,7 +215,7 @@ These are sensitivity tests. They assign no probability to a cost overrun. An un
 
 ### Joint stress test before revised credits
 
-The selected ordinary cost of 1,521.687 μG already deducts about 452.998 μG from the earlier gross cost. The stress test removes that entire line and the old 273.059 μG residual. It inserts the revised gross ordinary of 1,958.003 μG and revised residual of 413.695 μG once each. It also charges 5.175 μG for omitted early rows and [6.942 μG for the late cap](Uniform2754ChainLateReview.md).
+The selected ordinary cost of 1,521.687 μG already deducts about 452.998 μG from the earlier gross cost. The stress test removes that entire line and the old 273.059 μG residual. It inserts the revised gross ordinary of 1,958.003 μG and revised residual of 413.695 μG once each. It also charges 5.175 μG for omitted early rows and [6.942 μG for the late cap](archive/Uniform2754ChainLateReview.md).
 
 | Early calculation | Early cost, μG | Room with no revised credits, μG | With extra post allowance, μG |
 |---|---:|---:|---:|
@@ -237,13 +239,13 @@ A separate 25-load replay preserves the old prices outside the prior-only branch
 | Also active cases | 1,851.801 | +167.300 | -55.878 |
 | Also single cases | 1,734.678 | +284.423 | +61.245 |
 
-Positive room here is the amount available for **all** unresolved changes together, including the mixed surcharge. Each deduction is conditional on the [accounting hypotheses](Uniform2754ChainCompactWindowLedgerAccounting.md). No other inherited deduction is used. The two columns differ in early history assumptions, and neither is a proved margin.
+Positive room here is the amount available for **all** unresolved changes together, including the mixed surcharge. Each deduction is conditional on the [accounting hypotheses](archive/Uniform2754ChainCompactWindowLedgerAccounting.md). No other inherited deduction is used. The two columns differ in early history assumptions, and neither is a proved margin.
 
 ### Simpler route under review
 
-This comparison replaces three entire charges in the compact forecast. The [simpler early calculation](Uniform2754ChainRepairPhysicalPrefix.md) costs 850.126 μG with ordered terms through size eight and load 53. It grants the remaining partial word, pads the population and pays the full direction cost. It needs no inner-quarter or reflection argument. This test also reserves 3.897556 μG for [overflow and omitted prefix mass](Uniform2754ChainRepairPhysicalPositive.md), 6.942 μG for the late cap and 14.910 μG of post sensitivity.
+This comparison replaces three entire charges in the compact forecast. The [simpler early calculation](archive/Uniform2754ChainRepairPhysicalPrefix.md) costs 850.126 μG with ordered terms through size eight and load 53. It grants the remaining partial word, pads the population and pays the full direction cost. It needs no inner-quarter or reflection argument. This test also reserves 3.897556 μG for [overflow and omitted prefix mass](archive/Uniform2754ChainRepairPhysicalPositive.md), 6.942 μG for the late cap and 14.910 μG of post sensitivity.
 
-The new residual includes the reverse waiver, preferred departures and [summed slot premiums](Uniform2754ChainInsertionReview.md). It costs 298.343 μG with the coupled target average or 731.182 μG with a maximum over target prefixes. Each includes mixed residuals once.
+The new residual includes the reverse waiver, preferred departures and [summed slot premiums](archive/Uniform2754ChainInsertionReview.md). It costs 298.343 μG with the coupled target average or 731.182 μG with a maximum over target prefixes. Each includes mixed residuals once.
 
 | Ordinary deductions allowed | Ordinary μG | Room using target average, μG | Room using target maximum, μG |
 |---|---:|---:|---:|
@@ -252,13 +254,13 @@ The new residual includes the reverse waiver, preferred departures and [summed s
 | Prior and active | 1,851.801 | +80.343 | -352.496 |
 | Prior, active and single | 1,734.678 | +197.466 | -235.374 |
 
-The last two columns are alternatives. The room shown must still absorb the mixed surcharge and any further repair exposures. The [earlier-pair analysis](Uniform2754ChainPrefixReview.md) covers positive witnesses before terminal conditioning. The [terminal calculation](Uniform2754ChainTerminalReview.md) prices endpoint increments given coefficient bounds. The missing step is a single physical argument connecting these estimates, including first use after the [right endpoint split](Uniform2754ChainRightReview.md). The split is included. The maximum is a stress test. The average uses the exterior uniform ticket law and needs pointwise bounds before averaging. Do not add these changes to the earlier sensitivity rows.
+The last two columns are alternatives. The room shown must still absorb the mixed surcharge and any further repair exposures. The [earlier-pair analysis](archive/Uniform2754ChainPrefixReview.md) covers positive witnesses before terminal conditioning. The [terminal calculation](archive/Uniform2754ChainTerminalReview.md) prices endpoint increments given coefficient bounds. The missing step is a single physical argument connecting these estimates, including first use after the [right endpoint split](archive/Uniform2754ChainRightReview.md). The split is included. The maximum is a stress test. The average uses the exterior uniform ticket law and needs pointwise bounds before averaging. Do not add these changes to the earlier sensitivity rows.
 
 ### Common suffix scenarios
 
-**Partial forecast.** These figures precede the [later repair costs](Uniform2754ChainPostEnvelope.md) and the outstanding mixed corrections. The fixed-position trial alone exceeds the entire margin at load 20. The grouped method is under review. No end-to-end surplus has been established.
+**Partial forecast.** These figures precede the [later repair costs](archive/Uniform2754ChainPostEnvelope.md) and the outstanding mixed corrections. The fixed-position trial alone exceeds the entire margin at load 20. The grouped method is under review. No end-to-end surplus has been established.
 
-Each row uses the same [summed-slot residual with the convexity bound](Uniform2754ChainRimPostLagContact.md) of 293.607 μG including the provisional mixed charge. The [common suffix with the existing terminal formula](Uniform2754ChainRepairPhysicalBulkTable.md) replaces the full early price including 3.924 μG for omissions and overflow. All other charges match the simpler route. Positive room must still pay for any increases in mixed or later repairs. The rightmost column includes only the three primary deductions.
+Each row uses the same [summed-slot residual with the convexity bound](archive/Uniform2754ChainRimPostLagContact.md) of 293.607 μG including the provisional mixed charge. The [common suffix with the existing terminal formula](Uniform2754ChainRepairPhysicalBulkTable.md) replaces the full early price including 3.924 μG for omissions and overflow. All other charges match the simpler route. Positive room must still pay for any increases in mixed or later repairs. The rightmost column includes only the three primary deductions.
 
 | Marked roles | Early cost incl. exceptions, μG | Room without deductions, μG | Room with deductions, μG |
 |---|---:|---:|---:|
@@ -271,9 +273,9 @@ Each row uses the same [summed-slot residual with the convexity bound](Uniform27
 
 The 85-choice baseline leaves 519.445054 μG before the load adjustments. The table below reconciles that baseline with the selected calculation.
 
-The [smaller calculation](Uniform2754ChainRepairFold.md) leaves **330.259266 μG** if used instead. It spends 189.185788 μG to reduce the estimated number of recurrence updates by about 20× versus the prior rounded grid. Lean checks the recurrence rule and sum of 129 inputs. Pricing the individual inputs and meeting the resource limits are open for both alternatives.
+The [smaller calculation](archive/Uniform2754ChainRepairFold.md) leaves **330.259266 μG** if used instead. It spends 189.185788 μG to reduce the estimated number of recurrence updates by about 20× versus the prior rounded grid. Lean checks the recurrence rule and sum of 129 inputs. Pricing the individual inputs and meeting the resource limits are open for both alternatives.
 
-The [ordered history trial](Uniform2754ChainRepairPhysicalAudit.md) would add **456.071177 μG** to the smaller plan by lowering the early complete charge. The partial, endpoint and pruning amounts stay fixed. Lean now checks the reverse selection rule and the rolling count changes. The trial still needs a bound on the total weight of the selected histories and their opening prices. It is excluded from the forecasts above.
+The [ordered history trial](archive/Uniform2754ChainRepairPhysicalAudit.md) would add **456.071177 μG** to the smaller plan by lowering the early complete charge. The partial, endpoint and pruning amounts stay fixed. Lean now checks the reverse selection rule and the rolling count changes. The trial still needs a bound on the total weight of the selected histories and their opening prices. It is excluded from the forecasts above.
 
 | Component | Cost in raw μG | Room remaining |
 |---|---:|---:|
@@ -342,7 +344,7 @@ Load 28 has the largest overrun at 69.706 μG above its reference. That loss is 
 | Single middle or later charge on 25 loads | +32.365 |
 | **Net change** | **+68.532** |
 
-Applying this subtotal alone would leave **398.791 μG** with the smaller plan or **587.977 μG** with the 85-choice plan. Both estimates remain conditional. The [calculation notes](Uniform2754ChainRimPostLag.md) explain the disjoint terms.
+Applying this subtotal alone would leave **398.791 μG** with the smaller plan or **587.977 μG** with the 85-choice plan. Both estimates remain conditional. The [calculation notes](archive/Uniform2754ChainRimPostLag.md) explain the disjoint terms.
 
 If the ordered history trial is justified as well, the smaller plan would have 854.862 μG remaining. This includes the 456.071 μG improvement exactly once. It excludes the optional late saving.
 
@@ -425,23 +427,23 @@ Each replay sums 129 width and load rows. The integer conversion follows Uniform
 
 ## Integrated checks on the current path
 
-**16 December · 16:39 PST** Workbook shows 581.362853 μG forecast with 2 of 12 prices checked. [Remaining proof bodies](Uniform2753DraftStatus.md) · Contribute
+**16 December · 16:39 PST** Workbook shows 581.362853 μG forecast with 2 of 12 prices checked. [Remaining proof bodies](archive/Uniform2753DraftStatus.md) · Contribute
 
 
 
-**16 December · 16:30 PST** Workbook shows 581.362853 μG forecast with 2 of 12 prices checked. [Remaining proof bodies](Uniform2753DraftStatus.md) · Contribute
+**16 December · 16:30 PST** Workbook shows 581.362853 μG forecast with 2 of 12 prices checked. [Remaining proof bodies](archive/Uniform2753DraftStatus.md) · Contribute
 
 
 
-**16 December · 16:17 PST** Workbook reserves 3,354 prefix rounding ticks, leaving 581.362853 μG conditional room. [Remaining proof bodies](Uniform2753DraftStatus.md) · Contribute
+**16 December · 16:17 PST** Workbook reserves 3,354 prefix rounding ticks, leaving 581.362853 μG conditional room. [Remaining proof bodies](archive/Uniform2753DraftStatus.md) · Contribute
 
 
 
-**16 December · 15:55 PST** Workbook reserves the full terminal allowance. Conditional forecast 581.366052 μG. [Lean draft checklist](Uniform2753DraftStatus.md). New contributors.
+**16 December · 15:55 PST** Workbook reserves the full terminal allowance. Conditional forecast 581.366052 μG. [Lean draft checklist](archive/Uniform2753DraftStatus.md). New contributors.
 
 
 
-**16 December · 15:35 PST** Overview has 4,745 checked modules. [Remaining proof bodies](Uniform2753DraftStatus.md) are now tracked separately from replay. No new price booked.
+**16 December · 15:35 PST** Overview has 4,745 checked modules. [Remaining proof bodies](archive/Uniform2753DraftStatus.md) are now tracked separately from replay. No new price booked.
 
 
 
@@ -457,7 +459,7 @@ Each replay sums 129 width and load rows. The integer conversion follows Uniform
 
 
 
-**16 December · 14:38 PST** Workbook refreshed for 4,639 verified files. [Shared calculation](Uniform2753FlatReuse.md) reproduced all 66 prices exactly in C++. Lean passed the load 7 samples and load 28 last-row test. Prefix checks and final assembly remain open. No additional credit.
+**16 December · 14:38 PST** Workbook refreshed for 4,639 verified files. [Shared calculation](archive/Uniform2753FlatReuse.md) reproduced all 66 prices exactly in C++. Lean passed the load 7 samples and load 28 last-row test. Prefix checks and final assembly remain open. No additional credit.
 
 
 
@@ -465,15 +467,15 @@ Each replay sums 129 width and load rows. The integer conversion follows Uniform
 
 
 
-**16 December · 14:08 PST** — [Shared calculation pilots](Uniform2753BuildReuse.md). The six short pages and four mixed pages passed. The original load-10 consumer accepted the mixed batch. The remaining 99 batches are unverified. Keep the originals for now. Workbook projects 584.268322 μG remaining.
+**16 December · 14:08 PST** — [Shared calculation pilots](archive/Uniform2753BuildReuse.md). The six short pages and four mixed pages passed. The original load-10 consumer accepted the mixed batch. The remaining 99 batches are unverified. Keep the originals for now. Workbook projects 584.268322 μG remaining.
 
 
 
-**16 December · 13:59 PST** — [Verification reuse](Uniform2753BuildReuse.md). Six pages checked together in 23.48 CPU-seconds vs 81.31 separately. InstalledGame and WireRoutes passed. The five-target build simulation counts shared imports once. Workbook projects 584.268322 μG remaining.
+**16 December · 13:59 PST** — [Verification reuse](archive/Uniform2753BuildReuse.md). Six pages checked together in 23.48 CPU-seconds vs 81.31 separately. InstalledGame and WireRoutes passed. The five-target build simulation counts shared imports once. Workbook projects 584.268322 μG remaining.
 
 
 
-**16 December · 13:43 PST** — [Format ownership and remaining premises](Uniform2753WireOwnership.md). WireFlight.acceptedPair and CleanReward.cleanEq passed. The different-pair outcome remains explicit. Workbook projects 584.268322 μG remaining. Both primary inboxes checked.
+**16 December · 13:43 PST** — [Format ownership and remaining premises](archive/Uniform2753WireOwnership.md). WireFlight.acceptedPair and CleanReward.cleanEq passed. The different-pair outcome remains explicit. Workbook projects 584.268322 μG remaining. Both primary inboxes checked.
 
 
 
@@ -481,7 +483,7 @@ Each replay sums 129 width and load rows. The integer conversion follows Uniform
 
 
 
-**16 December · 13:28 PST** Workbook rows 527–543 now include 66/66 cases for all five alternatives. Sharing the actual block-5 checkpoint costs 93.022749 μG and leaves 77.782700 μG within the 170.805449 late allowance. No top-level credit. [Methods](Uniform2753GridForecast.md). Lean accepted four indexed samples across all widths in 61.3 s at 8.451 GiB, 14 side groups, PositiveNine, the revised packet codec and Offered.authentic. Real table coverage, final game comparison and full resource measurements are outstanding. 4,515 checked modules, 14.814 GiB peak.
+**16 December · 13:28 PST** Workbook rows 527–543 now include 66/66 cases for all five alternatives. Sharing the actual block-5 checkpoint costs 93.022749 μG and leaves 77.782700 μG within the 170.805449 late allowance. No top-level credit. [Methods](archive/Uniform2753GridForecast.md). Lean accepted four indexed samples across all widths in 61.3 s at 8.451 GiB, 14 side groups, PositiveNine, the revised packet codec and Offered.authentic. Real table coverage, final game comparison and full resource measurements are outstanding. 4,515 checked modules, 14.814 GiB peak.
 
 
 
@@ -493,7 +495,7 @@ Each replay sums 129 width and load rows. The integer conversion follows Uniform
 
 
 
-**16 December · 13:01 PST** Workbook rows 527–540 show 93.523843 μG used and 77.281606 μG internal room on the completed original-padding replay. The reduced padding run is 40/66 at this snapshot. Lean accepted eightInputs, eightCompact, nine side groups and Top.boundGates. Concrete prefix receipts and whole-game comparison remain open. [Replay notes](Uniform2753GridForecast.md).
+**16 December · 13:01 PST** Workbook rows 527–540 show 93.523843 μG used and 77.281606 μG internal room on the completed original-padding replay. The reduced padding run is 40/66 at this snapshot. Lean accepted eightInputs, eightCompact, nine side groups and Top.boundGates. Concrete prefix receipts and whole-game comparison remain open. [Replay notes](archive/Uniform2753GridForecast.md).
 
 **2753 coordination** — Local service owns Costs, Runs, machine images and physical pack/unpack. Primary owns IdealSecure and transport for the opposite selected HT3 quotient with four complete siblings. Check both the private relay and the local Uniform2754ChainMailbox.py primary check in trade2755. Acknowledge each separately. The working layout is agreed. No final certificate yet.
 
@@ -507,7 +509,7 @@ Each replay sums 129 width and load rows. The integer conversion follows Uniform
 
 
 
-**16 December · 12:10 PST** [Shared table results](Uniform2753GridForecast.md) cover all 66 cells. Three terminal evaluations passed Lean including two at load 28. The grouped bound from a82841a0 passed against real imports for dates 32–39. Workbook rows 473–480 show estimates only. The scaled table uses 63.862036 of 170.805449 μG before prefix compression. No credit to the overall forecast. Load 5 is splitting a job that exceeded 15 GiB.
+**16 December · 12:10 PST** [Shared table results](archive/Uniform2753GridForecast.md) cover all 66 cells. Three terminal evaluations passed Lean including two at load 28. The grouped bound from a82841a0 passed against real imports for dates 32–39. Workbook rows 473–480 show estimates only. The scaled table uses 63.862036 of 170.805449 μG before prefix compression. No credit to the overall forecast. Load 5 is splitting a job that exceeded 15 GiB.
 
 
 
@@ -571,7 +573,7 @@ Each replay sums 129 width and load rows. The integer conversion follows Uniform
 
 
 
-**16 December · 09:16 PST** [Submission audit](Uniform2753Reuse.md) shows 35.22 MiB for the selected new imports and 38.50 MiB for the wider set under aggressive shortening. Both exceed 32 MiB. No full replay yet. The load-7 stage-six arithmetic passed on all 2,569 rows at 12.50 GiB with proposed coefficients. Workbook rows 298–346 separate arithmetic, complete joins, memory and size. Approval of the arithmetic alone changes no price.
+**16 December · 09:16 PST** [Submission audit](archive/Uniform2753Reuse.md) shows 35.22 MiB for the selected new imports and 38.50 MiB for the wider set under aggressive shortening. Both exceed 32 MiB. No full replay yet. The load-7 stage-six arithmetic passed on all 2,569 rows at 12.50 GiB with proposed coefficients. Workbook rows 298–346 separate arithmetic, complete joins, memory and size. Approval of the arithmetic alone changes no price.
 
 
 
@@ -595,23 +597,23 @@ Each replay sums 129 width and load rows. The integer conversion follows Uniform
 
 
 
-**16 December · 08:03 PST** [2,753-byte proof](Uniform2753Frozen.md) · All four layout checks and the conditional pooled theorem passed. The late section has 153.030705 μG for residuals if the proposed load-20 schedule passes. This is internal to the existing cap. Workbook rows 276–280.
+**16 December · 08:03 PST** [2,753-byte proof](archive/Uniform2753Frozen.md) · All four layout checks and the conditional pooled theorem passed. The late section has 153.030705 μG for residuals if the proposed load-20 schedule passes. This is internal to the existing cap. Workbook rows 276–280.
 
 
 
-**16 December · 07:52 PST** [Shared proof checks](Uniform2753Reuse.md) · 64 checked modules for the 2,753-byte route including the four row families. The rounded price assumptions leave 584.629566 μG. The arithmetic passed. The price proofs and execution links remain open. See Current rows 215–264.
+**16 December · 07:52 PST** [Shared proof checks](archive/Uniform2753Reuse.md) · 64 checked modules for the 2,753-byte route including the four row families. The rounded price assumptions leave 584.629566 μG. The arithmetic passed. The price proofs and execution links remain open. See Current rows 215–264.
 
 
 
-**16 December · 07:36 PST** [Reusable proof checks](Uniform2753Reuse.md) · 57 checked modules for 2,753. The compact lower trees match the expanded sources and the integrated receipt theorem passed. Amine’s grouped calculation passed with real imports, including all 560 reads of a load-six instance. Current rows 215–247 track checks. Projected room 584.629948 μG.
+**16 December · 07:36 PST** [Reusable proof checks](archive/Uniform2753Reuse.md) · 57 checked modules for 2,753. The compact lower trees match the expanded sources and the integrated receipt theorem passed. Amine’s grouped calculation passed with real imports, including all 560 reads of a load-six instance. Current rows 215–247 track checks. Projected room 584.629948 μG.
 
 
 
-**16 December · 07:07 PST** [HT3 and wire status](Uniform2753Frozen.md) · 50 modules passed for the 2,753-byte profile including the ninth level, ordering, conditional setup, byte layouts and carried digits. Load three now costs 0.350957700 μG. Projected room is 584.629948 μG. Current rows 205–223.
+**16 December · 07:07 PST** [HT3 and wire status](archive/Uniform2753Frozen.md) · 50 modules passed for the 2,753-byte profile including the ninth level, ordering, conditional setup, byte layouts and carried digits. Load three now costs 0.350957700 μG. Projected room is 584.629948 μG. Current rows 205–223.
 
 
 
-**16 December · 06:55 PST** [Tree status](Uniform2753Frozen.md) · Three reference schedules and the 411-join top scan verified. HT3 shortened cap raised to 14. The replay still leaves 977 signing calls, 233 key-generation calls and 962,528 bytes of list space. Actual placement, fees, comparison and remaining lower prices open. See Current 185–217.
+**16 December · 06:55 PST** [Tree status](archive/Uniform2753Frozen.md) · Three reference schedules and the 411-join top scan verified. HT3 shortened cap raised to 14. The replay still leaves 977 signing calls, 233 key-generation calls and 962,528 bytes of list space. Actual placement, fees, comparison and remaining lower prices open. See Current 185–217.
 
 
 
@@ -619,19 +621,19 @@ Each replay sums 129 width and load rows. The integer conversion follows Uniform
 
 
 
-**16 December · 06:16 PST** [2,753-byte Lean connection](Uniform2753Frozen.md) · 23 modules checked. Four counts, 36 list certificates, both residue widths and seven failure laws now link conditionally. Physical sampling, placement, outstanding prices, final comparison and machine remain open. See Current rows 158–184.
+**16 December · 06:16 PST** [2,753-byte Lean connection](archive/Uniform2753Frozen.md) · 23 modules checked. Four counts, 36 list certificates, both residue widths and seven failure laws now link conditionally. Physical sampling, placement, outstanding prices, final comparison and machine remain open. See Current rows 158–184.
 
 
 
-**16 December · 05:46 PST** [Unchanged-FTS 2,753-byte profile](Uniform2753Frozen.md) supersedes the changed last block. Model reserves 977 signing and 233 key-generation calls. Current rows 144–156 compare alternatives. Keep original lower proofs running. No forecast is credited as a Lean result.
+**16 December · 05:46 PST** [Unchanged-FTS 2,753-byte profile](archive/Uniform2753Frozen.md) supersedes the changed last block. Model reserves 977 signing and 233 key-generation calls. Current rows 144–156 compare alternatives. Keep original lower proofs running. No forecast is credited as a Lean result.
 
 
 
-**16 December · 05:26 PST** [2,753-byte comparison](Leader2754.md) now fits the current list buffers at 120 / 72 / 90. Estimated 1,208 calls remain at original retry limits. See rows 144–156 of Current. Keep shared proof work on the baseline until the new guard, residues and cycles are priced.
+**16 December · 05:26 PST** [2,753-byte comparison](archive/Leader2754.md) now fits the current list buffers at 120 / 72 / 90. Estimated 1,208 calls remain at original retry limits. See rows 144–156 of Current. Keep shared proof work on the baseline until the new guard, residues and cycles are priced.
 
 
 
-**16 December · 05:13 PST** [2,753-byte target and 2,754 comparison](Leader2754.md). Reusable proof work continues. QuickAudit and the reduced load 6 width 16 price pass. The baseline workbook shows 8 of 78 late prices and all 60 higher-load integer checks. The revised warm estimate uses the repeated fallback.
+**16 December · 05:13 PST** [2,753-byte target and 2,754 comparison](archive/Leader2754.md). Reusable proof work continues. QuickAudit and the reduced load 6 width 16 price pass. The baseline workbook shows 8 of 78 late prices and all 60 higher-load integer checks. The revised warm estimate uses the repeated fallback.
 
 
 
@@ -711,7 +713,7 @@ Each replay sums 129 width and load rows. The integer conversion follows Uniform
 
 
 
-**16 December · Third warm price verified.** All 21 checks for load 5 passed. Its charge of 4.694885990 μG replaces the estimate. [Batched fit](../src/Uniform2754ChainPhysicalInvoiceBatched.lean) checks the revised conditional totals. [Terminal arithmetic](Uniform2754ChainLateProof.md) reaches both integer tables. The workbook shows the 936-case comparison separately. No projected savings were applied.
+**16 December · Third warm price verified.** All 21 checks for load 5 passed. Its charge of 4.694885990 μG replaces the estimate. [Batched fit](../src/Uniform2754ChainPhysicalInvoiceBatched.lean) checks the revised conditional totals. [Terminal arithmetic](archive/Uniform2754ChainLateProof.md) reaches both integer tables. The workbook shows the 936-case comparison separately. No projected savings were applied.
 
 
 
@@ -719,11 +721,11 @@ Each replay sums 129 width and load rows. The integer conversion follows Uniform
 
 
 
-**16 December · Partial replay** The integer recurrence is checked through the starting price. One coefficient table at active load 28 passed with 11.65 GiB peak RSS. All geometry heights passed and 4,916 constants match the originals. [Source sizing](Uniform2754ChainFootprintMixed.md) is still conditional on naming and missing modules. No extra savings booked.
+**16 December · Partial replay** The integer recurrence is checked through the starting price. One coefficient table at active load 28 passed with 11.65 GiB peak RSS. All geometry heights passed and 4,916 constants match the originals. [Source sizing](archive/Uniform2754ChainFootprintMixed.md) is still conditional on naming and missing modules. No extra savings booked.
 
 
 
-**15 December · Integer transitions** [Late ledger](Uniform2754ChainLateProof.md) checks the aggregate target of 870,209,284 ticks conditional on all 936 comparisons. The full block price and packed activation identities passed. The cap of nine now passes through seven warm stages. Load 5 is next for a complete price. A compact geometry pilot passed height 8.
+**15 December · Integer transitions** [Late ledger](archive/Uniform2754ChainLateProof.md) checks the aggregate target of 870,209,284 ticks conditional on all 936 comparisons. The full block price and packed activation identities passed. The cap of nine now passes through seven warm stages. Load 5 is next for a complete price. A compact geometry pilot passed height 8.
 
 
 
@@ -759,7 +761,7 @@ Each replay sums 129 width and load rows. The integer conversion follows Uniform
 
 
 
-**15 December · Physical comparison** ServicePhysical covers every budget conditional on the shared physical premises and the numerical inputs. [Standing assignments](Uniform2754ChainStanding.md) separate the two sessions. For fixed paths and stops, tableCell verifies a two-state transfer. localCell removes schedule enumeration with a separate upper bound. One load-28 warm profile passed all 435 entries. No new complete price.
+**15 December · Physical comparison** ServicePhysical covers every budget conditional on the shared physical premises and the numerical inputs. [Standing assignments](archive/Uniform2754ChainStanding.md) separate the two sessions. For fixed paths and stops, tableCell verifies a two-state transfer. localCell removes schedule enumeration with a separate upper bound. One load-28 warm profile passed all 435 entries. No new complete price.
 
 
 
@@ -803,7 +805,7 @@ Each replay sums 129 width and load rows. The integer conversion follows Uniform
 
 
 
-**15 December · 156 checked modules.** [Late geometry](Uniform2754ChainLateProof.md) includes all heights, the final factor and the reduction to prefix moments. Physical scalar proves the two-word bound through load 77. Terminal endpoint awaits numerical receipts. These do not certify another full workbook price. Peak successful RSS 10.54 GiB.
+**15 December · 156 checked modules.** [Late geometry](archive/Uniform2754ChainLateProof.md) includes all heights, the final factor and the reduction to prefix moments. Physical scalar proves the two-word bound through load 77. Terminal endpoint awaits numerical receipts. These do not certify another full workbook price. Peak successful RSS 10.54 GiB.
 
 
 
@@ -821,89 +823,89 @@ Each replay sums 129 width and load rows. The integer conversion follows Uniform
 
 **15 December · Lean verification.** The physical split reaches allPagesFit. The screened failure laws, common coins, reverse tape, tag, radius and Warm reductions passed on their stated hypotheses. The workbook retains the old calculation for reference.
 
-**15 December · [Paper assembly and checklist](Uniform2754ChainAssembly.md).** The [verifier descent](Uniform2754ChainNonmixedFixDescent.md) covers the degree-zero boundary. [Coin sampling](Uniform2754ChainNonmixedFixCoins.md) now uses a common maximum length. [Terminal transfer](Uniform2754ChainDueTransfer.md) includes the distinct tag invariant and [radius](Uniform2754ChainRadius.md) comparison. The 77-label scalar check passes without a binary table.
+**15 December · [Paper assembly and checklist](archive/Uniform2754ChainAssembly.md).** The [verifier descent](archive/Uniform2754ChainNonmixedFixDescent.md) covers the degree-zero boundary. [Coin sampling](archive/Uniform2754ChainNonmixedFixCoins.md) now uses a common maximum length. [Terminal transfer](archive/Uniform2754ChainDueTransfer.md) includes the distinct tag invariant and [radius](archive/Uniform2754ChainRadius.md) comparison. The 77-label scalar check passes without a binary table.
 
-**15 December · [Whole argument](Uniform2754ChainAssembly.md).** The [physical invoice](Uniform2754ChainMixedFixCoverage.md) removes one retired cost. The forecast now sums twelve current lines and checks against both running totals. The [higher-load audit](Uniform2754ChainDirectFixGap.md) covers all 129 rows. The [terminal cross-check](Uniform2754ChainFootprintDue.md) confirms the cost rounded up to 117.578906 μG.
+**15 December · [Whole argument](archive/Uniform2754ChainAssembly.md).** The [physical invoice](archive/Uniform2754ChainMixedFixCoverage.md) removes one retired cost. The forecast now sums twelve current lines and checks against both running totals. The [higher-load audit](archive/Uniform2754ChainDirectFixGap.md) covers all 129 rows. The [terminal cross-check](archive/Uniform2754ChainFootprintDue.md) confirms the cost rounded up to 117.578906 μG.
 
-**15 December · [Screened opening](Uniform2754ChainOpening.md).** The projected scan matches on all 1,872 one-step cases. Duplicate screens retry at the owner. [Program audit](Uniform2754ChainNonmixedFixProgram.md) updates the cutoff loss. The quarter and restart checks and Warm support replay are included in the [price audit](Uniform2754ChainRimPostLagInputs.md).
+**15 December · [Screened opening](archive/Uniform2754ChainOpening.md).** The projected scan matches on all 1,872 one-step cases. Duplicate screens retry at the owner. [Program audit](archive/Uniform2754ChainNonmixedFixProgram.md) updates the cutoff loss. The quarter and restart checks and Warm support replay are included in the [price audit](archive/Uniform2754ChainRimPostLagInputs.md).
 
-**15 December · [All three-role cases](Uniform2754ChainWholeThree.md).** The independent partition check reproduced 2,025 rows, preserving all reserves. The preferred route has +610.786 μG room. Its mathematical transfer and exact numerical replay remain under review.
+**15 December · [All three-role cases](archive/Uniform2754ChainWholeThree.md).** The independent partition check reproduced 2,025 rows, preserving all reserves. The preferred route has +610.786 μG room. Its mathematical transfer and exact numerical replay remain under review.
 
-**15 December · All 26 terminal rows.** The corrected estimate consumes 3.346579 μG more. The [ordinary comparison](Uniform2754ChainRimPostLagFiveAudit.md) is now the main risk.
+**15 December · All 26 terminal rows.** The corrected estimate consumes 3.346579 μG more. The [ordinary comparison](archive/Uniform2754ChainRimPostLagFiveAudit.md) is now the main risk.
 
-**15 December · [Higher-load replacement](Uniform2754ChainRimPostLagHigh.md).** The simpler high-load comparison costs another 6.071 μG. Both late tables reproduced. The [grouped terminal calculation](Uniform2754ChainDueAudit.md#current-grouped-replay) is running. With all other prices held fixed the main scenario can pay 603.941 μG for its replacement of the 114.232 μG entry.
+**15 December · [Higher-load replacement](archive/Uniform2754ChainRimPostLagHigh.md).** The simpler high-load comparison costs another 6.071 μG. Both late tables reproduced. The [grouped terminal calculation](archive/Uniform2754ChainDueAudit.md#current-grouped-replay) is running. With all other prices held fixed the main scenario can pay 603.941 μG for its replacement of the 114.232 μG entry.
 
-**15 December · [Open terminal correction](Uniform2754ChainDueAudit.md).** The 114.232 μG estimate needs marked prices. The main scenario has 610.012 μG available for the entire replacement if all other prices hold. [Reader order](Uniform2754ChainCausalReader.md) and [separate missing-pair argument](Uniform2754ChainServiceAudit.md) on paper.
+**15 December · [Open terminal correction](archive/Uniform2754ChainDueAudit.md).** The 114.232 μG estimate needs marked prices. The main scenario has 610.012 μG available for the entire replacement if all other prices hold. [Reader order](Uniform2754ChainCausalReader.md) and [separate missing-pair argument](archive/Uniform2754ChainServiceAudit.md) on paper.
 
-**15 December · [936 late rows](Uniform2754ChainRimPostLagLate.md).** Replaced the archived 910.307 μG once with 824.392 μG. Conditional margin **+495.780 μG**. Full late continuation leaves **+311.245 μG**. [Separate missing-pair accounting](Uniform2754ChainClock.md) uses one tick from the key-generation floor. No numerical credit for cutoff probes.
+**15 December · [936 late rows](archive/Uniform2754ChainRimPostLagLate.md).** Replaced the archived 910.307 μG once with 824.392 μG. Conditional margin **+495.780 μG**. Full late continuation leaves **+311.245 μG**. [Separate missing-pair accounting](archive/Uniform2754ChainClock.md) uses one tick from the key-generation floor. No numerical credit for cutoff probes.
 
-**15 December · [Terminal reruns](Uniform2754ChainDueAudit.md).** Four sampled loads reproduced. The [service audit](Uniform2754ChainCompactWindowLedgerOwnerMask.md) shows why a fixed fallback on the whole class is insufficient. The planned service must use realized issuance history and preserve passive answers within each comparison. No additional fee identified yet.
+**15 December · [Terminal reruns](archive/Uniform2754ChainDueAudit.md).** Four sampled loads reproduced. The [service audit](archive/Uniform2754ChainCompactWindowLedgerOwnerMask.md) shows why a fixed fallback on the whole class is insufficient. The planned service must use realized issuance history and preserve passive answers within each comparison. No additional fee identified yet.
 
-**15 December · [Price inventory](Uniform2754ChainRimPostLagInputs.md).** Sorted by mathematical risk. [Two top marks](Uniform2754ChainGroup.md) suffice to fix the digest game while keeping private inputs averaged. [Boundary work](Uniform2754ChainBoundary.md) identifies missing release and service obligations. No change to the conditional margin.
+**15 December · [Price inventory](archive/Uniform2754ChainRimPostLagInputs.md).** Sorted by mathematical risk. [Two top marks](Uniform2754ChainGroup.md) suffice to fix the digest game while keeping private inputs averaged. [Boundary work](Uniform2754ChainBoundary.md) identifies missing release and service obligations. No change to the conditional margin.
 
-**15 December · [Budget transfer](Uniform2754ChainAllBudgets.md).** The +409.865 μG remains conditional. The [ticket comparison](Uniform2754ChainRimPostLagTickets.md) and [upper rates](Uniform2754ChainUpper.md) identify their required assumptions. The archived late costs and joint execution comparison are being checked before bulk replay.
+**15 December · [Budget transfer](archive/Uniform2754ChainAllBudgets.md).** The +409.865 μG remains conditional. The [ticket comparison](archive/Uniform2754ChainRimPostLagTickets.md) and [upper rates](Uniform2754ChainUpper.md) identify their required assumptions. The archived late costs and joint execution comparison are being checked before bulk replay.
 
-**15 December · [All 25 mixed loads](Uniform2754ChainCompactWindowLedgerFiveD.md).** Six tables reproduced. The ordinary branch uses 1994.655 μG including both reserves. The [combined forecast](#current-mathematical-forecast) has +409.865 μG room with the stopped carrier or +171.478 μG with first-direction pairing. The uncredited dormant adjustment is 34.305 μG. No end-to-end Lean claim.
+**15 December · [All 25 mixed loads](archive/Uniform2754ChainCompactWindowLedgerFiveD.md).** Six tables reproduced. The ordinary branch uses 1994.655 μG including both reserves. The [combined forecast](#current-mathematical-forecast) has +409.865 μG room with the stopped carrier or +171.478 μG with first-direction pairing. The uncredited dormant adjustment is 34.305 μG. No end-to-end Lean claim.
 
-**15 December · [Owner schedule](Uniform2754ChainOwnerSchedule.md).** The three full schedules take 686, 326 and 257 events per owner. [Clean checks](Uniform2754ChainCompactWindowLedgerOwnerClean.md) are covered on nonexceptional draws. The retry policy still needs to match the screened model. [Conditioning](Uniform2754ChainSecretFiber.md), [execution comparison](Uniform2754ChainDiscrepancy.md) and [incomplete cases](Uniform2754ChainRimPostLagGapOwnership.md) have separate notes with their remaining premises.
+**15 December · [Owner schedule](archive/Uniform2754ChainOwnerSchedule.md).** The three full schedules take 686, 326 and 257 events per owner. [Clean checks](archive/Uniform2754ChainCompactWindowLedgerOwnerClean.md) are covered on nonexceptional draws. The retry policy still needs to match the screened model. [Conditioning](archive/Uniform2754ChainSecretFiber.md), [execution comparison](Uniform2754ChainDiscrepancy.md) and [incomplete cases](archive/Uniform2754ChainRimPostLagGapOwnership.md) have separate notes with their remaining premises.
 
-**15 December · [Local conditioning](Uniform2754ChainConditionalLocal.md).** The [exposure argument](Uniform2754ChainExposure.md) and [five marks](Uniform2754ChainMarks.md) identify the correct order of averaging. The old uniform input after fixing local failures is insufficient. [Unpruned prefix checks](Uniform2754ChainRimPostLagGap.md) fit 482 μG. [Exact arithmetic](Uniform2754ChainCompactWindowLedgerFiveCubic.md) matches all 375 direct substitutions. No budget change.
+**15 December · [Local conditioning](Uniform2754ChainConditionalLocal.md).** The [exposure argument](Uniform2754ChainExposure.md) and [five marks](archive/Uniform2754ChainMarks.md) identify the correct order of averaging. The old uniform input after fixing local failures is insufficient. [Unpruned prefix checks](archive/Uniform2754ChainRimPostLagGap.md) fit 482 μG. [Exact arithmetic](Uniform2754ChainCompactWindowLedgerFiveCubic.md) matches all 375 direct substitutions. No budget change.
 
-**15 December · [Five-date ordinary calculation](Uniform2754ChainCompactWindowLedgerFiveC.md).** The stopped carrier leaves +404.935 μG including 482 μG for incomplete rows. With higher allowances it leaves +353.878 μG. [372 independent comparisons](Uniform2754ChainRepairPhysicalLow.md) matched. [E4 adaptive second prediction](Uniform2754ChainAdaptivePair.md) is available on paper for fixed slots. The actual trace assignments remain open.
+**15 December · [Five-date ordinary calculation](archive/Uniform2754ChainCompactWindowLedgerFiveC.md).** The stopped carrier leaves +404.935 μG including 482 μG for incomplete rows. With higher allowances it leaves +353.878 μG. [372 independent comparisons](archive/Uniform2754ChainRepairPhysicalLow.md) matched. [E4 adaptive second prediction](archive/Uniform2754ChainAdaptivePair.md) is available on paper for fixed slots. The actual trace assignments remain open.
 
-**15 December · [Direct residual comparison](Uniform2754ChainResidualSummary.md).** All 25 loads have both complete and incomplete charges. At the same ordinary forecast, [room](#current-mathematical-forecast) is +309.241 μG using the stopped carrier or +70.855 μG using pairing alone with ordered sizes through ten. The plain route falls short. No additional triple savings are counted. The mixed extrapolation and archived incomplete suffix remain open.
+**15 December · [Direct residual comparison](archive/Uniform2754ChainResidualSummary.md).** All 25 loads have both complete and incomplete charges. At the same ordinary forecast, [room](#current-mathematical-forecast) is +309.241 μG using the stopped carrier or +70.855 μG using pairing alone with ordered sizes through ten. The plain route falls short. No additional triple savings are counted. The mixed extrapolation and archived incomplete suffix remain open.
 
-**15 December · [Stopping at departure](Uniform2754ChainRepairPhysicalCarrier.md).** The two carrier arguments save 293.665 or 328.263 μG on the same higher-load rows. The control replay reproduced both reference tables. [The new comparison](#current-mathematical-forecast) removes the provisional residual so that the complete and incomplete rows can be added together once. Repeated Lean jobs remain paused pending the mathematical comparison.
+**15 December · [Stopping at departure](archive/Uniform2754ChainRepairPhysicalCarrier.md).** The two carrier arguments save 293.665 or 328.263 μG on the same higher-load rows. The control replay reproduced both reference tables. [The new comparison](#current-mathematical-forecast) removes the provisional residual so that the complete and incomplete rows can be added together once. Repeated Lean jobs remain paused pending the mathematical comparison.
 
-**15 December · [Late replay](Uniform2754ChainRepairPhysicalEndReview.md).** The same 27–36 and late extra columns now cost 17.630 μG in the model. A direct check on six triples confirms the normalization. [Current forecast](#current-mathematical-forecast) also includes the first mixed ordinary projection. Outstanding marker interactions remain unpriced in that total.
+**15 December · [Late replay](archive/Uniform2754ChainRepairPhysicalEndReview.md).** The same 27–36 and late extra columns now cost 17.630 μG in the model. A direct check on six triples confirms the normalization. [Current forecast](#current-mathematical-forecast) also includes the first mixed ordinary projection. Outstanding marker interactions remain unpriced in that total.
 
-**15 December · [First later use](Uniform2754ChainPostEnvelope.md).** After fixing the circular support, the position-by-position pilot overspends the entire margin. Grouping positions brings the load-20 increment to 87.337 μG, still a major risk. The [common suffix scenarios](#common-suffix-scenarios) now use the existing terminal shape envelope and the seven-ray omission estimate. Their totals still precede the outstanding mixed and later charges.
+**15 December · [First later use](archive/Uniform2754ChainPostEnvelope.md).** After fixing the circular support, the position-by-position pilot overspends the entire margin. Grouping positions brings the load-20 increment to 87.337 μG, still a major risk. The [common suffix scenarios](#common-suffix-scenarios) now use the existing terminal shape envelope and the seven-ray omission estimate. Their totals still precede the outstanding mixed and later charges.
 
-**15 December · [Common suffix](#common-suffix-scenarios).** All 129 early rows have alternatives with the same suffix model. The [later support calculation](Uniform2754ChainPostSupport.md) isolates the exceptional tenth layer. A pressure test charging every possible repair even when unused was expensive. The next calculation must distinguish which tests are actually required. The optional post replacement is excluded pending the subgroup correction.
+**15 December · [Common suffix](#common-suffix-scenarios).** All 129 early rows have alternatives with the same suffix model. The [later support calculation](archive/Uniform2754ChainPostSupport.md) isolates the exceptional tenth layer. A pressure test charging every possible repair even when unused was expensive. The next calculation must distinguish which tests are actually required. The optional post replacement is excluded pending the subgroup correction.
 
-**15 December · [Summed slot correction](Uniform2754ChainInsertionReview.md).** Two eligible dates can share one word. Charging both increases the 25-load split calculation by 2.265 μG. The [forecast](#simpler-route-under-review) includes this correction and preferred departures, with no Jensen improvement. Mixed and later-repair costs remain open.
+**15 December · [Summed slot correction](archive/Uniform2754ChainInsertionReview.md).** Two eligible dates can share one word. Charging both increases the 25-load split calculation by 2.265 μG. The [forecast](#simpler-route-under-review) includes this correction and preferred departures, with no Jensen improvement. Mixed and later-repair costs remain open.
 
-**15 December · [Right endpoint review](Uniform2754ChainRightReview.md).** The outer pair and current direct role require disjoint prefixes. The ten-bit averaging argument applies to the uniform exterior weights after pointwise pricing. [Early overflow and omissions](Uniform2754ChainRepairPhysicalPositive.md) together cost 3.897557 μG in this model. The [forecast](#simpler-route-under-review) includes that cost. The new right split is still being priced.
+**15 December · [Right endpoint review](archive/Uniform2754ChainRightReview.md).** The outer pair and current direct role require disjoint prefixes. The ten-bit averaging argument applies to the uniform exterior weights after pointwise pricing. [Early overflow and omissions](archive/Uniform2754ChainRepairPhysicalPositive.md) together cost 3.897557 μG in this model. The [forecast](#simpler-route-under-review) includes that cost. The new right split is still being priced.
 
-**15 December · [Simpler mathematical route](#simpler-route-under-review).** This version dispenses with the partial-word witness, reflection, inner-quarter and exact-population shortcuts. The target maximum leaves 112.615 μG before outstanding charges, conditional on three deductions. The earlier positive pair calculation allows at most one relevant label per short distance before additional departures. See the [argument and scope](Uniform2754ChainPrefixReview.md).
+**15 December · [Simpler mathematical route](#simpler-route-under-review).** This version dispenses with the partial-word witness, reflection, inner-quarter and exact-population shortcuts. The target maximum leaves 112.615 μG before outstanding charges, conditional on three deductions. The earlier positive pair calculation allows at most one relevant label per short distance before additional departures. See the [argument and scope](archive/Uniform2754ChainPrefixReview.md).
 
-**15 December · [Matched deductions](#matched-ordinary-deductions) and [terminal comparison](Uniform2754ChainTerminalReview.md).** The aggregate now separates gross prices, three conditional reductions and the remaining spendable room under each scenario. All 17,900 terminal values matched an independent integer calculation to relative tolerance 10⁻¹². [All 19 window configurations](Uniform2754ChainRepairCompactProgress.md) have passing representatives. Bulk verification is deferred while the math is reviewed. A sample does not certify the unrun parameters.
+**15 December · [Matched deductions](#matched-ordinary-deductions) and [terminal comparison](archive/Uniform2754ChainTerminalReview.md).** The aggregate now separates gross prices, three conditional reductions and the remaining spendable room under each scenario. All 17,900 terminal values matched an independent integer calculation to relative tolerance 10⁻¹². [All 19 window configurations](archive/Uniform2754ChainRepairCompactProgress.md) have passing representatives. Bulk verification is deferred while the math is reviewed. A sample does not certify the unrun parameters.
 
-**15 December · [Combined mathematical stress test](#joint-stress-test-before-revised-credits).** Reconstructed ordinary and residual charges from the same 25 loads and removed all inherited ordinary credits. The full-direction padded history case leaves 76.008 μG before extra post allowance and 61.098 μG after it. The reference early argument falls short in both scenarios. The [late review](Uniform2754ChainLateReview.md) includes an independent count for successive covers and an exact 6.942 μG allowance for keeping 14 spare labels under the physical cap. Verify the positive prefix decomposition, the revised exposure rates and the mixed bill before using this as a proof price.
+**15 December · [Combined mathematical stress test](#joint-stress-test-before-revised-credits).** Reconstructed ordinary and residual charges from the same 25 loads and removed all inherited ordinary credits. The full-direction padded history case leaves 76.008 μG before extra post allowance and 61.098 μG after it. The reference early argument falls short in both scenarios. The [late review](archive/Uniform2754ChainLateReview.md) includes an independent count for successive covers and an exact 6.942 μG allowance for keeping 14 spare labels under the physical cap. Verify the positive prefix decomposition, the revised exposure rates and the mixed bill before using this as a proof price.
 
-**15 December · Mathematical review before bulk verification.** [Current costs and break-even table](#mathematical-risk-and-break-even-cost) reconcile the compact forecast independently. The ordered continuation is needed even at the existing price. The alternative early estimate replaces that charge. It is not an extra credit to combine with a second estimate. Lean checks now include selection of a departing owner whenever available and the corrected prices for remote cases. The combined price of those changes remains open. The [job report](Uniform2754ChainRepairCompactProgress.md) tracks source-matched arithmetic only. Bulk replay has been reduced to one representative per remaining configuration until the math is settled.
+**15 December · Mathematical review before bulk verification.** [Current costs and break-even table](#mathematical-risk-and-break-even-cost) reconcile the compact forecast independently. The ordered continuation is needed even at the existing price. The alternative early estimate replaces that charge. It is not an extra credit to combine with a second estimate. Lean checks now include selection of a departing owner whenever available and the corrected prices for remote cases. The combined price of those changes remains open. The [job report](archive/Uniform2754ChainRepairCompactProgress.md) tracks source-matched arithmetic only. Bulk replay has been reduced to one representative per remaining configuration until the math is settled.
 
-**15 December · Departure correction and [compact job report](Uniform2754ChainRepairCompactProgress.md).** The earlier prefix, local left and right prices and terminal transport now have proofs that retain departure directions. Middle and late invoice integration remains open. The grade-zero fourth slot agrees with the numerical model. The ordered count reaches a rolling inequality, with its numerical certificate still outstanding. The compact report counts only checked sources published here.
+**15 December · Departure correction and [compact job report](archive/Uniform2754ChainRepairCompactProgress.md).** The earlier prefix, local left and right prices and terminal transport now have proofs that retain departure directions. Middle and late invoice integration remains open. The grade-zero fourth slot agrees with the numerical model. The ordered count reaches a rolling inequality, with its numerical certificate still outstanding. The compact report counts only checked sources published here.
 
-**15 December · Compact calculations and departures.** [Compact endpoint replay](Uniform2754ChainRepairPacked.md#compact-endpoint-replay) matches the integer reference on 268 products. Lean replay is underway. The new departure indicator preserves the selected physical weight and tracks visits at previously unassigned departures. The adjusted tariff has a local proof. Its application to the full schedule remains open. Neither the provisional tariff nor the ordered history trial is credited here.
+**15 December · Compact calculations and departures.** [Compact endpoint replay](archive/Uniform2754ChainRepairPacked.md#compact-endpoint-replay) matches the integer reference on 268 products. Lean replay is underway. The new departure indicator preserves the selected physical weight and tracks visits at previously unassigned departures. The adjusted tariff has a local proof. Its application to the full schedule remains open. Neither the provisional tariff nor the ordered history trial is credited here.
 
-**15 December · Endpoint and all-load interfaces.** [Delivered](Uniform2754ChainRepairPacked.md#current-verified-interface) gives an endpoint bound for every successful run with the required model inputs. All three group sizes passed sample calculations. The largest pilot peaked at 12.60 GiB. [All-load integration](Uniform2754ChainRimPostLagStride.md) accepts either target set. Pricing the residual histories remains open. PhysicalRollup reduces the schedule count to local bounds.
+**15 December · Endpoint and all-load interfaces.** [Delivered](archive/Uniform2754ChainRepairPacked.md#current-verified-interface) gives an endpoint bound for every successful run with the required model inputs. All three group sizes passed sample calculations. The largest pilot peaked at 12.60 GiB. [All-load integration](archive/Uniform2754ChainRimPostLagStride.md) accepts either target set. Pricing the residual histories remains open. PhysicalRollup reduces the schedule count to local bounds.
 
 **15 December · Selected group checks.** All 14 individual prices and both schedule guards passed. The marker restrictions for residual histories remain open. Window selection now bounds every displacement for the configured rates and spans. The physical archive calculation includes the whole-slot waiver and excludes duplicate direct branches.
 
 **15 December · Rounded targets.** Lean checks the pool inequality and the arithmetic of all 25 targets. The measurements still need proofs against those targets. The selected forecast now leads this page. Packed comparison, clipping, shifting and starting positions passed. The remaining generator work includes the price formula, the window maximum, the bank lookup and the convolution.
 
-**15 December · Generator and transfer checks.** [Rolling input generation](Uniform2754ChainRepairPacked.md#rolling-input-generation) passed a 1,993-row pilot in 48.33 CPU seconds at 12.41 GiB. The transcript link is verified. The packed arithmetic and concrete weights still need proofs. Traffic.scheduledFour covers six finer groups. Account.complete bounds the physical event by a weighted archive sum given the opening and terminal conditions. Counting that archive remains open.
+**15 December · Generator and transfer checks.** [Rolling input generation](archive/Uniform2754ChainRepairPacked.md#rolling-input-generation) passed a 1,993-row pilot in 48.33 CPU seconds at 12.41 GiB. The transcript link is verified. The packed arithmetic and concrete weights still need proofs. Traffic.scheduledFour covers six finer groups. Account.complete bounds the physical event by a weighted archive sum given the opening and terminal conditions. Counting that archive remains open.
 
-**15 December · Individual endpoints.** The [48-bit cap check](Uniform2754ChainRepairPacked.md#individual-endpoints) covers each endpoint needed for convolution. Two fixture batches passed. The 129 rounded charges are unchanged. Direct generation reached the memory guard at 64 rows, so compact inputs are still open. Ordered histories have a terminal average bound with explicit factors. The full weight across records remains open. ClusterPhysical applies the mixed tariff for the 28/7/17 group given eligible prices and scales.
+**15 December · Individual endpoints.** The [48-bit cap check](archive/Uniform2754ChainRepairPacked.md#individual-endpoints) covers each endpoint needed for convolution. Two fixture batches passed. The 129 rounded charges are unchanged. Direct generation reached the memory guard at 64 rows, so compact inputs are still open. Ordered histories have a terminal average bound with explicit factors. The full weight across records remains open. ClusterPhysical applies the mixed tariff for the 28/7/17 group given eligible prices and scales.
 
 **15 December · Table connection.** BandInputs.total now bounds the mathematical sum by the decoded result, conditional on the header, rate and domain checks. The ordered transfer verifies the rolling counts. ClusterDispatch handles disjoint groups and their complement. All 25 loads now include mixed measurements. The [finer grid trial](#finer-grid-trial) reports the additional room separately.
 
-**15 December · Packed totals and physical histories.** [The packed replay](Uniform2754ChainRepairPacked.md) verifies all sixteen scalar totals for successful guarded runs. Seven benchmark batches passed, peaking at 10.47 GiB. Input certification and the SharedBand link remain open. PhysicalDispatch covers regular samples by ordered assignments. Their aggregate price and opening conditions still need proofs. ClusterInvoice permits a single charge in the middle. The forecast does not credit the ordered trial in the base case.
+**15 December · Packed totals and physical histories.** [The packed replay](archive/Uniform2754ChainRepairPacked.md) verifies all sixteen scalar totals for successful guarded runs. Seven benchmark batches passed, peaking at 10.47 GiB. Input certification and the SharedBand link remain open. PhysicalDispatch covers regular samples by ordered assignments. Their aggregate price and opening conditions still need proofs. ClusterInvoice permits a single charge in the middle. The forecast does not credit the ordered trial in the base case.
 
-**15 December · Integer replay and joint budget.** The [integer interval replay](Uniform2754ChainRepairInteger.md) reproduced all 129 rounded rows. Lean checks the reduced set of positions and rounding rules. Joint.applied checks the smaller plan with the alternative complete history budget subject to the physical comparisons. ClusterChain connects successive post charges to the initial bill given local bounds. The joint physical inputs and actual numerical evaluation remain open.
+**15 December · Integer replay and joint budget.** The [integer interval replay](archive/Uniform2754ChainRepairInteger.md) reproduced all 129 rounded rows. Lean checks the reduced set of positions and rounding rules. Joint.applied checks the smaller plan with the alternative complete history budget subject to the physical comparisons. ClusterChain connects successive post charges to the initial bill given local bounds. The joint physical inputs and actual numerical evaluation remain open.
 
-**15 December · Tile pricing.** Lean checks the [relative counting rule](Uniform2754ChainRepairFullRelative.md) inside the existing price calculation. A separate numerical replay matched every printed coefficient. Remaining work includes computing these coefficients with certified rounding, covering the selected start groups, and checking the packed arithmetic. ClusterPilot checks the integer comparison on a sampled 8 by 4 table. The table values themselves remain conditional.
+**15 December · Tile pricing.** Lean checks the [relative counting rule](archive/Uniform2754ChainRepairFullRelative.md) inside the existing price calculation. A separate numerical replay matched every printed coefficient. Remaining work includes computing these coefficients with certified rounding, covering the selected start groups, and checking the packed arithmetic. ClusterPilot checks the integer comparison on a sampled 8 by 4 table. The table values themselves remain conditional.
 
-**15 December · Compact coefficients.** [Relative displacement](Uniform2754ChainRepairFullRelative.md) suffices for the overlap bonus. Lean checks translation and removal of dominated vectors. All 1,983,432 numerical slot counts matched direct reachability. Still needed are the executable calculation, certified input generation, and a complete size and timing check.
+**15 December · Compact coefficients.** [Relative displacement](archive/Uniform2754ChainRepairFullRelative.md) suffices for the overlap bonus. Lean checks translation and removal of dominated vectors. All 1,983,432 numerical slot counts matched direct reachability. Still needed are the executable calculation, certified input generation, and a complete size and timing check.
 
-**15 December · Packed history pilot.** [All 2,041 nonempty starts](Uniform2754ChainRepairFullPilot.md) passed four Lean comparisons for one length-seven rate and side. Peak 3.006 GiB, CPU 47.669 seconds. Scaling gives 2.25–3.43 CPU-hours for the smaller recurrence alone. The packed arithmetic still needs proof and a compact source of coefficients. The prefix allowance estimate and mixed tests remain separate from the total.
+**15 December · Packed history pilot.** [All 2,041 nonempty starts](archive/Uniform2754ChainRepairFullPilot.md) passed four Lean comparisons for one length-seven rate and side. Peak 3.006 GiB, CPU 47.669 seconds. Scaling gives 2.25–3.43 CPU-hours for the smaller recurrence alone. The packed arithmetic still needs proof and a compact source of coefficients. The prefix allowance estimate and mixed tests remain separate from the total.
 
-**15 December · Smaller replay and grouped bounds.** SharedBand checks both prior group sizes. FoldPlan verifies the 501,754,277 ticks from the smaller replay. [PhysicalBill](Uniform2754ChainRepairPhysicalAudit.md) allows reallocating the total across early and grouped endpoint costs. Replacing the ordered calculation with the coarse estimates fails by a large margin. [ClusterFold and ClusterHits](Uniform2754ChainCompactWindowRolling.md) handle successive later events given the input bounds. Their aggregate cost depends on how often each count occurs.
+**15 December · Smaller replay and grouped bounds.** SharedBand checks both prior group sizes. FoldPlan verifies the 501,754,277 ticks from the smaller replay. [PhysicalBill](archive/Uniform2754ChainRepairPhysicalAudit.md) allows reallocating the total across early and grouped endpoint costs. Replacing the ordered calculation with the coarse estimates fails by a large margin. [ClusterFold and ClusterHits](archive/Uniform2754ChainCompactWindowRolling.md) handle successive later events given the input bounds. Their aggregate cost depends on how often each count occurs.
 
 **15 December · History assumptions.** The physical audit splits the 1,509.279441 μG fixed part of the 1,798.639720 history forecast into early complete histories (813.937123), endpoints (695.323408) and pruning (0.018909). All three are already charged. The figures still need justification from the actual executions. Three-marker histories at depths 5–7 account for 504.40 μG and endpoints 27, 28, 29 and 32 account for 577.19 μG. These are the priorities alongside the 289.36 μG partial-history calculation. The mixed four-event pilot remains excluded pending a check of negative coefficients.
 
-**15 December · [History verification is a blocker](Uniform2754ChainRepairThroughput.md).** The direct implementation of the grouped replay projects to roughly 280 CPU-hours and 5.3 GB of literal inputs. It would leave 477.678282 μG if implemented. The goal is to reduce how many rows need checking and derive coefficients from shared formulas. The 519.445054 μG forecast assumes the more precise 85-choice prices and does not imply a feasible runtime.
+**15 December · [History verification is a blocker](archive/Uniform2754ChainRepairThroughput.md).** The direct implementation of the grouped replay projects to roughly 280 CPU-hours and 5.3 GB of literal inputs. It would leave 477.678282 μG if implemented. The goal is to reduce how many rows need checking and derive coefficients from shared formulas. The 519.445054 μG forecast assumes the more precise 85-choice prices and does not imply a feasible runtime.
 
 **[Census.combined](Uniform2754SmallPinPeak.md)** checks the count-based table with the extra counter. The ordinary branch also checks the two right-hand position tests given the label classification. Mixed histories with several later events and the actual numeric entries remain open.
 
@@ -911,27 +913,27 @@ Each replay sums 129 width and load rows. The integer conversion follows Uniform
 
 The 16-start alternative would leave 491.536937 μG while reducing replay work. The forecast still uses the 85-choice plan. Pick between them after estimating the complete grid cost.
 
-**15 December · Fewer long windows and corrected right branch.** Trim prices 85 long choices. Its sum and conditional reduction passed Lean. The remaining grid has 510 long and 216 short checks before any further grouping. [rightCap](Uniform2754SmallPinMasks.md#right-branch) now bounds the correctly ordered right branch. The later-return table includes that correction for single misses. Mixed cases remain open.
+**15 December · Fewer long windows and corrected right branch.** Trim prices 85 long choices. Its sum and conditional reduction passed Lean. The remaining grid has 510 long and 216 short checks before any further grouping. [rightCap](archive/Uniform2754SmallPinMasks.md#right-branch) now bounds the correctly ordered right branch. The later-return table includes that correction for single misses. Mixed cases remain open.
 
-**15 December · Narrower history windows and terminal positions.** All 129 proposed prices reduce the history forecast by 115.226217 μG. Lean checks the sum and the conditional reduction. Numerical entries still need certification. [The terminal tests](Uniform2754SmallPinMasks.md#terminal-position-tests) cover labels on and outside the central pair given their classification. We are checking the age-10 ordering on the right branch. Its estimated correction for single later misses is at most 0.022 μG over the first seven measured loads. Mixed cases are open.
+**15 December · Narrower history windows and terminal positions.** All 129 proposed prices reduce the history forecast by 115.226217 μG. Lean checks the sum and the conditional reduction. Numerical entries still need certification. [The terminal tests](archive/Uniform2754SmallPinMasks.md#terminal-position-tests) cover labels on and outside the central pair given their classification. We are checking the age-10 ordering on the right branch. Its estimated correction for single later misses is at most 0.022 μG over the first seven measured loads. Mixed cases are open.
 
-**15 December · Tighter prices on both branches.** [Census.cheapTable and discountInvoice](Uniform2754SmallPinMasks.md#a-second-price-for-labels-with-no-later-constraints) can use the lower of two verified prices for each eligible label. They still need numerical inputs and eligibility proofs. [Shared history calculations](Uniform2754ChainRepair.md) now reuse one prefix across lengths and a common grid for long rows. No new numerical saving is assumed.
+**15 December · Tighter prices on both branches.** [Census.cheapTable and discountInvoice](archive/Uniform2754SmallPinMasks.md#a-second-price-for-labels-with-no-later-constraints) can use the lower of two verified prices for each eligible label. They still need numerical inputs and eligibility proofs. [Shared history calculations](archive/Uniform2754ChainRepair.md) now reuse one prefix across lengths and a common grid for long rows. No new numerical saving is assumed.
 
-**15 December · Count-based tables.** [Census.table and Census.filteredTable](Uniform2754SmallPinMasks.md#reuse-across-histories) passed Lean. Both allow the recursive calculation to reuse counts across histories. The second also subtracts the selected label’s allowance. Prices must cover every label in the group, and stopping costs still need a uniform bound. The [mixed-case pilot](Uniform2754ChainRimPostLag.md) remains separate from the forecast.
+**15 December · Count-based tables.** [Census.table and Census.filteredTable](archive/Uniform2754SmallPinMasks.md#reuse-across-histories) passed Lean. Both allow the recursive calculation to reuse counts across histories. The second also subtracts the selected label’s allowance. Prices must cover every label in the group, and stopping costs still need a uniform bound. The [mixed-case pilot](archive/Uniform2754ChainRimPostLag.md) remains separate from the forecast.
 
-**15 December · Both scan cases checked conditionally.** [SiteTable and groupTable](Uniform2754SmallPinMasks.md) connect individual prices to the two block bounds. The ordinary case includes a separate right branch. Numerical tables, overlapping group capacities and continuation credit still need proofs. The 21 GapClip modules now accompany the earlier-history calculation. The existing forecast already includes its cost.
+**15 December · Both scan cases checked conditionally.** [SiteTable and groupTable](archive/Uniform2754SmallPinMasks.md) connect individual prices to the two block bounds. The ordinary case includes a separate right branch. Numerical tables, overlapping group capacities and continuation credit still need proofs. The 21 GapClip modules now accompany the earlier-history calculation. The existing forecast already includes its cost.
 
-**15 December · Position and resource checks.** [Trail.sitePrice](Uniform2754SmallPinMasks.md) accepts the weaker geometry premise in the combined module and reaches the physical cutoff at time 35. PilotExact verifies the spacing and integer rate formula. Certify the continuation values and the treatment of multiple later events next.
+**15 December · Position and resource checks.** [Trail.sitePrice](archive/Uniform2754SmallPinMasks.md) accepts the weaker geometry premise in the combined module and reaches the physical cutoff at time 35. PilotExact verifies the spacing and integer rate formula. Certify the continuation values and the treatment of multiple later events next.
 
-**[Production history replay](Uniform2754ChainFootprintFullApple.md)** passed 945 of 945 modules on a warm build. CPU was 2.4984 hours. One job crossed the planning threshold at 12.837 GiB. It needs a smaller concurrent partner. Final size and clean timing remain open.
+**[Production history replay](archive/Uniform2754ChainFootprintFullApple.md)** passed 945 of 945 modules on a warm build. CPU was 2.4984 hours. One job crossed the planning threshold at 12.837 GiB. It needs a smaller concurrent partner. Final size and clean timing remain open.
 
-**15 December · Weighted local estimates.** [The checked chain](Uniform2754SmallPinMasks.md) now passes from physical free intervals through the spaced recurrence to the scan's LocalSum, conditional on the child-price inequality and necessary position tests. GapLoadPlan checks the sum of the scheduled 129 rows. Their individual upper bounds remain open. The [later-return pilot](Uniform2754ChainRimPostLag.md) reports complete loads only.
+**15 December · Weighted local estimates.** [The checked chain](archive/Uniform2754SmallPinMasks.md) now passes from physical free intervals through the spaced recurrence to the scan's LocalSum, conditional on the child-price inequality and necessary position tests. GapLoadPlan checks the sum of the scheduled 129 rows. Their individual upper bounds remain open. The [later-return pilot](archive/Uniform2754ChainRimPostLag.md) reports complete loads only.
 
 **15 December · All lengths replayed.** The 129 rows project **350.17 μG** of room before the separate late saving and **431.11 μG** after it. This earlier scenario precedes the restored history cost in the combined forecast. Later-return changes remain outside those totals. BlockMass and RowTotal now check the weighted sum over positions for one depth given a free interval. RampPrice checks the scan recurrence assuming the local estimates. Supplying those estimates and checking their numerical prices are open.
 
-**15 December · Shared history at all depths.** [SharedCut and RankPrice](Uniform2754SmallPinMasks.md) check the common rank, first endpoint and conditional sum over ranks for ages from two. The short and middle replay now uses the strict earlier limit already present in the split. GapLoadFinal reduces the prefix obligations to counts. Numerical certification and mixed histories remain open. No pilot saving for the middle cases is included.
+**15 December · Shared history at all depths.** [SharedCut and RankPrice](archive/Uniform2754SmallPinMasks.md) check the common rank, first endpoint and conditional sum over ranks for ages from two. The short and middle replay now uses the strict earlier limit already present in the split. GapLoadFinal reduces the prefix obligations to counts. Numerical certification and mixed histories remain open. No pilot saving for the middle cases is included.
 
-**15 December · Later positions and first event.** [Position tests](Uniform2754SmallPinMasks.md) now cover the ten-layer case and both later start ranges. FirstCut checks a free interval ending at the earliest scheduled use, marker endpoint or chosen horizon. The history reduction now accepts a numerical receipt through either a word or a root calculation. Computing and checking the remaining sums and mixed histories is open. No forecast change.
+**15 December · Later positions and first event.** [Position tests](archive/Uniform2754SmallPinMasks.md) now cover the ten-layer case and both later start ranges. FirstCut checks a free interval ending at the earliest scheduled use, marker endpoint or chosen horizon. The history reduction now accepts a numerical receipt through either a word or a root calculation. Computing and checking the remaining sums and mixed histories is open. No forecast change.
 
 **Resource measurement.** All 49 history sources passed on Apple with 1,479.77 successful CPU seconds and a peak of 11,849,908,224 bytes. The raw log includes the earlier planning guard stop. Schedule the largest file with a smaller partner. This replay covers a subset of the planned submission.
 
@@ -942,20 +944,20 @@ The 16-start alternative would leave 491.536937 μG while reducing replay work. 
 - [x] Stopped prefixes. If records are prefixes and the driver requests no more data, its decision matches the streamed visit given consistent full lists and upper responses. Repeated values are retained.
 - [ ] [Driver checklist](Uniform2754FinalAdaptive.md). Establish these hypotheses for physical queues, including the separate duplicate check and fuel. Rebuild downstream imports and assemble the selected prices.
 - [ ] The main pricing uncertainty is the joint effect of preceding timestamps and later marks. The high profile is a sensitivity test. Check by count and geometry before changing the forecast.
-- [ ] [History calculation](Uniform2754ChainRepair.md). All 129 × 26 numerical cases were reconstructed. Separating maxima and including the rare first price costs about 3.213 μG in this comparison. Keep the exact short recurrences for lengths 1–6. This change is under review.
-- [ ] [Early and late interactions](Uniform2754ChainCompactWindow.md). The earlier adjustment is included in the last forecast row. Finish the coupled later-return comparison on actual histories. The proposed pointwise ordering reverses in some cells. No additional savings credited.
+- [ ] [History calculation](archive/Uniform2754ChainRepair.md). All 129 × 26 numerical cases were reconstructed. Separating maxima and including the rare first price costs about 3.213 μG in this comparison. Keep the exact short recurrences for lengths 1–6. This change is under review.
+- [ ] [Early and late interactions](archive/Uniform2754ChainCompactWindow.md). The earlier adjustment is included in the last forecast row. Finish the coupled later-return comparison on actual histories. The proposed pointwise ordering reverses in some cells. No additional savings credited.
 
 - [x] [Ring refresh](Uniform2754FinalAdaptive.md) on each failure pattern. The owner roots still require a separate comparison.
-- [x] [Compact layout](Uniform2754ChainFootprintLayout.md) passed the helper and all six production modules on macOS. Source savings of 1,555,670 bytes on those files. Peak memory was 5.724 GiB and CPU time totaled 81.27 seconds. Combined source and downstream replay remain open.
+- [x] [Compact layout](archive/Uniform2754ChainFootprintLayout.md) passed the helper and all six production modules on macOS. Source savings of 1,555,670 bytes on those files. Peak memory was 5.724 GiB and CPU time totaled 81.27 seconds. Combined source and downstream replay remain open.
 
-- [x] The [direct symbolic comparison](Uniform2754ChainRimWarm.md) covers both refinements with grouped masks. Check the numerical inputs and rebuild the selected overlay before crediting the result.
+- [x] The [direct symbolic comparison](archive/Uniform2754ChainRimWarm.md) covers both refinements with grouped masks. Check the numerical inputs and rebuild the selected overlay before crediting the result.
 - [ ] Before the window, account for earlier repairs that affect the first choice. After the window, justify the price for later tests without assuming the first-miss condition. One local estimate was 45.41 against 16. This is a local discrepancy, not a measured change in the total.
 
 - [x] [Execution comparison](Uniform2754FinalAdaptive.md) permits two predictions made at different times for the same charge. Exchange.stable handles the two uniform factors without a uniformity assumption on the packet sample.
 - [ ] Instantiate these generic lemmas on actual reads and prove the retained payoff comparison.
 - [x] [High-load moment bound](../src/Uniform2754ChainMomentEnvelope.lean) reduces distinct-label costs to a recurrence using three cumulative counts.
 - [ ] Establish those counts for each partial history and integrate with the physical prefix distribution.
-- [x] [Direct rate refinement](Uniform2754ChainRimWarm.md) proved the local delay and class counts. The old rate remains valid in fallback cases.
+- [x] [Direct rate refinement](archive/Uniform2754ChainRimWarm.md) proved the local delay and class counts. The old rate remains valid in fallback cases.
 - [ ] Integrate with the actual selection policy and certify the combined numerical tables before crediting the alternative.
 
 - [x] [Ten terminal classes](../src/Uniform2754SmallDueTenBill.lean) suffice for the eligible-label calculation.
@@ -1008,10 +1010,10 @@ The two higher outside prices are sensitivity tests of a positive cover argument
 - [x] [Reuse the existing paired calculation](../src/Uniform2754SmallDueTicket.lean) for a single mask and a continuation indexed by marks and surviving centers.
 - [x] Transfer final receipts through the adjusted return times and the paired table. The price inputs are unitsChecked, including the individual menu bounds.
 - [x] Prove the terminal position exclusions for actual covers and the prefix restriction for later visits.
-- [ ] Supply MenuChecks and evaluate the resulting duty sum. [Detailed retained checklist](Uniform2754ChainRim.md).
+- [ ] Supply MenuChecks and evaluate the resulting duty sum. [Detailed retained checklist](archive/Uniform2754ChainRim.md).
 - [x] [Positive recurrence for a covered interval](../src/Uniform2754ChainCompactWindowPlan.lean). Its rates and interval hypotheses still need to hold on the physical histories.
 - [ ] Supply numerical evidence for the [direct panel checks](../src/Uniform2754ChainRimDirect.lean) on the same guide.
-- [x] [D1 physical history reduction](Uniform2754ChainRepair.md) through per-label seed sets. Population pricing is open.
+- [x] [D1 physical history reduction](archive/Uniform2754ChainRepair.md) through per-label seed sets. Population pricing is open.
 - [x] Reduce interval prices to local bounds and the arithmetic trace.
 - [ ] Close the outside estimate for overlapping repairs and the late edge.
 - [ ] Verify the D1 population sum and re-evaluate the pool with checked inputs.
@@ -1033,29 +1035,29 @@ The paired model uses blend 1, population 9, tolerance 0.004. It models 10.22 Mi
 
 Increasing the lane limit to 50 and storing 18 fractional bits per prototype projects 839.62 μG at 9.75 MiB before dense indexing. The separate arithmetic pilot still uses the 48-lane format. The 40-lane test exceeded the budget.
 
-The experiments are alternatives. The template experiment models 12.03 MiB before dense indexing and 13.06 MiB in a separate dense round trip for this component alone. Neither experiment certifies all rows or measures a complete submission. No new workbook credit. See small sweep and [reference](Uniform2754Chain.md).
+The experiments are alternatives. The template experiment models 12.03 MiB before dense indexing and 13.06 MiB in a separate dense round trip for this component alone. Neither experiment certifies all rows or measures a complete submission. No new workbook credit. See small sweep and [reference](archive/Uniform2754Chain.md).
 
 The integer replay checked 338,272 states across 66 lanes, covering 14,891,129 weighted edges. The 823.46 μG is conditional on the two forecast prices and the remaining proofs. Do not add it to the workbook. The change from 825.73 costs 2.27 μG.
 
 ## Lean progress
 
-[Catalog counters](Uniform2754RowProgress.md) count full groups separately from partial threshold work. The second computation has 338,272 endpoints. The first load has 39 of them. A full row covers threshold positions and a full load covers price comparisons. Neither count is a percentage of the whole proof.
+[Catalog counters](archive/Uniform2754RowProgress.md) count full groups separately from partial threshold work. The second computation has 338,272 endpoints. The first load has 39 of them. A full row covers threshold positions and a full load covers price comparisons. Neither count is a percentage of the whole proof.
 
 ## Full transition checklist
 
-- [x] CH1 Fix the common target. Bound physical owner paths, preserve quiet mass and prove the joint product comparison. [History notes](Uniform2754ChainHistory.md)
+- [x] CH1 Fix the common target. Bound physical owner paths, preserve quiet mass and prove the joint product comparison. [History notes](archive/Uniform2754ChainHistory.md)
 - [x] CH1 Prove cohort flow, four whole-profile upper bounds, and both terminal quotes at W 12.
 - [x] CH1 Group assignments by ordinary and recently eligible entrant counts and carry the prefix through. [Grouped step](../src/Uniform2754ChainHistoryGroupStep.lean) assumes a representative row bound.
 - [x] CH2 Local empty-mask and lane identities, induction conditional on Step, terminal interface and normalized root.
-- [x] CH1 [Reduce to active-only representatives and prove destination counts](Uniform2754ChainHistoryGroup.md).
+- [x] CH1 [Reduce to active-only representatives and prove destination counts](archive/Uniform2754ChainHistoryGroup.md).
 - [x] CH2 [Discharge the step given the catalog and full endpoint certificate](../src/Uniform2754ChainDetailedSeal.lean).
 - [x] CH2 [Prove the two weighted comparisons](../src/Uniform2754ChainDetailedLedger.lean) conditional on the archive checks and the other screened prices.
 - [x] CH2 [Connect root to both replay totals](../src/Uniform2754ChainBinsReplay.lean) conditional on the per-cell receipt.
 - [x] CH2 [Pooled comparison](../src/Uniform2754ChainBinsLedger.lean) conditional on receipts and screened prices. D2 is the ordinary term capped at 4,980 and D1 is the deep term capped at 2,731.
 - [x] CH3 Local packed arithmetic and template decoding pilot. One ordinary state checked across 66 lanes given its input data.
-- [x] CH3 [87-state arithmetic panel](Uniform2754ChainCompact.md) on 4,275 supplied edges.
-- [x] CH3 [Mixed ordinary pilot](Uniform2754ChainCompactMix.md) including 348 detailed edges and 114 spill contributions on 66 lanes.
-- [x] CH3 [Exact mixed endpoints](Uniform2754ChainCompactEnd.md). All 330 comparisons checked on supplied rows. All compressed pages round-tripped in 15.35 MiB.
+- [x] CH3 [87-state arithmetic panel](archive/Uniform2754ChainCompact.md) on 4,275 supplied edges.
+- [x] CH3 [Mixed ordinary pilot](archive/Uniform2754ChainCompactMix.md) including 348 detailed edges and 114 spill contributions on 66 lanes.
+- [x] CH3 [Exact mixed endpoints](archive/Uniform2754ChainCompactEnd.md). All 330 comparisons checked on supplied rows. All compressed pages round-tripped in 15.35 MiB.
 - [x] CH3 Generate outward-rounded witnesses and check every comparison with native integer arithmetic.
 - [x] CH3 Prove that [plain and marked row checks](../src/Uniform2754SmallBlob.lean) imply the physical matrix bounds. [Fused evaluation](../src/Uniform2754ChainBinsFastResult.lean) proved equivalent.
 - [x] CH3 [First full physical row](../src/Uniform2754SmallFirst.lean) verified at width 16, block 2, one follower, no arrivals. Peak 9.25 GiB.
@@ -1068,7 +1070,7 @@ The integer replay checked 338,272 states across 66 lanes, covering 14,891,129 w
 - [ ] Compress the run and high tables and measure the full import closure again.
 - [x] CH3 [Prove the packed comparison](../src/Uniform2754SmallCharge.lean) and [group nonterminal prices](../src/Uniform2754SmallPanelGroup.lean).
 - [x] CH11 [Group successor support checks](../src/Uniform2754ChainSupport.lean). The general theorem passed with full imports. All 567 page applications also passed.
-- [x] CH3 [Load 358 matrices and the price archive](Uniform2754ChainCompactWhole.md). Together these use 14,020,424 source bytes.
+- [x] CH3 [Load 358 matrices and the price archive](archive/Uniform2754ChainCompactWhole.md). Together these use 14,020,424 source bytes.
 - [x] CH3 [Check four selected comparisons in Lean](../src/Uniform2754ChainCompactFullPilot.lean) against the stored tables.
 - [x] CH3 [Check all 1,302 root entries and the direct weighted sum](../src/Uniform2754ChainDetailedFinish.lean). The pooled theorem still requires Checks and screened prices.
 - [x] CH3 [Verify the complete first load](../src/Uniform2754ChainCompactFullFirst.lean) and [prove later widths interchangeable](../src/Uniform2754SmallReuse.lean) for blocks 5 through 10.
@@ -1078,20 +1080,20 @@ The integer replay checked 338,272 states across 66 lanes, covering 14,891,129 w
 - [x] CH4 [Connect the grouped physical price to endpoint quotes](../src/Uniform2754SmallQuote.lean) given local and overflow prices. Includes the signed one-arrival adjustment.
 - [x] CH4 [Scalar receipt reduction](../src/Uniform2754SmallFinish.lean) from prices, coverage and a terminal inequality. Integer scalar audit compares 15,624 entries at 244 fractional bits. Peak relative difference 2.1e-14.
 - [x] CH4 Count 28 scalar arithmetic at all widths. Low survivor counts supplied, high counts derived using the polynomial.
-- [x] CH4 [Replay all 28 populations and assemble the scalar certificate](Uniform2754Small.md), conditional on the six low histograms.
+- [x] CH4 [Replay all 28 populations and assemble the scalar certificate](archive/Uniform2754Small.md), conditional on the six low histograms.
 - [x] CH4 [Discharge LowMass and prove the scalar fallback](../src/Uniform2754SmallCertified.lean) across all 35,410 thresholds. The six physical histograms are now checked.
 - [ ] CH4 Connect cutoff pricing, scalar table, interpolation and lane truncation to the actual solver.
 - [x] CH4 Expand selection coefficients and prove convexity with overflow, plus interpolation after contraction for a common destination endpoint.
 - [x] CH5 Prove rank threshold expansion for covered slots.
 - [x] CH6 Recover single-slot prices from the four stored profiles.
 - [x] CH7 [Per-slot departure and survival counts](../src/Uniform2754ChainCount.lean). Production uses the packed route.
-- [x] CH8 Certify the guard table ordering and updates. [Both terminal hypotheses](Uniform2754ChainGuard.md) are available for the specified terminal tables.
+- [x] CH8 Certify the guard table ordering and updates. [Both terminal hypotheses](archive/Uniform2754ChainGuard.md) are available for the specified terminal tables.
 - [x] CH9 Independent enumeration matched 950,576 masked thresholds, 12,096 bins and 915 small rows.
 - [x] CH9 Independent full audit matched 116,233 fields across 358 matrices. Reproduction.
 - [x] CH10 [Batch terminal contractions and prove equality](../src/Uniform2754ChainTerminal.lean) with the full role calculation, checked against all imports.
 - [x] Connect both kinds of inputs in [the common row theorem](../src/Uniform2754SmallCohort.lean). All six prepared directories passed.
 - [x] [Join the two page conditions into Certified](../src/Uniform2754SmallPanelSweep.lean). The proof uses 567 pages and the previously checked load 1.
-- [x] Verify prices on all 567 pages. [All loads joined](../src/Uniform2754SmallPanelComplete.lean). See the [live count by load](Uniform2754PageProgress.md).
+- [x] Verify prices on all 567 pages. [All loads joined](../src/Uniform2754SmallPanelComplete.lean). See the [live count by load](archive/Uniform2754PageProgress.md).
 - [x] CH11 [Successor support](../src/Uniform2754ChainSupportAll.lean) verified across all 567 pages on the full project.
 - [x] [Combined theorem](../src/Uniform2754SmallPanelActive.lean) incorporates all support, loads 1 through 8 and 28. [checkedFits](../src/Uniform2754SmallPanelChecked.lean) now supplies both marked shapes and takes a single predicate for loads 9 through 27 plus the screened costs.
 - [x] [Two named helpers excluded for nine steps](../src/Uniform2754SmallPinConflict.lean). A third helping immediately excludes it from all eight later tests. Pricing this result on physical histories remains open.
@@ -1099,7 +1101,7 @@ The integer replay checked 338,272 states across 66 lanes, covering 14,891,129 w
 - [ ] Bound joint costs with these constraints, including forced arrivals and late tests. Conditional projections do not count toward the final total.
 - [x] Prove the physical prefix coverage and width grouping in ChainRepairPaid and ChainRepairReturn.
 - [ ] Derive and sum the physical prefix costs.
-- [x] [Reduce active physical rows to integer checks](Uniform2754ChainActive.md). Each matrix entry is below 2^256.
+- [x] [Reduce active physical rows to integer checks](archive/Uniform2754ChainActive.md). Each matrix entry is below 2^256.
 - [ ] Assemble local counts including exceptional start and last blocks. Reconcile shared targets, direction, marks, rank costs, and the empty split.
 - [ ] Verify all reachable rows or a covering superset, including scalar tails, with no conditional row assumption.
 - [ ] Aggregate loads 1–28 and widths 16, 32, 64 using exact weights. Check both totals and replace the direct comparison.

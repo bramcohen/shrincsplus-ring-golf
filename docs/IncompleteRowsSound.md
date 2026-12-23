@@ -1,6 +1,6 @@
 # From a gap event to the Incomplete invoice
 
-[Lean statement](../src/Uniform2754IncompleteRowsSound.lean) · [Ownership argument](Uniform2754ChainRimPostLagGapOwnership.md) · [Stored inputs](IncompleteRowInputs.md)
+[Lean statement](../src/Uniform2754IncompleteRowsSound.lean) · [Ownership argument](archive/Uniform2754ChainRimPostLagGapOwnership.md) · [Stored inputs](IncompleteRowInputs.md)
 
 ## Contract and units
 

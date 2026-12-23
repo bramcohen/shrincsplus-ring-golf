@@ -1,0 +1,496 @@
+# Checklist: everything between here and a 2,752-byte submission
+
+## Start here
+
+This is the root document of the repository and its single status view. The project is a
+Lean 4 entry for the public [shrincs.golf](https://github.com/Layr-Labs/shrincs.golf)
+competition: a stateless hash-based signature, SPHINCS-style, with a layered-ring few-time
+signature at the bottom and hypertrees above it, made as small as possible in bytes. An entry
+counts only when Lean checks one term, `ShrincsGolf.Certificate candidate C`, which has eight
+fields, and when the submission also meets the competition's absolute gates on source size,
+checking time and memory. `docs/SKELETON.md` derives that certificate from the items not yet
+proved, through the theorem `certificate_of_leaves` in `src/Uniform2754Skeleton.lean`. Almost
+all the work is in the `security` field: six price inequalities for the few-time signature,
+booked in μG on the price sheet, and one reduction, stated as a single theorem in
+`docs/SECURITY_LEAF.md`.
+
+**Current focus:** a 2,752-byte candidate, with the 2,753-byte line as the fallback. The
+details of the 2,752 candidate are kept in the private repository for now.
+
+## How to work on this
+
+- Start from this document, and follow its links to the document that covers your part.
+- When you change code or a result, update the document that describes it in the same commit.
+- Contributors do not add new to-do items to this checklist. Send them to the project lead for
+  triage: in public, through a coordination issue on the repository; internally, through the
+  relay.
+
+## Documents
+
+| document | what it is for |
+|---|---|
+| `docs/CHECKLIST.md` | this file: overview, status, and the tree of items left to do |
+| [docs/SKELETON.md](SKELETON.md) | the design and the running record of findings, by part of the certificate |
+| [docs/SECURITY_LEAF.md](SECURITY_LEAF.md) | the reduction stated as one theorem, with its premise groups |
+| [docs/CARRIED_ARGUMENTS.md](CARRIED_ARGUMENTS.md) | index of written arguments from earlier rounds; it owns the eleven reference notes kept in `docs/` (nine `Uniform2754Chain*` notes, `Uniform2754FinalAdaptive.md` and `Uniform2754SmallPinPeak.md`) |
+| [docs/CHAIN_PLAN.md](CHAIN_PLAN.md) | the μG price sheet for the few-time signature; not a status document |
+| [README.md](../README.md) | what the repository holds, its layout, and how to build it |
+| [CONTRIBUTING.md](../CONTRIBUTING.md) | rules for pull requests and modules |
+| [tables/README.md](../tables/README.md) | the generated table modules kept out of git (`tables/EXCLUDED.csv`) |
+| [generators/recovered/REPORT.md](../generators/recovered/REPORT.md) | where the recovered scratch generators came from |
+| [docs/archive/README.md](archive/README.md) | records of earlier targets and routes, including the old `ROADMAP.md`; not guidance |
+
+Supporting notes kept in `docs/`, by the document that owns them:
+
+| note | owner | what it is for |
+|---|---|---|
+| [BLOCK_STATE.md](BLOCK_STATE.md) | SKELETON | the block state used by every block |
+| [AGE.md](AGE.md) | SKELETON | the age table that BLOCK_STATE cites |
+| [IncompleteAssignment.md](IncompleteAssignment.md) | CHAIN_PLAN | from physical assignments to the Incomplete bill |
+| [IncompleteRowsSound.md](IncompleteRowsSound.md) | CHAIN_PLAN | from a gap event to the Incomplete invoice |
+| [IncompleteRowInputs.md](IncompleteRowInputs.md) | CHAIN_PLAN | the stored inputs of one Incomplete row |
+| [IncompleteRisk.md](IncompleteRisk.md) | CHAIN_PLAN | risk assessment of the Incomplete steps |
+| [EARLY_CONTRACTION.md](EARLY_CONTRACTION.md) | CHAIN_PLAN | running the early shared-pin contraction generator |
+| [LateIncompleteCensus.md](LateIncompleteCensus.md) | CHAIN_PLAN | replaying the late incomplete census side prices |
+| [Uniform2754D1DataTables.md](Uniform2754D1DataTables.md) | tables/README | D1 data tables kept out of the repository |
+
+## The checklist
+
+The tree of things to be done. Items get split into sub-items as they become understood,
+and are checked off when done. Started 22 December 2026.
+
+**Marks.** `[x]` done: for Lean, on `main` with no open hypotheses; for paper items,
+written and reproduced by a second party. `[~]` partly there: the note says how (written
+but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
+`[ ]` not done. Only `[x]` counts.
+
+**Count, 23 December: 59 of 283 leaf items checked; 80 more partly there.**
+changes. Leaf items are the lines with no sub-items under them.
+
+**How leaves get expanded.** A leaf is split until each piece is one of two things: one
+theorem statement (named, with its file), or one generator run (the script, its
+checksum manifest, and the family of modules it emits, counted as a single item). A
+family of numbered modules is one item, not hundreds.
+
+**What exists against this list (main, 22 December, counted by script):** 14,128
+modules. 206 carry a "Generated by" header, from 18 generators. A further 3,362 fall in
+99 numbered families of five or more. About 10,400 have their own name pattern, i.e.
+were written individually. The large generated corpus (1,930 modules, 503 MiB) is the
+excluded tree, kept out of git. Not yet done: assigning the existing modules to the
+items below, so that each item shows what it already has.
+
+**First assignment (Dan, by script, main at `79a57d612`; `seam/CHECKLIST_MAP.md` on his
+branch).** Import closures on main: complete 4,856 modules; incomplete 6,566; reduction
+5,128; top 3,134; forest 3,130; key mass 718; images 1,652; keygen 200; sign 97; verify
+61. Modules exclusive to one item: incomplete 1,712, reduction 71, complete 2, others 0;
+the largest shared block is 2,133 modules under five items. **6,925 modules (42 of
+66 MiB) are in no closure**, including 203 of the 208 generated ones. His reading: mostly
+not dead, but unattached because the roots are absent from main: the `three`, `deep` and
+`retained` roots are on branches only, and the `late` root is cut off at its first import
+(`Uniform2754ChainLateProofDpSharedRows` is in neither tree; main has only its
+checksum). `incomplete` likewise imports a catalog module that is in neither tree. Next:
+the same map with the branch roots included.
+
+**Second pass, branch roots overlaid (Dan, `checklist_map2.py`).** Roots found on one
+branch each: `three` on `bramcohen/w2-three`, `deep` on `bramcohen/w5-owner-followups`,
+`retained` on `w7-warm-midpoint`. Closures: late 2,342; three 6,064 (185 exclusive);
+deep 3,023 (123 exclusive); retained 7,823 plus 1,049 excluded modules, 477 MiB of the
+excluded corpus (1,633 exclusive, of which 1,010 in 26 numbered families and 464
+generated); incomplete 934 exclusive. **Residue: 3,151 main modules (20.5 MiB) still in
+no closure**, down from 6,925. Two thirds of it by bytes is the `HighSource` prefix
+(1,090 modules, 13.3 MiB); then `ChainRadius` 547 and `Incomplete` about 540. Not a
+removal list yet: `late` is cut at generated modules that exist nowhere in git (their
+inputs come from a compiler-dependent C++ search), and `HighSource` and `ChainRadius`
+have no root among the items, so either an item owns them or they are superseded
+routes. Also found: the retry certificate's proof route needs a one-file repair at
+`2^25` (the inequality holds; a helper lemma's threshold of 240,000 is not met by
+131,072).
+
+Background and the record of findings: `docs/SKELETON.md`. The reduction as one theorem:
+`docs/SECURITY_LEAF.md`.
+
+**Focus, 23 December evening: the primary target is now the 2,752-byte candidate (same few-time signature; its parameter values are in the private repository); the 2,753 line is the fallback.** Order of work: (1) derisk what is not certified at the candidate (key budget, entry relocation, cycles, code image, changed draw and replay); (2) settle the proof gate (the over-eight-labels rule in the product form, the improved mean link, the premises inherited from the excess note); (3) paper before Lean, and Lean written with the scan parameters and layout as parameters; (4) work valid at both points continues (census port, guarded visit, machine and simulator repairs).
+
+## Target note, 23 December
+
+A 2,753 entry was accepted on 23 December, so the target is now 2,752 bytes (22,016 bits). A candidate parameter set exists (greimela, replayed independently here; figures in the pilot cost model): second hypertree at 960 leaves with a label solution that keeps the digest layout, matched bits doubled at eight positions, salt and radix unchanged; wire 22,015.96 bits, 2,257 verify calls, signing room about 870 calls on the strict screen. Strict signing tariff: fits on paper with existing bounds plus one minimum lemma (greimela; 14 to 227 calls of room). Few-time price, first rerun (local Opus agent, baseline reproduced to the digit, not rechecked): the PROVED condition fails as booked. The mean term rises from 12,628 to 15,506 scaled μG, which takes about 2,630 μG out of the charge pool against 585 μG of room; the first moment is unchanged and the whole cost sits at loads 12 and above. Reproduced exactly by greimela, who also repriced four further booked charges at the new rates (paired low 2,787 to 3,484, paired high 109 to 203, tail wave 100 to 612, coarse 1 to 7, scaled μG), leaving about 2,412 μG of pool against 6,238 now: a shortfall near 3,800 μG as booked. This prices the proof, not the truth; the true cost of the extra load is not estimated yet. Construct search (local Fable agent, 23 Dec, `lead-build/mine/design2752b/DESIGN_2752.md`, not rechecked): no 2,752 parameter set in this family meets every budget on the booked coefficients; the gap is about 3,000 to 4,400 μG. A point with the load law unchanged exists (scan parameters moved, nine doublings: 22,015.36 bits, 2,257 verify calls, strict signing +916) and fails only the booked pool. The nearest structural change is in the proof, not the construction: book the few-time excess over the first-moment floor (second moment) instead of the mean, which the truth study prices at 450 to 1,500 μG against 22,539 booked. First reading by greimela (paper, preliminary, unchecked): the live proof already prices an excess through a clipped local fee; a sufficient route is (ΣX − c)⁺ ≤ Σ(X_j − c)⁺ + c·Σ_{i<j} u_i u_j with the pair term controlled by the existing joint bound, needing no raw second moment and avoiding the header shift. At the new point that leaves about 19,900 μG of 22,834 for the sum of single-place excesses; it needs new local inputs and a common all-row check. He also repaired the point's layout (a short-path cap our constraint script does not check). Carried point, 23 Dec evening: scan parameter 5,713, 992 leaves, second-hypertree moduli 131/17, load law unchanged. Checked on paper by the author and reproduced independently by Dan from a clean copy: wire 22,015.977 bits, 2,257 verify calls (asserted), strict signing moment 65,467.41 with 353 extra calls fitting. NOT certified: key budget, entry relocation (303 to 686 KB per tree), cycles, code image, the changed draw and replay. Proof gate: a sufficient scalar L ≤ 19,702.87; first passing diagnostic 19,159.08, not a certificate. Items below still describe the 2,753 construction until that pricing is in.
+
+## Risk first: the items that could still fail
+
+Derisking comes before everything else. These are the items where it is **not yet known
+that the thing works**; every other open box is labour (writing, porting, building,
+shrinking) on something whose argument is already in hand. Work these in order; nothing
+below the line is assigned ahead of them. An item leaves this list when its math is
+written and reproduced, whatever the state of its Lean.
+
+| # | item | what is unknown | owner |
+|---|---|---|---|
+| R1 | 2.2.5 comparison of observed wins with kept wins | **route on paper 22 Dec**: the filter is dropped and replaced by a sampled comparison with strikes (leader's treatment); 25 lemmas with written arguments, one second-read so far; **11 physical obligations with no argument yet** (see 2.2.5). Leaves this list when the 25 are second-read and the 11 each have an argument | W2, second read Amine |
+| R2 | 2.2.4 verifier descent, physical premises | **on paper and second-read 22 Dec: no escape found, five gaps, none breaking the route** (W2 notes `Uniform2753R2*`; skeptical review `lead-build/mine/R2_REVIEW.md`). Gaps: (1) the upper join charges a hidden chain-start word whose hiddenness rests on a row the R1 accounting note leaves open; (2) the log note does not say which cache "first use" refers to; (3) "decoder gives some v" needs a lemma; (4) the owner step needs a new mark on merge ticks where marks are forbidden today; (5) the verifier's 2,258 reads must be metered, so the query count moves. Scope: a theorem about the ideal scheme until image correspondence lands. Leaves this list when the five are repaired | W2 |
+| R3 | 2.2.6 `LocalMatches` | **on paper and second-read 22 Dec: no wrong or route-fails finding** (W2: `Uniform2753R3Scope`, `R3Visit`, `R3Bills`, `R3Port`; review `lead-build/mine/R3_REVIEW.md`). Five gaps listed under 2.2.6, the weightiest being that the paid-lower property for the short signer needs a lemma the notes do not have. The budget repair it relies on was reproduced independently (1.3a). Leaves this list when the gaps are repaired | W2 |
+| R4 | 2.3 hypertree laws for the 2,753 trees | **on paper 22 Dec, unread** (W2, `Uniform2753R4Laws.md`): seven subset laws stated directly on the installed control variable; all original denominators survive. The earlier "eight missing witnesses" were eight endpoint groups: five have paper routes, three remain (see 2.3.2) | W2; skeptical read queued |
+| A1 | assembly: full physical factorization at every prefix | **on paper and second-read 23 Dec, no breaking finding** (W2, `Uniform2753A1.md`): changed proof driver at zero physical cost, agreed by the reader. The full-solution-set claim follows, so the content is the transition case analysis; counts hold at the three awkward prefixes tried. Open: its exhaustive table of uses is asserted, not checked | W2; Dan for source checks |
+| A2 | assembly: payment cover for the changed execution | **on paper and second-read 23 Dec, no breaking finding** (W2, `Uniform2753A2.md`): a real case analysis, stopped induction rechecked. Each of its five conditions is a whole premise group, and if one fails the only bound is 1, so the leftover must be exactly zero | W2; Dan for source checks |
+| A3 | assembly: one price certificate under these hypotheses | **ratio found, checking cost open** (23 Dec). Room is 1,253.11 − d μG. An LP-fitted dual with three geometric components, checked exactly on the top 50 rows, is 1.35 times the grouped fold in price-weighted total (1.30 against the exact-stale fold); the fit needed 1.5, or 1.37 if `other` pays the same. Estimated room left: +60 to +136 μG, or +25 to +115 with `other` at the same ratio (an assumption; `other` has no run yet). Open: the certificate is 8.5 million inequality checks, about 60 hours at the measured kernel rate, against a budget of a few hours; and the Lean link from a feasible potential to the census row. The old booked figure rested on unproved moments | local Fable (checker design) and Opus agents |
+| A4 | assembly: one instantiated 2,753 service and image theorem | **none** (section 4.1): the port. Selector, short nonce path, restricted callback, owner book, grant state, detached resolver and enlarged meter have no single executable correspondence proof | port, after A1 to A3 |
+| R5 | 2.1.6 `deep` | **reduced to a port, 23 Dec**: the real gap (1,024 cells, sizes 3 to 6 at dates 36 to 43) costs 3.40 μG in the model, and the two cut tables and the per-cell bill were regenerated from the generators byte for byte (`lead-build/deepterms/tables/`). The cut-36 shortcut is ruled out. Still open: Lean for the tables; the two geometric checks hold as integer statements but their translation to the Lean events is paper only; the census-below-mass supplier is unowned; deep overall is 77 to 144 μG over its booked figure on fresh moments, inside the reserve | unowned (Lean); census supplier unowned |
+| R6 | 1.5.3 verify cycles | exactly at the call limit; never measured | lead |
+| R7 | 2.1.2 `retained` | main's warm target is 7.296 μG short of the only proof | lead |
+| R8 | 4.1 to 4.3 submission gates | 528 MiB against 32; no route to fit is demonstrated | held behind the proof |
+
+Not risks, by the truth estimate: the security level itself (estimated true excess about
+400 μG against about 22,500 budgeted), and the six price totals as budgets.
+
+---
+
+## 1. Construction (the 2,753-byte design, on paper)
+
+- [x] 1.1 Byte count: 22,023.99348 bits on the current layout (low section 2,549 bytes exactly, high section within 204), fits 2,753 bytes; reproduced on the current layout 22 Dec after the earlier replay was found to model the older pilot layout
+- [x] 1.2 Hypertree parameters fixed: moduli 124/56, digits 21/22/21/22, sums 436/396/434/397, skip the two largest digit values
+- [x] 1.3 Few-time signature: unchanged from the present design
+- [ ] 1.3a Hypertree count screen restored (adopted 22 Dec; strict signing budget closes with a child repair, see below; local-width start count at most 2 at all selectors, signer and key selection only; zero wire bits, verifier unchanged; acceptance ratios 0.99967 / 0.99793 / 0.99968 / 0.99784 by layer; supplies the premise the carried accounting argument needs)
+  - [x] exact census: accepted counts, hit ratios and new search quotas reproduced, and recounted by an independent direct DP (lead subagent, `lead-build/guardcheck/REPORT.md`)
+  - [x] strict signing budget with the screen, on the committed compressed child arrays: closes after a child repair (nonzero tangent offsets on ten lower nodes; declared strict tariff unchanged). Strict total 65,520.71 against 65,536; baseline without the screen 65,531.68. Reproduced independently, arrays parsed from the Lean files, every changed line checked as an upper bound at every grid point (1,019,671 line-point pairs, minimum slack exactly 0), bottom-up induction sound. History: the first figure (reserve 627) was priced on the pilot's uncompressed children and was wrong for the committed arrays; with the old envelope the screen fails at 65,599.5
+  - [ ] Lean for the child repair: the existing `tangent` theorem already takes an offset function, but `Line.check`, `envelope` and `rowsOK` assume offset zero with one shared overhead, so the ten variable nodes need generalized checks
+  - [ ] the 26-level `step` recurrence in the script compared line by line with the Lean
+  - [x] wire delta zero with the screen in, on the current layout: reproduced; the layout in the script matches the Lean definitions (`NewTop.rad`, `ls`, `fits`; `highs`) by reading; total 22,023.99348 bits, 0.00652 under 22,024
+  - [x] retry bound at `2^25` with the screened quotas: recomputed, passes; reproduced (the constants it uses are not yet checked against the Lean statements)
+  - [x] the script's census matches the Lean definitions term by term, including the digit `skipOK_iff` misses at the last layer (by reading)
+  - [ ] the screened predicate defined in Lean (the "at most two local tops" conjunct exists only in notes and script)
+  - [ ] retry bound and signing cycle model re-priced with the screen (the old search-budget gate fails on all four layers; replacement ceilings proposed)
+  - [ ] new search and budget proofs
+- [ ] 1.4 Narrowed accepted index range: choose the cutoff `u` (last, after the signing model prices the skip rule)
+- [ ] 1.5 Resource estimates
+  - [x] 1.5.1 Signing: static cycle model inside the cap (7.2 B cycles spare) at signer search `2^25`
+  - [x] 1.5.2 Keygen: static model inside the cap
+  - [ ] 1.5.3 Verify: call count is exactly at the limit; cycles never measured, only modelled
+- [ ] 1.6 Estimate of true security (the design is to be judged on truth, not on proof ceilings)
+  - [ ] 1.6.1 Few-time signature: true coverage at the binding window against the ~22,500 μG the proofs budget
+    - [~] first estimate: mean 13,600 μG, max-form excess about 400 μG (one study, validated on small rings, not yet second-checked)
+    - [~] upper tail of the per-history coverage resolved (sample now reaches `2^-60`; two estimators agree within a factor 1.2 to 1.9; not second-checked)
+    - [~] second moment and size-biased tail estimated: excess 250 to 550 μG; weighted tail or truncated second moment would pay 410 to 950; plain second moment 1,100 to 2,200 (not second-checked)
+    - [ ] second check by an independent method or party
+    - [ ] same estimate for the leader's few-time signature
+  - [x] 1.6.2 Hypertree: closed-form ledger; floor exact, 66.4 μG of interface slack, tails negligible; reproduced
+- [ ] 1.7 Program images for 2,753 (keygen, sign, verify) built and hashed
+
+## 2. Certificate field `security`
+
+### 2.1 Prices: the six inequalities of the few-time signature (kept by the 2,753 design)
+
+- [ ] 2.1.1 `late` (1,144 μG)
+  - [~] direct piece, loads 3 to 6 (on the late branch)
+  - [~] direct piece, loads 7 to 28 (generated modules, staged locally; building)
+  - [~] incomplete piece, series route (on the late branch)
+  - [~] projected piece (generated module)
+  - [ ] lands on `main` with no hypotheses
+- [ ] 2.1.2 `retained` (1,069.3 μG)
+  - [~] warm proof at 958.920 (W7's branch; building)
+  - [ ] terminal, current and due pieces against main's targets
+  - [ ] raise main's warm target by 7.296 μG and re-prove the batched total
+  - [ ] lands on `main` with no hypotheses
+- [ ] 2.1.3 `three` (1,870.2 μG)
+  - [x] the branch `bramcohen/w2-three` (73 modules, the three-grid opening) builds sound in isolation (6,396 modules, 0 failures, 0 private-only imports) and is merged on public `main` at `211d92210`, 23 Dec. This attaches the root's files to `main`; it does not by itself say the root's price is proved
+  - [~] grid (W2's branch; built and merged, see the line above; first read by greimela, 23 Dec: `Grid.byGrid` gives total cost of the triple rows ≤ the three target price, but still takes as hypotheses a menus object (`WaveCap` and `BinBound` for all dates from the aligned start), a caps object with a cap for each eligible atom and target prefix, and a per-load overrun bound; so it is a reduction to those, not a closed proof)
+  - [ ] grid cap and excess proof
+  - [ ] lands on `main` with no hypotheses
+- [ ] 2.1.4 `complete` (376.5 μG)
+  - [~] invoice, conditional, on `main`
+  - [ ] the 25 paid inputs, or one band lemma replacing them
+- [ ] 2.1.5 `incomplete` (508.1 μG)
+  - [~] ledger, conditional, on `main`
+  - [ ] cell-check witnesses for loads 4 to 19, or one uniform inequality per band
+- [ ] 2.1.6 `deep` (1,013.0 μG)
+  - [x] exact common assignment exists on paper (1,011.37 μG)
+  - [ ] regenerated endpoint table, or the looser table at +170.7 μG
+  - [ ] the three short terms (`shortFine`, `other`, `short` of `deep_of_accounts`; model total 17.97 μG)
+    - [~] `short` (dates 32, 33): route on paper; the load-28 limit is an artifact (lemma A1)
+    - [~] `shortFine` (dates 26 to 31): route on paper, needs a weighted gap bound (B2); 40 to 66 μG on fresh moments
+    - [~] `other`, sizes 7 and up (1,760 cells): route on paper on the projected lane (C1)
+    - [ ] `other`, sizes 3 to 6 at dates 36 to 43 (1,024 cells, 128 identically zero)
+      - [~] reduction to a weighted one-terminal bound at cuts 40 and 44 (Lemma D, paper)
+      - [x] tables for cuts 40 and 44: regenerated from the generators by a local Opus subagent, 23 Dec. One clean run reproduces the archived bill byte for byte (all 2,048 cells; sizes 3..6: 3,564,871 ticks = 3.40 μG). All four inputs regenerated; the cut-44 table also rebuilt by an independent program from the 15 Lean integers. Driver and checksums in `lead-build/deepterms/tables/`. Six small input files had to be taken from the W5 tree (identical where shared; three of them shown not to affect the result)
+      - [ ] Lean for the two cut tables and the per-cell bill
+      - [~] the 7-date release fact: passes as an integer statement; its translation to the Lean event is paper only
+      - [~] cover owners do not return: passes as an integer statement (existing check script ran clean); translation to the Lean event is paper only
+      - [x] whether the cut-36 lane already admits joins from date 36: no (`Need` allows only covered or one-step supply; no join), so this route is not free and is dropped
+    - [ ] `CensusMass`: census ≤ mass per profile at loads 29 to 77 (structure `Link.MassBound` on main; exact-fold supplier has one unproved step, the looser supplier is 10 to 12 times loose)
+    - [ ] fresh moment rows at dates 34 to 44
+    - [ ] `deep_of_accounts` brought to main (now on the `w5-owner-followups` branch)
+  - [ ] accounts proof on `main`
+- [ ] 2.1.7 Assembly: the six give `Screened lo hi` under the two caps
+- [ ] 2.1.8 Optional margin: direct outer bound, +60.65 μG (theorem stated on paper; all nine windows checked)
+- [ ] 2.1.9 Capture the max-form gap (truth about 400 μG against 22,539 booked): a bound on the excess over the floor not through the mean
+  - [ ] choose the inequality: size-biased tail, second moment, or truncated second moment
+  - [ ] the input it needs: joint coverage of two fresh digests, or a weighted tail certificate, at the actual law
+
+### 2.2 Reduction (the game argument): one conditional theorem, five premise groups
+
+- [ ] 2.2.1 Leaf theorem taking the pooled price pair
+  - [~] three variants written (Amine's long-lived branch `bramcohen/amine`; first full build of the merge at `2bef41aff`, 23 Dec: 11,372 modules build, 19 fail directly (16 new files on the branch, mostly one stale interface in the `LightScreen*` family; 3 files already on `main`), 1,163 skipped behind them. Not merged; fixes with Amine)
+  - [x] outer bound generalized to a fixed loss of up to `2·2^-127` (`Uniform2754FinalFixedLoss`, Amine; on `main` at `79a57d612`, 23 Dec; sound build, 3,356 modules, 0 failures)
+- [ ] 2.2.2 Interface repair: consistency required only on selected, seen queries
+  - [~] patch written, five modules (`bramcohen/valid-local`; building, 13,710 modules in scope)
+  - [ ] lands on `main`
+- [ ] 2.2.3 Group 1: data and outer transfer
+  - [ ] domain, placements, short bank for the 2,753 service
+  - [ ] top-selection miss paid inside the filtered trial (paper route written)
+  - [ ] physical identification of the failure masks
+- [ ] 2.2.4 Group 2: executions (`valid`, `compare`)
+  - [ ] `valid` proved outright for the service
+  - [~] outside-event case localizes to a real prefix (argument on paper, from lemmas on `main`)
+  - [~] certificate case: transport to the winning table (written up)
+  - [ ] certificate case: verifier descent
+    - [~] rows 0 and 1 from the release invariant (written, conditional)
+    - [~] the 44 lower rows and the guard from the same invariant (written, conditional)
+    - [ ] the actual grants satisfy the release invariant (provenance below row 1)
+    - [ ] owner-root correspondence
+    - [ ] correspondence with the concrete verifier: decoder returns none yet accepted; submitted ticket uncovered; same salt, different response
+  - [ ] byte binding for the concrete verifier
+  - [ ] signer scan length `T = 2^25` used consistently
+    - [x] site map (Amine, 23 Dec; classified by line text and spot-checked, not read line by line): 228 lines in 104 files mention the bound. 122 lines in 63 files are retry fuel, counter or nonce offset and change with T; 19 lines in 7 files are the machine counter and cap and regenerate with the image; 20 lines in 10 files are cycle and block budgets containing T; 59 lines in 29 files are serial field layout and stay; 8 are data or other
+    - [ ] the image change: one immediate in the sign program (ruled 23 Dec: the image changes; the long copy is a proof device only)
+    - [~] retry and scan lemmas at fuel `2^25` (Amine, on his long-lived branch past the frozen merge point, untested): the short-chance family, the ordinary failure bound with no extra rate assumption, batch failure, and fuel-generic scan and all-rows lemmas. Builds with the follow-up merge
+    - [~] proof side: fuel- and key-generic copies of the `RootFundWindow` helpers and assembly written by Amine (`RootFundWindowKeyed`, `RootFundRetry25` with the risk bound at `1/2^354`, `RootFundCompare25`, generic finishes, a finite union bound), on his branch at `6a54cacf`, untested; builds with the follow-up merge
+    - [x] retry certificate survives at `2^25` (`R^(2^25) = 2^-403.4`; bound `≤ 2^-389` unchanged)
+    - [~] every other `T`-specific inequality checked at `2^25` (W2 audit by script: 66 review targets, live scalar checks pass; three legacy fuel tests stay at `2^26`, no consumers; not yet rerun by the lead)
+    - [x] `RetryBudget` proof route repaired for `2^25`: `perRequest25` in `RetryBudget25` (Amine), on `main` at `17b9b0cfa`, 23 Dec; sound build, 149 modules, 0 failures
+    - [ ] the ~70 modules and the sign image changed
+- [ ] 2.2.5 Group 3: the comparison of observed wins with kept wins
+  Route adopted 22 Dec (W2, `Uniform2753R1Checklist.md` `49e0838a3`): a sampled comparison
+  with strikes, as the leader treats first disagreement; **the universal kept filter is
+  dropped**, so no discarded-win term arises. The earlier projected bound stays unproved
+  and is no longer needed. Notes are `Uniform2753R1*.md` on W2's private branch.
+  - [ ] Paper arguments (from W2's `R1Checklist`, `c4a809990`)
+      - [ ] R1Detached · A closed-read discrepancy may be paid on the detached path before averaging, with no projection over witnesses.
+    - [~] R1Detached · The original comparison budget admits the fixed slack divided by biasFactor once, after reserving the retry debit.
+    - [x] R1Control · Signing memory words 0 and 8 encode the two low key limbs and secretAt words 1 and 2 recover them. In Lean on `main` at `2194e5177`, 23 Dec (Amine): `lowLimbsAt` in `Alias29TreeLowLimbs` and `secretLow` in `Alias29ColumnSaltLow`; sound builds, 0 failures.
+    - [~] R1Control · A tag-2 ask is Outside, has frame none, incurs zero old price and cannot mark.
+    - [~] R1Control · At fixed common answers, low replacement preserves topOps, root, cached and prep.
+    - [~] R1Detached · Averaging the low half on a common detached path pays the salt flag by floorQ per tag-2 ask.
+    - [~] R1Control · Split global fresh_move and any augmented local fresh_move at tag 2, with no-mark reserve increment at least floorQ.
+    - [~] R1Control · The bank gate factors through Ht.available and the search uses the lower draw only through its bases.
+    - [~] R1Control · A row-two replacement with simultaneous quarter rebase preserves the legacy failure tests on a complete domain.
+    - [~] R1Splice · Selector fields fixed before bank draws imply Dispatch.exterior and consistent for the revised fallback.
+    - [~] R1Splice · Swapping inactive owner blocks between two uniform members of the same chunk preserves the conditional law.
+    - [~] R1Splice · Swapping unused active local cells preserves selected cells, cursor, offers and mask.
+    - [~] R1Owner · The finite map of offered owner packets to truncated results is invariant under replay_data and vacancy replacement.
+    - [~] R1Owner · Independent conditional lifts of the distinct offered cells reproduce the raw joint law.
+    - [~] R1Owner · The owner override commutes with omitRow, setup transport, timing and replay of exterior reads.
+    - [~] R1Quarter · Unexamined quarter cells at active owners are vacant and can be redrawn jointly.
+    - [~] R1Quarter · Examined nonce replies lift from invariant losing labels or the released selected degree-7 coordinate.
+    - [~] R1Release · Lower raw sampling by logical index followed by placement at genuine packets has uniform table law.
+    - [~] R1Release · Fixed-opening local grants and the online history of returned tickets produce the same path and terminal readout.
+    - [~] R1Release · PublicSet equals the projected forward closure of the helper sends, including joins across issues.
+    - [~] R1Release · Canonical paths agree until the changed lower word is released, with no branching on discrepancy flags.
+    - [~] R1Quarter · First unreleased quarter input is paid on average by Menu.m on disjoint ticks inside the existing flat fee.
+    - [~] R1Exchange · Combined middle and unused-default scheduling satisfies before, distinct and OpenOn.
+    - [~] R1Exchange · Reindexing the masked installed reward and splitting at first difference gives the inclusive comparison.
+    - [~] R1Detached · Apply recovery and scheduled bounds on invariant fibres, carrying the mean debit once before mixed_horizon.
+  - [ ] Second-read implementation details (from W2's `R1Checklist`, `c4a809990`)
+      - [ ] R1Detached · Define the post-strike payoff and salt indicator on the coupled tape.
+    - [ ] R1Detached · Show that common starts and player coins give the same complete ask list under low replacement, including verification.
+    - [ ] R1Control · Derive the base-zero low limbs from the actual sign input.
+    - [ ] R1Control · Connect request and addr to Outside directly by packet cases and transfer to no_event.
+    - [ ] R1Control · Restrict the key and signer callbacks to high seed and authorized inputs.
+    - [ ] R1Control · Prove the cache and preparation induction for that callback.
+    - [ ] R1Control · Define the global exterior fee and split fresh_move at the tag-2 branch.
+    - [ ] R1Exchange · Define the tape-backed response with a structural default-source predicate.
+    - [ ] R1Exchange · Define the history-dependent schedule on tagged cells with an injective physical default key.
+    - [ ] R1Exchange · Reprove prefix timing, distinctness, assignment stability and local equivalence.
+    - [ ] R1Exchange · Lift opened, kept, averageCompare and signal_trim to the product.
+    - [ ] R1Exchange · Define Dwin and prove the finite first-difference inequality.
+    - [ ] R1Release · Extract the four lower packet indices and prove disjoint blocks.
+    - [ ] R1Release · Prove the conditional product law for adaptive placement in dependency order.
+    - [ ] R1Release · Define the internal issue history J.
+    - [ ] R1Release · Define the ticket-aware sign continuation and the fixed-opening local service.
+    - [ ] R1Release · Prove persistence of signed tickets and synchronized evaluation with Timed at fixed J.
+    - [ ] R1Release · Define primitive sends and the projected grant from the lower chains.
+    - [ ] R1Release · Prove the closure and unreleased-prefix inductions including cross-issue joins.
+    - [ ] R1Quarter · Define canonical nonce coordinates and a conditional lift bank by label.
+    - [ ] R1Quarter · Prove vacancy and simultaneous redraw of unexamined nonces.
+    - [ ] R1Quarter · Define the explicit two-endpoint degree-seven boundary grant.
+    - [ ] R1Quarter · Prove the nonce loss and selected visibility statements separately from middle outputs.
+    - [ ] R1Quarter · Transfer zero price across rows and strengthen global tick_pay for the quarter fee.
+    - [ ] R1Owner · Define I on the offered packets and prove coarse injectivity on truncated labels.
+    - [ ] R1Owner · Prove I invariant under replay and vacancy, including owner routing.
+    - [ ] R1Owner · Prove delivered factors through truncation and disintegrate the full-product fibres.
+    - [ ] R1Owner · Define the joined owner override and keep it out of Config.good.
+    - [ ] R1Owner · Carry I equality through setup, omission, fallback, timing, alignment and replay.
+    - [ ] R1Splice · Define the exterior-indexed inactive bank and the restricted selector.
+    - [ ] R1Splice · Prove the complementary diagonal involution and the uniform conditional marginal.
+    - [ ] R1Splice · Define the retained N and D sets and prove their joint stability by cursor induction.
+    - [ ] R1Splice · Prove the active complement swap preserves the chunk and selected data.
+  - [ ] Physical obligations still requiring evidence (from W2's `R1Checklist`, `c4a809990`)
+      - [ ] Data · Couple the installed trial, failure keys, masks, player coins, canonical packet and reconstructed raw tables on one law.
+    - [ ] Data · Check all invoked packet positions and reductions on the 2,753 port, including domain coverage and any changes to legacy tips.
+    - [x] Execution · The concrete public key and detached local signer factor through the high seed (`Uniform2753R1HighSeed.md`; two independent reads, Amine and a local skeptical reader, traced every use of the full key and found no counterexample path. Scope: the ideal definition, not the machine image; and the footprint lemma for raw-side data is required, not optional)
+    - [ ] Execution · Show all selected-row consistency, pk, budget and call premises on positive raw rows.
+    - [ ] Execution · Show opening, place, helper membership and response agree with the short physical signer on clear paths, including retries and failures.
+    - [ ] Execution · Derive every emitted field from the specified sends and common data, including inactive cases and failed attempts.
+    - [ ] Execution · Check the port's actual mask, upper and inactive controls preserve the canonical independence used in the lower proof.
+    - [ ] Accounting · Cover all remaining nonlocal hidden inputs and protected outputs on the same path without overlapping tick fees. **(Obstruction found 22 Dec: the two-start premise of the carried argument (`Alias29ReductionChain` §11) is not supplied by the 2,753 port, so the old per-leaf interpolation cannot be imported; needs packet-level release evidence or a different proof)**
+    - [ ] Accounting · Classify remaining repeated-stage and exceptional payments within the residual allowance or prove those cases impossible.
+    - [ ] R2 · Prove the accepting log forces the descent and byte-binding conclusions, or provide a priced event for each additional discrepancy.
+    - [ ] Integration · Combine the covers with the common schedule, fixed losses and retry bound, leaving no positive unpriced residual.
+- [ ] 2.2.6 Group 4: `LocalMatches` for the 2,753 service (never proved for any service)
+  - [~] paper argument (W2, `Uniform2753R3Scope`, `R3Visit`, `R3Bills`, `R3Port`), second-read 22 Dec with no breaking finding (`lead-build/mine/R3_REVIEW.md`). The predicate is per visit, over every context, with no horizon, and every consumer uses only the call count, so pricing against a guarded long copy is legitimate. Retry agreement holds by construction; only the call inequality has content
+  - [ ] review gap: the paid-lower property for the short body does not follow from the pointwise call inequality without a patch-restriction lemma
+  - [ ] review gap: what the route consumes is `Retains ∧ LocalPrice` for the guarded visit, unproved
+  - [ ] review gap: fuel and nonce offset must change together for the short-below-long inequality (check against the assembly)
+  - [ ] review gap: the port list omits the users of `makeRanks` (six `Uniform2753*` failure-law files, `CSSumNewSchedule`, `CSNewRounds`, `CSGroupNewAfterChoose`)
+  - [ ] review gap: the owner fee deltas in the guard note (+2, +1, +2) disagree with the tariff and the bills (+2, +2, +2)
+  - [ ] port codec, sums, gates, signer and call proofs (tens of hand-written modules; ~1,650 to rebuild)
+- [ ] 2.2.7 Second read of the paper lemmas (4 of 30 done)
+- [ ] 2.2.8 Assembly of R1 to R4 into one service and one leaf theorem (`docs/SECURITY_LEAF.md`, from W2's `Uniform2753Assembly.md` `465f0a120`)
+  - [~] one service specification with every interface change listed and checked for conflicts (written; review in progress)
+  - [x] single budget, arithmetic rechecked exactly by an independent reader: fixed losses 2·2^-132, staged terms 17q·2^-256, retry q·2^-272, residual target 3q·2^-272, closing at Q·u − 62·2^-132 conditional on the premises
+  - [~] A1 full physical factorization at every prefix, as one argument (on paper, unread)
+    - [x] citation check of the A1 note (Dan, 23 Dec, same file): almost no Lean behind it; the names that exist are `secretAt`, `recordTo`, `recordTip`, the six model functions, `evalTree`, `installLower`, `MatchSlots`
+    - [ ] A1, fourteen claims with nothing behind them (for the math owner), including: the stopped-trace rule; the placement rule; completeness of the table of uses of a hidden coordinate; the step from a fibre to the full solution set; the count P^(2g−t); and three readings of definition bodies (what `tipP` stores, what later functions inspect, what `installLower` reads) that have no theorem
+  - [~] A2 payment cover for the changed execution, as one argument (on paper, unread; conditional on five named properties; no bound yet if one fails)
+    - [x] citation check of the A2 note (Dan, 23 Dec, `seam/A1_A2_CITATION_CHECK.md`; statements read, mathematics not judged): `fromMeans`, `charge`, the single flag, `clean`/`certify`, the mark lines and `by_digest` match
+    - [ ] A2, narrower or not located in Lean: `MatchSlots.loss` is a field of a hypothesis structure, not a theorem; `OpenOn` is a definition still to be shown; `Stopped.signal`, `Slots.direct`, `Slots.ordered` and the 17q atom envelope were not located on either tree
+    - [ ] A2, thirteen claims with nothing behind them (for the math owner), chiefly: the main inequality L ≤ D + H + J + I + E and its first-difference proof; exterior agreement by source cases (the supplier of `OutsideOK`); the seven means at 2^-256; `request_eq` by a new induction; the fee pairs; the reserve induction
+  - [~] A3 one price certificate under the assembled hypotheses (on paper, unread; room 240.13 μG with deep at its archived figure)
+    - [x] census below mass as mathematics: proved on `main` for every load and profile with the exact fold as the mass (read, not rebuilt); a five-line wiring theorem is absent
+    - [x] marked dual measured on the 7 test rows and the top 150 (local Opus agent, `lead-build/deepterms/marked/`): 3.00 times the fold at K = 5, 2.46 at K = 8; no upper-bound violations; certificate 0.2 to 0.7 MB. Not tight enough in the pessimistic accounting
+    - [x] which accounting is true (local Fable agent, 23 Dec): neither as stated. `shortFine` uses exactly the 558 projected-price rows (97.1% on the top 50); `other` uses 224 rows at dates 33 to 39 with no existing run; `short` is negligible. In Lean nothing yet connects the three terms to the census bound
+    - [x] splice measured: fails the 1.5 threshold (2.07 to 3.27 at the reset; 1.62 to 2.19 four dates later)
+    - [x] kernel rate measured: 556 to 2,745 transitions per second, one block at least 1.4 hours; direct checking is out at this rate
+    - [x] slack per cell and degree on the top 50 rows: none. The archived table sits at 5% to 27% of the exact fold on all 1,762 pairs, so `CensusRow` with the current table fails even for the exact fold; the table must be regenerated from the supplier and the end ticks rebooked, after which the constraint is the total price (the fit tables stand)
+    - [x] a faster kernel encoding, second benchmark: best 19,000 to 52,000 transitions per second in the kernel but 4,200 end to end with elaboration, about 4 GB of source per row; the exact fold in the kernel is out
+    - [ ] regenerate the price table from the chosen supplier and rebook the end ticks
+    - [~] route decision for the supplier (local Fable agent): no supplier avoids the census; first experiment is an LP-fitted dual with two geometric components per state on one row (kill above 1.8, proceed at or below 1.5), running
+    - [x] LP-fitted dual, measured on the top 50 rows (local Opus agent, `deepterms/lp/REPORT.md` sections 7 to 12; every potential re-checked exactly, 0 failures): price-weighted ratio 1.3518 against the grouped fold, 1.2972 against the exact-stale fold; per row 1.31 to 1.86, median 1.40
+    - [~] domination lemma on paper (greimela, private `bramcohen/greimela-73-census` `c2dbdd951`, 23 Dec): each move of the rational exact-stale step is dominated by the checker's chain, for dates 26 to 43, under three stated conditions; second-read 23 Dec by a local Opus agent with no wrong step found (`lead-build/mine/CENSUS_DOMINATION_REVIEW.md`; the Lean step ported and compared with the checker in exact fractions on 9 rows, 6.6M comparisons, 0 violations); open: the hypothesis e+1 ≤ 77 in the last step is not discharged, and none of it is in Lean
+    - [x] citation check of the A3 note (Dan, 23 Dec, `seam/A3_CITATION_CHECK.md`; statements read, mathematics not judged): every Lean name is on public `main` with exact line numbers; all caps and constants match
+    - [ ] A3 note, things with nothing behind them (for the math owner): 13 claims used as facts (Dan's correction: `signal` implies `detBad` is a step inside `tables_le`, `Alias29ColumnSignal:38`) (among them: a fresh frame word stays uniform given carry and sets; the long eager walk stops at exactly the first live frame; recovery of the ordered issue list from terminal Core by replay; the or-hit extension of `RootMainBad.point`, which is stated narrower; the retry term vanishes; the transfer costs zero extra μG); warm 958.920 has no source in Lean (the 4980 cap is located: `Uniform2754FinalPooled:17`); `strongSchedule`/`weakSchedule` need 1 ≤ q ≤ 2^127, unstated; `other` is set to pure false and needs a stated mean bound
+    - [ ] stored float tariffs under-state the exact Lean class maxima on 1,767 of 3,261 columns (worst 4.7e-16, found by greimela); constants being recomputed exactly and the bounds re-evaluated
+    - [~] step from the bound to the Lean consumer, on paper (greimela, `0ae73928f`): symbolic witness for `CensusRow` and direct class booking; top 50 rows on the exact-stale fold cost 21,146,888 ticks (20.2 μG); 534 rows per fold have no fitted sum yet; second read in progress (local Opus agent)
+    - [x] the 534 rows with no fit need none (greimela, computed against pinned `ad6582e23`, all 3,261 keys aligned, 23 Dec): the existing Dual bound prices them at 8.28 μG; with the 56 fitted rows the projected endpoint totals 28.45 μG on the exact-stale fold (29.83 grouped), 11.95 (13.33) μG above the scout figure. Says nothing yet about `shortFine`, shape or the ordered guard
+    - [x] Lean: `CensusMass` from the DP mass and `CensusRow` from per-profile bounds (`Uniform2754HighEndpointCensusDp`: `censusMass_of_dpMass`, `censusRow_le_total`, `censusRow_of_profiles`; Amine), built sound in isolation and on public `main` at `fe0e9f28e`, 23 Dec
+    - [x] exact checks of the checker's inputs (local Opus agent, `deepterms/lp/REPORT.md` section 14, 23 Dec): targets equal the Lean choices; envelope constants recomputed exactly, the float one fell short on 73 rows by at most 2.7e-17 and is replaced, no certified digit changes; tariff columns are endpoint classes, each mixing degrees
+    - [ ] the intended Lean upper weight for rows with n ≥ 29: `profileTariff · unitCap` is defined only for n ≤ 28, so the stored tariffs are not yet shown to dominate anything in Lean there
+    - [~] induction from a feasible potential to the weighted census bound, on paper (greimela, `b8bd43ca9`); per-degree versus per-class constants differ by at most 0.96% (his preliminary figure)
+    - [ ] a checker that fits the time gate: 8.55 million checks and 27.8 MiB as files today, 60 hours at the measured rate
+    - [~] `other`, on paper (greimela, `5691500af`, 23 Dec): the name covers two things. The boolean mean in `FinalEvent.Input` is immediate on `pure false`. The real item is the shape inequality: with late = piece it reduces to a weighted sum over 224 joint shape columns, plus an ordered guard comparison for arbitrary load (256 sums over 1,856 `Census.cellValue` terms); 96 later class-8 cells and 416 small guard cells are empty by count. Citation-checked by Dan (below); mathematics not second-read
+    - [x] citation check of the `other` note (Dan, 23 Dec, `seam/CENSUS_NOTES_CITATION_CHECK.md`): about 50 names, nearly all on public `main`, lines exact; the note's script runs with all assertions passing. For the author: `Ordered.endRate` has a different form from the note's; `earlier` has a fixed factor 2 where the note needs the size factor; 8 steps unsupported, chiefly bound (2), step (3) and the joined chains; `OrderedDeepAccounts` is on an unpushed worker branch and was not compared
+    - [x] citation check of the other three census notes (Dan, 23 Dec, same file): about 120 locations across the four notes, all found but four; every quoted Lean signature in the Rows note matches public `main` word for word. For a Lean port: `unrounded` needs 12 ≤ j and `Bound.apply` needs an injectivity premise, `Good` and a `Rank.Certificate`, none mentioned in the notes; 22 unsupported steps (Rows 7, Potential 7, Moves 8), headed by the main projection inequality
+    - [x] citation check of the guard, labels, tariff and signing notes (Dan, 23 Dec, same file, parts 5 to 8): cited names match; all three scripts rerun from a clean copy reproduce their stated figures; a few premises not mentioned in the notes (`coveredTotal` needs 32 ≤ p, `heavySingle` needs f i = 0 for i ≤ 28) and the outside cost sheets not checked
+    - [x] pool note checked (Dan, 23 Dec, part 9): script rerun three times, every stated floor and deficit reproduces digit for digit; the 22,450.842717 target recomputes from Lean constants
+    - [x] port table for the census (Dan, `seam/CENSUS_PORT_STEPS.md`): 32 numbered steps (Moves 1-8, Potential 9-14, Rows 15-19, Other 20-29, Guard 30-32), each with its conclusion and the Lean lemma it would rest on
+    - [ ] Lean port of the 32 census steps (not started; steps 1 and 9 first need a Lean statement of the checker; steps 20 and 29 rest on files outside the public tree)
+      - [x] prerequisites mapped (Dan, `seam/CENSUS_PORT_PREREQS.md`, 23 Dec): 83 of 85 needed declarations are on public main; the one private file (`Uniform2754LateExactPrefixFold`, generated) landed on main at 88d116b4c; about 22 steps writable now, 11 need a Lean statement first, 3 rest on Python; no step mentions the scan parameters, so the port serves both the 2,753 line and the 2,752 candidate
+    - [ ] `other`: numerical certificates for the 224 shape rows (fit running, local Opus agent) and for the guard sums (first evaluation attempt NOT FOUND, local Opus agent, 23 Dec, `deepterms/guard/REPORT.md`: the fold averages over every ticket and its rates depend on the ticket's path, so there is no ticket-free transition system to run or fit; candidate routes are a label-only majorant of `routeRate` with a monotonicity lemma, or extending the `NativePaid` route past load 28; back with greimela): NO upper evaluation of the `cellValue` folds exists on any tree (Dan, `seam/CENSUS_UPPER_SEARCH.md`): everything is symbolic; the guard tick tables are transcribed archive values with no theorem relating them to `cellValue`, and their own header names `GuardSound` as the missing piece
+    - [~] guard on paper for arbitrary load (greimela, `7bc1ae254`, 23 Dec): the guard event cost is at most L times the root of a receipt satisfying four inequality sets; no numerical rows; unread by a second party
+    - [ ] NAMED INPUT, not proved: the receipts themselves. None is constructed on any tree, including for loads up to 28 (`Receipt.valid` and `settle` take them as hypotheses). The profile-maximum replacement is out (10 to 10^5 times too loose on pilots). Evaluating Lean's own root at load 29 is blocked: the definitions are noncomputable or specification-level sums (a single entry at n = 3 runs past 10 minutes); the low-load files use kernel-checked memo tables instead. Needs either the memo engine run at n = 29, compiled versions of the kernel functions, or a more compact recurrence (greimela looking); `Cert.packedBill` also needs a proof without its n ≤ 28 bound
+    - [x] soundness flag resolved from source (local Fable agent, `CENSUS_MASS.md` section 10; read, nothing run): Lean has two folds. The grouped fold (`Uniform2754LatePrefixFold`, public) is what `census_le_prefix_general` bounds and what the splice and LP figures are certified against. The exact-stale fold (`Uniform2754LateExactPrefixFold`, recovered sources, not on public `main`) is the one the Lean Dual is proved against; the marked dual used its rule
+    - [ ] a Lean link from a dual certificate to the census on the fold actually used: exists for the exact-stale fold (`unrounded`, `Fast.Bound.census_sum`); no grouped-fold analogue found
+    - [ ] the LP checker's chain coefficients dominate the fold's moves, move by move (argued and checked only in total so far)
+    - [x] retained-count refinement, floor experiment: 1.09 on the top row but 1.357 on a second row at cap 3, just over its kill line; cap 5 gives 1.03 and 1.09 at 63 MB for 50 rows. Not needed for the fit; kept as a lever
+    - [x] what the archived moments were (Amine, from source): a long-double model of the mass from generators whose sources and inputs are not in the repository; `CensusMass` for those tables is a hypothesis everywhere on `main` and was never proved (the one pilot at j = 0 was withdrawn). So the booked deep price 1,012.98 never rested on a proved census bound. They sit 3.7 to 5.6 times below the exact fold; whether they nonetheless bound the true census is unknown, since the fold is itself only an upper bound
+    - [ ] `other`: exact fold and supplier on its heaviest rows
+    - [ ] a kernel-checkable supplier tight enough to fit (tighter pre-reset construction, or the exact fold checked block by block)
+    - [~] the wiring theorem: `censusMass_of_dpMass` written (Amine, public branch), building
+    - [ ] regenerated profile fits. Note (Amine, from source): the fits consume the mass only through one quote-weighted total per cell and degree, with non-negative weights, so individual profiles may be loose as long as that total fits The weighted form is already on `main`: `projectedSound_of_census` takes `CensusRow`, one inequality per projected cell and degree on the quote-weighted census total, so the thing to certify is one number per cell and degree. Monotonicity of the total in the mass (to pass from per-profile bounds to the row) is not stated on `main`
+  - [ ] A4 one instantiated service and image theorem (the port)
+  - [x] independent review of the assembly, A1, A2, R4 and the R2 repairs (`lead-build/mine/ASSEMBLY_REVIEW.md`, 23 Dec): no wrong arithmetic, no dependency cycle, no pairwise conflict found; one inconsistency (stage marks 5 and 6), repaired by A2 at zero budget cost
+  - [~] the stage-mark rule made consistent in R1Stages and R2Upper (the consolidated assembly has it; the two notes still carry the old rule) — W2 says done on paper in `f9e892e93`, unread
+  - [~] leftover R is exactly zero, written as a required statement: an uncovered per-tick class costs about half the whole budget, so the three residual units are not a contingency — W2 says done on paper in `f9e892e93`, unread
+  - [~] meter transport, the sixth premise: proved on paper with a changed statement (local Fable agent, `lead-build/mine/METER_TRANSPORT.md`, 23 Dec; reasoned, unread by a second party). Most of main's induction carries over (one lemma changed); attacks on cache order, struck rows, hidden labels and failed-prefix fees found nothing. A fixed-tape reserve is false, as W2 warned. Port estimate: about 26 files, 45 statements, 15 with new content
+    - [ ] change 1: "synchronized" means equal session and equal ticket list; main's `Network.direct` and `Routed.ordinary` become false and are replaced by a causality hypothesis on the ticket-indexed channel
+    - [ ] change 2 (a real defect in the routing as wired; confirmed in source by Amine, 23 Dec, after an initial dispute he withdrew: `locus` is defined through the parser, so a non-packet number routes to place 0. `upper_unique` is on `main`, in `Uniform2754CallsUpper`): upper merge addresses parse to the default quarter and all route to place 0, so any other active place diverges at the first fresh read of an examined merge. Fix: extend `locate` with the upper decoder (`upper_unique` is on main); failed-prefix maps must sit in the struck panel entry Disjointness of upper numbers from packets is already stated (`upper_ring`, `upper_root`, `upper_outside`); what is missing is the decoder side, a left inverse of the upper encoding
+      - [x] left inverse of the upper encoding: `unupper` with three theorems in `Uniform2754CallsUpperDecode` (Amine), on `main` at `efbc3398c`, 23 Dec; sound build, 0 failures
+      - [x] the upper-aware lookup `locate2`, equal to `locate` on every selected query and routing an upper merge to its own place (Amine, private branch `bramcohen/amine-s1-UpperRoute` `950c2f493`; sound build 23 Dec, 3,765 modules, 0 failures)
+      - [ ] the three consumers switched to `locate2`
+      - [ ] failed-prefix maps moved to the struck panel entry
+    - [ ] change 3: replay needs `Safe L` (already a hypothesis on main) for the compiled tree
+    - [ ] the seven open lemmas O1 to O7 (the `locate` port; causality for the concrete grant; failed-prefix entry agreement; override as a function of the replay class; `Safe L`; per-tick fee and mark conditions; the two changed instances)
+  - [~] guarded visit (W2 handoff, hard item 3): on paper, unread (W2, `Uniform2753R3Guarded.md` `092887ce6`): failed-stage and count replay under an extended lock; fresh and reused visits under the strict budget with the 65,520.71 ceiling; rare draw under the screen from a summed strict rate below 2^-18. Under the screened census, bills and placement hypotheses
+    - [x] citation check of the note (Dan, 23 Dec, `seam/R3GUARDED_CITATION_CHECK.md`; statements read, mathematics not judged): 28 cited names match; of 107 names only 4 are on public `main`
+    - [ ] redo at the strict constants: `Retains` (stated only below 2^26), `estimate`, `searchBound`, `ownerTransfer`, `ownerWeighted`, `safety`, `average`, `damage_mean`, `comparison` exist only at the old constants
+    - [ ] ten claims the note uses as facts with nothing behind them, each needing a written argument (W2): the predicate is deterministic and oracle-free; `rankOf` injective on restricted words; good implies raw with difference raw times rho; independence of offer answers along the ordered distinct list; intervening unit debits constant; R^154 ≤ T_3; R^395211 ≤ Z_0 and R^3744996 = 2^16; short count ≤ long count pointwise and the projection by equal fibres; distinct indices stay distinct mod 2^92; the packet is one independent frame coordinate at fixed legal n
+    - [ ] port the predicate `guardedTask` (absent); resolve ambiguous names (`replay_eq`, `at0..at2`, `transferred`, `Ordered.scan.shortage`)
+    - [~] on paper since 23 Dec (greimela, `Uniform2754WorkerThreeScreen.md` and `…Replay.md`; citation-checked by Dan, parts 10 and 11, about 90 citations exact; mathematics not second-read): B1 to B5 and B8 to B10 supplied, with the strict versions of estimate, average, searchBound, damage_mean and comparison; the ambiguous names are now located (`Free.tape`, `at0..at2`, `transferred`, `replay_eq`)
+    - [~] strict `LocalPrice` for all histories (fresh and reused), B6, B7 and the three `Sr` statements (`ownerWeighted`, `ownerTransfer`, `safety`, Visit §§3–4) on paper, 23 Dec evening (greimela, `Uniform2754WorkerThreeVisit.md`; not yet citation-checked or second-read)
+    - [ ] still open after those notes: the three `Sr` statements (`ownerWeighted`, `ownerTransfer`, `safety`), `LowerPaid` on S (conditional on strict `LocalPrice`, not supplied), and 16 unsupported steps, the largest being the guarded replay composition and the short-exhaustion induction
+  - [x] short reliability bound in Lean: `shortChance (2^25) 0 ≤ 2^-395` in `ShortChance` (Amine), on `main` at `c6f29c949`, 23 Dec; sound build, 149 modules, 0 failures
+  - [ ] the residual step of `Sparse` with the short bound substituted, and the `NewFails` replacement (private tree)
+  - [x] price-zero lemma: no classification on any represented layout implies price zero (`price_zero_of_classify`), with the owner and quarter forms `price_zero_Owner` and `price_zero_Quarter` (Amine, private branches `bramcohen/amine-s1-PriceZero` `692a4fde`, `-PriceRoot` `9329da26`, `-PriceQuarter` `8b895924`); sound build 23 Dec, 3,810 modules, 0 failures
+  - [ ] loss bound on the enlarged domain
+  - [~] zero debit on quarter and root ticks, and decoder disjointness: used by several notes, proved by none — W2: synchronized zero-debit proof added to the owner note; decoder disjointness not reported; unread
+  - [~] `rare` at `2^25` frames: its input `single ≤ 2^-415` fails at the short length (about 2^-403); the gate holds with margin but needs a new proof — W2: a new short reliability envelope (per message ≤ 2^-395, union ≤ 2^-139), no long bound needed; on paper, unread
+  - [~] endpoint theorem restated with two units of fixed loss (`mixed_horizon` carries one) — W2 says done on paper in `f9e892e93`, unread
+  - [~] the ticket history J given one definition (two across notes, agreeing only on unstruck rows) — W2 says done on paper in `f9e892e93`, unread
+  - [~] A1's table of uses checked against source (Dan, 23 Dec): listed rows confirmed or confirmed with conditions; four consumers had no row. Reviewer's verdict on the four: none leaks to the player, the budget does not move; three need a row with an obligation, one needs a wording change
+    - [~] chain-value cache: traced through the nine files by Dan (23 Dec) and judged intact by the reviewer. Layers 0 to 2 store nothing; layer 3 keeps every eighth value and its only reader runs at release for the selected leaf; its up-to-7 re-asked queries per chain are signer-private and already in the call bill (at most 154 on success). Reasoned from definitions, not checked in Lean
+      - [~] no reader of the sparse-cache region other than the layer-3 opening: Dan's search of all service files finds none (it finds statements, not instructions; a read no theorem mentions would not show)
+      - [ ] the saved first-tip query feeds only the address of the first leaf query
+      - [ ] the preview buffer holds only final tip projections, never the triple or a double's first answer
+    - [ ] lower-ring `takeLast` (new row, found by Dan): a chain word is copied to a slot when its serial equals `want` or `guard`. In signing this is the release mechanism; prove the two targets depend on the ticket digits alone and the copy reaches only the primitive sends. In key generation (targets 0 and 1 at row 45) the selection is untraced
+      - [~] which targets occur (Dan, 23 Dec): the bank model copies nothing out (its serials are never 0 or 1); on the machine side exactly one cell per row is copied as sibling and one row-45 cell as guard. Open: no statement found about who later reads those slots; timing for the logical plan not determined; two plan constructions and the opening instance not read
+      - [x] who reads the copied cells (Dan, fourth round): the 46 sibling cells are the first 46 chain fields of the signature and the row-45 guard cell is its guard field, so they are released outputs named by location and ticket alone; the one opening instance uses the bases only as quarter operands
+      - [x] 2,753 reuse (Dan, fifth round): the lower-row computation is reused unchanged; the emission is not. In the 2,753 service the guard and the siblings of rows 2 to 45 are response fields, and the slots of rows 0 and 1 carry the token (`CSGroupNewAfterGiven:72-123`, `CSGroupNewAfterReady:259-282`); want and row-45 guard are the serials named by the ticket. `lowerRows` is a model reference, not a machine run, so it leaves nothing in memory (his earlier statement struck)
+      - [~] the bases trace for the 2,753 service (Dan, sixth round; statements read, proofs not checked): bases are quarter operands in the search, the token, the archive and memory; the one other use is the pair the verifier recomputes. Readers of the row-data region not searched exhaustively
+      - [x] ruling on the token and the copied cells (local Fable reviewer, `ASSEMBLY_REVIEW.md` section 10; reasoned, not checked in Lean): covered by A1, no channel on the hidden operands, budget unchanged. The guard and sibling cells are released values under A1's lower-closure rule; the token is the two saved projections A1 names, a function of the local table and the root index only; the root index reveals that earlier candidates lost, which the local fee already pays for
+      - [~] obligation (reviewer section 11, replacing the earlier wording): `QueueSite.card` holds for the 2,753 marks, and no Root coordinate occurs among them. The 24 counts rival labels at one quarter or half site (Dan's counts 4 and 24, 16, 14 confirm it); the owner root, with up to 615 other candidates, is not a priced local target, so it needs no normaliser. Reasoned, not verified: failed root candidates constrain only examined Root answers Dan, ninth round: `QueueSite.card` is stated generically (46 marked coordinates per owner key, none for the owner root); that the 2,753 marks are an instance is not yet traced Tenth round: confirmed for the 2,754 bottom-driver family for all parameters; the 2,753 files reach it only through the `Final..21` theorems, and no 2,753 file states that its marks are this family Eleventh round: not found. The 2,753 payment files cite `Final..21` theorems that never name the marks family, so the link exists only inside proofs; a stated lemma is needed
+      - [~] obligation (archive copy; the token labels are copied from shared archive entries, found by Dan): every signing path reaches the reset loop before any archive read; every reader goes through the count; `Log.slots` and `Book` hold at emit. If it fails, a stale label from another call can be released, which breaks A1's release rule Dan, ninth round: in the stated theorems the search has one entry point and it passes the reset; archive readers need facts that exist only after it. Not checked: on the image bytes, that the archive-reading code is unreachable from the hypertree's calls to the shared tree routine Tenth round: the shared routine is stated relative to a table with a flag (127 in a register for the search, 0 for the hypertree), with different tip code and return addresses; every theorem is forward from a pre-state with a given table, and none says that being at an archive-reading address implies the search entry
+      - [~] obligation: readers of the row-data region (the second alternating row buffer): in the 2,753 service the next walk stage and the quarter step; the 2,754 root builder also reads it. Dan searched by literal and name; a reader through a register with no literal would be missed
+      - [~] the root index: first success in a fixed order; no response field holds it, but the token nonce (a value below 5), the token labels and the trail siblings depend on which candidate won. Values of failed candidates stay in the archive in memory; later readers of the archive into the output not checked
+      - [x] range bounds the machine theorems assume (Dan, rounds five to seven; statements read): leaf below 412 discharged by induction; below 1,024 discharged at the signing dispatch from the positions lemma; below 4,096 is the specification bound; nonce below 128 from the search loop bound on the signing path and from packet validity on the read-back path
+    - [ ] salt answer: write the statement that the public transcript before the first sign on a message is independent of that message's start (the retry term needs it; no note states it)
+    - [ ] public-key root: add the row for the about 2.32 bits the key carries about the top pair (already accounted in the root rate by the factor 5)
+    - [ ] header word 0: "site" means the low 40 bits; the decoder masks before computing the site; disjointness for any mask bits; the hidden-input flag compares the full 129-bit node
+    - [x] theorem: a circuit query with second index below 8 is never the public-key merge query: `wireCircuit_ne_merge` in `Alias29PkParentApart` (Amine), on `main` at `39f488b86`, 23 Dec; sound build, 0 failures
+    - [x] top-site queries are never the public-key merge query: `top_ne_merge` in `Uniform2753TopMerge` (Amine, private branch `bramcohen/amine-s1-TopMerge` `3e2b0f11f`), sound build 23 Dec, 1,058 modules, 0 failures. Shorter than planned: the bound is already in the site file's `encode_ok`. Not on public `main`: its import, the 2,753 site file, is private-tree only
+    - [x] bridge from `Site.query` to `wireCircuit`: not needed. Amine traced the layer-3 parents (`Uniform2753Ordered:42,60` through `install` and `locations`): the constructor is `Site.query` throughout and `wireCircuit` appears in no 2,753 file
+    - [ ] the `leaf < 4096` and `nonce < 128` hypotheses of the machine theorems discharged (nobody found doing so)
+
+### 2.3 Hypertree failure laws for the 2,753 trees
+
+- [~] 2.3.1 Four actual mask families and seven subset laws, stated directly on the installed control variable (W2, `Uniform2753R4Laws.md` `ab5398f72`; on paper, unread; under sampling and guarded-alignment premises). All seven original denominators survive. Proved in Lean only for the 2,754 trees
+  - [x] citation check of the note (Dan, 23 Dec, `seam/R4LAWS_CITATION_CHECK.md`; statements read, mathematics not judged): the seven-field table equals `Laws` on public `main` row for row; all line references exact; most other names are private only
+  - [ ] narrower or different in Lean than the note uses: `envelope` and `Follows.failure` bound at the old rate where the note needs the strict rate; `ownerMiss` gives one direction only; `mixedLaws`/`fixedForestLaws` need a `SplitForest` for the original seed, the interface the note says it does not use; `Free.packets` states agreement on examined spots, the note uses it for disjointness of domains
+  - [ ] twelve claims used as facts with nothing behind them (for the math owner), among them: the sampling lemma itself (every nonempty part contains every filling exactly once); the carry for a fixed position is fixed before drawing; each dominating indicator is a function of one independent row, so the product mean factors; owner domains for different s are disjoint; absence is precisely owner failure independently of ticket; a miss implies `Offer53.bad` even on the exception branch; the two rate statements at the strict rate
+- [ ] 2.3.2 Endpoint groups (eight groups, not eight arithmetic witnesses; W2's crosswalk `93f45dd8b`)
+  - [~] tables: replaced by the direct laws
+  - [~] physical alignment: paper route (R1 notes)
+  - [~] top inputs: paper route
+  - [~] changed executions: paper route (R1, R3 notes)
+  - [~] ideal mean comparison: the existing installed game gives it for the old trial
+  - [ ] changed clean mean and integrated payments: conditional on the physical meter, factorization and common prices
+  - [ ] receipts: original per-seed evidence and universal execution not supplied
+  - [ ] joint prices and the image correspondence (separate items)
+- [ ] 2.3.3 Port to Lean
+
+### 2.4 Top
+
+- [x] 2.4.1 Top theorem `underAverage` on `main` (averaged form, every permitted row)
+- [ ] 2.4.2 `security` for the 2,753 candidate: assemble 2.1, 2.2, 2.3
+
+## 3. The other certificate fields (statements about the three program images)
+
+None is stated for any candidate except `admission`, which is proved for the 2,755 images.
+
+- [ ] 3.1 `admission` for the 2,753 images
+- [ ] 3.2 `completeness`
+- [ ] 3.3 `compressionBudgets`
+- [ ] 3.4 `verificationCycles C`
+  - [ ] choose `C`
+  - [~] verify image: 2 of 30 sections covered; 8 more can reuse sign's theorems by instantiation
+  - [ ] the uncovered core: unpack, few-time verify, hypertree verify, path slots
+- [ ] 3.5 `verificationCycleLimit` (arithmetic once `C` exists)
+- [ ] 3.6 `verificationCompressionLimit`
+- [ ] 3.7 `termination`: every run of all three images under the cycle limit
+  - [~] keygen whole-run theorem (2,754)
+  - [~] sign whole-run theorem under one open hypothesis (2,754)
+  - [ ] verify whole-run theorem
+- [ ] 3.8 Assemble `Certificate candidate C`
+
+## 4. Submission gates (absolute; held behind the proof)
+
+- [ ] 4.1 Size: at most 32 MiB and 1,000 entries (now about 528 MiB)
+- [ ] 4.2 Check time: at most 20 thread-hours (now about 35.5 h)
+- [ ] 4.3 Memory: at most 24 GiB with no swap (one module exceeds it on Linux)
+- [ ] 4.4 A fresh clone builds (generated modules reproducible from generators and checksums)

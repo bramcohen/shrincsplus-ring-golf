@@ -1,8 +1,8 @@
 # Generated tables not included in this repository
 
-The import closure of the 55 roots has 12,195 modules. 2,081 of them (505.71 MiB) are generated tables: large literal tables, certificates and table wrappers written by scripts. They are not included in this first import. They are reproducible from the scripts in `../generators/` and are being replaced by Lean definitions that compute them.
+The import closure of the 55 roots has 12,195 modules. 1,926 of them (495.33 MiB; the rows of `EXCLUDED.csv`, recounted 23 December) are generated tables: large literal tables, certificates and table wrappers written by scripts. They are not included in this first import. They are reproducible from the scripts in `../generators/` and are being replaced by Lean definitions that compute them.
 
-`EXCLUDED.csv` lists every one with its size, the generator its module header names ("unknown" when the header names none: 2029 modules) and the classification reason (a = generator named in the header, b = literal density over 60%, c = over 200 KB, d = table family name). For 47 modules the named generator is in `../generators/` under that file name.
+`EXCLUDED.csv` lists every one with its size, the generator its module header names ("unknown" when the header names none: 1,879 modules) and the classification reason (a = generator named in the header, b = literal density over 60%, c = over 200 KB, d = table family name). For 47 modules the named generator is in `../generators/` under that file name.
 
 `python3 tools/build.py --missing-tables` lists which derivation modules import which table (1,706 derivation modules import one directly, 9,762 reach one transitively).
 

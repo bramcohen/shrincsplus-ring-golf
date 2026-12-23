@@ -1,7 +1,7 @@
 # Incomplete ownership risk assessment
 
 The step numbers follow the 16-step IncompleteRowsSound map of the
-[ownership argument](Uniform2754ChainRimPostLagGapOwnership.md).
+[ownership argument](archive/Uniform2754ChainRimPostLagGapOwnership.md).
 Rank 1 needs the earliest review. Confidence concerns the stated paper
 claim, conditional on the ticket law. Lean cost estimates the work to
 derive it from existing results. Medium means a focused set of lemmas,
