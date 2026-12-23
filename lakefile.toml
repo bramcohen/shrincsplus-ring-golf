@@ -11126,6 +11126,7 @@ globs = [
   "Uniform2754LightScreenLaw",
   "Uniform2754LightScreenLeaf",
   "Uniform2754LightScreenLeftTag",
+  "Uniform2754LightScreenLine",
   "Uniform2754LightScreenLinks",
   "Uniform2754LightScreenLiveOff",
   "Uniform2754LightScreenLocalPk",
