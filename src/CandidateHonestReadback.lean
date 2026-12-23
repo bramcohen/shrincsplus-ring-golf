@@ -17,6 +17,7 @@ open ShrincsGolf ShrincsGolf.Riscv OracleComp
 open ShrincsGolfCandidate.S2795.Machine.Base ShrincsGolfCandidate.S2795.Scheme Startup
 open FieldTree.Sr
 
+set_option maxHeartbeats 800000 in
 theorem candidate_honest_success_iff (hl : candidate.layout.publicKey = 32) (sk : SecretKey)
     (msg : Message) (oracle : Hash) :
     (evalWithAnswerFn oracle (candidate.honest sk msg)).success = true ↔
@@ -32,8 +33,9 @@ theorem candidate_honest_success_iff (hl : candidate.layout.publicKey = 32) (sk 
   · rintro ⟨pk, sig, ⟨_, hpk⟩, hs, hv⟩
     rw [hl] at hpk
     have hpk' : pk = evalWithAnswerFn oracle (Pk.kgPlan (publicTree sk)) := hpk.symm.trans hk.2
-    subst hpk'
-    exact ⟨sig, hs, hv⟩
+    refine ⟨sig, hs, ?_⟩
+    rw [← hpk']
+    exact hv
   · rintro ⟨sig, hs, hv⟩
     exact ⟨evalWithAnswerFn oracle (Pk.kgPlan (publicTree sk)), sig,
       ⟨hk.1, by rw [hl]; exact hk.2⟩, hs, hv⟩
