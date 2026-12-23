@@ -20,15 +20,15 @@ set_option maxRecDepth 2900
 set_option exponentiation.threshold 10000
 attribute [local irreducible] frame mergeH opening answerAt
 
-/-- UNTESTED. The physical environment is on the path of every session from every state in the invariant, given only the on-path signer agreement. -/
-theorem onPath_physical {S : Type} (G : Hash) (fib : FibTab) (tp : Coins)
-    (sign : S → Message → Option (Salt × Answer) → Option Sig × S)
-    (sk : SecretKey) (d : Dig) (r : Starts) (T : DigTab) (Inv : S → Prop)
-    (law : ∀ s m, Inv s → (sign s m (opening d r T m)).1 = answerAt (mergeH G fib T) sk m)
-    (keep : ∀ s m, Inv s → Inv (sign s m (opening d r T m)).2)
-    (p : Session) :
-    ∀ (i : ℕ) (s : S), Inv s →
-      Local.OnPath (physicalEnv G fib tp sign) (mergeH G fib T) sk d r T p i s := by
+/-- UNTESTED. Any environment whose hash replies agree with `h` and leave the state unchanged, and whose signer agrees on the invariant, is on the path. -/
+theorem onPath_inv {S : Type} (w : Env S) (h : Hash) (sk : SecretKey) (d : Dig) (r : Starts)
+    (T : DigTab) (Inv : S → Prop)
+    (framed : ∀ s j x m, w.frame j = some (x,m) →
+      (w.fiber s x m (T (x,m))).1 = h j ∧ (w.fiber s x m (T (x,m))).2 = s)
+    (outside : ∀ s j, w.frame j = none → (w.other s j).1 = h j ∧ (w.other s j).2 = s)
+    (law : ∀ s m, Inv s → (w.signed s m (opening d r T m)).1 = answerAt h sk m)
+    (keep : ∀ s m, Inv s → Inv (w.signed s m (opening d r T m)).2) (p : Session) :
+    ∀ (i : ℕ) (s : S), Inv s → Local.OnPath w h sk d r T p i s := by
   induction p using OracleComp.inductionOn with
   | pure x =>
     intro i s _
@@ -41,14 +41,29 @@ theorem onPath_physical {S : Type} (G : Hash) (fib : FibTab) (tp : Coins)
       exact ih _ _ _ hs
     · unfold Local.OnPath
       rw [OracleComp.construct_query_bind]
-      rcases hf : (physicalEnv G fib tp sign).frame j with _ | ⟨x,m⟩
+      rcases hf : w.frame j with _ | ⟨x,m⟩
       · simp only [hf]
-        exact And.intro (otherReply G fib T j hf).symm (ih _ _ _ hs)
+        exact And.intro (outside s j hf).1
+          (ih _ _ _ (by rw [(outside s j hf).2]; exact hs))
       · simp only [hf]
-        exact And.intro (rawReply G fib T j hf).symm (ih _ _ _ hs)
+        exact And.intro (framed s j x m hf).1
+          (ih _ _ _ (by rw [(framed s j x m hf).2]; exact hs))
     · unfold Local.OnPath
       rw [OracleComp.construct_query_bind]
       exact And.intro (law s m hs) (ih _ _ _ (keep s m hs))
+
+/-- UNTESTED. The physical environment is on the path of every session from every state in the invariant, given only the on-path signer agreement. -/
+theorem onPath_physical {S : Type} (G : Hash) (fib : FibTab) (tp : Coins)
+    (sign : S → Message → Option (Salt × Answer) → Option Sig × S)
+    (sk : SecretKey) (d : Dig) (r : Starts) (T : DigTab) (Inv : S → Prop)
+    (law : ∀ s m, Inv s → (sign s m (opening d r T m)).1 = answerAt (mergeH G fib T) sk m)
+    (keep : ∀ s m, Inv s → Inv (sign s m (opening d r T m)).2)
+    (p : Session) :
+    ∀ (i : ℕ) (s : S), Inv s →
+      Local.OnPath (physicalEnv G fib tp sign) (mergeH G fib T) sk d r T p i s :=
+  onPath_inv (physicalEnv G fib tp sign) (mergeH G fib T) sk d r T Inv
+    (fun s j x m hf => ⟨(rawReply G fib T j hf).symm, rfl⟩)
+    (fun s j hf => ⟨(otherReply G fib T j hf).symm, rfl⟩) law keep p
 
 /-- UNTESTED. With the invariant always true, the premise is the full signer agreement of `realMirrors`. -/
 theorem onPath_physical_all {S : Type} (G : Hash) (fib : FibTab) (tp : Coins)
