@@ -888,6 +888,31 @@ bounds (numeric, no supplier found; these are the price block being replaced);
 `Receipts` in words: the win weight is split into a clean part plus per-slot charges,
 each a single or double guess of one answer, with the split holding at every run.
 
+**A better leaf: `fundedResampled21` (Amine, reading only).** `Uniform2754FinalFixed21.lean:83-110`
+fixes `g := fails exactCut (domainOpen z opponent)` and `lower := pure`, proves
+`matchKeys` and the prior step, gets `trees` from `Family.forest` (which needs only an
+`OpenSpace` for the run domain, supplied by `domainOpen`), and gets the ideal comparison
+from `refreshedMean` (proved). So **`prior`, `matchKeys`, `trees` and `ideal` are no
+longer premises**. What it still takes: the distribution, basis and dispatch (data); the
+`Execution`; the price block (to be replaced by the current pooled ledger); `receipts`;
+`okRun`.
+
+`okRun` is `LocalMatches` (`ImagesKeptLazy:106-113`): for every context and cached
+answer, the service run makes no more calls than the model search, and the model's
+retry flag equals the retry flag of the table evaluated on the service run. **It has no
+producer on main**: only assumed, as a property of the concrete service.
+
+So the unproved inputs of the security leaf, in final form, are **three**: the
+`Execution` (`valid`, `compare`), the receipts (or the global statement that replaces
+them), and `LocalMatches` for the re-instantiated 2,753 service; plus the six prices.
+
+*Refinement to the lemma 20 criterion (W2, `83d5b1264`).* `OuterFrames.combined` allows
+any raw row through an unsupported decomposition, which would force extraction on pairs
+that never occur. Define `keep := goodSupport ∧ K(combined)` and require the keep
+equation only on the support where `measured` needs cover; off support, `valid` and
+`compare` are vacuous. This narrows `B` to supported decompositions at no probabilistic
+cost.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
