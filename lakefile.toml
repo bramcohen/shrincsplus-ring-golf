@@ -11155,6 +11155,7 @@ globs = [
   "Uniform2754LightScreenStake",
   "Uniform2754LightScreenStartLaw",
   "Uniform2754LightScreenStream",
+  "Uniform2754LightScreenStreamTags",
   "Uniform2754LightScreenSwap",
   "Uniform2754LightScreenTake",
   "Uniform2754LightScreenTakeEV",
