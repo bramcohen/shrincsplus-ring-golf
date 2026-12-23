@@ -16,6 +16,7 @@ theorem layoutValid_of_shorter (layout : Layout) {sizes sizes' : Sizes} {image i
       [(layout.message, 32), (layout.secretKey, 32), (layout.publicKey, 16),
         (layout.signature, sizes.signature)] := rfl
   rw [hl0] at hmem hpair
+  unfold LayoutValid
   rw [hl]
   simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hmem
   simp only [List.pairwise_cons, List.mem_cons, List.not_mem_nil, or_false,
