@@ -67,12 +67,17 @@ Words used below, and nothing stronger is meant:
 | 8 | `termination` | not started | every run of all three images below `CYCLE_LIMIT` |
 | | `Certificate candidate C` | not started | assemble the eight |
 
-Fields 2, 3, 4, 6 and 8 are statements about what the three RISC-V images do. The existing
-material about the images (`Alias29Cycles`, `Alias29Cost0` to `Cost7`, `Alias29SearchCost`,
-`Alias29Blocks`, `KeyFloor.three`) is not assembled into any of them. This block has no
-owner and no plan. It is the largest unscoped part of the project. `security` alone is an
-upper bound that a scheme which never signs would also satisfy, so it does not stand in for
-them.
+Fields 2, 3, 4, 6 and 8 are statements about what the three RISC-V images do. No field is
+stated for the candidate, but whole-run theorems exist on `main`: keygen is covered with no
+hypotheses (`keygenPhysical`), sign is covered under one open hypothesis (`Links`), and
+verify has only three section theorems. Verify is the least covered image and carries three
+of the five fields. The breakdown is in `docs/SKELETON.md` on branch `bramcohen/skeleton`.
+`security` alone is an upper bound that a scheme which never signs would also satisfy, so it
+does not stand in for them.
+
+**The target is 2,753 bytes. The candidate in Lean is 2,755.** No 2,753 parameters or images
+exist in Lean. The six price inequalities are about the few-time signature, which the 2,753
+design keeps; every field about the images, and the reduction, would be redone.
 
 ## 2. The security field
 
