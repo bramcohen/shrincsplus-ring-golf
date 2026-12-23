@@ -14237,6 +14237,7 @@ globs = [
   "Uniform2754PolicyMargin",
   "Uniform2754PolicyMixed",
   "Uniform2754PolicySlots",
+  "Uniform2754QuerySite",
   "Uniform2754RaisedLedger",
   "Uniform2754Recover",
   "Uniform2754Remaining",
