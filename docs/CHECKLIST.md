@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 47 of 257 leaf items checked; 77 more partly there.**
+**Count, 23 December: 49 of 264 leaf items checked; 79 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -297,6 +297,9 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [~] route decision for the supplier (local Fable agent): no supplier avoids the census; first experiment is an LP-fitted dual with two geometric components per state on one row (kill above 1.8, proceed at or below 1.5), running
     - [x] LP-fitted dual, measured on the top 50 rows (local Opus agent, `deepterms/lp/REPORT.md` sections 7 to 12; every potential re-checked exactly, 0 failures): price-weighted ratio 1.3518 against the grouped fold, 1.2972 against the exact-stale fold; per row 1.31 to 1.86, median 1.40
     - [~] domination lemma on paper (greimela, private `bramcohen/greimela-73-census` `c2dbdd951`, 23 Dec): each move of the rational exact-stale step is dominated by the checker's chain, for dates 26 to 43, under three stated conditions; not yet read by a second party; the integer evaluator, the induction and the cell/degree step are next
+    - [x] citation check of the A3 note (Dan, 23 Dec, `seam/A3_CITATION_CHECK.md`; statements read, mathematics not judged): every Lean name is on public `main` with exact line numbers; all caps and constants match
+    - [ ] A3 note, things with nothing behind them (for the math owner): 14 claims used as facts (among them: a fresh frame word stays uniform given carry and sets; the long eager walk stops at exactly the first live frame; recovery of the ordered issue list from terminal Core by replay; `signal` implies `detBad`, not found as a theorem; the or-hit extension of `RootMainBad.point`, which is stated narrower; the retry term vanishes; the transfer costs zero extra μG); warm 958.920 has no source in Lean and the 4980 cap was not located; `strongSchedule`/`weakSchedule` need 1 ≤ q ≤ 2^127, unstated; `other` is set to pure false and needs a stated mean bound
+    - [ ] stored float tariffs under-state the exact Lean class maxima on 1,767 of 3,261 columns (worst 4.7e-16, found by greimela); constants being recomputed exactly and the bounds re-evaluated
     - [x] exact checks of the checker's inputs (local Opus agent, `deepterms/lp/REPORT.md` section 14, 23 Dec): targets equal the Lean choices; envelope constants recomputed exactly, the float one fell short on 73 rows by at most 2.7e-17 and is replaced, no certified digit changes; tariff columns are endpoint classes, each mixing degrees
     - [ ] the intended Lean upper weight for rows with n ≥ 29: `profileTariff · unitCap` is defined only for n ≤ 28, so the stored tariffs are not yet shown to dominate anything in Lean there
     - [~] induction from a feasible potential to the weighted census bound, on paper (greimela, `b8bd43ca9`); per-degree versus per-class constants differ by at most 0.96% (his preliminary figure)
