@@ -7,6 +7,40 @@ numerically before bulk proof effort is spent on it.
 
 Status of the skeleton file itself: written 23 December, not yet compiled.
 
+
+## Status by stage
+
+Every part of the proof moves through four stages, in this order. A later stage is not
+started while an earlier one is empty, and this table is updated in the same change that
+moves a cell.
+
+1. **Approach**: the argument in a sentence, and what it reuses.
+2. **Estimate of truth**: a script or measurement giving the number, with its margin.
+3. **Math**: a written argument whose every step could be handed to Lean.
+4. **Lean**: compiled, with no hypotheses left.
+
+| part | approach | estimate of truth | math | Lean |
+|---|---|---|---|---|
+| **Overall route** | open: reuse the leader's bound through two coverage statements (item 0), or the present first-moment tables | size model of 9 Dec: 2,753 first moment, 2,745 centred second moment | none | none |
+| **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`Uniform2753Frozen.md`) | integer check passes for the earlier variant; frozen-FTS scripts not rerun | conditional chain in `Uniform2753*`, hypotheses not listed here yet | only a 2,755 candidate exists |
+| P1 `three` | first moment, grid of rows | replay agrees, 1,870.231 | written (w2-three), two inputs open | branch, not on main |
+| P2 `complete` | first moment, 25 rows | none identified | conditional | conditional on main; row 0 written |
+| P3 `incomplete` | first moment, cell checks | replay agrees, 508.13 | written | conditional on main; catalogue generated |
+| P4 `late` | first moment, weighted closed form | replay agrees, 1,144.000 | written | closed on a branch, compiling |
+| P5 `retained` | first moment, warm and terminal | replay agrees, 951.624 / 117.579; a branch pins 958.920 | written | branch, compiling |
+| P6 `deep` | ordered accounts | none identified; proved 1,798.640 against 1,012.982 needed | ten hypotheses, support unknown (W5 asked) | conditional on a branch |
+| R1 `includes` | queries of the images lie in the declared set | none | none | none |
+| R2 `setup`, `prior` | sampling matches the original | none | `prior` follows from R1 | `factory`, `extPrior` on main |
+| R3 `other`, `bound` | outside queries paid by a one-time allowance | arithmetic only (`Stopped.budget`) | none | the arithmetic |
+| R4 `laws` | tail laws on tree positions; redone for 2,753 | none | none | none |
+| R5 `traces` | averaged bridge with a target (W2), consuming theorem unchanged | none | W2's argument, second-read by Amine, unreviewed; charge of the stake itself open | lemmas on Amine's branch, uncompiled |
+| R6 `rest`, `small` | secret-address event must sit inside the per-query bad event | accounting read: no slack outside `c` | the real bad event is written nowhere | none |
+| I1–I5 images | whole-run theorems per image | keygen bound 491,162 above budget 395,263; verify unmeasured | keygen written; sign conditional on `Links`; verify three sections | keygen on main |
+| A admission | direct | n/a | n/a | proved for 2,755 |
+
+Counts: 16 parts; approach stated 15, estimate present 6, math complete 3
+(P3, P4, P5), Lean complete 0 for the 2,753 target.
+
 ## The route Bram proposed, and what was built instead
 
 Bram's route: show our few-time signature is like the leader's but better, and reuse the
