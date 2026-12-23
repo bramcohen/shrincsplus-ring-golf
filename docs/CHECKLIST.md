@@ -35,6 +35,21 @@ not dead, but unattached because the roots are absent from main: the `three`, `d
 checksum). `incomplete` likewise imports a catalog module that is in neither tree. Next:
 the same map with the branch roots included.
 
+**Second pass, branch roots overlaid (Dan, `checklist_map2.py`).** Roots found on one
+branch each: `three` on `bramcohen/w2-three`, `deep` on `bramcohen/w5-owner-followups`,
+`retained` on `w7-warm-midpoint`. Closures: late 2,342; three 6,064 (185 exclusive);
+deep 3,023 (123 exclusive); retained 7,823 plus 1,049 excluded modules, 477 MiB of the
+excluded corpus (1,633 exclusive, of which 1,010 in 26 numbered families and 464
+generated); incomplete 934 exclusive. **Residue: 3,151 main modules (20.5 MiB) still in
+no closure**, down from 6,925. Two thirds of it by bytes is the `HighSource` prefix
+(1,090 modules, 13.3 MiB); then `ChainRadius` 547 and `Incomplete` about 540. Not a
+removal list yet: `late` is cut at generated modules that exist nowhere in git (their
+inputs come from a compiler-dependent C++ search), and `HighSource` and `ChainRadius`
+have no root among the items, so either an item owns them or they are superseded
+routes. Also found: the retry certificate's proof route needs a one-file repair at
+`2^25` (the inequality holds; a helper lemma's threshold of 240,000 is not met by
+131,072).
+
 Background and the record of findings: `docs/SKELETON.md`. The reduction as one theorem:
 `docs/SECURITY_LEAF.md`.
 
@@ -165,6 +180,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [ ] signer scan length `T = 2^25` used consistently
     - [x] retry certificate survives at `2^25` (`R^(2^25) = 2^-403.4`; bound `≤ 2^-389` unchanged)
     - [~] every other `T`-specific inequality checked at `2^25` (W2 audit by script: 66 review targets, live scalar checks pass; three legacy fuel tests stay at `2^26`, no consumers; not yet rerun by the lead)
+    - [ ] `RetryBudget` proof route repaired for `2^25` (restate the helper with a threshold at or below 131,072, or factor as 262,144 × 128; one file)
     - [ ] the ~70 modules and the sign image changed
 - [ ] 2.2.5 Group 3: the comparison of observed wins with kept wins
   Route adopted 22 Dec (W2, `Uniform2753R1Checklist.md` `49e0838a3`): a sampled comparison
