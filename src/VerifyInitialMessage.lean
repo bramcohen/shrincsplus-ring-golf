@@ -51,7 +51,8 @@ theorem initialState_verify_getByte_message (submission : Submission)
   have hrp := range_of_disjoint (a := submission.layout.message + j) ham hap (by omega)
     (by omega) (by omega) hmp
   have hal' : (BitVec.ofNat 64 submission.layout.message).toNat % 8 = 0 := by
-    rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega)]; exact ham
+    rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (show submission.layout.message < 2 ^ 64 by omega)]
+    exact ham
   have hb' : (BitVec.ofNat 64 submission.layout.message).toNat + (bytes message).length + 8
       < 2 ^ 64 := by
     rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega), hlm]; omega
