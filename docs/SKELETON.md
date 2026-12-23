@@ -179,6 +179,23 @@ First phase-one finding (W2, to be sized): `Uniform2753TopScan.root_paid` gives
 in the final inequality is pending. The
 signer-fuel lemma is filed as R14a and upper-chain item 34 (`c6dd232c8`).
 
+Phase-one candidate A (W2, from a full retry replay; not yet filed, gates being
+checked): move one unit of digit sum from HT0 to HT3, sums 435 / 396 / 434 / 398, with
+the same moduli, caps and ring-layer statements.
+
+| limit | adopted | candidate A |
+|---|---|---|
+| wire spare | 0.0065 bits | 0.0138 bits (as reported: "+0.013829") |
+| sign compression reserve | 627 | 284 |
+| keygen compression reserve | 233 | 233 |
+| verify hash calls | not restated | 2,258, at the cap |
+| key-mass exponents (strong / usable), using the checked stage bounds as denominators | 25.88 / 164.79 | 26.52 / 168.03 |
+
+So 343 calls of signing reserve buy 0.64 and 3.24 bits on the two key-mass bounds; no
+gain on `c`, the prices or the top term. All seven existing `(d, k)` pairs still hold.
+Separately, taking `root_paid` unrounded gives the top term 132.51 bits where 132 is
+charged, free.
+
 The price check itself (`Uniform2753LimitPrice.md`, `uniform2753_limit_price.py`, private
 `bramcohen/w2-reduction` `95a937305`) is a paper work model, no image or Lean claim. **Not
 reproduced by the lead:** the script reads Lean sources across the private tree and did
