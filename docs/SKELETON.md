@@ -175,7 +175,21 @@ iid quantity, and do not contradict it (W2, citing private `golf/ROADMAP.md:293`
 `golf/LEADER_REPLAY.md:10-20`). This is the outline of the "like the leader but better"
 statement for `Cov2Hyp`: the same negative-association argument, with our weights.
 
-Structural alternatives for the mean: W2 still working.
+**Catch 1 is already handled on main (W2, read from `dd389224`).** For `Q` between 2^125
+and 2^127 our chain has its own early-hit tail: `allQueries → tightCovered` picks
+`L = 2^40` and a window; the range crosses four windows with caps of 2.3e10 to 7.2e10;
+`RootEarlyFM.FactorialCount.gen` gives `E[(1+v)^K] ≤ (1 + 2^-91·v)^Q`, and the tail bound
+pays `2^-367` plus twice the cap times the raw key mean. That is a first-moment union and
+needs no second moment at large `Q`. For small `Q` (≤ 380,688) main uses `markShort`
+with `L = Q`. Also, a literal replacement by the leader's `Q·B` would lose saturation:
+our `cost(x, Q) = floorQ·Q + 1 − (1 − (x − floorQ))^Q` is tighter than `Q·x`.
+
+**Where item 0 stands.** The early-hit side is already ours and already better than the
+leader's (wider range, saturation kept), so the leader's theorem is not to be swapped
+in. The second-moment bound above is available if an excess form is ever wanted. What
+is left of "why are the proofs huge" is one thing: the mean coverage `μ`, computed from
+tables. Asked of W2: a closed form per tier for expected share as a function of count.
+
 
 **Derisking item 0 (Bram, 23 December: comparison first).** Assigned to W2, paper only:
 does our scheme fit their `P`; what `B` and `m₂` are needed and are they plausible given
