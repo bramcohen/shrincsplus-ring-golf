@@ -5,6 +5,7 @@ charge, plus `c.Sound`, from `ExecCost.sound_hash`. -/
 
 namespace ShrincsGolfCandidate.S2795.Machine.Base
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.S2795.Scheme (hQuery)
 
 theorem SimRun.of_hash_sound {image : Image} {s : MachineState} {q : Query}
     (hf : fetch image s = some (.base .ECALL)) (ht0 : s.getReg .x5 = 0#64)
