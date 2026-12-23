@@ -913,6 +913,19 @@ equation only on the support where `measured` needs cover; off support, `valid` 
 `compare` are vacuous. This narrows `B` to supported decompositions at no probabilistic
 cost.
 
+*Extraction, progress by case (W2; math stage, source-level argument, not built).*
+- **`OutsideOK` fails: localizes.** On support the frame decodes (`OuterLift.decoded`),
+  the selected network is fixed to the applied table (`MeterDispatch.uniform`), coupled
+  panels are identified for every tape (`Coupled.preserved`, `assignment_same`), and the
+  tape drops out of the signatures (`ServicePrefix.issued`). So a failure is a real
+  prefix event of the winning table's own trace (`ServiceReplay.play_next`).
+- **`Valid` fails: no slot.** It is a global invariant (the low condition is over all
+  messages), so it has to be proved outright for the service, not charged.
+- **`Certified` holds: the hard case.** `BottomDriverAuthentic.Produced` gives some
+  recognition time, possibly later than the read; that is not a causal prefix witness.
+  Needed: either that final monotone disclosure suffices for the descent, or a stronger
+  timing lemma. **Open.**
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
