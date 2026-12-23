@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 35 of 234 leaf items checked; 71 more partly there.**
+**Count, 23 December: 36 of 236 leaf items checked; 72 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -324,7 +324,9 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [ ] lower-ring `takeLast` (new row, found by Dan): a chain word is copied to a slot when its serial equals `want` or `guard`. In signing this is the release mechanism; prove the two targets depend on the ticket digits alone and the copy reaches only the primitive sends. In key generation (targets 0 and 1 at row 45) the selection is untraced
       - [~] which targets occur (Dan, 23 Dec): the bank model copies nothing out (its serials are never 0 or 1); on the machine side exactly one cell per row is copied as sibling and one row-45 cell as guard. Open: no statement found about who later reads those slots; timing for the logical plan not determined; two plan constructions and the opening instance not read
       - [x] who reads the copied cells (Dan, fourth round): the 46 sibling cells are the first 46 chain fields of the signature and the row-45 guard cell is its guard field, so they are released outputs named by location and ticket alone; the one opening instance uses the bases only as quarter operands
-      - [ ] the same lower-row files are reused unchanged by the 2,753 service (Dan read the 2,754 image's files); the site-0 leftovers of the message-independent rows are never rendered
+      - [x] 2,753 reuse (Dan, fifth round): the lower-row computation is reused unchanged; the emission is not. In the 2,753 service the guard and the siblings of rows 2 to 45 are response fields, and the slots of rows 0 and 1 carry the token (`CSGroupNewAfterGiven:72-123`, `CSGroupNewAfterReady:259-282`); want and row-45 guard are the serials named by the ticket. `lowerRows` is a model reference, not a machine run, so it leaves nothing in memory (his earlier statement struck)
+      - [ ] the bases trace redone for the 2,753 service (the 2,754 opening instance is not used there)
+      - [~] range bounds the machine theorems assume: leaf below 412 discharged at signing and keygen; below 1,024 discharged for the loop index, caller of the signing-leaf form not traced; below 4,096 is the specification bound; nonce below 128 not found as a discharge
     - [ ] salt answer: write the statement that the public transcript before the first sign on a message is independent of that message's start (the retry term needs it; no note states it)
     - [ ] public-key root: add the row for the about 2.32 bits the key carries about the top pair (already accounted in the root rate by the factor 5)
     - [ ] header word 0: "site" means the low 40 bits; the decoder masks before computing the site; disjointness for any mask bits; the hidden-input flag compares the full 129-bit node
