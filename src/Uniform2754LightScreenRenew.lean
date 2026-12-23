@@ -26,7 +26,7 @@ variable (a : Player) (Q : Nat) (loss : Pay D) (pos : ∀ z v y, 0 ≤ loss z v 
 
 include pos in
 /-- UNTESTED. The average over the new starts of the stake at the refreshed key is at most one. -/
-theorem refreshed_stake_le_one (ok : Contains D) (x : Snapshot D) (s : Side) :
+theorem refreshed_stake_le_one (ok : Salted.Contains D) (x : Snapshot D) (s : Side) :
     expectedValue (startTable Message)
       (fun r => stake sites roots cb dec a Q loss (Salted.refreshed ok x r,s)) ≤ 1 := by
   calc _ ≤ expectedValue (startTable Message) (fun _ => (1 : ℝ≥0∞)) :=
@@ -35,7 +35,7 @@ theorem refreshed_stake_le_one (ok : Contains D) (x : Snapshot D) (s : Side) :
 
 include pos in
 /-- UNTESTED. The aggregate bound with the stake at the refreshed key, under a stable decoder. -/
-theorem actual_le_refreshed_stake (ok : Contains D) (complete : Extends D)
+theorem actual_le_refreshed_stake (ok : Salted.Contains D) (complete : Extends D)
     (hdec : ∀ x r, dec (Salted.refreshed ok x r).1 = dec x.1) :
     let p := search (factory sites roots cb)
     expectedValue (extended sites roots cb (sideDraw dec a))
