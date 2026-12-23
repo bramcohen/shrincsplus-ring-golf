@@ -274,9 +274,22 @@ the 2,754 and 2,755 digests. The whole ledger scales, not just the pool slice:
   price tables, the whole signing certificate, and about a dozen literal constants
   (`Margin`, `Budget`, `Ledger`, `HeaderLedger.gain`, `Signing`).
 
-That mechanism moves `K`. Candidate B moves `Q2` (16,773), which appears in the copies
-count and the acceptance literal; whether the same three scaling theorems cover it is not
-checked.
+**Candidate B is a pure ratio change, and is adopted in principle (W2's reading of
+`DrawExactDraw.countLive:23-38`; lead's ruling).** `countLive` fixes place, label, route
+and ranks and sums over `z : Fin 98791` and `j : Fin 16773`, with exactly one matching
+`z` per `j`. Restricting to `j < u` multiplies it by `u/16773` for every test and mask,
+so the conditional law of an accepted ticket is identical and `copies = 151·u`. The whole
+direct ledger scales, except the fixed `pad` and header. Exact gain at `u = 16699`:
+**90.92 unscaled μG** for 619 of the 627 calls of signing reserve; `u = 16698` fails the
+signing moment. Frequency needs only `u ≥ 14006`.
+
+Why adopt: it is the one place phase one found a constraint not yet at the wire that
+buys the binding currency; the scaling mechanism already exists on main; and the signing
+certificate and the literal constants must be redone for 2,753 in any case. Working
+value: `u` is fixed last, once the signing work model includes the skip predicate and
+any other unpriced instructions, at the smallest value the moment then allows (16,699 on
+today's model; 16,713 would keep 125 calls for about 73 μG). Price room on today's
+model: 584.63 + 90.92 = about 675.5 μG, conditional as before.
 
 Cycles do not convert to wire bits: the best found is 0.00003 bits. The only wire trade
 is HT3's fourth modulus 56 → 57, +0.0255 bits for 32 sign and 32 keygen reserve.
