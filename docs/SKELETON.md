@@ -376,6 +376,18 @@ on each history", and not every raw final step fits `c`:
 It relies on typed disjointness, single-target uniqueness and the plant-release
 invariants of `GameBind`, and needs a fixed row before averaging public tapes.
 
+**Item 2 at 2,753 (W2, same day, paper).** For the frozen preferred profile the
+per-query charge `c` can stay unchanged at the level of local arithmetic:
+`Uniform2753Gate` uses the same `KH` and low 144 bits; the single-call leaves of HT0 and
+HT3 use `131·2^120`, giving the `(0, M)` row plus a separate second-order exception for
+two hidden endpoints; HT1 and HT2 keep the paired 119-bit low leaves. The new matching
+moduli affect search, exceptional events and tails, not the per-query `c`. To be
+established afresh for the new trees: at least two independent hidden inputs for each
+single leaf until jointly disclosed; typed site uniqueness with the new widths, cuts and
+nonces; reduced-target uniqueness under the new examined lists; the actual root map and
+stages, coefficient group sizes and masking laws; and `a ≤ f`, `a + b ≤ c` row by row.
+A change of radix, multiplicity, output bits or release count can move `c`.
+
 Item 4, parameter check (run 23 December, `uniform2753_check.py uniform2753_input.json`):
 the integer product has positive spare bits for the listed moduli (for example 0.0072 at
 120/68/90/72) and goes negative one step lower (−0.0048 at 119), as `Leader2754.md`
