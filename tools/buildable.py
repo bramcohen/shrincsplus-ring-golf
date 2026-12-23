@@ -59,13 +59,14 @@ def build_graph(mods: list[str], excl: set[str]) -> tuple[dict[str, list[str]], 
         tables: set[str] = set()
         missing = False
         for imp in raw_deps.get(m, ()):
-            if imp in excl:
-                tables.add(imp)
-            elif imp in mod_set:
+            # A locally regenerated table takes precedence over the exclusion list.
+            if imp in mod_set:
                 sub_t, sub_m = dfs(imp, stack)
                 tables.update(sub_t)
                 if sub_m:
                     missing = True
+            elif imp in excl:
+                tables.add(imp)
             elif not _is_external(imp):
                 missing = True
         stack.remove(m)
