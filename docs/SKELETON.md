@@ -1161,6 +1161,11 @@ than we had before."
   unscaled six-price units the room is quoted in, divide by `151/138`: **about +60.65
   μG**, conversion being confirmed. So the room would go from 248.42 to about 309.1
   (399.9 with the narrowed index range), not the 314.8 first noted.
+  **Confirmed (W2):** `ChainDetailedLedger.combined` charges `151/138·(lo + hi)`, so a
+  cap increment of 66.36 is +60.646887 unscaled; the pool cap becomes 6,298.486615 and
+  the balance **309.07 μG** (308.07 on the batched upper targets with the public deep
+  figure). The mean stays under 40,000 and `FinalReserve.unscaled` under 22,400. The
+  narrowed index range needs its own ratio and cutoff replay before the two are added.
 
 ## Status by stage
 
