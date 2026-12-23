@@ -25,8 +25,8 @@ theorem usedAt_eq_plan {A : Type} {d : Plan A} {top : A → MachineState → Pro
     unfold Submission.run
     simp only [_root_.Alias29.Contest.calls_bind,_root_.Alias29.Contest.calls_pure,Nat.add_zero]
     exact (ExecSim.hashCalls_eq (Startup.execute (valid sk m) L) h)
-  show _root_.Alias29.Contest.calls h (_root_.Alias29.Contest.machinePrograms candidate .sign (sk,m)) = _
-  simp only [_root_.Alias29.Contest.machinePrograms,_root_.Alias29.Contest.calls_map]
+  simp only [Short2755.Primary.RootGame.Alias29.External.Projection.usedAt,
+    _root_.Alias29.Contest.machinePrograms,_root_.Alias29.Contest.calls_map]
   exact run
 
 /-- UNTESTED. The calls of the plan root are charged to the signer. -/
