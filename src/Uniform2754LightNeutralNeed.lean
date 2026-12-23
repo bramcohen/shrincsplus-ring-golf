@@ -27,9 +27,20 @@ theorem neutral_need (q : ℕ) (p : Menu) (neutral : ∀ g, ∀ j < 4, p g j = S
     simp only [need, den, num, groupPrice]
     simp only [← Nat.lt_succ_iff, Nat.div_lt_iff_lt_mul (by positivity : 0 < 4000*a),
       Nat.div_lt_iff_lt_mul (by decide : 0 < 4000)]
-    rw [Nat.succ_mul, ← Nat.mul_assoc n 4000 a]
-    have cancel : L h w * 2^20 * a ≤ n * 4000 * a ↔ L h w * 2^20 ≤ n * 4000 :=
-      Nat.mul_le_mul_right_iff pos
+    have key : ∀ X M : ℕ, X*a + 4000*a - 1 < M*a ↔ X + 3999 < M := by
+      intro X M
+      constructor
+      · intro H
+        by_contra Hn
+        have := Nat.mul_le_mul_right a (show M ≤ X+3999 by omega)
+        rw [Nat.add_mul] at this
+        omega
+      · intro H
+        have := Nat.mul_le_mul_right a (show X+4000 ≤ M by omega)
+        rw [Nat.add_mul] at this
+        omega
+    have e : n.succ*(3999*a+a) = (n.succ*4000)*a := by ring
+    have k := key (L h w*2^20) (n.succ*4000)
     omega
   exact le_antisymm ((cmp _).mpr le_rfl) ((cmp _).mp le_rfl)
 
