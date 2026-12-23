@@ -9,7 +9,10 @@ noncomputable section
 /-- UNTESTED. One step at rational weights, for j below 26. -/
 theorem shortChance_qstep (n j : ℕ) (hj : j < 26) (a b : ℚ) (ha : 1/120000 ≤ a) (hb : b - a ≤ b/65536) :
     ((1 - b : ℚ) : ℝ) * shortChance n j + ((b - a : ℚ) : ℝ) * shortChance n (j + 1) ≤ shortChance (n + 1) j := by
-  have ha' : (1/120000 : ℝ) ≤ (a : ℝ) := by exact_mod_cast ha
+  have ha' : (1/120000 : ℝ) ≤ (a : ℝ) := by
+    have h0 := (Rat.cast_le (K := ℝ)).mpr ha
+    push_cast at h0
+    exact h0
   have hb' : (b : ℝ) - a ≤ b/65536 := by exact_mod_cast hb
   apply shortChance_mix n j hj
   · push_cast
