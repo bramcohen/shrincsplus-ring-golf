@@ -12,7 +12,6 @@ open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open Wide.History2754.Draws Signed
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2600000
 set_option maxRecDepth 20000
 
 namespace MenuDP.BatchMenu.Scalar.Direct.General
@@ -48,23 +47,37 @@ def back28 (shift : Bool) (L B q l : ℕ) (m : Mask) (big : Bool) (n : ℕ) :=
 theorem back28_eq (shift : Bool) (L B q l : ℕ) (m : Mask) (big : Bool) (n : ℕ) :
     (if shift then ShiftWords.back L q l m big else BatchMenu.back L q l m big) n B =
       back28 shift L B q l m big n := by
-  unfold ShiftWords.back BatchMenu.back back28
-  dsimp only
-  cases e : Wide.History2754.firstLoss (fun i => i ∈ m) [0,1,2,3] with
-  | none =>
-    cases shift
-    · exact rearStack_eq false L B q q big (menuSlots (fun i => i ∈ m)) n
-    · exact rearStack_eq true L B q q big (menuSlots (fun i => i ∈ m)) n
-  | some i =>
-    by_cases h : 2 ≤ i.val ∧ (∀ j,j ∈ m → j=i)
-    · simp only [if_pos h]
-      cases shift
-      · exact rearStack_eq false L B q l big [i] n
-      · exact rearStack_eq true L B q l big [i] n
-    · simp only [if_neg h]
-      cases shift
-      · exact rearStack_eq false L B q q big (menuSlots (fun i => i ∈ m)) n
-      · exact rearStack_eq true L B q q big (menuSlots (fun i => i ∈ m)) n
+  -- Reduce the mode `if`s with `simp only` first. Left in place, `exact` up to defeq makes the
+  -- unifier unfold `wordLayer`/`later` (lazy delta prefers them over `ite`) and exhausts memory.
+  have r : ∀ l' slots, wordLayer ceilingDepth (fun i => floorDue q (Ordinary2754.cap q) i l')
+      (program q 0).late (program q 0).fuel8 (if shift then later4 q big else later q big)
+      (if shift then ShiftWords.latePass L q big else latePass L q big) one slots n B =
+      rearStack shift L B q l' big slots n := fun l' slots => rearStack_eq shift L B q l' big slots n
+  cases shift
+  · simp only [Bool.false_eq_true, ↓reduceIte] at r ⊢
+    unfold BatchMenu.back back28
+    dsimp only
+    cases e : Wide.History2754.firstLoss (fun i => i ∈ m) [0,1,2,3] with
+    | none => exact r q _
+    | some i =>
+      by_cases h : 2 ≤ i.val ∧ (∀ j,j ∈ m → j=i)
+      · simp only [if_pos h]
+        rw [← r l [i]]
+        simp only [wordLayer]
+      · simp only [if_neg h]
+        exact r q _
+  · simp only [↓reduceIte] at r ⊢
+    unfold ShiftWords.back back28
+    dsimp only
+    cases e : Wide.History2754.firstLoss (fun i => i ∈ m) [0,1,2,3] with
+    | none => exact r q _
+    | some i =>
+      by_cases h : 2 ≤ i.val ∧ (∀ j,j ∈ m → j=i)
+      · simp only [if_pos h]
+        rw [← r l [i]]
+        simp only [wordLayer]
+      · simp only [if_neg h]
+        exact r q _
 
 #print axioms back28_eq
 end MenuDP.BatchMenu.Scalar.Direct.General
