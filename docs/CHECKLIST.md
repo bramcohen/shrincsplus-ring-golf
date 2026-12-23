@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 34 of 233 leaf items checked; 70 more partly there.**
+**Count, 23 December: 35 of 234 leaf items checked; 71 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -290,7 +290,8 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [x] kernel rate measured: 556 to 2,745 transitions per second, one block at least 1.4 hours; direct checking is out at this rate
     - [ ] slack per cell and degree on the top 50 rows
     - [ ] a faster kernel encoding, second benchmark
-    - [ ] route decision for the supplier
+    - [~] route decision for the supplier (local Fable agent): no supplier avoids the census; first experiment is an LP-fitted dual with two geometric components per state on one row (kill above 1.8, proceed at or below 1.5), running
+    - [x] what the archived moments were (Amine, from source): a long-double model of the mass from generators whose sources and inputs are not in the repository; `CensusMass` for those tables is a hypothesis everywhere on `main` and was never proved (the one pilot at j = 0 was withdrawn). So the booked deep price 1,012.98 never rested on a proved census bound. They sit 3.7 to 5.6 times below the exact fold; whether they nonetheless bound the true census is unknown, since the fold is itself only an upper bound
     - [ ] `other`: exact fold and supplier on its heaviest rows
     - [ ] a kernel-checkable supplier tight enough to fit (tighter pre-reset construction, or the exact fold checked block by block)
     - [~] the wiring theorem: `censusMass_of_dpMass` written (Amine, public branch), building
