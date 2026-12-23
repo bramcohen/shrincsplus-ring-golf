@@ -7,7 +7,7 @@ namespace ShrincsGolf
 open OracleComp
 
 theorem Submission.honest_verify_charge_of_reached (submission : Submission) (hash : Hash)
-    (secretKey : SecretKey) (message : Message) (pk : PublicKey) (signature : Signature)
+    (secretKey : SecretKey) (message : Message) (pk : PublicKey) (signature : Bytes submission.sizes.signature)
     (hk : (evalWithAnswerFn hash (submission.run .keygen secretKey)).output = some pk)
     (hs : (evalWithAnswerFn hash (submission.run .sign (secretKey, message))).output =
       some signature) :
