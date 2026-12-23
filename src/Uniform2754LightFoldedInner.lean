@@ -1,5 +1,6 @@
 import Uniform2754LightThreeInner
 import Uniform2754LightSparseFold
+import Uniform2754LightWindowTile
 
 /-! UNTESTED. The load-three inner row check with the division-free sparse pass. `foldedInnerRow` is
 `threeInnerRow` with `foldedSparse` in place of `sparsePass`; `foldedInnerRow_eq` shows they are equal, and
