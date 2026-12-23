@@ -29,11 +29,11 @@ moves a cell.
 | P4 `late` | first moment, weighted closed form | replay agrees, 1,144.000 | written | closed on a branch, compiling |
 | P5 `retained` | first moment, warm and terminal | replay agrees, 951.624 / 117.579; a branch pins 958.920 | written | branch, compiling |
 | P6 `deep` | ordered accounts | **open**: no single assignment satisfies all eleven premises; two fail as booked; floating forecast after rebooking about +1 μG | conditional; premises must be restated after rebooking | conditional on a branch |
-| R1 `includes` | queries of the images lie in the declared set | none | none | none |
+| R1 `includes` | queries of the images lie in the declared set | none | lemma 1, written | private closure lemmas only |
 | R2 `setup`, `prior` | sampling matches the original | none | `prior` follows from R1 | `factory`, `extPrior` on main |
 | R3 `other`, `bound` | outside queries paid by a one-time allowance | arithmetic only (`Stopped.budget`) | none | the arithmetic |
 | R4 `laws` | tail laws on tree positions; redone for 2,753 | none | none | none |
-| R5 `traces` | replace per-key `Charged` by an averaged fixed-row bound: actual → raw game → chance given the released plant → charge at a row chosen before averaging | none | written by W2 in four steps with `gap = 2^-40·q/2^127`, `exceptional = 0`; unreviewed; rests on the plant, descent and compiler, which are paper only | lemmas on Amine's branch, uncompiled |
+| R5 `traces` | replace per-key `Charged` by an averaged fixed-row bound: actual → raw game → chance given the released plant → charge at a row chosen before averaging | none | lemmas 7, 9, 10, 13, 15, 18–26 of the thirty; unreviewed; rests on the plant, descent and compiler, which are paper only | lemmas on Amine's branch, uncompiled |
 | R6 `rest`, `small` | typed per-query charge: every query type pays `(a, b)` with `a + b ≤ c`; second-order terms into `lossCap` | accounting read: no slack outside `c`; the table's rows are exact rationals | written in private `Alias29Game{Bind,Fixed,Transport}.md` (W2's summary); unreviewed | `Alt131.charges`, `Alt131.guard` only |
 | I1–I5 images | whole-run theorems per image | keygen bound 491,162 above budget 395,263; verify unmeasured | keygen written; sign reduces to one routine (`pack_sig`, `PackOk`) in the private tree; verify: 2 of 30 sections proved, about 377 of 1,843 words | keygen on main |
 | A admission | direct | n/a | n/a | proved for 2,755 |
@@ -600,6 +600,54 @@ Block-matrix test, size only (W2, not run): 78 load × width cases; the existing
 is about 11 million combinations per word per case per continuation state before
 sparsity. No defensible runtime estimate until the repair, ordered and guard continuation
 state is specified.
+
+#### The reduction as thirty numbered lemmas (math-stage deliverable)
+
+W2, 23 December: `Alias29ReductionChain.md`, private branch `bramcohen/w2-reduction`,
+commit `f32065e82`, beside the `Alias29Game*.md` notes it draws on. Source review only;
+no builds; unreviewed. It proves the counted inequality
+`Pr(W) ≤ 2^-132 + (Q−2)·2^-127 ≤ Q·2^-127` conditionally on the ledger and on the
+physical obligations, with the per-key `Screen.traces` replaced by an averaged
+fixed-row bound. Status is W2's own marking; "redo" means the lemma text says some part
+must be redone or rechecked for 2,753.
+
+| # | field | lemma | status | for 2,753 |
+|---|---|---|---|---|
+| 1 | R1 | finite domain | written | redo |
+| 2 | R2 | eager law | Lean | reuse |
+| 3 | R2 | top schedule | Lean | redo |
+| 4 | R3 | miss | written | redo |
+| 5 | R3 | partition | new | reuse |
+| 6 | R4 | seven joint laws | Lean | redo |
+| 7 | R1/R5 | plant placement and release | written | redo |
+| 8 | R4 | identify the actual masks | written | redo |
+| 9 | R5 | search uniqueness | written | redo |
+| 10 | R5 | signer release dependence | written | redo |
+| 11 | R5/R6 | field release | written / new | **open** |
+| 12 | R6 | raw packet variant | new | redo |
+| 13 | R5 | oracle separation | written | redo |
+| 14 | R6 | first touch | written | redo |
+| 15 | R5 | compile the whole trace | written | redo |
+| 16 | R6 | ordinary slot bounds (the typed table) | written | redo |
+| 17 | R6 | multi-call outputs | written | redo |
+| 18 | R5 | first discrepancy | written | redo |
+| 19 | R5 | accepting verifier descent | written | redo |
+| 20 | R5 | average reward | new | reuse |
+| 21 | R5 | terminal replay | written | reuse |
+| 22 | R5 | visible transport | Lean | reuse |
+| 23 | R6 | fixed-horizon induction | written | reuse |
+| 24 | R5 | mixed row comparison | written | reuse |
+| 25 | R5 | price the mixture | written | reuse |
+| 26 | R5 | strong proof interface | new | reuse |
+| 27 | R4/R5 | blend | Lean | redo |
+| 28 | R5 | projected interface, optional | new | redo |
+| 29 | R6 | close the average | new | redo |
+| 30 | R | conclusion | written | redo |
+
+Counts: 30 lemmas; 5 proved in Lean, 18 written in earlier notes, 6 new today, 1 mixed.
+9 reusable as they stand; 21 carry something to recheck for 2,753; lemma 11 is open
+there (the largest-digit count). Lemma 28 is optional: the direct raw route (lemma 30)
+needs no reverse transfer, which removes the three new fibre statements Amine listed.
 
 #### Where the upper trees are (reader's trace, 23 December; statements read, nothing built)
 
