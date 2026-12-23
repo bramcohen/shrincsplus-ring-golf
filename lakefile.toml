@@ -2015,6 +2015,7 @@ globs = [
   "KeygenInitialData",
   "KeygenInitialKey",
   "KeygenRunOutput",
+  "KeygenRunResult",
   "KnotOrder",
   "LabelLift",
   "LaneKey",
