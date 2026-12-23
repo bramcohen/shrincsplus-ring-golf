@@ -39,9 +39,7 @@ from pathlib import Path
 import argparse, csv, heapq, json, statistics, sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build import ROOT, header_imports, all_modules, excluded_tables, src_path  # noqa: E402
-
-EXTERNAL_ROOTS = ('Init', 'Lean', 'Std', 'Mathlib', 'VCVio', 'RiscvZkvm')
+from build import ROOT, EXTERNAL_ROOTS, header_imports, all_modules, excluded_tables, src_path  # noqa: E402
 
 
 def read_graph(mods):

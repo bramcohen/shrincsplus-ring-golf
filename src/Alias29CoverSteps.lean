@@ -1,12 +1,9 @@
 import Alias29CoverSplitRole
+import Alias29CoverTiles
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Cover
 open Contacts _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 1700000
 set_option maxRecDepth 14000
-abbrev Tile := ℕ × ℤ
-def tile (h : ℕ) (r : ℤ) (i : ℕ) : Tile :=
-  let d := size (h-i-1)
-  (i,(r+d)/(2*d))
 theorem tileForced {h i : ℕ} {r x : ℤ} (a : L h i x ≤ r) (b : r < R h i x) :
     (i,x) = tile h r i := by
   let d := size (h-i-1)
@@ -23,10 +20,6 @@ theorem tileForced {h i : ℕ} {r x : ℤ} (a : L h i x ≤ r) (b : r < R h i x)
       rw [Int.add_mul,Int.one_mul];omega)
     omega
   · exact (Int.le_ediv_iff_mul_le p).mpr (by omega)
-def legal (h : ℕ) (l r : ℤ) (i : ℕ) : Prop :=
-  let x := (tile h r i).2
-  l < L h i x ∧ L h i x ≤ r ∧ r < R h i x
-instance (h : ℕ) (l r : ℤ) (i : ℕ) : Decidable (legal h l r i) := by unfold legal;dsimp;infer_instance
 def routes (h cap : ℕ) : ℕ → ℤ → ℤ → List (List Tile)
   | 0,_,r => if r=size h then [[]] else []
   | n+1,l,r => (List.range cap).flatMap fun i =>

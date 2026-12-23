@@ -16,7 +16,7 @@ The import closure of the 55 roots has 12,195 modules. 2,081 of them (505.71 MiB
 | [Uniform2754PairedHighQ](#uniform2754pairedhighq) | 38 | 18.27 | unknown |
 | [Uniform2754RimArithmeticFusionEarly](#uniform2754rimarithmeticfusionearly) | 37 | 14.61 | unknown |
 | [Uniform2754ChainCompactStore](#uniform2754chaincompactstore) | 10 | 10.90 | unknown |
-| [Uniform2754ChainLateProofH](#uniform2754chainlateproofh) | 10 | 9.97 | unknown |
+| [Uniform2754ChainLateProofH](#uniform2754chainlateproofh) | 7 | 2.10 | unknown |
 | [Uniform2754CarrierSlackTable](#uniform2754carrierslacktable) | 1 | 4.91 | `Uniform2754CarrierSlackTable.py` |
 | [Uniform2754RimArithmeticFusionDepotEarly](#uniform2754rimarithmeticfusiondepotearly) | 1 | 3.68 | unknown |
 | [Alias29EndBundle](#alias29endbundle) | 49 | 3.05 | unknown |
@@ -1070,9 +1070,6 @@ The import closure of the 55 roots has 12,195 modules. 2,081 of them (505.71 MiB
 
 | Module | Bytes | Generator |
 |---|---:|---|
-| Uniform2754ChainLateProofH10 | 2,045 | unknown |
-| Uniform2754ChainLateProofH10Data | 2,773,145 | unknown |
-| Uniform2754ChainLateProofH11Data | 5,470,872 | unknown |
 | Uniform2754ChainLateProofH3 | 2,203 | unknown |
 | Uniform2754ChainLateProofH4 | 6,098 | unknown |
 | Uniform2754ChainLateProofH5 | 21,142 | unknown |
