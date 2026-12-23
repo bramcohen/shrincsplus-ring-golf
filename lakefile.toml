@@ -1985,6 +1985,7 @@ globs = [
   "ImageShortValid",
   "Increment",
   "InitialStateStackPointer",
+  "InitialStateZero",
   "InputWritesMemFrame",
   "InstructionCyclesPositive",
   "Integrated",
