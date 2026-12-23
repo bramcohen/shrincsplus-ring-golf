@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 43 of 249 leaf items checked; 75 more partly there.**
+**Count, 23 December: 43 of 251 leaf items checked; 76 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -187,6 +187,8 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [ ] signer scan length `T = 2^25` used consistently
     - [x] site map (Amine, 23 Dec; classified by line text and spot-checked, not read line by line): 228 lines in 104 files mention the bound. 122 lines in 63 files are retry fuel, counter or nonce offset and change with T; 19 lines in 7 files are the machine counter and cap and regenerate with the image; 20 lines in 10 files are cycle and block budgets containing T; 59 lines in 29 files are serial field layout and stay; 8 are data or other
     - [ ] the image change: one immediate in the sign program (ruled 23 Dec: the image changes; the long copy is a proof device only)
+    - [~] retry and scan lemmas at fuel `2^25` (Amine, on his long-lived branch past the frozen merge point, untested): the short-chance family, the ordinary failure bound with no extra rate assumption, batch failure, and fuel-generic scan and all-rows lemmas. Builds with the follow-up merge
+    - [ ] proof side: `RootFundWindow` and its seven helper files take `T = 2^26` as arguments to T-generic lemmas; they need T- and fuel-parameterized copies, no new mathematics (Amine's reading)
     - [x] retry certificate survives at `2^25` (`R^(2^25) = 2^-403.4`; bound `≤ 2^-389` unchanged)
     - [~] every other `T`-specific inequality checked at `2^25` (W2 audit by script: 66 review targets, live scalar checks pass; three legacy fuel tests stay at `2^26`, no consumers; not yet rerun by the lead)
     - [x] `RetryBudget` proof route repaired for `2^25`: `perRequest25` in `RetryBudget25` (Amine), on `main` at `17b9b0cfa`, 23 Dec; sound build, 149 modules, 0 failures
