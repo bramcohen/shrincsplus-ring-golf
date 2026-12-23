@@ -16,9 +16,9 @@ namespace BankLoad
 
 theorem warmPair_past (t : Fin 28) (h7 : 7 ≤ t.val) (h18 : t.val ≤ 18) (i : Fin 3) :
     warmPair i (t.val+1) = settingsAt t i t := by
-  obtain ⟨v, hv⟩ := t
-  simp only at h7 h18 ⊢
-  interval_cases v <;> fin_cases i <;> decide +kernel
+  have key : ∀ t : Fin 28, ∀ i : Fin 3, 7 ≤ t.val → t.val ≤ 18 →
+      warmPair i (t.val+1) = settingsAt t i t := by decide +kernel
+  exact key t i h7 h18
 
 theorem warmCuts_eq_pair (t : Fin 28) (h7 : 7 ≤ t.val) (h18 : t.val ≤ 18) (i : Fin 3) :
     warmCuts t i t = warmPair i (t.val+1) := by
