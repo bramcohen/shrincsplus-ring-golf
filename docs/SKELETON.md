@@ -700,6 +700,29 @@ where the physical content of the paper reduction has to land. Not yet read: the
 definitions of `Fresh.Environment`, `Fresh.Kept.Environment` and `retainedRecords`.
 `forestBound` is a separate route that does not go through `underAverage`.
 
+**The environment, read (Amine, same day).** `Fresh.Environment` and
+`Fresh.Kept.Environment` have the same fields: two pieces of data (a nonnegative payout
+weight `g`; an extra fee slack `other`) and six propositions (`g ≥ 0`; `0 ≤ b`; the
+coin-averaged amount is covered by the `g` average up to `raw`; `g ≤` the real win
+indicator of the record; the average of `other` is at most `b`; the record fee is at
+most the direct debit plus `other`). `retainedRecords` is a definition with no proof
+content. Main already proves most of it: `Fresh.Kept.ready` builds the environment with
+`b = 0`, `other = 0` and proves three propositions; `Fresh.Kept.measured` proves two
+more; `Fresh.Kept.supply` builds the record from an `Execution`.
+
+**So the unproved inputs for the `Comparison` side are exactly:**
+1. an `Execution` (secret key, oracle, keep, with `valid` and `compare`);
+2. three equations `hs`, `ho`, `hk` tying the record to the secret key, the oracle and
+   the keep;
+3. `Slots.Receipts` (definition not yet located).
+
+`Kept.Evidence` (`FinalReceipts21:47`) packages these. No concrete `Slots`, `Execution`
+or `Evidence` instance was found on main. Final theorems by explicit premises:
+`fundedOccurrence21` (Kept) 13, with the whole environment as one premise;
+`fundedRun21` 17 and `fundedInstalled21` 20, which take `Evidence` in its place. **The
+Lean skeleton's security leaf should be rebased onto `fundedRun21`**, whose premises
+are the price data, `Evidence` per usable key, and the top step.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
