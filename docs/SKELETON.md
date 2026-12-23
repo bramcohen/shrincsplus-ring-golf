@@ -104,6 +104,24 @@ cap times the average over tickets of a hit indicator):
 So the prices are, up to those three points, an average of the leader's `Ycov`. With an
 iid tape, as `MaxFormHyp` and `Cov2Hyp` use, point (2) is not needed.
 
+Fit, part three (Amine, same day, reading only): at an iid tape it is the same quantity.
+`Stopped.charge` prices the whole tape (`cost (price u tape) q`), allowed because
+`covered` is monotone in the list, and `allQueries` (`Alias29ColumnShort.lean:85-92`)
+takes the ledger's grid averages and concludes that the key-average of that charge is at
+most `q/2^127`. So the six prices bound the tape-average of the `Ycov`-shaped sum, then
+the average over keys. They do not bound the posted bill or the stake. Two links not
+traced: the unit step between `odds · wt j` and `Load.unitCap k`, and that buckets built
+from an iid tape follow the law the uniform bucket average stands for.
+
+**What this means for the route (lead's reading, to be confirmed by W2).** Our chain is
+already the first-moment proof of the leader's `MaxFormHyp` shape: it bounds
+`E[max(c, Ycov)]` by `c + E[Ycov]` and computes `E[Ycov]` from tables (the accounting
+above: `c` 0.977 U plus coverage about 0.023 U per query). The two routes share
+everything except how `E[max(c, Ycov)]` is bounded. So the comparison question narrows
+to two things: (i) can `E[Ycov]` for the ring be bounded by a structural argument (block
+by block, or by domination) instead of tables; (ii) is the excess form
+`E[(Ycov − c)⁺]`, with a heavy/light split, enough smaller than `E[Ycov]` to be worth it.
+
 **Derisking item 0 (Bram, 23 December: comparison first).** Assigned to W2, paper only:
 does our scheme fit their `P`; what `B` and `m₂` are needed and are they plausible given
 the measured moments; is there a domination statement, per block or after a heavy/light
