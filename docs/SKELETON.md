@@ -744,6 +744,33 @@ items for the math stage, not failures).**
    double resampling witnesses and covers at every point. The paper's lemma 20 gives an
    unconditional probability, which does not imply either.
 
+**The join for the reduction side, filed (W2, `Uniform2753KeptJoin.md`, `b95d94b02`;
+source audit of `dd389224`; a mapping, not a proof of the missing instances).** Each of
+the thirty paper lemmas and R14a is mapped to the premise it has to discharge:
+
+| disposition | paper lemmas |
+|---|---|
+| already internal on main (no new work once data and evidence are supplied) | 22 visible transport, 23 fixed horizon, 24 mixed row, 26 schedule interface, 27 blend, 29 close average, 30 conclusion; 25 once the current `Fits` and `gain` are passed |
+| optional, omit | 28 projected interface (the old reverse projection does not give the forward inequality) |
+| outer run, prior and ideal | 1 domain, 2 eager, 4 miss (no second 2^-132), 5 partition, 12 raw packets (bias factor is already applied; do not multiply again), 20 average reward (must be refactored per key and pointwise) |
+| `Forest` and key laws | 6 seven laws (needs the four row families; seven probability bounds alone do not construct `Forest`), 8 actual masks |
+| `Execution.valid` and `compare` | 3 top schedule, 7 placement, 9 uniqueness, 10 signer, 14 first touch, 14a short prefix, 15 compiler, 19 verifier descent, 21 terminal replay |
+| `Receipts` (slots, prefix data, classified, covers) | 11 field release, 13 separation, 16 ordinary slots, 17 multi-call, 18 first discrepancy |
+
+What has to be built, in W2's four items: (1) the parameters and **a total family of
+executions for every key** (the final theorem quantifies over all keys; only `Evidence`
+is restricted to usable ones); (2) `valid` for each kept winning table and `compare` for
+every coupled pair of tables; (3) seed, data and keep with the three equalities, which
+can be made reflexive by defining the execution from the same records; (4) the receipts:
+a baseline law, slots, seven single or double charges per action, and pointwise coverage.
+
+Recurring warning in the map: several paper lemmas are stated as marginal or
+unconditional probabilities where the Lean interface needs pointwise statements or
+explicit resampling maps (11, 16, 18, 20). Those are restatements to do at the math
+stage. First concrete tests named by W2: that the intended service is compatible with
+`LocalMatches` and `clear`, and that a per-key baseline with predictable slots can be
+constructed.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
