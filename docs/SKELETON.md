@@ -102,7 +102,28 @@ budgets come out equal. What is exact: H is the window that binds our final ineq
 (`Moment.Headroom.valid`), with 0.1243 μG to spare there as relaxed, or 52.22 μG if
 `Alias29Moment.measured` is carried through unrelaxed; the other windows clear by 238
 to 18,284 μG. So the ledger caps (22,400 / 3,200 / 40,000) are fitted to the headroom at
-H, and the price room is room inside those caps. Tweaks
+H, and the price room is room inside those caps.
+
+**The exchange rate between ring-layer coverage charge and hypertree wire bits (W2,
+exact arithmetic at window H; `Uniform2753Windows.md`, `uniform2753_windows.py`,
+`88e93670d`; no claim that other radices satisfy the proof).** Holding the total at the
+leader's signed `B`:
+
+| node radix | floor, μG | excess the few-time signature may use, μG | wire bits saved against radix 135 |
+|---|---|---|---|
+| 135 (leader) | 948,148 | 51,747 | 0 |
+| 134 | 955,224 | 44,671 | 1.25 |
+| 133 | 962,406 | 37,489 | 2.52 |
+| 132 | 969,697 | 30,198 | 3.79 |
+| **131 (ours)** | 977,099 | 22,796 | 5.08 |
+| 130 | 984,615 | 15,280 | 6.37 |
+
+So one radix step is worth about 1.27 to 1.29 wire bits and costs about 7,200 to 7,500
+μG of allowed excess. The next step, 131 → 130, would need the ring layer's charge cut by
+a third (7,516 of 22,796 μG) for 1.29 bits. Against that scale the phase-two room
+(248 to 339 μG) is about 4% of one radix step: the room is the right size for proof
+simplification, not for another wire move. A further byte (8 bits) is not reachable by
+this exchange at all. Tweaks
 have to be found inside or beyond this set, not by retreating toward the leader.
 
 *Verify: the eight routines shared with sign are word-for-word identical (Dan, 23
