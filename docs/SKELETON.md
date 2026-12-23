@@ -1155,6 +1155,12 @@ than we had before."
   fee and compare `q(v + fee)` directly with `(qu/β − 2^-160 − q·perAction)/reducedTier`;
   lift the weak and untouched rows through `pay_limit`. **No price credit until every
   affected window is checked.**
+- **Window check and units (W2).** Adding the full 66.43 to `HeaderWindows.cap` fails H
+  by 0.0625 μG (H's cap multiplier is 1.011 against an existing margin of 0.6707). The
+  largest common cap increment is **66.368**, at which all nine windows pass. In the
+  unscaled six-price units the room is quoted in, divide by `151/138`: **about +60.65
+  μG**, conversion being confirmed. So the room would go from 248.42 to about 309.1
+  (399.9 with the narrowed index range), not the 314.8 first noted.
 
 ## Status by stage
 
