@@ -7,6 +7,32 @@ numerically before bulk proof effort is spent on it.
 
 Status of the skeleton file itself: written 23 December, not yet compiled.
 
+## Derisking order
+
+Work the math in this order. An item is done when it has a written argument whose every
+step is a statement that could be handed to Lean, or a script whose output shows the
+inequality with its margin. Lean comes after. Bulk Lean on low-risk leaves does not move
+this list.
+
+| # | risk | why it ranks here | what would kill it | derisking action | state |
+|---|---|---|---|---|---|
+| 1 | R5: `traces` is per key, the written work bounds an average | no argument exists; the security field rests on it | neither a per-key statement nor an averaged `Screen` can be proved | write the argument for (a) or (b) on paper | not started |
+| 2 | R6: the secret-address event (player path) | if it is not paid by the per-query charge `c`, it costs about half the whole allowance, against a 22,400 μG pool | the event is not inside the charged "other" event | show the event is charged by the 1/2^128 term already inside `c` (`Alt131.guard`), or restate the game so it is | lead, started |
+| 3 | P6 `deep` | proved 1,798.640; needed 1,012.982; the difference, 785.658, is three times the 247.423 reserve | the ten hypotheses of `deep_of_accounts` do not all hold numerically | evaluate each of the ten numerically from the workbook | not started |
+| 4 | the 2,753 scheme itself | everything about the candidate is redone for it | the parameters do not fit, or the upper-tree chain's hypotheses fail | parameter check runs and passes (below); read the `Uniform2753*` chain and add its open hypotheses as leaves | check run; chain not yet read |
+| 5 | I2: keygen compression budget | proved deterministic bound 491,162 is above the budget 395,263 | the expectation is also above budget | compute the expected keygen compressions | not started |
+| 6 | I3, I5: verify cost | verify is the least covered image; allowed 2,258 calls and 550,600 cycles at 2,753 | the real image exceeds either | measure the verify image on the emulator, worst case | not started |
+| 7 | R1, R4: `includes`, `laws` | no evidence of any kind | a query the images make is outside `D`; a tail law fails | state each; check `laws` numerically | not started |
+| 8 | P2 `complete` | no numeric evidence identified | a row exceeds its cap | find or write the replay for the 25 rows | not started |
+| 9 | P1, P3, P4, P5 | replays exist and agree with the targets | | none needed before Lean | low risk |
+
+Item 4, parameter check (run 23 December, `uniform2753_check.py uniform2753_input.json`):
+the integer product has positive spare bits for the listed moduli (for example 0.0072 at
+120/68/90/72) and goes negative one step lower (−0.0048 at 119), as `Leader2754.md`
+records. This is exact integer arithmetic, so a small positive margin is sufficient. It is
+the earlier changed-block variant; the frozen-FTS pilot's own scripts
+(`uniform2753_mixed.py`, `uniform2753_price.py`) have not been rerun.
+
 ## Two things the skeleton does not yet say
 
 1. **It is about the wrong candidate.** The target is 2,753 bytes. The only `Submission` in
