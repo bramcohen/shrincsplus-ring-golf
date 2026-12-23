@@ -7,7 +7,8 @@ with the final ECALL) and at most 2258 blocks. Acceptance is not required: `SimR
 takes the exit from `x10`. The only fuel premise is `m + 1 ≤ CYCLE_LIMIT`. -/
 
 namespace ShrincsGolf
-open OracleComp ShrincsGolfCandidate.S2795.Machine.Base
+open OracleComp ShrincsGolf.Riscv RiscvZkvm.Rv64 ShrincsGolfCandidate.S2795.Machine.Base
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
 
 /-- Every verify run is a simulated path reaching the halting ECALL within the 2753 budgets. -/
 def Submission.SimHaltPaths (submission : Submission) : Prop :=
