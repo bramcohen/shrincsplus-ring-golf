@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 18 of 171 leaf items checked; 52 more partly there.** Update this line whenever a box
+**Count, 22 December: 18 of 178 leaf items checked; 57 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -66,7 +66,7 @@ written and reproduced, whatever the state of its Lean.
 | R1 | 2.2.5 comparison of observed wins with kept wins | **route on paper 22 Dec**: the filter is dropped and replaced by a sampled comparison with strikes (leader's treatment); 25 lemmas with written arguments, one second-read so far; **11 physical obligations with no argument yet** (see 2.2.5). Leaves this list when the 25 are second-read and the 11 each have an argument | W2, second read Amine |
 | R2 | 2.2.4 verifier descent, physical premises | **on paper and second-read 22 Dec: no escape found, five gaps, none breaking the route** (W2 notes `Uniform2753R2*`; skeptical review `lead-build/mine/R2_REVIEW.md`). Gaps: (1) the upper join charges a hidden chain-start word whose hiddenness rests on a row the R1 accounting note leaves open; (2) the log note does not say which cache "first use" refers to; (3) "decoder gives some v" needs a lemma; (4) the owner step needs a new mark on merge ticks where marks are forbidden today; (5) the verifier's 2,258 reads must be metered, so the query count moves. Scope: a theorem about the ideal scheme until image correspondence lands. Leaves this list when the five are repaired | W2 |
 | R3 | 2.2.6 `LocalMatches` | **on paper 22 Dec, unread** (W2: `Uniform2753R3Scope`, `R3Visit`, `R3Bills`, `R3Port`): per-visit table with exact retries; a guarded long copy for cost only; the seven program changes mapped. Skeptical read and an independent rerun of the bills in progress | W2; local Fable reader |
-| R4 | 2.3.2 hypertree laws for the 2,753 trees | eight witnesses missing out of 35 paper items | W2 |
+| R4 | 2.3 hypertree laws for the 2,753 trees | **on paper 22 Dec, unread** (W2, `Uniform2753R4Laws.md`): seven subset laws stated directly on the installed control variable; all original denominators survive. The earlier "eight missing witnesses" were eight endpoint groups: five have paper routes, three remain (see 2.3.2) | W2; skeptical read queued |
 | R5 | 2.1.6 `deep` | **reduced, not closed** (local Fable study, `lead-build/deepterms/R5_ROUTE.md` sections 1 to 5; paper, unverified). Three pieces have routes. The real gap, `other` at sizes 3 to 6, dates 36 to 43, is reduced (Lemma D) to two tables for cuts 40 and 44 and two finite geometric checks, **not yet priced**; three cruder approaches failed. The shared dependency is one numeric statement, `CensusMass` (census ≤ mass per profile); its structure is on main, neither supplier is closed. **Cost if it closes:** on fresh moments `deep` is 1,090 to 1,157 μG against 1,013.0 booked, i.e. 77 to 144 μG out of the 247 reserve (partly extrapolated from one date) | local Fable subagent; tables to an Opus subagent once specified |
 | R6 | 1.5.3 verify cycles | exactly at the call limit; never measured | lead |
 | R7 | 2.1.2 `retained` | main's warm target is 7.296 μG short of the only proof | lead |
@@ -268,8 +268,16 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
 
 ### 2.3 Hypertree failure laws for the 2,753 trees
 
-- [~] 2.3.1 Seven joint laws: proved for the 2,754 trees; 35 paper items for 2,753, 8 witnesses missing
-- [ ] 2.3.2 The eight missing witnesses
+- [~] 2.3.1 Four actual mask families and seven subset laws, stated directly on the installed control variable (W2, `Uniform2753R4Laws.md` `ab5398f72`; on paper, unread; under sampling and guarded-alignment premises). All seven original denominators survive. Proved in Lean only for the 2,754 trees
+- [ ] 2.3.2 Endpoint groups (eight groups, not eight arithmetic witnesses; W2's crosswalk `93f45dd8b`)
+  - [~] tables: replaced by the direct laws
+  - [~] physical alignment: paper route (R1 notes)
+  - [~] top inputs: paper route
+  - [~] changed executions: paper route (R1, R3 notes)
+  - [~] ideal mean comparison: the existing installed game gives it for the old trial
+  - [ ] changed clean mean and integrated payments: conditional on the physical meter, factorization and common prices
+  - [ ] receipts: original per-seed evidence and universal execution not supplied
+  - [ ] joint prices and the image correspondence (separate items)
 - [ ] 2.3.3 Port to Lean
 
 ### 2.4 Top
