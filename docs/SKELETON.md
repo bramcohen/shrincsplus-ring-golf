@@ -70,6 +70,9 @@ the narrowed index range). Nothing spent yet.
 5. Submission gates (32 MiB, 20 thread-hours, 24 GiB) are far from met and held behind
    the proof.
 
+**The list of what is left, with boxes to check: `docs/CHECKLIST.md`** (8 of 73 leaf
+items checked on 22 December). That file is the progress document.
+
 **Where things are.** This file, below the map, is the running record in the order
 findings arrived, including corrections; `docs/SECURITY_LEAF.md` is the reduction as one
 theorem; `docs/CARRIED_ARGUMENTS.md` maps older arguments; `docs/ROADMAP.md` on main is
