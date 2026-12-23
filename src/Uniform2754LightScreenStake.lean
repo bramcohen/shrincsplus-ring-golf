@@ -41,7 +41,7 @@ theorem search_le_stake (L : Ledger x₀ y₀ a₀ d₀) (complete : Extends D)
     (low : 1 ≤ Q - 2) (hi : Q - 2 ≤ 2^127) (hn : n ≤ 2^41)
     (laws : Short2755.Primary.RootGame.CellChoice.Build.KeyTail.Laws (extended sites roots cb (sideDraw dec a)) f) (gap exceptional : Snapshot D × Side → ℝ≥0∞)
     (traces : ∀ k, Charged f u adv (Q - 2) n k (stake sites roots cb dec a Q loss k - gap k - exceptional k))
-    (rest : expectedValue (extended sites roots cb (sideDraw dec a)) exceptional ≤ ENNReal.ofReal (residualBudget:ℝ))
+    (rest : expectedValue (extended sites roots cb (sideDraw dec a)) exceptional ≤ ENNReal.ofReal (Short2755.Primary.RootGame.CellChoice.Build.residualBudget:ℝ))
     (small : expectedValue (extended sites roots cb (sideDraw dec a)) gap ≤ ENNReal.ofReal (lossCap (Q - 2):ℝ)) :
     externalSearch (extended sites roots cb (sideDraw dec a)) seed (search (factory sites roots cb)).plan
         (remaining (machinePrograms candidate) a Q D (search (factory sites roots cb)).order loss) ≤
