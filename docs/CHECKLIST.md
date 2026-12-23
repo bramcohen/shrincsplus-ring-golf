@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 18 of 183 leaf items checked; 58 more partly there.** Update this line whenever a box
+**Count, 22 December: 18 of 190 leaf items checked; 60 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -67,6 +67,10 @@ written and reproduced, whatever the state of its Lean.
 | R2 | 2.2.4 verifier descent, physical premises | **on paper and second-read 22 Dec: no escape found, five gaps, none breaking the route** (W2 notes `Uniform2753R2*`; skeptical review `lead-build/mine/R2_REVIEW.md`). Gaps: (1) the upper join charges a hidden chain-start word whose hiddenness rests on a row the R1 accounting note leaves open; (2) the log note does not say which cache "first use" refers to; (3) "decoder gives some v" needs a lemma; (4) the owner step needs a new mark on merge ticks where marks are forbidden today; (5) the verifier's 2,258 reads must be metered, so the query count moves. Scope: a theorem about the ideal scheme until image correspondence lands. Leaves this list when the five are repaired | W2 |
 | R3 | 2.2.6 `LocalMatches` | **on paper and second-read 22 Dec: no wrong or route-fails finding** (W2: `Uniform2753R3Scope`, `R3Visit`, `R3Bills`, `R3Port`; review `lead-build/mine/R3_REVIEW.md`). Five gaps listed under 2.2.6, the weightiest being that the paid-lower property for the short signer needs a lemma the notes do not have. The budget repair it relies on was reproduced independently (1.3a). Leaves this list when the gaps are repaired | W2 |
 | R4 | 2.3 hypertree laws for the 2,753 trees | **on paper 22 Dec, unread** (W2, `Uniform2753R4Laws.md`): seven subset laws stated directly on the installed control variable; all original denominators survive. The earlier "eight missing witnesses" were eight endpoint groups: five have paper routes, three remain (see 2.3.2) | W2; skeptical read queued |
+| A1 | assembly: full physical factorization at every prefix | **no single argument** (23 Dec, W2's assembly section 4.2). The notes give substitution and interpolation arguments under separate hypotheses; nothing shows all table changes preserve the controls, every actual mask and the public prefix simultaneously in one implementation | W2, next |
+| A2 | assembly: payment cover for the changed execution | **no single argument** (section 4.3). The terminal argument is conditional on recognized reads, timing, address separation, first-use tests and release holding together; there is no bound on the leftover if one branch is uncovered | W2, after A1 |
+| A3 | assembly: one price certificate under these hypotheses | **not assembled** (section 4.4): fits, gain, lower invoices, high-load bounds and the comparison to one blended schedule must hold together. Overlaps the six prices in 2.1 | W2 with 2.1 owners |
+| A4 | assembly: one instantiated 2,753 service and image theorem | **none** (section 4.1): the port. Selector, short nonce path, restricted callback, owner book, grant state, detached resolver and enlarged meter have no single executable correspondence proof | port, after A1 to A3 |
 | R5 | 2.1.6 `deep` | **reduced, not closed** (local Fable study, `lead-build/deepterms/R5_ROUTE.md` sections 1 to 5; paper, unverified). Three pieces have routes. The real gap, `other` at sizes 3 to 6, dates 36 to 43, is reduced (Lemma D) to two tables for cuts 40 and 44 and two finite geometric checks, **not yet priced**; three cruder approaches failed. The shared dependency is one numeric statement, `CensusMass` (census ≤ mass per profile); its structure is on main, neither supplier is closed. **Cost if it closes:** on fresh moments `deep` is 1,090 to 1,157 μG against 1,013.0 booked, i.e. 77 to 144 μG out of the 247 reserve (partly extrapolated from one date) | local Fable subagent; tables to an Opus subagent once specified |
 | R6 | 1.5.3 verify cycles | exactly at the call limit; never measured | lead |
 | R7 | 2.1.2 `retained` | main's warm target is 7.296 μG short of the only proof | lead |
@@ -270,6 +274,14 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [ ] review gap: the owner fee deltas in the guard note (+2, +1, +2) disagree with the tariff and the bills (+2, +2, +2)
   - [ ] port codec, sums, gates, signer and call proofs (tens of hand-written modules; ~1,650 to rebuild)
 - [ ] 2.2.7 Second read of the paper lemmas (4 of 30 done)
+- [ ] 2.2.8 Assembly of R1 to R4 into one service and one leaf theorem (`docs/SECURITY_LEAF.md`, from W2's `Uniform2753Assembly.md` `465f0a120`)
+  - [~] one service specification with every interface change listed and checked for conflicts (written; review in progress)
+  - [~] single budget: fixed losses 2·2^-132, staged terms 17q·2^-256, retry q·2^-272, residual target 3q·2^-272, closing at Q·u − 62·2^-132 conditional on the premises (written; arithmetic under independent recheck)
+  - [ ] A1 full physical factorization at every prefix, as one argument
+  - [ ] A2 payment cover for the changed execution, as one argument, with a bound on any uncovered leftover
+  - [ ] A3 one price certificate under the assembled hypotheses
+  - [ ] A4 one instantiated service and image theorem (the port)
+  - [ ] independent review of the assembly, R4 and the R2 repairs
 
 ### 2.3 Hypertree failure laws for the 2,753 trees
 
