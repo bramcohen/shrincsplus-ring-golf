@@ -19,7 +19,7 @@ theorem weightedPrice_eq (q k x n y : ℕ) (p : Menu) (T : ℕ → ℕ)
     by_cases h : v = 0 <;> simp [h]
   have right (v w : ℕ) : (if v = 0 then 0 else w*v) = w*v := by
     by_cases h : v = 0 <;> simp [h]
-  simp only [weightedPrice, _root_.Uniform2754.LightPriceDigits.price, weighted, lightSumTo_eq, left, right]
+  simp only [weightedPrice, _root_.Uniform2754.LightPriceDigits.price, _root_.Uniform2754.LightPriceDigits.weighted, lightSumTo_eq, left, right]
   simp only [sum_mul, mul_sum]
   rw [sum_comm (s := range (n+1))]
   refine sum_congr rfl fun g _ => ?_
