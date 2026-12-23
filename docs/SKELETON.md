@@ -24,7 +24,7 @@ moves a cell.
 | part | approach | estimate of truth | math | Lean |
 |---|---|---|---|---|
 | **Overall route** | our chain bounds the leader's max-form quantity with its own heavy/light discount (`MomentPrice.fee`), not by plain first moment; reuse of their bound limited by the range of Q and by what `Screen` asks (item 0) | size model of 9 Dec: 2,753 first moment, 2,745 centred second moment | second moment: `m₂ ≤ μ² + w_max·μ` argued on paper (W2); mean: tables only | none |
-| **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`Uniform2753Frozen.md`); **open: admissible words can have 8 or 9 largest digits (2 in the current scheme); four options sized, the leader-style tree-wide tail passes numerically at `2^-166`** | integer check passes for the earlier variant; frozen-FTS scripts not rerun | conditional chain in `Uniform2753*`, hypotheses not listed here yet | only a 2,755 candidate exists |
+| **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`Uniform2753Frozen.md`); **open: admissible words can have 8 or 9 largest digits (2 in the current scheme); four options sized; the leader-style tree-wide tail passes numerically at `2^-166` (reproduced), but its evaluation cost does not fit the sign cycle limit as estimated** | integer check passes for the earlier variant; frozen-FTS scripts not rerun | conditional chain in `Uniform2753*`, hypotheses not listed here yet | only a 2,755 candidate exists |
 | P1 `three` | first moment, grid of rows | replay agrees, 1,870.231 | written (w2-three), two inputs open | branch, not on main |
 | P2 `complete` | first moment, 25 rows | none identified | conditional | conditional on main; row 0 written |
 | P3 `incomplete` | first moment, cell checks | replay agrees, 508.13 | written | conditional on main; catalogue generated |
@@ -492,6 +492,27 @@ independent padded good words, with the leader's selected-tail and read/logging 
 and one distinct PRF input per call. **Hash counts only.** Not priced: polynomial
 evaluation cycles (our `P − 1` has only one factor of 2, so the leader's radix-2 NTT does
 not transfer directly), memory, wider address indices, and installing the new packets.
+
+*Evaluation cost, rough (W2, same day, paper; assumptions stated).* Evaluate at integer
+points `1..N·L` so the multiplier is below 2^32: `Alias29TreeMul:216-220` proves 74 cycles
+for `(acc·x + c) mod P` with `x < 2^32` (not a general field multiplication), and
+`TreePoly.pa_loop` gives 80 cycles per Horner coefficient; assume about 100 with overhead.
+The current loop is proved for length ≤ 25 and an 808-byte frame, so both would be
+enlarged and reproved.
+
+| | cycles for evaluation | against |
+|---|---|---|
+| keygen (HT3: 412·22 evaluations × 328) | 238 million | limit 2^36 = 68.7 billion; existing keygen estimate 168 million. Fits easily |
+| sign, lower three trees | 242 M / 1,074 M / 231 M per attempt | |
+| sign, all 26 attempts plus top | about 40.5 billion | the existing sign bound is already 67.86 of 68.72 billion |
+
+So on these numbers the leader-style polynomial fits keygen cycles but **does not fit
+sign as it stands**: 40.5 billion on top of a 67.86 billion bound exceeds the limit, and
+the sign bound would have to be repriced from scratch, net of the grouped-packet work it
+replaces. A cheap halving exists (points `±i`, even and odd halves evaluated once at
+`i²`), needing a new indexing proof; no general NTT. Separately, the 282 saved PRF calls
+do not close the keygen compression gap (491,162 against 395,263): compressions and
+cycles are separate limits.
 Also from W2: `Alt131.w` is already 54/43, so the maximum width does not grow at 2,753;
 what needs rechecking is step indexing and the new cut and tier schedule. A
 simplification is available for the masks: keep raw coefficient packets, so the next
