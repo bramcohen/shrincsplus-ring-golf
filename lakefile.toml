@@ -2426,6 +2426,7 @@ globs = [
   "Shifted",
   "Short2755",
   "ShortCapCriterion",
+  "ShortCapRun",
   "ShortChance",
   "ShortChanceApply",
   "ShortChanceAvg",
