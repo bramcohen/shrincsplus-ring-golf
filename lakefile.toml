@@ -1914,6 +1914,7 @@ globs = [
   "EvaluatedPrefixHaltStable",
   "EvaluatedSplitBudget",
   "EveryMessageCandidate",
+  "EveryMessageEarlyFail",
   "EveryMessageFailure",
   "EveryMessageFold",
   "EveryMessageLoop",
