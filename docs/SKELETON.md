@@ -926,6 +926,19 @@ cost.
   Needed: either that final monotone disclosure suffices for the descent, or a stronger
   timing lemma. **Open.**
 
+*Route for the hard case, and leaf compatibility (W2, proposed; not yet written out).*
+Strengthen `Certified` by including `alive = 1` (already a hypothesis of
+`ServiceFinish.certify`), then adapt the proof of `Authentic.authentic` to **retain the
+`first_answer` index**, which gives causal recognition at that first read in place of an
+existential `Produced`. `fundedResampled21` is structurally compatible with the
+top-selection miss: generalize `liveValue` and `liveTrial` together to exclude
+"excluded or miss", test the miss on the final installed table, and replay the same
+chain of mean lemmas (`rawTrial_mean` → `packetTrial_mean` → `canonicalMean` →
+`refreshedMean`); no change to the prior, key match, forest or renewal. Caveat:
+`refreshedMean` is unconditional and does not by itself give the usable-key
+disintegration, so the first term of the lemma 20 shortfall still needs its own
+argument.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
