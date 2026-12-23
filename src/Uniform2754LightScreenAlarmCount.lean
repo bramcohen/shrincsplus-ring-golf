@@ -13,9 +13,7 @@ open OracleComp OracleSpec OracleComp.EvalDist
 open scoped ENNReal
 noncomputable section
 open scoped Classical
-attribute [local instance 10] Classical.propDecidable
-set_option synthInstance.maxHeartbeats 400000
-set_option maxHeartbeats 1600000
+attribute [local instance 10000] Classical.propDecidable
 
 /-- UNTESTED. At most `q` singletons: the uniform mean of the hit indicator is at most `q / |A|`. -/
 theorem union_singletons {A : Type} [Fintype A] [Nonempty A] (q : ℕ) (g : Fin q → A) :
