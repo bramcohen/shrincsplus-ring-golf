@@ -72,8 +72,9 @@ theorem topOps_loop_unframed (h : Hash) (sk : SecretKey) :
 /-- UNTESTED. The root of the physical signer is unframed when its terminal search is. -/
 theorem root_unframed_of_search (h : Hash) (sk : SecretKey)
     (hs : ∀ xs, PathIn h (fun q => frame q = none) (searchTop xs)) :
-    PathIn h (fun q => frame q = none) (Alias29.Images.Tree.root sk) :=
-  compute_unframed h (topOps sk fullNode) searchTop (topOps_loop_unframed h sk) hs
+    PathIn h (fun q => frame q = none) (Alias29.Images.Tree.root sk) := by
+  unfold Alias29.Images.Tree.root
+  exact compute_unframed h (topOps sk fullNode) searchTop (topOps_loop_unframed h sk) hs
 
 #print axioms fullNode_unframed
 #print axioms loop_unframed
