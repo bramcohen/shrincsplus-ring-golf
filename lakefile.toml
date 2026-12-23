@@ -1905,6 +1905,7 @@ globs = [
   "EvaluatedOrdinaryStep",
   "EvaluatedPrefixFailure",
   "EvaluatedPrefixHalt",
+  "EvaluatedPrefixHaltStable",
   "ExactBit",
   "ExecCostSound",
   "ExecSimCap",
