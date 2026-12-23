@@ -86,6 +86,24 @@ instance does not (it fixes `ZMod 2^94`), and the early-hit rate becomes
 whether their coverage quantity `Ycov` for our `covered` is the quantity the six prices
 average, and what `B` and `m₂` it would need.
 
+Fit, part two (Amine, same day, reading only). Written out for our scheme,
+`Ycov = Σ_j odds · wt j · volume (tier j) (gathered xs j)`: acceptance chance times the
+chance that a fresh digest lands in what the earlier answers cover, summed over places.
+The chain already bounds it by `price = max(c, that sum)`, an equality apart from the
+floor `c`. Against the six prices (`occurrenceCost`, the average over buckets of a unit
+cap times the average over tickets of a hit indicator):
+
+- matches: the inner average over tickets; the tier, bucket and size indices;
+- does not match term for term: (1) the factor `odds · wt j` against `Load.unitCap k`,
+  a unit conversion that is the content of the score table, unchecked; (2) `Ycov` is for
+  a fixed list of earlier answers and the prices average over uniform buckets, so the
+  match needs the adversary's bucket distribution dominated by the uniform one, not
+  found stated for `Ycov`; (3) `covered` splits into regular or header, and which price
+  pays the header part was not traced.
+
+So the prices are, up to those three points, an average of the leader's `Ycov`. With an
+iid tape, as `MaxFormHyp` and `Cov2Hyp` use, point (2) is not needed.
+
 **Derisking item 0 (Bram, 23 December: comparison first).** Assigned to W2, paper only:
 does our scheme fit their `P`; what `B` and `m₂` are needed and are they plausible given
 the measured moments; is there a domination statement, per block or after a heavy/light
