@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 25 of 216 leaf items checked; 67 more partly there.**
+**Count, 23 December: 25 of 216 leaf items checked; 68 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -292,7 +292,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [~] leftover R is exactly zero, written as a required statement: an uncovered per-tick class costs about half the whole budget, so the three residual units are not a contingency — W2 says done on paper in `f9e892e93`, unread
   - [~] meter transport, the sixth premise: proved on paper with a changed statement (local Fable agent, `lead-build/mine/METER_TRANSPORT.md`, 23 Dec; reasoned, unread by a second party). Most of main's induction carries over (one lemma changed); attacks on cache order, struck rows, hidden labels and failed-prefix fees found nothing. A fixed-tape reserve is false, as W2 warned. Port estimate: about 26 files, 45 statements, 15 with new content
     - [ ] change 1: "synchronized" means equal session and equal ticket list; main's `Network.direct` and `Routed.ordinary` become false and are replaced by a causality hypothesis on the ticket-indexed channel
-    - [ ] change 2 (a real defect in the routing as wired): upper merge addresses parse to the default quarter and all route to place 0, so any other active place diverges at the first fresh read of an examined merge. Fix: extend `locate` with the upper decoder (`upper_unique` is on main); failed-prefix maps must sit in the struck panel entry
+    - [ ] change 2 (claimed routing defect; **disputed by a source read**, 23 Dec: `locate` routes by address and never calls the parser, so the default-quarter behaviour holds for the classifier and meter but place-0 routing is unconfirmed; `upper_unique` is in the private tree, not on `main`. Back with the analysis agent to reconcile): upper merge addresses parse to the default quarter and all route to place 0, so any other active place diverges at the first fresh read of an examined merge. Fix: extend `locate` with the upper decoder (`upper_unique` is on main); failed-prefix maps must sit in the struck panel entry
     - [ ] change 3: replay needs `Safe L` (already a hypothesis on main) for the compiled tree
     - [ ] the seven open lemmas O1 to O7 (the `locate` port; causality for the concrete grant; failed-prefix entry agreement; override as a function of the replay class; `Safe L`; per-tick fee and mark conditions; the two changed instances)
   - [~] guarded visit (W2 handoff, hard item 3): on paper, unread (W2, `Uniform2753R3Guarded.md` `092887ce6`): failed-stage and count replay under an extended lock; fresh and reused visits under the strict budget with the 65,520.71 ceiling; rare draw under the screen from a summed strict rate below 2^-18. Under the screened census, bills and placement hypotheses
@@ -309,7 +309,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [ ] salt answer: write the statement that the public transcript before the first sign on a message is independent of that message's start (the retry term needs it; no note states it)
     - [ ] public-key root: add the row for the about 2.32 bits the key carries about the top pair (already accounted in the root rate by the factor 5)
     - [ ] header word 0: "site" means the low 40 bits; the decoder masks before computing the site; disjointness for any mask bits; the hidden-input flag compares the full 129-bit node
-    - [ ] theorem: a parent query differs from the public-key merge query (from two existing facts; unwritten)
+    - [~] theorem: a parent query differs from the public-key merge query: Amine's `Alias29PkParentApart` written, fails to build on a type mismatch (fix requested)
     - [ ] the `leaf < 4096` and `nonce < 128` hypotheses of the machine theorems discharged (nobody found doing so)
 
 ### 2.3 Hypertree failure laws for the 2,753 trees
