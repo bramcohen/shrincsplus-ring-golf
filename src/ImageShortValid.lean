@@ -1,4 +1,5 @@
 import LayoutShortValid
+import DataBaseMono
 
 /-! UNTESTED. A revised image is valid for a no larger signature size and the same layout when its
 byte size fits and its `dataBase` is at least the original's. The code may change. -/
