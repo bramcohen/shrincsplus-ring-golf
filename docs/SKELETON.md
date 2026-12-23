@@ -7,6 +7,31 @@ numerically before bulk proof effort is spent on it.
 
 Status of the skeleton file itself: written 23 December, not yet compiled.
 
+## The route Bram proposed, and what was built instead
+
+Bram's route: show our few-time signature is like the leader's but better, and reuse the
+leader's argument. What exists:
+
+- **Reused:** the leader's game. Our chain instantiates their detached game unchanged
+  (`config`, `detGame`, `detBad`), with their per-attempt charge shape max(c, X): `c` the
+  fixed cost, `X` the coverage at the target (`price = max Alt131.c …`).
+- **Not reused:** their bound on that charge. Their top theorem is the max form
+  (`ideal_secure_maxform_r97_avg_2899`), which charges only the excess of `X` over `c`
+  and needs a second moment. Ours pays `c` plus the mean of `X` (first moment), and the
+  six prices P1–P6 are that mean, computed row by row from tables.
+- **Missing:** any comparison between our coverage and theirs. No statement on main says
+  our `X` is dominated by theirs in any sense. "Better" is established only as a number.
+
+Why the second moment was dropped (9 December): the ring's measured second moment was
+2^8.6 times the squared mean at two blocks and 2^14 at three, so a plain second-moment
+bound was hopeless. The heavy/light split (heavy configurations by first moment, the rest
+by second) was named as worth measuring and was not followed up. The size model then
+gave 2,753 by first moment and 2,745 by centred second moment.
+
+Open route question, not yet assigned a number below: is there a comparison statement
+(our coverage law dominated by a law the leader's argument already handles, per block or
+after the heavy/light split) that would replace the tables behind P1–P6?
+
 ## Derisking order
 
 Work the math in this order. An item is done when it has a written argument whose every
