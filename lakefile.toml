@@ -11104,6 +11104,7 @@ globs = [
   "Uniform2754LightScreenActual",
   "Uniform2754LightScreenAggregate",
   "Uniform2754LightScreenAssessed",
+  "Uniform2754LightScreenAvoid",
   "Uniform2754LightScreenAway",
   "Uniform2754LightScreenBridge",
   "Uniform2754LightScreenChain",
