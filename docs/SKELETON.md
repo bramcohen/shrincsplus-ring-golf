@@ -444,10 +444,14 @@ Where the 336.21 goes, by line (Amine, literals read from main, sums exact):
 | retained: terminal | 114.622011 | 117.578906 | +2.96 |
 | total | 4,641.228162 | 4,977.434813 | +336.206651 |
 
-So nearly all of it is one booking: the batched `late` cap of 1,144 against 829.9 in the
-quote. `Batched:25` shows the cap only has to exceed 870,209,284 ticks (829.896 μG), so
-the 314 μG is headroom chosen for the batched late proof, not a measured cost. Whether
-`late` can be proved nearer 830 decides most of the phase-two room.
+So nearly all of it is one line: the batched `late` cap of 1,144 against 829.9 in the
+quote. **It is cost, not headroom (W2, source audit of the late assembly branch
+`w6-late-assembly` `375d6f7b`):** the weighted late route sums `weightedDirectClosed`
+723,609,753 + `weightedProjection` 89,609,654 + `weightedIncompleteClosed` 384,789,314 =
+1,198,008,721 ticks = 1,142.510 μG, and `weightedLateAt` requires that sum under the
+cap. Headroom in 1,144 is 1.49 μG; `Batched:25` is only a legacy floor. So the weighted
+late route costs 312.6 μG more than the legacy factored quote of 829.9. That is a
+phase-two trade already made: room spent for a route that closes.
 
 Before any overlap between these charges is credited. So candidate B is not optional if
 `deep` goes the coarse way, and the coarse route for `deep` then uses essentially all of
@@ -619,6 +623,16 @@ source lemmas).** For a fixed good key and an iid tape, write the coverage densi
 
 Constants: `w_max ≤ 828/(29·Zm) ≈ 1.01e-11` (`Alias29Distinct`); acceptance
 `p ≥ Alt131.acc/2 ≈ 4.6e-6`. For shorter tapes, `μ(t) ≤ μ(T)·min(1, t·(w_max + 1/T))`.
+
+**Caution (W2, 23 December, correcting any reading of this as "second moment close to
+the squared mean").** At these scales `w_max·μ` is not small beside `μ²`: for
+`μ = 2^-127/(4.6e-6)`, `w_max/μ` is about `8e21`, so the bound is dominated by the
+`w_max·μ` term. Also, in the leader's proof (`Match/J9Bill:509-538` at `7f158394`)
+`Ycov = accProb × cov`; `MaxFormHyp` and `RhoHyp` use `Ycov`, while `Routes.Second` and
+`Cov2Hyp` use raw `cov²`, so the raw second moment is multiplied by `accProb²` only for
+`RhoHyp`; and their final theorem (`ideal_secure_j9_of_signed`) requires signed maxima,
+not the second-moment route. Any comparison through "one bound" has to pick which of
+these it means.
 All per key; if only the key-average of `μ` is controlled, a uniform cap on `μ` or
 key-wise versions are needed.
 
