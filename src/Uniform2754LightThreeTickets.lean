@@ -26,7 +26,7 @@ theorem joined_three_of_charges (p : Fin 3 → ℕ → Menu)
     (prefixes : ∀ i : Fin 3, ∀ j < 6, ∀ k ≤ 3, prefixSlice 3 k
       (Reuse.prescribed grid (Event.width i) 3 (settings3 i 2).1 (settings3 i 2).2 j)
       (ordinary i j) (wild i j) = true)
-    (charges : ∀ i : Fin 3, ∀ a, 1 ≤ a → a < 8, ticketCharge (Event.width i) 3
+    (charges : ∀ i : Fin 3, ∀ a, 1 ≤ a → a < 8 → ticketCharge (Event.width i) 3
       (fun _ => 0) (p i) (fun r => (bill (7-r) i.val).1) (ordinary i) (wild i) a = true)
     (check : checkedUnits bill (billWeight 2) ceiling = true) :
     joined 2 ≤ (ceiling : ℚ) / 10^9 := by
