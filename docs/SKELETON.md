@@ -1100,6 +1100,25 @@ exist in the form the generic theorems name; a checklist of the eight instantiat
 in his `LINKS_VERIFY.md`. One open point: `leaf_pos`'s second argument is loaded from
 offset 104 of a record whose location in the verify image is not traced.
 
+### Hypertree side in closed form: first results (W2, 23 December; in progress)
+
+Bram: "hypertree constructs can be analyzed in a fairly closed form way so we should be
+able to get a good analysis of it with more breathing room for the few time signature
+than we had before."
+
+- **The floor is exact.** `c = 2/(131·2^121) + 2^-179`; the exact maximum fibre is
+  `⌈2^64/131⌉/2^185` (`Menu.m`, `Menu.exact_limits`). Less than `2.3e-10` μG lies between
+  `c` and the common leading term. No room there.
+- **Room found in the outer interface, about 66.5 μG.** `Prefix.ceiling` at H is
+  999,933.50 μG per step and embeds `half131` and the old tier; `FinalOuter.pay_limit`
+  carries these as slack through `tierPad`, though its final bridge only needs the
+  reduced tier, `2^-160` and the per-action term. Solving `pay_limit` directly raises
+  the ceiling by **66.43 μG** (66.20 of it `half131`), plus 0.024 by paying a `2t`
+  increment on non-strong keys in place of `3t`, plus 0.016 conditional on the stronger
+  joint law from the cap-two stage bounds: **66.47 μG in schedule allowance**. Not yet
+  shown to be the same amount of `Fits` headroom; needs `HeaderValid` and the schedule's
+  consumers re-routed. Against the present 248 μG of room, that is about a quarter more.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
