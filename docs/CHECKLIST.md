@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 12 of 159 leaf items checked; 47 more partly there.** Update this line whenever a box
+**Count, 22 December: 15 of 161 leaf items checked; 47 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -70,8 +70,10 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
 - [ ] 1.3a Hypertree count screen restored (adopted 22 Dec: local-width start count at most 2 at all selectors, signer and key selection only; zero wire bits, verifier unchanged; acceptance ratios 0.99967 / 0.99793 / 0.99968 / 0.99784 by layer; supplies the premise the carried accounting argument needs)
   - [x] exact census: accepted counts, hit ratios and new search quotas reproduced, and recounted by an independent direct DP (lead subagent, `lead-build/guardcheck/REPORT.md`)
   - [x] hash budget with the screen: signing reserve 977 → 627, keygen 233, reproduced by rerun (price model itself not audited)
-  - [ ] wire delta zero: by reading only (the codec inputs are untouched); no script checks it with the screen in
-  - [ ] the script's screen predicate matches the Lean definitions (`Admissible`, `skipOK_iff`, local top at layer 3)
+  - [x] wire delta zero with the screen in: the screened menu goes through the wire check and the radix vectors are identical; holds by construction (the wire computation reads none of the fields the screen changes); reproduced
+  - [x] retry bound at `2^25` with the screened quotas: recomputed, passes; reproduced (the constants it uses are not yet checked against the Lean statements)
+  - [x] the script's census matches the Lean definitions term by term, including the digit `skipOK_iff` misses at the last layer (by reading)
+  - [ ] the screened predicate defined in Lean (the "at most two local tops" conjunct exists only in notes and script)
   - [ ] retry bound and signing cycle model re-priced with the screen (the old search-budget gate fails on all four layers; replacement ceilings proposed)
   - [ ] new search and budget proofs
 - [ ] 1.4 Narrowed accepted index range: choose the cutoff `u` (last, after the signing model prices the skip rule)
