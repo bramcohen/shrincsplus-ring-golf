@@ -14,7 +14,8 @@ theorem nodeHiBit_toNat (y : Node) : nodeHiBit y = y.toNat / 2 ^ 128 := by
   have hy := y.isLt
   unfold nodeHiBit
   rw [BitVec.getLsbD, Nat.testBit_eq_decide_div_mod_eq]
-  by_cases e : y.toNat / 2 ^ 128 % 2 = 1 <;> simp [e] <;> omega
+  simp only [decide_eq_true_eq]
+  split <;> omega
 
 theorem query_word_site (x : Site) {j : Nat} (hj : j < 8) : unpackWord x.query.2 j = x.words j := by
   unfold query
