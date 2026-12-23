@@ -359,6 +359,20 @@ and whether that would increase/decrease the signature time, signature size, and
 verification time and then working out which is the positive gradient against the
 hypertree tradeoffs".
 
+The design principle behind it (Bram): the ring layer is intuitively more secure than
+the alternative few-time signature design, so the improvement should come from taking
+that extra security, making the ring layer a bit smaller, and handing the rest over
+elsewhere so the hypertrees shrink as well.
+
+Where today's numbers stand against that: they do not yet show it being cashed. On the
+wire our few-time signature is the same size as the leader's (−1.13 bits of fields,
++0.026 net); the proved per-query floor `c` is 977,099 μG against their 948,148, i.e.
+ours is charged slightly more, not less; and the byte we gain comes entirely from
+hypertree changes. So either the extra security is real and the proof does not capture
+it, or it is captured in terms (the pooled 22,400 and linear 40,000 against their larger
+excesses) that have not been put through a common bound. That comparison is the first
+question of the analysis below.
+
 Plan, in the four-stage order (nothing here is started in Lean):
 
 1. **Inventory** (lead's agent, running): every ring-layer parameter with where it is
