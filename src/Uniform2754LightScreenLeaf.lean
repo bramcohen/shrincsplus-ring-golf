@@ -69,6 +69,10 @@ theorem topOps_loop_unframed (h : Hash) (sk : SecretKey) :
   loop_unframed h (topOps sk fullNode) (topOps_coeff_unframed h sk)
     (fullNode_unframed h) 412 0 [] []
 
+-- `searchTop` is irreducible for the next theorem: `PathIn` is a recursor over the program, so
+-- any `whnf` of `PathIn h S (searchTop xs)` (the defeq check of `hs`, and the
+-- `constructorNameAsVariable` linter on the binder `hs`) would unfold the whole symbolic search.
+attribute [local irreducible] Alias29.Images.Tree.searchTop in
 /-- UNTESTED. The root of the physical signer is unframed when its terminal search is. -/
 theorem root_unframed_of_search (h : Hash) (sk : SecretKey)
     (hs : ∀ xs, PathIn h (fun q => frame q = none) (searchTop xs)) :
