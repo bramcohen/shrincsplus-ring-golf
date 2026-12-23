@@ -21,7 +21,7 @@ namespace TicketWord
 
 def frontAt (q : ℕ) (d : Fin 4) (k b μ : ℕ) (big : Bool) (n B : ℕ) :=
   let m := LightMaskList.maskOf k
-  if μ = 0 then combinedPrice n B q d (q-b) big (earlyStart n B q d m big) n
+  if μ = 0 then PhysicalSum.ChainRim.PackedRow.MenuDP.BatchMenu.Scalar.Direct.General.combinedPrice n B q d (q-b) big (earlyStart n B q d m big) n
   else shiftedPrice μ n B q d (q-b) m big n
 
 def backAt (q : ℕ) (shift : Bool) (lim v : ℕ) (big : Bool) (n B : ℕ) :=
