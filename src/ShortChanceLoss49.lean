@@ -5,6 +5,7 @@ import ShortChanceRPow
 1/2^396. -/
 namespace Short2755.Primary.RootGame.RetryBudget
 noncomputable section
+set_option exponentiation.threshold 1024
 
 /-- UNTESTED. Envelope with rate gap 1/49152. -/
 def loss49 (n k : ℕ) : ℚ := R^n + (1/49152 : ℚ)^k
