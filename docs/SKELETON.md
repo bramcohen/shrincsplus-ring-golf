@@ -471,7 +471,9 @@ carries; the counts, field, tilt, physical logging and costs must be reproved fo
 **This is a fourth option beside the table above, and the one closest to the leader.**
 
 *Numeric check of the leader-style tail for the frozen 2,753 trees (W2, same day; exact
-integer inequality from the extracted word counts; no build).* With `b_j` the number of
+integer inequality from the extracted word counts; no build). Reproduced by the lead from
+`uniform2753_release_tail.py` at private `bramcohen/w2-reduction` `7ad97ad5f` (stdlib and
+`uniform2753_tiers.py` only): the four tails and the limit table come out as reported.* With `b_j` the number of
 good words having `j` largest digits, the inequality
 `2^(H+168)·(Σ b_j z^j / NS)^N ≤ z^D` holds for HT0–HT3 with union bits
 `H = 28 / 18 / 9 / 0`, leaves `N = 512 / 992 / 512 / 412`, tilt `z = 3.43 / 2.15 / 3.30 /
