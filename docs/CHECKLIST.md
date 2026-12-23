@@ -23,6 +23,18 @@ were written individually. The large generated corpus (1,930 modules, 503 MiB) i
 excluded tree, kept out of git. Not yet done: assigning the existing modules to the
 items below, so that each item shows what it already has.
 
+**First assignment (Dan, by script, main at `79a57d612`; `seam/CHECKLIST_MAP.md` on his
+branch).** Import closures on main: complete 4,856 modules; incomplete 6,566; reduction
+5,128; top 3,134; forest 3,130; key mass 718; images 1,652; keygen 200; sign 97; verify
+61. Modules exclusive to one item: incomplete 1,712, reduction 71, complete 2, others 0;
+the largest shared block is 2,133 modules under five items. **6,925 modules (42 of
+66 MiB) are in no closure**, including 203 of the 208 generated ones. His reading: mostly
+not dead, but unattached because the roots are absent from main: the `three`, `deep` and
+`retained` roots are on branches only, and the `late` root is cut off at its first import
+(`Uniform2754ChainLateProofDpSharedRows` is in neither tree; main has only its
+checksum). `incomplete` likewise imports a catalog module that is in neither tree. Next:
+the same map with the branch roots included.
+
 Background and the record of findings: `docs/SKELETON.md`. The reduction as one theorem:
 `docs/SECURITY_LEAF.md`.
 
