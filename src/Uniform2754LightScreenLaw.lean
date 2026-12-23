@@ -1,5 +1,6 @@
 import Alias29ColumnFinal
 import Alias29ColumnClassify
+import Alias29ColumnTabs
 
 /-! UNTESTED. The decoder witnesses for the `law` hypothesis of `Local.assess`: for the strong game `(strongKey u f h).model.game` the decoder is
 `Projection.classify` of its mask and carry, and for `Wide.game a u` it is `Projection.wideClassify u.t a`. Both are the existing `Projection.law` and
