@@ -2158,6 +2158,7 @@ globs = [
   "RootCountMass",
   "RootCountModel",
   "RootCountScan",
+  "RootCountScanAt",
   "RootCountSingle",
   "RootCountTable",
   "RootCountTilt",
