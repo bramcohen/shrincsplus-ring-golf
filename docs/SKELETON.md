@@ -1166,6 +1166,13 @@ than we had before."
   the balance **309.07 μG** (308.07 on the batched upper targets with the public deep
   figure). The mean stays under 40,000 and `FinalReserve.unscaled` under 22,400. The
   narrowed index range needs its own ratio and cutoff replay before the two are added.
+  **Filed and reproduced** (`Uniform2753DirectWindows.md`,
+  `uniform2753_direct_windows.py`, `4dc375336`; rerun by the lead): all nine windows
+  pass at +66.36, margins from 0.0082 μG at H to 43,751 at O; balance 309.069802 (old
+  deep) or 308.069615. The note carries the replacement theorem and the consumer path.
+  Adopted on paper as the route for this slack; in `ChainDetailedLedger.combined` the
+  old gain keeps being subtracted in the room expression (or 19,453.84271 is lifted by
+  66.36) so the two do not cancel. Lean for it waits behind the items on the ladder.
 
 ## Status by stage
 
