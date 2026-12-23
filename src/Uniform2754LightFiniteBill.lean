@@ -28,8 +28,8 @@ theorem bill_eq_of_finite (F : FittedLoad) (r : Fin 3 → ℕ → Menu)
     by_cases root : b = 0
     · subst b
       simp only [Nat.sub_zero] at prices
-      simp only [ticketRatio, if_neg top, if_pos rfl, ticketRoot, ticketPrice, prices]
-    · simp only [ticketRatio, if_neg top, if_neg root, ticketPrice, prices] <;> rfl
+      simp only [ticketRatio, if_neg top, if_true, Fin.eta, ticketRoot, ticketPrice, prices]
+    · simp only [ticketRatio, if_neg top, if_neg root, Fin.eta, ticketPrice, prices]
   change (F.inputs t).bill t b i.val = (G.inputs t).bill t b i.val
   simp only [TicketInputs.bill, autoBill, eq]
 
