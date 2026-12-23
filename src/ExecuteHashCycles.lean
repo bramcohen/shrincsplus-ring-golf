@@ -4,7 +4,7 @@ import ShrincsGolf.Riscv
 cycles per compression, whatever the exit: failed, unfinished and successful runs alike. -/
 
 namespace ShrincsGolf.Riscv
-open OracleComp OracleSpec
+open OracleComp OracleSpec RiscvZkvm.Rv64
 
 /-- The cycles cover the hash calls at the fixed per-block price. -/
 def HashCharged (r : Execution) : Prop :=

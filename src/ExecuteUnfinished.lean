@@ -6,7 +6,7 @@ import InstructionCyclesPositive
 cycles as it had steps: every instruction and every hash call costs at least one cycle. -/
 
 namespace ShrincsGolf.Riscv
-open OracleComp OracleSpec
+open OracleComp OracleSpec RiscvZkvm.Rv64
 
 theorem execute_unfinished_steps_le (image : Image) (hash : Hash) :
     ∀ (steps : Nat) (state : MachineState),
