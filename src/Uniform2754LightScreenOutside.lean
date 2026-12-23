@@ -27,7 +27,7 @@ set_option maxRecDepth 3600
 theorem install_congr {D J : Type} (p : Placement D J) (x t : D → Ans) (v : J → Ans) (d : D)
     (hp : p.pick t = p.pick x) (ha : t d = x d) : p.install t v d = p.install x v d := by
   unfold Placement.install
-  by_cases e : ∃ i, p.pick x i = d
+  rcases Classical.em (∃ i, p.pick x i = d) with e | e
   · have e' : ∃ i, p.pick t i = d := by rw [hp]; exact e
     rw [dif_pos e', dif_pos e]
     have h1 : p.pick x e'.choose = d := by rw [← hp]; exact e'.choose_spec
