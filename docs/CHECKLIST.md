@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 24 of 213 leaf items checked; 68 more partly there.**
+**Count, 23 December: 24 of 216 leaf items checked; 68 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -290,7 +290,11 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [x] independent review of the assembly, A1, A2, R4 and the R2 repairs (`lead-build/mine/ASSEMBLY_REVIEW.md`, 23 Dec): no wrong arithmetic, no dependency cycle, no pairwise conflict found; one inconsistency (stage marks 5 and 6), repaired by A2 at zero budget cost
   - [~] the stage-mark rule made consistent in R1Stages and R2Upper (the consolidated assembly has it; the two notes still carry the old rule) — W2 says done on paper in `f9e892e93`, unread
   - [~] leftover R is exactly zero, written as a required statement: an uncovered per-tick class costs about half the whole budget, so the three residual units are not a contingency — W2 says done on paper in `f9e892e93`, unread
-  - [ ] meter transport, the sixth premise (W2 handoff, hard item 2): synchronized views give identical next requests and grants under both overrides including failed prefixes; `recreate` by chronological induction; fee sum and hit union replayed from the terminal state; averaging before the grouped induction. With a local Fable agent, 23 Dec
+  - [~] meter transport, the sixth premise: proved on paper with a changed statement (local Fable agent, `lead-build/mine/METER_TRANSPORT.md`, 23 Dec; reasoned, unread by a second party). Most of main's induction carries over (one lemma changed); attacks on cache order, struck rows, hidden labels and failed-prefix fees found nothing. A fixed-tape reserve is false, as W2 warned. Port estimate: about 26 files, 45 statements, 15 with new content
+    - [ ] change 1: "synchronized" means equal session and equal ticket list; main's `Network.direct` and `Routed.ordinary` become false and are replaced by a causality hypothesis on the ticket-indexed channel
+    - [ ] change 2 (a real defect in the routing as wired): upper merge addresses parse to the default quarter and all route to place 0, so any other active place diverges at the first fresh read of an examined merge. Fix: extend `locate` with the upper decoder (`upper_unique` is on main); failed-prefix maps must sit in the struck panel entry
+    - [ ] change 3: replay needs `Safe L` (already a hypothesis on main) for the compiled tree
+    - [ ] the seven open lemmas O1 to O7 (the `locate` port; causality for the concrete grant; failed-prefix entry agreement; override as a function of the replay class; `Safe L`; per-tick fee and mark conditions; the two changed instances)
   - [~] guarded visit (W2 handoff, hard item 3): on paper, unread (W2, `Uniform2753R3Guarded.md` `092887ce6`): failed-stage and count replay under an extended lock; fresh and reused visits under the strict budget with the 65,520.71 ceiling; rare draw under the screen from a summed strict rate below 2^-18. Under the screened census, bills and placement hypotheses
   - [x] short reliability bound in Lean: `shortChance (2^25) 0 ≤ 2^-395` in `ShortChance` (Amine), on `main` at `c6f29c949`, 23 Dec; sound build, 149 modules, 0 failures
   - [ ] the residual step of `Sparse` with the short bound substituted, and the `NewFails` replacement (private tree)
