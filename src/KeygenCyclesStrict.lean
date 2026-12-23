@@ -6,7 +6,7 @@ a closed numeral about 1.7e8 against `2^36`. So the existing `same` predicate, w
 statement needs. -/
 
 namespace Alias29.Images.Pk
-open ShrincsGolf
+open ShrincsGolf ShrincsGolf.Riscv
 
 theorem keygen_cycles_lt : Alias29.Cycles.keygen < CYCLE_LIMIT := by
   unfold CYCLE_LIMIT
