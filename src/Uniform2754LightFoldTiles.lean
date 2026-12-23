@@ -30,7 +30,7 @@ open _root_.Uniform2754.LightKernelWords
 
 theorem ContinuationTiles_of_fold {M : Bank} {q : ℕ} {p : Menu} {K : Bool → LaneTable}
     (ok : ∀ i, ∀ k ≤ q, ∀ n ≤ q-k, ∀ e ≤ n,
-      foldCheck (continuation M i) p k n e (K i k n e) = true) :
+      foldCheck (_root_.Uniform2754.LightMatrixBank.continuation M i) p k n e (K i k n e) = true) :
     ContinuationTiles M q p K := by
   intro i k hk n hn e he
   rw [← foldCheck_eq]
