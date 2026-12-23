@@ -2242,6 +2242,7 @@ globs = [
   "RootGuardCertTables",
   "RootHelpers",
   "RootHighBind",
+  "RootHighBindAt",
   "RootHighReal",
   "RootHighTape",
   "RootInactiveCells",
