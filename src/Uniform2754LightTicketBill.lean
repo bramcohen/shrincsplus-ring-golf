@@ -75,7 +75,7 @@ theorem bill_seven_zero (A : TicketInputs) (t : Fin 28) (i : Fin 3)
     (zero : A.first = fun _ => 0) : (A.bill t 7 i.val).2 = 0 := by
   have amount (q : ℕ) (ordinary : Window → ℕ) (wild : ℕ → ℕ) :
       prefixAmount q ordinary wild (fun _ => 0) = 0 := by
-    simp [prefixAmount, amountAt, _root_.Uniform2754.LightCost.sumTo_eq_range]
+    simp [prefixAmount, Later.amountAt, _root_.Uniform2754.LightCost.sumTo_eq_range]
   have num : (A.ratio t 7 i.val).1 = 0 := by
     rw [ratio, dif_pos i.isLt, zero]
     exact amount (t.val+1) (A.ordinary i 6) (A.wild i 6)
