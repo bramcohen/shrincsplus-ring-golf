@@ -2266,6 +2266,7 @@ globs = [
   "RootMainBad",
   "RootMainDetached",
   "RootMainDetachedAt",
+  "RootMainKeyed",
   "RootMainOne",
   "RootMainRate",
   "RootMainReal",
