@@ -17,8 +17,8 @@ variable (ν : Law K) (bad : K → Bad) (F : K → Frozen) (o : ∀ k, Ordinary 
 probability that the whole batch succeeds is at least 1 - 1/2^354, from `massAt`, `CountCert.probability` and the
 per-key short bound `ordinaryFailureShort`. No identification with the fuel 2^26 prior is made. -/
 
-/-- UNTESTED. Batch failure at fuel 2^25. -/
 include o in
+/-- UNTESTED. Batch failure at fuel 2^25. -/
 theorem batchFailure25 (hw : w ∈ tightTable) :
     1-(prior ν (DrawsAt (2^25) w)).ev (eventAt F w (2^25)) ≤ 1/2^354 := by
   have hn : 2^40+w.cap ≤ 2^41 := by
