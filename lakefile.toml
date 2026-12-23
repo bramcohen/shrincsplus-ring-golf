@@ -11130,6 +11130,7 @@ globs = [
   "Uniform2754LightScreenLiveOff",
   "Uniform2754LightScreenLocalPk",
   "Uniform2754LightScreenMirror",
+  "Uniform2754LightScreenOpenFiber",
   "Uniform2754LightScreenOutside",
   "Uniform2754LightScreenPaid",
   "Uniform2754LightScreenPaidZero",
