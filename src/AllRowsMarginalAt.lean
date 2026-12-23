@@ -41,7 +41,7 @@ theorem marginalAt (n : ℕ) : Assemble.scanMarginal (CountCert.scansAt ν bad F
 `scansAt (n+1)` model. -/
 theorem successfulAt_model (n : ℕ) (g : K × Sample P → ℚ) :
     (successfulAt ν bad F o w n).ev (fun s => g (readoutAt F w (n+1) s)) =
-      (CountCert.model (CountCert.updated (CountCert.scansAt ν bad F o (n+1)) w
+      (FitsCert.model (CountCert.updated (CountCert.scansAt ν bad F o (n+1)) w
         (CountCert.positiveAt ν bad F o n w)) w).ev g :=
   (marginalAt ν bad F o w n g).trans (CountCert.onSuccessAt ν bad F o n w g)
 
