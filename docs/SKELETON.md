@@ -411,6 +411,23 @@ the 2,753 quote; the batched lower targets that the Lean actually proves already
 | after the batched targets | 248.42 | 339.35 |
 | after Dual (170.71) and the width-grouped short terms (159.85) | **−82.14** | **+8.78** |
 
+Where the 336.21 goes, by line (Amine, literals read from main, sums exact):
+
+| price | quote for 2,753 | batched target on main | difference |
+|---|---|---|---|
+| three | 1,870.230649 | 1,870.230649 | 0 |
+| complete | 376.549258 | 376.549258 | 0 |
+| incomplete (gap) | 482 | 508.13 | +26.13 |
+| late | 829.896244 | 1,144 | **+314.10** |
+| retained: warm | 958.608 | 951.624 | −6.98 |
+| retained: terminal | 114.622011 | 117.578906 | +2.96 |
+| total | 4,641.228162 | 4,977.434813 | +336.206651 |
+
+So nearly all of it is one booking: the batched `late` cap of 1,144 against 829.9 in the
+quote. `Batched:25` shows the cap only has to exceed 870,209,284 ticks (829.896 μG), so
+the 314 μG is headroom chosen for the batched late proof, not a measured cost. Whether
+`late` can be proved nearer 830 decides most of the phase-two room.
+
 Before any overlap between these charges is credited. So candidate B is not optional if
 `deep` goes the coarse way, and the coarse route for `deep` then uses essentially all of
 the room, leaving nothing for coarsening the block tables. Phase two needs a ranking
