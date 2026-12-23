@@ -32,9 +32,7 @@ theorem getByte_writeBytesAsWords_ne_range (s : MachineState) (base : Nat)
       (Nat.mod_lt _ (by decide)) (by rw [hsrc]; omega)
     intro k hk heq
     have h1 := congrArg BitVec.toNat heq
-    rw [BitVec.toNat_add, BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_ofNat,
-      BitVec.toNat_ofNat, hsrc] at h1
-    rw [Nat.mod_eq_of_lt (by omega : 8 * 0 < 2 ^ 64)] at h1
+    simp only [BitVec.toNat_add, BitVec.toNat_ofNat] at h1
     omega
 
 #print axioms getByte_writeBytesAsWords_ne_range
