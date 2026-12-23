@@ -1,6 +1,5 @@
-import RetryState
+import RetryScan
 import ShortChanceOldLoss
-import RootCountScan
 namespace Short2755.Primary.RootGame.RetryBudget
 open Windows RateAudit FitsCert ShrincsGolfCandidate.CodeW CountCert
 open Grid.Join.CoverageSplit Grid.Join.CoverageSplit.RootInput Placement.Decode
