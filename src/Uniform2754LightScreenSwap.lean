@@ -24,16 +24,16 @@ variable {D : Finset Query} (sites : siteBook ⊆ D) (roots : book ⊆ D) (cb : 
 variable (dec : Snapshot D → BitVec 256 → Option Answer) (a : Player)
 
 /-- UNTESTED. With a stable decoder the side draw of the refreshed key is the side draw of the key. -/
-theorem sideDraw_refreshed (ok : Contains D) (x : Snapshot D) (r : Starts)
-    (hdec : dec (Salted.refreshed ok x r).1 = dec x.1) :
+theorem sideDraw_refreshed (ok : Salted.Contains D) (x : Snapshot D) (r : Starts)
+    (hdec : dec (Salted.refreshed ok x r) = dec x) :
     sideDraw dec a (Salted.refreshed ok x r) = sideDraw dec a x := by
   unfold sideDraw
   rw [hdec]
   rfl
 
 /-- UNTESTED. The starts commute past the side draw; `F` stays evaluated on the refreshed key. -/
-theorem extended_swap (ok : Contains D)
-    (hdec : ∀ x r, dec (Salted.refreshed ok x r).1 = dec x.1) (F : Snapshot D × Side → ℝ≥0∞) :
+theorem extended_swap (ok : Salted.Contains D)
+    (hdec : ∀ x r, dec (Salted.refreshed ok x r) = dec x) (F : Snapshot D × Side → ℝ≥0∞) :
     expectedValue (extended sites roots cb (sideDraw dec a)) F =
       expectedValue (poolKeys sites roots cb) (fun x =>
         expectedValue (sideDraw dec a x) (fun s =>
