@@ -20,7 +20,7 @@ theorem initialState_sign_getMem_zero (submission : Submission)
   obtain ⟨secretKey0, message0⟩ := input
   have hl : ∀ {n : Nat} (x : Bytes n), (bytes x).length = n := by
     intro n x; simp [bytes]
-  refine initialState_getMem_zero submission .sign input a ?_ ?_ ha2 hdata
+  refine initialState_getMem_zero submission .sign (secretKey0, message0) a ?_ ?_ ha2 hdata
   · intro p hp
     simp only [inputBuffers, List.mem_cons, List.not_mem_nil, or_false] at hp
     rcases hp with rfl | rfl <;> simp only [hl, hk, hm] <;> omega
