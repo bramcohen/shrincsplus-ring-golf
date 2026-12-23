@@ -30,7 +30,7 @@ theorem LocalBudget.block {t : Fin 28} {a : ℕ} (h : LocalBudget t a) :
   intro j lo hi
   have e : j = t := Fin.ext (by omega)
   subst j
-  simpa only [if_pos rfl] using h
+  simpa only [if_pos rfl, eq_self, if_true] using h
 
 theorem BudgetBlock.join {lo mid hi a b : ℕ}
     (left : BudgetBlock lo mid a) (right : BudgetBlock mid hi b) :
