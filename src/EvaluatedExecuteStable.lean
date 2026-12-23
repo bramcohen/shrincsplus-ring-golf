@@ -33,7 +33,7 @@ theorem evaluated_execute_stable (image : Image) (hash : Hash) :
       rw [show n + 1 + extra = (n + extra) + 1 by omega]
       rcases hf : fetch image s with _ | i
       · rw [evaluated_fetch_none hash (n + extra) hf, evaluated_fetch_none hash n hf]
-      · by_cases hE : i = .base .ECALL
+      · rcases Classical.em (i = .base .ECALL) with hE | hE
         · subst hE
           by_cases h0 : s.getReg .x5 = 0 ∧ hashArgumentsValid s = true
           · have h' : (evalWithAnswerFn hash
