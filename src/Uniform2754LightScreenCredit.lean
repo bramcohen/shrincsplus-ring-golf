@@ -18,7 +18,7 @@ noncomputable section
 variable {D Msg : Type} [DecidableEq Msg]
 
 /-- UNTESTED. A witness for an amount is a witness for any smaller amount. -/
-theorem Witness.mono {x : ℚ} {q : ℕ} {a b : ℝ≥0∞} (h : b ≤ a) (w : Witness x q a) : Witness x q b :=
+def Witness.mono {x : ℚ} {q : ℕ} {a b : ℝ≥0∞} (h : b ≤ a) (w : Witness x q a) : Witness x q b :=
   ⟨w.S,w.finite,w.law,w.hist,w.reward,h.trans w.covers,w.terminal⟩
 
 /-- UNTESTED. The main term is monotone in the auxiliary function. -/
@@ -30,7 +30,7 @@ theorem main_mono (g : Game D) (aux aux' : Aux D Msg) (h : ∀ b e t, aux' b e t
   · exact h b e t
 
 /-- UNTESTED. `Fixed` for an auxiliary function gives `Fixed` for every pointwise smaller one. -/
-theorem Fixed.mono (g : Game D) (adv : Adv Salt Msg D) (q L : ℕ) {aux aux' : Aux D Msg}
+def Fixed.mono (g : Game D) (adv : Adv Salt Msg D) (q L : ℕ) {aux aux' : Aux D Msg}
     (h : ∀ b e t, aux' b e t ≤ aux b e t) {b e : List D} (f : Fixed g adv q L aux b e) :
     Fixed g adv q L aux' b e :=
   Witness.mono (expectedValue_mono _ fun t => main_mono g aux aux' h b e t) f
@@ -98,7 +98,7 @@ theorem LocalTest.of_least (aux : View → ℝ≥0∞) (hP : P r T)
   ⟨t.kg,t.mirror,t.paid,fun rem => credit_le_leastAux w sk a Q L s pk g G P credit r T hP rem⟩
 
 /-- UNTESTED. `Fixed` for an auxiliary function that dominates the least one holds for the least one: `Fixed` does not bound it from below. -/
-theorem fixed_least (aux : View → ℝ≥0∞) (hle : ∀ c, leastAux w sk a Q L s pk g G P credit c ≤ aux c)
+def fixed_least (aux : View → ℝ≥0∞) (hle : ∀ c, leastAux w sk a Q L s pk g G P credit c ≤ aux c)
     (adv : Adv Salt Message Answer) (q : ℕ) (b e : List Answer)
     (f : Fixed g adv q L (observedCore aux) b e) :
     Fixed g adv q L (observedCore (leastAux w sk a Q L s pk g G P credit)) b e :=
