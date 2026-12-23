@@ -23,7 +23,7 @@ variable (row : Row)
 namespace Local
 
 /-- UNTESTED. The comparison of `assess` at any smaller amount. -/
-theorem assess_le (law : 𝒮[accDist (config g)] = 𝒮[decodeLaw dec]) (perm : permitted (Q-2) L)
+def assess_le (law : 𝒮[accDist (config g)] = 𝒮[decodeLaw dec]) (perm : permitted (Q-2) L)
     (G : Starts → DigTab → Hash) (credit : Starts → DigTab → ℝ≥0∞)
     (aux : View → ℝ≥0∞) (small : ∀ c, aux c ≤ 1)
     (fixed : ∀ b e : List Answer, b.length = L → e.length = row.cap →
