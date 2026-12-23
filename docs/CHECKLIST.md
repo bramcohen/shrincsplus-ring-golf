@@ -129,7 +129,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [ ] lands on `main` with no hypotheses
 - [ ] 2.1.3 `three` (1,870.2 μG)
   - [x] the branch `bramcohen/w2-three` (73 modules, the three-grid opening) builds sound in isolation (6,396 modules, 0 failures, 0 private-only imports) and is merged on public `main` at `211d92210`, 23 Dec. This attaches the root's files to `main`; it does not by itself say the root's price is proved
-  - [~] grid (W2's branch; building)
+  - [~] grid (W2's branch; built and merged, see the line above; whether it proves the full grid statement is not yet read)
   - [ ] grid cap and excess proof
   - [ ] lands on `main` with no hypotheses
 - [ ] 2.1.4 `complete` (376.5 μG)
