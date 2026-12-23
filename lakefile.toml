@@ -2156,6 +2156,7 @@ globs = [
   "RootAssembleLift",
   "RootAssembleModel",
   "RootAssembleScan",
+  "RootAssembleScanAt",
   "RootAtoms",
   "RootCountAppend",
   "RootCountBatch",
