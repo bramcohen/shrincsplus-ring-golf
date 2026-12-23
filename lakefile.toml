@@ -1883,6 +1883,7 @@ globs = [
   "Coupling",
   "Coverage",
   "CreditAudit",
+  "DataBaseFit",
   "DataBaseMono",
   "Departure",
   "Digest",
