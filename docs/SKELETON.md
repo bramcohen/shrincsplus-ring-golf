@@ -373,6 +373,22 @@ Plan, in the four-stage order (nothing here is started in Lean):
    hypertree step that pays for it in the limit it consumes, and rank the pairs.
 4. Only then a decision, and only then proofs.
 
+### Phase two, first screen: what the room can buy in `deep` (W2, 23 December)
+
+From archived model values (floating, one-sided); the physical proofs behind the coarse
+forms are open. Room: 584.63 μG, or about 675.5 with candidate B.
+
+| coarsening | price | replaces |
+|---|---|---|
+| Dual endpoint table in place of the exact fold | 170.71 μG | a proof that the Scout numerators cover the Lean fold; the 599 Dual modules already exist |
+| `shortFine` / `short` / `other`: one quote per date, the date's maximum, repeated across endpoints | 337.22 μG (240.22 + 0.003 + 97.00) | about 3,400 individual numbers that have never been produced; `other` then needs one sum-over-classes lemma per date |
+| the same, grouped by width as well | 159.85 μG | same, with a slightly finer table |
+| Dual with a 5-load-bin dyadic envelope | 476.55 μG in place of 187.21 | most of the 599 per-row modules; unproved |
+| probability ≤ 1 for the short terms | fails by orders of magnitude | n/a |
+
+Both first rows together cost 507.93 μG and leave 76.69 of 584.63 (167.6 with B). With
+the width grouping: 330.56, leaving 254.07 (345.0 with B).
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
