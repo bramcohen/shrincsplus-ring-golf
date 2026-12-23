@@ -15837,6 +15837,7 @@ globs = [
   "UnitLabel",
   "VerificationCompressionCeiling",
   "VerificationCycleCeiling",
+  "VerificationExecCeilings",
   "VerifyBranchTerminates",
   "WeakMask",
   "WeakMean",
