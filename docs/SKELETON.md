@@ -243,6 +243,24 @@ attempts do not lower a maximum per-query charge; the pool is set by the ring la
 the acceptance constant; more offers buy about 0.000026 bits per draw. The masses, loss
 allowance and top term can improve but do not bind.
 
+**Finding 3: one exchange does exist, through digest acceptance (W2, paper model, not
+reproduced).** Lowering acceptance makes every unit cap smaller and costs signing
+compressions, not cycles; fuel does not bind.
+
+| knob | sign reserve after | pool gain | needs |
+|---|---|---|---|
+| `K` 4379 → 4350 (K must move in steps of 29) | −305, infeasible | 4.69 unscaled μG per unit of `K` | n/a |
+| `Q2` 16773 → 16713 (reject the last indices at the same limb check; `Q2` is independent of `Q3`) | +125 | about 73 unscaled μG | fresh physical draw, mark and carry statements; the scale and header ledger; retry and schedule arithmetic |
+| `Q2` → 16699 | +8 | about 90.9 unscaled μG, or 27.6 μG if only the 6,237.84 slice scales | same |
+
+Rate: 1.223 unscaled μG per unit of `Q2`, conditional and linear only locally. So the
+627 calls of signing reserve are worth roughly 28 to 91 μG of price room, at the cost of
+restating the acceptance constant through the ring-layer scale, as the 2,754 retarget did
+with 4379/4002. Held as candidate B: taken only if phase two shows the room is needed.
+
+Cycles do not convert to wire bits: the best found is 0.00003 bits. The only wire trade
+is HT3's fourth modulus 56 → 57, +0.0255 bits for 32 sign and 32 keygen reserve.
+
 **Consequence.** Phase one for the hypertree side is essentially done: keep the base
 design. Buying more security means retuning the ring layer itself (block sizes,
 acceptance, radix), which is Bram's side of the design, or converting the unspent cycles
