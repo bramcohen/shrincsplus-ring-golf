@@ -2322,6 +2322,7 @@ globs = [
   "ShortChanceMix",
   "ShortChanceMono",
   "ShortChanceQStep",
+  "ShortChanceRPow",
   "ShortChanceRat",
   "ShortChanceStep",
   "ShortChanceVar",
