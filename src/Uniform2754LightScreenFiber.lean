@@ -32,9 +32,7 @@ theorem fiberSig_spec (G : Hash) (fib : FibTab) (sk : SecretKey) (d : Dig)
   unfold fiberSig
   have h : ∃ p : Starts × DigTab, Sup p.1 p.2 ∧ opening d p.1 p.2 m = opening d r T m :=
     ⟨(r,T),hs,rfl⟩
-  rw [dif_pos h]
-  obtain ⟨hs',he⟩ := h.choose_spec
-  exact uni _ _ r T hs' hs m he
+  exact (dif_pos h).trans (uni _ _ r T h.choose_spec.1 hs m h.choose_spec.2)
 
 /-- UNTESTED. The physical environment with the chosen signer is on the path at every supported draw. -/
 theorem onPath_fiber {S : Type} (G : Hash) (fib : FibTab) (tp : Coins) (sk : SecretKey) (d : Dig)
