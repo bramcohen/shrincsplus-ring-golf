@@ -859,6 +859,23 @@ interface the blocks see stays fixed** (ticket law, positions, coverage, caps); 
 be established anew is the physical masks and the decoder. Open: where `Checks store`
 comes from.
 
+**The fixed-row price bound is already a theorem on main (W2; statements checked by the
+lead on `dd3892245`, `src/Uniform2754FinalSchedule.lean`).** With `Fits room` and
+`0 ≤ room + gain`, and `1 ≤ q ≤ 2^127`:
+
+- `strongSchedule`: there exist `L` and a row `w`, permitted, such that for every strong
+  key and every adversary, `quote q v.game a L w ≤ allowanceAt q`;
+- `weakSchedule`: there exists a row `w` such that for every usable failure set, input,
+  adversary and `n ≤ 2^41`, `quote + retry ≤ 3·allowanceAt q`.
+
+Here `quote` is the sample expectation of `Stopped.charge` at a fixed row, which is the
+charge `J` of reduction lemma 24, and in both the row is chosen **outside** the player.
+So join inputs 2 and most of 6 collapse to: `Fits room`, `0 ≤ room + gain`, and a proof
+that the physical payoff is at most that quote. No `splitRisk` rewrite and no conditional
+rational law are needed beyond averaging a uniform inequality. Type note: the frozen
+2,753 design uses the 2,754 digest (`K = 4379`, `T = 98791`), so the games to use are
+`Strong2754.Spec.game` and `Wide.Scan2754.game`, not the 2,755 decoder.
+
 Decode and reduce lower counts (Amine, same day, reading only): the smallest fibre of
 `decode` has density at least `1 − 65/2^64` and of `reduce` at least `1 − 2^-128`, so both
 constants in the chain hold; the hand arithmetic cross-checks against `rate` in
