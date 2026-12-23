@@ -37,5 +37,6 @@ def flagAt (T : ℕ) (i : IndexAt a F o w q oth adv T) (j : ℕ) : Prop :=
     (((Counter92.tapeSample T ((A) i.1) ((D) i.1) (oth i.1) (adv i.1) q (2^40) w.cap).out i.2).1.take q)
     ((Counter92.tapeSample T ((A) i.1) ((D) i.1) (oth i.1) (adv i.1) q (2^40) w.cap).out i.2).2.1 j
 
+#print axioms flagAt
 end
 end Short2755.Primary.RootGame.CellChoice.Build
