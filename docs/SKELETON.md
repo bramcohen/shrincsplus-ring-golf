@@ -1118,6 +1118,18 @@ than we had before."
   joint law from the cap-two stage bounds: **66.47 μG in schedule allowance**. Not yet
   shown to be the same amount of `Fits` headroom; needs `HeaderValid` and the schedule's
   consumers re-routed. Against the present 248 μG of room, that is about a quarter more.
+- **Filed and reproduced** (`Uniform2753HypertreeLedger.md`,
+  `uniform2753_hypertree_ledger.py`, `8cc477764`; exact rational replay rerun by the
+  lead in a clean directory with its two helper scripts): floor 977,099.2366 μG with
+  padding `2.2e-10`; `half131` 66.2017; legacy to final 66.4275; blend 0.0241; new
+  tails 0.0157; total 66.4673. Every other hypertree charge is negligible at H: the
+  seven tails sum to about `2.4e-8` μG, the fixed terms and bias to under `1e-18`. So
+  the hypertree side is one exact floor plus one recoverable interface slack, and
+  nothing else of size.
+- Route for the 66.43: stop `HeaderValid.funded2754` at `strongAt` plus the terminal
+  fee and compare `q(v + fee)` directly with `(qu/β − 2^-160 − q·perAction)/reducedTier`;
+  lift the weak and untouched rows through `pay_limit`. **No price credit until every
+  affected window is checked.**
 
 ## Status by stage
 
