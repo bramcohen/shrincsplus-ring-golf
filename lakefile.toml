@@ -1939,6 +1939,7 @@ globs = [
   "GuardSibling",
   "High",
   "HighBands",
+  "HighBandsKeyed",
   "HighBandsReal",
   "HighMix",
   "HighMono",
