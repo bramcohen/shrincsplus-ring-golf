@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 27 of 218 leaf items checked; 67 more partly there.**
+**Count, 23 December: 27 of 221 leaf items checked; 67 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -307,7 +307,11 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [~] endpoint theorem restated with two units of fixed loss (`mixed_horizon` carries one) — W2 says done on paper in `f9e892e93`, unread
   - [~] the ticket history J given one definition (two across notes, agreeing only on unstruck rows) — W2 says done on paper in `f9e892e93`, unread
   - [~] A1's table of uses checked against source (Dan, 23 Dec): listed rows confirmed or confirmed with conditions; four consumers had no row. Reviewer's verdict on the four: none leaks to the player, the budget does not move; three need a row with an obligation, one needs a wording change
-    - [ ] chain-value cache: show for the nine files mentioning `recordTo`/`recordTip` that cached chains flow only into `marksAt` at the selected cuts (a reader of any other index would be a real pre-issuance leak). Dan reading the nine files
+    - [~] chain-value cache: traced through the nine files by Dan (23 Dec) and judged intact by the reviewer. Layers 0 to 2 store nothing; layer 3 keeps every eighth value and its only reader runs at release for the selected leaf; its up-to-7 re-asked queries per chain are signer-private and already in the call bill (at most 154 on success). Reasoned from definitions, not checked in Lean
+      - [ ] no reader of the sparse-cache region other than `openTop`
+      - [ ] the saved first-tip query feeds only the address of the first leaf query
+      - [ ] the preview buffer holds only final tip projections, never the triple or a double's first answer
+    - [ ] lower-ring `takeLast` (new row, found by Dan): a chain word is copied to a slot when its serial equals `want` or `guard`. In signing this is the release mechanism; prove the two targets depend on the ticket digits alone and the copy reaches only the primitive sends. In key generation (targets 0 and 1 at row 45) the selection is untraced
     - [ ] salt answer: write the statement that the public transcript before the first sign on a message is independent of that message's start (the retry term needs it; no note states it)
     - [ ] public-key root: add the row for the about 2.32 bits the key carries about the top pair (already accounted in the root rate by the factor 5)
     - [ ] header word 0: "site" means the low 40 bits; the decoder masks before computing the site; disjointness for any mask bits; the hidden-input flag compares the full 129-bit node
