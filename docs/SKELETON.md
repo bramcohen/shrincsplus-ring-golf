@@ -633,6 +633,17 @@ not in `src/` on main though listed in the lakefile (generated, checked by sha25
 known local-staging arrangement). Whether the late assembly branch discharges the
 premises is what the `lateclose` build lane is for.
 
+On the late assembly branch (`375d6f7b`, Amine, reading only): loads 3 to 6 of the direct
+piece are supplied (twelve cases closing on named total theorems); the incomplete piece
+uses the series route, whose suppliers are theorems over generated modules committed in
+`src` (no `sorry`); the projected term is from a generated module. The one premise with
+no supplier in git is the direct census for loads 7 to 28, `Complete.highLoads`, from
+`Uniform2754ChainLateProofSatHighLoads`, which is not on any branch. That module is
+generated (`generators/sat/full.py`, 22 per-load fee modules) and is staged in the lead's
+`lateclose` lane, so the lane resolves it; **the late price is closed only if that lane
+builds it**, and a fresh clone cannot. Lane status: running, no failures so far, no
+summary line yet.
+
 What the 312.6 μG spent on `late` bought: the weighted route shares checked rate
 matrices across the direct census, projected rows and incomplete series, in place of 66
 row-price comparisons plus a pooled residual bound on the legacy route. Net size
