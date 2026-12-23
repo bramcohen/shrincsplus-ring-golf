@@ -1179,6 +1179,16 @@ about 70 modules together, and one certificate closed by `decide`,
 holding. This bears on the adopted ruling (signer `2^25`, game line `2^26`, shared-prefix
 alignment); put to W2 to reconcile.
 
+**Reconciled (W2; arithmetic rechecked by the lead).** `RetryBudget.R = 119999/120000`,
+so `R^(2^25) = 2^-403.41`, still below `2^-389`; the certificate is in any case
+dominated by its other term, `D^26 = 2^-390` with `D = 1/32768`. So the strong bound
+`≤ 2^-389` survives at `2^25` unchanged, and `FinalRetry.lower` gives
+`≤ 2^-390 + 2^-273 < 2^-272`. Dan's reading of the code is right: `T` is the modelled
+signer length, distinct only from `q`. **Ruling revised: use `T = 2^25` consistently**
+(about 70 modules, mechanical), provided every `T`-specific inequality checks, in place
+of carrying two values with an alignment lemma. W2 is checking the other dependencies
+that are not monotone in `T`.
+
 ### Hypertree side in closed form: first results (W2, 23 December; in progress)
 
 Bram: "hypertree constructs can be analyzed in a fairly closed form way so we should be
