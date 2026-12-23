@@ -952,6 +952,22 @@ not selected; no concrete dispatch law has been identified that makes `δ₀ = 0
 `E Pr[P] ≤ E A + Pr[U ∧ P ∧ ¬K]`. No usable-weighted equality is required. What remains
 is the physical dispatch on usable keys.
 
+**Interface defect found in `Valid.consistent` on main (W2, source audit of `dd389224`;
+unresolved, fix being worked out).** `Resolver:23` demands `oracle W q = W[addr q]` for
+**every** one-block query, and message queries are one-block queries
+(`Alias29ColumnMessage.msg = mkQuery 1`; `Alias29Query:65`). But
+`PhysicalObserved.rebuild` puts the row `u` at the message frames, and
+`PhysicalRaw.rawAverage` draws the table `W` and the row `u` independently. So a kept
+winning tuple would need `W` and `u` to agree on all message frames: probability at most
+`2^-256` even for one frame. As stated, then, `valid` can hold only on a negligible set,
+`keep` would reject essentially every win, and the kept route would bound nothing
+useful. The support restriction does not repair it. Repair direction: localize
+`Consistent` to the menu addresses actually selected, and preserve the exterior through
+`OutsideOK`. This concerns the kept-run interface on main as it stands (so the 2,754
+theorems that take an `Execution` as a hypothesis too: they are sound, but the
+hypothesis may not be satisfiable as written); it is exactly the kind of thing the join
+exercise was meant to find before Lean was written against it.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
