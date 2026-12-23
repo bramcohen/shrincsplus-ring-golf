@@ -24,7 +24,7 @@ theorem kernelPrice_eq (q : ℕ) (p : Menu) (K : LaneTable) (w : Window) (n e : 
   simp only [kernelPrice, lightSumTo_eq, kernelWeight, sum_mul]
   refine sum_congr rfl fun g _ => sum_congr rfl fun d _ => ?_
   by_cases zero : K w.k n e g d = 0
-  · simp only [zero, if_pos rfl, zero_mul, mul_zero]
+  · simp [zero]
   · simp only [if_neg zero, recordFactor]
     ac_rfl
 
