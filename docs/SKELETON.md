@@ -1097,6 +1097,17 @@ byte-binding lemmas (`Uniform2753WireBinding.boundGates`, `uniqueBytes`) are par
 and `KeptCache.Service.check` is an arbitrary callback, so the concrete verifier still
 has to be tied in.
 
+*The descent, derived from one invariant (W2; `Uniform2753FirstRows.md` `d1f2c36ce`,
+`Uniform2753LowerRows.md` `a7f8b2767`; conditional, paper).* Define, for row `j`, value
+`x` and degree `d`: `Allowed(j, x, d)` = joined at `(45 − j, j + 1)` or some helper
+sends `x` at degree at least `d`. It is closed downward in degree and through all pair
+calls, so the public set stays inside it if the direct grants do. Rows 0 and 1 follow
+with recognition at `h(0)` supplying the half degree (`half_ready`); all 44 lower rows
+and the guard follow from the same single release invariant, including the row-45 base
+and the two distinct guard witnesses. **What remains is physical and named:** that the
+actual grants satisfy the invariant (provenance below row 1), the owner-root
+correspondence, and the correspondence with the concrete verifier.
+
 *First shortfall term (`Uniform2753Disintegration.md`, `594471cce`).* A coupling that
 makes it zero under program and tape agreement and placement hypotheses, with a
 conditional inactive-block construction; stability of the fixed failures is separate.

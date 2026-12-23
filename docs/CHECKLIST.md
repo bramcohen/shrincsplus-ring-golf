@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 8 of 73 leaf items checked; 16 more partly there.** Update this line whenever a box
+**Count, 22 December: 8 of 75 leaf items checked; 18 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 Background and the record of findings: `docs/SKELETON.md`. The reduction as one theorem:
@@ -78,9 +78,12 @@ Background and the record of findings: `docs/SKELETON.md`. The reduction as one 
   - [ ] `valid` proved outright for the service
   - [~] outside-event case localizes to a real prefix (argument on paper, from lemmas on `main`)
   - [~] certificate case: transport to the winning table (written up)
-  - [ ] certificate case: verifier descent, case "decoder returns none yet accepted"
-  - [ ] certificate case: verifier descent, case "submitted ticket uncovered"
-  - [ ] certificate case: verifier descent, case "same salt, different response"
+  - [ ] certificate case: verifier descent
+    - [~] rows 0 and 1 from the release invariant (written, conditional)
+    - [~] the 44 lower rows and the guard from the same invariant (written, conditional)
+    - [ ] the actual grants satisfy the release invariant (provenance below row 1)
+    - [ ] owner-root correspondence
+    - [ ] correspondence with the concrete verifier: decoder returns none yet accepted; submitted ticket uncovered; same salt, different response
   - [ ] byte binding for the concrete verifier
   - [ ] signer shortened to `2^25`: short `clear` substituted in four modules; shared-prefix alignment
 - [ ] 2.2.5 Group 3: the comparison of observed wins with kept wins
