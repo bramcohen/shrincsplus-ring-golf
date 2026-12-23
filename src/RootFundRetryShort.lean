@@ -21,6 +21,7 @@ open scoped ENNReal
 open scoped Classical
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97 (ev_const probEvent_eq_ev_ind ind_of ind_of_not)
 variable {K Msg : Type} [DecidableEq Msg] (keys : ProbComp K)
+  (F : K → Frozen) (q : ℕ) (oth : K → ProbComp Bool) (adv : K → Adv Salt Msg Digest)
 
 /-! UNTESTED. The good-key retry risk of `retryRisk` at the shorter fuel 2^25: the same expectation bound
 1/2^348 holds for at most 2^41 requests, from `RetryBudget.ordinaryFailure25`. The fuel 2^26 definitions are
