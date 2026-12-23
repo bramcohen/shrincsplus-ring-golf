@@ -340,6 +340,28 @@ checked: that the fold dominates the physical price (`ProjectedSound`, a hypothe
 both routes), that `W5Upper.cpp` implements the Lean fold, and that the cell selection
 equals the Lean `proj`.
 
+### Ring-layer parameters: opened for analysis (Bram, 23 December)
+
+Bram: looking at modifications of the ring-layer parameters is reasonable alongside the
+hypertree trades, but it "should involve a thorough analysis of how it could be tweaked
+and whether that would increase/decrease the signature time, signature size, and
+verification time and then working out which is the positive gradient against the
+hypertree tradeoffs".
+
+Plan, in the four-stage order (nothing here is started in Lean):
+
+1. **Inventory** (lead's agent, running): every ring-layer parameter with where it is
+   defined and which of size, signing work, verification work and security it feeds;
+   every existing estimator and what it takes as input; every past parameter study and
+   its stated conclusion. Output `lead-build/ringknobs/INVENTORY.md`.
+2. **Sensitivities** (W2): for each ring-layer knob, the recomputed effect of one step
+   on wire bits, signing compressions and cycles, verify calls and cycles, and the
+   security price (pool μG, `c`), as rows on the same constraint sheet as the hypertree
+   knobs, with which ones are estimated and how.
+3. **Gradient**: pair each ring-layer step that gains security with the cheapest
+   hypertree step that pays for it in the limit it consumes, and rank the pairs.
+4. Only then a decision, and only then proofs.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
