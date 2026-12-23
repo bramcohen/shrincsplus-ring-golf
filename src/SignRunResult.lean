@@ -16,6 +16,7 @@ theorem Submission.run_sign_output_eq_some_iff (submission : Submission) (hash :
   rw [Submission.run_output_eq]
   by_cases hx : (submission.exec hash .sign input).exit = .success
   · simp [hx, readOutput, Submission.exec]
+    try exact ⟨fun h => Option.some.inj h, fun h => by rw [h]⟩
   · simp [hx, Submission.exec] at *
 
 theorem Submission.run_sign_output_eq_some_iff_80 (submission : Submission) (hash : Hash)
