@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 10 of 120 leaf items checked; 48 more partly there.** Update this line whenever a box
+**Count, 22 December: 10 of 120 leaf items checked; 49 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -181,7 +181,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [~] R1Exchange · Reindexing the masked installed reward and splitting at first difference gives the inclusive comparison.
     - [~] R1Detached · Apply recovery and scheduled bounds on invariant fibres, carrying the mean debit once before mixed_horizon.
   - [ ] physical obligations, no argument yet
-    - [ ] Data · Couple the installed trial, failure keys, masks, player coins, canonical packet and reconstructed raw tables on one law.
+    - [~] Data · Couple the installed trial, failure keys, masks, player coins, canonical packet and reconstructed raw tables on one law. (Argument written, `Uniform2753R1Law.md` `4cc635be5`; needs four source checks: fixed-request placement separation, lost/detail identity, common upper success across paths, local separation)
     - [ ] Data · Check all invoked packet positions and reductions on the 2,753 port, including domain coverage and any changes to legacy tips.
     - [~] Execution · Prove the concrete public key and detached local signer factor through the high seed and authorized data at fixed starts. (Yes on paper for the actual scheme: `Uniform2753R1HighSeed.md` `e90aed7b9`; awaiting second read)
     - [ ] Execution · Show all selected-row consistency, pk, budget and call premises on positive raw rows.
