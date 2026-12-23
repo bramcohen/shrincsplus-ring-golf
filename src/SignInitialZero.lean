@@ -17,6 +17,7 @@ theorem initialState_sign_getMem_zero (submission : Submission)
     (hdata : Riscv.dataBase (submission.image .sign) +
       (submission.image .sign).data.length + 8 < 2 ^ 64) :
     (initialState submission .sign input).getMem a = 0 := by
+  obtain ⟨secretKey0, message0⟩ := input
   have hl : ∀ {n : Nat} (x : Bytes n), (bytes x).length = n := by
     intro n x; simp [bytes]
   refine initialState_getMem_zero submission .sign input a ?_ ?_ ha2 hdata
