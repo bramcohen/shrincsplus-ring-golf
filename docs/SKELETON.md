@@ -10,6 +10,20 @@ Status of the skeleton file itself: written 23 December, not yet compiled.
 
 Written arguments from earlier rounds, by part: [CARRIED_ARGUMENTS.md](CARRIED_ARGUMENTS.md).
 
+## What is fixed and what is not (Bram, 23 December)
+
+- **Well worked:** the lower blocks. Their sizes went through many iterations with
+  security estimates.
+- **Not set in stone:** the exact structure overall, which may still be optimised, and
+  above all **the integration with the hypertrees**, which was a quick update after the
+  last record broke and has had much less work.
+
+Consequence for this document: where a proof obligation in the upper trees or at the
+seam between the halves is awkward (the release rule, the price interface, the keygen
+compression budget, the sign cycle bound), changing the design there is a legitimate
+move, to be weighed against proving the design as frozen. `Uniform2753Frozen.md` is the
+current candidate, not a constraint.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
