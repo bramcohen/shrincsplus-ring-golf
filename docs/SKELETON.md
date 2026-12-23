@@ -1163,6 +1163,21 @@ identical to sign, so the tables are the same constants; the eight location lemm
 exist in the form the generic theorems name; a checklist of the eight instantiations is
 in his `LINKS_VERIFY.md`. One open point: `leaf_pos`'s second argument is loaded from
 offset 104 of a record whose location in the verify image is not traced.
+Closed (Dan, computed): the record is `ro`, at the same address in both images, built
+by the same four instructions; offset 104 holds 512, 960, 512, 312 for layers 0 to 3,
+which is `htDeep`. So verify reads it from the same record as sign, under a hypothesis
+`CallVerify.verify` already carries.
+
+**`2^26`, classified (Dan, by syntactic context over the 83 modules).** Game model of
+the signer scan (first argument of the tape functions): 48 modules; cycle and
+compression arithmetic: 18; machine and image side (fuel, frames, the counter as an
+immediate in the sign code): 9; unrelated bounds: 7; unparsed: 15. His reading: by form
+there is **no separate game horizon**; `2^26` in the game is the length of the signer's
+scan tape, the same quantity as the machine counter, so shortening the scan would move
+about 70 modules together, and one certificate closed by `decide`,
+`RetryBudget.R^(2^26) ≤ 1/2^389`, tightens when the scan shortens and could stop
+holding. This bears on the adopted ruling (signer `2^25`, game line `2^26`, shared-prefix
+alignment); put to W2 to reconcile.
 
 ### Hypertree side in closed form: first results (W2, 23 December; in progress)
 
