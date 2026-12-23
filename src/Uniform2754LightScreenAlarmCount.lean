@@ -53,7 +53,9 @@ theorem union_singletons_indep {Ω A : Type} [Fintype Ω] [Nonempty Ω] [Fintype
 theorem ev_union_singletons {A : Type} [Fintype A] [Nonempty A] (q : ℕ) (g : Fin q → A) :
     expectedValue (uniform A) (fun s => ENNReal.ofReal (((if ∃ i, g i = s then (1:ℚ) else 0 : ℚ)) : ℝ)) ≤
       ENNReal.ofReal ((((q:ℚ) / (Fintype.card A : ℚ) : ℚ)) : ℝ) := by
-  rw [uniformMean _ (fun s => by split <;> norm_num)]
+  have h := uniformMean (A := A) (fun s => if ∃ i, g i = s then (1:ℚ) else 0)
+    (fun s => by by_cases e : ∃ i, g i = s <;> simp [e])
+  refine (le_of_eq h).trans ?_
   exact ENNReal.ofReal_le_ofReal ((Rat.cast_le (K := ℝ)).mpr (union_singletons q g))
 
 #print axioms union_singletons
