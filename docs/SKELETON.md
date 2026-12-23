@@ -915,7 +915,24 @@ distinction to keep: with `amount(U) = Pr(W ∩ H | U)` the loss input needs
 `E[(amount − chance)₊] ≤ q·ε`, so the exceptions of reduction lemma 20 must stay as
 conditional nonnegative charges until after clipping; a difference of means alone is not
 enough. If only the global form survives, `mixed_horizon` with `pay = chance` works
-directly. Not yet done; W2 is drafting the map of wrappers.
+directly.
+
+**The join, final form (W2, `Uniform2753ReductionJoin.md` at `ed23a3b8e`, with
+`Uniform2753FinalMap.md` and `Uniform2753PriceBridge.md`).** Target:
+`External.Strong2754.underAverage`, unchanged. Per adversary and `3 ≤ Q < 2^127`:
+
+| # | input | how | still to supply |
+|---|---|---|---|
+| 1 | `Screened` at the caps | `allPagesFit`; no separate ledger witness | the six prices simultaneously; that the block, digest and rate laws are the unchanged 2,754 ones |
+| 2 | `Laws` | keys sample the unconditional release `U` (with `H` and masks `F`), `fail U = F`; R1–8, U1–19 | domain closure, owners, lists, trial replay, prior and support agreement, physical failure identification |
+| 3 | `Comparison` | `amount(u) = Pr(W ∩ H \| U = u)`, `n = 0`; chance ≤ conditional mean of `quote` for every permitted row; R20–24, R26 | legal compiler, typed sample and decoder agreement, terminal replay, grouped induction |
+| 4 | loss and top | `gap = E[D \| u]` with `E D ≤ q·ε`; `Pr(¬H) ≤ 2^-132` | release control (U29–33), signer dependence, first discrepancy, byte binding, verifier descent |
+
+The twelve `Final*` modules on main all conclude `actual ≤ Q·2^-127`; ten are consumers
+of the two definitions. `Run21.fundedRun21` goes furthest, to the actual `candidateRun`
+experiment, but it needs execution receipts, `LocalMatches` and an ideal-to-observed mean,
+and uses a different pool cap (5,765.18678). None proves the physical hypotheses for a
+new layout. So: `underAverage` directly.
 
 The public ledger field by field (Amine, same day, reading only), for what carries to
 2,753:
