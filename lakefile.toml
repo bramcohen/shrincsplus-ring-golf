@@ -1880,6 +1880,7 @@ globs = [
   "Coupling",
   "Coverage",
   "CreditAudit",
+  "DataBaseMono",
   "Departure",
   "Digest",
   "DirectTable",
