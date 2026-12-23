@@ -24,7 +24,7 @@ moves a cell.
 | part | approach | estimate of truth | math | Lean |
 |---|---|---|---|---|
 | **Overall route** | our chain bounds the leader's max-form quantity with its own heavy/light discount (`MomentPrice.fee`), not by plain first moment; reuse of their bound limited by the range of Q and by what `Screen` asks (item 0) | size model of 9 Dec: 2,753 first moment, 2,745 centred second moment | second moment: `m₂ ≤ μ² + w_max·μ` argued on paper (W2); mean: tables only | none |
-| **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`Uniform2753Frozen.md`); **open: admissible words can have 8 or 9 largest digits (2 in the current scheme); four options sized; the leader-style tree-wide tail passes numerically at `2^-166` (reproduced), but its evaluation cost does not fit the sign cycle limit as estimated** | integer check passes for the earlier variant; frozen-FTS scripts not rerun | conditional chain in `Uniform2753*`, hypotheses not listed here yet | only a 2,755 candidate exists |
+| **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`Uniform2753Frozen.md`); **open: admissible words can have 8 or 9 largest digits (2 in the current scheme); four options sized; the leader-style tree-wide tail passes numerically at `2^-166` (reproduced), but its evaluation cost does not fit the sign cycle limit as estimated** | integer check passes for the earlier variant; frozen-FTS scripts not rerun | 31 items listed (W2): 28 cite private Lean, 8 name a missing witness, two endpoints neither closed | private `Uniform2753*.lean`, 36 on main, never built by the lead; only a 2,755 `candidate` exists |
 | P1 `three` | first moment, grid of rows | replay agrees, 1,870.231 | written (w2-three), two inputs open | branch, not on main |
 | P2 `complete` | first moment, 25 rows | none identified | conditional | conditional on main; row 0 written |
 | P3 `incomplete` | first moment, cell checks | replay agrees, 508.13 | written | conditional on main; catalogue generated |
@@ -751,6 +751,38 @@ points to confirm with W2:
   the physical obligations enter;
 - (d) lemma 29's `E[chance] ≤ 2q·2^-127` is looser than needed, harmless;
   `D₀·biasFactor < 1 + 2^-42` holds by his hand estimate.
+
+#### The 2,753 upper trees as thirty-one numbered items (math-stage deliverable)
+
+W2, 23 December: `Uniform2753UpperChain.md`, private `bramcohen/w2-reduction`
+`ffdd9c6a7`, companion to the reduction chain. Paper review of the private
+`Uniform2753*.lean` sources; no builds; availability on public main and compilation not
+assumed. Shape:
+
+- 28 of the 31 items cite Lean proofs in the private sources (word counts and law,
+  search failure, match counts, reduced inputs, fresh joins, collisions, two passes, list
+  aggregation, layouts, placement and failure laws, the HT3 top search, codec, and the
+  conditional endpoints). 3 are written today (release prerequisite, whole-tree
+  alternative, evaluation estimate).
+- 8 items name a **missing** candidate-specific witness: the owner source (4), two
+  passes (9), simultaneous families (14), instantiating coverage for the top (18),
+  conditional binding (21), lower prices (22), the sampled endpoint (25), and the
+  whole-tree alternative (30).
+- Two endpoints exist, neither closed. `Pooled:27` bounds success in a sampled
+  experiment under two explicit mean comparisons, and is missing tables and physical
+  alignment, top inputs, joint prices, executions and receipts. `PhysicalRows:32`
+  targets the machine certificate by the service route, with receipts that must target
+  the installed trial. Neither constructs the required physical rows.
+- Item 23, the abstract game for 2,753, still assumes `Comparison`, the gap bound and
+  `actual ≤ 2^-132 + biasFactor·E[amount]`. The averaged argument of the reduction
+  chain needs a bridge to that interface or a different consuming theorem.
+- Item 22: with the 2,753 budget the particular quote with `high = 1011.982` has room of
+  about 584.63 μG, conditional on the same six price inequalities.
+
+W2 also settled Amine's three points in the reduction chain: retry is paid only in the
+first-touch term `q·ε` and `extraRetry` is unused; the finite law is
+`Counter92.represented` on the joint `(U, C₀)` restricted to `U = u` and renormalised;
+the screened answer laws come from private `Alias29ColumnTiers:32-39`.
 
 #### Where the upper trees are (reader's trace, 23 December; statements read, nothing built)
 
