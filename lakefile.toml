@@ -1976,6 +1976,7 @@ globs = [
   "HonestSuccessIff",
   "HonestVerifyCap",
   "HonestVerifyCharge",
+  "ImageShortValid",
   "Increment",
   "InstructionCyclesPositive",
   "Integrated",
