@@ -20,7 +20,12 @@ theorem Submission.honest_success_iff (submission : Submission) (hash : Hash)
   · rcases hg : (evalWithAnswerFn hash
         (submission.run .sign (secretKey, message))).output with _ | signature
     · simp [Submission.honest, evalWithAnswerFn_bind, evalWithAnswerFn_pure, hk, hg]
-    · simp [Submission.honest, evalWithAnswerFn_bind, evalWithAnswerFn_pure, hk, hg]
+    · simp [Submission.honest, evalWithAnswerFn_bind, evalWithAnswerFn_map, hk, hg]
+      refine ⟨fun h => ⟨pk, rfl, signature, rfl, h⟩, ?_⟩
+      rintro ⟨pk', h1, x, h2, h3⟩
+      obtain rfl := Option.some.inj h1
+      obtain rfl := Option.some.inj h2
+      exact h3
 
 #print axioms Submission.honest_success_iff
 end ShrincsGolf
