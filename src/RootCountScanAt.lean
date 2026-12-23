@@ -46,8 +46,18 @@ theorem onSuccessAt (n : ℕ) (r : Row) (g : K × Sample P → ℚ) :
       (model (updated (scansAt ν a F o (n+1)) r (positiveAt ν a F o n r)) r).ev g :=
   conditioned (scansAt ν a F o (n+1)) r (positiveAt ν a F o n r) g
 
+/-- UNTESTED. The count bounds of `scanCounts` at fuel n+1. -/
+theorem scanCountsAt (n : ℕ) (r : Row) (hr : r ∈ tightTable)
+    (g : ℚ → ℚ) (hz : g 0 = 0) (hg : ∀ v, 0 ≤ v → 0 ≤ g v) :
+    let c := run (scansAt ν a F o (n+1)) r (fun i => ∑ j, g (score (layout ν a) j i))
+    c ≤ RootInactive.both r g ∧
+      c / run (scansAt ν a F o (n+1)) r (fun _ => 1) ≤ RootInactive.both r g :=
+  ⟨unnormalized (scansAt ν a F o (n+1)) r hr g hz hg,
+    normalized (scansAt ν a F o (n+1)) r hr (positiveAt ν a F o n r) g hz hg⟩
+
 #print axioms scansAt_scans
 #print axioms positiveAt
 #print axioms onSuccessAt
+#print axioms scanCountsAt
 end
 end Short2755.Primary.RootGame.CountCert
