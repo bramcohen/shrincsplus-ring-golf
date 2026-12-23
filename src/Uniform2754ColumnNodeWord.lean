@@ -24,6 +24,6 @@ theorem tag_right_top {x : Site} (h : x.ok) : (x.tag / 2 ^ 41) % 2 = x.b.toNat /
   unfold tag
   omega
 
-/-- UNTESTED. Words 2 and 3 are the low limbs of the left child. -/
-theorem words_left (x : Site) :
-    x.words 2 = x.a.extractLsb
+end Site
+end
+end Alias29.Shortage
