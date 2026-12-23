@@ -509,6 +509,37 @@ price proofs stay valid at the old `Q2`. To redo: the types and cardinality equa
 the limb check, `countLive`. The division back to the old ledger needs
 `scale ≥ about 1.0024`; at `Q = 16699` the scale is 1.0894, so it holds.
 
+### Phase two, six-price screen: hold the room (W2, 23 December)
+
+`Uniform2753SixPrices.md` and `uniform2753_six_prices.py` at `01cb79de5`. Source audit
+only: no builds, check hours unknown, sizes are visible source closures before staging
+(the "missing" column counts unresolved, mostly generated, modules), so they cannot be
+added or read as proof size.
+
+| price | proved or booked, μG | entry point | visible closure, MiB | exclusive to this price, MiB | unresolved modules |
+|---|---|---|---|---|---|
+| three | 1,870.23 | `ChainThreeGrid` | 19.3 | 0.92 | 328 |
+| complete | 376.55 | `CompleteInvoice` | 15.4 | 0.01 | 313 |
+| incomplete | 508.13 | `IncompleteD1CellCheck` | 20.4 | 2.83 | 448 |
+| late | 1,144 (1,142.51 used) | `ChainLateProofDpWeightedFinal` | 27.9 | 5.45 | 628 |
+| retained | 1,069.33 booked; W7 proves 7.296 more | `ChainWarmProofCompleteWarm` | 22.6 | 2.51 | 458 |
+| deep | 1,012.982 | `OrderedDeepAccounts` | 11.0 | 0.43 | 38 |
+
+Coarsenings tested (25 load ceilings grouped into 13 contiguous bands, cheapest grouping
+by dynamic programming): incomplete +5.76 μG, three +85.13, complete +12.02; deep's Dual
+endpoint +170.71; late already on its coarser route. **For none of them is a reduction
+in proof size or check time established**: grouping the ceilings does not by itself
+discharge any cell proof, and the modules that would disappear are not identified.
+
+What the 312.6 μG spent on `late` bought: the weighted route shares checked rate
+matrices across the direct census, projected rows and incomplete series, in place of 66
+row-price comparisons plus a pooled residual bound on the legacy route. Net size
+difference unknown.
+
+**Ruling: hold the 248.42 μG (339.35 with B).** Nothing is spent until a coarsening
+comes with a measured before-and-after closure. First candidate to measure: the
+incomplete (D1) grouping, the cheapest at 5.76 μG.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
