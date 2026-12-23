@@ -1866,6 +1866,7 @@ globs = [
   "BuildTrial",
   "ByOwner",
   "CandidateHonestReadback",
+  "CandidateKeygenCharge",
   "CandidateKeygenReadback",
   "CandidateKeygenStrict",
   "CandidateTermination",
