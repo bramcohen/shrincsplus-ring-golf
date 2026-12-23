@@ -2196,6 +2196,7 @@ globs = [
   "RootEarlyRest",
   "RootEarlySample",
   "RootEarlyShared",
+  "RootEarlySharedAt",
   "RootFitsAlias",
   "RootFitsDraw",
   "RootFitsLayout",
