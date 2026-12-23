@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 9 of 77 leaf items checked; 18 more partly there.** Update this line whenever a box
+**Count, 22 December: 9 of 80 leaf items checked; 19 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 Background and the record of findings: `docs/SKELETON.md`. The reduction as one theorem:
@@ -26,6 +26,10 @@ Background and the record of findings: `docs/SKELETON.md`. The reduction as one 
   - [ ] 1.5.3 Verify: call count is exactly at the limit; cycles never measured, only modelled
 - [ ] 1.6 Estimate of true security (the design is to be judged on truth, not on proof ceilings)
   - [ ] 1.6.1 Few-time signature: true coverage at the binding window against the ~22,500 μG the proofs budget
+    - [~] first estimate: mean 13,600 μG, max-form excess about 400 μG (one study, validated on small rings, not yet second-checked)
+    - [ ] upper tail of the per-history coverage resolved (the max form depends on it)
+    - [ ] second check by an independent method or party
+    - [ ] same estimate for the leader's few-time signature
   - [x] 1.6.2 Hypertree: closed-form ledger; floor exact, 66.4 μG of interface slack, tails negligible; reproduced
 - [ ] 1.7 Program images for 2,753 (keygen, sign, verify) built and hashed
 

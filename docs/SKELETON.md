@@ -1238,6 +1238,51 @@ than we had before."
   old gain keeps being subtracted in the room expression (or 19,453.84271 is lifted by
   66.36) so the two do not cancel. Lean for it waits behind the items on the ladder.
 
+### First estimate of the truth for the few-time signature (lead, local study, 22 December)
+
+`lead-build/ringknobs/truth/REPORT.md`, scripts and raw outputs alongside. One study,
+not yet checked by a second party. An estimate, not a security claim.
+
+**At window H, in μG:**
+
+| quantity | estimated truth | range | what the proofs use |
+|---|---|---|---|
+| `E[Y]`, full coverage event | 13,600 (`E[C] = 2^-116.6`; 13,576 ± 143 at one s.e.) | 12,500 to 15,000 | mean cap 63,222 |
+| direct part | 12,600 to 12,900 | 12,100 to 13,400 | stored clipped lane, 12,767 at H; unclipped 26,120 |
+| indirect (joined) increment | 400 to 1,100 | | about 9,800 booked beyond the direct lane |
+| loads above 28 | 13 | | high cap 3,200 |
+| **max-form excess `E[max(c, Y)] − c`** | **about 400** | 150 to 1,500 | 22,539 booked; 22,834 allowed |
+
+**Reading.**
+- The direct lane is tight: stored envelope over true direct mean is 0.99 (0.95 to
+  1.05). No slack there, and no visible margin either (flagged to W2: as a bound on the
+  clipped quantity there is no conflict; as a bound on the unclipped mean there would
+  be).
+- The gap is elsewhere, and it is large: the non-direct bookings (about 9,800 against
+  400 to 1,100 true), and above all **the max form itself**. Only about 3% of the mean
+  sits above the floor `c`, while the proof pays close to the whole first moment. The
+  true excess over the floor is about 400 μG against 22,539 booked: **a factor of about
+  50**.
+- Against the radix table: the allowed excess at radix 130 is 15,280 μG. The estimated
+  true excess is far below it, and even the true mean is below it. So in truth the
+  few-time signature has surplus for at least one more radix step; what is missing is a
+  proof that captures it, i.e. a bound on `E[(Y − c)^+]` that does not go through the
+  mean.
+
+**Validation.** On eight shortened instances (modulus 33 to 257, 2 to 5 blocks, loads 4
+to 24) estimator over brute-force truth was 0.966 to 1.062. The per-history evaluator
+matches a literal transcription of the Lean `covered` predicate on a 17-site ring
+(12 of 12). Following the joined closure one level deep against full closure on 1,632
+full-size histories: ratio 1.0000.
+
+**Limits.** Random-oracle hashes; Poisson loads with the alias weights; all positions
+live, weak-key masks ignored; the mapping of block digits to rows and of "direct" to the
+ledger's cells taken from the Lean predicates, not traced line by line. The max-form
+figure rests on 1,632 sampled histories with none above `2^-67`, so **the upper tail,
+which is exactly what the max form depends on, is thinly resolved**. The leader's
+few-time signature was not estimated (its definition is available; needs a port and its
+own validation). The clipped quantity `min(direct, first)` itself was not estimated.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
