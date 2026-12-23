@@ -3,6 +3,7 @@ namespace Short2755.Primary.RootGame
 open Windows Coverage Credit RateAudit Finset
 noncomputable section
 open scoped Classical
+set_option exponentiation.threshold 1024
 
 /-! UNTESTED. Union bound on a finite law, without independence: if at most 2^256 failure events each have
 probability at most 1/2^395, their union has probability at most 1/2^139. Uses `mono` and `interchange`. -/
