@@ -120,6 +120,14 @@ high). So most of the excess is the mean term and the fixed pieces, and the six 
 enter through `s·L`. W2 also notes: no measured full coverage distribution has been
 identified anywhere in the sources.
 
+*The observable at H, for the truth estimate (W2, source audit of `dd389224`).* Fixed
+key; tape of `n = 2^40 + 611,382,492` iid accepted draws, uniform on the live set
+(`Uniform2754DrawLaw:38-56`); `p` = acceptance odds (`DrawExactDraw:12-13`); given the
+tape, `C` = the law-weighted share of tickets for which every one of the 44 places is
+valid (or place 0 with digit 0) and the terminal guard holds, against the set of tickets
+read at the same place (`Alias29ExternalEvent:29`, `Uniform2754FinalEvent:28-52`); the
+quantity is `E[max(c, p·C)]` on the whole tape, not divided by `n`.
+
 **Rule (Bram, 23 December): "For the design we should be looking at truth."** The
 figures in this subsection are ceilings from our present proofs, some of which are
 known to be loose, so they measure the proofs and not the construction. Design and
