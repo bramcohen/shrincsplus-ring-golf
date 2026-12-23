@@ -1896,6 +1896,7 @@ globs = [
   "EvaluatedEcallFailure",
   "EvaluatedFetchNone",
   "EvaluatedHalt",
+  "EvaluatedOrdinaryFailure",
   "ExactBit",
   "ExecuteHashCycles",
   "ExecuteUnfinished",
