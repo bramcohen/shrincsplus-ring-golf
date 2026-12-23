@@ -249,6 +249,46 @@ acceptance, radix), which is Bram's side of the design, or converting the unspen
 into wire bits by some mechanism not on this sheet. Phase two therefore starts from the
 room that exists: 584.63 μG of price room, conditional.
 
+### `deep`: an exact common assignment exists (lead's agent, 23 December)
+
+Estimate-of-truth entry for P6. Exact integer and rational arithmetic throughout the
+comparisons; **no Lean run**; files in `lead-build/deep-assign/` (`REPORT.md`, scripts,
+per-cell tables, input hashes). Headline arithmetic rechecked by the lead.
+
+**Result: deep = 1,011.366566 μG, which is 1.615 μG under the 1,012.982 target, with cap
+margin +1,641,662 ticks, and the 247.42 μG reserve untouched.** It is not the theorem as
+stated on the branch:
+
+- the endpoint table must be regenerated: the ceiling of the exact fold price on 369
+  rows, the Dual value on the other 221 (30,774 ticks);
+- the gap must be the adjusted invoice 501,217,897 through the sibling theorem
+  `deep_of_allocated`, not the literal `gapFee` of `deep_of_accounts`.
+
+| premise | verdict under the assignment | smallest margin |
+|---|---|---|
+| `hp` | holds against the exact fold (the public table fails on 444 of 1,296 cells) | +0.0011 ticks |
+| `hr` | budget met with equality; 1,857 cell inequalities not re-evaluated | 0 |
+| `ht` | holds | 0.399 × 2^-25 |
+| `gap`, adjusted | holds on 129 loads and 3,354 dates (literal: 18 loads over) | +0.54 ticks |
+| `start` cost | holds with equality; cover not evaluated | 0 |
+| `fine`, `coarse` | hold | +9.05, +17.22 ticks |
+| `cap` | holds | +1,641,662 ticks |
+| `shortFine`, `other`, `short` | **no two-sided check exists**: 558 + 2,784 + 64 numbers that have never been produced | n/a |
+
+Scout against Dual, explained: both are valid upper bounds on the same fold. Scout
+evaluates it directly and is within about one tick of the exact price on every cell; Dual
+never evaluates it and bounds it through a backward induction whose root bound is 10 to
+12 times the true mass. Dual is what Lean can check today (599 per-row modules); under
+the Dual table `deep` is about 1,182 μG, over by 170 μG, which the reserve would cover,
+leaving about 78 μG. Three endpoint tables are in circulation (old 9.4 M ticks, Scout
+23.6 M, Dual 202.6 M), which is why the premises clashed as booked.
+
+Open risk, floating only: if the three short terms must be re-priced with the fresh
+moments, the fine side rises by roughly 30 to 55 μG; the reserve covers it. Assumed, not
+checked: that the fold dominates the physical price (`ProjectedSound`, a hypothesis on
+both routes), that `W5Upper.cpp` implements the Lean fold, and that the cell selection
+equals the Lean `proj`.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
