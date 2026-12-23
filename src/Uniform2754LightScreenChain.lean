@@ -18,7 +18,8 @@ theorem packHdr0_ne_three (tag kind layer idx1 idx2 step hiMask : Nat) (h : tag 
     packHdr0 tag kind layer idx1 idx2 step hiMask ≠ 3 := by
   intro e
   have x := congrArg BitVec.toNat e
-  simp only [packHdr0,BitVec.toNat_ofNat,Nat.reducePow,Nat.reduceMod] at x
+  have h3 : (3 : BitVec 64).toNat = 3 := rfl
+  simp only [packHdr0,BitVec.toNat_ofNat,Nat.reducePow,h3] at x
   omega
 
 /-- UNTESTED. A query whose first word is not `3` is unframed, for any number of blocks. -/
@@ -51,7 +52,7 @@ theorem htChainM_unframed (h : Hash) (l tree lf ch : Nat) :
   | succ n ih =>
     intro st nd
     simp only [htChainM]
-    exact pathIn_bind h _ _ _ ⟨wireCircuit_unframed _ _ _ _ _ _ _ _ _,trivial⟩ (ih _ _)
+    exact pathIn_bind h _ _ _ ⟨wireCircuit_unframed 1 (by decide) _ _ _ _ _ _ _,trivial⟩ (ih _ _)
 
 /-- UNTESTED. The folded chain is unframed along every path. -/
 theorem foldChainM_unframed (h : Hash) (l tree lf c : Nat) (es : List Node) :
@@ -62,7 +63,7 @@ theorem foldChainM_unframed (h : Hash) (l tree lf c : Nat) (es : List Node) :
   | succ n ih =>
     intro st x
     simp only [foldChainM]
-    exact pathIn_bind h _ _ _ ⟨wireCircuit_unframed _ _ _ _ _ _ _ _ _,trivial⟩ (ih _ _)
+    exact pathIn_bind h _ _ _ ⟨wireCircuit_unframed 1 (by decide) _ _ _ _ _ _ _,trivial⟩ (ih _ _)
 
 /-- UNTESTED. The final leaf step is unframed along every path. -/
 theorem leafFinM_unframed (h : Hash) (l tree lf : Nat) (ans : BitVec 256) :
@@ -76,14 +77,17 @@ theorem leafFinM_unframed (h : Hash) (l tree lf : Nat) (ans : BitVec 256) :
 theorem htLeafM_unframed (h : Hash) (l tree lf : Nat) (coefs ds : List Nat) :
     PathIn h (fun q => frame q = none) (htLeafM l tree lf coefs ds) := by
   unfold htLeafM
-  refine pathIn_bind h _ _ _ (pathIn_seqM h _ _ (fun c => pathIn_bind h _ _ _
-    (htChainM_unframed h _ _ _ _ _ _ _) (pathIn_bind h _ _ _
-      (htChainM_unframed h _ _ _ _ _ _ _) (pathIn_pure h _ _))) _ _) ?_
-  refine pathIn_bind h _ _ _ (pathIn_seqM h _ _ (fun c => pathIn_bind h _ _ _
-    (foldChainM_unframed h _ _ _ _ _ _ _ _) (pathIn_bind h _ _ _
-      (foldChainM_unframed h _ _ _ _ _ _ _ _) (pathIn_pure h _ _))) _ _) ?_
-  exact pathIn_bind h _ _ _ ⟨wireCircuit_unframed _ _ _ _ _ _ _ _ _,trivial⟩
-    (pathIn_bind h _ _ _ (leafFinM_unframed h _ _ _ _) (pathIn_pure h _ _))
+  refine pathIn_bind h _ _ _ (pathIn_seqM h _ _ (fun c => by
+    refine pathIn_bind h _ _ _ (htChainM_unframed h _ _ _ _ _ _ _) ?_
+    refine pathIn_bind h _ _ _ (htChainM_unframed h _ _ _ _ _ _ _) ?_
+    exact pathIn_pure h _ _) _ _) ?_
+  refine pathIn_bind h _ _ _ (pathIn_seqM h _ _ (fun c => by
+    refine pathIn_bind h _ _ _ (foldChainM_unframed h _ _ _ _ _ _ _ _) ?_
+    refine pathIn_bind h _ _ _ (foldChainM_unframed h _ _ _ _ _ _ _ _) ?_
+    exact pathIn_pure h _ _) _ _) ?_
+  refine pathIn_bind h _ _ _ ⟨wireCircuit_unframed 1 (by decide) _ _ _ _ _ _ _,trivial⟩ ?_
+  refine pathIn_bind h _ _ _ (leafFinM_unframed h _ _ _ _) ?_
+  exact pathIn_pure h _ _
 
 #print axioms packHdr0_ne_three
 #print axioms htChainM_unframed
