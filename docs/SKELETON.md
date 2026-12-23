@@ -105,6 +105,44 @@ Leader and vendored results that transfer as generic ingredients: `Alias29PortNo
 `BlindGameR97.hqStep_phi_le` and `signStep_phi_le` (for the fixed-horizon induction).
 None supplies the mask law, physical placement, execution or release for the new layout.
 
+### The design as a constraint problem (Bram, 23 December)
+
+Bram: "This is a bit of a linear constraint problem on signature time, verification
+time, signature size, and security level." So the hypertree choices are to be read off
+one sheet: each limit with its slack, and each design knob with what it moves in every
+limit. Slack under the adopted design, from today's figures (all estimates on paper
+unless marked):
+
+| limit | cap | slack now | source |
+|---|---|---|---|
+| signature size | 2,753 bytes = 22,024 bits | +0.0065 bits | integer product, reproduced |
+| security, prices | pool 6,237.84 μG | +584.63 μG, conditional on six price inequalities | upper chain item 22 |
+| security, upper-tree failure laws | seven `(d, k)` pairs, masses `2^-24`, `2^-160` | not recomputed for limit two | open |
+| sign compressions | budget | +627 reserve (was +977 before limit two) | W2 interim, not filed |
+| keygen compressions | 395,263 | +233 reserve | W2 interim, not filed |
+| sign cycles | 2^36 = 68.72 billion | **−1.20 billion**, conservative port | W2 estimate |
+| keygen cycles | 2^36 | large (0.17 billion used in the 2,755 model) | `Alias29Cycles.fixed` |
+| verify hash calls | 2,258 | not restated for the adopted design | open |
+| verify cycles | limit | unmeasured | open |
+
+Knobs with known exchange rates so far: moduli 124/56 → 120/58 (+0.0033 bits, +91 sign
+compressions, −64 keygen compressions); limit on largest digits 2 → 3 (+0.0068 bits of
+words, up to −30,764 sign compressions); doubled HT1/HT2 leaves (2 bits for 2 verify
+calls); field multiplier 135 → 131 (5.08 bits); digest fuel 2^26 → 2^25 (+8.39 billion
+sign cycles, if the game's line length can stay); metered stop (+19.6 billion sign
+cycles for a 2^-388 event and a coupling proof). The full knob-by-limit matrix is
+assigned to W2.
+
+**Correction (Amine): the price ledger is not independent of the upper trees.** Two
+quantities in it carry tree sizes: `acc` (`Alt131.lean:77`, built from the top-layer
+sizes 39 and 135, `Q2` and `K_MSG`), which scales every unit cap, and `npos`
+(`Alt131.lean:68-71`, built from the widths 512 / 992 / 512 / 412 and the deep counts
+512 / 960 / 512 / 312), which multiplies the table prices. So ledger fields mean, reg, hc
+and localPrice depend on them; pool, hd and the two sign fields do not. For 2,753 the
+grid and cells stay, but whether `acc` and `npos` are unchanged has to be checked, and
+any hypertree knob that moves them moves the prices. They belong in the matrix as a
+column.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
