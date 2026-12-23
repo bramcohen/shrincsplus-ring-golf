@@ -73,7 +73,27 @@ centre before rounding, with `P = 22400r + 3200(r² − r)` and
 A conditional key average on our side against their strong reference keys. So as
 **proved**, the two few-time signatures are worth the same at the reference window and
 ours is about 6% better at the long one: the advantage the design is expected to have is
-not visible in what is proved at the point that sets the size. Tweaks
+not visible in what is proved at the point that sets the size.
+
+**Filed and reproduced (`Uniform2753CommonBound.md`, `uniform2753_common_bound.py`,
+`34199c461`; exact rational replay rerun by the lead; no sampled inputs; ceilings under
+different key hypotheses, so differences of ceilings, not of actual coverage).** All
+nine windows; H is the closest, and ours is lower at every one, by 14 μG at H rising to
+68,705 at O.
+
+**Reading it as floor plus excess shows the advantage, and where it went.** At H:
+
+| | floor `c` | excess over the floor (the few-time signature's coverage charge) | total `B` |
+|---|---|---|---|
+| leader | 948,148.15 (= 256/135 halved: node radix 135) | 51,746.93 | 999,895.08 |
+| ours | 977,099.24 (= 256/131 halved: node radix 131) | 22,782.00 | 999,881.24 |
+
+So the ring layer's proved coverage charge is **44% of the leader's** (28,964.93 μG
+less), and that advantage has already been handed over: it pays, almost to the μG, for
+the higher floor that comes with lowering the hypertree radix from 135 to 131, which is
+the single largest wire saving on the sheet (5.08 bits). This is Bram's principle in the
+present design: the few-time signature is more secure, and the surplus was spent making
+the hypertrees smaller. What is left over at H is 13.84 μG. Tweaks
 have to be found inside or beyond this set, not by retreating toward the leader.
 
 *Verify: the eight routines shared with sign are word-for-word identical (Dan, 23
