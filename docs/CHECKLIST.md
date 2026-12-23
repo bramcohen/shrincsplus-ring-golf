@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 30 of 227 leaf items checked; 67 more partly there.**
+**Count, 23 December: 31 of 228 leaf items checked; 70 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -290,7 +290,8 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [ ] kernel rate measured on one block of one row
     - [ ] `other`: exact fold and supplier on its heaviest rows
     - [ ] a kernel-checkable supplier tight enough to fit (tighter pre-reset construction, or the exact fold checked block by block)
-    - [ ] the wiring theorem and regenerated profile fits
+    - [~] the wiring theorem: `censusMass_of_dpMass` written (Amine, public branch), building
+    - [ ] regenerated profile fits. Note (Amine, from source): the fits consume the mass only through one quote-weighted total per cell and degree, with non-negative weights, so individual profiles may be loose as long as that total fits
   - [ ] A4 one instantiated service and image theorem (the port)
   - [x] independent review of the assembly, A1, A2, R4 and the R2 repairs (`lead-build/mine/ASSEMBLY_REVIEW.md`, 23 Dec): no wrong arithmetic, no dependency cycle, no pairwise conflict found; one inconsistency (stage marks 5 and 6), repaired by A2 at zero budget cost
   - [~] the stage-mark rule made consistent in R1Stages and R2Upper (the consolidated assembly has it; the two notes still carry the old rule) — W2 says done on paper in `f9e892e93`, unread
@@ -313,16 +314,17 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [~] the ticket history J given one definition (two across notes, agreeing only on unstruck rows) — W2 says done on paper in `f9e892e93`, unread
   - [~] A1's table of uses checked against source (Dan, 23 Dec): listed rows confirmed or confirmed with conditions; four consumers had no row. Reviewer's verdict on the four: none leaks to the player, the budget does not move; three need a row with an obligation, one needs a wording change
     - [~] chain-value cache: traced through the nine files by Dan (23 Dec) and judged intact by the reviewer. Layers 0 to 2 store nothing; layer 3 keeps every eighth value and its only reader runs at release for the selected leaf; its up-to-7 re-asked queries per chain are signer-private and already in the call bill (at most 154 on success). Reasoned from definitions, not checked in Lean
-      - [ ] no reader of the sparse-cache region other than `openTop`
+      - [~] no reader of the sparse-cache region other than the layer-3 opening: Dan's search of all service files finds none (it finds statements, not instructions; a read no theorem mentions would not show)
       - [ ] the saved first-tip query feeds only the address of the first leaf query
       - [ ] the preview buffer holds only final tip projections, never the triple or a double's first answer
     - [ ] lower-ring `takeLast` (new row, found by Dan): a chain word is copied to a slot when its serial equals `want` or `guard`. In signing this is the release mechanism; prove the two targets depend on the ticket digits alone and the copy reaches only the primitive sends. In key generation (targets 0 and 1 at row 45) the selection is untraced
+      - [~] which targets occur (Dan, 23 Dec): the bank model copies nothing out (its serials are never 0 or 1); on the machine side exactly one cell per row is copied as sibling and one row-45 cell as guard. Open: no statement found about who later reads those slots; timing for the logical plan not determined; two plan constructions and the opening instance not read
     - [ ] salt answer: write the statement that the public transcript before the first sign on a message is independent of that message's start (the retry term needs it; no note states it)
     - [ ] public-key root: add the row for the about 2.32 bits the key carries about the top pair (already accounted in the root rate by the factor 5)
     - [ ] header word 0: "site" means the low 40 bits; the decoder masks before computing the site; disjointness for any mask bits; the hidden-input flag compares the full 129-bit node
     - [x] theorem: a circuit query with second index below 8 is never the public-key merge query: `wireCircuit_ne_merge` in `Alias29PkParentApart` (Amine), on `main` at `39f488b86`, 23 Dec; sound build, 0 failures
     - [x] top-site queries are never the public-key merge query: `top_ne_merge` in `Uniform2753TopMerge` (Amine, private branch `bramcohen/amine-s1-TopMerge` `3e2b0f11f`), sound build 23 Dec, 1,058 modules, 0 failures. Shorter than planned: the bound is already in the site file's `encode_ok`. Not on public `main`: its import, the 2,753 site file, is private-tree only
-    - [ ] bridge from `Site.query` to `wireCircuit`, if the layer-3 consumer builds its parent query with the latter
+    - [x] bridge from `Site.query` to `wireCircuit`: not needed. Amine traced the layer-3 parents (`Uniform2753Ordered:42,60` through `install` and `locations`): the constructor is `Site.query` throughout and `wireCircuit` appears in no 2,753 file
     - [ ] the `leaf < 4096` and `nonce < 128` hypotheses of the machine theorems discharged (nobody found doing so)
 
 ### 2.3 Hypertree failure laws for the 2,753 trees
