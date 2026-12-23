@@ -13,11 +13,14 @@ theorem sumTo_prefix_wild_le (f c : Nat → Nat) (wild : Nat → Prop) [Decidabl
     (hwild : ∀ k, m ≤ k → k < q+1 → wild k → f k ≤ c k) :
     sumTo f (q+1) ≤ sumTo c m + sumTo (fun j => if wild (m+j) then c (m+j) else 0) (q+1-m) := by
   have e : q+1 = m + (q+1-m) := by omega
-  rw [e, sumTo_add_split f m (q+1-m)]
+  have hs := sumTo_add_split f m (q+1-m)
+  rw [← e] at hs
+  rw [hs]
   apply Nat.add_le_add
   · exact sumTo_le_sumTo f c m hpre
   · apply sumTo_le_sumTo
     intro j hj
+    show f (m+j) ≤ if wild (m+j) then c (m+j) else 0
     by_cases hw : wild (m+j)
     · rw [if_pos hw]
       exact hwild (m+j) (by omega) (by omega) hw
