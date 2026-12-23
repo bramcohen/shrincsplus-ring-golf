@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 46 of 254 leaf items checked; 78 more partly there.**
+**Count, 23 December: 47 of 257 leaf items checked; 77 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -321,6 +321,10 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [ ] change 3: replay needs `Safe L` (already a hypothesis on main) for the compiled tree
     - [ ] the seven open lemmas O1 to O7 (the `locate` port; causality for the concrete grant; failed-prefix entry agreement; override as a function of the replay class; `Safe L`; per-tick fee and mark conditions; the two changed instances)
   - [~] guarded visit (W2 handoff, hard item 3): on paper, unread (W2, `Uniform2753R3Guarded.md` `092887ce6`): failed-stage and count replay under an extended lock; fresh and reused visits under the strict budget with the 65,520.71 ceiling; rare draw under the screen from a summed strict rate below 2^-18. Under the screened census, bills and placement hypotheses
+    - [x] citation check of the note (Dan, 23 Dec, `seam/R3GUARDED_CITATION_CHECK.md`; statements read, mathematics not judged): 28 cited names match; of 107 names only 4 are on public `main`
+    - [ ] redo at the strict constants: `Retains` (stated only below 2^26), `estimate`, `searchBound`, `ownerTransfer`, `ownerWeighted`, `safety`, `average`, `damage_mean`, `comparison` exist only at the old constants
+    - [ ] ten claims the note uses as facts with nothing behind them, each needing a written argument (W2): the predicate is deterministic and oracle-free; `rankOf` injective on restricted words; good implies raw with difference raw times rho; independence of offer answers along the ordered distinct list; intervening unit debits constant; R^154 ≤ T_3; R^395211 ≤ Z_0 and R^3744996 = 2^16; short count ≤ long count pointwise and the projection by equal fibres; distinct indices stay distinct mod 2^92; the packet is one independent frame coordinate at fixed legal n
+    - [ ] port the predicate `guardedTask` (absent); resolve ambiguous names (`replay_eq`, `at0..at2`, `transferred`, `Ordered.scan.shortage`)
   - [x] short reliability bound in Lean: `shortChance (2^25) 0 ≤ 2^-395` in `ShortChance` (Amine), on `main` at `c6f29c949`, 23 Dec; sound build, 149 modules, 0 failures
   - [ ] the residual step of `Sparse` with the short bound substituted, and the `NewFails` replacement (private tree)
   - [x] price-zero lemma: no classification on any represented layout implies price zero (`price_zero_of_classify`), with the owner and quarter forms `price_zero_Owner` and `price_zero_Quarter` (Amine, private branches `bramcohen/amine-s1-PriceZero` `692a4fde`, `-PriceRoot` `9329da26`, `-PriceQuarter` `8b895924`); sound build 23 Dec, 3,810 modules, 0 failures
