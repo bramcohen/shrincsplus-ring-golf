@@ -14238,6 +14238,7 @@ globs = [
   "Uniform2754PolicyMargin",
   "Uniform2754PolicyMixed",
   "Uniform2754PolicySlots",
+  "Uniform2754QueryCheckedNode",
   "Uniform2754QueryClass",
   "Uniform2754QueryNodeAt",
   "Uniform2754QueryNodeBounds",
