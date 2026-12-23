@@ -6373,6 +6373,7 @@ globs = [
   "Uniform2754FinalExpense21",
   "Uniform2754FinalFixed21",
   "Uniform2754FinalFixedCost",
+  "Uniform2754FinalFixedLoss",
   "Uniform2754FinalFixedRow",
   "Uniform2754FinalFlags",
   "Uniform2754FinalFlexible21",
