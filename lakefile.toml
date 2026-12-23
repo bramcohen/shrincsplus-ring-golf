@@ -2445,6 +2445,7 @@ globs = [
   "ShortChanceRat",
   "ShortChanceStep",
   "ShortChanceVar",
+  "ShortEveryMessage",
   "ShortHonestCharge",
   "ShortHonestRead",
   "ShortPrefixCycles",
