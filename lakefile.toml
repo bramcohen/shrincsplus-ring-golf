@@ -2139,6 +2139,7 @@ globs = [
   "Raw",
   "RawRepresented",
   "RawTrial",
+  "ReadBufferExt",
   "Recover",
   "RecoverFinish",
   "RecoverFinishProcess",
