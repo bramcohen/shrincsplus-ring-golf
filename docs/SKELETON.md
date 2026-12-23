@@ -10,6 +10,46 @@ Status of the skeleton file itself: written 23 December, not yet compiled.
 
 Written arguments from earlier rounds, by part: [CARRIED_ARGUMENTS.md](CARRIED_ARGUMENTS.md).
 
+## Map (read this first; updated 22 December, evening)
+
+**Target.** 2,753 bytes; the leader is at 2,754. The only candidate that exists in Lean
+is 2,755.
+
+**Construction.** The existing few-time signature, unchanged, with a hypertree tweak:
+tree sums 436/396/434/397 with the two largest digit values skipped; signer search
+shortened to `2^25`; one accepted index range narrowed. On paper only.
+
+**Stages: approach → estimate of truth → math → Lean.**
+
+| part | approach | estimate | math | Lean |
+|---|---|---|---|---|
+| Size (2,753 bytes) | done | exact count, reproduced | done | not started |
+| Signing and keygen time | done | static cycle model; signing inside cap by 7.2 B cycles | call bounds on paper | 2,754 version proved; port not started |
+| Verify time | done | 0 spare calls; cycle model only, no measurement | 8 of 30 routines reuse sign's theorems | 2 of 30 routines covered |
+| Hypertree security | done | not yet done in closed form (asked 22 Dec) | 35 items on paper, 8 witnesses missing | 2,754 laws proved; port not started |
+| Few-time signature security: the six prices | done | proofs are within 1.0 to 1.4× of the model they were written against; no estimate of the truth exists | done for all six | three on main with open premises; late, retained, three building on branches |
+| Reduction (the game argument) | done | n/a | one conditional theorem, five premise groups (`docs/SECURITY_LEAF.md`); open: verifier descent, one probability bound | top theorem and most machinery on main; three unproved inputs; one interface repair building |
+| Certificate (eight fields) | done | n/a | n/a | only `security` has work; five fields not started |
+
+**Room.** About 248 μG between what the six prices are booked at and the cap (339 with
+the narrowed index range). Nothing spent yet.
+
+**Open items that could change the picture.**
+1. The hard math in the reduction: verifier descent, and the bound on wins that the
+   kept-run filter discards.
+2. No estimate of the true security of either the few-time signature or the hypertrees;
+   every number is a proof ceiling or a diagnostic.
+3. The kept-run interface on main is not satisfiable as written; repair written,
+   building.
+4. Verify time has no measurement.
+5. Submission gates (32 MiB, 20 thread-hours, 24 GiB) are far from met and held behind
+   the proof.
+
+**Where things are.** This file, below the map, is the running record in the order
+findings arrived, including corrections; `docs/SECURITY_LEAF.md` is the reduction as one
+theorem; `docs/CARRIED_ARGUMENTS.md` maps older arguments; `docs/ROADMAP.md` on main is
+the Lean status and is behind this file.
+
 ## What is fixed and what is not (Bram, 23 December)
 
 - **Well worked:** the lower blocks. Their sizes went through many iterations with
