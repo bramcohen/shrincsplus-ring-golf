@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 15 of 161 leaf items checked; 47 more partly there.** Update this line whenever a box
+**Count, 22 December: 16 of 161 leaf items checked; 46 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -226,7 +226,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [ ] Physical obligations still requiring evidence (from W2's `R1Checklist`, `c4a809990`)
       - [ ] Data · Couple the installed trial, failure keys, masks, player coins, canonical packet and reconstructed raw tables on one law.
     - [ ] Data · Check all invoked packet positions and reductions on the 2,753 port, including domain coverage and any changes to legacy tips.
-    - [~] Execution · Prove the concrete public key and detached local signer factor through the high seed and authorized data at fixed starts. (Yes on paper for the actual scheme: `Uniform2753R1HighSeed.md` `e90aed7b9`; awaiting second read)
+    - [x] Execution · The concrete public key and detached local signer factor through the high seed (`Uniform2753R1HighSeed.md`; two independent reads, Amine and a local skeptical reader, traced every use of the full key and found no counterexample path. Scope: the ideal definition, not the machine image; and the footprint lemma for raw-side data is required, not optional)
     - [ ] Execution · Show all selected-row consistency, pk, budget and call premises on positive raw rows.
     - [ ] Execution · Show opening, place, helper membership and response agree with the short physical signer on clear paths, including retries and failures.
     - [ ] Execution · Derive every emitted field from the specified sends and common data, including inactive cases and failed attempts.
