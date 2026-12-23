@@ -7,7 +7,7 @@ for an ordinary `Steps` prefix `⟨k, cyc, 0, 0⟩` (by `Steps.le_cycles`) and f
 `⟨1, ORACLE_QUERY_RISCV_CYCLES * q.blocks, q.blocks, 1⟩` (blocks is `q.1 + 1`, so positive). -/
 
 namespace ShrincsGolfCandidate.S2795.Machine.Base
-open ShrincsGolf ShrincsGolf.Riscv
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 
 def ExecCost.Sound (c : ExecCost) : Prop :=
   c.steps ≤ c.cycles ∧ ORACLE_QUERY_RISCV_CYCLES * c.blocks ≤ c.cycles
