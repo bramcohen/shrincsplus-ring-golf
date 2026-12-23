@@ -32,7 +32,8 @@ theorem initialState_verify_getByte_publicKey (submission : Submission)
   have hrs := range_of_disjoint (a := submission.layout.publicKey + j) hap has (by omega)
     (by omega) (by omega) hps
   have hal' : (BitVec.ofNat 64 submission.layout.publicKey).toNat % 8 = 0 := by
-    rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega)]; exact hap
+    rw [BitVec.toNat_ofNat,
+      Nat.mod_eq_of_lt (show submission.layout.publicKey < 2 ^ 64 by omega)]; exact hap
   have hb' : (BitVec.ofNat 64 submission.layout.publicKey).toNat + (bytes pk).length + 8
       < 2 ^ 64 := by
     rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega), hlp]; omega
