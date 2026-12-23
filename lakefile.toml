@@ -2131,6 +2131,7 @@ globs = [
   "RetryRatesGap",
   "RetryRatesGapStep",
   "RetryScan",
+  "RetryScanGap",
   "RetryScanShort",
   "RetryState",
   "Return",
