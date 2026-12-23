@@ -8,6 +8,8 @@ numerically before bulk proof effort is spent on it.
 Status of the skeleton file itself: written 23 December, not yet compiled.
 
 
+Written arguments from earlier rounds, by part: [CARRIED_ARGUMENTS.md](CARRIED_ARGUMENTS.md).
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
