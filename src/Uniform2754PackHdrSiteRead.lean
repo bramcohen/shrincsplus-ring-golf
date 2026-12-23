@@ -4,6 +4,10 @@ import Uniform2754PackHdrLayer
 /-! UNTESTED. At the actual WOTS leaf circuit query, equal masked sites of two headers give the same layer, leaf and
 nonce, for arbitrary node lists. -/
 namespace Alias29.Images.FieldTree
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base Dp
+open ShrincsGolfCandidate.S2795.Wire ShrincsGolfCandidate.S2795.Scheme
 
 /-- UNTESTED. Two WOTS leaf circuit queries, with arbitrary node lists, whose word 0 agrees in the low 40 bits,
 have the same layer, the same leaf and the same nonce, for legal leaf and nonce. -/
