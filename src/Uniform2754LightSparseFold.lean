@@ -15,7 +15,7 @@ set_option maxHeartbeats 2800000
 namespace FitMenu
 
 def foldedSparse (u b q : ℕ) (p : Menu) (i j : Bool) (w : Window) :=
-  let f := fun n => sumTo (fun e => incomingWord u b q w (e + (q+1)*(n-e)) *
+  let f := fun n => _root_.Uniform2754.LightCost.sumTo (fun e => incomingWord u b q w (e + (q+1)*(n-e)) *
     eWeight w.k n
       (fun e l s hb t => slicedWord 5 u b w.k e l s i j (decide (hb = 1))
         ⟨t % 4, Nat.mod_lt _ (by decide)⟩)
@@ -36,7 +36,7 @@ theorem foldedSparse_eq (u b q : ℕ) (p : Menu) (i j : Bool) :
     have hn' := Nat.le_of_lt_succ (mem_range.mp hn)
     rw [sparseCost_eq, costN_by_e, if_pos (by omega)]
   · have zero : q-w.k-w.x = 0 := by omega
-    simp only [foldedSparse, if_neg size, sparsePass, zero, sumTo, sparseCost, Nat.zero_add,
+    simp only [foldedSparse, if_neg size, sparsePass, zero, _root_.Uniform2754.LightCost.sumTo, sparseCost, Nat.zero_add,
       Nat.add_zero]
 
 #print axioms foldedSparse_eq
