@@ -58,7 +58,22 @@ not a larger few-time signature. On security, in μG (10^-6·2^-127): our per-qu
 `c` is 977,099 against their 948,148, ours larger by 28,951; their strong-window total
 is about 999,895 or 1,136,969 depending on the bound; our 22,400 pooled and 40,000
 linear terms are smaller than their excesses numerically but are different inputs to
-different bounds, so **no ordering of total security follows from these figures**. Tweaks
+different bounds, so **no ordering of total security follows from these figures**.
+
+*Through one bound, proved side, interim (W2, 23 December; full table to follow).* The
+ring layer's `B` in the leader's max-form, recovered from `Alias29Moment.measured` at the
+centre before rounding, with `P = 22400r + 3200(r² − r)` and
+`B ≤ 977099.24 + P + 0.0125 + f`:
+
+| window | ours, μG | leader's, μG | ours lower by |
+|---|---|---|---|
+| their reference (H / signed band) | 999,881.24 | 999,895.08 | 13.84 |
+| the long window (O) | 1,068,264.44 | 1,136,969.41 | 68,704.97 (6.0%) |
+
+A conditional key average on our side against their strong reference keys. So as
+**proved**, the two few-time signatures are worth the same at the reference window and
+ours is about 6% better at the long one: the advantage the design is expected to have is
+not visible in what is proved at the point that sets the size. Tweaks
 have to be found inside or beyond this set, not by retreating toward the leader.
 
 *Verify: the eight routines shared with sign are word-for-word identical (Dan, 23
