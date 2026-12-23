@@ -29,7 +29,11 @@ theorem bill_eq_of_finite (F : FittedLoad) (r : Fin 3 → ℕ → Menu)
     · subst b
       simp only [Nat.sub_zero] at prices
       simp only [ticketRatio, if_neg top, if_true, Fin.eta, ticketRoot, ticketPrice, prices]
-    · simp only [ticketRatio, if_neg top, if_neg root, Fin.eta, ticketPrice, prices]
+    · have key : ticketPrice (Event.width i) b (t.val+1) ((F.inputs t).menus i (6-b)) =
+          ticketPrice (Event.width i) b (t.val+1) ((G.inputs t).menus i (6-b)) := by
+        funext w
+        simp only [ticketPrice, prices]
+      simp only [ticketRatio, if_neg top, if_neg root, Fin.eta, key] <;> rfl
   change (F.inputs t).bill t b i.val = (G.inputs t).bill t b i.val
   simp only [TicketInputs.bill, autoBill, eq]
 
