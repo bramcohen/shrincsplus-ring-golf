@@ -939,6 +939,19 @@ chain of mean lemmas (`rawTrial_mean` → `packetTrial_mean` → `canonicalMean`
 disintegration, so the first term of the lemma 20 shortfall still needs its own
 argument.
 
+*Filed: `Uniform2753KeptExtraction.md` (`25179e7b5`).* The three cases, the support
+restriction, the causal certificate refinement, the port of `refreshedMean`, and the
+criterion for `δ₀`. Stated limits: `Valid` cannot come from a raw slot in general;
+`OutsideOK` identifies a real prefix but pricing it still needs routing and signature
+alignment; `Certified` needs the physical descent, including verifier steps that were
+not selected; no concrete dispatch law has been identified that makes `δ₀ = 0`.
+
+*Simplification that removes the disintegration (W2).* Set `A(k) = 1` on unusable keys
+(the net comparison only needs `≤ 1` there). Then any unrestricted global law
+`E O ≤ E Pr[P] + δ₀` over **all** keys suffices, since
+`E Pr[P] ≤ E A + Pr[U ∧ P ∧ ¬K]`. No usable-weighted equality is required. What remains
+is the physical dispatch on usable keys.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
