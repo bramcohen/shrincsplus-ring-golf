@@ -15,8 +15,8 @@ open _root_.Uniform2754.LightMatrixBank
 open _root_.Uniform2754.LightKernelWords
 
 def supplyTest (M : Bank) (p : Menu) (S : MatrixSupply) (k n e : ℕ) : Bool :=
-  foldCheck (continuation M false) p k n e (S.lanes false k n e) &&
-    foldCheck (continuation M true) p k n e (S.lanes true k n e) &&
+  foldCheck (_root_.Uniform2754.LightMatrixBank.continuation M false) p k n e (S.lanes false k n e) &&
+    foldCheck (_root_.Uniform2754.LightMatrixBank.continuation M true) p k n e (S.lanes true k n e) &&
     decide (S.last k n e = ticketTail M p k n e (min (k+n) 2))
 
 theorem MatrixSupply.of_test {u b q : ℕ} {M : Bank} {p : Menu} (S : MatrixSupply)
