@@ -15,7 +15,7 @@ set_option exponentiation.threshold 10000
 
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97 (ind detGame detBad)
 open OracleComp OracleSpec OracleComp.EvalDist
-open scoped ENNReal
+open scoped ENNReal Classical
 
 
 /-! UNTESTED. `atKey` and `mixed` with the tape length `T` of `Counter92.params` as a parameter. The adversary
