@@ -1,5 +1,6 @@
 import Uniform2754HighEndpointProfileRow
 import Uniform2754ChainLateProofDpBill
+import Uniform2754HighEndpointCensusRow
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 namespace Forest.Physical
 namespace Link
@@ -20,6 +21,34 @@ theorem censusMass_of_dpMass (proj : Fin 3 → ℕ → ℕ → Fin 9 → Prop) (
   exact StopCover.census_le_dpMass k (Nat.succ_pos e) h12 hj coarse p hpg
 
 #print axioms censusMass_of_dpMass
+
+/-- UNTESTED. Monotonicity of the weighted total: if `census p <= mass p` on `grid n`, the census
+row is at most half the `mass` total (a `sum_le_sum` against the non-negative quotes). -/
+theorem censusRow_le_total (k : Fin 3) {n j : ℕ} (hn : 0 < n) (hj : j < 44) (mass : Profile → ℚ)
+    (hc : ∀ p ∈ grid n, census k hn hj p ≤ mass p) (d : ℕ) :
+    censusRow k hn hj d ≤ total (grid n) mass k n j d / 2 := by
+  have h : ∑ p ∈ grid n, census k hn hj p * (2 * p.quote k n j d) ≤
+      ∑ p ∈ grid n, mass p * (2 * p.quote k n j d) :=
+    sum_le_sum fun p hp =>
+      mul_le_mul_of_nonneg_right (hc p hp) (mul_nonneg (by norm_num) (p.quoteNN ..))
+  unfold censusRow total
+  linarith
+
+#print axioms censusRow_le_total
+
+/-- UNTESTED. `CensusRow` from a per-profile table: `CensusMass` and `ProfileFits` for the same
+`mass` give the weighted census inequality, so a per-profile table and a row certificate both
+feed `projectedSound_of_census`. -/
+theorem censusRow_of_profiles (proj : Fin 3 → ℕ → ℕ → Fin 9 → Prop)
+    (T : Fin 3 → ℕ → ℕ → ℚ) (M : Fin 3 → ℕ → ℕ → ℕ → ℚ)
+    (mass : Fin 3 → ℕ → ℕ → Profile → ℚ)
+    (a : CensusMass proj mass) (b : ProfileFits proj T M mass) : CensusRow proj T M := by
+  intro k e j m hc hp hj d hd
+  exact (mul_le_mul_of_nonneg_left
+    (censusRow_le_total k (Nat.succ_pos e) hj (mass k (e+1) j) (a k e j m hc hp hj) d)
+    (cellWeight_nonneg k e j)).trans (b k e j m hc hp d hd)
+
+#print axioms censusRow_of_profiles
 end
 end Link
 end Forest.Physical
