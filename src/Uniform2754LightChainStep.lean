@@ -20,7 +20,7 @@ theorem chain_succ_le (u q : ℕ) (base : ℕ → Menu) (L : Bool → Window →
     (same : ∀ g, ∀ j < 4, p g j = base (m+1) g j) :
     ∀ g j, chain u q base L (m+1) g j ≤ p g j := by
   rw [chain]
-  refine fit_le _ pos hd p (fun g j hj => (same g j hj).symm) ?_
+  refine fit_le _ pos hd p (fun g j hj => same g j hj) ?_
   intro h w hw
   have st := stage h w hw
   simp only [budget] at st
