@@ -136,6 +136,23 @@ to two things: (i) can `E[Ycov]` for the ring be bounded by a structural argumen
 by block, or by domination) instead of tables; (ii) is the excess form
 `E[(Ycov − c)⁺]`, with a heavy/light split, enough smaller than `E[Ycov]` to be worth it.
 
+W2's first answer on item 0 (23 December, paper only, interim):
+
+- Fit: yes for the abstract detached game on `Salt = ZMod 2^92`, `T = 2^26`, early-hit
+  rate `r ≤ 2^-91`; `Game.mono` and `Game.other` supply `hmono` and `hoth`. Confirms the
+  written-out `Y = p·Σ_j wt_j·V_j` with the header inside `V`.
+- **Catch 1, range of Q.** The leader's theorem as actually stated has cap
+  `N = 2^34 + 2^22` and needs `Q·r ≤ 2^34`, which with our rate is guaranteed only for
+  `Q ≤ 2^125`. At `Q = 2^127` it fails even with `r = 2^-92`. So their two coverage
+  hypotheses cannot be used over the whole range as they stand: either rebuild the
+  early-hit tail at a larger mean (about 2^36) or give a separate argument for large `Q`.
+- **Catch 2, what `Screen` asks.** `Screen` needs `Comparison.cover` and `.fixed` for
+  every permitted `L` and row. A bound on `detBad` alone does not give that. The leader's
+  theorem could only be used inside a new reduction from the stake to `detBad`, keeping
+  the strong / usable / failed key averaging.
+
+Numbers and structural alternatives: W2 still working.
+
 **Derisking item 0 (Bram, 23 December: comparison first).** Assigned to W2, paper only:
 does our scheme fit their `P`; what `B` and `m₂` are needed and are they plausible given
 the measured moments; is there a domination statement, per block or after a heavy/light
