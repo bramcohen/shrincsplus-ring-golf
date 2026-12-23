@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 21 of 200 leaf items checked; 68 more partly there.** Update this line whenever a box
+**Count, 23 December: 21 of 203 leaf items checked; 68 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -285,7 +285,10 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [x] independent review of the assembly, A1, A2, R4 and the R2 repairs (`lead-build/mine/ASSEMBLY_REVIEW.md`, 23 Dec): no wrong arithmetic, no dependency cycle, no pairwise conflict found; one inconsistency (stage marks 5 and 6), repaired by A2 at zero budget cost
   - [~] the stage-mark rule made consistent in R1Stages and R2Upper (the consolidated assembly has it; the two notes still carry the old rule) — W2 says done on paper in `f9e892e93`, unread
   - [~] leftover R is exactly zero, written as a required statement: an uncovered per-tick class costs about half the whole budget, so the three residual units are not a contingency — W2 says done on paper in `f9e892e93`, unread
-  - [ ] stopped and scheduling lemmas for the changed meter (new proofs; in effect a sixth premise)
+  - [ ] meter transport, the sixth premise (W2 handoff, hard item 2): synchronized views give identical next requests and grants under both overrides including failed prefixes; `recreate` by chronological induction; fee sum and hit union replayed from the terminal state; averaging before the grouped induction. With a local Fable agent, 23 Dec
+  - [ ] guarded visit (W2 handoff, hard item 3): refresh preserves the first failed stage and the calls; conditional call moment for fresh and reused visits; `rareDraw` under the screen. Unowned
+  - [ ] short reliability bound in Lean: `shortChance (2^25) 0 ≤ 2^-395` (Amine)
+  - [ ] price-zero lemma: no classification on any represented layout implies price zero, for root and quarter (Amine)
   - [ ] loss bound on the enlarged domain
   - [~] zero debit on quarter and root ticks, and decoder disjointness: used by several notes, proved by none — W2: synchronized zero-debit proof added to the owner note; decoder disjointness not reported; unread
   - [~] `rare` at `2^25` frames: its input `single ≤ 2^-415` fails at the short length (about 2^-403); the gate holds with margin but needs a new proof — W2: a new short reliability envelope (per message ≤ 2^-395, union ≤ 2^-139), no long bound needed; on paper, unread
