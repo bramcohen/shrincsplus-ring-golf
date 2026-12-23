@@ -11,7 +11,7 @@ namespace FitMenu
 theorem three_limit_group (h : Bool) (w : Window) :
     Lthree h w = Lcap (groupOf h w.k) := by
   cases h
-  · simp only [Lthree, Bool.false_eq_true, if_false, groupOf, Bool.toNat, mul_zero, zero_add]
+  · simp only [Lthree, Bool.false_eq_true, if_false, groupOf, Bool.toNat, cond_false, mul_zero, zero_add]
     unfold Lcap
     split_ifs <;> omega
   · have lo : 2 ≤ groupOf true w.k := by simp [groupOf] <;> omega
