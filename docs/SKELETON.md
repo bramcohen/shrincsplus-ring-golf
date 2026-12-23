@@ -452,8 +452,21 @@ The existing `g + 1` answers cannot hold even one extra coefficient: the packet 
 under 128 bits spare and `P > 2^128`. So a limit above 2 costs extra hash calls per
 packet, and a limit of 2 costs usable words. The leader's scheme does it differently:
 one polynomial per entire tree, with 291 / 627 / 280 / 329 coefficients from
-147 / 315 / 141 / 166 calls (`Match/NumParam.lean:28-30` at their `7f158394`); W2 is
-reading their release theorem.
+147 / 315 / 141 / 166 calls (`Match/NumParam.lean:28-30` at their `7f158394`).
+
+*How the leader bounds releases (W2, same day, located in their public source; read, not
+built).* Not by a per-leaf cap. `Match/CosetNTT.lean:502-588`: a tilted (exponential
+moment) bound on the number of exposures across the whole sheet exceeding the degree,
+with a union over the tree of at most `2^-168` per layer; `:770-818`: failures padded by
+independent words, with the selected tail by equal fibre counts.
+`Match/RedPkELaw.lean:327-404` (`signed_layer_overflow`, `planted_overflow`): under
+their read and logging conditions, the existence of any consistent signed list over the
+cap has probability at most `4·2^-168 = 2^-166`, charged once globally. Their fold
+reveals `start = top − digit` (`S54F/Fold.lean:91-92`). So the leader's route for this
+lemma is: one polynomial per tree, a probabilistic tree-wide overflow bound, and a
+one-time charge that would fit our `residualBudget` if re-established. The method
+carries; the counts, field, tilt, physical logging and costs must be reproved for us.
+**This is a fourth option beside the table above, and the one closest to the leader.**
 Also from W2: `Alt131.w` is already 54/43, so the maximum width does not grow at 2,753;
 what needs rechecking is step indexing and the new cut and tier schedule. A
 simplification is available for the masks: keep raw coefficient packets, so the next
