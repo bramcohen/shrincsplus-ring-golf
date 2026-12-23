@@ -40,7 +40,14 @@ theorem positiveAt (n : ℕ) (r : Row) :
   exact sum_pos' (fun i _ => mul_nonneg (ν.pos i) (pow_nonneg (hs i).le _))
     ⟨k,mem_univ _,mul_pos hk (pow_pos (hs k) _)⟩
 
+/-- UNTESTED. Conditioning on success at fuel n+1, as `onSuccess`. -/
+theorem onSuccessAt (n : ℕ) (r : Row) (g : K × Sample P → ℚ) :
+    run (scansAt ν a F o (n+1)) r g / run (scansAt ν a F o (n+1)) r (fun _ => 1) =
+      (model (updated (scansAt ν a F o (n+1)) r (positiveAt ν a F o n r)) r).ev g :=
+  conditioned (scansAt ν a F o (n+1)) r (positiveAt ν a F o n r) g
+
 #print axioms scansAt_scans
 #print axioms positiveAt
+#print axioms onSuccessAt
 end
 end Short2755.Primary.RootGame.CountCert
