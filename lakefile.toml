@@ -1896,6 +1896,7 @@ globs = [
   "Divergence",
   "DualRows",
   "Entry",
+  "EvaluatedCapFinish",
   "EvaluatedEcallFailure",
   "EvaluatedExecuteStable",
   "EvaluatedExecuteZero",
