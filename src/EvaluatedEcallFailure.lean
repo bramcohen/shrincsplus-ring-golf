@@ -6,7 +6,7 @@ failure with the state unchanged, one cycle and no compressions. The halting `x5
 `evaluated_halt`. -/
 
 namespace ShrincsGolf.Riscv
-open OracleComp
+open OracleComp RiscvZkvm.Rv64
 
 theorem evaluated_ecall_unsupported {image : Image} {s : MachineState} (hash : Hash)
     (fuel : Nat) (hf : fetch image s = some (.base .ECALL))
