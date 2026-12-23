@@ -952,6 +952,13 @@ not selected; no concrete dispatch law has been identified that makes `δ₀ = 0
 `E Pr[P] ≤ E A + Pr[U ∧ P ∧ ¬K]`. No usable-weighted equality is required. What remains
 is the physical dispatch on usable keys.
 
+*Where the price block becomes `Fits` and gain (Amine, reading only).* Entirely inside
+`fundedRun21` (`FinalRun21:75-82` and `:98`); `fundedGuide21` and `fundedResampled21`
+only forward it. Smallest adaptation: variants of the three theorems taking
+`(room) (fit : Fits room) (ok : 0 ≤ room + Draw2754.gain)` in place of the ten price
+premises, deleting those lines. Not checked: that the `Fits` and gain produced by
+`pooledBoth` and `allPagesFit` are the same `Fits` (`Uniform2754Ledger:21`) and gain.
+
 **Interface defect found in `Valid.consistent` on main (W2, source audit of `dd389224`;
 unresolved, fix being worked out).** `Resolver:23` demands `oracle W q = W[addr q]` for
 **every** one-block query, and message queries are one-block queries
