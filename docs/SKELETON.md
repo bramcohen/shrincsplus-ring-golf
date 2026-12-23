@@ -22,7 +22,7 @@ this list.
 | 4 | the 2,753 scheme itself | everything about the candidate is redone for it | the parameters do not fit, or the upper-tree chain's hypotheses fail | parameter check runs and passes (below); read the `Uniform2753*` chain and add its open hypotheses as leaves | check run; chain not yet read |
 | 5 | I2: keygen compression budget | proved deterministic bound 491,162 is above the budget 395,263 | the expectation is also above budget | compute the expected keygen compressions | not started |
 | 6 | I3, I5: verify cost | verify is the least covered image; allowed 2,258 calls and 550,600 cycles at 2,753 | the real image exceeds either | measure the verify image on the emulator, worst case | not started |
-| 7 | R1, R4: `includes`, `laws` | no evidence of any kind | a query the images make is outside `D`; a tail law fails | state each; check `laws` numerically | not started |
+| 7 | R1, R4: `includes`, `laws` | no evidence of any kind; `laws` moves with the upper trees, so it is redone for 2,753 | a query the images make is outside `D`; a tail law fails | state each; check `laws` numerically | not started |
 | 8 | P2 `complete` | no numeric evidence identified | a row exceeds its cap | find or write the replay for the 25 rows | not started |
 | 9 | P1, P3, P4, P5 | replays exist and agree with the targets | | none needed before Lean | low risk |
 
@@ -148,7 +148,7 @@ compiled). U = upper-tree shape, F = few-time signature or message hash, G = nei
 | `setup` | all (`Tree.plan`) | | |
 | `keys`, `lower`, `prior` | the draw (`policyAt` on a cell) | | the proofs of `prior` and `extPrior` |
 | `other`, `pos`, `bound` | `leafRate`, `rootRate` inside `otherExtras` | | the statement; the `Q/2^256`, `Q/2^330` terms |
-| `f`, `laws`, `u` | undecided: four failure sets over layers ≤ 3, namespace `Fts`, using `FieldTree` and `ringQ` | undecided | |
+| `f`, `laws`, `u` | settled by Amine: the four failure sets are nested tree positions (`Fin 512 × Fin 992 × Fin 512 × Fin 412`, 412 = top-tree leaves; `ringQ` is a node merge). The seven thresholds and the caps in `strong`/`usable` move with the trees. Unsettled: whether the outermost `Fin 512` is a tree layer or an index in the signature | | |
 | `traces` | masks (undecided) | `Stopped.Comparison`, the signing game | |
 | `rest` | `residualBudget`, a tier constant | | |
 | `small` | | `lossCap`, the player-path term | |
