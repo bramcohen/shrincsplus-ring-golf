@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 50 of 267 leaf items checked; 81 more partly there.**
+**Count, 23 December: 51 of 269 leaf items checked; 80 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -370,6 +370,9 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
 ### 2.3 Hypertree failure laws for the 2,753 trees
 
 - [~] 2.3.1 Four actual mask families and seven subset laws, stated directly on the installed control variable (W2, `Uniform2753R4Laws.md` `ab5398f72`; on paper, unread; under sampling and guarded-alignment premises). All seven original denominators survive. Proved in Lean only for the 2,754 trees
+  - [x] citation check of the note (Dan, 23 Dec, `seam/R4LAWS_CITATION_CHECK.md`; statements read, mathematics not judged): the seven-field table equals `Laws` on public `main` row for row; all line references exact; most other names are private only
+  - [ ] narrower or different in Lean than the note uses: `envelope` and `Follows.failure` bound at the old rate where the note needs the strict rate; `ownerMiss` gives one direction only; `mixedLaws`/`fixedForestLaws` need a `SplitForest` for the original seed, the interface the note says it does not use; `Free.packets` states agreement on examined spots, the note uses it for disjointness of domains
+  - [ ] twelve claims used as facts with nothing behind them (for the math owner), among them: the sampling lemma itself (every nonempty part contains every filling exactly once); the carry for a fixed position is fixed before drawing; each dominating indicator is a function of one independent row, so the product mean factors; owner domains for different s are disjoint; absence is precisely owner failure independently of ticket; a miss implies `Offer53.bad` even on the exception branch; the two rate statements at the strict rate
 - [ ] 2.3.2 Endpoint groups (eight groups, not eight arithmetic witnesses; W2's crosswalk `93f45dd8b`)
   - [~] tables: replaced by the direct laws
   - [~] physical alignment: paper route (R1 notes)
