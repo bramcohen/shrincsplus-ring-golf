@@ -2316,6 +2316,7 @@ globs = [
   "ShortChanceEnd",
   "ShortChanceIndex",
   "ShortChanceInduct",
+  "ShortChanceMany",
   "ShortChanceMix",
   "ShortChanceMono",
   "ShortChanceStep",
