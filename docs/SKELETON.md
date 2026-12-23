@@ -865,6 +865,15 @@ coupling), 16 (the residual event estimate, now on the raw law, without seven re
 witnesses), 18 (pointwise first discrepancy for every comparison on a kept win), 19
 (verifier descent). Ordinary protected events stay inside the retained proof.
 
+*Also filed.* `Uniform2753KeptB.md` (`171333036`): the fallback receipts route written
+out, with explicit release, single and double, first-discrepancy and cover statements
+and the implications still outstanding. `Uniform2753KeptC.md` (`329b37afd`): the
+top-selection miss. `replayInstallation` accepts any nonnegative reward, so use
+`L = 1[¬excluded ∧ top selected]·withKey` before installation, pay both exceptional
+events on the original law, and replace `ideal` by `ideal(L)`; `pay_limit` leaves 64
+units of `2^-132` and two are spent. Still required: identifying the actual shortage
+event for the new layout.
+
 **The 17 premises of `fundedRun21`, by supplier on main (Amine, reading only).** None
 has a hypothesis-free supplier. Five need none (three are arithmetic on free prices,
 two are parameters of the claim). The rest: `prior`, `matchKeys` (structural, not
