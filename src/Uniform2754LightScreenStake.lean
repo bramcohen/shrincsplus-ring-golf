@@ -29,17 +29,17 @@ set_option exponentiation.threshold 10000
 variable {D : Finset Query} (sites : siteBook ⊆ D) (roots : book ⊆ D) (cb : Callback)
 variable (dec : Snapshot D → BitVec 256 → Option Answer)
 variable (a : Player) (Q : Nat) (loss : Pay D) (pos : ∀ z v y, 0 ≤ loss z v y)
-variable {B : Type} [Fintype B] {g : Load.Grid B} {c : Load.Charges}
-    {x₀ : Load.TableLaw g} {y₀ : Load.HighLaw c} {a₀ d₀ : ℚ}
+variable {B : Type} [Fintype B] {g : Short2755.Primary.RootGame.Alias29.Load.Grid B} {c : Short2755.Primary.RootGame.Alias29.Load.Charges}
+    {x₀ : Short2755.Primary.RootGame.Alias29.Load.TableLaw g} {y₀ : Short2755.Primary.RootGame.Alias29.Load.HighLaw c} {a₀ d₀ : ℚ}
 variable {Msg : Type} [Fintype Msg] [DecidableEq Msg]
 
 include pos in
 /-- UNTESTED. The external search is at most the ledger bound when the stake, not the actual payoff, is charged. -/
 theorem search_le_stake (L : Ledger x₀ y₀ a₀ d₀) (complete : Extends D)
-    (f : Snapshot D × Side → Failures) (u : Snapshot D × Side → Key)
+    (f : Snapshot D × Side → Short2755.Primary.RootGame.CellChoice.Build.KeyTail.Failures) (u : Snapshot D × Side → Key)
     (adv : Snapshot D × Side → Adv Salt Msg Answer) (n : ℕ)
     (low : 1 ≤ Q - 2) (hi : Q - 2 ≤ 2^127) (hn : n ≤ 2^41)
-    (laws : Laws (extended sites roots cb (sideDraw dec a)) f) (gap exceptional : Snapshot D × Side → ℝ≥0∞)
+    (laws : Short2755.Primary.RootGame.CellChoice.Build.KeyTail.Laws (extended sites roots cb (sideDraw dec a)) f) (gap exceptional : Snapshot D × Side → ℝ≥0∞)
     (traces : ∀ k, Charged f u adv (Q - 2) n k (stake sites roots cb dec a Q loss k - gap k - exceptional k))
     (rest : expectedValue (extended sites roots cb (sideDraw dec a)) exceptional ≤ ENNReal.ofReal (residualBudget:ℝ))
     (small : expectedValue (extended sites roots cb (sideDraw dec a)) gap ≤ ENNReal.ofReal (lossCap (Q - 2):ℝ)) :
