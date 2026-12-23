@@ -838,7 +838,7 @@ supplies `IdealSecure`. Conclusion: `Pr(W) ≤ 2^-132 + q·2^-127 ≤ Q·2^-127`
 | # | input | supplied by | open |
 |---|---|---|---|
 | 1 | keygen floor: every keygen costs ≥ 3 | `Flight.keyFloor` given `s.key = Crown.keygen` | that equality for the delivered scheme |
-| 2 | prices: the public `Alias29ExternalLedger` ledger (pool ≤ 22,400, high ≤ 3,200, mean ≤ 40,000/10^6, shares, local coverage) | consumed by R25–26 | **all of it for 2,753.** U22's private `Screened` prices have a different interface; smaller caps alone do not imply the ledger laws |
+| 2 | prices: the public `Alias29ExternalLedger` ledger (pool ≤ 22,400, high ≤ 3,200, mean ≤ 40,000/10^6, shares, local coverage) | consumed by R25–26 | the six price inequalities and `Checks store`; the ledger construction itself is on main and carries if the block interface is unchanged |
 | 3 | experiment and top: finite eager realization, release variable with `Pr(¬H) ≤ 2^-132` | R1–5, U16–19 | domain, physical top replay, placement; public aliases generalised to 2,753 sizes |
 | 4 | masks: the seven joint bounds under the unconditional law | U1–15 | physical owner, placement, early lists, failure identification (R7–8) |
 | 5 | physical comparison: `Pr(W ∩ H) ≤ E h + q·ε + e` | R7–20 propose it; U20–21 partial byte binding | release control, signer dependence, first discrepancy, verifier descent, charging every exception |
@@ -847,9 +847,24 @@ supplies `IdealSecure`. Conclusion: `Pr(W) ≤ 2^-132 + q·2^-127 ≤ Q·2^-127`
 Not needed: the per-key `Charged`, the rectangle reversal (R28), a second retry debit.
 The submission certificate additionally needs `Runs` and the machine resource bounds.
 
-**New finding from the join: the price interface.** The 2,753 price work (U22) is stated
-against a private `Screened` interface, while the reduction consumes the public ledger.
-Nothing connects them yet. This sits between the two halves of the proof.
+**The price interface: raised by the join, then withdrawn by W2 the same hour; the lead
+checked both citations on main (`dd3892245`).** The connection exists.
+`ChainDetailed.pooledBoth` (`Uniform2754ChainDetailedLedger.lean:52`) takes
+`Checks store`, `ClosedHigh.Screened lo hi`, `hi ≤ 2732.58277` and
+`lo + hi ≤ 6237.8397285` and gives a room with `Fits`; `Ledger2754.unscaled`
+(`Uniform2754FinalReserve.lean:8`) turns that into the public `External.Ledger`. The
+caps are exactly those of U22. Both the low and the high prices are few-time-signature
+prices (high means heavy loads, not hypertrees), so they carry to 2,753 verbatim **if the
+interface the blocks see stays fixed** (ticket law, positions, coverage, caps); what must
+be established anew is the physical masks and the decoder. Open: where `Checks store`
+comes from.
+
+Decode and reduce lower counts (Amine, same day, reading only): the smallest fibre of
+`decode` has density at least `1 − 65/2^64` and of `reduce` at least `1 − 2^-128`, so both
+constants in the chain hold; the hand arithmetic cross-checks against `rate` in
+`Alias29ColumnRaw.lean:26`. Neither lower count is in the repository; each is a mirrored
+injection of an existing upper-bound proof. The guard equivalence is settled by
+`Bucket.inRange`.
 
 Second read of lemmas 17 and 23 (Amine, same day, reading only): both check out. `b₂`
 and `b₃` are exactly `leafRate` and `rootRate` of `Alias29ColumnStage`; the total is about
