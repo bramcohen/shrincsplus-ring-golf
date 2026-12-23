@@ -76,6 +76,16 @@ If our scheme fits their `P`, security reduces to those two statements about our
 Whether it fits is not established: their closed instance fixes the group `ZMod 2^94`
 and a line `r + i`, and our lifetime structure, blocks and linking may not match an iid tape.
 
+Fit, part one (Amine, 23 December, read from sources, nothing compiled): our
+configuration already is an instance of their abstract scheme. `config g` builds
+`Prm.mk (fun r i => r + i) (2^26) (uniform Salt) g.acc g.dist g.oth`, with group
+`Salt = ZMod (2^92)`, line `r + i` (their required form with step 1), uniform start, and
+`covered := event`. So the abstract theorem applies to our `P`; their closed 2,899
+instance does not (it fixes `ZMod 2^94`), and the early-hit rate becomes
+`(2 − accProb)/2^92`, which `RootEarlyExperiment.lean:19-23` already bounds. Still open:
+whether their coverage quantity `Ycov` for our `covered` is the quantity the six prices
+average, and what `B` and `m₂` it would need.
+
 **Derisking item 0 (Bram, 23 December: comparison first).** Assigned to W2, paper only:
 does our scheme fit their `P`; what `B` and `m₂` are needed and are they plausible given
 the measured moments; is there a domination statement, per block or after a heavy/light
