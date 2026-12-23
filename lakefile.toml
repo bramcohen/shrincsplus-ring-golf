@@ -1820,6 +1820,7 @@ globs = [
   "AllMean",
   "AllRows",
   "AllRowsAt",
+  "AllRowsMarginalAt",
   "AllRowsRunAt",
   "AllRowsShort",
   "Allocation",
