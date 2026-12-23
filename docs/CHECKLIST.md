@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 23 of 211 leaf items checked; 69 more partly there.**
+**Count, 23 December: 24 of 213 leaf items checked; 68 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -69,7 +69,7 @@ written and reproduced, whatever the state of its Lean.
 | R4 | 2.3 hypertree laws for the 2,753 trees | **on paper 22 Dec, unread** (W2, `Uniform2753R4Laws.md`): seven subset laws stated directly on the installed control variable; all original denominators survive. The earlier "eight missing witnesses" were eight endpoint groups: five have paper routes, three remain (see 2.3.2) | W2; skeptical read queued |
 | A1 | assembly: full physical factorization at every prefix | **on paper and second-read 23 Dec, no breaking finding** (W2, `Uniform2753A1.md`): changed proof driver at zero physical cost, agreed by the reader. The full-solution-set claim follows, so the content is the transition case analysis; counts hold at the three awkward prefixes tried. Open: its exhaustive table of uses is asserted, not checked | W2; Dan for source checks |
 | A2 | assembly: payment cover for the changed execution | **on paper and second-read 23 Dec, no breaking finding** (W2, `Uniform2753A2.md`): a real case analysis, stopped induction rechecked. Each of its five conditions is a whole premise group, and if one fails the only bound is 1, so the leftover must be exactly zero | W2; Dan for source checks |
-| A3 | assembly: one price certificate under these hypotheses | **on paper 23 Dec, unread; hinges on one unowned input** (W2, `Uniform2753A3.md`): room is 1,253.11 − d μG where d is the deep price. Fresh moments (d = 1,090 to 1,157) leave 96 to 163. With the only verified census-below-mass supplier (Dual) it is **over by 8 to 75: does not fit**. No verified tighter supplier exists; what is needed is a fold-quality per-profile bound plus regenerated profile fits | local Fable agent on the supplier |
+| A3 | assembly: one price certificate under these hypotheses | **on paper, unread; hinges on the census supplier, which is now an evaluation problem, not a missing proof** (23 Dec). Room is 1,253.11 − d μG. The exact-fold bound is already proved in Lean for every load and profile (`census_le_prefix_general`); what the kernel cannot do is evaluate its table (1.4 to 2.2 million state visits per row). The only kernel-checkable supplier (Dual) is 10 to 21 times loose and does not fit. Proposed: a marked dual on the top 50 to 150 rows (they carry 96.7% to 99.4% of the price), expected about 1.5 times loose, which would leave between 1 and 147 μG depending on accounting. The 1.5 is inferred, not measured: a local Opus agent is measuring it | local Opus agent |
 | A4 | assembly: one instantiated 2,753 service and image theorem | **none** (section 4.1): the port. Selector, short nonce path, restricted callback, owner book, grant state, detached resolver and enlarged meter have no single executable correspondence proof | port, after A1 to A3 |
 | R5 | 2.1.6 `deep` | **reduced to a port, 23 Dec**: the real gap (1,024 cells, sizes 3 to 6 at dates 36 to 43) costs 3.40 μG in the model, and the two cut tables and the per-cell bill were regenerated from the generators byte for byte (`lead-build/deepterms/tables/`). The cut-36 shortcut is ruled out. Still open: Lean for the tables; the two geometric checks hold as integer statements but their translation to the Lean events is paper only; the census-below-mass supplier is unowned; deep overall is 77 to 144 μG over its booked figure on fresh moments, inside the reserve | unowned (Lean); census supplier unowned |
 | R6 | 1.5.3 verify cycles | exactly at the call limit; never measured | lead |
@@ -283,6 +283,9 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [~] A1 full physical factorization at every prefix, as one argument (on paper, unread)
   - [~] A2 payment cover for the changed execution, as one argument (on paper, unread; conditional on five named properties; no bound yet if one fails)
   - [~] A3 one price certificate under the assembled hypotheses (on paper, unread; room 240.13 μG with deep at its archived figure)
+    - [x] census below mass as mathematics: proved on `main` for every load and profile with the exact fold as the mass (read, not rebuilt); a five-line wiring theorem is absent
+    - [ ] a kernel-checkable supplier tight enough to fit: marked dual on the heaviest rows (looseness being measured; then one-row kernel benchmark)
+    - [ ] the wiring theorem and regenerated profile fits
   - [ ] A4 one instantiated service and image theorem (the port)
   - [x] independent review of the assembly, A1, A2, R4 and the R2 repairs (`lead-build/mine/ASSEMBLY_REVIEW.md`, 23 Dec): no wrong arithmetic, no dependency cycle, no pairwise conflict found; one inconsistency (stage marks 5 and 6), repaired by A2 at zero budget cost
   - [~] the stage-mark rule made consistent in R1Stages and R2Upper (the consolidated assembly has it; the two notes still carry the old rule) — W2 says done on paper in `f9e892e93`, unread
