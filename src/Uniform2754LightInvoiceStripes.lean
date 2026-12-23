@@ -20,8 +20,8 @@ theorem invoice_of_stripes (width : Fin 3 → ℕ) (first : Fin 3 → Bank) (res
   refine MatrixValid.invoice width (q := q) ?_ ?_ i b k lo hi size
   · intro j n hn e he
     have block : blockAt (kindAt (width j) 1) = 1 := by
-      simp only [kindAt]
-      split_ifs <;> first | rfl | omega
+      unfold kindAt blockAt
+      split_ifs <;> first | rfl | simp_all | omega
     rw [block]
     exact stripe_sound (one j n hn) e he
   · intro n hn e he
