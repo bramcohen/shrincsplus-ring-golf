@@ -1078,6 +1078,12 @@ equality of the original labels; pinned outputs are chosen coordinates
 (`saved_chosen`) except one, handled by `MatchSlots.leaf`; `menus_same` then carries
 the patch across. If the write-up holds, the transport half of the certificate case is
 done on paper and the verifier descent is what remains.
+Written up: `Uniform2753CertifiedTransport.md` (`9b60cf3c3`). The alarm stays at the
+coupled table; `wired`, `runs`, `projects` and `Grow` give the terminal log split as in
+`Aftermath.disjoin`. **Three physical cases are left in the descent:** the decoder
+returns none yet the signature is accepted; the submitted ticket is uncovered; or an
+issue at the same salt with a different response (including none). W2 is checking these
+against the concrete verifier and grant definitions.
 
 *First shortfall term (`Uniform2753Disintegration.md`, `594471cce`).* A coupling that
 makes it zero under program and tape agreement and placement hypotheses, with a
