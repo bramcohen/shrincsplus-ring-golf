@@ -29,6 +29,7 @@ set_option exponentiation.threshold 10000
 variable {D : Finset Query} (sites : siteBook ⊆ D) (roots : book ⊆ D) (cb : Callback)
 variable (a : Player) (Q : Nat) (loss : Pay D)
 
+set_option maxRecDepth 50000 in
 /-- UNTESTED. The refreshed stake averaged over the new starts, as a `takeEV` of `wonAt`. -/
 theorem refreshed_stake_eq_takeEV {S : Type} (w : Env S) (g : Game Answer) (dec : BitVec 256 → Option Answer)
     (ok : Salted.Contains D) (x : Snapshot D) (v : Sites → Ans) (y : Ans) (hx : x.2.2 = some (v,y))
@@ -47,8 +48,8 @@ theorem refreshed_stake_eq_takeEV {S : Type} (w : Env S) (g : Game Answer) (dec 
   funext T
   have hr : (Salted.refreshed ok x r).2.2 = some (v,y) := hx
   unfold expense expenseAt optionPay
-  simp only [hr, Local.wonAt]
-  rfl
+  simp only [hr, Local.wonAt, weight]
+  first | done | rfl
 
 #print axioms refreshed_stake_eq_takeEV
 end
