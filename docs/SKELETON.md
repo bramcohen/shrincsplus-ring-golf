@@ -138,6 +138,16 @@ itself** (the envelope it uses for coverage), not in the Lean on top of it. None
 these is a measurement of the full maximum, and no perfect-proof gap or radix-step count
 can be read from them.
 
+*The largest piece of the excess (W2).* The 12,628.38 per `r` is the **clipped direct
+lane**, not a mean (the unclipped lane is 26,119.89). It bounds
+`repair + min(direct, first)` by `repair + direct`, then sums price × unit cap × the
+lane rate over three widths and loads 1 to 28, scaled by `151/138`. The lane rate is a
+stored conditional moment envelope averaged over the initial follower count. The stored
+envelope reproduces exactly; **what no source gives is the expectation before the
+envelope**: the true `E[min(direct, first)]` or the actual clipped ticket contribution.
+This is the number the truth estimate should target first: more than half of the
+allowed excess at H rests on it.
+
 **Rule (Bram, 23 December): "For the design we should be looking at truth."** The
 figures in this subsection are ceilings from our present proofs, some of which are
 known to be loose, so they measure the proofs and not the construction. Design and
