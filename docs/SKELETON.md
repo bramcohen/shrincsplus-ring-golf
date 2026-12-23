@@ -670,6 +670,36 @@ per-cell witnesses, absent), not a size saving.
 comes with a measured before-and-after closure. First candidate to measure: the
 incomplete (D1) grouping, the cheapest at 5.76 μG.
 
+### `Comparison` on main: where it is assumed and where it is built (Amine, 23 December, reading only)
+
+`External.Strong2754.Comparison` (`Uniform2754FinalAveraged.lean:37-42`) has three
+fields: `main` (strong keys), `rare` (usable, not strong, with the retry term), `other`
+(the rest; `amount ≤ 1`).
+
+- **Assumed** and passed to `underAverage`: `fundedAverage`, `fundedDetailed`, and the
+  forwarders `funded21`, `fundedSlips21`.
+- **Built, generic:** reductions that keep five conditions (decomp, debit, main, rare,
+  other): `comparison_of_physical`, `comparison_of_index`, the `Outer*` and
+  `OuterMeter*` constructors, `netCompare`.
+- **Built from a physical environment:** `calibrated` and `calibratedKept` discharge
+  `main` and `rare` from `Fresh.Environment` or `Fresh.Kept.Environment` for every key,
+  plus a debit condition.
+- **Built with only `other` left:** `physicalNet` in `FinalPhysicalNet21` and in
+  `FinalKept21`. The cost is moved into the gap: `gap_le_used` and `mean_gap_le` need
+  the environment for every key in the support and a budget `E rest ≤ (Q−2)·roomLeft`,
+  giving `E gap ≤ (Q−2)·perAction`.
+- **Final theorems that use those and then `underAverage`**, with `other` discharged by
+  `probEvent_le_one`: `fundedOccurrence21` (two versions), `fundedFlexible21`,
+  `fundedInstalled21`, `fundedRun21`, and one in `PhysicalNet21`. Their remaining
+  premises are the pool, early, complete, late, correction, environment, top and forest
+  inputs.
+
+So on main the `Comparison` input of the join is already reduced to **a
+`Fresh.Environment` (or kept variant) for every key, and a record family**: that is
+where the physical content of the paper reduction has to land. Not yet read: the
+definitions of `Fresh.Environment`, `Fresh.Kept.Environment` and `retainedRecords`.
+`forestBound` is a separate route that does not go through `underAverage`.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
