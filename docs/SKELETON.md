@@ -212,6 +212,47 @@ is left of "why are the proofs huge" is the discounted coverage forecast (see th
 correction above), computed from tables. Asked of W2: a closed form per tier for expected share as a function of count.
 
 
+### Can the tables be replaced by a closed form? (W2, 23 December, paper and existing measurements)
+
+**C1. An exact closed form exists and is useless.** For one tier, with the target `x`
+fixed, each helper contributes a bitset `B_x(h)` of visited and sent sites and test
+outcomes; the event is a function `F_x` of the OR of the bitsets. So
+`v(n) = E_x[ e_∅ · M_x^n · F_x ]` with `M_x[A,B] = Pr_h(A ∪ B_x(h) = B)`, and for a place
+of weight `w` the binomial mixture is `E_x[ e_∅ · ((1−w)I + w·M_x)^t · F_x ]`. It is
+exact, and has thousands of sites per layer. Conditioning on the same `x` before taking
+powers is essential.
+
+**C2. Simple laws fail by orders of magnitude.**
+- One rate, `1 − (1−s)^n`: every desired sibling is reachable with mass ≥ 1/4096, so
+  `v > 0.98` by `n = 2^24`; any concave majorant through 0 is then ≥ 0.98·n/2^24, absurd
+  against `μ ~ 2^-116` at load 1.
+- Concave domination even truncated at load 28: the minimum slope is attained at 28 in
+  every tier, so a concave majorant of the current per-load prices costs 11,289,982 μG
+  against a linear total of 28,403, and 8,840,429 against the discounted 13,267. (Costs
+  of dominating recorded certificates, not lower bounds on the exact `v`.)
+- Merely dropping the heavy/light discount costs 15,136.6 μG unscaled, against a reserve
+  of 247.4. The reserve allows about 1.9% of the direct baseline.
+
+**C3. The block transition matrix, tested in part** (private
+`trade2755/Uniform2754MatrixStudy.md`, `Uniform2754WithinBlock.md`).
+- State that works on the tested words: `k` centres, `a` just released (barred), `b`
+  released two words ago (late only), deferred-send flags; older helpers contracted into
+  coefficients of `(1+rz)^(n−c)(1+2z)^(c−h)(1+4z)^h`; update `(k,a,b) → (j, k+m+t−j, a)`.
+- Initial follow-along count alone is not Markov: a helper released one block ago cannot
+  re-enter, an older one can. The state must also carry pending repair constraints.
+- Measured on the first seven direct words, 78 costs: keeping ages and a discount for one
+  eligible arrival is **cheaper** than the detailed fallback by 1.3% to 1.9%. Coarser
+  summaries cost +7.3% to +13.7% (late arrivals anywhere) or +7.6% to +16.1% (all
+  activations alike). A 7.25% penalty exhausts the reserve at 3,411 μG of spend.
+- Not a ledger estimate: the benchmark excludes masked repairs, ordered branches, guard
+  and continuation reweighting.
+
+**Verdict.** No validated short structural replacement yet. Keep the screened guard
+discount and the current tail and saturation. The one test worth running before any
+rewrite: the `(k, a, b)` coefficient basis on the full continuation-weighted prices,
+keeping disjoint first-miss obligations. This is about proof size, not about whether the
+proof goes through, so it sits behind the reduction items.
+
 **Derisking item 0 (Bram, 23 December: comparison first).** Assigned to W2, paper only:
 does our scheme fit their `P`; what `B` and `m₂` are needed and are they plausible given
 the measured moments; is there a domination statement, per block or after a heavy/light
