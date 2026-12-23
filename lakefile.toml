@@ -6332,6 +6332,7 @@ globs = [
   "Uniform2754ChainWarmProofYoung",
   "Uniform2754ChainWitness",
   "Uniform2754Checks",
+  "Uniform2754ColumnChild",
   "Uniform2754ColumnCoords",
   "Uniform2754ColumnNodeWord",
   "Uniform2754ColumnSiteWord",
