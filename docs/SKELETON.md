@@ -536,7 +536,10 @@ below 1. So the earlier 0.000526-bit overshoot was an artefact of charging the l
 the integer product; charged where it belongs it fits. Needed: the usable-rate
 numerators recomputed (`newSR`) and signing prices repriced. No packing change, no new
 evaluation machinery, and reduction lemma 11 holds as in the current scheme.
-**This is the lead's working choice unless Bram prefers otherwise.**
+**This is the lead's working choice unless Bram prefers otherwise.** Reproduced by the lead from
+`uniform2753_release_tail.py` at `e4a71e02b` (exact rationals): stage ratios 0.6578 /
+0.8241 / 0.8613 / 0.6735 and the four `newSR` numerators as reported. The modified rule
+is items 32–33 of the upper chain.
 Also from W2: `Alt131.w` is already 54/43, so the maximum width does not grow at 2,753;
 what needs rechecking is step indexing and the new cut and tier schedule. A
 simplification is available for the masks: keep raw coefficient packets, so the next
