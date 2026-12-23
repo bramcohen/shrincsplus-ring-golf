@@ -30,7 +30,8 @@ theorem initialState_keygen_getByte_data (submission : Submission)
     unfold Image.byteSize MAX_PROGRAM_BYTES at hsz; omega
   have hlk : (bytes input).length = 32 := by simp [bytes]
   have hal8 : (BitVec.ofNat 64 (Riscv.dataBase (submission.image .keygen))).toNat % 8 = 0 := by
-    rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega)]; omega
+    rw [BitVec.toNat_ofNat,
+      Nat.mod_eq_of_lt (show Riscv.dataBase (submission.image .keygen) < 2 ^ 64 by omega)]; omega
   have hb8 : (BitVec.ofNat 64 (Riscv.dataBase (submission.image .keygen))).toNat +
       (submission.image .keygen).data.length + 8 < 2 ^ 64 := by
     rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega)]; omega
