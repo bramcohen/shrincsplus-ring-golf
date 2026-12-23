@@ -1069,6 +1069,16 @@ conclusion, first-read proof and extraction map. Recognition stays relative to t
 coupled table; the transport to the winning table and the verifier descent still need
 physical invariants.
 
+*Transport to the winning table: a paper solution (W2, being written up).* Do not
+transport the `Recognized` predicate. Transport `alive` and `Delivered` from the coupled
+table to the winning one, then rerun `certify` and the causal `authentic` directly
+there. Same panels (`local_equiv`) give the same snapshots; `atQuery` is unchanged by
+`patch_safe`, `untouched` and `replay_data` as in `kept_data` for `MatchSlots`, plus
+equality of the original labels; pinned outputs are chosen coordinates
+(`saved_chosen`) except one, handled by `MatchSlots.leaf`; `menus_same` then carries
+the patch across. If the write-up holds, the transport half of the certificate case is
+done on paper and the verifier descent is what remains.
+
 *First shortfall term (`Uniform2753Disintegration.md`, `594471cce`).* A coupling that
 makes it zero under program and tape agreement and placement hypotheses, with a
 conditional inactive-block construction; stability of the fixed failures is separate.
