@@ -15870,6 +15870,7 @@ globs = [
   "VerificationExecCeilings",
   "VerificationResidual",
   "VerifyBranchTerminates",
+  "VerifyInitialData",
   "VerifyInitialMessage",
   "VerifyInitialPublicKey",
   "VerifyInitialSignature",
