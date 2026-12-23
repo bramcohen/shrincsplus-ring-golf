@@ -40,7 +40,7 @@ theorem stream_refreshed (dec : BitVec 256 → Option Answer) (x : Snapshot D) (
           (liveHash sites roots cb (Salted.refreshed ok x r) fib T v y (secretAt x.1.1 m)) i)) =
       T (r m + (i.toNat : Salt), m) := by
   have s := liveHash_refreshed_salt ok sites roots cb x r fib T v y m hl hr
-  have e := atStream (table ((search (factory sites roots cb)).patched x.1 v y)) fib T dec hf hT x.1.1 m
+  have e := atStream (table ((search (factory sites roots cb)).patched (Salted.refreshed ok x r).1 v y)) fib T dec hf hT x.1.1 m
     (liveHash sites roots cb (Salted.refreshed ok x r) fib T v y (secretAt x.1.1 m)) i
   rw [s] at e
   exact e
