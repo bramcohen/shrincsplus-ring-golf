@@ -24,7 +24,7 @@ moves a cell.
 | part | approach | estimate of truth | math | Lean |
 |---|---|---|---|---|
 | **Overall route** | our chain bounds the leader's max-form quantity with its own heavy/light discount (`MomentPrice.fee`), not by plain first moment; reuse of their bound limited by the range of Q and by what `Screen` asks (item 0) | size model of 9 Dec: 2,753 first moment, 2,745 centred second moment | second moment: `m₂ ≤ μ² + w_max·μ` argued on paper (W2); mean: tables only | none |
-| **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`Uniform2753Frozen.md`); **open: admissible words can have 8 or 9 largest digits (2 in the current scheme); four options sized; the leader-style tree-wide tail passes numerically at `2^-166` (reproduced), but its evaluation cost does not fit the sign cycle limit as estimated** | integer check passes for the earlier variant; frozen-FTS scripts not rerun | 31 items listed (W2): 28 cite private Lean, 8 name a missing witness, two endpoints neither closed | private `Uniform2753*.lean`, 36 on main, never built by the lead; only a 2,755 `candidate` exists |
+| **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`Uniform2753Frozen.md`); **open: admissible words can have 8 or 9 largest digits (2 in the current scheme); options sized; keeping the limit of 2 as a skip-only filter fits the stage inequality numerically (0.66–0.86 of bound), signing to be repriced** | integer check passes for the earlier variant; frozen-FTS scripts not rerun | 31 items listed (W2): 28 cite private Lean, 8 name a missing witness, two endpoints neither closed | private `Uniform2753*.lean`, 36 on main, never built by the lead; only a 2,755 `candidate` exists |
 | P1 `three` | first moment, grid of rows | replay agrees, 1,870.231 | written (w2-three), two inputs open | branch, not on main |
 | P2 `complete` | first moment, 25 rows | none identified | conditional | conditional on main; row 0 written |
 | P3 `incomplete` | first moment, cell checks | replay agrees, 508.13 | written | conditional on main; catalogue generated |
@@ -513,6 +513,30 @@ replaces. A cheap halving exists (points `±i`, even and odd halves evaluated on
 `i²`), needing a new indexing proof; no general NTT. Separately, the 282 saved PRF calls
 do not close the keygen compression gap (491,162 against 395,263): compressions and
 cycles are separate limits.
+
+*Like for like, and the result (W2, same day, paper and exact arithmetic; no build).*
+Both schemes need the same starts on a full path (HT0–HT2: 10,752 / 21,824 / 10,752, and
+HT3 9,064 once), because the search builds every leaf. What differs is the cost per start:
+
+| evaluation cycles per full attempt | HT0 | HT1 | HT2 | top |
+|---|---|---|---|---|
+| grouped packets (now) | 21.6 M | 44.0 M | 21.6 M | 18.2 M |
+| one polynomial per tree | 241.9 M | 1,074.2 M | 230.7 M | 238.0 M |
+
+So the whole-tree polynomial costs 11 to 24 times more evaluation, replacing (not adding
+to) the grouped cost; 26 full attempts is a pessimistic count.
+
+Limit 3: +240 keygen compressions, +240 signing once and +1,174 per full attempt (at most
++30,764), with the frame growing from 25 to 37 coefficients.
+
+**Skip-only limit 2 fits.** Keeping the packing, examined counts and offers fixed and
+only skipping words with more than two largest digits, the stage inequality of
+`Bridge.stage` evaluates to 0.658 / 0.824 / 0.861 / 0.673 of its bound for HT0–HT3, all
+below 1. So the earlier 0.000526-bit overshoot was an artefact of charging the loss to
+the integer product; charged where it belongs it fits. Needed: the usable-rate
+numerators recomputed (`newSR`) and signing prices repriced. No packing change, no new
+evaluation machinery, and reduction lemma 11 holds as in the current scheme.
+**This is the lead's working choice unless Bram prefers otherwise.**
 Also from W2: `Alt131.w` is already 54/43, so the maximum width does not grow at 2,753;
 what needs rechecking is step indexing and the new cut and tier schedule. A
 simplification is available for the masks: keep raw coefficient packets, so the next
