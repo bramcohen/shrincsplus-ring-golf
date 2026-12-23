@@ -876,6 +876,31 @@ rational law are needed beyond averaging a uniform inequality. Type note: the fr
 2,753 design uses the 2,754 digest (`K = 4379`, `T = 98791`), so the games to use are
 `Strong2754.Spec.game` and `Wide.Scan2754.game`, not the 2,755 decoder.
 
+**The averaged top theorem is on main too (W2; statements checked by the lead on
+`dd3892245`; read, not rebuilt).**
+
+- `Small.Panel.allPages` (`Uniform2754SmallPanelComplete.lean:51`) proves `Checks store`
+  outright, and `allPagesFit` (`:53`) gives `∃ room, Fits room ∧ 0 ≤ room + gain` from
+  only `ClosedHigh.Screened lo hi`, `hi ≤ 2732.58277` and `lo + hi ≤ 6237.8397285`. So
+  the price side of the join has one open input: `Screened` at those caps.
+- `Final2754.underAverage` (`Uniform2754FinalAveraged.lean:44`): given `Fits`, the gain
+  condition, `3 ≤ Q`, `Q − 2 ≤ 2^127`, `Laws keys fail`, a `Comparison`, a loss bound
+  `E[gap] ≤ (Q−2)·perAction`, and `actual ≤ 2^-132 + biasFactor·E[amount]`, it concludes
+  `actual ≤ Q·2^-127`. `perAction` is exactly `17·2^-256 + 4·2^-272`, the chain's `ε`.
+  Its `Comparison` asks, per key, `amount k ≤ cost(L, w) + gap k` **for every permitted
+  `L` and every row `w`**: the row is outside, so this is the averaged form, not the
+  per-key infimum.
+- `mixed_horizon` (`Uniform2754FinalOuter.lean:49`) is the same conclusion from pointwise
+  payoff bounds.
+- The 2,754 decoders `normal_decoder` / `rare_decoder` are on main
+  (`Uniform2754TransportBottomDriverOuterDecoder.lean:30-38`).
+
+**So the single security theorem for the lower-block side exists on main, and the join
+reduces to supplying four things to `underAverage`:** `Screened` at the caps (prices),
+`Laws` (the upper-tree failure laws), `Comparison` with `amount(U) = Pr(W ∩ H | U)`
+(the physical observation equality: the paper reduction), and the two outer bounds
+(`loss`, `top`). This replaces the six-input statement above as the target.
+
 Decode and reduce lower counts (Amine, same day, reading only): the smallest fibre of
 `decode` has density at least `1 − 65/2^64` and of `reduce` at least `1 − 2^-128`, so both
 constants in the chain hold; the hand arithmetic cross-checks against `rate` in
