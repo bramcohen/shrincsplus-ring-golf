@@ -33,11 +33,11 @@ theorem onPath_of_mirrors (rel : Mirrors w h sk d r T) (p : Session) :
     · unfold Local.OnPath
       rw [OracleComp.construct_query_bind]
       rcases hf : w.frame j with _ | ⟨x,m⟩
-      · exact ⟨rel.outside s j hf, ih _ _ _⟩
-      · exact ⟨rel.framed s j x m hf, ih _ _ _⟩
+      · exact And.intro (rel.outside s j hf) (ih _ _ _)
+      · exact And.intro (rel.framed s j x m hf) (ih _ _ _)
     · unfold Local.OnPath
       rw [OracleComp.construct_query_bind]
-      exact ⟨rel.signed s m, ih _ _ _⟩
+      exact And.intro (rel.signed s m) (ih _ _ _)
 
 #print axioms onPath_of_mirrors
 end
