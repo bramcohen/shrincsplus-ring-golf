@@ -15834,6 +15834,7 @@ globs = [
   "Uniform2754WorkerThreeSeed",
   "Uniform2754WorkerThreeSparse",
   "UnitLabel",
+  "VerificationCycleCeiling",
   "WeakMask",
   "WeakMean",
   "WeakRate",
