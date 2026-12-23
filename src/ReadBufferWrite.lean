@@ -16,10 +16,11 @@ theorem readBuffer_writeBytesAsWords (s : MachineState) (address n : Nat) (x : B
   apply readBuffer_eq_of_bytes
   intro j hj
   have hlen : (bytes x).length = n := by simp [bytes]
+  have hlt : address < 2 ^ 64 := by omega
   have hal' : (BitVec.ofNat 64 address).toNat % 8 = 0 := by
-    rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega)]; exact hal
+    rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt hlt]; exact hal
   have hb' : (BitVec.ofNat 64 address).toNat + (bytes x).length + 8 < 2 ^ 64 := by
-    rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega), hlen]; omega
+    rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt hlt, hlen]; omega
   have haddr : BitVec.ofNat 64 (address + j) =
       BitVec.ofNat 64 address + BitVec.ofNat 64 j := by
     apply BitVec.eq_of_toNat_eq; simp [BitVec.toNat_add]
