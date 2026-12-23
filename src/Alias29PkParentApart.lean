@@ -19,7 +19,7 @@ theorem packHdr0_ne_merge_header (tag kind layer idx1 idx2 step hi : Nat) (h : i
 
 /-- UNTESTED. A circuit query whose idx2 is below 8 is never the `Pk.merge` query of any pair. -/
 theorem wireCircuit_ne_merge (blocks : Nat) (hb : 1 ≤ blocks) (kind layer word1 idx1 idx2 step : Nat)
-    (nodes : List Node) (p : Node × Node) (h : idx2 < 8) :
+    (nodes : List Node) (p : Startup.Node × Startup.Node) (h : idx2 < 8) :
     wireCircuit blocks hb kind layer word1 idx1 idx2 step nodes ≠ Pk.merge p := by
   intro e
   have a := congrArg (fun q => unpackWord q.2 0) e
@@ -28,6 +28,7 @@ theorem wireCircuit_ne_merge (blocks : Nat) (hb : 1 ≤ blocks) (kind layer word
   have b : unpackWord (Pk.merge p).2 0 = 0x80003200#64 := by
     rw [Pk.merge, query_word 1 (by decide) _ (show 0 < 8 * 1 by omega)]
   rw [b] at a
+  first | rw [if_pos rfl] at a | skip
   exact packHdr0_ne_merge_header TAG_CIRCUIT kind layer idx1 idx2 step _ h (by simpa [wireCircuit] using a)
 #print axioms packHdr0_ne_merge_header
 #print axioms wireCircuit_ne_merge
