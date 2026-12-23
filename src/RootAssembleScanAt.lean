@@ -24,8 +24,8 @@ theorem scanFinishAt (m : ℕ) (strict : Bool) (q : ℕ) (lo : 761376 ≤ q) (hi
     p ≤ q * (Gain.goal strict/2^127) := by
   apply batchFinish strict q lo hi p z pos num
   intro w hw l h
-  obtain ⟨K,I,fk,fi,ν,bad,F,o,a,π,other,b,m,r⟩ := game w hw l h
-  exact ⟨K,I,fk,fi,ν,bad,CountCert.scansAt ν bad F o m,a,π,other,b,m,r⟩
+  obtain ⟨K,I,fk,fi,ν,bad,F,o,a,π,other,b,hm,r⟩ := game w hw l h
+  exact ⟨K,I,fk,fi,ν,bad,CountCert.scansAt ν bad F o m,a,π,other,b,hm,r⟩
 #print axioms scanFinishAt
 end
 end Short2755.Primary.RootGame.Assemble
