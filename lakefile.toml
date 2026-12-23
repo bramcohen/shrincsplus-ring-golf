@@ -1888,6 +1888,7 @@ globs = [
   "ExactBit",
   "ExecuteHashCycles",
   "ExecuteUnfinished",
+  "ExecutionChargeBounds",
   "ExitCover",
   "ExitData",
   "Expand",
