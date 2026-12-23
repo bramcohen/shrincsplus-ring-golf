@@ -104,7 +104,7 @@ theorem fundedGuidePooled21 {D : Finset Query} (lower : K → ProbComp (Seed D))
       (fun k => (runPackets Q z opponent k).ideal) ≤ expectedValue keys (observedWin trial win)) :
     Pr[InstallGame.wins Q | experiment (candidateRun z) opponent] ≤
       ENNReal.ofReal (((Q:ℚ)*(1/2^127)):ℝ) := by
-  fundedRunPooled21 ξ fail p Q x a keys trial win z opponent lower g prior matchKeys trees screened high pool qLow qHigh
+  exact fundedRunPooled21 ξ fail p Q x a keys trial win z opponent lower g prior matchKeys trees screened high pool qLow qHigh
     receipts okRun ideal
 #print axioms fundedGuidePooled21
 
