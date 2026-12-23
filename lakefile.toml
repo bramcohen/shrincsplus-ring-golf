@@ -1884,6 +1884,7 @@ globs = [
   "Departure",
   "Digest",
   "DirectTable",
+  "DisjointBuffersMono",
   "Divergence",
   "DualRows",
   "Entry",
