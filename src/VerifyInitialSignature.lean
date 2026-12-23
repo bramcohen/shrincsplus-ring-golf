@@ -33,11 +33,12 @@ theorem initialState_verify_getByte_signature (submission : Submission)
   have h64 : 2 ^ 24 < 2 ^ 64 := by decide
   simp only at ha hs
   have hlen : (bytes sig).length = submission.sizes.signature := by simp [bytes]
+  have hlt : submission.layout.signature < 2 ^ 64 := by omega
   have hal' : (BitVec.ofNat 64 submission.layout.signature).toNat % 8 = 0 := by
-    rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega)]; exact ha
+    rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt hlt]; exact ha
   have hb' : (BitVec.ofNat 64 submission.layout.signature).toNat + (bytes sig).length + 8
       < 2 ^ 64 := by
-    rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega), hlen]; omega
+    rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt hlt, hlen]; omega
   have haddr : BitVec.ofNat 64 (submission.layout.signature + j) =
       BitVec.ofNat 64 submission.layout.signature + BitVec.ofNat 64 j := by
     apply BitVec.eq_of_toNat_eq; simp [BitVec.toNat_add]
