@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 21 of 200 leaf items checked; 62 more partly there.** Update this line whenever a box
+**Count, 23 December: 21 of 200 leaf items checked; 68 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -69,7 +69,7 @@ written and reproduced, whatever the state of its Lean.
 | R4 | 2.3 hypertree laws for the 2,753 trees | **on paper 22 Dec, unread** (W2, `Uniform2753R4Laws.md`): seven subset laws stated directly on the installed control variable; all original denominators survive. The earlier "eight missing witnesses" were eight endpoint groups: five have paper routes, three remain (see 2.3.2) | W2; skeptical read queued |
 | A1 | assembly: full physical factorization at every prefix | **on paper and second-read 23 Dec, no breaking finding** (W2, `Uniform2753A1.md`): changed proof driver at zero physical cost, agreed by the reader. The full-solution-set claim follows, so the content is the transition case analysis; counts hold at the three awkward prefixes tried. Open: its exhaustive table of uses is asserted, not checked | W2; Dan for source checks |
 | A2 | assembly: payment cover for the changed execution | **on paper and second-read 23 Dec, no breaking finding** (W2, `Uniform2753A2.md`): a real case analysis, stopped induction rechecked. Each of its five conditions is a whole premise group, and if one fails the only bound is 1, so the leftover must be exactly zero | W2; Dan for source checks |
-| A3 | assembly: one price certificate under these hypotheses | **on paper 23 Dec, unread** (W2, `Uniform2753A3.md` `49b6cd691`): the fit on `main` uses only two inputs (deep and a total); with the retained target raised by 7.296 the room is 240.13 μG at zero schedule cost; the schedule picks common rows before the carry or the player, so quotes blend as conditional means. Caveat: it takes deep at 1,012.98, while the local study puts deep 77 to 144 higher on fresh moments, which would leave roughly 96 to 163 | W2; skeptical read queued |
+| A3 | assembly: one price certificate under these hypotheses | **on paper 23 Dec, unread; hinges on one unowned input** (W2, `Uniform2753A3.md`): room is 1,253.11 − d μG where d is the deep price. Fresh moments (d = 1,090 to 1,157) leave 96 to 163. With the only verified census-below-mass supplier (Dual) it is **over by 8 to 75: does not fit**. No verified tighter supplier exists; what is needed is a fold-quality per-profile bound plus regenerated profile fits | local Fable agent on the supplier |
 | A4 | assembly: one instantiated 2,753 service and image theorem | **none** (section 4.1): the port. Selector, short nonce path, restricted callback, owner book, grant state, detached resolver and enlarged meter have no single executable correspondence proof | port, after A1 to A3 |
 | R5 | 2.1.6 `deep` | **reduced to a port, 23 Dec**: the real gap (1,024 cells, sizes 3 to 6 at dates 36 to 43) costs 3.40 μG in the model, and the two cut tables and the per-cell bill were regenerated from the generators byte for byte (`lead-build/deepterms/tables/`). The cut-36 shortcut is ruled out. Still open: Lean for the tables; the two geometric checks hold as integer statements but their translation to the Lean events is paper only; the census-below-mass supplier is unowned; deep overall is 77 to 144 μG over its booked figure on fresh moments, inside the reserve | unowned (Lean); census supplier unowned |
 | R6 | 1.5.3 verify cycles | exactly at the call limit; never measured | lead |
@@ -283,14 +283,14 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [~] A3 one price certificate under the assembled hypotheses (on paper, unread; room 240.13 μG with deep at its archived figure)
   - [ ] A4 one instantiated service and image theorem (the port)
   - [x] independent review of the assembly, A1, A2, R4 and the R2 repairs (`lead-build/mine/ASSEMBLY_REVIEW.md`, 23 Dec): no wrong arithmetic, no dependency cycle, no pairwise conflict found; one inconsistency (stage marks 5 and 6), repaired by A2 at zero budget cost
-  - [ ] the stage-mark rule made consistent in R1Stages and R2Upper (the consolidated assembly has it; the two notes still carry the old rule)
-  - [ ] leftover R is exactly zero, written as a required statement: an uncovered per-tick class costs about half the whole budget, so the three residual units are not a contingency
+  - [~] the stage-mark rule made consistent in R1Stages and R2Upper (the consolidated assembly has it; the two notes still carry the old rule) — W2 says done on paper in `f9e892e93`, unread
+  - [~] leftover R is exactly zero, written as a required statement: an uncovered per-tick class costs about half the whole budget, so the three residual units are not a contingency — W2 says done on paper in `f9e892e93`, unread
   - [ ] stopped and scheduling lemmas for the changed meter (new proofs; in effect a sixth premise)
   - [ ] loss bound on the enlarged domain
-  - [ ] zero debit on quarter and root ticks, and decoder disjointness: used by several notes, proved by none
-  - [ ] `rare` at `2^25` frames: its input `single ≤ 2^-415` fails at the short length (about 2^-403); the gate holds with margin but needs a new proof
-  - [ ] endpoint theorem restated with two units of fixed loss (`mixed_horizon` carries one)
-  - [ ] the ticket history J given one definition (two across notes, agreeing only on unstruck rows)
+  - [~] zero debit on quarter and root ticks, and decoder disjointness: used by several notes, proved by none — W2: synchronized zero-debit proof added to the owner note; decoder disjointness not reported; unread
+  - [~] `rare` at `2^25` frames: its input `single ≤ 2^-415` fails at the short length (about 2^-403); the gate holds with margin but needs a new proof — W2: a new short reliability envelope (per message ≤ 2^-395, union ≤ 2^-139), no long bound needed; on paper, unread
+  - [~] endpoint theorem restated with two units of fixed loss (`mixed_horizon` carries one) — W2 says done on paper in `f9e892e93`, unread
+  - [~] the ticket history J given one definition (two across notes, agreeing only on unstruck rows) — W2 says done on paper in `f9e892e93`, unread
   - [ ] A1's "all uses" table checked against source (asserted, not checked); A1 replaces the conditioning tuple and bank index that two R1 notes define
 
 ### 2.3 Hypertree failure laws for the 2,753 trees
