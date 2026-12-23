@@ -46,7 +46,7 @@ theorem evaluated_execute_split (image : Image) (hash : Hash) :
       rcases hf : fetch image s with _ | i
       · rw [evaluated_fetch_none hash (n + b) hf, evaluated_fetch_none hash n hf]
         exact (resume_of_ne _ _ (by simp)).symm
-      · by_cases hE : i = .base .ECALL
+      · rcases Classical.em (i = .base .ECALL) with hE | hE
         · subst hE
           by_cases h0 : s.getReg .x5 = 0 ∧ hashArgumentsValid s = true
           · rw [evaluated_hash_step hash (n + b) hf h0.1 h0.2,
