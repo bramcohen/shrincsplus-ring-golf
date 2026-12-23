@@ -535,6 +535,34 @@ Plan, in the four-stage order (nothing here is started in Lean):
      at `K = 4321` the reserve was 1,628 calls and the pooled room 1,243.93 or
      1,857.77 μG); `golf/LEADER2.md` (power-of-two ring worse than prime width, on the
      earlier construction).
+   **Knob sweep on the existing estimators (lead, local agent;
+   `lead-build/ringknobs/sweep/REPORT.md`; 87 one-step neighbours of the 2,754
+   Uniform12 baseline; every baseline that could be run reproduced).** The security
+   columns are the restricted two-target diagnostics (D1 retained prefix, D2 two-target
+   joint), which their own notes say are not ledger credit; by the rule above they are
+   weak evidence about truth and none about proof.
+   - *No cap or sum step moves the wire at all.* Wire moves only with `K` (0.01 bits per
+     29), nonce counts (0.13 to 0.32 bits each), salt or matched bits (1 bit each), node
+     radix, or removing a block (512 bits, for 9 to 13 bits of diagnostic loss).
+   - *The diagnostics disagree with each other on sums.* Lowering a block sum by one
+     saves a verify call and improves the 20-helper joint diagnostic (+0.09 to +0.16
+     bits) while worsening the one-helper diagnostic (−0.28 to −0.44). No single step
+     improves every diagnostic column without a verify call, and the baseline has none
+     to spare.
+   - *Raising caps costs signing:* +42 to +674 calls for the first units, 2,049 per unit
+     once the ring is full.
+   - *Modulus:* 2039 to 2053 moves the joint diagnostic by under 0.003 bits; 4097 gives
+     +0.29, 1025 gives −0.49; even moduli fail. Build cost is about 370 calls per unit
+     of modulus. Run on a copy with the literal replaced, unvalidated away from 2049.
+   - *`K` 4379 → 4350:* −0.0104 wire bits, signing reserve −932, pooled room +142 to
+     +150 μG (the one ledger-level figure in the sweep).
+   - Could not be swept: block count with its digest layout, the width set beyond build
+     cost, anything needing the missing `J9Data92` load weights.
+   - To reconcile: the sweep's wire script gives 1.9075 bits for node radix 131 → 130;
+     W2's table gives 1.29 on its frozen-hybrid path.
+   So within reach of today's tools the ring layer has **no single-step move that is
+   clearly positive**; the trade that exists is block sums against verify calls, and the
+   diagnostics cannot decide its sign. That is the question for the truth estimate.
 2. **Sensitivities** (W2): for each ring-layer knob, the recomputed effect of one step
    on wire bits, signing compressions and cycles, verify calls and cycles, and the
    security price (pool μG, `c`), as rows on the same constraint sheet as the hypertree
