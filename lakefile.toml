@@ -1949,6 +1949,7 @@ globs = [
   "FullTransfer",
   "Gap",
   "Geometry",
+  "GetByteWriteNe",
   "GridOrder",
   "Guard",
   "GuardLink",
