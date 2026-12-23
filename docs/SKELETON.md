@@ -94,8 +94,17 @@ billion over the cap. Three ways out, none chosen yet:
 | metered stop at the block cutoff already on main | 19.6 billion | a counter in the signer, a completeness abort, a security coupling; no game parameter changes |
 | moduli 120/58 | +91 compressions of signing reserve; cycles not estimated | HT0 and top list, storage and label proofs |
 
-Lead's position: do not change the game's line length. Prefer a tighter cycle bound
-first (the estimate is conservative), then the metered stop.
+**Resolved on paper, adopted (W2).** The game keeps its full `2^26` line; the actual
+signer is shown an identical prefix of length `2^25`. Not by monotonicity
+(`event_mono` only enlarges covered sets, not adaptive transcripts) but by the existing
+first-touch debit of reduction lemma 14: `Uniform2754FinalRetry.lower` is quantified over
+every prefix length, and gives short-failure `≤ R^m + tilt^21 < 2^-272` with
+`R = 1 − 1/120000`, `tilt = 1/8192`, `m = 2^25`. Until that event the first live answer,
+salt and repeat cache are identical, and the event is charged once inside the existing
+`q·2^-272` allowance. No change to the game parameter, no new loss term. Needs one small
+local lemma and the same physical prefix alignment lemma 14 already needs. Projected sign
+cycles: 61.53 billion, 7.19 billion under the cap.
+
 
 The 584.63 μG of lower price room is not spendable on any of these: it cannot pay for
 bits, cycles or a new exceptional event. It stays as margin for the prices.
@@ -117,10 +126,10 @@ unless marked):
 |---|---|---|---|
 | signature size | 2,753 bytes = 22,024 bits | +0.0065 bits | integer product, reproduced |
 | security, prices | pool 6,237.84 μG | +584.63 μG, conditional on six price inequalities | upper chain item 22 |
-| security, upper-tree failure laws | seven `(d, k)` pairs, masses `2^-24`, `2^-160` | not recomputed for limit two | open |
-| sign compressions | budget | +627 reserve (was +977 before limit two) | W2 interim, not filed |
-| keygen compressions | 395,263 | +233 reserve | W2 interim, not filed |
-| sign cycles | 2^36 = 68.72 billion | **−1.20 billion**, conservative port | W2 estimate |
+| security, upper-tree failure laws | seven `(d, k)` pairs, masses `2^-24`, `2^-160` | unchanged under limit two: stage bounds 0.66–0.86 of `2^-B`, so the same `d = 2^B − 1` with `B` = 19 / 23 / 28 / 34, given the same placement witnesses | same; Amine confirms `d := 2^B − 1` in `Row.test` and that `k` is free |
+| sign compressions | moment 65,536 | 65,414.155, a reserve of 627 calls (977 before limit two) | `Uniform2753LimitPrice.md` |
+| keygen compressions | 395,263 | 395,030, reserve 233 | same |
+| sign cycles | 2^36 = 68.72 billion | +7.19 billion with digest fuel 2^25 (−1.20 at 2^26); a projection that may overcharge padding and miss new instructions | same |
 | keygen cycles | 2^36 | large (0.17 billion used in the 2,755 model) | `Alias29Cycles.fixed` |
 | verify hash calls | 2,258 | not restated for the adopted design | open |
 | verify cycles | limit | unmeasured | open |
@@ -141,7 +150,16 @@ sizes 39 and 135, `Q2` and `K_MSG`), which scales every unit cap, and `npos`
 and localPrice depend on them; pool, hd and the two sign fields do not. For 2,753 the
 grid and cells stay, but whether `acc` and `npos` are unchanged has to be checked, and
 any hypertree knob that moves them moves the prices. They belong in the matrix as a
-column.
+column. W2 confirms both are numerically unchanged for the adopted design: the same
+39, 135, `Q2 = 16773` and 4379 give identical acceptance, and `npos` = (78517370880,
+27783069696, 838860800) from unchanged deep counts. So the price room carries. Amine also
+settled that `Site` (`Fin 2049`), `width` (16, 32, 64) and the 44 route bits are
+ring-layer constants.
+
+The price check itself (`Uniform2753LimitPrice.md`, `uniform2753_limit_price.py`, private
+`bramcohen/w2-reduction` `95a937305`) is a paper work model, no image or Lean claim. **Not
+reproduced by the lead:** the script reads Lean sources across the private tree and did
+not run from an extracted copy.
 
 ## Status by stage
 
