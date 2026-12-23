@@ -1821,6 +1821,7 @@ globs = [
   "AllRows",
   "AllRowsAt",
   "AllRowsRunAt",
+  "AllRowsShort",
   "Allocation",
   "Alt130",
   "Alt131",
