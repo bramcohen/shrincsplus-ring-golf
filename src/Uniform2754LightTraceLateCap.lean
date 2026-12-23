@@ -1,5 +1,6 @@
 import Uniform2754LightTraceFrontCap
 import Uniform2754LightTraceWildCap
+import Uniform2754LightTraceSum
 
 /-! UNTESTED. The trace sum for `b > 1` bounded by the prefix cap plus the wild count times the suffix cap: `traceSum` is `clippedSum`, the
 prefix is bounded by `clippedPrefix_le`, the wild suffix by `wildSuffix_le`, and the two are added once. -/
