@@ -33,7 +33,7 @@ moves a cell.
 | R2 `setup`, `prior` | sampling matches the original | none | `prior` follows from R1 | `factory`, `extPrior` on main |
 | R3 `other`, `bound` | outside queries paid by a one-time allowance | arithmetic only (`Stopped.budget`) | none | the arithmetic |
 | R4 `laws` | tail laws on tree positions; redone for 2,753 | none | none | none |
-| R5 `traces` | averaged bridge with a target (W2), consuming theorem unchanged | none | bridge argued by W2 and checked against sources by Amine; the content, `E[actual] ≤ E[chance] + E[gap] + E[exceptional]`, has no argument | lemmas on Amine's branch, uncompiled |
+| R5 `traces` | replace per-key `Charged` by an averaged fixed-row bound: actual → raw game → chance given the released plant → charge at a row chosen before averaging | none | written by W2 in four steps with `gap = 2^-40·q/2^127`, `exceptional = 0`; unreviewed; rests on the plant, descent and compiler, which are paper only | lemmas on Amine's branch, uncompiled |
 | R6 `rest`, `small` | typed per-query charge: every query type pays `(a, b)` with `a + b ≤ c`; second-order terms into `lossCap` | accounting read: no slack outside `c`; the table's rows are exact rationals | written in private `Alias29Game{Bind,Fixed,Transport}.md` (W2's summary); unreviewed | `Alt131.charges`, `Alt131.guard` only |
 | I1–I5 images | whole-run theorems per image | keygen bound 491,162 above budget 395,263; verify unmeasured | keygen written; sign reduces to one routine (`pack_sig`, `PackOk`) in the private tree; verify: 2 of 30 sections proved, about 377 of 1,843 words | keygen on main |
 | A admission | direct | n/a | n/a | proved for 2,755 |
@@ -277,7 +277,7 @@ this list.
 
 | # | risk | why it ranks here | what would kill it | derisking action | state |
 |---|---|---|---|---|---|
-| 1 | R5: `traces` is per key, the written work bounds an average | no argument exists; the security field rests on it | neither a per-key statement nor an averaged `Screen` can be proved | write the argument for (a) or (b) on paper | W2: (a) is false, (b) works with three new `Screen` fields and `stoppedTop` unchanged; unreviewed. Remaining: the per-key charge of the stake |
+| 1 | R5: `traces` is per key, the written work bounds an average | no argument exists; the security field rests on it | neither a per-key statement nor an averaged `Screen` can be proved | write the argument for (a) or (b) on paper | W2: per-key route false; full paper argument given with a changed `traces` (averaged fixed-row bound); unreviewed |
 | 2 | R6: the secret-address event (player path) | if it is not paid by the per-query charge `c`, it costs about half the whole allowance, against a 22,400 μG pool | the event is not inside the charged "other" event | show the event is charged by the 1/2^128 term already inside `c` (`Alt131.guard`), or restate the game so it is | paper route found (W2, private `Alias29Game*.md`): the event is the `(f, 0)` row of a typed table, every row within `c`; unreviewed, not in Lean |
 | 3 | P6 `deep` | proved 1,798.640; needed 1,012.982; the difference, 785.658, is three times the 247.423 reserve | the ten hypotheses of `deep_of_accounts` do not all hold numerically | evaluate each of the ten numerically from the workbook | audited by W5: two premises fail as booked, three have no bound; one exact common assignment is the next step |
 | 4 | the 2,753 scheme itself | everything about the candidate is redone for it | the parameters do not fit, or the upper-tree chain's hypotheses fail | parameter check runs and passes (below); read the `Uniform2753*` chain and add its open hypotheses as leaves | check run; chain not yet read |
@@ -518,6 +518,45 @@ line by line (`Kernel.actual` depends on the key only through the seed; `optionP
 
 **R5 as it now stands, one line:** prove `E[actual] ≤ E[chance] + E[gap] + E[exceptional]`
 for the actual player, with `E[gap]` and `E[exceptional]` inside their budgets.
+
+**R5 content: W2's paper argument (23 December; unreviewed; not in Lean).** It answers
+the one-line statement above, with a changed `traces`.
+
+1. *From the projected rectangle to the raw game.* For a fixed lower seed and a
+   nonnegative reward, `Column.cell` vanishes on invalid rectangle cells, so
+   (`RootGameQuotient.generic`, `Column.orbit`) the rectangle average is a factor ≤ 1
+   times the uniform-label paid-score average. Reversing `ColumnLaw.rawTransfer` by
+   minimum fibre counts gives `E[actual] ≤ D·E[raw realPay]` with
+   `D = [(1 − 131/2^64)^21549 · (1 − 2^-128)]^-1`, and `D·biasFactor < 1 + 2^-42`.
+2. *The chance.* Condition on the released plant `U` with its exact masks. Define
+   `chance(U) = min(1, E[1{signal or protected output} + Σa | U] + retry(U))` on usable
+   keys and 1 otherwise, clipping after averaging. By first discrepancy and the hidden
+   prior union, `E[actual] ≤ D·biasFactor·(E[chance] + q·ε)`,
+   `ε = 17·2^-256 + 4·2^-272`.
+3. *Chance against the charge.* For each `U` and any fixed permitted row, terminal
+   replay, `visibleEV`, `RootMainBad.point` and the R6 induction give
+   `chance ≤ E_C[J(P_C, row)] + retry`, `J` the expected `Stopped.charge`. The row is
+   selected from `f, q` before averaging `C`. Fixed-row strong/usable estimates and
+   `Refined.blend` then give `E[chance] ≤ reducedTier·allowanceAt q + 2^-160 + 2^-348`.
+4. *Budgets.* A constant `gap = 2^-40·q·2^-127` suffices and `exceptional = 0`; both are
+   inside `lossCap` and `residualBudget`.
+
+What it does not do: it does not produce the current per-key `Charged`, because
+`inf_row E_C[J]` need not be at most `E_C[inf_row J]`. So `traces` is replaced by this
+averaged fixed-row bound; "unchanged `stoppedTop` through the stake alone" stays
+unjustified. It requires the actual plant, descent and compiler, the masks, and the
+fixed-row estimates.
+
+Implementation note from W2 (for the Lean stage, not now): in `Alias29ColumnStopped:39`,
+strengthen `splitRisk` to an infimum over `L`, permitted and `w` of `splitBill`; keep the
+old inequality as a lemma; `allQueries` then proves the mixed bound and only
+`ColumnPosted:70` needs the bridging lemma. No row is threaded through the numeric proofs.
+
+Block-matrix test, size only (W2, not run): 78 load × width cases; the existing kernel has
+250,432 mask entries and a peak of 23,048 prefix coefficients; a dense ordinary transfer
+is about 11 million combinations per word per case per continuation state before
+sparsity. No defensible runtime estimate until the repair, ordered and guard continuation
+state is specified.
 
 #### Where the upper trees are (reader's trace, 23 December; statements read, nothing built)
 
