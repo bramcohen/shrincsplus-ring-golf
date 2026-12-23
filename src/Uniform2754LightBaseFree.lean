@@ -18,17 +18,12 @@ namespace FittedLoad
 theorem ratio_seven (F G : FittedLoad) (t : Fin 28) (hc : F.cuts = G.cuts)
     (hf : F.first = G.first) (j : ℕ) :
     (F.inputs t).ratio t 7 j = (G.inputs t).ratio t 7 j := by
-  obtain ⟨c, f, l, b⟩ := F
-  obtain ⟨c', f', l', b'⟩ := G
-  dsimp only at hc hf
-  subst hc hf
-  unfold FittedLoad.inputs TicketInputs.ratio
-  split <;> first | rfl | simp [ticketRatio]
+  simp [TicketInputs.ratio, ticketRatio, FittedLoad.inputs, TicketInputs.ofGrid, hc, hf]
 
 theorem bill_seven (F G : FittedLoad) (t : Fin 28) (hc : F.cuts = G.cuts)
     (hf : F.first = G.first) (j : ℕ) :
     (F.inputs t).bill t 7 j = (G.inputs t).bill t 7 j := by
-  simp only [TicketInputs.bill, autoBill, ratio_seven F G t hc hf j]
+  simp only [TicketInputs.bill, Uniform2754.LightRecordCeiling.autoBill, ratio_seven F G t hc hf j]
 
 /-- Replacing the bases leaves the row b = 7 of the bill unchanged. -/
 theorem bill_seven_base (F : FittedLoad) (b : Fin 3 → ℕ → Menu) (t : Fin 28) (j : ℕ) :
