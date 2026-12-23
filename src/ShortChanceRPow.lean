@@ -5,6 +5,7 @@ at most `(1 - 1/121000)^(2^25)`, which the splitting `2^25 = 1024 * 128 * 256` o
 1/2^396; over the rationals this gives `R^(2^25) ≤ 1/2^396`, hence ≤ 1/2^395. -/
 namespace Short2755.Primary.RootGame.RetryBudget
 noncomputable section
+set_option exponentiation.threshold 1024
 
 /-- UNTESTED. The first term of `shortChance (2^25) 0` alone is at most 1/2^396. -/
 theorem shortFirst_396 : (1 - 1/121000 : ℝ)^(2^25) ≤ 1/2^396 := by
