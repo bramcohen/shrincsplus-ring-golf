@@ -1,4 +1,5 @@
 import Uniform2754HighSourceEnumeration
+import Uniform2754ChainLateProofCheck
 import Mathlib.Data.Nat.ModEq
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount
@@ -43,7 +44,6 @@ theorem cap (h n : ℕ) (l r : ℤ) : count h n l r ≤ h^n := by
       exact Nat.zero_le _
     simp [pow_succ,mul_comm]
 
-def radix : ℕ := 2^112
 def packed (h : ℕ) (l r : ℤ) (n : ℕ) :=
   ∑ m ∈ range n, count h m l r * radix^m
 
