@@ -10,7 +10,8 @@ All cases have at most 2258 blocks. Different terminal cases may occur within on
 is not required. -/
 
 namespace ShrincsGolf
-open OracleComp ShrincsGolfCandidate.S2795.Machine.Base
+open OracleComp ShrincsGolf.Riscv RiscvZkvm.Rv64 ShrincsGolfCandidate.S2795.Machine.Base
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
 
 def Submission.SimFaultPaths (submission : Submission) : Prop :=
   ∀ input : Input submission.sizes .verify,
