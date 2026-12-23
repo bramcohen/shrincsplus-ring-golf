@@ -17,7 +17,7 @@ open Short2755.Primary.RootGame.Alias29.External Short2755.Primary.RootGame.Alia
 open Short2755.Primary.RootGame.Alias29.External.Experiment
 open Short2755.Primary.RootGame.Alias29.External.Projection
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
-open Counter92 (Salt)
+open Short2755.Primary.RootGame.Counter92 (Salt)
 open Final Alias29.Contest
 open _root_.Alias29.Digest (Answer)
 open scoped Classical ENNReal
