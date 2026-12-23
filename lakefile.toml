@@ -1865,6 +1865,7 @@ globs = [
   "BuildClose",
   "BuildTrial",
   "ByOwner",
+  "CandidateKeygenReadback",
   "CandidateKeygenStrict",
   "CandidateTermination",
   "CanonicalRows",
