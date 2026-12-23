@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 10 of 86 leaf items checked; 20 more partly there.** Update this line whenever a box
+**Count, 22 December: 10 of 120 leaf items checked; 45 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -48,7 +48,7 @@ written and reproduced, whatever the state of its Lean.
 
 | # | item | what is unknown | owner |
 |---|---|---|---|
-| R1 | 2.2.5 comparison of observed wins with kept wins | **attempted 22 Dec, obstruction named, still open** (W2, `Uniform2753R1Replay.md` `9681244c7`): for a fixed prefix, an exterior answer is independent of the starts, and the outside-read condition forces the projection to equal it; qualifying comparisons where it differs are necessarily discarded, and neither a joint win estimate nor a receipts classification follows from the prefix identities. Not a disproof of the global inequality. Needed: the missing inequality as a standalone statement. **Route written 22 Dec (W2, `Uniform2753R1Detached.md` `48b8dd55a`; not yet read by a second party; remaining scope named in its last paragraph):** follow the leader, which counts a bad check as a detached win and prices it instead of deleting it (`RedPkGAns.closed_ans`, `RedPkJMain`, `S54/Replay.split_bill` at `7f158394`): widen the kept event to include these reads and add an indicator of a `secretAt` read on the comparison path to the retained fee, averaged over the detached path and paid per tag-2 ask from room `MeterBound.other_bound` has | W2 |
+| R1 | 2.2.5 comparison of observed wins with kept wins | **route on paper 22 Dec**: the filter is dropped and replaced by a sampled comparison with strikes (leader's treatment); 25 lemmas with written arguments, one second-read so far; **11 physical obligations with no argument yet** (see 2.2.5). Leaves this list when the 25 are second-read and the 11 each have an argument | W2, second read Amine |
 | R2 | 2.2.4 verifier descent, physical premises | **first pass 22 Dec, still open** (W2, `Uniform2753R2Physical.md` `ab5a65d15`): the largest sound grant is the intersection of authorized forward sets over reachable issues with the same inputs, history and message; needed and missing: response visibility from the closure of that intersection plus prior releases (failure cases included); owner packet equality before `Root.unique`; and the service's `check` is an arbitrary callback that admits an empty internal log | W2 |
 | R3 | 2.2.6 `LocalMatches` | never proved for any service; whether the argument written for 2,754 survives the 2,753 changes | W2, sizing by Dan |
 | R4 | 2.3.2 hypertree laws for the 2,753 trees | eight witnesses missing out of 35 paper items | W2 |
@@ -150,8 +150,48 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [~] every other `T`-specific inequality checked at `2^25` (W2 audit by script: 66 review targets, live scalar checks pass; three legacy fuel tests stay at `2^26`, no consumers; not yet rerun by the lead)
     - [ ] the ~70 modules and the sign image changed
 - [ ] 2.2.5 Group 3: the comparison of observed wins with kept wins
-  - [ ] bound on wins that the filter discards (preferred route), or
-  - [ ] receipts: per-slot classification with pointwise cover (fallback)
+  Route adopted 22 Dec (W2, `Uniform2753R1Checklist.md` `49e0838a3`): a sampled comparison
+  with strikes, as the leader treats first disagreement; **the universal kept filter is
+  dropped**, so no discarded-win term arises. The earlier projected bound stays unproved
+  and is no longer needed. Notes are `Uniform2753R1*.md` on W2's private branch.
+  - [ ] lemmas with a paper argument (`[~]` = written, awaiting second read)
+    - [~] R1Detached · A closed-read discrepancy may be paid on the detached path before averaging, with no projection over witnesses.
+    - [~] R1Detached · The original comparison budget admits the fixed slack divided by biasFactor once, after reserving the retry debit.
+    - [~] R1Control · Signing memory words 0 and 8 encode the two low key limbs and secretAt words 1 and 2 recover them.
+    - [~] R1Control · A tag-2 ask is Outside, has frame none, incurs zero old price and cannot mark.
+    - [~] R1Control · At fixed common answers, low replacement preserves topOps, root, cached and prep.
+    - [~] R1Detached · Averaging the low half on a common detached path pays the salt flag by floorQ per tag-2 ask.
+    - [~] R1Control · Split global fresh_move and any augmented local fresh_move at tag 2, with no-mark reserve increment at least floorQ.
+    - [~] R1Control · The bank gate factors through Ht.available and the search uses the lower draw only through its bases.
+    - [~] R1Control · A row-two replacement with simultaneous quarter rebase preserves the legacy failure tests on a complete domain.
+    - [~] R1Splice · Selector fields fixed before bank draws imply Dispatch.exterior and consistent for the revised fallback.
+    - [~] R1Splice · Swapping inactive owner blocks between two uniform members of the same chunk preserves the conditional law.
+    - [~] R1Splice · Swapping unused active local cells preserves selected cells, cursor, offers and mask.
+    - [~] R1Owner · The finite map of offered owner packets to truncated results is invariant under replay_data and vacancy replacement.
+    - [~] R1Owner · Independent conditional lifts of the distinct offered cells reproduce the raw joint law.
+    - [~] R1Owner · The owner override commutes with omitRow, setup transport, timing and replay of exterior reads.
+    - [~] R1Quarter · Unexamined quarter cells at active owners are vacant and can be redrawn jointly.
+    - [~] R1Quarter · Examined nonce replies lift from invariant losing labels or the released selected degree-7 coordinate.
+    - [~] R1Release · Lower raw sampling by logical index followed by placement at genuine packets has uniform table law.
+    - [~] R1Release · Fixed-opening local grants and the online history of returned tickets produce the same path and terminal readout.
+    - [~] R1Release · PublicSet equals the projected forward closure of the helper sends, including joins across issues.
+    - [~] R1Release · Canonical paths agree until the changed lower word is released, with no branching on discrepancy flags.
+    - [~] R1Quarter · First unreleased quarter input is paid on average by Menu.m on disjoint ticks inside the existing flat fee.
+    - [~] R1Exchange · Combined middle and unused-default scheduling satisfies before, distinct and OpenOn.
+    - [~] R1Exchange · Reindexing the masked installed reward and splitting at first difference gives the inclusive comparison.
+    - [~] R1Detached · Apply recovery and scheduled bounds on invariant fibres, carrying the mean debit once before mixed_horizon.
+  - [ ] physical obligations, no argument yet
+    - [ ] Data · Couple the installed trial, failure keys, masks, player coins, canonical packet and reconstructed raw tables on one law.
+    - [ ] Data · Check all invoked packet positions and reductions on the 2,753 port, including domain coverage and any changes to legacy tips.
+    - [ ] Execution · Prove the concrete public key and detached local signer factor through the high seed and authorized data at fixed starts.
+    - [ ] Execution · Show all selected-row consistency, pk, budget and call premises on positive raw rows.
+    - [ ] Execution · Show opening, place, helper membership and response agree with the short physical signer on clear paths, including retries and failures.
+    - [ ] Execution · Derive every emitted field from the specified sends and common data, including inactive cases and failed attempts.
+    - [ ] Execution · Check the port's actual mask, upper and inactive controls preserve the canonical independence used in the lower proof.
+    - [ ] Accounting · Cover all remaining nonlocal hidden inputs and protected outputs on the same path without overlapping tick fees.
+    - [ ] Accounting · Classify remaining repeated-stage and exceptional payments within the residual allowance or prove those cases impossible.
+    - [ ] R2 · Prove the accepting log forces the descent and byte-binding conclusions, or provide a priced event for each additional discrepancy.
+    - [ ] Integration · Combine the covers with the common schedule, fixed losses and retry bound, leaving no positive unpriced residual.
 - [ ] 2.2.6 Group 4: `LocalMatches` for the 2,753 service (never proved for any service)
   - [ ] port codec, sums, gates, signer and call proofs (tens of hand-written modules; ~1,650 to rebuild)
   - [ ] call bound and retry agreement for every context
