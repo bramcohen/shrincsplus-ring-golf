@@ -2012,6 +2012,7 @@ globs = [
   "KeyActual",
   "KeyBatch",
   "KeyPrior",
+  "KeygenInitialData",
   "KeygenInitialKey",
   "KeygenRunOutput",
   "KnotOrder",
