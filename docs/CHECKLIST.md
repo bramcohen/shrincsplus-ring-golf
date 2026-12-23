@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 36 of 236 leaf items checked; 72 more partly there.**
+**Count, 23 December: 38 of 237 leaf items checked; 72 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -288,8 +288,9 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [x] which accounting is true (local Fable agent, 23 Dec): neither as stated. `shortFine` uses exactly the 558 projected-price rows (97.1% on the top 50); `other` uses 224 rows at dates 33 to 39 with no existing run; `short` is negligible. In Lean nothing yet connects the three terms to the census bound
     - [x] splice measured: fails the 1.5 threshold (2.07 to 3.27 at the reset; 1.62 to 2.19 four dates later)
     - [x] kernel rate measured: 556 to 2,745 transitions per second, one block at least 1.4 hours; direct checking is out at this rate
-    - [ ] slack per cell and degree on the top 50 rows
-    - [ ] a faster kernel encoding, second benchmark
+    - [x] slack per cell and degree on the top 50 rows: none. The archived table sits at 5% to 27% of the exact fold on all 1,762 pairs, so `CensusRow` with the current table fails even for the exact fold; the table must be regenerated from the supplier and the end ticks rebooked, after which the constraint is the total price (the fit tables stand)
+    - [x] a faster kernel encoding, second benchmark: best 19,000 to 52,000 transitions per second in the kernel but 4,200 end to end with elaboration, about 4 GB of source per row; the exact fold in the kernel is out
+    - [ ] regenerate the price table from the chosen supplier and rebook the end ticks
     - [~] route decision for the supplier (local Fable agent): no supplier avoids the census; first experiment is an LP-fitted dual with two geometric components per state on one row (kill above 1.8, proceed at or below 1.5), running
     - [x] what the archived moments were (Amine, from source): a long-double model of the mass from generators whose sources and inputs are not in the repository; `CensusMass` for those tables is a hypothesis everywhere on `main` and was never proved (the one pilot at j = 0 was withdrawn). So the booked deep price 1,012.98 never rested on a proved census bound. They sit 3.7 to 5.6 times below the exact fold; whether they nonetheless bound the true census is unknown, since the fold is itself only an upper bound
     - [ ] `other`: exact fold and supplier on its heaviest rows
