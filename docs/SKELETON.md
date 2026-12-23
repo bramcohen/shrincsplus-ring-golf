@@ -104,6 +104,22 @@ budgets come out equal. What is exact: H is the window that binds our final ineq
 to 18,284 μG. So the ledger caps (22,400 / 3,200 / 40,000) are fitted to the headroom at
 H, and the price room is room inside those caps.
 
+**Correction to the figures above (W2, 23 December).** The comparison and the radix
+table were traced through the legacy route (`Alias29Moment` / `Headroom`, cap 22,400,
+cutoff 0.78). The live route (`strongSchedule` → `singleRow` → `FinalWindow` →
+`HeaderLedger.ledgerFunded` → `HeaderWindows`) uses cap 22,451 and cutoff
+`(151/138)·0.78`. On it, at H: allowed excess **22,833.55 μG** (not 22,796), total
+`B` 999,932.79, which is **37.71 μG above** the leader's signed `B` (not 13.84 below),
+and the final inequality (`HeaderValid`) clears by 0.67 μG. H still binds. The "52.22
+unrelaxed" figure was legacy only; repricing consumed 51.55 of it. Composition of the
+excess at H with physical totals `L = 4,977.43` and `D = 1,012.982` and scale
+`s = 151/138`: `r·a + r²·d + 100`, with `a` = 12,628.38 (the nine-window mean term) +
+2,787 (paired) + `s·L` + 0.157 and `d` = 109 + 101 + `s·D`; carrying the booked targets
+through gives 22,538.92, i.e. 294.63 μG under the live cap (273.71 pooled room + 20.93
+high). So most of the excess is the mean term and the fixed pieces, and the six prices
+enter through `s·L`. W2 also notes: no measured full coverage distribution has been
+identified anywhere in the sources.
+
 **Rule (Bram, 23 December): "For the design we should be looking at truth."** The
 figures in this subsection are ceilings from our present proofs, some of which are
 known to be loose, so they measure the proofs and not the construction. Design and
