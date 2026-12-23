@@ -26,7 +26,7 @@ private theorem projected_live (q k x y a c n e : ℕ) (p : Menu) (K : LaneTable
 theorem lanePass_eq (D R q k x y a c : ℕ) (p : Menu) (T : ℕ → ℕ → ℕ) (K : LaneTable) :
     pass D R q k x y a c T (numericPrices q k x p K) =
       lanePass D R q k x y a c p T (K k) := by
-  simp only [pass, lanePass, projected_live, weightedPrice_eq]
+  simp only [_root_.Uniform2754.LightCountBill.pass, lanePass, projected_live, weightedPrice_eq]
 
 #print axioms lanePass_eq
 end FitMenu
