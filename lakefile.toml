@@ -1886,6 +1886,7 @@ globs = [
   "DualRows",
   "Entry",
   "ExactBit",
+  "ExecuteHashCycles",
   "ExitCover",
   "ExitData",
   "Expand",
