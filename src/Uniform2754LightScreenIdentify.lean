@@ -35,7 +35,7 @@ def comparison_of_identified (law : 𝒮[accDist (config g)] = 𝒮[decodeLaw de
     (g' : Game Answer) (hg : g' = g) (adv' : ShrincsGolfCandidate.Bgs4.Ext2899.R97.Adv Salt Message Answer) (hadv : adv' = (opponent w a pk s).player)
     {y : ℝ≥0∞} (hy : y ≤ takeEV g dec (wonAt w sk a Q G credit) - takeEV g dec retry) :
     Comparison g' adv' (Q-2) L row y := by
-  subst hg hadv
+  rw [hg, hadv]
   exact assess_le w sk a Q L s pk g dec row law perm G credit aux small fixed retry factor hy
 
 #print axioms comparison_of_identified
