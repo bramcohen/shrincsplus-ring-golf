@@ -39,8 +39,11 @@ theorem paid_five (u : Fin 44 → Fin 3 → ℕ)
   · intro j hj k m possible
     have floor : Major.threshold k.val j.val ≤ 5 := possible.1
     have date : 5 ≤ k.val+j.val := by
+      by_contra hlt
+      have h4 : k.val+j.val ≤ 4 := by omega
       unfold Major.threshold at floor
-      split at floor <;> omega
+      generalize k.val+j.val = u at h4 floor
+      interval_cases u <;> simp at floor
     have shapeOnly := possible.2.2
     change (if m.val = 7 then 10 ≤ (5 : ℕ) else
       m.val+4 < 5 ∧ 8 ≤ k.val+j.val+(m.val+4)) at shapeOnly
