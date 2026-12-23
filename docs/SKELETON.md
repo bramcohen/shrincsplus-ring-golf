@@ -148,7 +148,7 @@ compiled). U = upper-tree shape, F = few-time signature or message hash, G = nei
 | `setup` | all (`Tree.plan`) | | |
 | `keys`, `lower`, `prior` | the draw (`policyAt` on a cell) | | the proofs of `prior` and `extPrior` |
 | `other`, `pos`, `bound` | `leafRate`, `rootRate` inside `otherExtras` | | the statement; the `Q/2^256`, `Q/2^330` terms |
-| `f`, `laws`, `u` | settled by Amine: the four failure sets are nested tree positions (`Fin 512 × Fin 992 × Fin 512 × Fin 412`, 412 = top-tree leaves; `ringQ` is a node merge). The seven thresholds and the caps in `strong`/`usable` move with the trees. Unsettled: whether the outermost `Fin 512` is a tree layer or an index in the signature | | |
+| `f`, `laws`, `u` | settled by Amine: the four failure sets are nested tree positions (`Fin 512 × Fin 992 × Fin 512 × Fin 412`, 412 = top-tree leaves; `ringQ` is a node merge). The seven thresholds and the caps in `strong`/`usable` move with the trees. All four coordinates are tree-path digits (mixed radix 512, 1024, 512 by layer fan, `Alias29ColumnFamilyLayout.lean:22-24`); the few-time signature sits at the leaf the path reaches. Nothing in them is a position inside the signature | | |
 | `traces` | masks (undecided) | `Stopped.Comparison`, the signing game | |
 | `rest` | `residualBudget`, a tier constant | | |
 | `small` | | `lossCap`, the player-path term | |
