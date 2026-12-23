@@ -1563,6 +1563,7 @@ globs = [
   "Alias29RetryMasks",
   "Alias29RetryOffset",
   "Alias29RetryProgram",
+  "Alias29RetryReadyOffset",
   "Alias29RetryReport",
   "Alias29RetrySim",
   "Alias29RetrySplice",
