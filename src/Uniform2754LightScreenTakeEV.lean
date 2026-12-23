@@ -49,7 +49,7 @@ theorem refreshed_stake_eq_takeEV {S : Type} (w : Env S) (g : Game Answer) (dec 
   have hr : (Salted.refreshed ok x r).2.2 = some (v,y) := hx
   unfold expense expenseAt optionPay
   simp only [hr, Local.wonAt, weight]
-  first | done | rfl
+  try simp only [renewed, restamp, reset, Salted.refreshed]
 
 #print axioms refreshed_stake_eq_takeEV
 end
