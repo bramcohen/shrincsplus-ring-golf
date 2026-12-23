@@ -1893,6 +1893,7 @@ globs = [
   "Divergence",
   "DualRows",
   "Entry",
+  "EvaluatedFetchNone",
   "EvaluatedHalt",
   "ExactBit",
   "ExecuteHashCycles",
