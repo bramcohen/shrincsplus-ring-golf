@@ -38,6 +38,7 @@ theorem merge_unframed (p : BitVec 128 × BitVec 128) : frame (Pk.merge p) = non
   refine frame_none_of_word0 _ (Or.inr ?_)
   unfold Pk.merge
   rw [query_word 1 (by decide) _ (by decide)]
+  show (2147496448 : BitVec 64) ≠ 3
   decide
 
 /-- UNTESTED. The repeat query of the key generation is unframed. -/
@@ -47,7 +48,8 @@ theorem repeatQ_unframed (j : Nat) (a : BitVec 256) : frame (Pk.repeatQ j a) = n
   rw [query_word 1 (by decide) _ (by decide)]
   intro e
   have x := congrArg BitVec.toNat e
-  simp only [Pk.header,BitVec.toNat_ofNat,Nat.reducePow,Nat.reduceMod] at x
+  have h3 : (3 : BitVec 64).toNat = 3 := rfl
+  simp only [Pk.header,BitVec.toNat_ofNat,Nat.reducePow,Nat.reduceMod,h3] at x
   omega
 
 /-- UNTESTED. The pseudo-random function query of the key generation is unframed. -/
@@ -59,7 +61,8 @@ theorem prf_unframed (isBgs : Bool) (layer word1 idx1 idx2 : Nat) (skSeed : BitV
   simp only [if_true]
   intro e
   have x := congrArg BitVec.toNat e
-  simp only [FieldTree.packHdr0,FieldTree.TAG_PRF,BitVec.toNat_ofNat,Nat.reducePow,Nat.reduceMod] at x
+  have h3 : (3 : BitVec 64).toNat = 3 := rfl
+  simp only [FieldTree.packHdr0,FieldTree.TAG_PRF,BitVec.toNat_ofNat,Nat.reducePow,Nat.reduceMod,h3] at x
   omega
 
 /-- UNTESTED. A program with no query has every path in any set. -/
