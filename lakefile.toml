@@ -2440,6 +2440,7 @@ globs = [
   "SiblingTransfer",
   "SiblingWide",
   "SiblingWrap",
+  "SignRunOutput",
   "Signal",
   "Signing131",
   "Signing2755",
