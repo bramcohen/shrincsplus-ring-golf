@@ -24,7 +24,7 @@ moves a cell.
 | part | approach | estimate of truth | math | Lean |
 |---|---|---|---|---|
 | **Overall route** | our chain bounds the leader's max-form quantity with its own heavy/light discount (`MomentPrice.fee`), not by plain first moment; reuse of their bound limited by the range of Q and by what `Screen` asks (item 0) | size model of 9 Dec: 2,753 first moment, 2,745 centred second moment | second moment: `m₂ ≤ μ² + w_max·μ` argued on paper (W2); mean: tables only | none |
-| **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`Uniform2753Frozen.md`); **open: admissible words can have 8 or 9 largest digits (2 in the current scheme); the release bound needs a limit or a different argument** | integer check passes for the earlier variant; frozen-FTS scripts not rerun | conditional chain in `Uniform2753*`, hypotheses not listed here yet | only a 2,755 candidate exists |
+| **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`Uniform2753Frozen.md`); **open: admissible words can have 8 or 9 largest digits (2 in the current scheme); four options sized, the leader-style tree-wide tail passes numerically at `2^-166`** | integer check passes for the earlier variant; frozen-FTS scripts not rerun | conditional chain in `Uniform2753*`, hypotheses not listed here yet | only a 2,755 candidate exists |
 | P1 `three` | first moment, grid of rows | replay agrees, 1,870.231 | written (w2-three), two inputs open | branch, not on main |
 | P2 `complete` | first moment, 25 rows | none identified | conditional | conditional on main; row 0 written |
 | P3 `incomplete` | first moment, cell checks | replay agrees, 508.13 | written | conditional on main; catalogue generated |
@@ -469,6 +469,27 @@ lemma is: one polynomial per tree, a probabilistic tree-wide overflow bound, and
 one-time charge that would fit our `residualBudget` if re-established. The method
 carries; the counts, field, tilt, physical logging and costs must be reproved for us.
 **This is a fourth option beside the table above, and the one closest to the leader.**
+
+*Numeric check of the leader-style tail for the frozen 2,753 trees (W2, same day; exact
+integer inequality from the extracted word counts; no build).* With `b_j` the number of
+good words having `j` largest digits, the inequality
+`2^(H+168)·(Σ b_j z^j / NS)^N ≤ z^D` holds for HT0–HT3 with union bits
+`H = 28 / 18 / 9 / 0`, leaves `N = 512 / 992 / 512 / 412`, tilt `z = 3.43 / 2.15 / 3.30 /
+2.84` and `D = 281 / 615 / 268 / 328` coefficients. That gives at least 168.76 / 168.13 /
+169.10 / 169.46 bits per layer after the tree union, so at most `2^-166` overall. The
+leader's own counts also pass.
+
+| | PRF calls per tree, HT0 / HT1 / HT2 / HT3 |
+|---|---|
+| one polynomial per tree, with our field `P = 131·2^121 − 33` | 142 / 309 / 135 / 165 |
+| our grouped packets now | 555 / 1,075 / 555 / 447 |
+
+So this option needs no limit on words and about a quarter of the hash calls for
+coefficients; HT3 alone would save 282 keygen compressions. Assumptions: uniform
+independent padded good words, with the leader's selected-tail and read/logging transfer,
+and one distinct PRF input per call. **Hash counts only.** Not priced: polynomial
+evaluation cycles (our `P − 1` has only one factor of 2, so the leader's radix-2 NTT does
+not transfer directly), memory, wider address indices, and installing the new packets.
 Also from W2: `Alt131.w` is already 54/43, so the maximum width does not grow at 2,753;
 what needs rechecking is step indexing and the new cut and tier schedule. A
 simplification is available for the masks: keep raw coefficient packets, so the next
