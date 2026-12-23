@@ -2479,6 +2479,7 @@ globs = [
   "Signing2755",
   "SimFaultVerification",
   "SimFullVerification",
+  "SimRunBindSound",
   "SimRunFetchNone",
   "SimRunReject",
   "SimRunStepsSound",
