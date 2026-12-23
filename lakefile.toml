@@ -2450,6 +2450,7 @@ globs = [
   "ShortHonestCharge",
   "ShortHonestRead",
   "ShortPrefixCycles",
+  "ShortProgramCharge",
   "ShortRunResult",
   "ShortSplitCheck",
   "ShortSplitCheckCap",
