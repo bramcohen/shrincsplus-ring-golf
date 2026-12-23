@@ -567,6 +567,13 @@ Plan, in the four-stage order (nothing here is started in Lean):
    So within reach of today's tools the ring layer has **no single-step move that is
    clearly positive**; the trade that exists is block sums against verify calls, and the
    diagnostics cannot decide its sign. That is the question for the truth estimate.
+   **Scope note (Bram, 22 December): "The block geometry of the few time signature has
+   actually been optimized a lot."** The sweep agrees: no block cap or sum step moves the
+   wire and none is clearly positive. So block shapes are taken as settled, and the
+   search for an updated construction is confined to the couplings that were iterated
+   least: the node radix (hypertree only, or every regular node), the digest constants,
+   nonce counts, salt and matched bits, and how much of the ring layer's true surplus is
+   handed to the hypertree side.
 2. **Sensitivities** (W2): for each ring-layer knob, the recomputed effect of one step
    on wire bits, signing compressions and cycles, verify calls and cycles, and the
    security price (pool μG, `c`), as rows on the same constraint sheet as the hypertree
