@@ -1964,6 +1964,7 @@ globs = [
   "History",
   "HistoryBill",
   "Increment",
+  "InstructionCyclesPositive",
   "Integrated",
   "Integration",
   "Isolated",
