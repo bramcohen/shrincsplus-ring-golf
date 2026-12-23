@@ -437,6 +437,23 @@ HT0–HT3: 0.000483 + 0.002994 + 0.000459 + 0.003113 = **0.007049 bits**, agains
 0.000526 bits. But a skip-only filter leaves the packing and the examined counts
 unchanged and lowers only the usable rate, so the cost would land in shortage and retry
 pricing, not in the integer product. The bits comparison alone does not rule it out.
+
+*The options, sized (W2, same day, exact extraction; packet figures from
+`Field2755.Grouped.room`, no build).*
+
+| limit on largest digits | bits of good words lost (HT0–HT3 total) | against 0.006523 spare | coefficients needed for g = 12 | answers per packet, g = 4 / 8 / 12 |
+|---|---|---|---|---|
+| 2 (current scheme) | 0.007049 | over by 0.000526 if charged directly | 25 | 5 / 9 / 13 (as now) |
+| 3 | 0.000215 | fits, 0.0063 left | 37 | 7 / 13 / 20 |
+| 4 | 0.0000035 | fits | 49 | 9 / 18 / 26 |
+| none (8 or 9) | 0 | fits | 97 or 109 | not computed |
+
+The existing `g + 1` answers cannot hold even one extra coefficient: the packet room has
+under 128 bits spare and `P > 2^128`. So a limit above 2 costs extra hash calls per
+packet, and a limit of 2 costs usable words. The leader's scheme does it differently:
+one polynomial per entire tree, with 291 / 627 / 280 / 329 coefficients from
+147 / 315 / 141 / 166 calls (`Match/NumParam.lean:28-30` at their `7f158394`); W2 is
+reading their release theorem.
 Also from W2: `Alt131.w` is already 54/43, so the maximum width does not grow at 2,753;
 what needs rechecking is step indexing and the new cut and tier schedule. A
 simplification is available for the masks: keep raw coefficient packets, so the next
