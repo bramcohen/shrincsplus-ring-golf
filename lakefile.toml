@@ -506,6 +506,7 @@ globs = [
   "Alias29ColumnSaltClean",
   "Alias29ColumnSaltLaw",
   "Alias29ColumnSaltLoop",
+  "Alias29ColumnSaltLow",
   "Alias29ColumnSaltPatchRule",
   "Alias29ColumnSaltPool",
   "Alias29ColumnSaltRefresh",
