@@ -93,7 +93,16 @@ less), and that advantage has already been handed over: it pays, almost to the �
 the higher floor that comes with lowering the hypertree radix from 135 to 131, which is
 the single largest wire saving on the sheet (5.08 bits). This is Bram's principle in the
 present design: the few-time signature is more secure, and the surplus was spent making
-the hypertrees smaller. What is left over at H is 13.84 μG. Tweaks
+the hypertrees smaller. What is left over at H is 13.84 μG.
+
+*Cautions on that reading (W2).* The 44% is a ratio of **allowed excess ceilings**, the
+caps each proof budgets for, not of measured coverage; and the ceilings do not by
+themselves show that the radix change was paid for by the ring layer, only that the two
+budgets come out equal. What is exact: H is the window that binds our final inequality
+(`Moment.Headroom.valid`), with 0.1243 μG to spare there as relaxed, or 52.22 μG if
+`Alias29Moment.measured` is carried through unrelaxed; the other windows clear by 238
+to 18,284 μG. So the ledger caps (22,400 / 3,200 / 40,000) are fitted to the headroom at
+H, and the price room is room inside those caps. Tweaks
 have to be found inside or beyond this set, not by retreating toward the leader.
 
 *Verify: the eight routines shared with sign are word-for-word identical (Dan, 23
@@ -547,6 +556,13 @@ What the 312.6 μG spent on `late` bought: the weighted route shares checked rat
 matrices across the direct census, projected rows and incomplete series, in place of 66
 row-price comparisons plus a pooled residual bound on the legacy route. Net size
 difference unknown.
+
+First measurement (lead): the incomplete (D1) grouping would save nothing in bytes. The
+obligations it replaces are `CellCheck` witnesses for loads 4 to 19, and on main only
+three files mention `CellCheck` or `AnchoredCell` (6 KB in all), with no witness family
+in the staged or excluded trees: those witnesses have not been written. So the grouping
+is a choice about what to prove next (one uniform inequality per band, open, against
+per-cell witnesses, absent), not a size saving.
 
 **Ruling: hold the 248.42 μG (339.35 with B).** Nothing is spent until a coarsening
 comes with a measured before-and-after closure. First candidate to measure: the
