@@ -24,7 +24,7 @@ theorem Steps.le_cycles {image : Image} {s t : MachineState} {k c : Nat}
 end ShrincsGolfCandidate.M167_2832.Machine.Rv
 
 namespace ShrincsGolf
-open OracleComp ShrincsGolfCandidate.M167_2832.Machine.Rv
+open OracleComp ShrincsGolf.Riscv RiscvZkvm.Rv64 ShrincsGolfCandidate.M167_2832.Machine.Rv
 
 /-- Every verify run is a hash-free prefix then a halting ECALL costing at most `bound` cycles. -/
 def Submission.HaltingPaths (submission : Submission) (bound : Nat) : Prop :=
