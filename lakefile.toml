@@ -13109,6 +13109,7 @@ globs = [
   "Uniform2754Owner",
   "Uniform2754PackHdrMask24",
   "Uniform2754PackHdrSite40",
+  "Uniform2754PackHdrWire",
   "Uniform2754PairedHigh",
   "Uniform2754PairedHighBatch",
   "Uniform2754PairedHighBind",
