@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 9 of 80 leaf items checked; 19 more partly there.** Update this line whenever a box
+**Count, 22 December: 9 of 83 leaf items checked; 20 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -40,6 +40,7 @@ Background and the record of findings: `docs/SKELETON.md`. The reduction as one 
   - [ ] 1.6.1 Few-time signature: true coverage at the binding window against the ~22,500 μG the proofs budget
     - [~] first estimate: mean 13,600 μG, max-form excess about 400 μG (one study, validated on small rings, not yet second-checked)
     - [ ] upper tail of the per-history coverage resolved (the max form depends on it)
+    - [ ] second moment and size-biased tail estimated (which inequality captures how much)
     - [ ] second check by an independent method or party
     - [ ] same estimate for the leader's few-time signature
   - [x] 1.6.2 Hypertree: closed-form ledger; floor exact, 66.4 μG of interface slack, tails negligible; reproduced
@@ -77,12 +78,15 @@ Background and the record of findings: `docs/SKELETON.md`. The reduction as one 
   - [ ] accounts proof on `main`
 - [ ] 2.1.7 Assembly: the six give `Screened lo hi` under the two caps
 - [ ] 2.1.8 Optional margin: direct outer bound, +60.65 μG (theorem stated on paper; all nine windows checked)
+- [ ] 2.1.9 Capture the max-form gap (truth about 400 μG against 22,539 booked): a bound on the excess over the floor not through the mean
+  - [ ] choose the inequality: size-biased tail, second moment, or truncated second moment
+  - [ ] the input it needs: joint coverage of two fresh digests, or a weighted tail certificate, at the actual law
 
 ### 2.2 Reduction (the game argument): one conditional theorem, five premise groups
 
 - [ ] 2.2.1 Leaf theorem taking the pooled price pair
   - [~] three variants written (Amine's branch; building)
-  - [ ] outer bound generalized to a fixed loss of up to `2·2^-127`
+  - [~] outer bound generalized to a fixed loss of up to `2·2^-127` (three theorems written, Amine's `FixedLoss` branch; building)
 - [ ] 2.2.2 Interface repair: consistency required only on selected, seen queries
   - [~] patch written, five modules (`bramcohen/valid-local`; building, 13,710 modules in scope)
   - [ ] lands on `main`

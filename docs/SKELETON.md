@@ -1283,6 +1283,27 @@ which is exactly what the max form depends on, is thinly resolved**. The leader'
 few-time signature was not estimated (its definition is available; needs a port and its
 own validation). The clipped quantity `min(direct, first)` itself was not estimated.
 
+**What a proof would need to capture it (W2, proof side).** With `Y = pC ≥ 0`,
+`μ = E Y`:
+- size-biased tail: `E[(Y − c)^+] ≤ μ·Pr*[Y > c]`, where `Pr*` is the size-biased law;
+  one weighted tail bound suffices;
+- second moment: `E[(Y − c)^+] ≤ E[Y²]/(4c)`, or with both moments the sharp
+  `(√(M₂ − 2cμ + c²) + μ − c)/2`;
+- better, split `Y = Z + residual` with `Z = min(Y, 2c)` and pay
+  `E[residual] + E[Z²]/(4c)`.
+
+Each needs either the full-tape joint coverage of two independent fresh digests against
+the same helpers, or a weighted tail certificate, at the actual law for every scheduled
+row. Local guard moments and samples do not certify it. This is the second-moment route
+(what the leader does for its `Cov2`), now with a measured reason to want it. The local
+study is estimating `M₂` and the size-biased tail next, to say which of the three would
+capture how much.
+
+On the direct lane (W2): the stored 12,628.38 is neither a bound on the clipped quantity
+nor on the unclipped coverage mean. `Block.direct` is a fee majorant and `first` a mean
+majorant; `ChainBinsReplay.cell` takes `min ≤ left` and pays `direct` alone. So it is a
+transformed fee majorant, and a study mean slightly above it would not contradict it.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
