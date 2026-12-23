@@ -4,6 +4,7 @@ import ShortChanceRPow
 with `R^(2^25) ≤ 1/2^396` and `D^26 = 1/2^390`. No stronger rate assumption is used. -/
 namespace Short2755.Primary.RootGame.RetryBudget
 noncomputable section
+set_option exponentiation.threshold 1024
 
 /-- UNTESTED. Old envelope at fuel 2^25. -/
 theorem loss_25 : loss (2^25) 26 ≤ 1/2^389 := by
