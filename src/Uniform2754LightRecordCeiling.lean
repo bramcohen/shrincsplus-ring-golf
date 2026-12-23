@@ -107,4 +107,21 @@ theorem checkedUnits_sound (bill : ℕ → ℕ → (ℕ × ℕ) × ℕ) (weight 
   exact r
 
 #print axioms checkedUnits_sound
+
+/-- All denominators used by the eight ticket comparisons are already
+checked in the 24 charge rows, including the reversed endpoints. -/
+theorem checkedUnits_pos {bill : ℕ → ℕ → (ℕ × ℕ) × ℕ} {weight : ℕ → ℕ × ℕ} {ceiling : ℕ}
+    (check : checkedUnits bill weight ceiling = true) (i : Fin 3) (p : ℕ) (hp : p < 8) :
+    0 < (bill (7-p) i.val).1.2 := by
+  simp only [checkedUnits, Bool.and_eq_true, List.all_eq_true, List.mem_range] at check
+  have h := check.1 (3*(7-p)+i.val) (by omega)
+  rw [show (3*(7-p)+i.val)/3 = 7-p by omega, show (3*(7-p)+i.val)%3 = i.val by omega] at h
+  simp only [rowOk, decide_eq_true_eq] at h
+  apply Nat.pos_of_ne_zero
+  intro hz
+  have pos := h.1
+  rw [hz, zero_mul, zero_mul] at pos
+  exact (Nat.lt_irrefl 0) pos
+
+#print axioms checkedUnits_pos
 end Uniform2754.LightRecordCeiling

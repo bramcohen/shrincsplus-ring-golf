@@ -61,5 +61,32 @@ theorem interiorNumerator_prefix (u b q : ℕ) (p : Menu) (v : Marked → ℕ)
 
 #print axioms firstNumerator_prefix
 #print axioms interiorNumerator_prefix
+
+/-- Columns without a saved readiness proof can use the very same
+upper counts as the ticket comparison. Only these upper counts enter the 192-bit size check. -/
+theorem ready_of_prefix (D : Books) (cuts : Thresholds) (t : Fin 28)
+    (ordinary : Fin 3 → Fin 6 → Window → ℕ) (wild : Fin 3 → Fin 6 → ℕ → ℕ)
+    (checks : ∀ (i : Fin 3) (j : Fin 6), ∀ k ≤ t.val+1, prefixSlice (t.val+1) k
+      (Reuse.prescribed D (Event.width i) (t.val+1) (cuts i t).1 (cuts i t).2 j.val)
+        (ordinary i j) (wild i j) = true)
+    (fits : ∀ i j, ∀ k ≤ t.val+1, fitsColumn (t.val+1)
+      (fun r x y z a b c => ordinary i j ⟨r,x,y,z,a,b,c⟩ + wild i j r) k = true) :
+    Reuse.ready D cuts t := by
+  intro i j
+  let v := Reuse.prescribed D (Event.width i) (t.val+1) (cuts i t).1 (cuts i t).2 j.val
+  change Stored (t.val+1) v (encodeYoung (t.val+1) v)
+  apply encodeStored
+  rintro ⟨⟨k,x,y,w⟩,a,b,c⟩ hy z hz u hu
+  have h := ((markedYoung _ _).mp hy).1
+  simp only [Sound, Counts.size] at h
+  simp only [ageLimit] at hz
+  have row := checks i j k (by omega)
+  have cap := fits i j k (by omega)
+  simp only [prefixSlice, fitsColumn, List.all_eq_true, List.mem_range, decide_eq_true_eq] at row cap
+  exact lt_of_le_of_lt
+    (row x (by omega) y (by omega) z (by omega) a (by omega) b (by omega) u (by omega))
+    (cap x (by omega) y (by omega) a (by omega) b (by omega) z (by omega) u (by omega))
+
+#print axioms ready_of_prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
