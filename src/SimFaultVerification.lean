@@ -40,8 +40,7 @@ theorem Submission.simPaths_of_simFaultPaths (submission : Submission)
     obtain ⟨hb, hcase⟩ := hP t a c hp hs
     rcases hcase with ⟨hf, h5, hc⟩ | ⟨hf, hc⟩ | ⟨i, hf, hne, hn, hc⟩ | ⟨hf, h0, h1, hc⟩ |
         ⟨hf, h0, hv, hc⟩
-    · refine ⟨{ exit := (if t.getReg .x10 = 0 then Exit.success else Exit.failure), state := t,
-          cycles := 1, compressions := 0 : Execution }, fun n => execute_halt n hf h5, ?_⟩
+    · refine ⟨({ exit := (if t.getReg .x10 = 0 then Exit.success else Exit.failure), state := t, cycles := 1, compressions := 0 } : Execution), fun n => execute_halt n hf h5, ?_⟩
       refine ⟨?_, ?_⟩ <;> simp [Execution.charge] <;> omega
     · refine ⟨{ exit := .failure, state := t, cycles := 0, compressions := 0 },
         fun n => by simp [Riscv.execute, hf], ?_⟩
