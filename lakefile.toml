@@ -1898,6 +1898,7 @@ globs = [
   "Entry",
   "EvaluatedCapFinish",
   "EvaluatedEcallFailure",
+  "EvaluatedExecuteSplit",
   "EvaluatedExecuteStable",
   "EvaluatedExecuteZero",
   "EvaluatedFaultStable",
