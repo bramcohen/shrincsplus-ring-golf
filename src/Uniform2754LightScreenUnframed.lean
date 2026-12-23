@@ -34,7 +34,7 @@ theorem frame_none_of_word0 (q : Query) (h : q.1 ≠ 0 ∨ unpackWord q.2 0 ≠ 
       rfl
 
 /-- UNTESTED. The pair query of the key generation is unframed. -/
-theorem merge_unframed (p : Node × Node) : frame (Pk.merge p) = none := by
+theorem merge_unframed (p : BitVec 128 × BitVec 128) : frame (Pk.merge p) = none := by
   refine frame_none_of_word0 _ (Or.inr ?_)
   unfold Pk.merge
   rw [query_word 1 (by decide) _ (by decide)]
