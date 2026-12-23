@@ -2435,6 +2435,7 @@ globs = [
   "ShortChanceRat",
   "ShortChanceStep",
   "ShortChanceVar",
+  "ShortTermination",
   "ShortVerification",
   "ShrincsGolfCandidate.Bgs4.Ext2899.AdaptivePoissonDom",
   "ShrincsGolfCandidate.Bgs4.Ext2899.BlindBoundMaxForm",
