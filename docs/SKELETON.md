@@ -901,6 +901,15 @@ reduces to supplying four things to `underAverage`:** `Screened` at the caps (pr
 (the physical observation equality: the paper reduction), and the two outer bounds
 (`loss`, `top`). This replaces the six-input statement above as the target.
 
+W2's ruling on the Lean skeleton: rebase its security leaf onto `underAverage` (namespace
+`External.Strong2754`), keeping `batchedFit` and the certificate shell and passing the
+fit directly; the present leaf goes through `unscaled.screened` and a `Screen`. One
+distinction to keep: with `amount(U) = Pr(W ∩ H | U)` the loss input needs
+`E[(amount − chance)₊] ≤ q·ε`, so the exceptions of reduction lemma 20 must stay as
+conditional nonnegative charges until after clipping; a difference of means alone is not
+enough. If only the global form survives, `mixed_horizon` with `pay = chance` works
+directly. Not yet done; W2 is drafting the map of wrappers.
+
 The public ledger field by field (Amine, same day, reading only), for what carries to
 2,753:
 
