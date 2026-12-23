@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 53 of 272 leaf items checked; 78 more partly there.**
+**Count, 23 December: 54 of 273 leaf items checked; 78 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -306,6 +306,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [ ] A3 note, things with nothing behind them (for the math owner): 13 claims used as facts (Dan's correction: `signal` implies `detBad` is a step inside `tables_le`, `Alias29ColumnSignal:38`) (among them: a fresh frame word stays uniform given carry and sets; the long eager walk stops at exactly the first live frame; recovery of the ordered issue list from terminal Core by replay; the or-hit extension of `RootMainBad.point`, which is stated narrower; the retry term vanishes; the transfer costs zero extra μG); warm 958.920 has no source in Lean (the 4980 cap is located: `Uniform2754FinalPooled:17`); `strongSchedule`/`weakSchedule` need 1 ≤ q ≤ 2^127, unstated; `other` is set to pure false and needs a stated mean bound
     - [ ] stored float tariffs under-state the exact Lean class maxima on 1,767 of 3,261 columns (worst 4.7e-16, found by greimela); constants being recomputed exactly and the bounds re-evaluated
     - [~] step from the bound to the Lean consumer, on paper (greimela, `0ae73928f`): symbolic witness for `CensusRow` and direct class booking; top 50 rows on the exact-stale fold cost 21,146,888 ticks (20.2 μG); 534 rows per fold have no fitted sum yet; second read in progress (local Opus agent)
+    - [x] the 534 rows with no fit need none (greimela, computed against pinned `ad6582e23`, all 3,261 keys aligned, 23 Dec): the existing Dual bound prices them at 8.28 μG; with the 56 fitted rows the projected endpoint totals 28.45 μG on the exact-stale fold (29.83 grouped), 11.95 (13.33) μG above the scout figure. Says nothing yet about `shortFine`, shape or the ordered guard
     - [x] Lean: `CensusMass` from the DP mass and `CensusRow` from per-profile bounds (`Uniform2754HighEndpointCensusDp`: `censusMass_of_dpMass`, `censusRow_le_total`, `censusRow_of_profiles`; Amine), built sound in isolation and on public `main` at `fe0e9f28e`, 23 Dec
     - [x] exact checks of the checker's inputs (local Opus agent, `deepterms/lp/REPORT.md` section 14, 23 Dec): targets equal the Lean choices; envelope constants recomputed exactly, the float one fell short on 73 rows by at most 2.7e-17 and is replaced, no certified digit changes; tariff columns are endpoint classes, each mixing degrees
     - [ ] the intended Lean upper weight for rows with n ≥ 29: `profileTariff · unitCap` is defined only for n ≤ 28, so the stored tariffs are not yet shown to dominate anything in Lean there
