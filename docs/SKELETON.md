@@ -17,7 +17,7 @@ this list.
 | # | risk | why it ranks here | what would kill it | derisking action | state |
 |---|---|---|---|---|---|
 | 1 | R5: `traces` is per key, the written work bounds an average | no argument exists; the security field rests on it | neither a per-key statement nor an averaged `Screen` can be proved | write the argument for (a) or (b) on paper | not started |
-| 2 | R6: the secret-address event (player path) | if it is not paid by the per-query charge `c`, it costs about half the whole allowance, against a 22,400 μG pool | the event is not inside the charged "other" event | show the event is charged by the 1/2^128 term already inside `c` (`Alt131.guard`), or restate the game so it is | lead, started |
+| 2 | R6: the secret-address event (player path) | if it is not paid by the per-query charge `c`, it costs about half the whole allowance, against a 22,400 μG pool | the event is not inside the charged "other" event | show the event is charged by the 1/2^128 term already inside `c` (`Alt131.guard`), or restate the game so it is | accounting done (below): affordable only as part of `oth`; the real `oth` is not written down |
 | 3 | P6 `deep` | proved 1,798.640; needed 1,012.982; the difference, 785.658, is three times the 247.423 reserve | the ten hypotheses of `deep_of_accounts` do not all hold numerically | evaluate each of the ten numerically from the workbook | not started |
 | 4 | the 2,753 scheme itself | everything about the candidate is redone for it | the parameters do not fit, or the upper-tree chain's hypotheses fail | parameter check runs and passes (below); read the `Uniform2753*` chain and add its open hypotheses as leaves | check run; chain not yet read |
 | 5 | I2: keygen compression budget | proved deterministic bound 491,162 is above the budget 395,263 | the expectation is also above budget | compute the expected keygen compressions | not started |
@@ -25,6 +25,36 @@ this list.
 | 7 | R1, R4: `includes`, `laws` | no evidence of any kind; `laws` moves with the upper trees, so it is redone for 2,753 | a query the images make is outside `D`; a tail law fails | state each; check `laws` numerically | not started |
 | 8 | P2 `complete` | no numeric evidence identified | a row exceeds its cap | find or write the replay for the 25 rows | not started |
 | 9 | P1, P3, P4, P5 | replays exist and agree with the targets | | none needed before Lean | low risk |
+
+Item 2, accounting (read 23 December from `origin/main` `dd38922`, statements only, nothing
+compiled). With U = 2^-127 and q ≥ 100, the per-query allowance is spent as:
+
+| piece | value | scope |
+|---|---|---|
+| `c` (`Alt131.c`), the rate of every step | 0.977099 U | per query, charged in full |
+| coverage | about 0.0228 U | per query |
+| `half131` | 6.62e-5 U | per query |
+| `lossCap` | 2.23e-7 U | per query |
+| unbilled | about 2.8e-9 U | per query |
+| fixed terms | 0.9125 U | once |
+| `extras` | ≤ 1.3955 U of a 2 U reserve | once |
+
+Consequences:
+
+- The sum is an equality for q ≥ 100 (`loadCeiling`). There is no per-query slack: a
+  separate additive q/2^128 = 0.5 qU does not fit anywhere.
+- The 1/2^128 inside `c` is not unspent. `c` is charged whole, as the floor of the
+  per-step rate (`price = max c …`), whatever the actual `oth` is.
+- A real hash query outside the message frame becomes exactly one `other` step
+  (`Alias29ColumnOpponent.lean:35-42`). A secret-address query is such a query.
+
+So the secret-address event is affordable in exactly one way: it is one of the things
+`oth` fires on, and the real `oth` still has mean ≤ `c`. `Alt131.guard` reads as that
+design: `c ≥ 1/(135·2^121) + 1/2^128 + 1/2^184`, with 0.006/2^128 left over. What is
+missing is the real `oth`: no `Key`, `Screen` or `Reduction` is constructed, so Lean does
+not say what `oth` is. The derisking statement is now precise: **write down the real
+per-query bad event as a union of named events, and show its probability is at most
+0.948/2^128 + 1/2^128 + 1/2^184.** `c` depends on the upper trees, so this is redone for 2,753.
 
 Item 4, parameter check (run 23 December, `uniform2753_check.py uniform2753_input.json`):
 the integer product has positive spare bits for the listed moduli (for example 0.0072 at
