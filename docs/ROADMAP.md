@@ -12,6 +12,40 @@ and one reduction. Five fields have no statement for the candidate anywhere, on 
 the staged private modules, or on any of the 351 unmerged branches. Nothing assembles the
 `Certificate`. The proof closure is far over the size and time gates.
 
+## Progress
+
+A number here moves only when something lands on `main` after compiling. Work that is
+written, conditional, or on a branch does not move it. That is deliberate: it is why the
+numbers are small, and it is the honest measure.
+
+| measure | done | of |
+|---|---|---|
+| Certificate fields proved | 1 | 8 |
+| security: open items closed (six inequalities, one reduction) | 0 | 7 |
+| security: price targets certified, μG | 0 | 5,990.417 |
+| fields 2, 3, 4, 6, 8: statements written for the candidate | 0 | 5 |
+
+Waiting to land, which is where the recent work is:
+
+| what | where | size |
+|---|---|---|
+| `late` closed, no hypotheses | `w6-late-assembly`, compiling | 1,144.000 μG, 1 item |
+| the other five inequalities, each conditional | `w2-three`, `w6-complete-prefix`, `w7-warm-midpoint`, `w5-owner-followups`, `w3-deep-start` | 1,341 files |
+| the reduction, written | `amine`, compiling | 1,573 files |
+
+Log. Add a row whenever a number above changes.
+
+| date | modules on `main` | items closed of 7 | μG certified | note |
+|---|---|---|---|---|
+| 17 Dec | 10,132 | 0 | 0 | public `main` starts; the chain `batchedFit` to `Ledger.security` is already in place with its hypotheses open |
+| 21 Dec | 14,020 | 0 | 0 | conditional forms of `complete`, `incomplete` and `late` land |
+| 23 Dec | 14,128 | 0 | 0 | `late` closed on a branch; this page written |
+
+Read plainly: since 17 December `main` grew by about 4,000 modules and no top-level item
+closed. The work exists, about 5,900 files of it, on unmerged branches as conditional
+theorems. The limiting step is closing and landing, not writing. One branch takes the lead
+build roughly a day to compile.
+
 Words used below, and nothing stronger is meant:
 
 - **proved**: a theorem on `main` with no open hypotheses.
