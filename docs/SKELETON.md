@@ -113,6 +113,20 @@ the average over keys. They do not bound the posted bill or the stake. Two links
 traced: the unit step between `odds · wt j` and `Load.unitCap k`, and that buckets built
 from an iid tape follow the law the uniform bucket average stands for.
 
+Fit, part four (Amine, same day, reading only): the three untraced points settled.
+
+- Units: an inequality at scale 2^127, `2^127 · odds · wt j ≤ Load.unitCap (tier j)`
+  (`pay_cap`, `Alias29ExternalLocal.lean:46-53`). The slack is two ratios: `odds` against
+  `Alt131.acc` (between half of it and all of it) and the place weight against its rate.
+- Header: not in the six averages. It is the constant `reserve := 1/10^6`
+  (`Alias29ExternalFees.lean:25`), proved by `headerOK` and carried inside the regular
+  price `a` through the ledger field `reg`.
+- Buckets: the law is explicit. A batch of accepted draws is a multinomial count vector
+  over places, then uniform within the body (`conditioned`, `Alias29Trajectories.lean:13-16`);
+  the conversion to the grid average is the `matchesTest` field of `TableLaw`.
+
+Not traced: how `forecast` and `Distinct.total` combine per-place bounds into grid sums.
+
 **What this means for the route (lead's reading, to be confirmed by W2).** Our chain is
 already the first-moment proof of the leader's `MaxFormHyp` shape: it bounds
 `E[max(c, Ycov)]` by `c + E[Ycov]` and computes `E[Ycov]` from tables (the accounting
