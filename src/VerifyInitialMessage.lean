@@ -60,9 +60,11 @@ theorem initialState_verify_getByte_message (submission : Submission)
     apply BitVec.eq_of_toNat_eq; simp [BitVec.toNat_add]
   unfold initialState
   simp only [inputBuffers, List.foldl, getByte_setReg]
-  rw [getByte_writeBytesAsWords_ne_range _ _ _ _ has (by omega) (by omega) (by omega)
+  rw [getByte_writeBytesAsWords_ne_range _ submission.layout.signature (bytes sig)
+      (submission.layout.message + j) has (by omega) (by omega) (by omega)
       (by rw [hls]; exact hrs),
-    getByte_writeBytesAsWords_ne_range _ _ _ _ hap (by omega) (by omega) (by omega)
+    getByte_writeBytesAsWords_ne_range _ submission.layout.publicKey (bytes pk)
+      (submission.layout.message + j) hap (by omega) (by omega) (by omega)
       (by rw [hlp]; exact hrp),
     haddr, getByte_writeBytesAsWords_eq _ _ _ hal' hb' j (by omega)]
   simp [bytes, hj]
