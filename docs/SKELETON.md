@@ -558,8 +558,12 @@ Plan, in the four-stage order (nothing here is started in Lean):
      +150 μG (the one ledger-level figure in the sweep).
    - Could not be swept: block count with its digest layout, the width set beyond build
      cost, anything needing the missing `J9Data92` load weights.
-   - To reconcile: the sweep's wire script gives 1.9075 bits for node radix 131 → 130;
-     W2's table gives 1.29 on its frozen-hybrid path.
+   - Reconciled (W2, exact integer replay on the 2,753 design, base 22,023.993477 bits):
+     radix 130 in the hypertrees only, with the four count tables recomputed, saves
+     **1.293** bits (worst case); radix 130 in every regular node including the few-time
+     signature saves **1.868**; freezing the count tables as the wire script does gives
+     1.913. The difference is scope (which of the 168 regular nodes change), not tree
+     shape. The radix table above is the hypertree-only figure.
    So within reach of today's tools the ring layer has **no single-step move that is
    clearly positive**; the trade that exists is block sums against verify calls, and the
    diagnostics cannot decide its sign. That is the question for the truth estimate.
