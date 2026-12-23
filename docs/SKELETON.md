@@ -31,6 +31,23 @@ choices are a useful reference because they are doing something right. The desig
 have may be tweaked, especially in the hypertrees, where a tweak gives more security
 room or enables a simpler proof.
 
+*How far the leader's hypertree is from fitting (W2, 23 December, exact integer products
+on the wire, ring layer unchanged; not reproduced by the lead).* Substituting the leader's
+hypertree as it stands overshoots the 2,753 wire by 6.11 to 8.02 bits (worst case needs
+2,755), and needs 2,275 verification hash calls, 17 over. Our deviations each buy part of
+that back, cumulatively:
+
+| step from the leader's hypertree toward ours | excess bits, worst case |
+|---|---|
+| leader's hypertree unchanged | +8.02 |
+| field multiplier 135 → 131 | +2.94 |
+| our moduli | +2.56 |
+| our sums and cuts | +1.99 |
+| doubled HT1 / HT2 leaves | −0.0065 (fits, the known spare) |
+
+So every one of the four deviations is needed to reach 2,753; none is incidental. Tweaks
+have to be found inside or beyond this set, not by retreating toward the leader.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
