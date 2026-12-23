@@ -25,13 +25,13 @@ theorem censusMass_of_dpMass (proj : Fin 3 → ℕ → ℕ → Fin 9 → Prop) (
 /-- UNTESTED. Monotonicity of the weighted total: if `census p <= mass p` on `grid n`, the census
 row is at most half the `mass` total (a `sum_le_sum` against the non-negative quotes). -/
 theorem censusRow_le_total (k : Fin 3) {n j : ℕ} (hn : 0 < n) (hj : j < 44) (mass : Profile → ℚ)
-    (hc : ∀ p ∈ grid n, census k hn hj p ≤ mass p) (d : ℕ) :
-    censusRow k hn hj d ≤ total (grid n) mass k n j d / 2 := by
-  have h : ∑ p ∈ grid n, census k hn hj p * (2 * p.quote k n j d) ≤
-      ∑ p ∈ grid n, mass p * (2 * p.quote k n j d) :=
+    (hc : ∀ p ∈ _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.grid n, _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.census k hn hj p ≤ mass p) (d : ℕ) :
+    _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.censusRow k hn hj d ≤ _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.total (_root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.grid n) mass k n j d / 2 := by
+  have h : ∑ p ∈ _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.grid n, _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.census k hn hj p * (2 * p.quote k n j d) ≤
+      ∑ p ∈ _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.grid n, mass p * (2 * p.quote k n j d) :=
     sum_le_sum fun p hp =>
       mul_le_mul_of_nonneg_right (hc p hp) (mul_nonneg (by norm_num) (p.quoteNN ..))
-  unfold censusRow total
+  unfold _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.censusRow _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.total
   linarith
 
 #print axioms censusRow_le_total
