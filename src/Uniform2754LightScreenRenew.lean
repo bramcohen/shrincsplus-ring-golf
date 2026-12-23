@@ -36,7 +36,7 @@ theorem refreshed_stake_le_one (ok : Salted.Contains D) (x : Snapshot D) (s : Si
 include pos in
 /-- UNTESTED. The aggregate bound with the stake at the refreshed key, under a stable decoder. -/
 theorem actual_le_refreshed_stake (ok : Salted.Contains D) (complete : Extends D)
-    (hdec : ∀ x r, dec (Salted.refreshed ok x r).1 = dec x.1) :
+    (hdec : ∀ x r, dec (Salted.refreshed ok x r) = dec x) :
     let p := search (factory sites roots cb)
     expectedValue (extended sites roots cb (sideDraw dec a))
         (Experiment.actual seed p.plan (remaining (machinePrograms candidate) a Q D p.order loss)) ≤
