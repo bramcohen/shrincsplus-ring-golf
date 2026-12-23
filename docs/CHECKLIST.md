@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 41 of 243 leaf items checked; 74 more partly there.**
+**Count, 23 December: 42 of 243 leaf items checked; 74 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -313,7 +313,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [~] guarded visit (W2 handoff, hard item 3): on paper, unread (W2, `Uniform2753R3Guarded.md` `092887ce6`): failed-stage and count replay under an extended lock; fresh and reused visits under the strict budget with the 65,520.71 ceiling; rare draw under the screen from a summed strict rate below 2^-18. Under the screened census, bills and placement hypotheses
   - [x] short reliability bound in Lean: `shortChance (2^25) 0 ≤ 2^-395` in `ShortChance` (Amine), on `main` at `c6f29c949`, 23 Dec; sound build, 149 modules, 0 failures
   - [ ] the residual step of `Sparse` with the short bound substituted, and the `NewFails` replacement (private tree)
-  - [ ] price-zero lemma: no classification on any represented layout implies price zero, for root and quarter (Amine)
+  - [x] price-zero lemma: no classification on any represented layout implies price zero (`price_zero_of_classify`), with the owner and quarter forms `price_zero_Owner` and `price_zero_Quarter` (Amine, private branches `bramcohen/amine-s1-PriceZero` `692a4fde`, `-PriceRoot` `9329da26`, `-PriceQuarter` `8b895924`); sound build 23 Dec, 3,810 modules, 0 failures
   - [ ] loss bound on the enlarged domain
   - [~] zero debit on quarter and root ticks, and decoder disjointness: used by several notes, proved by none — W2: synchronized zero-debit proof added to the owner note; decoder disjointness not reported; unread
   - [~] `rare` at `2^25` frames: its input `single ≤ 2^-415` fails at the short length (about 2^-403); the gate holds with margin but needs a new proof — W2: a new short reliability envelope (per message ≤ 2^-395, union ≤ 2^-139), no long bound needed; on paper, unread
