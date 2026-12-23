@@ -5,8 +5,7 @@ import ExecutionChargeAlgebra
 `Execution.charge_exit`), hence terminal status, and so a charged result is unfinished exactly
 when the uncharged one is. Nested charges already simplify by `Execution.charge_charge`. -/
 
-namespace ShrincsGolf
-open ShrincsGolf.Riscv
+namespace ShrincsGolf.Riscv
 
 theorem Execution.charge_state (r : Execution) (cycles blocks : Nat) :
     (r.charge cycles blocks).state = r.state := rfl
@@ -16,4 +15,4 @@ theorem Execution.charge_exit_ne_unfinished_iff (r : Execution) (cycles blocks :
   rw [Execution.charge_exit]
 
 #print axioms Execution.charge_exit_ne_unfinished_iff
-end ShrincsGolf
+end ShrincsGolf.Riscv
