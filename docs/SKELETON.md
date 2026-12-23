@@ -73,9 +73,42 @@ Fields of `Screen` (`Alias29ColumnScreen.lean:18`), with what `bramcohen/amine` 
 | R5 | `traces`: the abstract game dominates what the images do | assumed, for a stake and not the actual payoff | not identified |
 | R6 | `rest`, `small`: the two loss terms fit their budgets | assumed | player-path exception: expected q·2^-128, unproved |
 
-Not located anywhere: the part of R that is about the upper trees. This needs a reading of
-the leader's vendored proof (`src/ShrincsGolfCandidate/Bgs4/`, 17 modules) to say which of
-its statements carry over.
+#### Where the upper trees are (reader's trace, 23 December; statements read, nothing built)
+
+- **The leader's 17 vendored modules contain no hypertree theorem.** They bound an abstract
+  search game. Merkle and WOTS appear only as per-query cost rows (`tagCost`) and every
+  non-message query is one constructor, `Adv.other`. Their top theorem
+  (`ideal_secure_maxform_r97_avg_2899`, `DetFMBridge2899.lean:283`) leaves three hypotheses
+  open (`hoth`, `hMF`, `hC2`). Their scheme-level reduction is not vendored here.
+- **We reuse their game and coupling lemmas, not their bound.** Cited from our side:
+  `detGame_eq_blind`, `detFMHyp_of_adaptiveEarlyHit`, `detBad_imp`, `XkT_prob_eq`. Not used:
+  their max-form theorem, `tagCost`, the WOTS hit bounds, `MaxFormHyp`, `Cov2Hyp`.
+- **In our chain the upper trees enter only through `Screen`.** Not through the Ledger (no
+  tree type in it), and through the game only as one constant (`Alt131.c`).
+
+| `Screen` field | changes if the upper trees change and the few-time signature does not |
+|---|---|
+| `D`, `setup` | yes: `tr 3`, `siteBook`, `book`, 21,549 sites |
+| `includes` | yes: the footprint of the scheme's queries |
+| `other`, `pos`, `bound` | yes: the rates in `otherExtras` |
+| `prior` | only through `D` |
+| `laws` | yes: the failure index type is `Fin 512 × Fin 992 × Fin 512 × Fin 412` |
+| `traces` | yes, through the plan, reward and thresholds |
+| `rest`, `small` | constants only |
+| `hn` | no |
+
+The right-hand column is the reader's inference from the types, not a proved statement.
+
+Upper-tree material that exists on `main` but is in the import closure of none of
+`Ledger.security`, `Ledger.screened`, `Ledger.direct`: `Alias29Sr*` and `Alias29Tree*`
+(25 files, the nested search model), `Uniform2754Calls*` (28 files, call and work moments
+for "the signing top and the three intervening hypertrees"), `Uniform2754Images*` and
+`Transport*` (69 files, image soundness and charges). `factory` builds the `setup` field
+but `Screen` does not import it.
+
+So there is no hypertree leaf to state yet. A skeleton in the intended shape needs R split
+into: (R-top) the statements about HT0 to HT3 that produce `setup`, `includes`, `laws` and
+`bound`, and (R-fts) the comparison `traces` with its loss terms.
 
 ### Images (I1 to I6)
 
