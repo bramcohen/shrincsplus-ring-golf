@@ -40,7 +40,7 @@ theorem Local.LocalRest.test {S : Type} {w : Env S} {sk : SecretKey} {a : Player
 variable {S : Type} (w : Env S) (a : Player) (Q L : ℕ) (s : S)
 variable (g : Game Answer) (dec : BitVec 256 → Option Answer) (row : Row)
 
-theorem Local.comparison_refreshed_pk {D : Finset Query} (sites : siteBook ⊆ D) (roots : book ⊆ D) (cb : Callback)
+def Local.comparison_refreshed_pk {D : Finset Query} (sites : siteBook ⊆ D) (roots : book ⊆ D) (cb : Callback)
     (loss : Pay D) (ok : Salted.Contains D) (x : Snapshot D) (v : Sites → Ans) (yy : Ans)
     (hx : x.2.2 = some (v,yy)) (fib : FibTab)
     (law : 𝒮[accDist (config g)] = 𝒮[decodeLaw dec]) (perm : permitted (Q-2) L)
