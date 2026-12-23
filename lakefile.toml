@@ -15878,6 +15878,7 @@ globs = [
   "VerifyInitialData",
   "VerifyInitialMessage",
   "VerifyInitialPublicKey",
+  "VerifyInitialReadback",
   "VerifyInitialSignature",
   "VerifyNeverUnfinished",
   "WeakMask",
