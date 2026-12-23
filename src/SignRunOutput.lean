@@ -19,7 +19,7 @@ theorem Submission.sign_run_output_of_final (submission : Submission) (hash : Ha
     (evalWithAnswerFn hash (submission.run .sign input)).output = some sig := by
   subst he
   rw [Submission.run_output_of_success submission hash .sign input hx]
-  unfold readOutput
+  simp only [readOutput]
   rw [readBuffer_eq_of_bytes _ _ _ sig hm]
 
 #print axioms Submission.sign_run_output_of_final
