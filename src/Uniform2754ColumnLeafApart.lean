@@ -21,8 +21,9 @@ theorem word0_kind {x : Site} (h : x.ok) : ((x.words 0).toNat >>> 8) % 16 = 2 :=
 theorem word0_ne_leafCircuit {x : Site} (h : x.ok) (hb : 1 ≤ 1) (l w lf st : Nat) (es : List Node) :
     x.words 0 ≠ unpackWord (wireCircuit 1 hb KIND_WOTS_LEAF l w lf 0 st es).2 0 := by
   intro e
-  have k := congrArg (fun b : BitVec 64 => (b.toNat >>> 8) % 16) e
-  simp only at k
+  have k : ((x.words 0).toNat >>> 8) % 16 =
+      ((unpackWord (wireCircuit 1 hb KIND_WOTS_LEAF l w lf 0 st es).2 0).toNat >>> 8) % 16 :=
+    congrArg (fun b : BitVec 64 => (b.toNat >>> 8) % 16) e
   rw [word0_kind h, wireCircuit_word0, packHdr0_kind_field] at k
   simp only [KIND_WOTS_LEAF] at k
   omega
@@ -31,8 +32,9 @@ theorem word0_ne_leafCircuit {x : Site} (h : x.ok) (hb : 1 ≤ 1) (l w lf st : N
 theorem word0_ne_leafRep {x : Site} (h : x.ok) (l w lf st : Nat) (a : BitVec 256) :
     x.words 0 ≠ unpackWord (wireRep KIND_WOTS_LEAF l w lf 0 st a).2 0 := by
   intro e
-  have k := congrArg (fun b : BitVec 64 => (b.toNat >>> 8) % 16) e
-  simp only at k
+  have k : ((x.words 0).toNat >>> 8) % 16 =
+      ((unpackWord (wireRep KIND_WOTS_LEAF l w lf 0 st a).2 0).toNat >>> 8) % 16 :=
+    congrArg (fun b : BitVec 64 => (b.toNat >>> 8) % 16) e
   rw [word0_kind h, wireRep_word0, packHdr0_kind_field] at k
   simp only [KIND_WOTS_LEAF, KIND_REP] at k
   omega
