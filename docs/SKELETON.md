@@ -1084,6 +1084,15 @@ coupled table; `wired`, `runs`, `projects` and `Grow` give the terminal log spli
 returns none yet the signature is accepted; the submitted ticket is uncovered; or an
 issue at the same salt with a different response (including none). W2 is checking these
 against the concrete verifier and grant definitions.
+Simplification found on reading the service (W2): `ServiceSignal.inclusive` is the
+actual kept path and already branches on `alive = 1` and `quiet` before the terminal
+step, but calls `outside` before `quiet`. Moving that call inside the calm branch, and
+passing `alive = 1` and the `quiet` witness into `outside`, `terminal` and back through
+`compare`, restricts the projected witnesses for free, including for `OutsideOK`; no
+change to `Certified` or the generic `clean` is then needed. Caveats: the existing
+byte-binding lemmas (`Uniform2753WireBinding.boundGates`, `uniqueBytes`) are partial,
+and `KeptCache.Service.check` is an arbitrary callback, so the concrete verifier still
+has to be tied in.
 
 *First shortfall term (`Uniform2753Disintegration.md`, `594471cce`).* A coupling that
 makes it zero under program and tape agreement and placement hypotheses, with a
