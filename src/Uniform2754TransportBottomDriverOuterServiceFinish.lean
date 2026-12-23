@@ -33,7 +33,12 @@ variable {sz : Sizes} (c : Common sz) (ss : Place → Spec sz) (Q : ℕ)
     (sk : SecretKey) (oracle : Table → Hash)
     (U : Table) (d : Tape (Q-2)) (V : Table)
 
-def Passed := (core c (ss 0) 0).Win Q sk oracle V c.pk
+def Passed : Prop :=
+  let H := oracle V
+  let result := execute H c.tp (count (after c.pg sk c.adv) 0) 0
+  MenuConsistent c ss H V ∧ evalWithAnswerFn H (c.pg .keygen sk) = some c.pk ∧
+    3 ≤ calls H (c.pg .keygen sk) ∧ (∀ msg, 1 ≤ calls H (c.pg .sign (sk,msg))) ∧
+    (result.1 = true ∧ result.2 ≤ Q)
 def Delivered := snapshot c ss U d (Q-2) =
     (.done true,(Raw.eval (oracle V) c.pg sk c.tree).2.2.reverse)
 theorem finish (b : Table) (cp : Coupled c ss U d V) (ok : Passed c ss Q sk oracle V)

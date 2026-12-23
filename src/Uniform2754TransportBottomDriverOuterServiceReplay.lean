@@ -65,7 +65,7 @@ theorem play_next (j : ℕ) :
   unfold played Compiler.real
   rw [Compiler.walk_step]
   rfl
-theorem replay_all (b V : Table) (cp : Coupled c ss U d V) (ok : Consistent H V)
+theorem replay_all (b V : Table) (cp : Coupled c ss U d V) (ok : MenuConsistent c ss H V)
     (calm : quiet c ss U d b) (ext : OutsideOK c ss U d sk H) (j : ℕ) (le : j ≤ n) :
     snapshot c ss U d j = played c ss U d sk H j := by
   induction j with
