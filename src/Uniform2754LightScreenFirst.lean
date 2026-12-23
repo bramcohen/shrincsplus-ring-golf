@@ -15,11 +15,11 @@ open ShrincsGolfCandidate.S2795.Machine.Base ShrincsGolfCandidate.S2795.Scheme
 noncomputable section
 
 /-- UNTESTED. For any submission the calls of a run are those of its execution; generic, so nothing concrete is unfolded. -/
-theorem calls_run (sub : Submission) (program : Program) (input : Input sub.sizes program) (h : Hash) :
+theorem calls_run (sub : ShrincsGolf.Submission) (program : ShrincsGolf.Program) (input : ShrincsGolf.Input sub.sizes program) (h : Hash) :
     _root_.Alias29.Contest.calls h (sub.run program input) =
       _root_.Alias29.Contest.calls h
         (Riscv.execute (sub.image program) CYCLE_LIMIT (initialState sub program input)) := by
-  unfold Submission.run
+  unfold ShrincsGolf.Submission.run
   rw [_root_.Alias29.Contest.calls_bind]
   simp only [_root_.Alias29.Contest.calls_pure, Nat.add_zero]
 
