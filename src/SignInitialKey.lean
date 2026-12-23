@@ -30,7 +30,8 @@ theorem initialState_sign_getByte_secretKey (submission : Submission)
   have hrm := range_of_disjoint (a := submission.layout.secretKey + j) hak ham (by omega)
     (by omega) (by omega) hkm
   have hal' : (BitVec.ofNat 64 submission.layout.secretKey).toNat % 8 = 0 := by
-    rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega)]; exact hak
+    rw [BitVec.toNat_ofNat,
+      Nat.mod_eq_of_lt (show submission.layout.secretKey < 2 ^ 64 by omega)]; exact hak
   have hb' : (BitVec.ofNat 64 submission.layout.secretKey).toNat + (bytes sk).length + 8
       < 2 ^ 64 := by
     rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega), hlk]; omega
