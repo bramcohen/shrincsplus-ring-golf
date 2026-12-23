@@ -24,7 +24,7 @@ variable (row : Row)
 namespace Local
 
 /-- UNTESTED. The comparison for any game and adversary equal to those of `assess`, at any amount below the weighted wins net of retry. -/
-theorem comparison_of_identified (law : 𝒮[accDist (config g)] = 𝒮[decodeLaw dec]) (perm : permitted (Q-2) L)
+def comparison_of_identified (law : 𝒮[accDist (config g)] = 𝒮[decodeLaw dec]) (perm : permitted (Q-2) L)
     (G : Starts → DigTab → Hash) (credit : Starts → DigTab → ℝ≥0∞)
     (aux : View → ℝ≥0∞) (small : ∀ c, aux c ≤ 1)
     (fixed : ∀ b e : List Answer, b.length = L → e.length = row.cap →
