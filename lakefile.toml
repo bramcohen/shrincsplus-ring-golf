@@ -1859,6 +1859,7 @@ globs = [
   "Bucket",
   "BucketJoint",
   "Buckets",
+  "BufferRoundEnd",
   "BuildClose",
   "BuildTrial",
   "ByOwner",
