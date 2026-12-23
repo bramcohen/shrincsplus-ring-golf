@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 23 of 206 leaf items checked; 69 more partly there.**
+**Count, 23 December: 23 of 211 leaf items checked; 69 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -297,7 +297,13 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [~] `rare` at `2^25` frames: its input `single ≤ 2^-415` fails at the short length (about 2^-403); the gate holds with margin but needs a new proof — W2: a new short reliability envelope (per message ≤ 2^-395, union ≤ 2^-139), no long bound needed; on paper, unread
   - [~] endpoint theorem restated with two units of fixed loss (`mixed_horizon` carries one) — W2 says done on paper in `f9e892e93`, unread
   - [~] the ticket history J given one definition (two across notes, agreeing only on unstruck rows) — W2 says done on paper in `f9e892e93`, unread
-  - [ ] A1's "all uses" table checked against source (asserted, not checked); A1 replaces the conditioning tuple and bank index that two R1 notes define
+  - [~] A1's table of uses checked against source (Dan, 23 Dec): listed rows confirmed or confirmed with conditions; four consumers had no row. Reviewer's verdict on the four: none leaks to the player, the budget does not move; three need a row with an obligation, one needs a wording change
+    - [ ] chain-value cache: show for the nine files mentioning `recordTo`/`recordTip` that cached chains flow only into `marksAt` at the selected cuts (a reader of any other index would be a real pre-issuance leak). Dan reading the nine files
+    - [ ] salt answer: write the statement that the public transcript before the first sign on a message is independent of that message's start (the retry term needs it; no note states it)
+    - [ ] public-key root: add the row for the about 2.32 bits the key carries about the top pair (already accounted in the root rate by the factor 5)
+    - [ ] header word 0: "site" means the low 40 bits; the decoder masks before computing the site; disjointness for any mask bits; the hidden-input flag compares the full 129-bit node
+    - [ ] theorem: a parent query differs from the public-key merge query (from two existing facts; unwritten)
+    - [ ] the `leaf < 4096` and `nonce < 128` hypotheses of the machine theorems discharged (nobody found doing so)
 
 ### 2.3 Hypertree failure laws for the 2,753 trees
 
