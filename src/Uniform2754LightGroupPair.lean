@@ -52,9 +52,11 @@ theorem pair_eq (q : ℕ) (d : Fin 4) (b : ℕ) (m : Mask) (r lim v D j a : ℕ)
     (indexLimit_eq v lim hv).trans (groupKey_eq _ _)
   by_cases h : r = 0
   · have shift : decide (r ≠ 0) = false := by simp [h]
-    simp only [if_pos h, shift, front, back, Bool.false_eq_true, if_false, key, integerGroup]
+    unfold front back
+    simp only [if_pos h, shift, Bool.false_eq_true, if_false, key, integerGroup]
   · have shift : decide (r ≠ 0) = true := decide_eq_true h
-    simp only [if_neg h, shift, front, back, if_true, key, integerGroupG, groupInitial, peak_sup]
+    unfold front back
+    simp only [if_neg h, shift, eq_self, if_true, key, integerGroupG, groupInitial, peak_sup]
 
 #print axioms pair_eq
 end FeeArrays
