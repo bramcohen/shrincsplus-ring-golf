@@ -22,7 +22,7 @@ moves a cell.
 | part | approach | estimate of truth | math | Lean |
 |---|---|---|---|---|
 | **Overall route** | our chain bounds the leader's max-form quantity with its own heavy/light discount (`MomentPrice.fee`), not by plain first moment; reuse of their bound limited by the range of Q and by what `Screen` asks (item 0) | size model of 9 Dec: 2,753 first moment, 2,745 centred second moment | second moment: `m₂ ≤ μ² + w_max·μ` argued on paper (W2); mean: tables only | none |
-| **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`Uniform2753Frozen.md`) | integer check passes for the earlier variant; frozen-FTS scripts not rerun | conditional chain in `Uniform2753*`, hypotheses not listed here yet | only a 2,755 candidate exists |
+| **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`Uniform2753Frozen.md`); **open: no start-count condition on admissible words, which the release bound needs** | integer check passes for the earlier variant; frozen-FTS scripts not rerun | conditional chain in `Uniform2753*`, hypotheses not listed here yet | only a 2,755 candidate exists |
 | P1 `three` | first moment, grid of rows | replay agrees, 1,870.231 | written (w2-three), two inputs open | branch, not on main |
 | P2 `complete` | first moment, 25 rows | none identified | conditional | conditional on main; row 0 written |
 | P3 `incomplete` | first moment, cell checks | replay agrees, 508.13 | written | conditional on main; catalogue generated |
@@ -398,6 +398,21 @@ placement and release, first discrepancy, accepting verifier descent, and the si
 release dependence. Treat the combination as paper only. For 2,753: the plant argument
 relies on chain step ≤ 52, so the width-54 step fields and the cut must be rechecked,
 not copied.
+
+**Open design question for 2,753 (W2, 23 December; the two source facts verified by the
+lead).** The per-query argument uses a release bound of at most `2g` evaluations per
+coefficient packet. On main that is supported by the signer's word rule:
+`skipOK_iff` (`Alias29ColumnFamilyBounds.lean:13`) includes `v.count (htW l − 1) ≤ 2`,
+at most two largest digits per word. In the 2,753 fold (private
+`Uniform2753Fold.lean:47-50`) a word is admissible when `Valid ∧ Covers`: widths and sum,
+and the pair schedule. There is no start-count condition, and none in any
+`Uniform2753*` file on main. So the `2g` argument cannot be imported for 2,753 unless a
+separate bound on the number of field starts follows from `Valid ∧ Covers`, or the
+2,753 design adds the condition or changes how field starts are generated. Unresolved.
+Also from W2: `Alt131.w` is already 54/43, so the maximum width does not grow at 2,753;
+what needs rechecking is step indexing and the new cut and tier schedule. A
+simplification is available for the masks: keep raw coefficient packets, so the next
+atom has chance at most `(1+δ)/((1−δ)P)`, `δ = 2^-127`, still within the table.
 
 Item 4, parameter check (run 23 December, `uniform2753_check.py uniform2753_input.json`):
 the integer product has positive spare bits for the listed moduli (for example 0.0072 at
