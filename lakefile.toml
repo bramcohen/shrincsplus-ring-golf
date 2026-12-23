@@ -14251,6 +14251,7 @@ globs = [
   "Uniform2754QueryNodeAt",
   "Uniform2754QueryNodeBounds",
   "Uniform2754QuerySite",
+  "Uniform2754QueryTipChecked",
   "Uniform2754QueryTipMatch",
   "Uniform2754RaisedLedger",
   "Uniform2754Recover",
