@@ -5,7 +5,7 @@ import StepsVerificationPaths
 actual final state and the exact charge `⟨k, cyc, 0, 0⟩` are retained. -/
 
 namespace ShrincsGolfCandidate.S2795.Machine.Base
-open ShrincsGolf ShrincsGolf.Riscv
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 
 theorem SimRun.of_steps_sound {image : Image} {s t : MachineState} {k cyc : Nat}
     (h : ShrincsGolfCandidate.M167_2832.Machine.Rv.Steps image s k cyc t) :
