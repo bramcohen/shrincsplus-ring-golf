@@ -18,7 +18,6 @@ theorem split_compressions_unfinished (image : Image) (hash : Hash) (a : Nat) (s
           (evalWithAnswerFn hash (Riscv.execute image a s)).state)).compressions := by
   rw [evaluated_execute_split image hash a s b]
   simp only [resume, hu, if_true, Execution.charge_compressions]
-  omega
 
 theorem split_compressions_terminal (image : Image) (hash : Hash) (a : Nat) (s : MachineState)
     (b : Nat) (hu : (evalWithAnswerFn hash (Riscv.execute image a s)).exit ≠ .unfinished) :
@@ -34,7 +33,6 @@ theorem split_cycles_unfinished (image : Image) (hash : Hash) (a : Nat) (s : Mac
           (evalWithAnswerFn hash (Riscv.execute image a s)).state)).cycles := by
   rw [evaluated_execute_split image hash a s b]
   simp only [resume, hu, if_true, Execution.charge_cycles]
-  omega
 
 theorem split_cycles_terminal (image : Image) (hash : Hash) (a : Nat) (s : MachineState)
     (b : Nat) (hu : (evalWithAnswerFn hash (Riscv.execute image a s)).exit ≠ .unfinished) :
