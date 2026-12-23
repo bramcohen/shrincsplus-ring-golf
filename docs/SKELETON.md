@@ -99,6 +99,24 @@ Fields of `Screen` (`Alias29ColumnScreen.lean:18`), with what `bramcohen/amine` 
 
 The right-hand column is the reader's inference from the types, not a proved statement.
 
+Amine's finer split of the same fields (23 December, from names and definitions, nothing
+compiled). U = upper-tree shape, F = few-time signature or message hash, G = neither:
+
+| field | U | F | G |
+|---|---|---|---|
+| `D`, `includes` | `siteBook`, `book` | message queries `msg r m`, secret-address queries `secretAt sk m` | |
+| `setup` | all (`Tree.plan`) | | |
+| `keys`, `lower`, `prior` | the draw (`policyAt` on a cell) | | the proofs of `prior` and `extPrior` |
+| `other`, `pos`, `bound` | `leafRate`, `rootRate` inside `otherExtras` | | the statement; the `Q/2^256`, `Q/2^330` terms |
+| `f`, `laws`, `u` | undecided: four failure sets over layers ≤ 3, namespace `Fts`, using `FieldTree` and `ringQ` | undecided | |
+| `traces` | masks (undecided) | `Stopped.Comparison`, the signing game | |
+| `rest` | `residualBudget`, a tier constant | | |
+| `small` | | `lossCap`, the player-path term | |
+| `hn`, the range of `Q` | | | all |
+
+No field is few-time-signature only. Redone for different upper trees: `includes`
+(`siteBook`, `book`), `setup`, `keys`, the Stage numbers and `residualBudget`.
+
 Upper-tree material that exists on `main` but is in the import closure of none of
 `Ledger.security`, `Ledger.screened`, `Ledger.direct`: `Alias29Sr*` and `Alias29Tree*`
 (25 files, the nested search model), `Uniform2754Calls*` (28 files, call and work moments
