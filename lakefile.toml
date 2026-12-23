@@ -2332,6 +2332,7 @@ globs = [
   "RootSmallScale",
   "RoundedFlow",
   "Routes",
+  "RunPreservesCost",
   "Runner",
   "Schedule",
   "Scheduled",
