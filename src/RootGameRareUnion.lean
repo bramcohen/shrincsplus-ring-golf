@@ -1,6 +1,6 @@
 import RootGamePositions
 namespace Short2755.Primary.RootGame
-open Finset
+open Windows Coverage Credit RateAudit Finset
 noncomputable section
 open scoped Classical
 
