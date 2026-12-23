@@ -2468,6 +2468,7 @@ globs = [
   "SignInitialScratch",
   "SignInitialValid",
   "SignInitialZero",
+  "SignPartialStrict",
   "SignRunOutput",
   "SignRunResult",
   "SignSharedLinks",
