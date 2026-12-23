@@ -17,7 +17,7 @@ open Alias29.Images
 def siteClass (W : Nat) : Nat := if W / 2 ^ 31 % 2 = 1 then 16 else W / 256 % 16
 
 /-- UNTESTED. The merge call has class 16. -/
-theorem siteClass_merge (p : Node × Node) : siteClass (querySite (Pk.merge p)) = 16 := by
+theorem siteClass_merge (p : Startup.Node × Startup.Node) : siteClass (querySite (Pk.merge p)) = 16 := by
   unfold siteClass querySite
   rw [pkMerge_word0]
   decide
