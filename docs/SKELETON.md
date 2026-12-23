@@ -711,6 +711,24 @@ Counts: 30 lemmas; 5 proved in Lean, 18 written in earlier notes, 6 new today, 1
 there (the largest-digit count). Lemma 28 is optional: the direct raw route (lemma 30)
 needs no reverse transfer, which removes the three new fibre statements Amine listed.
 
+Second read of lemmas 20 and 24 (Amine, 23 December, reading only). Both hold as written
+given their dependencies. Lemma 20: clipping after averaging is the safe order
+(`min(1, E Z) ≥ E min(1, Z)`), and its content is bookkeeping; the obligations sit in
+lemmas 14 and 16–19. Lemma 24: the quantifiers are right and no interchange is hidden;
+averaging over `C₀` with the row fixed is linear, and the existing proofs already use one
+row chosen from `q` alone (`Alias29ColumnLong.lean:38`, `Alias29ColumnShort.lean:55`). It
+confirms why the per-key `Charged` cannot follow: there the infimum is inside. Four
+points to confirm with W2:
+
+- (a) the chain's `chance` has no retry term and lemma 27 gives `tier·t + 2^-160`, where
+  the Lean bill adds `extraRetry` and `2^-348`; the retry loss must be paid somewhere;
+- (b) lemma 26 needs the law of `C₀` given `U` as a finite law with rational weights;
+  not checked that this covers player coins and answer tables;
+- (c) lemma 22 needs equality of screened answer laws for the typed game, which is where
+  the physical obligations enter;
+- (d) lemma 29's `E[chance] ≤ 2q·2^-127` is looser than needed, harmless;
+  `D₀·biasFactor < 1 + 2^-42` holds by his hand estimate.
+
 #### Where the upper trees are (reader's trace, 23 December; statements read, nothing built)
 
 - **The leader's 17 vendored modules contain no hypertree theorem.** They bound an abstract
