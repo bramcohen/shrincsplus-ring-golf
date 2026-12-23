@@ -1977,6 +1977,7 @@ globs = [
   "HistoryBill",
   "HonestKeygenCharge",
   "HonestSignCharge",
+  "HonestSuccessExec",
   "HonestSuccessIff",
   "HonestVerifyCap",
   "HonestVerifyCharge",
