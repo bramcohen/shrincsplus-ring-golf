@@ -23,7 +23,8 @@ theorem state_offset (r : State q s n k i u) : i.toNat + n = (u.getReg .x19).toN
 theorem state_succ (r : State q s n k i u) (hn : 0 < n) (hT : (u.getReg .x19).toNat ≤ 2^26) :
     (i+1).toNat = i.toNat + 1 := by
   have h := state_offset r
-  rw [BitVec.toNat_add, show (1#64).toNat = 1 from rfl]
+  have h1 : (1 : Word).toNat = 1 := rfl
+  rw [BitVec.toNat_add, h1]
   exact Nat.mod_eq_of_lt (by omega)
 
 #print axioms state_offset
