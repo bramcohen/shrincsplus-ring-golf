@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 17 of 171 leaf items checked; 52 more partly there.** Update this line whenever a box
+**Count, 22 December: 18 of 171 leaf items checked; 52 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -182,7 +182,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [ ] signer scan length `T = 2^25` used consistently
     - [x] retry certificate survives at `2^25` (`R^(2^25) = 2^-403.4`; bound `≤ 2^-389` unchanged)
     - [~] every other `T`-specific inequality checked at `2^25` (W2 audit by script: 66 review targets, live scalar checks pass; three legacy fuel tests stay at `2^26`, no consumers; not yet rerun by the lead)
-    - [ ] `RetryBudget` proof route repaired for `2^25` (restate the helper with a threshold at or below 131,072, or factor as 262,144 × 128; one file)
+    - [x] `RetryBudget` proof route repaired for `2^25`: `perRequest25` in `RetryBudget25` (Amine), on `main` at `17b9b0cfa`, 23 Dec; sound build, 149 modules, 0 failures
     - [ ] the ~70 modules and the sign image changed
 - [ ] 2.2.5 Group 3: the comparison of observed wins with kept wins
   Route adopted 22 Dec (W2, `Uniform2753R1Checklist.md` `49e0838a3`): a sampled comparison
