@@ -808,6 +808,39 @@ first-touch term `q·ε` and `extraRetry` is unused; the finite law is
 `Counter92.represented` on the joint `(U, C₀)` restricted to `U = u` and renormalised;
 the screened answer laws come from private `Alias29ColumnTiers:32-39`.
 
+#### The join: one security theorem for 2,753 (proposed statement)
+
+W2, 23 December: `Uniform2753ReductionJoin.md`, private `bramcohen/w2-reduction`
+`4577e9398`. A proposed statement, no compilation claim. Recommendation: build on the
+reduction chain's final lemma (R30), not on either upper-chain endpoint, because those
+need receipts at a particular installed trial that the averaged argument does not
+produce. The upper chain's outer machine-certificate step is reused once this theorem
+supplies `IdealSecure`. Conclusion: `Pr(W) ≤ 2^-132 + q·2^-127 ≤ Q·2^-127`. Six inputs
+(R = reduction chain, U = upper chain):
+
+| # | input | supplied by | open |
+|---|---|---|---|
+| 1 | keygen floor: every keygen costs ≥ 3 | `Flight.keyFloor` given `s.key = Crown.keygen` | that equality for the delivered scheme |
+| 2 | prices: the public `Alias29ExternalLedger` ledger (pool ≤ 22,400, high ≤ 3,200, mean ≤ 40,000/10^6, shares, local coverage) | consumed by R25–26 | **all of it for 2,753.** U22's private `Screened` prices have a different interface; smaller caps alone do not imply the ledger laws |
+| 3 | experiment and top: finite eager realization, release variable with `Pr(¬H) ≤ 2^-132` | R1–5, U16–19 | domain, physical top replay, placement; public aliases generalised to 2,753 sizes |
+| 4 | masks: the seven joint bounds under the unconditional law | U1–15 | physical owner, placement, early lists, failure identification (R7–8) |
+| 5 | physical comparison: `Pr(W ∩ H) ≤ E h + q·ε + e` | R7–20 propose it; U20–21 partial byte binding | release control, signer dependence, first discrepancy, verifier descent, charging every exception |
+| 6 | fixed-row domination: `h(U) ≤ E_ν J(…)`, row chosen before averaging | R21–24 | concrete compiler, terminal replay, typed transition laws, the R23 induction |
+
+Not needed: the per-key `Charged`, the rectangle reversal (R28), a second retry debit.
+The submission certificate additionally needs `Runs` and the machine resource bounds.
+
+**New finding from the join: the price interface.** The 2,753 price work (U22) is stated
+against a private `Screened` interface, while the reduction consumes the public ledger.
+Nothing connects them yet. This sits between the two halves of the proof.
+
+Second read of lemmas 17 and 23 (Amine, same day, reading only): both check out. `b₂`
+and `b₃` are exactly `leafRate` and `rootRate` of `Alias29ColumnStage`; the total is about
+12.95 against the claimed 16. The induction of lemma 23 closes as stated and the initial
+value equals `Stopped.cost x q`. One small lemma is missing from Lean for the grouped
+step: for `s = 1 − x + f`, `s^k − (1−c)^k ≤ k·f`. Four of thirty lemmas now second-read
+(17, 20, 23, 24).
+
 #### Where the upper trees are (reader's trace, 23 December; statements read, nothing built)
 
 - **The leader's 17 vendored modules contain no hypertree theorem.** They bound an abstract
