@@ -1911,6 +1911,7 @@ globs = [
   "ExtensionSplit",
   "Extensions",
   "FaceWide",
+  "FailVerificationPaths",
   "Fiber",
   "Field2755",
   "FineChoice",
