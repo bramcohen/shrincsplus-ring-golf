@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 31 of 228 leaf items checked; 70 more partly there.**
+**Count, 23 December: 32 of 230 leaf items checked; 70 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -319,6 +319,8 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
       - [ ] the preview buffer holds only final tip projections, never the triple or a double's first answer
     - [ ] lower-ring `takeLast` (new row, found by Dan): a chain word is copied to a slot when its serial equals `want` or `guard`. In signing this is the release mechanism; prove the two targets depend on the ticket digits alone and the copy reaches only the primitive sends. In key generation (targets 0 and 1 at row 45) the selection is untraced
       - [~] which targets occur (Dan, 23 Dec): the bank model copies nothing out (its serials are never 0 or 1); on the machine side exactly one cell per row is copied as sibling and one row-45 cell as guard. Open: no statement found about who later reads those slots; timing for the logical plan not determined; two plan constructions and the opening instance not read
+      - [x] who reads the copied cells (Dan, fourth round): the 46 sibling cells are the first 46 chain fields of the signature and the row-45 guard cell is its guard field, so they are released outputs named by location and ticket alone; the one opening instance uses the bases only as quarter operands
+      - [ ] the same lower-row files are reused unchanged by the 2,753 service (Dan read the 2,754 image's files); the site-0 leftovers of the message-independent rows are never rendered
     - [ ] salt answer: write the statement that the public transcript before the first sign on a message is independent of that message's start (the retry term needs it; no note states it)
     - [ ] public-key root: add the row for the about 2.32 bits the key carries about the top pair (already accounted in the root rate by the factor 5)
     - [ ] header word 0: "site" means the low 40 bits; the decoder masks before computing the site; disjointness for any mask bits; the hidden-input flag compares the full 129-bit node
