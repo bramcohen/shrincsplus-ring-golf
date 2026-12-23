@@ -531,6 +531,18 @@ endpoint +170.71; late already on its coarser route. **For none of them is a red
 in proof size or check time established**: grouping the ceilings does not by itself
 discharge any cell proof, and the modules that would disappear are not identified.
 
+`late` on main, by reading (Amine): the proof is built to establish 1,198,008,721 ticks
+against the cap 1,199,570,944, which is exactly `1144·2^20`, a booked round number
+(history: 852 μG, then 1,144 on 21 December when the direct and incomplete targets were
+corrected from 709,744,959 and 94,032,139 to 723,609,753 and 384,789,314). On main the
+three pieces are conditional: `weightedDirect` on per-load premises its own comment
+calls "upper-bound targets, not evidence for the recurrence"; the incomplete piece by
+four modules each on its own premise; none discharged on main, and the closing theorems
+have no users. Two generated modules they import (`…DpSharedRows`, `…DpDirectFees`) are
+not in `src/` on main though listed in the lakefile (generated, checked by sha256; the
+known local-staging arrangement). Whether the late assembly branch discharges the
+premises is what the `lateclose` build lane is for.
+
 What the 312.6 μG spent on `late` bought: the weighted route shares checked rate
 matrices across the direct census, projected rows and incomplete series, in place of 66
 row-price comparisons plus a pooled residual bound on the legacy route. Net size
