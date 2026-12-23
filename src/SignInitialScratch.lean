@@ -13,7 +13,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 
 theorem initialState_sign_blank (submission : Submission)
-    (input : Input submission.sizes .sign)
+    (input : ShrincsGolf.Input submission.sizes .sign)
     (hk : submission.layout.secretKey = 0) (hm : submission.layout.message = 48)
     (hdb : 423680 ≤ Riscv.dataBase (submission.image .sign))
     (hdata : Riscv.dataBase (submission.image .sign) +
@@ -23,7 +23,7 @@ theorem initialState_sign_blank (submission : Submission)
   exact initialState_sign_getMem_zero submission input a hk hm (by omega) (by omega) hdata
 
 theorem initialState_sign_clear (submission : Submission)
-    (input : Input submission.sizes .sign)
+    (input : ShrincsGolf.Input submission.sizes .sign)
     (hk : submission.layout.secretKey = 0) (hm : submission.layout.message = 48)
     (hdb : 423680 ≤ Riscv.dataBase (submission.image .sign))
     (hdata : Riscv.dataBase (submission.image .sign) +
