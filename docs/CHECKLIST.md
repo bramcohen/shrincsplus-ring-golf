@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 51 of 269 leaf items checked; 80 more partly there.**
+**Count, 23 December: 53 of 272 leaf items checked; 78 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -284,7 +284,12 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [~] one service specification with every interface change listed and checked for conflicts (written; review in progress)
   - [x] single budget, arithmetic rechecked exactly by an independent reader: fixed losses 2·2^-132, staged terms 17q·2^-256, retry q·2^-272, residual target 3q·2^-272, closing at Q·u − 62·2^-132 conditional on the premises
   - [~] A1 full physical factorization at every prefix, as one argument (on paper, unread)
+    - [x] citation check of the A1 note (Dan, 23 Dec, same file): almost no Lean behind it; the names that exist are `secretAt`, `recordTo`, `recordTip`, the six model functions, `evalTree`, `installLower`, `MatchSlots`
+    - [ ] A1, fourteen claims with nothing behind them (for the math owner), including: the stopped-trace rule; the placement rule; completeness of the table of uses of a hidden coordinate; the step from a fibre to the full solution set; the count P^(2g−t); and three readings of definition bodies (what `tipP` stores, what later functions inspect, what `installLower` reads) that have no theorem
   - [~] A2 payment cover for the changed execution, as one argument (on paper, unread; conditional on five named properties; no bound yet if one fails)
+    - [x] citation check of the A2 note (Dan, 23 Dec, `seam/A1_A2_CITATION_CHECK.md`; statements read, mathematics not judged): `fromMeans`, `charge`, the single flag, `clean`/`certify`, the mark lines and `by_digest` match
+    - [ ] A2, narrower or not located in Lean: `MatchSlots.loss` is a field of a hypothesis structure, not a theorem; `OpenOn` is a definition still to be shown; `Stopped.signal`, `Slots.direct`, `Slots.ordered` and the 17q atom envelope were not located on either tree
+    - [ ] A2, thirteen claims with nothing behind them (for the math owner), chiefly: the main inequality L ≤ D + H + J + I + E and its first-difference proof; exterior agreement by source cases (the supplier of `OutsideOK`); the seven means at 2^-256; `request_eq` by a new induction; the fee pairs; the reserve induction
   - [~] A3 one price certificate under the assembled hypotheses (on paper, unread; room 240.13 μG with deep at its archived figure)
     - [x] census below mass as mathematics: proved on `main` for every load and profile with the exact fold as the mass (read, not rebuilt); a five-line wiring theorem is absent
     - [x] marked dual measured on the 7 test rows and the top 150 (local Opus agent, `lead-build/deepterms/marked/`): 3.00 times the fold at K = 5, 2.46 at K = 8; no upper-bound violations; certificate 0.2 to 0.7 MB. Not tight enough in the pessimistic accounting
