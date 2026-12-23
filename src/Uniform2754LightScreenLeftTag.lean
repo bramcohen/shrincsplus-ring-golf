@@ -21,6 +21,7 @@ open scoped Classical ENNReal
 noncomputable section
 set_option maxHeartbeats 400000
 set_option maxRecDepth 7200
+attribute [local irreducible] siteBook book tr FieldTree.Sr.htShape Tree.topLeaves msg frame
 
 /-- UNTESTED. A plain query has low bits different from two. -/
 theorem qLow_ne_two_of_plain {q : Query} (h : Salted.saltFrame q = none) : qLow q ≠ 2 := by
@@ -29,7 +30,6 @@ theorem qLow_ne_two_of_plain {q : Query} (h : Salted.saltFrame q = none) : qLow 
   rw [if_pos e] at h
   cases h
 
-set_option maxRecDepth 50000 in
 /-- UNTESTED. Every pick of the physical placement is a plain query. -/
 theorem physical_pick_plain {D : Finset Query} (inc : siteBook ⊆ D) (v : Lower D) (t : D → Ans) (j : TopSites) :
     qLow (((physical inc v).pick t j).val) ≠ 2 :=
