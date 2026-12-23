@@ -771,6 +771,35 @@ stage. First concrete tests named by W2: that the intended service is compatible
 `LocalMatches` and `clear`, and that a per-key baseline with predictable slots can be
 constructed.
 
+**Rulings on the three mismatches (W2 proposals, adopted by the lead, 23 December).**
+1. *Top-selection miss:* relax the outer bridge only. `FinalOuter.pay_limit` already
+   bounds everything after the fixed losses by `(Q−2)·2^-127`, so the fixed-loss
+   allowance can be generalized from `2^-132` to anything up to `2·2^-127 = 64·2^-132`
+   in `horizon`, `mixed_horizon` and `underAverage`. Two distinct `2^-132` losses fit.
+   The miss is then proved on its actual law.
+2. *Signer fuel stays `2^25`.* Reverting to `2^26` adds 8.39 B projected cycles and puts
+   signing 1.20 B over the cap, so it is not available. The short `failAt` and `clear`
+   are substituted in four modules (`OuterOnce`, `OuterLift`, `PhysicalCancellation`,
+   `PhysicalExecution`); `FinalRetry.lower` at `2^25` gives the same `≤ 2^-272`; the game
+   horizon stays `2^26` with a shared-prefix alignment to prove.
+3. *Lemma 20:* keep `compare` pointwise after `keep`. For the reward, the cleaner route:
+   redefine `amount` on usable keys as the raw average of the kept award (so `rawLaw`
+   holds with `raw = 0` and `b = 0`), and move the one global statement
+   `E observedWin ≤ E amount + δ`, `δ ≤ q(17·2^-256 + 3·2^-272)`, to the top bridge
+   before the blend. **Then no receipt classification is required**, provided that
+   global statement is proved for the actual award. Preferred if it can be proved;
+   the receipts route is the fallback.
+
+**The 17 premises of `fundedRun21`, by supplier on main (Amine, reading only).** None
+has a hypothesis-free supplier. Five need none (three are arithmetic on free prices,
+two are parameters of the claim). The rest: `prior`, `matchKeys` (structural, not
+traced); `trees` (suppliers exist for specific `g` only; not checked that it is the
+theorem's `g`); `high`, the cost data and its certificate, and the three residual
+bounds (numeric, no supplier found; these are the price block being replaced);
+`receipts` (no concrete instance); `okRun` (not traced); `ideal` (no supplier found).
+`Receipts` in words: the win weight is split into a clean part plus per-slot charges,
+each a single or double guess of one answer, with the split holding at every run.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
