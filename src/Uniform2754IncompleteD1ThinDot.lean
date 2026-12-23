@@ -32,10 +32,10 @@ theorem thinDot (q : ℕ) (m : ℕ → ℕ) (f : ℕ → ℚ) :
   exact sum_congr rfl fun j _ => by ac_rfl
 
 theorem packedDot {w q n i : ℕ} (m : ℕ → ℕ → ℕ) (hi : i < n)
-    (h : ∀ i < n, fits w q (m i)) (cap : q.factorial < 2^w) (f : ℕ → ℚ) :
+    (h : ∀ i < n, _root_.Uniform2754.SideEval.Wide.Thinning.fits w q (m i)) (cap : q.factorial < 2^w) (f : ℕ → ℚ) :
     ∑ k ∈ range (q+1), (m i k : ℚ) * binomial k f =
       ∑ j ∈ range (q+1),
-        (digit w (q+j) (digit ((2*q+1)*w) i (rows w q n m * kernel w q)) : ℚ) /
+        (digit w (q+j) (digit ((2*q+1)*w) i (_root_.Uniform2754.SideEval.Wide.Thinning.rows w q n m * kernel w q)) : ℚ) /
           ((q.factorial : ℚ) * j.factorial) * f j := by
   rw [thinDot]
   apply sum_congr rfl

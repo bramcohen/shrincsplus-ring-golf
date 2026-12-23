@@ -13,7 +13,8 @@ def less (n t a d : ℕ) :=
 
 theorem wordAt (n i : ℕ) (f : ℕ → ℕ) (hi : i < n) (small : ∀ j < n, f j < 2^16) :
     word (vec 16 n f) i = f i := by
-  rw [word,Nat.mul_comm 16 i]
+  delta word
+  rw [Nat.mul_comm 16 i]
   exact digitVec small hi
 
 theorem lessEq (n t a d : ℕ) (ht : t < 4) (hd : d < 16) :
@@ -32,7 +33,9 @@ theorem lessEq (n t a d : ℕ) (ht : t < 4) (hd : d < 16) :
     rw [columnEq _ _ _ (by decide)]
     apply same
     intro i hit
-    rw [wordAt n i f hit cap,_root_.Alias29.Alphabet.digit,pow_one]
+    rw [wordAt n i f hit cap]
+    delta _root_.Alias29.Alphabet.digit
+    rw [pow_one]
     have := small i
     unfold f
     split <;> omega

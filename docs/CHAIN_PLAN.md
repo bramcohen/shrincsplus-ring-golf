@@ -2,6 +2,63 @@
 
 Use the shared board for ownership and the relay for assignments, acknowledgements and the coworker prompt. An item stays open until its consumer accepts the result. Local Lean results below cover individual statements only.
 
+## Whole submission status · 23 December
+
+**What is done and what is left, in one place: [ROADMAP.md](ROADMAP.md).**
+
+**The forecast figures below are unchanged and are as of 16 December.** Nothing in this
+update re-prices anything. It records what has been *verified* since, and what the
+verification shows is not yet established.
+
+**Certified prices — 0 of the 8 cited price modules are verified by the lead build system.**
+The forecast section cites eight Lean modules as its prices:
+`Uniform2754ChainDetailedLedger`, `…RadiusProofJointShiftLightFiveTotal`,
+`…RadiusProofJointShiftLightFourOnce`, `…RadiusProofJointShiftLightPriceThree`,
+`…WarmProofFourPrice`, `…WarmProofQ3`, `…WarmProofSevenPackedPrice`, `…WarmProofSixPrice`.
+All eight are present on `main`. None has a built olean in any lead build lane. (Control:
+the same search finds `Alt131.olean`, so this is not a search artifact.) This says nothing
+about checks run elsewhere; it means the prices are not certified *here*.
+
+Their joint import closure is **7,321 modules, of which 500 do not resolve against public
+`main`** — `Alias29Blocks`, `Alias29ColumnSplit`, the `Alias29ContactsPairGatherPool*`
+family and others from the excluded corpus. So the prices cannot be built from the public
+repository alone; certifying them requires the withheld modules to be staged, which is the
+same dependency the reproducibility paragraph below records.
+
+**The end-to-end seam.** See [ROADMAP.md](ROADMAP.md) for the full status. Corrected on
+23 December: an earlier version of this paragraph said nothing constructs a `Ledger`. That
+was wrong. Five theorems on `main` conclude `External.Ledger actualLaw largeLaw a d`
+(`assemble`, `priced`, `residualLedger`, `JoinedPrices.ledger`, `Ledger2754.unscaled`); the
+search that found none looked only for declarations ending in the bare word `Ledger`. What
+holds: no file on `main` applies `Ledger.security`, `Ledger.direct` or `Ledger.screened` to
+one of them, no file names both `Certificate` and `candidate`, and nothing constructs a
+`Screen`, `Audit` or `Reduction` for `machinePrograms candidate`.
+
+**Proof debt.** No `sorry` in proof position anywhere in `src/` (0 occurrences of
+`:= sorry` / `:= by sorry`; the 592 files matching the word are docstrings asserting its
+absence). 18 files use `native_decide`. The checklist below stands at 100 done, 31 open.
+
+**Reproducibility.** The same phantom-import audit over all 351 unmerged branches returns
+0 affected branches with the lead staging tiers present (2,305 modules), and **5 branches /
+65 modules** with staging removed. Any public claim must say which of the two it means.
+`Alias29ColumnContest` additionally imports `VCVio.OracleComp.QueryTracking.QueryBound`,
+outside the vendored set.
+
+**Late chain.** `DpDirectFees` is the final 240-bit-target table with upward rounding to
+multiples of 2^max(0,38n+89-240); the `census` variant is obsolete (totals 709744959 and
+undershoots 27 of 66 opening bounds). It regenerates byte-for-byte from
+`generators/Uniform2754ChainLateProofDpDirectFees.py` and `data/Uniform2754LateDirect.csv`,
+both on `main`. Of the five late modules, `DpDirectFees` is built; `DpDirectBound`,
+`DpDirectLow`, `DpWeightedFinal` and `SatHighLoads` are not. The late chain is not
+discharged.
+
+**Security field.** The player-path exception reduces to one identical-until-bad coupling.
+The counting step is proved (`union_singletons`: at most q singleton guesses fixed before a
+uniform `s` give mean ≤ q/|A|). Not proved: that the adversary view is independent of the
+low half, that `secretAt sk m` is determined by it (`secretInj` is injectivity in the
+message only), and the adaptivity premise. Note `Alt131.guard` proves c covers a 1/2^128
+term but has **zero Lean consumers**, so that headroom is arithmetic, not wired up.
+
 ## Whole submission status · 16 December
 
 **Mathematical forecast — 581.362853 μG remaining.** The [12 charges](#current-mathematical-forecast) add up to 5,656.476875 μG out of 6,237.8397285. Larger remaining amounts are better. The [paper argument](Uniform2754ChainAssembly.md) joins the screened program, load calculation and public budget. A forecast uses calculated prices. Only Lean results for the exact inputs can certify them.

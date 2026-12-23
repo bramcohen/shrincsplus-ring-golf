@@ -6,9 +6,20 @@ inlined in the `.lean` sources, so these files are only needed to regenerate or 
 
 ## Weighted projection receipts
 
-Run `python3 -B generators/Uniform2754ChainLateProofDpSharedRows.py SharedPrices.txt OUTPUT`
-alongside the shared late weighted plans. Use an external output directory.
-The optional `--pilot` selects date 32 and width 64 for both generators.
+From the repository root, set `T` to an absolute scratch directory outside
+the source tree. Generate the inputs as described under [Reproducing the
+weighted late inputs](#reproducing-the-weighted-late-inputs), then check the
+24 tariff modules and their aggregate against the output manifest.
+
+```sh
+manifest="$PWD/data/Uniform2754ChainLateProofDpSharedRows.sha256"
+timeout 60 python3 -B generators/Uniform2754LateWeightedShare.py "$T/LatePlans.txt" "$T/lean"
+timeout 30 python3 -B generators/Uniform2754ChainLateProofDpSharedRows.py "$T/SharedPrices.txt" "$T/lean"
+(cd "$T/lean" && shasum -a 256 -c "$manifest")
+```
+
+For a pilot, add `--pilot` to both commands to select date 32 and width 64.
+The manifest covers the full run only.
 
 The price file has 447 whitespace-separated records of eleven decimal
 integers. Each gives the date, width index, load, plan load, three factor

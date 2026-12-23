@@ -25,9 +25,10 @@ theorem field (a i t : ℕ) (ht : t < 4) :
       _root_.Alias29.Alphabet.digit (_root_.Alias29.Alphabet.word a i) t := by
   have e : 65536 = (16:ℕ)^t * 16^(4-t) := by rw [←pow_add,Nat.add_sub_of_le ht.le]; decide
   have d : (16:ℕ) ∣ 16^(4-t) := dvd_pow_self _ (by omega)
+  delta _root_.Alias29.Alphabet.digit _root_.Alias29.Alphabet.word
   rw [digit,Nat.mod_mod_of_dvd _ (by decide : (2:ℕ)^4 ∣ 2^16),
     Nat.shiftRight_eq_div_pow,Nat.div_div_eq_div_mul,Nat.mul_comm (2^(4*t)),
-    _root_.Alias29.Alphabet.digit,_root_.Alias29.Alphabet.word,e,
+    e,
     Nat.mod_mul_right_div_self,Nat.mod_mod_of_dvd _ d,Nat.div_div_eq_div_mul,
     Nat.mul_comm 16 i,pow_mul (2:ℕ) 4 t]
   rfl

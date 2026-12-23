@@ -41,7 +41,7 @@ def hit (d i y : ℤ) : Option Spot :=
 
 theorem hitIff {d l y i : ℤ} (pos : 0 ≤ l) (lo : l ≤ i) (hi : i < y+d) (z : Spot) :
     I.hit d i y = some z ↔ z ∈ moves g b d l y ∧ (arcs g b).left z = i+1 := by
-  simp only [hit,moves,mem_filter]
+  simp only [hit,sweepMoves,mem_filter]
   split
   · rename_i reach
     have pickEq : (I.pick (i+1)).filter (fun x => decide (y < (arcs g b).right x)) = some z ↔

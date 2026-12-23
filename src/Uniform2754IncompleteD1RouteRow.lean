@@ -8,7 +8,7 @@ set_option maxHeartbeats 3000000
 namespace Prefix
 namespace LoadFamily
 
-open _root_.Uniform2754.SideEval.Wide (digit guard)
+open _root_.Uniform2754.SideEval.Wide (digit)
 open _root_.Uniform2754.D1.Fresh (Scatter)
 set_option Elab.async false
 
@@ -33,7 +33,7 @@ theorem openModeSum {r : Row} {t : ℕ} (op : closing r t = false)
     (p : Price) (f : State → ℚ) (s : State) (a h j : ℕ)
     (ha : a ≤ activeLimit (t%4)) (le : a ≤ s.center) (keep : h ≤ a)
     (all : ∀ v ∈ uniformMoves r t s (j+h), v.weight ≠ 0 → v.check = .old → h = a)
-    {w x b : ℕ} (pad : 12+b ≤ w) (src : guard w (maskDict (t%4) a).length b x = true) :
+    {w x b : ℕ} (pad : 12+b ≤ w) (src : _root_.Uniform2754.SideEval.Wide.guard w (maskDict (t%4) a).length b x = true) :
     let ms := maskDict (t%4) a
     (∑ l ∈ range ms.length, (digit w l x : ℚ) * maskModes p r t f s (ms.getD l {}) h j) =
       ((uniformMoves r t s (j+h)).map fun v =>

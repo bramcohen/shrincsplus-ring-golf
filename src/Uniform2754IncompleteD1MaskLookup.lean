@@ -9,7 +9,7 @@ set_option maxHeartbeats 3000000
 namespace Prefix
 namespace LoadFamily
 
-open _root_.Uniform2754.SideEval.Wide (digit guard)
+open _root_.Uniform2754.SideEval.Wide (digit)
 open _root_.Uniform2754.D1.Fresh (Scatter)
 set_option Elab.async false
 
@@ -29,7 +29,7 @@ variable {n : ℕ} {routes : ℕ → List Marks} (table : MaskLookup n routes)
 
 def applyRow (w x : ℕ) := Scatter.packed w n table.count table.selectors x
 
-theorem payment {w x b : ℕ} (hw : 0 < w) (hb : b ≤ w) (src : guard w n b x = true)
+theorem payment {w x b : ℕ} (hw : 0 < w) (hb : b ≤ w) (src : _root_.Uniform2754.SideEval.Wide.guard w n b x = true)
     (cap : Scatter.weightSum table.count table.selectors * 2^b < 2^w)
     (cost : Marks → ℚ) (pay : ℕ → ℚ)
     (lookup : ∀ j < n, digit w j x ≠ 0 → ∀ m ∈ routes j, cost m = pay (table.index m)) :

@@ -1,4 +1,5 @@
 import Uniform2754LatePrefixFold
+import Uniform2754LatePrefixSlots
 import Mathlib.Data.Nat.Basic
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

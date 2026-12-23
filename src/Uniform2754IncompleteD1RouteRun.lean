@@ -8,7 +8,7 @@ set_option maxHeartbeats 3000000
 namespace Prefix
 namespace LoadFamily
 
-open _root_.Uniform2754.SideEval.Wide (digit guard)
+open _root_.Uniform2754.SideEval.Wide (digit)
 open _root_.Uniform2754.D1.Fresh (Scatter)
 set_option Elab.async false
 
@@ -22,7 +22,7 @@ theorem applyOpen {r : Row} {t : ℕ} (op : closing r t = false)
     (phase : a.phase = t%4) (bucket : a.bucket = routeBucket s.center v.check)
     (keep : a.keep = h) (check : a.check = routeCheck s.center v.check)
     (ok : a.valid = true) {w x b : ℕ} (hw : 0 < w) (hb : b ≤ w)
-    (src : guard w a.source.length b x = true)
+    (src : _root_.Uniform2754.SideEval.Wide.guard w a.source.length b x = true)
     (cap : Scatter.weightSum a.shifts.length a.selector * 2^b < 2^w) :
     (∑ i ∈ range a.source.length, (digit w i x : ℚ) *
       routedPay p r t f s h v (a.source.getD i {})) =
