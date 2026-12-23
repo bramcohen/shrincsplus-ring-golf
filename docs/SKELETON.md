@@ -31,6 +31,31 @@ shortened to `2^25`; one accepted index range narrowed. On paper only.
 | Reduction (the game argument) | done | n/a | one conditional theorem, five premise groups (`docs/SECURITY_LEAF.md`); open: verifier descent, one probability bound | top theorem and most machinery on main; three unproved inputs; one interface repair building |
 | Certificate (eight fields) | done | n/a | n/a | only `security` has work; five fields not started |
 
+**Progress ladder.** The μG room is margin, not progress; it moves both ways. Progress
+is rungs climbed on this fixed list. Rungs: 1 math complete; 2 Lean written; 3 compiles
+in a sound build on a branch; 4 on `main` with no open hypotheses. For the present
+few-time signature, which the 2,753 design keeps.
+
+| item | rung, 22 Dec | what the next rung needs |
+|---|---|---|
+| price: `late` | 2, build for 3 running | the late lane to finish with the generated high-load modules |
+| price: `retained` | 2, build for 3 running | lane to finish; then +7.3 μG on main's warm target |
+| price: `three` | 2, build for 3 running | lane to finish; grid cap and excess proof |
+| price: `complete` | 2 (conditional on main) | the 25 paid inputs, or a band lemma replacing them |
+| price: `incomplete` | 1 to 2 (conditional on main) | cell-check witnesses for loads 4 to 19, not written |
+| price: `deep` | 1 to 2 | regenerated endpoint table; three short terms have no numbers |
+| reduction | below 1: one conditional theorem, hard steps open | verifier descent; the discarded-win bound |
+
+Total: **0 of 7 at rung 4; 0 of 7 at rung 3; 3 builds in progress for rung 3.** Of the
+other seven certificate fields, 1 is proved and 5 have no statement. Everything
+specific to 2,753 (hypertree port, images) is at rung 1 or below.
+
+| date | at rung 4 | at rung 3 | note |
+|---|---|---|---|
+| 17 Dec | 0 | 0 | public `main` starts |
+| 21 Dec | 0 | 0 | conditional forms of complete, incomplete, late land on `main` |
+| 22 Dec | 0 | 0 | three branch builds running; reduction reduced to one theorem with five premise groups |
+
 **Room.** About 248 μG between what the six prices are booked at and the cap (339 with
 the narrowed index range). Nothing spent yet.
 
