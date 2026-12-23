@@ -12,14 +12,14 @@ open scoped ENNReal Classical
 noncomputable section
 
 /-- UNTESTED. The repeat stage makes only unframed queries. -/
-theorem repeats_unframed (h : Hash) (p : Node × Node) (a : BitVec 256) :
+theorem repeats_unframed (h : Hash) (p : Startup.Node × Startup.Node) (a : BitVec 256) :
     PathIn h (fun q => frame q = none) (Pk.repeats p a) := by
   unfold Pk.repeats
   exact pathIn_bind h _ _ _ ⟨repeatQ_unframed 0 a,trivial⟩
     (pathIn_bind h _ _ _ ⟨repeatQ_unframed 1 _,trivial⟩ (pathIn_pure h _ _))
 
 /-- UNTESTED. The root stage of the key generation makes only unframed queries. -/
-theorem rootStage_unframed (h : Hash) (p : Node × Node) :
+theorem rootStage_unframed (h : Hash) (p : Startup.Node × Startup.Node) :
     PathIn h (fun q => frame q = none) (Pk.root p) := by
   unfold Pk.root
   exact pathIn_bind h _ _ _ ⟨merge_unframed p,trivial⟩ (repeats_unframed h p _)
@@ -29,7 +29,8 @@ theorem kgPlan_unframed (h : Hash) (tree : OracleComp HashSpec Pk.Top)
     (ht : PathIn h (fun q => frame q = none) tree) :
     PathIn h (fun q => frame q = none) (Pk.kgPlan tree) := by
   unfold Pk.kgPlan
-  exact pathIn_bind h _ _ _ ht (rootStage_unframed h _)
+  exact pathIn_bind h _ _ _ ht
+    (rootStage_unframed h ((evalWithAnswerFn h tree).getD (0, 0)))
 
 #print axioms rootStage_unframed
 #print axioms kgPlan_unframed
