@@ -48,14 +48,15 @@ theorem loop_unframed (h : Hash) (d : Routines)
     exact pathIn_bind h _ _ _ (prepare_unframed h d hc i co)
       (pathIn_bind h _ _ _ (hn _ _) (ih _ _ _))
 
+set_option maxHeartbeats 1000000 in
 /-- UNTESTED. The root of the physical signer is unframed when its terminal search is. -/
 theorem root_unframed_of_search (h : Hash) (sk : SecretKey)
     (hs : ∀ xs, PathIn h (fun q => frame q = none) (searchTop xs)) :
     PathIn h (fun q => frame q = none) (Alias29.Images.Tree.root sk) := by
   unfold Alias29.Images.Tree.root Routines.compute
-  exact pathIn_bind h _ _ _
-    (loop_unframed h (topOps sk fullNode) (fun g => coefsM_unframed h _ _ _ _)
-      (fun i co => fullNode_unframed h i co) 412 0 [] []) (hs _)
+  have hl := loop_unframed h (topOps sk fullNode) (fun g => coefsM_unframed h _ _ _ _)
+      (fun i co => fullNode_unframed h i co) 412 0 [] []
+  exact pathIn_bind h _ ((topOps sk fullNode).loop 412 0 [] []) searchTop hl (hs _)
 
 #print axioms fullNode_unframed
 #print axioms loop_unframed
