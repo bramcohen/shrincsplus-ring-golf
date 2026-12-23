@@ -62,10 +62,8 @@ theorem support_TS_finite (K : ℕ) : (support (TS K)).Finite := by
     rintro _ ⟨f,hf,rfl⟩ i _
     have hk : i.1 ∈ tapeList K := List.mem_toFinset.mp i.2
     have hlt : i.1.2 < K := by
-      have := hk
-      unfold tapeList at this
-      simp only [List.mem_product, List.mem_range] at this
-      exact this.2
+      have h2 : i.1.1 < K ∧ i.1.2 < K := by simpa [tapeList] using hk
+      exact h2.2
     exact lt_of_le_of_lt (TS_coin_le K hf i.1 hk) hlt
   · intro f hf g hg e
     funext k
