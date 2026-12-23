@@ -1872,6 +1872,7 @@ globs = [
   "Combined",
   "CombinedPaths",
   "Composite",
+  "CompressionBudgetCases",
   "Conditional",
   "Contacts",
   "Count",
