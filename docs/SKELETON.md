@@ -26,10 +26,10 @@ current candidate, not a constraint.
 
 Why (Bram): the ring layer structure is the idea of this project; the hypertree part has
 always been "do some stuff, copy whatever tricks the leader is using", so it has had far
-less focus and guidance. Working rule drawn from that by the lead: the ring layer gets
-the original proof effort; the hypertree side should stay as close to the leader's as
-possible so that their proofs can be cited, deviating only where a deviation buys bytes
-the target needs.
+less focus and guidance. Working rule (Bram, same day): there is no need to copy the leader; their
+choices are a useful reference because they are doing something right. The design we
+have may be tweaked, especially in the hypertrees, where a tweak gives more security
+room or enables a simpler proof.
 
 ## Status by stage
 
