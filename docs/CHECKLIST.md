@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 15 of 169 leaf items checked; 50 more partly there.** Update this line whenever a box
+**Count, 22 December: 16 of 169 leaf items checked; 52 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -140,10 +140,10 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [~] `other`, sizes 7 and up (1,760 cells): route on paper on the projected lane (C1)
     - [ ] `other`, sizes 3 to 6 at dates 36 to 43 (1,024 cells, 128 identically zero)
       - [~] reduction to a weighted one-terminal bound at cuts 40 and 44 (Lemma D, paper)
-      - [ ] tables for cuts 40 and 44
-      - [ ] the 7-date release fact (finite check)
-      - [ ] cover owners do not return (finite check)
-      - [ ] whether the cut-36 lane already admits joins from date 36 (would make this free)
+      - [ ] tables for cuts 40 and 44 (the model's figure for these cells is on disk: 3.40 μG, 94% from size 3; regeneration from the generators is with a local Opus subagent, spec `lead-build/deepterms/CUT_TABLES_SPEC.md`)
+      - [~] the 7-date release fact: passes as an integer statement; its translation to the Lean event is paper only
+      - [~] cover owners do not return: passes as an integer statement (existing check script ran clean); translation to the Lean event is paper only
+      - [x] whether the cut-36 lane already admits joins from date 36: no (`Need` allows only covered or one-step supply; no join), so this route is not free and is dropped
     - [ ] `CensusMass`: census ≤ mass per profile at loads 29 to 77 (structure `Link.MassBound` on main; exact-fold supplier has one unproved step, the looser supplier is 10 to 12 times loose)
     - [ ] fresh moment rows at dates 34 to 44
     - [ ] `deep_of_accounts` brought to main (now on the `w5-owner-followups` branch)
