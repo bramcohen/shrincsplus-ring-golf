@@ -11134,6 +11134,7 @@ globs = [
   "Uniform2754LightScreenPaid",
   "Uniform2754LightScreenPaidZero",
   "Uniform2754LightScreenPath",
+  "Uniform2754LightScreenPathRest",
   "Uniform2754LightScreenPhysical",
   "Uniform2754LightScreenPickLeft",
   "Uniform2754LightScreenPickRoot",
