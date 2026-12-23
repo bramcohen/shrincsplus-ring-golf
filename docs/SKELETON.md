@@ -975,6 +975,21 @@ theorems that take an `Execution` as a hypothesis too: they are sound, but the
 hypothesis may not be satisfiable as written); it is exactly the kind of thing the join
 exercise was meant to find before Lean was written against it.
 
+*Minimal repair proposed (W2, source-level; not built).* `Network.Valid.consistent`
+need only cover queries `q` for which some `p` is seen and `q` lies in the selected
+region of that `p`'s layout. Specialize `Passed` on the service path; `seen_same`, the
+row lemmas and `patch_mask` on `Coupled` transport this inside the coupled table; the
+only two uses of full consistency are one rewrite in `answered` and one in `on_menu`,
+which take the fixed-query form; `OutsideOK` handles the other fresh reads. The generic
+`Resolver` and `Installed` keep their stronger premise. Scope: a definition change and
+its users on the service path. To be confirmed by a build once written; until then the
+kept-run interface on main is recorded as **not instantiable as stated**.
+
+*Certificate case written (`Uniform2753Certified.md`, `8e0ca3076`).* Strengthened
+conclusion, first-read proof and extraction map. Recognition stays relative to the
+coupled table; the transport to the winning table and the verifier descent still need
+physical invariants.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
