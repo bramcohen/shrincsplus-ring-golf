@@ -388,6 +388,17 @@ nonces; reduced-target uniqueness under the new examined lists; the actual root 
 stages, coefficient group sizes and masking laws; and `a ≤ f`, `a + b ≤ c` row by row.
 A change of radix, multiplicity, output bits or release count can move `c`.
 
+**Item 2, what is and is not proved (W2, same day).** No end-to-end proof of the
+`GameBind` invariants exists on public main, on Amine's branch or in the private notes.
+Components exist (`Alias29ColumnSaltRefresh.fill_law`, `HiddenPool.rerollEV`,
+`HiddenPolicy`, `ColumnTop.stable_choice`, `Realize.opening` conditional on `Realizes`,
+the waiver in `ExternalEvent`); `Alias29RingDescent` is a machine transition, not a
+verifier implication. The transport document itself leaves four things to prove: plant
+placement and release, first discrepancy, accepting verifier descent, and the signer's
+release dependence. Treat the combination as paper only. For 2,753: the plant argument
+relies on chain step ≤ 52, so the width-54 step fields and the cut must be rechecked,
+not copied.
+
 Item 4, parameter check (run 23 December, `uniform2753_check.py uniform2753_input.json`):
 the integer product has positive spare bits for the listed moduli (for example 0.0072 at
 120/68/90/72) and goes negative one step lower (−0.0048 at 119), as `Leader2754.md`
