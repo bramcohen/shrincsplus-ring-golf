@@ -22,7 +22,7 @@ moves a cell.
 | part | approach | estimate of truth | math | Lean |
 |---|---|---|---|---|
 | **Overall route** | our chain bounds the leader's max-form quantity with its own heavy/light discount (`MomentPrice.fee`), not by plain first moment; reuse of their bound limited by the range of Q and by what `Screen` asks (item 0) | size model of 9 Dec: 2,753 first moment, 2,745 centred second moment | second moment: `m₂ ≤ μ² + w_max·μ` argued on paper (W2); mean: tables only | none |
-| **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`Uniform2753Frozen.md`); **open: no start-count condition on admissible words, which the release bound needs** | integer check passes for the earlier variant; frozen-FTS scripts not rerun | conditional chain in `Uniform2753*`, hypotheses not listed here yet | only a 2,755 candidate exists |
+| **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`Uniform2753Frozen.md`); **open: admissible words can have 8 or 9 largest digits (2 in the current scheme); the release bound needs a limit or a different argument** | integer check passes for the earlier variant; frozen-FTS scripts not rerun | conditional chain in `Uniform2753*`, hypotheses not listed here yet | only a 2,755 candidate exists |
 | P1 `three` | first moment, grid of rows | replay agrees, 1,870.231 | written (w2-three), two inputs open | branch, not on main |
 | P2 `complete` | first moment, 25 rows | none identified | conditional | conditional on main; row 0 written |
 | P3 `incomplete` | first moment, cell checks | replay agrees, 508.13 | written | conditional on main; catalogue generated |
@@ -409,6 +409,25 @@ and the pair schedule. There is no start-count condition, and none in any
 `Uniform2753*` file on main. So the `2g` argument cannot be imported for 2,753 unless a
 separate bound on the number of field starts follows from `Valid ∧ Covers`, or the
 2,753 design adds the condition or changes how field starts are generated. Unresolved.
+
+*Checked 23 December, two independent ways that agree.* The 2,753 conditions do not
+imply the limit. The maximum number of digits equal to the largest value in an admissible
+word is **8, 9, 8, 9** for HT0–HT3, against 2 in the current scheme:
+
+- lead: dynamic programme over the transcribed `Valid ∧ Covers`
+  (`lead-build/startcount/startcount.py`); the bound from the sum alone,
+  `floor(sum/top)`, is the same 8, 9, 8, 9, so `Covers` removes nothing;
+- W2: on paper, with a sharp witness. Put the maximum on that many uncut digits
+  including the last tiered one, and the residual on one other; the last tiered digit
+  alone satisfies `Covers` because its schedule visits every pair.
+
+The 2,753 rule is the leader's three-tier folding (adapted from their `S54F/Fold`), which
+replaced our `startsOf ≤ START_MAX ∧ FoldOK` (`Alias29JointWord.lean:77`,
+`START_MAX = 2`). Assuming starts still correspond to maximal digits, the interpolation
+argument would need `k·g + 1` coefficients for a worst-case per-leaf bound with `k` up to
+8 or 9, or a separate argument restricting the actual releases, or the limit added to the
+2,753 word rule (which costs usable words, so the integer margin of 0.0065 bits must be
+rechecked). A proof prerequisite, not an assessment of the scheme.
 Also from W2: `Alt131.w` is already 54/43, so the maximum width does not grow at 2,753;
 what needs rechecking is step indexing and the new cut and tier schedule. A
 simplification is available for the masks: keep raw coefficient packets, so the next
