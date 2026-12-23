@@ -39,7 +39,7 @@ theorem neutral_need (q : ℕ) (p : Menu) (neutral : ∀ g, ∀ j < 4, p g j = S
         have := Nat.mul_le_mul_right a (show X+4000 ≤ M by omega)
         rw [Nat.add_mul] at this
         omega
-    have e : n.succ*(3999*a+a) = (n.succ*4000)*a := by ring
+    have e : n.succ*(4000*a) = (n.succ*4000)*a := by ring
     have k := key (L h w*2^20) (n.succ*4000)
     omega
   exact le_antisymm ((cmp _).mpr le_rfl) ((cmp _).mp le_rfl)
