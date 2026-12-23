@@ -217,6 +217,38 @@ The price check itself (`Uniform2753LimitPrice.md`, `uniform2753_limit_price.py`
 reproduced by the lead:** the script reads Lean sources across the private tree and did
 not run from an extracted copy.
 
+### The constraint sheet, and what phase one found (23 December)
+
+`Uniform2753Constraints.md` with `uniform2753_constraints.{py,json}` at private
+`bramcohen/w2-reduction` `2039b40ae`. **Rerun by the lead in a clean directory with the
+JSON alone; the table reproduces.** 40 neighbouring designs recomputed (not derivatives):
+each root modulus ±1, each sum ±1, each cut, leaf calls, limit 2/3/4, group 11/13,
+attempts 25/27, fuel 2^24/2^26, meter, node radix 130/132. A paper work model; new
+machine instructions unpriced; a local comparison with no claim of global optimality.
+
+Remaining slack of the base design:
+
+| wire | sign compressions | keygen compressions | sign cycles | keygen cycles | verify calls | verify cycles |
+|---|---|---|---|---|---|---|
+| +0.0065 bits | 627 | 233 | 7.19 billion | 68.5 billion | **0** | 7,556 |
+
+**Finding 1: the construction is already at the wire where it counts.** Verify calls
+bind exactly, the byte product nearly binds, and the sign reserve is one move wide:
+every neighbour that gains wire bits either breaks the sign reserve (sums −1: −731 to
+−1,118), costs a verify call, or fails a stage test. Only cycles are unspent.
+
+**Finding 2: with the ring-layer statements fixed, nothing converts signer work into
+the binding security terms.** `c = 2^-127.0334` is set by the radix; extra honest
+attempts do not lower a maximum per-query charge; the pool is set by the ring layer and
+the acceptance constant; more offers buy about 0.000026 bits per draw. The masses, loss
+allowance and top term can improve but do not bind.
+
+**Consequence.** Phase one for the hypertree side is essentially done: keep the base
+design. Buying more security means retuning the ring layer itself (block sizes,
+acceptance, radix), which is Bram's side of the design, or converting the unspent cycles
+into wire bits by some mechanism not on this sheet. Phase two therefore starts from the
+room that exists: 584.63 μG of price room, conditional.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
