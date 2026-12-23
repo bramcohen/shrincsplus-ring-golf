@@ -25,14 +25,14 @@ variable {D : Finset Query} (sites : siteBook ⊆ D) (roots : book ⊆ D) (cb : 
 variable (a : Player) (Q : Nat) (loss : Pay D) (pos : ∀ z v y, 0 ≤ loss z v y)
 
 /-- UNTESTED. A decoder that ignores the key is stable under the refresh. -/
-theorem const_stable (dec0 : BitVec 256 → Option Answer) (ok : Contains D) :
+theorem const_stable (dec0 : BitVec 256 → Option Answer) (ok : Salted.Contains D) :
     ∀ (x : Snapshot D) (r : Starts),
-      (fun _ : Snapshot D => dec0) (Salted.refreshed ok x r).1 = (fun _ : Snapshot D => dec0) x.1 :=
+      (fun _ : Snapshot D => dec0) (Salted.refreshed ok x r) = (fun _ : Snapshot D => dec0) x :=
   fun _ _ => rfl
 
 include pos in
 /-- UNTESTED. The aggregate bound at the refreshed key for a key-independent decoder, with the stability premise discharged. -/
-theorem actual_le_refreshed_stake_const (dec0 : BitVec 256 → Option Answer) (ok : Contains D)
+theorem actual_le_refreshed_stake_const (dec0 : BitVec 256 → Option Answer) (ok : Salted.Contains D)
     (complete : Extends D) :
     let p := search (factory sites roots cb)
     expectedValue (extended sites roots cb (sideDraw (fun _ : Snapshot D => dec0) a))
