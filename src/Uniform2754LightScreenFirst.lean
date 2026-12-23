@@ -14,6 +14,15 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base ShrincsGolfCandidate.S2795.Scheme
 noncomputable section
 
+/-- UNTESTED. For any submission the calls of a run are those of its execution; generic, so nothing concrete is unfolded. -/
+theorem calls_run (sub : Submission) (program : Program) (input : Input sub.sizes program) (h : Hash) :
+    _root_.Alias29.Contest.calls h (sub.run program input) =
+      _root_.Alias29.Contest.calls h
+        (Riscv.execute (sub.image program) CYCLE_LIMIT (initialState sub program input)) := by
+  unfold Submission.run
+  rw [_root_.Alias29.Contest.calls_bind]
+  simp only [_root_.Alias29.Contest.calls_pure, Nat.add_zero]
+
 /-- UNTESTED. For a plan linked to the initial state, the calls charged to the machine signer are those of the plan program, on every answer path. -/
 theorem usedAt_eq_plan {A : Type} {d : Plan A} {top : A → MachineState → Prop}
     {P : A → BitVec 256 → Loop.Guard} (h : Hash) (sk : SecretKey) (m : Message)
@@ -24,14 +33,7 @@ theorem usedAt_eq_plan {A : Type} {d : Plan A} {top : A → MachineState → Pro
       hashCalls h (d.program (initialState candidate .sign (sk,m))) := by
     have e : ∀ {α : Type} (p : OracleComp HashSpec α),
         _root_.Alias29.Contest.calls h p = hashCalls h p := fun _ => rfl
-    have hb : _root_.Alias29.Contest.calls h (candidate.run .sign (sk,m)) =
-        _root_.Alias29.Contest.calls h
-          (Riscv.execute Sign.image CYCLE_LIMIT (initialState candidate .sign (sk,m))) := by
-      unfold Submission.run
-      rw [_root_.Alias29.Contest.calls_bind]
-      simp only [_root_.Alias29.Contest.calls_pure,Nat.add_zero]
-      rfl
-    rw [hb, e]
+    rw [calls_run, e]
     exact (ExecSim.hashCalls_eq (Startup.execute (valid sk m) L) h)
   simp only [Short2755.Primary.RootGame.Alias29.External.Projection.usedAt,
     _root_.Alias29.Contest.machinePrograms,_root_.Alias29.Contest.calls_map]
