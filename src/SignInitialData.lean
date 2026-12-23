@@ -36,7 +36,8 @@ theorem initialState_sign_getByte_data (submission : Submission)
   have hlk : (bytes sk).length = 32 := by simp [bytes]
   have hlm : (bytes message).length = 32 := by simp [bytes]
   have hal8 : (BitVec.ofNat 64 (Riscv.dataBase (submission.image .sign))).toNat % 8 = 0 := by
-    rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega)]; omega
+    rw [BitVec.toNat_ofNat,
+      Nat.mod_eq_of_lt (show Riscv.dataBase (submission.image .sign) < 2 ^ 64 by omega)]; omega
   have hb8 : (BitVec.ofNat 64 (Riscv.dataBase (submission.image .sign))).toNat +
       (submission.image .sign).data.length + 8 < 2 ^ 64 := by
     rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega)]; omega
