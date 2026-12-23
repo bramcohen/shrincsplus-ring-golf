@@ -10,7 +10,7 @@ noncomputable section
 namespace Site
 
 /-- UNTESTED. A legal column site header differs from the merge header in its low 40 bits. -/
-theorem low40_ne_merge {x : Site} (h : x.ok) (p : Node × Node) :
+theorem low40_ne_merge {x : Site} (h : x.ok) (p : Startup.Node × Startup.Node) :
     (x.words 0).toNat % 2 ^ 40 ≠ (unpackWord (Pk.merge p).2 0).toNat % 2 ^ 40 := by
   rw [word0_low40 h, pkMerge_word0]
   unfold Site.ok at h
