@@ -15849,6 +15849,7 @@ globs = [
   "VerificationCompressionCeiling",
   "VerificationCycleCeiling",
   "VerificationExecCeilings",
+  "VerificationResidual",
   "VerifyBranchTerminates",
   "VerifyNeverUnfinished",
   "WeakMask",
