@@ -2475,6 +2475,7 @@ globs = [
   "Signing131",
   "Signing2755",
   "SimFullVerification",
+  "SimRunTerminal",
   "SimVerificationLimits",
   "SingleWord",
   "SmallFinish",
