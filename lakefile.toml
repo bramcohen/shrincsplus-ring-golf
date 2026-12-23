@@ -4348,6 +4348,7 @@ globs = [
   "Uniform2754ChainRadiusProofJointShiftHybridWord",
   "Uniform2754ChainRadiusProofJointShiftInvoice",
   "Uniform2754ChainRadiusProofJointShiftJoined",
+  "Uniform2754ChainRadiusProofJointRetainedTerminal",
   "Uniform2754ChainRadiusProofJointShiftLane",
   "Uniform2754ChainRadiusProofJointShiftLastTag",
   "Uniform2754ChainRadiusProofJointShiftLight",
