@@ -12,7 +12,7 @@ theorem sign_mono {n m k l : Nat} (hn : n ≤ m) (hk : k ≤ l) : sign n k ≤ s
   omega
 
 theorem sign_short_le_long (k : Nat) : sign (2^25) k ≤ sign (2^26) k :=
-  sign_mono (by omega) le_rfl
+  sign_mono (by omega) (Nat.le_refl _)
 
 theorem sign_short_26 : sign (2^25) 26 ≤ sign (2^26) 26 := sign_short_le_long 26
 
