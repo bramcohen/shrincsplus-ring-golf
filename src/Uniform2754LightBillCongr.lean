@@ -27,8 +27,8 @@ theorem bill_congr (F : FittedLoad) (r : Fin 3 → ℕ → Menu)
     by_cases root : b = 0
     · subst b
       change (F.inputs t).menus i 6 = (G.inputs t).menus i 6 at menu
-      simp only [ticketRatio, if_neg top, if_pos rfl, menu]
-    · simp only [ticketRatio, if_neg top, if_neg root, menu] <;> rfl
+      simp only [ticketRatio, if_neg top, if_true, Fin.eta, menu]
+    · simp only [ticketRatio, if_neg top, if_neg root, Fin.eta, menu] <;> rfl
   change (F.inputs t).bill t b i.val = (G.inputs t).bill t b i.val
   simp only [TicketInputs.bill, autoBill, eq]
 
