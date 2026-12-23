@@ -15917,4 +15917,5 @@ globs = [
   "WrapPhysical",
   "WrapProduct",
   "WrapRates",
+  "WriteBytesAsWordsTail",
 ]
