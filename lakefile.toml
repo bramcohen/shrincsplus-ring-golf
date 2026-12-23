@@ -2452,6 +2452,7 @@ globs = [
   "SignInitialData",
   "SignInitialKey",
   "SignInitialMessage",
+  "SignInitialZero",
   "SignRunOutput",
   "SignRunResult",
   "Signal",
