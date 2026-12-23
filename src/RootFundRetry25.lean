@@ -128,7 +128,30 @@ theorem riskBoundShort [Fintype Msg] (low : 1 ≤ q) (hi : q ≤ 2^127)
         (shortPrice q low (by omega) a b))
     · rw [dif_neg good,ind_of good]
       exact le_add_self
+/-- UNTESTED. Real form of `riskBoundShort`, weakened to the 1/2^348 tail that `RootFundPad.padBound` and the
+`fundComparison` step consume. -/
+theorem riskReal25 [Fintype Msg] (low : 1 ≤ q) (hi : q ≤ 2^127)
+    (n : ℕ) (hn : n ≤ 2^41)
+    (key : excluded keys F ≤ ENNReal.ofReal ((1/2^160:ℚ):ℝ))
+    (hc : ∀ k, KeyPrior.good F k → expectedValue (oth k) (fun b => ind (b = true)) ≤
+      ENNReal.ofReal (Alt131.c:ℝ))
+    {v u : ℚ} (hv : 1 ≤ v) (hu : 0 ≤ u)
+    (test : PrefixMean.endpoints v u)
+    (z : Row → ℚ) (pos : ∀ w ∈ tightTable, 0 ≤ z w)
+    (hz : compatible z) (hm : envelope z ≤ 1)
+    (out : outside range13 z ≤ PrefixMean.rest + Net.reclaim u)
+    (hp : extendedBill range13 z ≤ PrefixMean.pool + Net.reclaim u)
+    (later : extendedBill four z ≤ PrefixMean.late + Net.reclaim u) :
+    (totalRisk25 keys F q oth adv n).toReal ≤ ((allowanceAt q+1/2^160+1/2^348 : ℚ):ℝ) := by
+  have a0 := allowancePos q
+  have h := riskBoundShort keys F q oth adv low hi n hn key hc hv hu test z pos hz hm out hp later
+  have w : ((allowanceAt q+1/2^160+1/2^354 : ℚ):ℝ) ≤ ((allowanceAt q+1/2^160+1/2^348 : ℚ):ℝ) :=
+    Rat.cast_le.mpr (add_le_add_left (by norm_num) _)
+  exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans
+    ((ENNReal.toReal_ofReal (Rat.cast_nonneg.mpr (by positivity))).le.trans w)
+
 #print axioms riskBound25
 #print axioms riskBoundShort
+#print axioms riskReal25
 end
 end Short2755.Primary.RootGame.CellChoice.Build
