@@ -2022,6 +2022,7 @@ globs = [
   "KeyActual",
   "KeyBatch",
   "KeyPrior",
+  "KeygenCyclesStrict",
   "KeygenInitialData",
   "KeygenInitialKey",
   "KeygenRunOutput",
