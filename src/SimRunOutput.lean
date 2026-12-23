@@ -11,7 +11,7 @@ namespace ShrincsGolf
 open OracleComp ShrincsGolfCandidate.S2795.Machine.Base
 
 theorem Submission.run_isSome_of_execSim (submission : Submission) (program : Program)
-    (input : Input submission.sizes program) {β : Type} {R : Execution → β → Nat → Nat → Prop}
+    (input : Input submission.sizes program) {β : Type} {R : Riscv.Execution → β → Nat → Nat → Prop}
     {ideal : OracleComp HashSpec β}
     (hsim : ExecSim R (Riscv.execute (submission.image program) CYCLE_LIMIT
       (initialState submission program input)) ideal)
@@ -21,7 +21,7 @@ theorem Submission.run_isSome_of_execSim (submission : Submission) (program : Pr
     (hR _ _ _ _ (hsim.eval hash))
 
 theorem Submission.run_output_none_of_execSim (submission : Submission) (program : Program)
-    (input : Input submission.sizes program) {β : Type} {R : Execution → β → Nat → Nat → Prop}
+    (input : Input submission.sizes program) {β : Type} {R : Riscv.Execution → β → Nat → Nat → Prop}
     {ideal : OracleComp HashSpec β}
     (hsim : ExecSim R (Riscv.execute (submission.image program) CYCLE_LIMIT
       (initialState submission program input)) ideal)
