@@ -29,7 +29,7 @@ theorem total_le_firstAmounts (A : TicketInputs) (t : Fin 28) (cache : Window â†
   unfold total
   generalize List.range 24 = xs
   induction xs with
-  | nil => exact le_rfl
+  | nil => simp only [List.map_nil, List.sum_nil, le_refl]
   | cons j xs ih =>
     simp only [List.map_cons, List.sum_cons]
     exact Nat.add_le_add (row (j/3) (j%3) (Nat.mod_lt _ (by decide))) ih
