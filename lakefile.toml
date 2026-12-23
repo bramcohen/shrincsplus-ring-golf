@@ -2125,6 +2125,7 @@ globs = [
   "ReserveWeights",
   "Residual",
   "RetryBatch",
+  "RetryBatchShort",
   "RetryBudget",
   "RetryBudget25",
   "RetryRates",
