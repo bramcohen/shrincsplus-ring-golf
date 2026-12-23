@@ -1899,6 +1899,7 @@ globs = [
   "EvaluatedExecuteZero",
   "EvaluatedFetchNone",
   "EvaluatedHalt",
+  "EvaluatedHashStep",
   "EvaluatedOrdinaryFailure",
   "EvaluatedOrdinaryStep",
   "EvaluatedPrefixFailure",
