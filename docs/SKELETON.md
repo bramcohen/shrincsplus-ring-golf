@@ -83,6 +83,20 @@ lead adopts the first two; this is the working 2,753 design.**
 | 3 | held in reserve: moduli 120/58 | +0.0033 spare bits, +91 signing reserve, −64 keygen reserve | reopens HT0 and top lists, storage, top label proofs |
 | 4 | deferred: one polynomial per tree | saves 1,599 calls per lower attempt and 282 at top | about 40.5 against 2.3 billion evaluation cycles; new evaluator, addresses, overflow and release proofs |
 
+**Sign cycles under the adopted design: an estimated overshoot, open (W2, same day;
+a conservative port of `Alias29Cycles` with the frozen list caps, not an image
+measurement).** About 69.92 billion at 2^26 digest frames and 26 attempts, about 1.20
+billion over the cap. Three ways out, none chosen yet:
+
+| option | saves | touches |
+|---|---|---|
+| digest fuel 2^26 → 2^25, 26 attempts kept | 8.39 billion cycles; exhaustion ≤ 2^-483 per message, retry plus exhaust ≤ 2^-175.7 overall (replayed in the cost script) | the line length `2^26` is the game parameter `T` of `config` (`Alias29External.lean:42`) and appears in 86 source files on main, 35 of them `Uniform2754*`: the ring-layer security statements are stated at 2^26. Unless signer fuel can be decoupled from the game's line length, this reopens the half we are keeping fixed |
+| metered stop at the block cutoff already on main | 19.6 billion | a counter in the signer, a completeness abort, a security coupling; no game parameter changes |
+| moduli 120/58 | +91 compressions of signing reserve; cycles not estimated | HT0 and top list, storage and label proofs |
+
+Lead's position: do not change the game's line length. Prefer a tighter cycle bound
+first (the estimate is conservative), then the metered stop.
+
 The 584.63 μG of lower price room is not spendable on any of these: it cannot pay for
 bits, cycles or a new exceptional event. It stays as margin for the prices.
 
