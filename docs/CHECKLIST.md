@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 9 of 86 leaf items checked; 21 more partly there.** Update this line whenever a box
+**Count, 22 December: 10 of 86 leaf items checked; 20 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -114,7 +114,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
 
 - [ ] 2.2.1 Leaf theorem taking the pooled price pair
   - [~] three variants written (Amine's branch; building)
-  - [~] outer bound generalized to a fixed loss of up to `2·2^-127` (three theorems written, Amine's `FixedLoss` branch; building)
+  - [x] outer bound generalized to a fixed loss of up to `2·2^-127` (`Uniform2754FinalFixedLoss`, Amine; on `main` at `79a57d612`, 23 Dec; sound build, 3,356 modules, 0 failures)
 - [ ] 2.2.2 Interface repair: consistency required only on selected, seen queries
   - [~] patch written, five modules (`bramcohen/valid-local`; building, 13,710 modules in scope)
   - [ ] lands on `main`
