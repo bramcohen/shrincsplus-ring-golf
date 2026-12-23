@@ -21,7 +21,7 @@ moves a cell.
 
 | part | approach | estimate of truth | math | Lean |
 |---|---|---|---|---|
-| **Overall route** | open: reuse the leader's bound through two coverage statements (item 0), or the present first-moment tables | size model of 9 Dec: 2,753 first moment, 2,745 centred second moment | none | none |
+| **Overall route** | our chain is the first-moment form of the leader's max-form hypothesis; reuse of their bound limited by the range of Q and by what `Screen` asks (item 0) | size model of 9 Dec: 2,753 first moment, 2,745 centred second moment | second moment: `m₂ ≤ μ² + w_max·μ` argued on paper (W2); mean: tables only | none |
 | **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`Uniform2753Frozen.md`) | integer check passes for the earlier variant; frozen-FTS scripts not rerun | conditional chain in `Uniform2753*`, hypotheses not listed here yet | only a 2,755 candidate exists |
 | P1 `three` | first moment, grid of rows | replay agrees, 1,870.231 | written (w2-three), two inputs open | branch, not on main |
 | P2 `complete` | first moment, 25 rows | none identified | conditional | conditional on main; row 0 written |
@@ -151,7 +151,31 @@ W2's first answer on item 0 (23 December, paper only, interim):
   theorem could only be used inside a new reduction from the stake to `detBad`, keeping
   the strong / usable / failed key averaging.
 
-Numbers and structural alternatives: W2 still working.
+**W2's second-moment bound (23 December, paper; lead checked the outline, not the
+source lemmas).** For a fixed good key and an iid tape, write the coverage density as
+`C = Σ_j w_j·V_j`, with `V_j ∈ [0,1]` the bucket share at place `j`, header included.
+
+1. Given the count vector, bodies at distinct places are independent.
+2. `v_j(n) = E[V_j | n_j = n]` is increasing in `n` (append coupling, `Event.monotone`),
+   and `v_j(0) = 0`.
+3. Counts are multinomial, so for `i ≠ j`, conditioning on `n_i = h` makes `n_j`
+   binomial with fewer trials: `E[v_j | h]` decreases in `h`. Opposite monotonicity gives
+   `E[V_i·V_j] ≤ E[V_i]·E[V_j]`.
+4. With `V_j² ≤ V_j`: **`m₂ = E[C²] ≤ μ² + w_max·μ`**, where `μ = E[C]`.
+
+Constants: `w_max ≤ 828/(29·Zm) ≈ 1.01e-11` (`Alias29Distinct`); acceptance
+`p ≥ Alt131.acc/2 ≈ 4.6e-6`. For shorter tapes, `μ(t) ≤ μ(T)·min(1, t·(w_max + 1/T))`.
+All per key; if only the key-average of `μ` is controlled, a uniform cap on `μ` or
+key-wise versions are needed.
+
+Consequences. The second moment is essentially the squared mean: no pair tables are
+needed for the early-hit term. The 9 December measurements (2^8.6 and 2^14 times the
+squared mean) were of local shares over four signatures, not of this globally weighted
+iid quantity, and do not contradict it (W2, citing private `golf/ROADMAP.md:293` and
+`golf/LEADER_REPLAY.md:10-20`). This is the outline of the "like the leader but better"
+statement for `Cov2Hyp`: the same negative-association argument, with our weights.
+
+Structural alternatives for the mean: W2 still working.
 
 **Derisking item 0 (Bram, 23 December: comparison first).** Assigned to W2, paper only:
 does our scheme fit their `P`; what `B` and `m₂` are needed and are they plausible given
