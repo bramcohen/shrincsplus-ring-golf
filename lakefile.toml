@@ -2474,6 +2474,7 @@ globs = [
   "Signal",
   "Signing131",
   "Signing2755",
+  "SimFaultVerification",
   "SimFullVerification",
   "SimRunFetchNone",
   "SimRunReject",
