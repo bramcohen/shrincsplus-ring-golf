@@ -790,6 +790,17 @@ constructed.
    global statement is proved for the actual award. Preferred if it can be proved;
    the receipts route is the fallback.
 
+**First compatibility test: no drop-in service (W2).** The existing kept-run service is
+the 2,754 one, literally: `ImagesKeptBytes.size` is 2754, `ImagesKeptProgram.sign` uses
+`2^26`, the gates use the present `Family.test` and `skipOK`, the signer's first step
+returns the exact owner retry, and the sums are 435/396/435/396 against the adopted
+436/396/434/397. `LocalMatches` is stated for all contexts and answers and is not
+implied by a cheaper averaged search. So the shell and gates have to be re-instantiated
+for the 2,753 design before compatibility can be asserted: this is the size of the
+"candidate" work on the Lean side, and it is a re-instantiation of existing modules,
+not new theory. Second test: a predictable prefix is possible, from a chronological
+padded simulator with first-only ownership; classification is a separate question.
+
 **The 17 premises of `fundedRun21`, by supplier on main (Amine, reading only).** None
 has a hypothesis-free supplier. Five need none (three are arithmetic on free prices,
 two are parameters of the claim). The rest: `prior`, `matchKeys` (structural, not
