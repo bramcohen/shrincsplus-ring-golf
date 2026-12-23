@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 40 of 242 leaf items checked; 73 more partly there.**
+**Count, 23 December: 41 of 243 leaf items checked; 74 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -331,8 +331,9 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
       - [~] the bases trace for the 2,753 service (Dan, sixth round; statements read, proofs not checked): bases are quarter operands in the search, the token, the archive and memory; the one other use is the pair the verifier recomputes. Readers of the row-data region not searched exhaustively
       - [x] ruling on the token and the copied cells (local Fable reviewer, `ASSEMBLY_REVIEW.md` section 10; reasoned, not checked in Lean): covered by A1, no channel on the hidden operands, budget unchanged. The guard and sibling cells are released values under A1's lower-closure rule; the token is the two saved projections A1 names, a function of the local table and the root index only; the root index reveals that earlier candidates lost, which the local fee already pays for
       - [ ] obligation: for the 2,753 driver, the labels excluded at any priced local target by knowledge of the root index and the emitted nonce number at most 24, and the token is invariant under rebase of the owner's bases at fixed canonical table and root index
-      - [ ] obligation: the only reader of the row-data region 0xb8020 to 0xc8020 is the quarter step (Dan searching)
-      - [~] range bounds the machine theorems assume: leaf below 412 discharged; below 1,024 holds for every position (`leafLive`) but the line applying it to the signing entry is not found; below 4,096 is the specification bound; nonce below 128 holds for the search index, but where the per-step structures get that field is not found
+      - [~] obligation: readers of the row-data region (the second alternating row buffer): in the 2,753 service the next walk stage and the quarter step; the 2,754 root builder also reads it. Dan searched by literal and name; a reader through a register with no literal would be missed
+      - [~] the root index: first success in a fixed order; no response field holds it, but the token nonce (a value below 5), the token labels and the trail siblings depend on which candidate won. Values of failed candidates stay in the archive in memory; later readers of the archive into the output not checked
+      - [x] range bounds the machine theorems assume (Dan, rounds five to seven; statements read): leaf below 412 discharged by induction; below 1,024 discharged at the signing dispatch from the positions lemma; below 4,096 is the specification bound; nonce below 128 from the search loop bound on the signing path and from packet validity on the read-back path
     - [ ] salt answer: write the statement that the public transcript before the first sign on a message is independent of that message's start (the retry term needs it; no note states it)
     - [ ] public-key root: add the row for the about 2.32 bits the key carries about the top pair (already accounted in the root rate by the factor 5)
     - [ ] header word 0: "site" means the low 40 bits; the decoder masks before computing the site; disjointness for any mask bits; the hidden-input flag compares the full 129-bit node
