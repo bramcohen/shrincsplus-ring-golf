@@ -9,7 +9,7 @@ ECALL or a rejected ECALL costs one more cycle. Fuel is sufficient since `bound 
 every step costs at least one cycle. -/
 
 namespace ShrincsGolf
-open OracleComp ShrincsGolfCandidate.M167_2832.Machine.Rv
+open OracleComp ShrincsGolf.Riscv RiscvZkvm.Rv64 ShrincsGolfCandidate.M167_2832.Machine.Rv
 
 /-- Every verify run is a hash-free prefix then an immediate fault within `bound` cycles. -/
 def Submission.FaultPaths (submission : Submission) (bound : Nat) : Prop :=
