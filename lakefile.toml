@@ -6335,6 +6335,7 @@ globs = [
   "Uniform2754ColumnChild",
   "Uniform2754ColumnCoords",
   "Uniform2754ColumnNodeWord",
+  "Uniform2754ColumnSiteEq",
   "Uniform2754ColumnSiteWord",
   "Uniform2754CompleteInvoice",
   "Uniform2754CompleteOrdered",
