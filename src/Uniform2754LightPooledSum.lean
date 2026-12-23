@@ -39,6 +39,8 @@ theorem pooledSum_eq (D R q k x : ℕ) (ordinary : Labels) (wild : ℕ)
   apply congrArg (fun f => _root_.Uniform2754.LightCost.sumTo f (if y == 0 then 1 else 2))
   funext c
   simp only [pass_linear D R q k x y a c W size, pass_sum D R q k x y a c W size]
+  unfold pooledDigit
+  simp only [skip]
 
 #print axioms pooledSum_eq
 end FitMenu
