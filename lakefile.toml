@@ -1984,6 +1984,7 @@ globs = [
   "HonestVerifyCharge",
   "ImageShortValid",
   "Increment",
+  "InitialStateStackPointer",
   "InstructionCyclesPositive",
   "Integrated",
   "Integration",
