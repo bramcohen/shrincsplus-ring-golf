@@ -2312,6 +2312,7 @@ globs = [
   "Short2755",
   "ShortChance",
   "ShortChanceBase",
+  "ShortChanceMix",
   "ShortChanceMono",
   "ShortChanceStep",
   "ShrincsGolfCandidate.Bgs4.Ext2899.AdaptivePoissonDom",
