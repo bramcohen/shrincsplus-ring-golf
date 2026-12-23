@@ -48,6 +48,27 @@ that back, cumulatively:
 So every one of the four deviations is needed to reach 2,753; none is incidental. Tweaks
 have to be found inside or beyond this set, not by retreating toward the leader.
 
+*Verify: the eight routines shared with sign are word-for-word identical (Dan, 23
+December, computed by `seam/cmp_images.py` at private `uniform2754-d1end` `95b23ca36`;
+not rerun by the lead).* `hout_nodem`, `hash_merge_m`, `run_chain`, `leaf_pos`,
+`divmod_128_64`, `build_dp0_only`, `fold_buf`, `run_fold`: 236 words, 0 differing between
+the verify and sign images; six of them also identical in keygen. Every `jal` inside them
+stays inside its own routine, and the common data block and `ro` sit at the same absolute
+addresses in both images. Limits: conditional branches and `jalr` were not decoded; a
+routine's end is taken as the next label; not checked that the sign theorems for these
+routines assume nothing about the caller or the sign-only table. If the sign theorems
+are restated over a generic image (the pattern `CheckFull.full` already uses), verify
+coverage goes from 2 to 10 of 30 sections and from about 377 to about 613 of 1,843 words.
+The uncovered core (`unpack_sig`, `bgs_verify`, `ht_verify`, `path_slots`) is untouched.
+
+*Sign cycles: room exists under a cutoff already on main (W2, same day, reading).*
+`Alias29Cycles:82-83` has a sign bound with the block count cut at 94,561,149 that leaves
+19.6 billion cycles of room, and `Alias29Powers:85` with `Alias29Retry.cutoff_finite`
+prices the event of exceeding that cutoff at most `2^-388`. So if repricing for 2,753
+presses on the sign cycle limit, a block counter enforcing the cutoff is available, at
+the cost of a completeness abort and a separate security coupling. Preferred: stay
+uncapped if the new bound fits.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
