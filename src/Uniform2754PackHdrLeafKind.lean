@@ -31,7 +31,6 @@ theorem leaf_first_ne_second (hb : 1 ≤ 1) (l l2 w w2 lf lf2 st st2 : Nat) (es 
       unpackWord (wireRep KIND_WOTS_LEAF l2 w2 lf2 0 st2 x).2 0 := by
   intro e
   have k := congrArg (fun b : BitVec 64 => (b.toNat >>> 8) % 16) e
-  simp only at k
   rw [wireCircuit_word0, wireRep_word0, packHdr0_kind_field, packHdr0_kind_field] at k
   simp only [KIND_WOTS_LEAF, KIND_REP] at k
   omega
