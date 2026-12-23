@@ -2211,6 +2211,7 @@ globs = [
   "RootFitsRetry",
   "RootFitsStages",
   "RootFundCompare",
+  "RootFundCompare25",
   "RootFundCore",
   "RootFundLimit",
   "RootFundMain",
