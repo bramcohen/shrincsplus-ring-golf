@@ -128,6 +128,16 @@ valid (or place 0 with digit 0) and the terminal guard holds, against the set of
 read at the same place (`Alias29ExternalEvent:29`, `Uniform2754FinalEvent:28-52`); the
 quantity is `E[max(c, p·C)]` on the whole tape, not divided by `n`.
 
+*Proof ceilings against the archived model values (W2; private
+`Uniform2754ChainRimPostLagInputs.md` at `8d1c34f0e`).* The six prices are close to
+the model they were written against: late 1,142.51 against 824.39 (ratio 1.386),
+retained 1.037, incomplete 508.13 against 481.77 (1.055), complete and three
+essentially 1; the mean term 12,628.38 reproduces as an exact integer sum. So **the
+proofs are tight to the model; if there is a large gap to the truth it is in the model
+itself** (the envelope it uses for coverage), not in the Lean on top of it. None of
+these is a measurement of the full maximum, and no perfect-proof gap or radix-step count
+can be read from them.
+
 **Rule (Bram, 23 December): "For the design we should be looking at truth."** The
 figures in this subsection are ceilings from our present proofs, some of which are
 known to be loose, so they measure the proofs and not the construction. Design and
