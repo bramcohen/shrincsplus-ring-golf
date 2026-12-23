@@ -34,7 +34,7 @@ moves a cell.
 | R3 `other`, `bound` | outside queries paid by a one-time allowance | arithmetic only (`Stopped.budget`) | none | the arithmetic |
 | R4 `laws` | tail laws on tree positions; redone for 2,753 | none | none | none |
 | R5 `traces` | averaged bridge with a target (W2), consuming theorem unchanged | none | bridge argued by W2 and checked against sources by Amine; the content, `E[actual] ≤ E[chance] + E[gap] + E[exceptional]`, has no argument | lemmas on Amine's branch, uncompiled |
-| R6 `rest`, `small` | secret-address event must sit inside the per-query bad event | accounting read: no slack outside `c` | the real bad event is written nowhere | none |
+| R6 `rest`, `small` | typed per-query charge: every query type pays `(a, b)` with `a + b ≤ c`; second-order terms into `lossCap` | accounting read: no slack outside `c`; the table's rows are exact rationals | written in private `Alias29Game{Bind,Fixed,Transport}.md` (W2's summary); unreviewed | `Alt131.charges`, `Alt131.guard` only |
 | I1–I5 images | whole-run theorems per image | keygen bound 491,162 above budget 395,263; verify unmeasured | keygen written; sign reduces to one routine (`pack_sig`, `PackOk`) in the private tree; verify: 2 of 30 sections proved, about 377 of 1,843 words | keygen on main |
 | A admission | direct | n/a | n/a | proved for 2,755 |
 
@@ -278,7 +278,7 @@ this list.
 | # | risk | why it ranks here | what would kill it | derisking action | state |
 |---|---|---|---|---|---|
 | 1 | R5: `traces` is per key, the written work bounds an average | no argument exists; the security field rests on it | neither a per-key statement nor an averaged `Screen` can be proved | write the argument for (a) or (b) on paper | W2: (a) is false, (b) works with three new `Screen` fields and `stoppedTop` unchanged; unreviewed. Remaining: the per-key charge of the stake |
-| 2 | R6: the secret-address event (player path) | if it is not paid by the per-query charge `c`, it costs about half the whole allowance, against a 22,400 μG pool | the event is not inside the charged "other" event | show the event is charged by the 1/2^128 term already inside `c` (`Alt131.guard`), or restate the game so it is | accounting done (below): affordable only as part of `oth`; the real `oth` is not written down |
+| 2 | R6: the secret-address event (player path) | if it is not paid by the per-query charge `c`, it costs about half the whole allowance, against a 22,400 μG pool | the event is not inside the charged "other" event | show the event is charged by the 1/2^128 term already inside `c` (`Alt131.guard`), or restate the game so it is | paper route found (W2, private `Alias29Game*.md`): the event is the `(f, 0)` row of a typed table, every row within `c`; unreviewed, not in Lean |
 | 3 | P6 `deep` | proved 1,798.640; needed 1,012.982; the difference, 785.658, is three times the 247.423 reserve | the ten hypotheses of `deep_of_accounts` do not all hold numerically | evaluate each of the ten numerically from the workbook | audited by W5: two premises fail as booked, three have no bound; one exact common assignment is the next step |
 | 4 | the 2,753 scheme itself | everything about the candidate is redone for it | the parameters do not fit, or the upper-tree chain's hypotheses fail | parameter check runs and passes (below); read the `Uniform2753*` chain and add its open hypotheses as leaves | check run; chain not yet read |
 | 5 | I2: keygen compression budget | proved deterministic bound 491,162 is above the budget 395,263 | the expectation is also above budget | compute the expected keygen compressions | not started |
@@ -337,6 +337,44 @@ The premises interact. Rebooking `hp` exactly, holding the rest fixed, takes `ca
 as a floating-point forecast. **No single assignment satisfying all premises exists yet.**
 So `deep` at 1,012.982 is not shown false, and is not supported: the estimate-of-truth
 stage is open, with a forecast margin near 1 μG.
+
+**Item 2, the paper route exists (W2, 23 December; found in private
+`trade2755/Alias29Game{Bind,Fixed,Transport}.md`; not on public main; unreviewed).**
+Verdict: ordinary typed slots fit `c`. There is no additive `q/2^128`.
+
+With `f = 2^-128`, `C = 1/(131·2^121) + 2^-185`, `W = 1/(135·2^121) + 2^-185`, `M = 2C`,
+`P = 131·2^121 − 33`: at a fresh off-path query, charge the union of (a) matching one
+still-hidden input and (b) matching one protected reduced output. Query types are
+mutually exclusive and give the pairs `(a, b)`:
+
+| query type | a | b |
+|---|---|---|
+| secret salt address, or seed / coefficient address | f | 0 |
+| ring guard, seed → wide | f | W |
+| ordinary unary / pair / fold | C | C |
+| wide → ordinary | W | C |
+| field start → ordinary | 1/P | C |
+| Merkle / matching node | 0 | M |
+| selected WOTS word with correct carry | 0 | 128070/2^144 |
+| replays and recognised genuine reads | 0 | 0 |
+
+Every row has `a ≤ f` and `a + b ≤ c`, by `Alt131.charges` and `Alt131.guard` (which is
+for seed → wide, not the salt query). So the secret-address event is the `(f, 0)` row,
+inside `c`.
+
+What the statement is, and is not. It is not "the real `oth` is at most `c` conditionally
+on each history", and not every raw final step fits `c`:
+- Pay `E[Σ a]` before fixing the plant; then fix the plant and average fresh reply coins
+  inside the induction, with potential `n·f + 1 − S(n) + S(n)·1[seen or hit]`,
+  `S(n) = (1 − (x − f))^n`, `x = max(c, coverage)`. An ordinary step fits by
+  `a + S(n−1)·b ≤ f + S(n−1)(x − f)`.
+- Double-leaf and triple-root finals alone exceed `c`. They are paid by reserving the
+  fresh predecessors and spending 2 or 3 slots on the completed final.
+- Out-of-order completions, raw splices and two hidden leaf endpoints are second order:
+  with the retry cutoff, `q·(17f² + 4·2^-272)`, which fits `lossCap`.
+
+It relies on typed disjointness, single-target uniqueness and the plant-release
+invariants of `GameBind`, and needs a fixed row before averaging public tapes.
 
 Item 4, parameter check (run 23 December, `uniform2753_check.py uniform2753_input.json`):
 the integer product has positive spare bits for the listed moduli (for example 0.0072 at
