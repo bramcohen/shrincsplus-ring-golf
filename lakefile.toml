@@ -2437,6 +2437,7 @@ globs = [
   "ShortChanceRat",
   "ShortChanceStep",
   "ShortChanceVar",
+  "ShortPrefixCycles",
   "ShortTermination",
   "ShortVerification",
   "ShortVerificationIff",
