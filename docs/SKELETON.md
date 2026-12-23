@@ -636,8 +636,9 @@ these it means.
 All per key; if only the key-average of `μ` is controlled, a uniform cap on `μ` or
 key-wise versions are needed.
 
-Consequences. The second moment is essentially the squared mean: no pair tables are
-needed for the early-hit term. The 9 December measurements (2^8.6 and 2^14 times the
+Consequences. ~~The second moment is essentially the squared mean~~ (withdrawn, see the
+caution above: the `w_max·μ` term dominates). What stands: the bound has a closed form
+and needs no pair tables for the early-hit term. The 9 December measurements (2^8.6 and 2^14 times the
 squared mean) were of local shares over four signatures, not of this globally weighted
 iid quantity, and do not contradict it (W2, citing private `golf/ROADMAP.md:293` and
 `golf/LEADER_REPLAY.md:10-20`). This is the outline of the "like the leader but better"
