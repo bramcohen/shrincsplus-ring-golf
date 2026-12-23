@@ -1,5 +1,6 @@
 import Uniform2754FinalRun21
 import Uniform2754SmallPanelComplete
+import Uniform2754FinalFixed21
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754
 open Windows RateAudit Finset Counter92
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -87,6 +88,34 @@ theorem fundedRunPooled21 {D : Finset Query} (lower : K → ProbComp (Seed D)) (
     subset_union_left seed128 okRun subset_union_right).trans
     (add_le_add le_rfl (mul_le_mul_of_nonneg_left ideal bot_le))
 #print axioms fundedRunPooled21
+
+variable {J : Type} [Fintype J] [DecidableEq J]
+    (sites : SecretKey → Experiment.Placement ↥(runDomain z opponent) J)
+
+/-- UNTESTED. `fundedResampled21` with the price block replaced as in `fundedRunPooled21`; the premises `choose`, `four`, `three`, `other`, `cap1`, `cap2` and the old `high` are replaced by `screened`, `high`, `pool`. -/
+theorem fundedResampledPooled21
+    (dist : RunKey z opponent → Law E)
+    (basis : RunKey z opponent → E → Physical.Basis)
+    (dispatch : RunKey z opponent → E → Dispatch Q)
+    (exec : ∀ k e r H, Fresh.Kept.Execution (basis k) (fixedFailures z opponent k) (dispatch k) e r H)
+    {lo hi : ℚ} (screened : ClosedHigh.Screened lo hi)
+    (high : hi ≤ 273258277/10^5) (pool : lo+hi ≤ 62378397285/10^7)
+    (qLow : 3 ≤ Q) (qHigh : Q-2 ≤ 2^127)
+    (receipts : ∀ k ∈ support (original (runDomain z opponent)), usable (fixedFailures z opponent k) →
+      Fresh.Kept.Evidence (dist k) (basis k) (fixedFailures z opponent k) (dispatch k) (exec k)
+        (Pr[InstallGame.wins Q | refreshedTrial z opponent sites k]))
+    (okRun : ∀ k, LocalMatches z k) :
+    Pr[InstallGame.wins Q | experiment (candidateRun z) opponent] ≤
+      ENNReal.ofReal (((Q:ℚ)*(1/2^127)):ℝ) := by
+  refine fundedRunPooled21 dist (fixedFailures z opponent) basis Q dispatch exec (original (runDomain z opponent))
+    (refreshedTrial z opponent sites) (fun _ => InstallGame.wins Q) z opponent
+    (fun k => pure k) (fixedFailures z opponent) ?_ ?_ (fixedForest z opponent) screened high pool qLow qHigh
+    receipts okRun (refreshedMean Q z opponent sites).le
+  · simp
+  · intro k t ht
+    have eq : t = k := by simpa using ht
+    rw [eq]
+#print axioms fundedResampledPooled21
 end KeptNet
 end JointServices
 end
