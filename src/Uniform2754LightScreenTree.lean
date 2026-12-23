@@ -76,6 +76,7 @@ theorem useP_unframed (k i : Nat) (l r : PSt) (F : List PEnt) :
     · exact ih _ _
     · exact pathIn_bind_all h _ _ _ (askP_unframed h c hc _ _ _ _ _) (fun e => ih _ _)
 
+omit hc in
 /-- UNTESTED. -/
 theorem fillP_unframed (b : Nat) (nl nr : PSt → OracleComp HashSpec (Bool × PSt))
     (hl : ∀ s, PathIn h (fun q => frame q = none) (nl s))
