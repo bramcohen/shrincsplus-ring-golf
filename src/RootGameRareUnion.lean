@@ -15,7 +15,8 @@ theorem unionIndicator (E : J → I → Prop) (i : I) :
   split
   next hx =>
     obtain ⟨j,hj⟩ := hx
-    refine (if_pos hj).symm.le.trans ?_
+    have h1 : (if E j i then (1:ℚ) else 0) = 1 := if_pos hj
+    refine h1.symm.le.trans ?_
     exact single_le_sum (f := fun k => if E k i then (1:ℚ) else 0)
       (fun k _ => by split <;> norm_num) (mem_univ j)
   next => exact sum_nonneg fun k _ => by split <;> norm_num
