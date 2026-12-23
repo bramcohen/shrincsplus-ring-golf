@@ -50,7 +50,9 @@ theorem liveHash_refreshed_salt (x : Snapshot D) (r : Starts) (fib : FibTab) (T 
   unfold liveHash
   rw [otherReply _ fib T _ (secretFrame x.1.1 m)]
   have e : secretAt x.1.1 m = (Salted.index ok x.1.1 m).val := rfl
-  rw [e, table_at, patched_secret ok _ _ v y m hl hr]
+  have hz : (Salted.refreshed ok x r).1 = (x.1.1, Salted.fill ok x.1.1 x.1.2 r) := rfl
+  rw [e, table_at, hz, patched_secret ok (search (factory sites roots cb))
+    (x.1.1, Salted.fill ok x.1.1 x.1.2 r) v y m hl hr]
   exact Salted.atIndex ok x.1.1 x.1.2 r m
 
 #print axioms patched_secret
