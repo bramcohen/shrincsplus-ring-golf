@@ -43,7 +43,7 @@ theorem SharedUpper.row {F : FittedLoad} {t : Fin 28} {tags : Tags}
     apply FitMenu.unit_mono
     simp only [TicketInputs.ratio, dif_pos i.isLt, ticketRatio,
       if_neg (by decide : (1 : ℕ) ≠ 7), if_neg (by decide : (1 : ℕ) ≠ 0)]
-    exact ⟨upper.amount _ _ _ _ _, rfl⟩
+    exact ⟨upper.amount _ _ _ _ _, trivial⟩
   · rename_i one
     unfold compactUnits
     split
