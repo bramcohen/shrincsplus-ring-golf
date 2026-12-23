@@ -31,7 +31,7 @@ theorem extended_EV (F : Snapshot D × U → ℝ≥0∞) :
   simp only [extended,expectedValue_bind,expectedValue_pure]
 
 /-- UNTESTED. The exact nested identity: resample the starts and keep the refreshed key inside every term. -/
-theorem extended_refresh (ok : Contains D) (F : Snapshot D × U → ℝ≥0∞) :
+theorem extended_refresh (ok : Salted.Contains D) (F : Snapshot D × U → ℝ≥0∞) :
     expectedValue (extended sites roots cb side) F =
       expectedValue (poolKeys sites roots cb) (fun x =>
         expectedValue (startTable Message) (fun r =>
