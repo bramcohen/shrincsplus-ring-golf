@@ -42,8 +42,10 @@ theorem onPath_physical {S : Type} (G : Hash) (fib : FibTab) (tp : Coins)
     · unfold Local.OnPath
       rw [OracleComp.construct_query_bind]
       rcases hf : (physicalEnv G fib tp sign).frame j with _ | ⟨x,m⟩
-      · exact And.intro (otherReply G fib T j hf).symm (ih _ _ _ hs)
-      · exact And.intro (rawReply G fib T j hf).symm (ih _ _ _ hs)
+      · simp only [hf]
+        exact And.intro (otherReply G fib T j hf).symm (ih _ _ _ hs)
+      · simp only [hf]
+        exact And.intro (rawReply G fib T j hf).symm (ih _ _ _ hs)
     · unfold Local.OnPath
       rw [OracleComp.construct_query_bind]
       exact And.intro (law s m hs) (ih _ _ _ (keep s m hs))
