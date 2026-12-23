@@ -144,4 +144,9 @@ jobs:
           EOF
           )
           echo "Checking targets: $TARGETS"
+          # The Mathlib cache does not provide VCVio or RiscvZkvm oleans.
+          EXTERNAL=$(python3 tools/build.py --external-targets $TARGETS)
+          if [ -n "$EXTERNAL" ]; then
+            lake build $EXTERNAL
+          fi
           lake env python3 tools/build.py $TARGETS
