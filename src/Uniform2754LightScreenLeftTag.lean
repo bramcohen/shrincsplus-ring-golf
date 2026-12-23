@@ -29,6 +29,7 @@ theorem qLow_ne_two_of_plain {q : Query} (h : Salted.saltFrame q = none) : qLow 
   rw [if_pos e] at h
   cases h
 
+set_option maxRecDepth 50000 in
 /-- UNTESTED. Every pick of the physical placement is a plain query. -/
 theorem physical_pick_plain {D : Finset Query} (inc : siteBook ⊆ D) (v : Lower D) (t : D → Ans) (j : TopSites) :
     qLow (((physical inc v).pick t j).val) ≠ 2 :=
