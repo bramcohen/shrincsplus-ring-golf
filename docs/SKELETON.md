@@ -428,6 +428,15 @@ argument would need `k·g + 1` coefficients for a worst-case per-leaf bound with
 8 or 9, or a separate argument restricting the actual releases, or the limit added to the
 2,753 word rule (which costs usable words, so the integer margin of 0.0065 bits must be
 rechecked). A proof prerequisite, not an assessment of the scheme.
+
+*Cost of adding the limit (W2, 23 December, exact coefficient extraction, no build;
+the unrestricted counts reproduce the published word counts).* Requiring at most 2
+largest digits removes 0.0335%, 0.2073%, 0.0318%, 0.2156% of the good words in
+HT0–HT3: 0.000483 + 0.002994 + 0.000459 + 0.003113 = **0.007049 bits**, against
+**0.006523 bits** spare in the integer product. Charged directly it is over by
+0.000526 bits. But a skip-only filter leaves the packing and the examined counts
+unchanged and lowers only the usable rate, so the cost would land in shortage and retry
+pricing, not in the integer product. The bits comparison alone does not rule it out.
 Also from W2: `Alt131.w` is already 54/43, so the maximum width does not grow at 2,753;
 what needs rechecking is step indexing and the new cut and tier schedule. A
 simplification is available for the masks: keep raw coefficient packets, so the next
