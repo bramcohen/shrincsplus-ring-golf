@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 16 of 164 leaf items checked; 49 more partly there.** Update this line whenever a box
+**Count, 22 December: 16 of 168 leaf items checked; 50 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -52,7 +52,7 @@ written and reproduced, whatever the state of its Lean.
 | R2 | 2.2.4 verifier descent, physical premises | **on paper 22 Dec, conditional, unread**: W2 wrote arguments for all three first-pass gaps and the three joins (`Uniform2753R2Log`, `R2Owner`, `R2Release`, `R2Upper`, `R2Lower`, `R2Terminal`, tip `d46c9893f`). Conditional on a changed verifier log (every occurrence instrumented, cache hits included), a refined owner meter, and the R1 interface refinements. Leaves this list after a skeptical second read | W2; local Fable reader |
 | R3 | 2.2.6 `LocalMatches` | never proved for any service; whether the argument written for 2,754 survives the 2,753 changes | W2, sizing by Dan |
 | R4 | 2.3.2 hypertree laws for the 2,753 trees | eight witnesses missing out of 35 paper items | W2 |
-| R5 | 2.1.6 `deep` | **narrowed 22 Dec** (local Fable study, `lead-build/deepterms/R5_ROUTE.md`, paper, unverified): three of four pieces have a route, and their load and date limits are artifacts of how tables were generated (`short`; `shortFine`, which costs 28 to 54 μG of reserve on the fresh moments; `other` at sizes 7 and up). **The real gap is `other` at sizes 3 to 6, dates 36 to 43 (1,024 cells):** the available route overshoots by 10^3 to 10^4 and needs a new bound. Fresh moments are the correct ones to use | local Fable subagent |
+| R5 | 2.1.6 `deep` | **reduced, not closed** (local Fable study, `lead-build/deepterms/R5_ROUTE.md` sections 1 to 5; paper, unverified). Three pieces have routes. The real gap, `other` at sizes 3 to 6, dates 36 to 43, is reduced (Lemma D) to two tables for cuts 40 and 44 and two finite geometric checks, **not yet priced**; three cruder approaches failed. The shared dependency is one numeric statement, `CensusMass` (census ≤ mass per profile); its structure is on main, neither supplier is closed. **Cost if it closes:** on fresh moments `deep` is 1,090 to 1,157 μG against 1,013.0 booked, i.e. 77 to 144 μG out of the 247 reserve (partly extrapolated from one date) | local Fable subagent; tables to an Opus subagent once specified |
 | R6 | 1.5.3 verify cycles | exactly at the call limit; never measured | lead |
 | R7 | 2.1.2 `retained` | main's warm target is 7.296 μG short of the only proof | lead |
 | R8 | 4.1 to 4.3 submission gates | 528 MiB against 32; no route to fit is demonstrated | held behind the proof |
@@ -123,8 +123,13 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [~] `short` (dates 32, 33): route on paper; the load-28 limit is an artifact (lemma A1)
     - [~] `shortFine` (dates 26 to 31): route on paper, needs a weighted gap bound (B2); 40 to 66 μG on fresh moments
     - [~] `other`, sizes 7 and up (1,760 cells): route on paper on the projected lane (C1)
-    - [ ] `other`, sizes 3 to 6 at dates 36 to 43 (1,024 cells): **no route**; needs an ordered-type bound (X3)
-    - [ ] the population family with cover and upper at the endpoint loads (X1), which three of the routes depend on
+    - [ ] `other`, sizes 3 to 6 at dates 36 to 43 (1,024 cells, 128 identically zero)
+      - [~] reduction to a weighted one-terminal bound at cuts 40 and 44 (Lemma D, paper)
+      - [ ] tables for cuts 40 and 44
+      - [ ] the 7-date release fact (finite check)
+      - [ ] cover owners do not return (finite check)
+      - [ ] whether the cut-36 lane already admits joins from date 36 (would make this free)
+    - [ ] `CensusMass`: census ≤ mass per profile at loads 29 to 77 (structure `Link.MassBound` on main; exact-fold supplier has one unproved step, the looser supplier is 10 to 12 times loose)
     - [ ] fresh moment rows at dates 34 to 44
     - [ ] `deep_of_accounts` brought to main (now on the `w5-owner-followups` branch)
   - [ ] accounts proof on `main`
