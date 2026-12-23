@@ -26,6 +26,30 @@ items below, so that each item shows what it already has.
 Background and the record of findings: `docs/SKELETON.md`. The reduction as one theorem:
 `docs/SECURITY_LEAF.md`.
 
+## Risk first: the items that could still fail
+
+Derisking comes before everything else. These are the items where it is **not yet known
+that the thing works**; every other open box is labour (writing, porting, building,
+shrinking) on something whose argument is already in hand. Work these in order; nothing
+below the line is assigned ahead of them. An item leaves this list when its math is
+written and reproduced, whatever the state of its Lean.
+
+| # | item | what is unknown | owner |
+|---|---|---|---|
+| R1 | 2.2.5 comparison of observed wins with kept wins | no bound exists on wins the filter discards; the fallback needs a per-slot classification nobody has written | W2 |
+| R2 | 2.2.4 verifier descent, physical premises | that the actual grants satisfy the release invariant; owner-root and concrete-verifier correspondence | W2 |
+| R3 | 2.2.6 `LocalMatches` | never proved for any service; whether the argument written for 2,754 survives the 2,753 changes | W2, sizing by Dan |
+| R4 | 2.3.2 hypertree laws for the 2,753 trees | eight witnesses missing out of 35 paper items | W2 |
+| R5 | 2.1.6 `deep` | three short terms have no numbers at all | lead (compute), W2 |
+| R6 | 1.5.3 verify cycles | exactly at the call limit; never measured | lead |
+| R7 | 2.1.2 `retained` | main's warm target is 7.296 μG short of the only proof | lead |
+| R8 | 4.1 to 4.3 submission gates | 528 MiB against 32; no route to fit is demonstrated | held behind the proof |
+
+Not risks, by the truth estimate: the security level itself (estimated true excess about
+400 μG against about 22,500 budgeted), and the six price totals as budgets.
+
+---
+
 ## 1. Construction (the 2,753-byte design, on paper)
 
 - [x] 1.1 Byte count: 22,023.99 bits, fits 2,753 bytes; exact replay reproduced
