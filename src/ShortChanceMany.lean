@@ -5,6 +5,7 @@ p where 1 - p ≤ 1/2^395, all succeed with probability at least 1 - 1/2^354 (Be
 arithmetic; it makes no claim about which fuel a given play uses. -/
 namespace Short2755.Primary.RootGame.RetryBudget
 noncomputable section
+set_option exponentiation.threshold 1024
 
 /-- UNTESTED. Bernoulli bound for at most 2^41 requests. -/
 theorem manyShort (p : ℚ) (n : ℕ) (hp : 0 ≤ p) (h : 1 - p ≤ 1/2^395) (hn : n ≤ 2^41) :
