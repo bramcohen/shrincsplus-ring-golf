@@ -841,6 +841,30 @@ retained proof; only genuine residual exceptions may be removed by `keep`. W2 is
 the precise criterion. This is now the sharpest open math item on the reduction side.
 (`Uniform2753KeptA.md` at `e4449f60c` files the compatibility test in full.)
 
+*Filed (W2, `Uniform2753KeptGlobal.md`, `e58883c40`).* Verdict: the mean bridge works
+algebraically; the existing lemma 20 does not prove its physical premise. The required
+inequality is one unconditional statement, `E O ≤ E A + δ` with
+`δ ≤ q(17·2^-256 + 3·2^-272)`, where `A` is the kept-award probability on usable keys.
+With it, `rawLaw` is reflexive, the loss comes from `gap_le_used` at zero as `q·2^-272`
+(not from `mean_gap_le`, which already spends the whole per-action allowance), and `δ`
+goes inside the bias factor before `mixed_horizon`.
+
+**Exact criterion.** With `B` the event "some decomposition and some coupled witness
+violates `valid` or `compare`", `keep = ¬B` is the best admissible choice, and the least
+possible shortfall is `E[1_U·(O − Pr[P])] + E[1_U·Pr[P ∧ B]]`. If the first term
+vanishes by exact disintegration, the second is necessary and sufficient. A sufficient
+physical proof: couple observed wins to unrestricted dispatch wins, find a raw
+exceptional event `X ⊇ P ∧ B` for every comparison, and bound its mass; **a
+deterministic extraction from each violating witness to the same raw trace's first
+exceptional slot would do. None has been exhibited.** A counterexample shows the
+sampled-to-projected inference fails in general: one violating tape per raw win makes
+the projected bad mass 1 while a sampled tape sees it with probability `1/N`.
+
+What survives of the paper lemmas on this route: 11 (release control for the actual
+coupling), 16 (the residual event estimate, now on the raw law, without seven resampling
+witnesses), 18 (pointwise first discrepancy for every comparison on a kept win), 19
+(verifier descent). Ordinary protected events stay inside the retained proof.
+
 **The 17 premises of `fundedRun21`, by supplier on main (Amine, reading only).** None
 has a hypothesis-free supplier. Five need none (three are arithmetic on free prices,
 two are parameters of the claim). The rest: `prior`, `matchKeys` (structural, not
