@@ -958,6 +958,13 @@ only forward it. Smallest adaptation: variants of the three theorems taking
 `(room) (fit : Fits room) (ok : 0 ≤ room + Draw2754.gain)` in place of the ten price
 premises, deleting those lines. Not checked: that the `Fits` and gain produced by
 `pooledBoth` and `allPagesFit` are the same `Fits` (`Uniform2754Ledger:21`) and gain.
+Checked by reading (Amine): they are the same `Fits` and the same gain, and
+`allPagesFit` has no hypothesis beyond `Screened lo hi`, `hi ≤ 2732.58277` and
+`lo + hi ≤ 6237.8397285`. So the variant takes `(lo hi) (screened : Screened lo hi)`
+with those two caps, gets `room`, `fit`, `ok` from `allPagesFit`, and passes them to
+`underAverage`; the old caps, the `replayFits` call and the closing arithmetic
+disappear. `Screened` (the six prices) is still consumed. Amine is writing this
+variant as one file on `bramcohen/amine-s1-RunPooled21`; the lead builds it.
 
 **Interface defect found in `Valid.consistent` on main (W2, source audit of `dd389224`;
 unresolved, fix being worked out).** `Resolver:23` demands `oracle W q = W[addr q]` for
@@ -989,6 +996,13 @@ kept-run interface on main is recorded as **not instantiable as stated**.
 conclusion, first-read proof and extraction map. Recognition stays relative to the
 coupled table; the transport to the winning table and the verifier descent still need
 physical invariants.
+
+*First shortfall term (`Uniform2753Disintegration.md`, `594471cce`).* A coupling that
+makes it zero under program and tape agreement and placement hypotheses, with a
+conditional inactive-block construction; stability of the fixed failures is separate.
+New open point from it: the non-frame fallback of `MeterWired.fixed` at empty history
+cannot see the independent `r`, yet `secretAt(sk, m)` must project to `r(m)`; needs a
+lemma for the relevant kept prefixes or a routing change.
 
 ## Status by stage
 
