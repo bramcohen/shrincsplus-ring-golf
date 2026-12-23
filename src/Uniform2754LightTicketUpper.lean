@@ -36,7 +36,7 @@ theorem TicketInputs.bill_le_ticketUpper (A : TicketInputs) (t : Fin 28)
   apply FitMenu.unit_mono
   simp only [TicketInputs.ratio, dif_pos i.isLt, ticketRatio, if_neg (show b ≠ 7 by omega),
     if_neg (show b ≠ 0 by omega)]
-  exact ⟨le.amount _ _ _ _ _, rfl⟩
+  exact ⟨le.amount _ _ _ _ _, trivial⟩
 
 #print axioms TicketInputs.bill_le_ticketUpper
 end
