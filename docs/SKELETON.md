@@ -21,7 +21,7 @@ moves a cell.
 
 | part | approach | estimate of truth | math | Lean |
 |---|---|---|---|---|
-| **Overall route** | our chain is the first-moment form of the leader's max-form hypothesis; reuse of their bound limited by the range of Q and by what `Screen` asks (item 0) | size model of 9 Dec: 2,753 first moment, 2,745 centred second moment | second moment: `m₂ ≤ μ² + w_max·μ` argued on paper (W2); mean: tables only | none |
+| **Overall route** | our chain bounds the leader's max-form quantity with its own heavy/light discount (`MomentPrice.fee`), not by plain first moment; reuse of their bound limited by the range of Q and by what `Screen` asks (item 0) | size model of 9 Dec: 2,753 first moment, 2,745 centred second moment | second moment: `m₂ ≤ μ² + w_max·μ` argued on paper (W2); mean: tables only | none |
 | **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`Uniform2753Frozen.md`) | integer check passes for the earlier variant; frozen-FTS scripts not rerun | conditional chain in `Uniform2753*`, hypotheses not listed here yet | only a 2,755 candidate exists |
 | P1 `three` | first moment, grid of rows | replay agrees, 1,870.231 | written (w2-three), two inputs open | branch, not on main |
 | P2 `complete` | first moment, 25 rows | none identified | conditional | conditional on main; row 0 written |
@@ -184,11 +184,32 @@ needs no second moment at large `Q`. For small `Q` (≤ 380,688) main uses `mark
 with `L = Q`. Also, a literal replacement by the leader's `Q·B` would lose saturation:
 our `cost(x, Q) = floorQ·Q + 1 − (1 − (x − floorQ))^Q` is tighter than `Q·x`.
 
+**Correction to the lead's reading above (W2, 23 December).** Our chain is not a pure
+first-moment bound. It already uses a truncated second-moment, heavy/light discount:
+`MomentPrice.fee(b, x) = x − cut + cut²/(4b)` with `b = 0.78`
+(`Alias29Conditional.Block.best`, `Alias29Local.Prefix.second`,
+`Alias29Totals.{directFee, linearFee}`). The 22,400 pool pays repair plus
+min(direct, first) plus high and header; 40,000 is a separate linear ordinary bound,
+before high and row inflation; `Alias29ExternalFinish.finish` uses both, with
+saturation. Consequences:
+
+- The "coverage about 0.023 U" in the accounting table is not a certified bound on the
+  raw mean `E[Y]`. A plain `E[max(c, Y)] ≤ c + E[Y]` with the linear budget alone would
+  overshoot the whole allowance, by up to about 17,099 μG at 0.040 before high.
+- So the 9 December idea (heavy/light split) did not fall away in the Lean chain; it
+  fell out of the documentation and the lead's account.
+- A replacement for the tables must certify either the discounted forecast or a
+  genuinely tighter raw mean.
+- If the leader's theorem were used, a finite second moment is not enough: optimising
+  `θ` needs `m₂ ≤ R²/(4A)`, `A = Qr + (Qr)²`, `R` the room left after `Q·B`. At
+  illustrative `B/U = c/U + 0.0224` the largest allowed `log₂ m₂` is −186.9 at `Q = 1`,
+  −146.9 at `Q = 2^40`, −95.9 at `Q = 2^125`.
+
 **Where item 0 stands.** The early-hit side is already ours and already better than the
 leader's (wider range, saturation kept), so the leader's theorem is not to be swapped
 in. The second-moment bound above is available if an excess form is ever wanted. What
-is left of "why are the proofs huge" is one thing: the mean coverage `μ`, computed from
-tables. Asked of W2: a closed form per tier for expected share as a function of count.
+is left of "why are the proofs huge" is the discounted coverage forecast (see the
+correction above), computed from tables. Asked of W2: a closed form per tier for expected share as a function of count.
 
 
 **Derisking item 0 (Bram, 23 December: comparison first).** Assigned to W2, paper only:
