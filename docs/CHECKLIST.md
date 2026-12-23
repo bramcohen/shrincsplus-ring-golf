@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 24 of 216 leaf items checked; 68 more partly there.**
+**Count, 23 December: 25 of 216 leaf items checked; 67 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -199,7 +199,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [ ] Paper arguments (from W2's `R1Checklist`, `c4a809990`)
       - [ ] R1Detached · A closed-read discrepancy may be paid on the detached path before averaging, with no projection over witnesses.
     - [~] R1Detached · The original comparison budget admits the fixed slack divided by biasFactor once, after reserving the retry debit.
-    - [~] R1Control · Signing memory words 0 and 8 encode the two low key limbs and secretAt words 1 and 2 recover them. First half in Lean on `main` at `845b16135`, 23 Dec: `lowLimbsAt` in `Alias29TreeLowLimbs` (Amine); sound build, 122 modules, 0 failures.
+    - [x] R1Control · Signing memory words 0 and 8 encode the two low key limbs and secretAt words 1 and 2 recover them. In Lean on `main` at `2194e5177`, 23 Dec (Amine): `lowLimbsAt` in `Alias29TreeLowLimbs` and `secretLow` in `Alias29ColumnSaltLow`; sound builds, 0 failures.
     - [~] R1Control · A tag-2 ask is Outside, has frame none, incurs zero old price and cannot mark.
     - [~] R1Control · At fixed common answers, low replacement preserves topOps, root, cached and prep.
     - [~] R1Detached · Averaging the low half on a common detached path pays the salt flag by floorQ per tag-2 ask.
