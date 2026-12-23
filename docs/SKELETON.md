@@ -196,6 +196,22 @@ gain on `c`, the prices or the top term. All seven existing `(d, k)` pairs still
 Separately, taking `root_paid` unrounded gives the top term 132.51 bits where 132 is
 charged, free.
 
+**Candidate A is worth nothing in spendable units; baseline kept (W2's own sizing).**
+On main `reducedTier = 1 + 3·massBound`, and `tier − reducedTier` is 2.26e-7. A's
+tighter masses would move that by 1.75e-8, about 17 parts per billion of `q·2^-127`; the
+existing theorem unchanged gets exactly 0 μG and nothing on `c`. The loss allowance is
+used to about 1e-31 of its size, and the unrounded top term saves a fixed
+`0.0094·2^-127`. **So the key masses, the loss allowance and the top term do not bind.
+The security currency is the price pool and the per-query charge `c`**, and unspent
+signer work should be converted there or not at all. A's wire spare is 0.0138 bits total.
+
+What `Row.test` needs per layer (Amine, reading; values checked once by exact integer
+arithmetic): with `NS ≤ NX`, (i) `(NX − NS)·10^7 ≤ q·NX`; (ii) `(q/10^7)^14 ≤
+1/(2^B (2^B − 1))`; (iii) `quant + 2^-86 + miss ≤ 2^-B`; (iv) the gate side conditions.
+(ii) has plenty of room (about 2^-98 against 2^-38); (iii) is the sharp one. A limit-two
+rule replaces `rule_counts` (`Alt131.lean:50`) and must recheck (i), (iii) and the three
+room bounds on `KH·NS`.
+
 The price check itself (`Uniform2753LimitPrice.md`, `uniform2753_limit_price.py`, private
 `bramcohen/w2-reduction` `95a937305`) is a paper work model, no image or Lean claim. **Not
 reproduced by the lead:** the script reads Lean sources across the private tree and did
