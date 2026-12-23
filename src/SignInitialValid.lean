@@ -16,7 +16,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 
 theorem initialState_sign_at_data (submission : Submission)
-    (input : Input submission.sizes .sign)
+    (input : ShrincsGolf.Input submission.sizes .sign)
     (h : LayoutValid submission.layout submission.sizes (submission.image .sign))
     (hsz : (submission.image .sign).byteSize < MAX_PROGRAM_BYTES)
     (hdb : Riscv.dataBase (submission.image .sign) = 16736256)
@@ -28,7 +28,7 @@ theorem initialState_sign_at_data (submission : Submission)
   exact this.trans (List.getElem_of_eq hd _)
 
 theorem initialState_sign_valid (submission : Submission)
-    (input : Input submission.sizes .sign)
+    (input : ShrincsGolf.Input submission.sizes .sign)
     (h : LayoutValid submission.layout submission.sizes (submission.image .sign))
     (hsz : (submission.image .sign).byteSize < MAX_PROGRAM_BYTES)
     (hk : submission.layout.secretKey = 0) (hm : submission.layout.message = 48)
