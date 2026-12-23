@@ -33,7 +33,7 @@ moves a cell.
 | R2 `setup`, `prior` | sampling matches the original | none | `prior` follows from R1 | `factory`, `extPrior` on main |
 | R3 `other`, `bound` | outside queries paid by a one-time allowance | arithmetic only (`Stopped.budget`) | none | the arithmetic |
 | R4 `laws` | tail laws on tree positions; redone for 2,753 | none | none | none |
-| R5 `traces` | averaged bridge with a target (W2), consuming theorem unchanged | none | W2's argument, second-read by Amine, unreviewed; charge of the stake itself open | lemmas on Amine's branch, uncompiled |
+| R5 `traces` | averaged bridge with a target (W2), consuming theorem unchanged | none | bridge argued by W2 and checked against sources by Amine; the content, `E[actual] ≤ E[chance] + E[gap] + E[exceptional]`, has no argument | lemmas on Amine's branch, uncompiled |
 | R6 `rest`, `small` | secret-address event must sit inside the per-query bad event | accounting read: no slack outside `c` | the real bad event is written nowhere | none |
 | I1–I5 images | whole-run theorems per image | keygen bound 491,162 above budget 395,263; verify unmeasured | keygen written; sign conditional on `Links`; verify three sections | keygen on main |
 | A admission | direct | n/a | n/a | proved for 2,755 |
@@ -245,6 +245,20 @@ stake at a key has no relation to the real game at that key. Two ways out, neith
 
 State of R5 after this: route chosen on paper (b); the per-key charge of the stake itself
 (`Charged … (T − gap − exceptional)`) is still the assumed premise `traces`.
+
+Amine's second read against the sources (23 December, nothing compiled): step 1 checks,
+line by line (`Kernel.actual` depends on the key only through the seed; `optionPay none
+= 0`; `traces` quantifies every key). Two refinements:
+
+- The corrected per-key statement, `stake k − gap k − exceptional k ≤ chance k −
+  extraRetry k`, is not refuted by step 1, because at `none` keys its left side is 0. It
+  is unproved, as is the side condition `stake k − gap k − exceptional k ≤ 1`.
+- (b) relocates R5; it does not make it free. The content is one inequality in averages,
+  `E[actual] ≤ E[chance] + E[gap] + E[exceptional]`, plus the priced witness `Charged`
+  asks for.
+
+**R5 as it now stands, one line:** prove `E[actual] ≤ E[chance] + E[gap] + E[exceptional]`
+for the actual player, with `E[gap]` and `E[exceptional]` inside their budgets.
 
 #### Where the upper trees are (reader's trace, 23 December; statements read, nothing built)
 
