@@ -1013,6 +1013,23 @@ budget constant; none mentions tree-path digits or hypertree widths. The one thi
 watch is the ticket type, which follows the digest parameters. Not read: the values of
 `npos`, `Zm`, `remainder` and the definition of `physical`.
 
+Where the upper trees enter `underAverage` (Amine, same day, reading only). Only through
+four definitions in one old file, `src/MomentKeyMass.lean`, reused unchanged by the 2,754
+modules:
+
+| definition | content | 2,753 |
+|---|---|---|
+| `Failures` | four sets of positions: `leaf`, `branch`, `suffix`, `top` over `Fin 512 × Fin 992 × Fin 512 × Fin 412` | the leaf counts 512 / 992 / 512 / 412 are the same in the 2,753 design, so the types carry |
+| `strong` | set sizes ≤ 614,407 / 82 / 2 / 0 | to recheck |
+| `usable` | set sizes ≤ 614,407 / 145 / 12 / 5 | to recheck |
+| `Laws` | seven `Joint` bounds: every `k`-subset of positions lies in the bad set with probability ≤ `d^-k`, with `(d, k)` = (2^19−1, 110), (2^23−1, 58), (2^28−1, 3), (2^34−1, 1), (2^23−1, 121), (2^28−1, 13), (2^34−1, 6) | the numbers `d` come from the per-tree search failure rates, which change with the word rule and moduli: **the one input to re-derive**, with `strongMass` and `usableMass` re-proved |
+
+Everything else in the statement (`Comparison`, the costs, `quote`, `Input`, `Fits`, the
+gain, `perAction`, `biasFactor`, the `2^-132` term) is lower-block or budget. Candidate
+supplier of `Laws` for actual keys: `forestBound` (`Uniform2754FinalForest.lean:32`), not
+read. One point Amine could not settle: whether `Site`, `width` and the 44 slots inside
+`Event.regular` are lower-block quantities (the names suggest so).
+
 Decode and reduce lower counts (Amine, same day, reading only): the smallest fibre of
 `decode` has density at least `1 − 65/2^64` and of `reduce` at least `1 − 2^-128`, so both
 constants in the chain hold; the hand arithmetic cross-checks against `rate` in
