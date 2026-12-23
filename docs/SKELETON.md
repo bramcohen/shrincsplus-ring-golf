@@ -1011,6 +1011,30 @@ New open point from it: the non-frame fallback of `MeterWired.fixed` at empty hi
 cannot see the independent `r`, yet `secretAt(sk, m)` must project to `r(m)`; needs a
 lemma for the relevant kept prefixes or a routing change.
 
+### The security leaf for 2,753: one conditional theorem (W2, 23 December)
+
+`docs/SECURITY_LEAF.md` (copy of W2's `Uniform2753SecurityLeaf.md` at `ff59e753a`) is
+now the math-stage record for the reduction; it replaces the separate Kept notes. A
+conditional paper theorem, not a port. Template: main `dd389224` with the consistency
+repair `bramcohen/valid-local`.
+
+**Statement.** For the 2,753-byte service, a player of the matching size and
+`3 ≤ Q`, `Q − 2 ≤ 2^127`: if the five groups of premises below hold, then
+`Pr[win] ≤ Q·2^-127`.
+
+| # | premise group | paper lemmas | main open obligations |
+|---|---|---|---|
+| 1 | data and outer transfer: domain, key law, forest, refreshed trial with cutoff and top-miss filters, masked installation bound with fixed loss `F ≤ 2·2^-127` | 1-8, 12-13 | port domain, placements, short bank, the miss implication and the forest; physical mask identification |
+| 2 | a total family of executions with `valid` and `compare`, short-prefix `clear`, causal certificate, record identities | 9-11, 14-15, 18-19, 21-22 | recognition at the coupled table forces the predecessor at the winning table (unique offer, carry, byte binding); unselected steps; forced descent |
+| 3 | the global comparison `E O ≤ E A + δ`, or receipts per usable key | 16-20, 29 | the projected event bound, or the per-key classifications, predictable slots and cover |
+| 4 | `LocalMatches` for the ported bank | 10, 14a, 15 | port codec, sums, gates, carries, bank, signer, cache and call proofs from the 2,754 service; short success forces the long response |
+| 5 | prices: `room`, `Fits room`, `0 ≤ room + gain` | 23-28, 30 | assemble the invoice proofs for one version of the construction (the six prices) |
+
+Proof from the premises uses only theorems on main plus one generalization
+(`mixed_horizon` with a fixed loss `F` in place of `2^-132`). The global route must
+enter before the schedule split; the receipts route spends the whole per-action
+allowance and `δ` is never added to it.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
