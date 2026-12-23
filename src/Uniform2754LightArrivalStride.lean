@@ -28,8 +28,8 @@ theorem arrival_stride (u b q r : ℕ) (w : Window) (n e : ℕ)
   have cq := groups_le w u b q size hy hz
   have cr := groups_le v u b r vs hy hz
   rw [arrival_eq, arrival_eq, incomingWord_expansion, incomingWord_expansion]
-  change entry r (ArrivalExpansion.groups v u b r) n e =
-    entry q (ArrivalExpansion.groups w u b q) n e
+  change ArrivalExpansion.entry r (ArrivalExpansion.groups v u b r) n e =
+    ArrivalExpansion.entry q (ArrivalExpansion.groups w u b q) n e
   rw [← table_entry r _ cr n (by omega) e he,
     ← table_entry q _ cq n (by omega) e he, same]
 
