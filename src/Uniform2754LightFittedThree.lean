@@ -1,6 +1,7 @@
 import Uniform2754LightFirstThree
 import Uniform2754LightTerminalThree
 import Uniform2754LightFittedLoad
+import Uniform2754LightFittedFour
 
 /-! UNTESTED. Load three of the fitted invoice: the first source is zero and the terminal limit is `Lthree`, so the
 joined bound depends on the occupancy bases alone.  Same shape as `FittedLoad.four`. No `sorry`. -/
