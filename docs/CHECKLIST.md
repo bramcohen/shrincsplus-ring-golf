@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 22 of 205 leaf items checked; 68 more partly there.**
+**Count, 23 December: 23 of 206 leaf items checked; 69 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -288,8 +288,9 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [~] the stage-mark rule made consistent in R1Stages and R2Upper (the consolidated assembly has it; the two notes still carry the old rule) — W2 says done on paper in `f9e892e93`, unread
   - [~] leftover R is exactly zero, written as a required statement: an uncovered per-tick class costs about half the whole budget, so the three residual units are not a contingency — W2 says done on paper in `f9e892e93`, unread
   - [ ] meter transport, the sixth premise (W2 handoff, hard item 2): synchronized views give identical next requests and grants under both overrides including failed prefixes; `recreate` by chronological induction; fee sum and hit union replayed from the terminal state; averaging before the grouped induction. With a local Fable agent, 23 Dec
-  - [ ] guarded visit (W2 handoff, hard item 3): refresh preserves the first failed stage and the calls; conditional call moment for fresh and reused visits; `rareDraw` under the screen. Unowned
-  - [ ] short reliability bound in Lean: `shortChance (2^25) 0 ≤ 2^-395` (Amine)
+  - [~] guarded visit (W2 handoff, hard item 3): on paper, unread (W2, `Uniform2753R3Guarded.md` `092887ce6`): failed-stage and count replay under an extended lock; fresh and reused visits under the strict budget with the 65,520.71 ceiling; rare draw under the screen from a summed strict rate below 2^-18. Under the screened census, bills and placement hypotheses
+  - [x] short reliability bound in Lean: `shortChance (2^25) 0 ≤ 2^-395` in `ShortChance` (Amine), on `main` at `c6f29c949`, 23 Dec; sound build, 149 modules, 0 failures
+  - [ ] the residual step of `Sparse` with the short bound substituted, and the `NewFails` replacement (private tree)
   - [ ] price-zero lemma: no classification on any represented layout implies price zero, for root and quarter (Amine)
   - [ ] loss bound on the enlarged domain
   - [~] zero debit on quarter and root ticks, and decoder disjointness: used by several notes, proved by none — W2: synchronized zero-debit proof added to the owner note; decoder disjointness not reported; unread
