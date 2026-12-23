@@ -730,6 +730,20 @@ pool by 225.23 μG. So: keep its run and `Evidence` wrapper, and rebase its pric
 on the current `pooledBoth` with `underAverage`. That is a new theorem to state, small,
 and is the Lean skeleton's security leaf.
 
+**Three mismatches between the paper reduction and these inputs (W2, first pass; open
+items for the math stage, not failures).**
+1. *The 2^-132 is already spent.* `FinalEager21.experimentBound` spends it on the
+   excluded event (some message over the cutoff), not on a missed top selection (R4).
+   A second 2^-132 cannot be added, so a top-selection miss has to be shown to give no
+   live win, or be covered inside the ideal or the paid loss.
+2. *The short signer.* `PhysicalExecution.clear` uses the `2^26` line, so the adopted
+   signer fuel of `2^25` (R14a) needs explicit compensation wherever the short signer
+   can disagree with the game when `clear` holds.
+3. *Pointwise, not in probability.* `Execution.compare` needs `OutsideOK` and
+   not-`Certified` at every point, and `Receipts.classified` needs seven single or
+   double resampling witnesses and covers at every point. The paper's lemma 20 gives an
+   unconditional probability, which does not imply either.
+
 ## Status by stage
 
 Every part of the proof moves through four stages, in this order. A later stage is not
