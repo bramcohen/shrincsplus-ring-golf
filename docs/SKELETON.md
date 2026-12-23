@@ -1299,6 +1299,27 @@ row. Local guard moments and samples do not certify it. This is the second-momen
 study is estimating `M₂` and the size-biased tail next, to say which of the three would
 capture how much.
 
+**How much each inequality would capture (local study, section 7 of the same report;
+two independent estimators, a two-target one validated on seven shortened rings at 0.91
+to 1.14, and the size-biased sample; estimates, not claims).** At window H, in μG,
+against 22,539 booked:
+
+| route | two-target | size-biased | range |
+|---|---|---|---|
+| the excess `E[(Y − c)^+]` itself | 289 | 429 | 250 to 550 |
+| (3) size-biased tail, `μ·Pr*[Y > c]` | 485 | 722 | 420 to 900 |
+| (2) truncated second moment, `E[Y − Z] + E[Z²]/(4c)` | 454 | 791 | 410 to 950 |
+| (1) plain second moment, `M₂/(4c)` | 1,273 | 1,490 | 1,100 to 2,200 |
+
+So even the plain second-moment bound would pay about 1,300 where the first-moment route
+pays 22,539, and the truncated form or the weighted tail would pay about 450 to 800.
+`M₂/μ² ≈ 27`. The second moment is carried by histories that cover one whole path (in
+3,256 of 3,350 weighted histories the second target stays on the first target's site
+through all 46 rows); 96% of the excess comes from per-history coverage between `2^-74`
+and `2^-68`. The tail is resolved for these three inequalities (sample now reaches
+`2^-60`); not for third moments or above, and a class of histories the estimator never
+visits (several fully covered paths at once) cannot be excluded.
+
 On the direct lane (W2): the stored 12,628.38 is neither a bound on the clipped quantity
 nor on the unclipped coverage mean. `Block.direct` is a fee majorant and `first` a mean
 majorant; `ChainBinsReplay.cell` takes `min ≤ left` and pays `direct` alone. So it is a

@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 10 of 120 leaf items checked; 45 more partly there.** Update this line whenever a box
+**Count, 22 December: 10 of 120 leaf items checked; 47 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -75,8 +75,8 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
 - [ ] 1.6 Estimate of true security (the design is to be judged on truth, not on proof ceilings)
   - [ ] 1.6.1 Few-time signature: true coverage at the binding window against the ~22,500 μG the proofs budget
     - [~] first estimate: mean 13,600 μG, max-form excess about 400 μG (one study, validated on small rings, not yet second-checked)
-    - [ ] upper tail of the per-history coverage resolved (the max form depends on it)
-    - [ ] second moment and size-biased tail estimated (which inequality captures how much)
+    - [~] upper tail of the per-history coverage resolved (sample now reaches `2^-60`; two estimators agree within a factor 1.2 to 1.9; not second-checked)
+    - [~] second moment and size-biased tail estimated: excess 250 to 550 μG; weighted tail or truncated second moment would pay 410 to 950; plain second moment 1,100 to 2,200 (not second-checked)
     - [ ] second check by an independent method or party
     - [ ] same estimate for the leader's few-time signature
   - [x] 1.6.2 Hypertree: closed-form ledger; floor exact, 66.4 μG of interface slack, tails negligible; reproduced
