@@ -47,7 +47,18 @@ that back, cumulatively:
 | our sums and cuts | +1.99 |
 | doubled HT1 / HT2 leaves | −0.0065 (fits, the known spare) |
 
-So every one of the four deviations is needed to reach 2,753; none is incidental. Tweaks
+So every one of the four deviations is needed to reach 2,753; none is incidental.
+
+*Our few-time signature against the leader's, in numbers (W2, same day).* On wire the
+two are nearly the same size: our fields are 6,741.14 bits against their 6,742.26
+(1.13 smaller), offset by one more salt bit, 0.17 at the top and carry rounding, a net
++0.026 bits. The leader already spends 22,031.995 of 22,032 bits, so the 8 bits the
+hypertree must give back are simply the one byte of the record we are trying to beat,
+not a larger few-time signature. On security, in μG (10^-6·2^-127): our per-query floor
+`c` is 977,099 against their 948,148, ours larger by 28,951; their strong-window total
+is about 999,895 or 1,136,969 depending on the bound; our 22,400 pooled and 40,000
+linear terms are smaller than their excesses numerically but are different inputs to
+different bounds, so **no ordering of total security follows from these figures**. Tweaks
 have to be found inside or beyond this set, not by retreating toward the leader.
 
 *Verify: the eight routines shared with sign are word-for-word identical (Dan, 23
