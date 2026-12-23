@@ -24,6 +24,7 @@ theorem checkFieldCap_iff (q D : ℕ) (p : Menu) (f : Bool → Window → ℕ)
       capFailure q D p f a h w ≤ 0 ↔
         factor q D p h w = 0 ∨ f h w ≤ a * factor q D p h w := by
     unfold capFailure
+    dsimp only
     split
     · rename_i yes
       exact iff_of_true le_rfl yes
