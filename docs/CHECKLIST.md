@@ -188,7 +188,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [ ] Execution · Show opening, place, helper membership and response agree with the short physical signer on clear paths, including retries and failures.
     - [ ] Execution · Derive every emitted field from the specified sends and common data, including inactive cases and failed attempts.
     - [ ] Execution · Check the port's actual mask, upper and inactive controls preserve the canonical independence used in the lower proof.
-    - [ ] Accounting · Cover all remaining nonlocal hidden inputs and protected outputs on the same path without overlapping tick fees.
+    - [ ] Accounting · Cover all remaining nonlocal hidden inputs and protected outputs on the same path without overlapping tick fees. **(Obstruction found 22 Dec: the two-start premise of the carried argument (`Alias29ReductionChain` §11) is not supplied by the 2,753 port, so the old per-leaf interpolation cannot be imported; needs packet-level release evidence or a different proof)**
     - [ ] Accounting · Classify remaining repeated-stage and exceptional payments within the residual allowance or prove those cases impossible.
     - [ ] R2 · Prove the accepting log forces the descent and byte-binding conclusions, or provide a priced event for each additional discrepancy.
     - [ ] Integration · Combine the covers with the common schedule, fixed losses and retry bound, leaving no positive unpriced residual.
