@@ -45,6 +45,11 @@ theorem root_pos (h : Hash) (sk : SecretKey) : 1 ≤ hashCalls h (root sk) := by
   refine le_trans ?_ (hashCalls_le_bind h _ _)
   exact coefsM_pos h _ _ _ _
 
+/-- UNTESTED. The root field of the physical plan is `root`, by its definition only. -/
+theorem plan_root (sk : SecretKey) (step : Picked → BitVec 256 → Loop.Body) :
+    (plan sk step).root = root sk := by
+  simp only [plan]
+
 /-- UNTESTED. The first charged request of the physical signer, from the linking premises alone. -/
 theorem usedAt_pos_physical (sk : SecretKey) (step : Picked → BitVec 256 → Loop.Body)
     (P : Picked → BitVec 256 → Loop.Guard) (h : Hash)
@@ -55,8 +60,12 @@ theorem usedAt_pos_physical (sk : SecretKey) (step : Picked → BitVec 256 → L
       Loaded (st10 u) t ((plan sk step).left v) ((plan sk step).right v) →
         ∀ a, P v a (done t a)) :
     ∀ msg, 1 ≤ Short2755.Primary.RootGame.Alias29.External.Projection.usedAt h sk msg :=
-  fun msg => (root_pos h sk).trans
-    (Startup.usedAt_ge_root h sk msg (links (sharedPhysical sk step) P (attempts msg) (guard msg)))
+  by
+  intro msg
+  have H := Startup.usedAt_ge_root h sk msg
+    (links (sharedPhysical sk step) P (attempts msg) (guard msg))
+  rw [plan_root] at H
+  exact (root_pos h sk).trans H
 
 #print axioms root_pos
 #print axioms usedAt_pos_physical
