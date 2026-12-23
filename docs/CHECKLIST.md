@@ -291,7 +291,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [ ] `other`: exact fold and supplier on its heaviest rows
     - [ ] a kernel-checkable supplier tight enough to fit (tighter pre-reset construction, or the exact fold checked block by block)
     - [~] the wiring theorem: `censusMass_of_dpMass` written (Amine, public branch), building
-    - [ ] regenerated profile fits. Note (Amine, from source): the fits consume the mass only through one quote-weighted total per cell and degree, with non-negative weights, so individual profiles may be loose as long as that total fits
+    - [ ] regenerated profile fits. Note (Amine, from source): the fits consume the mass only through one quote-weighted total per cell and degree, with non-negative weights, so individual profiles may be loose as long as that total fits The weighted form is already on `main`: `projectedSound_of_census` takes `CensusRow`, one inequality per projected cell and degree on the quote-weighted census total, so the thing to certify is one number per cell and degree. Monotonicity of the total in the mass (to pass from per-profile bounds to the row) is not stated on `main`
   - [ ] A4 one instantiated service and image theorem (the port)
   - [x] independent review of the assembly, A1, A2, R4 and the R2 repairs (`lead-build/mine/ASSEMBLY_REVIEW.md`, 23 Dec): no wrong arithmetic, no dependency cycle, no pairwise conflict found; one inconsistency (stage marks 5 and 6), repaired by A2 at zero budget cost
   - [~] the stage-mark rule made consistent in R1Stages and R2Upper (the consolidated assembly has it; the two notes still carry the old rule) — W2 says done on paper in `f9e892e93`, unread
