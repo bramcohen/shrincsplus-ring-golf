@@ -258,6 +258,26 @@ Rate: 1.223 unscaled μG per unit of `Q2`, conditional and linear only locally. 
 restating the acceptance constant through the ring-layer scale, as the 2,754 retarget did
 with 4379/4002. Held as candidate B: taken only if phase two shows the room is needed.
 
+How the acceptance scale was moved last time, hence what candidate B would touch (Amine,
+reading only). `scale = 4379/4002 = 151/138` is the ratio of digest acceptance between
+the 2,754 and 2,755 digests. The whole ledger scales, not just the pool slice:
+
+- **exact scaling theorems, no assumptions** (`Uniform2754DrawScale.lean:15-23`):
+  acceptance, copies and odds each equal `ratio ×` the old one;
+- **old statements consumed scaled:** the pass chance, the price partition, every unit
+  cap (`unitCap = ratio × Load.unitCap`);
+- **identical, not scaled:** the conditional draw law (`same_draw`, `same_batch`), which
+  is why the ring-layer price proofs on the draw side were reused unchanged;
+- **budget side:** table costs multiplied by `scale`, and `Ledger2754.unscaled` divides
+  back, so the old ledger consumers see unscaled amounts;
+- **re-proved by hand:** the odds and pay caps against the new acceptance, the early
+  price tables, the whole signing certificate, and about a dozen literal constants
+  (`Margin`, `Budget`, `Ledger`, `HeaderLedger.gain`, `Signing`).
+
+That mechanism moves `K`. Candidate B moves `Q2` (16,773), which appears in the copies
+count and the acceptance literal; whether the same three scaling theorems cover it is not
+checked.
+
 Cycles do not convert to wire bits: the best found is 0.00003 bits. The only wire trade
 is HT3's fourth modulus 56 → 57, +0.0255 bits for 32 sign and 32 keygen reserve.
 
