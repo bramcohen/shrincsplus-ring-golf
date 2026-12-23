@@ -21,9 +21,9 @@ namespace FeeArrays
 private theorem skip_prefix (f : ℕ → ℕ) (r n : ℕ) (hr : r ≤ n)
     (z : ∀ a < r, f a = 0) :
     (∑ a ∈ range (n+1), f a) = ∑ x ∈ range (n-r+1), f (r+x) := by
-  have prefix : ∑ a ∈ range r, f a = 0 :=
+  have pre : ∑ a ∈ range r, f a = 0 :=
     sum_eq_zero fun a ha => z a (mem_range.mp ha)
-  rw [show n+1=r+(n-r+1) by omega, sum_range_add, prefix, zero_add]
+  rw [show n+1=r+(n-r+1) by omega, sum_range_add, pre, zero_add]
 
 def offsetCell (D j s r x i : ℕ) (F G : Side) :=
   if j-i ≤ D-x+s then rawEntry s r (r+x) (r+i) (D-x+s) (j-i) F G else 0
