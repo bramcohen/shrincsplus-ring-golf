@@ -1896,6 +1896,7 @@ globs = [
   "DualRows",
   "Entry",
   "EvaluatedEcallFailure",
+  "EvaluatedExecuteStable",
   "EvaluatedExecuteZero",
   "EvaluatedFaultStable",
   "EvaluatedFetchNone",
