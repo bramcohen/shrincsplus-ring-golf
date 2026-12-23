@@ -1950,6 +1950,7 @@ globs = [
   "Gap",
   "Geometry",
   "GetByteWriteNe",
+  "GetByteWriteRange",
   "GridOrder",
   "Guard",
   "GuardLink",
