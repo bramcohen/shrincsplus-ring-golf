@@ -89,6 +89,25 @@ theorem fundedRunPooled21 {D : Finset Query} (lower : K → ProbComp (Seed D)) (
     (add_le_add le_rfl (mul_le_mul_of_nonneg_left ideal bot_le))
 #print axioms fundedRunPooled21
 
+/-- UNTESTED. Forwarding variant of `fundedGuide21`: with the price block given as `Screened lo hi` and the two pooled bounds there is no `choose` left to build a ledger from, so this has the statement of `fundedRunPooled21` and forwards to it. -/
+theorem fundedGuidePooled21 {D : Finset Query} (lower : K → ProbComp (Seed D)) (g : Seed D → Failures)
+    (prior : 𝒮[keys >>= lower] = 𝒮[original D])
+    (matchKeys : ∀ k, ∀ t ∈ support (lower k), fail k = g t)
+    (trees : Forest g)
+    {lo hi : ℚ} (screened : ClosedHigh.Screened lo hi)
+    (high : hi ≤ 273258277/10^5) (pool : lo+hi ≤ 62378397285/10^7)
+    (qLow : 3 ≤ Q) (qHigh : Q-2 ≤ 2^127)
+    (receipts : ∀ k ∈ support keys, usable (fail k) →
+      Fresh.Kept.Evidence (ξ k) (p k) (fail k) (x k) (a k) (observedWin trial win k))
+    (okRun : ∀ k, LocalMatches z k)
+    (ideal : expectedValue ($ᵗ SecretKey : ProbComp SecretKey)
+      (fun k => (runPackets Q z opponent k).ideal) ≤ expectedValue keys (observedWin trial win)) :
+    Pr[InstallGame.wins Q | experiment (candidateRun z) opponent] ≤
+      ENNReal.ofReal (((Q:ℚ)*(1/2^127)):ℝ) := by
+  fundedRunPooled21 ξ fail p Q x a keys trial win z opponent lower g prior matchKeys trees screened high pool qLow qHigh
+    receipts okRun ideal
+#print axioms fundedGuidePooled21
+
 variable {J : Type} [Fintype J] [DecidableEq J]
     (sites : SecretKey → Experiment.Placement ↥(runDomain z opponent) J)
 
