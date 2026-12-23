@@ -129,7 +129,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [ ] lands on `main` with no hypotheses
 - [ ] 2.1.3 `three` (1,870.2 μG)
   - [x] the branch `bramcohen/w2-three` (73 modules, the three-grid opening) builds sound in isolation (6,396 modules, 0 failures, 0 private-only imports) and is merged on public `main` at `211d92210`, 23 Dec. This attaches the root's files to `main`; it does not by itself say the root's price is proved
-  - [~] grid (W2's branch; built and merged, see the line above; whether it proves the full grid statement is not yet read)
+  - [~] grid (W2's branch; built and merged, see the line above; first read by greimela, 23 Dec: `Grid.byGrid` gives total cost of the triple rows ≤ the three target price, but still takes as hypotheses a menus object (`WaveCap` and `BinBound` for all dates from the aligned start), a caps object with a cap for each eligible atom and target prefix, and a per-load overrun bound; so it is a reduction to those, not a closed proof)
   - [ ] grid cap and excess proof
   - [ ] lands on `main` with no hypotheses
 - [ ] 2.1.4 `complete` (376.5 μG)
