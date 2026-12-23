@@ -167,7 +167,17 @@ column. W2 confirms both are numerically unchanged for the adopted design: the s
 39, 135, `Q2 = 16773` and 4379 give identical acceptance, and `npos` = (78517370880,
 27783069696, 838860800) from unchanged deep counts. So the price room carries. Amine also
 settled that `Site` (`Fin 2049`), `width` (16, 32, 64) and the 44 route bits are
-ring-layer constants.
+ring-layer constants. Which copies the ledger uses (Amine, reading): `Short2755.npos`
+and `Short2755.acc` (`src/Short2755.lean:67-76`); `Alt131.acc = acc` is proved in
+`Targets.lean:10-11`, while equality of the two `npos` copies holds by identical source
+lines only, with no theorem. The 2,754 modules redefine neither. So a design that moved
+the tree sizes would have to change exactly `Short2755.lean:67-76` and the Alt131 copy.
+
+First phase-one finding (W2, to be sized): `Uniform2753TopScan.root_paid` gives
+`717·2^-142` for the top miss before `emptyBound` rounds it up to `2^-132`, a factor
+1,024/717 = 1.43 (0.51 bits) on the top term given away by rounding; what that is worth
+in the final inequality is pending. The
+signer-fuel lemma is filed as R14a and upper-chain item 34 (`c6dd232c8`).
 
 The price check itself (`Uniform2753LimitPrice.md`, `uniform2753_limit_price.py`, private
 `bramcohen/w2-reduction` `95a937305`) is a paper work model, no image or Lean claim. **Not
