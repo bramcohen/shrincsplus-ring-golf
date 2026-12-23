@@ -1980,6 +1980,7 @@ globs = [
   "HonestSignCharge",
   "HonestSuccessExec",
   "HonestSuccessIff",
+  "HonestSuccessReadback",
   "HonestVerifyCap",
   "HonestVerifyCharge",
   "ImageShortValid",
