@@ -32,7 +32,9 @@ have may be tweaked, especially in the hypertrees, where a tweak gives more secu
 room or enables a simpler proof.
 
 *How far the leader's hypertree is from fitting (W2, 23 December, exact integer products
-on the wire, ring layer unchanged; not reproduced by the lead).* Substituting the leader's
+on the wire, ring layer unchanged; reproduced by the lead from `uniform2753_ht_swap.py`
+at private `bramcohen/w2-reduction` `88fabe8b1`: 2,755 / 2,754 / 2,754 / 2,754 / 2,753
+bytes along the five rows).* Substituting the leader's
 hypertree as it stands overshoots the 2,753 wire by 6.11 to 8.02 bits (worst case needs
 2,755), and needs 2,275 verification hash calls, 17 over. Our deviations each buy part of
 that back, cumulatively:
@@ -68,6 +70,26 @@ prices the event of exceeding that cutoff at most `2^-388`. So if repricing for 
 presses on the sign cycle limit, a block counter enforcing the cutoff is available, at
 the cost of a completeness abort and a separate security coupling. Preferred: stay
 uncapped if the new bound fits.
+
+### Hypertree choices with the ring fixed: ruling (23 December)
+
+From W2's `Uniform2753Integration.md` (`88fabe8b1`), ranked by proof work saved. **The
+lead adopts the first two; this is the working 2,753 design.**
+
+| # | choice | effect | cost to establish |
+|---|---|---|---|
+| 1 | **adopted:** keep the 124/56 profile, 12-leaf grouped packets, skip-only limit of two, and prove security through `underAverage` | zero wire or call change; the release bound is 24 disclosed starts per packet inside the existing 25-coefficient budget, with no random overflow argument | distinct points, consistent repeated openings, physical release; all hit and rejection rates repriced; the skip predicate's cycle cost |
+| 2 | **adopted:** keep 26 attempts, uncapped | no new cache invariant | reprice the full bound; a metered stop (19.6 billion cycles of room, exceedance ≤ 2^-388) only if that fails |
+| 3 | held in reserve: moduli 120/58 | +0.0033 spare bits, +91 signing reserve, −64 keygen reserve | reopens HT0 and top lists, storage, top label proofs |
+| 4 | deferred: one polynomial per tree | saves 1,599 calls per lower attempt and 282 at top | about 40.5 against 2.3 billion evaluation cycles; new evaluator, addresses, overflow and release proofs |
+
+The 584.63 μG of lower price room is not spendable on any of these: it cannot pay for
+bits, cycles or a new exceptional event. It stays as margin for the prices.
+
+Leader and vendored results that transfer as generic ingredients: `Alias29PortNode.pT_le`,
+`PortProb.pr_prod_le` and `ex_pull`, `PortRaw.node_raw`, `PortAll.pr_join` and `cnd_ge`,
+`BlindGameR97.hqStep_phi_le` and `signStep_phi_le` (for the fixed-horizon induction).
+None supplies the mask law, physical placement, execution or release for the new layout.
 
 ## Status by stage
 
