@@ -36,7 +36,7 @@ written and reproduced, whatever the state of its Lean.
 
 | # | item | what is unknown | owner |
 |---|---|---|---|
-| R1 | 2.2.5 comparison of observed wins with kept wins | no bound exists on wins the filter discards; the fallback needs a per-slot classification nobody has written | W2 |
+| R1 | 2.2.5 comparison of observed wins with kept wins | **attempted 22 Dec, obstruction named, still open** (W2, `Uniform2753R1Replay.md` `9681244c7`): for a fixed prefix, an exterior answer is independent of the starts, and the outside-read condition forces the projection to equal it; qualifying comparisons where it differs are necessarily discarded, and neither a joint win estimate nor a receipts classification follows from the prefix identities. Not a disproof of the global inequality. Needed: the missing inequality as a standalone statement | W2 |
 | R2 | 2.2.4 verifier descent, physical premises | that the actual grants satisfy the release invariant; owner-root and concrete-verifier correspondence | W2 |
 | R3 | 2.2.6 `LocalMatches` | never proved for any service; whether the argument written for 2,754 survives the 2,753 changes | W2, sizing by Dan |
 | R4 | 2.3.2 hypertree laws for the 2,753 trees | eight witnesses missing out of 35 paper items | W2 |
