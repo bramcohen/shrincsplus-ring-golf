@@ -2223,6 +2223,7 @@ globs = [
   "RootFundScheme",
   "RootFundShort",
   "RootFundWindow",
+  "RootFundWindowKeyed",
   "RootGainFinish",
   "RootGainNum",
   "RootGainRate",
