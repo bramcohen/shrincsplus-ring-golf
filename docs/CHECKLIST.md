@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 16 of 169 leaf items checked; 52 more partly there.** Update this line whenever a box
+**Count, 22 December: 17 of 171 leaf items checked; 52 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -82,9 +82,11 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
 - [x] 1.1 Byte count: 22,023.99348 bits on the current layout (low section 2,549 bytes exactly, high section within 204), fits 2,753 bytes; reproduced on the current layout 22 Dec after the earlier replay was found to model the older pilot layout
 - [x] 1.2 Hypertree parameters fixed: moduli 124/56, digits 21/22/21/22, sums 436/396/434/397, skip the two largest digit values
 - [x] 1.3 Few-time signature: unchanged from the present design
-- [ ] 1.3a Hypertree count screen restored (**adopted 22 Dec, now provisional: the strict signing budget does not close with it, see below**; local-width start count at most 2 at all selectors, signer and key selection only; zero wire bits, verifier unchanged; acceptance ratios 0.99967 / 0.99793 / 0.99968 / 0.99784 by layer; supplies the premise the carried accounting argument needs)
+- [ ] 1.3a Hypertree count screen restored (adopted 22 Dec; strict signing budget closes with a child repair, see below; local-width start count at most 2 at all selectors, signer and key selection only; zero wire bits, verifier unchanged; acceptance ratios 0.99967 / 0.99793 / 0.99968 / 0.99784 by layer; supplies the premise the carried accounting argument needs)
   - [x] exact census: accepted counts, hit ratios and new search quotas reproduced, and recounted by an independent direct DP (lead subagent, `lead-build/guardcheck/REPORT.md`)
-  - [ ] hash budget with the screen: **does not close as it stands (W2, 22 Dec).** The reproduced 977 → 627 reserve was computed on the pilot's uncompressed children; on the committed compressed child arrays the strict signing recurrence comes to 65,599.5 against a cap of 65,536, and 65,580.9 even with the reserve at zero. About 326 calls short. Candidates: regenerate tighter child envelopes, recover the calls elsewhere, or a weaker screen variant
+  - [x] strict signing budget with the screen, on the committed compressed child arrays: closes after a child repair (nonzero tangent offsets on ten lower nodes; declared strict tariff unchanged). Strict total 65,520.71 against 65,536; baseline without the screen 65,531.68. Reproduced independently, arrays parsed from the Lean files, every changed line checked as an upper bound at every grid point (1,019,671 line-point pairs, minimum slack exactly 0), bottom-up induction sound. History: the first figure (reserve 627) was priced on the pilot's uncompressed children and was wrong for the committed arrays; with the old envelope the screen fails at 65,599.5
+  - [ ] Lean for the child repair: the existing `tangent` theorem already takes an offset function, but `Line.check`, `envelope` and `rowsOK` assume offset zero with one shared overhead, so the ten variable nodes need generalized checks
+  - [ ] the 26-level `step` recurrence in the script compared line by line with the Lean
   - [x] wire delta zero with the screen in, on the current layout: reproduced; the layout in the script matches the Lean definitions (`NewTop.rad`, `ls`, `fits`; `highs`) by reading; total 22,023.99348 bits, 0.00652 under 22,024
   - [x] retry bound at `2^25` with the screened quotas: recomputed, passes; reproduced (the constants it uses are not yet checked against the Lean statements)
   - [x] the script's census matches the Lean definitions term by term, including the digit `skipOK_iff` misses at the last layer (by reading)
