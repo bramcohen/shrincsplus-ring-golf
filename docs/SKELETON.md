@@ -79,9 +79,27 @@ its statements carry over.
 
 ### Images (I1 to I6)
 
-No statement exists for any of these. Existing material about the images (`Alias29Cycles`,
-`Alias29Cost0` to `Cost7`, `Alias29SearchCost`, `Alias29Blocks`, `KeyFloor.three`) is not
-assembled into them. A reading of what that material proves is in progress.
+No statement of any field exists for the candidate, but whole-run theorems about the images
+do (Dan's reading of 23 December, `seam/FIELDS.md` on his branch; `keygenPhysical` checked
+by the lead at `Alias29SrVerified.lean:25`). Statements were read, not proof bodies.
+
+| image | whole-run theorem on main | gives | open |
+|---|---|---|---|
+| keygen | `keygenPhysical`, no hypotheses | output = ideal key; compressions ≤ 491,162; cycles ≤ `Cycles.keygen` < 2^36 | nothing for termination beyond a short corollary |
+| sign | `SignPhysical.run` (`Alias29SignPhysical.lean:29`) | output = ideal program; compressions = ideal's; cycles < `CYCLE_LIMIT` | hypothesis `Links` for the initial sign state; nothing on main concludes it |
+| verify | none | three section theorems only (520 cycles, 119 steps, 283 steps / 397 cycles) | the whole run |
+
+Per field:
+
+| leaf | keygen | sign | verify |
+|---|---|---|---|
+| I6 termination | proved in substance | conditional on `Links` | absent |
+| I3, I5 verification cycles and compressions | n/a | n/a | absent; no `C` chosen; gates are `C ≤ 551,000` and compressions ≤ 2,259 |
+| I2 compression budgets | deterministic bound 491,162 is above `BUDGET_KEYGEN` 395,263, so a moment statement is needed; none exists | numeric certificate exists (`moment_lt`), expectation statement absent | n/a |
+| I1 completeness | keygen success proved | matches ideal under `Links` | no statement that verify accepts what sign outputs |
+
+Coverage by image, files with step theorems: keygen 8, sign 46, verify 3. The verify image
+is the least covered and carries three of the five fields.
 
 ## What "reasonable confidence up front" needs, in order
 
