@@ -1869,6 +1869,7 @@ globs = [
   "CandidateKeygenCharge",
   "CandidateKeygenReadback",
   "CandidateKeygenStrict",
+  "CandidateSignCharge",
   "CandidateTermination",
   "CanonicalRows",
   "Cap",
