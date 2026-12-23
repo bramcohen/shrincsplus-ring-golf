@@ -2111,6 +2111,7 @@ globs = [
   "RawTrial",
   "Recover",
   "RecoverFinish",
+  "RecoverFinishProcess",
   "RecoverStep",
   "Rect",
   "Refine",
