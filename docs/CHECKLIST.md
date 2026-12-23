@@ -53,6 +53,10 @@ routes. Also found: the retry certificate's proof route needs a one-file repair 
 Background and the record of findings: `docs/SKELETON.md`. The reduction as one theorem:
 `docs/SECURITY_LEAF.md`.
 
+## Target note, 23 December
+
+A 2,753 entry was accepted on 23 December, so the target is now 2,752 bytes (22,016 bits). A candidate parameter set exists (greimela, replayed independently here; figures in the pilot cost model): second hypertree at 960 leaves with a label solution that keeps the digest layout, matched bits doubled at eight positions, salt and radix unchanged; wire 22,015.96 bits, 2,257 verify calls, signing room about 870 calls on the strict screen. NOT yet priced: the few-time charge at about 3% more signatures per instance, and the strict signing tariff on the new arrays. Items below still describe the 2,753 construction until that pricing is in.
+
 ## Risk first: the items that could still fail
 
 Derisking comes before everything else. These are the items where it is **not yet known
