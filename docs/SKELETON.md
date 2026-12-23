@@ -379,6 +379,27 @@ Plan, in the four-stage order (nothing here is started in Lean):
    defined and which of size, signing work, verification work and security it feeds;
    every existing estimator and what it takes as input; every past parameter study and
    its stated conclusion. Output `lead-build/ringknobs/INVENTORY.md`.
+   **Done** (`lead-build/ringknobs/INVENTORY.md`; about 60 of 476 notes opened, scripts
+   classified from docstrings, not run): 36 parameters, 42 estimators, 22 past studies,
+   14 gaps. What it shows:
+   - *Studied and with an estimator:* block caps and sums, rank weights, middle order,
+     flare levels, `K` and `T`, nonce counts, owner matched bits and list caps.
+   - *Never studied for the current design:* the ring modulus 2049 and why it was
+     chosen, the step multiplier, the number of blocks and total directions (every
+     comparison keeps 46), block length, the width set 16/32/64, the rank radices, the
+     alias count 29, the salt length, the node radix, the load cut 28.
+   - *The main gap:* **no estimator takes block shapes, modulus or block count and
+     returns a ledger-level price.** The μG scripts take only `K`; every shape study
+     uses a restricted two-target diagnostic and says its gains are not ledger credit.
+   - *No measured times:* signing and verification exist only as call-count bounds and a
+     static cycle estimate.
+   - Most informative past studies: `GUARD_TRADE.md` with `DECISION.md` (Uniform12
+     chosen over Split13; each guard cap unit costs 2,049 build calls);
+     `Uniform2754.md` with `Uniform2754Prices.md`, `Uniform2754Cost.md`, `Wire2754.md`
+     (the one study carrying a ring knob, `K`, through wire, signing and price together:
+     at `K = 4321` the reserve was 1,628 calls and the pooled room 1,243.93 or
+     1,857.77 μG); `golf/LEADER2.md` (power-of-two ring worse than prime width, on the
+     earlier construction).
 2. **Sensitivities** (W2): for each ring-layer knob, the recomputed effect of one step
    on wire bits, signing compressions and cycles, verify calls and cycles, and the
    security price (pool μG, `c`), as rows on the same constraint sheet as the hypertree
