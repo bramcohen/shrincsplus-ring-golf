@@ -1,5 +1,7 @@
 import RootFundRetry
 import RetryScanShort
+import RetryScanGap
+import ShortChanceMany
 namespace Short2755.Primary.RootGame.CellChoice.Build
 open Windows Coverage Credit Shared RateAudit Grid.Join.CoverageSplit Finset FitsCert
 open Grid.Join.CoverageSplit.RootInactive (both pooled)
@@ -47,6 +49,23 @@ theorem retryRiskBound25 (n : ℕ) (h : n ≤ 2^41) :
     exact ENNReal.ofReal_le_ofReal ((Rat.cast_le (K:=ℝ)).mpr (sub_le_comm.mp b))
   next => exact bot_le
 
+/-- UNTESTED. Expected retry risk at fuel 2^25 with the gap route: at most 1/2^354 for at most 2^41 requests,
+from `RetryBudget.ordinaryFailureShort` and `RetryBudget.manyShort`. -/
+theorem retryRiskShort (n : ℕ) (h : n ≤ 2^41) :
+    expectedValue keys (fun k => retryRisk25 F k n) ≤ ENNReal.ofReal ((1/2^354:ℚ):ℝ) := by
+  rw [←ev_const keys (ENNReal.ofReal ((1/2^354:ℚ):ℝ))]
+  apply expectedValue_mono_of_support
+  intro k _
+  unfold retryRisk25
+  split
+  next ok =>
+    have o := (Masks.exactMask (F k) ok.1).mpr ok.2
+    have b := RetryBudget.manyShort _ n (CountCert.play_unit (F k) (2^25)).1
+      (RetryBudget.ordinaryFailureShort o) h
+    exact ENNReal.ofReal_le_ofReal ((Rat.cast_le (K:=ℝ)).mpr (sub_le_comm.mp b))
+  next => exact bot_le
+
 #print axioms retryRiskBound25
+#print axioms retryRiskShort
 end
 end Short2755.Primary.RootGame.CellChoice.Build
