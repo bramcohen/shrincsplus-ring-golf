@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 29 of 226 leaf items checked; 67 more partly there.**
+**Count, 23 December: 30 of 227 leaf items checked; 67 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -321,7 +321,8 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [ ] public-key root: add the row for the about 2.32 bits the key carries about the top pair (already accounted in the root rate by the factor 5)
     - [ ] header word 0: "site" means the low 40 bits; the decoder masks before computing the site; disjointness for any mask bits; the hidden-input flag compares the full 129-bit node
     - [x] theorem: a circuit query with second index below 8 is never the public-key merge query: `wireCircuit_ne_merge` in `Alias29PkParentApart` (Amine), on `main` at `39f488b86`, 23 Dec; sound build, 0 failures
-    - [ ] the private-side fact that parent queries have second index at most 7 (from `TopSites.range` and `Royal.Ok`), to apply it
+    - [x] top-site queries are never the public-key merge query: `top_ne_merge` in `Uniform2753TopMerge` (Amine, private branch `bramcohen/amine-s1-TopMerge` `3e2b0f11f`), sound build 23 Dec, 1,058 modules, 0 failures. Shorter than planned: the bound is already in the site file's `encode_ok`. Not on public `main`: its import, the 2,753 site file, is private-tree only
+    - [ ] bridge from `Site.query` to `wireCircuit`, if the layer-3 consumer builds its parent query with the latter
     - [ ] the `leaf < 4096` and `nonce < 128` hypotheses of the machine theorems discharged (nobody found doing so)
 
 ### 2.3 Hypertree failure laws for the 2,753 trees
