@@ -1,6 +1,6 @@
 # Skeleton: the whole certificate from its leaves
 
-`src/Uniform2754Skeleton.lean` states one theorem, `certificate_of_leaves`, that derives
+`src/Uniform2754Skeleton.lean` (on branch bramcohen/skeleton, not yet on main) states one theorem, `certificate_of_leaves`, that derives
 `Certificate candidate C` from every item not yet proved. This page lists those items, what
 each breaks into, and what evidence exists. The aim: every leaf stated in Lean and checked
 numerically before bulk proof effort is spent on it.
@@ -100,7 +100,7 @@ have may be tweaked, especially in the hypertrees, where a tweak gives more secu
 room or enables a simpler proof.
 
 *How far the leader's hypertree is from fitting (W2, 23 December, exact integer products
-on the wire, ring layer unchanged; reproduced by the lead from `uniform2753_ht_swap.py`
+on the wire, ring layer unchanged; reproduced by the lead from `uniform2753_ht_swap.py` (private repository, branch bramcohen/w2-reduction)
 at private `bramcohen/w2-reduction` `88fabe8b1`: 2,755 / 2,754 / 2,754 / 2,754 / 2,753
 bytes along the five rows).* Substituting the leader's
 hypertree as it stands overshoots the 2,753 wire by 6.11 to 8.02 bits (worst case needs
@@ -143,8 +143,8 @@ A conditional key average on our side against their strong reference keys. So as
 ours is about 6% better at the long one: the advantage the design is expected to have is
 not visible in what is proved at the point that sets the size.
 
-**Filed and reproduced (`Uniform2753CommonBound.md`, `uniform2753_common_bound.py`,
-`34199c461`; exact rational replay rerun by the lead; no sampled inputs; ceilings under
+**Filed and reproduced (`Uniform2753CommonBound.md` (private repository, branch bramcohen/w2-reduction), `uniform2753_common_bound.py` (private repository, branch bramcohen/w2-reduction),
+`34199c461` (private repository, branch bramcohen/w2-reduction); exact rational replay rerun by the lead; no sampled inputs; ceilings under
 different key hypotheses, so differences of ceilings, not of actual coverage).** All
 nine windows; H is the closest, and ours is lower at every one, by 14 μG at H rising to
 68,705 at O.
@@ -188,7 +188,7 @@ high). So most of the excess is the mean term and the fixed pieces, and the six 
 enter through `s·L`. W2 also notes: no measured full coverage distribution has been
 identified anywhere in the sources.
 
-*The observable at H, for the truth estimate (W2, source audit of `dd389224`).* Fixed
+*The observable at H, for the truth estimate (W2, source audit of `dd389224` (not found, to be traced)).* Fixed
 key; tape of `n = 2^40 + 611,382,492` iid accepted draws, uniform on the live set
 (`Uniform2754DrawLaw:38-56`); `p` = acceptance odds (`DrawExactDraw:12-13`); given the
 tape, `C` = the law-weighted share of tickets for which every one of the 44 places is
@@ -197,7 +197,7 @@ read at the same place (`Alias29ExternalEvent:29`, `Uniform2754FinalEvent:28-52`
 quantity is `E[max(c, p·C)]` on the whole tape, not divided by `n`.
 
 *Proof ceilings against the archived model values (W2; private
-`archive/Uniform2754ChainRimPostLagInputs.md` at `8d1c34f0e`).* The six prices are close to
+`archive/Uniform2754ChainRimPostLagInputs.md` at `8d1c34f0e` (private repository, branches bramcohen/amine-s1-Locate2Active and bramcohen/amine-s1-Locate2Panel)).* The six prices are close to
 the model they were written against: late 1,142.51 against 824.39 (ratio 1.386),
 retained 1.037, incomplete 508.13 against 481.77 (1.055), complete and three
 essentially 1; the mean term 12,628.38 reproduces as an exact integer sum. So **the
@@ -226,8 +226,8 @@ exact) but its "excess" column is to be compared with an estimate of the ring la
 true charge, not with the 22,796 μG our proofs budget.
 
 **The exchange rate between ring-layer coverage charge and hypertree wire bits (W2,
-exact arithmetic at window H; `Uniform2753Windows.md`, `uniform2753_windows.py`,
-`88e93670d`; no claim that other radices satisfy the proof).** Holding the total at the
+exact arithmetic at window H; `Uniform2753Windows.md` (private repository, branch bramcohen/w2-reduction), `uniform2753_windows.py` (private repository, branch bramcohen/w2-reduction),
+`88e93670d` (private repository, branch bramcohen/w2-reduction); no claim that other radices satisfy the proof).** Holding the total at the
 leader's signed `B`:
 
 | node radix | floor, μG | excess the few-time signature may use, μG | wire bits saved against radix 135 |
@@ -260,7 +260,7 @@ are restated over a generic image (the pattern `CheckFull.full` already uses), v
 coverage goes from 2 to 10 of 30 sections and from about 377 to about 613 of 1,843 words.
 The uncovered core (`unpack_sig`, `bgs_verify`, `ht_verify`, `path_slots`) is untouched.
 
-*Follow-up (Dan, `eade5c3bf`; decoding computed, theorem hypotheses read).* **Nothing
+*Follow-up (Dan, `eade5c3bf` (private repository, branch danieljperry/uniform2754-d1end); decoding computed, theorem hypotheses read).* **Nothing
 has to be restated:** all eight routines already have a theorem over an arbitrary image
 with a `CodeAt image base CODE` hypothesis on main (`houtNodeM_spec`, `merge_run`,
 `runChain_spec`, `leafPos_spec`, `divmod128_64_spec`, `Dp.build_run`, `foldBuf_of`,
@@ -287,7 +287,7 @@ uncapped if the new bound fits.
 
 ### Hypertree choices with the ring fixed: ruling (23 December)
 
-From W2's `Uniform2753Integration.md` (`88fabe8b1`), ranked by proof work saved. **The
+From W2's `Uniform2753Integration.md` (private repository, branch bramcohen/w2-reduction) (`88fabe8b1`), ranked by proof work saved. **The
 lead adopts the first two; this is the working 2,753 design.**
 
 | # | choice | effect | cost to establish |
@@ -352,7 +352,7 @@ unless marked):
 | signature size | 2,753 bytes = 22,024 bits | +0.0065 bits | integer product, reproduced |
 | security, prices | pool 6,237.84 μG | +584.63 μG, conditional on six price inequalities | upper chain item 22 |
 | security, upper-tree failure laws | seven `(d, k)` pairs, masses `2^-24`, `2^-160` | unchanged under limit two: stage bounds 0.66–0.86 of `2^-B`, so the same `d = 2^B − 1` with `B` = 19 / 23 / 28 / 34, given the same placement witnesses | same; Amine confirms `d := 2^B − 1` in `Row.test` and that `k` is free |
-| sign compressions | moment 65,536 | 65,414.155, a reserve of 627 calls (977 before limit two) | `Uniform2753LimitPrice.md` |
+| sign compressions | moment 65,536 | 65,414.155, a reserve of 627 calls (977 before limit two) | `Uniform2753LimitPrice.md` (private repository, branch bramcohen/w2-reduction) |
 | keygen compressions | 395,263 | 395,030, reserve 233 | same |
 | sign cycles | 2^36 = 68.72 billion | +7.19 billion with digest fuel 2^25 (−1.20 at 2^26); a projection that may overcharge padding and miss new instructions | same |
 | keygen cycles | 2^36 | large (0.17 billion used in the 2,755 model) | `Alias29Cycles.fixed` |
@@ -391,7 +391,7 @@ First phase-one finding (W2, to be sized): `Uniform2753TopScan.root_paid` gives
 `717·2^-142` for the top miss before `emptyBound` rounds it up to `2^-132`, a factor
 1,024/717 = 1.43 (0.51 bits) on the top term given away by rounding; what that is worth
 in the final inequality is pending. The
-signer-fuel lemma is filed as R14a and upper-chain item 34 (`c6dd232c8`).
+signer-fuel lemma is filed as R14a and upper-chain item 34 (`c6dd232c8` (private repository, branch bramcohen/w2-reduction)).
 
 Phase-one candidate A (W2, from a full retry replay; not yet filed, gates being
 checked): move one unit of digit sum from HT0 to HT3, sums 435 / 396 / 434 / 398, with
@@ -427,14 +427,14 @@ rule replaces `rule_counts` (`Alt131.lean:50`) and must recheck (i), (iii) and t
 room bounds on `KH·NS`.
 
 The price check itself (`Uniform2753LimitPrice.md`, `uniform2753_limit_price.py`, private
-`bramcohen/w2-reduction` `95a937305`) is a paper work model, no image or Lean claim. **Not
+`bramcohen/w2-reduction` (private repository) `95a937305`) is a paper work model, no image or Lean claim. **Not
 reproduced by the lead:** the script reads Lean sources across the private tree and did
 not run from an extracted copy.
 
 ### The constraint sheet, and what phase one found (23 December)
 
 `Uniform2753Constraints.md` with `uniform2753_constraints.{py,json}` at private
-`bramcohen/w2-reduction` `2039b40ae`. **Rerun by the lead in a clean directory with the
+`bramcohen/w2-reduction` (private repository) `2039b40ae`. **Rerun by the lead in a clean directory with the
 JSON alone; the table reproduces.** 40 neighbouring designs recomputed (not derivatives):
 each root modulus ±1, each sum ±1, each cut, leaf calls, limit 2/3/4, group 11/13,
 attempts 25/27, fuel 2^24/2^26, meter, node radix 130/132. A paper work model; new
@@ -517,7 +517,7 @@ room that exists: 584.63 μG of price room, conditional.
 ### `deep`: an exact common assignment exists (lead's agent, 23 December)
 
 Estimate-of-truth entry for P6. Exact integer and rational arithmetic throughout the
-comparisons; **no Lean run**; files in `lead-build/deep-assign/` (`REPORT.md`, scripts,
+comparisons; **no Lean run**; files in `lead-build/deep-assign/` (not in any repository; local to the lead's build machine) (`REPORT.md`, scripts,
 per-cell tables, input hashes). Headline arithmetic rechecked by the lead.
 
 **Result: deep = 1,011.366566 μG, which is 1.615 μG under the 1,012.982 target, with cap
@@ -551,7 +551,7 @@ leaving about 78 μG. Three endpoint tables are in circulation (old 9.4 M ticks,
 Open risk, floating only: if the three short terms must be re-priced with the fresh
 moments, the fine side rises by roughly 30 to 55 μG; the reserve covers it. Assumed, not
 checked: that the fold dominates the physical price (`ProjectedSound`, a hypothesis on
-both routes), that `W5Upper.cpp` implements the Lean fold, and that the cell selection
+both routes), that `W5Upper.cpp` (private repository, branch bramcohen/w5-census) implements the Lean fold, and that the cell selection
 equals the Lean `proj`.
 
 ### Ring-layer parameters: opened for analysis (Bram, 23 December)
@@ -581,8 +581,8 @@ Plan, in the four-stage order (nothing here is started in Lean):
 1. **Inventory** (lead's agent, running): every ring-layer parameter with where it is
    defined and which of size, signing work, verification work and security it feeds;
    every existing estimator and what it takes as input; every past parameter study and
-   its stated conclusion. Output `lead-build/ringknobs/INVENTORY.md`.
-   **Done** (`lead-build/ringknobs/INVENTORY.md`; about 60 of 476 notes opened, scripts
+   its stated conclusion. Output `lead-build/ringknobs/INVENTORY.md` (not in any repository; local to the lead's build machine).
+   **Done** (`lead-build/ringknobs/INVENTORY.md` (not in any repository; local to the lead's build machine); about 60 of 476 notes opened, scripts
    classified from docstrings, not run): 36 parameters, 42 estimators, 22 past studies,
    14 gaps. What it shows:
    - *Studied and with an estimator:* block caps and sums, rank weights, middle order,
@@ -596,15 +596,15 @@ Plan, in the four-stage order (nothing here is started in Lean):
      uses a restricted two-target diagnostic and says its gains are not ledger credit.
    - *No measured times:* signing and verification exist only as call-count bounds and a
      static cycle estimate.
-   - Most informative past studies: `GUARD_TRADE.md` with `DECISION.md` (Uniform12
+   - Most informative past studies: `GUARD_TRADE.md` with `DECISION.md` (private repository) (Uniform12
      chosen over Split13; each guard cap unit costs 2,049 build calls);
-     `Uniform2754.md` with `Uniform2754Prices.md`, `Uniform2754Cost.md`, `Wire2754.md`
+     `Uniform2754.md` (private repository) with `Uniform2754Prices.md` (private repository), `Uniform2754Cost.md` (private repository), `Wire2754.md` (private repository)
      (the one study carrying a ring knob, `K`, through wire, signing and price together:
      at `K = 4321` the reserve was 1,628 calls and the pooled room 1,243.93 or
-     1,857.77 μG); `golf/LEADER2.md` (power-of-two ring worse than prime width, on the
+     1,857.77 μG); `golf/LEADER2.md` (private repository) (power-of-two ring worse than prime width, on the
      earlier construction).
    **Knob sweep on the existing estimators (lead, local agent;
-   `lead-build/ringknobs/sweep/REPORT.md`; 87 one-step neighbours of the 2,754
+   `lead-build/ringknobs/sweep/REPORT.md` (not in any repository; local to the lead's build machine); 87 one-step neighbours of the 2,754
    Uniform12 baseline; every baseline that could be run reproduced).** The security
    columns are the restricted two-target diagnostics (D1 retained prefix, D2 two-target
    joint), which their own notes say are not ledger credit; by the rule above they are
@@ -663,8 +663,8 @@ forms are open. Room: 584.63 μG, or about 675.5 with candidate B.
 | Dual with a 5-load-bin dyadic envelope | 476.55 μG in place of 187.21 | most of the 599 per-row modules; unproved |
 | probability ≤ 1 for the short terms | fails by orders of magnitude | n/a |
 
-**Correction when filed (`Uniform2753ProofTrades.md`, `uniform2753_coarse_screen.py`,
-`cc6d0bba4`): the room is smaller than it looked.** The 584.63 μG is measured against
+**Correction when filed (`Uniform2753ProofTrades.md` (private repository, branch bramcohen/w2-reduction), `uniform2753_coarse_screen.py` (private repository, branch bramcohen/w2-reduction),
+`cc6d0bba4` (private repository, branch bramcohen/w2-reduction)): the room is smaller than it looked.** The 584.63 μG is measured against
 the 2,753 quote; the batched lower targets that the Lean actually proves already spend
 336.21 μG of it. So:
 
@@ -688,7 +688,7 @@ Where the 336.21 goes, by line (Amine, literals read from main, sums exact):
 
 So nearly all of it is one line: the batched `late` cap of 1,144 against 829.9 in the
 quote. **It is cost, not headroom (W2, source audit of the late assembly branch
-`w6-late-assembly` `375d6f7b`):** the weighted late route sums `weightedDirectClosed`
+`w6-late-assembly` `375d6f7b` (on branch bramcohen/w6-late-assembly, not on main)):** the weighted late route sums `weightedDirectClosed`
 723,609,753 + `weightedProjection` 89,609,654 + `weightedIncompleteClosed` 384,789,314 =
 1,198,008,721 ticks = 1,142.510 μG, and `weightedLateAt` requires that sum under the
 cap. Headroom in 1,144 is 1.49 μG; `Batched:25` is only a legacy floor. So the weighted
@@ -718,7 +718,7 @@ the limb check, `countLive`. The division back to the old ledger needs
 
 ### Phase two, six-price screen: hold the room (W2, 23 December)
 
-`Uniform2753SixPrices.md` and `uniform2753_six_prices.py` at `01cb79de5`. Source audit
+`Uniform2753SixPrices.md` (private repository, branch bramcohen/w2-reduction) and `uniform2753_six_prices.py` (private repository, branch bramcohen/w2-reduction) at `01cb79de5`. Source audit
 only: no builds, check hours unknown, sizes are visible source closures before staging
 (the "missing" column counts unresolved, mostly generated, modules), so they cannot be
 added or read as proof size.
@@ -727,7 +727,7 @@ added or read as proof size.
 |---|---|---|---|---|---|
 | three | 1,870.23 | `ChainThreeGrid` | 19.3 | 0.92 | 328 |
 | complete | 376.55 | `CompleteInvoice` | 15.4 | 0.01 | 313 |
-| incomplete | 508.13 | `IncompleteD1CellCheck` | 20.4 | 2.83 | 448 |
+| incomplete | 508.13 | `IncompleteD1CellCheck` (not found, to be traced) | 20.4 | 2.83 | 448 |
 | late | 1,144 (1,142.51 used) | `ChainLateProofDpWeightedFinal` | 27.9 | 5.45 | 628 |
 | retained | 1,069.33 booked; W7 proves 7.296 more | `ChainWarmProofCompleteWarm` | 22.6 | 2.51 | 458 |
 | deep | 1,012.982 | `OrderedDeepAccounts` | 11.0 | 0.43 | 38 |
@@ -750,13 +750,13 @@ not in `src/` on main though listed in the lakefile (generated, checked by sha25
 known local-staging arrangement). Whether the late assembly branch discharges the
 premises is what the `lateclose` build lane is for.
 
-On the late assembly branch (`375d6f7b`, Amine, reading only): loads 3 to 6 of the direct
+On the late assembly branch (`375d6f7b` (on branch bramcohen/w6-late-assembly, not on main), Amine, reading only): loads 3 to 6 of the direct
 piece are supplied (twelve cases closing on named total theorems); the incomplete piece
 uses the series route, whose suppliers are theorems over generated modules committed in
 `src` (no `sorry`); the projected term is from a generated module. The one premise with
 no supplier in git is the direct census for loads 7 to 28, `Complete.highLoads`, from
-`Uniform2754ChainLateProofSatHighLoads`, which is not on any branch. That module is
-generated (`generators/sat/full.py`, 22 per-load fee modules) and is staged in the lead's
+`Uniform2754ChainLateProofSatHighLoads` (on branch bramcohen/w6-late-assembly, not yet on main), which is not on any branch. That module is
+generated (`generators/sat/full.py` (not found, to be traced), 22 per-load fee modules) and is staged in the lead's
 `lateclose` lane, so the lane resolves it; **the late price is closed only if that lane
 builds it**, and a fresh clone cannot. Lane status: running, no failures so far, no
 summary line yet.
@@ -851,8 +851,8 @@ items for the math stage, not failures).**
    double resampling witnesses and covers at every point. The paper's lemma 20 gives an
    unconditional probability, which does not imply either.
 
-**The join for the reduction side, filed (W2, `Uniform2753KeptJoin.md`, `b95d94b02`;
-source audit of `dd389224`; a mapping, not a proof of the missing instances).** Each of
+**The join for the reduction side, filed (W2, `Uniform2753KeptJoin.md` (private repository, branch bramcohen/w2-reduction), `b95d94b02`;
+source audit of `dd389224` (not found, to be traced); a mapping, not a proof of the missing instances).** Each of
 the thirty paper lemmas and R14a is mapped to the premise it has to discharge:
 
 | disposition | paper lemmas |
@@ -918,9 +918,9 @@ projection. Neither an average over sampled tables and tapes nor the old bound o
 bounds that. Constraint on any fix: protected and hidden events stay paid inside the
 retained proof; only genuine residual exceptions may be removed by `keep`. W2 is writing
 the precise criterion. This is now the sharpest open math item on the reduction side.
-(`Uniform2753KeptA.md` at `e4449f60c` files the compatibility test in full.)
+(`Uniform2753KeptA.md` (private repository, branch bramcohen/w2-reduction) at `e4449f60c` files the compatibility test in full.)
 
-*Filed (W2, `Uniform2753KeptGlobal.md`, `e58883c40`).* Verdict: the mean bridge works
+*Filed (W2, `Uniform2753KeptGlobal.md` (private repository, branch bramcohen/w2-reduction), `e58883c40`).* Verdict: the mean bridge works
 algebraically; the existing lemma 20 does not prove its physical premise. The required
 inequality is one unconditional statement, `E O ≤ E A + δ` with
 `δ ≤ q(17·2^-256 + 3·2^-272)`, where `A` is the kept-award probability on usable keys.
@@ -944,9 +944,9 @@ coupling), 16 (the residual event estimate, now on the raw law, without seven re
 witnesses), 18 (pointwise first discrepancy for every comparison on a kept win), 19
 (verifier descent). Ordinary protected events stay inside the retained proof.
 
-*Also filed.* `Uniform2753KeptB.md` (`171333036`): the fallback receipts route written
+*Also filed.* `Uniform2753KeptB.md` (private repository, branch bramcohen/w2-reduction) (`171333036`): the fallback receipts route written
 out, with explicit release, single and double, first-discrepancy and cover statements
-and the implications still outstanding. `Uniform2753KeptC.md` (`329b37afd`): the
+and the implications still outstanding. `Uniform2753KeptC.md` (private repository, branch bramcohen/w2-reduction) (`329b37afd`): the
 top-selection miss. `replayInstallation` accepts any nonnegative reward, so use
 `L = 1[¬excluded ∧ top selected]·withKey` before installation, pay both exceptional
 events on the original law, and replace `ideal` by `ideal(L)`; `pay_limit` leaves 64
@@ -981,7 +981,7 @@ So the unproved inputs of the security leaf, in final form, are **three**: the
 `Execution` (`valid`, `compare`), the receipts (or the global statement that replaces
 them), and `LocalMatches` for the re-instantiated 2,753 service; plus the six prices.
 
-*Refinement to the lemma 20 criterion (W2, `83d5b1264`).* `OuterFrames.combined` allows
+*Refinement to the lemma 20 criterion (W2, `83d5b1264` (private repository, branch bramcohen/w2-reduction)).* `OuterFrames.combined` allows
 any raw row through an unsupported decomposition, which would force extraction on pairs
 that never occur. Define `keep := goodSupport ∧ K(combined)` and require the keep
 equation only on the support where `measured` needs cover; off support, `valid` and
@@ -1014,7 +1014,7 @@ chain of mean lemmas (`rawTrial_mean` → `packetTrial_mean` → `canonicalMean`
 disintegration, so the first term of the lemma 20 shortfall still needs its own
 argument.
 
-*Filed: `Uniform2753KeptExtraction.md` (`25179e7b5`).* The three cases, the support
+*Filed: `Uniform2753KeptExtraction.md` (private repository, branch bramcohen/w2-reduction) (`25179e7b5`).* The three cases, the support
 restriction, the causal certificate refinement, the port of `refreshedMean`, and the
 criterion for `δ₀`. Stated limits: `Valid` cannot come from a raw slot in general;
 `OutsideOK` identifies a real prefix but pricing it still needs routing and signature
@@ -1041,7 +1041,7 @@ with those two caps, gets `room`, `fit`, `ok` from `allPagesFit`, and passes the
 disappear. `Screened` (the six prices) is still consumed. Amine is writing this
 variant as one file on `bramcohen/amine-s1-RunPooled21`; the lead builds it.
 
-**Interface defect found in `Valid.consistent` on main (W2, source audit of `dd389224`;
+**Interface defect found in `Valid.consistent` on main (W2, source audit of `dd389224` (not found, to be traced);
 unresolved, fix being worked out).** `Resolver:23` demands `oracle W q = W[addr q]` for
 **every** one-block query, and message queries are one-block queries
 (`Alias29ColumnMessage.msg = mkQuery 1`; `Alias29Query:65`). But
@@ -1067,7 +1067,7 @@ which take the fixed-query form; `OutsideOK` handles the other fresh reads. The 
 its users on the service path. To be confirmed by a build once written; until then the
 kept-run interface on main is recorded as **not instantiable as stated**.
 
-*Certificate case written (`Uniform2753Certified.md`, `8e0ca3076`).* Strengthened
+*Certificate case written (`Uniform2753Certified.md` (private repository, branch bramcohen/w2-reduction), `8e0ca3076`).* Strengthened
 conclusion, first-read proof and extraction map. Recognition stays relative to the
 coupled table; the transport to the winning table and the verifier descent still need
 physical invariants.
@@ -1081,7 +1081,7 @@ equality of the original labels; pinned outputs are chosen coordinates
 (`saved_chosen`) except one, handled by `MatchSlots.leaf`; `menus_same` then carries
 the patch across. If the write-up holds, the transport half of the certificate case is
 done on paper and the verifier descent is what remains.
-Written up: `Uniform2753CertifiedTransport.md` (`9b60cf3c3`). The alarm stays at the
+Written up: `Uniform2753CertifiedTransport.md` (private repository, branch bramcohen/w2-reduction) (`9b60cf3c3`). The alarm stays at the
 coupled table; `wired`, `runs`, `projects` and `Grow` give the terminal log split as in
 `Aftermath.disjoin`. **Three physical cases are left in the descent:** the decoder
 returns none yet the signature is accepted; the submitted ticket is uncovered; or an
@@ -1097,8 +1097,8 @@ byte-binding lemmas (`Uniform2753WireBinding.boundGates`, `uniqueBytes`) are par
 and `KeptCache.Service.check` is an arbitrary callback, so the concrete verifier still
 has to be tied in.
 
-*The descent, derived from one invariant (W2; `Uniform2753FirstRows.md` `d1f2c36ce`,
-`Uniform2753LowerRows.md` `a7f8b2767`; conditional, paper).* Define, for row `j`, value
+*The descent, derived from one invariant (W2; `Uniform2753FirstRows.md` (private repository, branch bramcohen/w2-reduction) `d1f2c36ce`,
+`Uniform2753LowerRows.md` (private repository, branch bramcohen/w2-reduction) `a7f8b2767`; conditional, paper).* Define, for row `j`, value
 `x` and degree `d`: `Allowed(j, x, d)` = joined at `(45 − j, j + 1)` or some helper
 sends `x` at degree at least `d`. It is closed downward in degree and through all pair
 calls, so the public set stays inside it if the direct grants do. Rows 0 and 1 follow
@@ -1108,7 +1108,7 @@ and the two distinct guard witnesses. **What remains is physical and named:** th
 actual grants satisfy the invariant (provenance below row 1), the owner-root
 correspondence, and the correspondence with the concrete verifier.
 
-*First shortfall term (`Uniform2753Disintegration.md`, `594471cce`).* A coupling that
+*First shortfall term (`Uniform2753Disintegration.md` (private repository, branch bramcohen/w2-reduction), `594471cce`).* A coupling that
 makes it zero under program and tape agreement and placement hypotheses, with a
 conditional inactive-block construction; stability of the fixed failures is separate.
 New open point from it: the non-frame fallback of `MeterWired.fixed` at empty history
@@ -1117,9 +1117,9 @@ lemma for the relevant kept prefixes or a routing change.
 
 ### The security leaf for 2,753: one conditional theorem (W2, 23 December)
 
-`docs/SECURITY_LEAF.md` (copy of W2's `Uniform2753SecurityLeaf.md` at `ff59e753a`) is
+`docs/SECURITY_LEAF.md` (copy of W2's `Uniform2753SecurityLeaf.md` (private repository, branch bramcohen/w2-reduction) at `ff59e753a`) is
 now the math-stage record for the reduction; it replaces the separate Kept notes. A
-conditional paper theorem, not a port. Template: main `dd389224` with the consistency
+conditional paper theorem, not a port. Template: main `dd389224` (not found, to be traced) with the consistency
 repair `bramcohen/valid-local`.
 
 **Statement.** For the 2,753-byte service, a player of the matching size and
@@ -1161,7 +1161,7 @@ addresses are valid and identical in the verify image (`0x80003200` is a registe
 not an address); `build_dp0_only` is called twice in verify with argument sequences
 identical to sign, so the tables are the same constants; the eight location lemmas
 exist in the form the generic theorems name; a checklist of the eight instantiations is
-in his `LINKS_VERIFY.md`. One open point: `leaf_pos`'s second argument is loaded from
+in his `LINKS_VERIFY.md` (private repository, branch danieljperry/uniform2754-d1end). One open point: `leaf_pos`'s second argument is loaded from
 offset 104 of a record whose location in the verify image is not traced.
 Closed (Dan, computed): the record is `ro`, at the same address in both images, built
 by the same four instructions; offset 104 holds 512, 960, 512, 312 for layers 0 to 3,
@@ -1207,8 +1207,8 @@ than we had before."
   joint law from the cap-two stage bounds: **66.47 μG in schedule allowance**. Not yet
   shown to be the same amount of `Fits` headroom; needs `HeaderValid` and the schedule's
   consumers re-routed. Against the present 248 μG of room, that is about a quarter more.
-- **Filed and reproduced** (`Uniform2753HypertreeLedger.md`,
-  `uniform2753_hypertree_ledger.py`, `8cc477764`; exact rational replay rerun by the
+- **Filed and reproduced** (`Uniform2753HypertreeLedger.md` (private repository, branch bramcohen/w2-reduction),
+  `uniform2753_hypertree_ledger.py` (private repository, branch bramcohen/w2-reduction), `8cc477764`; exact rational replay rerun by the
   lead in a clean directory with its two helper scripts): floor 977,099.2366 μG with
   padding `2.2e-10`; `half131` 66.2017; legacy to final 66.4275; blend 0.0241; new
   tails 0.0157; total 66.4673. Every other hypertree charge is negligible at H: the
@@ -1230,8 +1230,8 @@ than we had before."
   the balance **309.07 μG** (308.07 on the batched upper targets with the public deep
   figure). The mean stays under 40,000 and `FinalReserve.unscaled` under 22,400. The
   narrowed index range needs its own ratio and cutoff replay before the two are added.
-  **Filed and reproduced** (`Uniform2753DirectWindows.md`,
-  `uniform2753_direct_windows.py`, `4dc375336`; rerun by the lead): all nine windows
+  **Filed and reproduced** (`Uniform2753DirectWindows.md` (private repository, branch bramcohen/w2-reduction),
+  `uniform2753_direct_windows.py` (private repository, branch bramcohen/w2-reduction), `4dc375336`; rerun by the lead): all nine windows
   pass at +66.36, margins from 0.0082 μG at H to 43,751 at O; balance 309.069802 (old
   deep) or 308.069615. The note carries the replacement theorem and the consumer path.
   Adopted on paper as the route for this slack; in `ChainDetailedLedger.combined` the
@@ -1240,7 +1240,7 @@ than we had before."
 
 ### First estimate of the truth for the few-time signature (lead, local study, 22 December)
 
-`lead-build/ringknobs/truth/REPORT.md`, scripts and raw outputs alongside. One study,
+`lead-build/ringknobs/truth/REPORT.md` (not in any repository; local to the lead's build machine), scripts and raw outputs alongside. One study,
 not yet checked by a second party. An estimate, not a security claim.
 
 **At window H, in μG:**
@@ -1340,7 +1340,7 @@ moves a cell.
 |---|---|---|---|---|
 | **Overall route** | our chain bounds the leader's max-form quantity with its own heavy/light discount (`MomentPrice.fee`), not by plain first moment; reuse of their bound limited by the range of Q and by what `Screen` asks (item 0) | size model of 9 Dec: 2,753 first moment, 2,745 centred second moment | second moment: `m₂ ≤ μ² + w_max·μ` argued on paper (W2); mean: tables only | none |
 | **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`archive/Uniform2753Frozen.md`); **open: admissible words can have 8 or 9 largest digits (2 in the current scheme); options sized; keeping the limit of 2 as a skip-only filter fits the stage inequality numerically (0.66–0.86 of bound), signing to be repriced** | integer check passes for the earlier variant; frozen-FTS scripts not rerun | 31 items listed (W2): 28 cite private Lean, 8 name a missing witness, two endpoints neither closed | private `Uniform2753*.lean`, 36 on main, never built by the lead; only a 2,755 `candidate` exists |
-| P1 `three` | first moment, grid of rows | replay agrees, 1,870.231 | written (w2-three), two inputs open | branch, not on main |
+| P1 `three` | first moment, grid of rows | replay agrees, 1,870.231 | written (bramcohen/w2-three), two inputs open | branch, not on main |
 | P2 `complete` | first moment, 25 rows | none identified | conditional | conditional on main; row 0 written |
 | P3 `incomplete` | first moment, cell checks | replay agrees, 508.13 | written | conditional on main; catalogue generated |
 | P4 `late` | first moment, weighted closed form | replay agrees, 1,144.000 | written | closed on a branch, compiling |
@@ -1503,7 +1503,7 @@ iid quantity, and do not contradict it (W2, citing private `golf/ROADMAP.md:293`
 `golf/LEADER_REPLAY.md:10-20`). This is the outline of the "like the leader but better"
 statement for `Cov2Hyp`: the same negative-association argument, with our weights.
 
-**Catch 1 is already handled on main (W2, read from `dd389224`).** For `Q` between 2^125
+**Catch 1 is already handled on main (W2, read from `dd389224` (not found, to be traced)).** For `Q` between 2^125
 and 2^127 our chain has its own early-hit tail: `allQueries → tightCovered` picks
 `L = 2^40` and a window; the range crosses four windows with caps of 2.3e10 to 7.2e10;
 `RootEarlyFM.FactorialCount.gen` gives `E[(1+v)^K] ≤ (1 + 2^-91·v)^Q`, and the tail bound
@@ -1562,7 +1562,7 @@ powers is essential.
   of 247.4. The reserve allows about 1.9% of the direct baseline.
 
 **C3. The block transition matrix, tested in part** (private
-`trade2755/Uniform2754MatrixStudy.md`, `Uniform2754WithinBlock.md`).
+`trade2755/Uniform2754MatrixStudy.md`, `Uniform2754WithinBlock.md` (private repository)).
 - State that works on the tested words: `k` centres, `a` just released (barred), `b`
   released two words ago (late only), deferred-send flags; older helpers contracted into
   coefficients of `(1+rz)^(n−c)(1+2z)^(c−h)(1+4z)^h`; update `(k,a,b) → (j, k+m+t−j, a)`.
@@ -1615,7 +1615,7 @@ this list.
 | 8 | P2 `complete` | no numeric evidence identified | a row exceeds its cap | find or write the replay for the 25 rows | not started |
 | 9 | P1, P3, P4, P5 | replays exist and agree with the targets | | none needed before Lean | low risk |
 
-Item 2, accounting (read 23 December from `origin/main` `dd38922`, statements only, nothing
+Item 2, accounting (read 23 December from `origin/main` `dd38922` (not found, to be traced), statements only, nothing
 compiled). With U = 2^-127 and q ≥ 100, the per-query allowance is spent as:
 
 | piece | value | scope |
@@ -1646,7 +1646,7 @@ per-query bad event as a union of named events, and show its probability is at m
 0.948/2^128 + 1/2^128 + 1/2^184.** `c` depends on the upper trees, so this is redone for 2,753.
 
 Item 3, `deep`, numeric audit by W5 (23 December; `W5DeepEvidence.md` and `.py` on private
-`bramcohen/w5-census` `ad6582e23`; not rerun by the lead). `deep_of_accounts` has eleven
+`bramcohen/w5-census` (private repository) `ad6582e23`; not rerun by the lead). `deep_of_accounts` has eleven
 named premises. In ticks (2^20 ticks = 1 μG):
 
 | premise | result | margin |
@@ -1743,7 +1743,7 @@ imply the limit. The maximum number of digits equal to the largest value in an a
 word is **8, 9, 8, 9** for HT0–HT3, against 2 in the current scheme:
 
 - lead: dynamic programme over the transcribed `Valid ∧ Covers`
-  (`lead-build/startcount/startcount.py`); the bound from the sum alone,
+  (`lead-build/startcount/startcount.py` (not in any repository; local to the lead's build machine)); the bound from the sum alone,
   `floor(sum/top)`, is the same 8, 9, 8, 9, so `Covers` removes nothing;
 - W2: on paper, with a sharp witness. Put the maximum on that many uncut digits
   including the last tiered one, and the residual on one other; the last tiered digit
@@ -1799,7 +1799,7 @@ carries; the counts, field, tilt, physical logging and costs must be reproved fo
 *Numeric check of the leader-style tail for the frozen 2,753 trees (W2, same day; exact
 integer inequality from the extracted word counts; no build). Reproduced by the lead from
 `uniform2753_release_tail.py` at private `bramcohen/w2-reduction` `7ad97ad5f` (stdlib and
-`uniform2753_tiers.py` only): the four tails and the limit table come out as reported.* With `b_j` the number of
+`uniform2753_tiers.py` (private repository) only): the four tails and the limit table come out as reported.* With `b_j` the number of
 good words having `j` largest digits, the inequality
 `2^(H+168)·(Σ b_j z^j / NS)^N ≤ z^D` holds for HT0–HT3 with union bits
 `H = 28 / 18 / 9 / 0`, leaves `N = 512 / 992 / 512 / 412`, tilt `z = 3.43 / 2.15 / 3.30 /
@@ -1864,7 +1864,7 @@ the integer product; charged where it belongs it fits. Needed: the usable-rate
 numerators recomputed (`newSR`) and signing prices repriced. No packing change, no new
 evaluation machinery, and reduction lemma 11 holds as in the current scheme.
 **This is the lead's working choice unless Bram prefers otherwise.** Reproduced by the lead from
-`uniform2753_release_tail.py` at `e4a71e02b` (exact rationals): stage ratios 0.6578 /
+`uniform2753_release_tail.py` (private repository, branch bramcohen/w2-reduction) at `e4a71e02b` (exact rationals): stage ratios 0.6578 /
 0.8241 / 0.8613 / 0.6735 and the four `newSR` numerators as reported. The modified rule
 is items 32–33 of the upper chain.
 Also from W2: `Alt131.w` is already 54/43, so the maximum width does not grow at 2,753;
@@ -1877,7 +1877,7 @@ the integer product has positive spare bits for the listed moduli (for example 0
 120/68/90/72) and goes negative one step lower (−0.0048 at 119), as `archive/Leader2754.md`
 records. This is exact integer arithmetic, so a small positive margin is sufficient. It is
 the earlier changed-block variant; the frozen-FTS pilot's own scripts
-(`uniform2753_mixed.py`, `uniform2753_price.py`) have not been rerun.
+(`uniform2753_mixed.py` (private repository), `uniform2753_price.py` (private repository)) have not been rerun.
 
 ## Two things the skeleton does not yet say
 
@@ -1917,12 +1917,12 @@ that is a gap in this table, not a claim that none exists.
 
 | leaf | target μG | best Lean statement | its open hypotheses | numeric evidence |
 |---|---|---|---|---|
-| P1 `three` | 1,870.231 | `byGrid`, `w2-three` | `cap` (per cell grid sum ≤ cap), `bound` (overrun ≤ reserve) | C++ replay `jointcover_*.cpp`; forecast 1,870.230648 |
+| P1 `three` | 1,870.231 | `byGrid`, `bramcohen/w2-three` | `cap` (per cell grid sum ≤ cap), `bound` (overrun ≤ reserve) | C++ replay `jointcover_*.cpp`; forecast 1,870.230648 |
 | P2 `complete` | 376.549 | `complete`, main | `Paid i` for each of 25 rows | not identified |
 | P3 `incomplete` | 508.130 | `checkedInvoice`, main | `hasPrices`; a `CellCheck` per active cell | D1 generator `tools/d1_tariffs.py` |
 | P4 `late` | 1,144.000 | `weightedLateClosed`, `w6-late-assembly` | none | 66 direct prices replayed independently |
-| P5 `retained` | 1,069.326 | `batchedRetained`, `w7-warm-midpoint` | `Current`, `Due guide E`, terminal ≤ 117.578906; proves warm 958.920, not 951.624 | warm generators under `generators/warm/` |
-| P6 `deep` | 1,012.982 | `deep_of_accounts`, `w5-owner-followups` | ten, listed in `archive/ROADMAP.md` 2a | not identified; main's proved bound is 1,798.640 |
+| P5 `retained` | 1,069.326 | `batchedRetained`, `bramcohen/w7-warm-midpoint` | `Current`, `Due guide E`, terminal ≤ 117.578906; proves warm 958.920, not 951.624 | warm generators under `generators/warm/` (not found, to be traced) |
+| P6 `deep` | 1,012.982 | `deep_of_accounts`, `bramcohen/w5-owner-followups` | ten, listed in `archive/ROADMAP.md` 2a | not identified; main's proved bound is 1,798.640 |
 
 The budget arithmetic over these targets is proved (`batchedRoom`): 247.423 μG unallocated.
 
@@ -2043,7 +2043,7 @@ state is specified.
 #### The reduction as thirty numbered lemmas (math-stage deliverable)
 
 W2, 23 December: `Alias29ReductionChain.md`, private branch `bramcohen/w2-reduction`,
-commit `f32065e82`, beside the `Alias29Game*.md` notes it draws on. Source review only;
+commit `f32065e82` (private repository, branch bramcohen/w2-reduction), beside the `Alias29Game*.md` notes it draws on. Source review only;
 no builds; unreviewed. It proves the counted inequality
 `Pr(W) ≤ 2^-132 + (Q−2)·2^-127 ≤ Q·2^-127` conditionally on the ledger and on the
 physical obligations, with the per-key `Screen.traces` replaced by an averaged
@@ -2141,7 +2141,7 @@ the screened answer laws come from private `Alias29ColumnTiers:32-39`.
 #### The join: one security theorem for 2,753 (proposed statement)
 
 W2, 23 December: `Uniform2753ReductionJoin.md`, private `bramcohen/w2-reduction`
-`4577e9398`. A proposed statement, no compilation claim. Recommendation: build on the
+`4577e9398` (private repository, branch bramcohen/w2-reduction). A proposed statement, no compilation claim. Recommendation: build on the
 reduction chain's final lemma (R30), not on either upper-chain endpoint, because those
 need receipts at a particular installed trial that the averaged argument does not
 produce. The upper chain's outer machine-certificate step is reused once this theorem
@@ -2161,7 +2161,7 @@ Not needed: the per-key `Charged`, the rectangle reversal (R28), a second retry 
 The submission certificate additionally needs `Runs` and the machine resource bounds.
 
 **The price interface: raised by the join, then withdrawn by W2 the same hour; the lead
-checked both citations on main (`dd3892245`).** The connection exists.
+checked both citations on main (`dd3892245` (not found, to be traced)).** The connection exists.
 `ChainDetailed.pooledBoth` (`Uniform2754ChainDetailedLedger.lean:52`) takes
 `Checks store`, `ClosedHigh.Screened lo hi`, `hi ≤ 2732.58277` and
 `lo + hi ≤ 6237.8397285` and gives a room with `Fits`; `Ledger2754.unscaled`
@@ -2173,7 +2173,7 @@ be established anew is the physical masks and the decoder. Open: where `Checks s
 comes from.
 
 **The fixed-row price bound is already a theorem on main (W2; statements checked by the
-lead on `dd3892245`, `src/Uniform2754FinalSchedule.lean`).** With `Fits room` and
+lead on `dd3892245` (not found, to be traced), `src/Uniform2754FinalSchedule.lean`).** With `Fits room` and
 `0 ≤ room + gain`, and `1 ≤ q ≤ 2^127`:
 
 - `strongSchedule`: there exist `L` and a row `w`, permitted, such that for every strong
@@ -2190,7 +2190,7 @@ rational law are needed beyond averaging a uniform inequality. Type note: the fr
 `Strong2754.Spec.game` and `Wide.Scan2754.game`, not the 2,755 decoder.
 
 **The averaged top theorem is on main too (W2; statements checked by the lead on
-`dd3892245`; read, not rebuilt).**
+`dd3892245` (not found, to be traced); read, not rebuilt).**
 
 - `Small.Panel.allPages` (`Uniform2754SmallPanelComplete.lean:51`) proves `Checks store`
   outright, and `allPagesFit` (`:53`) gives `∃ room, Fits room ∧ 0 ≤ room + gain` from
@@ -2223,8 +2223,8 @@ conditional nonnegative charges until after clipping; a difference of means alon
 enough. If only the global form survives, `mixed_horizon` with `pay = chance` works
 directly.
 
-**The join, final form (W2, `Uniform2753ReductionJoin.md` at `ed23a3b8e`, with
-`Uniform2753FinalMap.md` and `Uniform2753PriceBridge.md`).** Target:
+**The join, final form (W2, `Uniform2753ReductionJoin.md` (private repository, branch bramcohen/w2-reduction) at `ed23a3b8e`, with
+`Uniform2753FinalMap.md` (private repository, branch bramcohen/w2-reduction) and `Uniform2753PriceBridge.md` (private repository, branch bramcohen/w2-reduction)).** Target:
 `External.Strong2754.underAverage`, unchanged. Per adversary and `3 ≤ Q < 2^127`:
 
 | # | input | how | still to supply |
@@ -2347,7 +2347,7 @@ into: (R-top) the statements about HT0 to HT3 that produce `setup`, `includes`, 
 ### Images (I1 to I6)
 
 No statement of any field exists for the candidate, but whole-run theorems about the images
-do (Dan's reading of 23 December, `seam/FIELDS.md` on his branch; `keygenPhysical` checked
+do (Dan's reading of 23 December, `seam/FIELDS.md` (private repository, branch danieljperry/uniform2754-d1end) on his branch; `keygenPhysical` checked
 by the lead at `Alias29SrVerified.lean:25`). Statements were read, not proof bodies.
 
 | image | whole-run theorem on main | gives | open |
@@ -2365,7 +2365,7 @@ Per field:
 | I2 compression budgets | deterministic bound 491,162 is above `BUDGET_KEYGEN` 395,263, so a moment statement is needed; none exists | numeric certificate exists (`moment_lt`), expectation statement absent | n/a |
 | I1 completeness | keygen success proved | matches ideal under `Links` | no statement that verify accepts what sign outputs |
 
-**Sign and verify, field by field (Dan, `seam/LINKS_VERIFY.md`, `60acf4ed9`; statements
+**Sign and verify, field by field (Dan, `seam/LINKS_VERIFY.md` (private repository, branch danieljperry/uniform2754-d1end), `60acf4ed9`; statements
 only; the lead verified `Shared.links` on main and nothing else).**
 
 Sign. `Links` has three fields: `tree`, `attempts`, `guard`.

@@ -22,7 +22,7 @@ the same search finds `Alt131.olean`, so this is not a search artifact.) This sa
 about checks run elsewhere; it means the prices are not certified *here*.
 
 Their joint import closure is **7,321 modules, of which 500 do not resolve against public
-`main`** — `Alias29Blocks`, `Alias29ColumnSplit`, the `Alias29ContactsPairGatherPool*`
+`main`** — `Alias29Blocks` (private repository), `Alias29ColumnSplit` (private repository), the `Alias29ContactsPairGatherPool*`
 family and others from the excluded corpus. So the prices cannot be built from the public
 repository alone; certifying them requires the withheld modules to be staged, which is the
 same dependency the reproducibility paragraph below records.
