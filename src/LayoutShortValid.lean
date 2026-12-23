@@ -33,7 +33,7 @@ theorem layoutValid_of_shorter (layout : Layout) {sizes sizes' : Sizes} {image i
   · simp only [List.pairwise_cons, List.mem_cons, List.not_mem_nil, or_false,
       forall_eq_or_imp, forall_eq, List.Pairwise.nil, and_true] at hpair ⊢
     obtain ⟨⟨p1, p2, p3⟩, ⟨q1, q2⟩, r1⟩ := hpair
-    exact ⟨⟨p1, p2, p3.shorten_right hs⟩, ⟨q1, q2.shorten_right hs⟩, r1.shorten_right hs⟩
+    exact ⟨⟨p1, p2, p3.shorten_right hs⟩, ⟨q1, q2.shorten_right hs⟩, r1.1.shorten_right hs, fun _ h => h.elim⟩
 
 #print axioms layoutValid_of_shorter
 end ShrincsGolf.Riscv
