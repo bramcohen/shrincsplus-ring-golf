@@ -1,0 +1,94 @@
+# Skeleton: the whole certificate from its leaves
+
+`src/Uniform2754Skeleton.lean` states one theorem, `certificate_of_leaves`, that derives
+`Certificate candidate C` from every item not yet proved. This page lists those items, what
+each breaks into, and what evidence exists. The aim: every leaf stated in Lean and checked
+numerically before bulk proof effort is spent on it.
+
+Status of the skeleton file itself: written 23 December, not yet compiled.
+
+## Two things the skeleton does not yet say
+
+1. **It is about the wrong candidate.** The target is 2,753 bytes. The only `Submission` in
+   Lean is `Alias29.Images.candidate` with `signature := 2755`. The 2,753 design
+   (`Uniform2753Frozen.md`) keeps the few-time signature and changes the four upper trees.
+   No images, parameters or admission proof exist for it in Lean.
+2. **The upper trees are not a separate branch of the proof.** Whatever the hypertree needs
+   is inside the reduction (leaf R below), which is unbuilt.
+
+So the skeleton below is the right shape with the wrong constant. Re-pointing it means a
+2,753 `candidate` and re-proving every leaf that mentions it: A, I1 to I5, and R. The six
+price leaves P1 to P6 are about the few-time signature, which the 2,753 design keeps.
+
+## Level 1: the hypotheses of `certificate_of_leaves`
+
+| leaf | statement | kind | depends on the candidate |
+|---|---|---|---|
+| A | `candidate.Admission` | proved (not a hypothesis) | yes |
+| I1 | `candidate.Completeness` | images | yes |
+| I2 | `candidate.CompressionBudgets` | images | yes |
+| I3 | `candidate.VerificationCycles C` | images | yes |
+| I4 | `C ≤ signature * 200` | arithmetic | yes |
+| I5 | `candidate.VerificationCompressionLimit` | images | yes |
+| I6 | `candidate.Termination` | images | yes |
+| P1 to P5 | `Inputs batchedTargets` | few-time signature prices | no |
+| P6 | `largeBill (during deepRate) ≤ batchedDeep / 10^6` | few-time signature prices | no |
+| R | a `Screen (machinePrograms candidate) player Q` for all players, `3 ≤ Q ≤ 2^127` | reduction, upper trees included | yes |
+
+## Level 2: what each leaf breaks into
+
+"Numeric evidence" means a script that evaluates the leaf's two sides and shows the
+inequality with its margin. Where the column says "not identified" I have not found one;
+that is a gap in this table, not a claim that none exists.
+
+### Prices (few-time signature)
+
+| leaf | target μG | best Lean statement | its open hypotheses | numeric evidence |
+|---|---|---|---|---|
+| P1 `three` | 1,870.231 | `byGrid`, `w2-three` | `cap` (per cell grid sum ≤ cap), `bound` (overrun ≤ reserve) | C++ replay `jointcover_*.cpp`; forecast 1,870.230648 |
+| P2 `complete` | 376.549 | `complete`, main | `Paid i` for each of 25 rows | not identified |
+| P3 `incomplete` | 508.130 | `checkedInvoice`, main | `hasPrices`; a `CellCheck` per active cell | D1 generator `tools/d1_tariffs.py` |
+| P4 `late` | 1,144.000 | `weightedLateClosed`, `w6-late-assembly` | none | 66 direct prices replayed independently |
+| P5 `retained` | 1,069.326 | `batchedRetained`, `w7-warm-midpoint` | `Current`, `Due guide E`, terminal ≤ 117.578906; proves warm 958.920, not 951.624 | warm generators under `generators/warm/` |
+| P6 `deep` | 1,012.982 | `deep_of_accounts`, `w5-owner-followups` | ten, listed in `ROADMAP.md` 2a | not identified; main's proved bound is 1,798.640 |
+
+The budget arithmetic over these targets is proved (`batchedRoom`): 247.423 μG unallocated.
+
+Block structure. `BLOCK_STATE.md` defines one block form (entry state, arrivals, thinning,
+fold). Terminal and Warm use it. Three-roles, Late and Incomplete were not mapped to it.
+The fold across blocks is evaluated row by row and re-checked by the kernel; there is no
+single linking theorem. A skeleton in the intended shape would replace P1 to P6 by: one
+`block_le` per block class, and one `row_le` that folds it. That restatement is not done.
+
+### Reduction (R)
+
+Fields of `Screen` (`Alias29ColumnScreen.lean:18`), with what `bramcohen/amine` has written:
+
+| sub-leaf | field | written | numeric evidence |
+|---|---|---|---|
+| R1 | `D`, `includes`: the query set contains everything the images can ask | no | not identified |
+| R2 | `setup`, `keys`, `lower`, `prior`: sampling matches the original | uses main's `factory`; `prior` not addressed | not identified |
+| R3 | `other`, `pos`, `bound`: queries outside the search are paid for | assumed | not identified |
+| R4 | `laws` | assumed | not identified |
+| R5 | `traces`: the abstract game dominates what the images do | assumed, for a stake and not the actual payoff | not identified |
+| R6 | `rest`, `small`: the two loss terms fit their budgets | assumed | player-path exception: expected q·2^-128, unproved |
+
+Not located anywhere: the part of R that is about the upper trees. This needs a reading of
+the leader's vendored proof (`src/ShrincsGolfCandidate/Bgs4/`, 17 modules) to say which of
+its statements carry over.
+
+### Images (I1 to I6)
+
+No statement exists for any of these. Existing material about the images (`Alias29Cycles`,
+`Alias29Cost0` to `Cost7`, `Alias29SearchCost`, `Alias29Blocks`, `KeyFloor.three`) is not
+assembled into them. A reading of what that material proves is in progress.
+
+## What "reasonable confidence up front" needs, in order
+
+1. A 2,753 `candidate`: parameters and three images, with `admission`.
+2. This file compiled, then re-pointed at that candidate.
+3. Every "not identified" above replaced by a script and a margin, or by "no evidence".
+4. P1 to P6 restated in block form, if the per-block statements are to be the leaves.
+5. R split into an upper-tree part and a few-time-signature part, each stated.
+
+After that, what remains is running and shrinking Lean.

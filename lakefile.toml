@@ -12926,6 +12926,7 @@ globs = [
   "Uniform2754Search",
   "Uniform2754Shortage",
   "Uniform2754Signing",
+  "Uniform2754Skeleton",
   "Uniform2754SmallAdapter",
   "Uniform2754SmallAll",
   "Uniform2754SmallBank",
