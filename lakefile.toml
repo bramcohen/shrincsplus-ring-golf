@@ -15941,6 +15941,7 @@ globs = [
   "VerificationCompressionCeiling",
   "VerificationCycleCeiling",
   "VerificationExecCeilings",
+  "VerificationOrdinaryBudget",
   "VerificationResidual",
   "VerifyBranchTerminates",
   "VerifyInitialData",
