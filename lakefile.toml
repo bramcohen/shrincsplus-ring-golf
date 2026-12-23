@@ -1072,6 +1072,7 @@ globs = [
   "Alias29ExternalReplay",
   "Alias29ExternalResidual",
   "Alias29ExternalRetry",
+  "Alias29ExternalRetryShort",
   "Alias29ExternalSet",
   "Alias29ExternalSmall",
   "Alias29ExternalTarget",
