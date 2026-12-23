@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 22 December: 15 of 161 leaf items checked; 47 more partly there.** Update this line whenever a box
+**Count, 22 December: 15 of 164 leaf items checked; 50 more partly there.** Update this line whenever a box
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -52,7 +52,7 @@ written and reproduced, whatever the state of its Lean.
 | R2 | 2.2.4 verifier descent, physical premises | **first pass 22 Dec, still open** (W2, `Uniform2753R2Physical.md` `ab5a65d15`): the largest sound grant is the intersection of authorized forward sets over reachable issues with the same inputs, history and message; needed and missing: response visibility from the closure of that intersection plus prior releases (failure cases included); owner packet equality before `Root.unique`; and the service's `check` is an arbitrary callback that admits an empty internal log | W2 |
 | R3 | 2.2.6 `LocalMatches` | never proved for any service; whether the argument written for 2,754 survives the 2,753 changes | W2, sizing by Dan |
 | R4 | 2.3.2 hypertree laws for the 2,753 trees | eight witnesses missing out of 35 paper items | W2 |
-| R5 | 2.1.6 `deep` | **sharpened 22 Dec** (local study, `lead-build/deepterms/REPORT.md`): the three terms are the hypotheses `shortFine`, `other`, `short` of `deep_of_accounts` (558 + 2,784 + 64 cells, loads 29 to 77). Model numbers exist (17.97 μG, already inside the 1,011.37 assignment); what is missing is **any proved bound on the physical events** for these ranges: the nearest theorems stop at `j < 26` or load 28. Second unknown: under the fresh exact-fold moments `shortFine` rises by 30 to 55 μG (reserve covers it) and `other` cannot be priced at all (no fresh rows at its dates) | needs an owner |
+| R5 | 2.1.6 `deep` | **narrowed 22 Dec** (local Fable study, `lead-build/deepterms/R5_ROUTE.md`, paper, unverified): three of four pieces have a route, and their load and date limits are artifacts of how tables were generated (`short`; `shortFine`, which costs 28 to 54 μG of reserve on the fresh moments; `other` at sizes 7 and up). **The real gap is `other` at sizes 3 to 6, dates 36 to 43 (1,024 cells):** the available route overshoots by 10^3 to 10^4 and needs a new bound. Fresh moments are the correct ones to use | local Fable subagent |
 | R6 | 1.5.3 verify cycles | exactly at the call limit; never measured | lead |
 | R7 | 2.1.2 `retained` | main's warm target is 7.296 μG short of the only proof | lead |
 | R8 | 4.1 to 4.3 submission gates | 528 MiB against 32; no route to fit is demonstrated | held behind the proof |
@@ -120,9 +120,12 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [x] exact common assignment exists on paper (1,011.37 μG)
   - [ ] regenerated endpoint table, or the looser table at +170.7 μG
   - [ ] the three short terms (`shortFine`, `other`, `short` of `deep_of_accounts`; model total 17.97 μG)
-    - [ ] a theorem bounding `occurrenceCost` at the partial placements `j = 26..33` for loads 29 to 77 (extend `gapPrice`, which stops at `j < 26`)
-    - [ ] a theorem bounding `piece` at `j = 33..43` (the 2,784 `other` cells; 128 have no model number of their own)
-    - [ ] decide archived or fresh moments; if fresh, exact-fold rows at dates 34 to 40
+    - [~] `short` (dates 32, 33): route on paper; the load-28 limit is an artifact (lemma A1)
+    - [~] `shortFine` (dates 26 to 31): route on paper, needs a weighted gap bound (B2); 40 to 66 μG on fresh moments
+    - [~] `other`, sizes 7 and up (1,760 cells): route on paper on the projected lane (C1)
+    - [ ] `other`, sizes 3 to 6 at dates 36 to 43 (1,024 cells): **no route**; needs an ordered-type bound (X3)
+    - [ ] the population family with cover and upper at the endpoint loads (X1), which three of the routes depend on
+    - [ ] fresh moment rows at dates 34 to 44
     - [ ] `deep_of_accounts` brought to main (now on the `w5-owner-followups` branch)
   - [ ] accounts proof on `main`
 - [ ] 2.1.7 Assembly: the six give `Screened lo hi` under the two caps
