@@ -5,7 +5,7 @@ cycles and zero compressions. `ExecuteUnfinished` bounds the steps of an unfinis
 not state this equality. -/
 
 namespace ShrincsGolf.Riscv
-open OracleComp
+open OracleComp RiscvZkvm.Rv64
 
 theorem evaluated_execute_zero (image : Image) (hash : Hash) (s : MachineState) :
     evalWithAnswerFn hash (execute image 0 s) =
