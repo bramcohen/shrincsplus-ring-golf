@@ -57,18 +57,29 @@ theorem compute_unframed {A : Type} (h : Hash) (d : Routines)
   unfold Routines.compute
   exact pathIn_bind h _ _ _ hl (hs _)
 
+/-- UNTESTED. The coefficient routine of the top operations is unframed. -/
+theorem topOps_coeff_unframed (h : Hash) (sk : SecretKey) (g : Nat) :
+    PathIn h (fun q => frame q = none) ((topOps sk fullNode).coeff g) := by
+  show PathIn h _ (FieldTree.coefsM _ _ _ g)
+  exact coefsM_unframed h _ _ _ _
+
+/-- UNTESTED. The loop of the top operations is unframed. -/
+theorem topOps_loop_unframed (h : Hash) (sk : SecretKey) :
+    PathIn h (fun q => frame q = none) ((topOps sk fullNode).loop 412 0 [] []) :=
+  loop_unframed h (topOps sk fullNode) (topOps_coeff_unframed h sk)
+    (fullNode_unframed h) 412 0 [] []
+
 /-- UNTESTED. The root of the physical signer is unframed when its terminal search is. -/
 theorem root_unframed_of_search (h : Hash) (sk : SecretKey)
     (hs : ∀ xs, PathIn h (fun q => frame q = none) (searchTop xs)) :
-    PathIn h (fun q => frame q = none) (Alias29.Images.Tree.root sk) := by
-  have hl : PathIn h (fun q => frame q = none) ((topOps sk fullNode).loop 412 0 [] []) :=
-    loop_unframed h (topOps sk fullNode) (fun g => coefsM_unframed h _ _ _ _)
-      (fun i co => fullNode_unframed h i co) 412 0 [] []
-  exact compute_unframed h (topOps sk fullNode) searchTop hl hs
+    PathIn h (fun q => frame q = none) (Alias29.Images.Tree.root sk) :=
+  compute_unframed h (topOps sk fullNode) searchTop (topOps_loop_unframed h sk) hs
 
 #print axioms fullNode_unframed
 #print axioms loop_unframed
 #print axioms compute_unframed
+#print axioms topOps_coeff_unframed
+#print axioms topOps_loop_unframed
 #print axioms root_unframed_of_search
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection
