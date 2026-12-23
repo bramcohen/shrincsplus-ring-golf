@@ -8,7 +8,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December: 42 of 244 leaf items checked; 74 more partly there.**
+**Count, 23 December: 42 of 246 leaf items checked; 75 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -292,6 +292,8 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [x] a faster kernel encoding, second benchmark: best 19,000 to 52,000 transitions per second in the kernel but 4,200 end to end with elaboration, about 4 GB of source per row; the exact fold in the kernel is out
     - [ ] regenerate the price table from the chosen supplier and rebook the end ticks
     - [~] route decision for the supplier (local Fable agent): no supplier avoids the census; first experiment is an LP-fitted dual with two geometric components per state on one row (kill above 1.8, proceed at or below 1.5), running
+    - [~] LP-fitted dual, measured (local Opus agent, `deepterms/lp/REPORT.md`; every potential checked exactly, 121,715 inequalities per row): two components 1.618 on the top row; three components 1.321 on the top row and 1.34 to 1.88 on the other six test rows. The price needs the weighted total at or below about 1.5 (1.37 if `other` pays the same). Running on the top 50 rows with the real price weights. The remaining loss is in the transition relaxation after the reset, not the potential
+    - [ ] soundness flag on the earlier marked dual (its treatment of stale lanes through the reset differs from the fold's rule): with the Fable agent
     - [x] what the archived moments were (Amine, from source): a long-double model of the mass from generators whose sources and inputs are not in the repository; `CensusMass` for those tables is a hypothesis everywhere on `main` and was never proved (the one pilot at j = 0 was withdrawn). So the booked deep price 1,012.98 never rested on a proved census bound. They sit 3.7 to 5.6 times below the exact fold; whether they nonetheless bound the true census is unknown, since the fold is itself only an upper bound
     - [ ] `other`: exact fold and supplier on its heaviest rows
     - [ ] a kernel-checkable supplier tight enough to fit (tighter pre-reset construction, or the exact fold checked block by block)
