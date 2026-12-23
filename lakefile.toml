@@ -2311,6 +2311,7 @@ globs = [
   "Shifted",
   "Short2755",
   "ShortChance",
+  "ShortChanceApply",
   "ShortChanceBase",
   "ShortChanceCoeff",
   "ShortChanceEnd",
