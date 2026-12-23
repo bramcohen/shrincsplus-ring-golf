@@ -1,5 +1,6 @@
 import Uniform2754LightSlicedGen
 import Uniform2754LightSlicedFixedBridge
+import Uniform2754LightBroadMatrix
 
 /-! UNTESTED. Bridge from `slicedStage` to `slicedWord 5 u b k e l s i j h t`: `kindAt u b` has value `kindF u b`, and
 `widthAt`, `blockAt` are `widthF`, `blockF` of the kind. No `sorry`. -/
