@@ -204,7 +204,7 @@ def earlyPart (ctx : Context) (b : Region) (q r : ℕ) (x : Menu) : ℚ[X] :=
   else 0
 
 def latePart (ctx : Context) (b : Region) (q s r : ℕ) (v : Cards) : ℚ[X] :=
-  if b.right v.length ∧ availableCards v then
+  if b.right v.length ∧ v.length ≤ q ∧ availableCards v then
     rightLane q v.length s r 1 (duplex (finalRates ctx b.padding v.length v))
   else 0
 
@@ -237,7 +237,7 @@ theorem regionPrice (ctx : Context) (b : Region) (q : ℕ) (x : Menu) (v : Cards
       have n : ¬x.2.length ≤ q := fun u => h ⟨a.1,u,t.1⟩
       omega
     simp [evaluate,feasible,not_le.mpr l]
-  by_cases j : b.right v.length ∧ availableCards v
+  by_cases j : b.right v.length ∧ v.length ≤ q ∧ availableCards v
   case neg =>
     have e : (fun s r => latePart ctx b q s r v) = fun _ _ => 0 := by
       funext s r; simp [latePart,j]
@@ -246,7 +246,15 @@ theorem regionPrice (ctx : Context) (b : Region) (q : ℕ) (x : Menu) (v : Cards
     split
     case isFalse => rfl
     rename_i a
-    simp [listPrice,show ¬availableCards v from fun w => j ⟨a.2,w⟩]
+    unfold listPrice
+    dsimp only
+    split
+    case isFalse => rfl
+    rename_i t
+    have l : ctx.common + ctx.extra < v.length := by
+      have n : ¬v.length ≤ q := fun u => j ⟨a.2,u,t.2⟩
+      omega
+    simp [evaluate,feasible,not_le.mpr l]
   have a : earlyK ctx.load x.2.length b.padding = earlyK ctx.load x.2.length v.length := by
     have hl := h.1
     have hr := j.1
@@ -259,7 +267,7 @@ theorem regionPrice (ctx : Context) (b : Region) (q : ℕ) (x : Menu) (v : Cards
       (first | omega | split_ifs <;> omega)
   have e : finalRates ctx b.padding v.length v = finalRates ctx x.2.length v.length v := by
     cases v <;> simp only [finalRates,z]
-  simp only [if_pos (And.intro h.1 j.1),listPrice,if_pos (And.intro h.2.2 j.2),
+  simp only [if_pos (And.intro h.1 j.1),listPrice,if_pos (And.intro h.2.2 j.2.2),
     together,earlyPart,latePart,if_pos h,if_pos j,a,e]
   simpa only [one_mul] using (laneProduct q x.2.length v.length ctx.common ctx.extra
     ctx.dark ctx.recent ctx.active ctx.blocks
