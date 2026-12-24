@@ -16,11 +16,17 @@ set_option maxHeartbeats 3400000
 set_option maxRecDepth 32000
 namespace BankLoad
 
+theorem paidTile_congr (A B : TicketInputs) (h1 : A.first = B.first)
+    (h2 : A.ordinary = B.ordinary) (h3 : A.wild = B.wild) (q : ℕ) (cache : Window → ℕ) (k x : ℕ) :
+    A.paidTile q cache k x = B.paidTile q cache k x := by
+  unfold TicketInputs.paidTile TicketInputs.firstCountAt
+  rw [h1, h2, h3]
+
 theorem paidTile_upper (G : FittedLoad) (t : Fin 28) (last : Bool → Window → ℕ)
     (cache : Window → ℕ) (k x : ℕ) :
     (((G.upperSources G.first last).inputs t).paidTile (t.val+1) cache k x) =
-      ((G.inputs t).paidTile (t.val+1) cache k x) := by
-  simp only [FittedLoad.upperSources, FittedLoad.inputs]
+      ((G.inputs t).paidTile (t.val+1) cache k x) :=
+  paidTile_congr _ _ rfl rfl rfl _ _ _ _
 
 theorem block_of_paid_aux (A : BankLoad) (t : Fin 28) (lo : 3 ≤ t.val)
     (valid : (A.load t).Unpacked t) (first : Window → ℕ) (last : Bool → Window → ℕ)
