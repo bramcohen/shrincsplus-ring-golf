@@ -17,7 +17,7 @@ namespace FittedLoad
 
 theorem threeCharge_six (base : Fin 3 → ℕ → Menu) (D : ThreeChainData base) (i : Fin 3) :
     threeCharge base D 6 i = threeRatioSix base i := by
-  simp only [threeCharge, if_neg (by decide : ¬ (6 : ℕ) = 0), if_pos rfl]
+  simp only [threeCharge, if_neg (by decide : ¬ (6 : ℕ) = 0), if_pos rfl, ↓reduceIte]
 
 theorem threeRatioSix_indep (base base' : Fin 3 → ℕ → Menu) (i : Fin 3) :
     threeRatioSix base i = threeRatioSix base' i := rfl
