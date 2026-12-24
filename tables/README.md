@@ -1,8 +1,10 @@
 # Generated tables not included in this repository
 
-The import closure of the 55 roots has 12,195 modules (modules in this closure; the gate plan's 12,511 files and 543 MiB count the union of 12 audit target groups, and the 528 MiB of checklist 4.1 does not state its scope: measured at a different date/scope; not reconciled). 1,925 of them (495.02 MiB; the rows of `EXCLUDED.csv`, recounted 24 December) are generated tables: large literal tables, certificates and table wrappers written by scripts. They are not included in this first import. They are reproducible from the scripts in `../generators/` and are being replaced by Lean definitions that compute them.
+The import closure of the 55 roots has 12,195 modules (modules in this closure; the gate plan's 12,511 files and 543 MiB count the union of 12 audit target groups, and the 528 MiB of checklist 4.1 does not state its scope: measured at a different date/scope; not reconciled). 1,925 of them (495.02 MiB; the rows of `EXCLUDED.csv`, recounted 24 December) are generated tables: large literal tables, certificates and table wrappers written by scripts. They are not included in this repository. 47 of them name a generator; the other 1,878 name none and cannot yet be reproduced from this repository. They are being replaced by Lean definitions that compute them.
 
-`EXCLUDED.csv` lists every one with its size, the generator its module header names ("unknown" when the header names none: 1,878 modules) and the classification reason (a = generator named in the header, b = literal density over 60%, c = over 200 KB, d = table family name). For 47 modules the named generator is in `../generators/` under that file name.
+`EXCLUDED.csv` lists every one with its size, the generator its module header names ("unknown" when the header names none: 1,878 modules) and the classification reason (a = generator named in the header, b = literal density over 60%, c = over 200 KB, d = table family name). 47 name a generator; for 43 it is in `../generators/`; the generators of the four Uniform2754CarrierGuard{Cells,Contact,Exact} and Uniform2754CarrierSlackTable modules are not in the repository.
+
+The D1 data tables kept out of the repository are described in [docs/Uniform2754D1DataTables.md](../docs/Uniform2754D1DataTables.md).
 
 `python3 tools/build.py --missing-tables` lists which derivation modules import which table (1,625 derivation modules import one directly, 8,631 reach one transitively).
 
@@ -17,7 +19,7 @@ The import closure of the 55 roots has 12,195 modules (modules in this closure; 
 | [Uniform2754RimArithmeticFusionEarly](#uniform2754rimarithmeticfusionearly) | 37 | 14.61 | unknown |
 | [Uniform2754ChainCompactStore](#uniform2754chaincompactstore) | 10 | 10.90 | unknown |
 | [Uniform2754ChainLateProofH](#uniform2754chainlateproofh) | 7 | 2.10 | unknown |
-| [Uniform2754CarrierSlackTable](#uniform2754carrierslacktable) | 1 | 4.91 | `Uniform2754CarrierSlackTable.py` |
+| [Uniform2754CarrierSlackTable](#uniform2754carrierslacktable) | 1 | 4.91 | `Uniform2754CarrierSlackTable.py` (generator not in the repository) |
 | [Uniform2754RimArithmeticFusionDepotEarly](#uniform2754rimarithmeticfusiondepotearly) | 1 | 3.68 | unknown |
 | [Alias29EndBundle](#alias29endbundle) | 49 | 3.05 | unknown |
 | [Uniform2754WorkerPriceTableRows](#uniform2754workerpricetablerows) | 24 | 2.80 | unknown |
@@ -66,7 +68,7 @@ The import closure of the 55 roots has 12,195 modules (modules in this closure; 
 | [Uniform2754ChainWarmProofTraceLagHornerMenuQ](#uniform2754chainwarmprooftracelaghornermenuq) | 4 | 0.20 | unknown |
 | [Uniform2754ChainWarmProofTraceLagHornerThermogramPilot](#uniform2754chainwarmprooftracelaghornerthermogrampilot) | 1 | 0.20 | unknown |
 | [Uniform2754U](#uniform2754u) | 3 | 0.20 | unknown |
-| [Uniform2754CarrierGuardExact](#uniform2754carrierguardexact) | 1 | 0.19 | `Uniform2754CarrierGuardExact.py` |
+| [Uniform2754CarrierGuardExact](#uniform2754carrierguardexact) | 1 | 0.19 | `Uniform2754CarrierGuardExact.py` (generator not in the repository) |
 | [Uniform2754ChainRimGuide](#uniform2754chainrimguide) | 1 | 0.18 | unknown |
 | [Uniform2754RimArithmeticScaleReducedJobs](#uniform2754rimarithmeticscalereducedjobs) | 3 | 0.17 | unknown |
 | [Uniform2754HighSourceRollingArchive](#uniform2754highsourcerollingarchive) | 1 | 0.16 | unknown |
@@ -138,7 +140,7 @@ The import closure of the 55 roots has 12,195 modules (modules in this closure; 
 | [Uniform2754ChainScalarProofFront](#uniform2754chainscalarprooffront) | 1 | 0.03 | unknown |
 | [Uniform2754RimArithmeticScaleCenter](#uniform2754rimarithmeticscalecenter) | 1 | 0.03 | unknown |
 | [Uniform2754ChainRadiusProofJointShiftLightQuote](#uniform2754chainradiusproofjointshiftlightquote) | 3 | 0.03 | unknown |
-| [Uniform2754CarrierGuardContact](#uniform2754carrierguardcontact) | 1 | 0.03 | `Uniform2754CarrierGuardContact.py` |
+| [Uniform2754CarrierGuardContact](#uniform2754carrierguardcontact) | 1 | 0.03 | `Uniform2754CarrierGuardContact.py` (generator not in the repository) |
 | [Uniform2754RimArithmeticEarlyTotal](#uniform2754rimarithmeticearlytotal) | 1 | 0.03 | unknown |
 | [Uniform2754RimArithmeticScaleSides](#uniform2754rimarithmeticscalesides) | 1 | 0.02 | unknown |
 | [Uniform2754OutsideTripleDepleteTable](#uniform2754outsidetripledepletetable) | 1 | 0.02 | unknown |
@@ -147,7 +149,7 @@ The import closure of the 55 roots has 12,195 modules (modules in this closure; 
 | [Uniform2754PairedHighKernel](#uniform2754pairedhighkernel) | 1 | 0.02 | unknown |
 | [Uniform2754RimArithmeticScaleOne](#uniform2754rimarithmeticscaleone) | 1 | 0.02 | unknown |
 | [Alias29PinWeightData](#alias29pinweightdata) | 1 | 0.02 | unknown |
-| [Uniform2754CarrierGuardCells](#uniform2754carrierguardcells) | 1 | 0.02 | `Uniform2754CarrierGuardCells.py` |
+| [Uniform2754CarrierGuardCells](#uniform2754carrierguardcells) | 1 | 0.02 | `Uniform2754CarrierGuardCells.py` (generator not in the repository) |
 | [Uniform2754ChainOrderedProofNativeChart](#uniform2754chainorderedproofnativechart) | 1 | 0.02 | unknown |
 | [Uniform2754ChainWarmProofSevenPackedCore](#uniform2754chainwarmproofsevenpackedcore) | 1 | 0.02 | unknown |
 | [Uniform2754ChainOrderedProofNativeRates](#uniform2754chainorderedproofnativerates) | 2 | 0.02 | unknown |
@@ -1080,7 +1082,7 @@ The import closure of the 55 roots has 12,195 modules (modules in this closure; 
 
 | Module | Bytes | Generator |
 |---|---:|---|
-| Uniform2754CarrierSlackTable | 5,149,464 | `Uniform2754CarrierSlackTable.py` |
+| Uniform2754CarrierSlackTable | 5,149,464 | `Uniform2754CarrierSlackTable.py` (generator not in the repository) |
 
 ### Uniform2754RimArithmeticFusionDepotEarly
 
@@ -2209,7 +2211,7 @@ The import closure of the 55 roots has 12,195 modules (modules in this closure; 
 
 | Module | Bytes | Generator |
 |---|---:|---|
-| Uniform2754CarrierGuardExact | 197,209 | `Uniform2754CarrierGuardExact.py` |
+| Uniform2754CarrierGuardExact | 197,209 | `Uniform2754CarrierGuardExact.py` (generator not in the repository) |
 
 ### Uniform2754ChainRimGuide
 
@@ -2845,7 +2847,7 @@ The import closure of the 55 roots has 12,195 modules (modules in this closure; 
 
 | Module | Bytes | Generator |
 |---|---:|---|
-| Uniform2754CarrierGuardContact | 27,168 | `Uniform2754CarrierGuardContact.py` |
+| Uniform2754CarrierGuardContact | 27,168 | `Uniform2754CarrierGuardContact.py` (generator not in the repository) |
 
 ### Uniform2754RimArithmeticEarlyTotal
 
@@ -2899,7 +2901,7 @@ The import closure of the 55 roots has 12,195 modules (modules in this closure; 
 
 | Module | Bytes | Generator |
 |---|---:|---|
-| Uniform2754CarrierGuardCells | 22,332 | `Uniform2754CarrierGuardCells.py` |
+| Uniform2754CarrierGuardCells | 22,332 | `Uniform2754CarrierGuardCells.py` (generator not in the repository) |
 
 ### Uniform2754ChainOrderedProofNativeChart
 

@@ -2,7 +2,7 @@
 
 23 December. The project retargeted from 2,756 to 2,755 to 2,754 to 2,753, and later that day to 2,752. Each
 time the Lean was carried and the written arguments were left in the private tree. This
-is the map of what is there, by part of [the skeleton](SKELETON.md).
+is the map of what is there, by part of [the skeleton](SKELETON.md). The 2,753 line remains the fallback; the notes below were written for the 2,755 to 2,753 designs, and the 2,752 candidate details are private.
 
 How it was made: four readers indexed all 493 markdown files under `uniform2754/` (private repository) and
 `golf/` in the private repository. Each file's opening and headings were read; about 90
@@ -22,7 +22,7 @@ The chain is now consolidated in `Alias29ReductionChain.md` (private repository,
 | `Alias29GameTransport.md` (private repository) | fixed-row bound `E[1[signal or O] + A \| U] ≤ E J(…)`; the row is chosen before averaging | paper; does not claim the Lean records are inhabited |
 | `Alias29GameGhost.md` (private repository) | alternative potential with one signed scalar needing a second moment | paper; alternative to GameRisk |
 | `Alias29GameRisk.md`, `Alias29GameAudit.md` (private repository) | the stopped-law sections; the retained-submeasure charge | superseded as the main route; the failure result below stands |
-| `Alias29Hidden.md` (private repository) | start salts made independent by averaging the private half; induction step for `B(i)` | algebra in Lean; machine statement open |
+| `Alias29Hidden.md` (private repository) | start salts made independent by averaging the private half; induction step for `B(i)` | algebra in Lean (declaration not named here); machine statement open |
 | `Alias29ReviewF07.md`, `Alias29HorizonJoin.md` (private repository) | strong / usable / unusable keys; `Pr ≤ 2^-132 + b(…) ≤ Q·2^-127` | paper, conditional on one ledger |
 | `Alias29ReviewF01.md` (private repository) | pointwise split of the max-form charge into direct, high and header on one terminal sample | paper |
 | `Alias29StageOrder.md` (private repository) | out-of-order completions cost `< 16·q·f²` | paper; says the Lean `disorder` definition does not prove it |
@@ -35,7 +35,7 @@ The chain is now consolidated in `Alias29ReductionChain.md` (private repository,
 | [Uniform2754ChainCausalReader.md](Uniform2754ChainCausalReader.md) | one deterministic causal reader per index; the induction for 2,754 | paper; existing stateless grant cannot implement it |
 | `Uniform2754Menu.md` (private repository) | lazy private search with a disclosure needing no factor for quarter variants | paper; replaces `QuarterTransfer.md` (private repository) |
 | `Uniform2754Horizon.md`, `UPPER_DIGEST.md` (private repository) | first-touch retry cutoff `< 2^-272` and `Q·2^-330` | paper with script checks |
-| [Uniform2754ChainDiscrepancy.md](Uniform2754ChainDiscrepancy.md), [archive/Uniform2754ChainClock.md](archive/Uniform2754ChainClock.md), [Uniform2754FinalAdaptive.md](Uniform2754FinalAdaptive.md) | slot count `≤ Q − 3`; stream permutation preserves the payoff; adaptive second endpoint `≤ 2^-256` | paper; Final* modules in Lean |
+| [Uniform2754ChainDiscrepancy.md](Uniform2754ChainDiscrepancy.md), [archive/Uniform2754ChainClock.md](archive/Uniform2754ChainClock.md), [Uniform2754FinalAdaptive.md](Uniform2754FinalAdaptive.md) | slot count `≤ Q − 3`; stream permutation preserves the payoff; adaptive second endpoint `≤ 2^-256` | paper; Final* modules in Lean (declarations not named here) |
 
 ## Prices: formulas in place of tables (skeleton part P)
 
@@ -53,9 +53,9 @@ The chain is now consolidated in `Alias29ReductionChain.md` (private repository,
 | `CONDITIONAL.md` (private repository), `POOLING.md` (private repository) | point mass `≤ ⌈2^a/2049⌉/2^a` used unnormalised; visible-mark envelope for the terminal price | paper |
 | `HIGH_CAP.md` (private repository), `HIGH_JOINT.md` (private repository) | per-site `f(t) = ⌈u·2^t/2049⌉/(u·2^t)`; overflow `≤ C(q,29)·p^29`; monotonicity collapsing 66 ceilings to one inequality | paper; the residual `J` is open |
 | `Uniform2754AllocationStudy.md`, `Alias29CutoffReview.md` (private repository) | the heavy/light fee `min_y x − y + y²/(4d)` allocated across terms; the cutoff can be raised by scaling | diagnostic; paper |
-| `Uniform2754SiblingCut.md`, `Uniform2754BlockLift.md` (private repository), `uniform2754_block_cutstudy.md` (private repository) | cutoff at 8 centres bounded by nested cheaper rules | Lean for the single block; measured cost ≤ 0.004% |
+| `Uniform2754SiblingCut.md`, `Uniform2754BlockLift.md` (private repository), `uniform2754_block_cutstudy.md` (private repository) | cutoff at 8 centres bounded by nested cheaper rules | Lean for the single block (declaration not named here); measured cost ≤ 0.004% |
 | `Alias29WeightedSelection.md` (private repository), `Uniform2754MatchingBridge.md` (private repository) | pointwise fractional cover needing no conditional independence | paper |
-| [Uniform2754SmallPinPeak.md](Uniform2754SmallPinPeak.md) | product-peak inequality for affine prices | Lean; slopes unjustified |
+| [Uniform2754SmallPinPeak.md](Uniform2754SmallPinPeak.md) | product-peak inequality for affine prices | Lean (declaration not named here); slopes unjustified |
 | `Alias29RepairReview.md` (private repository) | every regular success is direct, shallow, or assigned to its least uncovered position: an indicator identity | paper, citing Lean lemmas |
 
 ## Recorded as false, so not to be retried
