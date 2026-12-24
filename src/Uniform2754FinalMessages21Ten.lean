@@ -2,6 +2,7 @@ import Uniform2754FinalFixed21Ten
 import Uniform2754FinalPositions21
 import Uniform2754FinalMessages21
 import Uniform2754ReplayVerified23
+import Uniform2754ReplayWide
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754
 open Windows RateAudit Finset Counter92
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -68,7 +69,7 @@ theorem fundedMessages21Ten
     (four : Reentry.tableCost (Reentry.Ordinary2754.Triple.Seam.PhysicalSum.posted (netComputed choose) 26) ≤ fourPrice/10^6)
     (three : Triple.actualThree ≤ threePrice/10^6)
     (other : Triple.totalResidual ≤ residualPrice/10^6)
-    (cap1 : d1 ≤ 2731) (cap2 : fourPrice+threePrice+residualPrice+123/1000 ≤ 4980)
+    (cap1 : d1 ≤ 2731) (cap2 : fourPrice+threePrice+residualPrice+123/1000 ≤ 5000)
     (pool : d1 + (fourPrice+threePrice+residualPrice+123/1000) ≤ 138/151*(1945384271/10^5-1281644148/10^5))
     (low : 3 ≤ Q) (hi : Q-2 ≤ 2^127)
     (receipts : ∀ k ∈ support (original (runDomain z opponent)), usable (fixedFailures z opponent k) →
