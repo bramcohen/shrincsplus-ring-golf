@@ -40,15 +40,15 @@ few-time signature, which the 2,753 design keeps.
 
 | item | rung, 22 Dec | what the next rung needs |
 |---|---|---|
-| price: `late` | 2, build for 3 running | the late lane to finish with the generated high-load modules |
+| price: `late` | 2; the 22 Dec isolated build of the closure was not sound, 3 failed (checklist 2.1.1) | the late lane to finish with the generated high-load modules |
 | price: `retained` | 2, build for 3 running | lane to finish; then +7.3 μG on main's warm target |
 | price: `three` | 3: builds sound, merged on main at 211d92210 (checklist 2.1.3) | grid cap and excess proof |
 | price: `complete` | 2 (conditional on main) | the 25 paid inputs, or a band lemma replacing them |
 | price: `incomplete` | 1 to 2 (conditional on main) | cell-check witnesses for loads 4 to 19, not written |
 | price: `deep` | 1 to 2 | endpoint choice (a) or (b) open; three short terms modelled at 17.97 μG and cut tables regenerated, their Lean not written (checklist 2.1.6) |
-| reduction | below 1: one conditional theorem, hard steps open | verifier descent; the discarded-win bound |
+| reduction | below 1: one conditional theorem, hard steps open | verifier descent (the discarded-win bound is no longer needed: the kept filter is dropped, checklist 2.2.5) |
 
-Total: **0 of 7 at rung 4; 1 of 7 at rung 3 (`three`, checklist 2.1.3); 2 builds in progress for rung 3.** Of the
+Total: **0 of 7 at rung 4; 1 of 7 at rung 3 (`three`, checklist 2.1.3); 2 builds for rung 3, of which late's last isolated build was not sound (checklist 2.1.1).** Of the
 other seven certificate fields, 1 (`admission`) is proved for the 2,755 candidate in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215`; not built from a fresh clone), not on public main; 1 (`verificationCycleLimit`) is arithmetic once `C` exists; 5 have no statement. Everything
 specific to 2,753 (hypertree port, images) is at rung 1 or below.
 
@@ -58,12 +58,12 @@ specific to 2,753 (hypertree port, images) is at rung 1 or below.
 | 21 Dec | 0 | 0 | conditional forms of complete, incomplete, late land on `main` |
 | 22 Dec | 0 | 0 | three branch builds running; reduction reduced to one theorem with six premise groups |
 
-**Room.** About 248 μG between what the six prices are booked at and the cap (339 with
-the narrowed index range). Nothing spent yet.
+**Room.** About 247.42 μG (proved by `batchedRoom`, docs/TOP_OF_CHAIN.md section 4) between what the six prices are booked at and the cap (339 with
+the narrowed index range). Nothing spent yet; but on fresh moments `deep` is 77 to 144 μG over its booking (checklist R5, 2.1.6).
 
 **Open items that could change the picture.**
-1. The hard math in the reduction: verifier descent, and the bound on wins that the
-   kept-run filter discards.
+1. The hard math in the reduction: verifier descent (the bound on wins that the
+   kept-run filter discards is no longer needed: the filter is dropped, checklist 2.2.5).
 2. True security has first estimates only: few-time signature mean 13,600 μG, max-form
    excess about 400 μG, not second-checked (checklist 1.6.1); hypertree ledger reproduced (1.6.2).
 3. The kept-run interface on main is not satisfiable as written; repair written,
@@ -199,7 +199,7 @@ read at the same place (`Alias29ExternalEvent:29`, `Uniform2754FinalEvent:28-52`
 quantity is `E[max(c, p·C)]` on the whole tape, not divided by `n`.
 
 *Proof ceilings against the archived model values (W2; private
-`archive/Uniform2754ChainRimPostLagInputs.md` at `8d1c34f0e` (private repository, branches bramcohen/amine-s1-Locate2Active and bramcohen/amine-s1-Locate2Panel)).* The six prices are close to
+`archive/Uniform2754ChainRimPostLagInputs.md` (a copy is on main: docs/archive/Uniform2754ChainRimPostLagInputs.md) at `8d1c34f0e` (private repository, branches bramcohen/amine-s1-Locate2Active and bramcohen/amine-s1-Locate2Panel)).* The six prices are close to
 the model they were written against: late 1,142.51 against 824.39 (ratio 1.386),
 retained 1.037, incomplete 508.13 against 481.77 (1.055), complete and three
 essentially 1; the mean term 12,628.38 reproduces as an exact integer sum. So **the
@@ -345,16 +345,16 @@ proof. Proof size and checking time are constraints of the same kind (32 MiB and
 entries, 20 thread-hours, 24 GiB).
 
 Read against that, the adopted design is **not yet tuned**: it leaves 7.19 billion sign
-cycles, 627 and 233 compressions and the verify rows unspent, while security room is
+cycles, 627 (superseded; checklist 1.3a: strict total 65,520.71 of 65,536) and 233 compressions and the verify rows unspent, while security room is
 what phase two needs most. Slack under the adopted design, from today's figures (all estimates on paper
 unless marked):
 
 | limit | cap | slack now | source |
 |---|---|---|---|
 | signature size | 2,753 bytes = 22,024 bits | +0.0065 bits | integer product, reproduced |
-| security, prices | pool 6,237.84 μG | +584.63 μG, conditional on six price inequalities | upper chain item 22 |
+| security, prices | pool 6,237.84 μG | +584.63 μG against the quote, conditional on six price inequalities; 247.42 after the batched targets (proved, `batchedRoom`; docs/TOP_OF_CHAIN.md section 4) | upper chain item 22 |
 | security, upper-tree failure laws | seven `(d, k)` pairs, masses `2^-24`, `2^-160` | unchanged under limit two: stage bounds 0.66–0.86 of `2^-B`, so the same `d = 2^B − 1` with `B` = 19 / 23 / 28 / 34, given the same placement witnesses | same; Amine confirms `d := 2^B − 1` in `Row.test` and that `k` is free |
-| sign compressions | moment 65,536 | 65,414.155, a reserve of 627 calls (977 before limit two) | `Uniform2753LimitPrice.md` (private repository, branch bramcohen/w2-reduction) |
+| sign compressions | moment 65,536 | 65,414.155, a reserve of 627 calls (977 before limit two) (superseded; checklist 1.3a: strict total 65,520.71 of 65,536) | `Uniform2753LimitPrice.md` (private repository, branch bramcohen/w2-reduction) |
 | keygen compressions | 395,263 | 395,030, reserve 233 | same |
 | sign cycles | 2^36 = 68.72 billion | +7.19 billion with digest fuel 2^25 (−1.20 at 2^26); a projection that may overcharge padding and miss new instructions | same |
 | keygen cycles | 2^36 | large (0.17 billion used in the 2,755 model) | `Alias29Cycles.fixed` |
@@ -402,7 +402,7 @@ the same moduli, caps and ring-layer statements.
 | limit | adopted | candidate A |
 |---|---|---|
 | wire spare | 0.0065 bits | 0.0138 bits (as reported: "+0.013829") |
-| sign compression reserve | 627 | 284 |
+| sign compression reserve | 627 (superseded; checklist 1.3a: strict total 65,520.71 of 65,536) | 284 |
 | keygen compression reserve | 233 | 233 |
 | verify hash calls | not restated | 2,258, at the cap |
 | key-mass exponents (strong / usable), using the checked stage bounds as denominators | 25.88 / 164.79 | 26.52 / 168.03 |
@@ -446,7 +446,7 @@ Remaining slack of the base design:
 
 | wire | sign compressions | keygen compressions | sign cycles | keygen cycles | verify calls | verify cycles |
 |---|---|---|---|---|---|---|
-| +0.0065 bits | 627 | 233 | 7.19 billion | 68.5 billion | **0** | 7,556 |
+| +0.0065 bits | 627 (superseded; checklist 1.3a: strict total 65,520.71 of 65,536) | 233 | 7.19 billion | 68.5 billion | **0** | 7,556 |
 
 **Finding 1: the construction is already at the wire where it counts.** Verify calls
 bind exactly, the byte product nearly binds, and the sign reserve is one move wide:
@@ -470,7 +470,7 @@ compressions, not cycles; fuel does not bind.
 | `Q2` → 16699 | +8 | about 90.9 unscaled μG, or 27.6 μG if only the 6,237.84 slice scales | same |
 
 Rate: 1.223 unscaled μG per unit of `Q2`, conditional and linear only locally. So the
-627 calls of signing reserve are worth roughly 28 to 91 μG of price room, at the cost of
+627 calls of signing reserve (superseded; checklist 1.3a: strict total 65,520.71 of 65,536) are worth roughly 28 to 91 μG of price room, at the cost of
 restating the acceptance constant through the ring-layer scale, as the 2,754 retarget did
 with 4379/4002. Held as candidate B: taken only if phase two shows the room is needed.
 
@@ -496,7 +496,7 @@ and ranks and sums over `z : Fin 98791` and `j : Fin 16773`, with exactly one ma
 `z` per `j`. Restricting to `j < u` multiplies it by `u/16773` for every test and mask,
 so the conditional law of an accepted ticket is identical and `copies = 151·u`. The whole
 direct ledger scales, except the fixed `pad` and header. Exact gain at `u = 16699`:
-**90.92 unscaled μG** for 619 of the 627 calls of signing reserve; `u = 16698` fails the
+**90.92 unscaled μG** for 619 of the 627 calls of signing reserve (superseded; checklist 1.3a: strict total 65,520.71 of 65,536); `u = 16698` fails the
 signing moment. Frequency needs only `u ≥ 14006`.
 
 Why adopt: it is the one place phase one found a constraint not yet at the wire that
@@ -505,7 +505,7 @@ certificate and the literal constants must be redone for 2,753 in any case. Work
 value: `u` is fixed last, once the signing work model includes the skip predicate and
 any other unpriced instructions, at the smallest value the moment then allows (16,699 on
 today's model; 16,713 would keep 125 calls for about 73 μG). Price room on today's
-model: 584.63 + 90.92 = about 675.5 μG, conditional as before.
+model: 584.63 + 90.92 = about 675.5 μG, conditional as before (against the quote; 247.42 after the batched targets, docs/TOP_OF_CHAIN.md section 4; B rests on the superseded 627, checklist 1.3a).
 
 Cycles do not convert to wire bits: the best found is 0.00003 bits. The only wire trade
 is HT3's fourth modulus 56 → 57, +0.0255 bits for 32 sign and 32 keygen reserve.
@@ -514,7 +514,7 @@ is HT3's fourth modulus 56 → 57, +0.0255 bits for 32 sign and 32 keygen reserv
 design. Buying more security means retuning the ring layer itself (block sizes,
 acceptance, radix), which is Bram's side of the design, or converting the unspent cycles
 into wire bits by some mechanism not on this sheet. Phase two therefore starts from the
-room that exists: 584.63 μG of price room, conditional.
+room that exists: 584.63 μG of price room against the quote, conditional (247.42 after the batched targets; docs/TOP_OF_CHAIN.md section 4).
 
 ### `deep`: an exact common assignment exists (lead's agent, 23 December)
 
@@ -523,7 +523,7 @@ comparisons; **no Lean run**; files in `lead-build/deep-assign/` (not in any rep
 per-cell tables, input hashes). Headline arithmetic rechecked by the lead.
 
 **Result: deep = 1,011.366566 μG, which is 1.615 μG under the 1,012.982 target, with cap
-margin +1,641,662 ticks, and the 247.42 μG reserve (against the 6,237.84 pool of `pooledBoth`) untouched.** It is not the theorem as
+margin +1,641,662 ticks, and the 247.42 μG reserve (against the 6,237.84 pool of `pooledBoth`) untouched.** (Superseded: on fresh moments `deep` is 77 to 144 μG over its booked figure, and the booked 1,012.98 never rested on a proved census bound; checklist R5, 2.1.6.) It is not the theorem as
 stated on the branch:
 
 - the endpoint table must be regenerated: the ceiling of the exact fold price on 369
@@ -729,10 +729,10 @@ added or read as proof size.
 |---|---|---|---|---|---|
 | three | 1,870.23 | `ChainThreeGrid` | 19.3 | 0.92 | 328 |
 | complete | 376.55 | `CompleteInvoice` | 15.4 | 0.01 | 313 |
-| incomplete | 508.13 | `IncompleteD1CellCheck` (not found, to be traced) | 20.4 | 2.83 | 448 |
-| late | 1,144 (1,142.51 used) | `ChainLateProofDpWeightedFinal` | 27.9 | 5.45 | 628 |
-| retained | 1,069.33 booked; W7 proves 7.296 more | `ChainWarmProofCompleteWarm` | 22.6 | 2.51 | 458 |
-| deep | 1,012.982 | `OrderedDeepAccounts` | 11.0 | 0.43 | 38 |
+| incomplete | 508.13 | `IncompleteD1CellCheck` (`checkedInvoice`, `src/Uniform2754IncompleteD1CellCheck.lean:52`) | 20.4 | 2.83 | 448 |
+| late | 1,144 (1,142.51 used) | `ChainLateProofDpWeightedFinal` (on the public branch bramcohen/w6-late-assembly, not on main) | 27.9 | 5.45 | 628 |
+| retained | 1,069.33 booked; W7 proves 7.296 more | `ChainWarmProofCompleteWarm` (not on main) | 22.6 | 2.51 | 458 |
+| deep | 1,012.982 | `OrderedDeepAccounts` (not on main) | 11.0 | 0.43 | 38 |
 
 Coarsenings tested (25 load ceilings grouped into 13 contiguous bands, cheapest grouping
 by dynamic programming): incomplete +5.76 μG, three +85.13, complete +12.02; deep's Dual
@@ -760,8 +760,8 @@ no supplier in git is the direct census for loads 7 to 28, `Complete.highLoads`,
 `Uniform2754ChainLateProofSatHighLoads` (on branch bramcohen/w6-late-assembly, not yet on main), which is not on any branch. That module is
 generated (`generators/sat/full.py` (not found, to be traced), 22 per-load fee modules) and is staged in the lead's
 `lateclose` lane, so the lane resolves it; **the late price is closed only if that lane
-builds it**, and a fresh clone cannot. Lane status: running, no failures so far, no
-summary line yet.
+builds it**, and a fresh clone cannot. Lane status (superseded): the 22 Dec isolated build was not sound, 3 modules failed;
+checklist 2.1.1.
 
 What the 312.6 μG spent on `late` bought: the weighted route shares checked rate
 matrices across the direct census, projected rows and incomplete series, in place of 66
@@ -775,7 +775,7 @@ in the staged or excluded trees: those witnesses have not been written. So the g
 is a choice about what to prove next (one uniform inequality per band, open, against
 per-cell witnesses, absent), not a size saving.
 
-**Ruling: hold the 248.42 μG (339.35 with B).** Nothing is spent until a coarsening
+**Ruling: hold the 248.42 μG (339.35 with B).** (`batchedRoom` proves 247.42; docs/TOP_OF_CHAIN.md section 4.) Nothing is spent until a coarsening
 comes with a measured before-and-after closure. First candidate to measure: the
 incomplete (D1) grouping, the cheapest at 5.76 μG.
 
@@ -823,14 +823,14 @@ more; `Fresh.Kept.supply` builds the record from an `Execution`.
 1. an `Execution` (secret key, oracle, keep, with `valid` and `compare`);
 2. three equations `hs`, `ho`, `hk` tying the record to the secret key, the oracle and
    the keep;
-3. `Slots.Receipts` (definition not yet located).
+3. `Slots.Receipts` (defined at `Uniform2754TransportBottomDriverOuterPhysicalReceipts.lean:33`, constructed nowhere; docs/TOP_OF_CHAIN.md).
 
 `Kept.Evidence` (`FinalReceipts21:47`) packages these. No concrete `Slots`, `Execution`
 or `Evidence` instance was found on main. Final theorems by explicit premises:
 `fundedOccurrence21` (Kept) 13, with the whole environment as one premise;
 `fundedRun21` 17 and `fundedInstalled21` 20, which take `Evidence` in its place. **The
 Lean skeleton's security leaf should be rebased onto `fundedRun21`**, whose premises
-are the price data, `Evidence` per usable key, and the top step.
+are the price data, `Evidence` per usable key, and the top step (per-key form superseded 24 Dec by a global comparison averaged over keys; checklist 2.4.2).
 
 *Correction (W2):* `fundedRun21` is a template, not a drop-in leaf. Its price block
 (`FinalRun21:60-69`) asks for the older `PhysicalSum.Ledger` with low ≤ 4,980,
@@ -861,7 +861,7 @@ the thirty paper lemmas and R14a is mapped to the premise it has to discharge:
 |---|---|
 | already internal on main (no new work once data and evidence are supplied) | 22 visible transport, 23 fixed horizon, 24 mixed row, 26 schedule interface, 27 blend, 29 close average, 30 conclusion; 25 once the current `Fits` and `gain` are passed |
 | optional, omit | 28 projected interface (the old reverse projection does not give the forward inequality) |
-| outer run, prior and ideal | 1 domain, 2 eager, 4 miss (no second 2^-132), 5 partition, 12 raw packets (bias factor is already applied; do not multiply again), 20 average reward (must be refactored per key and pointwise) |
+| outer run, prior and ideal | 1 domain, 2 eager, 4 miss (no second 2^-132), 5 partition, 12 raw packets (bias factor is already applied; do not multiply again), 20 average reward (must be refactored per key and pointwise; superseded 24 Dec by the global comparison, checklist 2.4.2) |
 | `Forest` and key laws | 6 seven laws (needs the four row families; seven probability bounds alone do not construct `Forest`), 8 actual masks |
 | `Execution.valid` and `compare` | 3 top schedule, 7 placement, 9 uniqueness, 10 signer, 14 first touch, 14a short prefix, 15 compiler, 19 verifier descent, 21 terminal replay |
 | `Receipts` (slots, prefix data, classified, covers) | 11 field release, 13 separation, 16 ordinary slots, 17 multi-call, 18 first discrepancy |
@@ -877,7 +877,7 @@ Recurring warning in the map: several paper lemmas are stated as marginal or
 unconditional probabilities where the Lean interface needs pointwise statements or
 explicit resampling maps (11, 16, 18, 20). Those are restatements to do at the math
 stage. First concrete tests named by W2: that the intended service is compatible with
-`LocalMatches` and `clear`, and that a per-key baseline with predictable slots can be
+`LocalMatches` and `clear`, and that a per-key baseline (per-key superseded 24 Dec, checklist 2.4.2) with predictable slots can be
 constructed.
 
 **Rulings on the three mismatches (W2 proposals, adopted by the lead, 23 December).**
@@ -897,7 +897,7 @@ constructed.
    `E observedWin ≤ E amount + δ`, `δ ≤ q(17·2^-256 + 3·2^-272)`, to the top bridge
    before the blend. **Then no receipt classification is required**, provided that
    global statement is proved for the actual award. Preferred if it can be proved;
-   the receipts route is the fallback.
+   the receipts route is the fallback. Decided 24 Dec: the global comparison (checklist 2.4.2).
 
 **First compatibility test: no drop-in service (W2).** The existing kept-run service is
 the 2,754 one, literally: `ImagesKeptBytes.size` is 2754, `ImagesKeptProgram.sign` uses
@@ -1132,7 +1132,7 @@ repair `bramcohen/valid-local`.
 |---|---|---|---|
 | 1 | data and outer transfer: domain, key law, forest, refreshed trial with cutoff and top-miss filters, masked installation bound with fixed loss `F ≤ 2·2^-127` | 1-8, 12-13 | port domain, placements, short bank, the miss implication and the forest; physical mask identification |
 | 2 | a total family of executions with `valid` and `compare`, short-prefix `clear`, causal certificate, record identities | 9-11, 14-15, 18-19, 21-22 | recognition at the coupled table forces the predecessor at the winning table (unique offer, carry, byte binding); unselected steps; forced descent |
-| 3 | the global comparison `E O ≤ E A + δ`, or receipts per usable key | 16-20, 29 | the projected event bound, or the per-key classifications, predictable slots and cover |
+| 3 | the global comparison `E O ≤ E A + δ`, or receipts per usable key (global adopted 24 Dec; checklist 2.4.2) | 16-20, 29 | the projected event bound, or the per-key classifications, predictable slots and cover |
 | 4 | `LocalMatches` for the ported bank | 10, 14a, 15 | port codec, sums, gates, carries, bank, signer, cache and call proofs from the 2,754 service; short success forces the long response |
 | 5 | prices: `room`, `Fits room`, `0 ≤ room + gain` | 23-28, 30 | assemble the invoice proofs for one version of the construction (the six prices) |
 
@@ -1208,7 +1208,7 @@ than we had before."
   increment on non-strong keys in place of `3t`, plus 0.016 conditional on the stronger
   joint law from the cap-two stage bounds: **66.47 μG in schedule allowance**. Not yet
   shown to be the same amount of `Fits` headroom; needs `HeaderValid` and the schedule's
-  consumers re-routed. Against the present 248 μG of room, that is about a quarter more.
+  consumers re-routed. Against the present 248 μG of room (247.42 proved by `batchedRoom`), that is about a quarter more.
 - **Filed and reproduced** (`Uniform2753HypertreeLedger.md` (private repository, branch bramcohen/w2-reduction),
   `uniform2753_hypertree_ledger.py` (private repository, branch bramcohen/w2-reduction), `8cc477764`; exact rational replay rerun by the
   lead in a clean directory with its two helper scripts): floor 977,099.2366 μG with
@@ -1225,7 +1225,7 @@ than we had before."
   by 0.0625 μG (H's cap multiplier is 1.011 against an existing margin of 0.6707). The
   largest common cap increment is **66.368**, at which all nine windows pass. In the
   unscaled six-price units the room is quoted in, divide by `151/138`: **about +60.65
-  μG**, conversion being confirmed. So the room would go from 248.42 to about 309.1
+  μG**, conversion being confirmed. So the room would go from 248.42 (247.42 proved by `batchedRoom`) to about 309.1
   (399.9 with the narrowed index range), not the 314.8 first noted.
   **Confirmed (W2):** `ChainDetailedLedger.combined` charges `151/138·(lo + hi)`, so a
   cap increment of 66.36 is +60.646887 unscaled; the pool cap becomes 6,298.486615 and
@@ -1609,7 +1609,7 @@ this list.
 |---|---|---|---|---|---|
 | 1 | R5: `traces` is per key, the written work bounds an average | no argument exists; the security field rests on it | neither a per-key statement nor an averaged `Screen` can be proved | write the argument for (a) or (b) on paper | W2: per-key route false; full paper argument given with a changed `traces` (averaged fixed-row bound); unreviewed |
 | 2 | R6: the secret-address event (player path) | if it is not paid by the per-query charge `c`, it costs about half the whole allowance, against a 22,400 μG pool | the event is not inside the charged "other" event | show the event is charged by the 1/2^128 term already inside `c` (`Alt131.guard`), or restate the game so it is | paper route found (W2, private `Alias29Game*.md`): the event is the `(f, 0)` row of a typed table, every row within `c`; unreviewed, not in Lean |
-| 3 | P6 `deep` | proved 1,798.640; needed 1,012.982; the difference, 785.658, is three times the 247.423 reserve (6,237.84 pool of `pooledBoth`) | the ten hypotheses of `deep_of_accounts` do not all hold numerically | evaluate each of the ten numerically from the workbook | audited by W5: two premises fail as booked, three have no bound; one exact common assignment is the next step |
+| 3 | P6 `deep` | a conditional supplier at 1,798.640 (every literal supplier on main is conditional, none reaches 1,012.982; checklist 2.1.6); needed 1,012.982; the difference, 785.658, is three times the 247.423 reserve (6,237.84 pool of `pooledBoth`) | the ten hypotheses of `deep_of_accounts` do not all hold numerically | evaluate each of the ten numerically from the workbook | audited by W5: two premises fail as booked, three have no bound; one exact common assignment now exists on paper, 1,011.37 μG (checklist 2.1.6) |
 | 4 | the 2,753 scheme itself (fallback line) | everything about the candidate is redone for it | the parameters do not fit, or the upper-tree chain's hypotheses fail | parameter check runs and passes (below); read the `Uniform2753*` chain and add its open hypotheses as leaves | check run; chain not yet read |
 | 5 | I2: keygen compression budget | **downgraded 23 Dec.** Not a failed budget: `Alias29Cycles.fixed` proves deterministic core + priced top search (12,511) = 394,883 < 395,263, and `Alias29Powers.keygen_le` proves the moment inequality `rate 395263 ^ (tree 3 + 12511 + 3) < 2^16`. 491,162 is the worst-case cap, used for the cycle bound | the statement tying the image's compressions to that moment is absent; for 2,753 the changed top, packets and execution must be repriced | write the expectation statement; reprice for 2,753 | numeric side done for 2,755 |
 | 6 | I3, I5: verify cost | verify is the least covered image; allowed 2,258 calls and 550,600 cycles at 2,753 | the real image exceeds either | measure the verify image on the emulator, worst case | not started |
@@ -1664,7 +1664,7 @@ named premises. In ticks (2^20 ticks = 1 μG):
 
 The premises interact. Rebooking `hp` exactly, holding the rest fixed, takes `cap` to
 −177,935,688. A scout rebooking of everything leaves `cap` at +1,069,161 (about 1.02 μG)
-as a floating-point forecast. **No single assignment satisfying all premises exists yet.**
+as a floating-point forecast. **No single assignment satisfying all premises exists yet.** (Superseded: an exact common assignment exists on paper, 1,011.37 μG, with a regenerated endpoint table; `deep` section above, checklist 2.1.6.)
 So `deep` at 1,012.982 is not shown false, and is not supported: the estimate-of-truth
 stage is open, with a forecast margin near 1 μG.
 
@@ -1738,7 +1738,7 @@ at most two largest digits per word. In the 2,753 fold (private
 and the pair schedule. There is no start-count condition, and none in any
 `Uniform2753*` file on main. So the `2g` argument cannot be imported for 2,753 unless a
 separate bound on the number of field starts follows from `Valid ∧ Covers`, or the
-2,753 design adds the condition or changes how field starts are generated. Unresolved.
+2,753 design adds the condition or changes how field starts are generated. Answered: the count screen adopted (start count at most 2; checklist 1.3a).
 
 *Checked 23 December, two independent ways that agree.* The 2,753 conditions do not
 imply the limit. The maximum number of digits equal to the largest value in an admissible
@@ -1924,7 +1924,7 @@ that is a gap in this table, not a claim that none exists.
 | P3 `incomplete` | 508.130 | `checkedInvoice`, main | `hasPrices`; a `CellCheck` per active cell | D1 generator `tools/d1_tariffs.py` |
 | P4 `late` | 1,144.000 | `weightedLateClosed`, public branch `bramcohen/w6-late-assembly` | stated without hypotheses on that public branch; unverified, its last isolated build was not sound (checklist 2.1.1) | 66 direct prices replayed independently |
 | P5 `retained` | 1,069.326 | `batchedRetained`, `bramcohen/w7-warm-midpoint` | `Current`, `Due guide E`, terminal ≤ 117.578906; proves warm 958.920, not 951.624 | warm generators under `generators/warm/` (not found, to be traced) |
-| P6 `deep` | 1,012.982 | `deep_of_accounts`, `bramcohen/w5-owner-followups` | ten, per `archive/ROADMAP.md` 2a (count differs from line 1651; not reconciled) | not identified; main's proved bound is 1,798.640 |
+| P6 `deep` | 1,012.982 | `deep_of_accounts`, `bramcohen/w5-owner-followups` | ten, per `archive/ROADMAP.md` 2a (count differs from line 1651; not reconciled) | not identified; every literal supplier on main is conditional (1,361 to 1,968.1; none reaches 1,012.982; checklist 2.1.6) |
 
 The budget arithmetic over these targets is proved (`batchedRoom`): 247.423 μG unallocated, against the 6,237.84 pool of `pooledBoth`; against the 5,765.19 pool of `fundedRun21` the same targets are 225.23 μG over (docs/TOP_OF_CHAIN.md, section 4).
 
@@ -2133,7 +2133,7 @@ assumed. Shape:
   `actual ≤ 2^-132 + biasFactor·E[amount]`. The averaged argument of the reduction
   chain needs a bridge to that interface or a different consuming theorem.
 - Item 22: with the 2,753 budget the particular quote with `high = 1011.982` has room of
-  about 584.63 μG, conditional on the same six price inequalities.
+  about 584.63 μG, conditional on the same six price inequalities (247.42 after the batched targets, proved by `batchedRoom`; docs/TOP_OF_CHAIN.md section 4).
 
 W2 also settled Amine's three points in the reduction chain: retry is paid only in the
 first-touch term `q·ε` and `extraRetry` is unused; the finite law is
@@ -2214,7 +2214,7 @@ rational law are needed beyond averaging a uniform inequality. Type note: the fr
 reduces to supplying four things to `underAverage`:** `Screened` at the caps (prices),
 `Laws` (the upper-tree failure laws), `Comparison` with `amount(U) = Pr(W ∩ H | U)`
 (the physical observation equality: the paper reduction), and the two outer bounds
-(`loss`, `top`). This replaces the six-input statement above as the target.
+(`loss`, `top`). (Re-audited 24 Dec: `Comparison` and `loss` are discharged on main at the old point and `top` is reduced to `okRun` and `ideal`; checklist 2.4.2.) This replaces the six-input statement above as the target.
 
 W2's ruling on the Lean skeleton: rebase its security leaf onto `underAverage` (namespace
 `External.Strong2754`), keeping `batchedFit` and the certificate shell and passing the
@@ -2233,8 +2233,8 @@ directly.
 |---|---|---|---|
 | 1 | `Screened` at the caps | `allPagesFit`; no separate ledger witness | the six prices simultaneously; that the block, digest and rate laws are the unchanged 2,754 ones |
 | 2 | `Laws` | keys sample the unconditional release `U` (with `H` and masks `F`), `fail U = F`; R1–8, U1–19 | domain closure, owners, lists, trial replay, prior and support agreement, physical failure identification |
-| 3 | `Comparison` | `amount(u) = Pr(W ∩ H \| U = u)`, `n = 0`; chance ≤ conditional mean of `quote` for every permitted row; R20–24, R26 | legal compiler, typed sample and decoder agreement, terminal replay, grouped induction |
-| 4 | loss and top | `gap = E[D \| u]` with `E D ≤ q·ε`; `Pr(¬H) ≤ 2^-132` | release control (U29–33), signer dependence, first discrepancy, byte binding, verifier descent |
+| 3 | `Comparison` | `amount(u) = Pr(W ∩ H \| U = u)`, `n = 0`; chance ≤ conditional mean of `quote` for every permitted row; R20–24, R26 | legal compiler, typed sample and decoder agreement, terminal replay, grouped induction (at the old point discharged on main by `physicalNet`; checklist 2.4.2) |
+| 4 | loss and top | `gap = E[D \| u]` with `E D ≤ q·ε`; `Pr(¬H) ≤ 2^-132` | release control (U29–33), signer dependence, first discrepancy, byte binding, verifier descent (at the old point `loss` discharged by `mean_gap_le`, `top` reduced to `okRun` and `ideal`; checklist 2.4.2) |
 
 The twelve `Final*` modules on main all conclude `actual ≤ Q·2^-127`; ten are consumers
 of the two definitions. `Run21.fundedRun21` goes furthest, to the actual `candidateRun`

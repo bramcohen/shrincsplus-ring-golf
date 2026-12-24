@@ -176,7 +176,7 @@ Still open:
 |---|---|---|
 | `hcone` | `ConeCounted` per class box (`LatePinLeaf` etc.) | rabatelr-1 |
 | pin row at the model rate | the pin site `PS e t` is not an alias parent; `wide_zero` does not apply; geometry for the pin row of the model (`f1`) needed if the pin row is to drop below `rateWide` | leader |
-| `ClosureLeaf3` per box | the leaf is a hypothesis; its geometry is `Departed.md` sections 1 and "Pinned helpers" | leader / rabatelr-1 |
+| `ClosureLeaf3` per box | the leaf is a hypothesis; its geometry is `Departed.md` (not in this repository) sections 1 and "Pinned helpers" | leader / rabatelr-1 |
 | tail `BoxIH` at `M` | `V_M = 1` or the tail reserve | pricing |
 | open-day flag | late-only term, `Fin (4 + O)` generalisation | deferred behind the late-only pricing |
 

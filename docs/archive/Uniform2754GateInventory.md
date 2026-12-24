@@ -19,7 +19,7 @@ The script reuses `Uniform2754SourceSize.py` and `Uniform2754RuntimeEstimate.py`
   - the 2753 draft complete
 - **Result.** No roots are missing and no imports are unresolved. The union is **12,505 modules**.
   - The audit's 11,844 rose mainly because the D1 rule takes every module changed on the branch as a root, including pilots.
-- **Narrower scopes.** "I2 final" alone, which `Uniform2754Final.md` calls the current conditional theorem, is 5,435 files, 131.95 MiB and 24.0 CPU worker-h. I2 + D1 + Worker is 7,664 files and 162.26 MiB, and takes 25.2 h on 2 workers on the CPU basis.
+- **Narrower scopes.** "I2 final" alone, which `Uniform2754Final.md` (not in this repository) calls the current conditional theorem, is 5,435 files, 131.95 MiB and 24.0 CPU worker-h. I2 + D1 + Worker is 7,664 files and 162.26 MiB, and takes 25.2 h on 2 workers on the CPU basis.
 
 ## Gates (union of all targets)
 

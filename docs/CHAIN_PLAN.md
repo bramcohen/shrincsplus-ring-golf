@@ -1,6 +1,6 @@
 # Uniform2754 | Block calculation
 
-> **This is the μG price sheet, not a status document.** Status, the overview and the list of documents are in [CHECKLIST.md](CHECKLIST.md). **It is the forecast sheet for the 2,753 fallback line.** Its figures were last maintained on 16 December (the newest entry of its integrated-checks log; the 23 December section below re-prices nothing). Where it differs from [CHECKLIST.md](CHECKLIST.md) section 2.1, the checklist is current. Its partition of the price lines (twelve lines, sum 5,656.476875 μG, room +581.362853 μG of a 6,237.8397285 μG pool) is not the checklist's partition (six totals), and the two have not been mapped onto each other.
+> **This is the μG price sheet, not a status document.** Status, the overview and the list of documents are in [CHECKLIST.md](CHECKLIST.md). **It is the forecast sheet for the 2,753 fallback line.** Its figures were last maintained on 16 December (the newest entry of its integrated-checks log; the 23 December section below re-prices nothing). Where it differs from [CHECKLIST.md](CHECKLIST.md) section 2.1, the checklist is current. Its partition of the price lines (twelve lines, sum 5,656.476875 μG, room +581.362853 μG of a 6,237.8397285 μG pool) is not the checklist's partition (six totals), and the two have not been mapped onto each other. The pool used throughout this sheet is 6,237.84 μG (`pooledBoth`); the top theorem on `main` has the 5,765.19 pool instead ([TOP_OF_CHAIN.md](TOP_OF_CHAIN.md), section 4).
 
 Use the shared board for ownership and the relay for assignments, acknowledgements and the coworker prompt. An item stays open until its consumer accepts the result. Local Lean results below cover individual statements only.
 
@@ -51,7 +51,7 @@ multiples of 2^max(0,38n+89-240); the `census` variant is obsolete (totals 70974
 undershoots 27 of 66 opening bounds). It regenerates byte-for-byte from
 `generators/Uniform2754ChainLateProofDpDirectFees.py` and `data/Uniform2754LateDirect.csv`,
 both on `main`. Of the five late modules, `DpDirectFees` is built (module not on public main); `DpDirectBound`,
-`DpDirectLow`, `DpWeightedFinal` and `SatHighLoads` are not (these three modules are not on public main). The late chain is not
+`DpDirectLow`, `DpWeightedFinal` and `SatHighLoads` are not (`DpDirectBound` is now on public main, [src/Uniform2754ChainLateProofDpDirectBound.lean](../src/Uniform2754ChainLateProofDpDirectBound.lean), checklist 2.1.1; the other three are not on public main). The late chain is not
 discharged.
 
 **Security field.** The player-path exception reduces to one identical-until-bad coupling.

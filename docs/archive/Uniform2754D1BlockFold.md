@@ -1,7 +1,7 @@
 # Does the D1 side have Amine's block-fold shape?
 
 Read-only research, 17 Dec 2026. Question: does the D1 proof match the generic
-"block-fold" library (`uniform2754/BLOCK_STATE.md`, shared branch commit 84a2bef71;
+"block-fold" library (`uniform2754/BLOCK_STATE.md`, now [docs/BLOCK_STATE.md](../BLOCK_STATE.md), shared branch commit 84a2bef71;
 Amine's draft `Uniform2754BlockFold.lean` on the CH37 working branch, commit fb83f3967).
 
 All file:line refer to files on **the D1 working branch** under

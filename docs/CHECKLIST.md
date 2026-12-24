@@ -32,7 +32,7 @@ details of the 2,752 candidate are kept in the private repository for now.
 | document | what it is for |
 |---|---|
 | `docs/CHECKLIST.md` | this file: overview, status, and the tree of items left to do |
-| [docs/SKELETON.md](SKELETON.md) | the design and the running record of findings, by part of the certificate |
+| [docs/SKELETON.md](SKELETON.md) | the design and the running record of findings, by part of the certificate, at the 2,753 fallback |
 | [docs/SECURITY_LEAF.md](SECURITY_LEAF.md) | the reduction stated as one theorem, with its premise groups |
 | [docs/TOP_OF_CHAIN.md](TOP_OF_CHAIN.md) | what the top theorem on `main` (`fundedMessages21`) states, what is proved under it, where the proved facts stop, and what its hypotheses leave open (item 2.4.2) |
 | [docs/CARRIED_ARGUMENTS.md](CARRIED_ARGUMENTS.md) | index of written arguments from earlier rounds; it owns the thirteen reference notes kept in `docs/` (nine `Uniform2754Chain*` notes, `Uniform2754FinalAdaptive.md`, `Uniform2754SmallPinPeak.md`, `Uniform2754HighLoadCarrierVacuity.md` and `Uniform2754HighSourceOrderedChain.md`) |
@@ -42,20 +42,20 @@ details of the 2,752 candidate are kept in the private repository for now.
 | [tables/README.md](../tables/README.md) | the generated table modules kept out of git (`tables/EXCLUDED.csv`) |
 | [generators/recovered/REPORT.md](../generators/recovered/REPORT.md) | where the recovered scratch generators came from |
 | [docs/archive/README.md](archive/README.md) | records of earlier targets and routes, including the old `ROADMAP.md`; not guidance |
-| `docs/*.sha256` (five files) | checksum manifests: `d1_generated`, `d1_slices` and `d1_seven` are read by `tools/d1_bundle.py` (and `d1_generated` by `tools/d1_generate_all.sh`); `d1_bundle` is the output manifest; all four are checked in [IncompleteAssignment.md](IncompleteAssignment.md); `late_sides` is checked in [LateIncompleteCensus.md](LateIncompleteCensus.md) |
+| `docs/*.sha256` (five files) | checksum manifests: `d1_generated`, `d1_slices` and [`d1_seven`](d1_seven.sha256) are read by `tools/d1_bundle.py` (and `d1_generated` by `tools/d1_generate_all.sh`); `d1_bundle` is the output manifest; all four are checked in [IncompleteAssignment.md](IncompleteAssignment.md); [`late_sides`](late_sides.sha256) is checked in [LateIncompleteCensus.md](LateIncompleteCensus.md) |
 
 Supporting notes kept in `docs/`, by the document that owns them:
 
 | note | owner | what it is for |
 |---|---|---|
 | [BLOCK_STATE.md](BLOCK_STATE.md) | SKELETON | the block state used by every block |
-| [AGE.md](AGE.md) | SKELETON | the age table that BLOCK_STATE cites |
-| [IncompleteAssignment.md](IncompleteAssignment.md) | CHAIN_PLAN | from physical assignments to the Incomplete bill |
-| [IncompleteRowsSound.md](IncompleteRowsSound.md) | CHAIN_PLAN | from a gap event to the Incomplete invoice |
-| [IncompleteRowInputs.md](IncompleteRowInputs.md) | CHAIN_PLAN | the stored inputs of one Incomplete row |
-| [IncompleteRisk.md](IncompleteRisk.md) | CHAIN_PLAN | risk assessment of the Incomplete steps |
-| [EARLY_CONTRACTION.md](EARLY_CONTRACTION.md) | CHAIN_PLAN | running the early shared-pin contraction generator |
-| [LateIncompleteCensus.md](LateIncompleteCensus.md) | CHAIN_PLAN | replaying the late incomplete census side prices |
+| [AGE.md](AGE.md) | BLOCK_STATE | the age table that BLOCK_STATE cites |
+| [IncompleteAssignment.md](IncompleteAssignment.md) | CHECKLIST 2.1.5 | from physical assignments to the Incomplete bill |
+| [IncompleteRowsSound.md](IncompleteRowsSound.md) | CHECKLIST 2.1.5 | from a gap event to the Incomplete invoice |
+| [IncompleteRowInputs.md](IncompleteRowInputs.md) | CHECKLIST 2.1.5 | the stored inputs of one Incomplete row |
+| [IncompleteRisk.md](IncompleteRisk.md) | CHECKLIST 2.1.5 | risk assessment of the Incomplete steps |
+| [EARLY_CONTRACTION.md](EARLY_CONTRACTION.md) | CHECKLIST section 2.1 (no single item) | running the early shared-pin contraction generator |
+| [LateIncompleteCensus.md](LateIncompleteCensus.md) | CHECKLIST 2.1.1 | replaying the late incomplete census side prices |
 | [Uniform2754D1DataTables.md](Uniform2754D1DataTables.md) | tables/README | D1 data tables kept out of the repository |
 | [Uniform2754GatePlan.md](Uniform2754GatePlan.md) | CHECKLIST | plan for the source-size gate |
 | [Uniform2754HighLoadCarrierVacuity.md](Uniform2754HighLoadCarrierVacuity.md) | CARRIED_ARGUMENTS | open question cited from `src/Uniform2754HighLoadCarrierTapeRenew.lean` |
@@ -73,7 +73,7 @@ but conditional, on a branch, building, or proved only for the 2,754 / 2,755 des
 `[ ]` not done. Only `[x]` counts.
 
 **Count, 24 December: 49 of 313 leaf items checked; 99 more partly there.**
-Leaf items are the lines with no sub-items under them.
+Leaf items are the lines with no sub-items under them: a checkbox line is a leaf unless the next checkbox line below it is more deeply indented (plain bullets and prose in between are ignored).
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
 theorem statement (named, with its file), or one generator run (the script, its
@@ -249,7 +249,7 @@ Not risks, by the truth estimate (figures at the 2,753 point): the security leve
 - [ ] 2.1.5 `incomplete` (508.1 μG)
   - [~] ledger, conditional, on `main`
   - [ ] cell-check witnesses for loads 4 to 19, or one uniform inequality per band (range 4 to 19 versus the theorem's 4 to 28 not reconciled: `emptyCases` lists 9 cells, all at loads 4 to 8, `src/Uniform2754IncompleteD1EmptyCases.lean:19-20`, and the load-28 allowances in `Uniform2754.D1.cells` are non-zero)
-  - Dependency picture (read 24 Dec from source on `main`; nothing built). The top theorem is `Stem.D1.checkedInvoice` (`src/Uniform2754IncompleteD1CellCheck.lean:52`), concluding `totalCost gapRows ≤ 50813/100`, with two hypotheses: `book : hasPrices`, defined as `Checked Uniform2754.D1.prices` (`src/Uniform2754IncompleteD1Select.lean:19`), where `Checked` and `prices` live in the generated module `Uniform2754IncompleteD1Catalog`, which is not committed (`.gitignore:13-14`; written by `tools/d1_generate_all.sh:40`, hash in `docs/d1_generated.sha256:1`), so what `hasPrices` asserts cannot be read on `main`; and one `CellCheck book i j k` (structure at :23) for each active cell (`inRange j`, loads 4 to 28, three widths) not in `emptyCases`, which `casesChecked` (`src/Uniform2754IncompleteD1EmptyCases.lean:22`, `decide +kernel`) discharges. A `CellCheck` is a schedule, three words, a packed forest certificate and an area bound, and its `fits` (:33-34) says the packed loop plus the area word, times 10^8, is at most `D1.cells i j k · 2^444`. Downward, each step passing its input through: `invoice` (`src/Uniform2754IncompleteD1Invoice.lean:28`), `paidBills` (`src/Uniform2754IncompleteD1PaidBill.lean:25`), `direct` (`src/Uniform2754IncompleteD1Direct.lean:34`), `Assembly.budget` (`src/Uniform2754IncompleteAssembly.lean:102`), `incomplete_budget` (`src/Uniform2754IncompleteRowsSound.lean:199`); the 508.13 comes from `D1.totalCells` over the allowances `D1.cells` (`src/Uniform2754IncompleteD1Cells.lean:262`, :269; per-load `fits` at :267). `IncompleteRowsSound D` (`src/Uniform2754IncompleteRowsSound.lean:194`) is the physical obligation (docs/IncompleteRowsSound.md), but on this route it is supplied: `Assembly.sound` (`src/Uniform2754IncompleteAssembly.lean:91`) derives it from `Assembly.Paid`, which `direct` gets from `exactPaid` (`src/Uniform2754IncompleteD1Direct.lean:24`), so it is not a separate open input; the per-cell checks carry the load. A sibling entry `Stem.D1.bound` (`src/Uniform2754IncompleteD1Assembly.lean:79`, hypothesis `Inputs D`: `grid`, `traces`, `lengths`, `row`) also concludes 508.13. Nothing calls `checkedInvoice` (its module's one importer, `Uniform2754IncompleteD1PackedParts`, does not name it). The field: `Prices.targets` has `gap = 482` (`src/Uniform2754ChainPhysicalInvoiceBudget.lean:45`), while every concrete gap theorem on `main` concludes 508.13 (the generic `Assembly.budget`, `incomplete_budget` and `Stored.storedBudget`, `src/Uniform2754IncompleteStoredRow.lean:90`, take a `limit` parameter) and `batchedTargets` sets `gap := 50813/100` (`src/Uniform2754ChainPhysicalInvoiceBatched.lean:11-15`). So the conclusion fits `Inputs.incomplete` (`src/Uniform2754ChainPhysicalInvoiceFit.lean:15`) for `batchedFit` and not for `liveFit`, and nothing on `main` reaches 482; 508.13 is the current booking and `liveFit`'s 482 is stale for this field (482 vs 508.13: docs/SKELETON.md:685)
+  - Dependency picture (read 24 Dec from source on `main`; nothing built). The top theorem is `Stem.D1.checkedInvoice` (`src/Uniform2754IncompleteD1CellCheck.lean:52`), concluding `totalCost gapRows ≤ 50813/100`, with two hypotheses: `book : hasPrices`, defined as `Checked Uniform2754.D1.prices` (`src/Uniform2754IncompleteD1Select.lean:19`), where `Checked` and `prices` live in the generated module `Uniform2754IncompleteD1Catalog`, which is not committed (`.gitignore:13-14`; written by `tools/d1_generate_all.sh:40`, hash in `docs/d1_generated.sha256:1`), so what `hasPrices` asserts cannot be read on `main`; and one `CellCheck book i j k` (structure at :23) for each active cell (`inRange j`, loads 4 to 28, three widths) not in `emptyCases`, which `casesChecked` (`src/Uniform2754IncompleteD1EmptyCases.lean:22`, `decide +kernel`) discharges. A `CellCheck` is a schedule, three words, a packed forest certificate and an area bound, and its `fits` (:33-34) says the packed loop plus the area word, times 10^8, is at most `D1.cells i j k · 2^444`. Downward, each step passing its input through: `invoice` (`src/Uniform2754IncompleteD1Invoice.lean:28`), `paidBills` (`src/Uniform2754IncompleteD1PaidBill.lean:25`), `direct` (`src/Uniform2754IncompleteD1Direct.lean:34`), `Assembly.budget` (`src/Uniform2754IncompleteAssembly.lean:102`), `incomplete_budget` (`src/Uniform2754IncompleteRowsSound.lean:199`); the 508.13 comes from `D1.totalCells` over the allowances `D1.cells` (`src/Uniform2754IncompleteD1Cells.lean:262`, :269; per-load `fits` at :267). `IncompleteRowsSound D` (`src/Uniform2754IncompleteRowsSound.lean:194`) is the physical obligation ([docs/IncompleteRowsSound.md](IncompleteRowsSound.md)), but on this route it is supplied: `Assembly.sound` (`src/Uniform2754IncompleteAssembly.lean:91`) derives it from `Assembly.Paid`, which `direct` gets from `exactPaid` (`src/Uniform2754IncompleteD1Direct.lean:24`), so it is not a separate open input; the per-cell checks carry the load. A sibling entry `Stem.D1.bound` (`src/Uniform2754IncompleteD1Assembly.lean:79`, hypothesis `Inputs D`: `grid`, `traces`, `lengths`, `row`) also concludes 508.13. Nothing calls `checkedInvoice` (its module's one importer, `Uniform2754IncompleteD1PackedParts`, does not name it). The field: `Prices.targets` has `gap = 482` (`src/Uniform2754ChainPhysicalInvoiceBudget.lean:45`), while every concrete gap theorem on `main` concludes 508.13 (the generic `Assembly.budget`, `incomplete_budget` and `Stored.storedBudget`, `src/Uniform2754IncompleteStoredRow.lean:90`, take a `limit` parameter) and `batchedTargets` sets `gap := 50813/100` (`src/Uniform2754ChainPhysicalInvoiceBatched.lean:11-15`). So the conclusion fits `Inputs.incomplete` (`src/Uniform2754ChainPhysicalInvoiceFit.lean:15`) for `batchedFit` and not for `liveFit`, and nothing on `main` reaches 482; 508.13 is the current booking and `liveFit`'s 482 is stale for this field (482 vs 508.13: docs/SKELETON.md:685)
 - [ ] 2.1.6 `deep` (booked 1,013.0 μG; a target, and it assumes the exact endpoint table; on fresh moments the model is 77 to 144 μG above it, see R5)
   - [~] exact common assignment exists on paper (1,011.37 μG) Evidence: docs/SKELETON.md:519-528 (1,011.366566 μG); not yet shown: the report, scripts and per-cell tables in a repository.
   - [ ] open choice, endpoint: (a) regenerate the exact endpoint table and prove the Scout numerators cover the Lean fold (no proof exists), or (b) use the Dual endpoint table, 599 modules already written, at +170.71 μG of room (Evidence: docs/SKELETON.md:662, :677). Neither is proved; (b) is the only one with Lean behind it. The room quoted for the new target assumes (a); under (b) the lane-zero mean improvement stops being optional (math worker, 24 Dec; details in the private repository). Working direction: (a).
@@ -316,7 +316,7 @@ Groups 1 to 4 of the six in `docs/SECURITY_LEAF.md` are 2.2.3 to 2.2.6 below; gr
   dropped**, so no discarded-win term arises. The earlier projected bound stays unproved
   and is no longer needed. Notes are `Uniform2753R1*.md` on W2's private branch.
   - [ ] Paper arguments (from W2's `R1Checklist`, `c4a809990` (private repository, branch bramcohen/w2-reduction))
-      - [ ] R1Detached · A closed-read discrepancy may be paid on the detached path before averaging, with no projection over witnesses.
+    - [ ] R1Detached · A closed-read discrepancy may be paid on the detached path before averaging, with no projection over witnesses.
     - [~] R1Detached · The original comparison budget admits the fixed slack divided by biasFactor once, after reserving the retry debit.
     - [x] R1Control · Signing memory words 0 and 8 encode the two low key limbs and secretAt words 1 and 2 recover them. In Lean on `main` at `2194e5177`, 23 Dec (Amine): `lowLimbsAt` in `Alias29TreeLowLimbs` and `secretLow` in `Alias29ColumnSaltLow`; sound builds, 0 failures.
     - [~] R1Control · A tag-2 ask is Outside, has frame none, incurs zero old price and cannot mark.
@@ -342,7 +342,7 @@ Groups 1 to 4 of the six in `docs/SECURITY_LEAF.md` are 2.2.3 to 2.2.6 below; gr
     - [~] R1Exchange · Reindexing the masked installed reward and splitting at first difference gives the inclusive comparison.
     - [~] R1Detached · Apply recovery and scheduled bounds on invariant fibres, carrying the mean debit once before mixed_horizon.
   - [ ] Second-read implementation details (from W2's `R1Checklist`, `c4a809990` (private repository, branch bramcohen/w2-reduction))
-      - [ ] R1Detached · Define the post-strike payoff and salt indicator on the coupled tape.
+    - [ ] R1Detached · Define the post-strike payoff and salt indicator on the coupled tape.
     - [ ] R1Detached · Show that common starts and player coins give the same complete ask list under low replacement, including verification.
     - [ ] R1Control · Derive the base-zero low limbs from the actual sign input.
     - [ ] R1Control · Connect request and addr to Outside directly by packet cases and transfer to no_event.
@@ -376,7 +376,7 @@ Groups 1 to 4 of the six in `docs/SECURITY_LEAF.md` are 2.2.3 to 2.2.6 below; gr
     - [ ] R1Splice · Define the retained N and D sets and prove their joint stability by cursor induction.
     - [ ] R1Splice · Prove the active complement swap preserves the chunk and selected data.
   - [ ] Physical obligations still requiring evidence (from W2's `R1Checklist`, `c4a809990` (private repository, branch bramcohen/w2-reduction))
-      - [ ] Data · Couple the installed trial, failure keys, masks, player coins, canonical packet and reconstructed raw tables on one law.
+    - [ ] Data · Couple the installed trial, failure keys, masks, player coins, canonical packet and reconstructed raw tables on one law.
     - [ ] Data · Check all invoked packet positions and reductions on the 2,753 port, including domain coverage and any changes to legacy tips.
     - [x] Execution · The concrete public key and detached local signer factor through the high seed (`Uniform2753R1HighSeed.md` (private repository, branch bramcohen/w2-reduction); two independent reads, Amine and a local skeptical reader, traced every use of the full key and found no counterexample path. Scope: the ideal definition, not the machine image; and the footprint lemma for raw-side data is required, not optional)
     - [ ] Execution · Show all selected-row consistency, pk, budget and call premises on positive raw rows.

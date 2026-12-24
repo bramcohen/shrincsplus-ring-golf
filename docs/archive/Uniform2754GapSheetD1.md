@@ -1,6 +1,6 @@
 # D1 gap sheet
 
-The four D1 lines of `CHAIN_PLAN.md` ("Current mathematical forecast") against what is certified,
+The four D1 lines of [`CHAIN_PLAN.md`](../CHAIN_PLAN.md) ("Current mathematical forecast") against what is certified,
 in ticks (1 µG = 2^20 ticks). Kept current from the contributors' pushes; regenerate
 the per-component CSV with `python3 -I Uniform2754GapSheetD1.py`.
 

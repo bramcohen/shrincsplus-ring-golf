@@ -4,7 +4,7 @@
 # Roadmap: what is done and what is left
 
 Status as of 23 December, read from `main` at `9360cfe90` and the unmerged branches named
-below. `CHAIN_PLAN.md` remains the price sheet.
+below. [`CHAIN_PLAN.md`](../CHAIN_PLAN.md) remains the price sheet.
 
 **The target** is one Lean term: `ShrincsGolf.Certificate candidate C`
 (`src/ShrincsGolf/Statements.lean:69`), eight fields, inside three packaging gates.
