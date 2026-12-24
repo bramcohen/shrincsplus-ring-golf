@@ -16,6 +16,11 @@ set_option maxHeartbeats 3400000
 set_option maxRecDepth 32000
 namespace BankLoad
 
+theorem paidTile_upper (G : FittedLoad) (t : Fin 28) (last : Bool → Window → ℕ)
+    (cache : Window → ℕ) (k x : ℕ) :
+    (((G.upperSources G.first last).inputs t).paidTile (t.val+1) cache k x) =
+      ((G.inputs t).paidTile (t.val+1) cache k x) := rfl
+
 theorem block_of_paid_aux (A : BankLoad) (t : Fin 28) (lo : 3 ≤ t.val)
     (valid : (A.load t).Unpacked t) (first : Window → ℕ) (last : Bool → Window → ℕ)
     (low : ∀ k ≤ t.val+1, ∀ x ≤ t.val+1-k, A.FirstChoice t first k x)
@@ -29,7 +34,9 @@ theorem block_of_paid_aux (A : BankLoad) (t : Fin 28) (lo : 3 ≤ t.val)
     (fun h => price_of_tiles A t (fun B => B.last h) (last h) (high h))
   have paid : ∀ k ≤ t.val+1, ∀ x ≤ t.val+1-k,
       (F.inputs t).paidTile (t.val+1) first k x = true :=
-    fun k hk x hx => (low k hk x hx).paid
+    fun k hk x hx => by
+      rw [paidTile_upper]
+      exact (low k hk x hx).paid
   have le : (F.inputs t).total t ≤ (((A.load t).upperSources first last).inputs t).total t := by
     rw [← inputs_upper_first (A.load t) t first last]
     exact TicketInputs.total_le_paid (F.inputs t) t first paid
