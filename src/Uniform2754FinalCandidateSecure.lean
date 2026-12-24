@@ -49,6 +49,20 @@ open _root_.Alias29.U2754.Images.Bank (book)
 open _root_.Alias29.Images.Tree (seed128)
 
 
+/-- The global price hypothesis of `fundedMessagesGlobal21` at the fixed failures. -/
+def GlobalHolds {z : Service} {opponent : Adversary _root_.Alias29.U2754.Images.Kept.size} {Q : ℕ}
+    (E : Type) [Fintype E] (dist : RunKey z opponent → Law E)
+    (basis : RunKey z opponent → E → Physical.Basis)
+    (dispatch : RunKey z opponent → E → Dispatch Q)
+    (exec : ∀ k e r H, Fresh.Kept.Execution (basis k) (fixedFailures z opponent k) (dispatch k) e r H) :
+    Prop :=
+  expectedValue (original (runDomain z opponent))
+        (fun k => Pr[InstallGame.wins Q | refreshedTrial z opponent (saltPositions z opponent) k]) ≤
+      expectedValue (original (runDomain z opponent))
+        (globalPay dist (fixedFailures z opponent) basis Q dispatch exec
+          (fun k => Pr[InstallGame.wins Q | refreshedTrial z opponent (saltPositions z opponent) k])) +
+        ENNReal.ofReal ((((Q-2:ℕ):ℚ)*perAction):ℝ)
+
 /-- The single coupling input of the candidate security statement. -/
 structure Coupling (z : Service) (opponent : Adversary _root_.Alias29.U2754.Images.Kept.size)
     (Q : ℕ) : Type 1 where
@@ -58,12 +72,7 @@ structure Coupling (z : Service) (opponent : Adversary _root_.Alias29.U2754.Imag
   basis : RunKey z opponent → E → Physical.Basis
   dispatch : RunKey z opponent → E → Dispatch Q
   exec : ∀ k e r H, Fresh.Kept.Execution (basis k) (fixedFailures z opponent k) (dispatch k) e r H
-  global : expectedValue (original (runDomain z opponent))
-        (fun k => Pr[InstallGame.wins Q | refreshedTrial z opponent (saltPositions z opponent) k]) ≤
-      expectedValue (original (runDomain z opponent))
-        (globalPay dist (fixedFailures z opponent) basis Q dispatch exec
-          (fun k => Pr[InstallGame.wins Q | refreshedTrial z opponent (saltPositions z opponent) k])) +
-        ENNReal.ofReal ((((Q-2:ℕ):ℚ)*perAction):ℝ)
+  global : GlobalHolds E dist basis dispatch exec
 
 /-- The candidate is ideal-secure for every opponent and every `Q ≥ 1`. For `3 ≤ Q ≤ 2^127+2` this is `fundedMessagesGlobal21` with the coupling; for larger `Q` the bound exceeds one; for `Q < 3` it uses the premise `kg`, a floor of three calls for the key generation of the candidate (a premise on the keygen of `z`). -/
 theorem candidateIdealSecure (z : Service) (okRun : ∀ k, LocalMatches z k)
