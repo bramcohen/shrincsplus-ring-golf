@@ -22,13 +22,54 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Projection](Uniform2754WorkerThreeProjection.md) | Paper, unrefereed. Finite examples reproduced. | Verify the maximal keep on each table and the minimum charge for an unrestricted projection. The installed mass inequality is open. |
 | [Salt](Uniform2754WorkerThreeSalt.md) | Paper, unrefereed. Finite examples reproduced. | Check the first public match, the remaining slot credit and the independence required for the extra draw. |
 | [Paid](Uniform2754WorkerThreePaid.md) | Paper, unrefereed. Finite examples reproduced. | Check the exchange on each fibre and the credit for overlapping charges. The installed comparison still needs proof. |
-| [Rejections](scripts/Uniform2754WorkerThreeRejections.py) | Reproduced. | Verify the source and output hashes and check that all 34 single edits to the finite examples trigger assertions. |
+| [Rejections](scripts/Uniform2754WorkerThreeRejections.py) | Reproduced. | Check source and output hashes and all 34 single edits to the Projection, Salt and Paid examples only. |
 
-The companion programs use Python 3.11 or later. Run each command
+## Revisions
+
+The main snapshots `63b993cc`, `ee113a28` and `a9012ef4` are in
+ancestry order. They have the same `src` tree
+(`97393de308eff58cdb6bdde9c991625b95205e37`), so line references
+to the first two work on the third. For a later checkout compare
+`git rev-parse HEAD:src` first. The following references are on
+separate lines of development. Each note identifies the files it uses.
+
+| Snapshot | Common ancestor with `a9012ef4` | Use |
+|---|---|---|
+| `d5cef1eb` | `748fac484d` | Endpoint accounting in Deep |
+| `fdc99f47` | `4251bce86b` | Warm hypotheses and counterexamples |
+| `a9c97f77` | `f844ea9610` | Repair of the unclaimed release rate in Warm |
+| `054e2cfc` → `41f79ac4` → `214c1002` → `cf3eec46` | `88d116b4c7` | Series results in Threshold, Salt and Dependencies |
+
+A result on one of these branches needs its dependencies and a
+compatible statement before it can enter the main proof.
+
+## Reading across notes
+
+Letters have local meanings. In particular L in Trace, Threshold and
+Dependencies is the **unnormalized** usable win mass called Lwin in
+Salt and Paid. L in Deep and Guard and u in Partial §1 denote
+`Load.unitCap`. For the relation between the integer prefix
+numerator and the physical census see Prefix fold §6 and Partial §1.
+
+| Symbol | Installed and sampled comparisons | Pricing notes |
+|---|---|---|
+| A | `allowanceAt n` in Threshold, maximal award ρ(G) in Projection, Salt and Paid | Discard schedule in Deep §2, A_d the census moment in Deep §5 and Partial |
+| B | Output event in Trace, line guarantee in Threshold, reserve B(l,s) in Salt, allowance in Projection §7 | Early ticks in Deep and Early, review tariff B_S or slot product in Partial |
+| H | 2¹²⁷ in Threshold, digest table in Trace and Projection | Remaining late complete ticks in Deep and Guard, horizon in Partial §3 |
+| J | Salt requests, or the first nonclear debit in Projection §7 | P + R in ticks in Deep |
+| N | 2¹²⁸ in Salt, table count in Projection §6 | 2,048 in Partial, N[π] the prefix numerator |
+| f | 2⁻¹²⁸ | Dated fee in Partial §2, closing flag in Prefix fold §3 |
+| β | Bias factor 1+2⁻⁸⁰ except for the mean of the salt-match indicator in Salt §8 | β_d weights the carry term in Guard §4 |
+| ℓ | Local loss bit in Trace and Paid | Target factor 2n/2,048 in Partial, number of words in Prefix fold §3 |
+
+## Reproducing the calculations
+
+The companion programs were tested with Python 3.11 and 3.14. Run each command
 from this directory with assertions enabled.
 
 ```sh
 python3 -IB scripts/Uniform2754WorkerThreeDependencies.py
+python3 -IB scripts/Uniform2754WorkerThreeWarm.py
 python3 -IB scripts/Uniform2754WorkerThreeTrace.py
 python3 -IB scripts/Uniform2754WorkerThreeThreshold.py
 python3 -IB scripts/Uniform2754WorkerThreeProjection.py

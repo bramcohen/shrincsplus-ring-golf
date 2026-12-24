@@ -37,9 +37,18 @@ Here π = (a,b,c) is the recent/high/mid profile.
 L/Profile 16–25 gives this coefficient by induction.
 S/Top 42–54 makes degreeScale one throughout. Use
 0 ≤ a ≤ n, 0 ≤ b ≤ 3, 0 ≤ c ≤ 1 and b+c ≤ a.
-The grid L/Grid 38–41 also admits a < b+c. Replacing such a
-by b+c keeps every rate, and hence v, unchanged. Merge the two
-masses in (1). All coefficients and masses are nonnegative.
+In [Prefix fold §6](Uniform2754WorkerThreePrefixFold.md) the same
+profile has coordinates (a,h,z)=(a,b,c), and Vπ=v_π. Its integer
+numerator N[π] satisfies
+
+    0 ≤ c_π ≤ u · N[π] / 2^256.
+
+Here N[π] denotes the prefix integer, distinct from N=2048.
+The grid L/Grid 38–41 admits a<b+c. Such an entry has N[π]=0
+by the compatibility test, hence c_π=0. One can omit it from
+(1). Replacing a by b+c also preserves every rate by L/Profile
+16–17. Merging this zero mass at (b+c,b,c) has the same effect.
+The factor u is already included in c_π.
 
 For a set S of projected size labels, let B_S be the complete
 review tariff from E/ClassEightReview 220–269, linear in A.

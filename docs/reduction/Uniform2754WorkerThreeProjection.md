@@ -300,7 +300,7 @@ Use `κ = original (runDomain Z opponent)` and the actual
 Here `salts` takes the original scene of the chosen basis at e.
 `SF` and `ST` take its encoded decoder. See `O/Fib` 55, `O/Wired`
 45–49 and the order of the five inner averages in
-`O/PhysicalSample.exact_billed` 45–51. The table has the uniform
+`O/PhysicalSample.exact_billed` 45–50. The table has the uniform
 counting law before testing keep. The formula determines a
 subprobability ρ, with no exchanges of dependent kernels.
 The installed wins on unusable keys are paid separately. Neither
@@ -396,9 +396,12 @@ exactly when
 This criterion applies to the stated projection test. A comparison
 that subtracts the signed side cost before taking a positive part
 can yield a different condition. See [Salt §7](Uniform2754WorkerThreeSalt.md).
-A contribution counted in (3) cannot also
-projection and replay at the stated price. It provides no estimate
-that (3) is true and gives no positive lower bound for A by itself.
+The charge here is the staged part `17n/2^256` of
+`C = n·perAction = 17n/2^256 + 4n/2^272` in
+[Paid (8)](Uniform2754WorkerThreePaid.md). It can be used once.
+The separate mean of at most `n/2^272` in §7 fits in the remaining
+part of C. The projection criterion gives neither a proof of (3)
+nor a positive lower bound for A.
 
 ## 6. Where a direct identification of the draws stops
 
@@ -529,7 +532,7 @@ test over a second tape in (5).
 
 The following are sufficient estimates.
 
-1. For D retain `O/ServicePrice.charge` 69–85 at the nonempty
+1. For D retain `O/ServicePrice.charge` 69–71 at the nonempty
    accepted class and fixed tape. It already gives the
    conditional-mean bound on that class. A changed channel must
    still realize its local history hypotheses. Average back with
@@ -546,6 +549,14 @@ The following are sufficient estimates.
    predecessor reserve of A2, digest continuation, strong and
    rare schedules and their joint failure bounds. It is not a
    consequence of the old silent exterior step.
+
+   In `Alias29ExternalRefined.lean` 92–98, `reducedTier` is
+   `1+3α` for α=`massBound`. Thus B includes the unusable payment
+   and uses `(1+3α)·allowanceAt(n)`. The necessary test U(n) of
+   [Threshold §2](Uniform2754WorkerThreeThreshold.md) concerns
+   usable mass only. It has coefficient `1+2α` and includes C.
+   That proof retains the strong and weak weights in the same
+   law. Substituting B for U(n) there would change the test.
 3. Require the usable means of X and J to be bounded respectively
    by `17n · 2^−256` and `n · 2^−272`, and require R zero almost
    surely on usable draws. The former is the complete staged

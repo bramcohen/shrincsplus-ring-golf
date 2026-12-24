@@ -20,9 +20,12 @@ and terminal inputs in §2, the sufficient test for 1,012.982 µG is
 
     B + H ≤ 978,609,388.
 
-For example, B = 728,428,647 would leave **250,180,741 ticks**
-(238.590947 µG, rounded down) for H. This is a trade between
-two open prices. This note gives no positive booking.
+[Early](Uniform2754WorkerThreeEarly.md) and
+[Guard](Uniform2754WorkerThreeGuard.md) give paper bounds of
+395,776,955 and 117,446,618 respectively. Their sum is at most
+**513,223,573 ticks**, leaving **465,385,815** in this test.
+The grouping, common selector, reserve, `DeltaPriced` and
+`OneTerminal` hypotheses still apply. No positive price is booked.
 
 All short source names have prefix `Uniform2754` unless stated
 otherwise. The accounting route is the one at
@@ -287,8 +290,14 @@ Eliminate the common column from (1). The total available to B+J is
     floor(1012.982 T) − 6,288,259 − 30,860 − 4,762 − 993,375
         = 1,054,871,357.                                             (3)
 
-For an example of a sufficient **assumption** on the early side,
-take two disjoint complete start bounds 221,915,339 and 5,292,057
+[Early §3](Uniform2754WorkerThreeEarly.md) bounds B directly.
+With [Guard](Uniform2754WorkerThreeGuard.md) one obtains
+
+    J ≤ 76,261,969 + 117,446,618 = 193,708,587,
+    B + J ≤ 589,485,542,        T D ≤ 596,802,798 ticks.
+
+For comparison the script also evaluates an older example.
+Assume two disjoint complete start bounds 221,915,339 and 5,292,057
 for active loads below 46 and at least 46. Add all 3,354 prefix
 ticks, one for each of the 129 loads and 26 dates. With a gap
 bound 501,217,897 including its tail this gives
@@ -296,12 +305,10 @@ bound 501,217,897 including its tail this gives
     B = 221,915,339 + 5,292,057 + 3,354 + 501,217,897
       = 728,428,647,           J ≤ 326,442,710 sufficient.
 
-These are proposed early budgets, supplied as inputs to the arithmetic.
-For example one could take p₀ = `piece` in `StartBound`, making the
-cover reflexive, and prove the price bound on the actual `startBill`.
-One must still prove the two start bounds on the correct law and
-`BeforePaid`, or another valid early sum bound. The general
-criterion (3) does not depend on that particular split.
+This example would require the two start bounds on the correct
+law and `BeforePaid`. The current calculation uses the direct
+inequality for the first sum of (1). Do not add any part of
+the example to that price.
 
 ## 5. Direct bounds for 3,869 complete cells
 
@@ -411,7 +418,9 @@ in (n,j,k) order, then the 224 other groups in (k,n,j) order.
 For weight W = T w L, let e be one plus the difference in binary
 lengths of its positive numerator and denominator. Take cut
 max(0,min(256,256−e−16)). The choice affects runtime and the
-allowance in Prefix fold (4). The inequality holds at every cut.
+discarded amounts Dₜ in [Prefix fold §5](Uniform2754WorkerThreePrefixFold.md).
+Its recurrence (4) gives E=Zⱼ₊₁. The allowance for the integer
+profile vector is 2E by (1), and (2) bounds the moments at every cut.
 
 The complete prices in date order are below. The last column is
 from the full [partial replay](Uniform2754WorkerThreePartial.md).
@@ -450,9 +459,10 @@ For §5 check the extra classes at 33 and 34, the size factor
 before enlarging any shape cost, the prior-event exposure used
 by `afterLeaf` and the unit cap occurring once.
 
-The outstanding H consists of sizes 3…10 on 36…39 and all nine
-classes on 40…43, hence 32·(4·8 + 4·9) = 2,176 cells. Bound
-their **actual** sum times T w. A comparison that omits an event
-must add its cost once to H. The 608 extra complete cells in §5
+H consists of sizes 3…10 on 36…39 and all nine classes on
+40…43, hence 32·(4·8 + 4·9) = 2,176 cells. Check the bound on
+their **actual** sum times T w in [Guard §§1–5](Uniform2754WorkerThreeGuard.md).
+Any omitted event would need its cost added once to H.
+The 608 extra complete cells in §5
 and these 2,176 exhaust the 2,784 other cells of §2. In particular
 no part of (4) or (5) may be subtracted again when pricing H.

@@ -133,7 +133,7 @@ The actual signed side is the mean of (3) by
 `O/MeterFamilyCost.actual`.
 
 On a pair with c₀ zero, `Y(W) ≤ a`. This is
-`O/ServiceSignal.inclusive` 47–70, using the coupled companion
+`O/ServiceSignal.inclusive` 47–49, using the coupled companion
 (2) and the `SignalEvents` produced by
 `O/PhysicalRetained.keptRecord`. One can also see it directly.
 Below the fee threshold for a held win, absence of the alarm
