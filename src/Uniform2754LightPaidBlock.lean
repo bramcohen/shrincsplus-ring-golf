@@ -16,6 +16,25 @@ set_option maxHeartbeats 3400000
 set_option maxRecDepth 32000
 namespace BankLoad
 
+theorem block_of_paid_aux (A : BankLoad) (t : Fin 28) (lo : 3 ≤ t.val)
+    (valid : (A.load t).Unpacked t) (first : Window → ℕ) (last : Bool → Window → ℕ)
+    (low : ∀ k ≤ t.val+1, ∀ x ≤ t.val+1-k, A.FirstChoice t first k x)
+    (high : ∀ h, ∀ k ≤ t.val+1, ∀ x ≤ t.val+1-k, ∃ d,
+      A.priceTile t d (fun F => F.last h) (last h) k x = true)
+    (cap : ℕ)
+    (total : (((A.load t).upperSources first last).inputs t).total t ≤ cap * 10^6) :
+    BudgetBlock t.val (t.val+1) cap := by
+  let F := (A.load t).upperSources (A.load t).first last
+  have good : F.Unpacked t := valid.upper _ last (fun _ _ => le_rfl)
+    (fun h => price_of_tiles A t (fun B => B.last h) (last h) (high h))
+  have paid : ∀ k ≤ t.val+1, ∀ x ≤ t.val+1-k,
+      (F.inputs t).paidTile (t.val+1) first k x = true :=
+    fun k hk x hx => (low k hk x hx).paid
+  have le : (F.inputs t).total t ≤ (((A.load t).upperSources first last).inputs t).total t := by
+    rw [← inputs_upper_first (A.load t) t first last]
+    exact TicketInputs.total_le_paid (F.inputs t) t first paid
+  exact (localBudget_of_total (t := t) (cap := cap) (by omega) good (le.trans total)).block
+
 theorem block_of_paid_tiles (t : Fin 28) (lo : 3 ≤ t.val) (cuts : Thresholds)
     (flight : 19 ≤ t.val → Reuse.Check grid cuts t)
     (base : Fin 3 → ℕ → Menu) (first : Window → ℕ) (last : Bool → Window → ℕ)
@@ -23,18 +42,9 @@ theorem block_of_paid_tiles (t : Fin 28) (lo : 3 ≤ t.val) (cuts : Thresholds)
     (high : ∀ h, ∀ k ≤ t.val+1, ∀ x ≤ t.val+1-k, ∃ d,
       (packedAt cuts 0 base t).priceTile t d (fun F => F.last h) (last h) k x = true)
     (cap : ℕ) (total : ((pricedLoad t cuts base first last).inputs t).total t ≤ cap * 10^6) :
-    BudgetBlock t.val (t.val+1) cap := by
-  let A := packedAt cuts 0 base t
-  let F := (A.load t).upperSources (A.load t).first last
-  have valid := packedAt_valid cuts 0 base t flight
-  have good : F.Unpacked t := valid.upper (A.load t).first last (fun _ _ => le_rfl)
-    (fun h => price_of_tiles A t (fun B => B.last h) (last h) (high h))
-  have paid : ∀ k ≤ t.val+1, ∀ x ≤ t.val+1-k,
-      (F.inputs t).paidTile (t.val+1) first k x = true :=
-    fun k hk x hx => (low k hk x hx).paid
-  have le : (F.inputs t).total t ≤ ((pricedLoad t cuts base first last).inputs t).total t :=
-    TicketInputs.total_le_paid (F.inputs t) t first paid
-  exact (localBudget_of_total (t := t) (cap := cap) (by omega) good (le.trans total)).block
+    BudgetBlock t.val (t.val+1) cap :=
+  block_of_paid_aux (packedAt cuts 0 base t) t lo (packedAt_valid cuts 0 base t flight)
+    first last low high cap total
 
 #print axioms block_of_paid_tiles
 end BankLoad
