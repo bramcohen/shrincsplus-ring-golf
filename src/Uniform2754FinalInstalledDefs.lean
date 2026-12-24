@@ -5,17 +5,15 @@ set_option autoImplicit false
 
 /- The `Installation` structure and its mean bound, in a module that does not import the legacy chain. -/
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754
-open Windows RateAudit Finset Counter92
-open ShrincsGolfCandidate.Bgs4.Ext2899.R97
+open Windows RateAudit Finset
 open OracleComp OracleSpec OracleComp.EvalDist
 open scoped ENNReal Classical
 noncomputable section
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 16000
 set_option exponentiation.threshold 10000
-open Census Batch ShrincsGolfCandidate.CodeW
-open _root_.Short2755.Primary.Grid.Join.Measure
-open ShrincsGolf (Message)
+open ShrincsGolfCandidate.CodeW
+open ShrincsGolf (Message Query)
 
 namespace JointServices
 namespace KeptNet
