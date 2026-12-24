@@ -120,6 +120,25 @@ Background and the record of findings: `docs/SKELETON.md`. The reduction as one 
 
 A 2,753 entry was accepted on 23 December, so the target is now 2,752 bytes (22,016 bits). A candidate parameter set at that size exists and keeps the few-time signature unchanged; its size, verify count and signing tariff have been checked and independently reproduced, and its remaining engineering and proof gates are being worked through in order. The candidate's parameter values, notes and gate ledger are kept in the private repository for now. The 2,753 line described in the body of this checklist and in `docs/SKELETON.md` remains the fallback, and work that holds at both points continues here.
 
+### What a second scan point touches (read of this file, 24 December)
+
+The body below was written at the old scan point. A contributor's read of this file lists what a
+changed scan point breaks or leaves untouched; the work to make the Lean hold at more than one
+point is on a private branch (details in the private repository).
+
+- **Changes with the scan point:** 2.4.2 (the top theorem and its hypotheses); 1.3a (the screened
+  predicate, child repair, search and budget proofs: moduli, digit counts, digit sums and acceptance
+  figures are scan-point constants); the booked prices of 2.1.1 to 2.1.9; the leaf theorem 2.2.1;
+  the retry figures of 2.2.4; 2.2.6; the assembly 2.2.8 at its strict constants.
+- **Independent of the scan point:** 2.2.2 and section 3.
+- **Not covered by the parametric modules being written:** the screened predicate and child repair,
+  the pooled price pair and leaf theorem, the laws table, suppliers for `Comparison`, `loss` and
+  `top`, the ledger and screened caps, the literals of 2.4.1, and the retry family at 2^25.
+- **Under re-audit:** the statement in 2.4.2 that `Comparison`, `loss` and `top` are supplied
+  nowhere on `main`. `underAverage` is called from `Uniform2754FinalDirect21`, `FinalKept21`,
+  `FinalInstalled21`, `FinalFlexible21`, `FinalAll` and `FinalExact`; which hypotheses each caller
+  discharges and which it passes up is being tabulated.
+
 ## Risk first: the items that could still fail
 
 Derisking comes before everything else. These are the items where it is **not yet known
