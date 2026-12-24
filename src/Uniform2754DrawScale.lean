@@ -1,6 +1,6 @@
 import Uniform2754DrawBatch
 import Uniform2754Signing
-import Uniform2754Margin
+import Uniform2754MarginDefs
 import Alias29ExternalLocal
 namespace Short2755.Primary.RootGame.Alias29.Draw2754
 open Windows RateAudit Finset Census Batch Distinct
