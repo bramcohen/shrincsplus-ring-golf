@@ -19,19 +19,19 @@ set_option maxHeartbeats 2300000
 set_option maxRecDepth 14000
 
 theorem four_at_pruned :
-    tableCost (posted (netComputed guide) 26) ≤ (∑ j, amount candidate prunedDeck j)/10^6 :=
-  posted_le_retained validated prunedDue
+    tableCost (posted (netComputed PhysicalSum.ChainRim.guide) 26) ≤ (∑ j, amount PhysicalSum.ChainRim.PackedRow.candidate prunedDeck j)/10^6 :=
+  posted_le_retained PhysicalSum.ChainRim.PackedRow.validated prunedDue
 
 theorem four_at_charged :
-    tableCost (posted (netComputed guide) 26) ≤ (∑ j, amount candidate chargedDeck j)/10^6 :=
-  posted_le_retained validated tenDue
+    tableCost (posted (netComputed PhysicalSum.ChainRim.guide) 26) ≤ (∑ j, amount PhysicalSum.ChainRim.PackedRow.candidate chargedDeck j)/10^6 :=
+  posted_le_retained PhysicalSum.ChainRim.PackedRow.validated tenDue
 
 theorem amount_sum_le {unit : ℕ} (hu : 0 < unit) (E : LossDeck) :
-    (∑ j, amount candidate E j) ≤
-      directPrice unit (fun _ q d => directWord q d) + dutyPrice E := by
-  have h : retainedPrice candidate E ≤
-      directPrice unit (fun _ q d => directWord q d) + dutyPrice E + 123/1000 :=
-    combinedPrice hu (fun _ q d => directWord q d) E
+    (∑ j, amount PhysicalSum.ChainRim.PackedRow.candidate E j) ≤
+      directPrice unit (fun _ q d => PhysicalSum.ChainRim.PackedRow.directWord q d) + dutyPrice E := by
+  have h : retainedPrice PhysicalSum.ChainRim.PackedRow.candidate E ≤
+      directPrice unit (fun _ q d => PhysicalSum.ChainRim.PackedRow.directWord q d) + dutyPrice E + 123/1000 :=
+    combinedPrice hu (fun _ q d => PhysicalSum.ChainRim.PackedRow.directWord q d) E
   unfold retainedPrice at h
   linarith only [h]
 
