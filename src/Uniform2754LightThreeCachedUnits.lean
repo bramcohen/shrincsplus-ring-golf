@@ -32,7 +32,7 @@ theorem threeUnits_cached (base : Fin 3 → ℕ → Menu) (tags : Tags) (b : ℕ
     by_cases root : b = 0
     · subst b
       simp only [Nat.sub_zero] at menu
-      simp only [ticketRatio, if_neg top, if_pos rfl, ↓reduceIte, menu] <;> rfl
+      simp only [ticketRatio, if_neg top, if_pos rfl, menu] <;> rfl
     · simp only [ticketRatio, if_neg top, if_neg root, menu] <;> rfl
   simp only [threeUnits, if_neg top, if_neg (show b ≠ 6 by omega), TicketInputs.bill, autoBill, eq]
 
