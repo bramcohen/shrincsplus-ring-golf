@@ -20,7 +20,8 @@ theorem pooledLane_eq (D R q k x : ℕ) (ordinary : Labels) (wild : ℕ) (T : _r
     (p : Menu) (K : LaneTable) :
     pooledSum D R q k x ordinary wild T (numericPrices q k x p K) =
       retainedSum q k x (pooledLane D R q k x ordinary wild T p K) := by
-  simp only [pooledSum, retainedSum, pooledLane, lanePass_eq]
+  simp only [pooledSum, retainedSum, lanePass_eq]
+  rfl
 
 theorem pooledLane_bound (D R q k x : ℕ) (ordinary : Labels) (wild : ℕ) (T : _root_.Uniform2754.LightCountBill.Counts)
     (p : Menu) (K : LaneTable) (v : ℕ → ℕ → ℕ → ℕ)
