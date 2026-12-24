@@ -30,7 +30,7 @@ shortened to `2^25`; one accepted index range narrowed. On paper only.
 | Verify time | done | 0 spare calls; cycle model only, no measurement | 8 of 30 routines share a label with sign routines, whose theorems are stated for the sign image and need generalising over the image before reuse | 2 of 30 routines covered |
 | Hypertree security | done | not yet done in closed form (asked 22 Dec) | 35 items on paper, 8 witnesses missing | 2,754 laws proved; port not started |
 | Few-time signature security: the six prices | done | proofs are within 1.0 to 1.4× of the model they were written against; no estimate of the truth exists | done for all six | three on main with open premises; late, retained, three building on branches |
-| Reduction (the game argument) | done | n/a | one conditional theorem, five premise groups (`docs/SECURITY_LEAF.md`); open: verifier descent, one probability bound | top theorem and most machinery on main; three unproved inputs; one interface repair building |
+| Reduction (the game argument) | done | n/a | one conditional theorem, six premise groups (`docs/SECURITY_LEAF.md`); open: verifier descent, one probability bound | top theorem and most machinery on main; three unproved inputs; one interface repair building |
 | Certificate (eight fields) | done | n/a | n/a | no field concluded on public main for any candidate; admission proved for the 2,755 candidate in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215`; not built from a fresh clone); keygen and sign whole-run fragments for the 2,755 image only; verify none; nothing for the 2,753 fallback or the 2,752 candidate |
 
 **Progress ladder.** The μG room is margin, not progress; it moves both ways. Progress
@@ -56,7 +56,7 @@ specific to 2,753 (hypertree port, images) is at rung 1 or below.
 |---|---|---|---|
 | 17 Dec | 0 | 0 | public `main` starts |
 | 21 Dec | 0 | 0 | conditional forms of complete, incomplete, late land on `main` |
-| 22 Dec | 0 | 0 | three branch builds running; reduction reduced to one theorem with five premise groups |
+| 22 Dec | 0 | 0 | three branch builds running; reduction reduced to one theorem with six premise groups |
 
 **Room.** About 248 μG between what the six prices are booked at and the cap (339 with
 the narrowed index range). Nothing spent yet.
