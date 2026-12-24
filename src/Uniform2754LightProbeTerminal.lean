@@ -66,10 +66,15 @@ theorem natural_terminal_of_probes (cuts : Thresholds)
     (totals : ∀ t : Fin 28, 2 ≤ t.val →
       ((List.range 24).map fun j => rows t (j/3) (j%3)).sum ≤ cap t * 10^6) :
     dutyPrice (naturalDeck gridUnit) ≤ ((∑ t, cap t : ℕ) : ℚ) / 10^9 := by
+  have key : ∀ t : Fin 28, 3 ≤ t.val → ∀ b < 8, ∀ i < 3, ∃ d : ℕ,
+      ((((probeLoad cuts mirror base t d).load t).inputs t).bill t b i).2 ≤ rows t b i := by
+    intro t lo b hb j hj
+    obtain ⟨d, row⟩ := later t lo b hb ⟨j, hj⟩
+    refine ⟨d, ?_⟩
+    rw [probeLoad_eq cuts mirror base t d]
+    exact FittedLoad.ProbeRow.bound row
   exact natural_terminal_of_rows cuts flight 0 base rows cap
-    (mixed_checked_of_probes cuts 0 base rows mirror eq three fun t lo b hb j hj => by
-      obtain ⟨d, row⟩ := later t lo b hb ⟨j, hj⟩
-      exact ⟨d, FittedLoad.ProbeRow.bound row⟩) totals
+    (mixed_checked_of_probes cuts 0 base rows mirror eq three key) totals
 
 #print axioms natural_terminal_of_probes
 end BankLoad
