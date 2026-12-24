@@ -34,7 +34,7 @@ theorem total_le_tiledShared (F : FittedLoad) (t : Fin 28) (tags : Tags)
       simp only [priced]
       by_cases one : b = 1
       · subst b
-        simp only [sharedUnits, if_pos rfl]
+        simp only [sharedUnits, ↓reduceIte]
       · simp only [sharedUnits, if_neg one, compactUnits, if_neg (show b ≠ 0 by omega)]
     · rfl
   simp only [eq]
