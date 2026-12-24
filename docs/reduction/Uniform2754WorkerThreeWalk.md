@@ -270,7 +270,7 @@ induction proves this sharing preserves every value.
 
 Use Six §§5–6 with q replacing six **as load only**. There are
 still six prefix updates. For layers up to nine,
-2·16R·(128R)^9 < 2⁵⁶⁰, and [spill](../../src/Uniform2754ChainWarmProofTraceLight.lean) 136–146
+2·16R·(256R)^9 < 2⁵⁶⁰, and [spill](../../src/Uniform2754ChainWarmProofTraceLight.lean) 136–146
 is zero. Include the carried amount once at each marked state
 of the appropriate follower count. The implementation checks
 the packed bounds at both reads and verifies the 192-bit mass
