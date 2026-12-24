@@ -17,6 +17,7 @@ statement on `main`. Terms: [docs/GLOSSARY.md](GLOSSARY.md).
 > 2. No concrete instance of the top theorem's input exists: there is no concrete `Service` term `z` on `main`, hence no `LocalMatches` proof for one and no link from a submission's programs to `candidateRun z` (section 7).
 > 3. All verification content sits in hypotheses not yet constructed: nothing in the theorem forces `receipts` to carry verification, `receipts` is constructed nowhere, and `exec` is trivially inhabited (sections 3 and 5; in the global line of section 10, the unconstructed `global` carries it instead).
 > 4. Nothing here was built; citations were checked by grep, and the top's import closure reaches modules that are not in the repository (sections 4 and 13).
+> 5. What each unconstructed input (`okRun`, `exec`, the pins, `paid`) needs, and the smallest known path to an instance: section 14 (from reading only).
 
 **The competition statement.** A submission (`Submission`, `ShrincsGolf/Programs.lean:13`) is three
 RISC-V program images, keygen, sign and verify, with their sizes and layout; its certificate has eight
@@ -647,3 +648,267 @@ citation on this page was checked against `src/` on `main` at `667472ba4` on 24 
 (`src/` is unchanged from `94633bc63`, the commit the latest audit read). The section 6 citations
 and its no-producer claims were re-checked at `667472ba4` by grep over theorem conclusions. Where an audit message
 and the source disagreed, the page follows the source.
+
+Section 14 is from reading only: it consolidates read-only reads of `src/` on `main`, 24 December;
+nothing in it was built or elaborated. Its citations were checked by opening each file at `src/` on
+`main` at `a349a0c12`; line numbers that had drifted in the reads were corrected there.
+
+## 14. What a concrete instance of the top theorem needs
+
+Besides the price inputs (section 4) and the free data `dist`, `basis` and `dispatch`, the top theorem
+`fundedMessages21` (`Uniform2754FinalMessages21.lean:71`) takes three inputs:
+
+- `exec` (:75), an execution for every run key and point;
+- `receipts` (:85), an `Evidence` per usable key, whose fields include the three *pins* `hs`, `ho`, `hk`
+  and the field `paid`;
+- `okRun` (:88), the local-matches input.
+
+None has a producer on `main`: every occurrence is a binder, or a projection passed on. For each, this
+section gives its exact type (file:line), what it asserts in words, what on `main` consumes it, what is
+missing, and the smallest known change or construction.
+
+**Everything here comes from reading `src/` on `main`; nothing was built.** "Smallest change" means the
+smallest found by reading; none has been compiled.
+
+Terms used only here:
+- *support*: the points of a finite law that have positive weight;
+- *pins*: the `Evidence` fields `hs`, `ho`, `hk`, which fix the execution's secret key, oracle and keep
+  to the evidence's own `seed`, `data` and `keep` (not the `pin` of [GLOSSARY.md](GLOSSARY.md), which is a
+  forced node in the high-source count);
+- *Effect*: `Effect A := OracleComp HashSpec A` (`Uniform2754ImagesKeptProgram.lean:15`), a procedure
+  that may query the hash, as opposed to a pure model value;
+- *filler*: a trivial execution used at points where no real one is needed.
+
+### 14.1 `okRun` (`LocalMatches`)
+
+**Type.** `okRun : ∀ k, LocalMatches z k` (`Uniform2754FinalMessages21.lean:88`; the same binder in
+`fundedResampled21`, `Uniform2754FinalFixed21.lean:100`). `LocalMatches z sk` is defined at
+`Uniform2754ImagesKeptLazy.lean:106-112`, for `z : Service` (`Uniform2754ImagesKeptCache.lean:34-37`,
+fields `key`, `localRun`, `check`). This `Service` is unrelated to the structure of the same name at
+`Uniform2754TransportBottomDriverService.lean:18`.
+
+**Meaning.** For every context `c`, every cached top `v` that the cache evaluation returns, and every
+answer `a` that picks a place `p`: the local attempt `z.localRun sk v a p` makes no more hash calls on
+`table c` than the model attempt `Bank.searchAttempt` (`Uniform2754ImagesSearchAttempt.lean:14-17`, a
+pure value, not an Effect), and its retry flag (`retryOf`, `Uniform2754ImagesKeptCache.lean:67-69`)
+equals the model's exactly. Only `localRun` is constrained.
+
+**Consumers (wired).** `LocalMatches z sk` is `∀ c, (Links z sk c).localBound` (`Links`,
+`Uniform2754ImagesKeptCache.lean:71-79`). The other field, `top`, is proved without hypotheses by
+`root_fee` (`Uniform2754ImagesKeptLazy.lean:93`). `local_tail` (:113) builds the `Links`, and `link`
+(`Uniform2754ImagesKeptCache.lean:81`) turns it into `Ready (service z)`, which `paid_moment` and
+`paid_tail` consume (`Uniform2754ImagesKeptAggregate.lean:31`, :40). Nothing downstream is missing.
+
+**Missing.** No theorem produces `LocalMatches`, conditionally or not, and `main` defines no concrete
+`Kept.Service`.
+
+**A query-free `localRun` cannot work unless the retry flag is constant in the context.** If `localRun`
+makes no hash queries, its result, and so its retry flag, is the same for every `c`. The model's flag
+reads `c`: mainly through `Bank.rawSearch c` (`Uniform2754ImagesDirect.lean:16`), which supplies the
+owner-search cells to `currentVisit` (`Uniform2754ImagesSearchCount.lean:21`) and so the fail bit that
+`firstStep` turns into a retry (`Uniform2754CallsSigner.lean:32`); also through `env`, `model` and `trees`
+(`Uniform2754ImagesKeptBound.lean:25-27`). Nothing suggests the flag is constant, but no pair of contexts
+with different flags was exhibited.
+
+**Nothing on `main` to reuse.** Every per-attempt step is a parameter. `Kept.Body.attempt`
+(`Uniform2754ImagesKeptMachine.lean:29`) is filled from `localRun` itself, with obligation `Sim.attempt`
+(:53-63). The older `Loop.Body` (`Alias29RetryProgram.lean:17`) is abstract in every user and typed at a
+different signature and status type. The one concrete step is a dummy that always stops
+(`Alias29SrChoice.lean:15`).
+
+**Smallest construction.** Two pieces:
+1. a concrete `localRun` that queries the hash, reading the owner-search cells and the upper gates the way
+   `searchAttempt` does;
+2. one simulation lemma comparing that Effect with the model on every table: calls dominated, retry flag
+   equal. The model half exists: `Bank.searchAttemptBound` (`Uniform2754ImagesSearchAttempt.lean:19-31`)
+   ties `searchAttempt` to the task's attempt. No lemma on `main` compares any Effect with the model.
+
+**`z.key` and `z.check`.** They enter only through `candidateRun z = programs (engine (service z))`
+(`Uniform2754FinalRun21.lean:50`; `programs`, `Uniform2754ImagesKeptProgram.lean:52-55`). No hypothesis
+mentions them; they are constrained only through `receipts`, whose amount is a win probability computed
+with the real `key` and `check`. Separately (section 7), nothing relates `candidateRun z` to a submission's
+machine programs.
+
+### 14.2 `exec` (`Kept.Execution`)
+
+**Type.** `exec : ∀ k e r H, Fresh.Kept.Execution (basis k) (fixedFailures z opponent k) (dispatch k) e r H`
+(`Uniform2754FinalMessages21.lean:75`). The structure is at
+`Uniform2754TransportBottomDriverOuterPhysicalKeptExecution.lean:51-65`:
+- `sk : SecretKey`, `oracle : Table → Hash`, `keep : Table → Prop`: a secret key, an oracle per table, and
+  the set of kept tables;
+- `valid` (:55): every kept winning table comes from a `Valid` network (`Network.Valid`,
+  `Uniform2754TransportBottomDriverOuterMeterActual.lean:39-43`: `consistent`, `pk`, at least 3 keygen
+  calls, at least one call per sign);
+- `compare` (:56-65): on every coupled, untagged, clear row, a kept win has its outside reads OK and is
+  not `Certified`.
+
+**Inhabitants.** `keep := fun _ => False` is the simplest inhabitant, because `valid` and `compare` both
+take `wins ∧ keep` as a premise. It is not the only one: any `keep` intersected with the conclusions of
+`valid` and `compare` works. So `Execution` alone forces nothing; what matters is how much real win mass
+the `keep` keeps, since `paid` must pay for what it drops (14.4).
+
+**Where `valid` and `compare` are used.** `supply` (:66) copies the execution into `Retained`
+(`Uniform2754TransportBottomDriverOuterPhysicalRetained.lean:34`). `keptRecord` (same file, :50) uses
+`valid` only at a table where `wins ∧ keep` holds, and `compare` only where the table `W` wins and is kept
+and the fee is below 1. Through `Kept.book` (`Uniform2754TransportBottomDriverOuterPhysicalKept.lean:47-54`)
+an execution is needed at every `(e, r, H)`; see 14.3.
+
+**Obstruction 1: global consistency.** `Valid.consistent`
+(`Uniform2754TransportBottomDriverOuterMeterActual.lean:40`) is `Consistent (oracle U) U`
+(`Uniform2754TransportBottomDriverResolver.lean:23-24`): every query whose address is a cell `k` must
+return `U k`, for all queries, not only those the run reads. Single-block queries have an address in the
+cell range (`addr`, `Uniform2754TransportBottomDriverService.lean:30`), and frame queries `msg r m`
+(`Alias29ColumnMessage.lean:22`) are single-block (`mkQuery`, `Alias29Query.lean:65-66`). On frames the
+merged oracle ignores the base hash and the free `data` (`rawReply`, `Alias29ColumnReply.lean:21-23`).
+So under the pin `ho`, consistency forces the frame cells of `U` to equal the combined rows (`combined`,
+`Uniform2754TransportBottomDriverOuterFrames.lean:37-38`), while `rawAverage`
+(`Uniform2754TransportBottomDriverOuterPhysicalRaw.lean:43`) draws the table and the rows independently.
+A `keep` that implies `Valid` therefore keeps a negligible share of the win mass. The consumer that needs
+consistency in this global form is `finish` → `replay_all`
+(`Uniform2754TransportBottomDriverOuterServiceFinish.lean:39`,
+`Uniform2754TransportBottomDriverOuterServiceReplay.lean:68`).
+
+**The written patch.** The interface patch on the public branch `bramcohen/valid-local` (checklist 2.2.2)
+replaces that field by consistency on seen places and on queries in `selectedRegion`
+(`Uniform2754TransportBottomDriverVacant.lean:15-16`) only. Frames lie outside every selected region: an
+address there is a ring or root packet (`Layout.addresses`, `Uniform2754TransportBottomDriverTarget.lean:64-65`),
+whose low byte is 231 (`Ring.packet`, `Uniform2754CallsAddress.lean:24-25`) or 0 (`Root.packet`, :74-77),
+while a frame address has low byte 3 (word 0 of `words` is 3, `Alias29ColumnMessage.lean:14`). So, by
+reading, the patch removes obstruction 1. **The patch failed its first real build on 24 December at one
+proof step and is being repaired; it does not build yet.**
+
+Obstruction 2 is the pin `hk` (14.3).
+
+### 14.3 The pins `hs`, `ho`, `hk`
+
+**Type.** Fields of `Fresh.Kept.Evidence` (`Uniform2754FinalReceipts21.lean:47`), at :53-55:
+- `hs : ∀ e b r H, (a (e,b) r H).sk = seed e r`
+- `ho : ∀ e b r H, (a (e,b) r H).oracle = fun U => mergeH (data e r U) b H`
+- `hk : ∀ e b r H, (a (e,b) r H).keep = fun U => keep e r U (combined b H)`
+
+with `seed`, `data`, `keep` the evidence's own fields (:50-52). In words: the execution's key, oracle and
+keep are the evidence's, and the keep may depend only on the outer index, the starts, the table and the
+combined rows `combined b H`. All three are total in `b` and `H`: demanded for every fibre table `b` and
+digest table `H`, not only on the support.
+
+**Obstruction 2.** The `compare` conclusions read `H` itself (through `observed` and `cells`), not only
+`combined b H`. On the support `H` can be recovered from the combined rows by decoding; off the support it
+cannot. A keep that contains those conclusions therefore fits `hk` only on the support.
+
+The totality is in the data, not in the `mono` step. `Family.pays`
+(`Uniform2754TransportBottomDriverOuterMeterFamilyCost.lean:35-41`) calls `RootGame.mono`
+(`RootGameMean.lean:10`) with hypothesis `lower_cost`
+(`Uniform2754TransportBottomDriverOuterMeterSavings.lean:61`), which holds for every `Trial`; restricting
+`mono` to the support buys nothing. What is total is `a : ∀ e r H, Execution`, through `Kept.book`. A
+filler `keep := fun _ => False` off the support makes `valid` and `compare` vacuous there, but the glued
+keep is not a function of the combined rows, so a trivial off-support filler breaks `hk`.
+
+**Consumer.** The pins have exactly one consumer, `Fresh.Kept.measured`
+(`Uniform2754TransportBottomDriverOuterPhysicalKeptMeasured.lean:67-78`), called at
+`Uniform2754FinalReceipts21.lean:102-103`, `Uniform2754FinalFlexible21.lean:74-75`,
+`Uniform2754FinalInstalled21.lean:107-108` and `Uniform2754FinalRun21.lean:93-94`. `main` constructs no
+`Evidence`. `measured` applies the pins one point at a time through `actual` (:56-61) inside the `cover`
+argument of `ready` (`Uniform2754TransportBottomDriverOuterPhysicalKeptExecution.lean:97-113`), and that
+argument already carries `fib ∈ support` and `H ∈ support`; `measured` discards both (:77). Downstream the
+inequality is integrated with `expectedValue_mono_of_support` in those two variables (`charge_raw`,
+`Uniform2754TransportBottomDriverOuterPhysicalRaw.lean:61-64`).
+
+**Change.** Restrict the pins to `b` and `H` in the support. That is two declarations: the `Evidence`
+fields and the signature of `measured`. No downstream lemma changes, and the four call sites pass the pins
+through unchanged. With a filler that uses the pinned `sk` and `oracle` (`seed e r` and
+`fun U => mergeH (data e r U) b H`), `hs` and `ho` hold everywhere and only `hk` needs the restriction.
+`SecretKey` and `Hash` have closed terms (`ShrincsGolf/Parameters.lean:68`, `ShrincsGolf/Oracle.lean:35`).
+By reading, the law's weight is zero exactly off the support; the identification of the scene's law with
+`decodeLaw` that this uses is `supply_eq` (`Uniform2754TransportBottomDriverOuterWired.lean:49-54`). The
+change was written on 24 December and is unbuilt.
+
+### 14.4 `paid` (`Slots.Receipts`)
+
+**Type.** `paid : slots.Receipts μ amount (rawAverage ξ (originalScenes p) (award v seed data keep))`
+(`Uniform2754FinalReceipts21.lean:61`). `Slots.Receipts amount kept`
+(`Uniform2754TransportBottomDriverOuterPhysicalReceipts.lean:33-41`) is data (a `Type`), not a `Prop`. Its
+fields, under the baseline law (`together`, `Uniform2754TransportBottomDriverOuterPhysicalPair.lean:45`: an
+index drawn from `μ` and an independent uniform answer vector):
+- `prefixData`: each slot's data depends only on the index and the answers before it (`Prefix`,
+  `Uniform2754TransportBottomDriverOuterPhysicalTape.lean:41`);
+- `actual`, `clean`: two rational payoffs on runs;
+- `game`: `amount` is at most the mean of `actual`;
+- `remains`: the mean of `clean` is at most `kept`;
+- `one`, `classified`: up to 7 marks per slot, each `Single` or `Double`
+  (`Uniform2754TransportBottomDriverOuterPhysicalTargets.lean:65`,
+  `Uniform2754TransportBottomDriverOuterPhysicalPair.lean:31`), a "guess the fresh answer" event priced at
+  most 2^-256;
+- `covers`: for every run, `actual ≤ clean + Σ_j (marks of slot j + fee j)`, where `fee j` is 1 on a late
+  repeat (`Late`, `Uniform2754TransportBottomDriverOuterPhysicalStage.lean:33`).
+
+**Consumer.** Only `transport` (:42-51), whose conclusion `amount ≤ kept + ofReal (charge q)` (`charge`,
+`Uniform2754TransportBottomDriverOuterPhysicalExpense.lean:35`) is all any consumer needs: `ready` sets
+`rawLaw := s.transport μ proof` (`Uniform2754TransportBottomDriverOuterPhysicalKeptExecution.lean:105`;
+the parallel `ready` at `Uniform2754TransportBottomDriverOuterPhysicalReadyLaw.lean:55`, :63). `paid` does
+not involve the pins: `award` (`Uniform2754TransportBottomDriverOuterPhysicalKeptMeasured.lean:53-54`) is
+built from `seed`, `data` and `keep` only.
+
+**Missing.** No producer, conditional or not, on `main`, and no concrete `Slots` term.
+
+**Shortest path.** With trivial slots (no finals, so every fee is 0) and zero marks, every field except
+`game` and `remains` is free by reading, and a term exists if and only if some rational `c` has
+`amount ≤ c ≤ kept`. So for a real keep the content is exactly the coupling "observed win ≤ kept award
+average":
+- `amount` is the win probability of the trial for the key;
+- `kept` is the mean, over the outer index, the starts, a uniform table and uniform rows, of `award`: a
+  win with the pinned key and oracle that the keep keeps;
+- the coupling is a law-preserving map from fresh runs to (index, starts, table, rows) under which a clean
+  fresh win is a kept physical win.
+
+Real slots and marks are needed only if the coupling holds just up to collision-type events. Their mass is
+then paid from `charge (Q−2) ≤ (Q−2)·8.251·2^-256` (`charge_fit`,
+`Uniform2754TransportBottomDriverOuterPhysicalExpense.lean:36`), and nothing on `main` helps build those
+slots. Under the 24 December decision for a global, key-averaged comparison (section 10), the per-key
+coupling would be replaced by its average over keys; its shape is unchanged.
+
+### 14.5 Smallest path to an instance
+
+1. [Lean change, small] Restrict the pins to the support in `b` and `H` (14.3). Open: whether the two
+   declarations elaborate as written.
+2. [Lean change, small] Repair the `bramcohen/valid-local` patch until it builds, and land it (14.2).
+   Open: whether other non-frame queries land in a selected region; whether the restated consistency goes
+   through in every patched proof.
+3. [new Lean, substantial] An execution built from the evidence's own `seed`, `data` and `keep`, with
+   `valid` and `compare` proved on the support, and a filler with the pinned `sk` and `oracle` off it
+   (14.2, 14.3). Open: whether the network's `pk` and `low` conditions hold for the intended networks.
+4. [mathematics: a coupling to construct] A keep large enough to carry the coupling "observed win ≤ kept
+   award average" and small enough for `valid` and `compare`, then `paid` from trivial slots (14.4), or
+   its key average in the global line (section 10). Open: the rational between `amount` and `kept` when
+   they are equal; whether collision-type events force real slots.
+5. [new Lean, substantial] A concrete querying `localRun` and its simulation lemma against
+   `Bank.searchAttempt` (14.1). Open: the definitions it must mirror (`table`, `cached`, `Bank.fixedBuild`,
+   `Bank.fields`, `firstStep`), so its size.
+
+Steps 1, 2 and 5 are independent of each other. Steps 3 and 4 are one design question, the choice of
+`keep`, and rest on 1 and 2. Outside these three
+inputs, the link from a submission's machine programs to `candidateRun z` is still needed (section 7).
+
+### 14.6 Not determined
+
+From the reads; items a later read settled are left out.
+- Whether two contexts with the same cached top give different model retry flags (which would make every
+  query-free `localRun` fail provably).
+- Whether the owner-search cells are disjoint from the cells `cached sk` reads.
+- The definitions of `table`, `cached`, `Bank.fixedBuild`, `Bank.fields` and `firstStep` in detail, hence
+  how large the simulation lemma of 14.1 is; and the byte length of `Format.Sig`.
+- The bodies of `liveTrial` and `livePackets`, so whether the public key that `key` returns is used outside
+  the game.
+- Whether a non-frame query (keygen, hot or other tags) lands in a selected region.
+- Whether the frame queries in obstruction 1 are all the `msg` of `Alias29ColumnMessage.lean`
+  (`Uniform2754ImagesMessage.lean` also mentions `msg`; not compared).
+- Whether `runtime`, `rows` and `status` are unchanged under `substitute`, which the claim that `Valid` and
+  the `compare` conclusions do not read `b` relies on.
+- Whether off-frame consistency on `data` conflicts with the frame part (none seen).
+- Where `mergeH` and `overlay` are defined (only their behaviour lemmas were found in `src/`).
+- The converse of `mem_support_tab` (`Alias29ColumnRandom.lean:109`), the exact shape of a table's support.
+- Whether `Target` and `Ans` are inhabited (needed for trivial slots), and whether `rawAverage` is always
+  rational.
+- Whether the per-key amount at the top is literally `observedWin` at the `fundedReceipts21` call site
+  after the chain's rewrites.
+- Whether anything outside the `Uniform2754Final*21` files destructures an `Evidence` (none found by grep).
+- Build and axiom status of everything in this section.
