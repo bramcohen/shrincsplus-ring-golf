@@ -53,16 +53,16 @@ def palette(t, n, v):
 
 
 @cache
-def incoming(u, b, n, y, z, ty, tz):
-    """integerBlock with n=q-k-x and E and L at offsets 1 and 7."""
+def incoming(u, b, n, y, z, ty, tz, q=6, bits=112):
+    """integerBlock with n=q-k-x and E and L at offsets 1 and q+1."""
     den, num = scale(u, b)
-    E = 1 << 112
-    H = E**7
+    E = 1 << bits
+    H = E ** (q + 1)
     t = den // 2048
     Y = palette(ty, y, lambda a: 1 + t * a * (H + (E if a == 4 else 0)))
     Z = palette(tz, z, lambda a: 1 + t * (a * E + H))
     spare = 1 + (t if z == 4 else num) * E + (t if y == 4 or z == 4 else num) * H
-    assert 0 <= num <= t and (1 + 8 * t) ** 6 < E
+    assert 0 <= num <= t and (1 + 8 * t) ** q < E
     return Y * Z * spare ** (n - y - z)
 
 
@@ -104,17 +104,16 @@ def check_steps():
     print("Counter inequalities", cases, "positive maxima", positive)
 
 
-def stage(u, b, w):
-    """Accumulate the prescribed mass, merging only the two oldest fields."""
+def young(u, b, w, q):
+    """Merge the oldest count and its tag in the prescribed mass."""
     den, num = scale(u, b)
     unit = 2 * (den // 4096)
     assert max(1 + 3 * unit, 1 + 2 * num) <= 2**14
-    total = 0
-    for k, i, g, f, m in {(k, i, g, f, m) for k, i, g, _, f, m, _ in marks(6)}:
-        r = 6 - k - i - g
+    for k, i, g, f, m in {(k, i, g, f, m) for k, i, g, _, f, m, _ in marks(q)}:
+        r = q - k - i - g
         bits = 198 + 14 * (r + g)
         E = 1 << bits
-        H = E**7
+        H = E ** (q + 1)
         z = w[k, i, g, 0, f, m, 0]
         for c in range(1, r + 1):
             x = w[k, i, g, c, f, m, 0]
@@ -123,7 +122,15 @@ def stage(u, b, w):
                 x * (1 + unit * (E + H)) + y * (1 + unit * (2 * E + H))
             )
         z *= (1 + unit * H) ** (g - m) * (1 + 2 * unit * H) ** m
-        total += price(u, b, k, i, 0, 0, z, 6 - b, bits)
+        if z:
+            yield k, i, g, f, m, z, bits
+
+
+def stage(u, b, w):
+    total = sum(
+        price(u, b, k, i, 0, 0, z, 6 - b, bits)
+        for k, i, _, _, _, z, bits in young(u, b, w, 6)
+    )
     return weight(u, 6) * Q(total, D * deck(u, b))
 
 

@@ -27,7 +27,7 @@ def rounded(x, d):
 
 @cache
 def cube(u, b, l, n, t):
-    assert 0 <= t <= n <= l <= 6
+    assert 0 <= t <= n <= l <= 9
     rad = 255 if b == 1 else 1445
     k = l - n
     den = rad * (16 * rad) ** l * 4096**n
@@ -194,9 +194,26 @@ def advance(u, q, r, t, w, old):
     return kept, lost
 
 
-def streams(u):
-    q = 6
-    e, t = setup(u)
+def settings(u, q):
+    assert 3 <= q <= 9
+    if q <= 5:
+        name = "LightSmallUse3to5"
+    elif q <= 7:
+        name = "LightSmallUse6to7"
+    elif q == 8:
+        name = "ReplayQ8"
+    else:
+        name = "ReplayQ9To15"
+    row = read(J + name).split(f"def settings{q} ")[1].split("theorem")[0]
+    pairs = re.findall(r"\(([0-9]+),([0-9]+)\)", row)
+    assert len(pairs) == 3
+    return tuple(map(int, pairs[WIDTHS.index(u)]))
+
+
+def streams(u, q=6):
+    e, t = settings(u, q)
+    if q == 6:
+        assert (e, t) == setup(u)
     w, old = boot(u, q, e, t)
     for r in range(7):
         if r:
@@ -205,7 +222,7 @@ def streams(u):
         assert w.keys() <= set(marks(q))
         if r < 6:
             assert max(p.values(), default=0) < D
-        if r == 6:
+        if r == 6 and q == 6:
             v = [sum(f for s, f in p.items() if s[0] == k) for k in range(q + 1)]
             assert v == first_totals(u)
         yield p

@@ -34,7 +34,7 @@ def hist():
 
 @cache
 def rank(s, p, t):
-    assert 0 <= t <= p and s + p <= 6
+    assert 0 <= t <= p and s + p <= 9
     den = R * (16 * R) ** (s + p) * 4096**p
     assert den < X
     data = [
