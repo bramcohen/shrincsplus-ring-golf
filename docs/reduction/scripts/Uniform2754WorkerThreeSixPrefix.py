@@ -27,7 +27,7 @@ def rounded(x, d):
 
 @cache
 def cube(u, b, l, n, t):
-    assert 0 <= t <= n <= l <= 9
+    assert 0 <= t <= n <= l <= 12
     rad = 255 if b == 1 else 1445
     k = l - n
     den = rad * (16 * rad) ** l * 4096**n
@@ -167,16 +167,27 @@ def advance(u, q, r, t, w, old):
             lost[key[0]] += y
         else:
             kept[key] = y
-    # At this load transfer has only the projection on the carried mass.
-    assert q <= 9
+    lost.update(transfer(q, i0, b0, w, old))
+    return kept, lost
+
+
+def transfer(q, i0, b0, w, old):
+    """Project the previous carry and round the overflow price separately."""
+    lost = Counter()
+    # Spill an upper price for all populations above the retained cap.
+    gross = Counter()
+    if q > 9:
+        for (k, i, g, c, f, m, h), z in w.items():
+            assert i >= f
+            gross[k] += z
     for j in range(q + 1):
-        p0 = 0
+        p0 = spill = 0
         for l in range(q + 1):
-            if old[l] == 0:
+            if old[l] == 0 and gross[l] == 0:
                 continue
             for h in range(min(q - l, 2) + 1):
                 for z in range(max(q - l - 2, 0) + 1):
-                    if j > l + h + z:
+                    if j > l + h + z or h + z >= 26:
                         continue
                     n = h + z
                     share = (
@@ -190,12 +201,14 @@ def advance(u, q, r, t, w, old):
                         for k in range(n + 1)
                     )
                     p0 += old[l] * share * price
-        lost[j] += ceil_div(p0, A)
-    return kept, lost
+                    if l + n > 9:
+                        spill += gross[l] * share * price
+        lost[j] += ceil_div(p0, A) + ceil_div(spill, A)
+    return lost
 
 
 def settings(u, q):
-    assert 3 <= q <= 9
+    assert 3 <= q <= 12
     if q <= 5:
         name = "LightSmallUse3to5"
     elif q <= 7:

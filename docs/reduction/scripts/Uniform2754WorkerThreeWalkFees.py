@@ -89,7 +89,7 @@ def selected(k, e, l, off):
 
 def terminal_fees(q):
     """Build the final contraction for this load, with caches local to the run."""
-    assert 3 <= q <= 9
+    assert 3 <= q <= 12
     scale = divisor(q)
     minimum = 2 if q <= 7 else 1
     for d, k in product(range(4), range(q + 1)):
@@ -111,7 +111,7 @@ def terminal_fees(q):
     @cache
     def tariff(r, d, m, k, s, p, y, recent, D):
         on = s + p
-        limit = on if on <= 5 else q
+        limit = on if on <= 5 else min(q, 10 if on <= 10 else 11)
         value = sum(
             fee * line(r, d, m, k, s, recent, D, v, j, limit if v in (4, 8) else 0)
             for (v, j), fee in rank(s, p, y).items()
