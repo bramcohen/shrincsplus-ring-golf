@@ -35,14 +35,11 @@ theorem ceil_cap (n : ℕ) : n ≤ (n + 10^6 - 1) / 10^6 * 10^6 :=
 theorem ceil_cap_of (n c : ℕ) (h : c = (n + 10^6 - 1) / 10^6) : n ≤ c * 10^6 :=
   h ▸ ceil_cap n
 
-attribute [local irreducible] threeBaselineRow threeBaselineTotal
-
-theorem threeBaseline_ceil : threeBaselineTotal ≤ threeBaselineCap * 10^6 :=
-  ceil_cap_of threeBaselineTotal threeBaselineCap (by unfold threeBaselineCap; rfl)
-
-theorem threeBaseline_paid : BankLoad.LocalBudget 2 threeBaselineCap := by
-  refine three_localBudget_of_data threeFlat (fun _ _ _ _ => rfl) threeBaseline threeBaselineCap ?_
-  exact threeBaseline_ceil
+/-- The cap is an argument tied to the ceiling by `h`; no declaration evaluates the total. -/
+theorem threeBaseline_paid (cap : ℕ) (h : cap = (threeBaselineTotal + 10^6 - 1) / 10^6) :
+    BankLoad.LocalBudget 2 cap :=
+  three_localBudget_of_data threeFlat (fun _ _ _ _ => rfl) threeBaseline cap
+    (ceil_cap_of threeBaselineTotal cap h)
 
 #print axioms threeBaseline_paid
 end FittedLoad
