@@ -18,38 +18,38 @@ Written arguments from earlier rounds, by part: [CARRIED_ARGUMENTS.md](CARRIED_A
 is 2,755.
 
 **Construction.** The existing few-time signature, unchanged, with a hypertree tweak:
-tree sums 436/396/434/397 with the two largest digit values skipped; signer search
-shortened to `2^25`; one accepted index range narrowed. On paper only.
+tree sums 436/396/434/397 with the two largest digit values skipped (rule not located in a source, checklist 1.2); signer search
+shortened to `2^25`; one accepted index range to be narrowed (cutoff `u` not chosen, checklist 1.4). On paper only.
 
-**Stages: approach → estimate of truth → math → Lean.** The checklist has items with no row here (1.4, 1.7, 2.1.7–2.1.9, 2.2.7, 2.4.1, 2.4.2, 3.8, 4.1–4.4); the checklist is the complete list.
+**Stages: approach → estimate of truth → math → Lean.** The checklist has items with no row here (1.2, 1.3, 1.3a, 1.4, 1.7, 2.1.7–2.1.9, 2.2.7, 2.2.8, 2.4.1, 2.4.2, 3.8, 4.1–4.4); the checklist is the complete list.
 
 | part | approach | estimate | math | Lean |
 |---|---|---|---|---|
 | Size (2,753 bytes, fallback line) | done | exact count, reproduced 22 Dec on the current layout; the 2,549 / 204 split and the rerun not yet shown in a script or record (checklist 1.1, partial) | written; partial until that record is shown (checklist 1.1) | not started |
-| Signing and keygen time | done | static cycle model; signing 7.2 B cycles inside the cap (projection; evidence not found, checklist 1.5) | call bounds on paper | whole-run cycle bounds proved for the in-Lean (2,755) images, sign under `Links` at fuel 2^26; port not started |
-| Verify time | done | 0 spare calls; cycle model only, no measurement | 8 of 30 routines share a label with sign routines, whose theorems are stated for the sign image and need generalising over the image before reuse | 2 of 30 routines covered |
+| Signing and keygen time | done | static cycle model; signing 7.2 B cycles inside the cap (projection; evidence not found, checklist 1.5.1) | call bounds on paper | whole-run cycle bounds proved for the in-Lean (2,755) images, sign under `Links` at fuel 2^26; port not started |
+| Verify time | done | 0 spare calls at 2,753, one over the 2,752 allowance of 2,257 (checklist R6, 3.6; 24 Dec); cycle model only, no measurement | 8 of 30 routines share a label with sign routines, whose theorems are already stated over an arbitrary image (`CodeAt`); reuse needs instantiation and the 30 verify location lemmas, which exist only in the excluded `Alias29Sections` (checklist 3.4; 24 Dec) | 2 of 30 routines covered |
 | Hypertree security | done | closed-form ledger: floor exact, 66.4 μG of interface slack, tails negligible; reproduced (checklist 1.6.2) | 31 items on paper (see "thirty-one numbered items" below); the 8 missing witnesses are eight endpoint groups, five with paper routes, three open (checklist 2.3.2) | 2,754 laws proved; port not started |
-| Few-time signature security: the six prices | done | proofs are within 1.0 to 1.4× of the model they were written against; first estimate of the truth: mean 13,600 μG, max-form excess about 400 μG, not second-checked (checklist 1.6.1) | complete for three (P3, P4, P5, as counted under "Status by stage"); `three`, `complete` and `deep` have open inputs, deep partial on paper (checklist 2.1.3, 2.1.4, 2.1.6) | `complete`, `incomplete` conditional on main; `three` merged on main at 211d92210 with grid cap and excess proof open (checklist 2.1.3); late, retained building on branches |
-| Reduction (the game argument) | done | n/a | one conditional theorem, six premise groups (`docs/SECURITY_LEAF.md`); open: verifier descent, one probability bound | top theorem and most machinery on main; three unproved inputs; one interface repair building |
-| Certificate (eight fields) | done | n/a | n/a | no field concluded on public main for any candidate; admission proved for the 2,755 candidate in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215`; not built from a fresh clone); keygen and sign whole-run fragments for the 2,755 image only; verify none; nothing for the 2,753 fallback or the 2,752 candidate |
+| Few-time signature security: the six prices | done | proofs are within 1.0 to 1.4× of the model they were written against; first estimate of the truth: mean 13,600 μG, max-form excess about 400 μG, not second-checked (checklist 1.6.1) | complete for one (P3; P4 has O3 open as mathematics, P5's warm proof is at 958.920 against 951.624 booked and its terminal sum is open; checklist 2.1.1, 2.1.2; 24 Dec); `three`, `complete` and `deep` have open inputs, deep partial on paper (checklist 2.1.3, 2.1.4, 2.1.6) | `complete`, `incomplete` conditional on main; `three` merged on main at 211d92210 with grid cap and excess proof open (checklist 2.1.3); late, retained building on branches |
+| Reduction (the game argument) | done | n/a | one conditional theorem, six premise groups (`docs/SECURITY_LEAF.md`); open: the kept-win coupling behind the receipts (checklist 2.4.2), 11 R1 obligations with no argument, five R2 verifier-descent gaps; the probability bound is dropped (2.2.5; 24 Dec) | top theorem and most machinery on main; unproved inputs as in checklist 2.4.2; interface repair on main 24 Dec (`ed8ba760c`, pins `3c5b91943`; checklist 2.2.2) |
+| Certificate (eight fields) | done | n/a | n/a | no field concluded on public main for any candidate; admission reported proved for the 2,755 candidate in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215` records only the exclusion; not built from a fresh clone); keygen and sign whole-run fragments for the 2,755 image only; verify none; nothing for the 2,753 fallback or the 2,752 candidate |
 
 **Progress ladder.** The μG room is margin, not progress; it moves both ways. Progress
 is rungs climbed on this fixed list. Rungs: 1 math complete; 2 Lean written; 3 compiles
 in a sound build on a branch; 4 on `main` with no open hypotheses. For the present
-few-time signature, which the 2,753 design keeps.
+few-time signature, which the 2,753 design keeps (its booked prices move with the scan point; checklist, "What a second scan point touches", 24 Dec).
 
 | item | rung, 22 Dec | what the next rung needs |
 |---|---|---|
 | price: `late` | 2; the 22 Dec isolated build of the closure was not sound, 3 failed (checklist 2.1.1) | the late lane to finish with the generated high-load modules |
-| price: `retained` | 2, build for 3 running | lane to finish; then +7.3 μG on main's warm target |
-| price: `three` | 3: builds sound, merged on main at 211d92210 (checklist 2.1.3) | grid cap and excess proof |
-| price: `complete` | 2 (conditional on main) | the 25 paid inputs, or a band lemma replacing them |
-| price: `incomplete` | 1 to 2 (conditional on main) | cell-check witnesses for loads 4 to 19, not written |
+| price: `retained` | 2, build for 3 running | lane to finish; the 7.296 μG warm decision; `Current` or the `retain` route; the terminal sum (checklist 2.1.2) |
+| price: `three` | 1 to 2: opening merged on main at 211d92210; the cap (mathematics) open; no bridge to the top's `three` on main (checklist 2.1.3; 24 Dec) | grid cap and excess proof |
+| price: `complete` | 1 to 2 (conditional on main; `cell` is mathematics, checklist 2.1.4; 24 Dec) | the 25 paid inputs, or a band lemma replacing them |
+| price: `incomplete` | 1 to 2 (conditional on main) | `book : hasPrices` and 2,016 `CellCheck` witnesses, loads 4 to 28, not written (checklist 2.1.5) |
 | price: `deep` | 1 to 2 | endpoint choice (a) or (b) open; three short terms modelled at 17.97 μG and cut tables regenerated, their Lean not written (checklist 2.1.6) |
-| reduction | below 1: one conditional theorem, hard steps open | verifier descent (the discarded-win bound is no longer needed: the kept filter is dropped, checklist 2.2.5) |
+| reduction | below 1: one conditional theorem, hard steps open | the kept-win coupling behind the receipts (checklist 2.4.2), the 11 R1 obligations with no argument and the five R2 verifier-descent gaps (the discarded-win bound is no longer needed: the kept filter is dropped, checklist 2.2.5) |
 
-Total: **0 of 7 at rung 4; 1 of 7 at rung 3 (`three`, checklist 2.1.3); 2 builds for rung 3, of which late's last isolated build was not sound (checklist 2.1.1).** Of the
-other seven certificate fields, 1 (`admission`) is proved for the 2,755 candidate in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215`; not built from a fresh clone), not on public main; 1 (`verificationCycleLimit`) is arithmetic once `C` exists; 5 have no statement. Everything
+Total: **0 of 7 at rung 4; 0 of 7 at rung 3 (`three` is merged at 211d92210 but its cap is open mathematics, checklist 2.1.3; 24 Dec); 2 builds for rung 3, of which late's last isolated build was not sound (checklist 2.1.1).** Of the
+other seven certificate fields, 1 (`admission`) is reported proved for the 2,755 candidate in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215` records only the exclusion; not built from a fresh clone), not on public main; 1 (`verificationCycleLimit`) is arithmetic once `C` exists; 5 have no statement. Everything
 specific to 2,753 (hypertree port, images) is at rung 1 or below.
 
 | date | at rung 4 | at rung 3 | note |
@@ -58,16 +58,16 @@ specific to 2,753 (hypertree port, images) is at rung 1 or below.
 | 21 Dec | 0 | 0 | conditional forms of complete, incomplete, late land on `main` |
 | 22 Dec | 0 | 0 | three branch builds running; reduction reduced to one theorem with six premise groups |
 
-**Room.** About 247.42 μG (proved by `batchedRoom`, docs/TOP_OF_CHAIN.md section 4) between what the six prices are booked at and the cap (339 with
-the narrowed index range). Nothing spent yet; but on fresh moments `deep` is 77 to 144 μG over its booking (checklist R5, 2.1.6).
+**Room.** Estimated +60 to +136 μG at the 2,753 point, against the 6,237.84 pool of `pooledBoth` (checklist A3, 24 Dec). `batchedRoom` proves 247.42 μG against that pool only, on booked figures that rested on unproved moments; the top theorem on `main` uses the 5,765.19 pool and rejects the batched figures by 225.23 μG (docs/TOP_OF_CHAIN.md section 4). 339 with
+the narrowed index range, on the same basis. Nothing spent yet; but on fresh moments `deep` is 77 to 144 μG over its booking (checklist R5, 2.1.6).
 
 **Open items that could change the picture.**
-1. The hard math in the reduction: verifier descent (the bound on wins that the
-   kept-run filter discards is no longer needed: the filter is dropped, checklist 2.2.5).
+1. The hard math in the reduction: the kept-win coupling behind the receipts (checklist 2.4.2), the 11
+   R1 obligations with no argument, and the five R2 verifier-descent gaps; the discarded-win bound is dropped (2.2.5; 24 Dec).
 2. True security has first estimates only: few-time signature mean 13,600 μG, max-form
    excess about 400 μG, not second-checked (checklist 1.6.1); hypertree ledger reproduced (1.6.2).
-3. The kept-run interface on main is not satisfiable as written; repair written,
-   building.
+3. The kept-run interface on main: repaired and landed 24 Dec (`ed8ba760c`, pins at `3c5b91943`;
+   checklist 2.2.2); a keep that means a real win is still to be shown (checklist 2.4.2).
 4. Verify time has no measurement.
 5. Submission gates (32 MiB, 20 thread-hours, 24 GiB) are far from met and held behind
    the proof.
@@ -280,7 +280,7 @@ are valid in the verify data layout beyond the common block, and that verify cal
 `leaf_pos` and `build_dp0_only` with the same layer tables.
 
 *Sign cycles: room exists under a cutoff already on main (W2, same day, reading).*
-`Alias29Cycles:82-83` has a sign bound (arithmetic only: the module states no machine-execution premise or conclusion, `src/Alias29Cycles.lean:3-4`; checklist 3.3) with the block count cut at 94,561,149 that leaves
+`Alias29Cycles:82-83` has a sign bound (arithmetic only: the module states no machine-execution premise or conclusion, `src/Alias29Cycles.lean:3-4`; checklist 3.3, 3.7) with the block count cut at 94,561,149 that leaves
 19.6 billion cycles of room, and `Alias29Powers:85` with `Alias29Retry.cutoff_finite`
 prices the event of exceeding that cutoff at most `2^-388`. So if repricing for 2,753
 presses on the sign cycle limit, a block counter enforcing the cutoff is available, at
@@ -352,16 +352,16 @@ unless marked):
 | limit | cap | slack now | source |
 |---|---|---|---|
 | signature size | 2,753 bytes = 22,024 bits | +0.0065 bits | integer product, reproduced |
-| security, prices | pool 6,237.84 μG | +584.63 μG against the quote, conditional on six price inequalities; 247.42 after the batched targets (proved, `batchedRoom`; docs/TOP_OF_CHAIN.md section 4) | upper chain item 22 |
+| security, prices | pool 6,237.84 μG | +584.63 μG against the quote (superseded), conditional on six price inequalities; 247.42 after the batched targets (proved, `batchedRoom`), both against this `pooledBoth` pool; the top on `main` has the 5,765.19 pool and is 225.23 over (docs/TOP_OF_CHAIN.md section 4); estimate +60 to +136 (checklist A3, 24 Dec) | upper chain item 22 |
 | security, upper-tree failure laws | seven `(d, k)` pairs, masses `2^-24`, `2^-160` | unchanged under limit two: stage bounds 0.66–0.86 of `2^-B`, so the same `d = 2^B − 1` with `B` = 19 / 23 / 28 / 34, given the same placement witnesses | same; Amine confirms `d := 2^B − 1` in `Row.test` and that `k` is free |
 | sign compressions | moment 65,536 | 65,414.155, a reserve of 627 calls (977 before limit two) (superseded; checklist 1.3a: strict total 65,520.71 of 65,536) | `Uniform2753LimitPrice.md` (private repository, branch bramcohen/w2-reduction) |
-| keygen compressions | 395,263 | 395,030, reserve 233 | same |
+| keygen compressions | 395,263 | 395,030, reserve 233; no source for 2,753 (evidence not found, checklist 1.5.2; the proved deterministic bound 491,162 exceeds 395,263; 24 Dec) | same |
 | sign cycles | 2^36 = 68.72 billion | +7.19 billion with digest fuel 2^25 (−1.20 at 2^26); a projection that may overcharge padding and miss new instructions | same |
 | keygen cycles | 2^36 | large (0.17 billion used in the 2,755 model) | `Alias29Cycles.fixed` |
-| verify hash calls | 2,258 | not restated for the adopted design | open |
+| verify hash calls | 2,258 | 0 spare at 2,753 (checklist 1.5.3); one over at the 2,752 allowance of 2,257 (checklist 3.6, R6; 24 Dec) | open |
 | verify cycles | limit | unmeasured | open |
-| proof size | 32 MiB, 1,000 entries | far over on the table route (528 MiB closure); needs under 1 MiB of the excluded corpus on the ledger route | memory; phase two |
-| proof check time | 20 thread-hours, 24 GiB | over (35.5 h, one module above the memory cap) | memory; phase two |
+| proof size | 32 MiB, 1,000 entries | far over on the table route (about 528 MiB, scope not stated, checklist 4.1; excluded modules under the top theorem 114.91 MiB, checklist 4.4; 24 Dec); needs under 1 MiB of the excluded corpus on the ledger route | memory; phase two |
+| proof check time | 20 thread-hours, 24 GiB | over: no measurement of the present top closure; 34.38 CPU h summed over 1,812 modules in `data/build_timings.csv`, 24.0 h for the old final closure (checklist 4.2); at least two stage modules above 24 GiB, `Load15Stage1` and `Load21Stage1` (checklist 4.3; 24 Dec) | memory; phase two |
 
 Knobs with known exchange rates so far: moduli 124/56 → 120/58 (+0.0033 bits, +91 sign
 compressions, −64 keygen compressions); limit on largest digits 2 → 3 (+0.0068 bits of
@@ -514,7 +514,7 @@ is HT3's fourth modulus 56 → 57, +0.0255 bits for 32 sign and 32 keygen reserv
 design. Buying more security means retuning the ring layer itself (block sizes,
 acceptance, radix), which is Bram's side of the design, or converting the unspent cycles
 into wire bits by some mechanism not on this sheet. Phase two therefore starts from the
-room that exists: 584.63 μG of price room against the quote, conditional (247.42 after the batched targets; docs/TOP_OF_CHAIN.md section 4).
+room that exists: 584.63 μG of price room against the quote, conditional (superseded; 247.42 after the batched targets, both against the `pooledBoth` pool; the top on `main` is 225.23 over its 5,765.19 pool; docs/TOP_OF_CHAIN.md section 4).
 
 ### `deep`: an exact common assignment exists (lead's agent, 23 December)
 
@@ -701,7 +701,7 @@ Integration item for `retained` (W2, source audit of W7's branch at `a1187563`):
 branch's `warmRetained` closes at warm = 958.920, and its own copy of the batched targets
 is set to 958.920 to match, while main's batched target is 951.624. So merging the
 retained proof into main needs the warm target raised by 7.296 μG and the batched total
-and reserve re-proved; the 247.42 μG reserve (6,237.84 pool of `pooledBoth`) covers it. The lead's `w7mid` build lane is
+and reserve re-proved; the 247.42 μG reserve covers it for the 6,237.84 pool of `pooledBoth` only: at warm 958.920 the `cap2` of the top on `main` (4,980) fails by 4.73 (checklist 2.1.7, 2.4.2; 24 Dec). The lead's `w7mid` build lane is
 compiling that branch as it stands, so a green lane there does not mean it fits main's
 targets.
 
@@ -731,7 +731,7 @@ added or read as proof size.
 | complete | 376.55 | `CompleteInvoice` | 15.4 | 0.01 | 313 |
 | incomplete | 508.13 | `IncompleteD1CellCheck` (`checkedInvoice`, `src/Uniform2754IncompleteD1CellCheck.lean:52`) | 20.4 | 2.83 | 448 |
 | late | 1,144 (1,142.51 used) | `ChainLateProofDpWeightedFinal` (on the public branch bramcohen/w6-late-assembly, not on main) | 27.9 | 5.45 | 628 |
-| retained | 1,069.33 booked; W7 proves 7.296 more | `ChainWarmProofCompleteWarm` (not on main) | 22.6 | 2.51 | 458 |
+| retained | 1,069.33 booked; the warm proof closes 7.296 above the booked warm, terminal unproved (checklist 2.1.2) | `ChainWarmProofCompleteWarm` (not on main) | 22.6 | 2.51 | 458 |
 | deep | 1,012.982 | `OrderedDeepAccounts` (not on main) | 11.0 | 0.43 | 38 |
 
 Coarsenings tested (25 load ceilings grouped into 13 contiguous bands, cheapest grouping
@@ -746,9 +746,9 @@ against the cap 1,199,570,944, which is exactly `1144·2^20`, a booked round num
 corrected from 709,744,959 and 94,032,139 to 723,609,753 and 384,789,314). On main the
 three pieces are conditional: `weightedDirect` on per-load premises its own comment
 calls "upper-bound targets, not evidence for the recurrence"; the incomplete piece by
-four modules each on its own premise; none discharged on main, and the closing theorems
+one series premise (O5: ingredients committed, glue unwritten on main, written on a public branch; checklist 2.1.1); none discharged on main, and the closing theorems
 have no users. Two generated modules they import (`…DpSharedRows`, `…DpDirectFees`) are
-not in `src/` on main though listed in the lakefile (generated, checked by sha256; the
+not in `src/` on main though listed in the lakefile (generated; `…DpSharedRows` only partly pinned, not its 50 plan modules, and `…DpDirectFees` has no output manifest, checklist 2.1.1 O1, O2; the
 known local-staging arrangement). Whether the late assembly branch discharges the
 premises is what the `lateclose` build lane is for.
 
@@ -757,7 +757,7 @@ piece are supplied (twelve cases closing on named total theorems); the incomplet
 uses the series route, whose suppliers are theorems over generated modules committed in
 `src` (no `sorry`); the projected term is from a generated module. The one premise with
 no supplier in git is the direct census for loads 7 to 28, `Complete.highLoads`, from
-`Uniform2754ChainLateProofSatHighLoads` (on branch bramcohen/w6-late-assembly, not yet on main), which is not on any branch. That module is
+`Uniform2754ChainLateProofSatHighLoads`, which is not in that commit; it is at the branch tip `abba8a4bd` (checked 24 Dec), not on main. That module is
 generated (`generators/sat/full.py` (not found, to be traced), 22 per-load fee modules) and is staged in the lead's
 `lateclose` lane, so the lane resolves it; **the late price is closed only if that lane
 builds it**, and a fresh clone cannot. Lane status (superseded): the 22 Dec isolated build was not sound, 3 modules failed;
@@ -769,13 +769,13 @@ row-price comparisons plus a pooled residual bound on the legacy route. Net size
 difference unknown.
 
 First measurement (lead): the incomplete (D1) grouping would save nothing in bytes. The
-obligations it replaces are `CellCheck` witnesses for loads 4 to 19, and on main only
+obligations it replaces are `CellCheck` witnesses (2,016 cells at loads 4 to 28 per `checkedInvoice`; the 4 to 19 of the grouping unreconciled, checklist 2.1.5), and on main only
 three files mention `CellCheck` or `AnchoredCell` (6 KB in all), with no witness family
 in the staged or excluded trees: those witnesses have not been written. So the grouping
 is a choice about what to prove next (one uniform inequality per band, open, against
 per-cell witnesses, absent), not a size saving.
 
-**Ruling: hold the 248.42 μG (339.35 with B).** (`batchedRoom` proves 247.42; docs/TOP_OF_CHAIN.md section 4.) Nothing is spent until a coarsening
+**Ruling: hold the 248.42 μG (339.35 with B), at the 2,753 point against the `pooledBoth` pool.** (`batchedRoom` proves 247.42; the top on `main` is 225.23 over its 5,765.19 pool; docs/TOP_OF_CHAIN.md section 4.) Nothing is spent until a coarsening
 comes with a measured before-and-after closure. First candidate to measure: the
 incomplete (D1) grouping, the cheapest at 5.76 μG.
 
@@ -799,11 +799,11 @@ fields: `main` (strong keys), `rare` (usable, not strong, with the retry term), 
   giving `E gap ≤ (Q−2)·perAction`.
 - **Final theorems that use those and then `underAverage`**, with `other` discharged by
   `probEvent_le_one`: `fundedOccurrence21` (two versions), `fundedFlexible21`,
-  `fundedInstalled21`, `fundedRun21`, and one in `PhysicalNet21`. Their remaining
+  `fundedInstalled21`, `fundedRun21` (with `fundedAverage` and `fundedDetailed`, seven callers; `PhysicalNet21` holds `physicalNet`, not a caller; checklist 2.4.2). Their remaining
   premises are the pool, early, complete, late, correction, environment, top and forest
   inputs.
 
-So on main the `Comparison` input of the join is already reduced to **a
+So on main the `Comparison` input of the join is discharged (`physicalNet`; checklist 2.4.2, 24 Dec) and `loss` is reduced to **a
 `Fresh.Environment` (or kept variant) for every key, and a record family**: that is
 where the physical content of the paper reduction has to land. Not yet read: the
 definitions of `Fresh.Environment`, `Fresh.Kept.Environment` and `retainedRecords`.
@@ -819,10 +819,10 @@ content. Main already proves most of it: `Fresh.Kept.ready` builds the environme
 `b = 0`, `other = 0` and proves three propositions; `Fresh.Kept.measured` proves two
 more; `Fresh.Kept.supply` builds the record from an `Execution`.
 
-**So the unproved inputs for the `Comparison` side are exactly:**
+**So the unproved inputs behind `loss` (the environment; `Comparison` itself is discharged) are exactly:**
 1. an `Execution` (secret key, oracle, keep, with `valid` and `compare`);
 2. three equations `hs`, `ho`, `hk` tying the record to the secret key, the oracle and
-   the keep;
+   the keep (since 24 Dec required only on the support, `3c5b91943`);
 3. `Slots.Receipts` (defined at `Uniform2754TransportBottomDriverOuterPhysicalReceipts.lean:33`, constructed nowhere; docs/TOP_OF_CHAIN.md).
 
 `Kept.Evidence` (`FinalReceipts21:47`) packages these. No concrete `Slots`, `Execution`
@@ -884,11 +884,11 @@ constructed.
 1. *Top-selection miss:* relax the outer bridge only. `FinalOuter.pay_limit` already
    bounds everything after the fixed losses by `(Q−2)·2^-127`, so the fixed-loss
    allowance can be generalized from `2^-132` to anything up to `2·2^-127 = 64·2^-132`
-   in `horizon`, `mixed_horizon` and `underAverage`. Two distinct `2^-132` losses fit.
+   in `horizon`, `mixed_horizon` and `underAverage`. Two distinct `2^-132` losses fit. (Landed on main at `79a57d612`, checklist 2.2.1.)
    The miss is then proved on its actual law.
 2. *Signer fuel stays `2^25`.* Reverting to `2^26` adds 8.39 B projected cycles and puts
-   signing 1.20 B over the cap, so it is not available. The short `failAt` and `clear`
-   are substituted in four modules (`OuterOnce`, `OuterLift`, `PhysicalCancellation`,
+   signing 1.20 B over the cap, so it is not available. The short `failAt` and `clear` are to be
+   substituted in four modules (not done; checklist 2.2.4) (`OuterOnce`, `OuterLift`, `PhysicalCancellation`,
    `PhysicalExecution`); `FinalRetry.lower` at `2^25` gives the same `≤ 2^-272`; the game
    horizon stays `2^26` with a shared-prefix alignment to prove.
 3. *Lemma 20:* keep `compare` pointwise after `keep`. For the reward, the cleaner route:
@@ -979,9 +979,9 @@ answer, the service run makes no more calls than the model search, and the model
 retry flag equals the retry flag of the table evaluated on the service run. **It has no
 producer on main**: only assumed, as a property of the concrete service.
 
-So the unproved inputs of the security leaf, in final form, are **three**: the
-`Execution` (`valid`, `compare`), the receipts (or the global statement that replaces
-them), and `LocalMatches` for the re-instantiated 2,753 service; plus the six prices.
+So the unproved inputs of the security leaf (amended 24 Dec) are **three**: an
+`Execution` with a keep meaning a real win (trivially inhabited otherwise), the global comparison (decided 24 Dec in place of the receipts),
+and `LocalMatches` for the re-instantiated 2,753 service; plus the six prices and the wrapper premises of checklist 2.4.2 / TOP_OF_CHAIN section 8.
 
 *Refinement to the lemma 20 criterion (W2, `83d5b1264` (private repository, branch bramcohen/w2-reduction)).* `OuterFrames.combined` allows
 any raw row through an unsupported decomposition, which would force extraction on pairs
@@ -1044,7 +1044,7 @@ disappear. `Screened` (the six prices) is still consumed. Amine has written this
 variant as one file on `bramcohen/amine-s1-RunPooled21` (`Uniform2754FinalRunPooled21.lean`, UNTESTED, not on `main`); the lead builds it.
 
 **Interface defect found in `Valid.consistent` on main (W2, source audit of `dd389224` (not found, to be traced);
-unresolved, fix being worked out).** `Resolver:23` demands `oracle W q = W[addr q]` for
+repaired on main 24 Dec at `ed8ba760c`, checklist 2.2.2).** `Resolver:23` demands `oracle W q = W[addr q]` for
 **every** one-block query, and message queries are one-block queries
 (`Alias29ColumnMessage.msg = mkQuery 1`; `Alias29Query:65`). But
 `PhysicalObserved.rebuild` puts the row `u` at the message frames, and
@@ -1056,7 +1056,7 @@ useful. The support restriction does not repair it. Repair direction: localize
 `Consistent` to the menu addresses actually selected, and preserve the exterior through
 `OutsideOK`. This concerns the kept-run interface on main as it stands (so the 2,754
 theorems that take an `Execution` as a hypothesis too: they are sound, but the
-hypothesis may not be satisfiable as written); it is exactly the kind of thing the join
+hypothesis was satisfiable, trivially (`keep := fun _ => False`), but before the 24 Dec patch only by a near-trivial keep); it is exactly the kind of thing the join
 exercise was meant to find before Lean was written against it.
 
 *Minimal repair proposed (W2, source-level; not built when proposed).* `Network.Valid.consistent`
@@ -1066,8 +1066,8 @@ row lemmas and `patch_mask` on `Coupled` transport this inside the coupled table
 only two uses of full consistency are one rewrite in `answered` and one in `on_menu`,
 which take the fixed-query form; `OutsideOK` handles the other fresh reads. The generic
 `Resolver` and `Installed` keep their stronger premise. Scope: a definition change and
-its users on the service path. Since written as a five-module patch, building on a branch, not on main (checklist 2.2.2); until it lands the
-kept-run interface on main is recorded as **instantiable only with a `keep` that rejects essentially every win**, the trivial form of TOP_OF_CHAIN section 3.
+its users on the service path. Since written as a five-module patch, landed on main 24 Dec at `ed8ba760c` (two-proof repair; pins restricted at `3c5b91943`; checklist 2.2.2); before that the
+kept-run interface on main was **instantiable only with a `keep` that rejects essentially every win**, the trivial form of TOP_OF_CHAIN section 3.
 
 *Certificate case written (`Uniform2753Certified.md` (private repository, branch bramcohen/w2-reduction), `8e0ca3076`).* Strengthened
 conclusion, first-read proof and extraction map. Recognition stays relative to the
@@ -1122,10 +1122,10 @@ lemma for the relevant kept prefixes or a routing change.
 `docs/SECURITY_LEAF.md` (copy of W2's `Uniform2753SecurityLeaf.md` (private repository, branch bramcohen/w2-reduction) at `ff59e753a`) is
 now the math-stage record for the reduction; it replaces the separate Kept notes. A
 conditional paper theorem, not a port. Template: main `dd389224` (not found, to be traced) with the consistency
-repair `bramcohen/valid-local`.
+repair, now on main at `ed8ba760c`, pins restricted at `3c5b91943` (checklist 2.2.2).
 
 **Statement.** For the 2,753-byte service, a player of the matching size and
-`3 ≤ Q`, `Q − 2 ≤ 2^127`: if the five groups of premises below hold, then
+`3 ≤ Q`, `Q − 2 ≤ 2^127`: if the six groups of premises below hold (group 6, changed stopped and schedule transport, has no row here; checklist 2.2), then
 `Pr[win] ≤ Q·2^-127`.
 
 | # | premise group | paper lemmas | main open obligations |
@@ -1137,7 +1137,7 @@ repair `bramcohen/valid-local`.
 | 5 | prices: `room`, `Fits room`, `0 ≤ room + gain` | 23-28, 30 | assemble the invoice proofs for one version of the construction (the six prices) |
 
 Proof from the premises uses only theorems on main plus one generalization
-(`mixed_horizon` with a fixed loss `F` in place of `2^-132`). The global route must
+(`mixed_horizon` with a fixed loss `F` in place of `2^-132`; on main at `79a57d612`, checklist 2.2.1). The global route must
 enter before the schedule split; the receipts route spends the whole per-action
 allowance and `δ` is never added to it.
 
@@ -1162,7 +1162,7 @@ since the sums appear as immediates there. `2^26` is the diffuse one.
 addresses are valid and identical in the verify image (`0x80003200` is a register value,
 not an address); `build_dp0_only` is called twice in verify with argument sequences
 identical to sign, so the tables are the same constants; the eight location lemmas
-exist in the form the generic theorems name; a checklist of the eight instantiations is
+exist in the form the generic theorems name, but only in the excluded `Alias29Sections`, not on main (checklist 3.4); a checklist of the eight instantiations is
 in his `LINKS_VERIFY.md` (private repository, branch danieljperry/uniform2754-d1end). One open point: `leaf_pos`'s second argument is loaded from
 offset 104 of a record whose location in the verify image is not traced.
 Closed (Dan, computed): the record is `ro`, at the same address in both images, built
@@ -1188,8 +1188,8 @@ dominated by its other term, `D^26 = 2^-390` with `D = 1/32768`. So the strong b
 `≤ 2^-390 + 2^-273 < 2^-272`. Dan's reading of the code is right: `T` is the modelled
 signer length, distinct only from `q`. **Ruling revised: use `T = 2^25` consistently**
 (about 70 modules, mechanical), provided every `T`-specific inequality checks, in place
-of carrying two values with an alignment lemma. W2 is checking the other dependencies
-that are not monotone in `T`.
+of carrying two values with an alignment lemma. The other dependencies
+that are not monotone in `T` were audited by script: 66 targets pass, not rerun by the lead (checklist 2.2.4); `perRequest25` is on main at `17b9b0cfa`.
 
 ### Hypertree side in closed form: first results (W2, 23 December; in progress)
 
@@ -1208,7 +1208,7 @@ than we had before."
   increment on non-strong keys in place of `3t`, plus 0.016 conditional on the stronger
   joint law from the cap-two stage bounds: **66.47 μG in schedule allowance**. Not yet
   shown to be the same amount of `Fits` headroom; needs `HeaderValid` and the schedule's
-  consumers re-routed. Against the present 248 μG of room (247.42 proved by `batchedRoom`), that is about a quarter more.
+  consumers re-routed. Against the 248 μG of room against the `pooledBoth` pool (247.42 proved by `batchedRoom`), that is about a quarter more; against the estimated +60 to +136 (checklist A3, 24 Dec) it is of the same size.
 - **Filed and reproduced** (`Uniform2753HypertreeLedger.md` (private repository, branch bramcohen/w2-reduction),
   `uniform2753_hypertree_ledger.py` (private repository, branch bramcohen/w2-reduction), `8cc477764`; exact rational replay rerun by the
   lead in a clean directory with its two helper scripts): floor 977,099.2366 μG with
@@ -1340,25 +1340,25 @@ moves a cell. The R1 to R6 labels in this table are the skeleton's own labels fo
 
 | part | approach | estimate of truth | math | Lean |
 |---|---|---|---|---|
-| **Overall route** | our chain bounds the leader's max-form quantity with its own heavy/light discount (`MomentPrice.fee`), not by plain first moment; reuse of their bound limited by the range of Q and by what `Screen` asks (item 0) | size model of 9 Dec: 2,753 first moment, 2,745 centred second moment | second moment: `m₂ ≤ μ² + w_max·μ` argued on paper (W2); mean: tables only | none |
-| **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`archive/Uniform2753Frozen.md`); **count screen adopted 22 Dec (checklist 1.3a): start count at most 2, signer and key selection only, zero wire bits; strict signing budget closes after a child repair; retry bound and signing cycle model still to be repriced with the screen** | integer check passes for the earlier variant; frozen-FTS scripts not rerun | 31 items listed (W2): 28 cite private Lean, 8 are endpoint groups, five with paper routes and three open (checklist 2.3.2), two endpoints neither closed | private `Uniform2753*.lean`, 36 on main, never built by the lead; only a 2,755 `candidate` exists |
-| P1 `three` | first moment, grid of rows | replay agrees, 1,870.231 | written (bramcohen/w2-three), two inputs open | merged on `main` at 211d92210 (`byGrid`, `src/Uniform2754ChainThreeGrid.lean:184`); per-row excess certificate still an input |
+| **Overall route** | our chain bounds the leader's max-form quantity with its own heavy/light discount (`MomentPrice.fee`), not by plain first moment; reuse of their bound limited by the range of Q and by what `Screen` asks (item 0) | size model of 9 Dec: 2,753 first moment, 2,745 centred second moment; second-moment estimate of the excess 250 to 550 μG, not second-checked (checklist 1.6.1) | second moment: `m₂ ≤ μ² + w_max·μ` argued on paper; mean: tables only | conditional top `fundedMessages21` on main at the old point (checklist 2.4.1, 2.4.2) |
+| **Fallback at 2,753** | frozen few-time signature, four changed upper trees (`archive/Uniform2753Frozen.md`); **count screen adopted 22 Dec (checklist 1.3a): start count at most 2, signer and key selection only, zero wire bits; strict signing budget closes after a child repair; retry bound and signing cycle model still to be repriced with the screen** | integer check passes for the earlier variant; byte count reproduced on the current layout 22 Dec (checklist 1.1, 1.3a) | 31 items listed: 28 cite private Lean, 8 are endpoint groups, five with paper routes and three open (checklist 2.3.2), two endpoints neither closed | private `Uniform2753*.lean`, 36 on main, never built by the lead; only a 2,755 `candidate` exists, in excluded modules, not on main |
+| P1 `three` | first moment, grid of rows | replay agrees, 1,870.231 | written (on the three-grid branch, merged at 211d92210); `cap` open as mathematics (checklist 2.1.3) | merged on `main` at 211d92210 (`byGrid`, `src/Uniform2754ChainThreeGrid.lean:184`); conditional: `Menus`, the cap and the 25-row bound open; no bridge to the top's `three` on main (checklist 2.1.3) |
 | P2 `complete` | first moment, 25 rows | none identified | conditional | conditional on main; row 0 written (not on `main`; checklist 2.1.4) |
-| P3 `incomplete` | first moment, cell checks | replay agrees, 508.13 | written | conditional on main; catalogue generated |
-| P4 `late` | first moment, weighted closed form | replay agrees, 1,144.000 | written | stated without hypotheses on the public branch `bramcohen/w6-late-assembly`; unverified, its last isolated build was not sound (checklist 2.1.1) |
-| P5 `retained` | first moment, warm and terminal | replay agrees, 951.624 / 117.579; a branch pins 958.920 | written | branch, compiling |
-| P6 `deep` | ordered accounts | exact common assignment exists on paper (1,011.37 μG; "`deep`: an exact common assignment exists" above); report and tables not yet in a repository (checklist 2.1.6) | conditional; premises must be restated after rebooking | conditional on a branch |
+| P3 `incomplete` | first moment, cell checks | replay agrees, 508.13 | written | conditional on main: `hasPrices` over the uncommitted catalog plus 2,016 `CellCheck` open (checklist 2.1.5) |
+| P4 `late` | first moment, weighted closed form | replay agrees, 1,144.000 | written except O3 (mathematics) | on main `weightedLate` is conditional on O1 to O5 and reaches `other`; the closed form on the public late-assembly branch is unverified, its last isolated build was not sound (checklist 2.1.1) |
+| P5 `retained` | first moment, warm and terminal | replay agrees, 951.624 / 117.579; a branch pins 958.920 | warm written only at 958.920; terminal sum open (checklist 2.1.2) | warm on the public warm-midpoint branch, building; no bridge to the top's `four` on main (direction mismatch, checklist 2.1.2) |
+| P6 `deep` | ordered accounts | exact common assignment exists on paper (1,011.37 μG; "`deep`: an exact common assignment exists" above); report and tables not yet in a repository (checklist 2.1.6); on fresh moments 77 to 144 over the booking (checklist R5) | conditional; premises must be restated after rebooking | conditional on main at 1,361 or more (`repriced`); accounts on the public owner-followups branch (checklist 2.1.6) |
 | R1 `includes` | queries of the images lie in the declared set | none | lemma 1, written | private closure lemmas only |
-| R2 `setup`, `prior` | sampling matches the original | none | `prior` follows from R1 | `factory`, `extPrior` on main |
+| R2 `setup`, `prior` | sampling matches the original | none | `prior` follows from R1 | `factory`, `extPrior` on main (2,755-era `Alias29` declarations); for the current top, `prior` is closed only in `fundedResampled21` (checklist 2.4.2) |
 | R3 `other`, `bound` | outside queries paid by a one-time allowance | arithmetic only (`Stopped.budget`) | none | the arithmetic |
 | R4 `laws` | tail laws on tree positions; redone for 2,753 | none | seven subset laws on paper, unread; citation check done 23 Dec (checklist 2.3.1) | proved only for the 2,754 trees (checklist 2.3.1) |
-| R5 `traces` | replace per-key `Charged` by an averaged fixed-row bound: actual → raw game → chance given the released plant → charge at a row chosen before averaging | none | lemmas 7, 9, 10, 13, 15, 18–26 of the thirty; unreviewed; rests on the plant, descent and compiler, which are paper only | lemmas on Amine's branch, uncompiled |
+| R5 `traces` | replace per-key `Charged` by an averaged fixed-row bound: actual → raw game → chance given the released plant → charge at a row chosen before averaging | none | lemmas 7, 9, 10, 13, 15, 18–26 of the thirty; unreviewed; rests on the plant, descent and compiler, which are paper only | none for the current top; the global comparison is stated nowhere in Lean (checklist 2.4.2); older lemmas on a branch, uncompiled |
 | R6 `rest`, `small` | typed per-query charge: every query type pays `(a, b)` with `a + b ≤ c`; second-order terms into `lossCap` | accounting read: no slack outside `c`; the table's rows are exact rationals | written in private `Alias29Game{Bind,Fixed,Transport}.md` (W2's summary); unreviewed | `Alt131.charges`, `Alt131.guard` only |
-| I1–I6 images | whole-run theorems per image | keygen: priced count 394,883 < 395,263 and the moment inequality `keygen_le` are on main (491,162 is the worst-case cap used for cycles); verify unmeasured | keygen written; sign reduces to one routine (`pack_sig`, `PackOk`) in the private tree; verify: 2 of 30 sections proved, about 377 of 1,843 words | keygen whole-run theorem for the 2,755 image on main; concludes no field |
-| A admission | direct | n/a | n/a | proved for 2,755 in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215`; not built from a fresh clone); not on public main |
+| I1–I6 images | whole-run theorems per image | keygen: priced count 394,883 < 395,263 (2,755 in-Lean model only, arithmetic; checklist 1.5.2) and the moment inequality `keygen_le` are on main (491,162 is the worst-case cap used for cycles); verify unmeasured | keygen written; sign: on main `Links.attempts` open (ring exit, hypertree-sign run, `pack_sig`; checklist 3.7), one routine (`pack_sig`, `PackOk`) via the private tree; verify: 2 of 30 sections proved, about 377 of 1,843 words | 2,755 image only: keygen whole-run theorem, and sign under `Links` (checklist 3.7); concludes no field |
+| A admission | direct | n/a | n/a | reported proved for 2,755 in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215` records only the exclusion; not built from a fresh clone); not on public main |
 
-Counts: 16 parts; approach stated 15, estimate present 7 (P6 added, checklist 2.1.6), math complete 3
-(P3, P4, P5), Lean complete 0 for the 2,753 line (fallback).
+Counts: 16 parts; approach stated 15, estimate present 7 (P6 added, checklist 2.1.6), math complete 1
+(P3; P4 and P5 open, see their rows; 24 Dec), Lean complete 0 for the 2,753 line (fallback).
 
 ## The route Bram proposed, and what was built instead
 
@@ -1370,7 +1370,7 @@ leader's argument. What exists:
   fixed cost, `X` the coverage at the target (`price = max Alt131.c …`).
 - **Not reused:** their bound on that charge. Their top theorem is the max form
   (`ideal_secure_maxform_r97_avg_2899`), which charges only the excess of `X` over `c`
-  and needs a second moment. Ours pays `c` plus the mean of `X` (first moment), and the
+  and needs a second moment. Ours pays `c` plus a discounted mean of `X` (`MomentPrice.fee`, heavy/light; see the correction below), and the
   six prices P1–P6 are that mean, computed row by row from tables.
 - **Missing:** any comparison between our coverage and theirs. No statement on main says
   our `X` is dominated by theirs in any sense. "Better" is established only as a number.
@@ -1457,7 +1457,7 @@ by block, or by domination) instead of tables; (ii) is the excess form
 
 W2's first answer on item 0 (23 December, paper only, interim):
 
-- Fit: yes for the abstract detached game on `Salt = ZMod 2^92`, `T = 2^26`, early-hit
+- Fit: yes for the abstract detached game on `Salt = ZMod 2^92`, `T = 2^26` (the 2,755-era value on main; `2^25` at 2,753, checklist 2.2.4), early-hit
   rate `r ≤ 2^-91`; `Game.mono` and `Game.other` supply `hmono` and `hoth`. Confirms the
   written-out `Y = p·Σ_j wt_j·V_j` with the header inside `V`.
 - **Catch 1, range of Q.** The leader's theorem as actually stated has cap
@@ -1609,13 +1609,13 @@ this list.
 |---|---|---|---|---|---|
 | 1 | R5: `traces` is per key, the written work bounds an average | no argument exists; the security field rests on it | neither a per-key statement nor an averaged `Screen` can be proved | write the argument for (a) or (b) on paper | W2: per-key route false; full paper argument given with a changed `traces` (averaged fixed-row bound); unreviewed |
 | 2 | R6: the secret-address event (player path) | if it is not paid by the per-query charge `c`, it costs about half the whole allowance, against a 22,400 μG pool | the event is not inside the charged "other" event | show the event is charged by the 1/2^128 term already inside `c` (`Alt131.guard`), or restate the game so it is | paper route found (W2, private `Alias29Game*.md`): the event is the `(f, 0)` row of a typed table, every row within `c`; unreviewed, not in Lean |
-| 3 | P6 `deep` | a conditional supplier at 1,798.640 (every literal supplier on main is conditional, none reaches 1,012.982; checklist 2.1.6); needed 1,012.982; the difference, 785.658, is three times the 247.423 reserve (6,237.84 pool of `pooledBoth`) | the ten hypotheses of `deep_of_accounts` do not all hold numerically | evaluate each of the ten numerically from the workbook | audited by W5: two premises fail as booked, three have no bound; one exact common assignment now exists on paper, 1,011.37 μG (checklist 2.1.6) |
-| 4 | the 2,753 scheme itself (fallback line) | everything about the candidate is redone for it | the parameters do not fit, or the upper-tree chain's hypotheses fail | parameter check runs and passes (below); read the `Uniform2753*` chain and add its open hypotheses as leaves | check run; chain not yet read |
-| 5 | I2: keygen compression budget | **downgraded 23 Dec.** Not a failed budget: `Alias29Cycles.fixed` proves deterministic core + priced top search (12,511) = 394,883 < 395,263, and `Alias29Powers.keygen_le` proves the moment inequality `rate 395263 ^ (tree 3 + 12511 + 3) < 2^16`. 491,162 is the worst-case cap, used for the cycle bound | the statement tying the image's compressions to that moment is absent; for 2,753 the changed top, packets and execution must be repriced | write the expectation statement; reprice for 2,753 | numeric side done for 2,755 |
-| 6 | I3, I5: verify cost | verify is the least covered image; allowed 2,258 calls and 550,600 cycles at 2,753 | the real image exceeds either | measure the verify image on the emulator, worst case | not started |
-| 7 | R1, R4: `includes`, `laws` | no evidence of any kind; `laws` moves with the upper trees, so it is redone for 2,753 | a query the images make is outside `D`; a tail law fails | state each; check `laws` numerically | not started |
+| 3 | P6 `deep` | the lowest literal supplier on main is `repriced` at 1,361 (every one is conditional, none reaches 1,012.982; checklist 2.1.6); needed 1,012.982; the difference, 348.018, is above the 247.423 reserve, which is against the 6,237.84 pool of `pooledBoth` only (24 Dec) | the ten hypotheses of `deep_of_accounts` do not all hold numerically | evaluate each of the ten numerically from the workbook | audited: two premises fail as booked, three have no bound; one exact common assignment now exists on paper, 1,011.37 μG (checklist 2.1.6) |
+| 4 | the 2,753 scheme itself (fallback line) | everything about the candidate is redone for it | the parameters do not fit, or the upper-tree chain's hypotheses fail | parameter check runs and passes (below); read the `Uniform2753*` chain and add its open hypotheses as leaves | check run; upper chain read on paper as 31 items ("thirty-one numbered items" below) |
+| 5 | I2: keygen compression budget | **downgraded 23 Dec.** Not a failed budget: `Alias29Cycles.fixed` states, as arithmetic only with no machine premise (checklist 3.3), deterministic core + priced top search (12,511) = 394,883 < 395,263, and `Alias29Powers.keygen_le` proves the moment inequality `rate 395263 ^ (tree 3 + 12511 + 3) < 2^16`. 491,162 is the worst-case cap, used for the cycle bound | the statement tying the image's compressions to that moment is absent; for 2,753 the changed top, packets and execution must be repriced | write the expectation statement; reprice for 2,753 | numeric side done for 2,755 (arithmetic only) |
+| 6 | I3, I5: verify cost | verify is the least covered image; allowed 2,258 calls and 550,600 cycles at 2,753 (2,257 and 550,400 at 2,752; checklist 3.5, 3.6) | the real image exceeds either | measure the verify image on the emulator, worst case | not started |
+| 7 | R1, R4: `includes`, `laws` | `includes`: no evidence; `laws`: seven subset laws on paper, unread (checklist 2.3.1, R4); `laws` moves with the upper trees, so it is redone for 2,753 | a query the images make is outside `D`; a tail law fails | state each; check `laws` numerically | `laws` on paper, unread; `includes` not started |
 | 8 | P2 `complete` | no numeric evidence identified | a row exceeds its cap | find or write the replay for the 25 rows | not started |
-| 9 | P1, P3, P4, P5 | replays exist and agree with the targets | | none needed before Lean | low risk |
+| 9 | P1, P3, P4, P5 | replays exist and agree with the targets | | none needed before Lean for the replays; P4 (O3) and P1 (cap) need mathematics (checklist 2.4.2) | low risk except P5 (checklist R7) |
 
 Item 2, accounting (read 23 December from `origin/main` `dd38922` (not found, to be traced), statements only, nothing
 compiled). With U = 2^-127 and q ≥ 100, the per-query allowance is spent as:
@@ -1884,30 +1884,30 @@ the earlier changed-block variant; the frozen-FTS pilot's own scripts
 ## Two things the skeleton does not yet say
 
 1. **It is about the wrong candidate.** The target is now 2,752 bytes (since 23 December); this document describes the 2,753 line, now the fallback. The only `Submission` in
-   Lean is `Alias29.Images.candidate` with `signature := 2755`. The 2,753 design
+   Lean is `Alias29.Images.candidate` with `signature := 2755`, in the excluded module `Alias29Images`, not on main. The 2,753 design
    (`archive/Uniform2753Frozen.md`) keeps the few-time signature and changes the four upper trees.
    No images, parameters or admission proof exist for it in Lean.
 2. **The upper trees are not a separate branch of the proof.** Whatever the hypertree needs
    is inside the reduction (leaf R below), which is unbuilt.
 
 So the skeleton below is the right shape with the wrong constant. Re-pointing it means a
-2,753 `candidate` and re-proving every leaf that mentions it: A, I1 to I5, and R. The six
-price leaves P1 to P6 are about the few-time signature, which the 2,753 design keeps.
+2,753 `candidate` and re-proving every leaf that mentions it: A, I1 to I6, and R. The six
+price leaves P1 to P6 are about the few-time signature, which the 2,753 design keeps; their booked figures move with the scan point (checklist, "What a second scan point touches", 24 Dec).
 
 ## Level 1: the hypotheses of `certificate_of_leaves`
 
 | leaf | statement | kind | depends on the candidate |
 |---|---|---|---|
-| A | `candidate.Admission` | proved (not a hypothesis) in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215`; not built from a fresh clone); not on public main | yes |
+| A | `candidate.Admission` | reported proved (not a hypothesis), 2,755 only, in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215` records only the exclusion; not built from a fresh clone); not on public main; nothing for 2,753 or 2,752 | yes |
 | I1 | `candidate.Completeness` | images | yes |
 | I2 | `candidate.CompressionBudgets` | images | yes |
 | I3 | `candidate.VerificationCycles C` | images | yes |
 | I4 | `C ≤ signature * 200` | arithmetic | yes |
 | I5 | `candidate.VerificationCompressionLimit` | images | yes |
 | I6 | `candidate.Termination` | images | yes |
-| P1 to P5 | `Inputs batchedTargets` | few-time signature prices | no |
-| P6 | `largeBill (during deepRate) ≤ batchedDeep / 10^6` | few-time signature prices | no |
-| R | a `Screen (machinePrograms candidate) player Q` for all players, `3 ≤ Q ≤ 2^127` | reduction, upper trees included | yes |
+| P1 to P5 | `Inputs batchedTargets` | few-time signature prices | no (booked figures move with the scan point) |
+| P6 | `largeBill (during deepRate) ≤ batchedDeep / 10^6` | few-time signature prices | no (booked figures move with the scan point) |
+| R | a `Screen (machinePrograms candidate) player Q` for all players, `3 ≤ Q ≤ 2^127` (the 2,755-era form, as in `src/Uniform2754Skeleton.lean`; the current top is `fundedMessages21`, checklist 2.4.2) | reduction, upper trees included | yes |
 
 ## Level 2: what each leaf breaks into
 
@@ -1923,7 +1923,7 @@ that is a gap in this table, not a claim that none exists.
 | P2 `complete` | 376.549 | `complete`, main | `Paid i` for each of 25 rows | not identified |
 | P3 `incomplete` | 508.130 | `checkedInvoice`, main | `hasPrices`; a `CellCheck` per active cell | D1 generator `tools/d1_tariffs.py` |
 | P4 `late` | 1,144.000 | `weightedLateClosed`, public branch `bramcohen/w6-late-assembly` | stated without hypotheses on that public branch; unverified, its last isolated build was not sound (checklist 2.1.1) | 66 direct prices replayed independently |
-| P5 `retained` | 1,069.326 | `batchedRetained`, `bramcohen/w7-warm-midpoint` | `Current`, `Due guide E`, terminal ≤ 117.578906; proves warm 958.920, not 951.624 | warm generators under `generators/warm/` (not found, to be traced) |
+| P5 `retained` | 1,069.326 | `batchedRetained`, the public warm-midpoint branch | `Current`, terminal ≤ 117.578906 (`Due guide E` is closed on main by `Radius.tenDue` / `prunedDue`, deck identity unchecked; checklist 2.1.2); proves warm 958.920, not 951.624 | warm generators under `generators/warm/` (not found, to be traced) |
 | P6 `deep` | 1,012.982 | `deep_of_accounts`, `bramcohen/w5-owner-followups` | ten, per `archive/ROADMAP.md` 2a (count differs from line 1651; not reconciled) | not identified; every literal supplier on main is conditional (1,361 to 1,968.1; none reaches 1,012.982; checklist 2.1.6) |
 
 The budget arithmetic over these targets is proved (`batchedRoom`): 247.423 μG unallocated, against the 6,237.84 pool of `pooledBoth`; against the 5,765.19 pool of `fundedRun21` the same targets are 225.23 μG over (docs/TOP_OF_CHAIN.md, section 4).
@@ -2195,7 +2195,7 @@ rational law are needed beyond averaging a uniform inequality. Type note: the fr
 `dd3892245` (not found, to be traced); read, not rebuilt).**
 
 - `Small.Panel.allPages` (`Uniform2754SmallPanelComplete.lean:51`) proves `Checks store`
-  outright, and `allPagesFit` (`:53`) gives `∃ room, Fits room ∧ 0 ≤ room + gain` from
+  outright over excluded tables (the store route pulls in 290 excluded modules, 114.67 MiB; no fresh-clone build; checklist 4.4), and `allPagesFit` (`:53`) gives `∃ room, Fits room ∧ 0 ≤ room + gain` from
   only `ClosedHigh.Screened lo hi`, `hi ≤ 2732.58277` and `lo + hi ≤ 6237.8397285`. So
   the price side of the join has one open input: `Screened` at those caps.
 - `Final2754.underAverage` (`Uniform2754FinalAveraged.lean:44`): given `Fits`, the gain
@@ -2214,7 +2214,7 @@ rational law are needed beyond averaging a uniform inequality. Type note: the fr
 reduces to supplying four things to `underAverage`:** `Screened` at the caps (prices),
 `Laws` (the upper-tree failure laws), `Comparison` with `amount(U) = Pr(W ∩ H | U)`
 (the physical observation equality: the paper reduction), and the two outer bounds
-(`loss`, `top`). (Re-audited 24 Dec: `Comparison` and `loss` are discharged on main at the old point and `top` is reduced to `okRun` and `ideal`; checklist 2.4.2.) This replaces the six-input statement above as the target.
+(`loss`, `top`). (Re-audited 24 Dec: `Comparison` and `loss` are discharged on main at the old point and `top` is reduced to `okRun` and `ideal`; `Laws` and `ideal` are closed in `fundedResampled21`; checklist 2.4.2.) This replaces the six-input statement above as the target.
 
 W2's ruling on the Lean skeleton: rebase its security leaf onto `underAverage` (namespace
 `External.Strong2754`), keeping `batchedFit` and the certificate shell and passing the
@@ -2227,18 +2227,18 @@ directly.
 
 **The join, final form (W2, `Uniform2753ReductionJoin.md` (private repository, branch bramcohen/w2-reduction) at `ed23a3b8e`, with
 `Uniform2753FinalMap.md` (private repository, branch bramcohen/w2-reduction) and `Uniform2753PriceBridge.md` (private repository, branch bramcohen/w2-reduction)).** Target:
-`External.Strong2754.underAverage`, unchanged. Per adversary and `3 ≤ Q < 2^127`:
+`External.Strong2754.underAverage`, unchanged. Per adversary and `3 ≤ Q` and `Q − 2 ≤ 2^127`:
 
 | # | input | how | still to supply |
 |---|---|---|---|
 | 1 | `Screened` at the caps | `allPagesFit`; no separate ledger witness | the six prices simultaneously; that the block, digest and rate laws are the unchanged 2,754 ones |
-| 2 | `Laws` | keys sample the unconditional release `U` (with `H` and masks `F`), `fail U = F`; R1–8, U1–19 | domain closure, owners, lists, trial replay, prior and support agreement, physical failure identification |
+| 2 | `Laws` | keys sample the unconditional release `U` (with `H` and masks `F`), `fail U = F`; R1–8, U1–19 | domain closure, owners, lists, trial replay, prior and support agreement, physical failure identification (at the old point closed in `fundedResampled21`, `trees := fixedForest`; checklist 2.4.2) |
 | 3 | `Comparison` | `amount(u) = Pr(W ∩ H \| U = u)`, `n = 0`; chance ≤ conditional mean of `quote` for every permitted row; R20–24, R26 | legal compiler, typed sample and decoder agreement, terminal replay, grouped induction (at the old point discharged on main by `physicalNet`; checklist 2.4.2) |
 | 4 | loss and top | `gap = E[D \| u]` with `E D ≤ q·ε`; `Pr(¬H) ≤ 2^-132` | release control (U29–33), signer dependence, first discrepancy, byte binding, verifier descent (at the old point `loss` discharged by `mean_gap_le`, `top` reduced to `okRun` and `ideal`; checklist 2.4.2) |
 
 The twelve `Final*` modules on main all conclude `actual ≤ Q·2^-127`; ten are consumers
-of the two definitions. `Run21.fundedRun21` goes furthest, to the actual `candidateRun`
-experiment, but it needs execution receipts, `LocalMatches` and an ideal-to-observed mean,
+of the two definitions. The highest is `fundedMessages21` (checklist 2.4.2); `Run21.fundedRun21` reaches the actual `candidateRun`
+experiment, needing execution receipts, `LocalMatches` and an ideal-to-observed mean (closed above it in `fundedResampled21` by `refreshedMean`),
 and uses a different pool cap (5,765.18678). None proves the physical hypotheses for a
 new layout. So: `underAverage` directly.
 
@@ -2273,7 +2273,7 @@ modules:
 
 Everything else in the statement (`Comparison`, the costs, `quote`, `Input`, `Fits`, the
 gain, `perAction`, `biasFactor`, the `2^-132` term) is lower-block or budget. Candidate
-supplier of `Laws` for actual keys: `forestBound` (`Uniform2754FinalForest.lean:32`), not
+supplier of `Laws` for actual keys: `Keys.laws` (`src/Alias29ColumnKeyLaws.lean:40`), closed in `fundedResampled21` with `trees := fixedForest` (checklist 2.4.2); how `forestBound` (`Uniform2754FinalForest.lean:32`) relates is not
 read. One point Amine could not settle: whether `Site`, `width` and the 44 slots inside
 `Event.regular` are lower-block quantities (the names suggest so).
 
@@ -2342,7 +2342,7 @@ for "the signing top and the three intervening hypertrees"), `Uniform2754Images*
 `Transport*` (69 files, image soundness and charges). `factory` builds the `setup` field
 but `Screen` does not import it.
 
-So there is no hypertree leaf to state yet. A skeleton in the intended shape needs R split
+So there was no hypertree leaf to state on 23 Dec; checklist 2.3 now carries it (24 Dec). A skeleton in the intended shape needs R split
 into: (R-top) the statements about HT0 to HT3 that produce `setup`, `includes`, `laws` and
 `bound`, and (R-fts) the comparison `traces` with its loss terms.
 
@@ -2354,7 +2354,7 @@ by the lead at `Alias29SrVerified.lean:25`). Statements were read, not proof bod
 
 | image | whole-run theorem on main | gives | open |
 |---|---|---|---|
-| keygen | `keygenPhysical`, no hypotheses | output = ideal key; compressions ≤ 491,162; cycles ≤ `Cycles.keygen` < 2^36 | nothing for termination beyond a short corollary |
+| keygen | `keygenPhysical`, no hypotheses (2,755 only; closure includes excluded modules, no fresh-clone build; checklist 3.7) | output = ideal key; compressions ≤ 491,162; cycles ≤ `Cycles.keygen` < 2^36 | nothing for termination beyond a short corollary |
 | sign | `SignPhysical.run` (`Alias29SignPhysical.lean:29`) | output = ideal program; compressions = ideal's; cycles < `CYCLE_LIMIT` | hypothesis `Links` for the initial sign state. Corrected 23 December (Dan): `Shared.links` (`Alias29TreeCommon.lean:69`, main) concludes it, given `Shared` (from `sharedPhysical`), `attempts` and `guard` |
 | verify | none | three section theorems only (520 cycles, 119 steps, 283 steps / 397 cycles) | the whole run |
 
@@ -2363,15 +2363,15 @@ Per field:
 | leaf | keygen | sign | verify |
 |---|---|---|---|
 | I6 termination | proved in substance (2,755 image only) | conditional on `Links` | absent |
-| I3, I5 verification cycles and compressions | n/a | n/a | absent; no `C` chosen; gates are `C ≤ 551,000` and compressions ≤ 2,259 |
-| I2 compression budgets | deterministic bound 491,162 is above `BUDGET_KEYGEN` 395,263, so a moment statement is needed; none exists | numeric certificate exists (`moment_lt`), expectation statement absent | n/a |
-| I1 completeness | keygen success proved | matches ideal under `Links` | no statement that verify accepts what sign outputs |
+| I3, I5 verification cycles and compressions | n/a | n/a | absent; no `C` chosen; gates at 2,753: `C ≤ 550,600` and ≤ 2,258 blocks (2,752: 550,400 / 2,257; 2,755: 551,000 / 2,259; checklist 3.5, 3.6) |
+| I2 compression budgets | (2,755) deterministic bound 491,162 is above `BUDGET_KEYGEN` 395,263, so a moment statement is needed; none exists | (2,755) numeric certificate exists (`moment_lt`), expectation statement absent | n/a |
+| I1 completeness | keygen success proved (2,755) | matches ideal under `Links` | no statement that verify accepts what sign outputs |
 
 **Sign and verify, field by field (Dan, `seam/LINKS_VERIFY.md` (private repository, branch danieljperry/uniform2754-d1end), `60acf4ed9`; statements
 only; the lead verified `Shared.links` on main and nothing else).**
 
 Sign. `Links` has three fields: `tree`, `attempts`, `guard`.
-- `tree`: `sharedPhysical` (main, no hypotheses) through `Shared.links`.
+- `tree`: `sharedPhysical` (main, no hypotheses; 2,755 only; its closure includes excluded modules, no fresh-clone build; checklist 3.7) through `Shared.links`.
 - `attempts`: generically from `Contracts.implements` (main), from a record ending in `PackOk`.
 - In the private tree, not on main and never built by the lead: `Alias29HtsLink.connection`
   concludes the full `Links` from `SparseHtSignSpec` and `PackProof`; `HtsFull.sign_run`
@@ -2383,16 +2383,16 @@ Sign. `Links` has three fields: `tree`, `attempts`, `guard`.
 
 Verify. 1,843 words, 30 labelled sections.
 - 2 with a full step theorem (`check_hmsg`, `decode_hmsg_fields`), 1 partial, 1 located only, 26 with nothing.
-- Of the 26, 8 share a label with routines proved for the sign image, but those theorems
-  are stated for the sign image, not generic over the image.
+- Of the 26, 8 share a label with routines proved for the sign image; those theorems
+  are stated over an arbitrary image (`CodeAt`), so reuse needs only instantiation and the location lemmas (checklist 3.4, 24 Dec).
 - By address about 377 of 1,843 words are proved; the core from `unpack_sig` to
   `fold_buf`, about 750 words, has no theorem.
 
-So for the images: sign is one routine short, in modules that must first be found and
-built; verify is the large gap, and it carries three of the five image fields.
+So for the images: on main, sign's `Links.attempts` is open (ring exit, hypertree-sign run, `pack_sig`; checklist 3.7); via the private modules it is one routine short, in modules that must first be found and
+built; verify is the large gap, and it carries three of the seven non-security fields.
 
 Coverage by image, files with step theorems: keygen 8, sign 46, verify 3. The verify image
-is the least covered and carries three of the five fields.
+is the least covered and carries three of the seven non-security fields.
 
 ## What "reasonable confidence up front" needs, in order
 
