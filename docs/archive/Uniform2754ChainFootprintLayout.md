@@ -1,6 +1,6 @@
 # Packed End.Layout streams
 
-[The emitter](../generators/recovered/primaryStates/ed36/Uniform2754ChainFootprintLayout.py) generates six replacement
+[The emitter](../../generators/recovered/primaryStates/ed36/Uniform2754ChainFootprintLayout.py) generates six replacement
 modules under the original `Uniform2754ChainCompactRows0` through `Rows5`
 names and one shared elaborator.
 Each branch retains its original key, descriptor and `End.expand` depth.

@@ -4,7 +4,7 @@ Uniform2754HighLoadCarrierPolicy.lean turns the frozen `4fracoldskip` rule (Unif
 
 ## The rule
 
-- **Penalty, as in the archived run.** The run wrote every slot at p = 3, 8 and 15. [pack_transfer.cpp](../generators/pack_transfer.cpp) (the `group` loop) then used one of them per suffix-certificate head count h; Alias29FourWindow.md states the same rule.
+- **Penalty, as in the archived run.** The run wrote every slot at p = 3, 8 and 15. [pack_transfer.cpp](../../generators/pack_transfer.cpp) (the `group` loop) then used one of them per suffix-certificate head count h; Alias29FourWindow.md states the same rule.
   - p = 3 for h ≤ 5
   - p = 8 for 6 ≤ h ≤ 12
   - p = 15 for h ≥ 13

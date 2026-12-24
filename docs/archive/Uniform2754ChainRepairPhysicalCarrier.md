@@ -6,7 +6,7 @@ The two comparisons below concern complete first covers in the **plain grant**. 
 
 Take t at a first deeper failure, s the next multiple of four including t, m a complete cover size from 3 through 10 and j the generation of its near endpoint. Then j≤m−2. The branch grants the remainder of the current word and does not select a second witness there. The boundary between t and t+1 has no outstanding pair. Later ordinary blocks use exact direct deficiency masks and the outer-half quota witnesses of the common rolling calculation. The choices and upper point prices are independent of the absolute target directions after t. The transfer can depend on relative runs, active counts, windows, masks and earlier rank requirements. Those choices are retained.
 
-This includes the ordered part at 4≤t≤26 of [the common large-load calculation](Uniform2754ChainRepairPhysicalBulkTable.md), and the identical grant at q=4…28, m≥4 used by Uniform2754ChainResidualTier.py. It also includes [the later grant](Uniform2754ChainRepairPhysicalEndReview.md) at 27–32, t=33 through size eight and t=34–36 through size six. In these ranges t+j<44. The arguments here do not transfer to a signed partial-word correction, to an arbitrary charge that depends on the first target direction, to an incoming pair using that direction, or to the optional 37–44 guard extension. Those charges are unchanged. Projected cells retain their own prices.
+This includes the ordered part at 4≤t≤26 of [the common large-load calculation](../Uniform2754ChainRepairPhysicalBulkTable.md), and the identical grant at q=4…28, m≥4 used by Uniform2754ChainResidualTier.py. It also includes [the later grant](Uniform2754ChainRepairPhysicalEndReview.md) at 27–32, t=33 through size eight and t=34–36 through size six. In these ranges t+j<44. The arguments here do not transfer to a signed partial-word correction, to an arbitrary charge that depends on the first target direction, to an incoming pair using that direction, or to the optional 37–44 guard extension. Those charges are unchanged. Projected cells retain their own prices.
 
 ## The first direction
 
@@ -69,7 +69,7 @@ Each row uses the same exact-maximum projected alternative and selects the cheap
 | First direction averaged | 548,760,972 | 10,856,878 | 293.664536 |
 | Stopped carrier | 513,889,167 | 9,449,444 | 328.263114 |
 
-First early · First late · [Stopped early](../data/Uniform2754ChainRepairPhysicalCarrierStop.csv) · [Stopped late](../data/Uniform2754ChainRepairPhysicalCarrierStopEnd.csv)
+First early · First late · [Stopped early](../../data/Uniform2754ChainRepairPhysicalCarrierStop.csv) · [Stopped late](../../data/Uniform2754ChainRepairPhysicalCarrierStopEnd.csv)
 
 The existing full-charge mode regenerated both baseline CSVs byte for byte. These are floating forecasts under the common model. Use C, P, T and X from [the late replay](Uniform2754ChainRepairPhysicalEndReview.md), and a fresh output directory.
 

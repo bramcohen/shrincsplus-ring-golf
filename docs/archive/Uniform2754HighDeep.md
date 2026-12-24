@@ -1,6 +1,6 @@
 # D1 · High deep charge, scoping
 
-**Target.** Discharge `rest : largeBill (during deepRate) ≤ d/10^6` in [residualLedger](../src/Alias29Settled.lean) with d = 1038. [Margin](../src/Uniform2754Margin.lean) already checks scale·1038 ≤ 1136 with scale = 4379/4002. No Lean module proves this hypothesis at any d. [JoinedPrices.ledger](../src/Alias29JoinedPrices.lean) still takes the 1531 bound, about 1530.20 μG, as the hypothesis `large`. The quantity `deepRate` is an exact average of the `deepAt` indicators over buckets and tickets, so it cannot be closed by evaluation. Each pass needs its transfer argument in Lean and an interval certificate in place of its floating-point replay.
+**Target.** Discharge `rest : largeBill (during deepRate) ≤ d/10^6` in [residualLedger](../../src/Alias29Settled.lean) with d = 1038. [Margin](../../src/Uniform2754Margin.lean) already checks scale·1038 ≤ 1136 with scale = 4379/4002. No Lean module proves this hypothesis at any d. [JoinedPrices.ledger](../../src/Alias29JoinedPrices.lean) still takes the 1531 bound, about 1530.20 μG, as the hypothesis `large`. The quantity `deepRate` is an exact average of the `deepAt` indicators over buckets and tickets, so it cannot be closed by evaluation. Each pass needs its transfer argument in Lean and an interval certificate in place of its floating-point replay.
 
 ## Value of each pass
 

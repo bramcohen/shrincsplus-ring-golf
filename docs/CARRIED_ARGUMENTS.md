@@ -1,6 +1,6 @@
 # Arguments to carry forward
 
-23 December. The project retargeted from 2,756 to 2,755 to 2,754 and now to 2,753. Each
+23 December. The project retargeted from 2,756 to 2,755 to 2,754 to 2,753, and later that day to 2,752. Each
 time the Lean was carried and the written arguments were left in the private tree. This
 is the map of what is there, by part of [the skeleton](SKELETON.md).
 

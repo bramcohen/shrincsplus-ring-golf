@@ -93,8 +93,10 @@ the largest shared block is 2,133 modules under five items. **6,925 modules (42 
 66 MiB) are in no closure**, including 203 of the 208 generated ones. His reading: mostly
 not dead, but unattached because the roots are absent from main: the `three`, `deep` and
 `retained` roots are on branches only, and the `late` root is cut off at its first import
-(`Uniform2754ChainLateProofDpSharedRows` (not found, to be traced) is in neither tree; main has only its
-checksum). `incomplete` likewise imports a catalog module that is in neither tree. Next:
+(`Uniform2754ChainLateProofDpSharedRows` is a generated module, not committed in either tree: generator
+generators/Uniform2754ChainLateProofDpSharedRows.py, manifest data/Uniform2754ChainLateProofDpSharedRows.sha256:25,
+recipe data/README.md:7-32 with its external input `SharedPrices.txt` hashed at data/README.md:87; it is imported by
+src/Uniform2754ChainLateProofDpWeightedClose.lean:1). `incomplete` likewise imports a catalog module that is in neither tree. Next:
 the same map with the branch roots included.
 
 **Second pass, branch roots overlaid (Dan, `checklist_map2.py` (private repository, branch danieljperry/uniform2754-d1end)).** Roots found on one
@@ -139,7 +141,7 @@ point is on a private branch (details in the private repository).
 
 ## Risk first: the items that could still fail
 
-Derisking comes before everything else. These are the items where it is **not yet known
+This table lists the risks of the 2,753 fallback line; derisking of the 2,752 candidate is tracked in the private repository. Derisking comes before everything else. These are the items where it is **not yet known
 that the thing works**; every other open box is labour (writing, porting, building,
 shrinking) on something whose argument is already in hand. Work these in order; nothing
 below the line is assigned ahead of them. An item leaves this list when its math is
@@ -184,7 +186,7 @@ Not risks, by the truth estimate (figures at the 2,753 point): the security leve
 - [ ] 1.4 Narrowed accepted index range: choose the cutoff `u` (last, after the signing model prices the skip rule)
 - [ ] 1.5 Resource estimates
   - [ ] 1.5.1 Signing: static cycle model inside the cap (7.2 B cycles spare) at signer search `2^25` Evidence not found on 23 December; unchecked pending a citation.
-  - [ ] 1.5.2 Keygen: static model inside the cap Evidence not found on 23 December; unchecked pending a citation.
+  - [ ] 1.5.2 Keygen: static model inside the cap Evidence not found for the 2,753 line on 23 December; unchecked pending a citation. The 2,754 version: src/Alias29Cycles.lean:75 (in `fixed`, 394883 < 395263) and src/Alias29Powers.lean:79 (`keygen_le`).
   - [ ] 1.5.3 Verify: call count is exactly at the limit; cycles never measured, only modelled
 - [ ] 1.6 Estimate of true security (the design is to be judged on truth, not on proof ceilings)
   - [ ] 1.6.1 Few-time signature: true coverage at the binding window against the ~22,500 μG the proofs budget
@@ -236,7 +238,7 @@ Not risks, by the truth estimate (figures at the 2,753 point): the security leve
       - [~] the 7-date release fact: passes as an integer statement; its translation to the Lean event is paper only
       - [~] cover owners do not return: passes as an integer statement (existing check script ran clean); translation to the Lean event is paper only
       - [~] whether the cut-36 lane already admits joins from date 36: no (`Need` allows only covered or one-step supply; no join), so this route is not free and is dropped Evidence: src/Uniform2754ChainCompactWindowMass.lean:17 (`Need`); not yet shown: the no-join reading itself, written down.
-    - [ ] `CensusMass`: census ≤ mass per profile at loads 29 to 77 (structure `Link.MassBound` on main; exact-fold supplier has one unproved step, the looser supplier is 10 to 12 times loose)
+    - [ ] `CensusMass`: census ≤ mass per profile at loads 29 to 77 (`def Link.MassBound` on main, src/Uniform2754HighEndpointMomentRow.lean:35; exact-fold supplier has one unproved step, the looser supplier is 10 to 12 times loose)
     - [ ] fresh moment rows at dates 34 to 44
     - [ ] `deep_of_accounts` brought to main (now on the `bramcohen/w5-owner-followups` branch)
   - [ ] accounts proof on `main`
@@ -250,7 +252,7 @@ Not risks, by the truth estimate (figures at the 2,753 point): the security leve
 
 - [ ] 2.2.1 Leaf theorem taking the pooled price pair
   - [~] three variants written (Amine's long-lived branch `bramcohen/amine`; first full build of the merge at `2bef41aff` (on branch bramcohen/amine, not on main), 23 Dec: 11,372 modules build, 19 fail directly (16 new files on the branch, mostly one stale interface in the `LightScreen*` family; 3 files already on `main`), 1,163 skipped behind them. Not merged; fixes with Amine)
-  - [x] outer bound generalized to a fixed loss of up to `2·2^-127` (`Uniform2754FinalFixedLoss`, Amine; on `main` at `79a57d612`, 23 Dec; sound build, 3,356 modules, 0 failures). To do (lead): the docstrings of all three theorems (`horizon_fixed`, `mixed_horizon_fixed`, `underAverage_fixed`, src/Uniform2754FinalFixedLoss.lean:17, :28, :82) still say UNTESTED and need updating
+  - [x] outer bound generalized to a fixed loss of up to `2·2^-127` (`Uniform2754FinalFixedLoss`, Amine; on `main` at `79a57d612`, 23 Dec; sound build, 3,356 modules, 0 failures). To do (lead): the docstrings of all three theorems (`horizon_fixed`, `mixed_horizon_fixed`, `underAverage_fixed`, src/Uniform2754FinalFixedLoss.lean:17, :28, :82) still say UNTESTED and need updating; the same cleanup applies to the UNTESTED docstrings in `RetryBudget25`, `ShortChance`, `Uniform2754CallsUpperDecode`, `Uniform2754HighEndpointCensusDp`, `Alias29PkParentApart`, `Alias29TreeLowLimbs` and `Alias29ColumnSaltLow`, which back checked items
 - [ ] 2.2.2 Interface repair: consistency required only on selected, seen queries
   - [~] patch written, five modules (`bramcohen/valid-local`; building, 13,710 modules in scope)
   - [ ] lands on `main`
@@ -375,7 +377,7 @@ Not risks, by the truth estimate (figures at the 2,753 point): the security leve
     - [ ] A2, narrower or not located in Lean: `MatchSlots.loss` is a field of a hypothesis structure, not a theorem; `OpenOn` is a definition still to be shown; `Stopped.signal`, `Slots.direct`, `Slots.ordered` and the 17q atom envelope were not located on either tree
     - [ ] A2, thirteen claims with nothing behind them (for the math owner), chiefly: the main inequality L ≤ D + H + J + I + E and its first-difference proof; exterior agreement by source cases (the supplier of `OutsideOK`); the seven means at 2^-256; `request_eq` by a new induction; the fee pairs; the reserve induction
   - [~] A3 one price certificate under the assembled hypotheses (on paper, unread; room 240.13 μG with deep at its archived figure)
-    - [x] census below mass as mathematics: proved on `main` for every load and profile with the exact fold as the mass (read, not rebuilt); a five-line wiring theorem is absent Evidence: src/Uniform2754LatePrefixBound.lean:33 (`census_le_prefix_general`).
+    - [x] census below mass as mathematics: proved on `main` for every load and profile at dates 12 ≤ j < 44, with the grouped-fold `prefixMass` as the mass (read, not rebuilt); a five-line wiring theorem is absent Evidence: src/Uniform2754LatePrefixBound.lean:33 (`census_le_prefix_general`).
     - [x] marked dual measured on the 7 test rows and the top 150 (local Opus agent, `lead-build/deepterms/marked/` (not in any repository; local to the lead's build machine)): 3.00 times the fold at K = 5, 2.46 at K = 8; no upper-bound violations; certificate 0.2 to 0.7 MB. Not tight enough in the pessimistic accounting Evidence: private repository, bramcohen/lead-handoff:lead-handoff/marked/REPORT.md:12.
     - [x] which accounting is true (local Fable agent, 23 Dec): neither as stated. `shortFine` uses exactly the 558 projected-price rows (97.1% on the top 50); `other` uses 224 rows at dates 33 to 39 with no existing run; `short` is negligible. In Lean nothing yet connects the three terms to the census bound Evidence: private repository, bramcohen/lead-handoff:lead-handoff/CENSUS_MASS.md:309, :339-341 and :351.
     - [x] splice measured: fails the 1.5 threshold (2.07 to 3.27 at the reset; 1.62 to 2.19 four dates later) Evidence: private repository, bramcohen/lead-handoff:lead-handoff/marked/REPORT.md:247-249 and :289.
@@ -407,7 +409,7 @@ Not risks, by the truth estimate (figures at the 2,753 point): the security leve
     - [ ] `other`: numerical certificates for the 224 shape rows (fit running, local Opus agent) and for the guard sums (worked by the math worker; details in the private repository)
     - [~] guard on paper for arbitrary load (worked by the math worker; details in the private repository)
     - [ ] NAMED INPUT, not proved: the receipts themselves. None is constructed on any tree, including for loads up to 28 (`Receipt.valid` and `settle` take them as hypotheses). The profile-maximum replacement is out (10 to 10^5 times too loose on pilots). Evaluating Lean's own root at load 29 is blocked: the definitions are noncomputable or specification-level sums (a single entry at n = 3 runs past 10 minutes); the low-load files use kernel-checked memo tables instead. Needs either the memo engine run at n = 29, compiled versions of the kernel functions, or a more compact recurrence (worked by the math worker; details in the private repository)
-    - [x] soundness flag resolved from source (local Fable agent, `CENSUS_MASS.md` (private repository, branch bramcohen/lead-handoff) section 10; read, nothing run): Lean has two folds. The grouped fold (`Uniform2754LatePrefixFold`, public) is what `census_le_prefix_general` bounds and what the splice and LP figures are certified against. The exact-stale fold (`Uniform2754LateExactPrefixFold`, recovered sources, not on public `main`) is the one the Lean Dual is proved against; the marked dual used its rule
+    - [x] soundness flag resolved from source (local Fable agent, `CENSUS_MASS.md` (private repository, branch bramcohen/lead-handoff) section 10; read, nothing run): Lean has two folds. The grouped fold (`Uniform2754LatePrefixFold`, public) is what `census_le_prefix_general` bounds and what the splice and LP figures are certified against. The exact-stale fold (`Uniform2754LateExactPrefixFold`, src/Uniform2754LateExactPrefixFold.lean) is the one the Lean Dual is proved against; the marked dual used its rule
     - [ ] a Lean link from a dual certificate to the census on the fold actually used: exists for the exact-stale fold (`unrounded`, `Fast.Bound.census_sum`); no grouped-fold analogue found
     - [ ] the LP checker's chain coefficients dominate the fold's moves, move by move (argued and checked only in total so far)
     - [x] retained-count refinement, floor experiment: 1.09 on the top row but 1.357 on a second row at cap 3, just over its kill line; cap 5 gives 1.03 and 1.09 at 63 MB for 50 rows. Not needed for the fit; kept as a lever Evidence: private repository, bramcohen/lead-handoff:lead-handoff/LP_REPORT.md:438 and :508.
@@ -437,7 +439,7 @@ Not risks, by the truth estimate (figures at the 2,753 point): the security leve
     - [~] on paper since 23 Dec (worked by the math worker; details in the private repository)
     - [~] strict `LocalPrice` for all histories (fresh and reused), B6, B7 and the three `Sr` statements (`ownerWeighted`, `ownerTransfer`, `safety`, Visit §§3–4) on paper, 23 Dec evening (worked by the math worker; details in the private repository)
     - [ ] still open after those notes: the three `Sr` statements (`ownerWeighted`, `ownerTransfer`, `safety`), `LowerPaid` on S (conditional on strict `LocalPrice`, not supplied), and 16 unsupported steps, the largest being the guarded replay composition and the short-exhaustion induction
-  - [x] short reliability bound in Lean: `shortChance (2^25) 0 ≤ 2^-395` in `ShortChance` (Amine), on `main` at `c6f29c949`, 23 Dec; sound build, 149 modules, 0 failures
+  - [x] short reliability bound in Lean: `shortChance_25 : shortChance (2^25) 0 ≤ 1/2^395` in `ShortChance` (src/ShortChance.lean:34) (Amine), on `main` at `c6f29c949`, 23 Dec; sound build, 149 modules, 0 failures
   - [ ] the residual step of `Sparse` with the short bound substituted, and the `NewFails` replacement (private tree)
   - [x] price-zero lemma: no classification on any represented layout implies price zero (`price_zero_of_classify`), with the owner and quarter forms `price_zero_Owner` and `price_zero_Quarter` (Amine, private branches `bramcohen/amine-s1-PriceZero` `692a4fde`, `-PriceRoot` `9329da26`, `-PriceQuarter` `8b895924` (private repository, branch bramcohen/amine-s1-PriceQuarter)); sound build 23 Dec, 3,810 modules, 0 failures
   - [ ] loss bound on the enlarged domain
@@ -489,7 +491,7 @@ Not risks, by the truth estimate (figures at the 2,753 point): the security leve
 ### 2.4 Top
 
 - [x] 2.4.1 Top theorem on `main`: `Uniform2754FinalAveraged.underAverage` (averaged form, every permitted row). Evidence: `src/Uniform2754FinalAveraged.lean:44`. It is stated at 2754-era literals (`perAction`, `biasFactor`, 2^132, 2^127, 2^40, 2^41, both schedules, the seven-row `Laws` table, ledger caps 22400/40000/3200), not with the scan parameters as arguments.
-- [ ] 2.4.2 `security` for the candidate: assemble 2.1, 2.2, 2.3 through 2.4.1. Hypotheses of `underAverage`, by status (read off main, 23 December, not built):
+- [ ] 2.4.2 `security` for the 2,753 line: assemble 2.1, 2.2, 2.3 through 2.4.1. Hypotheses of `underAverage`, by status (read off main, 23 December, not built):
   - Callers of `underAverage` on main, with the call lines: `fundedAverage` (`src/Uniform2754FinalAll.lean:26`, call :46), `fundedDetailed` (`src/Uniform2754FinalExact.lean:26`, call :47), `fundedOccurrence21` (`src/Uniform2754FinalDirect21.lean:37`, call :72), `fundedOccurrence21` (`src/Uniform2754FinalKept21.lean:96`, call :126), `fundedFlexible21` (`src/Uniform2754FinalFlexible21.lean:37`, call :77), `fundedInstalled21` (`src/Uniform2754FinalInstalled21.lean:69`, call :110), `fundedRun21` (`src/Uniform2754FinalRun21.lean:55`, call :96).
   - [~] `Fits room` and `0 ≤ room + gain`: in `fundedAverage` they come from `Route.funded` (`src/Uniform2754FinalRoutes.lean:28`) under the caller's own hypothesis `route : Final2754.Route bound`, with `Screened` assembled from its own hypotheses (`paired`, `retained`, `others`, `high`) and caps `lo ≤ 4980`, `hi ≤ 2731`; `fundedDetailed` gets them from `pooledDetailed` (`src/Uniform2754FinalPooled.lean:9`) under its own `ok`, `price`, `checks`, `retained`, `others`, `high` and the same two caps. In the five `…21` callers `fit` comes from `replayFits Policy.route21 Policy.sevenPrice.1`; the caps 4980 / 2731 appear only from `fundedFlexible21` up (`cap2`, `cap1`), and both `fundedOccurrence21` use a second cap of 1093. (`pooledMemo`, `src/Uniform2754ChainBinsBlend.lean:97`, has no caller in `src`.) Needs the caps restated at the target point.
   - [~] `Laws keys fail`: passed on main from `Alias29.Shortage.Keys.laws` (`src/Alias29ColumnKeyLaws.lean:40`), a theorem that needs `prior`, `eq` and a `Forest`, over a literal seven-row table (110, 58, 3, 1, 121, 13, 6). In all seven callers `prior`, `matchKeys` and `trees` are the caller's own hypotheses; they are closed only in `fundedResampled21` (`lower := pure`, `trees := fixedForest`, `src/Uniform2754FinalFixed21.lean:80`, :105). Needs the table as a parameter or a restatement.

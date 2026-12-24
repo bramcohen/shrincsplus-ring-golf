@@ -1,16 +1,16 @@
 # E4 · Predicting the second endpoint later
 
-The second prediction may depend on the first answer and on intervening answers. There is no extra debit for this delay under the conditions below. This is a paper argument for the existing [Double interface](../src/Uniform2754TransportBottomDriverOuterPhysicalPair.lean). No change to the common tape law or the other six marks is required.
+The second prediction may depend on the first answer and on intervening answers. There is no extra debit for this delay under the conditions below. This is a paper argument for the existing [Double interface](../../src/Uniform2754TransportBottomDriverOuterPhysicalPair.lean). No change to the common tape law or the other six marks is required.
 
 ## Fixed slots
 
-Fix a mark l and slots a < j. Write P and R for two natural-number predictions on a run. Require P to agree on [same a](../src/Uniform2754TransportBottomDriverOuterPhysicalTape.lean) and R to agree on same j. A positive charge, bounded above by one, must imply that the endpoint at a equals P and the endpoint at j equals R. This weakens the earlier common-prefix requirement in pairMark.
+Fix a mark l and slots a < j. Write P and R for two natural-number predictions on a run. Require P to agree on [same a](../../src/Uniform2754TransportBottomDriverOuterPhysicalTape.lean) and R to agree on same j. A positive charge, bounded above by one, must imply that the endpoint at a equals P and the endpoint at j equals R. This weakens the earlier common-prefix requirement in pairMark.
 
 For every value y choose a permutation Sᵧ of the answer alphabet with the property
 
     endpoint(Sᵧ(v)) = y  →  endpoint(v) = 0.
 
-Here is a concrete involution for the [actual endpoint](../src/Uniform2754TransportBottomDriverOuterPhysicalEndpoint.lean). Write each answer as the tuple of its bottom 121 bits, the next seven bits, the quotient and remainder on dividing the next 64 bits by 131, and the last 64 bits. Keep the seven bits, quotient and last 64 bits unchanged. At each quotient swap the pair (bottom, remainder) encoding zero with the one encoding y if the latter exists there. Otherwise do nothing. Zero is available at every occupied quotient. The swap fixes all other pairs and also works when y is zero or outside the range. Thus no equal-fiber assumption is needed.
+Here is a concrete involution for the [actual endpoint](../../src/Uniform2754TransportBottomDriverOuterPhysicalEndpoint.lean). Write each answer as the tuple of its bottom 121 bits, the next seven bits, the quotient and remainder on dividing the next 64 bits by 131, and the last 64 bits. Keep the seven bits, quotient and last 64 bits unchanged. At each quotient swap the pair (bottom, remainder) encoding zero with the one encoding y if the latter exists there. Otherwise do nothing. Zero is available at every occupied quotient. The swap fixes all other pairs and also works when y is zero or outside the range. Thus no equal-fiber assumption is needed.
 
 In Double take r(w,u) to overwrite a by u. Take b(w,v) to overwrite j by Sᵣ(v), where the subscript is the prediction R(w) computed on the input to b. For fixed w, averaging over v is unchanged by permutation. Hence b is fresh by the ordinary uniform overwrite lemma. This argument treats the entire test function, including any dependence on future slots.
 

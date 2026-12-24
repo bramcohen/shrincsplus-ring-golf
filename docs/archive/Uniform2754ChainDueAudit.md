@@ -20,7 +20,7 @@ The remaining argument must cover every omitted path once, including early and t
 
 ## Separate issue with terminal prices
 
-The saved run uses the ordinary menu. In [indexedCell](../src/Uniform2754SmallDueExact.lean) the radius is four and the withheld count depends on muted choices. Each muted choice withholds another 2^(d+1) at the first date and reduces the corresponding later demand by the same amount. A larger activation cap alone cannot address this.
+The saved run uses the ordinary menu. In [indexedCell](../../src/Uniform2754SmallDueExact.lean) the radius is four and the withheld count depends on muted choices. Each muted choice withholds another 2^(d+1) at the first date and reduces the corresponding later demand by the same amount. A larger activation cap alone cannot address this.
 
 The diagnostic tariff runner splits by the number r of forced sites. Here r is the number of set bits in twice the earlier mask plus the entering bit. The baseline has DUE_ALL=1, DUE_CLOSED=1. F_MAX=0 prices the zero branch and F_MIN=1 the rest. Test the latter using radius four and MU_MIN=1 MU_MAX=8. On each slot and count k take the coefficientwise maximum over 1 to min(k,8). This is a stress test. It may combine incompatible choices across coefficients. It does not assume the menu gets cheaper monotonically. The zero branch still needs a justification for the ordinary radius or a radius-four replay. The overflow calculation must use compatible prices.
 

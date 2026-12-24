@@ -6,7 +6,7 @@
 
 **Port decision.** One conditional proof route fits the stated budget. The full theorem is open. Use a global comparison on the installed distribution, the actual masks and one sampled tape. The old unrestricted service, projected deletion of wins, per-seed receipts and pointwise Screen interface are not premises supplied by this construction.
 
-This replaces the earlier SecurityLeaf specification. Short note names such as R1Law denote Uniform2753R1Law.md in this directory. CS means Uniform2754ChainService in private Lean filenames. “Reviewed” below describes a source or arithmetic check, never a completed Lean proof of the changed service.
+This replaces the earlier SecurityLeaf specification. Short note names such as R1Law denote Uniform2753R1Law.md, a note in the private repository (not in this directory). CS means Uniform2754ChainService in private Lean filenames. “Reviewed” below describes a source or arithmetic check, never a completed Lean proof of the changed service.
 
 ## 1. Define one service
 
@@ -141,4 +141,4 @@ The numerical inequality above is conditional. These are the places where the no
 4. **Six invoices and common schedule.** A3 is conditional on the exact price fields. The guarded compiled game and the changed meter in premise 6 must give the same quote. In particular verify all uses of hidden inputs and the replay record. The fresh deep model has no certified per-profile supplier.
 5. **Paper routes awaiting checks.** The guarded rank census, the ten variable-node line checks with line-dependent overhead, the tariff recurrence, the short retry lemma, the exact seven mask projections and the common K-law averaging need checked ports. These have specific arguments or computations, unlike the missing integrated witnesses above. The old unrestricted per-seed records are not fallback proofs.
 
-Separately verify the new short-loop reliability gate under guarded Sparse as in Uniform2753Review.md. This is a completeness obligation. A successful security port can use the six premises directly. It need not manufacture the discarded universal callbacks or prove that every verified input passes the signer-only guard.
+Separately verify the new short-loop reliability gate under guarded Sparse as in Uniform2753Review.md (a note in the private repository). This is a completeness obligation. A successful security port can use the six premises directly. It need not manufacture the discarded universal callbacks or prove that every verified input passes the signer-only guard.

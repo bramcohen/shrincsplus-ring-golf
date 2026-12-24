@@ -94,7 +94,7 @@ The maximum over all d is attained at 60. After the likelihood adjustment the pr
 
 ## Numerical consequences and reproduction
 
-[Exact calculation](../generators/Uniform2754ChainRepairPhysicalPositive.py) · [Amounts by load](../data/Uniform2754ChainRepairPhysicalPositive.csv)
+[Exact calculation](../../generators/Uniform2754ChainRepairPhysicalPositive.py) · [Amounts by load](../../data/Uniform2754ChainRepairPhysicalPositive.csv)
 
 | Largest ordered q | Overflow ticks | Omitted ticks | Combined μG |
 |---|---:|---:|---:|

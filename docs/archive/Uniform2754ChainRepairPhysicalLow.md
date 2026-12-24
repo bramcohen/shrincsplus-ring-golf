@@ -1,6 +1,6 @@
 # Low-load complete first covers
 
-This audit concerns the complete terms of ResidualCompare for q = 4…28, widths 16, 32, 64, t = 2…28 and m ≥ 4. It finds no extra mathematical debit from changing to these loads. The result is conditional on the same independent-helper, ordinary block, quota and terminal comparisons as [the high-load calculation](Uniform2754ChainRepairPhysicalBulkTable.md). Numerical enclosures are still needed. The dates with an open gap, sizes below four and all dates outside this range require their own accounting.
+This audit concerns the complete terms of ResidualCompare for q = 4…28, widths 16, 32, 64, t = 2…28 and m ≥ 4. It finds no extra mathematical debit from changing to these loads. The result is conditional on the same independent-helper, ordinary block, quota and terminal comparisons as [the high-load calculation](../Uniform2754ChainRepairPhysicalBulkTable.md). Numerical enclosures are still needed. The dates with an open gap, sizes below four and all dates outside this range require their own accounting.
 
 ## Routing and capacities
 

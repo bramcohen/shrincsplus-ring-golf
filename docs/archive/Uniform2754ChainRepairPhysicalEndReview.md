@@ -1,10 +1,10 @@
 # Keeping the ordinary checks after a late first cover
 
-All comparisons here use the independent helper model. The earlier [positive prefix](Uniform2754ChainRepairPhysicalPositive.md), marked assignment, projection and [terminal calculation](Uniform2754ChainRepairPhysicalBulkTable.md) apply. The numerical values below are forecasts. No directed numerical certificate, implementation-level comparison or new Lean proof is claimed.
+All comparisons here use the independent helper model. The earlier [positive prefix](Uniform2754ChainRepairPhysicalPositive.md), marked assignment, projection and [terminal calculation](../Uniform2754ChainRepairPhysicalBulkTable.md) apply. The numerical values below are forecasts. No directed numerical certificate, implementation-level comparison or new Lean proof is claimed.
 
 ## Scope and reconciliation
 
-One tick is 2⁻²⁰ μG. Sum all rows in [the old ledger](../data/alias29_high_totals.csv). The proposed replacement affects the following columns only.
+One tick is 2⁻²⁰ μG. Sum all rows in [the old ledger](../../data/alias29_high_totals.csv). The proposed replacement affects the following columns only.
 
 | Old columns | Ticks |
 |---|---:|
@@ -27,7 +27,7 @@ The old selector charges all complete first covers at 27–33. At 34–36 the nu
 | 35 | 475,862 |
 | 36 | 716,336 |
 | Sum of usedTicks | 16,599,098 |
-| [New physical, ordered and projected reserves](../data/Uniform2754ChainRepairPhysicalEndDebit.csv) | 1,886,773 |
+| [New physical, ordered and projected reserves](../../data/Uniform2754ChainRepairPhysicalEndDebit.csv) | 1,886,773 |
 | Total | 18,485,871 |
 
 This is **17.629500 μG**, a conditional saving of **665.746634 μG**. The three proposal columns ordered, projected and used are weighted μG. Each retained row charges 1 + ceil(1025·1024·used) ticks. The exception columns are already ticks. No price is credited for uncertainties in the older proof or for favorable rounding.
@@ -95,9 +95,9 @@ For the ordered branch take J and H from the [positive-prefix reserve](Uniform27
 
 ## Optional extension to 37–44
 
-The [last two words](../data/Uniform2754ChainRepairPhysicalEndGuardBill.csv) use the 32 original endpoints. Keep existing exceptions in place and [add the incremental ones](../data/Uniform2754ChainRepairPhysicalEndGuardDebit.csv). This replaces **only** 37–40 and 41–44. The cost is 3,566,679 retained ticks plus 4,745 exceptions, against 3,662,452 ticks. The saving of 0.086811 μG is incidental. Its purpose is to remove the need for two other specialized analyses.
+The [last two words](../../data/Uniform2754ChainRepairPhysicalEndGuardBill.csv) use the 32 original endpoints. Keep existing exceptions in place and [add the incremental ones](../../data/Uniform2754ChainRepairPhysicalEndGuardDebit.csv). This replaces **only** 37–40 and 41–44. The cost is 3,566,679 retained ticks plus 4,745 exceptions, against 3,662,452 ticks. The saving of 0.086811 μG is incidental. Its purpose is to remove the need for two other specialized analyses.
 
-Take s=40 or 44. At 40 the continuation is the one-step terminal transfer L F from the [terminal note](Uniform2754ChainRepairPhysicalBulkTable.md), at 44 it is F alone. Ignore any shape with a marker after 45. At s=40 or 44 the most recent release cohort receives sixteen units, the next eight or sixteen respectively, and the pooled older group eight. This covers noncentral guard sites whose earliest possible ordinary release age is seven. Untracked older labels are already at least eleven steps old. When the 44 cohort is already centered at the guard, use the exact survivor count. A departed label at distance at most four within the same word cannot reach a noncentral guard site through its remaining three directions.
+Take s=40 or 44. At 40 the continuation is the one-step terminal transfer L F from the [terminal note](../Uniform2754ChainRepairPhysicalBulkTable.md), at 44 it is F alone. Ignore any shape with a marker after 45. At s=40 or 44 the most recent release cohort receives sixteen units, the next eight or sixteen respectively, and the pooled older group eight. This covers noncentral guard sites whose earliest possible ordinary release age is seven. Untracked older labels are already at least eleven steps old. When the 44 cohort is already centered at the guard, use the exact survivor count. A departed label at distance at most four within the same word cannot reach a noncentral guard site through its remaining three directions.
 
 The remaining height is at most nine. No marker owner touches the target subtree again except at the common boundary. The guard check in pack_join_owner_check enumerates every marker age and coordinate, both possible incoming bits when the marker is at 45, the direction pair of the physical helper and the corresponding synthetic helper. For each visited or supplied guard position in the target cone, the corresponding position of the synthetic helper is equal. Transfer the associated guard rank together with the position. A position at 45 fixes its incoming first guard bit and leaves its second direction free. Matching the common child complements that second direction on the boundary. Neither the rank nor the second direction is independently sampled twice. The first forced bit is already included in 2ʲ. Since the maximum age is below ten, distinct prescribed markers have distinct owners. There are no independent returns to allocate here.
 
@@ -105,7 +105,7 @@ At 37–40 price sizes 3–10 only. At 42–44 the full minimal-cover list ends 
 
 ## Reproduction
 
-Use the existing control directory C, padded directory P and replay directory T from [the terminal replay](Uniform2754ChainRepairPhysicalBulkTable.md). T is the directory containing rankterminal.bin. All scripts run from the trade2755 directory.
+Use the existing control directory C, padded directory P and replay directory T from [the terminal replay](../Uniform2754ChainRepairPhysicalBulkTable.md). T is the directory containing rankterminal.bin. All scripts run from the trade2755 directory.
 
     X=$(mktemp -d)
     python3 -B Uniform2754ChainRepairPhysicalEndBuild.py "$X" late

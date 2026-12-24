@@ -10,7 +10,7 @@ With a free suffix of length l and a specified destination, there are at most ce
 
 ## Removing the discount for named labels
 
-Fix k incoming centers, h arrivals and m distinct named increments in one word, with k+h≤q. These are positive assignments, not samples conditioned on silence. Require different labels at different arrivals. The remaining d=h−m ordinary assignments can be priced in their original order. In [SharpCap](../src/Uniform2754OutsideTripleSharpCap.lean) at ordinary index i there are at most q−k−i available labels even if all named exclusions are dropped. Earlier named arrivals only reduce this count. Use the ordinary row inequality on its actual available set, then enlarge the bound to q−k−i. This needs the same uniform ordinary excess bound for every permitted transcript. A named assignment uses its individual price with no occupancy discount.
+Fix k incoming centers, h arrivals and m distinct named increments in one word, with k+h≤q. These are positive assignments, not samples conditioned on silence. Require different labels at different arrivals. The remaining d=h−m ordinary assignments can be priced in their original order. In [SharpCap](../../src/Uniform2754OutsideTripleSharpCap.lean) at ordinary index i there are at most q−k−i available labels even if all named exclusions are dropped. Earlier named arrivals only reduce this count. Use the ordinary row inequality on its actual available set, then enlarge the bound to q−k−i. This needs the same uniform ordinary excess bound for every permitted transcript. A named assignment uses its individual price with no occupancy discount.
 
 Thus the ordinary discount is D(k,d) = ∏ over 0≤i<d of (1−(k+i)/(4q)). The tabulated row used D(k,h). Multiplying by
 

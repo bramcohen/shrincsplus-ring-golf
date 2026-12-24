@@ -8,15 +8,15 @@ At the date-12 test, fix the target and helper data through date 12 only. The qu
 
     sum over k+h≤q of T[k,h] (q)↓(k+h) / (k! 2048^(k+h)).
 
-T is the ordered coefficient of [the common suffix identity](Uniform2754ChainRepairPhysicalBulkTable.md), so T[k,h]/h! is the coefficient of degree h in the twice-transferred guard. No additional h! occurs here. The overflow selects the real labels before any synthetic trajectory. Multiply this upper by the qualifier probability once, before any cover selection. The same proof covers every promoted D1 endpoint through q=77. At D2 physical load q≤28 a 29-real-label event is empty, including when a later upper sum introduces an extra carrier.
+T is the ordered coefficient of [the common suffix identity](../Uniform2754ChainRepairPhysicalBulkTable.md), so T[k,h]/h! is the coefficient of degree h in the twice-transferred guard. No additional h! occurs here. The overflow selects the real labels before any synthetic trajectory. Multiply this upper by the qualifier probability once, before any cover selection. The same proof covers every promoted D1 endpoint through q=77. At D2 physical load q≤28 a 29-real-label event is empty, including when a later upper sum introduces an extra carrier.
 
 ## One point evaluation
 
-Put x=77/2048. Bound the falling factorial by 77^(k+h) and collect powers x^k/k! for initial centers and x^h for new owners. All physical coefficients are nonnegative. Enlarge the sums for layouts and guard variables when necessary. The [layout series](../src/Alias29PinAllScalar.lean) at x is at most
+Put x=77/2048. Bound the falling factorial by 77^(k+h) and collect powers x^k/k! for initial centers and x^h for new owners. All physical coefficients are nonnegative. Enlarge the sums for layouts and guard variables when necessary. The [layout series](../../src/Alias29PinAllScalar.lean) at x is at most
 
     x+x²+3x³+8x⁴+27x⁵+84x⁶+(280000/1048576)(4x)⁷/(1−4x) < 1/25.
 
-Pay r=1/25 for each deficient coordinate. The guard value from [invoice](../src/Alias29PinAllInvoice.lean) at i centers is
+Pay r=1/25 for each deficient coordinate. The guard value from [invoice](../../src/Alias29PinAllInvoice.lean) at i centers is
 
     F_i = sum over a+b≤4 of choose(i,a) invoice(a,b) x^b / (1020^(1+a+b) b!).
 

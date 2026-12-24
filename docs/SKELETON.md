@@ -12,7 +12,7 @@ Written arguments from earlier rounds, by part: [CARRIED_ARGUMENTS.md](CARRIED_A
 
 ## Map (read this first; updated 22 December, evening)
 
-**Target.** 2,753 bytes; the leader is at 2,754. The only candidate that exists in Lean
+**Target.** 2,752 bytes since 23 December (the 2,752 candidate; details in the private repository); this map describes the 2,753 fallback line. The only candidate that exists in Lean
 is 2,755.
 
 **Construction.** The existing few-time signature, unchanged, with a hypertree tweak:
@@ -23,7 +23,7 @@ shortened to `2^25`; one accepted index range narrowed. On paper only.
 
 | part | approach | estimate | math | Lean |
 |---|---|---|---|---|
-| Size (2,753 bytes) | done | exact count, reproduced | done | not started |
+| Size (2,753 bytes, fallback line) | done | exact count, reproduced | done | not started |
 | Signing and keygen time | done | static cycle model; signing inside cap by 7.2 B cycles | call bounds on paper | 2,754 version proved; port not started |
 | Verify time | done | 0 spare calls; cycle model only, no measurement | 8 of 30 routines reuse sign's theorems | 2 of 30 routines covered |
 | Hypertree security | done | not yet done in closed form (asked 22 Dec) | 35 items on paper, 8 witnesses missing | 2,754 laws proved; port not started |
@@ -70,8 +70,8 @@ the narrowed index range). Nothing spent yet.
 5. Submission gates (32 MiB, 20 thread-hours, 24 GiB) are far from met and held behind
    the proof.
 
-**The list of what is left, with boxes to check: `docs/CHECKLIST.md`** (8 of 73 leaf
-items checked on 22 December). That file is the progress document.
+**The list of what is left, with boxes to check: `docs/CHECKLIST.md`** (see its count line for the
+current tally). That file is the progress document.
 
 **Where things are.** This file, below the map, is the running record in the order
 findings arrived, including corrections; `docs/SECURITY_LEAF.md` is the reduction as one
@@ -90,7 +90,7 @@ Consequence for this document: where a proof obligation in the upper trees or at
 seam between the halves is awkward (the release rule, the price interface, the keygen
 compression budget, the sign cycle bound), changing the design there is a legitimate
 move, to be weighed against proving the design as frozen. `archive/Uniform2753Frozen.md` is the
-current candidate, not a constraint.
+2,753 fallback design, not a constraint.
 
 Why (Bram): the ring layer structure is the idea of this project; the hypertree part has
 always been "do some stuff, copy whatever tricks the leader is using", so it has had far
@@ -1356,7 +1356,7 @@ moves a cell.
 | A admission | direct | n/a | n/a | proved for 2,755 |
 
 Counts: 16 parts; approach stated 15, estimate present 6, math complete 3
-(P3, P4, P5), Lean complete 0 for the 2,753 target.
+(P3, P4, P5), Lean complete 0 for the 2,753 line (fallback).
 
 ## The route Bram proposed, and what was built instead
 
@@ -1608,7 +1608,7 @@ this list.
 | 1 | R5: `traces` is per key, the written work bounds an average | no argument exists; the security field rests on it | neither a per-key statement nor an averaged `Screen` can be proved | write the argument for (a) or (b) on paper | W2: per-key route false; full paper argument given with a changed `traces` (averaged fixed-row bound); unreviewed |
 | 2 | R6: the secret-address event (player path) | if it is not paid by the per-query charge `c`, it costs about half the whole allowance, against a 22,400 μG pool | the event is not inside the charged "other" event | show the event is charged by the 1/2^128 term already inside `c` (`Alt131.guard`), or restate the game so it is | paper route found (W2, private `Alias29Game*.md`): the event is the `(f, 0)` row of a typed table, every row within `c`; unreviewed, not in Lean |
 | 3 | P6 `deep` | proved 1,798.640; needed 1,012.982; the difference, 785.658, is three times the 247.423 reserve | the ten hypotheses of `deep_of_accounts` do not all hold numerically | evaluate each of the ten numerically from the workbook | audited by W5: two premises fail as booked, three have no bound; one exact common assignment is the next step |
-| 4 | the 2,753 scheme itself | everything about the candidate is redone for it | the parameters do not fit, or the upper-tree chain's hypotheses fail | parameter check runs and passes (below); read the `Uniform2753*` chain and add its open hypotheses as leaves | check run; chain not yet read |
+| 4 | the 2,753 scheme itself (fallback line) | everything about the candidate is redone for it | the parameters do not fit, or the upper-tree chain's hypotheses fail | parameter check runs and passes (below); read the `Uniform2753*` chain and add its open hypotheses as leaves | check run; chain not yet read |
 | 5 | I2: keygen compression budget | **downgraded 23 Dec.** Not a failed budget: `Alias29Cycles.fixed` proves deterministic core + priced top search (12,511) = 394,883 < 395,263, and `Alias29Powers.keygen_le` proves the moment inequality `rate 395263 ^ (tree 3 + 12511 + 3) < 2^16`. 491,162 is the worst-case cap, used for the cycle bound | the statement tying the image's compressions to that moment is absent; for 2,753 the changed top, packets and execution must be repriced | write the expectation statement; reprice for 2,753 | numeric side done for 2,755 |
 | 6 | I3, I5: verify cost | verify is the least covered image; allowed 2,258 calls and 550,600 cycles at 2,753 | the real image exceeds either | measure the verify image on the emulator, worst case | not started |
 | 7 | R1, R4: `includes`, `laws` | no evidence of any kind; `laws` moves with the upper trees, so it is redone for 2,753 | a query the images make is outside `D`; a tail law fails | state each; check `laws` numerically | not started |
@@ -2394,7 +2394,7 @@ is the least covered and carries three of the five fields.
 
 ## What "reasonable confidence up front" needs, in order
 
-1. A 2,753 `candidate`: parameters and three images, with `admission`.
+1. A 2,753 `candidate` (fallback line): parameters and three images, with `admission`.
 2. This file compiled, then re-pointed at that candidate.
 3. Every "not identified" above replaced by a script and a margin, or by "no evidence".
 4. P1 to P6 restated in block form, if the per-block statements are to be the leaves.

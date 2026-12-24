@@ -37,4 +37,4 @@ Load 1 passed via First.paid_all. For every subsequent load, each of the first f
 
 All price loads joined.
 
-The table counts price proofs only. [Support passed on all 567 pages](../src/Uniform2754ChainSupportAll.lean). [The combined proof](../src/Uniform2754SmallPanelActive.lean) includes loads 1–8 and 28. Times include startup for the join and exclude imported modules. A fresh build and final comparison remain separate checks.
+The table counts price proofs only. [Support passed on all 567 pages](../../src/Uniform2754ChainSupportAll.lean). [The combined proof](../../src/Uniform2754SmallPanelActive.lean) includes loads 1–8 and 28. Times include startup for the join and exclude imported modules. A fresh build and final comparison remain separate checks.

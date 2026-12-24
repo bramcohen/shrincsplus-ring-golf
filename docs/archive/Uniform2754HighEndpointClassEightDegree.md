@@ -6,7 +6,7 @@ This is a note about a modelling choice. It changes no price and no invoice.
 ## Summary
 
 The sharp template count (greimela-73, CH27) now prices class 8 at dates 26–34
-(`Full.classEightPriceEnd` in [ClassEightSwap](../src/Uniform2754HighEndpointClassEightSwap.lean)).
+(`Full.classEightPriceEnd` in [ClassEightSwap](../../src/Uniform2754HighEndpointClassEightSwap.lean)).
 The sharp count is exactly the review's `coeff 0 m`, so the count is no longer the gap.
 The bill is still about 145 times the booking. The cause is that Lean charges a
 class-8 template of size `m ≥ 12` at the moment of `m − 2` labels, while the review charges it at `m`.
@@ -146,7 +146,7 @@ Neither is a counting question any more. Which reading holds is Bram's call.
 ## 6. Bram's ruling: settle by proof. The end-mark bound, stated and half proved
 
 Bram ruled on 2026-12-17 that this is an obstacle to be settled by proof, not a modelling preference.
-[ClassEightReturn](../src/Uniform2754HighEndpointClassEightReturn.lean) gives the statement and the provable half.
+[ClassEightReturn](../../src/Uniform2754HighEndpointClassEightReturn.lean) gives the statement and the provable half.
 It checks in 7.3 s / 6.68 GiB with standard axioms and no `sorry`.
 
 **Correction to §1 and §5.** The two marks that `core` drops are **not** non-label marks.
