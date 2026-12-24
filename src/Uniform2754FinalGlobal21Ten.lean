@@ -2,7 +2,7 @@ import Uniform2754FinalRun21Ten
 import Uniform2754FinalRun21
 import Uniform2754FinalGlobal21
 import Uniform2754ReplayVerified23
-import Uniform2754ReplayWide
+import Uniform2754ReplayMean
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754
 open Windows RateAudit Finset Counter92
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -81,7 +81,7 @@ theorem fundedGlobal21Ten {D : Finset Query} (lower : K → ProbComp (Seed D)) (
     linarith only [signed]
   have ready : ClosedHigh.Screened (fourPrice+threePrice+residualPrice+123/1000) d1 :=
     ⟨Reentry.Uniform2754.PairedLow.verified,ordinary,high⟩
-  have fit := replayFitsWide Policy.route23 Policy.tenPrice.1 ready cap2 cap1
+  have fit := replayFitsMean Policy.route23 Policy.tenPrice.1 Policy.tenPrice.2 ready cap2 cap1
   let supplied := fun k => Fresh.Kept.supply (p k) (fail k) (x k) (a k)
   let A := retainedRecords fail p Q x supplied
   let μ := coinLaw ξ fail p
