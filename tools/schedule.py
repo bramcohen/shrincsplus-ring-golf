@@ -20,7 +20,8 @@ always shows cp and topo.
 Default targets: every module of src/ whose import closure is complete, i.e. reaches
 no excluded table (tables/EXCLUDED.csv) and no missing local module. Positional
 arguments replace this with the closures of the named modules; excluded tables in such
-a closure are reported and left out.
+a closure are reported and left out. Other missing local imports are errors: the
+scheduler cannot determine the named targets' dependencies.
 
 Modules with no row in the table get a flagged default (--missing: the median or 90th
 percentile of the measured rows in the target set, column by column, or zero); they are
@@ -205,6 +206,9 @@ def main(argv):
         for t in a.targets:
             if t not in deps: sys.exit('no module ' + t + ' in src/')
         nodes = closure(deps, a.targets)
+        unresolved = sorted({x for m in nodes for x in unknown.get(m, ())})
+        if unresolved:
+            ap.error('unknown local imports in selected closure: ' + ', '.join(unresolved))
         left_out = sorted({x for m in nodes for x in absent.get(m, ())})
     else:
         nodes, left_out = complete, []
