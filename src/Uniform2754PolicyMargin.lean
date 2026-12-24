@@ -1,5 +1,5 @@
 import Uniform2754PolicyMixed
-import Uniform2754Margin
+import Uniform2754MarginDefs
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Policy
 open Uniform2754
 noncomputable section
