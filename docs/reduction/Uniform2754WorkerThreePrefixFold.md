@@ -1,4 +1,4 @@
-# Grouped prefix moments with a certified rounding allowance
+# Grouped prefix moments and a bound on the rounding error
 
 **Paper result, 24 December.** This gives a way to compute upper
 moments for the projected and incomplete late terms directly from
@@ -10,8 +10,10 @@ common bill and the payment of that bill are separate issues.
 
 ## 1. Statement
 
-Fix width index e in {0,1,2}, u = 16·2^e, 29 ≤ n ≤ 77 and
-26 ≤ j ≤ 39. In `Full.Alive.Prefix` let row = ⟨u,n,j⟩. Write
+Fix a width index κ in {0,1,2}, u = 16·2^κ, 29 ≤ n ≤ 77 and
+26 ≤ j ≤ 39. In [HighEndpointCensusRow](../../src/Uniform2754HighEndpointCensusRow.lean)
+87–88, k is this κ and e is n−1. Below, k denotes a center count.
+In `Full.Alive.Prefix` let row = ⟨u,n,j⟩. Write
 
     N[a,h,z] = numerator rankPrice row a h z.
 
@@ -26,9 +28,9 @@ computes a nonnegative integer E from the D's. For any cut in [0,256],
 At cut 0, E = 0 and Y is exactly N. For any cut let Y⁺ be Y
 with 2E added at (n,3,1). Then for 0 ≤ d ≤ n,
 
-    Full.censusRow e (n,j) d ≤ Load.unitCap e · moments(n,Y⁺)[d].    (2)
+    Full.censusRow κ hn hj d ≤ Load.unitCap κ · moments(n,Y⁺)[d].    (2)
 
-The arguments (n,j) denote the corresponding proofs of 0 < n
+The arguments hn and hj are proofs of 0 < n
 and j < 44. Equation (2) is a simultaneous bound on all moments.
 It makes no claim that an entry of Y⁺ dominates N at the same
 profile. In particular use Y⁺ with nonnegative, monotone functions
@@ -44,8 +46,16 @@ the `Uniform2754LatePrefix` files
 [Mass](../../src/Uniform2754LatePrefixMass.lean).
 Take B 33–35, `Full.Alive.census_le_prefix_general`, as the
 existing physical bound, with M 12–16 for its normalization.
-The proof below checks the grouped F recurrence. It is independent
-of a calculation with exact stale counts.
+The argument below relates the grouped recurrence in F to a
+separate evaluator. `Task.initial`, `Bank.quote`, `Date.advance`,
+`Date.finish` and `pack` name C++ operations. `moments` and
+`inflate` are Python functions. These names do not denote Lean
+declarations. The equality at cut zero, the discard estimate in
+§5 and its conversion to moments in §6 are paper arguments.
+The finite tests in §7 exercise implementations of those arguments.
+For a fixed κ,n,j,cut,d, supplying Y⁺ and defining the polynomial
+sum in §6 gives one rational inequality to check. A uniform
+machine proof would also need a verified evaluator.
 
 ## 2. State and initialization
 
@@ -69,17 +79,26 @@ Pascal's rule and F 13–14 agree by the integer binomial recurrence.
 `Task.initial` counts down from k = n and multiplies the power by
 u−1 at each step. The denominator is a power of two, so (3) is
 one left shift or a single rounded right shift. This gives
-F 185–192 and the stated invariants.
+`initial` (F 185–188), the base case of `layers` (F 190–192)
+and the stated invariants.
 
 For each incoming state separately, at t = R replace g by
 min(7,⌈(r−Busy)/2⌉) and then r by Busy (F 77–83).
 Two states resetting to the same value still contribute separately.
 This matters because rounding occurs before collection.
 There are s₀ = r−Busy and s₁ = n−r slots. The age is t before R
-and t−R from R on. The flag for this date is 2^⌊(t+12−b)/4⌋
-whenever the exponent is nonnegative. It is used only from R on
-or when t+8 ≥ j, so a negative argument never matters. A rebate
-applies if t+8 ≥ j and that flag was absent on entry.
+and t−R from R on. In F 97–99 the subtraction is on natural
+numbers. Both programs use the same flag
+
+    2^⌊max(0,t+12−b)/4⌋.
+
+A rebate applies if t+8 ≥ j and the flag was absent on entry.
+If t+12 < b, the flag is 1, but t < b−12 ≤ R so `emit` cannot
+store it (F 114–115). Also t+8 < b ≤ j rules out a rebate.
+The flags start empty. Thus the bit 0 tested by `compatible`
+can only come from b−12 ≤ t < b−8 with R = b−12. In particular
+that bit is possible when j = b and has to be retained. The
+driver checks these conditions on every date of all fourteen rows.
 
 ## 3. Price of a closing block
 
@@ -95,7 +114,7 @@ To build `bank` the driver increments cell y+1 in a four-dimensional
 array for each digit vector y. The four cumulative sums along
 strides 1,17,17²,17³ give at x the number with every yᵢ < xᵢ,
 by induction on the processed axes. Taking xᵢ = zᵢ at selected
-digits and 16 elsewhere gives Q 16–19, including the empty mask.
+digits and 16 elsewhere gives Q 16–20, including the empty mask.
 Equal 16-tuples of B counts can be merged with their multiplicity
 since these are the only target-dependent factors.
 
@@ -202,14 +221,15 @@ the full layers for the evaluator without omissions.
 
 At t = j, let x indicate bit 3 of the outgoing flags or nonzero
 outgoing center, y indicate bit 2 and z indicate bit 1. For outgoing
-count a, F 194–206 takes high h in
+count a, `compatible` (F 194–202) takes high h in
 
     [min(a,x+y+[j=b]z), min(a,x+y+z)]
 
 and mid from 0 to min([j=b and bit 0 set], a−h). `Date.finish`
-adds the rounded term at every such position. The sum is linear,
-so final collection can be omitted. There are at most two positions
-per state. For j = b the high value is fixed, otherwise mid is zero.
+adds the rounded term at every such position, as in `numerator`
+(F 204–206). The sum is linear, so final collection can be omitted.
+There are at most two positions per state. For j = b the high value
+is fixed, otherwise mid is zero.
 
 ## 5. Removing small entries without losing the upper bound
 
@@ -289,13 +309,18 @@ Vπ(d). The factor two in `Uniform2754ChainLateProofProfileMass.total`
 16–17 cancels the division by two in `Uniform2754HighEndpointCensusRow`
 27–29. Hence B and M give
 
-    Full.censusRow d ≤ Load.unitCap e · Σ_π N[π] Vπ(d) / 2^256.
+    Full.censusRow κ hn hj d ≤ Load.unitCap κ · Σ_π N[π] Vπ(d) / 2^256.
 
 All factors have nonnegative coefficients. For every compatible
 profile its n rates in decreasing order are bounded positionwise
 by those for (n,3,1), namely three 8's, one 4 and the remaining
-2's. Increasing any rate cannot decrease any coordinate.
-By (1) the missing sum is therefore at most 2E·V_(n,3,1)(d).
+2's. Indeed h ≤ 3 and z ≤ 1. If h < 3, the possible 4 may
+occupy one of the first three positions. All positions beyond
+the fourth are 2 or 1. Each degree-d coefficient is a sum of
+products over d-element subsets. Every product is nonnegative
+and increasing a factor cannot decrease it. This proves the
+coordinatewise bound even when d = 0. By (1) the missing sum is
+at most 2E·V_(n,3,1)(d).
 Adding it at the last profile is exactly `inflate`. The polynomial
 loop in `moments` omits the common d!/2048^d until the end and
 divides by 2^256 once. This proves (2). The group weight must
@@ -321,9 +346,13 @@ Thus each total is below 2^46, the two-slot product below 2^92,
 and gₜ ≤ 97491/65536 < 3/2. Pascal entries are ≤ 2^77.
 The initial numerator before the power-of-two adjustment is
 at most u^n ≤ 2^462. The initial weighted sum is at most
-2^256+n+1 by the binomial theorem. Since C(77) < 2^63,
-the same one-step bound applied to the full layer gives
-weighted sum < 2^(257+t) through t = 40.
+2^256 + n + 1 by the binomial theorem. If the weighted sum on
+entry at t is below 2^(257+t), then (3a) and the ceiling bound give
+
+    next sum < (3/2) · 2^(257+t) + 2^63 < 2^(258+t).
+
+Here C(n) ≤ C(77) < 2^63. This proves the bound through t = 40
+for the full layer and hence also for the reduced one.
 
 For an incoming t ≤ 39, multiply an entry below 2^296 by
 a binomial below 2^78, a mode factor below 2^4, at most
@@ -331,7 +360,15 @@ a binomial below 2^78, a mode factor below 2^4, at most
 A pair instead has multiplier below 2^92 and binomial one
 since i = k. In either case the product, the rounding addition
 (shift at most 223), and the accumulated sums fit in the
-checked unsigned 512-bit type. The driver uses unbounded
+checked unsigned 512-bit type.
+
+The C++ row loop checks every incoming entry and Dₜ against the
+strict limit 2^(257+t). The standalone transition probe applies
+the same limit to its input. Python checks each Dₜ and requires
+each output profile below 2^(258+j), the bound after the last
+step. Each profile receives a given successor at most once.
+At j = 39 this output limit is 2^297. The 2^296 bound above
+concerns entries before that step. The driver uses unbounded
 integers and rational ceilings in (4). These statements assume
 ordinary correct compilation, the checked input header and
 normal completion. There is no machine proof of the evaluator.

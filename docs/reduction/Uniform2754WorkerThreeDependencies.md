@@ -67,7 +67,25 @@ divided by 10^6. The [warm branch](https://github.com/bramcohen/shrincsplus-ring
 gives the required shape of bound at 958.920 if `dutyPrice E` fits
 the terminal budget. `WarmTail.close` itself takes `Funded 9` at the
 stated price, `Current`, `Due guide E` and the nineteen `Tight.Witness`
-terms. A caller must supply those hypotheses or cite their discharges.
+terms.
+
+**The hypothesis `Current` is false at that revision.** In
+[`ChainRimWarmIdle`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRimWarmIdle.lean#L23-L25)
+take v = `.released 6 1 1 false`, u = 16 and flag = true.
+By [`pairRate`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754OrdinaryHistoryDrawPrecise.lean#L16-L19)
+the two empty tickets use `Flex.basicWeight`. A released status
+is not live, so [the assignment](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Alias29PinFlexOrdinary.lean#L13-L14)
+at M = 1 pays [`density`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Alias29PinEndSimple.lean#L13).
+Here 4·6+1+1 = 26, so 26+11 > 36.
+[`endUnits`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Alias29PinEndRate.lean#L11-L14)
+gives 8 and the left side is 8/2048.
+[`Warm.units`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRimWarmCore.lean#L14-L19)
+gives 4 since 6 ≤ 7 and the radius is 1. Thus
+[`Warm.basicWeight`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRimWarmCore.lean#L58-L60)
+on the right is 4/2048. Even the local age checks at 36 hold,
+since 26+9 ≤ 36. The comparison fails for every u in this example.
+The 958.920 entry is a budget assumption. Establishing that price
+requires a different argument or a corrected interface and proof.
 
 In the series, `F/Board21Actual.combinedLedgerActual` (12–22) and the
 two rewrites in `F/Run21ActualTen` (78–84) give the ordinary bound.

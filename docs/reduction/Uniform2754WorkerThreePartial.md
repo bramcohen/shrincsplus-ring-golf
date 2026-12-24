@@ -12,8 +12,8 @@ The [Python driver](scripts/Uniform2754WorkerThreePartial.py)
 and [C++ side calculation](scripts/Uniform2754WorkerThreePartial.cpp)
 check the finite inequalities and evaluate the proposed bound.
 
-Source names refer to revision
-`d5cef1eb53ea917d6196e2d0ccce8dc8ab9100f6`. In citations,
+Source names and line numbers refer to public main at
+`ee113a28c82b35999ca111387cd6ee0c3fd856c2`. In citations,
 L/, S/, E/ and O/ stand for `Uniform2754ChainLateProof`,
 `Uniform2754HighSource`, `Uniform2754HighEndpoint` and
 `Uniform2754HighSourceOrbit`. A/ stands for `Alias29`.
@@ -328,9 +328,9 @@ kept a common maximum gap bound throughout.
 
 Let T_y(b,h) sum weights of admissible lists ending at b with
 previous endpoint ≤ h, 0 ≤ h < b. Use zero for h < F_b.
-If F_b = 0 use the tile weight w_b alone. Otherwise use
+If F_b = 0 use the tile weight τ_b alone. Otherwise use
 
-    T_y(b,h) = w_b Σ_{r=F_b..h} T_y(r,F_b−1).
+    T_y(b,h) = τ_b Σ_{r=F_b..h} T_y(r,F_b−1).
     P(0) = 1,     P(y) = T_y(y,y−1)   for y > 0.
 
 The y dependence of the weights matters. These rules count

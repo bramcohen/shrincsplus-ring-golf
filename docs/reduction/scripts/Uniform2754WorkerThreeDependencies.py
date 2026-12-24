@@ -15,6 +15,15 @@ def decimal(x, digits=6):
 def main():
     if not __debug__:
         raise SystemExit("run without -O")
+    # Released status, true flag and two empty tickets, at the cited revision.
+    a, i, radius, mark = 6, 1, 1, False
+    born = 4 * a + i + 1
+    old = 1 if born + 11 <= 36 else 8
+    warm_units = (
+        1 if born + 11 <= 36 else 4 if a <= 7 and not (radius == 4 and mark) else 8
+    )
+    assert born + 9 <= 36
+    assert F(old, 2048) == F(1, 256) > F(warm_units, 2048) == F(1, 512)
     scale = F(151, 138)
     # Ledger.flexible, with ClosedHigh.screenedPrices substituted.
     low_limit = F(332225862, 10**5)

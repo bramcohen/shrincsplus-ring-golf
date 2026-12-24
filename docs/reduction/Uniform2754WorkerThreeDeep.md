@@ -15,7 +15,7 @@ uses the same 814 prefix rows and bounds all 622 partial events.
 | Total | **76,261,969** |
 
 Write B for a proven early price and H for the remaining 2,176
-complete cells, both in ticks of 2⁻²⁰ µG. Assuming the ordered
+late complete cells, both in ticks of 2⁻²⁰ µG. Assuming the ordered
 and terminal inputs in §2, the sufficient test for 1,012.982 µG is
 
     B + H ≤ 978,609,388.
@@ -31,6 +31,25 @@ Line numbers in §5 and numerical inputs in the programs refer to public main at
 `ee113a28c82b35999ca111387cd6ee0c3fd856c2`. The selector,
 ordered tick and reserve conventions required of any port are
 explicit in §4. Write T = 2²⁰.
+
+**What is on main?** At that revision the endpoint route needs
+additional lemmas absent from main. The separate endpoint revision
+provides [`BeforePaid` and `poolFinePaid`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d5cef1eb53ea917d6196e2d0ccce8dc8ab9100f6/src/Uniform2754OrderedBeforePaid.lean#L18-L30),
+[`deltaTotal`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d5cef1eb53ea917d6196e2d0ccce8dc8ab9100f6/src/Uniform2754OrderedDelta.lean#L26)
+and [`netDelta` and `DeltaPriced`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d5cef1eb53ea917d6196e2d0ccce8dc8ab9100f6/src/Uniform2754OrderedDeltaCell.lean#L21-L29).
+The main-branch `OrderedNet.NetPriced` (23) is the corresponding
+condition with zero δ. Its statement supplies no price witness.
+On main, `OrderedWidth` 80–82 states `OneTerminal` and gives
+`last_of_one`. The reduction `OrderedPinPhysical.one_of_scalar`
+(49) still needs `OrderedPinCap.Scalar` (44).
+
+Main also has the grouping theorems used below and the reserve
+total in `OrderedDebitLedger.total` (57), conditional on its
+physical and skip bounds. Matching all 125 rational weights to
+the input and splitting the reserve into its three columns are
+script checks. In particular `WorkerPriceBridge.proj_bounds` (30)
+does not identify the selector with the data partition. All
+claims here that need those identifications are conditional.
 
 ## 1. What changes between the two deep estimates
 
@@ -436,4 +455,4 @@ classes on 40…43, hence 32·(4·8 + 4·9) = 2,176 cells. Bound
 their **actual** sum times T w. A comparison that omits an event
 must add its cost once to H. The 608 extra complete cells in §5
 and these 2,176 exhaust the 2,784 other cells of §2. In particular
-there is no guard discount on terms already charged in (4) or (5).
+no part of (4) or (5) may be subtracted again when pricing H.

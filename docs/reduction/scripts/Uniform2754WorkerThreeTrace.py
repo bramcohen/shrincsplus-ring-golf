@@ -65,15 +65,52 @@ def weights():
     assert 2 * one / 2**132 + factor * (bad + one / 2**348) < 2 * u
     print("slope slack down", floor_decimal(slack, 17))
 
-    # For arbitrary joint masses in quarter-units check domination by
-    # the non-strong rows plus any strong -> weak reassignment.
+    transfer_checks()
+
+
+def transfer_checks():
+    # Key types are strong, weak and unusable. Each unit can be omitted
+    # or sent to a strong or weak game. Exhaust the independent assignments
+    # before comparing them with the bounds on the two column masses.
     cases = 0
-    row_sets = [(s, w) for s, w in product(range(5), repeat=2) if s + w <= 4]
-    for matrix in product(row_sets, repeat=3):
-        mS, mW = map(sum, zip(*matrix))
-        assert mS + mW <= 12 and mW <= 8 + matrix[0][1]
-        cases += 1
-    print("tier transfer examples", cases)
+    forced = 0
+    impossible = 0
+    for s, w, b in ((4, 2, 1), (2, 0, 3), (0, 3, 0), (5, 0, 0)):
+        keys = "S" * s + "W" * w + "B" * b
+        best = {}
+        matched = set()
+        for labels in product("-SW", repeat=len(keys)):
+            totals = labels.count("S"), labels.count("W")
+            pairs = list(zip(keys, labels, strict=True))
+            delta = pairs.count(("S", "W"))
+            best[totals] = min(delta, best.get(totals, len(keys)))
+            if all(label == "-" or label == key for key, label in pairs):
+                matched.add(totals)
+        for ms, mw in product(range(len(keys) + 2), repeat=2):
+            target = ms, mw
+            cases += 1
+            assert (target in matched) == (ms <= s and mw <= w)
+            if ms + mw > len(keys):
+                assert target not in best
+                impossible += 1
+                continue
+            assert best[target] == max(0, mw - w - b)
+            forced += best[target] > 0
+    assert 0 < forced < cases and 0 < impossible < cases
+    # At the actual coefficients, an arbitrarily small extra transfer
+    # across a tight boundary can exhaust the stated weak-mass allowance.
+    capacity = weak_limit - alpha
+    weights = (1 - alpha, alpha - bad, bad)
+    assert min(weights) > 0 and sum(weights) == 1
+    for extra in (-bad, 0, bad):
+        delta = capacity + extra
+        assert 0 < delta <= weights[0]
+        flow = ((weights[0] - delta, delta), (0, weights[1]), (0, weights[2]))
+        assert tuple(map(sum, flow)) == weights
+        strong, weak = map(sum, zip(*flow))
+        assert strong + weak == 1
+        assert (weak <= weak_limit) == (extra <= 0)
+    print("tier transfer targets", cases, "forced", forced, "infeasible", impossible)
 
 
 m = F((2**64 + 130) // 131, 2**185)
