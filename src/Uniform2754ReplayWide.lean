@@ -2,7 +2,7 @@ import Uniform2754ReplayLedger
 import Uniform2754ScreenedWide
 set_option autoImplicit false
 
-/-- `replayFits` with the low cap 5000, from `screenedFitsWide`. -/
+/- `replayFits` with the low cap 5000, from `screenedFitsWide`. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ledger2754.ClosedHigh
 open Contacts Batch Draw2754
 noncomputable section
