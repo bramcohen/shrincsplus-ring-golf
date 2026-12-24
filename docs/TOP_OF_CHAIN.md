@@ -1,4 +1,4 @@
-<!-- Supporting note for checklist item 2.4.2. Consolidates five read-only audits of public main, 23–24 December 2026. Status: a reading of source, not a build; nothing here is proved in Lean unless it cites a theorem that is. Progress is tracked in CHECKLIST.md. -->
+<!-- Supporting note for checklist item 2.4.2. Consolidates six read-only audits of public main, 23–24 December 2026. Status: a reading of source, not a build; nothing here is proved in Lean unless it cites a theorem that is. Progress is tracked in CHECKLIST.md. -->
 
 # The top of the chain as it stands on `main`
 
@@ -9,8 +9,9 @@ its hypotheses leave open. It serves checklist item 2.4.2 ([CHECKLIST.md](CHECKL
 point (2,754-era literals, the 2,753 fallback line). The 2,752 candidate has no counterpart
 statement on `main`. Terms: [docs/GLOSSARY.md](GLOSSARY.md).
 
-**Date and scope.** Read off `main` at `2789cd87e`, 24 December 2026. Every Lean name below carries
-a `file:line` checked by grep against `src/` at that commit. Paths are relative to `src/`.
+**Date and scope.** Read off `main` at `94633bc63`, 24 December 2026 (`src/` is unchanged since
+`2789cd87e`). Every Lean name below carries a `file:line` checked by grep against `src/` at that
+commit. Paths are relative to `src/`.
 
 ## 1. The statement
 
@@ -130,7 +131,65 @@ install-game win under `k` is dominated by the dispatch awards. That is the redu
 
 Not checked: that `WithinLifetime` holds for an empty signing log, which the example uses.
 
-## 5. The program object and the submission
+## 5. Where the proved facts stop
+
+From a sixth read-only audit, 24 December. Here `…` stands for `Uniform2754TransportBottomDriverOuter`.
+
+**The objects.** `Network` (`…MeterNetwork.lean:34`) has fields `sz`, `c`, `ss`, `fallback`,
+`source`. `Network.Valid` (`…MeterActual.lean:39`) has four fields: `consistent`, `pk` (the
+network's keygen returns its own `pk`), `floor` (keygen makes at least 3 calls) and `low` (every
+sign makes at least 1). `Dispatch Q` (`…MeterDispatch.lean:33`) picks a network per table and mask;
+`applyAt U` is at :41. `OutsideOK` (`…ServiceReplay.lean:56`) has fields `read` and `sign`.
+`Certified` (`…ServiceFinish.lean:62`) is `Delivered` and, for every row, `Returned` and
+`Faithful`. `Kept.Execution` (`…PhysicalKeptExecution.lean:51`) has `valid` (:55: a kept win
+gives `(applyAt U).Valid`) and `compare` (:56-65: on coupled pairs with a kept win, `OutsideOK` and
+`¬ Certified`). The unkept `Execution` (`…PhysicalExecution.lean:59`) and `Dispatch.Inputs`
+(`…MeterProgram.lean:34`, fields :39-40) carry the same two fields without `keep`.
+
+**No producers.** No theorem on `main` concludes `Network.Valid`, `(applyAt U).Valid`, `OutsideOK`
+or `¬ Certified` for any network: each occurs only as a hypothesis or a structure field.
+`Certified` is proved only positively, by `certify` (`…ServiceFinish.lean:66`, from `Delivered`)
+and `clean` (:91, from `Coupled`, `Passed`, `OutsideOK` and `combined < 1`). Every `Network`,
+`Dispatch`, `Basis` or `Execution` term on `main` is a binder or a transform of one:
+`Dispatch.fixed` (`…MeterRecord.lean:35`, from a network `v`), `plugged`
+(`…PhysicalDispatch.lean:54`), `adapter` (:45), `substitute` (`…PhysicalControl.lean:37`),
+`connect` (`…PhysicalLinked.lean:45`), `wired` (`…Wired.lean:43`). `Execution` appears only as the
+binder `a : ∀ e r H, Execution p f v e r H` (for example `Uniform2754FinalReceipts21.lean:48`) and
+is consumed by `supply` (`…PhysicalKeptExecution.lean:66`).
+
+**The proved facts, and how high each goes.**
+
+- Tree safety: `under_safe` (`Uniform2754TransportBottomDriverUnderCap.lean:30`) gives
+  `Network.safe` (`…MeterNetwork.lean:61`) and `capped` / `payable` (`…MeterPayable.lean:41`, :43),
+  which hold for any network under `perm` and `fires` only.
+- Openness: `opened` (`…ServiceOpen.lean:65`) and `open_region`
+  (`Uniform2754TransportBottomDriverCoupling.lean:38`), with no further hypotheses.
+- Matching: `history_match` (`Uniform2754TransportTapeKeys.lean:14`, under `Reads`) feeds
+  `keeps_draw` (`Uniform2754TransportBottomDriverReplay.lean:16`) and `portion_safe`
+  (`…ServiceSafe.lean:35`); none concludes an execution field.
+- Budget: `joint_budget` (`…ServiceJoint.lean:46`): the summed mean of `combined` over the
+  accepted tables is at most their number times `cost x n`.
+
+All of them meet the execution content at one structure, `Events` (`…ServiceBill.lean:56`) or its
+tagged twin `SignalEvents` (`…ServiceSignal.lean:40`). The highest theorems that combine them,
+`chargedBound` (`…ServiceBill.lean:82`), `signal_bound` (`…ServiceUnion.lean:38`) and `exact_pay` /
+`signal_trim` (`…MeterTrim.lean:48`, :62), take one of these as a hypothesis. Their `outside` and
+`terminal` fields are filled from execution data only in `recordOf` (`…MeterProgram.lean:48`),
+where they are `(a.compare …).1` and `.2` (:71, :74) of the input; the one other construction
+(`…MeterSavings.lean:44`) repackages an existing `SignalEvents`. So the chain from proved facts
+reaches `Dispatch.Inputs.valid` and `.compare` and stops there.
+
+*An inference from reading, not checked in Lean:* `clean` derives `Certified` from `OutsideOK`,
+`combined < 1` and `Passed` (which `uncapped`, `…MeterActual.lean:44`, gets from `Valid` and a
+win), while `compare` demands `OutsideOK` together with `¬ Certified`. Together they force
+`combined ≥ 1` on every coupled kept win, that is, `compare` asserts there is no coupled clean win.
+
+**Satisfiable, and not determined.** `Kept.Execution` is trivially inhabited with
+`keep := fun _ => False`. Whether the unkept `Execution` or `Dispatch.Inputs` is satisfiable
+non-vacuously was not determined: they are vacuous only if `wins` never holds for the chosen `sk`
+and `oracle`, and `wins` depends on the adversary inside the network.
+
+## 6. The program object and the submission
 
 `candidateRun z = programs (engine (service z))` (`Uniform2754FinalRun21.lean:50`), for an abstract
 `z : Service` (`Uniform2754ImagesKeptCache.lean:34`) with fields `key`, `localRun`, `check`.
@@ -157,7 +216,7 @@ Three things are missing to reach a submission:
 
 Status of item 3 for the old point and the candidates: checklist 2.4.2 (`okRun`) and section 3.
 
-## 6. Two games
+## 7. Two games
 
 The top bounds the competition game over concrete programs: `experiment` / `InstallGame`
 (`Uniform2754FinalGame21.lean`: `after` :16, `wins` :23, `withKey` :24, `domain` :26, `eager` :28).
@@ -188,7 +247,7 @@ and `Projection.Local.assess` (`Alias29ColumnLocalAvg.lean:35`), have no caller,
 `tapeSample` (`RootEarlyBlind.lean:18`), is the computation tree of an adaptive run, not a product
 law. Detail: checklist 2.4.2, `receipts`.
 
-## 7. Decision recorded
+## 8. Decision recorded
 
 24 December, lead's ruling: the receipts interface is to be taken global (averaged over keys) rather
 than per key. The per-key form enters only at `mean_gap_le` (`Uniform2754FinalKept21.lean:82`);
@@ -196,12 +255,17 @@ than per key. The per-key form enters only at `mean_gap_le` (`Uniform2754FinalKe
 bridge (checklist 2.4.2). A theorem `fundedGlobal21` is written on the public branch
 `bramcohen/amine`; it is not yet on `main` and not yet built.
 
-## 8. Not determined by reading
+## 9. Not determined by reading
 
 - Whether `exec` is satisfiable for any `z` with a `keep` that means a real win. If it never is, the
-  theorem is vacuous for every `z`.
-- The internals of `underAverage`, `mean_gap_le`, `Certified` and `OutsideOK`, so which inequality
-  in that chain does the work against a large kept award.
+  theorem is vacuous for every `z`. Likewise whether the unkept `Execution` or `Dispatch.Inputs` is
+  satisfiable non-vacuously (section 5).
+- Whether `compare` with `clean` really rules out every coupled clean win (section 5 gives this as a
+  reading, not a Lean check).
+- The internals of `underAverage` and `mean_gap_le`, so which inequality in that chain does the work
+  against a large kept award.
+- Whether a theorem between the `Family` / `Assembled` layers and `FinalReceipts21` derives `Events`
+  from a source other than `recordOf`; not every path up was traced.
 - The value of `charge (Q-2)` in `transport`. A definition `charge` exists at
   `Uniform2754TransportBottomDriverOuterPhysicalExpense.lean:35`; that it is the one `transport`
   uses was not traced.
@@ -212,8 +276,8 @@ bridge (checklist 2.4.2). A theorem `fundedGlobal21` is written on the public br
   coupling for any concrete service (checklist 2.4.2 says not for the installed program).
 - Build and axiom status of everything cited.
 
-## 9. Verification status of this page
+## 10. Verification status of this page
 
 Read-only audits by an external reader, 23–24 December; nothing here was built for the audit. Every
-citation on this page was checked against `src/` on `main` at `2789cd87e` on 24 December by grep.
+citation on this page was checked against `src/` on `main` at `94633bc63` on 24 December by grep.
 Where an audit message and the source disagreed, the page follows the source.
