@@ -98,8 +98,8 @@ theorem stockTile_full_eq (F : FittedLoad) (t : Fin 28) (tags : Tags)
       (T i 1) (F.stockContinuation t tags slots i S 1) (hits i) k x =
       FitMenu.laneRootTile (Event.width i) (t.val+1) (F.base i 6) (F.stockMenu tags slots i 1)
         (T i 1) (S 1).lanes (hits i) k x := by
-    rw [FitMenu.pairedRootTile_lanes]
-    rfl
+    exact congrFun (congrFun (FitMenu.pairedRootTile_lanes (Event.width i) (t.val+1) (F.base i 6)
+      (F.stockMenu tags slots i 1) (T i 1) (S 1).lanes (hits i)) k) x
   rw [stockTile_eq]
   simp only [laneStockTile, laneFullTile, tail, root]
 
