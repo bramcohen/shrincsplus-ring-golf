@@ -9,15 +9,16 @@ its hypotheses leave open. It serves checklist item 2.4.2 ([CHECKLIST.md](CHECKL
 point (2,754-era literals, the 2,753 fallback line). The 2,752 candidate has no counterpart
 statement on `main`. Terms: [docs/GLOSSARY.md](GLOSSARY.md).
 
-**Date and scope.** Read off `main` at `94633bc63`, 24 December 2026 (`src/` is unchanged since
-`2789cd87e`). Every Lean name below carries a `file:line` checked by grep against `src/` at that
-commit. Paths are relative to `src/`.
+**Date and scope.** Read off `main` at `390f024d4`, 24 December 2026 (`git diff --stat`: `src/`
+unchanged since `94633bc63` and `2789cd87e`). Every Lean name carries a `file:line` checked by grep
+against `src/` at that commit. Paths are relative to `src/`; `…` before a file name stands for
+`Uniform2754TransportBottomDriverOuter`.
 
 ## 1. The statement
 
 `fundedMessages21` (`Uniform2754FinalMessages21.lean:71`), in the namespace
-`…Strong2754.JointServices.KeptNet`, with section variables `Q`, `E` (:27-28), `z : Service` and
-`opponent : Adversary Kept.size` (:49). Its conclusion (:89-90):
+`Short2755.Primary.RootGame.Alias29.External.Strong2754.JointServices.KeptNet`, with section
+variables `Q`, `E` (:27-28), `z : Service` and `opponent : Adversary Kept.size` (:49). Its conclusion (:89-90):
 
     Pr[InstallGame.wins Q | experiment (candidateRun z) opponent] ≤ ENNReal.ofReal (Q · (1/2^127))
 
@@ -33,11 +34,10 @@ Its hypotheses, by binder name and group:
 - **Query range** (:84): `low : 3 ≤ Q`, `hi : Q-2 ≤ 2^127`.
 - **`okRun : ∀ k, LocalMatches z k`** (:88). `LocalMatches` is at
   `Uniform2754ImagesKeptLazy.lean:106`.
-- **`exec`** (:75): for every run key and every `e r H`, a `Fresh.Kept.Execution` (structure at
-  `Uniform2754TransportBottomDriverOuterPhysicalKeptExecution.lean:51`), over the caller's own data
-  `dist : RunKey z opponent → Law E` (:72), `basis : … → Physical.Basis` (:73; structure at
-  `Uniform2754TransportBottomDriverOuterTier.lean:29`) and `dispatch : … → Dispatch Q` (:74;
-  structure at `Uniform2754TransportBottomDriverOuterMeterDispatch.lean:33`).
+- **`exec`** (:75): for every run key and `e r H`, a `Fresh.Kept.Execution`
+  (`…PhysicalKeptExecution.lean:51`), over the caller's own `dist : RunKey z opponent → Law E` (:72),
+  `basis : … → Physical.Basis` (:73; `…Tier.lean:29`) and `dispatch : … → Dispatch Q` (:74;
+  `…MeterDispatch.lean:33`).
 - **`receipts`** (:85-87): for every key `k` in the support of `original (runDomain z opponent)`
   with `usable (fixedFailures z opponent k)`, a `Fresh.Kept.Evidence` (structure at
   `Uniform2754FinalReceipts21.lean:47`) whose amount is `Pr[InstallGame.wins Q | refreshedTrial z opponent (saltPositions z opponent) k]`.
@@ -58,23 +58,20 @@ These hold for every `check` and every `key` field of `z`:
 - `InstallGame.eager` (`Uniform2754FinalGame21.lean:28`): for a table domain containing the game's
   footprint, the win probability of `experiment` equals the mean over secret keys and uniform tables
   of the fixed-table win chance. The lazy-to-eager table step.
-- `experimentBound` (`Uniform2754FinalEager21.lean:97`): from `okRun` alone, the win probability is
-  at most 2^-132 plus `biasFactor` times the mean over keys of an ideal packet quantity. Uses
-  `excludedMean` (:60) for the cycle-cutoff loss.
+- `experimentBound` (`Uniform2754FinalEager21.lean:97`): from `okRun` and `cover` (game domain
+  inside `D`, met by `runDomain` by definition), the win probability is at most 2^-132 plus
+  `biasFactor` times the mean over keys of an ideal packet quantity. Uses `excludedMean` (:60).
 - `refreshedMean` (`Uniform2754FinalFixed21.lean:60`): an equality turning that mean over keys into
   the mean over `original (runDomain z opponent)` of the win probability of `refreshedTrial`.
 - `renew_mean` (`Uniform2754FinalResample21.lean:18`): resampling the placed table entries (`renew`,
   :15) leaves the mean win over the table draw unchanged. It equates means only, not per-key
   probabilities.
-- Cost theorems on `Kept.programs`: `low` (`Uniform2754ImagesKeptEvaluate.lean:18`, sign makes at
-  least one call), `sign_bound` (`Uniform2754ImagesKeptBound.lean:35`), `paid_moment` and
-  `paid_tail` (`Uniform2754ImagesKeptAggregate.lean:31`, :40), `tail_of_links`
-  (`Uniform2754ImagesKeptCache.lean:102`), `local_tail` (`Uniform2754ImagesKeptLazy.lean:113`), and
-  the unconditional `root_fee` (`Uniform2754ImagesKeptLazy.lean:93`), `lazy_cost` (:45), `leafCalls`
-  (`Uniform2754ImagesKeptLeaf.lean:48`), `leaves_paid` and `root_exact`
-  (`Uniform2754ImagesKeptConstruction.lean:48`, :61), `prep_cost`
-  (`Uniform2754ImagesKeptCache.lean:46`). Every one bounds a hash-call count; none speaks of the
-  value keygen, sign or verify returns.
+- Cost theorems on `Kept.programs` (files `Uniform2754ImagesKept*.lean`): `low` (`Evaluate`:18,
+  sign makes at least one call), `sign_bound` (`Bound`:35), `paid_moment` and `paid_tail`
+  (`Aggregate`:31, :40), `tail_of_links` (`Cache`:102), `local_tail` (`Lazy`:113), and the
+  unconditional `root_fee` (`Lazy`:93), `lazy_cost` (`Lazy`:45), `leafCalls` (`Leaf`:48),
+  `leaves_paid` and `root_exact` (`Construction`:48, :61), `prep_cost` (`Cache`:46). Each bounds a
+  hash-call count; none speaks of the value keygen, sign or verify returns.
 
 So everything after `refreshedMean` is a bound on one mean of observed win probabilities, and
 `receipts` is what supplies it.
@@ -84,21 +81,37 @@ So everything after `refreshedMean` is a bound on one mean of observed win proba
 | hypothesis | what it constrains | producer on `main` | where its content would have to come from |
 |---|---|---|---|
 | `high`, `four`, `three`, `other`, `choose`, `cap1`, `cap2`, `pool` | numeric constants of the price sheet | none for `high`, `four`, `other`; near suppliers only (checklist 2.4.2) | finite computations: evaluations of the table costs and the glue lemmas listed in 2.4.2 |
-| `low`, `hi` | the query range | none needed: the caller's `Q` | the outer certificate handles other ranges |
+| `low`, `hi` | the query range | none needed: the caller's `Q` | no outer certificate for `candidateRun z` exists on `main`; for `Q > 2^127` the bound is at least 1 and holds trivially, but `Q ∈ {1, 2}` needs a keygen call floor (section 7) |
 | `okRun` | `z.localRun` only: call counts at most the model search's, and the retry flag equal to the model's | none; consumed only | a concrete `z` and a proof for it (checklist 2.2.6, 2.4.2) |
-| `exec` | per key, a choice of `sk`, `oracle`, `keep` with `valid` and `compare` (`…PhysicalKeptExecution.lean:55-65`) | none; trivially inhabited with `keep := fun _ => False`, since `keep` sits in the premise of both | must be built from the evidence's own `seed`, `data`, `keep` (`Uniform2754FinalReceipts21.lean:53-55`) |
+| `exec` | per key, a choice of `sk`, `oracle`, `keep` with `valid` and `compare` (`…PhysicalKeptExecution.lean:55-65`) | none; trivially inhabited with `keep := fun _ => False`, since `keep` sits in the premise of both; but then `receipts` carries everything (below) | must be built from the evidence's own `seed`, `data`, `keep` (`Uniform2754FinalReceipts21.lean:50-52`), to which the pins `hs`, `ho`, `hk` (:53-55) tie it |
 | `receipts` | per usable key: observed win of `refreshedTrial` at most the kept physical award plus a charge | none; `Slots.Receipts` (`Uniform2754TransportBottomDriverOuterPhysicalReceipts.lean:33`) is constructed nowhere | the coupling between the candidate's game and the dispatch world (section 4 below): the reduction |
-| `dist`, `basis`, `dispatch` | the physical side's data | free parameters | chosen together with `exec` and `receipts` |
+| `dist`, `basis`, `dispatch` | the physical side's data | free parameters; so are the type `E` and its `Fintype` instance (section variable, `Uniform2754FinalMessages21.lean:27`) | chosen together with `exec` and `receipts`, per opponent and `Q` |
 
-The receipts' content, field by field: `Evidence.paid` (`Uniform2754FinalReceipts21.lean:61`) is a
-`Receipts μ amount kept` with `kept` the raw average of `award`
-(`Uniform2754TransportBottomDriverOuterPhysicalKeptMeasured.lean:53`). `Receipts` has `game : amount ≤ E_baseline[actual]` (:37), `remains : E_baseline[clean] ≤ kept` (:38), `classified` (:40) and the
-pointwise `covers` (:41). `baseline` (`Uniform2754TransportBottomDriverOuterPhysicalPair.lean:45`)
+The receipts' content: `Evidence.paid` (`Uniform2754FinalReceipts21.lean:61`) is a
+`Receipts μ amount kept` with `kept` the raw average of `award` (`…PhysicalKeptMeasured.lean:53`).
+`Receipts` has `game : amount ≤ E_baseline[actual]` (:37), `remains : E_baseline[clean] ≤ kept`
+(:38), `classified` (:40) and the pointwise `covers` (:41). `baseline` (`Uniform2754TransportBottomDriverOuterPhysicalPair.lean:45`)
 is `together μ (counting (Fin q → Ans))`: an index drawn from `μ` and an independent uniform answer
 vector. `transport` (`…PhysicalReceipts.lean:42`) concludes `amount ≤ kept + ofReal (charge q)`. The
 index type `I` and law `μ` are existential fields of `Evidence`
 (`Uniform2754FinalReceipts21.lean:56-59`), so `game` alone is trivially satisfiable; the constraint
 is that one baseline law carries `game`, `covers`, `remains` and `classified` together.
+
+**The charge.** `transport` sits in namespace `JointServices.Expense`, so its `charge` is
+`Expense.charge` (`Uniform2754TransportBottomDriverOuterPhysicalExpense.lean:35`),
+`charge q = (7q + q(q−1)/2 · rootRate) · atom` with `atom = 1/2^256` (:29); the other `charge` in
+scope (`open Stopped`, `Alias29ColumnStopped.lean:26`) takes five arguments and cannot fit.
+`charge_fit` (:36) gives `charge q ≤ q · 8251/1000 · atom` for `q ≤ 2^127`; here `q = Q−2`, in range
+by `hi`. The import lines take `…PhysicalReceipts` to `…PhysicalExpense` through ten files (`Pair`
+to `Prefix`): confirmed by imports, not by a build.
+
+**A trivial `exec`.** `award` (`…PhysicalKeptMeasured.lean:53-54`) is `flag (wins … ∧ keep e r T u)`
+with `flag p = if p then 1 else 0` in `ℚ` (`Uniform2754TransportBottomDriverResample.lean:35`), so
+`flag False = 0`. With `exec.keep` always `False`, `hk` makes `award` 0 on every row `combined b H`;
+`kept` averages `award` over all of `Rows` (`rawAverage`, `…PhysicalRaw.lean:43`), so it is 0 if
+every row has that form (true if `fib` may be constant in its last argument; `FibTab` not read).
+`receipts` then asks each usable key for an observed win of at most about `charge (Q−2)`, of order
+`Q · 2^-256`. A trivial `exec` is allowed; it moves the whole burden into `receipts`.
 
 ## 4. The single link
 
@@ -109,46 +122,45 @@ The dispatch world is the tuple (its network's programs `x.c.pg`, public key `x.
 and `Network.sz` is free too (`Uniform2754TransportBottomDriverOuterMeterNetwork.lean:34-36`).
 `Dispatch.select` returns an arbitrary network for each table and mask (`…MeterDispatch.lean:34`).
 `Network.Valid.pk` (`Uniform2754TransportBottomDriverOuterMeterActual.lean:41`) says only that the
-dispatch's own keygen returns the dispatch's own `pk`; `success` (:36) runs the dispatch's own
-programs against its own adversary. `Execution.sk` is pinned to the free `seed` by `hs`
+dispatch's own keygen returns the dispatch's own `pk` (its other fields, `consistent`, `floor` and
+`low`, :40-43, also concern only the dispatch's own oracle and programs); `success` (:36) runs the
+dispatch's own programs against its own adversary. `Execution.sk` is pinned to the free `seed` by `hs`
 (`Uniform2754FinalReceipts21.lean:53`), not to `k.1`.
 
-So, by reading, the two worlds are related at exactly one place: the inequality `amount ≤ kept + charge` that `receipts` asserts. Apart from that, `z` reaches the hypotheses only through query
+So, by reading, the two worlds are related at exactly one place: the inequality
+`amount ≤ kept + charge` that `receipts` asserts. Apart from that, `z` reaches the hypotheses only through query
 footprints (`runDomain`, then `fixedFailures`) and through `z.localRun` in `okRun`.
 
 **The degenerate check.** Take `check := fun _ _ _ _ => pure true` and a `key` that returns a fixed
 public key without calls. An opponent that makes no signing queries and outputs any fresh message
 with a buffer that `unpack` accepts (one exists: `recover`, `Uniform2754ImagesKeptBytes.lean:35`)
-wins with probability close to 1, apart from the cutoff event. The conclusion says at most Q/2^127.
-The theorem is still consistent: `okRun` does not see `check`; `exec` sees `z` only through the
+wins with probability close to 1, apart from the cutoff event (its empty signing log meets
+`WithinLifetime log := log.length ≤ LIFETIME`, `ShrincsGolf/Security.lean:65`, with
+`LIFETIME = 2^40`, `ShrincsGolf/Parameters.lean:36`). The conclusion says at most Q/2^127.
+The theorem stays consistent: `okRun` does not see `check`, and `exec` sees `z` only through the
 failure class, which a check with the same query pattern leaves unchanged; so the hypothesis that
-cannot be met is `receipts` (jointly with `exec`, since they share `dist`, `basis`, `dispatch`),
-whose amount is now about 1. For this `z` the theorem is vacuous, which is correct. The point for
-the real candidate is the other direction: nothing in the theorem's structure makes `receipts` hard
-to state or forces it to carry verification; all of the verification content sits inside an
-unconstructed hypothesis. Whoever constructs `receipts` supplies the coupling: a proof that the real
-install-game win under `k` is dominated by the dispatch awards. That is the reduction.
-
-Not checked: that `WithinLifetime` holds for an empty signing log, which the example uses.
+cannot be met is `receipts` (jointly with `exec`), whose amount is now about 1, and for this `z` the
+theorem is vacuous. For the real candidate, the point is that nothing in the theorem forces
+`receipts` to carry verification: all of that content sits inside an unconstructed hypothesis.
+Whoever constructs `receipts` supplies the coupling, the real install-game win under `k` dominated
+by the dispatch awards. That is the reduction.
 
 ## 5. Where the proved facts stop
 
-From a sixth read-only audit, 24 December. Here `…` stands for `Uniform2754TransportBottomDriverOuter`.
+From a sixth read-only audit, 24 December.
 
 **The objects.** `Network` (`…MeterNetwork.lean:34`) has fields `sz`, `c`, `ss`, `fallback`,
-`source`. `Network.Valid` (`…MeterActual.lean:39`) has four fields: `consistent`, `pk` (the
-network's keygen returns its own `pk`), `floor` (keygen makes at least 3 calls) and `low` (every
-sign makes at least 1). `Dispatch Q` (`…MeterDispatch.lean:33`) picks a network per table and mask;
+`source`. `Network.Valid` (`…MeterActual.lean:39`): `consistent`, `pk`, `floor` (keygen makes at
+least 3 calls), `low` (every sign at least 1). `Dispatch Q` (`…MeterDispatch.lean:33`) picks a network per table and mask;
 `applyAt U` is at :41. `OutsideOK` (`…ServiceReplay.lean:56`) has fields `read` and `sign`.
 `Certified` (`…ServiceFinish.lean:62`) is `Delivered` and, for every row, `Returned` and
 `Faithful`. `Kept.Execution` (`…PhysicalKeptExecution.lean:51`) has `valid` (:55: a kept win
 gives `(applyAt U).Valid`) and `compare` (:56-65: on coupled pairs with a kept win, `OutsideOK` and
 `¬ Certified`). The unkept `Execution` (`…PhysicalExecution.lean:59`) and `Dispatch.Inputs`
-(`…MeterProgram.lean:34`, fields :39-40) carry the same two fields without `keep`.
+(`…MeterProgram.lean:34`, :39-40) carry the same two fields without `keep`.
 
 **No producers.** No theorem on `main` concludes `Network.Valid`, `(applyAt U).Valid`, `OutsideOK`
-or `¬ Certified` for any network: each occurs only as a hypothesis or a structure field.
-`Certified` is proved only positively, by `certify` (`…ServiceFinish.lean:66`, from `Delivered`)
+or `¬ Certified` for any network. `Certified` is proved only positively, by `certify` (`…ServiceFinish.lean:66`, from `Delivered`)
 and `clean` (:91, from `Coupled`, `Passed`, `OutsideOK` and `combined < 1`). Every `Network`,
 `Dispatch`, `Basis` or `Execution` term on `main` is a binder or a transform of one:
 `Dispatch.fixed` (`…MeterRecord.lean:35`, from a network `v`), `plugged`
@@ -159,16 +171,15 @@ is consumed by `supply` (`…PhysicalKeptExecution.lean:66`).
 
 **The proved facts, and how high each goes.**
 
-- Tree safety: `under_safe` (`Uniform2754TransportBottomDriverUnderCap.lean:30`) gives
-  `Network.safe` (`…MeterNetwork.lean:61`) and `capped` / `payable` (`…MeterPayable.lean:41`, :43),
-  which hold for any network under `perm` and `fires` only.
-- Openness: `opened` (`…ServiceOpen.lean:65`) and `open_region`
-  (`Uniform2754TransportBottomDriverCoupling.lean:38`), with no further hypotheses.
+- Tree safety: `under_safe` (`Uniform2754TransportBottomDriverUnderCap.lean:30`) gives `Network.safe`
+  (`…MeterNetwork.lean:61`) and `capped` / `payable` (`…MeterPayable.lean:41`, :43), for any
+  network under `perm` and `fires` only. Openness: `opened` (`…ServiceOpen.lean:65`) and
+  `open_region` (`Uniform2754TransportBottomDriverCoupling.lean:38`), with no further hypotheses.
 - Matching: `history_match` (`Uniform2754TransportTapeKeys.lean:14`, under `Reads`) feeds
   `keeps_draw` (`Uniform2754TransportBottomDriverReplay.lean:16`) and `portion_safe`
-  (`…ServiceSafe.lean:35`); none concludes an execution field.
-- Budget: `joint_budget` (`…ServiceJoint.lean:46`): the summed mean of `combined` over the
-  accepted tables is at most their number times `cost x n`.
+  (`…ServiceSafe.lean:35`); none concludes an execution field. Budget: `joint_budget`
+  (`…ServiceJoint.lean:46`): the summed mean of `combined` over the accepted tables is at most
+  their number times `cost x n`.
 
 All of them meet the execution content at one structure, `Events` (`…ServiceBill.lean:56`) or its
 tagged twin `SignalEvents` (`…ServiceSignal.lean:40`). The highest theorems that combine them,
@@ -184,10 +195,10 @@ reaches `Dispatch.Inputs.valid` and `.compare` and stops there.
 win), while `compare` demands `OutsideOK` together with `¬ Certified`. Together they force
 `combined ≥ 1` on every coupled kept win, that is, `compare` asserts there is no coupled clean win.
 
-**Satisfiable, and not determined.** `Kept.Execution` is trivially inhabited with
-`keep := fun _ => False`. Whether the unkept `Execution` or `Dispatch.Inputs` is satisfiable
-non-vacuously was not determined: they are vacuous only if `wins` never holds for the chosen `sk`
-and `oracle`, and `wins` depends on the adversary inside the network.
+**Satisfiable, and not determined.** `Kept.Execution` is trivially inhabited (section 3). Whether
+the unkept `Execution` or `Dispatch.Inputs` is satisfiable non-vacuously was not determined: they
+are vacuous only if `wins` never holds for the chosen `sk` and `oracle`, which depends on the
+adversary inside the network.
 
 ## 6. The program object and the submission
 
@@ -195,11 +206,13 @@ and `oracle`, and `wins` depends on the adversary inside the network.
 `z : Service` (`Uniform2754ImagesKeptCache.lean:34`) with fields `key`, `localRun`, `check`.
 `service` (:39) fixes `prepare := prep` (:32), the cached top-tree build, and copies `key` and
 `check` unchanged; `engine` (`Uniform2754ImagesKeptMachine.lean:49`) and `programs`
-(`Uniform2754ImagesKeptProgram.lean:52`) make verify one hash query followed by `z.check` (`verify`,
-:48). `candidateRun z` has the type `Programs Kept.size` (`Programs` at
-`Alias29ColumnContest.lean:46`; `Kept.size = ⟨2754⟩`, `Uniform2754ImagesKeptBytes.lean:10`), the
-same type as `machinePrograms sub` (`Alias29ColumnContest.lean:49`). Nothing on `main` states an
-equation or a domination between them.
+(`Uniform2754ImagesKeptProgram.lean:52`) make keygen `z.key sk` unchanged (:53); sign one hash
+query at `secretAt sk m`, then `z.prepare` (that is, `prep`), then `run` with 2^26 attempts and
+budget 26, one query per attempt (`sign`, :44-47; `run`, :32); and verify `unpack` (no query on
+failure), one hash query, then `z.check` (`verify`, :48-51). `candidateRun z : Programs Kept.size`
+(`Programs` at `Alias29ColumnContest.lean:46`; `Kept.size = ⟨2754⟩`,
+`Uniform2754ImagesKeptBytes.lean:10`), the type of `machinePrograms sub` (:49) when `sub.sizes` is
+`Kept.size`. Nothing on `main` states an equation or a domination between them.
 
 Free in the top theorem: `key` and `check` (no hypothesis constrains them) and, beyond
 `LocalMatches`, `localRun`. There is no concrete `Service` term on `main`.
@@ -209,86 +222,127 @@ Three things are missing to reach a submission:
 1. a concrete `z`: a `key`, a `localRun` mirroring the per-attempt work of the sign image, and a
    `check` mirroring verify;
 2. `LocalMatches` for that `z`;
-3. a link from `machinePrograms` of the submission to `candidateRun z`: output equality per program
-   and call domination for sign. This is the shape of the premises `hout` and `hcalls` of
-   `security_of_ideal` (`Alias29ColumnContest.lean:563`), which turns `IdealSecure ideal` (:80, all
-   adversaries and all `Q ≥ 1`) into `sub.Security`.
+3. a link from `machinePrograms` of the submission to `candidateRun z`: the premises `hout` and
+   `hcalls` of `security_of_ideal` (`Alias29ColumnContest.lean:563`), which turns
+   `IdealSecure ideal` (:80) into `sub.Security`; `normalize` (`Alias29ColumnSecurity.lean:48`)
+   rewrites the top's bound `ENNReal.ofReal ((Q·(1/2^127) : ℚ) : ℝ)` as `Q/2^SECURITY_BITS`
+   (`SECURITY_BITS = 127`, `ShrincsGolf/Parameters.lean:40`). Section 7 gives the rest.
 
 Status of item 3 for the old point and the candidates: checklist 2.4.2 (`okRun`) and section 3.
 
-## 7. Two games
+## 7. What a wrapper to `Submission.Security` needs
+
+By reading; nothing here is built. The template is `Ledger.security`
+(`Alias29ColumnSecurity.lean:58-84`): `security_of_ideal`, then `normalize`, then a split on `Q`.
+
+**A family premise.** `Q`, `E` with `Fintype E` (`Uniform2754FinalMessages21.lean:27-28`), `z` and
+`opponent` (:49) are section variables the statement mentions, so after the section closes
+`fundedMessages21` is universal in them (binder order and implicitness not confirmed by a build).
+But `E`, `dist`, `basis`, `dispatch`, `exec` and `receipts` depend on `opponent` and `Q` (through
+`RunKey z opponent`, `Dispatch Q` and the receipt amount); only `okRun` and the prices do not. So a
+wrapper needs `fam : ∀ opponent Q, 3 ≤ Q → Q ≤ 2^127 → Nonempty (…)` over a structure bundling
+those six, with `okRun` and the prices given once, in the style of `Ledger.security` (:63-64):
+`(kg : ∀ h sk, 3 ≤ calls h (ideal .keygen sk))` and
+`(red : ∀ player Q, 3 ≤ Q → Q ≤ 2^127 → Nonempty (Reduction ideal player Q))`.
+
+**Ranges of `Q`.** Premises in source: `fundedMessages21` (:84) and `fundedResampled21`
+(`Uniform2754FinalFixed21.lean:96`): `(low : 3 ≤ Q) (hi : Q-2 ≤ 2^127)`. `externalSearchBound`
+(`Alias29ColumnGame.lean:56`): `(low : 1 ≤ q) (hi : q ≤ 2^127) (hn : n ≤ 2^41)`, called at
+`q = Q-2`. `security_below_keygen_of` (`Alias29ColumnContest.lean:584`):
+`(hkg : ∀ h sk, K ≤ calls h (programs .keygen sk))` and `(hQ : Q < K)`, giving probability 0.
+`IdealSecure` (:80) and `Submission.Security` (`ShrincsGolf/Statements.lean:55`): every adversary
+and every `Q` with `1 ≤ Q`. `charge_fit`: `(hi : q ≤ 2^127)`. `horizon_fixed`
+(`Uniform2754FinalFixedLoss.lean:18`): `(h : 3 ≤ Q)`. So `3 ≤ Q ≤ 2^127` closes from `fam` as in
+`Ledger.security` (`hi` by `omega`, then `normalize`); `Q > 2^127` closes by `probEvent_le_one`
+(:77), the bound being at least 1; `Q ∈ {1, 2}` needs `security_below_keygen_of (candidateRun z) 3`,
+that is `∀ h sk, 3 ≤ calls h (z.key sk)`, a new premise on the free field `z.key`. A floor on the
+machine does not transfer: `hcalls` bounds the ideal's calls by the machine's, the wrong direction.
+A variant of `security_of_ideal` that splits on `Q` and uses the machine's floor with
+`machine_experiment` (Contest:120) below 3 would avoid it; it is not on `main` (about twenty lines
+by the auditor's estimate).
+
+**`hout` and `hcalls`** (`security_of_ideal`, Contest:565-568), with `ideal := candidateRun z`:
+
+    (hout : ∀ (h : Hash) (p : Program) (input : Input sub.sizes p),
+      (evalWithAnswerFn h (sub.run p input)).output = evalWithAnswerFn h (ideal p input))
+    (hcalls : ∀ (h : Hash) (p : Program) (input : Input sub.sizes p),
+      calls h (ideal p input) ≤ calls h (sub.run p input))
+
+`hout` is equality of outputs for every hash function, not only random ones, per program: keygen
+equal to `z.key`; sign equal to `sign` byte for byte, `pack (stamp t b)` and every `none` case
+(prepare fails, attempts or budget run out) included; verify equal to `unpack`, one query,
+`z.check`. `hcalls` for sign charges the `secretAt` query, the full `prep` on every call
+(`prep_cost`, `Uniform2754ImagesKeptCache.lean:46`: as many calls as `root`) and every per-attempt
+query; the image must make at least that many for every `h`. **Sizes:** `ideal` has type
+`Programs sub.sizes`, so `sub.sizes` must reduce to `Kept.size = ⟨2754⟩` (section 6).
+
+With `fam`, `okRun`, the price facts, the key floor, `hout`, `hcalls` and the sizes, nothing else is
+needed by `security_of_ideal`, by reading. In the global line (section 9), `fam` bundles the single
+inequality `global` instead of per-key receipts.
+
+## 8. Two games
 
 The top bounds the competition game over concrete programs: `experiment` / `InstallGame`
 (`Uniform2754FinalGame21.lean`: `after` :16, `wins` :23, `withKey` :24, `domain` :26, `eager` :28).
 It has its own lazy-to-eager table step, `InstallGame.eager`.
 
-The older abstract model is `run` / `detGame`
+The older abstract model, the message-search model of the 2,755-era chain, is `run` / `detGame`
 (`ShrincsGolfCandidate/Bgs4/Ext2899/DetachedGameR97.lean`: `Prm` :45, `Adv` :55, `run` :220,
-`detGame` :250), the message-search model of the 2,755-era chain. Its lazy-to-eager result is
-`main_rep` (`ShrincsGolfCandidate/Bgs4/Ext2899/DetFMLazyEager.lean:1228`): for every adversary, the
-law of a function of the early count under `run` with empty streams equals an average over an eager
-product law (`RepAt`, :525; `Psi`, :513). `detGame_eq_blind`
-(`ShrincsGolfCandidate/Bgs4/Ext2899/BlindGameR97.lean:128`) extends it to nonempty streams for
-statistics of the core.
+`detGame` :250). Its lazy-to-eager result `main_rep` (`DetFMLazyEager.lean:1228`, same folder)
+equates, for every adversary, the law of a function of the early count under `run` with empty
+streams with an average over an eager product law (`RepAt`, :525; `Psi`, :513); `detGame_eq_blind`
+(`BlindGameR97.lean:128`, same folder) extends it to nonempty streams for statistics of the core.
 
-Why it does not transfer as is:
+It does not transfer as is: no theorem on `main` links `InstallGame` to `run` / `detGame` (a
+simulation from the install trial would be needed); the eager side keeps only the count, so a
+general statistic needs an eager replay of the whole core (the martingale layer is reusable); and
+the law `main_rep` lands on is not the `baseline μ` of `Slots.Receipts`.
 
-- no theorem on `main` links `InstallGame` to `run` / `detGame`; using `main_rep` would need a
-  simulation from the install trial to that model;
-- the eager side keeps only the count, so lifting it to an arbitrary function of the final state
-  needs an eager replay of the whole core with its step lemmas re-proved (the martingale layer is
-  statistic-agnostic and reusable);
-- the law `main_rep` lands on is not the `baseline μ` of `Slots.Receipts`.
+The 2,755-era top had the same coupling step as a hypothesis, `traces` of `externalSearchBound`
+(`Alias29ColumnGame.lean:56`, binder :58); the two constructors of its `Comparison`
+(`Alias29ColumnLift.lean:19`), `countedComparison` (`Alias29ColumnHiddenLift.lean:52`) and
+`Projection.Local.assess` (`Alias29ColumnLocalAvg.lean:35`), have no caller, and its law
+`tapeSample` (`RootEarlyBlind.lean:18`) is an adaptive run's computation tree, not a product law.
 
-The 2,755-era top had the same coupling step as a hypothesis, `traces` of
-`Ledger.externalSearchBound` (`Alias29ColumnGame.lean:56`, binder :58); the two constructors of its
-`Comparison` (`Alias29ColumnLift.lean:19`), `countedComparison` (`Alias29ColumnHiddenLift.lean:52`)
-and `Projection.Local.assess` (`Alias29ColumnLocalAvg.lean:35`), have no caller, and its law,
-`tapeSample` (`RootEarlyBlind.lean:18`), is the computation tree of an adaptive run, not a product
-law. Detail: checklist 2.4.2, `receipts`.
+## 9. Decision recorded
 
-## 8. Decision recorded
+24 December, lead's ruling: the receipts interface is to be global (averaged over keys), not per
+key. The per-key form enters only at `mean_gap_le` (`Uniform2754FinalKept21.lean:82`); `underAverage`
+and `mixed_horizon_fixed` (`Uniform2754FinalFixedLoss.lean:29`) need only an averaged bridge
+(checklist 2.4.2). A theorem `fundedGlobal21` is written on the public branch `bramcohen/amine`; it
+is not yet on `main` and not yet built.
 
-24 December, lead's ruling: the receipts interface is to be taken global (averaged over keys) rather
-than per key. The per-key form enters only at `mean_gap_le` (`Uniform2754FinalKept21.lean:82`);
-`underAverage` and `mixed_horizon_fixed` (`Uniform2754FinalFixedLoss.lean:29`) need only an averaged
-bridge (checklist 2.4.2). A theorem `fundedGlobal21` is written on the public branch
-`bramcohen/amine`; it is not yet on `main` and not yet built.
+In that global line, as written on the branch (a description of unbuilt source text): the per-key
+`receipts`, and with it every `Evidence`, `Slots` and `Receipts` object, is replaced by one
+inequality `global` over the key law `original (runDomain z opponent)`: the mean win probability of
+the refreshed trial is at most the mean of `globalPay …` plus `(Q−2)·perAction`. `dist`, `basis`,
+`dispatch` and `exec` stay free and enter only through `globalPay`. Three restatements follow the
+existing ladder (Guide, Resampled, Messages). What sections 3 and 4 say `receipts` carries,
+`global` carries in that line; the ranges of `Q` are as in section 7.
 
-In that global line, as written on the branch (unbuilt, so this is a description of source text, not
-of a checked theorem): the per-key `receipts` hypothesis, and with it every `Evidence`, `Slots` and
-`Receipts` object, is replaced by one inequality `global` between two means over the key law
-`original (runDomain z opponent)`: the mean win probability of the refreshed trial is at most the
-mean of `globalPay …` plus `(Q−2)·perAction`. `dist`, `basis`, `dispatch` and `exec` stay free and
-enter only through `globalPay`. Three restatements follow the existing ladder (Guide, Resampled,
-Messages). Everything this page says about `fundedMessages21` is unchanged; what sections 3 and 4
-say `receipts` carries, `global` carries in that line. Range of `Q`: the family needs `3 ≤ Q` and
-`Q − 2 ≤ 2^127`; above that range the bound is trivial, and `Q ∈ {1, 2}` needs the keygen call floor
-(as in `Alias29ColumnSecurity.lean`).
+## 10. Not determined by reading
 
-## 9. Not determined by reading
-
-- Whether `exec` is satisfiable for any `z` with a `keep` that means a real win. If it never is, the
-  theorem is vacuous for every `z`. Likewise whether the unkept `Execution` or `Dispatch.Inputs` is
-  satisfiable non-vacuously (section 5).
-- Whether `compare` with `clean` really rules out every coupled clean win (section 5 gives this as a
-  reading, not a Lean check).
+- Whether `exec` is satisfiable for any `z` with a `keep` that means a real win (if never, the
+  theorem is vacuous for every `z`); likewise the unkept `Execution` and `Dispatch.Inputs`.
+- Whether `compare` with `clean` really rules out every coupled clean win (section 5, a reading).
 - The internals of `underAverage` and `mean_gap_le`, so which inequality in that chain does the work
   against a large kept award.
 - Whether a theorem between the `Family` / `Assembled` layers and `FinalReceipts21` derives `Events`
   from a source other than `recordOf`; not every path up was traced.
-- The value of `charge (Q-2)` in `transport`. A definition `charge` exists at
-  `Uniform2754TransportBottomDriverOuterPhysicalExpense.lean:35`; that it is the one `transport`
-  uses was not traced.
-- What `alarm` (behind `Dispatch.tag`) flags exactly.
-- Whether `WithinLifetime` holds for an empty log (used in section 4).
+- That `transport` elaborates with `Expense.charge` (section 3) is confirmed by namespaces and
+  import lines only, not by a build.
+- What `alarm` (behind `Dispatch.tag`) flags exactly; whether every row is a `combined b H`.
+- Whether a submission's `sizes` reduces to `Kept.size` (the installed submission is not in public
+  `src/`), and whether `hout` and `hcalls` can hold for any concrete `z` against the real image:
+  sign in `candidateRun` re-runs `prep`, the whole top-tree build, on every call.
 - Whether `sample`'s adaptive law can be rewritten as a `baseline μ` for some `I` and `μ`.
 - Whether a private conditional supplier of `LocalMatches` or of the receipts discharges the
   coupling for any concrete service (checklist 2.4.2 says not for the installed program).
 - Build and axiom status of everything cited.
 
-## 10. Verification status of this page
+## 11. Verification status of this page
 
 Read-only audits by an external reader, 23–24 December; nothing here was built for the audit. Every
-citation on this page was checked against `src/` on `main` at `94633bc63` on 24 December by grep.
-Where an audit message and the source disagreed, the page follows the source.
+citation on this page was checked against `src/` on `main` at `390f024d4` on 24 December by grep
+(`src/` is unchanged from `94633bc63`, the commit the latest audit read). Where an audit message
+and the source disagreed, the page follows the source.
