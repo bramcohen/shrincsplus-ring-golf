@@ -1,4 +1,5 @@
 import Alias29Settled
+import Uniform2754MarginDefs
 
 /- Scale the checked direct and mean charges, in micro-G.
    This is the budget calculation of the fixed-lane proof, conditional on
@@ -6,7 +7,6 @@ import Alias29Settled
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754
 noncomputable section
 set_option maxHeartbeats 1000000
-def scale : ℚ := 4379 / 4002
 def direct : ℚ := scale * (tableCost (quoteOwners candidatePlan) * 10^6)
 def mean : ℚ := scale * (tableCost (quoteFirst candidatePlan) * 10^6)
 theorem direct_scaled : direct ≤ 1451625629 / 10^5 := by
@@ -18,8 +18,6 @@ theorem mean_scaled : mean ≤ 3107874138 / 10^5 := by
   unfold mean scale
   linarith only [h]
 
-def pad : ℚ := 99998 / 10^10
-def dust : ℚ := scale * (2 / 10^10)
 def pool (p l d v tail : ℚ) := direct + p + l + scale + d + v + tail + dust + pad
 def fits (p l d v tail spare : ℚ) :=
   pool p l d v tail + spare ≤ 22400 ∧
