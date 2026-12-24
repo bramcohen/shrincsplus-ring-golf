@@ -264,8 +264,13 @@ gives
 
     posted four ≤ 958.914184783 + 103.713903664 = 1062.628088447 µG.
 
-The retained amount already includes 0.123 µG. The direct route
-does not require identifying the offset charge with the grid
+The offset price 958.914184783 excludes the truncation fee.
+In [retainedPrice](../../src/Uniform2754ChainRimWarmSweep.lean)
+114–115 that fee is added to the sum of amounts. It cancels
+from both sides of `combinedPrice` when bounding the posted
+table. To bound retained charges add 0.123 µG once to
+1062.628088447, giving **1062.751088447 µG**. The direct route
+requires no identification of the offset charge with the grid
 invoice. No warm witness, repair, implementation or integration
 claim follows from the terminal arithmetic.
 

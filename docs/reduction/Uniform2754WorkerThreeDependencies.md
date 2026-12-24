@@ -8,6 +8,19 @@ As in [Trace](Uniform2754WorkerThreeTrace.md), abbreviate
 `D/`, its `Outer` prefix by `O/`, and `Alias29Column` by `A/`.
 Fix service, opponent and n = Q−2 in [1,2^127].
 
+**Endpoint and status.** The direct route ends at
+[Submission.Security](../../src/ShrincsGolf/Statements.lean) 55–58
+by the [paper corollary below](#from-one-horizon-to-submission-security).
+Its ideal bound at 3 ≤ Q < 2^127 is an open premise. On public
+main at `ce68a3ff1`, [candidateIdealSecure](https://github.com/bramcohen/shrincsplus-ring-golf/blob/ce68a3ff1c531d5a5128d00f267c5d8070f39fc7/src/Uniform2754FinalCandidateSecure.lean#L76-L96)
+and [candidateSecurity](https://github.com/bramcohen/shrincsplus-ring-golf/blob/ce68a3ff1c531d5a5128d00f267c5d8070f39fc7/src/Uniform2754FinalCandidateSecure.lean#L111-L133)
+use [HasCoupling](https://github.com/bramcohen/shrincsplus-ring-golf/blob/ce68a3ff1c531d5a5128d00f267c5d8070f39fc7/src/Uniform2754FinalCandidateSecure.lean#L53-L73). The direct
+argument replaces that input by an expectation bound. It still
+requires a concrete Service, LocalMatches and the comparison to
+the reference law. [Sampling](Uniform2754WorkerThreeSampling.md)
+settles the first line of (12) in its setting. It supplies
+neither an Execution nor the second line.
+
     Pr(win) ≤ Q·2^−127
        ⇐ L ≤ D(n) and the reference experiment comparison
        ⇐ Trace (10) + (12), including the budget for the actual weights.
@@ -104,6 +117,47 @@ here needs only the actual sum. The series also gives `tripleRows_actual`
 in `Uniform2754LightTriplePrice` (25) and `residual_le` in
 `Uniform2754LightResidualBridge` (18–24) for the other two row sums.
 
+## Updated conditional prices at the original caps
+
+For this calculation change the four and high estimates together.
+Use the posted interface of [candidateIdealSecure](https://github.com/bramcohen/shrincsplus-ring-golf/blob/ce68a3ff1c531d5a5128d00f267c5d8070f39fc7/src/Uniform2754FinalCandidateSecure.lean#L76-L85).
+The [last walk](Uniform2754WorkerThreeLastWalk.md) gives
+103.713903664 µG on the natural deck. Assume the compatible
+offset witnesses, repaired `Current` and `afterNine` of
+[Warm](Uniform2754WorkerThreeWarm.md), and all three remaining
+bills on the same assignment. Use the same `three` and `other`
+targets as in the table. Under the ordered, grouping, reserve,
+selector and terminal premises in [Deep §§2–4](Uniform2754WorkerThreeDeep.md),
+take d1 = 569.156, since 596,802,798 / 2^20 < 569.156.
+
+    fourPrice = 958.914184783 + 103.713903664 = 1062.628088447
+    lo = fourPrice + 1870.230649 + 2037.878258 + 0.123
+       = 4970.859995447
+    lo + d1 = 5540.015995447.
+
+Here fourPrice bounds the posted cost at cut 26, in µG.
+The truncation fee is external to this cost. The retained
+bound is 1062.751088447 and already includes it. Likewise
+2037.878258 includes 9.199.
+
+The original limits now have margins 9.140004553 below 4980
+and 225.170784553 below 5765.18678, with d1 ≤ 2731 as well.
+Hence the original [seven-load price](../../src/Uniform2754ReplaySeven.lean)
+37–40 suffices for the arithmetic. Use [fundedGuideGlobal21](https://github.com/bramcohen/shrincsplus-ring-golf/blob/ce68a3ff1c531d5a5128d00f267c5d8070f39fc7/src/Uniform2754FinalGuideGlobal21.lean#L73-L78)
+to construct the ledger for `netComputed choose` via
+`netComputedLedger` and `netChecks`. In the proof of
+[fundedGlobal21](https://github.com/bramcohen/shrincsplus-ring-golf/blob/ce68a3ff1c531d5a5128d00f267c5d8070f39fc7/src/Uniform2754FinalGlobal21.lean#L57-L96) combine that ledger
+with the four bounds via `combinedLedger`, `actual_split`,
+`retained_exact` and `outsideSigned` to obtain `ready`. Then use
+`replayFits Policy.route21 Policy.sevenPrice.1 ready cap2 cap1`. Its room plus gain is nonnegative since
+
+    5765.18678 ≤ (19453.84271 − 13145.55862) · 138/151.
+
+This only checks the cap arithmetic conditional on those inputs.
+In particular it supplies no ordered schedule, three or residual
+certificate or service. The next calculation records why the
+coarser table above motivates the wider route.
+
 ## Why the low price can exceed 4,980
 
 The original signatures of `ClosedHigh.screenedFits`, `ClosedHigh.replayFits`
@@ -156,7 +210,7 @@ schedule lemmas. Indeed,
 Thus lo + d1 ≤ 45798068487/7550000 suffices. The table gives
 **5997.712813**, leaving **10306734977/151000000 > 68.256523**.
 
-**This calculation needs the ten-load direct price from the series.**
+**For the coarser table this calculation needs the ten-load price.**
 Using main’s `Policy.sevenPrice.1` (`ReplaySeven`, 37–40) instead gives
 
     (19453.84271 − 13145.55862) · 138/151 = 43527160221/7550000.
@@ -228,9 +282,17 @@ Then [Submission.Security](../../src/ShrincsGolf/Statements.lean)
 
 ### Program comparison
 
-With equal sizes, the output equality and call inequality of
-[security_of_ideal](../../src/Alias29ColumnContest.lean) 563–580 suffice. A more general
-test uses two fixed public maps at each public key pk and
+With equal sizes use [security_of_ideal_ge](https://github.com/bramcohen/shrincsplus-ring-golf/blob/ce68a3ff1c531d5a5128d00f267c5d8070f39fc7/src/Uniform2754FinalCandidateSecureMachine.lean#L86-L108)
+at Q ≥ 3. Its ideal premise quantifies over all players and
+all such horizons. Input 1 and the trivial large-Q bound give
+that premise. Supply the output equality and call inequality
+there. The older [security_of_ideal](../../src/Alias29ColumnContest.lean)
+563–580 takes full `IdealSecure`, including small Q. For the
+comparison at a single Q one can also use its proof via
+`counted_event_le`, `budget_dom` and `game_dom`.
+
+The following more general comparison with encoders and decoders
+is **paper only**. Use two fixed public maps at each public key pk and
 message m. A map `enc` sends a machine signature to an ideal
 signature. A map `dec` sends an optional ideal signing reply to
 an optional machine reply. Require `dec(none)=none`. The maps
