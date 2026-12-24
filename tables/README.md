@@ -1,10 +1,10 @@
 # Generated tables not included in this repository
 
-The import closure of the 55 roots has 12,195 modules. 1,926 of them (495.33 MiB; the rows of `EXCLUDED.csv`, recounted 23 December) are generated tables: large literal tables, certificates and table wrappers written by scripts. They are not included in this first import. They are reproducible from the scripts in `../generators/` and are being replaced by Lean definitions that compute them.
+The import closure of the 55 roots has 12,195 modules. 1,925 of them (495.02 MiB; the rows of `EXCLUDED.csv`, recounted 24 December) are generated tables: large literal tables, certificates and table wrappers written by scripts. They are not included in this first import. They are reproducible from the scripts in `../generators/` and are being replaced by Lean definitions that compute them.
 
-`EXCLUDED.csv` lists every one with its size, the generator its module header names ("unknown" when the header names none: 1,879 modules) and the classification reason (a = generator named in the header, b = literal density over 60%, c = over 200 KB, d = table family name). For 47 modules the named generator is in `../generators/` under that file name.
+`EXCLUDED.csv` lists every one with its size, the generator its module header names ("unknown" when the header names none: 1,878 modules) and the classification reason (a = generator named in the header, b = literal density over 60%, c = over 200 KB, d = table family name). For 47 modules the named generator is in `../generators/` under that file name.
 
-`python3 tools/build.py --missing-tables` lists which derivation modules import which table (1,706 derivation modules import one directly, 9,762 reach one transitively).
+`python3 tools/build.py --missing-tables` lists which derivation modules import which table (1,625 derivation modules import one directly, 8,631 reach one transitively).
 
 ## Families
 
@@ -53,7 +53,6 @@ The import closure of the 55 roots has 12,195 modules. 1,926 of them (495.33 MiB
 | [Uniform2754PairedLowQ](#uniform2754pairedlowq) | 2 | 0.34 | unknown |
 | [Uniform2754ChainWarmProofTraceLagHornerAnyQ](#uniform2754chainwarmprooftracelaghorneranyq) | 3 | 0.34 | unknown |
 | [Alias29EndWide](#alias29endwide) | 26 | 0.32 | unknown |
-| [Uniform2754ChainWarmProofTraceBooks](#uniform2754chainwarmprooftracebooks) | 1 | 0.32 | unknown |
 | [Uniform2754RimArithmeticDefShutTargetBank](#uniform2754rimarithmeticdefshuttargetbank) | 1 | 0.31 | unknown |
 | [Uniform2754RimArithmeticDefShutSideBank](#uniform2754rimarithmeticdefshutsidebank) | 1 | 0.31 | unknown |
 | [Uniform2754RimArithmeticDefOneBank](#uniform2754rimarithmeticdefonebank) | 1 | 0.31 | unknown |
@@ -2111,12 +2110,6 @@ The import closure of the 55 roots has 12,195 modules. 1,926 of them (495.33 MiB
 | Alias29EndWide23 | 6,676 | unknown |
 | Alias29EndWide24 | 6,012 | unknown |
 | Alias29EndWide25 | 5,287 | unknown |
-
-### Uniform2754ChainWarmProofTraceBooks
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754ChainWarmProofTraceBooks | 334,410 | unknown |
 
 ### Uniform2754RimArithmeticDefShutTargetBank
 

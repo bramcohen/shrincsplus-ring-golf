@@ -21,10 +21,10 @@ that the derivations import are left out for now; [tables/README.md](tables/READ
 
 | Path | Contents |
 |---|---|
-| `src/` | 14,219 `.lean` files, 66.2 MiB (counted 23 December): the hand-written derivation modules, the 7 vendored upstream modules, and the aggregate root `Uniform2754Roots.lean`. The 1,926 generated table modules listed in `tables/EXCLUDED.csv` (495.3 MiB) are generated tables and are not included (see `tables/`). Module names equal file names (`src/<Module>.lean`, dotted names as `src/A/B/C.lean`). |
+| `src/` | 14,221 `.lean` files, 66.2 MiB (counted 24 December): the hand-written derivation modules, the 7 vendored upstream modules, and the aggregate root `Uniform2754Roots.lean`. The 1,925 generated table modules listed in `tables/EXCLUDED.csv` (495.0 MiB) are not included (see `tables/`). Module names equal file names (`src/<Module>.lean`, dotted names as `src/A/B/C.lean`). |
 | `src/ShrincsGolf.lean`, `src/ShrincsGolf/` | The 7 upstream shrincs.golf modules the proofs import (`ShrincsGolf`, `.Statements`, `.Security`, `.Programs`, `.Riscv`, `.Oracle`, `.Parameters`), vendored unchanged from commit `1803805f94703c83f68110b5fda3eb326ce41557` (Apache-2.0, see the `LICENSE` and `THIRD_PARTY_NOTICES.md` next to them). |
 | `src/ShrincsGolfCandidate/Bgs4/` | 17 modules copied unchanged from the bundled `submission/` (not found, to be traced) of shrincs.golf at the pinned commit (Apache-2.0, see the `LICENSE` and `THIRD_PARTY_NOTICES.md` next to them). They are not importable from the upstream Lake package, so they are compiled here. |
-| `tables/` | [README.md](tables/README.md) and `EXCLUDED.csv`: the 1,926 generated table modules that are not included, with their sizes and the generator each one names. |
+| `tables/` | [README.md](tables/README.md) and `EXCLUDED.csv`: the 1,925 generated table modules that are not included, with their sizes and the generator each one names. |
 | `tools/build.py` | Module-by-module checker with a content-hash cache in `.build/`. |
 | `generators/` | Python/C++ scripts that wrote the generated tables, and `generators/recovered/` (sources recovered from the original scratch directories, with their own report and manifest). |
 | `data/` | Small inputs of the generators. Large inputs are listed in [data/README.md](data/README.md) with how to regenerate them. |
@@ -45,10 +45,10 @@ A module builds once every module in its import closure is present:
   `Uniform2754HighSourceOrderedHelper` (2 modules),
   `Uniform2754HighSourceOrderedKernelCoarse` (4 modules),
   `Uniform2754HighSourceOrderedSuper` (6 modules).
-- **The other roots await the tables.** 1,706 derivation modules import a table directly and
-  9,762 reach one transitively. Until the tables are back, there are two ways forward:
+- **The other roots await the tables.** 1,625 derivation modules import a table directly and
+  8,631 reach one transitively. Until the tables are back, there are two ways forward:
   - regenerate them locally into `src/` with the scripts in `generators/`. Only 47 of the
-    1,926 table headers name their generator (recorded in `tables/EXCLUDED.csv`); for the others
+    1,925 table headers name their generator (recorded in `tables/EXCLUDED.csv`); for the others
     the producing script still has to be matched by table family (see `generators/` and `docs/`);
   - or wait for the Lean definitions that are replacing the tables, which are in progress.
 
