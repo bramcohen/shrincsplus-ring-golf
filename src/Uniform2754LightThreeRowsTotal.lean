@@ -5,6 +5,8 @@ least unit of `threeRatioSix`, and rows below six are supplied (row five by `thr
 conclusion is `threeTotal_le` for the combined row bound. No `sorry`. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
 open Contacts Cover Batch Paths Paired
+open _root_.Uniform2754.LightRecordCeiling
+set_option autoImplicit false
 noncomputable section
 namespace FittedLoad
 
