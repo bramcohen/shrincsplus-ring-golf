@@ -133,6 +133,41 @@ This last display still requires the other hypotheses of Deep
 to that inequality. Spending it elsewhere in the proof requires
 showing how the other charges enter the same budget.
 
+### What changes with the original window
+
+The two estimates are upper bounds in ticks. They use the
+same 129 width and load pairs and round each price up once.
+The K column uses [Sites §2, Lemma 1](Uniform2754WorkerThreeEarlySites.md).
+The last column uses `Wave.window` for the depth-eight test.
+Neither calculation subtracts a visited site. The separate
+gap-image estimate in First Lemma 1 is the same in both.
+
+| Term | Per-date caps K | Original window |
+|---|---:|---:|
+| Width 16, loads 29–45 | 211,675,572 | 418,929,713 |
+| Width 32, loads 29–45 | 177,127,020 | 407,803,759 |
+| Width 64, loads 29–45 | 1,690,047 | 3,982,893 |
+| Subtotal for loads 29–45 | 390,492,639 | 830,716,365 |
+| Width 16, loads 46–68 | 1,199,707 | 14,096,015 |
+| Width 32, loads 46–72 | 4,037,459 | 110,546,709 |
+| Width 64, loads 46–73 | 47,150 | 1,949,126 |
+| Subtotal for loads 46–73 | 5,284,316 | 126,591,850 |
+| **B** | **395,776,955** | **957,308,215** |
+| B + J with the same bound on J | 589,485,542 | 1,151,016,802 |
+
+The original window adds 561,531,260 ticks. Its estimate
+exceeds the sufficient B allowance of 861,162,770 by
+96,145,445 ticks. Thus that calculation alone cannot
+establish the target by this test. The estimate using K
+leaves 465,385,815 ticks under the same test.
+
+To compare the row ceilings alone, keep lines starting with
+`row `, remove that prefix and retain one LF per line. In
+increasing load then width order the two SHA-256 digests are
+
+* K, `73c5e2a86135b3000463447a1d2028ba1d6ddb7c07a489aa657e2b4b757a4775`
+* Original window, `ce44c27b296ce1c2b2dac8cf34803bf047e05d715c393df8ae74dea4ad4c36a9`
+
 ## 4. Replay and checks
 
 To check the role of the caps separately, use

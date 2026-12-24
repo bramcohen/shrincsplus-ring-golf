@@ -36,8 +36,16 @@ Line references below are to that revision. The source definitions
 of the load-six inputs are shared with the warm midpoint. The book
 generator is discussed in §5. All arithmetic here is external to
 Lean. In particular a cited theorem identifies a statement or
-proof step in the source. This note does not assume the excluded
-table modules have been rebuilt.
+proof step in the source.
+
+**Rebuild caveat.** With the common module prefix
+`Uniform2754ChainRadiusProofJointShiftLightSix`, the file
+`Ceilings` imports `Packed`. [Share](../../src/Uniform2754ChainRadiusProofJointShiftLightSixShare.lean)
+imports `Rec16B`. [RecAll](../../src/Uniform2754ChainRadiusProofJointShiftLightSixRecAll.lean)
+imports that step and `Rec16C`, `Rec32C` and `Rec64C`. The
+[exclusion list](../../tables/EXCLUDED.csv) includes `Packed`
+and all four steps. The replay reads the visible ceiling and
+counter definitions and checks the inequalities directly.
 
 ## 1. The input and the implication
 
@@ -63,8 +71,8 @@ Here are all the clauses needed in [Prices](../../src/Uniform2754ChainRadiusProo
   the entry at (a,0,h) of `initialRows` if r=0 or `groupInitial r`
   otherwise must vanish. The count used there is 6−b. Taking b
   from 0 through 6 suffices since b≥6 always gives count and r zero.
-* **Live.** Take any w with k+x≤6 and k≤4. For m with first member d,
-  s≤k, require `cached gridUnit 6 d w s m 0` ≤ P(0,min(|m|,2),k,s).
+* **Live.** Take any w with k+x≤6 and k≤4. For `m ∈ Bands.first d`
+  and s≤k, require `cached gridUnit 6 d w s m 0` ≤ P(0,min(|m|,2),k,s).
   Indeed [Bands.first](../../src/Uniform2754OrdinaryHistoryProbePickBandsDirect.lean)
   46 selects d∈m with [due](../../src/Alias29PartialWord.lean) 14–15
   empty at incoming false. A member below d would make its successor
