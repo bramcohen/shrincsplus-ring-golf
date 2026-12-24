@@ -358,7 +358,74 @@ The two unsigned evaluations at one therefore sum to at most
 2·16R·(256R)^l < 2^560. Each coefficient fits before subtraction.
 The odd field at j=l is zero.
 
-**State recursion.** Use [TraceLight](../../src/Uniform2754ChainWarmProofTraceLight.lean)
+### Width of each book row and of the accumulated stock
+
+The following argument applies to the books through degree 28.
+For a four-bit mask m and target word, [grid and ranks](../../src/Uniform2754ChainWarmProofTraceGenerate.lean)
+14–42 count the words strictly below in the selected coordinates.
+Indeed each prefix step adds along just one digit, and a selected
+zero digit forces the result to zero. Thus 0≤f[m]≤R and f[0]=R,
+with multiplicities. In [entrants](../../src/Uniform2754ChainWarmProofTraceGenerate.lean) 44–55 let
+ν be the phase parameter n. For one retained position i≤3,
+sum the stop and carry contributions at X=1. They are at most
+
+    R (16 + 16ν + Σ_(i<j<4) 2^(4+i−j) + 2^(i+1))
+       = (32+16ν) R.
+
+The sum in the middle is 16−2^(i+1). The term j=4 uses
+the carry weight 2^(i+1) and no higher bit of m can be set.
+Any omitted stop term only lowers the sum. In the first eight
+books ν∈{0,2}. Each half contains at most two positions,
+so L(1),H(1)≤128R and **(L+H)(1)≤256R**. Removing more
+initial positions preserves these inequalities. In the last
+book ν=1, giving 96R per half.
+
+The center at one is at most (8+4+2+1+1)R=16R. Thus the
+sum of all six fields in [row](../../src/Uniform2754ChainWarmProofTraceGenerate.lean) 58–66 is
+at most (16+6(32+16ν))R. For ν=0,2 and R≤1445 this is
+at most 578000. For ν=1 and R=2025 it is at most 615600.
+In particular the test against 620000 succeeds and each
+20-bit digit fits. [histogram](../../src/Uniform2754ChainWarmProofTraceGenerate.lean) 70–81
+accumulates at most R≤2025 copies in any 11-bit frequency.
+This proves the row claim independently of the order in
+which the histogram assigns indices.
+
+For the original 560-bit fields one can also use the existing
+coarser proof. Apply [link and good](../../src/Uniform2754ChainWarmProofTraceLink.lean) 31–101 to
+each catalogue in the [book selection](../../src/Uniform2754ChainWarmProofTraceGenerate.lean) 88–112.
+Unfold [stocks and fold](../../src/Uniform2754ChainWarmProofTraceQuote.lean) 15–19 to identify their
+composition with [mass](../../src/Uniform2754ChainWarmProofTraceCore.lean) 36–42. At k+m+t≤28,
+[groupBound and groupEval](../../src/Uniform2754ChainWarmProofTraceCarry.lean) 75–99 bound the
+unsigned group polynomial at one by 16 · 2025 · 620000^28
+and identify its evaluation at the base with the stock sum.
+Twice this bound is strictly below 2^555. Apply
+[groupOne and groupPlus](../../src/Uniform2754ChainWarmProofTraceCarry.lean) 101–122 to the
+single sums p,a and the two sums r+a,s+p in `estimate`.
+Hence the digits at [TraceQuote](../../src/Uniform2754ChainWarmProofTraceQuote.lean) 36–45 are
+the corresponding coefficient sums before subtraction.
+The sharper 256R bound above justifies the smaller fields
+in [High regions §2](Uniform2754WorkerThreeHighWalk.md).
+
+For a separate finite check run the following from the
+repository root.
+
+```sh
+python3 -IB docs/reduction/scripts/Uniform2754WorkerThreeStocks.py
+```
+
+[Stocks](scripts/Uniform2754WorkerThreeStocks.py) uses strict
+comparisons between alphabet words and sums over supersets
+to compute f. It packs and reads back the six fields and
+frequencies, then compares the full multiset of three forms
+in each bin to the replay. All 144 bins agree, representing
+103,120 target and mask pairs with multiplicity. The largest
+(L+H)(1) is 369920 for the eight prefix books and 388800
+for the last book. This check is independent of the cumulative
+grid used by the rank code. Both paths read the same alphabet.
+
+### State recursion
+
+Use [TraceLight](../../src/Uniform2754ChainWarmProofTraceLight.lean)
 66–106 and 120–182. At step 0 take the digit for l,k,f from
 `digits`, multiply by choose(6,l)·(u−1)^(6−l), scale by
 2¹⁹²/(u⁶·2⁵⁰⁰) and round up. Apply both threshold tests in

@@ -243,7 +243,11 @@ endpoint bound is **at least** W_K. Using the shortcut for c_t
 therefore requires this equality check. The induction above
 proves N≤W_K without that check.
 
-For example at q=29, t=0 we have s=10, r=3 and U_13=202.
+For example at q=29, t=0 we have s=10 and r=3.
+[EarlyWave](scripts/Uniform2754WorkerThreeEarlyWave.py) generates U at
+run time by `bounds` in `book(29)`. Reading `reach(book(29)[0],13)`
+gives U_13=202. The value `reach(cap(29),13)` comes directly
+from the stored `cap29` field.
 Thus N≤⌊(202+203)/8⌋=50 and c_0=206. With just the z word
 the field at 13 is 307, giving N≤⌊(307+203)/8⌋=63 and c_0=193.
 
