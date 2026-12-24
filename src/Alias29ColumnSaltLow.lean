@@ -12,7 +12,7 @@ set_option maxHeartbeats 300000
 set_option maxRecDepth 3200
 set_option exponentiation.threshold 10000
 
-/-- UNTESTED. The key bytes at address 0 survive the message write at 48, for an abstract state `s`
+/-- The key bytes at address 0 survive the message write at 48, for an abstract state `s`
 (the same shape as `withInput`, with the written region above the read region). -/
 theorem keyFrame (s : MachineState) (sk : SecretKey) (m : Message) :
     At ((s.writeBytesAsWords 0 (bytes sk)).writeBytesAsWords 48 (bytes m)) 0 (bytes sk) := by
@@ -38,7 +38,7 @@ theorem keyFrame (s : MachineState) (sk : SecretKey) (m : Message) :
   unfold MachineState.getByte
   rw [hm]
 
-/-- UNTESTED. Salt words 1 and 2 on an abstract state whose key bytes are at address 0. -/
+/-- Salt words 1 and 2 on an abstract state whose key bytes are at address 0. -/
 theorem saltLowWords (s : MachineState) (sk : SecretKey) (h : At s 0 (bytes sk)) :
     unpackWord (Startup.salt s).2 1 = sk.extractLsb' 0 64 ∧
     unpackWord (Startup.salt s).2 2 = sk.extractLsb' 64 64 := by
@@ -49,7 +49,7 @@ theorem saltLowWords (s : MachineState) (sk : SecretKey) (h : At s 0 (bytes sk))
   · rw [Startup.salt,query_word _ _ _ (show 2 < 8 by omega)]
     exact l.2
 
-/-- UNTESTED. Words 1 and 2 of the secret-salt query are the low 128 bits of the key, for every
+/-- Words 1 and 2 of the secret-salt query are the low 128 bits of the key, for every
 message. The concrete start state is matched once, exactly as in `mData`. -/
 theorem secretLow (sk : SecretKey) (m : Message) :
     unpackWord (secretAt sk m).2 1 = sk.extractLsb' 0 64 ∧
