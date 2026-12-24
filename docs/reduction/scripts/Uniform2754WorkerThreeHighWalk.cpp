@@ -18,7 +18,7 @@ using namespace std;
 using U64 = uint64_t;
 using Wide = unsigned __int128;
 using Key = U64;
-constexpr int N = 20;
+constexpr int N = 29;
 int q, minimumDegree;
 
 template <class... Ts> Key key(Ts... xs) {
@@ -113,7 +113,7 @@ int slot(int a, int b) {
 int sizeOf(int n) {
   return (n + 1) * (n + 2) / 2;
 }
-// These products have at most 19 factors. Their coefficient sum is at most 17^19.
+// These products have at most 28 factors. Their coefficient sum is at most 17^28.
 using Exact = vector<Wide>;
 
 void append(Exact &v, int n, int left, int right) {
@@ -230,14 +230,14 @@ unordered_map<Key, Parts> joined;
 
 void initTables() {
   for (int n = 0; n <= q; ++n) {
-    U64 a = 1, b = 1;
+    Wide a = 1, b = 1;
     for (int i = 0; i <= n; ++i) {
       if (i) {
         a *= n + 1 - i;
         b = b * (n + 1 - i) / i;
       }
-      falling[n][i] = Bound::whole(a);
-      chooseN[n][i] = Bound::whole(b);
+      falling[n][i] = Bound::integer(a);
+      chooseN[n][i] = Bound::integer(b);
     }
   }
   for (int j = 0; j <= min(5, q); ++j) {
@@ -363,7 +363,7 @@ struct Group {
             for (const auto &[t, h, late, unit] : hot[x][tx]) {
               for (int u = 0; u <= n; ++u)
                 for (int l = 0; l <= n - u; ++l)
-                  if (l + h >= minimumDegree)
+                  if (l + h >= minimumDegree && u + t <= 25)
                     price[slot(u, l)] += unit * tariff(s, u + t, late, c + x + u - h, l + h);
             }
             for (auto [k, e, l, off, z] : masks[s]) {
@@ -602,7 +602,7 @@ int main() {
   ios::sync_with_stdio(false);
   cin.tie(nullptr);
   cin >> q >> minimumDegree;
-  assert(cin && 3 <= q && q < N && minimumDegree == (q <= 7 ? 2 : 1));
+  assert(cin && 3 <= q && q < N && minimumDegree == (q <= 7 ? 2 : int(q <= 19)));
   makeHot();
   initTables();
   readGroups();

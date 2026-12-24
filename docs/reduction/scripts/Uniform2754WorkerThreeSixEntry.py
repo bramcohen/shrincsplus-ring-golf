@@ -5,7 +5,7 @@ from functools import cache
 from math import perm
 
 from Uniform2754WorkerThreeSixInputs import S, G, bank, entry, read
-from Uniform2754WorkerThreeSixRank import X, raw
+from Uniform2754WorkerThreeSixRank import X, power, raw
 from Uniform2754WorkerThreeSixFlow import windows, incoming
 
 
@@ -28,7 +28,7 @@ def ceilings():
 def mask_rows(k, e, l, t):
     # Sum both versions of the rank price at block 7. A due position
     # requires two distinct entrants from the corresponding half.
-    assert k + e + l <= 19
+    assert k + e + l <= 28
     wide = e + l > 5
     _, data = raw(4, wide)
     el = 2 * (t & 3).bit_count()
@@ -38,7 +38,7 @@ def mask_rows(k, e, l, t):
     fee = perm(e, el) * perm(l, ll) * 2 ** (4 - t.bit_count()) * (1 if t else 4)
     buckets = Counter()
     for mask, r, c, offers in data:
-        val = fee * r * c**k
+        val = fee * r * power(c, k)
         for lo, hi, prices in offers:
             p = lo ** (e - el) * hi ** (l - ll)
             if t:
@@ -62,7 +62,7 @@ def mask_rows(k, e, l, t):
         for s in range(len(row)):
             x = a % X
             a //= X
-            assert x < 2**432
+            assert x < 2**560
             row[s] += x
         assert a == 0
     return out
