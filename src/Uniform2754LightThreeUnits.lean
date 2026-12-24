@@ -34,20 +34,24 @@ theorem storedRatio_zero (base tags : Fin 3 → ℕ → Menu) (hits : Fin 3 → 
 
 theorem storedRatio_den (base tags : Fin 3 → ℕ → Menu) (hits : Fin 3 → ℕ → ℕ)
     (b : ℕ) (hb : b < 7) (i : Fin 3) : 0 < (storedRatio base tags hits b i).2 := by
-  have hd := ticketRatio_pos i 3 (fun _ => 0) (fun _ => groupMenu Lcap) (fun _ _ => 0)
-    (fun _ _ => 0) b (by omega)
-  by_cases root : b = 0
-  · subst root
-    rw [storedRatio_zero]
-    exact hd
-  by_cases last : b = 6
-  · subst last
-    simp only [storedRatio, if_neg root, if_pos rfl]
-    exact hd
-  · simp only [storedRatio, if_neg root, if_neg last]
-    unfold ticketRatio at hd
-    rw [if_neg (show b ≠ 7 by omega), if_neg root] at hd
-    exact hd
+  have hu : Width (Event.width i) := by fin_cases i <;> unfold Width <;> decide
+  have pos : 0 < Event.width i := by unfold Width at hu; omega
+  have unit (k : ℕ) (hk : k < 8) : 0 < advanceUnit (Event.width i) k 3 (H 3) := by
+    have hd := (Paired.validUnit hu (show k < 11 by omega)).1
+    have hr : 0 < radix k := by unfold radix; split_ifs <;> decide
+    unfold advanceUnit Paired.Duty.Numeric.scale H S
+    positivity
+  unfold storedRatio
+  dsimp only
+  split
+  · exact Nat.mul_pos (pow_pos pos _) (unit 0 (by decide))
+  split
+  · unfold threeRatioSix
+    dsimp only
+    exact Nat.mul_pos (pow_pos (show (0:ℕ) < 2 by decide) _) (unit 6 (by decide))
+  · unfold middleCharge
+    dsimp only
+    exact Nat.mul_pos (pow_pos (show (0:ℕ) < 2 by decide) _) (unit b (by omega))
 
 theorem storedPaid (base tags : Fin 3 → ℕ → Menu) (hits : Fin 3 → ℕ → ℕ)
     (b : ℕ) (hb : b < 7) (i : Fin 3) :
