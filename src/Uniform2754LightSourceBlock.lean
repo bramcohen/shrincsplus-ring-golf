@@ -22,6 +22,11 @@ structure SourceTiles (A : BankLoad) (t : Fin 28)
   high : ∀ h, ∀ k ≤ t.val+1, ∀ x ≤ t.val+1-k, ∃ d,
     A.priceTile t d (fun F => F.last h) (last h) k x = true
 
+theorem inputs_upper_first (G : FittedLoad) (t : Fin 28) (first : Window → ℕ)
+    (last : Bool → Window → ℕ) :
+    ({ ((G.upperSources G.first last).inputs t) with first := first } : TicketInputs) =
+      (G.upperSources first last).inputs t := rfl
+
 theorem SourceTiles.block {A : BankLoad} {t : Fin 28} {cap : ℕ}
     {first : Window → ℕ} {last : Bool → Window → ℕ}
     (ok : A.SourceTiles t first last) (lo : 2 ≤ t.val) (valid : (A.load t).Unpacked t)
@@ -31,7 +36,10 @@ theorem SourceTiles.block {A : BankLoad} {t : Fin 28} {cap : ℕ}
   have good : F.Unpacked t := valid.upper _ last (fun _ _ => le_rfl)
     (fun h => price_of_tiles A t (fun B => B.last h) (last h) (ok.high h))
   have le : (F.inputs t).total t ≤ (((A.load t).upperSources first last).inputs t).total t :=
-    TicketInputs.total_le_firstCache (F.inputs t) t first (A.firstCache_of_tiles t first ok.low)
+    by
+    rw [← inputs_upper_first (A.load t) t first last]
+    exact TicketInputs.total_le_firstCache (F.inputs t) t first
+      (A.firstCache_of_tiles t first ok.low)
   exact (localBudget_of_total (cap := cap) lo good (le.trans total)).block
 
 #print axioms SourceTiles.block
