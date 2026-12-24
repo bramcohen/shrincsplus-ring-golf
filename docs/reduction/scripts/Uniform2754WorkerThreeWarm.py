@@ -1,6 +1,9 @@
 """Check the released-status arithmetic in the warm note with integer operations."""
 
+import argparse
+import re
 from itertools import product
+from pathlib import Path
 
 
 def available(i, r, marked):
@@ -76,9 +79,68 @@ def check_idle():
     )
 
 
+# All prices below are in billionths of a micro-G.
+REFERENCE = 113_464_707_401
+TERMINAL = 117_578_906_000
+FIRST = (5, 763, 19_844)
+EXCESS = (350_957_695, 54_625_308, 976_915_953)
+
+
+def check_totals():
+    net = TERMINAL - REFERENCE
+    assert net == 4_114_198_599
+    remaining = net - sum(EXCESS)
+    absolute = TERMINAL - sum(FIRST) - sum(EXCESS)
+    assert remaining == 2_731_699_643
+    assert absolute == 116_196_386_432 == REFERENCE - sum(FIRST) + remaining
+    assert 958_920_000_000 + TERMINAL + 123_000_000 == 1_076_621_906_000
+    print("loads 6 through 28, allowed excess and absolute price", remaining, absolute)
+
+
+def check_source(src):
+    """Match the cited names and constants against the midpoint source layout."""
+
+    def read(stem):
+        return (src / f"Uniform2754Chain{stem}.lean").read_text(encoding="utf-8")
+
+    def entries(text, name):
+        body = text.split("def " + name + " ", 1)[1]
+        values = re.search(r"\[([0-9,\s]+)\s*\]", body)
+        assert values, name
+        nums = tuple(map(int, values[1].split(",")))
+        assert len(nums) == 28
+        return nums
+
+    complete = read("WarmProofCompleteWarm")
+    assert "close afterNine now due allRemaining" in complete
+    assert "afterNine : Funded 9 (936815578798/10^9)" in read("WarmProofAfterNine")
+    proposal = entries(read("WarmProofWarmTail"), "proposal")
+    assert sum(proposal) + 5_815_217 == 952_585_465_757
+    for q in range(10, 29):
+        statement = f"load{q} : Tight.Witness (2^500) {q-1} ({proposal[q-1]}/10^9)"
+        assert statement in read(f"WarmProofTraceLagHornerAnyQ{q}Load"), q
+        assert f"exact L{q}.load{q}" in complete, q
+
+    prefix = "RadiusProofJointShift"
+    reference = entries(read(prefix + "Forecast"), "fiveReference")
+    assert reference[:5] == (0, 0, *FIRST) and sum(reference) == REFERENCE
+    for i, stem in enumerate(("PriceThree", "FourOnce", "FiveTotal"), start=2):
+        price = f"joined {i} ≤ fiveReference {i} + {EXCESS[i-2]}/10^9"
+        assert price in read(prefix + "Light" + stem), i
+    assert "warm := 958920/1000" in read("PhysicalInvoiceBatched")
+    assert "117578906/10^6" in read("PhysicalInvoiceBudget")
+    print("matched the prefix, 19 warm witnesses and the terminal constants")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so that all checks execute.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-dir", type=Path, help="src directory at fdc99f47")
+    args = parser.parse_args()
     check_releases()
     check_frontier()
     check_idle()
+    check_totals()
+    if args.source_dir is not None:
+        check_source(args.source_dir)

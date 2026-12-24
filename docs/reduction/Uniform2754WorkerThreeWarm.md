@@ -5,7 +5,7 @@ bound on the affected histories. The installed factor 8/2048 also
 bounds them. The equality `Current` and even the restricted conclusion
 of `activated` fail with the latter factor. Install the revised rate
 at the history step. The [958.920 µG budget](Uniform2754WorkerThreeDependencies.md#the-four-price-inputs)
-still needs its numerical witnesses.
+requires an integrated rebuild and a terminal sum bound.
 
 Use the [warm source tree](https://github.com/bramcohen/shrincsplus-ring-golf/tree/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src)
 unless another revision is specified. Here `H/` means
@@ -140,8 +140,12 @@ as follows.
 |---|---|
 | [H/DrawPrecise](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a9c97f77c9a6073133dadd0bbdd950cbde5ef6aa/src/Uniform2754OrdinaryHistoryDrawPrecise.lean#L1-L37) | Import `R/WarmBridge`. Change only `pairRate v u none none` to `Warm.basicWeight v 1`. In `onlyLate`, use `Warm.normalScale` and `Warm.basic hu hw (smaller next sub)`. |
 | R/Warm and H/ProbeSignedLast | Add `Warm.narrow`, `Warm.freshAge` and `Warm.basicLaw`. Change the weight in `qualified`, use the new law for pending and released, and use `Warm.normalScale` in `lastLaw`. |
-| H/AgeRate, BucketRate, TimedRate, Cluster | In the no-ticket case of `pairAge`, `pairBucket`, `pairTimed`, `pairCluster` use `Warm.discount v y` in place of reflexivity. |
-| R/Owners and R/Vacant | Return `Warm.basicWeight` in `unclaimed`. In `vacant` use `Warm.assignedNN` and compose `Warm.discount` with the old cap. |
+| H/AgeRate | In `pairAge`, use `Warm.discount v y` for two absent tickets to retain the age upper bound. |
+| H/BucketRate | In `pairBucket`, use `Warm.discount v y` for two absent tickets to retain the bucket upper bound. |
+| H/TimedRate | In `pairTimed`, use `Warm.discount v y` for two absent tickets to retain the timed upper bound. |
+| H/Cluster | In `pairCluster`, use `Warm.discount v y` for two absent tickets to retain the cluster upper bound. |
+| R/Owners | Return `Warm.basicWeight` in `unclaimed` by evaluating the two singleton visits. |
+| R/Vacant | In `vacant` use `Warm.assignedNN` and compose `Warm.discount` with the old cap. |
 | R/WarmSelected | Supply `Temperature.selected : Current` by reflexivity. |
 
 The exact bills `actualFour`, `actualThree`, `totalResidual` and
@@ -163,16 +167,106 @@ signed lemmas in `H/ProbeSignedLast` and `Temperature.current` in
 `R/WarmIdle`. Both single-commit diffs passed separate application
 checks against `a74019b7` and `fdc99f47`. Choose one. Neither older
 tip includes [WarmTail.close](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainWarmProofWarmTail.lean#L85-L89). This review covered source
-and arithmetic only. An integrated Lean build remains open.
+and arithmetic only. Include the generated dependencies when rebuilding.
+The static count covers only the posted top-level sources.
 
-Apply `close` in the revised tree with `Funded 9 (936815578798/10^9)`,
-the proved `Current`, `Due guide E` and all nineteen `Tight.Witness`
-proofs for indices 9 through 27. In particular `Funded` quantifies
-over `Current`. A proof using its old, vacuous interpretation cannot
-be carried over without checking. The terminal price must also fit.
+## What closes the retained line
+
+On the revised midpoint tree, import `R/WarmSelected` and take
+`now = Temperature.selected`. The [prefix](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainWarmProofAfterNine.lean#L10-L14) is
+`Bulk.afterNine : Funded 9 (936815578798/10^9)`.
+[CompleteWarm](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainWarmProofCompleteWarm.lean#L50-L101) assembles the nineteen `Tight.Witness`
+proofs for indices 9 through 27 as `allRemaining`. It proves
+`WarmTail.warmRetained now due` by applying
+`close afterNine now due allRemaining`. The conclusion is
+
+    (∑ i : Fin 26, retainedAt i) ≤ 958920/1000 + dutyPrice E + 123/1000.
+
+The midpoint [batchedTargets](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainPhysicalInvoiceBatched.lean#L11-L15) uses 958.920. Main at
+`a74019b7` uses 951.624. Keep the midpoint target or use the explicit
+bound in `close`. Also rebuild the prefix, since `Funded` quantifies
+over `Current` and the old interpretation was vacuous.
+
+### Terminal charge for the same guide
+
+Take E = `naturalDeck gridUnit`, where [gridUnit](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointOwnerGrid22.lean#L30) is positive.
+Then [naturalChecked](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftDeck.lean#L42-L53) supplies `due : Due guide E`
+without a price hypothesis. [measuredBound](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftJoined.lean#L32-L51) and
+[joinedBound](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftLightJoined.lean#L67-L117) give
+
+    dutyPrice E ≤ (∑ t : Fin 28, measured t) ≤ (∑ t : Fin 28, joined t).
+
+It suffices to bound the last sum by 117.578906 µG. The first two
+entries vanish by `joined`, `measured` and `forwardRate`.
+Work in billionths of a µG. The [fiveReference sum](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftForecast.lean#L50-L54) is
+113,464,707,401. The allowed excess is 4,114,198,599. The following
+source bounds apply on the same deck.
+
+| Load | Reference | Allowed excess used | Proof |
+|---:|---:|---:|---|
+| 3 | 5 | 350,957,695 | [paidJoinedThree](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftLightPriceThree.lean#L59-L79) |
+| 4 | 763 | 54,625,308 | [paidJoinedFourOnce](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftLightFourOnce.lean#L49-L57) |
+| 5 | 19,844 | 976,915,953 | [paidJoinedFive](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftLightFiveTotal.lean#L58-L66) |
+
+For loads 6 through 28 the **open sufficient check** is therefore
+
+    ∑ (joined t − fiveReference t) ≤ 2.731699643 µG,    5 ≤ t.val ≤ 27,
+
+or equivalently ∑ joined t ≤ **116.196386432 µG** on that range.
+Keep the differences signed. The last three lines of the proof of
+[joinedPaid](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftLightJoined.lean#L125-L132) give the sum argument independently of its
+warm policy. With this check, `WarmTail.batchedRetained now due`
+applied to the terminal bound yields **1,076.621906 µG** including
+the fee. Neither the rebuild nor this remaining sum follows from the
+reference figures.
+
+### Which computation to finish
+
+I recommend `naturalDeck gridUnit` because it reuses the most checked
+work I found. This is a comparison of proof obligations. I have no
+end-to-end timing comparison. The [ten-menu allocation](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofTenBudget.lean#L14-L39)
+asks for all 26 nonzero-load row bounds on `chargedDeck` and their sum.
+The natural deck already has the three bounds above and a reduction
+to eight stages per load. Its computation reuses the warm prefix
+streams with terminal charges. Each row needs a proof of its ceiling.
+
+* **Loads 6–19.** [joined](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftLightJoined.lean#L67-L117) already uses
+  the settings and stage reduction for each of these loads. For each
+  width i and stage p = 0,…,7, bound the sum over the four positions d
+  in [subtotal](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftLightTotal.lean#L118-L157), including the width weight
+  and conversion to µG. Stage 0 uses the marked prefix weights at 6
+  and the five-contact terminal price. Stages 1–6 use the earlier
+  weights, grouped by young state, and a shared continuation table.
+  Stage 7 uses the binomial root sum. Keep the carried mass in
+  [prescribed](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftMass.lean#L57-L66) and the indicated integer
+  denominators. Round each combined width and stage price up once.
+* **Load 6 has a shortcut.** [Six.TaggedOK.bill](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftLightSixTransfer.lean#L162-L216)
+  accepts three verified counters and 24 upper bounds in billionths.
+  Its `readyInvoice` needs the menu inequalities, a valid starting fee
+  and six checked transitions per width. The `TaggedOK` hypothesis
+  [requires q ≤ 6](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftLightSixTransfer.lean#L69-L76). For larger loads,
+  use the general stage sum or prove a wider bound.
+* **Loads 20–28.** Here `joined t = measured t`. Following
+  [ReplayQ19](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftReplayQ19.lean#L10-L94), supply the settings,
+  [Check](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftReplayTotal.lean#L43-L63) and [ready](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftLightTop.lean#L54-L59)
+  for each new load. Apply `flightUpper` and `entire` to reach the same
+  eight stages. With only `Check`, `loadUpper` allows a direct bound
+  on `loadReplay`.
+
+That plan has 23·3·8 = **552 width and stage sums**. Sum the ceilings
+and compare with 116.196386432 µG. The number of sums excludes the
+work of generating and checking their inputs. For the load-five proof,
+`fdc99f47` omits [FiveFlat](https://github.com/bramcohen/shrincsplus-ring-golf/blob/7a03564af29e6cb62d7cad2626e4cb7b18e06fc7/src/Uniform2754ChainRadiusProofJointShiftLightFiveFlat.lean#L1)
+and [FiveMenus](https://github.com/bramcohen/shrincsplus-ring-golf/blob/7a03564af29e6cb62d7cad2626e4cb7b18e06fc7/src/Uniform2754ChainRadiusProofJointShiftLightFiveMenus.lean#L1-L2).
+Both are available at the linked revision. The same midpoint also
+lists SixMenus, SixPacked and SixRec16B, 16C, 32C, 64C among the
+[excluded modules](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/tables/EXCLUDED.csv).
+Reconstruct missing dependencies before relying on an integrated check.
 
 Run [the integer checks](scripts/Uniform2754WorkerThreeWarm.py) with
 `python3 -IB docs/reduction/scripts/Uniform2754WorkerThreeWarm.py`.
 They cover 207 allowed released statuses at index nine (34 changed),
 1,633 admissible pin inequalities, the two frontier bounds and the
-failed quote. They do not enumerate histories or certify the budget.
+failed quote. To match the load witnesses and price constants to
+source, add `--source-dir` followed by the path to `src` at `fdc99f47`.
+The script does not check Lean proofs or evaluate the open sum.
