@@ -28,7 +28,7 @@ theorem rootUnits_eq (F : FittedLoad) (t : Fin 28) (i : Fin 3)
   have num := FitMenu.root_of_predecessor (Event.width i) (t.val+1) (F.base i)
     F.last _ hits (saved.exact 5 le_rfl) ok
   simp only [TicketInputs.bill, autoBill, TicketInputs.ratio, dif_pos i.isLt,
-    ticketRatio, if_neg (by decide : (0 : ℕ) ≠ 7), if_pos rfl]
+    ticketRatio, if_neg (by decide : (0 : ℕ) ≠ 7), if_pos rfl, ↓reduceIte]
   change leastUnit (ticketRoot (Event.width i) (t.val+1)
     (FitMenu.chain (Event.width i) (t.val+1) (F.base i) F.last 6),
     (Event.width i)^(t.val+1) * advanceUnit (Event.width i) 0 (t.val+1) (H (t.val+1)))
