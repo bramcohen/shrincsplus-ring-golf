@@ -1,29 +1,12 @@
 /-
 Uniform2754Roots: aggregate root of the uniform2754 proof closure.
-It imports the 55 roots of the closure (12,195 modules). This repository holds
-the 10,114 hand-written derivation modules of that closure; the 2,081 generated
-table modules are not included yet (tables/README.md), so this module, and every root
-whose closure reaches a table, does not build yet. These roots build now:
-  Uniform2754ChainCount
-  Uniform2754ChainSlot
-  Uniform2754ChainStorePack
-  Uniform2754ChainWitness
-  Uniform2754HighDeep
-  Uniform2754HighEndpointMaclaurin
-  Uniform2754HighSourceOrderedHelper
-  Uniform2754HighSourceOrderedKernelCoarse
-  Uniform2754HighSourceOrderedSuper
-9 of the roots are themselves generated tables:
-  Uniform2754ChainCompactHighAudit30
-  Uniform2754ChainCompactHighAudit34
-  Uniform2754ChainCompactHighAudit44
-  Uniform2754ChainCompactHighWrapper
-  Uniform2754ChainCompactPilot
-  Uniform2754ChainWarmProofFiveTightPrice
-  Uniform2754ChainWarmProofTraceLagHornerAnyQ9Load
-  Uniform2754ChainWarmProofTraceLagHornerMenuQ8Load
-  Uniform2754HighLoadGapPlan
-See docs/CHAIN_PLAN.md for the plan these roots belong to.
+This module imports the 55 roots below. Some roots and their dependencies
+are generated tables omitted from src/ (see tables/README.md).
+
+Run `python3 tools/buildable.py --roots` for the current status of each root.
+“Buildable” means all local imports are present, not that Lean checked the root.
+See docs/CHECKLIST.md §4.4 for fresh-clone status and docs/CHAIN_PLAN.md for
+the plan these roots belong to.
 -/
 import Uniform2753Gate
 import Uniform2753Projected
