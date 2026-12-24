@@ -1,12 +1,12 @@
 # What an Incomplete row is made of
 
-**Target.** This note concerns the few-time-signature price lines and their build, which the 2,753 line and the 2,752 candidate both keep ([CHECKLIST.md](CHECKLIST.md), section 2.1).
+**Target.** This note concerns checklist item 2.1.5, the `incomplete` price line, which the 2,753 line and the 2,752 candidate both keep ([CHECKLIST.md](CHECKLIST.md), item 2.1.5). Terms: [docs/GLOSSARY.md](GLOSSARY.md).
 
 This note lists every stored input of one row of the Incomplete line (D2, 482 μG; 482 is the quote for the 2,753 line, the batched target on `main` is 508.13: docs/SKELETON.md:685), as read from `pack_join_incomp.py` (not in the public tree, nor are the other `pack_join_incomp_*.py` scripts named below). It is the size of the job behind the hypothesis `incomplete : totalCost gapRows ≤ p.gap` of [physicalLow](../src/Uniform2754ChainPhysicalInvoiceSplit.lean). Nothing here is proved. Counts marked *measured* were computed from the scripts; the rest are read from the source.
 
 ## The row
 
-`run` writes one row per (width, load q, first failure t): 84 (width, q) pairs and t = 2…31, 2,520 rows in `pack_join_incomp.csv`. A row is `calc(u, q, t, A)`, where A is the prefix moment vector of the cell. For each gap length l up to `gap(q, t + 11)` it takes the smaller of two branches and doubles it:
+`run` writes one row per (width, load q, first failure t): 84 (width, q) pairs and t = 2…31, 2,520 rows in `pack_join_incomp.csv` (more than the 2,025 cells of [IncompleteRowsSound.md](IncompleteRowsSound.md): 84 matches 3 widths × 28 loads, q = 1…28, the full index `Fin 3 → Fin 28` of `GapData` in `src/Uniform2754IncompleteRowsSound.lean:186`, and t = 2…31 are the dates of `Ordinary2754.interior`, `src/Uniform2754OrdinarySplit.lean:11-12`; the Lean obligation `IncompleteRowsSound` covers only q ≥ 4 and t ≤ 28, so 495 of these rows are outside it; the match of 84 with 3 × 28 is by count, since `pack_join_incomp.py` is not public). A row is `calc(u, q, t, A)`, where A is the prefix moment vector of the cell. For each gap length l up to `gap(q, t + 11)` it takes the smaller of two branches and doubles it:
 
 * the tilt branch, `long(q, t, m, l)` against `premium(p, 0)`;
 * for l ≤ 8 and t > 1, the second-forest branch: the sum over degrees k of `forest(q, t, l)[k]` times `mass(l, k)`.

@@ -1,6 +1,6 @@
 # From physical assignments to the Incomplete bill
 
-**Target.** This note concerns the few-time-signature price lines and their build, which the 2,753 line and the 2,752 candidate both keep ([CHECKLIST.md](CHECKLIST.md), section 2.1).
+**Target.** This note concerns checklist item 2.1.5, the `incomplete` price line, which the 2,753 line and the 2,752 candidate both keep ([CHECKLIST.md](CHECKLIST.md), item 2.1.5). Terms: [docs/GLOSSARY.md](GLOSSARY.md).
 
 The remaining proof goal is `Assembly.Paid D`. The following dependencies separate the probability argument from the tables supplied for a particular D.
 

@@ -3,7 +3,7 @@
 Written by primary, 18 Dec 2026, from Bram's description and the Terminal
 source (Age.lean = `src/Uniform2754ChainRadiusProofJointShiftAge.lean`, SixRun.lean = `src/Uniform2754ChainRadiusProofJointShiftLightSixRun.lean`, SixCounter.py (not in the public tree)). This is the definition every
 closed-form lemma uses. Nobody invents a class-specific state; if a class
-seems to need more, say so to primary and it goes to Bram. **Target.** This note concerns the few-time-signature price lines and their build, which the 2,753 line and the 2,752 candidate both keep ([CHECKLIST.md](CHECKLIST.md), section 2.1).
+seems to need more, say so to primary and it goes to Bram. **Target.** This note concerns the few-time-signature price lines, which the 2,753 line and the 2,752 candidate both keep; the checklist files it under no single item of section 2.1 ([CHECKLIST.md](CHECKLIST.md)), and of those lines the Warm and Terminal parts of `retained` (item 2.1.2) use its block form, while `three`, `late` and `incomplete` are not mapped to it (docs/SKELETON.md:1931-1932). Terms: [docs/GLOSSARY.md](GLOSSARY.md).
 
 ## State
 

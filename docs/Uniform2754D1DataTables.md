@@ -1,8 +1,8 @@
 # D1 data tables kept out of the repository
 
-**Target.** This note concerns the few-time-signature price lines and their build, which the 2,753 line and the 2,752 candidate both keep ([CHECKLIST.md](CHECKLIST.md), section 2.1).
+**Target.** These tables serve the few-time-signature price lines, which the 2,753 line and the 2,752 candidate both keep, and the source-size gate (checklist item 4.1); no checklist item names them, and the Documents table of [CHECKLIST.md](CHECKLIST.md) gives their owner as [tables/README.md](../tables/README.md). Terms: [docs/GLOSSARY.md](GLOSSARY.md).
 
-These CSV and text tables belong to the D1 carrier line and the gate plan. They are inputs or reports of Python generators and are not committed here. Each row gives the size in bytes, the number of lines, the generator, and the SHA-256 of the file content (LF line endings).
+These CSV and text tables belong to the D1 carrier line and the gate plan. They are inputs or reports of Python generators and are not committed here; where they are kept is not stated in the public documents. Each row gives the size in bytes, the number of lines, the generator, and the SHA-256 of the file content (LF line endings).
 
 | Table | Bytes | Lines | Generator | Content | SHA-256 |
 |---|---:|---:|---|---|---|

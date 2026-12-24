@@ -1,6 +1,6 @@
 # Is the start-side close vacuous when s > B? (open question, not a verdict)
 
-**Target.** This note concerns the few-time-signature price lines and their build, which the 2,753 line and the 2,752 candidate both keep ([CHECKLIST.md](CHECKLIST.md), section 2.1).
+**Target.** This note concerns the few-time-signature price lines, which the 2,753 line and the 2,752 candidate both keep; no checklist item names it, and the Documents table of [CHECKLIST.md](CHECKLIST.md) gives its owner as [CARRIED_ARGUMENTS.md](CARRIED_ARGUMENTS.md) (section "Other notes kept in `docs/`"). Terms: [docs/GLOSSARY.md](GLOSSARY.md).
 
 ## 1. Definitions (verbatim, `src/`)
 

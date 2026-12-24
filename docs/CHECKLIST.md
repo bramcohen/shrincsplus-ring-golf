@@ -59,6 +59,7 @@ Supporting notes kept in `docs/`, by the document that owns them:
 | [Uniform2754GatePlan.md](Uniform2754GatePlan.md) | CHECKLIST | plan for the source-size gate |
 | [Uniform2754HighLoadCarrierVacuity.md](Uniform2754HighLoadCarrierVacuity.md) | CARRIED_ARGUMENTS | open question cited from `src/Uniform2754HighLoadCarrierTapeRenew.lean` |
 | [Uniform2754HighSourceOrderedChain.md](Uniform2754HighSourceOrderedChain.md) | CARRIED_ARGUMENTS | the only description of the `Uniform2754HighSourceOrdered*` module family |
+| [GLOSSARY.md](GLOSSARY.md) | CHECKLIST | definitions, each with its source, of terms the supporting notes use before defining them; terms with no public definition are listed at its end |
 
 ## The checklist
 

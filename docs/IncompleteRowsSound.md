@@ -2,7 +2,7 @@
 
 [Lean statement](../src/Uniform2754IncompleteRowsSound.lean) · [Ownership argument](archive/Uniform2754ChainRimPostLagGapOwnership.md) · [Stored inputs](IncompleteRowInputs.md)
 
-**Target.** This note concerns the few-time-signature price lines and their build, which the 2,753 line and the 2,752 candidate both keep ([CHECKLIST.md](CHECKLIST.md), section 2.1).
+**Target.** This note concerns checklist item 2.1.5, the `incomplete` price line, which the 2,753 line and the 2,752 candidate both keep ([CHECKLIST.md](CHECKLIST.md), item 2.1.5). Terms: [docs/GLOSSARY.md](GLOSSARY.md).
 
 ## Contract and units
 
@@ -16,7 +16,7 @@ occurrenceCost (gapAt j.val) k q
 
 The Lean quantifiers use `Triple.inRange` and the load test of `Lag.served`.
 This is t = 2…28, q = 4…28, three widths, hence 2,025 cells.
-`Ordinary2754.interior` and the replay include three more dates.
+`Ordinary2754.interior` and the replay include three more dates (`Ordinary2754.interior j` is `1 ≤ j ∧ j ≤ 30`, so t = 2…31, `src/Uniform2754OrdinarySplit.lean:11-12`; its only literals are these two date bounds, and "2754" appears only in its namespace name, `Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754`). [IncompleteRowInputs.md](IncompleteRowInputs.md) counts the replay's rows instead: its 84 (width, q) pairs match 3 widths × 28 loads, the full index `Fin 3 → Fin 28` of `GapData` (line 186 of the Lean file), and its t = 2…31 are the dates of `Ordinary2754.interior`, so the 2,025 cells here are the 2,520 rows with q ≥ 4 and t ≤ 28, and the other 495 (q = 1…3 at any date, 270; or q ≥ 4 at t = 29…31, 225) are outside `IncompleteRowsSound` (the match of 84 with 3 × 28 is by count, since the script is not public).
 `occurrenceCost` already multiplies the ticket average by `Load.unitCap`.
 Here moments are in probability units. Strip any archived width/load weighting
 before substituting them. `Lag.cost` applies `Load.commonPrice` and 10⁶ once.

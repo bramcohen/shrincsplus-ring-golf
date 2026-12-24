@@ -2,7 +2,7 @@
 
 23 December. The project retargeted from 2,756 to 2,755 to 2,754 to 2,753, and later that day to 2,752. Each
 time the Lean was carried and the written arguments were left in the private tree. This
-is the map of what is there, by part of [the skeleton](SKELETON.md). The 2,753 line remains the fallback; the notes below were written for the 2,755 to 2,753 designs, and the 2,752 candidate details are private.
+is the map of what is there, by part of [the skeleton](SKELETON.md). The 2,753 line remains the fallback; the notes below were written for the 2,755 to 2,753 designs, and the 2,752 candidate details are private. Each status column below is therefore the document's own statement for the design it was written for, not a status at the 2,753 fallback or the 2,752 candidate; current status is in [CHECKLIST.md](CHECKLIST.md).
 
 How it was made: four readers indexed all 493 markdown files under `uniform2754/` (private repository) and
 `golf/` in the private repository. Each file's opening and headings were read; about 90

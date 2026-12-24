@@ -1,6 +1,6 @@
 # Generating the tables in Lean: plan for the source-size gate
 
-**Target.** This note concerns the few-time-signature price lines and their build, which the 2,753 line and the 2,752 candidate both keep ([CHECKLIST.md](CHECKLIST.md), section 2.1).
+**Target.** This note concerns the source-size gate, checklist item 4.1, which lists this plan under it ([CHECKLIST.md](CHECKLIST.md), section 4, "Submission gates (absolute; held behind the proof)"). Terms: [docs/GLOSSARY.md](GLOSSARY.md).
 
 This is the work plan for replacing generated table literals with Lean definitions, one task per family.
 
