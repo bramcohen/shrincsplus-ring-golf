@@ -28,7 +28,7 @@ def ceilings():
 def mask_rows(k, e, l, t):
     # Sum both versions of the rank price at block 7. A due position
     # requires two distinct entrants from the corresponding half.
-    assert k + e + l <= 12
+    assert k + e + l <= 19
     wide = e + l > 5
     _, data = raw(4, wide)
     el = 2 * (t & 3).bit_count()
@@ -62,7 +62,7 @@ def mask_rows(k, e, l, t):
         for s in range(len(row)):
             x = a % X
             a //= X
-            assert x < 2**280
+            assert x < 2**432
             row[s] += x
         assert a == 0
     return out

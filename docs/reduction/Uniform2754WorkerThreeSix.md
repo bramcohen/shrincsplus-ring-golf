@@ -353,10 +353,10 @@ the two nonnegative differences of the positive and negative
 and 2d respectively, d=R(16R)^l 4096^n. Multiply by 2⁵⁰⁰,
 round up, then round up to 25 significant bits. This is `encode`
 followed by `amount`, including a possible carry into the next
-exponent. Here the 560-bit fields are ample. The sum of both
-unsigned evaluations at one is bounded by
-2·16R·(128R)^l < 2^560, so subtraction may be done on each
-coefficient individually. The odd field at j=l is zero.
+exponent. Each half is at most 128R at one, so (L+H)(1)≤256R.
+The two unsigned evaluations at one therefore sum to at most
+2·16R·(256R)^l < 2^560. Each coefficient fits before subtraction.
+The odd field at j=l is zero.
 
 **State recursion.** Use [TraceLight](../../src/Uniform2754ChainWarmProofTraceLight.lean)
 66–106 and 120–182. At step 0 take the digit for l,k,f from

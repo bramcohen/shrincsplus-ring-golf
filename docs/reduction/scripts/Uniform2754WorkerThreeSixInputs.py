@@ -15,6 +15,10 @@ WIDTHS = (16, 32, 64)
 G = 10**6 * 2**320
 
 HASHES = {
+    J + "ReplayQ16": "83117fe0bed271f0fcf2666bfefa638ecd47588c349509409262500d5cc5636e",
+    J + "ReplayQ17": "e57a042a9c0faa3fbec6e1128f6ac5073d47d3bf0f9cf4e36dd52e30ca6b17aa",
+    J + "ReplayQ18": "2de51ed09a64ffdabeb77174b62d3c0c5493267e5bdaa7e1a6da03e83ccdf04a",
+    J + "ReplayQ19": "0bbe14757667ebcd2e166bc49a3286bfd523a4f0c034962271ec9f3962d4c9fb",
     J
     + "LightSmallUse3to5": "b33cb2721ef5f4ade511270e6f8b631c834c72ea8206fb2286f29d2c899efa22",
     J + "ReplayQ8": "3f0c8758785538db5f71b4e47924fa22205413f961238ba69ef7bf203f3d0d49",

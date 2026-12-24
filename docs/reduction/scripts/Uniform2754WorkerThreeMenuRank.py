@@ -5,7 +5,7 @@ from Uniform2754WorkerThreeSixRank import cdf, profile
 
 R = 2025
 Q = 1 << 500
-X = 1 << 352
+X = 1 << 560
 
 
 @cache
@@ -27,6 +27,7 @@ def hist():
     for bucket in vals:
         assert sum(bucket.values()) == R
         for c, a, b in bucket:
+            assert sum(v % X + v // X for v in (c, a, b)) <= 620000
             assert c % X + c // X <= 16 * R
             assert max(a % X + a // X, b % X + b // X) <= 16 * R * 4096
     return vals
@@ -34,7 +35,7 @@ def hist():
 
 @cache
 def rank(s, p, t):
-    assert 0 <= t <= p and s + p <= 12
+    assert 0 <= t <= p and s + p <= 19
     den = R * (16 * R) ** (s + p) * 4096**p
     assert den < X
     data = [

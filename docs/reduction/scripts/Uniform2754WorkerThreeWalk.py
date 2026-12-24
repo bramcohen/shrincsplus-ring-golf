@@ -1,9 +1,9 @@
-"""Evaluate the eight terminal stages for loads three through twelve."""
+"""Evaluate the eight terminal stages for loads three through nineteen."""
 import argparse
 import gc
 import sys
 from fractions import Fraction
-from functools import cache
+from functools import cache, lru_cache
 from hashlib import sha256
 from math import ceil, comb
 from pathlib import Path
@@ -58,7 +58,7 @@ def evaluate(q):
                 value += g * 4096 ** (q - e - l) * 23120 ** (q - k - e - l) * price
         return value
 
-    @cache
+    @lru_cache(maxsize=400000)
     def block(u, b, k, x, tx, rem, ty, i, j, e, l):
         den, _ = scale(u, b)
         radix = 255 if b < 2 else 1445
@@ -127,6 +127,9 @@ def evaluate(q):
             )
         print("stages", u, *row, "sum", sum(row), flush=True)
         total += sum(row)
+        block.cache_clear()
+        walk.cache_clear()
+        entrants.cache_clear()
     print("costs", digest.hexdigest())
     print("load", q, "total", total, flush=True)
     return total
@@ -139,8 +142,8 @@ def main():
     parser.add_argument("loads", nargs="*", type=int, metavar="Q")
     args = parser.parse_args()
     loads = args.loads or list(range(3, 10))
-    if len(set(loads)) != len(loads) or not all(3 <= q <= 12 for q in loads):
-        parser.error("Choose distinct loads between three and twelve")
+    if len(set(loads)) != len(loads) or not all(3 <= q <= 19 for q in loads):
+        parser.error("Choose distinct loads between three and nineteen")
     total = 0
     for q in loads:
         total += evaluate(q)

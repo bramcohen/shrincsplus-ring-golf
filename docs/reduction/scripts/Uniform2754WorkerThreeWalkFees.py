@@ -1,6 +1,6 @@
 """Direct price for each selected word and each combination of window tags."""
 from collections import Counter
-from functools import cache
+from functools import cache, lru_cache
 from itertools import product
 
 from Uniform2754WorkerThreeMenu import divisor, dot_product, lane, sparse
@@ -89,21 +89,28 @@ def selected(k, e, l, off):
 
 def terminal_fees(q):
     """Build the final contraction for this load, with caches local to the run."""
-    assert 3 <= q <= 12
+    assert 3 <= q <= 19
     scale = divisor(q)
     minimum = 2 if q <= 7 else 1
-    for d, k in product(range(4), range(q + 1)):
-        for mu in range(k + 1):
-            row = first(q, d, k, mu, False)
+    for d, k, big in product(range(4), range(q + 1), range(1 + int(q > 12))):
+        # A paid word has at most four bits, and front uses mu at most twice that.
+        for mu in range(min(k, 8) + 1):
+            row = first(q, d, k, mu, big)
             assert all(n >= minimum and fresh == 0 for n, fresh, _ in row)
 
     @cache
     def quote(r, d, m, k, v, limit):
         left = front(q, d, k, r, m, False)
         right = rear(q, v, limit, 4 if r else 2)
-        return sparse(q, k, left, right, minimum)
+        rows = sparse(q, k, left, right, minimum)
+        if q > 12:
+            left = front(q, d, k, r, m, True)
+            right = rear(q, v, limit, 4 if r else 2, True)
+            for D, group in sparse(q, k, left, right, minimum, True).items():
+                rows[D].extend(group)
+        return rows
 
-    @cache
+    @lru_cache(maxsize=240000)
     def line(r, d, m, k, s, recent, D, v, j, limit):
         rows = quote(r, d, m, k, v, limit).get(D, ())
         return dot_product(q, k - s, recent, D, j, rows)

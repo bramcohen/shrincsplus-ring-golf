@@ -84,15 +84,15 @@ The tagged continuation, eligibility and degree arguments of
 Walk continue to apply with the following explicit bounds.
 
 * The absolute evaluation bound for a prefix book at R≤1445 is
-  2·16R·(128R)^12 < 2⁵⁶⁰. The integer fold and feed tests of
+  2·16R·(256R)^12 < 2⁵⁶⁰. The integer fold and feed tests of
   Six §5 still run before the corresponding reads. At every
   marked state used in a young row the prescription fits 192
   bits. At most 25 entries enter a young sum, below 2⁶.
   The largest field width is 198+14·12=366, below 590.
 * For the tagged and final ranks the absolute sum bound
   16R·16·12!·(128R)^12·16·16 < 2²⁶⁶ suffices.
-  Use 320-bit fields. For the last-book menu rank,
-  2025·32400^12·4096^12 < 2³³⁵. Use 352-bit fields.
+  Thus 320-bit fields suffice. For the last-book menu rank,
+  2025·32400^12·4096^12 < 2³³⁵. Thus 352-bit fields suffice.
   Wider fields leave the lower-load coefficients unchanged.
 * The isolated rear masks use the limit
 

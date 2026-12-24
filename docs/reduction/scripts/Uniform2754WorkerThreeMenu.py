@@ -107,22 +107,23 @@ def quote(r, f, k, g, limit):
     return sparse(q, k, fronts(r, f, k), rears(r, g, limit), 2)
 
 
-def sparse(q, k, left, right, minimum):
-    """Integer group at one pair of front and rear rows, short region only."""
-    assert q <= 12
+def sparse(q, k, left, right, minimum, high=False):
+    """Group either the short region or both high regions."""
     values = Counter()
+    eligible = [
+        (e, a, j, y) for (e, a, j), y in right.items() if a <= k and e - a <= q - k
+    ]
     for (n, fresh, h), x in left.items():
         assert fresh == 0 and minimum <= n <= q
         if n > q - k:
             continue
-        for (e, a, j), y in right.items():
-            if a > k:
+        for e, a, j, y in eligible:
+            if (n > 12 or e > 12) != high:
                 continue
-            for b in range(min(h, e - a) + 1):
+            for b in range(max(0, n + e - a - (q - k)), min(h, e - a) + 1):
                 D = n + e - a - b
                 flags = h - b + j
-                if D > q - k or flags > q:
-                    continue
+                assert D <= q - k and flags <= q
                 assert D >= minimum and flags <= D + a
                 values[D, a, flags] += x * y * comb(h, b) * perm(e - a, b) << (
                     42 * (2 * q - n - e)
@@ -152,12 +153,11 @@ def dot_product(q, extra, recent, D, j, rows):
         if a > extra:
             continue
         early = max(0, recent - j - a)
-        length = max(q - j - D - a, early)
+        length = q - j - D - a
+        assert early <= length
         assert j + y + length <= q
-        ans += x * perm(extra, a) * sleep(q, j, length, early, y) << (
-            11 * (4 * q - D - a - length)
-        )
-    return ans * factorial(D)
+        ans += x * perm(extra, a) * sleep(q, j, length, early, y)
+    return (ans * factorial(D)) << (11 * (3 * q + j))
 
 
 @cache

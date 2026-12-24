@@ -27,7 +27,7 @@ def rounded(x, d):
 
 @cache
 def cube(u, b, l, n, t):
-    assert 0 <= t <= n <= l <= 12
+    assert 0 <= t <= n <= l <= 19
     rad = 255 if b == 1 else 1445
     k = l - n
     den = rad * (16 * rad) ** l * 4096**n
@@ -51,6 +51,58 @@ def cube(u, b, l, n, t):
             negative //= B
         assert positive == negative == 0
         values.append(a)
+    out = {}
+    for i, (v, w) in enumerate(zip(*values)):
+        out[i, 0] = rounded(max(v, 0), den)
+        out[i, 1] = 0 if i == l else rounded(max(w - v, 0), 2 * den)
+    return out
+
+
+@cache
+def degree_rows(u, b, f, q):
+    """Sum center^k times all early and late powers up to degree q."""
+    bits = 19 * q + 18
+    base = 1 << bits
+    assert 16 * 1445 * (256 * 1445) ** q < base // 2
+    signed = [[[0] * (q - t - i + 1) for i in range(q - t + 1)] for t in range(q + 1)]
+    for m, rows in enumerate(book(u, b, f)):
+        sign = (-1) ** m.bit_count()
+        for freq, C, U, V in rows:
+            c0, c1 = C % B, C // B
+            u0, u1 = U % B, U // B
+            v0, v1 = V % B, V // B
+            assert max(c0 + c1, u0 + u1, v0 + v1) <= 256 * 1445
+            w = sign * freq
+            for block in signed:
+                a = w
+                for row in block:
+                    z = a
+                    row[0] += z
+                    for k in range(1, len(row)):
+                        z = c0 * z + ((c1 * z) << bits)
+                        row[k] += z
+                    a = u0 * a + ((u1 * a) << bits)
+                w = v0 * w + ((v1 * w) << bits)
+    out = {}
+    for t, block in enumerate(signed):
+        for i, row in enumerate(block):
+            for k, packed in enumerate(row):
+                l = t + i + k
+                digits = []
+                for _ in range(l + 1):
+                    v = (packed + base // 2) % base - base // 2
+                    digits.append(v)
+                    packed = (packed - v) >> bits
+                assert not packed
+                out[l, t + i, t] = digits
+    return out
+
+
+@cache
+def dense(u, b, q, l, n, t):
+    rad = 255 if b == 1 else 1445
+    den = rad * (16 * rad) ** l * 4096**n
+    values = [degree_rows(u, b, f, q)[l, n, t] for f in (0, 2)]
     out = {}
     for i, (v, w) in enumerate(zip(*values)):
         out[i, 0] = rounded(max(v, 0), den)
@@ -120,10 +172,12 @@ def advance(u, q, r, t, w, old):
         (1, 1),
     ][r]
     i0, b0 = (u, 1) if r == 0 else (16, 7)
-    # foldAge at 2^1024 uses one digit for each number of spare arrivals.
+    # Evaluate foldAge separately at 1 before unpacking its 1024-bit fields.
     v = Counter()
+    masses = Counter()
     for (k, i, g, c, f, m, h), z in w.items():
         free = q - k - i - g - c
+        masses[k, i, g, f, m] += z * a**c * 5**h * 3 ** (c - h) * (a + b) ** free
         v[k, i, g, f, m] += (
             z * a**c * (1 + 4 * L) ** h * (1 + 2 * L) ** (c - h) * (a + b * L) ** free
         )
@@ -131,6 +185,7 @@ def advance(u, q, r, t, w, old):
     # marked and z ordinary ones. The g-h-z survivors age one more step.
     rows = Counter()
     for (k, i, g, f, m), packed in v.items():
+        assert masses[k, i, g, f, m] < L
         p = q - k - i - g
         aa = a**p
         total = 0
@@ -148,12 +203,12 @@ def advance(u, q, r, t, w, old):
                         rows[l, i, g - h - z, f, m - h, n, h + z] += (
                             ceil_div(x, aa) * 4**h * comb(g - m, z) * 2**z
                         )
-        assert total < L and packed == 0
+        assert total == masses[k, i, g, f, m] and packed == 0
     # Widen the 1024-bit packets into independent integer fields.
     due = Counter()
     tests = Counter()
     for (l, i, g, f, m, n, t0), z in rows.items():
-        c = cube(i0, b0, l, n, t0)
+        c = dense(i0, b0, q, l, n, t0)
         tests[l, i, g, f, m] += sum(c.values()) * z
         for (k, h), z0 in c.items():
             if z0:
@@ -197,7 +252,7 @@ def transfer(q, i0, b0, w, old):
                         * 2**z
                     )
                     price = max(
-                        sum(cube(i0, b0, l + n, n, k)[j, r] for r in range(2))
+                        sum(dense(i0, b0, q, l + n, n, k)[j, r] for r in range(2))
                         for k in range(n + 1)
                     )
                     p0 += old[l] * share * price
@@ -208,15 +263,17 @@ def transfer(q, i0, b0, w, old):
 
 
 def settings(u, q):
-    assert 3 <= q <= 12
+    assert 3 <= q <= 19
     if q <= 5:
         name = "LightSmallUse3to5"
     elif q <= 7:
         name = "LightSmallUse6to7"
     elif q == 8:
         name = "ReplayQ8"
-    else:
+    elif q <= 15:
         name = "ReplayQ9To15"
+    else:
+        name = f"ReplayQ{q}"
     row = read(J + name).split(f"def settings{q} ")[1].split("theorem")[0]
     pairs = re.findall(r"\(([0-9]+),([0-9]+)\)", row)
     assert len(pairs) == 3
