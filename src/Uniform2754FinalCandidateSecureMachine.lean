@@ -69,9 +69,10 @@ theorem candidateIdealSecure_ge (z : Service) (okRun : ∀ k, LocalMatches z k)
   by_cases hi : Q-2 ≤ 2^127
   · obtain ⟨E0, fin0, dist0, basis0, dispatch0, exec0, global0⟩ := coupling opponent Q low hi
     letI := fin0
-    exact fundedMessagesGlobal21 (Q := Q) (z := z) (opponent := opponent)
+    refine (fundedMessagesGlobal21 (Q := Q) (z := z) (opponent := opponent)
       dist0 basis0 dispatch0 exec0 high choose four three other cap1 cap2 pool low hi
-      global0 okRun
+      global0 okRun).trans (le_of_eq ?_)
+    first | (push_cast; rfl) | push_cast | simp
   refine probEvent_le_one.trans ?_
   rw [←ENNReal.ofReal_one]
   apply ENNReal.ofReal_le_ofReal
