@@ -26,12 +26,12 @@ shortened to `2^25`; one accepted index range narrowed. On paper only.
 | part | approach | estimate | math | Lean |
 |---|---|---|---|---|
 | Size (2,753 bytes, fallback line) | done | exact count, reproduced | done | not started |
-| Signing and keygen time | done | static cycle model; signing inside cap by 7.2 B cycles | call bounds on paper | 2,754 version proved; port not started |
-| Verify time | done | 0 spare calls; cycle model only, no measurement | 8 of 30 routines reuse sign's theorems | 2 of 30 routines covered |
+| Signing and keygen time | done | static cycle model; signing inside cap by 7.2 B cycles | call bounds on paper | whole-run cycle bounds proved for the in-Lean (2,755) images, sign under `Links` at fuel 2^26; port not started |
+| Verify time | done | 0 spare calls; cycle model only, no measurement | 8 of 30 routines share a label with sign routines, whose theorems are stated for the sign image and need generalising over the image before reuse | 2 of 30 routines covered |
 | Hypertree security | done | not yet done in closed form (asked 22 Dec) | 35 items on paper, 8 witnesses missing | 2,754 laws proved; port not started |
 | Few-time signature security: the six prices | done | proofs are within 1.0 to 1.4× of the model they were written against; no estimate of the truth exists | done for all six | three on main with open premises; late, retained, three building on branches |
 | Reduction (the game argument) | done | n/a | one conditional theorem, five premise groups (`docs/SECURITY_LEAF.md`); open: verifier descent, one probability bound | top theorem and most machinery on main; three unproved inputs; one interface repair building |
-| Certificate (eight fields) | done | n/a | n/a | only `security` has work; five fields not started |
+| Certificate (eight fields) | done | n/a | n/a | no field concluded on public main for any candidate; admission proved for the 2,755 candidate in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215`; not built from a fresh clone); keygen and sign whole-run fragments for the 2,755 image only; verify none; nothing for the 2,753 fallback or the 2,752 candidate |
 
 **Progress ladder.** The μG room is margin, not progress; it moves both ways. Progress
 is rungs climbed on this fixed list. Rungs: 1 math complete; 2 Lean written; 3 compiles
@@ -49,7 +49,7 @@ few-time signature, which the 2,753 design keeps.
 | reduction | below 1: one conditional theorem, hard steps open | verifier descent; the discarded-win bound |
 
 Total: **0 of 7 at rung 4; 0 of 7 at rung 3; 3 builds in progress for rung 3.** Of the
-other seven certificate fields, 1 is proved and 5 have no statement. Everything
+other seven certificate fields, 1 (`admission`) is proved for the 2,755 candidate in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215`; not built from a fresh clone), not on public main; 1 (`verificationCycleLimit`) is arithmetic once `C` exists; 5 have no statement. Everything
 specific to 2,753 (hypertree port, images) is at rung 1 or below.
 
 | date | at rung 4 | at rung 3 | note |
@@ -1354,8 +1354,8 @@ moves a cell.
 | R4 `laws` | tail laws on tree positions; redone for 2,753 | none | none | none |
 | R5 `traces` | replace per-key `Charged` by an averaged fixed-row bound: actual → raw game → chance given the released plant → charge at a row chosen before averaging | none | lemmas 7, 9, 10, 13, 15, 18–26 of the thirty; unreviewed; rests on the plant, descent and compiler, which are paper only | lemmas on Amine's branch, uncompiled |
 | R6 `rest`, `small` | typed per-query charge: every query type pays `(a, b)` with `a + b ≤ c`; second-order terms into `lossCap` | accounting read: no slack outside `c`; the table's rows are exact rationals | written in private `Alias29Game{Bind,Fixed,Transport}.md` (W2's summary); unreviewed | `Alt131.charges`, `Alt131.guard` only |
-| I1–I5 images | whole-run theorems per image | keygen: priced count 394,883 < 395,263 and the moment inequality `keygen_le` are on main (491,162 is the worst-case cap used for cycles); verify unmeasured | keygen written; sign reduces to one routine (`pack_sig`, `PackOk`) in the private tree; verify: 2 of 30 sections proved, about 377 of 1,843 words | keygen on main |
-| A admission | direct | n/a | n/a | proved for 2,755 |
+| I1–I5 images | whole-run theorems per image | keygen: priced count 394,883 < 395,263 and the moment inequality `keygen_le` are on main (491,162 is the worst-case cap used for cycles); verify unmeasured | keygen written; sign reduces to one routine (`pack_sig`, `PackOk`) in the private tree; verify: 2 of 30 sections proved, about 377 of 1,843 words | keygen whole-run theorem for the 2,755 image on main; concludes no field |
+| A admission | direct | n/a | n/a | proved for 2,755 in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215`; not built from a fresh clone); not on public main |
 
 Counts: 16 parts; approach stated 15, estimate present 6, math complete 3
 (P3, P4, P5), Lean complete 0 for the 2,753 line (fallback).
@@ -1898,7 +1898,7 @@ price leaves P1 to P6 are about the few-time signature, which the 2,753 design k
 
 | leaf | statement | kind | depends on the candidate |
 |---|---|---|---|
-| A | `candidate.Admission` | proved (not a hypothesis) | yes |
+| A | `candidate.Admission` | proved (not a hypothesis) in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215`; not built from a fresh clone); not on public main | yes |
 | I1 | `candidate.Completeness` | images | yes |
 | I2 | `candidate.CompressionBudgets` | images | yes |
 | I3 | `candidate.VerificationCycles C` | images | yes |
@@ -2355,14 +2355,14 @@ by the lead at `Alias29SrVerified.lean:25`). Statements were read, not proof bod
 | image | whole-run theorem on main | gives | open |
 |---|---|---|---|
 | keygen | `keygenPhysical`, no hypotheses | output = ideal key; compressions ≤ 491,162; cycles ≤ `Cycles.keygen` < 2^36 | nothing for termination beyond a short corollary |
-| sign | `SignPhysical.run` (`Alias29SignPhysical.lean:29`) | output = ideal program; compressions = ideal's; cycles < `CYCLE_LIMIT` | hypothesis `Links` for the initial sign state. Corrected 23 December (Dan): `Shared.links` (`Alias29TreeCommon.lean:69`, main) concludes it, given `attempts` and `guard` |
+| sign | `SignPhysical.run` (`Alias29SignPhysical.lean:29`) | output = ideal program; compressions = ideal's; cycles < `CYCLE_LIMIT` | hypothesis `Links` for the initial sign state. Corrected 23 December (Dan): `Shared.links` (`Alias29TreeCommon.lean:69`, main) concludes it, given `Shared` (from `sharedPhysical`), `attempts` and `guard` |
 | verify | none | three section theorems only (520 cycles, 119 steps, 283 steps / 397 cycles) | the whole run |
 
 Per field:
 
 | leaf | keygen | sign | verify |
 |---|---|---|---|
-| I6 termination | proved in substance | conditional on `Links` | absent |
+| I6 termination | proved in substance (2,755 image only) | conditional on `Links` | absent |
 | I3, I5 verification cycles and compressions | n/a | n/a | absent; no `C` chosen; gates are `C ≤ 551,000` and compressions ≤ 2,259 |
 | I2 compression budgets | deterministic bound 491,162 is above `BUDGET_KEYGEN` 395,263, so a moment statement is needed; none exists | numeric certificate exists (`moment_lt`), expectation statement absent | n/a |
 | I1 completeness | keygen success proved | matches ideal under `Links` | no statement that verify accepts what sign outputs |

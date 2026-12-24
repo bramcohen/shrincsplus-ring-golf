@@ -9,10 +9,10 @@ signature at the bottom and hypertrees above it, made as small as possible in by
 counts only when Lean checks one term, `ShrincsGolf.Certificate candidate C`, which has eight
 fields, and when the submission also meets the competition's absolute gates on source size,
 checking time and memory. `docs/SKELETON.md` derives that certificate from the items not yet
-proved, through the theorem `certificate_of_leaves` in `src/Uniform2754Skeleton.lean` (on branch bramcohen/skeleton, not on main; not yet publicly readable). Almost
-all the work is in the `security` field: six price inequalities for the few-time signature,
+proved, through the theorem `certificate_of_leaves` in `src/Uniform2754Skeleton.lean` (on branch bramcohen/skeleton, not on main; not yet publicly readable). Most of
+the proof work stated so far is in the `security` field: six price inequalities for the few-time signature,
 booked in μG on the price sheet, and one reduction, stated as a single theorem in
-`docs/SECURITY_LEAF.md`.
+`docs/SECURITY_LEAF.md`. The other seven fields are not concluded on public main for any candidate. No images exist yet for the 2,753 fallback or the 2,752 candidate, and the verify image, which carries three of those fields, has no whole-run theorem (section 3).
 
 **Current focus:** a 2,752-byte candidate, with the 2,753-byte line as the fallback. The
 details of the 2,752 candidate are kept in the private repository for now.
@@ -186,7 +186,7 @@ Not risks, by the truth estimate (figures at the 2,753 point): the security leve
 - [ ] 1.4 Narrowed accepted index range: choose the cutoff `u` (last, after the signing model prices the skip rule)
 - [ ] 1.5 Resource estimates
   - [ ] 1.5.1 Signing: static cycle model inside the cap (7.2 B cycles spare) at signer search `2^25` Evidence not found on 23 December; unchecked pending a citation.
-  - [ ] 1.5.2 Keygen: static model inside the cap Evidence not found for the 2,753 line on 23 December; unchecked pending a citation. The 2,754 version: src/Alias29Cycles.lean:75 (in `fixed`, 394883 < 395263) and src/Alias29Powers.lean:79 (`keygen_le`).
+  - [ ] 1.5.2 Keygen: static model inside the cap Evidence not found for the 2,753 line on 23 December; unchecked pending a citation. The in-Lean (2,755) model has static arithmetic only: src/Alias29Cycles.lean:75 (in `fixed`, 394883 < 395263) and src/Alias29Powers.lean:79 (`keygen_le`). No `CompressionBudgets` statement exists for any image, and the proved deterministic keygen bound 491,162 exceeds `BUDGET_KEYGEN` 395,263 (`src/ShrincsGolf/Parameters.lean:16`).
   - [ ] 1.5.3 Verify: call count is exactly at the limit; cycles never measured, only modelled
 - [ ] 1.6 Estimate of true security (the design is to be judged on truth, not on proof ceilings)
   - [ ] 1.6.1 Few-time signature: true coverage at the binding window against the ~22,500 μG the proofs budget
@@ -513,20 +513,20 @@ Not risks, by the truth estimate (figures at the 2,753 point): the security leve
 
 ## 3. The other certificate fields (statements about the three program images)
 
-None is stated for any candidate except `admission`, which is proved for the 2,755 images.
+None of these seven fields is concluded on public main for any candidate. `admission` is decidable and is proved for the in-Lean (2,755) candidate in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215`; not built from a fresh clone); no theorem on public main concludes `candidate.Admission`. For the 2,753 fallback and the 2,752 candidate no field is stated.
 
 - [ ] 3.1 `admission` for the 2,753 images
 - [ ] 3.2 `completeness`
 - [ ] 3.3 `compressionBudgets`
 - [ ] 3.4 `verificationCycles C`
   - [ ] choose `C`
-  - [~] verify image: 2 of 30 sections covered; 8 more can reuse sign's theorems by instantiation
+  - [~] verify image (old in-Lean image only): 2 of 30 sections have a step theorem; 8 more share a label with sign routines whose theorems are stated for the sign image and would need generalising over the image before reuse. Nothing for the 2,753 fallback or the 2,752 candidate.
   - [ ] the uncovered core: unpack, few-time verify, hypertree verify, path slots
 - [ ] 3.5 `verificationCycleLimit` (arithmetic once `C` exists)
 - [ ] 3.6 `verificationCompressionLimit`
 - [ ] 3.7 `termination`: every run of all three images under the cycle limit
-  - [~] keygen whole-run theorem (2,754)
-  - [~] sign whole-run theorem under one open hypothesis (2,754)
+  - [~] keygen whole-run theorem for the in-Lean (2,755) candidate (`keygenPhysical`, `src/Alias29SrVerified.lean:25`; cycles < 2^36 = `CYCLE_LIMIT` via `src/Alias29Cycles.lean:74`); not reusable at a new image
+  - [~] sign whole-run theorem for the same candidate, under `Links`, at fuel 2^26 (`SignPhysical.run`, `src/Alias29SignPhysical.lean:29`); not reusable at a new image
   - [ ] verify whole-run theorem
 - [ ] 3.8 Assemble `Certificate candidate C`
 
