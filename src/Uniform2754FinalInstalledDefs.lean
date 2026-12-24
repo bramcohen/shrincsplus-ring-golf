@@ -5,8 +5,7 @@ set_option autoImplicit false
 
 /- The `Installation` structure and its mean bound, in a module that does not import the legacy chain. -/
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754
-open Windows RateAudit Finset Counter92
-open ShrincsGolfCandidate.Bgs4.Ext2899.R97
+open Windows RateAudit Finset
 open OracleComp OracleSpec OracleComp.EvalDist
 open scoped ENNReal Classical
 noncomputable section
