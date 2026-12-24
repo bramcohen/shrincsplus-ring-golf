@@ -9,6 +9,7 @@ from functools import cache
 from hashlib import sha256
 from math import ceil
 from pathlib import Path
+import platform
 import re
 import subprocess
 from tempfile import TemporaryDirectory
@@ -116,7 +117,12 @@ def search(out):
             lines.append(f"{16<<k} {n} {j} {u} {h} {z} {cost}")
     with TemporaryDirectory() as temp:
         exe = Path(temp) / "search"
-        subprocess.run(["timeout", "60", "clang++", "-std=c++17", "-O3",
+        # Contraction affects packed cells, not just the diagnostic floats.
+        # AArch64 already has fused multiply-add; -mfma is an x86 option.
+        flags = ["-ffp-contract=on"]
+        if platform.machine().lower() in ("x86_64", "amd64"):
+            flags.append("-mfma")
+        subprocess.run(["timeout", "60", "clang++", "-std=c++17", "-O3", *flags,
                         HERE / "Uniform2754LateWeightedSearch.cpp", "-o", exe], check=True)
         result = subprocess.check_output(["timeout", "90", exe], input="\n".join(lines)+"\n", text=True)
     stream = iter(result.splitlines())
