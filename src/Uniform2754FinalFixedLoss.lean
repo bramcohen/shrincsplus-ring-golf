@@ -14,7 +14,7 @@ open CellChoice.Build CellChoice.Build.KeyTail Alt131.Bucket
 
 namespace Final2754
 
-/-- UNTESTED. `horizon` with the fixed loss `F` as a parameter, any `F ≤ 2/2^127`. -/
+/-- `horizon` with the fixed loss `F` as a parameter, any `F ≤ 2/2^127`. -/
 theorem horizon_fixed (F : ℚ) (hF : F ≤ 2/2^127) (Q : ℕ) (h : 3 ≤ Q) :
     F + biasFactor*(Refined.reducedTier*allowanceAt (Q-2) + 1/2^160 +
       ((Q-2:ℕ):ℚ)*perAction) ≤ Q*(1/2^127) := by
@@ -25,7 +25,7 @@ theorem horizon_fixed (F : ℚ) (hF : F ≤ 2/2^127) (Q : ℕ) (h : 3 ≤ Q) :
 variable {K : Type} (keys : ProbComp K) (fail : K → Failures)
     (pay : K → ℝ≥0∞) (Q : ℕ)
 
-/-- UNTESTED. `mixed_horizon` with the fixed loss `F` as a nonnegative parameter, `F ≤ 2/2^127`, in place of `1/2^132`. -/
+/-- `mixed_horizon` with the fixed loss `F` as a nonnegative parameter, `F ≤ 2/2^127`, in place of `1/2^132`. -/
 theorem mixed_horizon_fixed (F : ℚ) (F0 : 0 ≤ F) (hF : F ≤ 2/2^127)
     (low : 3 ≤ Q) (law : Laws keys fail)
     (main : ∀ k, strong (fail k) → pay k ≤ ENNReal.ofReal (allowanceAt (Q-2):ℝ))
@@ -79,7 +79,7 @@ variable {Msg K C : Type} [Fintype Msg] [DecidableEq Msg] [Fintype C]
     (v : K → C → Input) (adv : K → C → Adv Salt Msg Answer) (n : K → C → ℕ)
     (Q : ℕ) (amount gap : K → ℝ≥0∞) (actual : ℝ≥0∞)
 
-/-- UNTESTED. `underAverage` with the fixed loss `F` as a nonnegative parameter, `F ≤ 2/2^127`, in the `top` premise
+/-- `underAverage` with the fixed loss `F` as a nonnegative parameter, `F ≤ 2/2^127`, in the `top` premise
 in place of `1/2^132`; everything else is as in `underAverage`. -/
 theorem underAverage_fixed (F : ℚ) (F0 : 0 ≤ F) (hF : F ≤ 2/2^127)
     {room : ℚ} (fit : Fits room) (ok : 0 ≤ room+Draw2754.gain)
