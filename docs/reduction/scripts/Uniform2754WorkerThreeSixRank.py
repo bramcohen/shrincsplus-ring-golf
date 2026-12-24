@@ -1,4 +1,4 @@
-"""Evaluate the signed Paired rank polynomials used at load six."""
+"""Evaluate the signed Paired rank polynomials in the terminal replays."""
 from collections import Counter
 from functools import cache
 from math import perm
@@ -99,11 +99,11 @@ def raw(a, wide=False):
 
 @cache
 def group(a, k, e, l, i, h):
-    """Compute the 3 channels. For six entrants sum the four broad tags."""
-    assert 0 <= k + e + l <= 6
-    wide = e + l == 6
+    """Keep the four tags separate. Use the broad rate from six entrants on."""
+    assert 0 <= k + e + l <= 9
+    wide = e + l > 5
     _, data = raw(a, wide)
-    ans = [0, 0, 0]
+    ans = [0, 0, 0, 0]
     for m in range(i, 16, 2):
         if m % (1 << (4 - a)):
             continue
@@ -132,7 +132,8 @@ def group(a, k, e, l, i, h):
         p, t = (z * fee for z in pair)
         assert p >= t >= 0
         if m:
-            ans[2] += p + t
+            ans[2] += p - t
+            ans[3] += 2 * t
         else:
             ans[0] += 8 * t
             ans[1] += 4 * (p - t)
@@ -142,14 +143,14 @@ def group(a, k, e, l, i, h):
         for s in range(k + e + l + 1):
             digits.append(row % X)
             row //= X
-        assert row == 0 and max(digits) < 2**160
+        assert row == 0 and max(digits) < 2**208
         z.append(digits)
     return z
 
 
 def rate(a, k, e, l, i, j, h):
     v = group(a, k, e, l, i, h)
-    return [sum(r) for r in zip(*v)] if i or j or h else v[2]
+    return [sum(r) for r in zip(*(v if i or j or h else v[2:]))]
 
 
 @cache

@@ -1,4 +1,4 @@
-"""Source values for the load-six replay. All weights below are in micro-units."""
+"""Source values for the terminal replays. All weights below are in micro-units."""
 from fractions import Fraction as Q
 from functools import cache
 from hashlib import sha256
@@ -15,6 +15,11 @@ WIDTHS = (16, 32, 64)
 G = 10**6 * 2**320
 
 HASHES = {
+    J
+    + "LightSmallUse3to5": "b33cb2721ef5f4ade511270e6f8b631c834c72ea8206fb2286f29d2c899efa22",
+    J + "ReplayQ8": "3f0c8758785538db5f71b4e47924fa22205413f961238ba69ef7bf203f3d0d49",
+    J
+    + "ReplayQ9To15": "86c19f30c66d44dad3eb24c316f96bec3b83b470f86576e00db1262eeddf4f0e",
     S + "Seed": "7e442fd6f2d0e77ea67aa8df7b1bf2b3c2030e7c85fa94d4eb4544992b3fafe5",
     S + "Share": "9bdf03f9e353c868fabc39ef4327edd640c5f0e64f2a8df02c4b35f8245dca21",
     S + "Rec16A": "9e7d3f732a501434d733d6f4f8ced2eb9e08a19ed06f8b7d0fd072e48048932b",
@@ -91,11 +96,11 @@ def scale(u, b):
     return 4096, 1
 
 
-def deck(u, b):
-    """deckUnit gridUnit i 6 b, including the advance at b when b<7."""
-    v = row_unit(6)
+def deck(u, b, q=6):
+    """deckUnit gridUnit i q b, including the advance at b when b<7."""
+    v = row_unit(q)
     for step in range(6, b - 1, -1):
         den, _ = scale(u, step)
         radix = 255 if step < 2 else 1445
-        v *= den**6 * 8 * (16 * radix) ** 7
+        v *= den**q * 8 * (16 * radix) ** (q + 1)
     return v
