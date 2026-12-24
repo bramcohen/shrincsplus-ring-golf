@@ -30,6 +30,49 @@ attribute [local irreducible] siteBook book tr FieldTree.Sr.htShape Tree.topLeav
 variable {D : Finset Query} (sites : siteBook ⊆ D) (roots : book ⊆ D) (cb : Callback)
 variable (a : Player) (Q : Nat) (loss : Pay D)
 
+theorem refreshed_key (ok : Salted.Contains D) (x : Snapshot D) (r : Starts) :
+    (Salted.refreshed ok x r).1.1 = x.1.1 := rfl
+
+theorem refreshed_entry (ok : Salted.Contains D) (x : Snapshot D) (r : Starts) :
+    (Salted.refreshed ok x r).2.2 = x.2.2 := rfl
+
+/-- UNTESTED. One term of the average, for a free snapshot `x'`. -/
+theorem expense_eq_wonAt {S : Type} (w : Env S) (sk : SecretKey) (v : Sites → Ans) (y : Ans)
+    (fib : FibTab) (x' : Snapshot D) (hx' : x'.2.2 = some (v,y)) (hk : x'.1.1 = sk) (T : DigTab) :
+    expense sites roots cb a Q x' fib T loss w.coins =
+      ind (succeeds a sk Q (liveHash sites roots cb x' fib T v y) w.coins) *
+        rebate (loss (renewed x' fib T).1 v y) := by
+  have hs : (renewed x' fib T).1.1 = sk := hk
+  unfold expense expenseAt optionPay
+  simp only [hx', weight, hs]
+
+/-- UNTESTED. General form: the snapshot is a free function `X` of the start. -/
+theorem stake_eq_takeEV_gen {S : Type} (w : Env S) (g : Game Answer)
+    (dec : BitVec 256 → Option Answer) (X : Starts → Snapshot D) (sk : SecretKey)
+    (v : Sites → Ans) (y : Ans) (hX : ∀ r, (X r).2.2 = some (v,y)) (hK : ∀ r, (X r).1.1 = sk)
+    (fib : FibTab) :
+    expectedValue (saltSupply g)
+        (fun r => stake sites roots cb (fun _ : Snapshot D => dec) a Q loss (X r,(fib,w.coins))) =
+      takeEV g dec (Local.wonAt w sk a Q
+        (fun r T => liveHash sites roots cb (X r) fib T v y)
+        (fun r T => rebate (loss (renewed (X r) fib T).1 v y))) := by
+  have h1 : ∀ r, stake sites roots cb (fun _ : Snapshot D => dec) a Q loss (X r,(fib,w.coins)) =
+      expectedValue (ST dec) (fun T => expense sites roots cb a Q (X r) fib T loss w.coins) :=
+    fun r => rfl
+  have h2 : ∀ r T, expense sites roots cb a Q (X r) fib T loss w.coins =
+      Local.wonAt w sk a Q (fun r T => liveHash sites roots cb (X r) fib T v y)
+        (fun r T => rebate (loss (renewed (X r) fib T).1 v y)) r T :=
+    fun r T => expense_eq_wonAt sites roots cb a Q loss w sk v y fib (X r) (hX r) (hK r) T
+  have h3 : ∀ r, stake sites roots cb (fun _ : Snapshot D => dec) a Q loss (X r,(fib,w.coins)) =
+      expectedValue (ST dec) (Local.wonAt w sk a Q
+        (fun r T => liveHash sites roots cb (X r) fib T v y)
+        (fun r T => rebate (loss (renewed (X r) fib T).1 v y)) r) := by
+    intro r
+    rw [h1 r]
+    exact congrArg (expectedValue (ST dec)) (funext (h2 r))
+  have h4 := congrArg (expectedValue (saltSupply g)) (funext h3)
+  exact h4
+
 /-- UNTESTED. The refreshed stake averaged over the new starts, as a `takeEV` of `wonAt`. -/
 theorem refreshed_stake_eq_takeEV {S : Type} (w : Env S) (g : Game Answer) (dec : BitVec 256 → Option Answer)
     (ok : Salted.Contains D) (x : Snapshot D) (v : Sites → Ans) (y : Ans) (hx : x.2.2 = some (v,y))
@@ -39,22 +82,11 @@ theorem refreshed_stake_eq_takeEV {S : Type} (w : Env S) (g : Game Answer) (dec 
       takeEV g dec (Local.wonAt w x.1.1 a Q
         (fun r T => liveHash sites roots cb (Salted.refreshed ok x r) fib T v y)
         (fun r T => rebate (loss (renewed (Salted.refreshed ok x r) fib T).1 v y))) := by
-  have gen : ∀ (x' : Snapshot D), x'.2.2 = some (v,y) → x'.1.1 = x.1.1 → ∀ T : DigTab,
-      expense sites roots cb a Q x' fib T loss w.coins =
-        ind (succeeds a x.1.1 Q (liveHash sites roots cb x' fib T v y) w.coins) *
-          rebate (loss (renewed x' fib T).1 v y) := by
-    intro x' hx' hk T
-    have hs : (renewed x' fib T).1.1 = x.1.1 := hk
-    unfold expense expenseAt optionPay
-    simp only [hx', weight, hs]
-  rw [startTable_eq_saltSupply g]
-  unfold takeEV
-  apply congrArg
-  funext r
-  unfold stake
-  apply congrArg
-  funext T
-  exact gen (Salted.refreshed ok x r) hx rfl T
+  have e : startTable Message = saltSupply g := startTable_eq_saltSupply g
+  have main := stake_eq_takeEV_gen sites roots cb a Q loss w g dec (Salted.refreshed ok x) x.1.1 v y
+    (fun r => (refreshed_entry ok x r).trans hx) (fun r => refreshed_key ok x r) fib
+  exact Eq.trans (congrArg (fun t => expectedValue t
+    (fun r => stake sites roots cb (fun _ : Snapshot D => dec) a Q loss (Salted.refreshed ok x r,(fib,w.coins)))) e) main
 
 #print axioms refreshed_stake_eq_takeEV
 end
