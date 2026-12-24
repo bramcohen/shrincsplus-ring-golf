@@ -22,7 +22,7 @@ theorem priceTile_depth (A : BankLoad) (t : Fin 28) (d d' : ℕ)
     (source : FittedLoad → Window → ℕ) (price : Window → ℕ) (k x : ℕ) :
     A.priceTile t d source price k x = A.priceTile t d' source price k x := by
   unfold priceTile
-  rw [load_depth, load_depth]
+  simp only [load_depth]
 
 theorem firstPriceTile_depth (A : BankLoad) (t : Fin 28) (d d' : ℕ) (cache : Window → ℕ) (k x : ℕ) :
     A.firstPriceTile t d cache k x = A.firstPriceTile t d' cache k x := by
@@ -44,7 +44,7 @@ theorem sources_default (A : BankLoad) (t : Fin 28) (first : Window → ℕ) (la
       ∃ u, A.sourceTile t first last u 0 0 0 k x = true := by
   constructor
   · rintro ⟨u, a, b, c, h⟩
-    exact ⟨u, by rwa [sourceTile_depth A t first last u 0 0 0 a b c] at h⟩
+    exact ⟨u, by rw [sourceTile_depth A t first last u 0 0 0 a b c k x]; exact h⟩
   · rintro ⟨u, h⟩
     exact ⟨u, 0, 0, 0, h⟩
 
