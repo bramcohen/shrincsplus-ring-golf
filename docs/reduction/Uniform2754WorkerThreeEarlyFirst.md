@@ -102,8 +102,11 @@ is 25+10+6=41.
 
 For each of those open sites extend all possible words of h turns.
 Along such a word, either the final site is Joined or some step
-takes the Sent alternative when unfolding Joined. At step i
-there are at most q sent sites at that date, giving at most
+takes the [Sent alternative](../../src/Alias29ContactsRepair.lean)
+when unfolding Joined, lines 41–46. This counts the single
+opposite turn per helper. A count of all adjacent pairs would
+lose this property. At step i there are at most q sent sites
+at that date, giving at most
 `q·2^(h−i)` possible final sites. Summing from i=1 to h costs
 at most `q(2^h−1)`. Put s=j+10+h. By the definition of
 [`known p s`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/ee113a28c82b35999ca111387cd6ee0c3fd856c2/src/Alias29WaveDemand.lean#L9),

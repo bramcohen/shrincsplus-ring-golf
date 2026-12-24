@@ -18,8 +18,42 @@ import Uniform2754WorkerThreeEarly as driver
 import Uniform2754WorkerThreeEarlyArcs as arcs
 import Uniform2754WorkerThreeEarlyPrices as A
 import Uniform2754WorkerThreeEarlySieve as I
+import Uniform2754WorkerThreeEarlyWave as wave
 import Uniform2754WorkerThreeEarlyWords as CH
 from Uniform2754WorkerThreeEarlyWords import guardend
+
+
+def check_coverage():
+    # Compare both recursive windows to flat descendant caps. The former
+    # Sites bound also subtracted one at depth zero, before taking the min.
+    changed = units = zero = 0
+    for q in range(29, 74):
+        z = wave.cap(q)
+        raw = {s: wave.reach(z, s) for s in range(10, 47)}
+        known = wave.known(q)
+        u, _, _ = wave.book(q)
+        assert all(known[s] == wave.reach(u, s) for s in range(1, 47))
+        tight = wave.coverage(q)
+        basic = wave.coverage(q, wave_window=True)
+        assert len(tight) == len(basic) == 36
+        for t in range(36):
+            s = t + 10
+            leaves = 256 - 2 * (t == 35)
+            depth = min(3, 46 - s)
+            for caps, cost in ((known, tight[t]), (raw, basic[t])):
+                bound = min(
+                    (caps[s + h] + q * (2**h - 1)) // 2**h for h in range(depth + 1)
+                )
+                assert cost == leaves - min(256, bound)
+                end = (caps[s + depth] + q * (2**depth - 1)) // 2**depth
+                assert cost == leaves - min(256, end)
+            assert leaves - tight[t] <= known[s] - 1
+            assert tight[t] > 0 and 0 <= basic[t] <= tight[t]
+            changed += basic[t] != tight[t]
+            units += tight[t] - basic[t]
+            zero += basic[t] == 0
+    assert (changed, units, zero) == (1361, 30421, 23)
+    return changed, units, zero
 
 
 def check_images():
@@ -476,7 +510,7 @@ def advance(u, q, j, previous, e, prices, front):
     return cost / (GRID * u**q * 128 * I.SCALE)
 
 
-def verify(u, q, trace):
+def verify(u, q, trace, *, wave_window=False):
     first = {16: 7, 32: 6, 64: 5}[u]
     total = (
         Q(comb(q, 34), u**34)
@@ -489,7 +523,9 @@ def verify(u, q, trace):
         for hi in EXITS:
             peak = Q(0)
             for j in range(first - 2 if triple else 0, 26):
-                r, ar, g, h, _, _ = A.dated(u, q, hi, j, triple)
+                r, ar, g, h, _, _ = A.dated(
+                    u, q, hi, j, triple, wave_window=wave_window
+                )
                 v = I.upper(q, r, max(0, first - j - 1), triple)
                 peak += advance(u, q, j, lo, hi, (ar, g, h), v)
             total += peak
@@ -512,15 +548,27 @@ def main():
         raise RuntimeError("Run with assertions enabled")
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--forward", nargs=2, type=int, metavar=("WIDTH", "LOAD"))
+    p.add_argument("--wave-window", action="store_true", help="modify the forward test")
+    p.add_argument("--coverage", action="store_true", help="only check both windows")
     args = p.parse_args()
+    if args.wave_window and not args.forward:
+        p.error("--wave-window requires --forward")
+    if args.coverage and args.forward:
+        p.error("Use --coverage or --forward separately")
     if args.forward:
         u, q = args.forward
         if u not in (16, 32, 64) or not 29 <= q <= 45:
             p.error("Use a supported width and a load in 29 through 45")
-        checked = verify(u, q, False)
-        replayed = ceil(driver.weights()[u, q] * driver.low(u, q, False))
+        checked = verify(u, q, False, wave_window=args.wave_window)
+        replayed = ceil(
+            driver.weights()[u, q]
+            * driver.low(u, q, False, wave_window=args.wave_window)
+        )
         print("forward", u, q, checked, "backward", replayed)
         assert replayed == checked
+        return
+    print("coverage changes, units, zeros", *check_coverage(), flush=True)
+    if args.coverage:
         return
     print("counts", *minimal(), "near", arcs.overlaps(), flush=True)
     print("images", check_images(), flush=True)

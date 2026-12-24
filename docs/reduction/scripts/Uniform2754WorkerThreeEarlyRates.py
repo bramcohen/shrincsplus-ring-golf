@@ -197,6 +197,9 @@ def ratios(r, degree):
 
 @cache
 def selection(r, degree, c):
+    if c == 0:
+        # Sweep §2 permits dropping the request and all its contacts.
+        return NONE, Q(1)
     assert 0 < c <= 256 and SINGLES == 5
     one, maxima = ratios(r, degree)
     moment = moments(r)[degree]
@@ -317,8 +320,9 @@ def complete_price(height, r):
     return v
 
 
-def forward(u, q, e, *, compare=False):
-    c = coverage(q)
+def forward(u, q, e, *, compare=False, wave_window=False):
+    c = coverage(q, wave_window=wave_window)
+    assert min(c) >= (0 if wave_window else 1)
     degree = 4 if q <= 51 else 3 if q <= 60 else 2
     P, choices, H = [], [], []
     for s in range(46):
@@ -356,11 +360,13 @@ def forward(u, q, e, *, compare=False):
 
 
 @cache
-def prices(u, q, e):
-    return forward(u, q, e)
+def prices(u, q, e, *, wave_window=False):
+    return forward(u, q, e, wave_window=wave_window)
 
 
-def check_transfers():
+def check_transfers(*, wave_window=False):
     # Use one actual row of each degree, varying width and exit bracket.
     for u, q, e in ((32, 46, 1), (64, 59, 8), (16, 68, 29)):
-        assert forward(u, q, e, compare=True) == prices(u, q, e)
+        assert forward(u, q, e, compare=True, wave_window=wave_window) == prices(
+            u, q, e, wave_window=wave_window
+        )

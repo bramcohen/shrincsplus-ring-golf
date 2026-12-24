@@ -83,8 +83,8 @@ def layers(book, support, p, limit):
     return out, [den * unit**c for c in range(before + 1)]
 
 
-def valued(u, q, e, limit, direction):
-    p, _, g, rho = prices(u, q, e)
+def valued(u, q, e, limit, direction, *, wave_window=False):
+    p, _, g, rho = prices(u, q, e, wave_window=wave_window)
     assert direction in (-1, 1) and 0 < limit <= e
     V = [direction * up(direction * SCALE * x) for x in guardend(g)]
     for block in reversed(range(11)):
@@ -117,18 +117,18 @@ def valued(u, q, e, limit, direction):
     )
 
 
-def bound(u, q, trace):
+def bound(u, q, trace, *, wave_window=False):
     assert 46 <= q <= 73 and u in (16, 32, 64)
     assert EXITS[-1] >= max(INITIAL, CENTER4 + ARRIVALS, CENTER + ARRIVALS)
     prob = spill(u, q)
     old = 0
     for e in EXITS:
-        hi = valued(u, q, e, e, 1)
-        lo = valued(u, q, e, old, -1) if old else 0
+        hi = valued(u, q, e, e, 1, wave_window=wave_window)
+        lo = valued(u, q, e, old, -1, wave_window=wave_window) if old else 0
         assert hi >= lo
         prob += hi - lo
         if trace:
-            _, r, g, _ = prices(u, q, e)
+            _, r, g, _ = prices(u, q, e, wave_window=wave_window)
             print("peak", u, q, e, r, g, up((hi - lo) * 10**36), flush=True)
         old = e
     layers.cache_clear()

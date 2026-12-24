@@ -56,8 +56,10 @@ and `BeforePaid`, including its prefix and gap terms, is unnecessary.
 
 ## 2. Why the price covers the event
 
-Read [Sites](Uniform2754WorkerThreeEarlySites.md) first. It derives
-the deterministic count of known sites at each date, and gives
+Read [Sites](Uniform2754WorkerThreeEarlySites.md) first. In §2,
+Lemma 1 applies `Wave.localStep` with the known-site caps from
+`Cyclic.covered`. This extra paper lemma explains the difference
+between the two coverage calculations below. Sites gives
 a positive sum over choices of actual witnesses at unresolved
 turns. It keeps the common target rank word in a block. Returning
 labels require additional terms, each from the most recent use
@@ -132,6 +134,28 @@ to that inequality. Spending it elsewhere in the proof requires
 showing how the other charges enter the same budget.
 
 ## 4. Replay and checks
+
+To check the role of the caps separately, use
+
+```sh
+python3 -IB scripts/Uniform2754WorkerThreeEarlyCheck.py --coverage
+python3 -IB scripts/Uniform2754WorkerThreeEarly.py --wave-window
+python3 -IB scripts/Uniform2754WorkerThreeEarlyCheck.py --forward 16 29 --wave-window
+```
+
+The first command expands both recursive caps into the flat
+descendant formula of Sites §2 and also tests the last depth
+alone. All 1,620 cases agree within each calculation. Omitting
+the optional decrement for one visited site never changes the
+result. Using `Wave.window` with the original z word in place of
+the stronger coverage changes 1,361 entries and reduces the sum
+of required lengths by 30,421. In 23 cases the requirement
+becomes zero, all in loads 67–73. Sweep §2 then uses its constant
+choice of one with a zero outgoing vector. The separate K cap
+for images in First Lemma 1 is unchanged. For width 16 and load
+29 both directions give 95,821,611 ticks in this comparison.
+
+### Main calculation
 
 Run from the directory containing this note, using Python 3.11
 or later with assertions enabled. The first command is the full
