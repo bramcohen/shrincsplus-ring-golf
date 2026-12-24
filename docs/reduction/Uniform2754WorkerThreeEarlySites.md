@@ -155,9 +155,9 @@ interval through depth `8+l≤11` has distinct residues and at
 most `q` children can be lost to `Sent` in each step, by the
 one actual turn per helper. Hence define
 
-    b_t = min(256, K_s−1,
+    Nmax_t = min(256, K_s−1,
               min_(1≤l≤min(3,46−s)) ⌊(K_(s+l)+q(2^l−1))/2^l⌋),
-    c_t = 256 − b_t − 2·1[t=35].
+    c_t = 256 − Nmax_t − 2·1[t=35].
 
 An empty inner minimum imposes no restriction. `coverage`
 evaluates this formula. All `c_t` used are positive. For guard separation,
@@ -438,8 +438,12 @@ matching use backward induction on the suffix of assignments for
 **every feasible prefix**. At a nonhead, the induction bound
 on the suffix is uniform over the chosen label, and the sum of
 the remaining one-step probabilities is at most the base divided
-by `B`, including the exit allowances. At a head the source fixes
-at most one eligible label. Its excess is at most `δ/B`. Each
+by `B`, including the exit allowances. In particular if this
+nonhead is the tail of a later edge, its label is already in
+the sum over all q labels in `L_s`. At the head the tail fixes
+that same label, so no further label factor enters. The edge
+pays the excess, at most `δ/B`. The capped part for this
+label belongs to the term with no incoming edge there. Each
 step uses only the unexposed bits after its own record. This proves
 the claimed bound after summing the matching choices. This is the
 reason one may keep D and O as donors alongside X. Charging their
