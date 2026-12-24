@@ -44,9 +44,12 @@ theorem block_of_paid_aux (A : BankLoad) (t : Fin 28) (lo : 3 ≤ t.val)
     fun k hk x hx =>
       (paidTile_upper (A.load t) t last first k x).trans (low k hk x hx).paid
   have le : (F.inputs t).total t ≤ (((A.load t).upperSources first last).inputs t).total t := by
-    rw [← inputs_upper_first (A.load t) t first last]
-    exact TicketInputs.total_le_paid (F.inputs t) t first paid
-  exact (localBudget_of_total (t := t) (cap := cap) (by omega) good (le.trans total)).block
+    have h := TicketInputs.total_le_paid (F.inputs t) t first paid
+    have e := congrArg (fun I : TicketInputs => I.total t)
+      (inputs_upper_first (A.load t) t first last)
+    exact h.trans (le_of_eq e)
+  exact (localBudget_of_total (t := t) (cap := cap) (Nat.le_of_succ_le lo) good
+    (le.trans total)).block
 
 theorem block_of_paid_tiles (t : Fin 28) (lo : 3 ≤ t.val) (cuts : Thresholds)
     (flight : 19 ≤ t.val → Reuse.Check grid cuts t)
@@ -56,10 +59,8 @@ theorem block_of_paid_tiles (t : Fin 28) (lo : 3 ≤ t.val) (cuts : Thresholds)
       (packedAt cuts 0 base t).priceTile t d (fun F => F.last h) (last h) k x = true)
     (cap : ℕ) (total : ((pricedLoad t cuts base first last).inputs t).total t ≤ cap * 10^6) :
     BudgetBlock t.val (t.val+1) cap := by
-  refine block_of_paid_aux (packedAt cuts 0 base t) t lo (packedAt_valid cuts 0 base t flight)
-    first last low high cap ?_
-  change ((pricedLoad t cuts base first last).inputs t).total t ≤ cap * 10^6
-  exact total
+  exact block_of_paid_aux (packedAt cuts 0 base t) t lo (packedAt_valid cuts 0 base t flight)
+    first last low high cap total
 
 #print axioms block_of_paid_tiles
 end BankLoad
