@@ -65,6 +65,7 @@ def t10 := fetch data 20
 def c10 := Tree.read a10 t10
 def a11 := uncached 16 14 10 v10 c10
 def b11 := fun k => broad 16 14 0 k (memo v10)
+attribute [irreducible] t1 t2 t3 t4 t5 t6 t7 t8 t9 t10
 namespace W32
 def f10 := uncached 32 14 9 v9 c9
 def g10 := fun k => broad 32 14 1 k (memo v9)
