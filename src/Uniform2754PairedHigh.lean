@@ -1,5 +1,5 @@
 import Alias29JoinedPrices
-import Uniform2754Margin
+import Uniform2754MarginDefs
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh
 open Contacts Finset Batch Paired Paired.RapidRank _root_.Alias29.PairLite
 noncomputable section

@@ -63,7 +63,7 @@ theorem candidateIdealSecure_geTen (z : Service) (okRun : ∀ k, LocalMatches z 
     (four : Reentry.tableCost (Reentry.Ordinary2754.Triple.Seam.PhysicalSum.posted (netComputed choose) 26) ≤ fourPrice/10^6)
     (three : Triple.actualThree ≤ threePrice/10^6)
     (other : Triple.totalResidual ≤ residualPrice/10^6)
-    (cap1 : d1 ≤ 2731) (cap2 : fourPrice+threePrice+residualPrice+123/1000 ≤ 4980)
+    (cap1 : d1 ≤ 2731) (cap2 : fourPrice+threePrice+residualPrice+123/1000 ≤ 5000)
     (pool : d1 + (fourPrice+threePrice+residualPrice+123/1000) ≤ 138/151*(1945384271/10^5-1281644148/10^5))
     (coupling : ∀ (opponent : Adversary _root_.Alias29.U2754.Images.Kept.size) (Q : ℕ),
       3 ≤ Q → Q-2 ≤ 2^127 → HasCoupling z opponent Q)
@@ -99,7 +99,7 @@ theorem candidateSecurityMachineTen (z : Service) (okRun : ∀ k, LocalMatches z
     (four : Reentry.tableCost (Reentry.Ordinary2754.Triple.Seam.PhysicalSum.posted (netComputed choose) 26) ≤ fourPrice/10^6)
     (three : Triple.actualThree ≤ threePrice/10^6)
     (other : Triple.totalResidual ≤ residualPrice/10^6)
-    (cap1 : d1 ≤ 2731) (cap2 : fourPrice+threePrice+residualPrice+123/1000 ≤ 4980)
+    (cap1 : d1 ≤ 2731) (cap2 : fourPrice+threePrice+residualPrice+123/1000 ≤ 5000)
     (pool : d1 + (fourPrice+threePrice+residualPrice+123/1000) ≤ 138/151*(1945384271/10^5-1281644148/10^5))
     (coupling : ∀ (opponent : Adversary _root_.Alias29.U2754.Images.Kept.size) (Q : ℕ),
       3 ≤ Q → Q-2 ≤ 2^127 → HasCoupling z opponent Q)

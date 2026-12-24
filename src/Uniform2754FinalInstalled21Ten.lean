@@ -2,6 +2,8 @@ import Uniform2754FinalFlexible21
 import Uniform2754FinalPacketTransfer21
 import Uniform2754FinalInstalled21
 import Uniform2754ReplayVerified23
+import Uniform2754ReplayMean
+import Uniform2754LegacyTen
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754
 open Windows RateAudit Finset Counter92
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -52,7 +54,7 @@ theorem fundedInstalled21Ten {D : Finset Query} (lower : K → ProbComp (Seed D)
     (high : largeBill (during deepRate) ≤ d1/10^6)
     (signed : (∑ i : Fin 26, retainedAt i) + (∑ j ∈ outsideFour, outsideDelta j) +
       223761/100 ≤ d2)
-    (cap1 : d1 ≤ 2731) (cap2 : d2 ≤ 4980)
+    (cap1 : d1 ≤ 2731) (cap2 : d2 ≤ 5000)
     (pool : d1 + d2 ≤ 138/151*(1945384271/10^5-1281644148/10^5))
     (low : 3 ≤ Q) (hi : Q-2 ≤ 2^127)
     (receipts : ∀ k ∈ support keys, usable (fail k) →
@@ -71,7 +73,7 @@ theorem fundedInstalled21Ten {D : Finset Query} (lower : K → ProbComp (Seed D)
     linarith only [signed]
   have ready : ClosedHigh.Screened d2 d1 :=
     ⟨Reentry.Uniform2754.PairedLow.verified,ordinary,high⟩
-  have fit := replayFits Policy.route23 Policy.tenPrice.1 ready cap2 cap1
+  have fit := replayFitsMean Policy.route23 Policy.legacyTen Policy.tenPrice.1 Policy.tenPrice.2 ready cap2 cap1
   let supplied := fun k => Fresh.Kept.supply (p k) (fail k) (x k) (a k)
   let cost : K → ℝ≥0∞ := fun _ => ENNReal.ofReal (Expense.charge (Q-2):ℝ)
   have debit := Expense.covered fail Q cost (fun _ => 0) keys hi cost (fun _ => 0)

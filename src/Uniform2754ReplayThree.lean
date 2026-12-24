@@ -1,4 +1,4 @@
-import Uniform2754ReplaySet
+import Uniform2754ReplayCore
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Policy
 open Contacts Batch _root_.Alias29
 noncomputable section

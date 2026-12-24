@@ -1,0 +1,15 @@
+stage | top | modules | excluded modules | excluded bytes | Check/Bundle
+0 none | FinalCandidateSecureMachineTen | 5821 299 117391622 248
+1 Installed21Ten off FinalInstalled21 / Flexible21 (InstalledDefs in place) | FinalCandidateSecureMachineTen | 5822 299 117391622 248
+2 observedWin (Installed21Ten off FinalProgram21; new def module assumed import-free) | FinalCandidateSecureMachineTen | 5822 299 117391622 248
+3 underAverage off FinalForest (Installed21Ten off FinalAveraged; four minimal imports) | FinalCandidateSecureMachineTen | 5822 299 117391622 248
+4 FinalBudget off ReplayForecast | FinalCandidateSecureMachineTen | 5723 299 117391622 248
+5 FinalRoutes off FinalConditional | FinalCandidateSecureMachineTen | 5722 299 117391622 248
+6 upper bound: every Ten twin drops its edge to the non-Ten legacy twin (18 edges) | FinalCandidateSecureMachineTen | 5721 299 117391622 248
+alone | ReplayMean | 2210 136 83181608 13
+alone | ReplayVerified23 | 1624 1 9808 3
+excluded in Ten top closure not reached from ReplayMean or ReplayVerified23: 163 34210014 bytes
+  PairedLowRun 144 32772885
+  Alias 15 1228118
+  U 3 204840
+  HighSourceOrbitPrices 1 4171
