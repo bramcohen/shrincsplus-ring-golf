@@ -42,6 +42,14 @@ theorem posted_le_adjusted {choose : Guide} {Y : Band → Cohorts.Offset.Tables}
     rw [amount, if_neg h, mul_div_cancel_right₀ _ (by norm_num)]
     exact lossBill _ hj _ (splitLoss due j)
 
+/-- The retained amounts of a band-independent table `Y` sum to at most its direct price plus the
+duty price (the general form of `ChainBandsPostedGuide.amount_sum_le`, for any `Y`). -/
+theorem amount_sum_le {unit : ℕ} (hu : 0 < unit) (Y : Cohorts.Offset.Tables) (E : LossDeck) :
+    (∑ j, amount (fun _ => Y) E j) ≤ directPrice unit Y + dutyPrice E := by
+  have comb := combinedPrice hu Y E
+  unfold retainedPrice at comb
+  linarith only [comb]
+
 theorem four_at_natural (now : Current) {unit : ℕ} (hu : 0 < unit) :
     tableCost (posted (netComputed guide) 26) ≤
       (directPrice unit (fun _ q d => PhysicalSum.ChainRim.Temperature.joint sharedRaw.expand q d)
