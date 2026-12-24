@@ -123,7 +123,7 @@ So every one of the four deviations is needed to reach 2,753; none is incidental
 two are nearly the same size: our fields are 6,741.14 bits against their 6,742.26
 (1.13 smaller), offset by one more salt bit, 0.17 at the top and carry rounding, a net
 +0.026 bits. The leader already spends 22,031.995 of 22,032 bits, so the 8 bits the
-hypertree must give back are simply the one byte of the record we are trying to beat,
+hypertree must give back are simply the one byte of the record we are trying to beat (2,753-line analysis; a 2,753 entry was accepted on 23 December and the target is now 2,752 bytes, see the checklist's target note),
 not a larger few-time signature. On security, in μG (10^-6·2^-127): our per-query floor
 `c` is 977,099 against their 948,148, ours larger by 28,951; their strong-window total
 is about 999,895 or 1,136,969 depending on the bound; our 22,400 pooled and 40,000
@@ -244,7 +244,7 @@ leader's signed `B`:
 So one radix step is worth about 1.27 to 1.29 wire bits and costs about 7,200 to 7,500
 μG of allowed excess. The next step, 131 → 130, would need the ring layer's charge cut by
 a third (7,516 of 22,796 μG) for 1.29 bits. Against that scale the phase-two room
-(248 to 339 μG) is about 4% of one radix step: the room is the right size for proof
+(248 to 339 μG as estimated then; current room: checklist risk row A3, estimated +60 to +136 μG) is about 4% of one radix step: the room is the right size for proof
 simplification, not for another wire move. A further byte (8 bits) is not reachable by
 this exchange at all. Tweaks
 have to be found inside or beyond this set, not by retreating toward the leader.
@@ -268,7 +268,7 @@ with a `CodeAt image base CODE` hypothesis on main (`houtNodeM_spec`, `merge_run
 `runChain_spec`, `leafPos_spec`, `divmod128_64_spec`, `Dp.build_run`, `foldBuf_of`,
 `runFoldHigh_of` / `runFoldLow_of`); the sign files only instantiate them. What verify
 lacks is the instantiation, about one line each, using the location lemmas `Sections`
-already has for all 30 labels. Decoding: no `jal` inside any of the eight (calls out are
+has for all 30 labels (30 `verify_CODE_*_at` theorems, but only in the excluded module `Alias29Sections`, not on main; the eight specs themselves are on main over an arbitrary image, e.g. `src/Alias29TreeDouble.lean:23-24`, `src/Alias29TreeChain.lean:335-336`; see checklist 3.4). Decoding: no `jal` inside any of the eight (calls out are
 by `ecall`); each ends in one `jalr x0, x1, 0`, a plain return; all conditional branches
 stay inside their routine except one, `run_fold` to `fold_go`, a single `jal` whose word
 differs per image because it jumps back to `run_chain` at a different distance. That is
@@ -280,7 +280,7 @@ are valid in the verify data layout beyond the common block, and that verify cal
 `leaf_pos` and `build_dp0_only` with the same layer tables.
 
 *Sign cycles: room exists under a cutoff already on main (W2, same day, reading).*
-`Alias29Cycles:82-83` has a sign bound with the block count cut at 94,561,149 that leaves
+`Alias29Cycles:82-83` has a sign bound (arithmetic only: the module states no machine-execution premise or conclusion, `src/Alias29Cycles.lean:3-4`; checklist 3.3) with the block count cut at 94,561,149 that leaves
 19.6 billion cycles of room, and `Alias29Powers:85` with `Alias29Retry.cutoff_finite`
 prices the event of exceeding that cutoff at most `2^-388`. So if repricing for 2,753
 presses on the sign cycle limit, a block counter enforcing the cutoff is available, at
@@ -306,7 +306,7 @@ billion over the cap. Three ways out, none chosen yet:
 
 | option | saves | touches |
 |---|---|---|
-| digest fuel 2^26 → 2^25, 26 attempts kept | 8.39 billion cycles; exhaustion ≤ 2^-483 per message, retry plus exhaust ≤ 2^-175.7 overall (replayed in the cost script) | the line length `2^26` is the game parameter `T` of `config` (`Alias29External.lean:42`) and appears in 86 source files on main, 35 of them `Uniform2754*`: the ring-layer security statements are stated at 2^26. Unless signer fuel can be decoupled from the game's line length, this reopens the half we are keeping fixed |
+| digest fuel 2^26 → 2^25, 26 attempts kept | 8.39 billion cycles; exhaustion ≤ 2^-483 per message, retry plus exhaust ≤ 2^-175.7 overall (replayed in the cost script) | the line length `2^26` is the game parameter `T` of `config` (`Alias29External.lean:42`) and appears in 86 source files on main, 35 of them `Uniform2754*` (count of 23 December; the later site map in checklist 2.2.4, signer scan length, counts 228 lines in 104 files): the ring-layer security statements are stated at 2^26. Unless signer fuel can be decoupled from the game's line length, this reopens the half we are keeping fixed |
 | metered stop at the block cutoff already on main | 19.6 billion | a counter in the signer, a completeness abort, a security coupling; no game parameter changes |
 | moduli 120/58 | +91 compressions of signing reserve; cycles not estimated | HT0 and top list, storage and label proofs |
 
@@ -318,11 +318,11 @@ every prefix length, and gives short-failure `≤ R^m + tilt^21 < 2^-272` with
 `R = 1 − 1/120000`, `tilt = 1/8192`, `m = 2^25`. Until that event the first live answer,
 salt and repeat cache are identical, and the event is charged once inside the existing
 `q·2^-272` allowance. No change to the game parameter, no new loss term. Needs one small
-local lemma and the same physical prefix alignment lemma 14 already needs. Projected sign
-cycles: 61.53 billion, 7.19 billion under the cap.
+local lemma and the same physical prefix alignment lemma 14 already needs (the workload as later mapped is larger and the sign image changes: checklist 2.2.4, signer scan length). Projected sign
+cycles: 61.53 billion, 7.19 billion under the cap (a projection; the 7.2 billion spare is unchecked pending a citation, checklist 1.5.1).
 
 
-The 584.63 μG of lower price room is not spendable on any of these: it cannot pay for
+The 584.63 μG of lower price room (a superseded figure; current room: checklist risk row A3) is not spendable on any of these: it cannot pay for
 bits, cycles or a new exceptional event. It stays as margin for the prices.
 
 Leader and vendored results that transfer as generic ingredients: `Alias29PortNode.pT_le`,
@@ -407,7 +407,7 @@ the same moduli, caps and ring-layer statements.
 | verify hash calls | not restated | 2,258, at the cap |
 | key-mass exponents (strong / usable), using the checked stage bounds as denominators | 25.88 / 164.79 | 26.52 / 168.03 |
 
-So 343 calls of signing reserve buy 0.64 and 3.24 bits on the two key-mass bounds; no
+(The 627 and the 284 were priced on the pilot's uncompressed children and are not re-priced on the committed arrays; checklist 1.3a.) So 343 calls of signing reserve buy 0.64 and 3.24 bits on the two key-mass bounds; no
 gain on `c`, the prices or the top term. All seven existing `(d, k)` pairs still hold.
 Separately, taking `root_paid` unrounded gives the top term 132.51 bits where 132 is
 charged, free.
@@ -540,20 +540,20 @@ stated on the branch:
 | `start` cost | holds with equality; cover not evaluated | 0 |
 | `fine`, `coarse` | hold | +9.05, +17.22 ticks |
 | `cap` | holds | +1,641,662 ticks |
-| `shortFine`, `other`, `short` | **no two-sided check exists**: 558 + 2,784 + 64 numbers that have never been produced | n/a |
+| `shortFine`, `other`, `short` | **no two-sided check exists**: 558 + 2,784 + 64 numbers that had never been produced (since then the sizes-3-to-6 slice of `other`, 1,024 cells, has been regenerated, not in Lean and not a two-sided check; checklist 2.1.6, R5) | n/a |
 
 Scout against Dual, explained: both are valid upper bounds on the same fold. Scout
 evaluates it directly and is within about one tick of the exact price on every cell; Dual
 never evaluates it and bounds it through a backward induction whose root bound is 10 to
-12 times the true mass. Dual is what Lean can check today (599 per-row modules); under
+12 times the true mass. Dual is what Lean can check today (endpoint option (b), the fallback; the working direction is (a), checklist 2.1.6) (599 per-row modules); under
 the Dual table `deep` is about 1,182 μG, over by 170 μG, which the reserve would cover,
-leaving about 78 μG. Three endpoint tables are in circulation (old 9.4 M ticks, Scout
+leaving about 78 μG (against the 247.4 batched reserve, before the 7.296 μG warm re-pin of checklist 2.1.2). Three endpoint tables are in circulation (old 9.4 M ticks, Scout
 23.6 M, Dual 202.6 M), which is why the premises clashed as booked.
 
 Open risk, floating only: if the three short terms must be re-priced with the fresh
-moments, the fine side rises by roughly 30 to 55 μG; the reserve covers it. Assumed, not
+moments, the fine side rises by roughly 30 to 55 μG; the reserve covers it (first estimate, superseded: checklist 2.1.6 has `shortFine` alone at 40 to 66 μG on fresh moments and `deep` 77 to 144 μG above its booked figure, R5; whether the room covers it is risk row A3). Assumed, not
 checked: that the fold dominates the physical price (`ProjectedSound`, a hypothesis on
-both routes), that `W5Upper.cpp` (private repository, branch bramcohen/w5-census) implements the Lean fold, and that the cell selection
+both routes; on main it follows from the per-cell `CensusRow` by `projectedSound_of_census`, `src/Uniform2754HighEndpointCensusRow.lean:90`, so the open input is the census bound, checklist 2.1.6), that `W5Upper.cpp` (private repository, branch bramcohen/w5-census) implements the Lean fold, and that the cell selection
 equals the Lean `proj`.
 
 ### Ring-layer parameters: opened for analysis (Bram, 23 December)
@@ -1059,15 +1059,15 @@ theorems that take an `Execution` as a hypothesis too: they are sound, but the
 hypothesis may not be satisfiable as written); it is exactly the kind of thing the join
 exercise was meant to find before Lean was written against it.
 
-*Minimal repair proposed (W2, source-level; not built).* `Network.Valid.consistent`
+*Minimal repair proposed (W2, source-level; not built when proposed).* `Network.Valid.consistent`
 need only cover queries `q` for which some `p` is seen and `q` lies in the selected
 region of that `p`'s layout. Specialize `Passed` on the service path; `seen_same`, the
 row lemmas and `patch_mask` on `Coupled` transport this inside the coupled table; the
 only two uses of full consistency are one rewrite in `answered` and one in `on_menu`,
 which take the fixed-query form; `OutsideOK` handles the other fresh reads. The generic
 `Resolver` and `Installed` keep their stronger premise. Scope: a definition change and
-its users on the service path. To be confirmed by a build once written; until then the
-kept-run interface on main is recorded as **not instantiable as stated**.
+its users on the service path. Since written as a five-module patch, building on a branch, not on main (checklist 2.2.2); until it lands the
+kept-run interface on main is recorded as **instantiable only with a `keep` that rejects essentially every win**, the trivial form of TOP_OF_CHAIN section 3.
 
 *Certificate case written (`Uniform2753Certified.md` (private repository, branch bramcohen/w2-reduction), `8e0ca3076`).* Strengthened
 conclusion, first-read proof and extraction map. Recognition stays relative to the
@@ -1253,7 +1253,7 @@ not yet checked by a second party. An estimate, not a security claim.
 | direct part | 12,600 to 12,900 | 12,100 to 13,400 | stored clipped lane, 12,767 at H; unclipped 26,120 |
 | indirect (joined) increment | 400 to 1,100 | | about 9,800 booked beyond the direct lane |
 | loads above 28 | 13 | | high cap 3,200 |
-| **max-form excess `E[max(c, Y)] − c`** | **about 400** | 150 to 1,500 | 22,539 booked; 22,834 allowed |
+| **max-form excess `E[max(c, Y)] − c`** | **about 400** | 150 to 1,500 (first study; later 250 to 550, below and checklist 1.6.1) | 22,539 booked; 22,834 allowed |
 
 **Reading.**
 - The direct lane is tight: stored envelope over true direct mean is 0.99 (0.95 to
@@ -1280,8 +1280,8 @@ full-size histories: ratio 1.0000.
 **Limits.** Random-oracle hashes; Poisson loads with the alias weights; all positions
 live, weak-key masks ignored; the mapping of block digits to rows and of "direct" to the
 ledger's cells taken from the Lean predicates, not traced line by line. The max-form
-figure rests on 1,632 sampled histories with none above `2^-67`, so **the upper tail,
-which is exactly what the max form depends on, is thinly resolved**. The leader's
+figure (first study) rests on 1,632 sampled histories with none above `2^-67`, so **the upper tail,
+which is exactly what the max form depends on, is thinly resolved** (since resolved for three inequalities, sample reaching `2^-60`, below and checklist 1.6.1). The leader's
 few-time signature was not estimated (its definition is available; needs a port and its
 own validation). The clipped quantity `min(direct, first)` itself was not estimated.
 
@@ -1298,7 +1298,7 @@ Each needs either the full-tape joint coverage of two independent fresh digests 
 the same helpers, or a weighted tail certificate, at the actual law for every scheduled
 row. Local guard moments and samples do not certify it. This is the second-moment route
 (what the leader does for its `Cov2`), now with a measured reason to want it. The local
-study is estimating `M₂` and the size-biased tail next, to say which of the three would
+study has since estimated `M₂` and the size-biased tail (below; checklist 1.6.1, not second-checked), to say which of the three would
 capture how much.
 
 **How much each inequality would capture (local study, section 7 of the same report;
@@ -1365,7 +1365,7 @@ Counts: 16 parts; approach stated 15, estimate present 7 (P6 added, checklist 2.
 Bram's route: show our few-time signature is like the leader's but better, and reuse the
 leader's argument. What exists:
 
-- **Reused:** the leader's game. Our chain instantiates their detached game unchanged
+- **Reused (2,755-era chain; see TOP_OF_CHAIN section 9, no theorem on main links the current top's `InstallGame` to `detGame`):** the leader's game. Our chain instantiates their detached game unchanged
   (`config`, `detGame`, `detBad`), with their per-attempt charge shape max(c, X): `c` the
   fixed cost, `X` the coverage at the target (`price = max Alt131.c …`).
 - **Not reused:** their bound on that charge. Their top theorem is the max form
@@ -1395,7 +1395,7 @@ If our scheme fits their `P`, security reduces to those two statements about our
 Whether it fits is not established: their closed instance fixes the group `ZMod 2^94`
 and a line `r + i`, and our lifetime structure, blocks and linking may not match an iid tape.
 
-Fit, part one (Amine, 23 December, read from sources, nothing compiled): our
+Fit, part one (Amine, 23 December, read from sources, nothing compiled; 2,755-era chain, not `fundedMessages21`, see TOP_OF_CHAIN section 9): our
 configuration already is an instance of their abstract scheme. `config g` builds
 `Prm.mk (fun r i => r + i) (2^26) (uniform Salt) g.acc g.dist g.oth`, with group
 `Salt = ZMod (2^92)`, line `r + i` (their required form with step 1), uniform start, and
@@ -1505,7 +1505,7 @@ iid quantity, and do not contradict it (W2, citing private `golf/ROADMAP.md:293`
 `golf/LEADER_REPLAY.md:10-20`). This is the outline of the "like the leader but better"
 statement for `Cov2Hyp`: the same negative-association argument, with our weights.
 
-**Catch 1 is already handled on main (W2, read from `dd389224` (not found, to be traced)).** For `Q` between 2^125
+**Catch 1 is already handled on main for the 2,755-era Alias29 chain (for the current top see TOP_OF_CHAIN sections 3 and 8: `Q ∈ {1, 2}` needs a keygen call floor) (W2, read from `dd389224` (not found, to be traced)).** For `Q` between 2^125
 and 2^127 our chain has its own early-hit tail: `allQueries → tightCovered` picks
 `L = 2^40` and a window; the range crosses four windows with caps of 2.3e10 to 7.2e10;
 `RootEarlyFM.FactorialCount.gen` gives `E[(1+v)^K] ≤ (1 + 2^-91·v)^Q`, and the tail bound
@@ -1561,7 +1561,7 @@ powers is essential.
   against a linear total of 28,403, and 8,840,429 against the discounted 13,267. (Costs
   of dominating recorded certificates, not lower bounds on the exact `v`.)
 - Merely dropping the heavy/light discount costs 15,136.6 μG unscaled, against a reserve
-  of 247.4 (6,237.84 pool of `pooledBoth`). The reserve allows about 1.9% of the direct baseline.
+  of 247.4 (6,237.84 pool of `pooledBoth`; `fundedMessages21` as stated on main can be instantiated only at the older figures, TOP_OF_CHAIN section 4, and the warm re-pin would cost 7.296, checklist 2.1.2). The reserve allows about 1.9% of the direct baseline.
 
 **C3. The block transition matrix, tested in part** (private
 `trade2755/Uniform2754MatrixStudy.md`, `Uniform2754WithinBlock.md` (private repository)).
@@ -1832,16 +1832,16 @@ enlarged and reproved.
 |---|---|---|
 | keygen (HT3: 412·22 evaluations × 328) | 238 million | limit 2^36 = 68.7 billion; existing keygen estimate 168 million. Fits easily |
 | sign, lower three trees | 242 M / 1,074 M / 231 M per attempt | |
-| sign, all 26 attempts plus top | about 40.5 billion | the existing sign bound is already 67.86 of 68.72 billion |
+| sign, all 26 attempts plus top | about 40.5 billion | the existing sign bound is already 67.86 of 68.72 billion (the in-Lean 2,755 arithmetic model at `2^26`, `Alias29Cycles`; not the 2,753 line's `2^25` figure, checklist 1.5.1) |
 
 So on these numbers the leader-style polynomial fits keygen cycles but **does not fit
 sign as it stands**: 40.5 billion on top of a 67.86 billion bound exceeds the limit, and
 the sign bound would have to be repriced from scratch, net of the grouped-packet work it
 replaces. A cheap halving exists (points `±i`, even and odd halves evaluated once at
 `i²`), needing a new indexing proof; no general NTT. Separately, the 282 saved PRF calls
-are small beside the keygen count. (Correction, W2, checked on main: there is no keygen
-compression gap. 394,883 < 395,263 is proved with the top search priced at 12,511 and a
-moment inequality; 491,162 is the worst-case cap used for cycles.)
+are small beside the keygen count. (Correction, W2, read on main, itself corrected: the keygen
+compression gap is open (checklist 3.3). 394,883 < 395,263 is proved as arithmetic only (`Cycles.fixed`, no machine-execution premise) with the top search priced at 12,511, and a
+moment inequality over an abstract search cost exists; no theorem bounds the image's keygen compressions by `BUDGET_KEYGEN`, and 491,162 is the worst-case cap used for cycles.)
 
 *Like for like, and the result (W2, same day, paper and exact arithmetic; no build).*
 Both schemes need the same starts on a full path (HT0–HT2: 10,752 / 21,824 / 10,752, and
@@ -1865,7 +1865,7 @@ below 1. So the earlier 0.000526-bit overshoot was an artefact of charging the l
 the integer product; charged where it belongs it fits. Needed: the usable-rate
 numerators recomputed (`newSR`) and signing prices repriced. No packing change, no new
 evaluation machinery, and reduction lemma 11 holds as in the current scheme.
-**This is the lead's working choice unless Bram prefers otherwise.** Reproduced by the lead from
+**This is the lead's working choice unless Bram prefers otherwise** (since adopted in the 23 December ruling, section "Hypertree choices with the ring fixed"). Reproduced by the lead from
 `uniform2753_release_tail.py` (private repository, branch bramcohen/w2-reduction) at `e4a71e02b` (exact rationals): stage ratios 0.6578 /
 0.8241 / 0.8613 / 0.6735 and the four `newSR` numerators as reported. The modified rule
 is items 32–33 of the upper chain.
@@ -1977,7 +1977,7 @@ stake at a key has no relation to the real game at that key. Two ways out, neith
 3. Sign correction to this document: covering `A` by a charged amount `C` needs
    `A ≤ C + gap + exceptional`, not the inequality printed under (a) above.
 
-State of R5 after this: route chosen on paper (b); the per-key charge of the stake itself
+State of R5 after this (2,755-era statement over `Screen` / `traces`; for the current top see checklist 2.4.2 and TOP_OF_CHAIN sections 9-10; "R5" here is this reduction step, not the checklist's R5 `deep`): route chosen on paper (b); the per-key charge of the stake itself
 (`Charged … (T − gap − exceptional)`) is still the assumed premise `traces`.
 
 Amine's second read against the sources (23 December, nothing compiled): step 1 checks,
@@ -1991,7 +1991,7 @@ line by line (`Kernel.actual` depends on the key only through the seed; `optionP
   `E[actual] ≤ E[chance] + E[gap] + E[exceptional]`, plus the priced witness `Charged`
   asks for.
 
-**R5 as it now stands, one line:** prove `E[actual] ≤ E[chance] + E[gap] + E[exceptional]`
+**R5 as it then stood (2,755-era; see checklist 2.4.2), one line:** prove `E[actual] ≤ E[chance] + E[gap] + E[exceptional]`
 for the actual player, with `E[gap]` and `E[exceptional]` inside their budgets.
 
 **R5 content: W2's paper argument (23 December; unreviewed; not in Lean).** It answers
@@ -2046,7 +2046,7 @@ state is specified.
 
 W2, 23 December: `Alias29ReductionChain.md`, private branch `bramcohen/w2-reduction`,
 commit `f32065e82` (private repository, branch bramcohen/w2-reduction), beside the `Alias29Game*.md` notes it draws on. Source review only;
-no builds; unreviewed. It proves the counted inequality
+no builds; unreviewed when written (since then lemmas 17, 20, 23 and 24 second-read, checklist 2.2.7). It proves the counted inequality
 `Pr(W) ≤ 2^-132 + (Q−2)·2^-127 ≤ Q·2^-127` conditionally on the ledger and on the
 physical obligations, with the per-key `Screen.traces` replaced by an averaged
 fixed-row bound. Status is W2's own marking; "redo" means the lemma text says some part
