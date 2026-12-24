@@ -51,7 +51,7 @@ open _root_.Alias29.Images.Tree (seed128)
 
 
 /-- Ideal security of the candidate with the price side given by the price inequalities and the deep bound.
-The hypotheses are exactly: the six price inequalities (`Inputs batchedTargets`), the deep bound, the coupling, `okRun`, the keygen floor, `hout`/`hcalls`. -/
+The hypotheses are exactly: the six price inequalities (`Inputs batchedTargets`), the deep bound, the coupling, `okRun`, the keygen floor. -/
 theorem candidateIdealSecureBatched (z : Service) (okRun : ∀ k, LocalMatches z k)
     (h : Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Inputs Reentry.Ordinary2754.Triple.Repair.Lag.Physical.batchedTargets)
     (deep : Reentry.largeBill (Reentry.during Reentry.deepRate) ≤ Reentry.Ordinary2754.Triple.Repair.Lag.Physical.batchedDeep / 10^6)
