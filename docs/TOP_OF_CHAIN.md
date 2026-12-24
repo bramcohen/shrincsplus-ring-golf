@@ -153,6 +153,11 @@ The price inequalities of checklist 2.1 land in a second price system, `Inputs` 
   caps and `room` from `allPagesFit`, is written (UNTESTED) as `fundedRunPooled21`, `fundedGuidePooled21`
   and `fundedResampledPooled21` on the public branch `bramcohen/amine-s1-RunPooled21`; not on `main`,
   not carried up to `Messages` ([SKELETON.md](SKELETON.md):835-841).
+  A second form, which takes the price side as the single hypothesis
+  `fit : ∃ room, Ledger2754.Fits room ∧ 0 ≤ room + Draw2754.gain` and carries it to the `Messages` level and
+  to the corollary of section 8 (`fundedGlobalFit21`, `fundedMessagesGlobalFit21`, `candidateSecurityFit`),
+  with one wrapper per route supplying `fit` (`fit_route21`, `fit_pooled`; only the latter imports the
+  store route), is written (UNTESTED, unbuilt) on the public branch `bramcohen/amine`; not on `main`.
 - **Cost.** `S9.ceiling` is not defined in public `src/`. `Uniform2754ChainDetailedMatch.lean:2-3`
   imports the excluded `Uniform2754ChainDetailedData` and `Uniform2754ChainCompactStoreRoot`
   (`tables/EXCLUDED.csv:279`, :277; generator unknown), and `batchedFit`'s import closure reaches 71
