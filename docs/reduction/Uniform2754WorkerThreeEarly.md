@@ -17,6 +17,11 @@ to grouping, and rounds up once per width and load. One tick is
 ## 1. Which sum this pays
 
 Use the sources at `ee113a28c82b35999ca111387cd6ee0c3fd856c2`.
+The original Early bundle is identical at `710080d33` and
+`9cfbdd14`. Both snapshots have the same four Early notes, ten
+Early scripts and `src` tree. Use the section and lemma names
+when comparing the clarifications here with those snapshots.
+
 Put T=2²⁰. On the uniform draw of q labelled helper tickets a and
 one independent target ticket x, define
 

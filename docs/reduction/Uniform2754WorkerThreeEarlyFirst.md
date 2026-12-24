@@ -105,8 +105,11 @@ Along such a word, either the final site is Joined or some step
 takes the Sent alternative when unfolding Joined. At step i
 there are at most q sent sites at that date, giving at most
 `q·2^(h−i)` possible final sites. Summing from i=1 to h costs
-at most `q(2^h−1)`. The Joined alternatives have at most
-`K_(j+10+h)` final sites. This argument bounds the union even
+at most `q(2^h−1)`. Put s=j+10+h. By the definition of
+[`known p s`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/ee113a28c82b35999ca111387cd6ee0c3fd856c2/src/Alias29WaveDemand.lean#L9),
+membership of a site y is exactly `Joined p (46−s) s y`.
+Thus the Joined alternatives have at most K_s final
+sites by Sites §2. This argument bounds the union even
 when paths meet. The remaining starting cells in X can add at
 most `2^h |X|` sites. Thus `M_h(G)≤C_h(q)+2^h |X|`, which
 gives (1).
@@ -413,9 +416,12 @@ is at most
     H_z · ∏_heads [(d_n + Tρ_n) / B],     T=26,
 
 with n determined by each head's date. For a triple omit
-`Tρ_n`. The prices `H_z` are computed
-below. No assertion that successive occupations of a label are
-independent is used.
+`Tρ_n`. The prices `H_z` are computed below. Any T>0 works
+in the argument if we recompute those prices with T and use
+the same T in §7. Each remaining donor contributes one divisor T
+here and one multiplier T at its head. The numerical bounds in
+this note use 26 throughout. No assertion that successive
+occupations of a label are independent is used.
 
 **Proof.** Split the heads according to direct or remaining
 donors. For any fixed S and small list the sum over direct
@@ -488,7 +494,7 @@ that completion's own gap image in (1). After the maximum, summing
 the remaining nonnegative excess factors independently over the
 positions at each age gives the same product bound as above,
 
-    ∏_(erased ages a) (2^(a+1)−1) / 26^i.
+    ∏_(erased ages a) (2^(a+1)−1) / T^i.
 
 Multiply by the number of age orders. No additional factor for
 the number of completions is needed. Given the remnant and the
@@ -496,7 +502,10 @@ sites assigned to the named heads, the full set S is recovered.
 This is also why the i=0 term uses its own exact shape. The two
 parts of the calculation are split by **final** S. A remnant can
 occur in both calculations, with a different set of allowed
-completions in each. Summing the two upper bounds is valid.
+completions in each. Even if a relaxation lets the same final S
+enter both maxima, each maximum still bounds every completion
+assigned to its part. Adding the two nonnegative bounds can
+then increase the price but preserves the inequality.
 
 For each fixed h sum over i and all remnants and lengths with
 the binomial factor above. Take the largest such price for z
@@ -753,8 +762,8 @@ weights must still be applied.
    witnesses cancel the permutations. Erasing exclusions of
    additional visits enlarges the positive sum.
 3. At equal dates the sites in distinct positive requests are
-   separated by Sites §3 and §3, except repeated arrivals
-   and guard positions where the labels are required distinct.
+   separated by Sites §3 and Lemma 1a of this note, except repeated
+   arrivals and guard positions where the labels are required distinct.
    A compulsory A is included just once. The date-44 and date-45
    omissions are exactly those in Sites §3. No tested guard column
    is used up to prescribe a position at 45. A released center
@@ -981,10 +990,12 @@ for the final roots in §5 is available. ∎
 At the start of block b use a flag f in {0,…,7}. Bit d−1,
 for 1≤d≤3, records that at least one slot t of block b−d with
 `j<t≤35` lacked resolution by a center. Count even an
-unresolved free slot. For an A or guard destination only,
-drop the vectors from these post-j slots in a block with its
-bit clear. The resulting prices still dominate the required
-incoming sums.
+unresolved free slot. Use f for destinations at dates 4b through
+4b+3 of the current block. These are A destinations at dates
+0 through 43 for b=0,…,10 and just the guard at 44 for b=11.
+For these destinations drop the vectors from the post-j slots
+of any of the three preceding blocks whose bit is clear.
+The resulting prices still dominate the required incoming sums.
 
 **Proof.** Initially f=0. For the exact unresolved mask R
 in block b, put
