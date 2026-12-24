@@ -57,7 +57,7 @@ theorem candidateIdealSecureBatched (z : Service) (okRun : ∀ k, LocalMatches z
     (deep : Reentry.largeBill (Reentry.during Reentry.deepRate) ≤ Reentry.Ordinary2754.Triple.Repair.Lag.Physical.batchedDeep / 10^6)
     (kg : ∀ h sk, 3 ≤ calls h (candidateRun z .keygen sk))
     (coupling : ∀ (opponent : Adversary _root_.Alias29.U2754.Images.Kept.size) (Q : ℕ),
-      3 ≤ Q → Q-2 ≤ 2^127 → Nonempty (Coupling z opponent Q)) :
+      3 ≤ Q → Q-2 ≤ 2^127 → HasCoupling z opponent Q) :
     IdealSecure (candidateRun z) :=
   candidateIdealSecureFit z okRun (Reentry.Ordinary2754.Triple.Repair.Lag.Physical.batchedFit h deep) kg coupling
 #print axioms candidateIdealSecureBatched
@@ -69,7 +69,7 @@ theorem candidateSecurityBatched (z : Service) (okRun : ∀ k, LocalMatches z k)
     (deep : Reentry.largeBill (Reentry.during Reentry.deepRate) ≤ Reentry.Ordinary2754.Triple.Repair.Lag.Physical.batchedDeep / 10^6)
     (kg : ∀ h sk, 3 ≤ calls h (candidateRun z .keygen sk))
     (coupling : ∀ (opponent : Adversary _root_.Alias29.U2754.Images.Kept.size) (Q : ℕ),
-      3 ≤ Q → Q-2 ≤ 2^127 → Nonempty (Coupling z opponent Q))
+      3 ≤ Q → Q-2 ≤ 2^127 → HasCoupling z opponent Q)
     (layout : ShrincsGolf.Layout) (image : Program → ShrincsGolf.Riscv.Image)
     (hout : ∀ (h : Hash) (p : Program) (input : ShrincsGolf.Input _root_.Alias29.U2754.Images.Kept.size p),
       (evalWithAnswerFn h
@@ -88,7 +88,7 @@ theorem candidateSecurityMachineBatched (z : Service) (okRun : ∀ k, LocalMatch
     (h : Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Inputs Reentry.Ordinary2754.Triple.Repair.Lag.Physical.batchedTargets)
     (deep : Reentry.largeBill (Reentry.during Reentry.deepRate) ≤ Reentry.Ordinary2754.Triple.Repair.Lag.Physical.batchedDeep / 10^6)
     (coupling : ∀ (opponent : Adversary _root_.Alias29.U2754.Images.Kept.size) (Q : ℕ),
-      3 ≤ Q → Q-2 ≤ 2^127 → Nonempty (Coupling z opponent Q))
+      3 ≤ Q → Q-2 ≤ 2^127 → HasCoupling z opponent Q)
     (layout : ShrincsGolf.Layout) (image : Program → ShrincsGolf.Riscv.Image)
     (hout : ∀ (h : Hash) (p : Program) (input : ShrincsGolf.Input _root_.Alias29.U2754.Images.Kept.size p),
       (evalWithAnswerFn h
