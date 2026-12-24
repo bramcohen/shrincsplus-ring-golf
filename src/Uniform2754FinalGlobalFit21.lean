@@ -83,7 +83,7 @@ theorem fundedGlobalFit21 {D : Finset Query} (lower : K → ProbComp (Seed D)) (
     rw [eq] at quote
     have c : (A k).audit.amount (μ k) ≤ mainCost fail coin v adv Q k h L w + (A k).actual (μ k) :=
       quote
-    refine c.trans (add_le_add_right ?_ _)
+    refine c.trans (add_le_add ?_ le_rfl)
     exact (RootGame.mono (coin k) (fun i => m (postedMasked (v k i) (fail k) h) (adv k i))).trans_eq
       (RootGame.const _ _)
   · intro k ns h
@@ -97,7 +97,7 @@ theorem fundedGlobalFit21 {D : Finset Query} (lower : K → ProbComp (Seed D)) (
         rareCost fail coin v adv (fun _ _ => 0) Q k h z0 + (A k).actual (μ k) := by
       simp only [rareCost,pow_zero,sub_self,add_zero]
       exact quote
-    refine c.trans (add_le_add_right ?_ _)
+    refine c.trans (add_le_add ?_ le_rfl)
     exact (RootGame.mono (coin k) (fun i => r h (v k i) (adv k i) 0 (Nat.zero_le _))).trans_eq
       (RootGame.const _ _)
   · intro k h
