@@ -31,6 +31,28 @@ theorem probeLoad_eq (cuts : Thresholds)
   unfold probeLoad
   rfl
 
+theorem mixed_checked_of_probes (cuts : Thresholds) (depth : ℕ)
+    (base : Fin 28 → Fin 3 → ℕ → Menu) (rows : Fin 28 → ℕ → ℕ → ℕ)
+    (mirror : Fin 28 → ℕ → (Fin 3 → ℕ → Menu) → BankLoad)
+    (eq : ∀ t d p, packed t d p = mirror t d p)
+    (three : ∀ b < 8, ∀ i < 3,
+      (((FittedLoad.three (base 2)).inputs 2).bill 2 b i).2 ≤ rows 2 b i)
+    (later : ∀ t : Fin 28, 3 ≤ t.val → ∀ b < 8, ∀ i < 3, ∃ d : ℕ,
+      ((((probeLoad cuts mirror base t d).load t).inputs t).bill t b i).2 ≤ rows t b i) :
+    ∀ t : Fin 28, 2 ≤ t.val → ∀ b < 8, ∀ i < 3,
+      (((mixedLoads cuts depth base t).inputs t).bill t b i).2 ≤ rows t b i := by
+  intro t lo b hb i hi
+  unfold mixedLoads
+  by_cases h : t = 2
+  · subst t
+    rw [if_pos rfl]
+    exact three b hb i hi
+  · have ne : t.val ≠ 2 := fun e => h (Fin.ext e)
+    obtain ⟨d, bound⟩ := later t (by omega) b hb i hi
+    rw [if_neg h, packedLoads_eq_mirror cuts depth base t d (mirror t d (base t)) (eq t d (base t)),
+      ← probeLoad_eq cuts mirror base t d]
+    exact bound
+
 theorem natural_terminal_of_probes (cuts : Thresholds)
     (flight : ∀ t : Fin 28, 19 ≤ t.val → Reuse.Check grid cuts t)
     (base : Fin 28 → Fin 3 → ℕ → Menu)
@@ -45,12 +67,9 @@ theorem natural_terminal_of_probes (cuts : Thresholds)
       ((List.range 24).map fun j => rows t (j/3) (j%3)).sum ≤ cap t * 10^6) :
     dutyPrice (naturalDeck gridUnit) ≤ ((∑ t, cap t : ℕ) : ℚ) / 10^9 := by
   exact natural_terminal_of_rows cuts flight 0 base rows cap
-    (mixed_checked_of_mirrors cuts 0 base rows three (by
-      intro t lo b hb j hj
+    (mixed_checked_of_probes cuts 0 base rows mirror eq three fun t lo b hb j hj => by
       obtain ⟨d, row⟩ := later t lo b hb ⟨j, hj⟩
-      refine ⟨d, mirror t d (base t), eq t d (base t), ?_⟩
-      rw [← probeLoad_eq cuts mirror base t d]
-      exact FittedLoad.ProbeRow.bound row)) totals
+      exact ⟨d, FittedLoad.ProbeRow.bound row⟩) totals
 
 #print axioms natural_terminal_of_probes
 end BankLoad
