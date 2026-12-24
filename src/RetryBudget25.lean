@@ -1,6 +1,6 @@
 import RetryBudget
 
-/-! UNTESTED. The 2^25 attempt budget for the retry loop, as a sibling of
+/-! The 2^25 attempt budget for the retry loop, as a sibling of
 `RetryBudget.perRequest` (2^26). `RetryBudget.bound` needs `240000 ≤ n`, and
 `2^25 = 131072 * 256` is below that, so the power is split as `2048 * 64 * 256`:
 `R^2048 ≤ 1875/1907`, `(1875/1907)^64 ≤ 11/32`, then `(11/32)^256 + D^26 ≤ 1/2^389`.
