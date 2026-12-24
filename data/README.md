@@ -19,7 +19,15 @@ timeout 30 python3 -B generators/Uniform2754ChainLateProofDpSharedRows.py "$T/Sh
 ```
 
 For a pilot, add `--pilot` to both commands to select date 32 and width 64.
-The manifest covers the full run only.
+The manifest covers only the 24 tariff modules and their aggregate in a
+full run. The 50 `Uniform2754LateWeightedShareR*.lean` plan modules are
+proof inputs, not receipts. The aggregate imports them, but its hash does
+not cover their contents. To compare the plans across hosts, run this in
+each fresh full build and compare the two lists:
+
+```sh
+(cd "$T/lean" && export LC_ALL=C && shasum -a 256 Uniform2754LateWeightedShareR*.lean) > "$T/plans.sha256"
+```
 
 The price file has 447 whitespace-separated records of eleven decimal
 integers. Each gives the date, width index, load, plan load, three factor
@@ -78,9 +86,10 @@ Clang 23.1.5 with `-std=c++17 -O3`. The generator now explicitly passes
 `-ffp-contract=on` and, on x86-64 only, `-mfma`. Use an x86-64 CPU with
 fused multiply-add support or an arm64 host. The search also requires
 `timeout` on PATH. Disabling contraction can change the packed plan cells
-and hence the exact prices. The diagnostic floats can also vary without
-changing the receipts. Check the [25 output hashes](#weighted-projection-receipts)
-rather than relying on the plan file hash alone.
+and hence the exact prices. The hashes below identify the reference run.
+If `LatePlans.txt` differs, check the [plan fields](#shared-late-weighted-plans)
+and compare the [plan modules and receipts](#weighted-projection-receipts)
+separately.
 The exact repricing stage can be run separately with
 `--prices-only` on a directory containing `LatePlans.txt`. It uses Python's
 standard library and ignores the floating-point diagnostics. Lean checks
@@ -154,13 +163,23 @@ After generating the exact prefix dependencies, run
 with an output directory outside the source tree. The optional `--pilot`
 selects date 32 and width 64, covering loads 10 through 28.
 
-The external input has one whitespace-separated record per plan. The first
-six decimal integers give the last date, width index, load and three factor
-numerators over 4096. Two diagnostic fields are ignored. Each remaining
-field gives the excess, ratio and packed cells for one date, in order from
-zero to the last date inclusive. Separate these three numbers with commas.
-The first two are decimal integers over 65536 and the third is hexadecimal
-in the format of `Uniform2754LateWeightedRecipe`.
+`LatePlans.txt` has 447 whitespace-separated records. Numbering fields from 1:
+
+- **1–6:** last date, width index, load and three factor numerators over
+  4096, all decimal integers.
+- **7–8:** the normalized proposal cost from Python and the price estimate
+  from the C++ search. These floating-point diagnostics may vary across
+  hosts. Both fields must be present, but `read_plans` ignores their values
+  for plan generation and exact repricing.
+- **9 onward:** one `excess,ratio,packed` triple per date, from zero through
+  the last date. The first two numbers are decimal integers over 65536.
+  The third is hexadecimal in the format of `Uniform2754LateWeightedRecipe`.
+
+Plan generation and exact repricing select the largest load in each of
+50 groups. The plan module uses every date of that record. Repricing uses its factors
+and the initial ceiling computed from the date-zero ratio and packed cells.
+A later step can therefore change a plan module without changing
+`SharedPrices.txt` or any of the 25 receipt hashes.
 
 Each of 50 modules checks a plan at its largest load and computes a
 separate initial ceiling for each covered load. The 447 resulting
