@@ -43,14 +43,14 @@ theorem three_paid (base : Fin 3 → ℕ → Menu) (neutral : ∀ i, ∀ g, ∀ 
   generalize hb : j/3 = b
   by_cases last : b = 7
   · simp only [chainRowBound, last, if_neg (by decide : ¬ (7 : ℕ) = 0),
-      if_neg (by decide : ¬ (7 : ℕ) = 6), if_pos rfl, Nat.zero_le]
+      if_neg (by decide : ¬ (7 : ℕ) = 6), ↓reduceIte, Nat.zero_le]
   have paid := least_of_rowOk _ _ _ _ (rows b (by omega) ⟨j%3, Nat.mod_lt _ (by decide)⟩)
   by_cases h : b = 0
-  · subst b
-    simpa only [chainRowBound, threeCharge, if_pos rfl] using paid
+  · subst h
+    simpa only [chainRowBound, threeCharge, ↓reduceIte] using paid
   by_cases t : b = 6
-  · subst b
-    simpa only [chainRowBound, threeCharge, if_neg h, if_pos rfl] using paid
+  · subst t
+    simpa only [chainRowBound, threeCharge, if_neg h, ↓reduceIte] using paid
   simpa only [chainRowBound, threeCharge, if_neg h, if_neg t, if_neg last] using paid
 
 #print axioms three_paid
