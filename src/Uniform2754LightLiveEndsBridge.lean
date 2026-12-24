@@ -25,7 +25,8 @@ theorem capFailure_live (u b q : ℕ) (prev base : Menu) (T : WeightTable) (K : 
         (countView T k x) (fun h => K h k) cap h = true := by
   have hv : factor q D base h (tagged t k x y z) = liveScale q D k x y z base h := by
     simp only [factor, liveScale, tagged, groupOf, S, Nat.shiftLeft_eq, Nat.pow_mul]
-  simp only [capFailure, hv, liveCheck, laneBill, livePass_eq, tagged]
+  simp only [capFailure, hv]
+  simp only [liveCheck, laneBill, livePass_eq, tagged]
   first
     | (split <;> simp_all)
     | simp_all
