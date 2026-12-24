@@ -1,4 +1,4 @@
-"""Evaluate the signed Paired rank polynomials used at load six."""
+"""Evaluate the signed Paired rank polynomials in the terminal replays."""
 from collections import Counter
 from functools import cache
 from math import perm
@@ -52,7 +52,10 @@ def profile(book):
 
 
 # A coefficient stride for exact evaluation in the survivor variable.
-X = 2**256
+X = 2**448
+LIMIT = 128 * 1445
+# Sixteen masks, sixteen words, two versions, and at most eight marked entrants.
+assert 16 * 16 * 2 * 1445 * 128 * 19**8 * LIMIT**19 < 2**432 < X
 
 
 def kind(u, b):
@@ -92,18 +95,22 @@ def raw(a, wide=False):
             p = offered(b, w, v)
             lo = sum(p[start:2])
             hi = sum(p[max(start, 2) :])
-            offers.append((lo, hi, [128 * rad * (16 * rad + z) for z in p]))
+            prices = [128 * rad * (16 * rad + z) for z in p]
+            assert x + y <= LIMIT and max(v % X + v // X for v in (lo, hi)) <= LIMIT
+            assert all(v % X + v // X <= LIMIT**2 for v in prices)
+            offers.append((lo, hi, prices))
         data.append((mask, r, x + y * X, offers))
+    assert sum(r for _, r, _, _ in data) <= 16 * 1445
     return rad, data
 
 
 @cache
 def group(a, k, e, l, i, h):
-    """Compute the 3 channels. For six entrants sum the four broad tags."""
-    assert 0 <= k + e + l <= 6
-    wide = e + l == 6
+    """Keep the four tags separate. Use the broad rate from six entrants on."""
+    assert 0 <= k + e + l <= 19
+    wide = e + l > 5
     _, data = raw(a, wide)
-    ans = [0, 0, 0]
+    ans = [0, 0, 0, 0]
     for m in range(i, 16, 2):
         if m % (1 << (4 - a)):
             continue
@@ -132,7 +139,8 @@ def group(a, k, e, l, i, h):
         p, t = (z * fee for z in pair)
         assert p >= t >= 0
         if m:
-            ans[2] += p + t
+            ans[2] += p - t
+            ans[3] += 2 * t
         else:
             ans[0] += 8 * t
             ans[1] += 4 * (p - t)
@@ -142,14 +150,14 @@ def group(a, k, e, l, i, h):
         for s in range(k + e + l + 1):
             digits.append(row % X)
             row //= X
-        assert row == 0 and max(digits) < 2**160
+        assert row == 0 and max(digits) < 2**432
         z.append(digits)
     return z
 
 
 def rate(a, k, e, l, i, j, h):
     v = group(a, k, e, l, i, h)
-    return [sum(r) for r in zip(*v)] if i or j or h else v[2]
+    return [sum(r) for r in zip(*(v if i or j or h else v[2:]))]
 
 
 @cache

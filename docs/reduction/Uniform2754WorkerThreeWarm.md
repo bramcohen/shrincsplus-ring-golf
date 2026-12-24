@@ -203,6 +203,41 @@ The midpoint [batchedTargets](https://github.com/bramcohen/shrincsplus-ring-golf
 bound in `close`. Also rebuild the prefix, since `Funded` quantifies
 over `Current` and the old interpretation was vacuous.
 
+### From the witnesses to the posted table at cut 26
+
+Use the [posted bound](https://github.com/bramcohen/shrincsplus-ring-golf/blob/0854c719a69b04e68abfc36bc872abd9b5466738/src/Uniform2754ChainBandsPosted.lean#L13-L18)
+directly with the natural deck E of the next section. Take
+Y = `fun _ q d => Temperature.joint sharedRaw.expand q d`.
+This is the offset table in [sharedInvoice](../../src/Uniform2754ChainRimWarmShared.lean) 34–44
+used by [afterThree](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainWarmProofQ3.lean) 55–58. For band j give the price
+`Adjusted.amount (fun _ => Y) E j`. At j.val<3 apply
+[Offset.directPrice](../../src/Uniform2754ChainRimOffsetMatrix.lean) 192–196 with
+[jointValid](../../src/Uniform2754ChainRimWarmLibrary.lean) 52–54 at `now` and
+[sharedReady](../../src/Uniform2754ChainRimWarmMasks.lean) 64–68. Otherwise apply `lossBill`
+with `splitLoss due j`. These are the two branches of
+[WarmSweep](../../src/Uniform2754ChainRimWarmSweep.lean) 110–129. Unfold `Adjusted.retainedPrice`
+in `Adjusted.combinedPrice` there at 136–146 and cancel 0.123
+on both sides. The result is
+
+    10^6 · tableCost (posted (netComputed guide) 26)
+        ≤ Adjusted.directPrice (2^500) Y + dutyPrice E.
+
+To bound the first term, use the individual witnesses underlying
+the retained estimate. [Tight.glue](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainWarmProofRows.lean) 31–33 gives a
+single policy. Apply [covers and total](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainWarmProofInvoice.lean) 34–47
+and [Adjusted.planLimit](../../src/Uniform2754ChainRimWarmSweep.lean) 152–154. Loads 1 and 2
+have zero charge. The [third](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainWarmProofQ3.lean) 34,
+[fourth](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainWarmProofFourPrice.lean) 225 and [next five](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainWarmProofWarmTail.lean) 29–34
+sum to 6.334534243 µG. The remaining nineteen from
+`allRemaining` sum to 952.579650540 µG by
+[budget](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainWarmProofWarmTail.lean) 75–83. Hence the direct price is at
+most **958.914184783 µG**. With the terminal target below, the
+posted allowance is 1076.493090783 µG. This argument requires
+the repaired `Current` and compatible load witnesses. It uses
+the offset receipts throughout and needs no comparison of
+`directWord` with Y or of the natural deck with the pruned
+or charged decks. The retained line above still includes 0.123.
+
 ### Terminal charge for the same guide
 
 Take E = `naturalDeck gridUnit`, where [gridUnit](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointOwnerGrid22.lean#L30) is positive.

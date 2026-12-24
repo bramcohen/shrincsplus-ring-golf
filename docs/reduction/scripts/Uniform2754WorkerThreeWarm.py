@@ -90,6 +90,19 @@ FIRST = (5, 763, 19_844)
 EXCESS = (350_957_695, 54_625_308, 976_915_953)
 
 
+# Prices of the offset witnesses for loads 3 through 9, in billionths of a µG.
+OFFSET = (
+    147_525,
+    37_353_309,
+    362_714_329,
+    670_876_215,
+    3_953_141_624,
+    380_841_687,
+    929_459_554,
+)
+TAIL = 952_585_465_757 - 5_815_217
+
+
 def check_totals():
     net = TERMINAL - REFERENCE
     assert net == 4_114_198_599
@@ -98,6 +111,11 @@ def check_totals():
     assert remaining == 2_731_699_643
     assert absolute == 116_196_386_432 == REFERENCE - sum(FIRST) + remaining
     assert 958_920_000_000 + TERMINAL + 123_000_000 == 1_076_621_906_000
+    assert sum(OFFSET) == 6_334_534_243
+    direct = sum(OFFSET) + TAIL
+    assert direct == 958_914_184_783 < 958_920_000_000
+    assert direct + TERMINAL == 1_076_493_090_783
+    print("offset direct and conditional posted allowance", direct, direct + TERMINAL)
     print("loads 6 through 28, allowed excess and absolute price", remaining, absolute)
 
 
@@ -119,7 +137,12 @@ def check_source(src):
     assert "close afterNine now due allRemaining" in complete
     assert "afterNine : Funded 9 (936815578798/10^9)" in read("WarmProofAfterNine")
     proposal = entries(read("WarmProofWarmTail"), "proposal")
-    assert sum(proposal) + 5_815_217 == 952_585_465_757
+    assert proposal[:9] == (0,) * 9 and sum(proposal) == TAIL
+    stems = ("Q3", "FourPrice") + ("WarmTail",) * 5
+    for i, (name, value) in enumerate(zip(stems, OFFSET, strict=True), start=2):
+        test = f"Tight.Witness (2^500) {i} ({value}/10^9)"
+        assert test in read("WarmProof" + name), (name, i)
+    assert "sharedInvoice now hu (covers hu keep) due" in read("WarmProofQ3")
     for q in range(10, 29):
         statement = f"load{q} : Tight.Witness (2^500) {q-1} ({proposal[q-1]}/10^9)"
         assert statement in read(f"WarmProofTraceLagHornerAnyQ{q}Load"), q
@@ -133,7 +156,7 @@ def check_source(src):
         assert price in read(prefix + "Light" + stem), i
     assert "warm := 958920/1000" in read("PhysicalInvoiceBatched")
     assert "117578906/10^6" in read("PhysicalInvoiceBudget")
-    print("matched the prefix, 19 warm witnesses and the terminal constants")
+    print("matched the 26 warm witness prices and the terminal constants")
 
 
 if __name__ == "__main__":

@@ -25,14 +25,16 @@ def ceilings():
 
 
 @cache
-def bins(k, e, l, t):
+def mask_rows(k, e, l, t):
     # Sum both versions of the rank price at block 7. A due position
     # requires two distinct entrants from the corresponding half.
-    _, data = raw(4)
+    assert k + e + l <= 19
+    wide = e + l > 5
+    _, data = raw(4, wide)
     el = 2 * (t & 3).bit_count()
     ll = 2 * (t >> 2).bit_count()
     if el > e or ll > l:
-        return [[0] * (k + e + l + 1) for _ in range(3)]
+        return [[0] * (k + e + l + 1) for _ in range(16)]
     fee = perm(e, el) * perm(l, ll) * 2 ** (4 - t.bit_count()) * (1 if t else 4)
     buckets = Counter()
     for mask, r, c, offers in data:
@@ -49,17 +51,30 @@ def bins(k, e, l, t):
         for m in range(16):
             if (m & bit) == 0:
                 buckets[m] -= buckets[m | bit]
-    out = [[0] * (k + e + l + 1) for _ in range(3)]
+    # A full coefficient uses just the empty projection for every word.
+    if wide:
+        buckets = Counter({m: buckets[0] for m in range(16)})
+    out = [[0] * (k + e + l + 1) for _ in range(16)]
     for m in range(16):
         a = buckets[m]
         assert a >= 0
-        row = out[min(2, m.bit_count())]
+        row = out[m]
         for s in range(len(row)):
             x = a % X
             a //= X
-            assert x < 2**160
+            assert x < 2**432
             row[s] += x
         assert a == 0
+    return out
+
+
+@cache
+def bins(k, e, l, t):
+    out = [[0] * (k + e + l + 1) for _ in range(3)]
+    for m, row in enumerate(mask_rows(k, e, l, t)):
+        target = out[min(2, m.bit_count())]
+        for s, weight in enumerate(row):
+            target[s] += weight
     return out
 
 
