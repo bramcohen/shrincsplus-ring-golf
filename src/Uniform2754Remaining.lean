@@ -1,4 +1,5 @@
 import Uniform2754TightLedger
+import Uniform2754ScreenedCore
 import Uniform2754PairedHighDuoSchedule
 import Uniform2754PairedLowRun7Done
 import Uniform2754PairedLowRun8Done
@@ -13,24 +14,6 @@ set_option maxHeartbeats 1700000
 set_option maxRecDepth 24000
 
 namespace ClosedHigh
-structure Screened (lo hi : ℚ) : Prop where
-  low : RaisedChecks
-  ordinary : smallBill deepRate ≤ lo / 10^6
-  deep : largeBill (during deepRate) ≤ hi / 10^6
-
-theorem screenedPrices {lo hi : ℚ} (h : Screened lo hi) :
-    Prices 2787 (151/138*lo) (151/138*hi) 109 := by
-  refine ⟨?_,?_,?_,?_⟩
-  · exact (payRaised h.low).trans (by norm_num)
-  · unfold charge Uniform2754.scale
-    linarith only [h.ordinary]
-  · unfold charge Uniform2754.scale
-    linarith only [h.deep]
-  · have u := Uniform2754.PairedHigh.Caps.Duo.scheduled109
-    rw [scaleBill] at u
-    unfold charge
-    rwa [←mul_assoc]
-
 theorem screenedFits {lo hi : ℚ} (h : Screened lo hi) (low : lo ≤ 4980) (high : hi ≤ 2731) :
     Fits (140833386/10^5-(277+(151/138*lo-3089)+(151/138*hi-1136)+23)) := by
   apply flexible
