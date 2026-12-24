@@ -1,6 +1,6 @@
 import Alias29TreeField
 
-/-! UNTESTED. The two low 64-bit limbs of the secret key in the signing memory,
+/-! The two low 64-bit limbs of the secret key in the signing memory,
 the companion of `seedAt` (which covers the high 128 bits at addresses 16 and 24).
 With the key bytes at address 0, `getMem 0` and `getMem 8` are bits 0..63 and
 64..127 of `sk`. Same proof as `seedAt` with `a = 0, 8` and no `seed128` layer. -/
