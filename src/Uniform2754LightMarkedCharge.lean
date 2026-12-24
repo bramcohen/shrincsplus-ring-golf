@@ -28,14 +28,14 @@ theorem markedUnits_charge (F : FittedLoad) (t : Fin 28) (tags : Tags)
   by_cases root : b = 0
   · subst b
     simp only [markedUnits, if_neg (by decide : ¬ (1 ≤ (0 : ℕ) ∧ 0 ≤ 6)),
-      sharedUnits, if_neg (by decide : ¬ (0 : ℕ) = 1), compactUnits, if_pos rfl,
+      sharedUnits, if_neg (by decide : ¬ (0 : ℕ) = 1), compactUnits, ↓reduceIte,
       rootUnits, markedCharge]
   by_cases first : b = 7
   · subst b
     simp only [markedUnits, if_neg (by decide : ¬ (1 ≤ (7 : ℕ) ∧ 7 ≤ 6)),
       sharedUnits, if_neg (by decide : ¬ (7 : ℕ) = 1), compactUnits, if_neg root,
       TicketInputs.bill, autoBill, TicketInputs.ratio, dif_pos i.isLt, ticketRatio,
-      markedCharge, if_pos rfl]
+      markedCharge, ↓reduceIte]
     <;> rfl
   simp only [markedUnits, if_pos (show 1 ≤ b ∧ b ≤ 6 by omega), markedCharge, if_neg root, if_neg first]
   unfold markedInputs
