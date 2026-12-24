@@ -14,7 +14,7 @@ set_option maxRecDepth 32000
 namespace FittedLoad
 
 
-open _root_.Uniform2754.LightPositiveBatch (Data batch)
+open _root_.Uniform2754.LightPositiveBatch (Data)
 
 abbrev PositiveData := ℕ → Fin 3 → ℕ → Data
 
@@ -26,12 +26,12 @@ def positiveLimit (b a z : ℕ) :=
 
 theorem compactStripe_positive (X : PositiveData) (i : Fin 3) (b r : ℕ) :
     compactStripe (positiveData X) i b r =
-      batch (den (Event.width i) b) (num (Event.width i) b) r (positiveLimit b) (X r i b) := by
+      _root_.Uniform2754.LightPositiveBatch.batch (den (Event.width i) b) (num (Event.width i) b) r (positiveLimit b) (X r i b) := by
   by_cases small : b ≤ 2
   · simp only [compactStripe, if_pos small, FitMenu.limitedArrivalTile, positiveData,
-      FitMenu.checkArrivalPositive_eq, batch, positiveLimit] <;> rfl
+      FitMenu.checkArrivalPositive_eq, _root_.Uniform2754.LightPositiveBatch.batch, positiveLimit] <;> rfl
   · simp only [compactStripe, if_neg small, FitMenu.arrivalTile, positiveData,
-      FitMenu.checkArrivalPositive_eq, batch, positiveLimit] <;> rfl
+      FitMenu.checkArrivalPositive_eq, _root_.Uniform2754.LightPositiveBatch.batch, positiveLimit] <;> rfl
 
 #print axioms compactStripe_positive
 end FittedLoad
