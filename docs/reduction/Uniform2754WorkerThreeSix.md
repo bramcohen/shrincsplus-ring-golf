@@ -7,7 +7,9 @@ the zero-based load index. This is the term of
 the width weights and all four positions. The
 [replay](scripts/Uniform2754WorkerThreeSix.py) checks the initial
 inequalities, all six counter transitions per width and the 24 stage
-prices. It leaves the menu hypothesis open.
+prices. The separate [Menu](Uniform2754WorkerThreeMenu.md)
+calculation supplies the hypothesis on paper for the specified
+guide, rank catalogue and terminal reads.
 
 | Stage p | Width 16 | Width 32 | Width 64 |
 |---:|---:|---:|---:|
@@ -481,4 +483,5 @@ marked mass vectors per width and all 24 exact prices agreed with
 the direct computation. A further comparison with the surviving
 lookup source gave 10,080 matching fields, all zero in the range
 tested. The maxima in §4 give the check on positive counters.
-Neither check proves the Prices hypothesis in §1.
+For the Prices hypothesis in §1 also run the
+[menu check](Uniform2754WorkerThreeMenu.md#7-check).
