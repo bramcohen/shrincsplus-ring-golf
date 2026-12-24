@@ -58,7 +58,7 @@ Suppose the *actual* bridge is
 
 with `Laws κ g`. It suffices to have pay ≤ A on strong, ≤ 3A
 on weak and ≤ 1 on unusable keys. This is exactly
-`F/FixedLoss.mixed_horizon_fixed` 29–38. The pay can be the
+`F/FixedLoss.mixed_horizon_fixed` 29–52 (using `Refined.blend` at 44). The pay can be the
 conditional **scheduled quote** with missing usable contributions
 set to zero, and one on unusable keys. See §7 for its construction.
 Equation (1) allows this pay without any pointwise bound on a
@@ -116,7 +116,7 @@ discrepancy. The retry equality has no such consequence.
 **Receipt fields and the direct route.** The following comparison
 uses `F/Messages21` 75–88, `F/Receipts21.Evidence` 47–64,
 `O/PhysicalKeptExecution.Execution` 51–65 and
-`O/PhysicalReceipts.Receipts` 33–43. Equations (6), (8)–(10)
+`O/PhysicalReceipts.Receipts` 33–41. Equations (6), (8)–(10)
 and (12) below replace the per-key construction.
 
 | Reference field | What the sampled proof must still establish |
@@ -537,8 +537,9 @@ the scan are exactly the list `prefixOf` padded by absent
 observations. To see this, combine `D/Segment.public_prefix`
 48–55 and `D/RecoveredStates.states_eq` 29–31, as in
 `O/MeterPosted.active_eq` 47–59. Thus one may apply
-`D/LivePath` 23–69 to our terminal function of the whole
-list. In particular `front` prepends exactly one observation.
+the recursions `path_hash`, `path_other` and `path_sign`
+(`D/LivePath` 29, 46, 56) for `path` (23) to our terminal function
+of the whole list. In particular `front` prepends exactly one observation.
 On a fixed head word an induction splitting the scan after
 that observation gives its fee plus the tail function with
 updated memory, prior hit bit and unused tape. This permits
