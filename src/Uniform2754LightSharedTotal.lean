@@ -47,7 +47,7 @@ theorem sharedTotal_eq (F : FittedLoad) (t : Fin 28) (tags : Tags)
         have num := FitMenu.root_of_two_tables (Event.width i) (t.val+1) (F.base i) F.last
           _ (slots i) (hits i) prev (ok i).core (ok i).root
         simp only [TicketInputs.bill, autoBill, TicketInputs.ratio, dif_pos i.isLt,
-          ticketRatio, if_neg (by decide : (0 : ℕ) ≠ 7), if_pos rfl]
+          ticketRatio, if_neg (by decide : (0 : ℕ) ≠ 7), if_pos rfl, ↓reduceIte]
         change leastUnit (ticketRoot (Event.width i) (t.val+1)
           (FitMenu.chain (Event.width i) (t.val+1) (F.base i) F.last 6),
           (Event.width i)^(t.val+1) * advanceUnit (Event.width i) 0 (t.val+1) (H (t.val+1)))
