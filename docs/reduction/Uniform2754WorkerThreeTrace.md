@@ -13,9 +13,11 @@ For the original key law the theorem on non-strong mass gives
 **less than 0.024063 ppm**. This implies the required sampled
 bound of **33.252044 ppm** whenever the comparison preserves or
 discards mass within the original tiers. A more general transfer
-test is in §2. The actual correspondence between installed runs
-and sampled traces remains an input. Certification of a concrete service, positive table cells
-and the price inputs remains open.
+test is in §2. [Sampling](Uniform2754WorkerThreeSampling.md) constructs
+the joint law for the refreshed experiment and proves the
+first line of (12) with b₀ = 0 for the dispatches specified
+there. Replay of a concrete service, certification of positive
+table cells and the price inputs remain open.
 
 Use the reference revision
 `63b993cc7d94999003015902f9c563049838c1c2`. In its `src`,
@@ -841,11 +843,12 @@ pay formula to pass a weak quote off as a strong one.
 
 ### What remains for a concrete application
 
-* Establish (6) from the actual sampling order, including
-  the mask, the installed marginal used for (12), and the
-  tier transfer or a direct bound on mW. Independence of
-  the original unrelated draws before selecting a class
-  does not establish (6) after selection.
+* Use [Sampling §§2–4](Uniform2754WorkerThreeSampling.md)
+  for (6), the installed marginal in (12) and the tier estimate
+  when the dispatch is fixed by the specified early data.
+  Check the separate leaf-label condition of Sampling §5 if
+  needed for replay. For a different sampling order establish
+  all three properties again after class selection.
 * Construct the driver and prove its observations implement
   the intended physical readings. Check the treatment of
   all colliding encodings, first visits, persistent replies,
