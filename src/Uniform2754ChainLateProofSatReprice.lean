@@ -82,7 +82,7 @@ theorem transfer {B : Bank} {S : Store} {n : ℕ} {site : ℕ → ℕ → ℕ}
   | succ m ih =>
     intro hl
     have prev := ih (by omega)
-    simp only [_root_.Uniform2754.DirectKernel.missing,flags,same m hl,beq_iff_eq,quote_zero] at prev ⊢
+    simp only [_root_.Uniform2754.DirectKernel.missing,_root_.Uniform2754.DirectKernel.flags,same m hl,beq_iff_eq,quote_zero] at prev ⊢
     rw [prev]
 
 #print axioms transfer
