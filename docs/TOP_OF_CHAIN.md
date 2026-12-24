@@ -1,4 +1,4 @@
-<!-- Supporting note for checklist item 2.4.2. Consolidates six read-only audits of public main, 23–24 December 2026. Status: a reading of source, not a build; nothing here is proved in Lean unless it cites a theorem that is. Progress is tracked in CHECKLIST.md. -->
+<!-- Supporting note for checklist item 2.4.2. Consolidates read-only reviews of public main, 23–24 December 2026. Status: a reading of source, not a build; nothing here is proved in Lean unless it cites a theorem that is. Progress is tracked in CHECKLIST.md. -->
 
 # The top of the chain as it stands on `main`
 
@@ -9,12 +9,90 @@ its hypotheses leave open. It serves checklist item 2.4.2 ([CHECKLIST.md](CHECKL
 point (2,754-era literals, the 2,753 fallback line). The 2,752 candidate has no counterpart
 statement on `main`. Terms: [docs/GLOSSARY.md](GLOSSARY.md).
 
-**Date and scope.** Read off `main` at `667472ba4`, 24 December 2026 (`git diff --stat`: `src/`
-unchanged since `94633bc63`, `2789cd87e` and `390f024d4`). Every Lean name carries a `file:line` checked by grep
-against `src/` at that commit. Paths are relative to `src/`; `…` before a file name stands for
-`Uniform2754TransportBottomDriverOuter`.
+## Orientation (unnumbered)
+
+**Status in five lines** (each claim is the page's own; the section named shows it).
+
+> 1. The price inequalities are not joined to the top theorem: no theorem on `main` goes from the fit theorems (`Inputs`, `fit`, `batchedFit`) to the top's price inputs, and no term of `Inputs` is constructed (section 4).
+> 2. No concrete instance of the top theorem's input exists: there is no concrete `Service` term `z` on `main`, hence no `LocalMatches` proof for one and no link from a submission's programs to `candidateRun z` (section 7).
+> 3. All verification content sits in hypotheses not yet constructed: nothing in the theorem forces `receipts` to carry verification, `receipts` is constructed nowhere, and `exec` is trivially inhabited (sections 3 and 5; in the global line of section 10, the unconstructed `global` carries it instead).
+> 4. Nothing here was built; citations were checked by grep, and the top's import closure reaches modules that are not in the repository (sections 4 and 13).
+
+**The competition statement.** A submission (`Submission`, `ShrincsGolf/Programs.lean:13`) is three
+RISC-V program images, keygen, sign and verify, with their sizes and layout; its certificate has eight
+fields (`ShrincsGolf/Statements.lean:69-78`), and this page is about one, `security`.
+`Submission.Security` (`ShrincsGolf/Statements.lean:55-59`) says: for every adversary and every `Q ≥ 1`,
+the probability that the adversary wins the strong-unforgeability experiment while the whole experiment
+makes at most `Q` hash calls is at most `Q / 2^SECURITY_BITS`, with `SECURITY_BITS = 127`
+(`ShrincsGolf/Parameters.lean:40`). In the experiment (`ShrincsGolf/Security.lean:84-106`) the adversary
+gets the public key, may query the hash and a signing oracle, and wins by submitting a message and
+signature that verify and that the signer never returned, with at most `LIFETIME = 2^40` signing
+requests (`ShrincsGolf/Parameters.lean:36`); the hash calls counted are those of keygen, signing, the
+adversary and the final check (`ShrincsGolf/Security.lean:102-106`). The `ShrincsGolf` modules are the
+competition package's statements, vendored unchanged ([README.md](../README.md), the `src/ShrincsGolf/` row).
+*The ideal comparison.* `IdealSecure programs` (`Alias29ColumnContest.lean:80-83`) is the same bound for
+the same game run over Lean programs (`Programs`, :46-47) in place of machine images, and
+`security_of_ideal` (:563) turns `IdealSecure ideal` into `sub.Security` given `hout` (the submission's
+outputs equal the ideal's, for every hash function) and `hcalls` (the ideal makes no more hash calls).
+The top theorem, `fundedMessages21`, concludes that bound for `ideal := candidateRun z`, for one adversary
+and one `Q` (sections 1, 7 and 8); "the reduction" is the coupling that a constructor of its `receipts`
+hypothesis would have to supply (end of section 5).
+
+**Signature sizes.** 2,752, 2,753, 2,754 and 2,755 are signature sizes in bytes. A "point" is a size with
+its parameter set, and a "line" the design and documents at one point.
+- **2,752: the target**, "the 2,752 candidate". A 2,753 entry was accepted on 23 December, so the target
+  moved to 2,752 bytes ([CHECKLIST.md](CHECKLIST.md), "Target note"); its parameters are kept in the private
+  repository, and it has no statement on `main`.
+- **2,753: the fallback**, "the 2,753 fallback line", which keeps the same few-time signature.
+- **2,754: the old point this page describes.** The library keeps the name `Uniform2754` from that earlier
+  target ([README.md](../README.md)), and `candidateRun z` is typed at `Kept.size = ⟨2754⟩`
+  (`Uniform2754ImagesKeptBytes.lean:10`); its price literals are the 2,754-era ones the 2,753 line keeps.
+- **2,755: the old in-Lean candidate** (section 8), whose defining module is excluded (below).
+
+**"Candidate" has four senses here**, kept apart as follows: (a) "the 2,752 candidate", the target above;
+(b) "the old in-Lean candidate", the 2,755-byte design behind `machinePrograms candidate` in
+`KeyFloor.three` (section 8); (c) the Lean names `candidateRun z` (the ideal programs the top bounds) and,
+unrelated, `candidate` in `Direct guide candidate` (`Uniform2754ChainRimAges.lean:642`, a price table
+`Band → Tables`, section 4); (d) "the candidate world", the tuple of section 5, paired with "the dispatch
+world". "The candidate's verification" (section 2) means `z.check`.
+
+**Excluded modules.** `src/` imports generated table modules that are not in the repository: large literal
+tables, certificates and table wrappers written by scripts: 1,925 of them, 495.02 MiB, which are to be replaced
+by Lean definitions that compute them ([tables/README.md](../tables/README.md), first paragraph). `tables/EXCLUDED.csv` lists each with its size,
+the generator its header names, and the reason it was classed as generated; "generator unknown" means the
+header names none (1,878 of the 1,925), so the module cannot yet be reproduced from this repository. A
+module that imports one does not build from a fresh clone; "closed given that module" (sections 4 and 11)
+means a theorem has no hypotheses in its source text but its proof imports such a module, so it holds
+only once that module is supplied.
+
+**File names.** Paths are relative to `src/`. `…` before a file name stands for
+`Uniform2754TransportBottomDriverOuter`. A bare `:line` refers to a file cited just before it; in section 1 it is
+`Uniform2754FinalMessages21.lean` unless the same item names another file. Some names are
+shortened to their last part: `Evaluate`, `Bound`, `Aggregate`, `Cache`, `Lazy`, `Leaf`, `Construction`
+(section 2) are `Uniform2754ImagesKept<name>.lean`; Fit.lean, Split.lean, `Batched`, `Budget` (section 4)
+are `Uniform2754ChainPhysicalInvoice<name>.lean`; Residual is `Uniform2754OutsideTripleResidual.lean`,
+WindowTotal `Uniform2754OutsideTripleWindowTotal.lean`, FinalRun21 `Uniform2754FinalRun21.lean`,
+ChainDetailedLedger `Uniform2754ChainDetailedLedger.lean`, and Contest `Alias29ColumnContest.lean`.
+
+**Which commit.** The page describes `src/` on `main` at `eb83fbfdf` (24 December 2026), current when this
+block was written; every `file:line` refers to `src/` there. The other hashes on the page (`667472ba4`,
+`94633bc63`, `2789cd87e`, `390f024d4`, `8d2712215`, `94e5b0db`) record when parts of it were read; `src/` is
+identical at all of them and at `eb83fbfdf` (`git diff` of `src/` empty, checked when this block was
+written).
+
+**Terms.** Lean names and project words that the page uses before it explains them (the price inputs,
+`Service`, run key, failure class, `keep` and `award`, `Fits` and `gain`, the bills, the routes, the target
+sets) are defined in [GLOSSARY.md](GLOSSARY.md), group "Top of the chain", in the order the page meets them.
+Words used in two senses on this page: `receipts` (the hypothesis, sections 1 and 3) versus "per-band
+receipts" (a supplier in the section 4 table); `terminal` (a price line) versus the `terminal` field of
+`Events` (section 6); "row" (an answer table `Rows`, sections 3 and 6) versus a price-table row (section 4);
+`Fresh.combined` versus `Services.combined` (section 6); `Expense.charge` versus `Stopped` `charge`
+(section 3); `hi` (the query-range binder, section 1) versus the deep bill in `Screened lo hi` (section 4);
+`three` (the top input) versus the `three` field of `Inputs` (section 4).
 
 ## 1. The statement
+
+> *Superseded interface:* the per-key `receipts` interface described in this section is superseded by the decision recorded in section 10 (a global interface, averaged over keys), which is not yet on `main`.
 
 `fundedMessages21` (`Uniform2754FinalMessages21.lean:71`), in the namespace
 `Short2755.Primary.RootGame.Alias29.External.Strong2754.JointServices.KeptNet`, with section
@@ -22,6 +100,9 @@ variables `Q`, `E` (:27-28), `z : Service` and `opponent : Adversary Kept.size` 
 
     Pr[InstallGame.wins Q | experiment (candidateRun z) opponent] ≤ ENNReal.ofReal (Q · (1/2^127))
 
+Here `z : Service` is an abstract service with fields `key`, `localRun`, `check` (section 7), and
+`InstallGame.wins Q` is the event "won, with at most `Q` hash calls", `r.1 = true ∧ r.2 ≤ Q`
+(`Uniform2754FinalGame21.lean:23`; section 8).
 `experiment` is the vendored competition game over programs (`Alias29ColumnContest.lean:76`; the
 game itself at :67). The bound is for one fixed `opponent` and one `Q`; the field
 `Submission.Security` (`ShrincsGolf/Statements.lean:55`) quantifies over all adversaries and all `Q ≥ 1`.
@@ -30,7 +111,11 @@ Its hypotheses, by binder name and group:
 
 - **Numeric price inputs and caps** (:76-83): `high`, `choose : Reentry.Ordinary2754.Guide`, `four`,
   `three`, `other`, `cap1 : d1 ≤ 2731`, `cap2 : … ≤ 4980`, `pool : d1 + … ≤ 5,765.18678`. Closed facts about constants;
-  none mentions `z`. Status: checklist 2.4.2, "price inputs at the top"; the join to the fit theorems: section 4.
+  none mentions `z`. `d1`, `fourPrice`, `threePrice`, `residualPrice` are implicit rationals (:76), the figures in μG:
+  `high` bounds the deep bill by `d1` (:77), `four`, `three`, `other` bound three table costs by the other three (:79-81),
+  and `choose` is the `Guide` (a selection function; glossary) that `four` is stated for.
+  In price-line terms (section 4): `high` is deep, `four` is retained (warm + terminal), `three` is the triple line,
+  `other` is complete + gap + late + 9.199 μG of edge; the bills and target sets are in the glossary. Status: checklist 2.4.2, "price inputs at the top"; the join to the fit theorems: section 4.
 - **Query range** (:84): `low : 3 ≤ Q`, `hi : Q-2 ≤ 2^127`.
 - **`okRun : ∀ k, LocalMatches z k`** (:88). `LocalMatches` is at
   `Uniform2754ImagesKeptLazy.lean:106`.
@@ -77,6 +162,8 @@ So everything after `refreshedMean` is a bound on one mean of observed win proba
 `receipts` is what supplies it.
 
 ## 3. What each hypothesis carries
+
+> *Superseded interface:* the per-key `receipts` interface described in this section is superseded by the decision recorded in section 10 (a global interface, averaged over keys), which is not yet on `main`.
 
 | hypothesis | what it constrains | producer on `main` | where its content would have to come from |
 |---|---|---|---|
@@ -177,7 +264,7 @@ The price inequalities of checklist 2.1 land in a second price system, `Inputs` 
   on `main` can be instantiated only at the older figures; the margins quoted elsewhere (`batchedReserve`,
   Batched:23, = 6,237.8397285 − 4,977.435 − 1,012.982 = 247.4227285 against the total rounded up to a
   thousandth, which `batchedRoom`, :27-31, proves non-negative; the [CHAIN_PLAN.md](CHAIN_PLAN.md) gap sheet,
-  checklist A3) are against the 6,237.84 pool.
+  and row A3 of the checklist's risk table) are against the 6,237.84 pool.
 - **The rebased variant is small.** In the proof body of `fundedRun21` only lines 82 (`replayFits`) and 98
   (`linarith only [pool]`) are route-specific; the statement's `cap1`, `cap2` and `pool` (:65-66) are route21's
   too. The variant, `Screened lo hi` with the two `pooledBoth`
@@ -230,7 +317,7 @@ where `physicalCeiling` must be defined; `actualResidualCeiling` above is derive
 
 ## 5. The single link
 
-The candidate is the tuple (`z.key`, `z.check`, `opponent`, the secret key `k.1` of the run key).
+The candidate world is the tuple (`z.key`, `z.check`, `opponent`, the secret key `k.1` of the run key).
 The dispatch world is the tuple (its network's programs `x.c.pg`, public key `x.c.pk`, adversary
 `x.c.adv`, and the seed `seed e r`). `Network.c` is a `Common sz` with free fields `pg`, `adv`,
 `tp`, `pk`, `choice`, `fallback` (`Uniform2754TransportBottomDriverOuterServiceSpec.lean:33-39`),
@@ -266,7 +353,7 @@ by the dispatch awards. That is the reduction.
 
 ## 6. Where the proved facts stop
 
-From a sixth read-only audit, 24 December.
+From a read-only review, 24 December.
 
 **The objects.** `Network` (`…MeterNetwork.lean:34`) has fields `sz`, `c`, `ss`, `fallback`,
 `source`. `Network.Valid` (`…MeterActual.lean:39`): `consistent`, `pk`, `floor` (keygen makes at
@@ -399,7 +486,7 @@ that is `∀ h sk, 3 ≤ calls h (z.key sk)`, a new premise on the free field `z
 machine does not transfer: `hcalls` bounds the ideal's calls by the machine's, the wrong direction.
 A variant of `security_of_ideal` that splits on `Q` and uses the machine's floor with
 `machine_experiment` (Contest:120) below 3 would avoid it; it is not on `main` (about twenty lines
-by the auditor's estimate). A second route, by reading: the keygen simulation is lockstep (equal
+by a read-only review's estimate). A second route, by reading: the keygen simulation is lockstep (equal
 call counts; subsection below), so a wrapper that sets `z.key` to the keygen plan
 `Pk.kgPlan (publicTree sk)` could carry the machine floor `KeyFloor.three`
 (`Alias29ColumnKeygen.lean:10`: `3 ≤ calls h (machinePrograms candidate .keygen sk)`) to `z.key`
@@ -478,7 +565,7 @@ The 2,755-era top had the same coupling step as a hypothesis, `traces` of `exter
 
 ## 10. Decision recorded
 
-24 December, lead's ruling: the receipts interface is to be global (averaged over keys), not per
+The project lead's ruling of 24 December: the receipts interface is to be global (averaged over keys), not per
 key. The per-key form enters only at `mean_gap_le` (`Uniform2754FinalKept21.lean:82`); `underAverage`
 and `mixed_horizon_fixed` (`Uniform2754FinalFixedLoss.lean:29`) need only an averaged bridge
 (checklist 2.4.2). A theorem `fundedGlobal21` is written on the public branch `bramcohen/amine`; it

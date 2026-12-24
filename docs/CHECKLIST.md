@@ -72,7 +72,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 24 December: 49 of 313 leaf items checked; 99 more partly there.**
+**Count, 24 December: 49 of 314 leaf items checked; 99 more partly there; 166 not done.**
 Leaf items are the lines with no sub-items under them: a checkbox line is a leaf unless the next checkbox line below it is more deeply indented (plain bullets and prose in between are ignored).
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -98,7 +98,7 @@ not dead, but unattached because the roots are absent from main: the `three`, `d
 (`Uniform2754ChainLateProofDpSharedRows` is a generated module, not committed in either tree: generator
 generators/Uniform2754ChainLateProofDpSharedRows.py, manifest data/Uniform2754ChainLateProofDpSharedRows.sha256:25,
 recipe data/README.md:7-32 with its external input `SharedPrices.txt` hashed at data/README.md:87; it is imported by
-src/Uniform2754ChainLateProofDpWeightedClose.lean:1). `incomplete` likewise imports a catalog module that is in neither tree. Next:
+src/Uniform2754ChainLateProofDpWeightedClose.lean:1; reproducibility: the C++ search behind its input, `generators/Uniform2754LateWeightedSearch.cpp`, must be compiled with `-mfma -ffp-contract=on`; reproduced with those flags on x86-64 (clang 18) and arm64 on 24 December, all 25 generated files matching the manifest; with compiler defaults on x86-64, 11 of 25 differ. No committed script sets these flags: the compile step, `generators/Uniform2754LateWeightedInputs.py:119-120`, runs `clang++ -std=c++17 -O3` only, and data/README.md:78-79 records the same flags for the reference run). `incomplete` likewise imports a catalog module that is in neither tree. Next:
 the same map with the branch roots included.
 
 **Second pass, branch roots overlaid (Dan, `checklist_map2.py` (private repository, branch danieljperry/uniform2754-d1end)).** Roots found on one
@@ -560,6 +560,7 @@ Groups 1 to 4 of the six in `docs/SECURITY_LEAF.md` are 2.2.3 to 2.2.6 below; gr
 - [ ] 3.4 `verificationCycles C`
   - [ ] choose `C`
   - [~] verify image (old in-Lean image only): 2 of 30 sections have a step theorem; 8 more share a label with sign routines whose theorems are already stated on `main` over an arbitrary image with a `CodeAt image base CODE` hypothesis (`houtNodeM_spec`, `src/Alias29TreeDouble.lean:23-24`; `merge_run`, `src/Alias29PkMerge.lean:30`; `runChain_spec`, `src/Alias29TreeChain.lean:335-336`; `leafPos_spec`, `src/Alias29TreeLeafPos.lean:9`; `divmod128_64_spec`, `src/Alias29StartDiv.lean:380`; `build_run`, `src/Alias29DpRows.lean:176`; `foldBuf_of`, `src/Alias29TreeFold.lean:208`; `runFoldHigh_of` / `runFoldLow_of`, `src/Alias29TreeFoldRun.lean:222`, :302, the low path under an image-specific `FoldAt`), so reuse needs only instantiation; the verify location lemmas it needs (`Sections.verify_CODE_hout_nodem_at` and the rest) exist only in the excluded module `Alias29Sections`, not on `main` (read 24 December, not built; fixed absolute addresses in the verify data layout not checked). Step-level theorems for verify on `main` (read 24 December, not built): `Check.verify` (`src/Alias29CheckFull.lean:55`, `Runs Verify.image s 119` from `PC_CODE_check_hmsg`); `Fields.verify` (`src/Alias29FieldReturn.lean:98`, `Steps Verify.image s 283 397` from `PC_CODE_decode_hmsg_fields`); the hash-call block at raw addresses 4196, 4200, 4204, 4484 (`src/Alias29CallBlocks.lean:12-40`) with `Caller.verify` (`src/Alias29CallVerify.lean:27`); and `Pk.vfAt` (`src/Alias29PkPack.lean:16`), which places the keygen public-key chain code at `PC_CODE_vf_packed` in the verify image, so the image-generic `fold_run` and `pack_run` (`src/Alias29PkPack.lean:87`, :146) apply there (their hypotheses in the verify context not checked). The count "of 30" cannot be checked on `main`: the section list (`Sections.verify_CODE_*`) is defined in no module on `main`, only in the excluded image modules. Nothing for the 2,753 fallback or the 2,752 candidate.
+  - [ ] the 30 `verify_CODE_*_at` location lemmas (`Alias29Sections`) on main, so the eight shared routine specs can be instantiated for verify
   - [ ] the uncovered core: unpack, few-time verify, hypertree verify, path slots
 - [ ] 3.5 `verificationCycleLimit` (arithmetic once `C` exists)
 - [ ] 3.6 `verificationCompressionLimit`
