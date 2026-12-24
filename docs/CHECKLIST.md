@@ -72,7 +72,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 24 December: 48 of 306 leaf items checked; 99 more partly there.**
+**Count, 24 December: 48 of 307 leaf items checked; 99 more partly there.**
 Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -553,3 +553,4 @@ Groups 1 to 4 of the six in `docs/SECURITY_LEAF.md` are 2.2.3 to 2.2.6 below; gr
 - [ ] 4.4 A fresh clone builds (generated modules reproducible from generators and checksums)
   - [~] warm trace books rebuilt in Lean by an elaborator from `Alias29Alphabet` instead of a stored 334 KB table (almogdepaz, PR 46, merged 24 December). Evidence: `src/Uniform2754ChainWarmProofTraceGenerate.lean`, `src/Uniform2754ChainWarmProofTraceBooks.lean`; isolated build 4 modules, 0 failures; the algorithm re-implemented independently and compared with the original file, 9 books and 144 bins agree. Not yet: the books are not linked to their catalogues on main (`TraceLink` needs 38 more files), and the contributor's count of modules with complete imports (4,658 to 5,163) is a count of imports, not of modules built.
   - [ ] to triage (lead): the private tree holds Lean modules that are neither in `src/` on main nor listed in `tables/EXCLUDED.csv` (a reader counted 5,653 of 17,619); `tables/README.md`'s two categories do not cover them; decide which are needed by the submission closure
+  - [ ] import closure of `main` (script count at `390f024d4`, 24 December, no Lean run): of 27,159 import lines in 14,221 files under `src/`, 128 lines in 43 files name 123 modules that are not on `main`, not a package and not in `tables/EXCLUDED.csv` (families: `Uniform2754LateProductRate{Data,Fixed,Cells}*` 59, `Uniform2754IncompleteD1*` tables 28, `Uniform2754LateExactPrefix*` 11, `Uniform2754ChainFootprintSplitEightD0..D8` 9, `Uniform2754LateWeightedTable*` 4, `ChainOrderedProofNative…Q7*` 6, and two singles under `Uniform2754ChainLateProofDp*`). Each needs a generator and checksum, a row in `tables/EXCLUDED.csv`, or its importer removed. Also: 579 of the 1,925 names in `tables/EXCLUDED.csv` are imported by nothing on `main`; 4,456 modules on `main` are not reachable from the two lakefile roots through imports that resolve (the lakefile builds them through its globs list); the header of `src/Uniform2754Roots.lean` still says 2,081 generated tables against 1,925 in `tables/EXCLUDED.csv`.
