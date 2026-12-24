@@ -70,7 +70,7 @@ Each of these is used in the notes named, and no public file in `docs/` or `src/
 
 | term | used in | what the public files do say |
 |---|---|---|
-| primary | BLOCK_STATE.md:3, :6, :83-108, :125, :203 | a role that writes rulings and passes questions on to Bram (BLOCK_STATE.md:6); no public file equates it with the project lead named in CHECKLIST.md |
+| primary | BLOCK_STATE.md:3, :6, :83-108, :125, :203 | a role that writes rulings and passes questions on to Bram (BLOCK_STATE.md:6); it is the relay name of the project lead (stated here by the lead, 24 December) |
 | ticket | IncompleteRisk.md, IncompleteRowsSound.md, Uniform2754HighSourceOrderedChain.md:5 ("q helper tickets") | the type `Alias29.Digest.Ticket` is used, for example in `src/Alias29ContactsPartition.lean:19`, but its declaration is not in `src/` |
 | date | most notes ("date t", "first failure t") | only its index range: `t = j.val + 1` with `j : Fin 44` (`src/Uniform2754IncompleteRowsSound.lean:186`) |
 | forest | EARLY_CONTRACTION.md ("keeps the complete forest"), IncompleteAssignment.md, IncompleteRowInputs.md ("second-forest branch") | Lean namespaces `ForestMass`, `ForestJoint` and `ForestMoment`; no definition in prose |
