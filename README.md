@@ -52,6 +52,14 @@ A module builds once every module in its import closure is present:
     the producing script still has to be matched by table family (see `generators/` and `docs/`);
   - or wait for the Lean definitions that are replacing the tables, which are in progress.
 
+`python3 tools/check_imports.py` scans every `src/` header, including files outside the
+root closures. It recognizes the package roots in `tools/build.py` without checking installed
+packages. It lists unresolved names and their direct importers, then reports exclusions with
+no direct importer (informational only). The unresolved names must match
+[`tools/missing_imports.txt`](tools/missing_imports.txt) exactly. Delete a name when its
+source is restored, its table is listed, or its last import is removed. CI also compares
+against the base revision with `--base-allowlist` so the set can only shrink.
+
 `python3 tools/build.py --missing-tables` lists every table import, with its importers.
 `--check-imports` reports these imports as excluded-table references, separately from unresolved
 imports. Checking a module whose closure reaches a table stops with the list of tables it needs.
