@@ -34,7 +34,7 @@ theorem three_cost_eq (p : Menu) (neutral : ∀ g, ∀ j < 4, p g j = S)
   unfold slicedCost
   split
   · rename_i hc
-    congr 1
+    refine congrArg (fun z => _ * z) ?_
     refine sum_congr rfl fun s hs => sum_congr rfl fun a _ => sum_congr rfl fun t _ => ?_
     have hs' := Nat.le_of_lt_succ (mem_range.mp hs)
     rw [three_price_eq p neutral a _ (closed hw (by omega : w.x+(w.k+n) ≤ 3) hs' t)]
