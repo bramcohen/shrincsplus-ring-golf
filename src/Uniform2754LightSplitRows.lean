@@ -33,7 +33,7 @@ theorem splitRow_bound {F : FittedLoad} {t : Fin 28} {i : Fin 3} {b cap : ℕ}
     · subst b
       obtain ⟨v, tiles, units⟩ := ok
       refine TicketInputs.bill_le_of_tiles _ t i 7 (by decide) v cap ?_ ?_
-      · simp only [if_pos rfl]
+      · simp only [if_pos rfl, ↓reduceIte]
         exact tiles
       · rw [TicketInputs.ratio, dif_pos i.isLt]
         exact units
