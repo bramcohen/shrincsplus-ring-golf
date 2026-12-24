@@ -1,5 +1,6 @@
 import Uniform2754FullPrice
 import Uniform2754Certified
+import Uniform2754ReplayCore
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Policy
 open Finset Contacts PhysicalRanks Paths RateAudit Batch _root_.Alias29
 noncomputable section
@@ -7,16 +8,7 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 25000
 set_option exponentiation.threshold 70000
 
-def rowOK (i : Fin 28) := ∀ k : Fin 3, baseFits (Event.width k) (i.val+1) ∧
-  Integer.Recover.finishAt (Event.width k) (i.val+1) 0 = (fullEarlyLiteral k.val i.val).1 ∧
-  Integer.Recover.finishAt (Event.width k) (i.val+1) 16 = (fullEarlyLiteral k.val i.val).2
-
 variable (use : Fin 28 → Bool)
-def replayPlan : Plan := fun k i => if use i then candidatePlan k i else Reentry.candidatePlan k i
-def replayPrice (m : Bool) : Rates := fun k i =>
-  if use i then fullEarlyPrice m k i else literalPrice m k i
-
-def replayOK := ∀ i, use i = true → SizeBundle (i.val+1) ∧ rowOK i
 
 theorem replayCertified (proof : replayOK use) : Certified (replayPlan use) where
   nz := by
