@@ -199,7 +199,9 @@ itself is needed. ∎
 Assume C_t, D and O all fail at `t≤35` on `regular`. Use K as
 the cap sequence. By Claim 1 the root at T=t+2 is joined and
 unvisited. Take the forward frame f at this root and depth
-budget 46−T. At depth eight put `s=t+10`, so 10≤s≤45.
+budget 46−T. At depth eight put `s=t+10`, so 10≤s≤45. The
+[geometry definition](../../src/Alias29Geometry.lean) at line 7
+gives `size 8 = (2 : ℤ)^8 = 256`.
 Each unblocked index in [0,256) has an
 [`openSite`](../../src/Alias29ContactsFrontier.lean) by `frontier`
 there, lines 33–35. Choose its site y. The remaining height is
@@ -229,13 +231,17 @@ be L(s+i,8+i,0,256·2^i). Iterating `localStep` gives
 
 For the last inequality use only the first conjunct of
 `Cyclic.covered` at 46−(s+r) if s+r<46. At s+r=46 use
-`finalSize` and U_46=q. No comparison at an intermediate date
-is needed for this proof. The
+`finalSize` to get L_r≤q. The book gives only q≤U_46. The
+equality U_46=q is a separate check on the supplied data.
+No comparison at an intermediate date is needed for this bound.
+The
 [finite check](scripts/Uniform2754WorkerThreeEarlyCheck.py)
 finds K_s=U_s at all 45·46 dates across the loads. It also checks
 that rounding down the last display and clipping to 256 gives
-exactly W_K(s,256) in all 1,620 cases. These are equalities
-for the supplied inputs.
+exactly W_K(s,256) in all 1,620 cases. In general the clipped
+endpoint bound is **at least** W_K. Using the shortcut for c_t
+therefore requires this equality check. The induction above
+proves N≤W_K without that check.
 
 For example at q=29, t=0 we have s=10, r=3 and U_13=202.
 Thus N≤⌊(202+203)/8⌋=50 and c_0=206. With just the z word
