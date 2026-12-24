@@ -5544,6 +5544,7 @@ globs = [
   "Uniform2754ChainRimSigned",
   "Uniform2754ChainRimSix",
   "Uniform2754ChainRimSlice",
+  "Uniform2754ChainRimSlotData",
   "Uniform2754ChainRimStack",
   "Uniform2754ChainRimStarts",
   "Uniform2754ChainRimSweep",
