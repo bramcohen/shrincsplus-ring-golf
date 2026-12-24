@@ -1,6 +1,8 @@
 # Skeleton: the whole certificate from its leaves
 
-`src/Uniform2754Skeleton.lean` (on branch bramcohen/skeleton, not yet on main) states one theorem, `certificate_of_leaves`, that derives
+**Target: 2,752 bytes since 23 December (the 2,752 candidate; details in the private repository). This document describes the 2,753 line, now the fallback.**
+
+`src/Uniform2754Skeleton.lean` (on branch bramcohen/skeleton, not on main; not yet publicly readable) states one theorem, `certificate_of_leaves`, that derives
 `Certificate candidate C` from every item not yet proved. This page lists those items, what
 each breaks into, and what evidence exists. The aim: every leaf stated in Lean and checked
 numerically before bulk proof effort is spent on it.
@@ -288,7 +290,7 @@ uncapped if the new bound fits.
 ### Hypertree choices with the ring fixed: ruling (23 December)
 
 From W2's `Uniform2753Integration.md` (private repository, branch bramcohen/w2-reduction) (`88fabe8b1`), ranked by proof work saved. **The
-lead adopts the first two; this is the working 2,753 design.**
+lead adopts the first two; this is the 2,753 fallback design.**
 
 | # | choice | effect | cost to establish |
 |---|---|---|---|

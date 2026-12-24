@@ -4,7 +4,7 @@
 
 Use the shared board for ownership and the relay for assignments, acknowledgements and the coworker prompt. An item stays open until its consumer accepts the result. Local Lean results below cover individual statements only.
 
-## Whole submission status · 23 December
+## Whole submission status · 23 December (2,753 point)
 
 **What is done and what is left, in one place: [CHECKLIST.md](CHECKLIST.md).**
 

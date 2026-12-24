@@ -9,7 +9,7 @@ How it was made: four readers indexed all 493 markdown files under `uniform2754/
 were read further. A status below is the document's own statement, not something checked
 here. File names are relative to `uniform2754/hybrid-work/leader/record2756/trade2755/` (private repository)
 unless they start with `golf/` (private repository). The full per-file tables are kept by the lead
-(`lead-build/mine/index1.md` (not in any repository; local to the lead's build machine) to `index4.md` (not found, to be traced)).
+(`lead-build/mine/index1.md` (not in any repository) to `index4.md`, all local to the lead's build machine).
 
 ## The reduction (skeleton part R)
 
@@ -26,16 +26,16 @@ The chain is now consolidated in `Alias29ReductionChain.md` (private repository,
 | `Alias29ReviewF07.md`, `Alias29HorizonJoin.md` (private repository) | strong / usable / unusable keys; `Pr ≤ 2^-132 + b(…) ≤ Q·2^-127` | paper, conditional on one ledger |
 | `Alias29ReviewF01.md` (private repository) | pointwise split of the max-form charge into direct, high and header on one terminal sample | paper |
 | `Alias29StageOrder.md` (private repository) | out-of-order completions cost `< 16·q·f²` | paper; says the Lean `disorder` definition does not prove it |
-| `Uniform2754ChainUpper.md` | the typed `(a, b)` table by query class; polynomial starts `≤ (m+1)/(mP)`; descent on the upper reader | paper |
-| `Uniform2754ChainExposure.md` | finite exposure lemma for a uniform table read adaptively | paper, exhaustive small test |
-| `Uniform2754ChainBoundary.md`, `…ChainNonmixedFixDescent.md`, `Alias29EarlyJoin.md` (private repository) | verifier descent; acceptance implies the ticket event or a previous issue | paper |
-| `Uniform2754TransportBottomDriver.md` (private repository), `…ChainNonmixedFixJoin.md` | first discrepancy priced at `n·2^-128`, no conditioning on the transported table | partly Lean; comparison open |
-| `Uniform2754ChainConditionalLocal.md` | the bound under the true conditional law on each failure fibre | paper; says existing unconditional interfaces must change |
-| `Uniform2754ChainGroup.md`, `…ChainMarks.md` | grouping by the marks of the planted top pair; five of seven mark indices | paper, premises open |
-| `Uniform2754ChainCausalReader.md` | one deterministic causal reader per index; the induction for 2,754 | paper; existing stateless grant cannot implement it |
+| [Uniform2754ChainUpper.md](Uniform2754ChainUpper.md) | the typed `(a, b)` table by query class; polynomial starts `≤ (m+1)/(mP)`; descent on the upper reader | paper |
+| [Uniform2754ChainExposure.md](Uniform2754ChainExposure.md) | finite exposure lemma for a uniform table read adaptively | paper, exhaustive small test |
+| [Uniform2754ChainBoundary.md](Uniform2754ChainBoundary.md), [archive/Uniform2754ChainNonmixedFixDescent.md](archive/Uniform2754ChainNonmixedFixDescent.md), `Alias29EarlyJoin.md` (private repository) | verifier descent; acceptance implies the ticket event or a previous issue | paper |
+| `Uniform2754TransportBottomDriver.md` (private repository), [archive/Uniform2754ChainNonmixedFixJoin.md](archive/Uniform2754ChainNonmixedFixJoin.md) | first discrepancy priced at `n·2^-128`, no conditioning on the transported table | partly Lean; comparison open |
+| [Uniform2754ChainConditionalLocal.md](Uniform2754ChainConditionalLocal.md) | the bound under the true conditional law on each failure fibre | paper; says existing unconditional interfaces must change |
+| [Uniform2754ChainGroup.md](Uniform2754ChainGroup.md), [archive/Uniform2754ChainMarks.md](archive/Uniform2754ChainMarks.md) | grouping by the marks of the planted top pair; five of seven mark indices | paper, premises open |
+| [Uniform2754ChainCausalReader.md](Uniform2754ChainCausalReader.md) | one deterministic causal reader per index; the induction for 2,754 | paper; existing stateless grant cannot implement it |
 | `Uniform2754Menu.md` (private repository) | lazy private search with a disclosure needing no factor for quarter variants | paper; replaces `QuarterTransfer.md` (private repository) |
 | `Uniform2754Horizon.md`, `UPPER_DIGEST.md` (private repository) | first-touch retry cutoff `< 2^-272` and `Q·2^-330` | paper with script checks |
-| `Uniform2754ChainDiscrepancy.md`, `…ChainClock.md`, `Uniform2754FinalAdaptive.md` | slot count `≤ Q − 3`; stream permutation preserves the payoff; adaptive second endpoint `≤ 2^-256` | paper; Final* modules in Lean |
+| [Uniform2754ChainDiscrepancy.md](Uniform2754ChainDiscrepancy.md), [archive/Uniform2754ChainClock.md](archive/Uniform2754ChainClock.md), [Uniform2754FinalAdaptive.md](Uniform2754FinalAdaptive.md) | slot count `≤ Q − 3`; stream permutation preserves the payoff; adaptive second endpoint `≤ 2^-256` | paper; Final* modules in Lean |
 
 ## Prices: formulas in place of tables (skeleton part P)
 
@@ -46,8 +46,8 @@ The chain is now consolidated in `Alias29ReductionChain.md` (private repository,
 | `Uniform2754LoadComparison.md` (private repository) | block map `(N, k) → (A, B, J)` with exact integer entries by inclusion–exclusion over 16 missed-slot subsets | integer tables; product premise open |
 | `Uniform2754RegimeBridge.md` (private repository) | `1[Valid]` as five disjoint events; positive kernel under OR-convolution for the miss mask | paper, script check to 5e-15; lists five unsafe shortcuts |
 | `golf/COUNT_BOUND.md` (private repository) | transfer matrix for identical middle blocks; two-target chain for the second moment | earlier design; corrected bound 5.5 bits under truth |
-| `Uniform2754ChainRepairPhysicalBulkTable.md` | terminal table as a polynomial transfer with an explicit series `ρ(X)` | paper, matches the Lean identity `fullEq8` |
-| `Uniform2754ChainCompactWindowLedgerFiveCubic.md` | size-three price as a ten-term cubic per site | 60 exact coefficients; inputs not established |
+| [Uniform2754ChainRepairPhysicalBulkTable.md](Uniform2754ChainRepairPhysicalBulkTable.md) | terminal table as a polynomial transfer with an explicit series `ρ(X)` | paper, matches the Lean identity `fullEq8` |
+| [Uniform2754ChainCompactWindowLedgerFiveCubic.md](Uniform2754ChainCompactWindowLedgerFiveCubic.md) | size-three price as a ten-term cubic per site | 60 exact coefficients; inputs not established |
 | `Uniform2754OrderedSidesStudy.md` (private repository, branch bramcohen/bramcohen-w1-CH24), `…OrderedPerronProto.md` | ordered pieces bounded by eigenvectors: `κ·G·λ_P^j·λ_Q^(44−j)` | prototype +20.5 μG on 3,884 cells; not a proved bound |
 | `pack_join.md`, `pack_join_lifts.md`, `pack_high_header.md` (private repository) | deterministic occupancy counts `M_i = min(n, 2^i, ⌊…/2049⌋)`; lifts in disjoint intervals are incongruent | paper with integer verification; no probability model needed |
 | `CONDITIONAL.md` (private repository), `POOLING.md` (private repository) | point mass `≤ ⌈2^a/2049⌉/2^a` used unnormalised; visible-mark envelope for the terminal price | paper |
@@ -55,7 +55,7 @@ The chain is now consolidated in `Alias29ReductionChain.md` (private repository,
 | `Uniform2754AllocationStudy.md`, `Alias29CutoffReview.md` (private repository) | the heavy/light fee `min_y x − y + y²/(4d)` allocated across terms; the cutoff can be raised by scaling | diagnostic; paper |
 | `Uniform2754SiblingCut.md`, `Uniform2754BlockLift.md` (private repository), `uniform2754_block_cutstudy.md` (private repository) | cutoff at 8 centres bounded by nested cheaper rules | Lean for the single block; measured cost ≤ 0.004% |
 | `Alias29WeightedSelection.md` (private repository), `Uniform2754MatchingBridge.md` (private repository) | pointwise fractional cover needing no conditional independence | paper |
-| `Uniform2754SmallPinPeak.md` | product-peak inequality for affine prices | Lean; slopes unjustified |
+| [Uniform2754SmallPinPeak.md](Uniform2754SmallPinPeak.md) | product-peak inequality for affine prices | Lean; slopes unjustified |
 | `Alias29RepairReview.md` (private repository) | every regular success is direct, shallow, or assigned to its least uncovered position: an indicator identity | paper, citing Lean lemmas |
 
 ## Recorded as false, so not to be retried
@@ -70,7 +70,7 @@ The chain is now consolidated in `Alias29ReductionChain.md` (private repository,
 - An 11-step exclusion after every departure; independent per-slot rank wins on a fixed-sum word (`Uniform2754RegimeBridge.md` (private repository)).
 - The ordered early-join route with the existing marker bound: +6,955 μG over booking (`Uniform2754OrderedEarlyJoin.md` (private repository, branch bramcohen/bramcohen-w1-CH24)).
 - Using the price of a smaller missed mask: it can underpay (`uniform2754_transition_repair.md` (private repository)).
-- Drawing a second uniform table after fixing the local failure set (`Uniform2754ChainConditionalLocal.md`).
+- Drawing a second uniform table after fixing the local failure set ([Uniform2754ChainConditionalLocal.md](Uniform2754ChainConditionalLocal.md)).
 - Unqualified uniformity of the top selection under the 64-bit reduction: 65 values have one more preimage (`SELECT.md` (private repository)).
 - Faithful kernel replay of the ring bound: 1e6 s against 3.6e4 s, 35 to 80 GB against 12 GB (`golf/REPLAY_DESIGN.md` (private repository)).
 
