@@ -32,17 +32,11 @@ theorem natural_terminal_of_probes (cuts : Thresholds)
     (totals : ∀ t : Fin 28, 2 ≤ t.val →
       ((List.range 24).map fun j => rows t (j/3) (j%3)).sum ≤ cap t * 10^6) :
     dutyPrice (naturalDeck gridUnit) ≤ ((∑ t, cap t : ℕ) : ℚ) / 10^9 := by
-  have hmix : ∀ t : Fin 28, 3 ≤ t.val → ∀ b < 8, ∀ i < 3,
-      ∃ (d : ℕ) (M : BankLoad), packed t d (base t) = M ∧
-        (((({ M with cuts := if t.val ≤ 18 then settingsAt t else cuts } : BankLoad).load t).inputs t).bill t b i).2 ≤
-          rows t b i := by
-    intro t lo b hb j hj
-    obtain ⟨d, row⟩ := later t lo b hb ⟨j, hj⟩
-    exact ⟨d, mirror t d (base t), eq t d (base t), FittedLoad.ProbeRow.bound row⟩
-  have hchk : ∀ t : Fin 28, 2 ≤ t.val → ∀ b < 8, ∀ i < 3,
-      (((mixedLoads cuts 0 base t).inputs t).bill t b i).2 ≤ rows t b i :=
-    mixed_checked_of_mirrors cuts 0 base rows three hmix
-  exact natural_terminal_of_rows cuts flight 0 base rows cap hchk totals
+  exact natural_terminal_of_rows cuts flight 0 base rows cap
+    (mixed_checked_of_mirrors cuts 0 base rows three (by
+      intro t lo b hb j hj
+      obtain ⟨d, row⟩ := later t lo b hb ⟨j, hj⟩
+      exact ⟨d, mirror t d (base t), eq t d (base t), FittedLoad.ProbeRow.bound row⟩)) totals
 
 #print axioms natural_terminal_of_probes
 end BankLoad
