@@ -170,6 +170,28 @@ Not risks, by the truth estimate (figures at the 2,753 point): the security leve
 
 ---
 
+
+### Reduction notes: open items no note owns (audit of `docs/reduction/`, 24 Dec)
+
+An independent reader went through all ten notes and the index. These items are stated as needed by at least one note and worked on by none. Owner column is the lead's triage.
+
+| # | Item | Stated in | Owner |
+|---|---|---|---|
+| C1 | proofs of the `three` and `other` price inputs on one assignment (the identities exist only on `bramcohen/amine`) | Dependencies | Lean, after the series merge |
+| C2 | a concrete `Service` and `LocalMatches` for the candidate | Dependencies, Trace, Threshold, Salt | program side, not started |
+| C3 | the early price B in the `deep` bound (the late complete cells H now have a note, Guard) | Deep, Partial | math owner |
+| C4 | terminal sum for loads 6 to 28; the load-6 instance is still to state | Warm | math owner, then Lean |
+| C5 | the integrated rebuild after the warm rate fix, and the excluded modules the terminal modules import | Warm, Dependencies | lead (build running) |
+| C6 | generated modules the `deep` route cites but `main` lacks; the reductions `Scalar` (built here from the generator, not in `src`) and `DeltaPriced` | Deep | lead / math owner |
+| C7 | a verified evaluator for the prefix-fold step (the C++ step has no machine proof) | PrefixFold, Deep, Partial | open, unassigned |
+| C8 | the correspondence between installed runs and sampled traces with an explicit sampling law | Trace, Threshold | math owner |
+| C9 | receipts, size, cost and boundary horizons of the messages theorem | Dependencies | program side, not started |
+| C10 | the posted `four` bound on the physical-invoice route | Dependencies | math owner |
+| C11 | two salt modules marked UNTESTED at the cited revision | Salt | lead (build) |
+| C12 | certification of a concrete service and positive table cells | Trace | program side, not started |
+
+The same audit lists cross-note inconsistencies to fix in the notes: one quantity under two names (L and Lwin), three names for one reserve, differing line ranges for the same declaration, letters reused for different quantities, and no statement of how the cited revisions relate to each other or to `main`.
+
 ## 1. Construction (the 2,753-byte design, on paper) (at the 2,753 fallback; candidate counterpart: private)
 
 - [~] 1.1 Byte count (at the 2,753 point): 22,023.99348 bits on the 2,753 layout (low section 2,549 bytes exactly, high section within 204), fits 2,753 bytes; reproduced on the current layout 22 Dec after the earlier replay was found to model the older pilot layout Evidence: docs/archive/Uniform2753Frozen.md:16 and :20 (0.0065227 bits spare) and private repository, bramcohen/w2-reduction:Uniform2753Constraints.md:9; not yet shown: the 2,549 / 204 split and the 22 Dec rerun, in a script or record.
