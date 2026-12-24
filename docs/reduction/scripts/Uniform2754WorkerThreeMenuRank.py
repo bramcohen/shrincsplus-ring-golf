@@ -5,7 +5,7 @@ from Uniform2754WorkerThreeSixRank import cdf, profile
 
 R = 2025
 Q = 1 << 500
-X = 1 << 256
+X = 1 << 352
 
 
 @cache
@@ -34,7 +34,7 @@ def hist():
 
 @cache
 def rank(s, p, t):
-    assert 0 <= t <= p and s + p <= 9
+    assert 0 <= t <= p and s + p <= 12
     den = R * (16 * R) ** (s + p) * 4096**p
     assert den < X
     data = [

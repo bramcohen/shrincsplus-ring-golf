@@ -52,7 +52,7 @@ def profile(book):
 
 
 # A coefficient stride for exact evaluation in the survivor variable.
-X = 2**256
+X = 2**320
 
 
 def kind(u, b):
@@ -100,7 +100,7 @@ def raw(a, wide=False):
 @cache
 def group(a, k, e, l, i, h):
     """Keep the four tags separate. Use the broad rate from six entrants on."""
-    assert 0 <= k + e + l <= 9
+    assert 0 <= k + e + l <= 12
     wide = e + l > 5
     _, data = raw(a, wide)
     ans = [0, 0, 0, 0]
@@ -143,7 +143,7 @@ def group(a, k, e, l, i, h):
         for s in range(k + e + l + 1):
             digits.append(row % X)
             row //= X
-        assert row == 0 and max(digits) < 2**208
+        assert row == 0 and max(digits) < 2**280
         z.append(digits)
     return z
 
