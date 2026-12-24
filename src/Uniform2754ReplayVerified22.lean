@@ -19,24 +19,12 @@ theorem checkedSizes22 : SizeBundle 22 :=
    Integer.Recover.Load22.size10u16,
    Integer.Recover.Load22.size10u32,
    Integer.Recover.Load22.size10u64⟩
-theorem baseFits22w16 : baseFits 16 22 := by
-  unfold baseFits
-  rw [←Integer.Recover.Load22.B11]
-  decide +kernel
-theorem baseFits22w32 : baseFits 32 22 := by
-  unfold baseFits
-  rw [←Integer.Recover.Load22.W32.GK]
-  decide +kernel
-theorem baseFits22w64 : baseFits 64 22 := by
-  unfold baseFits
-  rw [←Integer.Recover.Load22.W64.GK]
-  decide +kernel
 theorem checkedValues22 : rowOK 21 := by
   intro k
   fin_cases k
-  · exact ⟨baseFits22w16, Integer.Recover.Load22.result⟩
-  · exact ⟨baseFits22w32, Integer.Recover.Load22.W32.result⟩
-  · exact ⟨baseFits22w64, Integer.Recover.Load22.W64.result⟩
+  · exact Integer.Recover.Load22.result
+  · exact Integer.Recover.Load22.W32.result
+  · exact Integer.Recover.Load22.W64.result
 
 theorem route22 : replayOK nine :=
   nineOK checkedSizes22 checkedValues22 route14
