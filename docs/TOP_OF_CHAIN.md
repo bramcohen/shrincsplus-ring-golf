@@ -29,8 +29,8 @@ game itself at :67). The bound is for one fixed `opponent` and one `Q`; the fiel
 Its hypotheses, by binder name and group:
 
 - **Numeric price inputs and caps** (:76-83): `high`, `choose : Reentry.Ordinary2754.Guide`, `four`,
-  `three`, `other`, `cap1 : d1 ≤ 2731`, `cap2 : … ≤ 4980`, `pool`. Closed facts about constants;
-  none mentions `z`. Status: checklist 2.4.2, "price inputs at the top".
+  `three`, `other`, `cap1 : d1 ≤ 2731`, `cap2 : … ≤ 4980`, `pool : d1 + … ≤ 5,765.18678`. Closed facts about constants;
+  none mentions `z`. Status: checklist 2.4.2, "price inputs at the top"; the join to the fit theorems: section 4.
 - **Query range** (:84): `low : 3 ≤ Q`, `hi : Q-2 ≤ 2^127`.
 - **`okRun : ∀ k, LocalMatches z k`** (:88). `LocalMatches` is at
   `Uniform2754ImagesKeptLazy.lean:106`.
@@ -80,11 +80,11 @@ So everything after `refreshedMean` is a bound on one mean of observed win proba
 
 | hypothesis | what it constrains | producer on `main` | where its content would have to come from |
 |---|---|---|---|
-| `high`, `four`, `three`, `other`, `choose`, `cap1`, `cap2`, `pool` | numeric constants of the price sheet | none for `high`, `four`, `other`; near suppliers only (checklist 2.4.2); the `three` chain on `main` lands in `fit`/`liveFit`, not in this `three` input (checklist 2.1.3); `complete` and `incomplete` likewise land in the `Inputs` of the fit theorems (`incomplete` at the batched target only; checklist 2.1.4, 2.1.5) | finite computations: evaluations of the table costs and the glue lemmas listed in 2.4.2 |
-| `low`, `hi` | the query range | none needed: the caller's `Q` | no outer certificate for `candidateRun z` exists on `main`; for `Q > 2^127` the bound is at least 1 and holds trivially, but `Q ∈ {1, 2}` needs a keygen call floor (section 7) |
+| `high`, `four`, `three`, `other`, `choose`, `cap1`, `cap2`, `pool` | numeric constants of the price sheet | none for `high`, `four`, `other`; near suppliers only (checklist 2.4.2); the `three` chain on `main` lands in `fit`/`liveFit`, not in this `three` input (checklist 2.1.3); `complete` and `incomplete` likewise land in the `Inputs` of the fit theorems (`incomplete` at the batched target only; checklist 2.1.4, 2.1.5) | finite computations: evaluations of the table costs and the glue lemmas listed in 2.4.2; the join to the fit theorems: section 4 |
+| `low`, `hi` | the query range | none needed: the caller's `Q` | no outer certificate for `candidateRun z` exists on `main`; for `Q > 2^127` the bound is at least 1 and holds trivially, but `Q ∈ {1, 2}` needs a keygen call floor (section 8) |
 | `okRun` | `z.localRun` only: call counts at most the model search's, and the retry flag equal to the model's | none; consumed only | a concrete `z` and a proof for it (checklist 2.2.6, 2.4.2) |
 | `exec` | per key, a choice of `sk`, `oracle`, `keep` with `valid` and `compare` (`…PhysicalKeptExecution.lean:55-65`) | none; trivially inhabited with `keep := fun _ => False`, since `keep` sits in the premise of both; but then `receipts` carries everything (below) | must be built from the evidence's own `seed`, `data`, `keep` (`Uniform2754FinalReceipts21.lean:50-52`), to which the pins `hs`, `ho`, `hk` (:53-55) tie it |
-| `receipts` | per usable key: observed win of `refreshedTrial` at most the kept physical award plus a charge | none; `Slots.Receipts` (`Uniform2754TransportBottomDriverOuterPhysicalReceipts.lean:33`) is constructed nowhere | the coupling between the candidate's game and the dispatch world (section 4 below): the reduction |
+| `receipts` | per usable key: observed win of `refreshedTrial` at most the kept physical award plus a charge | none; `Slots.Receipts` (`Uniform2754TransportBottomDriverOuterPhysicalReceipts.lean:33`) is constructed nowhere | the coupling between the candidate's game and the dispatch world (section 5 below): the reduction |
 | `dist`, `basis`, `dispatch` | the physical side's data | free parameters; so are the type `E` and its `Fintype` instance (section variable, `Uniform2754FinalMessages21.lean:27`) | chosen together with `exec` and `receipts`, per opponent and `Q` |
 
 The receipts' content: `Evidence.paid` (`Uniform2754FinalReceipts21.lean:61`) is a
@@ -121,7 +121,46 @@ closes by `rfl` is not checked in Lean). So `award` is 0 on every row, and `kept
 `receipts` then asks each usable key for an observed win of at most about `charge (Q−2)`, of order
 `Q · 2^-256`. A trivial `exec` is allowed; it moves the whole burden into `receipts`.
 
-## 4. The single link
+## 4. The join to the price inequalities
+
+The price inequalities of checklist 2.1 land in a second price system, `Inputs` and `fit`
+(`Uniform2754ChainPhysicalInvoiceFit.lean:12`, :19), with `liveFit` (:28) at `Prices.targets` and
+`batchedFit` (`Uniform2754ChainPhysicalInvoiceBatched.lean:35`) at `batchedTargets` (:11-15). By reading (grep of
+`src/` at `8d2712215`, nothing built); totals are exact fractions of the source literals.
+
+- **No bridge.** No theorem on `main` goes from `Inputs`, `fit`, `liveFit` or `batchedFit` to the top's
+  price inputs, or back. `fit` is called only by `liveFit`, `batchedFit`, `mixedFit`, `factoredFit`,
+  which have no callers; no term of type `Inputs` is constructed.
+- **Where they meet.** Both bound the same `smallBill deepRate` and take the same `largeBill (during
+  deepRate) ≤ hi/10^6` (Fit.lean:20; `high`, `Uniform2754FinalRun21.lean:60`). Both build
+  `ClosedHigh.Screened lo hi` (`Uniform2754Remaining.lean:16`), `fit` with `lo = p.total`
+  (`physicalLow`, `Uniform2754ChainPhysicalInvoiceSplit.lean:40`), `fundedRun21` with `lo = four+three+other+0.123`
+  (:76-81), and both yield the pair `Fits room` (`Uniform2754Ledger.lean:21`), `0 ≤ room + gain`
+  that `underAverage` consumes (`Uniform2754FinalAveraged.lean:44`).
+- **Two routes to `Fits`.** `replayFits Policy.route21` (`Uniform2754ReplayLedger.lean:9`; FinalRun21:82):
+  lo ≤ 4,980, hi ≤ 2,731, pool lo + hi ≤ 5,765.18678 (:66). `checkedFits`
+  (`Uniform2754SmallPanelChecked.lean:14`) via `pooledBoth` (`Uniform2754ChainDetailedLedger.lean:52`),
+  the route of `fit`: hi ≤ 2,732.58277, lo + hi ≤ 6,237.8397285, no cap on lo. Same ledger and budget
+  (19,453.84271); they differ only in the certificate for the direct-table charge, 13,145.55862
+  (`Policy.sevenPrice`, `Uniform2754ReplaySeven.lean:37`) against `S9.ceiling` (ChainDetailedLedger:34).
+- **The totals.** Older targets: 4,600.169605 + 1,011.982 = 5,612.151605, inside the route21 pool by
+  153.035175. Batched (`batchedDeep`, Batched:21): 4,977.434813 + 1,012.982 = 5,990.416813, over the
+  route21 pool by 225.230033, inside the `pooledBoth` pool by 247.4229155. So `fundedMessages21` as stated
+  on `main` can be instantiated only at the older figures; the margins quoted elsewhere (`batchedRoom`'s
+  247.423, the [CHAIN_PLAN.md](CHAIN_PLAN.md) gap sheet, checklist A3) are against the 6,237.84 pool.
+- **The rebased variant is small.** In `fundedRun21` only lines 82 (`replayFits`) and 98
+  (`linarith only [pool]`) are route-specific. The variant, `Screened lo hi` with the two `pooledBoth`
+  caps and `room` from `allPagesFit`, is written (UNTESTED) as `fundedRunPooled21`, `fundedGuidePooled21`
+  and `fundedResampledPooled21` on the public branch `bramcohen/amine-s1-RunPooled21`; not on `main`,
+  not carried up to `Messages` ([SKELETON.md](SKELETON.md):835-841).
+- **Cost.** `S9.ceiling` is not defined in public `src/`. `Uniform2754ChainDetailedMatch.lean:2-3`
+  imports the excluded `Uniform2754ChainDetailedData` and `Uniform2754ChainCompactStoreRoot`
+  (`tables/EXCLUDED.csv:279`, :277; generator unknown), and `batchedFit`'s import closure reaches 71
+  excluded modules beyond the top's, among them `Uniform2754ChainCompactStore1`–`10` (:267-276). So this route
+  does not build from a fresh clone today; nor does the top, whose own closure already reaches about
+  300 modules listed in `tables/EXCLUDED.csv` (an import scan, not a build).
+
+## 5. The single link
 
 The candidate is the tuple (`z.key`, `z.check`, `opponent`, the secret key `k.1` of the run key).
 The dispatch world is the tuple (its network's programs `x.c.pg`, public key `x.c.pk`, adversary
@@ -157,7 +196,7 @@ theorem is vacuous. For the real candidate, the point is that nothing in the the
 Whoever constructs `receipts` supplies the coupling, the real install-game win under `k` dominated
 by the dispatch awards. That is the reduction.
 
-## 5. Where the proved facts stop
+## 6. Where the proved facts stop
 
 From a sixth read-only audit, 24 December.
 
@@ -180,7 +219,7 @@ or `¬ Certified` for any network. `Certified` is proved only positively, by `ce
 and `clean` (:91, from `Coupled`, `Passed`, `OutsideOK` and `Services.combined c ss U d b < 1`).
 `Services.combined` (`…ServiceJoint.lean:45`, namespace `Uniform2754.Compiler.Tape.Outer.Joint.Services`)
 is a rational, a loss plus `1 − alive`; it is a different function from `Fresh.combined fib H`
-(`…Frames.lean:37`) of sections 3 and 4, which builds a row. Every `Network`,
+(`…Frames.lean:37`) of sections 3 and 5, which builds a row. Every `Network`,
 `Dispatch`, `Basis` or `Execution` term on `main` is a binder or a transform of one:
 `Dispatch.fixed` (`…MeterRecord.lean:35`, from a network `v`), `plugged`
 (`…PhysicalDispatch.lean:54`), `adapter` (:45), `substitute` (`…PhysicalControl.lean:37`),
@@ -227,7 +266,7 @@ the unkept `Execution` or `Dispatch.Inputs` is satisfiable non-vacuously was not
 are vacuous only if `wins` never holds for the chosen `sk` and `oracle`, which depends on the
 adversary inside the network.
 
-## 6. The program object and the submission
+## 7. The program object and the submission
 
 `candidateRun z = programs (engine (service z))` (`Uniform2754FinalRun21.lean:50`), for an abstract
 `z : Service` (`Uniform2754ImagesKeptCache.lean:34`) with fields `key`, `localRun`, `check`.
@@ -256,11 +295,11 @@ Three things are missing to reach a submission:
    `hcalls` of `security_of_ideal` (`Alias29ColumnContest.lean:563`), which turns
    `IdealSecure ideal` (:80) into `sub.Security`; `normalize` (`Alias29ColumnSecurity.lean:48`)
    rewrites the top's bound `ENNReal.ofReal ((Q·(1/2^127) : ℚ) : ℝ)` as `Q/2^SECURITY_BITS`
-   (`SECURITY_BITS = 127`, `ShrincsGolf/Parameters.lean:40`). Section 7 gives the rest.
+   (`SECURITY_BITS = 127`, `ShrincsGolf/Parameters.lean:40`). Section 8 gives the rest.
 
 Status of item 3 for the old point and the candidates: checklist 2.4.2 (`okRun`) and section 3.
 
-## 7. What a wrapper to `Submission.Security` needs
+## 8. What a wrapper to `Submission.Security` needs
 
 By reading; nothing here is built. The template is `Ledger.security`
 (`Alias29ColumnSecurity.lean:58-84`): `security_of_ideal`, then `normalize`, then a split on `Q`.
@@ -312,10 +351,10 @@ equal to `z.key`; sign equal to `sign` byte for byte, `pack (stamp t b)` and eve
 then `z.check`, which may itself query. `hcalls` for sign charges the `secretAt` query, the full
 `prep` on every call (`prep_cost`, `Uniform2754ImagesKeptCache.lean:46`: as many calls as `root`)
 and every per-attempt query, those of `z.localRun` included; the image must make at least that many for every `h`. **Sizes:** `ideal` has type
-`Programs sub.sizes`, so `sub.sizes` must reduce to `Kept.size = ⟨2754⟩` (section 6).
+`Programs sub.sizes`, so `sub.sizes` must reduce to `Kept.size = ⟨2754⟩` (section 7).
 
 With `fam`, `okRun`, the price facts, the key floor, `hout`, `hcalls` and the sizes, nothing else is
-needed by `security_of_ideal`, by reading. In the global line (section 9), `fam` bundles the single
+needed by `security_of_ideal`, by reading. In the global line (section 10), `fam` bundles the single
 inequality `global` instead of per-key receipts.
 
 ### Ideal programs `main` already has, per program (old in-Lean candidate)
@@ -345,7 +384,7 @@ with `Pk.kgExecute` (`Alias29PkExecution.lean:63`) for keygen and `Startup.execu
 `hout` and `hcalls` quantify over every hash function, all three programs and every input the type
 admits, so for verify the ideal must reproduce the machine's result on malformed signatures too.
 
-## 8. Two games
+## 9. Two games
 
 The top bounds the competition game over concrete programs: `experiment` / `InstallGame`
 (`Uniform2754FinalGame21.lean`: `after` :16, `wins` :23, `withKey` :24, `domain` :26, `eager` :28).
@@ -369,7 +408,7 @@ The 2,755-era top had the same coupling step as a hypothesis, `traces` of `exter
 `Projection.Local.assess` (`Alias29ColumnLocalAvg.lean:35`), have no caller, and its law
 `tapeSample` (`RootEarlyBlind.lean:18`) is an adaptive run's computation tree, not a product law.
 
-## 9. Decision recorded
+## 10. Decision recorded
 
 24 December, lead's ruling: the receipts interface is to be global (averaged over keys), not per
 key. The per-key form enters only at `mean_gap_le` (`Uniform2754FinalKept21.lean:82`); `underAverage`
@@ -382,15 +421,15 @@ In that global line, as written on the branch (a description of unbuilt source t
 inequality `global` over the key law `original (runDomain z opponent)`: the mean win probability of
 the refreshed trial is at most the mean of `globalPay …` plus `(Q−2)·perAction`. `dist`, `basis`,
 `dispatch` and `exec` stay free and enter only through `globalPay`. Three restatements follow the
-existing ladder (Guide, Resampled, Messages). What sections 3 and 4 say `receipts` carries,
-`global` carries in that line; the ranges of `Q` are as in section 7.
+existing ladder (Guide, Resampled, Messages). What sections 3 and 5 say `receipts` carries,
+`global` carries in that line; the ranges of `Q` are as in section 8.
 
-## 10. Not determined by reading
+## 11. Not determined by reading
 
 - Whether `exec` is satisfiable for any `z` with a `keep` that means a real win (if never, the
   theorem is vacuous for every `z`); likewise the unkept `Execution` and `Dispatch.Inputs`.
 - Whether `compare` with `clean` really rules out every coupled clean win on untagged, clear rows
-  (section 5: the steps are named there, but their composition is a reading, not a Lean proof).
+  (section 6: the steps are named there, but their composition is a reading, not a Lean proof).
 - The internals of `underAverage` and `mean_gap_le`, so which inequality in that chain does the work
   against a large kept award.
 - Whether a theorem between the `Family` / `Assembled` layers and `FinalReceipts21` derives `Events`
@@ -406,10 +445,10 @@ existing ladder (Guide, Resampled, Messages). What sections 3 and 4 say `receipt
   coupling for any concrete service (checklist 2.4.2 says not for the installed program).
 - Build and axiom status of everything cited.
 
-## 11. Verification status of this page
+## 12. Verification status of this page
 
 Read-only audits by an external reader, 23–24 December; nothing here was built for the audit. Every
 citation on this page was checked against `src/` on `main` at `667472ba4` on 24 December by grep
-(`src/` is unchanged from `94633bc63`, the commit the latest audit read). The section 5 citations
+(`src/` is unchanged from `94633bc63`, the commit the latest audit read). The section 6 citations
 and its no-producer claims were re-checked at `667472ba4` by grep over theorem conclusions. Where an audit message
 and the source disagreed, the page follows the source.

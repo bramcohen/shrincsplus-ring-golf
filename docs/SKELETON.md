@@ -523,7 +523,7 @@ comparisons; **no Lean run**; files in `lead-build/deep-assign/` (not in any rep
 per-cell tables, input hashes). Headline arithmetic rechecked by the lead.
 
 **Result: deep = 1,011.366566 μG, which is 1.615 μG under the 1,012.982 target, with cap
-margin +1,641,662 ticks, and the 247.42 μG reserve untouched.** It is not the theorem as
+margin +1,641,662 ticks, and the 247.42 μG reserve (against the 6,237.84 pool of `pooledBoth`) untouched.** It is not the theorem as
 stated on the branch:
 
 - the endpoint table must be regenerated: the ceiling of the exact fold price on 369
@@ -701,7 +701,7 @@ Integration item for `retained` (W2, source audit of W7's branch at `a1187563`):
 branch's `warmRetained` closes at warm = 958.920, and its own copy of the batched targets
 is set to 958.920 to match, while main's batched target is 951.624. So merging the
 retained proof into main needs the warm target raised by 7.296 μG and the batched total
-and reserve re-proved; the 247.42 μG reserve covers it. The lead's `w7mid` build lane is
+and reserve re-proved; the 247.42 μG reserve (6,237.84 pool of `pooledBoth`) covers it. The lead's `w7mid` build lane is
 compiling that branch as it stands, so a green lane there does not mean it fits main's
 targets.
 
@@ -836,8 +836,8 @@ are the price data, `Evidence` per usable key, and the top step.
 (`FinalRun21:60-69`) asks for the older `PhysicalSum.Ledger` with low ≤ 4,980,
 high ≤ 2,731 and pool ≤ 5,765.19, and the current batched figure 5,990.42 exceeds that
 pool by 225.23 μG. So: keep its run and `Evidence` wrapper, and rebase its price block
-on the current `pooledBoth` with `underAverage`. That is a new theorem to state, small,
-and is the Lean skeleton's security leaf.
+on the current `pooledBoth` with `underAverage`. That variant is small and is written (UNTESTED) as `fundedRunPooled21`, `fundedGuidePooled21` and `fundedResampledPooled21` on the public branch `bramcohen/amine-s1-RunPooled21`, not on `main` and not yet carried up to the `Messages` level;
+it is the Lean skeleton's security leaf (docs/TOP_OF_CHAIN.md, section 4).
 
 **Three mismatches between the paper reduction and these inputs (W2, first pass; open
 items for the math stage, not failures).**
@@ -1040,8 +1040,8 @@ Checked by reading (Amine): they are the same `Fits` and the same gain, and
 `lo + hi ≤ 6237.8397285`. So the variant takes `(lo hi) (screened : Screened lo hi)`
 with those two caps, gets `room`, `fit`, `ok` from `allPagesFit`, and passes them to
 `underAverage`; the old caps, the `replayFits` call and the closing arithmetic
-disappear. `Screened` (the six prices) is still consumed. Amine is writing this
-variant as one file on `bramcohen/amine-s1-RunPooled21`; the lead builds it.
+disappear. `Screened` (the six prices) is still consumed. Amine has written this
+variant as one file on `bramcohen/amine-s1-RunPooled21` (`Uniform2754FinalRunPooled21.lean`, UNTESTED, not on `main`); the lead builds it.
 
 **Interface defect found in `Valid.consistent` on main (W2, source audit of `dd389224` (not found, to be traced);
 unresolved, fix being worked out).** `Resolver:23` demands `oracle W q = W[addr q]` for
@@ -1561,7 +1561,7 @@ powers is essential.
   against a linear total of 28,403, and 8,840,429 against the discounted 13,267. (Costs
   of dominating recorded certificates, not lower bounds on the exact `v`.)
 - Merely dropping the heavy/light discount costs 15,136.6 μG unscaled, against a reserve
-  of 247.4. The reserve allows about 1.9% of the direct baseline.
+  of 247.4 (6,237.84 pool of `pooledBoth`). The reserve allows about 1.9% of the direct baseline.
 
 **C3. The block transition matrix, tested in part** (private
 `trade2755/Uniform2754MatrixStudy.md`, `Uniform2754WithinBlock.md` (private repository)).
@@ -1609,7 +1609,7 @@ this list.
 |---|---|---|---|---|---|
 | 1 | R5: `traces` is per key, the written work bounds an average | no argument exists; the security field rests on it | neither a per-key statement nor an averaged `Screen` can be proved | write the argument for (a) or (b) on paper | W2: per-key route false; full paper argument given with a changed `traces` (averaged fixed-row bound); unreviewed |
 | 2 | R6: the secret-address event (player path) | if it is not paid by the per-query charge `c`, it costs about half the whole allowance, against a 22,400 μG pool | the event is not inside the charged "other" event | show the event is charged by the 1/2^128 term already inside `c` (`Alt131.guard`), or restate the game so it is | paper route found (W2, private `Alias29Game*.md`): the event is the `(f, 0)` row of a typed table, every row within `c`; unreviewed, not in Lean |
-| 3 | P6 `deep` | proved 1,798.640; needed 1,012.982; the difference, 785.658, is three times the 247.423 reserve | the ten hypotheses of `deep_of_accounts` do not all hold numerically | evaluate each of the ten numerically from the workbook | audited by W5: two premises fail as booked, three have no bound; one exact common assignment is the next step |
+| 3 | P6 `deep` | proved 1,798.640; needed 1,012.982; the difference, 785.658, is three times the 247.423 reserve (6,237.84 pool of `pooledBoth`) | the ten hypotheses of `deep_of_accounts` do not all hold numerically | evaluate each of the ten numerically from the workbook | audited by W5: two premises fail as booked, three have no bound; one exact common assignment is the next step |
 | 4 | the 2,753 scheme itself (fallback line) | everything about the candidate is redone for it | the parameters do not fit, or the upper-tree chain's hypotheses fail | parameter check runs and passes (below); read the `Uniform2753*` chain and add its open hypotheses as leaves | check run; chain not yet read |
 | 5 | I2: keygen compression budget | **downgraded 23 Dec.** Not a failed budget: `Alias29Cycles.fixed` proves deterministic core + priced top search (12,511) = 394,883 < 395,263, and `Alias29Powers.keygen_le` proves the moment inequality `rate 395263 ^ (tree 3 + 12511 + 3) < 2^16`. 491,162 is the worst-case cap, used for the cycle bound | the statement tying the image's compressions to that moment is absent; for 2,753 the changed top, packets and execution must be repriced | write the expectation statement; reprice for 2,753 | numeric side done for 2,755 |
 | 6 | I3, I5: verify cost | verify is the least covered image; allowed 2,258 calls and 550,600 cycles at 2,753 | the real image exceeds either | measure the verify image on the emulator, worst case | not started |
@@ -1926,7 +1926,7 @@ that is a gap in this table, not a claim that none exists.
 | P5 `retained` | 1,069.326 | `batchedRetained`, `bramcohen/w7-warm-midpoint` | `Current`, `Due guide E`, terminal ≤ 117.578906; proves warm 958.920, not 951.624 | warm generators under `generators/warm/` (not found, to be traced) |
 | P6 `deep` | 1,012.982 | `deep_of_accounts`, `bramcohen/w5-owner-followups` | ten, per `archive/ROADMAP.md` 2a (count differs from line 1651; not reconciled) | not identified; main's proved bound is 1,798.640 |
 
-The budget arithmetic over these targets is proved (`batchedRoom`): 247.423 μG unallocated.
+The budget arithmetic over these targets is proved (`batchedRoom`): 247.423 μG unallocated, against the 6,237.84 pool of `pooledBoth`; against the 5,765.19 pool of `fundedRun21` the same targets are 225.23 μG over (docs/TOP_OF_CHAIN.md, section 4).
 
 Block structure. `BLOCK_STATE.md` defines one block form (entry state, arrivals, thinning,
 fold). Terminal and Warm use it. Three-roles, Late and Incomplete were not mapped to it.
