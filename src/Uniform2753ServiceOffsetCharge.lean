@@ -18,7 +18,7 @@ set_option maxRecDepth 6000
 
 /-- Every line passes the offset test on the grid `q`. -/
 def approvedOff (m : ℕ) (k : ℕ → ℕ) (q : Pl) (ls : List Line) : Bool :=
-  ls.all fun l => decide (0 < l.scale) && l.checkOff m k 0 q
+  ls.all fun l => decide (0 < l.scale) && l.checkOff m k 2 q
 
 /-- The offsets are harmless at the two zero-cost indices, for every line. -/
 def LowOff (m : ℕ) (k : ℕ → ℕ) (ls : List Line) : Prop :=
