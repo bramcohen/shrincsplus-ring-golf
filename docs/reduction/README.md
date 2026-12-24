@@ -24,6 +24,16 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Paid](Uniform2754WorkerThreePaid.md) | Paper, unrefereed. Finite examples reproduced. | Check the exchange on each fibre and the credit for overlapping charges. The installed comparison still needs proof. |
 | [Rejections](scripts/Uniform2754WorkerThreeRejections.py) | Reproduced. | Check source and output hashes and all 34 single edits to the Projection, Salt and Paid examples only. |
 
+**Deep bound.** In ticks of 2⁻²⁰ µG the paper prices are
+P ≤ 17,294,963 for projected cells, 42,265,859 for 608 other
+complete cells, 16,701,147 for partials and H ≤ 117,446,618
+for the remaining 2,176 complete cells. These give J ≤ 193,708,587.
+With B ≤ 395,776,955 for the early dates, B + J ≤ 589,485,542.
+The test in [Deep §§2–4](Uniform2754WorkerThreeDeep.md) still needs
+the match between grouped and original weights, the common selector,
+`DeltaPriced` for the same 2,433 ordered cells, the reserve columns
+and `OneTerminal`. The resulting D < 569.156 µG is conditional.
+
 ## Revisions
 
 The main snapshots `63b993cc`, `ee113a28` and `a9012ef4` are in
