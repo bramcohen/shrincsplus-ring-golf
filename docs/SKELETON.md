@@ -589,7 +589,7 @@ Plan, in the four-stage order (nothing here is started in Lean):
    14 gaps. What it shows:
    - *Studied and with an estimator:* block caps and sums, rank weights, middle order,
      flare levels, `K` and `T`, nonce counts, owner matched bits and list caps.
-   - *Never studied for the current design:* the ring modulus 2049 and why it was
+   - *Never studied for the 2,753 design (as of the inventory):* the ring modulus 2049 and why it was
      chosen, the step multiplier, the number of blocks and total directions (every
      comparison keeps 46), block length, the width set 16/32/64, the rank radices, the
      alias count 29, the salt length, the node radix, the load cut 28.
