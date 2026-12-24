@@ -52,7 +52,7 @@ bounds**. They include the more expensive of the two warm estimates.
 
 | Input | Bill | Budget in µG |
 |---|---|---:|
-| `high` | `largeBill (during deepRate)` | d1 = 1012.982 |
+| `high` | `largeBill (during deepRate)`, see [Deep §2](Uniform2754WorkerThreeDeep.md) | d1 = 1012.982 |
 | `four` | `tableCost actualFour` | 958.920 + 117.578906 + 0.123 |
 | `three` | `Triple.actualThree` | 1870.230649 |
 | `other` | `Triple.totalResidual` | 376.549258 + 508.13 + 1199570944/2^20 + 9.199 |
@@ -80,8 +80,8 @@ in `Uniform2754LightTriplePrice` (25) and `residual_le` in
 
 ## Why the low price can exceed 4,980
 
-The signatures of `ClosedHigh.screenedFits`, `ClosedHigh.replayFits`
-and `F/Run21ActualTen` still require lo ≤ 4980. At warm = 951.624
+The original signatures of `ClosedHigh.screenedFits`, `ClosedHigh.replayFits`
+and `F/Run21ActualTen` at the series revision above require lo ≤ 4980. At warm = 951.624
 the table would give lo = 4977.434813. That warm figure is a forecast.
 At warm = 958.920 the table gives **lo = 4984.730813**. Hence a direct
 application of those signatures fails.
@@ -106,9 +106,15 @@ from d1 ≤ 2731. This gives exactly the `Fits` conclusion of
 substitute this proof for `old` on line 17. Only `old.2` is used.
 The first component follows from `screenedPrices` and the replay and
 tail prices with no secondary limit. This proves the same conclusion
-under the lo ≤ 5000 hypothesis. A Lean implementation would need this
-variant or an inlined proof at the quote step. Existing declarations
-are unchanged.
+under the lo ≤ 5000 hypothesis.
+
+The wider argument appears in
+[`screenedFitsWide`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/214c10020dbbe474a374de2d7fe7ff48e4399ee9/src/Uniform2754ScreenedWide.lean#L12)
+and [`replayFitsWide`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/214c10020dbbe474a374de2d7fe7ff48e4399ee9/src/Uniform2754ReplayWide.lean#L12).
+The [actual-side caller](https://github.com/bramcohen/shrincsplus-ring-golf/blob/cf3eec4693519b60ed6456d29434e6b80c23a601/src/Uniform2754FinalRun21ActualTen.lean#L69-L86)
+takes the wider limit and passes it to the latter lemma. This
+identifies the declarations used by the paper calculation.
+An integrated build of the calling chain is a separate check.
 
 Use `Policy.route23` and `Policy.tenPrice.1` (series `ReplayVerified23`
 29–30 and `ReplayTen` 20–23). As in `F/Global21Ten` (83,90–91), supply
