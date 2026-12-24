@@ -22,7 +22,7 @@ theorem FitMenu.ratio_mono_at (u q : ℕ) (L : Window → ℕ) (p r : ℕ → Me
     ordinary wild b (fun _ _ => le top)
   by_cases root : b = 0
   · subst b
-    simpa only [ticketRatio, Nat.sub_zero, if_neg top, if_pos rfl] using pair
+    simpa only [ticketRatio, Nat.sub_zero, if_neg top, if_pos rfl, ↓reduceIte] using pair
   · simpa only [ticketRatio, if_neg top, if_neg root] using pair
 
 theorem FittedLoad.bill_le_caps (F : FittedLoad) (t : Fin 28) (tags : FittedLoad.Tags)
