@@ -9,8 +9,8 @@ its hypotheses leave open. It serves checklist item 2.4.2 ([CHECKLIST.md](CHECKL
 point (2,754-era literals, the 2,753 fallback line). The 2,752 candidate has no counterpart
 statement on `main`. Terms: [docs/GLOSSARY.md](GLOSSARY.md).
 
-**Date and scope.** Read off `main` at `390f024d4`, 24 December 2026 (`git diff --stat`: `src/`
-unchanged since `94633bc63` and `2789cd87e`). Every Lean name carries a `file:line` checked by grep
+**Date and scope.** Read off `main` at `667472ba4`, 24 December 2026 (`git diff --stat`: `src/`
+unchanged since `94633bc63`, `2789cd87e` and `390f024d4`). Every Lean name carries a `file:line` checked by grep
 against `src/` at that commit. Paths are relative to `src/`; `…` before a file name stands for
 `Uniform2754TransportBottomDriverOuter`.
 
@@ -107,9 +107,17 @@ to `Prefix`): confirmed by imports, not by a build.
 
 **A trivial `exec`.** `award` (`…PhysicalKeptMeasured.lean:53-54`) is `flag (wins … ∧ keep e r T u)`
 with `flag p = if p then 1 else 0` in `ℚ` (`Uniform2754TransportBottomDriverResample.lean:35`), so
-`flag False = 0`. With `exec.keep` always `False`, `hk` makes `award` 0 on every row `combined b H`;
-`kept` averages `award` over all of `Rows` (`rawAverage`, `…PhysicalRaw.lean:43`), so it is 0 if
-every row has that form (true if `fib` may be constant in its last argument; `FibTab` not read).
+`flag False = 0`. With `exec.keep` always `False`, `hk` (`Uniform2754FinalReceipts21.lean:55`),
+which quantifies over every `b : FibTab`, makes the evidence's `keep e r U` false on every row
+`Fresh.combined b H` (`…Frames.lean:37`, namespace
+`Short2755.Primary.RootGame.Alias29.External.Strong2754.Fresh`:
+`fun m r => (b ((r,m), H (r,m))).toFin`). Every row has that form. `Rows` is `Message → Salt → Answer` (`Uniform2754TransportBottomDriverOuterRetry.lean:23`)
+and `FibTab` is the plain function type `(Salt × Message) × Option Answer → BitVec 256`
+(`Alias29ColumnDraws.lean:21`), so for a row `u` take `b` constant in its last argument,
+`b ((r,m), _) = BitVec.ofFin (u m r)`; then `Fresh.combined b H = u` pointwise, by reading (that it
+closes by `rfl` is not checked in Lean). So `award` is 0 on every row, and `kept` is 0: it averages
+`award` over all of `Rows` (`rawAverage`, `…PhysicalRaw.lean:43-45`) through `umean`
+(`Match_CodeWBase.lean:118`, the sum over the type divided by its cardinality).
 `receipts` then asks each usable key for an observed win of at most about `charge (Q−2)`, of order
 `Q · 2^-256`. A trivial `exec` is allowed; it moves the whole burden into `receipts`.
 
@@ -121,9 +129,13 @@ The dispatch world is the tuple (its network's programs `x.c.pg`, public key `x.
 `tp`, `pk`, `choice`, `fallback` (`Uniform2754TransportBottomDriverOuterServiceSpec.lean:33-39`),
 and `Network.sz` is free too (`Uniform2754TransportBottomDriverOuterMeterNetwork.lean:34-36`).
 `Dispatch.select` returns an arbitrary network for each table and mask (`…MeterDispatch.lean:34`).
-`Network.Valid.pk` (`Uniform2754TransportBottomDriverOuterMeterActual.lean:41`) says only that the
-dispatch's own keygen returns the dispatch's own `pk` (its other fields, `consistent`, `floor` and
-`low`, :40-43, also concern only the dispatch's own oracle and programs); `success` (:36) runs the
+`Network.Valid` (`Uniform2754TransportBottomDriverOuterMeterActual.lean:39-43`) has four fields.
+`consistent` (:40) ties the execution's oracle (`Kept.Execution.oracle`, `…PhysicalKeptExecution.lean:53`,
+pinned by `ho`, `Uniform2754FinalReceipts21.lean:54`, to `mergeH (data e r U) b H`) to the table `U`
+(`Consistent`, `Uniform2754TransportBottomDriverResolver.lean:23`: every query addressed to a cell
+returns that cell's entry). `pk`, `floor` and `low` (:41-43) concern the network's programs `x.c.pg`
+under that oracle: its keygen returns its own `pk` with at least 3 calls, and every sign makes at
+least one. None of them relates the oracle or the programs to `z`. `success` (:36) runs the
 dispatch's own programs against its own adversary. `Execution.sk` is pinned to the free `seed` by `hs`
 (`Uniform2754FinalReceipts21.lean:53`), not to `k.1`.
 
@@ -155,13 +167,20 @@ least 3 calls), `low` (every sign at least 1). `Dispatch Q` (`…MeterDispatch.l
 `applyAt U` is at :41. `OutsideOK` (`…ServiceReplay.lean:56`) has fields `read` and `sign`.
 `Certified` (`…ServiceFinish.lean:62`) is `Delivered` and, for every row, `Returned` and
 `Faithful`. `Kept.Execution` (`…PhysicalKeptExecution.lean:51`) has `valid` (:55: a kept win
-gives `(applyAt U).Valid`) and `compare` (:56-65: on coupled pairs with a kept win, `OutsideOK` and
-`¬ Certified`). The unkept `Execution` (`…PhysicalExecution.lean:59`) and `Dispatch.Inputs`
-(`…MeterProgram.lean:34`, :39-40) carry the same two fields without `keep`.
+gives `(applyAt U).Valid`) and `compare` (:56-65: on coupled pairs that are untagged (`¬ x.tag`)
+and `clear`, with a kept win, `OutsideOK` and `¬ Certified`). `clear` (`…PhysicalExecution.lean:54-58`)
+says there is a usable failure class and every visited message has `trial … = 1`, a fixed-row
+retry event. The unkept `Execution` (`…PhysicalExecution.lean:59`) carries the same two fields
+without `keep`; `Dispatch.Inputs` (`…MeterProgram.lean:34`, :39-40) and `Dispatch.Retained`
+(`…PhysicalRetained.lean:34`, with `keep`; built from `Kept.Execution` by `supply`) carry them with
+`fee T d < 1` in place of `clear`.
 
 **No producers.** No theorem on `main` concludes `Network.Valid`, `(applyAt U).Valid`, `OutsideOK`
 or `¬ Certified` for any network. `Certified` is proved only positively, by `certify` (`…ServiceFinish.lean:66`, from `Delivered`)
-and `clean` (:91, from `Coupled`, `Passed`, `OutsideOK` and `combined < 1`). Every `Network`,
+and `clean` (:91, from `Coupled`, `Passed`, `OutsideOK` and `Services.combined c ss U d b < 1`).
+`Services.combined` (`…ServiceJoint.lean:45`, namespace `Uniform2754.Compiler.Tape.Outer.Joint.Services`)
+is a rational, a loss plus `1 − alive`; it is a different function from `Fresh.combined fib H`
+(`…Frames.lean:37`) of sections 3 and 4, which builds a row. Every `Network`,
 `Dispatch`, `Basis` or `Execution` term on `main` is a binder or a transform of one:
 `Dispatch.fixed` (`…MeterRecord.lean:35`, from a network `v`), `plugged`
 (`…PhysicalDispatch.lean:54`), `adapter` (:45), `substitute` (`…PhysicalControl.lean:37`),
@@ -178,22 +197,30 @@ is consumed by `supply` (`…PhysicalKeptExecution.lean:66`).
 - Matching: `history_match` (`Uniform2754TransportTapeKeys.lean:14`, under `Reads`) feeds
   `keeps_draw` (`Uniform2754TransportBottomDriverReplay.lean:16`) and `portion_safe`
   (`…ServiceSafe.lean:35`); none concludes an execution field. Budget: `joint_budget`
-  (`…ServiceJoint.lean:46`): the summed mean of `combined` over the accepted tables is at most
+  (`…ServiceJoint.lean:46`): the summed mean of `Services.combined` over the accepted tables is at most
   their number times `cost x n`.
 
 All of them meet the execution content at one structure, `Events` (`…ServiceBill.lean:56`) or its
 tagged twin `SignalEvents` (`…ServiceSignal.lean:40`). The highest theorems that combine them,
 `chargedBound` (`…ServiceBill.lean:82`), `signal_bound` (`…ServiceUnion.lean:38`) and `exact_pay` /
 `signal_trim` (`…MeterTrim.lean:48`, :62), take one of these as a hypothesis. Their `outside` and
-`terminal` fields are filled from execution data only in `recordOf` (`…MeterProgram.lean:48`),
-where they are `(a.compare …).1` and `.2` (:71, :74) of the input; the one other construction
-(`…MeterSavings.lean:44`) repackages an existing `SignalEvents`. So the chain from proved facts
-reaches `Dispatch.Inputs.valid` and `.compare` and stops there.
+`terminal` fields are filled from execution data in two places: `recordOf` (`…MeterProgram.lean:48`),
+where they are `(a.compare …).1` and `.2` (:71, :74) of a `Dispatch.Inputs`, and its kept twin
+`keptRecord` (`…PhysicalRetained.lean:50`; :78, :81) of a `Dispatch.Retained`, the one the kept line
+uses (`…PhysicalKept.lean:53`). The one other construction (`…MeterSavings.lean:44`) repackages an
+existing `SignalEvents`. So the chain from proved facts reaches the `valid` and `compare` fields of
+these carriers and stops there.
 
-*An inference from reading, not checked in Lean:* `clean` derives `Certified` from `OutsideOK`,
-`combined < 1` and `Passed` (which `uncapped`, `…MeterActual.lean:44`, gets from `Valid` and a
-win), while `compare` demands `OutsideOK` together with `¬ Certified`. Together they force
-`combined ≥ 1` on every coupled kept win, that is, `compare` asserts there is no coupled clean win.
+*An inference from reading, not checked in Lean:* `clean` derives `Certified` from `Coupled`,
+`Passed`, `OutsideOK` and `Services.combined c ss T d b < 1` for any one `b : Table`, while
+`compare` gives `OutsideOK` together with `¬ Certified` on coupled, untagged, clear rows with a
+kept win at `W`. Such a win also gives `Passed` at `W` for the chunk's network `select R k`: `valid`
+gives `(applyAt W).Valid`, `uncapped` (`…MeterActual.lean:44`) turns that and the win into `Passed`
+for `applyAt W`, and `Dispatch.uniform` (`…MeterDispatch.lean:42`) gives `applyAt W = select R k`
+for `W` in `chunk status R k`. `Dispatch.positive` (`…MeterActual.lean:58`) takes that equation as
+its hypothesis `h`, and `recordOf` and `keptRecord` supply it from `uniform`. Together: on coupled,
+untagged, clear rows with a kept win, `Services.combined c ss T d b ≥ 1` for every `b`; that is,
+`compare` asserts there is no coupled clean win on such rows.
 
 **Satisfiable, and not determined.** `Kept.Execution` is trivially inhabited (section 3). Whether
 the unkept `Execution` or `Dispatch.Inputs` is satisfiable non-vacuously was not determined: they
@@ -208,8 +235,11 @@ adversary inside the network.
 `check` unchanged; `engine` (`Uniform2754ImagesKeptMachine.lean:49`) and `programs`
 (`Uniform2754ImagesKeptProgram.lean:52`) make keygen `z.key sk` unchanged (:53); sign one hash
 query at `secretAt sk m`, then `z.prepare` (that is, `prep`), then `run` with 2^26 attempts and
-budget 26, one query per attempt (`sign`, :44-47; `run`, :32); and verify `unpack` (no query on
-failure), one hash query, then `z.check` (`verify`, :48-51). `candidateRun z : Programs Kept.size`
+budget 26 (`sign`, :44-47; `run`, :33-42): one query per attempt plus those of `z.localRun`, which
+an attempt reaches through `enter` (`Uniform2754ImagesKeptMachine.lean:41-48`) and `attempt`
+(`Uniform2754ImagesKeptCache.lean:42`) when `pick` succeeds and the place is not blocked; the
+budget goes down only on a retry, and a skip uses up an attempt but no budget. Verify is `unpack`
+(no query on failure), one hash query, then `z.check`, which may itself query (`verify`, :48-51). `candidateRun z : Programs Kept.size`
 (`Programs` at `Alias29ColumnContest.lean:46`; `Kept.size = ⟨2754⟩`,
 `Uniform2754ImagesKeptBytes.lean:10`), the type of `machinePrograms sub` (:49) when `sub.sizes` is
 `Kept.size`. Nothing on `main` states an equation or a domination between them.
@@ -234,6 +264,9 @@ Status of item 3 for the old point and the candidates: checklist 2.4.2 (`okRun`)
 
 By reading; nothing here is built. The template is `Ledger.security`
 (`Alias29ColumnSecurity.lean:58-84`): `security_of_ideal`, then `normalize`, then a split on `Q`.
+`InstallGame.wins Q` (`Uniform2754FinalGame21.lean:23`) is `r.1 = true ∧ r.2 ≤ Q`, literally the
+event `IdealSecure` bounds (`Alias29ColumnContest.lean:82`), so after `normalize` the top's
+conclusion is exactly the `IdealSecure` instance for `candidateRun z` and `opponent` at `Q`.
 
 **A family premise.** `Q`, `E` with `Fintype E` (`Uniform2754FinalMessages21.lean:27-28`), `z` and
 `opponent` (:49) are section variables the statement mentions, so after the section closes
@@ -259,7 +292,12 @@ that is `∀ h sk, 3 ≤ calls h (z.key sk)`, a new premise on the free field `z
 machine does not transfer: `hcalls` bounds the ideal's calls by the machine's, the wrong direction.
 A variant of `security_of_ideal` that splits on `Q` and uses the machine's floor with
 `machine_experiment` (Contest:120) below 3 would avoid it; it is not on `main` (about twenty lines
-by the auditor's estimate).
+by the auditor's estimate). A second route, by reading: the keygen simulation is lockstep (equal
+call counts; subsection below), so a wrapper that sets `z.key` to the keygen plan
+`Pk.kgPlan (publicTree sk)` could carry the machine floor `KeyFloor.three`
+(`Alias29ColumnKeygen.lean:10`: `3 ≤ calls h (machinePrograms candidate .keygen sk)`) to `z.key`
+through call equality, without that variant. Caveats: the equality of the two counters is not yet
+a lemma, and `KeyFloor.three` is about the old 2,755-byte candidate (subsection below).
 
 **`hout` and `hcalls`** (`security_of_ideal`, Contest:565-568), with `ideal := candidateRun z`:
 
@@ -271,9 +309,9 @@ by the auditor's estimate).
 `hout` is equality of outputs for every hash function, not only random ones, per program: keygen
 equal to `z.key`; sign equal to `sign` byte for byte, `pack (stamp t b)` and every `none` case
 (prepare fails, attempts or budget run out) included; verify equal to `unpack`, one query,
-`z.check`. `hcalls` for sign charges the `secretAt` query, the full `prep` on every call
-(`prep_cost`, `Uniform2754ImagesKeptCache.lean:46`: as many calls as `root`) and every per-attempt
-query; the image must make at least that many for every `h`. **Sizes:** `ideal` has type
+then `z.check`, which may itself query. `hcalls` for sign charges the `secretAt` query, the full
+`prep` on every call (`prep_cost`, `Uniform2754ImagesKeptCache.lean:46`: as many calls as `root`)
+and every per-attempt query, those of `z.localRun` included; the image must make at least that many for every `h`. **Sizes:** `ideal` has type
 `Programs sub.sizes`, so `sub.sizes` must reduce to `Kept.size = ⟨2754⟩` (section 6).
 
 With `fam`, `okRun`, the price facts, the key floor, `hout`, `hcalls` and the sizes, nothing else is
@@ -351,14 +389,15 @@ existing ladder (Guide, Resampled, Messages). What sections 3 and 4 say `receipt
 
 - Whether `exec` is satisfiable for any `z` with a `keep` that means a real win (if never, the
   theorem is vacuous for every `z`); likewise the unkept `Execution` and `Dispatch.Inputs`.
-- Whether `compare` with `clean` really rules out every coupled clean win (section 5, a reading).
+- Whether `compare` with `clean` really rules out every coupled clean win on untagged, clear rows
+  (section 5: the steps are named there, but their composition is a reading, not a Lean proof).
 - The internals of `underAverage` and `mean_gap_le`, so which inequality in that chain does the work
   against a large kept award.
 - Whether a theorem between the `Family` / `Assembled` layers and `FinalReceipts21` derives `Events`
   from a source other than `recordOf`; not every path up was traced.
 - That `transport` elaborates with `Expense.charge` (section 3) is confirmed by namespaces and
   import lines only, not by a build.
-- What `alarm` (behind `Dispatch.tag`) flags exactly; whether every row is a `combined b H`.
+- What `alarm` (behind `Dispatch.tag`) flags exactly.
 - Whether a submission's `sizes` reduces to `Kept.size` (the installed submission is not in public
   `src/`), and whether `hout` and `hcalls` can hold for any concrete `z` against the real image:
   sign in `candidateRun` re-runs `prep`, the whole top-tree build, on every call.
@@ -370,6 +409,7 @@ existing ladder (Guide, Resampled, Messages). What sections 3 and 4 say `receipt
 ## 11. Verification status of this page
 
 Read-only audits by an external reader, 23–24 December; nothing here was built for the audit. Every
-citation on this page was checked against `src/` on `main` at `390f024d4` on 24 December by grep
-(`src/` is unchanged from `94633bc63`, the commit the latest audit read). Where an audit message
+citation on this page was checked against `src/` on `main` at `667472ba4` on 24 December by grep
+(`src/` is unchanged from `94633bc63`, the commit the latest audit read). The section 5 citations
+and its no-producer claims were re-checked at `667472ba4` by grep over theorem conclusions. Where an audit message
 and the source disagreed, the page follows the source.
