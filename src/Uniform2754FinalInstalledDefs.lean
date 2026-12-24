@@ -1,4 +1,6 @@
 import Uniform2754FinalPacketTransfer21
+import RateBridge
+import ShrincsGolfCandidate.Bgs4.Ext2899.R97ProbBase
 set_option autoImplicit false
 
 /- The `Installation` structure and its mean bound, in a module that does not import the legacy chain. -/
