@@ -8,7 +8,10 @@ The import closure of the 55 roots has 12,195 modules (modules in this closure; 
 
 The D1 data tables kept out of the repository are described in [docs/Uniform2754D1DataTables.md](../docs/Uniform2754D1DataTables.md).
 
-`python3 tools/build.py --missing-tables` lists which derivation modules import which table (1,625 derivation modules import one directly, 8,631 reach one transitively).
+Run `python3 tools/build.py --missing-tables` to list table imports across all of `src/`.
+At `8d8dc10b`, 1,625 modules directly import an excluded table and 9,243 reach
+one through their import closure (including the direct importers). For the 55 roots
+alone, use `python3 tools/buildable.py --roots`.
 
 ## Regenerating the rim catalogue proofs
 
