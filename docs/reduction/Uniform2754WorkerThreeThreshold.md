@@ -20,11 +20,18 @@ Here is the size of the difference. Put
 
 Write L for the **unnormalized usable** installed win mass of
 [Projection §5](Uniform2754WorkerThreeProjection.md). The letters
-A and H here denote price and horizon constants, not an award or
-digest table. Let
+A and H here denote the price function and the horizon constant.
+For the meanings in other notes see the [index](README.md). Let
 
     D(n) = (n+63/32) u / β − a,
     U(n) = (1+2α) A(n) + C.
+
+For comparison [Projection §7](Uniform2754WorkerThreeProjection.md)
+uses `Refined.reducedTier = 1+3α` (`Alias29ExternalRefined.lean`
+92–98). That sufficient bound includes the unusable payment and
+adds the staged costs separately. Here U(n) is a necessary bound
+on usable mass for a particular comparison. Section 2 accounts
+for the strong contribution already included in the unit term.
 
 * Under `okRun`, **L ≤ D(n) suffices** for the reference experiment
   bound at this Q. The direct implication uses no price table,
@@ -95,7 +102,7 @@ by `MomentKeyMass.usableMass` 73–74 and
 `Alias29ExternalRefined.strongRatio` 68–70.
 
 Take `okRun : ∀ sk, LocalMatches z sk`. Apply
-`F/Eager21.experimentBound` 97–108 to `candidateRun z` with
+`F/Eager21.experimentBound` 97–101 to `candidateRun z` with
 the actual domain and seed. Both domain inclusions follow from
 the union in `F/Run21` 50–54. The installed factor on the right
 is exactly Eκ m by `F/Fixed21.refreshedMean` 60–69. Therefore
@@ -199,8 +206,8 @@ Here is why it is a maximum.
    The auxiliary configuration and source do not enter those
    two laws. `O/Wired` 45–53, `O/Fib` 39–46, 53–56,
    `O/PhysicalBook` 46,57 and `O/PhysicalKept` 47–60 identify
-   the original draws. Equivalently use `O/PhysicalSample`
-   43–51 on the nonnegative payoff, with the independent fair
+   the original draws. Equivalently use `O/PhysicalSample.exact_billed`
+   45–50 on the nonnegative payoff, with the independent fair
    tape inside the integrand. This last application comes
    **after** forming the nonnegative net of Paid (1), so no
    assertion of nonnegative signed side is required.
@@ -364,6 +371,12 @@ does not supply a positive installed comparison at larger Q.
 
     c = Alt131.c = (2^59+131)/(131·2^179),
     B(n) = n f + 1−(1−(c−f))^n.
+
+At x=c with no prior hit, B(n) is R(n,false) in
+[Trace (11)](Uniform2754WorkerThreeTrace.md) and B(n,0) in
+[Salt (2)](Uniform2754WorkerThreeSalt.md). These are the two
+branches of `D/LiveReserve` 38–46, specialized to the branch
+without a hit.
 
 By `Alias29External.lean` 43–50 each price x lies between c
 and one. The stopped cost is nondecreasing there, by monotonicity
@@ -539,7 +552,7 @@ most one. A component supplies the following data.
    d. The latter three have their reference product law. In
    particular no restriction on T according to future answers
    or eventual survival is allowed at this step. By
-   `O/MeterStamp.seen_same` 36–41 the mask of a fixed v is
+   `O/MeterStamp.seen_same` 37–38 the mask of a fixed v is
    independent of r,h. If using the original dispatch chunks,
    `O/MeterDispatch.exact_mask` 48–53 supplies the equality.
 3. Compute ℓ and the single premium P on this draw, using the
@@ -561,7 +574,7 @@ most one. A component supplies the following data.
    first difference needs an argument about one actual history,
    with no quantifier over unrelated continuations.
 
-**Proof.** Fix j,r,h,d. Apply `O/ServicePrice.charge` 69–85
+**Proof.** Fix j,r,h,d. Apply `O/ServicePrice.charge` 69–71
 on S with `Network.baseTable`. It bounds the class mean of ℓ
 by the class mean of the sum of input prices. Add the class
 mean of P unchanged. By `O/ServiceSignal` 38–39 this gives
@@ -569,7 +582,7 @@ the mean bill. Average d to obtain `Network.due`. One must
 apply `charge` on the full S, even if the cover was argued
 only on wins. This step permits correlation of the bill and V.
 
-For each fixed T use `O/MeterStamp.tagged` 42–51 for the
+For each fixed T use `O/MeterStamp.tagged` 43–45 for the
 permitted lifetime. The hypotheses `capped` and `payable` of
 `O/MeterPayable` 38–47 give safety and the invoice at r,h.
 Apply `O/MeterQuote.reader_bound` 40–54 with m equal to due.

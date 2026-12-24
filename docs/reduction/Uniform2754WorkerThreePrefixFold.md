@@ -247,7 +247,7 @@ Write R(t,d) = P(t,d,false)/Q₀. Every slot has rate at most R at
 its date and distance, even in a mixed class. For t < j put
 
     gₜ = 1 + n·(R(t,2049) + 3R(t,1024)/2)
-           + 5n(n−1)·R(t+1,1024)·R(t+1,1023),                       (3a)
+           + 5n(n−1)·R(t+1,1024)·R(t+1,1023),                       (G)
 
 and put gⱼ = 1. Before rounding, the total weighted output from
 one unit of incoming mass is at most W·gₜ.
@@ -263,7 +263,7 @@ children, explaining the factor 5. The common thinning factors
 sum to 2^l · 2^(k−l) / 2^k = 1 before restrictions. The mode
 factors sum to 4/4 for p = 0 and at most 18/4 for p = 1.
 Both are at most W. On the last date there is only idle and
-the thinning sum is at most one. This proves (3a).
+the thinning sum is at most one. This proves (G).
 
 For one layer define the integer
 
@@ -289,7 +289,7 @@ inputs v ≥ v′ ≥ 0,
 
     ⌈αv⌉ − ⌈αv′⌉ ≤ α(v−v′) + 1.
 
-Apply (3a) to the differences and charge the extra ones to C(n).
+Apply (G) to the differences and charge the extra ones to C(n).
 Both layers use the same edges at a given incoming key, with
 absent entries interpreted as zero. Collection preserves the
 sum. Thus (4) holds, including for the last abstract layer
@@ -298,21 +298,32 @@ compatible outputs give (1).
 
 ## 6. Passing to moments
 
-Let π = (a,h,z). Its vector Vπ has coordinates
+Let π=(a,h,z) denote (recent, high, mid), written (a,b,c)
+in [Partial §1](Uniform2754WorkerThreePartial.md). Write c_π for
+`Full.census κ hn hj π`. By `censusNN` in
+[Census](../../src/Uniform2754ChainLateProofCensus.lean) 20–25,
+`census_le_prefix_general` in B 33–35 (j≥12), and M 14–16,
+
+    0 ≤ c_π ≤ prefixMass κ n j π = Load.unitCap κ · N[π] / 2^256.
+
+The equality defines the upper price. The physical census is
+the quantity on the left. F 194–206 requires h≤a and z≤a−h on
+every contribution to N. Thus h+z>a forces N[π]=c_π=0 even though
+the grid admits the index. The vector Vπ of a compatible profile
+has coordinates
 
     d! [X^d] (1+8X)^h (1+4X)^z (1+2X)^(a−h−z) (1+X)^(n−a) / 2048^d.
 
 This follows by multiplying one factor at a time in
-`Uniform2754ChainLateProofProfile` 16–22. Only profiles with
-h+z ≤ a have a positive compatible numerator. Other members of
-`grid n` have zero census by B and M. By
+`Uniform2754ChainLateProofProfile` 16–22. By
 `Uniform2754HighSourceTop.scaleLate` at j+1 and
 `Uniform2754ChainLateProofProfileBound` 20–21 the quote equals
 Vπ(d). The factor two in `Uniform2754ChainLateProofProfileMass.total`
 16–17 cancels the division by two in `Uniform2754HighEndpointCensusRow`
-27–29. Hence B and M give
+27–29. Therefore
 
-    Full.censusRow κ hn hj d ≤ Load.unitCap κ · Σ_π N[π] Vπ(d) / 2^256.
+    Full.censusRow κ hn hj d = Σ_π c_π Vπ(d)
+        ≤ Load.unitCap κ · Σ_π N[π] Vπ(d) / 2^256.
 
 All factors have nonnegative coefficients. For every compatible
 profile its n rates in decreasing order are bounded positionwise
@@ -351,7 +362,7 @@ and gₜ ≤ 97491/65536 < 3/2. Pascal entries are ≤ 2^77.
 The initial numerator before the power-of-two adjustment is
 at most u^n ≤ 2^462. The initial weighted sum is at most
 2^256 + n + 1 by the binomial theorem. If the weighted sum on
-entry at t is below 2^(257+t), then (3a) and the ceiling bound give
+entry at t is below 2^(257+t), then (G) and the ceiling bound give
 
     next sum < (3/2) · 2^(257+t) + 2^63 < 2^(258+t).
 

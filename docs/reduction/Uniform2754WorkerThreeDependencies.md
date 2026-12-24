@@ -13,13 +13,17 @@ Fix service, opponent and n = Q−2 in [1,2^127].
        ⇐ Trace (10) + (12), including the budget for the actual weights.
 
 L is the original-law mean of the refreshed win probability on
-usable keys, with zero elsewhere. Write β = 1+2^−80 and A = allowanceAt n.
+usable keys, with zero elsewhere. It is the same unnormalized mass
+called Lwin in [Salt §7](Uniform2754WorkerThreeSalt.md) and
+[Paid §6](Uniform2754WorkerThreePaid.md), with the same service,
+opponent, horizon and refresh law. Write β = 1+2^−80 and
+A = allowanceAt n.
 Then D(n) = (Q·2^−127−2^−132)/β − 2^−160.
 See [Threshold §1](Uniform2754WorkerThreeThreshold.md) and Trace §7.
 
 | Required input | Reference declarations and work still needed | Price inputs |
 |---|---|---|
-| Reference experiment | Supply `Uniform2754ImagesKeptCache.Service` and `…Lazy.LocalMatches` (106–112) for every key, context and reachable pick. Bound calls and match the exact optional retry stage. Relate the submitted programs to `…Program.verify` (48–51), signing and keygen. `F/Eager21.experimentBound` takes it and uses `F/AllCalls21.allCalls` through `excludedMean`. Specialize at `candidateRun`, `runDomain` and `seed128` as in `F/Run21.fundedRun21` (50–54, 99–100). `F/Fixed21.refreshedMean` (60–69) separately rewrites the placements. | None |
+| Reference experiment | Supply `Uniform2754ImagesKeptCache.Service` and `…Lazy.LocalMatches` (106–112) for every key, context and reachable pick. Bound calls and match the exact optional retry stage. Relate the submitted programs to `…Program.verify` (48–51), signing and keygen. `F/Eager21.experimentBound` (97–101) takes it and uses `F/AllCalls21.allCalls` through `excludedMean`. Specialize at `candidateRun`, `runDomain` and `seed128` as in `F/Run21.fundedRun21` (50–54, 99–100). `F/Fixed21.refreshedMean` (60–69) separately rewrites the placements. | None |
 | Original failure law | With `fixedFailures` and `fixedForest` in `F/Fixed21` (79–81), apply `A/KeyLaws.laws` (40–43) to the original law, `lower k = pure k`, and identical failures. Use the resulting seven bounds in `Laws` for `MomentKeyMass.usableMass` and, for tier transfer, `Alias29ExternalRefined.strongRatio`. | None |
 | Sampled law and tiers | Construct Trace (5)–(7) with the full mask, counting law inside each class, independent starts, digest and tape. `O/MeterDispatch.exact_mask` (48–53) identifies the sets using the predicate equality `O/MeterStamp.seen_same`. Prove Trace (4) or bound the new weak mass. | None |
 | Installed cover, Trace (12) | Prove L ≤ 𝔼 X + b₀ and 𝔼 X ≤ 𝔼(ℓ+H₊+I) + b₁ by actual replay, including verifier reads, first differences, agreeing wins, Late, retry and any residual. For `loss` and `premium` the reference comparison is `O/ServiceSignal.inclusive` (47–49) under `SignalEvents` and `Coupled` (`O/ServiceCopied`, 35). Use one union. | None |

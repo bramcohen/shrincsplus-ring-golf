@@ -258,7 +258,9 @@ positions and the bit s for `past ∨ seenMain` is
 
     B(l,s) = l f + 1−r^l + s r^l.
 
-It satisfies
+This is R(N,D) in [Trace (11)](Uniform2754WorkerThreeTrace.md)
+with N=l and [D]=s. At x=c, l=n and s=0 it is B(n) in
+[Threshold §6](Uniform2754WorkerThreeThreshold.md). It satisfies
 
     B(l+1,s) − B(l,s) = f + (1−s) r^l (x−f) ≥ f.                 (2)
 
@@ -416,7 +418,7 @@ Then
 
 For the first equality, `O/PhysicalKept.expected_charge` (58–60)
 expresses the conditional audit amount as the bill on `winsAt`.
-Apply `O/PhysicalSample.exact_billed` (45–51) with
+Apply `O/PhysicalSample.exact_billed` (45–50) with
 `O/Wired.supply_eq` (49). Its nonnegativity premise holds because
 `O/PhysicalRetained.keptReward` (49) is the indicator of win and
 keep. For the maximal keep of Projection §4 this indicator is G
@@ -437,6 +439,10 @@ where Lwin is L of Projection §5, the usable installed win mass.
 For example (5) follows if the salt-assigned part satisfies (4)
 and all remaining usable wins have mass at most `A+17 n/2^256`.
 Those remaining wins and (4) for a concrete dispatch are open.
+In (5) and (7), the term `17n/2^256` uses the staged part of
+`C = 17n/2^256 + 4n/2^272` in [Paid (8)](Uniform2754WorkerThreePaid.md).
+The side inequality below spends at most `n/2^272` from the
+remaining part. Both charges belong to one allowance.
 
 Proof of sufficiency. Replace the usable value of `globalPay` by
 

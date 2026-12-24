@@ -70,7 +70,10 @@ key's installed reward.
 
 For the reference experiment write L for the *unnormalized*
 usable mean of the refreshed win probability with `saltPositions`
-under κ. To derive the following inequality, specialize
+under κ. Thus L is Lwin in [Salt §7](Uniform2754WorkerThreeSalt.md)
+and [Paid §6](Uniform2754WorkerThreePaid.md) at the same service,
+opponent, horizon and refresh law. The integrand vanishes on
+unusable keys. To derive the following inequality, specialize
 `F/Eager21.experimentBound` 97–101 to the reference domain and
 seed as in `F/Run21`. It bounds the experiment by the fixed
 exclusion plus β times the mean ideal packet win probability.
@@ -177,8 +180,8 @@ in `A/KeyLaws` 40–43 with keys κ, lower k = pure k and both
 failure maps g. Binding pure preserves the law and a supported
 output of pure k is k. `fixedForest` proves the remaining input.
 This is the specialization in `F/Fixed21` 103–110 and
-`F/Run21` 96–97. `Alias29ExternalRefined.lean` 68–90
-(`Refined.strongRatio`) bounds the mass of **all** non-strong
+`F/Run21` 96–97. `Alias29ExternalRefined.lean` 68–70
+(`Refined.strongRatio`, proof through 90) bounds the mass of **all** non-strong
 keys. `MomentKeyMass.lean` 73–74 (`usableMass`) bounds the
 mass of unusable keys. Consequently
 
@@ -280,7 +283,7 @@ Use the nonempty set
 
 This is `Uniform2754TransportEnvironment.lean` 9–13,
 `O/ServiceActual` 65 and `O/ServiceNormalized` 37,65.
-`O/MeterStamp.seen_same` 37–41 makes (5) independent of
+`O/MeterStamp.seen_same` 37–38 makes (5) independent of
 r,H. When v comes from `x.select R K` for the reference
 dispatch, `O/MeterDispatch.exact_mask` 48–53 identifies the
 same set with `chunk x.status R K`. In particular failure
@@ -395,7 +398,7 @@ For the data of §3 use the following objects on the draw (6).
 
 * ℓ is `O/ServicePrice.loss` and pᵢ is `O/ServicePrice.price`
   at z,t,d with *one* fixed blank table `Network.baseTable`
-  (`O/MeterPayable` 36). See `O/ServicePrice` 34–35 and 69–85.
+  (`O/MeterPayable` 36). See `O/ServicePrice` 34–35 and 69–71.
 * P is the single old premium of `O/ServiceSignal` 38–39 with
   tag `v.tag Q G r H`. It is the indicator of tag or any old
   mark. Let I be P joined by **union** to extra ordinary and
@@ -468,7 +471,7 @@ Here the displayed middle sum integrates d on its own full
 tape law. That term need not draw r or H.
 
 **First inequality.** At fixed j,r,H,d, apply
-`O/ServicePrice.charge` 69–85 to **all** T in (5) with
+`O/ServicePrice.charge` 69–71 to **all** T in (5) with
 the specified blank. It gives Σ_T ℓ / |Sⱼ| ≤ Σ_T Σᵢ pᵢ / |Sⱼ|.
 The first equality of (7) now gives 𝔼 ℓ ≤ 𝔼 Σᵢ pᵢ. Add (8)
 and carry I unchanged. The local price can be incurred even
@@ -520,7 +523,7 @@ decisions agree by induction. §4 item 2 therefore gives
 
     Σᵢ aᵢ + I ≤ Reader.readout G reward_d terminalCore.
 
-To include the original P, `O/MeterStamp.tagged` 43–51 carries
+To include the original P, `O/MeterStamp.tagged` 43–45 carries
 its tag from length 2^40 to the permitted length, and
 `O/MeterEvaluation.tick_mark` 55–58 carries the old marks
 to the recovered observations. The new tests must include
@@ -545,7 +548,7 @@ its player, of
     Σᵢ aᵢ + [B or seenMain at the end]
 
 by `Stopped.cost x n`. Here x is constant for the lists.
-`Alias29External.lean` 43–49 gives f ≤ c ≤ x ≤ 1 and
+`Alias29External.lean` 43–50 gives f ≤ c ≤ x ≤ 1 and
 the digest rate inequality. No assumption of independence
 of the terminal flag and the tape is made.
 
@@ -572,8 +575,10 @@ future fee plus the terminal indicator is at most
 
     R(N,D) = N f + 1 − rₓ^N + rₓ^N [D].                         (11)
 
-This is the reserve of `D/LiveReserve` 38–48 with a changed
-**index**. The induction is on t, since saving a position
+This is `D/LiveReserve` 38–46 with a changed **index**. It is
+B(l,s) in [Salt (2)](Uniform2754WorkerThreeSalt.md) at l=N, s=[D]
+and the same price x. At x=c, N=n and D false it is B(n) in
+[Threshold §6](Uniform2754WorkerThreeThreshold.md). The induction is on t, since saving a position
 does not decrease N. At t = 0, a completed tree, or an
 exhausted sign lifetime with a sign next, `run` returns the
 current state and the remaining prefix is empty. The indicator
