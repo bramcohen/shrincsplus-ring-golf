@@ -35,7 +35,7 @@ theorem markedRowCheck_zero (F : FittedLoad) (t : Fin 28) (hits : Fin 3 → ℕ 
     (i : Fin 3) (a : ℕ) (ok : F.markedRootCheck t hits i a = true) :
     F.markedRowCheck t hits T W 0 i a = true := by
   unfold markedRowCheck markedCharge
-  simp only [if_pos rfl, ↓reduceIte]
+  simp only [if_pos rfl]
   rw [ticketRoot_eq_sparseQ]
   exact ok
 
