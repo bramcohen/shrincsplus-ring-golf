@@ -74,9 +74,14 @@ interval recurrence, compiles `Uniform2754LateWeightedSearch.cpp` in a
 temporary directory, and prints both file hashes.
 
 The reference run used arm64 macOS, Python 3.15.2, NumPy 2.5.4 and Homebrew
-Clang 23.1.5 with `-std=c++17 -O3`. The search also requires `timeout` on
-PATH. Compiler and math library differences can change the floating-point
-proposals. The exact repricing stage can be run separately with
+Clang 23.1.5 with `-std=c++17 -O3`. The generator now explicitly passes
+`-ffp-contract=on` and, on x86-64 only, `-mfma`. Use an x86-64 CPU with
+fused multiply-add support or an arm64 host. The search also requires
+`timeout` on PATH. Disabling contraction can change the packed plan cells
+and hence the exact prices. The diagnostic floats can also vary without
+changing the receipts. Check the [25 output hashes](#weighted-projection-receipts)
+rather than relying on the plan file hash alone.
+The exact repricing stage can be run separately with
 `--prices-only` on a directory containing `LatePlans.txt`. It uses Python's
 standard library and ignores the floating-point diagnostics. Lean checks
 both the plan inequalities and the prices independently.
