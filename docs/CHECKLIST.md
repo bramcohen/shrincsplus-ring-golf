@@ -12,7 +12,7 @@ checking time and memory. `docs/SKELETON.md` derives that certificate from the i
 proved, through the theorem `certificate_of_leaves` in `src/Uniform2754Skeleton.lean` (on branch bramcohen/skeleton, not on main; not yet publicly readable). Most of
 the proof work stated so far is in the `security` field: six price inequalities for the few-time signature,
 booked in μG on the price sheet, and one reduction, stated as a single theorem in
-`docs/SECURITY_LEAF.md`. The other seven fields are not concluded on public main for any candidate. No images exist yet for the 2,753 fallback or the 2,752 candidate, and the verify image, which carries three of those fields, has no whole-run theorem (section 3).
+`docs/SECURITY_LEAF.md`. None of the eight fields, `security` included, is concluded on public main for any candidate. No images exist yet for the 2,753 fallback or the 2,752 candidate, and the verify image, which carries three of those fields, has no whole-run theorem (section 3).
 
 **Current focus:** a 2,752-byte candidate, with the 2,753-byte line as the fallback. The
 details of the 2,752 candidate are kept in the private repository for now.
