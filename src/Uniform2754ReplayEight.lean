@@ -18,7 +18,7 @@ theorem eightOK (sz : SizeBundle 14) (v : rowOK 13)
   · exact ok i h
 
 theorem eightPrice :
-    Uniform2754.scale * (tableCost (replayPrice eight false) * 10^6) ≤ 1314555862/10^5 ∧
+    Uniform2754.scale * (tableCost (replayPrice eight false) * 10^6) ≤ 1302847411/10^5 ∧
     Uniform2754.scale * (tableCost (replayPrice eight true) * 10^6) ≤ 3107874138/10^5 := by
   decide +kernel
 
