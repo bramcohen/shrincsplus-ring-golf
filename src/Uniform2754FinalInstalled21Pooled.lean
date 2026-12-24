@@ -42,18 +42,6 @@ open scoped BigOperators
 open _root_.Alias29.U2754.Images (Packet RawTable layouts unpackCoefficients fieldCount installedTransfer install request)
 set_option synthInstance.maxSize 35000
 
-structure Installation where
-  seed : BitVec 128
-  domain : Finset Query
-  cover : ∀ i, request seed i ∈ domain
-  reward : (↥domain → BitVec 256) → ℝ
-  run : RawTable → ℚ
-  pay : (Packet → List ℕ) → ℚ
-  nn : ∀ u ∈ layouts, 0 ≤ pay u
-  perRaw : ∀ r, (𝔼 z, reward (install seed domain cover r z)) ≤ (run r:ℝ)
-  cost : ∀ u ∈ layouts, (∑ r : RawTable with unpackCoefficients r = u, run r) ≤
-      ((univ.filter fun r : RawTable => unpackCoefficients r = u).card : ℚ) * pay u
-
 /-! UNTESTED. Pooled twin: the small pool of the Panel replaces cap2 and the 5,765 pool. -/
 set_option autoImplicit false
 theorem fundedInstalled21Pooled {D : Finset Query} (lower : K → ProbComp (Seed D)) (g : Seed D → Failures)
