@@ -15,7 +15,7 @@ open Short2755.Primary.RootGame.Alias29.External.Experiment
 open Short2755.Primary.RootGame.Alias29.External.Projection
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
-open Counter92 (Salt)
+open Short2755.Primary.RootGame.Counter92 (Salt)
 open Final Alias29.Contest
 open ShrincsGolfCandidate.Match ShrincsGolfCandidate.Match.Shp
 open _root_.Alias29.Digest (Answer)
@@ -40,7 +40,7 @@ theorem hl_actual (sk : SecretKey) (t : D → Ans) (j : Sites) :
 /-- UNTESTED. No root pick of the actual search is salt-tagged. -/
 theorem hr_actual (sk : SecretKey) (t : D → Ans) (j : Unit) :
     qLow ((((search (factory sites roots cb)).order.root sk).pick t j).val) ≠ 2 :=
-  root_pick_plain _ roots _ t j
+  root_pick_plain _ roots (stable_pair ((factory sites roots cb).fresh sk)) t j
 
 variable (ok : Salted.Contains D)
 
@@ -64,6 +64,7 @@ theorem stream_refreshed_actual (dec : BitVec 256 → Option Answer) (x : Snapsh
 
 #print axioms hl_actual
 #print axioms hr_actual
+#print axioms liveHash_refreshed_salt_actual
 #print axioms stream_refreshed_actual
 end
 end Alias29.Shortage.Replay

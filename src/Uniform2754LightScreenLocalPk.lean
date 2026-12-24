@@ -13,6 +13,13 @@ open _root_.Alias29.Images _root_.Alias29.Contest _root_.Alias29.TableRun
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
 open Counter92 (Salt)
 open _root_.Alias29.Digest (Answer)
+-- `Ans`, `siteBook` (`Alias29.Shortage`), `book`, `table`, `search` (`Alias29.Shortage.Final`) and
+-- `publicTree` (`Alias29.Images.Tree`) are not visible from this namespace; without these opens they
+-- were auto-bound implicits and the statements did not elaborate. `autoImplicit false` keeps it so.
+open _root_.Alias29.Shortage (Ans siteBook)
+open _root_.Alias29.Shortage.Final (book table search)
+open _root_.Alias29.Images.Tree (publicTree)
+set_option autoImplicit false
 open scoped ENNReal Classical
 noncomputable section
 set_option maxHeartbeats 600000

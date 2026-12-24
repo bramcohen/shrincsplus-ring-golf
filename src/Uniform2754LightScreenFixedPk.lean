@@ -16,6 +16,9 @@ open ShrincsGolfCandidate.Bgs4.Ext2899.R97
 open Final Alias29.Contest
 open ShrincsGolfCandidate.Match ShrincsGolfCandidate.Match.Shp
 open _root_.Alias29.Digest (Answer)
+-- `publicTree` and `keygenPhysical` live in `Alias29.Images.Tree`; without this open `publicTree`
+-- was an auto-bound implicit and the statements did not elaborate.
+open _root_.Alias29.Images.Tree (publicTree keygenPhysical)
 open scoped Classical ENNReal
 noncomputable section
 set_option maxHeartbeats 600000

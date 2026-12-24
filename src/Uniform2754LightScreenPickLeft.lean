@@ -32,8 +32,8 @@ theorem ne_secret_of_qLow {q : Query} (hq : qLow q ≠ 2) (sk : SecretKey) : ∀
 /-- UNTESTED. The leaves of the layer are the same at the filled table. -/
 theorem leaves_fill (ok : Salted.Contains D) (sk : SecretKey) (t : D → Ans) (r : Starts) :
     (layer D sk).leaves (Salted.fill ok sk t r) = (layer D sk).leaves t := by
-  change (htCtx 3 0 (Tree.topLeaves sk (table (Salted.fill ok sk t r)))).lv =
-    (htCtx 3 0 (Tree.topLeaves sk (table t))).lv
+  change (FieldTree.Sr.htCtx 3 0 (Tree.topLeaves sk (table (Salted.fill ok sk t r)))).lv =
+    (FieldTree.Sr.htCtx 3 0 (Tree.topLeaves sk (table t))).lv
   rw [Tree.topLeavesSalt sk (fun q hq => Salted.table_fill_off ok sk t r q (ne_secret_of_qLow hq sk))]
 
 /-- UNTESTED. The physical placement picks the same addresses at the filled table. -/
@@ -53,7 +53,7 @@ theorem observe_fill (sites : siteBook ⊆ D) (ok : Salted.Contains D) (sk : Sec
   intro m e
   have h2 := physical_pick_plain sites (layer D sk) t j
   rw [e] at h2
-  exact h2 (Salted.secretTag sk m)
+  exact h2 (secretTag sk m)
 
 /-- UNTESTED. The left picks of the actual search are the same at the filled table. -/
 theorem left_pick_fill (sites : siteBook ⊆ D) (roots : book ⊆ D) (cb : Callback) (ok : Salted.Contains D)
@@ -75,6 +75,8 @@ theorem keygen_liveHash_refreshed_left (sites : siteBook ⊆ D) (roots : book �
   keygen_liveHash_refreshed sites roots cb ok x r fib T v y sk (left_pick_fill sites roots cb ok x.1.1 x.1.2 r) hpr
 
 #print axioms leaves_fill
+#print axioms physical_fill_pick
+#print axioms observe_fill
 #print axioms left_pick_fill
 #print axioms keygen_liveHash_refreshed_left
 end

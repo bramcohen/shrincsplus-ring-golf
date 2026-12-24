@@ -20,8 +20,7 @@ theorem eval_machinePrograms_keygen (o : Hash) (sk : SecretKey) :
     evalWithAnswerFn o (machinePrograms candidate .keygen sk) =
       (evalWithAnswerFn o (candidate.run .keygen sk)).output := by
   unfold machinePrograms
-  rw [map_eq_pure_bind, evalWithAnswerFn_bind]
-  rfl
+  rw [evalWithAnswerFn_map]
 
 /-- UNTESTED. The ideal plan of the key generation is unframed. -/
 theorem kgPlan_publicTree_unframed (G : Hash) (sk : SecretKey) :
@@ -43,6 +42,8 @@ theorem kg_mergeH_actual (G : Hash) (fib : FibTab) (T : DigTab) (sk : SecretKey)
     evalWithAnswerFn (mergeH G fib T) (machinePrograms candidate .keygen sk) = some pk :=
   (keygen_mergeH_actual G fib T sk).trans kg
 
+#print axioms eval_machinePrograms_keygen
+#print axioms kgPlan_publicTree_unframed
 #print axioms keygen_mergeH_actual
 #print axioms kg_mergeH_actual
 end

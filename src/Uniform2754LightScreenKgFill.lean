@@ -29,7 +29,7 @@ theorem plain_ne_secret {q : Query} (hq : Plain q) (sk : SecretKey) (m : Message
   have h3 := hq.2
   unfold Salted.saltFrame at h3
   rw [if_pos h2] at h3
-  exact Option.noConfusion h3
+  exact Option.some_ne_none _ h3
 
 /-- UNTESTED. The machine key generation has the same value under the live hash of the original and of the refreshed key. -/
 theorem keygen_liveHash_refreshed (sites : siteBook ⊆ D) (roots : book ⊆ D) (cb : Callback) (ok : Salted.Contains D)
@@ -43,8 +43,8 @@ theorem keygen_liveHash_refreshed (sites : siteBook ⊆ D) (roots : book ⊆ D) 
     evalWithAnswerFn (liveHash sites roots cb (Salted.refreshed ok x r) fib T v y) (machinePrograms candidate .keygen sk) =
       evalWithAnswerFn (liveHash sites roots cb x fib T v y) (machinePrograms candidate .keygen sk) := by
   rw [eval_machinePrograms_keygen, eval_machinePrograms_keygen,
-    (keygenPhysical sk (liveHash sites roots cb (Salted.refreshed ok x r) fib T v y)).1,
-    (keygenPhysical sk (liveHash sites roots cb x fib T v y)).1,
+    (Tree.keygenPhysical sk (liveHash sites roots cb (Salted.refreshed ok x r) fib T v y)).1,
+    (Tree.keygenPhysical sk (liveHash sites roots cb x fib T v y)).1,
     pathIn_eval (liveHash sites roots cb x fib T v y) (liveHash sites roots cb (Salted.refreshed ok x r) fib T v y)
       Plain (fun q hq => liveHash_off sites roots cb ok x r fib T v y q
         (fun m => plain_ne_secret hq x.1.1 m) hpl hpr hq.1) _ (kgPlan_publicTree_plain _ sk)]
@@ -63,6 +63,7 @@ theorem kg_liveHash_refreshed (sites : siteBook ⊆ D) (roots : book ⊆ D) (cb 
     evalWithAnswerFn (liveHash sites roots cb (Salted.refreshed ok x r) fib T v y) (machinePrograms candidate .keygen sk) = some pk :=
   (keygen_liveHash_refreshed sites roots cb ok x r fib T v y sk hpl hpr).trans kg
 
+#print axioms plain_ne_secret
 #print axioms keygen_liveHash_refreshed
 #print axioms kg_liveHash_refreshed
 end

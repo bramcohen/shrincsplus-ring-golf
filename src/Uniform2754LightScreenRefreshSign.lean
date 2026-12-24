@@ -12,6 +12,12 @@ open _root_.Alias29.Images _root_.Alias29.Contest _root_.Alias29.TableRun
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
 open Counter92 (Salt)
 open _root_.Alias29.Digest (Answer)
+-- `Ans`, `siteBook` (`Alias29.Shortage`), `book`, `table` and `search` (`Alias29.Shortage.Final`)
+-- are not visible from this namespace; without these opens they were auto-bound implicits and
+-- `liveHash sites …` hit the recursion limit. `autoImplicit false` keeps it so.
+open _root_.Alias29.Shortage (Ans siteBook)
+open _root_.Alias29.Shortage.Final (book table search)
+set_option autoImplicit false
 open scoped ENNReal Classical
 noncomputable section
 set_option maxHeartbeats 600000
@@ -31,6 +37,17 @@ theorem onPath_physical_direct {D : Finset Query} {S : Type} (sites : siteBook �
         (liveHash sites roots cb (Salted.refreshed ok x r) fib T v y) x.1.1 d r T (fun _ => True) p i s →
       Local.OnPath (physicalEnv (table ((search (factory sites roots cb)).patched x.1 v y)) fib tp sign)
         (liveHash sites roots cb (Salted.refreshed ok x r) fib T v y) x.1.1 d r T p i s := by
+  -- `physicalEnv` is exposed as a constructor (`e`) and its `frame` field is abstracted to `fr`.
+  -- Otherwise checking `(physicalEnv …).frame j` against `frame j` unfolds `frame` first
+  -- (elaborator: maximum recursion depth; kernel, with `frame` irreducible: excessive memory).
+  have e : physicalEnv (table ((search (factory sites roots cb)).patched x.1 v y)) fib tp sign =
+      ⟨tp, frame, fun s r m o => (fib ((r,m),o),s), fun s q => ((table ((search (factory sites roots cb)).patched x.1 v y)) q, s), sign, signatureSalt⟩ := rfl
+  rw [e]
+  suffices main : ∀ fr : Query → Option (Salt × Message), fr = frame →
+      ∀ (p : Session) (i : ℕ) (s : S), Inv s →
+        Local.Avoid ⟨tp, fr, fun s r m o => (fib ((r,m),o),s), fun s q => ((table ((search (factory sites roots cb)).patched x.1 v y)) q, s), sign, signatureSalt⟩ (liveHash sites roots cb (Salted.refreshed ok x r) fib T v y) x.1.1 d r T (fun _ => True) p i s →
+        Local.OnPath ⟨tp, fr, fun s r m o => (fib ((r,m),o),s), fun s q => ((table ((search (factory sites roots cb)).patched x.1 v y)) q, s), sign, signatureSalt⟩ (liveHash sites roots cb (Salted.refreshed ok x r) fib T v y) x.1.1 d r T p i s from main frame rfl p
+  intro fr hfr p
   induction p using OracleComp.inductionOn with
   | pure a =>
     intro i s _ _
@@ -44,14 +61,24 @@ theorem onPath_physical_direct {D : Finset Query} {S : Type} (sites : siteBook �
     · unfold Local.OnPath Local.Avoid at *
       rw [OracleComp.construct_query_bind] at *
       obtain ⟨c,a⟩ := hav
-      rcases hf : (physicalEnv (table ((search (factory sites roots cb)).patched x.1 v y)) fib tp sign).frame j with _ | ⟨key,m⟩
-      · simp only [hf] at a ⊢
-        exact ⟨(otherReply _ fib T j hf).symm.trans (mergeH_eq_live_refreshed sites roots cb ok x r fib T v y j c),
-          ih _ _ _ hS a⟩
-      · simp only [hf] at a ⊢
+      change fr j = none → ∀ m, j ≠ secretAt x.1.1 m at c
+      change (match fr j with
+        | some (x', m) => _
+        | none => _) at a
+      change (match fr j with
+        | some (x', m) => _
+        | none => _)
+      rcases hf : fr j with _ | ⟨key,m⟩
+      · rw [hf] at a
+        have hf' : frame j = none := hfr ▸ hf
+        have c' : frame j = none → ∀ m, j ≠ secretAt x.1.1 m := hfr ▸ c
+        exact ⟨(otherReply _ fib T j hf').symm.trans
+          (mergeH_eq_live_refreshed sites roots cb ok x r fib T v y j c'), ih _ _ _ hS a⟩
+      · rw [hf] at a
+        have hf' : frame j = some (key,m) := hfr ▸ hf
         refine ⟨?_, ih _ _ _ hS a⟩
         unfold liveHash
-        exact (rawReply _ fib T j hf).symm
+        exact (rawReply _ fib T j hf').symm
     · unfold Local.OnPath Local.Avoid at *
       rw [OracleComp.construct_query_bind] at *
       obtain ⟨_,a⟩ := hav
