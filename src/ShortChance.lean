@@ -1,6 +1,6 @@
 import RetryBudget
 
-/-! UNTESTED. The attempt-failure envelope for the 2^25 retry loop with the short-service
+/-! The attempt-failure envelope for the 2^25 retry loop with the short-service
 constants: `(1 - 1/121000)^n + (1/65536)^(26-j)`. At `n = 2^25`, `j = 0` it is at most `1/2^395`.
 The power is split as `2^25 = 1024 * 128 * 256`: Bernoulli gives `(1-1/121000)^1024 ≤ 15125/15253`,
 then `(15125/15253)^128 ≤ 175/512`, then `(175/512)^256 ≤ 1/2^396`, and `(1/65536)^26 = 1/2^416`.
