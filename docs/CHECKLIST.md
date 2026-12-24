@@ -69,7 +69,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 24 December: 48 of 290 leaf items checked; 93 more partly there.**
+**Count, 24 December: 48 of 296 leaf items checked; 98 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -134,10 +134,7 @@ point is on a private branch (details in the private repository).
 - **Not covered by the parametric modules being written:** the screened predicate and child repair,
   the pooled price pair and leaf theorem, the laws table, suppliers for `Comparison`, `loss` and
   `top`, the ledger and screened caps, the literals of 2.4.1, and the retry family at 2^25.
-- **Under re-audit:** the statement in 2.4.2 that `Comparison`, `loss` and `top` are supplied
-  nowhere on `main`. `underAverage` is called from `Uniform2754FinalDirect21`, `FinalKept21`,
-  `FinalInstalled21`, `FinalFlexible21`, `FinalAll` and `FinalExact`; which hypotheses each caller
-  discharges and which it passes up is being tabulated.
+- **Re-audited 24 December:** `Comparison`, `loss` and `top` ARE discharged on `main` at the old point, by the `…21` chain above `underAverage` (seven callers: `FinalAll`, `FinalExact`, `FinalDirect21`, `FinalKept21`, `FinalFlexible21`, `FinalInstalled21`, `FinalRun21`). What stays open is listed in 2.4.2: the receipts, the local-matches input, the execution data and the price inputs.
 
 ## Risk first: the items that could still fail
 
@@ -494,10 +491,16 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
 - [ ] 2.4.2 `security` for the candidate: assemble 2.1, 2.2, 2.3 through 2.4.1. Hypotheses of `underAverage`, by status (read off main, 23 December, not built):
   - [~] `Fits room` and `0 ≤ room + gain`: discharged on main at 2754 constants by `pooledMemo` (`src/Uniform2754ChainBinsBlend.lean:102`), which needs `Screened lo hi` with `lo ≤ 4980`, `hi ≤ 2731`; route `fundedAverage` (`src/Uniform2754FinalAll.lean:26`). Needs the caps restated at the target point.
   - [~] `Laws keys fail`: passed on main from `Alias29.Shortage.Keys.laws` (`src/Alias29ColumnKeyLaws.lean:40`), a literal seven-row table. Needs the table as a parameter or a restatement.
-  - [ ] `Comparison` (three fields `main`, `rare`, `other`; `rare` uses 2^40): supplied nowhere in the `Uniform2754Final*` chain. Nearest shape on main: `Alias29ColumnFinal.Charged` (`src/Alias29ColumnFinal.lean:27-33`, with `Charged.paid` at :36), near but not equal, and itself only ever a hypothesis, never constructed.
-  - [ ] `loss` (`expectedValue keys gap ≤ (Q−2)·perAction`): supplied nowhere in that chain. Every occurrence on main is a hypothesis named `small`; the constants bridge exists (`lossCap`, `src/Alias29ExternalTotal.lean:61`, and `perAction ≤ 223/10^9/2^127` inside `action_room`), so a proof at `lossCap` would give it, but nothing proves either.
-  - [ ] `top` (`actual ≤ 2^−132 + biasFactor·E[amount]`): supplied nowhere in that chain. Nothing on main concludes it; nearest are `Ledger.stoppedTop` (`src/Alias29ColumnFinal.lean:47`, takes the bridge as a hypothesis) and the `2^−132` term built only in `src/Alias29ColumnStage.lean:41`.
-  - [ ] `3 ≤ Q`, `Q − 2 ≤ 2^127`, `n k i ≤ 2^41`: plain hypotheses, supplied nowhere in that chain.
+  - [~] `Comparison`: discharged on main at the old point by `physicalNet` (`src/Uniform2754FinalPhysicalNet21.lean:49`, and `KeptNet.physicalNet`, `src/Uniform2754FinalKept21.lean:50`), `other` by `probEvent_le_one`. First used in `fundedOccurrence21` (`src/Uniform2754FinalDirect21.lean:37`, `src/Uniform2754FinalKept21.lean:96`). It takes the physical basis, so it depends on the scan point. (Corrected 24 December after a read-only audit of all seven callers of `underAverage`; the earlier text said supplied nowhere. Read from source, not rebuilt for axioms.)
+  - [~] `loss`: discharged on main at the old point by `mean_gap_le` (`src/Uniform2754FinalPhysicalNet21.lean:81`, `src/Uniform2754FinalKept21.lean:82`) from an environment hypothesis; from `fundedFlexible21` up the environment comes from `Fresh.Kept.measured` on `receipts`.
+  - [~] `top`: discharged on main at the old point in `fundedFlexible21` (`src/Uniform2754FinalFlexible21.lean:37`, via `transferPackets`), `fundedInstalled21` (`src/Uniform2754FinalInstalled21.lean:69`, via `installationMean`) and `fundedRun21` (`src/Uniform2754FinalRun21.lean:55`, via `experimentBound`, `src/Uniform2754FinalEager21.lean:97`).
+  - [~] `n k i ≤ 2^41`: discharged with `n = 0` from `fundedOccurrence21` up. `3 ≤ Q`, `Q − 2 ≤ 2^127` stay hypotheses to the top (the outer certificate handles the other ranges).
+  - [~] Highest public statement: `fundedMessages21` (`src/Uniform2754FinalMessages21.lean:71`), above `fundedResampled21` (`src/Uniform2754FinalFixed21.lean:83`, which closes `Laws` and the ideal game) and `fundedGuide21` (`src/Uniform2754FinalGuide21.lean:51`). It concludes the concrete winning probability of the install game is at most Q/2^127. Nothing on main calls it.
+  - [ ] `receipts : Fresh.Kept.Evidence` (`src/Uniform2754FinalReceipts21.lean:47`): only ever a hypothesis on main; no construction found.
+  - [ ] `okRun : LocalMatches`: consumed, never proved (same gap as 2.2.6).
+  - [ ] `exec : Fresh.Kept.Execution`, and the `dist` / `basis` / `dispatch` data: taken as inputs at the top; satisfiability not checked.
+  - [ ] price inputs at the top: `high` (only conditional suppliers found), `four`, `three`, `other` (no numeric supplier found), `cap1`, `cap2`, `pool`.
+  - [ ] The step from there to `Certificate`: the chain in the private repository ends in one structure of physical rows that nothing constructs (details in the private repository).
   - [ ] Make the statement parametric: the proof body (`mixed_horizon`, `src/Uniform2754FinalOuter.lean:49`) uses the thresholds only through `strong`/`usable` and `Laws`, so it ports once those and the literals above are arguments.
 
 ## 3. The other certificate fields (statements about the three program images)
