@@ -1,6 +1,6 @@
 # Upper service for E2 and E5
 
-This supplies the upper part of [the first-discrepancy comparison](Uniform2754ChainDiscrepancy.md), on paper. It uses [the five repeated-stage marks](Uniform2754ChainMarks.md) and [the physical scan](Uniform2754ChainExposure.md). The current program has four layers. The transition at the lower boundary is through the tagged offer, including a stop rule different from the three higher offers. All numbers below are charges per public action. No additional reserve or aggregate numerical credit is used.
+This supplies the upper part of [the first-discrepancy comparison](Uniform2754ChainDiscrepancy.md), on paper. It uses [the five repeated-stage marks](archive/Uniform2754ChainMarks.md) and [the physical scan](Uniform2754ChainExposure.md). The current program has four layers. The transition at the lower boundary is through the tagged offer, including a stop rule different from the three higher offers. All numbers below are charges per public action. No additional reserve or aggregate numerical credit is used.
 
 ## 1. What the release must and must not contain
 

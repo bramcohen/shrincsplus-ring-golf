@@ -1,5 +1,7 @@
 # Generating the tables in Lean: plan for the source-size gate
 
+**Target.** This note concerns the source-size gate, checklist item 4.1, which lists this plan under it ([CHECKLIST.md](CHECKLIST.md), section 4, "Submission gates (absolute; held behind the proof)"). Terms: [docs/GLOSSARY.md](GLOSSARY.md).
+
 This is the work plan for replacing generated table literals with Lean definitions, one task per family.
 
 **How it was made.** This is a measurement-only analysis: nothing was built, and no Lean was run.
@@ -7,12 +9,12 @@ This is the work plan for replacing generated table literals with Lean definitio
 - **Estimated** figures are my arithmetic on those records.
 - Every figure is marked one way or the other.
 
-**Companion files.** `gate_generators.csv` has one row per family. The helper scripts are `gg_pat.py`, `gg_rimlog.py`, `gg_merge.py` and `gg_csv.py`.
+**Companion files.** `gate_generators.csv` (not in the public tree) has one row per family. The helper scripts are `gg_pat.py`, `gg_rimlog.py`, `gg_merge.py` and `gg_csv.py` (none of the four is in the public tree).
 
 **Refs:**
-- the shared branch at 1287a0fc9;
-- the existing survey on the CH24 working branch (`Uniform2754GeneratorPortSurvey.md`);
-- B1 pilots on the B1 working branch (34636193e, bf1118402, a498760c5).
+- the shared branch at 1287a0fc9 (not in the public tree);
+- the existing survey on the CH24 working branch (`Uniform2754GeneratorPortSurvey.md`, not in the public tree);
+- B1 pilots on the B1 working branch (34636193e, bf1118402, a498760c5; not in the public tree).
 
 All paths below are in the source directory `src/` unless noted.
 
@@ -20,14 +22,14 @@ All paths below are in the source directory `src/` unless noted.
 
 | Term | Meaning |
 |---|---|
-| Gate | A contest submission limit (`RULES.md:240`): at most 1,000 entries including directories, 8 MiB per file, 32 MiB in total. A clean build plus kernel replay must fit 10 h on 2 CPUs and 24 GiB. |
-| Family | A group of generated modules made by one generator; names follow the gate inventory (`Uniform2754GateInventory.md`). |
+| Gate | A contest submission limit (`RULES.md:240`; the contest's rules file, not in the public tree): at most 1,000 entries including directories, 8 MiB per file, 32 MiB in total. A clean build plus kernel replay must fit 10 h on 2 CPUs and 24 GiB. |
+| Family | A group of generated modules made by one generator; names follow the gate inventory (`archive/Uniform2754GateInventory.md`). |
 | Literal | A large hex or decimal number pasted into a `.lean` file by a Python or C++ generator. |
 | Route K (kernel recompute) | Delete the literal and use the Lean function that computes it. The kernel evaluates the function wherever a proof needs the value. The kernel keeps no cache across declarations, so K is cheap only where the value is read once. |
 | Route E (`eval%`) | Write `def t := eval% f args` (Mathlib `Mathlib.Tactic.Eval`). The Lean interpreter runs `f` at build time and puts the resulting literal into the compiled `.olean` file, not into the source. The kernel then checks exactly what it checks today. |
-| Route W (kernel whnf at elaboration) | The same as E, but the kernel's own evaluator produces the literal. B1's `late28_ints%` elaborator (`Uniform2754BuildLate28PackedWhnf.lean`) does this. It is slower than E but needs no computable mirror of the function. |
-| I2 final | The import closure of the current conditional final theorem (FinalBands21 and FinalPacketEvidence21): 5,435 files, 131.95 MiB, 24.0 CPU h. |
-| Union | All 12 audit target groups together: 12,511 files, 543 MiB. |
+| Route W (kernel whnf at elaboration) | The same as E, but the kernel's own evaluator produces the literal. B1's `late28_ints%` elaborator (`Uniform2754BuildLate28PackedWhnf.lean`, not in the public tree) does this. It is slower than E but needs no computable mirror of the function. |
+| I2 final | The import closure of the current conditional final theorem (FinalBands21 and FinalPacketEvidence21, neither in this repository; the top theorem on `main` is `fundedMessages21`, [TOP_OF_CHAIN.md](TOP_OF_CHAIN.md)): 5,435 files, 131.95 MiB, 24.0 CPU h. |
+| Union | All 12 audit target groups together: 12,511 files, 543 MiB (files in the union of the audit targets; the 528 MiB of checklist 4.1 and the 12,195 modules of `tables/README.md`, the closure of the 55 roots, were measured at a different date/scope; not reconciled). |
 
 ## Summary
 
@@ -45,7 +47,7 @@ All paths below are in the source directory `src/` unless noted.
 
 ### S1. massDP in place of the mass CSV tables (owner: Dan) — WITHDRAWN as a port task
 
-> **Withdrawn, 18 Dec.** Dan's j = 0 pilot (7c609050) found that at j = 0 the census collapses to the
+> **Withdrawn, 18 Dec.** Dan's j = 0 pilot (7c609050, not in the public tree) found that at j = 0 the census collapses to the
 > block-fold entry state: 30 of 240 profiles are zero, so CensusMass at j = 0 is EntryBound alone.
 > The ruling is that CensusMass splits per date into entry-distribution statements, with no DP port.
 > The `pack_high_more` CSV tables therefore stay as data for now, and are counted under T8 (not
@@ -95,7 +97,7 @@ If the pilot exceeds that, keep the tables as kernel-checked bounds and take onl
 
 **Goal.** Swap the 35 PairedHigh table modules for ones whose literals are rebuilt by `eval%` from the existing Lean generator.
 
-**The modules, all already on main:**
+**The modules** (only `Uniform2754ChainCompactHigh` and `Uniform2754ChainCompactHighFast` are in `src/`; the others are excluded generated modules listed in `tables/EXCLUDED.csv`, not in `src/`, checklist 4.1):
 - Generators, kept as they are:
   - `Uniform2754ChainCompactHigh.lean` (imports `Uniform2754PairedHighMass`, `Mathlib.Tactic.Eval`);
   - `Uniform2754ChainCompactHighFast.lean` (the `buildFast` evaluator at line 42);
@@ -110,7 +112,7 @@ If the pilot exceeds that, keep the tables as kernel-checked bounds and take onl
 - In each Data module, `import Uniform2754PairedHighTailCap` becomes `import Uniform2754ChainCompactHighQ{q}`. TailCap stays available transitively through Q → Fast → ChainCompactHigh → PairedHighMass → TailCap, and none of these import a Data module, so there is no cycle.
 - `localWords`, `tailWords` and `wideWord` become lookups into `Compact.Generated.s{tag}`. `output` and `tails` are unchanged, so the downstream K and Bundle modules compile against the same names.
 
-**Cost (measured, `Uniform2754ChainCompactHigh.md` and `…Metrics.json`, Darwin):**
+**Cost (measured, `Uniform2754ChainCompactHigh.md` and `…Metrics.json`, neither in this repository, Darwin):**
 - Generation: Q30 35 s, Q34 42 s, Q44 65 s; about 150 CPU s in total, ≤ 0.95 GiB.
 - Audits: 5.4 s.
 - Wrapper replay: 21.7 s against the historical 18.1 s for the same unit.
@@ -297,7 +299,7 @@ These families total about 28 MiB in the union. Every reason below is an input t
 | Alias29End and Pin bundles (181 files, 3.73 MiB) | The source of the bank values was not traced. |
 | WorkerProfileFit (523 files, 0.88 MiB) | Built from a mass CSV. S1 is withdrawn, so only merging helps for now. |
 
-**Update from the recovery survey (`recovered/REPORT.md` on the CH24 working branch).** Two inputs once listed as untraced are now traced, so these families may move from "keep as data" to "Lean-generated from a traced input":
+**Update from the recovery survey (`recovered/REPORT.md` on the CH24 working branch; in this repository [generators/recovered/REPORT.md](../generators/recovered/REPORT.md)).** Two inputs once listed as untraced are now traced, so these families may move from "keep as data" to "Lean-generated from a traced input":
 - **Rate banks / Late decks (about 231 MB of banks).** They are generated by a 2.4 KB program already in the repo, `Uniform2754ChainPrefixProofAllDegrees.cpp`, from `ordinary.dat`. Dan is porting the kernel generator. If the trace of `ordinary.dat` succeeds, the deck inputs follow. Acceptance: one deck regenerated in Lean (kernel or `eval%`) equals the committed literal, with its CPU time recorded.
 - **`pack_high_more` inputs.** They exist on the primary host, together with their writers (`high_cap_inputs.py`, `compute.cpp`, `high_moment_gen.py`). With S1 withdrawn they stay as data for now, but they are no longer untraced. Recommitting the inputs and writers makes them reproducible.
 

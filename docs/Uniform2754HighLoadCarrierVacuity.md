@@ -1,6 +1,8 @@
 # Is the start-side close vacuous when s > B? (open question, not a verdict)
 
-## 1. Definitions (verbatim, trade2755/)
+**Target.** This note concerns the few-time-signature price lines, which the 2,753 line and the 2,752 candidate both keep; no checklist item names it, and the Documents table of [CHECKLIST.md](CHECKLIST.md) gives its owner as [CARRIED_ARGUMENTS.md](CARRIED_ARGUMENTS.md) (section "Other notes kept in `docs/`"). Terms: [docs/GLOSSARY.md](GLOSSARY.md).
+
+## 1. Definitions (verbatim, `src/`)
 
 `ready`, Uniform2754ChainRepairPhysicalFlow.lean:52-53
 ```lean
@@ -29,7 +31,7 @@ def goal (B : ℕ) (t : Tape) := through t (backward t B (siteAt 0))
 ```lean
 def siteAt (z : ℤ) : Site := ⟨(z%2049).toNat,by omega⟩
 ```
-Supporting definitions: `step`, Alias29Core.lean:1180 (`⟨(2*x.val+b.toNat)%2049, …⟩`); `bitAt`,
+Supporting definitions: `step`, Alias29Core.lean:1180 (not in the public tree) (`⟨(2*x.val+b.toNat)%2049, …⟩`); `bitAt`,
 `motion`, `through`, `backward`, Uniform2754ChainRepairRewind.lean:16-21,35-36 (`backward a t` is
 the inverse of `y ↦ motion a y t`); `right`, Rewind.lean:38-40: `(through a (backward a t x)).site t = x`.
 

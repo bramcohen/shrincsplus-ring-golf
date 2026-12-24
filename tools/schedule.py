@@ -20,11 +20,13 @@ always shows cp and topo.
 Default targets: every module of src/ whose import closure is complete, i.e. reaches
 no excluded table (tables/EXCLUDED.csv) and no missing local module. Positional
 arguments replace this with the closures of the named modules; excluded tables in such
-a closure are reported and left out.
+a closure are reported and left out. Other missing local imports are errors: the
+scheduler cannot determine the named targets' dependencies.
 
 Modules with no row in the table get a flagged default (--missing: the median or 90th
 percentile of the measured rows in the target set, column by column, or zero); they are
-listed in the report. Durations are wall_s by default (--time cpu uses cpu_s).
+listed in the report. If no selected module has a measurement, only --missing zero
+can simulate the unmeasured modules. Durations are wall_s by default (--time cpu uses cpu_s).
 Output: makespan for W workers, the lower bound max(critical path, total/W),
 single-worker total CPU and wall, the peak summed memory reached, modules whose own
 peak exceeds cap/W or the cap, and whether the makespan fits the budget (default 10 h).
@@ -205,6 +207,9 @@ def main(argv):
         for t in a.targets:
             if t not in deps: sys.exit('no module ' + t + ' in src/')
         nodes = closure(deps, a.targets)
+        unresolved = sorted({x for m in nodes for x in unknown.get(m, ())})
+        if unresolved:
+            ap.error('unknown local imports in selected closure: ' + ', '.join(unresolved))
         left_out = sorted({x for m in nodes for x in absent.get(m, ())})
     else:
         nodes, left_out = complete, []
@@ -214,6 +219,9 @@ def main(argv):
     table = read_table(a.table)
     measured = [m for m in order if m in table]
     missing = [m for m in order if m not in table]
+    if missing and not measured and a.missing != 'zero':
+        ap.error(f'cannot estimate {a.missing}: no measured modules in the selected closure; '
+                 'supply timings with --table or use --missing zero for a lower bound')
     stat = {'p90': lambda xs: percentile(xs, 0.9), 'median': lambda xs: percentile(xs, 0.5),
             'zero': lambda xs: 0.0}[a.missing]
     default = {c: stat([table[m][c] for m in measured]) for c in ('wall_s', 'cpu_s', 'peak_mib')}

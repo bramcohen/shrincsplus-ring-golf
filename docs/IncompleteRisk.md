@@ -1,7 +1,9 @@
 # Incomplete ownership risk assessment
 
+**Target.** This note concerns checklist item 2.1.5, the `incomplete` price line, which the 2,753 line and the 2,752 candidate both keep ([CHECKLIST.md](CHECKLIST.md), item 2.1.5). Terms: [docs/GLOSSARY.md](GLOSSARY.md).
+
 The step numbers follow the 16-step IncompleteRowsSound map of the
-[ownership argument](Uniform2754ChainRimPostLagGapOwnership.md).
+[ownership argument](archive/Uniform2754ChainRimPostLagGapOwnership.md).
 Rank 1 needs the earliest review. Confidence concerns the stated paper
 claim, conditional on the ticket law. Lean cost estimates the work to
 derive it from existing results. Medium means a focused set of lemmas,

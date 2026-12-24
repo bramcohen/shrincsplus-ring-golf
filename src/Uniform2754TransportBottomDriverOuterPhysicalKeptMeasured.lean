@@ -65,17 +65,20 @@ variable {I K : Type} [Fintype I] (μ : Law I)
     (s : Slots K (I × (Fin (Q-2) → _root_.Alias29.Shortage.Ans)) (Q-2))
     (amount : ℝ≥0∞) (h : usable f)
 def measured
-    (hs : ∀ e b r H, (a (e,b) r H).sk = seed e r)
-    (ho : ∀ e b r H, (a (e,b) r H).oracle = fun U => mergeH (data e r U) b H)
-    (hk : ∀ e b r H, (a (e,b) r H).keep = fun U => keep e r U (combined b H))
+    (hs : ∀ e, ∀ b ∈ support (SF (encoded (f:=f) p e)), ∀ r, ∀ H ∈ support (ST (encoded (f:=f) p e)),
+      (a (e,b) r H).sk = seed e r)
+    (ho : ∀ e, ∀ b ∈ support (SF (encoded (f:=f) p e)), ∀ r, ∀ H ∈ support (ST (encoded (f:=f) p e)),
+      (a (e,b) r H).oracle = fun U => mergeH (data e r U) b H)
+    (hk : ∀ e, ∀ b ∈ support (SF (encoded (f:=f) p e)), ∀ r, ∀ H ∈ support (ST (encoded (f:=f) p e)),
+      (a (e,b) r H).keep = fun U => keep e r U (combined b H))
     (proof : s.Receipts μ amount (rawAverage ξ (originalScenes (f:=f) p) (award v seed data keep))) :
     Environment ξ p f v (supply p f v a) amount (ENNReal.ofReal (JointServices.Expense.charge (Q-2):ℝ)) 0 h := by
   refine ready ξ p f v μ a s amount h _ ?_ ?_ proof
   · intro e r T u
     unfold award _root_.Uniform2754.Compiler.Tape.flag
     split <;> decide
-  intro e r T b _ H _
-  exact (actual p f v seed data keep a e r T b H (hs e b r H) (ho e b r H) (hk e b r H)).le
+  intro e r T b hb H hH
+  exact (actual p f v seed data keep a e r T b H (hs e b hb r H hH) (ho e b hb r H hH) (hk e b hb r H hH)).le
 #print axioms measured
 
 

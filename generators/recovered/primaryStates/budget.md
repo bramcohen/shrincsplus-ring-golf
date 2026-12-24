@@ -33,17 +33,17 @@ Outside 2850.495 gives central room 71.730317 and short-lag room -177.246683 raw
 
 **Conditional mathematical forecast.** Positive room means the model fits. The calculations are still being checked against the actual construction. None is an end-to-end Lean result.
 
-The [whole three-role calculation](../../../docs/Uniform2754ChainWholeThree.md) covers all 2,025 cells. It keeps 375 prior direct prices, replaces 1,500 ordinary prices and proves 150 cells empty on paper. The new branch pays 1,870.230648 μG including 62.978091 μG old reserves, 2 μG for extra pruning and upward rounding of the 1,500 prices. This saves 124.424155 μG. Physical transfer and arithmetic certification are still required.
+The [whole three-role calculation](../../../docs/archive/Uniform2754ChainWholeThree.md) covers all 2,025 cells. It keeps 375 prior direct prices, replaces 1,500 ordinary prices and proves 150 cells empty on paper. The new branch pays 1,870.230648 μG including 62.978091 μG old reserves, 2 μG for extra pruning and upward rounding of the 1,500 prices. This saves 124.424155 μG. Physical transfer and arithmetic certification are still required.
 
-The [high-load late replay](../../../docs/Uniform2754ChainRimPostLagHigh.md) uses 18.018 μG across 942 rows. Replacing the archived remainder costs +6.071 μG. The alternative 7.255 μG estimate is excluded pending its additional comparison.
+The [high-load late replay](../../../docs/archive/Uniform2754ChainRimPostLagHigh.md) uses 18.018 μG across 942 rows. Replacing the archived remainder costs +6.071 μG. The alternative 7.255 μG estimate is excluded pending its additional comparison.
 
-The [physical interior invoice](../../../docs/Uniform2754ChainMixedFixCoverage.md) uses actualSplit and outsideSigned directly. It removes the 14.910061 μG sensitivity for a superseded calculation. No ordered rebate is claimed.
+The [physical interior invoice](../../../docs/archive/Uniform2754ChainMixedFixCoverage.md) uses actualSplit and outsideSigned directly. It removes the 14.910061 μG sensitivity for a superseded calculation. No ordered rebate is claimed.
 
 The step 36 estimate adds 3.051477 μG after reserve and rounding. The fallback sweep adds another 2.452975 μG at threshold 100 across all 936 rows. Both remain estimates.
 
 **Warm update.** The verified prices for loads [3](../../../src/Uniform2754ChainWarmProofQ3.lean), [4](../../../src/Uniform2754ChainWarmProofFourPrice.lean), 5, [6](../../../src/Uniform2754ChainWarmProofSixPrice.lean), [7](../../../src/Uniform2754ChainWarmProofSevenPackedPrice.lean) total 5.024233002 μG. The cap-nine estimate supplies the other 21 loads, updated where the screened model is available. The combined cost rounds up to 956.138 μG. The change from the workbook plan of 920.097 μG is +36.041 μG.
 
-**Terminal update.** All 26 loads have grouped prices. The upward-rounded 117.578906 μG replaces 114.232326 μG once. It includes 116.772560 retained, 0.806031 [overflow](../../../docs/Uniform2754ChainCompactWindowLedgerDueTail.md) and 0.000314 pruning. The separate 0.123 μG remains counted once. This costs +3.346580 μG. The [prior mixed-price issues](../../../docs/Uniform2754ChainRimPostLagFiveAudit.md) are bypassed here.
+**Terminal update.** All 26 loads have grouped prices. The upward-rounded 117.578906 μG replaces 114.232326 μG once. It includes 116.772560 retained, 0.806031 [overflow](../../../docs/archive/Uniform2754ChainCompactWindowLedgerDueTail.md) and 0.000314 pruning. The separate 0.123 μG remains counted once. This costs +3.346580 μG. The [prior mixed-price issues](../../../docs/archive/Uniform2754ChainRimPostLagFiveAudit.md) are bypassed here.
 
 **Current stop scenario** uses 1,011.982 μG for higher loads and 4,641.715 μG for lower loads, leaving **+584.143 μG** of the 6,237.840 μG pool. The [combined ledger](../../../src/Uniform2754ChainDetailedLedger.lean) also requires the higher charge to fit 2,732.583 μG. Its separate margin is 1,720.601 μG. Both conditions fit numerically.
 
@@ -64,7 +64,7 @@ The step 36 estimate adds 3.051477 μG after reserve and rounding. The fallback 
 | | **Total** | **5,653.696677** |
 | | **Remaining** | **+584.143052** |
 
-The [direct late replay](../../../docs/Uniform2754ChainRimPostLagLate.md) replaces 910.307 μG once with 829.896 μG across all 936 rows. It retains 9.199 μG for layer zero. This adds +80.411 μG to each scenario below. Charging the full late continuation instead costs 1,009.976 μG and leaves +404.063 μG in the first scenario. All figures are conditional on the numerical and physical comparisons.
+The [direct late replay](../../../docs/archive/Uniform2754ChainRimPostLagLate.md) replaces 910.307 μG once with 829.896 μG across all 936 rows. It retains 9.199 μG for layer zero. This adds +80.411 μG to each scenario below. Charging the full late continuation instead costs 1,009.976 μG and leaves +404.063 μG in the first scenario. All figures are conditional on the numerical and physical comparisons.
 
 | Early scenario | Ordinary, μG | Complete, μG | Incomplete, μG | Room with late stop, μG | Room with full late cost, μG |
 |---|---:|---:|---:|---:|---:|
@@ -77,11 +77,11 @@ The [direct late replay](../../../docs/Uniform2754ChainRimPostLagLate.md) replac
 | Stop · Earlier ordered limit of eight | 1,870.231 | 543.204 | 482 | +417.488 | +237.408 |
 | Stop · Individual prefix ceilings | 1,870.231 | 376.549 | 354 | +712.143 | +532.063 |
 
-Each row is an alternative. Positive margins depend on the [carrier argument](../../../docs/Uniform2754ChainRepairPhysicalCarrier.md), the incomplete suffix, physical transfer and numerical certification. The alternative incomplete allowances cover different prefix estimates and do not bound all remaining risk.
+Each row is an alternative. Positive margins depend on the [carrier argument](../../../docs/archive/Uniform2754ChainRepairPhysicalCarrier.md), the incomplete suffix, physical transfer and numerical certification. The alternative incomplete allowances cover different prefix estimates and do not bound all remaining risk.
 
 #### Previous comparison using the older ordinary estimate
 
-All rows pay 2,154.278 μG for [ordinary cases](../../../docs/Uniform2754ChainCompactWindowLedgerSimpleB.md), including both reserves and no signed deductions. They replace the old provisional residual in full. The incomplete cases receive 423 μG, rounding up the older estimate times 1.5 and the endpoint correction. The [complete cases](../../../docs/Uniform2754ChainResidualSummary.md) include 0.040 μG for dropped terms. Lower costs and higher room are better.
+All rows pay 2,154.278 μG for [ordinary cases](../../../docs/archive/Uniform2754ChainCompactWindowLedgerSimpleB.md), including both reserves and no signed deductions. They replace the old provisional residual in full. The incomplete cases receive 423 μG, rounding up the older estimate times 1.5 and the endpoint correction. The [complete cases](../../../docs/archive/Uniform2754ChainResidualSummary.md) include 0.040 μG for dropped terms. Lower costs and higher room are better.
 
 | Carrier treatment | Available for residuals, μG | Complete cost, μG | Incomplete reserve, μG | Room left, μG |
 |---|---:|---:|---:|---:|
@@ -92,7 +92,7 @@ All rows pay 2,154.278 μG for [ordinary cases](../../../docs/Uniform2754ChainCo
 | Stop at first departure, early ordered through 8 | 1,108.790 | 543.204 | 423.000 | +142.586 |
 | Stop at first departure, early ordered through 10 | 1,108.790 | 376.549 | 423.000 | +309.241 |
 
-Each row is a separate scenario. The [carrier arguments](../../../docs/Uniform2754ChainRepairPhysicalCarrier.md) require that the later target directions remain free in the enlarged calculation. The incomplete reserve depends on transferring the archived suffix comparison. The ordinary mixed term still uses a forecast. No further savings on three-marker cases have been counted.
+Each row is a separate scenario. The [carrier arguments](../../../docs/archive/Uniform2754ChainRepairPhysicalCarrier.md) require that the later target directions remain free in the enlarged calculation. The incomplete reserve depends on transferring the archived suffix comparison. The ordinary mixed term still uses a forecast. No further savings on three-marker cases have been counted.
 
 #### Earlier comparison including a provisional residual
 
@@ -106,7 +106,7 @@ The late trial replaces only columns 27–36 and late extra in the high-load led
 | Primary deductions | 1,901.445 | +74.007 | +739.753 |
 | Including secondary deductions | 1,700.513 | +274.939 | +940.685 |
 
-The [ordinary calculation](../../../docs/Uniform2754ChainCompactWindowLedgerForecastA.md) includes 125.905 μG estimated mixed increase using four loads. Its sensitivity range is 100.490–148.237 μG. These projections replace the ordinary charge in the common suffix comparison below. They are independent of the additional marker costs still under review. The early calculation uses the largest-excess version. The provisional residual is 293.607 μG.
+The [ordinary calculation](../../../docs/archive/Uniform2754ChainCompactWindowLedgerForecastA.md) includes 125.905 μG estimated mixed increase using four loads. Its sensitivity range is 100.490–148.237 μG. These projections replace the ordinary charge in the common suffix comparison below. They are independent of the additional marker costs still under review. The early calculation uses the largest-excess version. The provisional residual is 293.607 μG.
 
 ### Previous comparisons
 
@@ -152,7 +152,7 @@ These are sensitivity tests. They assign no probability to a cost overrun. An un
 
 ### Joint stress test before revised credits
 
-The selected ordinary cost of 1,521.687 μG already deducts about 452.998 μG from the earlier gross cost. The stress test removes that entire line and the old 273.059 μG residual. It inserts the revised gross ordinary of 1,958.003 μG and revised residual of 413.695 μG once each. It also charges 5.175 μG for omitted early rows and [6.942 μG for the late cap](../../../docs/Uniform2754ChainLateReview.md).
+The selected ordinary cost of 1,521.687 μG already deducts about 452.998 μG from the earlier gross cost. The stress test removes that entire line and the old 273.059 μG residual. It inserts the revised gross ordinary of 1,958.003 μG and revised residual of 413.695 μG once each. It also charges 5.175 μG for omitted early rows and [6.942 μG for the late cap](../../../docs/archive/Uniform2754ChainLateReview.md).
 
 | Early calculation | Early cost, μG | Room with no revised credits, μG | With extra post allowance, μG |
 |---|---:|---:|---:|
@@ -176,13 +176,13 @@ A separate 25-load replay preserves the old prices outside the prior-only branch
 | Also active cases | 1,851.801 | +167.300 | -55.878 |
 | Also single cases | 1,734.678 | +284.423 | +61.245 |
 
-Positive room here is the amount available for **all** unresolved changes together, including the mixed surcharge. Each deduction is conditional on the [accounting hypotheses](../../../docs/Uniform2754ChainCompactWindowLedgerAccounting.md). No other inherited deduction is used. The two columns differ in early history assumptions, and neither is a proved margin.
+Positive room here is the amount available for **all** unresolved changes together, including the mixed surcharge. Each deduction is conditional on the [accounting hypotheses](../../../docs/archive/Uniform2754ChainCompactWindowLedgerAccounting.md). No other inherited deduction is used. The two columns differ in early history assumptions, and neither is a proved margin.
 
 ### Simpler route under review
 
-This comparison replaces three entire charges in the compact forecast. The [simpler early calculation](../../../docs/Uniform2754ChainRepairPhysicalPrefix.md) costs 850.126 μG with ordered terms through size eight and load 53. It grants the remaining partial word, pads the population and pays the full direction cost. It needs no inner-quarter or reflection argument. This test also reserves 3.897556 μG for [overflow and omitted prefix mass](../../../docs/Uniform2754ChainRepairPhysicalPositive.md), 6.942 μG for the late cap and 14.910 μG of post sensitivity.
+This comparison replaces three entire charges in the compact forecast. The [simpler early calculation](../../../docs/archive/Uniform2754ChainRepairPhysicalPrefix.md) costs 850.126 μG with ordered terms through size eight and load 53. It grants the remaining partial word, pads the population and pays the full direction cost. It needs no inner-quarter or reflection argument. This test also reserves 3.897556 μG for [overflow and omitted prefix mass](../../../docs/archive/Uniform2754ChainRepairPhysicalPositive.md), 6.942 μG for the late cap and 14.910 μG of post sensitivity.
 
-The new residual includes the reverse waiver, preferred departures and [summed slot premiums](../../../docs/Uniform2754ChainInsertionReview.md). It costs 298.343 μG with the coupled target average or 731.182 μG with a maximum over target prefixes. Each includes mixed residuals once.
+The new residual includes the reverse waiver, preferred departures and [summed slot premiums](../../../docs/archive/Uniform2754ChainInsertionReview.md). It costs 298.343 μG with the coupled target average or 731.182 μG with a maximum over target prefixes. Each includes mixed residuals once.
 
 | Ordinary deductions allowed | Ordinary μG | Room using target average, μG | Room using target maximum, μG |
 |---|---:|---:|---:|
@@ -191,13 +191,13 @@ The new residual includes the reverse waiver, preferred departures and [summed s
 | Prior and active | 1,851.801 | +80.343 | -352.496 |
 | Prior, active and single | 1,734.678 | +197.466 | -235.374 |
 
-The last two columns are alternatives. The room shown must still absorb the mixed surcharge and any further repair exposures. The [earlier-pair analysis](../../../docs/Uniform2754ChainPrefixReview.md) covers positive witnesses before terminal conditioning. The [terminal calculation](../../../docs/Uniform2754ChainTerminalReview.md) prices endpoint increments given coefficient bounds. The missing step is a single physical argument connecting these estimates, including first use after the [right endpoint split](../../../docs/Uniform2754ChainRightReview.md). The split is included. The maximum is a stress test. The average uses the exterior uniform ticket law and needs pointwise bounds before averaging. Do not add these changes to the earlier sensitivity rows.
+The last two columns are alternatives. The room shown must still absorb the mixed surcharge and any further repair exposures. The [earlier-pair analysis](../../../docs/archive/Uniform2754ChainPrefixReview.md) covers positive witnesses before terminal conditioning. The [terminal calculation](../../../docs/archive/Uniform2754ChainTerminalReview.md) prices endpoint increments given coefficient bounds. The missing step is a single physical argument connecting these estimates, including first use after the [right endpoint split](../../../docs/archive/Uniform2754ChainRightReview.md). The split is included. The maximum is a stress test. The average uses the exterior uniform ticket law and needs pointwise bounds before averaging. Do not add these changes to the earlier sensitivity rows.
 
 ### Common suffix scenarios
 
-**Partial forecast.** These figures precede the [later repair costs](../../../docs/Uniform2754ChainPostEnvelope.md) and the outstanding mixed corrections. The fixed-position trial alone exceeds the entire margin at load 20. The grouped method is under review. No end-to-end surplus has been established.
+**Partial forecast.** These figures precede the [later repair costs](../../../docs/archive/Uniform2754ChainPostEnvelope.md) and the outstanding mixed corrections. The fixed-position trial alone exceeds the entire margin at load 20. The grouped method is under review. No end-to-end surplus has been established.
 
-Each row uses the same [summed-slot residual with the convexity bound](../../../docs/Uniform2754ChainRimPostLagContact.md) of 293.607 μG including the provisional mixed charge. The [common suffix with the existing terminal formula](../../../docs/Uniform2754ChainRepairPhysicalBulkTable.md) replaces the full early price including 3.924 μG for omissions and overflow. All other charges match the simpler route. Positive room must still pay for any increases in mixed or later repairs. The rightmost column includes only the three primary deductions.
+Each row uses the same [summed-slot residual with the convexity bound](../../../docs/archive/Uniform2754ChainRimPostLagContact.md) of 293.607 μG including the provisional mixed charge. The [common suffix with the existing terminal formula](../../../docs/Uniform2754ChainRepairPhysicalBulkTable.md) replaces the full early price including 3.924 μG for omissions and overflow. All other charges match the simpler route. Positive room must still pay for any increases in mixed or later repairs. The rightmost column includes only the three primary deductions.
 
 | Marked roles | Early cost incl. exceptions, μG | Room without deductions, μG | Room with deductions, μG |
 |---|---:|---:|---:|
@@ -210,9 +210,9 @@ Each row uses the same [summed-slot residual with the convexity bound](../../../
 
 The 85-choice baseline leaves 519.445054 μG before the load adjustments. The table below reconciles that baseline with the selected calculation.
 
-The [smaller calculation](../../../docs/Uniform2754ChainRepairFold.md) leaves **330.259266 μG** if used instead. It spends 189.185788 μG to reduce the estimated number of recurrence updates by about 20× versus the prior rounded grid. Lean checks the recurrence rule and sum of 129 inputs. Pricing the individual inputs and meeting the resource limits are open for both alternatives.
+The [smaller calculation](../../../docs/archive/Uniform2754ChainRepairFold.md) leaves **330.259266 μG** if used instead. It spends 189.185788 μG to reduce the estimated number of recurrence updates by about 20× versus the prior rounded grid. Lean checks the recurrence rule and sum of 129 inputs. Pricing the individual inputs and meeting the resource limits are open for both alternatives.
 
-The [ordered history trial](../../../docs/Uniform2754ChainRepairPhysicalAudit.md) would add **456.071177 μG** to the smaller plan by lowering the early complete charge. The partial, endpoint and pruning amounts stay fixed. Lean now checks the reverse selection rule and the rolling count changes. The trial still needs a bound on the total weight of the selected histories and their opening prices. It is excluded from the forecasts above.
+The [ordered history trial](../../../docs/archive/Uniform2754ChainRepairPhysicalAudit.md) would add **456.071177 μG** to the smaller plan by lowering the early complete charge. The partial, endpoint and pruning amounts stay fixed. Lean now checks the reverse selection rule and the rolling count changes. The trial still needs a bound on the total weight of the selected histories and their opening prices. It is excluded from the forecasts above.
 
 | Component | Cost in raw μG | Room remaining |
 |---|---:|---:|
@@ -281,7 +281,7 @@ Load 28 has the largest overrun at 69.706 μG above its reference. That loss is 
 | Single middle or later charge on 25 loads | +32.365 |
 | **Net change** | **+68.532** |
 
-Applying this subtotal alone would leave **398.791 μG** with the smaller plan or **587.977 μG** with the 85-choice plan. Both estimates remain conditional. The [calculation notes](../../../docs/Uniform2754ChainRimPostLag.md) explain the disjoint terms.
+Applying this subtotal alone would leave **398.791 μG** with the smaller plan or **587.977 μG** with the 85-choice plan. Both estimates remain conditional. The [calculation notes](../../../docs/archive/Uniform2754ChainRimPostLag.md) explain the disjoint terms.
 
 If the ordered history trial is justified as well, the smaller plan would have 854.862 μG remaining. This includes the 456.071 μG improvement exactly once. It excludes the optional late saving.
 

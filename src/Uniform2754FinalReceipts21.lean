@@ -50,9 +50,12 @@ structure Evidence {E : Type} [Fintype E] {Q : ℕ} (ξ : Law E) (p : E → Basi
   seed : E → Starts → SecretKey
   data : E → Starts → Table → Hash
   keep : E → Starts → Table → Rows → Prop
-  hs : ∀ e b r H, (a (e,b) r H).sk = seed e r
-  ho : ∀ e b r H, (a (e,b) r H).oracle = fun U => mergeH (data e r U) b H
-  hk : ∀ e b r H, (a (e,b) r H).keep = fun U => keep e r U (combined b H)
+  hs : ∀ e, ∀ b ∈ support (SF (encoded (f:=f) p e)), ∀ r, ∀ H ∈ support (ST (encoded (f:=f) p e)),
+    (a (e,b) r H).sk = seed e r
+  ho : ∀ e, ∀ b ∈ support (SF (encoded (f:=f) p e)), ∀ r, ∀ H ∈ support (ST (encoded (f:=f) p e)),
+    (a (e,b) r H).oracle = fun U => mergeH (data e r U) b H
+  hk : ∀ e, ∀ b ∈ support (SF (encoded (f:=f) p e)), ∀ r, ∀ H ∈ support (ST (encoded (f:=f) p e)),
+    (a (e,b) r H).keep = fun U => keep e r U (combined b H)
   I : Type
   J : Type
   [finite : Fintype I]
