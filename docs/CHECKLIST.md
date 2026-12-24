@@ -35,7 +35,7 @@ details of the 2,752 candidate are kept in the private repository for now.
 | [docs/SKELETON.md](SKELETON.md) | the design and the running record of findings, by part of the certificate |
 | [docs/SECURITY_LEAF.md](SECURITY_LEAF.md) | the reduction stated as one theorem, with its premise groups |
 | [docs/CARRIED_ARGUMENTS.md](CARRIED_ARGUMENTS.md) | index of written arguments from earlier rounds; it owns the thirteen reference notes kept in `docs/` (nine `Uniform2754Chain*` notes, `Uniform2754FinalAdaptive.md`, `Uniform2754SmallPinPeak.md`, `Uniform2754HighLoadCarrierVacuity.md` and `Uniform2754HighSourceOrderedChain.md`) |
-| [docs/CHAIN_PLAN.md](CHAIN_PLAN.md) | the μG price sheet for the few-time signature; not a status document |
+| [docs/CHAIN_PLAN.md](CHAIN_PLAN.md) | the μG price sheet for the few-time signature: forecast sheet for the 2,753 fallback line; historical where it differs from section 2.1; not a status document |
 | [README.md](../README.md) | what the repository holds, its layout, and how to build it |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | rules for pull requests and modules |
 | [tables/README.md](../tables/README.md) | the generated table modules kept out of git (`tables/EXCLUDED.csv`) |
@@ -70,7 +70,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 24 December: 48 of 300 leaf items checked; 99 more partly there.**
+**Count, 24 December: 48 of 301 leaf items checked; 99 more partly there.**
 Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -539,3 +539,4 @@ None of these seven fields is concluded on public main for any candidate. `admis
 - [ ] 4.3 Memory: at most 24 GiB with no swap (one module exceeds it on Linux)
 - [ ] 4.4 A fresh clone builds (generated modules reproducible from generators and checksums)
   - [~] warm trace books rebuilt in Lean by an elaborator from `Alias29Alphabet` instead of a stored 334 KB table (almogdepaz, PR 46, merged 24 December). Evidence: `src/Uniform2754ChainWarmProofTraceGenerate.lean`, `src/Uniform2754ChainWarmProofTraceBooks.lean`; isolated build 4 modules, 0 failures; the algorithm re-implemented independently and compared with the original file, 9 books and 144 bins agree. Not yet: the books are not linked to their catalogues on main (`TraceLink` needs 38 more files), and the contributor's count of modules with complete imports (4,658 to 5,163) is a count of imports, not of modules built.
+  - [ ] to triage (lead): the private tree holds Lean modules that are neither in `src/` on main nor listed in `tables/EXCLUDED.csv` (a reader counted 5,653 of 17,619); `tables/README.md`'s two categories do not cover them; decide which are needed by the submission closure

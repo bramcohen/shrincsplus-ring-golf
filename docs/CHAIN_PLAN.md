@@ -1,6 +1,6 @@
 # Uniform2754 | Block calculation
 
-> **This is the μG price sheet, not a status document.** Status, the overview and the list of documents are in [CHECKLIST.md](CHECKLIST.md).
+> **This is the μG price sheet, not a status document.** Status, the overview and the list of documents are in [CHECKLIST.md](CHECKLIST.md). **It is the forecast sheet for the 2,753 fallback line.** Its figures were last maintained on 16 December (the newest entry of its integrated-checks log; the 23 December section below re-prices nothing). Where it differs from [CHECKLIST.md](CHECKLIST.md) section 2.1, the checklist is current. Its partition of the price lines (twelve lines, sum 5,656.476875 μG, room +581.362853 μG of a 6,237.8397285 μG pool) is not the checklist's partition (six totals), and the two have not been mapped onto each other.
 
 Use the shared board for ownership and the relay for assignments, acknowledgements and the coworker prompt. An item stays open until its consumer accepts the result. Local Lean results below cover individual statements only.
 
@@ -29,8 +29,8 @@ same dependency the reproducibility paragraph below records.
 
 **The end-to-end seam.** See [CHECKLIST.md](CHECKLIST.md) for the status (the earlier view, now archived: [archive/ROADMAP.md](archive/ROADMAP.md)). Corrected on
 23 December: an earlier version of this paragraph said nothing constructs a `Ledger`. That
-was wrong. Five theorems on `main` conclude `External.Ledger actualLaw largeLaw a d`
-(`assemble`, `priced`, `residualLedger`, `JoinedPrices.ledger`, `Ledger2754.unscaled`); the
+was wrong. Six theorems on `main` conclude `External.Ledger actualLaw largeLaw a d`
+(`assemble`, `priced`, `residualLedger`, `JoinedPrices.ledger`, `Ledger2754.unscaled`, and `pricedBalance` at src/Alias29Balance.lean:26); the
 search that found none looked only for declarations ending in the bare word `Ledger`. What
 holds: no file on `main` applies `Ledger.security`, `Ledger.direct` or `Ledger.screened` to
 one of them, no file names both `Certificate` and `candidate`, and nothing constructs a
@@ -50,12 +50,12 @@ outside the vendored set.
 multiples of 2^max(0,38n+89-240); the `census` variant is obsolete (totals 709744959 and
 undershoots 27 of 66 opening bounds). It regenerates byte-for-byte from
 `generators/Uniform2754ChainLateProofDpDirectFees.py` and `data/Uniform2754LateDirect.csv`,
-both on `main`. Of the five late modules, `DpDirectFees` is built; `DpDirectBound`,
-`DpDirectLow`, `DpWeightedFinal` and `SatHighLoads` are not. The late chain is not
+both on `main`. Of the five late modules, `DpDirectFees` is built (module not on public main); `DpDirectBound`,
+`DpDirectLow`, `DpWeightedFinal` and `SatHighLoads` are not (these three modules are not on public main). The late chain is not
 discharged.
 
 **Security field.** The player-path exception reduces to one identical-until-bad coupling.
-The counting step is proved (`union_singletons`: at most q singleton guesses fixed before a
+The counting step is proved (on the public branch `bramcohen/amine`, not yet on main) (`union_singletons`: at most q singleton guesses fixed before a
 uniform `s` give mean ≤ q/|A|). Not proved: that the adversary view is independent of the
 low half, that `secretAt sk m` is determined by it (`secretInj` is injectivity in the
 message only), and the adaptivity premise. Note `Alt131.guard` proves c covers a 1/2^128
@@ -63,9 +63,9 @@ term but has **zero Lean consumers**, so that headroom is arithmetic, not wired 
 
 ## Whole submission status · 16 December
 
-**Mathematical forecast — 581.362853 μG remaining (16 December, at the 2,753 point; not updated for the 2,752 target).** The [12 charges](#current-mathematical-forecast) add up to 5,656.476875 μG out of 6,237.8397285. Larger remaining amounts are better. The [paper argument](archive/Uniform2754ChainAssembly.md) joins the screened program, load calculation and public budget. A forecast uses calculated prices. Only Lean results for the exact inputs can certify them.
+**Mathematical forecast — 581.362853 μG remaining (16 December, at the 2,753 point; not updated for the 2,752 target).** (checklist: no room figure of this kind; its risk table puts room at 1,253.11 − d μG (A3) and its truth estimate at about 400 μG against about 22,500 budgeted, docs/CHECKLIST.md "Risk first" and 2.1.9) The [12 charges](#current-mathematical-forecast) add up to 5,656.476875 μG out of 6,237.8397285. Larger remaining amounts are better. The [paper argument](archive/Uniform2754ChainAssembly.md) joins the screened program, load calculation and public budget. A forecast uses calculated prices. Only Lean results for the exact inputs can certify them.
 
-**Lean progress** — Current workbook shows 2 of 12 complete prices and the latest checked warm load prices. Each verified price replaces its estimate once. Module timings and peak memory cover 4888 new modules. [factoredFit](../src/Uniform2754ChainPhysicalInvoiceFactored.lean) consumes five lower-load inequalities and one higher-load inequality.
+**Lean progress** — Current workbook shows 2 of 12 complete prices (checklist: all six price totals open, docs/CHECKLIST.md 2.1) and the latest checked warm load prices. Each verified price replaces its estimate once. Module timings and peak memory cover 4888 new modules. [factoredFit](../src/Uniform2754ChainPhysicalInvoiceFactored.lean) consumes five lower-load inequalities and one higher-load inequality.
 
 | Stage | On paper or checked already | Still required |
 |---|---|---|
@@ -80,13 +80,13 @@ term but has **zero Lean consumers**, so that headroom is arithmetic, not wired 
 | Images F5 and certificate G1–G8 | [Ideal program estimates](archive/Uniform2754ChainNonmixedFixProgram.md) | Implement three images. Prove simulation, resource bounds and eight fields. Machine costs remain estimates |
 | Packaging H1–H4 | Partial measurements | Reduce sources, check size, schedule two workers within memory, clean replay and submit |
 
-The older dependency audit describes the earlier route. Use this table and the linked arguments for the current route. Lean coverage is uneven. Counts of checked rows do not measure overall completion.
+The older dependency audit describes the earlier route. Use this table and the linked arguments for the current route (2,753 fallback line; figures from 16 December or earlier; see docs/CHECKLIST.md 2.1 for current). Lean coverage is uneven. Counts of checked rows do not measure overall completion.
 
 ## Combined forecast
 
 ### Current mathematical forecast
 
-**Conditional mathematical forecast.** Positive room means the model fits. The calculations are still being checked against the actual construction. None is an end-to-end Lean result.
+**Conditional mathematical forecast** (2,753 fallback line; figures from 16 December or earlier; see docs/CHECKLIST.md 2.1 for current). Positive room means the model fits. The calculations are still being checked against the actual construction. None is an end-to-end Lean result.
 
 The [whole three-role calculation](archive/Uniform2754ChainWholeThree.md) covers all 2,025 cells. It keeps 375 prior direct prices, replaces 1,500 ordinary prices and proves 150 cells empty on paper. The new branch pays 1,870.230648 μG including 62.978091 μG old reserves, 2 μG for extra pruning and upward rounding of the 1,500 prices. This saves 124.424155 μG. Physical transfer and arithmetic certification are still required.
 
@@ -102,30 +102,30 @@ Load 4 uses the [checked terminal price](../src/Uniform2754ChainRadiusProofJoint
 
 Load 5 uses the [checked terminal price](../src/Uniform2754ChainRadiusProofJointShiftLightFiveTotal.lean) of 0.976935797 μG in place of the estimate.
 
-**Warm update.** The verified prices for loads [3](../src/Uniform2754ChainWarmProofQ3.lean), [4](../src/Uniform2754ChainWarmProofFourPrice.lean), 5, [6](../src/Uniform2754ChainWarmProofSixPrice.lean), [7](../src/Uniform2754ChainWarmProofSevenPackedPrice.lean), 8, 9 total 6.334534243 μG. The cap-nine estimate supplies the other 19 loads, updated with grouped forecasts where available and otherwise where the factored model is available. The combined cost rounds up to 958.915 μG. The change from the workbook plan of 920.097 μG is +38.818 μG.
+**Warm update.** The verified prices for loads [3](../src/Uniform2754ChainWarmProofQ3.lean), [4](../src/Uniform2754ChainWarmProofFourPrice.lean), 5, [6](../src/Uniform2754ChainWarmProofSixPrice.lean), [7](../src/Uniform2754ChainWarmProofSevenPackedPrice.lean), 8, 9 total 6.334534243 μG. The cap-nine estimate supplies the other 19 loads, updated with grouped forecasts where available and otherwise where the factored model is available. The combined cost rounds up to 958.915 μG (checklist: booked 951.624, proved 958.920 on a branch, docs/CHECKLIST.md 2.1.2). The change from the workbook plan of 920.097 μG is +38.818 μG.
 
 Reserve 0.003198624 μG in early complete for 129 × 26 prefix rounding ticks. Remove this reserve if confirmed already paid.
 
 **Terminal update.** The five-contact replay supplies estimates at loads 6–28. The forecast reserves 117.578906 μG pending the load 6 and later proofs. The underlying replay has 114.847206 retained, 0.806031 [overflow](archive/Uniform2754ChainCompactWindowLedgerDueTail.md) and 0.000314 pruning. The separate 0.123 μG remains counted once. This costs +3.346580 μG. The [prior mixed-price issues](archive/Uniform2754ChainRimPostLagFiveAudit.md) are bypassed here.
 
-**Current stop scenario** uses 1,011.985 μG for higher loads and 4,644.492 μG for lower loads, leaving **+581.363 μG** of the 6,237.840 μG pool. The [combined ledger](../src/Uniform2754ChainDetailedLedger.lean) also requires the higher charge to fit 2,732.583 μG. Its separate margin is 1,720.598 μG. Both conditions fit numerically.
+**Current stop scenario** uses 1,011.985 μG for higher loads (checklist: `deep` booked 1,013.0, 1,011.37 on paper, docs/CHECKLIST.md 2.1.6) and 4,644.492 μG for lower loads, leaving **+581.363 μG** of the 6,237.840 μG pool. The [combined ledger](../src/Uniform2754ChainDetailedLedger.lean) also requires the higher charge to fit 2,732.583 μG. Its separate margin is 1,720.598 μG. Both conditions fit numerically.
 
 | Load | Current charge | Projected cost, μG |
 |---|---|---:|
 | D1 | Early complete and last endpoints | 499.097791 |
 | D1 | Early gaps | 482.148838 |
-| D1 | Late loads | 18.018398 |
+| D1 | Late loads (see the D2 late row) | 18.018398 |
 | D1 | Omissions, pruning and cushions | 12.719793 |
 | D2 | Three roles | 1,870.230648 |
 | D2 | Complete sizes from four | 376.549257 |
-| D2 | Incomplete (482 is the quote for the 2,753 line; the batched target on `main` is 508.13: docs/SKELETON.md:685) | 482.000000 |
-| D2 | Warm | 958.915000 |
+| D2 | Incomplete (482 is the quote for the 2,753 line; the batched target on `main` is 508.13: docs/SKELETON.md:685; checklist: 508.1, docs/CHECKLIST.md 2.1.5) | 482.000000 |
+| D2 | Warm (checklist: booked 951.624, proved 958.920 on a branch, docs/CHECKLIST.md 2.1.2) | 958.915000 |
 | D2 | Terminal including overflow and pruning | 117.578906 |
-| D2 | Retained fixed | 0.123000 |
-| D2 | Late | 829.896244 |
+| D2 | Retained fixed (warm + terminal + this = 1,076.617; checklist: `retained` booked 1,069.3, docs/CHECKLIST.md 2.1.2) | 0.123000 |
+| D2 | Late (checklist: `late` 1,144, docs/CHECKLIST.md 2.1.1; how this row, layer zero and D1 late map onto it is not established) | 829.896244 |
 | D2 | Layer zero | 9.199000 |
-| | **Total** | **5,656.476875** |
-| | **Remaining** | **+581.362853** |
+| | **Total** (checklist: six totals, 5,981.1 together, no sum printed, docs/CHECKLIST.md 2.1.1 to 2.1.6; partitions not mapped) | **5,656.476875** |
+| | **Remaining** (checklist: no such figure; see the note at the top of this file) | **+581.362853** |
 
 The [direct late replay](archive/Uniform2754ChainRimPostLagLate.md) replaces 910.307 μG once with 829.896 μG across all 936 rows. It retains 9.199 μG for layer zero. This adds +80.411 μG to each scenario below. Charging the full late continuation instead costs 1,009.976 μG and leaves +401.283 μG in the first scenario. All figures are conditional on the numerical and physical comparisons.
 
@@ -185,7 +185,7 @@ The ordered history trial could add 456.071 μG, bringing projected room to 957.
 
 ### Mathematical risk and break-even cost
 
-The figures below describe the compact schedule only. They are conditional estimates. No allowance has been made for unresolved changes to the window prices. The history calculation already requires ordered continuation. Only the improvement from a different ordering calculation is optional.
+*(2,753 fallback line; figures from 16 December or earlier; see docs/CHECKLIST.md 2.1 for current)* The figures below describe the compact schedule only. They are conditional estimates. No allowance has been made for unresolved changes to the window prices. The history calculation already requires ordered continuation. Only the improvement from a different ordering calculation is optional.
 
 | Cost included once | Estimated μG | Remaining mathematical check |
 |---|---:|---|
@@ -215,7 +215,7 @@ These are sensitivity tests. They assign no probability to a cost overrun. An un
 
 ### Joint stress test before revised credits
 
-The selected ordinary cost of 1,521.687 μG already deducts about 452.998 μG from the earlier gross cost. The stress test removes that entire line and the old 273.059 μG residual. It inserts the revised gross ordinary of 1,958.003 μG and revised residual of 413.695 μG once each. It also charges 5.175 μG for omitted early rows and [6.942 μG for the late cap](archive/Uniform2754ChainLateReview.md).
+*(2,753 fallback line; figures from 16 December or earlier; see docs/CHECKLIST.md 2.1 for current)* The selected ordinary cost of 1,521.687 μG already deducts about 452.998 μG from the earlier gross cost. The stress test removes that entire line and the old 273.059 μG residual. It inserts the revised gross ordinary of 1,958.003 μG and revised residual of 413.695 μG once each. It also charges 5.175 μG for omitted early rows and [6.942 μG for the late cap](archive/Uniform2754ChainLateReview.md).
 
 | Early calculation | Early cost, μG | Room with no revised credits, μG | With extra post allowance, μG |
 |---|---:|---:|---:|
@@ -230,7 +230,7 @@ The last column adds 14.910 μG from a separate post estimate as a sensitivity o
 
 ### Matched ordinary deductions
 
-A separate 25-load replay preserves the old prices outside the prior-only branch so its gross is **1,976.827 μG**. Replacing the gross and deductions together avoids applying credits to incompatible prices. The table keeps the same 413.695 μG residual and the extra 14.910 μG sensitivity from above.
+*(2,753 fallback line; figures from 16 December or earlier; see docs/CHECKLIST.md 2.1 for current)* A separate 25-load replay preserves the old prices outside the prior-only branch so its gross is **1,976.827 μG**. Replacing the gross and deductions together avoids applying credits to incompatible prices. The table keeps the same 413.695 μG residual and the extra 14.910 μG sensitivity from above.
 
 | Ordinary comparison | Cost, μG | Room with padded full direction, μG | Room with ordering through eight, μG |
 |---|---:|---:|---:|
@@ -243,7 +243,7 @@ Positive room here is the amount available for **all** unresolved changes togeth
 
 ### Simpler route under review
 
-This comparison replaces three entire charges in the compact forecast. The [simpler early calculation](archive/Uniform2754ChainRepairPhysicalPrefix.md) costs 850.126 μG with ordered terms through size eight and load 53. It grants the remaining partial word, pads the population and pays the full direction cost. It needs no inner-quarter or reflection argument. This test also reserves 3.897556 μG for [overflow and omitted prefix mass](archive/Uniform2754ChainRepairPhysicalPositive.md), 6.942 μG for the late cap and 14.910 μG of post sensitivity.
+*(2,753 fallback line; figures from 16 December or earlier; see docs/CHECKLIST.md 2.1 for current)* This comparison replaces three entire charges in the compact forecast. The [simpler early calculation](archive/Uniform2754ChainRepairPhysicalPrefix.md) costs 850.126 μG with ordered terms through size eight and load 53. It grants the remaining partial word, pads the population and pays the full direction cost. It needs no inner-quarter or reflection argument. This test also reserves 3.897556 μG for [overflow and omitted prefix mass](archive/Uniform2754ChainRepairPhysicalPositive.md), 6.942 μG for the late cap and 14.910 μG of post sensitivity.
 
 The new residual includes the reverse waiver, preferred departures and [summed slot premiums](archive/Uniform2754ChainInsertionReview.md). It costs 298.343 μG with the coupled target average or 731.182 μG with a maximum over target prefixes. Each includes mixed residuals once.
 
@@ -258,7 +258,7 @@ The last two columns are alternatives. The room shown must still absorb the mixe
 
 ### Common suffix scenarios
 
-**Partial forecast.** These figures precede the [later repair costs](archive/Uniform2754ChainPostEnvelope.md) and the outstanding mixed corrections. The fixed-position trial alone exceeds the entire margin at load 20. The grouped method is under review. No end-to-end surplus has been established.
+*(2,753 fallback line; figures from 16 December or earlier; see docs/CHECKLIST.md 2.1 for current)* **Partial forecast.** These figures precede the [later repair costs](archive/Uniform2754ChainPostEnvelope.md) and the outstanding mixed corrections. The fixed-position trial alone exceeds the entire margin at load 20. The grouped method is under review. No end-to-end surplus has been established.
 
 Each row uses the same [summed-slot residual with the convexity bound](archive/Uniform2754ChainRimPostLagContact.md) of 293.607 μG including the provisional mixed charge. The [common suffix with the existing terminal formula](Uniform2754ChainRepairPhysicalBulkTable.md) replaces the full early price including 3.924 μG for omissions and overflow. All other charges match the simpler route. Positive room must still pay for any increases in mixed or later repairs. The rightmost column includes only the three primary deductions.
 
@@ -271,7 +271,7 @@ Each row uses the same [summed-slot residual with the convexity bound](archive/U
 
 ### Baselines before load adjustments
 
-The 85-choice baseline leaves 519.445054 μG before the load adjustments. The table below reconciles that baseline with the selected calculation.
+*(2,753 fallback line; figures from 16 December or earlier; see docs/CHECKLIST.md 2.1 for current)* The 85-choice baseline leaves 519.445054 μG before the load adjustments. The table below reconciles that baseline with the selected calculation.
 
 The [smaller calculation](archive/Uniform2754ChainRepairFold.md) leaves **330.259266 μG** if used instead. It spends 189.185788 μG to reduce the estimated number of recurrence updates by about 20× versus the prior rounded grid. Lean checks the recurrence rule and sum of 129 inputs. Pricing the individual inputs and meeting the resource limits are open for both alternatives.
 
@@ -285,7 +285,7 @@ The [ordered history trial](archive/Uniform2754ChainRepairPhysicalAudit.md) woul
 | Terminal split | 114.232326 | 3,404.878600 |
 | Truncation estimate | 0.123000 | 3,404.755600 |
 | Outside with earlier histories | 2,885.310546 | 519.445054 |
-| **Current total** | **5,718.394675** | **519.445054** |
+| **Current total** (of this baseline, before load adjustments; not the current forecast) | **5,718.394675** | **519.445054** |
 
 The restored history replay adds 0.187547 μG to the all-lengths cost. The narrower windows reduce that revised cost by 115.226217 μG. This takes room from 349.984929 to 465.211146 μG. The 85-choice replay gains another 54.233908 μG net. It spends 0.275280 μG on 70 rows and saves 54.509188 μG on the others. The conditional late saving of 80.940255 μG would raise room to 600.385308 μG. The partial later-return pilot is excluded from both figures.
 
@@ -293,7 +293,7 @@ Two allowance checks span all 25 loads. Requiring an actual miss saves an estima
 
 ### Later-return pilot
 
-Positive change consumes room. Negative change restores it. Each column compares with the same earlier estimate, so the columns must never be added together. These rows remain separate from the overall forecast.
+*(2,753 fallback line; figures from 16 December or earlier; see docs/CHECKLIST.md 2.1 for current)* Positive change consumes room. Negative change restores it. Each column compares with the same earlier estimate, so the columns must never be added together. These rows remain separate from the overall forecast.
 
 | Load | Original cost | Stress alone | After later cases | After both and the age-10 correction |
 |---:|---:|---:|---:|---:|
@@ -332,7 +332,7 @@ The pilot charges the full cost for unsupported later terminal cases and keeps t
 
 ### Combined measurements on completed loads
 
-The combined calculation covers 25 loads. This replaces the preceding pilot for those loads and already includes their share of the prefix estimate. Missing measurements retain their previous prices.
+*(2,753 fallback line; figures from 16 December or earlier; see docs/CHECKLIST.md 2.1 for current)* The combined calculation covers 25 loads. This replaces the preceding pilot for those loads and already includes their share of the prefix estimate. Missing measurements retain their previous prices.
 
 Load 28 has the largest overrun at 69.706 μG above its reference. That loss is already included below. Only measured mixed cases receive savings.
 
@@ -350,7 +350,7 @@ If the ordered history trial is justified as well, the smaller plan would have 8
 
 ### Finer grid trial
 
-Each row uses the smaller schedule. Positive room is favorable. The rightmost column also assumes the ordered history argument succeeds. These are alternative forecasts.
+*(2,753 fallback line; figures from 16 December or earlier; see docs/CHECKLIST.md 2.1 for current)* Each row uses the smaller schedule. Positive room is favorable. The rightmost column also assumes the ordered history argument succeeds. These are alternative forecasts.
 
 | Grid | States | Room in μG | With ordered histories |
 |---|---:|---:|---:|
@@ -388,7 +388,7 @@ The forecast uses a six-arrival cutoff, a screening threshold and proxy prices f
 
 ### Alternatives under mathematical review
 
-Room in raw μG, higher is better. Each row replaces the entire direct term. The right column adds the cut 40 projection once. No late group saving is assumed in the first two columns of figures.
+*(2,753 fallback line; figures from 16 December or earlier; see docs/CHECKLIST.md 2.1 for current)* Room in raw μG, higher is better. Each row replaces the entire direct term. The right column adds the cut 40 projection once. No late group saving is assumed in the first two columns of figures.
 
 | Direct calculation | Direct cost | Room excluding late saving | With late saving | With late saving and cut 40 |
 |---|---:|---:|---:|---:|
@@ -402,7 +402,7 @@ The independent terminal split reduces the duty estimate from 131.381937 to 114.
 
 ### How much additional cost could the calculation absorb?
 
-Each row assumes the joint direct refinement and the separate terminal split. The middle column holds back the late and cut 40 savings. Positive room is the total allowance for all unresolved costs together.
+*(2,753 fallback line; figures from 16 December or earlier; see docs/CHECKLIST.md 2.1 for current)* Each row assumes the joint direct refinement and the separate terminal split. The middle column holds back the late and cut 40 savings. Positive room is the total allowance for all unresolved costs together.
 
 | Outside calculation | Room before late and cut 40 | Room including both |
 |---|---:|---:|
@@ -414,7 +414,7 @@ The 25-load comparison projects an additional 74.382519 raw μG. It already incl
 
 ### Replaying the strict earlier-gap rule
 
-The proved split allows ties on the later side only. These runs replace the entire D1 estimate, including cut 40. Each line also includes the joint direct estimate, terminal split and earlier histories. Unresolved later returns still have to fit in the room shown.
+*(2,753 fallback line; figures from 16 December or earlier; see docs/CHECKLIST.md 2.1 for current)* The proved split allows ties on the later side only. These runs replace the entire D1 estimate, including cut 40. Each line also includes the joint direct estimate, terminal split and earlier histories. Unresolved later returns still have to fit in the room shown.
 
 | D1 replay | D1 cost | Room without late saving | Room with late saving |
 |---|---:|---:|---:|
@@ -425,9 +425,9 @@ The proved split allows ties on the later side only. These runs replace the enti
 
 Each replay sums 129 width and load rows. The integer conversion follows Uniform2754HighSourceOrbitFirstSimple.py. The row prices themselves are numerical projections.
 
-## Integrated checks on the current path
+## Integrated checks on the current path (2,753 fallback line; newest entry 16 December)
 
-**16 December · 16:39 PST** Workbook shows 581.362853 μG forecast with 2 of 12 prices checked. [Remaining proof bodies](archive/Uniform2753DraftStatus.md) · Contribute
+*(2,753 fallback line; figures from 16 December or earlier; see docs/CHECKLIST.md 2.1 for current) Module and theorem names in this log refer to the private tree unless a link to `src/` is given; most are not on public main and are not listed in `tables/EXCLUDED.csv`.* **16 December · 16:39 PST** Workbook shows 581.362853 μG forecast with 2 of 12 prices checked (checklist: all six price totals open, docs/CHECKLIST.md 2.1). [Remaining proof bodies](archive/Uniform2753DraftStatus.md) · Contribute
 
 
 
@@ -681,7 +681,7 @@ Each replay sums 129 width and load rows. The integer conversion follows Uniform
 
 
 
-**16 December · Load 7 booked** The warm prices through load 7 total 5.024233002 μG. The overall forecast includes 951.840 μG for warm after replacing those estimates. The rounded proof premises leave 588.4397285 μG. Terminal cutoff improvements are excluded pending replay. The sparse backward step and first two root coefficient checks passed.
+**16 December · Load 7 booked** The warm prices through load 7 total 5.024233002 μG. The overall forecast includes 951.840 μG for warm (checklist: booked 951.624, proved 958.920 on a branch, docs/CHECKLIST.md 2.1.2) after replacing those estimates. The rounded proof premises leave 588.4397285 μG. Terminal cutoff improvements are excluded pending replay. The sparse backward step and first two root coefficient checks passed.
 
 
 
@@ -1041,9 +1041,9 @@ The integer replay checked 338,272 states across 66 lanes, covering 14,891,129 w
 
 ## Lean progress
 
-[Catalog counters](archive/Uniform2754RowProgress.md) count full groups separately from partial threshold work. The second computation has 338,272 endpoints. The first load has 39 of them. A full row covers threshold positions and a full load covers price comparisons. Neither count is a percentage of the whole proof.
+*(2,753 fallback line; figures from 16 December or earlier; see docs/CHECKLIST.md 2.1 for current) Module and theorem names in this section and in the transition checklist below refer to the private tree unless a link to `src/` is given; most are not on public main and are not listed in `tables/EXCLUDED.csv`.* [Catalog counters](archive/Uniform2754RowProgress.md) count full groups separately from partial threshold work. The second computation has 338,272 endpoints. The first load has 39 of them. A full row covers threshold positions and a full load covers price comparisons. Neither count is a percentage of the whole proof.
 
-## Full transition checklist
+## Full transition checklist (2,753 fallback line; as of 16 December or earlier)
 
 - [x] CH1 Fix the common target. Bound physical owner paths, preserve quiet mass and prove the joint product comparison. [History notes](archive/Uniform2754ChainHistory.md)
 - [x] CH1 Prove cohort flow, four whole-profile upper bounds, and both terminal quotes at W 12.
@@ -1132,4 +1132,4 @@ The integer replay checked 338,272 states across 66 lanes, covering 14,891,129 w
 
 ## Remaining work beyond this calculation
 
-Dependency audit tracks the wider submission. Recheck which A–D cost obligations remain after integration. Supply both actual prices, including any surviving late and outside cases. Close E retained execution and boundary comparison, F service and signing interfaces, G execution evidence and H packaging. Rebuild from a clean checkout, record peak RSS, measure source closure against 32 MiB, schedule with two threads under memory limits, verify within ten hours and check final assumptions. The old closure was 131.95 MiB with a simulated 19.88 hours. Those figures do not measure this route.
+*(2,753 fallback line; figures from 16 December or earlier; see docs/CHECKLIST.md 2.1 for current)* Dependency audit tracks the wider submission. Recheck which A–D cost obligations remain after integration. Supply both actual prices, including any surviving late and outside cases. Close E retained execution and boundary comparison, F service and signing interfaces, G execution evidence and H packaging. Rebuild from a clean checkout, record peak RSS, measure source closure against 32 MiB, schedule with two threads under memory limits, verify within ten hours and check final assumptions. The old closure was 131.95 MiB with a simulated 19.88 hours. Those figures do not measure this route (checklist: about 528 MiB, docs/CHECKLIST.md 4.1; about 35.5 h against 20 thread-hours, docs/CHECKLIST.md 4.2). Stages A to H and the dependency audit are this sheet's; the checklist does not use them.
