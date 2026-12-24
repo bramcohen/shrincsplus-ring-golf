@@ -68,7 +68,7 @@ theorem candidateIdealSecureFit (z : Service) (okRun : ∀ k, LocalMatches z k)
       letI := fin0
       refine (fundedMessagesGlobalFit21 (Q := Q) (z := z) (opponent := opponent)
         dist0 basis0 dispatch0 exec0 fit low hi global0 okRun).trans (le_of_eq ?_)
-      first | (push_cast; rfl) | push_cast | simp
+      push_cast; rfl
     refine probEvent_le_one.trans ?_
     rw [←ENNReal.ofReal_one]
     apply ENNReal.ofReal_le_ofReal
