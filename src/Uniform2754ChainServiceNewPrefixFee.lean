@@ -25,16 +25,24 @@ def below (m n : ℕ) : ℕ → ℕ
   | 0 => 0
   | k+1 => below m n k + binom n k * (m-1)^(n-k)
 
+theorem below_succ (m n k : ℕ) :
+    below m n (k+1) = below m n k + binom n k * (m-1)^(n-k) := by
+  simp only [below]
+
 theorem below_add (m n k : ℕ) :
     below m (n+1) (k+1) = (m-1)*below m n (k+1) + below m n k := by
   induction k with
   | zero => simp [below,binom,pow_succ,mul_comm]
   | succ k ih =>
-    rw [below m (n+1) (k+1+1),ih,binom_ok,Nat.choose_succ_succ',
-      below m n (k+1+1),binom_ok,below m n (k+1),binom_ok,Nat.add_sub_add_right]
+    rw [below_succ m (n+1) (k+1),ih,binom_ok,Nat.choose_succ_succ',
+      below_succ m n (k+1),binom_ok,below_succ m n k,binom_ok,Nat.add_sub_add_right]
     by_cases le : k+1 ≤ n
     · rw [show n-k=n-(k+1)+1 by omega,pow_succ]; ring
     · rw [Nat.choose_eq_zero_of_lt (by omega : n < k+1)];ring
+
+theorem tail_succ (m n k : ℕ) :
+    tail m (n+1) (k+1) = tail m n (k+1) + (tail m n k - tail m n (k+1)) / m := by
+  simp only [tail]
 
 variable {m : ℕ} (hm : 0 < m)
 include hm
@@ -77,7 +85,7 @@ theorem sum_tail (n k : ℕ) :
   induction n with
   | zero => simp [tail]
   | succ n ih =>
-    rw [sum_range_succ,sum_range_succ,ih,tail m (n+1)]
+    rw [sum_range_succ,sum_range_succ,ih,tail_succ m n k]
     have hp : 0 < (m:ℝ) := by positivity
     field_simp
     <;> ring
@@ -285,7 +293,7 @@ theorem sheet {ls : List Line} {m d extra n : ℕ} {rs : List Row}
     exact (h i (by omega)).1
   · rintro (_|i) ht hi
     · omega
-    · simpa only [Nat.zero_add] using (h i (by omega)).2
+    · simpa only [Nat.zero_add, List.getD_cons_succ] using (h i (by omega)).2
 
 #print axioms sheet
 end
