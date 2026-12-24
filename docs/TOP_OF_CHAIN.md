@@ -155,6 +155,12 @@ The price inequalities of checklist 2.1 land in a second price system, `Inputs` 
   = 4,977.434813 = `batchedTargets.total` (Budget:32-33). Lean ties only `three` + `other` as a whole: both sides bound
   `tableCost otherLayers` through `outsideSigned` (`Uniform2754FinalBalance21.lean:22`), via `actualSplit` in
   `combinedLedger` (`Uniform2754FinalBoard21.lean:19`) and via `invoice` (`Uniform2754ChainPhysicalInvoice.lean:49`).
+  The per-line equalities are stated as lemmas on the public branch `bramcohen/amine` (unbuilt there):
+  `tripleRows_actual` (`totalCost tripleRows = actualThree * 10^6`), `completeRows_actual`
+  (`totalCost otherRows = (outsideMinor + outsideLong) * 10^6`), `gapRows_actual`
+  (`totalCost gapRows = outsideGap * 10^6`), and `netIdentity`
+  (`tableCost otherLayers * 10^6 = totalCost tripleRows + totalCost otherRows + totalCost gapRows + outsideEdge * 10^6`).
+  So the two splits are the same bill line by line, with equality; each price field is an upper bound on an exact line.
 - **Same step.** `physicalLow` (Split.lean:40) concludes `smallBill deepRate ≤ p.total/10^6`, exactly the `ordinary`
   step `fundedRun21` builds from `four`, `three`, `other` (FinalRun21:75-79). So on the single-hypothesis form the price
   side of the top is `batchedFit` applied to a term of `Inputs batchedTargets` and the deep bound; no such term is
