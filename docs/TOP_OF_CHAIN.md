@@ -289,8 +289,18 @@ The price inequalities of checklist 2.1 land in a second price system, `Inputs` 
   = 12,899.11, the direct at which `replayFits` admits the batched lo + hi = 5,990.416813); savings from replaying
   load 22: 122.772, load 14: 117.085, load 23: 89.260; loads 14, 22, 23 together give 12,816.441 against the
   12,899.11 the larger pool needs. Replaying all 28 loads would give 12,509.57. Certificate families for loads 14,
-  22, 23 (indices 13, 21, 22) are written on the public branch `bramcohen/amine` and are being built; not on
-  `main`, not yet confirmed.
+  22, 23 (indices 13, 21, 22) are written on the public branch `bramcohen/amine`; not on `main`. 24 Dec, preview
+  build (single modules compiled against the closure of the top at `main` plus the branch; not the isolated
+  hash-traced build): all three families compile, with `ReplayEight`, `ReplayNine`, `ReplayTen` (the ten-load
+  direct price at most 12,816.44148, by `decide +kernel`) and `ReplayVerified14` / `22` / `23`
+  (`Policy.route23`), on the three standard axioms. The pool on this route is
+  138/151 · (19,453.84271 − 12,816.44148) = 6,065.969; the batched lo + hi = 5,990.416813 fits with 75.5525;
+  the cap lo ≤ 4,980 is met with 2.565187. Seventeen consumer modules carrying this to the `Messages` level and
+  to the two candidate-security joins (`fundedMessages21Ten`, `candidateSecurityMachineTen` and the rest) compile
+  in the same preview build, standard axioms only. This is the route chosen for the top; it needs one excluded
+  module (`Uniform2754FullPrice`, 9,808 bytes) and not the store route. Measured per stage module (Darwin,
+  one thread): unsplit 348 to 407 s at 8.3 to 8.7 GiB footprint; split in four, 102 to 162 s at 3.5 to 4.0 GiB
+  per quarter. Still to do: the isolated build, the merge to `main`, `FullPrice` as a committed table.
 - **The totals.** Older targets: 4,600.169605 + 1,011.982 = 5,612.151605, inside the route21 pool by
   153.035175. Batched (`batchedDeep`, Batched:21): 4,977.434813 + 1,012.982 = 5,990.416813, over the
   route21 pool by 225.230033, inside the `pooledBoth` pool by 247.4229155. So `fundedMessages21` as stated
@@ -323,7 +333,7 @@ The price inequalities of checklist 2.1 land in a second price system, `Inputs` 
   Written, unbuilt.
   24 Dec: `fundedMessages21Pooled` and the rest of an eighteen-module Pooled chain (pool lo + d1 ≤ 6,237.8397285
   via `Small.Panel.allPagesFit`) are written on `bramcohen/amine` and compile in a preview build; not on `main`;
-  isolated confirmation pending.
+  isolated confirmation pending. Kept as the fallback to the ten-load replay route above.
 - **Cost.** The namespace `ChainDetailed.S9` is public (`Uniform2754ChainDetailedFinish.lean:3`), but `S9.ceiling`
   and `Mean.ceiling` (used at ChainDetailedLedger:9, :44) are not defined in public `src/`. `Uniform2754ChainDetailedMatch.lean:2-3`
   imports the excluded `Uniform2754ChainDetailedData` and `Uniform2754ChainCompactStoreRoot`
