@@ -1,12 +1,41 @@
 # Generated tables not included in this repository
 
-The import closure of the 55 roots has 12,195 modules (modules in this closure; the gate plan's 12,511 files and 543 MiB count the union of 12 audit target groups, and the 528 MiB of checklist 4.1 does not state its scope: measured at a different date/scope; not reconciled). 1,925 of them (495.02 MiB; the rows of `EXCLUDED.csv`, recounted 24 December) are generated tables: large literal tables, certificates and table wrappers written by scripts. They are not included in this repository. 47 of them name a generator; the other 1,878 name none and cannot yet be reproduced from this repository. They are being replaced by Lean definitions that compute them. Modules that exist only in the private tree and are not generated tables are in neither category.
+The import closure of the 55 roots has 12,195 modules (modules in this closure; the gate plan's 12,511 files and 543 MiB count the union of 12 audit target groups, and the 528 MiB of checklist 4.1 does not state its scope: measured at a different date/scope; not reconciled). 1,925 of them (495.02 MiB; the rows of `EXCLUDED.csv`, recounted 24 December) are generated tables: large literal tables, certificates and table wrappers written by scripts. They are not included in this repository. 47 of them name a generator; the other 1,878 name none, but some have public generators (see the rim catalogues below). They are being replaced by Lean definitions that compute them. Modules that exist only in the private tree and are not generated tables are in neither category.
 
 `EXCLUDED.csv` lists every one with its size, the generator its module header names ("unknown" when the header names none: 1,878 modules) and the classification reason (a = generator named in the header, b = literal density over 60%, c = over 200 KB, d = table family name). 47 name a generator; for 43 it is in `../generators/`; the generators of the four Uniform2754CarrierGuard{Cells,Contact,Exact} and Uniform2754CarrierSlackTable modules are not in the repository.
 
 The D1 data tables kept out of the repository are described in [docs/Uniform2754D1DataTables.md](../docs/Uniform2754D1DataTables.md).
 
 `python3 tools/build.py --missing-tables` lists which derivation modules import which table (1,625 derivation modules import one directly, 8,631 reach one transitively).
+
+## Regenerating the rim catalogue proofs
+
+The 38 excluded `Uniform2754ChainRimHistU*` modules can be regenerated **without
+the stored numbers**. From the repository root, in a disposable checkout with the
+pinned packages built:
+
+```sh
+scratch=$(mktemp -d)
+python3 generators/Uniform2754ChainRimBatch.py --lean-slots "$scratch/slots"
+cp -n "$scratch/slots/"*.lean src/
+lake env python3 tools/build.py Uniform2754ChainWarmProofTraceLink
+```
+
+The output directory must be new. The command needs only Python's standard library.
+It leaves the nine checked-in catalogue wrappers alone. Do not commit the generated
+files. The exclusions and Lake globs describe the clean checkout, not the scratch copy.
+
+[SlotData](../src/Uniform2754ChainRimSlotData.lean) computes the packed indices,
+rows, counts and frequencies for 176 slots from `Alias29Alphabet` during elaboration.
+The proof modules still check the rank slices and frequencies with `decide +kernel`.
+Generating the files resolves the missing local tables on the path to `TraceLink`;
+it does not replace those checks or the Mathlib and VCVio dependencies.
+
+For the original literal references, put the two `Uniform2754ChainRim{Batch,HistGen}.py`
+scripts and `src/Alias29Alphabet.lean` in an empty directory and run
+`python3 Uniform2754ChainRimBatch.py --write` there with NumPy. The 47 slot-file
+entries of [the manifest](../generators/warm_trace_books.sha256) refer to these
+literal files, **not** the proof-only output of `--lean-slots`.
 
 ## Families
 
