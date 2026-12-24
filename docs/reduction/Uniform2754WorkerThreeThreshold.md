@@ -2,8 +2,8 @@
 
 **Result for the reference prices, 24 December.** Even after
 optimizing over *all* legal physical data, the right side of
-Paid (8) is a number depending
-on Q alone. It is the same for every installed service and
+[Paid (8)](Uniform2754WorkerThreePaid.md) depends on Q alone.
+It is the same for every installed service and
 opponent. The win mass on the left still belongs to the actual
 installed experiment. At these prices a proof of (8) would give
 a **strictly stronger installed bound** than the one sufficient
@@ -19,7 +19,7 @@ Here is the size of the difference. Put
     α = Refined.massBound,                 A(n) = allowanceAt n.
 
 Write L for the **unnormalized usable** installed win mass of
-Projection §5. The letters
+[Projection §5](Uniform2754WorkerThreeProjection.md). The letters
 A and H here denote price and horizon constants, not an award or
 digest table. Let
 
@@ -30,7 +30,7 @@ digest table. Let
   bound at this Q. The direct implication uses no price table,
   dispatch, execution or new physical comparison.
 * **L ≤ U(n) is necessary** for Paid (8) with the fitted schedule.
-  This uses the reserve proof of Salt (3)
+  This uses the reserve proof of [Salt (3)](Uniform2754WorkerThreeSalt.md)
   when taking its additional credit. Without the additional credit
   the necessity proof uses just the original family inequality.
   It applies also to the signed global comparison with the

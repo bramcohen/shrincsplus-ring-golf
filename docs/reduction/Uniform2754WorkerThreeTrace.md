@@ -705,7 +705,8 @@ extra rows must still be established by the application.
 In each case a ≤ f and a+b′ ≤ c by the exact arithmetic in
 the companion script. In particular m ≤ p*, while p*+m > f,
 so the two input fees at a quarter could not simply be
-added. The salt input proof can use the bound in the Salt note
+added. The salt input proof can use the bound in
+[Salt §8](Uniform2754WorkerThreeSalt.md)
 when the low label is detached and independent as required there.
 A field-start charge presupposes the release and interpolation
 bound before charging 1/P₀. A selector needs the single

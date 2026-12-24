@@ -13,6 +13,10 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Prefix fold](Uniform2754WorkerThreePrefixFold.md) | Paper, unrefereed. Transition and sample row tests reproduced. | Check the grouped recurrence and the cost of dropping small entries before using its moments. |
 | [Deep](Uniform2754WorkerThreeDeep.md) | Paper, unrefereed. Price arithmetic reproduced. | Prove that the early sum B and guard cells H satisfy B + H ≤ 978,609,388 ticks. Check the delta, terminal, selector, reserve and grouping hypotheses. |
 | [Partial](Uniform2754WorkerThreePartial.md) | Paper, unrefereed. Both menus reproduced. | Check the first appearances, longest gap and two-side calculation for all 622 incomplete events. |
+| [Projection](Uniform2754WorkerThreeProjection.md) | Paper, unrefereed. Finite examples reproduced. | Verify the maximal keep on each table and the minimum charge for an unrestricted projection. The installed mass inequality is open. |
+| [Salt](Uniform2754WorkerThreeSalt.md) | Paper, unrefereed. Finite examples reproduced. | Check the first public match, the remaining slot credit and the independence required for the extra draw. |
+| [Paid](Uniform2754WorkerThreePaid.md) | Paper, unrefereed. Finite examples reproduced. | Check the exchange on each fibre and the credit for overlapping charges. The installed comparison still needs proof. |
+| [Rejections](scripts/Uniform2754WorkerThreeRejections.py) | Reproduced. | Verify the source and output hashes and check that all 34 single edits to the finite examples trigger assertions. |
 
 The companion programs use Python 3.11 or later. Run each command
 from this directory with assertions enabled.
@@ -21,6 +25,10 @@ from this directory with assertions enabled.
 python3 -IB scripts/Uniform2754WorkerThreeDependencies.py
 python3 -IB scripts/Uniform2754WorkerThreeTrace.py
 python3 -IB scripts/Uniform2754WorkerThreeThreshold.py
+python3 -IB scripts/Uniform2754WorkerThreeProjection.py
+python3 -IB scripts/Uniform2754WorkerThreeSalt.py
+python3 -IB scripts/Uniform2754WorkerThreePaid.py
+python3 -IB scripts/Uniform2754WorkerThreeRejections.py
 ```
 
 The prefix check also needs a C++17 compiler with 128-bit integers
