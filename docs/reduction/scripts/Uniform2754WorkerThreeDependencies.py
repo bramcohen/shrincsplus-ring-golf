@@ -30,23 +30,30 @@ def main():
     three = F("1870.230649")
     other = F("376.549258") + F("508.13") + F(1199570944, 2**20) + F("9.199")
     direct = F(1281644148, 10**5)
-    pool = (F(538527079, 10**5) + F(1406857192, 10**5) - direct) / scale
+    available = F(538527079, 10**5) + F(1406857192, 10**5)
+    pool = (available - direct) / scale
+    seven_pool = (available - F(1314555862, 10**5)) / scale
+    assert seven_pool == F(43527160221, 7550000)
     assert pool == F(45798068487, 7550000)
     assert deep <= 2731
     print("Maximum low from flexible", max_low)
-    print("Combined pool", pool)
+    print("Ten-load pool", pool)
+    print("Seven-load pool", seven_pool)
     for warm in (F("951.624"), F("958.920")):
         low = warm + terminal + three + other + F("0.123")
         total = low + deep
         room = pool - total
+        deficit = total - seven_pool
         assert low <= 5000 and room > 0
         if warm == F("958.920"):
+            assert deficit == F(35111430343, 151000000)
             assert low == F("4984.730813") and low > 4980
             assert total == F("5997.712813")
             assert room == F(10306734977, 151000000)
             assert room > F("68.256523")
             assert F("6237.8397285") - total == F("240.1269155")
         else:
+            assert deficit == F(34009734343, 151000000)
             assert low == F("4977.434813") and low <= 4980
             assert total == F("5990.416813")
             assert room == F(11408430977, 151000000)
@@ -57,8 +64,10 @@ def main():
             decimal(low),
             "total",
             decimal(total),
-            "spare",
+            "ten-load spare",
             room,
+            "seven-load deficit",
+            deficit,
         )
 
 

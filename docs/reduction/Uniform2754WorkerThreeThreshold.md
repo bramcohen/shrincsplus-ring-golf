@@ -483,7 +483,8 @@ supported usable key**, `F/Receipts21` 47–64. The three pins
 on supported fibres and digest tables identify the seed, oracle
 and keep. `O/PhysicalKeptMeasured` 53–61,67–81 transfers the
 visible award to that record. The genuinely quantitative part
-is `paid`, a `Slots.Receipts` of `O/PhysicalReceipts` 33–51.
+is `paid`, a `Slots.Receipts` of `O/PhysicalReceipts` 33–41.
+Its `transport` theorem starts at 42.
 On its baseline law it asks for
 
 * `game`, the installed amount bounded by the mean of `actual`,
