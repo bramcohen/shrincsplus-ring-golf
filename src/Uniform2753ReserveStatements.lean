@@ -79,7 +79,7 @@ def screenedAdmissible (r : ℕ) : Prop := ReserveAdmissible srScreen rtScreen (
 In `uniform2753_top.py:test`, for each of the two `z` (signing `z`, ref 12478; keygen
 `z = 18447261662779191468`, ref 12511) the top fee is the least `fee` with `((z-24)/S)^fee * S >= cost + 1`
 (`cost` the top tree's cost), and the returned `sign`/`key` is `fee - ref - tree 3`.
-Only the formula is stated; the top-fee statement is not. -/
+Only the formula is stated; no Lean counterpart of `key` identified. -/
 def keygenReserve (key dc : ℤ) : ℤ := 380 - key - dc * 412
 
 /-- (3) Census guard (Reprice.py:13-14, `Uniform2753R1Guard.census`): for `screen = True` the
