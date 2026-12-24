@@ -1,5 +1,9 @@
 # Late incomplete census
 
+This note gives the commands that replay the side prices of the late incomplete rows (the 28 generated modules between `Uniform2753SidesData` and `Uniform2753Sides`, checked against `late_sides.sha256`), how the mapped packet prices come from `Uniform2754LateProductData`, and the daily sums for dates 32 and 33 against the 384789314-tick allowance. What "the census" in the title refers to is not stated in the original note.
+
+**Target.** This note concerns the few-time-signature price lines and their build, which the 2,753 line and the 2,752 candidate both keep ([CHECKLIST.md](CHECKLIST.md), section 2.1).
+
 ## Replaying the side prices
 
 From the repository root, run the following commands in a fresh output directory.

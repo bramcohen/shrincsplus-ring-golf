@@ -1,5 +1,7 @@
 # Incomplete ownership risk assessment
 
+**Target.** This note concerns the few-time-signature price lines and their build, which the 2,753 line and the 2,752 candidate both keep ([CHECKLIST.md](CHECKLIST.md), section 2.1).
+
 The step numbers follow the 16-step IncompleteRowsSound map of the
 [ownership argument](archive/Uniform2754ChainRimPostLagGapOwnership.md).
 Rank 1 needs the earliest review. Confidence concerns the stated paper

@@ -2,6 +2,8 @@
 
 [Lean statement](../src/Uniform2754IncompleteRowsSound.lean) · [Ownership argument](archive/Uniform2754ChainRimPostLagGapOwnership.md) · [Stored inputs](IncompleteRowInputs.md)
 
+**Target.** This note concerns the few-time-signature price lines and their build, which the 2,753 line and the 2,752 candidate both keep ([CHECKLIST.md](CHECKLIST.md), section 2.1).
+
 ## Contract and units
 
 `Physical.IncompleteRowsSound D` asks for an inequality for **each** served cell. With

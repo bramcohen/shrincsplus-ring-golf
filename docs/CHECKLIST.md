@@ -532,7 +532,7 @@ None is stated for any candidate except `admission`, which is proved for the 2,7
 
 ## 4. Submission gates (absolute; held behind the proof)
 
-- [ ] 4.1 Size: at most 32 MiB and 1,000 entries (now about 528 MiB)
+- [ ] 4.1 Size: at most 32 MiB and 1,000 entries (now about 528 MiB; scope not stated; the gate plan's union of 12 audit target groups is 543 MiB and 12,511 files, and the closure of the 55 roots is 12,195 modules: measured at a different date/scope; not reconciled)
   - plan for the source-size gate: [Uniform2754GatePlan.md](Uniform2754GatePlan.md)
 - [ ] 4.2 Check time: at most 20 thread-hours (now about 35.5 h)
 - [ ] 4.3 Memory: at most 24 GiB with no swap (one module exceeds it on Linux)

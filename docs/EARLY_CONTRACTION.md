@@ -1,5 +1,9 @@
 # Early shared-pin contraction
 
+This note describes the generator `generators/early_contraction.py` behind `OrdEarlyContraction.window_bound`, a bound for the contribution of shared sets contained in a window W, plus one. It gives the commands that run the generator and check its output against the pinned hashes, then the scope of the bound and how the generator computes it.
+
+**Target.** This note concerns the few-time-signature price lines and their build, which the 2,753 line and the 2,752 candidate both keep ([CHECKLIST.md](CHECKLIST.md), section 2.1).
+
 Run from the repository root with Python 3.11 or newer.
 
 ```sh
