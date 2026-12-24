@@ -45,9 +45,11 @@ structure Valid : Prop where
 theorem uncapped (ok : x.Valid sk oracle U) (h : x.success Q sk oracle U) :
     Passed (x.observed Q g r H) (x.cells g r H) Q sk oracle U := by
   refine ⟨?_,ok.pk,ok.floor,ok.low,?_⟩
-  · intro p active
-    rw [Network.seen_same] at active
-    exact ok.consistent Q p active
+  · -- keep `active` in the goal: elaborating a hypothesis of type
+    -- `x.seen Q U p` as a term makes `whnf` enumerate the finset of tables.
+    intro p
+    rw [Network.seen_same]
+    exact ok.consistent Q p
   change let v := execute (oracle U) x.c.tp (count (after x.c.pg sk (underCap x.c.adv (Q-2))) 0) 0
          v.1 = true ∧ v.2 ≤ Q
   rw [under_exact x.c.pg (oracle U) x.c.tp sk x.c.adv x.c.pk Q ok.pk ok.floor ok.low h]

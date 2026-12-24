@@ -63,11 +63,12 @@ theorem on_menu (p : Place) (y : (row c ss U d p).Outcome)
   simp only [response,joined,located _ _ _ use,e,sb,portion,if_pos use,dif_pos lt,atTime,Option.getD_some]
   have safe := patch_safe c ss U V (Coupled.preserved c ss U d V cp) p y h
   have ht : z.layout.FromTable a u U := ⟨fun _ _ _ => rfl,fun _ _ => rfl⟩
-  have active : actualMask c ss V p := by
+  -- `active` is passed as a tactic block: elaborating a hypothesis of type
+  -- `actualMask c ss V p` as a term makes `whnf` enumerate the finset of tables.
+  have agree := ok p (by
     rw [patch_mask c ss U V (Coupled.preserved c ss U d V cp)]
     simp only [actualMask,bits,Config.good,successes,mem_filter,mem_univ,true_and]
-    exact ⟨y,h⟩
-  have agree := ok p active q use
+    exact ⟨y,h⟩) q use
   apply answered a u U V H safe ht q agree _ (public_forward s.grant es) clear
   intro _ off
   obtain ⟨k,hk,hv⟩ := empty_key z.layout a u q use off
