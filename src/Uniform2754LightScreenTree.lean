@@ -193,12 +193,17 @@ theorem htCtx_ask_unframed (l tree : Nat) (nds : List Node) :
   exact wireCircuit_unframed 1 (by decide) KIND_H_HT l tree i (k - 1) n [a, b]
 
 /-- UNTESTED. The terminal search of the physical signer is unframed. -/
+set_option maxHeartbeats 2000000 in
 theorem searchTop_unframed (h : Hash) (xs : List Value) :
     PathIn h (fun q => frame q = none) (searchTop xs) := by
   unfold searchTop
-  exact pathIn_map h _ _ _ (searchP_unframed h _ (htCtx_ask_unframed _ _ _) _ _)
+  exact pathIn_map h (fun q => frame q = none) (Option.map (Picked.mk xs))
+    (searchP (htCtx 3 0 (xs.map toNode)) (htShape 3) 9)
+    (searchP_unframed h (htCtx 3 0 (xs.map toNode))
+      (htCtx_ask_unframed 3 0 (xs.map toNode)) (htShape 3) 9)
 
 /-- UNTESTED. The root of the physical signer is unframed, with no premise. -/
+set_option maxHeartbeats 2000000 in
 theorem root_unframed (h : Hash) (sk : SecretKey) :
     PathIn h (fun q => frame q = none) (Alias29.Images.Tree.root sk) :=
   root_unframed_of_search h sk (fun xs => searchTop_unframed h xs)
