@@ -2752,6 +2752,7 @@ globs = [
   "Uniform2753ScalarJoint",
   "Uniform2753Scan",
   "Uniform2753Screen",
+  "Uniform2753ScreenBridge",
   "Uniform2753ScreenCount",
   "Uniform2753ScreenRow",
   "Uniform2753ServiceOffset",
