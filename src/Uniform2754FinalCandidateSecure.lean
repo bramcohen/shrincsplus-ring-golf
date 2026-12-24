@@ -65,6 +65,7 @@ structure Coupling (z : Service) (opponent : Adversary _root_.Alias29.U2754.Imag
           (fun k => Pr[InstallGame.wins Q | refreshedTrial z opponent (saltPositions z opponent) k])) +
         ENNReal.ofReal ((((Q-2:ℕ):ℚ)*perAction):ℝ)
 
+/-- The candidate is ideal-secure for every opponent and every `Q ≥ 1`. For `3 ≤ Q ≤ 2^127+2` this is `fundedMessagesGlobal21` with the coupling; for larger `Q` the bound exceeds one; for `Q < 3` it uses the premise `kg`, a floor of three calls for the key generation of the candidate (a premise on the keygen of `z`). -/
 theorem candidateIdealSecure (z : Service) (okRun : ∀ k, LocalMatches z k)
     {d1 fourPrice threePrice residualPrice : ℚ}
     (high : largeBill (during deepRate) ≤ d1/10^6)
