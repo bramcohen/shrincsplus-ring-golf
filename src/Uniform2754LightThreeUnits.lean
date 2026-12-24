@@ -25,10 +25,18 @@ def storedUnits (base tags : Fin 3 → ℕ → Menu) (hits : Fin 3 → ℕ → �
     (b : ℕ) (i : Fin 3) :=
   leastUnit (storedRatio base tags hits b i) (billWeight 2 i.val) (stagePair b)
 
+theorem storedRatio_zero (base tags : Fin 3 → ℕ → Menu) (hits : Fin 3 → ℕ → ℕ) (i : Fin 3) :
+    storedRatio base tags hits 0 i =
+      (rootSparse (Event.width i) (rootMenu ((three base).base i 6) (hits i)),
+        (Event.width i)^3 * advanceUnit (Event.width i) 0 3 (H 3)) := by
+  unfold storedRatio
+  exact if_pos rfl
+
 theorem storedRows (base tags : Fin 3 → ℕ → Menu) (hits : Fin 3 → ℕ → ℕ) :
-    let a := storedUnits base tags hits
-    (∀ i, rootRow (Event.width i) (hits i) ((three base).base i 6) i (a 0 i) = true) ∧
-    (∀ i, middleStrip base tags a i = true) ∧ sixChecks (a 6) = true := by
+    (∀ i, rootRow (Event.width i) (hits i) ((three base).base i 6) i
+      (storedUnits base tags hits 0 i) = true) ∧
+    (∀ i, middleStrip base tags (storedUnits base tags hits) i = true) ∧
+    sixChecks (storedUnits base tags hits 6) = true := by
   have paid (b : ℕ) (hb : b < 7) (i : Fin 3) :
       rowOk (storedRatio base tags hits b i) (billWeight 2 i.val) (stagePair b)
         (storedUnits base tags hits b i) = true := by
@@ -47,7 +55,10 @@ theorem storedRows (base tags : Fin 3 → ℕ → Menu) (hits : Fin 3 → ℕ �
         if_neg (show b ≠ 7 by omega)] using hd
     · rw [billWeight, dif_pos i.isLt]
       exact (Load.commonPrice i 2 * Load.unitCap i * 10^6).den_pos
-  refine ⟨fun i => paid 0 (by decide) i, ?_, ?_⟩
+  refine ⟨fun i => ?_, ?_, ?_⟩
+  · have h := paid 0 (by decide) i
+    rw [storedRatio_zero] at h
+    exact h
   · intro i
     apply (middleStrip_iff _ _ _ _).mpr
     intro b lo hi
