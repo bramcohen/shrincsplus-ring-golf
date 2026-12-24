@@ -23,7 +23,7 @@ theorem total_le_firstAmounts (A : TicketInputs) (t : Fin 28) (cache : Window �
     · subst b
       simp only [bill, autoBill]
       apply FitMenu.unit_mono
-      simp only [ratio, B, dif_pos hj, ticketRatio, if_pos rfl]
+      simp only [ratio, B, dif_pos hj, ticketRatio, if_pos rfl, ↓reduceIte]
       exact ⟨checks ⟨j,hj⟩, rfl⟩
     · simp only [bill, autoBill, ratio, B, dif_pos hj, ticketRatio, if_neg h, le_refl]
   unfold total
