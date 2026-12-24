@@ -21,7 +21,7 @@ theorem posted_le_retained {choose : Guide} {Y : Band → Tables} {E : LossDeck}
   refine posted_le_of_bands (price := amount Y E) ?_
   intro j
   by_cases h : j.val < 3
-  · refine (Offset.directPrice choose h (Y j) (plain j h)).trans (le_of_eq ?_)
+  · refine (Cohorts.directPrice choose h (Y j) (plain j h)).trans (le_of_eq ?_)
     rw [amount, if_pos h, mul_div_cancel_right₀ _ (by norm_num)]
   · have hj : 3 ≤ j.val := not_lt.mp h
     rw [amount, if_neg h, mul_div_cancel_right₀ _ (by norm_num)]
