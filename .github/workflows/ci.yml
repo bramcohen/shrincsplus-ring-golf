@@ -23,6 +23,20 @@ jobs:
       - name: Check lakefile.toml globs
         run: python3 tools/buildable.py --check-globs
 
+      - name: Check missing imports and report unimported exclusions
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # The initial PR introduces the allowlist; subsequent changes may only shrink it.
+          path=tools/missing_imports.txt
+          base_path=$(git ls-tree --name-only "$BASE" -- "$path")
+          if [ -n "$base_path" ]; then
+            git show "$BASE:$path" > "$RUNNER_TEMP/base-imports.txt"
+            python3 tools/check_imports.py --base-allowlist "$RUNNER_TEMP/base-imports.txt"
+          else
+            python3 tools/check_imports.py
+          fi
+
       - name: Print buildable closure summary
         run: python3 tools/buildable.py --summary
 
