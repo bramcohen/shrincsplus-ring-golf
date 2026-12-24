@@ -55,17 +55,17 @@ The hypothesis `fit` is supplied by either wrapper (`fit_route21`, `fit_pooled`)
 theorem candidateIdealSecureFit_ge (z : Service) (okRun : ∀ k, LocalMatches z k)
     (fit : ∃ room : ℚ, Reentry.Ledger2754.Fits room ∧ 0 ≤ room + Draw2754.gain)
     (coupling : ∀ (opponent : Adversary _root_.Alias29.U2754.Images.Kept.size) (Q : ℕ),
-      3 ≤ Q → Q-2 ≤ 2^127 → Nonempty (Coupling z opponent Q))
+      3 ≤ Q → Q-2 ≤ 2^127 → HasCoupling z opponent Q)
     (opponent : Adversary _root_.Alias29.U2754.Images.Kept.size) (Q : ℕ) (low : 3 ≤ Q) :
     Pr[fun r : Bool × ℕ => r.1 = true ∧ r.2 ≤ Q |
         _root_.Alias29.Contest.experiment (candidateRun z) opponent] ≤
       (Q : ENNReal) / 2 ^ SECURITY_BITS := by
   rw [←normalize]
   by_cases hi : Q-2 ≤ 2^127
-  · obtain ⟨c⟩ := coupling opponent Q low hi
-    letI := c.fin
+  · obtain ⟨E0, fin0, dist0, basis0, dispatch0, exec0, global0⟩ := coupling opponent Q low hi
+    letI := fin0
     exact fundedMessagesGlobalFit21 (Q := Q) (z := z) (opponent := opponent)
-      c.dist c.basis c.dispatch c.exec fit low hi c.global okRun
+      dist0 basis0 dispatch0 exec0 fit low hi global0 okRun
   refine probEvent_le_one.trans ?_
   rw [←ENNReal.ofReal_one]
   apply ENNReal.ofReal_le_ofReal
@@ -82,7 +82,7 @@ The hypothesis `fit` is supplied by either wrapper (`fit_route21`, `fit_pooled`)
 theorem candidateSecurityMachineFit (z : Service) (okRun : ∀ k, LocalMatches z k)
     (fit : ∃ room : ℚ, Reentry.Ledger2754.Fits room ∧ 0 ≤ room + Draw2754.gain)
     (coupling : ∀ (opponent : Adversary _root_.Alias29.U2754.Images.Kept.size) (Q : ℕ),
-      3 ≤ Q → Q-2 ≤ 2^127 → Nonempty (Coupling z opponent Q))
+      3 ≤ Q → Q-2 ≤ 2^127 → HasCoupling z opponent Q)
     (layout : ShrincsGolf.Layout) (image : Program → ShrincsGolf.Riscv.Image)
     (hout : ∀ (h : Hash) (p : Program) (input : ShrincsGolf.Input _root_.Alias29.U2754.Images.Kept.size p),
       (evalWithAnswerFn h
