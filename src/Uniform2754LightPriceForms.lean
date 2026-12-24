@@ -23,7 +23,7 @@ open CellMirrors in
 theorem priceTile_last (A : BankLoad) (t : Fin 28) (d : ℕ) (h : Bool) (price : Window → ℕ) (k x : ℕ) :
     A.priceTile t d (fun F => F.last h) price k x =
       windowTile (t.val+1) k x fun w =>
-        decide (common (A.cells (t.val+1) h) d (t.val+1) h false w * 3999 ≤ price w) := by
+        decide (CellMirrors.common (A.cells (t.val+1) h) d (t.val+1) h false w * 3999 ≤ price w) := by
   unfold priceTile
   rfl
 
@@ -48,7 +48,7 @@ theorem firstPriceTile_common (A : BankLoad) (t : Fin 28) (d : ℕ) (cache : Win
       (List.range (min x 1+1)).all fun a =>
       (List.range (min y 1+1)).all fun b =>
       (List.range (min z 1+1)).all fun c =>
-        decide (common (A.cells (t.val+1) false) d (t.val+1) false true
+        decide (CellMirrors.common (A.cells (t.val+1) false) d (t.val+1) false true
           (Paired.Duty.start ⟨⟨k,x,y,z⟩,a,b,c⟩) ≤ cache ⟨k,x,y,z,a,b,c⟩ + 0) := by
   unfold firstPriceTile
   rfl
