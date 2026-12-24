@@ -36,7 +36,7 @@ theorem markedRowCheck_of_tiles (F : FittedLoad) (t : Fin 28) (hits : Fin 3 → 
   have num : (F.markedCharge t hits T W b i).1 ≤ tileTotal (t.val+1) v := by
     by_cases h : b = 7
     · subst b
-      simpa only [markedCharge, if_neg (by decide : ¬ (7 : ℕ) = 0), if_pos rfl, ↓reduceIte, A, fee] using bound
+      simpa only [markedCharge, if_neg (by decide : ¬ (7 : ℕ) = 0), if_pos rfl, ↓reduceIte, Nat.reduceSub, A, fee] using bound
     · simpa only [markedCharge, if_neg (Nat.ne_of_gt hb), if_neg h, FitMenu.pairedAmount, A, fee] using bound
   have den : (F.markedCharge t hits T W b i).2 =
       (if b = 7 then 2^(192+144) else 2^192 * advanceUnit (Event.width i) b (t.val+1) (H (t.val+1))) := by
