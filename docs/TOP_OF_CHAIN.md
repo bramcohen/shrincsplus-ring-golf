@@ -242,14 +242,16 @@ The price inequalities of checklist 2.1 land in a second price system, `Inputs` 
   and Batched:9-21). `four` + 0.123 is the retained line: `four26` (`Uniform2754OrdinaryHistoryProbePickFundedLedger.lean:57`)
   gives `tableCost actualFour ≤ (four + 0.123)/10^6`, and `retained_exact` (`Uniform2754FinalLoads21.lean:13`) equates
   that cost with `Σ retainedAt / 10^6`, the left side of `Inputs.retained` (Fit.lean:17), so `four` = warm + terminal
-  = 951.624 + 117.578906 = 1,069.202906. `three` is the triple line, 1,870.230649: `physicalThree` and `tripleRows` use
+  = 951.624 + 117.578906 = 1,069.202906. This is a booking correspondence only: in Lean the link runs posted →
+  actual (`four26` is a one-way `≤`, then `retained_exact`), so a bound on `Σ retainedAt` does not give `four`
+  (finding a, section 15). `three` is the triple line, 1,870.230649: `physicalThree` and `tripleRows` use
   the same `shape j 3` rows (`Uniform2754OutsideTripleResidual.lean:10-14`, `Uniform2754ChainPhysicalInvoiceSplit.lean:10`;
   no equality lemma on `main`, inferred from the definitions); `physicalThree` also zeroes loads ≤ 2 and rows
   outside `inRange` (Residual:10-12) and `tripleRows` has no such guards, so the two agree only if
   `occurrenceCost` already vanishes there, which was not checked. `other` is complete + gap + late + 9.199 = 2,037.878258:
   `residualSplit` (`Uniform2754OutsideTripleResidualSplit.lean:93`) splits `totalResidual` into minor + long + gap +
   edge, and `edgeSplit` / `edgeBound` (`Uniform2754OutsideTripleEdgePrice.lean:81`, :107) give edge = edge row 0 +
-  `Edge.late` ≤ 9.199 μG + `Edge.late`; minor + long against `otherRows` and gap against `gapRows` are the same row
+  `Edge.late` ≤ 9.199 μG + `Edge.late` (given the excluded `Uniform2754OutsideTripleEdgeTable`, `tables/EXCLUDED.csv:458`); minor + long against `otherRows` and gap against `gapRows` are the same row
   families (Split.lean:11-13), equality not stated (inferred). Sum: 1,069.202906 + 1,870.230649 + 2,037.878258 + 0.123
   = 4,977.434813 = `batchedTargets.total` (Budget:32-33). Lean ties only `three` + `other` as a whole: both sides bound
   `tableCost otherLayers` through `outsideSigned` (`Uniform2754FinalBalance21.lean:22`), via `actualSplit` in
@@ -266,19 +268,43 @@ The price inequalities of checklist 2.1 land in a second price system, `Inputs` 
   step `fundedRun21` builds from `four`, `three`, `other` (FinalRun21:75-79). So on the single-hypothesis form the price
   side of the top is `batchedFit` applied to a term of `Inputs batchedTargets` and the deep bound; no such term is
   constructed on `main`.
-- **Two routes to `Fits`.** `replayFits Policy.route21` (`Uniform2754ReplayLedger.lean:9`; FinalRun21:82):
-  lo ≤ 4,980, hi ≤ 2,731, pool lo + hi ≤ 5,765.18678 (:66). `checkedFits`
+- **Two routes to `Fits`.** `replayFits Policy.route21` (`Uniform2754ReplayLedger.lean:9-13`; FinalRun21:82):
+  lo ≤ 4,980, hi ≤ 2,731, and `Fits` at room 5,385.27079 − 151/138·(lo + hi) + (14,068.57192 − direct) − gain. The
+  pool lo + hi ≤ 5,765.18678 (FinalRun21:66) is the break-even of 0 ≤ room + gain at direct = 13,145.55862, that is
+  (19,453.84271 − 13,145.55862)·138/151 = 5,765.186784 rounded down (unreduced form at
+  `Uniform2754FinalJoined21.lean:38`), closed at FinalRun21:98; it is not an independent constraint. `checkedFits`
   (`Uniform2754SmallPanelChecked.lean:14`) via `pooledBoth` (`Uniform2754ChainDetailedLedger.lean:52`),
   the route of `fit`: hi ≤ 2,732.58277, lo + hi ≤ 6,237.8397285, no cap on lo. Same ledger and budget
   (19,453.84271); they differ in the caps above and in the certificate for the direct-table charge, 13,145.55862
   (`Policy.sevenPrice`, `Uniform2754ReplaySeven.lean:37`) against `S9.ceiling` (ChainDetailedLedger:34).
+  The replay prices the loads it replays by `fullEarlyPrice` and every other load by `literalPrice`
+  (`Uniform2754ReplaySet.lean:16-17`; index i is load i + 1, :10-12). Steps on `main` (read 24 Dec): `three`
+  (indices 16 to 18, loads 17 to 19; `Uniform2754ReplayThree.lean:9`, :24) 13,851.75886; `four` (+ load 16)
+  13,655.59566; `five` (+ load 20) 13,463.56143; `six` (+ load 15) 13,304.22707; `seven` (+ load 21) 13,145.55862
+  (ReplaySeven:38); the `true` lane is 31,078.74138 throughout. No replay of further loads is on `main`. The store
+  route's `Checks store` (`allPages`, `Uniform2754SmallPanelComplete.lean:51`) is built from page checks for loads
+  2 to 28 (`completeLoads`, `Uniform2754SmallPanelActive.lean:20-34`).
+  24 Dec, by an exact evaluation of the replay price outside Lean, validated against the five replay bounds on
+  `main` to their fifth-decimal rounding: needed beyond the seven replayed loads, 246.449 (13,145.55862 − 246.449
+  = 12,899.11, the direct at which `replayFits` admits the batched lo + hi = 5,990.416813); savings from replaying
+  load 22: 122.772, load 14: 117.085, load 23: 89.260; loads 14, 22, 23 together give 12,816.441 against the
+  12,899.11 the larger pool needs. Replaying all 28 loads would give 12,509.57. Certificate families for loads 14,
+  22, 23 (indices 13, 21, 22) are written on the public branch `bramcohen/amine` and are being built; not on
+  `main`, not yet confirmed.
 - **The totals.** Older targets: 4,600.169605 + 1,011.982 = 5,612.151605, inside the route21 pool by
   153.035175. Batched (`batchedDeep`, Batched:21): 4,977.434813 + 1,012.982 = 5,990.416813, over the
   route21 pool by 225.230033, inside the `pooledBoth` pool by 247.4229155. So `fundedMessages21` as stated
   on `main` can be instantiated only at the older figures; the margins quoted elsewhere (`batchedReserve`,
   Batched:23, = 6,237.8397285 − 4,977.435 − 1,012.982 = 247.4227285 against the total rounded up to a
   thousandth, which `batchedRoom`, :27-31, proves non-negative; the [CHAIN_PLAN.md](CHAIN_PLAN.md) gap sheet,
-  and row A3 of the checklist's risk table) are against the 6,237.84 pool.
+  and row A3 of the checklist's risk table) are against the 6,237.84 pool. The statement just made is about the
+  top as stated (replay route). `main` does have the store route as a theorem: `allPagesFit`
+  (`Uniform2754SmallPanelComplete.lean:53`), whose only hypotheses are `Screened lo hi`, hi ≤ 2,732.58277 and
+  lo + hi ≤ 6,237.8397285 (no cap on lo), gives the same `Ledger2754.Fits` and 0 ≤ room + `Draw2754.gain` (:56);
+  5,990.416813 is inside it by 247.4229155. What is off `main` is the top restated on it (FinalRun21:82 and :98,
+  and the caps at FinalRun21:65-66, repeated at `Uniform2754FinalGuide21.lean:61-62`, `…FinalFixed21.lean:94-95`
+  and `…FinalMessages21.lean:82-83`). Its cost is the closure (excluded store, data and mean tables; Cost below),
+  not mathematics.
 - **The rebased variant is small.** In the proof body of `fundedRun21` only lines 82 (`replayFits`) and 98
   (`linarith only [pool]`) are route-specific; the statement's `cap1`, `cap2` and `pool` (:65-66) are route21's
   too. The variant, `Screened lo hi` with the two `pooledBoth`
@@ -295,7 +321,11 @@ The price inequalities of checklist 2.1 land in a second price system, `Inputs` 
   side, `h : Inputs batchedTargets` and `deep : largeBill (during deepRate) ≤ batchedDeep/10^6`, and the
   reduction side, `okRun`, `kg` (keygen floor), `coupling`, and `hout` / `hcalls` for a chosen layout and image.
   Written, unbuilt.
-- **Cost.** `S9.ceiling` is not defined in public `src/`. `Uniform2754ChainDetailedMatch.lean:2-3`
+  24 Dec: `fundedMessages21Pooled` and the rest of an eighteen-module Pooled chain (pool lo + d1 ≤ 6,237.8397285
+  via `Small.Panel.allPagesFit`) are written on `bramcohen/amine` and compile in a preview build; not on `main`;
+  isolated confirmation pending.
+- **Cost.** The namespace `ChainDetailed.S9` is public (`Uniform2754ChainDetailedFinish.lean:3`), but `S9.ceiling`
+  and `Mean.ceiling` (used at ChainDetailedLedger:9, :44) are not defined in public `src/`. `Uniform2754ChainDetailedMatch.lean:2-3`
   imports the excluded `Uniform2754ChainDetailedData` and `Uniform2754ChainCompactStoreRoot`
   (`tables/EXCLUDED.csv:279`, :277; generator unknown), and `batchedFit`'s import closure reaches 71
   excluded modules beyond the top's, among them `Uniform2754ChainCompactStore1`–`10` (:267-276). So this route
@@ -316,9 +346,9 @@ Basis: *read* in source, *from checklist* (not re-read), *inferred*, *not read*.
 | complete | `complete` (`Uniform2754CompleteInvoice.lean:77`) | ≤ 376.549258 | 376.549258 | `∀ i, ∃ ticks, Paid i ticks` | no | read |
 | gap | `checkedInvoice` (`Uniform2754IncompleteD1CellCheck.lean:52`) | ≤ 508.13 | 508.13 (482 in `Prices.targets`) | `book : hasPrices`, per-cell `CellCheck` | no | read |
 | late | `weightedLate` (`Uniform2754ChainLateProofDpWeightedClose.lean:12`) | `Edge.late * 10^6 ≤` 1,144 | 1,144 | `d` (pooled direct ≤ 723609753) and `inc` (pooled incomplete ≤ 384789314); the projected piece comes from the uncommitted module it imports. Split in checklist 2.1.1 as O3 (direct recurrence, loads 7 to 28) plus glue (O4, O5) and two generated modules not committed (O1, O2); `weightedLateClosed` is written without hypotheses on a public branch, unverified; the O5 piece `weightedIncompleteClosed` is written, unbuilt, on `bramcohen/amine` | no | read (the two hypotheses); the O1 to O5 split from checklist |
-| warm | `withFinal` (`Uniform2754ChainWarmProofTraceLimited.lean:185`), joint with terminal, no callers; `Tight.invoice` (`Uniform2754ChainWarmProofInvoice.lean:60`) is superseded (its load-3 cap is below the only named load-3 witness, `Bulk.loadThree`; `fastWitness`, `Uniform2754ChainWarmProofTraceReady.lean:46`, builds witnesses from further hypotheses) | `Σ retainedAt ≤ charge D K (bill …) + dutyPrice E` + 0.123 | 951.624 | `now : Current` (no producer; by reading, false for the unpatched sources), a numeric evaluation of `charge`'s sum; `Due` and `Correct grid` are proved. The `Radius.retain` route (`Uniform2754ChainRadiusProofTenBudget.lean:41`) takes no `Current`: open there is a numeric bound of `directPrice …` (checklist 2.1.2) | no | read; the 958.920 proof on a branch from checklist |
+| warm | `withFinal` (`Uniform2754ChainWarmProofTraceLimited.lean:185`), joint with terminal, no callers; `Tight.invoice` (`Uniform2754ChainWarmProofInvoice.lean:60`) is superseded (its load-3 cap is below the only named load-3 witness, `Bulk.loadThree`; `fastWitness`, `Uniform2754ChainWarmProofTraceReady.lean:46`, builds witnesses from further hypotheses) | `Σ retainedAt ≤ charge D K (bill …) + dutyPrice E` + 0.123 | 951.624 (a target, Batched:14; no theorem on `main` concludes it; `Tight.invoice`, conditional and superseded, concludes 920.097) | `now : Current` (no producer; by reading, false for the unpatched sources), a numeric evaluation of `charge`'s sum; `Due` and `Correct grid` are proved. The `Radius.retain` route (`Uniform2754ChainRadiusProofTenBudget.lean:41`) takes no `Current`: open there is a numeric bound of `directPrice …` (checklist 2.1.2) | no | read; the 958.920 proof on a branch from checklist |
 | terminal | `Radius.allocation` (`Uniform2754ChainRadiusProofTenBudget.lean:32`), no callers; enters the warm line as `dutyPrice E` (`Uniform2754ChainRimForecast.lean:37`) | `dutyPrice chargedDeck ≤` 117.578906 | 117.578906 | `cost` (per-row charge ≤ `q i`) and `budget` (`Σ q ≤` target); `cost` is reflexive at `q := rowCharge`, so one numeric fact: Σ over loads 3 to 28 of `rowCharge i` ≤ 117.578906, undischarged | no | read |
-| deep | same expression as `high` | as `high` | 1,012.982 (`batchedDeep`; 1,011.982 in `liveFit`) | as `high` | no | read (same suppliers and hypotheses as `high`) |
+| deep | same expression as `high` | as `high` | 1,012.982 (`batchedDeep`, Batched:21, which is 1,011.982 plus one μG for the ordered early cells, :20); 1,011.982 is the deep of `liveFit` (Fit:29), `target2753` (`Uniform2753Budget.lean:27`), `reserve2753` (:13), `factoredFit`, `mixedFit` and `room` (Budget:58), and is 0.00282 below the 17 Dec forecast 1,011.98482 (`docs/archive/Uniform2754GapSheetD1.md:13`) | as `high` | no | read (same suppliers and hypotheses as `high`) |
 
 The hypothesis-free bounds on these quantities are finiteness guards, not prices: `actualResidualCeiling`
 (`Uniform2754OutsideTripleActual.lean:10`, `totalResidual * 10^6` ≤ about 8·10^29), `residualNumber`
@@ -604,7 +634,8 @@ existing ladder (Guide, Resampled, Messages). What sections 3 and 5 say `receipt
 
 Theorems on `main` with no hypotheses (or only `0 < unit`) whose content feeds an open price input. This
 was read, not built (24 December, `src/` at `94e5b0db`); file:line re-checked by grep. Only direct imports
-were checked against `tables/EXCLUDED.csv`; "closed" for a row that imports an excluded module means closed
+were checked against `tables/EXCLUDED.csv` (this missed `Uniform2754OutsideTripleEdgeTable`, three imports below
+`Edge.checked`; for the five rows added 24 Dec before `rates` the caveat is from a transitive import scan, no build); "closed" for a row that imports an excluded module means closed
 given that module. Paths are under `src/`.
 
 | Name | File:line | Establishes | Feeds | Caveat |
@@ -629,6 +660,11 @@ given that module. Paths are under `src/`.
 | `HighSource.count` | `Uniform2754HighSourceJointLedger.lean:69` | table total = 1,426,764,342 ticks | deep / high | |
 | `HighSource.price` | `Uniform2754HighSourceJointLedger.lean:70` | ticks/2^20 + `correction` ≤ 1,361 | deep / high (the arithmetic half of `repriced`) | |
 | `Policy.sevenPrice` (`sixPrice`, :20, the same kind) | `Uniform2754ReplaySeven.lean:37` | replay table price ≤ 13,145.55862 (`false`) and ≤ 31,078.74138 (`true`) | top (`replayFits`) | |
+| `Edge.checked` (numeric part `numeric`, :63, by `decide +kernel`) | `Uniform2754OutsideTripleEdgePrice.lean:65` | edge row 0 ≤ 9.199 μG | other (edge) | given the excluded `Uniform2754OutsideTripleEdgeTable` (EdgePrice:1 imports EdgeBound, EdgeBound:1 imports EdgePay, EdgePay:1 imports the table; `tables/EXCLUDED.csv:458`, generator unknown), so not from a fresh clone |
+| `edgeSplit`, `edgeBound` | `Uniform2754OutsideTripleEdgePrice.lean:81`, :107 | `outsideEdge` = edge row 0 + `late` ≤ 9.199 μG + `late` | other (edge), late | as `Edge.checked`; no theorem on `main` combines the split into a bound on `other` |
+| `residualSplit` | `Uniform2754OutsideTripleResidualSplit.lean:93` | `totalResidual` = minor + long + gap + edge (identity) | other | import scan finds no module outside `src/` in its closure apart from the external `VCVio` package |
+| `minorZero`, `longZero` | `Uniform2754OutsideTripleResidualSplit.lean:50`, :57 | minor cost 0 at loads n < 4; long cost 0 at n < 10 for `inRange j` | other | range guards only; same module as `residualSplit` |
+| `error26` | `Uniform2754OrdinaryHistoryOmitCharge.lean:33` | `tableCost (errorRate 26 1664) ≤` 0.123 μG | four (the 0.123 fee, used by `four26`) | import scan as for `residualSplit` |
 | `rates` | `Uniform2754TransportBottomDriverOuterPhysicalExpense.lean:31` | `leafRate ≤ rootRate`, `0 ≤ rootRate`, `2^127·rootRate ≤ 2.501` | top (expense) | |
 
 Range guards only (unconditional in effect): `charge_fit`
@@ -994,9 +1030,9 @@ three, complete and incomplete repeat the reads summarised in checklist 2.1.3 to
 
 | Item | Top input (file:line) | Bridge on `main` | Open hypotheses | Kind |
 |---|---|---|---|---|
-| late (2.1.1) | `other` (FinalMessages21:81) | yes, for the late part: `residualSplit` (`Uniform2754OutsideTripleResidualSplit.lean:93`) and `edgeSplit` / `edgeBound` (`Uniform2754OutsideTripleEdgePrice.lean:81`, :107) | 5 (O1 to O5) | O1 numeric with Lean, O2 numeric, O3 mathematics, O4 Lean, O5 Lean |
+| late (2.1.1) | `other` (FinalMessages21:81) | yes, for the late part: `residualSplit` (`Uniform2754OutsideTripleResidualSplit.lean:93`) and `edgeSplit` / `edgeBound` (`Uniform2754OutsideTripleEdgePrice.lean:81`, :107), the latter given the excluded `Uniform2754OutsideTripleEdgeTable` (section 11) | 5 (O1 to O5) | O1 numeric with Lean, O2 numeric, O3 mathematics, O4 Lean, O5 Lean |
 | retained (2.1.2) | `four` (FinalMessages21:79) | no, and the direction is wrong (finding a below) | 4 | warm figure and terminal sum numeric; `Current` and the posted-side bridge Lean |
-| three (2.1.3) | `three` (FinalMessages21:80) | no; `tripleRows_actual` is on `bramcohen/amine` (compiled there 23 and 24 Dec) | 3: the `Menus` choice, `cap`, the 25-row bound (plus a computable mirror) | Lean, mathematics, numeric |
+| three (2.1.3) | `three` (FinalMessages21:80) | no; `tripleRows_actual` is on `bramcohen/amine` (compiled there 23 and 24 Dec) | 3: the `Menus` choice, `cap`, the 25-row bound (plus a computable mirror) | Lean, mathematics, numeric; all levels rest on the literal allowance tables `tripleWord` / `tripleTicks` / `reserveTicks` (`Uniform2754ChainThreeInvoice.lean:71-101`), committed with no generator on `main` (numeric, unreproduced table; Three below) |
 | complete (2.1.4) | `other` (FinalMessages21:81) | no; `completeRows_actual` and `residual_bridge` are on `bramcohen/amine` | 1 family: 25 `Paid` terms | cells mathematics, totals numeric |
 | incomplete (2.1.5) | `other` (FinalMessages21:81) | no; `gapRows_actual` and `residual_bridge` are on `bramcohen/amine` | 2 families: `book : hasPrices` and 2,016 `CellCheck` terms | `hasPrices` Lean (over an uncommitted module); `CellCheck` numeric (likely needs a mirror) |
 | deep (2.1.6) | `high` (FinalMessages21:77) | not needed: the same proposition | 4 on `repriced` | Lean, numeric, mathematics, numeric; `repriced` stops at 1,361, above 1,012.982 whatever the hypotheses, so mathematics on the accounts route (off `main`) dominates |
@@ -1005,14 +1041,16 @@ three, complete and incomplete repeat the reads summarised in checklist 2.1.3 to
 batchedTargets.late`, through `pooledFitAt` (`Uniform2754ChainLateProofDpPooled.lean:61`) and `pooled_split`
 (:18, an equality with no hypotheses); the sum check is `decide +kernel`. To the top: `residualSplit` gives
 `totalResidual` = minor + long + gap + edge, and `edgeSplit` / `edgeBound` give edge = edge row 0 + `Edge.late` ≤
-9.199 μG + `Edge.late`, with no hypotheses. Not elaborated: that `Edge.late` inside `…Lag.Physical.Late.Rows`
+9.199 μG + `Edge.late`, with no hypotheses but given the excluded `Uniform2754OutsideTripleEdgeTable` (EdgePrice:1 imports EdgeBound, EdgeBound:1 imports EdgePay, EdgePay:1 imports the table; `tables/EXCLUDED.csv:458`, generator unknown), so not from a fresh clone; no theorem on `main` combines the split into a bound on
+`other`, and nothing imports `weightedLate`'s module. Not elaborated: that `Edge.late` inside `…Lag.Physical.Late.Rows`
 resolves to `Triple.Edge.late` (`def late`, EdgePrice:78) is inferred from the namespace nesting; the only
 `…Edge` namespace in `src/` is `Triple.Edge`, and `Prices.low` (`Uniform2754ChainPhysicalInvoiceBudget.lean:35`,
 its `latePrice` at :37) uses the same name. `other` as a whole still waits for complete and incomplete. Open:
 O1 `weightedProjection` (pooled projected ≤ 89609654), from the uncommitted generated module imported at
 WeightedClose:1; O2 `directTotals` / `directAmounts`, from an uncommitted generated module; O3 `hi` of
 `weightedDirect` (`Uniform2754ChainLateProofDpDirectBound.lean:42`), the direct recurrence for loads 7 to 28,
-with no producer on `main`; O4 `lo` of `weightedDirect` (DirectBound:40), loads 3 to 6, totals committed and glue
+with no producer on `main` (24 Dec, outside Lean: an independent exact replay reproduces all 66 numerators of the
+direct bound; checklist 2.1.1); O4 `lo` of `weightedDirect` (DirectBound:40), loads 3 to 6, totals committed and glue
 unwritten; O5 `series` of `weightedIncomplete_of_series` (`Uniform2754LateIncompleteSeries.lean:18`), loads 7 to
 28, glue unwritten on `main` (`weightedIncompleteClosed` is on `bramcohen/amine`, unbuilt). Load ranges and units
 match (dates j ≥ 32 and loads ≥ 3 on both sides; ticks are 2^-20 μG, equated exactly by `pooled_split`).
@@ -1030,7 +1068,16 @@ reflexivity at `q := rowCharge`); and the posted-side bridge (finding a). Load r
 **Three.** Chain end `byGrid` (`Uniform2754ChainThreeGrid.lean:184`), `totalCost tripleRows ≤` 1,870.230649.
 The top takes `Triple.actualThree` (`Uniform2754OutsideTripleResidual.lean:14`), which keeps load 3
 (:10-12); no file on `main` names both `actualThree` and `tripleRows`. Open: a `Menus` term, the per-row `cap`,
-and the 25-row overrun bound, which as written likely needs a computable mirror (checklist 2.1.3).
+and the 25-row overrun bound, which as written likely needs a computable mirror (checklist 2.1.3). Every level
+rests on the literal tables `tripleWord` (`Uniform2754ChainThreeInvoice.lean:71-96`), `tripleTicks` (:98-99) and
+`reserveTicks` (:100-101), which `tripleBudget` (:119) sums against the target; no generator on `main` produces
+them and they are not in `tables/EXCLUDED.csv`. 24 Dec, by a cell-for-cell comparison outside the public tree: the
+booked table equals saved per-cell tables rounded up (1,500 cells at 2^-20 μG, 375 kept cells at 2^-32, 150 zero,
+25 reserves); the total 1,870.230649 is the exact sum 1,870.230648312717 rounded up; the 1,500 cell prices come
+from a floating-point computation that has not been reproduced and is not in the public tree. The C++ replay
+`jointcover_*.cpp` cited elsewhere as the source of 1,870.23 is an unrelated computation (corrected 24 Dec). A
+paper attempt at a computable cap (maximum over head bits) found it likely too loose at width 64 (inflation up to
+14.3% against a 2.6–5.1% row reserve); open.
 
 **Complete.** Chain end `CompleteInvoice.complete` (`Uniform2754CompleteInvoice.lean:77`), `totalCost otherRows
 ≤` 376.549258, from `∀ i, ∃ ticks, Paid i ticks`. In `Paid`, `cell` is mathematics (an event probability over
@@ -1044,12 +1091,14 @@ gapRows ≤ 50813/100`. Open: `book : hasPrices`, stated over a generated module
 **Deep.** Chain end `repriced` (`Uniform2754HighSourceJointLedger.lean:74`), ≤ 1,361, the lowest literal figure on
 `main`; `trimQuote` (`Uniform2754ChainRepairGapTrimQuote.lean:19`) gives 1,798.63972 and `poolBy`
 (`Uniform2754HighEndpointFine.lean:95`) is parametric, not evaluated. The 1,361 is fixed by the tables (`count`,
-:69, 1,426,764,342 ticks; `price`, :70), so weaker hypotheses cannot lower it. No bridge is needed: `high` and
+:69, 1,426,764,342 ticks; `price`, :70; `correction` = 28287/10^6 + 6528/2^24 = 0.028676,
+`Uniform2754HighSourceTable.lean:151`, so the table side is 1,360.697), so weaker hypotheses cannot lower it. No bridge is needed: `high` and
 `deep` of `fit` (`Uniform2754ChainPhysicalInvoiceFit.lean:20`) are the same proposition, as is `deep` of
 `batchedFit` (`Uniform2754ChainPhysicalInvoiceBatched.lean:35`, :36). Open on `repriced`: `early` (an
 `EarlyQuote` per k < 3, i < 98; its constructor `payEarly`, `Uniform2754HighSourcePay.lean:50`, has no callers),
 `joint`, `late` (a `LateBound` per endpoint) and `corr`. The booked figure needs the accounts route
-(`deep_of_accounts`, on `bramcohen/w5-owner-followups`), whose open items are in checklist 2.1.6.
+(`deep_of_accounts`, `src/Uniform2754OrderedDeepAccounts.lean:60` on `bramcohen/w5-owner-followups`, eleven
+named premises), whose open items are in checklist 2.1.6.
 
 **Finding a: retained is a direction mismatch.** The top input `four` bounds the *posted* table:
 `tableCost (posted (netComputed choose) 26) ≤ fourPrice/10^6` (FinalMessages21:79). `four26`
@@ -1071,10 +1120,12 @@ the top (`Uniform2754FinalBoard21Actual`, `…FinalRun21Actual`, `…FinalGuide2
 + 951.624 + 117.578906 + 0.123 + 9.199 = 4,977.434813 and d1 = 1,012.982, so the sum is 5,990.416813, over the
 pool by 225.230033 μG (exact fractions of the literals, checked for this section). `cap2` (lo ≤ 4,980, :82)
 passes with 2.565187 to spare at the booked warm 951.624 (at 958.920 lo is 4,984.730813 and `cap2` fails
-by 4.730813) and `cap1` (d1 ≤ 2,731) passes. So `fundedMessages21` as stated on `main` can be
+by 4.730813; replay route only: under `allPagesFit` there is no cap on lo and 5,997.712813 is inside
+6,237.8397285 by 240.1269155) and `cap1` (d1 ≤ 2,731) passes. So `fundedMessages21` as stated on `main` can be
 instantiated only at the older targets, whatever happens to the six items; the batched figures need the
 pooled-both form of the top (pool 6,237.8397285, `pooledBoth`, `Uniform2754ChainDetailedLedger.lean:52`), and
-that form of the top is on branches only (section 4, "The totals" and "The rebased variant is small").
+that form of the top is on branches only (section 4, "The totals" and "The rebased variant is small");
+`allPagesFit`, which supplies that pool, is itself on `main`.
 
 **Superseded since the read.** The read found no bridge from `otherRows` and `gapRows` to `other` and a missing
 load-3 zero for the gap. A bridge module now exists on `bramcohen/amine`: `Uniform2754LightResidualBridge`
