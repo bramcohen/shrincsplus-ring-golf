@@ -39,6 +39,14 @@ theorem refreshed_stake_eq_takeEV {S : Type} (w : Env S) (g : Game Answer) (dec 
       takeEV g dec (Local.wonAt w x.1.1 a Q
         (fun r T => liveHash sites roots cb (Salted.refreshed ok x r) fib T v y)
         (fun r T => rebate (loss (renewed (Salted.refreshed ok x r) fib T).1 v y))) := by
+  have gen : ∀ (x' : Snapshot D), x'.2.2 = some (v,y) → x'.1.1 = x.1.1 → ∀ T : DigTab,
+      expense sites roots cb a Q x' fib T loss w.coins =
+        ind (succeeds a x.1.1 Q (liveHash sites roots cb x' fib T v y) w.coins) *
+          rebate (loss (renewed x' fib T).1 v y) := by
+    intro x' hx' hk T
+    have hs : (renewed x' fib T).1.1 = x.1.1 := hk
+    unfold expense expenseAt optionPay
+    simp only [hx', weight, hs]
   rw [startTable_eq_saltSupply g]
   unfold takeEV
   apply congrArg
@@ -46,11 +54,7 @@ theorem refreshed_stake_eq_takeEV {S : Type} (w : Env S) (g : Game Answer) (dec 
   unfold stake
   apply congrArg
   funext T
-  have hr : (Salted.refreshed ok x r).2.2 = some (v,y) := hx
-  unfold expense expenseAt optionPay
-  simp only [hr, Local.wonAt, weight]
-  have hs : (renewed (Salted.refreshed ok x r) fib T).1.1 = x.1.1 := rfl
-  try rw [hs]
+  exact gen (Salted.refreshed ok x r) hx rfl T
 
 #print axioms refreshed_stake_eq_takeEV
 end
