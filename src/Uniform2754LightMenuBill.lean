@@ -118,7 +118,7 @@ theorem firstCache_bill (A : TicketInputs) (t : Fin 28) (cache : Window → ℕ)
     (A.bill t 7 i.val).2 ≤ (({ A with first := cache } : TicketInputs).bill t 7 i.val).2 := by
   simp only [TicketInputs.bill, autoBill]
   apply unit_mono
-  simp only [TicketInputs.ratio, dif_pos i.isLt, ticketRatio, if_pos rfl]
+  simp only [TicketInputs.ratio, dif_pos i.isLt, ticketRatio, if_pos rfl, ↓reduceIte]
   exact ⟨firstCache_bound _ _ _ (A.ordinary i 6) (A.wild i 6) checks, rfl⟩
 
 #print axioms firstCache_bill
