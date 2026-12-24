@@ -192,18 +192,22 @@ theorem htCtx_ask_unframed (l tree : Nat) (nds : List Node) :
   unfold wireHN
   exact wireCircuit_unframed 1 (by decide) KIND_H_HT l tree i (k - 1) n [a, b]
 
+-- `PathIn` is a recursor over the program, so a `whnf` of `PathIn h S (searchP ...)` runs the
+-- whole symbolic search (`fillP`, `nextP`, `tipP` over `htShape 3`). The search, its shape and its
+-- context are irreducible here, so the only unfolding is that of `searchTop`, done by `rw`.
+attribute [local irreducible] Alias29.Images.Tree.searchTop FieldTree.Sr.searchP
+  FieldTree.Sr.htShape FieldTree.Sr.htCtx in
 /-- UNTESTED. The terminal search of the physical signer is unframed. -/
-set_option maxHeartbeats 2000000 in
 theorem searchTop_unframed (h : Hash) (xs : List Value) :
     PathIn h (fun q => frame q = none) (searchTop xs) := by
-  unfold searchTop
-  exact pathIn_map h (fun q => frame q = none) (Option.map (Picked.mk xs))
-    (searchP (htCtx 3 0 (xs.map toNode)) (htShape 3) 9)
-    (searchP_unframed h (htCtx 3 0 (xs.map toNode))
-      (htCtx_ask_unframed 3 0 (xs.map toNode)) (htShape 3) 9)
+  have H : PathIn h (fun q => frame q = none) (searchP (htCtx 3 0 (xs.map toNode)) (htShape 3) 9) :=
+    searchP_unframed h (htCtx 3 0 (xs.map toNode)) (htCtx_ask_unframed 3 0 (xs.map toNode)) (htShape 3) 9
+  have H2 := pathIn_map h (fun q => frame q = none) (Option.map (Picked.mk xs)) _ H
+  rw [searchTop]
+  exact H2
 
+attribute [local irreducible] Alias29.Images.Tree.searchTop in
 /-- UNTESTED. The root of the physical signer is unframed, with no premise. -/
-set_option maxHeartbeats 2000000 in
 theorem root_unframed (h : Hash) (sk : SecretKey) :
     PathIn h (fun q => frame q = none) (Alias29.Images.Tree.root sk) :=
   root_unframed_of_search h sk (fun xs => searchTop_unframed h xs)
