@@ -651,7 +651,8 @@ and the source disagreed, the page follows the source.
 
 Section 14 is from reading only: it consolidates read-only reads of `src/` on `main`, 24 December;
 nothing in it was built or elaborated. Its citations were checked by opening each file at `src/` on
-`main` at `a349a0c12`; line numbers that had drifted in the reads were corrected there.
+`main` at `a349a0c12`; line numbers that had drifted in the reads were corrected there. `src/` is
+unchanged since (`git diff a349a0c12 054b5ade2 -- src` is empty), so the citations hold at `054b5ade2`.
 
 ## 14. What a concrete instance of the top theorem needs
 
@@ -659,7 +660,8 @@ Besides the price inputs (section 4) and the free data `dist`, `basis` and `disp
 `fundedMessages21` (`Uniform2754FinalMessages21.lean:71`) takes three inputs:
 
 - `exec` (:75), an execution for every run key and point;
-- `receipts` (:85), an `Evidence` per usable key, whose fields include the three *pins* `hs`, `ho`, `hk`
+- `receipts` (:85), an `Evidence` per usable key in the support of the original law (off-support keys
+  need nothing), whose fields include the three *pins* `hs`, `ho`, `hk`
   and the field `paid`;
 - `okRun` (:88), the local-matches input.
 
@@ -854,17 +856,36 @@ built from `seed`, `data` and `keep` only.
 `game` and `remains` is free by reading, and a term exists if and only if some rational `c` has
 `amount ≤ c ≤ kept`. So for a real keep the content is exactly the coupling "observed win ≤ kept award
 average":
-- `amount` is the win probability of the trial for the key;
+- `amount` is the win probability of the trial for the key. It is definitionally the observed win:
+  `fundedMessages21` calls `fundedResampled21` (`Uniform2754FinalFixed21.lean:83`), which calls
+  `fundedGuide21` (:103) with `trial := refreshedTrial z opponent sites` and `win := fun _ =>
+  InstallGame.wins Q` (:104), which calls `fundedRun21` (`Uniform2754FinalGuide21.lean:75`); there
+  `Fresh.Kept.measured` is applied at amount `observedWin trial win k`
+  (`Uniform2754FinalRun21.lean:88-94`), and `observedWin k` is `Pr[win k | trial k]`
+  (`Uniform2754FinalProgram21.lean:33`). `fundedReceipts21` is not on this path (its only caller is
+  `Uniform2754FinalWeighted21.lean:59`);
 - `kept` is the mean, over the outer index, the starts, a uniform table and uniform rows, of `award`: a
-  win with the pinned key and oracle that the keep keeps;
+  win with the pinned key and oracle that the keep keeps. It is `rawAverage`
+  (`Uniform2754TransportBottomDriverOuterPhysicalRaw.lean:43-45`), an average of `ofReal` of a rational
+  mean of a rational-valued function, so by reading `ofReal` of a rational; no lemma on `main` states it.
+  Taking `c` to be that rational, the condition above is just `amount ≤ kept`, plus a small rationality
+  lemma for `rawAverage`;
 - the coupling is a law-preserving map from fresh runs to (index, starts, table, rows) under which a clean
   fresh win is a kept physical win.
+
+`Ans` and `Target` are inhabited (`Ans := BitVec 256`, `Alias29Scan.lean:11`; `Target` has the
+constructor `none`, `Uniform2754TransportBottomDriverOuterPhysicalOutputs.lean:46-49`), but `candidates
+none` is empty (:53) and where a target is demanded, as by `Witness.target`
+(`Uniform2754TransportBottomDriverOuterPhysicalTargets.lean:85`), it must cover every success, so the
+choice is not free.
 
 Real slots and marks are needed only if the coupling holds just up to collision-type events. Their mass is
 then paid from `charge (Q−2) ≤ (Q−2)·8.251·2^-256` (`charge_fit`,
 `Uniform2754TransportBottomDriverOuterPhysicalExpense.lean:36`), and nothing on `main` helps build those
 slots. Under the 24 December decision for a global, key-averaged comparison (section 10), the per-key
-coupling would be replaced by its average over keys; its shape is unchanged.
+coupling would be replaced by its average over keys. The coupling's shape is unchanged; the per-key
+`Receipts` term is replaced, since the global line needs no per-key `remains`
+([CHECKLIST.md](CHECKLIST.md), item 2.4.2).
 
 ### 14.5 Smallest path to an instance
 
@@ -878,14 +899,15 @@ coupling would be replaced by its average over keys; its shape is unchanged.
    (14.2, 14.3). Open: whether the network's `pk` and `low` conditions hold for the intended networks.
 4. [mathematics: a coupling to construct] A keep large enough to carry the coupling "observed win ≤ kept
    award average" and small enough for `valid` and `compare`, then `paid` from trivial slots (14.4), or
-   its key average in the global line (section 10). Open: the rational between `amount` and `kept` when
-   they are equal; whether collision-type events force real slots.
+   its key average in the global line (section 10). Open: a lemma that `rawAverage` is `ofReal` of a
+   rational; whether collision-type events force real slots.
 5. [new Lean, substantial] A concrete querying `localRun` and its simulation lemma against
    `Bank.searchAttempt` (14.1). Open: the definitions it must mirror (`table`, `cached`, `Bank.fixedBuild`,
    `Bank.fields`, `firstStep`), so its size.
 
 Steps 1, 2 and 5 are independent of each other. Steps 3 and 4 are one design question, the choice of
-`keep`, and rest on 1 and 2. Outside these three
+`keep`: step 3 rests on 1 and 2; step 4 shares the keep with step 3 (`paid` does not mention the
+execution). Outside these three
 inputs, the link from a submission's machine programs to `candidateRun z` is still needed (section 7).
 
 ### 14.6 Not determined
@@ -906,9 +928,7 @@ From the reads; items a later read settled are left out.
 - Whether off-frame consistency on `data` conflicts with the frame part (none seen).
 - Where `mergeH` and `overlay` are defined (only their behaviour lemmas were found in `src/`).
 - The converse of `mem_support_tab` (`Alias29ColumnRandom.lean:109`), the exact shape of a table's support.
-- Whether `Target` and `Ans` are inhabited (needed for trivial slots), and whether `rawAverage` is always
-  rational.
-- Whether the per-key amount at the top is literally `observedWin` at the `fundedReceipts21` call site
-  after the chain's rewrites.
+- Whether trivial slots with zero marks demand a `Target` at all (`classified` uses `Single` and
+  `Double`, whose bodies were not reread for this).
 - Whether anything outside the `Uniform2754Final*21` files destructures an `Evidence` (none found by grep).
 - Build and axiom status of everything in this section.
