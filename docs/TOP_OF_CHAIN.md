@@ -280,6 +280,24 @@ With `fam`, `okRun`, the price facts, the key floor, `hout`, `hcalls` and the si
 needed by `security_of_ideal`, by reading. In the global line (section 9), `fam` bundles the single
 inequality `global` instead of per-key receipts.
 
+### Ideal programs `main` already has, per program (old in-Lean candidate)
+
+By reading, 24 December. The old in-Lean candidate has 2,755-byte signatures (inferred from use
+sites, `Alias29FieldData.lean:35` and `Alias29RetryProgram.lean:12`; its defining module is
+excluded), while `candidateRun z` is typed at `Kept.size` = 2,754. So `hout` and `hcalls` cannot
+be stated between that candidate's machine programs and `candidateRun z`; the comparison below is
+structural.
+
+| program | ideal program on `main` | status | distance to the `Service` field |
+|---|---|---|---|
+| keygen | `Pk.kgPlan (publicTree sk)` (`Alias29PkExecution.lean:12`) | proved equal to the machine run, output and compressions: `keygenPhysical` (`Alias29SrVerified.lean:25`), given the excluded image facts | none in content: `z.key` can be set to it |
+| sign | `Startup.Plan.program` (`Alias29SignExec.lean`) for `Tree.plan sk step`, `step` free | conditional on `Links` (`Alias29SignExec.lean:27`) in `run` (`Alias29SignPhysical.lean:29`); the top-tree part is proved (`sharedPhysical`, `Alias29SrVerified.lean:18`), the per-attempt part is open; `Tree.links` (`Alias29TreeCommon.lean:69`) and `run` have no caller found | a different program from `Kept.sign` (query order, loop combinator, signature encoding); shared: the tree computation (`Retain.erase`, `Alias29RetainFull.lean:18`) and the stream addresses (`Bank.streamIndex`, `Uniform2754ImagesLookup.lean:21`) |
+| verify | none | preamble fragments only (for example `Caller.verify`, `Alias29CallVerify.lean:27`); no whole-run statement and no ideal program | all of it: nothing on `main` says what `z.check` must equal |
+
+Both the machine plan and `Kept.sign` rebuild the top tree on every sign call, so call domination
+is not lost there. Not determined: whether `hashCalls` in these theorems is the same count as
+`calls` in `security_of_ideal`.
+
 ## 8. Two games
 
 The top bounds the competition game over concrete programs: `experiment` / `InstallGame`
