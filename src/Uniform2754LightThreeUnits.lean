@@ -32,23 +32,30 @@ theorem storedRatio_zero (base tags : Fin 3 → ℕ → Menu) (hits : Fin 3 → 
   unfold storedRatio
   exact if_pos rfl
 
+theorem storedRatio_den (base tags : Fin 3 → ℕ → Menu) (hits : Fin 3 → ℕ → ℕ)
+    (b : ℕ) (hb : b < 7) (i : Fin 3) : 0 < (storedRatio base tags hits b i).2 := by
+  have hd := ticketRatio_pos i 3 (fun _ => 0) (fun _ => groupMenu Lcap) (fun _ _ => 0)
+    (fun _ _ => 0) b (by omega)
+  by_cases root : b = 0
+  · subst root
+    rw [storedRatio_zero]
+    exact hd
+  by_cases last : b = 6
+  · subst last
+    simp only [storedRatio, if_neg root, if_pos rfl]
+    exact hd
+  · simp only [storedRatio, if_neg root, if_neg last]
+    unfold ticketRatio at hd
+    rw [if_neg (show b ≠ 7 by omega), if_neg root] at hd
+    exact hd
+
 theorem storedPaid (base tags : Fin 3 → ℕ → Menu) (hits : Fin 3 → ℕ → ℕ)
     (b : ℕ) (hb : b < 7) (i : Fin 3) :
     rowOk (storedRatio base tags hits b i) (billWeight 2 i.val) (stagePair b)
       (storedUnits base tags hits b i) = true := by
   refine rowOk_leastUnit (storedRatio base tags hits b i) (billWeight 2 i.val)
     (stagePair b) ?_ ?_ (stagePair_den_pos b)
-  · let F := three base
-    have hd := ticketRatio_pos i 3 F.first (F.base i)
-      ((F.inputs 2).ordinary i) ((F.inputs 2).wild i) b (by omega)
-    by_cases root : b = 0
-    · subst b
-      exact hd
-    by_cases last : b = 6
-    · subst b
-      exact hd
-    simpa only [storedRatio, middleCharge, ticketRatio, if_neg root, if_neg last,
-      if_neg (show b ≠ 7 by omega)] using hd
+  · exact storedRatio_den base tags hits b hb i
   · rw [billWeight, dif_pos i.isLt]
     exact (Load.commonPrice i 2 * Load.unitCap i * 10^6).den_pos
 
