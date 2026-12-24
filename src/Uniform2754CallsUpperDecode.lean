@@ -2,14 +2,14 @@ import Uniform2754CallsUpper
 namespace Uniform2754.Calls.Wire
 open scoped Classical
 
-/-- UNTESTED. Classical decoder for upper numbers: the unique `(p, c, x, y)` with
+/-- Classical decoder for upper numbers: the unique `(p, c, x, y)` with
 `n = upper p c x y`, if any. Uniqueness is `upper_unique`. -/
 noncomputable def unupper (n : Nat) : Option (Place × Channel × Label × Label) :=
   if h : ∃ t : Place × Channel × Label × Label, n = upper t.1 t.2.1 t.2.2.1 t.2.2.2 then
     some h.choose
   else none
 
-/-- UNTESTED. Left inverse: decoding an upper number returns its four fields. -/
+/-- Left inverse: decoding an upper number returns its four fields. -/
 theorem unupper_upper (p : Place) (c : Channel) (x y : Label) :
     unupper (upper p c x y) = some (p, c, x, y) := by
   have h : ∃ t : Place × Channel × Label × Label,
@@ -19,14 +19,14 @@ theorem unupper_upper (p : Place) (c : Channel) (x y : Label) :
   obtain ⟨a, b, d, e⟩ := upper_unique h.choose_spec
   exact congrArg some (Prod.ext a.symm (Prod.ext b.symm (Prod.ext d.symm e.symm)))
 
-/-- UNTESTED. Numbers that are not upper numbers decode to nothing. -/
+/-- Numbers that are not upper numbers decode to nothing. -/
 theorem unupper_eq_none {n : Nat}
     (h : ¬∃ t : Place × Channel × Label × Label, n = upper t.1 t.2.1 t.2.2.1 t.2.2.2) :
     unupper n = none := by
   unfold unupper
   rw [dif_neg h]
 
-/-- UNTESTED. Whatever decodes is the number it came from. -/
+/-- Whatever decodes is the number it came from. -/
 theorem upper_of_unupper {n : Nat} {p : Place} {c : Channel} {x y : Label}
     (h : unupper n = some (p, c, x, y)) : n = upper p c x y := by
   unfold unupper at h
