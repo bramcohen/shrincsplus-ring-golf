@@ -2738,6 +2738,8 @@ globs = [
   "Uniform2753Projected",
   "Uniform2753ProjectedJoint",
   "Uniform2753Protected",
+  "Uniform2753R1RetryLink",
+  "Uniform2753R1RetryScript",
   "Uniform2753Ranges",
   "Uniform2753RangesCore",
   "Uniform2753Ranks",
