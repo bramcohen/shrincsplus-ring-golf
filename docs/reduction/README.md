@@ -11,6 +11,8 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Trace](Uniform2754WorkerThreeTrace.md) | Paper, unrefereed. Arithmetic and finite examples reproduced. | Check the law within each class, the order of the averages, the timing of the charges and the uncovered events. |
 | [Threshold](Uniform2754WorkerThreeThreshold.md) | Paper, unrefereed. Interval arithmetic reproduced. | Compare the sufficient installed estimate with the necessary one for the physical comparison. |
 | [Prefix fold](Uniform2754WorkerThreePrefixFold.md) | Paper, unrefereed. Transition and sample row tests reproduced. | Check the grouped recurrence and the cost of dropping small entries before using its moments. |
+| [Deep](Uniform2754WorkerThreeDeep.md) | Paper, unrefereed. Price arithmetic reproduced. | Check the shared limit on the early sum and remaining guard cells, conditional on the ordered and terminal inputs. |
+| [Partial](Uniform2754WorkerThreePartial.md) | Paper, unrefereed. Both menus reproduced. | Check the first appearances, longest gap and two-side calculation for all 622 incomplete events. |
 
 The companion programs use Python 3.11 or later. Run each command
 from this directory with assertions enabled.
@@ -26,4 +28,11 @@ and Boost.Multiprecision headers.
 
 ```sh
 python3 -IB scripts/Uniform2754WorkerThreePrefixFold.py --sample
+python3 -IB scripts/Uniform2754WorkerThreeDeep.py --audit-only
+python3 -IB scripts/Uniform2754WorkerThreePartial.py --audit-only
 ```
+
+The last two commands omit the long prefix and side calculations.
+[Deep §6](Uniform2754WorkerThreeDeep.md) and
+[Partial §6](Uniform2754WorkerThreePartial.md) give the full runs.
+The partial program includes the complete price calculation.
