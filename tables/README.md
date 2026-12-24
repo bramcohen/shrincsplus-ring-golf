@@ -218,7 +218,6 @@ The import closure of the 55 roots has 12,195 modules. 1,925 of them (495.02 MiB
 | [Uniform2754ChainRadiusProofJointFrontAll](#uniform2754chainradiusproofjointfrontall) | 1 | 0.01 | unknown |
 | [Uniform2754ChainRadiusProofJointShiftLightFiveMenus](#uniform2754chainradiusproofjointshiftlightfivemenus) | 1 | 0.01 | unknown |
 | [Uniform2754HighSourceTable](#uniform2754highsourcetable) | 1 | 0.01 | unknown |
-| [Uniform2754WorkerClassEightWideValue](#uniform2754workerclasseightwidevalue) | 1 | 0.01 | unknown |
 | [Uniform2754ChainRadiusProofJointEnvelope](#uniform2754chainradiusproofjointenvelope) | 2 | 0.01 | unknown |
 | [Alias29Signing](#alias29signing) | 1 | 0.01 | `alias29_signing.py` |
 | [Uniform2754ChainPrefixProofOpenWeighted](#uniform2754chainprefixproofopenweighted) | 1 | 0.01 | unknown |
@@ -3334,12 +3333,6 @@ The import closure of the 55 roots has 12,195 modules. 1,925 of them (495.02 MiB
 | Module | Bytes | Generator |
 |---|---:|---|
 | Uniform2754HighSourceTable | 6,002 | unknown |
-
-### Uniform2754WorkerClassEightWideValue
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754WorkerClassEightWideValue | 5,939 | unknown |
 
 ### Uniform2754ChainRadiusProofJointEnvelope
 
