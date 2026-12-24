@@ -28,6 +28,7 @@ theorem capFailure_live (u b q : ℕ) (prev base : Menu) (T : WeightTable) (K : 
   simp only [capFailure, hv]
   simp only [liveCheck, laneBill, livePass_eq, tagged]
   first
+    | (split_ifs with hP <;> simp [hP])
     | (split <;> simp_all)
     | simp_all
     | (simp only [decide_eq_true_eq]; omega)
