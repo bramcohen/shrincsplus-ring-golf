@@ -69,7 +69,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 23 December (after the evidence audit): 46 of 284 leaf items checked; 92 more partly there.**
+**Count, 24 December: 48 of 290 leaf items checked; 93 more partly there.**
 changes. Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -189,10 +189,10 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
   - [~] incomplete piece, series route (on the late branch)
   - [~] projected piece (generated module)
   - [ ] lands on `main` with no hypotheses
-- [ ] 2.1.2 `retained` (1,069.3 μG)
-  - [~] warm proof at 958.920 (W7's branch; building)
+- [ ] 2.1.2 `retained` (booked 1,069.3 μG = warm 951.624 + terminal 117.579; both are targets on `main`, neither is proved there)
+  - [~] warm: the only proof closes at 958.920, on `bramcohen/w7-warm-midpoint` (building); `main` books 951.624, which no proof reaches. Evidence: docs/SKELETON.md:685, :699-701. (SKELETON.md:685 also quotes 958.608 for warm, and SECURITY_LEAF.md:116 already uses 958.920: three figures in the docs, to be reconciled.)
+  - [ ] decision: raise `main`'s warm target to 958.920 (costs 7.296 μG of room at every point, and matters most at the new target) and re-prove the batched total and reserve, or find a warm proof at 951.624
   - [ ] terminal, current and due pieces against main's targets
-  - [ ] raise main's warm target by 7.296 μG and re-prove the batched total
   - [ ] lands on `main` with no hypotheses
 - [ ] 2.1.3 `three` (1,870.2 μG)
   - [x] the branch `bramcohen/w2-three` (73 modules, the three-grid opening) builds sound in isolation (6,396 modules, 0 failures, 0 private-only imports) and is merged on public `main` at `211d92210`, 23 Dec. This attaches the root's files to `main`; it does not by itself say the root's price is proved
@@ -205,9 +205,9 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
 - [ ] 2.1.5 `incomplete` (508.1 μG)
   - [~] ledger, conditional, on `main`
   - [ ] cell-check witnesses for loads 4 to 19, or one uniform inequality per band
-- [ ] 2.1.6 `deep` (1,013.0 μG)
+- [ ] 2.1.6 `deep` (booked 1,013.0 μG; a target, and it assumes the exact endpoint table; on fresh moments the model is 77 to 144 μG above it, see R5)
   - [~] exact common assignment exists on paper (1,011.37 μG) Evidence: docs/SKELETON.md:517-526 (1,011.366566 μG); not yet shown: the report, scripts and per-cell tables in a repository.
-  - [ ] regenerated endpoint table, or the looser table at +170.7 μG
+  - [ ] open choice, endpoint: (a) regenerate the exact endpoint table and prove the Scout numerators cover the Lean fold (no proof exists), or (b) use the Dual endpoint table, 599 modules already written, at +170.71 μG of room (Evidence: docs/SKELETON.md:660, :675). Neither is proved; (b) is the only one with Lean behind it. The room quoted for the new target assumes (a); under (b) the lane-zero mean improvement stops being optional (math worker, 24 Dec; details in the private repository). Working direction: (a).
   - [ ] the three short terms (`shortFine`, `other`, `short` of `deep_of_accounts`; model total 17.97 μG)
     - [~] `short` (dates 32, 33): route on paper; the load-28 limit is an artifact (lemma A1)
     - [~] `shortFine` (dates 26 to 31): route on paper, needs a weighted gap bound (B2); 40 to 66 μG on fresh moments
