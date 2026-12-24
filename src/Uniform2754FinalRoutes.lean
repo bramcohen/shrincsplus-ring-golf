@@ -1,3 +1,4 @@
+import Uniform2754FinalRouteType
 import Uniform2754FinalWitness
 import Uniform2754ReplayFour
 import Uniform2754OrdinaryHistoryTimedWhole
@@ -18,12 +19,6 @@ open Reentry.Ledger2754 Draw2754
 variable {K I J : Type} [Fintype I] [Fintype J]
     (keys : ProbComp K) (fail : K → Failures) (pay : K → ℝ≥0∞) (Q : ℕ) (actual : ℝ≥0∞)
 open Reentry Reentry.Ledger2754.ClosedHigh Contacts Batch
-
-inductive Route : ℚ → Prop where
-  | current : Route 4921
-  | next (s : Policy.SizeBundle 19) (v : Policy.rowOK 18) : Route 5119
-  | fallback (s16 : Policy.SizeBundle 16) (v16 : Policy.rowOK 15)
-      (s19 : Policy.SizeBundle 19) (v19 : Policy.rowOK 18) : Route 5299
 
 theorem Route.funded {bound lo hi : ℚ} (r : Route bound)
     (h : ClosedHigh.Screened lo hi) (low : lo ≤ 4980) (high : hi ≤ 2731)
