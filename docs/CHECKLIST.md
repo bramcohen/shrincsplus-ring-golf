@@ -475,9 +475,9 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
 - [ ] 2.4.2 `security` for the candidate: assemble 2.1, 2.2, 2.3 through 2.4.1. Hypotheses of `underAverage`, by status (read off main, 23 December, not built):
   - [~] `Fits room` and `0 ≤ room + gain`: discharged on main at 2754 constants by `pooledMemo` (`src/Uniform2754ChainBinsBlend.lean:102`), which needs `Screened lo hi` with `lo ≤ 4980`, `hi ≤ 2731`; route `fundedAverage` (`src/Uniform2754FinalAll.lean:26`). Needs the caps restated at the target point.
   - [~] `Laws keys fail`: passed on main from `Alias29.Shortage.Keys.laws` (`src/Alias29ColumnKeyLaws.lean:40`), a literal seven-row table. Needs the table as a parameter or a restatement.
-  - [ ] `Comparison` (three fields `main`, `rare`, `other`; `rare` uses 2^40): supplied nowhere in the `Uniform2754Final*` chain.
-  - [ ] `loss` (`expectedValue keys gap ≤ (Q−2)·perAction`): supplied nowhere in that chain.
-  - [ ] `top` (`actual ≤ 2^−132 + biasFactor·E[amount]`): supplied nowhere in that chain.
+  - [ ] `Comparison` (three fields `main`, `rare`, `other`; `rare` uses 2^40): supplied nowhere in the `Uniform2754Final*` chain. Nearest shape on main: `Alias29ColumnFinal.Charged` (`src/Alias29ColumnFinal.lean:27-33`, with `Charged.paid` at :36), near but not equal, and itself only ever a hypothesis, never constructed.
+  - [ ] `loss` (`expectedValue keys gap ≤ (Q−2)·perAction`): supplied nowhere in that chain. Every occurrence on main is a hypothesis named `small`; the constants bridge exists (`lossCap`, `src/Alias29ExternalTotal.lean:61`, and `perAction ≤ 223/10^9/2^127` inside `action_room`), so a proof at `lossCap` would give it, but nothing proves either.
+  - [ ] `top` (`actual ≤ 2^−132 + biasFactor·E[amount]`): supplied nowhere in that chain. Nothing on main concludes it; nearest are `Ledger.stoppedTop` (`src/Alias29ColumnFinal.lean:47`, takes the bridge as a hypothesis) and the `2^−132` term built only in `src/Alias29ColumnStage.lean:41`.
   - [ ] `3 ≤ Q`, `Q − 2 ≤ 2^127`, `n k i ≤ 2^41`: plain hypotheses, supplied nowhere in that chain.
   - [ ] Make the statement parametric: the proof body (`mixed_horizon`, `src/Uniform2754FinalOuter.lean:49`) uses the thresholds only through `strong`/`usable` and `Laws`, so it ports once those and the literals above are arguments.
 
