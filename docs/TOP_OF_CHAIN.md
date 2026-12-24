@@ -190,21 +190,25 @@ Basis: *read* in source, *from checklist* (not re-read), *inferred*, *not read*.
 | Item | Highest theorem (file:line) | Concludes | Booked | Open hypotheses | Reaches top | Basis |
 |---|---|---|---|---|---|---|
 | `high` | many in form, e.g. `repriced` (`Uniform2754HighSourceJointLedger.lean:74`) | 1,361 to 1,968.1 μG | 1,012.982 | per-supplier families (early, joint, late, corr) | no | read; other suppliers' hypotheses not read |
-| `four` | none in the posted form (`collectBill`, `Uniform2754OrdinaryHistoryProbePickBandsFinal.lean:30`, has no figure); downstream `ChainRim.retained` (`Uniform2754ChainRimLedger.lean:54`) | `Σ retainedAt ≤ retainedPrice Y E` | 1,069.202906 | `Direct choose Y`, `Due choose E`; no figure for `retainedPrice` | no | read |
+| `four` | none in the posted form (`collectBill`, `Uniform2754OrdinaryHistoryProbePickBandsFinal.lean:30`, has no figure); downstream `ChainRim.retained` (`Uniform2754ChainRimLedger.lean:54`) | `Σ retainedAt ≤ retainedPrice Y E` | 1,069.202906 | none of its own: `Direct` is closed for `Y = candidate` (`PackedRow.validated`, `Uniform2754ChainRimAges.lean:644`) and `Due` by `Radius.tenDue` / `prunedDue`; open: a figure for `retainedPrice` and the posted-level glue (checklist 2.1.2) | no | read |
 | `three` | `creditDuplicates` (`Uniform2754FinalBoard21.lean:12`), no callers | `actualThree ≤ (ordered − credit)/10^6` | 1,870.230649 | a `totalOrdered` price; `credit ≤ rebate` | no | read |
-| `other` | `commonResidual` (`Uniform2754OutsideTripleInteriorApply.lean:54`) | `totalResidual ≤` projected + edge | 2,037.878258 | `CommonQuote` for every interior cell | no | read |
+| `other` | `commonResidual` (`Uniform2754OutsideTripleInteriorApply.lean:54`); `Repair.Interior.checked` (`Uniform2754OutsideTripleInteriorActual.lean:132`) states no hypotheses but imports a module not in `src/` (below) | `totalResidual ≤` projected + edge | 2,037.878258 | `CommonQuote` for every interior cell; for `checked`, the missing module, a value for `outsideEdge`, and the identification of `totalResidual` with this input | no | read |
 | three (field) | `byGrid` (`Uniform2754ChainThreeGrid.lean:184`) | `totalCost tripleRows ≤` 1,870.230649 | 1,870.230649 | per-row `cap` and overrun `bound` for chosen `Menus`, `Caps` | no | read |
 | complete | `complete` (`Uniform2754CompleteInvoice.lean:77`) | ≤ 376.549258 | 376.549258 | `∀ i, ∃ ticks, Paid i ticks` | no | read |
 | gap | `checkedInvoice` (`Uniform2754IncompleteD1CellCheck.lean:52`) | ≤ 508.13 | 508.13 (482 in `Prices.targets`) | `book : hasPrices`, per-cell `CellCheck` | no | read |
 | late | `weightedLate` (`Uniform2754ChainLateProofDpWeightedClose.lean:12`) | `Edge.late * 10^6 ≤` 1,144 | 1,144 | pooled direct and incomplete tick bounds (checklist 2.1.1) | no | read |
-| warm | `Tight.invoice` (`Uniform2754ChainWarmProofInvoice.lean:60`), joint with terminal | `Σ retainedAt ≤` 920.097 + `dutyPrice E` + 0.123 | 951.624 | `now : Current`, per-load `ok`, `Due guide E` | no | read; the 958.920 proof on a branch from checklist |
-| terminal | none separate; enters as `dutyPrice E` (`Uniform2754ChainRimForecast.lean:37`) | — | 117.578906 | `Due guide E` | no | inferred |
+| warm | `withFinal` (`Uniform2754ChainWarmProofTraceLimited.lean:185`), joint with terminal, no callers; `Tight.invoice` (`Uniform2754ChainWarmProofInvoice.lean:60`) is superseded (its load-3 cap is below the only load-3 witness) | `Σ retainedAt ≤ charge D K (bill …) + dutyPrice E` + 0.123 | 951.624 | `now : Current` (no producer; by reading, false for the unpatched sources), a numeric evaluation of `charge`'s sum; `Due` and `Correct grid` are proved (checklist 2.1.2) | no | read; the 958.920 proof on a branch from checklist |
+| terminal | `Radius.allocation` (`Uniform2754ChainRadiusProofTenBudget.lean:32`), no callers; enters the warm line as `dutyPrice E` (`Uniform2754ChainRimForecast.lean:37`) | `dutyPrice chargedDeck ≤` 117.578906 | 117.578906 | `cost` (per-row charge ≤ `q i`) and `budget` (`Σ q ≤` target), both numeric, undischarged | no | read |
 | deep | same expression as `high` | as `high` | 1,012.982 (`batchedDeep`; 1,011.982 in `liveFit`) | as `high` | no | read; hypotheses not read |
 
 The hypothesis-free bounds on these quantities are finiteness guards, not prices: `actualResidualCeiling`
 (`Uniform2754OutsideTripleActual.lean:10`, `totalResidual * 10^6` ≤ about 8·10^29), `residualNumber`
 (`Uniform2754OutsideTripleTwoTotal.lean:56`, ≤ 3.8·10^31), `Window.Late.checked` (`Uniform2754OutsideTripleLateTotal.lean:61`,
 `Edge.late * 10^6` ≤ about 7.5·10^29), and the `totalOrdered` bounds `checked` (`Uniform2754OutsideTripleFutureTotal.lean:72`, WindowTotal:110; about 2·10^29).
+The one apparently hypothesis-free bound on `totalResidual` with a named ceiling, `Repair.Interior.checked`
+(`Uniform2754OutsideTripleInteriorActual.lean:132`, `totalResidual ≤ physicalCeiling / 10^6 + outsideEdge`), imports
+`Uniform2754OutsideTripleInteriorNumber`, which is not in public `src/` (`tables/EXCLUDED.csv:462`, generator unknown),
+where `physicalCeiling` must be defined; `actualResidualCeiling` above is derived from it, so neither builds from a fresh clone.
 
 ## 5. The single link
 
