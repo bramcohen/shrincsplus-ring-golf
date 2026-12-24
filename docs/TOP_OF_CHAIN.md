@@ -295,8 +295,17 @@ structural.
 | verify | none | preamble fragments only (for example `Caller.verify`, `Alias29CallVerify.lean:27`); no whole-run statement and no ideal program | all of it: nothing on `main` says what `z.check` must equal |
 
 Both the machine plan and `Kept.sign` rebuild the top tree on every sign call, so call domination
-is not lost there. Not determined: whether `hashCalls` in these theorems is the same count as
-`calls` in `security_of_ideal`.
+is not lost there.
+
+The two counters: `hashCalls` (`Alias29Sim.lean:56`) and `calls` (`Alias29ColumnContest.lean:404`)
+have the same body (one unit per query node under a fixed hash function, repeats counted every
+time); no lemma on `main` states their equality, and it has not been checked in Lean that it closes
+by `rfl`. The machine-to-plan simulations are lockstep, so they give equal call counts, not just an
+inequality: `ExecSim.hashCalls_eq` and `ExecSim.compBlocks_eq` (`Alias29Sim.lean:176`, `:166`),
+with `Pk.kgExecute` (`Alias29PkExecution.lean:63`) for keygen and `Startup.execute`
+(`Alias29SignRun.lean:19`, under `Links`) for sign. Nothing on `main` assembles these into `hcalls`.
+`hout` and `hcalls` quantify over every hash function, all three programs and every input the type
+admits, so for verify the ideal must reproduce the machine's result on malformed signatures too.
 
 ## 8. Two games
 
