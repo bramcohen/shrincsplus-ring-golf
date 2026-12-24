@@ -1,9 +1,9 @@
 # Block state: the one form used by every block
 
 Written by primary, 18 Dec 2026, from Bram's description and the Terminal
-source (Age.lean, SixRun.lean, SixCounter.py). This is the definition every
+source (Age.lean = `src/Uniform2754ChainRadiusProofJointShiftAge.lean`, SixRun.lean = `src/Uniform2754ChainRadiusProofJointShiftLightSixRun.lean`, SixCounter.py (not in the public tree)). This is the definition every
 closed-form lemma uses. Nobody invents a class-specific state; if a class
-seems to need more, say so to primary and it goes to Bram.
+seems to need more, say so to primary and it goes to Bram. **Target.** This note concerns the few-time-signature price lines, which the 2,753 line and the 2,752 candidate both keep; the checklist files it under no single item of section 2.1 ([CHECKLIST.md](CHECKLIST.md)), and of those lines the Warm and Terminal parts of `retained` (item 2.1.2) use its block form, while `three`, `late` and `incomplete` are not mapped to it (docs/SKELETON.md:1931-1932). Terms: [docs/GLOSSARY.md](GLOSSARY.md).
 
 ## State
 
@@ -143,7 +143,7 @@ Read from `Alias29ContactsPair{Status,Cohort,Window,Tariff,Gate,Certificate}.lea
   priced fully live; no special last-block treatment exists.
 - **11 vs 10 blocks**: not present as block counts. The first-generation certificate composes 11 word-blocks
   (Certificate.lean:19-27; `guard (11-a)`, Status.lean:31); the Terminal deck uses b = 0..7 only. Slot-level
-  thresholds (`ageDemand` 8 ≤ n, `ageNarrow` 10 ≤ n, Demand.lean:66-80) are the "10" in AGE.md:13.
+  thresholds (`ageDemand` 8 ≤ n, `ageNarrow` 10 ≤ n, Demand.lean:66-80) are the "10" in AGE.md:19.
 - **Between blocks the Terminal counters carry only `(h, k)`** (`CountFee := Bool → ℕ → ℕ`, LightCache.lean:53) and
   re-choose `x, y, z` and the tags adversarially at each entry (`CountChecked`, LightCheck.lean:45-48). Rows (loads)
   are summed independently (LightDays.lean:36-41); nothing crosses rows.
@@ -190,7 +190,7 @@ work. Terminal is the first instance (entry `rootMix`, top = the Six seed). Owne
 | D1 line | block fold? | detail |
 |---|---|---|
 | Early complete / last endpoints (carrier, 499 μG) | **yes** | Census = (centers, a, b, c, d) = live + 4 age buckets (HighSourceRolling.lean:9-15); vector Table = Census → ℚ; arrival `Rolling.roll`/`entry`/`lane` (HighSourceRollingRecurrence.lean:7,41,42); thinning `release e w n = C(departures,n)·(1/512 or 1/256)^n`, `localFee = rank·marker·release` (HighSourceRollingBlock.lean:39-43); fold `roll (L d) (T (d+4)) ≤ T d` over dates [s, s+4, …, 32], terminal 36 (ChainRepairPhysicalRollingPrice.lean:26,43; CarrierPaid.lean:40,91,110). Differences are coarsenings: dated blocks, ℚ vectors, h folded into Census, startSet entry. |
-| Early gaps (482 μG) | no | flat 129-cell table summed by decide (HighLoadGapPlan.lean:8,142); GapCover.lean is an unbuilt draft |
+| Early gaps (482 μG) | no | flat 129-cell table summed by decide (HighLoadGapPlan.lean:8,142, not in the public tree); GapCover.lean (not in the public tree) is an unbuilt draft |
 | Late loads (18 μG) | no | hypertree/template count recurrence over generation and degree (ChainLateProofCount.lean, Profile.evaluate) with degree-moment bounds; certified parts are per-cell tables |
 
 Library extensions needed for the carrier line: arbitrary block list (dates), ℚ-valued vectors, thinning kernel as a

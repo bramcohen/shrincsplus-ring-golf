@@ -1,5 +1,9 @@
 # Late incomplete census
 
+This note gives the commands that replay the side prices of the late incomplete rows (the 28 generated modules between `Uniform2753SidesData` and `Uniform2753Sides`, checked against `late_sides.sha256`), how the mapped packet prices come from `Uniform2754LateProductData`, and the daily sums for dates 32 and 33 against the 384789314-tick allowance. What "the census" in the title refers to is not stated in the original note.
+
+**Target.** This note concerns checklist item 2.1.1 `late`, sub-item "incomplete piece, series route", which the 2,753 line and the 2,752 candidate both keep ([CHECKLIST.md](CHECKLIST.md), item 2.1.1). "Late incomplete" is that incomplete piece of `late`, with its target of 384,789,314 ticks (docs/SKELETON.md:745-746; `weightedIncomplete_of_series` in `src/Uniform2754LateIncompleteSeries.lean`); the checklist does not tie it to item 2.1.5 `incomplete`. Terms: [docs/GLOSSARY.md](GLOSSARY.md).
+
 ## Replaying the side prices
 
 From the repository root, run the following commands in a fresh output directory.

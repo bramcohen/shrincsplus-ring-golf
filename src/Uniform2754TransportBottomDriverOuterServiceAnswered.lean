@@ -33,8 +33,9 @@ variable {sz : Sizes} {n : ℕ} {m : Width} {p : Place}
     {A : Type} {K : Type} (a : Owner m → Accepted) (u : Setup (Owner m) A) (U V : Table)
     (H : Hash)
 theorem answered (safe : AgreesOff (physicalLayout m p) U (patch U V p) a u)
-    (ht : (physicalLayout m p).FromTable a u U) (consistent : Consistent H V)
-    (q : Query) (r : Owner m × Coord → Bool) (hr : Forward r)
+    (ht : (physicalLayout m p).FromTable a u U)
+    (q : Query) (consistent : ∀ k : Menu.Transport.Cell, addr q = k.val → H q = BitVec.ofFin (V k))
+    (r : Owner m × Coord → Bool) (hr : Forward r)
     (clear : let w := physicalLayout m p; Clears w a u (original (w.build a u)) q r)
     (other : BitVec 256)
     (unseen : let w := physicalLayout m p; (∀ o, ¬Matches w a u (original (w.build a u)) q o) → other = H q) :
@@ -54,7 +55,7 @@ theorem answered (safe : AgreesOff (physicalLayout m p) U (patch U V p) a u)
     have he := safe _ (fun h => h.2 _ (.inl ⟨e.choose,seen.1,rfl⟩) rfl)
     rw [patch,if_pos (owner_eq (key_local m a u e.choose))] at he
     rw [stored,supplied_eq w a u r _ cl,physicalDraw,←sv,Layout.answer,fill_eq]
-    rw [consistent q ((w.build a u).cell (original (w.build a u)) (w.read e.choose)) seen.2.2.2.symm,he]
+    rw [consistent ((w.build a u).cell (original (w.build a u)) (w.read e.choose)) seen.2.2.2.symm,he]
   · rename_i none
     exact unseen (fun o ho => none ⟨o,clear o ho⟩)
 #print axioms answered

@@ -1,6 +1,6 @@
 # Rounded gap archive
 
-Use the 42-bit upper rounding from [the gap replay](../../docs/Uniform2754ChainDirectFixGap.md).
+Use the 42-bit upper rounding from [the gap replay](../../docs/archive/Uniform2754ChainDirectFixGap.md).
 The input directory must contain input.tsv, grid.tsv, sheets.tsv and projected42.tsv
 from the same run of Uniform2754ChainRepairCost.cpp with --archive.
 Keep both the archive and the generated Lean modules outside src.

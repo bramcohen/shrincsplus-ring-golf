@@ -1,0 +1,111 @@
+# Reduction notes
+
+These are paper arguments for the security bound. Each row says which
+part has been reproduced. A reproduction checks the stated finite
+calculation. The open hypotheses in the notes still need proofs.
+See [the project checklist](../CHECKLIST.md) for integration status.
+
+| Note | Status | What to check |
+|---|---|---|
+| [Dependencies](Uniform2754WorkerThreeDependencies.md) | Paper, unrefereed. Arithmetic reproduced. | Map the installed comparison to the sampled proof. Check the ten-load pool and the counterexample to the warm hypothesis `Current` at the cited revision. |
+| [Warm](Uniform2754WorkerThreeWarm.md) | Paper, unrefereed. Integer checks reproduced. | Prove the no-ticket rate on physical histories. Check the idle-owner counterexample, the rate change and the required rebuild. |
+| [Moments](Uniform2754WorkerThreeMoments.md) | Paper, unrefereed. Reproduced through degree 28. | Evaluate the signed slot recurrence, rank polynomials and terminal differences for all 159 entries. |
+| [Six](Uniform2754WorkerThreeSix.md) | Paper, unrefereed. All 24 stage prices reproduced. | Check the direct rank sum, the 8,358 seed and 57,456 transition inequalities, and the open menu input for load six. |
+| [Trace](Uniform2754WorkerThreeTrace.md) | Paper, unrefereed. Arithmetic and finite examples reproduced. | Check the law within each class, the order of the averages, the timing of the charges and the uncovered events. |
+| [Threshold](Uniform2754WorkerThreeThreshold.md) | Paper, unrefereed. Interval arithmetic reproduced. | Compare the sufficient installed estimate with the necessary one for the physical comparison. |
+| [Prefix fold](Uniform2754WorkerThreePrefixFold.md) | Paper, unrefereed. Transition and sample row tests reproduced. | Check the grouped recurrence, discard bound and conversion to moments. Section 7 lists the implementation checks. |
+| [Deep](Uniform2754WorkerThreeDeep.md) | Paper, unrefereed. Price arithmetic reproduced. Some route lemmas are absent from main. | Check the use of Early and Guard in the sufficient test and the delta, terminal, selector, reserve and grouping hypotheses. |
+| [Partial](Uniform2754WorkerThreePartial.md) | Paper, unrefereed. Both menus reproduced. | Check the first appearances, longest gap and two-side calculation for all 622 incomplete events. |
+| [Guard](Uniform2754WorkerThreeGuard.md) | Paper, unrefereed. Joint rows and prices reproduced. | Check the center count in the prefix proof and the inventory bound for H. The resulting condition on B is 861,162,770 ticks under the Deep hypotheses. |
+| [Early](Uniform2754WorkerThreeEarly.md) | Paper, unrefereed. All 129 rows reproduced. | Check the original weights and the bound of 395,776,955 ticks on the full early sum B. |
+| [Sites](Uniform2754WorkerThreeEarlySites.md) | Paper, unrefereed. Wave and geometry checks reproduced. | Check simultaneous contacts, reuse of a label and the guard columns. |
+| [Sweep](Uniform2754WorkerThreeEarlySweep.md) | Paper, unrefereed. All 78 high-load rows reproduced. | Check the selection factors and elimination in order of increasing date. |
+| [First](Uniform2754WorkerThreeEarlyFirst.md) | Paper, unrefereed. All 51 low-load rows and alternate finite checks reproduced. | Check the images of live gaps, the maximum over deleted sites and the exit limits. |
+| [Projection](Uniform2754WorkerThreeProjection.md) | Paper, unrefereed. Finite examples reproduced. | Verify the maximal keep on each table and the minimum charge for an unrestricted projection. The installed mass inequality is open. |
+| [Salt](Uniform2754WorkerThreeSalt.md) | Paper, unrefereed. Finite examples reproduced. | Check the first public match, the remaining slot credit and the independence required for the extra draw. |
+| [Paid](Uniform2754WorkerThreePaid.md) | Paper, unrefereed. Finite examples reproduced. | Check the exchange on each fibre and the credit for overlapping charges. The installed comparison still needs proof. |
+| [Rejections](scripts/Uniform2754WorkerThreeRejections.py) | Reproduced. | Check source and output hashes and all 34 single edits to the Projection, Salt and Paid examples only. |
+
+**Deep bound.** In ticks of 2⁻²⁰ µG the paper prices are
+P ≤ 17,294,963 for projected cells, 42,265,859 for 608 other
+complete cells, 16,701,147 for partials and H ≤ 117,446,618
+for the remaining 2,176 complete cells. These give J ≤ 193,708,587.
+With B ≤ 395,776,955 for the early dates, B + J ≤ 589,485,542.
+The test in [Deep §§2–4](Uniform2754WorkerThreeDeep.md) still needs
+the match between grouped and original weights, the common selector,
+`DeltaPriced` for the same 2,433 ordered cells, the reserve columns
+and `OneTerminal`. The resulting D < 569.156 µG is conditional.
+
+## Revisions
+
+The main snapshots `63b993cc`, `ee113a28` and `a9012ef4` are in
+ancestry order. They have the same `src` tree
+(`97393de308eff58cdb6bdde9c991625b95205e37`), so line references
+to the first two work on the third. For a later checkout compare
+`git rev-parse HEAD:src` first. The following references are on
+separate lines of development. Each note identifies the files it uses.
+
+| Snapshot | Common ancestor with `a9012ef4` | Use |
+|---|---|---|
+| `d5cef1eb` | `748fac484d` | Endpoint accounting in Deep |
+| `fdc99f47` | `4251bce86b` | Warm hypotheses and counterexamples |
+| `a9c97f77` | `f844ea9610` | Repair of the unclaimed release rate in Warm |
+| `054e2cfc` → `41f79ac4` → `214c1002` → `cf3eec46` | `88d116b4c7` | Series results in Threshold, Salt and Dependencies |
+
+A result on one of these branches needs its dependencies and a
+compatible statement before it can enter the main proof.
+
+## Reading across notes
+
+Letters have local meanings. In particular L in Trace, Threshold and
+Dependencies is the **unnormalized** usable win mass called Lwin in
+Salt and Paid. L in Deep and Guard and u in Partial §1 denote
+`Load.unitCap`. For the relation between the integer prefix
+numerator and the physical census see Prefix fold §6 and Partial §1.
+
+| Symbol | Installed and sampled comparisons | Pricing notes |
+|---|---|---|
+| A | `allowanceAt n` in Threshold, maximal award ρ(G) in Projection, Salt and Paid | Discard schedule in Deep §2, A_d the census moment in Deep §5 and Partial |
+| B | Output event in Trace, line guarantee in Threshold, reserve B(l,s) in Salt, allowance in Projection §7 | Early ticks in Deep and Early, review tariff B_S or slot product in Partial |
+| H | 2¹²⁷ in Threshold, digest table in Trace and Projection | Remaining late complete ticks in Deep and Guard, horizon in Partial §3 |
+| J | Salt requests, or the first nonclear debit in Projection §7 | P + R in ticks in Deep |
+| N | 2¹²⁸ in Salt, table count in Projection §6 | 2,048 in Partial, N[π] the prefix numerator |
+| f | 2⁻¹²⁸ | Dated fee in Partial §2, closing flag in Prefix fold §3 |
+| β | Bias factor 1+2⁻⁸⁰ except for the mean of the salt-match indicator in Salt §8 | β_d weights the carry term in Guard §4 |
+| ℓ | Local loss bit in Trace and Paid | Target factor 2n/2,048 in Partial, number of words in Prefix fold §3 |
+
+## Reproducing the calculations
+
+The companion programs were tested with Python 3.11 and 3.14. Run each command
+from this directory with assertions enabled.
+
+```sh
+python3 -IB scripts/Uniform2754WorkerThreeDependencies.py
+python3 -IB scripts/Uniform2754WorkerThreeWarm.py
+python3 -IB scripts/Uniform2754WorkerThreeMoments.py
+python3 -IB scripts/Uniform2754WorkerThreeSix.py
+python3 -IB scripts/Uniform2754WorkerThreeTrace.py
+python3 -IB scripts/Uniform2754WorkerThreeThreshold.py
+python3 -IB scripts/Uniform2754WorkerThreeProjection.py
+python3 -IB scripts/Uniform2754WorkerThreeSalt.py
+python3 -IB scripts/Uniform2754WorkerThreePaid.py
+python3 -IB scripts/Uniform2754WorkerThreeRejections.py
+```
+
+The prefix check also needs a C++17 compiler with 128-bit integers
+and Boost.Multiprecision headers.
+
+```sh
+python3 -IB scripts/Uniform2754WorkerThreePrefixFold.py
+python3 -IB scripts/Uniform2754WorkerThreePrefixFold.py --sample
+python3 -IB scripts/Uniform2754WorkerThreePrefixFold.py --row 16 29 26 110
+python3 -IB scripts/Uniform2754WorkerThreeDeep.py --audit-only
+python3 -IB scripts/Uniform2754WorkerThreePartial.py --audit-only
+```
+
+The last two commands omit the long prefix and side calculations.
+[Deep §6](Uniform2754WorkerThreeDeep.md) and
+[Partial §6](Uniform2754WorkerThreePartial.md) give the full runs.
+The partial program includes the complete price calculation in Deep §5.
+[Guard §6](Uniform2754WorkerThreeGuard.md) gives the separate run for H.
+The [early replay](Uniform2754WorkerThreeEarly.md) gives the separate run for B and the alternate checks.
