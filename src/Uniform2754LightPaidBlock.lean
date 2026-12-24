@@ -34,9 +34,8 @@ theorem block_of_paid_aux (A : BankLoad) (t : Fin 28) (lo : 3 ≤ t.val)
     (fun h => price_of_tiles A t (fun B => B.last h) (last h) (high h))
   have paid : ∀ k ≤ t.val+1, ∀ x ≤ t.val+1-k,
       (F.inputs t).paidTile (t.val+1) first k x = true :=
-    fun k hk x hx => by
-      rw [paidTile_upper]
-      exact (low k hk x hx).paid
+    fun k hk x hx =>
+      (paidTile_upper (A.load t) t last first k x).trans (low k hk x hx).paid
   have le : (F.inputs t).total t ≤ (((A.load t).upperSources first last).inputs t).total t := by
     rw [← inputs_upper_first (A.load t) t first last]
     exact TicketInputs.total_le_paid (F.inputs t) t first paid
