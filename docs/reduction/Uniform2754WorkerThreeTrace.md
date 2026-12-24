@@ -24,7 +24,10 @@ prefix `F/` means `Uniform2754Final`, `A/` means `Alias29Column`,
 `D/Outer`. Append `.lean` to the stem. All numerical examples refer
 to this published reference implementation and its price rules.
 Their application to the 2,752 candidate would require an explicit
-comparison with its installed experiment.
+comparison with its installed experiment. The component weights,
+joint masses π, extra input scores, policy and event cover below
+are paper data. They would need to be supplied or defined to
+state the full comparison in Lean.
 
 ## 1. Which traces enter the top?
 
@@ -58,16 +61,24 @@ Suppose the *actual* bridge is
 
 with `Laws κ g`. It suffices to have pay ≤ A on strong, ≤ 3A
 on weak and ≤ 1 on unusable keys. This is exactly
-`F/FixedLoss.mixed_horizon_fixed` 29–52 (using `Refined.blend` at 44). The pay can be the
-conditional **scheduled quote** with missing usable contributions
+`F/FixedLoss.mixed_horizon_fixed` 29–52, using `Refined.blend`
+at 44. The pay can be the conditional **scheduled quote** with
+missing usable contributions
 set to zero, and one on unusable keys. See §7 for its construction.
 Equation (1) allows this pay without any pointwise bound on a
 key's installed reward.
 
 For the reference experiment write L for the *unnormalized*
 usable mean of the refreshed win probability with `saltPositions`
-under κ. By `F/Eager21.experimentBound` 97 onward and
-`F/Fixed21.refreshedMean` 60–71 we may start from
+under κ. To derive the following inequality, specialize
+`F/Eager21.experimentBound` 97–101 to the reference domain and
+seed as in `F/Run21`. It bounds the experiment by the fixed
+exclusion plus β times the mean ideal packet win probability.
+Use `F/Fixed21.refreshedMean` 60–69 with the same packets and
+salt positions. This replaces the latter mean by the original-key
+mean of refreshed win probabilities. Split the mean on usability,
+keeping L and bounding each other probability by one. This last
+split is a paper step. Together they give
 
     Pr(win) ≤ 2^−132 + β (L + κ[unusable]).                        (2)
 
@@ -229,9 +240,12 @@ column sums unless the product law also holds given k.
 
 ## 3. Exact class and law, including arbitrary outer weights
 
-Assume one fit and its room inequality as in `F/Schedule`.
+Assume `fit : Fits room`, `ok : 0 ≤ room + Draw2754.gain`
+and 1 ≤ n ≤ 2^127 as in `F/Schedule` 23–24 with q = n.
 Choose once the permitted length and row from `strongSchedule`
 31–34 and the row at length 2^40 from `weakSchedule` 55–59.
+In the latter take the retry exponent zero, which removes the
+additional term and satisfies its bound of 2^41.
 At strong j supply a reference `Spec` and use its game G. At
 weak j supply a usable failure pattern with proof h₀ and an input
 v₀, and use `Wide.Scan2754.game (Wide.data h₀) v₀`. In each
@@ -248,7 +262,9 @@ representative R and a complete mask K on Place. Take the laws
 
 Use dd equal to `accDist (config G)` if desired. The equality
 required at `D/Visible` 57–62 is an equality preserving
-expectations, compare `ev_congr_S` in `A/KeyLaws` 17–25.
+expectations. See `ev_congr_S` in
+`ShrincsGolfCandidate/Bgs4/Ext2899/EarlyFresh2899` 45 and its
+use in `A/KeyLaws` 24.
 Equal supports alone would not ensure that. `D/Fair` 24–30
 assigns equal weight to all functions on Fin n. The head and
 tail bijection gives weight 2^−256 times the corresponding
@@ -264,7 +280,7 @@ Use the nonempty set
 
 This is `Uniform2754TransportEnvironment.lean` 9–13,
 `O/ServiceActual` 65 and `O/ServiceNormalized` 37,65.
-`O/MeterStamp.seen_same` 36–41 makes (5) independent of
+`O/MeterStamp.seen_same` 37–41 makes (5) independent of
 r,H. When v comes from `x.select R K` for the reference
 dispatch, `O/MeterDispatch.exact_mask` 48–53 identifies the
 same set with `chunk x.status R K`. In particular failure
@@ -368,17 +384,18 @@ The converse for a fixed choice of j follows by summing
 (6) over the other draws of total mass one. Each T in the
 class must have mass ωⱼ/|Sⱼ|. Thus a source proving only
 the right support has a further obligation. The reference
-`O/ServiceCover` 34–64 and `O/ServiceTotal` 45–64 assemble
-a particular uniform ambient mean. There is no derivation
-here of (6) from those theorems alone.
+`O/ServiceCover.global_bound` 64–78 and
+`O/ServiceTotal.priced` 64–74 assemble a particular uniform
+ambient mean. There is no derivation here of (6) from those
+theorems alone.
 
 ## 4. The extended invoice
 
 For the data of §3 use the following objects on the draw (6).
 
 * ℓ is `O/ServicePrice.loss` and pᵢ is `O/ServicePrice.price`
-  at z,t,d with *one* fixed blank table `Network.baseTable`.
-  These are the data of lines 33–35 and 69–85 there.
+  at z,t,d with *one* fixed blank table `Network.baseTable`
+  (`O/MeterPayable` 36). See `O/ServicePrice` 34–35 and 69–85.
 * P is the single old premium of `O/ServiceSignal` 38–39 with
   tag `v.tag Q G r H`. It is the indicator of tag or any old
   mark. Let I be P joined by **union** to extra ordinary and
@@ -503,7 +520,7 @@ decisions agree by induction. §4 item 2 therefore gives
 
     Σᵢ aᵢ + I ≤ Reader.readout G reward_d terminalCore.
 
-To include the original P, `O/MeterStamp.tagged` 42–51 carries
+To include the original P, `O/MeterStamp.tagged` 43–51 carries
 its tag from length 2^40 to the permitted length, and
 `O/MeterEvaluation.tick_mark` 55–58 carries the old marks
 to the recovered observations. The new tests must include
@@ -580,17 +597,20 @@ fresh-word event would not be justified.
 
 * **Framed hash or signing.** No extra fee, hit or change
   in e. Use `D/LiveMove.digest_move` 46–64 at index
-  (t−1)+e. Its hypothesis when the current state is unseen
+  (t−1)+e. Its hypothesis `price_ok` when the current state is unseen
   is that the expected next `phi` is ≤ x. This follows for
   the framed step from `hqStep_phi_le`, `unseen` and
   `rates` as in `O/MeterMove` 119–128. For a sign,
   `signStep_phi_le` and `unseen` give zero as in
-  `O/MeterBound` 50–59. Apply the induction bound in each
+  `O/MeterBound` 50–59. The two step estimates are in
+  `ShrincsGolfCandidate/Bgs4/Ext2899/BlindGameR97` 246 and 289,
+  and `unseen` is in `RootMainRate` 54. Apply the induction bound in each
   continuation. The transition is averaged here. The future
   digest table is not fixed in this calculation.
 * **Ordinary step.** The list state is unchanged by
-  `Stopped.silent` for this game, exactly the use at
-  `O/MeterBound` 80–86. The new index is N−k, with
+  `Stopped.silent` (`A/HiddenCarry` 35), using the assumption
+  `G.oth = pure false` from §3 as in `O/MeterBound` 80–86.
+  The new index is N−k, with
   0 ≤ k ≤ e+1 ≤ N. If D holds then the fee at most kf
   and the full reserve 1+(N−k)f suffice. Otherwise put
   v = rₓ^(N−k). The next reserve costs at most
@@ -610,7 +630,7 @@ fresh-word event would not be justified.
 Initially e = 0, no hit has occurred, and `initSt` is unseen.
 Thus (11) is nf+1−rₓ^n, exactly `A/Stopped.cost` 12.
 This proves `FixedLists`. Applying `D/Lists.averaged` now gives
-the fair mean of `Reader.posted`. By `D/Lists` 45–60 and
+the fair mean of `Reader.posted`. By `D/Lists` 45–61 and
 `O/MeterQuote` 33–39 this is the quote qⱼ(T,d) averaged over
 d, including leave at the actual early length. Use the second
 equality of (7) to conclude the middle inequality of (10).
@@ -852,13 +872,22 @@ step. Check that the ordinary policy deciding the current
 test cannot see its tape word. On a quarter inspect the
 output target even when the local fee vanishes.
 
-Run `python3.11 -IB scripts/Uniform2754WorkerThreeTrace.py` in
-this directory. See the [companion script](scripts/Uniform2754WorkerThreeTrace.py). Python 3.11 and 3.14 agree with stdout
-SHA-256 `13cf6a33b2ccee9315a375c656ec08931094b61c696c7ed064da98b5a5b78b1d`.
-The program verifies the published mass arithmetic, the
-slope bound, eleven ordinary and two grouped rates, 3375
-small weight transfers and a 40-atom example of (7). It
-also evaluates the worst continuation in a finite abstract
+Run `python3 -IB scripts/Uniform2754WorkerThreeTrace.py` in
+this directory. See the [companion script](scripts/Uniform2754WorkerThreeTrace.py).
+Python 3.11 and 3.14 agree with stdout SHA-256
+`6b9b3502ed0261d2afa47ffcbfc86ab6b95f5c50b138745fb304f5d05506b1db`.
+
+For (4) the script enumerates all assignments of individual units
+to strong, weak or omitted outcomes for four triples of key counts.
+It then asks which column totals can be reached with matching
+tiers and, without that restriction, how much strong-to-weak flow
+is forced. Of 204 targets, 116 are infeasible even with reassignment
+and 28 require positive strong-to-weak flow. It also checks the
+actual weak threshold just below, at and just above equality.
+
+The program verifies the published mass arithmetic, the slope bound,
+eleven ordinary and two grouped rates and a 40-atom example of (7).
+It also evaluates the worst continuation in a finite abstract
 reserve model for up to nine remaining ticks, four choices
 of x and both hit states, checking 5552 transitions and
 eight additional accounting inequalities. The model

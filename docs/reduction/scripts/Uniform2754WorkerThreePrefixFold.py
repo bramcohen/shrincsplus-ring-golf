@@ -139,6 +139,16 @@ def growth(u, n, t):
 
 
 def bounds():
+    for j in range(26, 40):
+        block = j - j % 4
+        start = block - (12 if j % 4 < 2 else 8)
+        for t in range(j + 1):
+            flag = 1 << (max(0, t + 12 - block) // 4)
+            assert flag in (1, 2, 4, 8)
+            if t + 12 < block:
+                assert flag == 1 and t < start and t + 8 < j
+            if t >= start and flag == 1:
+                assert block - 12 <= t < block - 8 and j % 4 < 2
     cases = itertools.product(WIDTH, range(41), (2049, 1024, 1023), (False, True))
     rates = [point(*case) for case in cases]
     assert 0 <= min(rates) <= max(rates) <= Q // 512
@@ -429,7 +439,8 @@ def inflate(spec, raw):
     assert len(all_values) == j + 1 + 8 * (n + 1) and min(all_values) >= 0
     drops = all_values[: j + 1]
     row = all_values[j + 1 :]
-    assert all(0 <= v < 2**297 for v in all_values)
+    assert all(v < 1 << (257 + t) for t, v in enumerate(drops))
+    assert max(row) < 1 << (258 + j)
     assert all(i // 8 >= i // 2 % 4 + i % 2 for i, x in enumerate(row) if x)
     if cut == 0:
         assert not any(drops)

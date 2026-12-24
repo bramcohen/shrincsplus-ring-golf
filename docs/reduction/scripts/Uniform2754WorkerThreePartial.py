@@ -78,6 +78,12 @@ def check_geometry():
     for width, t in itertools.product(dd.WIDTH, range(27, 47)):
         u = 1 << t
         assert N * ((width * u + 2048) // W - u // W) <= (width - 1) * u
+    assert dict(checked) == {
+        "release": 66448,
+        "double": 8,
+        "paths": 22506,
+        "returns": 2046,
+    }
     print("Release and return checks", dict(checked))
 
 
@@ -390,10 +396,10 @@ def main():
             Tariff(side, args.short).direct,
             args.detail,
         )
-        if not args.short:
-            assert sum(costs[j, "partial"] for j in range(26, 33)) == 16701078
-            assert costs[33, "partial"] == 69
-            assert sum(costs.values()) == 76261969
+        expected = 16701081 if args.short else 16701078
+        assert sum(costs[j, "partial"] for j in range(26, 33)) == expected
+        assert costs[33, "partial"] == 69
+        assert sum(costs.values()) == (76261972 if args.short else 76261969)
 
 
 if __name__ == "__main__":

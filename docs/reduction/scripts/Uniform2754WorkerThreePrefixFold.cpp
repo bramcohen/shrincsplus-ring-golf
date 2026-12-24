@@ -371,12 +371,15 @@ void run(const Task &row, int cut) {
     Date date(row, t);
     next.clear();
     Weight drop = 0;
+    const Weight limit = Weight(1) << (257 + t);
     for (const auto &[id, w] : current) {
+      require(w < limit);
       if (w < threshold)
         drop += w * ((id & 4096) ? 5 : 1);
       else
         date.advance(id, w, next, out);
     }
+    require(drop < limit);
     std::cout << drop << ' ';
     current.swap(next);
   }
@@ -395,7 +398,7 @@ void probe(const Task &row, int t) {
     require(bool(std::cin >> id >> mass));
     int k = (id >> 16) & 255, r = (id >> 4) & 255;
     require(k + 2 * ((id >> 12) & 1) <= Word(r) && r <= row.n &&
-            mass < (Weight(1) << 297));
+            mass < (Weight(1) << (257 + t)));
     Marks m = Marks::unpack(id >> 24);
     require(length(m.active) <= k &&
             length(m.active) + length(m.retired) <= 3 * (t % 4));

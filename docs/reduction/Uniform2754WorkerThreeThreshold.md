@@ -59,11 +59,17 @@ hypotheses. Use `63b993cc7d94999003015902f9c563049838c1c2`,
 with `F/X` for `Uniform2754FinalX.lean`, `D/X` for
 `Uniform2754TransportBottomDriverX.lean`, `O/X` for `D/OuterX`,
 `I/X` for `Uniform2754ImagesKeptX.lean`, `A/X` for
-`Alias29ColumnX.lean`. The global consumer
-and `kg` premise are in `F/Global21` 50–55 and
-`F/CandidateSecure` 52–80 at
-`054e2cfc392b5acf1cb58f149f7151c1f6db6732`. The inequalities here
-are on paper. Use ordinary real probabilities. Each mean used
+`Alias29ColumnX.lean`. Two references are on the series branch.
+They are the global consumer in
+[`F/Global21`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/054e2cfc392b5acf1cb58f149f7151c1f6db6732/src/Uniform2754FinalGlobal21.lean#L50-L55)
+and the `kg` premise in
+[`F/CandidateSecure`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/054e2cfc392b5acf1cb58f149f7151c1f6db6732/src/Uniform2754FinalCandidateSecure.lean#L52-L80).
+The sufficient comparison and the constants in (1) can be
+stated using the definitions on main. The necessary direction
+uses the paper statement Paid (8), which has no named Lean
+counterpart on this revision of main.
+
+Use ordinary real probabilities. Each mean used
 below is finite, and every nonnegative amount can be embedded in
 ℝ≥0∞ at the reference interface.
 
@@ -430,8 +436,10 @@ of two and their immediate neighbors in range plus 99, 100 and
 101. No floating-point powers are used.
 
 All entries below are **millionths of n u**. The first column
-of prices is (8). Round it, D and the separately computed
-difference down and U up.
+of prices is (8). Round it and D down, and U up. The last column
+rounds the exact rational D−U down independently. At n = 100,
+2⁴⁰, 2⁹⁰, 2¹²⁶ and 2¹²⁷ it exceeds the difference of the displayed
+endpoints by 0.000001. The script checks this for each row.
 
 | n | Line guarantee | Necessary U | Direct D | D−U |
 |---|---:|---:|---:|---:|
@@ -591,11 +599,13 @@ suffices. Indeed the exact script checks
 
     ((1/β − perAction/u)/λ − 1)/2 > 0.000033252044.
 
+This weak-mass threshold before rounding is more than 1381α.
 Multiply by n u and use §6 and the positive intercept of D.
-At mW ≤ α, spending C still leaves **more** than the
-right side of (1) for extra losses. Equations (9)–(10) do
-not require a proof of `Laws` on any new mask distribution.
-They do require a bound on the actual weak mass, or the
+If mW ≤ α, then (mS+3mW)A(n) + C ≤ (1+2α)A(n) + C = U(n).
+Thus (1) still gives a strict lower bound on the room for extra
+losses after spending C. The script checks the constant and
+linear coefficients of this lower bound separately. Equations
+(9)–(10) only need a bound on the actual weak mass, or the
 weighted price in (9). A dropped component must be covered by
 b₀ or by another proved bound.
 
@@ -648,7 +658,7 @@ of the displayed draws and the order of the two averages before
 using a common row. In particular check that the ≤ direction
 of `charge` is used only after summing over T on S.
 
-Run `python3.11 -IB scripts/Uniform2754WorkerThreeThreshold.py` here.
+Run `python3 -IB scripts/Uniform2754WorkerThreeThreshold.py` here.
 Python 3.11 and 3.14 agree with stdout SHA-256
 `e902a23a4534b05f65df6c008a1bf512e036b444854f307e91d88dac516b3183`.
 The program verifies source arithmetic, coefficient signs,

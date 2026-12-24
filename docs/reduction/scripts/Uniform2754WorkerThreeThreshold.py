@@ -146,13 +146,20 @@ def global_bounds():
     assert (1 - bad) * min_stopped > F(879419058130, 10**12)
     high = (1 + 2 * alpha) * slope_rate + per_action / unit
     assert high < F(999933548456, 10**12)
-    assert 1 / bias - high > F(66451544, 10**12)
-    assert F(63, 32) / bias - bad / unit > F(19687499998, 10**10)
+    fixed_margin = F(63, 32) / bias - bad / unit
+    margin = 1 / bias - high
+    assert margin > F(66451544, 10**12)
+    assert fixed_margin > F(19687499998, 10**10)
     weak_room = ((1 / bias - per_action / unit) / slope_rate - 1) / 2
     assert weak_room > F(33252044, 10**12)
     assert weak_room / alpha > 1381
     for w in (0, alpha, F(33252044, 10**12)):
-        assert bias * ((1 + 2 * w) * slope_rate + per_action / unit) < 1
+        sampled = (1 + 2 * w) * slope_rate + per_action / unit
+        assert bias * sampled < 1
+        if w <= alpha:
+            # At or below alpha the sampled comparison keeps both terms of (1).
+            assert 1 / bias - sampled >= margin
+            assert fixed_margin > F(19687499998, 10**10)
     assert F(17, 2**256) + F(1, 2**272) < per_action
     # Positivity of the stronger direct margin over the necessary upper
     # limit holds for all n by the preceding two coefficient inequalities.
@@ -182,13 +189,20 @@ def show(label, n):
     m = F(10**6, 1) / (n * unit)
     # Certify the last displayed digit of the lower bound.
     assert down(m * v) == down(m * ((1 - bad) * b + n * per_action))
+    # Compute the difference on rationals, before rounding either endpoint.
+    printed_gap = F(down(m * (d - u)))
+    rounded_endpoints = F(down(m * d)) - F(up(m * u))
+    extra = printed_gap - rounded_endpoints
+    assert extra in (0, F(1, 10**6))
     print(label, down(m * v), up(m * u), down(m * d), down(m * (d - u)))
+    return bool(extra)
 
 
 if __name__ == "__main__":
     global_bounds()
     cross_check()
     print("n line_floor_down necessary_up direct_down difference_down")
+    differences = []
     for label, n in (
         ("1", 1),
         ("99", 99),
@@ -198,4 +212,6 @@ if __name__ == "__main__":
         ("2^126", H // 2),
         ("2^127", H),
     ):
-        show(label, n)
+        if show(label, n):
+            differences.append(label)
+    assert differences == ["100", "2^40", "2^90", "2^126", "2^127"]
