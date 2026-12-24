@@ -19,7 +19,8 @@ namespace BankLoad
 theorem paidTile_upper (G : FittedLoad) (t : Fin 28) (last : Bool → Window → ℕ)
     (cache : Window → ℕ) (k x : ℕ) :
     (((G.upperSources G.first last).inputs t).paidTile (t.val+1) cache k x) =
-      ((G.inputs t).paidTile (t.val+1) cache k x) := rfl
+      ((G.inputs t).paidTile (t.val+1) cache k x) := by
+  simp only [FittedLoad.upperSources, FittedLoad.inputs]
 
 theorem block_of_paid_aux (A : BankLoad) (t : Fin 28) (lo : 3 ≤ t.val)
     (valid : (A.load t).Unpacked t) (first : Window → ℕ) (last : Bool → Window → ℕ)
