@@ -21,14 +21,14 @@ open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid)
 open Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical
   (warmTargets Inputs totalCost tripleRows otherRows gapRows Edge)
 
-theorem warmRetainedNatural {K : Reuse.GridInvoice.WidthPolicy} {Y : Reuse.GridInvoice.Values}
-    (good : Reuse.GridInvoice.Accepted grid K Y)
-    (price : Reuse.GridInvoice.charge grid K Y ≤ warmTargets.warm)
+theorem warmRetainedNatural {K : GridInvoice.WidthPolicy} {Y : GridInvoice.Values}
+    (good : GridInvoice.Accepted grid K Y)
+    (price : GridInvoice.charge grid K Y ≤ warmTargets.warm)
     (δ : Fin 28 → ℚ)
     (verified : ∀ t, Reuse.Later.joined t ≤ Reuse.fiveReference t + δ t)
     (net : (∑ t, δ t) ≤ 4114198599 / 10^9) :
     (∑ i : Fin 26, retainedAt i) ≤ warmTargets.warm + warmTargets.terminal + 123/1000 := by
-  have h := Reuse.Later.joinedPaid Temperature.selected good δ verified net
+  have h := Reuse.Later.joinedPaid ChainRim.Temperature.selected good δ verified net
   have t : warmTargets.terminal = target := by
     simp [warmTargets, Prices.targets, target]
   rw [t]
@@ -39,9 +39,9 @@ theorem warmInputsNatural
     (complete : totalCost otherRows ≤ warmTargets.complete)
     (incomplete : totalCost gapRows ≤ warmTargets.gap)
     (late : Edge.late * 10^6 ≤ warmTargets.late)
-    {K : Reuse.GridInvoice.WidthPolicy} {Y : Reuse.GridInvoice.Values}
-    (good : Reuse.GridInvoice.Accepted grid K Y)
-    (price : Reuse.GridInvoice.charge grid K Y ≤ warmTargets.warm)
+    {K : GridInvoice.WidthPolicy} {Y : GridInvoice.Values}
+    (good : GridInvoice.Accepted grid K Y)
+    (price : GridInvoice.charge grid K Y ≤ warmTargets.warm)
     (δ : Fin 28 → ℚ)
     (verified : ∀ t, Reuse.Later.joined t ≤ Reuse.fiveReference t + δ t)
     (net : (∑ t, δ t) ≤ 4114198599 / 10^9) :
