@@ -16,6 +16,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Spill](Uniform2754WorkerThreeSpill.md) | Paper, unrefereed. Reproduced 72 stage prices and 828 transfer checks. | Apply separate upward roundings to carry and spill. Bound loads 10–12 by 0.833798375 µG. |
 | [High regions](Uniform2754WorkerThreeHighWalk.md) | Paper, unrefereed. Reproduced 168 stage prices. | Pair the high rows and propagate upper bounds. Loads 13–19 cost at most 29.230677762 µG. |
 | [Trace](Uniform2754WorkerThreeTrace.md) | Paper, unrefereed. Arithmetic and finite examples reproduced. | Check the law within each class, the order of the averages, the timing of the charges and the uncovered events. |
+| [Sampling](Uniform2754WorkerThreeSampling.md) | Paper, unrefereed. Finite example reproduced. | Check the joint law of refreshed runs and traces, the tier bound and the separate leaf-label condition for replay. |
 | [Threshold](Uniform2754WorkerThreeThreshold.md) | Paper, unrefereed. Interval arithmetic reproduced. | Compare the sufficient installed estimate with the necessary one for the physical comparison. |
 | [Prefix fold](Uniform2754WorkerThreePrefixFold.md) | Paper, unrefereed. Transition and sample row tests reproduced. | Check the grouped recurrence, discard bound and conversion to moments. Section 7 lists the implementation checks. |
 | [Deep](Uniform2754WorkerThreeDeep.md) | Paper, unrefereed. Price arithmetic reproduced. Some route lemmas are absent from main. | Check the use of Early and Guard in the sufficient test and the delta, terminal, selector, reserve and grouping hypotheses. |
@@ -95,6 +96,7 @@ python3 -IB scripts/Uniform2754WorkerThreeSpill.py
 python3 -IB scripts/Uniform2754WorkerThreeWalk.py 10 11 12
 python3 -IB scripts/Uniform2754WorkerThreeHighWalk.py 13 14 15 16 17 18 19
 python3 -IB scripts/Uniform2754WorkerThreeTrace.py
+python3 -IB scripts/Uniform2754WorkerThreeSampling.py
 python3 -IB scripts/Uniform2754WorkerThreeThreshold.py
 python3 -IB scripts/Uniform2754WorkerThreeProjection.py
 python3 -IB scripts/Uniform2754WorkerThreeSalt.py

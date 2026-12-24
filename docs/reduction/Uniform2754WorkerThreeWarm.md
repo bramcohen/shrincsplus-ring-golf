@@ -205,19 +205,29 @@ over `Current` and the old interpretation was vacuous.
 
 ### From the witnesses to the posted table at cut 26
 
-Use the [posted bound](https://github.com/bramcohen/shrincsplus-ring-golf/blob/0854c719a69b04e68abfc36bc872abd9b5466738/src/Uniform2754ChainBandsPosted.lean#L13-L18)
-directly with the natural deck E of the next section. Take
+Use [posted_le_retained](https://github.com/bramcohen/shrincsplus-ring-golf/blob/db2d411a6c224ce7f5197c16b9058d7e5f6ba486/src/Uniform2754ChainBandsPostedRetained.lean#L18-L28)
+on main with the natural deck E of the next section. Take
 Y = `fun _ q d => Temperature.joint sharedRaw.expand q d`.
 This is the offset table in [sharedInvoice](../../src/Uniform2754ChainRimWarmShared.lean) 34–44
-used by [afterThree](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainWarmProofQ3.lean) 55–58. For band j give the price
-`Adjusted.amount (fun _ => Y) E j`. At j.val<3 apply
-[Offset.directPrice](../../src/Uniform2754ChainRimOffsetMatrix.lean) 192–196 with
+used by [afterThree](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainWarmProofQ3.lean) 55–58. The first premise is
+`Direct guide (fun _ => Y)`, by
 [jointValid](../../src/Uniform2754ChainRimWarmLibrary.lean) 52–54 at `now` and
-[sharedReady](../../src/Uniform2754ChainRimWarmMasks.lean) 64–68. Otherwise apply `lossBill`
-with `splitLoss due j`. These are the two branches of
-[WarmSweep](../../src/Uniform2754ChainRimWarmSweep.lean) 110–129. Unfold `Adjusted.retainedPrice`
-in `Adjusted.combinedPrice` there at 136–146 and cancel 0.123
-on both sides. The result is
+[sharedReady](../../src/Uniform2754ChainRimWarmMasks.lean) 64–68. The second,
+`Due guide E`, follows from `naturalChecked` below. The lemma
+already splits the bands at three and bounds the posted cost by
+the sum of `Adjusted.amount (fun _ => Y) E j` divided by 10^6.
+
+For every offset table Y and positive unit, one has
+
+    ∑ j, Adjusted.amount (fun _ => Y) E j
+        ≤ Adjusted.directPrice unit Y + dutyPrice E.
+
+Indeed unfold `Adjusted.retainedPrice` in
+[combinedPrice](../../src/Uniform2754ChainRimWarmSweep.lean) 136–146 and cancel 123/1000 on both
+sides. This is the general form of
+[amount_sum_le](https://github.com/bramcohen/shrincsplus-ring-golf/blob/db2d411a6c224ce7f5197c16b9058d7e5f6ba486/src/Uniform2754ChainBandsPostedGuide.lean#L29-L36),
+whose statement on main specializes to the candidate table. The
+general step here is on paper. Use unit 2^500 to obtain
 
     10^6 · tableCost (posted (netComputed guide) 26)
         ≤ Adjusted.directPrice (2^500) Y + dutyPrice E.
@@ -259,7 +269,10 @@ source bounds apply on the same deck.
 | 4 | 763 | 54,625,308 | [paidJoinedFourOnce](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftLightFourOnce.lean#L49-L57) |
 | 5 | 19,844 | 976,915,953 | [paidJoinedFive](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftLightFiveTotal.lean#L58-L66) |
 
-For loads 6 through 28 the **open sufficient check** is therefore
+Loads 6 to 28 mean 5 ≤ t.val ≤ 27. Subtracting the first
+five references leaves 113,464,707,401 − (5 + 763 + 19,844)
+= 113,464,686,789. Using the three source theorems above,
+the sufficient check is therefore
 
     ∑ (joined t − fiveReference t) ≤ 2.731699643 µG,    5 ≤ t.val ≤ 27,
 
@@ -270,6 +283,15 @@ warm policy. With this check, `WarmTail.batchedRetained now due`
 applied to the terminal bound yields **1,076.621906 µG** including
 the fee. Neither the rebuild nor this remaining sum follows from the
 reference figures.
+
+The later paper bounds in [Walk](Uniform2754WorkerThreeWalk.md),
+[Spill](Uniform2754WorkerThreeSpill.md) and
+[High regions](Uniform2754WorkerThreeHighWalk.md) use the
+same target with alternative bounds from load three. They
+give 30.101084708 µG through load 19 and leave 87.477821292 µG
+for loads 20 to 28. Use just one set of bounds for loads 3 to 5.
+The direct price still needs the midpoint witnesses and
+`afterNine` with the repaired `Current`.
 
 ### Which computation to finish
 
