@@ -37,13 +37,17 @@ def success :=
   let v := execute (oracle U) x.c.tp (count (after x.c.pg sk x.c.adv) 0) 0
   v.1 = true ∧ v.2 ≤ Q
 structure Valid : Prop where
-  consistent : Consistent (oracle U) U
+  consistent : ∀ budget p, x.seen budget U p → ∀ q, selectedRegion (physicalLayout (x.ss p).m p) q →
+    ∀ k : Menu.Transport.Cell, addr q = k.val → oracle U q = BitVec.ofFin (U k)
   pk : evalWithAnswerFn (oracle U) (x.c.pg .keygen sk) = some x.c.pk
   floor : 3 ≤ calls (oracle U) (x.c.pg .keygen sk)
   low : ∀ m, 1 ≤ calls (oracle U) (x.c.pg .sign (sk,m))
 theorem uncapped (ok : x.Valid sk oracle U) (h : x.success Q sk oracle U) :
     Passed (x.observed Q g r H) (x.cells g r H) Q sk oracle U := by
-  refine ⟨ok.consistent,ok.pk,ok.floor,ok.low,?_⟩
+  refine ⟨?_,ok.pk,ok.floor,ok.low,?_⟩
+  · intro p active
+    rw [Network.seen_same] at active
+    exact ok.consistent Q p active
   change let v := execute (oracle U) x.c.tp (count (after x.c.pg sk (underCap x.c.adv (Q-2))) 0) 0
          v.1 = true ∧ v.2 ≤ Q
   rw [under_exact x.c.pg (oracle U) x.c.tp sk x.c.adv x.c.pk Q ok.pk ok.floor ok.low h]

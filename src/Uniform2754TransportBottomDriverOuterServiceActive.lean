@@ -31,7 +31,12 @@ namespace Joint
 namespace Services
 variable {sz : Sizes} {n : ℕ} (c : Common sz) (ss : Place → Spec sz) (U : Table) (d : Tape n)
 
-variable (V : Table) (H : Hash) (cp : Coupled c ss U d V) (ok : Consistent H V)
+/-- Only active selected reads use the service table. OutsideOK covers the rest. -/
+def MenuConsistent (H : Hash) (V : Table) : Prop :=
+  ∀ p, actualMask c ss V p → ∀ q, selectedRegion (physicalLayout (ss p).m p) q →
+    ∀ k : Menu.Transport.Cell, addr q = k.val → H q = BitVec.ofFin (V k)
+
+variable (V : Table) (H : Hash) (cp : Coupled c ss U d V) (ok : MenuConsistent c ss H V)
   (i : Fin n) (q : Query) (t : BitVec 256 → Raw sz Bool) (es : History sz)
   (eq : snapshot c ss U d i.val = (.ask q t,es)) (fresh : cached q es = none)
 include cp ok eq fresh
@@ -58,7 +63,12 @@ theorem on_menu (p : Place) (y : (row c ss U d p).Outcome)
   simp only [response,joined,located _ _ _ use,e,sb,portion,if_pos use,dif_pos lt,atTime,Option.getD_some]
   have safe := patch_safe c ss U V (Coupled.preserved c ss U d V cp) p y h
   have ht : z.layout.FromTable a u U := ⟨fun _ _ _ => rfl,fun _ _ => rfl⟩
-  apply answered a u U V H safe ht ok q _ (public_forward s.grant es) clear
+  have active : actualMask c ss V p := by
+    rw [patch_mask c ss U V (Coupled.preserved c ss U d V cp)]
+    simp only [actualMask,bits,Config.good,successes,mem_filter,mem_univ,true_and]
+    exact ⟨y,h⟩
+  have agree := ok p active q use
+  apply answered a u U V H safe ht q agree _ (public_forward s.grant es) clear
   intro _ off
   obtain ⟨k,hk,hv⟩ := empty_key z.layout a u q use off
   have key : (assignment c ss U n).key d i = some k := by
@@ -71,7 +81,7 @@ theorem on_menu (p : Place) (y : (row c ss U d p).Outcome)
     split at hk
     · exact congrArg Fin.val (Option.some.inj hk)
     contradiction
-  rw [ok q k addrEq,cp.copied i k key]
+  rw [agree k addrEq,cp.copied i k key]
 #print axioms on_menu
 end Services
 namespace Services
@@ -103,7 +113,7 @@ theorem quiet_row (b : Table) (calm : quiet c ss U d b) (p : Place) (y : (row c 
   exact paid
 
 theorem reads (b : Table) (calm : quiet c ss U d b) (V : Table) (H : Hash)
-    (cp : Coupled c ss U d V) (ok : Consistent H V)
+    (cp : Coupled c ss U d V) (ok : MenuConsistent c ss H V)
     (i : Fin n) (q : Query) (t : BitVec 256 → Raw sz Bool) (es : History sz)
     (eq : snapshot c ss U d i.val = (.ask q t,es)) (fresh : cached q es = none)
     (outside : ¬inside c ss U q → c.fallback.read es q = H q) :
