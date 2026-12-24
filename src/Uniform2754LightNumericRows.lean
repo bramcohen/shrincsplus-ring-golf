@@ -33,7 +33,7 @@ theorem numeric_zero (P : RootPack) (t : Fin 28) (F : FittedLoad) (hits : Fin 3 
     _root_.Uniform2754.LightNumericBill.rows P (t.val+1) (billInputs t F hits amount) 0 i =
       packedUnits P t i (F.base i 6) (hits i) := by
   simp only [_root_.Uniform2754.LightNumericBill.rows, _root_.Uniform2754.LightNumericBill.ratio,
-    if_pos rfl, billInputs, _root_.Uniform2754.LightOriginFold.packedFold_eq]
+    if_pos rfl, ↓reduceIte, billInputs, _root_.Uniform2754.LightOriginFold.packedFold_eq]
   <;> rfl
 
 def tileBill (t : Fin 28) (F : FittedLoad) (hits : Fin 3 → ℕ → ℕ) (v : PrefixBounds) :=
