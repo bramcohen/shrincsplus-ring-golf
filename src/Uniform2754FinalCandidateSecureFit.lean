@@ -58,16 +58,16 @@ theorem candidateIdealSecureFit (z : Service) (okRun : ∀ k, LocalMatches z k)
     (fit : ∃ room : ℚ, Reentry.Ledger2754.Fits room ∧ 0 ≤ room + Draw2754.gain)
     (kg : ∀ h sk, 3 ≤ calls h (candidateRun z .keygen sk))
     (coupling : ∀ (opponent : Adversary _root_.Alias29.U2754.Images.Kept.size) (Q : ℕ),
-      3 ≤ Q → Q-2 ≤ 2^127 → Nonempty (Coupling z opponent Q)) :
+      3 ≤ Q → Q-2 ≤ 2^127 → HasCoupling z opponent Q) :
     IdealSecure (candidateRun z) := by
   intro opponent Q hQ
   rw [←normalize]
   by_cases low : 3 ≤ Q
   · by_cases hi : Q-2 ≤ 2^127
-    · obtain ⟨c⟩ := coupling opponent Q low hi
-      letI := c.fin
+    · obtain ⟨E0, fin0, dist0, basis0, dispatch0, exec0, global0⟩ := coupling opponent Q low hi
+      letI := fin0
       exact fundedMessagesGlobalFit21 (Q := Q) (z := z) (opponent := opponent)
-        c.dist c.basis c.dispatch c.exec fit low hi c.global okRun
+        dist0 basis0 dispatch0 exec0 fit low hi global0 okRun
     refine probEvent_le_one.trans ?_
     rw [←ENNReal.ofReal_one]
     apply ENNReal.ofReal_le_ofReal
@@ -86,7 +86,7 @@ theorem candidateSecurityFit (z : Service) (okRun : ∀ k, LocalMatches z k)
     (fit : ∃ room : ℚ, Reentry.Ledger2754.Fits room ∧ 0 ≤ room + Draw2754.gain)
     (kg : ∀ h sk, 3 ≤ calls h (candidateRun z .keygen sk))
     (coupling : ∀ (opponent : Adversary _root_.Alias29.U2754.Images.Kept.size) (Q : ℕ),
-      3 ≤ Q → Q-2 ≤ 2^127 → Nonempty (Coupling z opponent Q))
+      3 ≤ Q → Q-2 ≤ 2^127 → HasCoupling z opponent Q)
     (layout : ShrincsGolf.Layout) (image : Program → ShrincsGolf.Riscv.Image)
     (hout : ∀ (h : Hash) (p : Program) (input : ShrincsGolf.Input _root_.Alias29.U2754.Images.Kept.size p),
       (evalWithAnswerFn h
