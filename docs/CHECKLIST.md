@@ -252,6 +252,7 @@ Not risks, by the truth estimate (figures at the 2,753 point): the security leve
 
 ### 2.2 Reduction (the game argument): one conditional theorem, six premise groups
 
+Groups 1 to 4 of the six in `docs/SECURITY_LEAF.md` are 2.2.3 to 2.2.6 below; groups 5 (prices) and 6 (changed stopped and schedule transport) have no heading of their own: the leaf cites A3 for group 5 and A2, R2Owner and A3 for group 6, and A2 and A3 are items under 2.2.8, with the six price inequalities themselves in 2.1.
 - [ ] 2.2.1 Leaf theorem taking the pooled price pair
   - [~] three variants written (Amine's long-lived branch `bramcohen/amine`; first full build of the merge at `2bef41aff` (on branch bramcohen/amine, not on main), 23 Dec: 11,372 modules build, 19 fail directly (16 new files on the branch, mostly one stale interface in the `LightScreen*` family; 3 files already on `main`), 1,163 skipped behind them. Not merged; fixes with Amine)
   - [x] outer bound generalized to a fixed loss of up to `2·2^-127` (`Uniform2754FinalFixedLoss`, Amine; on `main` at `79a57d612`, 23 Dec; sound build, 3,356 modules, 0 failures). To do (lead): the docstrings of all three theorems (`horizon_fixed`, `mixed_horizon_fixed`, `underAverage_fixed`, src/Uniform2754FinalFixedLoss.lean:18, :29, :84) still say UNTESTED and need updating; the same cleanup applies to the UNTESTED docstrings in `RetryBudget25`, `ShortChance`, `Uniform2754CallsUpperDecode`, `Uniform2754HighEndpointCensusDp`, `Alias29PkParentApart`, `Alias29TreeLowLimbs` and `Alias29ColumnSaltLow`, which back checked items

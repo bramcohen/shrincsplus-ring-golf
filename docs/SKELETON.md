@@ -21,15 +21,15 @@ is 2,755.
 tree sums 436/396/434/397 with the two largest digit values skipped; signer search
 shortened to `2^25`; one accepted index range narrowed. On paper only.
 
-**Stages: approach → estimate of truth → math → Lean.**
+**Stages: approach → estimate of truth → math → Lean.** The checklist has items with no row here (1.4, 1.7, 2.1.7–2.1.9, 2.2.7, 2.4.1, 2.4.2, 3.8, 4.1–4.4); the checklist is the complete list.
 
 | part | approach | estimate | math | Lean |
 |---|---|---|---|---|
-| Size (2,753 bytes, fallback line) | done | exact count, reproduced | done | not started |
-| Signing and keygen time | done | static cycle model; signing inside cap by 7.2 B cycles | call bounds on paper | whole-run cycle bounds proved for the in-Lean (2,755) images, sign under `Links` at fuel 2^26; port not started |
+| Size (2,753 bytes, fallback line) | done | exact count, reproduced 22 Dec on the current layout; the 2,549 / 204 split and the rerun not yet shown in a script or record (checklist 1.1, partial) | written; partial until that record is shown (checklist 1.1) | not started |
+| Signing and keygen time | done | static cycle model; signing 7.2 B cycles inside the cap (projection; evidence not found, checklist 1.5) | call bounds on paper | whole-run cycle bounds proved for the in-Lean (2,755) images, sign under `Links` at fuel 2^26; port not started |
 | Verify time | done | 0 spare calls; cycle model only, no measurement | 8 of 30 routines share a label with sign routines, whose theorems are stated for the sign image and need generalising over the image before reuse | 2 of 30 routines covered |
-| Hypertree security | done | not yet done in closed form (asked 22 Dec) | 35 items on paper, 8 witnesses missing | 2,754 laws proved; port not started |
-| Few-time signature security: the six prices | done | proofs are within 1.0 to 1.4× of the model they were written against; no estimate of the truth exists | done for all six | three on main with open premises; late, retained, three building on branches |
+| Hypertree security | done | closed-form ledger: floor exact, 66.4 μG of interface slack, tails negligible; reproduced (checklist 1.6.2) | 31 items on paper (see "thirty-one numbered items" below); the 8 missing witnesses are eight endpoint groups, five with paper routes, three open (checklist 2.3.2) | 2,754 laws proved; port not started |
+| Few-time signature security: the six prices | done | proofs are within 1.0 to 1.4× of the model they were written against; first estimate of the truth: mean 13,600 μG, max-form excess about 400 μG, not second-checked (checklist 1.6.1) | complete for three (P3, P4, P5, as counted under "Status by stage"); `three`, `complete` and `deep` have open inputs, deep partial on paper (checklist 2.1.3, 2.1.4, 2.1.6) | `complete`, `incomplete` conditional on main; `three` merged on main at 211d92210 with grid cap and excess proof open (checklist 2.1.3); late, retained building on branches |
 | Reduction (the game argument) | done | n/a | one conditional theorem, six premise groups (`docs/SECURITY_LEAF.md`); open: verifier descent, one probability bound | top theorem and most machinery on main; three unproved inputs; one interface repair building |
 | Certificate (eight fields) | done | n/a | n/a | no field concluded on public main for any candidate; admission proved for the 2,755 candidate in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215`; not built from a fresh clone); keygen and sign whole-run fragments for the 2,755 image only; verify none; nothing for the 2,753 fallback or the 2,752 candidate |
 
@@ -42,13 +42,13 @@ few-time signature, which the 2,753 design keeps.
 |---|---|---|
 | price: `late` | 2, build for 3 running | the late lane to finish with the generated high-load modules |
 | price: `retained` | 2, build for 3 running | lane to finish; then +7.3 μG on main's warm target |
-| price: `three` | 2, build for 3 running | lane to finish; grid cap and excess proof |
+| price: `three` | 3: builds sound, merged on main at 211d92210 (checklist 2.1.3) | grid cap and excess proof |
 | price: `complete` | 2 (conditional on main) | the 25 paid inputs, or a band lemma replacing them |
 | price: `incomplete` | 1 to 2 (conditional on main) | cell-check witnesses for loads 4 to 19, not written |
-| price: `deep` | 1 to 2 | regenerated endpoint table; three short terms have no numbers |
+| price: `deep` | 1 to 2 | endpoint choice (a) or (b) open; three short terms modelled at 17.97 μG and cut tables regenerated, their Lean not written (checklist 2.1.6) |
 | reduction | below 1: one conditional theorem, hard steps open | verifier descent; the discarded-win bound |
 
-Total: **0 of 7 at rung 4; 0 of 7 at rung 3; 3 builds in progress for rung 3.** Of the
+Total: **0 of 7 at rung 4; 1 of 7 at rung 3 (`three`, checklist 2.1.3); 2 builds in progress for rung 3.** Of the
 other seven certificate fields, 1 (`admission`) is proved for the 2,755 candidate in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215`; not built from a fresh clone), not on public main; 1 (`verificationCycleLimit`) is arithmetic once `C` exists; 5 have no statement. Everything
 specific to 2,753 (hypertree port, images) is at rung 1 or below.
 
@@ -64,8 +64,8 @@ the narrowed index range). Nothing spent yet.
 **Open items that could change the picture.**
 1. The hard math in the reduction: verifier descent, and the bound on wins that the
    kept-run filter discards.
-2. No estimate of the true security of either the few-time signature or the hypertrees;
-   every number is a proof ceiling or a diagnostic.
+2. True security has first estimates only: few-time signature mean 13,600 μG, max-form
+   excess about 400 μG, not second-checked (checklist 1.6.1); hypertree ledger reproduced (1.6.2).
 3. The kept-run interface on main is not satisfiable as written; repair written,
    building.
 4. Verify time has no measurement.
@@ -1331,7 +1331,7 @@ transformed fee majorant, and a study mean slightly above it would not contradic
 
 Every part of the proof moves through four stages, in this order. A later stage is not
 started while an earlier one is empty, and this table is updated in the same change that
-moves a cell.
+moves a cell. The R1 to R6 labels in this table are the skeleton's own labels for parts of the reduction and are unrelated to the checklist's risk numbers R1–R8; the checklist divides the reduction into its section 2.2 groups instead.
 
 1. **Approach**: the argument in a sentence, and what it reuses.
 2. **Estimate of truth**: a script or measurement giving the number, with its margin.
@@ -1341,23 +1341,23 @@ moves a cell.
 | part | approach | estimate of truth | math | Lean |
 |---|---|---|---|---|
 | **Overall route** | our chain bounds the leader's max-form quantity with its own heavy/light discount (`MomentPrice.fee`), not by plain first moment; reuse of their bound limited by the range of Q and by what `Screen` asks (item 0) | size model of 9 Dec: 2,753 first moment, 2,745 centred second moment | second moment: `m₂ ≤ μ² + w_max·μ` argued on paper (W2); mean: tables only | none |
-| **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`archive/Uniform2753Frozen.md`); **open: admissible words can have 8 or 9 largest digits (2 in the current scheme); options sized; keeping the limit of 2 as a skip-only filter fits the stage inequality numerically (0.66–0.86 of bound), signing to be repriced** | integer check passes for the earlier variant; frozen-FTS scripts not rerun | 31 items listed (W2): 28 cite private Lean, 8 name a missing witness, two endpoints neither closed | private `Uniform2753*.lean`, 36 on main, never built by the lead; only a 2,755 `candidate` exists |
+| **Candidate at 2,753** | frozen few-time signature, four changed upper trees (`archive/Uniform2753Frozen.md`); **count screen adopted 22 Dec (checklist 1.3a): start count at most 2, signer and key selection only, zero wire bits; strict signing budget closes after a child repair; retry bound and signing cycle model still to be repriced with the screen** | integer check passes for the earlier variant; frozen-FTS scripts not rerun | 31 items listed (W2): 28 cite private Lean, 8 name a missing witness, two endpoints neither closed | private `Uniform2753*.lean`, 36 on main, never built by the lead; only a 2,755 `candidate` exists |
 | P1 `three` | first moment, grid of rows | replay agrees, 1,870.231 | written (bramcohen/w2-three), two inputs open | merged on `main` at 211d92210 (`byGrid`, `src/Uniform2754ChainThreeGrid.lean:184`); per-row excess certificate still an input |
 | P2 `complete` | first moment, 25 rows | none identified | conditional | conditional on main; row 0 written |
 | P3 `incomplete` | first moment, cell checks | replay agrees, 508.13 | written | conditional on main; catalogue generated |
-| P4 `late` | first moment, weighted closed form | replay agrees, 1,144.000 | written | closed on a branch, compiling |
+| P4 `late` | first moment, weighted closed form | replay agrees, 1,144.000 | written | closed on a worker branch per the archived roadmap; whether it still stands is an open item (checklist 2.1.1) |
 | P5 `retained` | first moment, warm and terminal | replay agrees, 951.624 / 117.579; a branch pins 958.920 | written | branch, compiling |
-| P6 `deep` | ordered accounts | **open**: no single assignment satisfies all eleven premises; two fail as booked; floating forecast after rebooking about +1 μG | conditional; premises must be restated after rebooking | conditional on a branch |
+| P6 `deep` | ordered accounts | exact common assignment exists on paper (1,011.37 μG; "`deep`: an exact common assignment exists" above); report and tables not yet in a repository (checklist 2.1.6) | conditional; premises must be restated after rebooking | conditional on a branch |
 | R1 `includes` | queries of the images lie in the declared set | none | lemma 1, written | private closure lemmas only |
 | R2 `setup`, `prior` | sampling matches the original | none | `prior` follows from R1 | `factory`, `extPrior` on main |
 | R3 `other`, `bound` | outside queries paid by a one-time allowance | arithmetic only (`Stopped.budget`) | none | the arithmetic |
-| R4 `laws` | tail laws on tree positions; redone for 2,753 | none | none | none |
+| R4 `laws` | tail laws on tree positions; redone for 2,753 | none | seven subset laws on paper, unread; citation check done 23 Dec (checklist 2.3.1) | proved only for the 2,754 trees (checklist 2.3.1) |
 | R5 `traces` | replace per-key `Charged` by an averaged fixed-row bound: actual → raw game → chance given the released plant → charge at a row chosen before averaging | none | lemmas 7, 9, 10, 13, 15, 18–26 of the thirty; unreviewed; rests on the plant, descent and compiler, which are paper only | lemmas on Amine's branch, uncompiled |
 | R6 `rest`, `small` | typed per-query charge: every query type pays `(a, b)` with `a + b ≤ c`; second-order terms into `lossCap` | accounting read: no slack outside `c`; the table's rows are exact rationals | written in private `Alias29Game{Bind,Fixed,Transport}.md` (W2's summary); unreviewed | `Alt131.charges`, `Alt131.guard` only |
-| I1–I5 images | whole-run theorems per image | keygen: priced count 394,883 < 395,263 and the moment inequality `keygen_le` are on main (491,162 is the worst-case cap used for cycles); verify unmeasured | keygen written; sign reduces to one routine (`pack_sig`, `PackOk`) in the private tree; verify: 2 of 30 sections proved, about 377 of 1,843 words | keygen whole-run theorem for the 2,755 image on main; concludes no field |
+| I1–I6 images | whole-run theorems per image | keygen: priced count 394,883 < 395,263 and the moment inequality `keygen_le` are on main (491,162 is the worst-case cap used for cycles); verify unmeasured | keygen written; sign reduces to one routine (`pack_sig`, `PackOk`) in the private tree; verify: 2 of 30 sections proved, about 377 of 1,843 words | keygen whole-run theorem for the 2,755 image on main; concludes no field |
 | A admission | direct | n/a | n/a | proved for 2,755 in the excluded module `Alias29Images` (`tables/EXCLUDED.csv:215`; not built from a fresh clone); not on public main |
 
-Counts: 16 parts; approach stated 15, estimate present 6, math complete 3
+Counts: 16 parts; approach stated 15, estimate present 7 (P6 added, checklist 2.1.6), math complete 3
 (P3, P4, P5), Lean complete 0 for the 2,753 line (fallback).
 
 ## The route Bram proposed, and what was built instead
@@ -1919,12 +1919,12 @@ that is a gap in this table, not a claim that none exists.
 
 | leaf | target μG | best Lean statement | its open hypotheses | numeric evidence |
 |---|---|---|---|---|
-| P1 `three` | 1,870.231 | `byGrid`, `bramcohen/w2-three` | `cap` (per cell grid sum ≤ cap), `bound` (overrun ≤ reserve) | C++ replay `jointcover_*.cpp`; forecast 1,870.230648 |
+| P1 `three` | 1,870.231 | `byGrid`, main (`src/Uniform2754ChainThreeGrid.lean:184`, merged at 211d92210; checklist 2.1.3) | `cap` (per cell grid sum ≤ cap), `bound` (overrun ≤ reserve) | C++ replay `jointcover_*.cpp`; forecast 1,870.230648 |
 | P2 `complete` | 376.549 | `complete`, main | `Paid i` for each of 25 rows | not identified |
 | P3 `incomplete` | 508.130 | `checkedInvoice`, main | `hasPrices`; a `CellCheck` per active cell | D1 generator `tools/d1_tariffs.py` |
-| P4 `late` | 1,144.000 | `weightedLateClosed`, `w6-late-assembly` | none | 66 direct prices replayed independently |
+| P4 `late` | 1,144.000 | `weightedLateClosed`, a worker branch | closed on a worker branch per the archived roadmap; whether it still stands is an open item (checklist 2.1.1) | 66 direct prices replayed independently |
 | P5 `retained` | 1,069.326 | `batchedRetained`, `bramcohen/w7-warm-midpoint` | `Current`, `Due guide E`, terminal ≤ 117.578906; proves warm 958.920, not 951.624 | warm generators under `generators/warm/` (not found, to be traced) |
-| P6 `deep` | 1,012.982 | `deep_of_accounts`, `bramcohen/w5-owner-followups` | ten, listed in `archive/ROADMAP.md` 2a | not identified; main's proved bound is 1,798.640 |
+| P6 `deep` | 1,012.982 | `deep_of_accounts`, `bramcohen/w5-owner-followups` | ten, per `archive/ROADMAP.md` 2a (count differs from line 1651; not reconciled) | not identified; main's proved bound is 1,798.640 |
 
 The budget arithmetic over these targets is proved (`batchedRoom`): 247.423 μG unallocated.
 
