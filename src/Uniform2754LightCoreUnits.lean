@@ -32,7 +32,7 @@ theorem tileUnits_root {top : ℕ} {base : Menu} {K : FitMenu.LaneTable}
     (size : t.val+1 ≤ top) (same : ∀ g < 6, ∀ j < 2, base g j = F.base i 6 g j) :
     tileUnits F t hits v 0 i = coreUnits t i (hits i) K := by
   have hd : 0 < den (Event.width i) 0 := by fin_cases i <;> decide
-  simp only [tileUnits, tileRatio, if_pos rfl, coreUnits,
+  simp only [tileUnits, tileRatio, if_pos rfl, ↓reduceIte, coreUnits,
     FitMenu.rootCore_shared ok (t.val+1) size (F.base i 6) (hits i) same, advanceUnit]
   rw [Nat.mul_left_comm ((Event.width i)^(t.val+1)) ((den (Event.width i) 0)^(t.val+1))]
   exact leastUnit_cancel _ _ _ _ _ (Nat.pow_pos hd)
