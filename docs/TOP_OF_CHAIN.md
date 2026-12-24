@@ -103,7 +103,7 @@ variables `Q`, `E` (:27-28), `z : Service` and `opponent : Adversary Kept.size` 
 Here `z : Service` is an abstract service with fields `key`, `localRun`, `check` (section 7), and
 `InstallGame.wins Q` is the event "won, with at most `Q` hash calls", `r.1 = true ∧ r.2 ≤ Q`
 (`Uniform2754FinalGame21.lean:23`; section 8).
-`experiment` is the vendored competition game over programs (`Alias29ColumnContest.lean:76`; the
+`experiment` is this project's restatement, over Lean programs, of the competition game `Submission.game` (`ShrincsGolf/Security.lean:88`; only the seven `src/ShrincsGolf*` modules are vendored) (`Alias29ColumnContest.lean:76`; the
 game itself at :67). The bound is for one fixed `opponent` and one `Q`; the field
 `Submission.Security` (`ShrincsGolf/Statements.lean:55`) quantifies over all adversaries and all `Q ≥ 1`.
 
