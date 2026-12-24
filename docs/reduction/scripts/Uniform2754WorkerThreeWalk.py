@@ -1,4 +1,4 @@
-"""Evaluate the eight terminal stages for loads three through nineteen."""
+"""Evaluate the eight terminal stages for loads three through twenty-eight."""
 import argparse
 import gc
 import sys
@@ -142,8 +142,8 @@ def main():
     parser.add_argument("loads", nargs="*", type=int, metavar="Q")
     args = parser.parse_args()
     loads = args.loads or list(range(3, 10))
-    if len(set(loads)) != len(loads) or not all(3 <= q <= 19 for q in loads):
-        parser.error("Choose distinct loads between three and nineteen")
+    if len(set(loads)) != len(loads) or not all(3 <= q <= 28 for q in loads):
+        parser.error("Choose distinct loads between three and twenty-eight")
     total = 0
     for q in loads:
         total += evaluate(q)

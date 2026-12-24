@@ -289,15 +289,19 @@ The later paper bounds in [Walk](Uniform2754WorkerThreeWalk.md),
 [High regions](Uniform2754WorkerThreeHighWalk.md) use the
 same target with alternative bounds from load three. They
 give 30.101084708 µG through load 19 and leave 87.477821292 µG
-for loads 20 to 28. Use just one set of bounds for loads 3 to 5.
-The direct price still needs the midpoint witnesses and
-`afterNine` with the repaired `Current`.
+for loads 20 to 28. [Last walk](Uniform2754WorkerThreeLastWalk.md)
+now bounds that range by 73.612818956 µG. Thus the paper sum
+on all loads is at most **103.713903664 µG**. Even using the three
+coarser bounds here gives 105.096406426 µG. Use just one set of
+bounds for loads 3 to 5. The direct posted price of at most
+**1062.628088447 µG** with the Walk values still needs the
+midpoint witnesses and `afterNine` with the repaired `Current`.
 
-### Which computation to finish
+### Why use the natural deck?
 
-I recommend `naturalDeck gridUnit` because it reuses the most checked
-work I found. This is a comparison of proof obligations. I have no
-end-to-end timing comparison. The [ten-menu allocation](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofTenBudget.lean#L14-L39)
+The following compares the proof obligations for a formal check.
+The paper calculation uses `naturalDeck gridUnit` to reuse the
+warm prefix streams. The [ten-menu allocation](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofTenBudget.lean#L14-L39)
 asks for all 26 nonzero-load row bounds on `chargedDeck` and their sum.
 The natural deck already has the three bounds above and a reduction
 to eight stages per load. Its computation reuses the warm prefix
@@ -345,4 +349,4 @@ They cover 207 allowed released statuses at index nine (34 changed),
 1,633 admissible pin inequalities, all three frontier bounds and the
 failed quote. To match the load witnesses and price constants to
 source, add `--source-dir` followed by the path to `src` at `fdc99f47`.
-The script does not check Lean proofs or evaluate the open sum.
+The script does not check Lean proofs or evaluate the terminal sum.

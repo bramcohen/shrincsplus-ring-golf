@@ -15,13 +15,15 @@ from itertools import product
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from Uniform2754WorkerThreeMenu import table, DEN
-from Uniform2754WorkerThreeMenuRank import rank
+from Uniform2754WorkerThreeMenuRank import all_ranks
 from Uniform2754WorkerThreeMenuGuide import policy_bytes
-from Uniform2754WorkerThreeMenuRows import first, front, rear
+from Uniform2754WorkerThreeMenuRows import cook, early, first, front, rear
+from Uniform2754WorkerThreeSixEntry import mask_rows
+from Uniform2754WorkerThreeSixRank import group
 from Uniform2754WorkerThreeWalk import terms
 from Uniform2754WorkerThreeWalkFees import selected
 from Uniform2754WorkerThreeSixInputs import WIDTHS, deck, weight, scale
-from Uniform2754WorkerThreeSixPrefix import D, streams
+from Uniform2754WorkerThreeSixPrefix import D, degree_rows, dense, marks, streams
 
 
 def bound(n, d=1):
@@ -45,15 +47,33 @@ def bound(n, d=1):
     return f"{m} {shift}"
 
 
+def reserve(f):
+    location = f.tell()
+    print(" " * 20, file=f)
+    return location
+
+
+def fill_count(f, location, count):
+    assert 0 <= count < 2**31
+    end = f.tell()
+    f.seek(location)
+    f.write(f"{count:20d}")
+    f.seek(end)
+
+
 def emit_map(data, f):
-    print(len(data), file=f)
+    # Stream large rows to the scratch file. Only the count needs backpatching.
+    location = reserve(f)
+    count = 0
     for k, v in data:
         print(*k, v, file=f)
+        count += 1
+    fill_count(f, location, count)
 
 
 def output(q, f):
     """Write the rank, menu, transition and initial mass tables for one load."""
-    minimum = 2 if q <= 7 else 1
+    minimum = 2 if q <= 7 else int(q <= 19)
     print(q, minimum, file=f)
     print("load", q, "policy", sha256(policy_bytes(q)).hexdigest(), flush=True)
     tab = table(q)
@@ -62,17 +82,15 @@ def output(q, f):
             print(bound(tab[j, y], DEN), file=f)
 
     def ranks():
-        for s in range(q - minimum + 1):
-            for p in range(q - minimum - s + 1):
-                for t in range(p + 1):
-                    # j >= 6 has the same normalized sleepy price for all lengths.
-                    by = Counter()
-                    for (v, j), x in rank(s, p, t).items():
-                        by[v, min(6, j)] += x
-                    for (v, j), x in sorted(by.items()):
-                        yield (s, p, t, v, j), bound(x, 1 << 500)
+        for s, p, t, row in all_ranks(q - minimum):
+            # j >= 6 has the same normalized sleepy price for all lengths.
+            by = Counter()
+            for (v, j), x in row.items():
+                by[v, min(6, j)] += x
+            for (v, j), x in sorted(by.items()):
+                yield (s, p, t, v, j), bound(x, 1 << 500)
 
-    emit_map(list(ranks()), f)
+    emit_map(ranks(), f)
 
     def rears():
         limits = sorted(
@@ -86,7 +104,7 @@ def output(q, f):
                     if x:
                         yield (big, rad, v, limit, e, a, h), bound(x, 1 << (42 * e))
 
-    emit_map(list(rears()), f)
+    emit_map(rears(), f)
     rear.cache_clear()
     for big, d, k in product(range(1 + int(q > 12)), range(4), range(q + 1)):
         for mu in range(min(k, 8) + 1):
@@ -103,12 +121,13 @@ def output(q, f):
                             groups[r, d, m].append(((k, e, l, off, s), bound(v)))
         return groups
 
-    # Reserve one fixed-width decimal field when writing a seekable scratch file.
-    location = f.tell()
-    print(" " * 20, file=f)
+    location = reserve(f)
     n_groups = 0
     for c in range(q - minimum + 1):
         groups = targets(c)
+        # Each cache key below fixes c, so later groups cannot use these rows.
+        selected.cache_clear()
+        mask_rows.cache_clear()
         for (r, d, m), entries in sorted(groups.items()):
             left = []
             for big in range(1 + int(q > 12)):
@@ -124,12 +143,11 @@ def output(q, f):
                 print(*key, v, file=f)
             for key, v in entries:
                 print(*key, v, file=f)
-    assert n_groups < 10**20
-    front.cache_clear()
-    end = f.tell()
-    f.seek(location)
-    f.write(f"{n_groups:20d}")
-    f.seek(end)
+        front.cache_clear()
+    first.cache_clear()
+    early.cache_clear()
+    cook.cache_clear()
+    fill_count(f, location, n_groups)
 
     def modes():
         for a, mode in [(1, 0), (2, 0), (3, 0), (4, 0), (4, 1), (4, 2)]:
@@ -141,7 +159,9 @@ def output(q, f):
                         ):
                             yield (a, mode, k, e, l, h, s, t), bound(v)
 
-    emit_map(list(modes()), f)
+    emit_map(modes(), f)
+    terms.cache_clear()
+    group.cache_clear()
     for u in WIDTHS:
         for b in range(1, 8):
             print(*scale(u, b), file=f)
@@ -149,6 +169,9 @@ def output(q, f):
             print(len(w), file=f)
             for state, v in w.items():
                 print(*state, bound(v), file=f)
+        degree_rows.cache_clear()
+        dense.cache_clear()
+    marks.cache_clear()
     print(-1, file=f)
 
 
@@ -188,8 +211,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("loads", nargs="+", type=int, metavar="Q")
     loads = parser.parse_args().loads
-    if len(set(loads)) != len(loads) or not all(3 <= q <= 19 for q in loads):
-        parser.error("Choose distinct loads between three and nineteen")
+    if len(set(loads)) != len(loads) or not all(3 <= q <= 28 for q in loads):
+        parser.error("Choose distinct loads between three and twenty-eight")
     with tempfile.TemporaryDirectory() as directory:
         exe = Path(directory) / "price"
         compiler = shlex.split(os.environ.get("CXX", "c++"))

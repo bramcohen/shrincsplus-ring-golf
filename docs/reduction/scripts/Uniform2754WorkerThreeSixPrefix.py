@@ -2,10 +2,10 @@
 from collections import Counter
 from functools import cache
 from itertools import product
-from math import comb
+from math import ceil, comb
 import re
 
-from Uniform2754WorkerThreeSixInputs import read, first_totals, J, T, WIDTHS
+from Uniform2754WorkerThreeSixInputs import read, first_totals, J, T, WIDTHS, weight
 from Uniform2754WorkerThreeSixRank import book
 
 A = 1 << 500
@@ -27,7 +27,7 @@ def rounded(x, d):
 
 @cache
 def cube(u, b, l, n, t):
-    assert 0 <= t <= n <= l <= 19
+    assert 0 <= t <= n <= l <= 28
     rad = 255 if b == 1 else 1445
     k = l - n
     den = rad * (16 * rad) ** l * 4096**n
@@ -263,7 +263,10 @@ def transfer(q, i0, b0, w, old):
 
 
 def settings(u, q):
-    assert 3 <= q <= 19
+    assert 3 <= q <= 28
+    if q >= 20:
+        # At these loads flightUpper permits an arbitrary choice of thresholds.
+        return tuple(ceil(10000 * v / weight(u, q)) for v in (u**q, D))
     if q <= 5:
         name = "LightSmallUse3to5"
     elif q <= 7:
