@@ -49,8 +49,16 @@ theorem markedRootCheck_of_split (F : FittedLoad) (t : Fin 28) (hits : Fin 3 →
     (c : ℕ → ℕ) (a : ℕ)
     (terms : rootTermsOk (Event.width i) (t.val+1) (rootMenu (F.base i 6) (hits i)) c = true)
     (ok : F.markedRootSplit t hits i c a = true) :
-    F.markedRootCheck t hits i a = true :=
-  rowOk_mono _ _ _ _ a (rootSparseQ_le_split _ _ _ c terms) rfl ok
+    F.markedRootCheck t hits i a = true := by
+  refine rowOk_mono
+    (rootSparseQ (Event.width i) (t.val+1) (rootMenu (F.base i 6) (hits i)),
+      (Event.width i)^(t.val+1) * advanceUnit (Event.width i) 0 (t.val+1) (H (t.val+1)))
+    (_root_.Uniform2754.LightCost.sumTo c (t.val+1+1),
+      (Event.width i)^(t.val+1) * advanceUnit (Event.width i) 0 (t.val+1) (H (t.val+1)))
+    (billWeight t i.val) (stagePair 0) a
+    (rootSparseQ_le_split (Event.width i) (t.val+1) (rootMenu (F.base i 6) (hits i)) c terms)
+    rfl ?_
+  exact ok
 
 #print axioms rootSparseQ_le_split
 #print axioms rowOk_mono
