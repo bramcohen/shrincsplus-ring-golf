@@ -7,7 +7,7 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 25000
 set_option exponentiation.threshold 70000
 
-def rowOK (i : Fin 28) := ∀ k : Fin 3,
+def rowOK (i : Fin 28) := ∀ k : Fin 3, baseFits (Event.width k) (i.val+1) ∧
   Integer.Recover.finishAt (Event.width k) (i.val+1) 0 = (fullEarlyLiteral k.val i.val).1 ∧
   Integer.Recover.finishAt (Event.width k) (i.val+1) 16 = (fullEarlyLiteral k.val i.val).2
 
@@ -49,26 +49,27 @@ theorem replayCertified (proof : replayOK use) : Certified (replayPlan use) wher
 theorem replayTables (proof : replayOK use) :
     tableCost (quoteFirst (replayPlan use)) ≤ tableCost (replayPrice use true) ∧
     tableCost (quoteOwners (replayPlan use)) ≤ tableCost (replayPrice use false) := by
-  constructor <;> apply tableMono <;> intro k i <;>
-    have h := fullTable k i
+  constructor <;> apply tableMono <;> intro k i
   · by_cases on : use i = true
-    · have e := initialBill _ _ 0 h.fits (by omega)
-      rw [((proof i on).2 k).1] at e
+    · have e := initialBill _ _ 0 ((proof i on).2 k).1 (by omega)
+      rw [((proof i on).2 k).2.1] at e
       simp only [replayPrice,quoteFirst,replayPlan,if_pos on,candidatePlan]
       exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right e
         (by positivity : 0 ≤ (Event.width k:ℚ)^(i.val+1))) (Load.capPos k)
-    · have e := Reentry.initialBill _ _ 0 h.fits (by omega)
+    · have h := fullTable k i
+      have e := Reentry.initialBill _ _ 0 h.fits (by omega)
       rw [h.values.1] at e
       simp only [replayPrice,quoteFirst,replayPlan,if_neg on,Reentry.candidatePlan]
       exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right e
         (by positivity : 0 ≤ (Event.width k:ℚ)^(i.val+1))) (Load.capPos k)
   · by_cases on : use i = true
-    · have e := initialBill _ _ 16 h.fits (by omega)
-      rw [((proof i on).2 k).2] at e
+    · have e := initialBill _ _ 16 ((proof i on).2 k).1 (by omega)
+      rw [((proof i on).2 k).2.2] at e
       simp only [replayPrice,quoteOwners,replayPlan,if_pos on,candidatePlan]
       exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right e
         (by positivity : 0 ≤ (Event.width k:ℚ)^(i.val+1))) (Load.capPos k)
-    · have e := Reentry.initialBill _ _ 16 h.fits (by omega)
+    · have h := fullTable k i
+      have e := Reentry.initialBill _ _ 16 h.fits (by omega)
       rw [h.values.2] at e
       simp only [replayPrice,quoteOwners,replayPlan,if_neg on,Reentry.candidatePlan]
       exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right e
