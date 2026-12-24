@@ -42,7 +42,12 @@ theorem expense_eq_wonAt {S : Type} (w : Env S) (sk : SecretKey) (v : Sites → 
     expense sites roots cb a Q x' fib T loss w.coins =
       ind (succeeds a sk Q (liveHash sites roots cb x' fib T v y) w.coins) *
         rebate (loss (renewed x' fib T).1 v y) := by
-  have hs : (renewed x' fib T).1.1 = sk := hk
+  -- Not `:= hk`: the kernel then checks `(renewed x' fib T).1.1 ≡ x'.1.1` for an opaque `x'` by
+  -- eta on the pair, which tries `weave x'.1.2 (mergeH ...) ≡ x'.1.2` and unfolds the whole
+  -- fibre table (excessive memory). Splitting `x'` first leaves only `renewedKey`'s concrete case.
+  have hs : (renewed x' fib T).1.1 = sk := by
+    obtain ⟨⟨sk',u⟩,c,o⟩ := x'
+    exact (renewedKey fib T sk' u c o).trans hk
   unfold expense expenseAt optionPay
   simp only [hx', weight, hs]
 
@@ -88,6 +93,8 @@ theorem refreshed_stake_eq_takeEV {S : Type} (w : Env S) (g : Game Answer) (dec 
   exact Eq.trans (congrArg (fun t => expectedValue t
     (fun r => stake sites roots cb (fun _ : Snapshot D => dec) a Q loss (Salted.refreshed ok x r,(fib,w.coins)))) e) main
 
+#print axioms expense_eq_wonAt
+#print axioms stake_eq_takeEV_gen
 #print axioms refreshed_stake_eq_takeEV
 end
 end Alias29.Shortage.Replay
