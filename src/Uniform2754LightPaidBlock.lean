@@ -22,11 +22,23 @@ theorem paidTile_congr (A B : TicketInputs) (h1 : A.first = B.first)
   unfold TicketInputs.paidTile TicketInputs.firstCountAt
   rw [h1, h2, h3]
 
+theorem upper_first (G : FittedLoad) (t : Fin 28) (last : Bool → Window → ℕ) :
+    ((G.upperSources G.first last).inputs t).first = (G.inputs t).first := by
+  simp only [FittedLoad.inputs, FittedLoad.upperSources, TicketInputs.ofGrid]
+
+theorem upper_ordinary (G : FittedLoad) (t : Fin 28) (last : Bool → Window → ℕ) :
+    ((G.upperSources G.first last).inputs t).ordinary = (G.inputs t).ordinary := by
+  simp only [FittedLoad.inputs, FittedLoad.upperSources, TicketInputs.ofGrid]
+
+theorem upper_wild (G : FittedLoad) (t : Fin 28) (last : Bool → Window → ℕ) :
+    ((G.upperSources G.first last).inputs t).wild = (G.inputs t).wild := by
+  simp only [FittedLoad.inputs, FittedLoad.upperSources, TicketInputs.ofGrid]
+
 theorem paidTile_upper (G : FittedLoad) (t : Fin 28) (last : Bool → Window → ℕ)
     (cache : Window → ℕ) (k x : ℕ) :
     (((G.upperSources G.first last).inputs t).paidTile (t.val+1) cache k x) =
       ((G.inputs t).paidTile (t.val+1) cache k x) :=
-  paidTile_congr _ _ rfl rfl rfl _ _ _ _
+  paidTile_congr _ _ (upper_first G t last) (upper_ordinary G t last) (upper_wild G t last) _ _ _ _
 
 theorem block_of_paid_aux (A : BankLoad) (t : Fin 28) (lo : 3 ≤ t.val)
     (valid : (A.load t).Unpacked t) (first : Window → ℕ) (last : Bool → Window → ℕ)
