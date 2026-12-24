@@ -12,7 +12,6 @@ noncomputable section
 open Reentry.Paired.Forest.Single.Prefix.Mixed.Ending.PacketCounts
 open _root_.Uniform2754.LateProduct
 open Reentry.Paired.Forest.Single.Prefix.Mixed.Ending
-open Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sat
 
 /-- The checked rate matrices of the late product. -/
 private theorem lateMatrices : Fast.FixedMatrices :=
