@@ -4,6 +4,27 @@ Small inputs that the generators in `../generators/` read, or that the provenanc
 modules in `../src/` cite. No Lean module reads any file at elaboration time: every table is
 inlined in the `.lean` sources, so these files are only needed to regenerate or re-audit them.
 
+## Generated sources for missing imports
+
+At `bd398338`, all 123 names in [the clean-checkout allowlist](../tools/missing_imports.txt)
+map to the following generators. The counts refer to names imported by tracked
+sources, not the total number of generated files. The manifests include
+dependencies and other outputs as well.
+
+| Regeneration instructions | Names | Output manifests |
+|---|---:|---|
+| [Late product rate banks](../generators/late_product/WORDS.md) | 59 | [21 data modules](../tables/Uniform2754LateProductRateWords.sha256), [38 fixed-radix and check modules](../tables/Uniform2754LateProductRateFixed.sha256) |
+| [D1 source modules](../docs/IncompleteAssignment.md#regenerating-d1-source-modules) | 32 | [57 modules](../docs/d1_generated.sha256) |
+| [Load-seven terminal pages](#load-seven-terminal-pages) | 15 | [18 modules](Uniform2754TerminalSeven.sha256) |
+| [Exact prefix dependencies](#exact-prefix-dependencies) | 15 | [124 modules](Uniform2754LateExactPrefix.sha256) |
+| [Weighted projection receipts](#weighted-projection-receipts) | 1 | [25 modules](Uniform2754ChainLateProofDpSharedRows.sha256) |
+| [Late direct scalar targets](#late-direct-scalar-targets) | 1 | [1 module](Uniform2754ChainLateProofDpDirectFees.sha256) |
+
+These are source checks, not a build. The allowlist does not include
+[excluded tables](../tables/README.md) or imports introduced by generated
+files, such as the 50 weighted plans. Regenerate outside the working tree;
+do not remove names from the clean-checkout allowlist for a local replay.
+
 ## Weighted projection receipts
 
 From the repository root, set `T` to an absolute scratch directory outside
@@ -156,9 +177,28 @@ The uncompressed rate-bank outputs were reproduced byte for byte for b0, b2, b3 
 The rate-bank input `ordinary.dat` (19,825,347 bytes, 6-block "end" version) is written by
 `../generators/pack_high_prep.py`, which also needs `offblock_rank.dat` (not included, see above).
 
+## Exact prefix dependencies
+
+From a clean checkout, set `T` to an absolute scratch directory outside
+the source tree. The [generator](../generators/Uniform2754LateExactPrefix.py)
+reads the prefix and weighted sources in `src/` and the packed alphabet
+in `Alias29Alphabet.lean`. Run from the repository root:
+
+```sh
+manifest="$PWD/data/Uniform2754LateExactPrefix.sha256"
+python3 -B generators/Uniform2754LateExactPrefix.py "$T/exact"
+(cd "$T/exact" && shasum -a 256 -c "$manifest")
+cmp "$T/exact/Uniform2754LateExactPrefixFold.lean" src/Uniform2754LateExactPrefixFold.lean
+```
+
+The [manifest](Uniform2754LateExactPrefix.sha256) covers all 120 exact
+modules and the four weighted rank tables, including the copy of
+`Uniform2754LateExactPrefixFold` already in `src/`. Keep the tracked copy.
+The hashes compare source bytes; they do not check the Lean proofs.
+
 ## Shared late weighted plans
 
-After generating the exact prefix dependencies, run
+After generating the [exact prefix dependencies](#exact-prefix-dependencies), run
 `python3 -B generators/Uniform2754LateWeightedShare.py LatePlans.txt OUTPUT`
 with an output directory outside the source tree. The optional `--pilot`
 selects date 32 and width 64, covering loads 10 through 28.
@@ -200,9 +240,16 @@ weights is the separate `Rows.ReceiptMasses` hypothesis.
 
 ## Late direct scalar targets
 
-Run `python3 -B generators/Uniform2754ChainLateProofDpDirectFees.py OUTPUT`
-with a directory outside the source tree. The 66 inputs in
-`Uniform2754LateDirect.csv` give twelve-date opening numerators and tick
+From the repository root, use a scratch directory `T` outside the source
+tree and check the generated module against its [manifest](Uniform2754ChainLateProofDpDirectFees.sha256):
+
+```sh
+manifest="$PWD/data/Uniform2754ChainLateProofDpDirectFees.sha256"
+python3 -B generators/Uniform2754ChainLateProofDpDirectFees.py "$T/direct"
+(cd "$T/direct" && shasum -a 256 -c "$manifest")
+```
+
+The 66 inputs in `Uniform2754LateDirect.csv` give twelve-date opening numerators and tick
 ceilings for widths 16, 32 and 64 (indices 0, 1 and 2) and loads 7 through
 28. The replay uses the corrected fourth-date prices from load 9 onward.
 It pools continuations above ten active labels and rounds stored values
