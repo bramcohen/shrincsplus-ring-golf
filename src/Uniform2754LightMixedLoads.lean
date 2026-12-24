@@ -112,7 +112,7 @@ theorem retained_of_bank_caps {budget : ℚ} (now : Current)
     by_cases h : t = 2
     · subst t
       have ok := FittedLoad.three_valid base3
-      simp only [F, if_pos rfl]
+      simp only [F, if_pos rfl, ↓reduceIte]
       exact ⟨⟨ok.first, ok.terminal, ok.bases, ok.saved, ok.flight⟩, three⟩
     · have large : 3 ≤ t.val := by
         have ne : t.val ≠ 2 := fun eq => h (Fin.ext eq)
