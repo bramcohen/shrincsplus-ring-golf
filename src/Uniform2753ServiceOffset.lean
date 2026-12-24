@@ -64,7 +64,7 @@ theorem envelopeOff {C m T b : ℕ} (hc : 0 < C) (ht : 0 < T) [NeZero m] (k : �
     (l : Line) (pos : 0 < l.scale) {z : ℝ} {zn : ℕ} (hz : 0 ≤ z) (hzn : z * S ≤ zn)
     {A B : List ℕ} (ha : C < A.length) (hb : C < B.length)
     (low : ∀ i < 2, m * k i * l.slope ≤ l.intercept)
-    (ok : l.checkOff m k 0 (grid Nat.mul zn C A B) = true) :
+    (ok : l.checkOff m k 2 (grid Nat.mul zn C A B) = true) :
     (𝔼 h : Tape C (Fin m), cost z A B (reach h T)) ≤
     l.f ((m : ℝ) * (((T - 1 + b : ℕ) : ℝ) + workloadOff C m b k)) := by
   let g := fun i => if 2 ≤ i then cost z A B i else 0
@@ -73,7 +73,7 @@ theorem envelopeOff {C m T b : ℕ} (hc : 0 < C) (ht : 0 < T) [NeZero m] (k : �
   have bound (i : ℕ) (hi : i ≤ C + C) : g i ≤ l.f (((pairs i : ℕ) : ℝ) - m * k i) := by
     unfold g
     by_cases h2 : 2 ≤ i
-    · rw [if_pos h2]; exact a _ h2 hi
+    · rw [if_pos h2]; exact a _ h2 (by omega)
     · rw [if_neg h2]
       have hz0 : ((pairs i : ℕ) : ℝ) = 0 := by
         have : i < 2 := by omega
