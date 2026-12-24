@@ -1,7 +1,7 @@
 import Uniform2754Remaining
 set_option autoImplicit false
 
-/-- `screenedFits` with the low cap 5000: `flexible` needs only
+/- `screenedFits` with the low cap 5000: `flexible` needs only
     `277 + 151/138*lo - 3089 <= 332225862/10^5`, i.e. `lo <= 5606.14`. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ledger2754.ClosedHigh
 open Contacts Batch Uniform2754.PairedLow Uniform2754.PairedHigh Draw2754
