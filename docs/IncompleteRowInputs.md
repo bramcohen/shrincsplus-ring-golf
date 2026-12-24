@@ -2,7 +2,7 @@
 
 **Target.** This note concerns the few-time-signature price lines and their build, which the 2,753 line and the 2,752 candidate both keep ([CHECKLIST.md](CHECKLIST.md), section 2.1).
 
-This note lists every stored input of one row of the Incomplete line (D2, 482 μG), as read from `pack_join_incomp.py` (not in the public tree, nor are the other `pack_join_incomp_*.py` scripts named below). It is the size of the job behind the hypothesis `incomplete : totalCost gapRows ≤ p.gap` of [physicalLow](../src/Uniform2754ChainPhysicalInvoiceSplit.lean). Nothing here is proved. Counts marked *measured* were computed from the scripts; the rest are read from the source.
+This note lists every stored input of one row of the Incomplete line (D2, 482 μG; 482 is the quote for the 2,753 line, the batched target on `main` is 508.13: docs/SKELETON.md:685), as read from `pack_join_incomp.py` (not in the public tree, nor are the other `pack_join_incomp_*.py` scripts named below). It is the size of the job behind the hypothesis `incomplete : totalCost gapRows ≤ p.gap` of [physicalLow](../src/Uniform2754ChainPhysicalInvoiceSplit.lean). Nothing here is proved. Counts marked *measured* were computed from the scripts; the rest are read from the source.
 
 ## The row
 

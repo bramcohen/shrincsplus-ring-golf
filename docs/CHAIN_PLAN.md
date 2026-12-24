@@ -118,7 +118,7 @@ Reserve 0.003198624 μG in early complete for 129 × 26 prefix rounding ticks. R
 | D1 | Omissions, pruning and cushions | 12.719793 |
 | D2 | Three roles | 1,870.230648 |
 | D2 | Complete sizes from four | 376.549257 |
-| D2 | Incomplete | 482.000000 |
+| D2 | Incomplete (482 is the quote for the 2,753 line; the batched target on `main` is 508.13: docs/SKELETON.md:685) | 482.000000 |
 | D2 | Warm | 958.915000 |
 | D2 | Terminal including overflow and pruning | 117.578906 |
 | D2 | Retained fixed | 0.123000 |

@@ -22,7 +22,7 @@ Here moments are in probability units. Strip any archived width/load weighting
 before substituting them. `Lag.cost` applies `Load.commonPrice` and 10⁶ once.
 `incomplete_budget` uses `arrange` and `tableMono` to hand the result to
 `physicalLow` given a separate numerical bound on `totalCost (incompleteQuote D)`.
-The target is 482 μG. Neither quoted paper total is a Lean certificate.
+The target is 482 μG. Neither quoted paper total is a Lean certificate. (482 is the quote for the 2,753 line; the batched target on `main` is 508.13: docs/SKELETON.md:685)
 
 The family D stores **one selected alternative** at each minimum in the replay.
 Prove soundness for each admissible choice with complete input data, then use
