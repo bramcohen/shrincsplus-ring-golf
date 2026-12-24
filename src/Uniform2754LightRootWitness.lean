@@ -47,7 +47,7 @@ theorem RootWitness.bound {F : FittedLoad} {t : Fin 28} {i : Fin 3} {cap : ℕ}
   apply TicketInputs.bill_le_of_rowOk
   have ok := w.units
   simp only [TicketInputs.ratio, dif_pos i.isLt, ticketRatio,
-    if_neg (by decide : (0 : ℕ) ≠ 7), if_pos rfl, ↓reduceIte]
+    if_neg (by decide : (0 : ℕ) ≠ 7), if_pos rfl]
   simp only [rowOk, decide_eq_true_eq] at ok ⊢
   exact ⟨ok.1, (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
     (Nat.mul_le_mul_right _ total))).trans ok.2⟩
