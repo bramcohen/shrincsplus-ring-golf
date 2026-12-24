@@ -2,6 +2,7 @@ import Uniform2754FinalRun21Ten
 import Uniform2754FinalRun21
 import Uniform2754FinalGlobal21
 import Uniform2754ReplayVerified23
+import Uniform2754ReplayWide
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754
 open Windows RateAudit Finset Counter92
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -62,7 +63,7 @@ theorem fundedGlobal21Ten {D : Finset Query} (lower : K → ProbComp (Seed D)) (
     (four : Reentry.tableCost (Reentry.Ordinary2754.Triple.Seam.PhysicalSum.posted C 26) ≤ fourPrice/10^6)
     (three : Triple.actualThree ≤ threePrice/10^6)
     (other : Triple.totalResidual ≤ residualPrice/10^6)
-    (cap1 : d1 ≤ 2731) (cap2 : fourPrice+threePrice+residualPrice+123/1000 ≤ 4980)
+    (cap1 : d1 ≤ 2731) (cap2 : fourPrice+threePrice+residualPrice+123/1000 ≤ 5000)
     (pool : d1 + (fourPrice+threePrice+residualPrice+123/1000) ≤ 138/151*(1945384271/10^5-1281644148/10^5))
     (low : 3 ≤ Q) (hi : Q-2 ≤ 2^127)
     (global : expectedValue keys (observedWin trial win) ≤
@@ -80,7 +81,7 @@ theorem fundedGlobal21Ten {D : Finset Query} (lower : K → ProbComp (Seed D)) (
     linarith only [signed]
   have ready : ClosedHigh.Screened (fourPrice+threePrice+residualPrice+123/1000) d1 :=
     ⟨Reentry.Uniform2754.PairedLow.verified,ordinary,high⟩
-  have fit := replayFits Policy.route23 Policy.tenPrice.1 ready cap2 cap1
+  have fit := replayFitsWide Policy.route23 Policy.tenPrice.1 ready cap2 cap1
   let supplied := fun k => Fresh.Kept.supply (p k) (fail k) (x k) (a k)
   let A := retainedRecords fail p Q x supplied
   let μ := coinLaw ξ fail p
