@@ -63,18 +63,14 @@ def GlobalHolds {z : Service} {opponent : Adversary _root_.Alias29.U2754.Images.
           (fun k => Pr[InstallGame.wins Q | refreshedTrial z opponent (saltPositions z opponent) k])) +
         ENNReal.ofReal ((((Q-2:ℕ):ℚ)*perAction):ℝ)
 
-set_option genSizeOf false in
-set_option genInjectivity false in
 /-- The single coupling input of the candidate security statement. -/
-structure Coupling (z : Service) (opponent : Adversary _root_.Alias29.U2754.Images.Kept.size)
-    (Q : ℕ) : Type 1 where
-  E : Type
-  [fin : Fintype E]
-  dist : RunKey z opponent → Law E
-  basis : RunKey z opponent → E → Physical.Basis
-  dispatch : RunKey z opponent → E → Dispatch Q
-  exec : ∀ k e r H, Fresh.Kept.Execution (basis k) (fixedFailures z opponent k) (dispatch k) e r H
-  global : GlobalHolds E dist basis dispatch exec
+def HasCoupling (z : Service) (opponent : Adversary _root_.Alias29.U2754.Images.Kept.size)
+    (Q : ℕ) : Prop :=
+  ∃ (E : Type) (_ : Fintype E) (dist : RunKey z opponent → Law E)
+    (basis : RunKey z opponent → E → Physical.Basis)
+    (dispatch : RunKey z opponent → E → Dispatch Q)
+    (exec : ∀ k e r H, Fresh.Kept.Execution (basis k) (fixedFailures z opponent k) (dispatch k) e r H),
+    GlobalHolds E dist basis dispatch exec
 
 /-- The candidate is ideal-secure for every opponent and every `Q ≥ 1`. For `3 ≤ Q ≤ 2^127+2` this is `fundedMessagesGlobal21` with the coupling; for larger `Q` the bound exceeds one; for `Q < 3` it uses the premise `kg`, a floor of three calls for the key generation of the candidate (a premise on the keygen of `z`). -/
 theorem candidateIdealSecure (z : Service) (okRun : ∀ k, LocalMatches z k)
@@ -88,17 +84,17 @@ theorem candidateIdealSecure (z : Service) (okRun : ∀ k, LocalMatches z k)
     (pool : d1 + (fourPrice+threePrice+residualPrice+123/1000) ≤ 576518678/10^5)
     (kg : ∀ h sk, 3 ≤ calls h (candidateRun z .keygen sk))
     (coupling : ∀ (opponent : Adversary _root_.Alias29.U2754.Images.Kept.size) (Q : ℕ),
-      3 ≤ Q → Q-2 ≤ 2^127 → Nonempty (Coupling z opponent Q)) :
+      3 ≤ Q → Q-2 ≤ 2^127 → HasCoupling z opponent Q) :
     IdealSecure (candidateRun z) := by
   intro opponent Q hQ
   rw [←normalize]
   by_cases low : 3 ≤ Q
   · by_cases hi : Q-2 ≤ 2^127
-    · obtain ⟨c⟩ := coupling opponent Q low hi
-      letI := c.fin
+    · obtain ⟨E0, fin0, dist0, basis0, dispatch0, exec0, global0⟩ := coupling opponent Q low hi
+      letI := fin0
       exact fundedMessagesGlobal21 (Q := Q) (z := z) (opponent := opponent)
-        c.dist c.basis c.dispatch c.exec high choose four three other cap1 cap2 pool low hi
-        c.global okRun
+        dist0 basis0 dispatch0 exec0 high choose four three other cap1 cap2 pool low hi
+        global0 okRun
     refine probEvent_le_one.trans ?_
     rw [←ENNReal.ofReal_one]
     apply ENNReal.ofReal_le_ofReal
@@ -122,7 +118,7 @@ theorem candidateSecurity (z : Service) (okRun : ∀ k, LocalMatches z k)
     (pool : d1 + (fourPrice+threePrice+residualPrice+123/1000) ≤ 576518678/10^5)
     (kg : ∀ h sk, 3 ≤ calls h (candidateRun z .keygen sk))
     (coupling : ∀ (opponent : Adversary _root_.Alias29.U2754.Images.Kept.size) (Q : ℕ),
-      3 ≤ Q → Q-2 ≤ 2^127 → Nonempty (Coupling z opponent Q))
+      3 ≤ Q → Q-2 ≤ 2^127 → HasCoupling z opponent Q)
     (layout : ShrincsGolf.Layout) (image : Program → ShrincsGolf.Riscv.Image)
     (hout : ∀ (h : Hash) (p : Program) (input : ShrincsGolf.Input _root_.Alias29.U2754.Images.Kept.size p),
       (evalWithAnswerFn h
