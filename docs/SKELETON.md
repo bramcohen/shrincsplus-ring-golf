@@ -1345,7 +1345,7 @@ moves a cell. The R1 to R6 labels in this table are the skeleton's own labels fo
 | P1 `three` | first moment, grid of rows | replay agrees, 1,870.231 | written (bramcohen/w2-three), two inputs open | merged on `main` at 211d92210 (`byGrid`, `src/Uniform2754ChainThreeGrid.lean:184`); per-row excess certificate still an input |
 | P2 `complete` | first moment, 25 rows | none identified | conditional | conditional on main; row 0 written (not on `main`; checklist 2.1.4) |
 | P3 `incomplete` | first moment, cell checks | replay agrees, 508.13 | written | conditional on main; catalogue generated |
-| P4 `late` | first moment, weighted closed form | replay agrees, 1,144.000 | written | closed on a worker branch per the archived roadmap; whether it still stands is an open item (checklist 2.1.1) |
+| P4 `late` | first moment, weighted closed form | replay agrees, 1,144.000 | written | stated without hypotheses on the public branch `bramcohen/w6-late-assembly`; unverified, its last isolated build was not sound (checklist 2.1.1) |
 | P5 `retained` | first moment, warm and terminal | replay agrees, 951.624 / 117.579; a branch pins 958.920 | written | branch, compiling |
 | P6 `deep` | ordered accounts | exact common assignment exists on paper (1,011.37 μG; "`deep`: an exact common assignment exists" above); report and tables not yet in a repository (checklist 2.1.6) | conditional; premises must be restated after rebooking | conditional on a branch |
 | R1 `includes` | queries of the images lie in the declared set | none | lemma 1, written | private closure lemmas only |
@@ -1922,7 +1922,7 @@ that is a gap in this table, not a claim that none exists.
 | P1 `three` | 1,870.231 | `byGrid`, main (`src/Uniform2754ChainThreeGrid.lean:184`, merged at 211d92210; checklist 2.1.3) | `cap` (per cell grid sum ≤ cap), `bound` (overrun ≤ reserve) | C++ replay `jointcover_*.cpp`; forecast 1,870.230648 |
 | P2 `complete` | 376.549 | `complete`, main | `Paid i` for each of 25 rows | not identified |
 | P3 `incomplete` | 508.130 | `checkedInvoice`, main | `hasPrices`; a `CellCheck` per active cell | D1 generator `tools/d1_tariffs.py` |
-| P4 `late` | 1,144.000 | `weightedLateClosed`, a worker branch | closed on a worker branch per the archived roadmap; whether it still stands is an open item (checklist 2.1.1) | 66 direct prices replayed independently |
+| P4 `late` | 1,144.000 | `weightedLateClosed`, public branch `bramcohen/w6-late-assembly` | stated without hypotheses on that public branch; unverified, its last isolated build was not sound (checklist 2.1.1) | 66 direct prices replayed independently |
 | P5 `retained` | 1,069.326 | `batchedRetained`, `bramcohen/w7-warm-midpoint` | `Current`, `Due guide E`, terminal ≤ 117.578906; proves warm 958.920, not 951.624 | warm generators under `generators/warm/` (not found, to be traced) |
 | P6 `deep` | 1,012.982 | `deep_of_accounts`, `bramcohen/w5-owner-followups` | ten, per `archive/ROADMAP.md` 2a (count differs from line 1651; not reconciled) | not identified; main's proved bound is 1,798.640 |
 
