@@ -12,7 +12,7 @@ noncomputable section
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 16000
 set_option exponentiation.threshold 10000
-open Batch ShrincsGolfCandidate.CodeW
+open ShrincsGolfCandidate.CodeW
 open ShrincsGolf (Message Query)
 
 namespace JointServices
