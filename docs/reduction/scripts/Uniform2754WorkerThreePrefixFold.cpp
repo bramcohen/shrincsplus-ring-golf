@@ -23,7 +23,7 @@ using Signed = boost::multiprecision::checked_int256_t;
 using Layer = std::unordered_map<Word, Weight>;
 constexpr Word scale = Word(1) << 48;
 constexpr int max_lanes = 77;
-using Profiles = std::array<Weight, 8 * (max_lanes + 1)>;
+using Profiles = std::vector<Weight>;
 
 void require(bool valid) {
   if (!valid)
@@ -168,12 +168,16 @@ Word pack(int center, int count, int pending, int flags, int group,
 
 struct Task {
   int u, n, j, block, start;
-  Task(int width, int lanes, int last) : u(width), n(lanes), j(last) {
+  bool centers;
+  Task(int width, int lanes, int last, bool keepCenters)
+      : u(width), n(lanes), j(last), centers(keepCenters) {
     require((u == 16 || u == 32 || u == 64) && n >= 29 && n <= max_lanes &&
-            26 <= j && j <= 39);
+            26 <= j && j <= 43);
     block = j - j % 4;
     start = block - (j % 4 < 2 ? 12 : 8);
   }
+
+  int columns() const { return 8 * (n + 1) * (centers ? n + 1 : 1); }
 
   Layer initial() const {
     Layer layer;
@@ -223,13 +227,15 @@ struct Date {
   // Final profile sums are linear in the collected weight.
   void finish(Profiles &out, int r, int center, int flags,
               const Weight &v) const {
+    require(0 <= center && center <= r && r <= row.n);
+    int index = r + (row.centers ? (row.n + 1) * center : 0);
     int base = int(center || (flags & 8)) + bool(flags & 4);
     int hi = base + bool(flags & 2);
     for (int h = std::min(r, row.j == row.block ? hi : base);
          h <= std::min(r, hi); ++h) {
-      out[8 * r + 2 * h] += v;
+      out[8 * index + 2 * h] += v;
       if (row.j == row.block && (flags & 1) && h < r)
-        out[8 * r + 2 * h + 1] += v;
+        out[8 * index + 2 * h + 1] += v;
     }
   }
 
@@ -358,14 +364,14 @@ struct Date {
   }
 };
 
-void profiles(const Profiles &out, int n) {
-  for (int i = 0; i < 8 * (n + 1); ++i)
-    std::cout << out[i] << ' ';
+void profiles(const Profiles &out) {
+  for (const Weight &v : out)
+    std::cout << v << ' ';
 }
 void run(const Task &row, int cut) {
   require(cut >= 0 && cut <= 256);
   Layer current = row.initial(), next;
-  Profiles out{};
+  Profiles out(row.columns());
   const Weight threshold = Weight(1) << cut;
   for (int t = 0; t <= row.j; t++) {
     Date date(row, t);
@@ -383,7 +389,7 @@ void run(const Task &row, int cut) {
     std::cout << drop << ' ';
     current.swap(next);
   }
-  profiles(out, row.n);
+  profiles(out);
 }
 
 // One initial layer or one transition, used by the independent checks.
@@ -410,10 +416,10 @@ void probe(const Task &row, int t) {
         prev = digit;
       }
     }
-    Profiles out{};
+    Profiles out(row.columns());
     Date(row, t).advance(id, mass, result, out);
     if (t == row.j) {
-      profiles(out, row.n);
+      profiles(out);
       return;
     }
   }
@@ -435,10 +441,11 @@ int main() {
   while (std::cin >> kind) {
     int u, n, j, parameter;
     require(bool(std::cin >> u >> n >> j >> parameter));
-    Task row(u, n, j);
-    if (kind == 'R')
+    // Lowercase operations retain the center count in the final profile.
+    Task row(u, n, j, kind == 'r' || kind == 't');
+    if (kind == 'R' || kind == 'r')
       run(row, parameter);
-    else if (kind == 'T')
+    else if (kind == 'T' || kind == 't')
       probe(row, parameter);
     else
       throw std::runtime_error("unknown prefix operation");

@@ -14,6 +14,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Prefix fold](Uniform2754WorkerThreePrefixFold.md) | Paper, unrefereed. Transition and sample row tests reproduced. | Check the grouped recurrence, discard bound and conversion to moments. Section 7 lists the implementation checks. |
 | [Deep](Uniform2754WorkerThreeDeep.md) | Paper, unrefereed. Price arithmetic reproduced. Some route lemmas are absent from main. | Prove that the early sum B and late complete cells H satisfy B + H ≤ 978,609,388 ticks. Check the delta, terminal, selector, reserve and grouping hypotheses. |
 | [Partial](Uniform2754WorkerThreePartial.md) | Paper, unrefereed. Both menus reproduced. | Check the first appearances, longest gap and two-side calculation for all 622 incomplete events. |
+| [Guard](Uniform2754WorkerThreeGuard.md) | Paper, unrefereed. Joint rows and prices reproduced. | Check the center count in the prefix proof and the inventory bound for H. The resulting condition on B is 861,162,770 ticks under the Deep hypotheses. |
 | [Projection](Uniform2754WorkerThreeProjection.md) | Paper, unrefereed. Finite examples reproduced. | Verify the maximal keep on each table and the minimum charge for an unrestricted projection. The installed mass inequality is open. |
 | [Salt](Uniform2754WorkerThreeSalt.md) | Paper, unrefereed. Finite examples reproduced. | Check the first public match, the remaining slot credit and the independence required for the extra draw. |
 | [Paid](Uniform2754WorkerThreePaid.md) | Paper, unrefereed. Finite examples reproduced. | Check the exchange on each fibre and the credit for overlapping charges. The installed comparison still needs proof. |
@@ -46,4 +47,5 @@ python3 -IB scripts/Uniform2754WorkerThreePartial.py --audit-only
 The last two commands omit the long prefix and side calculations.
 [Deep §6](Uniform2754WorkerThreeDeep.md) and
 [Partial §6](Uniform2754WorkerThreePartial.md) give the full runs.
-The partial program includes the complete price calculation.
+The partial program includes the complete price calculation in Deep §5.
+[Guard §6](Uniform2754WorkerThreeGuard.md) gives the separate run for H.
