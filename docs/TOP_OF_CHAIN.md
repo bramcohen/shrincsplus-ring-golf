@@ -652,8 +652,11 @@ and the source disagreed, the page follows the source.
 
 Section 14 is from reading only: it consolidates read-only reads of `src/` on `main`, 24 December;
 nothing in it was built or elaborated. Its citations were checked by opening each file at `src/` on
-`main` at `a349a0c12`; line numbers that had drifted in the reads were corrected there. `src/` is
-unchanged since (`git diff a349a0c12 054b5ade2 -- src` is empty), so the citations hold at `054b5ade2`.
+`main` at `a349a0c12`; line numbers that had drifted in the reads were corrected there. `src/` was
+unchanged up to `054b5ade2`. It has changed since: the pin change (`3c5b91943`) edited
+`Uniform2754FinalReceipts21.lean` and `…OuterPhysicalKeptMeasured.lean`, and the consistency patch
+(`ed8ba760c`) edited `…OuterMeterActual.lean` and `…OuterService{Active,Answered,Finish,Replay}.lean`.
+The citations into those seven files were re-checked on 24 December at `af113672f` and corrected in 14.2 to 14.5.
 
 Section 15 is from reading only, like section 14. Its citations on `main` were checked by opening each file
 at `src/` on `main` at `38775b8f9`; drifted line numbers in the reads were corrected; the branch citations were
@@ -675,7 +678,8 @@ section gives its exact type (file:line), what it asserts in words, what on `mai
 missing, and the smallest known change or construction.
 
 **Everything here comes from reading `src/` on `main`; nothing was built.** "Smallest change" means the
-smallest found by reading; none has been compiled.
+smallest found by reading; none had been compiled when it was written. Since then (24 December) the two
+small changes of 14.2 and 14.3 have landed on `main` with isolated builds (14.5, steps 1 and 2).
 
 Terms used only here:
 - *support*: the points of a finite law that have positive weight;
@@ -744,8 +748,8 @@ machine programs.
 - `sk : SecretKey`, `oracle : Table → Hash`, `keep : Table → Prop`: a secret key, an oracle per table, and
   the set of kept tables;
 - `valid` (:55): every kept winning table comes from a `Valid` network (`Network.Valid`,
-  `Uniform2754TransportBottomDriverOuterMeterActual.lean:39-43`: `consistent`, `pk`, at least 3 keygen
-  calls, at least one call per sign);
+  `Uniform2754TransportBottomDriverOuterMeterActual.lean:39-44`: `consistent` on seen places and
+  selected-region queries, `pk`, at least 3 keygen calls, at least one call per sign);
 - `compare` (:56-65): on every coupled, untagged, clear row, a kept win has its outside reads OK and is
   not `Certified`.
 
@@ -760,8 +764,8 @@ the `keep` keeps, since `paid` must pay for what it drops (14.4).
 and the fee is below 1. Through `Kept.book` (`Uniform2754TransportBottomDriverOuterPhysicalKept.lean:47-54`)
 an execution is needed at every `(e, r, H)`; see 14.3.
 
-**Obstruction 1: global consistency.** `Valid.consistent`
-(`Uniform2754TransportBottomDriverOuterMeterActual.lean:40`) is `Consistent (oracle U) U`
+**Obstruction 1: global consistency (removed on `main` 24 December).** Before the patch below,
+`Valid.consistent` (`Uniform2754TransportBottomDriverOuterMeterActual.lean:40`) was `Consistent (oracle U) U`
 (`Uniform2754TransportBottomDriverResolver.lean:23-24`): every query whose address is a cell `k` must
 return `U k`, for all queries, not only those the run reads. Single-block queries have an address in the
 cell range (`addr`, `Uniform2754TransportBottomDriverService.lean:30`), and frame queries `msg r m`
@@ -770,37 +774,44 @@ merged oracle ignores the base hash and the free `data` (`rawReply`, `Alias29Col
 So under the pin `ho`, consistency forces the frame cells of `U` to equal the combined rows (`combined`,
 `Uniform2754TransportBottomDriverOuterFrames.lean:37-38`), while `rawAverage`
 (`Uniform2754TransportBottomDriverOuterPhysicalRaw.lean:43`) draws the table and the rows independently.
-A `keep` that implies `Valid` therefore keeps a negligible share of the win mass. The consumer that needs
-consistency in this global form is `finish` → `replay_all`
-(`Uniform2754TransportBottomDriverOuterServiceFinish.lean:39`,
+A `keep` that implied `Valid` therefore kept a negligible share of the win mass. The consumer that needed
+consistency in this global form was `finish` → `replay_all`
+(`Uniform2754TransportBottomDriverOuterServiceFinish.lean:44`,
 `Uniform2754TransportBottomDriverOuterServiceReplay.lean:68`).
 
-**The written patch.** The interface patch on the public branch `bramcohen/valid-local` (checklist 2.2.2)
-replaces that field by consistency on seen places and on queries in `selectedRegion`
-(`Uniform2754TransportBottomDriverVacant.lean:15-16`) only. Frames lie outside every selected region: an
+**The patch (on `main` 24 December at `ed8ba760c`).** The interface patch from the public branch
+`bramcohen/valid-local`, with a two-proof repair (checklist 2.2.2), replaces that field by consistency on
+seen places and on queries in `selectedRegion` (`Uniform2754TransportBottomDriverVacant.lean:15-16`) only:
+`Valid.consistent` (`…OuterMeterActual.lean:40-41`), and `MenuConsistent`
+(`Uniform2754TransportBottomDriverOuterServiceActive.lean:35-37`), which `Passed`
+(`…OuterServiceFinish.lean:36-40`) and `replay_all` (`…OuterServiceReplay.lean:68`) now take in place of
+`Consistent`; `answered` (`…OuterServiceAnswered.lean:35-38`) takes consistency at the one query it reads. Frames lie outside every selected region: an
 address there is a ring or root packet (`Layout.addresses`, `Uniform2754TransportBottomDriverTarget.lean:64-65`),
 whose low byte is 231 (`Ring.packet`, `Uniform2754CallsAddress.lean:24-25`) or 0 (`Root.packet`, :74-77),
 while a frame address has low byte 3 (word 0 of `words` is 3, `Alias29ColumnMessage.lean:14`). So, by
-reading, the patch removes obstruction 1. **The patch failed its first real build on 24 December at one
-proof step and is being repaired; it does not build yet.**
+reading, the patch removes obstruction 1. The first build of the patch failed on 24 December at one proof
+step; the repaired patch built in isolation the same day (closure of the top theorem: 5,417 modules,
+0 failures, 0 private-only imports).
 
-Obstruction 2 is the pin `hk` (14.3).
+Obstruction 2 was the pin `hk` (14.3); it is also removed on `main` (24 December).
 
 ### 14.3 The pins `hs`, `ho`, `hk`
 
-**Type.** Fields of `Fresh.Kept.Evidence` (`Uniform2754FinalReceipts21.lean:47`), at :53-55:
-- `hs : ∀ e b r H, (a (e,b) r H).sk = seed e r`
-- `ho : ∀ e b r H, (a (e,b) r H).oracle = fun U => mergeH (data e r U) b H`
-- `hk : ∀ e b r H, (a (e,b) r H).keep = fun U => keep e r U (combined b H)`
+**Type.** Fields of `Fresh.Kept.Evidence` (`Uniform2754FinalReceipts21.lean:47`), at :53-58, each with the
+binders `∀ e, ∀ b ∈ support (SF (encoded p e)), ∀ r, ∀ H ∈ support (ST (encoded p e))`:
+- `hs : (a (e,b) r H).sk = seed e r`
+- `ho : (a (e,b) r H).oracle = fun U => mergeH (data e r U) b H`
+- `hk : (a (e,b) r H).keep = fun U => keep e r U (combined b H)`
 
 with `seed`, `data`, `keep` the evidence's own fields (:50-52). In words: the execution's key, oracle and
 keep are the evidence's, and the keep may depend only on the outer index, the starts, the table and the
-combined rows `combined b H`. All three are total in `b` and `H`: demanded for every fibre table `b` and
-digest table `H`, not only on the support.
+combined rows `combined b H`. Since 24 December (`main` `3c5b91943`) all three are demanded only for `b`
+in the support of `SF` and `H` in the support of `ST`; before that they were total in `b` and `H`.
 
-**Obstruction 2.** The `compare` conclusions read `H` itself (through `observed` and `cells`), not only
-`combined b H`. On the support `H` can be recovered from the combined rows by decoding; off the support it
-cannot. A keep that contains those conclusions therefore fits `hk` only on the support.
+**Obstruction 2 (removed on `main` 24 December).** The `compare` conclusions read `H` itself (through
+`observed` and `cells`), not only `combined b H`. On the support `H` can be recovered from the combined rows
+by decoding; off the support it cannot. A keep that contains those conclusions therefore fits `hk` only on
+the support. Off the support the pins now impose nothing, so any filler will do.
 
 The totality is in the data, not in the `mono` step. `Family.pays`
 (`Uniform2754TransportBottomDriverOuterMeterFamilyCost.lean:35-41`) calls `RootGame.mono`
@@ -808,31 +819,33 @@ The totality is in the data, not in the `mono` step. `Family.pays`
 (`Uniform2754TransportBottomDriverOuterMeterSavings.lean:61`), which holds for every `Trial`; restricting
 `mono` to the support buys nothing. What is total is `a : ∀ e r H, Execution`, through `Kept.book`. A
 filler `keep := fun _ => False` off the support makes `valid` and `compare` vacuous there, but the glued
-keep is not a function of the combined rows, so a trivial off-support filler breaks `hk`.
+keep is not a function of the combined rows, so with the total pins a trivial off-support filler broke
+`hk`.
 
 **Consumer.** The pins have exactly one consumer, `Fresh.Kept.measured`
-(`Uniform2754TransportBottomDriverOuterPhysicalKeptMeasured.lean:67-78`), called at
-`Uniform2754FinalReceipts21.lean:102-103`, `Uniform2754FinalFlexible21.lean:74-75`,
+(`Uniform2754TransportBottomDriverOuterPhysicalKeptMeasured.lean:67-81`), called at
+`Uniform2754FinalReceipts21.lean:105-106`, `Uniform2754FinalFlexible21.lean:74-75`,
 `Uniform2754FinalInstalled21.lean:107-108` and `Uniform2754FinalRun21.lean:93-94`. `main` constructs no
 `Evidence`. `measured` applies the pins one point at a time through `actual` (:56-61) inside the `cover`
 argument of `ready` (`Uniform2754TransportBottomDriverOuterPhysicalKeptExecution.lean:97-113`), and that
-argument already carries `fib ∈ support` and `H ∈ support`; `measured` discards both (:77). Downstream the
+argument already carries `fib ∈ support` and `H ∈ support`; before the change `measured` discarded both,
+and it now passes both to the restricted pins (:80-81). Downstream the
 inequality is integrated with `expectedValue_mono_of_support` in those two variables (`charge_raw`,
 `Uniform2754TransportBottomDriverOuterPhysicalRaw.lean:61-64`).
 
-**Change.** Restrict the pins to `b` and `H` in the support. That is two declarations: the `Evidence`
-fields and the signature of `measured`. No downstream lemma changes, and the four call sites pass the pins
-through unchanged. With a filler that uses the pinned `sk` and `oracle` (`seed e r` and
-`fun U => mergeH (data e r U) b H`), `hs` and `ho` hold everywhere and only `hk` needs the restriction.
+**Change (done).** Restrict the pins to `b` and `H` in the support. That is two declarations: the
+`Evidence` fields and the signature of `measured`. Done on `main` 24 December at `3c5b91943` (checklist
+2.2.2): all three pins restricted to the support in `Evidence` and in `measured`; no downstream lemma
+changed, and the four call sites pass the pins through unchanged. Isolated build of the top theorem's
+closure: 5,417 modules, 0 failures, 0 private-only imports.
 `SecretKey` and `Hash` have closed terms (`ShrincsGolf/Parameters.lean:68`, `ShrincsGolf/Oracle.lean:35`).
 By reading, the law's weight is zero exactly off the support; the identification of the scene's law with
-`decodeLaw` that this uses is `supply_eq` (`Uniform2754TransportBottomDriverOuterWired.lean:49-54`). The
-change was written on 24 December and is unbuilt.
+`decodeLaw` that this uses is `supply_eq` (`Uniform2754TransportBottomDriverOuterWired.lean:49-54`).
 
 ### 14.4 `paid` (`Slots.Receipts`)
 
 **Type.** `paid : slots.Receipts μ amount (rawAverage ξ (originalScenes p) (award v seed data keep))`
-(`Uniform2754FinalReceipts21.lean:61`). `Slots.Receipts amount kept`
+(`Uniform2754FinalReceipts21.lean:64`). `Slots.Receipts amount kept`
 (`Uniform2754TransportBottomDriverOuterPhysicalReceipts.lean:33-41`) is data (a `Type`), not a `Prop`. Its
 fields, under the baseline law (`together`, `Uniform2754TransportBottomDriverOuterPhysicalPair.lean:45`: an
 index drawn from `μ` and an independent uniform answer vector):
@@ -894,14 +907,11 @@ coupling would be replaced by its average over keys. The coupling's shape is unc
 
 ### 14.5 Smallest path to an instance
 
-1. [Lean change, small] Restrict the pins to the support in `b` and `H` (14.3). Open: whether the two
-   declarations elaborate as written.
-2. [Lean change, small] Repair the `bramcohen/valid-local` patch until it builds, and land it (14.2).
-   Open: whether other non-frame queries land in a selected region; whether the restated consistency goes
-   through in every patched proof.
+1. [done] Restrict the pins to the support in `b` and `H` (14.3): on `main` at `3c5b91943`.
+2. [done] Repair the `bramcohen/valid-local` patch until it builds, and land it (14.2): on `main` at
+   `ed8ba760c`. Still open: whether other non-frame queries land in a selected region.
 3. [new Lean, substantial] An execution built from the evidence's own `seed`, `data` and `keep`, with
-   `valid` and `compare` proved on the support, and a filler with the pinned `sk` and `oracle` off it
-   (14.2, 14.3). Open: whether the network's `pk` and `low` conditions hold for the intended networks.
+   `valid` and `compare` proved on the support (14.2, 14.3). Open: whether the network's `pk` and `low` conditions hold for the intended networks.
 4. [mathematics: a coupling to construct] A keep large enough to carry the coupling "observed win ≤ kept
    award average" and small enough for `valid` and `compare`, then `paid` from trivial slots (14.4), or
    its key average in the global line (section 10). Open: a lemma that `rawAverage` is `ofReal` of a
@@ -910,8 +920,8 @@ coupling would be replaced by its average over keys. The coupling's shape is unc
    `Bank.searchAttempt` (14.1). Open: the definitions it must mirror (`table`, `cached`, `Bank.fixedBuild`,
    `Bank.fields`, `firstStep`), so its size.
 
-Steps 1, 2 and 5 are independent of each other. Steps 3 and 4 are one design question, the choice of
-`keep`: step 3 rests on 1 and 2; step 4 shares the keep with step 3 (`paid` does not mention the
+Steps 1 and 2 are done; step 5 is independent of the rest. Steps 3 and 4 are one design question, the
+choice of `keep`: step 3 rested on 1 and 2, which are done; step 4 shares the keep with step 3 (`paid` does not mention the
 execution). Outside these three
 inputs, the link from a submission's machine programs to `candidateRun z` is still needed (section 7).
 
@@ -936,7 +946,8 @@ From the reads; items a later read settled are left out.
 - Whether trivial slots with zero marks demand a `Target` at all (`classified` uses `Single` and
   `Double`, whose bodies were not reread for this).
 - Whether anything outside the `Uniform2754Final*21` files destructures an `Evidence` (none found by grep).
-- Build and axiom status of everything in this section.
+- Build and axiom status of everything in this section, except the two landed changes of 14.5 (steps 1
+  and 2), whose isolated builds passed.
 
 ## 15. The six price items: how each reaches the top theorem
 
@@ -951,7 +962,7 @@ three, complete and incomplete repeat the reads summarised in checklist 2.1.3 to
 |---|---|---|---|---|
 | late (2.1.1) | `other` (FinalMessages21:81) | yes, for the late part: `residualSplit` (`Uniform2754OutsideTripleResidualSplit.lean:93`) and `edgeSplit` / `edgeBound` (`Uniform2754OutsideTripleEdgePrice.lean:81`, :107) | 5 (O1 to O5) | O1 numeric with Lean, O2 numeric, O3 mathematics, O4 Lean, O5 Lean |
 | retained (2.1.2) | `four` (FinalMessages21:79) | no, and the direction is wrong (finding a below) | 4 | warm figure and terminal sum numeric; `Current` and the posted-side bridge Lean |
-| three (2.1.3) | `three` (FinalMessages21:80) | no; `tripleRows_actual` is on `bramcohen/amine` | 3: the `Menus` choice, `cap`, the 25-row bound (plus a computable mirror) | Lean, mathematics, numeric |
+| three (2.1.3) | `three` (FinalMessages21:80) | no; `tripleRows_actual` is on `bramcohen/amine` (compiled there 23 and 24 Dec) | 3: the `Menus` choice, `cap`, the 25-row bound (plus a computable mirror) | Lean, mathematics, numeric |
 | complete (2.1.4) | `other` (FinalMessages21:81) | no; `completeRows_actual` and `residual_bridge` are on `bramcohen/amine` | 1 family: 25 `Paid` terms | cells mathematics, totals numeric |
 | incomplete (2.1.5) | `other` (FinalMessages21:81) | no; `gapRows_actual` and `residual_bridge` are on `bramcohen/amine` | 2 families: `book : hasPrices` and 2,016 `CellCheck` terms | `hasPrices` Lean (over an uncommitted module); `CellCheck` numeric (likely needs a mirror) |
 | deep (2.1.6) | `high` (FinalMessages21:77) | not needed: the same proposition | 4 on `repriced` | Lean, numeric, mathematics, numeric; `repriced` stops at 1,361, above 1,012.982 whatever the hypotheses, so mathematics on the accounts route (off `main`) dominates |
@@ -975,7 +986,7 @@ match (dates j ≥ 32 and loads ≥ 3 on both sides; ticks are 2^-20 μG, equate
 **Retained.** Chain ends: `Radius.allocation` (`Uniform2754ChainRadiusProofTenBudget.lean:32`), `dutyPrice
 chargedDeck ≤ 117.578906`; `withFinal` (`Uniform2754ChainWarmProofTraceLimited.lean:185`), `∑ retainedAt ≤
 charge … + dutyPrice E + 0.123`; or `Radius.retain` (TenBudget:41), only `0 < unit`, `∑ retainedAt ≤
-directPrice … + ∑ rowCharge + 0.123`. None has callers and none gives a number for warm. Open: `now : Current`
+directPrice … + ∑ rowCharge + 0.123` (not live: no certificate at `directWord`, checklist 2.1.2). None has callers and none gives a number for warm. Open: `now : Current`
 (`Uniform2754ChainRimWarmIdle.lean:24`) on the `withFinal` route, with no producer and, by reading, false for the
 unpatched sources; the warm figure (no evaluation on `main`; the only proof, on a branch, closes at 958.920, 7.296
 above the 951.624 booked); the terminal sum over loads 3 to 28 of `rowCharge i` ≤ 117.578906 (`cost` holds by
@@ -1010,11 +1021,14 @@ gapRows ≤ 50813/100`. Open: `book : hasPrices`, stated over a generated module
 `tableCost (posted (netComputed choose) 26) ≤ fourPrice/10^6` (FinalMessages21:79). `four26`
 (`Uniform2754OrdinaryHistoryProbePickFundedLedger.lean:57`) turns that into `tableCost actualFour ≤
 (four + 0.123)/10^6`, and `retained_exact` (`Uniform2754FinalLoads21.lean:13`) equates `actualFour` with
-`∑ retainedAt / 10^6`. Every retained chain above bounds `∑ retainedAt`, the *actual* side, which the top derives
+`∑ retainedAt / 10^6`. Every retained chain above that reaches the retained line (`withFinal`, `retain`;
+`allocation` bounds only the terminal duty price) bounds `∑ retainedAt`, the *actual* side, which the top derives
 rather than takes; `main` has nothing from actual to posted, and `four26` is a one-way `≤`, so the converse does
 not follow from it (inferred). Feeding retained to the top needs a posted-form supplier (`posted_le_of_bands`,
 `src/Uniform2754ChainBandsPosted.lean:13` on `bramcohen/amine`, unbuilt) or the fit form of the top on the same
-branch (`candidateSecurityBatched`, section 4), which takes `Inputs.retained` directly.
+branch (`candidateSecurityBatched`, section 4), which takes `Inputs.retained` directly. Actual-side forms of
+the top (`Uniform2754FinalBoard21Actual`, `…FinalRun21Actual`, `…FinalGuide21Actual`, `…FinalFixed21Actual`,
+`…FinalMessages21Actual`) are compiled on `bramcohen/amine` 24 Dec, not on `main`.
 
 **Finding b: the pool in the top statement rejects the batched figures.** The top's `pool` is
 `d1 + (fourPrice+threePrice+residualPrice+123/1000) ≤ 576518678/10^5`, that is 5,765.18678
@@ -1022,7 +1036,8 @@ branch (`candidateSecurityBatched`, section 4), which takes `Inputs.retained` di
 `Uniform2754ChainPhysicalInvoiceBudget.lean:32-33`, :44-45), lo = 1,870.230649 + 376.549258 + 508.13 + 1,144
 + 951.624 + 117.578906 + 0.123 + 9.199 = 4,977.434813 and d1 = 1,012.982, so the sum is 5,990.416813, over the
 pool by 225.230033 μG (exact fractions of the literals, checked for this section). `cap2` (lo ≤ 4,980, :82)
-passes with 2.565187 to spare and `cap1` (d1 ≤ 2,731) passes. So `fundedMessages21` as stated on `main` can be
+passes with 2.565187 to spare at the booked warm 951.624 (at 958.920 lo is 4,984.730813 and `cap2` fails
+by 4.730813) and `cap1` (d1 ≤ 2,731) passes. So `fundedMessages21` as stated on `main` can be
 instantiated only at the older targets, whatever happens to the six items; the batched figures need the
 pooled-both form of the top (pool 6,237.8397285, `pooledBoth`, `Uniform2754ChainDetailedLedger.lean:52`), and
 that form of the top is on branches only (section 4, "The totals" and "The rebased variant is small").
@@ -1030,7 +1045,7 @@ that form of the top is on branches only (section 4, "The totals" and "The rebas
 **Superseded since the read.** The read found no bridge from `otherRows` and `gapRows` to `other` and a missing
 load-3 zero for the gap. A bridge module now exists on `bramcohen/amine`: `Uniform2754LightResidualBridge`
 (`residual_bridge`, `totalResidual * 10^6 = totalCost otherRows + totalCost gapRows + outsideEdge * 10^6`, and
-`residual_le`), marked UNTESTED and unbuilt. It rests on `gapRows_actual` (`Uniform2754LightIncompletePrice.lean`
+`residual_le`), marked UNTESTED; compiled on `bramcohen/amine` 24 Dec, not on `main`. It rests on `gapRows_actual` (`Uniform2754LightIncompletePrice.lean`
 there), which already covers the load-3 cells, so no separate load-3 zero lemma is needed on that route.
 
 **Not determined by reading.**
