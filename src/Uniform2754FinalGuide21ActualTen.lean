@@ -4,7 +4,6 @@ import Uniform2754FinalGuide21Ten
 import Uniform2754FinalGuide21
 import Uniform2754FinalGuide21Actual
 import Uniform2754ReplayVerified23
-import Uniform2754ReplayWide
 
 /-! UNTESTED. Actual-side twin of fundedGuide21Ten: the premise `four` bounds `actualFour` and already includes the fee (`(fourPrice + 123/1000)/10^6`), so the 0.123 is charged once; the hypotheses `cap1` and `pool` are those of the Panel; no ledger certificate is needed. The actual-side supplier known today, `WarmTail.close` on bramcohen/w7-warm-midpoint, concludes at 958.920 under `now : Current`, `Funded 9` and nineteen `Tight` witnesses. This variant lets the top theorem take that supplier; it does not discharge it. -/
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754
