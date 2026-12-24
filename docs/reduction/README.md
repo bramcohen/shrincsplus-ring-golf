@@ -7,6 +7,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 
 | Note | Status | What to check |
 |---|---|---|
+| [State](Uniform2754WorkerThreeState.md) | Paper, unrefereed. Status and open inputs. | Start with the service simulation and reference transfer. Includes the original checklist and updated fee calculation. |
 | [Dependencies](Uniform2754WorkerThreeDependencies.md) | Paper, unrefereed. Arithmetic reproduced. | Check the sampled proof, the size comparison and the horizon split. Check both pools and the original caps under the updated conditional prices. |
 | [Warm](Uniform2754WorkerThreeWarm.md) | Paper, unrefereed. Integer checks reproduced. | Prove the no-ticket rate on physical histories. Check the idle-owner counterexample, the required rebuild and the cut-26 bound with the natural deck. |
 | [Moments](Uniform2754WorkerThreeMoments.md) | Paper, unrefereed. Reproduced through degree 28. | Evaluate the signed slot recurrence, rank polynomials and terminal differences for all 159 entries. |
