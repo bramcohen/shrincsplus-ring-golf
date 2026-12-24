@@ -63,6 +63,8 @@ def GlobalHolds {z : Service} {opponent : Adversary _root_.Alias29.U2754.Images.
           (fun k => Pr[InstallGame.wins Q | refreshedTrial z opponent (saltPositions z opponent) k])) +
         ENNReal.ofReal ((((Q-2:ℕ):ℚ)*perAction):ℝ)
 
+set_option genSizeOf false in
+set_option genInjectivity false in
 /-- The single coupling input of the candidate security statement. -/
 structure Coupling (z : Service) (opponent : Adversary _root_.Alias29.U2754.Images.Kept.size)
     (Q : ℕ) : Type 1 where
