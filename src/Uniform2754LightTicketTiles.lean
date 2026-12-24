@@ -83,7 +83,7 @@ theorem TicketInputs.bill_le_of_tiles (A : TicketInputs) (t : Fin 28) (i : Fin 3
     rw [TicketInputs.ratio, dif_pos i.isLt]
     by_cases h : b = 7
     · subst b
-      simp only [if_pos rfl] at tiles
+      simp only [if_pos rfl, ↓reduceIte] at tiles
       exact prefixAmount_le_tiles (t.val+1) (A.ordinary i 6) (A.wild i 6) A.first v tiles
     · simp only [if_neg h] at tiles
       simp only [ticketRatio, if_neg h, if_neg (Nat.ne_of_gt hb)]
