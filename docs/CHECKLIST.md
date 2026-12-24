@@ -70,7 +70,7 @@ written and reproduced by a second party. `[~]` partly there: the note says how 
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 24 December: 47 of 296 leaf items checked; 99 more partly there.**
+**Count, 24 December: 47 of 299 leaf items checked; 100 more partly there.**
 Leaf items are the lines with no sub-items under them.
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -499,6 +499,10 @@ Not risks, by the truth estimate (figures at the 2,753 point): the security leve
   - [~] `n k i ≤ 2^41`: discharged with `n = 0` from `fundedOccurrence21` up. `3 ≤ Q`, `Q − 2 ≤ 2^127` stay hypotheses to the top (the outer certificate handles the other ranges).
   - [~] Highest public statement: `fundedMessages21` (`src/Uniform2754FinalMessages21.lean:71`), above `fundedResampled21` (`src/Uniform2754FinalFixed21.lean:83`, which closes `Laws` and the ideal game) and `fundedGuide21` (`src/Uniform2754FinalGuide21.lean:51`). It concludes the concrete winning probability of the install game is at most Q/2^127. Nothing on main calls it.
   - [ ] `receipts : Fresh.Kept.Evidence` (`src/Uniform2754FinalReceipts21.lean:47`): only ever a hypothesis on main; no term anywhere on main. The shape is satisfiable; with a trivial execution (below) it collapses to roughly "observed win probability ≤ charge(Q−2)" per usable key, i.e. essentially the security claim itself, through `paid` (:61). So a useful pair needs a non-trivial `keep`.
+    - [~] conditional suppliers for the receipts exist in the private repository (they discharge the prefix data and the classification of marks); what they still take as input is below. Read 24 December, not built.
+    - [ ] the kept bound: the clean, unmarked win mass of the fresh trial is at most the kept physical award. This is the real content of the receipts; no theorem on `main` or in the private repository concludes it or anything of its shape.
+    - [ ] an execution built from the evidence's own seed, data and `keep`, with `valid` and `compare` proved for a `keep` that means a real win (the trivial `keep` makes the kept award zero and turns the receipts into the security claim itself).
+    - [ ] the marks are predictable from the earlier prefix (direct answer or pair endpoint), for the reader and channels used.
   - [ ] `okRun : LocalMatches` (`src/Uniform2754ImagesKeptLazy.lean:106`): consumed, never proved on main (same gap as 2.2.6). A conditional supplier exists in the private repository; it rests on a universal hypothesis that nothing proves and that may be false as quantified (details in the private repository).
   - [ ] `exec : Fresh.Kept.Execution` (`src/Uniform2754TransportBottomDriverOuterPhysicalKeptExecution.lean:51`), and the `dist` / `basis` / `dispatch` data: taken as inputs at the top. `Execution` on its own constrains nothing: it is trivially inhabited (any `sk` and `oracle`, `keep := fun _ => False`), because both `valid` and `compare` carry `keep` in the premise. Its content moves into `receipts` (`Evidence.paid`).
   - [ ] price inputs at the top: `high` (only conditional suppliers found), `choose : Reentry.Ordinary2754.Guide` (`src/Uniform2754FinalMessages21.lean:78`), `four`, `three`, `other` (no numeric supplier found), `cap1`, `cap2`, `pool`.
