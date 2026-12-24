@@ -38,9 +38,7 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 | [Uniform2754RimArithmeticEndIntervalGrid](#uniform2754rimarithmeticendintervalgrid) | 2 | 1.81 | unknown |
 | [Uniform2754RimArithmeticFusionDepotLate](#uniform2754rimarithmeticfusiondepotlate) | 1 | 1.73 | unknown |
 | [Uniform2754PairedLowUpper](#uniform2754pairedlowupper) | 1 | 1.14 | unknown |
-| [Alias29CachedRows](#alias29cachedrows) | 1 | 0.98 | unknown |
 | [Uniform2754LateRateBankB](#uniform2754lateratebankb) | 6 | 0.94 | `Uniform2754LateRateBankRows.py` |
-| [Alias29Eval](#alias29eval) | 61 | 0.87 | unknown |
 | [Uniform2754ChainRimHistU](#uniform2754chainrimhistu) | 38 | 0.87 | unknown |
 | [Uniform2754WorkerProfileFitRows](#uniform2754workerprofilefitrows) | 521 | 0.83 | unknown |
 | [Uniform2754RimArithmeticEndReducedPages](#uniform2754rimarithmeticendreducedpages) | 6 | 0.82 | unknown |
@@ -85,13 +83,11 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 | [Uniform2754RimArithmeticEndIntervalOutput](#uniform2754rimarithmeticendintervaloutput) | 1 | 0.12 | unknown |
 | [Uniform2754RimArithmeticEndData](#uniform2754rimarithmeticenddata) | 1 | 0.12 | `Uniform2754RimArithmeticEnd.py` |
 | [Alias29Sections](#alias29sections) | 1 | 0.12 | unknown |
-| [MorePairs](#morepairs) | 1 | 0.11 | unknown |
 | [Uniform2754RimArithmeticEndReducedData](#uniform2754rimarithmeticendreduceddata) | 6 | 0.11 | unknown |
 | [Uniform2754ChainPrefixProofMiddle](#uniform2754chainprefixproofmiddle) | 1 | 0.11 | unknown |
 | [Alias29EndResult](#alias29endresult) | 96 | 0.11 | unknown |
 | [Uniform2754PairedHighMediumRun](#uniform2754pairedhighmediumrun) | 1 | 0.10 | unknown |
 | [Alias29SearchCost](#alias29searchcost) | 1 | 0.10 | unknown |
-| [PairBatch](#pairbatch) | 5 | 0.09 | unknown |
 | [Uniform2754ChainPrefixProofSimple](#uniform2754chainprefixproofsimple) | 3 | 0.09 | unknown |
 | [Uniform2754RimArithmeticDefAB](#uniform2754rimarithmeticdefab) | 1 | 0.09 | unknown |
 | [Alias29PortPairTab](#alias29portpairtab) | 1 | 0.09 | unknown |
@@ -107,7 +103,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 | [Uniform2754ChainRadiusProofJointBase](#uniform2754chainradiusproofjointbase) | 1 | 0.07 | unknown |
 | [Uniform2754RimArithmeticReducedStripeEarly](#uniform2754rimarithmeticreducedstripeearly) | 1 | 0.07 | unknown |
 | [Uniform2753SidesG](#uniform2753sidesg) | 28 | 0.06 | `Uniform2753SidesGen.py` |
-| [Uniform2754ChainWarmProofTraceLight](#uniform2754chainwarmprooftracelight) | 1 | 0.06 | unknown |
 | [Uniform2754ChainPrefixProofIndexFlow](#uniform2754chainprefixproofindexflow) | 1 | 0.06 | unknown |
 | [Uniform2754OutsideTripleExceptionTable](#uniform2754outsidetripleexceptiontable) | 1 | 0.06 | unknown |
 | [Uniform2754ChainWarmProofFiveTightPrice](#uniform2754chainwarmprooffivetightprice) | 1 | 0.06 | unknown |
@@ -128,7 +123,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 | [Uniform2754RimArithmeticScaleTwo](#uniform2754rimarithmeticscaletwo) | 1 | 0.05 | unknown |
 | [Uniform2754ChainRadiusProofJointShiftLightSixRec](#uniform2754chainradiusproofjointshiftlightsixrec) | 4 | 0.04 | unknown |
 | [Uniform2754ChainWarmProofFiveTightCore](#uniform2754chainwarmprooffivetightcore) | 1 | 0.04 | unknown |
-| [Alias29MEval](#alias29meval) | 36 | 0.04 | unknown |
 | [Alias29Blocks](#alias29blocks) | 1 | 0.04 | unknown |
 | [Uniform2754PairedLowStarts](#uniform2754pairedlowstarts) | 1 | 0.04 | unknown |
 | [Uniform2754ChainWarmProofSixMenus](#uniform2754chainwarmproofsixmenus) | 1 | 0.03 | unknown |
@@ -144,11 +138,9 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 | [Uniform2754RimArithmeticEarlyTotal](#uniform2754rimarithmeticearlytotal) | 1 | 0.03 | unknown |
 | [Uniform2754RimArithmeticScaleSides](#uniform2754rimarithmeticscalesides) | 1 | 0.02 | unknown |
 | [Uniform2754OutsideTripleDepleteTable](#uniform2754outsidetripledepletetable) | 1 | 0.02 | unknown |
-| [Alias29HeaderTickets](#alias29headertickets) | 1 | 0.02 | unknown |
 | [Uniform2754PairedHighStarts](#uniform2754pairedhighstarts) | 1 | 0.02 | unknown |
 | [Uniform2754PairedHighKernel](#uniform2754pairedhighkernel) | 1 | 0.02 | unknown |
 | [Uniform2754RimArithmeticScaleOne](#uniform2754rimarithmeticscaleone) | 1 | 0.02 | unknown |
-| [Alias29PinWeightData](#alias29pinweightdata) | 1 | 0.02 | unknown |
 | [Uniform2754CarrierGuardCells](#uniform2754carrierguardcells) | 1 | 0.02 | `Uniform2754CarrierGuardCells.py` (generator not in the repository) |
 | [Uniform2754ChainOrderedProofNativeChart](#uniform2754chainorderedproofnativechart) | 1 | 0.02 | unknown |
 | [Uniform2754ChainWarmProofSevenPackedCore](#uniform2754chainwarmproofsevenpackedcore) | 1 | 0.02 | unknown |
@@ -161,106 +153,63 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 | [Uniform2754ChainRadiusProofJointShiftLightFiveFlat](#uniform2754chainradiusproofjointshiftlightfiveflat) | 1 | 0.02 | unknown |
 | [Uniform2754PairedHighBudget](#uniform2754pairedhighbudget) | 1 | 0.02 | unknown |
 | [Uniform2754ChainWarmProofMini](#uniform2754chainwarmproofmini) | 1 | 0.02 | unknown |
-| [LatestWide](#latestwide) | 1 | 0.02 | `rootextensions/generate.py` |
 | [Uniform2754ChainOrderedProofNativeExtraTail](#uniform2754chainorderedproofnativeextratail) | 1 | 0.02 | unknown |
 | [Uniform2754PairedHighMenu](#uniform2754pairedhighmenu) | 1 | 0.02 | unknown |
 | [Uniform2754RimArithmeticReducedE](#uniform2754rimarithmeticreducede) | 2 | 0.02 | unknown |
-| [Alias29Alphabet](#alias29alphabet) | 1 | 0.02 | unknown |
 | [Uniform2754RimArithmeticReducedStripeSaved](#uniform2754rimarithmeticreducedstripesaved) | 1 | 0.02 | unknown |
 | [Uniform2754PairedHighMass](#uniform2754pairedhighmass) | 1 | 0.02 | unknown |
 | [Uniform2754ChainRadiusProofJointShiftLightSixPacked](#uniform2754chainradiusproofjointshiftlightsixpacked) | 1 | 0.02 | unknown |
 | [Uniform2754ChainWarmProofFourCore](#uniform2754chainwarmprooffourcore) | 1 | 0.02 | unknown |
-| [Second](#second) | 1 | 0.02 | unknown |
 | [Uniform2754RimArithmeticStreamTotal](#uniform2754rimarithmeticstreamtotal) | 1 | 0.02 | unknown |
 | [Uniform2754ChainOrderedProofNativeExtraOut](#uniform2754chainorderedproofnativeextraout) | 5 | 0.01 | unknown |
 | [Uniform2754ChainWarmProofSixCore](#uniform2754chainwarmproofsixcore) | 1 | 0.01 | unknown |
-| [Alias29ColumnRandom](#alias29columnrandom) | 1 | 0.01 | `alias29_column_projection.py` |
-| [Alias29Pooled](#alias29pooled) | 1 | 0.01 | unknown |
-| [Alias29WaveNumbers](#alias29wavenumbers) | 1 | 0.01 | unknown |
 | [Alias29EndTools](#alias29endtools) | 1 | 0.01 | unknown |
-| [Uniform2754OrdinaryGapLimits](#uniform2754ordinarygaplimits) | 1 | 0.01 | unknown |
 | [Uniform2754PairedHighProbe](#uniform2754pairedhighprobe) | 1 | 0.01 | unknown |
-| [Alias29ContactsReplay](#alias29contactsreplay) | 1 | 0.01 | unknown |
 | [Uniform2754PairedHighTerminal](#uniform2754pairedhighterminal) | 1 | 0.01 | unknown |
 | [Uniform2754RimArithmeticEndReducedFour](#uniform2754rimarithmeticendreducedfour) | 1 | 0.01 | unknown |
-| [PairNumbers](#pairnumbers) | 1 | 0.01 | unknown |
-| [PairTable](#pairtable) | 1 | 0.01 | unknown |
 | [Uniform2754ChainWarmProofTracePilot](#uniform2754chainwarmprooftracepilot) | 1 | 0.01 | unknown |
 | [Uniform2754ChainRadiusProofJointShiftLightSixMenus](#uniform2754chainradiusproofjointshiftlightsixmenus) | 1 | 0.01 | unknown |
-| [Uniform2754OutsideTripleLoadBandTable](#uniform2754outsidetripleloadbandtable) | 5 | 0.01 | unknown |
-| [Alias29WaveGaps](#alias29wavegaps) | 1 | 0.01 | unknown |
+| [Uniform2754OutsideTripleLoadBandTable](#uniform2754outsidetripleloadbandtable) | 4 | 0.01 | unknown |
 | [Uniform2754ChainGuardSeeds](#uniform2754chainguardseeds) | 1 | 0.01 | `Uniform2754ChainGuardGenerate.py` |
 | [Uniform2754ChainRadiusProofJointSpecial](#uniform2754chainradiusproofjointspecial) | 1 | 0.01 | unknown |
-| [Uniform2754ChainRadiusProofJointPropose](#uniform2754chainradiusproofjointpropose) | 1 | 0.01 | unknown |
-| [Alias29FifthPrices](#alias29fifthprices) | 1 | 0.01 | unknown |
 | [Uniform2754ChainWarmProofQ](#uniform2754chainwarmproofq) | 1 | 0.01 | unknown |
 | [Uniform2754ChainRadiusProofJointPilot](#uniform2754chainradiusproofjointpilot) | 1 | 0.01 | unknown |
-| [RootGuardCertTables](#rootguardcerttables) | 1 | 0.01 | unknown |
-| [Isolated](#isolated) | 1 | 0.01 | unknown |
-| [Alias29AdaptivePrices](#alias29adaptiveprices) | 1 | 0.01 | unknown |
 | [Uniform2754FullPrice](#uniform2754fullprice) | 1 | 0.01 | unknown |
-| [Alias29CostLiteral](#alias29costliteral) | 1 | 0.01 | unknown |
 | [Uniform2754ChainWarmProofTraceLagWidth](#uniform2754chainwarmprooftracelagwidth) | 1 | 0.01 | unknown |
-| [Uniform2754HighEndpointMarkers](#uniform2754highendpointmarkers) | 1 | 0.01 | `pack_complete.cpp` |
 | [Uniform2754ChainCompactHighAudit](#uniform2754chaincompacthighaudit) | 3 | 0.01 | unknown |
 | [Uniform2754ChainWarmProofFour](#uniform2754chainwarmprooffour) | 1 | 0.01 | unknown |
 | [Uniform2754ChainWarmProofTraceLagTri](#uniform2754chainwarmprooftracelagtri) | 2 | 0.01 | unknown |
 | [Uniform2754PairedLow](#uniform2754pairedlow) | 1 | 0.01 | unknown |
 | [Uniform2754ChainLateProofSwitch](#uniform2754chainlateproofswitch) | 1 | 0.01 | unknown |
 | [Uniform2754RimArithmeticScaleThree](#uniform2754rimarithmeticscalethree) | 1 | 0.01 | unknown |
-| [Uniform2754OrdinaryPrices](#uniform2754ordinaryprices) | 1 | 0.01 | unknown |
 | [Uniform2754OutsideTripleInteriorWidth](#uniform2754outsidetripleinteriorwidth) | 1 | 0.01 | unknown |
 | [Uniform2754ChainLateProofProfiles](#uniform2754chainlateproofprofiles) | 1 | 0.01 | unknown |
 | [Uniform2754ChainLateProofTicks](#uniform2754chainlateproofticks) | 1 | 0.01 | unknown |
-| [ExitData](#exitdata) | 1 | 0.01 | unknown |
 | [Alias29ContactsPairCapQuote](#alias29contactspaircapquote) | 1 | 0.01 | unknown |
-| [Uniform2754CarrierStopTable](#uniform2754carrierstoptable) | 1 | 0.01 | `Uniform2754CarrierStopTable.py` |
-| [Weights](#weights) | 1 | 0.01 | unknown |
 | [Uniform2754RimArithmeticReducedFourth](#uniform2754rimarithmeticreducedfourth) | 1 | 0.01 | unknown |
 | [Uniform2754ChainRadiusProofJointFrontAll](#uniform2754chainradiusproofjointfrontall) | 1 | 0.01 | unknown |
 | [Uniform2754ChainRadiusProofJointShiftLightFiveMenus](#uniform2754chainradiusproofjointshiftlightfivemenus) | 1 | 0.01 | unknown |
-| [Uniform2754HighSourceTable](#uniform2754highsourcetable) | 1 | 0.01 | unknown |
 | [Uniform2754ChainRadiusProofJointEnvelope](#uniform2754chainradiusproofjointenvelope) | 2 | 0.01 | unknown |
 | [Alias29Signing](#alias29signing) | 1 | 0.01 | `alias29_signing.py` |
 | [Uniform2754ChainPrefixProofOpenWeighted](#uniform2754chainprefixproofopenweighted) | 1 | 0.01 | unknown |
 | [Uniform2754OutsideTripleInteriorNumber](#uniform2754outsidetripleinteriornumber) | 1 | 0.01 | unknown |
-| [Alias29ContactsPairQuotes](#alias29contactspairquotes) | 1 | 0.00 | unknown |
-| [Shares](#shares) | 1 | 0.00 | unknown |
 | [Uniform2754ChainRadiusProofJointFront](#uniform2754chainradiusproofjointfront) | 1 | 0.00 | unknown |
 | [Uniform2754ChainRadiusProofJointShiftLightDueMenus](#uniform2754chainradiusproofjointshiftlightduemenus) | 1 | 0.00 | unknown |
 | [Uniform2754HighSourceOrbitPrices](#uniform2754highsourceorbitprices) | 1 | 0.00 | unknown |
 | [Uniform2754PairedLowRaisedPrice](#uniform2754pairedlowraisedprice) | 1 | 0.00 | unknown |
-| [Alias29Weights](#alias29weights) | 1 | 0.00 | unknown |
-| [PriceBounds](#pricebounds) | 1 | 0.00 | unknown |
 | [Uniform2754ChainRadiusProofJointNeck](#uniform2754chainradiusproofjointneck) | 1 | 0.00 | unknown |
-| [Uniform2754ChainRadiusProofLateTable](#uniform2754chainradiusprooflatetable) | 1 | 0.00 | unknown |
 | [Uniform2754ChainWarmProofBulk](#uniform2754chainwarmproofbulk) | 1 | 0.00 | unknown |
-| [TightCoverage](#tightcoverage) | 1 | 0.00 | unknown |
 | [Alias29ColumnSplit](#alias29columnsplit) | 1 | 0.00 | `alias29_column_projection.py` |
 | [Uniform2754ChainPrefixProofOpenMinimum](#uniform2754chainprefixproofopenminimum) | 1 | 0.00 | unknown |
 | [Uniform2754ChainCompactHighQ](#uniform2754chaincompacthighq) | 3 | 0.00 | unknown |
-| [Joint](#joint) | 1 | 0.00 | unknown |
 | [Uniform2754HighLoadGapPlan](#uniform2754highloadgapplan) | 1 | 0.00 | unknown |
 | [Uniform2754ChainRepairGapClipPlan](#uniform2754chainrepairgapclipplan) | 1 | 0.00 | unknown |
 | [Uniform2754ChainRepairGapTrimPlan](#uniform2754chainrepairgaptrimplan) | 1 | 0.00 | unknown |
-| [DirectTable](#directtable) | 1 | 0.00 | unknown |
-| [Alias29GuardNumbers](#alias29guardnumbers) | 1 | 0.00 | unknown |
-| [RootGuardCertEval](#rootguardcerteval) | 1 | 0.00 | unknown |
-| [Uniform2754OutsideTripleRepairTable](#uniform2754outsidetriplerepairtable) | 1 | 0.00 | unknown |
-| [Uniform2754HighSourceCoefficient](#uniform2754highsourcecoefficient) | 1 | 0.00 | unknown |
-| [AllMean](#allmean) | 1 | 0.00 | unknown |
-| [Uniform2754OrdinaryHistoryFees](#uniform2754ordinaryhistoryfees) | 1 | 0.00 | unknown |
 | [Alias29ColumnOverlay](#alias29columnoverlay) | 1 | 0.00 | `alias29_column_projection.py` |
-| [Uniform2754OutsideTripleRepairDropTable](#uniform2754outsidetriplerepairdroptable) | 1 | 0.00 | unknown |
-| [Uniform2754HighSourceJointTable](#uniform2754highsourcejointtable) | 1 | 0.00 | unknown |
-| [RepairTerminal](#repairterminal) | 1 | 0.00 | unknown |
-| [Uniform2754OutsideTripleRepairHalfTable](#uniform2754outsidetriplerepairhalftable) | 1 | 0.00 | unknown |
 | [Uniform2753Tail](#uniform2753tail) | 1 | 0.00 | unknown |
-| [Ledger](#ledger) | 1 | 0.00 | unknown |
 | [Alias29ColumnUpdates](#alias29columnupdates) | 1 | 0.00 | `alias29_column_projection.py` |
 | [Uniform2754ChainPrefixProofPooledFourOffer](#uniform2754chainprefixproofpooledfouroffer) | 1 | 0.00 | unknown |
 | [Uniform2754ChainCompactHighWrapper](#uniform2754chaincompacthighwrapper) | 1 | 0.00 | unknown |
-| [Alias29ColumnDraws](#alias29columndraws) | 1 | 0.00 | `alias29_column_projection.py` |
 | [Alias29ColumnMerge](#alias29columnmerge) | 1 | 0.00 | `alias29_column_projection.py` |
 | [Alias29ColumnMixed](#alias29columnmixed) | 1 | 0.00 | `alias29_column_projection.py` |
 | [Uniform2754RimArithmeticStreamPart](#uniform2754rimarithmeticstreampart) | 1 | 0.00 | unknown |
@@ -1282,12 +1231,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 |---|---:|---|
 | Uniform2754PairedLowUpper | 1,195,570 | unknown |
 
-### Alias29CachedRows
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29CachedRows | 1,029,074 | unknown |
-
 ### Uniform2754LateRateBankB
 
 | Module | Bytes | Generator |
@@ -1298,72 +1241,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 | Uniform2754LateRateBankB3 | 212,765 | `Uniform2754LateRateBankRows.py` |
 | Uniform2754LateRateBankB4 | 335,593 | `Uniform2754LateRateBankRows.py` |
 | Uniform2754LateRateBankB5 | 342,853 | `Uniform2754LateRateBankRows.py` |
-
-### Alias29Eval
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29Eval0200 | 10,669 | unknown |
-| Alias29Eval1000 | 13,482 | unknown |
-| Alias29Eval1001 | 17,556 | unknown |
-| Alias29Eval1002 | 2,997 | unknown |
-| Alias29Eval1200 | 11,841 | unknown |
-| Alias29Eval1201 | 14,691 | unknown |
-| Alias29Eval1202 | 17,937 | unknown |
-| Alias29Eval2000 | 13,482 | unknown |
-| Alias29Eval2001 | 17,556 | unknown |
-| Alias29Eval2002 | 2,997 | unknown |
-| Alias29Eval2200 | 11,841 | unknown |
-| Alias29Eval2201 | 14,691 | unknown |
-| Alias29Eval2202 | 17,937 | unknown |
-| Alias29Eval3000 | 12,664 | unknown |
-| Alias29Eval3001 | 15,944 | unknown |
-| Alias29Eval3002 | 16,756 | unknown |
-| Alias29Eval3003 | 15,929 | unknown |
-| Alias29Eval3004 | 17,149 | unknown |
-| Alias29Eval3005 | 17,549 | unknown |
-| Alias29Eval3006 | 18,761 | unknown |
-| Alias29Eval3007 | 2,996 | unknown |
-| Alias29Eval3200 | 11,843 | unknown |
-| Alias29Eval3201 | 14,711 | unknown |
-| Alias29Eval3202 | 17,991 | unknown |
-| Alias29Eval3203 | 13,465 | unknown |
-| Alias29Eval3204 | 17,564 | unknown |
-| Alias29Eval3205 | 15,910 | unknown |
-| Alias29Eval3206 | 17,950 | unknown |
-| Alias29Eval3207 | 18,748 | unknown |
-| Alias29Eval4000 | 12,924 | unknown |
-| Alias29Eval4001 | 16,208 | unknown |
-| Alias29Eval4002 | 17,018 | unknown |
-| Alias29Eval4003 | 16,191 | unknown |
-| Alias29Eval4004 | 17,414 | unknown |
-| Alias29Eval4005 | 17,812 | unknown |
-| Alias29Eval4006 | 19,025 | unknown |
-| Alias29Eval4007 | 3,034 | unknown |
-| Alias29Eval4200 | 12,101 | unknown |
-| Alias29Eval4201 | 14,974 | unknown |
-| Alias29Eval4202 | 18,255 | unknown |
-| Alias29Eval4203 | 13,723 | unknown |
-| Alias29Eval4204 | 17,830 | unknown |
-| Alias29Eval4205 | 16,170 | unknown |
-| Alias29Eval4206 | 18,214 | unknown |
-| Alias29Eval4207 | 19,012 | unknown |
-| Alias29Eval5000 | 12,925 | unknown |
-| Alias29Eval5001 | 16,213 | unknown |
-| Alias29Eval5002 | 17,024 | unknown |
-| Alias29Eval5003 | 16,194 | unknown |
-| Alias29Eval5004 | 17,417 | unknown |
-| Alias29Eval5005 | 17,817 | unknown |
-| Alias29Eval5006 | 19,032 | unknown |
-| Alias29Eval5007 | 3,035 | unknown |
-| Alias29Eval5200 | 12,102 | unknown |
-| Alias29Eval5201 | 14,978 | unknown |
-| Alias29Eval5202 | 18,261 | unknown |
-| Alias29Eval5203 | 13,726 | unknown |
-| Alias29Eval5204 | 17,833 | unknown |
-| Alias29Eval5205 | 16,174 | unknown |
-| Alias29Eval5206 | 18,219 | unknown |
-| Alias29Eval5207 | 19,018 | unknown |
 
 ### Uniform2754ChainRimHistU
 
@@ -2321,12 +2198,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 |---|---:|---|
 | Alias29Sections | 124,257 | unknown |
 
-### MorePairs
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| MorePairs | 116,213 | unknown |
-
 ### Uniform2754RimArithmeticEndReducedData
 
 | Module | Bytes | Generator |
@@ -2457,16 +2328,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 |---|---:|---|
 | Alias29SearchCost | 103,391 | unknown |
 
-### PairBatch
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| PairBatch0 | 28,662 | unknown |
-| PairBatch1 | 16,774 | unknown |
-| PairBatch2 | 20,943 | unknown |
-| PairBatch3 | 17,983 | unknown |
-| PairBatch4 | 12,518 | unknown |
-
 ### Uniform2754ChainPrefixProofSimple
 
 | Module | Bytes | Generator |
@@ -2588,12 +2449,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 | Uniform2753SidesG26 | 2,894 | `Uniform2753SidesGen.py` |
 | Uniform2753SidesG27 | 3,096 | `Uniform2753SidesGen.py` |
 | Uniform2753SidesG28 | 3,296 | `Uniform2753SidesGen.py` |
-
-### Uniform2754ChainWarmProofTraceLight
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754ChainWarmProofTraceLight | 65,333 | unknown |
 
 ### Uniform2754ChainPrefixProofIndexFlow
 
@@ -2725,47 +2580,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 |---|---:|---|
 | Uniform2754ChainWarmProofFiveTightCore | 44,488 | unknown |
 
-### Alias29MEval
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29MEval1300 | 1,143 | unknown |
-| Alias29MEval1301 | 913 | unknown |
-| Alias29MEval2200 | 1,129 | unknown |
-| Alias29MEval2201 | 865 | unknown |
-| Alias29MEval2300 | 1,143 | unknown |
-| Alias29MEval2301 | 913 | unknown |
-| Alias29MEval3101 | 1,401 | unknown |
-| Alias29MEval3102 | 1,177 | unknown |
-| Alias29MEval3103 | 1,070 | unknown |
-| Alias29MEval3200 | 1,045 | unknown |
-| Alias29MEval3201 | 945 | unknown |
-| Alias29MEval3300 | 1,060 | unknown |
-| Alias29MEval3301 | 975 | unknown |
-| Alias29MEval3302 | 936 | unknown |
-| Alias29MEval4101 | 1,431 | unknown |
-| Alias29MEval4102 | 1,194 | unknown |
-| Alias29MEval4103 | 1,092 | unknown |
-| Alias29MEval4200 | 1,060 | unknown |
-| Alias29MEval4201 | 961 | unknown |
-| Alias29MEval4202 | 921 | unknown |
-| Alias29MEval4300 | 1,080 | unknown |
-| Alias29MEval4301 | 1,001 | unknown |
-| Alias29MEval4302 | 960 | unknown |
-| Alias29MEval4401 | 1,729 | unknown |
-| Alias29MEval4402 | 1,352 | unknown |
-| Alias29MEval5101 | 1,437 | unknown |
-| Alias29MEval5102 | 1,198 | unknown |
-| Alias29MEval5103 | 1,097 | unknown |
-| Alias29MEval5200 | 1,065 | unknown |
-| Alias29MEval5201 | 965 | unknown |
-| Alias29MEval5202 | 925 | unknown |
-| Alias29MEval5300 | 1,086 | unknown |
-| Alias29MEval5301 | 1,004 | unknown |
-| Alias29MEval5302 | 965 | unknown |
-| Alias29MEval5401 | 1,733 | unknown |
-| Alias29MEval5402 | 1,356 | unknown |
-
 ### Alias29Blocks
 
 | Module | Bytes | Generator |
@@ -2867,12 +2681,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 |---|---:|---|
 | Uniform2754OutsideTripleDepleteTable | 25,989 | unknown |
 
-### Alias29HeaderTickets
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29HeaderTickets | 25,056 | unknown |
-
 ### Uniform2754PairedHighStarts
 
 | Module | Bytes | Generator |
@@ -2890,12 +2698,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 | Module | Bytes | Generator |
 |---|---:|---|
 | Uniform2754RimArithmeticScaleOne | 23,323 | unknown |
-
-### Alias29PinWeightData
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29PinWeightData | 22,376 | unknown |
 
 ### Uniform2754CarrierGuardCells
 
@@ -2970,12 +2772,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 |---|---:|---|
 | Uniform2754ChainWarmProofMini | 19,655 | unknown |
 
-### LatestWide
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| LatestWide | 19,399 | `rootextensions/generate.py` |
-
 ### Uniform2754ChainOrderedProofNativeExtraTail
 
 | Module | Bytes | Generator |
@@ -2994,12 +2790,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 |---|---:|---|
 | Uniform2754RimArithmeticReducedE00C0H4 | 9,454 | unknown |
 | Uniform2754RimArithmeticReducedE00C1H3 | 9,446 | unknown |
-
-### Alias29Alphabet
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29Alphabet | 18,229 | unknown |
 
 ### Uniform2754RimArithmeticReducedStripeSaved
 
@@ -3025,12 +2815,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 |---|---:|---|
 | Uniform2754ChainWarmProofFourCore | 17,638 | unknown |
 
-### Second
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Second | 17,307 | unknown |
-
 ### Uniform2754RimArithmeticStreamTotal
 
 | Module | Bytes | Generator |
@@ -3053,47 +2837,17 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 |---|---:|---|
 | Uniform2754ChainWarmProofSixCore | 15,357 | unknown |
 
-### Alias29ColumnRandom
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29ColumnRandom | 15,245 | `alias29_column_projection.py` |
-
-### Alias29Pooled
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29Pooled | 14,137 | unknown |
-
-### Alias29WaveNumbers
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29WaveNumbers | 13,849 | unknown |
-
 ### Alias29EndTools
 
 | Module | Bytes | Generator |
 |---|---:|---|
 | Alias29EndTools | 13,732 | unknown |
 
-### Uniform2754OrdinaryGapLimits
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754OrdinaryGapLimits | 13,510 | unknown |
-
 ### Uniform2754PairedHighProbe
 
 | Module | Bytes | Generator |
 |---|---:|---|
 | Uniform2754PairedHighProbe | 13,303 | unknown |
-
-### Alias29ContactsReplay
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29ContactsReplay | 13,013 | unknown |
 
 ### Uniform2754PairedHighTerminal
 
@@ -3106,18 +2860,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 | Module | Bytes | Generator |
 |---|---:|---|
 | Uniform2754RimArithmeticEndReducedFour | 12,286 | unknown |
-
-### PairNumbers
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| PairNumbers | 12,120 | unknown |
-
-### PairTable
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| PairTable | 12,004 | unknown |
 
 ### Uniform2754ChainWarmProofTracePilot
 
@@ -3139,13 +2881,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 | Uniform2754OutsideTripleLoadBandTable18 | 2,271 | unknown |
 | Uniform2754OutsideTripleLoadBandTable20 | 2,274 | unknown |
 | Uniform2754OutsideTripleLoadBandTable22 | 2,277 | unknown |
-| Uniform2754OutsideTripleLoadBandTable25 | 2,281 | unknown |
-
-### Alias29WaveGaps
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29WaveGaps | 11,191 | unknown |
 
 ### Uniform2754ChainGuardSeeds
 
@@ -3159,18 +2894,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 |---|---:|---|
 | Uniform2754ChainRadiusProofJointSpecial22 | 10,860 | unknown |
 
-### Uniform2754ChainRadiusProofJointPropose
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754ChainRadiusProofJointPropose22 | 10,564 | unknown |
-
-### Alias29FifthPrices
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29FifthPrices | 10,292 | unknown |
-
 ### Uniform2754ChainWarmProofQ
 
 | Module | Bytes | Generator |
@@ -3183,47 +2906,17 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 |---|---:|---|
 | Uniform2754ChainRadiusProofJointPilot22 | 10,192 | unknown |
 
-### RootGuardCertTables
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| RootGuardCertTables | 10,036 | unknown |
-
-### Isolated
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Isolated | 9,929 | unknown |
-
-### Alias29AdaptivePrices
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29AdaptivePrices | 9,824 | unknown |
-
 ### Uniform2754FullPrice
 
 | Module | Bytes | Generator |
 |---|---:|---|
 | Uniform2754FullPrice | 9,808 | unknown |
 
-### Alias29CostLiteral
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29CostLiteral | 9,530 | unknown |
-
 ### Uniform2754ChainWarmProofTraceLagWidth
 
 | Module | Bytes | Generator |
 |---|---:|---|
 | Uniform2754ChainWarmProofTraceLagWidth | 9,384 | unknown |
-
-### Uniform2754HighEndpointMarkers
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754HighEndpointMarkers | 9,329 | `pack_complete.cpp` |
 
 ### Uniform2754ChainCompactHighAudit
 
@@ -3264,12 +2957,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 |---|---:|---|
 | Uniform2754RimArithmeticScaleThree | 8,517 | unknown |
 
-### Uniform2754OrdinaryPrices
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754OrdinaryPrices | 7,913 | unknown |
-
 ### Uniform2754OutsideTripleInteriorWidth
 
 | Module | Bytes | Generator |
@@ -3288,29 +2975,11 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 |---|---:|---|
 | Uniform2754ChainLateProofTicks | 7,567 | unknown |
 
-### ExitData
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| ExitData | 6,890 | unknown |
-
 ### Alias29ContactsPairCapQuote
 
 | Module | Bytes | Generator |
 |---|---:|---|
 | Alias29ContactsPairCapQuote | 6,764 | unknown |
-
-### Uniform2754CarrierStopTable
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754CarrierStopTable | 6,683 | `Uniform2754CarrierStopTable.py` |
-
-### Weights
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Weights | 6,510 | unknown |
 
 ### Uniform2754RimArithmeticReducedFourth
 
@@ -3329,12 +2998,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 | Module | Bytes | Generator |
 |---|---:|---|
 | Uniform2754ChainRadiusProofJointShiftLightFiveMenus | 6,133 | unknown |
-
-### Uniform2754HighSourceTable
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754HighSourceTable | 6,002 | unknown |
 
 ### Uniform2754ChainRadiusProofJointEnvelope
 
@@ -3361,18 +3024,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 |---|---:|---|
 | Uniform2754OutsideTripleInteriorNumber | 5,416 | unknown |
 
-### Alias29ContactsPairQuotes
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29ContactsPairQuotes | 4,578 | unknown |
-
-### Shares
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Shares | 4,502 | unknown |
-
 ### Uniform2754ChainRadiusProofJointFront
 
 | Module | Bytes | Generator |
@@ -3397,41 +3048,17 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 |---|---:|---|
 | Uniform2754PairedLowRaisedPrice | 4,028 | unknown |
 
-### Alias29Weights
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29Weights | 3,862 | unknown |
-
-### PriceBounds
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| PriceBounds | 3,802 | unknown |
-
 ### Uniform2754ChainRadiusProofJointNeck
 
 | Module | Bytes | Generator |
 |---|---:|---|
 | Uniform2754ChainRadiusProofJointNeck22 | 3,793 | unknown |
 
-### Uniform2754ChainRadiusProofLateTable
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754ChainRadiusProofLateTable | 3,763 | unknown |
-
 ### Uniform2754ChainWarmProofBulk
 
 | Module | Bytes | Generator |
 |---|---:|---|
 | Uniform2754ChainWarmProofBulk | 3,599 | unknown |
-
-### TightCoverage
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| TightCoverage | 3,586 | unknown |
 
 ### Alias29ColumnSplit
 
@@ -3453,12 +3080,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 | Uniform2754ChainCompactHighQ34 | 1,122 | unknown |
 | Uniform2754ChainCompactHighQ44 | 1,134 | unknown |
 
-### Joint
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Joint | 3,280 | unknown |
-
 ### Uniform2754HighLoadGapPlan
 
 | Module | Bytes | Generator |
@@ -3477,89 +3098,17 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 |---|---:|---|
 | Uniform2754ChainRepairGapTrimPlan | 3,066 | unknown |
 
-### DirectTable
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| DirectTable | 2,931 | unknown |
-
-### Alias29GuardNumbers
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29GuardNumbers | 2,801 | unknown |
-
-### RootGuardCertEval
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| RootGuardCertEval | 2,568 | unknown |
-
-### Uniform2754OutsideTripleRepairTable
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754OutsideTripleRepairTable | 2,533 | unknown |
-
-### Uniform2754HighSourceCoefficient
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754HighSourceCoefficient | 2,278 | unknown |
-
-### AllMean
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| AllMean | 2,230 | unknown |
-
-### Uniform2754OrdinaryHistoryFees
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754OrdinaryHistoryFees | 1,968 | unknown |
-
 ### Alias29ColumnOverlay
 
 | Module | Bytes | Generator |
 |---|---:|---|
 | Alias29ColumnOverlay | 1,958 | `alias29_column_projection.py` |
 
-### Uniform2754OutsideTripleRepairDropTable
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754OutsideTripleRepairDropTable | 1,929 | unknown |
-
-### Uniform2754HighSourceJointTable
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754HighSourceJointTable | 1,860 | unknown |
-
-### RepairTerminal
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| RepairTerminal | 1,783 | unknown |
-
-### Uniform2754OutsideTripleRepairHalfTable
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754OutsideTripleRepairHalfTable | 1,723 | unknown |
-
 ### Uniform2753Tail
 
 | Module | Bytes | Generator |
 |---|---:|---|
 | Uniform2753Tail | 1,499 | unknown |
-
-### Ledger
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Ledger | 1,383 | unknown |
 
 ### Alias29ColumnUpdates
 
@@ -3578,12 +3127,6 @@ The D1 data tables kept out of the repository are described in [docs/Uniform2754
 | Module | Bytes | Generator |
 |---|---:|---|
 | Uniform2754ChainCompactHighWrapper | 1,209 | unknown |
-
-### Alias29ColumnDraws
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29ColumnDraws | 1,173 | `alias29_column_projection.py` |
 
 ### Alias29ColumnMerge
 
