@@ -86,6 +86,9 @@ on the right is 4/2048. Even the local age checks at 36 hold,
 since 26+9 ≤ 36. The comparison fails for every u in this example.
 The 958.920 entry is a budget assumption. Establishing that price
 requires a different argument or a corrected interface and proof.
+The [warm note](Uniform2754WorkerThreeWarm.md) gives the physical
+argument for the corrected rate and identifies two public patches.
+It also explains why the installed idle-owner quote fails.
 
 In the series, `F/Board21Actual.combinedLedgerActual` (12–22) and the
 two rewrites in `F/Run21ActualTen` (78–84) give the ordinary bound.
