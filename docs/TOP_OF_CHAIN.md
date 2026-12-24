@@ -80,7 +80,11 @@ ChainDetailedLedger `Uniform2754ChainDetailedLedger.lean`, and Contest `Alias29C
 block was written; every `file:line` refers to `src/` there. The other hashes on the page (`667472ba4`,
 `94633bc63`, `2789cd87e`, `390f024d4`, `8d2712215`, `94e5b0db`) record when parts of it were read; `src/` is
 identical at all of them and at `eb83fbfdf` (`git diff` of `src/` empty, checked when this block was
-written).
+written). Amended 24 Dec: `src/` has changed twice since `eb83fbfdf`, by the pin change (`3c5b91943`:
+`Uniform2754FinalReceipts21.lean`, `…OuterPhysicalKeptMeasured.lean`) and the consistency patch (`ed8ba760c`:
+`…OuterMeterActual.lean`, `…OuterService{Active,Answered,Finish,Replay}.lean`); the citations into those seven
+files in sections 3, 5, 6 and 14 were re-read at `d4107b58d` (`src/` identical to `af113672f`) and corrected.
+Citations into other files still refer to `eb83fbfdf`, where those files are unchanged.
 
 **Terms.** Lean names and project words that the page uses before it explains them (the price inputs,
 `Service`, run key, failure class, `keep` and `award`, `Fits` and `gain`, the bills, the routes, the target
@@ -98,7 +102,7 @@ receipts" (a supplier in the section 4 table); `terminal` (a price line) versus 
 
 `fundedMessages21` (`Uniform2754FinalMessages21.lean:71`), in the namespace
 `Short2755.Primary.RootGame.Alias29.External.Strong2754.JointServices.KeptNet`, with section
-variables `Q`, `E` (:27-28), `z : Service` and `opponent : Adversary Kept.size` (:49). Its conclusion (:89-90):
+variables `E` (:27) and `Q` (:28), `z : Service` and `opponent : Adversary Kept.size` (:49). Its conclusion (:89-90):
 
     Pr[InstallGame.wins Q | experiment (candidateRun z) opponent] ≤ ENNReal.ofReal (Q · (1/2^127))
 
@@ -172,18 +176,18 @@ So everything after `refreshedMean` is a bound on one mean of observed win proba
 | `high`, `four`, `three`, `other`, `choose`, `cap1`, `cap2`, `pool` | numeric constants of the price sheet | none for `high`, `four`, `other`; near suppliers only (checklist 2.4.2); the `three` chain on `main` lands in `fit`/`liveFit`, not in this `three` input (checklist 2.1.3); `complete` and `incomplete` likewise land in the `Inputs` of the fit theorems (`incomplete` at the batched target only; checklist 2.1.4, 2.1.5) | finite computations: evaluations of the table costs and the glue lemmas listed in 2.4.2; the join to the fit theorems: section 4 |
 | `low`, `hi` | the query range | none needed: the caller's `Q` | no outer certificate for `candidateRun z` exists on `main`; for `Q > 2^127` the bound is at least 1 and holds trivially, but `Q ∈ {1, 2}` needs a keygen call floor (section 8) |
 | `okRun` | `z.localRun` only: call counts at most the model search's, and the retry flag equal to the model's | none; consumed only | a concrete `z` and a proof for it (checklist 2.2.6, 2.4.2) |
-| `exec` | per key, a choice of `sk`, `oracle`, `keep` with `valid` and `compare` (`…PhysicalKeptExecution.lean:55-65`) | none; trivially inhabited with `keep := fun _ => False`, since `keep` sits in the premise of both; but then `receipts` carries everything (below) | must be built from the evidence's own `seed`, `data`, `keep` (`Uniform2754FinalReceipts21.lean:50-52`), to which the pins `hs`, `ho`, `hk` (:53-55) tie it |
+| `exec` | per key, a choice of `sk`, `oracle`, `keep` with `valid` and `compare` (`…PhysicalKeptExecution.lean:55-65`) | none; trivially inhabited with `keep := fun _ => False`, since `keep` sits in the premise of both; but then `receipts` carries everything (below) | must be built from the evidence's own `seed`, `data`, `keep` (`Uniform2754FinalReceipts21.lean:50-52`), to which the pins `hs`, `ho`, `hk` (:53-58; since 24 Dec only for `b` in the support of `SF` and `H` in the support of `ST`, section 14.3) tie it |
 | `receipts` | per usable key: observed win of `refreshedTrial` at most the kept physical award plus a charge | none; `Slots.Receipts` (`Uniform2754TransportBottomDriverOuterPhysicalReceipts.lean:33`) is constructed nowhere | the coupling between the candidate's game and the dispatch world (section 5 below): the reduction |
 | `dist`, `basis`, `dispatch` | the physical side's data | free parameters; so are the type `E` and its `Fintype` instance (section variable, `Uniform2754FinalMessages21.lean:27`) | chosen together with `exec` and `receipts`, per opponent and `Q` |
 
-The receipts' content: `Evidence.paid` (`Uniform2754FinalReceipts21.lean:61`) is a
+The receipts' content: `Evidence.paid` (`Uniform2754FinalReceipts21.lean:64`) is a
 `Receipts μ amount kept` with `kept` the raw average of `award` (`…PhysicalKeptMeasured.lean:53`).
 `Receipts` has `game : amount ≤ E_baseline[actual]` (:37), `remains : E_baseline[clean] ≤ kept`
 (:38), `classified` (:40) and the pointwise `covers` (:41). `baseline` (`Uniform2754TransportBottomDriverOuterPhysicalPair.lean:45`)
 is `together μ (counting (Fin q → Ans))`: an index drawn from `μ` and an independent uniform answer
 vector. `transport` (`…PhysicalReceipts.lean:42`) concludes `amount ≤ kept + ofReal (charge q)`. The
 index type `I` and law `μ` are existential fields of `Evidence`
-(`Uniform2754FinalReceipts21.lean:56-59`), so `game` alone is trivially satisfiable; the constraint
+(`Uniform2754FinalReceipts21.lean:59-62`), so `game` alone is trivially satisfiable; the constraint
 is that one baseline law carries `game`, `covers`, `remains` and `classified` together.
 
 **The charge.** `transport` sits in namespace `JointServices.Expense`, so its `charge` is
@@ -196,17 +200,23 @@ to `Prefix`): confirmed by imports, not by a build.
 
 **A trivial `exec`.** `award` (`…PhysicalKeptMeasured.lean:53-54`) is `flag (wins … ∧ keep e r T u)`
 with `flag p = if p then 1 else 0` in `ℚ` (`Uniform2754TransportBottomDriverResample.lean:35`), so
-`flag False = 0`. With `exec.keep` always `False`, `hk` (`Uniform2754FinalReceipts21.lean:55`),
-which quantifies over every `b : FibTab`, makes the evidence's `keep e r U` false on every row
-`Fresh.combined b H` (`…Frames.lean:37`, namespace
+`flag False = 0`. With `exec.keep` always `False`, `hk` (`Uniform2754FinalReceipts21.lean:57-58`)
+makes the evidence's `keep e r U` false on every row `Fresh.combined b H` (`…Frames.lean:37`, namespace
 `Short2755.Primary.RootGame.Alias29.External.Strong2754.Fresh`:
-`fun m r => (b ((r,m), H (r,m))).toFin`). Every row has that form. `Rows` is `Message → Salt → Answer` (`Uniform2754TransportBottomDriverOuterRetry.lean:23`)
+`fun m r => (b ((r,m), H (r,m))).toFin`) with `b` in the support of `SF` and `H` in the support of `ST`.
+Before 24 Dec `hk` quantified over every `b : FibTab`, and every row has the form `Fresh.combined b H`:
+`Rows` is `Message → Salt → Answer` (`Uniform2754TransportBottomDriverOuterRetry.lean:23`)
 and `FibTab` is the plain function type `(Salt × Message) × Option Answer → BitVec 256`
 (`Alias29ColumnDraws.lean:21`), so for a row `u` take `b` constant in its last argument,
 `b ((r,m), _) = BitVec.ofFin (u m r)`; then `Fresh.combined b H = u` pointwise, by reading (that it
-closes by `rfl` is not checked in Lean). So `award` is 0 on every row, and `kept` is 0: it averages
-`award` over all of `Rows` (`rawAverage`, `…PhysicalRaw.lean:43-45`) through `umean`
-(`Match_CodeWBase.lean:118`, the sum over the type divided by its cardinality).
+closes by `rfl` is not checked in Lean). Amended 24 Dec: since the pin change (`3c5b91943`) such a `b` need
+not lie in the support, so `award` is known to be 0 only on rows `combined b H` over the support. `kept` is
+still 0: it averages `award` over all of `Rows` (`rawAverage`, `…PhysicalRaw.lean:43-45`) through `umean`
+(`Match_CodeWBase.lean:118`, the sum over the type divided by its cardinality), and `raw_ev`
+(`Uniform2754TransportBottomDriverOuterRawLaw.lean:52-55`) states that for a non-negative `f` this mean equals the
+expected value of `f (combined fib H)` under `joined dec` (:28-29: `fib` drawn from `SF dec`, then `H` from
+`ST dec`). That expected value is 0 when `f` vanishes on support rows, so no premise that the support rows
+cover `Rows` is needed (by reading; `charge_raw`, `…PhysicalRaw.lean:46-65`, uses `raw_ev` this way).
 `receipts` then asks each usable key for an observed win of at most about `charge (Q−2)`, of order
 `Q · 2^-256`. A trivial `exec` is allowed; it moves the whole burden into `receipts`.
 
@@ -244,7 +254,9 @@ The price inequalities of checklist 2.1 land in a second price system, `Inputs` 
   = 4,977.434813 = `batchedTargets.total` (Budget:32-33). Lean ties only `three` + `other` as a whole: both sides bound
   `tableCost otherLayers` through `outsideSigned` (`Uniform2754FinalBalance21.lean:22`), via `actualSplit` in
   `combinedLedger` (`Uniform2754FinalBoard21.lean:19`) and via `invoice` (`Uniform2754ChainPhysicalInvoice.lean:49`).
-  The per-line equalities are stated as lemmas on the public branch `bramcohen/amine` (unbuilt there):
+  The per-line equalities are stated as lemmas on the public branch `bramcohen/amine`, not on `main`
+  (amended 24 Dec: `tripleRows_actual` compiled on that branch in the 23 Dec series build and again on 24 Dec,
+  checklist 2.1.3; the build status of the other three is not recorded here):
   `tripleRows_actual` (`totalCost tripleRows = actualThree * 10^6`), `completeRows_actual`
   (`totalCost otherRows = (outsideMinor + outsideLong) * 10^6`), `gapRows_actual`
   (`totalCost gapRows = outsideGap * 10^6`), and `netIdentity`
@@ -325,15 +337,19 @@ The dispatch world is the tuple (its network's programs `x.c.pg`, public key `x.
 `tp`, `pk`, `choice`, `fallback` (`Uniform2754TransportBottomDriverOuterServiceSpec.lean:33-39`),
 and `Network.sz` is free too (`Uniform2754TransportBottomDriverOuterMeterNetwork.lean:34-36`).
 `Dispatch.select` returns an arbitrary network for each table and mask (`…MeterDispatch.lean:34`).
-`Network.Valid` (`Uniform2754TransportBottomDriverOuterMeterActual.lean:39-43`) has four fields.
-`consistent` (:40) ties the execution's oracle (`Kept.Execution.oracle`, `…PhysicalKeptExecution.lean:53`,
-pinned by `ho`, `Uniform2754FinalReceipts21.lean:54`, to `mergeH (data e r U) b H`) to the table `U`
-(`Consistent`, `Uniform2754TransportBottomDriverResolver.lean:23`: every query addressed to a cell
-returns that cell's entry). `pk`, `floor` and `low` (:41-43) concern the network's programs `x.c.pg`
+`Network.Valid` (`Uniform2754TransportBottomDriverOuterMeterActual.lean:39-44`) has four fields.
+`consistent` (:40-41) ties the execution's oracle (`Kept.Execution.oracle`, `…PhysicalKeptExecution.lean:53`,
+pinned by `ho`, `Uniform2754FinalReceipts21.lean:55-56`, to `mergeH (data e r U) b H` for `b` and `H` in the
+support) to the table `U`, on seen places and selected-region queries only: for every place `p` with
+`x.seen budget U p` (`…OuterMeterStamp.lean:36`, an `actualMask`) and every query `q` in `selectedRegion`
+of `p`'s layout (`Uniform2754TransportBottomDriverVacant.lean:15-16`), a query addressed to a cell returns
+that cell's entry. Until 24 Dec (`ed8ba760c`) it was the global `Consistent`
+(`Uniform2754TransportBottomDriverResolver.lean:23`: every query addressed to a cell returns that cell's
+entry); section 14.2. `pk`, `floor` and `low` (:42-44) concern the network's programs `x.c.pg`
 under that oracle: its keygen returns its own `pk` with at least 3 calls, and every sign makes at
 least one. None of them relates the oracle or the programs to `z`. `success` (:36) runs the
 dispatch's own programs against its own adversary. `Execution.sk` is pinned to the free `seed` by `hs`
-(`Uniform2754FinalReceipts21.lean:53`), not to `k.1`.
+(`Uniform2754FinalReceipts21.lean:53-54`, on the support), not to `k.1`.
 
 So, by reading, the two worlds are related at exactly one place: the inequality
 `amount ≤ kept + charge` that `receipts` asserts. Apart from that, `z` reaches the hypotheses only through query
@@ -358,10 +374,10 @@ by the dispatch awards. That is the reduction.
 From a read-only review, 24 December.
 
 **The objects.** `Network` (`…MeterNetwork.lean:34`) has fields `sz`, `c`, `ss`, `fallback`,
-`source`. `Network.Valid` (`…MeterActual.lean:39`): `consistent`, `pk`, `floor` (keygen makes at
+`source`. `Network.Valid` (`…MeterActual.lean:39`): `consistent` (on seen places and selected-region queries), `pk`, `floor` (keygen makes at
 least 3 calls), `low` (every sign at least 1). `Dispatch Q` (`…MeterDispatch.lean:33`) picks a network per table and mask;
 `applyAt U` is at :41. `OutsideOK` (`…ServiceReplay.lean:56`) has fields `read` and `sign`.
-`Certified` (`…ServiceFinish.lean:62`) is `Delivered` and, for every row, `Returned` and
+`Certified` (`…ServiceFinish.lean:67`) is `Delivered` and, for every row, `Returned` and
 `Faithful`. `Kept.Execution` (`…PhysicalKeptExecution.lean:51`) has `valid` (:55: a kept win
 gives `(applyAt U).Valid`) and `compare` (:56-65: on coupled pairs that are untagged (`¬ x.tag`)
 and `clear`, with a kept win, `OutsideOK` and `¬ Certified`). `clear` (`…PhysicalExecution.lean:54-58`)
@@ -372,8 +388,8 @@ without `keep`; `Dispatch.Inputs` (`…MeterProgram.lean:34`, :39-40) and `Dispa
 `fee T d < 1` in place of `clear`.
 
 **No producers.** No theorem on `main` concludes `Network.Valid`, `(applyAt U).Valid`, `OutsideOK`
-or `¬ Certified` for any network. `Certified` is proved only positively, by `certify` (`…ServiceFinish.lean:66`, from `Delivered`)
-and `clean` (:91, from `Coupled`, `Passed`, `OutsideOK` and `Services.combined c ss U d b < 1`).
+or `¬ Certified` for any network. `Certified` is proved only positively, by `certify` (`…ServiceFinish.lean:71`, from `Delivered`)
+and `clean` (:96, from `Coupled`, `Passed`, `OutsideOK` and `Services.combined c ss U d b < 1`).
 `Services.combined` (`…ServiceJoint.lean:45`, namespace `Uniform2754.Compiler.Tape.Outer.Joint.Services`)
 is a rational, a loss plus `1 − alive`; it is a different function from `Fresh.combined fib H`
 (`…Frames.lean:37`) of sections 3 and 5, which builds a row. Every `Network`,
@@ -411,9 +427,11 @@ these carriers and stops there.
 `Passed`, `OutsideOK` and `Services.combined c ss T d b < 1` for any one `b : Table`, while
 `compare` gives `OutsideOK` together with `¬ Certified` on coupled, untagged, clear rows with a
 kept win at `W`. Such a win also gives `Passed` at `W` for the chunk's network `select R k`: `valid`
-gives `(applyAt W).Valid`, `uncapped` (`…MeterActual.lean:44`) turns that and the win into `Passed`
-for `applyAt W`, and `Dispatch.uniform` (`…MeterDispatch.lean:42`) gives `applyAt W = select R k`
-for `W` in `chunk status R k`. `Dispatch.positive` (`…MeterActual.lean:58`) takes that equation as
+gives `(applyAt W).Valid`, `uncapped` (`…MeterActual.lean:45`) turns that and the win into `Passed`
+for `applyAt W` (since 24 Dec the first conjunct of `Passed`, `…ServiceFinish.lean:36-41`, is `MenuConsistent`,
+which `uncapped` takes from `Valid.consistent` by rewriting with `seen_same`, `…MeterStamp.lean:37`, at
+:51-52), and `Dispatch.uniform` (`…MeterDispatch.lean:42`) gives `applyAt W = select R k`
+for `W` in `chunk status R k`. `Dispatch.positive` (`…MeterActual.lean:64`) takes that equation as
 its hypothesis `h`, and `recordOf` and `keptRecord` supply it from `uniform`. Together: on coupled,
 untagged, clear rows with a kept win, `Services.combined c ss T d b ≥ 1` for every `b`; that is,
 `compare` asserts there is no coupled clean win on such rows.
@@ -568,7 +586,8 @@ The 2,755-era top had the same coupling step as a hypothesis, `traces` of `exter
 ## 10. Decision recorded
 
 The project lead's ruling of 24 December: the receipts interface is to be global (averaged over keys), not per
-key. The per-key form enters only at `mean_gap_le` (`Uniform2754FinalKept21.lean:82`); `underAverage`
+key. The per-key form enters only at `mean_gap_le` (`Uniform2754FinalKept21.lean:82`, namespace `KeptNet`; a
+different theorem of the same name, over the unkept `Inputs`, is at `Uniform2754FinalPhysicalNet21.lean:81`); `underAverage`
 and `mixed_horizon_fixed` (`Uniform2754FinalFixedLoss.lean:29`) need only an averaged bridge
 (checklist 2.4.2). A theorem `fundedGlobal21` is written on the public branch `bramcohen/amine`; it
 is not yet on `main` and not yet built.
@@ -648,7 +667,9 @@ Read-only audits by an external reader, 23–24 December; nothing here was built
 citation on this page was checked against `src/` on `main` at `667472ba4` on 24 December by grep
 (`src/` is unchanged from `94633bc63`, the commit the latest audit read). The section 6 citations
 and its no-producer claims were re-checked at `667472ba4` by grep over theorem conclusions. Where an audit message
-and the source disagreed, the page follows the source.
+and the source disagreed, the page follows the source. Amended 24 Dec: that check no longer holds for the
+citations into the seven files the pin change and the consistency patch edited (next paragraph); those in
+sections 1 to 12 (sections 3, 5 and 6) were re-read at `d4107b58d` (`src/` identical to `af113672f`) and corrected.
 
 Section 14 is from reading only: it consolidates read-only reads of `src/` on `main`, 24 December;
 nothing in it was built or elaborated. Its citations were checked by opening each file at `src/` on
@@ -783,15 +804,28 @@ consistency in this global form was `finish` → `replay_all`
 `bramcohen/valid-local`, with a two-proof repair (checklist 2.2.2), replaces that field by consistency on
 seen places and on queries in `selectedRegion` (`Uniform2754TransportBottomDriverVacant.lean:15-16`) only:
 `Valid.consistent` (`…OuterMeterActual.lean:40-41`), and `MenuConsistent`
-(`Uniform2754TransportBottomDriverOuterServiceActive.lean:35-37`), which `Passed`
-(`…OuterServiceFinish.lean:36-40`) and `replay_all` (`…OuterServiceReplay.lean:68`) now take in place of
-`Consistent`; `answered` (`…OuterServiceAnswered.lean:35-38`) takes consistency at the one query it reads. Frames lie outside every selected region: an
+(`Uniform2754TransportBottomDriverOuterServiceActive.lean:35-37`; docstring :34, consumed by `on_menu`, :43,
+and at :117), which `Passed` (`…OuterServiceFinish.lean:36-41`, as its first conjunct, :39) and `replay_all`
+(`…OuterServiceReplay.lean:68`, hypothesis `ok : MenuConsistent c ss H V`) now take in place of
+`Consistent`; `finish` (`…OuterServiceFinish.lean:44`) passes it on. `answered`
+(`…OuterServiceAnswered.lean:35-38`) takes consistency at the one query `q` it reads (:37:
+`∀ k, addr q = k.val → H q = BitVec.ofFin (V k)`). The two forms meet through `seen`: `x.seen budget U` is
+`actualMask (x.start (Q-2)) x.specs U` (`…OuterMeterStamp.lean:36`), `seen_same` (:37-38) rewrites the observed
+mask to it, and `uncapped` (`…OuterMeterActual.lean:45`) uses that rewrite (:51-52) to get `MenuConsistent`
+from `Valid.consistent`. `OutsideOK` (`…OuterServiceReplay.lean:56`) covers the reads outside the selected
+regions. The global `Consistent` no longer appears in `Valid`, `Passed`, `finish` or `replay_all`. Line numbers
+in the patched files shifted: `uncapped` :44 to :45 and `Dispatch.positive` :58 to :64 (`…OuterMeterActual.lean`),
+`Certified` :62 to :67, `certify` :66 to :71 and `clean` :91 to :96 (`…OuterServiceFinish.lean`); `OutsideOK`
+and `replay_all` did not move. Frames lie outside every selected region: an
 address there is a ring or root packet (`Layout.addresses`, `Uniform2754TransportBottomDriverTarget.lean:64-65`),
 whose low byte is 231 (`Ring.packet`, `Uniform2754CallsAddress.lean:24-25`) or 0 (`Root.packet`, :74-77),
-while a frame address has low byte 3 (word 0 of `words` is 3, `Alias29ColumnMessage.lean:14`). So, by
-reading, the patch removes obstruction 1. The first build of the patch failed on 24 December at one proof
+while a frame address has low byte 3 (word 0 of `words` is 3, `Alias29ColumnMessage.lean:14`, and
+`packWords`, `Alias29Query.lean:9-10`, puts word 0 in the low 64 bits); these byte values were re-read on
+24 Dec. So, by reading, the patch removes obstruction 1, and with it the conflict with the independent draw of
+table and rows in `rawAverage`. The first build of the patch failed on 24 December at one proof
 step; the repaired patch built in isolation the same day (closure of the top theorem: 5,417 modules,
-0 failures, 0 private-only imports).
+0 failures, 0 private-only imports). Not determined by reading: whether a `keep` with real win mass meets `valid`
+and `compare` under the local form; the open part moves to `OutsideOK` and `compare`.
 
 Obstruction 2 was the pin `hk` (14.3); it is also removed on `main` (24 December).
 
