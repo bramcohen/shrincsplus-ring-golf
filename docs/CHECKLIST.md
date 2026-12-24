@@ -507,3 +507,4 @@ None is stated for any candidate except `admission`, which is proved for the 2,7
 - [ ] 4.2 Check time: at most 20 thread-hours (now about 35.5 h)
 - [ ] 4.3 Memory: at most 24 GiB with no swap (one module exceeds it on Linux)
 - [ ] 4.4 A fresh clone builds (generated modules reproducible from generators and checksums)
+  - [~] warm trace books rebuilt in Lean by an elaborator from `Alias29Alphabet` instead of a stored 334 KB table (almogdepaz, PR 46, merged 24 December). Evidence: `src/Uniform2754ChainWarmProofTraceGenerate.lean`, `src/Uniform2754ChainWarmProofTraceBooks.lean`; isolated build 4 modules, 0 failures; the algorithm re-implemented independently and compared with the original file, 9 books and 144 bins agree. Not yet: the books are not linked to their catalogues on main (`TraceLink` needs 38 more files), and the contributor's count of modules with complete imports (4,658 to 5,163) is a count of imports, not of modules built.
