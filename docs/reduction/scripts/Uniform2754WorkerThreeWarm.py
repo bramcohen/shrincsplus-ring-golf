@@ -46,25 +46,29 @@ def check_releases():
     print("pin inequalities at admissible ages", pins)
 
 
-def frontier_bound(last_release):
+def frontier_bound(last_release, radius, max_age):
     # Bound the absolute difference of two reach offsets by 2**n - 1.
     largest = 0
     for s, n in product(range(1, last_release + 1), range(9)):
         age = 36 + n - s
-        if age >= 9:
+        if age > max_age:
             continue
-        gap = 3 * (1 << age) - 1
+        gap = (radius + 1) * (1 << age) - 1
         largest = max(largest, gap + (1 << n) - 1)
     return largest
 
 
 def check_frontier():
-    general = frontier_bound(36)
-    affected = frontier_bound(32)
-    assert (general, affected) == (1022, 782)
-    assert general < 1024 and affected < 1024
+    wide = frontier_bound(36, 4, 7)
+    general = frontier_bound(36, 2, 8)
+    affected = frontier_bound(32, 2, 8)
+    assert (wide, general, affected) == (766, 1022, 782)
+    assert max(wide, general, affected) < 1024
+    print("radius 4 gap through age seven", wide)
     print(
-        "gap bounds before age nine for releases through 36 and 32", general, affected
+        "radius 2 gaps through age eight for releases through 36 and 32",
+        general,
+        affected,
     )
 
 

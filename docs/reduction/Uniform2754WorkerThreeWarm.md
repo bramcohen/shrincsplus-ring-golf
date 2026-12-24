@@ -89,7 +89,7 @@ at age at most eight for r ≤ 2.
   Otherwise a frontier site is an alias of a site reached in n steps
   from w at 36. Subtracting the two n-step offsets adds at most
   2^n−1 to |z|. If h ≤ 7 then n ≤ h and the new magnitude is at most
-  639+127. For r ≤ 2 and h ≤ 8 it is at most 767+255 = 1022.
+  639+127 = 766. For r ≤ 2 and h ≤ 8 it is at most 767+255 = 1022.
   Both contradict [alias separation](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Alias29ContactsReturn.lean#L29-L32), which requires at
   least 1024. This even works for s ≤ 36. For s ≤ 32 the latter
   estimate improves to 767+15 = 782. Formula (1) applies to the whole
@@ -100,7 +100,7 @@ mass is at most M. These checks give all six [Input fields](https://github.com/b
 and the extra mass and point fields of `Law` for the changed releases.
 For all other statuses the old bounds apply unchanged. A centered
 label uses its existing sparse history at 36 in `Qualified`.
-See [Warm.basic](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRimWarmCore.lean#L157-L204) and the [signed proof](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a9c97f77c9a6073133dadd0bbdd950cbde5ef6aa/src/Uniform2754ChainRimWarm.lean#L12-L58).
+The midpoint already proves the `Input` part in [Warm.basic](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRimWarmCore.lean#L157-L204). For the `Law` extension see the [signed proof](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a9c97f77c9a6073133dadd0bbdd950cbde5ef6aa/src/Uniform2754ChainRimWarm.lean#L12-L58).
 
 ## Why a change at the last inequality fails
 
@@ -113,10 +113,26 @@ In [R/WarmIdle](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47
 
 The inequality from `Warm.discount` goes the other way. Even limiting
 the comparison to owners in [IdleBound](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRimWarmBoard.lean#L41-L50) fails. Take H = Unit,
-u = 16, g constant `released 6 1 1 false` and both runs dark. The
-release has a < 7, i < 4 and valid radius. There are no true marks,
-so `Well 7 g` holds. Dark is in the nonlive menu and preserves g at
-both steps. Thus `Clear` holds. Take D empty, d = 0, root always none,
+u = 16, g constant `released 6 1 1 false`, r constant `plain dark`
+and b constant `dark`. Check the hypotheses directly.
+
+* [Well 7 g](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754OrdinaryHistoryProbePickBandsWell.lean#L18-L21) has three fields.
+  For [domain](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754OrdinaryHistoryArrivalState.lean#L13-L17), 6 < 7, 1 < 4 and
+  [Available 1 1 false](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Alias29ContactsPairTariff.lean#L9-L10) holds by the first
+  disjunct and 1 ≠ 4. Neither the [uniqueness](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754OrdinaryHistoryMarks.lean#L12-L16)
+  nor the [regularSend](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754OrdinaryHistoryProbePickAdjRelease.lean#L17-L18)
+  implication can fire because both require a true mark. Width does not enter.
+* Only `centered` is [live](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Alias29ContactsPairStatus.lean#L13-L15). At u = 16 as
+  at any width the nonlive [menu](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Alias29ContactsPairAdvance.lean#L8-L10) begins with
+  `dark`. The [shape](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Alias29ContactsPairChoice.lean#L23-L25) of `plain dark` is dark,
+  so the first branch of [Status.after](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Alias29ContactsPairStatus.lean#L33-L35) returns
+  the old status regardless of the mark. Apply this at block seven
+  in [afterwards](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Alias29ContactsPairStep.lean#L13-L14) and again at block eight in
+  [plainAfter](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Alias29PinWideQuoted.lean#L16-L17). The final status
+  is still released. Thus [active](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754OrdinaryHistoryProbePickNetTable.lean#L37-L38)
+  is false on the entire carrier, proving [Clear](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRimLabels.lean#L21-L22).
+
+Take D empty, d = 0, root always none,
 score zero, A and Z the vacant chart, B empty and the three empty
 embeddings. The two empty functions witness nonempty picks. Both
 images in `rest` are empty and the sole label is nonlive.
@@ -258,15 +274,18 @@ and compare with 116.196386432 µG. The number of sums excludes the
 work of generating and checking their inputs. For the load-five proof,
 `fdc99f47` omits [FiveFlat](https://github.com/bramcohen/shrincsplus-ring-golf/blob/7a03564af29e6cb62d7cad2626e4cb7b18e06fc7/src/Uniform2754ChainRadiusProofJointShiftLightFiveFlat.lean#L1)
 and [FiveMenus](https://github.com/bramcohen/shrincsplus-ring-golf/blob/7a03564af29e6cb62d7cad2626e4cb7b18e06fc7/src/Uniform2754ChainRadiusProofJointShiftLightFiveMenus.lean#L1-L2).
-Both are available at the linked revision. The same midpoint also
-lists SixMenus, SixPacked and SixRec16B, 16C, 32C, 64C among the
+Both are available at the linked revision. The midpoint and main at
+`fe95037e` also lack four direct imports of
+[SixRecAll](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRadiusProofJointShiftLightSixRecAll.lean#L1-L6),
+namely SixRec16B, SixRec16C, SixRec32C and SixRec64C.
+These four are listed alongside SixMenus and SixPacked among the
 [excluded modules](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/tables/EXCLUDED.csv).
 Reconstruct missing dependencies before relying on an integrated check.
 
 Run [the integer checks](scripts/Uniform2754WorkerThreeWarm.py) with
 `python3 -IB docs/reduction/scripts/Uniform2754WorkerThreeWarm.py`.
 They cover 207 allowed released statuses at index nine (34 changed),
-1,633 admissible pin inequalities, the two frontier bounds and the
+1,633 admissible pin inequalities, all three frontier bounds and the
 failed quote. To match the load witnesses and price constants to
 source, add `--source-dir` followed by the path to `src` at `fdc99f47`.
 The script does not check Lean proofs or evaluate the open sum.
