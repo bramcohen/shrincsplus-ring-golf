@@ -32,7 +32,7 @@ def threeStoredData (base : Fin 3 → ℕ → Menu) (tags : Fin 3 → ℕ → Me
     intro i m _ g j hj
     by_cases last : m = 6
     · subst m
-      simp only [threeExtend, if_pos rfl, ↓reduceIte, FitMenu.advanceMenu, FitMenu.fit, if_pos hj]
+      simp only [threeExtend, if_pos rfl, FitMenu.advanceMenu, FitMenu.fit, if_pos hj]
     rw [threeExtend, if_neg last]
     by_cases start : m = 0
     · subst m
