@@ -4,7 +4,7 @@ namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolfCandidate.S2795.Wire ShrincsGolfCandidate.S2795.Scheme
 set_option maxHeartbeats 400000
 
-/-- UNTESTED. `Pk.merge` has header word 0 = 0x80003200 = packHdr0 0 2 3 0 8 0 0: the field idx2
+/-- `Pk.merge` has header word 0 = 0x80003200 = packHdr0 0 2 3 0 8 0 0: the field idx2
 sits alone in bits 28 to 32, so any header with idx2 < 8 differs from it, whatever the other
 fields (tag, kind, layer, idx1, step, hiMask) are. -/
 theorem packHdr0_ne_merge_header (tag kind layer idx1 idx2 step hi : Nat) (h : idx2 < 8) :
@@ -17,7 +17,7 @@ theorem packHdr0_ne_merge_header (tag kind layer idx1 idx2 step hi : Nat) (h : i
   rw [BitVec.toNat_ofNat] at q
   omega
 
-/-- UNTESTED. A circuit query whose idx2 is below 8 is never the `Pk.merge` query of any pair. -/
+/-- A circuit query whose idx2 is below 8 is never the `Pk.merge` query of any pair. -/
 theorem wireCircuit_ne_merge (blocks : Nat) (hb : 1 ≤ blocks) (kind layer word1 idx1 idx2 step : Nat)
     (nodes : List Node) (p : Startup.Node × Startup.Node) (h : idx2 < 8) :
     wireCircuit blocks hb kind layer word1 idx1 idx2 step nodes ≠ Pk.merge p := by
