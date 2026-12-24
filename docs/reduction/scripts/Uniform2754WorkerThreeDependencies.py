@@ -1,4 +1,4 @@
-"""Exact secondary limits and ten-load pool arithmetic for Dependencies.
+"""Exact secondary limits and seven- and ten-load pool arithmetic for Dependencies.
 
 Run with Python 3.11+. The four input prices are assumptions.
 """
@@ -71,6 +71,19 @@ def main():
     print("Maximum low from flexible", max_low)
     print("Ten-load pool", pool)
     print("Seven-load pool", seven_pool)
+    # Posted price excludes the truncation fee. Charge it once in the low bound.
+    posted = F("958.914184783") + F("103.713903664")
+    retained = posted + F("0.123")
+    updated_low = retained + three + other
+    updated_high = F("569.156")
+    joint = updated_low + updated_high
+    assert F(596802798, 2**20) < updated_high <= 2731
+    assert posted == F("1062.628088447") and retained == F("1062.751088447")
+    assert other == F("2037.878258")
+    assert 4980 - updated_low == F("9.140004553")
+    assert F("5765.18678") - joint == F("225.170784553")
+    assert joint <= F("5765.18678") <= seven_pool < pool
+    print("Conditional low and joint", decimal(updated_low, 9), decimal(joint, 9))
     for warm in (F("951.624"), F("958.920")):
         low = warm + terminal + three + other + F("0.123")
         total = low + deep

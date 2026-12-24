@@ -13,6 +13,17 @@ first inequality of Trace (12) with b₀ = 0. It also permits the tier
 estimate in Trace (13). A chunk can include unusable tables even
 when it is assigned to the strong tier.
 
+**Scope.** This is an input to the direct paper argument for
+[submission security](Uniform2754WorkerThreeDependencies.md#from-one-horizon-to-submission-security).
+It does not supply [HasCoupling](https://github.com/bramcohen/shrincsplus-ring-golf/blob/ce68a3ff1c531d5a5128d00f267c5d8070f39fc7/src/Uniform2754FinalCandidateSecure.lean#L53-L73).
+The exterior i can include the installed packet P. The packet
+is trial randomness, outside the original `RunKey`. In particular
+the dispatch below can depend on P. To use the cited interface
+one would have to exhibit its auxiliary law, basis, dispatch and
+`Execution` and prove `GlobalHolds` for its `globalPay`.
+The direct proof works with the expectation in (12) in place
+of those witnesses and `Evidence`.
+
 The second inequality of (12) still needs a replay or a bound on
 the uncovered wins. In particular, equality of tiers on usable
 tables does not imply equality of leaf failure sets. Section 5
@@ -171,6 +182,47 @@ choosing the game.
 
 ## 4. A common draw with the required marginal
 
+**Dispatch exists.** For the law alone one may take
+[Dispatch.fixed](../../src/Uniform2754TransportBottomDriverOuterMeterRecord.lean)
+35–38 at any Q. Here is an explicit inhabitant of
+[Network](../../src/Uniform2754TransportBottomDriverOuterMeterNetwork.lean)
+34–42. Use the given program sizes. For
+[Common](../../src/Uniform2754TransportBottomDriverOuterServiceSpec.lean)
+33–40 take the given programs and opponent, zero coins
+and a zero public key. Send every message to `none`.
+[Fallback replies](../../src/Uniform2754TransportBottomDriverOuterServicePanel.lean)
+33–35 return zero for reads and `none` for signing.
+
+At every place take the service specification in that same
+[definition](../../src/Uniform2754TransportBottomDriverOuterServiceSpec.lean)
+41–49 with width [w16](../../src/Uniform2754CallsTrace.lean) 8–10,
+key and fuel zero, and all lists empty. Use the constant
+[request](../../src/Uniform2754CallsGate.lean) 16–21 with t = 0 and
+s = range (NS 0). The [constants](../../src/Alt131.lean) 30–32
+give CT 0 > 0 and NS 0 ≤ NX 0. Membership in range proves
+the range condition and its cardinality is NS 0.
+The [service](../../src/Uniform2754TransportBottomDriverService.lean)
+18–21 has constant fields false, `none`, zero in order.
+Take the [feed](../../src/Uniform2754TransportBottomDriverOuterMeterFlow.lean)
+35–37 to return `none` and zero, and every
+[channel](../../src/Uniform2754TransportBottomDriverTrace.lean)
+20–24 to have constant fields false, `none`, zero, zero.
+The two Dispatch obligations hold by reflexivity for a
+constant network. This exhibits existence for the draw only.
+An application needs a network with the service observations
+and payments of §5.
+
+**Rows.** To use the schedule bounds in [Trace §3](Uniform2754WorkerThreeTrace.md)
+assume `fit : Fits room`, `ok : 0 ≤ room + Draw2754.gain` and
+1 ≤ n ≤ 2^127. Fix the strong permitted length and row from
+[strongSchedule](../../src/Uniform2754FinalSchedule.lean) 31–34,
+and the weak row at length 2^40 from
+[weakSchedule](../../src/Uniform2754FinalSchedule.lean) 55–59
+with retry exponent zero. These are additional price premises.
+The conditional distribution argument does not use a price.
+
+**Chunks.**
+
 Fix an arbitrary [Dispatch](../../src/Uniform2754TransportBottomDriverOuterMeterDispatch.lean) xᵢ at Q from i. Use
 its entire mask K = `xᵢ.status Rᵢ T`. For j = (i,K) put
 
@@ -184,6 +236,15 @@ vⱼ by `Dispatch.uniform`. By `exact_mask` (lines 42–53) and
 [seen_same](../../src/Uniform2754TransportBottomDriverOuterMeterStamp.lean) 36–41, Sⱼ is exactly the accepted set
 of Trace (5) for every game, start table and digest table.
 Both the true and false entries of K are imposed.
+
+In particular, K may depend on local cells outside D. Such
+cells carry the independent padding of §2. No installed answer
+comes from those padding words, yet conditioning on K may
+restrict them and correlate them with other cells. Formula (6)
+uses the whole padded table. In §5 and in replay check all
+permitted completions or average with this conditional law.
+Discarding padding after fixing K would require a separate
+independence or invariance argument.
 
 Drop all chunks with Uⱼ empty to a cemetery outcome of score
 zero. In every remaining chunk choose a fixed representative
@@ -216,11 +277,19 @@ not satisfy the row allocation in Trace (4).
 **Game and draws.** For each retained j fix a quiet
 [Input](../../src/Uniform2754FinalEvent.lean) 60–64. Any [Carry](../../src/Uniform2754DrawExactDraw.lean)
 11 can be used at this step, for example the zero function.
-Take `oth = pure false` with expectation zero as in
-[reference](../../src/Uniform2754FinalClean.lean) 17–21. In a strong chunk use
-[postedMasked](../../src/Uniform2754FinalPostedGame.lean) 42–44 with fⱼ and its
-[Spec.game](../../src/Uniform2754FinalStrong.lean) 19–23. In a weak chunk use
-[the wide game](../../src/Uniform2754FinalOmit.lean) 48 with `Wide.data` for fⱼ.
+For this carry set `oth = pure false`. In the field `other`
+the expectation reduces to the indicator of false = true,
+which is zero, at most the nonnegative right side. This gives
+the entire Input, as in [reference](../../src/Uniform2754FinalClean.lean)
+17–21. In a strong chunk the tier test gives h : strong fⱼ.
+Apply [postedMasked](../../src/Uniform2754FinalPostedGame.lean)
+42–44 to this Input, fⱼ and h. It builds the mask from the
+four sets and the four bounds in h, using the zero top cap
+to get cardinality zero. This supplies the whole strong
+[Spec](../../src/Uniform2754FinalStrong.lean) 19–23. In a weak
+chunk use the usability proof for fⱼ in `Wide.data` and the
+same Input in [the wide game](../../src/Uniform2754FinalOmit.lean)
+48. Both game records inherit `oth = pure false`.
 Write Gⱼ for that game and decⱼ for the corresponding
 [decoder](../../src/Uniform2754TransportBottomDriverOuterDecoder.lean) 22–37 with this input and fⱼ.
 Define, using the very words from §§1–2,
