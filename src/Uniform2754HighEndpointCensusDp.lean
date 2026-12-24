@@ -10,7 +10,7 @@ open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.La
 open scoped Classical
 noncomputable section
 
-/-- UNTESTED. `CensusMass` against the published per-profile masses `dpMass`, at every projected
+/-- `CensusMass` against the published per-profile masses `dpMass`, at every projected
 cell and for every choice of `coarse`: the census is at most `dpMass` by `census_le_dpMass`
 (dates 26 to 35 of `Cell` are in the range `12 <= j < 44` that lemma needs). Only the census
 inequality; `ProfileFits` and the evaluation of `dpMass` are not touched. -/
@@ -22,7 +22,7 @@ theorem censusMass_of_dpMass (proj : Fin 3 → ℕ → ℕ → Fin 9 → Prop) (
 
 #print axioms censusMass_of_dpMass
 
-/-- UNTESTED. Monotonicity of the weighted total: if `census p <= mass p` on `grid n`, the census
+/-- Monotonicity of the weighted total: if `census p <= mass p` on `grid n`, the census
 row is at most half the `mass` total (a `sum_le_sum` against the non-negative quotes). -/
 theorem censusRow_le_total (k : Fin 3) {n j : ℕ} (hn : 0 < n) (hj : j < 44) (mass : Profile → ℚ)
     (hc : ∀ p ∈ _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.grid n, _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.census k hn hj p ≤ mass p) (d : ℕ) :
@@ -36,7 +36,7 @@ theorem censusRow_le_total (k : Fin 3) {n j : ℕ} (hn : 0 < n) (hj : j < 44) (m
 
 #print axioms censusRow_le_total
 
-/-- UNTESTED. `CensusRow` from a per-profile table: `CensusMass` and `ProfileFits` for the same
+/-- `CensusRow` from a per-profile table: `CensusMass` and `ProfileFits` for the same
 `mass` give the weighted census inequality, so a per-profile table and a row certificate both
 feed `projectedSound_of_census`. -/
 theorem censusRow_of_profiles (proj : Fin 3 → ℕ → ℕ → Fin 9 → Prop)
