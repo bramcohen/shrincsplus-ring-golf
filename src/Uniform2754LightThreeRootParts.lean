@@ -26,7 +26,11 @@ theorem rootRow_of_split (u : ℕ) (hits : ℕ → ℕ) (bm : Menu) (i : Fin 3) 
     rootRow u hits bm i a = true := by
   unfold rootRow
   rw [rootSparse_eq_Q]
-  exact rowOk_mono _ _ _ _ a (rootSparseQ_le_split _ _ _ c terms) rfl ok
+  refine rowOk_mono (rootSparseQ u 3 (rootMenu bm hits), u^3 * advanceUnit u 0 3 (H 3))
+    (_root_.Uniform2754.LightCost.sumTo c 4, u^3 * advanceUnit u 0 3 (H 3))
+    (billWeight 2 i.val) (stagePair 0) a
+    (rootSparseQ_le_split u 3 (rootMenu bm hits) c terms) rfl ?_
+  exact ok
 
 theorem threeCharge_zero_of_split (base : Fin 3 → ℕ → Menu) (D : ThreeChainData base) (i : Fin 3)
     (c : ℕ → ℕ) (a : ℕ)
