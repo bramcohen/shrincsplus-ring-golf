@@ -12,9 +12,8 @@ noncomputable section
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 16000
 set_option exponentiation.threshold 10000
-open Census Batch ShrincsGolfCandidate.CodeW
-open _root_.Short2755.Primary.Grid.Join.Measure
-open ShrincsGolf (Message)
+open Batch ShrincsGolfCandidate.CodeW
+open ShrincsGolf (Message Query)
 
 namespace JointServices
 namespace KeptNet
