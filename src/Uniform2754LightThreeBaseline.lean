@@ -29,9 +29,13 @@ def threeBaselineTotal :=
 
 def threeBaselineCap := (threeBaselineTotal + 10^6 - 1) / 10^6
 
-theorem threeBaseline_paid : BankLoad.LocalBudget 2 threeBaselineCap :=
-  three_localBudget_of_data threeFlat (fun _ _ _ _ => rfl) threeBaseline threeBaselineCap
-    (ceil_mul_ge threeBaselineTotal (10^6) (by decide))
+theorem threeBaseline_ceil : threeBaselineTotal ≤ threeBaselineCap * 10^6 :=
+  le_of_le_of_eq (ceil_mul_ge threeBaselineTotal (10^6) (by norm_num))
+    (by rw [threeBaselineCap])
+
+theorem threeBaseline_paid : BankLoad.LocalBudget 2 threeBaselineCap := by
+  refine three_localBudget_of_data threeFlat (fun _ _ _ _ => rfl) threeBaseline threeBaselineCap ?_
+  exact threeBaseline_ceil
 
 #print axioms threeBaseline_paid
 end FittedLoad
