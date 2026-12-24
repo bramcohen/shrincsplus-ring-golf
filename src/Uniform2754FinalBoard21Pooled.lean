@@ -41,9 +41,12 @@ namespace JointServices
 open _root_.Uniform2754.Compiler.Tape.Outer.Joint.Services (Dispatch Family)
 namespace KeptNet
 variable {K E : Type} [Fintype E] (ξ : K → Law E) (fail : K → Failures)
+    (p : K → E → Physical.Basis) (Q : ℕ) (x : K → E → Dispatch Q)
+    (a : ∀ k e r H, Fresh.Kept.Execution (p k) (fail k) (x k) e r H)
 open _root_.Alias29.Shortage.Keys Experiment ShrincsGolf
 open Reentry.Ledger2754.ClosedHigh Contacts
 variable (keys : ProbComp K) (actual : ℝ≥0∞)
+    {Ω : Type} (trial : K → ProbComp Ω) (win : K → Ω → Prop)
 open Reentry.Uniform2754.HighSource Reentry.Uniform2754.HighSource.Return
 open Reentry.Uniform2754.HighSource.Return.OrbitReviewed
 open Reentry.Ordinary2754
