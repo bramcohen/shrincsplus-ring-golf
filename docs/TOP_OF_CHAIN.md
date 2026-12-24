@@ -255,6 +255,17 @@ than per key. The per-key form enters only at `mean_gap_le` (`Uniform2754FinalKe
 bridge (checklist 2.4.2). A theorem `fundedGlobal21` is written on the public branch
 `bramcohen/amine`; it is not yet on `main` and not yet built.
 
+In that global line, as written on the branch (unbuilt, so this is a description of source text, not
+of a checked theorem): the per-key `receipts` hypothesis, and with it every `Evidence`, `Slots` and
+`Receipts` object, is replaced by one inequality `global` between two means over the key law
+`original (runDomain z opponent)`: the mean win probability of the refreshed trial is at most the
+mean of `globalPay …` plus `(Q−2)·perAction`. `dist`, `basis`, `dispatch` and `exec` stay free and
+enter only through `globalPay`. Three restatements follow the existing ladder (Guide, Resampled,
+Messages). Everything this page says about `fundedMessages21` is unchanged; what sections 3 and 4
+say `receipts` carries, `global` carries in that line. Range of `Q`: the family needs `3 ≤ Q` and
+`Q − 2 ≤ 2^127`; above that range the bound is trivial, and `Q ∈ {1, 2}` needs the keygen call floor
+(as in `Alias29ColumnSecurity.lean`).
+
 ## 9. Not determined by reading
 
 - Whether `exec` is satisfiable for any `z` with a `keep` that means a real win. If it never is, the
