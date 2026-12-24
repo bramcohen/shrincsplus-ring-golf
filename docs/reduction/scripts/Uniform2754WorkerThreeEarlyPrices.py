@@ -228,8 +228,9 @@ def complete(height, r):
     return ceilq(COST * v)
 
 
-def dated(u, q, e, j, triple):
-    c = F.coverage(q)
+def dated(u, q, e, j, triple, *, wave_window=False):
+    c = F.coverage(q, wave_window=wave_window)
+    assert min(c) > 0
     D = allowances(triple)
     P = []
     A = []

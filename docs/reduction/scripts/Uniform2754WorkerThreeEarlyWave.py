@@ -160,13 +160,18 @@ def known(q):
 
 
 @cache
-def coverage(q):
-    K = known(q)
+def coverage(q, *, wave_window=False):
+    if wave_window:
+        # Sensitivity check only. First Lemma 1 still calls known(q).
+        z = cap(q)
+        K = {s: reach(z, s) for s in range(10, 47)}
+    else:
+        K = known(q)
 
-    def open_bound(s):
-        v = min(256, K[s] - 1)
-        for l in range(1, min(3, 46 - s) + 1):
-            v = min(v, (K[s + l] + q * (2**l - 1)) // 2**l)
-        return v
+    def window(s, w):
+        v = min(w, K[s])
+        if s == 46 or w > 1024:
+            return v
+        return min(v, (q + window(s + 1, 2 * w)) // 2)
 
-    return tuple(256 - open_bound(t + 10) - 2 * (t == 35) for t in range(36))
+    return tuple(256 - window(t + 10, 256) - 2 * (t == 35) for t in range(36))

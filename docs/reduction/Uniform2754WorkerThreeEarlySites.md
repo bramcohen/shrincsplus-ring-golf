@@ -139,36 +139,133 @@ For each `p : Tapes (Fin q)` put `K_46=q` and for `1≤s≤45` set
     K_s = min(reach(z,s), U_s, D′_(s+1)),
 
 omitting the last term at 45. Then `(known p s).card ≤ K_s`.
-Use `finalSize` in `Alias29ContactsCapacity` at 46. For the other
-dates use `globalCap` at `46−s`, the first conjunct of
-`Cyclic.covered` at `46−s` and, through date 44, its second
-conjunct at `45−s`. In each application of the latter theorem
-the index is between 1 and 45 inclusive.
+Use [`finalSize`](../../src/Alias29ContactsCapacity.lean) 45–49 at
+46. On earlier dates use [`globalCap`](../../src/Alias29WaveStats.lean)
+18–19 at `46−s` and the first conjunct of
+[`Cyclic.covered`](../../src/Uniform2754HighSourceOrbitFirstScreen.lean)
+228–229 at the same index. For s≤44 the second conjunct at
+`45−s` gives the bound D′_(s+1) since 46−(45−s)−1=s.
+Both indices used for `covered` are between 1 and 45 inclusive.
 
-Assume C, D and O all fail at `t≤35` on `regular`. By Claim 1
-the root at `t+2` is joined and unvisited. At depth eight, put
-`s=t+10`. By `FrameOf.frontier` every unblocked leaf is known
-and unvisited, so their count `N` is at most `K_s−1` since `q>0`
-and a visited site is known. Extending by `l` steps retains at
-least `2^l N − q(2^l−1)` known descendants. Indeed the full
-interval through depth `8+l≤11` has distinct residues and at
-most `q` children can be lost to `Sent` in each step, by the
-one actual turn per helper. Hence define
+### Lemma 1. A window with a supplied cap
 
-    Nmax_t = min(256, K_s−1,
-              min_(1≤l≤min(3,46−s)) ⌊(K_(s+l)+q(2^l−1))/2^l⌋),
+This paper lemma is the step needed to use K. The existing
+[`Wave.span`](../../src/Alias29WaveSpan.lean) 9–12 and 30–46
+and [`vacancies`](../../src/Alias29WaveVacancies.lean) 10–14 use
+the single word z. We give the short argument for a general
+sequence of caps G on the sizes of `known p s`.
+
+For 1≤s≤46 and a width w≥1, define
+
+    W_G(s,w) = min(w,G_s)                                if s=46 or w>1024,
+             = min(w,G_s,⌊(q+W_G(s+1,2w))/2⌋)          otherwise.
+
+**Statement.** In `Alias29.Contacts.Wave`, take
+`q : ℕ`, `p : Tapes (Fin q)`, `f : FrameOf` and `G : ℕ → ℕ`.
+Assume the single cap premise
+
+    ∀ i : ℕ, 1 ≤ i → i ≤ 46 → (known p i).card ≤ G i.
+
+For `s h w : ℕ`, `a : ℤ`, `1 ≤ s`, `s ≤ 46` and `1 ≤ w` we have
+
+    L(s,h,a,w) := (localKnown p f s h a (w : ℤ)).card ≤ W_G(s,w).
+
+In the application take `G i = K_i` on 1…46, with any values
+elsewhere. The inputs `z u′ d′ : ℕ`, `v : valid q z` and
+`book : Cyclic.Book q z u′ d′` give the premise by the calculation
+above, using `globalCap p (Fintype.card_fin q).le v`,
+`Cyclic.covered p v book` and `finalSize p`.
+
+**Proof.** Induct on 46−s, allowing h, a and w to vary.
+We have L≤w by `atMost` in the same source as `span`, lines
+14–29, and L≤G_s by the filter in
+[`localKnown`](../../src/Alias29WaveLocal.lean) 10. This proves
+both stopping cases. Otherwise w≤1024 and s<46. Apply
+`localStep p f s h a (w : ℤ)` there, lines 36–55, with these
+two proofs. Since `Fintype.card (Fin q) = q`, this gives
+
+    2 L(s,h,a,w) ≤ L(s+1,h+1,2a,2w) + q.
+
+It counts the two distinct children per site in the interval.
+Each child is known at s+1 or is a `Sent` output at s. There is
+at most one such output per label. This uses exactly the
+[`Joined` disjunction](../../src/Alias29ContactsRepair.lean)
+41–46. Applying the induction hypothesis at s+1 with h+1, 2a and
+2w proves the claim by integer division. No recurrence for G
+itself is needed. ∎
+
+### Depth-eight coverage
+
+Assume C_t, D and O all fail at `t≤35` on `regular`. Use K as
+the cap sequence. By Claim 1 the root at T=t+2 is joined and
+unvisited. Take the forward frame f at this root and depth
+budget 46−T. At depth eight put `s=t+10`, so 10≤s≤45.
+Each unblocked index in [0,256) has an
+[`openSite`](../../src/Alias29ContactsFrontier.lean) by `frontier`
+there, lines 33–35. Choose its site y. The remaining height is
+46−s, so y is [known](../../src/Alias29WaveDemand.lean) on date s.
+It is in the interval defining L(s,8,0,256). Two different
+indices cannot give the same site, since their distance is
+between 1 and 255 and they would be congruent modulo 2049.
+This is the injection used in `vacancies` lines 15–34.
+
+Consequently the number N of unblocked indices satisfies
+
+    N ≤ Nmax_t = W_K(s,256)
+      = min(256, min_(0≤l≤min(3,46−s)) ⌊(K_(s+l)+q(2^l−1))/2^l⌋),
     c_t = 256 − Nmax_t − 2·1[t=35].
 
-An empty inner minimum imposes no restriction. `coverage`
-evaluates this formula. All `c_t` used are positive. For guard separation,
+The flat expression follows by expanding the recurrence. After
+l halvings the added q terms have total numerator q(2^l−1).
+The intermediate width bounds can only give at least 256 after
+halving. The widths before a step are 256, 512 and 1024, stopping
+earlier if the date reaches 46.
+
+**A shorter verification for these loads.** In fact the last term
+of the inner minimum suffices here. Put r=min(3,46−s) and let L_i
+be L(s+i,8+i,0,256·2^i). Iterating `localStep` gives
+
+    2^r N ≤ 2^r L_0 ≤ L_r + q(2^r−1) ≤ U_(s+r) + q(2^r−1).
+
+For the last inequality use only the first conjunct of
+`Cyclic.covered` at 46−(s+r) if s+r<46. At s+r=46 use
+`finalSize` and U_46=q. No comparison at an intermediate date
+is needed for this proof. The
+[finite check](scripts/Uniform2754WorkerThreeEarlyCheck.py)
+finds K_s=U_s at all 45·46 dates across the loads. It also checks
+that rounding down the last display and clipping to 256 gives
+exactly W_K(s,256) in all 1,620 cases. These are equalities
+for the supplied inputs.
+
+For example at q=29, t=0 we have s=10, r=3 and U_13=202.
+Thus N≤⌊(202+203)/8⌋=50 and c_0=206. With just the z word
+the field at 13 is 307, giving N≤⌊(307+203)/8⌋=63 and c_0=193.
+
+There is also a separate bound N≤K_s−1. Since q>0, `p.pos 0 s`
+is visited and thus known by [`visitedJoined`](../../src/Alias29ContactsRepair.lean)
+57–67. Every y in the injection is unvisited by the definition
+of `openSite` at lines 11–12. Adjoining this visited site gives
+N+1 distinct known sites. This argument concerns the starting
+date alone. It is unnecessary here. The
+[alternate check](scripts/Uniform2754WorkerThreeEarlyCheck.py)
+verifies W_K(s,256)≤K_s−1 for all 45·36=1,620 instances.
+Thus omitting the decrement used in the original Early calculation
+preserves every c_t.
+
+The [coverage calculation](scripts/Uniform2754WorkerThreeEarlyWave.py)
+uses W_K and gives positive c_t throughout. For guard separation,
 omit the two age-seven endpoints at 35. Each costs at most one
 leaf. Write `w(i,x)=2^(7−i)` for an endpoint of level `0≤i≤7`
 and `2^(8−i)` otherwise, and use only the retained markers X.
-By `FrameOf.covers` their lengths sum to at least `c_t`.
+By [`FrameOf.covers`](../../src/Alias29ContactsUncovered.lean)
+47–48, clipping to [0,256) gives exactly those lengths. Their
+sum is at least c_t even with overlaps.
 
-Thus all later calculations can use `c_t` as a lower bound on
-the total length of occupied retained intervals. This applies to
-the marker sets in both estimates at all loads.
+For the comparison in [Early](Uniform2754WorkerThreeEarly.md),
+replace K **only in W** by `G_s=reach(z,s)`. The defining recursion
+is then precisely `Wave.window q z (46−s) w`. The
+[First](Uniform2754WorkerThreeEarlyFirst.md) Lemma 1 image bound
+continues to use K at the final date. It does not use this window.
 
 ### Complete roots, t = 36,…,43
 

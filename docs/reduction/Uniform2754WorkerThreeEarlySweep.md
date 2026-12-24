@@ -33,7 +33,8 @@ For a load choose the integer degree
 
     d=4 for 46–51,     d=3 for 52–60,     d=2 for 61–73.
 
-At a slot without a resolving center use the nonnegative polynomial
+For c_t>0 at a slot without a resolving center use the
+nonnegative polynomial
 
     Q_t = D_t + O_(t+1) + Σ_(w=128) X + Z^d / c_t^d,
     Z = Σ_(w<128) w X.
@@ -43,8 +44,10 @@ one. Otherwise `Z≥c_t`, and the last term suffices for all three
 choices of `d`. Products are reduced by `X²=X`. We may instead
 replace the entire polynomial by 1, dropping the slot and all
 its contacts. The choice below depends only on width, load,
-peak bracket and date. The last eight slots still use the
-complete-cover alternatives of Sites §2.
+peak bracket and date. When the optional `--wave-window` comparison
+gives c_t=0, take this constant choice immediately. It has
+H_t=1 and a zero outgoing vector in §4. The last eight slots
+still use the complete-cover alternatives of Sites §2.
 
 ## 3. Schedules for the three widths
 

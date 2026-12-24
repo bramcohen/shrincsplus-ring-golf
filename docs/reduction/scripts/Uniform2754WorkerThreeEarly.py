@@ -45,7 +45,7 @@ def weights():
     return ws
 
 
-def low(u, q, trace):
+def low(u, q, trace, *, wave_window=False):
     assert 29 <= q <= 45
     first = next(s for s, x in enumerate(prices.basic(u, q)) if x)
     assert first >= 2
@@ -56,7 +56,9 @@ def low(u, q, trace):
         for e in blocks.EXITS:
             part = 0
             for j in range(first - 2 if triple else 0, 26):
-                r, ar, g, h, _, _ = prices.dated(u, q, e, j, triple)
+                r, ar, g, h, _, _ = prices.dated(
+                    u, q, e, j, triple, wave_window=wave_window
+                )
                 costs = sieve.upper(q, r, max(0, first - j - 1), triple)
                 if any(costs):
                     part += blocks.bracket(u, q, j, e, old, ar, g, h, costs)
@@ -84,17 +86,20 @@ def replay(args):
     if not rows:
         raise ValueError("No matching rows")
     if any(q >= 46 for q, u in rows):
-        rates.check_transfers()
+        rates.check_transfers(wave_window=args.wave_window)
     digest = sha256()
     subtotal = [0, 0]
     for q, u in rows:
-        p = low(u, q, args.trace) if q <= 45 else sweep.bound(u, q, args.trace)
+        price = low if q <= 45 else sweep.bound
+        p = price(u, q, args.trace, wave_window=args.wave_window)
         ticks = ceil(w[u, q] * p)
         assert 0 < p <= 1 and ticks > 0
         subtotal[int(q >= 46)] += ticks
         digest.update(f"{u} {q} {p} {ticks}\n".encode())
         print("row", u, q, ticks, flush=True)
     label = "B" if len(rows) == len(w) else "subset"
+    if args.wave_window:
+        label += "-window"
     print(
         label,
         "rows",
@@ -116,6 +121,11 @@ if __name__ == "__main__":
     parser.add_argument("--low", type=int, default=29)
     parser.add_argument("--high", type=int, default=73)
     parser.add_argument("--width", type=int, choices=(16, 32, 64))
+    parser.add_argument(
+        "--wave-window",
+        action="store_true",
+        help="use Wave.window alone for the depth-eight coverage test",
+    )
     parser.add_argument(
         "--trace", action="store_true", help="emit brackets in units of 10^-36"
     )
