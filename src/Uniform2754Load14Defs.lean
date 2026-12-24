@@ -2,7 +2,7 @@ import Uniform2754Load14A
 noncomputable section
 namespace Alias29.Integer.Recover.Load14
 set_option maxRecDepth 75000
-set_option maxHeartbeats 140000000
+set_option maxHeartbeats 150000000
 set_option exponentiation.threshold 1400000
 set_option linter.unusedVariables false
 def z1 := fetch data 1
