@@ -64,8 +64,9 @@ theorem candidateIdealSecureFit_ge (z : Service) (okRun : ∀ k, LocalMatches z 
   by_cases hi : Q-2 ≤ 2^127
   · obtain ⟨E0, fin0, dist0, basis0, dispatch0, exec0, global0⟩ := coupling opponent Q low hi
     letI := fin0
-    exact fundedMessagesGlobalFit21 (Q := Q) (z := z) (opponent := opponent)
-      dist0 basis0 dispatch0 exec0 fit low hi global0 okRun
+    refine (fundedMessagesGlobalFit21 (Q := Q) (z := z) (opponent := opponent)
+      dist0 basis0 dispatch0 exec0 fit low hi global0 okRun).trans (le_of_eq ?_)
+    first | (push_cast; rfl) | push_cast | simp
   refine probEvent_le_one.trans ?_
   rw [←ENNReal.ofReal_one]
   apply ENNReal.ofReal_le_ofReal
