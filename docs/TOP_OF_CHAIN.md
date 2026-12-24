@@ -295,7 +295,7 @@ The price inequalities of checklist 2.1 land in a second price system, `Inputs` 
   direct price at most 12,816.44148, by `decide +kernel`) and `ReplayVerified14` / `22` / `23`
   (`Policy.route23`), on the three standard axioms. The pool on this route is
   138/151 · (19,453.84271 − 12,816.44148) = 6,065.969; the batched lo + hi = 5,990.416813 fits with 75.5525;
-  the cap lo ≤ 4,980 is met with 2.565187. Seventeen consumer modules carrying this to the `Messages` level and
+  the cap lo ≤ 4,980 is met with 2.565187. That cap is a loose literal: the inequality in `Ledger2754.flexible` that consumes it is the mean limit of 40,000 and admits lo ≤ 21163192239/3775000 = 5,606.1436 (three independent readings, 24 Dec); `screenedFitsWide` and `replayFitsWide` with lo ≤ 5,000 are written on `bramcohen/amine` and compile in preview. This matters because the booked `warm` 951.624 is a forecast of 16 Dec with no proof; the only proof of the same quantity closes at 958.920 (branch `bramcohen/w7-warm-midpoint`), under `Current`, which fails on the installed sources until the warm rate repair (checklist C5) is integrated; it is warm only, and the terminal sum is separately open (checklist C4). That figure puts lo at 4,984.730813 and leaves 68.2565 in the ten-load pool. Seventeen consumer modules carrying this to the `Messages` level and
   to the two candidate-security joins (`fundedMessages21Ten`, `candidateSecurityMachineTen` and the rest) compile
   in the same preview build, standard axioms only. This is the route chosen for the top; it needs one excluded
   module (`Uniform2754FullPrice`, 9,808 bytes) and not the store route. Measured per stage module (Darwin,
@@ -1068,11 +1068,11 @@ match (dates j ≥ 32 and loads ≥ 3 on both sides; ticks are 2^-20 μG, equate
 **Retained.** Chain ends: `Radius.allocation` (`Uniform2754ChainRadiusProofTenBudget.lean:32`), `dutyPrice
 chargedDeck ≤ 117.578906`; `withFinal` (`Uniform2754ChainWarmProofTraceLimited.lean:185`), `∑ retainedAt ≤
 charge … + dutyPrice E + 0.123`; or `Radius.retain` (TenBudget:41), only `0 < unit`, `∑ retainedAt ≤
-directPrice … + ∑ rowCharge + 0.123` (not live: no certificate at `directWord`, checklist 2.1.2). None has callers and none gives a number for warm. Open: `now : Current`
+directPrice … + ∑ rowCharge + 0.123` (not live: no certificate at `directWord`, checklist 2.1.2). None has callers and none gives a number for warm. On `naturalDeck gridUnit` (the route of docs/reduction/Uniform2754WorkerThreeWarm.md): `naturalChecked` for `Due`, `joinedBound` for `dutyPrice E ≤ ∑ joined`, and loads 3 to 5 closed by `paidJoinedThree`, `paidJoinedFourOnce` and `paidJoinedFive`. Open: `now : Current`
 (`Uniform2754ChainRimWarmIdle.lean:24`) on the `withFinal` route, with no producer and, by reading, false for the
-unpatched sources; the warm figure (no evaluation on `main`; the only proof, on a branch, closes at 958.920, 7.296
+unpatched sources (the rate repair, docs/reduction/Uniform2754WorkerThreeWarm.md, branch `bramcohen/w7-warm-current-fix`, makes it reflexive, pending the integrated build, running 24 Dec); the warm figure (no evaluation on `main`; the only proof, on a branch, closes at 958.920, 7.296
 above the 951.624 booked); the terminal sum over loads 3 to 28 of `rowCharge i` ≤ 117.578906 (`cost` holds by
-reflexivity at `q := rowCharge`); and the posted-side bridge (finding a). Load ranges (loads 3 to 28) and units
+reflexivity at `q := rowCharge`), or, on `naturalDeck gridUnit`, ∑ `joined` over loads 6 to 28 ≤ 116.196386432 μG; and the posted-side bridge (finding a). Load ranges (loads 3 to 28) and units
 (μG, the same 0.123) match.
 
 **Three.** Chain end `byGrid` (`Uniform2754ChainThreeGrid.lean:184`), `totalCost tripleRows ≤` 1,870.230649.
@@ -1108,7 +1108,7 @@ gapRows ≤ 50813/100`. Open: `book : hasPrices`, stated over a generated module
 `EarlyQuote` per k < 3, i < 98; its constructor `payEarly`, `Uniform2754HighSourcePay.lean:50`, has no callers),
 `joint`, `late` (a `LateBound` per endpoint) and `corr`. The booked figure needs the accounts route
 (`deep_of_accounts`, `src/Uniform2754OrderedDeepAccounts.lean:60` on `bramcohen/w5-owner-followups`, eleven
-named premises), whose open items are in checklist 2.1.6.
+named premises), whose open items are in checklist 2.1.6. The reduction notes docs/reduction/Uniform2754WorkerThreeDeep.md and docs/reduction/Uniform2754WorkerThreeGuard.md give a route to the booked 1,012.982 by a scalar test; the late complete cells H are priced in Guard (inequalities (1) and (2), read 24 Dec); the early price B is open (checklist C3); the generated inputs are checklist C6a to C6c.
 
 **Finding a: retained is a direction mismatch.** The top input `four` bounds the *posted* table:
 `tableCost (posted (netComputed choose) 26) ≤ fourPrice/10^6` (FinalMessages21:79). `four26`
@@ -1130,8 +1130,8 @@ the top (`Uniform2754FinalBoard21Actual`, `…FinalRun21Actual`, `…FinalGuide2
 + 951.624 + 117.578906 + 0.123 + 9.199 = 4,977.434813 and d1 = 1,012.982, so the sum is 5,990.416813, over the
 pool by 225.230033 μG (exact fractions of the literals, checked for this section). `cap2` (lo ≤ 4,980, :82)
 passes with 2.565187 to spare at the booked warm 951.624 (at 958.920 lo is 4,984.730813 and `cap2` fails
-by 4.730813; replay route only: under `allPagesFit` there is no cap on lo and 5,997.712813 is inside
-6,237.8397285 by 240.1269155) and `cap1` (d1 ≤ 2,731) passes. So `fundedMessages21` as stated on `main` can be
+by 4.730813; the cap belongs to the replay route; under `allPagesFit`, the store route, there is no cap on lo and 5,997.712813 is inside
+6,237.8397285 by 240.1269155; the ten-load replay route on `bramcohen/amine` (section 4) admits the batched figures with 75.5525) and `cap1` (d1 ≤ 2,731) passes. So `fundedMessages21` as stated on `main` can be
 instantiated only at the older targets, whatever happens to the six items; the batched figures need the
 pooled-both form of the top (pool 6,237.8397285, `pooledBoth`, `Uniform2754ChainDetailedLedger.lean:52`), and
 that form of the top is on branches only (section 4, "The totals" and "The rebased variant is small");
