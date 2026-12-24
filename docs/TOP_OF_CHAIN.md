@@ -137,6 +137,24 @@ The price inequalities of checklist 2.1 land in a second price system, `Inputs` 
   (`physicalLow`, `Uniform2754ChainPhysicalInvoiceSplit.lean:40`), `fundedRun21` with `lo = four+three+other+0.123`
   (:76-81), and both yield the pair `Fits room` (`Uniform2754Ledger.lean:21`), `0 ≤ room + gain`
   that `underAverage` consumes (`Uniform2754FinalAveraged.lean:44`).
+- **Line by line** (batched targets; exact fractions of the literals in `Uniform2754ChainPhysicalInvoiceBudget.lean:44-45`
+  and Batched:9-21). `four` + 0.123 is the retained line: `four26` (`Uniform2754OrdinaryHistoryProbePickFundedLedger.lean:57`)
+  gives `tableCost actualFour ≤ (four + 0.123)/10^6`, and `retained_exact` (`Uniform2754FinalLoads21.lean:13`) equates
+  that cost with `Σ retainedAt / 10^6`, the left side of `Inputs.retained` (Fit.lean:17), so `four` = warm + terminal
+  = 951.624 + 117.578906 = 1,069.202906. `three` is the triple line, 1,870.230649: `physicalThree` and `tripleRows` use
+  the same `shape j 3` rows (`Uniform2754OutsideTripleResidual.lean:10-14`, `Uniform2754ChainPhysicalInvoiceSplit.lean:10`;
+  no equality lemma on `main`, inferred from the definitions). `other` is complete + gap + late + 9.199 = 2,037.878258:
+  `residualSplit` (`Uniform2754OutsideTripleResidualSplit.lean:93`) splits `totalResidual` into minor + long + gap +
+  edge, and `edgeSplit` / `edgeBound` (`Uniform2754OutsideTripleEdgePrice.lean:81`, :107) give edge = edge row 0 +
+  `Edge.late` ≤ 9.199 μG + `Edge.late`; minor + long against `otherRows` and gap against `gapRows` are the same row
+  families (Split.lean:11-13), equality not stated (inferred). Sum: 1,069.202906 + 1,870.230649 + 2,037.878258 + 0.123
+  = 4,977.434813 = `batchedTargets.total` (Budget:32-33). Lean ties only `three` + `other` as a whole: both sides bound
+  `tableCost otherLayers` through `outsideSigned` (`Uniform2754FinalBalance21.lean:22`), via `actualSplit` in
+  `combinedLedger` (`Uniform2754FinalBoard21.lean:19`) and via `invoice` (`Uniform2754ChainPhysicalInvoice.lean:49`).
+- **Same step.** `physicalLow` (Split.lean:40) concludes `smallBill deepRate ≤ p.total/10^6`, exactly the `ordinary`
+  step `fundedRun21` builds from `four`, `three`, `other` (FinalRun21:75-79). So on the single-hypothesis form the price
+  side of the top is `batchedFit` applied to a term of `Inputs batchedTargets` and the deep bound; no such term is
+  constructed on `main`.
 - **Two routes to `Fits`.** `replayFits Policy.route21` (`Uniform2754ReplayLedger.lean:9`; FinalRun21:82):
   lo ≤ 4,980, hi ≤ 2,731, pool lo + hi ≤ 5,765.18678 (:66). `checkedFits`
   (`Uniform2754SmallPanelChecked.lean:14`) via `pooledBoth` (`Uniform2754ChainDetailedLedger.lean:52`),
@@ -164,6 +182,29 @@ The price inequalities of checklist 2.1 land in a second price system, `Inputs` 
   excluded modules beyond the top's, among them `Uniform2754ChainCompactStore1`–`10` (:267-276). So this route
   does not build from a fresh clone today; nor does the top, whose own closure already reaches about
   300 modules listed in `tables/EXCLUDED.csv` (an import scan, not a build).
+
+**Price items, highest theorem on `main`** (read 24 December, nothing built). The first four rows are the top's
+inputs, the rest the fields of `Inputs` plus deep. "Reaches the top": a call chain on `main` into `fundedMessages21`.
+Basis: *read* in source, *from checklist* (not re-read), *inferred*, *not read*.
+
+| Item | Highest theorem (file:line) | Concludes | Booked | Open hypotheses | Reaches top | Basis |
+|---|---|---|---|---|---|---|
+| `high` | many in form, e.g. `repriced` (`Uniform2754HighSourceJointLedger.lean:74`) | 1,361 to 1,968.1 μG | 1,012.982 | per-supplier families (early, joint, late, corr) | no | read; other suppliers' hypotheses not read |
+| `four` | none in the posted form (`collectBill`, `Uniform2754OrdinaryHistoryProbePickBandsFinal.lean:30`, has no figure); downstream `ChainRim.retained` (`Uniform2754ChainRimLedger.lean:54`) | `Σ retainedAt ≤ retainedPrice Y E` | 1,069.202906 | `Direct choose Y`, `Due choose E`; no figure for `retainedPrice` | no | read |
+| `three` | `creditDuplicates` (`Uniform2754FinalBoard21.lean:12`), no callers | `actualThree ≤ (ordered − credit)/10^6` | 1,870.230649 | a `totalOrdered` price; `credit ≤ rebate` | no | read |
+| `other` | `commonResidual` (`Uniform2754OutsideTripleInteriorApply.lean:54`) | `totalResidual ≤` projected + edge | 2,037.878258 | `CommonQuote` for every interior cell | no | read |
+| three (field) | `byGrid` (`Uniform2754ChainThreeGrid.lean:184`) | `totalCost tripleRows ≤` 1,870.230649 | 1,870.230649 | per-row `cap` and overrun `bound` for chosen `Menus`, `Caps` | no | read |
+| complete | `complete` (`Uniform2754CompleteInvoice.lean:77`) | ≤ 376.549258 | 376.549258 | `∀ i, ∃ ticks, Paid i ticks` | no | read |
+| gap | `checkedInvoice` (`Uniform2754IncompleteD1CellCheck.lean:52`) | ≤ 508.13 | 508.13 (482 in `Prices.targets`) | `book : hasPrices`, per-cell `CellCheck` | no | read |
+| late | `weightedLate` (`Uniform2754ChainLateProofDpWeightedClose.lean:12`) | `Edge.late * 10^6 ≤` 1,144 | 1,144 | pooled direct and incomplete tick bounds (checklist 2.1.1) | no | read |
+| warm | `Tight.invoice` (`Uniform2754ChainWarmProofInvoice.lean:60`), joint with terminal | `Σ retainedAt ≤` 920.097 + `dutyPrice E` + 0.123 | 951.624 | `now : Current`, per-load `ok`, `Due guide E` | no | read; the 958.920 proof on a branch from checklist |
+| terminal | none separate; enters as `dutyPrice E` (`Uniform2754ChainRimForecast.lean:37`) | — | 117.578906 | `Due guide E` | no | inferred |
+| deep | same expression as `high` | as `high` | 1,012.982 (`batchedDeep`; 1,011.982 in `liveFit`) | as `high` | no | read; hypotheses not read |
+
+The hypothesis-free bounds on these quantities are finiteness guards, not prices: `actualResidualCeiling`
+(`Uniform2754OutsideTripleActual.lean:10`, `totalResidual * 10^6` ≤ about 8·10^29), `residualNumber`
+(`Uniform2754OutsideTripleTwoTotal.lean:56`, ≤ 3.8·10^31), `Window.Late.checked` (`Uniform2754OutsideTripleLateTotal.lean:61`,
+`Edge.late * 10^6` ≤ about 7.5·10^29), and the `totalOrdered` bounds `checked` (`Uniform2754OutsideTripleFutureTotal.lean:72`, WindowTotal:110; about 2·10^29).
 
 ## 5. The single link
 
