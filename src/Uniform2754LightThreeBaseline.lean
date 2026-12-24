@@ -32,8 +32,9 @@ def threeBaselineCap := (threeBaselineTotal + 10^6 - 1) / 10^6
 theorem ceil_cap (n : ℕ) : n ≤ (n + 10^6 - 1) / 10^6 * 10^6 :=
   ceil_mul_ge n (10^6) (by norm_num)
 
-theorem threeBaseline_ceil : threeBaselineTotal ≤ threeBaselineCap * 10^6 :=
-  ceil_cap threeBaselineTotal
+theorem threeBaseline_ceil : threeBaselineTotal ≤ threeBaselineCap * 10^6 := by
+  unfold threeBaselineCap
+  exact ceil_cap _
 
 theorem threeBaseline_paid : BankLoad.LocalBudget 2 threeBaselineCap := by
   refine three_localBudget_of_data threeFlat (fun _ _ _ _ => rfl) threeBaseline threeBaselineCap ?_
