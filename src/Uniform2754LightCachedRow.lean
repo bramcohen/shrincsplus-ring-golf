@@ -24,7 +24,7 @@ theorem bill_eq_of_cached_prefix (F : FittedLoad) (t : Fin 28) (tags : Tags)
     by_cases root : b = 0
     · subst b
       simp only [Nat.sub_zero] at menu
-      simp only [ticketRatio, if_neg top, if_pos rfl, menu] <;> rfl
+      simp only [ticketRatio, if_neg top, if_pos rfl, ↓reduceIte, menu] <;> rfl
     · simp only [ticketRatio, if_neg top, if_neg root, menu] <;> rfl
   simp only [TicketInputs.bill, autoBill, eq]
 
