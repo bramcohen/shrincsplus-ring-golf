@@ -70,10 +70,9 @@ theorem natural_terminal_of_probes (cuts : Thresholds)
       ((((probeLoad cuts mirror base t d).load t).inputs t).bill t b i).2 ≤ rows t b i := by
     intro t lo b hb j hj
     obtain ⟨d, row⟩ := later t lo b hb ⟨j, hj⟩
-    have hrow := FittedLoad.ProbeRow.bound row
-    refine ⟨d, ?_⟩
-    rw [probeLoad_eq cuts mirror base t d]
-    exact hrow
+    have hrow : ((((probeLoad cuts mirror base t d).load t).inputs t).bill t b j).2 ≤ rows t b j :=
+      FittedLoad.ProbeRow.bound (i := ⟨j, hj⟩) row
+    exact ⟨d, hrow⟩
   exact natural_terminal_of_rows cuts flight 0 base rows cap
     (mixed_checked_of_probes cuts 0 base rows mirror eq three key) totals
 
