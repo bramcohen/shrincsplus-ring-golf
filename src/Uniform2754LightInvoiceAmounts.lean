@@ -18,6 +18,14 @@ def AmountBound (A : TicketInputs) (t : Fin 28) (b : ℕ) (i : Fin 3)
       (A.ordinary i (b-1)) (A.wild i (b-1)) ≤
     FitMenu.pairedAmount (Event.width i) b (t.val+1) T W (A.ordinary i (b-1)) (A.wild i (b-1))
 
+theorem sum_map_le_rows {α : Type} (l : List α) (f g : α → ℕ) (h : ∀ a ∈ l, f a ≤ g a) :
+    (l.map f).sum ≤ (l.map g).sum := by
+  induction l with
+  | nil => exact le_rfl
+  | cons a l ih =>
+    simp only [List.map_cons, List.sum_cons]
+    exact Nat.add_le_add (h a (List.mem_cons_self ..)) (ih fun b hb => h b (List.mem_cons_of_mem _ hb))
+
 theorem total_le_amounts (F : FittedLoad) (t : Fin 28) (tags : Tags)
     (slots extra hits : Fin 3 → ℕ → ℕ) (T W : Arrivals)
     (ok : ∀ i, F.LimitedInvoice t tags slots extra hits T i)
@@ -43,12 +51,8 @@ theorem total_le_amounts (F : FittedLoad) (t : Fin 28) (tags : Tags)
     · simp only [if_neg h, le_refl]
   refine (F.total_le_tiledShared t tags slots extra hits (fillTail t T)
     (fun i => (ok i).complete)).trans ?_
-  generalize List.range 24 = xs
-  induction xs with
-  | nil => exact le_rfl
-  | cons j xs ih =>
-    simp only [List.map_cons, List.sum_cons]
-    exact Nat.add_le_add (row (j/3) ⟨j%3, Nat.mod_lt _ (by decide)⟩) ih
+  exact sum_map_le_rows (List.range 24) _ _ fun j _ =>
+    row (j/3) ⟨j%3, Nat.mod_lt _ (by decide)⟩
 
 #print axioms total_le_amounts
 end FittedLoad
