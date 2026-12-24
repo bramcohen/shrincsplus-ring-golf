@@ -32,7 +32,7 @@ def rootRow (u : ℕ) (hits : ℕ → ℕ) (bm : Menu) (i : Fin 3) (a : ℕ) : B
 theorem threeCharge_zero_row (base : Fin 3 → ℕ → Menu) (D : ThreeChainData base) (i : Fin 3)
     (a : ℕ) (ok : rootRow (Event.width i) (D.hits i) ((three base).base i 6) i a = true) :
     rowOk (threeCharge base D 0 i) (billWeight 2 i.val) (stagePair 0) a = true := by
-  simp only [threeCharge, if_pos rfl]
+  simp only [threeCharge, if_pos rfl, ↓reduceIte]
   rw [ticketRoot_eq_sparse]
   exact ok
 
