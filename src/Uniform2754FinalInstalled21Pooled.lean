@@ -64,8 +64,8 @@ theorem fundedInstalled21Pooled {D : Finset Query} (lower : K → ProbComp (Seed
     (high : largeBill (during deepRate) ≤ d1/10^6)
     (signed : (∑ i : Fin 26, retainedAt i) + (∑ j ∈ outsideFour, outsideDelta j) +
       223761/100 ≤ d2)
-    (cap1 : d1 ≤ 2731) (cap2 : d2 ≤ 4980)
-    (pool : d1 + d2 ≤ 576518678/10^5)
+    (cap1 : d1 ≤ 273258277/10^5)
+    (pool : d2 + d1 ≤ 62378397285/10^7)
     (low : 3 ≤ Q) (hi : Q-2 ≤ 2^127)
     (receipts : ∀ k ∈ support keys, usable (fail k) →
       Fresh.Kept.Evidence (ξ k) (p k) (fail k) (x k) (a k) (observedWin trial win k))
