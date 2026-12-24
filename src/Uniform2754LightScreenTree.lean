@@ -188,7 +188,9 @@ end
 theorem htCtx_ask_unframed (l tree : Nat) (nds : List Node) :
     ∀ k i n a b, frame ((htCtx l tree nds).ask k i n a b) = none := by
   intro k i n a b
-  exact wireCircuit_unframed _ _ _ _ _ _ _ _ _
+  show frame (wireHN l tree i (k - 1) n a b) = none
+  unfold wireHN
+  exact wireCircuit_unframed 1 (by decide) KIND_H_HT l tree i (k - 1) n [a, b]
 
 /-- UNTESTED. The terminal search of the physical signer is unframed. -/
 theorem searchTop_unframed (h : Hash) (xs : List Value) :
