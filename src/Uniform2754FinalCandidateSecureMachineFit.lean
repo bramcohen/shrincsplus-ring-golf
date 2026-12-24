@@ -105,7 +105,7 @@ theorem candidateSecurityMachineFit (z : Service) (okRun : ∀ k, LocalMatches z
       (machinePrograms (⟨_root_.Alias29.U2754.Images.Kept.size, layout, image⟩ : Submission))
       3 mfloor adversary Q (by omega)
     rw [machine_experiment] at h0
-    exact (le_of_eq h0).trans (zero_le _)
+    exact (le_of_eq h0).trans zero_le
 #print axioms candidateSecurityMachineFit
 end KeptNet
 end JointServices
