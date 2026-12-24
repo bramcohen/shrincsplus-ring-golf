@@ -295,7 +295,7 @@ The price inequalities of checklist 2.1 land in a second price system, `Inputs` 
   direct price at most 12,816.44148, by `decide +kernel`) and `ReplayVerified14` / `22` / `23`
   (`Policy.route23`), on the three standard axioms. The pool on this route is
   138/151 · (19,453.84271 − 12,816.44148) = 6,065.969; the batched lo + hi = 5,990.416813 fits with 75.5525;
-  the cap lo ≤ 4,980 is met with 2.565187. Seventeen consumer modules carrying this to the `Messages` level and
+  the cap lo ≤ 4,980 is met with 2.565187. That cap is a loose literal: the inequality in `Ledger2754.flexible` that consumes it is the mean limit of 40,000 and admits lo ≤ 21163192239/3775000 = 5,606.1436 (three independent readings, 24 Dec); `screenedFitsWide` and `replayFitsWide` with lo ≤ 5,000 are written on `bramcohen/amine` and compile in preview. This matters because the booked `warm` 951.624 is a forecast of 16 Dec with no proof; the certified figure for the same quantity is 958.920 (branch `bramcohen/w7-warm-midpoint`, under `Current` and `Due guide E`), which puts lo at 4,984.730813 and leaves 68.2565 in the ten-load pool. Seventeen consumer modules carrying this to the `Messages` level and
   to the two candidate-security joins (`fundedMessages21Ten`, `candidateSecurityMachineTen` and the rest) compile
   in the same preview build, standard axioms only. This is the route chosen for the top; it needs one excluded
   module (`Uniform2754FullPrice`, 9,808 bytes) and not the store route. Measured per stage module (Darwin,

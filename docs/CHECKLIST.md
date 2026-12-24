@@ -34,6 +34,7 @@ details of the 2,752 candidate are kept in the private repository for now.
 | `docs/CHECKLIST.md` | this file: overview, status, and the tree of items left to do |
 | [docs/SKELETON.md](SKELETON.md) | the design and the running record of findings, by part of the certificate, at the 2,753 fallback |
 | [docs/SECURITY_LEAF.md](SECURITY_LEAF.md) | the reduction stated as one theorem, with its premise groups |
+| [docs/reduction/README.md](reduction/README.md) | paper notes for the reduction (the `security` field above the six prices): the dependency map from the top to the open obligations, the sampled-trace argument, the threshold, and the grouped prefix fold, each with its status (paper, unrefereed; which finite calculations are reproduced) and companion scripts (items 2.4.2 and 2.2.6) |
 | [docs/TOP_OF_CHAIN.md](TOP_OF_CHAIN.md) | what the top theorem on `main` (`fundedMessages21`) states, what is proved under it, where the proved facts stop, and what its hypotheses leave open (item 2.4.2) |
 | [docs/CARRIED_ARGUMENTS.md](CARRIED_ARGUMENTS.md) | index of written arguments from earlier rounds; it owns the thirteen reference notes kept in `docs/` (nine `Uniform2754Chain*` notes, `Uniform2754FinalAdaptive.md`, `Uniform2754SmallPinPeak.md`, `Uniform2754HighLoadCarrierVacuity.md` and `Uniform2754HighSourceOrderedChain.md`) |
 | [docs/CHAIN_PLAN.md](CHAIN_PLAN.md) | the μG price sheet for the few-time signature: forecast sheet for the 2,753 fallback line; historical where it differs from section 2.1; not a status document |
