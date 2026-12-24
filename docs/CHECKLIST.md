@@ -414,7 +414,7 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
     - [ ] the seven open lemmas O1 to O7 (the `locate` port; causality for the concrete grant; failed-prefix entry agreement; override as a function of the replay class; `Safe L`; per-tick fee and mark conditions; the two changed instances)
   - [~] guarded visit (W2 handoff, hard item 3): on paper, unread (W2, `Uniform2753R3Guarded.md` (private repository, branch bramcohen/w2-reduction) `092887ce6`): failed-stage and count replay under an extended lock; fresh and reused visits under the strict budget with the 65,520.71 ceiling; rare draw under the screen from a summed strict rate below 2^-18. Under the screened census, bills and placement hypotheses
     - [x] citation check of the note (Dan, 23 Dec, `seam/R3GUARDED_CITATION_CHECK.md` (private repository, branch danieljperry/uniform2754-d1end); statements read, mathematics not judged): 28 cited names match; of 107 names only 4 are on public `main`
-    - [ ] redo at the strict constants: `Retains` (stated only below 2^26), `estimate`, `searchBound`, `ownerTransfer`, `ownerWeighted`, `safety`, `average`, `damage_mean`, `comparison` exist only at the old constants
+    - [ ] redo at the strict constants: `Retains` (stated only below 2^26), `searchBound`, `ownerTransfer`, `ownerWeighted`, `damage_mean`, and four statements that exist only at the old constants and only in the private repository: `NewRequest.estimate` (`ChainServiceNewRequest:26`, old `Bridge.rate`), `NewRequest.average` (`ChainServiceNewRequest:17`), `SaltMachineNewRows.safety` (`ChainServiceSaltMachineNewRows:112`, old `Sr` and invoice), `NewFails.comparison` (`ChainServiceNewFails:28`, old rates). These plain names also occur in many unrelated files on main; the qualified names are the ones meant.
     - [ ] ten claims the note uses as facts with nothing behind them, each needing a written argument (W2): the predicate is deterministic and oracle-free; `rankOf` injective on restricted words; good implies raw with difference raw times rho; independence of offer answers along the ordered distinct list; intervening unit debits constant; R^154 ≤ T_3; R^395211 ≤ Z_0 and R^3744996 = 2^16; short count ≤ long count pointwise and the projection by equal fibres; distinct indices stay distinct mod 2^92; the packet is one independent frame coordinate at fixed legal n
     - [ ] port the predicate `guardedTask` (absent); resolve ambiguous names (`replay_eq`, `at0..at2`, `transferred`, `Ordered.scan.shortage`)
     - [~] on paper since 23 Dec (worked by the math worker; details in the private repository)
@@ -471,8 +471,15 @@ Not risks, by the truth estimate: the security level itself (estimated true exce
 
 ### 2.4 Top
 
-- [x] 2.4.1 Top theorem `underAverage` on `main` (averaged form, every permitted row)
-- [ ] 2.4.2 `security` for the 2,753 candidate: assemble 2.1, 2.2, 2.3
+- [x] 2.4.1 Top theorem on `main`: `Uniform2754FinalAveraged.underAverage` (averaged form, every permitted row). Evidence: `src/Uniform2754FinalAveraged.lean:44`. It is stated at 2754-era literals (`perAction`, `biasFactor`, 2^132, 2^127, 2^40, 2^41, both schedules, the seven-row `Laws` table, ledger caps 22400/40000/3200), not with the scan parameters as arguments.
+- [ ] 2.4.2 `security` for the candidate: assemble 2.1, 2.2, 2.3 through 2.4.1. Hypotheses of `underAverage`, by status (read off main, 23 December, not built):
+  - [~] `Fits room` and `0 ≤ room + gain`: discharged on main at 2754 constants by `pooledMemo` (`src/Uniform2754ChainBinsBlend.lean:102`), which needs `Screened lo hi` with `lo ≤ 4980`, `hi ≤ 2731`; route `fundedAverage` (`src/Uniform2754FinalAll.lean:26`). Needs the caps restated at the target point.
+  - [~] `Laws keys fail`: passed on main from `Alias29.Shortage.Keys.laws` (`src/Alias29ColumnKeyLaws.lean:40`), a literal seven-row table. Needs the table as a parameter or a restatement.
+  - [ ] `Comparison` (three fields `main`, `rare`, `other`; `rare` uses 2^40): supplied nowhere in the `Uniform2754Final*` chain.
+  - [ ] `loss` (`expectedValue keys gap ≤ (Q−2)·perAction`): supplied nowhere in that chain.
+  - [ ] `top` (`actual ≤ 2^−132 + biasFactor·E[amount]`): supplied nowhere in that chain.
+  - [ ] `3 ≤ Q`, `Q − 2 ≤ 2^127`, `n k i ≤ 2^41`: plain hypotheses, supplied nowhere in that chain.
+  - [ ] Make the statement parametric: the proof body (`mixed_horizon`, `src/Uniform2754FinalOuter.lean:49`) uses the thresholds only through `strong`/`usable` and `Laws`, so it ports once those and the literals above are arguments.
 
 ## 3. The other certificate fields (statements about the three program images)
 
