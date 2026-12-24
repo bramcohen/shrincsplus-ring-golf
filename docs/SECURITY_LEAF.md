@@ -2,6 +2,8 @@
 
 # 2753 security leaf · assembled service and proof obligations
 
+*The target is now 2,752 bytes (since 23 December); this note describes the 2,753 line, now the fallback.*
+
 **Port decision.** One conditional proof route fits the stated budget. The full theorem is open. Use a global comparison on the installed distribution, the actual masks and one sampled tape. The old unrestricted service, projected deletion of wins, per-seed receipts and pointwise Screen interface are not premises supplied by this construction.
 
 This replaces the earlier SecurityLeaf specification. Short note names such as R1Law denote Uniform2753R1Law.md in this directory. CS means Uniform2754ChainService in private Lean filenames. “Reviewed” below describes a source or arithmetic check, never a completed Lean proof of the changed service.

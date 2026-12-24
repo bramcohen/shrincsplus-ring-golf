@@ -63,7 +63,7 @@ term but has **zero Lean consumers**, so that headroom is arithmetic, not wired 
 
 ## Whole submission status · 16 December
 
-**Mathematical forecast — 581.362853 μG remaining.** The [12 charges](#current-mathematical-forecast) add up to 5,656.476875 μG out of 6,237.8397285. Larger remaining amounts are better. The [paper argument](archive/Uniform2754ChainAssembly.md) joins the screened program, load calculation and public budget. A forecast uses calculated prices. Only Lean results for the exact inputs can certify them.
+**Mathematical forecast — 581.362853 μG remaining (16 December, at the 2,753 point; not updated for the 2,752 target).** The [12 charges](#current-mathematical-forecast) add up to 5,656.476875 μG out of 6,237.8397285. Larger remaining amounts are better. The [paper argument](archive/Uniform2754ChainAssembly.md) joins the screened program, load calculation and public budget. A forecast uses calculated prices. Only Lean results for the exact inputs can certify them.
 
 **Lean progress** — Current workbook shows 2 of 12 complete prices and the latest checked warm load prices. Each verified price replaces its estimate once. Module timings and peak memory cover 4888 new modules. [factoredFit](../src/Uniform2754ChainPhysicalInvoiceFactored.lean) consumes five lower-load inequalities and one higher-load inequality.
 

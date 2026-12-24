@@ -1881,7 +1881,7 @@ the earlier changed-block variant; the frozen-FTS pilot's own scripts
 
 ## Two things the skeleton does not yet say
 
-1. **It is about the wrong candidate.** The target is 2,753 bytes. The only `Submission` in
+1. **It is about the wrong candidate.** The target is now 2,752 bytes (since 23 December); this document describes the 2,753 line, now the fallback. The only `Submission` in
    Lean is `Alias29.Images.candidate` with `signature := 2755`. The 2,753 design
    (`archive/Uniform2753Frozen.md`) keeps the few-time signature and changes the four upper trees.
    No images, parameters or admission proof exist for it in Lean.
