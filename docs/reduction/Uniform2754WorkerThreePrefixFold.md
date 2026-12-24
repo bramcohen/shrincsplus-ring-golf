@@ -11,7 +11,7 @@ common bill and the payment of that bill are separate issues.
 ## 1. Statement
 
 Fix a width index κ in {0,1,2}, u = 16·2^κ, 29 ≤ n ≤ 77 and
-26 ≤ j ≤ 39. In [HighEndpointCensusRow](../../src/Uniform2754HighEndpointCensusRow.lean)
+26 ≤ j ≤ 43. In [HighEndpointCensusRow](../../src/Uniform2754HighEndpointCensusRow.lean)
 87–88, k is this κ and e is n−1. Below, k denotes a center count.
 In `Full.Alive.Prefix` let row = ⟨u,n,j⟩. Write
 
@@ -20,6 +20,9 @@ In `Full.Alive.Prefix` let row = ⟨u,n,j⟩. Write
 The [C++ evaluator](scripts/Uniform2754WorkerThreePrefixFold.cpp)
 emits j+1 integers D₀,…,Dⱼ followed by 8(n+1) integers Y.
 The position of (a,h,z) in Y is 8a+2h+z, starting at 0.
+In the optional mode of [Guard §2](Uniform2754WorkerThreeGuard.md),
+keep the final center count c. This gives 8(n+1)² entries with
+index 8(a+(n+1)c)+2h+z. Summing over c recovers Y exactly.
 The [Python driver](scripts/Uniform2754WorkerThreePrefixFold.py)
 computes a nonnegative integer E from the D's. For any cut in [0,256],
 
@@ -339,9 +342,10 @@ The signed inclusion-exclusion has at most sixteen terms each
 at most 2025^13. Even with Q₀ and the final rounding addition
 this fits in the checked signed 256-bit type.
 
-All point calculations have dates at most 40, u·2^t ≤ 2^46 and
-an unsigned 128-bit product with Q₀. The driver checks all 738
-point inputs including both Boolean values, with rates ≤ 1/512.
+All point calculations have dates at most 44, u·2^t ≤ 2^50 and
+an unsigned 128-bit product with Q₀. The driver checks 738 point inputs
+through date 40. The joint calculation extends this to all 810
+inputs through date 44 including both Boolean values, with rates ≤ 1/512.
 Thus each total is below 2^46, the two-slot product below 2^92,
 and gₜ ≤ 97491/65536 < 3/2. Pascal entries are ≤ 2^77.
 The initial numerator before the power-of-two adjustment is
@@ -351,10 +355,10 @@ entry at t is below 2^(257+t), then (3a) and the ceiling bound give
 
     next sum < (3/2) · 2^(257+t) + 2^63 < 2^(258+t).
 
-Here C(n) ≤ C(77) < 2^63. This proves the bound through t = 40
+Here C(n) ≤ C(77) < 2^63. This proves the bound through t = 44
 for the full layer and hence also for the reduced one.
 
-For an incoming t ≤ 39, multiply an entry below 2^296 by
+For an incoming t ≤ 43, multiply an entry below 2^300 by
 a binomial below 2^78, a mode factor below 2^4, at most
 2^47 for a single activation and at most 2^48 for the price.
 A pair instead has multiplier below 2^92 and binomial one
@@ -367,7 +371,7 @@ strict limit 2^(257+t). The standalone transition probe applies
 the same limit to its input. Python checks each Dₜ and requires
 each output profile below 2^(258+j), the bound after the last
 step. Each profile receives a given successor at most once.
-At j = 39 this output limit is 2^297. The 2^296 bound above
+At j = 43 this output limit is 2^301. The 2^300 bound above
 concerns entries before that step. The driver uses unbounded
 integers and rational ceilings in (4). These statements assume
 ordinary correct compilation, the checked input header and
@@ -384,7 +388,7 @@ python3 -IB scripts/Uniform2754WorkerThreePrefixFold.py --row 16 29 26 110
 
 The first command checks source hashes, the four histograms,
 point bounds and the C++ step against a second implementation
-written as a direct Python enumeration. It compares 126 initial
+written as a direct Python enumeration. For 26 ≤ j ≤ 39 it compares 126 initial
 layers, 1,476 intermediate cases and 126 last steps, with 49,291
 positive outputs in total. The cases include stress states
 satisfying the packing invariants. They need not all be reachable.

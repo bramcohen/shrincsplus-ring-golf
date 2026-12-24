@@ -138,8 +138,8 @@ def growth(u, n, t):
     return 1 + direct + pair
 
 
-def bounds():
-    for j in range(26, 40):
+def bounds(last=39):
+    for j in range(26, last + 1):
         block = j - j % 4
         start = block - (12 if j % 4 < 2 else 8)
         for t in range(j + 1):
@@ -149,12 +149,12 @@ def bounds():
                 assert flag == 1 and t < start and t + 8 < j
             if t >= start and flag == 1:
                 assert block - 12 <= t < block - 8 and j % 4 < 2
-    cases = itertools.product(WIDTH, range(41), (2049, 1024, 1023), (False, True))
+    cases = itertools.product(WIDTH, range(last + 2), (2049, 1024, 1023), (False, True))
     rates = [point(*case) for case in cases]
     assert 0 <= min(rates) <= max(rates) <= Q // 512
     coarse = 1 + Fraction(5 * 77, 2 * 512) + Fraction(5 * 77 * 76, 512**2)
     assert coarse < Fraction(3, 2)
-    assert all(1 <= growth(u, 77, t) <= coarse for u in WIDTH for t in range(40))
+    assert all(1 <= growth(u, 77, t) <= coarse for u in WIDTH for t in range(last + 1))
     assert rounding_bound(77) < 2**63
     print(
         "Point checks",
@@ -175,7 +175,7 @@ def packed(s):
     return f + 16 * r + 2**12 * p + 2**13 * g + 2**16 * k + 2**24 * code
 
 
-def step(u, n, j, t, s, mass):
+def step(u, n, j, t, s, mass, centers=False):
     k, r, p, f, g, active, retired = s
     block = j - j % 4
     reset = block - (12 if j % 4 < 2 else 8)
@@ -275,7 +275,8 @@ def step(u, n, j, t, s, mass):
                             ) and z <= min(
                                 int(j == block and flags & 1 != 0), recent - h
                             ):
-                                out[8 * recent + 2 * h + z] += charge
+                                offset = recent + (center * (n + 1) if centers else 0)
+                                out[8 * offset + 2 * h + z] += charge
                     else:
                         out[packed((center, recent, pending, flags, g, x, y))] += charge
     return +out
@@ -301,11 +302,13 @@ def compile_program(program):
     )
 
 
-def cases():
+def cases(centers=False):
     # Exercise the final word at every stop. Mix valid
     # states with stress cases that satisfy the packing invariants.
     for i, (u, n, j) in enumerate(
-        itertools.product(WIDTH, (29, 53, 77), range(26, 40))
+        itertools.product(
+            WIDTH, (29, 53, 77), range(36, 44) if centers else range(26, 40)
+        )
     ):
         b = j - j % 4
         start = b - (12 if j % 4 < 2 else 8)
@@ -358,7 +361,7 @@ def initial(u, n):
     }
 
 
-def compare(program):
+def compare(program, centers=False):
     deck = header()
     print(
         "Compressed target counts",
@@ -367,9 +370,10 @@ def compare(program):
         flush=True,
     )
     stats = Counter()
-    states = list(cases())
+    states = list(cases(centers))
+    op = "t" if centers else "T"
     asks = "".join(
-        f"T {u} {n} {j} {t}" + (f" {packed(s)} {mass}" if t >= 0 else "") + "\n"
+        f"{op} {u} {n} {j} {t}" + (f" {packed(s)} {mass}" if t >= 0 else "") + "\n"
         for u, n, j, t, s, mass in states
     )
     raw = subprocess.check_output([program], input=deck + asks, text=True)
@@ -377,12 +381,12 @@ def compare(program):
         u, n, j, t, s, _ = case
         values = list(map(int, result.split()))
         if t == j:
-            assert len(values) == 8 * (n + 1)
+            assert len(values) == 8 * (n + 1) * (n + 1 if centers else 1)
             got = {i: a for i, a in enumerate(values) if a}
         else:
             assert len(values) == 1 + 2 * values[0]
             got = {i: a for i, a in zip(values[1::2], values[2::2], strict=True) if a}
-        want = initial(u, n) if t < 0 else step(*case)
+        want = initial(u, n) if t < 0 else step(*case, centers=centers)
         assert want == got, case
         kind = "initial" if t < 0 else "final" if t == j else "edges"
         stats[kind] += 1
@@ -429,7 +433,7 @@ def loss(u, n, drops):
 
 
 def validate_row(u, n, j, cut):
-    assert u in WIDTH and 29 <= n <= 77 and 26 <= j <= 39 and 0 <= cut <= 256
+    assert u in WIDTH and 29 <= n <= 77 and 26 <= j <= 43 and 0 <= cut <= 256
 
 
 def inflate(spec, raw):
@@ -449,16 +453,17 @@ def inflate(spec, raw):
     return row, error
 
 
-def generate(program, requests):
+def generate(program, requests, centers=False):
     """Yield the raw integer transcript for each row in order."""
     with subprocess.Popen(
         [program], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True
     ) as proc:
         try:
             proc.stdin.write(header())
+            op = "r " if centers else "R "
             for spec in requests:
                 validate_row(*spec)
-                proc.stdin.write("R " + " ".join(map(str, spec)) + "\n")
+                proc.stdin.write(op + " ".join(map(str, spec)) + "\n")
                 proc.stdin.flush()
                 line = proc.stdout.readline()
                 if not line:
