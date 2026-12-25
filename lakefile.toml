@@ -4805,6 +4805,7 @@ globs = [
   "Uniform2754ChainRadiusProofJointShiftLightUse9to9",
   "Uniform2754ChainRadiusProofJointShiftLightVector",
   "Uniform2754ChainRadiusProofJointShiftLightWalk",
+  "Uniform2754ChainRadiusProofJointShiftLightWalkBase",
   "Uniform2754ChainRadiusProofJointShiftLightWidth",
   "Uniform2754ChainRadiusProofJointShiftLightWindow",
   "Uniform2754ChainRadiusProofJointShiftLinkWild",
