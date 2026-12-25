@@ -2980,6 +2980,7 @@ globs = [
   "Uniform2752LoopExample",
   "Uniform2752LoopTail",
   "Uniform2752LoopTape",
+  "Uniform2752PaidBridge",
   "Uniform2752RankCount",
   "Uniform2752RawPrice",
   "Uniform2752RetryAdapter",
