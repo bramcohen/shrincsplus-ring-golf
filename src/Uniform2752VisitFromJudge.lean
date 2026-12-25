@@ -135,7 +135,7 @@ theorem average_le_of_layers
     simp [pr, none]
 
 /-- `retry_le` with `LayerEvents` in place of `Visit`: `pr retry <= ceiling j`. -/
-theorem retry_le_of_layers {j : ℕ} [Nonempty Ω]
+theorem retry_le_of_layers {j : ℕ}
     (accepted : pr (fun a => ∃ s, S a = some s) ≤ ((1320465/10^11 : ℚ) : ℝ))
     (reuse : pr (fun a => ∃ s, S a = some s ∧ used s) ≤
       ((j * (683/10^16) : ℚ) : ℝ))
