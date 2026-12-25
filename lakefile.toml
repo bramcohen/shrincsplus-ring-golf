@@ -2086,6 +2086,7 @@ globs = [
   "KeygenRunOutput",
   "KeygenRunResult",
   "KeygenStartInvariant",
+  "KeygenTailSimulation",
   "KeygenTreeMoment",
   "KnotOrder",
   "LabelLift",
