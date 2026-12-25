@@ -50,6 +50,25 @@ proof still has to identify the image's rank routine with this decoder.
 allowance, the probability that every independent offer misses the screened
 set and the probability that 14 independent carry-matched draws all miss it.
 
+[Uniform2752SearchScan.lean](../src/Uniform2752SearchScan.lean) uses one tape
+of fresh uniform draws. Every draw spends one offer. A carry mismatch or
+a draw outside the cutoff skips the screen. A matching draw either passes
+or spends one rejection slot. If a draw matches with probability `b > 0`
+and passes with probability `a`, the exhaustion probability satisfies
+
+```text
+F(n+1, k+1) = (1-b) F(n, k+1) + (b-a) F(n, k)
+F(n, 0) = F(0, k) = 1
+F(n, k) ≤ (1-a)^n + ((b-a)/b)^k
+```
+
+[Uniform2752SearchStage.lean](../src/Uniform2752SearchStage.lean) identifies
+the powers with the two miss fractions for the screened set. With the
+listed offer limits and 14 rejection slots, `offer_bound` bounds exhaustion
+plus the shortage allowance by the amount in the final column.
+Accepting all covering words can only reduce exhaustion on each tape,
+so `wide_bound` uses the same upper bound.
+
 | Layer | Offers | Carries, newCT | Multiplier numerator over 10¹⁰ | Stage upper bound |
 |---|---:|---:|---:|---:|
 | HT0 | 722181 | 54398 | 11921100467 | 0.9039 × 2⁻¹⁹ |
