@@ -41,6 +41,10 @@ of [Uniform2754Roots](src/Uniform2754Roots.lean). At `8d8dc10b`:
 - **30 roots are present but depend on excluded tables.**
 - **9 roots are themselves excluded tables.**
 
+A present root with missing local imports but no excluded tables counts under
+`roots_missing_only` in `--json`. A root with both problems counts once under
+`roots_table_blocked`; `--roots` lists both problems.
+
 The [CI smoke check](.github/workflows/ci.yml) selects nine of those 16 roots,
 plus changed modules with complete local imports on pull requests. A passing
 [smoke run](https://github.com/bramcohen/shrincsplus-ring-golf/actions/runs/51666306031)
@@ -62,6 +66,7 @@ source is restored, its table is listed, or its last import is removed. CI also 
 against the base revision with `--base-allowlist` so the set can only shrink.
 
 `python3 tools/build.py --missing-tables` lists every table import, with its importers.
+Selecting an excluded table as a target does not count as an import.
 `--check-imports` reports these imports as excluded-table references, separately from unresolved
 imports. Checking a module whose closure reaches a table stops with the list of tables it needs.
 
@@ -115,7 +120,8 @@ python3 tools/build.py --source-size Uniform2754ChainCount Uniform2754ChainSlot
 The report counts each reachable `.lean` file (including vendored sources) and directory
 below `src/` once. It excludes external packages and non-Lean files. Exit status is 0 within
 the limits (1,000 entries, 8 MiB per file, 32 MiB total), 1 over a limit, or 2 if the
-inventory is incomplete or the options conflict. Missing tables and unknown imports make
+inventory is incomplete, the local imports form a cycle, or the options conflict.
+Cycles are printed in import order instead of reporting a size. Missing tables and unknown imports make
 the counts lower bounds, even when already over a limit. This does not check package
 availability, proof correctness, or the layout of a final submission.
 

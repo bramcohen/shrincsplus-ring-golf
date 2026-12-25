@@ -68,6 +68,26 @@ class SourceSizeTest(unittest.TestCase):
         self.module('Typo', 'import Std\n')
         self.assertIn('3/1000 entries', self.report())
 
+    def test_cycle_reports_import_order_instead_of_a_size_verdict(self):
+        self.module('A', 'import B\n')
+        self.module('B', 'import C\n')
+        self.module('C', 'import A\n')
+        result = subprocess.run([sys.executable, '-B', self.script, '--source-size', 'A'],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(result.stdout, '')
+        self.assertEqual(result.stderr.strip(), 'local import cycle: A -> B -> C -> A')
+
+    def test_selected_exclusion_is_not_its_own_importer(self):
+        self.module('Root', 'import Omitted\n')
+        cmd = [sys.executable, '-B', self.script, '--missing-tables', 'Omitted']
+        report = subprocess.check_output(cmd, text=True)
+        self.assertIn('Omitted imported by 0 module(s)', report)
+        self.assertIn('0 excluded-table references to 1 tables', report)
+        report = subprocess.check_output([*cmd, 'Root'], text=True)
+        self.assertIn('Omitted imported by 1 module(s): Root', report)
+        self.assertIn('1 excluded-table references to 1 tables', report)
+
     def test_missing_target_and_conflicting_modes_do_not_pass(self):
         self.assertIn('Unknown', self.report('Unknown', status=2))
         self.module('A', 'import Lean\n')

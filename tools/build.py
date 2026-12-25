@@ -27,7 +27,7 @@ scripts in generators/, or wait for the Lean definitions that replace them).
 Environment: UNIFORM_LEAN_THREADS (default min(4, cpus)) sets `lean -j`.
 """
 from pathlib import Path
-from graphlib import TopologicalSorter
+from graphlib import CycleError, TopologicalSorter
 import argparse, hashlib, json, os, re, subprocess, sys, time
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -114,6 +114,16 @@ def all_modules():
     return sorted('.'.join(p.relative_to(SRC).with_suffix('').parts) for p in SRC.rglob('*.lean'))
 
 
+def local_order(deps, *, cycle_status=1):
+    """Check for cycles before reporting or building any part of the closure."""
+    try:
+        return list(TopologicalSorter(deps).static_order())
+    except CycleError as exc:
+        # graphlib follows dependency -> importer; show the imports as written.
+        print("local import cycle: " + " -> ".join(reversed(exc.args[1])), file=sys.stderr)
+        sys.exit(cycle_status)
+
+
 def source_size(order, absent, external):
     """Measure local Lean sources only, not an assembled submission or its dependencies."""
     max_entries, max_file, max_total = 1000, 8 * 1024**2, 32 * 1024**2
@@ -185,7 +195,7 @@ def main(argv):
         if k in deps: continue
         if not src_path(k).exists():
             if k in tables:  # a target that is itself an excluded table
-                absent.setdefault(k, set()).add('(target)'); deps[k] = []; continue
+                absent.setdefault(k, set()); deps[k] = []; continue
             if '--source-size' in flags:
                 print('incomplete: missing target', k)
                 sys.exit(2)
@@ -199,11 +209,11 @@ def main(argv):
                 if dirs and not external_exists(imp, dirs): missing.setdefault(imp, set()).add(k)
         deps[k] = sorted(set(local)); pending.extend(deps[k])
     deps = {k: v for k, v in deps.items() if src_path(k).exists()}
-    order = list(TopologicalSorter(deps).static_order())
+    order = local_order(deps, cycle_status=2 if '--source-size' in flags else 1)
     if '--source-size' in flags:
         sys.exit(source_size(order, absent, external))
     # modules whose closure reaches an excluded table
-    direct = {m for by in absent.values() for m in by if m != '(target)'}
+    direct = {m for by in absent.values() for m in by}
     rdeps = {}
     for k, v in deps.items():
         for x in v: rdeps.setdefault(x, set()).add(k)
@@ -211,10 +221,11 @@ def main(argv):
     while stack:
         for y in rdeps.get(stack.pop(), ()):
             if y not in reach: reach.add(y); stack.append(y)
-    refs = sum(len(by - {'(target)'}) for by in absent.values())
+    refs = sum(map(len, absent.values()))
     if '--missing-tables' in flags:
         for imp, by in sorted(absent.items()):
-            print('excluded table', imp, 'imported by', len(by), 'module(s):', ', '.join(sorted(by)[:5]) + (' ...' if len(by) > 5 else ''))
+            names = ': ' + ', '.join(sorted(by)[:5]) if by else ''
+            print(f'excluded table {imp} imported by {len(by)} module(s){names}' + (' ...' if len(by) > 5 else ''))
         print(f'{refs} excluded-table references to {len(absent)} tables; {len(direct)} modules import one directly, '
               f'{len(reach)} reach one transitively (of {len(order)} checked)')
         return

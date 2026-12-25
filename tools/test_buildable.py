@@ -1,4 +1,5 @@
 """Check local import cycles and restored table dependencies."""
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -29,6 +30,21 @@ class BuildableTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertRegex(result.stderr, r"import cycle: (A -> B -> C -> A|B -> C -> A -> B|C -> A -> B -> C)")
         self.assertEqual(result.stdout, "")
+
+    def test_missing_local_imports_are_not_zero_table_blockers(self):
+        (self.src / "Uniform2754Roots.lean").write_text(
+            "import MissingOnly\nimport Both\nimport Table\nimport Complete\n")
+        (self.src / "MissingOnly.lean").write_text("import Gap\n")
+        (self.src / "Both.lean").write_text("import MissingOnly\nimport Data\n")
+        (self.src / "Complete.lean").write_text("import Std\n")
+        roots = subprocess.check_output([*self.cmd, "--roots"], text=True)
+        self.assertIn("MissingOnly: missing local imports", roots)
+        self.assertIn("Both: table-blocked (1 tables); missing local imports", roots)
+        summary = json.loads(subprocess.check_output([*self.cmd, "--json"]))
+        self.assertEqual(summary["roots_missing_only"], 1)
+        self.assertEqual(summary["roots_table_blocked"], 1)
+        self.assertEqual(summary["roots_absent"], 1)
+        self.assertEqual(summary["roots_buildable"], 1)
 
     def test_restored_table_follows_its_own_imports(self):
         def buildable():

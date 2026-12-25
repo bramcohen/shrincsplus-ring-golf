@@ -18,7 +18,6 @@ import argparse
 import json
 import re
 import sys
-from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 
 _TOOLS_DIR = Path(__file__).resolve().parent
@@ -32,6 +31,7 @@ from build import (  # noqa: E402
     excluded_tables,
     header_imports,
     is_vendored,
+    local_order,
     src_path,
 )
 
@@ -60,16 +60,12 @@ def build_graph(mods: list[str], excl: set[str]) -> tuple[dict[str, list[str]], 
                 missing_mods.add(m)
 
     # Propagate only after each dependency's blockers are known.
-    try:
-        for m in TopologicalSorter(local_deps).static_order():
-            for imp in local_deps[m]:
-                if imp in blocked:
-                    blocked.setdefault(m, set()).update(blocked[imp])
-                if imp in missing_mods:
-                    missing_mods.add(m)
-    except CycleError as exc:
-        # graphlib follows dependency -> importer; show the imports as written.
-        sys.exit("local import cycle: " + " -> ".join(reversed(exc.args[1])))
+    for m in local_order(local_deps):
+        for imp in local_deps[m]:
+            if imp in blocked:
+                blocked.setdefault(m, set()).update(blocked[imp])
+            if imp in missing_mods:
+                missing_mods.add(m)
     return local_deps, blocked, missing_mods
 
 
@@ -107,7 +103,6 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     mods = all_modules()
-    mod_set = set(mods)
     excl = excluded_tables()
     if args.check_globs and not any((args.all, args.maximal, args.roots, args.summary, args.json)):
         ok, msg = check_globs(mods)
@@ -127,14 +122,18 @@ def main(argv: list[str] | None = None) -> int:
     roots_file = ROOT / "src" / "Uniform2754Roots.lean"
     root_imports = header_imports(roots_file.read_text(encoding="utf-8", errors="replace")) if roots_file.exists() else []
     root_status: list[tuple[str, str]] = []
-    n_build = n_blocked = n_absent = 0
+    n_build = n_blocked = n_missing_only = n_absent = 0
     for r in root_imports:
         if r in buildable_set:
             root_status.append((r, "buildable"))
             n_build += 1
-        elif r in mod_set:
-            root_status.append((r, f"table-blocked ({len(blocked.get(r, set()))} tables)"))
+        elif r in blocked:
+            extra = "; missing local imports" if r in missing_mods else ""
+            root_status.append((r, f"table-blocked ({len(blocked[r])} tables){extra}"))
             n_blocked += 1
+        elif r in missing_mods:
+            root_status.append((r, "missing local imports"))
+            n_missing_only += 1
         else:
             root_status.append((r, "absent"))
             n_absent += 1
@@ -157,6 +156,7 @@ def main(argv: list[str] | None = None) -> int:
             "roots_total": len(root_imports),
             "roots_buildable": n_build,
             "roots_table_blocked": n_blocked,
+            "roots_missing_only": n_missing_only,
             "roots_absent": n_absent,
         }
         if args.json:
@@ -167,7 +167,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Maximal buildable targets:   {data['maximal_targets']}")
             print(f"Missing-local modules:       {data['missing_local_modules']}")
             print(f"Excluded tables referenced:  {data['excluded_tables_referenced']} / {data['excluded_tables_total']}")
-            print(f"Roots (Uniform2754Roots):    {data['roots_buildable']} buildable, {data['roots_table_blocked']} table-blocked, {data['roots_absent']} absent ({data['roots_total']} total)")
+            missing = f"{n_missing_only} missing local imports only, " if n_missing_only else ""
+            print(f"Roots (Uniform2754Roots):    {n_build} buildable, {n_blocked} table-blocked, "
+                  f"{missing}{n_absent} absent ({len(root_imports)} total)")
 
     if args.check_globs:
         ok, msg = check_globs(mods)
