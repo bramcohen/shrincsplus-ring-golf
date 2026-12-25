@@ -3363,6 +3363,7 @@ globs = [
   "Uniform2752TopTapeScan",
   "Uniform2752TopTransfer",
   "Uniform2752TopTree",
+  "Uniform2752Total1DMath",
   "Uniform2752TraceImage",
   "Uniform2752TracePrefix",
   "Uniform2752Tree",
