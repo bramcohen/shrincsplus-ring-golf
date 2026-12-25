@@ -2992,6 +2992,7 @@ globs = [
   "Uniform2752FullJoinFacts",
   "Uniform2752GateAvg",
   "Uniform2752GateSepInBase",
+  "Uniform2752GiveUpFromImage",
   "Uniform2752GiveUpJob",
   "Uniform2752GiveUpJoint",
   "Uniform2752GiveUpRates",
