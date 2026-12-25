@@ -6,6 +6,8 @@
 
 ---
 
+**Revision status.** The writer has since produced a revision answering both second reads below (certified layer-0 figures, the 2^-80 route dropped, rows for the searched layer-0 tree, the clash bound as its own instantiation, the three leaf-width variants, no once-per-key home for the bad set). It has not been second-read and is not yet published; the text below the two reads is the earlier revision.
+
 ## Second read: sections 1 to 4
 
 A second reader checked sections 1 to 4 against the sources by hand (no Lean run, no script; the writer's script is not in the repository, so nothing labelled `COMPUTED` and neither executable witness has been second-read).
