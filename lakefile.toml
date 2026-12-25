@@ -3043,6 +3043,7 @@ globs = [
   "Uniform2752LightLiveLastBridge",
   "Uniform2752LightLoadReceipts",
   "Uniform2752LightLocalChecks",
+  "Uniform2752LightMixedPrefix",
   "Uniform2752LightMixedStock",
   "Uniform2752LightPackedUnits",
   "Uniform2752LightPaidBlock",
