@@ -54,6 +54,39 @@ and b ≤ 2⁹, `Fixed.any_incomplete_le` gives a total at most 2³² / 2ᵏ for
 N ≥ 2ᵏ. This is 2⁻⁸⁸ at 120 bits or 2⁻⁸⁷ at 119 bits. Even the larger
 charge fits alongside the 255 local bounds within 2^(8 − e).
 
+## The joins and the scan on one table
+
+[Uniform2752CarryPath.lean](../src/Uniform2752CarryPath.lean) runs the
+[256-bit decoder](../src/Uniform2752Draw.lean) once per offer. The requested
+carry can depend on the two counters and every previous answer. It must be
+valid and chosen before the current draw. Out-of-range draws and other
+carries spend an offer. A matching draw passes the strict screen or also
+spends one rejection slot.
+
+Every valid carry has the same counts of matching answers and strict passes.
+By induction on the offers remaining, `Policy.signer_eq` proves that changing
+the request along the path leaves the strict exhaustion probability exactly
+equal to the fixed-carry value. Using the covering test at some steps
+preserves every successful tape with the same state updates.
+
+[Uniform2752CarryTable.lean](../src/Uniform2752CarryTable.lean) places both
+tests on one uniform table of 256-bit answers. The scan reads distinct
+addresses in the order given by an injection `q`. The initial state may use
+all answers outside that sequence. The joins may use any table addresses,
+including those in the scan, subject to the child-set conditions above.
+There is no conditioning on all joins succeeding.
+
+For each of the three trees, `CarryPath.fixed` proves
+
+```text
+Pr[any fixed join is short or the scan exhausts] + 2⁻⁸⁶ ≤ receiving layer's share.
+```
+
+The scan uses the tree's root width and 14 rejection slots. The 2⁻⁸⁶
+remains available for the separate failure event. For a different failure
+cover, `CarryPath.combined` takes a bound on the shortage probability plus
+any amount to reserve within the same layer's loss allowance.
+
 ## What remains
 
 `Cover.loss_le` requires a cover of the failure event by the priced tests,
@@ -64,8 +97,9 @@ a remainder of at most 2⁻⁸⁷ and a separate event of probability at most
 The resulting sum fits the corresponding [stage bound](CountScreen2752.md).
 
 To apply this to the signer, identify the actual sites, widths, moduli,
-address choices and fresh draws, establish the failure cover and its
-separate allowance, and justify the draw model for the two miss fractions.
+address order and fresh draws. Establish the failure cover and the separate
+allowance. The signer must choose its carries from the available history
+and use the proved decoding and stopping rules.
 The certificates alone do not establish those premises.
 
-Run `lake build +Uniform2752JoinTails` to check the result.
+Run `lake build +Uniform2752CarryTable` to check both the joins and the scan.
