@@ -398,7 +398,9 @@ composition with [mass](../../src/Uniform2754ChainWarmProofTraceCore.lean) 36–
 [groupBound and groupEval](../../src/Uniform2754ChainWarmProofTraceCarry.lean) 75–99 bound the
 unsigned group polynomial at one by 16 · 2025 · 620000^28
 and identify its evaluation at the base with the stock sum.
-Twice this bound is strictly below 2^555. Apply
+Twice this bound is strictly below 2^555 by arithmetic, as checked by the stocks replay.
+The Lean comparison uses [base](../../src/Uniform2754ChainWarmProofTraceCarry.lean) 22,
+equal to [ChainRimPack.scale](../../src/Uniform2754ChainRimPack.lean) 108, or 2^560. Apply
 [groupOne and groupPlus](../../src/Uniform2754ChainWarmProofTraceCarry.lean) 101–122 to the
 single sums p,a and the two sums r+a,s+p in `estimate`.
 Hence the digits at [TraceQuote](../../src/Uniform2754ChainWarmProofTraceQuote.lean) 36–45 are
