@@ -15,8 +15,14 @@ The argument uses only `recover` (`unpack (pack s) = some s`), `stamped`
 on the size except through `pack`/`unpack`; the same text applies to any layout whose
 `Code`, `pack`, `unpack`, `recover`, `stamp`, `salt` and `stamped` have these types.  The size
 free part is `verify_sign_of_image`, stated for any `sizes` and any `P : Programs sizes`.
-The Kept instance (`kw`, `arun_eq`, `asign_eq`, `averify_eq`, `verify_accepts_sign`) is in
-`Uniform2754KeptVerifySignKept`, which is the only place that names the concrete buffer. -/
+The abstract part is all that this module contains.
+
+Fuel: `arun` takes the fuel and the number of rejections as arguments, but `asign` fixes them
+at `2^26` and `26` (the loop of the ideal program `Kept.programs`), while the completeness
+statement of `Uniform2754Completeness2752` bounds the loop at fuel `2^25`.  Nothing here uses
+the fuel: the verify-after-sign property is about a signature that was issued, whatever the
+fuel, and the loop table of the completeness statement is a separate hypothesis.  Making
+`asign` parametric in the fuel is a mechanical change that has not been done. -/
 namespace Alias29.U2754.Images.Kept
 open ShrincsGolf OracleComp OracleSpec Alias29.Contest
 open Alias29.U2754.Images.Format (Sig)
@@ -165,11 +171,13 @@ namespace Alias29.U2754.Images
 open ShrincsGolf OracleComp Alias29.Contest
 set_option autoImplicit false
 
-/-- The step from ideal programs to the machine image, for any size: if the machine's outputs
-equal those of `P` for every hash (`image`) and `P` satisfies the ideal verify-after-sign
+/-- The step from ideal programs to the machine image, for any size: if `P` agrees with the
+machine runs for every hash (`agrees`, the pointwise form `evalWithAnswerFn h (P p x) =
+(evalWithAnswerFn h (s.run p x)).output`) and `P` satisfies the ideal verify-after-sign
 property, then the `verify_sign` premise of `completeness_of_sign_tail` holds for `s`. -/
-theorem verify_sign_of_image (s : Submission) (P : Programs s.sizes)
-    (image : machinePrograms s = P)
+theorem verify_sign_of_agrees (s : Submission) (P : Programs s.sizes)
+    (agrees : ∀ (h : Hash) (p : Program) (x : ShrincsGolf.Input s.sizes p),
+      evalWithAnswerFn h (P p x) = (evalWithAnswerFn h (s.run p x)).output)
     (ideal : ∀ (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey)
       (sig : Bytes s.sizes.signature),
       evalWithAnswerFn h (P .keygen sk) = some pk →
@@ -180,13 +188,26 @@ theorem verify_sign_of_image (s : Submission) (P : Programs s.sizes)
       (evalWithAnswerFn h (s.run .sign (sk, m))).output = some sig →
       (evalWithAnswerFn h (s.run .verify (m, pk, sig))).output.isSome = true := by
   intro h sk m pk sig hk hs
-  have key : ∀ (p : Program) (x : ShrincsGolf.Input s.sizes p),
-      evalWithAnswerFn h (P p x) = (evalWithAnswerFn h (s.run p x)).output := by
-    intro p x
-    rw [← image]
-    simp [machinePrograms, evalWithAnswerFn_map]
+  have key := agrees h
   have := ideal h sk m pk sig (by rw [key .keygen sk]; exact hk) (by rw [key .sign (sk, m)]; exact hs)
   rw [key .verify (m, pk, sig)] at this
   exact (congrArg Option.isSome this).trans rfl
+
+/-- The same from equality of the program terms `machinePrograms s = P`, which is stronger. -/
+theorem verify_sign_of_image (s : Submission) (P : Programs s.sizes)
+    (image : machinePrograms s = P)
+    (ideal : ∀ (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey)
+      (sig : Bytes s.sizes.signature),
+      evalWithAnswerFn h (P .keygen sk) = some pk →
+      evalWithAnswerFn h (P .sign (sk, m)) = some sig →
+      evalWithAnswerFn h (P .verify (m, pk, sig)) = some ()) :
+    ∀ (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey) (sig : Bytes s.sizes.signature),
+      (evalWithAnswerFn h (s.run .keygen sk)).output = some pk →
+      (evalWithAnswerFn h (s.run .sign (sk, m))).output = some sig →
+      (evalWithAnswerFn h (s.run .verify (m, pk, sig))).output.isSome = true :=
+  verify_sign_of_agrees s P
+    (fun h p x => by
+      rw [← image]
+      simp [machinePrograms, evalWithAnswerFn_map]) ideal
 
 end Alias29.U2754.Images
