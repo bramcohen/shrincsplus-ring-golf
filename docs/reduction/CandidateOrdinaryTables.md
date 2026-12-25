@@ -40,7 +40,8 @@ The floor is 16773. C is 2^127 times [Alt131.c](../../src/Alt131.lean#L104).
   For k = 0,…,q read vₖ = (Mean.pack u q >> 160k) mod 2^160.
   Set D = Σₖ choose(q,k)(u−1)^(q−k) vₖ / (u^q · 2^244).
   The full-grid control ceiling 26119.892198136 μG cannot replace these
-  individual rows. The generated Mean pack is missing from main at e0566108.
+  individual rows. The [reader](scripts/Uniform2754WorkerThreeOrdinary.py)
+  includes the 44 packs, independently decoded from the control pages.
 * **40 cells.** Use all entry refunds, quiet factor 39/40, growth 111/100.
   M₀ is lane zero. E uses lane 16 at width 16 and lanes 16,17 with
   weights 15/82,67/82 at width 32. The shared terminal threshold in
@@ -73,6 +74,15 @@ These checks round each subtotal upward to 10^−9 μG **after** summation.
 
 SHA-256 of those 84 lines, including the final LF, is
 `a5eb37e5c9ee1f4138cb072e8790c7720dd4052b09f8251e5913bf3f229ee4c9`.
+
+Run the reader from this directory with Python 3.11 or later. Use
+`--aligned` for the 44 rows `q u 0xhexpack` (23,523 bytes, SHA-256
+`bcec7b9c62da709cbd9aaac7e34201074bb8f0c885973dd41889c03b544e6f27`),
+`--weights 5713` for `q u P U C/U W` or `--join FILE` for the complete
+grid from 40 or 84 Product ALL rows. To verify the source independently,
+`--check-pages DIR` reads the control root and small banks listed in the
+script. All 1,302 lane-zero fields agree. Substituting the separate
+WholeRoot table changes 271 of the exterior fields.
 
 Add the same M1 = f · (2786815191/10^6) + s · ℓ once to each exact total
 for L and M. The [paired bound](../../src/Uniform2754PairedLowComplete.lean)
