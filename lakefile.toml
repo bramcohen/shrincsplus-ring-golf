@@ -2729,6 +2729,8 @@ globs = [
   "TrackStop",
   "Transfer",
   "TreeCost2752",
+  "TreeDirections",
+  "TreeDirectionsSteps",
   "Trial",
   "Trigger",
   "TriggerBins",
