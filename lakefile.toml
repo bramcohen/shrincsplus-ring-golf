@@ -8703,6 +8703,7 @@ globs = [
   "Uniform2754ImagesTotal",
   "Uniform2754ImagesTotalDemand",
   "Uniform2754ImagesUnconditional",
+  "Uniform2754ImagesVerifyWholeRun",
   "Uniform2754ImagesVisit",
   "Uniform2754ImagesWalk",
   "Uniform2754IncompleteAnchor",
