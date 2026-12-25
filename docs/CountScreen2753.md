@@ -2,7 +2,7 @@
 
 Sub-document of [SKELETON.md](SKELETON.md) (hypertree count screen) and [CHECKLIST.md](CHECKLIST.md) item 1.3a. Contributed in pull request 57, merged 25 December after an isolated build (5 modules, 0 failures, standard axioms).
 
-The project's target is 2,752 bytes. This page records a result stated for the 2,753 layout; what carries to 2,752 is the method (the predicate, the inclusion-exclusion count and the stage bound), which has to be re-run at the candidate's layer sums.
+This page records the 2,753 layout. The [2,752 count screen](CountScreen2752.md) applies the predicate, inclusion-exclusion count and stage bound at the candidate's layer sums and proves the rank decoder bijection.
 
 **Lean check of the 2,753 count screen (25 December, checklist 1.3a).** The five
 modules under `Uniform2753.CountScreen` build with `lake build +Uniform2753ScreenDraw`.
