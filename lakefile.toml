@@ -3060,6 +3060,7 @@ globs = [
   "Uniform2752GiveUpSigning",
   "Uniform2752GiveUpTable",
   "Uniform2752GiveUpToy",
+  "Uniform2752HotKeepsTables",
   "Uniform2752HypertreeFacts",
   "Uniform2752ImageAbstract",
   "Uniform2752ImageAbstract2",
