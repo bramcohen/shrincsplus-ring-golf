@@ -110,7 +110,7 @@ Both repairs are valid for a fixed target path; neither needed averaging over ta
 With the 40 + 44 comparison and all refunds, the conditional room is at least +727.6 μG (pool)
 and +1350.3 μG (high) at D = 569.156, and +94.05 / +716.77 at D = 1012.982.
 
-A second reader's map of items 3 to 6 onto the notes (which clause each note covers, which clauses no note covers, and where notes disagree on a convention) is in [CandidateObligationsMap.md](CandidateObligationsMap.md). The same for items 11 to 13 is in [CandidateOrdinaryMap.md](CandidateOrdinaryMap.md).
+A second reader's map of items 3 to 6 onto the notes (which clause each note covers, which clauses no note covers, and where notes disagree on a convention) is in [CandidateObligationsMap.md](CandidateObligationsMap.md). The same for items 11 to 13 is in [CandidateOrdinaryMap.md](CandidateOrdinaryMap.md). Items 7 to 10 and 14 to 16, with a check of every Lean name they cite, are in [CandidateReceiptMap.md](CandidateReceiptMap.md).
 
 ## Ordered list
 
