@@ -35,7 +35,16 @@ the four things below.
   cutoff is `SignLoopTermination` (PR 67); a cutoff event is bounded by the `1/2^388` of
   `HonestSignCutoff.giveup_le` only if a cutoff exists.  Nothing here links `s` to a program.
 
-`gives_up_le` instantiates `p` with the loop itself (after the seed query). -/
+`gives_up_le` instantiates `p` with the loop itself (after the seed query).
+
+CAVEAT: `AbsoluteRates` is NOT satisfiable for every table.  Under a fixed outside hash the retry
+mass at an empty history is not bounded by `1/10^10`: if a whole last row has no successful
+stage-3 visit on the fixed table, every accepted hit there retries (`CallsCensus.last_mass` gives
+at least `3.13e-8`).  Also `AbsoluteRates.next` is unindexed: `safe` with `fs.length < 26` is not
+closed under the last retry, and `n`, `k` can be reused.  So `gives_up_le` stands as a theorem
+whose hypothesis does not hold in general; nothing should be built on it.  The route that
+supersedes it bounds the outside AVERAGE at each repaint conditional on past reads, with the exact
+table `Uniform2752RetryH.H` and `Uniform2752RetryH.tail` (`2^25` attempts, 26 slots, `1/2^395`). -/
 namespace Uniform2752.Loop
 open ShrincsGolf RiscvZkvm.Rv64 OracleComp OracleComp.EvalDist Alias29.Contest Alias29.SignRetry
 open Alias29.U2754.Images.Kept (RawDigest)
