@@ -186,6 +186,44 @@ part for fixed disjoint child sets on fresh draws of at least 119 bits.
 The actual layout and draw correspondence, the separate 2⁻⁸⁶ allowance
 and the full signing budget remain open.
 
+## Retry probability at one history
+
+Fix the previous failures and average over a uniform 256-bit message
+answer and a fresh visit sample. Let `A` be the chance that the selector
+returns a place and `U` the chance it returns one with a reused suffix.
+[FreshRetry2752.lean](../src/FreshRetry2752.lean) proves
+
+```text
+Pr[retry] ≤ A · sumShare + U
+sumShare = 0.9039 · 2⁻¹⁹ + 0.8241 · 2⁻²³ + 0.8614 · 2⁻²⁸ + 0.6735 · 2⁻³⁴
+```
+
+A skipped digest costs zero. We allow every reused suffix to fail. For a
+fresh selection, a failure must be covered by one of the four stages in
+[FreshRetryRows.lean](../src/FreshRetryRows.lean). Each stage splits the
+common sample into a prefix and a table. The prefix can choose the offer
+addresses, distinct within that scan. The initial state may also read
+outside those addresses. The carry and screen must be chosen before each
+answer. Stages can overlap, and shortages can depend on scan answers.
+
+The first stage needs its shortage bound. `owner_loss` accepts any of the
+three owner widths with a collision allowance of 2⁻⁸⁰. The last three
+need [join covers](JoinTails2752.md), including the 2⁻⁸⁷ remainder and the
+separate 2⁻⁸⁶ allowance. Top-tree key generation is charged separately.
+
+For the 197-copy selector (K = 5713), `retry_le` takes two digest bounds
+as inputs, `A ≤ 1320465 / 10¹¹` and `U ≤ j · 683 / 10¹⁶` after `j` failures.
+The resulting upper bound is 2.4106 × 10⁻¹¹ at zero and at most
+2.5814 × 10⁻¹¹ for every `j < 26`. Both screens satisfy this same bound.
+
+[FreshRetryFrame.lean](../src/FreshRetryFrame.lean) gives the rational
+indicator bound `frame_le` and the local mean of `retried` at most
+26 / 10¹² for `Loop.step`. The current salt query must read the sampled
+digest. Applying this to the signer still needs the selector bounds,
+the visit covers for its actual reads and a lawful refresh at each
+reachable history. The estimate averages over fresh answers and gives
+no guarantee for every fixed outside hash.
+
 ## Exponential cost of one search
 
 Fix the layer and requested carry. Draw independent uniform 144-bit offers.
