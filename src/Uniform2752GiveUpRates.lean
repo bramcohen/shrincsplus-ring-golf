@@ -106,7 +106,7 @@ def CandidateJob.access (cj : CandidateJob s m D mark visit) :
   ready := cj.ready
   free := fun r _ fs x y => Refresh.Free (cj.locked fs) r x y
 
-private theorem table_visible (len : 2^25 ≤ 2^64) (n : ℕ) (x : RetryPrefix.Env D (2^25)) :
+theorem table_visible (len : 2^25 ≤ 2^64) (n : ℕ) (x : RetryPrefix.Env D (2^25)) :
     Refresh.Visible s n x (RetryPrefix.table s x) := by
   have hs : hide s (extend D ∅ x.1) (seed s) = extend D ∅ x.1 (seed s) := by
     apply (hidden s (extend D ∅ x.1)).outside
@@ -210,7 +210,7 @@ theorem rates (cj : CandidateJob s m D mark visit) (loaded : Loaded s m) :
           Rat.cast_le.mpr (bound.trans ((FreshRetry.ceiling_retry hj).trans (by norm_num)))
 
 /-- A failure decision names the new history. -/
-private theorem retry_shape {Pl Out' : Type} (J : Job Pl Out') (m : Message) (base : Salt)
+theorem retry_shape {Pl Out' : Type} (J : Job Pl Out') (m : Message) (base : Salt)
     (top : ℕ) (h : Hash) (n : ℕ) (fs g : History Pl)
     (e : Uniform2752.Loop.step J m base top h n fs = .retry g) :
     ∃ p st, g = (p, st) :: fs := by
@@ -222,7 +222,7 @@ private theorem retry_shape {Pl Out' : Type} (J : Job Pl Out') (m : Message) (ba
     · cases e
 
 /-- A skip keeps the history. -/
-private theorem skip_shape {Pl Out' : Type} (J : Job Pl Out') (m : Message) (base : Salt)
+theorem skip_shape {Pl Out' : Type} (J : Job Pl Out') (m : Message) (base : Salt)
     (top : ℕ) (h : Hash) (n : ℕ) (fs g : History Pl)
     (e : Uniform2752.Loop.step J m base top h n fs = .skip g) : g = fs := by
   unfold Uniform2752.Loop.step at e
