@@ -28,8 +28,9 @@ variable {γ : Type} [Fintype γ] [DecidableEq γ]
 
 /-- Two distinct addresses have equal values in `Fin N` with probability at most `1/N`. `N` stays
 abstract: the kernel must never unfold `Fin (2^119)`. -/
-theorem pairLow (N : ℕ) (x y : γ) (hxy : x ≠ y) :
+theorem pairLow (N : ℕ) (hN : 0 < N) (x y : γ) (hxy : x ≠ y) :
     pr (fun h : γ → Fin N => h y = h x) ≤ 1 / (N : ℝ) := by
+  haveI : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
   let a : Bool → γ := fun b => if b then y else x
   have ha : Function.Injective a := by
     intro b c
@@ -88,10 +89,10 @@ theorem pair_le (j : LowJoin Ω N) (hN : 2^119 ≤ N) (x y : j.I) :
   simp only [pairEvent, Equiv.apply_symm_apply]
   by_cases e : j.seen p x = j.seen p y
   · simp [e, pr]
-  · refine (pr_mono (fun _ h => h.2)).trans ((pairLow N _ _ e).trans ?_)
+  · refine (pr_mono (fun _ h => h.2)).trans ((pairLow N (Nat.lt_of_lt_of_le (Nat.two_pow_pos 119) hN) _ _ e).trans ?_)
     have h2 : ((2^119 : ℕ) : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN
     have h3 : (0 : ℝ) < 2^119 := by positivity
-    calc 1 / (N : ℝ) ≤ 1 / ((2^119 : ℕ) : ℝ) := one_div_le_one_div_of_le (by push_cast; exact h3) h2
+    calc 1 / (N : ℝ) ≤ 1 / ((2^119 : ℕ) : ℝ) := one_div_le_one_div_of_le (by positivity) h2
       _ = 1 / 2^119 := by push_cast; ring
 
 end LowJoin
@@ -147,11 +148,14 @@ theorem sumsq_tree {J : Type} [Fintype J] [DecidableEq J] (w : J → ℕ)
     rcases cover a with h | h | h <;> simp [h]
   have s1 : (∑ a, (w a : ℝ)^2) ≤ ∑ a ∈ R ∪ C ∪ F, (w a : ℝ)^2 :=
     Finset.sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _ => by positivity)
+  have U : ∀ s t : Finset J, ∑ a ∈ s ∪ t, (w a : ℝ)^2 ≤ ∑ a ∈ s, (w a : ℝ)^2 + ∑ a ∈ t, (w a : ℝ)^2 := by
+    intro s t
+    have e := Finset.sum_union_inter (s₁ := s) (s₂ := t) (f := fun a => (w a : ℝ)^2)
+    have h0 : 0 ≤ ∑ a ∈ s ∩ t, (w a : ℝ)^2 := Finset.sum_nonneg (fun _ _ => by positivity)
+    linarith
   have s2 : ∑ a ∈ R ∪ C ∪ F, (w a : ℝ)^2 ≤
       (∑ a ∈ R, (w a : ℝ)^2) + (∑ a ∈ C, (w a : ℝ)^2) + (∑ a ∈ F, (w a : ℝ)^2) := by
-    refine (Finset.sum_union_le (fun _ => by positivity)).trans ?_
-    gcongr
-    exact Finset.sum_union_le (fun _ => by positivity)
+    linarith [U (R ∪ C) F, U R C]
   have bR : (∑ a ∈ R, (w a : ℝ)^2) ≤ R.card * 21976^2 := by
     refine (Finset.sum_le_sum (fun a ha => ?_)).trans (by simp)
     · exact pow_le_pow_left₀ (Nat.cast_nonneg _) (by exact_mod_cast wR a ha) 2
