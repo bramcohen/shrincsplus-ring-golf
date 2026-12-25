@@ -6,6 +6,8 @@ TwoDays where named). No new run and no judgement of the mathematics. It covers 
 [CandidateObligations.md](CandidateObligations.md): which note covers which clause, which clauses no
 note covers, and where two notes assume different conventions for the same quantity.
 
+A third reader, working alone with no referee imports (25 December), reproduced the Release grid total exactly (three 2,035,056,827,943,981; complete 46,549,166 ticks; pair 2,079.449572 μG) and the Turn plus Onset totals exactly (2,001.235455 and 2,150.003397 μG), and traced every differing cell between its own earlier evaluator and the referee's to four named rule differences. These are reproductions of the arithmetic; the totals stay conditional on the same hypotheses as the notes.
+
 Each entry gives the clause, then the covering note, then what the note leaves conditional.
 
 
