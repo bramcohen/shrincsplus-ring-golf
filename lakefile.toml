@@ -4715,6 +4715,7 @@ globs = [
   "Uniform2754ChainRadiusProofJointShiftLightMask",
   "Uniform2754ChainRadiusProofJointShiftLightMax",
   "Uniform2754ChainRadiusProofJointShiftLightMenu",
+  "Uniform2754ChainRadiusProofJointShiftLightMenuFees",
   "Uniform2754ChainRadiusProofJointShiftLightMenuMask",
   "Uniform2754ChainRadiusProofJointShiftLightMenuPrice",
   "Uniform2754ChainRadiusProofJointShiftLightOnlyMask",
