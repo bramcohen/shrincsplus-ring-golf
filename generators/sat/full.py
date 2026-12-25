@@ -7,6 +7,7 @@ import tarfile
 from tempfile import TemporaryDirectory
 
 from emit import atlas, routing, rates, literal
+from qualify import qualify
 from layout import pack
 from table import Page
 import connect
@@ -36,7 +37,8 @@ set_option Elab.async false
 {body.rstrip()}
 end
 end {SPACE}.{space}
-""".encode("utf-8")
+"""
+    content = qualify(content).encode("utf-8")
     if MANIFEST.get(filename) != hashlib.sha256(content).hexdigest():
         raise ValueError(f"generated file differs from manifest: {filename}")
     (dest/filename).write_bytes(content)
