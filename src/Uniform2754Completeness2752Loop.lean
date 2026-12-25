@@ -34,7 +34,7 @@ theorem weaken395 : (1 / 2 ^ 395 : ℚ) ≤ 1 / 2 ^ 389 := by
 theorem completeness_2752_tail (s : Submission) (hs : s.sizes = Alias29.U2752.size)
     (lost : SecretKey → OracleComp HashSpec Bool) (eK : ENNReal) (hK : eK ≤ 28 / 2 ^ 133)
     (key : ∀ sk : SecretKey, Pr[fun b : Bool => b = true | withRandomOracle (lost sk)] ≤ eK)
-    (P : Programs s.sizes) (image : machinePrograms s = P)
+    (P : Programs s.sizes) (agrees : Alias29.U2754.Images.Agrees s P)
     (keygen_total : ∀ (h : Hash) (sk : SecretKey), ∃ pk : PublicKey,
       evalWithAnswerFn h (P .keygen sk) = some pk)
     (issued_verified : ∀ (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey)
@@ -52,8 +52,8 @@ theorem completeness_2752_tail (s : Submission) (hs : s.sizes = Alias29.U2752.si
         ENNReal.ofReal (ρ ^ cap) ≤ ENNReal.ofReal M)
     (room : M * 2 ^ 388 ≤ ρ ^ cap) : s.Completeness := by
   classical
-  have kg := Alias29.U2754.Images.keygen_of_image s P image keygen_total
-  have vs := Alias29.U2754.Images.verify_sign_of_image s P image issued_verified
+  have kg := Alias29.U2754.Images.keygen_of_agrees s P agrees keygen_total
+  have vs := Alias29.U2754.Images.verify_sign_of_agrees s P agrees issued_verified
   refine s.completeness_of_lost_key_run lost eK (1 / 2 ^ 389 + 1 / 2 ^ 388) kg vs key ?_
     (budget_numbers hK)
   intro sk m
@@ -68,7 +68,7 @@ theorem completeness_2752_tail (s : Submission) (hs : s.sizes = Alias29.U2752.si
 theorem completeness_2752_envelope (s : Submission) (hs : s.sizes = Alias29.U2752.size)
     (lost : SecretKey → OracleComp HashSpec Bool) (eK : ENNReal) (hK : eK ≤ 28 / 2 ^ 133)
     (key : ∀ sk : SecretKey, Pr[fun b : Bool => b = true | withRandomOracle (lost sk)] ≤ eK)
-    (P : Programs s.sizes) (image : machinePrograms s = P)
+    (P : Programs s.sizes) (agrees : Alias29.U2754.Images.Agrees s P)
     (keygen_total : ∀ (h : Hash) (sk : SecretKey), ∃ pk : PublicKey,
       evalWithAnswerFn h (P .keygen sk) = some pk)
     (issued_verified : ∀ (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey)
@@ -91,7 +91,7 @@ theorem completeness_2752_envelope (s : Submission) (hs : s.sizes = Alias29.U275
       Pr[fun p => cap < p.2.cycles | withRandomOracle (signedRun s lost sk m)] *
         ENNReal.ofReal (ρ ^ cap) ≤ ENNReal.ofReal M)
     (room : M * 2 ^ 388 ≤ ρ ^ cap) : s.Completeness :=
-  s.completeness_2752_tail hs lost eK hK key P image keygen_total issued_verified cap
+  s.completeness_2752_tail hs lost eK hK key P agrees keygen_total issued_verified cap
     (fun sk m => (loop sk m).trans (ofReal_f_le389 (f sk m)
       (envelope25 (f sk m) a b ha hb le unit (start sk m) (stop sk m) (recurrence sk m))))
     ρ M hρ capMoment room
@@ -99,7 +99,7 @@ theorem completeness_2752_envelope (s : Submission) (hs : s.sizes = Alias29.U275
 theorem completeness_2752_frames (s : Submission) (hs : s.sizes = Alias29.U2752.size)
     (lost : SecretKey → OracleComp HashSpec Bool) (eK : ENNReal) (hK : eK ≤ 28 / 2 ^ 133)
     (key : ∀ sk : SecretKey, Pr[fun b : Bool => b = true | withRandomOracle (lost sk)] ≤ eK)
-    (P : Programs s.sizes) (image : machinePrograms s = P)
+    (P : Programs s.sizes) (agrees : Alias29.U2754.Images.Agrees s P)
     (keygen_total : ∀ (h : Hash) (sk : SecretKey), ∃ pk : PublicKey,
       evalWithAnswerFn h (P .keygen sk) = some pk)
     (issued_verified : ∀ (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey)
@@ -122,7 +122,7 @@ theorem completeness_2752_frames (s : Submission) (hs : s.sizes = Alias29.U2752.
       Pr[fun p => cap < p.2.cycles | withRandomOracle (signedRun s lost sk m)] *
         ENNReal.ofReal (ρ ^ cap) ≤ ENNReal.ofReal M)
     (room : M * 2 ^ 388 ≤ ρ ^ cap) : s.Completeness :=
-  s.completeness_2752_tail hs lost eK hK key P image keygen_total issued_verified cap
+  s.completeness_2752_tail hs lost eK hK key P agrees keygen_total issued_verified cap
     (fun sk m => (loop sk m).trans (ofReal_f_le389 (f sk m)
       (le_trans (frames_tail (f sk m) skip retry hs0 hskip hr0 hretry (start sk m) (stop sk m)
         (recurrence sk m)) (weaken395 : (1 / 2 ^ 395 : ℚ) ≤ 1 / 2 ^ 389))))
