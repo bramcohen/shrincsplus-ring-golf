@@ -314,3 +314,27 @@ Not established: that the packer's nonce limbs hold the quantities the layout ca
 
 **The search tables, word by word (from the table data and its Lean accessors; no code decode).** Each of the seven search tables is ten rows of eight words: a header row holding the first tip index, the tip bound, and a flag marking the few-time tables; then one row per depth holding the entry addressing (base and stride), the cap of that depth, the bit mask, a shift, two bucket-table bases, and the constant part of the hash query header. The caps are the profile lists. For the three few-time tables they read 6839, 1965, 1096 and onward, ending in 422: the searched tree's shape, not the priced tree's. The tip bound appears in three words of each table (header word 1 and the last row's cap and stride) and in the five packing multipliers, so a 2,752 image with other tip bounds changes those; whether the caps or header constants must follow is a question about how the profiles were chosen.
 
+## The unpacking routine, and the checks on each side (decode, 25 December)
+
+One reader's disassembly of the existing verify image against the wire specification in Lean; not a proof.
+
+**The unpacking routine is the inverse of the packing routine for every field**: same addresses, same multipliers from the same table words, opposite order. It contains exactly one test (the low limb of what remains after all divisions must be 0).
+
+**Checks, side by side.**
+
+| Check | Specification | Code |
+| --- | --- | --- |
+| Length | tested | not tested (fixed addresses) |
+| Canonical tail | tested | tested through the low limb only; the two agree because what remains is 0 or 1 |
+| Digit ranges | not tested (remainders) | not tested (remainders) |
+| Chain items below their bound | by construction | by construction |
+| Sibling below 131·2^119 | tested | tested, in the hypertree verifier, once per layer; the code also tests the hash quotient against a table word, which the specification does not |
+| Top join | digest and salt ranges, and a term with a factor 5 and a residue from the salt, bound 131·2^120 | the same u; bound 27·2^120; **the factor 5, the residue term and the two range tests were not located** in the two routines read (the rest of the ring verifier, 279 words, is undecoded) |
+| Path items | not tested | not tested |
+
+The top-join row is the one to resolve: either the factor is applied in the undecoded part, or code and specification differ there.
+
+**The 21,060-byte table at the sign data base** serves one load in the signer's scan loop; the verifier computes the same quantity by arithmetic and has no table. A layout that moves or drops it touches five words of the signer's start routine.
+
+**The flag word in the search tables** selects, at four points of the search, between routines outside the search and words inside it: set for the three few-time tables and three of the four hypertree tables, clear for one. What the outside routines compute is undecoded.
+
