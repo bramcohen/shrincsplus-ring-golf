@@ -26,6 +26,33 @@ HT0 moves from sum 436 to 435. Its rank count agrees with the older
 rises from 53,125 to 54,398. HT3's first digit is below 42, so 41 starts
 that chain at zero. The other 21 digits are below 43.
 
+## Coverage after decoding
+
+[CoverageWords](../src/CoverageWords.lean) checks all required pairs in
+one 64-bit accumulator. For each absorbing digit x, lane p has value
+`16 - min(cap p, 15) + min(x, 10)`. All reachable first visits occur
+by step ten. The unreachable threshold is the row width, above every
+valid digit. Each lane fits five bits and bit four is set exactly on a
+hit. OR the nine words, then test nine flag bits on HT0 and HT2 or ten
+on HT1 and HT3. [CoverageDraw](../src/CoverageDraw.lean) proves equality
+with the covering test and, with a separate word counter for zero starts,
+the strict test on every 256-bit answer and every carry request. This
+uses the decoder's validity guarantee.
+
+[CoverageCode](../src/CoverageCode.lean) and
+[CoverageRun](../src/CoverageRun.lean) check a reference RV64 implementation
+of the covering test. At entry x10 addresses the broadcast constant, the
+required mask and nine adjusted table words. The two layer parities need
+two such rows of 88 bytes each. x11 addresses the nine absorbing digits
+in order, one per word. The table includes ten copies of the broadcast
+constant in each bias so only the negative part of `x - 10` is needed
+inside the loop. The code returns 0 or 1 in x12 after 116 instructions
+and 143 ordinary cycles, with no HASH. This includes RET and excludes the
+call, table selection and preparation of the digit array. The image still
+has to supply the code and readable words. The [examples](../src/CoverageExample.lean)
+check both outputs. A valid HT3 word can miss just pair 5 after nine steps
+of the last chain. Ten steps cover it.
+
 ## What the decoder proves
 
 [RankCount](../src/Uniform2752RankCount.lean) partitions bounded words by
@@ -40,8 +67,22 @@ right count. Each digit uses its own width.
 For any layer `l < 4` and `i < newNX l`, `unrank_ok` proves every digit
 is within its local width, the sum is `newV l`, and encoding returns `i`.
 Conversely, `rank_ok` recovers every valid word. `unrank_bij` supplies the
-bijection that the earlier search bound took as an input. The implementation
-proof still has to identify the image's rank routine with this decoder.
+bijection that the earlier search bound took as an input.
+
+[WordScan](../src/Uniform2752UnrankWords.lean) builds 64-bit suffix count
+tables for sums 0 through 435. Fixing the sum of at most eleven digits
+leaves at most ten free digits, so each count is at most `54^10 < 2^58`.
+The [split scan](../src/Uniform2752UnrankSplit.lean) compares the rank
+against 128-bit products for sums 0 through `V-1`, leaving `V` as the
+final bucket. The right count is positive even on this last path. A
+64-step division brings down one bit at a time, keeping the quotient
+and partial remainder in separate 64-bit words.
+
+[VerificationUnrank](../src/VerificationUnrank.lean) recovers `V` from
+`x6 = 8V` and applies the OR-with-40 clip test to the first digit.
+`decode_eq` identifies the resulting digits with `unrank` for every
+rank below `newNX`. The image proof still has to check the code, table
+layout, register contents and cycle costs.
 
 ## From a 256-bit answer to a word
 
@@ -60,6 +101,19 @@ modulo `newCT l` and the rank is `x % n`. They fit in 16 and 112 bits.
 `decode_pack` and `readback` prove both directions for all valid words
 and copies. `offer_iff` and `selected_iff` identify the executable tests
 with the two draw sets used below.
+
+Given the corrected quotient and rank in registers,
+[CarryGate2752.lean](../src/CarryGate2752.lean) proves that the fall-through
+PC is exactly the unscreened offer decision.
+[Five instructions](../src/CarryGateConstants.lean) load the two factors
+and form the 33-bit threshold in eight ordinary cycles.
+[The gate](../src/CarryGateBranch.lean) uses BGEU to skip REMU and BNE at
+or above the threshold. Including setup, this costs six steps and nine
+cycles on the rejected tail, eight steps and fourteen cycles otherwise.
+The carry comparison uses the full request register.
+[An encoded HT1 example](../src/CarryGateExample.lean) checks the boundary
+and a request matching only in its low 16 bits. These counts assume the
+stated fetches. They exclude division of the draw, unranking and screening.
 
 For a fixed valid carry and either word test,
 [Uniform2752DrawCount.lean](../src/Uniform2752DrawCount.lean) counts

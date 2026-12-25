@@ -51,6 +51,30 @@ private theorem separate_read (len : fuel ≤ 2^64) (g : D → BitVec 256) :
   have read (q : D) : g q = h q.val := by simp [h, extend, q.property]
   exact read (family s sub (start (h (seed s)) + i.val))
 
+open scoped BigOperators in
+include sub in
+/-- Redraw only the consecutive salt answers used by this message.
+The tape and the outside hash in the right-hand average are independent.
+No condition on the function of the two is required. -/
+theorem tape_expect (len : fuel ≤ 2^64) (f : Hash → (Fin fuel → BitVec 256) → ℝ) :
+    (𝔼 g : D → BitVec 256, let h := extend D ∅ g
+      f (hide s h) (fun i => h (index s h i.val))) =
+    𝔼 g : D → BitVec 256, 𝔼 tape, f (hide s (extend D ∅ g)) tape := by
+  have outside (g : D → BitVec 256) :
+      outsideHash sub (separate sub len g).1.1 = hide s (extend D ∅ g) :=
+    outsideHash_eq sub g
+  refine (Fintype.expect_equiv (separate sub len) _
+    (fun y => f (outsideHash sub y.1.1) y.2) ?_).trans ?_
+  · intro g
+    rw [outside, separate_read]
+  symm
+  refine (Fintype.expect_equiv (separate sub len) _
+    (fun y => 𝔼 tape, f (outsideHash sub y.1.1) tape) ?_).trans ?_
+  · intro g
+    rw [outside]
+  rw [← Finset.univ_product_univ, Finset.expect_product, Finset.expect_product]
+  simp only [Fintype.expect_const]
+
 /-- A step can use the non-message environment directly, including the
 seed answer, and make further queries through an oracle computation. -/
 def reading (s : MachineState)
@@ -138,6 +162,7 @@ theorem fixed_event_le (s : MachineState) (p : OracleComp HashSpec α) (bad : α
   obtain ⟨ok, fail⟩ := cover h event
   exact ⟨ok, (replay (loc h ok) _).symm.trans fail⟩
 
+#print axioms tape_expect
 #print axioms local_of_reads
 #print axioms tape_event_le
 #print axioms fixed_event_le

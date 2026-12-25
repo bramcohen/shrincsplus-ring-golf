@@ -225,6 +225,15 @@ def residueDraw (i : Fin 3) (d : Fin 8) (hN : 0 < N)
     left := fun _ => I
     right := fun _ => J }
 
+/-- At an address in a complete block the padded read recovers the
+raw residue, for every padding value. -/
+theorem residueDraw_at (i : Fin 3) (d : Fin 8) (hN : 0 < N)
+    (I J : Finset (Fin a)) (ω : Fin a → Fin N) (z : Fin a → Fin ((moduli i).get d))
+    (t : Fin a) (ok : (ω t).val / (moduli i).get d < N / (moduli i).get d) :
+    (((residueDraw i d hN I J).split (ω, z)).2 t).val = (ω t).val % (moduli i).get d := by
+  change (swapResidue (modulus_pos i d) (ω t, z t)).2.val = _
+  simp only [swapResidue, dif_pos ok]
+
 /-- Only selected addresses have to lie in complete blocks. Their
 residues then agree with the padded sample for every pad value. -/
 theorem short_of_residues (i : Fin 3) (d : Fin 8) (hN : 0 < N)
@@ -238,10 +247,8 @@ theorem short_of_residues (i : Fin 3) (d : Fin 8) (hN : 0 < N)
   intro b good short z
   refine ⟨⟨hd, hl, hr⟩, lt_of_le_of_lt (card_le_card ?_) short⟩
   have eq (t) (ht : t ∈ I ∪ J) :
-      (((residueDraw i d hN I J).split (ω, z)).2 t).val = (ω t).val % b := by
-    change (swapResidue (modulus_pos i d) (ω t, z t)).2.val = _
-    have ok : (ω t).val / (moduli i).get d < N / (moduli i).get d := good t ht
-    simp only [swapResidue, dif_pos ok, b]
+      (((residueDraw i d hN I J).split (ω, z)).2 t).val = (ω t).val % b :=
+    residueDraw_at i d hN I J ω z t (good t ht)
   intro p hp
   obtain ⟨pair, matchEq⟩ := mem_filter.mp hp
   obtain ⟨l, r⟩ := mem_product.mp pair
@@ -264,7 +271,7 @@ theorem residue_short_le (i : Fin 3) (d : Fin 8) (hN : 0 < N)
 
 /-- One coordinate is in the final incomplete block with probability
 at most b/N. The offset in that block has fewer than b possibilities. -/
-private theorem incomplete_coord (hN : 0 < N) (hm : 0 < m) (t : Fin a) :
+theorem incomplete_coord (hN : 0 < N) (hm : 0 < m) (t : Fin a) :
     pr (fun ω : Fin a → Fin N => ¬(ω t).val / m < N / m) ≤
       (m : ℝ) * (1 / N) := by
   have : NeZero N := ⟨hN.ne'⟩
@@ -300,7 +307,7 @@ def Fixed.short (x : Fixed i d a) (ω : Fin a → Fin N) : Prop :=
   cntS (fun v : Fin N => v.val % (moduli i).get d) x.left x.right ω <
     (widths i).get d.castSucc
 
-private theorem Fixed.incomplete_le (x : Fixed i d a) (hN : 0 < N) :
+theorem Fixed.incomplete_le (x : Fixed i d a) (hN : 0 < N) :
     pr (fun ω : Fin a → Fin N => x.incomplete ω) ≤ 2^15 * (2^9 * (1 / N)) := by
   have bounds : ∀ i : Fin 3, ∀ d : Fin 8,
       (widths i).get d.succ ≤ 10988 ∧ (moduli i).get d ≤ 2^9 := by decide
@@ -376,6 +383,8 @@ end reduction
 #print axioms Cover.priced_le
 #print axioms Cover.loss_le
 #print axioms Cover.search_le
+#print axioms residueDraw_at
+#print axioms incomplete_coord
 #print axioms short_of_residues
 #print axioms residue_short_le
 #print axioms Fixed.any_incomplete_le

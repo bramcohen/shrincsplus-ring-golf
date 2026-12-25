@@ -509,7 +509,32 @@ Run `python3 -B tools/d1_mixed_generate.py --links OUT` after generating the num
 
 [D1PaidBill](../src/Uniform2754IncompleteD1PaidBill.lean) proves `paidBills` by summing the per-length comparisons with exact stopped moments and applying both load factors. It still requires a family of bills and the weighted comparison for every served cell.
 
-`D1Catalog` lists 42 mixed prices and 24 scalar prices from 12 lanes. For lengths one through six it checks the availability of an age-zero price with count cap 28. Regenerate the file with `python3 -B tools/d1_tariffs.py`. After the scalar and mixed links, `python3 -B tools/d1_tariffs.py --proof OUT` writes `D1PriceProof.lean`, whose `Uniform2754.D1.checkedPrices` connects the catalog numerators to the replay results.
+The reduced price book uses `Uniform2754IncompleteD1Catalog`, not the older
+`D1Catalog` from `tools/d1_generate.sh`. It lists 42 mixed prices and 24 scalar
+prices from 12 lanes. Its `coverage` theorem checks that lengths one through six
+have an age-zero price with count cap 28. This does not prove the prices.
+
+To check just the reduced book, start at the root of a disposable checkout with
+the [pinned Mathlib cache](../README.md#building) available. The first command
+redirects the catalog from standard output. Skip it if `tools/d1_generate_all.sh src`
+already wrote the catalog. The remaining generators write into the directory
+given on the command line; keep their outputs out of Git.
+
+```sh
+python3 -B tools/d1_tariffs.py > src/Uniform2754IncompleteD1Catalog.lean
+python3 -B tools/d1_mixed_generate.py src
+python3 -B tools/d1_mixed_generate.py --links src
+python3 -B tools/d1_tariffs.py --proof src
+lake env python3 -B tools/build.py --check-imports D1PriceProof
+lake env python3 -B tools/build.py D1PriceProof
+```
+
+Only the catalog is needed from the 57 files in [d1_generated.sha256](d1_generated.sha256).
+The numerical book also emits `D1MixedRoot`, but `D1PriceProof` uses the individual
+checks through `D1MixedEvidence` and the seven scalar links instead. The last
+command checks `Uniform2754.D1.checkedPrices : Checked prices`, the proposition
+called [`hasPrices`](../src/Uniform2754IncompleteD1Select.lean). It does not check
+the per-cell hypotheses of [`checkedInvoice`](../src/Uniform2754IncompleteD1CellCheck.lean).
 
 [D1Pick](../src/Uniform2754IncompleteD1Pick.lean) constructs a cheapest eligible primary charge from the checked catalog at lengths one through six. A proposed upper bound may use any eligible price in the catalog.
 

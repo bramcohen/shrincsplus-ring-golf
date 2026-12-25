@@ -1,3 +1,4 @@
+import Alias29TreePackets
 import Alias29TreeMul
 /- Adapted from 2756 Match/Machine/TreeLeafField and S2795/Machine helpers. -/
 namespace Alias29.Images.FieldTree
@@ -31,12 +32,8 @@ theorem bv_and_not_one_of_even {a : Word} (h : a.toNat % 2 = 0) : a &&& ~~~1#64 
     have ha0' : a[0] = false := by rw [← BitVec.getLsbD_eq_getElem]; exact ha0
     simp [ha0']
   · simp [hi0]
-abbrev Node := BitVec 129
 abbrev FIELD_poly_at := 0x208#64
 open Alias29.Images.Tree (coefBufA coefBufB)
-def nodeLo0 (x : Node) : BitVec 64 := x.extractLsb' 0 64
-def nodeLo1 (x : Node) : BitVec 64 := x.extractLsb' 64 64
-def nodeHiBit (x : Node) : Nat := if x.getLsbD 128 then 1 else 0
 def StackOK (s : MachineState) (n : Nat) : Prop :=
   (s.getReg .x2).toNat % 8 = 0 ∧ 0x200000 + n ≤ (s.getReg .x2).toNat ∧ (s.getReg .x2).toNat ≤ MEMORY_BYTES
 /-- The `n` bytes below the stack pointer. -/

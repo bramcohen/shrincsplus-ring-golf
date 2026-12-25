@@ -3,7 +3,7 @@ import Uniform2752RetryAdapter
 import HonestSaltProbability
 
 /-! The 2,752 signing loop (`Uniform2752Loop`) as an instance of `SaltWire.fixed_event_le`
-(`HonestSaltProbability`, PR 74): the probability that the loop gives up is at most `1/2^395`.
+(`HonestSaltProbability`, PR 74). The `1/2^395` bound is conditional on the rates below.
 
 The route of PR 74 replaces the earlier `earlyMass` form of this module.  For the fixed-hash step
 `step h := visitAt J m (start (h seed)) fuel h` (`Uniform2752Loop`) with the empty history it needs
@@ -24,14 +24,12 @@ the four things below.
 * RATES (`AbsoluteRates`): on the carrier of `SaltWire.sampled`, the state is `(seen, history)`.
   The per-attempt bounds must hold for EVERY reachable `seen` with `Seen s h seen i` (so uniformly
   in the draws already revealed and in the history on the invariant), for every `h` with
-  `eligible h`: skip mass at most `1 - 1/120000` and retry mass at most `1/10^10`.  This is the
-  hypothesis the candidate search must meet.
-* BRIDGE (the one remaining hypothesis, `bridge`): `bad (run of p under h)` implies `eligible
-  (hide s h)` and that the loop gives up under `h`.  For a `Submission`'s sign run `p` this
-  is the missing link between `s.run .sign` and the loop `Effect`.  Besides loop exhaustion the
-  cover of `fixed_event_le` must then also handle faults and cutoffs: termination without a
-  cutoff is `SignLoopTermination` (PR 67); a cutoff event is bounded by the `1/2^388` of
-  `HonestSignCutoff.giveup_le` only if a cutoff exists.  Nothing here links `s` to a program.
+  `eligible h`: skip mass at most `1 - 1/120000` and retry mass at most `1/10^10`. Some
+  fixed tables violate this retry cap. The candidate needs a prefix-weighted argument.
+* BRIDGE (`bridge`): `bad (run of p under h)` implies `eligible (hide s h)` and that the
+  loop gives up under `h`. For failed sign runs, `sign_failure_gaveUp` in
+  `Uniform2752LoopTape` supplies the latter implication given checked paths and costs.
+  These checks still need to be made for a concrete image.
 
 `gives_up_le` instantiates `p` with the loop itself (after the seed query). -/
 namespace Uniform2752.Loop

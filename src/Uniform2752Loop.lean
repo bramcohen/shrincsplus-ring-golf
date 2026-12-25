@@ -20,8 +20,8 @@ history and the raw digest, so no layout constant appears.
 
 For a fixed hash, `gaveUp_iff` identifies a failure with `exhausted` on the history of
 failed visits. `Uniform2752LoopTail` uses the seed and message queries to compare this
-loop to a uniform tape. `Uniform2752LoopTape` relates the result to the sign run under
-explicit read, rate and path assumptions. -/
+loop to a uniform tape. `Uniform2752LoopTape` relates a failed sign run to the loop
+under explicit path and cycle assumptions, independently of any retry rates. -/
 namespace Uniform2752.Loop
 open ShrincsGolf OracleComp OracleSpec Alias29.Contest
 open Uniform2754.Calls.Digest (Stage)

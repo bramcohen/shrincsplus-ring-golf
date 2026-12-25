@@ -1,3 +1,4 @@
+import Alias29PkQueries
 import Alias29StartDiv
 import Alias29StartBlocks
 /- Adapted from Match/Machine/SignTopStrip and SignTopInit, plus S2795/Machine/VfCommonHelpers. -/
@@ -19,9 +20,6 @@ theorem rv64_divu_ofNat (a b : Nat) (ha : a < 2 ^ 64) (hb0 : 0 < b) (hb : b < 2 
     bv_ofNat_toNat_of_lt (lt_of_le_of_lt (Nat.div_le_self _ _) ha)]
 
 
-abbrev Node := BitVec 128
-def nodeLo0 (nd : Node) := nd.extractLsb' 0 64
-def nodeLo1 (nd : Node) := nd.extractLsb' 64 64
 def HMSG_T : Nat := 108098
 def PK_R : Nat := 5
 abbrev PC_SG_strip := 17356#64

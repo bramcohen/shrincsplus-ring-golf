@@ -2,9 +2,11 @@ import Uniform2752LoopTail
 import SignRetrySimulation
 import SignStartupGuard
 
-/-! Section 3.2. Identify the message query from the loader, compute a
-sampled step on the actual fresh answer and apply the loop tail to
-sign runs with checked costs and a fixed-hash simulation. -/
+/-! Section 3.2. Identify the message query from the loader and compute a
+sampled step on the fresh answer. For any fixed hash, `sign_failure_gaveUp`
+connects a failed sign run to loop exhaustion using the path simulation
+and checked costs alone. The separate `sign_failure_le` also requires a
+uniform retry bound that fails on some candidate tables. -/
 
 namespace Uniform2752.Loop
 open ShrincsGolf ShrincsGolf.Riscv OracleComp OracleComp.EvalDist RiscvZkvm.Rv64
@@ -87,10 +89,21 @@ theorem hide_key (s : MachineState) (lost : OracleComp HashSpec Bool)
     (h : Hash) : evalWithAnswerFn (hide s h) lost = evalWithAnswerFn h lost :=
   eval_on_footprint lost (fun q hq => (hidden s h).outside q (sep q hq))
 
-/-- The per-message tail for the direct failure budget. The path
-simulation and visit reads are needed only outside the key event.
-The rate invariant starts at the hidden table and must survive each
-draw. The cycle and path checks include the actual sign entry. -/
+/-- A failed sign run forces the loop to give up under this same hash.
+This implication uses no assumptions about the distribution of retries. -/
+theorem sign_failure_gaveUp (h : Hash)
+    (sim : Machine.Simulates (sub.image .sign) h r fuel slots
+      (stepOf J msgIn entry fuel h) [] entry)
+    (paid : Checked sub p r fuel slots) (fits : slots < 2^64)
+    (room : p.cycles fuel slots < CYCLE_LIMIT)
+    (failed : (evalWithAnswerFn h (sub.run .sign (sk,msgIn))).output = none) :
+    (evalWithAnswerFn h (loop J msgIn (baseOf entry h) fuel slots fuel 0 [])).isNone = true :=
+  (gaveUp_iff J msgIn (baseOf entry h) fuel slots h fuel 0 [] (Nat.zero_le _)).mpr
+    (sim.exhausted_of_none fits (paid.not_unfinished fits room h (sk,msgIn)) failed)
+
+/-- Conditional per-message tail outside the key event. This requires
+`AbsoluteRates` on every eligible hidden table. Some fixed tables violate
+the retry cap, so this corollary does not establish the candidate bound. -/
 theorem sign_failure_le
     (key : sub.layout.secretKey = 0) (addr : sub.layout.message = 48)
     (valid : LayoutValid sub.layout sub.sizes (sub.image .sign))
@@ -125,14 +138,15 @@ theorem sign_failure_le
     apply reads
     rw [← hide_key entry lost sep h, ← e, hide_key entry lost sep g, ok]
   · intro h event
-    obtain ⟨ok, ex⟩ := Machine.cover (s := sub) (sk,msgIn) lost (hide entry) eligible
-      (stepOf J msgIn entry fuel) (fun _ => []) good sim paid fits room h event
-    exact ⟨ok, (gaveUp_iff J msgIn (baseOf entry h) fuel slots h fuel 0 [] (Nat.zero_le _)).mpr ex⟩
+    simp only [withKeyEvent, evalWithAnswerFn_bind, evalWithAnswerFn_pure] at event
+    exact ⟨good h event.1, sign_failure_gaveUp J sk msgIn h (sim h event.1)
+      paid fits room event.2⟩
   · norm_num [ENNReal.ofReal_div_of_pos, ENNReal.ofReal_pow]
 end
 
 #print axioms message_eq
 #print axioms sampled_visit
+#print axioms sign_failure_gaveUp
 #print axioms sign_failure_le
 end
 end Uniform2752.Loop
