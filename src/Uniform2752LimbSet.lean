@@ -13,12 +13,19 @@ set_option autoImplicit false
 abbrev LBits (L : Finset (Fin 256)) := L → Bool
 abbrev OutBits (L : Finset (Fin 256)) := {i : Fin 256 // i ∉ L} → Bool
 
-/-- Some identification of a word with its 256 bits (any bijection works for the lemma).
-Uses `Fintype.card_bitVec` (main: CompletenessUnion.lean) and `Fintype.equivOfCardEq`
-(main: Alias29PortPairStop.lean). -/
+/-- The word as a number below `2^256` (`BitVec.toFin` and `BitVec.ofFin`, both directions `rfl`). -/
+def wordEquiv : BitVec 256 ≃ Fin (2^256) where
+  toFun := BitVec.toFin
+  invFun := BitVec.ofFin
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+/-- The identification of a word with its 256 bits: the base-two digits of the number
+(`finFunctionFinEquiv`: position `i` has weight `2^i`), so the bit at position `i` is bit `i` of
+the word counted from the least significant bit. The lemma below holds for any bijection. -/
 noncomputable def bitsEquiv : BitVec 256 ≃ (Fin 256 → Bool) :=
-  Fintype.equivOfCardEq (by
-    rw [Fintype.card_bitVec, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin])
+  wordEquiv.trans (finFunctionFinEquiv.symm.trans
+    ((Equiv.refl (Fin 256)).arrowCongr finTwoEquiv))
 
 /-- Split a word along `L`. -/
 noncomputable def splitBits (L : Finset (Fin 256)) : BitVec 256 ≃ OutBits L × LBits L :=
@@ -76,9 +83,8 @@ theorem clash_imp (j : JoinClashL Ω L) {l : ℕ} (h : L.card = 64 + l) (o : Ω)
     j.clash o → (j.toJoinClash h).clash o := by
   rintro ⟨x, y, hne, heq⟩
   refine ⟨x, y, hne, ?_⟩
-  simp only [toJoinClash, Equiv.trans_apply, Equiv.prodCongr_apply, Prod.map_fst, Prod.map_snd,
-    Equiv.coe_refl, id_eq, Equiv.arrowCongr_apply, Equiv.coe_refl, Function.comp_apply,
-    Equiv.symm_refl] at hne ⊢
+  simp only [toJoinClash, Equiv.trans_apply, Equiv.prodCongr_apply, Prod.map,
+    Equiv.arrowCongr_apply, Equiv.refl_symm, Equiv.refl_apply, Function.comp]
   rw [heq]
 
 /-- Collision bound for `card L = 183` (`l = 119`) or `card L = 184` (`l = 120`):
