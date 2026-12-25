@@ -3075,6 +3075,7 @@ globs = [
   "Uniform2752ShortCost",
   "Uniform2752SignCycleExamples",
   "Uniform2752SignStartupGuard",
+  "Uniform2752SignerTables",
   "Uniform2752Source",
   "Uniform2752StartupInputs",
   "Uniform2752TopCaps",
