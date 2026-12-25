@@ -3337,6 +3337,7 @@ globs = [
   "Uniform2752SeedAtStart",
   "Uniform2752ShortBranch",
   "Uniform2752ShortCost",
+  "Uniform2752SignAssembly",
   "Uniform2752SignCycleExamples",
   "Uniform2752SignStartupGuard",
   "Uniform2752SignerShapes",
