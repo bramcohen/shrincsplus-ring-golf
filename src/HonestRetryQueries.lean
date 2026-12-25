@@ -55,13 +55,13 @@ hash answers at successive addresses. No distributional premise remains.
 The state and visit may also use the non-message part of the hash table. -/
 theorem CostBound.earlyMass_le_of_queries [NeZero N] {α S : Type}
     {p : OracleComp HashSpec (RunResult α)} (model : CostBound p BUDGET_SIGN)
-    {lost : OracleComp HashSpec Bool}
+    {lost : OracleComp HashSpec Bool} {form : RateForm}
     {slots : Nat} (hn : 2^25 ≤ fuel) (hk : 26 ≤ slots)
     (q : ZMod N ↪ model.queries) (start : Outside q → ZMod N) (len : fuel ≤ N)
     (visit : Outside q → Visit S (BitVec 256)) (state : Outside q → S)
     (safe : Outside q → S → Prop)
     (init : ∀ y, safe y (state y))
-    (rates : ∀ y, Valid (visit y) (safe y) fuel slots)
+    (rates : ∀ y, Valid (visit y) (safe y) fuel slots form)
     (cover : ∀ g, model.EarlyFailure lost g →
       let y : Outside q := fun x => g x.val
       exhausted (visit y) fuel slots (state y) (fun i => g (q (start y + i.val))) = true) :
