@@ -75,7 +75,7 @@ rest on such a leaf alone). `[~]` partly there: the note says how (written
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 25 December: 48 of 352 leaf items checked; 120 more partly there; 184 not done (section 3 was re-read against source and expanded on 25 December).**
+**Count, 25 December: 48 of 352 leaf items checked; 122 more partly there; 182 not done (section 3 was re-read against source and expanded on 25 December).**
 Leaf items are the lines with no sub-items under them: a checkbox line is a leaf unless the next checkbox line below it is more deeply indented (plain bullets and prose in between are ignored).
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -617,7 +617,7 @@ Groups 1 to 4 of the six in `docs/SECURITY_LEAF.md` are 2.2.3 to 2.2.6 below; gr
 (ii) `verificationCycles`, `verificationCompressionLimit` and the verify part of `termination` all hang on one theorem: a whole-run theorem for the verify image over arbitrary inputs and every hash function.
 (iii) `completeness` and `compressionBudgets` use the lazy oracle. The fixed-hash transfer in 3.0.8 covers both statements. The candidate still needs bounds on the probabilities and moments.
 
-Run `lake build +CompletenessUnion +HonestCompressionBlocks +Verification2752` to check the four new modules, including `HonestOracleEager`. They import no excluded tables.
+Run `lake build +CompletenessUnion +HonestCompressionBlocks +VerificationWholeRun +VerificationHashLimit` for these results. This includes `Verification2752`, `VerificationBlockCount`, `VerificationSegment` and `HonestOracleEager`. The builds need no excluded tables.
 
 Reuse layers for new images (unchanged from the 24 Dec read): (a) generic machine and simulation layer (`Steps`, `SimRun`, `symRun`, `codeWindow`) carries over. (b) Routine specs under `CodeAt image base CODE` (68 `src/Alias29*.lean` files) are reusable where words, offsets and data addresses are byte-identical, with new location lemmas. (c) Image literals, location lemmas, `dataBase` facts, every whole-run statement, `Links`, and entry/startup lemmas are redone.
 
@@ -627,8 +627,8 @@ Reuse layers for new images (unchanged from the 24 Dec read): (a) generic machin
   - [ ] 3.0.3 The sign image at 2,752 (same)
   - [ ] 3.0.4 The verify image at 2,752 (same)
   - [ ] 3.0.5 The shared layout and the `Submission` built from 3.0.1 to 3.0.4
-  - [ ] 3.0.6 `verify_whole_run`: for every `hash : Hash` and every `input : Input sizes .verify` (any message, public key and 2,752-byte signature, malformed included), the verify run exits within C cycles and N_v compressions, where N_v is fixed below. Feeds 3.4, 3.6 and the verify part of 3.7. Nothing on `main` at any size; on the old image 2 of about 30 sections have step theorems (see 3.4).
-  - [ ] 3.0.7 `verify_count_input_independent`: the verify compression count is a function of the layout only, the same for every input and hash, rejected and faulting runs included, or else bounded above by that value. The reproducer finds 2,257 as a function of the layout, and no file says whether this is also a bound over malformed signatures (early rejects, out-of-range indices, faults). This leaf closes that question. It is the lemma that makes 3.6 a single number rather than a case analysis.
+  - [~] 3.0.6 [`verify_whole_run`](../src/VerificationWholeRun.lean) proves the block and cycle bounds and rules out `.unfinished` when the combined allowance is below `CYCLE_LIMIT` and `CheckedVerify` holds. The missing image proof must decompose every initial verify state, including malformed inputs, into [segments](../src/VerificationSegment.lean). Each segment uses ordinary `Steps`, a valid HASH with a continuation for every answer, or an exit. Halt and fault paths retain all prefix charges. At the old ordinary allowance, `verify_at_old_allowance` supplies the premises of `of_run_bounds` given this decomposition and the digit inequality in 3.6.
+  - [~] 3.0.7 [`verify_count_input_independent`](../src/VerificationWholeRun.lean) gives a single layout upper bound for every hash and input given a `CheckedPath` per input. The ordinary allowance may vary. The decoded coordinates can depend on the first answer, but the root and hypertree share them. Each HASH pays `Query.blocks`, including multi-block queries. It remains to check the actual layout and paths against the image (3.0.4).
   - [x] 3.0.8 [HonestOracleEager.lean](../src/HonestOracleEager.lean) proves `Alias29.Contest.withRandomOracle_eager` (on `main`, isolated build 25 Dec, standard axioms, no premises; read independently 25 Dec). The content is the existing `shared_eager` (`src/Alias29ColumnContest.lean:243`); `footprint` (:185) is a finite set for every program, so a suitable table always exists. It gives equality of distributions for any finite superset of the lifted program’s footprint. `fixed_liftM` handles fixed answers and VCVio’s `simulateQ_add_liftM_right` routes the lazy simulation. No finiteness assumption on `Query` is needed.
 
 
@@ -661,7 +661,7 @@ Reuse layers for new images (unchanged from the 24 Dec read): (a) generic machin
   - [~] `Alias29.U2752.verification` in [Verification2752.lean](../src/Verification2752.lean) checks the arithmetic for 2,257 compressions and `verifyAux`. `of_run_bounds` supplies the two verification bounds, the cycle limit and the verify part of termination from those two bounds on every machine run, including failures. Its residual premise is fixed at the old envelope 249,504; the field itself allows up to 256,990 ordinary cycles at 2,257 compressions.
   - [~] verify image step theorems (old 2,755 image only): 2 of about 30 sections (`Check.verify`, `src/Alias29CheckFull.lean:55`; `Fields.verify`, `src/Alias29FieldReturn.lean:98`); 8 more share routine specs stated over any image under `CodeAt` (`houtNodeM_spec`, `merge_run`, `runChain_spec`, `leafPos_spec`, `divmod128_64_spec`, `build_run`, `foldBuf_of`, `runFoldHigh_of` / `runFoldLow_of`; citations as in the 24 Dec text). The location lemmas are only in excluded `Alias29Sections`. Nothing at 2,752.
   - [ ] the uncovered core at 2,752: unpack, few-time verify, hypertree verify, path slots
-  - [ ] the whole-run theorem: 3.0.6
+  - [ ] Prove `CheckedVerify` for the 2,752 image (3.0.6).
 - [ ] 3.5 `verificationCycleLimit`
   - Type (`src/ShrincsGolf/Statements.lean:74-75`): `C ≤ S · 200` (`src/ShrincsGolf/Parameters.lean:24`). Ceiling 550,400 at S = 2,752.
   - [~] `Alias29.U2752.verification` proves the cycle limit for `cycleBound = 542914` with 7,486 cycles to spare. Using this value in the certificate still requires 3.0.6.
@@ -670,7 +670,9 @@ Reuse layers for new images (unchanged from the 24 Dec read): (a) generic machin
 
 - [ ] 3.6 `verificationCompressionLimit`
   - Type (`src/ShrincsGolf/Statements.lean:43-50`): for every hash and every verify input, `5024 · compressions ≤ 4121 · S` (`src/ShrincsGolf/Parameters.lean:28`, :31), failed runs included. Allowance at S = 2,752: floor(11,340,992 / 5024) = 2,257 (5024 · 2,257 = 11,339,168; 5024 · 2,258 = 11,344,192 exceeds it). See `Alias29.U2752.compression_limit_iff` in [Verification2752.lean](../src/Verification2752.lean).
-  - Candidate (reproducer, private): verify compressions 2,257 = the limit, 0 spare, a function of the layout only. The old `Cycles.verification` envelope of 2,259 does not fit.
+  - The private reproducer reports 2,257. The public [count model](../src/VerificationBlockCount.lean) separates two effects in [`Cycles.verification`](../src/Alias29Cycles.lean). The short paths at HT1 and HT3 add to the few-time root and subtract from the hypertree, leaving `(4+a+b) + (37−a−b) = 41` for all four cases. See [the coordinate thresholds](../src/Alias29FieldMeta.lean), [the tree depths](../src/Alias29TreeStep.lean) and the independent slot check `wire_paths`. Applying the shallow test to arbitrary HT0 and HT2 indices also stays within this model by `raw_bound`. The [second leaf hash](../src/Alias29TreeDouble.lean) is controlled separately by the [repeat mask](../src/Alias29TreeDoubleRun.lean). `VerifyPlan.leaf_blocks` checks the one-block fold and optional one-block repeat with the oracle counter.
+  - Keeping the other charges fixed, `VerifyPlan.accounting` gives `blocks + single-call layers = 597 + sum of layer digits`. The cap holds exactly when the sum is at most `1660 + single-call layers`. At 1,662, mask 15 (all doubled) budgets 2,259. Mask 6 (HT0 and HT3 single) budgets 2,257. The [2,753 fallback](archive/Uniform2753Frozen.md) uses the latter pattern at 1,663 and budgets 2,258. The 2,752 layout still needs its own digit sums, leaf calls and remaining charges checked.
+  - An upper bound of 2,259 alone cannot establish a violation. [`fails_iff_crossing`](../src/VerificationHashLimit.lean) shows that the field fails exactly when some verify input and hash reach a live prefix within budget whose next HASH takes the total above 2,257. The later exit is irrelevant.
   - [ ] Worst case over all inputs ≤ 2,257: 3.0.6 plus 3.0.7. With 0 spare, a single extra block on any path (including a malformed signature path) fails the field. This is the field most exposed to a design change.
 - [ ] 3.7 `termination`: every run of all three images under `CYCLE_LIMIT` = 2^36
   - Type (`src/ShrincsGolf/Statements.lean:57-63`): for every hash, program and input, cycles below 2^36 (`src/ShrincsGolf/Parameters.lean:52`). A cut-off run fails it, so sign needs a deterministic attempt cap (ideal 2,754 sign: 2^26 attempts, 26 retries, `src/Uniform2754ImagesKeptProgram.lean:47`).
