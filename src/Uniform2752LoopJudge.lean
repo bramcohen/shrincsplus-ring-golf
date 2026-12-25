@@ -73,7 +73,10 @@ theorem loop_judge_bound {l c : ℕ} (hl : l < 4) (hc : c < Uniform2752.CountScr
   loop2752_bound hl hc hO hA
 
 /-- The same with `OffersCount`: the loop run (`fullUP2752 c l t tr k`) is the first phase with
-`(data l).offers` offers and the judge `judgeAll l t`, and the bound holds. -/
+`(data l).offers` offers and the judge `judgeAll l t`, and the bound holds. The two conjuncts are
+unlinked: the judge target `t` of the loop and the carry `c` of `OracleLemma` are independent
+variables, and no hypothesis asks `t = c`; this statement is two facts side by side, not one
+statement about a single loop run with carry `c`. -/
 theorem loop_judge_offers {l c : ℕ} (hl : l < 4) (hc : c < Uniform2752.CountScreen.newCT l)
     {slots : ℕ} {attempt total : ℚ} {tr : Tr}
     (hN : OffersCount l tr) (hO : OracleLemma l c attempt) (hA : AttemptUnion slots attempt total)
