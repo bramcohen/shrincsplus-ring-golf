@@ -62,7 +62,25 @@ theorem budget_numbers {eK : ENNReal} (hK : eK ≤ 28 / 2 ^ 133) :
   have real : ENNReal.ofReal (28 / 2 ^ 133) + ENNReal.ofReal (2 ^ 256 * (1 / 2 ^ 389 + 1 / 2 ^ 388))
       ≤ ENNReal.ofReal (1 / 2 ^ 128) := by
     rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
-    exact ENNReal.ofReal_le_ofReal (by norm_num)
+    refine ENNReal.ofReal_le_ofReal ?_
+    -- keep every power symbolic: 2^133 = 32 * 2^128, 2^389 = 2^256 * 2^133, 2^388 = 2^256 * 2^132
+    have e1 : (2 : ℝ) ^ 133 = 32 * 2 ^ 128 := by
+      rw [show (133 : ℕ) = 5 + 128 from rfl, pow_add]; norm_num
+    have e2 : (2 : ℝ) ^ 389 = 2 ^ 256 * (32 * 2 ^ 128) := by
+      rw [show (389 : ℕ) = 256 + 133 from rfl, pow_add, e1]
+    have e3 : (2 : ℝ) ^ 388 = 2 ^ 256 * (16 * 2 ^ 128) := by
+      rw [show (388 : ℕ) = 256 + 132 from rfl, pow_add, show (132 : ℕ) = 4 + 128 from rfl,
+        pow_add]; norm_num
+    have hx : (0 : ℝ) < 2 ^ 128 := by positivity
+    have hy : (0 : ℝ) < 2 ^ 256 := by positivity
+    rw [e1, e2, e3]
+    generalize (2 : ℝ) ^ 128 = x at hx ⊢
+    generalize (2 : ℝ) ^ 256 = y at hy ⊢
+    have eq : 28 / (32 * x) + y * (1 / (y * (32 * x)) + 1 / (y * (16 * x))) = 31 / (32 * x) := by
+      field_simp
+      ring
+    rw [eq, div_le_div_iff₀ (by positivity) hx]
+    nlinarith
   have hF : FAILURE = ENNReal.ofReal (1 / 2 ^ 128) := by unfold FAILURE; exact h3
   rw [hF]
   calc (28 : ENNReal) / 2 ^ 133 + (2 : ENNReal) ^ 256 * (1 / 2 ^ 389 + 1 / 2 ^ 388)
