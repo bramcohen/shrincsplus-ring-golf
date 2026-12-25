@@ -86,7 +86,7 @@ theorem established_mono {r r' : ℕ} (hr : r' ≤ r) :
   | [], _, _ => trivial
   | f :: older, x, h => by
     obtain ⟨⟨n', h1, h2, h3, h4⟩, rest⟩ := (established_cons s mark visit).1 h
-    exact (established_cons s mark visit).2 ⟨⟨n', le_trans hr h1, h2, h3, h4⟩, established_mono s mark visit hr older x rest⟩
+    exact (established_cons s mark visit).2 ⟨⟨n', le_trans hr h1, h2, h3, h4⟩, established_mono hr older x rest⟩
 
 /-- `good x`: the key event did not happen at `x` (for a signer, `lost = false` at the table). -/
 def ReadyStrong (good : RetryPrefix.Env D (2^25) → Prop) (n k : ℕ) (fs : History Digest.Place)
@@ -314,7 +314,7 @@ theorem gives_up_job_gate {Out : Type} {s : MachineState} {m : Message} {mark : 
     Finset.subset_union_right
     (fun h => Uniform2752.Loop.local_loop (job mark visit) m s len
       (fun r => Uniform2752.Loop.message_eq loaded r) h (G.family h (nolost h)))
-    (fun x => readyStrong_start s mark visit _ x (nolost _))
+    (fun x => by first | exact readyStrong_start s mark visit _ x (nolost _) | exact ⟨⟨by simp, le_rfl⟩, trivial, nolost _⟩ | (dsimp only [candidate_strong]; exact ⟨⟨by simp, le_rfl⟩, trivial, nolost _⟩))
 
 #print axioms candidate_strong
 #print axioms gives_up_job_gate
