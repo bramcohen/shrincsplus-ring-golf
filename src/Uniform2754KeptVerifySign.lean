@@ -165,11 +165,13 @@ namespace Alias29.U2754.Images
 open ShrincsGolf OracleComp Alias29.Contest
 set_option autoImplicit false
 
-/-- The step from ideal programs to the machine image, for any size: if the machine's outputs
-equal those of `P` for every hash (`image`) and `P` satisfies the ideal verify-after-sign
+/-- The step from ideal programs to the machine image, for any size: if `P` agrees with the
+machine runs for every hash (`agrees`, the pointwise form `evalWithAnswerFn h (P p x) =
+(evalWithAnswerFn h (s.run p x)).output`) and `P` satisfies the ideal verify-after-sign
 property, then the `verify_sign` premise of `completeness_of_sign_tail` holds for `s`. -/
-theorem verify_sign_of_image (s : Submission) (P : Programs s.sizes)
-    (image : machinePrograms s = P)
+theorem verify_sign_of_agrees (s : Submission) (P : Programs s.sizes)
+    (agrees : ∀ (h : Hash) (p : Program) (x : ShrincsGolf.Input s.sizes p),
+      evalWithAnswerFn h (P p x) = (evalWithAnswerFn h (s.run p x)).output)
     (ideal : ∀ (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey)
       (sig : Bytes s.sizes.signature),
       evalWithAnswerFn h (P .keygen sk) = some pk →
@@ -180,13 +182,26 @@ theorem verify_sign_of_image (s : Submission) (P : Programs s.sizes)
       (evalWithAnswerFn h (s.run .sign (sk, m))).output = some sig →
       (evalWithAnswerFn h (s.run .verify (m, pk, sig))).output.isSome = true := by
   intro h sk m pk sig hk hs
-  have key : ∀ (p : Program) (x : ShrincsGolf.Input s.sizes p),
-      evalWithAnswerFn h (P p x) = (evalWithAnswerFn h (s.run p x)).output := by
-    intro p x
-    rw [← image]
-    simp [machinePrograms, evalWithAnswerFn_map]
+  have key := agrees h
   have := ideal h sk m pk sig (by rw [key .keygen sk]; exact hk) (by rw [key .sign (sk, m)]; exact hs)
   rw [key .verify (m, pk, sig)] at this
   exact (congrArg Option.isSome this).trans rfl
+
+/-- The same from equality of the program terms `machinePrograms s = P`, which is stronger. -/
+theorem verify_sign_of_image (s : Submission) (P : Programs s.sizes)
+    (image : machinePrograms s = P)
+    (ideal : ∀ (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey)
+      (sig : Bytes s.sizes.signature),
+      evalWithAnswerFn h (P .keygen sk) = some pk →
+      evalWithAnswerFn h (P .sign (sk, m)) = some sig →
+      evalWithAnswerFn h (P .verify (m, pk, sig)) = some ()) :
+    ∀ (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey) (sig : Bytes s.sizes.signature),
+      (evalWithAnswerFn h (s.run .keygen sk)).output = some pk →
+      (evalWithAnswerFn h (s.run .sign (sk, m))).output = some sig →
+      (evalWithAnswerFn h (s.run .verify (m, pk, sig))).output.isSome = true :=
+  verify_sign_of_agrees s P
+    (fun h p x => by
+      rw [← image]
+      simp [machinePrograms, evalWithAnswerFn_map]) ideal
 
 end Alias29.U2754.Images
