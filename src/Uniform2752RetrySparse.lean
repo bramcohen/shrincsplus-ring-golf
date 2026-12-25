@@ -52,7 +52,7 @@ structure Sparse (draw : Ω → Frame Hs) : Prop where
 
 /-- The two weights of `Sparse`. -/
 def skipW : ℚ := 1 - 1/120000
-def retryW : ℚ := 1/10^10
+def retryW : ℚ := 1/10000000000
 
 /-- The table at `(n, 26 - j)`. -/
 def chance (n j : ℕ) : ℝ := ((Uniform2752.RetryH.H skipW retryW n (26 - j) : ℚ) : ℝ)
@@ -77,7 +77,7 @@ theorem chance_succ (n j : ℕ) (hj : j < 26) :
 
 /-- The end bound: `2^25` attempts, empty history. -/
 theorem chance_end : chance (2^25) 0 ≤ 1/2^395 := by
-  have h := Uniform2752.RetryH.tail skipW retryW skipW_nonneg le_rfl retryW_nonneg le_rfl
+  have h := Uniform2752.RetryH.tail skipW retryW skipW_nonneg le_rfl retryW_nonneg (by unfold retryW; norm_num)
   have u : ((Uniform2752.RetryH.H skipW retryW (2^25) 26 : ℚ) : ℝ) ≤ ((1/2^395 : ℚ) : ℝ) :=
     Rat.cast_le.mpr h
   simpa [chance] using u
