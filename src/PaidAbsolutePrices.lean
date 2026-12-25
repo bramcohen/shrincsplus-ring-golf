@@ -37,16 +37,58 @@ structure Prices (p : PaidLoop S A) (n k : Nat) (s : S) (issue retry : ℝ) : Pr
   done : Quote (p.visit n k s) (p.charge n k s) issued issue
   again : Quote (p.visit n k s) (p.charge n k s) retried retry
 
-/-- A sufficient test for a constant continuation price. The two
-ordering conditions let both absolute rates take their upper values. -/
-structure Fits (issue retry v : ℝ) : Prop where
+/-- A sufficient test with continuation price `v` on skipping and
+`afterRetry` on retrying. Both ordering conditions let the two rates
+take their upper bounds. Defaults keep the original constant test. -/
+structure Fits (issue retry v : ℝ) (floor : ℝ := 1/120000)
+    (cap : ℝ := 1/10^10) (afterRetry : ℝ := v) : Prop where
   stop : 1 ≤ v
   skip : issue ≤ blockRate BUDGET_SIGN * v
-  again : issue ≤ retry * v
-  step : (1 - 1/120000) * blockRate BUDGET_SIGN * v +
-    (1/120000 - 1/10^10) * issue + 1/10^10 * retry * v ≤ v
+  again : issue ≤ retry * afterRetry
+  step : (1 - floor) * blockRate BUDGET_SIGN * v +
+    (floor - cap) * issue + cap * retry * afterRetry ≤ v
 
 variable {p : PaidLoop S A} {n k : Nat} {s : S} {i r v : ℝ} [Nonempty A]
+
+/-- Apply prices and the two indicator bounds to the same draw. In
+particular A may include the next answer and all refreshed coordinates. -/
+theorem Prices.step_slots {floor cap : ℝ} (cost : p.Prices n k s i r)
+    (V : Nat → ℝ) (hw : 0 ≤ V k)
+    (skip : (𝔼 a, (skipped (p.visit n k s a) : ℝ)) ≤ 1 - floor)
+    (retry : (𝔼 a, (retried (p.visit n k s a) : ℝ)) ≤ cap)
+    (fit : Fits i r (V (k+1)) floor cap (V k)) :
+    p.stepPrice (fun _ j _ => V j) n k s ≤ V (k+1) := by
+  let d := p.visit n k s
+  let mass (event : Decision S → ℚ) := 𝔼 a, (event (d a) : ℝ)
+  change mass skipped ≤ 1 - floor at skip
+  change mass retried ≤ cap at retry
+  have hv := zero_le_one.trans fit.stop
+  refine le_trans (b := mass skipped * blockRate BUDGET_SIGN * V (k+1) +
+      mass issued * i + mass retried * r * V k) ?_ ?_
+  · refine le_trans ?_ (add_le_add (add_le_add (mul_le_mul_of_nonneg_right cost.skip hv)
+      cost.done) (mul_le_mul_of_nonneg_right cost.again hw))
+    simp only [stepPrice, Finset.expect_mul, ← Finset.expect_add_distrib]
+    apply Finset.expect_le_expect
+    intro a _
+    cases p.visit n k s a <;> simp [continuation, skipped, issued, retried]
+  · refine le_trans ?_ fit.step
+    have total : mass issued = 1 - mass skipped - mass retried := by
+      rw [← Fintype.expect_const (ι := A) (1 : ℝ)]
+      unfold mass
+      rw [← Finset.expect_sub_distrib,← Finset.expect_sub_distrib]
+      apply Finset.expect_congr rfl
+      intro a _
+      cases d a <;> simp [issued,skipped,retried]
+    rw [total]
+    linarith only [mul_le_mul_of_nonneg_right skip (sub_nonneg.mpr fit.skip),
+      mul_le_mul_of_nonneg_right retry (sub_nonneg.mpr fit.again)]
+
+/-- Constant continuation with explicit rate bounds. -/
+theorem Prices.step_at {floor cap : ℝ} (cost : p.Prices n k s i r)
+    (skip : (𝔼 a, (skipped (p.visit n k s a) : ℝ)) ≤ 1 - floor)
+    (retry : (𝔼 a, (retried (p.visit n k s a) : ℝ)) ≤ cap)
+    (fit : Fits i r v floor cap) : p.stepPrice (fun _ _ _ => v) n k s ≤ v :=
+  cost.step_slots (fun _ => v) (zero_le_one.trans fit.stop) skip retry fit
 
 /-- Apply the scalar test to the actual one-draw distribution. This
 step only needs rates and prices at the given state and counters. -/
@@ -73,19 +115,7 @@ theorem Prices.step (cost : p.Prices n k s i r) (rates : Rates p.visit n k s .ab
   have retry : mass retried ≤ 1/10^10 := by
     rw [eq₂, cast, cast]
     simpa [d] using (Rat.cast_le (K := ℝ)).mpr rates.2
-  have hv := zero_le_one.trans fit.stop
-  refine le_trans (b := mass skipped * blockRate BUDGET_SIGN * v +
-      mass issued * i + mass retried * r * v) ?_ ?_
-  · refine le_trans ?_ (add_le_add (add_le_add (mul_le_mul_of_nonneg_right cost.skip hv)
-      cost.done) (mul_le_mul_of_nonneg_right cost.again hv))
-    simp only [stepPrice, Finset.expect_mul, ← Finset.expect_add_distrib]
-    apply Finset.expect_le_expect
-    intro a _
-    cases p.visit n k s a <;> simp [continuation, skipped, issued, retried]
-  · refine le_trans ?_ fit.step
-    rw [show mass issued = 1 - mass skipped - mass retried by linarith only [eq₁, eq₂]]
-    linarith only [mul_le_mul_of_nonneg_right skip (sub_nonneg.mpr fit.skip),
-      mul_le_mul_of_nonneg_right retry (sub_nonneg.mpr fit.again)]
+  exact cost.step_at skip retry fit
 
 /-- The absolute failure invariant also suffices for the paid loop
 when the three prices satisfy the test. At zero fuel or zero slots
@@ -98,6 +128,8 @@ theorem Fits.bound {fuel slots : Nat} {safe : S → Prop} (fit : Fits i r v)
     fun n hn k hk s hs => (prices n hn k hk s hs).step (valid.rates n hn k hk s hs) fit⟩
 
 #print axioms Quote.of_cap
+#print axioms Prices.step_slots
+#print axioms Prices.step_at
 #print axioms Prices.step
 #print axioms Fits.bound
 end

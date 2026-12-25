@@ -2315,6 +2315,7 @@ globs = [
   "RetryBatchShort",
   "RetryBudget",
   "RetryBudget25",
+  "RetryHistoryPrices",
   "RetryOfferPrices",
   "RetryRareApply",
   "RetryRates",
