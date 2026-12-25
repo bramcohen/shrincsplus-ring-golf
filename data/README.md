@@ -132,6 +132,10 @@ an empty sample. Use unique timing column names and one nonempty module name per
 finite and nonnegative. Omit the row for an unmeasured module rather than entering
 `NaN` or a negative sentinel. The same limits apply to scale factors, budgets and
 adjusted peaks; `--mem-add-mib` may reduce peaks but not below zero.
+The scheduler recomputes resident memory from the remaining jobs after each finish
+time. It allocates at most one worker slot per module, but uses the requested worker
+count for per-worker estimates. The reported critical path runs from a dependency
+with no local imports to a final target, including zero-duration steps.
 
 Every row is a passing compile of one module with `lean -j 4 -R src -o .build/<M>.olean`
 (the `tools/build.py` command), measured on one Windows 11 machine (18 threads, 32 GiB RAM)

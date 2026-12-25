@@ -72,7 +72,7 @@ class ScheduleTest(unittest.TestCase):
                 self.assert_rejected(column)
 
     def test_invalid_schedule_parameters(self):
-        for option, value in [('--time-scale', '-1'), ('--mem-scale', 'nan'),
+        for option, value in [('--workers', '1' + '0' * 310), ('--time-scale', '-1'), ('--mem-scale', 'nan'),
                               ('--cap-gib', 'inf'), ('--budget-hours', '-1'),
                               ('--mem-add-mib', 'nan'), ('--cap-gib', '1e308'),
                               ('--budget-hours', '1e308')]:
@@ -82,6 +82,35 @@ class ScheduleTest(unittest.TestCase):
     def test_invalid_adjusted_resources(self):
         self.assert_rejected('peak', '--mem-add-mib', '-11')
         self.assert_rejected('time', '--time-scale', '1e308')
+
+    def test_dependency_path_includes_zero_time_source(self):
+        report = json.loads(subprocess.check_output([*self.cmd, '--missing', 'zero', 'Root']))
+        self.assertEqual(report['critical_path_head'], ['Leaf', 'Root'])
+        self.assertEqual(report['critical_path_without_row'], 1)
+
+    def test_critical_path_follows_longest_successor_without_subtraction(self):
+        self.table.write_text('module,wall_s,cpu_s,peak_mib\nLeaf,1e12,0,1\nRoot,0.1,0,1\n')
+        report = json.loads(subprocess.check_output([*self.cmd, 'Root']))
+        self.assertEqual(report['critical_path_tail'], ['Leaf', 'Root'])
+
+    def test_completed_jobs_leave_no_residual_memory(self):
+        src = self.table.parent / 'src'
+        (src / 'Root.lean').write_text('import A\nimport B\nimport C\n')
+        for name in 'ABC':
+            (src / (name + '.lean')).write_text('import Std\n')
+        self.table.write_text('module,wall_s,cpu_s,peak_mib\n'
+                              'A,1,1,0.06\nB,1,1,0.47\nC,1,1,0.15\nRoot,1,1,1\n')
+        report = json.loads(subprocess.check_output(
+            [*self.cmd, '-w', '3', '--cap-gib', str(1/1024), 'Root']))
+        self.assertEqual(report['over_cap'], [])
+        self.assertTrue(report['fits_memory'])
+
+    def test_workers_beyond_module_count_do_not_require_slots(self):
+        workers = sys.maxsize + 1
+        report = json.loads(subprocess.check_output(
+            [*self.cmd, '--workers', str(workers), 'Root'], timeout=5))
+        self.assertEqual(report['workers'], workers)
+        self.assertEqual(report['makespan_s'], 8)
 
     def test_zero_duration_and_adjusted_peak(self):
         self.table.write_text('module,wall_s,cpu_s,peak_mib\nRoot,0,0,10\n')
