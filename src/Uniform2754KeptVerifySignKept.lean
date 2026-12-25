@@ -52,8 +52,9 @@ theorem kw_unpack : kw.unpack = unpack := rfl
 
 theorem averify_eq (m : Message) (pk : PublicKey) (buf : Buffer) :
     verify z m pk buf = averify z kw m pk buf := by
-  unfold verify averify
-  rw [kw_unpack]
+  cases hu : unpack buf with
+  | none => simp only [verify, averify, kw_unpack, hu]
+  | some b => simp only [verify, averify, kw_unpack, hu]
 
 /-- At the level of the ideal programs: if keygen gives `pk` and sign gives `buf`, verify
 accepts. -/
