@@ -28,6 +28,15 @@ place-independent coordinates into `foot` and locks them for every later place. 
 satisfiable by taking unions, but then `fresh_visit` becomes false; they carry content only for
 address-separated visits.
 
+UNCONDITIONAL BOUND: with `good` inside `ready`, `ready_start` (an argument of `gives_up_run` and
+`gives_up_job_gate`) cannot hold at every table unless the key event is trivial. So the
+unconditional bound over all tables is satisfiable only in the ungated case (`lost := pure false`);
+the theorem with content is the joint one (`Signing.joint`, `sign_failure_le`, `run_failure_le`:
+good key and no output). Any consumer of the old `gives_up_job_run` must move to the joint form.
+
+`fresh_visit` still asserts that on every good-key table no failure of a fresh place comes from base
+coordinates: a property the definition of `lost` must deliver.
+
 Ungated case (the toy): `lost := pure false`; `good` is then always true (`evalWithAnswerFn_pure`),
 `sep`/`inBase` are trivial (`footprint (pure _) = ∅`), see `Gate.ungated`.
 
