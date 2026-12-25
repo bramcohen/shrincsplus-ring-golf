@@ -50,6 +50,9 @@ def Checks (d : Data) (i : ℕ) : Prop :=
     loss i + tape d i + (reject d i)^14 ≤ rate d i ∧
     rate d i ≤ pL i ∧ pL i * ((2^B i-1 : ℕ) : ℚ) ≤ 1
 
+instance (d : Data) (i : ℕ) : Decidable (Gates d i) := by unfold Gates; infer_instance
+instance (d : Data) (i : ℕ) : Decidable (Checks d i) := by unfold Checks; infer_instance
+
 theorem tape_bound (d : Data) {i : ℕ} (hc : Checks d i) :
     (1-(chance d i:ℝ))^(d.O i) ≤ (tape d i : ℝ) := by
   obtain ⟨h1,hb,ht,_⟩ := hc
