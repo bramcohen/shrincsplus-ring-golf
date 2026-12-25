@@ -15,6 +15,32 @@ for the **next** layer. The few-time search feeding HT0 is separate.
 `d + 1` supplies both child counts for the threshold at `d`. The root
 width equals the next row's offer count by `root_offers`.
 
+## From the candidate shapes to root shortages
+
+[Uniform2752TreeSites.lean](../src/Uniform2752TreeSites.lean) numbers each
+level from zero on the left. `layout` checks the modulus, child width and
+cap at every charged position in [the three trees](../src/Uniform2752Trees.lean).
+HT0 and HT2 use all 255 sites. HT1 uses 247. Its last eight positions at
+depth seven (120 through 127) are full joins. `bounded_ht` rules out
+additional charged joins below these eight levels.
+
+[Uniform2752TreeSupply.lean](../src/Uniform2752TreeSupply.lean) computes
+the output count from local match counts. Each leaf supplies its declared
+width. If either child falls short, its parent returns zero. Otherwise the
+parent keeps up to its cap. A full join matches every pair, including the
+cases where the HT1 cap equals the product of the child widths.
+
+For arbitrary match counts, `Trees.root_short` proves that the root misses
+its offer count exactly when at least one charged site misses its cap.
+There is no need to charge the ancestors of a short child separately.
+For the fixed address sets below, `Trees.shortage_le` gives the three
+match-count bounds in the table and `Trees.cover` accepts a separate
+failure event bounded by 2⁻⁸⁶.
+
+The signer must still supply the leaf counts, realize the input sets and
+match counts, and follow the stated cap and stopping rules. Check the
+count model with `lake build +Uniform2752TreeSupply`.
+
 ## Fresh draws and shortened branches
 
 `Draw.short_le` conditions on a prefix that selects two disjoint sets

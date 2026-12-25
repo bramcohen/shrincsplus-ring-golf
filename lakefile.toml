@@ -2795,6 +2795,8 @@ globs = [
   "Uniform2752TopNode",
   "Uniform2752TopScan",
   "Uniform2752TopTree",
+  "Uniform2752TreeSites",
+  "Uniform2752TreeSupply",
   "Uniform2752Trees",
   "Uniform2752Unrank",
   "Uniform2753Bridge",
