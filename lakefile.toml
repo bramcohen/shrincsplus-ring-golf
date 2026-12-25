@@ -3012,6 +3012,7 @@ globs = [
   "Uniform2752PaidBridge",
   "Uniform2752PaidFacts2Ends",
   "Uniform2752PaidFacts2Tape",
+  "Uniform2752PaidRatesTight",
   "Uniform2752PriceTables",
   "Uniform2752Protected",
   "Uniform2752R1Allowance",
