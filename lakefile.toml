@@ -3306,6 +3306,7 @@ globs = [
   "Uniform2752ReusePrefixFee",
   "Uniform2752ReuseStopped",
   "Uniform2752RingConditions2754",
+  "Uniform2752RingField2754",
   "Uniform2752Rows",
   "Uniform2752RunCovers",
   "Uniform2752RunFrame",
