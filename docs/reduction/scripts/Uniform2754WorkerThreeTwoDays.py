@@ -74,26 +74,30 @@ def covered(m):
             | (D1 if m & (C1 | H1) == C1 | H1 else 0))
 
 
-def compare(counts, left, right, flip):
+def compare(counts, left, right, flip, carry=False):
     n = sum(counts)
-    warm = n * (n - 1)
-    cold = 4 * warm
     scale = F * F * 512**n
     assert sum(right.values()) == sum(left.values()) * 512**n
     for need in range(4):
+        # If both days were required and only the last remains, a shared
+        # path was removed. For q>=4 the same lower fee always applies.
+        fee_load = n + int(carry and need == D1 and n in (2, 3))
+        warm = fee_load * (fee_load - 1)
+        cold = 4 * warm
         margin = [0] * (n + 1)
         for (m, e), v in right.items():
             first = cold if need & D0 and not m & D0 else F
             second = cold if need & D1 and not m & D1 else F
-            pay = first * second
+            margin[e] += v * first * second
+            shifted = min(n, e + 2) if carry else e
             if need & D0:
-                pay += warm * second
+                margin[shifted] += v * warm * second
             if need & D1:
-                pay += warm * first
-            margin[e] += v * pay
+                margin[shifted] += v * warm * first
         for (m, e), v in left.items():
             if covered(m) & need == need:
-                margin[e] -= v * scale
+                pair = carry and m & (C1 | H1) == C1 | H1
+                margin[e + int(pair)] -= v * scale
         running = 0
         for k in range(n, -1, -1):
             running += margin[k]
@@ -101,18 +105,18 @@ def compare(counts, left, right, flip):
     return 4 * (n + 1)
 
 
-def visit(counts, left, right, flip, extra=False):
+def visit(counts, left, right, flip, extra=False, carry=False):
     i = len(counts)
     if i == len(PROFILES):
         if extra and sum(counts) != LIMIT + 1:
             return 0
-        return compare(counts, left, right, flip)
+        return compare(counts, left, right, flip, carry)
     p, u = physical(i, flip), book(i)
     tests = 0
-    for count in range(LIMIT + int(extra) - sum(counts) + 1):
+    for count in range(LIMIT + int(extra or carry) - sum(counts) + 1):
         if count:
             left, right = add(left, p), add(right, u)
-        tests += visit(counts + (count,), left, right, flip, extra)
+        tests += visit(counts + (count,), left, right, flip, extra, carry)
     return tests
 
 
@@ -120,10 +124,13 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions for the two-day check")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--extra-owner", action="store_true", help="only the new rows at n=29")
-    extra = parser.parse_args().extra_owner
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--extra-owner", action="store_true", help="only the new rows at n=29")
+    mode.add_argument("--carry-pair", action="store_true", help="count a last pair as a center, n up to 29")
+    args = parser.parse_args()
     profiles()
     for flip in (False, True):
-        total = visit((), {(0, 0): 1}, {(0, 0): 1}, flip, extra)
-        assert total == (55800 if extra else 395560)
+        total = visit((), {(0, 0): 1}, {(0, 0): 1}, flip, args.extra_owner, args.carry_pair)
+        expected = 55800 if args.extra_owner else 395560
+        assert total == (451360 if args.carry_pair else expected)
         print("change" if flip else "repeat", total)

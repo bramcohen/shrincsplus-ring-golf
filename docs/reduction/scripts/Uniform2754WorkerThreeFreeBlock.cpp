@@ -26,9 +26,18 @@ constexpr bool extra = true;
 #else
 constexpr bool extra = false;
 #endif
-constexpr int limit = extra ? 29 : 28;
+#if CARRY_PAIR
+constexpr bool carry = true;
+#else
+constexpr bool carry = false;
+#endif
+static_assert(!carry || !extra);
+constexpr int limit = extra || carry ? 29 : 28;
 constexpr int masks = 1 << days;
 constexpr int events = masks * masks;
+constexpr int prefix = events / 4;
+constexpr int rows = events + (carry ? 3 * prefix : 0);
+constexpr int shift = carry ? 2 : 0;
 constexpr Mass unit = 2048;
 constexpr Mass fee_scale = 1UL << 24;
 constexpr Mass physical_scale = 9UL << 13;
@@ -105,6 +114,12 @@ Row physical(int profile, int rank, int changes) {
 
 // A base-four digit chooses no condition or avoidance of D,H or D,C or D,H,C.
 int forbidden(int index) {
+    // Three extra last-day rows avoid H, C or both, leaving D unrestricted.
+    if (index >= events) {
+        int pattern = index / prefix - 3;
+        int hot = 1 << (2 * days - 1), cold = 1 << (3 * days - 1);
+        return forbidden(index % prefix) | (pattern & 1 ? hot : 0) | (pattern & 2 ? cold : 0);
+    }
     int mask = 0;
     for (int d = 0; d < days; ++d) {
         int choice = (index >> (2 * d)) & 3;
@@ -132,7 +147,7 @@ struct Linear {
 };
 
 struct Type {
-    std::array<Linear, events> left;
+    std::array<Linear, rows> left;
     std::array<Linear, masks> right;
 
     Type(int profile, const Histogram& h, int changes) {
@@ -142,7 +157,7 @@ struct Type {
             auto p = physical(profile, rank, changes);
             Row u;
             follow(u, 0, false, rank, 0, book_scale, true, profile == 0);
-            for (int s = 0; s < events; ++s)
+            for (int s = 0; s < rows; ++s)
                 left[s].collect(p, forbidden(s), h[i] * (book_scale >> 13));
             for (int s = 0; s < masks; ++s)
                 right[s].collect(u, s, h[i] * 9);
@@ -152,18 +167,19 @@ struct Type {
 };
 
 struct State {
-    std::array<Integer, events> p;
+    std::array<Integer, rows> p;
     std::array<Integer, masks> u;
 
     void append(const Type& law) {
         Integer temp;
-        for (int i = 0; i < events; ++i) law.left[i].multiply(p[i], temp);
+        for (int i = 0; i < rows; ++i) law.left[i].multiply(p[i], temp);
         for (int i = 0; i < masks; ++i) law.right[i].multiply(u[i], temp);
     }
 };
 
 struct Constants {
     Integer coefficient[days + 1][days + 1];
+    Integer shifted[days + 1][days + 1];
     Integer bias, mask;
 
     void set(int n) {
@@ -174,12 +190,16 @@ struct Constants {
                 Integer k = 1;
                 for (int i = 0; i < s; ++i) k *= cold - static_cast<int>(fee_scale);
                 for (int i = s; i < days; ++i) k *= fee_scale;
-                if (m > s) k = k / fee_scale * (fee_scale + (m - s) * warm);
+                if (m > s) {
+                    Integer term = k / fee_scale * ((m - s) * warm);
+                    if constexpr (carry) shifted[m][s] = term;
+                    else k += term;
+                }
                 coefficient[m][s] = k;
             }
         }
-        mask = (Integer(1) << (width * (n + 1))) - 1;
-        for (int j = 0; j <= n; ++j) mpz_setbit(bias.get_mpz_t(), width * (j + 1) - 1);
+        mask = (Integer(1) << (width * (n + shift + 1))) - 1;
+        for (int j = 0; j <= n + shift; ++j) mpz_setbit(bias.get_mpz_t(), width * (j + 1) - 1);
     }
 };
 
@@ -198,10 +218,16 @@ struct Check {
         ++cases;
         tests += masks * (n + 1);
         auto p = row.p;
+        if constexpr (carry) {
+            // Both alternate sites, whether or not a direct hit was granted.
+            for (int s = 0; s < prefix; ++s)
+                p[events + s] = p[s] - p[events + s] - p[5 * prefix + s] + p[6 * prefix + s];
+        }
         // Replace the four entries in dimension d by two. Keep the 0 and
         // 1 positions. Remaining indices with a digit 2 or 3 are unused.
-        for (int jump = events / 4; jump; jump /= 4) {
-            for (int i = 0; i < events; i += 4 * jump) {
+        for (int jump = prefix; jump; jump /= 4) {
+            int end = events + (carry && jump < prefix ? prefix : 0);
+            for (int i = 0; i < end; i += 4 * jump) {
                 if (i & 0xaaaa) continue;
                 for (int k = i; k < i + jump; ++k)
                     p[k + jump] = p[k] - p[k + jump] - p[k + 2 * jump] + p[k + 3 * jump];
@@ -213,13 +239,26 @@ struct Check {
             for (int d = 0; d < days; ++d)
                 if (m & (1U << d)) index |= 1 << (2 * d);
             Integer delta = -(p[index] << (24 * days));
+            Integer warm;
             for (unsigned s = m;; s = (s - 1) & m) {
                 delta += f.coefficient[std::popcount(m)][std::popcount(s)] * row.u[s];
+                if constexpr (carry) {
+                    if (s != m)
+                        warm += f.shifted[std::popcount(m)][std::popcount(s)] * row.u[s];
+                }
                 if (!s) break;
+            }
+            if constexpr (carry) {
+                // Degree n+2-exit. Add one center for the last pair on the left,
+                // two on a warm term on the right, and none on ordinary paths.
+                Integer pair = p[events + index % prefix] << (24 * days);
+                delta += pair;
+                delta <<= 2 * width;
+                delta += warm - (pair << width);
             }
             // Coefficient j counts j off at exit. Prefix sums check all
             // thresholds on the complementary number still on center.
-            for (int j = 1; j <= n; j *= 2) {
+            for (int j = 1; j <= n + shift; j *= 2) {
                 delta += delta << (width * j);
                 delta &= f.mask;
             }
@@ -269,8 +308,8 @@ int main(int argc, char** argv) {
     Check check;
     if constexpr (days == 3) {
         check.run(changes, {});
-        assert(check.cases == (extra ? 278256 : 1344904));
-        assert(check.tests == (extra ? 66781440 : 268980800));
+        assert(check.cases == (carry ? 1623160 : extra ? 278256 : 1344904));
+        assert(check.tests == (carry ? 335762240 : extra ? 66781440 : 268980800));
     } else {
         Histogram h;
         int pairs = 0;
@@ -279,8 +318,8 @@ int main(int argc, char** argv) {
             check.run(changes, h);
             ++pairs;
         }
-        assert(pairs == 71 && check.cases == 71 * (extra ? 465 : 4495));
-        assert(check.tests == 71 * (extra ? 223200 : 1582240));
+        assert(pairs == 71 && check.cases == 71 * (carry ? 4960 : extra ? 465 : 4495));
+        assert(check.tests == 71 * (carry ? 1805440 : extra ? 223200 : 1582240));
     }
     std::cout << days << " days, changes " << changes << ", histograms " << check.cases
               << ", comparisons " << check.tests << '\n';
