@@ -173,3 +173,37 @@ Added 25 December after the joint-search modules were published, by the same rea
 | A10 tree search | `ms_go`, `ms_search` and its blocks; for the joint search `u1_offers`, `u_stop`, `u_offer`, `u_word`, `u_hit`, `u2_root` |
 
 With the contracts on main, the one-at-a-time use of the tables rests on a theorem for the lower trees as well. Still missing is any statement about the caller: two searches in succession.
+
+### 7. The 2,754 sign image as a whole: what is proved and what is assumed
+
+Read from the sources by a second reader; no proof bodies were checked.
+
+**Top statement.** `Startup.run` ([Alias29SignPhysical.lean](../src/Alias29SignPhysical.lean) 29) gives the output, compression count and cycle bound of the whole sign run from one hypothesis, `Links` ([Alias29SignExec.lean](../src/Alias29SignExec.lean) 27), which has three fields. Nothing on main applies `Startup.run`.
+
+| Field of `Links` | What it covers | Status |
+| --- | --- | --- |
+| `tree` | the top tree build including its search | proved from a proved search contract (`engines`, `sharedPhysical`, `RetainFull.physical`) |
+| `attempts` | one whole attempt: hot block, `hs_pre0`, the ring, `ht_sign`, `pack_sig` | not supplied by any declaration |
+| `guard` | the loop invariant at the start | hypothesis |
+
+**Inside one attempt.** The only route to `attempts` is `Contracts.implements`, and `Contracts` has three fields: `first` (the ring), `second` (all of `ht_sign` to its return, for all three lower trees, as one hypothesis), `last` (`PackOk`, the packing routine). No `Contracts` value is constructed.
+
+- `first`: the ring chain is proved end to end given the layer-0 search contract and `Ring.Conditions` (`Ring.remainingWith`, [Alias29RingBridge.lean](../src/Alias29RingBridge.lean) 19). The search contract is proved (`msUF`) but nothing applies `remainingWith` to it, and no proof of `Conditions` for a particular invariant was found. `Conditions` includes the layer-0 count table being in memory, as a hypothesis.
+- `second`: the lower-tree search contract `msU` is proved and has no consumer. Following the ring chain as the worked example, a lower-tree caller needs eleven statements; one exists.
+
+| # | Statement needed for a lower-tree caller | On main |
+| --- | --- | --- |
+| 1 | entry state for layer l (pc, stack, seed, layer word, rodata) | no |
+| 2 | run from `ht_sign` to the search call, writing the control block (`UBAt`, `UpAt` as conclusions) | no; both are only premises |
+| 3 | count table of layer l+1 in memory at the call | no; the ring assumes layer 0 only |
+| 4 | tree data for tree l at its heap before the call | no; defined for ring heights only |
+| 5 | call and support structures at the search entry | no |
+| 6 | numeric limits for l in 0 to 2 | no |
+| 7 | the search itself | yes (`msU`), unused |
+| 8 | return, register restore, path selection, frame | no |
+| 9 | `hs_path`, `hs_pad`, `hs_again`, `ht_open3` | no; labels only |
+| 10 | the layer loop joining three runs and its exit | no |
+| 11 | `pack_sig` | no; `PackOk` is a definition used as a hypothesis |
+
+So the 2,754 line does not have a hypothesis-free sign theorem either: the top tree, the hot block, `hs_pre0`, the ring given its conditions, and all three search contracts are proved; `ht_sign` around its searches and the packing are assumed. For 2,752 this bounds what can be ported: the eleven rows above have to be written for either image, and rows 3 and 4 are where the 2,752 layout choices (table model, entries region) enter.
+
