@@ -2544,6 +2544,7 @@ globs = [
   "SignRunResult",
   "SignSharedLinks",
   "SignStartInvariant",
+  "SignStartupGuard",
   "Signal",
   "Signing131",
   "Signing2755",

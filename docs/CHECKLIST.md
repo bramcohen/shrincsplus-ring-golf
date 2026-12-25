@@ -708,6 +708,7 @@ Reuse layers for new images (unchanged from the 24 Dec read): (a) generic machin
   - [~] A producer of `Links` (`src/Alias29SignExec.lean:27`) for the in-Lean sign run: `links` (`src/Alias29TreeCommon.lean:69`)
     - [~] `tree`: from `Shared` via `sharedPhysical` (`src/Alias29SrVerified.lean:18`); its closure includes excluded modules (`tables/EXCLUDED.csv:215`, :218, :2)
     - [~] `guard`: `done_sp`, compiled in a scratch build 24 Dec (`rfl`; axioms `propext`, `Quot.sound`); not on any branch
+      - [SignStartupGuard.lean](../src/SignStartupGuard.lean) derives the seed words from the loader and preserves the input words, top heap and retained cache through startup and retry. Given the startup block projections and frames, `guard_iff` reduces this guard for all salt answers to x2 = 0xff6000 at tree return. `Retain.Present.sp` supplies it for the reference layout. `Picked.At` alone omits x2. Applying the result to the excluded image and establishing the guard on each paid miss remain open.
     - [ ] `attempts`: `Loop.Implements` per step
       - [ ] ring exit: composed memory-frame lemma for `Reached`, spill-slot contents, step theorems for `bgs_sign` words 217 to 269, the x16 decision, the two-way exit lemma
       - [ ] hypertree-sign run and `pack_sig` (`PackOk`): no step theorem, block or `CodeAt` on `main`
