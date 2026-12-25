@@ -162,8 +162,7 @@ def FreshVisit {Out : Type} (visit : Salt → BitVec 256 → Digest.Place →
     (foot : Digest.Place → Stage → Set D) : Prop :=
   ∀ (n k : ℕ) (fs : History Digest.Place) (x : RetryPrefix.Env D (2^25)),
     ReadyStrong s mark visit
-      (fun x => evalWithAnswerFn (extend D ∅ x.1) (pure false : OracleComp HashSpec Bool) = false)
-      (n+1) (k+1) fs x →
+      (fun _ => True) (n+1) (k+1) fs x →
     ∀ a p, Digest.select mark fs a = some p → ¬ Digest.used fs p →
       ∃ v : FreshRetry.Visit (D → BitVec 256), ∀ w : D → BitVec 256,
         retried (Refresh.frame (job mark visit) s n fs (lockedRun s base foot fs) x (a, w)) = 1 →
@@ -178,14 +177,11 @@ def toyReach : RunReach (D := D) s (toyVisit u1 u2) where
   outside_full := fun h salt a p q hq _ hD => toy_outside_full u1 u2 h salt a p q hq hD
 
 /-- `Gate` for the toy with `lost := pure false`, from `family` and the one hypothesis `fresh`. -/
-def toyGate (hu1 : u1 ∉ Set.range (message s)) (hu2 : u2 ∉ Set.range (message s))
+theorem toyGate (hu1 : u1 ∉ Set.range (message s)) (hu2 : u2 ∉ Set.range (message s))
     (fresh : FreshVisit (D := D) s mark (toyVisit u1 u2) ∅ (toyFoot u1 u2)) :
     Gate (D := D) s mark (toyVisit u1 u2) (pure false : OracleComp HashSpec Bool) ∅
       (toyFoot u1 u2) where
-  good_table := fun x _ => by simp [evalWithAnswerFn_pure]
-  good_free := fun fs r x y _ _ => by simp [evalWithAnswerFn_pure]
-  family := fun h _ => toy_family s mark u1 u2 hu1 hu2 h
-  fresh_visit := fresh
+  Gate.ungated (fun h => toy_family s mark u1 u2 hu1 hu2 h) fresh
 
 /-- The footprint after a failure at stage 1 is strictly inside the one after stage 2. -/
 theorem toy_strict (hne : u1 ≠ u2) (hD2 : u2 ∈ D) (p : Digest.Place) :
