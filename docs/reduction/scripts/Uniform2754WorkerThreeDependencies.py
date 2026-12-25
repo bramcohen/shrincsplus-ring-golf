@@ -1,8 +1,9 @@
-"""Exact secondary limits and ten-load pool arithmetic for Dependencies.
+"""Exact secondary limits and seven- and ten-load pool arithmetic for Dependencies.
 
 Run with Python 3.11+. The four input prices are assumptions.
 """
 from fractions import Fraction as F
+from itertools import product
 
 
 def decimal(x, digits=6):
@@ -12,9 +13,31 @@ def decimal(x, digits=6):
     return f"{q//units}.{q%units:0{digits}d}"
 
 
+def freshness():
+    # Test the implication for one final value at a time. The other
+    # encodings do not enter either log or its membership test.
+    replies = (None, 0, 1, 2)
+    entries = list(product(range(2), replies))
+    checked = 0
+    for images in product((None, 0, 1), repeat=3):
+        decode = dict(zip(replies, (None, *images)))
+        for length in range(4):
+            for log in product(entries, repeat=length):
+                machine = [(m, decode[v]) for m, v in log]
+                assert len(machine) == len(log)
+                for m, signature, encoded in product(range(2), range(2), range(3)):
+                    if decode[encoded] == signature:
+                        if (m, signature) not in machine:
+                            assert (m, encoded) not in log
+                        checked += 1
+    assert checked == 27 * 4 * (1 + 8 + 8**2 + 8**3)
+    print("freshness checks", checked)
+
+
 def main():
     if not __debug__:
         raise SystemExit("run without -O")
+    freshness()
     # Released status, true flag and two empty tickets, at the cited revision.
     a, i, radius, mark = 6, 1, 1, False
     born = 4 * a + i + 1
@@ -48,6 +71,19 @@ def main():
     print("Maximum low from flexible", max_low)
     print("Ten-load pool", pool)
     print("Seven-load pool", seven_pool)
+    # Posted price excludes the truncation fee. Charge it once in the low bound.
+    posted = F("958.914184783") + F("103.713903664")
+    retained = posted + F("0.123")
+    updated_low = retained + three + other
+    updated_high = F("569.156")
+    joint = updated_low + updated_high
+    assert F(596802798, 2**20) < updated_high <= 2731
+    assert posted == F("1062.628088447") and retained == F("1062.751088447")
+    assert other == F("2037.878258")
+    assert 4980 - updated_low == F("9.140004553")
+    assert F("5765.18678") - joint == F("225.170784553")
+    assert joint <= F("5765.18678") <= seven_pool < pool
+    print("Conditional low and joint", decimal(updated_low, 9), decimal(joint, 9))
     for warm in (F("951.624"), F("958.920")):
         low = warm + terminal + three + other + F("0.123")
         total = low + deep

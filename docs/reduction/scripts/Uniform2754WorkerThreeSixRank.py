@@ -52,10 +52,10 @@ def profile(book):
 
 
 # A coefficient stride for exact evaluation in the survivor variable.
-X = 2**448
+X = 2**576
 LIMIT = 128 * 1445
 # Sixteen masks, sixteen words, two versions, and at most eight marked entrants.
-assert 16 * 16 * 2 * 1445 * 128 * 19**8 * LIMIT**19 < 2**432 < X
+assert 16 * 16 * 2 * 1445 * 128 * 28**8 * LIMIT**28 < 2**560 < X
 
 
 def kind(u, b):
@@ -78,6 +78,11 @@ def offered(book, w, v):
             y += 10**j * (w[j] - n)
         result.append(x + (2 << i) * c[y] * X)
     return result
+
+
+@cache
+def power(c, k):
+    return c**k
 
 
 @cache
@@ -107,7 +112,7 @@ def raw(a, wide=False):
 @cache
 def group(a, k, e, l, i, h):
     """Keep the four tags separate. Use the broad rate from six entrants on."""
-    assert 0 <= k + e + l <= 19
+    assert 0 <= k + e + l <= 28
     wide = e + l > 5
     _, data = raw(a, wide)
     ans = [0, 0, 0, 0]
@@ -126,7 +131,7 @@ def group(a, k, e, l, i, h):
         for mask, r, c, offers in data:
             if not wide and mask & d != d:
                 continue
-            val = r * c**k
+            val = r * power(c, k)
             if not wide and ((mask ^ d).bit_count() % 2):
                 val = -val
             for v, (lo, hi, prices) in enumerate(offers):
@@ -150,7 +155,7 @@ def group(a, k, e, l, i, h):
         for s in range(k + e + l + 1):
             digits.append(row % X)
             row //= X
-        assert row == 0 and max(digits) < 2**432
+        assert row == 0 and max(digits) < 2**560
         z.append(digits)
     return z
 

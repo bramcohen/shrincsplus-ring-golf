@@ -8,6 +8,19 @@ As in [Trace](Uniform2754WorkerThreeTrace.md), abbreviate
 `D/`, its `Outer` prefix by `O/`, and `Alias29Column` by `A/`.
 Fix service, opponent and n = Q−2 in [1,2^127].
 
+**Endpoint and status.** The direct route ends at
+[Submission.Security](../../src/ShrincsGolf/Statements.lean) 55–58
+by the [paper corollary below](#from-one-horizon-to-submission-security).
+Its ideal bound at 3 ≤ Q < 2^127 is an open premise. On public
+main at `ce68a3ff1`, [candidateIdealSecure](https://github.com/bramcohen/shrincsplus-ring-golf/blob/ce68a3ff1c531d5a5128d00f267c5d8070f39fc7/src/Uniform2754FinalCandidateSecure.lean#L76-L96)
+and [candidateSecurity](https://github.com/bramcohen/shrincsplus-ring-golf/blob/ce68a3ff1c531d5a5128d00f267c5d8070f39fc7/src/Uniform2754FinalCandidateSecure.lean#L111-L133)
+use [HasCoupling](https://github.com/bramcohen/shrincsplus-ring-golf/blob/ce68a3ff1c531d5a5128d00f267c5d8070f39fc7/src/Uniform2754FinalCandidateSecure.lean#L53-L73). The direct
+argument replaces that input by an expectation bound. It still
+requires a concrete Service, LocalMatches and the comparison to
+the reference law. [Sampling](Uniform2754WorkerThreeSampling.md)
+settles the first line of (12) in its setting. It supplies
+neither an Execution nor the second line.
+
     Pr(win) ≤ Q·2^−127
        ⇐ L ≤ D(n) and the reference experiment comparison
        ⇐ Trace (10) + (12), including the budget for the actual weights.
@@ -25,8 +38,8 @@ See [Threshold §1](Uniform2754WorkerThreeThreshold.md) and Trace §7.
 |---|---|---|
 | Reference experiment | Supply `Uniform2754ImagesKeptCache.Service` and `…Lazy.LocalMatches` (106–112) for every key, context and reachable pick. Bound calls and match the exact optional retry stage. Relate the submitted programs to `…Program.verify` (48–51), signing and keygen. `F/Eager21.experimentBound` (97–101) takes it and uses `F/AllCalls21.allCalls` through `excludedMean`. Specialize at `candidateRun`, `runDomain` and `seed128` as in `F/Run21.fundedRun21` (50–54, 99–100). `F/Fixed21.refreshedMean` (60–69) separately rewrites the placements. | None |
 | Original failure law | With `fixedFailures` and `fixedForest` in `F/Fixed21` (79–81), apply `A/KeyLaws.laws` (40–43) to the original law, `lower k = pure k`, and identical failures. Use the resulting seven bounds in `Laws` for `MomentKeyMass.usableMass` and, for tier transfer, `Alias29ExternalRefined.strongRatio`. | None |
-| Sampled law and tiers | Construct Trace (5)–(7) with the full mask, counting law inside each class, independent starts, digest and tape. `O/MeterDispatch.exact_mask` (48–53) identifies the sets using the predicate equality `O/MeterStamp.seen_same`. Prove Trace (4) or bound the new weak mass. | None |
-| Installed cover, Trace (12) | Prove L ≤ 𝔼 X + b₀ and 𝔼 X ≤ 𝔼(ℓ+H₊+I) + b₁ by actual replay, including verifier reads, first differences, agreeing wins, Late, retry and any residual. For `loss` and `premium` the reference comparison is `O/ServiceSignal.inclusive` (47–49) under `SignalEvents` and `Coupled` (`O/ServiceCopied`, 35). Use one union. | None |
+| Sampled law and tiers | [Sampling](Uniform2754WorkerThreeSampling.md) gives Trace (5)–(6) for the stated early dispatch. For another law construct Trace (5)–(7) with the full mask, counting law inside each class, independent starts, digest and tape. `O/MeterDispatch.exact_mask` (48–53) identifies the sets using the predicate equality `O/MeterStamp.seen_same`. Prove Trace (4) or bound the new weak mass. | None |
+| Installed cover, Trace (12) | With Sampling, L = 𝔼 X. Prove 𝔼 X ≤ 𝔼(ℓ+H₊+I) + b₁ by actual replay, including verifier reads, first differences, agreeing wins, Late, retry and any residual. For `loss` and `premium` the reference comparison is `O/ServiceSignal.inclusive` (47–49) under `SignalEvents` and `Coupled` (`O/ServiceCopied`, 35). Use one union. | None |
 | Local charges and meter | Apply `O/ServicePrice.charge` (69–71) on entire classes. Prove (8) on hidden partitions and (9) on list prefixes, including disjoint groups. `O/MeterIssue.wired` and `O/MeterPayable.capped` support `O/MeterEvaluation.eval_at` (42–49). `O/MeterStamp.tagged` transports alarms at permitted lengths. `O/MeterFlow.in_time` feeds `O/MeterEngine.posted_total`. Trace §5 uses timing directly, `D/LivePath.path`, `path_hash`, `path_other` and `path_sign` (23, 29, 46, 56) for the paths, `D/LiveMove.digest_move` for framed hash and signing in the new induction, and `D/Lists.averaged` for fixed lists. The ordinary step is proved in Trace. | None |
 | Quote bound in (10) | Use the ten-load calculation below, with the relaxed secondary test when needed, or `Physical.fit`. `F/Schedule.strongSchedule` and `weakSchedule` at zero retry exponent bound the preselected quotes by A and 3A respectively. | `high`, `four`, `three`, `other` and caps |
 
@@ -104,6 +117,47 @@ here needs only the actual sum. The series also gives `tripleRows_actual`
 in `Uniform2754LightTriplePrice` (25) and `residual_le` in
 `Uniform2754LightResidualBridge` (18–24) for the other two row sums.
 
+## Updated conditional prices at the original caps
+
+For this calculation change the four and high estimates together.
+Use the posted interface of [candidateIdealSecure](https://github.com/bramcohen/shrincsplus-ring-golf/blob/ce68a3ff1c531d5a5128d00f267c5d8070f39fc7/src/Uniform2754FinalCandidateSecure.lean#L76-L85).
+The [last walk](Uniform2754WorkerThreeLastWalk.md) gives
+103.713903664 µG on the natural deck. Assume the compatible
+offset witnesses, repaired `Current` and `afterNine` of
+[Warm](Uniform2754WorkerThreeWarm.md), and all three remaining
+bills on the same assignment. Use the same `three` and `other`
+targets as in the table. Under the ordered, grouping, reserve,
+selector and terminal premises in [Deep §§2–4](Uniform2754WorkerThreeDeep.md),
+take d1 = 569.156, since 596,802,798 / 2^20 < 569.156.
+
+    fourPrice = 958.914184783 + 103.713903664 = 1062.628088447
+    lo = fourPrice + 1870.230649 + 2037.878258 + 0.123
+       = 4970.859995447
+    lo + d1 = 5540.015995447.
+
+Here fourPrice bounds the posted cost at cut 26, in µG.
+The truncation fee is external to this cost. The retained
+bound is 1062.751088447 and already includes it. Likewise
+2037.878258 includes 9.199.
+
+The original limits now have margins 9.140004553 below 4980
+and 225.170784553 below 5765.18678, with d1 ≤ 2731 as well.
+Hence the original [seven-load price](../../src/Uniform2754ReplaySeven.lean)
+37–40 suffices for the arithmetic. Use [fundedGuideGlobal21](https://github.com/bramcohen/shrincsplus-ring-golf/blob/ce68a3ff1c531d5a5128d00f267c5d8070f39fc7/src/Uniform2754FinalGuideGlobal21.lean#L73-L78)
+to construct the ledger for `netComputed choose` via
+`netComputedLedger` and `netChecks`. In the proof of
+[fundedGlobal21](https://github.com/bramcohen/shrincsplus-ring-golf/blob/ce68a3ff1c531d5a5128d00f267c5d8070f39fc7/src/Uniform2754FinalGlobal21.lean#L57-L96) combine that ledger
+with the four bounds via `combinedLedger`, `actual_split`,
+`retained_exact` and `outsideSigned` to obtain `ready`. Then use
+`replayFits Policy.route21 Policy.sevenPrice.1 ready cap2 cap1`. Its room plus gain is nonnegative since
+
+    5765.18678 ≤ (19453.84271 − 13145.55862) · 138/151.
+
+This only checks the cap arithmetic conditional on those inputs.
+In particular it supplies no ordered schedule, three or residual
+certificate or service. The next calculation records why the
+coarser table above motivates the wider route.
+
 ## Why the low price can exceed 4,980
 
 The original signatures of `ClosedHigh.screenedFits`, `ClosedHigh.replayFits`
@@ -156,7 +210,7 @@ schedule lemmas. Indeed,
 Thus lo + d1 ≤ 45798068487/7550000 suffices. The table gives
 **5997.712813**, leaving **10306734977/151000000 > 68.256523**.
 
-**This calculation needs the ten-load direct price from the series.**
+**For the coarser table this calculation needs the ten-load price.**
 Using main’s `Policy.sevenPrice.1` (`ReplaySeven`, 37–40) instead gives
 
     (19453.84271 − 13145.55862) · 138/151 = 43527160221/7550000.
@@ -191,5 +245,145 @@ Tier-preserving subassignments inherit < 0.024063 ppm. See
 Trace §§2,7 and its [exact script](scripts/Uniform2754WorkerThreeTrace.py).
 The direct bridge uses no `Refined.blend`. The alternative
 `F/FixedLoss.mixed_horizon_fixed` (29–52) calls it at line 44 and requires
-the keywise pay bounds and bridge of Trace §7. Neither route
-supplies `F/Messages21` receipts, size, cost or boundary horizons.
+the keywise pay bounds and bridge of Trace §7. The next corollary handles
+the boundary horizons under explicit program premises.
+
+## From one horizon to submission security
+
+This is a sufficient **paper corollary** for the direct route.
+It also gives a way to state the missing program comparison when
+signature buffers have different sizes. Use the public definitions
+at `50e50bc75`. Let M be `machinePrograms sub` for the intended
+submission and J one fixed triple of ideal programs with the same public key,
+secret key, message and hash types. Write M and J also for their
+program evaluations at a fixed hash h. Each program returns an
+optional output. Count calls as in [Contest](../../src/Alias29ColumnContest.lean) 382–430,
+including repeated queries.
+
+Assume the following three inputs.
+
+1. For **every** ideal player and **every** 3≤Q<2^127 the ideal
+   experiment satisfies the hypotheses leading to Trace (2), (10)
+   and (12) on the same service, opponent, horizon and law.
+   Thus its win probability within Q is at most Q·2^−127.
+   Prices, laws, schedules and the service must belong to this J.
+   The dispatch, game choices, replay and error estimates can
+   depend on the player and Q. [Sampling](Uniform2754WorkerThreeSampling.md)
+   supplies the first line of (12) in its setting.
+2. On every machine win at least three calls are necessary.
+   A sufficient test is that for every h,sk, successful key
+   generation of pk and any successful machine verification at
+   that pk, the two call counts sum to at least three.
+3. At each h the two programs agree as described below, with
+   ideal call counts at most the corresponding machine counts.
+
+Then [Submission.Security](../../src/ShrincsGolf/Statements.lean)
+55–58 holds.
+
+### Program comparison
+
+With equal sizes use [security_of_ideal_ge](https://github.com/bramcohen/shrincsplus-ring-golf/blob/ce68a3ff1c531d5a5128d00f267c5d8070f39fc7/src/Uniform2754FinalCandidateSecureMachine.lean#L86-L108)
+at Q ≥ 3. Its ideal premise quantifies over all players and
+all such horizons. Input 1 and the trivial large-Q bound give
+that premise. Supply the output equality and call inequality
+there. The older [security_of_ideal](../../src/Alias29ColumnContest.lean)
+563–580 takes full `IdealSecure`, including small Q. For the
+comparison at a single Q one can also use its proof via
+`counted_event_le`, `budget_dom` and `game_dom`.
+
+The following more general comparison with encoders and decoders
+is **paper only**. Use two fixed public maps at each public key pk and
+message m. A map `enc` sends a machine signature to an ideal
+signature. A map `dec` sends an optional ideal signing reply to
+an optional machine reply. Require `dec(none)=none`. The maps
+use no oracle calls. Write subscripts only where necessary.
+
+* Key generation agrees on its optional output. The ideal
+  call count is no larger on machine success.
+* At the same sk and each message m, the two signing replies
+  satisfy `M.sign = dec(J.sign)`, with the ideal call count no
+  larger. Use the pk just generated. Include failures.
+* For every machine signature b accepted at pk,m, the ideal
+  verifier accepts enc(b) at pk,m using no more calls, and
+  dec(some enc(b)) = some b. This last identity is needed only
+  on the stated accepting inputs.
+
+These conditions are universal in h,sk and the indicated
+inputs. The identical-size special case follows by the
+identity maps. In particular no injection of all long signing
+outputs into a shorter buffer is required.
+
+**Proof of comparison.** Given a machine player, make an ideal
+player that runs it, forwarding its coin and hash queries.
+For a signing request forward m once and return the decoded
+reply. On its final output preserve absence or return the
+same message with signature enc(b). This defines an ideal player
+by the query and continuation rules of
+[Adversary](../../src/ShrincsGolf/Security.lean) 26–43. The
+translation uses only public inputs and the answers provided
+to the ideal player.
+
+At fixed h take the same key and the same coins. After
+successful machine key generation both players see the same
+pk. Induct on the interaction. At a coin or hash request
+the queries and replies agree. At a signing request the
+decoded reply agrees by hypothesis. Thus the next player
+state agrees in each case and the ideal call count stays
+no larger. The ideal log has the same messages in order and
+the machine log is its entrywise decoding, failures included.
+This uses [signingOracle and interact](../../src/Alias29ColumnContest.lean) 52–60.
+
+On a machine win the length test therefore holds on the ideal
+side. If the ideal log contained (m,enc(b)), the corresponding
+decoded entry would be (m,b), contradicting machine freshness.
+This is the pair test in [SigningLog](../../src/ShrincsGolf/Security.lean)
+61–70. The ideal final verification succeeds within the machine
+cost. These facts give the desired event inclusion for
+[checkForgery and game](../../src/Alias29ColumnContest.lean) 62–74. Equivalently, on the
+two computations with fixed h and shared coins the machine
+win indicator at cutoff Q is bounded by the ideal one. A
+failed machine key generation, missing output or rejected
+verification has zero indicator and needs no comparison of
+the remaining costs. Take expectations at each h and apply
+[counted_event_le](../../src/Alias29ColumnContest.lean) 364–371 to the two whole games.
+Together with [machine_experiment](../../src/Alias29ColumnContest.lean) 120–122 this
+bounds the submitted experiment at Q by the ideal experiment
+at the **same** Q.
+
+### Endpoints
+
+Fix any machine player and integer Q≥1. For 3≤Q<2^127 use
+the comparison and input 1, with n=Q−2. Apply
+[normalize](../../src/Alias29ColumnSecurity.lean) 48–53 to put the bound in the units
+of the submission. For Q≥2^127 the target is at least one.
+For Q=1,2 use input 2. Under its sufficient test, every winning
+path at fixed h pays for both successful programs and every
+other count is nonnegative. Hence the event has probability
+zero at fixed h and [counted_event_bound](../../src/Alias29ColumnContest.lean) 373–378
+gives zero in the experiment. A simpler sufficient premise
+is a uniform floor of three on machine key generation alone,
+by [security_below_keygen_of](../../src/Alias29ColumnContest.lean) 582–600 applied to M.
+Neither small case needs a lower bound on ideal key generation.
+This proves the universal statement.
+
+### What must still be instantiated
+
+[Kept.size](../../src/Uniform2754ImagesKeptBytes.lean) 10–12 is 2,754, and
+[programs](../../src/Uniform2754ImagesKeptProgram.lean) 48–55 has that size.
+A change of signature size requires an actual comparison or a
+matching ideal service and proof at the new size. Padding alone
+proves none of the signing or verification conditions. A change
+of scan parameters also requires checking the laws, constants
+and replay for the chosen service. This corollary constructs
+no code images, service, maps, call floor or `LocalMatches`
+witness. It bypasses the specific `F/Messages21` receipts under
+input 1. Calling that theorem would still require its receipts.
+
+For a finite check of the freshness implication,
+[the script](scripts/Uniform2754WorkerThreeDependencies.py)
+uses two messages, two machine signatures, three ideal
+signatures and the failure reply. It tests every decoder,
+every proposed encoding of a final signature satisfying the
+stated inverse condition, and all logs of length at most three.
+It checks both lifetime counting and preservation of freshness
+on the translated final output.

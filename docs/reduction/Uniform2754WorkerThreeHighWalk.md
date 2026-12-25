@@ -29,6 +29,8 @@ The remaining references sum to 79.723104598 µG. Thus at most
 7.754716694 µG of signed excess is available on these nine loads.
 At their indices `joined` uses `measured`. Extending the subtotal
 argument to them requires separate prefix checks.
+[Last walk](Uniform2754WorkerThreeLastWalk.md) gives those checks
+and bounds the nine loads by 73.612818956 µG.
 
 ## 1. Which rows to pair
 
@@ -121,7 +123,8 @@ For the other signed coefficients use these field bounds.
   and a multiplier at most 16·8. The two falling factorials
   together select at most eight entrants. Each reserve uses
   two entrants and costs at most (128R)² by Six §2.
-  Use 448-bit fields.
+  Thus 448-bit fields suffice here. The script now uses 576-bit
+  fields to also cover loads through 28.
 * For the [last book](scripts/Uniform2754WorkerThreeMenuRank.py),
   2025 · (32400 · 4096)^19 < 2^524. This bounds each unsigned
   mask before the signed subset sum of Menu §4. Use 560-bit

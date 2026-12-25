@@ -1,6 +1,7 @@
 """Regenerate, compare, or audit the eleven rank catalogues.
 
-Run from trade2755. By default this compares generated Lean source text.
+--lean-slots DIR writes only the 38 proof modules that consume Lean slot data.
+The original modes compare or write literal Lean sources in the working directory.
 --write updates the generated modules. --audit additionally checks exact
 source hashes in the local Lean run log, including RSS and elapsed CPU.
 """
@@ -18,14 +19,16 @@ def catalogues():
     yield 16, 8, 1, 2
 
 
-def modules():
+def modules(lean_slots=False):
     for u, b, n, step in catalogues():
         name = f"Uniform2754ChainRimHistU{u}B{b}N{n}"
         positions = [] if step == 16 else list(range(0, 16, step))
         for lo in positions + [None]:
+            if lean_slots and lo is None and step < 16:
+                continue  # This catalogue already has a wrapper in src/.
             suffix = "" if lo is None else f"At{lo}"
             with contextlib.redirect_stdout(io.StringIO()) as out:
-                emitAll(u, b, n, lo, step)
+                emitAll(u, b, n, lo, step, lean_slots)
             yield Path(name + suffix + ".lean"), out.getvalue().encode()
 
 
@@ -33,7 +36,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--audit", action="store_true")
+    parser.add_argument("--lean-slots", type=Path, metavar="DIR",
+                        help="write proofs using Lean data to a new directory")
     args = parser.parse_args()
+    if args.lean_slots is not None:
+        if args.write or args.audit:
+            parser.error("--lean-slots cannot be combined with --write or --audit")
+        try:
+            args.lean_slots.mkdir()
+        except FileExistsError:
+            parser.error("--lean-slots requires a new output directory")
+        for path, expected in modules(lean_slots=True):
+            (args.lean_slots / path).write_bytes(expected)
+        return
     latest = {}
     if args.audit:
         with open("alias29_lean.jsonl") as rows:

@@ -89,9 +89,9 @@ def selected(k, e, l, off):
 
 def terminal_fees(q):
     """Build the final contraction for this load, with caches local to the run."""
-    assert 3 <= q <= 19
+    assert 3 <= q <= 28
     scale = divisor(q)
-    minimum = 2 if q <= 7 else 1
+    minimum = 2 if q <= 7 else int(q <= 19)
     for d, k, big in product(range(4), range(q + 1), range(1 + int(q > 12))):
         # A paid word has at most four bits, and front uses mu at most twice that.
         for mu in range(min(k, 8) + 1):
@@ -135,7 +135,7 @@ def terminal_fees(q):
                 p = u + t
                 for l in range(n - u + 1):
                     D = l + h
-                    if D < minimum:
+                    if D < minimum or p > 25:
                         continue
                     y = t if quiet else max(0, t - 1)
                     total[u, l] += unit * tariff(r, d, m, k, s, p, y, k + x + u - h, D)

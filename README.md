@@ -14,14 +14,14 @@ other documents and what each is for. [docs/CHAIN_PLAN.md](docs/CHAIN_PLAN.md) i
 not a status document. Records of earlier targets and routes are in [docs/archive/](docs/archive/README.md).
 The Lean library and its modules keep the name `Uniform2754` from an earlier 2,754-byte target.
 
-This first import holds the hand-written Lean derivations only. The large generated table modules
-that the derivations import are left out for now; [tables/README.md](tables/README.md) lists them.
+Some derivations import generated tables omitted from the source tree.
+[tables/README.md](tables/README.md) lists the exclusions and how to regenerate the rim proofs.
 
 ## Layout
 
 | Path | Contents |
 |---|---|
-| `src/` | 14,221 `.lean` files, 66.2 MiB (counted 24 December): the hand-written derivation modules, the 7 vendored upstream modules, and the aggregate root `Uniform2754Roots.lean`. The 1,925 generated table modules listed in `tables/EXCLUDED.csv` (495.0 MiB) are not included (see `tables/`). Module names equal file names (`src/<Module>.lean`, dotted names as `src/A/B/C.lean`). |
+| `src/` | 15,997 `.lean` files, 69.5 MiB at `8d8dc10b`, including the vendored sources and the aggregate root `Uniform2754Roots.lean`. The 1,925 generated table modules listed in `tables/EXCLUDED.csv` (495.0 MiB) are not included (see `tables/`). Module names equal file names (`src/<Module>.lean`, dotted names as `src/A/B/C.lean`). |
 | `src/ShrincsGolf.lean`, `src/ShrincsGolf/` | The 7 upstream shrincs.golf modules the proofs import (`ShrincsGolf`, `.Statements`, `.Security`, `.Programs`, `.Riscv`, `.Oracle`, `.Parameters`), vendored unchanged from commit `1803805f94703c83f68110b5fda3eb326ce41557` (Apache-2.0, see the `LICENSE` and `THIRD_PARTY_NOTICES.md` next to them). |
 | `src/ShrincsGolfCandidate/Bgs4/` | 17 modules copied unchanged from the bundled `submission/` (not found, to be traced) of shrincs.golf at the pinned commit (Apache-2.0, see the `LICENSE` and `THIRD_PARTY_NOTICES.md` next to them). They are not importable from the upstream Lake package, so they are compiled here. |
 | `tables/` | [README.md](tables/README.md) and `EXCLUDED.csv`: the 1,925 generated table modules that are not included, with their sizes and the generator each one names. |
@@ -32,25 +32,26 @@ that the derivations import are left out for now; [tables/README.md](tables/READ
 
 ## What builds now
 
-Every module in `src/` is a hand-written derivation, byte-identical to the development tree.
-A module builds once every module in its import closure is present:
+Run `python3 tools/buildable.py --roots` to see the status of each of the 55 imports
+of [Uniform2754Roots](src/Uniform2754Roots.lean). At `8d8dc10b`:
 
-- **9 of the 55 roots build end to end now.** None of their closures imports a table:
-  `Uniform2754ChainCount` (6 modules),
-  `Uniform2754ChainSlot` (1 module),
-  `Uniform2754ChainStorePack` (1 module),
-  `Uniform2754ChainWitness` (1 module),
-  `Uniform2754HighDeep` (1 module),
-  `Uniform2754HighEndpointMaclaurin` (1 module),
-  `Uniform2754HighSourceOrderedHelper` (2 modules),
-  `Uniform2754HighSourceOrderedKernelCoarse` (4 modules),
-  `Uniform2754HighSourceOrderedSuper` (6 modules).
-- **The other roots await the tables.** 1,625 derivation modules import a table directly and
-  8,631 reach one transitively. Until the tables are back, there are two ways forward:
-  - regenerate them locally into `src/` with the scripts in `generators/`. Only 47 of the
-    1,925 table headers name their generator (recorded in `tables/EXCLUDED.csv`); for the others
-    the producing script still has to be matched by table family (see `generators/` and `docs/`);
-  - or wait for the Lean definitions that are replacing the tables, which are in progress.
+- **16 roots have complete local imports.** The tool calls these `buildable`.
+  It does not check external packages or run Lean.
+- **30 roots are present but depend on excluded tables.**
+- **9 roots are themselves excluded tables.**
+
+The [CI smoke check](.github/workflows/ci.yml) selects nine of those 16 roots,
+plus changed modules with complete local imports on pull requests. A passing
+[smoke run](https://github.com/bramcohen/shrincsplus-ring-golf/actions/runs/51666306031)
+does not mean all 16 roots have been checked.
+
+`python3 tools/check_imports.py` scans every `src/` header, including files outside the
+root closures. It recognizes the package roots in `tools/build.py` without checking installed
+packages. It lists unresolved names and their direct importers, then reports exclusions with
+no direct importer (informational only). The unresolved names must match
+[`tools/missing_imports.txt`](tools/missing_imports.txt) exactly. Delete a name when its
+source is restored, its table is listed, or its last import is removed. CI also compares
+against the base revision with `--base-allowlist` so the set can only shrink.
 
 `python3 tools/build.py --missing-tables` lists every table import, with its importers.
 `--check-imports` reports these imports as excluded-table references, separately from unresolved
@@ -87,7 +88,7 @@ lake build $(python3 tools/build.py --external-targets)   # the VCVio/RiscvZkvm 
 lake env python3 tools/build.py Uniform2754HighSourceOrderedSuper
 ```
 
-`Uniform2754Roots` imports all 55 roots and builds only once the tables are present.
+Building `Uniform2754Roots` requires the missing roots and their dependencies.
 
 `tools/build.py` compiles each module with `lean -R src -o .build/<Module>.olean` in dependency
 order and skips modules whose source and imports are unchanged. Pass any module name to check

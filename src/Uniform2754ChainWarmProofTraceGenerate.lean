@@ -1,6 +1,7 @@
 import Alias29Alphabet
 import Uniform2754ChainWarmProofTraceCore
 import Lean.Elab.Term
+import Lean.Meta.AppBuilder
 import Std.Data.HashMap
 
 /-! Generate the warm trace books from Alias29Alphabet, following
@@ -65,30 +66,35 @@ private def row (f : Array Nat) (m n start : Nat) : Except String Nat := do
   if left + f[m]! + s + c + t + d > 620000 then throw "row exceeds the catalogue bound"
   return left + (f[m]! <<< 20) + (s <<< 40) + (c <<< 60) + (t <<< 80) + (d <<< 100)
 
-/-- Assign row numbers in first-occurrence order. Each frequency fits in
-11 bits because even the largest alphabet has only 2025 words. -/
-private def histogram (fs : Array (Array Nat)) (m n start : Nat) : Except String Bin := do
+/-- Assign row numbers in first-occurrence order. Pack one index per word,
+including repeats. Indices and frequencies both fit in 11 bits: at most 2025 words. -/
+private def histogram (fs : Array (Array Nat)) (m n start : Nat) : Except String (Nat × Bin) := do
   let mut tags : Std.HashMap Nat Nat := {}
   let mut rows := 0
   let mut freq := 0
-  for f in fs do
+  let mut bins := 0
+  for f in fs, j in [:fs.size] do
     let code ← row f m n start
     let i := tags.getD code tags.size
     if i == tags.size then
       tags := tags.insert code i
       rows := rows + (code <<< (120*i))
     freq := freq + (1 <<< (11*i))
-  return ⟨rows, freq, tags.size⟩
+    bins := bins + (i <<< (11*j))
+  return (bins, ⟨rows, freq, tags.size⟩)
 
-private def put (m : Nat) (bin : Bin) (next : Book) : Book :=
-  fun i => if i.val = m then bin else next i
+private def put {α : Type} (m : Nat) (value : α) (next : Fin 16 → α) : Fin 16 → α :=
+  fun i => if i.val = m then value else next i
 
-private def constant (bin : Bin) : Book := fun _ => bin
+private def constant {α : Type} (value : α) : Fin 16 → α := fun _ => value
 
-elab "warmBook% " width:num band:num phase:num : term => do
-  let (u,b,n) := (width.getNat, band.getNat, phase.getNat)
+/-- The slot checks need indices; keep them out of the books used by TraceQuote. -/
+private def generate (u b n : Nat) (withIndices : Bool) : Elab.Term.TermElabM Expr := do
   let (alphabet,count,start) ←
     match b, u, n with
+    | 0, 16, 0 | 0, 16, 2 =>
+      unless withIndices do throwError "band zero is only used by rim slots"
+      pure (Alias29.Alphabet.top, 255, 4)
     | 1, 16, 0 | 1, 16, 2 => pure (Alias29.Alphabet.second, 255, 3)
     | 1, 32, 0 | 1, 32, 2 => pure (Alias29.Alphabet.second, 255, 2)
     | 1, 64, 0 | 1, 64, 2 => pure (Alias29.Alphabet.second, 255, 1)
@@ -102,13 +108,22 @@ elab "warmBook% " width:num band:num phase:num : term => do
     let m := 15-j
     match histogram fs m n start with
     | .error msg => throwError "{msg}"
-    | .ok bin =>
+    | .ok (bins, bin) =>
       let value := mkApp3 (mkConst ``Bin.mk) (mkRawNatLit bin.rows)
         (mkRawNatLit bin.freq) (mkRawNatLit bin.size)
-      book := some (match book with
-        | none => mkApp (mkConst ``constant) value
-        | some next => mkApp3 (mkConst ``put) (mkRawNatLit m) value next)
+      let entry ← if withIndices then Meta.mkAppM ``Prod.mk #[mkRawNatLit bins, value]
+                  else pure value
+      let result ← match book with
+        | none => Meta.mkAppM ``constant #[entry]
+        | some next => Meta.mkAppM ``put #[mkRawNatLit m, entry, next]
+      book := some result
   let some result := book | throwError "empty warm book"
   return result
+
+elab "warmBook% " width:num band:num phase:num : term =>
+  generate width.getNat band.getNat phase.getNat false
+
+elab "rimSlots% " width:num band:num phase:num : term =>
+  generate width.getNat band.getNat phase.getNat true
 
 end WarmCore.Generate
