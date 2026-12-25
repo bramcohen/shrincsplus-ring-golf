@@ -68,7 +68,8 @@ def build_graph(mods: list[str], excl: set[str]) -> tuple[dict[str, list[str]], 
                 if imp in missing_mods:
                     missing_mods.add(m)
     except CycleError as exc:
-        sys.exit("local import cycle: " + " -> ".join(exc.args[1]))
+        # graphlib follows dependency -> importer; show the imports as written.
+        sys.exit("local import cycle: " + " -> ".join(reversed(exc.args[1])))
     return local_deps, blocked, missing_mods
 
 

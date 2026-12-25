@@ -23,12 +23,11 @@ class BuildableTest(unittest.TestCase):
 
     def test_cycle_with_excluded_table_is_not_buildable(self):
         (self.src / "A.lean").write_text("import B\nimport Table\n")
-        (self.src / "B.lean").write_text("import A\n")
+        (self.src / "B.lean").write_text("import C\n")
+        (self.src / "C.lean").write_text("import A\n")
         result = subprocess.run([*self.cmd, "--all", "--summary"], text=True, capture_output=True)
         self.assertNotEqual(result.returncode, 0, result.stdout)
-        self.assertIn("import cycle", result.stderr)
-        self.assertIn("A", result.stderr)
-        self.assertIn("B", result.stderr)
+        self.assertRegex(result.stderr, r"import cycle: (A -> B -> C -> A|B -> C -> A -> B|C -> A -> B -> C)")
         self.assertEqual(result.stdout, "")
 
     def test_restored_table_follows_its_own_imports(self):
