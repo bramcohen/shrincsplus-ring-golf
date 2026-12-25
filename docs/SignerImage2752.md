@@ -298,3 +298,15 @@ The cost-carrying layer statement was read with this: the cost equation is deriv
 
 *Two side answers.* The 2,754 ledger's fit is not proved unconditionally for any room on main: every producer takes a deep-bill bound and screening inputs as hypotheses. And the lower-layer statements are not vacuous in their search argument (the search contract is a theorem for the sign image, for the three lower layers) but remain conditional on the call and return specifications, which nothing on main concludes for the sign image.
 
+**The 2,752 byte layout against the packing routine as decoded (a reader's line-up; word counts are rough, from a disassembly script, not designs).** The proposed layout ([reduction/CandidateWire2752.md](reduction/CandidateWire2752.md)) and the existing 2,755 packer agree on more than they differ.
+
+*Same:* the order of the 133 chain items (one plus 46 from the ring, then 21, 22, 21, 22 from the four layers, written by the ring and by the leaf routine during each tree call, layer 3 at the exit); the full radix of every item; the 92-bit salt; 36 path items in four shapes chosen by the same two tests.
+
+*Different:* every split between low strip and high digit (the packer sends 120 low bits per item as whole bytes and collects bit 120 in separate flag fields; the layout keeps 121 bits in the item); the path moduli (all powers of two in the packer; seven that are not in the layout); the nonce radices; the top field and the four leaf-sibling fields in content (see the layout's addendum on the carry); the length of the high number (203 bytes against 156, which needs 51 limbs in place of 40 and still fits its buffer).
+
+*What it would take:* about 120 of the packer's 242 words change, net size within roughly 20 words; the multipliers and shift tables change; almost all of the low block would go through the bit-append path, because only two boundaries of the layout are byte aligned. The one new operation is division of a path item by a modulus that is not a power of two, for which the existing 128-by-64 divider serves. Eight words of the tree routine change if siblings are sent whole.
+
+*Verifier side:* the verify image has an unpacking section and helpers by name, none decoded, and none of their section theorems is used by any proof; the byte-list unpacking specification is not tied to that code.
+
+Not established: that the packer's nonce limbs hold the quantities the layout calls nonces.
+
