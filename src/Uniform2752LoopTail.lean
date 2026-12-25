@@ -104,7 +104,9 @@ theorem local_loop (J : Job Pl Out) (m : Message) (s : MachineState) {fuel slots
     · obtain ⟨i, hi, rfl⟩ := reads n hn a pl q hq' mem
       exact ok.prior i hi
     · exact ok.outside q mem
-  simp only [stepOf, visitAt, Uniform2752.Loop.step, se, hq, hv]
+  simp only [stepOf, visitAt, Uniform2752.Loop.step]
+  rw [se, hq]
+  simp only [hv]
 
 /-- The retry tail of one frame on the carrier of `sampled`. -/
 theorem paid_loop {fuel slots : ℕ} (hn : 2^25 ≤ fuel) (hk : 25 ≤ slots)
