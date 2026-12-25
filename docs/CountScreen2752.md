@@ -1,0 +1,93 @@
+# Hypertree ranks and the 2,752-byte count screen
+
+This is the [§1.3a](CHECKLIST.md) follow-up [requested in #57](https://github.com/bramcohen/shrincsplus-ring-golf/pull/57#issuecomment-8055174668).
+The inputs are the sums 435, 396, 434, 397, with the digit widths and folding schedule
+of the [earlier count](CountScreen2753.md). HT1 keeps 992 leaves. Leaf counts and the
+widths of intermediate search lists do not enter the digit count or the unranker.
+
+## Rank counts
+
+[Uniform2752ScreenCensus.lean](../src/Uniform2752ScreenCensus.lean) defines `newV`,
+`newNX`, `newNS` and `newCT`. Every valid word has a rank in `[0, newNX)`.
+Covering words visit each required pair. The signer and key generator further
+restrict selection to covering words with at most two zero starts.
+
+| Layer | Sum | All words, newNX | Covering, newNS | Screened |
+|---|---:|---:|---:|---:|
+| HT0 | 435 | 3200990800998976256042389329134010 | 3200914182898625213661543311174583 | 3199870010607987969621066592200204 |
+| HT1 | 396 | 3133848225165727269093951078903182 | 3133767108444647209476361534146873 | 3127270784207558939199338161207618 |
+| HT2 | 434 | 3125430406857011707020086152918290 | 3125354490480436377892997946621546 | 3124360516055023266339040816760370 |
+| HT3 | 397 | 3148529139868753445447607718517575 | 3148449763139801128391180769370194 | 3141662660077027915844630148661146 |
+
+HT0 moves from sum 436 to 435. Its rank count agrees with the older
+[`N_HTX 0`](../src/Alias29JointWord.lean#L15), and the largest carry count
+rises from 53,125 to 54,398. HT3's first digit is below 42, so 41 starts
+that chain at zero. The other 21 digits are below 43.
+
+## What the decoder proves
+
+[RankCount](../src/Uniform2752RankCount.lean) partitions bounded words by
+first digit and by the sum of the left half. [Unrank](../src/Uniform2752Unrank.lean)
+follows the split order in [`unrankWots`](../src/Alias29JointWord.lean#L37-L57).
+It puts the odd digit on the left, scans left sums in increasing order, then
+divides the residual rank by the number of right words. The quotient and
+remainder select the two halves, each decoded in increasing digit order.
+An empty block consumes no rank. The selected block always has a positive
+right count. Each digit uses its own width.
+
+For any layer `l < 4` and `i < newNX l`, `unrank_ok` proves every digit
+is within its local width, the sum is `newV l`, and encoding returns `i`.
+Conversely, `rank_ok` recovers every valid word. `unrank_bij` supplies the
+bijection that the earlier search bound took as an input. The implementation
+proof still has to identify the image's rank routine with this decoder.
+
+## Search bounds
+
+[Uniform2752Search.lean](../src/Uniform2752Search.lean) counts uniform
+144-bit draws for each allowed carry. `search_bound` adds the shortage
+allowance, the probability that every independent offer misses the screened
+set and the probability that 14 independent carry-matched draws all miss it.
+
+| Layer | Offers | Carries, newCT | Multiplier numerator over 10¹⁰ | Stage upper bound |
+|---|---:|---:|---:|---:|
+| HT0 | 722181 | 54398 | 11921100467 | 0.9039 × 2⁻¹⁹ |
+| HT1 | 898520 | 55563 | 11974504509 | 0.8241 × 2⁻²³ |
+| HT2 | 1090041 | 55713 | 11976707271 | 0.8614 × 2⁻²⁸ |
+| HT3 | 1328199 | 55304 | 11963683173 | 0.6735 × 2⁻³⁴ |
+
+The offers follow [the public stage inputs](../src/Uniform2753Bridge.lean#L14).
+The last three also equal the output sizes of [HT0](../src/Uniform2752CapsHT0.lean#L15),
+[HT1](../src/Uniform2752CapsHT1.lean#L15) and [HT2](../src/Uniform2752CapsHT2.lean#L15)
+at depth zero. The revised list widths enter the proof of the shortage
+allowance. The table uses [the prior numeric allowances](../src/Uniform2753ScreenRates.lean).
+The implication from the new join certificates, correspondence to actual
+draws and the full signing budget remain open.
+
+## Checking a parameter change
+
+Run the independent script before changing Lean. It tracks visited pairs
+directly, caps start counts at three, and computes all suffix counts in a
+second dynamic program. It checks both endpoints of every nonempty split
+block. The stage arithmetic uses exact fractions and rounds upward at each
+squaring.
+
+```sh
+python3 tools/check_hypertree_2752.py --sums 435 396 434 397 --offers 722181 898520 1090041 1328199
+python3 tools/check_hypertree_2752.py --check
+lake build +Uniform2752Search
+```
+
+The first command accepts trial parameters. The second compares the default
+results with the four literal `Data` rows. The Lean proofs use `decide +kernel`
+only for the finite checks below and for elementary numeric side conditions.
+
+| Check | What must hold |
+|---|---|
+| `geometry`, inherited `firstVisits` | The four sums, lengths and widths agree with the table. Each pair threshold gives the first visit of its chain, or that chain never visits it. The thresholds do not depend on the sum. |
+| `checked` | The sum and total widths are below 1,200, the width product is below 2¹²⁸ and all three computed counts match each row. |
+| `checks` | Counts are positive and ordered. The carry count is maximal for 131 × 2¹²⁰ and the draw intervals fit below 2¹⁴⁴. The multiplier denominator is positive and the numerator rounds up tightly. The miss rate is nonnegative, offers fit in 21 bits, and the rounded stage bound is within the stated share and hence its allowance. |
+
+For different sums, use `row l s` and supply `Census` and `Checks` for the
+new data to `search_bound_of_checks`. The counting identities and both
+directions of the codec proof are parametric. No enumeration of ranks or
+assumption of decoder correctness is needed.
