@@ -180,7 +180,7 @@ def toyReach : RunReach (D := D) s (toyVisit u1 u2) where
 theorem toyGate (hu1 : u1 ∉ Set.range (message s)) (hu2 : u2 ∉ Set.range (message s))
     (fresh : FreshVisit (D := D) s mark (toyVisit u1 u2) ∅ (toyFoot u1 u2)) :
     Gate (D := D) s mark (toyVisit u1 u2) (pure false : OracleComp HashSpec Bool) ∅
-      (toyFoot u1 u2) where
+      (toyFoot u1 u2) :=
   Gate.ungated (fun h => toy_family s mark u1 u2 hu1 hu2 h) fresh
 
 /-- The footprint after a failure at stage 1 is strictly inside the one after stage 2. -/
