@@ -3014,6 +3014,7 @@ globs = [
   "Uniform2752JoinPrice",
   "Uniform2752JoinTails",
   "Uniform2752Joins",
+  "Uniform2752Judge",
   "Uniform2752JudgeAnswer",
   "Uniform2752JudgeAnswer23",
   "Uniform2752Leaf221Glue",
