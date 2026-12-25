@@ -162,9 +162,7 @@ private theorem skip_mass (fs : History Digest.Place) (hj : fs.length < 26) :
   rw [← Finset.univ_product_univ, Finset.expect_product]
   simp only [pointwise, Fintype.expect_const, Finset.expect_sub_distrib]
   rw [Rat.cast_sub, Rat.cast_one]
-  have e : (𝔼 a : BitVec 256, (if ∃ p, Digest.select mark fs a = some p then (1 : ℝ) else 0)) =
-      pr (fun a => ∃ p, Digest.select mark fs a = some p) := rfl
-  rw [e]
+  unfold pr at c2
   linarith
 
 /-- The two local rates at every ready history, averaged over the fresh draw. -/
@@ -240,15 +238,15 @@ theorem moves (cj : CandidateJob s m D mark visit) (loaded : Loaded s m) :
   have grown : cj.locked fs ⊆ cj.locked g := by
     generalize hd : RetryPrefix.attempt (job mark visit) m s D (2^25) n k fs x = d at next
     cases next with
-    | skip g' =>
+    | skip _ =>
       have e : Uniform2752.Loop.step (job mark visit) m (baseOf s (RetryPrefix.table s x)) (2^25)
-          (RetryPrefix.table s x) n fs = .skip g' := hd
+          (RetryPrefix.table s x) n fs = .skip _ := hd
       have eq := skip_shape _ _ _ _ _ _ _ _ e
       subst eq
       exact Set.Subset.rfl
-    | retry g' =>
+    | retry _ =>
       have e : Uniform2752.Loop.step (job mark visit) m (baseOf s (RetryPrefix.table s x)) (2^25)
-          (RetryPrefix.table s x) n fs = .retry g' := hd
+          (RetryPrefix.table s x) n fs = .retry _ := hd
       obtain ⟨p, st, rfl⟩ := retry_shape _ _ _ _ _ _ _ _ e
       exact cj.grow fs p st
   refine ⟨Refresh.Free.previous same' grown, ?_⟩
