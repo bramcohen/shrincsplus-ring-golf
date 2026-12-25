@@ -1,4 +1,4 @@
-"""Exercise the scheduler's missing-row policies on a selected closure."""
+"""Exercise scheduler inputs and missing-row policies on a selected closure."""
 import json
 from pathlib import Path
 import shutil
@@ -19,9 +19,45 @@ class ScheduleTest(unittest.TestCase):
         (root / 'tools').mkdir()
         for name in ('build.py', 'schedule.py'):
             shutil.copyfile(Path(__file__).with_name(name), root / 'tools' / name)
-        table = root / 'times.csv'
-        table.write_text('module,wall_s,cpu_s,peak_mib\nRoot,4,3,10\n')
-        self.cmd = [sys.executable, '-B', root / 'tools/schedule.py', '--table', table, '--json']
+        self.table = root / 'times.csv'
+        self.table.write_text('module,wall_s,cpu_s,peak_mib\nRoot,4,3,10\n')
+        self.cmd = [sys.executable, '-B', root / 'tools/schedule.py', '--table', self.table, '--json']
+
+    def assert_rejected(self, diagnostic, *args):
+        schedule = self.table.with_name('schedule.csv')
+        result = subprocess.run([*self.cmd, '--schedule-out', schedule, *args, 'Root'],
+                                text=True, capture_output=True, timeout=5)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(diagnostic, result.stderr)
+        self.assertNotIn('Traceback', result.stderr)
+        self.assertEqual(result.stdout, '')
+        self.assertFalse(schedule.exists())
+
+    def test_invalid_measurements(self):
+        for column, values in [('wall_s', 'nan,3,10'), ('cpu_s', '4,-1,10'),
+                               ('peak_mib', '4,3,inf'), ('wall_s', ',3,10')]:
+            with self.subTest(values=values):
+                self.table.write_text(f'module,wall_s,cpu_s,peak_mib\nRoot,{values}\n')
+                self.assert_rejected(column)
+
+    def test_invalid_schedule_parameters(self):
+        for option, value in [('--time-scale', '-1'), ('--mem-scale', 'nan'),
+                              ('--cap-gib', 'inf'), ('--budget-hours', '-1'),
+                              ('--mem-add-mib', 'nan'), ('--cap-gib', '1e308'),
+                              ('--budget-hours', '1e308')]:
+            with self.subTest(option=option):
+                self.assert_rejected(option, option, value)
+
+    def test_invalid_adjusted_resources(self):
+        self.assert_rejected('peak', '--mem-add-mib', '-11')
+        self.assert_rejected('time', '--time-scale', '1e308')
+
+    def test_zero_duration_and_adjusted_peak(self):
+        self.table.write_text('module,wall_s,cpu_s,peak_mib\nRoot,0,0,10\n')
+        report = json.loads(subprocess.check_output(
+            [*self.cmd, '--mem-add-mib', '-10', 'Root'], timeout=5))
+        self.assertEqual(report['makespan_s'], 0)
+        self.assertEqual(report['peak_sum_mib'], 0)
 
     def test_no_measurements_in_selected_closure(self):
         for policy in ('p90', 'median'):

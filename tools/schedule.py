@@ -38,7 +38,7 @@ peak exceeds cap/W or the cap, and whether the makespan fits the budget (default
 Deterministic: ties are broken by module name; no randomness, no wall clock.
 """
 from pathlib import Path
-import argparse, csv, heapq, json, statistics, sys
+import argparse, csv, heapq, json, math, statistics, sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import ROOT, EXTERNAL_ROOTS, header_imports, all_modules, excluded_tables, src_path  # noqa: E402
@@ -94,6 +94,17 @@ def closure(deps, roots):
     return seen
 
 
+def nonnegative(value):
+    message = 'expected a finite nonnegative number'
+    try:
+        number = float(value)
+    except (ValueError, TypeError):
+        raise argparse.ArgumentTypeError(message) from None
+    if not math.isfinite(number) or number < 0:
+        raise argparse.ArgumentTypeError(message)
+    return number
+
+
 def read_table(path):
     with open(path, newline='', encoding='utf-8') as f:
         rows = list(csv.DictReader(line for line in f if not line.startswith('#')))
@@ -103,8 +114,12 @@ def read_table(path):
     for r in rows:
         m = r['module'].strip()
         if m in out: sys.exit(f'{path}: duplicate row for {m}')
-        out[m] = {'wall_s': float(r['wall_s']), 'cpu_s': float(r['cpu_s']), 'peak_mib': float(r['peak_mib']),
-                  'source': (r.get('source') or '').strip()}
+        out[m] = {'source': (r.get('source') or '').strip()}
+        for column in ('wall_s', 'cpu_s', 'peak_mib'):
+            try:
+                out[m][column] = nonnegative(r[column])
+            except argparse.ArgumentTypeError as exc:
+                sys.exit(f'{path}: {m}: {column}: {exc}')
     return out
 
 
@@ -184,20 +199,26 @@ def main(argv):
     ap.add_argument('targets', nargs='*', help='modules whose closures to schedule (default: every complete module)')
     ap.add_argument('--table', default=str(ROOT / 'data' / 'build_timings.csv'))
     ap.add_argument('--workers', '-w', type=int, default=2)
-    ap.add_argument('--cap-gib', type=float, default=24.0, help='hard cap on the summed peaks of running modules')
-    ap.add_argument('--budget-hours', type=float, default=10.0)
+    ap.add_argument('--cap-gib', type=nonnegative, default=24.0, help='hard cap on the summed peaks of running modules')
+    ap.add_argument('--budget-hours', type=nonnegative, default=10.0)
     ap.add_argument('--time', choices=['wall', 'cpu'], default='wall', help='column used as module duration')
     ap.add_argument('--priority', choices=['cp', 'topo', 'descendants'], default='cp')
     ap.add_argument('--missing', choices=['p90', 'median', 'zero'], default='p90',
                     help='default for modules with no row (per column, over measured target modules)')
-    ap.add_argument('--mem-scale', type=float, default=1.0, help='multiply every peak')
+    ap.add_argument('--mem-scale', type=nonnegative, default=1.0, help='multiply every peak')
     ap.add_argument('--mem-add-mib', type=float, default=0.0,
                     help='add to every peak after scaling (e.g. memory another platform counts and this table does not)')
-    ap.add_argument('--time-scale', type=float, default=1.0, help='multiply every duration (e.g. a faster machine)')
+    ap.add_argument('--time-scale', type=nonnegative, default=1.0, help='multiply every duration (e.g. a faster machine)')
     ap.add_argument('--json', action='store_true', help='print the report as JSON')
     ap.add_argument('--schedule-out', help='write the simulated schedule (start, end, worker, module) as CSV')
     a = ap.parse_args(argv)
     if a.workers < 1: sys.exit('--workers must be at least 1')
+
+    cap = a.cap_gib * 1024
+    budget = a.budget_hours * 3600
+    if not math.isfinite(cap): ap.error('--cap-gib overflows in MiB')
+    if not math.isfinite(budget): ap.error('--budget-hours overflows in seconds')
+    if not math.isfinite(a.mem_add_mib): ap.error('--mem-add-mib must be finite')
 
     mods = all_modules()
     deps, absent, unknown = read_graph(mods)
@@ -229,16 +250,20 @@ def main(argv):
     col = 'wall_s' if a.time == 'wall' else 'cpu_s'
     dur = {m: row[m][col] * a.time_scale for m in order}
     mem = {m: row[m]['peak_mib'] * a.mem_scale + a.mem_add_mib for m in order}
-    cap = a.cap_gib * 1024
+    for m, peak in mem.items():
+        if not math.isfinite(peak) or peak < 0:
+            ap.error(f'{m}: adjusted peak must be finite and nonnegative')
+    total_wall = sum(row[m]['wall_s'] for m in order) * a.time_scale
+    total_cpu = sum(row[m]['cpu_s'] for m in order) * a.time_scale
+    total_dur = sum(dur.values())
+    if not all(map(math.isfinite, (total_wall, total_cpu, total_dur))):
+        ap.error('total time exceeds the finite range; check timings and --time-scale')
 
     bl = bottom_levels(order, sub, dur)
     prios = {'cp': bl, 'topo': {m: -i for i, m in enumerate(order)}}
     if a.priority == 'descendants': prios['descendants'] = descendants(order, sub)
     runs = {p: simulate(order, sub, dur, mem, a.workers, cap, prios[p]) for p in dict.fromkeys(['cp', 'topo', a.priority])}
     main_run = runs[a.priority]
-    total_wall = sum(row[m]['wall_s'] for m in order) * a.time_scale
-    total_cpu = sum(row[m]['cpu_s'] for m in order) * a.time_scale
-    total_dur = sum(dur.values())
     cp_len = max(bl.values(), default=0.0)
     lower = max(cp_len, total_dur / a.workers)
     crit, m = [], (max(order, key=lambda x: (bl[x], x)) if order else None)
@@ -251,7 +276,6 @@ def main(argv):
         m = min(nxt) if nxt else None
     big_half = sorted((m for m in order if mem[m] > cap / a.workers), key=lambda m: (-mem[m], m))
     big_cap = sorted(m for m in order if mem[m] > cap)
-    budget = a.budget_hours * 3600
     sources = {}
     for m in measured:
         sources[table[m]['source'] or '(none)'] = sources.get(table[m]['source'] or '(none)', 0) + 1
