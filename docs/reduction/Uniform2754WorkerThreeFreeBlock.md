@@ -9,7 +9,7 @@ jointly. No independence of digits within a word is needed.
 
 ## 1. Which histories and which continuation?
 
-Fix the target path. Take q≤28 independent free helpers,
+Fix the target path. Take q≤29 independent free helpers,
 each conditioned on a positive whole [log](Uniform2754WorkerThreeHistory.md)
 through date t. There is no site pin, outstanding test or
 forbidden day. Use L consecutive days starting at t, with
@@ -202,7 +202,7 @@ the shared entry is removed. Each factor is at most
 the payments by 2^(24L) to clear fee denominators.
 
 The checker evaluates polynomials as integers at X=2^W,
-where W is 28(11L+14)+24L+2 rounded up to a multiple of
+where W is Q(11L+14)+24L+2 rounded up to a multiple of
 64. Each threshold total on either side is strictly below
 2^(W−1), since 9 · 1445 < 2^14 and 1+4w<2. All operations
 before extracting signs are exact integer operations.
@@ -217,8 +217,18 @@ test all signs without interference between fields.
 | 3 | 4 | 1,344,904 | 268,980,800 |
 | 4 | 8 | 71 · 4,495 | 112,339,040 |
 
-The histograms enumerate all nonnegative type counts with
-sum at most 28, including zero. Every test is nonnegative.
+The table uses Q=28 and enumerates all nonnegative type
+counts with sum at most 28, including zero. The separate
+run with Q=29 checks the additional histograms of sum
+exactly 29. If any shared path is removed in §4, the
+remaining count is already in the first table.
+
+| Days | Turn patterns | Extra histograms per pattern | Extra threshold tests per pattern |
+|---|---:|---:|---:|
+| 3 | 4 | 278,256 | 66,781,440 |
+| 4 | 8 | 71 · 465 | 15,847,200 |
+
+Every test is nonnegative.
 Undo the conditioning of §4 and the profile mixture of
 §2 to obtain the comparison.
 
@@ -230,11 +240,18 @@ From `docs/reduction`, use Python 3.11 or later, C++20 with
 ```sh
 python3 -IB scripts/Uniform2754WorkerThreeFreeBlock.py 3 --jobs 3
 python3 -IB scripts/Uniform2754WorkerThreeFreeBlock.py 4 --jobs 3
+python3 -IB scripts/Uniform2754WorkerThreeFreeBlock.py 3 --extra-owner --jobs 2
+python3 -IB scripts/Uniform2754WorkerThreeFreeBlock.py 4 --extra-owner --jobs 3
 ```
 
 Each line gives the length, a mask of adjacent turn changes,
 the histogram count and the comparison count. Order may vary.
 Use `--changes 0` for the all-repeat case alone.
+
+The [ordinary bucket](../../src/Uniform2754ChainThreeLedger.lean#L17-L33)
+has at most 28 helpers. The extra run allows a 29th free
+helper under §1. The [padded suffix](../../src/Uniform2754ChainThreeBook.lean#L59-L73)
+adds a launched carrier whose law still has to be justified.
 
 The statement excludes the block in which ordinary rates
 first turn on. A final Immediate witness may reveal a site

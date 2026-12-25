@@ -1,4 +1,5 @@
 """Two consecutive free days. Check all histograms by positive integer convolution."""
+import argparse
 import sys
 from collections import Counter
 from fractions import Fraction as Q
@@ -100,24 +101,29 @@ def compare(counts, left, right, flip):
     return 4 * (n + 1)
 
 
-def visit(counts, left, right, flip):
+def visit(counts, left, right, flip, extra=False):
     i = len(counts)
     if i == len(PROFILES):
+        if extra and sum(counts) != LIMIT + 1:
+            return 0
         return compare(counts, left, right, flip)
     p, u = physical(i, flip), book(i)
     tests = 0
-    for count in range(LIMIT - sum(counts) + 1):
+    for count in range(LIMIT + int(extra) - sum(counts) + 1):
         if count:
             left, right = add(left, p), add(right, u)
-        tests += visit(counts + (count,), left, right, flip)
+        tests += visit(counts + (count,), left, right, flip, extra)
     return tests
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions for the two-day check")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--extra-owner", action="store_true", help="only the new rows at n=29")
+    extra = parser.parse_args().extra_owner
     profiles()
     for flip in (False, True):
-        total = visit((), {(0, 0): 1}, {(0, 0): 1}, flip)
-        assert total == 395560
+        total = visit((), {(0, 0): 1}, {(0, 0): 1}, flip, extra)
+        assert total == (55800 if extra else 395560)
         print("change" if flip else "repeat", total)

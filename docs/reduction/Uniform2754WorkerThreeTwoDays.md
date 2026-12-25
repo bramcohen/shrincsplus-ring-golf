@@ -10,7 +10,7 @@ It does not require the two exceptional events to be independent.
 
 ## 1. Statement
 
-Fix the target path and all rank comparisons. There are q≤28
+Fix the target path and all rank comparisons. There are q≤29
 independent free helpers. At date t≤44 condition each one on
 a positive whole [history](Uniform2754WorkerThreeHistory.md)
 through t, with no site pin or pending test. Both days use
@@ -23,7 +23,11 @@ extra count can be included in v.
 The load range includes the unpadded bucket in
 [swappedFee](../../src/Uniform2754ChainThreeFold.lean#L30-L32),
 where i belongs to Fin 25 and the bucket size is i.val+4.
-A suffix with an additional owner can exceed this range.
+This gives q≤28. The extra case q=29 covers one more
+**free** owner. A [launch](../../src/Uniform2754ChainThreeLaunch.lean#L154-L174)
+also adds an owner, but its carrier law and the
+[suffix tests](../../src/Uniform2754HighSourceTriple.lean#L12-L13)
+still require a separate comparison.
 
 Write a=1/1024, c=q(q−1)a²/4, w=c/4. Use this independent
 transition per helper for the comparison.
@@ -181,7 +185,10 @@ with sum n≤28, convolve both rows. For each of four required
 subsets and each threshold 0≤k≤n sum the payments with
 exit count at least k. The [checker](scripts/Uniform2754WorkerThreeTwoDays.py)
 finds a nonnegative difference for each of the 395,560
-comparisons for each choice of repeat or change. Every
+comparisons for each choice of repeat or change. For q=29
+the only new cases after removing shared outcomes are
+the 465 triples of sum 29. Each gives 4 · 30 thresholds,
+another 55,800 comparisons per choice. All pass. Every
 nonnegative increasing v on these counts is a nonnegative
 linear combination of threshold indicators. Averaging over
 the shared outcomes and profile mixtures proves §1.
@@ -193,10 +200,12 @@ Run from `docs/reduction` with Python 3.11 or later.
 ```sh
 python3 -IB scripts/Uniform2754WorkerThreeCoverage.py
 python3 -IB scripts/Uniform2754WorkerThreeTwoDays.py
+python3 -IB scripts/Uniform2754WorkerThreeTwoDays.py --extra-owner
 ```
 
 The first script reports 131072 trajectories and 12 mass
 tables. The second prints `repeat 395560` and `change 395560`.
+The third prints `repeat 55800` and `change 55800`.
 The argument can be averaged over whole histories and rank
 patterns. Two successive applications do not automatically
 give a four-day comparison. A witness on the last day can
