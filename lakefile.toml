@@ -2970,6 +2970,7 @@ globs = [
   "Uniform2752DrawCount",
   "Uniform2752DrawDiv",
   "Uniform2752GiveUpJob",
+  "Uniform2752GiveUpJoint",
   "Uniform2752GiveUpRates",
   "Uniform2752GiveUpReady",
   "Uniform2752GiveUpRun",
