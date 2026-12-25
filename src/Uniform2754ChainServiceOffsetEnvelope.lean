@@ -38,7 +38,7 @@ theorem envelopeOff {C m T b : ℕ} (hc : 0 < C) (ht : 0 < T) [NeZero m]
     split
     · exact a _ (by assumption) (by omega)
     · rename_i hlt
-      rw [hk i (by omega)]
+      rw [hk i (by omega), Nat.cast_zero, mul_zero, sub_zero]
       unfold Line.f
       positivity
   have e (h : Tape C (Fin m)) : cost z A B (reach h T) = g (reach h T) :=
