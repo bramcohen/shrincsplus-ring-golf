@@ -1,0 +1,132 @@
+# Obligations for a proved ledger at the candidate (K = 5713)
+
+Status, 25 December: paper, one author, partly cross-checked. This page lists what stands
+between the current state and a proved security ledger for the 2,752-byte candidate
+(K = 5713, T = 75723). Every figure here is a conditional price or a target. None is booked,
+and none is in Lean unless a file is named. See [the project checklist](../CHECKLIST.md) for
+what is on main.
+
+## Verdict on K
+
+Keep K = 5713 and the hypertree split for this proof attempt. The room does not come from
+squeezing the old control figure (+43.94 μG conditional). It comes from using the Product
+positive-part argument on the 40 `Band.fields` cells only (16 × q 6–27, 32 × q 9–26) and the
+aligned detailed mean on the other 44 cells for both sums. The weakest link is not K. It is the
+physical input R: the pinned block charge and the common receipt below.
+
+## Two named statements
+
+### Pinned block charge
+
+Fix k, n, j, a legal tile list g, an assignment (reused owners identified), a window and a right
+branch. Experiment: uniform target r, independent uniform helper tickets; at each r the marked
+owners are drawn conditional on their prescribed occupied sites (all sites jointly for a reused
+owner; zero-mass fibres give zero), the rest independently uniform. For a block b let G_b be
+the indicator of the remaining `restPrefix` and side tests from day 4b through the guard,
+retaining every pending obligation opened earlier. For every positive entry-history slice H used
+by the reduction, with c its clipped count and v nonnegative, increasing and satisfying the
+next-boundary `exitChecks` for the actual continuation on the required refined slices:
+
+    E[ G_b | H ]  ≤  Σ_l λ_l · E_{w ~ jointCell(k, b, s_l.z)} [ Σ_a ρ_l(targetKey b (readWord b w.1), a) · (B_l.plan q v a).pay(outcomes k w.1 (4b) w.2) ]
+
+The right-hand experiment is the usual uniform unpinned population on the slot history; each
+s_l satisfies `Slots` at c; the λ_l, ρ_l, fees and phases are exactly the priced rows (ordinary,
+plus each single warm prepaid day shifted by 2; paid masks include zeroing the forbidden day).
+All λ and kernels are fixed in advance, not fitted to G. If the boundary interface drops pending
+tests, they must be shown to be dominated by the same charges.
+
+This is the missing inequality for the "three" and "complete" rows. It is not a pointwise bound
+on a realised event, and the ordinary `exitChecks` on a larger cell does not imply it on a
+selected subset: it needs measurability on each next exit cell or a refinement that is stable
+under the conditioning. The mixed-quote lemma prices only the right-hand side. On the Lean side,
+`MarkerStep` and `Replay.Markers`
+([OrdWindowStep](../../src/Uniform2754HighSourceOrderedEventOrdWindowStep.lean),
+[OrdWindowModel](../../src/Uniform2754HighSourceOrderedEventOrdWindowModel.lean)) are definitions
+used as hypotheses; nothing proves them for the physical experiment, and `fixed_block`
+([OrdBellmanBlock](../../src/Uniform2754HighSourceOrderedEventOrdBellmanBlock.lean)) assumes
+start-of-block status.
+
+### Common receipt
+
+Put U = 10⁶. Fix one physical law (the same Event, First, `deepAt j`, uniform bucket × ticket,
+`occurrenceCost` with its unit cap, `commonPrice`, positivity, `edgeCut` and rounding). There
+exist a guide and rationals F, Y, C, G, E, D, with witnesses holding simultaneously:
+
+| Bound | Covers |
+|---|---|
+| U · tableCost(posted(netComputed guide) 26) ≤ F | layers j = 28..31, loads 3..28 (plus 0.123 once) |
+| totalCost tripleRows ≤ Y | j = 1..27, loads 4..28, a complete cover of length 3 |
+| totalCost otherRows ≤ C | j = 1..27, loads 4..28, minor (length 4–9) and long (length ≥ 10) |
+| totalCost gapRows ≤ G | j = 1..27, loads 4..28, deep and not complete at horizon 11 |
+| U · Edge.late ≤ E | j = 32..43 |
+| U · largeBill(during deepRate) ≤ D | loads above 28, all layers |
+
+with ℓ = F + 0.123 + Y + C + G + E + 9.199 (the 9.199 is layer 0, `Edge.checked`) and the two
+K-ledger tests applied to that ℓ and D. The common object is the priced physical measure and its
+exhaustive partition, not one schedule that maximises every term; the guide occurs only in the
+first bound. If only a joint cap on Y + C is available, take Y and C equal to the actual totals.
+No per-load re-booking is needed.
+
+The partition is exact in Lean as it stands (read from main on 25 December by a second reader):
+on j = 1..27, loads 4..28, `totalCost exactRows = totalCost tripleRows + totalCost otherRows +
+totalCost gapRows` as equalities
+([ChainPhysicalInvoiceSplit](../../src/Uniform2754ChainPhysicalInvoiceSplit.lean)), with the
+priority order shape 3, minor, long, gap. Loads ≤ 2 are zero; load 3 on j = 1..27 is in no row
+group and is proved to cost at most 0. No (load, layer, class) is covered twice or left out. A
+cell whose shortest complete cover has length 10 is in long (class 6 in the `Sizes` numbering),
+so a table that prices classes 0–6 together must put class 6 under the long certificate.
+
+## Boundary repairs for the three and complete rows
+
+Both repairs are valid for a fixed target path; neither needed averaging over target turns.
+
+- Gap 5 (the last day of a block): one synthetic last-day outcome with a = 2^(i₀−10) covers the
+  three marginal atoms for every fixed target with fresh left turns since the pin. Measured over
+  all cells: no cost against the earlier whole-block figure.
+- Gap 4 (a marker ten days after entry): uniform bounds 1/511 (send-capable alias) and 1/255
+  (the one possible child alias at t + 1) at pin lag 10; 1/1023 and 1/511 at lag ≥ 11; 1/1024
+  unpinned. The proof conditions on the last observation before t and counts admissible strings;
+  an exact integer sweep confirms the maxima. It holds on arbitrary unions of whole logs. It does
+  not cover conditioning on earlier Immediate witnesses that split logs.
+- Conditional price with both: three + complete ≤ 2212.071781 μG against an allowance of
+  2246.779907 for the pair, so ℓ = 4936.151869 in the receipt. A more conservative fallback
+  (history distinguishes last send from visit) gives 2444.842853 and ℓ = 5168.922941, over the
+  old pair allowance but still inside the 40 + 44 comparison if D ≤ 836.85.
+- Known dependence: within a block, an Immediate on one day and a send-capable marker on the
+  next are not independent (an example at k = 0, n = 4, j = 21 makes one certain given the
+  other). The two component marginals must not be multiplied; a joint paid mask or an
+  unconditioned preceding day is needed. This does not refute the combined bill.
+
+With the 40 + 44 comparison and all refunds, the conditional room is at least +727.6 μG (pool)
+and +1350.3 μG (high) at D = 569.156, and +94.1 / +716.8 at D = 1012.982.
+
+## Ordered list
+
+Grouped by proof dependency. "Writer now" means a Lean statement (possibly a conditional
+interface) can be written today. "Paper" means the comparison has to be settled before a port.
+Items 16 and 17 do not depend on the two numerical ledger tests.
+
+| # | Item | Statement | Next step |
+|---|---|---|---|
+| 1 | Candidate law: support, tags, copies, draw, starts, words, group weights and clocks at K = 5713; selected acceptance distinguished from tag-inclusive acceptance; raw caps kept until an explicit scaling | known | writer now |
+| 2 | Common receipt (above); export both raw deep bounds as a conditional theorem | known | writer now |
+| 3 | H1 projection: `restPrefix` and sides to actual window histories through j = 26, 27 and length ≥ 11 aliases; reused pins kept joint; right-edge branches conditional on the target | target known | paper |
+| 4 | Pinned block charge (above); the right-hand mixed padded lemma with ρ inside the target mix, including forbidden and overflow rows, no monotonicity on forbidden rows | known | paper; writer now for the right-hand lemma |
+| 5 | Boundary rates: gap 4 needs a log-preserving partition at the last observation, gap 5 a fresh left suffix and the fixed-target synthetic outcome; check whether neighbouring witnesses refine either history | known | paper, then writer |
+| 6 | H3–H5: joint multi-hit cones, class and tail closure, merged roots, departed-helper re-pins, multiplicative day fees with the warm shift. Highest risk among items 3–7 | local claims incomplete | paper first |
+| 7 | Interior three and complete: cover actual shape 3, minor and long including length 10; certify exact weighted rows and total-only re-booking; no per-load legacy cap | known | writer now (aggregation) |
+| 8 | Remaining low: gap rows, late and edge assembly; missing stops, prefix and tail bills; one guide for the posted four; 0.123 once | known | writer for assembly; paper for stops, prefix, tail |
+| 9 | M1: combine items 2–8 into `smallBill deepRate`; apply `posted_deep`, `Repair.linear` and rounding | known | writer now |
+| 10 | High D: conditional Deep; the physical ordered schedule and grouping with one selector; the same cut in `largeBill` | target known | writer for the conditional part; paper for the schedule |
+| 11 | Ordinary one-row law: direction counts, masks, first entries, lane zero; actual activations under `FourStep.portion_full` in place of `ChainBins.arrivals`; no domination of the old row | known | writer now |
+| 12 | Product comparison: positive-part induction on histories, quota and late-pair bound, quiet restricted guards, branch to scalar on first discard, chord and clipping; all refunds first | target known | paper |
+| 13 | Band and grids: the 40 Product bounds including lane zero and the 44 aligned means, cell by cell; both sums on the same M1, columns and ceilings | known | writer now (conditional assembly) |
+| 14 | Excess and scale: marginal and distinct-place bounds on the same clipped law; short and weak hypotheses rechecked at candidate fuel; headers, paired high, tail, live clip, raw mean | known | writer for algebra; paper for the trial transfer |
+| 15 | Window budget: M/s ≤ 40000, B/s ≤ 3200, B + P ≤ 3200, L + z + B + P ≤ 22451, then all nine windows. Closes the priced ledger only | known | writer now |
+| 16 | Program connection: the sharpened failure predicate and service route, reference law, replay and charges, same-Q execution, actual images. A priced ledger supplies none of these | global target known | local comparisons open |
+| 17 | Completeness and moment: indexed prefix resampling with the paid charge in the frame, the table H into `frames_tail`, stationarity and retention, candidate damage and cost, key split, cutoff and image transfer. Neither a fixed-hash rate nor a fixed-hash cost is a premise | known | writer now ([Uniform2752RetryH](../../src/Uniform2752RetryH.lean) is the first module) |
+
+Checks already done on items 11 and 12 (paper and own code, 25 December): identifying or
+dominating the existing `ChainBins.row` by the retained Product profile fails (a small explicit
+example), which does not affect the Product proof from the physical law; first-entry accounting
+holds on unrounded physical histories; the scalar boundary passes with an empty interior mask.
