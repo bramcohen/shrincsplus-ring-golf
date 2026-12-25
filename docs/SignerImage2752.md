@@ -310,3 +310,5 @@ The cost-carrying layer statement was read with this: the cost equation is deriv
 
 Not established: that the packer's nonce limbs hold the quantities the layout calls nonces.
 
+**What the packer's nonce fields are (decode and definitions).** The five small fields after the flags are the tip numbers of the five searches at the signing leaf's pair: for each of the four tree searches and the few-time search, the counter value in the tip query that matched, bounded by that table's tip parameter. In the current image those bounds are 10, 9, 10, 12 and 422, which are exactly the packer's multipliers. The proposed 2,752 layout gives these positions radices 8, 3, 8, 5 and 5. Whether those are the candidate's tip parameters (the same quantity under other bounds) has not been checked against the candidate's profiles; if they are, the change is constants only.
+
