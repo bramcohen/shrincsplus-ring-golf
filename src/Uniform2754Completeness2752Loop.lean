@@ -27,6 +27,10 @@ open Alias29.Contest OracleComp OracleComp.EvalDist
 open Short2755.Primary.RootGame.RetryBudget
 set_option autoImplicit false
 
+theorem weaken395 : (1 / 2 ^ 395 : ℚ) ≤ 1 / 2 ^ 389 := by
+  rw [one_div, one_div]
+  exact inv_anti₀ (by positivity) (pow_le_pow_right₀ (by norm_num) (by norm_num))
+
 theorem completeness_2752_tail (s : Submission) (hs : s.sizes = Alias29.U2752.size)
     (lost : SecretKey → OracleComp HashSpec Bool) (eK : ENNReal) (hK : eK ≤ 28 / 2 ^ 133)
     (key : ∀ sk : SecretKey, Pr[fun b : Bool => b = true | withRandomOracle (lost sk)] ≤ eK)
@@ -120,8 +124,8 @@ theorem completeness_2752_frames (s : Submission) (hs : s.sizes = Alias29.U2752.
     (room : M * 2 ^ 388 ≤ ρ ^ cap) : s.Completeness :=
   s.completeness_2752_tail hs lost eK hK key P image keygen_total issued_verified cap
     (fun sk m => (loop sk m).trans (ofReal_f_le389 (f sk m)
-      ((frames_tail (f sk m) skip retry hs0 hskip hr0 hretry (start sk m) (stop sk m)
-        (recurrence sk m)).trans (by norm_num))))
+      (le_trans (frames_tail (f sk m) skip retry hs0 hskip hr0 hretry (start sk m) (stop sk m)
+        (recurrence sk m)) (weaken395 : (1 / 2 ^ 395 : ℚ) ≤ 1 / 2 ^ 389))))
     ρ M hρ capMoment room
 
 #print axioms completeness_2752_tail
