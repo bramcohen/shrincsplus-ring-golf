@@ -134,7 +134,7 @@ theorem earlyMass_le_loop {α : Type} {p : OracleComp HashSpec (RunResult α)}
         (loop J m (SaltWire.start ((extend (prepare model lost s).queries ∅ g) (SaltWire.seed s)))
           fuel slots fuel 0 [])).isNone = true) :
     (prepare model lost s).earlyMass lost ≤ (((1 : ℚ) / 2^395 : ℚ) : ℝ) := by
-  refine SaltWire.earlyMass_le model lost s (bound := (1 : ℚ) / 2^395) len
+  refine SaltWire.earlyMass_le model lost s (slots := slots) (bound := (1 : ℚ) / 2^395) len
     (fun y => visitY J (first model lost s y) fuel (env y)) (fun _ => []) ?_ ?_
   · intro y
     exact failure_tail_of_absolute _ (safe y) fuel slots (rates y).skip (rates y).retry
