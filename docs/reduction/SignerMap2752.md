@@ -218,3 +218,18 @@ At `2,752` ($T = 75{,}723$, $\mathrm{CT} = [54398, 55563, 55713, 55304]$, leaf b
 
 **The carry target is free in the search contracts.** Both proved search contracts take the carry as any value below the layer's modulus; nothing in them or in the lower-layer statements ties it to a node. It is tied to the sibling's remainder in one place only: the layer-0 preparation statement and the ring-side statements that carry its output forward. So taking the carries from the top quotient (the first encoding of section 3.2) would leave the search theorems unchanged and would require restating that layer-0 preparation and its ring-side consumers; for layers 1 to 3 there is nothing proved to change, the tree routine being unproved. Not determined: whether any verifier-side statement reconstructs a sibling from quotient and carry.
 
+**Second review note: the two placements compared (same reader, sources only, line counts by grep).** The shared lemmas are shared because the code is: the message-field decoder and its check are one routine carried in both the sign and verify images, with the table addresses as register contents. Moving the sign data alone would therefore need a second copy of that routine with different immediates and its block proofs rerun or parameterised.
+
+| | Sign data moved down (this proposal) | Decoder tables placed below the sign data |
+|---|---|---|
+| Stack and frame literals (about 22 files, 45 lines) | change | change (the stack must start below the tables either way) |
+| Table-base literals in the sign path (about 19 files, 45 lines) | change | unchanged |
+| Alphabet, read-only and search-table literals (about 159 lines in 35 files, 119 of them in 13 shared files) | change, and the shared routine splits | unchanged |
+| Decoder side | unchanged | two definitions, one instruction word (same low 12 bits, so only the upper-immediate word), and five placement statements that assume the tables are the last thing in memory, restated with a tail |
+
+So the second placement is cheaper by roughly 200 lines and the code duplication, and nothing on main forces the decoder tables to be last beyond those five statements. Stack room is about 71 KB in both.
+
+**The verify image collides in both placements.** The decoder's loader statements are for the verify image, whose data today occupies the top 0x4000 bytes, overlapping the decoder tables as placed. With the tables below, the verify data can be `tables ++ padding ++ existing data` at a cost of about 24 KB of image and no address changes; with the tables on top, the verify data must move too. Not determined: whether the 2,752 verifier is meant to use this decoder at all. The existing 2,752 verifier examples load no data and imply no memory map.
+
+**Carry, settled.** The only statement that rebuilds a sibling from quotient and carry is in the 2,755 wire specification and has no consumer. The 2,752 verifier-side pieces extract the carry and never rebuild the sibling. The block that stores the carry for the layer-0 search takes it as a parameter; only its call site ties it to the sibling.
+
