@@ -3035,6 +3035,7 @@ globs = [
   "Uniform2752Network",
   "Uniform2752NetworkClash",
   "Uniform2752Node",
+  "Uniform2752OffersTree",
   "Uniform2752OrderAgrees",
   "Uniform2752OrderAgrees2",
   "Uniform2752OwnerClash",
