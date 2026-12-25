@@ -20,6 +20,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Run Python tooling tests
+        run: python3 -B -m unittest discover -s tools -v
+
       - name: Check lakefile.toml globs
         run: python3 tools/buildable.py --check-globs
 
