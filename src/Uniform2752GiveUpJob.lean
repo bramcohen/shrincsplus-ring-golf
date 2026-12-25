@@ -148,7 +148,7 @@ theorem next_cases (loaded : Loaded s m) (len : 2^25 ≤ 2^64) {n : ℕ} (hn : n
     exact ⟨rfl, p, st, hs, hg⟩
 
 /-- The message-family part of `Covers`, from `Loop.Reads` at the table of the environment. -/
-theorem family_part (R : Reach (D := D) s m mark visit) (loaded : Loaded s m) (len : 2^25 ≤ 2^64)
+theorem family_part (R : Reach (D := D) s mark visit) (loaded : Loaded s m) (len : 2^25 ≤ 2^64)
     {n : ℕ} (hn : n < 2^25) (y : RetryPrefix.Env D (2^25)) (fs : History Digest.Place)
     {p : Digest.Place}
     (hsel : Digest.select mark fs (y.2 (Refresh.pos (2^25) n)) = some p) {q : Query}
@@ -173,7 +173,7 @@ theorem family_part (R : Reach (D := D) s m mark visit) (loaded : Loaded s m) (l
   unfold index
   rw [hseed]
 
-variable (R : Reach (D := D) s m mark visit) (loaded : Loaded s m)
+variable (R : Reach (D := D) s mark visit) (loaded : Loaded s m)
 
 /-- The candidate whose `locked`, `keep` and `ready` are defined here. -/
 def candidate : CandidateJob s m D mark visit where
@@ -259,7 +259,7 @@ def tableOf {Out : Type} (s : MachineState) (m : Message) (mark : Digest.Mark)
 and `Loaded s m` alone. -/
 theorem gives_up_job {Out : Type} {s : MachineState} {m : Message} {mark : Digest.Mark}
     {visit : Salt → BitVec 256 → Digest.Place → OracleComp HashSpec (Stage ⊕ Out)}
-    (R : Reach (D := tableOf s m mark visit) s m mark visit) (loaded : Loaded s m) :
+    (R : Reach (D := tableOf s m mark visit) s mark visit) (loaded : Loaded s m) :
     Pr[fun o : Option Out => o.isNone = true |
         withRandomOracle (RetryPrefix.seeded (job mark visit) m s (2^25) 26)] ≤
       ENNReal.ofReal ((1/2^395 : ℚ) : ℝ) := by
