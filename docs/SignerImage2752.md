@@ -213,3 +213,5 @@ So the 2,754 line does not have a hypothesis-free sign theorem either: the top t
 
 **Portability.** No theorem in the 57 ring files is stated for an arbitrary image. Of 211 theorems, 66 name the 2,754 image, a run or a program counter in the statement; 75 are about machine states through structures that fix this image's addresses; 70 are arithmetic or data lemmas with no machine state. Only the last kind carries over to another image unchanged. The table-building routine, by contrast, is stated for an arbitrary image.
 
+**Leaf calls differ between the two images.** The 2,754 signer makes a second hash call for the leaf node at all four layers (mask word 15; 119-bit leaf values), and its statements fix that: the layer-0 preparation run and its counts (1115 and 1128), the layer-3 sparse-leaf and retained-node statements, and the call count of the leaf finisher. The 2,752 candidate plan is single at layers 0 and 3 (mask 6; 120-bit leaf values there), which is where two of its saved blocks come from. None of those statements is stated with the mask as a parameter, so each needs a 2,752 form.
+
