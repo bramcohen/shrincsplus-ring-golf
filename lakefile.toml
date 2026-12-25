@@ -2970,6 +2970,7 @@ globs = [
   "Uniform2752CarryPath",
   "Uniform2752CarryTable",
   "Uniform2752Clash",
+  "Uniform2752CoverOtherLow",
   "Uniform2752DigestCensus",
   "Uniform2752DigestFrame",
   "Uniform2752DigestLayout",
