@@ -2,6 +2,7 @@
 
 import argparse
 from hashlib import sha256
+import os
 from pathlib import Path
 import re
 import shutil
@@ -85,7 +86,8 @@ def collect(stage):
         'seven': [sys.executable, '-I', '-B', TOOLS / 'd1_seven.py', stage, 'all'],
     }
     for tag, cmd in commands.items():
-        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL,
+                       env={**os.environ, 'D1_PYTHON': sys.executable})
         for line in (ROOT / 'docs' / f'd1_{tag}.sha256').read_text().splitlines():
             digest, name = line.split()
             p = stage / name
