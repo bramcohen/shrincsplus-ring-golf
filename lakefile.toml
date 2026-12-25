@@ -3140,6 +3140,8 @@ globs = [
   "Uniform2752LightNumericBudget",
   "Uniform2752LightNumericRows",
   "Uniform2752LightNumericThree",
+  "Uniform2752LightPackedEmpty",
+  "Uniform2752LightPackedPriceTerminal",
   "Uniform2752LightPackedPrices",
   "Uniform2752LightPackedUnits",
   "Uniform2752LightPaidBlock",
