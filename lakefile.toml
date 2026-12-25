@@ -2082,6 +2082,7 @@ globs = [
   "Keygen2752",
   "KeygenAdaptiveMoment",
   "KeygenCyclesStrict",
+  "KeygenEntry2752",
   "KeygenInitialData",
   "KeygenInitialKey",
   "KeygenRunOutput",
