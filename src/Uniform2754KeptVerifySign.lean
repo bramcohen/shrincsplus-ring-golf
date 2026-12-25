@@ -44,29 +44,81 @@ structure Honest (V : Hash → SecretKey → Message → S → Prop) : Prop wher
 
 variable {z} {V : Hash → SecretKey → Message → S → Prop}
 
+variable (z)
+
+/-! #### Abstract wire
+
+`Wire Bf`: a buffer type with `pack`, `unpack` and the single law `recover`.  The concrete
+codec is never unfolded below: only `Wire.recover` and `stamped` are used. -/
+structure Wire (Bf : Type) where
+  pack : Sig → Bf
+  unpack : Bf → Option Sig
+  recover : ∀ s, unpack (pack s) = some s
+
+def arun {Bf : Type} (w : Wire Bf) (sk : SecretKey) (m : Message) :
+    ℕ → ℕ → S → Salt → Effect (Option Bf)
+  | 0,_,_,_ => pure none
+  | _+1,0,_,_ => pure none
+  | n+1,k+1,s,t => do
+    let y ← hQuery (msg t m)
+    let a ← z.visit sk m s k t y
+    match a with
+    | .skip => arun w sk m n (k+1) s (t+1)
+    | .retry u => arun w sk m n k u (t+1)
+    | .issue b => pure (some (w.pack (stamp t b)))
+
+def asign {Bf : Type} (w : Wire Bf) (sk : SecretKey) (m : Message) : Effect (Option Bf) := do
+  let a ← hQuery (secretAt sk m)
+  let some s ← z.prepare sk | return none
+  arun z w sk m (2^26) 26 s (start a)
+
+def averify {Bf : Type} (w : Wire Bf) (m : Message) (pk : PublicKey) (buf : Bf) :
+    Effect (Option Unit) := do
+  let some b := w.unpack buf | return none
+  let y ← hQuery (msg (salt b) m)
+  if ← z.check m pk b y then return some () else return none
+
+/-- The concrete codec as a `Wire`; the proofs name only `recover`. -/
+def kw : Wire Buffer := ⟨pack, unpack, recover⟩
+
+theorem arun_eq (sk : SecretKey) (m : Message) :
+    ∀ (n k : ℕ) (s : S) (t : Salt), run z sk m n k s t = arun z kw sk m n k s t
+  | 0,_,_,_ => rfl
+  | _+1,0,_,_ => rfl
+  | n+1,k+1,s,t => by
+    simp only [run, arun, arun_eq z sk m]
+    rfl
+
+theorem asign_eq (sk : SecretKey) (m : Message) : sign z sk m = asign z kw sk m := by
+  simp only [sign, asign, arun_eq]
+
+theorem averify_eq (m : Message) (pk : PublicKey) (buf : Buffer) :
+    verify z m pk buf = averify z kw m pk buf := rfl
+
+variable {Bf : Type} (w : Wire Bf)
+
 theorem verify_stamp (h : Hash) (m : Message) (pk : PublicKey) (t : Salt) (b : Sig)
     (ok : evalWithAnswerFn h (z.check m pk (stamp t b) (h (msg t m))) = true) :
-    evalWithAnswerFn h (verify z m pk (pack (stamp t b))) = some () := by
-  have u1 : unpack (pack (stamp t b)) = some (stamp t b) := recover _
-  unfold verify
-  rw [u1]
+    evalWithAnswerFn h (averify z w m pk (w.pack (stamp t b))) = some () := by
+  unfold averify
+  rw [w.recover (stamp t b)]
   simp only [stamped, evalWithAnswerFn_bind, evalHash]
   simp [ok]
 
 theorem run_accepts (hz : Honest z V) (h : Hash) (sk : SecretKey) (m : Message)
     (pk : PublicKey) (hk : evalWithAnswerFn h (z.key sk) = some pk) :
-    ∀ (n k : ℕ) (s : S) (t : Salt), V h sk m s → ∀ buf : Buffer,
-      evalWithAnswerFn h (run z sk m n k s t) = some buf →
-      evalWithAnswerFn h (verify z m pk buf) = some () := by
+    ∀ (n k : ℕ) (s : S) (t : Salt), V h sk m s → ∀ buf : Bf,
+      evalWithAnswerFn h (arun z w sk m n k s t) = some buf →
+      evalWithAnswerFn h (averify z w m pk buf) = some () := by
   intro n
   induction n with
-  | zero => intro k s t _ buf hb; simp [run] at hb
+  | zero => intro k s t _ buf hb; simp [arun] at hb
   | succ n ih =>
     intro k s t hv buf hb
     cases k with
-    | zero => simp [run] at hb
+    | zero => simp [arun] at hb
     | succ k =>
-      simp only [run, evalWithAnswerFn_bind, evalHash] at hb
+      simp only [arun, evalWithAnswerFn_bind, evalHash] at hb
       cases hd : evalWithAnswerFn h (z.visit sk m s k t (h (msg t m))) with
       | skip =>
         simp only [hd] at hb
@@ -76,9 +128,27 @@ theorem run_accepts (hz : Honest z V) (h : Hash) (sk : SecretKey) (m : Message)
         exact ih k u (t+1) (hz.step h sk m s u k t hv hd) buf hb
       | issue b =>
         simp only [hd] at hb
-        have e : some (pack (stamp t b)) = some buf := by simpa using hb
+        have e : some (w.pack (stamp t b)) = some buf := by simpa using hb
         obtain rfl := Option.some.inj e
-        exact verify_stamp h m pk t b (hz.issue h sk m s k t pk b hv hk hd)
+        exact verify_stamp z w h m pk t b (hz.issue h sk m s k t pk b hv hk hd)
+
+theorem asign_accepts (hz : Honest z V) (h : Hash) (sk : SecretKey) (m : Message)
+    (pk : PublicKey) (buf : Bf)
+    (hk : evalWithAnswerFn h (z.key sk) = some pk)
+    (hs : evalWithAnswerFn h (asign z w sk m) = some buf) :
+    evalWithAnswerFn h (averify z w m pk buf) = some () := by
+  cases hp : evalWithAnswerFn h (z.prepare sk) with
+  | none =>
+    have : evalWithAnswerFn h (asign z w sk m) = none := by
+      simp [asign, hp, evalHash]
+    rw [this] at hs
+    exact absurd hs (by simp)
+  | some s =>
+    have e : evalWithAnswerFn h (asign z w sk m) =
+        evalWithAnswerFn h (arun z w sk m (2^26) 26 s (start (h (secretAt sk m)))) := by
+      simp only [asign, evalWithAnswerFn_bind, evalHash, hp]
+    rw [e] at hs
+    exact run_accepts z w hz h sk m pk hk _ _ _ _ (hz.start h sk m s hp) buf hs
 
 /-- At the level of the ideal programs: if keygen gives `pk` and sign gives `buf`, verify
 accepts. -/
@@ -88,17 +158,11 @@ theorem verify_accepts_sign (hz : Honest z V) (h : Hash) (sk : SecretKey) (m : M
     (hs : evalWithAnswerFn h (programs z .sign (sk, m)) = some buf) :
     evalWithAnswerFn h (programs z .verify (m, pk, buf)) = some () := by
   change evalWithAnswerFn h (z.key sk) = some pk at hk
+  change evalWithAnswerFn h (sign z sk m) = some buf at hs
+  rw [asign_eq] at hs
   change evalWithAnswerFn h (verify z m pk buf) = some ()
-  cases hp : evalWithAnswerFn h (z.prepare sk) with
-  | none =>
-    have : evalWithAnswerFn h (programs z .sign (sk, m)) = none := by
-      change evalWithAnswerFn h (sign z sk m) = none
-      simp [sign, hp, evalHash]
-    rw [this] at hs
-    exact absurd hs (by simp)
-  | some s =>
-    rw [activate z sk m h s hp] at hs
-    exact run_accepts hz h sk m pk hk _ _ _ _ (hz.start h sk m s hp) buf hs
+  rw [averify_eq]
+  exact asign_accepts z kw hz h sk m pk buf hk hs
 
 end
 end Alias29.U2754.Images.Kept
