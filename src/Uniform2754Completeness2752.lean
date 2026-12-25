@@ -3,6 +3,7 @@ import Uniform2754CompletenessTails
 import Uniform2754CompletenessLostKeyRun
 import Uniform2754KeptKeygen
 import Uniform2754KeptVerifySign
+import Verification2752
 
 /-! The completeness field at 2,752, assembled from what exists (CHECKLIST section 3).
 
