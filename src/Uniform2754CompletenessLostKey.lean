@@ -13,16 +13,21 @@ messages is the wrong accounting.  `completeness_of_lost_key` counts the key eve
 * `tail`: for each message, "not lost and the signer gives up" has probability at most `eT`;
 * `budget`: `eK + 2^256 * eT ≤ FAILURE`.
 
-How the 2,753 objects would instantiate it (read, not built here): `lost` is the failure of
-the top search that `keygen_chosen` turns into the root of a default pair (the `root` event of
-`FailureBudget`, bounded by `rootBound`, `1/2^132`, together with `failureReal`/`lostKey`);
-`eK` is its bound plus the other key-side events `other` (`14/2^132`) that are events on the
-table and not per message; `eT` is the sum of the retry tail (`Uniform2754RetryBridge`:
+Accounting rule: every failure event that is not put into `lost` must be paid inside the
+per-message tail `eT`; `lost` carries only the events that are shared by all messages and are
+counted once.
+
+How the 2,753 objects would instantiate it (read, not built here; the split below is from the
+math note, unrefereed): `lost` is the failure of the top search that `keygen_chosen` turns into
+the root of a default pair (the `root` event of `FailureBudget`, with `failureReal`/`lostKey`),
+so `eK` is the top-search event alone, at most `717/2^142`.  The `other` bound `14/2^132` of the
+predecessor is the retry tail summed over the messages, so it is NOT added to `eK`: it is paid
+inside `eT`, per message, as the sum of the retry tail (`Uniform2754RetryBridge`:
 `ofReal_f_le389`, `1/2^389`, applied to the conditional loop table) and the cycle-cap tail
-(`NewRisk.overAll`, per message `1/2^388` by `cutoff_markov`).  Where `outOfTries` sits inside
-`other` has not been read.  With `eK = 2^-132` and `eT = 3/2^389` the budget is
-`5/2^133 ≤ 2^-128`.  The statement about `s.run` (not the ideal programs) is what is needed,
-as for `completeness_of_sign_tail`. -/
+(`NewRisk.overAll`, per message `1/2^388` by `cutoff_markov`).  With `eK ≤ 28/2^133` and
+`eT = 1/2^389 + 1/2^388` the budget holds (`Uniform2754CompletenessTails.budget_numbers`).
+The statement about `s.run` (not the ideal programs) is what is needed, as for
+`completeness_of_sign_tail`. -/
 namespace ShrincsGolf.Submission
 open Alias29.Contest OracleComp OracleComp.EvalDist
 set_option autoImplicit false
