@@ -112,6 +112,13 @@ with its fair turn. At the cut entry is impossible.
 Earlier visits and entries leave the helper too close
 to supply the sibling parent on r+1. A direct grant
 on r+1 has no further contribution within this block.
+The short-path check starts at the center or the other
+parent of the sibling. For each gap from one to three it
+tries all target and helper bits through the later date
+and both choices of the next target bit. None of the
+336 cases reaches a distant site, and no path from the
+off-center parent reaches the center. This includes an
+entry by starting at the center just after that entry.
 
 One may therefore replace that last grant by a coin of
 probability 2A, independent of the other direct grants
@@ -228,6 +235,13 @@ bound occurs only at q=4, m=3, s=1, u=2 in the exceptional
 case. The comparison keeps the original load even if
 some labels have already been removed.
 
+This spends **one** β of [Turn §1](Uniform2754WorkerThreeTurn.md).
+In the completion experiment the two families above
+share it. The lag-ten estimate in Turn is replaced here
+by their combined bound. Adding the two estimates would
+charge some pairs twice. The single-cut case in the
+preceding subsection uses the ordinary pair comparison.
+
 ## 4. Paying direct grants without deleting pair choices
 
 For a fixed choice of pair owners, each remaining
@@ -265,7 +279,46 @@ The increase 2A b fits the direct allowance
 identity on all 256 configurations of absent, pair,
 supplied and missing days for each of four rate lists.
 
-## 5. Reproduction and limits
+## 5. Where the trial pays these amounts
+
+The following specifies the numerical row on a fully
+active interior day. Write h for the largest marker age,
+m for the number of distinct heads and R(x)=⌈2³⁰x⌉.
+Use j−9≤t≤min(j−2,j+h−9), with u·2^t>1024 at width u.
+Set b=1 if t=j−9 and m=3, and b=m otherwise. Define
+
+    c = q(q−1)/2048²
+    X = R(3Am/2) + R(b(1/511−3A/2))
+    F = R(m(q−m)/(511·2048))
+    G = R(m(m−1)/(2·511²))
+    B = R(b(q−1)/(255·511)).
+
+In units of 2⁻³⁰ the trial uses
+
+    cold on t             R(c) + X + F + G + B
+    warm on t             R(c/4) + ⌈F/4⌉
+    pay t and t+1         B.
+
+The direct allowance is X in the **cold** coefficient.
+The transition row adds its first summand from j−10
+onward. The lag-ten correction adds its second summand
+from j−9. At j−10 no earlier head can require the coin.
+The repeated-turn version keeps the added B in cold,
+removes B from warm and puts it on the separate
+two-day payment, carrying the next grant if necessary.
+Only that separate B is used for §3. Only X is needed
+for the increase of §4. No part of F, G or the extra
+cold B is needed for either argument.
+
+The [calculation](scripts/Uniform2754WorkerThreeCut.py)
+checks 858 fee rows for 4≤q≤29, 1≤m≤q and both choices
+of date class. The largest cold, warm and separate
+numerators are 69504848, 105834 and 6691059 respectively.
+Even the intermediate warm plus B stays below 2³⁰.
+This identifies the fee inputs only. It does not show
+that a computed matrix bounds its physical counterpart.
+
+## 6. Reproduction and limits
 
 Run from `docs/reduction` with Python 3.11 or later.
 
