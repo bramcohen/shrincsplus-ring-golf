@@ -2077,6 +2077,7 @@ globs = [
   "KeyBatch",
   "KeyPrior",
   "Keygen2752",
+  "KeygenAdaptiveMoment",
   "KeygenCyclesStrict",
   "KeygenInitialData",
   "KeygenInitialKey",
