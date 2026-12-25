@@ -2259,6 +2259,7 @@ globs = [
   "Return",
   "Revised",
   "RingAttemptFrame",
+  "RingExitPaths",
   "Roll",
   "RootActiveCertContribution",
   "RootActiveCertDiscount",
