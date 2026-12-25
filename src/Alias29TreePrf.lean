@@ -9,34 +9,9 @@ set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false
 open ShrincsGolfCandidate.S2795.Wire ShrincsGolfCandidate.S2795.Scheme
 open Pk (memEval_eq_of_ne writeHash_getMem_words writeHash_getMem_ne)
-abbrev TAG_PRF : Nat := 1
-def packHdr0 (tag kind layer idx1 idx2 step hiMask : Nat) : BitVec 64 :=
-  BitVec.ofNat 64 (
-    (tag % 256) +
-    (kind % 16) * 2 ^ 8 +
-    (layer % 16) * 2 ^ 12 +
-    (idx1 % 4096) * 2 ^ 16 +
-    (idx2 % 32) * 2 ^ 28 +
-    (step % 128) * 2 ^ 33 +
-    (hiMask % 2 ^ 24) * 2 ^ 40)
-def wirePrf (isBgs : Bool) (layer word1 idx1 idx2 : Nat) (skSeed : BitVec 128) : Query :=
-  mkQuery 1 (by decide) fun w =>
-    if w = 0 then packHdr0 TAG_PRF (if isBgs then 1 else 0) layer idx1 idx2 0 0
-    else if w = 1 then BitVec.ofNat 64 word1
-    else if w = 2 then skSeed.extractLsb' 0 64
-    else if w = 3 then skSeed.extractLsb' 64 64
-    else 0
-def wirePrfHt (layer tree grp call : Nat) (skSeed : BitVec 128) : Query :=
-  wirePrf false layer tree grp call skSeed
 def joinAns : List (BitVec 256) → Nat
   | [] => 0
   | a :: as => a.toNat + 2 ^ 256 * joinAns as
-def seqM {α : Type} (f : Nat → OracleComp HashSpec α) : Nat → Nat → OracleComp HashSpec (List α)
-  | 0, _ => pure []
-  | n + 1, i => do
-      let a ← f i
-      let as ← seqM f n (i + 1)
-      pure (a :: as)
 @[simp] theorem writeHash_pc (s : MachineState) (ans : BitVec 256) :
     (writeHash s ans).pc = s.pc + 4#64 := rfl
 
