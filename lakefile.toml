@@ -3079,6 +3079,7 @@ globs = [
   "Uniform2752JoinTails",
   "Uniform2752Joins",
   "Uniform2752JointSeam",
+  "Uniform2752JointSeamAvg",
   "Uniform2752Judge",
   "Uniform2752JudgeAllOffer",
   "Uniform2752JudgeAnswer",
