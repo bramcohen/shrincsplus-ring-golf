@@ -12,9 +12,11 @@ The judge has the same shape as the old one, `accU (skipOK l) l t`
 `RankLinkScreened l` says the judge's accepted ranks are exactly the ranks `r < words.card`
 whose word `Uniform2752.CountScreen.unrank (layer l) r` is screened. It follows by unfolding
 from `OrderAgrees l`: the signer's decoder `unrankWots l` and `Uniform2752.CountScreen.unrank`
-(`Rank.decode`) return the same word for every rank below `words.card`. `OrderAgrees` is not
-proved on main. It needs `N_HTX l = newNX l` and the signer's sum `htV l = newV l`; on main that holds
-for l = 0, 1 (435/396) and fails for l = 2, 3 (signer 435/396, row 434/397). -/
+(`Rank.decode`) return the same word for every rank below `words.card`. `OrderAgrees l` here is
+about the old decoder `Sr.unrankWots`: it is proved for l = 0, 1 (`Uniform2752OrderAgrees`) and
+false for l = 2, 3 (signer sums 435/396 against row sums 434/397). The 2,752 decoders and their
+agreement are in `OrderAgrees2` (`OrderAgrees2752 2`, `unrankWots2752`), `Unrank3` and `Judge`
+(`JudgeAnswer23.OrderAgrees3` via `Judge.orderAgrees3`, `unrankWots3`); `judgeAll` is the judge to use. -/
 
 set_option autoImplicit false
 
