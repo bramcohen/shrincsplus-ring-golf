@@ -5673,6 +5673,8 @@ globs = [
   "Uniform2754ChainServiceNewU4",
   "Uniform2754ChainServiceNewU5",
   "Uniform2754ChainServiceNewU6",
+  "Uniform2754ChainServiceOffsetEnvelope",
+  "Uniform2754ChainServiceOffsetLines",
   "Uniform2754ChainServiceSaltMachineNewBias",
   "Uniform2754ChainServiceSaltMachineNewQuote",
   "Uniform2754ChainServiceSaltMachineNewReach",
