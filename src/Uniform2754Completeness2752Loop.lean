@@ -128,7 +128,47 @@ theorem completeness_2752_frames (s : Submission) (hs : s.sizes = Alias29.U2752.
         (recurrence sk m)) (weaken395 : (1 / 2 ^ 395 : ℚ) ≤ 1 / 2 ^ 389))))
     ρ M hρ capMoment room
 
+/-- An event that fails for every hash has probability zero under the random oracle. -/
+theorem probEvent_withRandomOracle_never {α : Type} (p : OracleComp HashSpec α) (e : α → Prop)
+    (h : ∀ g : Hash, ¬ e (evalWithAnswerFn g p)) : Pr[e | withRandomOracle p] = 0 := by
+  classical
+  rw [← probEvent_evalSPMF (withRandomOracle p),
+    withRandomOracle_eager _ (footprint (liftM p : OracleComp World α)) (Finset.Subset.refl _),
+    probEvent_evalSPMF, probEvent_map]
+  simp [Function.comp_def, h]
+
+/-- With termination: if every sign run takes fewer than `CYCLE_LIMIT` cycles for every hash, the
+cycle-cap tail is zero (`cap = CYCLE_LIMIT`, `ρ = 1`, `M = 0`), and the loop enters only through
+the event "not lost, gave up" bounded by `1/2^389`. -/
+theorem completeness_2752_terminating (s : Submission) (hs : s.sizes = Alias29.U2752.size)
+    (lost : SecretKey → OracleComp HashSpec Bool) (eK : ENNReal) (hK : eK ≤ 28 / 2 ^ 133)
+    (key : ∀ sk : SecretKey, Pr[fun b : Bool => b = true | withRandomOracle (lost sk)] ≤ eK)
+    (P : Programs s.sizes) (agrees : Alias29.U2754.Images.Agrees s P)
+    (keygen_total : ∀ (h : Hash) (sk : SecretKey), ∃ pk : PublicKey,
+      evalWithAnswerFn h (P .keygen sk) = some pk)
+    (issued_verified : ∀ (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey)
+      (sig : Bytes s.sizes.signature),
+      evalWithAnswerFn h (P .keygen sk) = some pk →
+      evalWithAnswerFn h (P .sign (sk, m)) = some sig →
+      evalWithAnswerFn h (P .verify (m, pk, sig)) = some ())
+    (term : ∀ (h : Hash) (sk : SecretKey) (m : Message),
+      (evalWithAnswerFn h (s.run .sign (sk, m))).cycles < CYCLE_LIMIT)
+    (loopTail : ∀ (sk : SecretKey) (m : Message),
+      Pr[fun p => p.1 = false ∧ p.2.output = none |
+          withRandomOracle (signedRun s lost sk m)] ≤ 1 / (2 : ENNReal) ^ 389) :
+    s.Completeness :=
+  s.completeness_2752_tail hs lost eK hK key P agrees keygen_total issued_verified CYCLE_LIMIT
+    (fun sk m => (probEvent_mono (fun p _ hp => ⟨hp.1, hp.2.1⟩)).trans (loopTail sk m))
+    1 0 one_pos
+    (fun sk m => by
+      rw [probEvent_withRandomOracle_never _ _ (fun g => by
+        simp only [signedRun, evalWithAnswerFn_bind, evalWithAnswerFn_pure]
+        exact not_lt.mpr (term g sk m).le)]
+      simp)
+    (by simp)
+
 #print axioms completeness_2752_tail
+#print axioms completeness_2752_terminating
 #print axioms completeness_2752_envelope
 #print axioms completeness_2752_frames
 end ShrincsGolf.Submission
