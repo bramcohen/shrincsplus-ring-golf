@@ -204,7 +204,7 @@ def earlyPart (ctx : Context) (b : Region) (q r : ℕ) (x : Menu) : ℚ[X] :=
   else 0
 
 def latePart (ctx : Context) (b : Region) (q s r : ℕ) (v : Cards) : ℚ[X] :=
-  if b.right v.length ∧ availableCards v then
+  if b.right v.length ∧ v.length ≤ q ∧ availableCards v then
     rightLane q v.length s r 1 (duplex (finalRates ctx b.padding v.length v))
   else 0
 
