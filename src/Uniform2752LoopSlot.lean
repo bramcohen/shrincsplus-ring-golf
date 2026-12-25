@@ -30,7 +30,13 @@ here, and is a named hypothesis:
   product `acc * _`, are not derived here);
 * the two caps `0 ≤ acc ≤ 1320465/10^11` and `reuse ≤ j * (683/10^16)`.
 Under these, `slot_rate_sumShare` is the exact form `r ≤ acc * sumShare + reuse` and
-`slot_rate_ceiling` gives `r ≤ ceiling j`. Real versions are provided for `pr`-valued rates. -/
+`slot_rate_ceiling` gives `r ≤ ceiling j`. Real versions are provided for `pr`-valued rates.
+
+Status of this route: it is a cross-check of the number `ceiling j`, not the consumed form. The
+bridge `hr` is not going to be derived. What `FreshRetry.retry_le` (FreshRetry2752 70-76) consumes
+is a covering by a four-row `Visit`, and `gives_up_joint_of_image_off` (Uniform2752GiveUpOff 20-52)
+already yields `2^-395` from the three Off conditions; the rational route here only shows that the
+`sumShare` term of the rate is the sum of the four `search_link_judgeAll` shares. -/
 
 set_option autoImplicit false
 
