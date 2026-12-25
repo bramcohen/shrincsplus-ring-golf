@@ -6,7 +6,8 @@ import Uniform2752GiveUpRunReach
 (stage 2). It returns `inl .first` on the first failure, `inl .second` on the second.
 With `mark`-independent data: `base = ∅`, `foot p .first = {u1}`, `foot p _ = {u1, u2}` otherwise,
 `full p = {u1, u2}`. Proved: `outside_fail`, `outside_full`, `family`. Left as a hypothesis:
-`fresh_visit` (see `toyReach` and the notes in `toy-notes.md`). -/
+`fresh_visit` (see `toyReach`): it is false for this toy, whose visit nearly always fails,
+so it stays a hypothesis; the file shows the address fields only. -/
 
 namespace Uniform2752.GiveUp.Toy
 open ShrincsGolf OracleComp OracleComp.EvalDist RiscvZkvm.Rv64
@@ -127,7 +128,7 @@ theorem toy_outside_fail (h : Hash) (salt : Salt) (a : BitVec 256) (p : Digest.P
     subst hst
     have hq' : q = u1 := List.mem_singleton.1 hq
     simp only [toyFoot]
-    rw [if_pos rfl]
+    rw [if_pos trivial]
     exact hq'
 
 theorem toy_outside_full (h : Hash) (salt : Salt) (a : BitVec 256) (p : Digest.Place) (q : Query)
@@ -136,6 +137,7 @@ theorem toy_outside_full (h : Hash) (salt : Salt) (a : BitVec 256) (p : Digest.P
   rw [calls_toy] at hq
   by_cases e : a = h u1
   · rw [if_pos e] at hq
+    show _ ∨ _
     simpa using hq
   · rw [if_neg e] at hq
     exact Or.inl (List.mem_singleton.1 hq)
@@ -208,3 +210,9 @@ theorem toy_gives_up {s : MachineState} {m : Message} {mark : Digest.Mark} (u1 u
 
 end
 end Uniform2752.GiveUp.Toy
+
+#print axioms Uniform2752.GiveUp.Toy.toy_outside_fail
+#print axioms Uniform2752.GiveUp.Toy.toy_outside_full
+#print axioms Uniform2752.GiveUp.Toy.toy_family
+#print axioms Uniform2752.GiveUp.Toy.toy_strict
+#print axioms Uniform2752.GiveUp.Toy.toy_gives_up
