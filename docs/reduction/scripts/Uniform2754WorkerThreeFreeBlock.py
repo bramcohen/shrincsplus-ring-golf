@@ -59,6 +59,7 @@ def main():
     parser.add_argument("days", type=int, choices=(3, 4))
     parser.add_argument("--changes", type=int, nargs="+", help="distinct change masks, default all")
     parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--extra-owner", action="store_true", help="only the new rows at n=29")
     args = parser.parse_args()
     size = 1 << (args.days - 1)
     masks = args.changes or list(range(size))
@@ -70,7 +71,8 @@ def main():
     with tempfile.TemporaryDirectory() as work:
         binary = Path(work) / "check"
         subprocess.run([*shlex.split(os.environ.get("CXX", "c++")), "-std=c++20", "-O3",
-                        f"-DFREE_DAYS={args.days}", str(Path(__file__).with_suffix(".cpp")),
+                        f"-DFREE_DAYS={args.days}", f"-DEXTRA_OWNER={int(args.extra_owner)}",
+                        str(Path(__file__).with_suffix(".cpp")),
                         *shlex.split(flags), "-o", str(binary)], check=True)
 
         def run(m):

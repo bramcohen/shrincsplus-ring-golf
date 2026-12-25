@@ -21,7 +21,12 @@ static_assert(sizeof(Mass) * CHAR_BIT >= 64);
 namespace {
 constexpr int days = FREE_DAYS;
 static_assert(days == 3 || days == 4);
-constexpr int limit = 28;
+#if EXTRA_OWNER
+constexpr bool extra = true;
+#else
+constexpr bool extra = false;
+#endif
+constexpr int limit = extra ? 29 : 28;
 constexpr int masks = 1 << days;
 constexpr int events = masks * masks;
 constexpr Mass unit = 2048;
@@ -189,6 +194,7 @@ struct Check {
     }
 
     void test(int n, const State& row) {
+        if (extra && n != limit) return;
         ++cases;
         tests += masks * (n + 1);
         auto p = row.p;
@@ -263,7 +269,8 @@ int main(int argc, char** argv) {
     Check check;
     if constexpr (days == 3) {
         check.run(changes, {});
-        assert(check.cases == 1344904 && check.tests == 268980800);
+        assert(check.cases == (extra ? 278256 : 1344904));
+        assert(check.tests == (extra ? 66781440 : 268980800));
     } else {
         Histogram h;
         int pairs = 0;
@@ -272,7 +279,8 @@ int main(int argc, char** argv) {
             check.run(changes, h);
             ++pairs;
         }
-        assert(pairs == 71 && check.cases == 71 * 4495 && check.tests == 71 * 1582240);
+        assert(pairs == 71 && check.cases == 71 * (extra ? 465 : 4495));
+        assert(check.tests == 71 * (extra ? 223200 : 1582240));
     }
     std::cout << days << " days, changes " << changes << ", histograms " << check.cases
               << ", comparisons " << check.tests << '\n';
