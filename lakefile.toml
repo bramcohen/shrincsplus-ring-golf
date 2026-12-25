@@ -3057,6 +3057,7 @@ globs = [
   "Uniform2752LightSixStock",
   "Uniform2752LightSmallLoads",
   "Uniform2752LightSparseStock",
+  "Uniform2752LightSplitBridge",
   "Uniform2752LightStockPrefix",
   "Uniform2752LightStockRow",
   "Uniform2752LightTerminalAt",
