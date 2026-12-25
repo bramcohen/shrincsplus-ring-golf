@@ -2131,6 +2131,7 @@ globs = [
   "KeygenEntry2752",
   "KeygenInitialData",
   "KeygenInitialKey",
+  "KeygenRootPackets",
   "KeygenRunOutput",
   "KeygenRunResult",
   "KeygenSearchBudget",
