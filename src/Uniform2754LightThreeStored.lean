@@ -16,6 +16,28 @@ def threeStored (base : Fin 3 → ℕ → Menu) (tags : Fin 3 → ℕ → Menu)
   if m = 0 then groupMenu Lcap else
     fun g j => if j < 4 then (three base).base i m g j else tags i (m-1) g (j-4)
 
+theorem threeStored_zero (base : Fin 3 → ℕ → Menu) (tags : Fin 3 → ℕ → Menu) :
+    ∀ i, threeExtend base (threeStored base tags) i 0 = groupMenu Lcap := fun _ => rfl
+
+theorem threeStored_same (base : Fin 3 → ℕ → Menu) (tags : Fin 3 → ℕ → Menu)
+    (neutral : ∀ i, ∀ g, ∀ j < 4, base i 0 g j = S) :
+    ∀ i, ∀ m ≤ 6, ∀ g, ∀ j < 4,
+      threeExtend base (threeStored base tags) i m g j = ((three base).base i) m g j := by
+  intro i m _ g j hj
+  by_cases last : m = 6
+  · subst m
+    simp only [threeExtend, if_pos rfl, FitMenu.advanceMenu, FitMenu.fit, if_pos hj]
+  rw [threeExtend, if_neg last]
+  by_cases start : m = 0
+  · subst m
+    change groupMenu Lcap g j = max 1 (base i 0 g j)
+    rw [groupMenu, if_pos hj, neutral i g j hj]
+    exact (max_eq_right (by unfold S; exact Nat.one_le_two_pow)).symm
+  rw [threeStored, if_neg start, if_pos hj]
+
+#print axioms threeStored_zero
+#print axioms threeStored_same
+
 def threeStoredData (base : Fin 3 → ℕ → Menu) (tags : Fin 3 → ℕ → Menu)
     (hits : Fin 3 → ℕ → ℕ) (neutral : ∀ i, ∀ g, ∀ j < 4, base i 0 g j = S)
     (first : ∀ i, ∀ k ≤ 3,
@@ -27,19 +49,8 @@ def threeStoredData (base : Fin 3 → ℕ → Menu) (tags : Fin 3 → ℕ → Me
       (threeStored base tags i 5) (hits i) = true) : ThreeChainData base where
   r := threeExtend base (threeStored base tags)
   hits := hits
-  zero := fun _ => rfl
-  same := by
-    intro i m _ g j hj
-    by_cases last : m = 6
-    · subst m
-      simp only [threeExtend, if_pos rfl, FitMenu.advanceMenu, FitMenu.fit, if_pos hj]
-    rw [threeExtend, if_neg last]
-    by_cases start : m = 0
-    · subst m
-      change groupMenu Lcap g j = max 1 (base i 0 g j)
-      rw [groupMenu, if_pos hj, neutral i g j hj]
-      decide
-    rw [threeStored, if_neg start, if_pos hj]
+  zero := threeStored_zero base tags
+  same := threeStored_same base tags neutral
   rowsSix := first
   inner := fun i => threeExtend_inner base (threeStored base tags) i (middle i)
   checked := root
