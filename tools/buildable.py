@@ -18,6 +18,7 @@ import argparse
 import json
 import re
 import sys
+from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 
 _TOOLS_DIR = Path(__file__).resolve().parent
@@ -43,47 +44,31 @@ def _is_external(mod: str) -> bool:
 def build_graph(mods: list[str], excl: set[str]) -> tuple[dict[str, list[str]], dict[str, set[str]], set[str]]:
     """Return (local_deps, blocked_tables, missing_local) for every module in mods."""
     mod_set = set(mods)
-    raw_deps: dict[str, list[str]] = {}
-    for m in mods:
-        text = src_path(m).read_text(encoding="utf-8", errors="replace")
-        raw_deps[m] = header_imports(text)
-
-    memo: dict[str, tuple[frozenset[str], bool]] = {}
-
-    def dfs(m: str, stack: set[str]) -> tuple[frozenset[str], bool]:
-        if m in memo:
-            return memo[m]
-        if m in stack:
-            return (frozenset(), False)
-        stack.add(m)
-        tables: set[str] = set()
-        missing = False
-        for imp in raw_deps.get(m, ()):
-            # A locally regenerated table takes precedence over the exclusion list.
-            if imp in mod_set:
-                sub_t, sub_m = dfs(imp, stack)
-                tables.update(sub_t)
-                if sub_m:
-                    missing = True
-            elif imp in excl:
-                tables.add(imp)
-            elif not _is_external(imp):
-                missing = True
-        stack.remove(m)
-        res = (frozenset(tables), missing)
-        memo[m] = res
-        return res
-
     local_deps: dict[str, list[str]] = {}
     blocked: dict[str, set[str]] = {}
     missing_mods: set[str] = set()
     for m in mods:
-        local_deps[m] = [imp for imp in raw_deps[m] if imp in mod_set]
-        tables, is_missing = dfs(m, set())
-        if tables:
-            blocked[m] = set(tables)
-        if is_missing:
-            missing_mods.add(m)
+        local_deps[m] = []
+        text = src_path(m).read_text(encoding="utf-8", errors="replace")
+        for imp in header_imports(text):
+            # A locally regenerated table takes precedence over the exclusion list.
+            if imp in mod_set:
+                local_deps[m].append(imp)
+            elif imp in excl:
+                blocked.setdefault(m, set()).add(imp)
+            elif not _is_external(imp):
+                missing_mods.add(m)
+
+    # Propagate only after each dependency's blockers are known.
+    try:
+        for m in TopologicalSorter(local_deps).static_order():
+            for imp in local_deps[m]:
+                if imp in blocked:
+                    blocked.setdefault(m, set()).update(blocked[imp])
+                if imp in missing_mods:
+                    missing_mods.add(m)
+    except CycleError as exc:
+        sys.exit("local import cycle: " + " -> ".join(exc.args[1]))
     return local_deps, blocked, missing_mods
 
 

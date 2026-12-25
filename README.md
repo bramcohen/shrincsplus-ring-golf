@@ -36,7 +36,8 @@ Run `python3 tools/buildable.py --roots` to see the status of each of the 55 imp
 of [Uniform2754Roots](src/Uniform2754Roots.lean). At `8d8dc10b`:
 
 - **16 roots have complete local imports.** The tool calls these `buildable`.
-  It does not check external packages or run Lean.
+  It does not check external packages or run Lean. The inventory rejects local import
+  cycles, even in modules blocked by omitted tables.
 - **30 roots are present but depend on excluded tables.**
 - **9 roots are themselves excluded tables.**
 
