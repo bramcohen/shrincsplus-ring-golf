@@ -14,7 +14,9 @@ The argument uses only `recover` (`unpack (pack s) = some s`), `stamped`
 (`salt (stamp t b) = t`) and that `evalWithAnswerFn h` answers a query by `h`.  Nothing depends
 on the size except through `pack`/`unpack`; the same text applies to any layout whose
 `Code`, `pack`, `unpack`, `recover`, `stamp`, `salt` and `stamped` have these types.  The size
-free part is `verify_sign_of_image`, stated for any `sizes` and any `P : Programs sizes`. -/
+free part is `verify_sign_of_image`, stated for any `sizes` and any `P : Programs sizes`.
+The Kept instance (`kw`, `arun_eq`, `asign_eq`, `averify_eq`, `verify_accepts_sign`) is in
+`Uniform2754KeptVerifySignKept`, which is the only place that names the concrete buffer. -/
 namespace Alias29.U2754.Images.Kept
 open ShrincsGolf OracleComp OracleSpec Alias29.Contest
 open Alias29.U2754.Images.Format (Sig)
@@ -78,40 +80,6 @@ def averify {Bf : Type} (w : Wire Bf) (m : Message) (pk : PublicKey) (buf : Bf) 
   let some b := w.unpack buf | return none
   let y ← hQuery (msg (salt b) m)
   if ← z.check m pk b y then return some () else return none
-
-/-- The concrete codec as a `Wire`; the proofs name only `recover`. -/
-def kw : Wire Buffer := ⟨pack, unpack, recover⟩
-
-theorem arun_eq (sk : SecretKey) (m : Message) :
-    ∀ (n k : ℕ) (s : S) (t : Salt), run z sk m n k s t = arun z kw sk m n k s t := by
-  intro n
-  induction n with
-  | zero => intro k s t; rfl
-  | succ n ih =>
-    intro k s t
-    cases k with
-    | zero => rfl
-    | succ k =>
-      simp only [run, arun]
-      refine congrArg _ (funext fun y => congrArg _ (funext fun a => ?_))
-      cases a with
-      | skip => exact ih _ _ _
-      | retry u => exact ih _ _ _
-      | issue b => simp only [kw]
-
-theorem asign_eq (sk : SecretKey) (m : Message) : sign z sk m = asign z kw sk m := by
-  unfold sign asign
-  refine congrArg _ (funext fun a => congrArg _ (funext fun o => ?_))
-  cases o with
-  | none => rfl
-  | some s => exact arun_eq z sk m _ _ _ _
-
-theorem kw_unpack : kw.unpack = unpack := rfl
-
-theorem averify_eq (m : Message) (pk : PublicKey) (buf : Buffer) :
-    verify z m pk buf = averify z kw m pk buf := by
-  unfold verify averify
-  rw [kw_unpack]
 
 variable {Bf : Type} (w : Wire Bf)
 
@@ -189,20 +157,6 @@ theorem asign_accepts {acc : Hash → Message → PublicKey → Bf → Prop} (hz
       simp only [asign, evalWithAnswerFn_bind, evalHash, hp]
     rw [e] at hs
     exact run_accepts z w hz h sk m pk hk _ _ _ _ (hz.start h sk m s hp) buf hs
-
-/-- At the level of the ideal programs: if keygen gives `pk` and sign gives `buf`, verify
-accepts. -/
-theorem verify_accepts_sign (hz : HonestCheck z V) (h : Hash) (sk : SecretKey) (m : Message)
-    (pk : PublicKey) (buf : Buffer)
-    (hk : evalWithAnswerFn h (programs z .keygen sk) = some pk)
-    (hs : evalWithAnswerFn h (programs z .sign (sk, m)) = some buf) :
-    evalWithAnswerFn h (programs z .verify (m, pk, buf)) = some () := by
-  change evalWithAnswerFn h (z.key sk) = some pk at hk
-  change evalWithAnswerFn h (sign z sk m) = some buf at hs
-  rw [asign_eq] at hs
-  change evalWithAnswerFn h (verify z m pk buf) = some ()
-  rw [averify_eq]
-  exact asign_accepts z kw (HonestCheck.toHonest z kw hz) h sk m pk buf hk hs
 
 end
 end Alias29.U2754.Images.Kept
