@@ -2969,6 +2969,7 @@ globs = [
   "Uniform2752LoopTape",
   "Uniform2752RankCount",
   "Uniform2752RawPrice",
+  "Uniform2752Receipt",
   "Uniform2752RetryAdapter",
   "Uniform2752RetryH",
   "Uniform2752ScreenCensus",
