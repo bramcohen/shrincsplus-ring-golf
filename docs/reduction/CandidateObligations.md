@@ -33,7 +33,8 @@ The right-hand experiment is the usual uniform unpinned population on the slot h
 s_l satisfies `Slots` at c; the λ_l, ρ_l, fees and phases are exactly the priced rows (ordinary,
 plus each single warm prepaid day shifted by 2; paid masks include zeroing the forbidden day).
 All λ and kernels are fixed in advance, not fitted to G. If the boundary interface drops pending
-tests, they must be shown to be dominated by the same charges.
+tests, they must be shown to be dominated by the same charges; a pending test on the exit
+boundary must be controlled under that same test, not only measured on the union of cells.
 
 This is the missing inequality for the "three" and "complete" rows. It is not a pointwise bound
 on a realised event, and the ordinary `exitChecks` on a larger cell does not imply it on a
@@ -54,7 +55,7 @@ exist a guide and rationals F, Y, C, G, E, D, with witnesses holding simultaneou
 
 | Bound | Covers |
 |---|---|
-| U · tableCost(posted(netComputed guide) 26) ≤ F | layers j = 28..31, loads 3..28 (plus 0.123 once) |
+| U · tableCost(posted(netComputed guide) 26) ≤ F | layers j = 28..31, loads 3..28 (the 0.123 is outside F and charged once in ℓ) |
 | totalCost tripleRows ≤ Y | j = 1..27, loads 4..28, a complete cover of length 3 |
 | totalCost otherRows ≤ C | j = 1..27, loads 4..28, minor (length 4–9) and long (length ≥ 10) |
 | totalCost gapRows ≤ G | j = 1..27, loads 4..28, deep and not complete at horizon 11 |
@@ -82,23 +83,30 @@ Both repairs are valid for a fixed target path; neither needed averaging over ta
 
 - Gap 5 (the last day of a block): one synthetic last-day outcome with a = 2^(i₀−10) covers the
   three marginal atoms for every fixed target with fresh left turns since the pin. Measured over
-  all cells: no cost against the earlier whole-block figure.
+  all cells: no cost in aggregate against the earlier whole-block figure (individual cells can
+  rise).
 - Gap 4 (a marker ten days after entry): uniform bounds 1/511 (send-capable alias) and 1/255
   (the one possible child alias at t + 1) at pin lag 10; 1/1023 and 1/511 at lag ≥ 11; 1/1024
   unpinned. The proof conditions on the last observation before t and counts admissible strings;
-  an exact integer sweep confirms the maxima. It holds on arbitrary unions of whole logs. It does
-  not cover conditioning on earlier Immediate witnesses that split logs.
+  an exact integer sweep confirms the maxima (reproduced by a second reader with own code). It
+  bounds the off-centre alternate, not an ordinary on-centre send at earlier lags, and the child
+  alias cannot occur on centre. Scope: whole logs with the owner off centre, fixed path and
+  ranks, earliest site pin T, t < j, T − t ≥ 10, T ≤ 45; any further condition must preserve
+  those fibres. It does not cover conditioning on earlier Immediate witnesses that split logs.
 - Conditional price with both: three + complete ≤ 2212.071781 μG against an allowance of
-  2246.779907 for the pair, so ℓ = 4936.151869 in the receipt. A more conservative fallback
-  (history distinguishes last send from visit) gives 2444.842853 and ℓ = 5168.922941, over the
+  2246.779907 for the pair, so ℓ ≤ 4936.151870 in the receipt. A more conservative fallback
+  (history distinguishes last send from visit) gives 2444.842853 and ℓ ≤ 5168.922942, over the
   old pair allowance but still inside the 40 + 44 comparison if D ≤ 836.85.
+- Reproduction: the 2212.071781 total has been obtained by three code bases (the referee's replay, a second reader running it after reading it in full, and the note author's own engine with the rule implemented). Of it, 1982.01 is the unchanged engine; gap 4 adds 232.98, of which about 201 is one conservative choice (the full shifted warm amount on every warm row); gap 5 takes off 2.92. "Three" alone is over its own line; the result fits only as the pair.
+- Onset block (the first block after release, unpinned): the local row that works for middle blocks fails there (an exact example at width 64, load 5). A separate onset correction on top of the above prices the pair at 2217.608841, room 29.171066, ℓ ≤ 4941.688930. Scope: released onset, unpinned, no forbidden or earlier pending test.
+- Free blocks: for aligned, fully active, unpinned middle blocks a direct comparison with the abstract law holds for every load up to 28 ([FreeBlock](Uniform2754WorkerThreeFreeBlock.md), [TwoDays](Uniform2754WorkerThreeTwoDays.md)); the comparison against the same cell history fails on an exact example ([SameCell](Uniform2754WorkerThreeSameCell.md)), so the pinned block charge has to use the freedom in the choice of slots. The counting proof for gap 4 is in [History](Uniform2754WorkerThreeHistory.md). Pinned histories, forbidden rows and suffix conditioning are open.
 - Known dependence: within a block, an Immediate on one day and a send-capable marker on the
   next are not independent (an example at k = 0, n = 4, j = 21 makes one certain given the
   other). The two component marginals must not be multiplied; a joint paid mask or an
   unconditioned preceding day is needed. This does not refute the combined bill.
 
 With the 40 + 44 comparison and all refunds, the conditional room is at least +727.6 μG (pool)
-and +1350.3 μG (high) at D = 569.156, and +94.1 / +716.8 at D = 1012.982.
+and +1350.3 μG (high) at D = 569.156, and +94.05 / +716.77 at D = 1012.982.
 
 ## Ordered list
 
