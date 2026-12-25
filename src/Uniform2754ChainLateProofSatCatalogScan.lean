@@ -10,7 +10,7 @@ indexed location. Complete coverage witnesses a source for each price. -/
 def finePair (x : Bool × Window × ℕ) : RowKey × ℕ := (⟨x.1,0,x.2.1⟩,x.2.2)
 def otherPair (x : Bool × ℕ × ℕ × ℕ) : RowKey × ℕ :=
   (⟨x.1,1,⟨x.2.1,x.2.2.1,0,0,0,0,0⟩⟩,x.2.2.2)
-def pairs (F : Fine) (G : Pool) := F.map finePair ++ G.map otherPair
+def pairs (F : Sparse.Fine) (G : Sparse.Pool) := F.map finePair ++ G.map otherPair
 
 def seen (C : Catalog) (L : List (RowKey × ℕ)) : ℕ :=
   L.foldr (fun x z => (1 <<< C.locate x.1.code) ||| z) 0
@@ -29,7 +29,7 @@ theorem exists_entry {C : Catalog} {L : List (RowKey × ℕ)} {j : ℕ}
     obtain ⟨a,ha,eq⟩ := ih tail
     exact ⟨a,List.mem_cons_of_mem _ ha,eq⟩
 
-theorem fine_hit (i : Bool) (w : Window) (F : Fine)
+theorem fine_hit (i : Bool) (w : Window) (F : Sparse.Fine)
     (h : ∃ x ∈ F, x.1 = i ∧ x.2.1 = w) :
     ∃ v, fineFind i w F = some v ∧ (i,w,v) ∈ F := by
   induction F with
@@ -50,7 +50,7 @@ theorem fine_hit (i : Bool) (w : Window) (F : Fine)
     obtain ⟨z,hz,hv⟩ := ih hh
     exact ⟨z,hz,List.mem_cons_of_mem _ hv⟩
 
-theorem pool_hit (i : Bool) (k r : ℕ) (G : Pool)
+theorem pool_hit (i : Bool) (k r : ℕ) (G : Sparse.Pool)
     (h : ∃ x ∈ G, x.1 = i ∧ x.2.1 = k ∧ x.2.2.1 = r) :
     ∃ v, poolFind i k r G = some v ∧ (i,k,r,v) ∈ G := by
   induction G with
@@ -70,7 +70,7 @@ theorem pool_hit (i : Bool) (k r : ℕ) (G : Pool)
       exact ⟨z,hz,ha,hb,hc⟩
     obtain ⟨z,hz,hv⟩ := ih hh
     exact ⟨z,hz,List.mem_cons_of_mem _ hv⟩
-theorem pair_hit {F : Fine} {G : Pool} {x : RowKey × ℕ}
+theorem pair_hit {F : Sparse.Fine} {G : Sparse.Pool} {x : RowKey × ℕ}
     (hx : x ∈ pairs F G) :
     ∃ v, source (fromRows F G) x.1 = some v ∧ (x.1,v) ∈ pairs F G := by
   rcases List.mem_append.mp hx with hf|hg
@@ -81,14 +81,14 @@ theorem pair_hit {F : Fine} {G : Pool} {x : RowKey × ℕ}
   obtain ⟨v,eq,h⟩ := pool_hit i k r G ⟨_,hm,rfl,rfl,rfl⟩
   exact ⟨v,eq,List.mem_append.mpr (.inr (List.mem_map.mpr ⟨_,h,rfl⟩))⟩
 
-def Catalog.column (C : Catalog) (F : Fine) (G : Pool) (values : ℕ) :=
+def Catalog.column (C : Catalog) (F : Sparse.Fine) (G : Sparse.Pool) (values : ℕ) :=
   let L := pairs F G
   (L.all fun x =>
     let j := C.locate x.1.code
     decide (C.key j = x.1 ∧ _root_.Uniform2754.DirectKernel.slice C.bits j values = x.2)) &&
     (seen C L == (1 <<< C.size) - 1)
 
-theorem Catalog.column_eq {C : Catalog} {F : Fine} {G : Pool} {values : ℕ}
+theorem Catalog.column_eq {C : Catalog} {F : Sparse.Fine} {G : Sparse.Pool} {values : ℕ}
     (h : C.column F G values = true) (j : ℕ) (hj : j < C.size) :
     source (fromRows F G) (C.key j) = some (_root_.Uniform2754.DirectKernel.slice C.bits j values) := by
   simp only [column,Bool.and_eq_true,List.all_eq_true,decide_eq_true_eq,beq_iff_eq] at h
