@@ -3064,6 +3064,7 @@ globs = [
   "Uniform2752LightMixedPrefix",
   "Uniform2752LightMixedStock",
   "Uniform2752LightNumericRows",
+  "Uniform2752LightNumericThree",
   "Uniform2752LightPackedUnits",
   "Uniform2752LightPaidBlock",
   "Uniform2752LightPairedMixed",
