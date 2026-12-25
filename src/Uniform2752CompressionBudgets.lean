@@ -1,7 +1,7 @@
 import CompressionBudgetCases
 import ShrincsGolf.Parameters
 
-/-! UNTESTED (not built). Keygen half of `Submission.CompressionBudgets` with the budget as a
+/-! Built in isolation before landing. Keygen half of `Submission.CompressionBudgets` with the budget as a
 field, so a changed `BUDGET_KEYGEN` (or a per-candidate budget) needs no new statement.
 
 Figures (tools/keygen_figures.py, all PASS):

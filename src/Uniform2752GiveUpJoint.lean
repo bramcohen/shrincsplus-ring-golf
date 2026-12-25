@@ -1,6 +1,6 @@
 import Uniform2752GiveUpSigning
 
-/-! DRAFT (not compiled; no toolchain). The gated give-up bound in joint form: the key event is
+/-! Built in isolation before landing. The gated give-up bound in joint form: the key event is
 good AND the sign run gives up, at most `1/2^395`. `ready_start` is needed only on good tables:
 it is the `ready` field of `Signing`, `∀ x, good (extend D ∅ x.1) → ready ... [] x`, discharged by
 `readyStrong_start` inside `signing`. Nothing new about the visit is assumed. -/

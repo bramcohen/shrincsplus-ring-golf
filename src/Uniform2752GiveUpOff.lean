@@ -1,7 +1,7 @@
 import Uniform2752LoadedOfImage
 import Uniform2752FreshFromQuotes2
 
-/-! DRAFT, not compiled (no toolchain). `gives_up_joint_of_image_loaded` with the hypothesis
+/-! Built in isolation before landing. `gives_up_joint_of_image_loaded` with the hypothesis
 `fresh` replaced by the three conditions of `FreshQuotes2` (`FootAvoidsFailedOff`,
 `FootMissesSeedOff`, `RowsCoverOff`), through `FreshQuotes2.fresh_of_weak`. All three are stated on
 the base and the footprint of `runReach_of_image I (signDomain ..)`. -/

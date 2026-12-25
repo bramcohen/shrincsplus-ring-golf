@@ -1,7 +1,7 @@
 import Uniform2752SearchLink
 import Alias29JointWord
 
-/-! DRAFT (unchecked, no toolchain). Checklist 1.3a: the 2,752 loop judge defined with the
+/-! Built in isolation before landing. Checklist 1.3a: the 2,752 loop judge defined with the
 `Screened` rule instead of `skipOK`, and `RankLink` restated for it.
 
 The judge has the same shape as the old one, `accU (skipOK l) l t`

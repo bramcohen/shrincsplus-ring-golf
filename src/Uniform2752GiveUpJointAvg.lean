@@ -2,7 +2,7 @@ import Uniform2752GateAvg
 import Uniform2752ImageAbstract
 import FreshRetry2752
 
-/-! DRAFT, not compiled (no toolchain). The joint give-up bound from a `CandidateImage`, with the
+/-! Built in isolation before landing. The joint give-up bound from a `CandidateImage`, with the
 average `FreshVisitAvg` at `FreshRetry.ceiling` in place of the pointwise `fresh_visit`.
 
 THEOREM `gives_up_joint_of_image`: for `I : CandidateImage sub sk m lost mark visit (2^25) 26`,

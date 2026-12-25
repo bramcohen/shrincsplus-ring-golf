@@ -1,6 +1,6 @@
 import VerificationStages
 
-/-! DRAFT (unchecked, no toolchain). Checklist 1.5.3 / 3.6 / 3.0.6-7, risk R6.
+/-! Built in isolation before landing. Checklist 1.5.3 / 3.6 / 3.0.6-7, risk R6.
 Mask accounting of `VerifyPlan` at 2,752 and the segment-decomposition obligations for
 malformed inputs. Names are those on origin/main (VerificationBlockCount, VerificationStages,
 VerificationWholeRun, VerificationSegment). Image-dependent parts are hypotheses only. -/

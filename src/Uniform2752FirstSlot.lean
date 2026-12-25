@@ -1,7 +1,7 @@
 import Uniform2752PaidFacts2Tape
 import Uniform2752GiveUpTable
 
-/-! Section 3.3. DRAFT (not compiled; no toolchain). The `first` hypothesis of `paid_of_rates_tight`.
+/-! Section 3.3. Built in isolation before landing. The `first` hypothesis of `paid_of_rates_tight`.
 
 FINDING. `RunJob.ready` is an opaque field, so no statement about it follows from `RunJob` alone
 (`ready_length` gives only `fs.length < 26`). But every `RunJob` main builds

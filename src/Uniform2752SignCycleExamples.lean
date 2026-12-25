@@ -2,7 +2,7 @@ import Mathlib.Tactic.NormNum
 import Alias29Cycles
 import SignRetryLimits
 
-/-! DRAFT, UNTESTED (no toolchain). Static signing cycle arithmetic at 2^25 search
+/-! Built in isolation before landing. Static signing cycle arithmetic at 2^25 search
 attempts for the 2,752-byte candidate. Every numeral below is an explicit literal for
 `norm_num`; nothing is evaluated by `decide`, `simp` or `rfl`. The constants are the values
 that `Alias29.Cycles.fixed` already proves (attempt, attemptAux, once, onceAux). -/

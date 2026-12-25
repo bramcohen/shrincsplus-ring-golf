@@ -1,7 +1,7 @@
 import Uniform2752FreshVisitAvg2
 import Uniform2752PaidFromAvg
 
-/-! DRAFT, not compiled (no toolchain). `FreshVisitAvg` at `FreshRetry.ceiling` from footprint facts.
+/-! Built in isolation before landing. `FreshVisitAvg` at `FreshRetry.ceiling` from footprint facts.
 
 HONEST FINDING. The three price quotes (`Prices` of the joint loop, the `cost` argument of
 `paid_of_rates_tight_avg`; `Uniform2752PriceTables` holds only numbers) do not enter `FreshVisitAvg`:

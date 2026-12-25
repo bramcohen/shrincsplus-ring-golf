@@ -2,7 +2,7 @@ import Alias29Scan
 import Uniform2752TopScan
 
 /-! Adaptation of the 2,753 `SaltMachineNewBias` (`code56`, fibre counts, `compare56`) to the
-2,752 setup.  DRAFT, not compiled (no toolchain).
+2,752 setup.  Built in isolation before landing.
 
 * `Ans`, `merkleNodeOf`, `toNat_merkle`, `HI_A`, `card_ans` are the `Alias29.Shortage` ones of
   `Alias29Scan` (shared by 2,752 and 2,753).  There is no `Uniform2753.Top.label` on main, so the

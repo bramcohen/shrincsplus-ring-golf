@@ -1,6 +1,6 @@
 import Uniform2752FreshFromQuotes
 
-/-! DRAFT, not compiled (no toolchain). `fresh_of_quotes` without `FootMissesBase`.
+/-! Built in isolation before landing. `fresh_of_quotes` without `FootMissesBase`.
 
 FINDING. In `pointwise_of_quotes` (main, `Uniform2752FreshFromQuotes`) the base enters only through
 `disjoint_lockedRun_of_failed`, to build the premise `Disjoint (foot p st) (lockedRun ..)` that

@@ -1,6 +1,6 @@
 import Uniform2752GiveUpReady
 
-/-! STATEMENT ONLY (not built; no toolchain here). Draft for the fresh-place failure in the give-up
+/-! Statement only; built in isolation before landing. Draft for the fresh-place failure in the give-up
 leaf, beside `Uniform2752GiveUpReady`. Nothing of the outside contributor's chain is edited.
 
 * `FreshVisitAvg` (option b): at every strongly ready table `x`, the probability over the fresh

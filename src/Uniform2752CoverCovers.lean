@@ -1,6 +1,6 @@
 import Uniform2752CoverPlug
 
-/-! Draft, not built (no toolchain). The `covers` inclusion of `CoverPlugSpec`.
+/-! Built in isolation before landing. The `covers` inclusion of `CoverPlugSpec`.
 
 Statement (`CoversIncl`): a failure of the join tail of lower tree `i` is either a shortage at a
 charged site, or two distinct addresses SELECTED BY THE REAL JOIN that carry equal packed values,

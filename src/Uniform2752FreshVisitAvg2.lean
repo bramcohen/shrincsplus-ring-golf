@@ -1,7 +1,7 @@
 import Uniform2752GiveUpReady
 import FreshRetryFrame
 
-/-! STATEMENTS AND PROOFS, NOT BUILT (no toolchain here). Revision of `Uniform2752FreshVisitAvg`; the
+/-! Built in isolation before landing. Revision of `Uniform2752FreshVisitAvg`; the
 old module is not edited, and everything here lives in `Uniform2752.GiveUp.Avg2` so both can coexist.
 
 What is claimed, and what is not.

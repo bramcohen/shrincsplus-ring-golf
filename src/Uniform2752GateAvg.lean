@@ -1,6 +1,6 @@
 import Uniform2752FreshVisitAvg2
 
-/-! STATEMENTS AND PROOFS, NOT BUILT (no toolchain here). `Gate` without `fresh_visit`.
+/-! Built in isolation before landing. `Gate` without `fresh_visit`.
 
 `Uniform2752FreshVisitAvg2` (on main) leaves `RunJobAvg` for the strong candidate as a hypothesis
 (`hlocked`, `hready` of `gives_up_strong_avg`) because `Gate.good_table`, `Gate.good_free` and

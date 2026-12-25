@@ -2,7 +2,7 @@ import Uniform2752GiveUpRates
 import FreshRetryRows
 import SignLoopTermination
 
-/-! DRAFT, uncompiled (no toolchain). Image-independent part of E47c (digest vs signer gap),
+/-! Built in isolation before landing. Image-independent part of E47c (digest vs signer gap),
 E51c (H3 link), E46n (fresh_visit), E49b (reference_limits).  `SignerSpec` lists exactly what the
 2,752 signer image must supply; each theorem uses only those fields and names from main.
 Gaps (not proved here, they are the fields): the mark program, the history-scan loop, the

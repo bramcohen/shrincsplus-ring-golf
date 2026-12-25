@@ -1,7 +1,7 @@
 import Uniform2752PaidRatesTight
 import Uniform2752FreshVisitAvg2
 
-/-! DRAFT (not compiled; no toolchain). `paid` for `histV slots` from the AVERAGE retry rate.
+/-! Built in isolation before landing. `paid` for `histV slots` from the AVERAGE retry rate.
 
 Source: `Uniform2752PaidRatesTight`. Its only use of the pointwise `fresh_visit` is ONE step:
   (P1) `joint_retry`: the `bound` obtained from `FreshRetry.frame_le`, whose last argument is

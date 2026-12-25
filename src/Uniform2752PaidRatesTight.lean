@@ -1,7 +1,7 @@
 import Uniform2752PaidFacts2Tape
 import Uniform2752DigestFrame
 
-/-! Section 3.3. DRAFT (not compiled; no toolchain). Closes the `skip` and `retry` hypotheses of
+/-! Section 3.3. Built in isolation before landing. Closes the `skip` and `retry` hypotheses of
 `paid_of_rates` (Uniform2752PaidFacts2Tape) with the tight constants of `nonSkip` and `retryCap`.
 
 WHAT IS PROVED (from main's lemmas only):

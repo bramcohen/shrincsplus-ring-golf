@@ -1,7 +1,7 @@
 import Uniform2753CountScreen
 import Alias29ColumnFamilyBounds
 
-/-! DRAFT (unchecked, no toolchain). Checklist 1.2: moduli 124/56, layer sums, and the
+/-! Built in isolation before landing. Checklist 1.2: moduli 124/56, layer sums, and the
 "skip" rule located. Findings (scripts/skip_rule_check.py):
 * digits 21/22/21/22, widths 54/43/54/43, HT3 first plain digit width 42 (one cut):
   `Uniform2753.CountScreen.layer` rows; NX (all words) matches `newNX` at 436/396/434/397

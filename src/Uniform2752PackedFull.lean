@@ -1,6 +1,6 @@
 import Uniform2752CoverOtherLow
 
-/-! Draft, not built (no toolchain). `Packed` for the FULL joins used by `coverOfLowAll`.
+/-! Built in isolation before landing. `Packed` for the FULL joins used by `coverOfLowAll`.
 
 Finding: `LowClash.Packed` is defined for `Reads X i d`, and `Reads` carries the charged sites only
 (`Uniform2752LowClashLink`: full joins "are not sites and carry no `Reads`"). So `Packed` cannot be

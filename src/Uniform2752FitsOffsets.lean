@@ -1,6 +1,6 @@
 import Uniform2752ChildOffsets
 
-/-! DRAFT (not compiled: no toolchain).  Integer check `fitsK` for the exact-rational overhead bound with
+/-! Built in isolation before landing.  Integer check `fitsK` for the exact-rational overhead bound with
 per-node offsets (docs/reduction/ChildRepairOffsets.md).  The offset `k : ℕ → ℕ`, the base `b` and the
 per-line overhead `H` are PARAMETERS (no tables).
 

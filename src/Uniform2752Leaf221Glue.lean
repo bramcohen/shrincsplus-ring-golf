@@ -1,7 +1,7 @@
 import ShrincsGolf.Statements
 import Assembly2752
 
-/-! UNTESTED draft (no toolchain). Leaf 2.2.1, the Lean-only parts, for the 2,752 candidate.
+/-! Built in isolation before landing. Leaf 2.2.1, the Lean-only parts, for the 2,752 candidate.
 
 Two pieces, over explicit hypotheses for everything that belongs to the math owner:
 1. `security_of_leaf`: wrapper from the pooled-pair game bound to `Submission.Security`

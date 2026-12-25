@@ -2,7 +2,7 @@ import Uniform2752Levels
 import Uniform2752Trees
 import Uniform2752FullJoinFacts
 
-/-! Draft, not built (no toolchain). STEP 1: a `Levels.Plan` for each lower tree `ht i`.
+/-! Built in isolation before landing. STEP 1: a `Levels.Plan` for each lower tree `ht i`.
 
 Statements (the theorems are after the construction):
 

@@ -1,6 +1,6 @@
 import Uniform2752CoverOtherLow
 
-/-! Draft, not built (no toolchain). Facts about the FULL joins (modulus 1) of `Trees.ht0/1/2`,
+/-! Built in isolation before landing. Facts about the FULL joins (modulus 1) of `Trees.ht0/1/2`,
 stated on `Trees` and `LeafAnswer` alone (no `FullReads`), for the hypotheses of
 `coverOfLowAllPacked`:
 

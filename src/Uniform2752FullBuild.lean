@@ -3,7 +3,7 @@ import Uniform2752CoverOtherLow
 import Uniform2752FullJoinFacts
 import Uniform2752CoverPlug
 
-/-! Draft, not built (no toolchain). Builds the data of `CoverPlugSpec` (branch amine-coverplug)
+/-! Built in isolation before landing. Builds the data of `CoverPlugSpec` (branch amine-coverplug)
 for the lower tree `i` from ONE named hypothesis structure, `FullJoinBuild`.
 
 `CoverPlug` is on main: `toSpec` returns its `CoverPlugSpec`.

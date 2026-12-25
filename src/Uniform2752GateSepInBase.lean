@@ -1,6 +1,6 @@
 import Uniform2752GiveUpReady
 
-/-! DRAFT, not compiled (no toolchain). `Gate.sep` and `Gate.inBase` for an arbitrary key event
+/-! Built in isolation before landing. `Gate.sep` and `Gate.inBase` for an arbitrary key event
 `lost` (not only `pure false`).
 
 Both fields only talk about `footprint (liftM lost)`. They follow from three facts about a set

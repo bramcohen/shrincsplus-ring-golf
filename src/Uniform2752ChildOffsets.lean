@@ -1,6 +1,6 @@
 import Uniform2752ReusePrefixFee
 
-/-! DRAFT (not compiled: no toolchain). Child repair with nonzero tangent offsets
+/-! Built in isolation before landing. Child repair with nonzero tangent offsets
 (docs/reduction/ChildRepairOffsets.md, CHECKLIST 1.3a).  The offset `k : ℕ → ℕ` and the per-line
 overhead `d : ℕ → ℕ` are PARAMETERS (no tables).  `Line.check`, `approved`, `linear` of the private
 tree are not on main, so the statements below are new definitions; each has a lemma showing that

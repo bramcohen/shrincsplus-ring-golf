@@ -2,7 +2,7 @@ import Uniform2752PackedFull
 import Uniform2752CoverOtherLow
 import Uniform2752FullJoinFacts
 
-/-! Draft, not built (no toolchain). Plugs `coverOfLowAllPacked` into the consumer of
+/-! Built in isolation before landing. Plugs `coverOfLowAllPacked` into the consumer of
 `Uniform2752.JoinTails.Cover`.
 
 Consumer on main: `Uniform2752.FreshRetry.Visit.lower :

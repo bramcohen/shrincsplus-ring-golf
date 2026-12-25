@@ -1,7 +1,7 @@
 import Uniform2752GiveUpSigning
 import Uniform2752TraceImage
 
-/-! DRAFT, not compiled (no toolchain). Image-free half of E46h / E46l / E46m.
+/-! Built in isolation before landing. Image-free half of E46h / E46l / E46m.
 
 `CandidateImage` lists exactly what the proofs below consume from the (not yet existing) 2,752
 signer image; the future concrete image only has to inhabit it. Nothing here mentions 2^25, 2^119

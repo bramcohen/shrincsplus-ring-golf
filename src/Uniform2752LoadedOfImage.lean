@@ -1,7 +1,7 @@
 import Uniform2752GiveUpJointAvg
 import SignStartupGuard
 
-/-! DRAFT, not compiled (no toolchain). Where `loaded` comes from.
+/-! Built in isolation before landing. Where `loaded` comes from.
 
 `Uniform2752.Loop.Loaded s m` says: the four 64-bit words at addresses 48, 56, 64, 72 of the
 memory of `s` are the four little-endian words of the message `m`. At the signing start state

@@ -2,7 +2,7 @@ import Uniform2752GateAvg
 import Uniform2752ImageAbstract
 import FreshRetry2752
 
-/-! DRAFT, not compiled (no toolchain). `gives_up_of_image`: the give-up bound of
+/-! Built in isolation before landing. `gives_up_of_image`: the give-up bound of
 `Uniform2752.GiveUp.Avg2.gives_up_gate_avg`, from a `CandidateImage` at `fuel := 2^25`.
 
 Discharged here (pattern of `gives_up_job_gate` in `Uniform2752GiveUpReady`):

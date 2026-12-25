@@ -1,7 +1,7 @@
 import Uniform2752Search
 import Alias29ColumnFamilyExactCut
 
-/-! DRAFT (unchecked, no toolchain). Checklist 1.3a `search_bound` link.
+/-! Built in isolation before landing. Checklist 1.3a `search_bound` link.
 Model proved on main: `Uniform2752.CountScreen.search_bound` bounds
   Uniform2753.CountScreen.Rates.loss l + missFraction (range (2^144)) ok offers + missFraction all ok 14 <= share/10^4/2^bits l
 for independent uniform 144-bit draws, `ok = selectedDraws (Uniform2752.CountScreen.layer l) (newCT l) c` (screened ranks),

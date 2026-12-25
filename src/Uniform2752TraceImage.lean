@@ -3,7 +3,7 @@ import Uniform2752Loop
 import Uniform2752AskedReads
 import Uniform2752TracePrefix
 
-/-! DRAFT, not compiled. Image-independent half of the trace bridge: for ANY image whose visit
+/-! Built in isolation before landing. Image-independent half of the trace bridge: for ANY image whose visit
 blocks satisfy `BodiesT`, the machine trace of the whole counter run is the concatenation of the
 per-visit queries, in order, and for the seeded loop this equals `Asked.calls h (loop ..)`.
 

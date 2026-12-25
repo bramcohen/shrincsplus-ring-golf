@@ -3,7 +3,7 @@ import Uniform2752SaltQuote
 import Alias29PortShape
 import Alias29PortDisc
 
-/-! Adaptation of the 2,753 `SaltMachineNewReach`.  DRAFT, not compiled.
+/-! Adaptation of the 2,753 `SaltMachineNewReach`.  Built in isolation before landing.
 `Top.label` (not on main) becomes an explicit residue family `res : ∀ b, Node → Fin (2^b)` with
 hypotheses; `stop` of `Uniform2754ChainServiceNewStopped` is copied as `stopRes`. -/
 namespace Uniform2752.Salt

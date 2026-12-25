@@ -2,7 +2,7 @@ import Uniform2752Trees
 import Uniform2752Bridge
 import Alias29PortGeo
 
-/-! Adaptation of the 2,753 `SaltMachineNewQuote` to the 2,752 setup.  DRAFT, not compiled.
+/-! Adaptation of the 2,753 `SaltMachineNewQuote` to the 2,752 setup.  Built in isolation before landing.
 
 * `Shape` is `Uniform2752.Trees.Shape` (`leaf n`, `join m n t a b`: modulus `m`, child width `n`,
   cap `t`); the source `join m C n` is this `join m n t` (`C` is the child width, `n` the cap).
