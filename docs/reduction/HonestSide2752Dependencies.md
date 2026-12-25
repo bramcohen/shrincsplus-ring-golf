@@ -110,3 +110,28 @@ The reader's recommendation, adopted as an item: pin the win probability in the 
 
 **The lower covers' underlying lemma** is complete as a term. Its residual event is a real collision of packed values at one join, bounded by 2^33 / 2^119 = 2^-86; everything about the real tree stays in its hypotheses.
 
+## What a place's run reads, in the existing model, and what that asks of a 2,752 signer
+
+Same reader; part checked directly and part taken from a helper's inventory; the last subsection is inference, not theorem. Nothing built.
+
+**Reads by family.** A place is four leaf indices, one per layer. Its four stages are the four searches. Each search reads the search nodes of one tree and a carry, which is the sibling leaf of the next layer's tree, computed from chain, fold and leaf queries plus pseudorandom coefficient queries shared by the twelve leaves of a group.
+
+| Read | Depends on the place through |
+| --- | --- |
+| few-time search nodes | the whole place (private) |
+| layer-0 carry and first search nodes | the upper three indices (shared by 512 places) |
+| layer-1 carry and second search nodes | the upper two indices |
+| layer-2 carry and third search nodes | the top index |
+| third carry | a key-tree leaf and its coefficient group; all places read the key tree |
+| seed, message, stream | nothing (place-independent) |
+
+The existing selection rule already uses this: a fresh place has new upper-three indices; a failure at the second or third stage blocks every place sharing the corresponding ancestor; failures at the first two stages block nothing further.
+
+**Key generation** computes the key tree with the signer's own leaf routine, so the third-stage carry and the common top table are the two things signing shares with it. Everything at layers 0 to 2 is signing-only.
+
+**The key event has no concrete definition on main**, only the trivial instance. Prose documents the intent: the key event is key generation's own top search failing; upper-tree failures per message are charged in the per-message tail, not the key event.
+
+**Consequences (inference).** Of the three disjointness hypotheses, the seed one is plausible; the other two are false for the old design as stated. A fresh place can share its layer-1 tree with an earlier place that failed at the first two stages, and then read the same coefficient queries; and the third-stage carry is a key-tree read. The remedy is not to assume disjointness: the carry enters the gate only through its residue, and every residue has the same accepted mass, so the failure probability over the redrawn coordinates does not depend on the fixed values. That is the averaged form's shape. Open: whether the shared coefficient group biases anything beyond the residue.
+
+**What this asks of a 2,752 signer:** discharge the averaged bound from "accepted mass is independent of the carry residue" (or else block on the first-stage carry tree, or make coefficient groups per leaf); treat the key-tree read at the third stage through the averaged form conditional on the base; keep the seed out of the visit. A fresh salt gives disjoint footprints below the first-stage carry; above it, reads go through shared ancestors. Whether the 2,752 tree keeps this geometry was not checked.
+
