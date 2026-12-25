@@ -3004,6 +3004,7 @@ globs = [
   "Uniform2752SearchStage",
   "Uniform2752ShortBranch",
   "Uniform2752ShortCost",
+  "Uniform2752SignStartupGuard",
   "Uniform2752TopCaps",
   "Uniform2752TopKey",
   "Uniform2752TopNode",
