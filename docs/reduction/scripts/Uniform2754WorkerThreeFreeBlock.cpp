@@ -9,6 +9,8 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
+#include <type_traits>
+#include <utility>
 #include <vector>
 
 using Integer = mpz_class;
@@ -26,25 +28,33 @@ constexpr bool extra = true;
 #else
 constexpr bool extra = false;
 #endif
+#if SUM_PAIRS
+constexpr bool sum_pairs = true;
+#else
+constexpr bool sum_pairs = false;
+#endif
 #if CARRY_PAIR
+static_assert(!sum_pairs);
 constexpr bool carry = true;
 #else
-constexpr bool carry = false;
+constexpr bool carry = sum_pairs;
 #endif
 static_assert(!carry || !extra);
 constexpr int limit = extra || carry ? 29 : 28;
 constexpr int masks = 1 << days;
 constexpr int events = masks * masks;
 constexpr int prefix = events / 4;
-constexpr int rows = events + (carry ? 3 * prefix : 0);
 constexpr int shift = carry ? 2 : 0;
 constexpr Mass unit = 2048;
 constexpr Mass fee_scale = 1UL << 24;
-constexpr Mass physical_scale = 9UL << 13;
+constexpr Mass book_factor = sum_pairs ? 1 : 9;
+constexpr Mass physical_scale = sum_pairs ? 1UL << 18 : 9UL << 13;
 constexpr Mass book_scale = 1UL << (11 * days);
+static_assert((book_scale * book_factor) % physical_scale == 0);
 // One normalized factor is at most 9 * 1445 * 2048^days.
-// Include the fee denominator, a sign bit and room for all warm terms.
-constexpr int width = 64 * ((limit * (11 * days + 14) + 24 * days + 65) / 64);
+// An ordered sum also counts at most (1 + 29*28)^days assignments.
+constexpr int payment_bits = (sum_pairs ? 34 : 24) * days;
+constexpr int width = 64 * ((limit * (11 * days + 14) + payment_bits + 65) / 64);
 
 struct Atom {
     int bits;
@@ -73,13 +83,15 @@ void follow(Row& dst, int d, bool center, int rank, int bits, Mass w,
 }
 
 Mass rate(int profile, int d) {
+    constexpr Mass peak = sum_pairs ? 256 : 72;
+    constexpr Mass tail = sum_pairs ? 136 : 40;
     if constexpr (days == 3) {
         if (d < profile) return 0;
-        return d == profile ? 72 : 40;
+        return d == profile ? peak : tail;
     }
-    constexpr Mass table[3][5] = {{72, 40, 40, 72, 40},
-                                  {0, 72, 40, 40, 72},
-                                  {0, 0, 72, 40, 40}};
+    constexpr Mass table[3][5] = {{peak, tail, tail, peak, tail},
+                                  {0, peak, tail, tail, peak},
+                                  {0, 0, peak, tail, tail}};
     return table[profile][d];
 }
 
@@ -146,8 +158,254 @@ struct Linear {
     }
 };
 
+// Count outcomes once when both alternate sites are occupied.
+struct Occupancy {
+    static constexpr int count = events + (carry ? 3 * prefix : 0);
+    using Product = std::array<Integer, count>;
+    std::array<Linear, count> rule;
+
+    void collect(const Row& p, Mass scale) {
+        for (int s = 0; s < count; ++s) rule[s].collect(p, forbidden(s), scale);
+    }
+
+    const Linear& total() const { return rule[0]; }
+
+    static void start(Product& p) { p.fill(1); }
+
+    void append(Product& p) const {
+        Integer temp;
+        for (int i = 0; i < count; ++i) rule[i].multiply(p[i], temp);
+    }
+
+    struct Totals {
+        Product p;
+        explicit Totals(const Product& state) : p(state) {
+            if constexpr (carry) {
+                // Both alternate sites, whether or not a direct hit was granted.
+                for (int s = 0; s < prefix; ++s)
+                    p[events + s] = p[s] - p[events + s] - p[5 * prefix + s] + p[6 * prefix + s];
+            }
+            // Keep the 0 and 1 positions. Other digits are no longer used.
+            for (int jump = prefix; jump; jump /= 4) {
+                int end = events + (carry && jump < prefix ? prefix : 0);
+                for (int i = 0; i < end; i += 4 * jump) {
+                    if (i & 0xaaaa) continue;
+                    for (int k = i; k < i + jump; ++k)
+                        p[k + jump] = p[k] - p[k + jump] - p[k + 2 * jump] + p[k + 3 * jump];
+                }
+            }
+        }
+
+        std::pair<Integer, Integer> at(unsigned m) const {
+            int index = 0;
+            for (int d = 0; d < days; ++d)
+                if (m & (1U << d)) index |= 1 << (2 * d);
+            Integer pending;
+            if constexpr (carry) pending = p[events + index % prefix];
+            return {p[index] - pending, pending};
+        }
+    };
+};
+
+// Count every ordered assignment of alternate witnesses. A base-five digit
+// means unrestricted, avoid a direct grant, select H, select C or select both.
+struct Assignments {
+    static constexpr int count = days == 3 ? 125 : 625;
+    using Product = std::array<Integer, count>;
+
+    struct Removal {
+        int lower, letter;
+    };
+    struct Slot {
+        int avoid = 0, size = 0;
+        std::array<Removal, 2 * days> remove;
+    };
+    struct Term {
+        int index;
+        bool negate, pending;
+    };
+
+    struct Layout {
+        std::array<Slot, count> slots;
+        std::array<std::vector<Term>, masks> terms;
+
+        Layout() {
+            for (int i = 0; i < count; ++i) {
+                Slot& slot = slots[i];
+                int jump = 1;
+                for (int d = 0; d < days; ++d, jump *= 5) {
+                    int digit = i / jump % 5;
+                    if (digit == 1) slot.avoid |= 1 << d;
+                    if (digit == 2 || digit == 4) {
+                        int lower = i - (digit == 2 ? 2 : 1) * jump;
+                        slot.remove[slot.size++] = {lower, d};
+                    }
+                    if (digit == 3 || digit == 4) {
+                        int lower = i - (digit == 3 ? 3 : 2) * jump;
+                        slot.remove[slot.size++] = {lower, days + d};
+                    }
+                }
+            }
+            for (unsigned m = 0; m < masks; ++m) {
+                for (unsigned pairs = m;; pairs = (pairs - 1) & m) {
+                    unsigned direct = m ^ pairs;
+                    for (unsigned s = direct;; s = (s - 1) & direct) {
+                        int index = 0;
+                        for (int d = days - 1; d >= 0; --d)
+                            index = 5 * index + ((pairs >> d) & 1 ? 4 : (s >> d) & 1);
+                        bool pending = (pairs >> (days - 1)) != 0;
+                        terms[m].push_back({index, std::popcount(s) % 2 != 0, pending});
+                        if (!s) break;
+                    }
+                    if (!pairs) break;
+                }
+            }
+        }
+    };
+
+    static const Layout& layout() {
+        static const Layout table;
+        return table;
+    }
+
+    std::array<Linear, masks> any;
+    std::array<std::array<Linear, 2 * days>, masks> selected;
+
+    void collect(const Row& p, Mass scale) {
+        for (int s = 0; s < masks; ++s) {
+            for (const auto& v : p) {
+                if (v.bits & s) continue;
+                Mass weight = v.mass * scale;
+                (v.center ? any[s].center : any[s].off) += weight;
+                unsigned bits = v.bits >> days;
+                if (bits) {
+                    assert(std::has_single_bit(bits));
+                    Linear& a = selected[s][std::countr_zero(bits)];
+                    (v.center ? a.center : a.off) += weight;
+                }
+            }
+        }
+    }
+
+    const Linear& total() const { return any[0]; }
+
+    static void start(Product& p) {
+        const auto& slots = layout().slots;
+        for (int i = 0; i < count; ++i) p[i] = slots[i].size == 0 ? 1 : 0;
+    }
+
+    void append(Product& p) const {
+        const auto& slots = layout().slots;
+        Integer off, center;
+        // The extra owner is either unselected or supplies exactly one site.
+        // Lower indices still contain the product before this owner was added.
+        for (int i = count - 1; i >= 0; --i) {
+            const Slot& slot = slots[i];
+            const Linear& base = any[slot.avoid];
+            off = p[i] * base.off;
+            center = p[i] * base.center;
+            for (int j = 0; j < slot.size; ++j) {
+                auto [lower, letter] = slot.remove[j];
+                const auto& w = selected[slot.avoid][letter];
+                auto src = p[lower].get_mpz_t();
+                if (w.off) mpz_addmul_ui(off.get_mpz_t(), src, w.off);
+                if (w.center) mpz_addmul_ui(center.get_mpz_t(), src, w.center);
+            }
+            p[i] = (off << width) + center;
+        }
+    }
+
+    struct Totals {
+        const Product& p;
+        explicit Totals(const Product& state) : p(state) {}
+
+        std::pair<Integer, Integer> at(unsigned m) const {
+            Integer plain, pending;
+            for (const auto& term : layout().terms[m]) {
+                Integer& k = term.pending ? pending : plain;
+                if (term.negate) k -= p[term.index];
+                else k += p[term.index];
+            }
+            return {plain, pending};
+        }
+    };
+};
+
+using Left = std::conditional_t<sum_pairs, Assignments, Occupancy>;
+
+// Compare the compressed product with explicit outcomes. Give one day two
+// owners at each alternate site so multiplicity differs from occupancy.
+void audit() {
+    constexpr int n = 2 * days + 2;
+    constexpr int outcomes = 1 << n;
+    for (int repeated = 0; repeated < days; ++repeated) {
+        Left::Product state;
+        Left::start(state);
+        std::vector<Row> owners;
+        for (int i = 0; i < n; ++i) {
+            int d = i < 2 * days ? i / 2 : repeated;
+            bool hot = i % 2 == 0;
+            int site = 1 << ((hot ? days : 2 * days) + d);
+            int next = hot && d + 1 < days ? 1 << (d + 1) : 0;
+            int hit = i >= 2 * days || (hot && d % 2 == 0) ? 1 << d : 0;
+            owners.push_back({{site | next, false, 2}, {hit, !hot, 3}});
+            Left owner;
+            owner.collect(owners.back(), 1);
+            owner.append(state);
+        }
+        Left::Totals totals(state);
+        Mass plain[masks][n + 1] = {}, pending[masks][n + 1] = {};
+        for (int v = 0; v < outcomes; ++v) {
+            int off = 0, grants = 0, hot[days] = {}, cold[days] = {};
+            Mass weight = 1;
+            for (int i = 0; i < n; ++i) {
+                const auto& atom = owners[i][(v >> i) & 1];
+                grants |= atom.bits;
+                off += !atom.center;
+                weight *= atom.mass;
+                for (int d = 0; d < days; ++d) {
+                    hot[d] += (atom.bits >> (days + d)) & 1;
+                    cold[d] += (atom.bits >> (2 * days + d)) & 1;
+                }
+            }
+            for (int m = 0; m < masks; ++m) {
+                Mass ways = weight;
+                for (int d = 0; d < days; ++d) {
+                    int direct = (grants >> d) & 1;
+                    int pairs = hot[d] * cold[d];
+                    bool need = (m >> d) & 1;
+                    if (d == days - 1 && carry) {
+                        if (sum_pairs && need) {
+                            pending[m][off] += ways * pairs;
+                            ways *= direct;
+                        } else if (!sum_pairs && pairs) {
+                            pending[m][off] += ways;
+                            ways = 0;
+                        } else if (need) {
+                            ways *= direct;
+                        }
+                    } else if (need) {
+                        ways *= sum_pairs ? direct + pairs : int(direct || pairs);
+                    }
+                }
+                plain[m][off] += ways;
+            }
+        }
+        for (int m = 0; m < masks; ++m) {
+            auto [ordinary, marked] = totals.at(m);
+            Integer p, q;
+            for (int i = n; i >= 0; --i) {
+                p = (p << width) + plain[m][i];
+                q = (q << width) + pending[m][i];
+            }
+            assert(ordinary == p && marked == q);
+        }
+    }
+    std::cout << days << " days, explicit outcome and mask checks " << days * outcomes * masks << '\n';
+}
+
 struct Type {
-    std::array<Linear, rows> left;
+    Left left;
     std::array<Linear, masks> right;
 
     Type(int profile, const Histogram& h, int changes) {
@@ -157,22 +415,22 @@ struct Type {
             auto p = physical(profile, rank, changes);
             Row u;
             follow(u, 0, false, rank, 0, book_scale, true, profile == 0);
-            for (int s = 0; s < rows; ++s)
-                left[s].collect(p, forbidden(s), h[i] * (book_scale >> 13));
+            left.collect(p, h[i] * (book_scale * book_factor / physical_scale));
             for (int s = 0; s < masks; ++s)
-                right[s].collect(u, s, h[i] * 9);
+                right[s].collect(u, s, h[i] * book_factor);
         }
-        assert(left[0].center + left[0].off == right[0].center + right[0].off);
+        const auto& mass = left.total();
+        assert(mass.center + mass.off == right[0].center + right[0].off);
     }
 };
 
 struct State {
-    std::array<Integer, rows> p;
+    Left::Product p;
     std::array<Integer, masks> u;
 
     void append(const Type& law) {
         Integer temp;
-        for (int i = 0; i < rows; ++i) law.left[i].multiply(p[i], temp);
+        law.left.append(p);
         for (int i = 0; i < masks; ++i) law.right[i].multiply(u[i], temp);
     }
 };
@@ -217,28 +475,11 @@ struct Check {
         if (extra && n != limit) return;
         ++cases;
         tests += masks * (n + 1);
-        auto p = row.p;
-        if constexpr (carry) {
-            // Both alternate sites, whether or not a direct hit was granted.
-            for (int s = 0; s < prefix; ++s)
-                p[events + s] = p[s] - p[events + s] - p[5 * prefix + s] + p[6 * prefix + s];
-        }
-        // Replace the four entries in dimension d by two. Keep the 0 and
-        // 1 positions. Remaining indices with a digit 2 or 3 are unused.
-        for (int jump = prefix; jump; jump /= 4) {
-            int end = events + (carry && jump < prefix ? prefix : 0);
-            for (int i = 0; i < end; i += 4 * jump) {
-                if (i & 0xaaaa) continue;
-                for (int k = i; k < i + jump; ++k)
-                    p[k + jump] = p[k] - p[k + jump] - p[k + 2 * jump] + p[k + 3 * jump];
-            }
-        }
+        const Left::Totals left(row.p);
         const auto& f = factors[n];
         for (unsigned m = 0; m < masks; ++m) {
-            int index = 0;
-            for (int d = 0; d < days; ++d)
-                if (m & (1U << d)) index |= 1 << (2 * d);
-            Integer delta = -(p[index] << (24 * days));
+            auto [plain, pending] = left.at(m);
+            Integer delta = -(plain << (24 * days));
             Integer warm;
             for (unsigned s = m;; s = (s - 1) & m) {
                 delta += f.coefficient[std::popcount(m)][std::popcount(s)] * row.u[s];
@@ -251,13 +492,12 @@ struct Check {
             if constexpr (carry) {
                 // Degree n+2-exit. Add one center for the last pair on the left,
                 // two on a warm term on the right, and none on ordinary paths.
-                Integer pair = p[events + index % prefix] << (24 * days);
-                delta += pair;
+                Integer pair = pending << (24 * days);
                 delta <<= 2 * width;
                 delta += warm - (pair << width);
             }
-            // Coefficient j counts j off at exit. Prefix sums check all
-            // thresholds on the complementary number still on center.
+            // Degree n+shift minus the paid exit count. Prefix sums
+            // check all thresholds on that count.
             for (int j = 1; j <= n + shift; j *= 2) {
                 delta += delta << (width * j);
                 delta &= f.mask;
@@ -294,7 +534,7 @@ struct Check {
         }
         counts.resize(types.size());
         State start;
-        start.p.fill(1);
+        Left::start(start.p);
         start.u.fill(1);
         visit(0, 0, start);
     }
@@ -303,6 +543,10 @@ struct Check {
 
 int main(int argc, char** argv) {
     if (argc != 2) return 2;
+    if (std::string(argv[1]) == "audit") {
+        audit();
+        return 0;
+    }
     int changes = std::stoi(argv[1]);
     if (changes < 0 || changes >= (1 << (days - 1))) return 2;
     Check check;

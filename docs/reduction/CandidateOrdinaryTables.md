@@ -1,0 +1,82 @@
+# Candidate ordinary tables · item 13
+
+**Paper inputs, conditional.** Generate one grid for both sums. Keep the physical
+comparison and the common repair receipt as separate obligations.
+
+## Grid and exact weight
+
+Use [Event.width](../../src/Alias29ExternalEvent.lean#L11), t = 0,1,2 and
+q = i+1 for i = 0,…,27. Include both endpoints of every range.
+
+| t | width u | n | a | Product ALL, E and M₀ | Aligned D for both |
+|---:|---:|---:|---:|:---|:---|
+| 0 | 16 | 299520 | 745 | 6–27 | 1–5, 28 |
+| 1 | 32 | 105984 | 820 | 9–26 | 1–8, 27–28 |
+| 2 | 64 | 3200 | 828 | none | 1–28 |
+
+Set K = 29·197 = 5713, T = 75723, s = K/4002, f = K/4379.
+The selected-draw mass enters once. T counts tags and supplies no factor
+in either sum. At the 2,754 control K = 4379, T = 98791. The underlying
+[Short2755](../../src/Short2755.lean#L63-L76) normalization uses 4002.
+
+    Z = 2^18 · 4992 · 2160 = 2826625351680       Zm = 2826571050756
+    acc(K) = Z · 2^52 · 255^15 · floor(2^62 / 255^6) · K / 2^256
+    P(t,q) = 2^18 · n · bank[t][q] / 2^200
+    U(t) = acc(K) · 2^127 · a / (29 · Zm)
+    W(t,q) = 10^6 · P(t,q) · U(t)                  in scaled μG
+    C = (2^59 + 131) / (131 · 2^52)               fraction cutoff = C / U(t)
+
+Read [bank](../../src/Alias29Pooled.lean#L8-L14) at q, skipping its leading zero.
+P is [commonPrice](../../src/Alias29Normalize.lean#L24). U is s times
+[unitCap](../../src/Alias29HeavySum.lean#L7) using [scale](../../src/Alias29Heavy.lean#L29),
+[slots](../../src/Alias29Distinct.lean#L8-L9) and [Zm](../../src/Windows93.lean#L9).
+The floor is 16773. C is 2^127 times [Alt131.c](../../src/Alt131.lean#L104).
+
+## Two dimensionless columns before weighting
+
+* **44 cells.** Use [Mean.aligned](../../src/Uniform2754ChainDetailedMeanMatch.lean#L25-L34)
+  at index **zero**, with [initialInt](../../src/Uniform2754ChainDetailedPages.lean#L37-L55)
+  and [subtotal](../../src/Uniform2754ChainDetailedSum.lean#L23-L44).
+  For k = 0,…,q read vₖ = (Mean.pack u q >> 160k) mod 2^160.
+  Set D = Σₖ choose(q,k)(u−1)^(q−k) vₖ / (u^q · 2^244).
+  The full-grid control ceiling 26119.892198136 μG cannot replace these
+  individual rows. The generated Mean pack is missing from main at e0566108.
+* **40 cells.** Use all entry refunds, quiet factor 39/40, growth 111/100.
+  M₀ is lane zero. E uses lane 16 at width 16 and lanes 16,17 with
+  weights 15/82,67/82 at width 32. The shared terminal threshold in
+  positive lane r is (C/U(0)) · 16 · 2^44 · (k/q) · 2^(r−16) for
+  terminal count k. Include the first-discard scalar payment in both.
+  This Product recurrence has no equivalent definition in the control tree.
+  Round upward at 244 fractional bits for scalar and guard inputs, 60 for
+  rank prefixes before differencing, 20 for selection factors. Put
+  pⱼ = 40+12(11−j). Round the detailed terminal at p₁₁, accumulate each
+  preceding block at pⱼ₊₁+80 including the upward first discard, then
+  round once at pⱼ. Keep width interpolation and root sums rational.
+
+Use [alphabet](../../src/Alias29Alphabet.lean#L6-L36) multiplicities.
+Blocks 0, 1, 2–7, 8–10 have digit sums 8, 9, 12, 12 respectively.
+The [guard](../../src/Alias29ContactsRanks.lean#L7-L19) adds 22, total 147.
+The candidate hypertree sums 435,396,434,397 are separate from these words.
+
+## Output and checks
+
+Use ASCII rows `q u E M0` in increasing (q,u) order, no header, one space,
+LF, reduced nonnegative fractions `num/den` or integers. Emit D twice on
+the 44 rows. Sum W·E and W·M₀ exactly. No 2^−20 μG rounding here.
+These checks round each subtotal upward to 10^−9 μG **after** summation.
+
+| Scaled μG | Excess | Mean |
+|---|---:|---:|
+| Product ALL | 9057.225203863 | 27802.602123923 |
+| Aligned | 133.733789496 | 133.733789496 |
+| Ordinary total | 9190.958993358 | 27936.335913419 |
+
+SHA-256 of those 84 lines, including the final LF, is
+`a5eb37e5c9ee1f4138cb072e8790c7720dd4052b09f8251e5913bf3f229ee4c9`.
+
+Add the same M1 = f · (2786815191/10^6) + s · ℓ once to each exact total
+for L and M. The [paired bound](../../src/Uniform2754PairedLowComplete.lean)
+is already at 4379. Rounding its coefficient to 2787 reproduces the
+conservative trial. Keep ℓ as the common raw small deep receipt in μG,
+including the 0.123 once. Its certification remains open. Header, high and
+distinct-place costs are separate. No per-cell repair allocation is needed.

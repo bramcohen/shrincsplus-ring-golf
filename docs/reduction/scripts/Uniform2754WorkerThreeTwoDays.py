@@ -37,15 +37,20 @@ def profiles():
 
 
 def physical(i, flip):
-    # (mask, centers at exit, mass in 8192nds). Remove a first entry that
-    # stays on center. This outcome is identical on both sides for profile A.
-    x, y, z = PROFILES[i]
+    return physical_row(*PROFILES[i], 8192, flip)
+
+
+def physical_row(x, y, z, denominator, flip):
+    # Each row has a grant mask, center count and mass in units of 1/denominator.
+    # Remove a first entry that stays. This is a shared outcome in profile A.
+    assert 0 <= x <= denominator and x % 4 == 0 and y % 2 == 0
+    assert y >= 0 and z >= 0
     rows = [(D0, 0, x), (D1, 0, x // 4), (C0, 0, y), (C1, 0, z), (H1, 0, z)]
     if flip:
         rows.extend([(D1, 0, y), (H0, 1, y // 2), (H0, 0, y // 2)])
     else:
         rows.extend([(D1 | H0, 0, y), (0, 1, y // 2)])
-    silent = 8192 - x // 4 - sum(v for _, _, v in rows)
+    silent = denominator - x // 4 - sum(v for _, _, v in rows)
     assert silent >= 0
     return [(0, 0, silent)] + [r for r in rows if r[2]]
 
