@@ -3334,6 +3334,7 @@ globs = [
   "Uniform2752SearchRows",
   "Uniform2752SearchScan",
   "Uniform2752SearchStage",
+  "Uniform2752SeedAtStart",
   "Uniform2752ShortBranch",
   "Uniform2752ShortCost",
   "Uniform2752SignCycleExamples",
