@@ -3024,6 +3024,7 @@ globs = [
   "Uniform2752ListBudget",
   "Uniform2752LoadedOfImage",
   "Uniform2752Loop",
+  "Uniform2752Loop2752",
   "Uniform2752LoopExample",
   "Uniform2752LoopTail",
   "Uniform2752LoopTape",
