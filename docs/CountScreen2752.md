@@ -108,8 +108,10 @@ The last three also equal the output sizes of [HT0](../src/Uniform2752CapsHT0.le
 [HT1](../src/Uniform2752CapsHT1.lean#L15) and [HT2](../src/Uniform2752CapsHT2.lean#L15)
 at depth zero. The revised list widths enter the proof of the shortage
 allowance. The table uses [the prior numeric allowances](../src/Uniform2753ScreenRates.lean).
-The implication from the new join certificates, correspondence to actual
-draws and the full signing budget remain open.
+The [lower-tree join proof](JoinTails2752.md) now supplies the match-count
+part for fixed disjoint child sets on fresh draws of at least 119 bits.
+The actual layout and draw correspondence, the separate 2⁻⁸⁶ allowance
+and the full signing budget remain open.
 
 ## Checking a parameter change
 

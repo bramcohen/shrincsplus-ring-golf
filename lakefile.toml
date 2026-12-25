@@ -2732,6 +2732,7 @@ globs = [
   "Uniform2752Draw",
   "Uniform2752DrawCount",
   "Uniform2752DrawDiv",
+  "Uniform2752JoinTails",
   "Uniform2752Loop",
   "Uniform2752RankCount",
   "Uniform2752RetryAdapter",
