@@ -41,6 +41,17 @@ consists of independent uniform draws in [0, N) with N ≥ 2¹¹⁹. Within
 each join the two sets must be disjoint. Different joins may share
 addresses.
 
+For a 119- or 120-bit field in two words, [`compute_val`](../src/JoinLabelWords.lean)
+justifies the label calculation. Trim the upper word to the field, multiply
+it by 2⁶⁴ mod b, add the low word reduced modulo b and reduce once more.
+The sum fits in 64 bits for every listed modulus. At b = 124, for example,
+the upper word contributes with weight 16.
+
+[`Registers.run`](../src/JoinLabelSteps.lean) checks six RV64 instructions
+and 15 ordinary cycles with both words, b and the weight in registers.
+A power of two needs only one AND with a preloaded mask. These costs
+exclude loading the inputs and selecting the code path.
+
 With modulus b, `residueDraw` swaps the residue of each raw value with
 a uniform pad inside each complete block of b values. The swap is its
 own inverse. In the final incomplete block it does nothing.
