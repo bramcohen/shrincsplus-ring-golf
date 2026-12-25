@@ -51,3 +51,43 @@ The failure tail the top structure wants and the bound that is proved have the s
 Every proved arrow below the average evidence exists. The average evidence itself, and each leaf marked H (the reach and gate structures with the visit, the loaded state, the give-up cover or machine simulation, the cost plan), has no instance for a 2,752 image. This is the honest-side counterpart of the missing image: most of these are facts about a program that does not exist yet.
 
 **Later.** The `first` leaf has since been reduced in Lean to two named structures ([Uniform2752OwnerRow.lean](../../src/Uniform2752OwnerRow.lean)): `OwnerLink`, the measure-preserving transport with the event identifications, and `ScreenedLink`, the two rank lemmas for the screened judge that the candidate's few-time search uses. Given them, row 0's failure bound and the visit's first field are proved.
+
+---
+
+## The other half: the three inputs of the security statement
+
+Same reader, same method. The security statement splits the query count into three ranges: below 3 uses `floor`; from 3 up to 2^127 + 2 uses `link` then `leaf`; above that it is trivial.
+
+**The split between `link` and `leaf` has no content as stated.** The win probability they share is a free argument of the top statement; nothing fixes it. Taking it to be the machine experiment's own probability makes `link` hold by reflexivity and turns `leaf` into the whole claim. The docstring's intended value is the win probability of the kept service's game, but that game is typed at 2,754 bytes and an adversary at 2,752 cannot be given to it, so the intended value does not typecheck. `link` is exactly the field where the size issue recorded on the signer page ("Sizing the scheme side at 2,752") lands, and no other field has it.
+
+```
+link   machine experiment at 2,752  <=  winProb
+  P  the transfer (machine probability <= ideal probability) exists inside two proofs, not as its own lemma
+  H  an ideal program at 2,752: no 2,752 service or run exists
+  H  outputs agree; ideal calls <= machine calls
+  uses no probability room
+
+leaf   winProb <= Q / 2^127 for 3 <= Q <= 2^127 + 2
+  P  the pooled chain on main has exactly this conclusion, for the 2,754-typed service and adversary
+  H  a 2,752 service (same wall as link)
+  H  the price hypotheses, the receipts and the local-match input, all for a concrete service
+  room: the batched pair 5,990.416813 against the pool 6,237.8397285, about 96.0% used (2,754-tree prices)
+
+floor  machine experiment at 2,752  <=  Q / 2^127 for Q < 3
+  P  if key generation always makes at least 3 calls, the probability is 0
+  H  that call floor for the 2,752 machine programs
+  closest: the 2,752 key generation run already carries "at least 3 compressions", and the key evidence is already
+  an argument of the top statement; missing is a bridge from the experiment's call count to the run's compressions
+  room: all unused (0 against Q / 2^127)
+```
+
+## All unproduced leaves, by kind
+
+**Facts about a 2,752 program image** (cannot be proved until one exists): the key and machine evidence, the average-sign model, reach, loaded state, base and separation facts, the give-up cover or the machine simulation, the cost plan, the layout facts; the machine side of the layer-0 row; output and call agreement for `link`.
+
+**Mathematics that could be proved now:** that the two conditioning constants of the seam are equal; the lift from one key and message to all; the concrete visit (four rows, lower covers, the measure-preserving transport); the rank lemmas for the screened judge; the cover of the frame failure by the visit's failure (believed to be about the signing model, not confirmed); the key-event bound once the key event is chosen; the bridge from the experiment's call count to the run's compressions; the transfer lemma extracted on its own.
+
+**Definitions that do not exist yet** (needed before the mathematics can be stated): an ideal program and service at 2,752; over it, the local-match input, receipts and coupling; the 2,752 versions of the price hypotheses, which are computations over 2,752 tables.
+
+The reader's recommendation, adopted as an item: pin the win probability in the top statement's signature to an experiment over a 2,752 ideal program, or say in the glue that the split is not yet meaningful.
+
