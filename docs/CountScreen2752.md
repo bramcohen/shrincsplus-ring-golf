@@ -40,8 +40,22 @@ right count. Each digit uses its own width.
 For any layer `l < 4` and `i < newNX l`, `unrank_ok` proves every digit
 is within its local width, the sum is `newV l`, and encoding returns `i`.
 Conversely, `rank_ok` recovers every valid word. `unrank_bij` supplies the
-bijection that the earlier search bound took as an input. The implementation
-proof still has to identify the image's rank routine with this decoder.
+bijection that the earlier search bound took as an input.
+
+[WordScan](../src/Uniform2752UnrankWords.lean) builds 64-bit suffix count
+tables for sums 0 through 435. Fixing the sum of at most eleven digits
+leaves at most ten free digits, so each count is at most `54^10 < 2^58`.
+The [split scan](../src/Uniform2752UnrankSplit.lean) compares the rank
+against 128-bit products for sums 0 through `V-1`, leaving `V` as the
+final bucket. The right count is positive even on this last path. A
+64-step division brings down one bit at a time, keeping the quotient
+and partial remainder in separate 64-bit words.
+
+[VerificationUnrank](../src/VerificationUnrank.lean) recovers `V` from
+`x6 = 8V` and applies the OR-with-40 clip test to the first digit.
+`decode_eq` identifies the resulting digits with `unrank` for every
+rank below `newNX`. The image proof still has to check the code, table
+layout, register contents and cycle costs.
 
 ## From a 256-bit answer to a word
 
