@@ -49,3 +49,5 @@ The failure tail the top structure wants and the bound that is proved have the s
 ## Reading it
 
 Every proved arrow below the average evidence exists. The average evidence itself, and each leaf marked H (the reach and gate structures with the visit, the loaded state, the give-up cover or machine simulation, the cost plan), has no instance for a 2,752 image. This is the honest-side counterpart of the missing image: most of these are facts about a program that does not exist yet.
+
+**Later.** The `first` leaf has since been reduced in Lean to two named structures ([Uniform2752OwnerRow.lean](../../src/Uniform2752OwnerRow.lean)): `OwnerLink`, the measure-preserving transport with the event identifications, and `ScreenedLink`, the two rank lemmas for the screened judge that the candidate's few-time search uses. Given them, row 0's failure bound and the visit's first field are proved.
