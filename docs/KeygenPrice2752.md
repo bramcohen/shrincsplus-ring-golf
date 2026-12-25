@@ -1,0 +1,81 @@
+# Keygen search prices at 2,752 bytes
+
+The 380-block margin belongs to an earlier row. The 17-block margin
+in the checklist comes from a private calculation. The public sources
+let us check which search prices would give each margin.
+
+## What changed
+
+[Search.profiles](../src/KeygenSearchBudget.lean) separates the fixed
+work from the search. All exponents count compression blocks at
+`z = 2^(16/395263)`. A block of exponent is an allowance in the
+exponential moment. Individual executions can cost more.
+
+| Term | Earlier Alias29 row | 2,752 scenario |
+|---|---:|---:|
+| Chain leaves | 412 | 412 |
+| Search tips | 206 | 412 |
+| Nonroot search nodes | 410 | 822 |
+| Fixed prefix | 381,959 | 381,135 |
+| Final root calls, even after a miss | 3 | 3 |
+| Exponent left for the search | 13,301 | 14,125 |
+
+[Alias29Concrete.keygen](../src/Alias29Concrete.lean#L50) subtracts the
+410 nodes from `Alt131.tree 3 = 382369`. Its row-7 search count adds
+them back exactly once, along with a premium of 12,511. The resulting
+exponent is `381959 + 12921 + 3 = 394883`, matching
+[Cycles.fixed](../src/Alias29Cycles.lean#L73) and
+[Signing.keygen_le](../src/Alias29Powers.lean#L79). At scale 2⁶⁴,
+[old_iff](../src/KeygenSearchPrice.lean) independently checks that
+the [row-7 numerator](../src/Alias29Fees.lean#L378) plus one unit
+requires a whole search exponent of at least 12,921. Its underlying
+table proof is excluded from the public build.
+
+The scenario uses the [412 five-entry leaves](../src/Uniform2752TopScan.lean),
+[clipped widths](../src/Uniform2752ScreenCensus.lean) and
+[single-call HT3 leaf](../src/VerificationStages.lean#L15). Charging
+one block per chain step and keeping [Alt131.prf](../src/Alt131.lean#L121)
+gives `412 × (923 + 1) + 447 = 381135`. A keygen implementation still
+has to justify this charge.
+
+With that prefix, exactly 17 whole blocks spare would mean a minimum search exponent of
+14,108. The implied premium is `14108 − 822 = 13286`, an increase of
+775 over the old row. For comparison, the [archived pilot](archive/Uniform2753Frozen.md#parameters)
+used an increase of 559, which would leave 233. The public arithmetic
+does not identify the source of the 216-block difference.
+
+## What the search proof needs
+
+[Search.tree_cost](../src/KeygenSearchBudget.lean) gives the table moment
+in `KeyEvidence.cost`. [Local.search_budget](../src/KeygenSearchBudget.lean)
+combines it with the local machine paths and their cycle limit.
+Supply a uniform table covering the tree, a possibly padded change of
+sample space, and the fresh draw witnesses for all 411 joins.
+
+* On good draws, account for the tree by the fixed prefix, any extra
+  blocks, and an early search charge. Bound the average of
+  `z^early`, with zero on other draws, by `r / 2^64`.
+* On the remaining draws, show a site shortage or two equal full values
+  within one site's draws. A root miss with an
+  [EmptyRoot](../src/Uniform2752TopKey.lean) witness implies a shortage.
+  Bound the search blocks, including repeated reads, by the two passes
+  over both child lists, totaling 119,140. The address count alone
+  does not supply this block bound.
+* [Top.charge](../src/KeygenSearchCharge.lean) bounds the exceptional
+  contribution by one unit of 2⁻⁶⁴. The probability is at most
+  `717 / 2^142 + 411 / 2^89`, and the price multiplier is at most 32.
+  No independence across sites is used.
+
+The sufficient test for `e` extra blocks is `e ≤ 14125` and
+`(r + 1) / 2^64 ≤ z^(14125 − e)`. The
+[checked integer thresholds](../src/KeygenSearchPrice.lean) use outward
+rounding after raising to the budget power.
+
+| Extra blocks | Largest allowed numerator r |
+|---:|---:|
+| 0 | 27,418,267,201,808,258,587 |
+| 17 | 27,405,192,113,392,685,956 |
+| 18 | 27,404,423,184,749,043,828 |
+
+These are thresholds for this test. The candidate's lazy price and its
+comparison with the actual tree remain open.
