@@ -19,9 +19,9 @@ private file is `pick job.mark a` and not `blocked fs s`; here it is any functio
 history and the raw digest, so no layout constant appears.
 
 For a fixed hash, `gaveUp_iff` identifies a failure with `exhausted` on the history of
-failed visits. `Uniform2752LoopTape` uses the seed and message queries to compare this
-loop to a uniform tape. A selected visit must respect its read condition. The candidate
-still needs that condition and the local rate bounds. -/
+failed visits. `Uniform2752LoopTail` uses the seed and message queries to compare this
+loop to a uniform tape. `Uniform2752LoopTape` relates the result to the sign run under
+explicit read, rate and path assumptions. -/
 namespace Uniform2752.Loop
 open ShrincsGolf OracleComp OracleSpec Alias29.Contest
 open Uniform2754.Calls.Digest (Stage)
