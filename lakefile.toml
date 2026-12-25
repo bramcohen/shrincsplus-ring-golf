@@ -2962,6 +2962,7 @@ globs = [
   "Uniform2752CapsHT2",
   "Uniform2752CarryPath",
   "Uniform2752CarryTable",
+  "Uniform2752ChainServiceNewTiers2",
   "Uniform2752Clash",
   "Uniform2752DigestCensus",
   "Uniform2752DigestFrame",
