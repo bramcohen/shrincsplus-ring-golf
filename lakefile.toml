@@ -3263,6 +3263,7 @@ globs = [
   "Uniform2752LowClashLink",
   "Uniform2752LowerCall",
   "Uniform2752LowerChain",
+  "Uniform2752LowerChain2",
   "Uniform2752LowerLayer2",
   "Uniform2752LowerReturn",
   "Uniform2752Network",
