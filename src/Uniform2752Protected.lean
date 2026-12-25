@@ -1,12 +1,12 @@
 -- Derived from Alias29PortRaw.node_raw and Alias29PortNode.pr_cntS_le.
 import Alias29PortRaw
 import Uniform2752Fresh
-open Finset BigOperators
-namespace ShrincsGolfCandidate.Match
+open Finset BigOperators ShrincsGolfCandidate.Match
+set_option autoImplicit false
+namespace Uniform2752.Protected
 section raw
 variable {V R γ : Type*} [Fintype V] [Fintype R] [Fintype γ] [DecidableEq R] [DecidableEq V]
   [DecidableEq γ]
-set_option autoImplicit false
 set_option maxHeartbeats 1800000
 theorem protectedCount [Nonempty V] {N : Type*} [DecidableEq N] (π : V → N) (κ : ℝ) (hκ : ∀ y, (#{v | π v = y} : ℝ) ≤ κ * Fintype.card V)
     (res : N → R) (U I J : Finset γ) (hd : Disjoint I J)
@@ -119,10 +119,10 @@ theorem protectedCount [Nonempty V] {N : Type*} [DecidableEq N] (π : V → N) (
 
 #print axioms protectedCount
 end raw
-end ShrincsGolfCandidate.Match
+end Uniform2752.Protected
 namespace Uniform2752.Residues
-open ShrincsGolfCandidate.Match Finset
-open Uniform2752.Clash
+open ShrincsGolfCandidate.Match
+open Uniform2752.Clash (Limb limb)
 noncomputable section
 variable {γ : Type} [Fintype γ] [DecidableEq γ]
 
