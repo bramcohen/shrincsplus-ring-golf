@@ -263,6 +263,44 @@ These numbers describe offer costs alone. Applying them to the signer
 still requires a link to the image's draws, stopping rules, and actual
 block charges. Work after acceptance or exhaustion may differ by screen.
 
+## Pricing strict searches on issued draws
+
+An unconditional bound on the cost of one search need not survive
+selection of the draws that issue a signature. For one layer let
+`W = 1{issue} · r^prior`, where `prior` is all non-offer work and the
+offers already accounted for. The factor needed for this layer is
+
+```text
+E[W · r^offers] ≤ E[W] · SR / 10^10.
+```
+
+[IssuedOfferMoment.lean](../src/IssuedOfferMoment.lean) proves the bound
+for a nonnegative reward of the first accepted answer, zero on exhaustion.
+The reward may use both counters just before acceptance. Its mean over
+passing answers must stay flat or decrease as offers or rejection slots
+are consumed. An arbitrary function of the accepted answer alone qualifies.
+Under this condition the next draw's weighted chance of passing is at
+least its ordinary chance whenever the remaining weight is positive.
+The proof uses a product inequality that also covers zero weight.
+
+[IssuedOfferStrict.lean](../src/IssuedOfferStrict.lean) applies this to
+the full 256-bit decoder with a fixed valid carry. For each of the four
+layers, [`ScanLaw`](../src/IssuedOfferPrices.lean) asks for a representation
+of the signing draw by a context fixing that carry, a fresh uniform tape
+and auxiliary randomness. After averaging the auxiliary randomness,
+`W` must equal such a reward on each tape. The issue charge for the
+search may be at most one block per visited offer, including the last.
+`issue_price_of_scans` multiplies the four factors into the base issue
+quote. These sampling, reward and charge conditions and the base quote
+remain to be proved for the signer.
+
+[An example](../src/IssuedOfferExample.lean) assigns one extra block
+to searches finishing before the offer limit. The weighted test passes
+on every layer. Grouping by prior cost as in [`OnIssued`](../src/RetryOfferPrices.lean)
+isolates final-offer successes in the zero-cost group. That group has
+positive probability and costs more than the factor allows. The extra
+block illustrates the difference between the tests.
+
 ## Checking a parameter change
 
 Run the independent script before changing Lean. It tracks visited pairs
