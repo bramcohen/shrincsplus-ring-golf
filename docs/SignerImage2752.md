@@ -1,0 +1,90 @@
+# Requirements for a 2,752 sign image
+
+Status, 25 December: a list compiled by a second reader, reading only; nothing built or run. No sign
+image for the candidate exists on main. Each row is something a design must supply or satisfy because
+a statement on main consumes it. The page proposes no design. In the last column, *supplied* means a
+declaration on main proves it for a concrete image, *conditional* means it is proved from other rows,
+and *none* means it is only a hypothesis. Lean names are written without module qualification; line
+numbers are as read at the time. Linked from [CHECKLIST.md](CHECKLIST.md).
+
+
+## A. Code
+
+| Id | Requirement | Where stated | Consumer | Supplied on main |
+|---|---|---|---|---|
+| A1 | The digest gate: 19 words testing the four HASH words at 4160, constants in x18 to x23 (17 setup words), then two branch words for the mark | checklist line of PR 167 (the actual code match, mark computation and signing history filter remain open) | CodeAt hypotheses of Alias29DigestGateSteps and Alias29DigestGateDispatch | routine proved; placement in an image: none |
+| A2 | Mark computation into x24 from the packet | SignerSpec.compute, mark_spec (Uniform2752ImageAbstract2 31-34), listed there as a gap | gap_of_spec | none |
+| A3 | History scan over stored failures equal to Digest.blocked | SignerSpec.scan, scan_spec (36-37), gap | gap_of_spec; Digest.select | none |
+| A4 | From the loop head the machine reaches the issue pc with the selected place or the skip pc | SignerSpec.run, run_eq (40-44) | gap_of_spec | none |
+| A5 | Draw divider: 26 words, code, reciprocal and modulus in place | checklist line of PR 170 (loading the constants, screening the result and matching the candidate image remain separate) | CodeAt and register hypotheses of DrawArithmetic | routine proved; constants and placement: none |
+| A6 | Rank decoder: 45 setup words plus the 28-word digit caller; layer in x23, quotient in x29, remainder in x6:x5 | checklist lines of PRs 166 and 172 (executing the gate and matching the candidate image remain open; invalid-rank paths open) | SplitDecoderDraw.InputWords and CodeAt; RankFront.Loaded | proved for the verification layout only (see C7) |
+| A7 | Every visit block issues exactly the queries of the abstract visit within the priced budgets | CandidateImage.bodies (Uniform2752ImageAbstract 62-70) | Counter.BodiesT; the trace bridge of Uniform2752TraceImage | none |
+| A8 | Setup reaches the first visit with counters zeroed, outside the key event | CandidateImage.head (57-61) | Counter.Prefix | none |
+| A9 | The start-table routine builds the count tables for sums 434 and 397 and one digit of width 42 at the top layer (the constant 396 becomes 397) | checklist 244 (sign image change); Uniform2752SignerTables header (Alias29StartTables 11, 21 and Alias29StartMarks 31 hard-code 43, 396 and 54, 435) | DpInMem, dpCall; Uniform2752StartCounts side conditions at (43, 397) and (54, 434) | counts and side conditions proved; the image change: none |
+| A10 | The tree search program (ms_search) for trees that are not perfect heaps | Uniform2752Tab1 header: about 45 program-side lemmas consume TabOK.tip0 at most 512 or the heap shape (Alias29SrBatch*, SrCall, SrChain, SrLazy*, SrMore, SrRead, SrUse, SrWalk, SrTop*, SrTabs, SrShared, SrContext, SrAll) | TabOK, Tab.Nd, Fits, MsSpec3, msT | none for the candidate trees; all are proved for the 2,754 shape only |
+
+## B. Tables and data
+
+| Id | Requirement | Where stated | Consumer | Supplied on main |
+|---|---|---|---|---|
+| B1 | Per-layer rows: sums 435, 396, 434, 397; carries 54398, 55563, 55713, 55304; widths 54, 43, 54 and 43 with first width 42 at the top layer; word counts and offers from the census rows | Uniform2752SignerTables header and 50-74 | judgeAll, unrankWots2752, Draw.decode | defined and tied to the census (htV_eq_newV 76, carryT_eq_newCT 90, nHtx_card 99); the older definitions that still carry 435, 396, 435, 396, the old carries, uniform width and the old offer 1,064,219 are listed in that header and are not changed |
+| B2 | Root offers per layer: 722,181, 898,520, 1,090,041, 1,328,199 | checklist 244; Uniform2752SignerShapes (mTop2752) and Uniform2752SignerTree.signerTree_offers | OffersCount in Uniform2752Loop2752 | supplied as shapes (no hypothesis); not as program tables |
+| B3 | Tree shapes: trees 0 and 2 with nine join levels and tips of 8; tree 1 with ten, tips 9 then 3 and a short branch; 1,023, 1,983, 1,023 nodes | Uniform2752SignerTree header (capsLeft, capsPath_one_short, heights) | TreeCost2752 (ht0, ht1, ht2); Uniform2752Tab1.TrTable | shapes supplied; a table for them: none (see C1, C2) |
+| B4 | Child list capacity at least the join width at every node | checklist 244 (holds at 1 of 24 places of the old profiles); docs/LowerTreePrices2752.md (both input lists of the advertised length available at each join) | calls_le, lower_limit, weighted_lower (TreePriceLower 81, 91) | none: needs new profiles |
+| B5 | Match bits per node | Uniform2752SignerTree header (bitsOf is a chosen stand-in, not derived); Uniform2752Layout notes (in tree 1 one heap depth spans two width layers, so one value per depth is a model) | Tr.join; bucketBytes; Alias29.Cycles.bits | none |
+| B6 | Rank decoder data: four 32-byte locators, four 352-byte descriptor streams, the suffix bank (85,248 bytes) | RankFrontData 17-63 | RankFront.Loaded (66-68) | supplied for the verification loader (RankFrontLayout); for a sign image: none |
+| B7 | Digest constants: divisors, the bounds 12896, 16773, 33546, the cutoff 5713 x 75723, the radix 75723 | Alias29DigestGateInit; Uniform2752DigestLayout 20-28 | Digest.good, Digest.pick | supplied by the setup routine A1 once placed |
+| B8 | The four visit rows at the selected place (address embeddings, policies, shortage ceilings) | SignerSpec.v (51) | FreshRetry.Visit; exit_fails | none |
+
+## C. Memory regions
+
+| Id | Requirement | Where stated | Consumer | Supplied on main |
+|---|---|---|---|---|
+| C1 | Entries for the three trees: 4,481,184, 4,801,536, 4,752,768 bytes | Uniform2752SignerTree (entryBytes_zero, _one, _two) | TabOK.eb and sep; Layout.sum_room_le; Tab1.TrTable | CONFLICT K1: the region on main is 0x190000 to 0x58c000 = 4,177,920 bytes; no_table_zero, _one, _two prove no table exists there |
+| C2 | Node states and heap inputs for tree 1: indices to 1983 and 992 tips, against 1024 nodes (MS_STATE 32768) and hp + 128 x tip0 at most 0x110000 | Uniform2752Layout notes (heapNeed 65536, 126976, 65536); Uniform2752Tab1 header | TabOK.tip0, TabOK.hp, sa j = 0x110000 + 32 j | none; CONFLICT K2 with the perfect-heap model |
+| C3 | Buckets: need A + 16 c 2^x per tree in 8,499,200 bytes; largest x that fits is 10 | Uniform2752Layout (bucket theorems) | TabOK.lb, ub, bt | arithmetic supplied with x as a parameter; the value of x: none |
+| C4 | Per-level limits: room at most 6144 from depth 2 (MS_HL, MS_MARK), cap at most 11264 (MS_ES, MS_HN), at most 22528 pointers (MS_SA, MS_SB) | Uniform2752Layout regions; checklist 244 (depth 1 at most 10,988; deeper at most 2,482 against 3,072) | Lim.kid, Lim.cap, sort_geo in Alias29SrCall 96 | holds for profiles equal to the join widths by the checklist's reading; not a theorem for an image |
+| C5 | The 640 bytes of TabOK.tb outside 0x110000 to 0xdd3000 | Uniform2752Layout regions (its place is not fixed on main) | TabOK.tb | none |
+| C6 | Leaf cache 0xde0000 to 0xfcfb00 (2,030,336 bytes) and top zone 0xfcfb00 to 2^24 (197,888 bytes: stack frame, meta, image data) | Uniform2752Layout regions | as on main | unchanged from the 2,754 image |
+| C7 | Rank decoder addresses: control table at 0xfeb300, bank at 0xfeb900 through 2^24, output at 0x4000 | RankFrontData 17-19, 60-63; RankFrontCode 22, 26 | RankFront.Loaded; SplitDecoderRows.separated | supplied for the verification image. CONFLICT K3 if the same decoder is used in the sign image: the data lies inside the top zone of C6, which is sized for other contents |
+| C8 | HASH buffer at 4160; message words at 48, 56, 64, 72; key offset 0 | Alias29DigestGateSteps 39; Uniform2752LoadedOfImage header (message offset 48, layout valid for the sign image, sign image small, key offset 0) | Loop.Loaded; loaded_of_layout | conditional on those four facts about the submission |
+| C9 | Total: 0x110000 plus the needs plus 640 plus leaf cache plus top zone | Uniform2752Layout.totalNeed (a sum, not a fit) | the 2^24 bytes of memory | not shown to fit |
+
+## D. Loop and judge
+
+| Id | Requirement | Where stated | Consumer | Supplied on main |
+|---|---|---|---|---|
+| D1 | The layer search runs the judge judgeAll (Screened rule, 2,752 rows) | checklist 166 and 244 (the loop on main still runs the old judge) | fullUP2752 in Uniform2752Loop2752; decoderLink, rankLink in Uniform2752SearchJudge | judge defined and tied to the census with no hypothesis; the 2,752 loop instance runs it by definition (`fullUP2752_judge`, added after this read); a program image running that loop: none |
+| D2 | The decoder's acceptance (Draw.accept with the Screened test) equals judgeAll | by reading; both equal membership in selectedDraws (Draw.selected_iff; judgeAll_ok_iff with mem_selectedDraws_iff) | any proof that uses the RV64 decoder for the loop judge | supplied (`accept_strict_eq_ok` in `Uniform2752DrawJudge`, added after this read) |
+| D3 | Skip budget: the loop ends at the 14th refusal | Uniform2752Loop2752 (skipBudget: SKIP_K + 1 = 14) | LoopModel.miss_le (the 14 in its last term) | supplied |
+| D4 | Independent draws: the answers to the offers of one scan are fresh | Uniform2752SearchLink 37-48 (LoopModel; its field fresh is a placeholder and miss_le is the real field); checklist 166 (no probability-over-oracle definition for this loop) | search_link; OracleLemma and AttemptUnion in Loop2752; the experiment of IssuedOfferMoment | none |
+| D5 | Visit exit with a stage means that row's scan was short or stopped | SignerSpec.exit_fails (54-55), retry_exit (58), gaps | the fresh-visit average | none |
+| D6 | Reads of a visit outside the message family lie in footQ or okQ; message-family reads only at salts already revealed | CandidateImage.fail_reads, ok_reads, window (Uniform2752ImageAbstract 78-102) | RunReach; VisitReads (Signing.reads) | none |
+| D7 | The key event reads no message query and lies in the base | CandidateImage.key_sep, key_in_base (104-106) | Signing.sep; Gate.inBase | none |
+| D8 | The statistical frame for one message: domain, pool_in, covers, access, ready, keep, moves, and rates at 1 - 1/120000 and 1/10^10 | Signing (SignRetryPrefix2752 53-70); checklist line of PR 171 (the concrete signer still needs to meet the read, refresh, rate and execution assumptions) | Signing.joint; RetryH.tail | none; covers and reads are conditional on a CandidateImage |
+| D9 | The averaged fresh-visit rate at the ceiling of the history length | Avg2.FreshVisitAvg in Uniform2752FreshVisitAvg2 | gives_up_joint_of_image | none; an earlier read found the pointwise form unsatisfiable for visits that read the key |
+| D10 | Counters: fuel and slots positive, slots below 2^64, fuel at most 2^64; fuel 2^25 and 26 slots | CandidateImage (49-53); RetryH.tail | stream_index; Signing.joint | arithmetic only |
+
+## E. Costs
+
+| Id | Requirement | Where stated | Consumer | Supplied on main |
+|---|---|---|---|---|
+| E1 | Cycle and compression plan with room: plan.cycles fuel slots below CYCLE_LIMIT, reserve of four cycles | CandidateImage.plan, reserve, room (44-56); SignerSpec.finish_le, checked25, checked26 (60-64), the cost plan Checked listed as a gap | SignLoop.Checked; reference_limits | none. By an earlier read, with CYCLE_LIMIT 2^36 and 2^25 attempts the room is about 2^11 cycles per scan |
+| E2 | Lower-tree calls: 236,675 in the moment for one traversal of each tree, 297,750 always | docs/LowerTreePrices2752.md; checklist line of PR 168 (the signing image still needs to supply the lists, justify the split and pay extra compression blocks) | weighted_lower hypotheses: raw draws of range at least 2^119, a product split e, a prefix weight stable under replacement of later tapes, demands within the root widths | price supplied on those hypotheses; the hypotheses: none |
+| E3 | Search cost rows for the candidate trees: C + 384 x 2^x, C + 720 x 2^x, C + 384 x 2^x against the old 78,818,400, 96,467,182, 94,139,314 | Uniform2752Layout (auxNew) | Alias29.Cycles.aux, tables | formula supplied with x a parameter; no bound for an image |
+| E4 | Strict offer scans: one block per draw at the four multipliers | docs/CountScreen2752.md; checklist line of PR 169 (the sampling law, reward comparison and charge bounds still need to be shown for the signer) | IssuedOfferStrict.strict_bound (Valid, the experiment over a tape) | conditional on D4 |
+| E5 | Decoder cycles: at most 11,928, 10,968, 11,903, 10,993 per layer; divider 31 to 38; gate 37 plus 17 | checklist lines of PRs 167, 170, 172 | Segment allowances | supplied for the routines |
+| E6 | Signing failure budget: separate key and signing cost bounds | SignRetryEvidence2752.averageOfRuns | AverageEvidence | none |
+
+## Conflicts between requirements
+
+- **K1** (B4, E2 against C1). The call price assumes full lists at every join. Those lists need 4.48, 4.80 and 4.75 MB of entries; the entries region is 4.18 MB. The price cannot be quoted for a signer inside the present region.
+- **K2** (B3 against A10, C2). Tree 1 is not a perfect heap (1,983 indices, tips at two depths); the table model and about 45 program lemmas require one, and the node-state and heap-input windows hold 1,024 nodes.
+- **K3** (A6, B6, C7 against C6). The rank decoder is proved at absolute addresses of a verification image; in a sign image its 85,248 bytes fall in the top zone.
+- **K4** (A9, B1 against the definitions listed in the Uniform2752SignerTables header). The loop's older definitions still carry sums 435 and 396 at layers 2 and 3, the old carries, uniform width and the old offer at one layer; D1 needs the rows of B1.
+- **K5** (D1 against the image statements on main). Resolved for the loop itself after this read: the 2,752 loop instance runs judgeAll. Every statement on main that says a program image runs a loop still uses the old judge or none.
+- **K6** (B5 against C3, E3). Match bits are keyed by heap depth in the bucket and cost formulas; in tree 1 one depth spans two width layers, so a single parameter per depth does not describe it.
+- **K7** (D8 against D9). Signing asks one retry constant 1/10^10 on every slot; the available rate is an average at a ceiling that grows with the history. The constant form follows at 26 slots by arithmetic, not by a stated lemma.
+Not requirements of the sign image and left out: keygen (the HT3 root price of PR 173) and the verifier.
+
+Added after this read, from a refereed paper note: the attempt counter in oracle queries is 0 on main, so D4 must be read per position, and leaf reads shared between retry stages must lie in the base set of D7 for the give-up conditions to be satisfiable (see the checklist's paragraph on the loop).
