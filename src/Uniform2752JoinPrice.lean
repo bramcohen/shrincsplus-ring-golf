@@ -82,7 +82,7 @@ def score (d : ℕ) (W : ℕ → ℕ) (t : ℕ) : ℕ → ℕ
   | 0 => 0
   | s + 1 => score d W t s + (W (s+1) - W s) * weight d (((s+1)/2) * (s/2)) t
 
-private theorem mean {d : ℕ} (hd : 1 < d) (N t : ℕ) {W : ℕ → ℕ} (hW : Monotone W) :
+theorem mean {d : ℕ} (hd : 1 < d) (N t : ℕ) {W : ℕ → ℕ} (hW : Monotone W) :
     𝔼 p, ((W (Pair.used (R := Fin d) N t p) - W 0 : ℕ) : ℝ) ≤
       (score d W t N : ℝ) / scale := by
   have : NeZero d := ⟨by omega⟩
@@ -100,28 +100,37 @@ private theorem mean {d : ℕ} (hd : 1 < d) (N t : ℕ) {W : ℕ → ℕ} (hW : 
   simp only [Nat.cast_sub (hW (Nat.zero_le _))]
   exact (Pair.ex_used_le (R := Fin d) N t G q hg (fun _ _ => tail hd _ _ _)).trans_eq (e N)
 
+theorem score_mono {d : ℕ} (hd : 1 < d) (N : ℕ) (W : ℕ → ℕ) :
+    Monotone (fun t => score d W t N) := by
+  intro i j hij
+  induction N with
+  | zero => exact le_rfl
+  | succ n ih => exact Nat.add_le_add ih (Nat.mul_le_mul_left _ (weight_mono hd _ hij))
+
 /-- Round after allowing for growth of the exponential over the
 variable part of the bill. The cost at zero is paid separately. -/
+def rounded (N : ℕ) (W : ℕ → ℕ) (q : ℕ) :=
+  W 0 + (300000 * q) ⌈/⌉ (scale * (300000 - (W N - W 0)))
+
+theorem rounded_mono (N : ℕ) (W : ℕ → ℕ) : Monotone (rounded N W) := by
+  intro i j hij
+  simp only [rounded, Nat.ceilDiv_eq_add_pred_div]
+  exact Nat.add_le_add_left (Nat.div_le_div_right (Nat.sub_le_sub_right
+    (Nat.add_le_add_right (Nat.mul_le_mul_left _ hij) _) _)) _
+
 def price (d N : ℕ) (W : ℕ → ℕ) (t : ℕ) :=
-  W 0 + (300000 * score d W t N) ⌈/⌉ (scale * (300000 - (W N - W 0)))
+  rounded N W (score d W t N)
 
 theorem price_mono {d : ℕ} (hd : 1 < d) (N : ℕ) (W : ℕ → ℕ) :
-    Monotone (price d N W) := by
-  intro i j hij
-  have hs (n : ℕ) : score d W i n ≤ score d W j n := by
-    induction n with
-    | zero => exact le_rfl
-    | succ n ih => exact Nat.add_le_add ih (Nat.mul_le_mul_left _ (weight_mono hd _ hij))
-  simp only [price, Nat.ceilDiv_eq_add_pred_div]
-  exact Nat.add_le_add_left (Nat.div_le_div_right (Nat.sub_le_sub_right
-    (Nat.add_le_add_right (Nat.mul_le_mul_left _ (hs N)) _) _)) _
+    Monotone (price d N W) :=
+  (rounded_mono N W).comp (score_mono hd N W)
 
 theorem price_zero (d N : ℕ) (W : ℕ → ℕ) : price d N W 0 = W 0 := by
   have hs (n : ℕ) : score d W 0 n = 0 := by
     induction n with
     | zero => rfl
     | succ n ih => simp [score, weight, ih]
-  simp [price, hs]
+  simp [price, rounded, hs]
 
 variable {z : ℝ}
 
@@ -146,20 +155,22 @@ private theorem linear (hz : 1 ≤ z) (hu : z ≤ 1 + 1 / 300000)
   linarith [mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left hb (Nat.cast_nonneg w)) (sub_nonneg.mpr hz)]
 
-/-- Price any growing bill as a function of the number of entries read.
-It suffices that the increase in the bill stays below 300,000. -/
-theorem moment {d N : ℕ} (hd : 1 < d) (hz : 1 ≤ z) (hu : z ≤ 1 + 1 / 300000)
-    {W : ℕ → ℕ} (hW : Monotone W) (hM : W N - W 0 < 300000) (t : ℕ) :
-    𝔼 p, z ^ W (Pair.used (R := Fin d) N t p) ≤ z ^ price d N W t := by
-  have : NeZero d := ⟨by omega⟩
+/-- Convert a scaled mean bound to an exponential price for any read
+count at most N. This step is common to uniform and reduced labels. -/
+theorem moment_of_mean {Ω : Type} [Fintype Ω] [Nonempty Ω] {N q : ℕ}
+    (hz : 1 ≤ z) (hu : z ≤ 1 + 1 / 300000)
+    {W : ℕ → ℕ} (hW : Monotone W) (hM : W N - W 0 < 300000)
+    {x : Ω → ℕ} (hx : ∀ p, x p ≤ N)
+    (avg : 𝔼 p, ((W (x p) - W 0 : ℕ) : ℝ) ≤ (q : ℝ) / scale) :
+    𝔼 p, z ^ W (x p) ≤ z ^ rounded N W q := by
   have hz0 : 0 ≤ z := by linarith
   let M := W N - W 0
   let c : ℝ := 300000 / (300000 - M : ℝ)
-  let k := (300000 * score d W t N) ⌈/⌉ (scale * (300000 - M))
+  let k := (300000 * q) ⌈/⌉ (scale * (300000 - M))
   have hs : (0:ℝ) < scale := by norm_num [scale]
   have hm : 0 < (300000 - M : ℝ) := sub_pos.mpr (by exact_mod_cast hM)
-  have hprice : (score d W t N : ℝ) / scale * c ≤ k := by
-    have h : 300000 * score d W t N ≤ scale * (300000 - M) * k :=
+  have hprice : (q : ℝ) / scale * c ≤ k := by
+    have h : 300000 * q ≤ scale * (300000 - M) * k :=
       (ceilDiv_le_iff_le_mul (Nat.mul_pos (by decide) (Nat.sub_pos_of_lt hM))).mp le_rfl
     have h' := Nat.cast_le (α := ℝ) |>.mpr h
     push_cast [Nat.cast_sub (show M ≤ 300000 from hM.le)] at h'
@@ -169,16 +180,24 @@ theorem moment {d N : ℕ} (hd : 1 < d) (hz : 1 ≤ z) (hu : z ≤ 1 + 1 / 30000
   have e (s : ℕ) : z ^ W s = z ^ W 0 * z ^ (W s - W 0) := by
     rw [← pow_add, Nat.add_sub_of_le (hW (Nat.zero_le _))]
   conv_lhs => enter [2, p]; rw [e]
-  rw [← mul_expect, price, pow_add]
+  rw [← mul_expect, rounded, pow_add]
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   refine (ex_le_ex fun p => linear hz hu
-    (Nat.sub_le_sub_right (hW (show Pair.used (R := Fin d) N t p ≤ N from
-      (card_filter_le _ _).trans (by simp))) _) hM).trans ?_
+    (Nat.sub_le_sub_right (hW (hx p)) _) hM).trans ?_
   rw [expect_add_distrib, Fintype.expect_const, ← expect_mul, ← expect_mul]
-  have h : (𝔼 p, ((W (Pair.used (R := Fin d) N t p) - W 0 : ℕ) : ℝ)) * c ≤ k :=
-    (mul_le_mul_of_nonneg_right (mean hd N t hW) (by unfold c; positivity)).trans hprice
+  have h : (𝔼 p, ((W (x p) - W 0 : ℕ) : ℝ)) * c ≤ k :=
+    (mul_le_mul_of_nonneg_right avg (by unfold c; positivity)).trans hprice
   refine (add_le_add_right (mul_le_mul_of_nonneg_right h (sub_nonneg.mpr hz)) 1).trans ?_
   simpa only [add_sub_cancel] using one_add_mul_le_pow (show -2 ≤ z - 1 by linarith) k
+
+/-- Price any growing bill as a function of the number of entries read.
+It suffices that the increase in the bill stays below 300,000. -/
+theorem moment {d N : ℕ} (hd : 1 < d) (hz : 1 ≤ z) (hu : z ≤ 1 + 1 / 300000)
+    {W : ℕ → ℕ} (hW : Monotone W) (hM : W N - W 0 < 300000) (t : ℕ) :
+    𝔼 p, z ^ W (Pair.used (R := Fin d) N t p) ≤ z ^ price d N W t := by
+  have : NeZero d := ⟨by omega⟩
+  exact moment_of_mean hz hu hW hM (fun _ => (card_filter_le _ _).trans (by simp))
+    (mean hd N t hW)
 
 /-- Read from the left first. Each input read costs one call in addition
 to the work required to supply the requested child prefix. -/
@@ -207,21 +226,30 @@ def calls {d N : ℕ} (left : ℕ → L → ℕ) (right : ℕ → R → ℕ) (t 
 
 /-- Condition on the parent reads before pricing the two prefixes.
 The children may have different types and price tables. -/
+theorem separate_map {d N : ℕ} {P : Type} [Fintype P]
+    (label : P → Labels d N) (hz : 1 ≤ z)
+    {left : ℕ → L → ℕ} {right : ℕ → R → ℕ} {A B : ℕ → ℕ}
+    (hl : Fits z left ((N+1)/2) A) (hr : Fits z right (N/2) B)
+    (t : ℕ) :
+    𝔼 p : P × L × R, z ^ calls left right t (label p.1, p.2) ≤
+      𝔼 p : P, z ^ bill A B (Pair.used N t (label p)) := by
+  have hz0 : 0 ≤ z := by linarith
+  rw [ex_prod]
+  refine ex_le_ex fun p => ?_
+  let s := Pair.used N t (label p)
+  have h : s ≤ N := (card_filter_le _ _).trans (by simp)
+  rw [ex_prod]
+  simp only [calls, bill, pow_add, ← mul_expect, ← expect_mul]
+  exact mul_le_mul (mul_le_mul_of_nonneg_left (hl ((s+1)/2) (by omega)) (by positivity))
+    (hr (s/2) (by omega)) (expect_nonneg fun _ _ => by positivity) (by positivity)
+
 theorem separate {d N : ℕ} (hz : 1 ≤ z)
     {left : ℕ → L → ℕ} {right : ℕ → R → ℕ} {A B : ℕ → ℕ}
     (hl : Fits z left ((N+1)/2) A) (hr : Fits z right (N/2) B)
     (t : ℕ) :
     𝔼 p : Labels d N × L × R, z ^ calls left right t p ≤
       𝔼 p : Labels d N, z ^ bill A B (Pair.used N t p) := by
-  have hz0 : 0 ≤ z := by linarith
-  rw [ex_prod]
-  refine ex_le_ex fun p => ?_
-  let s := Pair.used N t p
-  have h : s ≤ N := (card_filter_le _ _).trans (by simp)
-  rw [ex_prod]
-  simp only [calls, bill, pow_add, ← mul_expect, ← expect_mul]
-  exact mul_le_mul (mul_le_mul_of_nonneg_left (hl ((s+1)/2) (by omega)) (by positivity))
-    (hr (s/2) (by omega)) (expect_nonneg fun _ _ => by positivity) (by positivity)
+  exact separate_map (d := d) (N := N) id hz hl hr t
 
 /-- Combine separate child prices into a monotone table for this join. -/
 theorem compose {d N : ℕ} (hd : 1 < d) (hz : 1 ≤ z) (hu : z ≤ 1 + 1 / 300000)
@@ -290,10 +318,15 @@ theorem with_tiers (hz : 1 ≤ z) (hu : z ≤ 1 + 1 / 300000)
 end HT1
 
 #print axioms tail
+#print axioms mean
+#print axioms score_mono
+#print axioms rounded_mono
 #print axioms price_mono
 #print axioms price_zero
+#print axioms moment_of_mean
 #print axioms moment
 #print axioms bill_mono
+#print axioms separate_map
 #print axioms separate
 #print axioms compose
 #print axioms HT1.row

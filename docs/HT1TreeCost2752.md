@@ -52,15 +52,52 @@ width. A zero request keeps its position and costs zero. The theorem
 plus the costs of all requests at that depth. At depth 4 this gives
 an upper bound of 47,184 + 15 × 3,464 + 2,136 = **101,280** calls.
 
+## Exponential price of the short branch
+
+[Uniform2752ShortBranch.lean](../src/Uniform2752ShortBranch.lean) proves
+`HT1.short_subtree` for any fixed demand through 627. At the signing
+rate z = 2^(16 / 3,744,996), the result is **E[z^calls] ≤ z^1598**.
+An individual traversal can still use 2,136 calls.
+
+The proof uses seven independent tapes of uniform draws in [0, N),
+with N ≥ 2¹¹⁹. Each join takes its left list from the first half of
+its tape and its right list from the second half. The scan then reads
+the two lists alternately. The eight children at depth 7 have only
+modulus-one labels, so their costs are deterministic for each demand.
+
+| Depth | Tapes | Draws per tape | Modulus | Demand and upper price |
+|---|---:|---:|---:|---|
+| 6 | 4 | 162 | 17 | 147 through 112 outputs, 159 through 140 |
+| 5 | 2 | 280 | 32 | 501 through 302 outputs, 516 through 344 |
+| 4 | 1 | 688 | 131 | 1,598 through 627 outputs |
+
+Each price includes both child prefixes. For example, at depth 4,
+after s reads the bill is s plus 501 for each child and another 15
+for each child that supplied more than 302 entries. This gives a base
+of 1,002 and an increase of at most 718. The [depth-5 calculation](HT1JoinPrice2752.md)
+uses the [depth-6 price table](HT1ShortCost2752.md) in the same way.
+The tiers give upper bounds even at zero demand, where actual calls
+are zero.
+
+Reducing a uniform draw modulo d can give some labels more weight.
+[Uniform2752RawPrice.lean](../src/Uniform2752RawPrice.lean) couples the
+whole tape to independent uniform labels using the [complete blocks
+of size d](JoinTails2752.md). For at most 2¹⁵ draws and d ≤ 2⁹, the
+probability that any draw falls in the last incomplete block is at
+most 2¹⁵ × 2⁹ / N. Even charging an increase of 300,000 on that event
+adds at most 2⁻²⁴ to the mean. For positive demand, `Raw.price` adds
+one unit at that scale before rounding. The kernel checks the resulting
+endpoints at 302, 344 and 627 outputs.
+
 ## Scope
 
-These are deterministic limits for the lazy traversal with the input
-lists available. Exhaustion bounds the number of reads even when the
-scan returns too few matches. The traversal does not prove availability
-or the chance of a shortage. Applying a local moment table additionally
-requires proving the label distribution and any independence it assumes.
-The complete service still needs the surrounding work and the conversion
-from calls to compression blocks.
+Both estimates assume the child lists are available and include the
+case where the scan exhausts them with too few matches. The deterministic
+limits allow dependent labels. To apply the exponential price to the
+signer, the demand must be fixed before the fresh tapes are sampled,
+and the signer must supply the stated distribution and independence.
+The surrounding work and the conversion to compression blocks remain
+open.
 
-Run `lake build +TreeCost2752` to check the placement, decomposition and
-limits. All numbers come from the public shapes and the stopping rule.
+Run `lake build +Uniform2752ShortBranch` to check the placement, limits,
+reduction and subtree price.
