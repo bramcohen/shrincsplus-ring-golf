@@ -10,8 +10,11 @@ Port of the private `Uniform2753Bridge` (`loss`, `chance`, `skip`, `tape`, `reje
 is the hypothesis `Checks d i`, and `stage` is stated for any data that satisfies it.  The 2,752
 numerals and the two `decide +kernel` checks belong to a separate module that instantiates `Data`.
 
-Nothing in this module depends on the layout: `loss` uses `Alt131.ER`, `rate` uses `Alt131.B`,
-`chance` uses `Alt131.KH`, and `pL` is `Alt131.pL`. -/
+The module is arithmetic on bare numerals; it does not link `Data` to a census or a signer.
+It is NOT layout-free: `chance` uses `Alt131.KH`, which has `A = 131`, `loss` uses `Alt131.ER`,
+`rate` uses `Alt131.B`, and `pL` is `Alt131.pL`, the target of the `Alt131.q` row whose digit
+sums are 435, 396, 435, 396.  That target `pL` is inherited from `Alt131`, not derived for the
+2,752 candidate. -/
 namespace Uniform2752.Bridge
 open Alt131 Alias29.SearchCost
 noncomputable section
