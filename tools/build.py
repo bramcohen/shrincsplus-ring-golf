@@ -27,7 +27,7 @@ scripts in generators/, or wait for the Lean definitions that replace them).
 Environment: UNIFORM_LEAN_THREADS (default min(4, cpus)) sets `lean -j`.
 """
 from pathlib import Path
-from graphlib import TopologicalSorter
+from graphlib import CycleError, TopologicalSorter
 import argparse, hashlib, json, os, re, subprocess, sys, time
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,14 +35,14 @@ SRC = ROOT / 'src'
 OUT = ROOT / '.build'
 
 
-def header_imports(text):
-    """Imports in the real Lean header: before the first command, skipping comments.
+# Match dotted names as a single token. Keep quotes until after checking keywords.
+_COMPONENT = r"(?:[\w'!?]+|«[\w'!?-]+»)"
+_HEADER_NAME = re.compile(rf"{_COMPONENT}(?:\.{_COMPONENT})*")
 
-    A plain `^import X` regex also matches `import` lines inside doc comments
-    (e.g. Uniform2754HighLoadCarrierKey.lean), which made the old build.py stop
-    with "Missing module Fits". This parser stops at the first non-header token.
-    """
-    out, i, n = [], 0, len(text)
+
+def header_tokens(text):
+    """Read lazily so comments can occur between any two header tokens."""
+    i, n = 0, len(text)
     while i < n:
         if text.startswith('/-', i):
             depth, i = 1, i + 2
@@ -54,11 +54,25 @@ def header_imports(text):
         if text.startswith('--', i):
             j = text.find('\n', i); i = n if j < 0 else j + 1; continue
         if text[i].isspace(): i += 1; continue
-        m = re.match(r'(?:public\s+|meta\s+|private\s+)*import\s+(?:all\s+)?([\w.]+)', text[i:])
-        if m: out.append(m.group(1)); i += m.end(); continue
-        m = re.match(r'(module|prelude)\b', text[i:])
-        if m: i += m.end(); continue
-        break
+        match = _HEADER_NAME.match(text, i)
+        if not match: return
+        yield match.group()
+        i = match.end()
+
+
+def header_imports(text):
+    """Stop at the first command; ignore examples in comments (e.g. Uniform2754HighLoadCarrierKey)."""
+    out = []
+    tokens = header_tokens(text)
+    for token in tokens:
+        if token in ('module', 'prelude'): continue
+        while token in ('public', 'meta', 'private'):
+            token = next(tokens, None)
+        if token != 'import': break
+        name = next(tokens, None)
+        if name == 'all': name = next(tokens, None)
+        if not name: break
+        out.append(name.replace('«', '').replace('»', ''))
     return out
 
 
@@ -98,6 +112,16 @@ def excluded_tables():
 
 def all_modules():
     return sorted('.'.join(p.relative_to(SRC).with_suffix('').parts) for p in SRC.rglob('*.lean'))
+
+
+def local_order(deps, *, cycle_status=1):
+    """Check for cycles before reporting or building any part of the closure."""
+    try:
+        return list(TopologicalSorter(deps).static_order())
+    except CycleError as exc:
+        # graphlib follows dependency -> importer; show the imports as written.
+        print("local import cycle: " + " -> ".join(reversed(exc.args[1])), file=sys.stderr)
+        sys.exit(cycle_status)
 
 
 def source_size(order, absent, external):
@@ -171,7 +195,7 @@ def main(argv):
         if k in deps: continue
         if not src_path(k).exists():
             if k in tables:  # a target that is itself an excluded table
-                absent.setdefault(k, set()).add('(target)'); deps[k] = []; continue
+                absent.setdefault(k, set()); deps[k] = []; continue
             if '--source-size' in flags:
                 print('incomplete: missing target', k)
                 sys.exit(2)
@@ -185,11 +209,11 @@ def main(argv):
                 if dirs and not external_exists(imp, dirs): missing.setdefault(imp, set()).add(k)
         deps[k] = sorted(set(local)); pending.extend(deps[k])
     deps = {k: v for k, v in deps.items() if src_path(k).exists()}
-    order = list(TopologicalSorter(deps).static_order())
+    order = local_order(deps, cycle_status=2 if '--source-size' in flags else 1)
     if '--source-size' in flags:
         sys.exit(source_size(order, absent, external))
     # modules whose closure reaches an excluded table
-    direct = {m for by in absent.values() for m in by if m != '(target)'}
+    direct = {m for by in absent.values() for m in by}
     rdeps = {}
     for k, v in deps.items():
         for x in v: rdeps.setdefault(x, set()).add(k)
@@ -197,10 +221,11 @@ def main(argv):
     while stack:
         for y in rdeps.get(stack.pop(), ()):
             if y not in reach: reach.add(y); stack.append(y)
-    refs = sum(len(by - {'(target)'}) for by in absent.values())
+    refs = sum(map(len, absent.values()))
     if '--missing-tables' in flags:
         for imp, by in sorted(absent.items()):
-            print('excluded table', imp, 'imported by', len(by), 'module(s):', ', '.join(sorted(by)[:5]) + (' ...' if len(by) > 5 else ''))
+            names = ': ' + ', '.join(sorted(by)[:5]) if by else ''
+            print(f'excluded table {imp} imported by {len(by)} module(s){names}' + (' ...' if len(by) > 5 else ''))
         print(f'{refs} excluded-table references to {len(absent)} tables; {len(direct)} modules import one directly, '
               f'{len(reach)} reach one transitively (of {len(order)} checked)')
         return
