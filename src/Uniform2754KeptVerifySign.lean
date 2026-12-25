@@ -101,11 +101,17 @@ theorem arun_eq (sk : SecretKey) (m : Message) :
 
 theorem asign_eq (sk : SecretKey) (m : Message) : sign z sk m = asign z kw sk m := by
   unfold sign asign
-  simp only [arun_eq]
+  refine congrArg _ (funext fun a => congrArg _ (funext fun o => ?_))
+  cases o with
+  | none => rfl
+  | some s => exact arun_eq z sk m _ _ _ _
+
+theorem kw_unpack : kw.unpack = unpack := rfl
 
 theorem averify_eq (m : Message) (pk : PublicKey) (buf : Buffer) :
     verify z m pk buf = averify z kw m pk buf := by
-  simp only [verify, averify, kw]
+  unfold verify averify
+  rw [kw_unpack]
 
 variable {Bf : Type} (w : Wire Bf)
 
@@ -196,7 +202,7 @@ theorem verify_accepts_sign (hz : HonestCheck z V) (h : Hash) (sk : SecretKey) (
   rw [asign_eq] at hs
   change evalWithAnswerFn h (verify z m pk buf) = some ()
   rw [averify_eq]
-  exact asign_accepts z kw hz.toHonest h sk m pk buf hk hs
+  exact asign_accepts z kw (HonestCheck.toHonest z kw hz) h sk m pk buf hk hs
 
 end
 end Alias29.U2754.Images.Kept
@@ -227,6 +233,6 @@ theorem verify_sign_of_image (s : Submission) (P : Programs s.sizes)
     simp [machinePrograms, evalWithAnswerFn_map]
   have := ideal h sk m pk sig (by rw [key .keygen sk]; exact hk) (by rw [key .sign (sk, m)]; exact hs)
   rw [key .verify (m, pk, sig)] at this
-  simp [this]
+  simp only [this, Option.isSome_some]
 
 end Alias29.U2754.Images
