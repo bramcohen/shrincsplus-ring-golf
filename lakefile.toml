@@ -3090,6 +3090,7 @@ globs = [
   "Uniform2752SignStartupGuard",
   "Uniform2752SignerShapes",
   "Uniform2752SignerTables",
+  "Uniform2752SignerTree",
   "Uniform2752Source",
   "Uniform2752StartCounts",
   "Uniform2752StartupInputs",
