@@ -1,15 +1,14 @@
-import Uniform2754Offer
+import Uniform2754Shortage
 import Uniform2752BridgeStrict
 import Uniform2752BridgeWide
 
-/-! The candidate's top tree (HT3, "layer 0" of the count screen) and the HT1 short path, as
-theorems that the checklist can cite.
+/-! The few-time search feeding HT0 and the HT1 short path.
 
-* Top tree.  The candidate leaves the top tree unchanged: the offers of the strict and of the wide
-  row are the `722181` of `Uniform2754.Shortage` (`root` to `owner64`, `bill16/32/64`,
-  `Offer.uniform`), and `Uniform2752.Bridge.loss 0 = 39/2^36 + 1/2^80` is that bill plus the
-  `1/2^80` collision allowance.  `Offer.failure` is stated for the 2,753 rows and is superseded
-  by the rows of `Uniform2752Bridge` and the search bound; it is not restated.
+* Offers are indexed by the receiving layer (docs/CountScreen2752.md).
+  With either the strict or the wide screen, HT0 receives 722181 offers
+  from the few-time search. Each lazy-owner bill plus the 1/2^80 collision
+  allowance fits `Bridge.loss 0`. HT3 receives 1328199 offers from HT2.
+  The top search charged once per key is a separate event.
 * HT1 short path.  The cap vector of HT1 ends `140, 81, 69, 9, 9` at the candidate and
   `112, 75, 68, 9, 9` at 2,753 (data below).  A join of two lists of the short width `cs = 9`
   with modulus `2^0` has `cs * cs = 81` pairs, all matching, so the shortage is zero as soon as
@@ -26,14 +25,16 @@ theorem offers_wide : Bridge.wide.O 0 = 722181 := rfl
 
 theorem loss_zero : Bridge.loss 0 = 39 / 2^36 + 1 / 2^80 := rfl
 
-/-- The lazy-owner bills of the top tree fit the candidate's layer-0 loss. -/
+/-- Each lazy-owner bill plus the collision allowance fits the HT0 input budget. -/
 theorem bill_le_loss (u : ℕ) (hu : u = 16 ∨ u = 32 ∨ u = 64) :
     bill u + 1 / 2^80 ≤ ((Bridge.loss 0 : ℚ) : ℝ) := by
-  have h := Uniform2754.Offer.uniform u hu
-  have e : ((Bridge.loss 0 : ℚ) : ℝ) = 39 / 2^36 + 1 / 2^80 := by
-    norm_num [Bridge.loss]
-  rw [e]
-  linarith
+  rw [loss_zero]
+  push_cast
+  refine add_le_add ?_ le_rfl
+  rcases hu with rfl | rfl | rfl
+  · exact bill16
+  · exact bill32.trans (by norm_num)
+  · exact bill64.trans (by norm_num)
 
 /-- The tail of the HT1 cap vector, depth 4 to 7 and the short width, at the candidate. -/
 def ht1Candidate : List ℕ := [140, 81, 69, 9, 9]

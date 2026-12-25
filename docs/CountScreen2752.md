@@ -75,6 +75,25 @@ justification for the actual sequence of queries.
 allowance, the probability that every independent offer misses the screened
 set and the probability that 14 independent carry-matched draws all miss it.
 
+[Uniform2752SearchScan.lean](../src/Uniform2752SearchScan.lean) uses one tape
+of fresh uniform draws. Every draw spends one offer. A carry mismatch or
+a draw outside the cutoff skips the screen. A matching draw either passes
+or spends one rejection slot. If a draw matches with probability `b > 0`
+and passes with probability `a`, the exhaustion probability satisfies
+
+```text
+F(n+1, k+1) = (1-b) F(n, k+1) + (b-a) F(n, k)
+F(n, 0) = F(0, k) = 1
+F(n, k) ≤ (1-a)^n + ((b-a)/b)^k
+```
+
+[Uniform2752SearchStage.lean](../src/Uniform2752SearchStage.lean) identifies
+the powers with the two miss fractions for the screened set. With the
+listed offer limits and 14 rejection slots, `offer_bound` bounds exhaustion
+plus the shortage allowance by the amount in the final column.
+Accepting all covering words can only reduce exhaustion on each tape,
+so `wide_bound` uses the same upper bound.
+
 | Layer | Offers | Carries, newCT | Multiplier numerator over 10¹⁰ | Stage upper bound |
 |---|---:|---:|---:|---:|
 | HT0 | 722181 | 54398 | 11921100467 | 0.9039 × 2⁻¹⁹ |
@@ -113,6 +132,45 @@ part for fixed disjoint child sets on fresh draws of at least 119 bits.
 The actual layout and draw correspondence, the separate 2⁻⁸⁶ allowance
 and the full signing budget remain open.
 
+## Exponential cost of one search
+
+Fix the layer and requested carry. Draw independent uniform 144-bit offers.
+Each costs one compression block. Stop at the first accepted word, the
+offer limit in the table or the 14th matched rejection, whichever comes
+first. The final offer is charged. Other carries and out-of-range offers
+use no rejection slot.
+
+For the signing rate `r = 2^(16/3744996)`, the price of a search is
+`E[r^blocks]`. On the same tape the wide screen never charges more offers
+than the strict screen. [OfferScreens2752.lean](../src/OfferScreens2752.lean)
+proves this for any rejection limit and bounds both prices by their
+respective `SR / 10^10` in `with_slots`.
+
+How much extra work could the wide screen afford? With the 14-slot limit,
+[surcharge_iff](../src/OfferAllowance2752.lean) compares the two finite
+expectations directly. The table gives the largest flat surcharge that
+keeps the wide price strictly lower. Charge it once per whole wide search,
+including when either limit is reached. One more block reverses the ordering.
+
+| Count-screen row | Offer limit | Extra blocks per wide search |
+|---|---:|---:|
+| 0 | 722181 | 21 |
+| 1 | 898520 | 138 |
+| 2 | 1090041 | 21 |
+| 3 | 1328199 | 142 |
+
+For hit probability `p`, offer limit `n` and `q = r(1-p)`,
+[price_identity](../src/OfferMoment.lean) gives the price without a
+rejection limit as `(r·p - qⁿ·(r-1)) / (1-q)` when `q ≠ 1`. The finite
+correction matters here. [slot_gap](../src/OfferSlots.lean) and the
+checked `Guard` inequalities bound the decrease from the rejection limit
+by `(1/100)^14`. The comparison bounds the real rate on both sides and
+rounds the powers outward, using the reciprocal for lower bounds.
+
+These numbers describe offer costs alone. Applying them to the signer
+still requires a link to the image's draws, stopping rules, and actual
+block charges. Work after acceptance or exhaustion may differ by screen.
+
 ## Checking a parameter change
 
 Run the independent script before changing Lean. It tracks visited pairs
@@ -124,7 +182,7 @@ squaring.
 ```sh
 python3 tools/check_hypertree_2752.py --sums 435 396 434 397 --offers 722181 898520 1090041 1328199
 python3 tools/check_hypertree_2752.py --check
-lake build +Uniform2752SearchRows
+lake build +Uniform2752SearchRows +OfferAllowance2752
 ```
 
 The first command accepts trial parameters. The second compares the default
@@ -135,6 +193,7 @@ only for the finite checks below and for elementary numeric side conditions.
 |---|---|
 | `geometry`, inherited `firstVisits` | The four sums, lengths and widths agree with the table. Each pair threshold gives the first visit of its chain, or that chain never visits it. The thresholds do not depend on the sum. |
 | `checked` | The sum and total widths are below 1,200, the width product is below 2¹²⁸ and all three computed counts match each row. |
+| `sr_order`, `Offers.Bounds.checked` | Both rows use the same cap, wide has smaller `SR`, and interval bounds prove the stated crossover with the two stopping limits. |
 | `checks` | Counts are positive and ordered. The carry count is maximal for 131 × 2¹²⁰ and the draw intervals fit below 2¹⁴⁴. The multiplier denominator is positive and the numerator rounds up tightly. The miss rate is nonnegative, offers fit in 21 bits, and the rounded stage bound is within the stated share and hence its allowance. |
 
 For different sums, use `row l s` and supply `Census` and `Checks` for the
