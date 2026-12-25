@@ -88,3 +88,55 @@ numbers are as read at the time. Linked from [CHECKLIST.md](CHECKLIST.md).
 Not requirements of the sign image and left out: keygen (the HT3 root price of PR 173) and the verifier.
 
 Added after this read, from a refereed paper note: the attempt counter in oracle queries is 0 on main, so D4 must be read per position, and leaf reads shared between retry stages must lie in the base set of D7 for the give-up conditions to be satisfiable (see the checklist's paragraph on the loop).
+
+## Order of decisions
+
+Added 25 December by the same reader, reading only. Each of the 43 rows appears once, under what still has to happen to it. No design is proposed; a choice is named only by what has to be decided.
+
+
+### 1. Rows that need no layout decision (14)
+
+| Row | What it is | State |
+|---|---|---|
+| B1 | per-layer rows | on main, tied to the census |
+| B2 | root offers | on main as shapes |
+| B3 | tree shapes | on main (Uniform2752SignerTree) |
+| B7 | digest constants | fixed by Uniform2752DigestLayout 20-28 |
+| C4 | per-level limits at capacities equal to the join widths | arithmetic on the shapes; stated in the checklist, not yet a theorem |
+| D1 | the loop runs judgeAll | on main (fullUP2752_judge) |
+| D2 | decoder acceptance equals judgeAll | on main (accept_strict_eq_ok) |
+| D3 | skip budget 14 | on main |
+| D4 | independent draws | paper argument on the loop definition; no layout enters |
+| D9 | averaged fresh-visit rate | a statement about the visit's reads and the hash, no layout |
+| D10 | counters | arithmetic |
+| E2 | lower-tree call price | proved on its hypotheses; its use is limited by choice P and choice R below |
+| E4 | strict offer scans | conditional on D4 only |
+| E5 | routine cycle counts | on main |
+
+### 2. Rows fixed by one choice (13)
+
+- **Choice P**, the capacity of each child list (profiles). Determines: B4. Then feeds R (entry bytes are 24 times the room of every node) and X. Hypotheses: Lim.kid, Lim.cap; calls_le, lower_limit, weighted_lower (lists of the advertised length). Would change: Alias29.Cycles.profiles and mCap (Alias29SrContext 17); cap i 0 at most 11264 inside Cycles.memoryOK (Alias29Cycles 28). Constraint from main: capacity at least width at all 24 places.
+- **Choice R**, the size and place of the entries region and of what is packed after it. Determines: C1, C5, C6, C9. Hypotheses: TabOK.eb (Alias29SrShared 113: 0x190000 at most eb and eb + 24 room at most srEntHi), TabOK.tb (111), Layout.sum_room_le, Tab1.TrTable lo hi. Would change: MS_ENT 0x190000, MS_SB and MS_ENT_END 0x58c000, MS_TAB 0x5b8000, MS_TAB_END 0xdd3000 (Alias29SrSpec 37-47); srEntHi, srTabLo, srTabHi (Alias29SrShared 35-38); the bounds e0, e1, l0 in Alias29SrTabs 53-55 and 68; Cycles.memoryOK (Alias29Cycles 27: the literals 0x58c000 - 0x190000 and 0xdd3000 - 0x5b8000); sort_geo (Alias29SrCall 96: MS_SB = srEntHi and MS_SB + 8 x 22528 = srTabLo, which ties the second sort array to the end of the entries) with the rfl facts at 98-100 and 115-117. Constraint from main: at least 4,481,184, 4,801,536, 4,752,768 bytes for the three trees (they are searched one at a time or not, which the page does not say).
+- **Choice T**, the table model for a tree that is not a perfect heap. Determines: A10, C2. Hypotheses: Tab and Tab.Nd (Alias29SrShared 66-78, 85), TabOK.tip0 (108: at most 512), TabOK.hp (112: hp + 128 tip0 at most 0x110000), TabOK.sep (120: indices below 2 tip0), Fits, MsSpec3 (Alias29SrContext 164: heap + 128 tip0 at most MS_STATE). Would change: msT (Alias29SrTabs 90-102: eb, lb, ub computed from i.log2 as the depth), msT_ok (253), MS_STATE and its 1024 nodes (Alias29SrSpec 25), and the lemmas listed in the Uniform2752Tab1 header. Uniform2752Tab1.NodeTable and TrTable are the predicate on main that does not assume the heap. Constraint from main: 1,983 indices and 992 tips for tree 1.
+- **Choice X**, the match bits of each node. Determines: B5, C3, E3. Hypotheses: TabOK.bt (Alias29SrShared 115: at most 20, equal for siblings, mask word 2^bt - 1), TabOK.lb and ub (117-118: bucket intervals from srTabLo), Tr.join's bit field. Would change: Alias29.Cycles.bits (Alias29Cycles 12) and mBit (Alias29SrContext 16), msT.bt (Alias29SrTabs 98: by depth), Cycles.aux and tables (Alias29Cycles 47, 55); on the candidate side the parameter x of btWith, bucketBytes and auxNew in Uniform2752Layout. Constraints from main: x at most 10 in the present bucket region for all three trees; in tree 1 one heap depth spans two width layers. Depends on T (bits are keyed by depth in the present model) and on R if the bucket region moves.
+- **Choice D**, where the rank decoder's data and output go in a sign image. Determines: A6, B6, C7. Hypotheses: RankFront.Loaded (RankFrontData 66-68), SplitDecoderRows.separated, SplitDecoderDraw.InputWords. Would change: start 0xfeb300, bank 0xfeb900, output 0x4000 (RankFrontData 17-19), the identity start + length = MEMORY_BYTES (60-63), the two immediates inside the code words (RankFrontCode 22 and 26: li x19, 0xfeb300 and li x20, 0x4000), and RankFrontLayout, which derives the pointers from the verification loader. Constraint from main: 85,248 bytes of data and 21 or 22 output words; the top zone of the sign layout is 197,888 bytes with other contents. Independent of P, R, T, X unless the top zone is resized under R.
+Order among the choices, from the dependencies above: P before R; T before X; R before X only if the bucket region moves; D last or in parallel.
+
+### 3. Rows only an image can supply (16)
+
+- A1, A5: placing the gate and the divider, with their constants, at a pc of the image (the routines are proved).
+- A2, A3, A4: mark computation, history scan, the run from the loop head (SignerSpec fields).
+- A7, A8: visit blocks and the setup (CandidateImage.bodies, head).
+- A9: the start-table routine with 397 and the width-42 digit.
+- B8: the four visit rows at a place (SignerSpec.v).
+- C8: the four loader facts for Loaded (message offset 48, valid layout, small image, key offset 0) and the HASH buffer.
+- D5, D6, D7: exit means a short or stopped scan; the reads of a visit; the key event's reads.
+- D8: the Signing frame, from D6, D7 and the rates.
+- E1: the cycle and compression plan with room under CYCLE_LIMIT.
+- E6: the key and signing cost bounds for the failure budget.
+These depend on all five choices only through the program text; none of them can be discharged by a statement about shapes.
+
+### 4. Conflicts against choices
+
+K1 is resolved or kept by P and R together. K2 by T. K3 by D. K6 by X after T. K4 and K5 need no layout choice (K5 is closed on main for the 2,752 loop instance). K7 needs one arithmetic lemma.
+Count check: 14 + 13 + 16 = 43; choice rows B4; C1, C5, C6, C9; A10, C2; B5, C3, E3; A6, B6, C7.
