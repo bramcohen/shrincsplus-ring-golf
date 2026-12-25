@@ -2518,6 +2518,8 @@ globs = [
   "SiblingTransfer",
   "SiblingWide",
   "SiblingWrap",
+  "SignAverageExample",
+  "SignAverageMoment",
   "SignCyclesStrict",
   "SignInitialData",
   "SignInitialKey",
