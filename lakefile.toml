@@ -3040,6 +3040,7 @@ globs = [
   "Uniform2752PaidFacts2Tape",
   "Uniform2752PaidFromAvg",
   "Uniform2752PaidRatesTight",
+  "Uniform2752PlanGroups",
   "Uniform2752PriceTables",
   "Uniform2752Profile",
   "Uniform2752Protected",
