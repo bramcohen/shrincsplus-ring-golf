@@ -3062,6 +3062,7 @@ globs = [
   "Uniform2752Loop",
   "Uniform2752Loop2752",
   "Uniform2752LoopExample",
+  "Uniform2752LoopJudge",
   "Uniform2752LoopTail",
   "Uniform2752LoopTape",
   "Uniform2752LowClash",
