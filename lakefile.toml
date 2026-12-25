@@ -3040,6 +3040,7 @@ globs = [
   "Uniform2752FinalPMarks",
   "Uniform2752FinalPMeanCap",
   "Uniform2752FinalPMeanOK4",
+  "Uniform2752FinalPPoint2752",
   "Uniform2752FinalPScan",
   "Uniform2752FinalPTail",
   "Uniform2752FinalPWeak",
