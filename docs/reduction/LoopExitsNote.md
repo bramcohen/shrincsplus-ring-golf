@@ -6,7 +6,7 @@
 
 ---
 
-## Second read (sections 1 to 4 only; section 5 not yet read)
+## Second read: sections 1 to 4
 
 A second reader checked sections 1 to 4 against the sources by hand (no Lean run, no script; the writer's script is not in the repository, so nothing labelled `COMPUTED` and neither executable witness has been second-read).
 
@@ -23,6 +23,21 @@ A second reader checked sections 1 to 4 against the sources by hand (no Lean run
 7. 2^64 mod 131 is 65 (corrected in the revision). The tip-width prose (119 bits at two layers) does not match the program, whose value function keeps 120 bits at every node; the table uses 120 throughout.
 
 **Missing from the link list.** The coupling of the run to the oracle (still a hypothesis); the identification of the program's node values with the packed ones the `Packed` lemmas are about; the judge being hard-wired on the machine side; the gating of the shortage charge on both children being full, which is why the two halves of the split cannot be loosened independently (the full-join exclusion has zero slack: 64 = 8 x 8 and 9 = 3 x 3); the cross-attempt query sharing. Also: the completion step can return a short list for a fuel reason, which the note does not mention (it only lowers counts).
+
+## Second read: section 5 (the row-cover repair)
+
+Same reader, same method (hand arithmetic against the sources; the writer's script was not run).
+
+**Agreed.** Every count and measure in Theorem 5.1: the tree counts against the digest layout, the bottom joins per tree (256, 496, 256, including the irregular second tree), the slots and pairs, the three layer measures, both totals, and the exact rational 392,548,965/(131 x 2^106). The three per-node sums. The pullback step of Theorem 5.2 (painting the locked rows is a function of a pool's view when the pool's addresses lie outside the locked set), checked against `Refresh.paint` and `Pool.View`. The case analysis of Lemma 5.1 against `Digest.used` and `excludes`.
+
+**Disagreements, most serious first.**
+
+1. **The bad set has no home if charged once per key.** `JoinTails.Cover` has no exceptional-set field, so a conditional cover must pay for its condition inside `other` (2^-86). The once-per-key slot is `eK` in `eK + 2^256 * eT <= FAILURE`, with `eK <= 717/2^142`, and `top_search_room` is an equality: at most about 2^-128.2 is unallocated. Against that, 2^-95.47 is too large by about 2^32.7 and 2^-84.49 by about 2^43.7. The shared-layers figure would fit inside `other` (about 7/8 of it is free once the clash term is instantiated exactly), but only if the bad set is an event on the attempt's own redrawn rows; the theorem states it on the frozen table, which is once per retry chain. So the viable routes are: show the shared leaf rows are redrawn per attempt, or do not freeze them. Whether the two shared layers' leaf rows need to be in the base at all is the question to settle.
+2. **The leaf width at layer 0 is not settled.** 120/119/119 is right for the object the note names (`FullJoinBuild` uses `LeafAnswer.node`). But main has three leaf value functions that disagree at layer 0: `LeafAnswer.node` (120), `Alias29TreeDouble.leafNodeOf` with `DBL` constantly true (119 at every layer), and `merkleNodeOf` (120 at every node, what the search loop uses). Under the second the dominant layer doubles and the total is 2^-83.49. `DBL` constantly true also contradicts the verification plan (layer 0 single; the block budget cannot afford doubling it). The shared-layers figure 2^-95.47 is unaffected.
+3. **Bottom-up stopping is an assumption about an object main never defines.** `visit` is a bound variable everywhere and `foot` a supplied parameter; no theorem relates a stage value to the queries a run issues. Lemma 5.1 also words the disjointness premise of `RowsCoverOff` as something that premise guarantees; it is a hypothesis to be supplied, which the lemma argues for.
+4. **The clash bound is not a reuse.** `tree_low_all` has hypotheses (at most 1023 full joins, at most 18 addresses each) that the note's per-node family violates, and the note's sums are exactly twice the per-site sums main prices. With exact per-site sums the bound holds with about 15 times margin (2^-89.9); it needs its own instantiation.
+5. Not checked by either reader: that distinct places give distinct `tree` fields in the query encodings, on which every case of Lemma 5.1 rests.
+6. Nits: the independence shift is below 2^-214.5, not 2^-226; the `.third` case needs the remark that the third component is part of the second.
 
 ---
 
