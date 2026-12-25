@@ -35,3 +35,23 @@ job.
 
 Outside `Reach`: `Loaded s m`. For `gives_up_tail`, `sub` and `covers` hold for
 `tableOf s m mark visit` and `loc` comes from `Loop.local_loop` with `family`.
+
+## `RunReach` (the fields after the stage-order repair)
+
+`Uniform2752GiveUpRunReach` replaces the footprint of a failed visit by the calls of its own run.
+A visit that stops at its first failing stage never read the rows of later stages, so only
+`foot p stage` is locked; the rows of a later place that overlap them stay free and are repainted.
+
+| field | meaning |
+|---|---|
+| `base` | coordinates held fixed from the start (the key event, for a signer) |
+| `foot p st` | where a run at `p` that stops at stage `st` calls outside the message family |
+| `full p` | where any run at `p` calls outside the message family (protected only for a redraw) |
+| `outside_fail` | a run with result `inl st` calls outside the message family only inside `foot p st` |
+| `outside_full` | any run at `p` calls outside the message family only inside `full p` |
+| `family` | `Loop.VisitReads` at every hash (needed at every hash by `Loop.local_loop`) |
+| `fresh_visit` | a fresh place that fails on the frame is covered by a `FreshRetry.Visit`, over the locked part `lockedRun` |
+
+`Uniform2752GiveUpTable.TableReach` asks `outside_fail` only at `RetryPrefix.table s x` and
+`outside_full` only at `Refresh.prefixHash s n z`, the tables the proofs use. Remaining outside the
+structure: `Loaded s m`; for a signer `inBase`, `sep` and the cover of the sign run.
