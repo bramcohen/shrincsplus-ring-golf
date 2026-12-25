@@ -118,7 +118,7 @@ private theorem subfield (x base n u v : Nat) (h : u + v ≤ n) :
     Nat.mod_mod_of_dvd _ (Nat.pow_dvd_pow 2 h), Nat.pow_add,
     Nat.mod_mul_right_div_self, Nat.div_div_eq_div_mul, Nat.pow_add]
 
-private theorem field_end (ws : List Nat) (k : Nat) (hk : k < ws.length) :
+theorem field_end (ws : List Nat) (k : Nat) (hk : k < ws.length) :
     offset ws k + ws.getD k 0 ≤ ws.sum := by
   induction ws generalizing k with
   | nil => simp at hk

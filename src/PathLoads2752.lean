@@ -23,7 +23,7 @@ theorem halves (s : MachineState) (pos n : Nat) :
 
 variable {s : MachineState} {pos len : Nat} {im : Image}
 
-private theorem shifted_read (s : MachineState) (fits : pos%64 + len ≤ 64) :
+theorem shifted_read (s : MachineState) (fits : pos%64 + len ≤ 64) :
     ((word s (pos/64) >>> (pos%64)).extractLsb' 0 len) = read s pos len := by
   apply BitVec.eq_of_getLsbD_eq
   intro i hi
@@ -32,7 +32,7 @@ private theorem shifted_read (s : MachineState) (fits : pos%64 + len ≤ 64) :
     ← step_index, ← Nat.mod_add_mod, Nat.div_eq_of_lt small, Nat.mod_eq_of_lt small]
   simp only [hi, decide_true, Bool.true_and, Nat.zero_add, Nat.add_zero]
 
-private theorem joined_read (s : MachineState) (pos : Nat) (small : len ≤ 64) :
+theorem joined_read (s : MachineState) (pos : Nat) (small : len ≤ 64) :
     ((word s (pos/64) >>> (pos%64) ||| word s (pos/64+1) <<< (64-pos%64)).extractLsb' 0 len) =
       read s pos len := by
   apply BitVec.eq_of_getLsbD_eq
