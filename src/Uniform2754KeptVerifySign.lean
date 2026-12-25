@@ -83,18 +83,29 @@ def averify {Bf : Type} (w : Wire Bf) (m : Message) (pk : PublicKey) (buf : Bf) 
 def kw : Wire Buffer := ⟨pack, unpack, recover⟩
 
 theorem arun_eq (sk : SecretKey) (m : Message) :
-    ∀ (n k : ℕ) (s : S) (t : Salt), run z sk m n k s t = arun z kw sk m n k s t
-  | 0,_,_,_ => rfl
-  | _+1,0,_,_ => rfl
-  | n+1,k+1,s,t => by
-    simp only [run, arun, arun_eq z sk m]
-    rfl
+    ∀ (n k : ℕ) (s : S) (t : Salt), run z sk m n k s t = arun z kw sk m n k s t := by
+  intro n
+  induction n with
+  | zero => intro k s t; rfl
+  | succ n ih =>
+    intro k s t
+    cases k with
+    | zero => rfl
+    | succ k =>
+      simp only [run, arun]
+      refine congrArg _ (funext fun y => congrArg _ (funext fun a => ?_))
+      cases a with
+      | skip => exact ih _ _ _
+      | retry u => exact ih _ _ _
+      | issue b => simp only [kw]
 
 theorem asign_eq (sk : SecretKey) (m : Message) : sign z sk m = asign z kw sk m := by
-  simp only [sign, asign, arun_eq]
+  unfold sign asign
+  simp only [arun_eq]
 
 theorem averify_eq (m : Message) (pk : PublicKey) (buf : Buffer) :
-    verify z m pk buf = averify z kw m pk buf := rfl
+    verify z m pk buf = averify z kw m pk buf := by
+  simp only [verify, averify, kw]
 
 variable {Bf : Type} (w : Wire Bf)
 
@@ -214,8 +225,8 @@ theorem verify_sign_of_image (s : Submission) (P : Programs s.sizes)
     intro p x
     rw [← image]
     simp [machinePrograms, evalWithAnswerFn_map]
-  have := ideal h sk m pk sig (by rw [key]; exact hk) (by rw [key]; exact hs)
-  rw [key] at this
+  have := ideal h sk m pk sig (by rw [key .keygen sk]; exact hk) (by rw [key .sign (sk, m)]; exact hs)
+  rw [key .verify (m, pk, sig)] at this
   simp [this]
 
 end Alias29.U2754.Images
