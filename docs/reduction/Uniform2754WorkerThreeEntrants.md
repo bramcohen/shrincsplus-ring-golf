@@ -148,13 +148,28 @@ paid mask. For the block alphabet A₀ define
     f_d(x) = #{y in A₀ : y_d < x_d} / |A₀|,
     L(S,M) = max_z E_x [∏_{d in S} f_d(x) | x outside M equals z].
 
-Take x uniform in A₀ and restrict the maximum to suffix
-or digit patterns z of positive mass. These are projections
-onto all unpaid digits, which may be nonconsecutive. Each
-selected date uses a different owner. Given x the rank
-failures factor, so the joint bound is L(S,M), with
-one average over x. Averaging the factors separately
-would require extra independence.
+Take x uniform in A₀. Restrict the maximum to projections
+z of positive mass onto all unpaid digits. These digits
+may be nonconsecutive.
+
+Fix a proposed selection, including the labels and dates,
+before asking if it succeeds. Use the site and turn bounds
+in §1 without any rank condition. For fixed x each required
+loss tests the current word of a different owner. Its
+chance is f_d(x), and independence of those words gives
+the product. The residual test uses none of those words.
+After averaging the remaining helper randomness, its
+nonnegative weight g depends on x only through z. Thus
+
+    E_x [g(z) ∏_{d in S} f_d(x)]
+      = Σ_z Pr(z) g(z) E_x [∏_{d in S} f_d(x) | z]
+      ≤ L(S,M) E_x [g(z)].
+
+This leaves the original target-word average in the
+residual experiment. It requires neither independence
+of target digits nor a bound for every fixed z on the
+residual price. A test of any paid target digit in the
+remaining experiment would need a finer projection.
 
 Write B(M,k,e) for a bound on the remaining mean with
 paid days M, k departing owners removed and e initially
@@ -179,6 +194,7 @@ Run from `docs/reduction` with Python 3.11 or later.
 
 ```sh
 python3 -IB scripts/Uniform2754WorkerThreeEntrants.py
+python3 -IB scripts/Uniform2754WorkerThreeRanks.py
 ```
 
 The [check](scripts/Uniform2754WorkerThreeEntrants.py)
@@ -188,8 +204,28 @@ It checks each centered stay that can turn into a lost
 hit and every completion after the forced departure.
 It also checks 3,360 combinations of initial masks and
 possible loss sources, including all four days losing
-hits. The site and rank probabilities are separate
-arguments.
+hits. The site probabilities are separate arguments.
+
+The [rank check](scripts/Uniform2754WorkerThreeRanks.py)
+reads the three alphabets using [Release](scripts/Uniform2754WorkerThreeRelease.py).
+It counts the words below each target digit, multiplies
+those counts on S and groups by z. It checks all
+3 · (3⁴−2⁴) = 195 choices of class and ∅≠S⊆M. Use
+`--rows` for the class, S, M, numerator and denominator,
+with day d represented by bit d. Paying any additional
+digit coarsens the partition, so the maximum cannot rise.
+
+On the 99 choices with at least two losses the ratio
+
+    L(S,M) / ∏_{d in S} L({d},M)
+
+ranges from 8026703231625/159153973985017 at class 0,
+S=M=15 to 1057701/1080545 at class 2, S=M=5. This
+comparison is specific to these alphabets and uses
+the same M in every factor. Substituting the earlier
+single-loss bounds conditioned only on digits after d
+would give a product below L(S,M) in 62 of the 195
+cases. The price uses L(S,M) itself.
 
 This comparison is confined to full transition blocks.
 It does not prove the price of R, the uniform bounds B,
