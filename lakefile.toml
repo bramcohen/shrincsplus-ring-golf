@@ -2973,6 +2973,7 @@ globs = [
   "Uniform2752Clash",
   "Uniform2752CompressionBudgets",
   "Uniform2752CoverOtherLow",
+  "Uniform2752CoverPlug",
   "Uniform2752DigestCensus",
   "Uniform2752DigestFrame",
   "Uniform2752DigestLayout",
