@@ -107,12 +107,17 @@ def nonnegative(value):
 
 def read_table(path):
     with open(path, newline='', encoding='utf-8') as f:
-        rows = list(csv.DictReader(line for line in f if not line.startswith('#')))
-    need = {'module', 'wall_s', 'cpu_s', 'peak_mib'}
-    if rows and not need <= set(rows[0]): sys.exit(f'{path}: needs columns {sorted(need)}')
+        reader = csv.DictReader(line for line in f if not line.startswith('#'))
+        fields = reader.fieldnames or []
+        need = {'module', 'wall_s', 'cpu_s', 'peak_mib'}
+        if not need <= set(fields): sys.exit(f'{path}: needs columns {sorted(need)}')
+        if any(fields.count(key) > 1 for key in need | {'source'}):
+            sys.exit(f'{path}: duplicate timing columns')
+        rows = list(reader)
     out = {}
     for r in rows:
-        m = r['module'].strip()
+        m = (r['module'] or '').strip()
+        if not m: sys.exit(f'{path}: missing module name')
         if m in out: sys.exit(f'{path}: duplicate row for {m}')
         out[m] = {'source': (r.get('source') or '').strip()}
         for column in ('wall_s', 'cpu_s', 'peak_mib'):
@@ -140,7 +145,8 @@ def simulate(order, deps, dur, mem, workers, cap, prio):
         for d in deps[m]: users[d].append(m)
     ready = [(rank[m], m) for m in order if left[m] == 0]; heapq.heapify(ready)
     running = []  # heap of (finish, module, worker)
-    free = list(range(workers))
+    # No more than one worker per module can ever be active.
+    free = list(range(min(workers, len(order))))
     t = used = peak = 0.0
     events, over_cap, blocked_s, last_t = [], [], 0.0, 0.0
     while ready or running:
@@ -159,10 +165,12 @@ def simulate(order, deps, dur, mem, workers, cap, prio):
         if free and ready: blocked_s += (nt - t) * min(len(free), len(ready))
         t = nt
         while running and running[0][0] == t:
-            _, m, w = heapq.heappop(running); used -= mem[m]; free.append(w); free.sort()
+            _, m, w = heapq.heappop(running); free.append(w); free.sort()
             for u in users[m]:
                 left[u] -= 1
                 if left[u] == 0: heapq.heappush(ready, (rank[u], u))
+        # Repeated subtraction can leave a residue even after all jobs finish.
+        used = math.fsum(mem[m] for _, m, _ in running)
         last_t = t
     return {'makespan_s': last_t, 'peak_sum_mib': peak, 'memory_blocked_worker_s': blocked_s,
             'over_cap': sorted(over_cap), 'events': events}
@@ -213,6 +221,7 @@ def main(argv):
     ap.add_argument('--schedule-out', help='write the simulated schedule (start, end, worker, module) as CSV')
     a = ap.parse_args(argv)
     if a.workers < 1: sys.exit('--workers must be at least 1')
+    if a.workers > sys.float_info.max: ap.error('--workers exceeds the finite range for per-worker estimates')
 
     cap = a.cap_gib * 1024
     budget = a.budget_hours * 3600
@@ -238,6 +247,8 @@ def main(argv):
     sub = {m: [d for d in deps[m] if d in nodes] for m in order}
 
     table = read_table(a.table)
+    if a.schedule_out and Path(a.schedule_out).exists() and Path(a.schedule_out).samefile(a.table):
+        ap.error('--schedule-out must not overwrite the timing table')
     measured = [m for m in order if m in table]
     missing = [m for m in order if m not in table]
     if missing and not measured and a.missing != 'zero':
@@ -266,14 +277,15 @@ def main(argv):
     main_run = runs[a.priority]
     cp_len = max(bl.values(), default=0.0)
     lower = max(cp_len, total_dur / a.workers)
-    crit, m = [], (max(order, key=lambda x: (bl[x], x)) if order else None)
+    crit = []
+    m = max((x for x in order if not sub[x]), key=lambda x: (bl[x], x), default=None)
     users = {x: [] for x in order}
     for x in order:
         for d in sub[x]: users[d].append(x)
     while m is not None:  # walk the critical path from its source
         crit.append(m)
-        nxt = [u for u in users[m] if abs(bl[u] - (bl[m] - dur[m])) < 1e-6]
-        m = min(nxt) if nxt else None
+        # Follow the same maximum as bottom_levels, without subtracting rounded durations.
+        m = min(users[m], key=lambda u: (-bl[u], u), default=None)
     big_half = sorted((m for m in order if mem[m] > cap / a.workers), key=lambda m: (-mem[m], m))
     big_cap = sorted(m for m in order if mem[m] > cap)
     sources = {}

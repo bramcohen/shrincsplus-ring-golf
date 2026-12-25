@@ -125,11 +125,17 @@ both the plan inequalities and the prices independently.
 
 Per-module compile measurements read by `../tools/schedule.py`. Columns: `module`, `wall_s`,
 `cpu_s` (user + kernel), `peak_mib` (peak resident memory of the `lean` process, MiB), then
-`source` and `match` (provenance; the scheduler ignores them). To use timings from another
-machine, pass a table with the first four columns as `--table`. Times and peaks must be
+`source` and `match` (provenance; the report counts rows by source). To use timings from another
+machine, pass a table with the first four columns as `--table`. Include the header even for
+an empty sample. Use unique timing column names and one nonempty module name per row.
+`--schedule-out` must name a different file from the input table. Times and peaks must be
 finite and nonnegative. Omit the row for an unmeasured module rather than entering
 `NaN` or a negative sentinel. The same limits apply to scale factors, budgets and
 adjusted peaks; `--mem-add-mib` may reduce peaks but not below zero.
+The scheduler recomputes resident memory from the remaining jobs after each finish
+time. It allocates at most one worker slot per module, but uses the requested worker
+count for per-worker estimates. The reported critical path runs from a dependency
+with no local imports to a final target, including zero-duration steps.
 
 Every row is a passing compile of one module with `lean -j 4 -R src -o .build/<M>.olean`
 (the `tools/build.py` command), measured on one Windows 11 machine (18 threads, 32 GiB RAM)
