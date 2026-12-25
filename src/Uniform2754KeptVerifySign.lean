@@ -187,6 +187,6 @@ theorem verify_sign_of_image (s : Submission) (P : Programs s.sizes)
     simp [machinePrograms, evalWithAnswerFn_map]
   have := ideal h sk m pk sig (by rw [key .keygen sk]; exact hk) (by rw [key .sign (sk, m)]; exact hs)
   rw [key .verify (m, pk, sig)] at this
-  simp only [this, Option.isSome_some]
+  exact (congrArg Option.isSome this).trans rfl
 
 end Alias29.U2754.Images
