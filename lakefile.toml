@@ -2643,6 +2643,7 @@ globs = [
   "TrackResidue",
   "TrackStop",
   "Transfer",
+  "TreeCost2752",
   "Trial",
   "Trigger",
   "TriggerBins",
