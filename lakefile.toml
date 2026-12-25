@@ -2942,6 +2942,7 @@ globs = [
   "TwinUnits",
   "Uniform2752AnswerBits",
   "Uniform2752AnswerJoins",
+  "Uniform2752AskedReads",
   "Uniform2752Bridge",
   "Uniform2752BridgeStrict",
   "Uniform2752BridgeWide",
