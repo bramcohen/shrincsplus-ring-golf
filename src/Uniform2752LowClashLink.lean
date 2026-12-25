@@ -9,6 +9,8 @@ positions `⟨d, k⟩ : Σ d : Fin 8, Fin (2^d)`; full joins (modulus 1) are not
 `Reads`.  So the partition is `R` = depth 0 (the root, one position), `C` = the other sites,
 `F = ∅` (`hF : 0 ≤ 1023`).  `Trees.groupCount` is therefore not needed here: the full joins would
 need their own `LowJoin` family (not expressible as `Reads X i d`, whose modulus is `moduli i d`).
+The full joins (modulus 1) are outside `Cover.other`, which is stated over the sites, i.e. the charged
+joins only; a clash bound for them would be a separate statement over their own family.
 Widths: `Reads.n = (widths i).get d.succ`, so the root has `2*10988 = 21976` (tree 2) and every
 other depth at most `2 * (widths i).get 2` (`4964`), by a kernel check over `Fin 3 × Fin 8`. -/
 
@@ -29,10 +31,8 @@ theorem site_root_unique : ∀ a b : Site, a.1 = 0 → b.1 = 0 → a = b := by
   rintro ⟨d, k⟩ ⟨e, l⟩ hd he
   simp only at hd he
   subst hd he
-  have h1 : k.val < 2 ^ (0 : Fin 8).val := k.2
-  have h2 : l.val < 2 ^ (0 : Fin 8).val := l.2
-  have h3 : (2 : ℕ) ^ (0 : Fin 8).val = 1 := rfl
-  rw [h3] at h1 h2
+  have h1 : k.val < 1 := by simpa using k.2
+  have h2 : l.val < 1 := by simpa using l.2
   have : k = l := Fin.ext (by omega)
   rw [this]
 
@@ -49,7 +49,7 @@ theorem sites_card_le (i : Fin 3) : (sites i).card ≤ 255 :=
 theorem sites_partition (i : Fin 3) :
     ∃ R C F : Finset (sites i),
       (∀ a, a ∈ R ∨ a ∈ C ∨ a ∈ F) ∧ R.card ≤ 1 ∧ C.card ≤ 254 ∧ F.card ≤ 1023 ∧
-      (∀ a ∈ R, a.val.1 = 0) ∧ (∀ a ∈ C, a.val.1 ≠ 0) := by
+      (∀ a ∈ R, a.val.1 = 0) ∧ (∀ a ∈ C, a.val.1 ≠ 0) ∧ F = ∅ := by
   refine ⟨univ.filter (fun a : sites i => a.val.1 = 0),
     univ.filter (fun a : sites i => a.val.1 ≠ 0), ∅, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro a
@@ -73,6 +73,7 @@ theorem sites_partition (i : Fin 3) :
     simpa using ha
   · intro a ha
     simpa using ha
+  · rfl
 
 /-- Final statement: for ANY family of `Reads` over the sites of tree `i` (the type of `x j`
 already fixes depth `j.1`, hence role and widths), the lowJoin network clash has probability
@@ -82,7 +83,7 @@ theorem tree_low_sites {X : Type} [Fintype X] [DecidableEq X] (i : Fin 3)
     (x : (j : sites i) → Reads X i j.val.1) :
     pr (clash (M := fun j : sites i => 2 ^ (x j).pool.width)
       (fun j : sites i => (x j).lowJoin)) ≤ 1 / 2^86 := by
-  obtain ⟨R, C, F, cov, hR, hC, hF, rR, rC⟩ := sites_partition i
+  obtain ⟨R, C, F, cov, hR, hC, hF, rR, rC, hFe⟩ := sites_partition i
   refine Reads.tree_of_reads (sites i) x R C F cov hR hC hF ?_ ?_ ?_
   · intro a ha
     rw [(x a).lowJoin_card]
@@ -91,7 +92,8 @@ theorem tree_low_sites {X : Type} [Fintype X] [DecidableEq X] (i : Fin 3)
     rw [(x a).lowJoin_card]
     exact (width_by_depth i a.val.1).2 (rC a ha)
   · intro a ha
-    simp at ha
+    rw [hFe] at ha
+    exact absurd ha (Finset.notMem_empty a)
 
 end
 
