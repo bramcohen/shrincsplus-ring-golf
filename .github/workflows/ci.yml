@@ -45,9 +45,9 @@ jobs:
           base_path=$(git ls-tree --name-only "$BASE" -- "$path")
           if [ -n "$base_path" ]; then
             git show "$BASE:$path" > "$RUNNER_TEMP/base-imports.txt"
-            python3 tools/check_imports.py --base-allowlist "$RUNNER_TEMP/base-imports.txt"
+            python3 tools/check_imports.py --check-exclusions --base-allowlist "$RUNNER_TEMP/base-imports.txt"
           else
-            python3 tools/check_imports.py
+            python3 tools/check_imports.py --check-exclusions
           fi
 
       - name: Print buildable closure summary

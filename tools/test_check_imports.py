@@ -66,6 +66,15 @@ class ImportInventoryTest(unittest.TestCase):
         self.assertIn("MathlibExtra.Missing: Other", result.stdout)
         self.assertIn("MathlibExtra.Missing", result.stderr)
 
+    def test_clean_checkout_rejects_restored_exclusions_but_scratch_allows_them(self):
+        (self.root / "src/Known.lean").write_text("import Std\n")
+        self.assertEqual(self.check().returncode, 0)
+        result = self.check("--check-exclusions")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("already present in src/: Known", result.stderr)
+        (self.root / "tables/EXCLUDED.csv").write_text("module\nUnused\n")
+        self.assertEqual(self.check("--check-exclusions").returncode, 0)
+
     def test_resolving_an_import_requires_removing_its_exception(self):
         (self.root / "src/Gap.lean").write_text("import Lean\n")
         result = self.check()

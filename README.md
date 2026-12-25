@@ -21,10 +21,10 @@ Some derivations import generated tables omitted from the source tree.
 
 | Path | Contents |
 |---|---|
-| `src/` | 15,997 `.lean` files, 69.5 MiB at `8d8dc10b`, including the vendored sources and the aggregate root `Uniform2754Roots.lean`. The 1,925 generated table modules listed in `tables/EXCLUDED.csv` (495.0 MiB) are not included (see `tables/`). Module names equal file names (`src/<Module>.lean`, dotted names as `src/A/B/C.lean`). |
+| `src/` | 17,102 `.lean` files, 74.8 MiB at `0b19a73b`, including the vendored sources and the aggregate root `Uniform2754Roots.lean`. The 1,922 generated table modules listed in `tables/EXCLUDED.csv` (494.8 MiB) are not included (see `tables/`). Module names equal file names (`src/<Module>.lean`, dotted names as `src/A/B/C.lean`). |
 | `src/ShrincsGolf.lean`, `src/ShrincsGolf/` | The 7 upstream shrincs.golf modules the proofs import (`ShrincsGolf`, `.Statements`, `.Security`, `.Programs`, `.Riscv`, `.Oracle`, `.Parameters`), vendored unchanged from commit `1803805f94703c83f68110b5fda3eb326ce41557` (Apache-2.0, see the `LICENSE` and `THIRD_PARTY_NOTICES.md` next to them). |
 | `src/ShrincsGolfCandidate/Bgs4/` | 17 modules copied unchanged from the bundled `submission/` (not found, to be traced) of shrincs.golf at the pinned commit (Apache-2.0, see the `LICENSE` and `THIRD_PARTY_NOTICES.md` next to them). They are not importable from the upstream Lake package, so they are compiled here. |
-| `tables/` | [README.md](tables/README.md) and `EXCLUDED.csv`: the 1,925 generated table modules that are not included, with their sizes and the generator each one names. |
+| `tables/` | [README.md](tables/README.md) and `EXCLUDED.csv`: the 1,922 generated table modules that are not included, with their sizes and the generator each one names. |
 | `tools/build.py` | Module-by-module checker with a content-hash cache in `.build/`. |
 | `generators/` | Python/C++ scripts that wrote the generated tables, and `generators/recovered/` (sources recovered from the original scratch directories, with their own report and manifest). |
 | `data/` | Small inputs of the generators. Large inputs are listed in [data/README.md](data/README.md) with how to regenerate them. |
@@ -60,7 +60,9 @@ packages. The build, inventory and scheduling tools share a header reader. It sk
 nested block comments and line comments between import tokens, and recognizes
 primes and quoted simple name components such as `Sub.«Node»`.
 The inventory lists unresolved names and their direct importers, then reports exclusions with
-no direct importer (informational only). The unresolved names must match
+no direct importer (informational only). CI adds `--check-exclusions` to reject excluded
+names already in `src/`. Omit that flag when testing locally regenerated tables.
+The unresolved names must match
 [`tools/missing_imports.txt`](tools/missing_imports.txt) exactly. Delete a name when its
 source is restored, its table is listed, or its last import is removed. CI also compares
 against the base revision with `--base-allowlist` so the set can only shrink.
