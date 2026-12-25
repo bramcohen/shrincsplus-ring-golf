@@ -6,6 +6,26 @@
 
 ---
 
+## Second read (sections 1 to 4 only; section 5 not yet read)
+
+A second reader checked sections 1 to 4 against the sources by hand (no Lean run, no script; the writer's script is not in the repository, so nothing labelled `COMPUTED` and neither executable witness has been second-read).
+
+**Agreed.** The fuel theorem (Theorem 1.1) and its invariant; the five-way exit partition; Lemma 3.1 including its step 3 (the discovery half-step `max(2x, 2y+1)` is right, the partner ranges are not truncated, and `useP` only appends above the first-phase prefix, so a pair the index test counts as old really was offered); the split of the running-out exit into shortage and second-phase repeat; the bound of twice the cap on a completed list; every cell of the pair-count table for the three lower trees, reproduced to the digit, including the irregular second tree. Excluding the root's own list is correct for these three exits.
+
+**Disagreements, most serious first.**
+
+1. The layer-0 shortage figures (38.062, 16.063, 26.063 in units of 2^-36) cannot be reproduced from main. The certified values are 38.962, 16.983 and 26.974, so the headroom under the 16-owner bill is 0.038 units, not about 0.94: the note overstates it about 25 times.
+2. The alternative of routing the extra repeat mass into the 2^-80 term of the layer-0 loss is not available: `TopTree.bill_le_loss` matches that term exactly and `FreshRetry.owner_loss` consumes it for a separate event. Only the route through the bill's pair term works (and it does: the re-counted pair total stays under 2^36).
+3. The "more than 7.4 times margin" for the low-bit clash bound is from the note's exact per-node sums. The theorem on main (`CoverOtherLow.tree_low_all`) carries a cruder per-site bound with 1.274 times margin, so widening the selection is a new instantiation with the exact sum, not a reuse. The prose also asks for twice the width per child while the table uses twice the cap per node.
+4. The factor 1.95 is 4 (from the re-count) times 64/131 (the 2^-126 stand-in against the true per-pair rate), not the ratio of the two binomials.
+5. Lemma 1.2(3) is mis-stated: the inner fuel can run out; what holds is that the return value is the same either way. The equal-caps detour is unnecessary, and is cited from `Shape`, not from the trees the loop runs on (the fact is true there, by `shape` in `Alias29SrContext` and the deep counts being multiples of 4).
+6. The layer-0 rows use the priced owner tree throughout (the cells equal `Shortage.pairs (profile u)` exactly, with its weight of 8 at zero-bit levels), by a different method from the lower-tree rows. They say nothing about the tree the program searches at layer 0.
+7. 2^64 mod 131 is 65 (corrected in the revision). The tip-width prose (119 bits at two layers) does not match the program, whose value function keeps 120 bits at every node; the table uses 120 throughout.
+
+**Missing from the link list.** The coupling of the run to the oracle (still a hypothesis); the identification of the program's node values with the packed ones the `Packed` lemmas are about; the judge being hard-wired on the machine side; the gating of the shortage charge on both children being full, which is why the two halves of the split cannot be loosened independently (the full-join exclusion has zero slack: 64 = 8 x 8 and 9 = 3 x 3); the cross-attempt query sharing. Also: the completion step can return a short list for a fuel reason, which the note does not mention (it only lowers counts).
+
+---
+
 ## Executive Summary
 
 For a root search tree $T = \text{Tr.join } b\ \text{offers}\ tl\ tr$ at layer $l \in \{0, 1, 2, 3\}$ (`offers = (data l).offers` $= 722{,}181;\; 898{,}520;\; 1{,}090{,}041;\; 1{,}328{,}199$, `SKIP_K = 13` so `14` matching-carry refusals stop `offP`), one run of `fullUP c A T k` (`src/Alias29SrSpec.lean:330-332`) can return `none` in five ways:
