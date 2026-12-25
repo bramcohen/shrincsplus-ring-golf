@@ -127,7 +127,11 @@ theorem visit_eq_attempt (T : Tariff) (loaded : Loaded s m) (len : 2^25 ≤ 2^64
         (RetryPrefix.attempt (job mark visit) m s D (2^25) n k st.1
           (g, Function.update st.2 (Refresh.pos (2^25) n) b)) := by
   set w := Function.update st.2 (Refresh.pos (2^25) n) b with hw
-  have seen := visible_seen (overlay_visible len g n w) (table_visible len n (g, w))
+  have seen : Seen s (overlay s (hide s (extend D ∅ g)) n w) (RetryPrefix.table s (g, w))
+      (2^25 - n) :=
+    visible_seen (s := s) (N := 2^25) (n := n) (x := (g, w))
+      (h := overlay s (hide s (extend D ∅ g)) n w) (h' := RetryPrefix.table s (g, w))
+      (overlay_visible len g n w) (table_visible len n (g, w))
   have hmsg : ∀ r, msg r m = SaltWire.message s r := fun r => Uniform2752.Loop.message_eq loaded r
   have loc := Uniform2752.Loop.local_loop (job mark visit) m s (slots := k+1) len hmsg
     (RetryPrefix.table s (g, w)) (family _)
