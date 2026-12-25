@@ -15,8 +15,14 @@ theorem frames_tail (f : ℕ → ℕ → ℚ) (s r : ℚ) (hs0 : 0 ≤ s) (hs : 
     (hr0 : 0 ≤ r) (hr : r ≤ 1/10^10) (start : ∀ k, f 0 k ≤ 1) (stop : ∀ n, f n 0 ≤ 1)
     (recurrence : ∀ n k, f (n+1) (k+1) ≤ s * f n (k+1) + r * f n k) :
     f (2^25) 26 ≤ 1/2^395 := by
-  have hsR : (s : ℝ) ≤ 1 - 1/120000 := by exact_mod_cast hs
-  have hrR : (r : ℝ) ≤ 1/10^10 := by exact_mod_cast hr
+  have hsR : (s : ℝ) ≤ 1 - 1/120000 := by
+    have h0 := (Rat.cast_le (K := ℝ)).mpr hs
+    push_cast at h0
+    exact h0
+  have hrR : (r : ℝ) ≤ 1/10^10 := by
+    have h0 := (Rat.cast_le (K := ℝ)).mpr hr
+    push_cast at h0
+    exact h0
   have key := table_end_R (fun n j => ((f n (26 - j) : ℚ) : ℝ)) (S := (s : ℝ)) (r := (r : ℝ))
     (by exact_mod_cast hs0) (by unfold R; push_cast; linarith) (by exact_mod_cast hr0)
     (hrR.trans (by norm_num))
