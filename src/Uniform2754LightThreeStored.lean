@@ -38,7 +38,7 @@ def threeStoredData (base : Fin 3 → ℕ → Menu) (tags : Fin 3 → ℕ → Me
     · subst m
       change groupMenu Lcap g j = max 1 (base i 0 g j)
       rw [groupMenu, if_pos hj, neutral i g j hj]
-      decide
+      exact (max_eq_right (by unfold S; exact Nat.one_le_two_pow)).symm
     rw [threeStored, if_neg start, if_pos hj]
   rowsSix := first
   inner := fun i => threeExtend_inner base (threeStored base tags) i (middle i)
