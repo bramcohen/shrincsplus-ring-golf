@@ -15,9 +15,9 @@ theorem bills0 : (List.range 13).all (fun j => plan.quickPay
     page money 32 1 13 zero cache false 0 (0+j)) = true := by decide +kernel
 
 theorem run0 : plan.Sweep current 32 1 13 zero cache 0 13 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := false) (k := 0) (len := 13) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed0 (Jobs.quickAll bills0)
 
@@ -25,9 +25,9 @@ theorem bills13 : (List.range 13).all (fun j => plan.quickPay
     page money 32 1 13 zero cache false 1 (13+j)) = true := by decide +kernel
 
 theorem run13 : plan.Sweep current 32 1 13 zero cache 13 26 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := false) (k := 1) (len := 13) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed13 (Jobs.quickAll bills13)
 
@@ -35,9 +35,9 @@ theorem bills26 : (List.range 12).all (fun j => plan.quickPay
     page money 32 1 13 zero cache false 2 (26+j)) = true := by decide +kernel
 
 theorem run26 : plan.Sweep current 32 1 13 zero cache 26 38 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := false) (k := 2) (len := 12) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed26 (Jobs.quickAll bills26)
 
@@ -45,9 +45,9 @@ theorem bills38 : (List.range 11).all (fun j => plan.quickPay
     page money 32 1 13 zero cache false 3 (38+j)) = true := by decide +kernel
 
 theorem run38 : plan.Sweep current 32 1 13 zero cache 38 49 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := false) (k := 3) (len := 11) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed38 (Jobs.quickAll bills38)
 
@@ -55,9 +55,9 @@ theorem bills49 : (List.range 10).all (fun j => plan.quickPay
     page money 32 1 13 zero cache false 4 (49+j)) = true := by decide +kernel
 
 theorem run49 : plan.Sweep current 32 1 13 zero cache 49 59 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := false) (k := 4) (len := 10) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed49 (Jobs.quickAll bills49)
 
@@ -65,9 +65,9 @@ theorem bills59 : (List.range 9).all (fun j => plan.quickPay
     page money 32 1 13 zero cache false 5 (59+j)) = true := by decide +kernel
 
 theorem run59 : plan.Sweep current 32 1 13 zero cache 59 68 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := false) (k := 5) (len := 9) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed59 (Jobs.quickAll bills59)
 
@@ -75,9 +75,9 @@ theorem bills68 : (List.range 8).all (fun j => plan.quickPay
     page money 32 1 13 zero cache false 6 (68+j)) = true := by decide +kernel
 
 theorem run68 : plan.Sweep current 32 1 13 zero cache 68 76 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := false) (k := 6) (len := 8) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed68 (Jobs.quickAll bills68)
 
@@ -85,9 +85,9 @@ theorem bills76 : (List.range 7).all (fun j => plan.quickPay
     page money 32 1 13 zero cache false 7 (76+j)) = true := by decide +kernel
 
 theorem run76 : plan.Sweep current 32 1 13 zero cache 76 83 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := false) (k := 7) (len := 7) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed76 (Jobs.quickAll bills76)
 
@@ -95,9 +95,9 @@ theorem bills83 : (List.range 6).all (fun j => plan.quickPay
     page money 32 1 13 zero cache false 8 (83+j)) = true := by decide +kernel
 
 theorem run83 : plan.Sweep current 32 1 13 zero cache 83 89 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := false) (k := 8) (len := 6) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed83 (Jobs.quickAll bills83)
 
@@ -105,9 +105,9 @@ theorem bills89 : (List.range 5).all (fun j => plan.quickPay
     page money 32 1 13 zero cache false 9 (89+j)) = true := by decide +kernel
 
 theorem run89 : plan.Sweep current 32 1 13 zero cache 89 94 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := false) (k := 9) (len := 5) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed89 (Jobs.quickAll bills89)
 
@@ -115,9 +115,9 @@ theorem bills94 : (List.range 4).all (fun j => plan.quickPay
     page money 32 1 13 zero cache false 10 (94+j)) = true := by decide +kernel
 
 theorem run94 : plan.Sweep current 32 1 13 zero cache 94 98 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := false) (k := 10) (len := 4) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed94 (Jobs.quickAll bills94)
 
@@ -125,9 +125,9 @@ theorem bills98 : (List.range 13).all (fun j => plan.quickPay
     page money 32 1 13 zero cache true 0 (98+j)) = true := by decide +kernel
 
 theorem run98 : plan.Sweep current 32 1 13 zero cache 98 111 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := true) (k := 0) (len := 13) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed98 (Jobs.quickAll bills98)
 
@@ -135,9 +135,9 @@ theorem bills111 : (List.range 13).all (fun j => plan.quickPay
     page money 32 1 13 zero cache true 1 (111+j)) = true := by decide +kernel
 
 theorem run111 : plan.Sweep current 32 1 13 zero cache 111 124 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := true) (k := 1) (len := 13) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed111 (Jobs.quickAll bills111)
 
@@ -145,9 +145,9 @@ theorem bills124 : (List.range 12).all (fun j => plan.quickPay
     page money 32 1 13 zero cache true 2 (124+j)) = true := by decide +kernel
 
 theorem run124 : plan.Sweep current 32 1 13 zero cache 124 136 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := true) (k := 2) (len := 12) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed124 (Jobs.quickAll bills124)
 
@@ -155,9 +155,9 @@ theorem bills136 : (List.range 11).all (fun j => plan.quickPay
     page money 32 1 13 zero cache true 3 (136+j)) = true := by decide +kernel
 
 theorem run136 : plan.Sweep current 32 1 13 zero cache 136 147 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := true) (k := 3) (len := 11) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed136 (Jobs.quickAll bills136)
 
@@ -165,9 +165,9 @@ theorem bills147 : (List.range 10).all (fun j => plan.quickPay
     page money 32 1 13 zero cache true 4 (147+j)) = true := by decide +kernel
 
 theorem run147 : plan.Sweep current 32 1 13 zero cache 147 157 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := true) (k := 4) (len := 10) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed147 (Jobs.quickAll bills147)
 
@@ -175,9 +175,9 @@ theorem bills157 : (List.range 9).all (fun j => plan.quickPay
     page money 32 1 13 zero cache true 5 (157+j)) = true := by decide +kernel
 
 theorem run157 : plan.Sweep current 32 1 13 zero cache 157 166 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := true) (k := 5) (len := 9) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed157 (Jobs.quickAll bills157)
 
@@ -185,9 +185,9 @@ theorem bills166 : (List.range 8).all (fun j => plan.quickPay
     page money 32 1 13 zero cache true 6 (166+j)) = true := by decide +kernel
 
 theorem run166 : plan.Sweep current 32 1 13 zero cache 166 174 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := true) (k := 6) (len := 8) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed166 (Jobs.quickAll bills166)
 
@@ -195,9 +195,9 @@ theorem bills174 : (List.range 7).all (fun j => plan.quickPay
     page money 32 1 13 zero cache true 7 (174+j)) = true := by decide +kernel
 
 theorem run174 : plan.Sweep current 32 1 13 zero cache 174 181 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := true) (k := 7) (len := 7) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed174 (Jobs.quickAll bills174)
 
@@ -205,9 +205,9 @@ theorem bills181 : (List.range 6).all (fun j => plan.quickPay
     page money 32 1 13 zero cache true 8 (181+j)) = true := by decide +kernel
 
 theorem run181 : plan.Sweep current 32 1 13 zero cache 181 187 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := true) (k := 8) (len := 6) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed181 (Jobs.quickAll bills181)
 
@@ -215,9 +215,9 @@ theorem bills187 : (List.range 5).all (fun j => plan.quickPay
     page money 32 1 13 zero cache true 9 (187+j)) = true := by decide +kernel
 
 theorem run187 : plan.Sweep current 32 1 13 zero cache 187 192 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := true) (k := 9) (len := 5) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed187 (Jobs.quickAll bills187)
 
@@ -225,9 +225,9 @@ theorem bills192 : (List.range 4).all (fun j => plan.quickPay
     page money 32 1 13 zero cache true 10 (192+j)) = true := by decide +kernel
 
 theorem run192 : plan.Sweep current 32 1 13 zero cache 192 196 :=
-  Jobs.viaReuse (J := base) (u := 32) (b := 1)
+  Jobs.viaReuse (J := N13L1U32.base) (u := 32) (b := 1)
     (i := true) (k := 10) (len := 4) (S := page.store)
-    (R := Rates2.proposed) (words := route.word fresh) (bits := 1152) (data := money)
+    (R := Rates2.proposed) (words := N13L1.route.word fresh) (bits := 1152) (data := money)
     (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun d h => room d (by omega)) (fun _ _ _ _ => rfl) fixed192 (Jobs.quickAll bills192)
 

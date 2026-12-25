@@ -19,9 +19,9 @@ theorem wired : ∀ i k d, LaneUsed 0 22 i k d → plan.Wired (cachedChannels 16
   obtain ⟨size,use⟩ := h
   change i = false ∧ d = 0 at use
   obtain ⟨rfl,rfl⟩ := use
-  exact Routing.wire (r := route) (F := Rates0.proposed) (R := cachedChannels 16 0)
+  exact Routing.wire (r := N22L0.route) (F := Rates0.proposed) (R := cachedChannels 16 0)
     (linked k (by omega)) (Rates0.read k (by omega))
-    Rates0.proposed 704 704 (route.word fresh)
+    Rates0.proposed 704 704 (N22L0.route.word fresh)
 
 theorem step (checked : Fast.FixedMatrices)
     (Q : Page) (h : Covers (unitSize 22) Q (N22W16B1.current.page 22)) :

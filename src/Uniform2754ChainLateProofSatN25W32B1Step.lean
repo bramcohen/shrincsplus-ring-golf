@@ -19,9 +19,9 @@ theorem wired : ∀ i k d, LaneUsed 1 25 i k d → plan.Wired (cachedChannels 32
   intro i k d h
   obtain ⟨size,use⟩ := h
   change k+d ≤ 10 at use
-  exact Routing.wire (r := route) (F := Rates2.proposed) (R := cachedChannels 32 1)
+  exact Routing.wire (r := N25L1.route) (F := Rates2.proposed) (R := cachedChannels 32 1)
     (linked i k (by omega) d (by omega)) (Rates2.read i k (by omega) d (by omega))
-    Rates2.proposed 1152 1152 (route.word fresh)
+    Rates2.proposed 1152 1152 (N25L1.route.word fresh)
 
 def pooled := packedPool _root_.Uniform2754.DirectKernel.Lines.PoolB.words
 

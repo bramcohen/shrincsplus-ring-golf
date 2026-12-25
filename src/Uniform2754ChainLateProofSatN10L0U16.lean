@@ -10,39 +10,39 @@ set_option exponentiation.threshold 8000000
 set_option Elab.async false
 
 open N10L0
-def base := route.jobs Rates0.proposed 704
+def base := N10L0.route.jobs Rates0.proposed 704
 
 theorem fixed0 : (List.range 1).all
-    (fun j => base.fixed page.store 16 0 10 false 0 (0+j)) = true := by decide +kernel
+    (fun j => N10L0U16.base.fixed page.store 16 0 10 false 0 (0+j)) = true := by decide +kernel
 
 theorem fixed1 : (List.range 1).all
-    (fun j => base.fixed page.store 16 0 10 false 1 (1+j)) = true := by decide +kernel
+    (fun j => N10L0U16.base.fixed page.store 16 0 10 false 1 (1+j)) = true := by decide +kernel
 
 theorem fixed2 : (List.range 1).all
-    (fun j => base.fixed page.store 16 0 10 false 2 (2+j)) = true := by decide +kernel
+    (fun j => N10L0U16.base.fixed page.store 16 0 10 false 2 (2+j)) = true := by decide +kernel
 
 theorem fixed3 : (List.range 1).all
-    (fun j => base.fixed page.store 16 0 10 false 3 (3+j)) = true := by decide +kernel
+    (fun j => N10L0U16.base.fixed page.store 16 0 10 false 3 (3+j)) = true := by decide +kernel
 
 theorem fixed4 : (List.range 1).all
-    (fun j => base.fixed page.store 16 0 10 false 4 (4+j)) = true := by decide +kernel
+    (fun j => N10L0U16.base.fixed page.store 16 0 10 false 4 (4+j)) = true := by decide +kernel
 
 theorem fixed5 : (List.range 1).all
-    (fun j => base.fixed page.store 16 0 10 false 5 (5+j)) = true := by decide +kernel
+    (fun j => N10L0U16.base.fixed page.store 16 0 10 false 5 (5+j)) = true := by decide +kernel
 
 theorem fixed6 : (List.range 1).all
-    (fun j => base.fixed page.store 16 0 10 false 6 (6+j)) = true := by decide +kernel
+    (fun j => N10L0U16.base.fixed page.store 16 0 10 false 6 (6+j)) = true := by decide +kernel
 
 theorem fixed7 : (List.range 1).all
-    (fun j => base.fixed page.store 16 0 10 false 7 (7+j)) = true := by decide +kernel
+    (fun j => N10L0U16.base.fixed page.store 16 0 10 false 7 (7+j)) = true := by decide +kernel
 
 theorem fixed8 : (List.range 1).all
-    (fun j => base.fixed page.store 16 0 10 false 8 (8+j)) = true := by decide +kernel
+    (fun j => N10L0U16.base.fixed page.store 16 0 10 false 8 (8+j)) = true := by decide +kernel
 
 theorem fixed9 : (List.range 1).all
-    (fun j => base.fixed page.store 16 0 10 false 9 (9+j)) = true := by decide +kernel
+    (fun j => N10L0U16.base.fixed page.store 16 0 10 false 9 (9+j)) = true := by decide +kernel
 
 theorem fixed10 : (List.range 1).all
-    (fun j => base.fixed page.store 16 0 10 false 10 (10+j)) = true := by decide +kernel
+    (fun j => N10L0U16.base.fixed page.store 16 0 10 false 10 (10+j)) = true := by decide +kernel
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sat.N10L0U16
