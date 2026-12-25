@@ -113,6 +113,42 @@ theorem exhausted_congr {S A B : Type} (v : Visit S A) (w : Visit S B) :
       | skip t' => exact ih (k+1) t' _ _ tail
       | retry t' => exact ih k t' _ _ tail
 
+attribute [local irreducible] SaltWire.start SaltWire.stream SaltWire.message
+
+/-- The cover for one table: the loop gives up under `h` iff `exhausted` on the digest tape.
+`a` is any seed answer; `env` any hash with the same visit evaluations as `h`. -/
+theorem cover_core (J : Job Pl Out) (m : Message) (s : MachineState) {fuel slots : ℕ}
+    (len : fuel ≤ 2^64) (hmsg : ∀ r, msg r m = SaltWire.message s r)
+    (h env : Hash) (a : BitVec 256)
+    (local_ : ∀ r a' pl, evalWithAnswerFn h (J.visit r a' pl) = evalWithAnswerFn env (J.visit r a' pl))
+    (gave : (evalWithAnswerFn h (loop J m (SaltWire.start a) fuel slots fuel 0 [])).isNone = true) :
+    exhausted (visitY J (SaltWire.start a) fuel env) fuel slots []
+      (fun i : Fin fuel => h (SaltWire.stream s a (BitVec.ofNat 64 i.val))) = true := by
+  have g := (gaveUp_iff J m (SaltWire.start a) fuel slots h fuel 0 [] (Nat.zero_le _)).mp gave
+  rw [Nat.sub_zero] at g
+  refine (exhausted_congr (visitAt J m (SaltWire.start a) fuel h)
+    (visitY J (SaltWire.start a) fuel env) fuel slots [] (fun _ => ()) _ ?_).symm.trans g
+  intro i k' fs'
+  have hn' : nonce (SaltWire.start a) fuel (fuel - 1 - (i : ℕ)) =
+      SaltWire.start a + ((i : ℕ) : SaltWire.Salt) := by
+    unfold nonce
+    rw [show fuel - 1 - (fuel - 1 - (i : ℕ)) = i by omega]
+  have dig : h (msg (nonce (SaltWire.start a) fuel (fuel - 1 - (i : ℕ))) m) =
+      h (SaltWire.stream s a (BitVec.ofNat 64 i.val)) := by
+    rw [SaltWire.stream_index len, hmsg, hn']
+  change step J m (SaltWire.start a) fuel h (fuel - 1 - (i : ℕ)) fs' =
+    stepWith J (SaltWire.start a) fuel env (fuel - 1 - (i : ℕ)) fs'
+      (h (SaltWire.stream s a (BitVec.ofNat 64 i.val)))
+  rw [step_eq, dig]
+  exact stepWith_congr J _ _ _ _ _ _ _ local_
+
+/-- The retry tail of one frame, from `AbsoluteRates` on the invariant. -/
+theorem paid_core {fuel slots : ℕ} (hn : 2^25 ≤ fuel) (hk : 25 ≤ slots)
+    (visit : Visit (History Pl) RawDigest) (safe : History Pl → Prop) (init : safe [])
+    (r : AbsoluteRates visit safe fuel slots) :
+    failure visit fuel slots [] ≤ (1 : ℚ) / 2^395 :=
+  failure_tail_of_absolute visit safe fuel slots r.skip r.retry r.next hn hk [] init
+
 open Alias29.Contest.SaltWire (prepare addresses seedIndex first)
 
 /-- The early-failure mass of the loop is at most `1/2^395`, from the per-frame bounds for every
@@ -137,35 +173,18 @@ theorem earlyMass_le_loop {α : Type} {p : OracleComp HashSpec (RunResult α)}
   refine SaltWire.earlyMass_le model lost s (slots := slots) (bound := (1 : ℚ) / 2^395) len
     (fun y => visitY J (first model lost s y) fuel (env y)) (fun _ => []) ?_ ?_
   · intro y
-    exact failure_tail_of_absolute _ (safe y) fuel slots (rates y).skip (rates y).retry
-      (rates y).next hn hk [] (init y)
+    exact paid_core hn hk _ (safe y) (init y) (rates y)
   · intro g hg h y
     have read (q : (prepare model lost s).queries) : h q.val = g q := by
       simp [h, extend, q.property]
     have hseed : h (SaltWire.seed s) = y (seedIndex model lost s) :=
       read (seedIndex model lost s).val
     have hfirst : first model lost s y = SaltWire.start (h (SaltWire.seed s)) := by
-      rw [hseed]; rfl
-    have gave := (gaveUp_iff J m (SaltWire.start (h (SaltWire.seed s))) fuel slots h fuel 0 []
-      (Nat.zero_le _)).mp (giveUp g hg)
-    rw [Nat.sub_zero] at gave
-    show exhausted (visitY J (first model lost s y) fuel (env y)) fuel slots []
-      (fun i : Fin fuel => h (SaltWire.stream s (h (SaltWire.seed s)) (BitVec.ofNat 64 i.val)))
-      = true
-    refine (exhausted_congr (visitAt J m (SaltWire.start (h (SaltWire.seed s))) fuel h)
-      (visitY J (first model lost s y) fuel (env y)) fuel slots [] (fun _ => ()) _ ?_).symm.trans
-      gave
-    intro i k' fs'
-    have hn' : nonce (SaltWire.start (h (SaltWire.seed s))) fuel (fuel - 1 - (i : ℕ)) =
-        SaltWire.start (h (SaltWire.seed s)) + ((i : ℕ) : SaltWire.Salt) := by
-      unfold nonce
-      rw [show fuel - 1 - (fuel - 1 - (i : ℕ)) = i by omega]
-    have dig : h (msg (nonce (SaltWire.start (h (SaltWire.seed s))) fuel (fuel - 1 - (i : ℕ))) m) =
-        h (SaltWire.stream s (h (SaltWire.seed s)) (BitVec.ofNat 64 i.val)) := by
-      rw [SaltWire.stream_index len, hmsg, hn']
-    show step J m _ fuel h (fuel - 1 - (i : ℕ)) fs' = stepWith J _ fuel (env y) _ fs' _
-    rw [step_eq, dig, hfirst]
-    exact stepWith_congr J _ _ _ _ _ _ _ (local_ g hg)
+      unfold SaltWire.first
+      rw [hseed]
+    beta_reduce
+    rw [hfirst]
+    exact cover_core J m s len hmsg h (env y) (h (SaltWire.seed s)) (local_ g hg) (giveUp g hg)
 
 #print axioms exhausted_congr
 #print axioms earlyMass_le_loop
