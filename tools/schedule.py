@@ -107,12 +107,17 @@ def nonnegative(value):
 
 def read_table(path):
     with open(path, newline='', encoding='utf-8') as f:
-        rows = list(csv.DictReader(line for line in f if not line.startswith('#')))
-    need = {'module', 'wall_s', 'cpu_s', 'peak_mib'}
-    if rows and not need <= set(rows[0]): sys.exit(f'{path}: needs columns {sorted(need)}')
+        reader = csv.DictReader(line for line in f if not line.startswith('#'))
+        fields = reader.fieldnames or []
+        need = {'module', 'wall_s', 'cpu_s', 'peak_mib'}
+        if not need <= set(fields): sys.exit(f'{path}: needs columns {sorted(need)}')
+        if any(fields.count(key) > 1 for key in need | {'source'}):
+            sys.exit(f'{path}: duplicate timing columns')
+        rows = list(reader)
     out = {}
     for r in rows:
-        m = r['module'].strip()
+        m = (r['module'] or '').strip()
+        if not m: sys.exit(f'{path}: missing module name')
         if m in out: sys.exit(f'{path}: duplicate row for {m}')
         out[m] = {'source': (r.get('source') or '').strip()}
         for column in ('wall_s', 'cpu_s', 'peak_mib'):
@@ -238,6 +243,8 @@ def main(argv):
     sub = {m: [d for d in deps[m] if d in nodes] for m in order}
 
     table = read_table(a.table)
+    if a.schedule_out and Path(a.schedule_out).exists() and Path(a.schedule_out).samefile(a.table):
+        ap.error('--schedule-out must not overwrite the timing table')
     measured = [m for m in order if m in table]
     missing = [m for m in order if m not in table]
     if missing and not measured and a.missing != 'zero':

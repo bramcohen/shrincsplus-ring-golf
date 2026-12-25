@@ -33,6 +33,37 @@ class ScheduleTest(unittest.TestCase):
         self.assertEqual(result.stdout, '')
         self.assertFalse(schedule.exists())
 
+    def test_schedule_output_cannot_replace_measurements(self):
+        original = self.table.read_bytes()
+        alias = self.table.with_name('alias.csv')
+        alias.hardlink_to(self.table)
+        for output in (self.table, alias):
+            with self.subTest(output=output):
+                result = subprocess.run([*self.cmd, '--schedule-out', output, 'Root'],
+                                        text=True, capture_output=True, timeout=5)
+                self.assertEqual(self.table.read_bytes(), original)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('--schedule-out', result.stderr)
+
+    def test_empty_sample_with_header_allows_explicit_zero(self):
+        self.table.write_text('# empty sample\nmodule,wall_s,cpu_s,peak_mib\n')
+        report = json.loads(subprocess.check_output([*self.cmd, '--missing', 'zero', 'Root']))
+        self.assertEqual(report['measured'], 0)
+        self.assertEqual(report['missing'], 2)
+
+    def test_invalid_table_schema_even_without_data(self):
+        for contents in ('module,wall_s,peak_mib\n',
+                         'module,wall_s,cpu_s,peak_mib,wall_s\nRoot,400,3,10,4\n'):
+            with self.subTest(contents=contents):
+                self.table.write_text(contents)
+                self.assert_rejected('columns', '--missing', 'zero')
+
+    def test_missing_module_name(self):
+        for row in ('1,2,3,  ', '1,2,3'):
+            with self.subTest(row=row):
+                self.table.write_text(f'wall_s,cpu_s,peak_mib,module\n{row}\n4,3,10,Root\n')
+                self.assert_rejected('module')
+
     def test_invalid_measurements(self):
         for column, values in [('wall_s', 'nan,3,10'), ('cpu_s', '4,-1,10'),
                                ('peak_mib', '4,3,inf'), ('wall_s', ',3,10')]:
