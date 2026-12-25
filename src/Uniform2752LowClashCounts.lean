@@ -14,17 +14,17 @@ open Uniform2752.Trees Uniform2752.Trees.Shape Uniform2752.JoinTails
 set_option autoImplicit false
 
 /-- `(modulus, number of selected addresses = 2 * child width)` of every join. -/
-def Shape.joinList : Shape → List (ℕ × ℕ)
+def _root_.Uniform2752.Trees.Shape.joinList : Shape → List (ℕ × ℕ)
   | .leaf _ => []
   | .join m n _ a b => (m, 2 * n) :: (Shape.joinList a ++ Shape.joinList b)
 
 /-- The joins strictly below the root. -/
-def Shape.belowRoot : Shape → List (ℕ × ℕ)
+def _root_.Uniform2752.Trees.Shape.belowRoot : Shape → List (ℕ × ℕ)
   | .leaf _ => []
   | .join _ _ _ a b => Shape.joinList a ++ Shape.joinList b
 
 /-- Addresses of the root join. -/
-def Shape.rootAddr : Shape → ℕ
+def _root_.Uniform2752.Trees.Shape.rootAddr : Shape → ℕ
   | .leaf _ => 0
   | .join _ n _ _ _ => 2 * n
 
