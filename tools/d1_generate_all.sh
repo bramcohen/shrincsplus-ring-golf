@@ -6,7 +6,7 @@ if [ "$#" -ne 1 ] || [ -z "$1" ]; then
     exit 2
 fi
 tools=$(CDPATH= cd "$(dirname "$0")" && pwd)
-exec python3 -I -B - "$tools" "$1" <<'PY'
+exec "${D1_PYTHON:-python3}" -I -B - "$tools" "$1" <<'PY'
 from contextlib import redirect_stdout
 from hashlib import sha256
 from pathlib import Path

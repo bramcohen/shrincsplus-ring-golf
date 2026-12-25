@@ -27,7 +27,10 @@ jobs:
         run: |
           export LC_ALL=C
           out=$(mktemp -d)
-          python3 -I -B tools/d1_bundle.py "$out" > "$out/modules"
+          # Child generators must reuse the chosen interpreter, not look up another python3.
+          python=$(command -v python3)
+          ln -s /bin/false "$out/python3"
+          PATH="$out:$PATH" "$python" -I -B tools/d1_bundle.py "$out" > "$out/modules"
           (cd "$out/src" && sha256sum *.lean) | diff -u docs/d1_bundle.sha256 -
 
       - name: Check lakefile.toml globs

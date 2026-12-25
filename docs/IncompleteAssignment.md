@@ -1103,8 +1103,11 @@ proves `seventhPrices` and `SliceSeventhBounds` supplies `seventhPlan` and
 
 [The bundle generator](../tools/d1_bundle.py) combines the 498 D1 modules in
 the Lake list with 119 regenerated modules. It checks the three input manifests
-and emits 49 flat Lean files in dependency order. Use a fresh directory outside
-`src/`. From the repository root run
+and emits 49 flat Lean files in dependency order. All three generators use the
+interpreter that runs the bundle command (Python 3.11 in CI), even if `python3`
+on `PATH` is older. When running `tools/d1_generate_all.sh` separately, set
+`D1_PYTHON` to the interpreter path to override its default of `python3`.
+Use a fresh directory outside `src/`. From the repository root run
 
 ```sh
 out=$(mktemp -d)
