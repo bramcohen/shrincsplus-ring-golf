@@ -3045,6 +3045,7 @@ globs = [
   "Uniform2752LightFoldedStep",
   "Uniform2752LightFoldedStored",
   "Uniform2752LightInteriorFeeBridge",
+  "Uniform2752LightInteriorFixedBridge",
   "Uniform2752LightLaterSupplied",
   "Uniform2752LightLiveEndsBridge",
   "Uniform2752LightLiveFullBridge",
