@@ -2247,6 +2247,7 @@ globs = [
   "RetryState",
   "Return",
   "Revised",
+  "RingAttemptFrame",
   "Roll",
   "RootActiveCertContribution",
   "RootActiveCertDiscount",
