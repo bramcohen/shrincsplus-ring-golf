@@ -2971,6 +2971,7 @@ globs = [
   "Uniform2752DrawDiv",
   "Uniform2752GiveUpJob",
   "Uniform2752GiveUpRates",
+  "Uniform2752GiveUpReady",
   "Uniform2752GiveUpRun",
   "Uniform2752GiveUpRunReach",
   "Uniform2752GiveUpSigning",
