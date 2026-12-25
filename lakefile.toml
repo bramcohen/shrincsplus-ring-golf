@@ -2029,6 +2029,8 @@ globs = [
   "HonestRetryQueries",
   "HonestRetryTape",
   "HonestRetryTransfer",
+  "HonestSaltHistory",
+  "HonestSaltProbability",
   "HonestSaltQueries",
   "HonestSaltWire",
   "HonestSignCharge",
