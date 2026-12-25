@@ -2940,6 +2940,7 @@ globs = [
   "Uniform2752Draw",
   "Uniform2752DrawCount",
   "Uniform2752DrawDiv",
+  "Uniform2752GiveUpRates",
   "Uniform2752JoinPrice",
   "Uniform2752JoinTails",
   "Uniform2752Loop",
