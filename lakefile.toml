@@ -2766,6 +2766,7 @@ globs = [
   "Uniform2752SearchRows",
   "Uniform2752SearchScan",
   "Uniform2752SearchStage",
+  "Uniform2752ShortCost",
   "Uniform2752TopCaps",
   "Uniform2752TopKey",
   "Uniform2752TopNode",
