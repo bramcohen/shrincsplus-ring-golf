@@ -29,7 +29,7 @@ All paths below are in the source directory `src/` unless noted.
 | Route E (`eval%`) | Write `def t := eval% f args` (Mathlib `Mathlib.Tactic.Eval`). The Lean interpreter runs `f` at build time and puts the resulting literal into the compiled `.olean` file, not into the source. The kernel then checks exactly what it checks today. |
 | Route W (kernel whnf at elaboration) | The same as E, but the kernel's own evaluator produces the literal. B1's `late28_ints%` elaborator (`Uniform2754BuildLate28PackedWhnf.lean`, not in the public tree) does this. It is slower than E but needs no computable mirror of the function. |
 | I2 final | The import closure of the current conditional final theorem (FinalBands21 and FinalPacketEvidence21, neither in this repository; the top theorem on `main` is `fundedMessages21`, [TOP_OF_CHAIN.md](TOP_OF_CHAIN.md)): 5,435 files, 131.95 MiB, 24.0 CPU h. |
-| Union | All 12 audit target groups together: 12,511 files, 543 MiB (files in the union of the audit targets; the 528 MiB of checklist 4.1 and the 12,195 modules of `tables/README.md`, the closure of the 55 roots, were measured at a different date/scope; not reconciled). |
+| Union | All 12 audit target groups together: 12,511 files, 543 MiB in this plan. The [archived inventory](archive/Uniform2754GateInventory.md) used a different composite tree (65 roots including D1 pilots): 12,505 files, 541.57 MiB. Neither count describes the [initial public import](../tables/README.md) of 55 roots. |
 
 ## Summary
 
@@ -39,7 +39,7 @@ All paths below are in the source directory `src/` unless noted.
   - about 28 MiB of tables come from float-based or external data and cannot be ported;
   - about 52 MiB is ordinary proof text.
 
-**Files.** Porting barely changes the 12,603 entries. File count is the binding gate after the size fix, and merging modules is the lever (task 9).
+**Files.** Porting barely changes the 12,609 entries (12,511 files plus 98 directories, T9). The archived inventory counted 12,603 (12,505 plus 98). File count is the binding gate after the size fix, and merging modules is the lever (task 9).
 
 **Time.** I2 final is already 24.0 CPU h measured, against the 20 CPU h that 10 h on 2 CPUs allows. The heavy items are proof families, not tables.
 
@@ -305,7 +305,7 @@ These families total about 28 MiB in the union. Every reason below is an input t
 
 ### T9. Merge modules for the 1,000-entry gate
 
-The rules count every file and directory. Today there are 12,511 files and 98 directories in the union, and 5,435 files in I2 final.
+The rules count every file and directory. In this plan there are 12,511 files and 98 directories in the union, and 5,435 files in I2 final.
 
 **Merge rule.** Merge within a family, respecting the import graph: merge siblings or chains, not a module with its importer's importer.
 - B1 measured that kernel memory is not released between declarations inside one module. So a merged module's peak can approach the sum of its parts' kernel growth.
