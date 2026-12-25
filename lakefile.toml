@@ -3003,6 +3003,7 @@ globs = [
   "Uniform2752OwnerClash",
   "Uniform2752OwnerLow",
   "Uniform2752PaidBridge",
+  "Uniform2752PaidFacts2Ends",
   "Uniform2752Protected",
   "Uniform2752RankCount",
   "Uniform2752RawPrice",
