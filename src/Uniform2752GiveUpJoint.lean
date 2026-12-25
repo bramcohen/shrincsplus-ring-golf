@@ -38,7 +38,7 @@ theorem gives_up_joint_weighted
     Pr[fun z => z.1 = false ∧ z.2.output = none |
       withRandomOracle (withKeyEvent lost (sub.run .sign (sk,m)))] ≤
       Pr[fun b => b = false | withRandomOracle lost] *
-        ENNReal.ofReal (RetryH.H (1 - 1/120000) (1/10^10) (2^25) 26 : ℝ) :=
+        ENNReal.ofReal (Uniform2752.RetryH.H (1 - 1/120000) (1/10^10) (2^25) 26 : ℝ) :=
   (signing R G loaded inBase sep).joint loaded (by decide) cover
 
 /-- The constant: `Pr[good ∧ gives up] ≤ 1/2^395`. Same arithmetic as the private `frame_tail`. -/
@@ -59,12 +59,12 @@ theorem gives_up_joint
     Pr[fun z => z.1 = false ∧ z.2.output = none |
       withRandomOracle (withKeyEvent lost (sub.run .sign (sk,m)))] ≤ (1 : ENNReal) / 2^395 := by
   refine (gives_up_joint_weighted R G loaded inBase sep cover).trans ?_
-  have h : (RetryH.H (1 - 1/120000) (1/10^10) (2^25) 26 : ℝ) ≤ ((1/2^395 : ℚ) : ℝ) :=
-    Rat.cast_le.mpr (Uniform2752.RetryPrefix.RetryH.tail _ _ (by norm_num) le_rfl (by norm_num) le_rfl)
+  have h : (Uniform2752.RetryH.H (1 - 1/120000) (1/10^10) (2^25) 26 : ℝ) ≤ ((1/2^395 : ℚ) : ℝ) :=
+    Rat.cast_le.mpr (Uniform2752.RetryH.tail _ _ (by norm_num) le_rfl (by norm_num) le_rfl)
   refine (mul_le_of_le_one_left' probEvent_le_one).trans ((ENNReal.ofReal_le_ofReal h).trans_eq ?_)
   norm_num [ENNReal.ofReal_div_of_pos, ENNReal.ofReal_pow]
 
-/-- Ungated case recovers the old statement: `lost := pure false` makes `good` always true. -/
+-- Ungated case recovers the old statement: `lost := pure false` makes `good` always true.
 #print axioms gives_up_joint_weighted
 #print axioms gives_up_joint
 end
