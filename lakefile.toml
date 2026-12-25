@@ -3036,6 +3036,7 @@ globs = [
   "Uniform2752DrawJudge",
   "Uniform2752FinalPAverage",
   "Uniform2752FinalPClean",
+  "Uniform2752FinalPEarly",
   "Uniform2752FinalPFunded",
   "Uniform2752FinalPInsert",
   "Uniform2752FinalPInterval",
