@@ -2990,6 +2990,7 @@ globs = [
   "Uniform2752FreshVisitAvg2",
   "Uniform2752FullBuild",
   "Uniform2752FullJoinFacts",
+  "Uniform2752GateAvg",
   "Uniform2752GateSepInBase",
   "Uniform2752GiveUpJob",
   "Uniform2752GiveUpJoint",
