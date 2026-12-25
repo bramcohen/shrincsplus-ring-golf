@@ -3015,6 +3015,7 @@ globs = [
   "Uniform2752Node",
   "Uniform2752OwnerClash",
   "Uniform2752OwnerLow",
+  "Uniform2752PackedFull",
   "Uniform2752PaidBridge",
   "Uniform2752PaidFacts2Ends",
   "Uniform2752PaidFacts2Tape",
