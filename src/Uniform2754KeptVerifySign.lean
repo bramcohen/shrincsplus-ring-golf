@@ -1,7 +1,8 @@
 import Uniform2754ImagesKeptEvaluate
 
 /-! The `verify_sign` premise of `Submission.completeness_of_sign_tail` for the ideal programs
-`Kept.programs z`, reduced to one property of the code, `Honest`.
+`Kept.programs z`, reduced to one property of the code, `Honest` (loop level, with an abstract acceptance
+predicate `acc`; `HonestCheck` is the Kept instance through `check`).
 
 IMPORTANT. The premise of `completeness_of_sign_tail` is about `s.run`, the machine image.
 The ideal-level theorem `verify_accepts_sign` alone does not discharge it:
@@ -29,9 +30,9 @@ attribute [local irreducible] pack unpack
 variable {S : Type} (z : Code S)
 
 /-- `V h sk m s`: the loop state `s` is one the signer can be in for hash `h`, key `sk`,
-message `m`.  `Honest z V`: preparing gives a valid state, a retry keeps it valid, and every
+message `m`.  `HonestCheck z V`: preparing gives a valid state, a retry keeps it valid, and every
 signature the loop issues from a valid state passes `check` with the same raw digest. -/
-structure Honest (V : Hash → SecretKey → Message → S → Prop) : Prop where
+structure HonestCheck (V : Hash → SecretKey → Message → S → Prop) : Prop where
   start : ∀ (h : Hash) (sk : SecretKey) (m : Message) (s : S),
     evalWithAnswerFn h (z.prepare sk) = some s → V h sk m s
   step : ∀ (h : Hash) (sk : SecretKey) (m : Message) (s u : S) (k : ℕ) (t : Salt),
@@ -105,11 +106,34 @@ theorem verify_stamp (h : Hash) (m : Message) (pk : PublicKey) (t : Salt) (b : S
   simp only [stamped, evalWithAnswerFn_bind, evalHash]
   simp [ok]
 
-theorem run_accepts (hz : Honest z V) (h : Hash) (sk : SecretKey) (m : Message)
+/-- The loop-level honesty with an abstract acceptance predicate `acc h m pk buf` on buffers:
+a prepared state is valid, a retry keeps validity, and an issued signature, packed with
+`w.pack (stamp t b)`, is accepted.  `HonestCheck.toHonest` gives it for the Kept `check`
+with `acc` = `averify` accepts; a code whose verify is another program (the 2,753
+`Flight.verify`) supplies its own `acc`. -/
+structure Honest (w : Wire Bf) (acc : Hash → Message → PublicKey → Bf → Prop)
+    (V : Hash → SecretKey → Message → S → Prop) : Prop where
+  start : ∀ (h : Hash) (sk : SecretKey) (m : Message) (s : S),
+    evalWithAnswerFn h (z.prepare sk) = some s → V h sk m s
+  step : ∀ (h : Hash) (sk : SecretKey) (m : Message) (s u : S) (k : ℕ) (t : Salt),
+    V h sk m s → evalWithAnswerFn h (z.visit sk m s k t (h (msg t m))) = .retry u →
+      V h sk m u
+  issue : ∀ (h : Hash) (sk : SecretKey) (m : Message) (s : S) (k : ℕ) (t : Salt)
+    (pk : PublicKey) (b : Sig), V h sk m s → evalWithAnswerFn h (z.key sk) = some pk →
+      evalWithAnswerFn h (z.visit sk m s k t (h (msg t m))) = .issue b →
+      acc h m pk (w.pack (stamp t b))
+
+theorem HonestCheck.toHonest (hz : HonestCheck z V) :
+    Honest z w (fun h m pk buf => evalWithAnswerFn h (averify z w m pk buf) = some ()) V where
+  start := hz.start
+  step := hz.step
+  issue h sk m s k t pk b hv hk hd :=
+    verify_stamp z w h m pk t b (hz.issue h sk m s k t pk b hv hk hd)
+
+theorem run_accepts {acc : Hash → Message → PublicKey → Bf → Prop} (hz : Honest z w acc V) (h : Hash) (sk : SecretKey) (m : Message)
     (pk : PublicKey) (hk : evalWithAnswerFn h (z.key sk) = some pk) :
     ∀ (n k : ℕ) (s : S) (t : Salt), V h sk m s → ∀ buf : Bf,
-      evalWithAnswerFn h (arun z w sk m n k s t) = some buf →
-      evalWithAnswerFn h (averify z w m pk buf) = some () := by
+      evalWithAnswerFn h (arun z w sk m n k s t) = some buf → acc h m pk buf := by
   intro n
   induction n with
   | zero => intro k s t _ buf hb; simp [arun] at hb
@@ -130,13 +154,12 @@ theorem run_accepts (hz : Honest z V) (h : Hash) (sk : SecretKey) (m : Message)
         simp only [hd] at hb
         have e : some (w.pack (stamp t b)) = some buf := by simpa using hb
         obtain rfl := Option.some.inj e
-        exact verify_stamp z w h m pk t b (hz.issue h sk m s k t pk b hv hk hd)
+        exact hz.issue h sk m s k t pk b hv hk hd
 
-theorem asign_accepts (hz : Honest z V) (h : Hash) (sk : SecretKey) (m : Message)
+theorem asign_accepts {acc : Hash → Message → PublicKey → Bf → Prop} (hz : Honest z w acc V) (h : Hash) (sk : SecretKey) (m : Message)
     (pk : PublicKey) (buf : Bf)
     (hk : evalWithAnswerFn h (z.key sk) = some pk)
-    (hs : evalWithAnswerFn h (asign z w sk m) = some buf) :
-    evalWithAnswerFn h (averify z w m pk buf) = some () := by
+    (hs : evalWithAnswerFn h (asign z w sk m) = some buf) : acc h m pk buf := by
   cases hp : evalWithAnswerFn h (z.prepare sk) with
   | none =>
     have : evalWithAnswerFn h (asign z w sk m) = none := by
@@ -152,7 +175,7 @@ theorem asign_accepts (hz : Honest z V) (h : Hash) (sk : SecretKey) (m : Message
 
 /-- At the level of the ideal programs: if keygen gives `pk` and sign gives `buf`, verify
 accepts. -/
-theorem verify_accepts_sign (hz : Honest z V) (h : Hash) (sk : SecretKey) (m : Message)
+theorem verify_accepts_sign (hz : HonestCheck z V) (h : Hash) (sk : SecretKey) (m : Message)
     (pk : PublicKey) (buf : Buffer)
     (hk : evalWithAnswerFn h (programs z .keygen sk) = some pk)
     (hs : evalWithAnswerFn h (programs z .sign (sk, m)) = some buf) :
@@ -162,7 +185,7 @@ theorem verify_accepts_sign (hz : Honest z V) (h : Hash) (sk : SecretKey) (m : M
   rw [asign_eq] at hs
   change evalWithAnswerFn h (verify z m pk buf) = some ()
   rw [averify_eq]
-  exact asign_accepts z kw hz h sk m pk buf hk hs
+  exact asign_accepts z kw hz.toHonest h sk m pk buf hk hs
 
 end
 end Alias29.U2754.Images.Kept
