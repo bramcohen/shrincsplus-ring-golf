@@ -2988,6 +2988,7 @@ globs = [
   "Uniform2752GiveUpSigning",
   "Uniform2752GiveUpTable",
   "Uniform2752GiveUpToy",
+  "Uniform2752ImageAbstract",
   "Uniform2752JoinPrice",
   "Uniform2752JoinTails",
   "Uniform2752Joins",
