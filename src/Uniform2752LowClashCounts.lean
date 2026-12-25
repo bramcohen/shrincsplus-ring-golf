@@ -16,7 +16,7 @@ set_option autoImplicit false
 /-- `(modulus, number of selected addresses = 2 * child width)` of every join. -/
 def _root_.Uniform2752.Trees.Shape.joinList : Shape → List (ℕ × ℕ)
   | .leaf _ => []
-  | .join m n _ a b => (m, 2 * n) :: (Shape.joinList a ++ Shape.joinList b)
+  | .join m n _ a b => (m, 2 * n) :: (Uniform2752.Trees.Shape.joinList a ++ Uniform2752.Trees.Shape.joinList b)
 
 /-- The joins strictly below the root. -/
 def _root_.Uniform2752.Trees.Shape.belowRoot : Shape → List (ℕ × ℕ)
