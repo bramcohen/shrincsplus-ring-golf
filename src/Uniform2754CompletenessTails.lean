@@ -59,9 +59,15 @@ theorem budget_numbers {eK : ENNReal} (hK : eK ≤ 28 / 2 ^ 133) :
   have h3 : (1 : ENNReal) / 2 ^ 128 = ENNReal.ofReal (1 / 2 ^ 128) := by
     rw [ENNReal.ofReal_div_of_pos (by positivity)]
     simp [ENNReal.ofReal_pow]
-  unfold FAILURE
-  rw [h1, h2, h3, ← ENNReal.ofReal_add (by positivity) (by positivity)]
-  apply ENNReal.ofReal_le_ofReal
-  norm_num
+  have real : ENNReal.ofReal (28 / 2 ^ 133) + ENNReal.ofReal (2 ^ 256 * (1 / 2 ^ 389 + 1 / 2 ^ 388))
+      ≤ ENNReal.ofReal (1 / 2 ^ 128) := by
+    rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+    exact ENNReal.ofReal_le_ofReal (by norm_num)
+  have hF : FAILURE = ENNReal.ofReal (1 / 2 ^ 128) := by unfold FAILURE; exact h3
+  rw [hF]
+  calc (28 : ENNReal) / 2 ^ 133 + (2 : ENNReal) ^ 256 * (1 / 2 ^ 389 + 1 / 2 ^ 388)
+      = ENNReal.ofReal (28 / 2 ^ 133) +
+        ENNReal.ofReal (2 ^ 256 * (1 / 2 ^ 389 + 1 / 2 ^ 388)) := by rw [← h1, ← h2]
+    _ ≤ ENNReal.ofReal (1 / 2 ^ 128) := real
 
 end ShrincsGolf.Submission
