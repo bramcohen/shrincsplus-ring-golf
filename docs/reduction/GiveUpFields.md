@@ -2,7 +2,7 @@
 
 `src/Uniform2752GiveUpRates.lean`, structure `CandidateJob`. The analogues are modules of the
 2,753 proof (private tree, names as in `Uniform2754ChainService…`); none of them is on main yet
-except `Uniform2752LoopTape` (`Reads`, `local_step`). Types were read, not checked against the 2,752
+except the loop's read condition, now `VisitReads` and `local_loop` in `Uniform2752LoopTail` (formerly `Reads`, `local_step` in `Uniform2752LoopTape`). Types were read, not checked against the 2,752
 job.
 
 | field | what it says about the candidate | 2,753 analogue |
