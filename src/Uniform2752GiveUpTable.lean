@@ -45,7 +45,7 @@ structure TableReach where
 variable {s m mark visit}
 
 /-- The strong form gives the weak form. -/
-def RunReach.toTable (R : RunReach (D := D) s mark visit) : TableReach (D := D) s mark visit where
+def RunReach.toTable (R : RunReach (D := D) s visit) : TableReach (D := D) s visit where
   base := R.base
   foot := R.foot
   full := R.full
@@ -54,7 +54,7 @@ def RunReach.toTable (R : RunReach (D := D) s mark visit) : TableReach (D := D) 
   outside_full := fun n _ z p q hq hnm hq' => R.outside_full _ _ _ p q hq hnm hq'
 
 variable {lost : OracleComp HashSpec Bool}
-variable (R : TableReach (D := D) s mark visit) (G : Gate s mark visit lost R.base R.foot)
+variable (R : TableReach (D := D) s visit) (G : Gate s mark visit lost R.base R.foot)
   (loaded : Loaded s m)
 
 /-- The candidate with the weakened outside fields. -/
@@ -125,7 +125,7 @@ end
 
 theorem gives_up_job_table {Out : Type} {s : MachineState} {m : Message} {mark : Digest.Mark}
     {visit : Salt → BitVec 256 → Digest.Place → OracleComp HashSpec (Stage ⊕ Out)}
-    (R : TableReach (D := tableOf s m mark visit) s mark visit)
+    (R : TableReach (D := tableOf s m mark visit) s visit)
     (G : Gate s mark visit (pure false : OracleComp HashSpec Bool) R.base R.foot)
     (loaded : Loaded s m) :
     Pr[fun o : Option Out => o.isNone = true |
