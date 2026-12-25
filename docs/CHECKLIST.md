@@ -722,6 +722,7 @@ Reuse layers for new images (unchanged from the 24 Dec read): (a) generic machin
   - [~] Verify follows from `Alias29.U2752.of_run_bounds` in [Verification2752.lean](../src/Verification2752.lean) once the run bounds in 3.0.6 and 3.0.7 are proved.
 - [ ] 3.8 Assemble `Certificate candidate C` from 3.1 to 3.7 and the `security` field (section 2)
   - [`certificate_of_paths`](../src/Assembly2752.lean) assembles the seven execution and cost fields for the same three supplied images. Give their byte limits, the keygen paths and tree moment, the signing loop and issued-signature paths, all-input verification paths, and the averaged signing model. Cover failures outside the shared key event either directly per message or by splitting at the cost threshold. The verifier gets `C = ordinary + 293410` with `ordinary ≤ 256990`. The concrete images, their local proofs and the separate `security` proof are still required.
+  - [`MachineEvidence.ofTraversal`](../src/VerifierEvidence.lean) obtains both verifier fields from [one costed traversal per input](../src/VerifierTraversal.lean). Mark the message HASH and prove a successful halt on covered bodies, with issued implying covered. The [interpreter example](../src/VerifierExample.lean) uses a test image. Candidate paths remain open.
 
 ## 4. Submission gates (absolute; held behind the proof)
 
