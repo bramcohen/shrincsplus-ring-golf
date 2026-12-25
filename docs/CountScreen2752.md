@@ -9,8 +9,10 @@ widths of intermediate search lists do not enter the digit count or the unranker
 
 [Uniform2752ScreenCensus.lean](../src/Uniform2752ScreenCensus.lean) defines `newV`,
 `newNX`, `newNS` and `newCT`. Every valid word has a rank in `[0, newNX)`.
-Covering words visit each required pair. The signer and key generator further
-restrict selection to covering words with at most two zero starts.
+Covering words visit each required pair. The 2,753 signer and verifier use
+this wider set. The strict count used in the candidate cost models also
+requires at most two zero starts. The candidate signer still needs to be
+linked to the rule it implements.
 
 | Layer | Sum | All words, newNX | Covering, newNS | Screened |
 |---|---:|---:|---:|---:|
@@ -55,13 +57,36 @@ set and the probability that 14 independent carry-matched draws all miss it.
 | HT2 | 1090041 | 55713 | 11976707271 | 0.8614 × 2⁻²⁸ |
 | HT3 | 1328199 | 55304 | 11963683173 | 0.6735 × 2⁻³⁴ |
 
+[Uniform2752SearchRows.lean](../src/Uniform2752SearchRows.lean) identifies the
+two [stage rows](../src/Uniform2752Bridge.lean) with the census. `strict_eq`
+uses the screened count and `wide_eq` uses the covering count. Each identity
+includes all six fields, with `Q` and `SR` rounded up for that row. Every
+layer has strictly more covering words (`selected_ssubset`).
+
+For every allowed carry, `search_eq_stage` proves that the sum in
+`search_bound` is exactly the strict stage cost before casting to the reals.
+The bounds differ. On each layer, `wide_lt_strict`, `strict_bound` and
+`budgets` give
+
+```text
+wide cost < strict cost ≤ table bound < 2⁻ᴮ < wide rate < strict rate < pL
+```
+
+Thus `stage_of_search` recovers the strict stage inequality from the decoder
+proof alone. The two calculations round only to certify an upper bound.
+`search_bound` starts from the exact miss fraction. The bridge first rounds
+it up to a multiple of 2⁻⁶⁴. Both now use `powUpper`, rounding each recursive
+step up to a multiple of 2⁻⁸⁰.
+
 The offers follow [the public stage inputs](../src/Uniform2753Bridge.lean#L14).
 The last three also equal the output sizes of [HT0](../src/Uniform2752CapsHT0.lean#L15),
 [HT1](../src/Uniform2752CapsHT1.lean#L15) and [HT2](../src/Uniform2752CapsHT2.lean#L15)
 at depth zero. The revised list widths enter the proof of the shortage
 allowance. The table uses [the prior numeric allowances](../src/Uniform2753ScreenRates.lean).
-The implication from the new join certificates, correspondence to actual
-draws and the full signing budget remain open.
+The [lower-tree join proof](JoinTails2752.md) now supplies the match-count
+part for fixed disjoint child sets on fresh draws of at least 119 bits.
+The actual layout and draw correspondence, the separate 2⁻⁸⁶ allowance
+and the full signing budget remain open.
 
 ## Checking a parameter change
 
@@ -74,7 +99,7 @@ squaring.
 ```sh
 python3 tools/check_hypertree_2752.py --sums 435 396 434 397 --offers 722181 898520 1090041 1328199
 python3 tools/check_hypertree_2752.py --check
-lake build +Uniform2752Search
+lake build +Uniform2752SearchRows
 ```
 
 The first command accepts trial parameters. The second compares the default

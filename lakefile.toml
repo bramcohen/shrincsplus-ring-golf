@@ -2726,6 +2726,7 @@ globs = [
   "Uniform2752RetryAdapter",
   "Uniform2752ScreenCensus",
   "Uniform2752Search",
+  "Uniform2752SearchRows",
   "Uniform2752Unrank",
   "Uniform2753Bridge",
   "Uniform2753Budget",
