@@ -19,18 +19,6 @@ the source and of its imports, so reruns only check what changed. The vendored
 ShrincsGolf modules get `-DautoImplicit=false`, the option upstream builds them with
 (and the one lakefile.toml sets for them); every other module uses Lean's defaults.
 
-Options:
-    --plan            print the number of modules and stop
-    --source-size     measure the local source closure without Lean (exit 0 within limits,
-                      1 over a size or entry limit, 2 incomplete or conflicting options)
-    --check-imports   only verify that every import resolves (src/ or an .olean on LEAN_PATH)
-    --lake-globs      print the TOML `globs` list of the Uniform2754 library in lakefile.toml
-                      (all modules in src/ except the vendored ShrincsGolf ones)
-    --external-targets  print the non-Mathlib external imports as `+Module` Lake targets
-    --missing-tables  list the imports of generated table modules that this repository leaves
-                      out (tables/EXCLUDED.csv), with their importers, and the number of
-                      modules that reach one of them; these are reported, not treated as errors
-
 Generated tables. The large generated table modules are not in src/; tables/EXCLUDED.csv
 lists them. An import of one of them is an "excluded table" reference: --check-imports
 counts these separately from UNRESOLVED imports, and checking a module whose closure
@@ -40,7 +28,7 @@ Environment: UNIFORM_LEAN_THREADS (default min(4, cpus)) sets `lean -j`.
 """
 from pathlib import Path
 from graphlib import TopologicalSorter
-import hashlib, json, os, re, subprocess, sys, time
+import argparse, hashlib, json, os, re, subprocess, sys, time
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
@@ -145,7 +133,22 @@ def source_size(order, absent, external):
 
 
 def main(argv):
-    flags = {a for a in argv if a.startswith('--')}
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0], allow_abbrev=False)
+    parser.add_argument('targets', nargs='*', metavar='MODULE',
+                        help='roots to check (default: Uniform2754Roots; all modules for '
+                             '--check-imports and --missing-tables)')
+    for flag, help_text in (
+        ('--plan', 'print the number of modules and stop'),
+        ('--source-size', 'measure local sources without Lean (exit 0 within limits, '
+                          '1 over a size or entry limit, 2 incomplete or conflicting options)'),
+        ('--check-imports', 'only verify imports against src/ and .olean files on LEAN_PATH'),
+        ('--lake-globs', 'print the Uniform2754 library globs, excluding vendored modules'),
+        ('--external-targets', 'print non-Mathlib external imports as +Module Lake targets'),
+        ('--missing-tables', 'report excluded tables, their importers and transitive counts'),
+    ):
+        parser.add_argument(flag, dest='flags', action='append_const', const=flag, help=help_text)
+    args = parser.parse_intermixed_args(argv)
+    flags = set(args.flags or [])
     if '--source-size' in flags and len(flags) > 1:
         print('--source-size cannot be combined with other modes')
         sys.exit(2)
@@ -157,9 +160,9 @@ def main(argv):
         if threads < 1: raise ValueError
     except ValueError:
         sys.exit('UNIFORM_LEAN_THREADS must be a positive integer')
-    targets = [a for a in argv if not a.startswith('--')] or ['Uniform2754Roots']
-    if flags & {'--check-imports', '--missing-tables'} and not [a for a in argv if not a.startswith('--')]:
-        targets = all_modules()
+    targets = args.targets
+    if not targets:
+        targets = all_modules() if flags & {'--check-imports', '--missing-tables'} else ['Uniform2754Roots']
     dirs = [] if '--source-size' in flags else lean_path_dirs()
     tables = excluded_tables()
     deps, external, missing, absent, pending = {}, {}, {}, {}, list(targets)
