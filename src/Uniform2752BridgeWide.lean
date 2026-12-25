@@ -1,8 +1,9 @@
 import Uniform2752Bridge
 
-/-! The wide row at the 2,752 candidate: the screen that the signer and the verifier run
-(`Covers`, `goodWords.card = newNS`; the strict row `Uniform2752BridgeStrict` is the conservative
-one used by the price sheet).
+/-! The wide row at the 2,752 candidate: the wider screen (`Covers`, `goodWords.card = newNS`
+of the 2,753 counts) as one row of numerals.  WHICH screen the 2,752 signer runs is an OPEN
+choice (the doc of `Uniform2752Search`, PR 62, says strict); this module does not assert it.
+It is arithmetic on bare numerals: nothing here links `Data` to a `Row`, a census or a signer.
 
 * layers 1 to 3 are the 2,753 `newNX`, `newNS`, `newCT`, `newQ`, `newSR`, unchanged
   (`Q = 259, 243, 253`);
