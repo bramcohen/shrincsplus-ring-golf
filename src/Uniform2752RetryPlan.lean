@@ -17,6 +17,7 @@ open Alt131 (Z1 Z3)
 open Finset BigOperators ShrincsGolfCandidate.Match
 open scoped Classical
 noncomputable section
+set_option autoImplicit false
 set_option maxHeartbeats 1100000
 set_option Elab.async false
 
