@@ -64,6 +64,8 @@ imports. Checking a module whose closure reaches a table stops with the list of 
 
 ## Building
 
+The checkout, Python setup and cache actions in CI run on Node.js 24. Local builds do not need Node.js.
+
 You need [elan](https://github.com/leanprover/elan); `lean-toolchain` selects
 `leanprover/lean4:v4.33.1`. `lakefile.toml` requires the same packages, at the same commits, as
 Layr-Labs/shrincs.golf `1803805f94703c83f68110b5fda3eb326ce41557`: VCVio
