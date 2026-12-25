@@ -37,11 +37,16 @@ theorem guard_at_return {b : Blocks} {sk : SecretKey} {msg : Message}
     {top : MachineState → Prop} {s u t : MachineState}
     (inp : StartupInputs b sk msg top s u t) (x2 : StartupInputs.X2 u) :
     ∀ a : BitVec 256, Guard sk msg top (b.done t a) :=
-  by
-  have ptr : (b.done t a).getReg .x2 = u.getReg .x2 := by
-    rw [b.done_sp, inp.sp, Result.toState_getReg, RegFile.get, b.branchSP]
-    rfl
-  exact ptr.symm.trans h.sp
+  (guard_iff (sk := sk) (msg := msg) (s := s) (u := u) (t := t) (top := top) b inp.initial
+    inp.pass inp.tree inp.sp inp.frame inp.outside).2 x2
+
+/-- One guarded answer already forces x2 at the top-tree return. -/
+theorem x2_of_guard {b : Blocks} {sk : SecretKey} {msg : Message}
+    {top : MachineState → Prop} {s u t : MachineState}
+    (inp : StartupInputs b sk msg top s u t)
+    (h : ∀ a : BitVec 256, Guard sk msg top (b.done t a)) : StartupInputs.X2 u :=
+  (guard_iff (sk := sk) (msg := msg) (s := s) (u := u) (t := t) (top := top) b inp.initial
+    inp.pass inp.tree inp.sp inp.frame inp.outside).1 h
 
 /-- Link from the guarded state `g` (the loop head after the salt answer)
 to the entry `t'` of the paid attempt, via the intermediate state `z`
@@ -77,8 +82,8 @@ theorem guard_recover {sk : SecretKey} {msg : Message}
       Guard sk msg top z :=
   (recover_iff (s := g) (sk := sk) (msg := msg) (top := top)).mpr h
 
-#print axioms guard_at_return
-#print axioms x2_of_guard
+#print axioms Alias29.Images.StartupGuard.guard_at_return
+#print axioms Alias29.Images.StartupGuard.x2_of_guard
 #print axioms guard_at_paid_attempt
 #print axioms guard_each_miss
 #print axioms guard_recover
