@@ -2979,6 +2979,7 @@ globs = [
   "Uniform2752DrawDiv",
   "Uniform2752Fold",
   "Uniform2752Fresh",
+  "Uniform2752FreshVisitAvg",
   "Uniform2752GiveUpJob",
   "Uniform2752GiveUpJoint",
   "Uniform2752GiveUpRates",
