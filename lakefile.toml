@@ -3146,6 +3146,7 @@ globs = [
   "Uniform2752LightPrefixChecks",
   "Uniform2752LightPrefixRoute",
   "Uniform2752LightReceiptCeilings",
+  "Uniform2752LightReceiptJoin",
   "Uniform2752LightReceiptPlan",
   "Uniform2752LightRetainedBudget",
   "Uniform2752LightRowLimitsTerminal",
