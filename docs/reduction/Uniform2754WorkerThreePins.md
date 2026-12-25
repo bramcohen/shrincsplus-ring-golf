@@ -205,11 +205,28 @@ the three differences. This argument uses a common price
 even if the repeated owner is the left endpoint. With no
 reuse anywhere, use (p,p,p) directly.
 
+There is a way to dispense with the ordering condition.
+For each fixed incoming slice evaluate the two prices
+
+    (1−3p) A + p (V+S+E),       (1−4p) A + 2p (V+E).
+
+Use the larger one for a group that may contain either
+kind of right owner. If the branch bounds depend on the
+kind, use each kind's own bounds in its formula. For a
+vector at the next boundary take the maximum separately
+at each coordinate before applying nonnegative incoming
+weights. For a scalar integral with fixed weights take
+the maximum after the integral, provided the kind is
+fixed throughout that integral. In either version one
+may retain the earlier doubled price as a third option
+in the maximum. All three prices must use the same units.
+
 A preceding Immediate or Joined test may already have
 exposed relevant bits. The tables alone cannot replace a
 conditional continuation on those slices by an unconditional
-average. The common bounds and their ordering still have
-to hold for the priced continuation.
+average. Each price still needs valid conditional branch
+bounds. Using only the doubled price additionally needs
+the ordering above or a direct comparison of mixtures.
 
 ## 6. Reproduction
 
