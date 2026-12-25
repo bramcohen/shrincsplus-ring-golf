@@ -39,6 +39,26 @@ class ImportInventoryTest(unittest.TestCase):
         self.assertIn("Gap: Root, Sub.Node", result.stdout)
         self.assertIn("Unimported exclusions (1):\nUnused\n", result.stdout)
 
+    def test_comments_between_header_tokens_do_not_hide_later_imports(self):
+        self.node.write_text(
+            "module\npublic /- nested /- import False -/ -/ import -- line\n Gap\n"
+            "import /- comment -/ all /- comment -/ Other\nimport Last\n"
+            'def exampleText := "import Ignored"\n'
+        )
+        result = self.check()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("Gap: Root, Sub.Node", result.stdout)
+        self.assertIn("new unresolved imports: Last, Other", result.stderr)
+
+    def test_quoted_components_and_primes_resolve_to_the_actual_files(self):
+        (self.root / "src/Other'.lean").write_text("import Std\n")
+        (self.root / "src/Extra.lean").write_text(
+            "import Other'\nimport «Sub».«Node»\nimport Gap\n"
+        )
+        result = self.check()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Gap: Extra, Root, Sub.Node", result.stdout)
+
     def test_new_import_in_disconnected_source(self):
         (self.root / "src/Other.lean").write_text("import MathlibExtra.Missing\n")
         result = self.check()

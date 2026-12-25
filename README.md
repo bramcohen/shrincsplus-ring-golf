@@ -52,7 +52,10 @@ use the standard library and do not require Lean or regenerated tables.
 
 `python3 tools/check_imports.py` scans every `src/` header, including files outside the
 root closures. It recognizes the package roots in `tools/build.py` without checking installed
-packages. It lists unresolved names and their direct importers, then reports exclusions with
+packages. The build, inventory and scheduling tools share a header reader. It skips
+nested block comments and line comments between import tokens, and recognizes
+primes and quoted simple name components such as `Sub.«Node»`.
+The inventory lists unresolved names and their direct importers, then reports exclusions with
 no direct importer (informational only). The unresolved names must match
 [`tools/missing_imports.txt`](tools/missing_imports.txt) exactly. Delete a name when its
 source is restored, its table is listed, or its last import is removed. CI also compares

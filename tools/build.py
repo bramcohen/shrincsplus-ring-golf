@@ -35,14 +35,14 @@ SRC = ROOT / 'src'
 OUT = ROOT / '.build'
 
 
-def header_imports(text):
-    """Imports in the real Lean header: before the first command, skipping comments.
+# Match dotted names as a single token. Keep quotes until after checking keywords.
+_COMPONENT = r"(?:[\w'!?]+|«[\w'!?-]+»)"
+_HEADER_NAME = re.compile(rf"{_COMPONENT}(?:\.{_COMPONENT})*")
 
-    A plain `^import X` regex also matches `import` lines inside doc comments
-    (e.g. Uniform2754HighLoadCarrierKey.lean), which made the old build.py stop
-    with "Missing module Fits". This parser stops at the first non-header token.
-    """
-    out, i, n = [], 0, len(text)
+
+def header_tokens(text):
+    """Read lazily so comments can occur between any two header tokens."""
+    i, n = 0, len(text)
     while i < n:
         if text.startswith('/-', i):
             depth, i = 1, i + 2
@@ -54,11 +54,25 @@ def header_imports(text):
         if text.startswith('--', i):
             j = text.find('\n', i); i = n if j < 0 else j + 1; continue
         if text[i].isspace(): i += 1; continue
-        m = re.match(r'(?:public\s+|meta\s+|private\s+)*import\s+(?:all\s+)?([\w.]+)', text[i:])
-        if m: out.append(m.group(1)); i += m.end(); continue
-        m = re.match(r'(module|prelude)\b', text[i:])
-        if m: i += m.end(); continue
-        break
+        match = _HEADER_NAME.match(text, i)
+        if not match: return
+        yield match.group()
+        i = match.end()
+
+
+def header_imports(text):
+    """Stop at the first command; ignore examples in comments (e.g. Uniform2754HighLoadCarrierKey)."""
+    out = []
+    tokens = header_tokens(text)
+    for token in tokens:
+        if token in ('module', 'prelude'): continue
+        while token in ('public', 'meta', 'private'):
+            token = next(tokens, None)
+        if token != 'import': break
+        name = next(tokens, None)
+        if name == 'all': name = next(tokens, None)
+        if not name: break
+        out.append(name.replace('«', '').replace('»', ''))
     return out
 
 

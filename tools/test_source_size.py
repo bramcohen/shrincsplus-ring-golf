@@ -49,6 +49,13 @@ class SourceSizeTest(unittest.TestCase):
         self.assertIn('6/1000 entries (4 files, 2 directories)', report)
         self.assertIn(f'{total}/33554432 bytes', report)
 
+    def test_header_comments_do_not_turn_a_missing_import_into_a_size_pass(self):
+        self.module('A', 'import /- see note -/ B\nimport Omitted\n')
+        self.module('B', 'import Std\n')
+        report = self.report('A', status=2)
+        self.assertIn('2 files', report)
+        self.assertIn('Omitted', report)
+
     def test_incomplete_until_restored(self):
         self.module('Uniform2754Roots', 'import Omitted\nimport Typo\n')
         report = self.report(status=2)
