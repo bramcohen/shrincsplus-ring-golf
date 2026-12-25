@@ -2540,6 +2540,8 @@ globs = [
   "SignPartialStrict",
   "SignPlanOutput",
   "SignRetryLimits",
+  "SignRetrySimulation",
+  "SignRetrySimulationExample",
   "SignRunOutput",
   "SignRunResult",
   "SignSharedLinks",
