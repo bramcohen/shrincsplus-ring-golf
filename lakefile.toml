@@ -2981,6 +2981,7 @@ globs = [
   "Uniform2752DrawCount",
   "Uniform2752DrawDiv",
   "Uniform2752FirstSlot",
+  "Uniform2752FitsOffsets",
   "Uniform2752Fold",
   "Uniform2752Forest",
   "Uniform2752Fresh",

@@ -66,7 +66,7 @@ intercepts and amounts; only the row's line index has to be regenerated.
 
 ## Not established
 
-* Statements 1–4 are in [Uniform2752ChildOffsets.lean](../../src/Uniform2752ChildOffsets.lean) with the offset and the per-line overhead as parameters; the overhead condition has no Boolean check yet, and there are no regenerated tables for the three lower trees.
+* Statements 1–4 are in [Uniform2752ChildOffsets.lean](../../src/Uniform2752ChildOffsets.lean) with the offset and the per-line overhead as parameters; the overhead condition has an exact integer check in [Uniform2752FitsOffsets.lean](../../src/Uniform2752FitsOffsets.lean); there are no regenerated tables for the three lower trees.
 * The 26-level step recurrence of the checking script was not compared line by line with the Lean
   tariff theorem; it reproduces the 26 inequalities of both declared sheets.
 * All figures above are at the 2,753 parameters. At the candidate the moduli at depth 2 and deeper
