@@ -1,42 +1,41 @@
 import Uniform2752Loop
 import Uniform2752RetryAdapter
-import HonestSaltQueries
+import HonestSaltProbability
 
-/-! The early-failure mass of the 2,752 signing loop (`Uniform2752Loop`), through the salt
-embedding of `HonestSaltQueries` (`SaltWire.earlyMass_le`, whose mechanism is `saltSplit`).
+/-! The 2,752 signing loop (`Uniform2752Loop`) as an instance of `SaltWire.fixed_event_le`
+(`HonestSaltProbability`, PR 74): the probability that the loop gives up is at most `1/2^395`.
 
-For a fixed side-information value `y` (the table outside the salt window) the tape
-`i ↦ h (stream s (h seed) i)` is uniform, and the loop under the hash `h` is the contributor's
-`exhausted` with that tape (`exhausted_congr`, `gaveUp_iff`).  Concretely:
+The route of PR 74 replaces the earlier `earlyMass` form of this module.  For the fixed-hash step
+`step h := visitAt J m (start (h seed)) fuel h` (`Uniform2752Loop`) with the empty history it needs
+the four things below.
 
-* the start salt of the loop is `first y = start (y seedIndex) = start (h seed)`;
-* the attempt with `n` fuel left (index `i = fuel - 1 - n` of the tape) queries
-  `msg (nonce base fuel n) m`; with `hmsg : msg r m = SaltWire.message s r` and `stream_index`
-  this IS the tape entry `h (stream s (h seed) i)`;
-* `visitY y` decides one attempt from the tape digest `a` and from the evaluation of `J.visit`
-  under `env y`, a hash that is a function of `y` alone.
+* LOCALITY (`local_loop`): `SaltWire.LocalStep`: `step seen = step h` for every `seen` that agrees
+  with `h` outside the message family and on the first `fuel - n` window entries `index s h i`.
+  Proved here for the loop's own query: `msg (nonce (start (h seed)) fuel n) m` IS
+  `index s h (fuel - 1 - n)` (`stream_index`, `hmsg`, and `nonce` as `start + (fuel-1-n)`), and
+  `h seed` is outside the family.  The hypothesis `visitReads` names the addresses that
+  `J.visit` may read: every message-family address in the footprint of `J.visit` at the attempt
+  with `n` fuel left is `index s h i` for an index `i < fuel - n`: the CURRENT window entry and
+  EARLIER ones are allowed, later ones are not.  (`J.select` reads no oracle.)  `step` is proved
+  local directly, with `eval_on_footprint`, and not through `local_of_reads` (the step is not of
+  the form `reading s body`: its base salt `start (h seed)` is part of the step).
+* COVER: `bad` (about the program `p`) implies that the loop gives up under `h` (`bridge`), and
+  `gaveUp_iff` turns that into `exhausted (step h) fuel slots [] (fun _ => ()) = true`.
+* RATES (`AbsoluteRates`): on the carrier of `SaltWire.sampled`, the state is `(seen, history)`.
+  The per-attempt bounds must hold for EVERY reachable `seen` with `Seen s h seen i` (so uniformly
+  in the draws already revealed and in the history on the invariant), for every `h` with
+  `eligible h`: skip mass at most `1 - 1/120000` and retry mass at most `1/10^10`.  This is the
+  hypothesis the candidate search must meet.
+* BRIDGE (the one remaining hypothesis, `bridge`): `bad (run of p under h)` implies `eligible
+  (hide s h)` and that the loop gives up under `h`.  For a `Submission`'s sign run `p` this
+  is the missing link between `s.run .sign` and the loop `Effect`.  Besides loop exhaustion the
+  cover of `fixed_event_le` must then also handle faults and cutoffs: termination without a
+  cutoff is `SignLoopTermination` (PR 67); a cutoff event is bounded by the `1/2^388` of
+  `HonestSignCutoff.giveup_le` only if a cutoff exists.  Nothing here links `s` to a program.
 
-Hypotheses that the candidate supplies (none is proved here):
-
-* `hmsg`: the loop's message query is the salt window of `SaltWire.message` for the machine
-  state `s`.  Nothing links `s` to a program.
-* `local_`: on every early failure, `J.visit` evaluates under the real table `h` as under
-  `env y`; i.e. the visit does not read (and does not look ahead into) an address of the salt
-  window.  A reuse or look-ahead of a window address is NOT modelled as fresh: this hypothesis
-  must still hold for it.
-* `giveUp`: on every early failure (outside the key event, below the cutoff, no output) the loop
-  of the signer, started with fuel `fuel`, no slot used and the empty history, gives up.  This is
-  the bridge that is missing: `EarlyFailure` (`HonestSignCutoff`) is stated for a `Submission`
-  run `p`, the loop here is an `Effect`; no module identifies `p` with `loop`.
-* `rates`: `AbsoluteRates`, per attempt on the invariant `safe y`, for EVERY `y` (the worst case
-  over the other hash outputs, not their average): skip mass at most `1 - 1/120000` and retry
-  mass at most `1/10^10`.  This is the hypothesis the candidate search must meet.
-
-`SaltWire.earlyMass_le` is fixed at the bound it is given; here the bound is `1/2^395` (25 slots
-through `failure_tail_of_absolute`).  `CostBound.earlyMass_le_of_queries` is a parallel generic
-version fixed at `2^-389` and 26 slots. -/
+`gives_up_le` instantiates `p` with the loop itself (after the seed query). -/
 namespace Uniform2752.Loop
-open ShrincsGolf RiscvZkvm.Rv64 OracleComp Alias29.Contest Alias29.SignRetry
+open ShrincsGolf RiscvZkvm.Rv64 OracleComp OracleComp.EvalDist Alias29.Contest Alias29.SignRetry
 open Alias29.U2754.Images.Kept (RawDigest)
 open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
@@ -59,134 +58,106 @@ structure AbsoluteRates {S A : Type} [Fintype A] (visit : Visit S A) (safe : S �
 
 variable {Pl Out : Type}
 
-/-- One attempt: the digest `a` is given, everything else the visit reads is under `h`. -/
-def stepWith (J : Job Pl Out) (base : Salt) (top : ℕ) (h : Hash) (n : ℕ) (fs : History Pl)
-    (a : RawDigest) : Decision (History Pl) :=
-  match J.select fs a with
-  | none => .skip fs
-  | some s =>
-    match evalWithAnswerFn h (J.visit (nonce base top n) a s) with
-    | .inl stage => .retry (⟨s, stage⟩ :: fs)
-    | .inr _ => .issue
+theorem seed_not_message (s : MachineState) : SaltWire.seed s ∉ Set.range (SaltWire.message s) := by
+  rintro ⟨r, e⟩
+  exact SaltWire.seed_ne s r e
 
-theorem step_eq (J : Job Pl Out) (m : Message) (base : Salt) (top : ℕ) (h : Hash) (n : ℕ)
-    (fs : History Pl) :
-    step J m base top h n fs = stepWith J base top h n fs (h (msg (nonce base top n) m)) := rfl
+/-- The loop's own query is the window entry of the attempt with `n` fuel left. -/
+theorem query_index (s : MachineState) (m : Message) {fuel : ℕ} (len : fuel ≤ 2^64)
+    (hmsg : ∀ r, msg r m = SaltWire.message s r) (h : Hash) {n : ℕ} (hn : n < fuel) :
+    msg (nonce (SaltWire.start (h (SaltWire.seed s))) fuel n) m =
+      SaltWire.index s h (fuel - 1 - n) := by
+  have st := SaltWire.stream_index len s (h (SaltWire.seed s)) ⟨fuel - 1 - n, by omega⟩
+  rw [hmsg]
+  unfold SaltWire.index
+  exact st.symm
 
-theorem stepWith_congr (J : Job Pl Out) (base : Salt) (top : ℕ) (h h' : Hash) (n : ℕ)
-    (fs : History Pl) (a : RawDigest)
-    (H : ∀ r a' pl, evalWithAnswerFn h (J.visit r a' pl) = evalWithAnswerFn h' (J.visit r a' pl)) :
-    stepWith J base top h n fs a = stepWith J base top h' n fs a := by
-  simp only [stepWith, H]
+/-- The fixed-hash step of the loop. -/
+def stepOf (J : Job Pl Out) (m : Message) (s : MachineState) (fuel : ℕ) (g : Hash) :
+    Visit (History Pl) Unit :=
+  visitAt J m (SaltWire.start (g (SaltWire.seed s))) fuel g
 
-/-- The `Visit` over the digest tape, for the hash `env` read off the side information. -/
-def visitY (J : Job Pl Out) (base : Salt) (top : ℕ) (env : Hash) :
-    Visit (History Pl) RawDigest := fun n _ fs a => stepWith J base top env n fs a
+/-- `J.visit` reads, among the window addresses, only entries already revealed. -/
+def VisitReads (J : Job Pl Out) (s : MachineState) (fuel : ℕ) (h : Hash) : Prop :=
+  ∀ n < fuel, ∀ a pl,
+    ∀ q ∈ footprint (liftM (J.visit (nonce (SaltWire.start (h (SaltWire.seed s))) fuel n) a pl) :
+        OracleComp World _),
+      q ∈ Set.range (SaltWire.message s) → ∃ i < fuel - n, q = SaltWire.index s h i
 
-/-- `exhausted` only depends on the decisions: tape index `i` is visited with `n - 1 - i`. -/
-theorem exhausted_congr {S A B : Type} (v : Visit S A) (w : Visit S B) :
-    ∀ (n k : ℕ) (s : S) (t : Fin n → A) (u : Fin n → B),
-      (∀ (i : Fin n) k' s', v (n - 1 - i) k' s' (t i) = w (n - 1 - i) k' s' (u i)) →
-      exhausted v n k s t = exhausted w n k s u := by
-  intro n
-  induction n with
-  | zero => intro k s t u _; simp [exhausted]
-  | succ n ih =>
-    intro k s t u H
-    cases k with
-    | zero => simp [exhausted]
-    | succ k =>
-      have h0 : v n k s (t 0) = w n k s (u 0) := by
-        have := H 0 k s
-        have e : n + 1 - 1 - ((0 : Fin (n+1)) : ℕ) = n := by simp
-        rwa [e] at this
-      have tail : ∀ (i : Fin n) k' s', v (n - 1 - i) k' s' (t i.succ) =
-          w (n - 1 - i) k' s' (u i.succ) := by
-        intro i k' s'
-        have := H i.succ k' s'
-        have e : n + 1 - 1 - (i.succ : ℕ) = n - 1 - (i : ℕ) := by rw [Fin.val_succ]; omega
-        rwa [e] at this
-      simp only [exhausted]
-      rw [h0]
-      cases hd : w n k s (u 0) with
-      | issue => rfl
-      | skip t' => exact ih (k+1) t' _ _ tail
-      | retry t' => exact ih k t' _ _ tail
+theorem local_loop (J : Job Pl Out) (m : Message) (s : MachineState) {fuel slots : ℕ}
+    (len : fuel ≤ 2^64) (hmsg : ∀ r, msg r m = SaltWire.message s r) (h : Hash)
+    (reads : VisitReads J s fuel h) :
+    SaltWire.LocalStep s fuel slots (stepOf J m s fuel) h := by
+  intro n hn k hk x seen ok
+  have se : seen (SaltWire.seed s) = h (SaltWire.seed s) := ok.outside _ (seed_not_message s)
+  have hq : seen (msg (nonce (SaltWire.start (h (SaltWire.seed s))) fuel n) m) =
+      h (msg (nonce (SaltWire.start (h (SaltWire.seed s))) fuel n) m) := by
+    rw [query_index s m len hmsg h hn]
+    exact ok.prior (fuel - 1 - n) (by omega)
+  have hv : ∀ a pl, evalWithAnswerFn seen
+        (J.visit (nonce (SaltWire.start (h (SaltWire.seed s))) fuel n) a pl) =
+      evalWithAnswerFn h (J.visit (nonce (SaltWire.start (h (SaltWire.seed s))) fuel n) a pl) := by
+    intro a pl
+    apply eval_on_footprint
+    intro q hq'
+    by_cases mem : q ∈ Set.range (SaltWire.message s)
+    · obtain ⟨i, hi, rfl⟩ := reads n hn a pl q hq' mem
+      exact ok.prior i hi
+    · exact ok.outside q mem
+  simp only [stepOf, visitAt, Uniform2752.Loop.step, se, hq, hv]
 
-attribute [local irreducible] SaltWire.start SaltWire.stream SaltWire.message
-
-/-- The cover for one table: the loop gives up under `h` iff `exhausted` on the digest tape.
-`a` is any seed answer; `env` any hash with the same visit evaluations as `h`. -/
-theorem cover_core (J : Job Pl Out) (m : Message) (s : MachineState) {fuel slots : ℕ}
-    (len : fuel ≤ 2^64) (hmsg : ∀ r, msg r m = SaltWire.message s r)
-    (h env : Hash) (a : BitVec 256)
-    (local_ : ∀ r a' pl, evalWithAnswerFn h (J.visit r a' pl) = evalWithAnswerFn env (J.visit r a' pl))
-    (gave : (evalWithAnswerFn h (loop J m (SaltWire.start a) fuel slots fuel 0 [])).isNone = true) :
-    exhausted (visitY J (SaltWire.start a) fuel env) fuel slots []
-      (fun i : Fin fuel => h (SaltWire.stream s a (BitVec.ofNat 64 i.val))) = true := by
-  have g := (gaveUp_iff J m (SaltWire.start a) fuel slots h fuel 0 [] (Nat.zero_le _)).mp gave
-  rw [Nat.sub_zero] at g
-  refine (exhausted_congr (visitAt J m (SaltWire.start a) fuel h)
-    (visitY J (SaltWire.start a) fuel env) fuel slots [] (fun _ => ()) _ ?_).symm.trans g
-  intro i k' fs'
-  have hn' : nonce (SaltWire.start a) fuel (fuel - 1 - (i : ℕ)) =
-      SaltWire.start a + ((i : ℕ) : SaltWire.Salt) := by
-    unfold nonce
-    rw [show fuel - 1 - (fuel - 1 - (i : ℕ)) = i by omega]
-  have dig : h (msg (nonce (SaltWire.start a) fuel (fuel - 1 - (i : ℕ))) m) =
-      h (SaltWire.stream s a (BitVec.ofNat 64 i.val)) := by
-    rw [SaltWire.stream_index len, hmsg, hn']
-  change step J m (SaltWire.start a) fuel h (fuel - 1 - (i : ℕ)) fs' =
-    stepWith J (SaltWire.start a) fuel env (fuel - 1 - (i : ℕ)) fs'
-      (h (SaltWire.stream s a (BitVec.ofNat 64 i.val)))
-  rw [step_eq, dig]
-  exact stepWith_congr J _ _ _ _ _ _ _ local_
-
-/-- The retry tail of one frame, from `AbsoluteRates` on the invariant. -/
-theorem paid_core {fuel slots : ℕ} (hn : 2^25 ≤ fuel) (hk : 25 ≤ slots)
-    (visit : Visit (History Pl) RawDigest) (safe : History Pl → Prop) (init : safe [])
+/-- The retry tail of one frame on the carrier of `sampled`. -/
+theorem paid_loop {fuel slots : ℕ} (hn : 2^25 ≤ fuel) (hk : 25 ≤ slots)
+    {S : Type} (visit : Visit S (BitVec 256)) (safe : S → Prop) (start : S) (init : safe start)
     (r : AbsoluteRates visit safe fuel slots) :
-    failure visit fuel slots [] ≤ (1 : ℚ) / 2^395 :=
-  failure_tail_of_absolute visit safe fuel slots r.skip r.retry r.next hn hk [] init
+    failure visit fuel slots start ≤ (1 : ℚ) / 2^395 :=
+  failure_tail_of_absolute visit safe fuel slots r.skip r.retry r.next hn hk start init
 
-open Alias29.Contest.SaltWire (prepare addresses seedIndex first)
-
-/-- The early-failure mass of the loop is at most `1/2^395`, from the per-frame bounds for every
-side-information value (see the module docstring for the hypotheses and what is missing). -/
-theorem earlyMass_le_loop {α : Type} {p : OracleComp HashSpec (RunResult α)}
-    (model : CostBound p BUDGET_SIGN) (lost : OracleComp HashSpec Bool) (s : MachineState)
+/-- Any event `bad` of the program `p` whose occurrence makes the loop give up (`bridge`):
+probability at most `1/2^395` at fuel `≥ 2^25` and `≥ 25` slots. -/
+theorem event_le_loop {α : Type} (s : MachineState) (p : OracleComp HashSpec α) (bad : α → Prop)
     (J : Job Pl Out) (m : Message) {fuel slots : ℕ}
     (len : fuel ≤ 2^64) (hn : 2^25 ≤ fuel) (hk : 25 ≤ slots)
     (hmsg : ∀ r, msg r m = SaltWire.message s r)
-    (env : Outside (addresses model lost s) → Hash)
-    (safe : Outside (addresses model lost s) → History Pl → Prop)
-    (init : ∀ y, safe y [])
-    (rates : ∀ y, AbsoluteRates (visitY J (first model lost s y) fuel (env y)) (safe y) fuel slots)
-    (local_ : ∀ g, (prepare model lost s).EarlyFailure lost g → ∀ r a pl,
-      evalWithAnswerFn (extend (prepare model lost s).queries ∅ g) (J.visit r a pl) =
-        evalWithAnswerFn (env (fun x => g x.val)) (J.visit r a pl))
-    (giveUp : ∀ g, (prepare model lost s).EarlyFailure lost g →
-      (evalWithAnswerFn (extend (prepare model lost s).queries ∅ g)
-        (loop J m (SaltWire.start ((extend (prepare model lost s).queries ∅ g) (SaltWire.seed s)))
-          fuel slots fuel 0 [])).isNone = true) :
-    (prepare model lost s).earlyMass lost ≤ (((1 : ℚ) / 2^395 : ℚ) : ℝ) := by
-  refine SaltWire.earlyMass_le model lost s (slots := slots) (bound := (1 : ℚ) / 2^395) len
-    (fun y => visitY J (first model lost s y) fuel (env y)) (fun _ => []) ?_ ?_
-  · intro y
-    exact paid_core hn hk _ (safe y) (init y) (rates y)
-  · intro g hg h y
-    have read (q : (prepare model lost s).queries) : h q.val = g q := by
-      simp [h, extend, q.property]
-    have hseed : h (SaltWire.seed s) = y (seedIndex model lost s) :=
-      read (seedIndex model lost s).val
-    have hfirst : first model lost s y = SaltWire.start (h (SaltWire.seed s)) := by
-      unfold SaltWire.first
-      rw [hseed]
-    beta_reduce
-    rw [hfirst]
-    exact cover_core J m s len hmsg h (env y) (h (SaltWire.seed s)) (local_ g hg) (giveUp g hg)
+    (eligible : Hash → Prop)
+    (safe : Hash → Hash × History Pl → Prop)
+    (init : ∀ h, eligible h → safe h (h, []))
+    (rates : ∀ h, eligible h →
+      AbsoluteRates (SaltWire.sampled s fuel (stepOf J m s fuel)) (safe h) fuel slots)
+    (reads : ∀ h, eligible (SaltWire.hide s h) → VisitReads J s fuel h)
+    (bridge : ∀ h : Hash, bad (evalWithAnswerFn h p) → eligible (SaltWire.hide s h) ∧
+      (evalWithAnswerFn h (loop J m (SaltWire.start (h (SaltWire.seed s))) fuel slots fuel 0 [])).isNone
+        = true) :
+    Pr[bad | withRandomOracle p] ≤ ENNReal.ofReal (((1 : ℚ) / 2^395 : ℚ) : ℝ) := by
+  refine SaltWire.fixed_event_le s p bad len eligible (stepOf J m s fuel) (fun _ => [])
+    (by norm_num) (fun h hh => paid_loop hn hk _ (safe h) _ (init h hh) (rates h hh))
+    (fun h hh => local_loop J m s len hmsg h (reads h hh)) ?_
+  intro h hbad
+  obtain ⟨hh, gave⟩ := bridge h hbad
+  refine ⟨hh, ?_⟩
+  have g := (gaveUp_iff J m (SaltWire.start (h (SaltWire.seed s))) fuel slots h fuel 0 []
+    (Nat.zero_le _)).mp gave
+  rw [Nat.sub_zero] at g
+  exact g
 
-#print axioms exhausted_congr
-#print axioms earlyMass_le_loop
+/-- The loop itself, after the seed query: the probability that it gives up. -/
+theorem gives_up_le (s : MachineState) (J : Job Pl Out) (m : Message) {fuel slots : ℕ}
+    (len : fuel ≤ 2^64) (hn : 2^25 ≤ fuel) (hk : 25 ≤ slots)
+    (hmsg : ∀ r, msg r m = SaltWire.message s r)
+    (safe : Hash → Hash × History Pl → Prop)
+    (init : ∀ h, safe h (h, []))
+    (rates : ∀ h, AbsoluteRates (SaltWire.sampled s fuel (stepOf J m s fuel)) (safe h) fuel slots)
+    (reads : ∀ h, VisitReads J s fuel h) :
+    Pr[fun o : Option Out => o.isNone = true | withRandomOracle
+        (hQuery (SaltWire.seed s) >>= fun a => loop J m (SaltWire.start a) fuel slots fuel 0 [])]
+      ≤ ENNReal.ofReal (((1 : ℚ) / 2^395 : ℚ) : ℝ) :=
+  event_le_loop s _ _ J m len hn hk hmsg (fun _ => True) safe (fun h _ => init h)
+    (fun h _ => rates h) (fun h _ => reads h)
+    (fun h hb => ⟨trivial, by rw [evalWithAnswerFn_bind] at hb; exact hb⟩)
+
+#print axioms query_index
+#print axioms local_loop
+#print axioms event_le_loop
+#print axioms gives_up_le
 end
 end Uniform2752.Loop
