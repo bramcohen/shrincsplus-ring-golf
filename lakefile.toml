@@ -3249,6 +3249,7 @@ globs = [
   "Uniform2752LowClashCounts",
   "Uniform2752LowClashLink",
   "Uniform2752LowerCall",
+  "Uniform2752LowerChain",
   "Uniform2752LowerReturn",
   "Uniform2752Network",
   "Uniform2752NetworkClash",
