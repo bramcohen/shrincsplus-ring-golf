@@ -3098,6 +3098,7 @@ globs = [
   "Uniform2752LightTileUnits",
   "Uniform2752LightTiledLocal",
   "Uniform2752LightWarmTerminal",
+  "Uniform2752LightWidthFactorsBridge",
   "Uniform2752LightWidthWeight",
   "Uniform2752LimbSet",
   "Uniform2752ListBudget",
