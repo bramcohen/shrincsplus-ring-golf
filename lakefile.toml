@@ -2972,6 +2972,7 @@ globs = [
   "Uniform2752CarryTable",
   "Uniform2752ChainPhysicalInvoiceWarm",
   "Uniform2752ChainRimWarmCurrent",
+  "Uniform2752ChargedFeed",
   "Uniform2752ChargedNode",
   "Uniform2752ChildOffsets",
   "Uniform2752Clash",
