@@ -32,7 +32,8 @@ def keepRun (base : Set D) (foot : Digest.Place → Stage → Set D) (full : Dig
     (fs : History Digest.Place) (a : BitVec 256) : Set D :=
   lockedRun s base foot fs ∪ {d | ∀ p, Digest.select mark fs a = some p → d ∉ full p}
 
-/-- What is still assumed about the visit. -/
+/-- What is still assumed about the visit (address fields only; `family` and `fresh_visit` are
+`Gate` fields, in `Uniform2752GiveUpReady`, which imports this module). -/
 structure RunReach where
   base : Set D
   foot : Digest.Place → Stage → Set D
@@ -46,13 +47,6 @@ structure RunReach where
   outside_full : ∀ (h : Hash) (salt : Salt) (a : BitVec 256) (p : Digest.Place) (q : Query),
     q ∈ Uniform2752.Asked.calls h (visit salt a p) → q ∉ Set.range (message s) →
     ∀ hq : q ∈ D, (⟨q, hq⟩ : D) ∈ full p
-  family : ∀ h : Hash, Uniform2752.Loop.VisitReads (job mark visit) s (2^25) h
-  fresh_visit : ∀ (n k : ℕ) (fs : History Digest.Place) (x : RetryPrefix.Env D (2^25)),
-    fs.length + (k+1) = 26 → n + 1 ≤ 2^25 → ∀ a p, Digest.select mark fs a = some p →
-    ¬ Digest.used fs p →
-      ∃ v : FreshRetry.Visit (D → BitVec 256), ∀ w : D → BitVec 256,
-        retried (Refresh.frame (job mark visit) s n fs (lockedRun s base foot fs) x (a, w)) = 1 →
-          v.fails w
 
 variable {s m mark visit}
 
@@ -115,122 +109,6 @@ theorem next_run (loaded : Loaded s m) (len : 2^25 ≤ 2^64) {n : ℕ} (hn : n <
     rw [cur, base] at hv
     exact ⟨rfl, p, st, hs, hv, hg⟩
 
-/-- The message-family part of the obligation, for any run of the selected visit. -/
-theorem family_part_run (R : RunReach (D := D) s mark visit) (loaded : Loaded s m)
-    (len : 2^25 ≤ 2^64) {n : ℕ} (hn : n < 2^25) (y : RetryPrefix.Env D (2^25))
-    {p : Digest.Place} {h0 : Hash} {q : Query}
-    (hq : q ∈ Uniform2752.Asked.calls h0 ((job mark visit).visit
-      (nonce (baseOf s (extend D ∅ y.1)) (2^25) n) (y.2 (Refresh.pos (2^25) n)) p))
-    (hm : q ∈ Set.range (message s)) :
-    ∃ i : Fin (2^25), i.val < 2^25 - n ∧ q = index s (extend D ∅ y.1) i.val := by
-  obtain ⟨base, cur⟩ := table_current (s := s) (m := m) loaded len hn y
-  have vis : Refresh.Visible s n y (RetryPrefix.table s y) := table_visible len n y
-  have hq0 := Uniform2752.Asked.calls_subset_footprint h0 _ q hq
-  have hq' : q ∈ footprint (liftM ((job mark visit).visit
-      (nonce (baseOf s (RetryPrefix.table s y)) (2^25) n) (y.2 (Refresh.pos (2^25) n)) p) :
-      OracleComp World (Stage ⊕ Out)) := by
-    rw [base]
-    exact hq0
-  obtain ⟨i, hi, e⟩ := R.family (RetryPrefix.table s y) n hn (y.2 (Refresh.pos (2^25) n)) p q
-    hq' hm
-  refine ⟨⟨i, by omega⟩, hi, ?_⟩
-  have hseed : RetryPrefix.table s y (seed s) = extend D ∅ y.1 (seed s) :=
-    vis.outside _ (Refresh.seed_out s)
-  rw [e]
-  unfold index
-  rw [hseed]
-
-variable (R : RunReach (D := D) s mark visit) (loaded : Loaded s m)
-
-/-- The candidate with the obligations on the run. -/
-def candidate_run : RunJob s m D mark visit where
-  locked := lockedRun s R.base R.foot
-  keep := keepRun s mark R.base R.foot R.full
-  ready := fun n k fs _ => fs.length + k = 26 ∧ n ≤ 2^25
-  seed_locked := fun fs hq => mem_lockedRun_seed R.base R.foot fs hq rfl
-  safe := fun fs a d hd => Set.mem_union_left _ hd
-  grow := by
-    intro fs p st d hd
-    rcases (Set.mem_union _ _ _).1 hd with h | ⟨f, hf, hd'⟩
-    · exact Set.mem_union_left _ h
-    · exact mem_lockedRun_foot R.base R.foot (List.mem_cons_of_mem _ hf) hd'
-  ready_start := fun x => ⟨by simp, le_rfl⟩
-  ready_next := by
-    intro n k fs x hr j g next
-    have len : 2^25 ≤ 2^64 := by decide +kernel
-    have hn : n < 2^25 := by omega
-    rcases next_cases (s := s) (m := m) (mark := mark) (visit := visit) loaded len hn x fs k j g
-      next with ⟨hj, hg, _⟩ | ⟨hj, p, st, _, hg⟩
-    · subst hj
-      subst g
-      exact ⟨hr.1, by omega⟩
-    · subst hj
-      subst g
-      exact ⟨by simp only [List.length_cons]; omega, by omega⟩
-  ready_length := fun n k fs x hr => by omega
-  move_covers := by
-    intro n k fs x hr j g next
-    have len : 2^25 ≤ 2^64 := by decide +kernel
-    have hn : n < 2^25 := by omega
-    rcases next_run (s := s) (m := m) (mark := mark) (visit := visit) loaded len hn x fs k j g
-      next with ⟨_, hg, hnone⟩ | ⟨_, p0, st, hsome, hev, hg⟩
-    · subst g
-      refine ⟨fun hq => mem_lockedRun_seed R.base R.foot _ hq rfl, ?_⟩
-      intro p hp
-      have hp' : Digest.select mark fs (x.2 (Refresh.pos (2^25) n)) = some p := hp
-      rw [hnone] at hp'
-      cases hp'
-    · subst g
-      refine ⟨fun hq => mem_lockedRun_seed R.base R.foot _ hq rfl, ?_⟩
-      intro p hp q hq
-      have hp' : Digest.select mark fs (x.2 (Refresh.pos (2^25) n)) = some p := hp
-      have e : p = p0 := Option.some.inj (hp'.symm.trans hsome)
-      subst e
-      refine ⟨fun hm => family_part_run R loaded len hn x hq hm, fun hnm hq' => ?_⟩
-      exact mem_lockedRun_foot R.base R.foot (List.mem_cons_self ..)
-        (R.outside_fail _ _ _ _ st q hev hq hnm hq')
-  fresh_covers := by
-    intro n k fs x hr o
-    have len : 2^25 ≤ 2^64 := by decide +kernel
-    have hn : n < 2^25 := by omega
-    have cur := Refresh.current (fun _ => lockedRun s R.base R.foot fs) n x o
-    refine ⟨fun hq => Set.mem_union_left _ (mem_lockedRun_seed R.base R.foot fs hq rfl), ?_⟩
-    intro p hp q hq
-    have hp'' : Digest.select mark fs
-        ((Refresh.refresh (fun _ => lockedRun s R.base R.foot fs) n x o).2 (Refresh.pos (2^25) n))
-        = some p := hp
-    have hp' : Digest.select mark fs o.1 = some p := by
-      rw [cur] at hp''
-      exact hp''
-    refine ⟨fun hm => family_part_run R loaded len hn _ hq hm, fun hnm hq' => ?_⟩
-    have hd := R.outside_full _ _ _ _ q hq hnm hq'
-    by_cases hl : (⟨q, hq'⟩ : D) ∈ lockedRun s R.base R.foot fs
-    · exact Set.mem_union_left _ hl
-    · refine Set.mem_union_right _ ?_
-      intro hk
-      rcases (Set.mem_union _ _ _).1 hk with h1 | h2
-      · exact hl h1
-      · exact h2 p hp' hd
-  fresh_visit := fun n k fs x hr a p hp hu =>
-    R.fresh_visit n k fs x hr.1 hr.2 a p hp hu
-
 end
-
-/-- The candidate seeded loop gives up with probability at most `2^-395`, from a `RunReach` and
-`Loaded s m` alone. -/
-theorem gives_up_job_run {Out : Type} {s : MachineState} {m : Message} {mark : Digest.Mark}
-    {visit : Salt → BitVec 256 → Digest.Place → OracleComp HashSpec (Stage ⊕ Out)}
-    (R : RunReach (D := tableOf s m mark visit) s mark visit) (loaded : Loaded s m) :
-    Pr[fun o : Option Out => o.isNone = true |
-        withRandomOracle (RetryPrefix.seeded (job mark visit) m s (2^25) 26)] ≤
-      ENNReal.ofReal ((1/2^395 : ℚ) : ℝ) := by
-  have len : 2^25 ≤ 2^64 := by decide +kernel
-  exact gives_up_run (candidate_run R loaded) loaded Finset.subset_union_left
-    Finset.subset_union_right
-    (fun h => Uniform2752.Loop.local_loop (job mark visit) m s len
-      (fun r => Uniform2752.Loop.message_eq loaded r) h (R.family h))
-
-#print axioms candidate_run
-#print axioms gives_up_job_run
 end
 end Uniform2752.GiveUp

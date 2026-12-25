@@ -3,8 +3,8 @@ import Uniform2752GiveUpSigning
 /-! Section 3.2. `RunReach` with the two outside fields asked only at the tables that the proofs
 instantiate. `outside_fail` is used at `RetryPrefix.table s x`, for the visit that the environment
 `x` selects, and `outside_full` at `Refresh.prefixHash s n z` for the environment `z` that a refresh
-produces; neither is needed at an arbitrary hash. `family` stays at every hash because
-`Loop.local_loop` (the `loc` premise of `gives_up`) asks `VisitReads` at every hash. -/
+produces; neither is needed at an arbitrary hash. `family` and `fresh_visit` are `Gate` fields (GiveUpReady): `family` is asked at every hash only
+in the ungated case (`lost := pure false`), where `Loop.local_loop` needs it. -/
 
 namespace Uniform2752.GiveUp
 open ShrincsGolf OracleComp OracleComp.EvalDist RiscvZkvm.Rv64
@@ -41,58 +41,27 @@ structure TableReach where
     q ∈ Uniform2752.Asked.calls (Refresh.prefixHash s n z)
       (visit (nonce (baseOf s (extend D ∅ z.1)) (2^25) n) (z.2 (Refresh.pos (2^25) n)) p) →
     q ∉ Set.range (message s) → ∀ hq : q ∈ D, (⟨q, hq⟩ : D) ∈ full p
-  family : ∀ h : Hash, Uniform2752.Loop.VisitReads (job mark visit) s (2^25) h
-  fresh_visit : ∀ (n k : ℕ) (fs : History Digest.Place) (x : RetryPrefix.Env D (2^25)),
-    fs.length + (k+1) = 26 → n + 1 ≤ 2^25 → ∀ a p, Digest.select mark fs a = some p →
-    ¬ Digest.used fs p →
-      ∃ v : FreshRetry.Visit (D → BitVec 256), ∀ w : D → BitVec 256,
-        retried (Refresh.frame (job mark visit) s n fs (lockedRun s base foot fs) x (a, w)) = 1 →
-          v.fails w
 
 variable {s m mark visit}
 
 /-- The strong form gives the weak form. -/
-def RunReach.toTable (R : RunReach (D := D) s mark visit) : TableReach (D := D) s mark visit where
+def RunReach.toTable (R : RunReach (D := D) s visit) : TableReach (D := D) s visit where
   base := R.base
   foot := R.foot
   full := R.full
   outside_fail := fun n _ x p st q hv hq hnm hq' =>
     R.outside_fail _ _ _ p st q hv hq hnm hq'
   outside_full := fun n _ z p q hq hnm hq' => R.outside_full _ _ _ p q hq hnm hq'
-  family := R.family
-  fresh_visit := R.fresh_visit
 
-/-- The message-family part of the obligation, for any run of the selected visit. -/
-theorem family_part_table (fam : ∀ h : Hash, Uniform2752.Loop.VisitReads (job mark visit) s (2^25) h)
-    (loaded : Loaded s m) (len : 2^25 ≤ 2^64) {n : ℕ} (hn : n < 2^25)
-    (y : RetryPrefix.Env D (2^25)) {p : Digest.Place} {h0 : Hash} {q : Query}
-    (hq : q ∈ Uniform2752.Asked.calls h0 ((job mark visit).visit
-      (nonce (baseOf s (extend D ∅ y.1)) (2^25) n) (y.2 (Refresh.pos (2^25) n)) p))
-    (hm : q ∈ Set.range (message s)) :
-    ∃ i : Fin (2^25), i.val < 2^25 - n ∧ q = index s (extend D ∅ y.1) i.val := by
-  obtain ⟨base, cur⟩ := table_current (s := s) (m := m) loaded len hn y
-  have vis : Refresh.Visible s n y (RetryPrefix.table s y) := table_visible len n y
-  have hq0 := Uniform2752.Asked.calls_subset_footprint h0 _ q hq
-  have hq' : q ∈ footprint (liftM ((job mark visit).visit
-      (nonce (baseOf s (RetryPrefix.table s y)) (2^25) n) (y.2 (Refresh.pos (2^25) n)) p) :
-      OracleComp World (Stage ⊕ Out)) := by
-    rw [base]
-    exact hq0
-  obtain ⟨i, hi, e⟩ := fam (RetryPrefix.table s y) n hn (y.2 (Refresh.pos (2^25) n)) p q hq' hm
-  refine ⟨⟨i, by omega⟩, hi, ?_⟩
-  have hseed : RetryPrefix.table s y (seed s) = extend D ∅ y.1 (seed s) :=
-    vis.outside _ (Refresh.seed_out s)
-  rw [e]
-  unfold index
-  rw [hseed]
-
-variable (R : TableReach (D := D) s mark visit) (loaded : Loaded s m)
+variable {lost : OracleComp HashSpec Bool}
+variable (R : TableReach (D := D) s visit) (G : Gate s mark visit lost R.base R.foot)
+  (loaded : Loaded s m)
 
 /-- The candidate with the weakened outside fields. -/
 def candidate_table : RunJob s m D mark visit where
   locked := lockedRun s R.base R.foot
   keep := keepRun s mark R.base R.foot R.full
-  ready := fun n k fs _ => fs.length + k = 26 ∧ n ≤ 2^25
+  ready := ReadyStrong s mark visit (fun x => evalWithAnswerFn (extend D ∅ x.1) lost = false)
   seed_locked := fun fs hq => mem_lockedRun_seed R.base R.foot fs hq rfl
   safe := fun fs a d hd => Set.mem_union_left _ hd
   grow := by
@@ -100,24 +69,13 @@ def candidate_table : RunJob s m D mark visit where
     rcases (Set.mem_union _ _ _).1 hd with h | ⟨f, hf, hd'⟩
     · exact Set.mem_union_left _ h
     · exact mem_lockedRun_foot R.base R.foot (List.mem_cons_of_mem _ hf) hd'
-  ready_start := fun x => ⟨by simp, le_rfl⟩
-  ready_next := by
-    intro n k fs x hr j g next
-    have len : 2^25 ≤ 2^64 := by decide +kernel
-    have hn : n < 2^25 := by omega
-    rcases next_cases (s := s) (m := m) (mark := mark) (visit := visit) loaded len hn x fs k j g
-      next with ⟨hj, hg, _⟩ | ⟨hj, p, st, _, hg⟩
-    · subst hj
-      subst g
-      exact ⟨hr.1, by omega⟩
-    · subst hj
-      subst g
-      exact ⟨by simp only [List.length_cons]; omega, by omega⟩
-  ready_length := fun n k fs x hr => by omega
+  ready_next := fun n k fs x hr j g next =>
+    readyStrong_next s m mark visit loaded _ hr next
+  ready_length := fun n k fs x hr => readyStrong_length s mark visit _ hr
   move_covers := by
     intro n k fs x hr j g next
     have len : 2^25 ≤ 2^64 := by decide +kernel
-    have hn : n < 2^25 := by omega
+    have hn : n < 2^25 := by have := hr.1.2; omega
     rcases next_run (s := s) (m := m) (mark := mark) (visit := visit) loaded len hn x fs k j g
       next with ⟨_, hg, hnone⟩ | ⟨_, p0, st, hsome, hev, hg⟩
     · subst g
@@ -132,14 +90,18 @@ def candidate_table : RunJob s m D mark visit where
       have hp' : Digest.select mark fs (x.2 (Refresh.pos (2^25) n)) = some p := hp
       have e : p = p0 := Option.some.inj (hp'.symm.trans hsome)
       subst e
-      refine ⟨fun hm => family_part_table R.family loaded len hn x hq hm, fun hnm hq' => ?_⟩
+      refine ⟨fun hm => family_part_gate G loaded len hn x hr.2.2 hq hm, fun hnm hq' => ?_⟩
       exact mem_lockedRun_foot R.base R.foot (List.mem_cons_self ..)
         (R.outside_fail n hn x _ st q hev hq hnm hq')
   fresh_covers := by
     intro n k fs x hr o
     have len : 2^25 ≤ 2^64 := by decide +kernel
-    have hn : n < 2^25 := by omega
+    have hn : n < 2^25 := by have := hr.1.2; omega
     have cur := Refresh.current (fun _ => lockedRun s R.base R.foot fs) n x o
+    have gy : evalWithAnswerFn
+        (extend D ∅ (Refresh.refresh (fun _ => lockedRun s R.base R.foot fs) n x o).1) lost =
+          false :=
+      G.good_free fs _ x _ (Refresh.refreshFree (fun a => Set.Subset.rfl) n x o) hr.2.2
     refine ⟨fun hq => Set.mem_union_left _ (mem_lockedRun_seed R.base R.foot fs hq rfl), ?_⟩
     intro p hp q hq
     have hp'' : Digest.select mark fs
@@ -148,7 +110,7 @@ def candidate_table : RunJob s m D mark visit where
     have hp' : Digest.select mark fs o.1 = some p := by
       rw [cur] at hp''
       exact hp''
-    refine ⟨fun hm => family_part_table R.family loaded len hn _ hq hm, fun hnm hq' => ?_⟩
+    refine ⟨fun hm => family_part_gate G loaded len hn _ gy hq hm, fun hnm hq' => ?_⟩
     have hd := R.outside_full n hn _ _ q hq hnm hq'
     by_cases hl : (⟨q, hq'⟩ : D) ∈ lockedRun s R.base R.foot fs
     · exact Set.mem_union_left _ hl
@@ -157,22 +119,26 @@ def candidate_table : RunJob s m D mark visit where
       rcases (Set.mem_union _ _ _).1 hk with h1 | h2
       · exact hl h1
       · exact h2 p hp' hd
-  fresh_visit := fun n k fs x hr a p hp hu =>
-    R.fresh_visit n k fs x hr.1 hr.2 a p hp hu
+  fresh_visit := fun n k fs x hr a p hp hu => G.fresh_visit n k fs x hr a p hp hu
 
 end
 
 theorem gives_up_job_table {Out : Type} {s : MachineState} {m : Message} {mark : Digest.Mark}
     {visit : Salt → BitVec 256 → Digest.Place → OracleComp HashSpec (Stage ⊕ Out)}
-    (R : TableReach (D := tableOf s m mark visit) s mark visit) (loaded : Loaded s m) :
+    (R : TableReach (D := tableOf s m mark visit) s visit)
+    (G : Gate s mark visit (pure false : OracleComp HashSpec Bool) R.base R.foot)
+    (loaded : Loaded s m) :
     Pr[fun o : Option Out => o.isNone = true |
         withRandomOracle (RetryPrefix.seeded (job mark visit) m s (2^25) 26)] ≤
       ENNReal.ofReal ((1/2^395 : ℚ) : ℝ) := by
   have len : 2^25 ≤ 2^64 := by decide +kernel
-  exact gives_up_run (candidate_table R loaded) loaded Finset.subset_union_left
+  have nolost (h : Hash) : evalWithAnswerFn h (pure false : OracleComp HashSpec Bool) = false := by
+    simp [evalWithAnswerFn_pure]
+  exact gives_up_run (candidate_table R G loaded) loaded Finset.subset_union_left
     Finset.subset_union_right
     (fun h => Uniform2752.Loop.local_loop (job mark visit) m s len
-      (fun r => Uniform2752.Loop.message_eq loaded r) h (R.family h))
+      (fun r => Uniform2752.Loop.message_eq loaded r) h (G.family h (nolost h)))
+    (fun x => by first | exact readyStrong_start s mark visit _ x (nolost _) | exact ⟨⟨by simp, le_rfl⟩, trivial, nolost _⟩ | (dsimp only [candidate_table]; exact ⟨⟨by simp, le_rfl⟩, trivial, nolost _⟩))
 
 #print axioms candidate_table
 #print axioms gives_up_job_table

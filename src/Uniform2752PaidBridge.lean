@@ -190,10 +190,11 @@ def access2 (cj : RunJob s m D mark visit) : PaidLoop.Access St (D → BitVec 25
   ready n k st g := n ≤ 2^25 ∧ k ≤ 26 ∧ cj.ready n k st.1 (g, st.2)
   free n _ st g g' := Refresh.Free (cj.locked st.1) n (g, st.2) (g', st.2)
 
-theorem access2_start (cj : RunJob s m D mark visit) (T : Tariff) :
+theorem access2_start (cj : RunJob s m D mark visit) (T : Tariff)
+    (ready_start : ∀ x, cj.ready (2^25) 26 [] x) :
     (access2 cj).Start (loopAt T mark visit m s D) (2^25) 26 := by
   intro g
-  refine ⟨⟨Nat.le_refl _, Nat.le_refl _, cj.ready_start _⟩, ?_⟩
+  refine ⟨⟨Nat.le_refl _, Nat.le_refl _, ready_start _⟩, ?_⟩
   intro a b
   constructor
   · simp only [loopAt, bridge2]

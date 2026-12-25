@@ -12,9 +12,9 @@ run, `foot p stage`; the footprint `full p` of a fresh place is protected only f
 * `RunJob` : `CandidateJob` with `RunCovers` (the calls of the selected run under the hash of the
   table) in `move_covers` and `fresh_covers`;
 * `rates_run`, `moves_run`, `gives_up_run` : the same proofs with `eqFrame_run`, `Free.step_run`;
-* `RunReach`, `candidate_run`, `gives_up_job_run` : what is assumed about the visit, with
-  `foot : Place → Stage → Set D`, `outside_fail` along the failing run and `outside_full` for
-  every run. -/
+* `RunReach` (next module), `Gate`, `candidate_strong`, `gives_up_job_gate` (GiveUpReady): what is
+  assumed about the visit. `ready_start` is not a field of `RunJob`: it is an argument of
+  `gives_up_run` (it cannot hold at every `x` once `ready` records the key event). -/
 
 namespace Uniform2752.GiveUp
 open ShrincsGolf OracleComp OracleComp.EvalDist RiscvZkvm.Rv64
@@ -41,7 +41,6 @@ structure RunJob where
   seed_locked : ∀ fs, Refresh.Kept (locked fs) (seed s)
   safe : ∀ fs a, locked fs ⊆ keep fs a
   grow : ∀ fs p st, locked fs ⊆ locked ((p, st) :: fs)
-  ready_start : ∀ x, ready (2^25) 26 [] x
   ready_next : ∀ n k fs x, ready (n+1) (k+1) fs x → ∀ j g,
     RetryPrefix.Next k (RetryPrefix.attempt (job mark visit) m s D (2^25) n k fs x) j g →
       ready n j g x
@@ -177,13 +176,14 @@ theorem gives_up_run (cj : RunJob s m D mark visit) (loaded : Loaded s m)
     (sub : pool s ⊆ D)
     (covers : footprint (liftM (RetryPrefix.seeded (job mark visit) m s (2^25) 26) :
       OracleComp World (Option Out)) ⊆ D)
-    (loc : ∀ h, LocalStep s (2^25) 26 (RetryPrefix.driver (job mark visit) m s (2^25)) h) :
+    (loc : ∀ h, LocalStep s (2^25) 26 (RetryPrefix.driver (job mark visit) m s (2^25)) h)
+    (ready_start : ∀ x, cj.ready (2^25) 26 [] x) :
     Pr[fun o : Option Out => o.isNone = true |
         withRandomOracle (RetryPrefix.seeded (job mark visit) m s (2^25) 26)] ≤
       ENNReal.ofReal ((1/2^395 : ℚ) : ℝ) :=
   RetryPrefix.gives_up_tail (a := cj.access) (job mark visit) m s sub covers loc
     (moves_run cj loaded) (rates_run cj loaded) (by norm_num) (le_refl _) (by norm_num) (le_refl _)
-    cj.ready_start
+    ready_start
 
 end
 
