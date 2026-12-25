@@ -60,3 +60,33 @@ and `r ≤ 1/10^10` give a probability at most 2⁻³⁹⁵ by `RetryH.tail`.
 The proof still needs the job's locality, readiness, transition and
 averaged rate facts. Instantiating these for the candidate and relating
 the actual signing image to this event remain separate obligations.
+
+## From the sign run to the failure budget
+
+[SignRetryPrefix2752.lean](../src/SignRetryPrefix2752.lean) takes the
+initial weight to be one when the shared key event is absent and zero
+otherwise. `key_prefix` requires the key queries to be disjoint from the
+message family and preserved by the first refresh on eligible inputs.
+`Signing.key_mass` identifies the mean of that weight with the probability
+that the key event is absent. For `s = 1 - 1/120000`, `r = 1/10^10`
+and at most 2⁶⁴ attempts, `Signing.joint` uses the message loader and
+the read, transition and averaged rate conditions in `Signing`. If
+signing failure implies exhaustion on eligible inputs, it gives
+
+```
+Pr[key event absent and no output] ≤ Pr[key event absent] · H s r fuel slots.
+```
+
+At 2²⁵ attempts and 26 slots, `Signing.sign_failure_le` uses a visit
+simulation and a checked cycle plan. `Signing.run_failure_le` uses the
+[counter paths](../src/SignVisitRun.lean) directly. Both require the
+cycle bound to be strictly below `CYCLE_LIMIT` and give 2⁻³⁹⁵ for the
+joint event. Neither assumes a retry cap on every fixed outside table.
+
+[`averageOfRuns`](../src/SignRetryEvidence2752.lean) uses the counter
+paths to build [`AverageEvidence`](../src/Assembly2752.lean). The caller
+supplies the signing cost moment and a bound of 717/2¹⁴² on the key
+event. [`top_search_frames`](../src/HonestTopBudget.lean) charges that
+event once and the remaining bound once per message. Applying this to
+an image still requires its layout, execution paths and the hypotheses
+of `Signing` for each key and message.
