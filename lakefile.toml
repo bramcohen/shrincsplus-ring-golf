@@ -3348,6 +3348,7 @@ globs = [
   "Uniform2752ToTreesInj",
   "Uniform2752TopCaps",
   "Uniform2752TopCombine",
+  "Uniform2752TopExit",
   "Uniform2752TopKey",
   "Uniform2752TopLocal",
   "Uniform2752TopNode",
