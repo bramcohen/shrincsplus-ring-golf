@@ -57,7 +57,7 @@ theorem Receipt.small {guide : Guide} {F Y C G E D : ℚ} (r : Receipt guide F Y
     rw [splitTotal]
     linarith only [r.triple, r.other, r.gap]
   have low := lowBill exactValid (C := Y + C + G) (L := E) (R := F + 123/1000)
-    (lo := F + 123/1000 + Y + C + G + E + 9199/1000) budget r.late ret (by linarith only)
+    (lo := F + 123/1000 + Y + C + G + E + 9199/1000) budget r.late ret (le_of_eq (by ring))
   rw [le_div_iff₀ (by norm_num : (0:ℚ) < 10^6)] at low
   linarith only [low]
 
