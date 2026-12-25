@@ -3282,6 +3282,7 @@ globs = [
   "Uniform2752OrderAgrees",
   "Uniform2752OrderAgrees2",
   "Uniform2752OwnerClash",
+  "Uniform2752OwnerCovers",
   "Uniform2752OwnerLow",
   "Uniform2752OwnerShortage",
   "Uniform2752OwnerTreeFacts",
