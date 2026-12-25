@@ -75,7 +75,7 @@ rest on such a leaf alone). `[~]` partly there: the note says how (written
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 25 December: 48 of 350 leaf items checked; 116 more partly there; 186 not done (section 3 was re-read against source and expanded on 25 December).**
+**Count, 25 December: 48 of 350 leaf items checked; 118 more partly there; 184 not done (section 3 was re-read against source and expanded on 25 December).**
 Leaf items are the lines with no sub-items under them: a checkbox line is a leaf unless the next checkbox line below it is more deeply indented (plain bullets and prose in between are ignored).
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -209,9 +209,9 @@ The same audit lists cross-note inconsistencies to fix in the notes: one quantit
   - [~] wire delta zero with the screen in, on the current layout: reproduced; the layout in the script matches the Lean definitions (`NewTop.rad`, `ls`, `fits`; `highs`) by reading; total 22,023.99348 bits, 0.00652 under 22,024 Evidence: private repository, bramcohen/w2-reduction:Uniform2753R1Audit.md:3-5 with Uniform2753R1Audit.py; not yet shown: the 22,023.99348 total computed, not restated.
   - [~] retry bound at `2^25` with the screened quotas: recomputed, passes; reproduced (the constants it uses are not yet checked against the Lean statements) Evidence: private repository, bramcohen/w2-reduction:Uniform2753R1Guard.md:11-26 and Uniform2753ScanLength.md:9, :18; not yet shown: a second party's reproduction on record.
   - [~] the script's census matches the Lean definitions term by term, including the digit `skipOK_iff` misses at the last layer (by reading) Evidence: private repository, bramcohen/w2-reduction:Uniform2753R1Audit.md:7-11; src/Alias29ColumnFamilyBounds.lean:13 (`skipOK_iff`); not yet shown: the `skipOK_iff` last-layer misses in the correspondence note.
-  - [ ] the screened predicate defined in Lean (the "at most two local tops" conjunct exists only in notes and script)
+  - [~] The screened predicate is defined on this branch in [Uniform2753CountScreen.lean](../src/Uniform2753CountScreen.lean). `screened_iff` proves that it checks the digit bounds and sum, visits every required pair and permits at most two zero starts. `cut_matters` gives an HT3 word for which the uniform-width count misses a start. `counts` in [Uniform2753ScreenCensus.lean](../src/Uniform2753ScreenCensus.lean) proves all four screened cardinalities from the predicate.
   - [ ] retry bound and signing cycle model re-priced with the screen (the old search-budget gate fails on all four layers; replacement ceilings proposed)
-  - [ ] new search and budget proofs
+  - [~] New search and budget proofs on this branch. [Uniform2753ScreenDraw.lean](../src/Uniform2753ScreenDraw.lean) proves the carry capacity, exact draw fractions and `search_bound` for any bijective unranking of the original words. [Uniform2753ScreenRates.lean](../src/Uniform2753ScreenRates.lean) proves the four stage inequalities and the revised offer multipliers. The independent-draw model still needs a link to the actual search and a proof of the full signing budget. Run `lake build +Uniform2753ScreenDraw` to check all five modules without excluded tables.
 - [ ] 1.4 Narrowed accepted index range: choose the cutoff `u` (last, after the signing model prices the skip rule)
 - [ ] 1.5 Resource estimates
   - [ ] 1.5.1 Signing (2,753 point): static cycle model inside the cap (7.2 B cycles spare) at signer search `2^25` Evidence not found on 23 December; unchecked pending a citation.
