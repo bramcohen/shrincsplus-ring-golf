@@ -91,3 +91,12 @@ floor  machine experiment at 2,752  <=  Q / 2^127 for Q < 3
 
 The reader's recommendation, adopted as an item: pin the win probability in the top statement's signature to an experiment over a 2,752 ideal program, or say in the glue that the split is not yet meaningful.
 
+---
+
+## Follow-up checks on the "provable now" list (same reader, 25 December, nothing built)
+
+- **The lower covers.** The cover plug is parametric with no concrete instance. Its inputs are per-site reads, the full joins, a packing condition and an inclusion of the failure event; a companion module reduces the inclusion to a small structure of tree facts, which its own header says need the real tree construction that main does not contain. These are model and tree facts, not image facts.
+- **The call floor.** Provable from lemmas already on main, with nothing blocking: the experiment's call count is by definition the number of oracle queries of the run, the key generation evidence's "at least 3 calls" is about the same count after one lockstep lemma, and so `floor` needs only the key evidence the top statement already takes. (The run's compression count is a different, larger number and is the wrong one to use.)
+- **The seam.** The two conditioning constants have identical binders and bodies; equality should hold by reflexivity. The real seam is the lift from one key and message to all.
+- **The frame-failure cover: the pointwise form is the wrong statement.** No image term enters it; it is mathematics about the model visit. But a header already on main argues the pointwise form fails: a stage can read coordinates locked by earlier failures, and on tables where those are bad the retry happens for every redraw, which would force the visit's failure probability to 1. The reader agrees with that argument provided such ready states exist, which was not checked; the numeric side of the header's argument has a slip (it quotes the visit bound as 1.83e-12 where the theorem gives 1.83e-6) and does not stand. Two replacements exist on main (an averaged form with the rate as a parameter, and a form requiring the footprint to avoid locked coordinates); neither is connected to the visit or the rates yet. So in the chain above, the `fresh` hypothesis and the gate field that supplies it should be read as "to be restated", not "to be produced".
+
