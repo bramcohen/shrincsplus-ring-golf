@@ -3181,6 +3181,7 @@ globs = [
   "Uniform2752LightSparseTerminal",
   "Uniform2752LightSplitBridge",
   "Uniform2752LightStageAmounts",
+  "Uniform2752LightStartTerminal",
   "Uniform2752LightStepInitial",
   "Uniform2752LightStockPrefix",
   "Uniform2752LightStockRow",
