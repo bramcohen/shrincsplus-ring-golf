@@ -16,7 +16,7 @@ gates and the checks by `decide +kernel`, and the per-layer search bound `stage`
 
 A wide row is a second `Data`, checked the same way. -/
 namespace Uniform2752.Bridge
-open Alt131 Alias29.SearchCost
+open Alt131
 noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

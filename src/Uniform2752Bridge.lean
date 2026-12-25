@@ -1,5 +1,5 @@
-import Uniform2754Offer
-import Alias29Miss
+import Alt131
+import Uniform2753ScreenRates
 
 /-! The per-layer search bound at 2,752, with the layer numerals as parameters.
 
@@ -10,19 +10,25 @@ Port of the private `Uniform2753Bridge` (`loss`, `chance`, `skip`, `tape`, `reje
 is the hypothesis `Checks d i`, and `stage` is stated for any data that satisfies it.  The 2,752
 numerals and the two `decide +kernel` checks belong to a separate module that instantiates `Data`.
 
-The module is arithmetic on bare numerals; it does not link `Data` to a census or a signer.
+The missed-offer certificate rounds the initial miss probability up
+to a multiple of 2^-64. The public `powUpper` then rounds each recursive
+step up to a multiple of 2^-80. This replaces `pwU` and the excluded
+tables behind Alias29Miss, preserving the stage inequality and row inputs.
+
+The module is arithmetic on rows; the rows are tied to censuses in `Uniform2752SearchRows`.
 It is NOT layout-free: `chance` uses `Alt131.KH`, which has `A = 131`, `loss` uses `Alt131.ER`,
 `rate` uses `Alt131.B`, and `pL` is `Alt131.pL`, the target of the `Alt131.q` row whose digit
 sums are 435, 396, 435, 396.  That target `pL` is inherited from `Alt131`, not derived for the
 2,752 candidate. -/
 namespace Uniform2752.Bridge
-open Alt131 Alias29.SearchCost
+open Alt131
+open Uniform2753.CountScreen.Rates (powUpper pow_le_upper)
 noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option exponentiation.threshold 10000
 
-/-- The layer numerals: `NX` all words, `NS` strict words, `CT` and `SR` the carry and skip
+/-- The layer numerals: `NX` all words, `NS` words passing the chosen screen, `CT` and `SR` the carry and skip
 ratios of the gates, `Q` the skip bound in units of `10^-7`, `O` the number of offers. -/
 structure Data where
   NX : ℕ → ℕ
@@ -36,8 +42,9 @@ def loss : ℕ → ℚ
   | 0 => 39/2^36 + 1/2^80
   | i+1 => 1/2^(ER i) + 1/2^86
 def chance (d : Data) (i : ℕ) : ℚ := ((KH * d.NS i : ℕ) : ℚ) / 2^144
-def skip (d : Data) (i : ℕ) : ℕ := S - (KH * d.NS i * S / 2^144)
-def tape (d : Data) (i : ℕ) : ℚ := (pwU (skip d i) 22 (d.O i) : ℚ) / S
+def scale : ℕ := 2^64
+def skip (d : Data) (i : ℕ) : ℕ := scale - (KH * d.NS i * scale / 2^144)
+def tape (d : Data) (i : ℕ) : ℚ := powUpper ((skip d i : ℚ) / scale) 22 (d.O i)
 def reject (d : Data) (i : ℕ) : ℚ := ((d.NX i - d.NS i : ℕ) : ℚ) / d.NX i
 def rate (d : Data) (i : ℕ) : ℚ := 1/2^(B i) + (d.Q i / 10^7)^14
 
@@ -49,7 +56,7 @@ def Gates (d : Data) (i : ℕ) : Prop :=
 
 /-- The checks of one layer (the 2,753 `checks`). -/
 def Checks (d : Data) (i : ℕ) : Prop :=
-  chance d i ≤ 1 ∧ (1-chance d i)*S ≤ skip d i ∧ d.O i < 2^22 ∧
+  chance d i ≤ 1 ∧ (1-chance d i)*scale ≤ skip d i ∧ d.O i < 2^22 ∧
     loss i + tape d i + (reject d i)^14 ≤ rate d i ∧
     rate d i ≤ pL i ∧ pL i * ((2^B i-1 : ℕ) : ℚ) ≤ 1
 
@@ -59,12 +66,13 @@ instance (d : Data) (i : ℕ) : Decidable (Checks d i) := by unfold Checks; infe
 theorem tape_bound (d : Data) {i : ℕ} (hc : Checks d i) :
     (1-(chance d i:ℝ))^(d.O i) ≤ (tape d i : ℝ) := by
   obtain ⟨h1,hb,ht,_⟩ := hc
-  have h := (Rat.cast_le (K:=ℝ)).mpr hb
-  push_cast at h
-  unfold tape
-  push_cast
-  rw [le_div_iff₀ S_pos]
-  exact pwU_ge (sub_nonneg.mpr (by exact_mod_cast h1)) h 22 _ ht
+  have h : 1 - chance d i ≤ (skip d i : ℚ) / scale :=
+    (le_div_iff₀ (by norm_num [scale])).mpr hb
+  have e := (Rat.cast_le (K := ℝ)).mpr
+    ((pow_le_pow_left₀ (sub_nonneg.mpr h1) h (d.O i)).trans
+      (pow_le_upper _ ((sub_nonneg.mpr h1).trans h) 22 _ ht))
+  push_cast at e
+  exact e
 
 /-- The per-layer search bound: the loss, the tape and the rejection of the 14 tries add up to
 at most `pL i`. -/

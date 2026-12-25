@@ -3,17 +3,17 @@ import Uniform2752Bridge
 /-! The wide row at the 2,752 candidate: the wider screen (`Covers`, `goodWords.card = newNS`
 of the 2,753 counts) as one row of numerals.  WHICH screen the 2,752 signer runs is an OPEN
 choice (the doc of `Uniform2752Search`, PR 62, says strict); this module does not assert it.
-It is arithmetic on bare numerals: nothing here links `Data` to a `Row`, a census or a signer.
+The row is tied to a census by `Uniform2752SearchRows.wide_eq`.
 
 * layers 1 to 3 are the 2,753 `newNX`, `newNS`, `newCT`, `newQ`, `newSR`, unchanged
   (`Q = 259, 243, 253`);
 * layer 0 at digit sum 435: `NX = 3200990800998976256042389329134010`, wide
-  `NS = 3200914182898625213661543311174583` (transcription of the Lean rule, being double
-  checked), `CT = 54398`, `Q = 240` (the ceiling of `10^7 (NX - NS) / NX`), `SR = 11920353438`
+  `NS = 3200914182898625213661543311174583` (proved by the census in
+  `Uniform2752SearchRows`), `CT = 54398`, `Q = 240` (the ceiling of `10^7 (NX - NS) / NX`), `SR = 11920353438`
   (the least integer satisfying the last gate), `O = 722181`.
 -/
 namespace Uniform2752.Bridge
-open Alt131 Alias29.SearchCost
+open Alt131
 noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
