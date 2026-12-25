@@ -80,3 +80,10 @@ Flipping $a$ or $b$ moves one modulus `16` (`h = 536,576`) between `HT1`/`HT3` a
 | **`2,752` candidate (`K = 5713, T = 75723, CT_0 = 54398`) — Split Low/High** | **`20,392.00000000`** | **`1,623.97697054`** | **`22,015.97697054`** | **`22,016` (`2,752` B)** | **`+0.02302946`** |
 | `2,752` candidate (`CT_0 = 54398`) — Flat unaligned carry quotients | — | — | `22,015.97697054` | `22,016` (`2,752` B) | **`+0.02302946`** |
 | `2,752` candidate (`CT_0 = 53875`, keeping $\prod \text{CT} < 2^{63}$) | `20,392.00000000` | `1,623.99090819` | `22,015.99090819` | `22,016` (`2,752` B) | **`+0.00909181`** |
+
+---
+
+## Addendum: the carry source decides between two encodings
+
+The layout above sends the four leaf siblings whole and folds the carries into field 139. A later note ([SignerMap2752.md](SignerMap2752.md), section 3.2) points out what that implies: the search's carry can then no longer be the sibling's remainder by the carry modulus, as in the current signer; it has to be taken from the top quotient, fixed at the start of the attempt. The same note gives a second encoding that keeps the current carry (remainder of the sibling, quotient sent): field 139 whole with a 62-bit low strip and high radix 190,214,365, and the four quotients with low strips of 101, 100, 100, 101 bits and high radices 1263, 1237, 1233, 1242. It keeps the 2,549-byte low block and totals 22,015.97888 bits (0.0211 spare; recomputed independently). Which of the two a 2,752 signer uses is open; the second changes less of the existing code and of the proved search contract's premises.
+
