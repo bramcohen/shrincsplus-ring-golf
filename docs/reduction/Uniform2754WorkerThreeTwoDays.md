@@ -20,6 +20,11 @@ day. Let N be the number on center at t+2 and let v be
 nonnegative and nondecreasing. Count clipping and any fixed
 extra count can be included in v.
 
+The load range includes the unpadded bucket in
+[swappedFee](../../src/Uniform2754ChainThreeFold.lean#L30-L32),
+where i belongs to Fin 25 and the bucket size is i.val+4.
+A suffix with an additional owner can exceed this range.
+
 Write a=1/1024, c=q(q−1)a²/4, w=c/4. Use this independent
 transition per helper for the comparison.
 
@@ -128,6 +133,18 @@ and the total is at most 8192 for each profile. This proves
 the mixture claim in §2 and preserves the joint occurrence
 of H₀ with the next hit or entry.
 
+The [trajectory audit](scripts/Uniform2754WorkerThreeCoverage.py)
+computes the parent sets directly from both children of
+each of the 2049 sites. With the target translated to zero,
+it checks every off-center start, both target and helper
+turns and both rank bits. On each of the 131,072 paths the
+assigned category contains all physical hits and alternate
+bits and has exactly the physical exit status. It also
+reconstructs the mass table for each of the four target
+patterns and three profiles after removing the shared
+outcome below. The probability bounds on the entry history
+are still the separate counting argument of §2.
+
 ## 4. Removing shared outcomes and checking all exit values
 
 First condition on the paths of helpers already on center.
@@ -174,10 +191,12 @@ the shared outcomes and profile mixtures proves §1.
 Run from `docs/reduction` with Python 3.11 or later.
 
 ```sh
+python3 -IB scripts/Uniform2754WorkerThreeCoverage.py
 python3 -IB scripts/Uniform2754WorkerThreeTwoDays.py
 ```
 
-The two lines should read `repeat 395560` and `change 395560`.
+The first script reports 131072 trajectories and 12 mass
+tables. The second prints `repeat 395560` and `change 395560`.
 The argument can be averaged over whole histories and rank
 patterns. Two successive applications do not automatically
 give a four-day comparison. A witness on the last day can

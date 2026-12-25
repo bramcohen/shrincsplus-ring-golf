@@ -65,6 +65,12 @@ From 1024 take turns 1,0,1. This helper enters the center,
 stays while sending on day 14, and visits site 1 on day 15.
 The day-14 rank comparison passes with probability at least
 one half by symmetry of two independent identical words.
+Indeed the site and turn conditions are invariant under
+replacement of either current word. Applying weight_word
+to both tickets gives independent identically distributed
+day-14 digits U and V. Exchanging them gives
+P(U≥V)=(1+P(U=V))/2. The lower bound here averages over
+these words and need not hold for fixed failing digits.
 The four specified turns cost a factor 1/16. The six label
 orders are disjoint, so
 
