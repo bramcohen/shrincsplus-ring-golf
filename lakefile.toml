@@ -3365,6 +3365,7 @@ globs = [
   "Uniform2752TraceImage",
   "Uniform2752TracePrefix",
   "Uniform2752Tree",
+  "Uniform2752TreeBlocksLower",
   "Uniform2752TreeCostArith",
   "Uniform2752TreePrice",
   "Uniform2752TreeSites",
