@@ -2446,6 +2446,8 @@ globs = [
   "RunOutputFailure",
   "RunPreservesCost",
   "Runner",
+  "SaltBlockExample",
+  "SaltBlockSteps",
   "Schedule",
   "Scheduled",
   "SeamClasses",
