@@ -25,6 +25,35 @@ child uses 18 + 6 + 6 = 30 calls. The parent pays one call per read
 plus each child's cost for the number of outputs actually read. The
 full charge is 162 + 30 + 30 = 222.
 
+## Ordered child reads
+
+[LazyPairScan.lean](../src/LazyPairScan.lean) gives a first-pass join that
+can stop and resume. Each read pulls one child entry and compares it with
+the opposite buffer in arrival order. If one read finds several matches,
+the caller takes the requested prefix and the rest stay available.
+
+For example, take left entries 2, 4, 3 and right entries 0, 6, matching
+on parity. The fourth read brings in 6 and discovers (2, 6) then (4, 6).
+A request for three pairs returns through (2, 6) and leaves (4, 6) in
+the buffer. Raising the request to four needs no more reads. Asking for
+five consumes the last left entry and still returns only four pairs.
+
+[LazyPairCounts.lean](../src/LazyPairCounts.lean) proves that the length
+of the discovery list after each half-step equals `Pair.cntP`, including
+repeated labels. Consequently `reads_eq` gives exactly `Pair.used` reads.
+The returned pairs are the first requested pairs of the full discovery
+list, or all of it on shortage. `stable` allows either unread suffix to
+change. `resume` gives the same final buffers as a direct request for
+the larger total.
+
+[LazyPairSites.lean](../src/LazyPairSites.lean) uses both buffer lengths in
+`ht1_cost` under the same good-child and fresh-draw hypotheses as
+`raw_full_bound`. For the [lower-tree shortage tests](JoinTails2752.md),
+`Order.short_iff` identifies a short output with `Fixed.short`. Each child
+must enumerate its fixed address set exactly once. Its order may depend on
+the answers for this last result, since a shortage exhausts both lists.
+The cost estimate uses the specified 81 + 81 order.
+
 ## Computing the bound
 
 For t requested outputs and p pairs formed, the match count has mean
@@ -63,8 +92,9 @@ and freshness, price other child combinations and higher joins, and
 relate the charged calls to compression blocks. The cost of searching
 the resulting offers is separate.
 
-Run `lake build +Uniform2752ShortCost`. The module computes the entries
-from the public parameters. To inspect the whole table, import
+Run `lake build +LazyPairSites` to check the scan and both applications.
+`Uniform2752ShortCost` computes the entries from the public parameters.
+To inspect the whole table, import
 `Uniform2752ShortCost` and run the following Lean command.
 
 ```lean
