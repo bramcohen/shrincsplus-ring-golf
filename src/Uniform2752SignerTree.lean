@@ -1,6 +1,7 @@
 import Uniform2752Trees
 import Uniform2752SignerShapes
 import Uniform2752Loop2752
+import Uniform2752Fold
 
 /-! Statement and proofs; built by the lead before landing.
 
@@ -198,6 +199,53 @@ theorem entryBytes_two :
     entryBytes (signerTree 2) = 4752768 ∧ 4177920 < entryBytes (signerTree 2) ∧
       entryBytes (signerTree 2) - 4177920 = 574848 := by decide +kernel
 
+/-! ### (2e) `entryBytes` is 24 times `Tr.hard` -/
+
+theorem subBytes_eq_hardAt : ∀ t : Tr, subBytes t = 24 * Tr.hardAt t
+  | .tip _ => rfl
+  | .join _ _ l r => by
+    simp only [subBytes, Tr.hardAt, subBytes_eq_hardAt l, subBytes_eq_hardAt r]
+    omega
+
+theorem entryBytes_eq_hard : ∀ t : Tr, entryBytes t = 24 * Tr.hard t
+  | .tip _ => rfl
+  | .join _ _ l r => by
+    simp only [entryBytes, Tr.hard, subBytes_eq_hardAt l, subBytes_eq_hardAt r]
+    omega
+
+theorem hard_zero : Tr.hard (signerTree 0) = 186716 := by
+  have h := entryBytes_eq_hard (signerTree 0)
+  have e := entryBytes_zero.1
+  omega
+
+theorem hard_one : Tr.hard (signerTree 1) = 200064 := by
+  have h := entryBytes_eq_hard (signerTree 1)
+  have e := entryBytes_one.1
+  omega
+
+theorem hard_two : Tr.hard (signerTree 2) = 198032 := by
+  have h := entryBytes_eq_hard (signerTree 2)
+  have e := entryBytes_two.1
+  omega
+
+/-! ### (2f) The tips against `Fold.mNonce` (8, 3, 8) -/
+
+/-- Tip width at the end of the left spine is `mNonce`. -/
+theorem tip_eq_mNonce : ∀ i : Fin 3,
+    tipWidthLeft (signerTree i) = Uniform2752.Fold.mNonce i.val := by
+  intro i
+  match i with
+  | ⟨0, _⟩ => exact tipWidth_zero
+  | ⟨1, _⟩ => exact tipWidth_one
+  | ⟨2, _⟩ => exact tipWidth_two
+
+/-- HT1 short branch: its tip (last cap of the path) is also `mNonce 1 = 3`. -/
+theorem tip_short_eq_mNonce :
+    (capsPath [true, true, true, true] (signerTree 1)).getLast? =
+      some (Uniform2752.Fold.mNonce 1) := by
+  rw [capsPath_one_short]
+  rfl
+
 /-! ### (3) `shape2752` against `shape` -/
 
 theorem mTop2752_eq (l : ℕ) (h : l ≠ 1) :
@@ -245,6 +293,12 @@ theorem htShape2752_eq (l : ℕ) (h : l ≠ 1) :
 #print axioms entryBytes_zero
 #print axioms entryBytes_one
 #print axioms entryBytes_two
+#print axioms entryBytes_eq_hard
+#print axioms hard_zero
+#print axioms hard_one
+#print axioms hard_two
+#print axioms tip_eq_mNonce
+#print axioms tip_short_eq_mNonce
 #print axioms shape2752_eq
 #print axioms htShape2752_eq
 
