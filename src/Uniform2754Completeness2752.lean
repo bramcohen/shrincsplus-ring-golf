@@ -17,13 +17,14 @@ lists exactly what remains.  The hypotheses, with what supplies each:
 * `keygen_total`: the ideal keygen returns a key for every hash and secret key
   (`Uniform2754KeptKeygen.Total` for the concrete code).
 * `issued_verified`: for every hash, if ideal keygen gives `pk` and ideal sign gives `sig`
-  then ideal verify accepts (`Uniform2754KeptVerifySign`: `Honest`, or the ported chain
-  `issued_verified`).
+  then ideal verify accepts (`Uniform2754KeptVerifySign`: `Honest`).  No theorem of that name
+  exists on main yet: the chain `issued_verified` of the 2,753 tree is to be ported.
 * `f`, `a`, `b` with `ha`, `hb`, `le`, `unit`, `start`, `stop`, `recurrence`, and `loop`:
   the retry loop table `f` for the real loop at fuel `2^25` and `26` rejections, and the
   bound of the event "not lost, gave up, within the cycle cap" by `f (2^25) 26`
-  (`Uniform2754RetryBridge.envelope25`, `ofReal_f_le389`).  The conditions on `a`, `b` are the
-  tight-shaped statement for the candidate masks.  NEW numeric input.
+  (`Uniform2754RetryBridge.envelope25`, `ofReal_f_le389`).  Lean does NOT tie `a`, `b` to the
+  candidate masks: all the content sits in the `loop` hypothesis (`f = 0`, or `f n k = R^n`,
+  satisfies the bundle `ha ... recurrence`).  NEW numeric input.
 * `cap`, `ρ`, `M`, `hρ`, `capMoment`, `room`: the cycle-cap tail by the Markov step
   (`Uniform2754CompletenessTails.cap_tail`): the moment bound
   `Pr[cap < cycles] * ρ^cap ≤ M` and `M * 2^388 ≤ ρ^cap`.
