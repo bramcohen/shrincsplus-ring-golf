@@ -66,8 +66,9 @@ open Uniform2752.JoinPrice
 #eval IO.println (toString ((List.range 345).map (price 32 280 (bill HT1.tiers HT1.tiers))))
 ```
 
-Using these bounds in the signing budget still requires identifying
-the actual child shapes, proving their prices for the requested
-prefixes, ensuring list availability and freshness, and accounting for
-the surrounding service and the compression blocks per call. No placement
-or multiplicity of a particular child combination is assumed.
+The [short branch](HT1TreeCost2752.md#exponential-price-of-the-short-branch)
+uses these tiers at positions 30 and 31. `JoinPrice.Raw.compose` extends
+the calculation to raw draws reduced modulo 32 and then prices the
+parent with modulus 131. Applying the result to the signer still requires
+list availability, freshness, the surrounding service costs and the
+compression blocks per call.
