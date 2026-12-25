@@ -120,16 +120,55 @@ then store the three live words at 0, 16 and 24 relative to x10. -/
 def pack : List (BitVec 32) := [
   0xff853883, 0x028f9e13, 0x01c8e8b3, 0x0116e8b3, 0x01153023, 0x00653823, 0x00753c23]
 
-/-- Read three words, REMU by the radix in x29, update the node
-in x6/x7/x31, increment x13 by x30 and decrement x16. -/
-def update : List (BitVec 32) := [
-  0x00063303, 0x00863383, 0x01063883, 0x03d8f8b3, 0x00739393, 0x0073d393,
-  0x03989f93, 0x01f3e3b3, 0x0078df93, 0x01e686b3, 0xfff80813]
+/-- Without a row, x16 counts rounds. With a row it points one
+halfword past the next selector, reaching the row base at zero. -/
+def counter (row : Option Word) (n : Nat) : Word :=
+  match row with
+  | none => BitVec.ofNat 64 n
+  | some base => base + BitVec.ofNat 64 (2*n)
 
-def code : List (BitVec 32) := pack ++ [0x73] ++ update
+def decrement (row : Option Word) : Word :=
+  match row with
+  | none => 0xffffffffffffffff
+  | some _ => 0xfffffffffffffffe
+
+theorem counter_step (row : Option Word) (n : Nat) :
+    counter row (n+1) + decrement row = counter row n := by
+  cases row with
+  | none =>
+    rw [counter, counter, ← bv_ofNat_add, BitVec.add_assoc,
+      show BitVec.ofNat 64 1 + decrement none = 0#64 by decide, BitVec.add_zero]
+  | some base =>
+    rw [counter, counter, Nat.mul_succ, ← bv_ofNat_add,
+      BitVec.add_assoc base, BitVec.add_assoc,
+      show BitVec.ofNat 64 2 + decrement (some base) = 0#64 by rw [decrement]; decide, BitVec.add_zero]
+
+/-- The two programs differ only in the immediate of the final
+ADDI x16,x16. Both use REMU with x29 and advance the header by x30. -/
+def answer (row : Option Word) : List (BitVec 32) := [
+  0x00063303, 0x00863383, 0x01063883, 0x03d8f8b3, 0x00739393, 0x0073d393,
+  0x03989f93, 0x01f3e3b3, 0x0078df93, 0x01e686b3,
+  if row.isSome then 0xffe80813 else 0xfff80813]
+
+def body (row : Option Word) : List (BitVec 32) := pack ++ [0x73] ++ answer row
+
+def update := answer none
+def code := body none
 
 shrincs_block pre := symRun {} pack 0x1000#64 8
 shrincs_block post := symRun {} update 0x1000#64 12
+shrincs_block post2 := symRun {} (answer (some 0)) 0x1000#64 12
+
+/-- Share the symbolic state for the ten instructions before ADDI.
+The symbolic executor checks both concrete encodings below. -/
+def ending (row : Option Word) : Result :=
+  { post.res with st.regs.r16 := .bin .add (.reg .x16) (.c (decrement row)) }
+
+theorem answer_run (row : Option Word) :
+    symRun {} (answer row) 0x1000#64 12 = some (ending row) := by
+  cases row
+  · exact post
+  · exact post2
 
 theorem counts : pre.res.steps = 7 ∧ pre.res.cycles = 7 ∧
     post.res.steps = 11 ∧ post.res.cycles = 14 ∧ code.length = 19 :=
@@ -138,5 +177,7 @@ theorem counts : pre.res.steps = 7 ∧ pre.res.cycles = 7 ∧
 #print axioms Represents.parts
 #print axioms result_rep
 #print axioms header_word
+#print axioms counter_step
+#print axioms answer_run
 #print axioms counts
 end Alias29.U2752.FoldRound
