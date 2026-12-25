@@ -32,17 +32,17 @@ theorem footprint_iff (m : Message) (d r : Salt) (a : BitVec 256) (q : Query) :
   simp [k]
 
 theorem valid_reads (l : Loaded s m) (len : top ≤ 2^64) (h : Hash) :
-    Reads (reread m 0) s m top h := by
-  intro n hn fs p salt raw pick q hq _
+    VisitReads (reread m 0) s top h := by
+  intro n hn a p q hq _
   cases p
   rw [footprint_iff, add_zero] at hq
   exact ⟨top-(n+1), by omega, hq.trans (nonce_index l len h n hn)⟩
 
 theorem future_rejected (l : Loaded s m) (h : Hash) :
-    ¬ Reads (reread m 1) s m 2 h := by
+    ¬ VisitReads (reread m 1) s 2 h := by
   intro hr
   let r := nonce (baseOf s h) 2 1
-  obtain ⟨i,hi,e⟩ := hr 1 (by decide) [] () rfl (msg (r+1) m)
+  obtain ⟨i,hi,e⟩ := hr 1 (by decide) 0 () (msg (r+1) m)
     ((footprint_iff _ _ _ _ _).mpr rfl) ⟨r+1,(message_eq l _).symm⟩
   have z : i = 0 := by omega
   subst i
@@ -67,13 +67,13 @@ theorem selected {P A : Type} (j : Job P A) (l : Loaded s m) (len : top ≤ 2^64
     (p : P) (a : A) (sel : j.select fs v = some p)
     (hv : evalWithAnswerFn (reveal s h (top - (n+1)) v)
       (j.visit (nonce (baseOf s h) top n) v p) = .inr a) :
-    sampled s top (fixedVisit j s m top) n k (h,fs) v = .issue := by
+    sampled s top (stepOf j m s top) n k (h,fs) v = .issue := by
   rw [sampled_visit j l len n hn]
   simp only [sel, hv]
 
 theorem always_issues (l : Loaded s m) (len : top ≤ 2^64)
     (n : ℕ) (hn : n < top) (k : ℕ) (x : Hash × History Unit) (v : BitVec 256) :
-    sampled s top (fixedVisit (reread m 0) s m top) n k x v = .issue := by
+    sampled s top (stepOf (reread m 0) m s top) n k x v = .issue := by
   obtain ⟨h,fs⟩ := x
   have eq : reveal s h (top - (n+1)) v (msg (nonce (baseOf s h) top n) m) = v := by
     rw [nonce_index l len h n hn]
@@ -82,8 +82,8 @@ theorem always_issues (l : Loaded s m) (len : top ≤ 2^64)
 
 theorem rate_of_issue {S A : Type} [Fintype A] [Nonempty A] (visit : Visit S A) (slots : ℕ)
     (issues : ∀ n < top, ∀ k x v, visit n k x v = .issue) :
-    Valid visit (fun _ => True) top slots .absolute := by
-  apply Valid.of_absolute
+    AbsoluteRates visit (fun _ => True) top slots := by
+  constructor
   · intro n hn k _ x _
     simp only [issues n hn, skipped]
     rw [Fintype.expect_const]
@@ -97,15 +97,18 @@ theorem rate_of_issue {S A : Type} [Fintype A] [Nonempty A] (visit : Visit S A) 
     trivial
 
 theorem current_rate (l : Loaded s m) (len : top ≤ 2^64) (slots : ℕ) :
-    Valid (sampled s top (fixedVisit (reread m 0) s m top)) (fun _ => True)
-      top slots .absolute := by
+    AbsoluteRates (sampled s top (stepOf (reread m 0) m s top)) (fun _ => True)
+      top slots := by
   exact rate_of_issue _ slots (always_issues l len)
 
 theorem current_bound (l : Loaded s m) :
-    Pr[fun v => v.isNone = true | withRandomOracle (seeded (reread m 0) s m (2^25) 25)] ≤
-      (1:ENNReal)/2^395 :=
-  absolute _ l (by decide +kernel) le_rfl le_rfl _ (current_rate l (by decide +kernel) 25)
-    (fun _ => trivial) (valid_reads l (by decide +kernel))
+    Pr[fun v : Option Unit => v.isNone = true | withRandomOracle
+      (hQuery (seed s) >>= fun a => loop (reread m 0) m (start a) (2^25) 25 (2^25) 0 [])] ≤
+      (1:ENNReal)/2^395 := by
+  have len : 2^25 ≤ (2:ℕ)^64 := by decide +kernel
+  refine (gives_up_le s _ m len le_rfl le_rfl (message_eq l) (fun _ _ => True)
+    (fun _ => trivial) (fun _ => current_rate l len 25) (valid_reads l len)).trans ?_
+  norm_num [ENNReal.ofReal_div_of_pos, ENNReal.ofReal_pow]
 
 #print axioms current_bound
 #print axioms future_rejected
