@@ -284,3 +284,9 @@ Of that security statement's sixteen hypotheses, by grep for producers of any in
 
 One small fact from the same read: reading the output at a shorter width is exactly a prefix of the longer read (from the definition; a per-byte lemma exists on main, the prefix form is not stated).
 
+**The end statements at 2,752 (a further read; sources only).** Two theorems conclude security or the certificate at the 2,752 size, both in the leaf glue module, and both are wrappers: they take an abstract win-probability function, a link hypothesis (the experiment's win probability is at most that function), a leaf hypothesis (that function is at most Q/2^127) and a floor for small Q. None of the three has a producer on main; the leaf's intended source is on a branch. The certificate form also takes three abstract images and three evidence records, none instantiated. One generic theorem could be applied at 2,752 and does take an output equation and a call comparison against an abstract ideal program family, again with no producers. The honest side (completeness) takes an abstract ideal program at 2,752 that does not exist yet.
+
+A type fact that shapes the route: the glue's intended win-probability function is the win probability against the scheme-side abstract program, which is typed for an adversary at 2,754 bytes; an adversary's type depends on the sizes, so at a 2,752 submission that intended function does not typecheck. The route therefore needs either the scheme-side abstract program, its service record and its pack at 2,752 bytes, or an adversary translation between the sizes. Neither exists. Proving the link is then the same three missing pieces as above (signature map, loop relation, tree program to local run), at 2,752.
+
+The cost-carrying layer statement was read with this: the cost equation is derived from the run's own record, not assumed, and the per-layer record follows as stated. Its constants are the current image's.
+
