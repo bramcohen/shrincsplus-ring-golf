@@ -90,15 +90,19 @@ Its validity follows from the disjoint categories below.
 
 ## 3. A positive row retaining the next-day dependence
 
-Use local dates 0 and 1. A bit D_i supplies a direct hit.
+Use local dates 0 and 1. A bit D_i grants a direct hit.
 Bits C_i and H_i indicate the distance-1023 and distance-1024
 alternate parents for day i. By [History §4](Uniform2754WorkerThreeHistory.md)
 the condition for accepting day i is covered by
 
     D_i anywhere, or both C_i and H_i somewhere.
 
-The two bits can have different owners. Combine helpers by
-bitwise union and add their exit counts.
+Indeed, if Immediate holds without Direct, no helper visits
+the sibling. Each of its two children then requires the
+other parent. These are precisely the two alternate sites.
+The converse implication for the upper row is unnecessary.
+For example a send on a failing rank can still receive D_i.
+Combine helpers by bitwise union and add their exit counts.
 
 On one owner the following is an upper row. Masses are in
 8192nds. An entry followed by a stay keeps the actual rank
@@ -116,7 +120,17 @@ test. All other listed direct hits are granted in full.
 | Second exceptional pair, distance 1023 | C₁ | 0 | z |
 | Second exceptional pair, distance 1024 | H₁ | 0 | z |
 
-Give the rest no bits and exit zero. The first off-center
+Give the rest no bits and exit zero. To justify the fair
+turns, fix any prefix ending at a named site at date s≥t
+before the turn at s. The log through t and the site depend
+only on the start, fixed ranks and turns strictly before s.
+Of the equally weighted completions, half take each turn
+at s. Apply the same argument to the longer prefix after
+entry for the next turn. Summing over the allowed prefixes
+gives y/2 and x/4 in the table. This step uses the absence
+of a pin or other test of those future turns.
+
+The first off-center
 sibling parent can only visit or send and end close to the
 target, off center. The other first parent can enter on
 one turn, after which the next turn is still fair. Missing
@@ -141,13 +155,16 @@ The [trajectory audit](scripts/Uniform2754WorkerThreeCoverage.py)
 computes the parent sets directly from both children of
 each of the 2049 sites. With the target translated to zero,
 it checks every off-center start, both target and helper
-turns and both rank bits. On each of the 131,072 paths the
+turns and both rank bits. On each of the 131,072 such paths the
 assigned category contains all physical hits and alternate
-bits and has exactly the physical exit status. It also
-reconstructs the mass table for each of the four target
-patterns and three profiles after removing the shared
-outcome below. The probability bounds on the entry history
-are still the separate counting argument of §2.
+bits and has exactly the physical exit status. The 64
+centered starts and turn/rank combinations check the common
+trajectory through departure in §4. For each of the eight
+day and target choices, the audit enumerates all 16 possible
+occupancies of the three parent sites and values of the
+qualified-send flag. These four bits suffice for any number
+of helpers. It checks the covering condition with actual hits
+before granting any extra hits.
 
 ## 4. Removing shared outcomes and checking all exit values
 
@@ -168,6 +185,14 @@ event. In their abstract rows keep the exit count on that
 event but ignore its possible rank hit. This only lowers
 the right side. No rank parameters remain. The remaining
 rows are independent conditional on the specified set.
+
+The audit also builds both full tables for every target
+turn pattern, profile and second rank bit. It tags entry
+followed by a stay, so a different event with the same
+output retains its mass. Removing the tagged event in A
+or lowering its rank bit in B and C gives precisely the
+two tables used by the threshold checker. The audit uses
+the probability bounds of §2 and the fair turns of §3.
 
 Let n be the number of remaining owners. Lower the fees on
 the right to n(n−1)a²/4 and a quarter of that, dropping
@@ -203,8 +228,9 @@ python3 -IB scripts/Uniform2754WorkerThreeTwoDays.py
 python3 -IB scripts/Uniform2754WorkerThreeTwoDays.py --extra-owner
 ```
 
-The first script reports 131072 trajectories and 12 mass
-tables. The second prints `repeat 395560` and `change 395560`.
+The first script reports 131072 off-center and 64 centered
+trajectories, 128 implication checks and 24 coupled tables.
+The second prints `repeat 395560` and `change 395560`.
 The third prints `repeat 55800` and `change 55800`.
 The argument can be averaged over whole histories and rank
 patterns. Two successive applications do not automatically
