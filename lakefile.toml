@@ -3366,6 +3366,7 @@ globs = [
   "Uniform2752Total1DCheck",
   "Uniform2752Total1DMath",
   "Uniform2752Total1DPacked",
+  "Uniform2752Total1DTight",
   "Uniform2752Total1DWitness",
   "Uniform2752TraceImage",
   "Uniform2752TracePrefix",
