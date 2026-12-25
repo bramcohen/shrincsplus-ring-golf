@@ -38,6 +38,7 @@ version fixed at `2^-389` and 26 slots. -/
 namespace Uniform2752.Loop
 open ShrincsGolf RiscvZkvm.Rv64 OracleComp Alias29.Contest Alias29.SignRetry
 open Alias29.U2754.Images.Kept (RawDigest)
+open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
 open scoped BigOperators
 noncomputable section
