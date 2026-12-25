@@ -107,3 +107,5 @@ is already at 4379. Rounding its coefficient to 2787 reproduces the
 conservative trial. Keep ℓ as the common raw small deep receipt in μG,
 including the 0.123 once. Its certification remains open. Header, high and
 distinct-place costs are separate. No per-cell repair allocation is needed.
+
+**The recurrence as equations.** The initial state, the transition and the terminal equation of the Product recurrence are written out on [CandidateProductEquations.md](CandidateProductEquations.md) (unreviewed; see its status paragraph).
