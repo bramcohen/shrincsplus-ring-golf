@@ -14,6 +14,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-allowlist", type=Path,
                         help="also reject names added since this version of the allowlist")
+    parser.add_argument("--check-exclusions", action="store_true",
+                        help="in a clean checkout, reject excluded tables already in src/")
     args = parser.parse_args()
 
     modules = set(all_modules())
@@ -41,6 +43,8 @@ def main():
 
     allowed = set(ALLOWLIST.read_text(encoding="utf-8").splitlines())
     errors = {"new unresolved imports": missing.keys() - allowed, "stale": allowed - missing.keys()}
+    if args.check_exclusions:
+        errors["excluded tables already present in src/"] = modules & excluded
     if args.base_allowlist:
         base = set(args.base_allowlist.read_text(encoding="utf-8").splitlines())
         errors["added to allowlist"] = allowed - base

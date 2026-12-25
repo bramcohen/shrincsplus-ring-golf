@@ -1,10 +1,10 @@
 # Generated tables not included in this repository
 
-The [initial public import](https://github.com/bramcohen/shrincsplus-ring-golf/blob/02ff005e56b922f80dbe13a4bb162a81947ffae4/README.md#layout) counted 12,195 modules for 55 roots: 10,114 Lean sources (33,719,349 bytes, excluding the aggregate and seven vendored modules) plus 2,081 omitted tables (530,277,800 bytes in that revision's CSV). That totals 537.87 MiB. It is not a measurement of the current import closure or the [12-group audit](../docs/Uniform2754GatePlan.md). At `416e02c5`, all 156 names removed from the original CSV have sources in `src/`. The remaining 1,925 entries (495.02 MiB) in [EXCLUDED.csv](EXCLUDED.csv) are generated tables: large literal tables, certificates and table wrappers written by scripts. They are not included in this repository. 47 of them name a generator; the other 1,878 name none.[^rim] They are being replaced by Lean definitions that compute them. Modules that exist only in the private tree and are not generated tables are in neither category.
+The [initial public import](https://github.com/bramcohen/shrincsplus-ring-golf/blob/02ff005e56b922f80dbe13a4bb162a81947ffae4/README.md#layout) counted 12,195 modules for 55 roots: 10,114 Lean sources (33,719,349 bytes, excluding the aggregate and seven vendored modules) plus 2,081 omitted tables (530,277,800 bytes in that revision's CSV). That totals 537.87 MiB. It is not a measurement of the current import closure or the [12-group audit](../docs/Uniform2754GatePlan.md). At `416e02c5`, all 156 names removed from the original CSV have sources in `src/`. Commit `624c7677` restored `Alias29Blocks`, `Alias29Images` and `Alias29Sections`. The remaining 1,922 entries (494.79 MiB) in [EXCLUDED.csv](EXCLUDED.csv) are generated tables: large literal tables, certificates and table wrappers written by scripts. They are not included in this repository. 47 of them name a generator; the other 1,875 name none.[^rim] They are being replaced by Lean definitions that compute them. Modules that exist only in the private tree and are not generated tables are in neither category.
 
-`EXCLUDED.csv` lists every one with its size, the generator its module header names ("unknown" when the header names none: 1,878 modules) and the classification reason (a = generator named in the header, b = literal density over 60%, c = over 200 KB, d = table family name). 47 name a generator; for 43 it is in `../generators/`; the generators of the four Uniform2754CarrierGuard{Cells,Contact,Exact} and Uniform2754CarrierSlackTable modules are not in the repository.
+`EXCLUDED.csv` lists every one with its size, the generator its module header names ("unknown" when the header names none: 1,875 modules) and the classification reason (a = generator named in the header, b = literal density over 60%, c = over 200 KB, d = table family name). 47 name a generator; for 43 it is in `../generators/`; the generators of the four Uniform2754CarrierGuard{Cells,Contact,Exact} and Uniform2754CarrierSlackTable modules are not in the repository.
 
-[^rim]: `unknown` describes the original module header, not whether a generator is available. All 38 excluded `Uniform2754ChainRimHistU*` modules are among those 1,878. [Regenerate them](#regenerating-the-rim-catalogue-proofs) with `generators/Uniform2754ChainRimBatch.py --lean-slots` and the Lean slot data.
+[^rim]: `unknown` describes the original module header, not whether a generator is available. All 38 excluded `Uniform2754ChainRimHistU*` modules are among those 1,875. [Regenerate them](#regenerating-the-rim-catalogue-proofs) with `generators/Uniform2754ChainRimBatch.py --lean-slots` and the Lean slot data.
 
 The D1 data tables kept out of the repository are described in [docs/Uniform2754D1DataTables.md](../docs/Uniform2754D1DataTables.md).
 
@@ -116,7 +116,6 @@ literal files, **not** the proof-only output of `--lean-slots`.
 | [Uniform2754PairedHighRun](#uniform2754pairedhighrun) | 1 | 0.12 | unknown |
 | [Uniform2754RimArithmeticEndIntervalOutput](#uniform2754rimarithmeticendintervaloutput) | 1 | 0.12 | unknown |
 | [Uniform2754RimArithmeticEndData](#uniform2754rimarithmeticenddata) | 1 | 0.12 | `Uniform2754RimArithmeticEnd.py` |
-| [Alias29Sections](#alias29sections) | 1 | 0.12 | unknown |
 | [Uniform2754RimArithmeticEndReducedData](#uniform2754rimarithmeticendreduceddata) | 6 | 0.11 | unknown |
 | [Uniform2754ChainPrefixProofMiddle](#uniform2754chainprefixproofmiddle) | 1 | 0.11 | unknown |
 | [Alias29EndResult](#alias29endresult) | 96 | 0.11 | unknown |
@@ -133,7 +132,6 @@ literal files, **not** the proof-only output of `--lean-slots`.
 | [Uniform2754RimArithmeticOneData](#uniform2754rimarithmeticonedata) | 1 | 0.07 | unknown |
 | [Uniform2754RimArithmeticScaleStage](#uniform2754rimarithmeticscalestage) | 1 | 0.07 | unknown |
 | [Uniform2754RimArithmeticScaleEarlyBank](#uniform2754rimarithmeticscaleearlybank) | 1 | 0.07 | unknown |
-| [Alias29Images](#alias29images) | 1 | 0.07 | unknown |
 | [Uniform2754ChainRadiusProofJointBase](#uniform2754chainradiusproofjointbase) | 1 | 0.07 | unknown |
 | [Uniform2754RimArithmeticReducedStripeEarly](#uniform2754rimarithmeticreducedstripeearly) | 1 | 0.07 | unknown |
 | [Uniform2753SidesG](#uniform2753sidesg) | 28 | 0.06 | `Uniform2753SidesGen.py` |
@@ -157,7 +155,6 @@ literal files, **not** the proof-only output of `--lean-slots`.
 | [Uniform2754RimArithmeticScaleTwo](#uniform2754rimarithmeticscaletwo) | 1 | 0.05 | unknown |
 | [Uniform2754ChainRadiusProofJointShiftLightSixRec](#uniform2754chainradiusproofjointshiftlightsixrec) | 4 | 0.04 | unknown |
 | [Uniform2754ChainWarmProofFiveTightCore](#uniform2754chainwarmprooffivetightcore) | 1 | 0.04 | unknown |
-| [Alias29Blocks](#alias29blocks) | 1 | 0.04 | unknown |
 | [Uniform2754PairedLowStarts](#uniform2754pairedlowstarts) | 1 | 0.04 | unknown |
 | [Uniform2754ChainWarmProofSixMenus](#uniform2754chainwarmproofsixmenus) | 1 | 0.03 | unknown |
 | [Uniform2754ChainOrderedProofNativeExtraBack](#uniform2754chainorderedproofnativeextraback) | 10 | 0.03 | unknown |
@@ -2226,12 +2223,6 @@ literal files, **not** the proof-only output of `--lean-slots`.
 |---|---:|---|
 | Uniform2754RimArithmeticEndData | 124,602 | `Uniform2754RimArithmeticEnd.py` |
 
-### Alias29Sections
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29Sections | 124,257 | unknown |
-
 ### Uniform2754RimArithmeticEndReducedData
 
 | Module | Bytes | Generator |
@@ -2433,12 +2424,6 @@ literal files, **not** the proof-only output of `--lean-slots`.
 |---|---:|---|
 | Uniform2754RimArithmeticScaleEarlyBank | 76,870 | unknown |
 
-### Alias29Images
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29Images | 75,742 | unknown |
-
 ### Uniform2754ChainRadiusProofJointBase
 
 | Module | Bytes | Generator |
@@ -2613,12 +2598,6 @@ literal files, **not** the proof-only output of `--lean-slots`.
 | Module | Bytes | Generator |
 |---|---:|---|
 | Uniform2754ChainWarmProofFiveTightCore | 44,488 | unknown |
-
-### Alias29Blocks
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Alias29Blocks | 39,430 | unknown |
 
 ### Uniform2754PairedLowStarts
 
