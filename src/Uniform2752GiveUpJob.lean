@@ -15,14 +15,16 @@ parameter of the candidate (`foot`), as `Route.query` is in `RefreshExample2752`
 1. `foot`         the data;
 2. `outside`      a visit at place `p` reads outside the message family only inside `foot p`
                   (for any salt and digest) and only inside the table `D`;
-3. `family`       main's `Loop.Reads` at every hash (message-family reads are the current or an
-                  earlier slot), which also gives `LocalStep` through `Loop.local_step`;
+3. `family`       main's `Loop.VisitReads` at every hash (for every digest and place, a visit reads
+                  from the message family only entries already revealed), which also gives
+                  `LocalStep` through `Loop.local_loop`; it is stronger than the former `Reads`,
+                  which asked this only for the selected place at the actual digest;
 4. `fresh_visit`  a freshly selected place that fails on the frame is covered by a `FreshRetry.Visit`.
 
 PROVED from `Reach`, with no further hypothesis: `seed_locked`, `safe`, `grow`, `ready_start`,
 `ready_next`, `ready_length`, `move_covers`, `fresh_covers`.  `fresh_visit` is the one fact that is
 passed through.  For `gives_up_tail`, `sub` and `covers` hold by the choice `tableOf s m mark visit
-:= pool s ∪ footprint (seeded ..)` of the table, and `loc` follows from `Loop.local_step` and
+:= pool s ∪ footprint (seeded ..)` of the table, and `loc` follows from `Loop.local_loop` and
 `family`; `gives_up_job` needs only `Loaded s m` and a `Reach`. -/
 namespace Uniform2752.GiveUp
 open ShrincsGolf OracleComp OracleComp.EvalDist RiscvZkvm.Rv64
@@ -55,7 +57,7 @@ structure Reach where
   outside : ∀ (salt : Salt) (a : BitVec 256) (p : Digest.Place) (q : Query),
     q ∈ footprint (liftM (visit salt a p) : OracleComp World (Stage ⊕ Out)) →
     q ∉ Set.range (message s) → ∀ hq : q ∈ D, (⟨q, hq⟩ : D) ∈ foot p
-  family : ∀ h : Hash, Uniform2752.Loop.Reads (job mark visit) s m (2^25) h
+  family : ∀ h : Hash, Uniform2752.Loop.VisitReads (job mark visit) s (2^25) h
   fresh_visit : ∀ (n k : ℕ) (fs : History Digest.Place) (x : RetryPrefix.Env D (2^25)),
     fs.length + (k+1) = 26 → n + 1 ≤ 2^25 → ∀ a p, Digest.select mark fs a = some p →
     ¬ Digest.used fs p →
@@ -157,17 +159,13 @@ theorem family_part (R : Reach (D := D) s m mark visit) (loaded : Loaded s m) (l
     ∃ i : Fin (2^25), i.val < 2^25 - n ∧ q = index s (extend D ∅ y.1) i.val := by
   obtain ⟨base, cur⟩ := table_current (s := s) (m := m) loaded len hn y
   have vis : Refresh.Visible s n y (RetryPrefix.table s y) := table_visible len n y
-  have sel' : (job mark visit).select fs (RetryPrefix.table s y
-      (msg (nonce (baseOf s (RetryPrefix.table s y)) (2^25) n) m)) = some p := by
-    rw [cur]
-    exact hsel
   have hq' : q ∈ footprint (liftM ((job mark visit).visit
-      (nonce (baseOf s (RetryPrefix.table s y)) (2^25) n)
-      (RetryPrefix.table s y (msg (nonce (baseOf s (RetryPrefix.table s y)) (2^25) n) m)) p) :
+      (nonce (baseOf s (RetryPrefix.table s y)) (2^25) n) (y.2 (Refresh.pos (2^25) n)) p) :
       OracleComp World (Stage ⊕ Out)) := by
-    rw [cur, base]
+    rw [base]
     exact hq
-  obtain ⟨i, hi, e⟩ := R.family (RetryPrefix.table s y) n hn fs p sel' q hq' hm
+  obtain ⟨i, hi, e⟩ := R.family (RetryPrefix.table s y) n hn (y.2 (Refresh.pos (2^25) n)) p q
+    hq' hm
   refine ⟨⟨i, by omega⟩, hi, ?_⟩
   have hseed : RetryPrefix.table s y (seed s) = extend D ∅ y.1 (seed s) :=
     vis.outside _ (Refresh.seed_out s)
@@ -267,7 +265,8 @@ theorem gives_up_job {Out : Type} {s : MachineState} {m : Message} {mark : Diges
       ENNReal.ofReal ((1/2^395 : ℚ) : ℝ) := by
   have len : 2^25 ≤ 2^64 := by decide +kernel
   exact gives_up (candidate R loaded) loaded Finset.subset_union_left Finset.subset_union_right
-    (fun h => Uniform2752.Loop.local_step (job mark visit) loaded len h (R.family h))
+    (fun h => Uniform2752.Loop.local_loop (job mark visit) m s len
+      (fun r => Uniform2752.Loop.message_eq loaded r) h (R.family h))
 
 #print axioms candidate
 #print axioms gives_up_job
