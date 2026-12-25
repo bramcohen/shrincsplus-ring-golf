@@ -146,7 +146,7 @@ theorem next_cases (loaded : Loaded s m) (len : 2^25 ≤ 2^64) {n : ℕ} (hn : n
     exact ⟨rfl, p, st, hs, hg⟩
 
 /-- The message-family part of `Covers`, from `Loop.Reads` at the table of the environment. -/
-theorem family_part (R : Reach s m mark visit) (loaded : Loaded s m) (len : 2^25 ≤ 2^64)
+theorem family_part (R : Reach (D := D) s m mark visit) (loaded : Loaded s m) (len : 2^25 ≤ 2^64)
     {n : ℕ} (hn : n < 2^25) (y : RetryPrefix.Env D (2^25)) (fs : History Digest.Place)
     {p : Digest.Place}
     (hsel : Digest.select mark fs (y.2 (Refresh.pos (2^25) n)) = some p) {q : Query}
@@ -175,7 +175,7 @@ theorem family_part (R : Reach s m mark visit) (loaded : Loaded s m) (len : 2^25
   unfold index
   rw [hseed]
 
-variable (R : Reach s m mark visit) (loaded : Loaded s m)
+variable (R : Reach (D := D) s m mark visit) (loaded : Loaded s m)
 
 /-- The candidate whose `locked`, `keep` and `ready` are defined here. -/
 def candidate : CandidateJob s m D mark visit where
@@ -196,9 +196,11 @@ def candidate : CandidateJob s m D mark visit where
     have hn : n < 2^25 := by omega
     rcases next_cases (s := s) (m := m) (mark := mark) (visit := visit) loaded len hn x fs k j g
       next with ⟨hj, hg, _⟩ | ⟨hj, p, st, _, hg⟩
-    · subst hj hg
+    · subst hj
+      subst g
       exact ⟨hr.1, by omega⟩
-    · subst hj hg
+    · subst hj
+      subst g
       exact ⟨by simp only [List.length_cons]; omega, by omega⟩
   ready_length := fun n k fs x hr => by omega
   move_covers := by
@@ -207,13 +209,13 @@ def candidate : CandidateJob s m D mark visit where
     have hn : n < 2^25 := by omega
     rcases next_cases (s := s) (m := m) (mark := mark) (visit := visit) loaded len hn x fs k j g
       next with ⟨_, hg, hnone⟩ | ⟨_, p0, st, hsome, hg⟩
-    · subst hg
+    · subst g
       refine ⟨fun hq => mem_locked_seed R.foot _ hq rfl, ?_⟩
       intro p hp
       have hp' : Digest.select mark fs (x.2 (Refresh.pos (2^25) n)) = some p := hp
       rw [hnone] at hp'
       cases hp'
-    · subst hg
+    · subst g
       refine ⟨fun hq => mem_locked_seed R.foot _ hq rfl, ?_⟩
       intro p hp q hq
       have hp' : Digest.select mark fs (x.2 (Refresh.pos (2^25) n)) = some p := hp
