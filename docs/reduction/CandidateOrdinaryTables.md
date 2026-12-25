@@ -75,7 +75,24 @@ These checks round each subtotal upward to 10^−9 μG **after** summation.
 SHA-256 of those 84 lines, including the final LF, is
 `a5eb37e5c9ee1f4138cb072e8790c7720dd4052b09f8251e5913bf3f229ee4c9`.
 
-Run the reader from this directory with Python 3.11 or later. Use
+Run the [Product generator](scripts/Uniform2754WorkerThreeProduct.py)
+from this directory with Python 3.11+, a C++17 compiler, GMP and
+`pkg-config` for `gmpxx`. It builds the [rank rows](scripts/Uniform2754WorkerThreeProductRows.cpp)
+and [transfer](scripts/Uniform2754WorkerThreeProduct.cpp) in a temporary
+directory. The default output has 40 rows (13,743 bytes, SHA-256
+`48ce97c8f19cf7dac3ed8858c6c1cec7637ed0bf68e5ae46e67c020a2a25ce5e`).
+
+```sh
+python3 -IB scripts/Uniform2754WorkerThreeProduct.py >product40
+python3 -IB scripts/Uniform2754WorkerThreeOrdinary.py --join product40 >grid
+```
+
+Use `--grid` on the generator for the same 84-line grid in one step,
+`--all-cells` for Product alone before selection and `--check` to compare
+the packed contractions with scalar lanes. These checks reproduce the
+arithmetic. They leave the physical comparison open.
+
+The reader needs only Python 3.11 or later. Use
 `--aligned` for the 44 rows `q u 0xhexpack` (23,523 bytes, SHA-256
 `bcec7b9c62da709cbd9aaac7e34201074bb8f0c885973dd41889c03b544e6f27`),
 `--weights 5713` for `q u P U C/U W` or `--join FILE` for the complete
