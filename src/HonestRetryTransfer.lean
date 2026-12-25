@@ -61,12 +61,12 @@ and show that each failure below the cutoff outside the key event exhausts
 that tape. No probability bound on the machine is assumed. -/
 theorem earlyMass_le_of_retry {α S A : Type} [Fintype A] [Nonempty A]
     {p : OracleComp HashSpec (RunResult α)} (model : CostBound p BUDGET_SIGN)
-    {lost : OracleComp HashSpec Bool}
+    {lost : OracleComp HashSpec Bool} {form : RateForm}
     {fuel slots : Nat} (hn : 2^25 ≤ fuel) (hk : 26 ≤ slots)
     (split : ((model.queries → BitVec 256) × Pad) ≃ Env × (Fin fuel → A))
     (visit : Env → Visit S A) (start : Env → S) (safe : Env → S → Prop)
     (init : ∀ y, safe y (start y))
-    (rates : ∀ y, Valid (visit y) (safe y) fuel slots)
+    (rates : ∀ y, Valid (visit y) (safe y) fuel slots form)
     (cover : ∀ g z, model.EarlyFailure lost g →
       let p := split (g,z)
       exhausted (visit p.1) fuel slots (start p.1) p.2 = true) :
