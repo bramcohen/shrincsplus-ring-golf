@@ -79,3 +79,37 @@ rounding after raising to the budget power.
 
 These are thresholds for this test. The candidate's lazy price and its
 comparison with the actual tree remain open.
+
+## HT3 root reads
+
+At the keygen rate, [`RootRead.root_moment`](../src/TopReadSearch.lean)
+proves **E[z^s] ≤ z^1293**, where s counts entries read at the root.
+The [candidate row](../src/Uniform2752TopScan.lean) has two ordered
+lists of 7,183 entries. The scan alternates, starting on the left, and
+stops at the first equal pair modulo 524,288 or after all 14,366 reads.
+
+The inputs come from a uniform table of 256-bit answers. A
+[`Pool`](../src/Uniform2752AnswerBits.lean) reserves the low fields at
+distinct addresses. The two lists must use distinct slots across both
+lists. Their order and locations may depend on the high bits and all
+answers outside the pool. Holding this view fixed leaves the 19-bit
+root labels independent and uniform.
+
+The [tail bound](../src/TopReadTail.lean) charges a full pair of reads
+even when the left entry finishes the scan. After n complete rounds
+the probability of still needing a read is at most
+`((d² + n²) / (d(d + n)))^n` for d = 524,288 and 0 ≤ n < 7,183.
+[TopReadPrice.lean](../src/TopReadPrice.lean) sums these tails at scale
+2⁶⁴, rounding up. [TopReadRate.lean](../src/TopReadRate.lean) checks
+the conversion to the keygen rate.
+
+For the 14,108 test, `RootRead.good_price` gives a sufficient condition.
+For every s from 0 to 14,366 the two children must supply prefixes of
+lengths ⌈s/2⌉ and ⌊s/2⌋ with combined price at most `z^(11510 + s)`,
+averaged over the view with zero contribution when the lists are
+unavailable. On good draws the lists must be available and the early
+charge must be at most s blocks plus that child cost. The proof sums
+the resulting `z^(11510 + 2s)` over the same root read count. Proving
+the child bound and the comparison with a keygen execution remains
+open. The 17-block margin is conditional on these and the other
+hypotheses above.
