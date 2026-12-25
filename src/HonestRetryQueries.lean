@@ -1,4 +1,5 @@
 import HonestRetryTransfer
+import HonestQuerySplit
 
 /-! A consecutive stream of message queries on a cyclic salt space. The
 first salt can depend on the hash table outside that stream. Split off the
@@ -10,19 +11,7 @@ open scoped Classical
 namespace Alias29.Contest
 noncomputable section
 
-variable {X I : Type} {N fuel : Nat}
-
-/-- The rest of a table after reserving an injective family of queries. -/
-abbrev Outside (q : I ↪ X) := {x : X // x ∉ Set.range q} → BitVec 256
-
-def splitQueries (q : I ↪ X) :
-    (X → BitVec 256) ≃ Outside q × (I → BitVec 256) :=
-  (Equiv.piEquivPiSubtypeProd (fun x => x ∈ Set.range q) (fun _ => BitVec 256)).trans
-    ((Equiv.prodComm _ _).trans (Equiv.prodCongr (Equiv.refl _)
-      ((Equiv.ofInjective q q.injective).symm.arrowCongr (Equiv.refl _))))
-
-theorem splitQueries_apply (q : I ↪ X) (g : X → BitVec 256) :
-    splitQueries q g = (fun x => g x.val, fun i => g (q i)) := rfl
+variable {X : Type} {N fuel : Nat}
 
 def counters (len : fuel ≤ N) : Fin fuel ↪ ZMod N where
   toFun i := i.val

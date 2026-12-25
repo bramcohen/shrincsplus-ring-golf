@@ -307,7 +307,7 @@ def Fixed.short (x : Fixed i d a) (ω : Fin a → Fin N) : Prop :=
   cntS (fun v : Fin N => v.val % (moduli i).get d) x.left x.right ω <
     (widths i).get d.castSucc
 
-private theorem Fixed.incomplete_le (x : Fixed i d a) (hN : 0 < N) :
+theorem Fixed.incomplete_le (x : Fixed i d a) (hN : 0 < N) :
     pr (fun ω : Fin a → Fin N => x.incomplete ω) ≤ 2^15 * (2^9 * (1 / N)) := by
   have bounds : ∀ i : Fin 3, ∀ d : Fin 8,
       (widths i).get d.succ ≤ 10988 ∧ (moduli i).get d ≤ 2^9 := by decide

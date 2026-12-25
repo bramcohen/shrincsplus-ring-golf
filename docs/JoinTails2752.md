@@ -33,6 +33,32 @@ The first eight depths of a binary tree have 255 positions in total.
 a union bound, so events at different positions can depend on each other.
 The total is at most 255 × 1023 / 2^(e + 10), below 2^(8 − e).
 
+## Choosing child lists from hash answers
+
+[Uniform2752AnswerBits.lean](../src/Uniform2752AnswerBits.lean) starts with
+a uniform table of 256-bit answers. At a join, reserve distinct addresses
+and choose a low width from 119 through 256. For 119 bits, for instance,
+the upper 137 bits of every reserved answer and all answers elsewhere
+are visible to the selector. `Pool.split_apply` proves that the remaining
+bits are exactly the low fields at the reserved addresses. The split is a
+bijection, so every possible assignment of those low fields occurs once
+for each fixed view.
+
+* At HT3, `Top.Reads.draw` supplies the draw for `Plan.lost_bound`.
+  The selector chooses the addresses to examine and the two lists.
+  `Reads.matches` checks uniqueness on the full low fields before
+  comparing their residues.
+* At HT0 through HT2, [`JoinTails.Reads.any_short_le`](../src/Uniform2752AnswerJoins.lean)
+  gives the table's match-count allowance for disjoint lists of the
+  certified sizes. The widths and reserved addresses can vary by site.
+  The incomplete blocks cost at most 2⁻⁸⁷ across the tree, leaving the
+  separate 2⁻⁸⁶ allowance intact.
+
+Each site can use the same table, even at overlapping addresses. An
+application must identify each pool and show that its selector uses only
+the visible information. Choosing the lists after seeing the reserved low
+fields would invalidate this argument.
+
 ## Reduction modulo b on a fixed set of addresses
 
 `Fixed.any_short_le` proves the match-count allowances in the table above
