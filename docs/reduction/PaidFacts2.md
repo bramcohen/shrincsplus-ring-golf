@@ -13,7 +13,6 @@ and `valid` of `PaidSignPrefix.PrefixEvidence`, given the four fields of `PaidFa
 | `stop` | `1 ≤ V n 0 st` where `ready n 0 st g` | the same `history_stop` |
 | `paid` | `(access2 cj).Paid (loopAt T mark visit m s D) V` | one step of `history_step` (`RetryHistoryPrices:80`) at `V := historyValue slots`: it needs `Prices` (cost of a visit, `blockRate BUDGET_SIGN ^ 2500000` and `strictOffers * blockRate BUDGET_SIGN ^ 3021005`), the skip bound `E[skipped] ≤ 1 - nonSkip slots (k+1)` and the retry bound `E[retried] ≤ retryCap slots (k+1)`. The two bounds are the rates of the candidate job (`GiveUpRates` / `GiveUpRun.rates_run`: the probability that a visit fails or skips given the locked part); `Prices` is the cost of the candidate visit per call. The constants `nonSkip`, `retryCap` and `value2752` are the 2,752 ones already on main |
 
-`initial` (`E blockRate^setup * value 2^25 slots start ≤ 2^16`) is `Allowance.initial_of_keygen` /
-`initial_of_tree` (same file family), which takes the setup charge of the signer.
+`initial` (`E blockRate^setup * value 2^25 slots start ≤ 2^16`) is `initial_of_keygen` / `initial_of_tree` (`PaidRetry2752`), which takes the setup charge of the signer.
 `paths` is the per-image fact that every machine run of the signer is a `Path` of the loop: the
 bridge from machine paths to the visit program (a trace-carrying `Prefix` and an induction per image).
