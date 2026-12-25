@@ -23,6 +23,13 @@ jobs:
       - name: Run Python tooling tests
         run: python3 -B -m unittest discover -s tools -v
 
+      - name: Check regenerated D1 bundle sources
+        run: |
+          export LC_ALL=C
+          out=$(mktemp -d)
+          python3 -I -B tools/d1_bundle.py "$out" > "$out/modules"
+          (cd "$out/src" && sha256sum *.lean) | diff -u docs/d1_bundle.sha256 -
+
       - name: Check lakefile.toml globs
         run: python3 tools/buildable.py --check-globs
 

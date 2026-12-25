@@ -1122,6 +1122,20 @@ with its original module name in a comment and has a separate Lean section.
 The staging directory has its own Lake globs. Only the generator and the
 [output manifest](d1_bundle.sha256) need to be kept in Git for this step.
 
+CI regenerates the bundles and compares the complete list of Lean filenames and
+hashes with the output manifest. This checks source bytes, not Lean elaboration.
+Even a change to a tracked D1 proof can change a bundle without changing any
+of the three input manifests. To prepare a replacement from the fresh directory
+above, run:
+
+```sh
+(export LC_ALL=C; cd "$out/src" && shasum -a 256 *.lean) > "$out/d1_bundle.sha256"
+diff -u docs/d1_bundle.sha256 "$out/d1_bundle.sha256"
+```
+
+Review the changed bundles against the input edits before copying
+`$out/d1_bundle.sha256` to `docs/d1_bundle.sha256`.
+
 ### Exact residue counts for the area bonus
 
 [PrefixExactTable](../src/Uniform2754IncompletePrefixExactTable.lean) proves `paidOfExact`, which retains the explicit side comparisons and uses exact residue multiplicities for the area bonus. For a source at level j and a later slot at level i, let n = 11+i−j. The count is the quotient of 2^n by 2049, with one more when the slot offset modulo 2049 is below the remainder. Divide by 2^n to obtain the rate.
