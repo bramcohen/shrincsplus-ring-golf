@@ -1842,6 +1842,7 @@ globs = [
   "AltSurv",
   "Amount",
   "Amounts",
+  "Assembly2752",
   "Assessment",
   "AtomKernel",
   "AtomMass",
