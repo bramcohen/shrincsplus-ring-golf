@@ -66,5 +66,72 @@ theorem Receipt.deep {guide : Guide} {F Y C G E D : ℚ} (r : Receipt guide F Y 
       10^6 * largeBill deepRate ≤ D := ⟨r.small, r.large⟩
 
 #print axioms Receipt.small
+
+/-! The cut form of the high bound (CandidateReceiptMap, E1).
+
+`Receipt.large` bounds `largeBill deepRate`, the loads above 28 without the edge cut.  The
+obligations page and the consumers (`pricedBalance`, `Settled`, `JoinedPrices`, `Budget`) use
+`largeBill (during deepRate)`, where `during` sets the rate to zero from load `edgeCut k` upward.
+Costs are nonnegative (`receiptOccurrenceNN`), so the cut rate is pointwise at most the uncut one,
+`largeMonotone` gives `largeBill (during deepRate) <= largeBill deepRate`, and the uncut field
+implies the cut one (`Receipt.largeCut`).  The converse does not hold: a `D` proved only for the
+cut form does not supply `Receipt.large`.  `ReceiptCut` is the receipt whose last field is the cut
+form; `Receipt.toCut` maps into it and `ReceiptCut.small` is the same conclusion as
+`Receipt.small`, with no use of the uncut field. -/
+
+theorem receiptOccurrenceNN (A : Occurrence) (k : Fin 3) (n : ℕ) :
+    0 ≤ occurrenceCost A k n := by
+  unfold occurrenceCost avg
+  apply div_nonneg _ (Nat.cast_nonneg _)
+  apply sum_nonneg
+  intro a _
+  apply mul_nonneg (Load.capPos _) (div_nonneg _ (Nat.cast_nonneg _))
+  apply sum_nonneg
+  intro r _
+  exact ite_nonneg zero_le_one le_rfl
+
+theorem receiptDeepRateNN (k : Fin 3) (n : ℕ) : 0 ≤ deepRate k n := by
+  unfold deepRate
+  exact sum_nonneg fun j _ => receiptOccurrenceNN (deepAt j.val) k n
+
+theorem receiptDuringLe (k : Fin 3) (n : ℕ) : during deepRate k n ≤ deepRate k n := by
+  show (if n < edgeCut k then deepRate k n else 0) ≤ deepRate k n
+  split
+  · exact le_rfl
+  · exact receiptDeepRateNN k n
+
+theorem largeBill_during_le : largeBill (during deepRate) ≤ largeBill deepRate :=
+  largeMonotone (fun k n _ _ => receiptDuringLe k n)
+
+theorem Receipt.largeCut {guide : Guide} {F Y C G E D : ℚ} (r : Receipt guide F Y C G E D) :
+    10^6 * largeBill (during deepRate) ≤ D := by
+  have h := largeBill_during_le
+  have u := r.large
+  linarith only [h, u]
+
+structure ReceiptCut (guide : Guide) (F Y C G E D : ℚ) : Prop where
+  table : 10^6 * tableCost (posted (netComputed guide) 26) ≤ F
+  triple : totalCost tripleRows ≤ Y
+  other : totalCost otherRows ≤ C
+  gap : totalCost gapRows ≤ G
+  late : Edge.late * 10^6 ≤ E
+  large : 10^6 * largeBill (during deepRate) ≤ D
+
+theorem Receipt.toCut {guide : Guide} {F Y C G E D : ℚ} (r : Receipt guide F Y C G E D) :
+    ReceiptCut guide F Y C G E D :=
+  ⟨r.table, r.triple, r.other, r.gap, r.late, r.largeCut⟩
+
+theorem ReceiptCut.small {guide : Guide} {F Y C G E D : ℚ} (c : ReceiptCut guide F Y C G E D) :
+    10^6 * smallBill deepRate ≤ F + 123/1000 + Y + C + G + E + 9199/1000 :=
+  Receipt.small (D := 10^6 * largeBill deepRate)
+    ⟨c.table, c.triple, c.other, c.gap, c.late, le_rfl⟩
+
+#print axioms receiptOccurrenceNN
+#print axioms receiptDeepRateNN
+#print axioms receiptDuringLe
+#print axioms largeBill_during_le
+#print axioms Receipt.largeCut
+#print axioms Receipt.toCut
+#print axioms ReceiptCut.small
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical
