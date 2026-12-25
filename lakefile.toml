@@ -2981,6 +2981,7 @@ globs = [
   "Uniform2752LoopExample",
   "Uniform2752LoopTail",
   "Uniform2752LoopTape",
+  "Uniform2752NetworkClash",
   "Uniform2752RankCount",
   "Uniform2752RawPrice",
   "Uniform2752RetryAdapter",
