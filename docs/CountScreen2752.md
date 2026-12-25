@@ -43,6 +43,31 @@ Conversely, `rank_ok` recovers every valid word. `unrank_bij` supplies the
 bijection that the earlier search bound took as an input. The implementation
 proof still has to identify the image's rank routine with this decoder.
 
+## From a 256-bit answer to a word
+
+[Uniform2752DrawDiv.lean](../src/Uniform2752DrawDiv.lean) reads the low
+144 bits from two complete 64-bit words and the low 16 bits of a third.
+For that value `x`, use `n = newNX l` and the [reciprocal scale](../src/Alias29JointWord.lean#L16)
+with the candidate modulus. The high half of the 64-by-64 product
+`(x >> 80) * floor(2^175 / n)`, shifted right by another 31 bits, gives
+either `floor(x / n)` or one less. Subtracting the estimated multiple and
+correcting once gives the exact quotient and remainder without wraparound,
+even in the rejected tail.
+
+[Uniform2752Draw.lean](../src/Uniform2752Draw.lean) rejects quotients at or
+above `128070 * newCT l`. For smaller quotients, the carry is the quotient
+modulo `newCT l` and the rank is `x % n`. They fit in 16 and 112 bits.
+`decode_pack` and `readback` prove both directions for all valid words
+and copies. `offer_iff` and `selected_iff` identify the executable tests
+with the two draw sets used below.
+
+For a fixed valid carry and either word test,
+[Uniform2752DrawCount.lean](../src/Uniform2752DrawCount.lean) counts
+`2^112 * 128070 * accepted words` full answers. The factor `2^112` counts
+the unused high bits. This is a single-answer result. The image still
+needs to implement the decoder, and the independent-draw model needs
+justification for the actual sequence of queries.
+
 ## Search bounds
 
 [Uniform2752Search.lean](../src/Uniform2752Search.lean) counts uniform
@@ -83,8 +108,10 @@ The last three also equal the output sizes of [HT0](../src/Uniform2752CapsHT0.le
 [HT1](../src/Uniform2752CapsHT1.lean#L15) and [HT2](../src/Uniform2752CapsHT2.lean#L15)
 at depth zero. The revised list widths enter the proof of the shortage
 allowance. The table uses [the prior numeric allowances](../src/Uniform2753ScreenRates.lean).
-The implication from the new join certificates, correspondence to actual
-draws and the full signing budget remain open.
+The [lower-tree join proof](JoinTails2752.md) now supplies the match-count
+part for fixed disjoint child sets on fresh draws of at least 119 bits.
+The actual layout and draw correspondence, the separate 2⁻⁸⁶ allowance
+and the full signing budget remain open.
 
 ## Checking a parameter change
 
