@@ -2947,6 +2947,7 @@ globs = [
   "TwinRates",
   "TwinSlots",
   "TwinUnits",
+  "Uniform2752AddressMap",
   "Uniform2752AnswerBits",
   "Uniform2752AnswerJoins",
   "Uniform2752AskedFootprint",
