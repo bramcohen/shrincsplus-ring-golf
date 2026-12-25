@@ -33,7 +33,7 @@ def signDomain (sub : Submission) (sk : SecretKey) (m : Message) (lost : OracleC
 /-- The `Signing` evidence for the candidate job. -/
 def signing
     (R : RunReach (D := signDomain sub sk m lost mark visit) (initialState sub .sign (sk,m))
-      mark visit)
+      visit)
     (G : Gate (initialState sub .sign (sk,m)) mark visit lost R.base R.foot)
     (loaded : Loaded (initialState sub .sign (sk,m)) m)
     (inBase : ∀ q ∈ footprint (liftM lost : OracleComp World Bool),
