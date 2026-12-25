@@ -85,6 +85,9 @@ theorem tree_collision (i : Fin 3) {l : Fin (Trees.ht i).groups → ℕ}
   rw [Fintype.card_fin, (Trees.counts i).2]
   fin_cases i <;> decide
 
+#print axioms network_collision
+#print axioms sites_collision
+#print axioms tree_collision
 end Network
 
 /-- Feed `Cover.other` with the clash event of the joins. The covering premise is the one of
