@@ -95,9 +95,11 @@ gives the bounds below in units of 1/1024.
 | e=9 | 0 | 2 | 256/255 | 17/32 |
 | e=10 or 11 | 0 | 0 | ≤1 | ≤1 |
 
-In particular a free entry before a cut costs at most
-1/1024. It needs one more fair bit at the specified
-parent, in addition to the site test.
+If the next turn at the specified off-center parent
+is still fair, the joint event of reaching that parent
+and entering before the cut has probability at most
+(1/512) · (1/2) = 1/1024. The site test alone can
+cost 1/512 at age nine.
 
 ## 3. Include the last prescribed turns
 
