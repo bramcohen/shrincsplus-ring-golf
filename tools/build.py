@@ -224,9 +224,17 @@ def main(argv):
         sys.exit(f'{len(absent)} generated table module(s) in this closure are not in src/ (tables/EXCLUDED.csv): '
                  + ', '.join(sorted(absent)[:10]) + (' ...' if len(absent) > 10 else '')
                  + '\nRegenerate them into src/ with generators/, or check a root whose closure has none.')
+    # The checker is also copied to isolated source trees without lean-toolchain.
+    release = '4.33.1'
+    try:
+        version = subprocess.check_output(['lean', '--version'], text=True).strip()
+    except (OSError, subprocess.CalledProcessError) as exc:
+        sys.exit(f'cannot run lean --version: {exc}')
+    if not version.startswith(f'Lean (version {release},'):
+        sys.exit(f'expected Lean {release}, got: {version}')
+
     OUT.mkdir(exist_ok=True)
     os.environ['LEAN_PATH'] = str(OUT) + os.pathsep + os.environ.get('LEAN_PATH', '')
-    assert '4.33.1' in subprocess.check_output(['lean', '--version'], text=True)
     stamp = {}
     for k in order:
         dest = OUT / (k.replace('.', '/') + '.olean')

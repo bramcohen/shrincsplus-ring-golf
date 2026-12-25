@@ -9,7 +9,7 @@ import unittest
 
 
 class BuildCliTest(unittest.TestCase):
-    def command(self, *args):
+    def command(self, *args, version=None, optimized=False):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
@@ -18,11 +18,38 @@ class BuildCliTest(unittest.TestCase):
         (root / 'src').mkdir()
         for name in ('Uniform2754Roots', 'Other'):
             (root / 'src' / (name + '.lean')).write_text('')
+        if version:
+            lean = root / 'lean'
+            lean.write_text('#!/bin/sh\n[ "$1" = --version ] || { : > compiled; exit 42; }\n'
+                            f'echo "Lean (version {version}, test)"\n')
+            lean.chmod(0o755)
+        python = [sys.executable, '-B']
+        if optimized:
+            python.append('-O')
         result = subprocess.run(
-            [sys.executable, '-B', 'tools/build.py', *args], cwd=root,
-            env={**os.environ, 'PATH': ''}, capture_output=True, text=True)
-        self.assertFalse((root / '.build').exists(), 'unexpected build')
+            [*python, 'tools/build.py', *args], cwd=root,
+            env={**os.environ, 'PATH': str(root)}, capture_output=True, text=True)
+        self.assertFalse((root / 'compiled').exists(), 'unexpected compiler invocation')
+        self.assertFalse((root / '.build').exists(), 'unexpected build cache')
         return result
+
+    @unittest.skipUnless(os.name == 'posix', 'uses a shell fixture for lean --version')
+    def test_exact_lean_release_required_even_with_python_optimization(self):
+        pin = (Path(__file__).resolve().parents[1] / 'lean-toolchain').read_text().strip()
+        release = pin.split(':v')[-1]
+        for version, optimized in [(release + '0', False), (release + '-rc1', False), ('0.0.1', True)]:
+            with self.subTest(version=version, optimized=optimized):
+                result = self.command('Other', version=version, optimized=optimized)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('expected Lean ' + release, result.stderr)
+                self.assertIn(version, result.stderr)
+                self.assertNotIn('Traceback', result.stderr)
+
+    def test_missing_lean_leaves_no_cache(self):
+        result = self.command('Other')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('lean --version', result.stderr)
+        self.assertNotIn('Traceback', result.stderr)
 
     def test_help_does_not_build(self):
         for flag in ('--help', '-h'):

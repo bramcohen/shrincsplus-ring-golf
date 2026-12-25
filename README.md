@@ -98,8 +98,10 @@ lake env python3 tools/build.py Uniform2754HighSourceOrderedSuper
 Building `Uniform2754Roots` requires the missing roots and their dependencies.
 
 `tools/build.py` compiles each module with `lean -R src -o .build/<Module>.olean` in dependency
-order and skips modules whose source and imports are unchanged. Pass any module name to check
-just its closure. `--help` lists the options without building. Unknown or abbreviated options
+order and skips modules whose source and imports are unchanged. Before creating or
+reusing the cache, it checks the exact Lean release reported by `lean --version`,
+including when Python runs with `-O`. Pass any module name to check just its closure.
+`--help` lists the options without building. Unknown or abbreviated options
 exit with status 2 before compilation. `--plan` prints the module count, and `--check-imports`
 only verifies that every import resolves. `UNIFORM_LEAN_THREADS` sets `lean -j` (default 4).
 
