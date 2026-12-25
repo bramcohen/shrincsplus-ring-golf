@@ -122,6 +122,27 @@ availability, proof correctness, or the layout of a final submission.
   library in `lakefile.toml`); only the vendored `ShrincsGolf` modules use upstream's
   `autoImplicit = false`.
 
+### Checking axioms for a module
+
+[The axiom auditor](tools/check_axioms.lean) checks every declaration in each named
+module, including auxiliary definitions. It reads compiled files, not sources, so build
+first. This example needs only the pinned Lean toolchain and Python:
+
+```sh
+python3 tools/build.py Uniform2754ChainStorePack &&
+  lean --run tools/check_axioms.lean --json .build/axioms.jsonl Uniform2754ChainStorePack
+```
+
+The auditor searches `.build/` automatically. For modules that also need external
+packages, use the [build instructions](#building) above and run the auditor with
+`lake env lean --run`. It follows each declaration's dependencies but does not audit
+unrelated declarations in imported modules. Name additional modules on the same
+command line to check those too.
+
+Omit `--json .build/axioms.jsonl` for text only. Exit status 0 means no flagged
+declarations, 2 means at least one depends on an axiom outside the three above,
+and 1 means a usage, loading or audit error.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE). The 17 modules under `src/ShrincsGolfCandidate/` and the 7 under
