@@ -1,6 +1,7 @@
 import Uniform2752AnswerJoins
 import Uniform2752FullBuild
 import Uniform2752LevelsPlan
+import Uniform2752Network
 
 /-! Statement and proofs; built by the lead before landing. STEP 2: the address map of the joins of `plan lw hlw i`
 into the table pool `Uniform2752.Pool.addr : Fin count ↪ X`.
@@ -27,8 +28,17 @@ Statements:
 * `chargedMap`, `chargedMap_injective`, `chargedMap_lt`: the same for `Reads X i d`, depending on
   the table only through `pool.view g` (as `select` does).
 * `fullMap`, `fullMap_lt`, `fullMap_injective` (hypothesis `hsel`), `positionalSeen`: full joins.
-* `ready_of_slot`: the node's `Node.address` is injective (`Node.ready`) as soon as the slot map is
-  injective and `enc` (hypothesis `hcouple`) sends the node's keys to the slots.
+* `ready_of_slot` (REPAIRED, `slot'` and `enc` indexed by the view `p : j.P`, `hs : ∀ p, Injective (slot' p)`),
+  `ready_of_slot_at` (the same at one `o`), `value_injective_of_slot` (via `Node.unique`): the node's
+  `Node.address` is injective (`Node.ready`) as soon as the slot map is injective and `enc`
+  (hypothesis `hcouple`) sends the node's keys to the slots.
+* `feed_of_slot`, `bottom_feed_of_slot`: the conditional form of `Bottom.feed` / `Network.feed`:
+  `ready o` given a predecessor hypothesis `Pre o a` (the predecessors are `Full`).
+* `exam_small`, `exam_small_widths`, `seenOf`, `seenOf_covers`: the `exam ≤ 46340` and `covers`
+  fields (used by `Node.unique`) for a node built from a pool (`2 * widths i d.succ ≤ 21976`).
+* `lowOfLimb`, `resliceEquiv`, `limb_mod`, `limb_mod_pool`, `node_mod_pool`, `pool_width_cases`:
+  re-slicing between `Limb l` (`Node.split`) and `Fin (2^width)` (`Pool.split`) for `l = pool.width`.
+* `fullMap_injective` and `plan_full_slots_le` are RESTATEMENTS (of `hsel` and `plan_leaf_flags`).
 * `tip_address_*`: for a join of two tips (leaf join), `Source.address` is the identity, so its
   injectivity needs no hypothesis.
 
@@ -118,7 +128,7 @@ theorem fullMap_lt (r : Uniform2752.LowClash.FullReads X) (g : X → BitVec 256)
     (s : Fin 2 × Fin r.n) : (fullMap (r := r) (g := g) s).val < r.pool.count :=
   (fullMap (r := r) (g := g) s).isLt
 
-/-- Injectivity of a full join: `FullReads.seen` is a free field, so it is a hypothesis `hsel`. -/
+/-- RESTATEMENT of `hsel` (no consumer on main). Injectivity of a full join: `FullReads.seen` is a free field, so it is a hypothesis `hsel`. -/
 theorem fullMap_injective (r : Uniform2752.LowClash.FullReads X) (g : X → BitVec 256)
     (hsel : Function.Injective (r.seen (r.pool.view g))) :
     Function.Injective (fullMap (r := r) (g := g)) := hsel
@@ -165,7 +175,7 @@ theorem full_width_le (b : Uniform2752.LowClash.FullJoinBuild X i x)
 end Plan
 
 section Plan2
-/-- The full joins of `plan lw hlw i` have child width `≤ 9` (so `2 * n ≤ 18` slots each). -/
+/-- RESTATEMENT of `plan_leaf_flags` (no consumer on main). The full joins of `plan lw hlw i` have child width `≤ 9` (so `2 * n ≤ 18` slots each). -/
 theorem plan_full_slots_le (lw : Fin 3 → ℕ) (hlw : ∀ j, lw j = 119 ∨ lw j = 120) (i : Fin 3) :
     ∀ y ∈ Uniform2752.LevelsPlan.fullsP (Uniform2752.LevelsPlan.plan lw hlw i).shape,
       2 * y.2.1 ≤ 18 := by
@@ -178,19 +188,161 @@ end Plan2
 section NodeBridge
 variable {Ω : Type} {l : ℕ} {price : ℝ}
 
-/-- The node's key map `Node.address` is injective (`Node.ready`) when the slot map is injective
-and `enc` couples the keys to the slots. Hypotheses `hs`, `hcouple` are NOT derivable from main
-(see the module docstring); `enc` is the map key to pool slot. -/
-theorem ready_of_slot (j : Uniform2752.Reuse.Node Ω l price) {c : ℕ}
-    (slot' : Fin j.n ⊕ Fin j.n → Fin c) (hs : Function.Injective slot')
-    (enc : j.γ → Fin c)
-    (hcouple : ∀ o i, enc (j.address (j.split o).1 i) = slot' i) (o : Ω) :
+/-- The node's key map `Node.address` is injective (`Node.ready`) at the view `o`, given the
+coupling of the keys with the slots AT THIS `o`. `slot'` and `enc` are indexed by the view
+`(j.split o).1`, as `Reads.select` and `FullReads.seen` are. -/
+theorem ready_of_slot_at (j : Uniform2752.Reuse.Node Ω l price) {c : ℕ}
+    (slot' : j.P → Fin j.n ⊕ Fin j.n → Fin c)
+    (hs : ∀ p, Function.Injective (slot' p))
+    (enc : j.P → j.γ → Fin c) (o : Ω)
+    (hc : ∀ i, enc (j.split o).1 (j.address (j.split o).1 i) = slot' (j.split o).1 i) :
     Uniform2752.Reuse.Node.ready j o := by
   intro u v e
-  apply hs
-  rw [← hcouple o u, ← hcouple o v, e]
+  apply hs (j.split o).1
+  rw [← hc u, ← hc v, e]
+
+/-- The node's key map `Node.address` is injective (`Node.ready`) when the slot map is injective
+for every view and `enc` couples the keys to the slots. REPAIRED: `slot'` and `enc` take the
+view `p : j.P` (the earlier version did not, which made `hcouple` unsatisfiable). Hypotheses `hs`,
+`hcouple` are NOT derivable from main (see the module docstring). -/
+theorem ready_of_slot (j : Uniform2752.Reuse.Node Ω l price) {c : ℕ}
+    (slot' : j.P → Fin j.n ⊕ Fin j.n → Fin c)
+    (hs : ∀ p, Function.Injective (slot' p))
+    (enc : j.P → j.γ → Fin c)
+    (hcouple : ∀ o i, enc (j.split o).1 (j.address (j.split o).1 i) = slot' (j.split o).1 i)
+    (o : Ω) :
+    Uniform2752.Reuse.Node.ready j o :=
+  ready_of_slot_at j slot' hs enc o (hcouple o)
+
+/-- With the slots coupled, the node values are injective as soon as there is no clash
+(`Node.unique`; its `covers` and `small` are fields of the node, see section `Exam`). -/
+theorem value_injective_of_slot [Fintype Ω] (j : Uniform2752.Reuse.Node Ω l price) {c : ℕ}
+    (slot' : j.P → Fin j.n ⊕ Fin j.n → Fin c)
+    (hs : ∀ p, Function.Injective (slot' p))
+    (enc : j.P → j.γ → Fin c)
+    (hcouple : ∀ o i, enc (j.split o).1 (j.address (j.split o).1 i) = slot' (j.split o).1 i)
+    (o : Ω) (hc : ¬ j.clash o) :
+    Function.Injective (j.value o) :=
+  Uniform2752.Reuse.Node.unique j o (ready_of_slot j slot' hs enc hcouple o) hc
 
 end NodeBridge
+
+section Feed
+
+/-- The conditional form the consumers use. For a family of nodes `node a`, `a : Fin k`, and a
+hypothesis `Pre o a` (the predecessors are `Full`), if the slots are coupled whenever `Pre o a`
+holds, then `(node a).ready o` follows from `Pre o a`. This is the shape of `Bottom.feed`
+(`Pre o a := ∀ b, b < a → (node b).Full o`, see `bottom_feed_of_slot`) and of `Network.feed`
+(`Pre o a := (∀ b, (bottom.node b).Full o) ∧ ∀ b, b < a → (node b).Full o`; curry the two
+hypotheses). The coupling `hcouple` is still a hypothesis. -/
+theorem feed_of_slot {Ω : Type} {k : ℕ} {w : Fin k → ℕ} {pr : Fin k → ℝ}
+    (node : ∀ a, Uniform2752.Reuse.Node Ω (w a) (pr a)) {c : Fin k → ℕ}
+    (slot' : ∀ a, (node a).P → Fin (node a).n ⊕ Fin (node a).n → Fin (c a))
+    (hs : ∀ a p, Function.Injective (slot' a p))
+    (enc : ∀ a, (node a).P → (node a).γ → Fin (c a))
+    (Pre : Ω → Fin k → Prop)
+    (hcouple : ∀ o a, Pre o a → ∀ i,
+      enc a ((node a).split o).1 ((node a).address ((node a).split o).1 i) =
+        slot' a ((node a).split o).1 i) :
+    ∀ o a, Pre o a → Uniform2752.Reuse.Node.ready (node a) o :=
+  fun o a h => ready_of_slot_at (node a) (slot' a) (hs a) (enc a) o (hcouple o a h)
+
+/-- `Bottom.feed` for the nodes of a bottom: `ready` given that the earlier nodes are `Full`. -/
+theorem bottom_feed_of_slot {Ω : Type} [Fintype Ω] {k : ℕ} {w : Fin k → ℕ}
+    (node : ∀ a, Uniform2752.Reuse.Node Ω (w a) 0) {c : Fin k → ℕ}
+    (slot' : ∀ a, (node a).P → Fin (node a).n ⊕ Fin (node a).n → Fin (c a))
+    (hs : ∀ a p, Function.Injective (slot' a p))
+    (enc : ∀ a, (node a).P → (node a).γ → Fin (c a))
+    (hcouple : ∀ o a, (∀ b, b < a → Uniform2752.Reuse.Node.Full (node b) o) → ∀ i,
+      enc a ((node a).split o).1 ((node a).address ((node a).split o).1 i) =
+        slot' a ((node a).split o).1 i) :
+    ∀ o a, (∀ b, b < a → Uniform2752.Reuse.Node.Full (node b) o) →
+      Uniform2752.Reuse.Node.ready (node a) o :=
+  feed_of_slot node slot' hs enc
+    (fun o a => ∀ b, b < a → Uniform2752.Reuse.Node.Full (node b) o) hcouple
+
+end Feed
+
+section Exam
+
+/-- `Node.unique` also uses `Node.covers` and `Node.small` (`exam ≤ 46340`). For a node built
+from a pool with `2 * widths i d.succ ≤ 21976`, take `exam := n + n` (`seenOf`): -/
+theorem exam_small {n : ℕ} (h : 2 * n ≤ 21976) : n + n ≤ 46340 := by omega
+
+/-- The same, stated for the child width of a charged join. -/
+theorem exam_small_widths (i : Fin 3) (d : Fin 8)
+    (h : 2 * (Uniform2752.JoinTails.widths i).get d.succ ≤ 21976) :
+    (Uniform2752.JoinTails.widths i).get d.succ + (Uniform2752.JoinTails.widths i).get d.succ
+      ≤ 46340 :=
+  exam_small h
+
+/-- The examined keys of a node built from a pool: the `n + n` keys of `address p`, in order. -/
+def seenOf {P γ : Type} {n : ℕ} (address : P → Fin n ⊕ Fin n → γ) (p : P) (k : Fin (n + n)) : γ :=
+  address p (finSumFinEquiv.symm k)
+
+/-- `Node.covers` for `seen := seenOf address`. -/
+theorem seenOf_covers {P γ : Type} {n : ℕ} (address : P → Fin n ⊕ Fin n → γ) (p : P)
+    (i : Fin n ⊕ Fin n) : ∃ k, seenOf address p k = address p i :=
+  ⟨finSumFinEquiv i, by simp only [seenOf, Equiv.symm_apply_apply]⟩
+
+end Exam
+
+section Reslice
+
+/-- `limb N l x` mod `2^l` is the `Fin (2^l)` component. -/
+theorem finProd_mod {m n : ℕ} (a : Fin m) (b : Fin n) :
+    (finProdFinEquiv (a, b)).val % n = b.val := by
+  change (b.val + n * a.val) % n = b.val
+  rw [Nat.add_mul_mod_self_left]
+  exact Nat.mod_eq_of_lt b.isLt
+
+theorem limb_mod (N l : ℕ) (x : Fin N × Fin (2 ^ l)) :
+    (Uniform2752.Clash.limb N l x).val % 2 ^ l = x.2.val := by
+  unfold Uniform2752.Clash.limb
+  exact finProd_mod _ _
+
+/-- `Node.split` lands in `γ → Limb l` (`Fin (2^64) × Fin (2^l)`), `Pool.split` in
+`Fin count → Fin (2^width)`. With `l = pool.width` (from main: `Pool.wide : 119 ≤ width`, parents
+`width ≤ 120`, nodes `l = 119 ∨ l = 120`; see `pool_width_cases`), the low component of a limb
+is a pool low value. -/
+def lowOfLimb {l w : ℕ} (h : l = w) (x : Uniform2752.Clash.Limb l) : Fin (2 ^ w) :=
+  Fin.cast (by rw [h]) x.2
+
+theorem lowOfLimb_val {l w : ℕ} (h : l = w) (x : Uniform2752.Clash.Limb l) :
+    (lowOfLimb h x).val = x.2.val := rfl
+
+/-- The re-slicing equivalence `Limb l ≃ Fin (2^64) × Fin (2^w)` for `l = w`. -/
+def resliceEquiv {l w : ℕ} (h : l = w) :
+    Uniform2752.Clash.Limb l ≃ Fin (2 ^ 64) × Fin (2 ^ w) :=
+  Equiv.prodCongr (Equiv.refl _) (finCongr (by rw [h]))
+
+theorem resliceEquiv_snd {l w : ℕ} (h : l = w) (x : Uniform2752.Clash.Limb l) :
+    (resliceEquiv h x).2 = lowOfLimb h x :=
+  Fin.ext rfl
+
+/-- The limb value reduces to the pool low value: if the low component of `x` is the pool low at
+`a`, then `limb x` is congruent to it modulo `2^pool.width` (as `FullReads.packed_leaf` /
+`packed_parent` give for the node values). -/
+theorem limb_mod_pool {l w : ℕ} (h : l = w) (x : Uniform2752.Clash.Limb l) (v : Fin (2 ^ w))
+    (hx : lowOfLimb h x = v) :
+    (Uniform2752.Clash.limb (2 ^ 64) l x).val % 2 ^ w = v.val := by
+  rw [← hx, lowOfLimb_val]
+  subst h
+  exact limb_mod _ _ x
+
+theorem node_mod_pool {X : Type} (p : Uniform2752.Pool X) {l : ℕ} (h : l = p.width)
+    (x : Uniform2752.Clash.Limb l) (g : X → BitVec 256) (a : Fin p.count)
+    (hx : lowOfLimb h x = p.low g a) :
+    (Uniform2752.Clash.limb (2 ^ 64) l x).val % 2 ^ p.width = (p.low g a).val :=
+  limb_mod_pool h x _ hx
+
+/-- A pool of a parent join has width 119 or 120, matching `Node` widths `l = 119 ∨ l = 120`. -/
+theorem pool_width_cases {X : Type} (p : Uniform2752.Pool X) (h : p.width ≤ 120) :
+    p.width = 119 ∨ p.width = 120 := by
+  have := p.wide
+  omega
+
+end Reslice
 
 section Leaf
 open Uniform2752.Reuse.Tree
@@ -242,7 +394,17 @@ end Leaf
 #print axioms denotes_parent
 #print axioms full_width_le
 #print axioms plan_full_slots_le
+#print axioms ready_of_slot_at
 #print axioms ready_of_slot
+#print axioms value_injective_of_slot
+#print axioms feed_of_slot
+#print axioms bottom_feed_of_slot
+#print axioms exam_small_widths
+#print axioms seenOf_covers
+#print axioms limb_mod
+#print axioms limb_mod_pool
+#print axioms node_mod_pool
+#print axioms pool_width_cases
 #print axioms tip_address_injective
 
 end
