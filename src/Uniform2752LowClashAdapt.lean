@@ -29,15 +29,15 @@ variable {X : Type} [Fintype X] [DecidableEq X] {i : Fin 3} {d : Fin 8}
   (r : Reads X i d)
 
 /-- Number of addresses per child. -/
-abbrev Reads.n (_ : Reads X i d) : ℕ := (widths i).get d.succ
+abbrev _root_.Uniform2752.JoinTails.Reads.n (_ : Reads X i d) : ℕ := (widths i).get d.succ
 
 /-- The selected addresses: the `k`-th of the left child, or of the right child. -/
-def Reads.seen (r : Reads X i d) (v : r.pool.View) : Fin 2 × Fin r.n → Fin r.pool.count :=
+def _root_.Uniform2752.JoinTails.Reads.seen (r : Reads X i d) (v : r.pool.View) : Fin 2 × Fin r.n → Fin r.pool.count :=
   fun q => if q.1 = 0 then ((r.select v).left.orderEmbOfFin (r.select v).left_size q.2)
     else ((r.select v).right.orderEmbOfFin (r.select v).right_size q.2)
 
 /-- The `LowJoin` of one `Reads`: View `P`, lows = low `pool.width` bits. -/
-def Reads.lowJoin (r : Reads X i d) : LowJoin (X → BitVec 256) (2 ^ r.pool.width) where
+def _root_.Uniform2752.JoinTails.Reads.lowJoin (r : Reads X i d) : LowJoin (X → BitVec 256) (2 ^ r.pool.width) where
   γ := Fin r.pool.count
   P := r.pool.View
   I := Fin 2 × Fin r.n
@@ -51,15 +51,15 @@ def Reads.lowJoin (r : Reads X i d) : LowJoin (X → BitVec 256) (2 ^ r.pool.wid
 
 /-- The modulus hypothesis of `pair_le`/`tree_low` for `N = 2^w`: from `119 ≤ w`, no numeral
 evaluation (`pow_le_pow_right₀`). -/
-theorem Reads.lowJoin_mod (r : Reads X i d) : 2 ^ 119 ≤ 2 ^ r.pool.width :=
+theorem _root_.Uniform2752.JoinTails.Reads.lowJoin_mod (r : Reads X i d) : 2 ^ 119 ≤ 2 ^ r.pool.width :=
   pow_le_pow_right₀ (by norm_num : 1 ≤ 2) r.pool.wide
 
-theorem Reads.lowJoin_card (r : Reads X i d) :
+theorem _root_.Uniform2752.JoinTails.Reads.lowJoin_card (r : Reads X i d) :
     @Fintype.card r.lowJoin.I r.lowJoin.fI = 2 * r.n := by
   simp [Reads.lowJoin, Fintype.card_prod]
 
 /-- Hypothesis (b) is automatic: the selected addresses read only `pool.view`. -/
-theorem Reads.seen_view (r : Reads X i d) (g : X → BitVec 256) :
+theorem _root_.Uniform2752.JoinTails.Reads.seen_view (r : Reads X i d) (g : X → BitVec 256) :
     r.lowJoin.seen (r.lowJoin.split g).1 = r.seen (r.pool.view g) := by
   simp [Reads.lowJoin, Pool.split_apply]
 
@@ -68,13 +68,13 @@ def Packed (r : Reads X i d) (val : (X → BitVec 256) → Fin r.pool.count → 
   ∀ g a, val g a % 2^r.pool.width = (r.pool.low g a).val
 
 /-- The real event: two distinct selected addresses have equal packed values. -/
-def Reads.realClash (r : Reads X i d) (val : (X → BitVec 256) → Fin r.pool.count → ℕ)
+def _root_.Uniform2752.JoinTails.Reads.realClash (r : Reads X i d) (val : (X → BitVec 256) → Fin r.pool.count → ℕ)
     (g : X → BitVec 256) : Prop :=
   ∃ x y : Fin 2 × Fin r.n, r.seen (r.pool.view g) x ≠ r.seen (r.pool.view g) y ∧
     val g (r.seen (r.pool.view g) y) = val g (r.seen (r.pool.view g) x)
 
 /-- Hypothesis (a), proved from `Packed`: the real clash implies the low clash. -/
-theorem Reads.realClash_imp (r : Reads X i d) {val} (hp : Packed r val) (g : X → BitVec 256)
+theorem _root_.Uniform2752.JoinTails.Reads.realClash_imp (r : Reads X i d) {val} (hp : Packed r val) (g : X → BitVec 256)
     (h : r.realClash val g) : r.lowJoin.clash g := by
   obtain ⟨x, y, hne, heq⟩ := h
   refine ⟨x, y, ?_, ?_⟩
@@ -85,7 +85,7 @@ theorem Reads.realClash_imp (r : Reads X i d) {val} (hp : Packed r val) (g : X �
 
 /-- The real clash of the sites is a `Cover.other`, bounded by the low-clash network bound
 (`tree_low` supplies `hother` from the join counts; `LowClash.clash` is over `lowJoin`s). -/
-def Reads.coverOfLow (sites : Finset Site) (x : (j : sites) → Reads X i j.val.1)
+def _root_.Uniform2752.JoinTails.Reads.coverOfLow (sites : Finset Site) (x : (j : sites) → Reads X i j.val.1)
     (val : (j : sites) → (X → BitVec 256) → Fin (x j).pool.count → ℕ)
     (hp : ∀ j, Packed (x j) (val j))
     (hother : pr (clash (M := fun j : sites => 2 ^ (x j).pool.width)
@@ -97,7 +97,7 @@ def Reads.coverOfLow (sites : Finset Site) (x : (j : sites) → Reads X i j.val.
     ((pr_mono (fun g ⟨j, h⟩ => ⟨j, (x j).realClash_imp (hp j) g h⟩)).trans hother) covers
 
 /-- The tree bound for the lowJoins of the sites, `N_j = 2^w_j` kept abstract. -/
-theorem Reads.tree_of_reads (sites : Finset Site) (x : (j : sites) → Reads X i j.val.1)
+theorem _root_.Uniform2752.JoinTails.Reads.tree_of_reads (sites : Finset Site) (x : (j : sites) → Reads X i j.val.1)
     (R C F : Finset sites) (cover : ∀ a, a ∈ R ∨ a ∈ C ∨ a ∈ F)
     (hR : R.card ≤ 1) (hC : C.card ≤ 254) (hF : F.card ≤ 1023)
     (wR : ∀ a ∈ R, Fintype.card (x a).lowJoin.I ≤ 21976)
