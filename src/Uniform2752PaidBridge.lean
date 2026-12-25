@@ -127,15 +127,15 @@ theorem visit_eq_attempt (T : Tariff) (loaded : Loaded s m) (len : 2^25 ≤ 2^64
         (RetryPrefix.attempt (job mark visit) m s D (2^25) n k st.1
           (g, Function.update st.2 (Refresh.pos (2^25) n) b)) := by
   set w := Function.update st.2 (Refresh.pos (2^25) n) b with hw
-  have seen : Seen s (overlay s (hide s (extend D ∅ g)) n w) (RetryPrefix.table s (g, w))
+  have seen : Seen s (RetryPrefix.table s (g, w)) (overlay s (hide s (extend D ∅ g)) n w)
       (2^25 - n) :=
     visible_seen (s := s) (N := 2^25) (n := n) (x := (g, w))
-      (h := overlay s (hide s (extend D ∅ g)) n w) (h' := RetryPrefix.table s (g, w))
-      (overlay_visible len g n w) (table_visible len n (g, w))
+      (h := RetryPrefix.table s (g, w)) (h' := overlay s (hide s (extend D ∅ g)) n w)
+      (table_visible len n (g, w)) (overlay_visible len g n w)
   have hmsg : ∀ r, msg r m = SaltWire.message s r := fun r => Uniform2752.Loop.message_eq loaded r
   have loc := Uniform2752.Loop.local_loop (job mark visit) m s (slots := k+1) len hmsg
     (RetryPrefix.table s (g, w)) (family _)
-  have := loc n hn k (Nat.lt_succ_self k) st.1 _ seen
+  have := loc n hn k (Nat.lt_succ_self k) st.1 (overlay s (hide s (extend D ∅ g)) n w) seen
   exact congrArg (lift w) this
 
 /-- A paid transition is a transition of the attempt, with the tape updated. -/
@@ -191,8 +191,13 @@ def access2 (cj : RunJob s m D mark visit) : PaidLoop.Access St (D → BitVec 25
   free n _ st g g' := Refresh.Free (cj.locked st.1) n (g, st.2) (g', st.2)
 
 theorem access2_start (cj : RunJob s m D mark visit) (T : Tariff) :
-    (access2 cj).Start (loopAt T mark visit m s D) (2^25) 26 := fun g =>
-  ⟨⟨le_rfl, le_rfl, cj.ready_start _⟩, fun _ _ => ⟨rfl, rfl⟩⟩
+    (access2 cj).Start (loopAt T mark visit m s D) (2^25) 26 := by
+  intro g
+  refine ⟨⟨Nat.le_refl _, Nat.le_refl _, cj.ready_start _⟩, ?_⟩
+  intro a b
+  constructor
+  · rfl
+  · rfl
 
 /-- What nothing in the repository gives. `V` is the continuation value of the prefix evidence. -/
 structure PaidFacts2 (cj : RunJob s m D mark visit) (T : Tariff) (V : ℕ → ℕ → St → ℝ) : Prop where
