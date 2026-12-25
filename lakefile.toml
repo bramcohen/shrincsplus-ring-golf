@@ -3049,6 +3049,7 @@ globs = [
   "Uniform2752FinalPScan",
   "Uniform2752FinalPTail",
   "Uniform2752FinalPWeak",
+  "Uniform2752FinalPWindow",
   "Uniform2752FinalPWindowSched",
   "Uniform2752FinalRouteType",
   "Uniform2752FirstSlot",
