@@ -329,7 +329,7 @@ One reader's disassembly of the existing verify image against the wire specifica
 | Digit ranges | not tested (remainders) | not tested (remainders) |
 | Chain items below their bound | by construction | by construction |
 | Sibling below 131·2^119 | tested | tested, in the hypertree verifier, once per layer; the code also tests the hash quotient against a table word, which the specification does not |
-| Top join | digest and salt ranges, and a term with a factor 5 and a residue from the salt, bound 131·2^120 | the same u; bound 27·2^120; **the factor 5, the residue term and the two range tests were not located** in the two routines read (the rest of the ring verifier, 279 words, is undecoded) |
+| Top join | digest and salt ranges, and a term with a factor 5 and a residue from the salt, bound 131·2^120 | the same u; **located by a later decode (next section): the code computes the specification's join.** The 27·2^120 test only keeps the multiplication by 5 below 2^128 and never fires on a canonical signature; the specification's bound is tested after the multiplication |
 | Path items | not tested | not tested |
 
 The top-join row is the one to resolve: either the factor is applied in the undecoded part, or code and specification differ there.
@@ -337,4 +337,14 @@ The top-join row is the one to resolve: either the factor is applied in the unde
 **The 21,060-byte table at the sign data base** serves one load in the signer's scan loop; the verifier computes the same quantity by arithmetic and has no table. A layout that moves or drops it touches five words of the signer's start routine.
 
 **The flag word in the search tables** selects, at four points of the search, between routines outside the search and words inside it: set for the three few-time tables and three of the four hypertree tables, clear for one. What the outside routines compute is undecoded.
+
+## The top join, the sign side of it, and the offer routines (one reader's disassembly)
+
+**Top join in the verifier.** The earlier read looked at the wrong routine. The last level of layer 3 goes through a 37-word routine that, for the top item only, computes the residue term (key mod 5 plus 5 minus the running node's residue, mod 5) from the public key in the input, multiplies the stored item by 5, adds the residue, tests the result against 131·2^120, and restores the node's low 19 bits. That is the specification's checked join. After the last level, the root is turned into a packed key (residue of the two children plus 5 times a reduced double hash) and compared with the input key, so the key used in the join is the one the root must reproduce. Of the specification's read tests, the digest and key ranges hold by construction; the running node's range has no test of its own in the words read. **No Lean statement about this 37-word routine was found**: the specification form is proved about numbers (`Alias29ColumnPublic`), not about the image.
+
+**Sign side.** The signer builds the layer 3 tree first, takes each root child, and stores its value divided by 2^19 and by 5, split by the message modulus into a remainder and a quotient. The salt scan then searches the counter until the message digest equals the stored remainder of the sibling on the signing path. The signer never forms the factor-5 residue; the key and the node determine it and the verifier recomputes it. Both sides agree with the wire specification of the top item.
+
+**The offer routines.** With the flag word set, a root pair found by the search is not accepted on match: each candidate root is hashed, the hash is reduced as the leaf of the layer above, and the candidate is kept only if the quotient is below the row bound, the quotient's residue equals the wanted carry, and the digit tests pass; a budget counter limits the offers. Two entry routines cover the two ways a root pair is reached (during descent at the root, and after the upward pass through the depth-1 buckets). The layer 3 tree does not use them: it is built before the control block exists and its root is not a leaf of anything, its children being bound by the digest search above. One helper called before each walk is undecoded, so the meaning of several registers in the offer step is inferred from the pattern only.
+
+**Register invariant confirmed.** In the search, the row pointer equals the table address plus 64 times the depth of the current node, which settles the two reads at the root that an earlier note left open.
 
