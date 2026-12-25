@@ -1,3 +1,4 @@
+import Uniform2754FailureStage
 import Uniform2754ImagesStateAPI
 import Uniform2754CallsDraw
 import Uniform2754CallsSharpPackets
@@ -86,10 +87,6 @@ open Finset BigOperators ShrincsGolfCandidate.Match
 open scoped Classical
 noncomputable section
 set_option maxHeartbeats 450000
-
-inductive Stage where
-  | owner | first | second | third
-  deriving DecidableEq
 
 structure Failure where
   place : Place

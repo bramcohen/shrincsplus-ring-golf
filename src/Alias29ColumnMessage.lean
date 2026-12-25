@@ -1,3 +1,4 @@
+import Alias29MessageWords
 import Alias29ColumnOpponent
 import Alias29PkMath
 namespace Short2755.Primary.RootGame.Alias29.External.Projection
@@ -10,16 +11,6 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 8000
 set_option exponentiation.threshold 10000
 
-def words (r : Salt) (m : Message) : Nat → Word
-  | 0 => 3
-  | 1 => BitVec.ofNat 64 r.val
-  | 2 => BitVec.ofNat 64 (r.val/2^64)
-  | 3 => m.extractLsb' 0 64
-  | 4 => m.extractLsb' 64 64
-  | 5 => m.extractLsb' 128 64
-  | 6 => m.extractLsb' 192 64
-  | _ => 0
-def msg (r : Salt) (m : Message) := mkQuery 1 (by decide) (words r m)
 theorem sameWords {r s : Salt} {a b : Message} (e : msg r a = msg s b) {i : Nat} (hi : i < 8) :
     words r a i = words s b i := by
   have h := congrArg (fun q : Query => unpackWord q.2 i) e

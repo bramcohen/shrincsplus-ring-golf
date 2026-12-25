@@ -1,5 +1,6 @@
-import Uniform2754ImagesKeptProgram
-import Uniform2754CallsCensus
+import Uniform2754FailureStage
+import Alias29MessageWords
+import HonestSaltWire
 import HonestRetryBound
 
 /-! The signing loop skeleton of the 2,753 signer, over an abstract `select` and `visit`, with
@@ -17,19 +18,15 @@ Port of the private `NewLoop.lean:29-54` (`loop`, `nonce`, `select`) and the `Jo
 private file is `pick job.mark a` and not `blocked fs s`; here it is any function of the
 history and the raw digest, so no layout constant appears.
 
-Shapes against the contributor's `HonestRetryBound` (`Alias29.SignRetry`): for a FIXED hash `h`
-the loop is exactly `exhausted` with the state `S = List (Place × Stage)` and the `Visit`
-`visitAt` below (`Unit` tape, the decision read off `select` and the evaluation of `visit`
-under `h`): `gaveUp_iff`.  What does not meet is the probability space: `failure` averages a
-finite tape of samples of a `Fintype A` that the decision reads, while here the decision reads
-the hash `h` (the digest and the randomness of `visit`).  Making `visit` read its randomness from
-a finite sample (the private `Dispatch.Context.repaint`, `NewFails`) is the step that remains. -/
+For a fixed hash, `gaveUp_iff` identifies a failure with `exhausted` on the history of
+failed visits. `Uniform2752LoopTape` uses the seed and message queries to compare this
+loop to a uniform tape. A selected visit must respect its read condition. The candidate
+still needs that condition and the local rate bounds. -/
 namespace Uniform2752.Loop
 open ShrincsGolf OracleComp OracleSpec Alias29.Contest
 open Uniform2754.Calls.Digest (Stage)
 open Alias29.SignRetry (Decision Visit exhausted)
-open Alias29.U2754.Images.Kept (Effect RawDigest)
-open Short2755.Primary.RootGame.Counter92 (Salt)
+open Alias29.Contest.SaltWire (Salt)
 open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
 noncomputable section
 set_option autoImplicit false
@@ -42,15 +39,15 @@ abbrev History (Pl : Type) := List (Pl × Stage)
 
 /-- The signer's job: which place a digest selects (given the history), and what a visit does. -/
 structure Job (Pl Out : Type) where
-  select : History Pl → RawDigest → Option Pl
-  visit : Salt → RawDigest → Pl → Effect (Stage ⊕ Out)
+  select : History Pl → BitVec 256 → Option Pl
+  visit : Salt → BitVec 256 → Pl → OracleComp HashSpec (Stage ⊕ Out)
 
 /-- The salt of the attempt with `n` fuel left, counting down from `top`. -/
 def nonce (base : Salt) (top n : ℕ) : Salt := base + ((top - 1 - n : ℕ) : Salt)
 
 variable (J : Job Pl Out) (m : Message) (base : Salt) (top slots : ℕ)
 
-def loop : ℕ → ℕ → History Pl → Effect (Option Out)
+def loop : ℕ → ℕ → History Pl → OracleComp HashSpec (Option Out)
   | 0, _, _ => pure none
   | n+1, j, fs =>
     if j < slots then do
