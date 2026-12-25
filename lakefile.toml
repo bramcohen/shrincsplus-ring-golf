@@ -2704,6 +2704,7 @@ globs = [
   "TwinSlots",
   "TwinUnits",
   "Uniform2752Bridge",
+  "Uniform2752BridgeStrict",
   "Uniform2752CapCheck",
   "Uniform2752CapSound",
   "Uniform2752CapsHT0",
