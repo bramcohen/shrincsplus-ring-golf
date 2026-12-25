@@ -65,8 +65,13 @@ def OracleLemma (l c : ℕ) (fail_prob : ℚ) : Prop :=
 
 /-- (d) The SignCounter union bound: the failure probability of the whole signing is at most the
 number of attempts `slots` times the failure probability of one attempt. Discharged from
-`SignCounter*` (`Tail.paths`: the counters `x18/x19/x20` bound the attempts by `slots`, each attempt
-runs one loop per layer with fresh `ctrL`). -/
+`SignCounter*` (`Tail.paths`: the counters `x18/x19/x20` bound the attempts by `slots`). The
+attempts are not independent on main: the loop counter in the query is the constant 0
+(`Alias29ColumnFamilyTopWire:18`, `query := wireHWots x.l x.tree x.leaf 0 x.a x.b`, and `offP` has
+no counter parameter, `Alias29SrSpec:302`), so a second attempt at the same layer and position
+repeats the same queries. `slots`, `attempt` and `total` are free rationals tied to no defined
+probability, so this definition is only the arithmetic shape of a union bound; with `slots = 26`
+it gives about `2^-14.4` at layer 0, which is not the completeness target. -/
 def AttemptUnion (slots : ℕ) (attempt total : ℚ) : Prop :=
   total ≤ (slots : ℚ) * attempt
 
