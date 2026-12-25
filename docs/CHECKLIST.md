@@ -75,7 +75,7 @@ rest on such a leaf alone). `[~]` partly there: the note says how (written
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 25 December: 45 of 349 leaf items checked; 111 more partly there; 193 not done (section 3 was re-read against source and expanded on 25 December).**
+**Count, 25 December: 45 of 349 leaf items checked; 118 more partly there; 186 not done (section 3 was re-read against source and expanded on 25 December).**
 Leaf items are the lines with no sub-items under them: a checkbox line is a leaf unless the next checkbox line below it is more deeply indented (plain bullets and prose in between are ignored).
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -611,22 +611,25 @@ Groups 1 to 4 of the six in `docs/SECURITY_LEAF.md` are 2.2.3 to 2.2.6 below; gr
 
 `Certificate` has eight fields (`src/ShrincsGolf/Statements.lean:69-78`). `security` is in section 2; this section covers the other seven. None of the seven is concluded on public main for any candidate. The 2,752 candidate's figures below are the reproducer's (private repository), and except where marked they are by model: no candidate image exists, so none was measured.
 
-Shared blockers (read 24 Dec on `main`, by reading, nothing built):
-(i) All seven fields are statements about the three concrete RISC-V images of one `Submission` (`src/ShrincsGolf/Programs.lean:13`: sizes, one shared layout, three images). No `Sizes` object at 2,752 and no image at any target size exists on `main`. The only nearby size is `Kept.size := ⟨2754⟩` (`src/Uniform2754ImagesKeptBytes.lean:10`). The old 2,755 images exist only in the excluded `Alias29Images` / `Alias29Sections` (`tables/EXCLUDED.csv:215`, :218; generator unknown, `tables/README.md:87`, :106).
+### Shared prerequisites and results (25 December)
+
+(i) All seven fields refer to the three RISC-V images of a single `Submission` (`src/ShrincsGolf/Programs.lean:13`). The 2,752-byte size is defined in `src/Verification2752.lean`. No image at the target size exists on public main. The old 2,755 images exist only in the excluded `Alias29Images` / `Alias29Sections` (`tables/EXCLUDED.csv:215`, :218). Their generator is unknown (`tables/README.md:87`, :106).
 (ii) `verificationCycles`, `verificationCompressionLimit` and the verify part of `termination` all hang on one theorem: a whole-run theorem for the verify image over arbitrary inputs and every hash function.
-(iii) `completeness` and `compressionBudgets` are stated over the lazy random oracle (`withRandomOracle`), while whole-run theorems are per fixed hash (`evalWithAnswerFn`). The transfer between the two is not on `main`.
+(iii) `completeness` and `compressionBudgets` use the lazy oracle. The fixed-hash transfer in 3.0.8 covers both statements. The candidate still needs bounds on the probabilities and moments.
+
+Run `lake build +CompletenessUnion +HonestCompressionBlocks +Verification2752` to check the four new modules, including `HonestOracleEager`. They import no excluded tables.
 
 Reuse layers for new images (unchanged from the 24 Dec read): (a) generic machine and simulation layer (`Steps`, `SimRun`, `symRun`, `codeWindow`) carries over. (b) Routine specs under `CodeAt image base CODE` (68 `src/Alias29*.lean` files) are reusable where words, offsets and data addresses are byte-identical, with new location lemmas. (c) Image literals, location lemmas, `dataBase` facts, every whole-run statement, `Links`, and entry/startup lemmas are redone.
 
 - [ ] 3.0 Shared prerequisites at the 2,752 candidate
-  - [ ] 3.0.1 A `Sizes` object at 2,752 with `Valid` by `decide` (the pattern of `Kept.size` / `Kept.legal`, `src/Uniform2754ImagesKeptBytes.lean:10-11`; `structure Sizes`, `src/ShrincsGolf/Parameters.lean:85`); the Lean written with the size as a parameter where possible
+  - [~] 3.0.1 `Alias29.U2752.size` and `legal` in [Verification2752.lean](../src/Verification2752.lean) give `Sizes` at 2,752 bytes and prove `Sizes.Valid` by `decide` on this branch.
   - [ ] 3.0.2 The keygen image at 2,752 (generator run with checksum manifest, per "How leaves get expanded")
   - [ ] 3.0.3 The sign image at 2,752 (same)
   - [ ] 3.0.4 The verify image at 2,752 (same)
   - [ ] 3.0.5 The shared layout and the `Submission` built from 3.0.1 to 3.0.4
   - [ ] 3.0.6 `verify_whole_run`: for every `hash : Hash` and every `input : Input sizes .verify` (any message, public key and 2,752-byte signature, malformed included), the verify run exits within C cycles and N_v compressions, where N_v is fixed below. Feeds 3.4, 3.6 and the verify part of 3.7. Nothing on `main` at any size; on the old image 2 of about 30 sections have step theorems (see 3.4).
   - [ ] 3.0.7 `verify_count_input_independent`: the verify compression count is a function of the layout only, the same for every input and hash, rejected and faulting runs included, or else bounded above by that value. The reproducer finds 2,257 as a function of the layout, and no file says whether this is also a bound over malformed signatures (early rejects, out-of-range indices, faults). This leaf closes that question. It is the lemma that makes 3.6 a single number rather than a case analysis.
-  - [ ] 3.0.8 `withRandomOracle_eager`: the random-oracle transfer for programs over the hash alone, in a form that also gives LOWER bounds (moved here from 3.2, where its text is kept). Feeds 3.2 and 3.3.
+  - [~] 3.0.8 [HonestOracleEager.lean](../src/HonestOracleEager.lean) proves `Alias29.Contest.withRandomOracle_eager` on this branch. It gives equality of distributions for any finite superset of the lifted program’s footprint. `fixed_liftM` handles fixed answers and VCVio’s `simulateQ_add_liftM_right` routes the lazy simulation. No finiteness assumption on `Query` is needed.
 
 
 
@@ -636,7 +639,7 @@ Reuse layers for new images (unchanged from the 24 Dec read): (a) generic machin
 - [ ] 3.2 `completeness`
   - Type (`src/ShrincsGolf/Statements.lean:20-22`): for every secret key, `1 − FAILURE ≤ Pr[= true ∣ withRandomOracle (everyMessageSucceeds sk)]` (written here with U+2223; the source has the ASCII bar), FAILURE = 2^-128 (`src/ShrincsGolf/Parameters.lean:43`); `everyMessageSucceeds` (`src/ShrincsGolf/Programs.lean:107`) runs keygen, sign and verify on all 2^256 messages under one oracle.
   - [~] Near-suppliers at the 2,755 image (read 24 Dec, not built): `keygenPhysical` (`src/Alias29SrVerified.lean:25`); `SignPhysical.run` (`src/Alias29SignPhysical.lean:29`) under `Links`; the union-over-messages tail `Alias29.Signing.cutoff_markov` / `cutoff_finite` (`src/Alias29Retry.lean:78`, :88), applied to the ideal 2,754 sign in `Bank.cutoff` (`src/Uniform2754ImagesCutoff.lean:17`), `readTail` (`src/Uniform2754ImagesSearchTail.lean:14`), `Kept.paid_tail` (`src/Uniform2754ImagesKeptAggregate.lean:40`, under `Ready`).
-  - [ ] `withRandomOracle_eager`: see 3.0.8. Existing analysis, kept: route via `shared_eager` (`src/Alias29ColumnContest.lean:243`) with `D := footprint (liftM p)` (:185); missing (a) the bridge from `withRandomOracle p` (`src/ShrincsGolf/Oracle.lean:42`) to `(simulateQ shared (liftM p)).run' ∅`, (b) `simulateQ (fixed h) (liftM p) = pure (evalWithAnswerFn h p)`, (c) the lower-bound packaging. VCVio 25f26bfe `evalSPMF_simulateQ_randomOracle_run'_empty_eq_uniformTable` (`EagerTable.lean:222`) needs `Finite D`, and `Query` is infinite. Not checked: that `footprint` of `everyMessageSucceeds` elaborates.
+  - [~] `Submission.completeness_iff_eager` in [HonestOracleEager.lean](../src/HonestOracleEager.lean) applies 3.0.8 to `everyMessageSucceeds` with one table for all messages. [CompletenessUnion.lean](../src/CompletenessUnion.lean) proves `completeness_of_sign_tail` given keygen success, `verify_sign` and sign failure probability at most 2^−384 per key and message. The proof takes the union bound on a common table without assuming independent failures.
   - [ ] `verify_sign`: per fixed hash, keygen output `pk` and sign output `sig` imply verify output `isSome` (statement as before). Nothing on `main` at any size; nearest: `Kept.recover` (`src/Uniform2754ImagesKeptBytes.lean:35`), `Format.roundTrip` (`src/Uniform2754ImagesArray.lean:10`), `Wire.Opening.roundtrip` (`src/Uniform2754ImagesSaved.lean:47`).
   - [ ] Image = ideal at 2,752 for keygen and sign (the 2,752 counterparts of `keygenPhysical` and `SignPhysical.run`, with `Links` produced; see 3.7).
   - [ ] Sign give-up tail at the candidate's attempt cap, from the moment in 3.3 via `cutoff_markov` / `cutoff_finite`.
@@ -648,23 +651,23 @@ Reuse layers for new images (unchanged from the 24 Dec read): (a) generic machin
   - Candidate figures (reproducer, private): keygen leaves 17 compressions spare in the exponential moment, with the top tree unchanged (this is the Lean receipt's figure); sign leaves 353 calls spare in the moment, by model. Old in-Lean figures for comparison: keygen exponent 394,883 against 395,263, 380 spare (`src/Alias29Cycles.lean:73-75`, `src/Uniform2754Signing.lean:46-47`), arithmetic only.
   - [ ] Keygen: moment bound on the 2,752 keygen image's compression count against `BUDGET_KEYGEN` (17 spare), or a transfer from `SearchCost.keygen` (`src/Alias29Concrete.lean:50`, no caller). The pointwise `keygenPhysical` cap 491,162 exceeds the budget and does not suffice.
   - [ ] Sign: link `Kept.paid_moment` (`src/Uniform2754ImagesKeptAggregate.lean:31`) / `Bank.dominated` (`src/Uniform2754ImagesCutoff.lean:31`) to the 2,752 sign image (353 spare).
-  - [ ] Calls to compressions: `paid` counts hash calls (`src/Uniform2754ImagesKeptAggregate.lean:29-30`), the field counts compressions (`src/ShrincsGolf/Oracle.lean:24-30`). This needs a lemma relating them for the sign program. The "353 calls" figure is in calls, so whether it survives the conversion is open.
-  - Uses 3.0.8.
+  - [~] [HonestCompressionBlocks.lean](../src/HonestCompressionBlocks.lean) proves `Submission.run_compressions_eq_calls_add` for every run. Each call contributes one block plus its query index. Under `ExecSim`, `honest_sign_le_calls_add` bounds the honest charge by the ideal signer’s calls plus those extra blocks. The candidate simulation and the bound on extra blocks are still open, including whether 353 calls of modelled margin suffice.
+  - `Submission.budgetMoment_eager` in [HonestOracleEager.lean](../src/HonestOracleEager.lean) uses 3.0.8 to rewrite each budget moment as the expectation over a uniform message and a finite table for that honest run.
 - [ ] 3.4 `verificationCycles C`
   - Type (`src/ShrincsGolf/Statements.lean:35-41`): for every hash and every verify input, cycles ≤ C, failed runs included.
-  - [~] choose `C`: the candidate's verify cycles are 542,914 by model (reproducer, private), and `C` is to be fixed at or above the proved worst case. The Lean verify cap constants (`Alias29.Cycles.verification`, `src/Alias29Cycles.lean:95-104`, 543,174 and 2,259 blocks at 2,755) must change; the cap's fixed term is 257,060 + 130 per block, and at 2,752 it has to be at most 256,990 + 130 per block, 70 lower (reproducer).
-  - [ ] `Cycles.verification` restated at the 2,752 layout (arithmetic, `decide`), with the 2,257-block total
+  - [~] The candidate model gives 542,914 cycles. At 2,257 compressions the 550,400-cycle ceiling leaves 256,990 ordinary cycles. The existing `Alias29.Cycles.verifyAux` allowance is 249,504 ordinary cycles. The actual image still needs a worst-case proof.
+  - [~] `Alias29.U2752.verification` in [Verification2752.lean](../src/Verification2752.lean) checks the arithmetic for 2,257 compressions and `verifyAux`. `of_run_bounds` supplies the two verification bounds, the cycle limit and the verify part of termination from those two bounds on every machine run, including failures.
   - [~] verify image step theorems (old 2,755 image only): 2 of about 30 sections (`Check.verify`, `src/Alias29CheckFull.lean:55`; `Fields.verify`, `src/Alias29FieldReturn.lean:98`); 8 more share routine specs stated over any image under `CodeAt` (`houtNodeM_spec`, `merge_run`, `runChain_spec`, `leafPos_spec`, `divmod128_64_spec`, `build_run`, `foldBuf_of`, `runFoldHigh_of` / `runFoldLow_of`; citations as in the 24 Dec text). The location lemmas are only in excluded `Alias29Sections`. Nothing at 2,752.
   - [ ] the uncovered core at 2,752: unpack, few-time verify, hypertree verify, path slots
   - [ ] the whole-run theorem: 3.0.6
 - [ ] 3.5 `verificationCycleLimit`
   - Type (`src/ShrincsGolf/Statements.lean:74-75`): `C ≤ S · 200` (`src/ShrincsGolf/Parameters.lean:24`). Ceiling 550,400 at S = 2,752.
-  - [ ] `decide` once `C` is fixed. At the modelled 542,914 there are 7,486 cycles (1.36 percent) to spare, by model.
+  - [~] `Alias29.U2752.verification` proves the cycle limit for `cycleBound = 542914` with 7,486 cycles to spare. Using this value in the certificate still requires 3.0.6.
 
 
 
 - [ ] 3.6 `verificationCompressionLimit`
-  - Type (`src/ShrincsGolf/Statements.lean:43-50`): for every hash and every verify input, `5024 · compressions ≤ 4121 · S` (`src/ShrincsGolf/Parameters.lean:28`, :31), failed runs included. Allowance at S = 2,752: floor(11,341,112 / 5024) = 2,257 (5024 · 2,257 = 11,339,168; 5024 · 2,258 = 11,344,192 exceeds it).
+  - Type (`src/ShrincsGolf/Statements.lean:43-50`): for every hash and every verify input, `5024 · compressions ≤ 4121 · S` (`src/ShrincsGolf/Parameters.lean:28`, :31), failed runs included. Allowance at S = 2,752: floor(11,340,992 / 5024) = 2,257 (5024 · 2,257 = 11,339,168; 5024 · 2,258 = 11,344,192 exceeds it). See `Alias29.U2752.compression_limit_iff` in [Verification2752.lean](../src/Verification2752.lean).
   - Candidate (reproducer, private): verify compressions 2,257 = the limit, 0 spare, a function of the layout only. The old `Cycles.verification` envelope of 2,259 does not fit.
   - [ ] Worst case over all inputs ≤ 2,257: 3.0.6 plus 3.0.7. With 0 spare, a single extra block on any path (including a malformed signature path) fails the field. This is the field most exposed to a design change.
 - [ ] 3.7 `termination`: every run of all three images under `CYCLE_LIMIT` = 2^36
@@ -681,7 +684,7 @@ Reuse layers for new images (unchanged from the 24 Dec read): (a) generic machin
       - [ ] ring exit: composed memory-frame lemma for `Reached`, spill-slot contents, step theorems for `bgs_sign` words 217 to 269, the x16 decision, the two-way exit lemma
       - [ ] hypertree-sign run and `pack_sig` (`PackOk`): no step theorem, block or `CodeAt` on `main`
       - [ ] whether `MsSpec3` (fixed k = 3, `src/Alias29SrContext.lean:161`) covers h = 4, 5 and 6
-  - [ ] verify: a corollary of 3.0.6 (C = about 5.5e5, far below 2^36)
+  - [~] Verify follows from `Alias29.U2752.of_run_bounds` in [Verification2752.lean](../src/Verification2752.lean) once the run bounds in 3.0.6 and 3.0.7 are proved.
 - [ ] 3.8 Assemble `Certificate candidate C` from 3.1 to 3.7 and the `security` field (section 2)
 
 ## 4. Submission gates (absolute; held behind the proof)
