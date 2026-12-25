@@ -16,6 +16,7 @@ three facts of `windowSchedule`, so that `window` applies at each of the nine ro
 arithmetic.  Nothing is proved here that is not in `HeaderWindows`; the nine rows are `AllRows.rows`. -/
 namespace Short2755.Primary.RootGame.Alias29.Draw2754
 open Windows Coverage Credit Shared RateAudit Grid.Join.CoverageSplit Finset AllRows Gain
+open _root_.Short2755.Primary.Grid.Join.Measure
 set_option autoImplicit false
 noncomputable section
 
