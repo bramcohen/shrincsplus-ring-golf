@@ -18,7 +18,8 @@ Where the two could differ, and do not: the cutoff is `hits * newCT l * newNX l`
 (`Draw.cutoff`) and `K_HIT_144 * carryT l * nHtx l` on the other, equal by `hits_eq`,
 `carryT_eq_newCT` and `nHtx = newNX` (definitional); the test is strict `<` on both sides; the
 carry is `x / nX % newCT` on both sides; the rank is `x % nX` on both sides; the word is
-`unrank (layer l)` of that rank on both sides. A target `c ≥ newCT l` is refused by both.
+`unrank (layer l)` of that rank on both sides. A target `c ≥ newCT l` is not accepted by either side (no answer is accepted); this is not a refusal
+counted toward the 14 of the judge.
 Nothing is stated for `l ≥ 4`. -/
 
 set_option autoImplicit false
