@@ -1,0 +1,131 @@
+import Uniform2754ImagesKeptEvaluate
+
+/-! The `verify_sign` premise of `Submission.completeness_of_sign_tail` for the ideal programs
+`Kept.programs z`, reduced to one property of the code, `Honest`.
+
+IMPORTANT. The premise of `completeness_of_sign_tail` is about `s.run`, the machine image.
+The ideal-level theorem `verify_accepts_sign` alone does not discharge it:
+`verify_sign_of_image` is the step from the ideal programs to `s.run`, under the hypothesis
+`image : machinePrograms s = P` (the output of every machine run equals the ideal program
+`P`, for every hash), which is the weakest link between the two that this file uses.
+
+The argument uses only `recover` (`unpack (pack s) = some s`), `stamped`
+(`salt (stamp t b) = t`) and that `evalWithAnswerFn h` answers a query by `h`.  Nothing depends
+on the size except through `pack`/`unpack`; the same text applies to any layout whose
+`Code`, `pack`, `unpack`, `recover`, `stamp`, `salt` and `stamped` have these types.  The size
+free part is `verify_sign_of_image`, stated for any `sizes` and any `P : Programs sizes`. -/
+namespace Alias29.U2754.Images.Kept
+open ShrincsGolf OracleComp OracleSpec Alias29.Contest
+open Alias29.U2754.Images.Format (Sig)
+set_option autoImplicit false
+
+open Short2755.Primary.RootGame.Counter92 (Salt)
+open Short2755.Primary.RootGame.Alias29.External.Projection (secretAt msg start)
+noncomputable section
+attribute [local irreducible] secretAt msg
+
+attribute [local irreducible] pack unpack
+
+variable {S : Type} (z : Code S)
+
+/-- `V h sk m s`: the loop state `s` is one the signer can be in for hash `h`, key `sk`,
+message `m`.  `Honest z V`: preparing gives a valid state, a retry keeps it valid, and every
+signature the loop issues from a valid state passes `check` with the same raw digest. -/
+structure Honest (V : Hash → SecretKey → Message → S → Prop) : Prop where
+  start : ∀ (h : Hash) (sk : SecretKey) (m : Message) (s : S),
+    evalWithAnswerFn h (z.prepare sk) = some s → V h sk m s
+  step : ∀ (h : Hash) (sk : SecretKey) (m : Message) (s u : S) (k : ℕ) (t : Salt),
+    V h sk m s → evalWithAnswerFn h (z.visit sk m s k t (h (msg t m))) = .retry u →
+      V h sk m u
+  issue : ∀ (h : Hash) (sk : SecretKey) (m : Message) (s : S) (k : ℕ) (t : Salt)
+    (pk : PublicKey) (b : Sig), V h sk m s → evalWithAnswerFn h (z.key sk) = some pk →
+      evalWithAnswerFn h (z.visit sk m s k t (h (msg t m))) = .issue b →
+      evalWithAnswerFn h (z.check m pk (stamp t b) (h (msg t m))) = true
+
+variable {z} {V : Hash → SecretKey → Message → S → Prop}
+
+theorem verify_stamp (h : Hash) (m : Message) (pk : PublicKey) (t : Salt) (b : Sig)
+    (ok : evalWithAnswerFn h (z.check m pk (stamp t b) (h (msg t m))) = true) :
+    evalWithAnswerFn h (verify z m pk (pack (stamp t b))) = some () := by
+  simp only [verify, recover, stamped, evalWithAnswerFn_bind, evalHash]
+  simp [ok]
+
+theorem run_accepts (hz : Honest z V) (h : Hash) (sk : SecretKey) (m : Message)
+    (pk : PublicKey) (hk : evalWithAnswerFn h (z.key sk) = some pk) :
+    ∀ (n k : ℕ) (s : S) (t : Salt), V h sk m s → ∀ buf : Buffer,
+      evalWithAnswerFn h (run z sk m n k s t) = some buf →
+      evalWithAnswerFn h (verify z m pk buf) = some () := by
+  intro n
+  induction n with
+  | zero => intro k s t _ buf hb; simp [run] at hb
+  | succ n ih =>
+    intro k s t hv buf hb
+    cases k with
+    | zero => simp [run] at hb
+    | succ k =>
+      simp only [run, evalWithAnswerFn_bind, evalHash] at hb
+      cases hd : evalWithAnswerFn h (z.visit sk m s k t (h (msg t m))) with
+      | skip =>
+        simp only [hd] at hb
+        exact ih (k+1) s (t+1) hv buf hb
+      | retry u =>
+        simp only [hd] at hb
+        exact ih k u (t+1) (hz.step h sk m s u k t hv hd) buf hb
+      | issue b =>
+        simp only [hd] at hb
+        have e : some (pack (stamp t b)) = some buf := by simpa using hb
+        obtain rfl := Option.some.inj e
+        exact verify_stamp h m pk t b (hz.issue h sk m s k t pk b hv hk hd)
+
+/-- At the level of the ideal programs: if keygen gives `pk` and sign gives `buf`, verify
+accepts. -/
+theorem verify_accepts_sign (hz : Honest z V) (h : Hash) (sk : SecretKey) (m : Message)
+    (pk : PublicKey) (buf : Buffer)
+    (hk : evalWithAnswerFn h (programs z .keygen sk) = some pk)
+    (hs : evalWithAnswerFn h (programs z .sign (sk, m)) = some buf) :
+    evalWithAnswerFn h (programs z .verify (m, pk, buf)) = some () := by
+  change evalWithAnswerFn h (z.key sk) = some pk at hk
+  change evalWithAnswerFn h (verify z m pk buf) = some ()
+  cases hp : evalWithAnswerFn h (z.prepare sk) with
+  | none =>
+    have : evalWithAnswerFn h (programs z .sign (sk, m)) = none := by
+      change evalWithAnswerFn h (sign z sk m) = none
+      simp [sign, hp, evalHash]
+    rw [this] at hs
+    exact absurd hs (by simp)
+  | some s =>
+    rw [activate z sk m h s hp] at hs
+    exact run_accepts hz h sk m pk hk _ _ _ _ (hz.start h sk m s hp) buf hs
+
+end
+end Alias29.U2754.Images.Kept
+
+namespace Alias29.U2754.Images
+open ShrincsGolf OracleComp Alias29.Contest
+set_option autoImplicit false
+
+/-- The step from ideal programs to the machine image, for any size: if the machine's outputs
+equal those of `P` for every hash (`image`) and `P` satisfies the ideal verify-after-sign
+property, then the `verify_sign` premise of `completeness_of_sign_tail` holds for `s`. -/
+theorem verify_sign_of_image (s : Submission) (P : Programs s.sizes)
+    (image : machinePrograms s = P)
+    (ideal : ∀ (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey)
+      (sig : Bytes s.sizes.signature),
+      evalWithAnswerFn h (P .keygen sk) = some pk →
+      evalWithAnswerFn h (P .sign (sk, m)) = some sig →
+      evalWithAnswerFn h (P .verify (m, pk, sig)) = some ()) :
+    ∀ (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey) (sig : Bytes s.sizes.signature),
+      (evalWithAnswerFn h (s.run .keygen sk)).output = some pk →
+      (evalWithAnswerFn h (s.run .sign (sk, m))).output = some sig →
+      (evalWithAnswerFn h (s.run .verify (m, pk, sig))).output.isSome = true := by
+  intro h sk m pk sig hk hs
+  have key : ∀ (p : Program) (x : Input s.sizes p),
+      evalWithAnswerFn h (P p x) = (evalWithAnswerFn h (s.run p x)).output := by
+    intro p x
+    rw [← image]
+    simp [machinePrograms, evalWithAnswerFn_map]
+  have := ideal h sk m pk sig (by rw [key]; exact hk) (by rw [key]; exact hs)
+  rw [key] at this
+  simp [this]
+
+end Alias29.U2754.Images
