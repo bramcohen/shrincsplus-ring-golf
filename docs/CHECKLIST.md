@@ -57,6 +57,7 @@ Supporting notes kept in `docs/`, by the document that owns them:
 | [IncompleteRisk.md](IncompleteRisk.md) | CHECKLIST 2.1.5 | risk assessment of the Incomplete steps |
 | [EARLY_CONTRACTION.md](EARLY_CONTRACTION.md) | CHECKLIST section 2.1 (no single item) | running the early shared-pin contraction generator |
 | [LateIncompleteCensus.md](LateIncompleteCensus.md) | CHECKLIST 2.1.1 | replaying the late incomplete census side prices |
+| [SigningRefresh.md](SigningRefresh.md) | CHECKLIST 3.2 | conditional refresh of outside answers and the 2²⁵ salt tape for the honest signing loop |
 | [Uniform2754D1DataTables.md](Uniform2754D1DataTables.md) | tables/README | D1 data tables kept out of the repository |
 | [Uniform2754GatePlan.md](Uniform2754GatePlan.md) | CHECKLIST | plan for the source-size gate |
 | [Uniform2754HighLoadCarrierVacuity.md](Uniform2754HighLoadCarrierVacuity.md) | CARRIED_ARGUMENTS | open question cited from `src/Uniform2754HighLoadCarrierTapeRenew.lean` |
