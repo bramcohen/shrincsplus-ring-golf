@@ -34,17 +34,37 @@ namespace Alias29.U2754.Images
 open ShrincsGolf OracleComp Alias29.Contest
 set_option autoImplicit false
 
-/-- The `keygen` premise of `completeness_of_sign_tail` for `s`, from the ideal programs. -/
-theorem keygen_of_image (s : Submission) (P : Programs s.sizes)
-    (image : machinePrograms s = P)
+/-- The per-hash agreement of the ideal programs `P` with the machine runs of `s`: for every
+hash, program and input, `P` evaluates to the output of the run.  This is all that the
+`keygen` and `verify_sign` steps use. -/
+def Agrees (s : Submission) (P : Programs s.sizes) : Prop :=
+  ∀ (h : Hash) (p : Program) (x : ShrincsGolf.Input s.sizes p),
+    evalWithAnswerFn h (P p x) = (evalWithAnswerFn h (s.run p x)).output
+
+/-- Equality of the program terms gives the per-hash agreement. -/
+theorem agrees_of_image (s : Submission) (P : Programs s.sizes)
+    (image : machinePrograms s = P) : Agrees s P := by
+  intro h p x
+  rw [← image]
+  simp [machinePrograms, evalWithAnswerFn_map]
+
+/-- The `keygen` premise of `completeness_of_sign_tail` for `s`, from the per-hash agreement. -/
+theorem keygen_of_agrees (s : Submission) (P : Programs s.sizes) (agrees : Agrees s P)
     (ideal : ∀ (h : Hash) (sk : SecretKey), ∃ pk : PublicKey,
       evalWithAnswerFn h (P .keygen sk) = some pk) :
     ∀ (h : Hash) (sk : SecretKey), ∃ pk : PublicKey,
       (evalWithAnswerFn h (s.run .keygen sk)).output = some pk := by
   intro h sk
   obtain ⟨pk, hpk⟩ := ideal h sk
-  refine ⟨pk, ?_⟩
-  rw [← image] at hpk
-  simpa [machinePrograms, evalWithAnswerFn_map] using hpk
+  exact ⟨pk, (agrees h .keygen sk).symm.trans hpk⟩
+
+/-- The `keygen` premise of `completeness_of_sign_tail` for `s`, from the ideal programs. -/
+theorem keygen_of_image (s : Submission) (P : Programs s.sizes)
+    (image : machinePrograms s = P)
+    (ideal : ∀ (h : Hash) (sk : SecretKey), ∃ pk : PublicKey,
+      evalWithAnswerFn h (P .keygen sk) = some pk) :
+    ∀ (h : Hash) (sk : SecretKey), ∃ pk : PublicKey,
+      (evalWithAnswerFn h (s.run .keygen sk)).output = some pk :=
+  keygen_of_agrees s P (agrees_of_image s P image) ideal
 
 end Alias29.U2754.Images

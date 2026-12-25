@@ -1,5 +1,4 @@
-import Uniform2754RetryBridge
-import Uniform2754CompletenessTails
+import RetryBudget25
 
 /-! Section 3.2. Absolute skip and retry bounds for the honest signing loop.
 
@@ -9,8 +8,10 @@ the probability of continuing is at most R + 10⁻¹⁰. The retry fraction amon
 decisive visits is at most 10⁻¹⁰ / (1 − R). These bounds suffice even when
 the issue probability is slightly below 1/120000.
 
-The recurrence concerns failures outside the shared key event. Connecting
-it to an implementation requires bounds on every relevant transition. -/
+The absolute bound in Uniform2754RetryFrames uses 26 slots. Here the
+number of slots is a parameter and the two thresholds are sharp for the
+recurrence alone. The statement covers failures outside the key event.
+Connecting it to an implementation requires bounds on every relevant transition. -/
 
 namespace Short2755.Primary.RootGame.RetryBudget.Absolute
 set_option autoImplicit false
@@ -67,7 +68,7 @@ theorem Bounds.envelope {f : ℕ → ℕ → ℚ} (h : Bounds f) (n k : ℕ) :
 
 /-- Bound the long power with Bernoulli on a block of 2048 attempts,
 then combine 64 blocks at a time, as in RetryBudget25. -/
-theorem block : continueRate^(2048*64) ≤ 11/32 := by
+theorem block : continueRate^(2048*64) ≤ 17/50 := by
   let x := 1 - continueRate
   have b := one_add_mul_le_pow (show -2 ≤ x by decide +kernel) 2048
   have p : (continueRate * (1+x))^2048 ≤ 1 :=
@@ -80,45 +81,6 @@ theorem block : continueRate^(2048*64) ≤ 11/32 := by
   rw [pow_mul]
   exact (pow_le_pow_left₀ (pow_nonneg (by decide +kernel : 0 ≤ continueRate) _) h 64).trans
     (by decide +kernel)
-
-theorem at24 : continueRate^(2^25) + ratio^24 ≤ 1 / 2^389 := by
-  rw [show (2:ℕ)^25 = 2048 * 64 * 256 by decide +kernel, pow_mul]
-  exact (add_le_add_left
-    (pow_le_pow_left₀ (pow_nonneg (by decide +kernel : 0 ≤ continueRate) _) block 256)
-    _).trans (by decide +kernel)
-
-theorem Bounds.tail {f : ℕ → ℕ → ℚ} (h : Bounds f) {fuel slots : ℕ}
-    (hn : 2^25 ≤ fuel) (hk : 24 ≤ slots) : f fuel slots ≤ 1 / 2^389 := by
-  refine (h.envelope fuel slots).trans (le_trans ?_ at24)
-  exact add_le_add
-    (pow_le_pow_of_le_one (by decide +kernel : 0 ≤ continueRate) (by decide +kernel) hn)
-    (pow_le_pow_of_le_one (by decide +kernel : 0 ≤ ratio) (by decide +kernel) hk)
-
-/-- The exact 26-slot tail used in the lost-key completeness budget. -/
-theorem Bounds.tail26 {f : ℕ → ℕ → ℚ} (h : Bounds f) :
-    ENNReal.ofReal ((f (2^25) 26 : ℚ) : ℝ) ≤ 1 / (2 : ENNReal)^389 :=
-  ofReal_f_le389 f (h.tail le_rfl (by decide +kernel))
-
-open OracleComp OracleComp.EvalDist
-
-/-- For use with `Submission.completeness_of_lost_key_run`. On the joint
-key-event and sign experiment, take `bad` to mean that the key was not lost
-and no signature was issued. The exception `cut` can be the cutoff event.
-The two events may depend on the same oracle. -/
-theorem Bounds.joint_tail {f : ℕ → ℕ → ℚ} (h : Bounds f) {fuel slots : ℕ}
-    (hn : 2^25 ≤ fuel) (hk : 24 ≤ slots)
-    {α : Type} (p : ProbComp α) (bad cut : α → Prop)
-    (loop : Pr[fun r => bad r ∧ ¬ cut r | p] ≤ ENNReal.ofReal (f fuel slots : ℝ))
-    (cap : Pr[cut | p] ≤ 1 / (2 : ENNReal)^388) :
-    Pr[bad | p] ≤ 1 / (2 : ENNReal)^389 + 1 / 2^388 := by
-  refine (ShrincsGolf.Submission.tail_compose p bad (fun r => bad r ∧ ¬ cut r) cut
-    (fun r hr => ?_)).trans (add_le_add (loop.trans (ofReal_le_inv_pow389 ?_)) cap)
-  · by_cases ho : cut r
-    · exact Or.inr ho
-    · exact Or.inl ⟨hr, ho⟩
-  · have bound := (Rat.cast_le (K := ℝ)).mpr (h.tail hn hk)
-    push_cast at bound
-    exact bound
 
 /-- The loop using both absolute bounds at equality, with failure upon
 exhausting either counter. Its remaining mass issues a signature. -/
@@ -145,27 +107,45 @@ theorem extremal_lower (n k : ℕ) : ratio^k ≤ extremal n k := by
       exact add_le_add (mul_le_mul_of_nonneg_left (ih _) (by decide +kernel))
         (mul_le_mul_of_nonneg_left (ih _) (by decide +kernel))
 
-/-- Sharp threshold for what these recurrence hypotheses alone imply.
-A particular signer can have smaller transition probabilities. -/
+/-- An upper bound at the first admissible slot count and an extremal
+lower bound one slot earlier give a sharp threshold for every larger fuel. -/
+theorem slots_criterion {fuel : ℕ} (hn : 2^25 ≤ fuel) (slots k : ℕ) (target : ℚ)
+    (fits : (17/50 : ℚ)^256 + ratio^(k+1) ≤ target)
+    (short : target < ratio^k) :
+    (∀ f : ℕ → ℕ → ℚ, Bounds f → f fuel slots ≤ target) ↔ k + 1 ≤ slots := by
+  constructor
+  · intro h
+    by_contra small
+    have lower : ratio^k ≤ ratio^slots :=
+      pow_le_pow_of_le_one (by decide +kernel) (by decide +kernel) (by omega)
+    exact (not_le_of_gt short)
+      (lower.trans ((extremal_lower fuel slots).trans (h extremal extremal_bounds)))
+  · intro hk f hf
+    refine (hf.envelope fuel slots).trans (le_trans ?_ fits)
+    refine add_le_add ?_ (pow_le_pow_of_le_one (by decide +kernel) (by decide +kernel) hk)
+    refine (pow_le_pow_of_le_one (by decide +kernel : 0 ≤ continueRate)
+      (by decide +kernel) hn).trans ?_
+    rw [show (2:ℕ)^25 = 2048 * 64 * 256 by decide +kernel, pow_mul]
+    exact pow_le_pow_left₀ (pow_nonneg (by decide +kernel) _) block _
+
+/-- The per-message target of the lost-key assembly. -/
 theorem slots_iff {fuel : ℕ} (hn : 2^25 ≤ fuel) (slots : ℕ) :
-    (∀ f : ℕ → ℕ → ℚ, Bounds f → f fuel slots ≤ 1 / 2^389) ↔ 24 ≤ slots := by
-  refine ⟨fun h => ?_, fun hk _ hf => hf.tail hn hk⟩
-  by_contra small
-  have lower : ratio^23 ≤ ratio^slots :=
-    pow_le_pow_of_le_one (by decide +kernel) (by decide +kernel) (by omega)
-  exact (not_le_of_gt (show (1:ℚ) / 2^389 < ratio^23 by decide +kernel))
-    (lower.trans ((extremal_lower fuel slots).trans (h extremal extremal_bounds)))
+    (∀ f : ℕ → ℕ → ℚ, Bounds f → f fuel slots ≤ 1 / 2^389) ↔ 24 ≤ slots :=
+  slots_criterion hn slots 23 _ (by decide +kernel) (by decide +kernel)
+
+/-- The stronger target from `RetryBudget.frames_tail` needs one more slot. -/
+theorem slots_iff_395 {fuel : ℕ} (hn : 2^25 ≤ fuel) (slots : ℕ) :
+    (∀ f : ℕ → ℕ → ℚ, Bounds f → f fuel slots ≤ 1 / 2^395) ↔ 25 ≤ slots :=
+  slots_criterion hn slots 24 _ (by decide +kernel) (by decide +kernel)
 
 #print axioms ratio_eq
 #print axioms Bounds.of_rates
 #print axioms ratio_step
 #print axioms Bounds.envelope
 #print axioms block
-#print axioms at24
-#print axioms Bounds.tail
-#print axioms Bounds.tail26
-#print axioms Bounds.joint_tail
 #print axioms extremal_bounds
 #print axioms extremal_lower
+#print axioms slots_criterion
 #print axioms slots_iff
+#print axioms slots_iff_395
 end Short2755.Primary.RootGame.RetryBudget.Absolute
