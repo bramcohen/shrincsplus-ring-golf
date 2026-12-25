@@ -86,7 +86,7 @@ theorem established_mono {r r' : ℕ} (hr : r' ≤ r) :
   | [], _, _ => trivial
   | f :: older, x, h => by
     obtain ⟨⟨n', h1, h2, h3, h4⟩, rest⟩ := (established_cons s mark visit).1 h
-    exact (established_cons s mark visit).2 ⟨⟨n', le_trans hr h1, h2, h3, h4⟩, established_mono hr older x rest⟩
+    exact (established_cons s mark visit).2 ⟨⟨n', le_trans hr h1, h2, h3, h4⟩, established_mono s mark visit hr older x rest⟩
 
 /-- `good x`: the key event did not happen at `x` (for a signer, `lost = false` at the table). -/
 def ReadyStrong (good : RetryPrefix.Env D (2^25) → Prop) (n k : ℕ) (fs : History Digest.Place)
@@ -118,11 +118,11 @@ theorem readyStrong_next (loaded : Loaded s m) (good : RetryPrefix.Env D (2^25) 
     with ⟨hj, hg, _⟩ | ⟨hj, p, st, hsel, hev, hg⟩
   · subst hj
     subst hg
-    exact ⟨⟨hr.1.1, by omega⟩, established_mono (by omega) _ x hr.2.1, hr.2.2⟩
+    exact ⟨⟨hr.1.1, by omega⟩, established_mono s mark visit (by omega) _ x hr.2.1, hr.2.2⟩
   · subst hj
     subst hg
     refine ⟨⟨by simp only [List.length_cons]; have := hr.1.1; omega, by omega⟩, ?_, hr.2.2⟩
-    exact (established_cons s mark visit).2 ⟨⟨n, le_rfl, hn, hsel, hev⟩, established_mono (by omega) _ x hr.2.1⟩
+    exact (established_cons s mark visit).2 ⟨⟨n, le_rfl, hn, hsel, hev⟩, established_mono s mark visit (by omega) _ x hr.2.1⟩
 
 /-- What is assumed about the visit, gated by the key event `lost`. `sep` and `inBase` are the
 hypotheses of `Signing`; they give `good_table` and `good_free` below. `Established` is part of the
@@ -177,7 +177,7 @@ theorem Gate.good_free {lost : OracleComp HashSpec Bool} {base : Set D}
 
 /-- `Gate.ungated`: for the toy, `lost := pure false`. `good` is always true, and `sep`, `inBase`
 hold since `footprint (pure _) = ∅`; `family`, `fresh_visit` are given in ungated form. -/
-def Gate.ungated {base : Set D} {foot : Digest.Place → Stage → Set D}
+theorem Gate.ungated {base : Set D} {foot : Digest.Place → Stage → Set D}
     (family : ∀ h : Hash, Uniform2752.Loop.VisitReads (job mark visit) s (2^25) h)
     (fresh : ∀ (n k : ℕ) (fs : History Digest.Place) (x : RetryPrefix.Env D (2^25)),
       ReadyStrong s mark visit (fun _ => True) (n+1) (k+1) fs x →
@@ -228,7 +228,7 @@ section
 variable {Out : Type} {s : MachineState} {m : Message} {D : Finset Query} {mark : Digest.Mark}
   {visit : Salt → BitVec 256 → Digest.Place → OracleComp HashSpec (Stage ⊕ Out)}
   {lost : OracleComp HashSpec Bool}
-variable (R : RunReach (D := D) s mark visit) (G : Gate s mark visit lost R.base R.foot)
+variable (R : RunReach (D := D) s visit) (G : Gate s mark visit lost R.base R.foot)
   (loaded : Loaded s m)
 
 /-- The candidate with the obligations on the run, `ready := ReadyStrong`. -/
@@ -285,7 +285,7 @@ def candidate_strong : RunJob s m D mark visit where
       rw [cur] at hp''
       exact hp''
     refine ⟨fun hm => family_part_gate G loaded len hn _ gy hq hm, fun hnm hq' => ?_⟩
-    have hd := R.outside_full _ _ _ _ q hq hnm hq'
+    have hd : (⟨q, hq'⟩ : D) ∈ R.full p := R.outside_full _ _ _ _ q hq hnm hq'
     by_cases hl : (⟨q, hq'⟩ : D) ∈ lockedRun s R.base R.foot fs
     · exact Set.mem_union_left _ hl
     · refine Set.mem_union_right _ ?_
@@ -301,7 +301,7 @@ end
 always true, so `ready_start` holds at every `x`). -/
 theorem gives_up_job_gate {Out : Type} {s : MachineState} {m : Message} {mark : Digest.Mark}
     {visit : Salt → BitVec 256 → Digest.Place → OracleComp HashSpec (Stage ⊕ Out)}
-    (R : RunReach (D := tableOf s m mark visit) s mark visit)
+    (R : RunReach (D := tableOf s m mark visit) s visit)
     (G : Gate s mark visit (pure false : OracleComp HashSpec Bool) R.base R.foot)
     (loaded : Loaded s m) :
     Pr[fun o : Option Out => o.isNone = true |
