@@ -12,10 +12,13 @@ checking time and memory. `docs/SKELETON.md` derives that certificate from the i
 proved, through the theorem `certificate_of_leaves` in `src/Uniform2754Skeleton.lean` (on branch bramcohen/skeleton, not on main; not yet publicly readable). Most of
 the proof work stated so far is in the `security` field: six price inequalities for the few-time signature,
 booked in μG on the price sheet, and one reduction, stated as a single theorem in
-`docs/SECURITY_LEAF.md`. None of the eight fields, `security` included, is concluded on public main for any candidate. No images exist yet for the 2,753 fallback or the 2,752 candidate, and the verify image, which carries three of those fields, has no whole-run theorem (section 3).
+`docs/SECURITY_LEAF.md`. None of the eight fields, `security` included, is concluded on public main for any candidate. No images exist yet for the 2,752 candidate or for the 2,753 line it is ported from, and the verify image, which carries three of those fields, has no whole-run theorem (section 3).
 
-**Current focus:** a 2,752-byte candidate, with the 2,753-byte line as the fallback. The
-details of the 2,752 candidate are kept in the private repository for now.
+**Current focus (25 December): the 2,752-byte candidate only.** Its parameters are K = 5713,
+T = 75723, hypertree digit sums 435, 396, 434, 397, and a modelled 2,257 verify hash calls. The
+2,753-byte line is not a fallback: it is the source that arguments and Lean are read and ported
+from. New Lean is stated at 2,752 or takes the layout as a parameter. The table under
+"Risk first" is the status of the math at 2,752, by part.
 
 ## How to work on this
 
@@ -32,12 +35,12 @@ details of the 2,752 candidate are kept in the private repository for now.
 | document | what it is for |
 |---|---|
 | `docs/CHECKLIST.md` | this file: overview, status, and the tree of items left to do |
-| [docs/SKELETON.md](SKELETON.md) | the design and the running record of findings, by part of the certificate, at the 2,753 fallback |
+| [docs/SKELETON.md](SKELETON.md) | the design and the running record of findings, by part of the certificate, written at the 2,753 source line |
 | [docs/SECURITY_LEAF.md](SECURITY_LEAF.md) | the reduction stated as one theorem, with its premise groups |
 | [docs/reduction/README.md](reduction/README.md) | paper notes for the reduction (the `security` field above the six prices): the dependency map from the top to the open obligations, the sampled-trace argument, the threshold, and the grouped prefix fold, each with its status (paper, unrefereed; which finite calculations are reproduced) and companion scripts (items 2.4.2 and 2.2.6) |
 | [docs/TOP_OF_CHAIN.md](TOP_OF_CHAIN.md) | what the top theorem on `main` (`fundedMessages21`) states, what is proved under it, where the proved facts stop, and what its hypotheses leave open (item 2.4.2) |
 | [docs/CARRIED_ARGUMENTS.md](CARRIED_ARGUMENTS.md) | index of written arguments from earlier rounds; it owns the thirteen reference notes kept in `docs/` (nine `Uniform2754Chain*` notes, `Uniform2754FinalAdaptive.md`, `Uniform2754SmallPinPeak.md`, `Uniform2754HighLoadCarrierVacuity.md` and `Uniform2754HighSourceOrderedChain.md`) |
-| [docs/CHAIN_PLAN.md](CHAIN_PLAN.md) | the μG price sheet for the few-time signature: forecast sheet for the 2,753 fallback line; historical where it differs from section 2.1; not a status document |
+| [docs/CHAIN_PLAN.md](CHAIN_PLAN.md) | the μG price sheet for the few-time signature: forecast sheet for the 2,753 source line; historical where it differs from section 2.1; not a status document |
 | [README.md](../README.md) | what the repository holds, its layout, and how to build it |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | rules for pull requests and modules |
 | [tables/README.md](../tables/README.md) | the generated table modules kept out of git (`tables/EXCLUDED.csv`) |
@@ -123,11 +126,11 @@ routes. Also found: the retry certificate's proof route needs a one-file repair 
 Background and the record of findings: `docs/SKELETON.md`. The reduction as one theorem:
 `docs/SECURITY_LEAF.md`.
 
-**Focus, 23 December evening: the primary target is now the 2,752-byte candidate (same few-time signature; its parameter values are in the private repository); the 2,753 line is the fallback.** Order of work: (1) derisk what is not certified at the candidate (key budget, entry relocation, cycles, code image, changed draw and replay); (2) settle the proof gate (the over-eight-labels rule in the product form, the improved mean link, the premises inherited from the excess note); (3) paper before Lean, and Lean written with the scan parameters and layout as parameters; (4) work valid at both points continues (census port, guarded visit, machine and simulator repairs).
+*(Superseded 25 December by "Current focus" at the top: 2,752 is the only target.)* **Focus, 23 December evening: the primary target is now the 2,752-byte candidate (same few-time signature; K = 5713, T = 75723); the 2,753 line is the fallback.** Order of work: (1) derisk what is not certified at the candidate (key budget, entry relocation, cycles, code image, changed draw and replay); (2) settle the proof gate (the over-eight-labels rule in the product form, the improved mean link, the premises inherited from the excess note); (3) paper before Lean, and Lean written with the scan parameters and layout as parameters; (4) work valid at both points continues (census port, guarded visit, machine and simulator repairs).
 
 ## Target note, 23 December
 
-A 2,753 entry was accepted on 23 December, so the target is now 2,752 bytes (22,016 bits). A candidate parameter set at that size exists and keeps the few-time signature unchanged; its size, verify count and signing tariff have been checked and independently reproduced, and its remaining engineering and proof gates are being worked through in order. The candidate's parameter values, notes and gate ledger are kept in the private repository for now. The 2,753 line described in the body of this checklist and in `docs/SKELETON.md` remains the fallback, and work that holds at both points continues here.
+A 2,753 entry was accepted on 23 December, so the target is now 2,752 bytes (22,016 bits). A candidate parameter set at that size exists and keeps the few-time signature unchanged; its size, verify count and signing tariff have been checked and independently reproduced, and its remaining engineering and proof gates are being worked through in order. The candidate's parameters are stated under "Current focus" at the top; its notes are in [docs/reduction/](reduction/). The 2,753 line described in the body of this checklist and in `docs/SKELETON.md` remains the fallback, and work that holds at both points continues here.
 
 ### What a second scan point touches (read of this file, 24 December)
 
@@ -149,7 +152,30 @@ point is on a private branch (details in the private repository).
 
 **For the 2,752 candidate (K = 5713), the ordered list of obligations between here and a proved security ledger is [reduction/CandidateObligations.md](reduction/CandidateObligations.md)** (25 December): the verdict to keep K and the split, the two named physical statements (the pinned block charge and the common receipt), the boundary repairs with their conditional prices, and seventeen items marked "writer now" or "paper". Its weakest link is the physical input, not K.
 
-This table lists the risks of the 2,753 fallback line; derisking of the 2,752 candidate is tracked in the private repository. Derisking comes before everything else. These are the items where it is **not yet known
+### Where the math stands at 2,752 (25 December)
+
+Stages, in order, per part: **approach** (a route is chosen), **estimate** (a figure for the truth), **math** (an argument on paper that a second reader has reproduced), **Lean**. A part is derisked when its math stage is done, whatever the state of its Lean. Nothing below is concluded for the candidate; every figure in the linked notes is conditional.
+
+| # | part | stage reached | what is still unknown | with |
+|---|---|---|---|---|
+| T1 | Price ledger: the pinned block charge (obligations 3 to 6) | approach; math in progress | the central inequality for the "three" and "complete" rows. Notes exist for cut, carry, padding, witness, onset, release and entrants, with counts reproduced by a second reader on other code. Open on paper: the pinned and pending-test comparison, joint multi-hit cones and re-pins (items 3 to 6, item 6 the riskiest), and the parts of the carry note that are argued and not computed | math worker; second reader |
+| T2 | Price ledger: the common receipt and the warm input (obligation 2; 2.1.2) | approach | one physical law with six simultaneous bounds. The warm input has no valid bound: 951.624 is a forecast and the 958.920 proof rests on a hypothesis that fails | math worker |
+| T3 | Price ledger: Product comparison on 40 cells and aligned means on 44 (obligations 11 to 13) | estimate; inputs reproduced | the Product positive-part induction is paper only. The input tables: specification, aligned reader and product evaluator are on main and their digests were reproduced on two architectures; the exact generator is being written by a public contributor; the 44 packs are tied to their source only through pages not on main | math worker; contributor |
+| T4 | Reduction: observed wins against kept wins, verifier descent, `LocalMatches`, assembly (2.2) | math at 2,753, partly second-read; nothing restated at 2,752 | eleven physical obligations with no argument; 4 of 30 paper lemmas second-read; which constants change at K = 5713; the census supplier (measured suppliers 1.6 to 3.3 times loose against 1.5 needed) | unassigned until T1 moves |
+| T5 | Hypertree count screen and child repair (1.3a) | math done and reproduced; Lean done up to tables | the regenerated tables for the three lower trees | writer |
+| T6 | Signer rule against census rule (1.3a) | approach, open decision | the signing loop on main judges with `skipOK`; the census counts `Screened` words; the counts differ at all four layers. The 2,752 signer must be defined with the `Screened` judge or the census redone | writer (statement); auditor (which theorems consume which rule) |
+| T7 | Hypertree failure laws at 2,752 (2.3) | math at 2,753, unread | the seven subset laws restated for sums 435, 396, 434, 397 with the cut in the top tree; one Lean model treats the top tree as uniform width 43 | unassigned |
+| T8 | Give-up leaf, 2⁻³⁹⁵ (3.2) | Lean down to one condition | `gives_up_joint_of_image_off` is proved from an image instance, four layout facts and three footprint conditions. The row cover (`RowsCoverOff`) has no argument on paper yet: rows from a footprint, ready table to shortage bounds, rows read from the base. Chain not yet second-read | math worker; second reader; auditor |
+| T9 | Join collisions, 2⁻⁸⁶ and 2⁻⁸⁰ (3.2) | Lean, conditional | a real tree construction: level plans for the lower trees are on main; the address map, the selection as a function of the view and the per-join facts are not written, on paper or in Lean | writer |
+| T10 | Program images (1.7, section 3) | none | no 2,752 image exists and this machine has no toolchain for one. Verify is modelled at 2,257 blocks, the allowance, and never measured. No evidence supplies the keygen budget for an image; the deterministic bound of the earlier lineage (491,162) exceeds the budget (395,263) | lead; needs a toolchain |
+| T11 | Estimate of true security at 2,752 (1.6) | estimate at 2,753 only | the few-time study parameters and a rerun at K = 5713 | unassigned |
+| T12 | Submission gates (section 4) | held behind the proof | size, time and memory; no route to fit is demonstrated | held |
+
+The ordered obligations behind T1 to T3 are in [reduction/CandidateObligations.md](reduction/CandidateObligations.md).
+
+### The 2,753 source line (not a target)
+
+The table below was written when the 2,753 line was the fallback. It is kept as the record of which arguments exist to port and which gaps they carry. Derisking comes before everything else. These are the items where it is **not yet known
 that the thing works**; every other open box is labour (writing, porting, building,
 shrinking) on something whose argument is already in hand. Work these in order; nothing
 below the line is assigned ahead of them. An item leaves this list when its math is
@@ -199,7 +225,7 @@ An independent reader went through all ten notes and the index. These items are 
 
 The same audit lists cross-note inconsistencies to fix in the notes: one quantity under two names (L and Lwin), three names for one reserve, differing line ranges for the same declaration, letters reused for different quantities, and no statement of how the cited revisions relate to each other or to `main`.
 
-## 1. Construction (the 2,753-byte design, on paper) (at the 2,753 fallback; candidate counterpart: private)
+## 1. Construction (the 2,753-byte design, on paper) (written at the 2,753 source line; to be restated at 2,752)
 
 - [~] 1.1 Byte count (at the 2,753 point): 22,023.99348 bits on the 2,753 layout (low section 2,549 bytes exactly, high section within 204), fits 2,753 bytes; reproduced on the current layout 22 Dec after the earlier replay was found to model the older pilot layout Evidence: docs/archive/Uniform2753Frozen.md:16 and :20 (0.0065227 bits spare) and private repository, bramcohen/w2-reduction:Uniform2753Constraints.md:9; not yet shown: the 2,549 / 204 split and the 22 Dec rerun, in a script or record.
 - [~] 1.2 Hypertree parameters fixed (2,753 line): moduli 124/56, digits 21/22/21/22, sums 436/396/434/397, skip the two largest digit values Evidence: sums in src/Uniform2753Bridge.lean:13 (`newV`); digits, sums and matching moduli in docs/archive/Uniform2753Frozen.md:9-12, with 124 (HT0 root) and 56 (HT3 fourth modulus) at :20. The moduli 124/56 are not stated in any Lean file on main (src/Alias29DpMath.lean:53-54 and :122-124 give the old layer facts, sums 435/396). Not yet located: the rule "skip the two largest digit values" in a source (it is stated only in docs/SKELETON.md:21; `skipOK_iff`, src/Alias29ColumnFamilyBounds.lean:13, is the different "at most two largest digits" screen of 1.3a).
@@ -551,7 +577,7 @@ Groups 1 to 4 of the six in `docs/SECURITY_LEAF.md` are 2.2.3 to 2.2.6 below; gr
     - [ ] the `leaf < 4096` and `nonce < 128` hypotheses of the machine theorems discharged (nobody found doing so; disagrees with the ticked range-bounds item above, which says they are discharged at the signing dispatch and from the search loop bound; unreconciled, 24 Dec)
     - [ ] Trace the `leaf` / `nonce` range binders from the signing dispatch to the machine theorems and settle which of the two items above is right.
 
-### 2.3 Hypertree failure laws for the 2,753 trees (at the 2,753 fallback; candidate counterpart: private)
+### 2.3 Hypertree failure laws for the 2,753 trees (written at the 2,753 source line; to be restated at 2,752)
 
 - [~] 2.3.1 Four actual mask families and seven subset laws, stated directly on the installed control variable (W2, `Uniform2753R4Laws.md` (private repository, branch bramcohen/w2-reduction) `ab5398f72`; on paper, unread; under sampling and guarded-alignment premises). All seven original denominators survive. Proved in Lean only for the 2,754 trees
   - [x] citation check of the note (Dan, 23 Dec, `seam/R4LAWS_CITATION_CHECK.md` (private repository, branch danieljperry/uniform2754-d1end); statements read, mathematics not judged): the seven-field table equals `Laws` on public `main` row for row; all line references exact; most other names are private only
