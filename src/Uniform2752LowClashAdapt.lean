@@ -56,12 +56,17 @@ theorem _root_.Uniform2752.JoinTails.Reads.lowJoin_mod (r : Reads X i d) : 2 ^ 1
 
 theorem _root_.Uniform2752.JoinTails.Reads.lowJoin_card (r : Reads X i d) :
     @Fintype.card r.lowJoin.I r.lowJoin.fI = 2 * r.n := by
-  simp [Reads.lowJoin, Fintype.card_prod]
+  simp [Reads.lowJoin, Fintype.card_prod, Fintype.card_fin]
+
+theorem _root_.Uniform2752.JoinTails.Reads.split_fst (r : Reads X i d) (g : X → BitVec 256) :
+    (r.pool.split g).1 = r.pool.view g := by
+  rw [Pool.split_apply]
 
 /-- Hypothesis (b) is automatic: the selected addresses read only `pool.view`. -/
 theorem _root_.Uniform2752.JoinTails.Reads.seen_view (r : Reads X i d) (g : X → BitVec 256) :
     r.lowJoin.seen (r.lowJoin.split g).1 = r.seen (r.pool.view g) := by
-  simp [Reads.lowJoin, Pool.split_apply]
+  show r.seen (r.pool.split g).1 = _
+  rw [Reads.split_fst]
 
 /-- A real value per address (e.g. a packed node) that reduces to the lows modulo `2^w`. -/
 def Packed (r : Reads X i d) (val : (X → BitVec 256) → Fin r.pool.count → ℕ) : Prop :=
@@ -78,9 +83,13 @@ theorem _root_.Uniform2752.JoinTails.Reads.realClash_imp (r : Reads X i d) {val}
     (h : r.realClash val g) : r.lowJoin.clash g := by
   obtain ⟨x, y, hne, heq⟩ := h
   refine ⟨x, y, ?_, ?_⟩
-  · simpa [Reads.lowJoin, Pool.split_apply] using hne
-  · simp only [Reads.lowJoin, Pool.split_apply]
+  · show r.seen (r.pool.split g).1 x ≠ r.seen (r.pool.split g).1 y
+    rw [Reads.split_fst]
+    exact hne
+  · show (r.pool.split g).2 (r.seen (r.pool.split g).1 y) = (r.pool.split g).2 (r.seen (r.pool.split g).1 x)
+    rw [Reads.split_fst, Pool.split_apply]
     apply Fin.ext
+    show (r.pool.low g _).val = (r.pool.low g _).val
     rw [← hp, ← hp, heq]
 
 /-- The real clash of the sites is a `Cover.other`, bounded by the low-clash network bound
@@ -134,6 +143,7 @@ theorem packed_parent (hw : r.pool.width ≤ 120) :
     Nat.mod_mod_of_dvd _ hd
   have h2 : ((u.extractLsb' 128 64).toNat % 131 * 2^120) % 2^r.pool.width = 0 :=
     Nat.mod_eq_zero_of_dvd (Dvd.dvd.mul_left hd _)
+  beta_reduce
   rw [e, Nat.add_mod, h1, h2, add_zero, Nat.mod_mod]
 
 end Instances
