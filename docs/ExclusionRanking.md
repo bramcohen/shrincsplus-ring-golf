@@ -39,6 +39,16 @@ among exclusions, about 10 modules per KiB. Its replacement cost is unknown.
 “No verified producer” does not mean no producer exists. A generator name in the CSV
 is header metadata; it is neither necessary nor sufficient for reproduction.
 
+**Joint blockers for direct fees.** In a temporary copy of `bd398338` with the
+[missing imports regenerated](../data/README.md#generated-sources-for-missing-imports),
+`Uniform2754ChainLateProofDpDirectFees` still reached three excluded tables:
+`Uniform2754HighSourceOrbitPrices`, `Uniform2754HighSourceRollingArchive` and
+`Uniform2754HighSourceRollingSparseBook`. Of 16,330 sources, 243 were blocked
+only by tables in this set: 37 by all three, 200 by the rolling pair and six by
+one table alone. This is an upper bound on the gain, not a build result.
+No public generator is known for the three tables. The [list packer](../generators/recovered/primaryStates/ed36/Uniform2754ChainFootprintLists.py)
+checks the two rolling tables as inputs; it does not generate them.
+
 ### Two checks with real outputs (temporary copies only)
 
 1. Put [Alias29Alphabet.lean](../src/Alias29Alphabet.lean) and the two
