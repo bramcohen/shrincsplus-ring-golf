@@ -15,8 +15,14 @@ The argument uses only `recover` (`unpack (pack s) = some s`), `stamped`
 on the size except through `pack`/`unpack`; the same text applies to any layout whose
 `Code`, `pack`, `unpack`, `recover`, `stamp`, `salt` and `stamped` have these types.  The size
 free part is `verify_sign_of_image`, stated for any `sizes` and any `P : Programs sizes`.
-The Kept instance (`kw`, `arun_eq`, `asign_eq`, `averify_eq`, `verify_accepts_sign`) is in
-`Uniform2754KeptVerifySignKept`, which is the only place that names the concrete buffer. -/
+The abstract part is all that this module contains.
+
+Fuel: `arun` takes the fuel and the number of rejections as arguments, but `asign` fixes them
+at `2^26` and `26` (the loop of the ideal program `Kept.programs`), while the completeness
+statement of `Uniform2754Completeness2752` bounds the loop at fuel `2^25`.  Nothing here uses
+the fuel: the verify-after-sign property is about a signature that was issued, whatever the
+fuel, and the loop table of the completeness statement is a separate hypothesis.  Making
+`asign` parametric in the fuel is a mechanical change that has not been done. -/
 namespace Alias29.U2754.Images.Kept
 open ShrincsGolf OracleComp OracleSpec Alias29.Contest
 open Alias29.U2754.Images.Format (Sig)
