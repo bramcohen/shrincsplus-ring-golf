@@ -61,6 +61,19 @@ modulo `newCT l` and the rank is `x % n`. They fit in 16 and 112 bits.
 and copies. `offer_iff` and `selected_iff` identify the executable tests
 with the two draw sets used below.
 
+Given the corrected quotient and rank in registers,
+[CarryGate2752.lean](../src/CarryGate2752.lean) proves that the fall-through
+PC is exactly the unscreened offer decision.
+[Five instructions](../src/CarryGateConstants.lean) load the two factors
+and form the 33-bit threshold in eight ordinary cycles.
+[The gate](../src/CarryGateBranch.lean) uses BGEU to skip REMU and BNE at
+or above the threshold. Including setup, this costs six steps and nine
+cycles on the rejected tail, eight steps and fourteen cycles otherwise.
+The carry comparison uses the full request register.
+[An encoded HT1 example](../src/CarryGateExample.lean) checks the boundary
+and a request matching only in its low 16 bits. These counts assume the
+stated fetches. They exclude division of the draw, unranking and screening.
+
 For a fixed valid carry and either word test,
 [Uniform2752DrawCount.lean](../src/Uniform2752DrawCount.lean) counts
 `2^112 * 128070 * accepted words` full answers. The factor `2^112` counts
