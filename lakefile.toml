@@ -3051,6 +3051,7 @@ globs = [
   "Uniform2752ScreenCensus",
   "Uniform2752ScreenCount",
   "Uniform2752ScreenRow",
+  "Uniform2752ScreenedCore",
   "Uniform2752Search",
   "Uniform2752SearchRows",
   "Uniform2752SearchScan",
