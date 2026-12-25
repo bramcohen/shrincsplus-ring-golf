@@ -162,7 +162,7 @@ def boot(u, q, e, t):
     return w, Counter({k: ceil_div(z * D, u**q * A) for k, z in lost.items()})
 
 
-def advance(u, q, r, t, w, old):
+def advance(u, q, r, t, w, old, *, observe=None):
     a, b = [
         (u - 1, u),
         (u - 1, u),
@@ -222,6 +222,8 @@ def advance(u, q, r, t, w, old):
             lost[key[0]] += y
         else:
             kept[key] = y
+    if observe is not None:
+        observe(masses, tests, due, lost)
     lost.update(transfer(q, i0, b0, w, old))
     return kept, lost
 

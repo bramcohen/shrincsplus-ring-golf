@@ -17,8 +17,12 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Walk](Uniform2754WorkerThreeWalk.md) | Paper, unrefereed. All 168 stage prices reproduced. | Retain the tagged window, select each final word and bound loads 3–9 by 0.036608571 µG. |
 | [Spill](Uniform2754WorkerThreeSpill.md) | Paper, unrefereed. Reproduced 72 stage prices and 828 transfer checks. | Apply separate upward roundings to carry and spill. Bound loads 10–12 by 0.833798375 µG. |
 | [High regions](Uniform2754WorkerThreeHighWalk.md) | Paper, unrefereed. Reproduced 168 stage prices. | Pair the high rows and propagate upper bounds. Loads 13–19 cost at most 29.230677762 µG. |
-| [Last walk](Uniform2754WorkerThreeLastWalk.md) | Paper, unrefereed. Reproduced 216 more stage prices and 4,050 carry checks. | Check loads 20–28 and add all 624 prices. Natural terminal ≤103.713903664 µG. Warm conditions still apply to the posted price. |
+| [Last walk](Uniform2754WorkerThreeLastWalk.md) | Paper, unrefereed. Reproduced 216 more stage prices and 4,050 carry checks. Measured Check rows and estimated Stream source size at loads 19–28. | Check loads 20–28 and add all 624 prices. Natural terminal ≤103.713903664 µG. Warm conditions still apply to the posted price. |
 | [Trace](Uniform2754WorkerThreeTrace.md) | Paper, unrefereed. Arithmetic and finite examples reproduced. | Check the law within each class, the order of the averages, the timing of the charges and the uncovered events. |
+| [History](Uniform2754WorkerThreeHistory.md) | Paper, unrefereed. Reproduced 2,848 rate bounds and 11,260 pin configurations. | Check the conditioning at the last observation, the distinct owners of exceptional days and the adjacent-day dependence. The combined block price remains open. |
+| [Same cell](Uniform2754WorkerThreeSameCell.md) | Paper, unrefereed. Both inequalities reproduced. | See why using the original history can underpay a four-day block and how another admissible history covers this instance. |
+| [Two days](Uniform2754WorkerThreeTwoDays.md) | Paper, unrefereed. Reproduced 791,120 integer comparisons. | Compare two adjacent free days directly with the abstract transition for every increasing exit value. Check the shared rank outcomes and the continuation restriction. |
+| [Free block](Uniform2754WorkerThreeFreeBlock.md) | Paper, unrefereed. Reproduced 1,974,635,520 integer comparisons. | Check three fully active days with fixed ranks and four with fresh middle words. The exit value may depend on the center count. |
 | [Sampling](Uniform2754WorkerThreeSampling.md) | Paper, unrefereed. Finite example reproduced. | Construct a dispatch for the sampling law. Check the joint law, the tier bound and the leaf-label condition for replay. |
 | [Threshold](Uniform2754WorkerThreeThreshold.md) | Paper, unrefereed. Interval arithmetic reproduced. | Compare the sufficient installed estimate with the necessary one for the physical comparison. |
 | [Prefix fold](Uniform2754WorkerThreePrefixFold.md) | Paper, unrefereed. Transition and sample row tests reproduced. | Check the grouped recurrence, discard bound and conversion to moments. Section 7 lists the implementation checks. |
@@ -102,7 +106,11 @@ python3 -IB scripts/Uniform2754WorkerThreeHighWalk.py 13 14 15 16 17 18 19
 python3 -IB scripts/Uniform2754WorkerThreeSpill.py 20 21 22 23 24 25 26 27 28
 python3 -IB scripts/Uniform2754WorkerThreeHighWalk.py 20 21 22 23 24 25 26 27 28
 python3 -IB scripts/Uniform2754WorkerThreeWalkSum.py
+python3 -IB scripts/Uniform2754WorkerThreeCheckSize.py 19 20 21 22 23 24 25 26 27 28
 python3 -IB scripts/Uniform2754WorkerThreeTrace.py
+python3 -IB scripts/Uniform2754WorkerThreeHistory.py
+python3 -IB scripts/Uniform2754WorkerThreeSameCell.py
+python3 -IB scripts/Uniform2754WorkerThreeTwoDays.py
 python3 -IB scripts/Uniform2754WorkerThreeSampling.py
 python3 -IB scripts/Uniform2754WorkerThreeThreshold.py
 python3 -IB scripts/Uniform2754WorkerThreeProjection.py
