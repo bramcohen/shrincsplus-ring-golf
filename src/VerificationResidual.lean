@@ -1,7 +1,7 @@
 import ExecuteHashCycles
 import VerificationExecCeilings
 
-/-! UNTESTED. The verification cycle condition split into the ordinary-cycle residual plus
+/-! The verification cycle condition split into the ordinary-cycle residual plus
 `ORACLE_QUERY_RISCV_CYCLES` per block. By `execute_hashCharged` the natural subtraction defining
 the residual loses nothing, so the split condition is equivalent to the plain cycle bound. -/
 
