@@ -170,7 +170,7 @@ def FreshVisit {Out : Type} (visit : Salt → BitVec 256 → Digest.Place →
           v.fails w
 
 /-- `RunReach` for the toy: the address facts only. -/
-def toyReach : RunReach (D := D) s mark (toyVisit u1 u2) where
+def toyReach : RunReach (D := D) s (toyVisit u1 u2) where
   base := ∅
   foot := toyFoot u1 u2
   full := toyFull u1 u2
@@ -199,10 +199,10 @@ theorem toy_strict (hne : u1 ≠ u2) (hD2 : u2 ∈ D) (p : Digest.Place) :
 
 /-- `RunReach` is satisfiable with `foot p 1 = {u1} ⊂ {u1,u2} = foot p 2`. -/
 theorem toy_reach_strict (hne : u1 ≠ u2) (hD2 : u2 ∈ D) :
-    ∃ R : RunReach (D := D) s mark (toyVisit u1 u2), ∀ p,
+    ∃ R : RunReach (D := D) s (toyVisit u1 u2), ∀ p,
       R.foot p Stage.first ⊆ R.foot p Stage.second ∧
       ∃ d : D, d ∈ R.foot p Stage.second ∧ d ∉ R.foot p Stage.first :=
-  ⟨toyReach s mark u1 u2, fun p => toy_strict u1 u2 hne hD2 p⟩
+  ⟨toyReach s u1 u2, fun p => toy_strict u1 u2 hne hD2 p⟩
 end
 
 /-- The give-up bound for the toy, with `fresh` on the real table `tableOf`. -/
@@ -213,7 +213,7 @@ theorem toy_gives_up {s : MachineState} {m : Message} {mark : Digest.Mark} (u1 u
     Pr[fun o : Option Unit => o.isNone = true |
         withRandomOracle (RetryPrefix.seeded (job mark (toyVisit u1 u2)) m s (2^25) 26)] ≤
       ENNReal.ofReal ((1/2^395 : ℚ) : ℝ) :=
-  gives_up_job_gate (toyReach s mark u1 u2) (toyGate s mark u1 u2 hu1 hu2 fresh) loaded
+  gives_up_job_gate (toyReach s u1 u2) (toyGate s mark u1 u2 hu1 hu2 fresh) loaded
 
 end
 end Uniform2752.GiveUp.Toy
