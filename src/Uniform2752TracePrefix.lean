@@ -57,7 +57,7 @@ inductive Mirror {α : Type} (im : Image) (h : Hash) (post : MachineState → Pr
   | steps {s t k c p tr} (run : Steps im s k c t) (tail : Mirror im h post t p tr) :
       Mirror im h post s p tr
   | ask {s q} {p} {next : _ → OracleComp HashSpec α} {tr}
-      (hp : p = (OracleSpec.query q : OracleComp HashSpec _) >>= next)
+      (hp : p = HashSpec.query q >>= next)
       (op : QueryAt im q s) (tail : Mirror im h post (writeHash s (h q)) (next (h q)) tr) :
       Mirror im h post s p (q :: tr)
 
@@ -67,7 +67,11 @@ theorem Mirror.calls_eq {α : Type} {p : OracleComp HashSpec α} (m : Mirror im 
   induction m with
   | done _ => rfl
   | steps _ _ ih => exact ih
-  | ask hp _ _ ih => subst hp; exact congrArg (_ :: ·) ih
+  | @ask s q p next tr hp _ _ ih =>
+    subst hp
+    have e : evalWithAnswerFn h (HashSpec.query q : OracleComp HashSpec _) = h q := rfl
+    rw [Uniform2752.Asked.calls_bind, e]
+    exact congrArg (q :: ·) ih
 
 /-- The bridge. `Mirror` is the simulation hypothesis (the program `p` makes the queries of the
 machine segment `s -> post'` in order); `tie` is the same segment as a `TPrefix`; `det` says the
