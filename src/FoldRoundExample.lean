@@ -93,20 +93,22 @@ def site : Caller image plan 40 2 0 1 2 (· = entry) (fun _ => False) where
       rfl
     exact .steps step (.stop op rfl)
 
+theorem fits (j : Nat) : plan.index j < 10 := by
+  dsimp only [plan, scheduled, Uniform2753.CountScreen.Row.schedule]
+  split_ifs
+  · decide
+  · change 7 + _ % 2 < 10
+    omega
+  · change _ % 7 < 10
+    omega
+
 /-- Two selector cycles, 42 ordinary round cycles and two exit cycles.
 The final x10 is a nonzero address, so this is a rejecting test exit. -/
 theorem path : Segment image (fun _ => False) entry 2 46 := by
-  have fits (j : Nat) : plan.index j < 10 := by
-    dsimp only [plan, scheduled, Uniform2753.CountScreen.Row.schedule]
-    split_ifs
-    · decide
-    · change 7 + _ % 2 < 10
-      omega
-    · change _ % 7 < 10
-      omega
   exact (chain fits (by decide) site).run entry rfl
 
 #print axioms initial
 #print axioms site
+#print axioms fits
 #print axioms path
 end Alias29.U2752.FoldRound.Example

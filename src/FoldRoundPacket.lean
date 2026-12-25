@@ -15,26 +15,28 @@ def live (s : MachineState) (x : Node) :=
   Represents (s.getReg .x6) (s.getReg .x7) (s.getReg .x31) x
 
 /-- Live registers between calls, before the selector sets x10. -/
-structure ChainState (s : MachineState) (p : Address) (st left : Nat) (x : Node) : Prop where
+structure ChainState (s : MachineState) (p : Address) (st left : Nat) (x : Node)
+    (row : Option Word := none) : Prop where
   node : live s x
   mode : s.getReg .x5 = 0#64
   len : s.getReg .x11 = 64#64
   dst : s.getReg .x12 = 4160#64
   hdr : s.getReg .x13 = p.header st
-  count : s.getReg .x16 = BitVec.ofNat 64 left
+  count : s.getReg .x16 = counter row left
   radix : s.getReg .x29 = 131#64
   delta : s.getReg .x30 = 0x200000000#64
 
-/-- One selected template and a nonempty chain. x16 counts the
+/-- One selected template and a nonempty chain. x16 represents the
 current round and the `n` rounds to follow it. -/
 structure Args (s : MachineState) (p : Address) (st n : Nat) (x : Node) (k : Nat)
-    (t : Pair) : Prop extends ChainState s p st (n+1) x where
+    (t : Pair) (row : Option Word := none) : Prop extends ChainState s p st (n+1) x row where
   slot_lt : k < 10
   step_lt : st + (n+1) < 128
   template : Template s k p.tree t
   src : s.getReg .x10 = slot k 8
 
 variable {im : Image} {s : MachineState} {p : Address} {st n k : Nat} {x : Node} {t : Pair}
+  {row : Option Word}
 
 def ready (s : MachineState) := pre.res.st.toState s (s.pc + 28#64)
 
@@ -57,7 +59,7 @@ theorem writes (src : s.getReg .x10 = slot k 8) (w : Word) :
       show slot k 8 + 16#64 = slot k 24 from slot_add k 8 16]
   rfl
 
-theorem packet (args : Args s p st n x k t) : hashInput (ready s) = p.query st x t := by
+theorem packet (args : Args s p st n x k t row) : hashInput (ready s) = p.query st x t := by
   have hk := args.slot_lt
   have bound : (slot k 8).toNat + 64 * 1 < 2^64 := by
     rw [slot, bv_ofNat_toNat_of_lt (by omega)]
@@ -81,13 +83,13 @@ theorem packet (args : Args s p st n x k t) : hashInput (ready s) = p.query st x
   exacts [hdr, args.template.indexWord, lo, mid, args.template.left0, args.template.left1,
     args.template.right0, args.template.right1]
 
-theorem prepare (hc : CodeAt im s.pc code) (args : Args s p st n x k t) :
+theorem prepare (hc : CodeAt im s.pc (body row)) (args : Args s p st n x k t row) :
     Steps im s 7 7 (ready s) ∧ fetch im (ready s) = some (.base .ECALL) ∧
     (ready s).getReg .x5 = 0 ∧ hashArgumentsValid (ready s) = true ∧
     hashInput (ready s) = p.query st x t := by
   have hk := args.slot_lt
   have sub : CodeAt im s.pc pack := by
-    have u := CodeAt.sub hc 0 7 (by decide)
+    have u := CodeAt.sub hc 0 7 (by change 7 ≤ 19; decide)
     rw [Nat.mul_zero, BitVec.add_zero] at u
     exact u
   have ok : pre.res.obligs s := by

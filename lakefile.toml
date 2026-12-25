@@ -2009,6 +2009,8 @@ globs = [
   "FocusWeights",
   "FoldRoundChain",
   "FoldRoundCode",
+  "FoldRoundCursor",
+  "FoldRoundCursorExample",
   "FoldRoundExample",
   "FoldRoundPacket",
   "FoldRoundStep",
