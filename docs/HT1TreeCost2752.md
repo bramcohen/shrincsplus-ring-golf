@@ -89,15 +89,68 @@ adds at most 2⁻²⁴ to the mean. For positive demand, `Raw.price` adds
 one unit at that scale before rounding. The kernel checks the resulting
 endpoints at 302, 344 and 627 outputs.
 
+## Full HT1 moment
+
+At the same signing rate, [`HT1.tree_moment`](../src/TreePriceRoot.lean)
+proves **E[z^calls] ≤ z^81901** for one lazy traversal with demand up to
+1,090,041. This is a price under the sample below. The deterministic
+limit for a single traversal remains 101,280 calls.
+
+The sample has a fresh tape of independent uniform draws in [0, N) at
+each of the 247 charged joins, with N ≥ 2¹¹⁹. [`Sample.pair`](../src/TreePrice2752.lean)
+takes the product of the parent and both child samples, even when the
+two child shapes are identical. The root `experiment` has the public
+shape `ht1`. Only the modulus-one inputs are shared. The 69-entry and
+81-entry full joins use the same two nine-entry lists, and all of
+these labels are forced.
+
+The [ordinary lower rows](../src/TreePriceHT1.lean) start with a limit
+of 29 calls for a 69-entry child. Each charged join prices both child
+prefixes using the alternating read counts. To pass a table to the
+next join, check the price at an intermediate demand and at the full
+width. Monotonicity covers the intervening demands.
+
+| Depth | Demand through | Ordinary price | Last position's price |
+|---|---|---|---|
+| 7 | 53 / 81 | 123 / 137 | Short subtree |
+| 6 | 111 / 140 | 341 / 355 | Short subtree |
+| 5 | 298 / 344 | 888 / 906 | Short subtree |
+| 4 | 569 / 627 | 2,343 / 2,375 | 1,598 for either tier |
+| 3 | 1,105 / 1,185 | 5,782 / 5,827 | 5,036 / 5,077 |
+| 2 | 2,150 / 2,283 | 13,718 / 13,795 | 12,972 / 13,048 |
+| 1 | 9,270 | 32,054 | 31,307 |
+
+For example, the last join at depth 3 has an ordinary left child and
+the short right child. Its first 569 left entries cost at most 2,343
+in the moment estimate. Asking for a longer left prefix raises that
+price to 2,375. The short child contributes at most 1,598. At the
+root, charging all 18,540 possible reads gives the final price
+32,054 + 31,307 + 18,540 = **81,901**.
+
+## Prefix weights
+
+On a fixed tree tape, `calls_mono` proves that increasing the demand
+can only increase or preserve both child demands and hence the total
+call count. Thus `adaptive_tree_moment` also covers a demand selected
+using the same draws, by charging the full demand on every outcome.
+
+[`weighted_tree_moment`](../src/TreePricePrefix.lean) gives the local
+estimate **E[W · z^calls] ≤ E[W] · z^81901**. The caller splits its
+finite uniform sample by a bijection into a prefix and the independent
+tree tapes. The weight W is nonnegative. From any outcome with positive
+weight, replacing the tree tapes while keeping the prefix fixed must
+preserve W. Only these outcomes need the upper bound on demand. This
+is the invariance supplied by `Access.Prefix` when those replacements
+are free. The proof sums over each prefix without dividing by its mass.
+
 ## Scope
 
-Both estimates assume the child lists are available and include the
-case where the scan exhausts them with too few matches. The deterministic
-limits allow dependent labels. To apply the exponential price to the
-signer, the demand must be fixed before the fresh tapes are sampled,
-and the signer must supply the stated distribution and independence.
-The surrounding work and the conversion to compression blocks remain
-open.
+The estimates assume the specified lists are available and include the
+case where a scan exhausts them with too few matches. Applying the
+weighted result to signing still requires a fresh split at the point
+of access, the prefix invariance and a comparison to an actual traversal.
+The surrounding service and conversion from calls to compression
+blocks remain open.
 
-Run `lake build +Uniform2752ShortBranch` to check the placement, limits,
-reduction and subtree price.
+Run `lake build +TreePricePrefix` to check the shape, prices and weighted
+estimate.
