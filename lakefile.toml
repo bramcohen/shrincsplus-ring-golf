@@ -2835,6 +2835,8 @@ globs = [
   "Uniform2752RankCount",
   "Uniform2752RetryAdapter",
   "Uniform2752RetryH",
+  "Uniform2752RetryPlan",
+  "Uniform2752RetrySparse",
   "Uniform2752ScreenCensus",
   "Uniform2752Search",
   "Uniform2752SearchRows",
