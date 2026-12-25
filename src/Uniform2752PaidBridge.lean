@@ -135,7 +135,7 @@ theorem visit_eq_attempt (T : Tariff) (loaded : Loaded s m) (len : 2^25 ≤ 2^64
   have hmsg : ∀ r, msg r m = SaltWire.message s r := fun r => Uniform2752.Loop.message_eq loaded r
   have loc := Uniform2752.Loop.local_loop (job mark visit) m s (slots := k+1) len hmsg
     (RetryPrefix.table s (g, w)) (family _)
-  have := loc n hn k (Nat.lt_succ_self k) st.1 _ (by simpa using seen)
+  have := loc n hn k (Nat.lt_succ_self k) st.1 _ seen
   exact congrArg (lift w) this
 
 /-- A paid transition is a transition of the attempt, with the tape updated. -/
@@ -222,13 +222,15 @@ theorem moves (F : PaidFacts2 cj T V) (loaded : Loaded s m) (len : 2^25 ≤ 2^64
   have agree : ∀ i : Fin (2^25), i.val < 2^25 - (n+1) → st.2 i = w i := by
     intro i hi
     rw [← hw]
-    exact (Function.update_of_ne (fun e => by simp [Refresh.pos, e] at hi; omega) _ _).symm
+    exact (Function.update_of_ne (fun e => by simp [Refresh.pos, e] at hi) _ _).symm
   have hr' : cj.ready (n+1) (k+1) st.1 (g, w) := F.ready_tape _ _ _ g _ _ agree hr
   have next' : PaidLoop.Access.Next k (lift w (RetryPrefix.attempt (job mark visit) m s D (2^25)
       n k st.1 (g, w))) l t := by
     rw [← hw, ← visit_eq_attempt T loaded len family g k (by omega) st b]; exact next
   obtain ⟨t', rfl, nx⟩ := next_lift next'
-  have hl : l ≤ 26 := by cases nx <;> omega
+  have hl : l ≤ 26 := by
+    rcases next_cases (s := s) (m := m) (mark := mark) (visit := visit) loaded len (n := n) (by omega) (g, w) st.1 k l t' nx with
+      ⟨e, _⟩ | ⟨e, _⟩ <;> omega
   have mv := moves_run cj loaded n (by omega) k (by omega) st.1 (g, w) hr' l t' nx
   refine ⟨⟨by omega, hl, mv.1⟩, fun g' hf => ?_⟩
   obtain ⟨fr, same⟩ := mv.2 (g', w) hf
