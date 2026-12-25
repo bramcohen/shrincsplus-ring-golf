@@ -24,15 +24,26 @@ theorem envelope25 (f : ℕ → ℕ → ℚ) (a b : ℚ) (ha : 1/120000 ≤ a)
     f (2^25) 26 ≤ 1/2^389 :=
   (envelope f a b ha hb le unit start stop recurrence (2^25) 26).trans perRequest25
 
-theorem ofReal_le_inv_pow {x : ℝ} (h : x ≤ 1/2^389) :
-    ENNReal.ofReal x ≤ 1 / (2 : ENNReal) ^ 384 := by
+theorem ofReal_le_inv_pow389 {x : ℝ} (h : x ≤ 1/2^389) :
+    ENNReal.ofReal x ≤ 1 / (2 : ENNReal) ^ 389 := by
   calc ENNReal.ofReal x ≤ ENNReal.ofReal (1/2^389) := ENNReal.ofReal_le_ofReal h
     _ = 1 / (2 : ENNReal) ^ 389 := by
         rw [one_div, one_div, ENNReal.ofReal_inv_of_pos (by positivity),
           ENNReal.ofReal_pow (by norm_num)]
         simp
-    _ ≤ 1 / (2 : ENNReal) ^ 384 :=
-        ENNReal.div_le_div_left (pow_le_pow_right₀ (by norm_num) (by norm_num)) 1
+
+theorem ofReal_le_inv_pow {x : ℝ} (h : x ≤ 1/2^389) :
+    ENNReal.ofReal x ≤ 1 / (2 : ENNReal) ^ 384 :=
+  (ofReal_le_inv_pow389 h).trans
+    (ENNReal.div_le_div_left (pow_le_pow_right₀ (by norm_num) (by norm_num)) 1)
+
+/-- The tail at its exact size `1/2^389`, for use where a key event is added to it (the bound
+`1/2^384` of `ofReal_f_le` is too weak for that budget). -/
+theorem ofReal_f_le389 (f : ℕ → ℕ → ℚ) (h : f (2^25) 26 ≤ 1/2^389) :
+    ENNReal.ofReal ((f (2^25) 26 : ℚ) : ℝ) ≤ 1 / (2 : ENNReal) ^ 389 := by
+  refine ofReal_le_inv_pow389 ?_
+  have : ((f (2^25) 26 : ℚ) : ℝ) ≤ ((1/2^389 : ℚ) : ℝ) := by exact_mod_cast h
+  simpa using this
 
 theorem ofReal_f_le (f : ℕ → ℕ → ℚ) (h : f (2^25) 26 ≤ 1/2^389) :
     ENNReal.ofReal ((f (2^25) 26 : ℚ) : ℝ) ≤ 1 / (2 : ENNReal) ^ 384 := by
