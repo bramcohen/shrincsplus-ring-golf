@@ -2254,6 +2254,8 @@ globs = [
   "PairPack",
   "PairPackedCheck",
   "PairSelectorData",
+  "PairSelectorHalfData",
+  "PairSelectorHalfLoop",
   "PairSelectorLoop",
   "PairSelectorSteps",
   "PairSelectorTable",
