@@ -18,10 +18,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 2200000
 noncomputable section
 
-/-- The lows of one address. -/
-abbrev Low := Fin (2^119)
-
-theorem lowAtom (z : Low) : pr (fun v : Low => v = z) ≤ 1 / 2^119 := by
+theorem lowAtom (N : ℕ) (z : Fin N) : pr (fun v : Fin N => v = z) ≤ 1 / (N : ℝ) := by
   rw [pr_card]
   simp [Fintype.card_fin, Finset.filter_eq']
 
@@ -29,20 +26,21 @@ section Pair
 open scoped Classical
 variable {γ : Type} [Fintype γ] [DecidableEq γ]
 
-/-- Two distinct addresses have equal lows with probability at most `2^-119`. -/
-theorem pairLow (x y : γ) (hxy : x ≠ y) :
-    pr (fun h : γ → Low => h y = h x) ≤ 1 / 2^119 := by
+/-- Two distinct addresses have equal values in `Fin N` with probability at most `1/N`. `N` stays
+abstract: the kernel must never unfold `Fin (2^119)`. -/
+theorem pairLow (N : ℕ) (x y : γ) (hxy : x ≠ y) :
+    pr (fun h : γ → Fin N => h y = h x) ≤ 1 / (N : ℝ) := by
   let a : Bool → γ := fun b => if b then y else x
   have ha : Function.Injective a := by
     intro b c
     cases b <;> cases c <;> simp [a, hxy, Ne.symm hxy]
-  let B := fun p : Low × Low => p.2 = p.1
-  let E := Equiv.boolArrowEquivProd Low
-  have hb : Bal (id : Low → Low) := by
+  let B := fun p : Fin N × Fin N => p.2 = p.1
+  let E := Equiv.boolArrowEquivProd (Fin N)
+  have hb : Bal (id : Fin N → Fin N) := by
     intro r
     have h : univ.filter (fun x => id x = r) = {r} := by ext x; simp
     rw [h, card_singleton, one_mul]
-  have hp : pr B ≤ 1 / 2^119 := pr_prod_le _ _ (fun v => lowAtom v)
+  have hp : pr B ≤ 1 / (N : ℝ) := pr_prod_le _ _ (fun v => lowAtom N v)
   rw [← pr_equiv E B] at hp
   exact le_trans (le_of_eq (ex_pull id hb a ha
     (fun f => @ite ℝ (B (E f)) (Classical.propDecidable _) 1 0))) hp
@@ -50,7 +48,7 @@ end Pair
 
 /-- One join: the sample space splits as a View `P` and independent lows on the addresses `γ`; the
 selected addresses `seen p : I → γ` are determined by the View. -/
-structure LowJoin (Ω : Type) where
+structure LowJoin (Ω : Type) (N : ℕ) where
   γ : Type
   P : Type
   I : Type
@@ -59,23 +57,26 @@ structure LowJoin (Ω : Type) where
   [fP : Fintype P]
   [nP : Nonempty P]
   [fI : Fintype I]
-  split : Ω ≃ P × (γ → Low)
+  split : Ω ≃ P × (γ → Fin N)
   seen : P → I → γ
 
+attribute [instance] LowJoin.fγ LowJoin.dγ LowJoin.fP LowJoin.nP LowJoin.fI
+
 namespace LowJoin
-variable {Ω : Type} [Fintype Ω]
+variable {Ω : Type} [Fintype Ω] {N : ℕ}
 
 /-- Two distinct selected addresses have the same lows. -/
-def clash (j : LowJoin Ω) (o : Ω) : Prop :=
+def clash (j : LowJoin Ω N) (o : Ω) : Prop :=
   ∃ x y : j.I, j.seen (j.split o).1 x ≠ j.seen (j.split o).1 y ∧
     (j.split o).2 (j.seen (j.split o).1 y) = (j.split o).2 (j.seen (j.split o).1 x)
 
 /-- The event of one ordered pair of selected addresses. -/
-def pairEvent (j : LowJoin Ω) (x y : j.I) (o : Ω) : Prop :=
+def pairEvent (j : LowJoin Ω N) (x y : j.I) (o : Ω) : Prop :=
   j.seen (j.split o).1 x ≠ j.seen (j.split o).1 y ∧
     (j.split o).2 (j.seen (j.split o).1 y) = (j.split o).2 (j.seen (j.split o).1 x)
 
-theorem pair_le (j : LowJoin Ω) (x y : j.I) : pr (j.pairEvent x y) ≤ 1 / 2^119 := by
+theorem pair_le (j : LowJoin Ω N) (hN : 2^119 ≤ N) (x y : j.I) :
+    pr (j.pairEvent x y) ≤ 1 / 2^119 := by
   letI := j.fγ
   letI := j.dγ
   letI := j.fP
@@ -87,7 +88,11 @@ theorem pair_le (j : LowJoin Ω) (x y : j.I) : pr (j.pairEvent x y) ≤ 1 / 2^11
   simp only [pairEvent, Equiv.apply_symm_apply]
   by_cases e : j.seen p x = j.seen p y
   · simp [e, pr]
-  · exact (pr_mono (fun _ h => h.2)).trans (pairLow _ _ (fun h => e h.symm))
+  · refine (pr_mono (fun _ h => h.2)).trans ((pairLow N _ _ e).trans ?_)
+    have h2 : ((2^119 : ℕ) : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN
+    have h3 : (0 : ℝ) < 2^119 := by positivity
+    calc 1 / (N : ℝ) ≤ 1 / ((2^119 : ℕ) : ℝ) := one_div_le_one_div_of_le (by push_cast; exact h3) h2
+      _ = 1 / 2^119 := by push_cast; ring
 
 end LowJoin
 
@@ -95,36 +100,39 @@ section Network
 variable {Ω : Type} [Fintype Ω]
 
 /-- The union of the clash events of a family of joins. -/
-def clash {J : Type} (joins : J → LowJoin Ω) (o : Ω) : Prop := ∃ a, (joins a).clash o
+def clash {J : Type} {M : J → ℕ} (joins : (a : J) → LowJoin Ω (M a)) (o : Ω) : Prop :=
+  ∃ a, (joins a).clash o
 
 /-- Weighted union over the joins: `Σ_j n_j²` pairs at `2^-119`, no independence across joins. -/
-theorem network_low {J : Type} [Fintype J] (joins : J → LowJoin Ω) :
+theorem network_low {J : Type} [Fintype J] {M : J → ℕ} (joins : (a : J) → LowJoin Ω (M a))
+    (hM : ∀ a, 2^119 ≤ M a) :
     pr (clash joins) ≤ (∑ a, (Fintype.card (joins a).I : ℝ)^2) / 2^119 := by
-  letI : ∀ a, Fintype (joins a).I := fun a => (joins a).fI
   let bad : (Σ a : J, (joins a).I × (joins a).I) → Ω → Prop :=
     fun t => (joins t.1).pairEvent t.2.1 t.2.2
   have u := pr_exists (univ : Finset (Σ a : J, (joins a).I × (joins a).I)) bad (1 / 2^119)
-    (fun t _ => LowJoin.pair_le _ _ _)
-  refine (pr_mono (fun o ⟨a, x, y, hne, heq⟩ => ?_)).trans (u.trans ?_)
-  · exact ⟨⟨a, (x, y)⟩, mem_univ _, hne, heq⟩
-  · rw [card_univ, Fintype.card_sigma]
-    simp only [Fintype.card_prod]
-    push_cast
-    apply le_of_eq
-    rw [Finset.sum_div]
-    apply Finset.sum_congr rfl
-    intro a _
-    ring
+    (fun t _ => LowJoin.pair_le _ (hM _) _ _)
+  have h1 : pr (clash joins) ≤ pr (fun o => ∃ t ∈ (univ : Finset (Σ a : J, (joins a).I × (joins a).I)),
+      bad t o) :=
+    pr_mono (fun o ⟨a, x, y, hne, heq⟩ => ⟨⟨a, (x, y)⟩, mem_univ _, hne, heq⟩)
+  refine h1.trans (u.trans (le_of_eq ?_))
+  rw [card_univ, Fintype.card_sigma]
+  simp only [Fintype.card_prod]
+  push_cast
+  rw [Finset.sum_div, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro a _
+  ring
 
 /-- With bounds `w a` on the numbers of selected addresses. -/
-theorem network_low_le {J : Type} [Fintype J] (joins : J → LowJoin Ω) (w : J → ℕ)
-    (hw : ∀ a, @Fintype.card (joins a).I (joins a).fI ≤ w a) :
+theorem network_low_le {J : Type} [Fintype J] {M : J → ℕ} (joins : (a : J) → LowJoin Ω (M a))
+    (hM : ∀ a, 2^119 ≤ M a) (w : J → ℕ)
+    (hw : ∀ a, Fintype.card (joins a).I ≤ w a) :
     pr (clash joins) ≤ (∑ a, (w a : ℝ)^2) / 2^119 := by
-  refine (network_low joins).trans ?_
+  refine (network_low joins hM).trans ?_
   apply div_le_div_of_nonneg_right _ (by positivity)
   apply Finset.sum_le_sum
   intro a _
-  have h : (@Fintype.card (joins a).I (joins a).fI : ℝ) ≤ w a := by exact_mod_cast hw a
+  have h : (Fintype.card (joins a).I : ℝ) ≤ w a := by exact_mod_cast hw a
   exact pow_le_pow_left₀ (Nat.cast_nonneg _) h 2
 
 /-- The weights of a tree: one root with at most `21976` addresses, at most `254` charged joins with
@@ -159,18 +167,17 @@ theorem sumsq_tree {J : Type} [Fintype J] [DecidableEq J] (w : J → ℕ)
   nlinarith
 
 /-- The tree bound: below `2^-86`. -/
-theorem tree_low {J : Type} [Fintype J] [DecidableEq J] (joins : J → LowJoin Ω)
+theorem tree_low {J : Type} [Fintype J] [DecidableEq J] {M : J → ℕ}
+    (joins : (a : J) → LowJoin Ω (M a)) (hM : ∀ a, 2^119 ≤ M a)
     (R C F : Finset J) (cover : ∀ a, a ∈ R ∨ a ∈ C ∨ a ∈ F)
     (hR : R.card ≤ 1) (hC : C.card ≤ 254) (hF : F.card ≤ 1023)
-    (wR : ∀ a ∈ R, @Fintype.card (joins a).I (joins a).fI ≤ 21976)
-    (wC : ∀ a ∈ C, @Fintype.card (joins a).I (joins a).fI ≤ 4964)
-    (wF : ∀ a ∈ F, @Fintype.card (joins a).I (joins a).fI ≤ 18) :
+    (wR : ∀ a ∈ R, Fintype.card (joins a).I ≤ 21976)
+    (wC : ∀ a ∈ C, Fintype.card (joins a).I ≤ 4964)
+    (wF : ∀ a ∈ F, Fintype.card (joins a).I ≤ 18) :
     pr (clash joins) ≤ 1 / 2^86 := by
-  refine (network_low_le joins (fun a => @Fintype.card (joins a).I (joins a).fI)
-    (fun _ => le_rfl)).trans ?_
-  have s := sumsq_tree (fun a => @Fintype.card (joins a).I (joins a).fI) R C F cover hR hC hF
-    wR wC wF
-  calc (∑ a, ((@Fintype.card (joins a).I (joins a).fI : ℕ) : ℝ)^2) / 2^119
+  refine (network_low_le joins hM (fun a => Fintype.card (joins a).I) (fun _ => le_rfl)).trans ?_
+  have s := sumsq_tree (fun a => Fintype.card (joins a).I) R C F cover hR hC hF wR wC wF
+  calc (∑ a, ((Fintype.card (joins a).I : ℕ) : ℝ)^2) / 2^119
       ≤ 6742165212 / 2^119 := div_le_div_of_nonneg_right s (by positivity)
     _ ≤ 1 / 2^86 := by norm_num
 
