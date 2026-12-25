@@ -278,3 +278,9 @@ So nothing on main links the sign theorem at 2,755 to the security statements at
 
 *Not checked by this read:* who writes the 133 items and in what order, and whether the nonce limbs are kept below their radices anywhere.
 
+**From the plan's program to the scheme (a further read; sources only).** The scheme-side sign program that the 2,754 security statement uses is an abstract program over the hash: a loop of up to 2^26 salts and 26 attempts that calls a `localRun` supplied by a service record, and on success packs a 2,754 field structure. The service record is a parameter and no concrete one exists on main. The plan's program, which the sign theorem simulates, returns 2,755 bytes from a retry loop over a tree step. No file mentions both sides: there is no map between the two signature types, no relation between the two loops, and no relation between the tree program and `localRun`. So the output equation the security statement assumes would need all three, and none exists.
+
+Of that security statement's sixteen hypotheses, by grep for producers of any instance: the guide and the four-term cost have unconditional producers, and the first cap can be met by a concrete value; the three-term cost has an equality producer whose value was not read; the high bill has producers only under further hypotheses; the residual has none compatible with its cap; the service, its local-run agreement, the coupling, the output equation and the call comparison have none; the key-generation floor is proved only for the 2,755 submission. This is the state of the 2,754 statement as written; the candidate's ledger is tracked separately on [reduction/CandidateObligations.md](reduction/CandidateObligations.md).
+
+One small fact from the same read: reading the output at a shorter width is exactly a prefix of the longer read (from the definition; a per-byte lemma exists on main, the prefix form is not stated).
+
