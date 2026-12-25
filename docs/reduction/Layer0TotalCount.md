@@ -129,3 +129,5 @@ theorem node4_0 : jt (1 / 2 ^ 126) 7 422 1096 ≤ 1 / 2 ^ 35 :=
 ```
 lowers the `node4_0` weight in `err4` (`src/Alias29Shortage.lean:208`, scale $2^{200}$) from $2^{168}$ to $2^{165} = 46768052394588893382517914646921056628989841375232$ and the `err4` total witness from $135 \cdot 2^{164}$ to $23 \cdot 2^{164} = 537832602537772273898956018439592151233383175815168$, certifying
 $$\mathrm{errF}(2^{-126}, \mathrm{tr}\, 4) \;\le\; 8 \cdot 2^{-35} + 7 \cdot 2^{-36} \;=\; \frac{23}{2^{36}} \;\le\; \frac{39}{2^{36}}.$$
+
+**Later status.** The witness of section 5 has been evaluated in Lean's kernel through a packed form of the checker ([Uniform2752Total1DPacked.lean](../../src/Uniform2752Total1DPacked.lean), each polynomial as one integer, exact squarings, an overflow test) and the node and tree bounds rebuilt from it ([Uniform2752Total1DWitness.lean](../../src/Uniform2752Total1DWitness.lean)). The list form of section 4 is proved sound but is not the one evaluated: the kernel's memory for it grows quadratically and would exceed 24 GiB.
