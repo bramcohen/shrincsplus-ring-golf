@@ -2980,6 +2980,7 @@ globs = [
   "Uniform2752GiveUpToy",
   "Uniform2752JoinPrice",
   "Uniform2752JoinTails",
+  "Uniform2752LightTerminalAt",
   "Uniform2752LimbSet",
   "Uniform2752Loop",
   "Uniform2752LoopExample",
