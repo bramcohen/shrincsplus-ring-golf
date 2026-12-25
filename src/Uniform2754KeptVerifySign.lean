@@ -47,7 +47,10 @@ variable {z} {V : Hash → SecretKey → Message → S → Prop}
 theorem verify_stamp (h : Hash) (m : Message) (pk : PublicKey) (t : Salt) (b : Sig)
     (ok : evalWithAnswerFn h (z.check m pk (stamp t b) (h (msg t m))) = true) :
     evalWithAnswerFn h (verify z m pk (pack (stamp t b))) = some () := by
-  simp only [verify, recover, stamped, evalWithAnswerFn_bind, evalHash]
+  have u1 : unpack (pack (stamp t b)) = some (stamp t b) := recover _
+  unfold verify
+  rw [u1]
+  simp only [stamped, evalWithAnswerFn_bind, evalHash]
   simp [ok]
 
 theorem run_accepts (hz : Honest z V) (h : Hash) (sk : SecretKey) (m : Message)
@@ -119,7 +122,7 @@ theorem verify_sign_of_image (s : Submission) (P : Programs s.sizes)
       (evalWithAnswerFn h (s.run .sign (sk, m))).output = some sig →
       (evalWithAnswerFn h (s.run .verify (m, pk, sig))).output.isSome = true := by
   intro h sk m pk sig hk hs
-  have key : ∀ (p : Program) (x : Input s.sizes p),
+  have key : ∀ (p : Program) (x : ShrincsGolf.Input s.sizes p),
       evalWithAnswerFn h (P p x) = (evalWithAnswerFn h (s.run p x)).output := by
     intro p x
     rw [← image]
