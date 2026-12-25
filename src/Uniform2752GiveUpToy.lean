@@ -1,12 +1,12 @@
-import Uniform2752GiveUpRunReach
+import Uniform2752GiveUpReady
 
 /-! Section 3.2. A toy two-stage visit for `RunReach`.
 
 `toyVisit u1 u2` queries `u1` (stage 1) and, only if the answer equals the digest `a`, queries `u2`
 (stage 2). It returns `inl .first` on the first failure, `inl .second` on the second.
 With `mark`-independent data: `base = ∅`, `foot p .first = {u1}`, `foot p _ = {u1, u2}` otherwise,
-`full p = {u1, u2}`. Proved: `outside_fail`, `outside_full`, `family`. Left as a hypothesis:
-`fresh_visit` (see `toyReach`): it is false for this toy, whose visit nearly always fails,
+`full p = {u1, u2}`. Proved: `outside_fail`, `outside_full` (`RunReach`) and `family` (`Gate` with `lost := pure false`,
+so `good` is always true). Left as a hypothesis: `fresh_visit` (see `toyGate`): it is false for this toy, whose visit nearly always fails,
 so it stays a hypothesis; the file shows the address fields only. -/
 
 namespace Uniform2752.GiveUp.Toy
@@ -155,27 +155,36 @@ theorem toy_family (hu1 : u1 ∉ Set.range (message s)) (hu2 : u2 ∉ Set.range 
   · rw [e] at hm
     exact hu2 hm
 
-/-- `fresh_visit` for the toy, stated as in `RunReach`; NOT proved (see `toy-notes.md`). -/
+/-- `fresh_visit` for the toy, stated as in `Gate` with `lost := pure false`; NOT proved
+(see `toy-notes.md`). -/
 def FreshVisit {Out : Type} (visit : Salt → BitVec 256 → Digest.Place →
     OracleComp HashSpec (Stage ⊕ Out)) (base : Set D)
     (foot : Digest.Place → Stage → Set D) : Prop :=
   ∀ (n k : ℕ) (fs : History Digest.Place) (x : RetryPrefix.Env D (2^25)),
-    fs.length + (k+1) = 26 → n + 1 ≤ 2^25 → ∀ a p, Digest.select mark fs a = some p →
-    ¬ Digest.used fs p →
+    ReadyStrong s mark visit
+      (fun x => evalWithAnswerFn (extend D ∅ x.1) (pure false : OracleComp HashSpec Bool) = false)
+      (n+1) (k+1) fs x →
+    ∀ a p, Digest.select mark fs a = some p → ¬ Digest.used fs p →
       ∃ v : FreshRetry.Visit (D → BitVec 256), ∀ w : D → BitVec 256,
         retried (Refresh.frame (job mark visit) s n fs (lockedRun s base foot fs) x (a, w)) = 1 →
           v.fails w
 
-/-- `RunReach` for the toy, from the address facts and the one hypothesis `fresh`. -/
-def toyReach (hu1 : u1 ∉ Set.range (message s)) (hu2 : u2 ∉ Set.range (message s))
-    (fresh : FreshVisit (D := D) s mark (toyVisit u1 u2) ∅ (toyFoot u1 u2)) :
-    RunReach (D := D) s mark (toyVisit u1 u2) where
+/-- `RunReach` for the toy: the address facts only. -/
+def toyReach : RunReach (D := D) s mark (toyVisit u1 u2) where
   base := ∅
   foot := toyFoot u1 u2
   full := toyFull u1 u2
   outside_fail := fun h salt a p st q ev hq _ hD => toy_outside_fail u1 u2 h salt a p st q ev hq hD
   outside_full := fun h salt a p q hq _ hD => toy_outside_full u1 u2 h salt a p q hq hD
-  family := toy_family s mark u1 u2 hu1 hu2
+
+/-- `Gate` for the toy with `lost := pure false`, from `family` and the one hypothesis `fresh`. -/
+def toyGate (hu1 : u1 ∉ Set.range (message s)) (hu2 : u2 ∉ Set.range (message s))
+    (fresh : FreshVisit (D := D) s mark (toyVisit u1 u2) ∅ (toyFoot u1 u2)) :
+    Gate (D := D) s mark (toyVisit u1 u2) (pure false : OracleComp HashSpec Bool) ∅
+      (toyFoot u1 u2) where
+  good_table := fun x _ => by simp [evalWithAnswerFn_pure]
+  good_free := fun fs r x y _ _ => by simp [evalWithAnswerFn_pure]
+  family := fun h _ => toy_family s mark u1 u2 hu1 hu2 h
   fresh_visit := fresh
 
 /-- The footprint after a failure at stage 1 is strictly inside the one after stage 2. -/
@@ -188,14 +197,12 @@ theorem toy_strict (hne : u1 ≠ u2) (hD2 : u2 ∈ D) (p : Digest.Place) :
   rw [f1, f2]
   exact ⟨fun d hd => Or.inl hd, ⟨u2, hD2⟩, Or.inr rfl, fun hd => hne hd.symm⟩
 
-/-- `RunReach` is satisfiable with `foot p 1 = {u1} ⊂ {u1,u2} = foot p 2`, given `fresh`. -/
-theorem toy_reach_strict (hu1 : u1 ∉ Set.range (message s))
-    (hu2 : u2 ∉ Set.range (message s)) (hne : u1 ≠ u2) (hD2 : u2 ∈ D)
-    (fresh : FreshVisit (D := D) s mark (toyVisit u1 u2) ∅ (toyFoot u1 u2)) :
+/-- `RunReach` is satisfiable with `foot p 1 = {u1} ⊂ {u1,u2} = foot p 2`. -/
+theorem toy_reach_strict (hne : u1 ≠ u2) (hD2 : u2 ∈ D) :
     ∃ R : RunReach (D := D) s mark (toyVisit u1 u2), ∀ p,
       R.foot p Stage.first ⊆ R.foot p Stage.second ∧
       ∃ d : D, d ∈ R.foot p Stage.second ∧ d ∉ R.foot p Stage.first :=
-  ⟨toyReach s mark u1 u2 hu1 hu2 fresh, fun p => toy_strict u1 u2 hne hD2 p⟩
+  ⟨toyReach s mark u1 u2, fun p => toy_strict u1 u2 hne hD2 p⟩
 end
 
 /-- The give-up bound for the toy, with `fresh` on the real table `tableOf`. -/
@@ -206,7 +213,7 @@ theorem toy_gives_up {s : MachineState} {m : Message} {mark : Digest.Mark} (u1 u
     Pr[fun o : Option Unit => o.isNone = true |
         withRandomOracle (RetryPrefix.seeded (job mark (toyVisit u1 u2)) m s (2^25) 26)] ≤
       ENNReal.ofReal ((1/2^395 : ℚ) : ℝ) :=
-  gives_up_job_run (toyReach s mark u1 u2 hu1 hu2 fresh) loaded
+  gives_up_job_gate (toyReach s mark u1 u2) (toyGate s mark u1 u2 hu1 hu2 fresh) loaded
 
 end
 end Uniform2752.GiveUp.Toy
