@@ -6704,6 +6704,7 @@ globs = [
   "Uniform2754CompleteSuffix",
   "Uniform2754CompleteSuffixCount",
   "Uniform2754CompleteTrial",
+  "Uniform2754CompletenessLostKey",
   "Uniform2754CyclesVerify2752",
   "Uniform2754DeltaReturn",
   "Uniform2754Draw",
