@@ -10192,6 +10192,8 @@ globs = [
   "Uniform2754IncompleteWords28",
   "Uniform2754IncompleteWords32",
   "Uniform2754IncompleteWordsBlock",
+  "Uniform2754KeptKeygen",
+  "Uniform2754KeptVerifySign",
   "Uniform2754LateAliveProfile",
   "Uniform2754LateAliveRecord",
   "Uniform2754LateBlockFold",
