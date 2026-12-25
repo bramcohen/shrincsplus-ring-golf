@@ -26,6 +26,33 @@ HT0 moves from sum 436 to 435. Its rank count agrees with the older
 rises from 53,125 to 54,398. HT3's first digit is below 42, so 41 starts
 that chain at zero. The other 21 digits are below 43.
 
+## Coverage after decoding
+
+[CoverageWords](../src/CoverageWords.lean) checks all required pairs in
+one 64-bit accumulator. For each absorbing digit x, lane p has value
+`16 - min(cap p, 15) + min(x, 10)`. All reachable first visits occur
+by step ten. The unreachable threshold is the row width, above every
+valid digit. Each lane fits five bits and bit four is set exactly on a
+hit. OR the nine words, then test nine flag bits on HT0 and HT2 or ten
+on HT1 and HT3. [CoverageDraw](../src/CoverageDraw.lean) proves equality
+with the covering test and, with a separate word counter for zero starts,
+the strict test on every 256-bit answer and every carry request. This
+uses the decoder's validity guarantee.
+
+[CoverageCode](../src/CoverageCode.lean) and
+[CoverageRun](../src/CoverageRun.lean) check a reference RV64 implementation
+of the covering test. At entry x10 addresses the broadcast constant, the
+required mask and nine adjusted table words. The two layer parities need
+two such rows of 88 bytes each. x11 addresses the nine absorbing digits
+in order, one per word. The table includes ten copies of the broadcast
+constant in each bias so only the negative part of `x - 10` is needed
+inside the loop. The code returns 0 or 1 in x12 after 116 instructions
+and 143 ordinary cycles, with no HASH. This includes RET and excludes the
+call, table selection and preparation of the digit array. The image still
+has to supply the code and readable words. The [examples](../src/CoverageExample.lean)
+check both outputs. A valid HT3 word can miss just pair 5 after nine steps
+of the last chain. Ten steps cover it.
+
 ## What the decoder proves
 
 [RankCount](../src/Uniform2752RankCount.lean) partitions bounded words by
