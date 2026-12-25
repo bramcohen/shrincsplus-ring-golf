@@ -2549,6 +2549,8 @@ globs = [
   "SignAverageExample",
   "SignAverageMoment",
   "SignCyclesStrict",
+  "SignHistoryPrice",
+  "SignHistoryPriceExample",
   "SignInitialData",
   "SignInitialKey",
   "SignInitialMessage",

@@ -73,31 +73,98 @@ structure Bound (fuel slots : Nat) (safe : S → Prop) (V : Nat → Nat → S �
     | .skip t | .retry t => safe t
   step : ∀ n < fuel, ∀ k < slots, ∀ s, safe s → p.stepPrice V n k s ≤ V (n+1) (k+1) s
 
-variable {p : PaidLoop S A} {fuel slots : Nat} {safe : S → Prop} {V : Nat → Nat → S → ℝ}
+/-- A local price may need the history length and the two counters to
+agree. At a stop we check only the unit price of the empty suffix. -/
+structure Indexed (live : Nat → Nat → S → Prop) (V : Nat → Nat → S → ℝ) : Prop where
+  empty : ∀ k s, live 0 k s → 1 ≤ V 0 k s
+  stop : ∀ n s, live n 0 s → 1 ≤ V n 0 s
+  next : ∀ n k s, live (n+1) (k+1) s → ∀ a,
+    match p.visit n k s a with
+    | .issue => True
+    | .skip t => live n (k+1) t
+    | .retry t => live n k t
+  step : ∀ n k s, live (n+1) (k+1) s → p.stepPrice V n k s ≤ V (n+1) (k+1) s
 
-theorem Bound.le (b : p.Bound fuel slots safe V) (n k : Nat)
-    (hn : n ≤ fuel) (hk : k ≤ slots) (s : S) (hs : safe s) :
+variable {p : PaidLoop S A} {fuel slots : Nat} {safe : S → Prop} {V : Nat → Nat → S → ℝ}
+  {live : Nat → Nat → S → Prop}
+
+theorem Indexed.le (b : p.Indexed live V) (n k : Nat) (s : S) (hs : live n k s) :
     p.moment n k s ≤ V n k s := by
   induction n generalizing k s with
-  | zero => simpa [moment, blocks] using b.empty k hk s hs
+  | zero => simpa [moment, blocks] using b.empty k s hs
   | succ n ih =>
     cases k with
-    | zero => simpa [moment, blocks] using b.stop _ hn s hs
+    | zero => simpa [moment, blocks] using b.stop _ s hs
     | succ k =>
       rw [split_moment]
-      refine le_trans ?_ (b.step n hn k hk s hs)
+      refine le_trans ?_ (b.step n k s hs)
       apply Finset.expect_le_expect
       intro a _
       apply mul_le_mul_of_nonneg_left _ (pow_nonneg (zero_le_one.trans (blockRate_one _)) _)
-      have next := b.next n hn k hk s hs a
+      have next := b.next n k s hs a
       cases h : p.visit n k s a with
       | issue => exact le_rfl
       | skip t =>
         rw [h] at next
-        exact ih (k+1) (by omega) hk t next
+        exact ih (k+1) t next
       | retry t =>
         rw [h] at next
-        exact ih k (by omega) (by omega) t next
+        exact ih k t next
+
+omit [Nonempty A] in
+theorem Bound.indexed (b : p.Bound fuel slots safe V) :
+    p.Indexed (fun n k s => n ≤ fuel ∧ k ≤ slots ∧ safe s) V where
+  empty k s hs := b.empty k hs.2.1 s hs.2.2
+  stop n s hs := b.stop n hs.1 s hs.2.2
+  step n k s hs := b.step n hs.1 k hs.2.1 s hs.2.2
+  next n k s hs a := by
+    obtain ⟨hn,hk,hs⟩ := hs
+    have h := b.next n hn k hk s hs a
+    cases e : p.visit n k s a <;> rw [e] at h
+    · trivial
+    · exact ⟨by omega, hk, h⟩
+    · exact ⟨by omega, by omega, h⟩
+
+theorem Bound.le (b : p.Bound fuel slots safe V) (n k : Nat)
+    (hn : n ≤ fuel) (hk : k ≤ slots) (s : S) (hs : safe s) :
+    p.moment n k s ≤ V n k s :=
+  b.indexed.le n k s ⟨hn,hk,hs⟩
+
+/-- Use exact continuation moments below the starting fuel. No visit
+can return to the starting fuel, so raising the entry price cannot
+increase the cost of any one-step test. -/
+noncomputable def entryPrice (p : PaidLoop S A) (fuel : Nat) (cap : ℝ)
+    (n k : Nat) (s : S) :=
+  if n = fuel then max (p.moment n k s) cap else p.moment n k s
+
+theorem entry_bound (p : PaidLoop S A) (fuel slots : Nat) (cap : ℝ) :
+    p.Bound fuel slots (fun _ => True) (p.entryPrice fuel cap) := by
+  have ge (n k s) : p.moment n k s ≤ p.entryPrice fuel cap n k s := by
+    unfold entryPrice
+    split
+    · exact le_max_left _ _
+    · exact le_rfl
+  refine ⟨trivial, ?_, ?_, ?_, ?_⟩
+  · intro k _ s _
+    simpa [moment, blocks] using ge 0 k s
+  · intro n _ s _
+    have g := ge n 0 s
+    cases n <;> simpa [moment, blocks] using g
+  · intro n _ k _ s _ a
+    cases p.visit n k s a <;> trivial
+  · intro n hn k _ s _
+    refine le_trans ?_ (ge (n+1) (k+1) s)
+    rw [split_moment]
+    apply le_of_eq
+    apply Finset.expect_congr rfl
+    intro a _
+    cases p.visit n k s a <;> simp [continuation, entryPrice, hn.ne]
+
+/-- Supply `Bound` to the existing table argument without changing
+the paid loop, its entry price, or the charges on any tape. -/
+theorem Indexed.entry (b : p.Indexed live V) (start : live fuel slots p.start) :
+    p.entryPrice fuel (V fuel slots p.start) fuel slots p.start = V fuel slots p.start := by
+  rw [entryPrice, if_pos rfl, max_eq_right (b.le _ _ _ start)]
 
 variable {X Pad Env : Type} [Fintype X] [Fintype Pad] [Nonempty Pad] [Fintype Env]
 
@@ -134,7 +201,10 @@ theorem moment_of_retry (split : X × Pad ≃ Env × (Fin fuel → A)) (count : 
         (pow_nonneg (zero_le_one.trans (blockRate_one _)) _)
 
 #print axioms split_moment
+#print axioms Indexed.le
 #print axioms Bound.le
+#print axioms entry_bound
+#print axioms Indexed.entry
 #print axioms moment_of_retry
 end PaidLoop
 end Alias29.SignRetry
