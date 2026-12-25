@@ -43,7 +43,28 @@ values `78818400, 96467182, 94139314`; new `C + 384 * 2^x`, `C + 720 * 2^x`, `C 
 
 `sum_room_le`: for ANY `Tab` with `TabOK`, the entries of the nodes `Nd i` take at most `0x58c000 - 0x190000`
 bytes in total (disjoint intervals `[eb i, eb i + 24 room i)` by `TabOK.sep`, inside the entry region by
-`TabOK.eb`). Nothing beyond `TabOK` is used. -/
+`TabOK.eb`). Nothing beyond `TabOK` is used.
+
+Notes on the bucket bits, the entry bridge and the heap inputs (nothing below changes a declaration):
+* Match bits are keyed by heap depth (`bt d`). In tree 1 the short branch puts depth-mates in different
+  width layers (the right-right-right-right path skips a layer, `capsPath_one_short`), so the bucket
+  bit parameter `x` at the new depth is not a single value for tree 1: nodes of one heap depth do not
+  all sit in the same width layer, and `btWith 1 x` (one `x` per depth) is a model, not a derived table.
+* `sum_room_le` is stated for a `Tab` with `TabOK`. For tree 1 no `Tab` of main's kind exists
+  (`TabOK.tip0 ≤ 512`, a perfect heap `Nd i` for `i < 2 * tip0`; tree 1 has 992 tips and an index up to
+  1983), so the bridge from `sum_room_le` to `entryBytes` (`row_entries`) needs a new table model for
+  tree 1. It holds for trees 0 and 2 only through a `Tab`.
+* Heap inputs: `TabOK.hp` gives `hp + 128 * tip0 ≤ 0x110000` and `TabOK.hpo` gives `0x1060 ≤ hp`; the
+  heap-input region is `[hp, hp + 128 * tip0)` (`Env.inp`: `hp + 64 * i`, `i < 2 * tip0`, two nodes of
+  32 bytes). `totalNeed` does not add these bytes (`total_one` and the others count `0x110000` as one
+  block, as on main). `heapNeed`, `heapStartMax`: `128 * tips` bytes, tips `512, 992, 512`, so
+  `65536, 126976, 65536` bytes (about double for tree 1), largest start `0x110000 - 128 * tips`
+  (`heap_need`).
+* Sources: the scratch region `0x50040..0x53380` is the literals `327744` and `340864` of
+  `Alias29SrOuter` line 13 (`Safe`, the range outside which memory is unchanged); what it is for is not
+  stated there; `Alias29StartMarks` line 16 (`pairAt`) reads words at `327744` and `327752`. The bound of
+  `22528` pointers is `Alias29SrCall` line 96, `sort_geo` (`MS_SA + 8 * 22528 ≤ MS_HN`,
+  `MS_SB + 8 * 22528 = srTabLo`, hypothesis `hm' : m ≤ 22528`); `22528 * 8 = 180224 = 0x2c000`. -/
 
 set_option autoImplicit false
 
@@ -237,6 +258,40 @@ theorem total_two :
     totalNeed (signerTree 2) (btWith 2 10) = 13201024 ∧ 13201024 + 3576192 = 2 ^ 24 := by
   decide +kernel
 
+/-- Tree 1 at `x = 9` (the new depth's match bits): the total need is `12953600`, below `2^24`. -/
+theorem total_one_x9 :
+    totalNeed (signerTree 1) (btWith 1 9) = 12953600 ∧ 12953600 + 3823616 = 2 ^ 24 ∧
+    12953600 ≤ 2 ^ 24 := by
+  decide +kernel
+
+/-! ### Heap inputs (`TabOK.hp`, `TabOK.hpo`); not part of `totalNeed` -/
+
+/-- Bytes of the heap inputs: `128` per tip (`TabOK.hp`: `hp + 128 * tip0 ≤ 0x110000`). -/
+def heapNeed (t : Tr) : ℕ := 128 * tipTotal t
+
+/-- Largest start `hp` of the heap-input region with `hp + 128 * tips ≤ 0x110000`. -/
+def heapStartMax (t : Tr) : ℕ := 0x110000 - heapNeed t
+
+theorem heap_need :
+    tipTotal (signerTree 0) = 512 ∧ tipTotal (signerTree 1) = 992 ∧ tipTotal (signerTree 2) = 512 ∧
+    heapNeed (signerTree 0) = 65536 ∧ heapNeed (signerTree 1) = 126976 ∧
+    heapNeed (signerTree 2) = 65536 ∧
+    heapStartMax (signerTree 0) = 0x100000 ∧ heapStartMax (signerTree 1) = 0xf1000 ∧
+    heapStartMax (signerTree 2) = 0x100000 ∧
+    0x1060 ≤ heapStartMax (signerTree 0) ∧ 0x1060 ≤ heapStartMax (signerTree 1) ∧
+    0x1060 ≤ heapStartMax (signerTree 2) := by
+  decide +kernel
+
+/-- A heap start allowed by `TabOK` (`hpo`, `hp`) for a table with `tip0` the number of tips of `t`
+is at most `heapStartMax t`, and at least `0x1060`. -/
+theorem heap_start_range (T : Tab) (h : TabOK T) (t : Tr) (ht : T.tip0 = tipTotal t) :
+    0x1060 ≤ T.hp ∧ T.hp ≤ heapStartMax t := by
+  refine ⟨h.hpo, ?_⟩
+  have := h.hp.2
+  unfold heapStartMax heapNeed
+  omega
+
+
 /-! ### Cost rows: `Alias29.Cycles.aux` with the caps of the signer trees -/
 
 def isJoinT : Tr → Bool
@@ -353,6 +408,9 @@ theorem sum_room_le (T : Tab) (h : TabOK T) :
 #print axioms total_zero
 #print axioms total_one
 #print axioms total_two
+#print axioms total_one_x9
+#print axioms heap_need
+#print axioms heap_start_range
 #print axioms aux_old
 #print axioms aux_zero
 #print axioms aux_one
