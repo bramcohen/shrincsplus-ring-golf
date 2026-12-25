@@ -7,7 +7,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base Startup Dp
 set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false
 open ShrincsGolfCandidate.S2795.Wire ShrincsGolfCandidate.S2795.Scheme
-abbrev TAG_CIRCUIT : Nat := 0
 abbrev HI_A : Nat := 131
 abbrev HI_1 : Nat := 135
 abbrev MERKLE_RADIX : Nat := HI_A * 2 ^ 120
@@ -20,18 +19,6 @@ def step1NodeOf (ans : BitVec 256) : Node :=
   BitVec.ofNat 129 ((ans.extractLsb' 0 121).toNat + ((ans.extractLsb' 128 64).toNat % HI_1) * 2 ^ 121)
 def merkleNodeOf (ans : BitVec 256) : Node :=
   BitVec.ofNat 129 ((ans.extractLsb' 0 120).toNat + ((ans.extractLsb' 128 64).toNat % HI_A) * 2 ^ 120)
-def hiMaskOf (nodes : List Node) : Nat :=
-  (nodes.zipIdx).foldl (fun acc (nd, i) => acc + nodeHiBit nd * 2 ^ i) 0
-def nodesPayloadWord (nodes : List Node) (j : Nat) : BitVec 64 :=
-  match nodes[j / 2]? with
-  | none => 0
-  | some nd => if j % 2 = 0 then nodeLo0 nd else nodeLo1 nd
-def wireCircuit (blocks : Nat) (hb : 1 ≤ blocks)
-    (kind layer word1 idx1 idx2 step : Nat) (nodes : List Node) : Query :=
-  mkQuery blocks hb fun w =>
-    if w = 0 then packHdr0 TAG_CIRCUIT kind layer idx1 idx2 step (hiMaskOf nodes)
-    else if w = 1 then BitVec.ofNat 64 word1
-    else nodesPayloadWord nodes (w - 2)
 theorem hiMaskOf_singleton (nd : Node) : hiMaskOf [nd] = nodeHiBit nd := by
   simp [hiMaskOf]
 
