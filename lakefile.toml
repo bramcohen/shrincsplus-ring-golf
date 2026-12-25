@@ -1936,6 +1936,8 @@ globs = [
   "DirectTable",
   "DisjointBuffersMono",
   "Divergence",
+  "DrawArithmetic",
+  "DrawArithmeticCode",
   "DrawResidualExample",
   "DrawResidualPrepare",
   "DrawResidualReduce",
