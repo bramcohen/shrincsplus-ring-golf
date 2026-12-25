@@ -15252,6 +15252,7 @@ globs = [
   "Uniform2754ReplayWide",
   "Uniform2754Reprice",
   "Uniform2754RetainedLedger",
+  "Uniform2754RetryBridge",
   "Uniform2754RimArithmetic",
   "Uniform2754RimArithmeticCenter",
   "Uniform2754RimArithmeticCenterCheck",
