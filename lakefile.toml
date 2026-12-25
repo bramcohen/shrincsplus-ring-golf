@@ -2990,6 +2990,7 @@ globs = [
   "Uniform2752Unrank",
   "Uniform2752UnrankSplit",
   "Uniform2752UnrankWords",
+  "Uniform2752WindowBudget",
   "Uniform2753Bridge",
   "Uniform2753Budget",
   "Uniform2753CarrierBridge",
