@@ -3005,6 +3005,8 @@ globs = [
   "Uniform2752TopPairs",
   "Uniform2752TopScan",
   "Uniform2752TopTree",
+  "Uniform2752TraceImage",
+  "Uniform2752TracePrefix",
   "Uniform2752TreeSites",
   "Uniform2752TreeSupply",
   "Uniform2752Trees",
