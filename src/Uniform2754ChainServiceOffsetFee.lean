@@ -64,7 +64,7 @@ theorem envelopeOff_paid {C m T b d out : ℕ} (hm : 0 < m) (hc : 0 < C) (ht : 0
   have e2 : ((T-1+b:ℕ):ℝ) + workloadOff C m b k ≤ T + (d:ℝ)/S :=
     (add_le_add le_rfl (workloadOff_le hm C b k)).trans (overhead_ok hm fit ht)
   have e3 : ((T-1+b:ℕ):ℝ) + workload C m b ≤ T + (d:ℝ)/S := by
-    simpa using overhead_ok hm fit ht
+    exact overhead_ok hm fit ht
   have p := Line.paid (C := C) (b := b) pos e3 bill
   refine e1.trans (le_trans (l.f_mono pos ?_) p)
   exact mul_le_mul_of_nonneg_left (add_le_add le_rfl (workloadOff_le hm C b k)) (Nat.cast_nonneg m)
