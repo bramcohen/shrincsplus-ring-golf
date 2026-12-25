@@ -45,6 +45,10 @@ plus changed modules with complete local imports on pull requests. A passing
 [smoke run](https://github.com/bramcohen/shrincsplus-ring-golf/actions/runs/51666306031)
 does not mean all 16 roots have been checked.
 
+To run the same Python regression tests as the CI hygiene job, use
+`python3 -B -m unittest discover -s tools -v` from the repository root. These tests
+use the standard library and do not require Lean or regenerated tables.
+
 `python3 tools/check_imports.py` scans every `src/` header, including files outside the
 root closures. It recognizes the package roots in `tools/build.py` without checking installed
 packages. It lists unresolved names and their direct importers, then reports exclusions with
