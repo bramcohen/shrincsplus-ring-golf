@@ -1,4 +1,5 @@
 import Uniform2754ChainWarmProofTraceStreamSparse
+import Uniform2754ChainWarmProofTraceStreamAge
 namespace WarmCore.Intake.Light.Stream
 open Token
 set_option exponentiation.threshold 65536
@@ -95,7 +96,8 @@ def cell (s : Setup) (n : Nat) (w : Occupancy) (cached : Bank) (l i g F G : Nat)
   let a := (Setup.age s.u n).1
   let b := (Setup.age s.u n).2
   let V := entries (Sparse.sample w s.q a b) l i g F G
-  decide (Sparse.fold w s.q a b 1 l i g F G < large) &&
+  (decide (0 < n ∧ s.q ≤ 28 ∧ a ≤ 2048 ∧ b ≤ 2048) ||
+    decide (Sparse.fold w s.q a b 1 l i g F G < large)) &&
     (decide (9<l) ||
       (decide (Sparse.dotProd l V (bounds (s.stage n) l)+2^500 ≤ large) &&
        (Packet.fee l (Sparse.dotProd l V (pairs (s.stage n) l)) == cached l i g F G)))
@@ -121,7 +123,14 @@ theorem verified {s : Setup} {n : Nat} {w : Occupancy} {cached : Bank} {l i g F 
     Bool.or_eq_true,decide_eq_true_eq,beq_iff_eq] at h
   constructor
   · simp only [atom,Flow.enough,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq]
-    exact ⟨h.1,h.2.imp_right And.left⟩
+    refine ⟨?_,h.2.imp_right And.left⟩
+    rcases h.1 with hage | hage
+    · cases n with
+      | zero => exact False.elim (Nat.lt_irrefl _ hage.1)
+      | succ n =>
+        rw [hw]
+        exact state_age s n l i g F G _ _ hage.2.1 hage.2.2.1 hage.2.2.2
+    · exact hage
   intro hl
   simp only [Setup.rank,rows,Flow.price,Flow.memo_eq]
   exact (h.2.resolve_left (by omega)).2
