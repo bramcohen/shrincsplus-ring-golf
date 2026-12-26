@@ -3096,6 +3096,7 @@ globs = [
   "Uniform2752Fresh",
   "Uniform2752FreshFromQuotes",
   "Uniform2752FreshFromQuotes2",
+  "Uniform2752FreshScan",
   "Uniform2752FreshVisitAvg",
   "Uniform2752FreshVisitAvg2",
   "Uniform2752FullBuild",
