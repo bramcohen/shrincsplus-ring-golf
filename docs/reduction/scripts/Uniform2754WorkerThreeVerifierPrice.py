@@ -11,9 +11,22 @@ from pathlib import Path
 from struct import unpack as struct_unpack, unpack_from
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from Uniform2754WorkerThreeRingTrace import check_counts
+from Uniform2754WorkerThreeRingTrace import (
+    check_counts,
+    imm,
+    ld,
+    sd,
+    shl,
+    shr,
+    branch,
+    sub,
+    add,
+    lui,
+    bor,
+    word,
+)
 from Uniform2754WorkerThreeBytes import CUT, HEIGHT, SIZE, LEAF, TOP, groups, path_radix
-from Uniform2754WorkerThreeUpperCuts import ROWS
+from Uniform2754WorkerThreeUpperCuts import ROWS, cap
 
 
 def records(k):
@@ -146,6 +159,130 @@ def routes(ops, start, stop, covered):
     return sorted(out)
 
 
+def image_gates(ops, data):
+    """Draw, decoded digit pointers and the no-return coverage prefix."""
+
+    def words(lo, hi):
+        return ops[(lo - 4096) // 4 : (hi - 4096) // 4]
+
+    # Include the 73 split decoder words. The three later ECALLs halt.
+    systems = [
+        (8188 + 4 * j, op) for j, op in enumerate(words(8188, 8920)) if op & 127 == 115
+    ]
+    assert systems == [(pc, 0x73) for pc in (8280, 8416, 8792, 8916)]
+    assert words(8268, 8280) == (imm(5, 0, 0), imm(11, 0, 64), imm(12, 10, 64))
+    for pc, _ in systems[1:]:
+        assert words(pc - 8, pc) == (imm(5, 0, 1), imm(10, 0, 1))
+    assert words(8400, 8408) == (ld(7, 4, 24), branch(6, 29, 7, 16))
+    assert words(8808, 8828) == (
+        ld(3, 4, 40),
+        shl(11, 3, 3),
+        lui(5, 0x4000),
+        add(11, 11, 5),
+        imm(10, 4, 104),
+    )
+    assert words(8828, 8844) == (
+        ld(5, 10, 0),
+        ld(6, 10, 8),
+        imm(7, 0, 9),
+        imm(12, 0, 0),
+    )
+    assert words(8844, 8892) == (
+        ld(13, 11, 0),
+        ld(14, 10, 16),
+        imm(13, 13, -10),
+        imm(15, 13, 1024 + 63, 5),
+        word(51, 13, 7, 13, 15),
+        word(51, 13, 0, 13, 32 + 5),
+        add(13, 14, 13),
+        bor(12, 12, 13),
+        imm(10, 10, 8),
+        imm(11, 11, 8),
+        imm(7, 7, -1),
+        branch(1, 7, 0, -44),
+    )
+    assert words(8892, 8908) == (
+        word(51, 12, 7, 12, 6),
+        word(51, 12, 4, 12, 6),
+        imm(12, 12, 1, 3),
+        branch(1, 12, 0, 16),
+    )
+    checks = 0
+    for l, (plain, width, short, v) in enumerate(ROWS):
+        base = 0x2700 + 272 * l
+        row = unpack_from("<34Q", data, base)
+        nx = row[0] * 2**64 + row[1]
+        assert row[3] == 128070 * row[4] and row[3] * nx < 2**144
+        assert 0 < row[4] < 2**16 and 0 < nx < 2**112
+        # Coefficient of z^v in the product of the digit polynomials.
+        count = [1] + [0] * v
+        for c in range(plain + 9):
+            size = width - (c < short)
+            count = [sum(count[max(0, j - size + 1) : j + 1]) for j in range(v + 1)]
+        assert count[v] == nx
+        assert row[5] == plain and row[33] == 0
+        pairs = (plain + 1) // 2
+        spread = sum(1 << (5 * p) for p in range(10))
+        required = sum(16 << (5 * p) for p in range(pairs + 3))
+        assert row[13:15] == (spread, required)
+        digit_ptr = 0x4000 + 8 * row[5]
+        for i in range(9):
+            limits = [cap(pairs, width, p, i) for p in range(10)]
+            assert limits[pairs + 2] == (width if i < 6 else 1)
+            assert digit_ptr == 0x4000 + 8 * (plain + i)
+            digit_ptr += 8
+            adjusted = row[15 + i]
+            assert adjusted == 10 * spread + sum(
+                (16 - min(x, 15)) << (5 * p) for p, x in enumerate(limits)
+            )
+            for digit in range(width):
+                delta = min(0, digit - 10)
+                flags = (adjusted + delta * spread) & (2**64 - 1)
+                hits = sum(
+                    16 << (5 * p) for p in range(pairs + 3) if digit >= limits[p]
+                )
+                assert flags & required == hits
+                checks += 1
+        assert digit_ptr == 0x4000 + 8 * (21 + l % 2)
+    assert checks == 1746
+    print("draw HASH", 8280, "coverage", 8828, 8904, "lane checks", checks)
+
+
+def image_leaf_and_top(ops):
+    """Check the final endpoint loads and the inherited base-five code."""
+
+    def match(pc, *expected):
+        n = (pc - 4096) // 4
+        assert ops[n : n + len(expected)] == expected
+
+    match(10820, imm(6, 25, -3), word(51, 6, 5, 24, 6), shl(6, 6, 40), bor(5, 5, 6))
+    for j in range(6):
+        match(10848 + 8 * j, ld(5, 20, 8 * j), sd(5, 10, 16 + 8 * j))
+
+    def rem(d, a):
+        return word(51, d, 7, a, 32 + 17)
+
+    match(
+        12068,
+        imm(17, 0, 5),
+        ld(10, 0, 32),
+        ld(11, 0, 40),
+        rem(10, 10),
+        rem(11, 11),
+        add(10, 10, 11),
+        shr(11, 20, 19),
+        rem(12, 21),
+        shl(12, 12, 1),
+        add(11, 11, 12),
+        rem(11, 11),
+        imm(10, 10, 5),
+        sub(10, 10, 11),
+        rem(10, 10),
+        shl(10, 10, 19),
+    )
+    assert 2**64 % 5 == 1 and 2**45 % 5 == 2
+
+
 def image_detail(ops, data):
     """Check the variable charges and the two extra stage cuts."""
 
@@ -217,6 +354,8 @@ def image_checks(directory):
             j = i if i < 143 else i + 36 * k
             assert unpack_from("<4Q", data, 0x2B40 + 32 * j) == rec
     ops = struct_unpack("<2124I", code)
+    image_gates(ops, data)
+    image_leaf_and_top(ops)
     image_detail(ops, data)
     seen = set()
 

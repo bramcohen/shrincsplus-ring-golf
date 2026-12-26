@@ -120,6 +120,31 @@ size tests. A write to 4112 happens after the old input was read.
 
 ### 3.1 Quotient test
 
+For the image placement take
+[`CodeAt.of_append`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29Rv.lean#L1217-L1225) on
+the actual `layers` suffix after 1023 words. Indeed the first six
+lengths in [`lengths`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImage2752.lean#L24-L31)
+sum to 1020. The next three words install `x4,x23`. The next
+183 are `draw ++ check` beginning at 8188. These lengths are far
+below the 64-bit PC limit. In that block take the following
+[`CodeAt.sub`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29Reloc.lean#L22-L31) slices, with
+zero-based word indices and lengths.
+
+| Index | Length | Start PC | Use |
+|---:|---:|---:|---|
+| 0 | 23 | 8188 | Set up the packet |
+| 23 | 1 | 8280 | HASH |
+| 24 | 3 | 8284 | Load modulus and reciprocal |
+| 27 | 26 | 8296 | DrawArithmetic |
+| 53 | 5 | 8400 | Limit, BLTU and reject |
+| 58 | 73 | 8420 | SplitDecoder |
+| 131 | 29 | 8712 | Sibling and coverage pointers |
+| 160 | 19 | 8828 | Coverage prefix |
+| 179 | 4 | 8904 | BNE and reject |
+
+Use the same placements on every loop visit. All code fetches
+are independent of scratch data.
+
 Read [`draw`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImageChains.lean#L16-L26) with
 `x23=l`. Save `x24` at 4400. Set `x27=tree=p >> shift_l` for
 shifts `9,19,28,37` at row offset 72 and `x26=lf_l` from
@@ -135,6 +160,14 @@ the rank and carry is `x = Draw.read A`, the
 [low 144 bits](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752DrawDiv.lean#L13-L32) of the
 actual answer `A` at 4160.
 
+The last three instructions before 8280 set `x5=0`, `x11=64`,
+`x12=4160`. With `x10=4096`, both ranges [4096,4160) and
+[4160,4192) are aligned and in bounds. These give
+[`hashArgumentsValid`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/ShrincsGolf/Riscv.lean#L163-L171).
+[`writeHash`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/ShrincsGolf/Riscv.lean#L178-L181)
+changes memory in the latter range and advances PC by four.
+All registers, in particular `x12=4160` and `x23=l`, survive.
+
 There are three loads **after** the HASH and before the
 [divider](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/DrawArithmeticCode.lean#L19-L30). They put the high
 and low limbs of `n=newNX l` into `x13,x14` and the reciprocal
@@ -147,7 +180,11 @@ registers replaced from the immutable row and PC increased by 12.
 Then `hashArgumentsValid s'` still holds, since the argument
 registers are unchanged. The actual state after the three loads
 is exactly `writeHash s' A`. The memory reads are disjoint from
-the answer and the PC is now 8296. Only the arithmetic lemma
+the answer and the PC is now 8296. Both states have the same
+registers since these loads use only x4 as a base. The row supplies
+⌊n/2⁶⁴⌋, n mod 2⁶⁴ and the reciprocal in that order. Their
+widths follow from [`Draw.widths`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752DrawDiv.lean#L28-L36),
+so the first pair reconstructs n. Only the arithmetic lemma
 uses `s'`. There is no fetch of a HASH at the shifted PC.
 
 It follows that at PC 8400 `x29 = x/n` and `x6:x5 = x mod n`,
@@ -157,6 +194,19 @@ exactly when `x/n < hits · newCT l`. Failure takes the three-word
 8420 with both remainder limbs untouched and the
 [decoder condition](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752Draw.lean#L18-L36) true.
 
+By [`DrawArithmetic.Output`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/DrawArithmetic.lean#L68-L91)
+these equalities are for the actual post-division state.
+The load at 8400 writes only x7. BLTU at 8404 does not modify
+the result registers. It skips the reject words at 8408–8416
+on a pass. At 8420 the three
+[`InputWords` fields](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SplitDecoderDraw.lean#L39-L53)
+are therefore x23=l from the entry invariant, x29=⌊x/n⌋ and
+`words x6 x5=x mod n`. For the other input use
+[`Loaded.keep`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/RankFrontData.lean#L65-L78).
+Since 8188, stores were to 4400 and [4096,4160), then the
+answer write was to [4160,4192). All lie below 0xfeb300.
+The divider preserves memory. Thus the split bank is still loaded.
+
 ### 3.2 Actual digit words
 
 At 8420 apply [`SplitDecoder.fromDraw`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SplitDecoderDraw.lean#L41-L53).
@@ -165,14 +215,21 @@ its `InputWords`. The bank is intact, and the 73-word
 [code](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SplitDecoder.lean#L20-L23) occurs verbatim here.
 In particular its internal calls and returns finish at 8712.
 By [`rank_eq`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/RankFrontDraw.lean#L17-L26) the 112-bit index
-is exactly `x mod n`, in range. By
+is exactly `x mod n`, in range. In fact 0<n<2¹¹² and
+`Nat.mod_lt` gives the bound even on draws whose quotient
+would be rejected. By
 [`Done` and `Done.total`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SplitDecoder.lean#L40-L66) and
 [the clobber list](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/RankFront.lean#L45-L46), `x4,x23,x26,x27,x29`
 survive. The only modified memory is the output window at
 [`0x4000`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/RankFrontData.lean#L17-L21), of length
 [11 plus 10 or 11 words](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SuffixBankLayout.lean#L40-L47).
 Its full words, read as [naturals](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752UnrankWords.lean#L12-L16),
-are the decoded digits `d[c]`.
+are the decoded digits `d[c]`. In particular `Done.words` gives
+the unranked word. Both components of
+[`Row.Valid`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2753CountScreen.lean#L59-L63)
+are supplied by `Done.total`, since the
+[current layer](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752ScreenCensus.lean#L38-L52)
+sets its target to `newV l`. This uses 435 for HT0.
 
 Write `P` for the plain length. At
 [`check`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImageChains.lean#L28-L37), row offset 32
@@ -185,18 +242,41 @@ y = C · F_(140+l) + (x29 mod C),      y < 131 · 2^E,
 E = 120,119,119,120 respectively.
 ```
 
-The code writes its two limbs at 4416 and 4424. The retained remainders
+The seven [`expandSibling` words](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImagePath.lean#L39-L44)
+change only x5,x6,x7,x8. They contain no memory operation.
+On a pass the code stores the two limbs at 4416 and 4424.
+This leaves the digit window and row data intact. The retained remainders
 are consequently the ones from (1), including for the short paths.
 
 ### 3.3 The inlined coverage block
 
-The next setup gives `x3=P` from row offset 40,
-`x11=0x4000+8P` and `x10=x4+104`. The control words at offsets
-104 and 112 are spread and required mask, with adjusted biases at
-120 through 184. This is precisely
+At 8808 the load from x4+40 gives `x3=P`, word 5 of
+[`control`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImageData.lean#L30-L46). Shift left
+by three, load 0x4000 and add to obtain `x11=0x4000+8P`.
+At 8824 set `x10=x4+104`. Index i in `Fin 9` then reads
+`x11+8i = 0x4000+8(P+i)`. This is the location of
+`Fin.natAdd P i` in [`readback`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SplitDecoder.lean#L40-L45).
+Unpacking takes the entire 64-bit word to a natural, hence
+packing it back at width 64 recovers that same word. These are
+the last nine of P+9 words, all aligned and below 0x40b0.
+The control words at offsets 104 and 112 are spread and required
+mask. At iteration i the bias address is x4+104+8i+16, at offsets
+120 through 184. These word addresses are aligned, lie within
+the 272-byte row and end below 0xfeb300. This supplies every
+read and validity condition of
 [`VerifyCoverage.Input`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/CoverageRun.lean#L16-L37).
 Only [the first 19 words](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/CoverageCode.lean#L41-L62)
 are inlined, so use the loop up to its flag, with no RET.
+
+The proof of
+[`VerifyCoverage.run`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/CoverageRun.lean#L148-L166)
+uses a twentieth word for RET. To reach the inlined branch,
+repeat the proof on the following code slices. With base 8828,
+[`enter`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/CoverageRun.lean#L57-L70) uses only indices 0–3.
+[`advance`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/CoverageRun.lean#L86-L113) uses 4–14 and
+[`branch`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/CoverageRun.lean#L71-L85) fetches 15. All
+these slices come from the 19-word prefix. The empty-list case
+of the loop uses just indices 16–18 as detailed below.
 
 The four setup instructions load the two constants, put nine in
 `x7` and clear `x12`. At iteration `i`, the two pointers have
@@ -210,7 +290,17 @@ induction that the accumulator is
 [`scan`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/CoverageWords.lean#L89-L94) on the first `i`
 digits at the head of iteration `i` and on all nine at exit.
 AND, XOR and the comparison with one give `x12=1` exactly
-for `Coverage.wide`. Only this branch passes. The block makes
+for `Coverage.wide`. More explicitly, on loop exit the PC is
+8892. Use [the first part of `leave`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/CoverageRun.lean#L115-L129)
+up to `symRun_reloc outRun` on the three `finish` words.
+Keep the resulting state at base+76=8904 with the frame and
+[`result_eq`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/CoverageCode.lean#L34-L54). Omit
+`Steps.of_ret`. The full prefix takes 4+9·12+3=115 instructions
+and 4+9·15+3=142 ordinary cycles. Its next instruction is
+BNE x12,x0,+16. A one skips the three rejection words to
+8920. A zero reaches the failure HALT at 8916. By
+[`wide_iff`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/CoverageWords.lean#L108-L116) with the
+validity proved above, passing gives `Covers d`. The block makes
 no stores and does not change `x3,x4,x23,x26,x27`. Thus at
 8920 the current digit vector is valid, has sum
 `435,396,434,397` respectively and passes the wide test. No
@@ -287,7 +377,8 @@ the fixed words at offsets `0,16,40,48,56,64` within the
 72-byte slot, and advances both cursors. The first word is the
 two-bit value shifted left by 41. The second fixed word is
 `x14=tree`. The remaining four words are the low and high
-limbs of the **ordered** endpoints. Read these offsets from
+limbs of the two endpoints. Offsets 40,48 hold the earlier
+endpoint in column order and 56,64 the later one. Read this from
 [`word`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/PairWriteCode.lean#L36-L49). After six writes
 the odd row alone uses the padded write, taking just one
 endpoint and one bit, with a zero right label. In particular
@@ -353,9 +444,29 @@ two limbs of low(L), two of low(M), two of low(R),
 H = 256 + l·2^12 + lf_l·2^16 + n·2^33.                          (2)
 ```
 
-Indeed `x25−3=P+6` at this point, so shifting `x24` right by
-this count gives exactly the three bits. The six loads from `x20`
-read the same three endpoints. The first call at 10908 writes
+For the high bits we need the stronger mask invariant in §4.
+[`PairWrite.Bank`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/PairWriteCode.lean#L23-L36)
+alone permits arbitrary bits above the materialized entries.
+Here `plain` clears x24 before any column. Each `save` starts
+with x24 below 2ᶜ, ORs a **single** bit at c and increments
+x25 from c to c+1. The mask is then below 2^(c+1). The
+intervening pair writes copy the mask to x22 and consume bits
+from that copy. Neither the column steps nor the pair writes
+insert any other bits in x24. Thus x25=P+9 and x24<2^(P+9)
+when the leaf starts. The shift at 10824 is by P+6, less than
+64, so it leaves exactly the three stated bits.
+
+The six full writes from the initial plain group advance x20 by
+12·16, the padded write by 16 on the odd rows, and the final
+three full writes by 6·16. No later operation changes the cursor
+before the leaf loads. Hence `x20=0x1610+16(P+6)`. For j=0,…,5
+the [load and store](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImageChains.lean#L78-L85)
+at 10848+8j and 10852+8j read
+`0x1610+16(P+6+⌊j/2⌋)+8(j mod 2)` and write 4096+16+8j.
+These are exactly the saved low and middle limbs of L,M,R in
+order. None of the writes aliases the source bank.
+
+The first call at 10908 writes
 its answer `A₁` at 4112, over words 2 through 5.
 
 Use [`LeafDispatch.code`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerificationLeafCode.lean#L19-L33).
@@ -427,7 +538,7 @@ two limbs of u, two of v, 0, 0.                                 (4)
 Here `i_(j+1)<512` and `e+j < 9`. The argument in Ring and owner
 trace §3 applies verbatim to the [inline merge](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImagePath.lean#L28-L29).
 It uses [`prepare` and `reduce`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/PathMergeCode.lean#L98-L111)
-without the final RET. By [`parent_value`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/PathMergeCode.lean#L70-L85)
+without the final RET. By [`parent_value`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/PathMergeCode.lean#L74-L96)
 the new node is the projection in §5 with `E=120`, including
 above a double leaf. The last three instructions install this
 node in `x21:x20` and increment `x28`. They preserve the shifted
@@ -436,14 +547,21 @@ index, the saved tree, layer, control row and path cursor.
 The first parent is outside the repeated climb. Since `r≥7`,
 there are exactly `r−1` further iterations. The exit index
 `i_r` is zero or one by the leaf bounds. For layers 0, 1, 2
-the [handoff](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImageChains.lean#L100-L105) then
+the [handoff branch](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImageChains.lean#L100-L105) then
 consumes one more sibling and orders it with this index, without
 a further shift or merge. For layer 3 the handoff skips those
 instructions and preserves the current node and index. These are
 exactly the slots tabulated in Accepted bytes §4.1. The updated
 `x4` and `x23` give the next layer's invariant when `l+1<4`.
-Otherwise the cursor has reached `0x5480` and PC 12000 begins
-the top block.
+Otherwise PC 12000 begins the top block. The ordinary cursor
+has used 4+a+b slots in the owner, then r−1 at each layer for
+the repeated parents, and three handoff slots. Here lf₀ and
+lf₂ are both below 512 by the digest split in Accepted bytes
+§2. Their e values are zero. Thus in layer order the ordinary
+slot counts including handoff are 8, 9−a, 8, 7−b.
+The total is 36 for every profile, matching
+[`profiles`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImageData.lean#L89-L99), and
+`x24=0x5000+36·32=0x5480`.
 
 For HT3 specifically, when `lf3 < 312` the index at the top
 is `lf3 / 256`. Otherwise it is `(lf3−156)/128`, which is one
@@ -462,9 +580,19 @@ y = ((F_139 · 75723 + t') · 5 + ρ) · 2^19 + x mod 2^19,
 ρ = (pk − x / 2^19) mod 5.
 ```
 
-In this residue expression take the difference in the integers.
-The register computation adds five before subtracting reduced
-residues. Both nodes are below `131·2^120`. Order them by the
+The [inherited words](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29Images.lean#L207)
+at old PCs [0x2c4c,0x2c88) appear at [12068,12128).
+For pk=p₀+2⁶⁴p₁ and x=x₀+2⁶⁴x₁ set x17 to five, then load
+the two public key limbs at 32 and 40 and reduce each modulo five. Add the results in x10.
+The shift at 12092 and the next four instructions form
+`(⌊x₀/2¹⁹⌋ + 2(x₁ mod 5)) mod 5` in x11. The unreduced
+sum is below 2⁴⁵+8. Add five to x10, subtract x11, reduce
+modulo five and shift left 19. There is no borrow. Since
+2⁶⁴≡1 and 2⁴⁵≡2 modulo five, this gives ρ·2¹⁹ and the
+shift at 12128 recovers ρ. The
+[image check](scripts/Uniform2754WorkerThreeVerifierPrice.py)
+re-encodes all fifteen words. Both nodes are below `131·2^120`.
+Order them by the
 side in §6, giving `p*`. Thus
 [`RootPackets.Nodes`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/KeygenRootPackets.lean#L62-L71)
 holds at PC 12276 with the full ordered pair. For the last three
@@ -484,17 +612,17 @@ the first call has the two ordered nodes in words 2 through 5
 and zero words 1, 6, 7. The first two replies replace all four
 of those payload words. Only the header stores intervene before
 the next calls, and all three zero words persist. Thus the
-[merge](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/KeygenRootPackets.lean#L196-L210),
-[first repeat](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/KeygenRootPackets.lean#L242-L254) and
-[second repeat](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/KeygenRootPackets.lean#L264-L276)
+[merge](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/KeygenRootPackets.lean#L196-L216),
+[first repeat](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/KeygenRootPackets.lean#L242-L262) and
+[second repeat](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/KeygenRootPackets.lean#L264-L288)
 are precisely the listed occurrences. This also follows by
-following the three binds in [`run`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/KeygenRootPackets.lean#L338-L357).
+following the three binds in [`run`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/KeygenRootPackets.lean#L339-L359).
 
 At 12416 [`PackInput`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/KeygenRootPackets.lean#L182-L194)
 gives the four limbs at 4160, `x12=4160`, `x21=5` and
 `x20=pkSumOf p*.1 p*.2`. Apply
 [`RootPack.run`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/RootPackSteps.lean#L103-L114) and
-[`Packed.of_output`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/KeyExitWords.lean#L41-L53). The
+[`Packed.of_output`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/KeyExitWords.lean#L47-L53). The
 supplied key is intact by §2. Hence
 [`KeyExit.run`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/KeyExitSteps.lean#L86-L96) reaches HALT
 at 12588 with status zero exactly on equality by
@@ -514,7 +642,12 @@ of two ordered pairs requires further information.
 
 For each layer add one draw, the target sum, one leaf call
 with one more on layers 1 and 2, and `r` parents. The four
-counts are those in §1. The last three calls are the only
+counts are those in §1. The equality for HT0 and HT2 uses
+`e=0` proved in §6 from the leaf ranges and the
+[controls at offset 64](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImageData.lean#L30-L40).
+Allowing arbitrary x₀,x₂ would give only
+[`raw_bound`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerificationBlockCount.lean#L74-L85).
+The last three calls are the only
 ones after the layers. This proves the claimed total and
 the chronological list, with no second verification appended.
 

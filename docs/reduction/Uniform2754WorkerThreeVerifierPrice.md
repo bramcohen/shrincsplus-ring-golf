@@ -328,14 +328,40 @@ the bounds in that invariant.
 
 At [`draw`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImageChains.lean#L18-L25) spend 23 ordinary
 cycles, one HASH, three loads and the cost of the 144-bit division.
-The loads after HASH commute with its answer write as in Upper
-verifier trace §3.1. Thus
+At the ECALL, `x10=4096`, `x11=64`, `x12=4160` and `x23=l`.
+[`writeHash`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/ShrincsGolf/Riscv.lean#L178-L181)
+writes only the four answer words at 4160 through 4184 and
+advances the PC. In particular `x12` and `x23` are unchanged.
+The loads at 8284, 8288 and 8292 read the immutable row
+at offsets 0, 8 and 16 into `x13,x14,x30`. They commute with
+the answer write as in Upper verifier trace §3.1. Thus
 [`DrawArithmetic.charges`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/DrawArithmetic.lean#L25-L34) gives
 at most 38 for the division. Loading the limit and branching
 give 66 up to the test inclusive. Rejecting now costs at most
 69 in all, skipping the whole decoder and subsequent work.
 
-On passing, the reduced index and quotient are the
+For clarity let x be the low 144 bits of the reply and
+n=`newNX l`. By the [row layout](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImageData.lean#L30-L46),
+x13 and x14 read the high and low limbs of n, in the order of
+[`DrawResidual.words`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/DrawResidualWords.lean#L13-L16),
+and x30 reads the reciprocal. Use
+[`DrawArithmetic.run`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/DrawArithmetic.lean#L68-L123)
+on the auxiliary state of Upper verifier trace §3.1.
+At PC 8400 its `Output` gives the quotient ⌊x/n⌋ in x29,
+the remainder x mod n in x6:x5, and the same x23. These are
+the [quotient correction](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerificationDrawCorrect.lean#L118-L126)
+and [residual reduction](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/DrawResidualReduce.lean#L64-L72)
+of the arithmetic proof. `ld x7,24(x4)` and the BLTU at 8404
+preserve all four result and index registers. The branch tests
+**the quotient** against `hits · newCT l` and skips the three
+reject words on success. It implements the
+[draw cutoff](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752Draw.lean#L18-L36).
+
+The **rank bound** is independent of that test. By
+[`widths`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752DrawDiv.lean#L28-L34), 0<n<2¹¹².
+Thus x mod n<n even on a rejected draw, and the 112-bit conversion
+preserves the remainder by [`rank_eq`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/RankFrontDraw.lean#L17-L26).
+On the passing path these unchanged registers give the
 [`InputWords`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SplitDecoderDraw.lean#L39-L53) for this same
 answer, with the layer register intact. Apply `fromDraw` at
 8420 with the loaded bank, retaining the actual steps and
@@ -344,11 +370,25 @@ by [`allowance`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80
 are 11928, 10968, 11903 and 10993. The returned digits are in
 range and sum to V by `Done.total` with the
 [rank bound](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/RankFrontDraw.lean#L17-L26). The decoder
-uses no HASH.
+uses no HASH. More explicitly, among the 26
+[divider words](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/DrawArithmeticCode.lean#L19-L30), the 73
+[decoder words](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SplitDecoder.lean#L20-L22) and the 19
+coverage words there is no SYSTEM opcode. Between 8188 and
+8920 the SYSTEM instructions occur at 8280, 8416, 8792 and
+8916 only. At the last three, [`reject`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImageCode.lean#L54-L59)
+has set x5=x10=1, hence they halt in failure with zero blocks by
+[`execute`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/ShrincsGolf/Riscv.lean#L203-L217).
 
 For [`check`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImageChains.lean#L31-L38) at 8712 the
 first seven instructions cost ten, the expansion sixteen, then
-three and a branch. A failed leaf-sibling test exits at 33
+three and a branch. [`expandSibling`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImagePath.lean#L39-L44)
+contains three M operations and four ordinary arithmetic
+instructions, with destinations x5,x7,x8,x8,x6,x5,x7.
+It stores nothing. The two stores on the pass branch at
+8800 and 8804 write the sibling to 4416 and 4424. The decoded
+words and row survive. See Upper verifier trace §3.3 for
+the 19-word proof ending before the branch at 8904.
+A failed leaf-sibling test exits at 33
 ordinary cycles from 8712. A pass has an in-range sibling and
 eight more words for the stores and pointers. Four coverage
 setup words bring the total to 42 at PC 8844. The inlined [coverage loop](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/CoverageCode.lean#L42-L62)
@@ -634,6 +674,15 @@ to put the two internal cuts**. A
 [`Stage`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerificationStages.lean#L46-L75)
 specifies precondition, postcondition, costs and a segment.
 The intermediate conditions are chosen by the witness.
+Use [`Stage.varying`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerificationStages.lean#L51-L74)
+for **all three** fields of [`Layer`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerificationStages.lean#L122-L133)
+with their declared limits, ordinary bounds from the table
+below and reached-state predicates at the two cuts. In particular
+the field named `chains` includes the draw. Its bound is on the
+total number of blocks before the cut. Use the fixed bound
+for all answers as in §1. In `varying` the existential costs
+may be these same bounds for every starting state. This
+construction needs no fixed list of digits before the draw.
 
 First prove that the *last* column call belongs to the final
 group of three. A path reaching 8920 has passed coverage by
@@ -705,7 +754,9 @@ HASH costs 34, all before that call. Hence use
 For the first line the final 27 ordinary cycles are still
 unspent on reaching the cut. For a rejected draw, sibling
 or coverage test even `A+3` suffices, which is within
-this line in each layer. The other lines cover any choice
+this line in each layer. Indeed `C−2Dmin` in layer order is
+11265, 10396, 11242, 10417, all at least 30, so
+`A+3 ≤ A+C−2Dmin−27`. The other lines cover any choice
 of t. The layer therefore costs no more than its whole
 profile charge plus `110−2Dmin`. This is obtained with
 fixed stage budgets before seeing the draw answer.
@@ -791,7 +842,15 @@ uses (2)–(6), checks the four stage lists and enumerates the
 small leaf ranges. It checks the partial limb sums, the saving
 in §2.2 and the three-stage bounds in §6.2. The image option
 also checks the M instruction positions, control words and the
-costs on both sides of the new cuts. For the image check use
+costs on both sides of the new cuts. It scans the SYSTEM
+opcodes including the decoder, checks the argument and rejection
+words and compares the inline coverage prefix and branch against
+their encodings. For each layer the coefficient of degree V in
+the product of the digit polynomials 1+z+…+z^(widthᵢ−1) checks
+the row's n. All 1746 individual folded digits match the packed
+coverage test at their actual row offsets. The end mask shift,
+six leaf loads and inherited top residue block are checked as
+well. For the image check use
 the [published export procedure](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/docs/VerifierImage2752.md#L68-L82)
 and add `--image-dir ../../.build/verify`. The optional check
 verifies the published digests of `code.bin` and `data.bin`, the
