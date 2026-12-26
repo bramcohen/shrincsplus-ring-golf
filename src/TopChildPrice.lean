@@ -14,12 +14,12 @@ noncomputable section
 
 variable {m C q : ℕ} [NeZero m]
 
-private def ordered (C m : ℕ) : Tape C (Fin m) ≃ Labels m (C+C) :=
+def ordered (C m : ℕ) : Tape C (Fin m) ≃ Labels m (C+C) :=
   (Equiv.sumArrowEquivProdArrow _ _ _).trans
     (Equiv.prodCongr ((finCongr (by omega)).arrowCongr (Equiv.refl _))
       ((finCongr (by omega)).arrowCongr (Equiv.refl _)))
 
-private theorem same_reads (h : Tape C (Fin m)) (t : ℕ) :
+theorem same_reads (h : Tape C (Fin m)) (t : ℕ) :
     Pair.used (C+C) t (ordered C m h) = reach h t := by
   let p := ordered C m h
   have l : List.ofFn p.1 = left h := by

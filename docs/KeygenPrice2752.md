@@ -169,3 +169,24 @@ calculation covers the alternating reads in the lazy phase only. A proof
 for the [image](../generators/ht3_image_2752.py) still has to compare
 the samples and charges with the generated code, including any switch
 to batch completion and filtering of equal full values.
+
+## Grouping the all-match levels
+
+[TopDeepGrid.lean](../src/TopDeepGrid.lean) includes the cost of both
+modulus-one levels in the grid for their modulus-16 parent. The
+[exact full-join count](../src/TreeCost2752.lean) takes the first
+prefix with enough pairs, capped by the available lists. It accounts
+for every requested entry, including the first draw at each leaf.
+
+For every demand t on independent uniform label lists, the resulting
+moment is at most `z^(70+t)` at positions 52–63 and 64–102. At position
+51 the left child is position 102 and the right child is all-match.
+Reserving the left child's marginal cost in the grid gives 73, then
+adding its 70 gives `z^(143+t)`.
+
+For comparison, stacking these constants with the higher rows would
+give `8×235 + 16×140 + 19×80 + 73 + 12×70 + 39×70 = 9283`. With the
+412 first draws already included in the fixed prefix this would require
+8,871, still 1,571 over the 7,300 allowance. The previous stack needed
+9,800 before even charging the all-match levels. This comparison is
+arithmetic on the local estimates. The executable budget remains open.
