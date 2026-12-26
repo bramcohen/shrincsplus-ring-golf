@@ -192,8 +192,10 @@ with the same guide as the retained estimate. In units of
 
     665816948 + 89133172 + 384789314 = 1139739434.
 
-The middle term here uses 447 prices from the unrefereed
-integer plans. It is an external argument using the
+The middle term here uses 447 prices from the integer plans.
+The plan argument was checked against the definitions and the
+arithmetic was reproduced by a second reader. This remains an
+external argument using the
 [shared projection rule](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDpSharedTotal.lean#L22-L43).
 The [generated tariff modules](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/data/README.md#L30-L61)
 for the older allowance use a different price sum, 89609654.
@@ -402,8 +404,8 @@ and the following three bounds in ticks.
 
 | Component | Ceiling | Evidence required here |
 |---|---:|---|
-| Direct | 665,816,948 | [Paper calculation](Uniform2754WorkerThreeLate.md), unrefereed. The [Lean route](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDpDirectBound.lean#L1-L10) imports the generated `DpDirectFees`, absent from the source snapshot. |
-| Projected | 89,133,172 | [Integer plans](Uniform2754WorkerThreeLateProjection.md#exporting-the-integer-plans), with the plan proof still unrefereed. The export supplies 50 groups and 447 prices. Certification requires checking their suffix chains, tariffs and sum. |
+| Direct | 665,816,948 | [Paper calculation](Uniform2754WorkerThreeLate.md), unrefereed. The [generated scalar checks](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/data/README.md#L250-L270) reproduce the older 723,609,753 total. [`weightedDirect`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDpDirectBound.lean#L37-L47) still requires the small-load and recurrence bounds. |
+| Projected | 89,133,172 | [Integer plans](Uniform2754WorkerThreeLateProjection.md#checking-the-exported-inequalities), checked against the definitions and replayed over 50 groups and 447 prices. [Lean certification](Uniform2754WorkerThreeLateProjection.md#what-remains-for-lean) still requires the suffix chains, tariffs, sum and excluded dependencies. |
 | Incomplete | 384,789,314 | [`weightedIncompleteClosed`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDpIncompleteClosed.lean#L1-L27) has no hypotheses in its statement. Its dependencies do not build from the bare source snapshot. We have no clean build of this theorem here. |
 
 One concrete missing dependency in the last row is
@@ -412,7 +414,10 @@ One concrete missing dependency in the last row is
 to [Lift](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateProductRateLift.lean#L1-L2)
 to [Checked](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateProductRateChecked.lean#L1-L7).
 The third import there has no corresponding source in the
-pinned `src/` tree.
+pinned `src/` tree. There is a [generator](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/generators/late_product/WORDS.md#L38-L54)
+and the module appears in [the manifest](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/tables/Uniform2754LateProductRateFixed.sha256#L4).
+Source regeneration alone leaves the excluded tables and the
+Lean proofs to be checked.
 
 Thus 1,139,739,434 uses two paper arguments and a Lean theorem
 whose build remains to be supplied. The existing

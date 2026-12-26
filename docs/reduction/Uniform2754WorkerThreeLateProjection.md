@@ -1,13 +1,17 @@
 # Integer plans for the projected part of the late bill
 
-**Paper proof, unrefereed.** In ticks of 2⁻²⁰ µG, this gives
+**External paper estimate.** The plan argument has been checked
+against the definitions. Two calculations reproduce the arithmetic.
+The Lean build remains open. In ticks of 2⁻²⁰ µG the result is
 
     pooled projected ≤ 89,133,172 ≤ 89,609,654.
 
-This supplies O1 in [the checklist](../CHECKLIST.md). Combining it with the
+This gives the numerical target of O1 in [the checklist](../CHECKLIST.md)
+on paper. Combining the projection with the
 [direct calculation](Uniform2754WorkerThreeLate.md), the
 [incomplete bound](../../src/Uniform2754ChainLateProofDpIncompleteClosed.lean)
-and [pooled_split](../../src/Uniform2754ChainLateProofDpPooled.lean) gives
+and [pooled_split](../../src/Uniform2754ChainLateProofDpPooled.lean)
+gives the following conditional bound. See [the status of each term](Uniform2754WorkerThreeTrialMean.md#51-alternatives-without-the-paid-terminal).
 
     2^20 · 10^6 · Edge.late ≤ 665,816,948 + 89,133,172 + 384,789,314
                             = 1,139,739,434.
@@ -24,7 +28,8 @@ the mathematical results and definitions on
 `1a72f82bd73ed78793bd58ca454b82a85abbea00`. It does not require the
 floating-point output, saved price or plan files, or generated Lean
 modules containing the plans. It is an external proof of these finite
-inequalities. The missing Lean imports remain a separate build issue.
+inequalities. For the correspondence below the same price and
+plan definitions were also checked at `3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee`.
 
 | Zero-based date | Width 16 | Width 32 | Width 64 |
 |---:|---:|---:|---:|
@@ -133,6 +138,45 @@ including the unit cap. The minimum is exactly
 [leafFactor n (j+1)](../../src/Uniform2754ChainLateProofLeaf.lean).
 This last ceiling verifies the price comparison in `packedReceipt`.
 
+### Two different digit widths and the physical weight
+
+Use the [profile order](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754WorkerProfileCoef.lean#L12-L16)
+in the [product recursion](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDpPacked.lean#L7-L13).
+For b+c≤a it appends exactly b factors of rate 8, c of rate 4,
+a−b−c of rate 2 and n−a of rate 1. Thus the product equals P(2⁹⁶)
+even before taking digits. The [96-bit digit](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDpPackedDigits.lean#L6-L10)
+at d is the coefficient used above. By contrast the
+[shape radix](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofCheck.lean#L9) is 2¹¹².
+The corresponding packed polynomial has coefficients N(h,m) for
+0≤m≤30, bounded by 11³⁰ < 2¹¹². In particular
+[`decode` and `general`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDecode.lean#L21-L43)
+give the coefficient and template bound directly. Replacing the
+[excluded profile module](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/tables/EXCLUDED.csv#L286) in a build would
+require supplying its interface. For the shape bound here one can
+use `digit (packed h (−1) 0 31) m` without any stored lookup.
+
+For clarity, the following is the evaluation of
+[`scale`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDefs.lean#L27)
+times [`unitCap`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Alias29HeavySum.lean#L7-L8) in
+[`packedScale`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDpPackedCheck.lean#L24-L34).
+Let Bₖ be the [integer bank](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Alias29Pooled.lean#L8-L14) and put
+
+    p = (960·312, 960·100+32·312, 32·100),
+    z₁ = 5·960+6·32,         z₃ = 5·312+6·100,
+    Zₘ = 2¹⁸ z₁ z₃ − 36(614407+512·82) − 512 z₁·6·2,
+    R = 2⁸¹·39·135·255¹⁵·⌊2⁶²/255⁶⌋·4002 / 2¹²⁹,
+    Wgt(k,n) = (2¹⁸ pₖ Bₖ[n] / 2²⁰⁰) · 10⁶ · 2²⁰ · R · (745,820,828)ₖ / (29 Zₘ).
+
+Indeed [`commonPrice`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Alias29Normalize.lean#L7-L24) at n−1
+reads position n. The [dimensions](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Short2755.lean#L15-L26)
+give [`npos` and `acc`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Short2755.lean#L64-L76), hence
+[R = acc · 2¹²⁷](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Alias29Heavy.lean#L29). The remaining ratio
+uses [`Zm`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Windows93.lean#L9) and the
+[slot rate](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Alias29Distinct.lean#L8-L9). These are the factors
+in `weights` of [the producer](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/docs/reduction/scripts/Uniform2754WorkerThreeEarly.py#L24-L50).
+The factor 4002 is inside this fixed input price. It is not replaced
+by the candidate fuel when applying a later rescaling.
+
 ## 3. Building a plan
 
 The [plan script](scripts/Uniform2754WorkerThreeLatePlans.py) follows
@@ -237,6 +281,75 @@ applies at n. The script also compares this cap with the result of reading
 the opening word directly. All hypotheses of `sharedCharge` have now
 been checked. Summing its conclusions on the keys in §1 proves the bound.
 
+### Why checking the largest load suffices
+
+Every grid constructed at t has a tail equation starting at center 5.
+For k′≥5 the next center value uses the same field and one more
+factor of R, and one more U at start. This is
+[`grid_tail`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateWeightedRecipeProof.lean#L41-L52).
+Applied to the grid at t+1, the ratio is R₀≤z in the growth test. The five
+averaged inequalities per pair of bits pay the smaller counts.
+In [`Recipe.pass`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateWeightedPass.lean#L11-L52)
+a nonzero run forces p=0 and 1≤k′≤3, and a true flag forces
+start<t off the block boundary. This puts each required cell
+in the checked list. Since L≥1, [`vertex_ok`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateWeightedRecipeProof.lean#L53-L64)
+transfers the reserve calculation to the rational stage. Splicing
+the new plan at t leaves the series at all later dates unchanged,
+as used in [`Suffix.extend`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateWeightedSuffix.lean#L38-L61).
+
+The transfer to a smaller load is [`atLoad`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateWeightedShare.lean#L8-L33).
+It changes only `lanes`. In particular the row's start, block
+and width, the fee for the first tag, and the entire grid series
+constructed at M stay fixed. For a state valid at n the number
+of unoccupied lanes n−busy is at most M−busy, hence at most
+the capacity of the checked stage. Apply `full_sum` with this
+inequality, then the stage bound at the clipped inactive count.
+[`Pass.local_load` and `upper_load`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateWeightedShare.lean#L38-L71)
+use the reset and eligibility **at n** to do this at every date.
+Finally [`Suffix.shared`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateWeightedShare.lean#L75-L89)
+recomputes [`Table.initial`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateWeightedInitial.lean#L9-L21)
+at n, with the n-lane binomial distribution. This last operation
+is why each load still needs its own cap.
+
+### Terminal and census comparison
+
+For [`compatible`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateExactPrefixFold.lean#L194-L202)
+write a for the final count. Let X be bit 3 or a nonzero center,
+Y be bit 2 and W′ be bit 1. Put D = [j = block] and let B′ be
+bit 0 times D. Treat the bits as integers. Compatibility fixes
+the first coordinate to a and restricts the other two by
+
+    min(a,X+Y+D W′) ≤ b ≤ min(a,X+Y+W′),      0 ≤ c ≤ min(B′,a−b).
+
+In particular b+c≤a, so the profile envelope applies. Each
+coordinate pair occurs at most once. Enlarge the c range to
+0,…,B′. For b sum over the image of the unclipped interval
+under v ↦ min(a,v). Since H≥1, clipping and merging equal values
+can only decrease the sum of H powers. Hence the total compatible
+weight is at most
+
+    C U^a · (1+Z)^(B′) · (if D then H else 1+H)^(W′) · H^Y · H^X,
+
+where C is `packedPrice`. At a valid end state a nonzero center
+already forces bit 3. Thus the four factors are exactly
+[the four flag fees](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateWeightedTags.lean#L8-L17).
+The end grid has every entry and L equal to 1. This proves the
+terminal inequality used by [`grid_finish`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateWeightedFinish.lean#L24-L43)
+in the exact-count namespace.
+
+[`grid_bound`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateWeightedFinish.lean#L44-L65)
+now gives the root sum at most C times the initial price.
+In [`Shared.apply`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateWeightedShare.lean#L91-L102)
+this is ≤ C · cap/2²⁵⁶. Take the item weights to be
+`profileTariff` times `Load.unitCap`. The coordinates recent,
+high and mid determine a profile, and [`packedEnvelope`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDpPackedTariff.lean#L58-L67)
+gives the cap hypothesis and final tick inequality. Applying
+`unrounded` termwise with the nonnegative tariff gives
+[`Shared.census_sum`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateWeightedShareCensus.lean#L9-L26).
+This is precisely where [`sharedCharge`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDpSharedCharge.lean#L15-L29)
+uses the unit cap already included in Wgt. There is no second
+unit cap to multiply into the tick ceiling.
+
 ## 4. Replay
 
 From this directory use Python 3.11 or later with assertions enabled.
@@ -314,6 +427,74 @@ checked against the exported records. These checks cover generation.
 The Lean proofs still need to be built. Keep this output separate
 from the [published tariff manifest](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/data/README.md#L30-L61)
 for the older allowance of 89,609,654 ticks.
+
+### Checking the exported inequalities
+
+The [second reader](scripts/Uniform2754WorkerThreeLateCheck.py)
+takes just the two text files and the public bank and rank constants.
+Run it from the repository root after the export above.
+
+```sh
+python3 -IB docs/reduction/scripts/Uniform2754WorkerThreeLateCheck.py "$tmp/inputs"
+```
+
+It imports neither the producer nor either generator. It uses
+[`join`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDecode.lean#L29-L34)
+in decreasing order of right endpoint for N. The interval beginning
+at r−((r+w) mod 2w) and ending 2w later is precisely the one in §2
+before clipping. Each successor has strictly larger right endpoint,
+so all required values are available. It multiplies the profile
+polynomials coefficient by coefficient and checks the packed identity.
+
+The reader decodes the 42 fields in order. It averages five times
+by the two-term recurrence. For each required cell it sums the
+individual modes of `Frame.full` at x=0,1,2. The reserve is quadratic,
+so for its three values A₀,A₁,A₂ the exact value at every integer x is
+
+    A₀ + x(A₁−A₀) + binom(x,2)(A₂−2A₁+A₀).
+
+All three samples use the same y, always at least 2. The reader
+checks every x in [0,y] and both applicable neighboring differences
+at the encoded index when the second difference is positive. For
+the opening price it adds one lane at a time by replacing neighbors
+v,w by ((W−1)v+w)/W. The binomial theorem gives §3's formula after
+n replacements. The reader checks equality of both ceilings and
+requires equality at some profile in each envelope test.
+
+Both runs checked 848,952 integer arguments, including both endpoints
+of each of the 36,984 cells. Python 3.11 took 22.17 s with peak
+resident size 37,126,144 bytes, and 3.14 took 19.72 s with 39,043,072
+bytes. Both reproduced the three width totals and 89,133,172 ticks.
+For comparison, all 186 shape counts, 59,920 profile coefficients,
+60 physical weights and 64,992 costs agreed with the producer.
+
+### What remains for Lean
+
+At the pinned revision [Finish](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateWeightedFinish.lean#L1-L6)
+imports `Uniform2754LateExactWeightedTerminal` and
+[Tags](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateWeightedTags.lean#L1-L6)
+imports `Uniform2754LateExactPrefixSignals`. Both are generated
+outside `src/`. Use [the exact prefix instructions](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/data/README.md#L189-L206).
+I checked all 124 files against the public manifest on both Python
+versions, including [Signals](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/data/Uniform2754LateExactPrefix.sha256#L100)
+and [WeightedTerminal](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/data/Uniform2754LateExactPrefix.sha256#L120).
+In that generated file line 143 gives `terminal_bound` in
+`Prefix.Exact.Weighted`. The tracked
+[ordinary version](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateWeightedTerminal.lean#L142-L158)
+uses the other row and state types. The generated copy of
+`ExactPrefixFold` matches the tracked one byte for byte.
+
+These source checks leave the Lean build open. For example,
+`DpSharedCharge` reaches `ChainLateProofMoment` via `DpPackedTariff`,
+`DpPackedCheck` and `DpCheck`, hence still needs the excluded
+`ChainLateProofProfiles`. The new generated `weightedProjection`
+would have conclusion `pooled projected ≤ 89133172`. Combining
+it with the two other bounds via [`pooled_split`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDpPooled.lean#L18-L29)
+would give the tighter sum. For the batched target one can instead
+instantiate [`pooledFitAt`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDpPooled.lean#L61-L67)
+at these three numbers. Replacing the generated files alone leaves
+[`weightedLateAt`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDpWeightedClose.lean#L7-L10)
+expecting the older constant.
 
 ### Optional check of the previous plans
 
