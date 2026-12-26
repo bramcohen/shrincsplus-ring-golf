@@ -45,13 +45,13 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Left endpoint](Uniform2754WorkerThreeLeft.md) | Paper, unrefereed. Checked 2,093,056 last-child cases. | Keep old clearances and last-day resolves together on the refined history. Derive the three-atom price at heights through eight. |
 | [Sampling](Uniform2754WorkerThreeSampling.md) | Paper, unrefereed. Finite example reproduced. | Construct a dispatch for the sampling law. Check the joint law, the tier bound and the leaf-label condition for replay. |
 | [Threshold](Uniform2754WorkerThreeThreshold.md) | Paper, unrefereed. Interval arithmetic reproduced. | Compare the sufficient installed estimate with the necessary one for the physical comparison. |
+| [Late direct](Uniform2754WorkerThreeLate.md) | Paper, unrefereed. All 66 direct numerators reproduced. | Check the common choice across four dates, the 12 small totals and the 665,816,948 tick direct bound for E. |
 | [Prefix fold](Uniform2754WorkerThreePrefixFold.md) | Paper, unrefereed. Transition and sample row tests reproduced. | Check the grouped recurrence, discard bound and conversion to moments. Section 7 lists the implementation checks. |
 | [Deep](Uniform2754WorkerThreeDeep.md) | Paper, unrefereed. Price arithmetic reproduced. Some route lemmas are absent from main. | Check the use of Early and Guard in the sufficient test and the delta, terminal, selector, reserve and grouping hypotheses. |
 | [Partial](Uniform2754WorkerThreePartial.md) | Paper, unrefereed. Both menus reproduced. | Check the first appearances, longest gap and two-side calculation for all 622 incomplete events. |
 | [Guard](Uniform2754WorkerThreeGuard.md) | Paper, unrefereed. Joint rows and prices reproduced. | Check the center count in the prefix proof and the inventory bound for H. The resulting condition on B is 861,162,770 ticks under the Deep hypotheses. |
 | [Early](Uniform2754WorkerThreeEarly.md) | Paper, unrefereed. All 129 rows reproduced. | Check the original weights and the bound of 395,776,955 ticks on the full early sum B. |
 | [Large](Uniform2754WorkerThreeLarge.md) | Paper, unrefereed. Direct bound for D at the original loads. | Check the terminal cap, guard contacts for j=34,35 and the 408 joint rows for the final eight dates. |
-| [Late direct](Uniform2754WorkerThreeLate.md) | Paper, unrefereed. All 66 direct numerators reproduced. | Check the common choice across four dates, the 12 small totals and the 665,816,948 tick direct bound for E. |
 | [Sites](Uniform2754WorkerThreeEarlySites.md) | Paper, unrefereed. Wave and geometry checks reproduced. | Check simultaneous contacts, reuse of a label and the guard columns. |
 | [Sweep](Uniform2754WorkerThreeEarlySweep.md) | Paper, unrefereed. All 78 high-load rows reproduced. | Check the selection factors and elimination in order of increasing date. |
 | [First](Uniform2754WorkerThreeEarlyFirst.md) | Paper, unrefereed. All 51 low-load rows and alternate finite checks reproduced. | Check the images of live gaps, the maximum over deleted sites and the exit limits. |
@@ -163,11 +163,11 @@ The prefix check also needs a C++17 compiler with 128-bit integers
 and Boost.Multiprecision headers.
 
 ```sh
+python3 -IB scripts/Uniform2754WorkerThreeLate.py --check
 python3 -IB scripts/Uniform2754WorkerThreePrefixFold.py
 python3 -IB scripts/Uniform2754WorkerThreePrefixFold.py --sample
 python3 -IB scripts/Uniform2754WorkerThreePrefixFold.py --row 16 29 26 110
 python3 -IB scripts/Uniform2754WorkerThreeLarge.py --part check
-python3 -IB scripts/Uniform2754WorkerThreeLate.py --check
 python3 -IB scripts/Uniform2754WorkerThreeDeep.py --audit-only
 python3 -IB scripts/Uniform2754WorkerThreePartial.py --audit-only
 ```
