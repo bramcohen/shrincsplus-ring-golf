@@ -8,6 +8,8 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | Note | Status | What to check |
 |---|---|---|
 | [State](Uniform2754WorkerThreeState.md) | Paper, unrefereed. Status and open inputs. | Start with the service simulation and reference transfer. Includes the original checklist and updated fee calculation. |
+| [Machine transfer](Uniform2754WorkerThreeMachine.md) | Paper, unrefereed. | Transfer the 2,752-byte experiment at the original Q. Check the key filter, the sign trace, the counted verification and the optional block test. |
+| [Adjusted payment](Uniform2754WorkerThreeAdjusted.md) | Paper, unrefereed. | Construct the retained fee on each source and tape. Charge uncovered wins after trimming and supply the P comparison under the stated mean bounds. |
 | [Dependencies](Uniform2754WorkerThreeDependencies.md) | Paper, unrefereed. Arithmetic reproduced. | Check the sampled proof, the size comparison and the horizon split. Check both pools and the original caps under the updated conditional prices. |
 | [Quiet helpers](Uniform2754WorkerThreeQuiet.md) | Paper, unrefereed. Reproduced the guard example. | Prove the survivor bound and the terminal Product inequality with a fixed four-bit prefix. |
 | [Warm](Uniform2754WorkerThreeWarm.md) | Paper, unrefereed. Integer checks reproduced. | Prove the no-ticket rate on physical histories. Check the idle-owner counterexample, the required rebuild and the cut-26 bound with the natural deck. |
