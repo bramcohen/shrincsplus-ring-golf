@@ -217,3 +217,9 @@ python3 -B -m generators.CandidatePinnedBounds --check "$out/CandidatePinnedBoun
 (cd "$out" && shasum -a 256 -c "$OLDPWD/data/CandidatePinnedBounds.sha256")
 ```
 
+Both commands read the four Lean bounds from the named theorem statements
+(`primaryLowClosed`, `budgetThree`, `within109`, `reducedHeavy`). The reader
+expects the current literal forms through `:=`, not arbitrary Lean expressions.
+It ignores line and simple block comments and rejects ambiguous matches, nested
+comments and strings in these files. This checks source text, not elaboration.
+

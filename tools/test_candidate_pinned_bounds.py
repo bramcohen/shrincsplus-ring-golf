@@ -1,6 +1,9 @@
 """Focused unit tests for the K = 5713 pinned-bounds generator and (21150, 1150) check."""
 from fractions import Fraction
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from generators import CandidateOrdinaryTables as ordinary
 from generators import CandidatePinnedBounds as pinned
@@ -38,6 +41,41 @@ class TestCandidatePinnedBounds(unittest.TestCase):
         _, _, high_168, _ = pinned.pinned_totals(ord_fee_ug, ord_mean_ug, heavy_tail_ug=168)
         self.assertLessEqual(high_168, Fraction(1195, 10**6))
         self.assertLessEqual(19961 + 1195, 21423)
+
+    def test_read_only_complete_named_bounds(self):
+        low = "Uniform2754PairedLowComplete.lean"
+        high = "Uniform2754PairedHighIntegrated.lean"
+        tail = "Uniform2754Tail.lean"
+        expected = pinned.read_lean_constants()
+        sources = {name: (pinned.ROOT / "src" / name).read_text(encoding="utf-8")
+                   for name in (low, high, tail)}
+        with TemporaryDirectory() as tmp, patch.object(pinned, "ROOT", Path(tmp)):
+            src = Path(tmp) / "src"
+            src.mkdir()
+            for name, text in sources.items():
+                (src / name).write_text(text, encoding="utf-8")
+            for name, original, replacement in [
+                (low, "2786815191/10^6 :=", "2786815191/10^6 + 1 :="),
+                (high, "108521734/10^6 :=", "108521734/10^6 + 1 :="),
+                (high, "≤ 109 :=", "≤ 109 + 1000 :="),
+                (tail, "92/10^6 :=", "92/10^6 + 1 :="),
+                (high, "theorem budgetThree ", "theorem budgetThreeOther "),
+                (low, "smallBill pairedRate) ≤", "smallBill otherRate) ≤"),
+            ]:
+                with self.subTest(name=name, original=original):
+                    self.assertEqual(sources[name].count(original), 1)
+                    changed = sources[name].replace(original, replacement)
+                    (src / name).write_text(changed, encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        pinned.read_lean_constants()
+                (src / name).write_text(sources[name], encoding="utf-8")
+
+            comments = "-- within109 and budgetThree\n/-\n" + sources[high] + "\n-/\n"
+            (src / high).write_text(comments + sources[high], encoding="utf-8")
+            self.assertEqual(pinned.read_lean_constants(), expected)
+            (src / high).write_text(sources[high] * 2, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "budgetThree"):
+                pinned.read_lean_constants()
 
     def test_aligned_fee_equals_aligned_mean(self):
         means = ordinary.read_aligned()
