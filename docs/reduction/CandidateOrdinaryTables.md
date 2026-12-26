@@ -147,6 +147,8 @@ the physical comparison, the common receipt or a Lean proof.
 
 *Status: a math worker's computation, 26 December, reproduced once by the lead (the generator's output matches the manifest), not yet checked by a second reader. It supplies the 84-cell column that the below-clip table check of the restated funding bound uses (2,137.17 against the 5,480.44 the proved instance allows). Each cell's entry is still a per-cell obligation.*
 
+**Caution (same worker, 26 December, on one cell worked by hand).** The Product entries of this column are not yet provable from one-sided bounds. The secant-minus-tangent bound is a combination of the lanes with one negative coefficient (at the lane just below the clip; about −0.95 at (6,16)), and the Product recurrence proves only upper bounds on the lanes, so substituting them there goes the wrong way. Two sound routes: prove a matching lower bound for that one lane per cell, or run the one-sided recurrence directly on the clipped square, which the worker computes at 4,337.98 in all (4,204.24 Product, 133.73 aligned), still under the 5,480.44 the proved instance allows. The aligned entries are sound as they stand.
+
 At K = 5713 (`s = 5713/4002`), [Moment.cut](../../src/MomentPrice.lean#L10) and
 [Moment.fee](../../src/MomentPrice.lean#L11) at
 [cutoff](../../src/Uniform2754HeaderPWindows.lean#L11) `b = s·(78/100) = 2561/2300`
