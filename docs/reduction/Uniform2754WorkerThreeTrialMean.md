@@ -288,6 +288,12 @@ side of (6), rounded down after subtraction.
 | 24A | 119 | 121 | 116 | 222 | 84 | 6525 | 7120 | 7896 | 8866 |
 | Raw | 1701 | 1717 | 1743 | 1920 | 1935 | 8636 | 9598 | 10689 | 11804 |
 
+In each window the right side of (6) need only be at most (7).
+The smallest displayed margins in the seven rows above are
+35 (G), 23 (G), 55 (K), 98 (K), 93 (K), 84 (K) and 1701 (G),
+respectively. Thus the 35 bound for case 14 drops to 23 in
+case 13.
+
 These comparisons supply the **expectation** premise of
 [`funded2754Off`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2752FinalPFundedOffset.lean#L86-L105).
 The [nine `RowOkG` checks](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2752FinalPFundedOffPointG.lean#L59-L99)
@@ -305,8 +311,10 @@ and use `ceilingIff`. This proves the claimed window bound.
 In all cases M/s≤40000. Construct
 [`LedgerP`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2752FinalPLedgerP.lean#L26-L36)
 for `actualLaw` and `largeLaw` with a=L+1 and dd=B. Its pool
-condition a+dd≤22400 and dd≤3200 hold by the table. Supply
-`mean` directly from M*/s≤40000. For `hc` use B*/s≤B by s≥1.
+conditions a+dd≤22400 and dd≤3200 hold by the table. The
+largest a+dd is 22293 in case 13, followed by 22281 in case 14.
+Supply `mean` directly from M*/s≤40000. For `hc` use B*/s≤B
+by s≥1.
 Use `lowPos`, `abovePos` and `(rangeCover k n b).le` for the other
 fields as in [the ledger constructor](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2752FinalPLedgerPoint2752LP.lean#L20-L38).
 The constructor theorem itself asks for the stronger scaled mean
