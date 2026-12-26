@@ -137,12 +137,12 @@ For escapes leaving the detailed caps $(8, 9, 4)$, define the 1D scalar fallback
 
    | $\sigma$ | `Alias29Alphabet` bank | $\mathcal{R}_\sigma$ | $s_\sigma$ (`start`) | Day maxima $(\text{cap}_0, \text{cap}_1, \text{cap}_2, \text{cap}_3)$ | Blocks using $\sigma$ |
    | :---: | :--- | :---: | :---: | :---: | :--- |
-   | `0` | `top` (digit sum `8`) | `255` | `4` | `(8, 8, 8, 8)` | $j = 0$ |
-   | `1` | `second` (digit sum `9`) | `255` | `3` | `(9, 9, 9, 9)` | $j = 1,\; u = 16$ |
-   | `2` | `second` (digit sum `9`) | `255` | `2` | `(9, 9, 9, 9)` | $j = 1,\; u = 32$ |
-   | `3` | `second` (digit sum `9`) | `255` | `1` | `(9, 9, 9, 9)` | $j = 1,\; u = 64$ |
-   | `4` | `middle` (digit sum `12`) | `1445` | `0` | `(12, 12, 12, 12)` | $2 \le j \le 7$ |
-   | `5` | `last` (digit sum `12`) | `2025` | `0` | `(12, 12, 12, 12)` | $8 \le j \le 10$ |
+   | `0` | `top` (digit sum `8`) | `255` | `4` | `(7, 7, 7, 7)` | $j = 0$ |
+   | `1` | `second` (digit sum `9`) | `255` | `3` | `(6, 6, 6, 6)` | $j = 1,\; u = 16$ |
+   | `2` | `second` (digit sum `9`) | `255` | `2` | `(6, 6, 6, 6)` | $j = 1,\; u = 32$ |
+   | `3` | `second` (digit sum `9`) | `255` | `1` | `(6, 6, 6, 6)` | $j = 1,\; u = 64$ |
+   | `4` | `middle` (digit sum `12`) | `1445` | `0` | `(8, 8, 8, 8)` | $2 \le j \le 7$ |
+   | `5` | `last` (digit sum `12`) | `2025` | `0` | `(7, 7, 7, 7)` | $8 \le j \le 10$ |
 
    From each hexadecimal integer `bank` in `src/Alias29Alphabet.lean`, unpack $\mathcal{R}_\sigma$ four-day words $w_i = (w_{i,0}, w_{i,1}, w_{i,2}, w_{i,3})$ by
    $$w_{i, d} \;:=\; \left\lfloor \frac{\text{bank}}{2^{16 i + 4 d}} \right\rfloor \bmod 16 \qquad (0 \le i < \mathcal{R}_\sigma,\;\; d \in \{0, 1, 2, 3\}), \qquad \text{cap}_d := \max_{0 \le i < \mathcal{R}_\sigma} w_{i, d}.$$
@@ -319,9 +319,9 @@ $$\left\lceil 10^9 \sum_{(q,u) \in \mathcal{B}} W \cdot E \right\rceil = 9{,}057
 ### 6.1 Worked Rank-Transition Tuple $(\sigma, \text{role}, k, m) = (0, 0, 1, 0)$ (and $(0, 0, 3, 0, 0, 0)$)
 
 1. **Setup for $(\sigma, \text{role}, k, m) = (0, 0, 1, 0)$:**  
-   Shape $\sigma = 0$ (`top`, $\mathcal{R}_0 = 255$, $s_0 = 4$, $\text{cap} = (8, 8, 8, 8)$) has `5,268` nonzero corners (`939` distinct `(z_0, z_1, z_2)` triples) and normalization denominator
+   Shape $\sigma = 0$ (`top`, $\mathcal{R}_0 = 255$, $s_0 = 4$, $\text{cap} = (7, 7, 7, 7)$) has `5,268` nonzero corners (`939` distinct `(z_0, z_1, z_2)` triples) and normalization denominator
    $$\text{den}_{0, 1, 0} \;=\; 2048 \cdot 255 \cdot (16 \cdot 255)^1 \cdot (32768 \cdot 255)^0 \;=\; 2{,}130{,}739{,}200.$$
-   Because $s_0 = 4$, every window with $\text{lo} > 0$ satisfies $\text{lo} \le s_0$ and is skipped, and the entry-day loop $i \in \{4, \dots, 3\}$ is empty. Only the five $\text{lo} = 0$ windows contribute: $(0, 0)$ adds $8 \cdot 255 \cdot \text{full}_0(x)$ to $z_1$ (whose signed corner sum cancels to $0$ across all corners with $x_0 = 9$); $(0, \text{hi})$ for $\text{hi} \in \{1, 2, 3\}$ adds $(8 / 2^{\text{hi}}) W_x(0, \text{hi}) \text{full}_{\text{hi}}(x)$ to $z_0$; and $(0, 4)$ adds $W_x(0, 4)$ to $z_2$. Since $m = 0$, only $\text{mask} = 0$ contributes (`mask > 0` requires $m > 0$). Summing $\text{coeff}_\beta(x)\, z_c(x)$ ($\beta = 0, \dots, 11$) over all `5,268` corners gives:
+   Because $s_0 = 4$, every window with $\text{lo} > 0$ satisfies $\text{lo} \le s_0$ and is skipped, and the entry-day loop $i \in \{4, \dots, 3\}$ is empty. Only the five $\text{lo} = 0$ windows contribute: $(0, 0)$ adds $8 \cdot 255 \cdot \text{full}_0(x)$ to $z_1$ (whose signed corner sum cancels to $0$ across all corners with $x_0 = 8$); $(0, \text{hi})$ for $\text{hi} \in \{1, 2, 3\}$ adds $(8 / 2^{\text{hi}}) W_x(0, \text{hi}) \text{full}_{\text{hi}}(x)$ to $z_0$; and $(0, 4)$ adds $W_x(0, 4)$ to $z_2$. Since $m = 0$, only $\text{mask} = 0$ contributes (`mask > 0` requires $m > 0$). Summing $\text{coeff}_\beta(x)\, z_c(x)$ ($\beta = 0, \dots, 11$) over all `5,268` corners gives:
    - $(a, b) = (1, 0)$ ($z_0$, $i' = 0$): $A_{1, 0, 0..11} = [0,\; 5120,\; 5663744,\; 7277568,\; 1998976,\; 387264,\; 123584,\; 0,\; 0,\; 0,\; 0,\; 0]$, sum $\text{all}_{1, 0} = 15{,}456{,}256 = 2048 \times 7547$;
    - $(a, b) = (0, 1)$ ($z_1$, $i' = 0$): $A_{0, 1, 0..11} = [0, \dots, 0]$, $\text{all}_{0, 1} = 0$ (omitted);
    - $(a, b) = (0, 0)$ ($z_2$, $i' = 1$): $A_{0, 0, 0..11} = [0,\; 0,\; 0,\; 0,\; 0,\; 3072,\; 469120,\; 630320,\; 87376,\; 0,\; 0,\; 0]$, sum $\text{all}_{0, 0} = 1{,}189{,}888 = 2048 \times 581$.  
@@ -386,7 +386,7 @@ $$(|S_0|, \dots, |S_{11}|) \;=\; (6,\; 77,\; 182,\; 378,\; 287,\; 287,\; 287,\; 
      $$\widetilde{L}_{5, 0, 1} = [3192473023818488654856192,\; 57788244944786282250240,\; 406679300301599539200,\; 1401527440244736000,\; 2378595041280000].$$
    - Contracting $\widetilde{L}_{5, 0, 1}$ against $G_6[1, 0..4, 0]$ and $G_6[1, 0..4, 16]$ ($\theta_{6, 1, 16} = \frac{1592490884034925016470247325820694107783168}{709388867640637358841598694162797858229827880859375}$) and dividing upward by $2^{204} \cdot 79872^5$ yields:
      $$V_{11}^{(0)}(1, 0, 0, 0, 1) = 2{,}850{,}082{,}920, \qquad V_{11}^{(16)}(1, 0, 0, 0, 1) = 2{,}850{,}080{,}452.$$
-   - At $j = 10$ ($\sigma = 5$, $\alpha(16, 10) = 1$, $p_{11} + 80 = 120$), evaluating Equation 2 on $s = (1, 0, 0, 1, 0)$ ($n = 4$, $z_{10, 16, 4, 0} = [1, 4, 6, 4, 1]$) has one first-discard term $(t, l) = (4, 1)$ ($m = 5 > 4$, $\text{rad}_{10}(6, 16, 1, 5) = \frac{42589731042188122168321163387384270045979890027658350367913}{2^{244}}$),
+   - At $j = 10$ ($\sigma = 5$, $\alpha(16, 10) = 1$, $p_{11} + 80 = 120$), evaluating Equation 2 on $s = (1, 0, 0, 1, 0)$ ($n = 4$, $z_{10, 16, 4, 0} = [1, 4, 6, 4, 1]$) has one first-discard term $(t, l) = (4, 1)$ ($m = 5 > 4$, $\text{rad}_{10}(6, 16, 1, 5) = \frac{85179462084376244336642326774768540091959780055316700735826}{2^{244}} = \frac{42589731042188122168321163387384270045979890027658350367913}{2^{243}}$),
      $$D_{10}(1, 0, 0, 1, 0) \;=\; \left\lceil 2^{120} \cdot \left(\tfrac{40}{39}\right)^4 \cdot 4 \cdot \text{rad}_{10}(6, 16, 1, 5) \right\rceil \;=\; 17{,}727{,}886{,}368{,}735{,}727{,}990{,}610,$$
      and nine detailed $(t, l)$ terms ($t + l \le 4$, $\Lambda_{10} = (1, 0, 0, 0)$, no chord at $j = 10$ so $w' = 1 - l$):
 
@@ -429,3 +429,5 @@ $$(|S_0|, \dots, |S_{11}|) \;=\; (6,\; 77,\; 182,\; 378,\; 287,\; 287,\; 287,\; 
    Evaluating Equation 3 (`TERMINAL — Cell`) in exact rational arithmetic gives the first row of `product40`:
    $$E(6, 16) \;=\; \sum_{k=1}^6 \frac{p_{6, 16}(k)}{\rho_{6 - k} \cdot 2^{172}}\, V_0^{(16)}(k, 0, 0, 0, 0) \;=\; \frac{15517983536090470639291983}{1645504557321206042154969182557350504982735865633579863348609024},$$
    $$M_0(6, 16) \;=\; \sum_{k=1}^6 \frac{p_{6, 16}(k)}{\rho_{6 - k} \cdot 2^{172}}\, V_0^{(0)}(k, 0, 0, 0, 0) \;=\; \frac{191798666952667651938049439}{1645504557321206042154969182557350504982735865633579863348609024}.$$
+
+**Errata (26 December).** Found by an independent reader recomputing from the equations and confirmed by the writer: the radius in Section 6.2 was printed over 2^244 with the numerator already reduced by 2 (it is now shown both ways; the published D is unchanged), and the day maxima in the shape table and Section 6.1 listed digit sums instead of the observed maxima (now (7,7,7,7), (6,6,6,6), (8,8,8,8), (7,7,7,7); the counts 5,268 and 939 are unchanged).
