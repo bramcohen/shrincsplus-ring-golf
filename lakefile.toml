@@ -3103,6 +3103,7 @@ globs = [
   "Uniform2752FinalPWindowOffsetAdd",
   "Uniform2752FinalPWindowSched",
   "Uniform2752FinalPWitness",
+  "Uniform2752FinalPWitnessFromComparison",
   "Uniform2752FinalPWitnessFromRow",
   "Uniform2752FinalPWitnessOffsetA",
   "Uniform2752FinalPWitnessOffsetAPinned",
