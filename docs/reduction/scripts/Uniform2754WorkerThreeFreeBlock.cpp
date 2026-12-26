@@ -33,6 +33,18 @@ constexpr bool sum_pairs = true;
 #else
 constexpr bool sum_pairs = false;
 #endif
+#if WEIGHTED_PAIRS
+static_assert(sum_pairs);
+constexpr bool weighted = true;
+#else
+constexpr bool weighted = false;
+#endif
+#if INCOMING_REPEAT
+static_assert(weighted && days == 4);
+constexpr bool incoming = true;
+#else
+constexpr bool incoming = false;
+#endif
 #if CARRY_PAIR
 static_assert(!sum_pairs);
 constexpr bool carry = true;
@@ -52,8 +64,12 @@ constexpr Mass physical_scale = sum_pairs ? 1UL << 18 : 9UL << 13;
 constexpr Mass book_scale = 1UL << (11 * days);
 static_assert((book_scale * book_factor) % physical_scale == 0);
 // One normalized factor is at most 9 * 1445 * 2048^days.
-// An ordered sum also counts at most (1 + 29*28)^days assignments.
-constexpr int payment_bits = (sum_pairs ? 34 : 24) * days;
+// With ordered pairs the extra factor is at most (1 + 29*28*17/16)^days.
+// For an incoming repeat allow one more bit for a doubled first pair.
+// The abstract law also has a fair departure and a 1/1024 first hit.
+constexpr int bonus_bits = incoming ? days - 1 + 10 : 0;
+constexpr int scale_bits = 24 * days + bonus_bits;
+constexpr int payment_bits = scale_bits + (sum_pairs ? 10 * days : 0) + int(incoming);
 constexpr int width = 64 * ((limit * (11 * days + 14) + payment_bits + 65) / 64);
 
 struct Atom {
@@ -280,6 +296,14 @@ struct Assignments {
                 unsigned bits = v.bits >> days;
                 if (bits) {
                     assert(std::has_single_bit(bits));
+                    // Attach the factor once, to the C of each named pair.
+                    if constexpr (weighted) {
+                        if (bits >= masks) {
+                            assert(weight % 16 == 0);
+                            weight = weight / 16 * 17;
+                            if (incoming && bits == masks) weight *= 2;
+                        }
+                    }
                     Linear& a = selected[s][std::countr_zero(bits)];
                     (v.center ? a.center : a.off) += weight;
                 }
@@ -333,9 +357,31 @@ struct Assignments {
 
 using Left = std::conditional_t<sum_pairs, Assignments, Occupancy>;
 
+// On the abstract side only. A silent owner can hit at day zero, and
+// a center after day zero can hit on its first subsequent departure.
+int avoid_bonus(int s) {
+    if constexpr (!incoming) return 1;
+    int departures = 1 << (days - 1);
+    for (int d = 1; d < days; ++d)
+        if (s & (1 << d)) departures -= 1 << (days - 1 - d);
+    return (1024 - (s & 1)) * departures;
+}
+
 // Compare the compressed product with explicit outcomes. Give one day two
 // owners at each alternate site so multiplicity differs from occupancy.
 void audit() {
+    if constexpr (incoming) {
+        for (int s = 0; s < masks; ++s) {
+            int mass = 0;
+            for (int v = 0; v < masks / 2; ++v) {
+                int hit = 0;
+                for (int d = 1; d < days && !hit; ++d)
+                    if (v & (1 << (d - 1))) hit = 1 << d;
+                mass += 1023 * !(hit & s) + !((hit | 1) & s);
+            }
+            assert(mass == avoid_bonus(s));
+        }
+    }
     constexpr int n = 2 * days + 2;
     constexpr int outcomes = 1 << n;
     for (int repeated = 0; repeated < days; ++repeated) {
@@ -350,7 +396,7 @@ void audit() {
             int hit = i >= 2 * days || (hot && d % 2 == 0) ? 1 << d : 0;
             owners.push_back({{site | next, false, 2}, {hit, !hot, 3}});
             Left owner;
-            owner.collect(owners.back(), 1);
+            owner.collect(owners.back(), weighted ? 16 : 1);
             owner.append(state);
         }
         Left::Totals totals(state);
@@ -374,6 +420,12 @@ void audit() {
                     int direct = (grants >> d) & 1;
                     int pairs = hot[d] * cold[d];
                     bool need = (m >> d) & 1;
+                    if constexpr (weighted) {
+                        // Explicit enumeration uses denominator 16 per day.
+                        direct *= 16;
+                        pairs *= incoming && !d ? 34 : 17;
+                        if (!need) ways *= 16;
+                    }
                     if (d == days - 1 && carry) {
                         if (sum_pairs && need) {
                             pending[m][off] += ways * pairs;
@@ -397,6 +449,11 @@ void audit() {
             for (int i = n; i >= 0; --i) {
                 p = (p << width) + plain[m][i];
                 q = (q << width) + pending[m][i];
+            }
+            if constexpr (weighted) {
+                // In the product the denominator is 16 per owner.
+                p <<= 4 * (n - days);
+                q <<= 4 * (n - days);
             }
             assert(ordinary == p && marked == q);
         }
@@ -479,7 +536,7 @@ struct Check {
         const auto& f = factors[n];
         for (unsigned m = 0; m < masks; ++m) {
             auto [plain, pending] = left.at(m);
-            Integer delta = -(plain << (24 * days));
+            Integer delta = -(plain << scale_bits);
             Integer warm;
             for (unsigned s = m;; s = (s - 1) & m) {
                 delta += f.coefficient[std::popcount(m)][std::popcount(s)] * row.u[s];
@@ -492,7 +549,7 @@ struct Check {
             if constexpr (carry) {
                 // Degree n+2-exit. Add one center for the last pair on the left,
                 // two on a warm term on the right, and none on ordinary paths.
-                Integer pair = pending << (24 * days);
+                Integer pair = pending << scale_bits;
                 delta <<= 2 * width;
                 delta += warm - (pair << width);
             }
@@ -535,7 +592,7 @@ struct Check {
         counts.resize(types.size());
         State start;
         Left::start(start.p);
-        start.u.fill(1);
+        for (int s = 0; s < masks; ++s) start.u[s] = avoid_bonus(s);
         visit(0, 0, start);
     }
 };
