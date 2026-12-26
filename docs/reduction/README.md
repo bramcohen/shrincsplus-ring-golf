@@ -64,6 +64,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Large](Uniform2754WorkerThreeLarge.md) | Paper, unrefereed. Direct bound for D at the original loads. | Check the terminal cap, guard contacts for j=34,35 and the 408 joint rows for the final eight dates. |
 | [Sites](Uniform2754WorkerThreeEarlySites.md) | Paper, unrefereed. Wave and geometry checks reproduced. | Check simultaneous contacts, reuse of a label and the guard columns. |
 | [Sweep](Uniform2754WorkerThreeEarlySweep.md) | Paper, unrefereed. All 78 high-load rows reproduced. | Check the selection factors and elimination in order of increasing date. |
+| [Signer slots and packing](Uniform2754WorkerThreeSignerSlots.md) | Paper, unrefereed. Arithmetic reproduced. | Follow a paid visit from the saved top to the 180 fields. Given the selected records and frames, successful packing writes the same 2,752 bytes as the split wire. |
 | [Verifier cost on arbitrary input](Uniform2754WorkerThreeVerifierPrice.md) | Paper, unrefereed. Arithmetic reproduced. | Bound the 2,752-byte verifier by 204,005 ordinary cycles and 2,257 blocks through rejection or comparison. With the block charge the ceiling is 497,415 cycles. |
 | [Upper verifier trace](Uniform2754WorkerThreeUpperTrace.md) | Paper, unrefereed. | Follow the rank, carry, chains, ordered path, leaf nonce and repeated calls through HALT. A successful execution uses exactly 2,257 requests, with an explicit last projection. |
 | [Upper cuts](Uniform2754WorkerThreeUpperCuts.md) | Paper, unrefereed. All selector depths and cut pairs checked. | Recover the upper marks from the ordered last triples under two local step conditions. Use the screened judge on the recovered word and the first good offer in one successful search. |
@@ -241,6 +242,7 @@ python3 -IB scripts/Uniform2754WorkerThreePrefixFold.py --sample
 python3 -IB scripts/Uniform2754WorkerThreePrefixFold.py --row 16 29 26 110
 python3 -IB scripts/Uniform2754WorkerThreeLarge.py --part check
 python3 -IB scripts/Uniform2754WorkerThreeDeep.py --audit-only
+python3 -IB scripts/Uniform2754WorkerThreeSignerSlots.py
 python3 -IB scripts/Uniform2754WorkerThreeVerifierPrice.py
 python3 -IB scripts/Uniform2754WorkerThreeUpperCuts.py
 python3 -IB scripts/Uniform2754WorkerThreeRingTrace.py
