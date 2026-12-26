@@ -3039,6 +3039,7 @@ globs = [
   "Uniform2752FinalPClean",
   "Uniform2752FinalPDiagColumn",
   "Uniform2752FinalPDiagDischarge",
+  "Uniform2752FinalPDiagLemmas",
   "Uniform2752FinalPEarly",
   "Uniform2752FinalPFixedRow",
   "Uniform2752FinalPForecast",
