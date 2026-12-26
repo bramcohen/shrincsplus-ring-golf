@@ -3317,6 +3317,7 @@ globs = [
   "Uniform2752OwnerRow2",
   "Uniform2752OwnerRowGen",
   "Uniform2752OwnerRowPriced",
+  "Uniform2752OwnerRowPricedWide",
   "Uniform2752OwnerShortage",
   "Uniform2752OwnerStops",
   "Uniform2752OwnerTape",
