@@ -73,4 +73,8 @@ A reader traced the use: `security_of_five` reaches `plan.now` through `packed_r
 
 Every constructor of a `PackedPlan` on main (`ofUpper`, `ofGrid`, `ofRows`, `ofBills`, `ofMirrors`, `ofSix`) takes `now : Current` explicitly. `Temperature.current`, which the macros in Uniform2754LightWarmPlan, Uniform2754LightWarmTerminal and Uniform2752LightWarmTerminal insert, has no declaration on main; the warm route's branch names its theorem `Temperature.selected`, so those macros need renaming when it lands.
 
+## Warm macros with undeclared names
+
+A further scan (main `3b8f93ff`) found that the unused warm macros insert names that are not declared on main: `Temperature.current` (warmCurrent%, warmRetained%, warmRetainedAt%), `WarmTail.warmRetained` (warmRetained%, warmRetainedAt%), `BaseMenus.base` (fittedBase%, from a generated module not in the tree), and the stream rows for q = 20..28 (warmLateFlight%). None has a call site on main, so nothing elaborates them today; the macros that are used (`warmFlightRow%` at q = 19, `warmBook%`) insert only declared names.
+
 Not checked: statements that reach `Current` only through a section variable, an arrow type or a binder split across lines; transitive importers; whether each statement's proof uses `now`.
