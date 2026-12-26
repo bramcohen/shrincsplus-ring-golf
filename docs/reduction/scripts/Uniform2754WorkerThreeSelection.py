@@ -260,6 +260,11 @@ def single_walk(k, vm, n, starts, tree):
 
     visit(2)
     visit(3)
+    if k >= 4:
+        roots = [q for q in expected if q & 4095 == 1280]
+        assert sorted((q >> 64) & MASK for q in roots) == [
+            tree + (i << 48) for i in range(n)
+        ]
     if vm:
         seen = []
 
@@ -307,18 +312,20 @@ def single_walk(k, vm, n, starts, tree):
     return len(expected)
 
 
-def resumed(vm, starts, tree):
+def resumed(vm, starts, tree, discarded):
     # A real HT3 subtree with a 13-entry parent, two five-entry tips.
     parent = 256
     assert shape(3, parent)[1:] == (13, 1)
     left, right = 2 * parent, 2 * parent + 1
-    xs = [1, 1, 3, 4, 5]
+    xs = [1, 1, 3, 4, 5] if discarded is not None else [1, 2, 3, 4, 5]
     ys = [1, 2, 3, 4, 5]
     tags = {left: xs, right: ys}
 
     def label(a, b):
+        if discarded is None:
+            return 10 * a + b
         # A new value can duplicate even a discarded, earlier value.
-        return {(3, 5): 11, (5, 1): 43, (5, 3): 52}.get((a, b), 10 * a + b)
+        return {(3, 5): discarded, (5, 1): 43, (5, 3): 52}.get((a, b), 10 * a + b)
 
     def reply(q):
         if q & 0xF00 == 256:
@@ -350,7 +357,24 @@ def resumed(vm, starts, tree):
     values = [label(xs[i], ys[j]) for i, j in records]
     freq = Counter(values)
     kept = [records.index(p) for p in used if freq[values[records.index(p)]] == 1]
-    assert len(more) == 7 and len(kept) == 8
+    if discarded is None:
+        # The last pointer is a reuse. The next match would be a miss.
+        assert used[-1] == pairs[8] == (2, 2) and (2, 3) not in records
+        assert len(more) == 3 and kept == [0, 2, 6, 12, 13, 1, 3, 7, 14, 15, 4, 5, 8]
+    else:
+        assert len(more) == 7 and kept == [4, 5, 8, 13, 9, 10, 15, 16]
+        assert len(set(records)) == len(records) == 20
+        # The last two matching pairs would require additional requests.
+        assert used[-1] == (4, 2) and not set(records) & {(4, 3), (4, 4)}
+        # Entry 12 uses a twin child. At COMPLETE it is itself a singleton.
+        assert records[12] == (0, 3) and records[12] not in used
+        assert values[:13].count(values[12]) == 1 and values[12] == 14
+        assert records[14] == (2, 4) and records[14] in used
+        assert values[14] == discarded and freq[discarded] == (
+            3 if discarded == 11 else 2
+        )
+        assert values[11] == values[17] == 43 and values[18] == values[19] == 52
+    assert len(set(records)) == len(records)
     for taken in range(14):
         if not vm:
             continue
@@ -366,9 +390,34 @@ def resumed(vm, starts, tree):
         vm.x[5], vm.x[10], vm.x[11], vm.x[12] = 0, 8192, 64, 8256
         vm.put(8200, tree)
         calls = []
+        requested = []
+        site = frame(3, parent)
 
         def ask(q):
             calls.append(q)
+            if q & MASK == header(3, parent):
+                t = len(requested)
+                i, j = records[t]
+                assert (
+                    vm.x[4] == site and vm.get(site + 4, 4) == starts[parent] + 32 * t
+                )
+                assert vm.x[17:19] == [starts[left] + 32 * i, starts[right] + 32 * j]
+                assert q == pair(
+                    header(3, parent), tree, 11 + (xs[i] << 64), 11 + (ys[j] << 64)
+                )
+                if t >= 13:
+                    assert vm.x[7] == 2 and vm.get(site + 52, 4) == (
+                        vm.get(site + 48, 4) + 4 * used.index((i, j))
+                    )
+                if t == 14:
+                    assert vm.get(starts[parent] + 32 * 12 + 28, 4) == 0
+                if t == 15 and discarded == 14:
+                    assert all(
+                        vm.get(starts[parent] + 32 * h + 28, 4) == 1 for h in (12, 14)
+                    )
+                requested.append((i, j))
+            else:
+                assert q & 4095 == 256
             return reply(q)
 
         for t in range(taken):
@@ -381,7 +430,18 @@ def resumed(vm, starts, tree):
         for j in (right, left, parent):
             vm.x[4] = frame(3, j)
             vm.x[7] = 1
-            vm.run(SEEK[3], 0x5DB8, reply=ask)
+            pc = SEEK[3]
+            if j == parent:
+                # Inspect the complete candidate list on entry to filter.
+                vm.run(pc, 0x5D84, reply=ask)
+                b = vm.get(site + 48, 4)
+                assert vm.get(site + 52, 4) == vm.get(site + 56, 4) == b + 52
+                assert [vm.get(b + 4 * i, 4) for i in range(13)] == [
+                    starts[parent] + 32 * records.index(p) for p in used
+                ]
+                assert requested == records and len(calls) == 10 + len(records)
+                pc = 0x5D84
+            vm.run(pc, 0x5DB8, reply=ask)
             a = frame(3, j)
             assert vm.get(a + 44, 4) == starts[j] + 32 * (13 if j == parent else 5)
             assert vm.get(a + 4, 4) == starts[j] + 32 * (
@@ -408,8 +468,14 @@ def resumed(vm, starts, tree):
                     assert vm.get(p + 20, 4) == starts[right] + 32 * ridx
                 else:
                     assert vm.get(p + 16, 4) == i
-        assert len(calls) == 10 + len(records) and vm.x[26] == 1
+        assert (
+            requested == records
+            and len(calls) == 10 + len(records)
+            and vm.x[26] == int(discarded is not None)
+        )
     print(
+        "discarded value",
+        discarded,
         "prefix lengths",
         14,
         "parent entries",
@@ -436,7 +502,8 @@ def main():
         n, starts, tree = test_layout(k, vm)
         total += single_walk(k, vm, n, starts, tree)
         if k == 3:
-            resumed(vm, starts, tree)
+            for discarded in (11, 14, None):
+                resumed(vm, starts, tree, discarded)
     print("first-pair traversals", 7, "synthetic replies", total)
     if vm:
         print("instruction checks passed")

@@ -22,7 +22,9 @@ For owner start with the packed position. Assume the following.
    addresses, each label below `2^129`. The menu in an owner
    invocation supplies the next requested root and the ordered
    two half pointers in the given slot, preserving earlier
-   entries and their descendants.
+   entries and their descendants. Section 3.1 verifies this
+   interface for the actual menu under its cache and input
+   conditions, including the number of final requests.
 2. Each offer callback receives the two ordered values,
    and returns 0 to continue, 1 to accept or 4 to stop.
    The menu and callbacks satisfy the frames in §2. Use actual
@@ -120,7 +122,7 @@ pointer fields are 32-bit unsigned. Header is 64-bit.
 | 0, 4, 8 | START, END, LIMIT | A, A, `A+32c` |
 | 12, 16, 20 | MOD, LEFT, PARENT | modulus, left child, parent |
 | 24, 28 | STEP, CUR | both zero |
-| 32, 40 | HEADER, TRIPLE | address header and tip source |
+| 32, 40 | HEADER, TRIPLE | header when present, HT tip source or owner index |
 | 44 | COMPLETE | set on finishing the first list |
 | 48, 52, 56 | OUT, USED, STOP | `A+64c`, `A+64c`, `A+68c` |
 
@@ -190,10 +192,42 @@ is made as in equation (3). The register x17 is still the
 nonce. Store it as L, with R=0. Project the last answer at
 E=119 for these two layers and E=120 for the others.
 
-An owner tip has the index `j−n` and 32-byte offset `END−START`.
+At an owner tip x14 reads the index `z=j−n` from TRIPLE,
+x8 reads END, and x13 is the byte offset `END−START=32i`
+for entry i.
 By the menu premise and [`_owner_tip`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/owner_image_2752.py#L97-L130)
 its slot has the menu's projected value and ordered links.
 The low byte is the matching label at modulus 256.
+
+For the concrete image assume the marks, degrees, cache
+initialization and frames in
+[Lower inputs](Uniform2754WorkerThreeLowerInputs.md#32-cache-invariant)
+§§2–3. One entry makes **exactly one** final owner root
+request. The tip has one menu call and no HASH instruction.
+At [menu entry](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L741-L765)
+x20 takes the old END, x9 takes z, and x21 starts at zero.
+[Each side](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L766-L829)
+installs its link at x20+16 or x20+20. A hit goes to
+`next_side`. Misses can invoke the chain routine, whose
+requests have low byte 231. Both routes advance x21 once,
+so the loop ends after side one, even for two hits.
+[The straight-line exit](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L830-L864)
+forms `Root.packet` from these links, calls HASH once at
+PC `6fbc` and writes the projection at x20 and x20+8.
+The return at `7024` supplies the two words in x15,x16
+and restores x8. The tip then compares older records and
+advances END by 32 before it can return to `seek` or `resume`.
+
+To use the cache induction of Lower inputs here one needs
+only the tip indices in order. This follows directly at
+[`seek`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L600-L608).
+At this fixed site END starts at START. It is tested against
+LIMIT before the menu and advances only on a completed
+entry. The tip's list of usable pointers is copied from
+these entries without further menu calls. Thus `0≤i<c`,
+and each earlier index occurred once. This argument uses
+no uniqueness of outputs or success of a later comparison.
+The correspondence counts occurrences even if packets repeat.
 
 For any nonroot join at depth t let `s=j−2^t`. With pointers
 x17 and x18 from §4, [`_pair`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L679-L720)
@@ -215,6 +249,19 @@ d with no shortening. This is Upper verifier trace §6 or
 respectively. The reply projection has E=120. The L,R stores
 use the same x17,x18 as the loads. In particular these links
 do not have to be recovered by looking up equal values.
+
+These headers also separate nonroot sites in this invocation.
+The low twelve bits are 256 or 2304 for the two HT tip
+stages, 512 for HT joins, 1280 for owner tips and 1536 for
+owner joins. For HT, bits 12–15 give the layer and word 1
+the tree. In the HT tip case bits 16–27 give i, which
+recovers j by the two disjoint ranges above. For an owner
+tip word 1 gives p below bit 48 and z above, since p is
+below `2^48`. For either join bits 16–27 give s and bits
+28–32 recover the height, hence t and j for this tree.
+Here `s,i<1024` and the heights are below 16. The owner
+height d is fixed in the invocation. This use of packet
+fields alone gives no uniqueness of **answers**.
 
 ### 3.2 Matching an entry and removing duplicates
 
@@ -292,6 +339,14 @@ and induction from tips prove that only live entries are
 paired and every stage either extends a list by one,
 offers a pair, advances the scan or enters the full handler.
 The cap test precedes every nonroot first-list append.
+In fact `seek` requires `END<LIMIT` before dispatch. The
+frame's END stays fixed while waiting for a child. At a
+nonroot match [the request and stores](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L679-L743)
+run through `reduce`, `twins` and `saved` before control
+can leave the append. Both HT tip calls in a double tip
+precede this same tail. The owner tip uses §3.1. Thus on
+the successful execution no call producing a nonroot entry
+is left pending by an interruption of the first list.
 
 If the needed child is full, the code goes directly to that
 handler. Ancestors are left with their actual partial lists.
@@ -348,10 +403,21 @@ for equality. At a nonroot site the code handles a match as follows.
    address in x8 is the former END. The common `saved` block
    advances END and branches to `use`, which puts this address
    on the output list.
-3. At most c pointers are written. After each write USED
-   increases by four and the code enters `filter` on reaching
-   STOP. Thus there are at most c extra appends, including
-   the final candidate. None can overlap OUT.
+3. The [STOP test](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L778-L845)
+   comes **after** the pointer write. At `right_out`
+   write `USED=OUT+4t`. Initially t=0 and c is positive.
+   A nonmatch or a move to the next left child preserves
+   `t<c`. A reuse takes `old_pair` directly to `use`
+   without HASH. A miss takes `matched`, issues the
+   request, appends at END and increments END by 32
+   **before** `saved` transfers to `use` with x7=2.
+   In both cases `use` writes the pointer, increases
+   USED by four, then loads `STOP=OUT+4c`. Only
+   `t+1<c` can continue the scan. Equality jumps to
+   `filter` without another request. In HT3 this sequence
+   is at PCs `5d60` through `5d78`. At most c extra
+   appends fit below OUT, including the last candidate.
+   No issued match is lost at the limit.
 
 For either branch each output pointer refers to a record
 computed on these very children. Even if more than one
@@ -459,9 +525,11 @@ Then §1 implies that a generating entry for this occurrence
 must be the selected one.
 
 * At a join this identifies the ordered request of §3.1,
-  hence both child labels. At an owner tip with one final
-  root request per completed entry, it identifies that
-  request and the ordered labels by Ring and owner trace §3.1.
+  hence both child labels. For the concrete owner menu,
+  §3.1 pairs each completed tip entry with exactly one
+  final root request. This identifies the request and
+  its ordered labels by Ring and owner trace §3.1. For a
+  replacement menu this step requires the same correspondence.
 * At a single HT tip it identifies the nonce and the last
   three column endpoints. At a double tip this argument
   applies to the **second** request. Its header and body
@@ -508,19 +576,41 @@ zero row-two labels, fixed requested degrees and empty
 menus. At the offer boundary it supplies an immediate
 accepting return. In these seven first-pair walks the
 11,946 one-block occurrences before the offer or HT3
-return agree in order with direct recursion. No global
-claim about traversal order on other inputs is needed.
+return agree in order with direct recursion. They include
+exactly one final owner root request at each of the
+16+32+64 owner tips in the three walks, checked by tag
+and word 1. No global claim about traversal order on other
+inputs is needed.
 
 A second local test takes the HT3 join at heap index 256
 with two five-entry tips. For each of the 14 possible
 lengths from 0 to 13 of the parent's lazy prefix, it
 continues the two children in reverse order and then
 the parent. Compare with a separately built alternating
-list followed by lexicographic usable pairs. It finds 13
-first-list entries, six reuses and seven extra appends.
-Eight pointers survive out of 13 candidates. Cases include
-duplicates of a previously discarded value, a reused value
-and a later append. The test stops just after filtering
+list followed by lexicographic usable pairs. In each of two
+duplicate tests there are 13 first-list entries, six reuses
+and seven extra appends.
+At entry to `filter` (PC `5d84`) all 13 candidates are
+present in order, USED=STOP, with 10 tip and 20 parent
+requests. The check compares both child pointers, the full
+packet and the destination END at every parent request.
+The two remaining matching pairs would require new requests.
+Neither is issued. Eight pointers survive filtering.
+
+Number entries from zero. Entry 12 uses discarded left
+child 0 and is absent from the candidates. Its own flag
+is still zero just before the request for entry 14. In one
+run entry 14 repeats that singleton. Both flags are one
+before the request for entry 15.
+In the other run it repeats the value of entries 0 and 1,
+already twins. Both runs also check a duplicate of reused
+entry 11 and an equal pair among the later appends.
+
+A third test with distinct values takes the other route to
+STOP. Pointer 13 reuses entry 8. The next match would need
+a new request. For all 14 prefixes the check finds ten
+reuses, three appends, 16 parent requests in total and all
+13 pointers retained. Each test stops just after filtering
 this subtree. It need not predict which prefix length a
 whole invocation will reach.
 
