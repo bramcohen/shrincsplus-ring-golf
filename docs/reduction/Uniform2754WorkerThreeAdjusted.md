@@ -45,8 +45,12 @@ and [`row`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b1
     L = 1  iff  ∃ p, T ∈ bits c ss p
                         and 1 ≤ (row c ss T d p).guesses d T.
 
-Indeed after freezing the coordinate p its omitted panel is
-unchanged. This eliminates the blank parameter pointwise.
+Indeed put r₀ = `fun _ => T` in `Adaptive.Contains`. Its two tests
+use r₀(p) = T and `Adaptive.frozen (family c ss d) B p r₀`,
+where B is the blank. The update at p leaves every entry at q ≠ p
+unchanged and `omitRow` overwrites p. Thus `freeze` rewrites the
+configuration to `family c ss d p r₀`, which is `row c ss T d p`
+by definition.
 By [`premium`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754TransportBottomDriverOuterServiceSignal.lean#L38-L46),
 P = 1 iff the tag holds or `alive c ss T d n ≠ 1`.
 
@@ -186,8 +190,11 @@ and its own c, ss and tag on T. Formula (4) gives
 
     C_k = R_k − E 1_{L=P=1} ≤ R_k.                              (5)
 
-This is a statement about rational means. Keep their signs
-through subtraction. In particular `A_k.audit.fee μ_k` is the
+For the equality, add the overlap flag to (4) and apply
+`RootGame.add` successively under `fair n`, `counting Table` and
+`inputs`. Subtract the overlap mean in the rationals. For the
+inequality use [`mean_nn`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754TransportBottomDriverOuterMeterSwap.lean#L34-L37)
+at the same three levels. In particular `A_k.audit.fee μ_k` is the
 mean of **untrimmed** fees and (5) need not hold for it.
 
 Here are two sufficient inputs, for each usable k. Write [y]₊
@@ -270,7 +277,15 @@ of the public key in the selected network.
 On these rows a sufficient path argument is to cover any
 exceptional or retry event first. Else prove `OutsideOK`.
 Now `combined = L + (1−alive) = 0`, so `clean` gives the
-**positive** certificate. Its delivery and faithfulness can be
+**positive** certificate. On this kept win (3) gives
+`fee(T,d) = f(W) = 1`, so neither the `fee < 1` premise of
+[`Retained.compare`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754TransportBottomDriverOuterPhysicalRetained.lean#L40-L49)
+nor the `fee < f(W)` premise of
+[`SignalEvents.terminal`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754TransportBottomDriverOuterServiceSignal.lean#L40-L46)
+holds, and [`keptRecord`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754TransportBottomDriverOuterPhysicalRetained.lean#L50-L81)
+never requires `¬Certified` here.
+
+The delivery and faithfulness fields of the certificate can be
 used in a separate proof that the agreeing replay and final
 verifier cannot have a novel accepted packet unless another
 priced event occurs. Alternatively apply the finite
