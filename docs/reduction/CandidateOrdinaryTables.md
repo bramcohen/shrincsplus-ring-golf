@@ -203,3 +203,17 @@ Emit 84 ASCII rows `q u Q` (`13,132` bytes, SHA-256
 | Product ALL | 6857.954827195 |
 | Aligned | 133.733789496 |
 | Ordinary total | 6991.688616691 |
+
+## Pinned-bound totals at the candidate
+
+*Status: a math worker's computation, 26 December, reproduced once by the lead (the generator's output matches the manifest), not yet checked by a second reader.* [CandidatePinnedBounds](../../generators/CandidatePinnedBounds.py) evaluates the 84-cell grid on the fee (the quantity the regular bound prices; this is **not** the published excess column, which prices a different function) and on the mean, and checks the three scaled totals of [Uniform2752FinalPPinnedBounds.lean](../../src/Uniform2752FinalPPinnedBounds.lean) at the candidate's ratio 5713/4002, reading the 2,754 constants it reuses from the Lean sources. Totals (units of 10^−6): mean 38,317.67 against 40,000; regular 19,960.29 including the fixed forecast reserve; high 1,194.52. A closing choice is a = 19,961, d = 1,195.
+
+Conditions: (1) the repair and deep high terms use the carried **conditional** deep receipt bounds (ℓ = 4,725.315544 and D = 569.156, [CandidateObligations.md](CandidateObligations.md)); at the conservative D = 1,012.982 the high total needs d ≈ 1,829, which no instance proved so far allows. (2) No certified plan for the candidate exists on main; the inequalities are stated for a plan with a certificate, and the candidate's tables are not yet packaged as one. (3) The fee grid gives 9,578.74 for the ordinary part, where the published excess column gave 9,190.96, because the bound prices the fee, not the excess.
+
+```sh
+out=$(mktemp -d)
+python3 -B -m generators.CandidatePinnedBounds > "$out/CandidatePinnedBounds.txt"
+python3 -B -m generators.CandidatePinnedBounds --check "$out/CandidatePinnedBounds.txt"
+(cd "$out" && shasum -a 256 -c "$OLDPWD/data/CandidatePinnedBounds.sha256")
+```
+
