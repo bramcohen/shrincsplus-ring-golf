@@ -69,6 +69,8 @@ A second scan (main `482f8fc3`) covered the statements that take a `PackedPlan` 
 | Uniform2754LightSubmissionFive | security_of_five_submission (26) | 0 | no (imports LedgerFive) |
 | Uniform2754LightBankFinal | BankPlan.retained (41), bank_route_batchedFit (55) | 0 | no |
 
+A reader traced the use: `security_of_five` reaches `plan.now` through `packed_route_batchedFit_from_five`, `packed_route_batchedFit` and `PackedPlan.retained`, so it is vacuous on main. Its other inputs are all open hypotheses (three, later, incomplete, deep; late reduced but open; the plan's grid, cuts, flight and room fields; the program and reduction obligations). Its `candidate` is the 2,755 image candidate, so it is not a 2,752 statement even once closed; nothing in the checklist cites it for 2,752.
+
 Every constructor of a `PackedPlan` on main (`ofUpper`, `ofGrid`, `ofRows`, `ofBills`, `ofMirrors`, `ofSix`) takes `now : Current` explicitly. `Temperature.current`, which the macros in Uniform2754LightWarmPlan, Uniform2754LightWarmTerminal and Uniform2752LightWarmTerminal insert, has no declaration on main; the warm route's branch names its theorem `Temperature.selected`, so those macros need renaming when it lands.
 
 Not checked: statements that reach `Current` only through a section variable, an arrow type or a binder split across lines; transitive importers; whether each statement's proof uses `now`.
