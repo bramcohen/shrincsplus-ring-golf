@@ -60,6 +60,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Shared leaves](Uniform2754WorkerThreeRefresh.md) | Paper, unrefereed. | Keep an unread shared leaf fresh until the bottom-up scan reaches it. Count the addresses locked by earlier reads. |
 | [Mixed block](Uniform2754WorkerThreeMixed.md) | Paper, unrefereed. | Average a marker at the same target as the padded book. Keep the forbidden fee through overflow and add the single warm shifts. |
 | [Mixed rows](Uniform2754WorkerThreeMixedRows.md) | Paper, unrefereed. Reproduced 5,565,024 exact coefficients. | Check ordinary, send and entry terms before the signed sum, including the last degree of an entrant. |
+| [Pending sites](Uniform2754WorkerThreePending.md) | Paper, unrefereed. Checked 300,000 local comparisons and eight full-ring examples. | Project sides and joint pins onto actual histories. Carry every unfinished child through the next boundary and guard. |
 | [Pins](Uniform2754WorkerThreePins.md) | Paper, unrefereed. Reproduced 28,672 early positions, 20,500 endpoint pairs and 3,066 right-edge outcomes. | Project the pin law onto distinct owners and see when the right endpoint's turn is forced. Keep pending tests on their conditional slices. |
 | [First use at the cut at 12](Uniform2754WorkerThreeFirstUse.md) | Conditional paper proof. [Replay](scripts/Uniform2754WorkerThreeFirstUse.py) covers rows 0 through 10. | Price the first site of each cold label and average the three named roles on a common target. |
 | [First use at the early restarts](Uniform2754WorkerThreeRestarts.md) | Conditional paper calculation. [Replay](scripts/Uniform2754WorkerThreeRestarts.py) covers 88 cells. | Keep the carrier turn and the extra marker date. Sixty-one cells still exceed booking. |
@@ -258,6 +259,7 @@ python3 -IB scripts/Uniform2754WorkerThreeFourReceipt.py --rows
 python3 -IB scripts/Uniform2754WorkerThreePhysicalFour.py
 python3 -IB scripts/Uniform2754WorkerThreeLocalFour.py
 python3 -IB scripts/Uniform2754WorkerThreeMixed.py --sample
+python3 -IB scripts/Uniform2754WorkerThreePending.py
 python3 -IB scripts/Uniform2754WorkerThreeIncoming.py
 python3 -IB scripts/Uniform2754WorkerThreePending.py
 python3 -IB scripts/Uniform2754WorkerThreeWitness.py --weighted-onset
