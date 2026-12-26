@@ -3335,6 +3335,7 @@ globs = [
   "Uniform2752PriceTables",
   "Uniform2752PricedCount",
   "Uniform2752PricedShape",
+  "Uniform2752PricedShapeWide",
   "Uniform2752Profile",
   "Uniform2752Profiles",
   "Uniform2752Protected",
