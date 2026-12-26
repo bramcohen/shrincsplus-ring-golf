@@ -68,7 +68,7 @@ python3 -B tools/check_images2752.py build/rv-run build/images2752 --keep build/
 python3 -B tools/check_images2752.py build/rv-run build/images2752 --count 128 --jobs 4 --jsonl build/runs.jsonl
 ```
 
-The runner uses SHA-256 of the exact query bytes as a deterministic
+By default the runner uses SHA-256 of the exact query bytes as a deterministic
 answer function. It reports guest exits in the JSON `reason` field.
 The process exit status indicates host-side errors. For the default
 fixture the secret bytes are 00 through 1f and message bytes 20
@@ -86,6 +86,26 @@ cd build/images2752
 The public key is `cc4f46ba350f577fb184f3de2dafcc42`. The 2,752 signature
 bytes have SHA-256
 `b9042044ad1f66e60feddacbcdc9faa0042650ac28e2ac49bf417116970fbb85`.
+
+### Choosing a test oracle
+
+Pass `--oracle-seed HEX` to use `SHA256(seed || query)` for each HASH.
+Supply exactly 64 hexadecimal digits in byte order, without a prefix,
+spaces or a file name. An all-zero seed still adds 32 bytes. Use the
+same seed for keygen, signing and verification so that repeated queries
+get identical answers across processes. Varying the seed selects another
+deterministic test function. These samples do not establish a bound over
+a random oracle.
+
+The seed stays outside guest memory. The hash log records the original
+query and the resulting answer. Only guest query bytes count toward
+compression blocks and cycles. `output_sha256` always hashes just the
+output bytes. Run `python3 -B tools/test_rv_run.py` from the repository
+root to check these conventions with a small RV64 test program.
+
+For the [per-key diagnostic and exact Lean reduction](SigningMoments2752.md),
+keep a public test key fixed and vary both the message and the test
+function across trials.
 
 ## Measurements on the exported images
 
