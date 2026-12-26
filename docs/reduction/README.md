@@ -48,6 +48,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Partial](Uniform2754WorkerThreePartial.md) | Paper, unrefereed. Both menus reproduced. | Check the first appearances, longest gap and two-side calculation for all 622 incomplete events. |
 | [Guard](Uniform2754WorkerThreeGuard.md) | Paper, unrefereed. Joint rows and prices reproduced. | Check the center count in the prefix proof and the inventory bound for H. The resulting condition on B is 861,162,770 ticks under the Deep hypotheses. |
 | [Early](Uniform2754WorkerThreeEarly.md) | Paper, unrefereed. All 129 rows reproduced. | Check the original weights and the bound of 395,776,955 ticks on the full early sum B. |
+| [Large](Uniform2754WorkerThreeLarge.md) | Paper, unrefereed. Direct bound for D at the original loads. | Check the terminal cap, guard contacts for j=34,35 and the 408 joint rows for the final eight dates. |
 | [Sites](Uniform2754WorkerThreeEarlySites.md) | Paper, unrefereed. Wave and geometry checks reproduced. | Check simultaneous contacts, reuse of a label and the guard columns. |
 | [Sweep](Uniform2754WorkerThreeEarlySweep.md) | Paper, unrefereed. All 78 high-load rows reproduced. | Check the selection factors and elimination in order of increasing date. |
 | [First](Uniform2754WorkerThreeEarlyFirst.md) | Paper, unrefereed. All 51 low-load rows and alternate finite checks reproduced. | Check the images of live gaps, the maximum over deleted sites and the exit limits. |
@@ -56,7 +57,13 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Paid](Uniform2754WorkerThreePaid.md) | Paper, unrefereed. Finite examples reproduced. | Check the exchange on each fibre and the credit for overlapping charges. The installed comparison still needs proof. |
 | [Rejections](scripts/Uniform2754WorkerThreeRejections.py) | Reproduced. | Check source and output hashes and all 34 single edits to the Projection, Salt and Paid examples only. |
 
-**Deep bound.** In ticks of 2⁻²⁰ µG the paper prices are
+**High loads.** [Large](Uniform2754WorkerThreeLarge.md) gives
+10⁶ · `largeBill (during deepRate)` ≤ 520,025,277 / 2²⁰ < 495.934751 µG
+on paper. It prices the actual loads and does not use a selector.
+The [full replay](Uniform2754WorkerThreeLarge.md#5-replay-and-scope)
+includes the early calculation.
+
+**Earlier grouped bound.** In ticks of 2⁻²⁰ µG the paper prices are
 P ≤ 17,294,963 for projected cells, 42,265,859 for 608 other
 complete cells, 16,701,147 for partials and H ≤ 117,446,618
 for the remaining 2,176 complete cells. These give J ≤ 193,708,587.
@@ -154,6 +161,7 @@ and Boost.Multiprecision headers.
 python3 -IB scripts/Uniform2754WorkerThreePrefixFold.py
 python3 -IB scripts/Uniform2754WorkerThreePrefixFold.py --sample
 python3 -IB scripts/Uniform2754WorkerThreePrefixFold.py --row 16 29 26 110
+python3 -IB scripts/Uniform2754WorkerThreeLarge.py --part check
 python3 -IB scripts/Uniform2754WorkerThreeDeep.py --audit-only
 python3 -IB scripts/Uniform2754WorkerThreePartial.py --audit-only
 ```
