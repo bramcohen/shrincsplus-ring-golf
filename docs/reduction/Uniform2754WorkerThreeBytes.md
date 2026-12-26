@@ -17,11 +17,19 @@ Divisions of nonnegative integers below round down.
 **Read.** A successful exit forces `Digest.good A`. With the resulting
 packet and token and the profile `k` of its place, there is a unique
 `s : Sig2752 k` with `Wire.unpack k b = some s` and `Wire.pack s = b`.
-On entry to `ring` the salt is field 0 of `s`, the fixed and path tables
-hold fields 1 through 179 of `s` with their moduli, and the saved token,
-profile, coordinates, owner, route and 47 digits are those of this
-digest. Sections 2–3 prove this up to that program counter, starting
-from success, with no validity premise on the input bytes.
+On entry to `ring` at PC 6496 the salt is field 0 of `s`.
+The fixed and path tables hold fields 1 through 179 of `s`
+with their moduli. With the four indices of §2.1, the words
+starting at 4320 in increasing address order are
+
+    p, lf0, lf1, lf2, lf3, route, o, d, token, k
+    p = lf0 + 2^9 lf1 + 2^19 lf2 + 2^28 lf3,
+    d = 4 + [lf1 ≥ 960] + [lf3 ≥ 312].
+
+The route, owner o and 47 bytes at `[5120,5167)` are the
+route, physical owner and ring digits of this same digest.
+Sections 2–3 prove this from success without a validity
+premise on the input bytes.
 
 **Bind.** Suppose a continuation uses those records and the checks
 in §4, in the indicated order, without changing their meaning.
@@ -128,7 +136,7 @@ the profile stored at 4392 is `k = a + 2b'`. This is the place of
 Each indicator is at most one. The
 [`packet` map](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Uniform2752DigestLayout.lean#L104-L121)
 puts the two rectangle coordinates in precisely these two slots,
-so `profile p.1 = k` for the packet p of this answer. This
+so `profile π.1 = k` for the packet π of this answer. This
 definition and identification are on paper.
 The remainder within the multiplicity, `q/29` and `W/P` are still
 in the packet even though the path lengths do not use them.
@@ -139,20 +147,25 @@ Use the half-open old PC intervals of
 [ringDigits](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageCode.lean#L95-L102).
 The arithmetic check below reassembles every inherited word of these
 six slices from the operations in `check_digits`. The other seven
-words are the four relocated LUI instructions and the two-instruction
-address and load for `P`. The [data prefix](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageData.lean#L81-L101)
+words are the four relocated LUIs for the alphabets, two
+instructions to form the address of `P` and one LD. The [data prefix](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageData.lean#L81-L101)
 starts with the five [alphabet arrays](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Alias29Images.lean#L18),
 at byte offsets 0, 510, 1020, 3910, 7960. The product constant is at
 `8470 + 46 + 188 = 0x2200` relative to `base`.
 
-1. In `[0x1538,0x15ec)` the stores via `x31 = 4320` put the position
-   `lf0 + 2^9 lf1 + 2^19 lf2 + 2^28 lf3` at offset 0, then the
-   four leaves at offsets 8 through 32. The two comparisons give
+1. In `[0x1538,0x15ec)` set x31 to 4320. The first four
+   SDs at actual decimal PCs 4748 through 4760 store
+   x7,x16,x13,x12, respectively lf0, lf1, lf2, lf3 at
+   `4328+8l` for l=0 through 3. Here x7 is u masked by
+   511, x13 is `u / 512 mod 512` from `position` and
+   x16,x12 are the column and row from the chosen box.
+   The shifted ORs leave p in x7 and SD at 4788 writes it
+   to 4320. The two comparisons give
    `d = 6 − [lf1 < 960] − [lf3 < 312] = 4 + a + b'`.
    Offsets 40, 48, 56 hold `raw / 2^35`, `raw / 2^29 mod 2^d`
    and `d` respectively. The route concatenates 29, 14, 2 and 1
    bits, so that no bits of the two quotients above the raw strip
-   enter the route. The last of these stores ends at 4384 exclusive.
+   enter the route. The highest of these stores ends at 4384 exclusive.
 2. Start at `V / 5265` where `5265 = 39 · 135`. Two divmods by
    255 and a final remainder by 255 read the top, second and guard
    indices, exactly the three base-255 digits of `(V mod D)/5265`.
@@ -172,21 +185,80 @@ at byte offsets 0, 510, 1020, 3910, 7960. The product constant is at
    the final three, with base 2025, need only this one limb.
    The initial bound is exactly `1445^6 · 2025^3`. The addresses
    start at 1020 and `4096 − 186` respectively.
-5. The byte stores via `x5 = 4096` fill offsets 1024 through 1070
-   in logical order top, second, six middle, three last, guard.
-   Each halfword yields four nibbles except the guard, which yields
-   two and the remaining high byte masked to five bits. The mask
-   preserves that byte since it is at most 22.
-   [The alphabet bounds](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Alias29Alphabet.lean#L6-L36)
-   also give total 147. Together with
-   [the low and rank equivalences](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Uniform2754DrawLayout.lean#L19-L32)
-   this identifies the fields with the rank and route components of
-   the same packet. This argument never inverts an alphabet
-   entry, so repeated symbols cause no ambiguity.
+5. The byte stores via x5=4096 fill offsets 1024 through
+   1070. For a halfword h each ordinary group takes
+   `h / 16^j mod 16` at increasing j=0,1,2,3. LHU loads
+   the whole word, ANDI by 15 takes the low nibble, and
+   each subsequent extraction first shifts right by four.
+   This gives D₀–D₃ from top, D₄–D₇ from second, D₈–D₃₁
+   from the six middle groups and D₃₂–D₄₃ from the three
+   last groups. Guard is read **before** middle and last,
+   but goes to D₄₄, D₄₅, D₄₆ at 5164, 5165, 5166.
+   The values are `h mod 16, h / 16 mod 16, (h / 256) mod 32`.
+   By [`validGuard`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Alias29Alphabet.lean#L6-L13) and
+   [`guardOK`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Alias29Alphabet.lean#L31-L36) the bounds
+   are 11, **13**, 22, so the final mask preserves the high
+   byte. The other [alphabet bounds](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Alias29Alphabet.lean#L15-L30)
+   give per-digit maxima 7, 6, 8, 7 and group sums 8, 9,
+   12, 12 respectively. Including the guard gives
+   `8+9+6·12+3·12+22=147`.
 
-The stores just listed do not touch the signature, token, profile
-or data tables. Execution therefore reaches the unpacker at 5856
-with all four intact on every successful run.
+Execution thus reaches the unpacker at 5856 with the input
+signature, data tables, all ten words at `[4320,4400)` and
+the 47 bytes at `[5120,5167)` intact. Section 3.3 accounts
+for every store site.
+
+### 2.3 Reading the same packet as the layout
+
+Here is the arithmetic connecting the bytes to the equivalences.
+For [`takeLow r n`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Alias29Decode.lean#L6-L7) use
+`z ↦ (z mod r, z / r)`. Indeed `finProdFinEquiv.symm` first
+gives the quotient and the remainder and `prodComm` swaps them.
+Conversely `(a,b) ↦ a+r·b`. All applications below are inside
+the indicated finite products.
+
+The [parser](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Uniform2752DigestLayout.lean#L35-L51)
+restricts the old
+[`forward`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Uniform2754DrawDigest.lean#L33-L40) to the
+smaller cutoff. Its trimming changes only the bound on c.
+Thus the payload, in order, is
+
+    raw, V mod D, c, W / P, W mod P, Z mod P.
+
+Use only [`lo`, `topPart` and `ranks`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Uniform2754DrawLayout.lean#L20-L32)
+from the old layout. The subsequent combination and token
+split are those of
+[the current `layout`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Uniform2752DigestLayout.lean#L91-L121).
+
+* Splitting raw at 512, 512, 128, 16, 64 gives lf0, lf2,
+  the two low parts of X and Y in §2.1, the **six-bit** head
+  `raw / 2^29 mod 64` and the route `raw / 2^35`. The
+  physical o uses just the low d bits of that head.
+* Split `V mod D` at 39 and 135. The low parts complete X
+  and Y. The remaining quotient splits at 255 twice, giving
+  α, β, γ in low-to-high order. They are the top, second
+  and guard indices of §2.2. Splitting c at 75723 gives the
+  token and q. The [position map](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Uniform2752DigestLayout.lean#L76-L89)
+  uses `q mod 29` in I and retains `q / 29`. Indeed its two
+  inverse low splits combine X and Y with factors 128 and
+  16, and the final inverse combines X, Y and `q mod 29`
+  with factors 4992 and 2160. The rectangle computation
+  then agrees with §2.1.
+* The permutation `arrange` puts
+  `(α,β,W mod P,Z mod P,γ)` into `RankParts`. Applying
+  `ranks.symm` yields the rank
+  `α + 255·(β + 255·(S + P²·γ))`, where S is the
+  integer of §2.2. It lies below `255^15`. After removing
+  α and β, the next nine radices have product
+  `1445^6 · 2025^3 = P²`. Thus they yield precisely the
+  symbols from S and leave γ. This is the order in
+  [`Alphabet.positions`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Alias29Decode.lean#L20-L35).
+  Each digit in §2.2 is read from the indicated halfword,
+  regardless of whether two halfwords coincide.
+
+Finally `packet` uses the column and row from this cell
+between and after the two 512-way components. This puts
+the four indices in the order stored at 4328 through 4352.
 
 ## 3. The unpacker on arbitrary bytes
 
@@ -299,6 +371,61 @@ and their high products are identical. In this case `hi / highProduct k`
 is always 0 or 1. The check of (2) needs only its being zero.
 The path **order** can change. Equality of the product is insufficient
 to identify the path records.
+
+### 3.3 Complete write ranges through PC 6496
+
+Here PCs are decimal and intervals are half open. The
+first four rows precede the 282-word block of §2.2. The
+table partitions all **80 ordinary store sites**, including
+alternative branches, in the first 600 words. HASH writes
+are shown separately.
+
+| Store PCs or operation | Base and destination bytes | Sites |
+|---|---|---:|
+| 4168, 4172, 4176, 4184, 4192, 4200, 4208, 4212 | x10=4096, `[4096,4160)` | 8 |
+| 4220, HASH | x12=4160, `[4160,4192)` | 1 HASH |
+| 4388 | x5+288, `[4384,4392)` | 1 |
+| 4572, 4624, 4676, 4724 | x5+296, `[4392,4400)` | 4 |
+| 4748, 4752, 4756, 4760, 4788, 4812, 4836, 4888 | x31=4320, `[4320,4384)` | 8 |
+| Digit SBs, 4940 to 5852 | x5=4096, `[5120,5167)` | 47 |
+| 5892, 5908 | x6, `[0x6000,0x60cc)` | 2 |
+| 5972, 6260 | x16, `[0x6000,0x60cc)` | 2 |
+| 6164, 6168, 6172, 6176 | x13, `[0x2000,0x31e0)` | 4 |
+| 6452, 6456, 6460, 6464 | x13, `[0x5000,0x5480)` | 4 |
+
+For the first two rows use §2. The other ECALLs at 4380
+and 6492 are in `reject` with x5=1. The token store follows
+LUI setting x5=4096, and only the taken box executes its
+profile store, with the same base. In §2.2 x31 is constant
+through the eight SDs. The digit stores use displacements
+`1024+j`, once each, in order j=0–7, 44–46, 8–43. Their
+arithmetic and loads never change x5. No other instruction
+in `[4728,5856)` writes memory.
+
+At 5892 the destination increases by one after each of
+203 iterations. At 5908 it points to the one extra byte.
+At each SW in the divisions, the destination decreases
+from x11 through x31 **inclusive** by four. The lowest
+store is at x31, before the final decrement. At each
+group of four SDs the field pointer is the start of the
+current record, with offsets 0, 8, 16, 24. Sections 3.1–3.2
+give exactly 143 and 36 advances of this pointer. Hence
+through PC 6496 the unpacker preserves the entire metadata
+region `[4320,4400)`, the 47 digits, the input bytes and
+the data tables.
+
+**Which slots come first.** For `k=a+2b'` the first section
+of [`moduli`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageData.lean#L58-L79) starts at
+256 and appends the reversal of the first `3+a+b'` members
+of `[128,512,512,16,16]`. Thus its first d entries are
+256, then `a+b'` copies of 16, then 512, 512, 128.
+The zipped indices of `pathRow` and the second expansion
+put these at F144 through F_(143+d) in increasing order.
+Their use **as owner slots** follows from the cursor starting
+at `0x5000` and consuming d records before the first draw,
+as proved in [Ring and owner trace §3.2](Uniform2754WorkerThreeRingTrace.md#32-owner-cursor).
+It agrees with the signer's reverse write in
+[Signer slots §4.3](Uniform2754WorkerThreeSignerSlots.md#43-which-moduli-and-which-slots).
 
 ## 4. Inverting the records used by the continuation
 
@@ -548,10 +675,10 @@ This implements the order of information in the interface.
 It leaves the signed output and path obligations in
 [Issue](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/IssuedSignatures.lean#L26-L33) intact.
 
-**What remains.** For the full verifier, follow the query occurrences
-past 6496 through the ring, ordered owner root and paths, draw,
-coverage, chain and leaf blocks and the final public-key calls. Keep
-the records live as stipulated in §4. Descent must identify the
+**What remains.** For occurrences after PC 6496 and the use
+of live records see [Ring and owner trace](Uniform2754WorkerThreeRingTrace.md)
+and [Upper trace](Uniform2754WorkerThreeUpperTrace.md).
+Descent must identify the
 required operands, including zero-length cuts, for a ticket covered
 by the actual releases. The signing side must connect that ticket
 to a successful, correctly encoded reply in the same log. No cost,
@@ -579,3 +706,60 @@ comparison matches 275 inherited ring digit words and 15 residue
 words with the encodings of the operations above. These checks are
 on constants, loop dimensions and selected code words. They do
 not run the assembled verifier or count accepting inputs.
+
+### 6.1 Assembled prefix and pin comparison
+
+For the additional [read check](scripts/Uniform2754WorkerThreeReadFrames.py)
+use the [exported verifier](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/docs/VerifierImage2752.md#L68-L82).
+Set `out` to the directory containing `code.bin` and `data.bin`.
+From the repository root with both commits available, run
+
+```sh
+python3 -IB docs/reduction/scripts/Uniform2754WorkerThreeReadFrames.py "$out" --pins .
+```
+
+The check compares mode, type, object ID and path under
+`src/` for the revision of §1 and
+`a37ff80d8f24f108da3adcf070232593c1848c4c` used in Ring
+and owner trace. All 17,520 earlier entries agree. There
+are seven additional entries. In particular these Git
+objects agree.
+
+| Source in src | Blob in both |
+|---|---|
+| VerifierImage2752.lean | `0a985c12abeaf40a9a5dc7c49b347c1fa3075ba8` |
+| VerifierImageCode.lean | `0d18360d103e73f132c9f8ec3d597a6ba7bfd48f` |
+| VerifierImageData.lean | `75080855a632f4a2d0d38e442fb23a817512f8eb` |
+| Alias29Images.lean | `57506ad7d5f6966144e52a3f4dfe05d9bb8ac3dd` |
+
+With `--pins` the check also compares the five packed
+integers in Alias29Alphabet.lean to all 4,235 halfwords
+of the export. Dropping this option skips the Git and
+source comparison. Either way it requires the published
+digests, checks every symbol's bounds and sum, reconstructs
+all 282 digit instructions and matches each store in §3.3.
+
+Starting at 4096 on synthetic inputs, 2,025 paths to
+5856 exercise all 15,510 pairs of symbol position and
+index. Each compares the twelve actual lookup addresses
+as well as the decoded bytes. Four additional replies
+meet a cutoff at equality and take the digest rejection.
+For each rectangle take the first and last index at its
+first and last cell. With `B = L · highProduct k` run each
+of these 16 cases on
+`0, L−1, L, B−1, B, B+1, 2^22016−1`.
+These 112 runs compare every field, the residual and the
+preserved coordinates and digits. They reach PC 6496
+64 times and the rejection ECALL 48 times. The interpreter
+checks 663,942 writes up to this cut, counting each
+32-byte HASH reply once. All 80 ordinary store sites
+and the reply site occur.
+
+Continue the 64 runs from that very state without replacing
+registers or memory. Compare the next 35,200 requests in
+total through the first HT0 draw to the independent
+[ring recurrence](scripts/Uniform2754WorkerThreeRingImage.py)
+applied to the predicted fields, cuts, position and route.
+The saved cursor is `0x5000+32d` and the ten metadata words
+and 47 digit bytes still agree. These tests establish no
+success condition for the remaining verifier.

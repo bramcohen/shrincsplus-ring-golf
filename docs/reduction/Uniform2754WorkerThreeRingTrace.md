@@ -18,27 +18,36 @@ Write `p = lf0 + 2^9 lf1 + 2^19 lf2 + 2^28 lf3`.
 Each query below is one little-endian 64-byte block.
 
 The memory facts used at PC 6496 follow from the stores in
-[Accepted bytes §§2.2–3.2](Uniform2754WorkerThreeBytes.md#22-the-inherited-instructions)
+[Accepted bytes §§2.2–3.3](Uniform2754WorkerThreeBytes.md#33-complete-write-ranges-through-pc-6496)
 and its [field bounds](Uniform2754WorkerThreeBytes.md#4-inverting-the-records-used-by-the-continuation).
 The corresponding verifier image sources are unchanged between
-that note's `99cd7236` and the revision here.
+that note's `99cd7236` and the revision here. See
+[the Git object comparison](Uniform2754WorkerThreeBytes.md#61-assembled-prefix-and-pin-comparison).
 
 | Address | Contents on entry | Later use |
 |---|---|---|
 | 4320 | p | packet headers and tree quotient |
-| 4328 | lf0 | leaf index in the first draw |
+| `4328+8l`, 0≤l<4 | lf_l | lf0 for the first draw, all four in the continuation |
 | 4360, 4368, 4376 | r, o, d | forward walk and owner initialization |
+| 4384 | token t′ | opposite top operand |
+| 4392 | profile k | used to expand the path row, still intact |
 | `5120+j`, 0≤j≤46 | one byte Dⱼ | mates and guard extension |
 | `8192+32(i−1)`, 1≤i≤143 | three low-to-high limbs of Fᵢ, then modulus | guard, marks and nonce |
 | `0x5000+32j`, 0≤j<36 | three limbs of F_(144+j), then modulus | owner slots first |
 
-Indeed the first three rows use offsets 0, 8, 40, 48, 56
-from 4320. The digit bytes are offsets 1024 through 1070
-from 4096. The unpacker starts the two output arrays at
+The first five rows occupy ten consecutive words from
+4320, ending just before 4400. The digit bytes are offsets
+1024 through 1070 from 4096. The unpacker starts the two
+output arrays at
 `0x2000` and `0x5000`, using 32 bytes per record. These
 arrays are disjoint from the call ports, the forward table
 and the later cursor save at 4400. In particular field 138
 is at `8192+32·137 = 0x3120` and is below five.
+For owner slots the expansion here gives the first d
+moduli. Their consumption is proved in §3.2 below starting
+from the cursor, independently of any signer execution.
+For D₄₅≤13 and the low-to-high nibble order use
+[Accepted bytes §§2.2–2.3](Uniform2754WorkerThreeBytes.md#22-the-inherited-instructions).
 
 The prefix of [Asked.calls](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752AskedReads.lean#L10-L26)
 through the first HT0 draw, inclusive, is
@@ -824,6 +833,9 @@ the 255 first draws, agree with a separate evaluation of
 (1)–(4) under Python 3.11 and 3.14. The check constructs
 states at the cut directly. It does not assert that each
 is reached from a valid signature or that any suffix accepts.
+A separate [check from verifier entry](Uniform2754WorkerThreeBytes.md#61-assembled-prefix-and-pin-comparison)
+continues 64 unpacked states through the first draw. It
+also stops short of requiring acceptance of the suffix.
 
 This supplies the occurrence and record facts for the ring and
 owner prefix and equation (4). The later verifier occurrences
