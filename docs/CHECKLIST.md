@@ -12,7 +12,7 @@ checking time and memory. `docs/SKELETON.md` derives that certificate from the i
 proved, through the theorem `certificate_of_leaves` in `src/Uniform2754Skeleton.lean` (on branch bramcohen/skeleton, not on main; not yet publicly readable). Most of
 the proof work stated so far is in the `security` field: six price inequalities for the few-time signature,
 booked in μG on the price sheet, and one reduction, stated as a single theorem in
-`docs/SECURITY_LEAF.md`. The [three executable images](Images2752.md) form a single 2,752-byte submission with a Lean admission proof. Full verification bounds and the remaining certificate obligations are open (section 3).
+`docs/SECURITY_LEAF.md`. The [three executable images](Images2752.md) form a single 2,752-byte submission with a Lean admission proof (the size and layout checks of 3.0.5; the lead rebuilt its modules in isolation with only standard axioms). Full verification bounds and the remaining certificate obligations are open (section 3).
 
 **Current focus (25 December): the 2,752-byte candidate only.** Its parameters are K = 5713,
 T = 75723, hypertree digit sums 435, 396, 434, 397, and a modelled 2,257 verify hash calls. The
@@ -167,7 +167,7 @@ Stages, in order, per part: **approach** (a route is chosen), **estimate** (a fi
 | T7 | Hypertree failure laws at 2,752 (2.3) | math at 2,753, unread | the seven subset laws restated for sums 435, 396, 434, 397 with the cut in the top tree; one Lean model treats the top tree as uniform width 43 | unassigned |
 | T8 | Give-up leaf, 2⁻³⁹⁵ (3.2) | Lean down to one condition | `gives_up_joint_of_image_off` is proved from an image instance, four layout facts and three footprint conditions. The row cover (`RowsCoverOff`) has no argument on paper yet: rows from a footprint, ready table to shortage bounds, rows read from the base. An audit found it false as stated wherever fixed base rows decide a visit's failure at a good table, so the statement itself may have to change. On 26 Dec the footprint condition itself was found false for the natural footprint (the carry leaf read before a failing stage is in the tree the next stage searches, confirmed from the image); a weaker scan form that adds no probability term is proposed on the honest-side page | math worker; second reader; auditor |
 | T9 | Join collisions, 2⁻⁸⁶ and 2⁻⁸⁰ (3.2) | Lean, conditional | a real tree construction: level plans for the lower trees are on main; the address map, the selection as a function of the view and the per-join facts are not written, on paper or in Lean | writer |
-| T10 | Program images (section 3) | [RV64 images and Lean admission](Images2752.md) | Accepted runs used 2,257 blocks in the 128-case test. Whole-run bounds and compression moments are open. The sample signing exponential equivalent exceeds its budget parameter. | lead |
+| T10 | Program images (section 3) | [RV64 images and Lean admission](Images2752.md) | Accepted runs used 2,257 blocks in the 128-case test. Whole-run bounds and compression moments are open. The sample signing exponential equivalent exceeds its budget parameter, and the keygen fixture exceeds its 395,263-block budget by 260 blocks ([keygen image](KeygenImage2752.md)). | lead |
 | T11 | Estimate of true security at 2,752 (1.6) | estimate at 2,753 only | the few-time study parameters and a rerun at K = 5713 | unassigned |
 | T12 | Submission gates (section 4) | held behind the proof | size, time and memory; no route to fit is demonstrated | held |
 

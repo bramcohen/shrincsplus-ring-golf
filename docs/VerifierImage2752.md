@@ -59,7 +59,7 @@ of two the field is `x / m`. Otherwise it is
 Using 65,536 loses part of the final group. The other high radices agree
 with the reconstruction. [VerifierPathDigits](../src/VerifierPathDigits.lean)
 proves the counterexample, recovery of every matched node, bounds on
-the encoded digits, and fit in 2,752 bytes for all four path profiles.
+the encoded digits, and fit in 2,752 bytes for all four path profiles. These are statements about the Lean functions for the path quotient, recovery and radix, not about the machine code that splits paths in the image or about the Python packer; the top join of the third hypertree layer and the leaf carries are outside that module.
 
 ## Reproduce
 
