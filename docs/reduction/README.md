@@ -19,6 +19,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Last walk](Uniform2754WorkerThreeLastWalk.md) | Paper, unrefereed. Reproduced 216 more stage prices and 4,050 carry checks. Measured Check rows and estimated Stream source size at loads 19–28. | Check loads 20–28 and add all 624 prices. Natural terminal ≤103.713903664 µG. Warm conditions still apply to the posted price. |
 | [Trace](Uniform2754WorkerThreeTrace.md) | Paper, unrefereed. Arithmetic and finite examples reproduced. | Check the law within each class, the order of the averages, the timing of the charges and the uncovered events. |
 | [History](Uniform2754WorkerThreeHistory.md) | Paper, unrefereed. Reproduced 2,848 rate bounds and 11,260 pin configurations. | Check the conditioning at the last observation, the distinct owners of exceptional days and the adjacent-day dependence. The combined block price remains open. |
+| [Earlier answers](Uniform2754WorkerThreeAnswers.md) | Paper, unrefereed. Reproduced 3,560 rate rows and three sharp examples. | Check which rates survive a previous Immediate query and when to charge the pair and later event together. |
 | [Same cell](Uniform2754WorkerThreeSameCell.md) | Paper, unrefereed. Both inequalities reproduced. | See why using the original history can underpay a four-day block and how another admissible history covers this instance. |
 | [Two days](Uniform2754WorkerThreeTwoDays.md) | Paper, unrefereed. Reproduced 791,120 integer comparisons through load 28 and 111,600 more at 29. | Compare two adjacent free days directly with the abstract transition for every increasing exit value. Check the shared rank outcomes and the continuation restriction. |
 | [Free block](Uniform2754WorkerThreeFreeBlock.md) | Paper, unrefereed. Reproduced 1,974,635,520 integer comparisons through load 28 and 393,903,360 more at 29. | Check three fully active days with fixed ranks and four with fresh middle words. The exit value may depend on the center count. |
@@ -140,6 +141,7 @@ python3 -IB scripts/Uniform2754WorkerThreeHistory.py
 python3 -IB scripts/Uniform2754WorkerThreeLeft.py
 python3 -IB scripts/Uniform2754WorkerThreeSameCell.py
 python3 -IB scripts/Uniform2754WorkerThreeTwoDays.py
+python3 -IB scripts/Uniform2754WorkerThreeAnswers.py
 python3 -IB scripts/Uniform2754WorkerThreeSampling.py
 python3 -IB scripts/Uniform2754WorkerThreeThreshold.py
 python3 -IB scripts/Uniform2754WorkerThreeProjection.py
