@@ -195,28 +195,34 @@ def product_cell_fee_and_mean(q, u, survivors, packed_edges):
 
 
 def read_lean_constants():
-    """Verify the proved 2,754 / 5,713 constants in src/ match the ledger equations."""
-    paired_low_src = (ROOT / "src/Uniform2754PairedLowComplete.lean").read_text(encoding="utf-8")
-    m_low = re.search(r"primaryLowClosed\s*:.*?≤\s*([0-9]+)/10\^6", paired_low_src)
-    if not m_low:
-        raise ValueError("could not locate primaryLowClosed bound in Uniform2754PairedLowComplete.lean")
-    paired_low_2754_ug = Fraction(int(m_low.group(1)), 10**6)
+    """Read only the four expected statement forms, not proofs or later declarations."""
+    def source(name):
+        text = (ROOT / "src" / name).read_text(encoding="utf-8")
+        # These sources use plain declarations. Skip ordinary comments; fail
+        # closed on nested comments or strings rather than parsing Lean here.
+        text = re.sub(r"--[^\n]*|/-(?:(?!/-).)*?-/", " ", text, flags=re.S)
+        if "/-" in text or "-/" in text or '"' in text:
+            raise ValueError(f"unsupported comment or string in {name}")
+        return text
 
-    high_src = (ROOT / "src/Uniform2754PairedHighIntegrated.lean").read_text(encoding="utf-8")
-    m_b3 = re.search(r"budgetThree.*?≤\s*([0-9]+)/10\^6", high_src, re.S)
-    m_109 = re.search(r"within109.*?≤\s*([0-9]+)", high_src, re.S)
-    if not m_b3 or not m_109:
-        raise ValueError("could not locate budgetThree / within109 in Uniform2754PairedHighIntegrated.lean")
-    both_tight_2754_ug = Fraction(int(m_b3.group(1)), 10**6)
-    both_109_2754_ug = Fraction(int(m_109.group(1)))
+    def numerator(text, name, statement, unit=r"/10\^6"):
+        # Match through := so e.g. '109 + 1' cannot be read as '109'.
+        prefix = r"\s+".join(map(re.escape, f"theorem {name} {statement}".split()))
+        matches = re.findall(rf"^[ \t]*{prefix}\s+([0-9]+){unit}\s*:=", text, re.M)
+        if len(matches) != 1:
+            raise ValueError(f"expected one matching theorem statement for {name}")
+        return int(matches[0])
 
-    tail_src = (ROOT / "src/Uniform2754Tail.lean").read_text(encoding="utf-8")
-    m_tail = re.search(r"reducedHeavy\s*:.*?largeBill coreHeavy \+ ([0-9]+)/10\^6", tail_src)
-    if not m_tail:
-        raise ValueError("could not locate Tail2754.reducedHeavy in Uniform2754Tail.lean")
-    tail_unscaled_ug = Fraction(int(m_tail.group(1)))
-
-    return paired_low_2754_ug, both_tight_2754_ug, both_109_2754_ug, tail_unscaled_ug
+    low = source("Uniform2754PairedLowComplete.lean")
+    high = source("Uniform2754PairedHighIntegrated.lean")
+    tail = source("Uniform2754Tail.lean")
+    paired_high = "(h : Budget.SliceChecks false) : largeBill (during (scaled bothRate)) * 10^6 ≤"
+    low_bound = numerator(low, "primaryLowClosed", ": Ledger2754.charge (smallBill pairedRate) ≤")
+    tight = numerator(high, "budgetThree", paired_high)
+    coarse = numerator(high, "within109", paired_high, unit="")
+    # Unlike the already scaled paired bills, reducedHeavy adds micro-units directly.
+    heavy = numerator(tail, "reducedHeavy", ": actualHeavy.pooledCost ≤ largeBill coreHeavy +")
+    return Fraction(low_bound, 10**6), Fraction(tight, 10**6), Fraction(coarse), Fraction(heavy)
 
 
 def pinned_totals(ordinary_fee_ug, ordinary_mean_ug,
