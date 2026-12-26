@@ -103,12 +103,27 @@ physical path. Use the same hash H, programs, sk, public key,
 player and fixed coins throughout. Suppose keygen returns
 that key, costs at least three, and every signing program
 on this H and sk costs at least one, in the call meter.
+For sufficient physical inputs see [Machine](Uniform2754WorkerThreeMachine.md)
+§3 on this same H. There `KeyEvidence` supplies the floor.
+On the rows under consideration the head, body and strict
+room premises for the signer give a first message read
+for every m, even on failure. That argument uses the
+candidate's positive signer fuel `2^25`, distinct from the
+public tape length N here. Neither lower bound is inferred
+from the event list.
 Suppose the counted result is true with charge at most Q.
 Then `Q≥3`. Take `N=Q−2` and
 [`Common.tree`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceSpec.lean#L33-L40)
 to be the corresponding compilation. By
 [`compile_eq`, `count_steps` and `paid`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverExact.lean#L35-L74)
-the length of its `Raw.eval` event list satisfies
+the count in the win is the sum of the keygen charge
+and the nonnegative `Raw.eval` charge. In particular
+
+    3 ≤ keygen charge ≤ keygen charge + Raw.eval charge ≤ Q.
+
+The last inequality is the budget component of the win.
+This derives the Q premise directly. The length of the
+`Raw.eval` event list satisfies
 
     E ≤ Q−3 = N−1.
 
@@ -185,7 +200,14 @@ It does not assume the service has the same length
 before proving agreement. It addresses the outer command
 and history. The opening-core labels used to construct
 the grants and the fallback and signing premises still
-have to be supplied on the actual path.
+have to be supplied on the actual path. The lower bounds
+on keygen and signing calls in §1.2 are also physical
+premises here. The induction uses **U** in the panel at
+each step. For a comparison after moving the table, one
+must prove the two implications and the service hypotheses
+for that comparison, or prove that the relevant commands,
+grants and replies there agree with these. No change of
+table follows from the length bound.
 
 ## 2. Down the selected owner tree
 
@@ -496,9 +518,8 @@ At the first public read of a quarter pair do the following.
    site and the prefix releases, and the test succeeds on a
    genuine packet with a missing operand.
 2. On any packet outside B, record equality of the returned
-   label to the target Z. If its answer uses the very word
-   `dTape i` of §3.2, this event implies (1), even here.
-   For a different callback the output test stays explicit.
+   label to the target Z. For the panel in §3 this is
+   a test of the fallback, as shown in §4.1.1.
 
 Off these alternatives a selected retained output forces
 membership in B with both inputs already available. If the
@@ -514,6 +535,87 @@ in §3. Membership in B gives actual packet equality, so
 This last step needs the full packet. In particular
 [`form`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportQueueSiteRead.lean#L11-L15) of a quarter keeps the nonce
 but does not store the base operands.
+
+#### 4.1.1 Which answer the panel uses
+
+For the present panel the second test above is a separate
+obligation. This remains true when the target is exactly
+the one in (1). Here is a precise statement on the fair tape
+in §6.
+
+Fix c, ss and U, an index i and every tape coordinate other
+than i. Suppose a first ask at i is a quarter pair outside
+the fixed set B, with the actual outcome and target Z of
+§3.2. Write q for this query and `d[z]` for the tape with
+word i set to z.
+By [`unaffected`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServicePrefix.lean#L63-L82)
+the ask, the history es and its empty cache entry are the
+same for every z. There is no `inside` witness. In fact for
+**any** width and position the middle witness would have
+to give this same quarter place, impossible by §4.1.
+Consequently [`fallback_read`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceActive.lean#L91-L102)
+gives
+
+    (response c ss U d[z]).read es q = c.fallback.read es q
+
+for every z. This uses the fixed [`Common`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceSpec.lean#L33-L40),
+including its fallback function. The right side has no
+remaining tape argument. The target and B likewise use
+the fixed menu and ordered row-two inputs. Thus, writing
+F for the test that the returned label is Z, we have
+
+    F(d[z])       = [label of c.fallback.read es q = Z],
+    mark(d[z],i)  ↔ Menu.label z = Z.
+
+The second line is an equivalence by §3.2 and the
+[definition of `mark`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceMark.lean#L34-L45).
+If F holds, averaging over z gives
+
+    E_z [ F(d[z]) · (1 − [mark(d[z],i)]) ] ≥ 1 − m > 0.
+
+Indeed §6 bounds the fraction of marked words by m,
+and [`exact_limits`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754Menu.lean#L91-L97) gives `24m<1`.
+So on every such set of tapes on which the output test
+strikes, it strikes even for some unmarked choices of z.
+A coincidence of the fallback with one particular tape word
+does not pay for this event.
+
+Even the **later** snapshots are identical across these
+choices. [`Service.next`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverService.lean#L42-L48)
+prepends the same read at i. Thereafter the history length
+is greater than i, since it was i before the ask. Indeed
+an active command at i implies that all i previous commands
+were active. Each step on this prefix added one event.
+At any later active command, a sign is independent of z by
+[`issued`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServicePrefix.lean#L45-L52).
+A repeated ask uses the common cache. A fresh ask sees the
+same fallback, or a [private read](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServicePanel.lean#L54-L79)
+using the tape at the current history length, distinct
+from i. The other data of the private read come from the
+[fixed core and the common history](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceSpec.lean#L49-L62).
+After termination nothing changes. This proves the assertion
+by induction.
+
+It follows that all marks away from i are unchanged. If
+there is no other mark, the displayed lower bound still
+holds with `alive c ss U d[z] N` in place of
+`1 − [mark(d[z],i)]`. The same V can even be retained in
+[`Coupled`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceCopied.lean#L33-L39).
+Indeed each scheduled key is a function of the snapshot
+through [`tick`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceSchedule.lean#L73-L78)
+and [`slot`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceSlots.lean#L44-L60).
+By the [definition of the schedule](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceSchedule.lean#L103-L110)
+they are all unchanged, and the key at i is none because
+the query is outside every selected region. Thus the
+fixed-key equalities are unchanged and every copied-key
+equality reads a coordinate other than i.
+
+This is conditional on a first ask with this output. It
+asserts neither that such an ask occurs on a physical win
+nor that every additional hypothesis survives changing z.
+A different response law or a proof that excludes F could
+remove the obligation. The panel and the fair-tape mark
+estimate by themselves do not.
 
 ### 4.2 Undo the two rows
 
@@ -783,7 +885,11 @@ process. At fixed U, c, ss and initial table B, with
     E_fair [Σᵢ price c ss dTape B U i + (1−alive c ss U dTape N)]
         ≤ cost x N.
 
-This statement names its exact charge. It cannot cover
+In the counted application of §§1.2–1.3 the right side is
+**`cost x (Q−2)`**. Both the tape size and the charge depend
+on the same Q as the counted win. Using fewer actual events
+does not by itself replace the length in this bound.
+The estimate cannot cover
 a late first read, an arbitrary response word, or an
 additional test just by naming it a mark.
 
