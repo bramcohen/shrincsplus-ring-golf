@@ -7,10 +7,6 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 
 | Note | Status | What to check |
 |---|---|---|
-| [Four retained layers](Uniform2754WorkerThreeFourReceipt.md) | Paper, unrefereed. Reproduced 26 direct rows. | Combine the repaired pair rate with the terminal continuation. The installed model and the terminal rows need certification. |
-| [Shared leaves](Uniform2754WorkerThreeRefresh.md) | Paper, unrefereed. | Keep an unread shared leaf fresh until the bottom-up scan reaches it. Count the addresses locked by earlier reads. |
-| [Mixed block](Uniform2754WorkerThreeMixed.md) | Paper, unrefereed. | Average a marker at the same target as the padded book. Keep the forbidden fee through overflow and add the single warm shifts. |
-| [Mixed rows](Uniform2754WorkerThreeMixedRows.md) | Paper, unrefereed. Reproduced 5,565,024 exact coefficients. | Check ordinary, send and entry terms before the signed sum, including the last degree of an entrant. |
 | [State](Uniform2754WorkerThreeState.md) | Paper, unrefereed. Status and open inputs. | Start with the service simulation and reference transfer. Includes the original checklist and updated fee calculation. |
 | [Dependencies](Uniform2754WorkerThreeDependencies.md) | Paper, unrefereed. Arithmetic reproduced. | Check the sampled proof, the size comparison and the horizon split. Check both pools and the original caps under the updated conditional prices. |
 | [Warm](Uniform2754WorkerThreeWarm.md) | Paper, unrefereed. Integer checks reproduced. | Prove the no-ticket rate on physical histories. Check the idle-owner counterexample, the required rebuild and the cut-26 bound with the natural deck. |
@@ -36,6 +32,10 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Cut](Uniform2754WorkerThreeCut.md) | Paper, unrefereed. Reproduced 24,572 pin geometries and 81,640 label counts. | Bound off-center contributions at an interior cut. Charge the later grant and pair costs without multiplying two uses of one site. |
 | [Witness](Uniform2754WorkerThreeWitness.md) | Paper, unrefereed. Includes direct checks of the count and an exact two-day exception. | Sum ordered witnesses without rejecting other candidates. Check the one-center shift, the exit jump condition and the first active block. |
 | [Incoming](Uniform2754WorkerThreeIncoming.md) | Paper, unrefereed. Reproduced 3,394,028,800 block thresholds. | Use the extra center for a chosen last pair. Keep the two turns together when a direct grant or another pair suffices on the next day. |
+| [Four retained layers](Uniform2754WorkerThreeFourReceipt.md) | Paper, unrefereed. Reproduced 26 direct rows. | Combine the repaired pair rate with the terminal continuation. The installed model and the terminal rows need certification. |
+| [Shared leaves](Uniform2754WorkerThreeRefresh.md) | Paper, unrefereed. | Keep an unread shared leaf fresh until the bottom-up scan reaches it. Count the addresses locked by earlier reads. |
+| [Mixed block](Uniform2754WorkerThreeMixed.md) | Paper, unrefereed. | Average a marker at the same target as the padded book. Keep the forbidden fee through overflow and add the single warm shifts. |
+| [Mixed rows](Uniform2754WorkerThreeMixedRows.md) | Paper, unrefereed. Reproduced 5,565,024 exact coefficients. | Check ordinary, send and entry terms before the signed sum, including the last degree of an entrant. |
 | [Pins](Uniform2754WorkerThreePins.md) | Paper, unrefereed. Reproduced 28,672 early positions, 20,500 endpoint pairs and 3,066 right-edge outcomes. | Project the pin law onto distinct owners and see when the right endpoint's turn is forced. Keep pending tests on their conditional slices. |
 | [Sampling](Uniform2754WorkerThreeSampling.md) | Paper, unrefereed. Finite example reproduced. | Construct a dispatch for the sampling law. Check the joint law, the tier bound and the leaf-label condition for replay. |
 | [Threshold](Uniform2754WorkerThreeThreshold.md) | Paper, unrefereed. Interval arithmetic reproduced. | Compare the sufficient installed estimate with the necessary one for the physical comparison. |
