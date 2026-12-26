@@ -38,7 +38,12 @@ def unpack(k):
     limbs = 51
     total = 1042 + 3
     work = 0
-    for r, p, w, _ in records(k):
+    chunks = [0] * 4
+    single = []
+    for i, (r, p, w, _) in enumerate(records(k)):
+        chunks[i // 45] += limbs
+        if limbs == 1:
+            single.append(i + 1)
         assert 1 < r < 2**32
         work += limbs
         x //= r
@@ -49,6 +54,10 @@ def unpack(k):
             limbs -= 1
         assert x < 1 << (32 * limbs)
     assert x == limbs == 1
+    assert chunks == [2089, 1644, 1198, 541 - k % 2 - 3 * (k // 2)]
+    assert sum(chunks) == work and single == [178, 179]
+    # At most 50 decrements. A unit span with L>1 saves a full limb.
+    assert 179 * 2 - 2 * (51 - 1) - len(single) == 256
     return work, total
 
 
@@ -137,6 +146,59 @@ def routes(ops, start, stop, covered):
     return sorted(out)
 
 
+def image_detail(ops, data):
+    """Check the variable charges and the two extra stage cuts."""
+
+    def extension(first, end):
+        groups = {}
+        for pc in range(first, end, 4):
+            word = ops[(pc - 4096) // 4]
+            if word & 127 in (51, 59) and word >> 25 == 1:
+                groups.setdefault((word >> 12) & 7, []).append(pc)
+        return groups
+
+    ring = extension(4728, 5856)
+    top = extension(12000, 12276)
+    assert ring == {
+        0: [5140],
+        3: [5136],
+        5: [4904, 4920, 4984]
+        + [n + j for n in range(5192, 5513, 80) for j in (0, 16)]
+        + [5592, 5668, 5732, 5796],
+        7: [4916, 4980, 5044, 5128, 5132]
+        + [n + j for n in range(5188, 5509, 80) for j in (0, 16)]
+        + [5588, 5664, 5728, 5792],
+    }
+    assert top == {
+        0: [12036, 12040, 12148, 12152],
+        3: [12032, 12144],
+        7: [12080, 12084, 12096, 12108, 12120],
+    }
+    assert extension(7260, 7420) == {7: [7396]}
+    assert sum(map(len, ring.values())) == 38 and sum(map(len, top.values())) == 11
+    for i, (plain, width, cuts, _) in enumerate(ROWS):
+        row = unpack_from("<12Q", data, 0x2700 + 272 * i)
+        assert row[5:9] == (plain, width - 1, cuts, CUT[i])
+        assert row[11] == HEIGHT[i]
+
+    # Exhaustion of the last positive digit excludes 10640 at the back edge.
+    assert routes(ops, 10672, (10772,), set()) == [
+        (10468, 27, 1),
+        (10640, 15, 1),
+        (10772, 27, 1),
+    ]
+    assert routes(ops, 10468, (10640, 10772), set()) == [
+        (10468, 55, 0),
+        (10640, 43, 0),
+        (10772, 55, 0),
+    ]
+    assert routes(ops, 10772, (10912,), set()) == [(10912, 34, 1)]
+    assert routes(ops, 10912, (11008,), set()) == [(11008, 18, 0), (11008, 26, 1)]
+    for pc in (10672, 10908, 10960):
+        assert ops[(pc - 4096) // 4] == 0x73
+    print("M operations", "ringDigits", 38, "top", 11, "owner root", 1)
+
+
 def image_checks(directory):
     """Check all acyclic pieces outside the separately proved split decoder."""
     code = (directory / "code.bin").read_bytes()
@@ -155,6 +217,7 @@ def image_checks(directory):
             j = i if i < 143 else i + 36 * k
             assert unpack_from("<4Q", data, 0x2B40 + 32 * j) == rec
     ops = struct_unpack("<2124I", code)
+    image_detail(ops, data)
     seen = set()
 
     def check(start, end, cycles, hashes=0, *, back=None, halt=None, extra=()):
@@ -242,6 +305,36 @@ def image_checks(directory):
     print("image", len(seen), "words plus 73 SplitDecoder words")
 
 
+def stages(paths, pre, pieces):
+    """Compute one common digest cost and the four ordinary Tail bounds."""
+    digest = max(pre) - 256
+    assert digest == 91165
+    tails = []
+    for k, path in enumerate(paths):
+        a, b = k % 2, k // 2
+        owner = 16 + 73 * (4 + a + b)
+        costs = []
+        for l, (plain, width, _, v) in enumerate(ROWS):
+            through, columns, leaf = pieces[l]
+            dmin = max(0, v - 9 * (width - 1))
+            split = 34 * (l in (1, 2))
+            c1 = through + columns - 2 * dmin - 27
+            c2 = 27 + 2 * 55 + split
+            c3 = leaf - split + path[l]
+            assert through + 3 <= c1
+            for t in range(3):
+                # The last positive digit is in the last group of three.
+                suffix = 27 + 55 * t
+                assert through + columns - 2 * dmin - suffix <= c1
+                assert suffix + split <= c2
+            assert c1 + c2 + c3 == through + columns + leaf + path[l] + 110 - 2 * dmin
+            costs.append(c1 + c2 + c3)
+        tails.append(18593 + owner + sum(costs) + 195)
+        print("profile", k, "owner", owner, "layers", *costs, "tail", tails[-1])
+    assert tails == [112804, 112808, 112807, 112811]
+    assert digest + max(tails) == 203976 <= 204005
+
+
 def report():
     check_counts()
     pre = []
@@ -273,6 +366,7 @@ def report():
             hs == [1, 544, 4 + a + b, 445, 408 - a, 445, 407 - b, 3] and sum(hs) == 2257
         )
     assert max(pre) == 91421
+    pieces = []
     total = max(pre) + 18593 + (451 + 3) + (95 + 41 + 49 + 10)
     for l, (p, _, _, V) in enumerate(ROWS):
         fixed = 4 + 9 * (42 + 1 + 12) + 97 + 1 + 33 + 18
@@ -283,6 +377,7 @@ def report():
         split = (11928, 10968, 11903, 10993)[l]
         check = 42 + 9 * 15 + 4
         cost = 66 + split + check + chains + leaf + path
+        pieces.append((66 + split + check, chains, leaf))
         assert max(69, 66 + split + max(33, check + 3)) <= cost
         total += cost
         print(
@@ -299,6 +394,7 @@ def report():
             "ordinary",
             cost,
         )
+    stages(paths, pre, pieces)
     full = total + 130 * 2257
     assert total == 204005 <= 249504 and full == 497415
     assert 5024 * 2257 <= 11340992 < 5024 * 2258 and full < 200 * 2752
