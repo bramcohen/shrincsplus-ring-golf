@@ -1,4 +1,5 @@
 """Positive sums over ordered alternate witnesses for one and two active days."""
+import argparse
 from collections import Counter
 from fractions import Fraction as Q
 from itertools import product
@@ -70,16 +71,19 @@ def accepted(mask, need, days):
     return True
 
 
-def payouts(table, need, days):
+def payouts(table, need, days, weighted=False):
     last_hot = DAYS[days - 1][2]
     out = Counter()
     for (mask, centers), weight in table.items():
         if accepted(mask, need, days):
+            if weighted:
+                count = (mask & (H0 | H1)).bit_count()
+                weight *= 17**count * 16**(days - count)
             out[centers + bool(mask & last_hot)] += weight
     return out
 
 
-def explicit(rows, need):
+def explicit(rows, need, weighted=False):
     # Independent reference. Form the actual product of counts on each outcome.
     out = Counter()
     for outcome in product(*rows):
@@ -89,9 +93,13 @@ def explicit(rows, need):
             plain *= mass
         for direct, cold, hot in DAYS:
             if not need & direct:
+                plain *= 16 if weighted else 1
                 continue
             d = any(x[0] & direct for x in outcome)
             pairs = sum(bool(x[0] & cold) for x in outcome) * sum(bool(x[0] & hot) for x in outcome)
+            if weighted:
+                d *= 16
+                pairs *= 17
             if direct == D1:
                 out[count + 1] += plain * pairs
                 plain *= d
@@ -101,7 +109,7 @@ def explicit(rows, need):
     return out
 
 
-def audit(rows):
+def audit(rows, weighted=False):
     checks = 0
     for indices in product(range(3), repeat=3):
         owners = [rows[i] for i in indices]
@@ -109,15 +117,17 @@ def audit(rows):
         for row in owners:
             left = extend(left, row)
         for need in range(4):
-            assert payouts(left, need, 2) == explicit(owners, need)
+            assert payouts(left, need, 2, weighted) == explicit(owners, need, weighted)
             checks += 1
     return checks
 
 
-def margins(left, right, days, den, n, need):
+def margins(left, right, days, den, n, need, weighted=False):
     unit = 2048**days
     g = gcd(unit, den)
     a, b = (unit // g)**n, (den // g)**n
+    if weighted:
+        b *= 16**days
     warm = n * (n - 1)
     margin = [0] * (n + 3)
     for (mask, e), weight in right.items():
@@ -125,7 +135,7 @@ def margins(left, right, days, den, n, need):
         y = 4 * warm if need & D1 and not mask & D1 else F
         margin[e] += b * weight * x * y
         margin[e + 2] += b * weight * warm * ((y if need & D0 else 0) + (x if need & D1 else 0))
-    for e, v in payouts(left, need, days).items():
+    for e, v in payouts(left, need, days, weighted).items():
         assert e <= n
         margin[e] -= v * a * F * F
     for j in range(n + 1, -1, -1):
@@ -133,17 +143,32 @@ def margins(left, right, days, den, n, need):
     return margin
 
 
-def one_day():
+def one_day(weighted=False):
     row = [(0, 0, 3833), (D0, 0, 2), (C0, 0, 2), (H0, 0, 2), (0, 1, 1)]
     abstract = [(0, 0, 2045), (D0, 0, 2), (0, 1, 1)]
     left = right = {(0, 0): 1}
     cases = 0
     for n in range(30):
         for need in range(2):
-            assert min(margins(left, right, 1, 3840, n, need)) >= 0
+            assert min(margins(left, right, 1, 3840, n, need, weighted)) >= 0
             cases += n + 1
         left = extend(left, row)
         right = add(right, abstract)
+    return cases
+
+
+def weighted_onset(flip):
+    rows = [physical_row(*p, DEN, flip) for p in PROFILES]
+    assert audit(rows, weighted=True) == 108
+    left = right = {(0, 0): 1}
+    cases = 0
+    for n in range(30):
+        for need in range(4):
+            assert min(margins(left, right, 2, DEN, n, need, weighted=True)) >= 0
+            cases += n + 1
+        left = extend(left, rows[0])
+        right = add(right, book(0))
+    assert cases == 1860
     return cases
 
 
@@ -197,7 +222,13 @@ def two_days(flip):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions for the checks")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--weighted-onset", action="store_true", help="factor 17/16 on each active pair")
+    args = parser.parse_args()
     check_profiles()
-    print("one day", one_day(), flush=True)
+    print("one day", one_day(args.weighted_onset), flush=True)
     for change in (False, True):
-        two_days(change)
+        if args.weighted_onset:
+            print("weighted onset", "change" if change else "repeat", weighted_onset(change))
+        else:
+            two_days(change)

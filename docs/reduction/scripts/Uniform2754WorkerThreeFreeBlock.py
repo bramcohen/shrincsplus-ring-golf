@@ -66,20 +66,28 @@ def main():
     mode.add_argument("--extra-owner", action="store_true", help="only the new rows at n=29")
     mode.add_argument("--carry-pair", action="store_true", help="count a last pair as a center, n up to 29")
     mode.add_argument("--sum-pairs", action="store_true", help="sum ordered witnesses with the last shift, n up to 29")
+    mode.add_argument("--weighted-pairs", action="store_true", help="sum with factor 17/16 on each pair")
+    mode.add_argument("--incoming-repeat", action="store_true", help="weighted four-day test with a prior pair")
     parser.add_argument("--audit-only", action="store_true", help="compare explicit outcomes for the selected mode")
     args = parser.parse_args()
     size = 1 << (args.days - 1)
     masks = args.changes or list(range(size))
     if args.jobs < 1 or len(set(masks)) != len(masks) or not all(0 <= m < size for m in masks):
         parser.error("Choose positive jobs and distinct masks in range")
-    check_profiles(args.days, args.sum_pairs)
+    if args.incoming_repeat and args.days != 4:
+        parser.error("An incoming repeat starts a full four-day block")
+    weighted = args.weighted_pairs or args.incoming_repeat
+    ordered = args.sum_pairs or weighted
+    check_profiles(args.days, ordered)
     data = "".join(histogram()) if args.days == 4 else ""
     flags = subprocess.check_output(["pkg-config", "--cflags", "--libs", "gmpxx"], text=True)
     with tempfile.TemporaryDirectory() as work:
         binary = Path(work) / "check"
         subprocess.run([*shlex.split(os.environ.get("CXX", "c++")), "-std=c++20", "-O3",
                         f"-DFREE_DAYS={args.days}", f"-DEXTRA_OWNER={int(args.extra_owner)}",
-                        f"-DCARRY_PAIR={int(args.carry_pair)}", f"-DSUM_PAIRS={int(args.sum_pairs)}",
+                        f"-DCARRY_PAIR={int(args.carry_pair)}", f"-DSUM_PAIRS={int(ordered)}",
+                        f"-DWEIGHTED_PAIRS={int(weighted)}",
+                        f"-DINCOMING_REPEAT={int(args.incoming_repeat)}",
                         str(Path(__file__).with_suffix(".cpp")),
                         *shlex.split(flags), "-o", str(binary)], check=True)
 
