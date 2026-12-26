@@ -3041,6 +3041,7 @@ globs = [
   "Uniform2752FinalPCellDiagFirst",
   "Uniform2752FinalPCellDiagMix",
   "Uniform2752FinalPClean",
+  "Uniform2752FinalPComparisonOfRecords",
   "Uniform2752FinalPDiagColumn",
   "Uniform2752FinalPDiagDischarge",
   "Uniform2752FinalPDiagLemmas",
