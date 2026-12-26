@@ -3092,6 +3092,7 @@ globs = [
   "Uniform2752GiveUpTable",
   "Uniform2752GiveUpToy",
   "Uniform2752GuardAtAttempt",
+  "Uniform2752HeaderPFacts",
   "Uniform2752HotKeepsTables",
   "Uniform2752HypertreeFacts",
   "Uniform2752ImageAbstract",
