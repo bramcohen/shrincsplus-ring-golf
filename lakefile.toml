@@ -17339,6 +17339,7 @@ globs = [
   "Windows",
   "Windows93",
   "Wire131",
+  "Wire2752HighStride",
   "Wire2752PathDigit",
   "Wire2752PathLayout",
   "Wire2752Read",
