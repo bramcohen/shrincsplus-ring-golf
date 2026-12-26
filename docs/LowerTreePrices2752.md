@@ -132,3 +132,54 @@ read order, including shortages and any second pass. The exponents
 exclude the separate offer HASH calls, extra charges for double
 tips, ring rows below the menus and other signing work. They do not
 establish the full signing moment for each key.
+
+## Compression charges for one traversal
+
+[OwnerMenuBlocks](../src/OwnerMenuBlocks.lean) adds the fixed cost of
+generating all lower WOTS chains once, with one PRF call per leaf and
+one more per group of up to 12. The step counts use the sum of the
+local widths minus one per chain in `CountScreen.layer`. The PRF
+charge is `Alt131.prf`, as in the HT3 setup model.
+
+| Layer | Leaves | Steps per leaf | Setup blocks | Extra tip blocks at most |
+|---|---:|---:|---:|---:|
+| HT0 | 512 | 1,113 | 570,411 | 0 |
+| HT1 | 992 | 924 | 917,683 | 2,976 |
+| HT2 | 512 | 1,113 | 570,411 | 4,096 |
+
+Each child entry already costs one block in `calls`. A tip read
+costs a second block on HT1 and HT2. The recursive `tipReads` follows
+the same demands as `calls`. On any valid tree it is at most the sum
+of the leaf capacities. In particular this counts all the tips on
+HT1's short branch. The extra allowance totals 2,065,577 blocks
+including setup.
+
+At the signing rate z, `weighted_blocks` bounds E[W · z^blocks] by
+E[W] · z^p for each profile under the sample assumptions above.
+These are bounds on exponential moments. Individual traversals can
+cost more than p blocks.
+
+| Owners | Four-tree exponent p including setup | Remaining k under the strict test |
+|---:|---:|---:|
+| 16 | 2,358,086 | 591,264 |
+| 32 | 2,361,174 | 588,176 |
+| 64 | 2,373,590 | 575,760 |
+
+[OwnerIssuePrice](../src/OwnerIssuePrice.lean) combines this estimate
+with the [four strict offer laws](CountScreen2752.md#pricing-strict-searches-on-issued-draws).
+With a retry price of z^2,500,000, `Allowance.strict_iff` allows
+p + k ≤ 2,949,350 for all non-offer work in the issue price. The last
+column gives the largest k for these particular choices of p.
+
+On draws issuing a signature, `strict_issue` requires the non-offer
+charge to be covered by `blocks` plus a prior charge. The stable
+weight W must dominate z^prior there and have mean at most the
+probability of issue times z^k. This keeps the cost of selecting
+issue draws in the bound. The theorem gives an issue quote and
+the numerical continuation test. Applying them to the image still
+requires the charge and sampling comparisons, the prior weight
+(including the remaining ring work), the four scan laws, and the
+skip, retry and setup bounds for the actual loop.
+
+Run `lake build +OwnerIssuePrice` to check the four-tree estimates
+and the conditional issue calculation.
