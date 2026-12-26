@@ -152,6 +152,30 @@ def compare(vm, start, end, expected):
     return pc
 
 
+class RingWrites(Image):
+    """Check all ordinary stores and HASH replies between ring and owners."""
+
+    depth = None
+    count = 0
+
+    def put(self, p, x, n=8):
+        if self.depth is not None:
+            size = 1 << self.depth
+            assert (
+                4096 <= p <= 4192 - n
+                or 5184 <= p <= 5552 - n
+                or 8192 <= p <= 8192 + 24 - n
+                or 8192 + 3 * 32 <= p <= 8192 + 46 * 32 + 24 - n
+                or BUF[0] <= p <= BUF[1] + MOD * 32 - n
+                or field(1) <= p <= field(2) - n
+                or field(4) <= p <= field(48) - n
+                or CACHE <= p <= CACHE + 8 * size * 32 - n
+                or (BASE <= p < BASE + STRIDE * size and p % 64 == 56 and n == 8)
+            ), (self.depth, hex(p), n)
+            self.count += 1
+        super().put(p, x, n)
+
+
 def rows(d, vm):
     p, o, r, D = sample(d)
     path = list(sites(o, r))
@@ -163,6 +187,7 @@ def rows(d, vm):
         vm.mem[5120:5167] = bytes(D)
         vm.mem[BASE : BASE + STRIDE * 2**d] = b"\xff" * (STRIDE * 2**d)
         vm.put(BASE + STRIDE * 2**d + 56, MASK)
+        vm.depth, vm.count = d, 0
         vm.run(0x69CC, 0x6A8C)
         for j, (a, b, bit) in enumerate(path):
             z = a + (b << 16) + (bit << 32) + (CAPS[j] << 40) + (D[j] << 48)
@@ -211,6 +236,15 @@ def rows(d, vm):
     assert calls == {4: 780143, 5: 793974, 6: 807293}[d]
     if vm:
         vm.run(0x6CF8, 0x7164)
+        vm.depth = None
+        endpoints = sum(min(MOD, 1 << (d + j + 1)) for j in range(2, 46))
+        expected_writes = (
+            2 + 5 * 46 + 7 * calls + 3 * endpoints + 2 * 3 * 45 + 152 * (1 << d)
+        )
+        assert vm.count == expected_writes
+        print("depth", d, "writes in ring", vm.count)
+        assert vm.get(4320) == p and vm.get(4376) == d
+        assert vm.x[2] == STATE
         assert all(vm.get(field(i), 24) == z for i, z in marks.items())
         assert all(vm.get(CACHE + 32 * i, 24) == z for i, z in enumerate(source))
         stop = BASE + STRIDE * 2**d
@@ -436,7 +470,7 @@ def main():
         action="store_true",
         help="also check emitted instructions from stdin",
     )
-    vm = Image(sys.stdin.read()) if opt.parse_args().image else None
+    vm = RingWrites(sys.stdin.read()) if opt.parse_args().image else None
     if vm:
         print("signer image digests match")
     check_pairs(vm)

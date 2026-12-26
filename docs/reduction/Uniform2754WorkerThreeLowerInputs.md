@@ -233,6 +233,65 @@ marks at or above `0x800000` or the count banks of Upper
 inputs §4. In particular neither a retry nor a change in d
 can leave a valid-looking flag in a bank used on this visit.
 
+### 2.4 The words read on entry to owners
+
+Here are both ends of the write ranges in the entire
+`69cc–6da8` interval. PCs are hexadecimal, ranges half
+open. For the last two rows take the current n. Write
+`f(i)=0x70000+24i`.
+
+| Store PCs or bases | Range containing each write | Static sites |
+|---|---|---:|
+| x10 at `69dc,69e0` and the three request blocks | `[4096,4160)` | 2+3·6 |
+| x12, HASH at `6b54,6c04,6c68` | `[4160,4192)` | 3 HASH |
+| x8 at `6a3c..6a5c` | `[5184,5552)` | 5 |
+| x30 at `6c98..6ca0` | `[8192+32·3,8192+32·46+24)` | 3 |
+| x6 at `6cac..6cb4` | `[8192,8216)` | 3 |
+| x20 at `6cbc..6cc4` | `[0xa8000,0xc8040)` | 3 |
+| x7 at `6d08..6d18` and `6d2c..6d3c` | `[f(1),f(2))` and `[f(4),f(48))` | 3+3 |
+| x8 at `6d68..6d78` | `[0x44000,0x44000+32·8n)` | 3 |
+| x6 at `6d98` | `[0x80000,0x80000+8192n)` | 1 |
+
+The 44 ordinary store sites follow by partitioning the
+[ring slice and copies](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L685-L738)
+as in §§2.2–2.3. In particular x10 is 4096 and x12 is 4160
+on the three HASH sites. The forward pointer starts at
+5184 and only increases. The descending capture pointer
+decreases once per row **after** the last possible store on
+that row, with the last store on j=2. The guard path sets
+x6 to 8192 at `6ca8`. Both alternating buffers have room
+for 2049 full strides. On reaching the copies the mark and
+endpoint pointers run forwards. The last clear has offset
+56 in the last active 64-byte slot. There are no stores
+between the jump at `6da4` and [`owners`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L886-L897).
+
+All rows miss `[4320,4384)` and `[6384,6392)`. In particular
+the load of d at `6d50` uses the original height, and x2
+remains `0x18d0`. The reset at `7164` writes `[6392,6400)`.
+The two LDs at `7168,716c` therefore read the original p and
+d into x11 and x8, before the launch tests. No disjointness
+between expired buffers and the new menu bank is needed.
+
+An independent count checks the ranges against the executed
+fixtures in §7. Let `S=∑_{j=2}^{45} wⱼ` and let R be the
+row calls of §3.1. Count the 32-byte HASH reply as one write,
+as the local instruction reader does. Each request type writes
+six words besides the two words common to the entire fill.
+The forward walk writes five times per row. There are S
+endpoints, 45 captures and 45 copies, each of three words.
+Row two contributes another 8n copied triples. There are
+128n clears. This gives
+
+    2 + 5·46 + 7R + 3S + 2·3·45 + (24+128)n.
+
+| d | S | R | Writes including replies |
+|---|---:|---:|---:|
+| 4 | 83,879 | 780,143 | 5,715,572 |
+| 5 | 85,800 | 793,974 | 5,820,584 |
+| 6 | 87,593 | 807,293 | 5,924,060 |
+
+This is a write count, independent of the cost model.
+
 ## 3. Menus and their price
 
 ### 3.1 The exact pairs
@@ -711,8 +770,10 @@ neither a seed query nor the following owner-root call.
 On the emitted image it compares all 2,381,410 lower
 requests, the endpoints of every site, all 45 early
 marks per visit, the row-two copies, the flag clears
-and the boundary just after the active bank. For the
-last owner at each height it then runs the full menu
+and the boundary just after the active bank. It checks
+the write ranges and counts of §2.4 during these runs.
+All 17,460,216 writes passed on Python 3.11 and 3.14.
+For the last owner at each height it runs the full menu
 for **all 64** pairs of first-two cuts. It checks the
 70,464 root returns and all their requests against the
 same three reference streams, including hit behavior,

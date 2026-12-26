@@ -28,6 +28,7 @@ def aliases(vm, source):
     sites = set()
     for a, b, target in (
         (0x2644, 0x268C, 0x151C),
+        (0x268C, 0x2804, 0x1564),
         (0x2804, 0x2C70, 0x16DC),
         (0x2C70, 0x2D2C, 0x1460),
         (0x2E00, 0x2E3C, 0x20B0),
@@ -39,7 +40,7 @@ def aliases(vm, source):
             expected = (code >> (8 * (pc - 4096))) % 2**32
             assert vm.ops[(q - 4096) // 4] == expected, (hex(q), hex(pc))
             sites.add(q)
-    assert len(sites) == 431
+    assert len(sites) == 525
     print("relocated words", len(sites))
 
 
@@ -125,6 +126,12 @@ def inventory(vm):
         ]
     assert tally(0x20B0, 0x20EC, {13: 8}, 1, 0) == {0x20D8: (13, 0, 8)}
     tally(0x151C, 0x1564, {}, 0, 0)
+    tally(0x1378, 0x142C, {2: 88, 6: 16}, 9, 0)
+    tally(0x1564, 0x16DC, {}, 0, 0)
+    decode = tally(0x16DC, 0x1B48, {5: 1071, 31: 64}, 55, 0)
+    assert sorted(decode.values()) == [(5, 1024 + i, 1) for i in range(47)] + [
+        (31, 8 * i, 8) for i in range(8)
+    ]
     print("offer stores 4 x 9, 4 HASH sites, one half-store site, no divide stores")
 
     carry = [0x203C, 0x1EF4, 0x1D50, 0x1C60]
@@ -160,8 +167,8 @@ def inventory(vm):
         tally(a, b, {}, 0, 0)
     expected = set()
     for a, b in (
-        (0x151C, 0x1564),
-        (0x1B48, 0x621C),
+        (0x1378, 0x142C),
+        (0x151C, 0x621C),
         (0x69CC, 0x74A4),
         (0x74C0, 0x8C70),
     ):
@@ -209,6 +216,110 @@ def counting(vm):
             hits["narrow"] += 1
 
     return hits, trace
+
+
+def paid_trace(vm):
+    """Check the producer of x16, x13 and x12 before the metadata stores."""
+    u, v, w, z = (vm.get(4160 + 8 * i) for i in range(4))
+    V, W, Z = v >> 14, w >> 2, z >> 1
+    c = (V // slots.D) * 33546 + Z // slots.P
+    q, token = divmod(c, slots.T)
+    assert V < 12896 * slots.D and W < 16773 * slots.P and Z < 33546 * slots.P
+    assert q < 5713
+    x = (u >> 18 & 127) + 128 * (V % 39)
+    y = (u >> 25 & 15) + 16 * (V // 39 % 135)
+    point = x + 4992 * (y + 2160 * (q % 29))
+    rest = point
+    for k, (width, height, multiplicity) in enumerate(
+        ((960, 312, 745), (32, 312, 820), (960, 100, 820), (32, 100, 828))
+    ):
+        size = width * height * multiplicity
+        if rest < size:
+            break
+        rest -= size
+    else:
+        raise AssertionError(point)
+    row, col = divmod(rest // multiplicity, width)
+    left, top = 960 * (k % 2), 312 * (k // 2)
+    leaves = (u & 511, left + col, u >> 9 & 511, top + row)
+    r = vm.x
+    stores = None
+    steps = iter(
+        (
+            0x1564,
+            0x15D0,
+            0x15F0,
+            0x1638,
+            0x16B8,
+            0x16CC,
+            0x137C,
+            0x13C0,
+            0x16DC,
+            0x13F8,
+            0x1428,
+        )
+    )
+    need = next(steps)
+
+    def trace(pc, w):
+        nonlocal stores, need
+        if pc == need:
+            need = next(steps, None)
+            if pc == 0x1564:
+                assert r[1] == 0x137C
+            elif pc == 0x15D0:
+                assert (r[28], r[11]) == (q, token)
+            elif pc == 0x15F0:
+                assert r[13] == leaves[2]
+            elif pc == 0x1638:
+                assert r[28] == point
+            elif pc == 0x16B8:
+                assert (r[28], r[6], r[7], r[16], r[12]) == (
+                    rest,
+                    multiplicity,
+                    width,
+                    left,
+                    top,
+                )
+            elif pc in (0x16CC, 0x137C, 0x13C0, 0x16DC):
+                assert (r[16], r[13], r[12]) == leaves[1:]
+                if pc == 0x16DC:
+                    stores = metadata(vm)
+            elif pc == 0x13F8:
+                assert tuple(vm.get(4328 + 8 * i) for i in range(4)) == leaves
+                assert vm.get(4376) == 4 + k % 2 + k // 2
+            elif pc == 0x1428:
+                assert vm.get(slots.STATE + 48) == k and vm.get(
+                    slots.STATE + 56
+                ) == slots.field(180)
+                vm.stats["profiles", k] += 1
+        if stores:
+            stores(pc, w)
+
+    def done():
+        assert need is None and stores is not None
+
+    return done, trace
+
+
+def paid_coordinates(vm):
+    # The 48 corner and multiplicity examples start at the actual JAL.
+    slots.positions(vm)
+    assert [vm.stats["profiles", k] for k in range(4)] == [16, 16, 8, 8]
+    for q in range(5713):
+        hi, lo = divmod(q * slots.T + q * 59 % slots.T, 33546)
+        x, y = 173 * q % 4992, 379 * q % 2160
+        u = q % 512 | (277 * q % 512 << 9) | ((x % 128) << 18) | ((y % 16) << 25)
+        V = hi * slots.D + x // 128 + 39 * (y // 16)
+        vm.reset()
+        vm.put(4160, u)
+        vm.put(4168, V << 14)
+        vm.put(4176, 0)
+        vm.put(4184, (lo * slots.P) << 1)
+        vm.run(0x1378, 0x1B48)
+    seen = [vm.stats["profiles", k] for k in range(4)]
+    assert sum(seen) == 5713 + 48
+    print("coordinate paths by profile", *seen)
 
 
 def metadata(vm):
@@ -359,6 +470,9 @@ class FramedImage(upper.BankedImage):
         rank = None
         if pc in slots.START:
             self.mode = "path"
+        elif pc == 0x1378:
+            self.mode = "coordinates"
+            done, trace = paid_trace(self)
         elif pc == 0x16DC:
             self.mode = "decode"
             trace = metadata(self)
@@ -378,6 +492,8 @@ class FramedImage(upper.BankedImage):
         result = super().run(pc, end, trace=trace, **kwargs)
         if rank:
             assert rank.hit == rank.complete
+        if self.mode == "coordinates":
+            done()
         if self.mode == "count":
             assert checks == Counter(initial=2, regular=5952, narrow=398)
         self.mode = None
@@ -399,6 +515,7 @@ def main():
     slots.inherited_words(vm)
     aliases(vm, src / "Alias29Images.lean")
     inventory(vm)
+    paid_coordinates(vm)
     slots.decoder(vm)
     slots.paths(vm)
     upper.leaves(vm)
@@ -413,7 +530,7 @@ def main():
     assert vm.stats["hits"] == 5062 + 3738 - 70
     for name in ("decodes", "hits", "skips", "equal", "tested", "emitted"):
         print(name, vm.stats[name])
-    for name in ("decode", "count", "path", "tree", "offer"):
+    for name in ("coordinates", "decode", "count", "path", "tree", "offer"):
         print(name, "writes", vm.stats["writes", name])
 
 
