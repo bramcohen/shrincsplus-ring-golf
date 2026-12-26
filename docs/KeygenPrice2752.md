@@ -113,3 +113,59 @@ the resulting `z^(11510 + 2s)` over the same root read count. Proving
 the child bound and the comparison with a keygen execution remains
 open. The 17-block margin is conditional on these and the other
 hypotheses above.
+
+## HT3 child scans
+
+[TopChildGrid.lean](../src/TopChildGrid.lean) bounds the read count
+`s` of an alternating join for **every** request for `t` matches.
+On two independent ordered lists of `C` uniform residues modulo `m`,
+`Paid.moment` proves **E[z^(2s)] ≤ z^(q+t)**. The scan counts equal
+pairs of positions and can exhaust both lists. At zero demand it
+reads nothing. These are the [nonroot rows](../src/Uniform2752TopScan.lean)
+with modulus greater than one.
+
+| Heap positions | m | C | q |
+|---|---:|---:|---:|
+| 2–3 | 256 | 1,492 | 1,053 |
+| 4–7 | 128 | 543 | 526 |
+| 8–15 | 56 | 263 | 235 |
+| 16–31 | 32 | 180 | 140 |
+| 32–63 | 16 | 144 | 80 |
+| 64–102 | 16 | 140 | 80 |
+
+Each certificate checks an affine upper bound on `z^(2s)` in the
+number of possible pairs, ⌈s/2⌉ × ⌊s/2⌋. It rounds powers upwards at
+scale 2⁶⁴. [Reuse.envelope](../src/Uniform2752ReuseLines.lean) and
+[Reuse.overhead_ok](../src/Uniform2752ReusePrefixFee.lean) bound the
+expectation of that line, including the excess matches on a last read.
+The certificate checks the resulting intercept and slope against
+`z^q` and `z^q (z−1)`.
+
+[TopChildPrice.lean](../src/TopChildPrice.lean) connects the chronological
+scan to `Pair.used`. With independent child samples whose prices for
+`u` entries are at most `z^(a+u)` and `z^(b+u)`, `Paid.join` gives
+`z^(a+b+q+t)`. One of the two blocks per read pays for the entry
+itself and the other covers the variable part of the child's cost.
+
+`seven_price` proves the 14,108 price test on an independent product
+of the seven label-tape pairs at positions 1–7. It charges one
+block per read there and one per request sent to positions 8–15.
+It includes another 7,300 blocks in the exponent because the rows
+at positions 2–7 consume `2 × 1053 + 4 × 526 = 4210` of the 11,510.
+
+[TopChildRaw.lean](../src/TopChildRaw.lean) proves the same q = 235
+for all demands on 526 independent uniform 120-bit fields reduced
+modulo 56. A residue has at most ⌊2¹²⁰ / 56⌋ + 1 preimages.
+The resulting bound on the probability ratio of a whole list is
+at most 1 + 2⁻⁶⁴. Starting each grid at 2⁶⁴ + 1 instead of 2⁶⁴
+pays for this factor on positive demands. At zero demand both laws
+give zero reads. No assumption about uniformity after filtering or
+conditioning on success is needed for this unfiltered estimate.
+
+The work at positions 8–15 and below still has to fit the remaining
+allowance. Iterating the displayed bounds through the remaining
+levels would exceed it. The seven-join
+calculation covers the alternating reads in the lazy phase only. A proof
+for the [image](../generators/ht3_image_2752.py) still has to compare
+the samples and charges with the generated code, including any switch
+to batch completion and filtering of equal full values.

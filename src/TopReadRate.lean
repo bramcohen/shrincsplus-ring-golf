@@ -21,7 +21,7 @@ def target := 27405192113392685956
 theorem fits : Alias29.U2752.Keygen.Search.Fits 14108 target :=
   (Alias29.U2752.Keygen.Search.with_seventeen target).mpr (by decide)
 
-private theorem key_power (n : ℕ) : (z ^ n) ^ BUDGET_KEYGEN = (2:ℝ)^(16*n) := by
+theorem key_power (n : ℕ) : (z ^ n) ^ BUDGET_KEYGEN = (2:ℝ)^(16*n) := by
   rw [← pow_mul, Nat.mul_comm, pow_mul, z, blockRate, ← Real.rpow_mul_natCast (by norm_num),
     div_mul_cancel₀ _ (by norm_num [BUDGET_KEYGEN]), pow_mul]
   norm_num
@@ -51,12 +51,13 @@ private theorem checks :
     powUpper (2 * (19841290277693701276:ℚ) / target) 19 BUDGET_KEYGEN ≤
       2^(BUDGET_KEYGEN - 16*11510) := by decide +kernel
 
+theorem z_squared : z^2 ≤ (once:ℝ)/scale :=
+  (le_div_iff₀ positive).mpr (factor 2 scale once (by decide) (by decide) checks.1)
+
 theorem per_entry :
     (𝔼 p : Lists, z ^ used p) ≤ z ^ 1293 := by
   have hs := positive
-  have hi : z^2 ≤ (once:ℝ)/scale :=
-    (le_div_iff₀ hs).mpr (factor 2 scale once (by decide) (by decide) checks.1)
-  have hm := moment (one_le_pow₀ one_le) hi
+  have hm := moment (one_le_pow₀ one_le) z_squared
   rw [prices.1] at hm
   refine le_trans (ex_le_ex fun p => ?_) (hm.trans ?_)
   · rw [← pow_mul]
@@ -87,6 +88,8 @@ theorem with_premium :
     rw [← mul_div_assoc]
     exact div_le_div_of_nonneg_right le positive.le
 
+#print axioms key_power
+#print axioms z_squared
 #print axioms fits
 #print axioms per_entry
 #print axioms with_premium
