@@ -43,7 +43,7 @@ open Lean
 deck bound and the integer cap sum. The replay is internal to the invoice. -/
 macro "warmRetained% " terminal:term:max room:term:max : term => do
   let warm := mkIdent `Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.WarmTail.warmRetained
-  let now := mkIdent `Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.Temperature.current
+  let now := mkIdent `Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.Temperature.selected
   `(retained_of_warm_terminal (fun {E} due => $warm $now due) $terminal $room)
 
 end BankLoad
