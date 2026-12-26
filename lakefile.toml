@@ -2855,6 +2855,7 @@ globs = [
   "Timing",
   "TinyPlan",
   "Top2752Leaves",
+  "Top2752Retained",
   "TopCharge",
   "TopChildGrid",
   "TopChildPrice",
