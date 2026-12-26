@@ -1981,6 +1981,7 @@ globs = [
   "DirectTable",
   "DisjointBuffersMono",
   "Divergence",
+  "DivideBody",
   "DivideMem",
   "DivideSpan",
   "DrawArithmetic",
