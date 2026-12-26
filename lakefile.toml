@@ -3129,6 +3129,7 @@ globs = [
   "Uniform2752FinalPProductCellTableC",
   "Uniform2752FinalPProductReceipt",
   "Uniform2752FinalPProductStore",
+  "Uniform2752FinalPQuotaSum",
   "Uniform2752FinalPRowTape",
   "Uniform2752FinalPScan",
   "Uniform2752FinalPSchedule",
