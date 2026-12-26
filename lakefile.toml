@@ -3042,6 +3042,7 @@ globs = [
   "Uniform2752FinalPFixedRow",
   "Uniform2752FinalPForecast",
   "Uniform2752FinalPFromDrawsAdd3",
+  "Uniform2752FinalPFromDrawsOffsetA",
   "Uniform2752FinalPFunded",
   "Uniform2752FinalPFundedOffPoint",
   "Uniform2752FinalPFundedOffPointA",
