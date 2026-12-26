@@ -27,7 +27,7 @@ def rate (a b n : ℕ) : Prop :=
 
 structure Paid (m C q : ℕ) : Prop where
   proof : ∃ k d a b : ℕ, Reuse.fits 1 m C k d = true ∧ 0 < a ∧ d*b ≤ a ∧
-    rate a scale q ∧ rate (a+b) a 1 ∧ grid (line m d a b) 0 scale (C+C+1) = true
+    rate a scale q ∧ rate (a+b) a 1 ∧ grid (line m d a b) 0 (scale+1) (C+C+1) = true
 
 theorem row256 : Paid 256 1492 1053 := by
   refine ⟨13,14,18999888862332559360,533109515174202,?_⟩
@@ -68,10 +68,17 @@ private theorem rate_le {a b n : ℕ} (h : rate a b n) : (a:ℝ)/b ≤ z^n := by
   push_cast at hu
   exact hu
 
+/-- Start each grid one fixed-point unit above 1. This pays for the
+small change of measure on raw words at modulus 56. -/
+def margin : ℝ := ((scale+1 : ℕ) : ℝ) / scale
+
+theorem margin_ge : 1 ≤ margin :=
+  (le_div_iff₀ positive).mpr (by push_cast; linarith)
+
 private theorem grid_le {l : Line} (pos : 0 < l.scale) {i u n : ℕ}
-    (h : grid l i u n = true) (init : (z^2)^i ≤ (u:ℝ)/scale)
+    (h : grid l i u n = true) (init : margin * (z^2)^i ≤ (u:ℝ)/scale)
     (j : ℕ) (lo : i ≤ j) (hi : j < i+n) :
-    (z^2)^j ≤ l.f scale (pairs j) := by
+    margin * (z^2)^j ≤ l.f scale (pairs j) := by
   induction n generalizing i u with
   | zero => omega
   | succ n ih =>
@@ -87,7 +94,7 @@ private theorem grid_le {l : Line} (pos : 0 < l.scale) {i u n : ℕ}
       field_simp
       linarith only [hl]
     · refine ih h.2 ?_ (by omega) (by omega)
-      rw [pow_succ]
+      rw [pow_succ, ← mul_assoc]
       exact (mul_le_mul init z_squared (sq_nonneg z)
         (div_nonneg (Nat.cast_nonneg _) positive.le)).trans (up_le u once)
 
@@ -112,22 +119,28 @@ private theorem bill {m d a b q t : ℕ} (hm : 0 < m) (ha : 0 < a)
 
 variable {m C q : ℕ} [NeZero m]
 
+theorem Paid.reserve (paid : Paid m C q) (hc : 0 < C) {t : ℕ} (ht : 0 < t) :
+    margin * (𝔼 h : Tape C (Fin m), z ^ (2 * reach h t)) ≤ z^(q+t) := by
+  rw [mul_expect]
+  rcases paid.proof with ⟨k,d,a,b,ok,ha,hd,cost,slope,checked⟩
+  have hm := NeZero.pos m
+  have hs : 0 < scale := by decide
+  have work := overhead_ok hm (by decide : 0 < 1) ok ht
+  rw [Nat.cast_one, div_one] at work
+  refine (envelope (b := k) scale hs hc ht (line m d a b) hm
+    (fun i => margin * z ^ (2*i)) ?_).trans (bill hm ha hd cost slope work)
+  intro i _ hi
+  rw [pow_mul]
+  exact grid_le hm checked (by rw [pow_zero, mul_one]; exact le_rfl) i (by omega) (by omega)
+
 /-- A bound for the full alternating stopping law on uniform residue
 tapes. No conditioning on reaching the requested number of matches. -/
 theorem Paid.moment (paid : Paid m C q) (hc : 0 < C) (t : ℕ) :
     (𝔼 h : Tape C (Fin m), z ^ (2 * reach h t)) ≤ z^(q+t) := by
-  rcases paid.proof with ⟨k,d,a,b,ok,ha,hd,cost,slope,checked⟩
-  have hm := NeZero.pos m
-  have hs : 0 < scale := by decide
   by_cases ht : 0 < t
-  · have work := overhead_ok hm (by decide : 0 < 1) ok ht
-    rw [Nat.cast_one, div_one] at work
-    refine (envelope (b := k) scale hs hc ht (line m d a b) hm
-      (fun i => z ^ (2*i)) ?_).trans (bill hm ha hd cost slope work)
-    intro i _ hi
-    rw [pow_mul]
-    exact grid_le hm checked (by rw [pow_zero, div_self positive.ne']) i
-      (by omega) (by omega)
+  · exact le_trans (le_mul_of_one_le_left
+      (expect_nonneg fun _ _ => pow_nonneg (zero_le_one.trans RootRead.one_le) _) margin_ge)
+      (paid.reserve hc ht)
   · have he : t = 0 := by omega
     subst t
     simp [reach, tauH]
@@ -139,6 +152,7 @@ theorem Paid.moment (paid : Paid m C q) (hc : 0 < C) (t : ℕ) :
 #print axioms row32
 #print axioms row16
 #print axioms row16Deep
+#print axioms Paid.reserve
 #print axioms Paid.moment
 end
 end Uniform2752.Top.Child

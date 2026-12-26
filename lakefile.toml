@@ -2852,6 +2852,7 @@ globs = [
   "TopCharge",
   "TopChildGrid",
   "TopChildPrice",
+  "TopChildRaw",
   "TopMask",
   "TopReadPrice",
   "TopReadRate",
