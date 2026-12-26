@@ -1,8 +1,8 @@
 import Uniform2754LightFlight
 import Uniform2754LightPlanSix
 
-/-! UNTESTED. The pair-rate correction exports Temperature.current in
-Uniform2754ChainRimWarmIdle. Resolve that theorem in the consumer so this
+/-! UNTESTED. The pair-rate correction exports Temperature.selected in
+Uniform2754ChainRimWarmSelected. Resolve that theorem in the consumer so this
 module also imports on a tree awaiting the correction.
 
 With late : Reuse.LateFlight, replace the first four arguments of ofGrid,
@@ -15,7 +15,7 @@ open PhysicalSum.ChainRim.Temperature (Current)
 
 /-- Require the corrected rate theorem at the exact type used by the plan. -/
 macro "warmCurrent%" : term => do
-  let proof := mkIdent `Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.Temperature.current
+  let proof := mkIdent `Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.Temperature.selected
   `(($proof : Current))
 
 /-- Take the thresholds and their check from the same stream triples. -/
