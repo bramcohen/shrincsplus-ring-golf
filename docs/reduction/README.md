@@ -69,6 +69,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Resampling](Uniform2754WorkerThreeStationary.md) | Paper, unrefereed. Finite example reproduced. | Check stationarity and retention at fixed counters and history, including the paid charge. |
 | [Honest retries](Uniform2754WorkerThreeRetry.md) | Paper, unrefereed. Arithmetic reproduced. | Check H at 26 slots, both history bounds and the separate contribution of the key event. |
 | [Paid](Uniform2754WorkerThreePaid.md) | Paper, unrefereed. Finite examples reproduced. | Check the exchange on each fibre and the credit for overlapping charges. The installed comparison still needs proof. |
+| [Setup and cutoff](Uniform2754WorkerThreeRetrySetup.md) | Paper, unrefereed. Arithmetic reproduced. | Check setup on the two key events, the three width allowances and the split at the block cutoff. |
 | [Rejections](scripts/Uniform2754WorkerThreeRejections.py) | Reproduced. | Check source and output hashes and all 34 single edits to the Projection, Salt and Paid examples only. |
 
 **High loads.** [Large](Uniform2754WorkerThreeLarge.md) gives
@@ -212,6 +213,7 @@ python3 -IB scripts/Uniform2754WorkerThreeSalt.py
 python3 -IB scripts/Uniform2754WorkerThreeRetryDraws.py
 python3 -IB scripts/Uniform2754WorkerThreeRetryNumbers.py
 python3 -IB scripts/Uniform2754WorkerThreePaid.py
+python3 -IB scripts/Uniform2754WorkerThreeRetrySetup.py
 python3 -IB scripts/Uniform2754WorkerThreeRejections.py
 ```
 
