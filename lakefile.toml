@@ -3055,6 +3055,8 @@ globs = [
   "Uniform2752FinalPDiagLemmas",
   "Uniform2752FinalPEarly",
   "Uniform2752FinalPEarlyLP",
+  "Uniform2752FinalPExtMeterBase",
+  "Uniform2752FinalPExtMeterRates",
   "Uniform2752FinalPFixedRow",
   "Uniform2752FinalPFixedRowLP",
   "Uniform2752FinalPForecast",
