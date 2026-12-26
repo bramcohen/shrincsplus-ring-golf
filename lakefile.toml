@@ -3078,6 +3078,7 @@ globs = [
   "Uniform2752FinalPMeanOK4",
   "Uniform2752FinalPOuterDecoderP",
   "Uniform2752FinalPOuterTierP",
+  "Uniform2752FinalPOuterWiredP",
   "Uniform2752FinalPPinnedBounds",
   "Uniform2752FinalPPinnedBounds92",
   "Uniform2752FinalPPinnedCells",
