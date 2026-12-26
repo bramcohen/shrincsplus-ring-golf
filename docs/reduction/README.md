@@ -36,6 +36,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Shared leaves](Uniform2754WorkerThreeRefresh.md) | Paper, unrefereed. | Keep an unread shared leaf fresh until the bottom-up scan reaches it. Count the addresses locked by earlier reads. |
 | [Mixed block](Uniform2754WorkerThreeMixed.md) | Paper, unrefereed. | Average a marker at the same target as the padded book. Keep the forbidden fee through overflow and add the single warm shifts. |
 | [Mixed rows](Uniform2754WorkerThreeMixedRows.md) | Paper, unrefereed. Reproduced 5,565,024 exact coefficients. | Check ordinary, send and entry terms before the signed sum, including the last degree of an entrant. |
+| [Pending sites](Uniform2754WorkerThreePending.md) | Paper, unrefereed. Checked 300,000 local comparisons and eight full-ring examples. | Project sides and joint pins onto actual histories. Carry every unfinished child through the next boundary and guard. |
 | [Pins](Uniform2754WorkerThreePins.md) | Paper, unrefereed. Reproduced 28,672 early positions, 20,500 endpoint pairs and 3,066 right-edge outcomes. | Project the pin law onto distinct owners and see when the right endpoint's turn is forced. Keep pending tests on their conditional slices. |
 | [Sampling](Uniform2754WorkerThreeSampling.md) | Paper, unrefereed. Finite example reproduced. | Construct a dispatch for the sampling law. Check the joint law, the tier bound and the leaf-label condition for replay. |
 | [Threshold](Uniform2754WorkerThreeThreshold.md) | Paper, unrefereed. Interval arithmetic reproduced. | Compare the sufficient installed estimate with the necessary one for the physical comparison. |
@@ -122,6 +123,7 @@ python3 -IB scripts/Uniform2754WorkerThreeHighWalk.py 20 21 22 23 24 25 26 27 28
 python3 -IB scripts/Uniform2754WorkerThreeWalkSum.py
 python3 -IB scripts/Uniform2754WorkerThreeFourReceipt.py --rows
 python3 -IB scripts/Uniform2754WorkerThreeMixed.py --sample
+python3 -IB scripts/Uniform2754WorkerThreePending.py
 python3 -IB scripts/Uniform2754WorkerThreeIncoming.py
 python3 -IB scripts/Uniform2754WorkerThreeWitness.py --weighted-onset
 python3 -IB scripts/Uniform2754WorkerThreeCheckSize.py 19 20 21 22 23 24 25 26 27 28
