@@ -3093,6 +3093,7 @@ globs = [
   "Uniform2752FinalPFundedOffPointG",
   "Uniform2752FinalPFundedOffset",
   "Uniform2752FinalPFundedPoint4",
+  "Uniform2752FinalPGuardFee",
   "Uniform2752FinalPHeaderWindows",
   "Uniform2752FinalPHfeeExpand",
   "Uniform2752FinalPHistoryCard",
