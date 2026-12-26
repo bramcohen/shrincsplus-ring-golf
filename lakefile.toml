@@ -2032,6 +2032,7 @@ globs = [
   "ExtendedFinish",
   "ExtensionSplit",
   "Extensions",
+  "ExtractRun",
   "ExtractWindow",
   "FaceWide",
   "FailVerificationPaths",
