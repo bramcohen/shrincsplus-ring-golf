@@ -51,8 +51,10 @@ theorem lastLaw (hu : Width u) (hw : (w.site 0).val < u)
       (fun e => z₈ * pairRate (v.after 8 (.plain l) true) u none o e) := by
   cases o with
   | none =>
-    simp only [pairRate,Wide.pairStatus,Wide.nameAfter,←Wide.normalScale]
-    exact qualified hu hw (Wide.smaller next sub)
+    simp only [pairRate,Wide.pairStatus,Wide.nameAfter]
+    have h := qualified hu hw (Wide.smaller next sub)
+    rw [Warm.normalScale] at h
+    exact h
   | some t =>
     obtain rfl := dark t rfl
     change Paired.History p key w R 9 z₈ v at next
