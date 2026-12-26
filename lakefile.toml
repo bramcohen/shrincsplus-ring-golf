@@ -3310,6 +3310,7 @@ globs = [
   "Uniform2752LowerLayerCost",
   "Uniform2752LowerReturn",
   "Uniform2752MomentOffset",
+  "Uniform2752MomentOffsetAdd",
   "Uniform2752Network",
   "Uniform2752NetworkClash",
   "Uniform2752Node",
