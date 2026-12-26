@@ -35,6 +35,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Cut](Uniform2754WorkerThreeCut.md) | Paper, unrefereed. Reproduced 24,572 pin geometries and 81,640 label counts. | Bound off-center contributions at an interior cut. Charge the later grant and pair costs without multiplying two uses of one site. |
 | [Witness](Uniform2754WorkerThreeWitness.md) | Paper, unrefereed. Includes direct checks of the count and an exact two-day exception. | Sum ordered witnesses without rejecting other candidates. Check the one-center shift, the exit jump condition and the first active block. |
 | [Incoming](Uniform2754WorkerThreeIncoming.md) | Paper, unrefereed. Reproduced 3,394,028,800 block thresholds. | Use the extra center for a chosen last pair. Keep the two turns together when a direct grant or another pair suffices on the next day. |
+| [Pending sites](Uniform2754WorkerThreePending.md) | Paper, unrefereed. Checked 300,000 local comparisons and eight full-ring examples. | Project sides and joint pins onto actual histories. Carry every unfinished child through the next boundary and guard. |
 | [Four retained layers](Uniform2754WorkerThreeFourReceipt.md) | Paper, unrefereed. Reproduced 26 direct rows. | Combine the repaired pair rate with the terminal continuation. The installed model and the terminal rows need certification. |
 | [Shared leaves](Uniform2754WorkerThreeRefresh.md) | Paper, unrefereed. | Keep an unread shared leaf fresh until the bottom-up scan reaches it. Count the addresses locked by earlier reads. |
 | [Mixed block](Uniform2754WorkerThreeMixed.md) | Paper, unrefereed. | Average a marker at the same target as the padded book. Keep the forbidden fee through overflow and add the single warm shifts. |
@@ -126,6 +127,7 @@ python3 -IB scripts/Uniform2754WorkerThreeWalkSum.py
 python3 -IB scripts/Uniform2754WorkerThreeFourReceipt.py --rows
 python3 -IB scripts/Uniform2754WorkerThreeMixed.py --sample
 python3 -IB scripts/Uniform2754WorkerThreeIncoming.py
+python3 -IB scripts/Uniform2754WorkerThreePending.py
 python3 -IB scripts/Uniform2754WorkerThreeWitness.py --weighted-onset
 python3 -IB scripts/Uniform2754WorkerThreeCheckSize.py 19 20 21 22 23 24 25 26 27 28
 python3 -IB scripts/Uniform2754WorkerThreeTrace.py
