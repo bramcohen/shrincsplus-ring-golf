@@ -98,7 +98,7 @@ private theorem grid_le {l : Line} (pos : 0 < l.scale) {i u n : ℕ}
       exact (mul_le_mul init z_squared (sq_nonneg z)
         (div_nonneg (Nat.cast_nonneg _) positive.le)).trans (up_le u once)
 
-private theorem bill {m d a b q t : ℕ} (hm : 0 < m) (ha : 0 < a)
+theorem bill {m d a b q t : ℕ} (hm : 0 < m) (ha : 0 < a)
     (hd : d*b ≤ a) (cost : rate a scale q) (slope : rate (a+b) a 1)
     {x : ℝ} (hx : x ≤ (t:ℝ)+d) :
     (line m d a b).f scale (m*x) ≤ z^(q+t) := by
