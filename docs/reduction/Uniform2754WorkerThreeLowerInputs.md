@@ -459,6 +459,73 @@ resets the refusal count and enters with p, and Upper inputs
 §5 supplies the frame of the draw callback. This proves the
 menu premise in Selection as well as (2).
 
+### 3.3 Read ranges in the menu and opening
+
+Here are all 48 load sites in `[6da8,7164)`, grouped by
+the effective source of each load. This includes the
+reused code in the [root](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L830-L864)
+and [`chain`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L865-L883).
+In the table a triple is three LDs with offsets 0, 8, 16.
+Use the invariant just before each [side](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L750-L829)
+and the two cases of §3.2. The LDs and LWUs at a cache
+record always start from that record's **base**.
+
+| PCs | Bytes read | Sites |
+|---|---|---:|
+| `6e00,6e54,6ebc` | Byte of P(i), then bytes of P(h) in ROM | 3 |
+| `6e28,6e78,6ee0` | LD at +56 of half, then each quarter | 3 |
+| `6e30,6f60,6ff0` | LD at 4320 for p | 3 |
+| `6e88,6ef0,6f30` | LBU at 5121 twice and 5120 once for the cuts | 3 |
+| `6f24,6f28` | LWU at +48, +52 of the half for the quarter links | 2 |
+| `6f78,6f7c` | LWU at +16, +20 of the new tip for the half links | 2 |
+| `6f80..6f94` | Triple from each linked half | 6 |
+| `6fc0..6fc8,70a8..70b0,7114..711c` | Triple from 8256 for the three possible call sites | 9 |
+| `6ff8..7020` | LDs from x2+88 through x2+168 | 11 |
+| `7034..7048` | Triple from each row-two or quarter input | 6 |
+
+In the last row the two calls from `6eb8,6f20` pass
+row-two pointers separated by 32. The call at `6f4c`
+passes the quarter links just loaded from x31. All link
+values are below `2^32`, so LWU recovers the addresses
+without truncation. For the half loads of the root, x20
+is a tip entry in the selector, outside all menu banks.
+The two LWUs there follow both writes at `6e24`,
+one per side, even on a hit. They recover the two aligned
+addresses at V(z) plus a multiple of 64. No load uses
+the pointer to a mark.
+
+During a menu call the only writes into a cache record are
+
+* SW at `6e74,6edc` to half offsets 48 and 52 and at
+  `6e80,6ee8` to quarter offset 48,
+* SD at `7140,7144,7148` through x30 to offsets 24, 32, 40,
+* SD at `7150,7154,7158,715c` through x22 to 0, 8, 16, 56.
+
+Changing the ticket can change x23 and hence x29 at
+`7028`. The comparison at `713c` then changes which
+iteration takes the three mark stores. Both branches
+reach `714c` with the same base and current degree. No
+request reads those stores. The three HASH inputs are
+the 64 bytes at 8192, fully accounted for by the packet
+argument of §3.2. The owner search outside the menu
+uses only control, frames, entries, pointer lists and
+the specified ports and callback inputs of Selection
+§§2–5 and Upper inputs §5. In particular the owner
+entry list starts at `0x104000`, beyond the active
+banks even at d=6. This excludes an intervening read
+of a mark by the caller too.
+
+**Change at opening.** In
+[`opening`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L902-L921) through
+`744c` exclusive, the 13 load sites are two route bytes
+at `73c4,7400`, two tip links at `73d8,73dc`, two quarter
+links at `7414,7418`, the two triples at `73e8,73f0,73f8`
+and `7424,742c,7434`, and the nonce at `743c`. Here the
+triples use **24, 32, 40** from the opposite half and
+quarter. The opening can depend on the requested ticket.
+The successful pair and its examined history are already
+fixed at this point.
+
 ## 4. Replay at fixed p
 
 Compare two paid visits at the same p. Keep the key and h
@@ -787,3 +854,30 @@ are tests of the subordinate routines and recurrences.
 They do not require a successful global search or supply
 a new Lean theorem, a total signing price or an
 observed-win bound.
+
+### 7.1 Checking the cache offsets
+
+For the additional [menu reader](scripts/Uniform2754WorkerThreeMenuReads.py)
+use the same image and directory.
+
+```sh
+git show a37ff80d8f24f108da3adcf070232593c1848c4c:src/SignImage2752.lean |
+  python3 -IB scripts/Uniform2754WorkerThreeMenuReads.py
+```
+
+The check reassembles every load listed in §3.3 and
+the 14 stores with base other than x2 and x10. It then
+runs the 64 pairs of cuts on full menus for the three
+heights using artificial row-two endpoints. Each cache
+read is checked for its owner, offset and size. For one
+menu of t entries, let H be `l(t)+r(t)` of §3.1. Expect
+two half flag reads and six half endpoint reads per
+entry. For each new half there are two quarter flags,
+two quarter links and six quarter endpoint reads. The
+quarter computations read row two outside the bank.
+This gives `8t+10H` cache loads. With t=616,274,211 and
+H=50,34,30 respectively, the total across all cut pairs
+is 636,672, none intersecting a mark. At 3,072 openings
+there are nine cache reads each, including six mark
+words, totaling 27,648. Both counts agree with the
+executions on Python 3.11 and 3.14.
