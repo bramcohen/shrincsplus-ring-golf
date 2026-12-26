@@ -1982,6 +1982,7 @@ globs = [
   "DisjointBuffersMono",
   "Divergence",
   "DivideMem",
+  "DivideSpan",
   "DrawArithmetic",
   "DrawArithmeticCode",
   "DrawResidualExample",
