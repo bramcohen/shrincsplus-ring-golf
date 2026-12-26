@@ -2148,6 +2148,7 @@ globs = [
   "HypertreeLeafExample",
   "HypertreeLeafSteps",
   "ImageShortValid",
+  "Images2752",
   "Increment",
   "InitialStateStackPointer",
   "InitialStateZero",

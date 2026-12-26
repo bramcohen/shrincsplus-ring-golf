@@ -12,7 +12,7 @@ checking time and memory. `docs/SKELETON.md` derives that certificate from the i
 proved, through the theorem `certificate_of_leaves` in `src/Uniform2754Skeleton.lean` (on branch bramcohen/skeleton, not on main; not yet publicly readable). Most of
 the proof work stated so far is in the `security` field: six price inequalities for the few-time signature,
 booked in μG on the price sheet, and one reduction, stated as a single theorem in
-`docs/SECURITY_LEAF.md`. None of the eight fields, `security` included, is concluded on public main for any candidate. No images exist yet for the 2,752 candidate or for the 2,753 line it is ported from, and the verify image, which carries three of those fields, has no whole-run theorem (section 3).
+`docs/SECURITY_LEAF.md`. The [three executable images](Images2752.md) form a single 2,752-byte submission with a Lean admission proof. Full verification bounds and the remaining certificate obligations are open (section 3).
 
 **Current focus (25 December): the 2,752-byte candidate only.** Its parameters are K = 5713,
 T = 75723, hypertree digit sums 435, 396, 434, 397, and a modelled 2,257 verify hash calls. The
@@ -79,7 +79,7 @@ rest on such a leaf alone). `[~]` partly there: the note says how (written
 but conditional, on a branch, building, or proved only for the 2,754 / 2,755 design).
 `[ ]` not done. Only `[x]` counts.
 
-**Count, 25 December: 49 of 358 leaf items checked, 137 more partly there, 172 not done (section 3 was re-read against source and expanded on 25 December).**
+**After the image runs on 26 December, 52 of 358 leaf items are checked, 137 more are partly there and 169 are open.**
 Leaf items are the lines with no sub-items under them: a checkbox line is a leaf unless the next checkbox line below it is more deeply indented (plain bullets and prose in between are ignored).
 
 **How leaves get expanded.** A leaf is split until each piece is one of two things: one
@@ -167,7 +167,7 @@ Stages, in order, per part: **approach** (a route is chosen), **estimate** (a fi
 | T7 | Hypertree failure laws at 2,752 (2.3) | math at 2,753, unread | the seven subset laws restated for sums 435, 396, 434, 397 with the cut in the top tree; one Lean model treats the top tree as uniform width 43 | unassigned |
 | T8 | Give-up leaf, 2⁻³⁹⁵ (3.2) | Lean down to one condition | `gives_up_joint_of_image_off` is proved from an image instance, four layout facts and three footprint conditions. The row cover (`RowsCoverOff`) has no argument on paper yet: rows from a footprint, ready table to shortage bounds, rows read from the base. An audit found it false as stated wherever fixed base rows decide a visit's failure at a good table, so the statement itself may have to change. On 26 Dec the footprint condition itself was found false for the natural footprint (the carry leaf read before a failing stage is in the tree the next stage searches, confirmed from the image); a weaker scan form that adds no probability term is proposed on the honest-side page | math worker; second reader; auditor |
 | T9 | Join collisions, 2⁻⁸⁶ and 2⁻⁸⁰ (3.2) | Lean, conditional | a real tree construction: level plans for the lower trees are on main; the address map, the selection as a function of the view and the per-join facts are not written, on paper or in Lean | writer |
-| T10 | Program images (1.7, section 3) | none | no 2,752 image exists and this machine has no toolchain for one. Verify is modelled at 2,257 blocks, the allowance, and never measured. No evidence supplies the keygen budget for an image; the deterministic bound of the earlier lineage (491,162) exceeds the budget (395,263) | lead; needs a toolchain |
+| T10 | Program images (section 3) | [RV64 images and Lean admission](Images2752.md) | Accepted runs used 2,257 blocks in the 128-case test. Whole-run bounds and compression moments are open. The sample signing exponential equivalent exceeds its budget parameter. | lead |
 | T11 | Estimate of true security at 2,752 (1.6) | estimate at 2,753 only | the few-time study parameters and a rerun at K = 5713 | unassigned |
 | T12 | Submission gates (section 4) | held behind the proof | size, time and memory; no route to fit is demonstrated | held |
 
@@ -640,11 +640,11 @@ Groups 1 to 4 of the six in `docs/SECURITY_LEAF.md` are 2.2.3 to 2.2.6 below; gr
 
 ## 3. The other certificate fields (statements about the three program images)
 
-`Certificate` has eight fields (`src/ShrincsGolf/Statements.lean:69-78`). `security` is in section 2; this section covers the other seven. None of the seven is concluded on public main for any candidate. The 2,752 candidate's figures below are the reproducer's (private repository), and except where marked they are by model: no candidate image exists, so none was measured.
+`Certificate` has eight fields (`src/ShrincsGolf/Statements.lean:69-78`). Section 2 covers `security`. The other seven refer to the same submission. [Images2752.lean](../src/Images2752.lean) proves admission for the concrete programs and the numerical inequality for the proposed cycle limit. [Measured results](Images2752.md#measurements-on-the-exported-images) use the exported images. Earlier model figures below retain their original assumptions.
 
 ### Shared prerequisites and results (25 December)
 
-(i) All seven fields refer to the three RISC-V images of a single `Submission` (`src/ShrincsGolf/Programs.lean:13`). The 2,752-byte size is defined in `src/Verification2752.lean`. No image at the target size exists on public main. The old 2,755 images exist only in the excluded `Alias29Images` / `Alias29Sections` (`tables/EXCLUDED.csv:215`, :218). Their generator is unknown (`tables/README.md:87`, :106).
+(i) [Images2752.lean](../src/Images2752.lean) defines `Alias29.U2752.images2752` using the 2,752-byte size and the three program images. The generator and verifier reuse selected routines from the public [2,755 image](../src/Alias29Images.lean).
 (ii) `verificationCycles`, `verificationCompressionLimit` and the verify part of `termination` all hang on one theorem: a whole-run theorem for the verify image over arbitrary inputs and every hash function.
 (iii) `completeness` and `compressionBudgets` use the lazy oracle. The fixed-hash transfer in 3.0.8 covers both statements. The candidate still needs bounds on the probabilities and moments.
 
@@ -654,19 +654,19 @@ Reuse layers for new images (unchanged from the 24 Dec read): (a) generic machin
 
 - [ ] 3.0 Shared prerequisites at the 2,752 candidate
   - [x] 3.0.1 `Alias29.U2752.size` and `legal` in [Verification2752.lean](../src/Verification2752.lean) give `Sizes` at 2,752 bytes and prove `Sizes.Valid` by `decide` (on `main`, isolated build 25 Dec, no premises).
-  - [ ] 3.0.2 The keygen image at 2,752 (generator run with checksum manifest, per "How leaves get expanded")
-  - [ ] 3.0.3 The sign image at 2,752 (same)
-  - [ ] 3.0.4 The verify image at 2,752 (same)
-  - [~] 3.0.5 [Admission2752.lean](../src/Admission2752.lean) defines `Alias29.U2752.submission` for three supplied images. It reuses the 2,753 offsets of 0, 32, 48 and 80 for the secret key, public key, message and signature. The 2,752-byte signature ends at offset 2,832. [InputLayout2752.lean](../src/InputLayout2752.lean) proves that each image below the byte limit starts with its exact inputs, embedded data intact, entry PC 4,096, stack pointer at `dataBase` and all other registers zero. `signature_byte` covers every verify byte, including malformed signatures. The images in 3.0.2 to 3.0.4 still need to use these offsets.
+  - [x] 3.0.2 [Keygen](KeygenImage2752.md) at 2,752. The [generator](../generators/keygen_image_2752.py) emits [KeygenImage2752.lean](../src/KeygenImage2752.lean). The [manifest](../data/KeygenImage2752.sha256) covers source, 2,856 bytes of code and empty data.
+  - [x] 3.0.3 [Sign](SignerImage2752Run.md) at 2,752. The [generator](../generators/sign_image_2752.py) emits [SignImage2752.lean](../src/SignImage2752.lean). Its [source checksum](../data/SignImage2752.sha256) and the [binary checksums](../data/Images2752.sha256) cover the 76,240-byte image.
+  - [x] 3.0.4 [Verify](VerifierImage2752.md) at 2,752. The [exporter](../tools/export_images2752.lean) checks and writes [VerifierImage2752.lean](../src/VerifierImage2752.lean)'s 114,992-byte image. [Checksums](../data/Images2752.sha256) cover all six code and data files.
+  - [~] 3.0.5 [Admission2752.lean](../src/Admission2752.lean) defines `Alias29.U2752.submission` for three supplied images. It reuses the 2,753 offsets of 0, 32, 48 and 80 for the secret key, public key, message and signature. The 2,752-byte signature ends at offset 2,832. [InputLayout2752.lean](../src/InputLayout2752.lean) proves that each image below the byte limit starts with its exact inputs, embedded data intact, entry PC 4,096, stack pointer at `dataBase` and all other registers zero. `signature_byte` covers every verify byte, including malformed signatures. [Images2752.lean](../src/Images2752.lean) uses these offsets for all three concrete images and proves the combined size of 194,088 bytes.
   - [~] 3.0.6 [`verify_whole_run`](../src/VerificationWholeRun.lean) proves the block and cycle bounds and rules out `.unfinished` when the combined allowance is below `CYCLE_LIMIT` and `CheckedVerify` holds. The missing image proof must decompose every initial verify state, including malformed inputs, into [segments](../src/VerificationSegment.lean). Each segment uses ordinary `Steps`, a valid HASH with a continuation for every answer, or an exit. Halt and fault paths retain all prefix charges. At the old ordinary allowance, `verify_at_old_allowance` supplies the premises of `of_run_bounds` given this decomposition and the digit inequality in 3.6.
   - [~] 3.0.7 [`verify_count_input_independent`](../src/VerificationWholeRun.lean) gives a single layout upper bound for every hash and input given a `CheckedPath` per input. The ordinary allowance may vary. The decoded coordinates can depend on the first answer, but the root and hypertree share them. Each HASH pays `Query.blocks`, including multi-block queries. It remains to check the actual layout and paths against the image (3.0.4). Independent read, 25 Dec: this is not a separate obligation from 3.0.6 (`verify_whole_run` already gives compressions ≤ `p.blocks` from the same `CheckedVerify`); the bound is `p.blocks`, and reaching 2,257 also needs the digit sums through `fits_iff`. Two points to watch when the image exists: the hash segment asks for a continuation for every answer at each call independently, and the stage budgets are fixed bins that a query cannot straddle, which matters with zero spare.
   - [x] 3.0.8 [HonestOracleEager.lean](../src/HonestOracleEager.lean) proves `Alias29.Contest.withRandomOracle_eager` (on `main`, isolated build 25 Dec, standard axioms, no premises; read independently 25 Dec). The content is the existing `shared_eager` (`src/Alias29ColumnContest.lean:243`); `footprint` (:185) is a finite set for every program, so a suitable table always exists. It gives equality of distributions for any finite superset of the lifted program’s footprint. `fixed_liftM` handles fixed answers and VCVio’s `simulateQ_add_liftM_right` routes the lazy simulation. No finiteness assumption on `Query` is needed.
 
 
 
-- [ ] 3.1 `admission` at the 2,752 candidate
+- [~] 3.1 `admission` at the 2,752 candidate
   - Type (`src/ShrincsGolf/Statements.lean:13-18`): `sizes.Valid` (S ≤ 2^14, `src/ShrincsGolf/Parameters.lean:97`) and for each program `Image.Valid` (`src/ShrincsGolf/Riscv.lean:45`): `4·#code + #data` below 2^20 and `LayoutValid` (`src/ShrincsGolf/Riscv.lean:40`), i.e. message 32, secret key 32, public key 16 and signature S buffers 8-aligned, pairwise disjoint, ending at or below `dataBase` (`src/ShrincsGolf/Riscv.lean:27`) of each image. Decidable, quantifies over nothing.
-  - [~] [`admission_iff`](../src/Admission2752.lean) reduces admission for 3.0.5 to three strict size checks, one per image. The layout is valid whenever the image is under 2^20 bytes. `admission_of_lengths` lets the generator supply upper bounds on code words and data bytes so the final arithmetic check only needs six numbers. Actual image lengths are still missing.
+  - [~] [`admission_iff`](../src/Admission2752.lean) reduces admission for 3.0.5 to three strict size checks, one per image. The layout is valid whenever the image is under 2^20 bytes. `admission_of_lengths` lets the generator supply upper bounds on code words and data bytes so the final arithmetic check only needs six numbers. [`images2752_admission`](../src/Images2752.lean) applies the three concrete size bounds with no hypotheses. Kernel replay and the standard axiom audit passed.
 - [ ] 3.2 `completeness`
   - Type (`src/ShrincsGolf/Statements.lean:20-22`): for every secret key, `1 − FAILURE ≤ Pr[= true ∣ withRandomOracle (everyMessageSucceeds sk)]` (written here with U+2223; the source has the ASCII bar), FAILURE = 2^-128 (`src/ShrincsGolf/Parameters.lean:43`); `everyMessageSucceeds` (`src/ShrincsGolf/Programs.lean:107`) runs keygen, sign and verify on all 2^256 messages under one oracle.
   - [~] Near-suppliers at the 2,755 image (read 24 Dec, not built): `keygenPhysical` (`src/Alias29SrVerified.lean:25`); `SignPhysical.run` (`src/Alias29SignPhysical.lean:29`) under `Links`; the union-over-messages tail `Alias29.Signing.cutoff_markov` / `cutoff_finite` (`src/Alias29Retry.lean:78`, :88), applied to the ideal 2,754 sign in `Bank.cutoff` (`src/Uniform2754ImagesCutoff.lean:17`), `readTail` (`src/Uniform2754ImagesSearchTail.lean:14`), `Kept.paid_tail` (`src/Uniform2754ImagesKeptAggregate.lean:40`, under `Ready`).
@@ -798,7 +798,7 @@ Bulk port (25 Dec): 364 further modules from the private tree, written out for t
     - [VerificationAcross.lean](../src/VerificationAcross.lean) addresses [the stage budgets in #61](https://github.com/bramcohen/shrincsplus-ring-golf/pull/61#issuecomment-8056843266). Each stage spends whole blocks and ordinary cycles from the remaining totals, in machine order. `AcrossExample.at_limit` checks a 2,256-block HASH followed by one block and rules out 2,257 followed by one. For `fixed_candidate_limits`, use `Across.close` at 2,257 blocks and at most 256,990 ordinary cycles for every input and hash. The image paths remain open.
 - [ ] 3.5 `verificationCycleLimit`
   - Type (`src/ShrincsGolf/Statements.lean:74-75`): `C ≤ S · 200` (`src/ShrincsGolf/Parameters.lean:24`). Ceiling 550,400 at S = 2,752.
-  - [~] `Alias29.U2752.verification` proves the cycle limit for `cycleBound = 542914` with 7,486 cycles to spare. Using this value in the certificate still requires 3.0.6.
+  - [~] `Alias29.U2752.verification` proves the cycle limit for `cycleBound = 542914` with 7,486 cycles to spare. [`images2752_cycle_limit`](../src/Images2752.lean) gives the numerical field for this submission. Proving that all runs obey that bound still requires 3.0.6.
 
 
 
