@@ -1,6 +1,6 @@
 # Upper leaves and screened offers at 2,752 bytes
 
-Unrefereed paper argument for
+Paper argument for
 [the sign image](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SignImage2752.lean#L322-L350)
 at `a37ff80d8f24f108da3adcf070232593c1848c4c`.
 This supplies the HT leaf data and the actual offer callbacks
@@ -535,6 +535,120 @@ digits before this copy. The HT callback for l is made by
 tree l−1, and the callback for l=0 is made by the owner
 tree. This order matters for deciding which digits are live.
 
+### 5.3 Two memory intervals across the calls
+
+The two live intervals have **different** lifetimes. With
+[the state layout](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L23-L35)
+and x2 fixed at `0x18d0`, the old carry occupies eight bytes
+at `0x18f0`, the refusal count starts at `0x18f8` and the
+full digit interval is `[0x42000,0x420b0)`. We need the
+carry through the accepting offer. We need the newly written
+digits from that offer until the corresponding reveal.
+
+**Trees preserve the carry.** Throughout
+[the launches](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L632-L661)
+the PAD resets at `1c78,1e00,1f64` store at offset 40.
+For the owner launch the same store is at `7164`. None
+of the code considered below writes register x2. The
+following table counts distinct store instructions, including
+all branch arms. HASH sites are listed separately. It uses
+the tree boundaries of §1 and [Selection §2](Uniform2754WorkerThreeSelection.md#2-layout-and-registers).
+
+| HT | Link and tree | Initialize | Seek through return | Leaves | HASH sites, search + leaves |
+|---|---:|---:|---:|---:|---:|
+| 0 | 2 | 15 | 46 | 38 | 2+2 |
+| 1 | 2 | 15 | 53 | 40 | 3+2 |
+| 2 | 2 | 15 | 53 | 38 | 3+2 |
+| 3 | 2 | 15 | 33 | 40 | 2+2 |
+
+The bases in the leaf interval have the following meanings
+at their stores. The bounds on each index are in §§2–3.
+
+* x10 points to the 64-byte packet at `0x2000`. HASH writes
+  32 bytes to a group slot from `0x4000` or to `0x2040`.
+* x28 points to the current four-byte limb of the group,
+  x8 to a coefficient at or above `0x5000`, and x20 to a
+  column endpoint at or above `0x6000`. The latter two
+  triples use displacements 0,8,16.
+* x3 points to the current leaf's 72 bytes at or above
+  `0x80000`. The mark stores through x24 and the HT3 word
+  through x6 start at or above `0x800000`. There is no
+  store or HASH in Multiply-add.
+
+In [initialization](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L468-L561)
+and [search](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L563-L904)
+the packet and ordinary reply again lie in `[0x2000,0x2060)`.
+At their stores x3 and x4 address control and a frame,
+respectively. x8 addresses an entry, x16 an earlier entry
+at the twin test, and x9 and x13 a cell of a pointer list.
+These uses follow from the append, filter and second pass
+invariants of Selection §§3–5. In particular a filter store
+uses an available pointer cell, never the numerical value of
+a child label as its destination. x3's largest displacement
+is 104, the last saved register. All these structures begin
+at or above `0x92000`. At [the callback](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L304-L432)
+the eight packet stores and HASH use `[0x4000,0x4060)`,
+`half` writes the digit interval and the only remaining
+store is at x2+40. The divide routine has no stores.
+On a return into search, the port and state invariants
+therefore suffice again. This proves carry preservation
+over an arbitrary number of calls, including a refusal.
+
+For the owner case the intervening ring computation also
+preserves the carry. By [Lower inputs §2](Uniform2754WorkerThreeLowerInputs.md#22-generated-loop-and-memory)
+the low writes end by 4192 or by 5184+8·46=5552, both
+below 6384, the decimal address of the carry. All other
+ring writes start at or above 8192. Its row-two copy is
+at `0x44000`. The three owner trees have 59,70,81 stores
+through initialization and 44 stores and one HASH each
+after that. Their packet and search bounds are as above,
+except that x9 can also point to an earlier entry for the
+tip twin test. The additional [menu](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L741-L884)
+writes live records or ports and saves just the words at
+x2+88 through x2+168. See [Lower inputs §3.2](Uniform2754WorkerThreeLowerInputs.md#32-cache-invariant)
+for the addresses. This proves preservation also from
+the HT0 path to its draw.
+
+**Paths preserve the accepted digits.** The accepting
+callback returns via the saved registers and the selected
+pair, with no later offer in this successful search. The
+HT paths write a new carry while the accepted digits
+must still be available. In the following table, [the path intervals](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L435-L540)
+are half open. The two right columns give the only stores
+through x2. The quotient cursor is x22.
+
+| Path | Interval | Stores | New carry | Save cursor |
+|---|---|---:|---|---|
+| HT3 | `1b48–1c78` | 9 | `1c60` | `1c74` |
+| HT2 | `1c9c–1d68` | 7 | `1d50` | `1d64` |
+| HT1 | `1e24–1f0c` | 7 | `1ef4` | `1f08` |
+| HT0 | `1f88–2054` | 7 | `203c` | `2050` |
+| Owner 4 | `71a4–7240` | 3 | none | `723c` |
+| Owner 5 | `725c–72f8` | 3 | none | `72f4` |
+| Owner 6 | `7314–73b0` | 3 | none | `73ac` |
+
+In every path there are two store sites for the ordinary
+quotient, with offsets 0,8 from x22 **after** subtracting 24.
+The cursor starts at F180 and visits only F179 down to F144
+as proved in [Signer slots §4](Uniform2754WorkerThreeSignerSlots.md#4-opposite-siblings).
+At an HT tip the pair of stores through x7 goes to F(140+l)
+and the store through x8 goes to F(134+l). The two extra HT3
+stores go to F139. Every F field is in `[0x70000,0x710e0)`.
+The x2 stores are at offsets 32 and 56. This accounts for
+every path store. Reading a node and dividing its value
+introduce no further writes. In particular **replacing the
+carry** for the next tree cannot affect the current digits.
+
+For a callback of layer l>0 the intervening path is HT(l−1).
+For layer zero the owner path is followed by
+[the opening](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L901-L921).
+Its seven stores have base x6 at F2, F3 or F138.
+Finally [`reveal`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L581-L630)
+only stores through x4 at the appropriate fields F48 to
+F133 across the four layers. Every successful route reads
+the accepted vector before reusing its storage. A refusal
+can overwrite the digits of a preceding hit.
+
 ## 6. Repeated visits
 
 Fix h and the signing key. Compare visits whose relevant
@@ -548,10 +662,14 @@ Here the last zero also equals `p / 2^37`. To check the
 range on a paid visit use the [four rectangles](Uniform2754WorkerThreeBytes.md#21-place-and-path-length)
 and [the sign indices](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SignHistoryReads.lean#L18-L22)
 from Signer slots §3. They give `lf₀,lf₂<512`,
-`lf₁<960+32=992` and `lf₃<312+100=412`. The stores
-at `16f0..16fc` put the four leaf numbers at the locations
-later used by the callback. The store of p at 4320 uses
-the disjoint fields in
+`lf₁<960+32=992` and `lf₃<312+100=412`. The [inherited decoder](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L287-L296)
+starts at `16dc`. LUI and ADDI set x5=4096, x31=4320.
+The two LDs at `16e4,16e8` fetch the reply words at
+4160 and 4168. ANDI at `16ec` extracts lf₀ into x7. Four
+SDs at `16f0..16fc` take x7,x16,x13,x12 to x31 plus
+8,16,24,32. The shifts at `1700,1708,1710` place the
+last three indices above lf₀ in order. The ORs and
+SD at `1718` put p at 4320 using the disjoint fields in
 [the metadata](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29FieldMeta.lean#L8-L41).
 Thus
 
@@ -616,13 +734,13 @@ induction.
 For `l=1,2,3` this argument also proves that the successful
 digit vector D at fixed `σ_l` is the same at each such
 issue. Indeed it is the one accepted by the very same
-search of tree l−1. For `l=0` the identical conclusion
-follows **if** at fixed p the successful owner search
-is invariant under changes of the ticket, in particular
-its effective emitted root values and choices. In this
-last case the owner and ring need a separate argument.
-The result for higher layers does not rely on equal
-ticket data lower down.
+search of tree l−1. For `l=0` the argument needs owner stability at p.
+[Lower inputs §4](Uniform2754WorkerThreeLowerInputs.md#4-replay-at-fixed-p)
+proves it under that note's entry assumptions. It uses
+only the preceding results through the HT0 tree, its path
+and the resulting carry, before invoking the owner search.
+Thus no equality of HT0 offer histories was used to fix
+that carry.
 
 These claims concern successful calls and their data.
 They do not require equality of running time or imply
@@ -655,14 +773,69 @@ python3 -IB scripts/Uniform2754WorkerThreeUpperInputs.py \
   --image --export "$out" < "$root/src/SignImage2752.lean"
 ```
 
-This compares both binaries, the 49 labels of Signer slots
+The Upper inputs command compares both binaries,
+the 49 labels of Signer slots
 and the 35 labels used here, with overlap. It checks all four
 sets of addresses in §1. The instruction check also separately
 encodes the 47 words at `1460`, the 15 at `20b0`, all four
 17-word bucket loops, both count callers and the narrow loop
 with its setup. That covers 130 inherited and 26 startup words.
 
-[The check](scripts/Uniform2754WorkerThreeUpperInputs.py)
+The [generator](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L8-L17) uses
+unqualified imports of three neighboring Python modules.
+Run that one command without `-I` so that Python places
+the script directory on the import path. `-B` suppresses
+bytecode files. The checkers put their own directory on
+the path explicitly and can run isolated.
+
+For [the write and register check](scripts/Uniform2754WorkerThreeUpperFrames.py)
+reuse this output and the same pinned source root.
+
+```sh
+python3 -IB scripts/Uniform2754WorkerThreeUpperFrames.py "$root" "$out"
+```
+
+In addition to the reconstruction it compares 431 words
+against the original `Sign.code` in
+[the alias image](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29Images.lean), little-endian.
+The source intervals below are half open. The four leaf
+stores in §6 are **inside** the second inherited interval.
+
+| Old signer | Assembled start | Words per copy |
+|---|---|---:|
+| `2644–268c` | `151c` | 18 |
+| `2804–2c70` | `16dc` | 283 |
+| `2c70–2d2c` | `1460` | 47 |
+| `2d74–2db8` | `2230,278c,2d54,32b0` | 17 |
+| `2e00–2e3c` | `20b0` | 15 |
+
+The static scan covers 6,761 instructions in `151c–1564`,
+`1b48–621c`, `69cc–74a4` and `74c0–8c70`. For every store
+it tests the base register, signed offset and width against
+the extent of its object. It counts HASH sites separately
+and checks that no instruction writes x2. The proof of what
+each base points to on the actual run uses §5.3.
+
+In the executed fixtures the checker tests each memory
+write, including the HASH stub's, for overlap with the
+protected intervals. It checks the count registers at all
+6,352 stores and the metadata registers at 2,025 decoder
+entries. The 8,800 offer runs include 8,730 hits. The reader
+checks the two pointers, remaining rank and 128-bit product
+in the bucket comparison. It counts 1,802,292 bucket skips,
+2,889 on equality. It then checks the two inputs to `half`,
+3,798,486 digit comparisons and 188,124 digit stores. The
+7,048 path fixtures from Signer slots made 150,104 stores,
+all to fields or the two state words. These are counts from
+synthetic inputs. They do not prove reachability from a
+successful signature.
+
+Python 3.11 and 3.14 took 75.62 and 75.61 seconds on arm64,
+with respective peaks of 47,218,688 and 50,102,272 bytes.
+The output SHA-256 in both runs was
+`1b3f53b5893889defeae4cd66807f62cd849b90f9b0654236db85aee49b7d583`.
+
+[The original check](scripts/Uniform2754WorkerThreeUpperInputs.py)
 uses the local instruction reader from Signer slots and the
 schedule in Upper cuts. It checks 96 multiply-add inputs
 including three corrections. In the notation of §2.1 the
