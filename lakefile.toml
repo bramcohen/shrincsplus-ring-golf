@@ -3078,6 +3078,7 @@ globs = [
   "Uniform2752FinalPFundedOffset",
   "Uniform2752FinalPFundedPoint4",
   "Uniform2752FinalPHeaderWindows",
+  "Uniform2752FinalPHypertreeDominance",
   "Uniform2752FinalPInsert",
   "Uniform2752FinalPInterval",
   "Uniform2752FinalPJoin",
