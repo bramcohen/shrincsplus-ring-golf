@@ -396,6 +396,32 @@ since [`Prices.low`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8
 uses their sum with the 0.123 fee. No separate warm bound of
 951.624 follows from the 958.914184783 direct estimate.
 
+In particular the late input to **both Ra and Rp** is conditional.
+Use [`pooled_split`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDpPooled.lean#L15-L24)
+and the following three bounds in ticks.
+
+| Component | Ceiling | Evidence required here |
+|---|---:|---|
+| Direct | 665,816,948 | [Paper calculation](Uniform2754WorkerThreeLate.md), unrefereed. The [Lean route](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDpDirectBound.lean#L1-L10) imports the generated `DpDirectFees`, absent from the source snapshot. |
+| Projected | 89,133,172 | [Integer plans](Uniform2754WorkerThreeLateProjection.md#exporting-the-integer-plans), with the plan proof still unrefereed. The export supplies 50 groups and 447 prices. Certification requires checking their suffix chains, tariffs and sum. |
+| Incomplete | 384,789,314 | [`weightedIncompleteClosed`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDpIncompleteClosed.lean#L1-L27) has no hypotheses in its statement. Its dependencies do not build from the bare source snapshot. We have no clean build of this theorem here. |
+
+One concrete missing dependency in the last row is
+`Uniform2754LateProductRateCellsA0`. Follow
+[Certified](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateProductRateCertified.lean#L1-L2)
+to [Lift](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateProductRateLift.lean#L1-L2)
+to [Checked](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754LateProductRateChecked.lean#L1-L7).
+The third import there has no corresponding source in the
+pinned `src/` tree.
+
+Thus 1,139,739,434 uses two paper arguments and a Lean theorem
+whose build remains to be supplied. The existing
+[`weightedLateAt`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDpWeightedClose.lean#L1-L14)
+imports the generated `DpSharedRows` and fixes its projected
+term at 89,609,654. It cannot supply the tighter premise by
+itself. Even with the tighter rows generated, apply the
+splitting identity to the three bounds to get the exact sum.
+
 Keep the indicated case's ordinary inputs and change only the
 repair, tail and ceilings as follows. In each row the last
 column is the least integer margin over G–O after rounding down.
