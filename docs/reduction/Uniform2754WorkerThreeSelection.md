@@ -138,7 +138,14 @@ frame, x7 the phase (initially zero), x26 the accumulated
 duplicate flag (zero), x27 the constant 131 and x28 the last
 frame. [`_ports`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L554-L561)
 sets x5=0, x10=8192, x11=64, x12=8256 and word 1 of the
-request to the tree number, or p for owner. The root control
+request to the tree number, or p for owner. In particular
+[`PACKET`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L101-L108)
+is `0x2000` in the signer tree routines. In each
+[owner entry](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/owner_image_2752.py#L143-L150)
+the six words starting 24 bytes after Begin set x5 to
+zero, x10 to 8192, x11 to 64 and x12 to 8256, load p at
+x3+8 and store it at 8200. The respective first PCs are
+`74d8`, `7c40` and `8424`. The root control
 area holds the link, tree number and offer counter. In HT0
 through HT2 the initial counts are 898520, 1090041, 1328199.
 For owner the count is 722181.
@@ -209,11 +216,26 @@ x20 takes the old END, x9 takes z, and x21 starts at zero.
 [Each side](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L766-L829)
 installs its link at x20+16 or x20+20. A hit goes to
 `next_side`. Misses can invoke the chain routine, whose
-requests have low byte 231. Both routes advance x21 once,
-so the loop ends after side one, even for two hits.
+requests have low byte 231. In fact **every miss** runs
+[these two stores](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L777-L783)
+at `6e3c` and `6e40` before any chain call. They set
+words 0 and 2 to `(p << 8) OR 231` and zero. The
+[chain](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L865-L883)
+writes packet words 1 and 3–7 at both the pair and unary
+sites, leaving 0 and 2 alone. Its other stores are at x30
+and x22 in the cache. Its only HASH sites are `70a4` and
+`7110`, copies of the old `3104` and `3168` calls.
+Both hit and miss routes advance x21 once, so the loop
+ends after side one, even for two hits.
 [The straight-line exit](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L830-L864)
 forms `Root.packet` from these links, calls HASH once at
 PC `6fbc` and writes the projection at x20 and x20+8.
+Here `6f78` and `6f7c` load the links into x6,x7.
+The inherited `[3094,30ac)` block at `[6f80,6f98)`
+is six LDs with offsets 0, 8 and 16 from x6 into
+x13–x15, then the same offsets from x7 into x16–x18.
+It issues no call. The two high bits and kind 1280
+are installed before the four low-word stores.
 The return at `7024` supplies the two words in x15,x16
 and restores x8. The tip then compares older records and
 advances END by 32 before it can return to `seek` or `resume`.
@@ -413,9 +435,11 @@ for equality. At a nonroot site the code handles a match as follows.
    **before** `saved` transfers to `use` with x7=2.
    In both cases `use` writes the pointer, increases
    USED by four, then loads `STOP=OUT+4c`. Only
-   `t+1<c` can continue the scan. Equality jumps to
-   `filter` without another request. In HT3 this sequence
-   is at PCs `5d60` through `5d78`. At most c extra
+   `t+1<c` can continue the scan. In HT3 the pointer
+   sequence starts at `5d60`. On equality the BLTU at
+   `5d74` falls through to the unconditional jump at
+   `5d78`, reaching `filter` at `5d84` without another
+   request. At most c extra
    appends fit below OUT, including the last candidate.
    No issued match is lost at the limit.
 
@@ -579,8 +603,16 @@ accepting return. In these seven first-pair walks the
 return agree in order with direct recursion. They include
 exactly one final owner root request at each of the
 16+32+64 owner tips in the three walks, checked by tag
-and word 1. No global claim about traversal order on other
-inputs is needed.
+and word 1. In these cold menus the check observes one
+call at `6fbc`, six at `70a4` and 42 at `7110` per
+owner. It checks the ports and fixed words on each
+occurrence. It also checks the instructions of HT3 Seek
+and `use`, the owner port setup, the two miss stores,
+all three menu call sites and the chain packet store
+offsets. The four inherited pieces are compared to their
+copies in the signer row loop checked against the old
+words in [Ring and owner trace §5](Uniform2754WorkerThreeRingTrace.md#5-reproduction-and-scope).
+No global claim about traversal order on other inputs is needed.
 
 A second local test takes the HT3 join at heap index 256
 with two five-entry tips. For each of the 14 possible

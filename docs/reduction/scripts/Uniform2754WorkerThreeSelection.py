@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from Uniform2754WorkerThreeRingTrace import branch, bor, imm, ld, lui, sd, shl
 from Uniform2754WorkerThreeSignerSlots import (
     Image,
     SIZE,
@@ -122,6 +123,90 @@ def header(k, j):
     return (512 + (k << 12) if k < 4 else 1536) + (slot << 16) + (h << 28)
 
 
+def instruction_sites(vm):
+    def words(a, b):
+        return vm.ops[(a - 4096) // 4 : (b - 4096) // 4]
+
+    def at(pc, *expected):
+        assert words(pc, pc + len(expected) * 4) == expected, hex(pc)
+
+    # HT3 Seek, then use and the fallthrough on the last candidate.
+    at(
+        0x5A3C,
+        branch(0, 4, 6, 24),
+        ld(8, 4, 4, 6),
+        ld(9, 4, 8, 6),
+        branch(7, 8, 9, 0x5CB8 - 0x5A48),
+        ld(8, 4, 16, 6),
+        branch(0, 8, 0, 0x5B40 - 0x5A50),
+    )
+    at(
+        0x5D60,
+        ld(9, 4, 52, 6),
+        sd(8, 9, 0, 2),
+        imm(9, 9, 4),
+        sd(9, 4, 52, 2),
+        ld(8, 4, 56, 6),
+        branch(6, 9, 8, 0x5D18 - 0x5D74),
+        0x00C0006F,
+    )
+    for begin in BEGIN[4:]:
+        at(
+            begin + 24,
+            imm(5, 0, 0),
+            lui(10, 8192),
+            imm(11, 0, 64),
+            imm(12, 10, 64),
+            ld(8, 3, 8),
+            sd(8, 10, 8),
+        )
+    # A hit skips the calls. Every miss sets both fixed packet words.
+    at(
+        0x6E2C,
+        branch(1, 6, 0, 0x6F50 - 0x6E2C),
+        ld(6, 2, (4320 - STATE) % 4096),
+        shl(6, 6, 8),
+        imm(6, 6, 231, 6),
+        sd(6, 10, 0),
+        sd(0, 10, 16),
+    )
+    loads = [ld(13 + i, 6 + i // 3, 8 * (i % 3)) for i in range(6)]
+    at(
+        0x6F78,
+        ld(6, 20, 16, 6),
+        ld(7, 20, 20, 6),
+        *loads,
+        shl(15, 15, 40),
+        shl(18, 18, 41),
+        bor(6, 15, 18),
+        imm(6, 6, 1280, 6),
+        sd(6, 10, 0),
+        *(sd(r, 10, 16 + 8 * i) for i, r in enumerate((13, 14, 16, 17))),
+        0x73,
+    )
+    at(0x7024, 0x8067)
+    # RingTrace.check_sign checks the original interval beginning at 69cc.
+    for a, b, pc in (
+        (0x3094, 0x30AC, 0x6F80),
+        (0x3094, 0x312C, 0x7034),
+        (0x3130, 0x3194, 0x70D8),
+        (0x3194, 0x31A4, 0x713C),
+    ):
+        assert words(pc, pc + b - a) == words(a + 0x3B00, b + 0x3B00)
+    assert [
+        pc for pc in range(0x6DA8, 0x7164, 4) if words(pc, pc + 4)[0] & 127 == 115
+    ] == [0x6FBC, 0x70A4, 0x7110]
+    stores = []
+    for w in words(0x7028, 0x7164):
+        if w & 127 == 35:
+            assert w >> 12 & 7 == 3
+            base = w >> 15 & 31
+            assert base in (10, 22, 30)
+            if base == 10:
+                stores.append(((w >> 25) << 5) + (w >> 7 & 31))
+    assert stores == [8, 24, 32, 40, 48, 56] * 2
+
+
 def test_layout(k, vm):
     n = SIZE[k] if k < 4 else 1 << k
     ctl = 0xB2000 if k < 4 else 0x100000
@@ -146,6 +231,7 @@ def test_layout(k, vm):
         assert vm.x[7] == vm.x[26] == 0 and vm.x[27] == 131
         assert vm.x[28] == frame(k, 2 * n - 1) and vm.get(ctl + 16, 4) == OFFERS[k]
         assert vm.get(0x2008) == tree
+        assert vm.x[5] == 0 and vm.x[10:13] == [8192, 64, 8256]
     starts = {}
     p = base
     for j in range(1, 2 * n):
@@ -281,7 +367,22 @@ def single_walk(k, vm, n, starts, tree):
         if k == 3:
             vm.run(SEEK[k], RETURN, limit=1200000, reply=ask)
         else:
-            vm.run(SEEK[k], OFFER[k], limit=1200000, reply=ask)
+            menu = Counter()
+
+            def trace(pc, w):
+                if 0x6DA8 <= pc < 0x7164 and w == 0x73:
+                    menu[pc] += 1
+                    assert vm.x[5] == 0 and vm.x[10:13] == [8192, 64, 8256]
+                    if pc == 0x6FBC:
+                        assert vm.get(8192) & 4095 == 1280
+                    else:
+                        assert vm.get(8192) == 231 + (tree << 8) and vm.get(8208) == 0
+
+            vm.run(SEEK[k], OFFER[k], limit=1200000, reply=ask, trace=trace)
+            if k >= 4:
+                assert menu == Counter({0x6FBC: n, 0x70A4: 6 * n, 0x7110: 42 * n})
+            else:
+                assert not menu
             assert vm.x[11] == tree
             assert vm.x[12] + (vm.x[13] << 64) == values[2]
             assert vm.x[15] + (vm.x[16] << 64) == values[3]
@@ -497,6 +598,8 @@ def main():
     vm = Image(sys.stdin.read()) if parser.parse_args().image else None
     if vm:
         print("signer image digests match")
+        instruction_sites(vm)
+        print("HT3 Seek and STOP, owner ports, menu and chain sites checked")
     total = 0
     for k in range(7):
         n, starts, tree = test_layout(k, vm)
