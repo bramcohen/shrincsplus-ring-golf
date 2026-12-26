@@ -120,7 +120,16 @@ column remainder and row quotient. Add the indicated origins.
 Hence `lf0 = u mod 512`, `lf2 = u / 512 mod 512`, and `lf1,lf3`
 are that column and row. With `a = [lf1 ≥ 960]`, `b' = [lf3 ≥ 312]`,
 the profile stored at 4392 is `k = a + 2b'`. This is the place of
-[layout](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Uniform2752DigestLayout.lean#L76-L121).
+[layout](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Uniform2752DigestLayout.lean#L76-L121). More explicitly, define a function on
+[`Place`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Uniform2752DigestLayout.lean#L16-L18) by
+
+    profile(x,c,y,r) = [c.val ≥ 960] + 2 [r.val ≥ 312] ∈ Fin 4.
+
+Each indicator is at most one. The
+[`packet` map](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Uniform2752DigestLayout.lean#L104-L121)
+puts the two rectangle coordinates in precisely these two slots,
+so `profile p.1 = k` for the packet p of this answer. This
+definition and identification are on paper.
 The remainder within the multiplicity, `q/29` and `W/P` are still
 in the packet even though the path lengths do not use them.
 
@@ -193,6 +202,11 @@ Fᵢ = (lo / 2^p mod 2^w) + 2^w · (hi / Hᵢ mod r).                (1)
 ```
 
 ### 3.1 Registers and storage
+
+This section derives (1) from the instructions. The
+[descriptor theorems](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Wire2752Read.lean#L154-L182)
+begin with the arithmetic expression `descRead`. They do not prove
+the register or memory invariant used to obtain that expression.
 
 [copyHigh](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageCode.lean#L104-L109) copies the 203
 bytes at `[2629,2832)` to `0x6000` and supplies a final zero byte.
@@ -353,7 +367,15 @@ The cursor starts at `0x5000`, advances by 32 on every
 [sibling](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImagePath.lean#L55-L69), is saved and
 restored across each layer's work, and ends at `0x5480`. In
 particular both modulus-one slots are consumed. These counts
-partition the [actual list](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageData.lean#L59-L79).
+partition the [actual list](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageData.lean#L59-L79). The
+concatenation signs in that definition have no cursor effect.
+HT0 ends on 124 and HT2 on 90. The following 1 in each case
+is the first **ordinary** slot of the next layer, after that
+layer's separate leaf sibling. Both short paths keep this 1
+and omit an adjacent 16. The
+[signer's increasing-address list](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/generators/pack_image_2752.py#L22-L33)
+has the same grouping. The reverse walk
+[forces 1 before the leaf](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/generators/sign_image_2752.py#L487-L496).
 
 Write `Q` for the record, `x` for the current node and `y` for the
 recovered sibling. We need the converse of the direction used in
@@ -467,18 +489,34 @@ independently of the submitted bytes.
 
 **Equality of replies.** Suppose a sign entry for `m` actually
 returned `some (pack s₀)`, with the same salt `t` and the profile
-selected by the same message answer. Assume that its issued fields
+computed for that reply from the digest place as in §2.1. The
+message and salt give exactly the same query. Its answer under
+this fixed hash is the same A, hence the same place and the
+same value of `profile`. Rewrite the issued profile by this equality
+before comparing any path field. The mere fact that both buffers
+have length 2,752 would not identify their profiles.
+
+Assume that the issued fields
 use the marks and nonces of §4 and the quotients (3)–(5) of the
 listed siblings. For example this follows from equality, by role,
 of the listed operands with a correctly encoded issued trace.
 Read gives `s` for the submitted bytes and identifies each record.
 The two field zeros agree by salt. The next 138 agree by the
 full-value comparisons. The remaining 41 agree by the inverse
-identities. Thus the flattened fields agree. Apply
+identities. Thus every index of the length-180
+[`fields` lists](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Wire2752Sig.lean#L105-L110)
+agrees. Apply list extensionality, then
 [pack_toNat](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Wire2752Sig.lean#L181-L201) twice with this
-common layout and use equality of the natural representatives of
-the fixed-width bytes. This proves Bind. The proof uses
-neither a unique signing history nor injectivity across profiles.
+common layout. Both right sides use the same `Split.refPack`
+arguments, so `(pack s).toNat = (pack s₀).toNat`.
+[`Bytes` 2752](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/ShrincsGolf/Parameters.lean#L64-L67)
+is `BitVec (8*2752)`. Apply `BitVec.eq_of_toNat_eq`, as in the
+[salt proof](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/IssuedSalt2752.lean#L155-L162),
+then `pack s = b` from Read. This proves Bind directly for bytes.
+For the additional equality `s=s₀` one can now use
+[`pack_injective`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Wire2752Sig.lean#L208-L216)
+at this k. No injectivity of `fields` or of a codec across
+different profiles is needed.
 
 Consequently the entry witnesses
 [SigningLog.Contains](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/ShrincsGolf/Security.lean#L61-L72).
