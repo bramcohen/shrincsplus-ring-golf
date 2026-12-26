@@ -145,6 +145,8 @@ holds on unrounded physical histories; the scalar boundary passes with an empty 
 
 ## Status against main, 26 December
 
+**Item 17e, later the same day.** A reader found that the image instance cannot be built as `CandidateImage` is stated. Its `head` and `bodies` use the `SignLoop.Counter` framework: counters in x18, x19 and x20, kept stable across the visit, with a fixed code tail. `SignImage2752` keeps the index in x25, the limit in x26 and the paid count in memory at 0x18d8, and it overwrites x18 on its first scan instruction. The machine half of `CandidateImage` must be restated over SignGate's `Live` and `Piece` with a trace, and `run_of_image` re-proved on it. For item 1i, the dispatch already equals `Digest.pick mark` given `Ready` and `TargetReady`. Still missing there: a scan-agreement corollary, the history filter (the `Marked` content), what the routine at 0x1564 computes, and `TargetReady` from startup.
+
 A second reader checked every item against main at 6f76c37782 (reading only). Status: **done** means proved in Lean with no open hypothesis the row does not name; **interface only** means the statement is in Lean with the physical content as hypotheses; **open** means no Lean statement. Where this table and the ordered list above disagree, this table is the current one. Notes: item 9 above cites `posted_deep` and `Repair.linear`, which exist nowhere on main; `Uniform2752M1` is the Lean for it. Item 15 is done. Items 2, 7, 8, 9, 12 and 13 now have Lean interfaces. A reader also found that none of the six receipt terms has an unconditional numeric bound on main (F, Y, C, G and E have conditional ones; D has none).
 
 | # | Status now | Lean on main | Is the tag still right? |
