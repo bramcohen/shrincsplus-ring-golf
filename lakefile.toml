@@ -3060,6 +3060,7 @@ globs = [
   "Uniform2752FinalPWeak",
   "Uniform2752FinalPWindow",
   "Uniform2752FinalPWindowSched",
+  "Uniform2752FinalPWitness",
   "Uniform2752FinalRouteType",
   "Uniform2752FirstSlot",
   "Uniform2752FitsOffsets",
