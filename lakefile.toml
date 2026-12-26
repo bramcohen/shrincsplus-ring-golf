@@ -1984,6 +1984,7 @@ globs = [
   "DivideBody",
   "DivideLoop",
   "DivideMem",
+  "DivideRun",
   "DivideSpan",
   "DrawArithmetic",
   "DrawArithmeticCode",
