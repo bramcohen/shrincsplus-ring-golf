@@ -52,7 +52,7 @@ def literal(source, w):
 
 
 class Image:
-    """Small instruction check for fixed, hash-free intervals of this image."""
+    """Instruction reader with an optional pure one-block reply function."""
 
     def __init__(self, source):
         code = literal(source, 32)
@@ -82,7 +82,7 @@ class Image:
         assert 0 <= p <= ROM - n
         self.mem[p : p + n] = little(x, n)
 
-    def run(self, pc, end, *, limit=65000, reply=None):
+    def run(self, pc, end, *, limit=65000, reply=None, trace=None):
         x = self.x
         self.divisors = []
         self.schedule = []
@@ -96,6 +96,8 @@ class Image:
                 self.schedule.append((x[3], x[6], x[7]))
             assert pc % 4 == 0 and 4096 <= pc < 4096 + 4 * len(self.ops)
             w = self.ops[(pc - 4096) // 4]
+            if trace is not None:
+                trace(pc, w)
             op, d, f, z = w & 127, (w >> 7) & 31, (w >> 12) & 7, w >> 25
             a, b = x[(w >> 15) & 31], x[(w >> 20) & 31]
             imm = signed(w >> 20, 12)
@@ -170,7 +172,13 @@ class Image:
                 else:
                     raise AssertionError(hex(w))
             elif op == 99:
-                if {0: a == b, 1: a != b, 6: a < b, 7: a >= b}[f]:
+                if {
+                    0: a == b,
+                    1: a != b,
+                    5: signed(a, 64) >= signed(b, 64),
+                    6: a < b,
+                    7: a >= b,
+                }[f]:
                     nxt = jump_to(pc, w)
                 d = 0
             elif op == 111:

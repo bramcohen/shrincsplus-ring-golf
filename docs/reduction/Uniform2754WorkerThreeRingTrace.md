@@ -17,6 +17,29 @@ PC 6496. Use its `k`, `d = 4 + [lf1 ≥ 960] + [lf3 ≥ 312]`, owner
 Write `p = lf0 + 2^9 lf1 + 2^19 lf2 + 2^28 lf3`.
 Each query below is one little-endian 64-byte block.
 
+The memory facts used at PC 6496 follow from the stores in
+[Accepted bytes §§2.2–3.2](Uniform2754WorkerThreeBytes.md#22-the-inherited-instructions)
+and its [field bounds](Uniform2754WorkerThreeBytes.md#4-inverting-the-records-used-by-the-continuation).
+The corresponding verifier image sources are unchanged between
+that note's `99cd7236` and the revision here.
+
+| Address | Contents on entry | Later use |
+|---|---|---|
+| 4320 | p | packet headers and tree quotient |
+| 4328 | lf0 | leaf index in the first draw |
+| 4360, 4368, 4376 | r, o, d | forward walk and owner initialization |
+| `5120+j`, 0≤j≤46 | one byte Dⱼ | mates and guard extension |
+| `8192+32(i−1)`, 1≤i≤143 | three low-to-high limbs of Fᵢ, then modulus | guard, marks and nonce |
+| `0x5000+32j`, 0≤j<36 | three limbs of F_(144+j), then modulus | owner slots first |
+
+Indeed the first three rows use offsets 0, 8, 40, 48, 56
+from 4320. The digit bytes are offsets 1024 through 1070
+from 4096. The unpacker starts the two output arrays at
+`0x2000` and `0x5000`, using 32 bytes per record. These
+arrays are disjoint from the call ports, the forward table
+and the later cursor save at 4400. In particular field 138
+is at `8192+32·137 = 0x3120` and is below five.
+
 The prefix of [Asked.calls](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752AskedReads.lean#L10-L26)
 through the first HT0 draw, inclusive, is
 
@@ -123,12 +146,28 @@ For rows **45 down to 0**, in this order, perform the following.
 For the first two rows this is literally
 [quarter, half and unary](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsAddress.lean#L102-L117).
 The position is below `2^37`, both half sites below 128 and both
-quarter sites below 256. In all 46 rows `e+1 < 64`, `i < 4096`,
-`j < 64` and `ν < 5`. Thus field extraction recovers every input
-of (1), including both operands in order. One divides successively
-at bit offsets 383, 254, 64 and 8, then within `S` at 32, 26, 14 and
-8. This extends [Ring.unique](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsAddress.lean#L12-L55)
-to these wider row and site ranges by the same integer proof.
+quarter sites below 256. The Lean structure in [Ring.unique](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsAddress.lean#L12-L55)
+has row below 2, site below 256 and degree below 8. Here is
+the wider statement on paper. For `j<46`, `i<2049`, `0≤e≤34`,
+`ν<5`, `p<2^48` and `x,y<2^129`, equality of (1) determines
+the entire tuple.
+
+Write `bits(a,s,n) = (a / 2^s) mod 2^n`. The summands for
+`e+1,i,j,ν` use respectively bits 8–13, 14–25, 26–31, 32–34
+of S, since `e+1≤35<64`, `i<4096`, `j<64` and `ν<8`. Thus
+`S<2^35`. The contribution below y is less than `2^99`,
+below x it is less than `2^383`, and the block fits 512 bits.
+The inverse is
+
+```
+p = bits(R,8,48)         S = bits(R,64,35)
+y = bits(R,254,129)      x = bits(R,383,129)
+ν = bits(S,32,3)         j = bits(S,26,6)
+i = bits(S,14,12)      e+1 = bits(S,8,6).
+```
+
+This works even for site 2048 and degree 34. It uses no
+hypothesis on how the table answers a request.
 For any one row the mate branch cannot supply the selected pair
 packet. The pair degree is reached only by that pair call and the
 unary degrees on that site are strictly smaller.
@@ -140,7 +179,32 @@ Addresses prefixed by `0x` in this paragraph refer to the old PCs
 for the [inherited words](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29Images.lean#L207).
 The check below reassembles them using the indicated register
 operations. The loops are local to the slices except for the relocated
-jump and back edge supplied by `ring`.
+jump and back edge supplied by `ring`. More explicitly, here
+are all the copied intervals, half open. For a PC u in a
+source interval starting at a and placed at b use `b+(u−a)`.
+
+| Old interval | New interval | Words |
+|---|---|---:|
+| `1f44–1f84` | 6512–6576 | 16 |
+| `1f8c–2034` | 6584–6752 | 42 |
+| `2038–2058` | 6756–6788 | 8 |
+| `205c–20d4` | 6808–6928 | 30 |
+| `20d4–221c` | 6928–7256 | 82 |
+| `2220–2234` | 7260–7280 | 5 |
+| `2244–225c` | 7284–7308 | 6 |
+
+The left column is hexadecimal and the right addresses are
+decimal. To derive the placements start at 6496, add four
+words for the nonce load and shift, and insert two words
+for the cap address after the first interval. PC 6752 jumps
+to 6928, over the 43-word pair code. This includes five
+inserted words at 6788 for the conditional nonce and store.
+PC 7256 branches to 6756 on signed `x9≥0`. PC 7280 sets
+the kind and 7308 starts the inline merge. Thus the walk
+starts at 6588, the guard base through wide comparison target
+is at 6704–6748 inclusive, the mate skip at 7096, the six
+ordering moves at 7220–7240 inclusive and the six argument
+moves at 7284–7304 inclusive.
 
 **Forward table.** Load field 138 from `0x3120` into `x30` and
 shift left 32. The header occupies `4096`, the fixed zero word 4112.
@@ -187,7 +251,12 @@ Here a subscript numbers the 64-bit limb, the top limb is a bit and
 shifts return 64-bit words. Their bit ranges give (1), equivalently
 [the packet words](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29RingPacket.lean#L13-L32).
 HASH at `0x20ac` uses that packet. The receive sequence loads the
-first two reply words and reduces the third modulo `x3`. It keeps
+first two reply words and reduces the third modulo `x3`.
+In the three copies the HASH PCs are 6888, 6992 and 7156.
+Four words later, at 6904, 7008 and 7172 respectively, the
+word `0x02337333` has opcode 51, high seven bits 1, function
+7, destination and first source x6 and second source x3.
+It is unsigned remainder by a positive divisor. It keeps
 57 bits of word one and appends the low seven bits of the remainder.
 The rest goes to `x15`. This is `C_ρ` by
 [nextParts](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29RingResult.lean#L36-L44).
@@ -287,10 +356,47 @@ Use the first 17 ordinary instructions as in
 [prepare_steps](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/PathMergeSteps.lean#L29-L47), the HASH
 occurrence, and just the first ten instructions of
 [reduce_steps](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/PathMergeSteps.lean#L51-L65) before the return.
-The 29-word `CodeAt` premise of the subroutine is unnecessary.
-Restrict the prepare proof to its 17-word `CodeAt` and the next
-ECALL, and use the relocated post proof on the ten-word suffix.
-Equivalently, by inspection of the words, the first part writes
+Both named theorems have a 29-word `CodeAt` premise. They
+cannot be applied as stated to the inline version. The
+following argument reuses the two straight-line proofs.
+
+Let a be the address of the first word of
+[`Verifier.merge`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImagePath.lean#L28-L37).
+Take `CodeAt image a (prepare ++ [0x73] ++ reduce)`,
+a state s with PC a, and `Args s pair`. Here a=7308
+for the root and a=7768 in the path loop. These offsets
+follow from the preceding table and the 11 initialization,
+57 sibling, 13 order and six parent-header words after
+7420. For the other uses in the upper path only the
+placement changes.
+
+1. `CodeAt.sub` at index 0 with length 17 gives `prepare`.
+   Apply `symRun_reloc pre` with its trivial obligation.
+   As in lines 38–39 of the prepare proof the resulting
+   state is `ready s a` at a+68, after 17 steps and 17
+   cycles. Index 17 of the **28-word** list is `0x73`.
+   `CodeAt.fetch_at` there gives ECALL. The proofs of
+   valid hash arguments and the equality to `pair.query`
+   use the state and `header_word` alone after that fetch.
+2. On answer v the successor `reply s a v` is at a+72
+   with x12=4160. Use `CodeAt.sub` at index 18 with
+   length 10. The endpoint is 28, so the shortened list
+   suffices. The load obligations of `post` hold at
+   4160, 4168 and 4176. Apply `symRun_reloc post` and
+   the same `bv_reloc_off` equality as in the reduce proof.
+   The intermediate `run` now gives ten steps and 13
+   cycles ending at `reduced s a v`, PC a+112. Stop
+   **before** its last `trans (Steps.of_ret …)`. There
+   is no fetch at index 28 in this argument.
+3. [`result` and `frame`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/PathMergeSteps.lean#L67-L102)
+   concern the state `returned`. They have no code premise.
+   That state is `reduced` with only its PC changed. Erase
+   `setPC` under every register and memory read, retaining
+   the PC from step 2. Although x1 is in the listed
+   clobbers, neither straight-line part writes it and
+   `writeHash` leaves it alone.
+
+In detail the first part writes
 the two packed header words, two low limbs of each operand and two
 zero words, and installs the same call ports as in §2. The second
 loads three reply words and computes
@@ -312,7 +418,9 @@ Start at 7420 with `x = M(h(ownerRoot))`. The
 [owner code](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImagePath.lean#L71-L88)
 initializes the current node `x21:x20`, index `x22 = o`, exclusive
 height `x25 = d−1`, kind `x26 = 6 · 2^8`, address `x27 = p`,
-height `x28 = 0` and cursor `x24 = 0x5000`.
+height `x28 = 0` and cursor `x24 = 0x5000`. After setting
+x5 to 4096 it loads o, d and p at offsets 272, 280 and 224
+respectively. The subtraction follows the d load.
 
 For slot `j = 0,…,d−1` take `m` from the beginning of
 [moduli](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImageData.lean#L59-L79). These are 256, then
@@ -345,6 +453,8 @@ ordered pair is in `x12,x13,x15,x16` on entry to `layers`.
 The [layer initialization](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImageChains.lean#L97-L105)
 and [first draw](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImageChains.lean#L18-L25) preserve
 these four words until their stores. The cursor is saved at 4400.
+With x23=0 the loads at 4320 and 4328 give p and lf0.
+Word nine of the control row supplies shift 9.
 Using [control row 0](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImageData.lean#L30-L44), the
 next request is
 
@@ -352,11 +462,30 @@ next request is
 4 + lf0 · 2^12 + (p / 2^9) · 2^64 + l · 2^128 + r' · 2^256.    (4)
 ```
 
-This gives the actual first offer operands. The message, (1),
-(2), (3) and (4) have distinct low-byte or kind fields when
-compared across these classes. The same proof gives injectivity
-of (3) on its displayed tuple and of (4) on `(lf0,p/2^9,l,r')`
-by disjoint bit extraction.
+This gives the actual first offer operands. The following
+decoding completes the case split for the whole prefix.
+
+* The [message words](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29MessageWords.lean#L11-L20)
+  start with 3. Words 1 and 2 give the 92-bit salt and
+  words 3 through 6 give the original 256-bit message.
+  The low bytes for the message, (1) and (4) are 3, 231
+  and 4. Both (2) and (3) have low byte zero. Their next
+  bytes are 5 and 6 respectively. Thus equality between
+  different classes is impossible.
+* In (3) read `bits(q,16,12)` for `⌊i/2⌋`,
+  `bits(q,28,12)` for j and `bits(q,64,64)` for p.
+  The operands are `bits(q,128,128)` and `bits(q,256,128)`.
+  These ranges are disjoint by the bounds above. Equality
+  identifies this parent address and both ordered children.
+  The bit of i before the shift is supplied by the path,
+  not encoded separately in the parent header.
+* In (4) take `bits(q,12,9)` for lf0, `bits(q,64,64)`
+  for `⌊p/2^9⌋` and the same two operand slices. Here
+  `lf0<512`. Combining the quotient with lf0 recovers p.
+  This identifies the tuple even when the children coincide.
+
+These are injectivity statements for packets. They do not
+assume an inverse for an answer or its projection.
 
 ### 3.3 A sufficient descent rule
 
@@ -469,9 +598,40 @@ degree checks in §2.3. The script imports the
 The local step proof above uses the public instruction definitions.
 These commands do not execute either whole image.
 
+For the relocated instruction and prefix check, use the
+[public verifier export](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/docs/VerifierImage2752.md#L68-L82)
+at the same revision, then run
+
+```sh
+python3 -IB docs/reduction/scripts/Uniform2754WorkerThreeRingImage.py .build/verify
+```
+
+[The check](scripts/Uniform2754WorkerThreeRingImage.py)
+requires the published digests of both image files. It
+compares all 231 ring words at their **new** addresses and
+both inline merges against the operations above. Using the
+[local instruction reader](scripts/Uniform2754WorkerThreeSignerSlots.py),
+it starts at 6496 with synthetic record values and the
+actual alphabet tables. It checks every request in order
+through the HASH at 8280, every forward-table row, the
+signed loop exit, cursor and link preservation, the regions
+written and both ordinary cycle formulas.
+
+The 255 cases visit every guard index, covering all 23
+values of g, with four wide cases. Cycling through the
+four profiles visits all 144 (profile, owner) combinations.
+The cases pair one guard index with one such combination. All 140313 synthetic requests, including
+the 255 first draws, agree with a separate evaluation of
+(1)–(4) under Python 3.11 and 3.14. The check constructs
+states at the cut directly. It does not assert that each
+is reached from a valid signature or that any suffix accepts.
+
 This supplies the occurrence and record facts for the ring and
-owner prefix and equation (4). It leaves the later verifier
-occurrences, selection and release, the local implications of §3.3,
-and the actual signing and payment laws open. In particular no
-assumption about the absence of an exceptional use has been charged
-to a probability budget here.
+owner prefix and equation (4). The later verifier occurrences
+continue in [Upper trace](Uniform2754WorkerThreeUpperTrace.md).
+[Selection](Uniform2754WorkerThreeSelection.md#6-repeats-and-identification-on-the-examined-part)
+handles examined entries at a successful site. The remaining
+local implications in §3.3, the release and the actual signing
+and payment laws require further inputs. In particular no
+assumption about the absence of an exceptional use has been
+charged to a probability budget here.
