@@ -3107,6 +3107,7 @@ globs = [
   "Uniform2752FinalPProductCellBounds",
   "Uniform2752FinalPProductCellBoundsB",
   "Uniform2752FinalPProductCellBoundsC",
+  "Uniform2752FinalPProductCellTableC",
   "Uniform2752FinalPProductReceipt",
   "Uniform2752FinalPProductStore",
   "Uniform2752FinalPRowTape",
