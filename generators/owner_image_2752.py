@@ -1,9 +1,8 @@
 """FTS owners -> HT0 offers, sharing the RV64 tree search with keygen.
 
-The caller supplies the 16, 32 or 64 lists of actual FTS owner roots. At
-0x80000 + 32*(owner*capacity+i) each holds a 128-bit value followed by
-two 32-bit child pointers. This routine leaves the source records intact.
-It does not generate or replace the FTS roots.
+When a leaf needs a new entry, call the signer's menu routine with
+that owner number and the offset of the next root. Keep the returned
+root and opening links just as for a precomputed list.
 """
 from __future__ import annotations
 
@@ -12,7 +11,8 @@ from ht3_image_2752 import (
     START, END, LIMIT, MOD, LEFT, PARENT, STEP, HEADER, TRIPLE, OUT, USED, STOP,
 )
 
-ROOTS = 0x80000
+MENUS = 0x80000
+MENU_STRIDE = 8192
 STATE = 0x100000
 FRAMES = 0x101000
 ENTRIES = 0x104000
@@ -33,7 +33,7 @@ def profile(h):
 def _owner_frames(a, h):
     rows = profile(h)
     n = 1 << h
-    assert ROOTS + 32*n*rows[-1][1] <= STATE
+    assert MENUS + n*MENU_STRIDE <= STATE
     assert STATE + 128 <= FRAMES and FRAMES + 2*n*64 <= ENTRIES
     assert FRAMES % 128 == 0  # the shared walk finds a sibling by flipping bit 6
     slots = sum((2 << d)*cap for d, (_, cap) in enumerate(rows))
@@ -45,7 +45,7 @@ def _owner_frames(a, h):
     a.li(8, 1)
     a.li(9, ENTRIES)
     a.li(13, FRAMES)
-    a.li(14, ROOTS)
+    a.li(14, 0)
     for d in range(h+1):
         cap = rows[d-1][1] if d else 0
         m = rows[d][0] if d < h else 0
@@ -82,7 +82,7 @@ def _owner_frames(a, h):
         else:
             a.sw(0, 4, LEFT)
             a.sw(14, 4, TRIPLE)
-            a.add(14, 14, 16)
+            a.addi(14, 14, 1)
         a.addi(4, 4, 64)
         a.addi(8, 8, 1)
         a.sltiu(20, 8, 2 << d)
@@ -94,17 +94,18 @@ def _owner_frames(a, h):
     a.li(28, FRAMES+(2*n-1)*64)
 
 
-def _owner_tip(a):
-    """Reveal the next precomputed root. Keep its path links and check twins."""
+def _owner_tip(a, menu):
+    """Fill the next entry on demand, then perform the existing twin check."""
     a.label('tip')
     a.lwu(8, 4, END)
     a.lwu(9, 4, START)
     a.sub(13, 8, 9)
     a.lwu(14, 4, TRIPLE)
-    a.add(14, 14, 13)
-    for i, r in enumerate((15, 16, 17)):
-        a.ld(r, 14, 8*i)
-        a.sd(r, 8, 8*i)
+    # x8 destination, x13 byte offset, x14 owner. The menu code
+    # returns x15/x16 and installs the child links at x8+16 and x8+20.
+    assert 0 < menu < 1 << 20 and menu % 4 == 0
+    a.li(15, menu)
+    a.jalr(1, 15)
     a.andi(18, 15, 255)  # deepest owner join always uses modulus 256
     a.sw(18, 8, 24)
     a.sw(0, 8, 28)
@@ -128,8 +129,8 @@ def _owner_tip(a):
     a.jump('seek')
 
 
-def owner_tree(h, callback) -> list[int]:
-    """Emit a position-independent tree with an absolute HT0 offer callback.
+def owner_tree(h, callback, menu) -> list[int]:
+    """Emit a position-independent tree with absolute offer and menu callbacks.
 
     Enter via x1 with the 37-bit position in x11. At the callback x11 is
     the position, x12/x13 and x15/x16 the two children, x1 the continuation.
@@ -147,7 +148,7 @@ def owner_tree(h, callback) -> list[int]:
     _ports(a)
     _owner_frames(a, h)
     _read(a)
-    _owner_tip(a)
+    _owner_tip(a, menu)
     _pair(a)
     _batch(a, False)
     _offer(a, callback, STATE)
