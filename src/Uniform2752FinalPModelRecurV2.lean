@@ -22,7 +22,7 @@ Statement first:
 * `modelRecurV2` (R1): `Product.Model q (roundOffers Oe) G (CstPhysV2 k q Oe)` from the terminal
   hypotheses `hG0`, `hGV2` of `cstPhysV2_term` and `OffersOK q Oe`; its `recur` clause is
   `CstPhysV2_step` followed by `stepSum_dom`.
-* `Pinned4P k z j p S` and `Pinned4P.hsame4`: `Pinned4` together with the depth-4 prefix `p`
+* `Pinned4P.hsame4` (`Pinned4P` is defined in `CstDefsV2`): `Pinned4` together with the depth-4 prefix `p`
   (every element has root `p.1` and first four directions `p.2`); then all elements of `S` have
   the same site at depth 4 (`Reentry.position`, `Reentry.canonical`).
 The hypotheses are jointly satisfiable: `OffersOK` holds for the zero offers (empty item lists,
@@ -162,11 +162,6 @@ theorem modelRecurV2 (k : Fin 3) (q : ℕ) (Oe : ExactOffers) (hO : OffersOK q O
   obtain ⟨hw, hsucc⟩ := hit a ha
   exact ⟨hw, fun pp hpp ν => (hsucc pp hpp).2 ν,
     fun pp hpp r' _ => hnext pp.1 (hsucc pp hpp).1 r'⟩
-
-/-- `Pinned4` with the depth-4 prefix `p` carried, as in `CoupledPair4`. -/
-def Pinned4P (k : Fin 3) (z : Reentry.Core k) (j : ℕ) (p : Reentry.Prefix4 k)
-    (S : Finset (Reentry.Core k)) : Prop :=
-  Pinned4 k z j S ∧ ∀ x ∈ S, x.1 = p.1 ∧ Reentry.read (Reentry.routeOf k x) 0 4 = p.2
 
 theorem Pinned4P.pinned4 {k : Fin 3} {z : Reentry.Core k} {j : ℕ} {p : Reentry.Prefix4 k}
     {S : Finset (Reentry.Core k)} (h : Pinned4P k z j p S) : Pinned4 k z j S := h.1

@@ -81,7 +81,7 @@ theorem kEndV2_eq_k (k : Fin 3) (q : ℕ) (s : Mix.State)
     exact ⟨fun heq => ((hQ.2.2 (a h) hS).2.1 heq).elim, fun hc => by simp [hg] at hc⟩
   · -- SlotModeV2.pinned4
     have hS : a h ∈ w.2.2.2.1 h := ha'.1 h (by simp [SlotModeV2.isSingle, SlotModeV2.pinned4, hmd])
-    obtain ⟨_, hg, hP⟩ := (hsingle h).2.2 hmd
+    obtain ⟨_, hg, _, hP, _⟩ := (hsingle h).2.2 hmd
     exact ⟨fun heq => ((hP.2.2 (a h) hS).2.1 heq).elim, fun hc => by simp [hg] at hc⟩
   · -- SlotModeV2.pairFst m
     have hm_act : m ∈ activePairSlots w := by

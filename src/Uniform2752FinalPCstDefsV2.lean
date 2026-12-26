@@ -5,14 +5,16 @@ import Uniform2752FinalPCoreQuotaV2
 
 New module (no old counterpart in the old work): the version-2 cost page of the Product cell,
 from the A43 note section 2.2: `rhoNN`, `blockThetaV2`, `suffixScoreAtV2`, `QuietHistory`
-(with the off-center clause at `4 * j`), `Pinned4`, `CoupledPair4`, `SlotModeV2`, `WitnessV2`,
+(with the off-center clause at `4 * j`), `Pinned4`, `Pinned4P`, `CoupledPair4`, `SlotModeV2`, `WitnessV2`,
 `activePairSlots`, `witnessNPend`, `witnessDen`, `inWitnessSupport`, `witnessSupport`,
 `validWitnessV2`, `rawCstPhysV2`, `ExactOffers`, `cstPhysV2Aux`, `CstPhysV2`,
 `CstPhysV2_eleven`, `CstPhysV2_step`.
 Changes from the note: in `CstPhysV2_step` the line `dsimp only` (it made no progress) is removed, and the closing
 `hpage` / `simp only [hpage]` / `field_simp` is replaced by `simp only [if_true, if_pos hle, hrem_eq]`.
 `Pinned4` is as in the note (it has no same-site clause; the transfer lemma that needs one is a
-separate module).
+separate module). `Pinned4P` (moved here from `ModelRecurV2`) carries the common depth-4 prefix `p`; the
+`pinned4` clause of `validWitnessV2` is `∃ p, Pinned4P k z j p (S h)`, so every pinned helper set has a
+common depth-4 site.
 The hypotheses of `CstPhysV2_step` are `j < 11` and `r <= 48`, jointly satisfiable (any such `j`, `r`);
 the definitions carry none. -/
 
@@ -66,6 +68,11 @@ def Pinned4 (k : Fin 3) (z : Reentry.Core k) (j : ℕ)
   Reentry.Sparse (Reentry.routeOf k) Reentry.blank S 4 ((2 : ℚ) ^ 40) ∧
   ∀ x ∈ S, x.1 ≠ z.1 ∧ (Reentry.routeOf k x).site (4 * j) ≠ w.site (4 * j) ∧
     ∀ b' < j, Reentry.Models (Reentry.routeOf k x) w (4 * b') .dark
+
+/-- `Pinned4` with the depth-4 prefix `p` carried, as in `CoupledPair4`. -/
+def Pinned4P (k : Fin 3) (z : Reentry.Core k) (j : ℕ) (p : Reentry.Prefix4 k)
+    (S : Finset (Reentry.Core k)) : Prop :=
+  Pinned4 k z j S ∧ ∀ x ∈ S, x.1 = p.1 ∧ Reentry.read (Reentry.routeOf k x) 0 4 = p.2
 
 /-- [NEW] Coupled depth-`4` pending pair `(h₁, h₂)` on `4 ≤ j ≤ 11`, indexed by off-root depth-`4`
 prefixes `p₄ : Prefix4 k` (`(u - 1) * 16` active prefixes, each slice `≤ 2^40`, total denominator
@@ -166,7 +173,7 @@ def validWitnessV2 (k : Fin 3) (q j : ℕ) (s : Mix.State) (w : WitnessV2 k q j)
     (mode h = SlotModeV2.quiet →
       g h = .pending ∧ QuietHistory k z j (S h)) ∧
     (mode h = SlotModeV2.pinned4 →
-      4 ≤ j ∧ g h = .pending ∧ Pinned4 k z j (S h))) ∧
+      4 ≤ j ∧ g h = .pending ∧ ∃ p, Pinned4P k z j p (S h))) ∧
   (∀ m : Fin 4,
     let F₁ := univ.filter fun h : Fin q => mode h = SlotModeV2.pairFst m
     let F₂ := univ.filter fun h : Fin q => mode h = SlotModeV2.pairSnd m
