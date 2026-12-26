@@ -65,6 +65,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [First](Uniform2754WorkerThreeEarlyFirst.md) | Paper, unrefereed. All 51 low-load rows and alternate finite checks reproduced. | Check the images of live gaps, the maximum over deleted sites and the exit limits. |
 | [Interior](Uniform2754WorkerThreeInterior.md) | Paper, unrefereed. Reproduced all 75 width and load pairs. | Check the joint Y + C + G price below 2,033.777886 µG at the original loads 4–28. |
 | [Projection](Uniform2754WorkerThreeProjection.md) | Paper, unrefereed. Finite examples reproduced. | Verify the maximal keep on each table and the minimum charge for an unrestricted projection. The installed mass inequality is open. |
+| [Trial excess](Uniform2754WorkerThreeTrial.md) | Paper, unrefereed. Arithmetic reproduced. | Apply the excess and mean columns on one clipped trial, check all nine windows and specialize the short and weak bounds to 2²⁵ attempts. |
 | [Salt](Uniform2754WorkerThreeSalt.md) | Paper, unrefereed. Finite examples reproduced. | Check the first public match, the remaining slot credit and the independence required for the extra draw. |
 | [Resampling](Uniform2754WorkerThreeStationary.md) | Paper, unrefereed. Finite example reproduced. | Check stationarity and retention at fixed counters and history, including the paid charge. |
 | [Honest retries](Uniform2754WorkerThreeRetry.md) | Paper, unrefereed. Arithmetic reproduced. | Check H at 26 slots, both history bounds and the separate contribution of the key event. |
@@ -185,6 +186,7 @@ python3 -IB scripts/Uniform2754WorkerThreeWalk.py 10 11 12
 python3 -IB scripts/Uniform2754WorkerThreeHighWalk.py 13 14 15 16 17 18 19
 python3 -IB scripts/Uniform2754WorkerThreeSpill.py 20 21 22 23 24 25 26 27 28
 python3 -IB scripts/Uniform2754WorkerThreeHighWalk.py 20 21 22 23 24 25 26 27 28
+python3 -IB scripts/Uniform2754WorkerThreeTrial.py
 python3 -IB scripts/Uniform2754WorkerThreeWalkSum.py
 python3 -IB scripts/Uniform2754WorkerThreeFourReceipt.py --rows
 python3 -IB scripts/Uniform2754WorkerThreeMixed.py --sample
