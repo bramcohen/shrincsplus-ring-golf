@@ -6,15 +6,42 @@ All test data are synthetic. No external oracle and no signing keys.
 """
 
 import argparse
+import json
 from collections import Counter
 from functools import cache
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from Uniform2754WorkerThreeSignerSlots import Image, SIZE, CARRY, STATE, MASK
+from Uniform2754WorkerThreeSignerSlots import (
+    Image,
+    SIZE,
+    CARRY,
+    STATE,
+    MASK,
+    check_export,
+    copy_top,
+)
+from Uniform2754WorkerThreeRingTrace import (
+    add,
+    branch,
+    imm,
+    ld,
+    lui,
+    sd,
+    shl,
+    shr,
+    sub,
+    word,
+)
 from Uniform2754WorkerThreeUpperCuts import ROWS, slots, schedule
-from Uniform2754WorkerThreeSelection import RETURN, project, LOW
+from Uniform2754WorkerThreeSelection import (
+    RETURN,
+    project,
+    LOW,
+    test_layout,
+    single_walk,
+)
 
 FIELD = 131 * 2**121 - 33
 DIGITS = 0x42000
@@ -32,6 +59,243 @@ NX = (
 SHIFTS = (9, 19, 28, 37)
 POS = (381, 982, 323, 405)
 PLACE = sum(x << e for x, e in zip(POS, (0, 9, 19, 28)))
+
+
+TREE = (0x3748, 0x41EC, 0x4D18, 0x5808)
+ADJUST = (0x21D8, 0x2734, 0x2CFC, 0x3258)
+GATE = (0x21EC, 0x2748, 0x2D10, 0x326C)
+NO = (0x2214, 0x2770, 0x2D38, 0x3294)
+HIT = (0x221C, 0x2778, 0x2D40, 0x329C)
+STARTS = (0x22B0, 0x280C, 0x2DD4, 0x3338)
+REFUSE = (0x262C, 0x2BF4, 0x3150, 0x372C)
+
+
+def jal(d, delta):
+    assert -(1 << 20) <= delta < 1 << 20 and delta % 4 == 0
+    v = delta % (1 << 21)
+    return (
+        111
+        + (d << 7)
+        + (v & 0xFF000)
+        + ((v >> 20) << 31)
+        + (((v >> 11) & 1) << 20)
+        + (((v >> 1) & 1023) << 21)
+    )
+
+
+def inherited(vm):
+    """Independently encode the three kinds of inherited loops."""
+    checked = set()
+
+    def compare(pc, words):
+        for i, x in enumerate(words):
+            p = pc + 4 * i
+            assert p not in checked and vm.ops[(p - 4096) // 4] == x, (hex(p), hex(x))
+            checked.add(p)
+
+    rows = [
+        imm(5, 0, 1),
+        sd(5, 10, 512),
+        imm(14, 12, -1),
+        shl(15, 12, 3),
+        imm(16, 0, 1),
+        imm(17, 10, 512),
+        lui(30, 8192),
+        add(29, 17, 30),
+        word(51, 5, 0, 16, 32 + 14),
+        branch(6, 5, 13, 8),
+        imm(5, 13, 0),
+        imm(5, 5, 4),
+        imm(5, 5, -4, 7),
+        shl(5, 5, 3),
+        add(31, 17, 5),
+        imm(28, 17, 0),
+        sub(30, 17, 15),
+        imm(10, 29, 0),
+        imm(7, 0, 0),
+    ]
+    for offset in range(0, 32, 8):
+        rows.extend(
+            [
+                ld(5, 28, offset),
+                ld(6, 30, offset),
+                add(7, 7, 5),
+                sub(7, 7, 6),
+                sd(7, 10, offset),
+            ]
+        )
+    rows.extend(
+        [
+            imm(28, 28, 32),
+            imm(10, 10, 32),
+            imm(30, 30, 32),
+            branch(6, 28, 31, 0x14AC - 0x1508),
+            imm(17, 29, 0),
+            imm(16, 16, 1),
+            branch(7, 11, 16, 0x1478 - 0x1514),
+            0x8067,
+        ]
+    )
+    compare(0x1460, rows)
+    half_loop = [
+        lui(7, 8192),
+        sub(11, 11, 7),
+        imm(28, 11, 0),
+        ld(5, 11, 0),
+        branch(6, 10, 5, 16),
+        sub(10, 10, 5),
+        imm(11, 11, -8),
+        jal(0, -16),
+        sub(6, 28, 11),
+        shr(6, 6, 3),
+        sd(6, 13, 0),
+        imm(13, 13, 8),
+        imm(14, 14, -1),
+        branch(1, 14, 0, -48),
+        0x8067,
+    ]
+    compare(0x20B0, half_loop)
+    seek = [
+        ld(5, 8, 0),
+        ld(15, 9, 0),
+        word(51, 7, 0, 5, 32 + 15),
+        word(51, 28, 3, 5, 32 + 15),
+        branch(6, 12, 28, 40),
+        branch(1, 12, 28, 8),
+        branch(6, 11, 7, 32),
+        word(51, 29, 3, 11, 7),
+        sub(11, 11, 7),
+        sub(12, 12, 28),
+        sub(12, 12, 29),
+        imm(8, 8, 8),
+        imm(9, 9, -8),
+        jal(0, -52),
+        imm(10, 11, 0),
+        imm(11, 12, 0),
+        imm(12, 15, 0),
+    ]
+    for pc in HIT:
+        compare(pc + 20, seek)
+    assert (len(rows), len(half_loop), len(seek), len(checked)) == (47, 15, 17, 130)
+    print("counts, half, four bucket loops", len(checked))
+
+    for pc, l in ((0x10EC, 3), (0x1100, 0)):
+        _, w, _, v = ROWS[l]
+        compare(
+            pc,
+            [
+                lui(10, COUNTS[l]),
+                imm(11, 0, 11),
+                imm(12, 0, w),
+                imm(13, 0, v),
+                jal(1, 0x1460 - pc - 16),
+            ],
+        )
+    compare(
+        0x1114,
+        [
+            lui(3, 0x26000),
+            imm(3, 3, 512),
+            lui(4, 0x24000),
+            imm(4, 4, 176),
+            lui(5, 0x27000),
+            imm(5, 5, 512),
+            imm(6, 0, 398),
+            ld(7, 3, 0),
+            ld(8, 4, 0),
+            sub(7, 7, 8),
+            sd(7, 5, 0),
+            imm(3, 3, 8),
+            imm(4, 4, 8),
+            imm(5, 5, 8),
+            imm(6, 6, -1),
+            branch(1, 6, 0, -32),
+        ],
+    )
+    assert len(checked) == 156
+    print("count callers and narrow row", 26)
+
+
+def pc_checks(vm, directory):
+    """Check direct callers and loop targets even without a manifest."""
+
+    def at(pc):
+        return vm.ops[(pc - 4096) // 4]
+
+    labels = {"half": 0x20B0, "narrow": 0x1130, "counts": 0x1460}
+    for l in range(4):
+        for name, pcs in (
+            ("tree", TREE),
+            ("offer", OFFER),
+            ("adjust", ADJUST),
+            ("gate", GATE),
+            ("no", NO),
+            ("hit", HIT),
+            ("starts", STARTS),
+            ("refuse", REFUSE),
+        ):
+            labels[str((name, l))] = pcs[l]
+        leaf, group, madd = LEAVES[l], GROUP[l], MADD[l]
+        pc = TREE[l] + 12
+        assert at(pc) == jal(1, leaf - pc)
+        assert group == leaf + 28 and at(group) == imm(6, 0, 12)
+        assert at(madd - 8) == branch(1, 20, 0, group - (madd - 8))
+        calls = [
+            pc for pc in range(group, madd, 4) if (at(pc) & 4095) == (111 + 31 * 128)
+        ]
+        assert len(calls) == 2
+        for pc in calls:
+            assert at(pc) == jal(31, madd - pc)
+        end = TREE[l + 1] if l < 3 else 0x621C
+        assert end == madd + 46 * 4
+        assert all(at(madd + i) == at(MADD[0] + i) for i in range(0, 46 * 4, 4))
+    # Owner variants call offer 0. Lower trees call the next layer.
+    for pc, l in (
+        (0x7B94, 0),
+        (0x8378, 0),
+        (0x8BDC, 0),
+        (0x3D74, 1),
+        (0x4888, 2),
+        (0x538C, 3),
+    ):
+        addr = OFFER[l]
+        high = (addr + 2048) & -4096
+        assert at(pc - 4) == lui(8, high)
+        assert at(pc) == word(103, 1, 0, 8, (addr - high) % 4096)
+    if directory:
+        check_export(vm, directory)
+        manifest = json.loads((directory / "manifest.json").read_text())
+        for name, pc in labels.items():
+            assert manifest["labels"][name] == pc, name
+        print("upper labels in manifest", len(labels))
+    print("leaf, group, multiply-add and offer PCs", 4 * 4)
+
+
+class BankedImage(Image):
+    """Check store destinations, including writes by the HASH stub."""
+
+    building = False
+    stored = 0
+
+    def put(self, p, x, n=8):
+        if self.building:
+            assert n == 8 and 0x10000 <= p <= 0x40000 - n
+            self.stored += 1
+        else:
+            assert p + n <= 0x10000 or p >= 0x40000
+        super().put(p, x, n)
+
+
+def top_examples(vm):
+    # Separate local examples. The generated inputs differ between them.
+    vm.reset()
+    vm.run(0x1000, LEAVES[3])
+    assert vm.x[2] == STATE and vm.x[11] == 0 and vm.get(0xB2008) == 0
+    n, starts, tree = test_layout(3, vm)
+    single_walk(3, vm, n, starts, tree)
+    copy_top(vm)
+    assert not any(vm.mem[0x10000:0x40000])
+    print("sample HT3, saved copy and leaf writes disjoint from count banks")
 
 
 def widths(l):
@@ -56,7 +320,14 @@ def count(w, t):
 def check_tables(vm):
     if vm:
         vm.reset()
+        vm.building = True
         vm.run(0x10EC, 0x1154, limit=120000)
+        vm.building = False
+        assert vm.stored == 398 + sum(
+            1 + sum((min(v, j * (w - 1)) + 4) & -4 for j in range(1, 12))
+            for w, v in ((43, 397), (54, 435))
+        )
+        print("count stores", vm.stored)
     cells = 0
     for l in (0, 3):
         _, w, _, v = ROWS[l]
@@ -65,7 +336,7 @@ def check_tables(vm):
             end = (min(v, j * (w - 1)) + 4) & -4 if j else 1
             for t in range(-w, v + 4):
                 z = count((w,) * j, t) if t < end else 0
-                if t <= v:
+                if t < ((v + 4) & -4):
                     assert z == count((w,) * j, t)
                 if vm:
                     assert vm.get(p + 8 * t) == z, (l, j, t)
@@ -165,11 +436,12 @@ def offers(l, vm):
         for carry in (x // n % c, (x // n + 1) % c):
             probes.append((x, carry, 0))
     stats = Counter()
-    for x, target, pad in probes:
+    for index, (x, target, pad) in enumerate(probes):
         q, r = divmod(x, n)
         est = ((x >> 80) * ((1 << 175) // n)) >> 95
         assert est <= q <= est + 1
         stats["corrected"] += q - est
+        stats[("correction", index % 3 if pad else 3)] += q - est
         status = 0
         new = pad
         d = None
@@ -185,22 +457,61 @@ def offers(l, vm):
                 stats["stop" if status else "refuse"] += 1
         else:
             stats["skip"] += 1
-        if vm:
+        if vm is None:
+            continue
+        for variant in range(2 if l else 1):
             vm.reset()
             vm.x[1] = RETURN
             vm.x[12:14] = u & MASK, u >> 64
             vm.x[15:17] = v & MASK, v >> 64
             vm.put(STATE + 32, target)
             vm.put(STATE + 40, pad)
-            vm.put(4320, PLACE)
-            vm.put(4328 + 8 * l, POS[l])
+            # Change every strictly lower field, holding sigma_l fixed.
+            lower_mask = (1 << (0 if l == 0 else SHIFTS[l - 1])) - 1
+            vm.put(4320, PLACE & ~lower_mask if variant else PLACE)
+            for i, y in enumerate(POS):
+                vm.put(4328 + 8 * i, 0 if variant and i < l else y)
+            if variant:
+                stats["replay"] += 1
+                for j in range(len(widths(l))):
+                    vm.put(DIGITS + 8 * j, MASK)
             seen = []
 
             def answer(key):
                 seen.append(key)
                 return x + (((1 << 112) - 1) << 144)
 
-            vm.run(OFFER[l], RETURN, reply=answer)
+            events = []
+            positions = {ADJUST[l] - 12, ADJUST[l], GATE[l], HIT[l], REFUSE[l], NO[l]}
+
+            def trace(pc, w):
+                if pc not in positions:
+                    return
+                events.append(pc)
+                if pc in (ADJUST[l] - 12, ADJUST[l]):
+                    assert (
+                        vm.x[6] == est and (vm.x[11] + (vm.x[12] << 64)) == x - est * n
+                    )
+                    assert vm.x[8] + (vm.x[9] << 64) == n
+                if pc == GATE[l]:
+                    assert vm.x[6] == q and (vm.x[11] + (vm.x[12] << 64)) == r
+                if pc == HIT[l]:
+                    assert vm.x[6] == vm.x[7] == target
+                if pc == REFUSE[l]:
+                    assert vm.get(STATE + 40) == pad
+
+            vm.run(OFFER[l], RETURN, reply=answer, trace=trace)
+            expected = [ADJUST[l] - 12]
+            if q > est:
+                expected.append(ADJUST[l])
+            expected.append(GATE[l])
+            if d is not None:
+                expected.append(HIT[l])
+                if new != pad:
+                    expected.append(REFUSE[l])
+            if not status:
+                expected.append(NO[l])
+            assert events == expected, (l, x, events, expected)
             assert seen == [packet]
             assert vm.x[2] == STATE and vm.x[10] == status and vm.get(STATE + 40) == new
             assert vm.get(STATE + 32) == target
@@ -208,7 +519,13 @@ def offers(l, vm):
                 assert [vm.get(DIGITS + 8 * i) for i in range(len(d))] == d
     cases = ("accept", "refuse", "stop", "skip", "corrected")
     assert all(stats[k] > 0 for k in cases)
+    split = [stats[("correction", i)] for i in range(4)]
+    assert sum(split) == stats["corrected"] and split[-1] == 8 and stats["skip"] == 10
     print("offer", l, len(probes), *(stats[k] for k in cases))
+    print("corrections by group", *split)
+    if vm and l:
+        assert stats["replay"] == len(probes)
+        print("replays with other lower fields", stats["replay"])
     return len(probes)
 
 
@@ -228,11 +545,23 @@ def multiply(vm):
                     vm.x[19] = b
                     vm.x[26] = 131
                     vm.x[31] = RETURN
-                    vm.run(MADD[samples % 4], RETURN)
+                    pc0 = MADD[samples % 4]
+                    outcomes = []
+
+                    def trace(pc, w):
+                        if pc == pc0 + 0x84:
+                            assert vm.x[25] == q0
+                            assert vm.x[22] == ((a * b + d - q0 * FIELD + 33) >> 121)
+                            outcomes.append(vm.x[22] >= 131)
+                        if pc == pc0 + 0x88:
+                            outcomes.append(True)
+
+                    vm.run(pc0, RETURN, trace=trace)
+                    assert outcomes == ([True, True] if q != q0 else [False])
                     assert vm.x[25] == q
                     assert sum(vm.x[13 + j] << (64 * j) for j in range(3)) == r
                 samples += 1
-    assert corrections > 0
+    assert corrections == 3
     print("multiply-add", samples, "corrections", corrections)
 
 
@@ -351,9 +680,18 @@ def main():
     parser.add_argument(
         "--image", action="store_true", help="read SignImage2752.lean on stdin"
     )
-    vm = Image(sys.stdin.read()) if parser.parse_args().image else None
+    parser.add_argument(
+        "--export", type=Path, help="match the signer generator output directory"
+    )
+    args = parser.parse_args()
+    if args.export and not args.image:
+        parser.error("--export requires --image")
+    vm = BankedImage(sys.stdin.read()) if args.image else None
     if vm:
         print("signer image digests match")
+        pc_checks(vm, args.export)
+        inherited(vm)
+        top_examples(vm)
     multiply(vm)
     leaves(vm)
     check_tables(vm)

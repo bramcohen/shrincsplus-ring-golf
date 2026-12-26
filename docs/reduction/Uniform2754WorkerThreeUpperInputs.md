@@ -40,8 +40,8 @@ identifies this memory and the local frame.
    fixed as detailed in §6. The proof uses the actual calls.
    It does not impose an offer order from another program.
 
-Use the [generated tree and callbacks](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L651-L663)
-with [these constants](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L21-L43).
+Use the [generated tree and callbacks](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L651-L661)
+with [these constants](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L20-L42).
 Write P for the number of plain columns, m for `⌈P/2⌉` and
 `T[c]` for the width minus one at column c. The values follow
 [the checked geometry](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752ScreenCensus.lean#L24-L60).
@@ -53,12 +53,32 @@ Write P for the number of plain columns, m for `⌈P/2⌉` and
 | 2 | 512 | 12 | 53 | 53 | 434 | 5420 | 543c | 5750 | 2c10 |
 | 3 | 412 | 13 | 41 | 42 | 397 | 5e04 | 5e20 | 6164 | 316c |
 
+Here is how to recover the four PC columns. In
+[the tree wrapper](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L906-L934)
+the jump with link x1 is at tree entry plus 12. Its four
+PCs `3754,41f8,4d24,5814` jump directly to the respective
+leaf entries. The seven initial leaf instructions include
+one load of each of `0x2000` and `0x80000` by LUI. They end
+at Group. The last branch before the leaf return targets
+Group and each of the two JALs with link x31 in the body
+targets Multiply-add. The latter routine occupies the
+last 46 instructions of each tree.
+
+For the last column use [the caller](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L853-L889).
+The three owner variants load the same target `20ec` by
+LUI and JALR, with the JALRs at `7b94,8378,8bdc`. The
+other three calls at `3d74,4888,538c` give the remaining
+three targets. Add the signed low part to the LUI value
+before clearing bit zero. Section 7 checks these operations
+in the image, including the branch destinations that are
+internal to a tree and absent from the outer manifest.
+
 ## 2. Source of the starts
 
 ### 2.1 Arithmetic of one multiply-add
 
 Let `K=2^121` and [`P_F`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29TreeMul.lean#L9-L16)
-be `131K−33`. In [`_madd`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L111-L166)
+be `131K−33`. In [`_madd`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L111-L165)
 take `a,d<P_F` in the unsigned triples x13 through x15 and
 x16 through x18, `1≤b≤2^32` in x19 and 131 in x26.
 The result is the quotient of `V=ab+d` by `P_F` in x25
@@ -122,7 +142,7 @@ order in 24-byte slots starting at `0x5000`. This leaves x8
 pointing just past the last coefficient.
 
 At leaf `f+r`, x27=r. For column c, the
-[polynomial loop](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L341-L366)
+[polynomial loop](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L342-L359)
 uses `b=22r+c+1≤264` and the coefficients in descending
 order as the successive addends. Applying §2.1 from zero
 gives [`polyAt`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29TreePoly.lean#L57-L65).
@@ -135,7 +155,7 @@ group replies. It says nothing about their conditional law.
 
 ### 3.1 Packet order
 
-Use [the chain loop](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L329-L423).
+Use [the chain loop](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L360-L416).
 At column c let x29=s start at zero and x23=`T[c]`. The
 first column of HT3 loses one by the comparison with one
 on the column index. Before each step and at the endpoint,
@@ -149,13 +169,13 @@ For `s<T[c]` add `s·2^33` and `mask·2^40` as follows. In a
 plain column the mask is the high bit of the live label,
 and words 4 through 7 stay zero from the start of the column.
 In a folded column c=P+i, put `j=T[c]−1−s`.
-[`_fold`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L168-L238)
+[`_fold`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L168-L237)
 incorporates the high bits of two earlier endpoints at
 positions 1 and 2 of the mask and their low 128-bit parts
 at words 4 through 7 in order.
 
 Here is the index calculation for that step, against
-[`schedule`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2753CountScreen.lean#L31-L50).
+[`schedule`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2753CountScreen.lean#L35-L49).
 Let δ be zero for `i<4`, two for `4≤i<6`, three for the rest.
 The initial x21 holds j. For `j≥δ` the code has x21=`j−δ`
 on entry to `rotate`. The low nibbles of `0x420415320`
@@ -184,7 +204,7 @@ through P+5. All are already in the current leaf's endpoint
 array at `0x6000+24·column`.
 
 The live label goes in words 2 and 3. The packed words
-are exactly the one-block [circuit form](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29TreePackets.lean#L40-L54)
+are exactly the one-block [circuit form](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29TreePackets.lean#L40-L52)
 of [Upper cuts](Uniform2754WorkerThreeUpperCuts.md) §2.
 The call writes the answer at 8256. Retain its low 121
 bits plus word 2 modulo 131 times `2^121`. The seven-bit
@@ -197,7 +217,7 @@ on a nonempty proper suffix.
 
 ### 3.2 Saved outputs and frames
 
-The [mark saves](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L321-L398)
+The [mark saves](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L321-L395)
 precede that last-index test. There are exactly
 `1134,946,1134,945` labels per leaf respectively. For HT0
 through HT2, x6 is the difference of the named leaf and
@@ -210,7 +230,7 @@ mark advances by 16 and 4 respectively, the latter word
 holding bit 128. These are precisely the mark addresses
 used in Signer slots §5.
 
-At [column completion](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L417-L437)
+At [column completion](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L417-L436)
 store the endpoint at `0x6000+24c`. After P+9 columns, the
 nine word loads starting at `0x6000+24(P+6)` read the last
 three endpoint triples, with high bits as full words.
@@ -227,7 +247,7 @@ and endpoint buffers are `0x4000+13·32`, `0x5000+25·24`
 and `0x6000+22·24`. HASH uses 8192 for the request and
 either the group buffer or 8256 for the reply. The triple
 bank ends by `0x80000+992·72`. Using
-[the mark bounds](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L557-L579)
+[the mark bounds](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L557-L578)
 and Selection §2, none of these writes overlaps a still
 needed count bank, position, saved top, signature field,
 control record or other layer's marks. Control is reloaded
@@ -240,7 +260,7 @@ choice of leaf to save from the choice of subtree.
 
 ### 4.1 Counts
 
-[Startup](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L136-L163) reaches
+[Startup](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L136-L161) reaches
 `10ec` after saving the selected HT3 tree. For each of
 
     (base, w, V) = (0x10000,43,397), (0x28000,54,435),
@@ -249,9 +269,26 @@ write `A(j,s)=base+8192j+512+8s`. Start with zero banks
 of size `12·8192`. These fit consecutively in
 `[0x10000,0x40000)`. See [the zero lemma](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SignInitialZero.lean#L13-L30)
 and [sign placement](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SignImage2752.lean#L322-L349).
-The HT3 call before construction uses §§2–3 and Selection
-§2 without a callback. Neither it nor the saved copy in
-Signer slots §2 touches these banks.
+Before the first count store, every startup write is
+outside this interval. In detail the
+[HT3 entry](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L916-L934)
+saves x1 and x11 at `0xb2000` and `0xb2008`. Sections 2–3
+bound the leaf writes below `0x7000` or at and above
+`0x80000`. In the search, [the ports](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L554-L559)
+use `[0x2000,0x2060)`, including the HASH output. The
+[frame, control and list arrays](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L456-L478)
+of Selection §2 start at `0x92000,0xb2000,0xc0000`.
+There is no HT3 callback. This covers the two passes,
+including filtering and the stores of the selected links.
+
+On success [the saved copy](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L92-L133)
+first writes the two root pointers and then works in
+`[0x50040,0x56700)`. Indeed its last possible child
+is 823 and the stride is 32. The two divisions write
+no memory and the final stores occupy `[4992,5040)`
+in decimal. On failure no count routine is reached.
+Thus the initial zero values needed here survive the
+entire startup prefix.
 
 The two calls at `10fc` and `1110` enter the
 [relocated counts routine](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L290-L295)
@@ -265,15 +302,33 @@ The cursor bound from `1480..1498` is the multiple of four
 
     end = 4 · (floor(min(V,j·(w−1))/4) + 1).
 
-Thus the four-way loop covers exactly `0≤s<end`. Starting
-with zero in x7, in each lane add `c(j−1,s)` and subtract
+At the start of row j, x16=j, x14=w−1, x15=8w,
+x17=A(j−1,0) and x29=A(j,0) after the stride addition
+at `147c`. MUL at `1480` gives j·(w−1). BLTU and the
+possible move of V give the smaller of the two, and
+ADDI 4, ANDI −4, SLLI 3 give eight times end. Thus
+x31=A(j−1,end). The two loads and one store in each
+five-instruction block at `14ac,14c0,14d4,14e8` have
+offsets 0,8,16,24 from x28,x30,x10 respectively.
+At entry with s a multiple of four these registers hold
+A(j−1,s), A(j−1,s−w), A(j,s). After four lanes all
+three advance by 32. BLTU at `1508` returns to `14ac`
+exactly while x28 is below x31. Move x29 to x17, advance
+j and use the inclusive comparison at `1514` against
+x11=11. This proves the claimed coverage from initialization
+at `1460..1474` through the return at `1518`.
+
+Starting with zero in x7, in each lane add `c(j−1,s)` and subtract
 `c(j−1,s−w)`. The running window is exactly `c(j,s)` by
-the first digit partition. For the padded lanes beyond
-V there is only a word computation. These lanes cannot
-feed any result at a smaller index. If `end≤V`, the
-unwritten cells through V stay zero and are beyond the
-maximum possible sum. The entire window is disjoint from
-other rows since `512−8w≥0` and `512+8(V+4)≤4096`.
+the first digit partition. This holds even on the padded
+lanes. In fact for each preceding row the end is either
+the same rounded limit based on V or strictly above that
+row's maximum possible sum. In the latter case its
+unwritten cells through the rounded limit stay zero and
+are correct. This proves the induction on this common
+range starting with the single 1 in row zero. The entire
+window is disjoint from other rows since `512−8w≥0` and
+`512+8(V+4)≤4096`.
 All relevant counts are below `2^58` by
 [`Fits.count58`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752UnrankWords.lean#L69-L106),
 so each addition of two such terms fits, and the window
@@ -315,12 +370,29 @@ sum to n, [`seek_spec`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/
 guarantees a hit no later than s=S and both counts there
 are positive.
 
+Here are the exact register steps of that inherited
+loop. It begins at `2230,278c,2d54,32b0` respectively.
+At offset zero x8 is the left pointer at s, x9 the
+right pointer at S−s and x12:x11 the remaining rank.
+Initially s=0. The loads into x5,x15 and the products
+into x28:x7 take four instructions. At offsets 16,20,24
+(in bytes, decimal), BLTU on the high words jumps to
+offset 56 on a strict hit, BNE goes to the subtraction
+at 28 if the rank's high word is larger, and BLTU on
+the low words handles equal high words. Equality skips
+the entire bucket. SLTU into x29 computes the borrow
+before the two limbs and borrow are subtracted. Adding
+8 to x8 and −8 to x9 advances to s+1. The JAL at offset
+52 has destination offset zero. On a hit, the three
+moves at 56,60,64 put x11,x12,x15 in x10,x11,x12 in
+that order, retaining the rank and the right count.
+
 Divide the remaining index by the right count, using
 Signer slots §2 and `right<2^58`. The quotient is below
 the left count, hence fits in the low word. Keep the
 remainder in x19. On HT3 the −4096 adjustment to x8
 restores the ordinary stride before the first half call.
-In the [half routine](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L651-L654)
+In the [half routine](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L651-L653)
 at `20b0`, x11 points to the current length and sum.
 Subtract 8192 before reading a tail count. Each skipped
 count subtracts that count from the residual rank and
@@ -331,6 +403,18 @@ nonnegative remaining sum and residual rank strictly
 below the chosen count. This also covers the first
 narrow digit, since the incoming rank bound uses its
 narrow count. No load past the valid digit range occurs.
+
+At `20b0` x7 becomes 8192. At `20b4..20b8` x11 is
+reduced by this stride and copied to x28, which stays
+fixed while testing digits. The load, comparison,
+subtraction, decrement and back edge at `20bc..20cc`
+take digit i to i+1 exactly when the rank is at least
+the loaded count. BLTU reaches `20d0` on a strict hit.
+Then x28−x11=8i. The shift and store put i at x13.
+After the output advance x14 counts remaining digits.
+The test at `20e4` returns to `20b4` while any remain.
+This proves the claim without relying on an old calling
+convention for the inherited words.
 
 The next digit starts from exactly that tail pointer.
 The routine leaves x9,x19,x31 intact. Thus the second call
@@ -343,7 +427,7 @@ and stores the full vector in words at `0x42000+8c`.
 
 ### 5.1 One draw
 
-Let `A` be the answer to [`offer`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L298-L364)
+Let `A` be the answer to [`offer`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L304-L364)
 at layer l and put `x=A mod 2^144`, `n=newNX l`,
 `C=newCT l`. With the ordered pair u,v presented by Selection
 §5, the eight stores at `0x4000` put exactly
@@ -358,8 +442,8 @@ and the right shift by 31 therefore give
 
     q₀ = ((x / 2^80) · (2^175 / n)) / 2^95.
 
-The constants are the four [signer counts](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752SignerTables.lean#L62-L113).
-For immediate loads follow [`li`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L29-L47)
+The constants are the four [signer counts](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752SignerTables.lean#L50-L106).
+For immediate loads follow [`li`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L30-L42)
 by splitting off the signed low 12 bits. Each recursive
 step reconstructs the integer modulo `2^64`. A LUI is
 used only for a signed 20-bit high part.
@@ -372,7 +456,7 @@ modulo `2^128`, hence exactly. The comparison with n uses
 both words and includes equality on the correction branch.
 Thus at the cutoff x6=`x/n` and x12,x11 hold `x mod n`,
 high and low. This is the unsigned arithmetic of
-[`divide_eq`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752DrawDiv.lean#L66-L115).
+[`divide_eq`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752DrawDiv.lean#L68-L115).
 
 A hit requires
 
@@ -380,7 +464,7 @@ A hit requires
 
 Here `STATE=0x18d0` and `128070=floor(2^24/131)`. These
 are exactly the two conditions outside the screen by
-[`hWotsX_eq`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752DrawJudge.lean#L30-L45).
+[`hWotsX_eq`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752DrawJudge.lean#L32-L35).
 A failed condition returns zero without counting a refusal.
 On a hit save x1 in x31 and apply §4.2 with the residual
 rank. The count addresses are built from the row constants.
@@ -390,7 +474,7 @@ before testing the word.
 ### 5.2 The screen and count
 
 For the resulting valid word D,
-[`starts`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L386-L403)
+[`starts`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L387-L403)
 counts `D[c]<T[c]`. On HT3 alone add one to the loaded
 digit on the first iteration, identified by remaining count
 equal to length, before comparing to 42. Every comparison
@@ -399,7 +483,7 @@ length minus two. This tests that at most two starts are
 at zero, including the first short column.
 
 For each of the last nine digits, the
-[unrolled test](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L401-L432)
+[unrolled test](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L404-L424)
 sets the bit for `schedule(i,j)` at depths
 
     0 ≤ j < min(D[P+i], δ+m).
@@ -409,14 +493,18 @@ and the offsets, delays and exceptional slots are exactly
 those of §3.1. For `j≥δ` the schedule has period m, so a
 larger digit adds no new bit after this prefix. Equality
 with the mask `2^(m+3)−1` is exactly
-[`Visits`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2753CountScreen.lean#L79-L85).
-By [`screened_iff`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752ScreenCensus.lean#L47-L60)
+[`Visits`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2753CountScreen.lean#L79-L80).
+By [`screened_iff`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752ScreenCensus.lean#L54-L60)
 the two tests together are equivalent to `Screened D` on
 this valid word.
 
 Therefore by [the two judge equivalences](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752Judge.lean#L122-L152)
-and [`accept_strict_eq_ok`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752DrawJudge.lean#L62-L72)
+and [`accept_strict_eq_ok`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752DrawJudge.lean#L62-L70)
 the caller observes the following, with no second draw.
+Use [the refusal exit](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L425-L432)
+for the last two rows. At entry the previous count is in
+0 through 13. Increment precedes SLTIU by 14, and a true
+comparison goes to the same zero exit as a missed gate.
 
 | Condition | x10 | Change to count at STATE+40 |
 |---|---:|---|
@@ -426,8 +514,8 @@ the caller observes the following, with no second draw.
 | Hit and unscreened, previous count 13 | 4 | Add one |
 
 The count is reset to zero before each
-[lower HT launch](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L632-L650)
-and [owner launch](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L886-L905).
+[lower HT launch](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L632-L648)
+and [owner launch](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L886-L902).
 Selection §5 propagates 4 and does not continue after a
 return of 1, even if a duplicate then forces a miss.
 Induction thus gives the refusal limit and the first-accept
@@ -456,10 +544,28 @@ or a replay of that setup. Write
 
     σ₀=p,  σ₁=p / 2^9,  σ₂=p / 2^19,  σ₃=p / 2^28,  σ₄=0.
 
-For layer l the tree number is `σ_(l+1)`. The pair
-(tree number, leaf) is determined by `σ_l` and conversely
-determines it. These are ordinary bit splits of p with
-widths 9, 10, 9 and 9.
+Here the last zero also equals `p / 2^37`. To check the
+range on a paid visit use the [four rectangles](Uniform2754WorkerThreeBytes.md#21-place-and-path-length)
+and [the sign indices](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SignHistoryReads.lean#L18-L22)
+from Signer slots §3. They give `lf₀,lf₂<512`,
+`lf₁<960+32=992` and `lf₃<312+100=412`. The stores
+at `16f0..16fc` put the four leaf numbers at the locations
+later used by the callback. The store of p at 4320 uses
+the disjoint fields in
+[the metadata](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29FieldMeta.lean#L8-L41).
+Thus
+
+    p = lf₀ + 2^9·lf₁ + 2^19·lf₂ + 2^28·lf₃
+      < 412·2^28 < 2^37.
+
+For every l this gives `σ_l = lf_l + 2^b · σ_(l+1)`
+with b respectively 9,10,9,9. The quotient is the tree
+number. For l=3 startup loads zero. For lower l the
+[launch](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L632-L648)
+reloads p and shifts right by `shift_l`. Dividing and
+taking the remainder recovers both numbers from `σ_l`.
+The same formulas apply when one of the lower fields
+differs between the visits.
 
 **Claim.** With `σ_(l+1)` fixed, the selected tree at l and
 its matching-site history, including both requests at
@@ -482,11 +588,30 @@ values. At every root callback the inputs read by §5
 use precisely this fixed higher leaf and tree, the carry,
 the common count banks and the current ordered pair.
 The refusal counts start equal and the induction over
-offers keeps them equal. Selection §6 now gives identical
-matching-site records and selected pair at tree l, also
-through second-pass completion. The same choice of its
-own leaf gives the same path and carry by Signer slots.
-This proves the claim by downward induction.
+offers keeps them equal. More precisely, for a callback
+made by tree l use the row **l+1** of §5. Its leaf is
+the low field of `σ_(l+1)`. Its tree index is the next
+quotient `σ_(l+2)`, so the load of the full p followed
+by that shift is sufficient even with different low
+fields. The [carry store](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L528-L540)
+from the higher path has set STATE+32. The PAD reset
+and lower tree launch leave this word intact. At the
+first callback the examined children are fixed by the
+common tree data, h and the identical selection prefix.
+The eight packet words therefore agree. The reply on h,
+the status, any decoded digits and the updated refusal
+counts agree by §5. The [caller](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L859-L887)
+decrements the same total counter, restores its saved
+registers and takes the same branch. Until another
+callback, Selection §6 now supplies the same next steps.
+A no-hit may leave different old digits. They are never
+read on this branch, and the next hit overwrites them all.
+This induction also handles a refusal and a restart into
+the second pass. On success it gives identical matching
+records and a common selected pair in tree l. Taking the
+same choice of its own leaf gives the same path and carry
+by Signer slots. This proves the claim by downward
+induction.
 
 For `l=1,2,3` this argument also proves that the successful
 digit vector D at fixed `σ_l` is the same at each such
@@ -518,17 +643,50 @@ git show a37ff80d8f24f108da3adcf070232593c1848c4c:src/SignImage2752.lean |
   python3 -IB scripts/Uniform2754WorkerThreeUpperInputs.py --image
 ```
 
+For the PC columns use the following additional check.
+Set `root` to the absolute path of the repository root at
+the pinned commit. Use the same checkout for the generator
+and the Lean image. Run from `docs/reduction` as above.
+
+```sh
+out=$(mktemp -d)
+(cd "$root" && python3 -B generators/sign_image_2752.py --check --out "$out")
+python3 -IB scripts/Uniform2754WorkerThreeUpperInputs.py \
+  --image --export "$out" < "$root/src/SignImage2752.lean"
+```
+
+This compares both binaries, the 49 labels of Signer slots
+and the 35 labels used here, with overlap. It checks all four
+sets of addresses in §1. The instruction check also separately
+encodes the 47 words at `1460`, the 15 at `20b0`, all four
+17-word bucket loops, both count callers and the narrow loop
+with its setup. That covers 130 inherited and 26 startup words.
+
 [The check](scripts/Uniform2754WorkerThreeUpperInputs.py)
 uses the local instruction reader from Signer slots and the
 schedule in Upper cuts. It checks 96 multiply-add inputs
-including three corrections. For each layer it runs the
-first and last groups, supplying the two running indices
-at the corresponding group boundary. It checks all 77,852
+including three corrections. In the notation of §2.1 the
+three triples (a,b,d) are (1,1,P_F−1), (1,22,P_F−1)
+and (P_F−1,1,1). The branch at offset 132 bytes from
+Multiply-add and the increment at 136 check these against
+the register values before the final quotient is read.
+
+For each layer it runs the first and last groups,
+supplying the two running indices at the corresponding
+group boundary. It checks all 77,852
 request words of length 512 bits in these eight groups,
 all 76 final triples and 21,548 saved marks. The reference
 uses integer divmod and a sum of powers for evaluation.
 It also compares 11,642 count and padding cells, including
 the narrow row and zeros outside the written portion.
+Each write, including the HASH stub's write, is checked
+against the two count banks. In the count routine and its
+startup interval `10ec` to `1154` exclusive all 6,352
+stores are to these banks. In the other
+samples no store reaches them. The samples include the
+initial jump into the HT3 leaves, Selection's first HT3
+walk and the 822-node saved copy of Signer slots. These
+are separate local runs with their own fixtures.
 
 In every nonempty left-sum bucket it takes the two extreme
 ranks and the rank one third of the way into that bucket,
@@ -544,6 +702,39 @@ overlapping the other columns.
 | 1 | 1207 | 320 | 480 | 397 | 10 | 119 |
 | 2 | 1321 | 178 | 698 | 435 | 10 | 121 |
 | 3 | 1210 | 299 | 503 | 398 | 10 | 120 |
+
+Here is how to recover the last two columns. For bucket
+index i, start a and size b>0 take ranks
+`a, a+floor(b/3), a+b−1`. With `L=128070 C` set
+`q=(3571i+rank) mod L` and `x=qn+rank`. Use target
+`q mod C`, so all these probes hit the gate. The remaining
+eight values of x are
+
+    0, n−1, n, n+1, (L−1)n, Ln−1, Ln, 2^144−1.
+
+Try the correct carry and its successor modulo C on each.
+The first six give one no-hit apiece, and the last two give
+two apiece, totaling ten. For the corrections, add
+`floor(x/n)−q₀` per probe, retaining repetitions. The counts
+in the three bucket positions followed by the extra probes
+are respectively
+
+    39 + 38 + 38 + 8,    36 + 37 + 38 + 8,
+    38 + 37 + 38 + 8,    38 + 37 + 37 + 8.
+
+The instruction trace checks the residual just before the
+comparison, the presence or absence of the increment, the
+two corrected limbs at the cutoff and the hit, refusal and
+zero exits actually entered. In particular a refusal with
+status zero also enters the zero exit. It was still a hit.
+
+For layers 1, 2 and 3 the instruction check repeats all
+3,738 probes on the same `σ_l` with every lower field
+zeroed in p and in the leaf words. It fills the old digit
+slots with `2^64−1`. This tests that the query, branch
+sequence at the gate and exits, refusal count and any
+decoded digits meet the same specifications as before.
+These are additional replays, excluded from the table.
 
 The continuation column means the callback returned zero
 after counting the refusal. The outer caller may still
