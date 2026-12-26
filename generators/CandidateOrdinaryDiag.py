@@ -1,17 +1,19 @@
-"""Generate and check the one-sided K = 5713 ordinary clipped-square column.
+"""Generate and check the repaired K = 5713 ordinary clipped-square column.
 
 See docs/reduction/CandidateOrdinaryTables.md (clipped-square addendum).
-Every step of the recurrence is an upward-rounded upper bound on
-delta(theta, z) = min(z, 2*theta)^2 / (4*theta).
+Carries Moment.fee(theta, z) = delta(theta, z) + (z - 2*theta)_+ through the
+convex backward Product recurrence (Alias29.paths / Alias29.quote) and takes
+the root envelope delta(b, Z) <= min_{0 <= d <= 15} 1/(2 - 2^-d) * fee(2^-d*b, Z)
+together with delta(b, Z) <= Z / 2 on lane 0 and the k > 8 scalar fallback.
 """
 import argparse
-from collections import Counter, defaultdict
+from collections import defaultdict
 from fractions import Fraction
 from hashlib import sha256
-from itertools import accumulate
 from math import ceil, comb
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 from . import CandidateOrdinaryTables as ordinary
@@ -22,7 +24,8 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "data/CandidateOrdinaryDiag.sha256"
 B_CUT = Fraction(5713, 4002) * Fraction(78, 100)  # cutoff(5713) = 2561/2300
 
-# Pack positive lanes 1..48 in 256-bit slots (p_1 + 80 = 240 bits max before >> 68).
+# Pack positive lanes 1..48 in 256-bit slots (142 bits max across all 40 cells before >> 68;
+# lane monotonicity V[0] >= V[r] and acc_top + 2^68 <= 2^256 are asserted at every state).
 POS_LANES = product.LANES - 1
 STRIDE = 256
 SLOT_MASK = (1 << STRIDE) - 1
@@ -41,94 +44,30 @@ def pad_panel(top, panel):
     return (panel << (STRIDE * 4)) + PAD_LO_ONES * top + ((PAD_HI_ONES * hi) << PAD_HI_SHIFT)
 
 
-def rounded_diag_edge(shape, key, prefix):
-    """One-sided 60-bit rank weights using delta(k*t, z) <= k * delta(t, z) at block 0."""
-    k, m, a, b = key
-    size = product_rows.SHAPES[shape][1]
-    den = 2048 * size * (16 * size) ** k * (32768 * size) ** m
-    i = k + m - a - b
-    split, scale = [(0, 1)], 1
-    if shape == 0 and i == 1:
-        split = [(-4, 1)]
-    elif shape == 0 and i >= 3:
-        s = -1 if i <= 4 else -2
-        # (2 / i) = kappa * 2^s with kappa = 2^(1 - s) / i >= 1.
-        split, scale = [(s, 2 ** (1 - s))], i
-    slots = [prefix[0] * scale] + [0] * 20
-    for beta, (left, right) in enumerate(zip(prefix, prefix[1:])):
-        if left != right:
-            for shift, weight in split:
-                slots[5 + beta - m + shift] += weight * (right - left)
-    prior = 0
-    row = []
-    for value in accumulate(slots):
-        top = -(-(value << 60) // (den * scale))
-        row.append(top - prior)
-        prior = top
-    return row
+def fee_point(theta, x):
+    """Moment.fee(theta, x) = delta(theta, x) + max(0, x - 2*theta), with fee(0, x) = x."""
+    if not theta:
+        return x
+    return x * x / (4 * theta) if x <= 2 * theta else x - theta
 
 
-def generate_diag_rows():
-    """Build the 2,204 survivor rows and one-sided 60-bit rank-transition edges."""
-    survivors, edges = {}, {}
-    for shape in range(len(product_rows.SHAPES)):
-        points = list(product_rows.corners(shape))
-        unmarked = Counter()
-        for coeff, full, windows in points:
-            unmarked[product_rows.profile(product_rows.SHAPES[shape][2], full, windows,
-                                          0, product_rows.RATES[0])] += coeff
-        scalar = product_rows.survivors(unmarked, shape)
-        folded = {}
-        for role in range(1 if shape < 4 else 6):
-            for key, prefix in product_rows.prefixes(shape, role, points, unmarked):
-                index = (min(role, 2), *key)
-                folded[index] = (list(map(max, folded[index], prefix))
-                                 if index in folded else prefix)
-        survivors.update({(shape, *key): row for key, row in scalar.items()})
-        edges.update({(shape, *key): rounded_diag_edge(shape, key[1:], v)
-                      for key, v in folded.items()})
-    surv_digest = sha256(product_rows.serialized(survivors)).hexdigest()
-    if (len(survivors) != 2204
-            or surv_digest != "84227267bb6b98f5e797cc4e96b24f8b17296cd3182a81201e7c391e1e3692c0"):
-        raise ValueError(f"survivor table mismatch: {len(survivors)} rows, {surv_digest}")
+def pack_rank_edges(edges):
+    """Index the 5,863 convex-secant rank rows for 256-bit panel shifts."""
     packed = defaultdict(list)
     for (shape, role, k, m, a, b), weights in edges.items():
+        if any(w < 0 for w in weights):
+            raise ValueError(f"negative rank weight at {(shape, role, k, m, a, b)}")
         all_w = sum(weights)
         shifts = [(i - 1, w) for i, w in enumerate(weights) if i and w]
         packed[shape, role, k, m].append((a, b, all_w, weights[0], shifts))
-    return survivors, packed
+    return packed
 
 
-def quota_diag(q, u, seen):
-    """One-sided block-3 quota weights using delta(chi*t, z) <= (chi / 2^i) * delta(2^i*t, z)."""
-    cap = q // 2
-    pay = Fraction(1)
-    weights = [Fraction(0)] * 4
-    for a in range(4):
-        last = pay
-        remaining = q - 2 - 2 * a
-        pay = (last * comb(remaining, 2) * product.REFUND / (16 * (u - 1) * (a + 1))
-               if a < 3 and remaining >= 2 else Fraction(0))
-        pairs = cap if a == 3 else min(cap, max(1, seen // 2) + a)
-        chi = Fraction(16 * q, q + 30 * pairs)
-        mass = min(1, last) - min(1, pay)
-        for i in range(3):
-            if chi <= 2 ** (i + 1):
-                weights[i] += mass * (chi / 2**i)
-                break
-    if min(weights) < 0 or sum(weights) < 1:
-        raise ValueError(f"invalid one-sided quota at {q}, {u}, {seen}")
-    return weights
-
-
-def guard_diag_inputs(q, u, k):
-    """244-bit upward-rounded guard table for delta(theta, X) = min(X, 2*theta)^2 / (4*theta)."""
+def guard_fee_inputs(q, k):
+    """244-bit upward-rounded guard table for fee(theta, X) = delta(theta, X) + (X - 2*theta)_+."""
     means, tails = product.guard_laws()
-    _, _, a_slot = ordinary.WIDTHS[u]
-    unit = product.unit_cap(a_slot)
-    base = (B_CUT / unit) * u * 2**44 * Fraction(k, q * 2**16)
-    if k and 2 * base * 2 ** (product.LANES - 1) < 1:
-        raise ValueError(f"top lane fails 2*theta_48 >= 1 at q={q}, u={u}, k={k}")
+    unit0 = product.unit_cap(745)
+    base = (B_CUT / unit0) * 16 * 2**44 * Fraction(k, q * 2**16)
 
     def upper(t, theta):
         mean = means.get((k, t), Fraction(1))
@@ -136,56 +75,24 @@ def guard_diag_inputs(q, u, k):
             return mean
         if (k, t) in tails:
             hist = tails[k, t]
-            return (sum(n * min(Fraction(x, 1020), 2 * theta) ** 2 / (4 * theta)
+            return (sum(n * fee_point(theta, Fraction(x, 1020))
                         for x, n in hist.items()) / hist.total())
-        return mean / (4 * theta) if 2 * theta >= 1 else min(mean / 2, theta)
+        # x -> fee(theta, x) is convex on [0, 1] with fee(theta, 0) = 0.
+        return mean * fee_point(theta, Fraction(1))
 
-    return [[ceil(product.SCALE * upper(t, base * 2**r if r else 0)) for t in range(5)]
-            for r in range(product.LANES)]
-
-
-def offers_diag(q, u, j, k, x, y, h, w, radius):
-    n = q - k - x - y - h
-    _, alpha = product.block(j, u)
-    drop = Fraction(0)
-    terms = []
-    for t, z in enumerate(product.selection(n, w, alpha)):
-        if not z:
-            continue
-        for l in range(h + 1):
-            m, rem = t + l, h - l
-            if k + m > 8 or m > 4 or q - n + t > 9:
-                drop += z * comb(h, l) * 4**l * product.GROWTH**rem * radius[j, k, m]
-                continue
-            if (t, l) == (1, 0):
-                raw = [(0, (n - w) * alpha * product.REFUND), (1, w * alpha * product.REFUND)]
-            else:
-                factor = z * comb(h, l) * product.REFUND**m
-                raw = [(2 if l == 1 else 0, factor * (4**l if l >= 2 else 1))]
-            maximum = min(q, 9) - k - x - y - m
-            if 3 <= j <= 9 and 0 < rem < maximum:
-                chord = [(0, Fraction(maximum - rem, maximum)),
-                         (maximum, Fraction(rem, maximum))]
-            else:
-                chord = [(rem, 1)]
-            mix = quota_diag(q, u, min(q, q - n + w + t)) if j == 3 else (1,)
-            for role, weight in raw:
-                if weight:
-                    for older, share in chord:
-                        for shift, part in enumerate(mix):
-                            if part:
-                                terms.append((m, role, older, shift,
-                                              ceil(2**20 * weight * share * part)))
-    precision = 40 + 12 * (10 - j) + 80
-    payment = ceil(drop * product.REFUND**n * product.GROWTH ** (2 * (x + y))
-                   / 2 ** (244 - precision))
-    return payment, terms
+    table = [[ceil(product.SCALE * upper(t, base * 2**r if r else 0)) for t in range(5)]
+             for r in range(product.LANES)]
+    for t in range(5):
+        for r in range(product.LANES - 1):
+            if table[r][t] < table[r + 1][t]:
+                raise ValueError(f"nonmonotone guard fee at q={q}, k={k}, t={t}, lane={r}")
+    return table
 
 
 def product_cell_diag(q, u, survivors, packed_edges):
-    """Evaluate one-sided dimensionless clipped-square upper bound Q(q, u) at root lane 16."""
+    """Evaluate one-sided dimensionless upper bound Q(q, u) on E[delta(beta_u, Z)]."""
     values, radius = product.scalar(q, u, survivors)
-    guard_table = {k: guard_diag_inputs(q, u, k) for k in range(min(q, 8) + 1)}
+    guard_table = {k: guard_fee_inputs(q, k) for k in range(min(q, 8) + 1)}
     visit_cache = {}
     contract_cache = {}
 
@@ -200,11 +107,13 @@ def product_cell_diag(q, u, survivors, packed_edges):
             den = 2**204 * (2048 * 39) ** (n + h)
             g = tuple(-(-sum(a * b for a, b in zip(dist, lane)) // den)
                       for lane in guard_table[k])
+            if g[0] >= (1 << (STRIDE - 68)):
+                raise OverflowError(f"guard slot overflow at q={q}, u={u}, state={key}")
             panel = sum(g[r] << (STRIDE * (r - 1)) for r in range(1, product.LANES))
             res = (g[0], pad_panel(g[0], panel))
             visit_cache[key] = res
             return res
-        payment, terms = offers_diag(q, u, j, k, x, y, h, w, radius)
+        payment, terms = product.offers(q, u, j, k, x, y, h, w, radius)
         acc_top = payment
         acc_panel = payment * PANEL_ONES
         for m, role, older, shift, weight in terms:
@@ -231,6 +140,9 @@ def product_cell_diag(q, u, survivors, packed_edges):
                     cpad = pad_panel(ctop, cpanel)
                     contract_cache[ckey] = (ctop, cpanel, cpad)
                 acc_panel += weight * ((cpad >> (STRIDE * (shift + 4))) & PANEL_MASK)
+        # Lane monotonicity V[0] >= V[r] implies every 256-bit lane slot is <= acc_top.
+        if acc_top + (1 << 68) > (1 << STRIDE):
+            raise OverflowError(f"256-bit slot overflow at q={q}, u={u}, state={key}: {acc_top.bit_length()} bits")
         out_top = -(-acc_top >> 68)
         out_panel = ((acc_panel + ROUND_68) >> 68) & OUT_PANEL_MASK
         res = (out_top, pad_panel(out_top, out_panel))
@@ -241,12 +153,31 @@ def product_cell_diag(q, u, survivors, packed_edges):
     for k in range(1, q + 1):
         prob = Fraction(comb(q, k) * (u - 1) ** (q - k), u**q)
         if k > 8:
-            diag += prob * values[0][k] / product.SCALE
+            # delta(beta_u, z) <= z / 2 and values[0][k] / SCALE bounds E[Z | K_0 = k].
+            diag += prob * Fraction(values[0][k], 2 * product.SCALE)
         else:
-            _, pad = visit(0, k, 0, 0, 0, 0)
+            top0, pad = visit(0, k, 0, 0, 0, 0)
             panel = (pad >> (STRIDE * 4)) & PANEL_MASK
-            lane16 = (panel >> (STRIDE * 15)) & SLOT_MASK
-            diag += prob / (product.REFUND ** (q - k) * 2**172) * lane16
+            lanes = [top0] + [(panel >> (STRIDE * (r - 1))) & SLOT_MASK
+                              for r in range(1, product.LANES)]
+            for r in range(product.LANES - 1):
+                if lanes[r] < lanes[r + 1]:
+                    raise ValueError(f"nonmonotone root lanes at q={q}, u={u}, k={k}, r={r}")
+            # Pointwise for all Z >= 0: delta(b, Z) <= Z / 2 and
+            # delta(b, Z) <= 1 / (2 - 2^-d) * fee(2^-d * b, Z) for all 0 <= d <= 15.
+            best = Fraction(lanes[0], 2)
+            for d in range(16):
+                lam = Fraction(1, 1 << d)
+                mult = Fraction(1, 2 - lam)
+                if u == 16:
+                    fee_d = lanes[16 - d]
+                else:
+                    fee_d = (Fraction(15, 82) * lanes[16 - d]
+                             + Fraction(67, 82) * lanes[17 - d])
+                cand = mult * fee_d
+                if cand < best:
+                    best = cand
+            diag += prob / (product.REFUND ** (q - k) * 2**172) * best
     return diag
 
 
@@ -290,7 +221,7 @@ def subtotals(data):
 
 def check(data):
     totals = subtotals(data)
-    expected = (4204241168416, 133733789496, 4337974957912)
+    expected = (6857954827195, 133733789496, 6991688616691)
     for name, value, target in zip(("Product", "Aligned", "Ordinary"), totals, expected, strict=True):
         actual = ordinary.nano(value)
         if actual != target:
@@ -301,20 +232,23 @@ def check(data):
 
 
 def generate():
-    survivors, packed_edges = generate_diag_rows()
-    diags = {cell: product_cell_diag(*cell, survivors, packed_edges)
-             for cell in sorted(ordinary.PRODUCT)}
+    survivors, edges = product_rows.generate()
+    packed_edges = pack_rank_edges(edges)
+    diags = {
+        (q, u): product_cell_diag(q, u, survivors, packed_edges)
+        for q, u in sorted(ordinary.PRODUCT)
+    }
     return assemble(diags, ordinary.read_aligned())
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--check", type=Path, help="verify an existing diag table without regenerating it")
+    parser.add_argument("--check", type=Path, help="verify an existing 84-row diag grid")
     args = parser.parse_args()
     try:
         data = args.check.read_bytes() if args.check else generate()
         check(data)
-    except (OSError, ValueError) as exc:
+    except (OSError, OverflowError, ValueError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
     if not args.check:
         sys.stdout.buffer.write(data)
