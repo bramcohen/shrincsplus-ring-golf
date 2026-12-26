@@ -3726,6 +3726,7 @@ globs = [
   "Uniform2752LowerReturn",
   "Uniform2752M1",
   "Uniform2752MachineTransfer",
+  "Uniform2752MachineTransferDomain",
   "Uniform2752MachineTransferGame",
   "Uniform2752MomentOffset",
   "Uniform2752MomentOffsetAdd",
