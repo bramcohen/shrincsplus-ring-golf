@@ -3,12 +3,15 @@ import Uniform2752FinalPProductReceipt
 
 /-! Statement and proofs; built by the lead before landing.
 
+Change (weight scale): `roundOffers` takes `⌈wt⌉` for the item weight; the exact weights are the
+generator's scaled integers `2^20 * weight * share * part`.
+
 New module (no old counterpart in the old work): the recursion clause `Model.recur` of the
 version-2 cost page `CstPhysV2`, against the ROUNDED offers (R1), with the rounded offers pinned
 to the exact ones (R3), and the same-site clause of `Pinned4` (`hsame4` of `pinned4Transfer`).
 Statement first:
-* `roundOffers Oe` (R3): payment `⌈exactPayment⌉`, and each item's weight `⌈2^20 wt⌉ / 2^20`,
-  with `shift` and `succ` unchanged (the rounding of `generators/CandidateProduct.py:240-271`).
+* `roundOffers Oe` (R3): payment `⌈exactPayment⌉`, and each item's weight `⌈wt⌉` (the exact weight is already scaled by
+  `2^20`, like the payment: `Oe.wt = 2^20 * weight * share * part`), with `shift` and `succ` unchanged (the rounding of `generators/CandidateProduct.py:240-271`).
   Pinning `O = roundOffers Oexact` is what makes `rootCost` non-vacuous.
 * `OffersOK q Oe`: the exact offers at supported states are nonnegative and lead to supported
   successors with nonnegative outcome weights (the `wt` clause of `Product.Receipt`).
@@ -35,7 +38,7 @@ noncomputable section
 def roundOffers (Oe : ExactOffers) : Offers where
   payment j s := ((⌈Oe.exactPayment j s⌉ : ℤ) : ℚ)
   items j s := (Oe.exactItems j s).map fun it =>
-    { it with wt := ((⌈(2 : ℚ) ^ 20 * it.wt⌉ : ℤ) : ℚ) / 2 ^ 20 }
+    { it with wt := ((⌈it.wt⌉ : ℤ) : ℚ) }
 
 def OffersOK (q : ℕ) (Oe : ExactOffers) : Prop :=
   ∀ j, j < 11 → ∀ s, Supported q j s →
@@ -87,13 +90,11 @@ theorem stepSum_dom {V : Page} (j r : ℕ) {p p' : ℚ} (hp : p ≤ p') {its its
 
 theorem forall2_round (l : List Item) :
     List.Forall₂ (fun a b => a.wt ≤ b.wt ∧ a.shift = b.shift ∧ a.succ = b.succ) l
-      (l.map fun it => { it with wt := ((⌈(2 : ℚ) ^ 20 * it.wt⌉ : ℤ) : ℚ) / 2 ^ 20 }) := by
+      (l.map fun it => { it with wt := ((⌈it.wt⌉ : ℤ) : ℚ) }) := by
   induction l with
   | nil => exact List.Forall₂.nil
   | cons a as ih =>
     refine List.Forall₂.cons ⟨?_, rfl, rfl⟩ ih
-    show a.wt ≤ ((⌈(2 : ℚ) ^ 20 * a.wt⌉ : ℤ) : ℚ) / 2 ^ 20
-    rw [le_div_iff₀ (by positivity), mul_comm]
     exact Int.le_ceil _
 
 theorem rawCstPhysV2_nonneg (k : Fin 3) (q j : ℕ) (s : Mix.State) (r : ℕ) :
