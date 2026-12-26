@@ -102,6 +102,53 @@ def check(runner, images, case, first_allowed, salts, digest):
               f"salts {salts}, {result['reason']}", flush=True)
 
 
+def check_history(runner, images):
+    """Enter the real coordinates call with a zero digest and one blocked
+    history entry. Capture the registers on the next scan, before HASH.
+    """
+    words, _, labels = signer.build()
+    binary = (images / 'sign.bin').read_bytes()
+    assert binary == struct.pack(f'<{len(words)}I', *words)
+    scan = labels['scan'] - signer.PC
+    stop = signer.Asm()
+    stop.li(5, signer.HALT)
+    stop.li(10, 0)
+    stop.emit(signer.HASH)
+    for blocked in (signer.BLOCK3, signer.BLOCK2):
+        start = signer.Asm()
+        start.li(2, signer.STATE)
+        # Give the unsaved target temporaries distinct nonzero values.
+        for reg in (13, 14, 15, 24):
+            start.li(reg, reg)
+        start.li(25, 7)
+        start.li(26, 1 << 25)
+        for r, value in enumerate((10782720, 223142400, 256*745*960), 28):
+            start.li(r, value)
+        # The all-zero digest at 4160 selects row zero and slot zero.
+        start.li(6, blocked)
+        start.li(7, 1)
+        start.sd(7, 6)
+        start.labels['marked'] = labels['marked'] - signer.PC
+        start.jump('marked')
+        assert start.pc < scan
+        test = bytearray(binary)
+        for pos, patch in [(0, start.finish()), (scan, stop.finish())]:
+            struct.pack_into(f'<{len(patch)}I', test, pos, *patch)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'history.bin'
+            path.write_bytes(test)
+            result = json.loads(subprocess.check_output(
+                [runner, 'sign', path, images / 'sign.data', '--regs']))
+        regs = result['regs']
+        assert result['reason'] == 'success' and result['compressions'] == 0, result
+        assert regs[12:14] == [0, 0] and regs[18] == signer.BLOCK3, regs
+        if blocked == signer.BLOCK2:
+            assert regs[19:21] == [signer.BLOCK2, 1], regs
+        assert regs[25:27] == [8, 1 << 25], regs
+        assert regs[28:31] == [10782720, 223142400, 256*745*960], regs
+    print('both history skips restore the target constants and advance one salt', flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('runner', type=Path)
@@ -113,6 +160,7 @@ def main():
         parser.error('this test requires Python assertions')
     assert code(1) == (args.images / 'sign.bin').read_bytes()
     assert signer.data() == (args.images / 'sign.data').read_bytes()
+    check_history(args.runner.resolve(), args.images)
     for case in CASES if args.full else CASES[:1]:
         check(args.runner.resolve(), args.images, *case)
 

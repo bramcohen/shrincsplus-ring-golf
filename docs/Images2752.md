@@ -110,6 +110,11 @@ function across trials.
 
 ## Measurements on the exported images
 
+The measurements below used the signer before the
+[history return fix](SignerImage2752Run.md#return-from-the-coordinates-call).
+The code size and data are unchanged. Runs that take a history
+skip can differ.
+
 All 128 honest runs accepted. All 384 one-bit changes were rejected.
 Profile counts were 83, 5, 39 and 1 for profiles 0 through 3. Accepted
 runs used exactly 2,257 compression blocks and 477,786 to 482,927 cycles.

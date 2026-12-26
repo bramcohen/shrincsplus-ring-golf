@@ -171,9 +171,6 @@ def startup(a):
     a.li(3, LUT)
     a.li(4, 5265)
     a.li(27, 29)
-    a.li(28, 10782720)
-    a.li(29, 223142400)
-    a.li(30, 256*745*960)
     a.li(31, 256*820*32)
     a.li(5, PC)
     # Restore the tag-3 input after a failed paid attempt.
@@ -183,6 +180,12 @@ def startup(a):
         a.ld(6, 0, 48+i)
         a.sd(6, 5, 24+i)
     a.sd(0, 5, 56)
+    # The coordinates routine uses x28-x30 as scratch. A history
+    # rejection must restore all three before the next digest lookup.
+    a.label('restore_target')
+    a.li(28, 10782720)
+    a.li(29, 223142400)
+    a.li(30, 256*745*960)
     a.jump('budget')
     a.label('scan')
     a.addi(18, 25, 0)
@@ -224,13 +227,15 @@ def startup(a):
     a.emit(HASH)
     a.label('marked')
     a.jump('coordinates', 1)
-    a.beq(10, 0, 'skip')
+    # Consume this salt once, including on either history rejection.
+    a.addi(25, 25, 1)
+    a.beq(10, 0, 'restore_target')
     # History: one byte per failed third coordinate and one bit per
     # failed pair. x18,x19 retain the addresses through the slot check.
     a.li(18, BLOCK3)
     a.add(18, 18, 12)
     a.lbu(6, 18)
-    a.bne(6, 0, 'skip')
+    a.bne(6, 0, 'restore_target')
     a.li(19, BLOCK2)
     a.slli(6, 12, 6)
     a.add(19, 19, 6)
@@ -241,10 +246,9 @@ def startup(a):
     a.sll(20, 20, 6)
     a.lbu(6, 19)
     a.and_(6, 6, 20)
-    a.bne(6, 0, 'skip')
+    a.bne(6, 0, 'restore_target')
     for i, r in enumerate((18,19,20)):
         a.sd(r, 2, 64+8*i)
-    a.addi(25, 25, 1)
     a.sd(25, 2, COUNTER)
     a.ld(6, 2, PAID)
     a.addi(6, 6, 1)

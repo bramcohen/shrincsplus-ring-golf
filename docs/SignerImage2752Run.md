@@ -196,6 +196,22 @@ and two local path hypotheses in `LocalPaths`.
 
 The exponential moment of these charges remains a separate bound.
 
+### Return from the coordinates call
+
+At `0x1378` the call sets x1. The coordinates routine takes its inputs
+from the digest and tables in memory. On its four success paths it
+writes x12 and x13 before the history checks use them. Its four
+rejection paths set x10 to zero and bypass those checks. This is an
+instruction inspection, with the Lean proof of `Marked` still open.
+
+The routine also uses x28, x29 and x30 as scratch. The signer advances
+x25 once on return. A rejected coordinate or either history hit goes
+to `restore_target` at `0x1220`, which reloads the three constants and
+jumps to the salt limit test. This costs six additional ordinary
+instructions on those skips. A paid visit stores the advanced counter
+as before. The unmarked path still goes directly to `0x1364` and the
+code from scan entry through the coordinates call is unchanged.
+
 ## Standalone check
 
 [check_signer_2752.py](../tools/check_signer_2752.py) accepts a runner
@@ -236,8 +252,12 @@ python3 -B tools/check_signer_retries2752.py build/rv-run build/images2752 --ful
 ```
 
 The test first checks that assembly with no forced rejections matches
-the exported signer byte for byte, including the data. In a temporary
-test build, four instructions at `opening` read the paid counter and
+the exported signer byte for byte, including the data. Two short
+runs enter the coordinates call with a zero digest, blocking row zero
+or pair (0, 0). They stop at the next scan and check the branch,
+advanced salt counter and all three target constants.
+
+In a temporary test build, four instructions at `opening` read the paid counter and
 jump to the existing `retry` label until the requested visit. The first
 walk has already filled the owner menus at this point. The test uses
 x6, which the next original instruction overwrites. The key generator,
@@ -261,6 +281,10 @@ blocks. These are control-flow tests. They do not describe a naturally
 occurring miss, and their charges are excluded from the measurements.
 
 ### Savings against the original image
+
+The following measurements predate the history return fix. The
+earlier signer instruction hash begins with `c3feabbe533b`. A run
+that takes a history skip can change on the corrected image.
 
 Case 0 used 5,505 owner roots and 1,363 quarter or half chains. Filling
 all 32 menus would use 274 roots and 54 chains per owner. At eight
