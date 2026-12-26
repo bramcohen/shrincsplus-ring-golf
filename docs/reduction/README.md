@@ -20,6 +20,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Last walk](Uniform2754WorkerThreeLastWalk.md) | Paper, unrefereed. Reproduced 216 more stage prices and 4,050 carry checks. Measured Check rows and estimated Stream source size at loads 19–28. | Check loads 20–28 and add all 624 prices. Natural terminal ≤103.713903664 µG. Warm conditions still apply to the posted price. |
 | [Product pairs](Uniform2754WorkerThreeProductPairs.md) | Paper, unrefereed. Reproduced 718 quota rows. | Bound late pairs against one terminal witness and derive the four block-3 shifts. |
 | [Trace](Uniform2754WorkerThreeTrace.md) | Paper, unrefereed. Arithmetic and finite examples reproduced. | Check the law within each class, the order of the averages, the timing of the charges and the uncovered events. |
+| [Product scalar continuation](Uniform2754WorkerThreeProductScalar.md) | Paper, unrefereed. Reproduced 2,204 survivor rows and 75,648 radii. | Bound the large roots and first discard. Check the full radii, including degrees above four. |
 | [History](Uniform2754WorkerThreeHistory.md) | Paper, unrefereed. Reproduced 2,848 rate bounds and 11,260 pin configurations. | Check the conditioning at the last observation, the distinct owners of exceptional days and the adjacent-day dependence. The combined block price remains open. |
 | [Earlier answers](Uniform2754WorkerThreeAnswers.md) | Paper, unrefereed. Reproduced 3,560 rate rows and three sharp examples. | Check which rates survive a previous Immediate query and when to charge the pair and later event together. |
 | [Same cell](Uniform2754WorkerThreeSameCell.md) | Paper, unrefereed. Both inequalities reproduced. | See why using the original history can underpay a four-day block and how another admissible history covers this instance. |
@@ -120,6 +121,41 @@ numerator and the physical census see Prefix fold §6 and Partial §1.
 
 ## Reproducing the calculations
 
+### Regenerating inputs for two optional checks
+
+The short commands below for [Late projection](Uniform2754WorkerThreeLateProjection.md)
+and [Combined receipt](Uniform2754WorkerThreeReceiptSum.md) run the
+independent projection and ledger arithmetic. Use the following two
+blocks from this directory to regenerate and check their input files.
+
+For the additional check of the **late projection**, use Python with
+NumPy, `clang++` with C++17 and `timeout` on the search path.
+[The generator notes](../../data/README.md#reproducing-the-weighted-late-inputs)
+describe platform differences in the proposed plans. The audit
+checks the 50 shared plans and all 447 repriced rows.
+
+```sh
+out=$(mktemp -d)
+python3 -B ../../generators/Uniform2754LateWeightedInputs.py "$out"
+python3 -IB scripts/Uniform2754WorkerThreeLateProjection.py --audit "$out"
+```
+
+For the **combined receipt**, use a checkout containing both public
+grid generators. Invoke them as modules from the repository root
+so their relative imports resolve. The check compares all 84 keys,
+the two grid digests, the common means and the ordering of excess
+and fee.
+
+```sh
+out=$(mktemp -d)
+(cd ../.. && python3 -B -m generators.CandidatePinnedBounds) > "$out/CandidatePinnedBounds.txt"
+(cd ../.. && python3 -B -m generators.CandidateOrdinaryTables) > "$out/CandidateOrdinaryTables.txt"
+python3 -IB scripts/Uniform2754WorkerThreeReceiptSum.py \
+  --grid "$out/CandidatePinnedBounds.txt" --excess-grid "$out/CandidateOrdinaryTables.txt"
+```
+
+### Running the individual calculations
+
 The companion programs were tested with Python 3.11 and 3.14. Run each command
 from this directory with assertions enabled. HighWalk needs a C++20 compiler
 with unsigned 128-bit integers. Set `CXX` to choose the compiler.
@@ -130,6 +166,8 @@ python3 -IB scripts/Uniform2754WorkerThreeQuiet.py
 python3 -IB scripts/Uniform2754WorkerThreeWarm.py
 python3 -IB scripts/Uniform2754WorkerThreeMoments.py
 python3 -IB scripts/Uniform2754WorkerThreeSix.py
+python3 -IB scripts/Uniform2754WorkerThreeProductLinear.py
+python3 -IB scripts/Uniform2754WorkerThreeProductScalar.py
 python3 -IB scripts/Uniform2754WorkerThreeStocks.py
 python3 -IB scripts/Uniform2754WorkerThreeMenu.py
 python3 -IB scripts/Uniform2754WorkerThreeWalk.py
