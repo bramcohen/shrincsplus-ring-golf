@@ -3070,6 +3070,7 @@ globs = [
   "Uniform2752CoverOtherLow",
   "Uniform2752CoverPlug",
   "Uniform2752DigestCensus",
+  "Uniform2752DigestFields",
   "Uniform2752DigestFrame",
   "Uniform2752DigestLayout",
   "Uniform2752DigestRates",

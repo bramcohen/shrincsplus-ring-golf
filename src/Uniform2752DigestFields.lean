@@ -77,8 +77,10 @@ theorem fields_count (s : Place) (r : Route) (k : Ranks) :
       exact absurd (mem_univ _) h
   rw [Finset.sum_eq_single s]
   · simp only [Fintype.sum_prod_type]
-    simp only [inner, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
-    ring
+    calc _ = ∑ _x : Fin 197, ∑ _y : Fin (rawMass s), (16773 : ℕ) :=
+          Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => inner x y
+      _ = _ := by
+          simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]; ring
   · intro b _ hb
     simp [hb]
   · intro h
