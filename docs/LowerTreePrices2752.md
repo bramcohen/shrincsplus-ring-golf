@@ -183,3 +183,32 @@ skip, retry and setup bounds for the actual loop.
 
 Run `lake build +OwnerIssuePrice` to check the four-tree estimates
 and the conditional issue calculation.
+
+### Pricing tree-dependent issuance
+
+[`strict_issue_charged`](../src/OwnerIssueGate.lean) (namespace `Uniform2752.TreeCost.Owner`)
+covers every issue by the pre-tree non-skip event. For charged mass C,
+issue mass A, floor f and retry cap c, C ≥ f and C − A ≤ c give
+C ≤ A z^δ whenever f ≤ (f − c) z^δ. The absolute rates pay δ = 5
+blocks and the two history rows pay δ = 1. Thus a charged prior moment
+priced at j blocks consumes j + δ of the room above. The proof requires
+a prefix-determined gate and prior, a charged moment quote, issue-only
+demand bounds and coverage, and the scan laws. Issuance can depend on
+all four tapes.
+
+[OwnerIssueFrame](../src/OwnerIssueFrame.lean) supplies the one-block
+selection bound for the joint draw in the paid loop. On a ready visit,
+the salt answer and existing history determine whether the digest
+selects a place. Replacing the outside table preserves this decision.
+The selection bound uses the existing history-dependent skip and
+retry estimates, including the first-slot condition.
+
+In the strict test the 16, 32 and 64 owner profiles therefore allow
+591,263, 588,175 and 575,759 blocks respectively for the charged prior
+at this selection price. Applying this to the image still requires the
+ready-state and loop hypotheses, a fresh tree split retaining the salt
+answer in its prefix, the charged prior estimate, the cost comparison
+and the four scan laws. The argument controls the total mass. It
+does not assume a minimum chance of issuance on each prefix.
+
+Run `lake build +OwnerIssueFrame` to check the gate and joint draw.
