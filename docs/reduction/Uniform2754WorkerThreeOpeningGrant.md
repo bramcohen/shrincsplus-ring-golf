@@ -197,6 +197,19 @@ branches leave the list alone. This is exactly the update in
 3. Other operations leave the core alone. This proves the
 four statements by induction, including any terminal reads.
 
+For comparison,
+[`TInv.sd`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Alias29ColumnEagerInv.lean#L222-L232)
+gives membership of a signed digest, and
+[`CoreInv.hsd`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/ShrincsGolfCandidate/Bgs4/Ext2899/BlindGameR97Inv.lean#L28-L34)
+accounts for members by base pops or early records in
+its own invariant. Neither premise determines order or
+multiplicity across messages. The list induction above
+uses the actual prepend and unchanged-list branches. For
+example, if two distinct messages open to the same g,
+the second first-present branch still adds a new copy.
+A repeated present sign on either message adds none.
+The exact ordered list here is a paper consequence.
+
 Two consequences will be useful.
 
 * For any m occurring in J,
@@ -240,6 +253,25 @@ names a location. Its genuine value, when used, is from
 Lower inputs §§2–5 at a fixed selected tree for each owner.
 In particular each quarter uses its chosen nonce. Equal
 values at two locations do not identify their coordinates.
+
+For a ticket t, the following verifies the range at every
+primitive send and at each requested mark.
+
+* For `j<44` let `b=j/4`, with integer division. By §1.2 and
+  [`Paths.ordinary` and `bounded`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Alias29PathWord.lean#L8-L30),
+  `Dⱼ(t)≤Paths.cap b`. At b equal to 0, 1, 2 through 7
+  and 8 through 10 respectively these caps are 7, 6, 8
+  and 7, exactly the four intervals just given.
+* For `j=44,45` and the active terminal cut use
+  [`Event.last`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Alias29ExternalEvent.lean#L20-L22).
+  Its [`GuardWord`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Alias29ContactsGuard.lean#L127-L135)
+  has natural entries a, b and c with `a≤11`, `b≤13`
+  and `a+b+c=22`. Thus `D₄₄=a≤11`, `D₄₅=b≤13≤35`
+  and `13+D₄₆=13+c≤35`.
+
+In particular a join at `Aⱼ` can descend to any requested
+degree in that row. This is used in the reverse implication
+of (2) below.
 
 Define C(H) as the least set of these triples with the
 following rules.
@@ -285,6 +317,9 @@ with index type H and helper function the inclusion. For
 (45,u₄₅(t),13+D₄₆(t))        ∈ C(H)
 ```
 
+In the first line use `Event.digits t j` only for `j<44`.
+At 44 and 45 use the a and b entries of `Event.last t`,
+respectively. The second line uses its c entry.
 Omit the first line at `j=0` **only** when `D₀(t)=0`.
 All zero-degree tests at other rows are retained.
 
@@ -299,9 +334,12 @@ on these tapes. For all allowed sites i and `j≤44`,
 (j,i,e) ∈ C(H)   ↔   Sⱼ(i,e) or Jⱼ(i).                        (2)
 ```
 
-The base at row 45 is only needed at e=0. There the
-corresponding equivalence holds because every primitive active
-degree is at least 13, and `J₄₅` means `Visited 46`. For the
+The base at row 45 is only needed at e=0. A primitive
+**leaf** mark has degree `13+c_h≥13` and its presence
+at i is exactly `J₄₅(i)`, namely `Visited 46`. A primitive
+**sibling** mark has degree `b_h`, possibly zero. Its
+presence at i is exactly `S₄₅(i,0)`. These are all the
+sends at that row and both suffice for zero. For the
 induction step a nonempty child column is equivalent to its
 degree zero being present. At each child the induction hypothesis
 at zero gives either `Sent (j+1)` or `Joined (44−j) (j+2)`.
@@ -415,6 +453,22 @@ option can be used, with their own p in the displayed test.
 Thus an issue adds tickets only at its read place. In
 particular reapplying a local grant on an off-route row
 does not release new marks there.
+
+For an installed service, distinguish two pre-step
+identities. On the honest walk
+[`accessible`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverClosure.lean#L64-L99)
+identifies its accumulated state with `publicSet` on the
+honest reverse history. On the installed machine's own
+run [`released`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverRetained.lean#L40-L63)
+does the same on that machine's history, with arbitrary
+fixed coordinate values. In each proof an ask or a done
+step leaves the set alone. At a sign the offer is the
+closure of the old set union the current grant. Merging
+the old set a second time is harmless by `enlarges`.
+[`public_forward`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverClosure.lean#L48-L61)
+applies to either result. The two histories must agree
+before using one for the other. The identities alone do
+not determine the grant from the physical lookup.
 
 A deadline here is a **processed** issue. For instance
 [`tickSign`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverTrace.lean#L85-L102)

@@ -38,7 +38,10 @@ contained in the projection of Cᵢ in Opening grant §5.
 Equality there is sufficient. The local menu and first-read
 premises in §§3–4 below describe the comparison needed on this
 path. They include the identification of the physical reference
-with the selected menu on the used sites.
+with the selected menu on the used sites. Assume that the
+public history, including verification, fits the tape of N
+words. Section 1.2 proves this on the stated counted path
+and gives a version with an explicit late-use event.
 
 **Conclusion.** Subject to these premises one of the following
 holds.
@@ -84,6 +87,105 @@ to that call's own first time. In particular a mark can have
 been delivered after its first public use and still before the
 final verification. Testing the input only in C* would miss
 this possibility.
+
+### 1.2 Time on the full public history
+
+Number events starting from zero. Let E be the number of
+public events in §1.1. Each ask counts once, including a
+repeat, and each processed signing request counts once,
+including failure. Include the whole verifier suffix.
+Use N for the length of the tape in §3. **Require `E≤N`.**
+A first read at i has `i<E≤N`, so is an index of this tape.
+This includes signing requests as well as all reads.
+
+Here is a sufficient condition for that hypothesis on the
+physical path. Use the same hash H, programs, sk, public key,
+player and fixed coins throughout. Suppose keygen returns
+that key, costs at least three, and every signing program
+on this H and sk costs at least one, in the call meter.
+Suppose the counted result is true with charge at most Q.
+Then `Q≥3`. Take `N=Q−2` and
+[`Common.tree`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceSpec.lean#L33-L40)
+to be the corresponding compilation. By
+[`compile_eq`, `count_steps` and `paid`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverExact.lean#L35-L74)
+the length of its `Raw.eval` event list satisfies
+
+    E ≤ Q−3 = N−1.
+
+In detail, `Raw.eval` lists one event per ask and issue
+in execution order. On a sign its meter adds the cost of
+the sign program. On a read it adds one. Thus by induction
+the non-key charge dominates length. The
+[compilation of `finish`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverRaw.lean#L28-L65)
+includes `checkForgery` in that same list. No terminal
+query has to be added to E. By
+[`terminal`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverTerminal.lean#L42-L54)
+the honest walk at N has stopped with the reverse of just
+that list. In particular there is no off-by-one issue at
+the last verifier call.
+
+If the service uses the restricted player, first apply
+[`under_exact`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverUnderExact.lean#L15-L38)
+to the counted win, then apply `paid` and `terminal` to
+the **restricted** compilation. In `under_exact`,
+[`within`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverCut.lean#L15-L22)
+gives the lifetime condition and
+[`replay_length`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverUnderCap.lean#L37-L58)
+bounds the log length by the non-key charge up to the
+end of play. A log-length bound alone would omit reads.
+There is no inference of equality of histories just from
+equality of two metered results. Use the trace of the
+compilation that is being compared.
+
+For a shorter tape one can instead add a late first use
+to the first alternative of §1. It suffices to flag a
+first occurrence at `i≥N` of any call for which (1) or
+the resolver rule is used, before applying either.
+In [`portion` and `joined`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServicePanel.lean#L54-L79)
+the private read then returns none and the panel uses
+the fallback. Agreement with H alone in this case
+would give no resolver conclusion about inputs. We
+assign no tape bound to this additional event.
+
+### 1.3 Transferring the time bound
+
+Here is a pointwise version of the common-path hypothesis
+that is sufficient on the counted run. Write dTape for
+the tape and use the panel, U and c of §3. Require the
+same initial raw tree. Assume `Coupled`, `MenuConsistent`
+and `quiet` as specified in §3.3. On every matching
+prefix before E require the following two implications.
+
+* At a fresh ask q outside `inside`, the fallback read
+  on the common reverse history is H q.
+* At a sign m, the sign field of `response c ss U dTape`
+  on that history is the actual option returned by the
+  sign program. Compare the entire option, including
+  the bytes of a present response.
+
+Then the [snapshot](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServicePrefix.lean#L33-L61)
+after j events agrees with the honest command and reverse
+history for every `j≤E`. Prove this by induction. Initially
+both use the same tree and empty history. For `j<E`
+the honest command is active, since the evaluation has
+another event. By §1.2, `j<N`. On a first ask the cache
+is empty. Apply
+[`Services.reads`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceActive.lean#L103-L126)
+at `⟨j,j<N⟩` with the first implication. The response
+equals H q. On a repeated ask use §1.1 and the common
+history, which already contains the honest response.
+On a sign apply the second implication. In all cases
+[`Service.next` and `honest`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverService.lean#L39-L70)
+use the same continuation and prepend the same event.
+This proves the induction. At E the command is done,
+and additional steps to N leave both histories alone.
+
+This argument starts from a bound on the honest list.
+It does not assume the service has the same length
+before proving agreement. It addresses the outer command
+and history. The opening-core labels used to construct
+the grants and the fallback and signing premises still
+have to be supplied on the actual path.
 
 ## 2. Down the selected owner tree
 
@@ -215,18 +317,34 @@ It is the selected output at the site and degree. The
 same target is used by the global check. Here is the
 location argument, including for a quarter pair.
 
-By `same_place` from §3.1 the parsed place is that of
-`w.read O`. Taking [`locus`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterPositionOwner.lean#L31-L34)
-gives the widened p, by cases on O. This is the proof of
-[`owning`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceLocal.lean#L43-L48)
-using just the address witness. It works also for
-`.nonce` because it uses no middle premise after obtaining
-the witness. Taking the low 40 bits in
-[`locate`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServicePanel.lean#L43-L50) gives p.
+Here is the required address statement on paper. Take
+`w=physicalLayout m p`. For every output O and every
+query q,
+
+    w.addresses (addr q) O  ⇒  locus (addr q) = widen p
+                               and locate q = p.
+
+Indeed after applying
+[`same_place`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverTarget.lean#L64-L70)
+the left side of the first equality reduces by the
+[definition of `locus`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterPositionOwner.lean#L31-L34)
+to `site (place (w.read O))`. In [constructor order](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportQueueSiteWire.lean#L64-L74) this is
+the position of a quarter pair, quarter unary, half unary
+or half pair respectively. Each is the position of its owner, namely
+`widen p`. Now
+[`locate`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServicePanel.lean#L43-L50)
+takes that value modulo `2^40`, which is p since p is
+already in range. This proves both conclusions directly.
+The existing [`owning`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceLocal.lean#L43-L48)
+and `located` lemmas have a stronger hypothesis,
+`selectedRegion`. Their statements cannot be applied
+to a quarter pair. The displayed argument uses the
+address witness alone, including for `.nonce`.
 Now [`found`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServicePeek.lean#L74-L87) at this
 outcome makes `atQuery c ss U q = some Z`.
 
-At the first occurrence i of q the cache is empty there,
+At the first occurrence i of q, `i<N` by §1.2 and the
+cache is empty there,
 so [`nextLabel`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceMark.lean#L34-L45) is also
 `some Z`. Consequently
 
@@ -260,6 +378,19 @@ has no proposed sign. These are also the reductions in
 [`on_menu`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceActive.lean#L43-L65) before
 the comparison of answers. By the common-path hypothesis
 this is the actual reply at the occurrence being used.
+
+Equivalently the [`local_reply`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceLocal.lean#L54-L64)
+calculation gives the same resolver for the installed
+taped service under `esᵢ.length<N`. Use
+[`joined_read`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServicePanel.lean#L80-L102)
+with the included row to return to the panel. On a
+matching reverse history the honest installed set is
+`publicSet` by [`accessible`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverClosure.lean#L64-L99).
+On the local machine use
+[`released`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverRetained.lean#L40-L63).
+By Opening grant §5.1 this set is exactly the projection
+of Cᵢ if the stipulated grants are supplied. This is
+where the release premise in §1 enters.
 
 Here is a sufficient condition for that agreement at a
 first read on the common path. Let the physical function
@@ -480,7 +611,10 @@ for this panel and tape. Then the following are true.
   nonlocal by [`separate`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottom.lean#L92-L107).
   Hence the whole array with the same seed agrees, including
   its intermediate marks. `base_eq` gives the same conclusion
-  for just the bases.
+  for just the bases. [`Bottom.external`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottom.lean#L102-L116)
+  also proves the externality of the base. In particular
+  its use does not require independence of the seed
+  and the nonlocal portion of U.
 * At p, take the key of any examined output of §3 with
   the original X. It is [`legitimate`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportQueueSiteRead.lean#L109-L112)
   and so is not [`vacant`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverVacant.lean#L20-L22).
@@ -505,6 +639,16 @@ for this panel and tape. Then the following are true.
   internal owner merges are also fixed, by their low 16
   bits `6·2^8` as against the low byte 231 of a ring call
   and low 16 bits `5·2^8` of a root.
+
+For another statement of what can change,
+[`generated`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceSlots.lean#L44-L67)
+requires an assigned key to be local and open in the
+owner's actual configuration, and
+[`copied_row`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceCopied.lean#L40-L68)
+gives the corresponding installation assertion on a
+row with an actual outcome. The latter uses an eligible
+observation in its premise. The exclusions just proved
+therefore remain necessary when applying it.
 
 These are statements about U and V for this particular
 assignment. They do not prove that the physical function
@@ -630,6 +774,18 @@ at most m times mean survival at i, exactly
 Consequently mean survival through N is at least
 `(1−m)^N` by induction from one. If the comparison has
 already included this drop, (1) incurs no second charge.
+
+In fact [`Services.both`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/91188e48cc1f0f0585a26cd6e181af4019b09f77/src/Uniform2754TransportBottomDriverOuterServiceBudget.lean#L44-L71)
+uses `oneOutput` together with the price sum in a single
+process. At fixed U, c, ss and initial table B, with
+`Menu.c≤x` and `floorQ≤x≤1` it gives
+
+    E_fair [Σᵢ price c ss dTape B U i + (1−alive c ss U dTape N)]
+        ≤ cost x N.
+
+This statement names its exact charge. It cannot cover
+a late first read, an arbitrary response word, or an
+additional test just by naming it a mark.
 
 There are two other elementary counting statements.
 
