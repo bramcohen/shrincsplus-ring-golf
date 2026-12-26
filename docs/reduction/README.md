@@ -12,6 +12,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Quiet helpers](Uniform2754WorkerThreeQuiet.md) | Paper, unrefereed. Reproduced the guard example. | Prove the survivor bound and the terminal Product inequality with a fixed four-bit prefix. |
 | [Warm](Uniform2754WorkerThreeWarm.md) | Paper, unrefereed. Integer checks reproduced. | Prove the no-ticket rate on physical histories. Check the idle-owner counterexample, the required rebuild and the cut-26 bound with the natural deck. |
 | [Moments](Uniform2754WorkerThreeMoments.md) | Paper, unrefereed. Reproduced through degree 28. | Evaluate the signed slot recurrence, rank polynomials and terminal differences for all 159 entries. |
+| [Product events](Uniform2754WorkerThreeProductEvents.md) | Paper, unrefereed. Replayed 524,544 four-slot cases. | Derive the ordinary one-row law, the actual exponent and its send correction. |
 | [Six](Uniform2754WorkerThreeSix.md) | Paper, unrefereed. All 24 stage prices reproduced. | Check the direct rank sum, the 8,358 seed and 57,456 transition inequalities, the 144 warm book bins and the load-six sum. |
 | [Product root](Uniform2754WorkerThreeProductRoot.md) | Paper, unrefereed. Uses the depth-four site weights. | Derive the site and route shares, the scalar root law and the lane normalization for both widths. |
 | [Menu](Uniform2754WorkerThreeMenu.md) | Paper, unrefereed. All 216 comparisons reproduced. | Bound the 54 menu entries for the specified guide, final rank catalogue and terminal reads. |
@@ -167,6 +168,7 @@ python3 -IB scripts/Uniform2754WorkerThreeDependencies.py
 python3 -IB scripts/Uniform2754WorkerThreeQuiet.py
 python3 -IB scripts/Uniform2754WorkerThreeWarm.py
 python3 -IB scripts/Uniform2754WorkerThreeMoments.py
+python3 -IB scripts/Uniform2754WorkerThreeProductEvents.py
 python3 -IB scripts/Uniform2754WorkerThreeSix.py
 python3 -IB scripts/Uniform2754WorkerThreeProductLinear.py
 python3 -IB scripts/Uniform2754WorkerThreeProductScalar.py
