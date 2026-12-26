@@ -16,6 +16,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Product root](Uniform2754WorkerThreeProductRoot.md) | Paper, unrefereed. Uses the depth-four site weights. | Derive the site and route shares, the scalar root law and the lane normalization for both widths. |
 | [Menu](Uniform2754WorkerThreeMenu.md) | Paper, unrefereed. All 216 comparisons reproduced. | Bound the 54 menu entries for the specified guide, final rank catalogue and terminal reads. |
 | [Walk](Uniform2754WorkerThreeWalk.md) | Paper, unrefereed. All 168 stage prices reproduced. | Retain the tagged window, select each final word and bound loads 3–9 by 0.036608571 µG. |
+| [Product steps](Uniform2754WorkerThreeProductSteps.md) | Paper, unrefereed. Reproduced 5,863 rows and checked two banks. | Derive the detailed recurrence on physical histories, including all refunds, first discard, chord and clipping. |
 | [Spill](Uniform2754WorkerThreeSpill.md) | Paper, unrefereed. Reproduced 72 stage prices and 828 transfer checks. | Apply separate upward roundings to carry and spill. Bound loads 10–12 by 0.833798375 µG. |
 | [High regions](Uniform2754WorkerThreeHighWalk.md) | Paper, unrefereed. Reproduced 168 stage prices. | Pair the high rows and propagate upper bounds. Loads 13–19 cost at most 29.230677762 µG. |
 | [Last walk](Uniform2754WorkerThreeLastWalk.md) | Paper, unrefereed. Reproduced 216 more stage prices and 4,050 carry checks. Measured Check rows and estimated Stream source size at loads 19–28. | Check loads 20–28 and add all 624 prices. Natural terminal ≤103.713903664 µG. Warm conditions still apply to the posted price. |
@@ -170,6 +171,7 @@ python3 -IB scripts/Uniform2754WorkerThreeSix.py
 python3 -IB scripts/Uniform2754WorkerThreeProductLinear.py
 python3 -IB scripts/Uniform2754WorkerThreeProductScalar.py
 python3 -IB scripts/Uniform2754WorkerThreeStocks.py
+python3 -IB scripts/Uniform2754WorkerThreeProductRank.py
 python3 -IB scripts/Uniform2754WorkerThreeMenu.py
 python3 -IB scripts/Uniform2754WorkerThreeWalk.py
 python3 -IB scripts/Uniform2754WorkerThreeSpill.py
