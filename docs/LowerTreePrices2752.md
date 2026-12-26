@@ -77,3 +77,58 @@ must also pay the [extra blocks of longer queries](../src/HonestCompressionBlock
 
 Run `lake build +TreePriceLower` to check both regular trees and the
 combined estimate.
+
+## Adding the owner tree
+
+[OwnerMenuPrice](../src/OwnerMenuPrice.lean) prices one traversal of the
+owner tree used by the [signer's on-demand menus](SignerImage2752Run.md#generating-owner-entries-on-demand).
+Its `profiles` theorem checks every input width and modulus against
+`Uniform2754.Shortage.profile`. For t roots requested from an owner,
+let u count the reads at the full join on the two half lists. For
+each read pay eight calls and charge eight per distinct quarter
+needed to make those halves. The first ⌈u/2⌉ halves on the left
+and ⌊u/2⌋ on the right each use an all-match join on two lists of
+five quarters. The resulting formula `menu_eq` uses the alternating
+order, so it charges each cached chain once. The modulus-256 parent
+charges one additional call for each owner root it reads.
+
+At each charged join the tape supplies a fresh independent pair of
+uniform residue lists. [JoinPrice.compose](../src/Uniform2752JoinPrice.lean)
+prices the two adaptive child requests. The table gives the kernel-checked
+prices for each subtree through the stated demand and then through
+its full output width.
+
+| Owners | Output width | Modulus | First tier through | Prices |
+|---:|---:|---:|---:|---:|
+| 16 | 616 | 1 | 576 | 544 / 560 |
+| 16 | 1,183 | 256 | 1,139 | 2,199 / 2,220 |
+| 32 | 274 | 1 | 213 | 368 / 416 |
+| 32 | 162 | 256 | 144 | 1,158 / 1,206 |
+| 32 | 1,183 | 16 | 1,139 | 2,597 / 2,606 |
+| 64 | 211 | 1 | 147 | 320 / 368 |
+| 64 | 77 | 256 | 54 | 908 / 996 |
+| 64 | 162 | 16 | 144 | 1,935 / 1,969 |
+| 64 | 1,183 | 16 | 1,139 | 4,150 / 4,158 |
+
+[OwnerMenuBound](../src/OwnerMenuBound.lean) charges all reads at
+the two modulus-512 joins and the modulus-128 root. Given the last
+price b at width 1,183 this costs
+`19,334 + 2*(4,638 + 2*(2,366 + 2*b))` including the subtrees.
+[OwnerMenuWeighted](../src/OwnerMenuWeighted.lean) proves
+`weighted_four`. It adds the owner exponent to 236,675 at the
+same signing rate, even when all four demands depend on all tapes.
+
+| Owners | Owner exponent | Combined exponent |
+|---:|---:|---:|
+| 16 | 55,834 | 292,509 |
+| 32 | 58,922 | 295,597 |
+| 64 | 71,338 | 308,013 |
+
+This needs a fresh owner sample independent of the three lower samples,
+the same prefix stability across all four and an owner demand at most
+722,181. The model assumes lists available up to the stated caps.
+The image still needs a connection from the actual cache, queries and
+read order, including shortages and any second pass. The exponents
+exclude the separate offer HASH calls, extra charges for double
+tips, ring rows below the menus and other signing work. They do not
+establish the full signing moment for each key.
