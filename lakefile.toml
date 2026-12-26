@@ -3104,6 +3104,7 @@ globs = [
   "Uniform2752FinalPTopPoint36ComparisonTrue",
   "Uniform2752FinalPTopPoint36Rows",
   "Uniform2752FinalPTopPoint36S",
+  "Uniform2752FinalPTopPoint36Store",
   "Uniform2752FinalPUsable",
   "Uniform2752FinalPWeak",
   "Uniform2752FinalPWindow",
