@@ -7,6 +7,10 @@ high bill. This route needs neither a fee column nor a diagonal column.
 It uses the *conclusion* of the existing nine funding checks. It does
 not assert the hypotheses of `Window.boundOffAT`.
 
+[Fourteen ordinary cells](Uniform2754WorkerThreeTrialMean.md) gives
+a smaller sufficient set of inputs. It also recovers (2) and (3)
+with the second line of (1) weakened to the **raw** mean ≤40000 μG.
+
 ## 1. Statement
 
 Take [point2752](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f8ba61dbb42442878c53c84cf9cf4d2a041b03c1/src/Uniform2752FinalPPoint2752.lean), with K=5713.
@@ -77,13 +81,15 @@ even on its wider F and E allowances,
     M₁ ≤ 9711.805207765,
     L ≤ 18902.764201123,        M ≤ 37648.141121184.
 
+Use [`lowSplit` and `coreSplit`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Alias29Balance.lean#L14-L23)
+to separate the two repair bills and the two cut high bills.
 For the third line of (1) use the paired high at 4379,
 the cut deep bill D and the high-load tail. With f=5713/4379,
 
     B ≤ f·109 + s·(520025277/2^20 + 168 + 2/10^10)
       ≤ 1089.996210041.
 
-The premise for 109 is [within109](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f8ba61dbb42442878c53c84cf9cf4d2a041b03c1/src/Uniform2754PairedHighIntegrated.lean)
+The premise for 109 is [within109](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f8ba61dbb42442878c53c84cf9cf4d2a041b03c1/src/Uniform2754PairedHighIntegrated.lean#L33-L36)
 with its slice checks, as in the combined receipt. The 168 uses
 [high_point2752](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f8ba61dbb42442878c53c84cf9cf4d2a041b03c1/src/Uniform2752FinalPPinnedBounds.lean#L55-L63).
 Using [92](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f8ba61dbb42442878c53c84cf9cf4d2a041b03c1/src/Uniform2752FinalPPinnedBounds92.lean#L30) also works.
@@ -188,10 +194,19 @@ L, M, z, B and P. Indeed M/s≤40000, B/s≤3200, B+P≤1970 and
 L+z+B+P≤20880. The stronger (1) controls the actual row inflation.
 
 For the candidate use the [proved funding choice](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f8ba61dbb42442878c53c84cf9cf4d2a041b03c1/src/Uniform2752FinalPFundedOffPoint36.lean#L37-L54).
+The [nine row checks](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2752FinalPFundedOffPointG.lean#L65-L99)
+give [the bridge to validity](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2752FinalPFundedOffPointG.lean#L135-L144)
+its last input. They supply the funding hypotheses. Comparing (2)
+to the funded amount remains a separate inequality, proved below.
+The parameters matter. [`windowOffset_5713`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2752FinalPWindowOffset.lean#L83-L98)
+uses cap 22451 and heavy 3200. [`validAtOff_point2752`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2752FinalPFundedOffPoint.lean#L161-L163)
+uses cap 21423, heavy 1850 and [weight 28/100](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2752FinalPFundedOffPoint.lean#L136).
+Here `validAtOff_point2752_36` uses cap 21150, heavy 1150 and weight 36/100.
+
 In μG the pool in [availableOff](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f8ba61dbb42442878c53c84cf9cf4d2a041b03c1/src/Uniform2752FinalPWindowOffset.lean#L55-L56)
 is 20000 r + 1150 r². The deficit of this pool against (2) is
 r(820 r−1090). The remaining terms in `availableOff` are nonnegative.
-In particular 0<Dpt w≤b by the [offset cases](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f8ba61dbb42442878c53c84cf9cf4d2a041b03c1/src/Uniform2752FinalPFundedOffPoint.lean),
+In particular 0<Dpt w≤b by the [offset cases](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f8ba61dbb42442878c53c84cf9cf4d2a041b03c1/src/Uniform2752FinalPFundedOffPoint.lean#L100-L134),
 `Cap.F w` is nonnegative, and the [shift](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f8ba61dbb42442878c53c84cf9cf4d2a041b03c1/src/MomentMean.lean#L14)
 is a sum of squares divided by 4·Dpt w.
 
@@ -231,7 +246,7 @@ this implies their unscaled bounds. The other fields are `lowPos`,
 has no direct-fee premise.
 
 The raw estimate used for the early marks is a separate first moment.
-Apply [scaledMeanS](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f8ba61dbb42442878c53c84cf9cf4d2a041b03c1/src/Uniform2752FinalPAverage.lean) with scale aG,
+Apply [scaledMeanS](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f8ba61dbb42442878c53c84cf9cf4d2a041b03c1/src/Uniform2752FinalPAverage.lean#L108-L132) with scale aG,
 the preceding raw bounds, `localPrice`, nonnegativity and the raw
 `headerOK`. The endpoint inequality, after multiplication by UG, is
 
@@ -356,6 +371,15 @@ The [allowance](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f8ba61db
 The second inequality drops the nonnegative (1/32768)²⁶ from
 [perRequest25](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f8ba61dbb42442878c53c84cf9cf4d2a041b03c1/src/RetryBudget25.lean#L19-L40). At T=2²⁶ the same
 estimate is [once_5713](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f8ba61dbb42442878c53c84cf9cf4d2a041b03c1/src/Uniform2752FinalPScan.lean#L220-L231).
+More explicitly, follow [`Scan2754P.once`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2752FinalPScan.lean#L220-L231)
+with 2²⁵ in both the definition of tries and the application of
+`lower`. In the bound for the R power use `perRequest25` after
+dropping the D power as above. This is a paper specialization.
+The tree has a [point-free `onceShort`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754FinalRetryShort.lean#L23-L37)
+and a [search `batch25`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Alias29ExternalRetryShort.lean#L19-L25),
+both marked UNTESTED. Their statements concern different scans.
+Neither specializes the point-indexed sample law.
+
 The scan is between zero and one by induction as in
 [nonnegative](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f8ba61dbb42442878c53c84cf9cf4d2a041b03c1/src/Uniform2752FinalPScan.lean#L147-L160) and
 [atMostOne](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f8ba61dbb42442878c53c84cf9cf4d2a041b03c1/src/Uniform2752FinalPUsable.lean#L58-L72).
