@@ -6608,6 +6608,7 @@ globs = [
   "Uniform2754ChainRimTransport",
   "Uniform2754ChainRimUnit",
   "Uniform2754ChainRimVacant",
+  "Uniform2754ChainRimWarm",
   "Uniform2754ChainRimWarmBoard",
   "Uniform2754ChainRimWarmBridge",
   "Uniform2754ChainRimWarmCanonical",
