@@ -1,8 +1,8 @@
 # Keygen search prices at 2,752 bytes
 
 The 380-block margin belongs to an earlier row. The 17-block margin
-in the checklist comes from a private calculation. The public sources
-let us check which search prices would give each margin.
+in the checklist comes from a private calculation. The [full HT3 sample](#full-ht3-sample) meets the search price test
+for 17 blocks under the independent draw model.
 
 ## What changed
 
@@ -77,8 +77,8 @@ rounding after raising to the budget power.
 | 17 | 27,405,192,113,392,685,956 |
 | 18 | 27,404,423,184,749,043,828 |
 
-These are thresholds for this test. The candidate's lazy price and its
-comparison with the actual tree remain open.
+The independent sample meets the threshold for 17. Relating its
+price to the machine's actual lazy search remains open.
 
 ## HT3 root reads
 
@@ -162,9 +162,9 @@ pays for this factor on positive demands. At zero demand both laws
 give zero reads. No assumption about uniformity after filtering or
 conditioning on success is needed for this unfiltered estimate.
 
-The work at positions 8–15 and below still has to fit the remaining
-allowance. Iterating the displayed bounds through the remaining
-levels would exceed it. The seven-join
+Iterating the displayed bounds through the remaining levels would
+exceed the allowance. The [full calculation](#full-ht3-sample) prices
+all levels together. The seven-join
 calculation covers the alternating reads in the lazy phase only. A proof
 for the [image](../generators/ht3_image_2752.py) still has to compare
 the samples and charges with the generated code, including any switch
@@ -190,3 +190,54 @@ give `8×235 + 16×140 + 19×80 + 73 + 12×70 + 39×70 = 9283`. With the
 8,871, still 1,571 over the 7,300 allowance. The previous stack needed
 9,800 before even charging the all-match levels. This comparison is
 arithmetic on the local estimates. The executable budget remains open.
+
+## Full HT3 sample
+
+[`Allowance.search_price`](../src/TopAllowanceTree.lean) proves
+
+**E[z^(reads − 412)] ≤ 27,405,192,113,392,685,956 / 2⁶⁴.**
+
+This meets the 14,108 test in [RootRead.fits](../src/TopReadRate.lean).
+It closes the numerical gap in the independent model by allowing the
+price per requested entry to vary with demand at every level, including
+both root children. It does not need the separate 7,300 allowance.
+
+`schedule` checks every modulus, child cap, target and leaf against
+[the HT3 heap](../src/Uniform2752TopScan.lean). Each nonroot join
+takes independent fresh 120-bit fields for both complete input lists.
+The root takes independent uniform 19-bit labels. Each
+[alternating scan](../src/TreeCost2752.lean) charges one block per
+read, including the case where a scan exhausts the lists. With demand
+one at the root, each positive request must read both children at
+least once. `reads_eq` subtracts exactly one draw per leaf for the
+first draws already in the fixed prefix.
+
+[TopAllowanceBound.lean](../src/TopAllowanceBound.lean) checks a
+collection of lines at each distinct shape. The expense at s reads
+includes the two child prices at ⌈s/2⌉ and ⌊s/2⌋. A line must dominate
+this expense at every s as a function of the number of possible pairs.
+Where the line has slack, the proof uses it to pay for some of the
+extra matches on the last read. It sums only the binomial excess above
+that threshold. The threshold can differ at every s. The resulting
+lines in the demand t are each valid across the entire range, so the
+proof takes their minimum at each requested length.
+
+[TopAllowanceSample.lean](../src/TopAllowanceSample.lean) accounts
+for reducing the 120-bit fields modulo each row's modulus, including
+56. [TopAllowanceRoot.lean](../src/TopAllowanceRoot.lean) sums the
+increments in the combined price against the root tails over all 7,183
+rounds at scale 2²⁵⁶. It includes the price at zero demand. The
+[final check](../src/TopAllowanceCheck.lean) uses a lower bound for
+z^412 when removing the first leaf draws.
+
+Run `python3 generators/ht3_allowance.py` to render
+[the checked rows](../src/TopAllowanceRows.lean) and
+[their composition](../src/TopAllowanceLayers.lean) from
+[the integer witnesses](../data/ht3-allowance.txt). Each triple gives
+the demand intercept, slope and pair-grid intercept scaled by 2⁶⁴.
+Lean checks the coefficients independently of how they were chosen.
+
+The sample assumes the complete lists are available. No conditioning
+on success is used. Applying it to keygen still requires a comparison
+on good draws, the fixed prefix charge and the exceptional path bounds
+described above.

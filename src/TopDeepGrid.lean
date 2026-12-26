@@ -47,7 +47,7 @@ theorem mixed_row : Price 144 73 mixed := by
   unfold rate
   decide +kernel
 
-private theorem unit_le : z ≤ (unitPrice:ℝ)/scale := by
+theorem unit_le : z ≤ (unitPrice:ℝ)/scale := by
   have hz := zero_le_one.trans RootRead.one_le
   rw [← pow_le_pow_iff_left₀ hz (by positivity) (by decide : 2 ≠ (0:ℕ))]
   exact z_squared.trans (by norm_num [once, unitPrice, scale])
