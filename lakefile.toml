@@ -2850,6 +2850,8 @@ globs = [
   "Timing",
   "TinyPlan",
   "TopCharge",
+  "TopChildGrid",
+  "TopChildPrice",
   "TopMask",
   "TopReadPrice",
   "TopReadRate",
