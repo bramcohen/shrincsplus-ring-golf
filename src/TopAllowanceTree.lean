@@ -77,11 +77,11 @@ theorem tree_price :
       (value (sheet west) ((used p+1)/2) * value (sheet east) (used p/2)) :=
   pair_le west_paid east_paid modulus size 1 (fun h : RootRead.Lists => h) 1
 
-/-- The full fresh tree meets the numerator in the 14,108 test after
+/-- The full fresh tree meets the numerator in the 14,107 test after
 paying the first draw of each tip in the fixed part. -/
 theorem search_price :
     let _ := experiment.finite
-    (𝔼 a : experiment.Ω, z ^ (reads a - 412)) ≤ (target:ℝ)/scale := by
+    (𝔼 a : experiment.Ω, z ^ (reads a - 412)) ≤ (numerator:ℝ)/scale := by
   let _ := experiment.finite
   have hz := lt_of_lt_of_le zero_lt_one RootRead.one_le
   apply (mul_le_mul_iff_of_pos_left (pow_pos hz 412)).mp

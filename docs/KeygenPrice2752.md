@@ -1,8 +1,9 @@
 # Keygen search prices at 2,752 bytes
 
 The 380-block margin belongs to an earlier row. The 17-block margin
-in the checklist comes from a private calculation. The [full HT3 sample](#full-ht3-sample) meets the search price test
-for 17 blocks under the independent draw model.
+in the checklist comes from a private calculation. The
+[full HT3 sample](#full-ht3-sample) meets the search price test
+with 18 blocks to spare under the independent draw model.
 
 ## What changed
 
@@ -35,8 +36,10 @@ The scenario uses the [412 five-entry leaves](../src/Uniform2752TopScan.lean),
 [clipped widths](../src/Uniform2752ScreenCensus.lean) and
 [single-call HT3 leaf](../src/VerificationStages.lean#L15). Charging
 one block per chain step and keeping [Alt131.prf](../src/Alt131.lean#L121)
-gives `412 × (923 + 1) + 447 = 381135`. A keygen implementation still
-has to justify this charge.
+gives `412 × (923 + 1) + 447 = 381135`. [Top2752Blocks](../src/Top2752Blocks.lean)
+proves 380,723 compression blocks for the retained leaf program.
+The scan includes the other 412, one first draw per tip. The
+implementation still has to match this accounting.
 
 With that prefix, exactly 17 whole blocks spare would mean a minimum search exponent of
 14,108. The implied premium is `14108 − 822 = 13286`, an increase of
@@ -77,7 +80,7 @@ rounding after raising to the budget power.
 | 17 | 27,405,192,113,392,685,956 |
 | 18 | 27,404,423,184,749,043,828 |
 
-The independent sample meets the threshold for 17. Relating its
+The independent sample meets the threshold for 18. Relating its
 price to the machine's actual lazy search remains open.
 
 ## HT3 root reads
@@ -195,9 +198,10 @@ arithmetic on the local estimates. The executable budget remains open.
 
 [`Allowance.search_price`](../src/TopAllowanceTree.lean) proves
 
-**E[z^(reads − 412)] ≤ 27,405,192,113,392,685,956 / 2⁶⁴.**
+**E[z^(reads − 412)] ≤ 27,403,783,157,529,346,291 / 2⁶⁴.**
 
-This meets the 14,108 test in [RootRead.fits](../src/TopReadRate.lean).
+This meets the 14,107 test in [Allowance.permit](../src/TopAllowanceBudget.lean)
+with room for the exceptional contribution.
 It closes the numerical gap in the independent model by allowing the
 price per requested entry to vary with demand at every level, including
 both root children. It does not need the separate 7,300 allowance.
@@ -237,7 +241,28 @@ Run `python3 generators/ht3_allowance.py` to render
 the demand intercept, slope and pair-grid intercept scaled by 2⁶⁴.
 Lean checks the coefficients independently of how they were chosen.
 
-The sample assumes the complete lists are available. No conditioning
-on success is used. Applying it to keygen still requires a comparison
-on good draws, the fixed prefix charge and the exceptional path bounds
-described above.
+## From the sample to the budget
+
+[Top2752Blocks](../src/Top2752Blocks.lean) checks the length of the
+coefficient, ordinary chain and folded chain queries. For every fixed
+hash, both `Top.root` and `Top.cached` cost exactly 380,723 compression
+blocks plus the scan on the actual terminal triples. In particular,
+retaining the marks costs no extra compressions.
+
+[Local.allowance_budget](../src/TopAllowanceBudget.lean) applies the
+sample price when the plan uses `Top.root`. The fixed charge includes
+the first draw of each tip. The complete accounting is
+
+    380,723 + 412 + 18 + 14,107 + 3 = 395,263.
+
+The 18 blocks are an allowance in the exponential moment test. The
+sample assumes complete independent lists. Projecting a uniform
+product onto that sample and zeroing excluded draws preserves the
+upper bound without conditioning on success.
+
+The application to the image still needs its local machine paths,
+cycle bound, table coverage, fresh draw witnesses and product split.
+For good draws it must compare the scan with the raw read count
+plus at most 18 blocks. For the other draws it must prove an
+exceptional event and bound the scan by 412 + 18 plus the two passes.
+These comparisons include repeated reads and multi-block calls.

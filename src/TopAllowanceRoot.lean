@@ -32,8 +32,11 @@ def rootTotal (L R : Sheet) :=
 /-- Lower approximation of z^412 in units of 2⁻⁶⁴. -/
 def credit := 18661225086720000000
 
+/-- Rounded up from the two child sheets after dividing by the prepaid factor. -/
+def numerator := 27403783157529346291
+
 def rootFits (L R : Sheet) : Prop :=
-  rootTotal L R ≤ credit * target * scale^2
+  rootTotal L R ≤ credit * numerator * scale^2
 
 private def factor : ℕ → ℕ
   | 0 => scale
@@ -117,11 +120,11 @@ Pay for the possibly unused right read in the last round, and charge
 the 412 first leaf hashes here for comparison to the fixed prefix. -/
 theorem root_price {L R : Sheet} (ok : rootFits L R) :
     (𝔼 p : Lists, z ^ used p * (value L ((used p+1)/2) * value R (used p/2))) ≤
-      z^412 * ((target:ℝ)/scale) := by
+      z^412 * ((numerator:ℝ)/scale) := by
   have hs := positive
   have hz := zero_le_one.trans one_le
   refine le_trans ?_ ((sum_price L R).trans (le_trans ?_
-    (mul_le_mul_of_nonneg_right credit_le (by positivity : 0 ≤ (target:ℝ)/scale))))
+    (mul_le_mul_of_nonneg_right credit_le (by positivity : 0 ≤ (numerator:ℝ)/scale))))
   · refine ex_le_ex fun p => ?_
     have h := (pow_le_pow_right₀ one_le (show used p ≤ 2*rounds p by unfold rounds; omega)).trans
       (factor_ge (rounds p))
@@ -136,7 +139,7 @@ theorem root_price {L R : Sheet} (ok : rootFits L R) :
     unfold bill rowBill
     rw [Nat.cast_mul, Nat.cast_mul]
     ring
-  · have hh : (rootTotal L R:ℝ) ≤ (credit:ℝ) * target * (scale:ℝ)^2 := by
+  · have hh : (rootTotal L R:ℝ) ≤ (credit:ℝ) * numerator * (scale:ℝ)^2 := by
       unfold rootFits at ok
       exact_mod_cast ok
     refine (div_le_div_of_nonneg_right hh (by positivity : 0 ≤ (scale:ℝ)^4)).trans_eq ?_
