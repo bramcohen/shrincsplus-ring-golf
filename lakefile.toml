@@ -17303,6 +17303,8 @@ globs = [
   "Windows",
   "Windows93",
   "Wire131",
+  "Wire2752Sig",
+  "Wire2752Split",
   "Wire2755",
   "WordCDF",
   "WordGate",
