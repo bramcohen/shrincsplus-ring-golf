@@ -13,6 +13,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Warm](Uniform2754WorkerThreeWarm.md) | Paper, unrefereed. Integer checks reproduced. | Prove the no-ticket rate on physical histories. Check the idle-owner counterexample, the required rebuild and the cut-26 bound with the natural deck. |
 | [Moments](Uniform2754WorkerThreeMoments.md) | Paper, unrefereed. Reproduced through degree 28. | Evaluate the signed slot recurrence, rank polynomials and terminal differences for all 159 entries. |
 | [Six](Uniform2754WorkerThreeSix.md) | Paper, unrefereed. All 24 stage prices reproduced. | Check the direct rank sum, the 8,358 seed and 57,456 transition inequalities, the 144 warm book bins and the load-six sum. |
+| [Product root](Uniform2754WorkerThreeProductRoot.md) | Paper, unrefereed. Uses the depth-four site weights. | Derive the site and route shares, the scalar root law and the lane normalization for both widths. |
 | [Menu](Uniform2754WorkerThreeMenu.md) | Paper, unrefereed. All 216 comparisons reproduced. | Bound the 54 menu entries for the specified guide, final rank catalogue and terminal reads. |
 | [Walk](Uniform2754WorkerThreeWalk.md) | Paper, unrefereed. All 168 stage prices reproduced. | Retain the tagged window, select each final word and bound loads 3–9 by 0.036608571 µG. |
 | [Spill](Uniform2754WorkerThreeSpill.md) | Paper, unrefereed. Reproduced 72 stage prices and 828 transfer checks. | Apply separate upward roundings to carry and spill. Bound loads 10–12 by 0.833798375 µG. |
