@@ -142,3 +142,53 @@ worked examples; they do not run the full generator.
 
 This checks conditional arithmetic, not the provenance of the aligned packs,
 the physical comparison, the common receipt or a Lean proof.
+
+## Clipped-square column (`quoteDiag`) for the offset window
+
+*Status: a math worker's computation, 26 December, reproduced once by the lead (the generator's output matches the manifest), not yet checked by a second reader. It supplies the 84-cell column that the below-clip table check of the restated funding bound uses (2,137.17 against the 5,480.44 the proved instance allows). Each cell's entry is still a per-cell obligation.*
+
+At K = 5713 (`s = 5713/4002`), [Moment.cut](../../src/MomentPrice.lean#L10) and
+[Moment.fee](../../src/MomentPrice.lean#L11) at
+[cutoff](../../src/Uniform2754HeaderPWindows.lean#L11) `b = s·(78/100) = 2561/2300`
+(`2b = 2561/1150`) split `fee(b,x) = (x−cut(b,x)) + cut(b,x)^2/(4b)`. Put
+`β_u = b/U(t)` so `cut(b,U(t)Z)^2/(4b) = U(t)·cut(β_u,Z)^2/(4β_u)`, and emit one
+dimensionless rational `Q(q,u)` per cell before weighting by `W(t,q)` (`M1` kept
+linear outside `cut`):
+
+* **40 Product cells.** From root lanes `L_0,…,L_48` of
+  [CandidateProduct](../../generators/CandidateProduct.py) at `ϑ_0 = 0` and
+  `ϑ_{u,r} = (C/U(0))·(16/u)·2^(r−16)` (`1 ≤ r ≤ 48`), check nondecreasing slopes
+  `s_i = (L_{i+1}−L_i)/(ϑ_{u,i+1}−ϑ_{u,i})` and pick `m` with
+  `ϑ_{u,m} ≤ 2β_u < ϑ_{u,m+1}` (`m = 17` at `u = 16`, `18` at `u = 32`). Using
+  `fee(β_u,z) = (z−2β_u)^+ + min(z,2β_u)^2/(4β_u) = (1/(2β_u))∫_0^{2β_u}(z−ϑ)^+ dϑ`,
+  secant `h_ub = (1−α)L_m + αL_{m+1}` (`α = (2β_u−ϑ_{u,m})/(ϑ_{u,m+1}−ϑ_{u,m})`)
+  gives trapezoidal fee bound
+  `F_0 = (1/(2β_u))(Σ_{i<m}(ϑ_{u,i+1}−ϑ_{u,i})(L_i+L_{i+1})/2 + (2β_u−ϑ_{u,m})(L_m+h_ub)/2)`,
+  and left tangent `h_lb = max(0, L_m + s_{m−1}(2β_u−ϑ_{u,m}))` gives
+  `Q(q,u) = F_0 − h_lb`. Subtracting `h_lb` evaluates the convex 49-lane profile
+  itself; physical block comparison remains open with item 13.
+* **44 Aligned cells.** By [Moment.optimalAt](../../src/MomentPrice.lean#L14) at
+  `y = 0`, `min(z,2β)^2/(4β) ≤ z/2 ≤ fee(β,z) ≤ z` for `z ≥ 0`, so `Q = F_0 = D`
+  reuses the 44 index-zero `Mean.pack` values.
+
+Emit 84 ASCII rows `q u Q` (`16,142` bytes, SHA-256
+`a7985d87b3d6746c2304d89a4877ffacaba31ed00ab66979389d061171d9b390`) and round
+`W·Q` and `W·F_0` upward to `10^−9` μG **after** exact summation:
+
+| Scaled μG | Clipped square (`W·Q`) | Moment fee (`W·F₀`) |
+|---|---:|---:|
+| Product ALL | 2003.438238316 | 9483.826936630 |
+| Aligned | 133.733789496 | 133.733789496 |
+| Ordinary total | 2137.172027811 | 9617.560726126 |
+
+```sh
+out=$(mktemp -d)
+python3 -B -m generators.CandidateOrdinaryDiag > "$out/CandidateOrdinaryDiag.txt"
+python3 -B -m generators.CandidateOrdinaryDiag --check "$out/CandidateOrdinaryDiag.txt"
+(cd "$out" && shasum -a 256 -c "$OLDPWD/data/CandidateOrdinaryDiag.sha256")
+```
+
+[CandidateOrdinaryDiag](../../generators/CandidateOrdinaryDiag.py) checks the
+Product digest, 47 slope inequalities per cell, fee subtotals, and the
+[84-row manifest](../../data/CandidateOrdinaryDiag.sha256) (generated data stays
+out of git).
