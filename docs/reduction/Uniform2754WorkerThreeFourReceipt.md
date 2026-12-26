@@ -76,8 +76,22 @@ Multiplying by the positive 10⁶ gives exactly `ReceiptCut.table`.
 `ReceiptCut.small` adds 0.123 once, giving **1,062.751088447 µG**
 for the retained line. The other five receipt fields remain separate.
 
-One can instead keep `paidJoinedThree`, `paidJoinedFourOnce` and
-`paidJoinedFive`. Replace 16,806 by 1,382,519,568 in the stage sum.
+For the alternative using `paidJoinedThree`, `paidJoinedFourOnce`
+and `paidJoinedFive`, here is the substitution in the first band.
+All entries are billionths of a µG. The three width columns are
+the [Walk subtotals](Uniform2754WorkerThreeWalk.md).
+
+| Load | Width 16 | Width 32 | Width 64 | Walk sum | Paid bound |
+|---|---:|---:|---:|---:|---:|
+| 3 | 8 | 6 | 6 | 20 | 350,957,700 |
+| 4 | 587 | 36 | 7 | 630 | 54,626,071 |
+| 5 | 15,269 | 877 | 10 | 16,156 | 976,935,797 |
+
+The Walk sums for 6–9 are 191,612, 1,393,237, 7,129,420 and
+27,877,496. Thus 36,608,571 = 16,806 + 36,591,765.
+Replace only 16,806 by 1,382,519,568. The paper terminal
+inequalities for loads 6–28 and the full direct argument above
+are still required.
 This gives T = 105.096406426 and F = **1,064.010591209 µG**.
 Both choices fit 951.624 + 117.578906 without asserting 951.624 for
 the direct part.

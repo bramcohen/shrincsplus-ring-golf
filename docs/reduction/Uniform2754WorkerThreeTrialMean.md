@@ -180,11 +180,29 @@ f=5713/4379. In μG the bound for R* is
 Rp uses [the paid terminal alternative](Uniform2754WorkerThreeFourReceipt.md#terminal-part-and-conclusion)
 with `paidJoinedThree`, `paidJoinedFourOnce` and `paidJoinedFive`.
 Its 105.096406426 and the direct price 958.914184783 give F.
-This is available as a **conditional paper** input under that
-note's direct and terminal hypotheses. Rp and Ra both use
-[the late projection](Uniform2754WorkerThreeLateProjection.md)
-with the same guide as the retained estimate. Rw alone cannot
-be substituted for Rp at unchanged ceilings. For instance, even
+The [combining theorem](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2752ChainWarmFour.lean#L99-L107)
+is conditional. Supply the repaired `Current` and the 26
+direct witnesses as in Four receipt, with the three paid bounds
+for loads 3–5 and the [paper terminal rows](Uniform2754WorkerThreeLastWalk.md#3-adding-the-prices)
+for 6–28. In particular this is not a closed Lean estimate.
+
+Rp and Ra both need [the late projection](Uniform2754WorkerThreeLateProjection.md)
+with the same guide as the retained estimate. In units of
+2⁻²⁰ μG the three terms are
+
+    665816948 + 89133172 + 384789314 = 1139739434.
+
+The middle term here uses 447 prices from the unrefereed
+integer plans. It is an external argument using the
+[shared projection rule](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainLateProofDpSharedTotal.lean#L22-L43).
+The [generated tariff modules](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/data/README.md#L30-L61)
+for the older allowance use a different price sum, 89609654.
+The repository supplies their generator and manifest. They
+verify the older price allocation only when their plan
+premises and Lean proofs are checked. The tighter 89133172
+remains a paper estimate.
+
+Rw alone cannot be substituted for Rp at unchanged ceilings. For instance, even
 using 7859.723053819 for the selected 16E excess, Rw plus that
 amount plus 3372 exceeds 20855.
 For the high price use [`within109`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754PairedHighIntegrated.lean#L33-L37)
@@ -216,6 +234,11 @@ column will pay for distinct pairs.
 | 16W | 20780 | 50259 | 1150 | 445 |
 | 24A | 20787 | 50259 | 1150 | 445 |
 | Raw | 18903 | 40000 s | 1150 | 747 |
+
+In case 13 the separate upward roundings give L*≤9623+7491+4195
+=21309 and M*≤9623+21998+8705=40326. We allow one more unit
+in L and four more in M. Then M−L=19020 as in case 14 and
+the pair bound P=186 from §4 applies unchanged.
 
 For a check near the L ceilings, round only the complementary
 ordinary sum to a whole unit and round the two other terms upward
@@ -358,6 +381,21 @@ and use `ceilingIff`. This proves the claimed window bound.
 
 ### 5.1 Alternatives without the paid terminal
 
+Ra replaces the paid terminal calculation with the two
+**unproved price targets** of the
+[batched warm allowance](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainPhysicalInvoiceBatched.lean#L8-L15)
+and the [terminal allowance](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainPhysicalInvoiceBudget.lean#L22-L45),
+
+    F ≤ 951.624 + 117.578906 = 1069.202906.
+
+On that route the warm proof still needs the repaired `Current`.
+Ra also retains the conditional late projection of §3. Rw uses
+the same two retained targets with the wider late allowance.
+A proof of the **combined** F ceiling suffices in either row
+since [`Prices.low`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754ChainPhysicalInvoiceBudget.lean#L31-L42)
+uses their sum with the 0.123 fee. No separate warm bound of
+951.624 follows from the 958.914184783 direct estimate.
+
 Keep the indicated case's ordinary inputs and change only the
 repair, tail and ceilings as follows. In each row the last
 column is the least integer margin over G–O after rounding down.
@@ -369,6 +407,8 @@ column is the least integer margin over G–O after rounding down.
 | 16E | Rw | 92 | 20944 | 50259 | 982 | 440 | 135 (G) |
 
 Indeed Ra rounds up to 9631, eight more than the rounded Rp.
+In 16E the analogue of the §3 slack is now
+20863 − 9630.350312428 − 7859.723053819 − 3372 = 0.926633753.
 For Rw the difference is 89. Add the difference to both L
 and M in §3. Since M−L is unchanged, so is P. The side
 condition on the derivative in §4 is still satisfied.

@@ -112,6 +112,14 @@ def main():
         theorem = source(MAIN, SHIFT + "Light" + stem)
         excess, = re.findall(rf"theorem paidJoined\w+ : joined {i} ≤ fiveReference {i} \+ (\d+)/10\^9", theorem)
         coarse[i] = reference[i] + int(excess)
+    # Reconcile the replacement at exactly loads 3 to 5 inside the first band.
+    assert terminal[2:9] == [20, 630, 16156, 191612, 1393237, 7129420, 27877496]
+    assert sum(terminal[2:5]) == 16_806
+    assert sum(terminal[5:9]) == 36_591_765
+    assert sum(terminal[2:9]) == 36_608_571
+    assert coarse[2:5] == [350_957_700, 54_626_071, 976_935_797]
+    assert sum(coarse[2:5]) == 1_382_519_568
+    assert coarse[:2] == terminal[:2] and coarse[5:] == terminal[5:]
     if args.rows:
         print("q P delta Walk with_paid_3_to_5")
         for i in range(28):
