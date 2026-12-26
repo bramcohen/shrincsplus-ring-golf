@@ -3049,6 +3049,7 @@ globs = [
   "Uniform2752FinalPMeanOK4",
   "Uniform2752FinalPPoint2752",
   "Uniform2752FinalPPostedLong",
+  "Uniform2752FinalPPrice",
   "Uniform2752FinalPRowTape",
   "Uniform2752FinalPScan",
   "Uniform2752FinalPSchedule",
