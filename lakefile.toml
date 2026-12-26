@@ -3081,6 +3081,7 @@ globs = [
   "Uniform2752FinalPPostedLong",
   "Uniform2752FinalPPostedPay",
   "Uniform2752FinalPPrice",
+  "Uniform2752FinalPProductAssembly",
   "Uniform2752FinalPProductCellBounds",
   "Uniform2752FinalPProductReceipt",
   "Uniform2752FinalPProductStore",
