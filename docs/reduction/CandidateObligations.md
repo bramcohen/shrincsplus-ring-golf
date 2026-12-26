@@ -145,6 +145,8 @@ holds on unrounded physical histories; the scalar boundary passes with an empty 
 
 ## Status against main, 26 December
 
+**Item 5b, later the same day.** [Left endpoint](Uniform2754WorkerThreeLeft.md): for complete lengths 3 to 10 the left endpoint's turns stay fresh on the refined pending transcript through day j+9, which gives the joint old-child / resolve rule at the last day and a three-atom price at heights through eight; conditional on the actual branch bounds (the comparisons stay open under item 4). Paper, unrefereed; 2,093,056 last-child cases checked.
+
 **Item 10, later the same day.** The large deep term D has a direct paper bound at the actual loads: [Large](Uniform2754WorkerThreeLarge.md), 10^6 · largeBill (during deepRate) ≤ 520,025,277 / 2^20 < 495.934751 μG, against 569.156 μG for the grouped route, with no ordered selector, grouping, reserve or OneTerminal. Unrefereed; no Lean certificate yet.
 
 **Item 3, later the same day.** The H1 projection has a paper equality: [pending sites](Uniform2754WorkerThreePending.md). The event for the pinned sides test splits exactly into a sum of independent per-label products over refined actual exit-key histories, with the unfinished tests carried as a set of at most 2,049 pending sites; integer checks on 300,000 small-ring comparisons and eight full-ring examples. A physical bound on the refined factors is still needed.
