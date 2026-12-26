@@ -3155,6 +3155,7 @@ globs = [
   "Uniform2752FinalPWitnessOffsetAdd",
   "Uniform2752FinalPWitnessOffsetAdd3",
   "Uniform2752FinalPWitnessPinned",
+  "Uniform2752FinalPWitnessUA",
   "Uniform2752FinalRouteType",
   "Uniform2752FirstSlot",
   "Uniform2752FitsOffsets",
