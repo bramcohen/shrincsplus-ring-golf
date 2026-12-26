@@ -3,7 +3,7 @@
 The 380-block margin belongs to an earlier row. The 17-block margin
 in the checklist comes from a private calculation. The
 [full HT3 sample](#full-ht3-sample) meets the search price test
-with 18 blocks to spare under the independent draw model.
+allowing 18 extra blocks for the comparison with the actual scan.
 
 ## What changed
 
