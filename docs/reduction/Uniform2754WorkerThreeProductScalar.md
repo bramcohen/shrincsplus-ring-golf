@@ -4,8 +4,8 @@
 the scalar root estimate at multiplicities of nine or more and
 the payment at the first discarded selection. Use the
 full radii of [CandidateProduct](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f63d6fea08648351f7dce8f50fac167b7b85da6d/generators/CandidateProduct.py).
-Section 6 records a check on the generated definitions, including
-the earlier incomplete rows.
+Sections 6 and 7 check the earlier definitions and the eight
+replacement tables. All 1,397 missing entries are now present.
 
 ## 1. Statement on histories
 
@@ -306,3 +306,38 @@ by 2^68 this changes every lane by at least 95 integer units
 with the same successor bank. Thus (5) requires the full radii
 and banks computed with them. The digest above covers those
 full values. Kernel checking of rebuilt cells is separate.
+
+## 7. The replacement tables
+
+The [revised emitters](https://github.com/bramcohen/shrincsplus-ring-golf/blob/1488b6dd2e25b1bcf7931b8413bd8081b366ca12/generators/CandidateProductCells.py)
+use nested matches followed by a binary lookup. For each of
+the eight replacements, [ProductRadii](scripts/Uniform2754WorkerThreeProductRadii.py)
+reads the three levels of `rawRad`, checks the default at
+each level, and checks the address calculation, split into
+subtrees and order of their leaves. For example, see the
+[revised cell at (7,16)](https://github.com/bramcohen/shrincsplus-ring-golf/blob/1488b6dd2e25b1bcf7931b8413bd8081b366ca12/src/Uniform2752FinalPProductCell7_16Defs.lean).
+
+Here is the lookup argument with the
+[common definitions](https://github.com/bramcohen/shrincsplus-ring-golf/blob/1488b6dd2e25b1bcf7931b8413bd8081b366ca12/src/Uniform2752FinalPProductCellCommon.lean).
+At depth d, a tree built with base b and stride t returns
+f(b+t·(i mod 2^d)) at i. This follows by induction, since
+the low bit adds either zero or t to b and the next stride
+is 2t. Four outer levels select the residue a=i mod 16.
+Subtree a has depth eight, base a and stride 16. Hence it
+returns leaf i for 0≤i<4096. On j≤10, k≤8 and m<32,
+
+    i = 32·(9j+k)+m < 3168.
+
+The guard at the leaf admits this whole range. Two Euclidean
+divisions return m, k and j, in that order. The outer guard
+returns zero off the box. In particular every required m
+fits, since m≤q−k and all forty q are at most 27.
+
+The command in §6 checks all 3,168 positions of each of the
+eight tables against the independently computed radii, using
+zero for absent degrees. All 1,397 previously missing positive
+values are present. The pilot still uses a direct match. All
+nine available definitions pass, including the scalar roots
+for k≥9. This checks the source tables and their indexing.
+It does not check the step proofs or instantiate the physical
+inputs.

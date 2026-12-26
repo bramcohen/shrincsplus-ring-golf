@@ -5,13 +5,13 @@ from fractions import Fraction as Q
 from functools import cache
 from math import ceil, comb, lcm
 from pathlib import Path
-import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import Uniform2754WorkerThreeEarlyWords as W
 import Uniform2754WorkerThreeProductLinear as L
 from Uniform2754WorkerThreeProductPairs import cells
+from Uniform2754WorkerThreeProductRadii import banked_radii
 
 SCALE = 1 << 244
 G = Q(111, 100)
@@ -135,7 +135,10 @@ def check_lean(root, q, u, values, radii):
     if q >= 9:
         roots = branches(src, "scalar0_" + tag, 1)
         assert roots == {(k,): values[0][k] for k in range(9, q + 1)}
-    data = branches(src, "rad" + tag, 3)
+    if f"def rawRad{tag} " in src:
+        data = banked_radii(src, tag)
+    else:
+        data = branches(src, "rad" + tag, 3)
     assert all(value == radii.get(key, 0) for key, value in data.items())
     # m>4 is required by the discard payment. Check all defaults too.
     missing = [key for key, v in radii.items() if key[1] <= 8 and data.get(key, 0) != v]
