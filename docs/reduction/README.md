@@ -66,6 +66,8 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Interior](Uniform2754WorkerThreeInterior.md) | Paper, unrefereed. Reproduced all 75 width and load pairs. | Check the joint Y + C + G price below 2,033.777886 µG at the original loads 4–28. |
 | [Projection](Uniform2754WorkerThreeProjection.md) | Paper, unrefereed. Finite examples reproduced. | Verify the maximal keep on each table and the minimum charge for an unrestricted projection. The installed mass inequality is open. |
 | [Salt](Uniform2754WorkerThreeSalt.md) | Paper, unrefereed. Finite examples reproduced. | Check the first public match, the remaining slot credit and the independence required for the extra draw. |
+| [Resampling](Uniform2754WorkerThreeStationary.md) | Paper, unrefereed. Finite example reproduced. | Check stationarity and retention at fixed counters and history, including the paid charge. |
+| [Honest retries](Uniform2754WorkerThreeRetry.md) | Paper, unrefereed. Arithmetic reproduced. | Check H at 26 slots, both history bounds and the separate contribution of the key event. |
 | [Paid](Uniform2754WorkerThreePaid.md) | Paper, unrefereed. Finite examples reproduced. | Check the exchange on each fibre and the credit for overlapping charges. The installed comparison still needs proof. |
 | [Rejections](scripts/Uniform2754WorkerThreeRejections.py) | Reproduced. | Check source and output hashes and all 34 single edits to the Projection, Salt and Paid examples only. |
 
@@ -207,6 +209,8 @@ python3 -IB scripts/Uniform2754WorkerThreeInteriorCheck.py
 python3 -IB scripts/Uniform2754WorkerThreeProjection.py
 python3 -IB scripts/Uniform2754WorkerThreeReceiptSum.py
 python3 -IB scripts/Uniform2754WorkerThreeSalt.py
+python3 -IB scripts/Uniform2754WorkerThreeRetryDraws.py
+python3 -IB scripts/Uniform2754WorkerThreeRetryNumbers.py
 python3 -IB scripts/Uniform2754WorkerThreePaid.py
 python3 -IB scripts/Uniform2754WorkerThreeRejections.py
 ```
