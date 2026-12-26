@@ -1,6 +1,6 @@
 // Standalone, deterministic test runner for the public ShrincsGolf RV64IM image ABI.
 // The reference is ShrincsGolf/{Riscv,Programs,Parameters}.lean and the pinned riscv-zkvm.
-// HASH has an externally chosen answer function. Here it is SHA-256 of the query bytes.
+// HASH uses SHA-256 of the query bytes, optionally prefixed by a public 32-byte seed.
 // Intended for public fixtures only. Dumps and traces may include the secret
 // seed and intermediate values. This runner is outside the Lean certificate.
 // Guest failures are JSON results. Use "reason" to check the guest exit.
@@ -127,8 +127,9 @@ int main(int argc, char **argv) try {
         "usage: rv-run keygen|sign|verify code.bin data.bin "
         "[--secret/--message/--pk/--signature hex or @path] [--steps N] [--stop pc] "
         "[--sig-size bytes] [--regs] [--out path] [--dump path] [--profile path] "
-        "[--hash-log path] [--trace path]");
+        "[--oracle-seed 64-hex-digits] [--hash-log path] [--trace path]");
   string kind = argv[1], sk, msg, pk, sig, out, dump, profile;
+  Bytes seededQuery;
   bool regs = false;
   Word limit = maxSteps, stop = ~Word(0), sigBytes = 2752;
   ofstream hashes, trace;
@@ -156,7 +157,11 @@ int main(int argc, char **argv) try {
       pk = v;
     else if (k == "--signature")
       sig = v;
-    else if (k == "--sig-size")
+    else if (k == "--oracle-seed") {
+      if (v.size() != 64 || v.find_first_not_of("0123456789abcdefABCDEF") != string::npos)
+        throw runtime_error("--oracle-seed requires exactly 64 hex digits");
+      seededQuery = input(v, 32);
+    } else if (k == "--sig-size")
       sigBytes = number(v);
     else if (k == "--out")
       out = v;
@@ -407,7 +412,15 @@ int main(int argc, char **argv) try {
         goto done;
       }
       Byte answer[32];
-      sha(&mem[src], n, answer);
+      if (seededQuery.empty())
+        sha(&mem[src], n, answer);
+      else {
+        // Reuse the buffer, keeping the same prefix across calls of any length.
+        // The guest's byte count, trace and block charge exclude this prefix.
+        seededQuery.resize(32 + n);
+        copy_n(&mem[src], n, seededQuery.begin() + 32);
+        sha(seededQuery.data(), seededQuery.size(), answer);
+      }
       if (logging)
         hashes << dec << calls << " " << hex << pc << " " << src << " " << dst << " "
                << hexbytes(&mem[src], n) << " " << hexbytes(answer, 32) << "\n";
