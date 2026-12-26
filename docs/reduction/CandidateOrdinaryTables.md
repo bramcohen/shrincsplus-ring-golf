@@ -145,43 +145,47 @@ the physical comparison, the common receipt or a Lean proof.
 
 ## Clipped-square column (`quoteDiag`) for the offset window
 
-*Status: a math worker's computation, 26 December, reproduced once by the lead (the generator's output matches the manifest), not yet checked by a second reader. It supplies the 84-cell column that the below-clip table check of the restated funding bound uses (2,137.17 against the 5,480.44 the proved instance allows). Each cell's entry is still a per-cell obligation.*
-
-**Caution (same worker, 26 December, on one cell worked by hand).** The Product entries of this column are not yet provable from one-sided bounds. The secant-minus-tangent bound is a combination of the lanes with one negative coefficient (at the lane just below the clip; about −0.95 at (6,16)), and the Product recurrence proves only upper bounds on the lanes, so substituting them there goes the wrong way. Two sound routes: prove a matching lower bound for that one lane per cell, or run the one-sided recurrence directly on the clipped square, which the worker computes at 4,337.98 in all (4,204.24 Product, 133.73 aligned), still under the 5,480.44 the proved instance allows. The aligned entries are sound as they stand.
+*Status: a math worker's computation, 26 December, reproduced once by the lead (the generator's output matches the manifest), not yet checked by a second reader. It replaces an earlier column (2,137.17) whose Product entries used a combination of lanes with a negative coefficient, so could not be proved from the one-sided lane bounds. Every step here is an upper bound. The total, 4,337.97, is under the 5,480.44 the proved instance allows. Each cell's entry is still a per-cell obligation.*
 
 At K = 5713 (`s = 5713/4002`), [Moment.cut](../../src/MomentPrice.lean#L10) and
 [Moment.fee](../../src/MomentPrice.lean#L11) at
 [cutoff](../../src/Uniform2754HeaderPWindows.lean#L11) `b = s·(78/100) = 2561/2300`
 (`2b = 2561/1150`) split `fee(b,x) = (x−cut(b,x)) + cut(b,x)^2/(4b)`. Put
-`β_u = b/U(t)` so `cut(b,U(t)Z)^2/(4b) = U(t)·cut(β_u,Z)^2/(4β_u)`, and emit one
-dimensionless rational `Q(q,u)` per cell before weighting by `W(t,q)` (`M1` kept
-linear outside `cut`):
+`δ(θ, z) = min(z, 2θ)^2 / (4θ)` and `β_u = b/U(t)` so
+`cut(b,U(t)Z)^2/(4b) = U(t)·δ(β_u, Z)`, and emit one dimensionless upper bound
+`Q(q,u)` per cell before weighting by `W(t,q)` (`M1` kept linear outside `cut` via
+[Moment.optimalAt](../../src/MomentPrice.lean#L15)):
 
-* **40 Product cells.** From root lanes `L_0,…,L_48` of
-  [CandidateProduct](../../generators/CandidateProduct.py) at `ϑ_0 = 0` and
-  `ϑ_{u,r} = (C/U(0))·(16/u)·2^(r−16)` (`1 ≤ r ≤ 48`), check nondecreasing slopes
-  `s_i = (L_{i+1}−L_i)/(ϑ_{u,i+1}−ϑ_{u,i})` and pick `m` with
-  `ϑ_{u,m} ≤ 2β_u < ϑ_{u,m+1}` (`m = 17` at `u = 16`, `18` at `u = 32`). Using
-  `fee(β_u,z) = (z−2β_u)^+ + min(z,2β_u)^2/(4β_u) = (1/(2β_u))∫_0^{2β_u}(z−ϑ)^+ dϑ`,
-  secant `h_ub = (1−α)L_m + αL_{m+1}` (`α = (2β_u−ϑ_{u,m})/(ϑ_{u,m+1}−ϑ_{u,m})`)
-  gives trapezoidal fee bound
-  `F_0 = (1/(2β_u))(Σ_{i<m}(ϑ_{u,i+1}−ϑ_{u,i})(L_i+L_{i+1})/2 + (2β_u−ϑ_{u,m})(L_m+h_ub)/2)`,
-  and left tangent `h_lb = max(0, L_m + s_{m−1}(2β_u−ϑ_{u,m}))` gives
-  `Q(q,u) = F_0 − h_lb`. Subtracting `h_lb` evaluates the convex 49-lane profile
-  itself; physical block comparison remains open with item 13.
-* **44 Aligned cells.** By [Moment.optimalAt](../../src/MomentPrice.lean#L14) at
-  `y = 0`, `min(z,2β)^2/(4β) ≤ z/2 ≤ fee(β,z) ≤ z` for `z ≥ 0`, so `Q = F_0 = D`
-  reuses the 44 index-zero `Mean.pack` values.
+* **40 Product cells (one-sided recurrence).** Run the backward Product recurrence
+  directly on `δ(θ, z)` with guard thresholds
+  `θ_{q,k,r} = (b/U(t))·u·2^44·(k/q)·2^(r−16)` (`1 ≤ r ≤ 48`, reading root lane
+  `16` at both `u = 16` and `u = 32`). Every step is an upward-rounded upper bound
+  in the same direction as the Product excess:
+  1. helper splitting uses `δ(Σ θ_a, Σ z_a) ≤ Σ δ(θ_a, z_a)`
+     ([Alias29.allocation](../../src/Alias29Allocation.lean#L16)), monotonicity of
+     `z ↦ δ(θ, z)`, and homogeneous lane shifts `δ(θ, 2^(−d) z) = 2^(−d) δ(2^d θ, z)`;
+  2. the two non-dyadic threshold steps — block-`0` survivor counts
+     `i ∈ {3, 5, 6, 7}` (`2/i = κ·2^s`) and block-`3` quota ratios
+     `χ = 16q/(q + 30·pairs) = κ·2^i` — have `κ ≥ 1` and replace the two-lane
+     secant by the pointwise upper bound `δ(κθ, z) ≤ κ·δ(θ, z)`;
+  3. the `j = 11` guard averages `δ(θ, X)` on the exact `1020`-target histograms
+     for `(1,0), (2,0), (1,1)` and uses the concave upper envelope on `[0, 1]`
+     outside them (`μ/(4θ)` when `2θ ≥ 1`, `min(μ/2, θ)` by Jensen when `2θ < 1`),
+     while lane clamping uses `δ(θ, z) ≤ z` at `r ≤ 0` and `2θ_{q,k,48} ≥ 1`
+     (`δ(θ', X) = X^2/(4θ') ≤ δ(θ_48, X)`) at `r ≥ 48`.
+* **44 Aligned cells.** By [Moment.optimalAt](../../src/MomentPrice.lean#L15) at
+  `y = 0`, `δ(β_u, z) ≤ z/2 ≤ fee(β_u, z) ≤ z` for `z ≥ 0`, so `Q(q,u) = D(q,u)`
+  reuses the 44 index-zero `Mean.pack` values with no new inputs.
 
-Emit 84 ASCII rows `q u Q` (`16,142` bytes, SHA-256
-`a7985d87b3d6746c2304d89a4877ffacaba31ed00ab66979389d061171d9b390`) and round
-`W·Q` and `W·F_0` upward to `10^−9` μG **after** exact summation:
+Emit 84 ASCII rows `q u Q` (`12,939` bytes, SHA-256
+`69a3fedd108260b2ffdaa81fac1befb098f7b283f55803cf0c43ba5a9f0b8ae7`) and round
+`W·Q` upward to `10^−9` μG **after** exact summation:
 
-| Scaled μG | Clipped square (`W·Q`) | Moment fee (`W·F₀`) |
-|---|---:|---:|
-| Product ALL | 2003.438238316 | 9483.826936630 |
-| Aligned | 133.733789496 | 133.733789496 |
-| Ordinary total | 2137.172027811 | 9617.560726126 |
+| Scaled μG | Clipped square (`W·Q`) |
+|---|---:|
+| Product ALL | 4204.241168416 |
+| Aligned | 133.733789496 |
+| Ordinary total | 4337.974957912 |
 
 ```sh
 out=$(mktemp -d)
@@ -191,6 +195,6 @@ python3 -B -m generators.CandidateOrdinaryDiag --check "$out/CandidateOrdinaryDi
 ```
 
 [CandidateOrdinaryDiag](../../generators/CandidateOrdinaryDiag.py) checks the
-Product digest, 47 slope inequalities per cell, fee subtotals, and the
+survivor digest, `2θ_{q,k,48} ≥ 1`, all three clipped-square subtotals, and the
 [84-row manifest](../../data/CandidateOrdinaryDiag.sha256) (generated data stays
-out of git).
+out of git; physical block comparison remains open with item 13).

@@ -1,10 +1,9 @@
-"""Focused unit tests for generators.CandidateOrdinaryDiag."""
+"""Focused unit tests for one-sided generators.CandidateOrdinaryDiag."""
 from fractions import Fraction
 import unittest
 
 from generators import CandidateOrdinaryDiag as diag
 from generators import CandidateOrdinaryTables as ordinary
-from generators import CandidateProduct as product
 
 
 class OrdinaryDiagTest(unittest.TestCase):
@@ -30,22 +29,18 @@ class OrdinaryDiagTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 list(diag.read_rows(bad))
 
-    def test_convexity_bounds_point_mass_and_nonconvex_rejection(self):
-        # Point mass Z = z0 < 2*beta_16: h(theta) = max(0, z0 - theta),
-        # so exact clipped square is z0^2 / (4 * beta_16) <= fee <= z0.
-        _, _, a_slot = ordinary.WIDTHS[16]
-        two_beta = diag.TWO_B / product.unit_cap(a_slot)
-        z0 = two_beta / 4
-        unit0 = product.unit_cap(745)
-        thetas = [Fraction(0)] + [(diag.C_BASE / unit0) * Fraction(1 << r, 1 << 16)
-                                  for r in range(1, product.LANES)]
-        lanes = [max(Fraction(0), z0 - th) for th in thetas]
-        q_ub, fee_ub = diag.convexity_bounds(16, lanes)
-        exact = z0 * z0 / (2 * two_beta)
-        self.assertGreaterEqual(q_ub, exact)
-        self.assertEqual(q_ub, fee_ub)
-        self.assertLessEqual(fee_ub, z0)
-        bad = lanes[:]
-        bad[10] = bad[9] + Fraction(1, 10**6)
-        with self.assertRaisesRegex(ValueError, "nonconvex"):
-            diag.convexity_bounds(16, bad)
+    def test_threshold_bound_and_quota_diag(self):
+        # Verify delta(kappa * theta, z) <= kappa * delta(theta, z) for kappa >= 1.
+        def delta(theta, z):
+            return min(z, 2 * theta) ** 2 / (4 * theta)
+
+        for kappa in (Fraction(4, 3), Fraction(8, 5), Fraction(8, 7), Fraction(7, 4)):
+            for z_num in range(0, 40):
+                z = Fraction(z_num, 5)
+                self.assertLessEqual(delta(kappa, z), kappa * delta(Fraction(1), z))
+        for q, u in ordinary.PRODUCT:
+            for seen in range(q + 1):
+                weights = diag.quota_diag(q, u, seen)
+                self.assertGreaterEqual(min(weights), 0)
+                self.assertGreaterEqual(sum(weights), 1)
+                self.assertLessEqual(sum(weights), 2)
