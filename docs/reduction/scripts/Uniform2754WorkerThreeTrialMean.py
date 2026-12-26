@@ -97,17 +97,30 @@ def literals(src):
     return weights, mean, excess
 
 
+REPAIRS = {
+    9712: ("Rw", Q("1069.202906"), 1144),
+    9623: ("Rp", receipt.PAID, receipt.LATE),
+    9631: ("Ra", Q("1069.202906"), receipt.LATE),
+}
+TAILS = {982: 92, 1090: 168, 1150: 168}
+
+
 def check_repair():
-    for retained, late, limit in (
-        (Q("1069.202906"), 1144, 9712),
-        (receipt.PAID, receipt.LATE, 9623),
-    ):
+    assert receipt.PAID == Q("1064.010591209")
+    assert receipt.LATE == Q(1139739434, 1 << 20)
+    amounts = {}
+    for limit, (name, retained, late) in REPAIRS.items():
         raw = retained + Q("0.123") + receipt.INTERIOR + late + Q("9.199")
         scaled = receipt.REL * receipt.PAIRED + S * raw
-        assert scaled <= limit
-        print("Repair", receipt.upper(scaled), "<=", limit)
-    assert receipt.high(109, 168) <= 1090 <= 1150
-    assert receipt.high(109, 92) <= 982
+        assert ceil(scaled) == limit
+        amounts[limit] = Q(receipt.upper(scaled))
+        print("Repair", name, receipt.upper(scaled), "<=", limit)
+    assert receipt.EXCESS + amounts[9712] == Q("18902.764201123") <= 18903
+    for limit, tail in TAILS.items():
+        cost = receipt.high(109, tail)
+        assert cost <= min(1090, limit)
+        print("High", tail, receipt.upper(cost), "<=", limit)
+    return amounts
 
 
 def check_rows(label, ell, mean, high, pairs):
@@ -139,7 +152,7 @@ def run(src, grid):
     weights, old_mean, old_excess = literals(src)
     if grid is not None:
         values = receipt.check_grid(grid, receipt.EXCESS_GRID, receipt.EXCESS)
-    check_repair()
+    repair = check_repair()
     for case in CASES:
         keys = case.selected()
         assert len(keys) == int(case.label[:2]) and keys <= old_mean.keys()
@@ -170,8 +183,29 @@ def run(src, grid):
         )
         assert case.repair + case.sel_excess + ceil(rest) <= case.excess
         assert case.repair + (case.sel_mean or 0) + ceil(linear) <= case.mean
+        if grid is not None:
+            # Round the grid and repair terms upward to nine decimals,
+            # the unselected contribution upward to a whole unit.
+            gap = case.excess - (repair[case.repair] + Q(receipt.upper(e)) + ceil(rest))
+            assert gap >= 0
+            print(case.label, "grid plus rounded complement slack", receipt.upper(gap))
+        print(case.label, "inputs", REPAIRS[case.repair][0], TAILS[case.high])
         check_rows(case.label, case.excess, case.mean, case.high, case.pairs)
+
+    print("Raw inputs Rw", TAILS[1150])
     check_rows("Raw", 18903, 40000 * S, 1150, 747)
+    for label, limit, high in (
+        ("13", 9631, 982),
+        ("16E", 9631, 1090),
+        ("16E", 9712, 982),
+    ):
+        case = next(c for c in CASES if c.label == label)
+        assert case.repair == 9623
+        # A common increase of L and M preserves the bound on pairs.
+        delta = limit - case.repair
+        name = label + "-" + REPAIRS[limit][0]
+        print(name, "tail", TAILS[high], "delta", delta)
+        check_rows(name, case.excess + delta, case.mean + delta, high, case.pairs)
 
 
 if __name__ == "__main__":

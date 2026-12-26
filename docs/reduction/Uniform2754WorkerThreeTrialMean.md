@@ -36,14 +36,20 @@ Here H(u X)=s u·(X−C/(s u))₊. Thus per-cell comparisons to the
 suffice. An aggregate proof of (1) also works. A dash omits the
 corresponding input. Loads are inclusive. No case selects width 64.
 
-| Case | Width 16 | Width 32 | E | M₀ | R* ≤ | B* ≤ |
-|---|---|---|---:|---:|---:|---:|
-| 14 | 11–24 | — | 7673 | 22924 | 9712 | 1090 |
-| 13 | 12–24 | — | 7491 | 21998 | 9623 | 982 |
-| 18E | 9–26 | — | 7956 | — | 9712 | 1150 |
-| 16E | 10–25 | — | 7860 | — | 9623 | 1090 |
-| 16W | 11–24 | 18–19 | 7904 | — | 9712 | 1150 |
-| 24A | 9–24 | 14–21 | 8578 | — | 9712 | 1150 |
+| Case | Width 16 | Width 32 | E | M₀ | Repair | R* ≤ | Tail | B* ≤ |
+|---|---|---|---:|---:|---|---:|---:|---:|
+| 14 | 11–24 | — | 7673 | 22924 | Rw | 9712 | 168 | 1090 |
+| 13 | 12–24 | — | 7491 | 21998 | Rp | 9623 | 92 | 982 |
+| 18E | 9–26 | — | 7956 | — | Rw | 9712 | 168 | 1150 |
+| 16E | 10–25 | — | 7860 | — | Rp | 9623 | 168 | 1090 |
+| 16W | 11–24 | 18–19 | 7904 | — | Rw | 9712 | 168 | 1150 |
+| 24A | 9–24 | 14–21 | 8578 | — | Rw | 9712 | 168 | 1150 |
+
+Here Rw uses the wider allowances for both retained and late
+terms. **Cases 13 and 16E in this table assume the paid terminal
+and the late projection are available together** (Rp). A smaller
+bound on the same bill also suffices. Section 3 gives the sources.
+Section 5.1 gives alternate ceilings without the paid terminal.
 
 For **any one** row of this table, every
 [pinned](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2752FinalPWitnessPinned.lean#L55-L57)
@@ -159,14 +165,43 @@ the mean uses **all** old entries.
 
 For R* and B* use [`lowSplit` and `coreSplit`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Alias29Balance.lean#L14-L23)
 and the [combined receipt](Uniform2754WorkerThreeReceiptSum.md#1-one-receipt).
-The wider allowances give R*≤9711.805207765. The paid terminal
-with the late projection gives R*≤9622.938094936.
+In that receipt write F for the retained term before adding
+0.123 and use Eₗ for its late term, separate from (1). Set
+f=5713/4379. In μG the bound for R* is
+
+    f·2786.815191 + s·(F + 0.123 + 2132570680/2²⁰ + Eₗ + 9.199).
+
+| Repair | F | Eₗ | Result rounded up |
+|---|---:|---:|---:|
+| Rw | 1069.202906 | 1144 | 9711.805207765 |
+| Rp | 1064.010591209 | 1139739434/2²⁰ | 9622.938094936 |
+| Ra | 1069.202906 | 1139739434/2²⁰ | 9630.350312428 |
+
+Rp uses [the paid terminal alternative](Uniform2754WorkerThreeFourReceipt.md#terminal-part-and-conclusion)
+with `paidJoinedThree`, `paidJoinedFourOnce` and `paidJoinedFive`.
+Its 105.096406426 and the direct price 958.914184783 give F.
+This is available as a **conditional paper** input under that
+note's direct and terminal hypotheses. Rp and Ra both use
+[the late projection](Uniform2754WorkerThreeLateProjection.md)
+with the same guide as the retained estimate. Rw alone cannot
+be substituted for Rp at unchanged ceilings. For instance, even
+using 7859.723053819 for the selected 16E excess, Rw plus that
+amount plus 3372 exceeds 20855.
 For the high price use [`within109`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2754PairedHighIntegrated.lean#L33-L37)
 under its slice hypothesis, the cut deep bill and either
 [the 168 tail](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2752FinalPPinnedBounds.lean#L55-L62)
 or [the 92 tail](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2752FinalPPinnedBounds92.lean#L30-L36).
 These give B*≤1089.996210041 and B*≤981.503456418 respectively.
-The charge 2/10¹⁶ is inside the scale.
+The charge 2/10¹⁶ is inside the scale. More explicitly
+[the high calculation](Uniform2754WorkerThreeReceiptSum.md#2-scaled-highs)
+gives
+
+    B* ≤ f·109 + s·(520025277/2²⁰ + tail + 2/10¹⁰).
+
+In 18E, 16W, 24A and Raw the displayed 1150 simply relaxes
+1089.996210041 from the 168 tail. Case 13 alone in the main
+table uses 92. Either the indicated calculation or a direct
+proof of the stated B* ceiling suffices.
 
 Here are convenient ceilings L,M,B for L*,M*,B*. For example, in
 case 14, 9712+7673+3804=21189 and 9712+22924+7572=40208. The last
@@ -182,8 +217,23 @@ column will pay for distinct pairs.
 | 24A | 20787 | 50259 | 1150 | 445 |
 | Raw | 18903 | 40000 s | 1150 | 747 |
 
-The last row is a separate corollary. Keep the excess and high
-hypotheses of Trial (1) and require only the raw mean M*/s≤40000.
+For a check near the L ceilings, round only the complementary
+ordinary sum to a whole unit and round the two other terms upward
+to nine decimals. The two smallest differences on the grid are
+
+    16E   20855 − 9622.938094936 − 7859.723053819 − 3372 = 0.338851245,
+    24A   20787 − 9711.805207765 − 8577.332342576 − 2497 = 0.862449659.
+
+If all three terms are rounded up to whole units there is
+equality in these cases. Non-strict inequalities suffice.
+
+Raw is a separate corollary. Keep the excess and high hypotheses
+of Trial (1) and require only the raw mean M*/s≤40000. For example
+use Rw and the 168 tail with the full excess comparison of
+[Trial §2](Uniform2754WorkerThreeTrial.md#2-which-physical-comparisons-suffice).
+By the [full grid sum](Uniform2754WorkerThreeReceiptSum.md#window-test-with-the-excess-column),
+
+    L* ≤ 9190.958993358 + 9711.805207765 = 18902.764201123 ≤ 18903.
 In particular [`tableFirst`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Alias29ContactsFirstAll.lean#L49-L52)
 and [`ordinaryMean`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Alias29Settled.lean#L8-L16) give this raw
 mean as soon as U·`tableCost repairRate`≤11596, since
@@ -306,13 +356,37 @@ trial, entry, low, edge, early and pay as in the
 [final inference](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2752FinalPWindowBoundOffsetATrue.lean#L37-L45)
 and use `ceilingIff`. This proves the claimed window bound.
 
+### 5.1 Alternatives without the paid terminal
+
+Keep the indicated case's ordinary inputs and change only the
+repair, tail and ceilings as follows. In each row the last
+column is the least integer margin over G–O after rounding down.
+
+| Case | Repair | Tail | L | M | B | P | Minimum |
+|---|---|---:|---:|---:|---:|---:|---|
+| 13 | Ra | 92 | 21318 | 40338 | 982 | 186 | 15 (G) |
+| 16E | Ra | 168 | 20863 | 50178 | 1090 | 440 | 88 (K) |
+| 16E | Rw | 92 | 20944 | 50259 | 982 | 440 | 135 (G) |
+
+Indeed Ra rounds up to 9631, eight more than the rounded Rp.
+For Rw the difference is 89. Add the difference to both L
+and M in §3. Since M−L is unchanged, so is P. The side
+condition on the derivative in §4 is still satisfied.
+The right side of (6) changes by r times the difference
+plus r² times the change in B. Substitution in (7) gives
+the stated minima. The raw mean and ledger checks below
+still apply. In particular 16E can use both wider allowances
+if the 92 tail is available.
+
 ## 6. The raw mean and mixed conclusion
 
 In all cases M/s≤40000. Construct
 [`LedgerP`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/src/Uniform2752FinalPLedgerP.lean#L26-L36)
 for `actualLaw` and `largeLaw` with a=L+1 and dd=B. Its pool
 conditions a+dd≤22400 and dd≤3200 hold by the table. The
-largest a+dd is 22293 in case 13, followed by 22281 in case 14.
+largest a+dd in the main table is 22293 in case 13, followed by
+22281 in case 14. For §5.1 the three values are 22301, 21954
+and 21927 respectively.
 Supply `mean` directly from M*/s≤40000. For `hc` use B*/s≤B
 by s≥1.
 Use `lowPos`, `abovePos` and `(rangeCover k n b).le` for the other
@@ -358,6 +432,8 @@ For the full check use the generators and source files at
 [the cited revision](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/generators/CandidateOrdinaryTables.py).
 `--src` checks the rows, offsets, fire charges and fuel definitions.
 `--grid` checks the [ordinary digest](Uniform2754WorkerThreeReceiptSum.md#4-replay)
-and recomputes the selected subtotals. The full check produced
+and recomputes the selected subtotals. It checks the rounded
+complement in each sum, the separate Raw price and all 90
+window comparisons including §5.1. The full check produced
 identical output under Python 3.11 and 3.14, SHA-256
-`eec15e7083b335b629adf509a095d9c560b19dcd0fc8ff1be5459ea10cd952c8`.
+`7de41da95d58a3690e1caf9aed08f70df03bd6ebc3c659205be991e5765449c4`.
