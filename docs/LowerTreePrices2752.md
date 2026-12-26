@@ -183,3 +183,15 @@ skip, retry and setup bounds for the actual loop.
 
 Run `lake build +OwnerIssuePrice` to check the four-tree estimates
 and the conditional issue calculation.
+
+### Pricing tree-dependent issuance
+
+`strict_issue_charged in OwnerIssueGate.lean` (namespace `Uniform2752.TreeCost.Owner`)
+covers every issue by the pre-tree non-skip event. For charged mass C,
+issue mass A, floor f and retry cap c, C ≥ f and C − A ≤ c give
+C ≤ A z^δ whenever f ≤ (f − c) z^δ. The absolute rates pay δ = 5
+blocks and the two history rows pay δ = 1. Thus a charged prior moment
+priced at j blocks consumes j + δ of the room above. The proof requires
+a prefix-determined gate and prior, a charged moment quote, issue-only
+demand bounds and coverage, and the scan laws. Issuance can depend on
+all four tapes.
