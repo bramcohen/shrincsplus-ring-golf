@@ -2,8 +2,8 @@
 
 [SignImage2752.lean](../src/SignImage2752.lean) defines
 `Alias29.U2752.Signer.image` as a `ShrincsGolf.Riscv.Image`.
-Its 8,820 RV64 instructions occupy 35,280 bytes. The 40,960 data bytes
-start at `0xff6000`. Lean checks the 76,240-byte total, the data base and
+Its 7,964 RV64 instructions occupy 31,856 bytes. The 40,960 data bytes
+start at `0xff6000`. Lean checks the 72,816-byte total, the data base and
 `image.Valid size layout` for the [2,752-byte layout](../src/Admission2752.lean).
 The output buffer spans bytes 80 through 2,831.
 
@@ -61,22 +61,77 @@ that returns signature bytes.
    [census](../src/Uniform2752ScreenCensus.lean) unranking with sums
    435, 396, 434 and 397. Require every pair to be visited and at most
    two chain starts at zero. A scan stops on its fourteenth matched
-   refusal. Capture each selected path before reusing tree memory
-   to regenerate the disclosed chain marks.
+   refusal. Capture each selected path and use the digits to look up
+   the retained chain marks.
 4. The [2,755 signer](../src/Alias29Images.lean) supplies relocatable
    slices for 128-bit division, count and unrank loops, the decoded
-   message fields and ring rows 45 through 2. Generate the quarter
-   and half menus in [this order](../generators/uniform2754_quarter.py).
-   The first call of a quarter carries its nonce. Half calls and
-   unary calls use nonce zero. Save the
-   selected owner's marks at `0x4b000`. The
-   [owner tree](../generators/owner_image_2752.py) consumes the lists
-   at `0x80000` and makes the last offers, which determine HT0 digits.
+   message fields and ring rows 45 through 2. The
+   [owner tree](../generators/owner_image_2752.py) requests quarter
+   and half entries as needed for each new owner root. The first call
+   of a quarter carries its nonce. Half calls and unary calls use
+   nonce zero. The final offers determine HT0 digits.
 5. The [packer](../generators/pack_image_2752.py) reads 180 three-limb
    fields at `0x70000`. It checks the split radices and writes the
    2,549-byte low strip followed by 203 high bytes, field zero least
    significant in both. The two short-branch bits are derived from
    the coordinates and occupy no signature space.
+
+### Retained marks
+
+The tree builder can retain each WOTS mark as the chain reaches it,
+including step zero and the endpoint. On disclosure the signer reads
+step `width − 1 − digit` directly. There are no additional HASH calls
+to recover the selected chain.
+
+* HT3 runs before the salt scan. All 412 leaves remain available for
+  retries. Each leaf has 945 marks, with width 42 in the first chain
+  and 43 in the other 21 chains. The 389,340 low 128-bit words occupy
+  [0x830000, 0xe20dc0). Their bit 128 values occupy four bytes each
+  in [0xe40000, 0xfbc370), below the image data at 0xff6000.
+* For HT0, HT1 and HT2 the decoded message already identifies one leaf.
+  Each tree saves that leaf's 24-byte marks in a distinct 64 KiB bank
+  at 0x800000, 0x810000 or 0x820000 respectively. The next tree's
+  offers determine which marks to disclose. A new paid visit fills
+  the supporting banks again. The generator checks that neither the
+  two-pass tree lists nor the owner lists extend into these banks.
+
+One successful descent saves 4,073 chain calls and the four selected
+groups' coefficient requests. A group of k leaves uses k + 1 requests,
+including the shortened last groups. The additional stores and tests
+cost cycles. Counting only this extra work during leaf construction
+gives 412 × (8 + 5 × 945) cycles at startup. The generator emits eight
+setup instructions per HT3 leaf and five stores or pointer updates per
+mark. At each lower layer with
+n leaves of w marks the extra cost is n × (3 + w) + 4w. Across all
+26 paid visits this gives at most 57,032,348 extra cycles including
+startup, before accounting for the replaced disclosure routines.
+This calculation concerns the mark stores and their setup only.
+
+### Generating owner entries on demand
+
+For each owner the search consumes roots in increasing index order.
+The pair table from [the quarter model](../generators/uniform2754_quarter.py)
+gives the two half indices for each root, then the two quarter nonces
+for each half. The first `k*k` pairs are exactly the pairs of indices
+below `k` in that order, because each extension adds one row and one
+column. The same table therefore works for all three menu sizes.
+
+Each owner has 8,192 bytes starting at `0x80000 + 8192*owner`. In
+64-byte records, indices 0–19 hold the four quarter lists of five
+entries each. Indices 20–69 hold the two half lists with space for 25
+entries each. The word at offset 56 becomes nonzero after writing both
+the chain endpoint and the mark for the requested degree. This flag is
+independent of the hash value, so even a zero result can be cached.
+Clear all active flags on each visit. The owner tree records the two
+half pointers in its new tip. Each half record links back to its
+quarters, so the original opening procedure can read the marks.
+
+The root search still applies the same list limits, twin checks and
+offer order. With the hash function fixed, a requested root uses the
+same quarter and half packets as before. An untouched suffix no longer
+causes HASH calls. The order of calls to independent sites can change.
+The tests below compare outputs. They leave the all-input equivalence
+and cycle proofs open.
 
 ### Sibling encoding
 
@@ -103,7 +158,10 @@ expects a JSON result on standard output with `reason` equal to
 For this test only, the runner returns SHA-256 of the request bytes in
 digest order for HASH. The test starts two independent runs, compares
 the outputs, reconstructs the first marked salt from the saved top
-children, and repacks every raw field with a Python integer model.
+children, recovers the four digit sums from the retained marks and
+repacks every raw field with a Python integer model. For each owner it
+checks the links from every generated root to its halves and quarters,
+each quarter nonce and the set of records flagged as filled.
 
 ```sh
 python3 tools/check_signer_2752.py /path/to/rv-run --image build/signer-lean
@@ -113,20 +171,73 @@ For secret bytes `00..1f` and message bytes `20..3f`, the signer selected
 zero-based salt index 57,661, succeeded on its first paid visit and
 produced signature SHA-256
 `b9042044ad1f66e60feddacbcdc9faa0042650ac28e2ac49bf417116970fbb85`.
-The measured run used 886,579,017 steps, 1,444,357,185 cycles and
-3,823,584 single-block HASH calls. The companion verifier accepted it
+The measured run used 890,191,071 steps, 1,446,429,078 cycles and
+3,813,284 single-block HASH calls. The companion verifier accepted it
 against public key `cc4f46ba350f577fb184f3de2dafcc42` in 2,257 HASH calls.
+
+### Savings against the original image
+
+Case 0 used 5,505 owner roots and 1,363 quarter or half chains. Filling
+all 32 menus would use 274 roots and 54 chains per owner. At eight
+blocks per chain the saving is `32*(274 + 8*54) - (5505 + 8*1363) = 6183`
+blocks. Retaining selected chain marks saves another 4,117 blocks.
+
+The following cases from [the image test](../tools/check_images2752.py)
+cover the four profiles. The two savings columns use each change separately
+against the [initial signer](https://github.com/bramcohen/shrincsplus-ring-golf/pull/183).
+All four signatures agreed byte for byte.
+
+| Case | Profile | Original blocks | Saved by marks | Saved by menus | New blocks |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 2 | 3,823,584 | 4,117 | 6,183 | 3,813,284 |
+| 1 | 0 | 3,846,433 | 4,125 | 4,127 | 3,838,181 |
+| 16 | 1 | 3,573,176 | 4,125 | 6,171 | 3,562,880 |
+| 17 | 3 | 3,853,482 | 4,121 | 14,586 | 3,834,775 |
+
+Across [128 fixtures](Images2752.md#measurements-on-the-exported-images),
+savings ranged from 6,668 to 18,707 blocks and averaged 9,108.1.
+Signing took an extra 717,300 to 2,659,850 cycles, averaging 2,153,006.
+The binary shrank by 3,424 bytes. Keygen and verification did not change.
+
+### Paired per-key measurements
+
+The [public seed and sampler from PR 184](https://github.com/bramcohen/shrincsplus-ring-golf/pull/184)
+gave the same 512 messages and seeded SHA-256 test functions per key for
+both versions. All 2,048 pairs matched on public-key and signature
+digests and on the complete verification records. Each verification
+accepted in 2,257 blocks. The revised signer saved 6,444 to 19,607
+blocks per trial (mean 8,993.4) and added 432,902 to 2,710,934 cycles
+(mean 2,177,858).
+
+For each key, compare the exponential equivalents in blocks with
+B = 3,744,996. Savings are computed before rounding.
+
+| Fixed key | Initial equivalent | Revised equivalent | Savings | Paired std. error | Revised excess |
+|---|---:|---:|---:|---:|---:|
+| sequence | 3,760,434.0 | 3,751,503.8 | 8,930.2 | 132.6 | +6,507.8 |
+| zero | 3,738,271.8 | 3,729,321.9 | 8,949.8 | 86.4 | -15,674.1 |
+| ones | 3,754,415.4 | 3,745,557.1 | 8,858.3 | 84.7 | +561.1 |
+| digest | 3,750,212.5 | 3,741,328.0 | 8,884.4 | 85.0 | -3,668.0 |
+
+The paired standard error measures the uncertainty of the **difference**.
+For each version divide the weights `2^(16 N / B)` by their sample mean.
+Take the sample standard deviation of the paired differences of those
+normalized weights and multiply by `B / (16 ln 2 √512)`. This first-order
+estimate uses the same input in both runs. The standard errors of the
+individual revised equivalents are much larger, from 7,394 to 9,664
+blocks. Neither positive excess reaches one of its own standard errors.
+
+The revised JSONL output in default key order has SHA-256
+`e37fce4bf1f2a829b6403adcde31c8a8d9037d7d933947e39e8fa8cdc315bea8`.
+The seeded test functions and finite samples cannot establish the
+random-oracle budget.
 
 ## Remaining obligations
 
-These executions and the Lean size and layout lemmas leave whole-program
+The Lean size and layout checks and these runs leave whole-program
 correctness, termination and the cost bounds open. The fixture consumed
-78,588 more blocks than the signing budget parameter of 3,744,996.
+68,288 more blocks than the signing budget parameter of 3,744,996.
 [CompressionBudgets](../src/ShrincsGolf/Statements.lean) asks for an
 exponential moment over random messages and the lazy oracle at each
-secret key. A single measured count cannot settle that condition.
-The implementation rebuilds selected WOTS leaves and eagerly computes
-the complete owner menus. Retaining the selected marks and generating
-menu entries on demand could reduce those costs. Both would need new
-tests and a separate cost analysis. The [requirements
+secret key. A single count cannot settle that condition. The [requirements
 inventory](SignerImage2752.md) describes the broader proof tasks.

@@ -237,11 +237,15 @@ def _fold(a, plain, width):
         a.sd(0, 10, 56)
 
 
-def leaves(layer=3, single=False):
+def leaves(layer=3, single=False, *, marks=None):
     """Return a list of uint32 words. x11 = tree index, x10 = leaf if single.
 
     Save three 24-byte endpoints per leaf at TRIPLES + 72*leaf. In single
     mode save every chain mark instead at TRIPLES + 24*(54*chain + step).
+    Optional signer mark buffers (base, extra) persist across tree calls.
+    For HT3, base and extra point at the low and high arrays for all leaves.
+    In lower layers, extra is the x2-relative offset of the selected leaf
+    number and base is the buffer for that leaf.
     SK seed is at 16..31. Other scratch is confined to [0x2000,0x7000).
     """
     count = HT_N[layer]
@@ -315,6 +319,26 @@ def leaves(layer=3, single=False):
     a.bne(30, 0, 'coefficient')
     a.addi(12, 10, 64)
     a.label('leaf')
+    if marks is not None:
+        assert not single
+        base, extra = marks
+        # x6 and x24 are free after preparing the coefficient group.
+        if layer == 3:
+            # HT3 selects a leaf after building the tree. Store all 945
+            # marks per leaf with a separate word for bit 128.
+            a.li(6, (plain + 9) * width - 1)
+            a.mul(6, 6, 4)
+            a.slli(24, 6, 4)
+            a.slli(6, 6, 2)
+            a.li(20, base)
+            a.add(24, 24, 20)
+            a.li(20, extra)
+            a.add(6, 6, 20)
+        else:
+            # Lower trees already know which leaf the message selected.
+            a.ld(6, 2, extra)
+            a.sub(6, 6, 4)
+            a.li(24, base)
     a.li(9, 0)
     a.li(28, ENDS)
     a.label('chain')
@@ -351,6 +375,19 @@ def leaves(layer=3, single=False):
         a.li(20, TRIPLES)
         a.add(3, 3, 20)
     a.label('mark')
+    if marks is not None:
+        if layer == 3:
+            a.sd(13, 24)
+            a.sd(14, 24, 8)
+            a.sw(15, 6)
+            a.addi(24, 24, 16)
+            a.addi(6, 6, 4)
+        else:
+            a.bne(6, 0, 'skip_save')
+            for i in range(3):
+                a.sd(13+i, 24, i*8)
+            a.addi(24, 24, 24)
+            a.label('skip_save')
     if single:
         for i in range(3):
             a.sd(13 + i, 3, i * 8)
@@ -866,7 +903,7 @@ def _offer(a, callback, control=CONTROL):
     a.jalr(0, 1)
 
 
-def tree(layer=3, callback=None):
+def tree(layer=3, callback=None, *, marks=None):
     """Emit a shared tree routine with all headers relative to the supplied tree.
 
     HT3 selects the first matching root pair. Lower layers call the absolute
@@ -893,5 +930,5 @@ def tree(layer=3, callback=None):
     _batch(a, layer == 3)
     _offer(a, callback)
     a.label('leaves')
-    a.words.extend(leaves(layer))
+    a.words.extend(leaves(layer, marks=marks))
     return a.finish()

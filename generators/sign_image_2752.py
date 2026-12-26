@@ -12,9 +12,9 @@ import re
 import struct
 from pathlib import Path
 
-from ht3_image_2752 import Asm, leaves, tree
+from ht3_image_2752 import Asm, HT_N, LISTS, ROWS, tree
 from pack_image_2752 import FIELDS, pack, path_moduli
-from owner_image_2752 import owner_tree
+from owner_image_2752 import ENTRIES, MENUS, MENU_STRIDE, owner_tree, profile as owner_profile
 
 SRC = Path(__file__).resolve().parents[1] / "src"
 PC = 4096
@@ -550,35 +550,77 @@ def path_table(data):
     return bytes(data)
 
 
+# Disjoint across all paid visits and the full second pass. HT3 is loaded
+# before the salt is known, so every leaf stays available for retries.
+MARKS = 0x800000
+TOP_LOW = 0x830000
+TOP_HIGH = 0xe40000
+TOP_COUNT = WIDTH[3] * LENGTH[3] - 1
+assert TOP_LOW + HT_N[3]*TOP_COUNT*16 <= TOP_HIGH
+assert TOP_HIGH + HT_N[3]*TOP_COUNT*4 <= DATA
+for rows in ROWS:
+    slots = sum(next(t for bound, _, t in rows if j < bound)
+                for j in range(2, rows[-1][0]))
+    assert LISTS + 72 * slots <= MARKS
+for height in (4, 5, 6):
+    slots = sum((2 << d)*cap for d, (_, cap) in enumerate(owner_profile(height)))
+    assert ENTRIES + 72 * slots <= MARKS
+
+
+def mark_buffer(l):
+    if l == 3:
+        return TOP_LOW, TOP_HIGH
+    assert WIDTH[l] * LENGTH[l] * 24 <= 0x10000
+    return MARKS + 0x10000 * l, 4328+8*l-STATE
+
+
 def reveal(a, l):
-    """Regenerate exactly the selected WOTS leaf from the secret seed.
-    This is called after saving the nested path, freeing all tree scratch.
-    """
-    a.ld(10, 2, 4328+8*l-STATE)
-    a.ld(11, 2, 4320-STATE)
-    a.srli(11, 11, SHIFT[l])
-    a.jump(('leaf',l), 1)
+    """Copy the exact chain marks retained when the tree was built."""
     a.li(3, DIGITS)
     a.li(4, field(OFF[l]))
-    a.li(5, 0x80000)
+    a.li(5, mark_buffer(l)[0])
     a.li(6, LENGTH[l])
-    a.li(7, 24)
+    if l == 3:
+        a.ld(7, 2, 4328+8*l-STATE)
+        a.li(8, TOP_COUNT)
+        a.mul(7, 7, 8)
+        a.slli(8, 7, 4)
+        a.add(5, 5, 8)
+        a.li(11, TOP_HIGH)
+        a.slli(7, 7, 2)
+        a.add(11, 11, 7)
+    else:
+        a.li(7, 24)
     a.label(('reveal',l))
     a.li(8, WIDTH[l]-1)
     if l == 3:
         a.addi(9, 6, -LENGTH[l])
         a.sltiu(9, 9, 1)
         a.sub(8, 8, 9)
+        a.addi(12, 8, 1)  # actual width, including the clipped first chain
     a.ld(9, 3)
     a.sub(8, 8, 9)
-    a.mul(8, 8, 7)
+    if l == 3:
+        a.slli(9, 8, 2)
+        a.add(9, 9, 11)
+        a.lwu(9, 9)
+        a.sd(9, 4, 16)
+        a.slli(8, 8, 4)
+    else:
+        a.mul(8, 8, 7)
     a.add(8, 8, 5)
-    for off in (0,8,16):
+    for off in range(0, 16 if l == 3 else 24, 8):
         a.ld(9, 8, off)
         a.sd(9, 4, off)
     a.addi(3, 3, 8)
     a.addi(4, 4, 24)
-    a.addi(5, 5, 54*24)
+    if l == 3:
+        a.slli(8, 12, 4)
+        a.add(5, 5, 8)
+        a.slli(8, 12, 2)
+        a.add(11, 11, 8)
+    else:
+        a.addi(5, 5, WIDTH[l]*24)
     a.addi(6, 6, -1)
     a.bne(6, 0, ('reveal',l))
 
@@ -609,9 +651,8 @@ def shared(a):
         offer(a, l)
     for l in range(4):
         a.label(('tree',l))
-        a.words.extend(tree(l, None if l == 3 else PC + a.labels[('offer',l+1)]))
-        a.label(('leaf',l))
-        a.words.extend(leaves(l, single=True))
+        callback = None if l == 3 else PC + a.labels[('offer',l+1)]
+        a.words.extend(tree(l, callback, marks=mark_buffer(l)))
     a.label('pack')
     a.words.extend(pack())
 
@@ -628,8 +669,6 @@ def pairs(n):
 
 PAIR_DATA = 0xffb400
 ROW2 = 0x44000
-QUARTERS = 0x49000
-SELECTED = 0x4b000
 
 
 def data():
@@ -642,8 +681,8 @@ def data():
 
 def ring(a):
     """Ring rows 45 down to 2 use the original guarded FTS.
-    Then generate each owner's four quarter lists (five nonce choices)
-    and two half lists. Preserve the selected owner's degree marks.
+    Cache row 2, then let the owner search request its menu entries.
+    Only records with a nonzero word at +56 belong to the current visit.
     """
     a.label('ring')
     a.words.extend(alias(0x2ecc,0x2f8c))
@@ -668,7 +707,7 @@ def ring(a):
     a.addi(7, 7, 24)
     a.addi(9, 9, -1)
     a.bne(9, 0, 'siblings')
-    # At most 512 row-2 labels, moved clear of the owner root region.
+    # At most 512 row-2 labels, moved clear of the menu region.
     a.ld(6, 2, 4376-STATE)
     a.li(26, 1)
     a.sll(26, 26, 6)
@@ -682,103 +721,116 @@ def ring(a):
     a.addi(8, 8, 32)
     a.addi(7, 7, -1)
     a.bne(7, 0, 'copyrow')
-    for h, halves, roots in [(4,25,616), (5,17,274), (6,15,211)]:
-        a.li(27, halves)
-        a.li(31, roots)
-        a.li(7, h)
-        a.beq(6, 7, 'owner_start')
-    a.jump('reject')
-    a.label('owner_start')
-    a.li(19, ROW2)
-    a.li(9, 0)
-    a.li(20, 0x80000)
-    a.label('owner_next')
-    a.li(8, QUARTERS)
-    a.ld(6, 2, 4368-STATE)
-    a.bne(6, 9, 'menus')
-    a.li(8, SELECTED)
-    a.label('menus')
+    # The largest owner has 20 quarters and 50 halves of 64 bytes each.
+    # Clear all flags for the active owners, including after a retry.
+    assert 70*64 <= MENU_STRIDE == 1 << 13
+    a.li(6, MENUS)
+    a.slli(7, 26, 13)
+    a.add(7, 6, 7)
+    a.label('clear_menus')
+    a.sd(0, 6, 56)
+    a.addi(6, 6, 64)
+    a.bltu(6, 7, 'clear_menus')
+    a.jump('owners')
+
+
+def menu(a):
+    """Compute the requested owner root once, keeping degree marks.
+
+    x8 is the destination, x13 the root index times 32, x14 the owner.
+    Cache keys within an owner are 5*quarter + nonce for quarters and
+    20 + 25*side + index for halves. Each cached half carries its two
+    quarter links. Root records save the two half links at +16/+20.
+    """
+    a.label('menu')
+    # x1 is local to the menu. The tree has already saved its own link.
+    saved = (1,3,4,6,7,8,9,28,29,30,31)
+    for i, r in enumerate(saved):
+        a.sd(r, 2, 88+8*i)
+    a.addi(20, 8, 0)
+    a.addi(9, 14, 0)
+    a.slli(19, 9, 13)
+    a.li(6, MENUS)
+    a.add(19, 19, 6)
+    a.srli(25, 13, 4)
+    a.li(6, PAIR_DATA)
+    a.add(25, 25, 6)
+    a.li(3, 131)
+    a.li(21, 0)
+    a.label('side')
+    # The (left index, right index) of root i is pairs(25)[i].
+    # Its prefix of length k*k is pairs(k) for each smaller menu.
+    a.lbu(8, 25)
+    a.li(6, 25)
+    a.mul(6, 6, 21)
+    a.add(6, 6, 8)
+    a.addi(6, 6, 20)
+    a.slli(6, 6, 6)
+    a.add(31, 19, 6)
+    a.slli(7, 21, 2)
+    a.add(7, 20, 7)
+    a.sw(31, 7, 16)
+    a.ld(6, 31, 56)
+    a.bne(6, 0, 'next_side')
     a.ld(6, 2, 4320-STATE)
     a.slli(6, 6, 8)
     a.ori(6, 6, 231)
     a.sd(6, 10)
     a.sd(0, 10, 16)
-    a.addi(22, 8, 0)
-    a.li(21, 0)
-    a.lbu(23, 2, 5121-STATE)
-    a.slli(23, 23, 8)
-    a.label('quarter')
-    a.li(4, (1 << 26) + 256)
-    a.slli(6, 9, 16)
-    a.add(4, 4, 6)
-    a.slli(6, 21, 14)
-    a.add(4, 4, 6)
-    a.li(25, 0)
-    a.label('nonce')
-    a.sw(25, 22, 48)
-    a.slli(24, 25, 32)
-    a.addi(6, 19, 0)
-    a.addi(7, 19, 32)
-    a.jump('chain', 1)
-    a.addi(25, 25, 1)
-    a.sltiu(6, 25, 5)
-    a.bne(6, 0, 'nonce')
-    a.addi(19, 19, 64)
-    a.addi(21, 21, 1)
-    a.sltiu(6, 21, 4)
-    a.bne(6, 0, 'quarter')
+    a.slli(8, 8, 1)
+    a.li(6, PAIR_DATA)
+    a.add(8, 8, 6)
+    for j in range(2):
+        a.lbu(24, 8, j)
+        a.slli(4, 21, 1)
+        a.addi(4, 4, j)
+        a.li(6, 5)
+        a.mul(6, 6, 4)
+        a.add(6, 6, 24)
+        a.slli(6, 6, 6)
+        a.add(22, 19, 6)
+        a.sw(22, 31, 48+4*j)
+        a.ld(7, 22, 56)
+        a.bne(7, 0, ('ready',j))
+        a.sw(24, 22, 48)
+        a.slli(24, 24, 32)
+        a.lbu(23, 2, 5121-STATE)
+        a.slli(23, 23, 8)
+        a.slli(6, 9, 2)
+        a.add(4, 6, 4)
+        a.slli(6, 4, 6)
+        a.li(7, ROW2)
+        a.add(6, 6, 7)
+        a.addi(7, 6, 32)
+        a.slli(4, 4, 14)
+        a.li(28, (1 << 26)+256)
+        a.add(4, 4, 28)
+        a.jump('chain', 1)
+        a.label(('ready',j))
+    a.lwu(6, 31, 48)
+    a.lwu(7, 31, 52)
+    a.addi(22, 31, 0)
     a.lbu(23, 2, 5120-STATE)
     a.slli(23, 23, 8)
-    a.li(21, 0)
-    a.label('halves')
     a.slli(4, 9, 15)
-    a.slli(6, 21, 14)
-    a.add(4, 4, 6)
+    a.slli(24, 21, 14)
+    a.add(4, 4, 24)
     a.addi(4, 4, 256)
-    a.li(25, PAIR_DATA)
-    a.slli(28, 27, 1)
-    a.add(28, 28, 25)
-    a.sd(28, 2, 88)
-    a.label('make_half')
-    a.lbu(6, 25)
-    a.lbu(7, 25, 1)
-    a.slli(6, 6, 6)
-    a.slli(7, 7, 6)
-    a.add(6, 6, 8)
-    a.add(7, 7, 8)
-    a.addi(7, 7, 5*64)
-    a.sw(6, 22, 48)
-    a.sw(7, 22, 52)
     a.li(24, 0)
     a.jump('chain', 1)
-    a.addi(25, 25, 2)
-    a.ld(28, 2, 88)
-    a.bltu(25, 28, 'make_half')
-    a.addi(8, 8, 10*64)
+    a.label('next_side')
     a.addi(21, 21, 1)
+    a.addi(25, 25, 1)
     a.sltiu(6, 21, 2)
-    a.bne(6, 0, 'halves')
-    # x8 now points to the first half list.
-    a.slli(21, 27, 6)
-    a.add(21, 8, 21)
-    a.li(25, PAIR_DATA)
-    a.slli(22, 31, 1)
-    a.add(22, 22, 25)
+    a.bne(6, 0, 'side')
     a.ld(7, 2, 4320-STATE)
     a.slli(6, 9, 48)
     a.or_(7, 7, 6)
     a.sd(7, 10, 8)
     a.sd(0, 10, 48)
     a.sd(0, 10, 56)
-    a.label('make_root')
-    a.lbu(6, 25)
-    a.lbu(7, 25, 1)
-    a.slli(6, 6, 6)
-    a.slli(7, 7, 6)
-    a.add(6, 6, 8)
-    a.add(7, 7, 21)
-    a.sw(6, 20, 16)
-    a.sw(7, 20, 20)
+    a.lwu(6, 20, 16)
+    a.lwu(7, 20, 20)
     a.words.extend(alias(0x3094,0x30ac))
     a.slli(15, 15, 40)
     a.slli(18, 18, 41)
@@ -798,12 +850,14 @@ def ring(a):
     a.or_(14, 14, 15)
     a.sd(13, 20)
     a.sd(14, 20, 8)
-    a.addi(20, 20, 32)
-    a.addi(25, 25, 2)
-    a.bltu(25, 22, 'make_root')
-    a.addi(9, 9, 1)
-    a.bltu(9, 26, 'owner_next')
-    a.jump('owners')
+    a.addi(15, 13, 0)
+    a.addi(16, 14, 0)
+    # Restore the position in the common HASH block before parent joins.
+    a.ld(6, 2, 4320-STATE)
+    a.sd(6, 10, 8)
+    for i, r in enumerate(saved):
+        a.ld(r, 2, 88+8*i)
+    a.jalr(0, 1)
     a.label('chain')
     # x6/x7 input pointers, x22 output, x4 serial at degree zero,
     # x23 desired degree << 8, x24 nonce << 32 (quarter pair only).
@@ -821,7 +875,7 @@ def ring(a):
     a.bltu(4, 28, 'unary')
     for i in range(3):
         a.sd(13+i, 22, 8*i)
-    a.addi(22, 22, 64)
+    a.sd(3, 22, 56)
     a.jalr(0, 1)
 
 
@@ -869,7 +923,7 @@ def owners(a):
     a.emit(HASH)
     for h in range(4,7):
         a.label(('owner_tree',h))
-        a.words.extend(owner_tree(h, PC + a.labels[('offer',0)]))
+        a.words.extend(owner_tree(h, PC + a.labels[('offer',0)], PC + a.labels['menu']))
 
 
 def build():
@@ -878,6 +932,7 @@ def build():
     attached(a)
     shared(a)
     ring(a)
+    menu(a)
     owners(a)
     words = a.finish()
     blob = data()

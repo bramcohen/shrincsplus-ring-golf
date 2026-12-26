@@ -1,11 +1,13 @@
 # Shared RV64 hypertree routine at 2,752 bytes
 
 [ht3_image_2752.py](../generators/ht3_image_2752.py) emits RV64IM instruction
-words. The keygen and signing programs can call the same HT3 function
-at different addresses. Each call takes the tree index in x11, reads the
-secret seed at bytes 16–31, preserves x2, and returns through x1. Treat
-the other registers as caller-saved. The routines use RAM in
+words. The keygen and signing programs call the HT3 routine at different
+addresses. The signer enables additional stores for chain marks. Each call
+takes the tree index in x11, reads the secret seed at bytes 16–31,
+preserves x2 and returns through x1. Treat the other registers as
+caller-saved. The routines use RAM in
 [0x2000, 0x7000) and [0x80000, 0x7b8880). A new tree reuses these buffers.
+The optional [signer mark buffers](SignerImage2752Run.md#retained-marks) are separate.
 
 ## Calling convention
 
@@ -16,6 +18,10 @@ the other registers as caller-saved. The routines use RAM in
   writes the marks of that leaf at `0x80000 + 24*(54*chain + step)`.
   Step zero is the chain start. Save a selected path before calling
   this routine.
+* `tree(..., marks=(base, extra))` also saves chain marks. For HT3
+  the two addresses mark the beginnings of the low and high arrays.
+  For HT0–2, `base` points at the marks of one selected leaf and
+  `extra` is the x2-relative offset of the selected leaf number.
 * `tree()` builds HT3. Supply x11 = 0. On success x10 = 1 and the
   selected left and right nodes are in x12/x13 and x15/x16, low words
   first. Registers x17 and x18 point at the corresponding list entries.

@@ -3,16 +3,17 @@
 [Images2752.lean](../src/Images2752.lean) defines one concrete
 `Alias29.U2752.images2752 : ShrincsGolf.Submission`. All three images
 use the same [layout](../src/Admission2752.lean) and the same hash
-oracle. Keygen and signing use the same [HT3 routine](HypertreeImage2752.md).
+oracle. Keygen and signing share the [HT3 generator](HypertreeImage2752.md).
+Signing enables extra stores for chain marks.
 The signature uses the sibling-remainder variant and the corrected
 [modulus-131 path radix](VerifierImage2752.md#wire-choices).
 
 | Program | Instructions | Code bytes | Data bytes | Total bytes |
 |---|---:|---:|---:|---:|
 | [Keygen](KeygenImage2752.md) | 714 | 2,856 | 0 | 2,856 |
-| [Sign](SignerImage2752Run.md) | 8,820 | 35,280 | 40,960 | 76,240 |
+| [Sign](SignerImage2752Run.md) | 7,964 | 31,856 | 40,960 | 72,816 |
 | [Verify](VerifierImage2752.md) | 2,124 | 8,496 | 106,496 | 114,992 |
-| **Total** | **11,658** | **46,632** | **147,456** | **194,088** |
+| **Total** | **10,802** | **43,208** | **147,456** | **190,664** |
 
 ## Scope of the Lean results
 
@@ -97,13 +98,16 @@ Case 0 used 478,575 verification cycles.
 | Program | Minimum blocks | Maximum blocks | Mean | Exponential equivalent | Budget parameter |
 |---|---:|---:|---:|---:|---:|
 | Keygen | 390,786 | 398,506 | 394,849.9 | 394,882.9 | 395,263 |
-| Sign | 3,473,248 | 4,261,676 | 3,720,986.4 | 3,758,927.1 | 3,744,996 |
+| Sign | 3,464,669 | 4,253,854 | 3,711,878.4 | 3,749,963.6 | 3,744,996 |
 
 For a sample of counts N and budget B, the exponential equivalent is
 `(B / 16) * log2(mean(2^(16 * N / B)))`. The signing sample exceeds
-its parameter by 13,931.1 blocks under this statistic. The arithmetic
-mean alone misses the contribution of the longer runs. These measurements
-vary the keys and messages under a fixed deterministic test oracle.
+its parameter by 4,967.6 blocks under this statistic, down from
+13,931.1 before [reusing chain marks and generating owner entries on
+demand](SignerImage2752Run.md#savings-against-the-original-image).
+The arithmetic mean alone misses the contribution of the longer runs.
+These measurements vary the keys and messages under a fixed deterministic
+test oracle.
 [CompressionBudgets](../src/ShrincsGolf/Statements.lean) requires a bound
 for each key over random messages and the random oracle. The sample
 cannot establish that bound or refute it.

@@ -14,7 +14,9 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'generators'))
 from pack_image_2752 import reference_pack
-from sign_image_2752 import build, field, SAVED, STATE, PAID, PROFILE
+from owner_image_2752 import END, FRAMES, MENUS, MENU_STRIDE, START, profile as owner_profile
+from sign_image_2752 import (build, field, mark_buffer, pairs, LENGTH, OFF, SAVED, STATE,
+                             PAID, PROFILE, SUM, TOP_COUNT, WIDTH)
 
 SECRET = bytes(range(32))
 MESSAGE = bytes(range(32,64))
@@ -52,6 +54,52 @@ def first_salt(left, right):
     raise AssertionError('expected a marked message')
 
 
+def check_retained_marks(word, fields):
+    """Locate the disclosed marks in actual guest memory, including bit 128."""
+    for layer in range(4):
+        base, high = mark_buffer(layer)
+        offset = TOP_COUNT * word(4328+8*layer) if layer == 3 else 0
+        digits = []
+        for chain in range(LENGTH[layer]):
+            width = WIDTH[layer] - int(layer == 3 and chain == 0)
+            if layer == 3:
+                marks = [word(base+16*i, 16) + (word(high+4*i, 4) << 128)
+                         for i in range(offset, offset+width)]
+            else:
+                marks = [word(base+24*i, 24) for i in range(offset, offset+width)]
+            assert all(mark < 2**129 for mark in marks)
+            step = marks.index(fields[OFF[layer]+chain])
+            digits.append(width-1-step)
+            offset += width
+        assert sum(digits) == SUM[layer]
+
+
+def check_owner_menus(word):
+    """Every generated root must link to its two halves and all four quarters."""
+    height = word(4376)
+    owners = 1 << height
+    roots, halves = list(pairs(25)), list(pairs(5))
+    for owner in range(owners):
+        frame = FRAMES + (owners + owner) * 64
+        start, end = word(frame + START, 4), word(frame + END, 4)
+        count, rem = divmod(end - start, 32)
+        assert not rem and 0 < count <= owner_profile(height)[-1][1]
+        base = MENUS + owner * MENU_STRIDE
+        used = set()
+        for i, root in enumerate(roots[:count]):
+            for side, half in enumerate(root):
+                slot = 20 + 25 * side + half
+                used.add(slot)
+                address = base + 64 * slot
+                assert word(start + 32*i + 16 + 4*side, 4) == address
+                for j, nonce in enumerate(halves[half]):
+                    q = 10 * side + 5 * j + nonce
+                    used.add(q)
+                    assert word(address + 48 + 4*j, 4) == base + 64*q
+                    assert word(base + 64*q + 48, 4) == nonce
+        assert {i for i in range(70) if word(base + 64*i + 56)} == used
+
+
 def run(runner, image_dir, work):
     sig, dump = work/'sig', work/'dump'
     args = [runner, 'sign', image_dir/'code.bin', image_dir/'data.bin',
@@ -73,6 +121,8 @@ def run(runner, image_dir, work):
     fields = [word(field(i),24) for i in range(180)]
     assert fields[0] == salt and profile == 2
     assert reference_pack(profile,fields) == signature
+    check_retained_marks(word, fields)
+    check_owner_menus(word)
     return signature,row
 
 

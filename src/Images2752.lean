@@ -16,12 +16,12 @@ def images2752 : Submission :=
 theorem images2752_signature : images2752.sizes.signature = 2752 := rfl
 
 private theorem add_sizes (k s v : ℕ)
-    (hk : k = 2856) (hs : s = 76240) (hv : v = 114992) :
-    k + s + v = 194088 := by rw [hk, hs, hv]
+    (hk : k = 2856) (hs : s = 72816) (hv : v = 114992) :
+    k + s + v = 190664 := by rw [hk, hs, hv]
 
 theorem images2752_bytes :
     (images2752.image .keygen).byteSize + (images2752.image .sign).byteSize +
-    (images2752.image .verify).byteSize = 194088 :=
+    (images2752.image .verify).byteSize = 190664 :=
   add_sizes (images2752.image .keygen).byteSize (images2752.image .sign).byteSize
     (images2752.image .verify).byteSize Keygen.Image2752.lengths.2.1 Signer.bytes Verifier.facts.1
 
