@@ -74,7 +74,7 @@ successful execution.
 
 Let `B=2^120` and `N=131B`. All tree labels in this section are
 below N. The two ordered nodes are `Y₀,Y₁` at heap positions 2
-and 3. Use the [one-based top heap](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752TopScan.lean#L3-L30).
+and 3. Use the [one-based top heap](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752TopScan.lean#L12-L31).
 For `2≤j≤823` the saved address is `S(j)=0x50000+32j`.
 
 At `1018` enter [`save_top`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L92-L134).
@@ -92,18 +92,33 @@ both branches needed on a later change of leaf.
 
 The [inherited divide routine](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L290-L295)
 is the interval `151c..1560` inclusive, taken from the signer
-at `2644..268c` exclusive in [the old image](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29Images.lean).
+at `2644..268c` exclusive in [the old image](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29Images.lean#L154).
 With dividend `x11·2^64 + x10` and divisor `0 < m = x12 < 2^63`,
 it returns the quotient in x11:x10 and remainder in x12.
-The high word gives x13 and remainder x5 by DIVU and REMU.
-Start x6 at zero. Each of 64 iterations from `152c` brings
-the next high bit of the shifting low word into twice x5,
-shifts x6 left once, and subtracts m and sets the low quotient
-bit if needed. The intermediate is below `2m ≤ 2^64`. After j
-iterations x6 is the quotient of the initial remainder followed
-by j low-word bits and x5 the new remainder. Thus x6 fits j bits.
-Only x5,x6,x7,x10–x13,x28 are changed in the subroutine. This
-also justifies its uses on path and leaf values below.
+Write U,V for the original high and low words and
+`q₀=U/m`, `r₀=U mod m`. DIVU and REMU at `151c,1520`
+put q₀ in x13 and r₀ in x5. The next two words initialize
+x6=0 and x7=64. After j iterations, 0≤j≤64, put
+
+    Pⱼ = r₀ · 2^j + V / 2^(64−j).
+
+The invariant at `152c` (or `1554` when j=64) is
+
+    x6 = Pⱼ / m       x5 = Pⱼ mod m       x7 = 64−j
+    x10 = (V · 2^j) mod 2^64              x13 = q₀.
+
+Indeed `152c..153c` form twice the remainder plus the
+top bit of x10 using SLLI, SRLI by 63 and OR, then shift
+the low word and quotient left once. The new dividend is
+below 2m. BLTU at `1540` skips the SUB and ORI precisely
+when this dividend is below m. Both choices give the
+divmod of `Pⱼ₊₁`. Since `Pⱼ < m·2^j`, x6 fits in j
+bits and its next shift for j<64 loses none. Decrement
+and BNE at `154c,1550` give exactly 64 turns. The result
+moves at `1554..155c` join the low quotient to q₀ and
+supply the remainder. The final JALR uses x1. The routine
+writes no memory and changes only x5,x6,x7,x10–x13,x28.
+This also justifies its uses on path and leaf values below.
 
 For `j=0,1` put
 
@@ -159,7 +174,7 @@ low 64 bits and next 28 bits of
 Indeed the low addition wraps precisely on the unsigned carry
 test, and the high word is masked again after adding that bit.
 See [the wire](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/HonestSaltWire.lean#L14-L41) and
-[`stream_eq`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/HonestSaltWire.lean#L63-L88). These equalities
+[`stream_eq`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/HonestSaltWire.lean#L63-L80). These equalities
 include wrap at `2^92`. By `message_eq` this is the verifier's
 `msg t m`. In countdown notation this is also
 [`nonce_index`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752LoopTape.lean#L40-L51) with
@@ -168,7 +183,10 @@ before HASH and does not require the assumption in
 [`attempt_query`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/IssuedSaltQuery2752.lean#L60-L80) that
 a stamped pack has already been supplied.
 
-The [reply write](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SignGateHash.lean#L62-L95) puts A at
+The [reply write](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SignGateHash.lean#L27-L30)
+has destination 4160 by [the frame proof](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SignGateHash.lean#L62-L75).
+Apply `writeHash` to `atHash s`, the state **after**
+placing t. The four answer stores alone put A at
 4160 through 4191 and spares the two words of t. At `13c0`,
 [`Paying`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SignHistoryPath.lean#L100-L106) gives
 [`Advanced`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SignHistoryPath.lean#L26-L37) and
@@ -208,7 +226,31 @@ specify the resulting profile, so retain its three subruns.
   Accepted bytes §2.2, steps 2–5, with the
   [alphabet bytes](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L60-L78)
   starting at `0xffc000` and `255^6` at `0xfffc70+24`.
-  This uses the needed loads individually. An application of
+  The six half-open inherited intervals of
+  [Accepted bytes §2.2](Uniform2754WorkerThreeBytes.md#22-the-inherited-instructions)
+  have the following signer placements. Add `0x1a4` to
+  each **legacy verifier** PC, independently of the two
+  current images' layouts.
+
+  | Old interval | Signer interval | Operation |
+  |---|---|---|
+  | `1538–15ec` | `16dc–1790` | metadata and V / 5265 |
+  | `15f0–1678` | `1794–181c` | first two symbols, third index |
+  | `167c–16bc` | `1820–1860` | guard and loads of W,Z |
+  | `16c8–16f8` | `186c–189c` | ranks as two 48-bit limbs |
+  | `16fc–18d4` | `18a0–1a78` | six base-1445 digits |
+  | `18d8–19a0` | `1a7c–1b44` | three base-2025 digits |
+
+  The x17 loads at `1790,181c,189c,1a78` give
+  `ffc000,ffe000,ffc000,ffd000` in order. With the
+  offsets 0, 510, −232, 1020 and −186 these give the
+  alphabet starts relative to `ffc000` at 0, 510,
+  7960, 1020 and 3910. The words at `1860..1868` form
+  `2^24−912` and load 24 bytes further on. Hence the
+  two reductions and MULHU/MUL use exactly `255^6`.
+  The final JALR at `1b44` takes the saved link
+  `13f8` with no other data access. This accounts for
+  all 275+4+3+1 words. An application of
   [the older physical theorem](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29FieldPhysical.lean#L51-L60)
   would have to supply its old table and gate hypotheses.
 * At `13f8` [`profileCode`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SignStoreVisit.lean#L17-L25)
@@ -228,12 +270,13 @@ call with the same m and H.
 ### 4.1 The address and side
 
 Use the [writer](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L435-L544),
-[table](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L545-L554),
+[table](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L546-L554),
 [attached visits](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L632-L650) and
 [owner branch](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L886-L905).
-Intervals are half open. For HT3 the entry includes the loads
-of the two saved addresses. Entries for the other six routines
-follow successful tree returns.
+Intervals are half open. For HT3 the two immediate loads
+at `1b48..1b54` set x17 and x18 to S(2) and S(3).
+The writer loads through those addresses. Entries for the
+other six routines follow successful tree returns.
 
 | Routine | Begin | End | Row of halfwords | Depth L |
 |---|---:|---:|---:|---:|
@@ -308,9 +351,21 @@ is `[lf3≥256]` on both lengths.
 
        q(m,y) < 131 ceil(B/m) ≤ 2^104 pathRadix(m) < 2^128.
 
-   Here `m≤512`, and the final bound follows from the maximum
-   at one. Use the [rounded radix](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/pack_image_2752.py#L34-L45),
-   in particular 65537 at 131. Predecrement x22 by 24 and store
+   Indeed put `Q(m)=⌈B/m⌉` for any m≥1. In the first
+   case `y<N` gives `y/m < 131 Q(m)`. In the second the
+   quotient of the low part is at most `Q(m)−1`, and
+   the final digit is at most 130. In both cases the
+   radix is `⌈131 Q(m)/2^104⌉`. This is nonincreasing
+   in m and has maximum `131·2^16 = 8585216` at m=1.
+   Hence the padded bound is at most N, strictly below
+   `2^128`. Use the [rounded radix](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/pack_image_2752.py#L35-L44),
+   in particular 65537 at 131. For 1≤m≤512 the inner
+   rounding increases the argument of the outer ceiling
+   by less than `131/2^104 < 1/m`. It can change that
+   ceiling only if m divides `131·2^16`, and then only
+   when m does not divide B. This gives m=131 or 262.
+   Only 131 occurs on the paths in §4.3.
+   Predecrement x22 by 24 and store
    both words there. On the last owner turn x17 still points
    to the selected owner.
 
@@ -373,14 +428,14 @@ value is disclosed. Showing that the producing computation
 made that value and retained it up to that time is required
 for the physical release proof.
 
-* At [`row2`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L686-L715) three
+* At [`row2`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L697-L713) three
   words at 8192 are copied into F1. Source and destination
   advance by 96 and 72 respectively. With i starting at zero,
   the loop copies three words from `8288+32i` to `f(4+i)`,
   increments by 32 and 24, and decrements the count from 44.
   This accounts for the guard and rows 2 through 45, ending
   just before F48.
-* At [`opening`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L901-L921)
+* At [`opening`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L903-L920)
   take the bytes at 5188 and 5196 to be bits `b₀,b₁`.
   Starting from the owner pointer in x17, at `73c4` add
   `4b₀` to the pointer, and separately add `4b₀ XOR 4`.
@@ -451,7 +506,7 @@ via x31 without changing x6,x7 or the loop counter x9.
 
 Let `A,C,D` be the three words in increasing address order,
 `w=wᵢ`, `r=rᵢ`, `v=vᵢ`. The
-[split](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/pack_image_2752.py#L126-L159) first checks
+[split](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/pack_image_2752.py#L132-L159) first checks
 that `v / 2^w` fits one word. Shift amounts use their low six
 bits.
 
@@ -501,8 +556,29 @@ radices, bounded by the full product. By
 [`high_fits`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Wire2752Sig.lean#L159-L170) that product is
 at most `256^203 < 2^(26·64)`. The induction begins with 0
 and empty product 1. This proves both directions of (1)
-and gives the high component H. The
-[last copy](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/pack_image_2752.py#L117-L130) writes
+and gives the high component H.
+
+More explicitly, after processing i and before the next
+digit put `bᵢ=Σ_{j<i} wⱼ` and `hᵢ=Π_{j<i} rⱼ`.
+On a successful array the following invariant holds just
+before the carry test at `69c4`, with x14=0.
+
+    x3 = f(i)−24,     x4 = 8·80 + bᵢ,
+    unsigned output = 2^bᵢ · floor(L / 2^bᵢ),
+    unsigned temporary = floor(H / hᵢ).
+
+It begins with the two empty suffixes at i=180 before the
+first digit, with x3=f(179). The insertion argument appends
+the next low strip and the high update multiplies by rᵢ
+before adding the new high digit. In the forward sum for H
+the terms below i total less than hᵢ, which proves the
+displayed quotient at every step. This argument also
+covers a zero-width digit. The caller can replay the
+block from any state with the same profile and field
+values, since the two working regions are cleared and
+the input field buffer is never written by the block.
+
+The [last copy](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/pack_image_2752.py#L117-L130) writes
 exactly 203 bytes to 2629 through 2831. No nonzero bits were
 discarded. This proves (2).
 
@@ -522,10 +598,10 @@ can check directly
     N / c_l ≤ C_l · 2^w · r,
 
 where `c=(1,2,2,1)`, and `w,r` in the second line are from
-the [leaf fields](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Wire2752Sig.lean#L13-L24). These give
+the [leaf fields](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Wire2752Sig.lean#L54-L56). These give
 (1) for the quotients, by strictness of the input bounds.
 
-If desired, form [`Sig2752 k`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Wire2752Sig.lean#L58-L82)
+If desired, form [`Sig2752 k`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Wire2752Sig.lean#L58-L70)
 by (1) using the entries in order, bundling indices 2 through
 132, 134 through 137, 140 through 143 and 144 through 179 as
 functions on the four indicated finite domains. By list
@@ -535,7 +611,7 @@ integer as `Wire.pack`. Equivalently compare (2) directly to
 `pack_toNat` on the **verifier** signature once field equality
 has been proved.
 
-The [caller](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L917-L928) loads
+The [caller](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L921-L927) loads
 x10 from `0x1900`. On return at `74ac`, zero takes the failure
 exit at `136c`. Otherwise the only suffix sets x10=0 and x5=1
 and halts at `74bc`. It leaves the packed memory unchanged.
@@ -586,16 +662,40 @@ git show a37ff80d8f24f108da3adcf070232593c1848c4c:src/SignImage2752.lean |
 
 To check the generation separately, from the root of the
 pinned source run `python3 -B generators/sign_image_2752.py --check`.
+To also compare the generated binaries and 49 label addresses,
+run the following from that same root.
+
+```sh
+out=$(mktemp -d)
+python3 -B generators/sign_image_2752.py --check --out "$out"
+python3 -IB docs/reduction/scripts/Uniform2754WorkerThreeSignerSlots.py \
+  --image --export "$out" < src/SignImage2752.lean
+```
+
 The [local check](scripts/Uniform2754WorkerThreeSignerSlots.py)
-reads 7,964 instructions and 40,960 data bytes. It checks a
-copy of 822 heap nodes, 48 position probes, 7,048 path probes
+reads 7,964 instructions and 40,960 data bytes. It reassembles
+the 18 divide and 283 decoder words. The 3,108 division probes
+check the invariant of §2 at all 65 prefixes apiece. The 2,025
+direct decoder probes cover all 15,510 pairs of lookup position
+and possible alphabet index, checking the eight metadata words
+and all 47 digits. The values at decoder entry are synthetic.
+The separate position check starts before this routine.
+
+The checks also include a copy of 822 heap nodes, 48 position
+probes, 7,048 path probes
 (all eligible HT leaves and owner indices per profile), 8,890
-individual mark positions and four opening choices. It
-compares 12 valid packs with independent upward strides,
-including every maximum digit together, and checks rejection
-of 80 out-of-range buffers. Position probes use synthetic
-replies. Mark probes test the individual columns without
-requiring a common row sum. No tree search, hash call, key
+individual mark positions and four opening choices. For packing
+start at `74a4` with k at `0x1900`. The call at `74a8` sets
+the actual return link. Check the caller through the success
+or failure HALT address, stopping before that ECALL. For the
+12 valid packs compare the two §6.2 suffix expressions on all
+2,160 carry tests against independent forward sums, including
+the case with every digit maximal. The check also covers 80
+out-of-range buffers. Both Python 3.11 and 3.14 gave the same
+output with `--image --export`, SHA-256
+`df0d975248e2c59d81dc0147876ae70a3f98ece2cb447897ca8bcfad8bf51400`.
+Position probes use synthetic replies. Mark probes test the
+individual columns without requiring a common row sum. No tree search, hash call, key
 or distributional claim is involved in these checks. They
 are reproducible checks of the local calculations, with no
 new Lean theorem.

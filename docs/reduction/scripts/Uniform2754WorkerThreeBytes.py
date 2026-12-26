@@ -79,8 +79,11 @@ def cursor(k):
 
 def path_radix(m):
     r = ceildiv(131 * ceildiv(B, m), R)
-    assert r == (65537 if m == 131 else ceildiv(131 << 16, m))
+    # For 1 <= m <= 512, rounding B/m first crosses an integer
+    # precisely at the two non-powers of two dividing 131 * 2^16.
+    # Of those only 131 occurs on the four actual paths.
     assert 1 <= m <= 512 and r * R <= 1 << 128
+    assert r == ceildiv(131 << 16, m) + (m in (131, 262))
     # The complete range of the padded input reaches the arithmetic
     # before the low-part range check. Bound it at both upper endpoints.
     if m & (m - 1):

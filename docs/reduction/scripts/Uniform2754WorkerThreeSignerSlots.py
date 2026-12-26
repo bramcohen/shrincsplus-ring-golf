@@ -6,6 +6,7 @@ data. There are no system calls in the pieces, no keys and no oracle.
 """
 
 import argparse
+import json
 import re
 import sys
 from hashlib import sha256
@@ -13,7 +14,29 @@ from pathlib import Path
 from struct import unpack
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from Uniform2754WorkerThreeBytes import B, N, T, CARRY, CUT, HEIGHT, SIZE, groups
+from Uniform2754WorkerThreeBytes import (
+    B,
+    N,
+    T,
+    CARRY,
+    CUT,
+    HEIGHT,
+    SIZE,
+    groups,
+    check_digits,
+    path_radix,
+)
+from Uniform2754WorkerThreeRingTrace import (
+    bor,
+    branch,
+    imm,
+    ld,
+    lui,
+    shl,
+    shr,
+    sub,
+    word,
+)
 from Uniform2754WorkerThreeVerifierPrice import jump_to, records
 from Uniform2754WorkerThreeUpperCuts import ROWS
 
@@ -215,6 +238,12 @@ def split_records(k):
 
 
 def check_bounds():
+    previous = 131 * (1 << 16)
+    for m in range(1, 513):
+        radix = path_radix(m)
+        cap = 131 * ((B + m - 1) // m)
+        assert enc(N - 1, m) < cap <= radix << 104 <= N and radix <= previous
+        previous = radix
     # The untouched words of the partial fields must vanish on success.
     for k in range(4):
         layout = split_records(k)
@@ -231,6 +260,151 @@ def check_bounds():
             assert (bound - 1) // c < limits[140 + l]
         for m, n in zip(sum(groups(k), []), limits[144:], strict=True):
             assert enc(N - 1, m) < 131 * ((B + m - 1) // m) <= n
+
+
+def inherited_words(vm):
+    """Reassemble both routines at their absolute signer PCs."""
+    checked = set()
+
+    def compare(pc, expected):
+        for i, v in enumerate(expected):
+            p = pc + 4 * i
+            assert p not in checked and vm.ops[(p - 4096) // 4] == v, (hex(p), hex(v))
+            checked.add(p)
+        return len(expected)
+
+    compare(
+        0x151C,
+        [
+            word(51, 13, 5, 11, 44),
+            word(51, 5, 7, 11, 44),
+            imm(6, 0, 0),
+            imm(7, 0, 64),
+            shl(5, 5, 1),
+            shr(28, 10, 63),
+            bor(5, 5, 28),
+            shl(10, 10, 1),
+            shl(6, 6, 1),
+            branch(6, 5, 12, 12),
+            sub(5, 5, 12),
+            imm(6, 6, 1, 6),
+            imm(7, 7, -1),
+            branch(1, 7, 0, -36),
+            imm(10, 6, 0),
+            imm(11, 13, 0),
+            imm(12, 5, 0),
+            0x8067,
+        ],
+    )
+    assert checked == set(range(0x151C, 0x1564, 4))
+    checked.clear()
+
+    def relocate(a, b, expected):
+        assert len(expected) * 4 == b - a
+        return compare(0x16DC + (a - 0x1538), expected)
+
+    assert check_digits(relocate) == 275
+    for pc, base in (
+        (0x1790, 0xFFC000),
+        (0x181C, 0xFFE000),
+        (0x189C, 0xFFC000),
+        (0x1A78, 0xFFD000),
+    ):
+        compare(pc, [lui(17, base)])
+    compare(0x1860, [lui(6, 1 << 24), imm(6, 6, -912), ld(6, 6, 24)])
+    compare(0x1B44, [0x8067])
+    assert checked == set(range(0x16DC, 0x1B48, 4)) and vm.get(0xFFFC70 + 24) == P
+    print("divide words", 18, "decoder words", len(checked))
+
+
+def divisions(vm):
+    """Check all quotient prefixes, including the final one before the return."""
+    count = 0
+    for m in sorted(set(range(1, 513)) | {*CARRY, 5 * T, (1 << 63) - 1}):
+        for value in (0, m - 1, m, (m << 64) - 1, (1 << 127) + MASK, (1 << 128) - 1):
+            high, low = divmod(value, 1 << 64)
+            whole, rest = divmod(high, m)
+            vm.x = [0] + [MASK - r for r in range(1, 32)]
+            vm.x[1] = 0x1001
+            vm.x[10:13] = [low, high, m]
+            saved = vm.x.copy()
+            steps = 0
+
+            def check(pc, w):
+                nonlocal steps
+                if pc not in (0x152C, 0x1554):
+                    return
+                x = vm.x
+                j = steps
+                prefix = (rest << j) + (low >> (64 - j))
+                assert (x[6], x[5]) == divmod(prefix, m) and x[6] < (1 << j)
+                assert x[10] == (low << j) & MASK and x[7] == 64 - j
+                assert x[12] == m and x[13] == whole
+                steps += 1
+
+            vm.run(0x151C, 0x1000, trace=check)
+            assert steps == 65 and vm.divisors == [m]
+            assert (vm.x[10] + (vm.x[11] << 64), vm.x[12]) == divmod(value, m)
+            assert all(
+                vm.x[r] == saved[r]
+                for r in range(32)
+                if r not in (5, 6, 7, 10, 11, 12, 13, 28)
+            )
+            count += 1
+    print("divide probes", count, "prefix states", 65 * count)
+
+
+def decoder(vm):
+    """Exercise all indices separately in every alphabet lookup position."""
+    radices = [255] * 3 + [1445] * 6 + [2025] * 3
+    coverage = [set() for _ in radices]
+    for i in range(2025):
+        ks = [(i + 137 * j) % r for j, r in enumerate(radices)]
+        for seen, z in zip(coverage, ks, strict=True):
+            seen.add(z)
+        v = i * D + 5265 * (ks[0] + 255 * (ks[1] + 255 * ks[2])) + i
+        number = 0
+        for z, r in reversed(list(zip(ks[3:], radices[3:], strict=True))):
+            number = r * number + z
+        z, w = divmod(number, P)
+        w += P * (16772 if i & 1 else 0)
+        z += P * (33545 if i & 2 else 0)
+        assert v < D * 12896 and w < P * 16773 and z < P * 33546
+        raw = (1 << 81) - 1 - i if i & 1 else (i**8) % (1 << 81)
+        lf1 = 960 + i % 32 if i & 2 else i % 960
+        lf2 = (17 * i) % 512
+        lf3 = 312 + i % 100 if i & 4 else i % 312
+        d = 4 + (lf1 >= 960) + (lf3 >= 312)
+        loc = (raw % 512, lf1, lf2, lf3)
+        p = sum(x << e for x, e in zip(loc, (0, 9, 19, 28), strict=True))
+        vm.reset()
+        vm.x[1] = 0x13F8
+        vm.x[16], vm.x[13], vm.x[12] = lf1, lf2, lf3
+        answer = raw % (1 << 64) + (((v << 14) + (raw >> 64 & 16383)) << 64)
+        answer += (((w << 2) + (raw >> 78 & 3)) << 128) + (
+            ((z << 1) + (raw >> 80)) << 192
+        )
+        vm.put(4160, answer, 32)
+        vm.run(0x16DC, 0x13F8, limit=284)
+        assert vm.x[2] == STATE and vm.get(4160, 32) == answer
+        assert tuple(vm.get(4320 + 8 * j) for j in range(8)) == (
+            p,
+            *loc,
+            raw >> 35,
+            (raw >> 29) % (1 << d),
+            d,
+        )
+        expected = []
+        for j in (0, 1, *range(3, 12), 2):
+            start = (0, 510, 7960, *([1020] * 6), *([3910] * 3))[j]
+            symbol = vm.get(0xFFC000 + start + 2 * ks[j], 2)
+            if j == 2:
+                expected.extend([symbol & 15, (symbol >> 4) & 15, symbol >> 8])
+            else:
+                expected.extend((symbol >> (4 * b)) & 15 for b in range(4))
+        assert list(vm.mem[5120:5167]) == expected and sum(expected) == 147
+    assert all(seen == set(range(r)) for seen, r in zip(coverage, radices, strict=True))
+    print("decoder probes", 2025, "distinct slot-index pairs", sum(radices))
 
 
 def positions(vm):
@@ -575,6 +749,100 @@ def open_owner(vm):
     print("owner openings", 4)
 
 
+def check_export(vm, directory):
+    """Match the assembler's named offsets with the checked Lean image."""
+    manifest = json.loads((directory / "manifest.json").read_text())
+    code = (directory / "code.bin").read_bytes()
+    data = (directory / "data.bin").read_bytes()
+    assert manifest["entry"] == 4096 and manifest["base"] == ROM
+    assert len(code) == manifest["code"] and len(data) == manifest["data"]
+    assert sha256(code).hexdigest() == manifest["code_sha256"]
+    assert sha256(data).hexdigest() == manifest["data_sha256"]
+    assert unpack("<7964I", code) == vm.ops and data == vm.mem[ROM:]
+    expected = {
+        "entry": 0x1000,
+        "copy": 0x1028,
+        "scan": 0x1238,
+        "reject": 0x136C,
+        "marked": 0x1378,
+        "retry": 0x1450,
+        "counts": 0x1460,
+        "divide": 0x151C,
+        "coordinates": 0x1564,
+        "decode": 0x16DC,
+        "attached": 0x1B48,
+        "pack": 0x621C,
+        "ring": 0x69CC,
+        "row2": 0x6CF8,
+        "menu": 0x6DA8,
+        "chain": 0x7028,
+        "opening": 0x73B4,
+    }
+    for name, start, pcs in (
+        ("descend", 0, (0x1F9C, 0x1E48, 0x1CB0, 0x1B7C, 0x71B8, 0x7270, 0x7328)),
+        ("end", 0, (0x2050, 0x1F08, 0x1D64, 0x1C74, 0x723C, 0x72F4, 0x73AC)),
+        ("result", 0, (0x1F74, 0x1E10, 0x1C88)),
+        ("reveal", 0, (0x7464, 0x206C, 0x1F24, 0x1D9C)),
+        ("tree", 0, (0x3748, 0x41EC, 0x4D18, 0x5808)),
+        ("offer", 0, (0x20EC, 0x2648, 0x2C10, 0x316C)),
+        ("owner_tree", 4, (0x74C0, 0x7C28, 0x840C)),
+    ):
+        for index, pc in enumerate(pcs, start):
+            expected[str((name, index))] = pc
+    for name, pc in expected.items():
+        assert manifest["labels"][name] == pc, name
+    print("export matches, labels", len(expected))
+
+
+def pack_run(vm, k, layout, xs, valid):
+    """Start at the caller and compare the growing suffix at each carry test."""
+    passed = 0
+    if valid:
+        # Independent little-endian strides. All high digits at indices
+        # below i have combined radix strides[i].
+        lo = hi = bits = 0
+        radix = 1
+        strides = []
+        for (w, r), x in zip(layout, xs, strict=True):
+            strides.append((bits, radix))
+            high, low = divmod(x, 1 << w)
+            assert 0 <= high < r
+            lo += low << bits
+            hi += high * radix
+            bits += w
+            radix *= r
+        assert lo < 1 << bits and bits == 8 * 2549 and hi < radix <= 256**203
+
+    if vm is None:
+        return
+    vm.reset()
+    vm.put(STATE + 48, k)
+    for i, x in enumerate(xs):
+        vm.put(field(i), x, 24)
+    before = vm.mem[field(0) : field(180)]
+
+    def trace(pc, w):
+        nonlocal passed
+        if pc == 0x74AC:
+            assert vm.x[10] == int(valid)
+        elif pc == 0x69C4 and valid:
+            i = 179 - passed
+            b, h = strides[i]
+            assert vm.x[3] == field(i) - 24 and vm.x[4] == 8 * 80 + b and vm.x[14] == 0
+            assert vm.get(80, 2752) == (lo >> b) << b
+            assert vm.get(0x72000, 26 * 8) == hi // h
+            passed += 1
+
+    stop = vm.run(0x74A4, (0x74BC, 0x1374), trace=trace)
+    assert vm.x[5] == 1 and vm.x[10] == int(not valid)
+    assert stop == (0x74BC if valid else 0x1374) and vm.ops[(stop - 4096) // 4] == 0x73
+    assert vm.mem[field(0) : field(180)] == before
+    if valid:
+        assert passed == 180
+        assert vm.get(80, 2752) == lo + (hi << bits)
+        assert vm.schedule == [(field(i), *layout[i]) for i in reversed(range(180))]
+
+
 def pack_checks(vm):
     good = bad = 0
     for k in range(4):
@@ -596,36 +864,14 @@ def pack_checks(vm):
                 xs[idx] = value
                 cases.append((xs, False))
         for xs, ok in cases:
-            if vm:
-                vm.reset()
-                vm.x[10] = k
-                vm.x[1] = 0x74AC
-                for i, x in enumerate(xs):
-                    vm.put(field(i), x, 24)
-                vm.run(0x621C, 0x74AC)
-                assert vm.x[10] == int(ok)
-            if not ok:
-                assert any(x >= n for x, n in zip(xs, limits, strict=True))
+            assert ok == all(x < n for x, n in zip(xs, limits, strict=True))
+            pack_run(vm, k, layout, xs, ok)
+            if ok:
+                good += 1
+            else:
                 bad += 1
-                continue
-            if vm:
-                expected = [(field(i), w, r) for i, (w, r) in enumerate(layout)]
-                assert vm.schedule == expected[::-1]
-            # Compose the strips from the bottom up with separate strides,
-            # independent of the downward Horner pass in the image.
-            lo = hi = 0
-            low_scale = high_scale = 1
-            for (w, r), x in zip(layout, xs, strict=True):
-                high, low = divmod(x, 1 << w)
-                assert high < r
-                lo += low_scale * low
-                hi += high_scale * high
-                low_scale *= 1 << w
-                high_scale *= r
-            assert lo < low_scale == 256**2549 and hi < high_scale <= 256**203
-            if vm:
-                assert vm.get(80, 2752) == lo + low_scale * hi
-            good += 1
+    if vm:
+        print("suffix checks", 180 * good, "caller branches", good + bad)
     print("pack probes", good, "in range", bad, "outside")
 
 
@@ -636,9 +882,20 @@ def main():
     parser.add_argument(
         "--image", action="store_true", help="read SignImage2752.lean on stdin"
     )
-    vm = Image(sys.stdin.read()) if parser.parse_args().image else None
+    parser.add_argument(
+        "--export", type=Path, help="check generator output against --image"
+    )
+    args = parser.parse_args()
+    if args.export and not args.image:
+        parser.error("--export also needs --image")
+    vm = Image(sys.stdin.read()) if args.image else None
+    if args.export:
+        check_export(vm, args.export)
     if vm:
         print("signer image digests match")
+        inherited_words(vm)
+        divisions(vm)
+        decoder(vm)
         copy_top(vm)
     check_bounds()
     positions(vm)
