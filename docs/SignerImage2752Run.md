@@ -148,6 +148,54 @@ the largest quotient. The 203-byte bound still holds in every profile.
 HT1 and HT3 each keep the modulus-one edge on a short path and omit
 the adjacent modulus-16 edge.
 
+## Checked scan and compression count
+
+Run `lake build +SignGateCost` to check the connection to the paid loop.
+[SignGateCode](../src/SignGateCode.lean) checks the 80 instructions
+from `0x1238` through `0x1374` against the code in `Signer.image`.
+[SignGateHash](../src/SignGateHash.lean) starts with the tag-3 header,
+the seed limbs in x8 and x9, the current index in x25 and 2²⁵ in x26.
+For any fixed hash it proves that the ECALL reads the indexed salt
+and message and costs exactly one compression.
+
+[SignGateTarget](../src/SignGateTarget.lean) uses the register constants,
+lookup table and two saved tokens in `TargetReady`. It proves the target
+address from the digest rectangle. A top coordinate below 256 reads
+address 5000 and the other coordinates read 4992.
+[SignGateRoute](../src/SignGateRoute.lean) proves the resulting
+branch for every 256-bit answer.
+
+| From the scan through the comparisons | Next PC | Instructions | Cycles including HASH |
+|---|---|---:|---:|
+| Invalid quotient | `0x1364` | 73 | 232 |
+| Valid quotient, wrong token | `0x1364` | 74 | 233 |
+| Valid quotient, matching token | `0x1360` | 74 | 233 |
+
+[SignGateBranch](../src/SignGateBranch.lean) checks the jump to the
+coordinates call at `0x1378` on a match. On a miss, two ordinary
+instructions increment x25 and test the limit. The last miss falls
+through to three more instructions ending in a rejecting HALT.
+[SignGateTape](../src/SignGateTape.lean) shows that the paid loop's
+overlay sees the current answer. [SignGatePaid](../src/SignGatePaid.lean)
+proves the tape update on an unmarked skip and preserves the table
+invariant, the failure history and the paid count at `0x18d8`.
+
+[Scan.cost](../src/SignGateCost.lean) bounds the real signing count by
+`PaidSign.count` for each key, message and hash, including executions
+truncated at the instruction limit. It uses a skip fee of one block
+and two local path hypotheses in `LocalPaths`.
+
+* Startup must reach the scan with the seed, counters, table, saved
+  tokens and caller's memory invariant established, or exit within
+  the setup allowance.
+* Each matching token must have a charge of at least one block. From
+  `0x1378` the remaining charge must cover the history checks and all
+  work until the next scan or exit. A history rejection is a skip even
+  though the token matched. Every continuing path must restore the
+  invariant at the counters and history given by the paid decision.
+
+The exponential moment of these charges remains a separate bound.
+
 ## Standalone check
 
 [check_signer_2752.py](../tools/check_signer_2752.py) accepts a runner
