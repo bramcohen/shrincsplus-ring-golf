@@ -3060,6 +3060,7 @@ globs = [
   "Uniform2752FinalPExtMeterBound",
   "Uniform2752FinalPExtMeterEngine",
   "Uniform2752FinalPExtMeterRates",
+  "Uniform2752FinalPExtMeterZero",
   "Uniform2752FinalPFixedRow",
   "Uniform2752FinalPFixedRowLP",
   "Uniform2752FinalPForecast",
