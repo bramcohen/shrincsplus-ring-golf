@@ -2,6 +2,9 @@ import Uniform2752FinalPCstDefs
 
 /-! Statement and proofs; built by the lead before landing.
 
+Superseded: `hcard` below is stated for every walk and is false off core walks, so
+`cstPhys_term` is vacuous as stated. Cite `cstPhys_term'` in Uniform2752FinalPModelTermCore instead.
+
 New module (no old counterpart; A40 7.2 check at `j = 11`): the terminal clause `Model.term` of
 `CstPhys k q`, general in `k : Fin 3` and `q : ℕ`.
 Statement first: `cstPhys_term`: for every `s` with `Supported q 11 s` and every `r ≤ 48`,
