@@ -231,6 +231,8 @@ each quarter nonce and the set of records flagged as filled.
 python3 tools/check_signer_2752.py /path/to/rv-run --image build/signer-lean
 ```
 
+This measurement predates the history return fix (signer instruction hash beginning `c3feabbe533b`), like those in the savings section below; it has not been rerun on the corrected image.
+
 For secret bytes `00..1f` and message bytes `20..3f`, the signer selected
 zero-based salt index 57,661, succeeded on its first paid visit and
 produced signature SHA-256
@@ -284,7 +286,11 @@ occurring miss, and their charges are excluded from the measurements.
 
 The following measurements predate the history return fix. The
 earlier signer instruction hash begins with `c3feabbe533b`. A run
-that takes a history skip can change on the corrected image.
+that takes a history skip or a coordinate rejection can change on the
+corrected image: both now return through the restored target, and the old
+signer ran later lookups with clobbered `x28`-`x30`, so its scan decisions,
+not only its instruction counts, may differ. Rerun the 128-run and
+2,048-pair measurements before quoting them as current.
 
 Case 0 used 5,505 owner roots and 1,363 quarter or half chains. Filling
 all 32 menus would use 274 roots and 54 chains per owner. At eight
