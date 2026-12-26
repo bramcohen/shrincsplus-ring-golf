@@ -1,9 +1,11 @@
 # From the 2,752-byte machine to the installed trial
 
 Paper proof for T4 at K = 5713. Source links fix the public tree at
-`b28dac0b`. This gives a replacement for the top of the reduction,
-including the count on a winning path. It leaves the proof of the
-price of the observed wins open.
+`b28dac0b` except for the later live-machine lemmas at `59b3ec75`.
+The argument below gives a replacement for the top of the reduction,
+including the count on a winning path. Equations (1)–(5) and the
+assembly of the cited results are paper arguments. The price of the
+observed wins remains open.
 
 **Use the actual machine on every table outside the top miss.**
 Assume the traced signing path there, including its rejecting exits.
@@ -52,8 +54,11 @@ Take the following inputs.
 * For each key choose a 128-bit seed σ(sk), with
   `cover sk i` proving `request (σ sk) i ∈ D`. Use the actual seed
   of the coefficient reads in an application. Optionally choose
-  an [`Experiment.Placement`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalResample21.lean#L13-L23)
-  on D per key, with the stated uniform refresh identity.
+  an [`Experiment.Placement`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Alias29ColumnExchange.lean#L13-L15)
+  on D per key with finite index set J. Its pick is an embedding
+  unchanged by arbitrary replacements on its image. This is the
+  required condition. [`Placement.refresh`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Alias29ColumnExchange.lean#L52-L58)
+  already gives the uniform refresh identity.
 * A key k of [`original D`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Alias29ColumnReseed.lean#L15-L20)
   is (sk,z), a uniform secret and an independent uniform table.
   Refresh z by the chosen placement, or leave it alone. Draw a
@@ -63,12 +68,14 @@ Take the following inputs.
   Put h = `install (σ sk) D (cover sk) r (refreshed z)`. If X(sk,h),
   return (false,0). Otherwise use
   `runFixed (H h) (InstallGame.after pg player sk) 0`.
-  This defines `trial k`. The test does not change the coins,
-  the saved signing log or the hash counter of a retained path.
+  This defines `trial k`. X is an outer Boolean test on data,
+  evaluated before this `runFixed`. In the false branch no operation
+  is inserted into `after`, so its tape, initial empty log and
+  initial zero meter are unchanged.
   [`observedWin`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalProgram21.lean#L33) means
   probability of the indicated event under that trial.
 
-The recommended X is [`Plan.lost sk`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2752TopKey.lean#L79-L98)
+The recommended X is [`Plan.lost sk`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2752TopKey.lean#L79-L100)
 evaluated on H(h). Use the same event for the signer paths in §3.
 Assume `Plan.lost_bound` with its coverage, draws and implication
 from a missing tree result to `EmptyRoot`. Then δ = 717/2^142
@@ -79,7 +86,7 @@ already has zero win probability. A successful keygen alone does
 not certify a usable top pair.
 
 Since 717 ≤ 1024, (1) supplies the exact `top` inequality of
-[`witnessed_point2752_36cStoreUA`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2752FinalPTopPoint36StoreUA.lean#L39-L60)
+[`witnessed_point2752_36cStoreUA`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2752FinalPTopPoint36StoreUA.lean#L39-L67)
 as soon as the observed mean is at most `expectedValue keys amount`.
 One can also take that mean itself, or push it through a
 disintegration giving the same mean. The chosen law must supply
@@ -87,15 +94,28 @@ the candidate failure masks and every subsequent price on that
 law. In particular the k in (1) need not be the smaller key used
 to index those masks.
 
+Explicitly let μ be `original D` and b(k) the value of `observedWin`
+for the trial and the constant event family `(fun _ => wins Q)`.
+For a different key law π, it suffices to give a probability kernel
+R(t,k) with ∑ₜ π(t)R(t,k) = μ(k) and
+∑ₖ R(t,k)b(k) ≤ amount(t) on the support of π. Multiplying by π(t),
+summing and interchanging the sums gives exactly the desired
+comparison to `expectedValue keys amount`. One may take R to be the
+identity kernel when the key laws agree. These identities alone
+supply no mask law or bound on the gap.
+
 ## 2. Proof of the transfer
 
 At fixed sk let w(h) be `InstallGame.withKey pg player Q sk (H h)`,
-a rational in [0,1] by `chance_ok`. Write v(h) = 0 on X, w(h)
+a rational in [0,1] by [`chance_ok`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Alias29External.lean#L14-L33).
+Write v(h) = 0 on X, w(h)
 elsewhere. Apply [`machine_experiment`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Alias29ColumnContest.lean#L108-L123)
-and [`InstallGame.eager`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalGame21.lean#L28)
+and [`InstallGame.eager`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalGame21.lean#L28-L56)
 to identify the actual probability with the key average of E_h w(h).
-Since w ≤ 1_X + v, the first term costs at most δ. The rest of the
-proof acts on v. It never uses the conditional law given survival.
+On X, w ≤ 1 = 1_X + v. Off X, w = v. Average first over h and
+then over sk to spend at most δ on the indicator, even if its
+bound holds only in the joint average. The remaining term is
+the unconditional mean of v.
 
 At this same sk take
 
@@ -110,7 +130,7 @@ Its `ideal` is exactly
         E_{z uniform} v(install (σ sk) D (cover sk) r z).           (2)
 
 Indeed `pay u` averages the last two variables, and
-[`layouts_card`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalLayouts21.lean#L51) identifies the
+[`layouts_card`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalLayouts21.lean#L51-L53) identifies the
 outer denominator. The fibres are nonempty on the image by
 [`matched`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalRedraw21.lean#L9-L26).
 Apply [`installationMean`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalInstalled21.lean#L43-L67)
@@ -119,10 +139,17 @@ by β times the key mean of (2). The casts into `ℝ≥0∞` preserve
 all these finite nonnegative means.
 
 For each resulting h, the conditional win probability of the last
-step of `trial` equals v(h). This is immediate from the loss result
-on X and `chance_ok` on its complement. Apply the two uniform
-fibre draws of `redraw_mean`. Commute the independent z and packet
-averages at fixed sk, as in
+step of `trial` equals v(h). The branch returning (false,0) fails
+`wins Q` even when Q = 0. Off X the program has win probability
+`ofReal (w(h) : ℝ)` by `withKey` and `chance_ok`. This statement
+holds pointwise in sk,h before any rearrangement of sums. Expand
+the outer binds of `trial` by taking the expected probability of
+that last step. For a fixed r, [`tableMean`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Alias29ColumnEager.lean#L37-L46)
+identifies the z-average of this probability with the cast of
+`I.run r`. This is the step premise of [`redraw_mean`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalRedraw21.lean#L14-L28)
+with payment the win indicator. It yields exactly (2) when the
+table is drawn inside the packet bind. Commute that draw to the
+outside at fixed sk, as in
 [`swapDraw`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalCanonical21.lean#L55-L65).
 [`renew_mean`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalResample21.lean#L18-L34)
 allows the optional placement before installation, since it
@@ -135,7 +162,7 @@ the overwritten cells.
 
 **Packet scope.** The proof uses the fixed
 [packet set](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754ImagesLayout.lean#L7-L23) and
-[request embedding](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754ImagesAddress.lean#L6-L36).
+[request embedding](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754ImagesAddress.lean#L6-L50).
 They are legitimate coordinates even if only a subset is read.
 No 2,754-byte buffer occurs in (2). For layer l the numbers of
 trees are 1024·512·412, 512·412, 412, 1. The group counts are
@@ -159,9 +186,9 @@ the specialized declarations in the first column.
 
 | Specialized step | Replacement | Input still needed |
 |---|---|---|
-| [`LocalMatches`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754ImagesKeptLazy.lean#L106-L118), `allCalls`, `excludedMean` | One table test X with E 1_X ≤ δ | Top miss cover, plus §5 only if another test is used |
+| [`LocalMatches`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754ImagesKeptLazy.lean#L106-L118), [`allCalls`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalAllCalls21.lean#L38-L40), [`excludedMean`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalEager21.lean#L60-L68) | One table test X with E 1_X ≤ δ | Top miss cover, plus §5 only if another test is used |
 | [`liveValue` through `experimentBound`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalEager21.lean#L58-L108) | w, v, `eager` and `installationMean` | Same pg, D and X on the whole path |
-| [`canonicalTrial`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalCanonical21.lean#L67-L87) and [`refreshedMean`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalFixed21.lean#L57-L69) | (2), `redraw_mean`, `renew_mean` | The installation and exact physical law for the downstream interpretation |
+| [`canonicalTrial`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalCanonical21.lean#L67-L88) and [`refreshedMean`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754FinalFixed21.lean#L57-L69) | (2), `redraw_mean`, `renew_mean` | The installation and exact physical law for the downstream interpretation |
 | [`top_of_experiment`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2752FinalPSupply.lean#L78-L89) and [`top_fixed`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2752FinalPTopFixed.lean#L70-L86) | (1) with `machinePrograms s` | Comparison of the resulting observed mean to the amount used in `top` |
 
 ## 3. What a positive row gives the meter
@@ -176,16 +203,19 @@ the call premises in [`Network.Valid`](https://github.com/bramcohen/shrincsplus-
 [`mfloor_of_key`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2752FloorBridge.lean#L67-L72)
 gives at least three key calls for every sk,H.
 [`Keygen.Local.run`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Keygen2752.lean#L139-L155)
-gives the exact public key. If the event in §1 is false,
-the tree returned some x and the key is the result of
-`plan.root x` on H. Taking the network's public key to be this
-result proves `pk`. If the network uses a reconstructed key,
+gives the exact public key. Off `Plan.lost`, `isNone` of the
+evaluated tree is false, so the tree returned `some x`. Then
+`(some x).getD plan.fallback = x` in `Local.run`. Applying the
+output map of pg leaves `some (evalWithAnswerFn H (plan.root x))`.
+Taking the network's public key to be this root proves `pk`.
+If the network uses a reconstructed key,
 its equality to this result on all positive rows has to be proved.
 
 **Signer.** For each sk,m assume the head and traced body fields
 of [`CandidateImage`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2752ImageAbstract.lean#L43-L81)
 for this same lost event, with positive fuel N and slots B,
-B < 2^64, reserve and strict cycle room. Use N = 2^25 and B = 26
+N ≤ 2^64 (`fuel_len`), B < 2^64, reserve and strict cycle room.
+Use N = 2^25 and B = 26
 on the candidate. A mark and job may be fixed after the tree is
 read, provided the indicated path facts hold on each H being used.
 Only the path facts at H enter this argument. No distributional
@@ -199,9 +229,11 @@ a such that
         = a ++ Asked.calls H (loop J m t N B N 0 []).               (3)
 
 Here [`Asked.calls`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2752AskedReads.lean#L12-L26)
-is an ordered list. Its length is `Contest.calls` by induction on
-the oracle computation. Equation (3) includes the calls of
-failed signatures.
+is an ordered list. Its length is [`Contest.calls`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Alias29ColumnContest.lean#L404-L424)
+by induction on the oracle computation. A pure return contributes
+zero. For a query q, both recurrences add one to the quantity for
+the continuation at H(q). By `calls_bind` a pure final mapping
+appends the empty list. Equation (3) includes failed signatures.
 
 To prove (3), lift the entry prefix with
 [`Prefix.exists_trace`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2752TracePrefix.lean#L13-L43)
@@ -240,9 +272,19 @@ strict room rules out `unfinished` at `CYCLE_LIMIT`. Both
 [`Submission.run`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/ShrincsGolf/Programs.lean#L70-L78)
 and `machinePrograms` postprocess purely, proving (3).
 This uses no uniqueness assertion for prefixes with arbitrary
-postconditions. The four constructors of the scan's
-[`TFixed`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/SignGateTrace.lean#L35-L44) give `TPrefix` at the
-same indices by induction, including weakening.
+postconditions. The conversion from
+[`TFixed`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/SignGateTrace.lean#L35-L44) to `TPrefix` at the same indices,
+including weakening, is [`tfixed_tprefix`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/59b3ec75649031deaff3c8d4ca6b9ba7a39c9c2d/src/Uniform2752SignLive.lean#L74-L79).
+
+The later [`LiveMachine`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/59b3ec75649031deaff3c8d4ca6b9ba7a39c9c2d/src/Uniform2752SignLive.lean#L61-L69)
+also suffices in place of the counter path. Use its head for a,
+[`LiveMachine.calls`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/59b3ec75649031deaff3c8d4ca6b9ba7a39c9c2d/src/Uniform2752SignLive.lean#L222-L231)
+at every live endpoint with the same initial history, job, base and
+issued list as in (3), and [`LiveMachine.cost`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/59b3ec75649031deaff3c8d4ca6b9ba7a39c9c2d/src/Uniform2752SignLive.lean#L136-L145)
+with strict room for the same unfinished-exit argument. Its
+[`LiveMachine.loop_iff`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/59b3ec75649031deaff3c8d4ca6b9ba7a39c9c2d/src/Uniform2752SignLive.lean#L210-L220)
+gives the corresponding absence bit. The interpreter induction
+above is needed on either path to get the list for pg itself.
 
 At positive counters the first operation of
 [`loop`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2752Loop.lean#L46-L64) reads the message
@@ -268,11 +310,16 @@ call `checkForgery pg pk log v`, then return the conjunction
 with `WithinLifetime`. This preserves the counted computation.
 
 To fix the player's coins, use
-[`withCoins`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Alias29ColumnCoins.lean#L15-L44) on
+[`withCoins`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Alias29ColumnCoins.lean#L15-L73) on
 `count (Compiler.after pg sk player) 0` starting at coin index
-zero. Choose one upper bound for `coinBound` over the finite set of
-secret keys. This gives exactly the distribution of execution with
-a sampled tape tp. The same tp may now be used in every replay.
+zero. For example, take the following finite maximum before drawing
+sk or evaluating any query.
+
+    T = max_sk coinBound (count (Compiler.after pg sk player) 0).
+
+The `withCoins` premise is 0 + `coinBound` ≤ T separately at
+each sk. Thus the same independent law `TS T` works at every sk,H.
+Fixing a sample tp from this law gives a deterministic replay.
 The bound covers every continuation, including adaptive changes
 of coin arity. We have used [`runFixed`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Alias29ColumnContest.lean#L382-L396)
 on the counted computation in the sense that it is
@@ -290,16 +337,26 @@ requests, including those that returned no signature. Then
 Indeed [`compile_eq` and `paid`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754TransportBottomDriverExact.lean#L25-L74)
 use exactly the floor and `low` of §3. Inspect
 [`playerTree`, `finish` and `Raw.eval`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754TransportBottomDriverRaw.lean#L28-L60).
-Coins add no events. Each player hash adds one event and one
-metered call. Each signing transition records one issue event
-and charges the calls of that run. Repeated messages still give
-separate events. At a final candidate `finish` puts the entire
-`checkForgery` through `hashTree`. Its reads, including repeated
-reads of the same packet, are each counted and each recorded.
-The public log includes failures and an exact repeated pair cannot
-be a win. These facts give (4) by induction on the compiled path.
+Induct on the interaction prefix from the empty log. After any
+prefix let a, j and s′ be the number of player reads, the number
+of signing transitions and the sum of the costs of those transitions.
+The accumulated non-key charge is a+s′, the emitted event length
+is a+j and the current log has length j. These start at zero.
+Coins advance the tape only. A hash increments a, emitting one
+read. A signature adds its measured charge to s′ and one to j,
+emitting one issue and appending one entry even on failure or a
+repeated message. These are exactly the additions in `Raw.eval`.
 
-[`under_exact`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754TransportBottomDriverUnderExact.lean#L15-L37)
+The `none` finish loses. In the other branch use
+[`hash_eval`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754TransportBottomDriverRaw.lean#L61-L75)
+with a pure final node. The extra charge and length are both V,
+including repeated reads. The final Boolean forces
+`log.WithinLifetime`, hence j ≤ [`LIFETIME`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/ShrincsGolf/Parameters.lean#L36) = 2^40,
+and excludes any exact repeated pair. Substituting a=A, j=J,
+s′=S gives both equalities in (4). Since each summand in S is at
+least one, replacing S by J can only decrease the length bound.
+
+[`under_exact`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754TransportBottomDriverUnderExact.lean#L15-L38)
 therefore preserves the result **and counter** on this win when
 the player is restricted to min(q,`LIFETIME`) signing requests.
 Use `paid` again on that execution. [`terminal`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2754TransportBottomDriverTerminal.lean#L42-L54)
@@ -310,19 +367,24 @@ already in `finish` and erase to that computation.
 
 For an independent size check, if s has
 [`VerificationCompressionLimit`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/ShrincsGolf/Statements.lean#L47-L51),
-each V is at most ⌊4121·2752/5024⌋ = 2257 by
+apply it at the submitted input. By the definition of
+`checkForgery`, `machinePrograms`, `calls_bind` and `calls_map`,
+V is exactly `calls H (s.run .verify input)`. This is at most
+its number of compressions by `run_compressions_eq_calls_add`,
+since the extra summand is natural. Thus
+V ≤ ⌊4121·2752/5024⌋ = 2257 by
 [`compression_limit_iff`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Verification2752.lean#L10-L19).
-Each hash call uses at least one block by
-[`run_compressions_eq_calls_add`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/HonestCompressionBlocks.lean#L54-L61)
-and pure mapping preserves calls. [`fixed_candidate_limits`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/VerificationFixedHash.lean#L171-L185)
+The [compression identity `run_compressions_eq_calls_add`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/HonestCompressionBlocks.lean#L54-L61)
+holds for all programs. [`fixed_candidate_limits`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/VerificationFixedHash.lean#L171-L185)
 supplies this premise given the stated paths and ordinary bound.
 The verifier ceiling does no work in (4). In particular (4) holds
 without any per-signature upper bound on S.
 
-For Q < 3 use [`floor_of_key`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2752FloorBridge.lean#L73-L97).
-For Q ≥ 2^127 probability at most one suffices. For the other Q,
-q is positive and at most 2^127. Use (1) with (4) on the installed
-side, the actual Q in the event and q in the action budget.
+For 1 ≤ Q < 3 use [`floor_of_key`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2752FloorBridge.lean#L73-L97).
+For Q ≥ 3 split at Q−2 ≤ 2^127. On this branch 1 ≤ q ≤ 2^127.
+Use (1) with (4) on the installed side, the actual Q in the event
+and q in the action budget. This includes Q = 2^127+2. On the
+other branch Q > 2^127, so probability at most one suffices.
 These are the ranges of [`security_of_leaf`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/Uniform2752Leaf221Glue.lean#L47-L71),
 whose `link` can be equality for the actual probability.
 
@@ -344,7 +406,7 @@ some message reaches C blocks therefore costs at most 2^−132 by
 test the **actual** sign count. The modeled count need not be
 computed by the machine or be invariant under later swaps.
 
-Even the [sign field of the honest budget](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/CompressionBudgetCases.lean#L11-L25)
+Even the [sign field of the honest budget](https://github.com/bramcohen/shrincsplus-ring-golf/blob/b28dac0b42b19936a6a9ae9a7c5f9f62062ca118/src/CompressionBudgetCases.lean#L11-L36)
 suffices if the block test is restricted to tables returning a key.
 For this proof include on D the honest footprint at every key
 and message. Let N(sk,m,h) be the actual sign blocks after a
