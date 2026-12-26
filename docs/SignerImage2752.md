@@ -348,3 +348,5 @@ The top-join row is the one to resolve: either the factor is applied in the unde
 
 **Register invariant confirmed.** In the search, the row pointer equals the table address plus 64 times the depth of the current node, which settles the two reads at the root that an earlier note left open.
 
+**Reads before each search stage (one reader's disassembly, 26 December, part 2 of the read order).** Leaves are derived from the secret on demand, in groups of 12, not stored. The stage for the tree of layer l derives every leaf of that tree, the stored neighbour included, before the search starts, and writes the signing leaf's items of that layer during the same loop, so they are in place even when the search then fails. For layer 3 the chain values are also stored every 8 steps for all 412 leaves. Nothing found contradicts the earlier read order.
+
