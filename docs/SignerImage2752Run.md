@@ -175,6 +175,43 @@ The measured run used 890,191,071 steps, 1,446,429,078 cycles and
 3,813,284 single-block HASH calls. The companion verifier accepted it
 against public key `cc4f46ba350f577fb184f3de2dafcc42` in 2,257 HASH calls.
 
+### Exercising repeated paid visits
+
+All 128 original fixtures succeeded on the first paid visit. To check
+what survives a retry, build the [runner and three exported
+images](Images2752.md#build-and-run) and run the [retry
+test](../tools/check_signer_retries2752.py).
+
+```sh
+python3 -B tools/check_signer_retries2752.py build/rv-run build/images2752
+python3 -B tools/check_signer_retries2752.py build/rv-run build/images2752 --full
+```
+
+The test first checks that assembly with no forced rejections matches
+the exported signer byte for byte, including the data. In a temporary
+test build, four instructions at `opening` read the paid counter and
+jump to the existing `retry` label until the requested visit. The first
+walk has already filled the owner menus at this point. The test uses
+x6, which the next original instruction overwrites. The key generator,
+verifier and SHA-256 test function are unchanged.
+
+By default, case 0 goes from profile 2 on the original first visit to
+profile 0 on the second. The salt counter advances from 57,662 to
+250,812. The guest returns a signature with SHA-256
+`505c6ef42e35339e5dbda56aa7578620ebc77a7f4165084e450e43f5a43078e2`.
+
+The full run uses cases 0, 1, 16 and 17 for visit two and adds three
+checks on case 0. Visits 3 and 26 succeed. Forcing rejection through
+visit 26 ends in a nonzero HALT with no signature and no 27th visit.
+Both boundary runs stop at salt counter 1,840,625.
+
+The expected counters and digests come from the same forced visits
+on the [original signer](https://github.com/bramcohen/shrincsplus-ring-golf/pull/183)
+before the caches were added. Every success must also repack from
+the 180 fields, pass the mark and menu checks and verify in 2,257
+blocks. These are control-flow tests. They do not describe a naturally
+occurring miss, and their charges are excluded from the measurements.
+
 ### Savings against the original image
 
 Case 0 used 5,505 owner roots and 1,363 quarter or half chains. Filling
