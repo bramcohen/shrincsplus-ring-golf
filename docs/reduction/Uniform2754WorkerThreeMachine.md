@@ -23,8 +23,14 @@ definition of the reward, and `paid` from `uniformMean`. Its
 states itself: that D covers `InstallGame.domain`, the seed chosen per
 key with its cover, and the top-miss premises of `Plan.lost_bound`. That
 module's closure reaches ten excluded tables, so it does not build
-outside the lead's tree. Nothing in §3 to §5 is in Lean, and nothing
-bounds the observed mean.
+outside the lead's tree.
+[`src/Uniform2752MachineTransferDomain.lean`](../../src/Uniform2752MachineTransferDomain.lean)
+builds the common domain of §1 as the finite union this section calls
+for, which discharges three more: that D covers `InstallGame.domain`,
+the coefficient requests of the chosen seed, and the top-miss cover. What
+remains is the choice of seed, which §1 also leaves open, and the HT3
+draws with their `EmptyRoot` implication, which need the top scan.
+Nothing in §3 to §5 is in Lean, and nothing bounds the observed mean.
 
 **Use the actual machine on every table outside the top miss.**
 Assume the traced signing path there, including its rejecting exits.
