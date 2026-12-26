@@ -21,7 +21,7 @@ from Uniform2754WorkerThreeDeep import T, LOADS, data
 from Uniform2754WorkerThreeEarlyWords import check_sites
 
 
-def weights():
+def weights(loads=LOADS):
     # Already in ticks. Each weight includes Load.unitCap exactly once.
     z1, z3 = 5 * 960 + 6 * 32, 5 * 312 + 6 * 100
     zm = 2**18 * z1 * z3 - (36 * 614407 + 512 * 36 * 82 + 512 * z1 * 6 * 2)
@@ -36,12 +36,14 @@ def weights():
         )
         pos = (960 * 312, 960 * 100 + 32 * 312, 32 * 100)[k]
         unit = scale * F((745, 820, 828)[k], 29 * zm)
-        for i, n in sorted(LOADS):
+        for i, n in sorted(loads):
             if k != i:
                 continue
             base = F(pos * 2**18 * pool[n] * 10**6 * T, 2**200) * unit
             ws[16 << k, n] = base
-    assert len(ws) == 129 and min(ws.values()) > 0
+    assert len(ws) == len(loads) and min(ws.values()) > 0
+    if loads is LOADS:
+        assert len(ws) == 129
     return ws
 
 
