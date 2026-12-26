@@ -1,11 +1,14 @@
 """Generate and check the K = 5713 pinned-bounds ordinary grid and ledger totals.
 
-Emits 84 ASCII rows `q u F M0` for Uniform2752FinalPPinnedBounds at point2752
-(ratio = 5713/4002):
-  - F  bounds E[Moment.fee(width / Load.unitCap(t), Z)]  (quoteOwners / tableDirect),
-  - M0 bounds E[Z]                                       (quoteFirst  / tableFirst),
-and checks all five pinned inequalities (mean, regular, high, total, hd) with
-R = 30980811/151000000000000 (forecast_5713).
+Emits 84 ASCII rows `q u F M0` at point2752 (ratio = 5713/4002):
+  - F  bounds E[Moment.fee(width, Z_ord)] / Load.unitCap(t)  (ordFee0 / trueDirectFee),
+  - M0 bounds E[Z_ord] / Load.unitCap(t)                     (ordMean / Load.linearFee),
+where Z_ord = p.pre.amount (fun _ => 0) is the exact ordinary score before the
+second-moment Cauchy-Schwarz relaxation of legacy Load.directFee (on the 44
+aligned cells, trueDirectFee <= Load.directFee <= Load.linearFee reuses D(q, u)),
+and checks all five pinned inequalities (mean, regular, high, total, hd) at the
+proved (21150, 1150) funding instance (Uniform2752FinalPTopPoint36Cells, with
+Tail2754.reducedHeavy +92 and R = 30980811/151000000000000 from forecast_5713).
 """
 import argparse
 from collections import defaultdict
@@ -38,9 +41,13 @@ R_5713 = Fraction(30980811, 151000000000000)
 RAW_DEEP_LOW_UG = Fraction(4725315544, 10**6)
 RAW_DEEP_HIGH_UG = Fraction(569156, 10**3)
 
-# Closing ledger parameters for witnessed_scanOffAPinned5713 (a + dd <= 21423, dd <= 1850).
+# Closing ledger parameters for the proved (cap, heavy) = (21150, 1150) instance
+# (Uniform2752FinalPTopPoint36Cells with trueDirectFee and Tail2754.reducedHeavy +92):
+# a + dd = 21048 <= 21150, dd = 1087 <= 1150.
+PINNED_CAP = Fraction(21150)
+PINNED_HEAVY = Fraction(1150)
 PINNED_A = Fraction(19961)
-PINNED_DD = Fraction(1195)
+PINNED_DD = Fraction(1087)
 
 # Pack positive lanes 1..48 in 256-bit slots (142 bits max before >> 68; asserted < 2^256).
 POS_LANES = product.LANES - 1
@@ -81,7 +88,7 @@ def pack_rank_edges(edges):
 
 
 def guard_fee_inputs(q, k):
-    """244-bit upward-rounded guard table for Moment.fee(theta, X)."""
+    """244-bit upward-rounded guard table for Moment.fee(theta, X) on the 1020-target law."""
     means, tails = product.guard_laws()
     unit0 = product.unit_cap(745)
     base = (B_CUT / unit0) * 16 * 2**44 * Fraction(k, q * 2**16)
@@ -203,23 +210,26 @@ def read_lean_constants():
     both_tight_2754_ug = Fraction(int(m_b3.group(1)), 10**6)
     both_109_2754_ug = Fraction(int(m_109.group(1)))
 
-    wave_src = (ROOT / "src/Alias29ContactsWaveBill.lean").read_text(encoding="utf-8")
-    m_wave = re.search(r"reducedHeavy\s*:.*?largeBill coreHeavy \+ ([0-9]+)/10\^6", wave_src)
-    if not m_wave:
-        raise ValueError("could not locate reducedHeavy in Alias29ContactsWaveBill.lean")
-    wave_unscaled_ug = Fraction(int(m_wave.group(1)))
+    tail_src = (ROOT / "src/Uniform2754Tail.lean").read_text(encoding="utf-8")
+    m_tail = re.search(r"reducedHeavy\s*:.*?largeBill coreHeavy \+ ([0-9]+)/10\^6", tail_src)
+    if not m_tail:
+        raise ValueError("could not locate Tail2754.reducedHeavy in Uniform2754Tail.lean")
+    tail_unscaled_ug = Fraction(int(m_tail.group(1)))
 
-    return paired_low_2754_ug, both_tight_2754_ug, both_109_2754_ug, wave_unscaled_ug
+    return paired_low_2754_ug, both_tight_2754_ug, both_109_2754_ug, tail_unscaled_ug
 
 
 def pinned_totals(ordinary_fee_ug, ordinary_mean_ug,
-                  raw_deep_low_ug=RAW_DEEP_LOW_UG, raw_deep_high_ug=RAW_DEEP_HIGH_UG):
+                  raw_deep_low_ug=RAW_DEEP_LOW_UG, raw_deep_high_ug=RAW_DEEP_HIGH_UG,
+                  heavy_tail_ug=None):
     """Return exact (mean_lhs, regular_lhs, high_lhs_109, high_lhs_tight) in 10^0 (not 10^-6) units."""
-    paired_low_2754_ug, both_tight_2754_ug, both_109_2754_ug, wave_ug = read_lean_constants()
+    paired_low_2754_ug, both_tight_2754_ug, both_109_2754_ug, tail_ug = read_lean_constants()
+    if heavy_tail_ug is None:
+        heavy_tail_ug = tail_ug
     repair_scaled_ug = REL_5713 * paired_low_2754_ug + RATIO_5713 * raw_deep_low_ug
     mean_lhs = (repair_scaled_ug + ordinary_mean_ug) / 10**6
     regular_lhs = (repair_scaled_ug + ordinary_fee_ug) / 10**6 + R_5713
-    high_tail = RATIO_5713 * (Fraction(wave_ug, 10**6) + Fraction(2, 10**16))
+    high_tail = RATIO_5713 * (Fraction(heavy_tail_ug, 10**6) + Fraction(2, 10**16))
     high_deep = RATIO_5713 * (raw_deep_high_ug / 10**6)
     high_lhs_109 = REL_5713 * (both_109_2754_ug / 10**6) + high_deep + high_tail
     high_lhs_tight = REL_5713 * (both_tight_2754_ug / 10**6) + high_deep + high_tail
@@ -244,9 +254,9 @@ def check(data):
             and mean_lhs <= Fraction(40000, 10**6)
             and reg_lhs <= PINNED_A / 10**6
             and high_tight <= high_109 <= PINNED_DD / 10**6
-            and PINNED_A + PINNED_DD <= 21423
-            and PINNED_DD <= 1850):
-        raise ValueError("pinned 5713 ledger bounds failed")
+            and PINNED_A + PINNED_DD <= PINNED_CAP
+            and PINNED_DD <= PINNED_HEAVY):
+        raise ValueError("pinned 5713 ledger bounds failed at (21150, 1150)")
 
     digest = sha256(data).hexdigest()
     if MANIFEST.read_bytes() != f"{digest}  CandidatePinnedBounds.txt\n".encode("ascii"):
