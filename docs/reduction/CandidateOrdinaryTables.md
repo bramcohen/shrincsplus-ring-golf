@@ -147,6 +147,8 @@ the physical comparison, the common receipt or a Lean proof.
 
 *Status: a math worker's computation, 26 December, reproduced once by the lead (the generator's output matches the manifest), not yet checked by a second reader. It replaces an earlier column (2,137.17) whose Product entries used a combination of lanes with a negative coefficient, so could not be proved from the one-sided lane bounds. Every step here is an upper bound. The total, 4,337.97, is under the 5,480.44 the proved instance allows. Each cell's entry is still a per-cell obligation.*
 
+**Second reader's findings (26 December), open.** (1) Step 1's helper-splitting inequality δ(Σθ, Σz) ≤ Σ δ(θ, z) is false in general (θ = (1,1), z = (4,0) gives 2 ≤ 1); it holds when every z_a ≤ 2θ_a, and the true general form adds Σ(z_a − 2θ_a)^+. The linked allocation lemma is the unclipped Cauchy–Schwarz bound, not this. Whether the recurrence ever splits with z_a > 2θ_a, and so whether the total moves, is not yet determined. (2) The cumulative-ceiling edge weights are conservative only for lane values nonincreasing along the lanes, which holds for the fee but not for δ (at most about 2^−60 relative per entry). (3) The 256-bit slot bound is unverified. (4) The i = 1 lane shift at block 0 and the fallback for k > 8 need justifying for δ. Aligned entries are unaffected.
+
 At K = 5713 (`s = 5713/4002`), [Moment.cut](../../src/MomentPrice.lean#L10) and
 [Moment.fee](../../src/MomentPrice.lean#L11) at
 [cutoff](../../src/Uniform2754HeaderPWindows.lean#L11) `b = s·(78/100) = 2561/2300`
