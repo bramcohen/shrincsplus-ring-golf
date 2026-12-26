@@ -145,6 +145,8 @@ holds on unrounded physical histories; the scalar boundary passes with an empty 
 
 ## Status against main, 26 December
 
+**E, later the same day.** [Late direct](Uniform2754WorkerThreeLate.md): the pooled direct term over the twelve late dates is at most 665,816,948 ticks on paper (main's `satDirect` with explicit invoices for all 66 high roots, plus the twelve low statement totals), below the 723,609,753 the batched route needed. With `weightedIncompleteClosed` and the projection O1 = 89,609,654 this gives E ≤ 1,140,215,916 / 2^20 < 1,087.394635 μG, about 56.6 μG under the batched 1,144. The projection O1 is not yet discharged. Paper, unrefereed; no Lean edits.
+
 **Items 5a and 5c, later the same day.** [Earlier answers](Uniform2754WorkerThreeAnswers.md): the 1/511 lag-ten parent bound does not extend verbatim to every exact refined history. At non-root ordinary age 10 a final negative Immediate answer raises the parent rates to 1/510, 1/1021 and 1/1022, each attained on a legal history; earlier negatives keep the old ordinary rates. The note adds a separate exposed-origin table and a weighted positive-pair comparison before the query. This does not refute the combined price; no aggregate bound is claimed yet. Paper, unrefereed; 3,560 rate rows and 11,260 geometries checked.
 
 **Item 5b, later the same day.** [Left endpoint](Uniform2754WorkerThreeLeft.md): for complete lengths 3 to 10 the left endpoint's turns stay fresh on the refined pending transcript through day j+9, which gives the joint old-child / resolve rule at the last day and a three-atom price at heights through eight; conditional on the actual branch bounds (the comparisons stay open under item 4). Paper, unrefereed; 2,093,056 last-child cases checked.
