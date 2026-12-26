@@ -1,0 +1,318 @@
+"""Integer bounds on the 2,752-byte RV64 verifier. Python 3.11+.
+
+Optionally check the static control paths against the published image.
+This counts instructions and call sites. It does not evaluate any hash.
+"""
+
+import argparse
+import sys
+from hashlib import sha256
+from pathlib import Path
+from struct import unpack as struct_unpack, unpack_from
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from Uniform2754WorkerThreeRingTrace import check_counts
+from Uniform2754WorkerThreeBytes import CUT, HEIGHT, SIZE, LEAF, TOP, groups, path_radix
+from Uniform2754WorkerThreeUpperCuts import ROWS
+
+
+def records(k):
+    for i in range(1, 134):
+        yield (
+            135 if i == 1 else 262 if i == 133 else 131,
+            92 + 121 * (i - 1),
+            120 if i == 133 else 121,
+            0,
+        )
+    for r in (8, 3, 8, 5, 5):
+        yield (r, 0, 0, 0)
+    yield (TOP[1], 16184, TOP[0], 0)
+    for (w, r), p in zip(LEAF, (16246, 16347, 16447, 16547), strict=True):
+        yield (r, p, w, 0)
+    for j, m in enumerate(sum(groups(k), [])):
+        yield (path_radix(m), 16648 + 104 * j, 104, m)
+
+
+def unpack(k):
+    x = 2**1624 - 1
+    limbs = 51
+    total = 1042 + 3
+    work = 0
+    for r, p, w, _ in records(k):
+        assert 1 < r < 2**32
+        work += limbs
+        x //= r
+        total += (
+            8 + 15 * limbs + 10 + 8 * (p % 64 != 0) + {0: 12, 62: 16}.get(w, 17) + 1
+        )
+        if limbs > 1 and x < 1 << (32 * (limbs - 1)):
+            limbs -= 1
+        assert x < 1 << (32 * limbs)
+    assert x == limbs == 1
+    return work, total
+
+
+def tree(k, l):
+    e = (0, k % 2, 0, k // 2)[l]
+    r = HEIGHT[l] - e
+    mods = groups(k)[l + 1]
+    assert len(mods) == r - 1 + (l < 3)
+
+    def sib(m):
+        return 24 if m & (m - 1) == 0 else 91
+
+    base = 11 + 3 * e + 47 * r + sum(sib(m) + 1 for m in mods[: r - 1]) + 6
+    mx = 0
+    for x in range(SIZE[l]):
+        if int(x >= CUT[l]) != e:
+            continue
+        i = x - e * (CUT[l] // 2)
+        assert 0 <= i >> r < 2
+        tail = sib(mods[-1]) + 8 + (i >> r) if l < 3 else 0
+        mx = max(mx, base + (i % (1 << r)).bit_count() + tail)
+    assert mx
+    return mx
+
+
+def jump_to(pc, o):
+    if o & 127 == 99:
+        x = (
+            (o >> 31 << 12)
+            | (o >> 7 & 1) << 11
+            | (o >> 25 & 63) << 5
+            | ((o >> 8) & 15) << 1
+        )
+        return pc + x - ((x >> 12) << 13)
+    assert o & 127 == 111
+    x = (
+        (o >> 31 << 20)
+        | (o >> 12 & 255) << 12
+        | (o >> 20 & 1) << 11
+        | (o >> 21 & 1023) << 1
+    )
+    return pc + x - ((x >> 20) << 21)
+
+
+def routes(ops, start, stop, covered):
+    # Stop on entry to a designated cut or on the first back edge.
+    end = stop
+    pending = [(start, 0, 0, set())]
+    out = set()
+    while pending:
+        pc, ordinary, blocks, seen = pending.pop()
+        if seen and (pc in end or pc <= start):
+            out.add((pc, ordinary, blocks))
+            continue
+        assert pc not in seen and 4096 <= pc < 12592 and pc % 4 == 0
+        covered.add(pc)
+        seen = seen | {pc}
+        o = ops[(pc - 4096) // 4]
+        opcode = o & 127
+        if o == 0x73:
+            # HALT sites from the reject blocks and KeyExitSteps.
+            # Every other ECALL is a single-block HASH by the packet proof.
+            if pc in (
+                4380,
+                6492,
+                7644,
+                8076,
+                8416,
+                8792,
+                8916,
+                11444,
+                11884,
+                12208,
+                12588,
+            ):
+                out.add((0, ordinary + 1, blocks))
+                continue
+            blocks += 1
+        else:
+            assert opcode != 103
+            ordinary += 4 if opcode in (51, 59) and o >> 25 == 1 else 1
+        if opcode in (99, 111):
+            pending.append((jump_to(pc, o), ordinary, blocks, seen))
+        if opcode != 111:
+            pending.append((pc + 4, ordinary, blocks, seen))
+    return sorted(out)
+
+
+def image_checks(directory):
+    """Check all acyclic pieces outside the separately proved split decoder."""
+    code = (directory / "code.bin").read_bytes()
+    data = (directory / "data.bin").read_bytes()
+    assert (
+        sha256(code).hexdigest()
+        == "2a6c653dbdee122cb6632f0d3e4c68ac95b03dfd5f2e44775206d1a4d996a728"
+    )
+    assert (
+        sha256(data).hexdigest()
+        == "19c04e8db81bc1599b4cae8de66ff0ca1ec84e05abb76f55d6435108d111fee4"
+    )
+    for k in range(4):
+        fields = list(records(k))
+        for i, rec in enumerate(fields):
+            j = i if i < 143 else i + 36 * k
+            assert unpack_from("<4Q", data, 0x2B40 + 32 * j) == rec
+    ops = struct_unpack("<2124I", code)
+    seen = set()
+
+    def check(start, end, cycles, hashes=0, *, back=None, halt=None, extra=()):
+        """All outcome triples, with PC 0 denoting HALT."""
+
+        def alts(pc, c):
+            return [(pc, n, hashes) for n in (c if isinstance(c, tuple) else (c,))]
+
+        expected = alts(end, cycles) + list(extra)
+        if back is not None:
+            expected += alts(back, cycles)
+        if halt is not None:
+            expected += alts(0, halt)
+        cuts = tuple(x for x, _, _ in expected if x > start)
+        actual = routes(ops, start, cuts, seen)
+        assert sorted(expected) == actual, (start, actual)
+
+    # Digest, profile, ring digits, high strip and the two division loops.
+    check(4096, 4392, 88, 1, halt=89)
+    check(4392, 4728, (66, 71, 75, 76))
+    check(4728, 5856, 396)
+    check(5856, 5888, 8)
+    check(5888, 5908, 5, back=5888)
+    check(5908, 5936, 7)
+    for a in (5936, 6224):
+        check(a, a + 16, 4)
+        check(a + 16, a + 52, 15, back=a + 16)
+        check(a + 52, a + 68, (2, 3, 4))
+        check(a + 68, a + 140, (10, 18))
+        check(a + 140, a + 252, (12, 16, 17))
+        check(a + 252, a + 256, 1, back=a)
+    check(6192, 6224, 11)
+    check(6480, 6496, 1, halt=4)
+
+    # Ring and owner. For a power-of-two modulus only the short exit occurs.
+    check(6496, 6588, 23)
+    check(6588, 6672, (19, 20, 21), back=6588)
+    check(6672, 6928, 21)
+    check(6756, 6928, (44, 45), 1)
+    check(6928, 7040, (29, 30), 1, back=6928)
+    check(7040, 7100, 15, extra=[(7200, 15, 0)])
+    check(7100, 7200, 27, 1, back=7100)
+    check(7200, 7260, (9, 15), back=6756)
+    check(7260, 7420, 42, 1)
+    check(7420, 7464, 11)
+    for a in (7464, 7896, 11264, 11704):
+        check(a, a + 228, (24, 91), halt=91)
+    check(7692, 7896, (48, 49), 1, back=7464)
+    check(8124, 8176, (8, 9))
+    check(8176, 8188, 3)
+
+    # Include both branch outcomes even when arithmetic forbids one.
+    draw = (59, 61, 62, 63, 65, 66)
+    check(8188, 8420, draw, 1, halt=tuple(x + 3 for x in draw))
+    check(8712, 8844, 42, halt=33)
+    check(8844, 8892, 15, back=8844)
+    check(8892, 8920, 4, halt=7)
+    check(8920, 8936, 4)
+    check(8936, 9088, 38)
+    check(9088, 9164, 1, extra=[(9088, 21, 1)])
+    check(9164, 9212, 12, back=8936)
+    check(9212, 9652, (97, 110))
+    check(9652, 9656, 1)
+    check(9960, 10092, 33)
+    check(10396, 10468, 18)
+    for a in (9656, 10092, 10468):
+        check(a, a + 168, 42)
+        check(a + 168, a + 172, 1, extra=[(a + 256, 1, 0)])
+        check(a + 172, a + 256, 23, 1, back=a + 172)
+        check(a + 256, a + 304, 12, back=a)
+
+    # Leaf, parents, handoff and comparison. Include the final HALT.
+    check(10772, 11008, 52, 1, extra=[(11008, 60, 2)])
+    check(11008, 11064, (11, 14))
+    check(11064, 11264, (47, 48), 1)
+    check(11492, 11696, (48, 49), 1, back=11264)
+    check(11696, 11704, 2, extra=[(11984, 2, 0)])
+    check(11932, 11984, (8, 9))
+    check(11984, 12000, 4, back=8188)
+    check(12000, 12276, (94, 95), halt=86)
+    check(12276, 12416, 41, 3)
+    check(12416, 12552, 49)
+    check(12552, 0, 10)
+    assert seen == set(range(4096, 12592, 4)) - set(range(8420, 8712, 4))
+    print("image", len(seen), "words plus 73 SplitDecoder words")
+
+
+def report():
+    check_counts()
+    pre = []
+    paths = []
+    for k in range(4):
+        work, u = unpack(k)
+        assert len(list(records(k))) == 179
+        pre.append(88 + (66, 71, 75, 76)[k] + 396 + u)
+        paths.append([tree(k, l) for l in range(4)])
+        print(
+            "profile",
+            k,
+            "limbs",
+            work,
+            "unpack",
+            u,
+            "prefix",
+            pre[k],
+            "paths",
+            *paths[k],
+        )
+        a, b = k % 2, k // 2
+        hs = [1, 544, 4 + a + b]
+        for l, (p, _, _, V) in enumerate(ROWS):
+            r = HEIGHT[l] - (0, a, 0, b)[l]
+            hs.append(1 + V + 1 + (l in (1, 2)) + r)
+        hs.append(3)
+        assert (
+            hs == [1, 544, 4 + a + b, 445, 408 - a, 445, 407 - b, 3] and sum(hs) == 2257
+        )
+    assert max(pre) == 91421
+    total = max(pre) + 18593 + (451 + 3) + (95 + 41 + 49 + 10)
+    for l, (p, _, _, V) in enumerate(ROWS):
+        fixed = 4 + 9 * (42 + 1 + 12) + 97 + 1 + 33 + 18
+        assert fixed == 648
+        chains = fixed + (38 + 1 + 12) * p + 13 * (p % 2) + 23 * V
+        leaf = 52 + 8 * (l in (1, 2))
+        path = max(costs[l] for costs in paths)
+        split = (11928, 10968, 11903, 10993)[l]
+        check = 42 + 9 * 15 + 4
+        cost = 66 + split + check + chains + leaf + path
+        assert max(69, 66 + split + max(33, check + 3)) <= cost
+        total += cost
+        print(
+            "layer",
+            l,
+            "split",
+            split,
+            "chains",
+            chains,
+            "leaf",
+            leaf,
+            "path",
+            path,
+            "ordinary",
+            cost,
+        )
+    full = total + 130 * 2257
+    assert total == 204005 <= 249504 and full == 497415
+    assert 5024 * 2257 <= 11340992 < 5024 * 2258 and full < 200 * 2752
+    print("ordinary", total, "cycles", full, "room", 200 * 2752 - full)
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run with assertions enabled")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--image-dir", type=Path, help="Directory with code.bin and data.bin"
+    )
+    args = parser.parse_args()
+    report()
+    if args.image_dir is not None:
+        image_checks(args.image_dir)
