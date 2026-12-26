@@ -17316,6 +17316,7 @@ globs = [
   "WordGate",
   "WordInjection",
   "WordLane",
+  "WordMem",
   "WordOutput",
   "WordProduct",
   "WordRank",
