@@ -3078,6 +3078,7 @@ globs = [
   "Uniform2752FinalPJoinedOffsetATrue",
   "Uniform2752FinalPJoinedOffsetAdd",
   "Uniform2752FinalPJoinedOffsetAdd3",
+  "Uniform2752FinalPLawFixed",
   "Uniform2752FinalPLedgerP",
   "Uniform2752FinalPLedgerPoint2752",
   "Uniform2752FinalPLedgerPoint2752LP",
