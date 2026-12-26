@@ -55,4 +55,20 @@ Also carrying it, outside the scan's pattern:
 - Uniform2754LightWarmPlan:17-19 has a macro `warmCurrent%` that inserts `Temperature.current` at type `Current`.
 - `Uniform2752ChainRimWarmCurrent`:24 concludes `Current` from a hypothesis; it does not assume it.
 
+## Through the plan structures
+
+A second scan (main `482f8fc3`) covered the statements that take a `PackedPlan` or `BankPlan`. No structure on main has a field of either type, so there is no deeper indirection.
+
+| module | statement (line) | importers | on the import path of LedgerFive |
+|---|---|---|---|
+| Uniform2754LedgerFive | security_of_five (26) | 1 | yes (itself) |
+| Uniform2754LightPackedComplete | packed_route_batchedFit_from_five (14) | 3 | yes |
+| Uniform2754LightPackedFinal | packed_route_batchedFit (13) | 1 | yes |
+| Uniform2754LightPackedAssembly | PackedPlan.retained (132), packed_route_physicalLow (176) | 2 | yes |
+| Uniform2754LightPackedOwners | packed_route_from_owners (14) | 0 | no |
+| Uniform2754LightSubmissionFive | security_of_five_submission (26) | 0 | no (imports LedgerFive) |
+| Uniform2754LightBankFinal | BankPlan.retained (41), bank_route_batchedFit (55) | 0 | no |
+
+Every constructor of a `PackedPlan` on main (`ofUpper`, `ofGrid`, `ofRows`, `ofBills`, `ofMirrors`, `ofSix`) takes `now : Current` explicitly. `Temperature.current`, which the macros in Uniform2754LightWarmPlan, Uniform2754LightWarmTerminal and Uniform2752LightWarmTerminal insert, has no declaration on main; the warm route's branch names its theorem `Temperature.selected`, so those macros need renaming when it lands.
+
 Not checked: statements that reach `Current` only through a section variable, an arrow type or a binder split across lines; transitive importers; whether each statement's proof uses `now`.
