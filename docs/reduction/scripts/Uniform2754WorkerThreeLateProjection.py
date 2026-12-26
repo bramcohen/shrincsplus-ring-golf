@@ -120,7 +120,44 @@ def group_data():
     return scheme, groups, keys
 
 
-def run(trace=False, audit=None):
+def export_inputs(directory, scheme, witnesses, prices, price_hash):
+    """Write exactly the groups used here, then read them with both generators."""
+    path = P.SRC.parent / "generators" / "Uniform2754ChainLateProofDpSharedRows.py"
+    assert (
+        sha256(path.read_bytes()).hexdigest()
+        == "53b0a1c771e0d6df351f5742dd617d0175cee629c82f02fd3be792edf56956c8"
+    )
+    tariff = runpy.run_path(str(path))
+    directory.mkdir()
+    plan_path = directory / "LatePlans.txt"
+    price_path = directory / "SharedPrices.txt"
+    with plan_path.open("x", encoding="ascii", newline="\n") as out:
+        for (j, k, m), (u, h, z, witness) in witnesses.items():
+            # The two unused diagnostic fields are skipped by read_plans.
+            fields = [f"{e},{ratio},{packed:x}" for e, ratio, packed in witness]
+            print(j, k, m, u, h, z, 0, 0, *fields, file=out)
+    with price_path.open("xb") as out:
+        out.writelines(prices.values())
+    assert sha256(price_path.read_bytes()).hexdigest() == price_hash
+    parsed = scheme["read_plans"](plan_path)
+    assert parsed.keys() == witnesses.keys()
+    for key, (u, h, z, steps) in parsed.items():
+        assert (u, h, z, tuple(steps)) == witnesses[key]
+    rows = tariff["read"](price_path)
+    assert rows.keys() == prices.keys()
+    for key, fields in rows.items():
+        assert (*key, *fields) == tuple(map(int, prices[key].split()))
+    print("Exported", len(parsed), "plans", sha256(plan_path.read_bytes()).hexdigest())
+    print("Exported", len(rows), "prices", price_hash)
+
+
+def run(trace=False, audit=None, export=None):
+    if export is not None:
+        if audit is not None:
+            raise ValueError("Export requires the integer plans")
+        if export.exists():
+            raise FileExistsError(export)
+    witnesses, prices = {}, {}
     scheme, groups, keys = group_data()
     originals = None
     if audit:
@@ -143,6 +180,9 @@ def run(trace=False, audit=None):
             u, h, z, old = originals[j, k, m]
             assert nums == (u, h, z)
         V, witness = P.plan(width, m, j, nums, old)
+        if export is not None:
+            assert (j, k, m) not in witnesses
+            witnesses[j, k, m] = (*nums, witness)
         for t, (e, r, w) in enumerate(witness):
             plans.update(f"{j} {k} {m} {t} {e} {r} {w:x}\n".encode())
             steps += 1
@@ -165,6 +205,8 @@ def run(trace=False, audit=None):
                 return (" ".join(map(str, fields)) + "\n").encode()
 
             record.update(entry(amount))
+            if export is not None:
+                prices[key] = entry(amount)
             if audit:
                 allowance = ceil(price * Q(1005, 1000)) + 1
                 supplied.update(entry(allowance))
@@ -195,6 +237,9 @@ def run(trace=False, audit=None):
     total = sum(charges.values())
     assert total <= TARGET
     print("Projection ticks", total, "Target", TARGET)
+    if export is not None:
+        assert len(witnesses) == 50 and total == 89_133_172
+        export_inputs(export, scheme, witnesses, prices, record.hexdigest())
 
 
 if __name__ == "__main__":
@@ -202,10 +247,16 @@ if __name__ == "__main__":
     parser.add_argument(
         "--trace", action="store_true", help="show the shared groups and tariff factors"
     )
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--audit",
         type=Path,
         help="instead verify existing LatePlans.txt and SharedPrices.txt in this directory",
     )
+    mode.add_argument(
+        "--export",
+        type=Path,
+        help="write integer inputs for both Lean generators in a new directory",
+    )
     args = parser.parse_args()
-    run(args.trace, args.audit)
+    run(args.trace, args.audit, args.export)

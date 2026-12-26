@@ -266,6 +266,55 @@ word is lowercase hexadecimal without a prefix.
   cap and ticks. The digest is
   `db5ae4316e440612b4d4d5a55a9e44dae8440ccbb814df5ffb0d272d58b01491`.
 
+### Exporting the integer plans
+
+From the repository root, with the two generators at
+`3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee`, use
+
+```sh
+tmp=$(mktemp -d)
+python3 -IB docs/reduction/scripts/Uniform2754WorkerThreeLateProjection.py \
+  --trace --export "$tmp/inputs"
+python3 -IB generators/Uniform2754LateWeightedShare.py \
+  "$tmp/inputs/LatePlans.txt" "$tmp/lean"
+python3 -IB generators/Uniform2754ChainLateProofDpSharedRows.py \
+  "$tmp/inputs/SharedPrices.txt" "$tmp/lean"
+(cd "$tmp/lean" && export LC_ALL=C && shasum -a 256 Uniform2754*.lean) > "$tmp/manifest"
+shasum -a 256 "$tmp/manifest"
+```
+
+The export directory must be new. Only the 50 used plans are
+written, in group order. On each line the first six integers are
+j, k, M and the three factor numerators. The two unused diagnostic
+fields are zero. The remaining j+1 fields are the steps in increasing
+t, each with the two numerators and hexadecimal word above, separated
+by commas. The price file consists of the 447 lines whose digest is
+given above. The exporter reads both files back through the
+[plan parser](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/generators/Uniform2754LateWeightedShare.py#L28-L40)
+and [tariff parser](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/generators/Uniform2754ChainLateProofDpSharedRows.py#L15-L28)
+and compares every field used.
+
+The [plan generator](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/generators/Uniform2754LateWeightedShare.py#L56-L95)
+emits one module per group. It uses the same M for all n in the group,
+and a separate opening ceiling for each n. The [tariff generator](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/generators/Uniform2754ChainLateProofDpSharedRows.py#L31-L82)
+uses n−1 for the Lean load index. For each triple it refers to that
+group's `bound` at n and the corresponding `packedReceipt`. There
+are 24 modules of tariff checks and one aggregate. The aggregate's
+`sharedSum` statement uses **89,133,172** ticks.
+
+| SHA-256 input | Digest |
+|---|---|
+| `LatePlans.txt` | `673b8464026efb663588bd068a4875538733261eb7e556b8dbf3ab007ab3cb85` |
+| Manifest of 75 modules above | `6f293ff0281f57da0020577641df93e6b2b15d2f31fdc2f10ebcac49199e8a4e` |
+| `Uniform2754ChainLateProofDpSharedRows.lean` | `308d97e8c7d9e1c1e8c8f7bbc97f3bf5cd46a5e2f02e00529ed39cacc98ce0b0` |
+
+Python 3.11 and 3.14 gave identical inputs and generated sources.
+All 1,762 steps and 447 price, ceiling and load references were
+checked against the exported records. These checks cover generation.
+The Lean proofs still need to be built. Keep this output separate
+from the [published tariff manifest](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3a8c00fb4b2fb21c84b35c868163ecc1b022b5ee/data/README.md#L30-L61)
+for the older allowance of 89,609,654 ticks.
+
 ### Optional check of the previous plans
 
 The separate command below takes a directory with `LatePlans.txt` and
