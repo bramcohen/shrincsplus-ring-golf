@@ -41,7 +41,7 @@ open Lean
 fixed by the types of the warm field and of `hA : (A : ℚ) / 10^9 ≤ T`. -/
 macro "warmRetainedAt% " A:term:max hA:term:max terminal:term:max room:term:max : term => do
   let warm := mkIdent `Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.WarmTail.warmRetained
-  let now := mkIdent `Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.Temperature.current
+  let now := mkIdent `Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.Temperature.selected
   `(retained_of_warm_terminal_at (A := $A) (hA := $hA) (fun {E} due => $warm $now due) $terminal $room)
 end BankLoad
 end
