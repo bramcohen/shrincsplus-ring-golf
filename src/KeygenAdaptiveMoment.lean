@@ -112,12 +112,13 @@ private theorem resample {X : Type} [Fintype X] [DecidableEq X] (x : X)
   rw [← Finset.univ_product_univ, Finset.expect_product, Finset.expect_product] at eq
   simpa using eq
 
-/-- The recursive price gives the exact exponential moment on any
-covering table, even if later queries depend on earlier answers. -/
-theorem table (p : OracleComp HashSpec α) (D : Finset Query)
-    (covers : footprint (liftM p : OracleComp World α) ⊆ D) (c : RCache) :
-    price r p (fun _ _ => 1) c =
-      𝔼 g, r ^ compBlocks (extend D c g) p := by
+/-- A terminal weight may read the return value. In particular at rate
+one, this averages a charge stored in the result rather than charging
+all queries of the computation. -/
+theorem table_weight (p : OracleComp HashSpec α) (D : Finset Query)
+    (covers : footprint (liftM p : OracleComp World α) ⊆ D) (c : RCache) (w : α → ℝ) :
+    price r p (fun x _ => w x) c =
+      𝔼 g, r ^ compBlocks (extend D c g) p * w (evalWithAnswerFn (extend D c g) p) := by
   induction p using OracleComp.inductionOn generalizing c with
   | pure a => simp
   | query_bind q k ih =>
@@ -130,8 +131,9 @@ theorem table (p : OracleComp HashSpec α) (D : Finset Query)
     have next (v : BitVec 256) : footprint (liftM (k v) : OracleComp World α) ⊆ D :=
       fun x hx => covers ((mem x).mpr (Or.inr ⟨v, hx⟩))
     change price r (hQuery q >>= k) _ c =
-      𝔼 g, r ^ (q.blocks + compBlocks (extend D c g) (k (extend D c g q)))
-    simp only [pow_add, ← Finset.mul_expect]
+      𝔼 g, r ^ (q.blocks + compBlocks (extend D c g) (k (extend D c g q))) *
+        w (evalWithAnswerFn (extend D c g) (k (extend D c g q)))
+    simp only [pow_add, mul_assoc, ← Finset.mul_expect]
     cases hit : c q with
     | some v =>
       have atq (g : D → BitVec 256) : extend D c g q = v := by simp [extend, hit]
@@ -140,7 +142,9 @@ theorem table (p : OracleComp HashSpec α) (D : Finset Query)
     | none =>
       rw [fresh_query _ _ _ _ hit]
       refine congrArg (r ^ q.blocks * ·) ?_
-      let f (g : D → BitVec 256) := r ^ compBlocks (extend D c g) (k (extend D c g q))
+      let f (g : D → BitVec 256) :=
+        r ^ compBlocks (extend D c g) (k (extend D c g q)) *
+          w (evalWithAnswerFn (extend D c g) (k (extend D c g q)))
       refine Eq.trans ?_ (resample ⟨q, hq⟩ f)
       apply Finset.expect_congr rfl
       intro v _
@@ -150,6 +154,14 @@ theorem table (p : OracleComp HashSpec α) (D : Finset Query)
       have atq : extend D c (Function.update g ⟨q,hq⟩ v) q = v := by
         simp [extend, hit, hq]
       simp only [f, extend_update D c g q hq hit v, atq]
+
+/-- The recursive price gives the exact exponential moment on any
+covering table, even if later queries depend on earlier answers. -/
+theorem table (p : OracleComp HashSpec α) (D : Finset Query)
+    (covers : footprint (liftM p : OracleComp World α) ⊆ D) (c : RCache) :
+    price r p (fun _ _ => 1) c =
+      𝔼 g, r ^ compBlocks (extend D c g) p := by
+  simpa using table_weight r p D covers c (fun _ => 1)
 
 end
 end Alias29.Contest.Adaptive
@@ -171,6 +183,7 @@ theorem Local.adaptive_iff {A : Type} {s : Submission} {b : Budget} {d : Plan A}
 #print axioms Adaptive.bind
 #print axioms Adaptive.bind_le
 #print axioms Adaptive.twice
+#print axioms Adaptive.table_weight
 #print axioms Adaptive.table
 #print axioms Local.adaptive_iff
 end Alias29.U2752.Keygen

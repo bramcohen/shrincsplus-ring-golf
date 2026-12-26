@@ -103,6 +103,10 @@ compression blocks and cycles. `output_sha256` always hashes just the
 output bytes. Run `python3 -B tools/test_rv_run.py` from the repository
 root to check these conventions with a small RV64 test program.
 
+For the [per-key diagnostic and exact Lean reduction](SigningMoments2752.md),
+keep a public test key fixed and vary both the message and the test
+function across trials.
+
 ## Measurements on the exported images
 
 All 128 honest runs accepted. All 384 one-bit changes were rejected.

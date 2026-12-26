@@ -2763,6 +2763,7 @@ globs = [
   "SiblingTransfer",
   "SiblingWide",
   "SiblingWrap",
+  "SignAdaptiveMoment",
   "SignAverageExample",
   "SignAverageMoment",
   "SignCounterBranches",
