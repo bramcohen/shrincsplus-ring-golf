@@ -10,7 +10,7 @@ cost page pinned to the exact offers:
 * it carries the EXACT offers `Oe : ExactOffers` and `hOe : OffersOK q Oe` (nonnegative payments
   and weights, supported successors with nonnegative outcome weights);
 * the offers of the receipt are `roundOffers Oe` (payment `ceiling`, item weight
-  `ceiling(2^20 wt) / 2^20`, shift and successors unchanged), so `R : Receipt q V (roundOffers Oe) G`;
+  `ceiling(wt)` with `wt` scaled by `2^20` like the payment, shift and successors unchanged), so `R : Receipt q V (roundOffers Oe) G`;
 * the cost page is `CstPhysV2 k q Oe`, built from the exact offers;
 * every other field is that of `CellTableC` (`ι C w ν Z L a b t16 hw0 .. hwid q V G st rs sc hroot
   hsc hL scalarLane`).
@@ -19,11 +19,11 @@ cost page pinned to the exact offers:
 clause `M : Product.Model q (roundOffers Oe) G (CstPhysV2 k q Oe)` (supplied by `modelRecurV2`)
 and the physical dominance `rootCost` against `CstPhysV2 k q Oe` as hypotheses.
 Generator contract (CandidateProduct.py:240-271): `Oe.exactItems j s` has one item per term of the
-generator's item list for state `s` at block `j`, in the same order, with the exact rational weight,
-shift and the 21 successors, and `Oe.exactPayment j s` is the payment in the generator's scaled
+generator's item list for state `s` at block `j`, in the same order, with the exact weight
+`Oe.wt = 2^20 * weight * share * part`, the shift and the successors, and `Oe.exactPayment j s` is the payment in the generator's scaled
 units. `roundOffers_items_length` and `roundOffers_payment` say the rounding is item for item (same
 count; shift and successors are unchanged by the definition of `roundOffers`, the weight is
-`ceiling(2^20 wt)/2^20`), so the receipt's items correspond to the generator's terms. Zero offers are excluded by the
+`ceiling(wt)`), so the receipt's items correspond to the generator's terms. Zero offers are excluded by the
 generator contract, not by `OffersOK`.
 The hypotheses are jointly satisfiable: as `CellTableC`, with `Oe` the offers of the generator.
 -/
@@ -34,6 +34,10 @@ open Finset Short2755.Primary.RootGame Short2755.Primary.RootGame.Alias29
 open Reentry Contacts Paths ChainCompact
 open scoped Classical BigOperators NNRat
 noncomputable section
+
+theorem roundOffers_items_length (Oe : ExactOffers) (j : ℕ) (s : Mix.State) :
+    ((roundOffers Oe).items j s).length = (Oe.exactItems j s).length := by
+  simp [roundOffers]
 
 theorem roundOffers_payment (Oe : ExactOffers) (j : ℕ) (s : Mix.State) :
     (roundOffers Oe).payment j s = ((⌈Oe.exactPayment j s⌉ : ℤ) : ℚ) := rfl
