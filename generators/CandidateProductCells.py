@@ -1,32 +1,33 @@
-"""Generate and check shared and per-cell Product CellTableC Lean modules across all 39 remaining cells.
+"""Generate and check shared and per-cell Product CellTableC / CellTableCV2 Lean modules across all 39 remaining cells.
 
 Covers the 39 Product cells in Band.fields after (6, 16) (u = 16 for q = 7..27 and u = 32 for
-q = 9..26) against Uniform2752FinalPProductCellTableC, targeting ~8 GB peak RAM per Lean module:
-  * Shared foundation (--shared):
+q = 9..26) against Uniform2752FinalPProductCellTableC and Uniform2752FinalPProductCellTableCV2,
+targeting ~8 GB peak RAM per Lean module:
+  * Shared foundation (--shared / --shared-v2):
       - src/Uniform2752FinalPProductCellCommon.lean: shared bank types (including sparse PairBank),
         eval% packed Mix.State rank banks for capN = min(q, 9) in {6, 7, 8, 9}, general-q guard
         fee evaluator, hex-packed CompactEdge unpacker, general-(q, u) rawOffers, cBank contract
         memoization and checkStepFast_to_checkStep bridge, polymorphic receiptOfCellChecks,
         polymorphic root-fiber carriers (CCell, nuCell, ZCell, hZCell), named status-(c) open
         hypothesis ScalarRootBound for q >= 9 roots k' >= 9, and CellTableC builders;
-      - src/Uniform2752FinalPProductEBankDefs.lean: hex-packed List Nat rank groups for all 234
-        active groups across shapes {0, 1, 2, 4, 5} (k <= 8, m <= 4), 128 eval% sub-banks, and
-        sharedEBank;
-      - src/Uniform2752FinalPProductEBank01..16.lean: 16 modules (8 eSub_eq decide +kernel lemmas
-        each, ~321 edges/module, ~6.9 GB peak);
-      - src/Uniform2752FinalPProductEBank.lean: zero-rw congruence assembly of sharedEBank_eq.
+      - src/Uniform2752FinalPProductCellCommonV2.lean: unrounded rational offer mirror
+        rawOffersExact / exactOffersOf, unconditional ceiling lemma rat_ceil_div_eq_ceilDiv_all,
+        zero-decide roundOffers_exactOffersOf_eq and offersOK_of_receipt, and polymorphic
+        CellTableCV2 constructors cellTableV2{Le8,Ge9}{Of,From}Receipt;
+      - src/Uniform2752FinalPProductEBankDefs.lean, EBank01..16.lean, EBank.lean: hex-packed
+        List Nat rank groups for all 234 active groups across shapes {0, 1, 2, 4, 5} (k <= 8,
+        m <= 4: 5,138 edges), 128 eval% sub-banks, and sharedEBank_eq (~6.9 GB peak).
   * Shared per-load guard banks (--gbanks Q ...):
-      - src/Uniform2752FinalPProductGBankQ{q}Defs.lean: 32 eval% guard sub-banks and gBankQ{q}
-        (shared between u = 16 and u = 32 at equal q);
-      - src/Uniform2752FinalPProductGBankQ{q}A.lean, GBankQ{q}B.lean: 16 gSub_eq lemmas each.
-  * Per-cell 5-module package (--cells Q_U ...):
-      - src/Uniform2752FinalPProductCell{q}_{u}Defs.lean: rad, quota, scalar0 (for q >= 9), and
-        eval% block banks bank11..bank0 (via transient VM cBank memoization);
-      - src/Uniform2752FinalPProductCell{q}_{u}StepA.lean: blocks j = 0..3 cBank + step checks;
-      - src/Uniform2752FinalPProductCell{q}_{u}StepB.lean: blocks j = 4..7 cBank + step checks;
-      - src/Uniform2752FinalPProductCell{q}_{u}StepC.lean: blocks j = 8..10 + wf_ok + guard_ok;
-      - src/Uniform2752FinalPProductCell{q}_{u}Data.lean: receipt{q}_{u}, cellTable{q}_{u}Of, and
-        cellTable{q}_{u} (taking named status-(c) hscalar : ScalarRootBound ... when q >= 9).
+      - src/Uniform2752FinalPProductGBankQ{q}{Defs,A,B}.lean (shared across u = 16 and u = 32).
+  * Per-cell packages:
+      - q <= 8 (batch a46: 7_16, 8_16): 5-module CellTableC package (Defs, StepA, StepB, StepC,
+        Data) plus additive zero-decide V2 wrapper Uniform2752FinalPProductCell{q}_{u}V2.lean;
+      - q >= 9 (batches a47..a52: 37 cells): 10-module CellTableCV2 package (Defs, StepA [j=0..2],
+        StepB1 [first half of j=3 cBank], StepB2 [second half of j=3 cBank + step_block_3],
+        StepC [j=4..5], StepD [j=6..7], StepE [j=8..9], StepF [j=10], StepG [wf + guard], Data),
+        capping every module at <= 443k shifts (< 11.5 GB RAM) and exporting Oe, hOe,
+        roundOffers_Oe, receipt : Receipt q V (roundOffers Oe) G, cellTableV2_{q}_{u}Of,
+        cellTableV2_{q}_{u}, and cellTable{q}_{u} := (cellTableV2_{q}_{u} hscalar).toC.
 """
 import argparse
 from collections import defaultdict
@@ -61,10 +62,63 @@ MAX_STEP_TERMS_PER_SLICE = 8000
 BATCH_SPECS = {
     "a46": {
         "shared": True,
+        "shared_v2": False,
+        "v2_upgrades": (),
         "gbanks": (7, 8),
         "cells": ((7, 16), (8, 16)),
+        "v2_cells": False,
+    },
+    "a47": {
+        "shared": False,
+        "shared_v2": True,
+        "v2_upgrades": ((7, 16), (8, 16)),
+        "gbanks": (9, 10, 11),
+        "cells": ((9, 16), (9, 32), (10, 16), (10, 32), (11, 16), (11, 32)),
+        "v2_cells": True,
+    },
+    "a48": {
+        "shared": False,
+        "shared_v2": False,
+        "v2_upgrades": (),
+        "gbanks": (12, 13, 14),
+        "cells": ((12, 16), (12, 32), (13, 16), (13, 32), (14, 16), (14, 32)),
+        "v2_cells": True,
+    },
+    "a49": {
+        "shared": False,
+        "shared_v2": False,
+        "v2_upgrades": (),
+        "gbanks": (15, 16, 17),
+        "cells": ((15, 16), (15, 32), (16, 16), (16, 32), (17, 16), (17, 32)),
+        "v2_cells": True,
+    },
+    "a50": {
+        "shared": False,
+        "shared_v2": False,
+        "v2_upgrades": (),
+        "gbanks": (18, 19, 20),
+        "cells": ((18, 16), (18, 32), (19, 16), (19, 32), (20, 16), (20, 32)),
+        "v2_cells": True,
+    },
+    "a51": {
+        "shared": False,
+        "shared_v2": False,
+        "v2_upgrades": (),
+        "gbanks": (21, 22, 23),
+        "cells": ((21, 16), (21, 32), (22, 16), (22, 32), (23, 16), (23, 32)),
+        "v2_cells": True,
+    },
+    "a52": {
+        "shared": False,
+        "shared_v2": False,
+        "v2_upgrades": (),
+        "gbanks": (24, 25, 26, 27),
+        "cells": ((24, 16), (24, 32), (25, 16), (25, 32), (26, 16), (26, 32), (27, 16)),
+        "v2_cells": True,
     },
 }
+
+ACTIVE_BATCHES = ("a46", "a47")
 
 
 def pad_panel_72(top, panel):
@@ -287,6 +341,8 @@ def compute_cell_store(q, u, survivors=None, edge_groups=None):
     o_pay = {}
     o_terms = {}
     o_items = {}
+    step_top = {}
+    step_panel = {}
 
     for s in supp_by_j[11]:
         k, x, y, h, w = s
@@ -354,6 +410,8 @@ def compute_cell_store(q, u, survivors=None, edge_groups=None):
             o_items[j, s] = tuple(items)
             if acc_top + (1 << 68) > (1 << STRIDE):
                 raise OverflowError(f"144-bit SIMD overflow at q={q}, u={u}, j={j}, s={s}")
+            step_top[j, s] = acc_top
+            step_panel[j, s] = acc_panel
             out_top = -(-acc_top >> 68)
             out_panel = ((acc_panel + ROUND_68) >> 68) & OUT_PANEL_MASK
             lanes = (out_top,) + tuple((out_panel >> (STRIDE * (r - 1))) & SLOT_MASK for r in range(1, 49))
@@ -372,25 +430,31 @@ def compute_cell_store(q, u, survivors=None, edge_groups=None):
         "guard_table": guard_table,
         "edge_groups": edge_groups,
         "V": v_page,
+        "V_pad": v_pad,
         "G_num": g_num,
         "G_den": g_den,
         "O_pay": o_pay,
         "O_terms": o_terms,
         "O_items": o_items,
+        "step_top": step_top,
+        "step_panel": step_panel,
     }
 
 
-def verify_cell_receipt(store):
+def verify_cell_receipt(store, full_unpacked=False):
     """Verify Receipt q V O G, pure-Nat offer/guard mirror equality, and exact (F, M0) outputs."""
     q = store["q"]
     u = store["u"]
     cap_n = store["cap_n"]
     supp_by_j = store["supp_by_j"]
     v_page = store["V"]
+    v_pad = store["V_pad"]
     g_num = store["G_num"]
     g_den = store["G_den"]
     o_pay = store["O_pay"]
     o_items = store["O_items"]
+    step_top = store["step_top"]
+    step_panel = store["step_panel"]
     radius = store["radius"]
 
     # 1. Verify pure-Nat Lean rawOffers mirror matches O_pay and O_terms on every state.
@@ -455,12 +519,18 @@ def verify_cell_receipt(store):
                                 for shift, p_n, p_d in mix:
                                     if p_n == 0:
                                         continue
-                                    wt = (
-                                        (w_n * s_n * p_n) * (1 << 20) + (w_d * s_d * p_d) - 1
-                                    ) // (w_d * s_d * p_d)
+                                    wt_num = (w_n * s_n * p_n) << 20
+                                    wt_den = w_d * s_d * p_d
+                                    if wt_num <= 0 or wt_den <= 0:
+                                        raise ValueError(
+                                            f"non-positive ExactOffers weight at q={q}, u={u}, j={j}, s={s}"
+                                        )
+                                    wt = (wt_num + wt_den - 1) // wt_den
                                     sim_terms.append((m, role, older, shift, wt))
             pay_num = drop_num * (40 ** n) * (111 ** (2 * (x + y)))
             pay_den = sel_den * (100 ** h) * (39 ** n) * (100 ** (2 * (x + y))) * (1 << (244 - prec))
+            if pay_den <= 0:
+                raise ValueError(f"non-positive ExactOffers payDen at q={q}, u={u}, j={j}, s={s}")
             sim_pay = (pay_num + pay_den - 1) // pay_den
             if sim_pay != o_pay[j, s] or tuple(sim_terms) != store["O_terms"][j, s]:
                 raise ValueError(f"Lean rawOffers mismatch at q={q}, u={u}, j={j}, s={s}")
@@ -480,17 +550,26 @@ def verify_cell_receipt(store):
             for r in range(48):
                 if v[r + 1] > v[r]:
                     raise ValueError(f"Receipt.anti failed at q={q}, u={u}, j={j}, s={s}, r={r}")
-            panel = sum(v[r] << (STRIDE * (r - 1)) for r in range(1, 49))
-            pad = pad_panel_72(v[0], panel)
-            for slot_k in range(PAD_TOTAL_SLOTS):
-                got = (pad >> (STRIDE * slot_k)) & SLOT_MASK
-                exp = v[0] if slot_k < 4 else v[min(48, slot_k - 3)]
-                if got != exp:
-                    raise ValueError(f"72-slot pad mismatch at q={q}, u={u}, j={j}, s={s}, k={slot_k}")
+            if full_unpacked:
+                pad = v_pad[j, s]
+                for slot_k in range(PAD_TOTAL_SLOTS):
+                    got = (pad >> (STRIDE * slot_k)) & SLOT_MASK
+                    exp = v[0] if slot_k < 4 else v[min(48, slot_k - 3)]
+                    if got != exp:
+                        raise ValueError(f"72-slot pad mismatch at q={q}, u={u}, j={j}, s={s}, k={slot_k}")
             if j == 11:
                 for r in range(49):
                     if g_num[s][r] > v[r] * g_den[s]:
                         raise ValueError(f"Receipt.last failed at q={q}, u={u}, s={s}, r={r}")
+            elif not full_unpacked:
+                s_top = step_top[j, s]
+                s_pan = step_panel[j, s]
+                if s_top + (1 << 68) > (1 << STRIDE) or s_top > (1 << 68) * v[0]:
+                    raise ValueError(f"Receipt.step lane 0 failed at q={q}, u={u}, j={j}, s={s}")
+                for r in range(1, 49):
+                    lane_sum = (s_pan >> (STRIDE * (r - 1))) & SLOT_MASK
+                    if lane_sum > (1 << 68) * v[r]:
+                        raise ValueError(f"Receipt.step failed at q={q}, u={u}, j={j}, s={s}, r={r}")
             else:
                 pay = o_pay[j, s]
                 step_sums = [pay] * 49
@@ -547,6 +626,15 @@ def verify_cell_receipt(store):
         raise ValueError(
             f"(F, M0) mismatch at ({q}, {u}): got ({fee_sum}, {mean_sum}), expected ({exp_fee}, {exp_mean})"
         )
+
+
+@cache
+def cached_verified_cell_store(q, u):
+    """Compute and fast-verify cell store (q, u) once per Python process."""
+    survivors, edge_groups = build_shared_shape_tables()
+    store = compute_cell_store(q, u, survivors, edge_groups)
+    verify_cell_receipt(store, full_unpacked=False)
+    return store
 
 
 def _emit_join_chain(slice_names):
@@ -3134,19 +3222,1289 @@ def emit_cell_modules(store):
     }
 
 
-def emit_bundle(shared=False, gbanks=(), cells=()):
-    """Emit the requested bundle of shared, GBank, and per-cell Lean modules."""
-    survivors, edge_groups = build_shared_shape_tables()
+def emit_common_v2_module():
+    """Emit src/Uniform2752FinalPProductCellCommonV2.lean (ExactOffers + CellTableCV2 bridge)."""
+    lines = [
+        "import Uniform2752FinalPProductCellCommon",
+        "import Uniform2752FinalPProductCellTableCV2",
+        "",
+        "/-!",
+        "Statement and proofs; built by the lead before landing.",
+        "",
+        "Generated by `python3 -B -m generators.CandidateProductCells`.",
+        "",
+        "Statement first. Version-2 exact unrounded rational offer mirror `rawOffersExact` and",
+        "`exactOffersOf`, unconditional ceiling bridge `rat_ceil_div_eq_ceilDiv_all`, zero-`decide`",
+        "rounding identity `roundOffers_exactOffersOf_eq : roundOffers (exactOffersOf ...) = offersOf ...`,",
+        "zero-`decide` admissibility bridge `offersOK_of_receipt : Receipt q V (offersOf ...) G → OffersOK q (exactOffersOf ...)`,",
+        "and polymorphic `Reentry.CellTableCV2 k i` constructors `cellTableV2{Le8,Ge9}{Of,From}Receipt`.",
+        "Namespace `Uniform2754.ChainDetailed.Product.CellCommon`.",
+        "Status of pieces:",
+        "* definitions and proved properties (status (a)): all definitions, `rat_ceil_div_eq_ceilDiv_all`,",
+        "  `rawOffersExact_round`, `roundOffers_exactOffersOf_eq`, `offersOK_of_receipt`, `receiptExactOf`,",
+        "  and `cellTableV2{Le8,Ge9}{Of,From}Receipt` (`q ≤ 8` cells take zero open inputs at `CellTableCV2`);",
+        "* open inputs (status (c), OPEN): for `q ≥ 9` cells on roots `k' = j.val + 1 ≥ 9` (`¬ (j.val < 8)`),",
+        "  `hscalar : ScalarRootBound k ν Z L`, plus `hfeeAt`, `M`, `rootCost` at `CellTableCV2.bounds`.",
+        "-/",
+        "set_option autoImplicit false",
+        "",
+        "namespace Uniform2754.ChainDetailed.Product.CellCommon",
+        "",
+        "set_option Elab.async false",
+        "",
+        "open Finset",
+        "open Uniform2754.ChainCompact",
+        "open Short2755.Primary.RootGame",
+        "open Short2755.Primary.RateAudit",
+        "open Short2755.Primary.RootGame.Alias29",
+        "set_option maxHeartbeats 20000000",
+        "set_option maxRecDepth 64000",
+        "set_option exponentiation.threshold 100000",
+        "",
+        "abbrev ExactRawTerm := ℕ × ℕ × ℕ × ℕ × ℕ × ℕ",
+        "",
+        "def roundExactTerm (tm : ExactRawTerm) : RawTerm :=",
+        "  (tm.1, tm.2.1, tm.2.2.1, tm.2.2.2.1, ceilDiv tm.2.2.2.2.1 tm.2.2.2.2.2)",
+        "",
+        "/-- Unrounded `(payNum, payDen)` and `(m, role, older, shift, wtNum, wtDen)` terms",
+        "    matching `generators/CandidateProduct.py:240-271` item-for-item (`wt = 2^20 * weight * share * part`). -/",
+        "def rawOffersExact (q u : ℕ) (rad : ℕ → ℕ → ℕ → ℕ) (quota : ℕ → List (ℕ × ℕ × ℕ))",
+        "    (j : ℕ) (s : Mix.State) : (ℕ × ℕ) × List ExactRawTerm :=",
+        "  let n := q - s.k - s.x - s.y - s.h",
+        "  let selP := selectionNum u j n s.w",
+        "  let sel := selP.1",
+        "  let selDen := selP.2",
+        "  let ad := alphaOf u j",
+        "  let aNum := ad.1",
+        "  let aDen := ad.2",
+        "  let prec := 40 + 12 * (10 - j) + 80",
+        "  let init : ℕ × ℕ × List ExactRawTerm := (0, 0, [])",
+        "  let res := sel.foldl (fun (st : ℕ × ℕ × List ExactRawTerm) z =>",
+        "    let t := st.1",
+        "    let dropAcc := st.2.1",
+        "    let acc := st.2.2",
+        "    if z = 0 then (t + 1, dropAcc, acc)",
+        "    else",
+        "      let inner := (List.range (s.h + 1)).foldl (fun (da : ℕ × List ExactRawTerm) l =>",
+        "        let m := t + l",
+        "        let rem := s.h - l",
+        "        if s.k + m > 8 ∨ m > 4 ∨ q - n + t > 9 then",
+        "          let termDrop := z * Nat.choose s.h l * 4 ^ l * 111 ^ rem *",
+        "            100 ^ (s.h - rem) * rad j s.k m",
+        "          (da.1 + termDrop, da.2)",
+        "        else",
+        "          let raw : List (ℕ × ℕ × ℕ) :=",
+        "            if t = 1 ∧ l = 0 then",
+        "              [(0, (n - s.w) * aNum * 40, aDen * 39), (1, s.w * aNum * 40, aDen * 39)]",
+        "            else",
+        "              let mult := if l ≥ 2 then 4 ^ l else 1",
+        "              [(if l = 1 then 2 else 0, z * Nat.choose s.h l * 40 ^ m * mult, selDen * 39 ^ m)]",
+        "          let maxW := min q 9 - s.k - s.x - s.y - m",
+        "          let chord : List (ℕ × ℕ × ℕ) :=",
+        "            if 3 ≤ j ∧ j ≤ 9 ∧ 0 < rem ∧ rem < maxW then",
+        "              [(0, maxW - rem, maxW), (maxW, rem, maxW)]",
+        "            else [(rem, 1, 1)]",
+        "          let mix : List (ℕ × ℕ × ℕ) :=",
+        "            if j = 3 then quota (min q (q - n + s.w + t)) else [(0, 1, 1)]",
+        "          let tA' := raw.foldl (fun a1 rw0 =>",
+        "            if rw0.2.1 = 0 then a1 else",
+        "            chord.foldl (fun a2 ch =>",
+        "              if ch.2.1 = 0 then a2 else",
+        "              mix.foldl (fun a3 mx =>",
+        "                if mx.2.1 = 0 then a3 else",
+        "                let wtNum := (rw0.2.1 * ch.2.1 * mx.2.1) <<< 20",
+        "                let wtDen := rw0.2.2 * ch.2.2 * mx.2.2",
+        "                (m, rw0.1, ch.1, mx.1, wtNum, wtDen) :: a3) a2) a1) da.2",
+        "          (da.1, tA')) (dropAcc, acc)",
+        "      (t + 1, inner.1, inner.2)) init",
+        "  let payNum := res.2.1 * 40 ^ n * 111 ^ (2 * (s.x + s.y))",
+        "  let payDen := selDen * 100 ^ s.h * 39 ^ n * 100 ^ (2 * (s.x + s.y)) * 2 ^ (244 - prec)",
+        "  ((payNum, payDen), res.2.2.reverse)",
+        "",
+        "private theorem foldl_hom {α β γ : Type} (h : α → β) (f : α → γ → α) (g : β → γ → β)",
+        "    (hstep : ∀ a c, h (f a c) = g (h a) c) :",
+        "    ∀ (xs : List γ) (a : α), h (xs.foldl f a) = xs.foldl g (h a)",
+        "  | [], _ => rfl",
+        "  | c :: cs, a => by",
+        "      change h (cs.foldl f (f a c)) = cs.foldl g (g (h a) c)",
+        "      rw [← hstep a c]",
+        "      exact foldl_hom h f g hstep cs (f a c)",
+        "",
+        "private theorem mix_foldl_round (m role older w1 d1 s1 e1 : ℕ)",
+        "    (mix : List (ℕ × ℕ × ℕ)) (a3 : List ExactRawTerm) :",
+        "    (mix.foldl (fun acc mx =>",
+        "      if mx.2.1 = 0 then acc else",
+        "      let wtNum := (w1 * s1 * mx.2.1) <<< 20",
+        "      let wtDen := d1 * e1 * mx.2.2",
+        "      (m, role, older, mx.1, wtNum, wtDen) :: acc) a3).map roundExactTerm =",
+        "    mix.foldl (fun acc mx =>",
+        "      if mx.2.1 = 0 then acc else",
+        "      let wt := ceilDiv ((w1 * s1 * mx.2.1) <<< 20) (d1 * e1 * mx.2.2)",
+        "      (m, role, older, mx.1, wt) :: acc) (a3.map roundExactTerm) := by",
+        "  refine foldl_hom (List.map roundExactTerm) _ _ (fun acc mx => ?_) mix a3",
+        "  dsimp only",
+        "  by_cases h0 : mx.2.1 = 0",
+        "  · rw [if_pos h0, if_pos h0] <;> rfl",
+        "  · rw [if_neg h0, if_neg h0] <;> rfl",
+        "",
+        "private theorem chord_foldl_round (m role w1 d1 : ℕ)",
+        "    (chord mix : List (ℕ × ℕ × ℕ)) (a2 : List ExactRawTerm) :",
+        "    (chord.foldl (fun acc ch =>",
+        "      if ch.2.1 = 0 then acc else",
+        "      mix.foldl (fun a3 mx =>",
+        "        if mx.2.1 = 0 then a3 else",
+        "        let wtNum := (w1 * ch.2.1 * mx.2.1) <<< 20",
+        "        let wtDen := d1 * ch.2.2 * mx.2.2",
+        "        (m, role, ch.1, mx.1, wtNum, wtDen) :: a3) acc) a2).map roundExactTerm =",
+        "    chord.foldl (fun acc ch =>",
+        "      if ch.2.1 = 0 then acc else",
+        "      mix.foldl (fun a3 mx =>",
+        "        if mx.2.1 = 0 then a3 else",
+        "        let wt := ceilDiv ((w1 * ch.2.1 * mx.2.1) <<< 20) (d1 * ch.2.2 * mx.2.2)",
+        "        (m, role, ch.1, mx.1, wt) :: a3) acc) (a2.map roundExactTerm) := by",
+        "  refine foldl_hom (List.map roundExactTerm) _ _ (fun acc ch => ?_) chord a2",
+        "  dsimp only",
+        "  by_cases h0 : ch.2.1 = 0",
+        "  · rw [if_pos h0, if_pos h0] <;> rfl",
+        "  · rw [if_neg h0, if_neg h0]",
+        "    exact mix_foldl_round m role ch.1 w1 d1 ch.2.1 ch.2.2 mix acc",
+        "",
+        "private theorem raw_foldl_round (m : ℕ)",
+        "    (raw chord mix : List (ℕ × ℕ × ℕ)) (a1 : List ExactRawTerm) :",
+        "    (raw.foldl (fun acc rw0 =>",
+        "      if rw0.2.1 = 0 then acc else",
+        "      chord.foldl (fun a2 ch =>",
+        "        if ch.2.1 = 0 then a2 else",
+        "        mix.foldl (fun a3 mx =>",
+        "          if mx.2.1 = 0 then a3 else",
+        "          let wtNum := (rw0.2.1 * ch.2.1 * mx.2.1) <<< 20",
+        "          let wtDen := rw0.2.2 * ch.2.2 * mx.2.2",
+        "          (m, rw0.1, ch.1, mx.1, wtNum, wtDen) :: a3) a2) acc) a1).map roundExactTerm =",
+        "    raw.foldl (fun acc rw0 =>",
+        "      if rw0.2.1 = 0 then acc else",
+        "      chord.foldl (fun a2 ch =>",
+        "        if ch.2.1 = 0 then a2 else",
+        "        mix.foldl (fun a3 mx =>",
+        "          if mx.2.1 = 0 then a3 else",
+        "          let wt := ceilDiv ((rw0.2.1 * ch.2.1 * mx.2.1) <<< 20) (rw0.2.2 * ch.2.2 * mx.2.2)",
+        "          (m, rw0.1, ch.1, mx.1, wt) :: a3) a2) acc) (a1.map roundExactTerm) := by",
+        "  refine foldl_hom (List.map roundExactTerm) _ _ (fun acc rw0 => ?_) raw a1",
+        "  dsimp only",
+        "  by_cases h0 : rw0.2.1 = 0",
+        "  · rw [if_pos h0, if_pos h0] <;> rfl",
+        "  · rw [if_neg h0, if_neg h0]",
+        "    exact chord_foldl_round m rw0.1 rw0.2.1 rw0.2.2 chord mix acc",
+        "",
+        "private def mapDA (da : ℕ × List ExactRawTerm) : ℕ × List RawTerm :=",
+        "  (da.1, da.2.map roundExactTerm)",
+        "",
+        "private def mapST (st : ℕ × ℕ × List ExactRawTerm) : ℕ × ℕ × List RawTerm :=",
+        "  (st.1, st.2.1, st.2.2.map roundExactTerm)",
+        "",
+        "theorem rawOffersExact_round (q u : ℕ)",
+        "    (rad : ℕ → ℕ → ℕ → ℕ) (quota : ℕ → List (ℕ × ℕ × ℕ))",
+        "    (j : ℕ) (s : Mix.State) :",
+        "    ceilDiv (rawOffersExact q u rad quota j s).1.1 (rawOffersExact q u rad quota j s).1.2 =",
+        "      (rawOffers q u rad quota j s).1 ∧",
+        "    ((rawOffersExact q u rad quota j s).2).map roundExactTerm =",
+        "      (rawOffers q u rad quota j s).2 := by",
+        "  let n := q - s.k - s.x - s.y - s.h",
+        "  let selP := selectionNum u j n s.w",
+        "  let sel := selP.1",
+        "  let selDen := selP.2",
+        "  let ad := alphaOf u j",
+        "  let aNum := ad.1",
+        "  let aDen := ad.2",
+        "  let prec := 40 + 12 * (10 - j) + 80",
+        "  let stepInnerE (t z : ℕ) (da : ℕ × List ExactRawTerm) (l : ℕ) : ℕ × List ExactRawTerm :=",
+        "    let m := t + l",
+        "    let rem := s.h - l",
+        "    if s.k + m > 8 ∨ m > 4 ∨ q - n + t > 9 then",
+        "      let termDrop := z * Nat.choose s.h l * 4 ^ l * 111 ^ rem *",
+        "        100 ^ (s.h - rem) * rad j s.k m",
+        "      (da.1 + termDrop, da.2)",
+        "    else",
+        "      let raw : List (ℕ × ℕ × ℕ) :=",
+        "        if t = 1 ∧ l = 0 then",
+        "          [(0, (n - s.w) * aNum * 40, aDen * 39), (1, s.w * aNum * 40, aDen * 39)]",
+        "        else",
+        "          let mult := if l ≥ 2 then 4 ^ l else 1",
+        "          [(if l = 1 then 2 else 0, z * Nat.choose s.h l * 40 ^ m * mult, selDen * 39 ^ m)]",
+        "      let maxW := min q 9 - s.k - s.x - s.y - m",
+        "      let chord : List (ℕ × ℕ × ℕ) :=",
+        "        if 3 ≤ j ∧ j ≤ 9 ∧ 0 < rem ∧ rem < maxW then",
+        "          [(0, maxW - rem, maxW), (maxW, rem, maxW)]",
+        "        else [(rem, 1, 1)]",
+        "      let mix : List (ℕ × ℕ × ℕ) :=",
+        "        if j = 3 then quota (min q (q - n + s.w + t)) else [(0, 1, 1)]",
+        "      let tA' := raw.foldl (fun a1 rw0 =>",
+        "        if rw0.2.1 = 0 then a1 else",
+        "        chord.foldl (fun a2 ch =>",
+        "          if ch.2.1 = 0 then a2 else",
+        "          mix.foldl (fun a3 mx =>",
+        "            if mx.2.1 = 0 then a3 else",
+        "            let wtNum := (rw0.2.1 * ch.2.1 * mx.2.1) <<< 20",
+        "            let wtDen := rw0.2.2 * ch.2.2 * mx.2.2",
+        "            (m, rw0.1, ch.1, mx.1, wtNum, wtDen) :: a3) a2) a1) da.2",
+        "      (da.1, tA')",
+        "  let stepInnerR (t z : ℕ) (da : ℕ × List RawTerm) (l : ℕ) : ℕ × List RawTerm :=",
+        "    let m := t + l",
+        "    let rem := s.h - l",
+        "    if s.k + m > 8 ∨ m > 4 ∨ q - n + t > 9 then",
+        "      let termDrop := z * Nat.choose s.h l * 4 ^ l * 111 ^ rem *",
+        "        100 ^ (s.h - rem) * rad j s.k m",
+        "      (da.1 + termDrop, da.2)",
+        "    else",
+        "      let raw : List (ℕ × ℕ × ℕ) :=",
+        "        if t = 1 ∧ l = 0 then",
+        "          [(0, (n - s.w) * aNum * 40, aDen * 39), (1, s.w * aNum * 40, aDen * 39)]",
+        "        else",
+        "          let mult := if l ≥ 2 then 4 ^ l else 1",
+        "          [(if l = 1 then 2 else 0, z * Nat.choose s.h l * 40 ^ m * mult, selDen * 39 ^ m)]",
+        "      let maxW := min q 9 - s.k - s.x - s.y - m",
+        "      let chord : List (ℕ × ℕ × ℕ) :=",
+        "        if 3 ≤ j ∧ j ≤ 9 ∧ 0 < rem ∧ rem < maxW then",
+        "          [(0, maxW - rem, maxW), (maxW, rem, maxW)]",
+        "        else [(rem, 1, 1)]",
+        "      let mix : List (ℕ × ℕ × ℕ) :=",
+        "        if j = 3 then quota (min q (q - n + s.w + t)) else [(0, 1, 1)]",
+        "      let tA' := raw.foldl (fun a1 rw0 =>",
+        "        if rw0.2.1 = 0 then a1 else",
+        "        chord.foldl (fun a2 ch =>",
+        "          if ch.2.1 = 0 then a2 else",
+        "          mix.foldl (fun a3 mx =>",
+        "            if mx.2.1 = 0 then a3 else",
+        "            let wt := ceilDiv ((rw0.2.1 * ch.2.1 * mx.2.1) <<< 20) (rw0.2.2 * ch.2.2 * mx.2.2)",
+        "            (m, rw0.1, ch.1, mx.1, wt) :: a3) a2) a1) da.2",
+        "      (da.1, tA')",
+        "  have hInner : ∀ (t z : ℕ) (da0 : ℕ × List ExactRawTerm),",
+        "      mapDA ((List.range (s.h + 1)).foldl (stepInnerE t z) da0) =",
+        "      (List.range (s.h + 1)).foldl (stepInnerR t z) (mapDA da0) := by",
+        "    intro t z da0",
+        "    refine foldl_hom mapDA (stepInnerE t z) (stepInnerR t z) (fun da l => ?_)",
+        "      (List.range (s.h + 1)) da0",
+        "    dsimp only [stepInnerE, stepInnerR]",
+        "    by_cases hdrop : s.k + (t + l) > 8 ∨ t + l > 4 ∨ q - n + t > 9",
+        "    · rw [if_pos hdrop, if_pos hdrop] <;> rfl",
+        "    · rw [if_neg hdrop, if_neg hdrop]",
+        "      exact Prod.ext rfl (raw_foldl_round (t + l) _ _ _ da.2)",
+        "  let stepOuterE (st : ℕ × ℕ × List ExactRawTerm) (z : ℕ) : ℕ × ℕ × List ExactRawTerm :=",
+        "    let t := st.1",
+        "    let dropAcc := st.2.1",
+        "    let acc := st.2.2",
+        "    if z = 0 then (t + 1, dropAcc, acc)",
+        "    else",
+        "      let inner := (List.range (s.h + 1)).foldl (stepInnerE t z) (dropAcc, acc)",
+        "      (t + 1, inner.1, inner.2)",
+        "  let stepOuterR (st : ℕ × ℕ × List RawTerm) (z : ℕ) : ℕ × ℕ × List RawTerm :=",
+        "    let t := st.1",
+        "    let dropAcc := st.2.1",
+        "    let acc := st.2.2",
+        "    if z = 0 then (t + 1, dropAcc, acc)",
+        "    else",
+        "      let inner := (List.range (s.h + 1)).foldl (stepInnerR t z) (dropAcc, acc)",
+        "      (t + 1, inner.1, inner.2)",
+        "  let initE : ℕ × ℕ × List ExactRawTerm := (0, 0, [])",
+        "  let initR : ℕ × ℕ × List RawTerm := (0, 0, [])",
+        "  let resE := sel.foldl stepOuterE initE",
+        "  let resR := sel.foldl stepOuterR initR",
+        "  have hres : mapST resE = resR := by",
+        "    exact foldl_hom mapST stepOuterE stepOuterR (fun st z => by",
+        "      dsimp only [stepOuterE, stepOuterR]",
+        "      by_cases hz : z = 0",
+        "      · rw [if_pos hz, if_pos hz] <;> rfl",
+        "      · rw [if_neg hz, if_neg hz]",
+        "        have hi := hInner st.1 z (st.2.1, st.2.2)",
+        "        exact Prod.ext rfl (Prod.ext (congrArg Prod.fst hi) (congrArg Prod.snd hi)))",
+        "      sel initE",
+        "  have hdrop_eq : resE.2.1 = resR.2.1 := congrArg (fun p => p.2.1) hres",
+        "  have hacc_eq : resE.2.2.map roundExactTerm = resR.2.2 := congrArg (fun p => p.2.2) hres",
+        "  let payDen := selDen * 100 ^ s.h * 39 ^ n * 100 ^ (2 * (s.x + s.y)) * 2 ^ (244 - prec)",
+        "  have hpay_eq :",
+        "      ceilDiv (resE.2.1 * 40 ^ n * 111 ^ (2 * (s.x + s.y))) payDen =",
+        "      ceilDiv (resR.2.1 * 40 ^ n * 111 ^ (2 * (s.x + s.y))) payDen :=",
+        "    congrArg (fun d => ceilDiv (d * 40 ^ n * 111 ^ (2 * (s.x + s.y))) payDen) hdrop_eq",
+        "  have hrev_eq : resE.2.2.reverse.map roundExactTerm = resR.2.2.reverse := by",
+        "    rw [List.map_reverse, hacc_eq]",
+        "  exact ⟨hpay_eq, hrev_eq⟩",
+        "",
+        "/-! ### Exact Rational Ceiling Bridge and Zero-`decide` `ExactOffers` / `CellTableCV2` Constructors -/",
+        "",
+        "open scoped Classical",
+        "noncomputable section",
+        "",
+        "/-- Unconditional equality `((⌈(A : ℚ) / (B : ℚ)⌉ : ℤ) : ℚ) = (ceilDiv A B : ℚ)` for all `A, B : ℕ`. -/",
+        "theorem rat_ceil_div_eq_ceilDiv_all (A B : ℕ) :",
+        "    ((⌈(A : ℚ) / (B : ℚ)⌉ : ℤ) : ℚ) = (ceilDiv A B : ℚ) := by",
+        "  rcases Nat.eq_zero_or_pos B with rfl | hB",
+        "  · have hd : ceilDiv A 0 = 0 := by simp [ceilDiv]",
+        "    have hq0 : (A : ℚ) / ((0 : ℕ) : ℚ) = 0 := by simp",
+        "    have hc0 : ⌈(0 : ℚ)⌉ = (0 : ℤ) := Int.ceil_eq_iff.mpr ⟨by norm_num, by norm_num⟩",
+        "    rw [hd, hq0, hc0]",
+        "    norm_num",
+        "  · rcases Nat.eq_zero_or_pos A with rfl | hA",
+        "    · have hd : ceilDiv 0 B = 0 := by",
+        "        unfold ceilDiv",
+        "        exact Nat.div_eq_of_lt (by omega)",
+        "      have hq0 : ((0 : ℕ) : ℚ) / (B : ℚ) = 0 := by simp",
+        "      have hc0 : ⌈(0 : ℚ)⌉ = (0 : ℤ) := Int.ceil_eq_iff.mpr ⟨by norm_num, by norm_num⟩",
+        "      rw [hd, hq0, hc0]",
+        "      norm_num",
+        "    · have hle : A ≤ B * ceilDiv A B := by",
+        "        have he := Nat.div_add_mod (A + B - 1) B",
+        "        have hz := Nat.mod_lt (A + B - 1) hB",
+        "        unfold ceilDiv",
+        "        omega",
+        "      have hpos : 0 < ceilDiv A B := by",
+        "        rcases Nat.eq_zero_or_pos (ceilDiv A B) with h0 | hp",
+        "        · rw [h0, Nat.mul_zero] at hle",
+        "          omega",
+        "        · exact hp",
+        "      obtain ⟨k, hk⟩ : ∃ k, ceilDiv A B = k + 1 := ⟨ceilDiv A B - 1, by omega⟩",
+        "      have hlt : B * k < A := by",
+        "        have he := Nat.div_add_mod (A + B - 1) B",
+        "        have hce : (A + B - 1) / B = k + 1 := by simpa [ceilDiv] using hk",
+        "        have hmul : B * (k + 1) = B * k + B := by ring",
+        "        rw [hce, hmul] at he",
+        "        omega",
+        "      have hBq : (0 : ℚ) < (B : ℚ) := by exact_mod_cast hB",
+        "      have hc : ⌈(A : ℚ) / (B : ℚ)⌉ = ((k + 1 : ℕ) : ℤ) := by",
+        "        rw [Int.ceil_eq_iff]",
+        "        constructor",
+        "        · rw [lt_div_iff₀ hBq]",
+        "          have hltQ : ((B * k : ℕ) : ℚ) < (A : ℚ) := by exact_mod_cast hlt",
+        "          push_cast at hltQ",
+        "          have heq1 : ((((k + 1 : ℕ) : ℤ) : ℚ) - 1) * (B : ℚ) = (B : ℚ) * (k : ℚ) := by",
+        "            push_cast; ring",
+        "          rw [heq1]",
+        "          exact hltQ",
+        "        · rw [div_le_iff₀ hBq]",
+        "          rw [hk] at hle",
+        "          have hleQ : (A : ℚ) ≤ ((B * (k + 1) : ℕ) : ℚ) := by exact_mod_cast hle",
+        "          push_cast at hleQ",
+        "          have heq2 : ((((k + 1 : ℕ) : ℤ) : ℚ)) * (B : ℚ) = (B : ℚ) * ((k : ℚ) + 1) := by",
+        "            push_cast; ring",
+        "          rw [heq2]",
+        "          exact hleQ",
+        "      rw [hc, hk]",
+        "      push_cast",
+        "      rfl",
+        "",
+        "def mkExactItemOf (eBank : EdgeBank) (sh : ℕ) (s : Mix.State) (tm : ExactRawTerm) : Item where",
+        "  wt := (tm.2.2.2.2.1 : ℚ) / (tm.2.2.2.2.2 : ℚ)",
+        "  shift := tm.2.2.2.1",
+        "  succ := (eBank.get (groupIdx sh tm.2.1 s.k tm.1)).map fun e =>",
+        "    (nextStateKXY s.k s.x s.y tm.1 tm.2.2.1 e, edgeVec e)",
+        "",
+        "/-- Exact unrounded `ExactOffers` built directly from `rawOffersExact`. -/",
+        "def exactOffersOf (q u : ℕ) (rad : ℕ → ℕ → ℕ → ℕ) (quota : ℕ → List (ℕ × ℕ × ℕ))",
+        "    (eBank : EdgeBank) : ExactOffers where",
+        "  exactPayment j s :=",
+        "    let p := (rawOffersExact q u rad quota j s).1",
+        "    (p.1 : ℚ) / (p.2 : ℚ)",
+        "  exactItems j s :=",
+        "    (rawOffersExact q u rad quota j s).2.map (mkExactItemOf eBank (shapeOf u j) s)",
+        "",
+        "theorem mkExactItemOf_round (eBank : EdgeBank) (sh : ℕ) (s : Mix.State) (tm : ExactRawTerm) :",
+        "    { mkExactItemOf eBank sh s tm with",
+        "      wt := ((⌈(mkExactItemOf eBank sh s tm).wt⌉ : ℤ) : ℚ) } =",
+        "    mkItemOf eBank sh s (roundExactTerm tm) := by",
+        "  unfold mkExactItemOf mkItemOf roundExactTerm",
+        "  dsimp only",
+        "  rw [rat_ceil_div_eq_ceilDiv_all]",
+        "",
+        "/-- Zero-`decide` identity pinning `roundOffers (exactOffersOf ...)` to `offersOf ...`. -/",
+        "theorem roundOffers_exactOffersOf_eq (q u : ℕ)",
+        "    (rad : ℕ → ℕ → ℕ → ℕ) (quota : ℕ → List (ℕ × ℕ × ℕ)) (eBank : EdgeBank) :",
+        "    roundOffers (exactOffersOf q u rad quota eBank) = offersOf q u rad quota eBank := by",
+        "  have hpay : (fun j s =>",
+        "      ((⌈((rawOffersExact q u rad quota j s).1.1 : ℚ) /",
+        "         ((rawOffersExact q u rad quota j s).1.2 : ℚ)⌉ : ℤ) : ℚ)) =",
+        "      (fun j s => ((rawOffers q u rad quota j s).1 : ℚ)) := by",
+        "    funext j s",
+        "    rw [rat_ceil_div_eq_ceilDiv_all, (rawOffersExact_round q u rad quota j s).1]",
+        "  have hitems : (fun j s =>",
+        "      ((rawOffersExact q u rad quota j s).2.map (mkExactItemOf eBank (shapeOf u j) s)).map",
+        "        (fun it => { it with wt := ((⌈it.wt⌉ : ℤ) : ℚ) })) =",
+        "      (fun j s => (rawOffers q u rad quota j s).2.map (mkItemOf eBank (shapeOf u j) s)) := by",
+        "    funext j s",
+        "    rw [List.map_map]",
+        "    have hcomp : ((fun it : Item => { it with wt := ((⌈it.wt⌉ : ℤ) : ℚ) }) ∘",
+        "        mkExactItemOf eBank (shapeOf u j) s) =",
+        "        (mkItemOf eBank (shapeOf u j) s ∘ roundExactTerm) := by",
+        "      funext tm",
+        "      exact mkExactItemOf_round eBank (shapeOf u j) s tm",
+        "    rw [hcomp, ← List.map_map, (rawOffersExact_round q u rad quota j s).2]",
+        "  exact congrArg₂ Offers.mk hpay hitems",
+        "",
+        "/-- Zero-`decide` derivation of `OffersOK q (exactOffersOf ...)` from `Receipt.wt`. -/",
+        "theorem offersOK_of_receipt {q u : ℕ}",
+        "    {rad : ℕ → ℕ → ℕ → ℕ} {quota : ℕ → List (ℕ × ℕ × ℕ)}",
+        "    {eBank : EdgeBank} {V : ChainDetailed.Page} {G : Mix.State → ℕ → ℚ}",
+        "    (R : Receipt q V (offersOf q u rad quota eBank) G) :",
+        "    OffersOK q (exactOffersOf q u rad quota eBank) := by",
+        "  intro j hj s hs",
+        "  refine ⟨?_, ?_⟩",
+        "  · unfold exactOffersOf",
+        "    dsimp only",
+        "    exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)",
+        "  · intro it hit",
+        "    unfold exactOffersOf at hit",
+        "    dsimp only at hit",
+        "    rw [List.mem_map] at hit",
+        "    rcases hit with ⟨tm, htm, rfl⟩",
+        "    refine ⟨?_, ?_⟩",
+        "    · unfold mkExactItemOf",
+        "      dsimp only",
+        "      exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)",
+        "    · have htm_r : roundExactTerm tm ∈ (rawOffers q u rad quota j s).2 := by",
+        "        rw [← (rawOffersExact_round q u rad quota j s).2]",
+        "        exact List.mem_map.mpr ⟨tm, htm, rfl⟩",
+        "      have hit_r : mkItemOf eBank (shapeOf u j) s (roundExactTerm tm) ∈",
+        "          (offersOf q u rad quota eBank).items j s := by",
+        "        unfold offersOf",
+        "        dsimp only",
+        "        exact List.mem_map.mpr ⟨roundExactTerm tm, htm_r, rfl⟩",
+        "      exact (R.wt j hj s hs _ hit_r).2",
+        "",
+        "theorem receiptExactOf {q u : ℕ}",
+        "    {rad : ℕ → ℕ → ℕ → ℕ} {quota : ℕ → List (ℕ × ℕ × ℕ)}",
+        "    {eBank : EdgeBank} {V : ChainDetailed.Page} {G : Mix.State → ℕ → ℚ}",
+        "    (R0 : Receipt q V (offersOf q u rad quota eBank) G) :",
+        "    Receipt q V (roundOffers (exactOffersOf q u rad quota eBank)) G := by",
+        "  rw [roundOffers_exactOffersOf_eq]",
+        "  exact R0",
+        "",
+        "def cellTableV2Le8OfReceipt (k : Fin 3) (i : Fin 28) {q u : ℕ} (hq8 : q ≤ 8)",
+        "    {rad : ℕ → ℕ → ℕ → ℕ} {quota : ℕ → List (ℕ × ℕ × ℕ)} {eBank : EdgeBank}",
+        "    {V : ChainDetailed.Page} {G : Mix.State → ℕ → ℚ}",
+        "    (R0 : Receipt q V (offersOf q u rad quota eBank) G) {C : Type} [Fintype C]",
+        "    (ν : Fin q → Short2755.Primary.RateAudit.Law C)",
+        "    (Z : Fin q → C → ℚ) (hZ : ∀ j c, 0 ≤ Z j c) : Reentry.CellTableCV2 k i where",
+        "  ι := Fin q",
+        "  C := C",
+        "  finι := inferInstance",
+        "  finC := inferInstance",
+        "  w := wRoot (Event.width k) q",
+        "  ν := ν",
+        "  Z := Z",
+        "  L := LRootLe8 (Event.width k) q V",
+        "  a := aOf k",
+        "  b := bOf k",
+        "  t16 := t16Of k",
+        "  hw0 := hw0Root (Event.width k) q",
+        "  hZ := hZ",
+        "  ha := haOf k",
+        "  hb := hbOf k",
+        "  hab := habOf k",
+        "  ht := ht16Of k",
+        "  hwid := hwidOf k",
+        "  q := q",
+        "  V := V",
+        "  Oe := exactOffersOf q u rad quota eBank",
+        "  hOe := offersOK_of_receipt R0",
+        "  G := G",
+        "  R := receiptExactOf R0",
+        "  st := fun _ => True",
+        "  rs := rsRoot",
+        "  sc := scRoot (Event.width k) q",
+        "  hroot := fun j _ => hroot_of_lt8 j (lt_of_lt_of_le j.isLt hq8)",
+        "  hsc := fun j _ => hscRoot (Event.width k) q j",
+        "  hL := fun _ _ _ => rfl",
+        "  scalarLane := fun _ h => (h trivial).elim",
+        "",
+        "def cellTableV2Le8FromReceipt (k : Fin 3) (i : Fin 28) {q u : ℕ} (hq8 : q ≤ 8)",
+        "    {rad : ℕ → ℕ → ℕ → ℕ} {quota : ℕ → List (ℕ × ℕ × ℕ)} {eBank : EdgeBank}",
+        "    {V : ChainDetailed.Page} {G : Mix.State → ℕ → ℚ}",
+        "    (R0 : Receipt q V (offersOf q u rad quota eBank) G) : Reentry.CellTableCV2 k i :=",
+        "  cellTableV2Le8OfReceipt k i hq8 R0 (νCell k) (ZCell k) (hZCell k)",
+        "",
+        "def cellTableV2Ge9OfReceipt (k : Fin 3) (i : Fin 28) {q u : ℕ} (scalar0 : ℕ → ℕ)",
+        "    {rad : ℕ → ℕ → ℕ → ℕ} {quota : ℕ → List (ℕ × ℕ × ℕ)} {eBank : EdgeBank}",
+        "    {V : ChainDetailed.Page} {G : Mix.State → ℕ → ℚ}",
+        "    (R0 : Receipt q V (offersOf q u rad quota eBank) G) {C : Type} [Fintype C]",
+        "    (ν : Fin q → Short2755.Primary.RateAudit.Law C)",
+        "    (Z : Fin q → C → ℚ) (hZ : ∀ j c, 0 ≤ Z j c)",
+        "    (hscalar : ScalarRootBound k ν Z (LRootGe9 (Event.width k) q V scalar0)) :",
+        "    Reentry.CellTableCV2 k i where",
+        "  ι := Fin q",
+        "  C := C",
+        "  finι := inferInstance",
+        "  finC := inferInstance",
+        "  w := wRoot (Event.width k) q",
+        "  ν := ν",
+        "  Z := Z",
+        "  L := LRootGe9 (Event.width k) q V scalar0",
+        "  a := aOf k",
+        "  b := bOf k",
+        "  t16 := t16Of k",
+        "  hw0 := hw0Root (Event.width k) q",
+        "  hZ := hZ",
+        "  ha := haOf k",
+        "  hb := hbOf k",
+        "  hab := habOf k",
+        "  ht := ht16Of k",
+        "  hwid := hwidOf k",
+        "  q := q",
+        "  V := V",
+        "  Oe := exactOffersOf q u rad quota eBank",
+        "  hOe := offersOK_of_receipt R0",
+        "  G := G",
+        "  R := receiptExactOf R0",
+        "  st := fun j : Fin q => j.val < 8",
+        "  rs := rsRoot",
+        "  sc := scRoot (Event.width k) q",
+        "  hroot := fun j hj => hroot_of_lt8 j hj",
+        "  hsc := fun j _ => hscRoot (Event.width k) q j",
+        "  hL := fun j hj _ => if_pos hj",
+        "  scalarLane := scalarLane_of_bound k ν Z hZ",
+        "    (LRootGe9 (Event.width k) q V scalar0) (t16Of k) (ht16Of k)",
+        "    (fun j hj r => by unfold LRootGe9; rw [if_neg hj, if_neg hj])",
+        "    hscalar",
+        "",
+        "def cellTableV2Ge9FromReceipt (k : Fin 3) (i : Fin 28) {q u : ℕ} (scalar0 : ℕ → ℕ)",
+        "    {rad : ℕ → ℕ → ℕ → ℕ} {quota : ℕ → List (ℕ × ℕ × ℕ)} {eBank : EdgeBank}",
+        "    {V : ChainDetailed.Page} {G : Mix.State → ℕ → ℚ}",
+        "    (R0 : Receipt q V (offersOf q u rad quota eBank) G)",
+        "    (hscalar : ScalarRootBound k (νCell k) (ZCell k)",
+        "      (LRootGe9 (Event.width k) q V scalar0)) :",
+        "    Reentry.CellTableCV2 k i :=",
+        "  cellTableV2Ge9OfReceipt k i scalar0 R0 (νCell k) (ZCell k) (hZCell k) hscalar",
+        "",
+        "#print axioms rat_ceil_div_eq_ceilDiv_all",
+        "#print axioms rawOffersExact_round",
+        "#print axioms roundOffers_exactOffersOf_eq",
+        "#print axioms offersOK_of_receipt",
+        "#print axioms cellTableV2Le8FromReceipt",
+        "#print axioms cellTableV2Ge9FromReceipt",
+        "end",
+        "end Uniform2754.ChainDetailed.Product.CellCommon",
+        "",
+    ]
+    return {"src/Uniform2752FinalPProductCellCommonV2.lean": "\n".join(lines).encode("utf-8")}
+
+
+def emit_v2_upgrade_module(q, u):
+    """Emit additive zero-decide V2 wrapper for q <= 8 CellTableC modules from batch a46."""
+    if q > 8:
+        raise ValueError(f"emit_v2_upgrade_module is only for q <= 8 cells, got ({q}, {u})")
+    tag = f"{q}_{u}"
+    k_idx = 0 if u == 16 else 1
+    i_idx = q - 1
+    ns = f"Uniform2754.ChainDetailed.Product.Cell{tag}"
+    r_ascr = (
+        f"(receipt{tag} : Receipt {q} V{tag} "
+        f"(offersOf {q} {u} rad{tag} quota{tag} sharedEBank) G{tag})"
+    )
+    lines = [
+        "import Uniform2752FinalPProductCellCommonV2",
+        f"import Uniform2752FinalPProductCell{tag}Data",
+        "",
+        "/-!",
+        "Statement and proofs; built by the lead before landing.",
+        "",
+        "Generated by `python3 -B -m generators.CandidateProductCells`.",
+        "",
+        f"Statement first. Exact unrounded rational offers `Oe{tag} : Product.ExactOffers`,",
+        f"rounding identity `roundOffers_Oe{tag} : roundOffers Oe{tag} = O{tag}`,",
+        f"admissibility `hOe{tag} : OffersOK {q} Oe{tag}`, exact-pinned receipt",
+        f"`receiptV2_{tag} : Product.Receipt {q} V{tag} (roundOffers Oe{tag}) G{tag}`,",
+        f"and `Reentry.CellTableCV2 {k_idx} {i_idx}` instances `cellTableV2_{tag}Of` /",
+        f"`cellTableV2_{tag}` for Product cell `(q, u) = ({q}, {u})` (`k = {k_idx}`, `i = {i_idx}`).",
+        f"Namespace `{ns}`.",
+        "Status of pieces: all declarations in this module are status (a) (zero open inputs at",
+        "`CellTableCV2`; `hfeeAt`, `M`, `rootCost` enter at `CellTableCV2.bounds`).",
+        "-/",
+        "set_option autoImplicit false",
+        "",
+        f"namespace {ns}",
+        "",
+        "set_option Elab.async false",
+        "open Uniform2754.ChainDetailed.Product.CellCommon",
+        "open Uniform2754.ChainDetailed.Product.SharedEBank",
+        "open Short2755.Primary.RootGame",
+        "open Short2755.Primary.RootGame.Alias29",
+        "",
+        "noncomputable section",
+        "",
+        f"/-- Unrounded rational offers `Oe{tag}` for Product cell `({q}, {u})`. -/",
+        f"def Oe{tag} : ExactOffers := exactOffersOf {q} {u} rad{tag} quota{tag} sharedEBank",
+        "",
+        f"theorem roundOffers_Oe{tag} : roundOffers Oe{tag} = O{tag} :=",
+        f"  roundOffers_exactOffersOf_eq {q} {u} rad{tag} quota{tag} sharedEBank",
+        "",
+        f"theorem hOe{tag} : OffersOK {q} Oe{tag} :=",
+        f"  offersOK_of_receipt {r_ascr}",
+        "",
+        f"theorem receiptV2_{tag} : Receipt {q} V{tag} (roundOffers Oe{tag}) G{tag} :=",
+        f"  receiptExactOf {r_ascr}",
+        "",
+        f"/-- Generic `Reentry.CellTableCV2 {k_idx} {i_idx}` for Product cell `({q}, {u})`. -/",
+        f"def cellTableV2_{tag}Of {{C : Type}} [Fintype C]",
+        f"    (ν : Fin {q} → Short2755.Primary.RateAudit.Law C)",
+        f"    (Z : Fin {q} → C → ℚ) (hZ : ∀ j c, 0 ≤ Z j c) :",
+        f"    Reentry.CellTableCV2 {k_idx} {i_idx} :=",
+        f"  cellTableV2Le8OfReceipt {k_idx} {i_idx} (by decide) {r_ascr} ν Z hZ",
+        "",
+        f"/-- Concrete `Reentry.CellTableCV2 {k_idx} {i_idx}` for Product cell `({q}, {u})`. -/",
+        f"def cellTableV2_{tag} : Reentry.CellTableCV2 {k_idx} {i_idx} :=",
+        f"  cellTableV2Le8FromReceipt {k_idx} {i_idx} (by decide) {r_ascr}",
+        "",
+        f"#print axioms roundOffers_Oe{tag}",
+        f"#print axioms hOe{tag}",
+        f"#print axioms receiptV2_{tag}",
+        f"#print axioms cellTableV2_{tag}Of",
+        f"#print axioms cellTableV2_{tag}",
+        "end",
+        f"end {ns}",
+        "",
+    ]
+    return {f"src/Uniform2752FinalPProductCell{tag}V2.lean": "\n".join(lines).encode("utf-8")}
+
+
+def emit_cell_modules_v2(store):
+    """Emit the 9 Lean modules (Defs, StepA, StepB1, StepB2, StepC..F, Data) for one q >= 9 cell."""
+    q = store["q"]
+    u = store["u"]
+    if q < 9:
+        raise ValueError(f"emit_cell_modules_v2 requires q >= 9, got ({q}, {u})")
+    cap_n = store["cap_n"]
+    shift_mask3 = store["shift_mask3"]
+    n_states = len(store["all_states"])
+    tag = f"{q}_{u}"
+    k_idx = 0 if u == 16 else 1
+    i_idx = q - 1
+    ns = f"Uniform2754.ChainDetailed.Product.Cell{tag}"
+    g_ns = f"Uniform2754.ChainDetailed.Product.GBankQ{q}"
+
+    open_note = (
+        f"named scalar root hypothesis `hscalar : ScalarRootBound {k_idx} ν Z L{tag}` "
+        "for roots `k' = j.val + 1 ≥ 9` (`¬ (j.val < 8)`)"
+    )
+
+    # 1. Defs.lean
+    defs_lines = [
+        "import Uniform2752FinalPProductCellCommonV2",
+        "import Uniform2752FinalPProductEBankDefs",
+        f"import Uniform2752FinalPProductGBankQ{q}Defs",
+        "",
+        "/-!",
+        "Statement and proofs; built by the lead before landing.",
+        "",
+        "Generated by `python3 -B -m generators.CandidateProductCells`.",
+        "",
+        f"Statement first. Per-cell parameters (`rad{tag}`, `quota{tag}`, `scalar0_{tag}`),",
+        f"`eval%` block banks `bank11_{tag}..bank0_{tag}`, and symbolic store",
+        f"`(V{tag}, Oe{tag}, O{tag}, G{tag}, L{tag})` for Product cell `(q, u) = ({q}, {u})`",
+        f"(`k = {k_idx} : Fin 3`, `i = {i_idx} : Fin 28`).",
+        f"Namespace `{ns}`.",
+        "Status of pieces:",
+        "* definitions only (status (a)): kernel verification of `bank11..bank0` lives in",
+        "  `StepA`, `StepB1`, `StepB2`, `StepC`, `StepD`, `StepE`, `StepF`, `StepG`, and `Data`",
+        "  (each module capped at <= 443k shifts, < 11.5 GB RAM);",
+        f"* open inputs at `Data` (status (c), OPEN): {open_note}.",
+        "-/",
+        "set_option autoImplicit false",
+        "",
+        f"namespace {ns}",
+        "",
+        "set_option Elab.async false",
+        "open Uniform2754.ChainCompact",
+        "open Uniform2754.ChainDetailed.Product.CellCommon",
+        "open Uniform2754.ChainDetailed.Product.SharedEBank",
+        f"open {g_ns}",
+        "open Short2755.Primary.RootGame.Alias29",
+        "",
+        f"abbrev qCellVal : ℕ := {q}",
+        f"abbrev uCellVal : ℕ := {u}",
+        f"abbrev capNVal : ℕ := {cap_n}",
+        f"abbrev shiftMask3Val : ℕ := {shift_mask3}",
+        f"abbrev stateBankCell : NatBank := stateByRank{cap_n}",
+        "",
+        f"/-- 244-bit scalar escape radii `radius[j, k, m]` at `(q, u) = ({q}, {u})`. -/",
+        f"def rad{tag} : ℕ → ℕ → ℕ → ℕ",
+    ]
+    for (j, k, m), val in sorted(store["radius"].items()):
+        if k <= 8 and m <= 4 and val:
+            defs_lines.append(f"  | {j}, {k}, {m} => 0x{val:x}")
+    defs_lines.append("  | _, _, _ => 0")
+
+    defs_lines += [
+        "",
+        f"def quota{tag} : ℕ → List (ℕ × ℕ × ℕ)",
+    ]
+    for seen in range(q + 1):
+        q_wts = product.quota(q, u, seen)
+        q_entries = ", ".join(
+            f"({sh},{w.numerator},{w.denominator})" for sh, w in enumerate(q_wts) if w
+        )
+        defs_lines.append(f"  | {seen} => [{q_entries}]")
+    defs_lines.append("  | _ => [(0, 1, 1)]")
+
+    defs_lines += [
+        "",
+        f"/-- 244-bit root scalar values `values[0][k']` for `k' ≥ 9` at `(q, u) = ({q}, {u})`. -/",
+        f"def scalar0_{tag} : ℕ → ℕ",
+    ]
+    for kp in range(9, q + 1):
+        val = store["scalar0"][kp]
+        defs_lines.append(f"  | {kp} => 0x{val:x}")
+    defs_lines.append("  | _ => 0")
+
+    defs_lines += [
+        "",
+        "set_option maxHeartbeats 0 in",
+        "set_option maxRecDepth 1000000 in",
+        f"def bank11_{tag} : PairBank := eval%",
+        f"  buildGuardBank {q} {cap_n} stateBankCell gBankQ{q} padLoOnes padHiOnes",
+    ]
+    for j in range(10, -1, -1):
+        defs_lines += [
+            "",
+            "set_option maxHeartbeats 0 in",
+            "set_option maxRecDepth 1000000 in",
+            f"def bank{j}_{tag} : PairBank := eval%",
+            f"  buildStepBankFast {q} {u} {cap_n} {shift_mask3} rad{tag} quota{tag} stateBankCell sharedEBank",
+            f"    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes {j} bank{j + 1}_{tag}",
+        ]
+
+    defs_lines += [
+        "",
+        f"def bankAt{tag} : ℕ → PairBank",
+        f"  | 0 => bank0_{tag} | 1 => bank1_{tag} | 2 => bank2_{tag} | 3 => bank3_{tag}",
+        f"  | 4 => bank4_{tag} | 5 => bank5_{tag} | 6 => bank6_{tag} | 7 => bank7_{tag}",
+        f"  | 8 => bank8_{tag} | 9 => bank9_{tag} | 10 => bank10_{tag} | _ => bank11_{tag}",
+        "",
+        "noncomputable section",
+        "",
+        f"/-- `Page` instance `V{tag}` for Product cell `({q}, {u})`. -/",
+        f"def V{tag} : ChainDetailed.Page := pageOf {q} {cap_n} bankAt{tag}",
+        "",
+        f"/-- Unrounded rational `ExactOffers` instance `Oe{tag}` for Product cell `({q}, {u})`. -/",
+        f"def Oe{tag} : ExactOffers := exactOffersOf {q} {u} rad{tag} quota{tag} sharedEBank",
+        "",
+        f"/-- Rounded `Offers` instance `O{tag}` for Product cell `({q}, {u})`. -/",
+        f"def O{tag} : Offers := offersOf {q} {u} rad{tag} quota{tag} sharedEBank",
+        "",
+        f"/-- Guard table `G{tag}` for Product cell `({q}, {u})`. -/",
+        f"def G{tag} : Mix.State → ℕ → ℚ := guardOf {q} gBankQ{q}",
+        "",
+        f"def L{tag} : Fin {q} → ℕ → ℚ := LRootGe9 (Event.width ({k_idx} : Fin 3)) {q} V{tag} scalar0_{tag}",
+        "",
+        "end",
+        f"end {ns}",
+        "",
+    ]
+
+    def _emit_step_mod_v2(step_suffix, j_list, include_wf_guard=False):
+        imports = [f"import Uniform2752FinalPProductCell{tag}Defs"]
+        if include_wf_guard:
+            imports += [
+                f"import Uniform2752FinalPProductGBankQ{q}A",
+                f"import Uniform2752FinalPProductGBankQ{q}B",
+            ]
+        if j_list:
+            desc_extra = " plus `wf_ok_all` and `guard_ok`" if include_wf_guard else ""
+            stmt_lines = [
+                "Statement first. Contract-memoized `decide +kernel` step verification for blocks",
+                f"`j ∈ {{{', '.join(map(str, j_list))}}}`{desc_extra} on Product cell `({q}, {u})`.",
+            ]
+        else:
+            stmt_lines = [
+                f"Statement first. Kernel-checked `gBankQ{q}_eq`, `wf_ok_all`, and `guard_ok`",
+                f"on Product cell `({q}, {u})`.",
+            ]
+        s_lines = [
+            *imports,
+            "",
+            "/-!",
+            "Statement and proofs; built by the lead before landing.",
+            "",
+            "Generated by `python3 -B -m generators.CandidateProductCells`.",
+            "",
+            *stmt_lines,
+            f"Namespace `{ns}`.",
+            "Status of pieces: all theorems in this module are status (a) kernel checks (no open inputs).",
+            "-/",
+            "set_option autoImplicit false",
+            "",
+            f"namespace {ns}",
+            "",
+            "set_option Elab.async false",
+            "open Uniform2754.ChainDetailed.Product.CellCommon",
+            "open Uniform2754.ChainDetailed.Product.SharedEBank",
+            f"open {g_ns}",
+            "set_option maxHeartbeats 20000000",
+            "set_option maxRecDepth 64000",
+            "set_option exponentiation.threshold 100000",
+            "",
+        ]
+        axiom_targets = []
+        for j in j_list:
+            full_d, split_d = _contract_split_depth_for_block(store, j)
+            sub_d = full_d - split_d
+            n_subs = 1 << split_d
+            leaf_expr = (
+                f"(contractLeaf {q} {u} {cap_n} {shift_mask3} {j} "
+                f"stateBankCell sharedEBank panelOnes panelMask bank{j + 1}_{tag})"
+            )
+            if split_d == 0:
+                s_lines += [
+                    "set_option maxHeartbeats 0 in",
+                    "set_option maxRecDepth 1000000 in",
+                    f"private def cBank_{j} : PairBank := eval% PairBank.build {leaf_expr} {full_d} 0 1",
+                    "",
+                    f"private theorem cBank_{j}_eq : cBank_{j} =",
+                    f"    buildContractBank {q} {u} {cap_n} {shift_mask3} {j} stateBankCell sharedEBank",
+                    f"      panelOnes panelMask bank{j + 1}_{tag} := by decide +kernel",
+                    "",
+                ]
+            else:
+                for b in range(n_subs):
+                    s_lines += [
+                        "set_option maxHeartbeats 0 in",
+                        "set_option maxRecDepth 1000000 in",
+                        f"private def cSub_{j}_{b} : PairBank := eval% PairBank.build {leaf_expr} {sub_d} {b} {n_subs}",
+                    ]
+                c_tree = _emit_bank_tree(
+                    lambda b, _s, jj=j: f"cSub_{jj}_{b}", split_d, ctor_str="PairBank.mkBit"
+                )
+                s_lines += ["", f"private def cBank_{j} : PairBank := {c_tree}", ""]
+                for b in range(n_subs):
+                    s_lines.append(
+                        f"private theorem cSub_eq_{j}_{b} : cSub_{j}_{b} = "
+                        f"PairBank.build {leaf_expr} {sub_d} {b} {n_subs} := by decide +kernel"
+                    )
+                unfold_rhs = _emit_bank_tree(
+                    lambda b, st, sd=sub_d: f"(PairBank.build f {sd} {b} {st})",
+                    split_d,
+                    ctor_str="PairBank.mkBit",
+                )
+                congr_t = _emit_congr_tree(
+                    lambda b, _s, jj=j: f"cSub_eq_{jj}_{b}", "pairBank_mkBit_eq", split_d
+                )
+                s_lines += [
+                    "",
+                    f"private theorem cBank_unfold_{j} (f : ℕ → ℕ × ℕ) :",
+                    f"    PairBank.build f {full_d} 0 1 = {unfold_rhs} := rfl",
+                    "",
+                    f"private theorem cBank_{j}_eq : cBank_{j} =",
+                    f"    buildContractBank {q} {u} {cap_n} {shift_mask3} {j} stateBankCell sharedEBank",
+                    f"      panelOnes panelMask bank{j + 1}_{tag} :=",
+                    f"  Eq.trans {congr_t} (cBank_unfold_{j} {leaf_expr}).symm",
+                    "",
+                ]
+
+            meta_hi = 3 * n_states
+            s_lines.append(
+                f"private theorem cMeta_ok_{j} : checkRange 0 {meta_hi} "
+                f"(checkContractMeta {q} {u} {cap_n} {j} stateBankCell sharedEBank) = true := by decide +kernel"
+            )
+            f_slices = _step_fast_slices_for_block(store, j)
+            f_names = []
+            for sl_idx, (lo, hi) in enumerate(f_slices):
+                fn = f"step_fast_{j}_{sl_idx}"
+                f_names.append(fn)
+                s_lines.append(
+                    f"private theorem {fn} : checkRange {lo} {hi} "
+                    f"(checkStepFast {q} {u} {cap_n} {shift_mask3} rad{tag} quota{tag} "
+                    f"stateBankCell panelOnes {j} cBank_{j} bank{j}_{tag}) = true := by decide +kernel"
+                )
+            s_lines += [
+                f"private theorem step_fast_{j} : checkRange 0 {n_states} "
+                f"(checkStepFast {q} {u} {cap_n} {shift_mask3} rad{tag} quota{tag} "
+                f"stateBankCell panelOnes {j} cBank_{j} bank{j}_{tag}) = true :=",
+                f"  {_emit_join_chain(f_names)}",
+                "",
+                f"theorem step_block_{j} : checkRange 0 {n_states} "
+                f"(checkStepAt {q} {u} {cap_n} rad{tag} quota{tag} stateBankCell sharedEBank "
+                f"panelOnes panelMask {j} bank{j}_{tag} bank{j + 1}_{tag}) = true :=",
+                f"  checkStepFast_to_checkStep {q} {u} {cap_n} {shift_mask3} rad{tag} quota{tag} "
+                f"stateBankCell sharedEBank {j} cBank_{j} bank{j}_{tag} bank{j + 1}_{tag} "
+                f"checkRankInv{cap_n}_ok cBank_{j}_eq cMeta_ok_{j} step_fast_{j}",
+                "",
+            ]
+            axiom_targets.append(f"step_block_{j}")
+
+        if include_wf_guard:
+            g_unfold = _emit_bank_tree(lambda b, s: f"(NatBank.build f 7 {b} {s})", 5)
+            g_congr = _emit_congr_tree(lambda b, _s: f"gSub_eq_{b}", "natBank_bit_eq", 5)
+            s_lines += [
+                "private theorem natBank_unfold5 (f : ℕ → ℕ) :",
+                f"    NatBank.build f 12 0 1 = {g_unfold} := rfl",
+                "",
+                f"theorem gBankQ{q}_eq : gBankQ{q} = buildGuardFeeBank {q} :=",
+                f"  Eq.trans {g_congr} (natBank_unfold5 (guardFeeLeaf {q})).symm",
+                "",
+            ]
+            axiom_targets.append(f"gBankQ{q}_eq")
+
+            wf_step = 250
+            for j in range(12):
+                wf_names = []
+                pos = 0
+                sl_i = 0
+                while pos < n_states:
+                    nxt = min(n_states, pos + wf_step)
+                    wn = f"wf_ok_{j}_{sl_i}"
+                    wf_names.append(wn)
+                    s_lines.append(
+                        f"private theorem {wn} : checkRange {pos} {nxt} "
+                        f"(checkWellFormedAt {q} stateBankCell {j} bank{j}_{tag}) = true := by decide +kernel"
+                    )
+                    pos = nxt
+                    sl_i += 1
+                s_lines += [
+                    f"private theorem wf_ok_{j} : checkRange 0 {n_states} "
+                    f"(checkWellFormedAt {q} stateBankCell {j} bank{j}_{tag}) = true :=",
+                    f"  {_emit_join_chain(wf_names)}",
+                ]
+            s_lines += [
+                "",
+                "theorem wf_ok_all (j : ℕ) (hj : j ≤ 11) :",
+                f"    checkRange 0 {n_states} (checkWellFormedAt {q} stateBankCell j (bankAt{tag} j)) = true := by",
+                "  rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | j",
+                *[f"  · exact wf_ok_{j}" for j in range(12)],
+                "  · omega",
+                "",
+            ]
+            axiom_targets.append("wf_ok_all")
+
+            gd_step = 120
+            gd_names = []
+            pos = 0
+            sl_i = 0
+            while pos < n_states:
+                nxt = min(n_states, pos + gd_step)
+                gn = f"guard_ok_{sl_i}"
+                gd_names.append(gn)
+                s_lines.append(
+                    f"private theorem {gn} : checkRange {pos} {nxt} "
+                    f"(checkGuardAt {q} stateBankCell gBankQ{q} bank11_{tag}) = true := by decide +kernel"
+                )
+                pos = nxt
+                sl_i += 1
+            s_lines += [
+                "",
+                f"theorem guard_ok : checkRange 0 {n_states} "
+                f"(checkGuardAt {q} stateBankCell gBankQ{q} bank11_{tag}) = true :=",
+                f"  {_emit_join_chain(gd_names)}",
+                "",
+            ]
+            axiom_targets.append("guard_ok")
+
+        for thm in axiom_targets:
+            s_lines.append(f"#print axioms {thm}")
+        s_lines += [f"end {ns}", ""]
+        return f"src/Uniform2752FinalPProductCell{tag}{step_suffix}.lean", "\n".join(s_lines).encode("utf-8")
+
+    # Split block j = 3 across StepB1 (first half of cSub_3) and StepB2 (second half + step_block_3).
+    full_d3, split_d3 = _contract_split_depth_for_block(store, 3)
+    if split_d3 < 1:
+        raise ValueError(f"expected split_d3 >= 1 at q={q}, u={u}, got {split_d3}")
+    sub_d3 = full_d3 - split_d3
+    n_subs3 = 1 << split_d3
+    half3 = n_subs3 // 2
+    leaf_expr3 = (
+        f"(contractLeaf {q} {u} {cap_n} {shift_mask3} 3 "
+        f"stateBankCell sharedEBank panelOnes panelMask bank4_{tag})"
+    )
+
+    b1_lines = [
+        f"import Uniform2752FinalPProductCell{tag}Defs",
+        "",
+        "/-!",
+        "Statement and proofs; built by the lead before landing.",
+        "",
+        "Generated by `python3 -B -m generators.CandidateProductCells`.",
+        "",
+        f"Statement first. First half (`0..{half3 - 1}` of `{n_subs3}`) of block `j = 3` contract-memoized",
+        f"`PairBank` sub-banks and `decide +kernel` slice equalities on Product cell `({q}, {u})`.",
+        f"Namespace `{ns}`.",
+        "Status of pieces: all declarations in this module are status (a) kernel checks (no open inputs).",
+        "-/",
+        "set_option autoImplicit false",
+        "",
+        f"namespace {ns}",
+        "",
+        "set_option Elab.async false",
+        "open Uniform2754.ChainDetailed.Product.CellCommon",
+        "open Uniform2754.ChainDetailed.Product.SharedEBank",
+        "set_option maxHeartbeats 20000000",
+        "set_option maxRecDepth 64000",
+        "set_option exponentiation.threshold 100000",
+        "",
+    ]
+    for b in range(half3):
+        b1_lines += [
+            "set_option maxHeartbeats 0 in",
+            "set_option maxRecDepth 1000000 in",
+            f"def cSub_3_{b} : PairBank := eval% PairBank.build {leaf_expr3} {sub_d3} {b} {n_subs3}",
+        ]
+    b1_lines.append("")
+    for b in range(half3):
+        b1_lines.append(
+            f"theorem cSub_eq_3_{b} : cSub_3_{b} = "
+            f"PairBank.build {leaf_expr3} {sub_d3} {b} {n_subs3} := by decide +kernel"
+        )
+    b1_lines += [
+        "",
+        f"#print axioms cSub_eq_3_{half3 - 1}",
+        f"end {ns}",
+        "",
+    ]
+
+    b2_lines = [
+        f"import Uniform2752FinalPProductCell{tag}StepB1",
+        "",
+        "/-!",
+        "Statement and proofs; built by the lead before landing.",
+        "",
+        "Generated by `python3 -B -m generators.CandidateProductCells`.",
+        "",
+        f"Statement first. Second half (`{half3}..{n_subs3 - 1}` of `{n_subs3}`) of block `j = 3` contract",
+        f"sub-banks, `cBank_3_eq`, and `step_block_3` on Product cell `({q}, {u})`.",
+        f"Namespace `{ns}`.",
+        "Status of pieces: all theorems in this module are status (a) kernel checks (no open inputs).",
+        "-/",
+        "set_option autoImplicit false",
+        "",
+        f"namespace {ns}",
+        "",
+        "set_option Elab.async false",
+        "open Uniform2754.ChainDetailed.Product.CellCommon",
+        "open Uniform2754.ChainDetailed.Product.SharedEBank",
+        "set_option maxHeartbeats 20000000",
+        "set_option maxRecDepth 64000",
+        "set_option exponentiation.threshold 100000",
+        "",
+    ]
+    for b in range(half3, n_subs3):
+        b2_lines += [
+            "set_option maxHeartbeats 0 in",
+            "set_option maxRecDepth 1000000 in",
+            f"private def cSub_3_{b} : PairBank := eval% PairBank.build {leaf_expr3} {sub_d3} {b} {n_subs3}",
+        ]
+    c_tree3 = _emit_bank_tree(lambda b, _s: f"cSub_3_{b}", split_d3, ctor_str="PairBank.mkBit")
+    b2_lines += ["", f"private def cBank_3 : PairBank := {c_tree3}", ""]
+    for b in range(half3, n_subs3):
+        b2_lines.append(
+            f"private theorem cSub_eq_3_{b} : cSub_3_{b} = "
+            f"PairBank.build {leaf_expr3} {sub_d3} {b} {n_subs3} := by decide +kernel"
+        )
+    unfold_rhs3 = _emit_bank_tree(
+        lambda b, st, sd=sub_d3: f"(PairBank.build f {sd} {b} {st})",
+        split_d3,
+        ctor_str="PairBank.mkBit",
+    )
+    congr_t3 = _emit_congr_tree(lambda b, _s: f"cSub_eq_3_{b}", "pairBank_mkBit_eq", split_d3)
+    meta_hi3 = 3 * n_states
+    b2_lines += [
+        "",
+        "private theorem cBank_unfold_3 (f : ℕ → ℕ × ℕ) :",
+        f"    PairBank.build f {full_d3} 0 1 = {unfold_rhs3} := rfl",
+        "",
+        "private theorem cBank_3_eq : cBank_3 =",
+        f"    buildContractBank {q} {u} {cap_n} {shift_mask3} 3 stateBankCell sharedEBank",
+        f"      panelOnes panelMask bank4_{tag} :=",
+        f"  Eq.trans {congr_t3} (cBank_unfold_3 {leaf_expr3}).symm",
+        "",
+        f"private theorem cMeta_ok_3 : checkRange 0 {meta_hi3} "
+        f"(checkContractMeta {q} {u} {cap_n} 3 stateBankCell sharedEBank) = true := by decide +kernel",
+    ]
+    f_slices3 = _step_fast_slices_for_block(store, 3)
+    f_names3 = []
+    for sl_idx, (lo, hi) in enumerate(f_slices3):
+        fn = f"step_fast_3_{sl_idx}"
+        f_names3.append(fn)
+        b2_lines.append(
+            f"private theorem {fn} : checkRange {lo} {hi} "
+            f"(checkStepFast {q} {u} {cap_n} {shift_mask3} rad{tag} quota{tag} "
+            f"stateBankCell panelOnes 3 cBank_3 bank3_{tag}) = true := by decide +kernel"
+        )
+    b2_lines += [
+        f"private theorem step_fast_3 : checkRange 0 {n_states} "
+        f"(checkStepFast {q} {u} {cap_n} {shift_mask3} rad{tag} quota{tag} "
+        f"stateBankCell panelOnes 3 cBank_3 bank3_{tag}) = true :=",
+        f"  {_emit_join_chain(f_names3)}",
+        "",
+        f"theorem step_block_3 : checkRange 0 {n_states} "
+        f"(checkStepAt {q} {u} {cap_n} rad{tag} quota{tag} stateBankCell sharedEBank "
+        f"panelOnes panelMask 3 bank3_{tag} bank4_{tag}) = true :=",
+        f"  checkStepFast_to_checkStep {q} {u} {cap_n} {shift_mask3} rad{tag} quota{tag} "
+        f"stateBankCell sharedEBank 3 cBank_3 bank3_{tag} bank4_{tag} "
+        f"checkRankInv{cap_n}_ok cBank_3_eq cMeta_ok_3 step_fast_3",
+        "",
+        "#print axioms step_block_3",
+        f"end {ns}",
+        "",
+    ]
+
+    rel_a, bytes_a = _emit_step_mod_v2("StepA", (0, 1, 2), include_wf_guard=False)
+    rel_c, bytes_c = _emit_step_mod_v2("StepC", (4, 5), include_wf_guard=False)
+    rel_d, bytes_d = _emit_step_mod_v2("StepD", (6, 7), include_wf_guard=False)
+    rel_e, bytes_e = _emit_step_mod_v2("StepE", (8, 9), include_wf_guard=False)
+    rel_f, bytes_f = _emit_step_mod_v2("StepF", (10,), include_wf_guard=False)
+    rel_g, bytes_g = _emit_step_mod_v2("StepG", (), include_wf_guard=True)
+
+    r0_ascr = (
+        f"(receipt0_{tag} : Receipt {q} V{tag} "
+        f"(offersOf {q} {u} rad{tag} quota{tag} sharedEBank) G{tag})"
+    )
+
+    data_lines = [
+        f"import Uniform2752FinalPProductCell{tag}Defs",
+        f"import Uniform2752FinalPProductCell{tag}StepA",
+        f"import Uniform2752FinalPProductCell{tag}StepB2",
+        f"import Uniform2752FinalPProductCell{tag}StepC",
+        f"import Uniform2752FinalPProductCell{tag}StepD",
+        f"import Uniform2752FinalPProductCell{tag}StepE",
+        f"import Uniform2752FinalPProductCell{tag}StepF",
+        f"import Uniform2752FinalPProductCell{tag}StepG",
+        "import Uniform2752FinalPProductEBank",
+        "",
+        "/-!",
+        "Statement and proofs; built by the lead before landing.",
+        "",
+        "Generated by `python3 -B -m generators.CandidateProductCells`.",
+        "",
+        f"Statement first. Assembly of `step_ok_all`, `roundOffers_Oe{tag} : roundOffers Oe{tag} = O{tag}`,",
+        f"`hOe{tag} : OffersOK {q} Oe{tag}`, `receipt{tag} : Product.Receipt {q} V{tag} (roundOffers Oe{tag}) G{tag}`,",
+        f"and `Reentry.CellTableCV2 {k_idx} {i_idx}` instances `cellTableV2_{tag}Of` / `cellTableV2_{tag}`",
+        f"(plus `cellTable{tag} := (cellTableV2_{tag} hscalar).toC`) for Product cell `(q, u) = ({q}, {u})`",
+        f"(`k = {k_idx}`, `i = {i_idx}`).",
+        f"Namespace `{ns}`.",
+        "Status of pieces:",
+        f"* checked data and proved properties (status (a)): `step_ok_all`, `roundOffers_Oe{tag}`,",
+        f"  `hOe{tag}`, `receipt{tag}`, `cellTableV2_{tag}Of`, `cellTableV2_{tag}`, `cellTable{tag}`;",
+        f"* open inputs (status (c), OPEN): {open_note},",
+        "  plus `hfeeAt`, `M`, `rootCost` at `CellTableCV2.bounds`.",
+        "-/",
+        "set_option autoImplicit false",
+        "",
+        f"namespace {ns}",
+        "",
+        "set_option Elab.async false",
+        "open Uniform2754.ChainDetailed.Product.CellCommon",
+        "open Uniform2754.ChainDetailed.Product.SharedEBank",
+        "open Short2755.Primary.RootGame",
+        "open Short2755.Primary.RootGame.Alias29",
+        "",
+        "theorem step_ok_all (j : ℕ) (hj : j < 11) :",
+        f"    checkRange 0 {n_states} (checkStepAt {q} {u} {cap_n} rad{tag} quota{tag}",
+        f"      stateBankCell sharedEBank panelOnes panelMask j (bankAt{tag} j) (bankAt{tag} (j + 1))) = true := by",
+        "  rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | j",
+        *[f"  · exact step_block_{j}" for j in range(11)],
+        "  · omega",
+        "",
+        "noncomputable section",
+        "",
+        f"theorem roundOffers_Oe{tag} : roundOffers Oe{tag} = O{tag} :=",
+        f"  roundOffers_exactOffersOf_eq {q} {u} rad{tag} quota{tag} sharedEBank",
+        "",
+        f"theorem receipt0_{tag} : Receipt {q} V{tag} O{tag} G{tag} :=",
+        f"  receiptOfCellChecks rfl checkRankInv{cap_n}_ok wf_ok_all step_ok_all guard_ok",
+        "",
+        f"theorem hOe{tag} : OffersOK {q} Oe{tag} :=",
+        f"  offersOK_of_receipt {r0_ascr}",
+        "",
+        f"/-- Complete exact-pinned `Receipt` instance for Product cell `(q, u) = ({q}, {u})`. -/",
+        f"theorem receipt{tag} : Receipt {q} V{tag} (roundOffers Oe{tag}) G{tag} :=",
+        f"  receiptExactOf {r0_ascr}",
+        "",
+        f"/-- Generic `Reentry.CellTableCV2 {k_idx} {i_idx}` for Product cell `({q}, {u})`,",
+        "    parameterized by `(C, ν, Z, hZ)` and the status-(c) OPEN scalar root bound",
+        f"    `hscalar : ScalarRootBound {k_idx} ν Z L{tag}` on roots `k' = j.val + 1 ≥ 9`. -/",
+        f"def cellTableV2_{tag}Of {{C : Type}} [Fintype C]",
+        f"    (ν : Fin {q} → Short2755.Primary.RateAudit.Law C)",
+        f"    (Z : Fin {q} → C → ℚ) (hZ : ∀ j c, 0 ≤ Z j c)",
+        f"    (hscalar : ScalarRootBound {k_idx} ν Z L{tag}) :",
+        f"    Reentry.CellTableCV2 {k_idx} {i_idx} :=",
+        f"  cellTableV2Ge9OfReceipt {k_idx} {i_idx} scalar0_{tag} {r0_ascr} ν Z hZ hscalar",
+        "",
+        f"/-- Concrete `Reentry.CellTableCV2 {k_idx} {i_idx}` for Product cell `({q}, {u})`,",
+        f"    taking status-(c) OPEN `hscalar : ScalarRootBound {k_idx} (νCell {k_idx}) (ZCell {k_idx}) L{tag}`. -/",
+        f"def cellTableV2_{tag}",
+        f"    (hscalar : ScalarRootBound {k_idx} (νCell {k_idx}) (ZCell {k_idx}) L{tag}) :",
+        f"    Reentry.CellTableCV2 {k_idx} {i_idx} :=",
+        f"  cellTableV2Ge9FromReceipt {k_idx} {i_idx} scalar0_{tag} {r0_ascr} hscalar",
+        "",
+        f"/-- Projected `Reentry.CellTableC {k_idx} {i_idx}` with `Cst := CstPhysV2 {k_idx} {q} Oe{tag}`. -/",
+        f"def cellTable{tag}",
+        f"    (hscalar : ScalarRootBound {k_idx} (νCell {k_idx}) (ZCell {k_idx}) L{tag}) :",
+        f"    Reentry.CellTableC {k_idx} {i_idx} :=",
+        f"  (cellTableV2_{tag} hscalar).toC",
+        "",
+        "#print axioms step_ok_all",
+        f"#print axioms roundOffers_Oe{tag}",
+        f"#print axioms hOe{tag}",
+        f"#print axioms receipt{tag}",
+        f"#print axioms cellTableV2_{tag}Of",
+        f"#print axioms cellTableV2_{tag}",
+        f"#print axioms cellTable{tag}",
+        "end",
+        f"end {ns}",
+        "",
+    ]
+
+    return {
+        f"src/Uniform2752FinalPProductCell{tag}Defs.lean": "\n".join(defs_lines).encode("utf-8"),
+        rel_a: bytes_a,
+        f"src/Uniform2752FinalPProductCell{tag}StepB1.lean": "\n".join(b1_lines).encode("utf-8"),
+        f"src/Uniform2752FinalPProductCell{tag}StepB2.lean": "\n".join(b2_lines).encode("utf-8"),
+        rel_c: bytes_c,
+        rel_d: bytes_d,
+        rel_e: bytes_e,
+        rel_f: bytes_f,
+        rel_g: bytes_g,
+        f"src/Uniform2752FinalPProductCell{tag}Data.lean": "\n".join(data_lines).encode("utf-8"),
+    }
+
+
+def emit_bundle(
+    shared=False,
+    shared_v2=False,
+    v2_upgrades=(),
+    gbanks=(),
+    cells=(),
+    v2_cells=False,
+):
+    """Emit the requested bundle of shared, GBank, V2-upgrade, and per-cell Lean modules."""
+    _, edge_groups = build_shared_shape_tables()
     modules = {}
     if shared:
         modules.update(emit_common_module())
         modules.update(emit_shared_ebank_modules(edge_groups))
+    if shared_v2:
+        modules.update(emit_common_v2_module())
+    for q, u in v2_upgrades:
+        modules.update(emit_v2_upgrade_module(q, u))
     for q in gbanks:
         modules.update(emit_gbank_modules_for_q(q))
     for q, u in cells:
-        store = compute_cell_store(q, u, survivors, edge_groups)
-        verify_cell_receipt(store)
-        modules.update(emit_cell_modules(store))
+        store = cached_verified_cell_store(q, u)
+        if v2_cells or q >= 9:
+            modules.update(emit_cell_modules_v2(store))
+        else:
+            modules.update(emit_cell_modules(store))
+    return modules
+
+
+def emit_active_batches_bundle(batches=ACTIVE_BATCHES):
+    """Emit cumulative module dictionary across all active/landed batches."""
+    modules = {}
+    for bname in batches:
+        spec = BATCH_SPECS[bname]
+        modules.update(
+            emit_bundle(
+                shared=spec["shared"],
+                shared_v2=spec["shared_v2"],
+                v2_upgrades=spec["v2_upgrades"],
+                gbanks=spec["gbanks"],
+                cells=spec["cells"],
+                v2_cells=spec["v2_cells"],
+            )
+        )
     return modules
 
 
@@ -3179,32 +4537,61 @@ def main():
     parser.add_argument("--root", type=Path, default=Path("."), help="target root directory")
     parser.add_argument("--batch", choices=sorted(BATCH_SPECS.keys()), help="named batch preset")
     parser.add_argument("--shared", action="store_true", help="emit Common + shared 40-cell EBank")
+    parser.add_argument("--shared-v2", action="store_true", help="emit CommonV2 ExactOffers bridge")
+    parser.add_argument("--v2-upgrades", nargs="*", default=(), help="q<=8 cells Q_U for V2 wrapper")
     parser.add_argument("--gbanks", nargs="*", type=int, default=(), help="loads q for GBankQ{q}")
-    parser.add_argument("--cells", nargs="*", default=(), help="cells Q_U to emit (e.g. 7_16 8_16)")
+    parser.add_argument("--cells", nargs="*", default=(), help="cells Q_U to emit (e.g. 9_16 9_32)")
+    parser.add_argument("--v2-cells", action="store_true", help="emit CellTableCV2 9-module layout")
     parser.add_argument("--check", action="store_true", help="verify committed files and manifest")
     args = parser.parse_args()
 
     try:
-        shared = args.shared
-        gbanks = list(args.gbanks)
-        cells = [_parse_cell_arg(tok) for tok in args.cells]
-        if args.batch:
-            spec = BATCH_SPECS[args.batch]
-            shared = shared or spec["shared"]
-            for q in spec["gbanks"]:
-                if q not in gbanks:
-                    gbanks.append(q)
-            for c in spec["cells"]:
-                if c not in cells:
-                    cells.append(c)
-        if not (shared or gbanks or cells):
-            spec = BATCH_SPECS["a46"]
-            shared = spec["shared"]
-            gbanks = list(spec["gbanks"])
-            cells = list(spec["cells"])
+        explicit = bool(
+            args.batch
+            or args.shared
+            or args.shared_v2
+            or args.v2_upgrades
+            or args.gbanks
+            or args.cells
+        )
+        if not explicit:
+            modules = emit_active_batches_bundle()
+            manifest_modules = modules
+        else:
+            shared = args.shared
+            shared_v2 = args.shared_v2
+            v2_upgrades = [_parse_cell_arg(tok) for tok in args.v2_upgrades]
+            gbanks = list(args.gbanks)
+            cells = [_parse_cell_arg(tok) for tok in args.cells]
+            v2_cells = args.v2_cells
+            if args.batch:
+                spec = BATCH_SPECS[args.batch]
+                shared = shared or spec["shared"]
+                shared_v2 = shared_v2 or spec["shared_v2"]
+                v2_cells = v2_cells or spec["v2_cells"]
+                for cu in spec["v2_upgrades"]:
+                    if cu not in v2_upgrades:
+                        v2_upgrades.append(cu)
+                for q in spec["gbanks"]:
+                    if q not in gbanks:
+                        gbanks.append(q)
+                for c in spec["cells"]:
+                    if c not in cells:
+                        cells.append(c)
+            modules = emit_bundle(
+                shared=shared,
+                shared_v2=shared_v2,
+                v2_upgrades=tuple(v2_upgrades),
+                gbanks=tuple(gbanks),
+                cells=tuple(cells),
+                v2_cells=v2_cells,
+            )
+            if args.batch in ACTIVE_BATCHES:
+                manifest_modules = emit_active_batches_bundle()
+            else:
+                manifest_modules = modules
 
-        modules = emit_bundle(shared=shared, gbanks=tuple(gbanks), cells=tuple(cells))
-        manifest = format_sha256_manifest(args.root, modules)
+        manifest = format_sha256_manifest(args.root, manifest_modules)
     except (OSError, OverflowError, ValueError) as exc:
         parser.error(str(exc))
 
