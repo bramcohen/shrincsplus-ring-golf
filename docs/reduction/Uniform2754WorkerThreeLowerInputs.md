@@ -520,59 +520,163 @@ values, independent of how any other input is adjudicated.
 
 ## 6. Relation to the full auxiliary reader
 
-Use [`Wire.owner`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsOwner.lean#L85-L102)
-with position p as a value below `2^48` and z below 64.
-Supply each side's two pairs of row-two endpoints from (1),
-in increasing site order. Evaluate the reader at the same
-one-block table h. It can define more coordinates than
-the menu actually computes.
+### 6.1 What holds before assuming a good auxiliary draw
 
-Suppose that in **each** single-site column of this reader
-the projection `merkleNodeOf` on the ticket indices is
-injective separately at every degree 0 through 7. Use the
-full available index set at that site, including unused
+Use [`Wire.owner`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsOwner.lean#L93-L102)
+with position p as a value below `2^48` and owner z below
+`n≤64`. Let w be the width for n. For half α and quarter β
+put `i=4z+2α+β` and use `(E(2,2i),E(2,2i+1))` from (1).
+These four pairs in increasing i order give
+[the bases](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsOwner.lean#L44-L58)
+`x=(l,r)`. There is no wrap in these eight site numbers.
+Take k to be the index of the actual completed owner entry,
+`b=b₀`, `c=b₁`, `d'=D₁`, `e'=D₀`. In particular the
+first of the two cut arguments is the **quarter** cut.
+
+At a menu call let `a₀,a₁,a₂,a₃` be the low-first answer
+words, and `q=a₂ mod 131`. The pair result at `70a8–70c8`
+and unary result at `7114–7134` both load the first three
+words, use REMU with x3=131 and perform the same shifts as
+[`nextParts`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29RingResult.lean#L36-L44)
+at `wide=false`. The three resulting registers x13–x15 are
+
+```
+t₀ = a₀
+t₁ = (a₁ mod 2^57) + 2^57 · (q mod 128)
+t₂ = q / 128.
+```
+
+Indeed the two shifts by seven remove precisely the high
+seven bits of a₁. Shifting q left by 57 in a 64-bit register
+inserts the other seven bits without overlap, and shifting q
+right by seven leaves at most one bit. Thus
+`t₀ + 2^64 t₁ + 2^128 t₂ = (a mod 2^121) + 2^121 q`,
+exactly the value of
+[`packLabel`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsChain.lean#L17-L25)
+on [`Menu.label`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754Menu.lean#L100-L107).
+The splits at 64 and 128 recover the triple uniquely.
+In [the chain](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L865-L883)
+the stores at `7140,7144,7148` use x30 at record offset 24
+and the stores at `7150,7154,7158` use x22 at offset 0.
+Each writes the three words in that order. In
+[the opening](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L904-L921)
+`73e8–73fc` and `7424–7438` copy offsets 24, 32, 40 of the
+opposite records to offsets 0, 8, 16 of their fields. This
+identifies the integer retained by the instructions with
+`Wire.labelOf`, including the case q at least 128.
+
+Now evaluate on the same packet table h. By §3.1 the indices
+are `rootTickets w k` and the corresponding `tickets`.
+The pair call of the selected quarter is
+[`qSite`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754ImagesDirectPath.lean#L9-L13).
+Descending induction from seven in
+[`walk`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754ImagesWalk.lean#L9-L28)
+gives its saved value at any cut by §3.2 and the triple
+identity. At zero its value is the rebuilt endpoint.
+Repeat at `hSite` with the two quarter endpoints in order.
+Consequently the nonce, F3 and F2 in (3), in that order,
+give [`record h w p z x k b c d' e'`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754ImagesDirectPath.lean#L25-L32).
+[`verifyAny`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754ImagesDirectPath.lean#L34-L42)
+says that [`check`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754ImagesOwnerOpen.lean#L20-L30)
+on the selected row-two pair and this record returns
+`actualRoot`. This is the raw root answer, before applying
+M. Neither this calculation nor the physical cache argument
+in §3.2 requires an injectivity premise.
+
+### 6.2 Agreement with the full menu
+
+For comparison with the full reader use the two hypotheses
+
+```
+Opening.valid (menu h w p (sub z 0) l)
+Opening.valid (menu h w p (sub z 1) r).
+```
+
+Indeed [`valid`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754ImagesJoin.lean#L19-L23)
+requires [`sound`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754ImagesOpen.lean#L16-L18)
+of the two quarter columns and the half column at that
+side. This is precisely injectivity of `merkleNodeOf` on
+the ticket indices separately for each site and degree
+0 through 7. Use all indices at that site, including unused
 nonces. No cross-site or cross-degree distinctness is needed.
-Then every completed quarter, half and owner root has the
-same requests and answers as its coordinate in the reader.
-In particular its degree marks use the corresponding coordinates
-even at zero. Here is the verification.
 
-* By [`label`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754Menu.lean#L100-L107)
-  and [`packLabel`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsChain.lean#L17-L25),
-  `labelOf` is C. On each injective column
-  [`direct`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsChain.lean#L29-L55)
-  makes the routing map the actual retained label.
-* On a quarter, [the site requests](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsUniform.lean#L28-L54)
-  and [the pair and unary identities](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsUniform.lean#L115-L125)
-  first give agreement for its nonce at degree 7 and then
-  agreement through degree zero by descending induction.
-  The same induction applies at a half because the degree-zero
-  quarter columns give the actual inputs in order by
-  [`ordered_eq`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsFamily.lean#L59-L73) and
-  [`pair_at`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsQueue.lean#L41-L55).
-* Now [`root_at`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsOwner.lean#L104-L116)
-  with the two degree-zero half columns supplies the very
-  pair of §3. Apply the definition of
-  [the root address](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsOwner.lean#L64-L77).
-  No inversion of the root projection is needed.
+Under these hypotheses the owner result is already available
+in Lean, with the following instantiations.
 
-This argument also gives uniqueness **within a site and degree**
-of an examined menu label among the indices in that column by
-[`coarsen`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsChain.lean#L27-L39). Distinct
-actual labels at each such column would already suffice by the
-definition of `route`. The stronger hypothesis above uses
-the existing reader lemmas directly.
+1. [`disclose` and `replay`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754ImagesOpen.lean#L20-L40)
+   give continuation of a column and rebuilding from its
+   pair. [`quarterSaved` and `halfSaved`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754ImagesLive.lean#L8-L29)
+   identify the saved values. Therefore with arguments
+   `h w p z x k b c d' e'`,
+   [`matchRecord`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754ImagesSameRoot.lean#L10-L22)
+   gives equality of the record in §6.1 and
+   [`chosen`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754ImagesSaved.lean#L40-L41).
+2. [`restoreOwner`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754ImagesOwnerOpen.lean#L41-L59)
+   applied to `l,r` proves that checking this saved record
+   against the active row-two pair returns
+   `((owner w p z l r).get h).2 k`. Equivalently
+   [`agreedRoot`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754ImagesSameRoot.lean#L24-L30)
+   identifies `actualRoot` with the answer to `finish` on
+   the two routed half endpoints. This uses the order of
+   `rootTickets w k`. No inversion of the root projection
+   is needed.
 
-The direct machine does not select a replacement index on a
-repeated intermediate label. Without the hypothesis one
-cannot use the reader's fallback injection as evidence of
-the corresponding physical call. Conversely the physical
-argument in §§2–5 uses the actual answer even on a repeat.
-For an event comparison still prove the required condition
-or pay for excluded histories under the joint law being used.
-In particular a uniform marginal for the whole auxiliary
-column neither gives independence after fixing an observed
-prefix nor asserts that calls beyond that prefix occurred.
+For equality of the individual requests, apply
+[`direct`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsChain.lean#L43-L55)
+to each injective column. At a quarter,
+[the site requests](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsUniform.lean#L28-L54)
+and [the pair and unary identities](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsUniform.lean#L115-L125)
+give first its degree-seven call at that nonce and then the
+calls through zero by descending induction. For a half the
+two ordered inputs agree by
+[`ordered_eq`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsFamily.lean#L68-L74)
+and [`pair_at`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsQueue.lean#L41-L55).
+Repeat the induction. Now [`root_at`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsOwner.lean#L104-L116)
+gives the pair for the [root address](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsOwner.lean#L64-L75).
+This compares a completed call to its own coordinate.
+The full reader can define entries that the physical menu
+never computes.
+
+By [`coarsen`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsChain.lean#L27-L39)
+these hypotheses imply injectivity of the actual retained
+labels at each such column. There is also a local paper
+observation. Where only replacement of `route` by
+`labelOf ∘ a` is needed, injectivity of `labelOf ∘ a`
+is exactly the true branch condition of `route`. The
+cited theorem `direct` and the applications of `valid`
+above use the stronger `merkleNodeOf` hypotheses.
+The physical machine never selects a replacement index
+on a repeated intermediate label.
+
+### 6.3 Which law prices the condition
+
+Take p as [a place below `2^40`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsUpper.lean#L10-L12)
+and apply `widen` where a position is required. Fix a family
+X of row-two bases with `X z=x`. For the auxiliary
+[draw g](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsCell.lean#L15-L21) use `h=g ∘ physical`.
+Then [`raw`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsCell.lean#L73-L76) reads
+exactly that owner by [`via`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsAccess.lean#L29-L33).
+At `z.val<w.owners` and `¬exception w p X g`,
+[`applies`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754ImagesAllGood.lean#L15-L34)
+gives the two hypotheses of §6.2.
+[`matchesEntry`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754ImagesSameRoot.lean#L32-L36)
+gives equality with the tape entry for k.
+
+For uniform g with w,p,X fixed,
+[`exception_loss`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsPrice.lean#L16-L29)
+bounds the exception probability by `Shortage.bill w.owners`.
+The [column bound](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754CallsMiddle.lean#L28-L56)
+for degrees 1 through 7 is `7·binom(m,2)/2^126` for a
+uniform m-entry column. The degree-zero premises come from
+[`sideSound` and `bothSound`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2754ImagesSound.lean#L14-L31)
+via `injective_of_clean`. These inputs are already used in
+the exception argument, so the column price need not be
+added to that bill a second time. Applying the price to
+a different joint law requires a comparison. For example
+if g is uniform conditional on the supplied w,p,X, average
+the displayed bound over those inputs. A uniform marginal
+for g alone gives no such conditional assertion after a
+prefix depending on g.
 
 ## 7. Reproduction
 
@@ -593,6 +697,16 @@ the sets of indices and cumulative request counts. The
 three lower fills use guard cuts 13, 34, 35 respectively,
 with legal individual digits summing to 147. They are
 local fixtures with no claim of alphabet membership.
+
+For the 544 calls, there are 45 pair calls at rows 0 through
+44. Their active unary counts total
+`4·7 + 4·6 + 24·8 + 12·7 + 11 = 339`. Add `13+D₄₆` active
+unaries at row 45 and the mate unaries `∑_{j=0}^{45} Dⱼ`.
+For a decoded ticket use [`sum147`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29Decode.lean#L37-L65),
+with the index order proved in Bytes §2.2. For the three
+synthetic fixtures the check imposes the same sum directly.
+The count is therefore `45+339+13+147=544`. It includes
+neither a seed query nor the following owner-root call.
 
 On the emitted image it compares all 2,381,410 lower
 requests, the endpoints of every site, all 45 early
