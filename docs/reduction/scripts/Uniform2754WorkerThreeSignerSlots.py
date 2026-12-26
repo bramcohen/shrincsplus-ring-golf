@@ -82,13 +82,14 @@ class Image:
         assert 0 <= p <= ROM - n
         self.mem[p : p + n] = little(x, n)
 
-    def run(self, pc, end):
+    def run(self, pc, end, *, limit=65000, reply=None):
         x = self.x
         self.divisors = []
         self.schedule = []
-        for _ in range(65000):
-            if pc == end:
-                return
+        stops = end if isinstance(end, tuple) else (end,)
+        for _ in range(limit):
+            if pc in stops:
+                return pc
             if pc == 0x151C:
                 self.divisors.append(x[12])
             if pc == 0x68E4:
@@ -99,6 +100,12 @@ class Image:
             a, b = x[(w >> 15) & 31], x[(w >> 20) & 31]
             imm = signed(w >> 20, 12)
             nxt = pc + 4
+            if w == 0x73 and reply is not None:
+                assert x[5] == 0 and x[11] == 64
+                assert x[10] % 8 == x[12] % 8 == 0 and x[10] <= (1 << 24) - 64
+                self.put(x[12], reply(self.get(x[10], 64)), 32)
+                pc = nxt
+                continue
             if op == 3:
                 size = {3: 8, 4: 1, 5: 2, 6: 4}[f]
                 p = (a + imm) & MASK

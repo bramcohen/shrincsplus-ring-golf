@@ -1,0 +1,446 @@
+"""Finite address and selection checks for the 2,752-byte sign image.
+
+Default: check the seven heap layouts, edge labels and projections on
+synthetic inputs. With --image also check the emitted frames, lazy walks
+and a resumed subtree. Standard library only, no keys or hash service.
+"""
+
+import argparse
+from collections import Counter
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from Uniform2754WorkerThreeSignerSlots import (
+    Image,
+    SIZE,
+    HEIGHT,
+    CUT,
+    MASK,
+    STATE,
+    JOINS,
+)
+
+# Increasing heap bands, each (exclusive end, cap). The root only offers.
+CAPS = (
+    (
+        (2, 0),
+        (4, 10611),
+        (8, 2430),
+        (16, 1214),
+        (32, 448),
+        (64, 293),
+        (128, 129),
+        (256, 74),
+        (512, 64),
+        (1024, 8),
+    ),
+    (
+        (2, 0),
+        (4, 9270),
+        (8, 2283),
+        (16, 1185),
+        (32, 627),
+        (64, 344),
+        (128, 140),
+        (256, 81),
+        (496, 69),
+        (992, 9),
+        (1984, 3),
+    ),
+    (
+        (2, 0),
+        (4, 10988),
+        (8, 2482),
+        (16, 1237),
+        (32, 458),
+        (64, 293),
+        (128, 135),
+        (256, 105),
+        (512, 64),
+        (1024, 8),
+    ),
+    (
+        (2, 0),
+        (4, 7183),
+        (8, 1492),
+        (16, 543),
+        (32, 263),
+        (64, 180),
+        (128, 144),
+        (206, 140),
+        (256, 14),
+        (412, 13),
+        (824, 5),
+    ),
+)
+OWNER = ((616,), (162, 274), (162, 77, 211))
+OFFERS = (898520, 1090041, 1328199, 1, 722181, 722181, 722181)
+BEGIN = (0x3758, 0x41FC, 0x4D28, 0x5818, 0x74C0, 0x7C28, 0x840C)
+SEEK = (0x3954, 0x4428, 0x4F2C, 0x5A3C, 0x7798, 0x7F7C, 0x87E0)
+OFFER = (0x2648, 0x2C10, 0x316C, None, 0x20EC, 0x20EC, 0x20EC)
+RETURN = 0x400
+LOW = (1 << 128) - 1
+META, LISTS = 0x92000, 0xC0000
+FRAME, ENTRIES = 0x101000, 0x104000
+
+
+def shape(k, j):
+    depth = j.bit_length() - 1
+    if k < 4:
+        cap = next(n for t, n in CAPS[k] if j < t)
+        mod = next((m for t, m in JOINS[k] if j < t), 0)
+    else:
+        cap = (0, 9667, 2319, 1183, *OWNER[k - 4])[depth]
+        mod = (128, 512, 512, *([16] * (k - 4)), 256, 0)[depth]
+    return depth, cap, mod
+
+
+def frame(k, j):
+    return (META if k < 4 else FRAME) + 64 * j
+
+
+def index(k, j):
+    n = SIZE[k] if k < 4 else 1 << k
+    assert n <= j < 2 * n
+    if k >= 4:
+        return j - n
+    h = HEIGHT[k] + 1
+    x = j - (1 << h) + (n if j < 1 << h else 0)
+    e = int(x >= CUT[k])
+    assert 0 <= x < n and j == (1 << (h - e)) + x - e * (CUT[k] // 2)
+    return x
+
+
+def header(k, j):
+    depth, _, m = shape(k, j)
+    if not m:
+        return 256 + (k << 12) + (index(k, j) << 16)
+    slot = j - (1 << depth)
+    h = (HEIGHT[k] if k < 4 else k - 1) - depth
+    assert 0 <= h <= 9 and 0 <= slot < 4096
+    return (512 + (k << 12) if k < 4 else 1536) + (slot << 16) + (h << 28)
+
+
+def test_layout(k, vm):
+    n = SIZE[k] if k < 4 else 1 << k
+    ctl = 0xB2000 if k < 4 else 0x100000
+    base = LISTS if k < 4 else ENTRIES
+    tree = (0x35, 0x24, 0x13, 0, 0, 960 << 9, (960 << 9) + (312 << 28))[k]
+    assert frame(k, 2 * n) <= (ctl if k < 4 else base)
+    if vm:
+        vm.reset()
+        vm.x[1] = RETURN
+        vm.x[11] = tree
+        if k < 4:
+            vm.put(ctl, RETURN)
+            vm.put(ctl + 8, tree)
+        else:
+            vm.put(4320, tree)
+            vm.put(5120, 3, 1)
+            vm.put(5121, 4, 1)
+            vm.mem[0x80000:0x100000] = bytes(0x80000)
+        vm.run(BEGIN[k], SEEK[k], limit=250000)
+        assert vm.x[2] == STATE and vm.x[3] == ctl
+        assert vm.x[4] == vm.x[6] == frame(k, 1)
+        assert vm.x[7] == vm.x[26] == 0 and vm.x[27] == 131
+        assert vm.x[28] == frame(k, 2 * n - 1) and vm.get(ctl + 16, 4) == OFFERS[k]
+        assert vm.get(0x2008) == tree
+    starts = {}
+    p = base
+    for j in range(1, 2 * n):
+        a = frame(k, j)
+        _, c, m = shape(k, j)
+        starts[j] = p
+        assert (m > 0) == (j < n)
+        assert (c == 0) == (j == 1)
+        assert (a ^ 64) == frame(k, j ^ 1)
+        if m:
+            # Even the largest product for the residue update fits.
+            t = (1 << 64) % m
+            assert t * ((1 << 56) - 1) + m - 1 <= MASK
+        if vm:
+            words = {
+                0: p,
+                4: p,
+                8: p + 32 * c,
+                12: m,
+                16: frame(k, 2 * j) if m else 0,
+                20: frame(k, j // 2),
+                24: 0,
+                28: 0,
+                48: p + 64 * c,
+                52: p + 64 * c,
+                56: p + 68 * c,
+            }
+            if not m:
+                leaf = index(k, j)
+                words[40] = 0x80000 + 72 * leaf if k < 4 else leaf
+            if m or k < 4:
+                assert vm.get(a + 32) == header(k, j)
+            for off, val in words.items():
+                assert vm.get(a + off, 4) == val, (k, j, off)
+        p += 72 * c
+        assert p % 8 == 0 and p <= 0x800000
+    assert sorted(index(k, j) for j in range(n, 2 * n)) == list(range(n))
+    if k < 4:
+        assert 0x80000 + 72 * n <= META
+    else:
+        assert 0x80000 + 8192 * n <= ctl
+    print("tree", k, "frames", 2 * n - 1, "slots", (p - base) // 72, "end", hex(p))
+    return n, starts, tree
+
+
+def fixture(q):
+    # A pure synthetic reply. Every matching label is zero.
+    assert 0 <= q < 1 << 512
+    return ((128 + q.bit_count() % 3) << 128) + ((q & MASK) << 192)
+
+
+def project(z, e):
+    return z % (1 << e) + ((z >> 128 & MASK) % 131 << e)
+
+
+def pair(header, tree, x, y):
+    return (
+        header
+        + ((x >> 128) << 40)
+        + ((y >> 128) << 41)
+        + (tree << 64)
+        + ((x & LOW) << 128)
+        + ((y & LOW) << 256)
+    )
+
+
+def triple(i):
+    return [(72 * i + j + 1) + ((i + j) % 2 << 128) for j in range(3)]
+
+
+def single_walk(k, vm, n, starts, tree):
+    expected = []
+    values = {}
+
+    def request(q):
+        expected.append(q)
+        return fixture(q)
+
+    def ring(r, i, x, y):
+        for e in range(7, -1, -1):
+            serial = ((e + 1) << 8) + (i << 14) + (r << 26)
+            z = request(231 + (tree << 8) + (serial << 64) + (y << 254) + (x << 383))
+            x, y = project(z, 121), 0
+        return x
+
+    def visit(j):
+        if j < n:
+            left = visit(j * 2)
+            right = visit(j * 2 + 1)
+            q = pair(header(k, j), tree, left, right)
+            z = request(q)
+        elif k < 4:
+            i = index(k, j)
+            words = triple(i)
+            q = header(k, j) + (tree << 64)
+            for u, x in enumerate(words):
+                q += ((x >> 128) << (40 + u)) + ((x & LOW) << (128 + 128 * u))
+                if vm:
+                    vm.put(0x80000 + 72 * i + 24 * u, x, 24)
+            z = request(q)
+            if k in (1, 2):
+                z = request(header(k, j) + 2048 + (tree << 64) + (z << 128))
+        else:
+            i = index(k, j)
+            halves = []
+            for h in (2 * i, 2 * i + 1):
+                quarters = [ring(1, t, 0, 0) for t in (2 * h, 2 * h + 1)]
+                halves.append(ring(0, h, *quarters))
+            z = request(pair(1280, tree + (i << 48), *halves))
+        values[j] = project(z, 119 if j >= n and k in (1, 2) else 120)
+        return values[j]
+
+    visit(2)
+    visit(3)
+    if vm:
+        seen = []
+
+        def ask(q):
+            assert q == expected[len(seen)], (
+                k,
+                len(seen),
+                hex(q),
+                hex(expected[len(seen)]),
+            )
+            seen.append(q)
+            return fixture(q)
+
+        if k == 3:
+            vm.run(SEEK[k], RETURN, limit=1200000, reply=ask)
+        else:
+            vm.run(SEEK[k], OFFER[k], limit=1200000, reply=ask)
+            assert vm.x[11] == tree
+            assert vm.x[12] + (vm.x[13] << 64) == values[2]
+            assert vm.x[15] + (vm.x[16] << 64) == values[3]
+            # Test the call boundary with an accepting return.
+            vm.x[10] = 1
+            vm.run(vm.x[1], RETURN)
+        assert seen == expected and vm.x[10] == 1
+        assert vm.x[17:19] == [starts[2], starts[3]]
+        for j, y in values.items():
+            p = starts[j]
+            assert vm.get(frame(k, j) + 4, 4) == p + 32 and vm.get(p, 16) == y
+            assert vm.get(p + 24) == 0
+            if j < n:
+                assert (
+                    vm.get(p + 16, 4) == starts[2 * j]
+                    and vm.get(p + 20, 4) == starts[2 * j + 1]
+                )
+            elif k < 4:
+                assert vm.get(p + 16, 4) == 0
+            else:
+                for u in range(2):
+                    a = vm.get(p + 16 + 4 * u, 4)
+                    assert a == 0x80000 + 8192 * (j - n) + 64 * (20 + 25 * u)
+                    for b in range(2):
+                        v = vm.get(a + 48 + 4 * b, 4)
+                        assert v == 0x80000 + 8192 * (j - n) + 64 * ((2 * u + b) * 5)
+                        assert vm.get(v + 48, 4) == 0
+    return len(expected)
+
+
+def resumed(vm, starts, tree):
+    # A real HT3 subtree with a 13-entry parent, two five-entry tips.
+    parent = 256
+    assert shape(3, parent)[1:] == (13, 1)
+    left, right = 2 * parent, 2 * parent + 1
+    xs = [1, 1, 3, 4, 5]
+    ys = [1, 2, 3, 4, 5]
+    tags = {left: xs, right: ys}
+
+    def label(a, b):
+        # A new value can duplicate even a discarded, earlier value.
+        return {(3, 5): 11, (5, 1): 43, (5, 3): 52}.get((a, b), 10 * a + b)
+
+    def reply(q):
+        if q & 0xF00 == 256:
+            leaf = (q >> 16) & 4095
+            nonce = q >> 33 & 127
+            v = tags[left + leaf][nonce]
+        else:
+            assert q & MASK == header(3, parent)
+            v = label((q >> 192) & MASK, (q >> 320) & MASK)
+        return 11 + (v << 64) + ((q & MASK) << 192)
+
+    def checked(p):
+        return vm.get(p + 8)
+
+    # Complete in alternating read order. Usable pairs are lexicographic.
+    pairs = [
+        p
+        for t in range(5)
+        for p in ([(t, i) for i in range(t)] + [(i, t) for i in range(t + 1)])
+    ][:13]
+    used = [
+        (i, j)
+        for i in range(5)
+        for j in range(5)
+        if xs.count(xs[i]) == ys.count(ys[j]) == 1
+    ][:13]
+    more = [p for p in used if p not in pairs]
+    records = pairs + more
+    values = [label(xs[i], ys[j]) for i, j in records]
+    freq = Counter(values)
+    kept = [records.index(p) for p in used if freq[values[records.index(p)]] == 1]
+    assert len(more) == 7 and len(kept) == 8
+    for taken in range(14):
+        if not vm:
+            continue
+        for j in (left, right, parent):
+            a = frame(3, j)
+            vm.put(a + 4, starts[j], 4)
+            vm.put(a + 24, 0)
+            vm.put(a + 52, vm.get(a + 48, 4), 4)
+        vm.x[4] = frame(3, parent)
+        vm.x[6] = frame(3, 1)
+        vm.x[7] = vm.x[26] = 0
+        vm.x[27] = 131
+        vm.x[5], vm.x[10], vm.x[11], vm.x[12] = 0, 8192, 64, 8256
+        vm.put(8200, tree)
+        calls = []
+
+        def ask(q):
+            calls.append(q)
+            return reply(q)
+
+        for t in range(taken):
+            vm.run(SEEK[3], 0x5A84, reply=ask)
+            while vm.x[4] != frame(3, parent):
+                vm.run(0x5A84, 0x5A9C)
+                vm.run(0x5A9C, 0x5A84, reply=ask)
+            assert vm.get(frame(3, parent) + 4, 4) == starts[parent] + 32 * (t + 1)
+        # Descending frame order. Stop just after the in-place filter.
+        for j in (right, left, parent):
+            vm.x[4] = frame(3, j)
+            vm.x[7] = 1
+            vm.run(SEEK[3], 0x5DB8, reply=ask)
+            a = frame(3, j)
+            assert vm.get(a + 44, 4) == starts[j] + 32 * (13 if j == parent else 5)
+            assert vm.get(a + 4, 4) == starts[j] + 32 * (
+                len(records) if j == parent else 5
+            )
+            expected = values if j == parent else tags[j]
+            out = (
+                kept
+                if j == parent
+                else [i for i, v in enumerate(expected) if expected.count(v) == 1]
+            )
+            b = vm.get(a + 48, 4)
+            assert vm.get(a + 52, 4) == b + 4 * len(out)
+            assert [vm.get(b + 4 * i, 4) for i in range(len(out))] == [
+                starts[j] + 32 * i for i in out
+            ]
+            for i, v in enumerate(expected):
+                p = starts[j] + 32 * i
+                assert checked(p) == v and vm.get(p) == 11
+                assert vm.get(p + 28, 4) == int(expected.count(v) > 1)
+                if j == parent:
+                    lidx, ridx = records[i]
+                    assert vm.get(p + 16, 4) == starts[left] + 32 * lidx
+                    assert vm.get(p + 20, 4) == starts[right] + 32 * ridx
+                else:
+                    assert vm.get(p + 16, 4) == i
+        assert len(calls) == 10 + len(records) and vm.x[26] == 1
+    print(
+        "prefix lengths",
+        14,
+        "parent entries",
+        len(records),
+        "reused",
+        len(used) - len(more),
+        "surviving",
+        len(kept),
+    )
+
+
+def main():
+    if not __debug__:
+        raise SystemExit("Run with assertions enabled")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--image", action="store_true", help="read SignImage2752.lean on stdin"
+    )
+    vm = Image(sys.stdin.read()) if parser.parse_args().image else None
+    if vm:
+        print("signer image digests match")
+    total = 0
+    for k in range(7):
+        n, starts, tree = test_layout(k, vm)
+        total += single_walk(k, vm, n, starts, tree)
+        if k == 3:
+            resumed(vm, starts, tree)
+    print("first-pair traversals", 7, "synthetic replies", total)
+    if vm:
+        print("instruction checks passed")
+
+
+if __name__ == "__main__":
+    main()
