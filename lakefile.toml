@@ -3063,6 +3063,7 @@ globs = [
   "Uniform2752FinalPCleanLP",
   "Uniform2752FinalPComparisonOfRecords",
   "Uniform2752FinalPComparisonOfRecordsP",
+  "Uniform2752FinalPCoreQuota",
   "Uniform2752FinalPDiagColumn",
   "Uniform2752FinalPDiagDischarge",
   "Uniform2752FinalPDiagLemmas",
