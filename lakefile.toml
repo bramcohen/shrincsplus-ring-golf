@@ -2274,6 +2274,7 @@ globs = [
   "OutputSaltSteps2752",
   "OutputStoreExample2752",
   "OutputStores2752",
+  "OwnerIssueFrame",
   "OwnerIssueGate",
   "OwnerIssuePrice",
   "OwnerMenuBlocks",
