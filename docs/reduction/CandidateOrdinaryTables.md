@@ -109,3 +109,36 @@ including the 0.123 once. Its certification remains open. Header, high and
 distinct-place costs are separate. No per-cell repair allocation is needed.
 
 **The recurrence as equations.** The initial state, the transition and the terminal equation of the Product recurrence are written out on [CandidateProductEquations.md](CandidateProductEquations.md) (unreviewed; see its status paragraph).
+
+## Independent generate-then-check path
+
+From the repository root, with Python 3.11+ (standard library only):
+
+```sh
+out=$(mktemp -d)
+python3 -B -m generators.CandidateOrdinaryTables > "$out/CandidateOrdinaryTables.txt"
+python3 -B -m generators.CandidateOrdinaryTables --check "$out/CandidateOrdinaryTables.txt"
+manifest="$PWD/data/CandidateOrdinaryTables.sha256"
+(cd "$out" && shasum -a 256 -c "$manifest")
+```
+
+[CandidateProductRows](../../generators/CandidateProductRows.py) derives the
+2,204 survivor rows and 5,863 rank rows from `src/Alias29Alphabet.lean`.
+It uses the maximum observed digit for each day, not the four-day sum.
+[CandidateProduct](../../generators/CandidateProduct.py) uses those rows and
+`src/Alias29ContactsRanks.lean` to evaluate all 40 cells by the
+[written equations](CandidateProductEquations.md). It computes scalar radii
+in units of 2⁻²⁴⁴ before reducing fractions. Neither step uses the Product scripts
+or consumes precomputed Product rows.
+
+[CandidateOrdinaryTables](../../generators/CandidateOrdinaryTables.py) checks the
+three §5 digests, reads the 44 pinned packs via the existing reader's
+`--aligned` mode, and decodes and joins them independently. Before emitting any
+rows it checks all six rounded subtotals using `src/Alias29Pooled.lean` and the
+[84-row manifest](../../data/CandidateOrdinaryTables.sha256). `--check` alone
+checks the supplied grid's encoding, sums and digest without regenerating it.
+The focused tests in [tools](../../tools/test_candidate_ordinary.py) exercise
+worked examples; they do not run the full generator.
+
+This checks conditional arithmetic, not the provenance of the aligned packs,
+the physical comparison, the common receipt or a Lean proof.
