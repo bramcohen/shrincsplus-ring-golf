@@ -29,9 +29,11 @@ For owner start with the packed position. Assume the following.
    and returns 0 to continue, 1 to accept or 4 to stop.
    The menu and callbacks satisfy the frames in §2. Use actual
    one-block replies with [`writeHash`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/ShrincsGolf/Riscv.lean#L174-L181).
-   The hypotheses for a successful scan and the lives of other
-   data across invocations are as in Signer slots. No bound on
-   the time to find the return is imposed.
+   Use an uninterrupted return from this invocation. Its
+   caller supplies the live inputs at entry. Neither success
+   of a preceding scan nor preservation by a later invocation
+   is needed for this local conclusion. There is no bound
+   here on the time to find the return.
 
 An **examined entry** at a nonroot heap index j is a completed
 append to j's list, whether or not its pointer reached a final

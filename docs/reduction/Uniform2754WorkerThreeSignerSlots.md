@@ -70,6 +70,24 @@ whole-signature time bound or prove that search must succeed.
 Use the local steps with sufficient fuel, or along an actual
 successful execution.
 
+The order of use matters. Establish the initial tree inputs
+and the frames of the calls **inside** that tree. For the owner
+menu, Selection §3.1 first gives the increasing tip indices
+directly from START, END and LIMIT. That is all the selector
+information the cache induction needs. Apply
+[Selection §1](Uniform2754WorkerThreeSelection.md#1-statement)
+to its actual successful return. That local result supplies
+the pointers in item 1. Apply the copy or path argument here
+to those pointers. Only then carry the resulting live values
+to the next invocation. For example, §4 supplies the HT0 carry
+before the owner launch.
+[Upper inputs §5.3](Uniform2754WorkerThreeUpperInputs.md#53-two-memory-intervals-across-the-calls)
+treats the carry and digit intervals, and
+[Lower inputs §§2–3](Uniform2754WorkerThreeLowerInputs.md#2-lower-rows-independent-of-the-requested-opening)
+treat the lower data and owner menu. Selection does not
+assume item 2 across invocations. Each use of a value here
+still needs its own preservation up to that use.
+
 ## 2. Saving the top and computing the mark
 
 Let `B=2^120` and `N=131B`. All tree labels in this section are
@@ -186,8 +204,8 @@ a stamped pack has already been supplied.
 The [reply write](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SignGateHash.lean#L27-L30)
 has destination 4160 by [the frame proof](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SignGateHash.lean#L62-L75).
 Apply `writeHash` to `atHash s`, the state **after**
-placing t. The four answer stores alone put A at
-4160 through 4191 and spares the two words of t. At `13c0`,
+placing t. The four answer stores put A at
+4160 through 4191 and spare the two words of t. At `13c0`,
 [`Paying`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SignHistoryPath.lean#L100-L106) gives
 [`Advanced`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SignHistoryPath.lean#L26-L37) and
 [`Arguments`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/SignHistoryPath.lean#L48-L54), including

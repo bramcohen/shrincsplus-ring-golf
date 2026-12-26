@@ -256,10 +256,16 @@ terminates the offer list before either stopping test.
 return that success or fail after a good answer. They never
 continue to a later offer after it. This proves the claimed fact
 on the successful [`fullUP2752`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Uniform2752Loop2752.lean#L23-L33)
-history with this judge, also across the change of phase. The
-argument needs only the chronological first-good property, so it
-applies to a separate owner offer history once that property and
-the judge correspondence are supplied there too.
+history with this judge, also across the change of phase.
+
+For HT0 use the actual owner search instead.
+[Ring and owner trace §3.4](Uniform2754WorkerThreeRingTrace.md#34-one-owner-history-at-a-fixed-place)
+proves the chronological first-good property with this judge
+and its invariance on successful visits at fixed p. That lemma
+uses only signer data. Here, in either history, an examined
+occurrence of the submitted packet has the same answer and
+therefore passes the judge. Hence it is the selected offer.
+Agreement and exclusion of unexamined hits are still required.
 
 Use [the physical draw](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/VerifierImageChains.lean#L16-L24)
 with 128-bit ordered children `u,v`. The eight words are

@@ -489,14 +489,15 @@ assume an inverse for an answer or its projection.
 
 ### 3.3 A sufficient descent rule
 
-Here is a precise way of using the result without imposing
-injectivity on the hash table. Suppose the selected release at
-this place provides a specified pair for (4), a path for the
-index `o`, and a specified root packet of owner `o`. Assume the
-actual draw packet equals the specified draw packet. Assume at
-each selected output of a path parent on this route and of that
-owner root the following implication holds for the corresponding
-actual query, using its public stamp even on a repeat.
+Three inputs suffice for a pointwise descent.
+
+* **A.** Fix the selected pair for (4), the selected path for
+  the index `o` and the selected root packet of owner `o`,
+  all from the same reference at this place.
+* **B.** The actual draw packet equals that selected packet.
+* **C.** At each selected path parent and that owner root
+  assume the following implication for the corresponding
+  actual query, using its public stamp even on a repeat.
 
 > If its retained reply is the specified output, its request
 > equals the specified generating request.
@@ -521,6 +522,204 @@ inverse in Accepted bytes their `d` wire slots also agree.
 The bit argument is valid when two numerical children happen to
 coincide. A rule that recognizes only (1) has no owner root case
 and cannot justify the last application.
+
+### 3.4 One owner history at a fixed place
+
+**Claim on the signer alone.** Fix the key and answer table.
+Take a paid visit at p with the live inputs of
+[Lower inputs §1](Uniform2754WorkerThreeLowerInputs.md#1-statement),
+including the saved top or its replay, correct count banks and
+the indicated labels, seeds, indices and memory layout. Require
+the relevant calls to finish, with a successful owner return.
+Write τ for the remainder of the HT0 leaf sibling modulo 54398.
+Record the owner offers in order, including every earlier
+decline on either pass. Then
+
+1. Each offer asks (4) on its own ordered children. Exactly
+   one answer satisfies `(judgeAll 0 τ).ok`. This is the last
+   offer, on the returned pair.
+2. On any such visit at p the examined owner entries, offers,
+   answers and choices coincide. In particular both τ and the
+   accepted HT0 word are independent of the requested owner,
+   route and lower cuts.
+
+**Which carry.** By
+[Upper inputs §6](Uniform2754WorkerThreeUpperInputs.md#6-repeated-visits)
+through the HT0 **tree**, the position fixes each higher suffix,
+then the selected HT0 pair and the path at lf0. The offer made
+by that tree is for HT1.
+[Signer slots §4.2](Uniform2754WorkerThreeSignerSlots.md#42-three-kinds-of-write)
+therefore gives τ at `x2+32 = 0x18f0` before any owner offer.
+[Upper inputs §5.3](Uniform2754WorkerThreeUpperInputs.md#53-two-memory-intervals-across-the-calls)
+preserves this word. No HT0 draw result has been used.
+
+**One invocation.** Use hexadecimal PCs in this table.
+
+| Height | Offer | JALR to 20ec | Resume, pass zero | Resume, pass two | Tree return |
+|---|---:|---:|---:|---:|---:|
+| 4 | 7b40 | 7b94 | 7798 | 7a54 | 7190 |
+| 5 | 8324 | 8378 | 7f7c | 8238 | 7248 |
+| 6 | 8b88 | 8bdc | 87e0 | 8a9c | 7300 |
+
+The [launch](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L886-L902) clears
+the refusal count. The [owner tree](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/owner_image_2752.py#L132-L155)
+saves the link and initializes a separate
+[offer count](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/owner_image_2752.py#L14-L19) of 722181.
+It uses `_batch(a, False)` and
+[`_offer`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L853-L904) with the
+owner control block. Thus [Selection §5](Uniform2754WorkerThreeSelection.md#5-selecting-at-the-root)
+applies here. The budget test precedes the decrement and call.
+The two child loads at each of x17 and x18 put the ordered
+values into x12,x13 and x15,x16. With p at 4320 and lf0 at 4328,
+[Upper inputs §5](Uniform2754WorkerThreeUpperInputs.md)
+gives exactly (4) and callback status 1 exactly on a good answer
+for τ. The refusal counter starts at zero and the fourteenth
+refusal stops the search.
+
+The saved registers include the phase, both pointers and x26.
+Of the callback results, 4 propagates, 0 can resume only with
+budget left, and 1 leads either to selection or to a miss
+when the phase is zero and x26 is nonzero. A veto also ends
+this invocation. Consequently every offer with a successor
+had status 0. Neither switching passes nor filtering duplicates
+can put a further offer after a good answer. The only exit
+with tree result 1 reloads the same two children after status 1.
+This proves part 1, including existence, on the successful
+return. It says nothing about a concatenation of retries.
+
+**Local Lean results.** For comparison, at
+`94ce68bda637bea066149b6cd698f8e7364dab71` the sign image
+and these generators are unchanged. See the
+[PCs](https://github.com/bramcohen/shrincsplus-ring-golf/blob/94ce68bda637bea066149b6cd698f8e7364dab71/src/SignOwnerOfferCode.lean#L16-L31),
+[register and entry conditions](https://github.com/bramcohen/shrincsplus-ring-golf/blob/94ce68bda637bea066149b6cd698f8e7364dab71/src/SignOwnerOfferCode.lean#L90-L109),
+[packet](https://github.com/bramcohen/shrincsplus-ring-golf/blob/94ce68bda637bea066149b6cd698f8e7364dab71/src/SignOwnerOfferHash.lean#L26-L36),
+[`drawn_iff` and `status`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/94ce68bda637bea066149b6cd698f8e7364dab71/src/SignHT0Callback.lean#L19-L46)
+and [`Exit` and `Done`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/94ce68bda637bea066149b6cd698f8e7364dab71/src/SignHT0Return.lean#L17-L52).
+[`issued_bounded`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/94ce68bda637bea066149b6cd698f8e7364dab71/src/SignOwnerOfferRun.lean#L20-L53)
+gives one offer including HASH, screen and restore, with
+[`unpaid`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/94ce68bda637bea066149b6cd698f8e7364dab71/src/SignOwnerOfferRun.lean#L63-L69) for zero budget.
+At a paid offer x3 is `0x100000`, x2 is `0x18d0` and the saved
+link is as in the table. The two 32-byte entries are aligned,
+at or above `0x104000` and end by `0x800000` by Selection §2.
+These are the pointer bounds for `Pair`. The HT0 count table
+is required at entry. These source results concern individual
+exits. The induction over the search and visits here is on paper.
+
+**Changing the ticket.** Use
+[Lower inputs §§2–4](Uniform2754WorkerThreeLowerInputs.md#4-replay-at-fixed-p).
+The position determines d. The row-two endpoints agree because
+a different capture on rows 45 down to 2 changes no operand.
+All active menu flags are cleared. Induct on the selector
+operations. At a tip the same owner and index give the same
+two half indices by the enumeration P there. On a miss, the
+only changes with the ticket inside a cache record are to the
+mark at offsets 24, 32, 40. Until opening, the menu reads
+endpoints at 0, 8, 16, links at 48 or 52 and flags at 56.
+The same records become live, so hits agree too. Hence the
+same requests complete the same entries. All duplicate, reuse
+and filtering tests agree. On an offer, part 1's packet and
+test use equal data by this induction, with both counters
+equal before and after the call. This proves part 2 through
+the successful return, including entries later discarded.
+The comparison permits different execution times. For replay
+on another table require agreement on the calls actually used
+to supply this history, including setup and all preceding live
+inputs. Agreement just on the final pair would not suffice.
+
+### 3.5 What remains to apply descent
+
+Use a successful verifier exit as in §1. The input to the
+argument at PC 6496 is supplied by Accepted bytes §§2–3.
+The tests in §5 start at a constructed state. They are
+independent checks of instruction intervals.
+
+**A. Source of the selected records.** Suppose a sign entry
+really returned a signature on a paid visit at p, with the
+signer entry and preservation conditions of §3.4 and
+[Signer slots §1](Uniform2754WorkerThreeSignerSlots.md#1-local-claims-and-their-assumptions).
+Take that invocation. Selection §§4–5 supplies one selected
+entry at **every** owner and nonroot join, linked to the
+returned pair. In particular its final offer, the selected
+path for its own o and the two half links at its tip are
+actual data of that execution. The path reads those pointers
+in reverse wire order and writes the d quotients at F144
+through F_(143+d). By
+[Lower inputs §5](Uniform2754WorkerThreeLowerInputs.md#5-exactly-what-the-opening-sends)
+the issue contains the guard at degree `13+D₄₆` in F1, the
+opposite half and quarter marks in F2 and F3, the row 2
+through 45 marks in F4 through F47 and the selected quarter
+nonce in F138. Signer slots §§5–6 gives the packed output.
+
+By §3.4 the **same selected tree** gives a reference path
+and root packet for a different submitted owner at p. The
+corresponding lower marks can be defined at the submitted
+turns and degrees by the recurrences of Lower inputs. This
+does not say those marks were sent. For actual release or
+byte binding, identify a successful entry of the real log,
+its ticket, time, reply and the values in question.
+[Opening grant §2](Uniform2754WorkerThreeOpeningGrant.md#2-exactly-the-helpers-of-a-processed-prefix)
+counts processed lookups, including a present opening with
+a failed payload. Such a helper alone is insufficient evidence
+of delivery. A verifier success at p alone gives no successful
+sign entry there. A comparison using a separate reference
+must supply its construction and agreement on the used sites.
+
+**B. Equality at the draw.** The verifier supplies the actual
+packet (4), a valid decoding with the submitted leaf carry
+and `Coverage.wide` by
+[Upper trace §§1–3](Uniform2754WorkerThreeUpperTrace.md#3-draw-sibling-and-coverage).
+For HT0 suppose the ordered last three endpoints and the leaf
+sibling agree with the reference. Require also the two local
+step conditions of [Upper cuts §1](Uniform2754WorkerThreeUpperCuts.md#1-one-leaf).
+They identify a matching projected result from step s when
+`s+1 ≥ b[c]` and exclude use of the live predecessor at
+`s=b[c]−1` for positive b[c]. That note uses b for the
+selected chain index. Then its §§3–4 give the selected word
+and literals. The word is screened by §3.4 here. Sibling
+equality gives its residue τ by Accepted bytes §4.2.
+Hence the submitted answer passes the issuer's judge by
+[Upper cuts §5](Uniform2754WorkerThreeUpperCuts.md#5-from-rank-to-the-incoming-pair).
+
+Two further conditions are essential. Require agreement of
+the compared answer with the recorded answer on examined
+draw packets and exclude any **unexamined** packet used
+here attaining that word and carry. The submitted packet
+must then be examined, and its answer passes the test in
+that very history. By §3.4 this identifies the last offer.
+Equation (4) now identifies both operands. The argument
+cannot invert the draw from its word and carry alone.
+Upper cuts §5 counts `2^112 · 128070` compatible answers.
+
+**C. Parent and owner-root origins.** For each nonroot site
+use precisely the packets completing entries at this site
+in the fixed successful invocation, including discards.
+On an examined packet require agreement with that answer.
+If its M from §3.1 equals the selected output,
+[Selection §6](Uniform2754WorkerThreeSelection.md#6-repeats-and-identification-on-the-examined-part)
+identifies its generating entry even across reuse and
+filtering. For an owner this uses the one final root call
+per completed tip. Exclude a hit on that same selected M
+by any other packet used at this site. This proves the
+implication of §3.3 for each required call.
+
+For B and C use the **first public occurrence** of each
+request, including one before the reference issue. Transfer
+to a later occurrence by the fixed table or cache as in
+[Lower descent §§1.1–2](Uniform2754WorkerThreeLowerDescent.md#11-first-reads).
+A private signer call alone does not set that time. A
+comparison that permits failures must cover the excluded
+origins and any disagreement at those times, with the
+actual law of the history and its available releases.
+
+**Boundary.** Together these implications give the two
+ordered ring endpoints and the d siblings of §3.3. To pass
+from there to the 46 ring marks, guard and nonce use Lower
+descent §§3–5 with its separate menu, public history,
+availability and first-read hypotheses. To bind bytes for
+a particular log entry one still needs the same message
+and salt and all remaining fields of Signer slots §7.
+The global log and replay conditions, descent above HT0,
+and prices for exceptional uses remain inputs here.
 
 ## 4. Counts
 
@@ -629,9 +828,7 @@ is reached from a valid signature or that any suffix accepts.
 This supplies the occurrence and record facts for the ring and
 owner prefix and equation (4). The later verifier occurrences
 continue in [Upper trace](Uniform2754WorkerThreeUpperTrace.md).
-[Selection](Uniform2754WorkerThreeSelection.md#6-repeats-and-identification-on-the-examined-part)
-handles examined entries at a successful site. The remaining
-local implications in §3.3, the release and the actual signing
-and payment laws require further inputs. In particular no
+Sections 3.4–3.5 identify which signer implications apply
+and what is still required on the real history. No
 assumption about the absence of an exceptional use has been
 charged to a probability budget here.
