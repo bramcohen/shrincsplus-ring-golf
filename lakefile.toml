@@ -3139,6 +3139,7 @@ globs = [
   "Uniform2752FinalPScan",
   "Uniform2752FinalPSchedule",
   "Uniform2752FinalPScheduleLP",
+  "Uniform2752FinalPStatusMix",
   "Uniform2752FinalPSupply",
   "Uniform2752FinalPTail",
   "Uniform2752FinalPTop",
