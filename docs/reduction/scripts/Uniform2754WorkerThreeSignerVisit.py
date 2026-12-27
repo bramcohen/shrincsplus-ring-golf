@@ -19,7 +19,7 @@ import Uniform2754WorkerThreeSignerSlots as slots
 from Uniform2754WorkerThreeLowerInputs import reply as lower
 from Uniform2754WorkerThreeReadFrames import layout, RECTANGLES
 from Uniform2754WorkerThreeRingImage import BASE, Verifier
-from Uniform2754WorkerThreeRingTrace import add, branch, imm, ld, lui, sd, shl, word
+from Uniform2754WorkerThreeRingTrace import add, branch, imm, ld, lui, sd, shl, sub, word
 from Uniform2754WorkerThreeUpperInputs import NX, decode, fixture, screen
 
 SECRET = int.from_bytes(bytes(range(32)), "little")
@@ -56,10 +56,178 @@ class Keygen(slots.Image):
         self.put(0, SECRET, 32)
 
 
+def tree_frame(sign, src):
+    """Classify every common load and check writes to both return registers."""
+    loads = {}
+    links = {}
+    hashes = []
+    for pc in range(0x5808, 0x621C, 4):
+        w = sign[(pc - 4096) // 4]
+        op, rd, f, base = w & 127, w >> 7 & 31, w >> 12 & 7, w >> 15 & 31
+        if op == 3:
+            assert f in (3, 6)
+            loads[pc] = (base, slots.signed(w >> 20, 12), 8 if f == 3 else 4)
+        if op in (3, 19, 51, 55, 103, 111):
+            if rd in (1, 31):
+                links[pc] = (op, rd)
+        elif w == 0x73:
+            hashes.append(pc)
+        else:
+            assert op in (35, 99)
+    assert links == {
+        0x5814: (111, 1),
+        0x5D14: (3, 31),
+        0x5D28: (19, 31),
+        0x5DFC: (3, 1),
+        0x5ED4: (111, 31),
+        0x5F58: (111, 31),
+    }
+    assert hashes == [0x5BB8, 0x5BFC, 0x5E88, 0x60AC]
+
+    # The base invariants are proved in §2.2. Check PCs, displacements and
+    # widths against the intervals there. Every load must occur exactly once.
+    def group(base, size, extent, sites, offsets):
+        for pc, offset in zip(sites, offsets, strict=True):
+            assert loads.pop(pc) == (base, offset, size), hex(pc)
+            assert offset % size == 0 and 0 <= offset <= extent - size
+
+    assert len(loads) == 100
+    group(0, 8, 32, (0x5E48, 0x5E50), (16, 24))
+    group(3, 8, 16, (0x5834, 0x5DFC), (8, 0))
+    group(12, 8, 32, (0x5C04, 0x5C08, 0x5C0C, 0x60B0, 0x60B4, 0x60B8), (0, 8, 16) * 2)
+    group(28, 4, 4, (0x5ED0,), (0,))
+    group(30, 8, 24, (0x5F4C, 0x5F50, 0x5F54), (0, 8, 16))
+    group(22, 8, 48, (0x6044, 0x604C, 0x6054, 0x6068, 0x6070, 0x6078), range(0, 48, 8))
+    group(28, 8, 528, range(0x6100, 0x6144, 8), range(456, 528, 8))
+    group(
+        8,
+        8,
+        72,
+        (0x5B60, 0x5B68, 0x5B70, 0x5B7C, 0x5B84, 0x5B8C, 0x5B98, 0x5BA0, 0x5BA8),
+        range(0, 72, 8),
+    )
+
+    # Current, child, sibling and parent frames. x28 names the left child.
+    group(4, 8, 64, (0x5B44, 0x5BCC), (32, 32))
+    group(
+        4,
+        4,
+        64,
+        (
+            0x5A40,
+            0x5A44,
+            0x5A4C,
+            0x5A54,
+            0x5A60,
+            0x5A70,
+            0x5A88,
+            0x5A8C,
+            0x5B40,
+            0x5B48,
+            0x5B4C,
+            0x5C2C,
+            0x5C40,
+            0x5C70,
+            0x5CC8,
+            0x5CD0,
+            0x5CD8,
+            0x5CDC,
+            0x5CE0,
+            0x5D04,
+            0x5D3C,
+            0x5D40,
+            0x5D60,
+            0x5D70,
+            0x5D88,
+            0x5D8C,
+        ),
+        (
+            4,
+            8,
+            16,
+            24,
+            16,
+            28,
+            20,
+            24,
+            40,
+            4,
+            0,
+            4,
+            20,
+            0,
+            4,
+            16,
+            0,
+            4,
+            48,
+            16,
+            0,
+            44,
+            52,
+            56,
+            48,
+            52,
+        ),
+    )
+    group(8, 4, 64, (0x5A98, 0x5AAC, 0x5AC8, 0x5B18, 0x5B1C), (0, 0, 44, 0, 44))
+    group(9, 4, 64, (0x5A9C, 0x5AC0, 0x5B24, 0x5B2C, 0x5C44), (0, 44, 44, 0, 12))
+    group(28, 4, 128, (0x5D08, 0x5D0C, 0x5D14, 0x5D18), (48, 52, 112, 116))
+
+    # Entries, then 32-bit pointers into the entry lists.
+    group(8, 4, 32, (0x5D48, 0x5D50), (16, 20))
+    group(14, 4, 32, (0x5DA0,), (28,))
+    group(16, 4, 32, (0x5ADC,), (24,))
+    group(16, 8, 32, (0x5C78, 0x5C80), (0, 8))
+    group(20, 4, 32, (0x5AD4,), (24,))
+    for reg, first, label, final in ((17, 0x5BD4, 0x5D2C, 0x5DD0), (18, 0x5BE4, 0x5D30, 0x5DD8)):
+        group(reg, 4, 32, (label,), (24,))
+        group(reg, 8, 32, (first, first + 8, final, final + 4), (0, 8, 0, 8))
+    for reg, pc in ((8, 0x5D98), (29, 0x5D20), (31, 0x5D24)):
+        group(reg, 4, 4, (pc,), (0,))
+    assert not loads, loads
+
+    # First column of the first leaf. The mark is stored before the exit test.
+    def at(pc):
+        return sign[(pc - 4096) // 4]
+
+    assert at(0x5F1C) == imm(9, 0, 0)
+    assert at(0x5F74) == imm(29, 0, 0)
+    assert at(0x5F78) == imm(23, 0, 42)
+    assert at(0x5F7C) == imm(20, 9, 1, 3)
+    assert at(0x5F80) == sub(23, 23, 20)
+    assert at(0x5FA8) == branch(0, 29, 23, 0x60DC - 0x5FA8)
+    assert at(0x5FAC) == imm(20, 9, 13, 3)
+    assert at(0x5FB0) == branch(1, 20, 0, 0x6090 - 0x5FB0)
+    assert at(0x60D4) == imm(29, 29, 1)
+    assert at(0x60D8) & 0xFFF == 111 and slots.jump_to(0x60D8, at(0x60D8)) == 0x5F94
+    vm = slots.Image(src)
+    vm.x[2] = slots.ROM
+    vm.put(0, SECRET, 32)
+    vm.put(48, MESSAGES[0], 32)
+    marks = []
+    skipped = 0
+
+    def trace(pc, _w):
+        nonlocal skipped
+        if pc == 0x5F94:
+            marks.append((vm.x[9], vm.x[23], vm.x[29]))
+        if 0x5EFC <= pc < 0x5F1C or 0x5F94 <= pc < 0x5FA8:
+            skipped += 1
+
+    assert vm.run(4096, 0x60DC, reply=table, trace=trace, limit=200000) == 0x60DC
+    assert marks == [(0, 41, j) for j in range(42)]
+    assert skipped == 8 + 5 * len(marks) == 218 and 8 + 98 - skipped <= 4
+    print(
+        "tree frame: 100 loads, 6 link-register writes, 4 HASH sites, first column saves", skipped
+    )
+
+
 def tree_match(kg, sg):
     """Compare both HT3 bodies and propagate possible register differences."""
     sign = slots.Image(sg).ops
     key = Keygen(kg).ops
+    tree_frame(sign, sg)
 
     def before(p):
         return p - 0x1148 + 0x5808 + 32 * (p > 0x183C) + 20 * (p > 0x18B4)

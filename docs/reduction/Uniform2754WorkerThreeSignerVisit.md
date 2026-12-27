@@ -143,8 +143,11 @@ This comparison is with the **actual** key image. Its
 [entry](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/KeygenImageChecks.lean#L29-L44) takes eight
 instructions to `1148`. The [arguments](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/KeygenEntry2752.lean#L132-L149)
 give x11=0, x1=`1020`, the same key and zero work space.
-There are differences in x2, x10 and x12–x16. There is no
-embedded data in this image.
+There can be differences in x2, x10 and x12–x16.
+[Entry.other](https://github.com/bramcohen/shrincsplus-ring-golf/blob/27432a7b26b9420f273042dc172511eec85b27ba/src/KeygenEntryOther2752.lean#L72-L101)
+gives zero in every register outside the nine arguments
+after those eight steps. The signing entry gives zero off
+x1 and x2. The key image has no embedded data.
 
 Write K for the 632 instructions at `[1148,1b28)`, S for
 the 645 at `[5808,621c)`. Match a K instruction at u to
@@ -185,8 +188,97 @@ at offset 16, a 64-bit load of x8 at offset 8 and the 64-bit
 load of x1 at offset zero. The leaf routine's own x3 starts
 at `0x80000` and is no longer live at `5818`.
 
-Here are the induction details for equality of the remaining
-inputs. Use S addresses for both programs.
+The complete writes to x1 in S are the JAL at `5814`
+and the load at `5dfc`. Those to x31 are the load and
+increment at `5d14,5d28` and the JALs at `5ed4,5f58`.
+Thus neither path through multiply-add can change x31
+before its JALR, and nothing in leaves, including these
+calls, changes x1 before the leaf JALR. The four returns
+use zero displacement and write x0. Each live link is
+4-aligned. Clearing bit zero leaves the paired continuation
+unchanged. The outer JALR goes to the two distinct callers.
+
+#### Common loads
+
+Here are **all 100** load sites grouped by use. PCs are
+hexadecimal in S. Offsets and sizes are decimal bytes.
+`a…b` lists offsets at the indicated load stride. A range
+of PCs includes only loads through the named register in
+that range. [The check](scripts/Uniform2754WorkerThreeSignerVisit.py)
+lists the individual PC, register, width and displacement
+and checks that removing the groups exhausts the loads
+without repetition. The 13 extra instructions contain no load.
+
+| Use | Base and sites | Offsets (size) | Count |
+|---|---|---|---:|
+| Secret | x0 at `5e48,5e50` | 16,24 (8) | 2 |
+| Control | x3 at `5834,5dfc` | 8,0 (8) | 2 |
+| HASH reply | x12 at `5c04–5c0c,60b0–60b8` | 0…16 (8) | 6 |
+| Group limb | x28 at `5ed0` | 0 (4) | 1 |
+| Coefficient | x30 at `5f4c–5f54` | 0…16 (8) | 3 |
+| Folded ends | x22 at `6044–6078` | 0…40 (8) | 6 |
+| Final ends | x28 at `6100–6140` | 456…520 (8) | 9 |
+| Triple | x8 at `5b60–5ba8` | 0…64 (8) | 9 |
+| Current frame | x4 throughout | 0,4,8,16,20,24,28,40,44,48,52,56 (4) and 32 (8) | 28 |
+| Related frames | x8 at `5a98–5b1c`, x9 at `5a9c–5c44` | 0,44 (4), also 12 (4) via x9 | 10 |
+| Two child frames | x28 at `5d08–5d18` | 48,52,112,116 (4) | 4 |
+| Old child links, twin flag | x8 at `5d48,5d50`, x14 at `5da0` | 16,20 and 28 (4) | 3 |
+| Partner, older value and current label | x16 at `5adc,5c78,5c80`, x20 at `5ad4` | 24 (4), 0,8 (8) and 24 (4) | 4 |
+| Matched or selected records | x17,x18 throughout | 0,8 (8) and 24 (4) | 10 |
+| Output pointers | x8 at `5d98`, x29 at `5d20`, x31 at `5d24` | 0 (4) | 3 |
+
+To justify the bases, use the following induction along
+the S trace, with the current load's base already equal in
+the two machines by the register argument below.
+
+* [Group extraction](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/generators/ht3_image_2752.py#L284-L320)
+  moves x28 down from the end of at most 13 replies in
+  4-byte steps, stopping at `0x4000`. The polynomial goes
+  down in units of 24 from the end of at most 25 coefficients
+  to `0x5000`. Both decrement **before** reading. The
+  [fold](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/generators/ht3_image_2752.py#L165-L238) uses x22 = `0x6000` + 24i.
+  Rotation gives i in 0,2,…,12, with the partner of 12
+  omitted. The exceptional pairs start at 13,15,17.
+  The final copy has x28 = `0x6000` and ends at offset 528
+  exclusive. All are within the 22 ends of §2.1.
+* [Frame initialization](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/generators/ht3_image_2752.py#L465-L551)
+  gives x4 = `0x92000` + 64j, 1 ≤ j < 824. Descent follows
+  LEFT or its sibling, ascent follows PARENT at a nonroot,
+  and the reverse sweep stops at the root. This also accounts
+  for x8,x9 as child, sibling or parent. In the combine loop
+  x28 points to the **left** child and both children exist.
+  All frame reads therefore end by `0x9ee00`. TRIPLE at a
+  tip gives x8 = `0x80000` + 72i, 0 ≤ i < 412. A triple ends
+  by `0x873e0`.
+* By [Selection §§2–4](Uniform2754WorkerThreeSelection.md#2-layout-and-registers)
+  a record pointer belongs to the site's list starting at A,
+  with two runs of c entries of 32 bytes each. The half-step
+  and partner cursor pick live entries. The old-pair and
+  twin scans test COMPLETE and the insertion pointer before
+  reading. In phase two the left and right cursors and the
+  filter cursor read only before USED in the output vector
+  starting at A+64c. Its entries point back to records of
+  that site. These invariants put both the record and pointer
+  loads in `[0xc0000,0x4d7210)`, also on a reused pair.
+* The four HASH sites in S are `5bb8,5bfc,5e88,60ac`.
+  Each uses 64 bytes at `0x2000`. The group loop writes
+  32 bytes per answer from `0x4000`. Its exit restores x12
+  to `0x2040` for chains. The tree ports use `0x2040`
+  for tip and join replies too. No HASH takes its input
+  from any differing word.
+
+Thus the only common load of the saved link at `0xb2000`
+is `5dfc`. No load through another base reaches the link.
+All loads miss both signing-only mark banks, the message
+at [48,80) and the signing ROM. The common writes use the
+same frame bounds.
+In particular the frame and list ranges leave the entire
+control area free. During leaves the stores through x3
+advance only in the triple bank.
+
+#### Register induction
+
+Use S addresses for both programs.
 
 * On entry neither program reads x2 in the tree. Before the
   first group request both set x10 to the packet address, x11
@@ -231,14 +323,27 @@ inputs. Use S addresses for both programs.
 Consequently on the sign prefix the key tree follows the same
 search operations and requests. It returns the same status and
 selected pair. If T instructions were spent **in S**, the K
-body takes
+body takes at most T − 218. For this bound consider just
+the [first column](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/generators/ht3_image_2752.py#L342-L425) of the first leaf.
+The leaf call precedes every search. It executes the eight
+extra setup instructions at `5efc`. At `5f1c` x9 starts
+at zero and remains zero through the coefficient loop.
+At `5f74–5f80` x29 starts at zero and x23 is 42−1 = 41.
+The five extra stores and increments at `5f94–5fa4`
+precede the equality test at `5fa8`. For x29 < 41 this
+plain column goes to `6090`, hashes, increments x29 once
+at `60d4` and jumps back to `5f94`. Neither x9 nor x23
+changes in this loop. At 41 it exits to `60dc` after
+saving the last mark. Hence at least 8 + 42·5 = 218
+instructions are absent on K, all ordinary steps. All later
+insertions only increase the saving.
 
-    T − 412 · (8 + 945 · 5) = T − 1949996
-
-instructions. Every leaf and every mark was reached before
-search. The extra blocks have no HASH. This is also why two
-successful signing calls with different m have exactly the
-same HT3 tree and mark arrays, including their unselected data.
+For two successful signing calls with the same keys and oracle
+but different m, run the register induction on S against S.
+The loads above never read m. Each inserted instruction sees
+the same input on both sides, so even the mark stores agree.
+This gives the same HT3 tree and mark arrays, including
+their unselected data.
 
 At key return the loaded x12,x13,x15,x16 are the two limbs of
 Y₀ and the two limbs of Y₁, in that order. Thus
@@ -261,7 +366,7 @@ step and a HASH step both recurse with one less. The cycle
 charges enter the result on return, and HALT needs a positive
 step count. Since sign executed the four entry steps and S,
 
-    8 + T − 1949996 + 98 ≤ 4 + T ≤ 2^36.
+    8 + (T − 218) + 98 ≤ 4 + T ≤ 2^36.
 
 Thus the whole key run through HALT fits. Its [key output](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/KeygenRunResult.lean#L22-L28)
 is the actual root result. The ordered requests are the merge
@@ -1074,8 +1179,12 @@ about 233 MB together, removed on close. It has three parts.
   returns. Propagate possible register differences over
   the resulting control graph. At a join take their union,
   separating the phase and the temporary x7−1 so the
-  `5cb4` edge in §2.2 is reached only in phase two. With
-  the common-memory premise of §2.2, check equality before
+  `5cb4` edge in §2.2 is reached only in phase two.
+  Check all 100 loads, the six writes of x1 or x31 and
+  the four tree HASH sites. From signer entry trace the
+  first 42 mark writes through `60dc`, counting the 218
+  extra steps. The base ranges are justified on paper
+  in §2.2. With those bounds, check equality before
   all three data reads of x31, each in phase two, and
   re-encode every use and definition of x3 between the leaf
   return and tree return. Only the saved link
@@ -1113,7 +1222,7 @@ about 233 MB together, removed on close. It has three parts.
   routes and cuts. Pass the keygen output and issued bytes
   unchanged to the verifier.
 
-On Python 3.11 and 3.14 the two full runs agreed as follows.
+On Python 3.11 and 3.15 the two full runs agreed as follows.
 
 | Check | Result per message |
 |---|---:|
