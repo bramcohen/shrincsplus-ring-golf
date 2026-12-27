@@ -66,7 +66,7 @@ theorem spill_col (q l W : Nat) (hl : l ≤ 9) (hq9 : 9 < q) (hq : q ≤ 28) (V 
   rw [← Finset.mul_sum]
   refine Nat.mul_le_mul_left _ ?_
   have hsplit := split_le (q - l) (min (q - l) 2 + 1) (q - l - min (q - l) 2 + 1) (min 25 (28 - l))
-    (fun h y hh hy => by omega) (fun n => if 9 < l + n then packetSum V l n else 0)
+    (fun h y hh hy h26 => by omega) (fun n => if 9 < l + n then packetSum V l n else 0)
   refine Nat.le_trans hsplit ?_
   have e : highSum V q l = ∑ n ∈ range (min 25 (28 - l) + 1),
       (if 9 < l + n then (28 - l).choose n * 4 ^ n * packetSum V l n else 0) := by
