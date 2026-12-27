@@ -29,6 +29,7 @@ theorem owner_source {p : Place} {s : MachineState} (e : OwnerCodec.Earlier p s)
   have grp := owner_group a b
   unfold OwnerPath.height at tot grp
   rw [← hk] at rev tot grp
+  have fit := PathSlots.fits_group a b 0
   have hq : PathSlots.count a b 0 - 1 - j ≤ OwnerPath.top (PathWire.owner (OwnerCodec.key p)) := by
     change _ ≤ OwnerPath.top (PathWire.owner (PathWire.profile p))
     omega
