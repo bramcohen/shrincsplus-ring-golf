@@ -32,7 +32,7 @@ private theorem follow_run {q : Hash} {blocks n c : Nat}
 
 theorem to_seek_fields (q : Hash) (a : Parameters s) (pc : s.pc = 0x69cc)
     (base : s.getReg .x2 = 0x18d0) {height : Height} (ht : s.getMem 4376 = height.value) :
-    ∃ t z, RingRows.Run q s t (RingRows.price height.value.toNat 44) ∧
+    ∃ (t z : MachineState), RingRows.Run q s t (RingRows.price height.value.toNat 44) ∧
       Owner.Installed height t ∧ AtSeek height s t ∧
       (∀ x, RingRows.InputStorage x → t.getMem x = s.getMem x) ∧
       (∀ k, Row2.Lane k → t.getMem (0x70018 + k) = z.getMem (8192 + k)) ∧
