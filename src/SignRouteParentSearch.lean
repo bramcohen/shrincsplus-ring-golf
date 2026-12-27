@@ -44,14 +44,15 @@ theorem PairEntry.insert_transfer (a : PairEntry h l u y x m) (d : TwoTips h l r
     Transfer m w := by
   have dest := a.parent_dest d
   have span := LowerFrames.list_span (l := l) (j := cut l / 2) (by cases l <;> decide)
-  have keep (q : Word) (safe : q.toNat < 0x92000 ∨ (0xb2000 ≤ q.toNat ∧ q.toNat < 0xc0000) ∨
-      0xff6000 ≤ q.toNat) : w.getMem q = m.getMem q := by
+  have keep (q : Word) (safe : q.toNat < 0x2000 ∨ (0x2060 ≤ q.toNat ∧ q.toNat < 0x92000) ∨
+      (0xb2000 ≤ q.toNat ∧ q.toNat < 0xc0000) ∨ 0xff6000 ≤ q.toNat) : w.getMem q = m.getMem q := by
     refine ins.mem q (by omega) ?_ ?_ (fun j hj => absurd hj (by omega))
     · rw [a.ordered.frame]
       rintro rfl
       cases l <;> exact absurd safe (by decide)
     · rw [dest]
-      rcases safe with h|h|h
+      rcases safe with h|h|h|h
+      · left; omega
       · left; omega
       · left; omega
       · right; omega
