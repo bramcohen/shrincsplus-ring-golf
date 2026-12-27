@@ -13,7 +13,7 @@ open Stores
 open Owner (Height Target)
 set_option autoImplicit false
 
-variable {A : Word → Prop} {old d s v t u y : MachineState} {p : Place} {n b : Nat} {q : Hash}
+variable {A : Word → Prop} {old d s v t u y : MachineState} {p : Place} {n b k : Nat} {q : Hash}
 
 theorem Third.other_points (r : Third A old d p n b q s v t) :
     ∃ x k f z len o, AfterPair A old d p n b q s v x ∧
