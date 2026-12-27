@@ -77,6 +77,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Paying for two or three linked public calls](Uniform2754WorkerThreeReaderLinks.md) | Paper, unrefereed. Rates and orders reproduced. | One counter pays ordered double leaves and the last three key requests. Other orders and a fresh intermediate match cost at most 6q·2^−256 together under the free-cell premises. |
 | [Paying for a first inactive issue on the same reader](Uniform2754WorkerThreeLaunchPrice.md) | Paper, unrefereed. Arithmetic and finite example reproduced. | Project before conditioning on success. Use 3115008 internal reads per sign, with a middle hit for each lost place. Additional fixed loss below 2^−225 after bias given the mask laws. |
 | [Serving the lower rows and assembling the issued string](Uniform2754WorkerThreeDeepRead.md) | Paper, unrefereed. Range and price checks reproduced. | Sample deep rows with both seed placements deferred. Pay first reads and recover all 180 fields at an active issue. Obtain the lower event given the HT0 word and carry. |
+| [Upper sampling from completed calls](Uniform2754WorkerThreeUpperLaw.md) | Paper, unrefereed. [Projection counts and finite partitions](scripts/Uniform2754WorkerThreeUpperLaw.py) checked. | Supply the upper law for the issued-leaf bound. Preserve the mask on every address and retain the four local loss bounds under the stated image premises. |
 | [Sampling the actual owner search and its HT0 offers](Uniform2754WorkerThreePhysicalMenu.md) | Paper, unrefereed. Index and rate checks reproduced. | Condition on physical returns. Draw 46 labels per owner on successful blocks with distinct examined labels. Include owner joins and HT0 draws in replay and descent. |
 | [Repeated menu labels at a first owner visit](Uniform2754WorkerThreeNonceRisk.md) | Paper, unrefereed. Constants and small example reproduced. | Bound repetitions even with all unary and half maps fixed, apart from one exceptional event. Count first owner launches before a genuine nonce request. |
 | [Changing the row-two base without changing the owner selection](Uniform2754WorkerThreeRebase.md) | Paper, unrefereed. [Image checks](scripts/Uniform2754WorkerThreeRebase.py) reproduced. | Preserve the actual offer history at a zero reference bank. Physical status gives compatibility. Test auxiliary agreement at one representative. See §7 for nine cases including vetoes. |
@@ -282,6 +283,7 @@ python3 -IB scripts/Uniform2754WorkerThreePlayerPath.py
 python3 -IB scripts/Uniform2754WorkerThreeReaderLinks.py
 python3 -IB scripts/Uniform2754WorkerThreeLaunchPrice.py
 python3 -IB scripts/Uniform2754WorkerThreeDeepRead.py
+python3 -IB scripts/Uniform2754WorkerThreeUpperLaw.py
 python3 -IB scripts/Uniform2754WorkerThreePhysicalMenu.py
 python3 -IB scripts/Uniform2754WorkerThreeNonceRisk.py
 python3 -IB scripts/Uniform2754WorkerThreeReaderFees.py
