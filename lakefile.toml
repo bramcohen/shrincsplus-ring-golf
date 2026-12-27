@@ -3473,6 +3473,7 @@ globs = [
   "SignStoreRingRecord",
   "SignStoreVisit",
   "SignTailNonce",
+  "SignTailSlots",
   "SignTopReadback",
   "SignTopTokens",
   "SignTreeLink2752",
