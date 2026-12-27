@@ -3215,6 +3215,7 @@ globs = [
   "SignMenuRouteSeek",
   "SignMenuRouteThird",
   "SignMenuRun2752",
+  "SignMenuSelectedHalf",
   "SignMenuThirdDispatch",
   "SignMenuThirdReturn",
   "SignMenuTipLinks",
