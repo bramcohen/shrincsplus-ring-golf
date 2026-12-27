@@ -93,6 +93,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Verifier cost on arbitrary input](Uniform2754WorkerThreeVerifierPrice.md) | Paper, unrefereed. Arithmetic reproduced. | Bound the 2,752-byte verifier by 204,005 ordinary cycles and 2,257 blocks through rejection or comparison. With the block charge the ceiling is 497,415 cycles. |
 | [Upper verifier trace](Uniform2754WorkerThreeUpperTrace.md) | Paper, unrefereed. | Follow the rank, carry, chains, ordered path, leaf nonce and repeated calls through HALT. A successful execution uses exactly 2,257 requests, with an explicit last projection. |
 | [Upper cuts](Uniform2754WorkerThreeUpperCuts.md) | Paper, unrefereed. All selector depths and cut pairs checked. | Recover the upper marks from the ordered last triples under two local step conditions. Use the screened judge on the recovered word and the first good offer in one successful search. |
+| [An accepted path needs an issued leaf](Uniform2754WorkerThreeIssuedLeaves.md) | Paper, unrefereed. [Rates, paths and finite histories](scripts/Uniform2754WorkerThreeIssuedLeaves.py) reproduced. | Prove (12) of the signed comparison under the upper law in §2.2. Deduce activity at the submitted place and zero gap with at most four initial reads. |
 | [Ring and owner trace](Uniform2754WorkerThreeRingTrace.md) | Paper, unrefereed. Counts and [255 prefix runs](scripts/Uniform2754WorkerThreeRingImage.py) checked. | Follow 544 ring calls, the ordered owner packet, the remaining owner path and the first upper draw. Check the guard at degree 34. Identify the first accepted owner offer, replay at a fixed place and the conditions for release and descent. |
 | [Accepted bytes](Uniform2754WorkerThreeBytes.md) | Paper, unrefereed. Checked the integer bounds, 290 inherited words and [all prefix store sites](scripts/Uniform2754WorkerThreeReadFrames.py). | Start with the accepted buffer at 2,752 bytes. Use the zero residual for a unique parse. Check all 41 sibling quotients and the token against the ordered operands. Matching an actual issued trace remains open. |
 | [First](Uniform2754WorkerThreeEarlyFirst.md) | Paper, unrefereed. All 51 low-load rows and alternate finite checks reproduced. | Check the images of live gaps, the maximum over deleted sites and the exit limits. |
@@ -290,6 +291,7 @@ python3 -IB scripts/Uniform2754WorkerThreeSelection.py
 python3 -IB scripts/Uniform2754WorkerThreeSignerSlots.py
 python3 -IB scripts/Uniform2754WorkerThreeVerifierPrice.py
 python3 -IB scripts/Uniform2754WorkerThreeUpperCuts.py
+python3 -IB scripts/Uniform2754WorkerThreeIssuedLeaves.py
 python3 -IB scripts/Uniform2754WorkerThreeRingTrace.py
 python3 -IB scripts/Uniform2754WorkerThreeBytes.py
 python3 -IB scripts/Uniform2754WorkerThreePartial.py --audit-only
