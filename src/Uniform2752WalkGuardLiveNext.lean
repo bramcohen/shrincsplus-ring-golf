@@ -29,15 +29,8 @@ theorem live_next (W : Occupancy) (q a b late : Nat) (M : WarmCore.Cube) (hq : q
     apply Finset.sum_le_sum
     rintro ⟨k, i, g, c, F, G, C⟩ _
     simp only [eligible, clip, Flow.trim]
-    by_cases h9 : k + i ≤ 9
-    · rw [if_pos h9, if_neg (by omega)]
-      by_cases hF : i < F
-      · rw [if_pos hF]; exact Nat.zero_le _
-      · rw [if_neg hF]
-        split <;> first | exact Nat.zero_le _ | exact Nat.le_refl _
-    · rw [if_neg h9, if_pos (by omega)]
-      simp only [Nat.le_refl, ite_self]
-      split <;> exact Nat.le_refl _
+    repeat' split
+    all_goals omega
   have h2 := Nat.le_trans h1 (read_sum_le q R)
   refine Nat.le_trans (Nat.mul_le_mul_right _ h2) ?_
   rw [Finset.sum_mul]
