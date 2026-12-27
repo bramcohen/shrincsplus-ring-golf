@@ -1,6 +1,6 @@
 # Paying for two or three linked public calls
 
-Paper proof for K = 5713. Lean references are at
+Paper proof for K = 5713. Direct Lean references are at
 `a5260b9df4abb06ec4d0acdbef39b85aed0f19d2`.
 Use [Reader fees](Uniform2754WorkerThreeReaderFees.md)
 for the notation and hypotheses of the posted
@@ -63,7 +63,9 @@ apply to a link that retains only part of the
 intermediate answer. The assertion is conditional
 on the free-cell and service properties. Section 5
 explains precisely which additional cases to
-handle when a stage is prescribed.
+handle when a stage is prescribed. Sections 5.1–5.3 apply
+these properties to the installed law under the linked
+image and local comparison hypotheses.
 
 ## 2. A reader with a counter in the reward
 
@@ -465,10 +467,175 @@ for another aggregate event of size `q m³`
 within `7 q f²`. This last number is still
 below the available `q·perAction` for q positive.
 These are upper bounds for the indicated events
-only. A proof that the free and prescribed
-parts have the required law, and a bound for
-accessing prescribed inputs before release,
-remain separate.
+only. The following argument supplies the sampling and agreement
+properties for these two families in the installed experiment.
+
+### 5.1 What is fixed before a linked read
+
+Use the hypotheses on the images and local comparisons of
+[Upper law §3.2](Uniform2754WorkerThreeUpperLaw.md#32-which-records-to-use) and the experiment of
+[Machine and extended reader §3.1](Uniform2754WorkerThreeMachineReader.md#31-before-the-service-tape).
+Work on finite tables, before testing honest success or a counted
+win. Let P be [the preparations before the free move](Uniform2754WorkerThreeUpperLaw.md#52-the-source-key-and-the-permutation).
+In particular P includes the hidden chain sources for this calculation,
+the full final replies and endpoints, the upper records, the physical
+placements, the player coins and the lower preparations. Exclude the
+old free words, the service tape, the realized history and every event
+defined by testing that history. Usability is determined at P by
+[the record test](Uniform2754WorkerThreeUpperLaw.md#51-one-exposed-sigma-algebra). At an unusable key the
+comparison pays one and makes no exchanges. In the rest take a
+usable preparation.
+
+For a double tip use the block of its **own tree** in
+[the block order](Uniform2754WorkerThreeUpperLaw.md#31-blocks-and-inputs). For fixed incoming
+data, a successful record specifies a partial map r of **full**
+answers. It contains every attempted examination through return,
+including entries later discarded. Duplicated addresses count once.
+It also records the selected links to all leaves. By the local
+comparison, if two success records agree on their common queries
+they are identical. Thus the sets of tables extending distinct
+records are disjoint. With M = 2^256 the mass of one such set is
+M^(−|dom r|). Conditional on this set every assignment to its
+complement has equal mass. In particular selection did not further
+filter the complement. This uses the partition by extensions of
+possible records, without conditioning on a successful sign on
+the table being sampled.
+
+At a fixed leaf the triple is already fixed. Each HT1 or HT2
+tip append makes its first request with the current nonce, then
+the second at the full first answer, by
+[Selection §3.1](Uniform2754WorkerThreeSelection.md#31-leaves-and-joins). On a returning invocation both calls precede
+the completed append, including for entries in a partial list
+when the first scan is interrupted, by [Selection §4.1](Uniform2754WorkerThreeSelection.md#41-an-interrupted-search).
+Reuse adds no examination. It follows that for each nonce the
+restriction of r has either no pair or precisely this pair, and
+all other packets of those two stages are in the complement.
+In particular retaining a prescribed second call at another nonce
+would not justify one here. There is one selected projection per
+leaf, common to every nonce test there.
+
+A disabled block or one outside all success sets uses the
+[singleton rule](Uniform2754WorkerThreeUpperLaw.md#33-the-partition). Its whole table is
+fixed and it has no selected target. Do not treat a frozen
+site as a selected site with an empty list of examinations.
+It supplies no eligible linked read or identification. In the
+ordered sampling of successive blocks, later choices see only
+earlier records and endpoints. Consequently fixing those later
+choices cannot restrict free words of a successful earlier block.
+
+Use the selected HT3 pair, with the default pair in the absence of
+a selected HT3 record. The three key stages are disjoint from one
+another and from the tree sites by §3.2. At the merge and then at
+each prescribed successor draw one full word. These are precisely
+[the three key prescriptions](Uniform2754WorkerThreeUpperLaw.md#34-key-calls-and-remaining-cells). Given the
+pair, any full table determines the three words by following
+its successive requests, so this construction with independent
+uniform complements assigns the original probability to each
+full table. The key target uses just the prescribed words and
+the pair. Equal answers at distinct addresses never identify
+two table cells.
+
+### 5.2 One exchange and two uses of the law
+
+Include these complementary cells in the **one** free set N(P)
+of [Upper law §5.2](Uniform2754WorkerThreeUpperLaw.md#52-the-source-key-and-the-permutation). That proof gives
+independent uniform words w on N(P) conditional on P, jointly
+with the independent q-word service tape d. This includes the
+other upper, deep and owner cells in the same move. The change
+of base concerns owner packets. It fixes both linked families.
+Neither later lower choices nor the decoder consult w.
+
+At a linked first public read the channel can decide from the
+packet and the prepared nonchain data alone whether it is fixed.
+It returns r's full word at an examined packet, the corresponding
+prescription at a key call, the fixed word on a frozen block and
+the current tape word at a free cell. This is the nonchain rule of
+[Issued leaves §3.2](Uniform2754WorkerThreeIssuedLeaves.md#32-public-reads). No hidden
+chain input, unissued cut or future opening is needed to choose
+these replies. In particular the channel may answer an examined
+request **before** a signature has displayed it. The input tests
+on the separate chain and lower classes remain in force. There is
+no extra release test on a linked prescription.
+
+At each step s let jₛ be its address if it is the first public
+read of a free cell anywhere in the service. Otherwise leave
+jₛ empty. Private uses create no public cache entry. Include
+verifier reads, and count a repeated request only at its first
+public use even if the player made that use. The four initial
+asks of [the timed channel](Uniform2754WorkerThreeMachineReader.md#34-why-one-address-works) have
+empty indices. The nonempty jₛ are distinct. At fixed P they
+depend only on d before s, by induction on the channel and
+cache. Hence the current word at any eligible read is uniform
+conditional on this prefix. This is the filtration needed for
+§§3–5, including the test for equality with a prescribed
+intermediate at the same stage.
+
+Exchange w(jₛ) with d(s) at all nonempty indices, using the
+original service to choose them. Call the result w′,d′.
+Recover d from left to right. Its prefix gives jₛ, so read
+w′(jₛ) if present, d′(s) otherwise. Then recover the old words
+from the exchanged tape positions or the unchanged cells.
+This bijection gives the uniform product law for w′,d′
+conditional on P. Use **d** for the processed history and
+**w′** for the physical destination. The history is not run
+again on d′.
+
+At each linked read, on every serviced history, the returned
+word equals the destination answer to that same request.
+For a first free read this is the exchange. A fixed address
+was untouched and a repeat uses its first answer. These are
+pointwise statements at the requests made. Agreement that the
+physical player and verifier reach those requests also uses
+the other classes and issue comparisons in
+[the common prefix induction](Uniform2754WorkerThreeMachineReader.md#51-one-union).
+
+### 5.3 Identification on the destination
+
+The exchange preserves every successful record, including
+the answer that locates each second packet. Indeed the new
+block still extends the same partial map. Earlier records
+still supply the same incoming data, so induction in block
+order uses the same partition. Every singleton is unchanged,
+as are the key calls. This preserves the targets, prescribed
+requests and complements even at sites never reached.
+
+After averaging over P use the installed destination marginal
+and test honest success there. Honest success supplies an HT3
+return even if the player never requested a signature. By
+[the actual-sign comparison](Uniform2754WorkerThreeUpperLaw.md#42-agreement-replacement-and-actual-signs) the HT3
+record and key calls on the destination are the genuine ones.
+At a child with a selected record, the record itself supplies
+a successful witness with these inputs and exactly these
+examined replies. Apply the local selection theorem to that
+witness. This step works **before** proving that any sign
+issued through the leaf in question. The witness need not be
+a sign on the destination. If a genuine successful visit is
+later identified there, its projection is the same record by
+the partition and agreement on the common queries. For repeated visits use
+[the common-history invariant](Uniform2754WorkerThreeSignerVisit.md#62-induction-over-the-list)
+on this one physical destination. This argument does not
+transfer a list of physical invocations from the old table.
+
+Now take a matching submitted path at such a site, on the
+common prefix, off the charges and exceptions of §§3–5.
+A free first request would stay free unless one of the
+intermediate equalities occurred. An all-free match would be
+charged in order or counted out of order. Thus the key pair
+agrees. At a double tip the first request is the prescribed
+one at that nonce and its full answer forces the prescribed
+second request. It belongs to a completed examination. Its
+projected match gives precisely the selected entry by
+[Selection §6](Uniform2754WorkerThreeSelection.md#6-repeats-and-identification-on-the-examined-part). In a descent this
+conclusion is used only after establishing the target for
+that site, as in [Issued leaves §5.2](Uniform2754WorkerThreeIssuedLeaves.md#52-descent-through-the-four-trees).
+
+In particular the probability calculation for first reads was
+made before restricting to a matching path or to honest success.
+Conditioning instead on a complete source key for a price quote
+could already fix old free answers. The proof of the installed
+marginal uses P, and the fresh-read estimate uses the original
+tape given the strict prefix. No fresh-word assertion is made
+after conditioning on the destination table.
 
 ## 6. Reproduction
 
@@ -495,3 +662,26 @@ relative order.
 This finite check allows coincident outputs of
 different addresses. The bounds for adaptive
 histories are the paper arguments above.
+
+The sampling check uses a separate binary table. There are two
+nonces at a double site and one three-stage key path. Every
+stage has two addresses. The three key answers choose a family,
+a probe order and a final bit. The link requests themselves
+depend on earlier replies. In the enabled case prescribe a
+double examination up to the first terminal one. Keep the
+earlier pair if the second nonce wins. Freeze the entire
+double block if neither wins or the site is disabled. Use
+a default key input on the disabled branch.
+
+For both settings enumerate all 2^14 tables and 2^6 tapes.
+Group by the fixed addresses and records. Check the full
+complement size in each of the 2,608 classes. A first probe,
+an unused private index, an adaptive path and a cached repeat
+define the service. Check preservation of the record and
+agreement of every cached word with the destination. Check
+that every destination and spare tape occur together exactly
+once for each setting. All 2,097,152 input pairs pass. The
+cases include a free path meeting a prescribed successor,
+an entirely prescribed match, and free matches in both orders.
+This tests the exchange and the distinction between examined
+and frozen sites. It does not simulate the machines.

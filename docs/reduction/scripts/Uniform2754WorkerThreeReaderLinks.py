@@ -102,9 +102,124 @@ def histories(r):
     )
 
 
+def bit(words, index):
+    return (words >> index) & 1
+
+
+def record(enabled, table):
+    # Four addresses per nonce (two inputs at each of the two stages).
+    # At a successful site stop on the first terminal one. Otherwise freeze.
+    mask = 0
+    selected = None
+    if enabled:
+        for base in (0, 4):
+            first = base + 1
+            second = base + 2 + bit(table, first)
+            mask |= (1 << first) | (1 << second)
+            if bit(table, second):
+                selected = base
+                break
+    if selected is None:
+        mask = 255
+    # The key stages have two inputs each. Input zero is the default pair.
+    key = []
+    x = enabled
+    for base in (8, 10, 12):
+        address = base + x
+        mask |= 1 << address
+        x = bit(table, address)
+        key.append(x)
+    return mask, table & mask, selected, tuple(key)
+
+
+def play(enabled, atom, tape):
+    mask, fixed, selected, (family, early, target) = atom
+    # The key replies set the family, order and nonce. The tape cannot
+    # decide whether a site is frozen or which records are prescribed.
+    if family:
+        base, length, start = 4 * target, 2, early
+        goal = None if selected is None else 1
+    else:
+        base, length, start = 8, 3, 1 - enabled
+        goal = target
+    cache = {}
+    moves = []
+
+    def ask(s, address):
+        if address not in cache:
+            if bit(mask, address):
+                word = bit(fixed, address)
+            else:
+                moves.append((address, s))
+                word = bit(tape, s)
+            cache[address] = (word, s)
+        return cache[address][0]
+
+    probe = base + 2 * (length - 1) + target if early else base + start
+    ask(0, probe)
+    # Index one is private and makes no entry in the public cache.
+    x = start
+    chain = []
+    for j in range(length):
+        address = base + 2 * j + x
+        chain.append(address)
+        x = ask(2 + j, address)
+    ask(5, probe)
+
+    case = "no match"
+    if x == goal:
+        free = [not bit(mask, a) for a in chain]
+        if not free[0]:
+            assert not any(free)
+            if family:
+                assert base == selected and start == 1
+            case = "prescribed"
+        elif not all(free):
+            j = free.index(False)
+            prev = chain[j - 1] ^ 1
+            assert bit(mask, prev) and bit(fixed, prev) == cache[chain[j - 1]][0]
+            case = "equal intermediate"
+        else:
+            times = [cache[a][1] for a in chain]
+            case = "ordered" if times == sorted(times) else "reverse"
+    return cache, moves, case
+
+
+def sampling():
+    cases = Counter()
+    atoms = pairs = 0
+    for enabled in (0, 1):
+        fibres = {}
+        for table in range(1 << 14):
+            fibres.setdefault(record(enabled, table), []).append(table)
+        seen = bytearray(1 << 20)
+        atoms += len(fibres)
+        for atom, tables in fibres.items():
+            assert len(tables) == 1 << (14 - atom[0].bit_count())
+            for tape in range(64):
+                cache, moves, case = play(enabled, atom, tape)
+                cases[case] += len(tables)
+                for table in tables:
+                    new, spare = table, tape
+                    for a, s in moves:
+                        diff = bit(table, a) ^ bit(tape, s)
+                        new ^= diff << a
+                        spare ^= diff << s
+                    assert record(enabled, new) == atom
+                    assert all(bit(new, a) == w for a, (w, _) in cache.items())
+                    index = (new << 6) | spare
+                    assert not seen[index]
+                    seen[index] = 1
+                    pairs += 1
+        assert all(seen)
+    assert len(cases) == 5
+    print("Record classes", atoms, "table-tape pairs", pairs, dict(cases))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
     bounds()
     histories(2)
     histories(3)
+    sampling()
