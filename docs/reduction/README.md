@@ -86,6 +86,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Using the current opening for the route and the grant](Uniform2754WorkerThreeLookup.md) | Paper, unrefereed. | Store each processed lookup in the reader’s internal issue event. Erasure preserves the serviced history, tape indices and reader price. Use the actual ticket for routing and release, including absent payloads. |
 | [From installed tables to kept wins at a fixed owner mask](Uniform2754WorkerThreeStatus.md) | Paper, unrefereed. | Partition by the success bits before choosing the services. Prove validity and the P comparison on that class. Reduce the leaf moment to a product at fixed exterior. Compatibility and the aggregate residual price remain open. |
 | [Failure law at 2,752 bytes](Uniform2754WorkerThreeFailureScope.md) | Paper, unrefereed. [Judge and budget checks](scripts/Uniform2754WorkerThreeFailureScope.py) reproduced. | Define the installed mask, prove same-row stability and reuse the seven moment bounds. Four local failure estimates require the physical search links. |
+| [Three costs at the 2,752-byte mask](Uniform2754WorkerThreeMaskCosts.md) | Paper, unrefereed. Reproduced all seven pairs of statements and the numerical checks. | Price the reader, derive the weak bill and characterize the records fee. The physical comparison and aggregate loss remain open. |
 | [From signer entry to an issued opening](Uniform2754WorkerThreeSignerVisit.md) | Paper, unrefereed. [Image checks](scripts/Uniform2754WorkerThreeSignerVisit.py) reproduced. | Derive the saved top, scan, retry and release data from a successful sign run, including the keygen result on the same table. Compare arbitrary visits by address. See §7 for two synthetic runs of all three programs. |
 | [Signer slots and packing](Uniform2754WorkerThreeSignerSlots.md) | Paper, unrefereed. Arithmetic reproduced. | Follow a paid visit from the saved top to the 180 fields. Given the selected records and frames, successful packing writes the same 2,752 bytes as the split wire. |
 | [Verifier cost on arbitrary input](Uniform2754WorkerThreeVerifierPrice.md) | Paper, unrefereed. Arithmetic reproduced. | Bound the 2,752-byte verifier by 204,005 ordinary cycles and 2,257 blocks through rejection or comparison. With the block charge the ceiling is 497,415 cycles. |
@@ -273,6 +274,7 @@ python3 -IB scripts/Uniform2754WorkerThreeLarge.py --part check
 python3 -IB scripts/Uniform2754WorkerThreeDeep.py --audit-only
 python3 -IB scripts/Uniform2754WorkerThreeOpeningGrant.py
 python3 -IB scripts/Uniform2754WorkerThreeLocalRows.py
+python3 -IB scripts/Uniform2754WorkerThreeMaskCosts.py
 python3 -IB scripts/Uniform2754WorkerThreePlayerPath.py
 python3 -IB scripts/Uniform2754WorkerThreeReaderLinks.py
 python3 -IB scripts/Uniform2754WorkerThreeLaunchPrice.py
