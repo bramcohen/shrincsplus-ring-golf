@@ -41,8 +41,17 @@ exterior, every other place and independent player data.
 Use the original installed experiment of Issue log §1,
 with ordinary answers at the cells considered here.
 The same result holds on the normalized product before
-the status restriction. Derived data such as the success
-bit at p are not separate coordinates.
+the status restriction. Fix the exterior first.
+The transpositions of [Changing the base §2.1](Uniform2754WorkerThreeRebase.md#21-the-permutation)
+take Vₚ to the five zero-base entries at each quarter
+site and its complement to their complement. They fix
+the unary and half functions, hence G. The inverse
+gives a bijection on each fibre obtained by fixing all
+answers outside Vₚ. It preserves the uniform law on
+the remaining words and the entire list of retained
+labels. Thus (1) transports fibre by fibre. Derived
+data such as the success bit at p are not separate
+coordinates.
 
 In particular, for any events Lₚ each determined without
 its own Vₚ,
@@ -415,6 +424,24 @@ on the left of (6). A separate count or prefix
 comparison is required to fund the right side.
 Equation (6) does not identify a physical sign with
 a charged action of a simulated service.
+
+### 5.1 Machine inputs to the launch argument
+
+The separation used in §5 is a paper input.
+`Ring.row` ranges over `Fin 2`. Its uniqueness lemma
+alone cannot compare a menu packet with rows 2 through
+45 of the lower fill or with HT, scan and judge calls.
+Use the physical row field at bit 90 for the fill and
+the packet tags for the other calls.
+
+The marker must also precede menu entry in execution
+order. In the [sign generator](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a5260b9df4abb06ec4d0acdbef39b85aed0f19d2/generators/sign_image_2752.py#L734-L749)
+the jump `0x3c00006f` at `6da4` goes to `owners`, skipping the code
+at `6da8`. [The reset at `7164`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a5260b9df4abb06ec4d0acdbef39b85aed0f19d2/generators/sign_image_2752.py#L886-L900)
+precedes the height test and the call into the selected
+tree. Only then can [the tip callback](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a5260b9df4abb06ec4d0acdbef39b85aed0f19d2/generators/owner_image_2752.py#L97-L108)
+enter `6da8`. This uses the generator control flow and
+its correspondence to the loaded sign image.
 
 ## 6. Reproduction
 
