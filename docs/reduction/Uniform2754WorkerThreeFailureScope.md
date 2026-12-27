@@ -106,9 +106,8 @@ Here sₚ tests a finite return of one by the isolated physical
 routine at height 4 + [b ≥ 960] + [d ≥ 312]. It includes both passes,
 the full menu and the duplicate veto. An infinite computation
 also has bit zero. This last convention must be covered in §4.
-The zero-base change is a permutation of the owner words at p
-with the deeper rows fixed. Equivalently evaluate the physical
-routine on the original words and the real base.
+Use normalized words at p throughout the leaf test. Section 2.2
+specifies the corresponding physical table for genuine runs.
 
 **Compatibility.** A completed upper zero supplies its own witness.
 Compare any two reached calls with the fixed data above, including
@@ -124,6 +123,108 @@ lies in U. Its carry is common by the same induction, and
 [physical replay](Uniform2754WorkerThreeRebase.md#42-compatible-physical-bits)
 identifies its bit for both possible completed results. These are
 the four required [mask implications](Uniform2754WorkerThreeIssueLog.md#4-a-compatible-failure-mask).
+
+### 2.1 What is fixed at an offer
+
+At judge ℓ>0, the children come from the **current tree
+HT(ℓ−1)**. They can depend on the block being refreshed.
+They are determined without any access to a lower block.
+Indeed, in [the dispatch](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/sign_image_2752.py#L654-L659)
+the callback attached to tree j is offer(j+1). The
+[two saved pointers](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/ht3_image_2752.py#L860-L875)
+supply the four limbs consumed by the
+[offer packet](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/sign_image_2752.py#L304-L330).
+Take, for example, the top row d. These values come from the
+two root children of HT2 at tree d. The matching-site calls
+of that HT2 search and its layer-3 offer packets are in one
+and the same block.
+
+To compare **all** witnesses at one address, fix the common
+data, the higher blocks and a replacement v in the address's
+block. The tree number fixes the leaf and tree in the next
+higher layer and recursively the whole higher suffix. Begin
+with HT3. Its fixed answers and first successful selection
+fix the higher path and the incoming carry. At each subsequent
+tree the grouping and chain calls are fixed by tree number,
+the installed coefficients and the chain table. The choice
+of leaf to save affects mark writes. It supplies no operand
+to the selector. Compare entries in order. Equal tip answers
+and equal child values give equal tests, pointers and joins.
+At the callback the leaf and quotient in its header are the
+**higher** ones. They are unchanged when lower digits vary.
+The ordered arguments are the values just obtained in this
+search. Its answer at that packet and both counters therefore
+agree. This also proves agreement on moving to the next
+offer or returning. Use
+[Upper inputs §§5–6](Uniform2754WorkerThreeUpperInputs.md#6-repeated-visits)
+and [Selection §§3–5](Uniform2754WorkerThreeSelection.md#3-what-an-append-records)
+at each step.
+
+This induction only compares reached calls. It does not fix
+the set of signs reaching them. In particular it applies if
+one sign fails at this address on an earlier paid visit and
+then succeeds elsewhere. It also shows how to choose the
+carry **before** drawing v. Choose any witness to a launch
+over all v and all allowed lower extensions, and take zero
+if no launch exists. The higher part of the induction
+identifies the carry in every such launch. In the current
+tree the prefix of v outside the draw packets now determines
+the ordered offer requests on the path where each callback
+continues. Their addresses are allowed to depend on this
+prefix. They are not a fixed sequence supplied by the
+higher trees.
+
+### 2.2 The arguments of the Lean mask
+
+Here is the specialization of the
+[mask definitions](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/src/Uniform2752FailureMask.lean#L51-L76)
+and [witness and leaf field](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/src/Uniform2752FailureMask.lean#L91-L121)
+at `42def88d`. Fix ρ as an external parameter. Take the four
+block types J above with inclusion in D. Let G contain the
+common coefficient, chain and HT3 computation cells, including
+the final key requests. Use their whole address classes,
+excluding all four rows' blocks. For address i put
+
+    F(i) = G ∪ (all blocks strictly higher) ∪ J(i).
+
+No message, salt or deeper base cell needs to be in G. The
+disjointness in §3 gives `apart` and the three owner
+exclusions. Write y for a full table of **source** entries.
+Use the following predicates for `Wρ sk`.
+
+* Install ρ using the high half of sk and
+  [install](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/src/Uniform2754ImagesFill.lean#L10-L14).
+  The source entries at overwritten positions have no effect.
+  Use normalized owner words in y. For physical execution
+  compute the bases from the deep rows and apply
+  [the switch of Changing the base §2.1](Uniform2754WorkerThreeRebase.md#21-the-permutation).
+  It permutes each owner block separately at fixed exterior
+  and fixes every upper block. At an upper address i the
+  predicate says that some message has a successful sign
+  with a completed zero at i on this physical table. The
+  outer `field` supplies the existential over y.
+* At p define tₚ from the fixed higher data as above,
+  allowing all owner, deep and scan completions. Set
+  `(Wρ sk).leaf p y` to the negation of existence of a
+  finite first exit with return one in the isolated
+  zero-base routine Rₚ on the normalized block of y.
+  In particular a run with no finite exit satisfies this
+  predicate. This is a proposition about finite prefixes,
+  with no timeout chosen. It is constant over tables
+  agreeing on F(p). Thus the existential in `leafField`
+  is equivalent to that predicate on the supplied block.
+  Its additional `clear` test is exactly membership in U.
+
+The normalization in the second clause is important. One
+must not hold a physical owner table fixed and then vary
+the base under its leaf existential. When the base changes,
+the locations of the same normalized answers change with
+it. This preserves the distribution and the desired bit
+simultaneously. The generic
+[field_keep](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/src/Uniform2752FailureMask.lean#L85-L89) and
+[leaf_keep](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/src/Uniform2752FailureMask.lean#L123-L147)
+then apply. The actual call predicates are inputs to that
+module. These definitions specify them on paper.
 
 ## 3. Placement and keep
 
@@ -248,6 +349,54 @@ installed raw coefficients with uniform words. The
 [strong and usable limits](https://github.com/bramcohen/shrincsplus-ring-golf/blob/27432a7b26b9420f273042dc172511eec85b27ba/src/MomentKeyMass.lean#L12-L22)
 stay (614407,82,2,0) and (614407,145,12,5). Neither the general
 top's other inputs nor (1) follow from this arithmetic.
+
+### 5.1 Average the law before using the general theorem
+
+For clarity, let ν be the distribution of ρ from
+[installedDraw](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/src/Uniform2752MachineTransfer.lean#L135-L139)
+with continuation `fun ρ => pure ρ`. Define
+
+    keys = draw ρ from ν, draw (sk,x) from original D, return (ρ,sk,x),
+    fail (ρ,sk,x) = mask L Wρ (sk,x).
+
+Here [original D](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/src/Alias29ColumnReseed.lean#L15-L19)
+draws a uniform key and uniform source table independently.
+At fixed ρ the layout and the predicates of §2.2 have the
+types required by [law_mask](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/src/Uniform2752FailureMask.lean#L209-L224).
+In particular the coefficient values used in the test come
+from ρ. A refresh in any J commutes with coefficient
+installation. Only the form of the witness closes over ρ.
+Once the four [local bounds](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/src/Uniform2752FailureMask.lean#L149-L159)
+supply `Bounds L Wρ`, obtain
+
+    Laws (original D) (mask L Wρ)
+
+separately for every ρ in the support of ν. For each of the
+[seven fields of Laws](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/src/MomentKeyMass.lean#L40-L47),
+fix its set s of size k and denominator d in
+[Joint](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/src/MomentKeyTail.lean#L12-L14). Write A for the field
+projection. The law of total probability gives
+
+    Pr_keys[s ⊆ A(fail)] · d^k
+      = ∑ρ ν(ρ) · (Pr_original D[s ⊆ A(mask L Wρ)] · d^k)
+      ≤ ∑ρ ν(ρ) = 1.
+
+This proves `Laws keys fail`. The multiplication by d^k and
+the finite sum commute also for the nonnegative extended
+casts. The same s is used throughout this average.
+
+Use the [general comparison](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/src/Uniform2752FinalPAveraged.lean#L65-L85)
+at this product key and the
+[general averaging theorem](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/src/Uniform2752FinalPAveraged.lean#L87-L101)
+with that law. Its `loss` and `top` hypotheses use the
+**joint means** of gap and amount. The specialized
+[mask tops](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/src/Uniform2752FinalPTopsMask.lean#L52-L68)
+at `original D` do not justify assuming a separate bound on
+either of these quantities at each ρ. For an all-message
+deletion of `2^−128`, keep the additional arithmetic of
+[Issue log §2](Uniform2754WorkerThreeIssueLog.md#2-passing-2-to-the-p-comparison).
+The displayed `2^−132` top premise for the actual probability
+does not follow by reducing the deletion constant.
 
 ## Reproduction
 
