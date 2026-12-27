@@ -3387,6 +3387,7 @@ globs = [
   "SignRingGuardInput",
   "SignRingHash2752",
   "SignRingLaunch2752",
+  "SignRingNonceSerial",
   "SignRingOpeningInputs",
   "SignRingRow2",
   "SignRingRows2752",
