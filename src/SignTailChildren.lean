@@ -34,7 +34,7 @@ theorem child_recover {p : Place} {a : BitVec 256} {old d s : MachineState}
 theorem lower_child {p : Place} {a' : BitVec 256} {old d s : MachineState}
     (f : Records p a' old d s) {r : Nat} {ps : Pairs} {path : OwnerCodec.Path (profile p)}
     (src : f.Sources r ps path) (a b : Fin 2)
-    (hk : profile p = ⟨a.val + 2 * b.val, by omega⟩) (l : Layer) {j : Nat}
+    (hk : profile p = ⟨a.val + 2 * b.val, by omega⟩) (l : Lower.Layer) {j : Nat}
     (hj : j < PathSlots.count a b (PathWire.lowerGroup l)) (current : Nat)
     (label : current % 2^120 % Wire.pathMod (profile p) ⟨PathSlots.first a b (PathWire.lowerGroup l) + j,
         (PathWire.slot_align a b l hj).2⟩ =
