@@ -3082,6 +3082,7 @@ globs = [
   "SignAttachedResult",
   "SignAverageExample",
   "SignAverageMoment",
+  "SignCachedParent",
   "SignCounterBranches",
   "SignCounterExample",
   "SignCounterPaths",
