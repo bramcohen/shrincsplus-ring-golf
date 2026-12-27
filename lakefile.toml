@@ -5330,6 +5330,7 @@ globs = [
   "Uniform2752WalkGuardSpillTotal",
   "Uniform2752WalkGuardSteps",
   "Uniform2752WalkGuardSums",
+  "Uniform2752WalkGuardTestMass",
   "Uniform2752WalkGuardTopSum",
   "Uniform2752WalkGuardUpSum",
   "Uniform2752WalkGuardWsumK",
