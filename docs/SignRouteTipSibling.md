@@ -115,3 +115,45 @@ as `loaded_tips`. The offer counter and tree index are unchanged.
 mark buffer. `piece_pair` and `VisitData.Searches.of_pair` accept
 the initial continuation at this branch. It still covers the first
 parent HASH, later draws and resumes after a declined offer.
+
+## First parent insertion and return to seek
+
+[PairEntry.words](../src/SignRouteTipParentHash.lean) identifies the
+live HASH input. The header comes from the installed parent frame,
+the tree index from the original request's x11, and words 2 to 5
+from the two stored replies in left-to-right order. The last two
+words are zero. The first insertion sees an empty parent list, so
+the twin scan tests END exactly once. The ordinary return branch
+follows because x7 is zero.
+
+| Segment | Instructions | Cycles | HASH blocks |
+| --- | ---: | ---: | ---: |
+| Prepare the packet | 13 | 13 | 0 |
+| Execute HASH | 1 | 130 | 1 |
+| Reduce the reply and store the record | 29 | 47 | 0 |
+| Test END, advance it and dispatch | 4 | 4 | 0 |
+| Return to the grandparent at STEP zero | 21 | 21 | 0 |
+| From the matched branch to seek | 68 | 215 | 1 |
+
+[PairEntry.returned](../src/SignRouteTipParentDraw.lean) gives the
+exact trace. The grandparent now has STEP one and CUR zero. The
+[parent record](../src/SignRouteTipParentState.lean) holds the two
+reply limbs, both child addresses, the label modulo the grandparent's
+modulus and a clear twin flag. The parent has one record, STEP one
+and CUR just past the left record. [Returned.children and Returned.heap](../src/SignRouteTipParentFrame.lean)
+preserve both child records and identify every changed frame word.
+The HASH packet and reply, tree index, offer count, original leaf
+triples and selected mark buffer remain available at seek.
+
+| Layer | Parent header | Grandparent | Seek PC | Blocks from initial seek | Block bound from tree request |
+| --- | --- | ---: | --- | ---: | ---: |
+| HT0 | `0x200` | 128 | `0x3954` | 3 | 570,414 |
+| HT1 | `0x1200` | 256 | `0x4428` | 5 | 917,688 |
+| HT2 | `0x2200` | 128 | `0x4f2c` | 5 | 570,416 |
+
+[loaded_parent](../src/SignRouteTipParent.lean) reaches this state
+from a lower request and its count table. `piece_parent` and
+`VisitData.Searches.of_parent` charge one extra block on each
+initial search. `VisitData.parent_price` gives 5,375,278 plus the
+three remaining search allowances. The continuation still covers
+the next descent, later draws and resumes after declined offers.

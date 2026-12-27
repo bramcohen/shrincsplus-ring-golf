@@ -114,20 +114,24 @@ theorem PairEntry.ready (a : PairEntry h l u y x m) (d : TwoTips h l r u s t z v
 
 def parentMod (l : Layer) : Nat := LowerFrames.choose l 16 1 8
 
+theorem PairEntry.heap (a : PairEntry h l u y x m) (d : TwoTips h l r u s t z v y)
+    (q : Word) (lo : 0x92000 ≤ q.toNat) (hi : q.toNat < 0xc0000)
+    (left : q ≠ addr (cut l)) (right : q ≠ siblingPtr l) (par : q ≠ parentPtr l + 24) :
+    m.getMem q = s.getMem q :=
+  (a.mem q par right (.inl (lt_of_lt_of_le hi (right_span l).1))).trans
+    (d.heap q lo hi left par)
+
+theorem PairEntry.empty (a : PairEntry h l u y x m) (d : TwoTips h l r u s t z v y) :
+    EmptyFrame l (cut l / 2) m := by
+  apply emptyFrame d.init (by cases l <;> decide) (by cases l <;> decide)
+    a.ordered.frame (by cases l <;> rfl)
+  rintro _ (rfl|rfl|rfl) <;> apply a.heap d <;> cases l <;> decide
+
 /-- The matched parent has an empty list. Its own parent supplies the
 modulus used to label the next insertion. -/
 theorem PairEntry.table (a : PairEntry h l u y x m) (d : TwoTips h l r u s t z v y) :
     Table m 0 (parentMod l) := by
-  have empty : EmptyFrame l (cut l / 2) m := by
-    apply emptyFrame d.init (by cases l <;> decide) (by cases l <;> decide)
-      a.ordered.frame (by cases l <;> rfl)
-    rintro q hq
-    have sep : q.toNat < 0xc0000 ∧ q ≠ siblingPtr l ∧ q ≠ parentPtr l + 24 ∧
-        q ≠ addr (cut l) ∧ 0x92000 ≤ q.toNat := by
-      rcases hq with rfl|rfl|rfl <;> cases l <;> decide
-    obtain ⟨hi,ne,par,node,lo⟩ := sep
-    exact (a.mem q par ne (.inl (lt_of_lt_of_le hi (right_span l).1))).trans
-      (d.heap q lo hi node par)
+  have empty := a.empty d
   have eq := empty.start.trans empty.dest.symm
   refine ⟨empty.space,by rw [eq]; exact empty.space.nodeBefore,
     by rw [eq]; exact empty.space.dest.align,by rw [eq]; rfl,?_,empty.modulus.trans ?_⟩
@@ -139,5 +143,6 @@ theorem PairEntry.table (a : PairEntry h l u y x m) (d : TwoTips h l r u s t z v
 #print axioms PairEntry.available
 #print axioms PairEntry.records
 #print axioms PairEntry.ready
+#print axioms PairEntry.empty
 #print axioms PairEntry.table
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip
