@@ -5308,6 +5308,7 @@ globs = [
   "Uniform2752WalkGuardLiveNext",
   "Uniform2752WalkGuardLiveReject",
   "Uniform2752WalkGuardMass",
+  "Uniform2752WalkGuardMassStep",
   "Uniform2752WalkGuardOutLow",
   "Uniform2752WalkGuardOutSum",
   "Uniform2752WalkGuardOutTotal",
