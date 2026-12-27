@@ -3359,6 +3359,7 @@ globs = [
   "SignPathStages",
   "SignPathStrip",
   "SignPathTables",
+  "SignPathTopBounds",
   "SignPathTriples",
   "SignPathWire",
   "SignPlanOutput",
