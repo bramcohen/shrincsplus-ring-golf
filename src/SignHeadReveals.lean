@@ -73,7 +73,24 @@ private theorem slots_big (l : Layer) :
     ∀ y ∈ [Lower.carrySlot (lower l), Lower.carrySlot (lower l) + 8, (0x18f0 : Word),
       Lower.nonceSlot (lower l), (0x1908 : Word)],
       0x70c90 ≤ y.toNat ∨ y.toNat < 0x70678 := by
-  cases l <;> decide +kernel
+  intro y hy
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hy
+  cases l
+  · have c : Lower.carrySlot (lower .ht2) = 0x70d50 := rfl
+    have n : Lower.nonceSlot (lower .ht2) = 0x70cc0 := rfl
+    rw [c, n] at hy
+    rcases hy with rfl | rfl | rfl | rfl | rfl <;>
+      first | exact Or.inl (by decide) | exact Or.inr (by decide)
+  · have c : Lower.carrySlot (lower .ht1) = 0x70d38 := rfl
+    have n : Lower.nonceSlot (lower .ht1) = 0x70ca8 := rfl
+    rw [c, n] at hy
+    rcases hy with rfl | rfl | rfl | rfl | rfl <;>
+      first | exact Or.inl (by decide) | exact Or.inr (by decide)
+  · have c : Lower.carrySlot (lower .ht0) = 0x70d20 := rfl
+    have n : Lower.nonceSlot (lower .ht0) = 0x70c90 := rfl
+    rw [c, n] at hy
+    rcases hy with rfl | rfl | rfl | rfl | rfl <;>
+      first | exact Or.inl (by decide) | exact Or.inr (by decide)
 
 theorem handKept {l l' : Layer} {r k : Nat} {ps : Lower.Pairs} {s t : MachineState}
     (h : Handoff l' r k ps s t) (hne : l ≠ l') : GroupKept l s t := by
