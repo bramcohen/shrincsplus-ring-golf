@@ -3245,6 +3245,7 @@ globs = [
   "SignOwnerComparison",
   "SignOwnerCredit",
   "SignOwnerDescent",
+  "SignOwnerDrawPoints",
   "SignOwnerEmitted",
   "SignOwnerEmptyInsert",
   "SignOwnerFields",
