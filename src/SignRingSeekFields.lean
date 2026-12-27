@@ -117,8 +117,7 @@ theorem guard_triple {t z : MachineState}
       t.getMem (PackValue.addr 1 + 16) ++
         (t.getMem (PackValue.addr 1 + 8) ++ t.getMem (PackValue.addr 1)) := rfl
   have a1 : PackValue.addr 1 = 0x70018 := rfl
-  have h0 := h 0 (Or.inl rfl)
-  rw [BitVec.add_zero, BitVec.add_zero] at h0
+  have h0 : t.getMem 0x70018 = z.getMem 8192 := by simpa using h 0 (Or.inl rfl)
   rw [read, a1, h 16 (Or.inr (Or.inr rfl)), h 8 (Or.inr (Or.inl rfl)), h0]
 
 /-- The three words of each sibling triple at the seek are the words of the pre-copy state. -/
@@ -135,8 +134,8 @@ theorem sibling_triple {t z : MachineState}
     unfold PackValue.addr Row2.dst Row2.word
     congr 1
     omega
-  have h0 := h i hi 0 (Or.inl rfl)
-  rw [BitVec.add_zero, BitVec.add_zero] at h0
+  have h0 : t.getMem (Row2.dst .siblings i) = z.getMem (Row2.src 8288 i) := by
+    simpa using h i hi 0 (Or.inl rfl)
   rw [read, a1, h i hi 16 (Or.inr (Or.inr rfl)), h i hi 8 (Or.inr (Or.inl rfl)), h0]
 
 #print axioms to_seek_fields
