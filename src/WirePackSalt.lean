@@ -66,13 +66,11 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
 set_option autoImplicit false
 
-/-- The first HASH of the verifier, for abstract input bytes. -/
-theorem answer_eq (h : Hash) (input : ShrincsGolf.Input size .verify) (z : Bytes 2752)
-    (c : Contest.SaltWire.Salt) (hin : input.2.2 = z) (e : SaltReader.salt z 0 64 64 28 = c) :
-    answer h input = h (msg c input.1) := by
-  subst hin
-  unfold answer
-  rw [e]
+/-- The first HASH of the verifier is the message query of the salt read from its input. -/
+theorem answer_eq (h : Hash) (input : ShrincsGolf.Input size .verify)
+    (c : Contest.SaltWire.Salt) (e : SaltReader.salt input.2.2 0 64 64 28 = c) :
+    answer h input = h (msg c input.1) :=
+  congrArg (fun c => h (msg c input.1)) e
 
 theorem salt_pack_cast {k : Fin 4} (sig : Wire.Sig2752 k) :
     SaltReader.salt (Wire.pack sig) 0 64 64 28 =
@@ -84,7 +82,8 @@ theorem salt_pack_cast {k : Fin 4} (sig : Wire.Sig2752 k) :
 theorem answer_pack (h : Hash) {k : Fin 4} (sig : Wire.Sig2752 k)
     (input : ShrincsGolf.Input size .verify) (hin : input.2.2 = Wire.pack sig) :
     answer h input = h (msg ((sig.salt.val : Nat) : Contest.SaltWire.Salt) input.1) :=
-  answer_eq h input _ _ hin (salt_pack_cast sig)
+  answer_eq h input _ ((congrArg (fun z => SaltReader.salt z 0 64 64 28) hin).trans
+    (salt_pack_cast sig))
 
 #print axioms answer_eq
 #print axioms salt_pack_cast
