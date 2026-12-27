@@ -3430,6 +3430,7 @@ globs = [
   "SignRouteBatchRoot",
   "SignRouteBatchRows",
   "SignRouteBatchScan",
+  "SignRouteFirstParent",
   "SignRouteGrandchildren",
   "SignRouteMemory",
   "SignRouteOfferFrame",
