@@ -32,15 +32,15 @@ variable {p : Place} {a : BitVec 256} {old d s : MachineState}
 
 theorem bounded_of_linked (f : Records p a old d s) {S : OpenScan} {t : Top2752 S.toScan}
     {o : Opened} (h : HT3.Opening.Linked f.prior.earlier.topIn S t p o)
-    (lowerOk : ∀ l q, q < count (profile p) l →
-      value (lowerNode p l (f.prior.earlier.pairs l) (f.prior.earlier.lowerIn l) q).1
-        (lowerNode p l (f.prior.earlier.pairs l) (f.prior.earlier.lowerIn l) q).2 <
+    (lowerOk : ∀ l q, q < PathWire.count (PathWire.profile p) l →
+      value (PathWire.lowerNode p l (f.prior.earlier.pairs l) (f.prior.earlier.lowerIn l) q).1
+        (PathWire.lowerNode p l (f.prior.earlier.pairs l) (f.prior.earlier.lowerIn l) q).2 <
           131 * 2^120)
-    (ownerOk : ∀ q, q ≤ OwnerPath.top (owner (profile p)) →
-      value (ownerNode (profile p) (ownerRow a (profile p))
-          (observed (profile p) (ownerRow a (profile p)) s) s q).1
-        (ownerNode (profile p) (ownerRow a (profile p))
-          (observed (profile p) (ownerRow a (profile p)) s) s q).2 < 131 * 2^120) :
+    (ownerOk : ∀ q, q ≤ OwnerPath.top (PathWire.owner (PathWire.profile p)) →
+      value (PathWire.ownerNode (PathWire.profile p) (PathWire.ownerRow a (PathWire.profile p))
+          (PathWire.observed (PathWire.profile p) (PathWire.ownerRow a (PathWire.profile p)) s) s q).1
+        (PathWire.ownerNode (PathWire.profile p) (PathWire.ownerRow a (PathWire.profile p))
+          (PathWire.observed (PathWire.profile p) (PathWire.ownerRow a (PathWire.profile p)) s) s q).2 < 131 * 2^120) :
     f.Bounded := by
   refine f.bounded_iff.mpr ?_
   intro i x src
