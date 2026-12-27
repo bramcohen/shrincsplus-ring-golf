@@ -35,7 +35,7 @@ theorem curve_cube (D : Books) (la : D.a = WarmCore.Cube16B1.data)
     (lb : D.b = WarmCore.Cube32B1.data) (lc : D.c = WarmCore.Cube64B1.data)
     (lm : D.m = WarmCore.Cube16B7.data) (u p : ℕ) (hu : u = 16 ∨ u = 32 ∨ u = 64) (k : ℕ)
     (hk : k ≤ 28) : WarmCore.Intake.Light.CubeAt (curve D u p) k := by
-  unfold curve
+  unfold Inverse.curve
   by_cases h5 : p = 5
   · rw [if_pos h5]
     rcases hu with rfl | rfl | rfl
