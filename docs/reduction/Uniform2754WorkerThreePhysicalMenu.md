@@ -59,6 +59,29 @@ applies there under its stated prefix conditions.
 No failure probability, upper verifier implication
 or aggregate payment is assumed in the sampling proof.
 
+### 1.1 Inputs to the physical comparison
+
+The following inputs delimit the argument.
+
+* In (4) the lookup and fibre draws are independent of
+  the hidden labels x given k. This concerns the source
+  of the draws. The reader can choose which entries to
+  use from its history.
+* At an active p, every signer read inside Bₚ must
+  use a prescribed cell of the record. [Changing the
+  base §4.1](Uniform2754WorkerThreeRebase.md#41-equality-through-the-reached-prefix)
+  treats paid visits. A use on a longer trace needs
+  this input on the rest of that trace as well.
+* Section 5.2 uses agreement of the selected path with
+  the issuing visit and the grants available at its
+  lookup. In particular a later grant cannot supply
+  data to that visit.
+* The physical draw headers 260, 516 and 772, and the
+  exclusion of (1) from higher judges and final key
+  calls, are machine inputs to §2.1. The disjointness
+  lemmas for `Wire.upper` apply once the packets have
+  been identified.
+
 ## 2. A larger independent block at p
 
 ### 2.1 The addresses
