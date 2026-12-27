@@ -8,6 +8,15 @@ their right endpoints. A request means its **full input before the
 answer write**. The answers come from one fixed table h, with no
 assumption about distinct outputs.
 
+The sign image in [Lower inputs](Uniform2754WorkerThreeLowerInputs.md)
+and [Upper inputs](Uniform2754WorkerThreeUpperInputs.md) at
+`a37ff80d8f24f108da3adcf070232593c1848c4c`, in the Lean check
+in [Ring and owner trace](Uniform2754WorkerThreeRingTrace.md) at
+`94ce68bda637bea066149b6cd698f8e7364dab71`, and here is identical.
+At each revision `git rev-parse "$rev":src/SignImage2752.lean`
+gives `d1b338b018c6a1666395e55ab2b09f66dbd44441`. This compares
+the entire source, including data, at the three pins.
+
 ## 1. Successful issues
 
 Fix sk and m. Let z be the [actual loaded state](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/ShrincsGolf/Programs.lean#L34-L58)
@@ -45,6 +54,12 @@ to the order of the machine's calls. They make no assertion about
 the distribution of h. The image uses the 5713 cutoff in its coordinate decoder.
 Nothing here prices an invocation in expectation or proves
 that every signing attempt succeeds.
+
+Both output lemmas below have layout hypotheses. For this
+[submission](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/Admission2752.lean#L10-L23) the offsets of
+the secret, message, public key and signature are respectively
+0,48,32,80. This gives `layout.signature = 80` here and
+`layout.publicKey = 32` in §2.2 by definition.
 
 Use [`run_sign_output_eq_some_iff_80`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/SignRunResult.lean#L22-L30).
 We have a finite successful [execution](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/ShrincsGolf/Riscv.lean#L201-L222)
@@ -164,6 +179,11 @@ The leaf link in x1 is set at `5814`. The outer link is saved at
 `580c` and read at `5dfc`. By the layout this word is used
 only for the return. In particular the other accesses through
 x3 after the leaf return are at `5820,5834` with offsets 16,8.
+Precisely, on `[5818,5e04)` the instructions using or setting
+x3 are the reload of `0xb2000` at `5818`, a 32-bit store of x8
+at offset 16, a 64-bit load of x8 at offset 8 and the 64-bit
+load of x1 at offset zero. The leaf routine's own x3 starts
+at `0x80000` and is no longer live at `5818`.
 
 Here are the induction details for equality of the remaining
 inputs. Use S addresses for both programs.
@@ -193,7 +213,12 @@ inputs. Use S addresses for both programs.
   `5cb4` to the pointer write at `5d60` followed by a loop
   back to `5d18` occurs only within a phase-two enumeration
   that already had this load. The other returns to `5d18`
-  likewise continue that enumeration.
+  likewise continue that enumeration. The complete list of
+  data reads of x31 between the leaf return and tree return
+  is `5d1c,5d24,5d28` (test, load, advance). In particular
+  `5d34` loops from after the advance and `5d74` via the
+  store. The next left pointer at `5d7c` goes to `5d10` and
+  must go through `5d14` again or leave the enumeration.
 * The shared packet, reply and working ranges of §2.1 start
   equal. All their common stores therefore agree, except the
   saved outer link. The only other reads from outside them
@@ -220,11 +245,25 @@ Y₀ and the two limbs of Y₁, in that order. Thus
 [`RootPackets.Nodes`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/KeygenRootPackets.lean#L62-L69)
 holds. Apply [`finish`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/KeygenImageChecks.lean#L46-L67).
 Its [`FinalPath`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/Keygen2752.lean#L19-L36) gives at most
-94 ordinary instructions before the last ECALL, since each
-costs at least one cycle, plus three HASH instructions and the
-last ECALL itself. There is room even allowing all 98 steps,
-since `8 + T − 1949996 + 98 ≤ 4 + T` and the latter prefix
-was executed by the signer. Therefore the [key output](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/KeygenRunResult.lean#L22-L28)
+94 ordinary cycles over all four segments. At each HASH the
+allowance for the next segment decreases by the ordinary
+cycles just used. By [`Steps.le_cycles`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/StepsVerificationPaths.lean#L16-L22)
+the number of ordinary instructions in each segment is at
+most that segment's ordinary cycles. Thus 94 ordinary steps,
+three HASH steps and the final HALT step suffice.
+
+For both keygen and sign [`Submission.run`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/ShrincsGolf/Programs.lean#L70-L77)
+and the [evaluated execution](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/HonestSuccessExec.lean#L12-L16)
+start with [`CYCLE_LIMIT`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/ShrincsGolf/Parameters.lean#L52)
+equal to `2^36`. The unit of this fuel is one **instruction**.
+In [`execute`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/ShrincsGolf/Riscv.lean#L201-L222) an ordinary
+step and a HASH step both recurse with one less. The cycle
+charges enter the result on return, and HALT needs a positive
+step count. Since sign executed the four entry steps and S,
+
+    8 + T − 1949996 + 98 ≤ 4 + T ≤ 2^36.
+
+Thus the whole key run through HALT fits. Its [key output](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/KeygenRunResult.lean#L22-L28)
 is the actual root result. The ordered requests are the merge
 on (Y₀,Y₁), repeat zero on its answer and repeat one on the
 second answer. On last answer z′ the result is
@@ -236,6 +275,22 @@ nor any inference from equality of compressed public keys.
 ## 3. Induction at the scan
 
 ### 3.1 Base
+
+Here is the paper argument connecting the selected record
+to the starting state of the setup lemma. Take s immediately
+after the return at `5e00`. The outer link of §2.1 gives
+`s.pc = 0x1010`. The only success exit went through
+`5dd0,5dd4,5dd8,5ddc`, loading from the two selected records
+at x17 and x18 in order, and `5de0` set x10 to 1. No further
+instruction before s changes those pointers, x10 or the
+records. Their first two words are the low and high limbs
+of Y₀ and Y₁ from §2.1. In particular
+[`chosenPair`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/SignSelectedSetup.lean#L25-L27) applied to s
+gives (Y₀,Y₁) by [`child_eq`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/SignTopTokens.lean#L20-L32),
+since both are below `131·2^120 < 2^128`.
+Now [`selected`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/SignEntry2752.lean#L97-L103) takes exactly
+one ordinary step to `s.setPC 0x1018`, preserving all registers
+and memory. Thus the actual run reaches the PC used below.
 
 Take [`Chosen`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/SignSelectedSetup.lean#L25-L37) with
 mark defined from (Y₀,Y₁) by [the two tokens](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/SignTopTokens.lean#L22-L55).
@@ -344,10 +399,17 @@ write A at tape index i. No later index was needed.
    A set bit w at v means an earlier `second` miss in this
    pair. Neither `first` nor `owner` excludes a place. A hit
    goes to `1220` with x2,x3,x4,x8,x9,x26,x27,x31 preserved.
-   The [reload](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/SignReject.lean#L144-L159) of x28–x30
-   followed by the budget test gives the same two outcomes
-   as in case 1 with unchanged r,fs. No memory write is
-   needed in this reload.
+   Apply [`Advanced`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/SignHistoryPath.lean#L26-L37)
+   at that state t. It gives x25 equal to `i+1=2^25−n` and
+   the stable registers. Its `outside` consequence gives
+   exactly the required memory equalities. Use
+   [`Live.markedSkip`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/SignReject.lean#L144-L159).
+   The [seven steps](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/SignReject.lean#L68-L90)
+   reload x28–x30 and test at `1368`, with no memory store.
+   For n>0 [`Live.markedNext`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/SignReject.lean#L115-L142)
+   gives the live state at `1238` with r,fs unchanged and A
+   added to the tape. For n=0 we reach `136c`. Applying
+   `Live.more` directly at t would miss the register reload.
 3. Otherwise the history step gives
    `Digest.select mark fs A = some P` and `Paying` at `13c0`.
    Its arguments include x12,x13,x16 and x18,x19,x20=u,v,w.
@@ -365,10 +427,21 @@ write A at tape index i. No later index was needed.
    | 4360,4368,4376 | route, requested owner o and height d |
    | 5120 through 5166 | 47 bytes of cuts |
 
-   This uses the actual coordinate producers and field stores
-   of [Upper inputs §6](Uniform2754WorkerThreeUpperInputs.md#6-repeated-visits)
-   and Signer slots §3. The four leaf bounds in order are
-   512,992,512,412. Thus `p<412·2^28` and `4≤d≤6`. With
+   In this table [`Decoded`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/SignHistoryAttached.lean#L118-L127)
+   gives p, the four leaves, profile and cursor. The last two
+   rows are a paper proof. The frame in `Live.attached`
+   permits these writes via `Fields.Outside`. To determine
+   their values use
+   [Signer slots §3](Uniform2754WorkerThreeSignerSlots.md#3-a-paid-digest-and-its-profile).
+   The stores through `177c` put `raw / 2^35` at 4360, the
+   low d bits of `raw / 2^29` at 4368 and
+   `6−[lf₁<960]−[lf₃<312]` at 4376. The remaining decoder
+   stores put exactly D₀,…,D₄₆ at consecutive bytes starting
+   at 5120. The return through `13f8` stores the profile and
+   cursor outside both intervals. By
+   [Upper inputs §6](Uniform2754WorkerThreeUpperInputs.md#6-repeated-visits)
+   the four leaf bounds in order are 512,992,512,412.
+   Thus `p<412·2^28` and `4≤d≤6`. With
    a=`[lf₁≥960]`, b′=`[lf₃≥312]`, the profile is `a+2b′`,
    d=`4+a+b′` and `o<2^d`. By the
    [write set](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/SignHistoryAttached.lean#L26-L56)
@@ -546,16 +619,30 @@ The 46 ROM bytes at [`capAt`](https://github.com/bramcohen/shrincsplus-ring-golf
 are four 7s, four 6s, twenty-four 8s, twelve 7s, 11 and 13.
 The first 45 are [`cap`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/Uniform2754CallsTrace.lean#L73-L78)
 and give [`Caps`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/SignRingToMenu.lean#L21-L23).
-Hence [`to_menu_frame`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/SignRingToMenu.lean#L71-L115)
-applies. For the values of the saved marks and further
-preservation use the actual row induction and
-[write ranges](Uniform2754WorkerThreeLowerInputs.md#24-the-words-read-on-entry-to-owners)
-of Lower inputs §§2.1–2.4.
+Here use [`to_menu_storage`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/804ba7fb940f52f4990ee3dd9a1c668be421363f/src/SignRingToMenu.lean#L71-L104)
+at `804ba7fb940f52f4990ee3dd9a1c668be421363f`, with the
+same image and layout. Its height hypotheses follow from
+the paper calculation at `1b48` and preservation in §4.2.
+It supplies `MenuReady` at `6d8c`, preservation on
+`[4192,5184)` and the 46 metadata records. Its `Storage`
+frame also preserves the count banks in `[0x10000,0x40000)`,
+the saved records in `[0x50040,0x56700)` and ROM.
+
+Survival of the high HT mark banks is a separate paper
+step. By [Lower inputs §§2.1–2.4](Uniform2754WorkerThreeLowerInputs.md#24-the-words-read-on-entry-to-owners)
+all 44 ordinary store sites and all three HASH destinations
+through the clear write below `0x100000`. The high banks
+start at `0x800000` or above by Upper inputs §2. This
+preserves the current HT0 marks and the HT3 marks needed
+on any retry. The values of the new lower marks use the
+same row induction in Lower inputs.
 
 In particular F1 and F4–F47 receive the guard and row marks,
 the 46 records at 5184 hold the two sites, bit, cap and cut,
 and `8·2^d` endpoints are copied to `[0x44000,0x48000)`.
-These precede the clear at `6d8c`. By last use the former row
+At `6d8c–6d94` form the endpoints of the clear loop. The
+store is `sd x0,56(x6)` at `6d98`. Then `6d9c` advances x6 by 64
+and `6da0` branches back to `6d98`. By last use the former row
 buffers may now be reused. All flags of active records are
 cleared, including on a change of d. The packet area at 4096
 can lose the old header since we have copied the salt. The
@@ -834,6 +921,74 @@ request that is outside the examined histories, and does
 not assume that a machine or observer has already seen a
 particular answer.
 
+### 6.3 Many calls, one selected packet
+
+Here is the form for
+[Ring and owner trace §3.5](Uniform2754WorkerThreeRingTrace.md#35-what-remains-to-apply-descent).
+Fix sk,h,p. Consider a finite chronological list of visits
+as in §6.2 in which some owner invocation at p has succeeded.
+An issue at p suffices. Choose one such invocation R. Write
+
+    (q₁,a₁), …, (qₙ,aₙ)
+
+for the actual owner offers with answers in R. Use the
+common carry τ of §6.1. Say good when the answer passes
+`(judgeAll 0 τ).ok`. Then for the **union of all examinations**
+at this address the good packet set is the singleton `{qₙ}`.
+The selected packet and both children are independent of
+the choice of R.
+
+To see this also at earlier times, let kᵢ be the number of
+answered offers in invocation i at p. Include an offer when
+its HASH returns, even if execution is cut off before the
+judge. Set `m₀=0` and `mᵢ=max(mᵢ₋₁,kᵢ)`. For the first i
+invocations the following hold.
+
+* The set of examined packet and answer pairs is
+  `{(qⱼ,aⱼ) | 1≤j≤mᵢ}`.
+* The good packet set is empty for `mᵢ<n` and `{qₙ}` otherwise.
+  The number of good **occurrences** is
+  `∑_{u=1}^i [kᵤ=n]`.
+* Each successful return among them selected the two
+  operands in qₙ and the same HT0 word.
+
+Indeed §6.2 makes R the longest history including the terminal
+return. Project each prefix to answered offers. This gives
+the stated first kᵢ pairs with `kᵢ≤n`, since projection
+preserves the prefix relation. In R itself
+[the one-invocation proof](Uniform2754WorkerThreeRingTrace.md#34-one-owner-history-at-a-fixed-place)
+gives `n≥1`, exactly the last answer good, and the two operands
+of the returned pair in that packet. The empty list therefore
+satisfies all three assertions. At insertion take the union
+of the old prefix set with the first kᵢ pairs, obtaining
+the prefix set through their maximum. The new list contributes
+one good occurrence exactly for `kᵢ=n`. In that case the
+packet is qₙ, also if a previous list already contributed
+it. A return with success is a completed history and so has
+R's final event with its operands and word. This proves the
+induction, including the case of an interrupted visit with
+all n answers. It does not infer a return from `kᵢ=n`.
+
+For a fixed nonroot site project instead to completions of
+entries there, keeping discards. Once R is included, the
+union of these examined records equals the set from R alone.
+In particular [Selection §6](Uniform2754WorkerThreeSelection.md#6-repeats-and-identification-on-the-examined-part)
+can be used on R for a matching completion from *any*
+invocation. The same projection argument applies to a
+successful higher history at its address, using its own
+offer and completion rules. For a table comparison this
+conclusion needs the same examined answers on the compared
+calls or the relevant replay premise of §6.1.
+
+To use the singleton in descent, take an examined packet
+whose compared answer is equal to its recorded answer and
+passes the common judge. It equals qₙ. This identifies the
+operands even if the public read preceded the first sign.
+The time at which to check agreement is still that first
+public read, and a release at p is available only at the
+actual entry giving it. The induction neither adds releases
+at earlier times nor discounts any repeated physical call.
+
 ## 7. Reproduction and limits
 
 Use Python 3.11 or later with assertions enabled and the public
@@ -865,10 +1020,14 @@ about 233 MB together, removed on close. It has three parts.
   the resulting control graph. At a join take their union,
   separating the phase and the temporary x7−1 so the
   `5cb4` edge in §2.2 is reached only in phase two. With
-  the common-memory premise of §2.2, only the saved link
+  the common-memory premise of §2.2, check equality before
+  all three data reads of x31, each in phase two, and
+  re-encode every use and definition of x3 between the leaf
+  return and tree return. Only the saved link
   and returns can use a differing register in the common
-  instructions. Check the 33 HASH sites, two halts and
-  six dispatch blocks.
+  instructions. Also check the success loads and branch
+  into save_top, the six instructions of clear setup and
+  loop, the 33 HASH sites, two halts and six dispatch blocks.
 * Supply a synthetic selected top or miss, and tree statuses
   **at their return sites**. Execute the actual preparation,
   scans, paid prefix, handlers and reloads. Test the two

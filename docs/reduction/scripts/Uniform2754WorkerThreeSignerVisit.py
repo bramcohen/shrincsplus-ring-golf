@@ -118,6 +118,8 @@ def tree_match(kg, sg):
     # This check is on register uses. At joins take the union of possible differences.
     todo = [(0x1148, None, None, {1, 2, 10, 12, 13, 14, 15, 16})]
     may = {}
+    frame_ops = {}
+    right_reads = set()
     inverse = {at(p): p for p in pcs}
     while todo:
         p, phase, tmp, diff = todo.pop()
@@ -145,6 +147,13 @@ def tree_match(kg, sg):
         else:
             assert op in (55, 111)
             uses = set()
+        writes_reg = op in (3, 19, 51, 55, 111)
+        if 0x5818 <= s <= 0x5E00:
+            if 3 in uses or (writes_reg and d == 3):
+                frame_ops[s] = w
+            if 31 in uses:
+                assert phase == 2 and 31 not in diff
+                right_reads.add(s)
         if s == 0x580C:
             assert w == sd(1, 3, 0)
             uses.remove(1)
@@ -152,7 +161,7 @@ def tree_match(kg, sg):
             assert d == 0 and w >> 20 == 0 and a == (1 if s <= 0x6160 else 31)
             uses.remove(a)
         assert not uses & diff, (hex(s), uses & diff)
-        if op in (3, 19, 51, 55, 111):
+        if writes_reg:
             diff.discard(d)
         if s == 0x5DFC:
             assert w == ld(1, 3, 0)
@@ -162,7 +171,7 @@ def tree_match(kg, sg):
             diff.add(d)
         # A stored pair resumes the x31 loop only in phase two.
         # Track x7 and the temporary x7-1 to separate the three cases.
-        if op in (3, 19, 51, 55, 111):
+        if writes_reg:
             if d == 7:
                 phase = w >> 20 if op == 19 and a == 0 and w >> 12 & 7 == 0 else None
             if d == 16:
@@ -187,7 +196,14 @@ def tree_match(kg, sg):
         elif op != 111 and take is not True:
             push(p + 4)
     assert {p for p, _, _ in may} == pcs
-    assert {v for p, v, _ in may if at(p) == 0x5D1C} == {2}
+    assert frame_ops == {
+        0x5818: lui(3, 0xB2000),
+        0x5820: sd(8, 3, 16, 2),
+        0x5834: ld(8, 3, 8),
+        0x5DFC: ld(1, 3, 0),
+    }
+    assert right_reads == {0x5D1C, 0x5D24, 0x5D28}
+    assert {v for p, v, _ in may if at(p) == 0x5CB4} == {2}
     print(
         "tree words",
         len(pcs),
@@ -464,6 +480,22 @@ def control(src):
         0x8118,
         0x897C,
     }
+    assert words[0x1010] == branch(1, 10, 0, 8)
+    assert [words[p] for p in range(0x5DD0, 0x5DE4, 4)] == [
+        ld(12, 17, 0),
+        ld(13, 17, 8),
+        ld(15, 18, 0),
+        ld(16, 18, 8),
+        imm(10, 0, 1),
+    ]
+    assert [words[p] for p in range(0x6D8C, 0x6DA4, 4)] == [
+        lui(6, 0x80000),
+        shl(7, 26, 13),
+        add(7, 6, 7),
+        sd(0, 6, 56),
+        imm(6, 6, 64),
+        branch(6, 6, 7, -8),
+    ]
     assert len(calls) == 33
     assert {pc for pc, w in words.items() if w == 0x73} == calls | {HALT, SUCCESS}
     assert [words[HALT - j] for j in (8, 4)] == [imm(5, 0, 1), imm(10, 0, 1)]

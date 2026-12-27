@@ -643,10 +643,11 @@ The tests in §5 start at a constructed state. They are
 independent checks of instruction intervals.
 
 **A. Source of the selected records.** Suppose a sign entry
-really returned a signature on a paid visit at p, with the
-signer entry and preservation conditions of §3.4 and
-[Signer slots §1](Uniform2754WorkerThreeSignerSlots.md#1-local-claims-and-their-assumptions).
-Take that invocation. Selection §§4–5 supplies one selected
+really returned a signature on a paid visit at p.
+[Signer visit §§2–5](Uniform2754WorkerThreeSignerVisit.md#1-successful-issues)
+supply the entry and preservation conditions of §3.4 and
+[Signer slots §1](Uniform2754WorkerThreeSignerSlots.md#1-local-claims-and-their-assumptions)
+on that invocation. Selection §§4–5 supplies one selected
 entry at **every** owner and nonroot join, linked to the
 returned pair. In particular its final offer, the selected
 path for its own o and the two half links at its tip are
@@ -695,6 +696,14 @@ draw packets and exclude any **unexamined** packet used
 here attaining that word and carry. The submitted packet
 must then be examined, and its answer passes the test in
 that very history. By §3.4 this identifies the last offer.
+For many invocations on the same table, use
+[Signer visit §6.3](Uniform2754WorkerThreeSignerVisit.md#63-many-calls-one-selected-packet).
+The good packet set is a singleton across all answered
+offers at p, even when several occurrences are good.
+Take any successful return there as the reference for B
+and C. Its history includes every earlier completed entry
+at that same site, with the same operands. The occurrence
+times and the actual releases remain separate.
 Equation (4) now identifies both operands. The argument
 cannot invert the draw from its word and carry alone.
 Upper cuts §5 counts `2^112 · 128070` compatible answers.
