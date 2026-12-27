@@ -3200,6 +3200,7 @@ globs = [
   "SignMenuOpeningLinks",
   "SignMenuParameters2752",
   "SignMenuPayload2752",
+  "SignMenuPoints",
   "SignMenuQuarterLinks",
   "SignMenuRecordValue",
   "SignMenuReturnedLinks",
