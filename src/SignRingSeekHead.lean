@@ -79,12 +79,12 @@ theorem to_seek_head_copy (live : Live entry q mark (withMemory entry q P) (n+1)
   refine calls.follow zero live stable (fun t retry => .inr ⟨_,retry⟩) ?_
   intro w last go0 done
   have ring : Ring A old d p n b w := done
-  obtain ⟨t,z,run,seek,mem,copy⟩ := ring.seek_fields q support
+  obtain ⟨t,z',run,seek,mem,copy⟩ := ring.seek_fields q support
   have span : Span w t := fun x lo hi => mem x (.inl (.inr ⟨lo,hi⟩))
   let prior : Prior p d t := ⟨u,v,z,w,table,top,frame,two,first,last,span⟩
   have trail : HeadTrail prior := ⟨go2,go1,go0,fun x hx => mem x (.inr hx)⟩
   refine run.piece (.inl ⟨d,w,hit,seek,seek.memory stable live.tables.2,⟨⟨⟨prior,
-    (PathWire.attached hit).trans prior.pads,?_,?_,?_,?_⟩,trail.salt⟩,trail⟩,z,copy⟩)
+    (PathWire.attached hit).trans prior.pads,?_,?_,?_,?_⟩,trail.salt⟩,trail⟩,z',copy⟩)
   · exact (seek.fields _ (by unfold Fields; decide)).trans hit.coords.number
   · rw [seek.cursor,owner_cursor]
   · exact (seek.fields _ (by unfold Fields; decide)).trans ht
