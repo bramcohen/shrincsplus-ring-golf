@@ -1,4 +1,5 @@
 import Uniform2754ChainRimStarts
+import Uniform2754ChainRimWarmBridge
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired
@@ -32,11 +33,12 @@ theorem vacant (off : j ∉ firstOwners r b y)
     (cap : basicWeight (status g r b j) 1 true ≤ (a:ℚ)/2048) :
     quoted k (unitFee d root score A B y u g j) (1,unspentFee a) := by
   by_cases h : (picks A B).Nonempty
-  · simp only [quoted,unclaimed d root score A B y u g j off e l h,unspentFee,one_mul]
-    refine ⟨zero_le_one,Flex.assignedNN _ zero_le_one,zero_le_one,le_rfl,?_,cap⟩
+  · have low := (_root_.Short2755.Primary.RootGame.Alias29.Reentry.Partial.Warm.discount _ true).trans cap
+    simp only [quoted,unclaimed d root score A B y u g j off e l h,unspentFee,one_mul]
+    refine ⟨zero_le_one,_root_.Short2755.Primary.RootGame.Alias29.Reentry.Partial.Warm.assignedNN _ zero_le_one,zero_le_one,le_rfl,?_,low⟩
     have bound : (a:ℚ) ≤ 8 := by exact_mod_cast ha
     have bound' : (k:ℚ) ≤ 256 := by exact_mod_cast hk
-    have n : 0 ≤ basicWeight (status g r b j) 1 true := Flex.assignedNN _ zero_le_one
+    have n : 0 ≤ _root_.Short2755.Primary.RootGame.Alias29.Reentry.Partial.Warm.basicWeight (status g r b j) 1 true := _root_.Short2755.Primary.RootGame.Alias29.Reentry.Partial.Warm.assignedNN _ zero_le_one
     refine (mul_le_mul_of_nonneg_right bound' n).trans ?_
     linarith
   simp only [quoted,empty _ _ _ _ _ _ _ _ h,unspentFee,one_mul,mul_zero]
