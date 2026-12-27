@@ -21,6 +21,7 @@ def seed():
     arms = {(int(l), f): int(x, 16) for l, f, x in matches}
     assert len(arms) == len(matches) == 2 * (N + 1)
     for l in range(N + 1):
+        assert arms[l, "true"] == 0
         mass = 0
         for flag in ("false", "true"):
             x = arms[l, flag]

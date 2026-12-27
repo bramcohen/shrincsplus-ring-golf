@@ -4,9 +4,9 @@
 every threshold function `H` and every `t : Fin 28`, both
 [`Check grid H t`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainRadiusProofJointShiftReplayTotal.lean#L41-L45) and
 [`ready grid H t`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainRadiusProofJointShiftLightTop.lean#L55-L57) hold. The numerical inputs
-are 29 sums of seed digits and 116 sums of packet bounds. Neither sum
-evaluates a walk. The same inputs cover all three widths and all six
-steps.
+are 29 seed inequalities (1) and 116 packet inequalities (2), one
+of the latter per cube and input count `k`. Neither calculation evaluates
+a walk. The same inputs cover all three widths and all six steps.
 
 With `validated`, [`flightUpper`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainRadiusProofJointShiftLightTop.lean#L97-L103) and
 [`entire`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainRadiusProofJointShiftLightTotal.lean#L146-L162) this gives, on paper,
@@ -24,7 +24,10 @@ both ranges. See [Last walk §1](Uniform2754WorkerThreeLastWalk.md#1-from-measur
 ## 1. Two finite inequalities
 
 Put `P = 2^500`, `D = 2^192`. Write `C(n,r)` for a binomial coefficient,
-zero for `r > n`. For the [two seed arms](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainWarmProofTraceLight.lean#L5-L67) check
+zero for `r > n`. For the [seed words](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainWarmProofTraceLight.lean#L5-L67),
+`digits l true = 0x0` at every `l` from 0 to 28. Thus `F = 1`
+carries no mass. Keep both flag indices in the sum to match the
+input to `start` and check
 
 ```text
 16 ∑_{k=0}^l ∑_{F=0}^1 digit l k F ≤ 15 P                  (0 ≤ l ≤ 28).  (1)
@@ -73,8 +76,12 @@ cube of its width and the next five take the middle cube. Write
 `W = S.state j` and `d = S.old j` for the
 [two parts of the input](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainWarmProofTraceLight.lean#L149-L182) at step `j`.
 
-A live index `(k,i,g,c,F,G,C)` has `k+i+g+c ≤ q` and flags bounded by
-`min(i,1), min(g,1), min(c,1)` respectively. The
+Use the effective summation range of `gross (eligible W)` for a
+live index `(k,i,g,c,F,G,C)`. The count indices satisfy `k+i+g+c ≤ q`.
+The loops in `gross` take `F` from 0 through 1 even at `i = 0`, and `G,C` from
+0 through `min(g,1), min(c,1)` respectively. The filter `eligible`
+sets the summand to zero for `i < F`. Thus the effective range of
+`F` is 0 through `min(i,1)`. The
 [row index](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainWarmProofTraceShadowDomain.lean#L6-L16) `(k,i,g,F,G)` drops `c,C`
 and uses `k+i+g ≤ q`. Define
 
@@ -90,6 +97,10 @@ once. We claim
 ```text
 M_j ≤ 15D/16 + (j+1) 2^80 < D                              (0 ≤ j ≤ 6).  (3)
 ```
+
+Only `0 ≤ j ≤ 5` is needed for either conclusion. `Check` tests
+`List.range 6`, and `ready` takes `j : Fin 6`. The bound at `j = 6`
+is the output of the last induction step.
 
 The sums in this argument use ordinary nonnegative rational arithmetic
 after casting. [`comb`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainWarmProofTraceWildMath.lean#L7-L16) and
@@ -298,7 +309,11 @@ The [script](scripts/Uniform2754WorkerThreeWalkGuard.py) reads the seed
 words with the digest check in
 [SixInputs](scripts/Uniform2754WorkerThreeSixInputs.py). It matches
 the [nested `put` definitions](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainWarmProofTraceTable.lean#L13-L19) for the four
-cubes and 116 sheets, including every row expression. The first
+cubes and all 4·29 = 116 source sheets, including every row
+expression. A sheet fixes a cube and `l = k+n`. Inequality (2)
+fixes a cube and the input count `k`, then sums over entrant
+counts `n` using a different sheet for each `n`. The two counts
+of 116 therefore refer to different index sets. The first
 two widths at block one use constant rows at `t=0`. Their two
 entrant polynomials agree because the starting positions are
 three and two, and the short start is the maximum of the start
