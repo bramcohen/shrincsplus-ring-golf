@@ -30,6 +30,7 @@ theorem read_sum_le (q : Nat) (R : Bank) :
   · rw [if_neg h9]
     refine Nat.le_trans (Nat.le_of_eq (Finset.sum_eq_zero ?_)) (Nat.zero_le _)
     intro j _
+    try dsimp only
     rw [if_neg (by omega)]
 
 #print axioms read_sum_le
