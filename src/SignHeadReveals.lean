@@ -86,7 +86,8 @@ theorem handKept {l l' : Layer} {r k : Nat} {ps : Lower.Pairs} {s t : MachineSta
     have := slots x hmem
     omega
   · intro e
-    have : x.toNat = 0x18f8 := by rw [e]; rfl
+    have e1 : x.toNat = (0x18f8 : Word).toNat := congrArg BitVec.toNat e
+    have e2 : (0x18f8 : Word).toNat = 0x18f8 := rfl
     omega
   · cases l <;> cases l' <;> simp only [markBase, count] at h1 h2 ⊢ <;>
       first | omega | exact absurd rfl hne
