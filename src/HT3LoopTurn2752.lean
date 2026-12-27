@@ -1,8 +1,8 @@
 import HT3LoopOutside2752
 
-/-! Recover the tree word on each recorded ordinary turn. A reuse action
-fixes the scan cost but only limits its final append to six or seven
-instructions. The first instruction at each possible exit is read-only. -/
+/-! Recover each recorded ordinary turn. A reuse action fixes the scan
+cost but only limits its append to six or seven instructions. No exit
+instruction can reach another turn boundary in one step. -/
 namespace Alias29.U2752.HT3.Loop
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -63,13 +63,8 @@ private theorem near {zs : Items} {l : Nat} (a : Action g s xs i j ys k)
 private def Boundary (b : Word) (s : MachineState) :=
   s.pc = loc b 324 ∨ s.pc = loc b 351 ∨ s.pc = loc b 240
 
-private theorem first_read {op : Instruction} (code : Matched.Blocks im b) (pc : Boundary b s)
-    (f : fetch im s = some op) (st : ordinaryStep s op = some t) : t.mem = s.mem := by
-  have branch {d : BitVec 13} (eq : fetch im s = some (.base (.BEQ .x4 .x6 d))) :
-      t.mem = s.mem := by
-    cases Option.some.inj (f.symm.trans eq)
-    simp only [ordinaryStep,memoryArgumentsValid,memAccess,execInstrBr,if_true] at st
-    split at st <;> cases st <;> rfl
+private theorem no_adjacent {op : Instruction} (code : Matched.Blocks im b) (pc : Boundary b s)
+    (f : fetch im s = some op) (st : ordinaryStep s op = some t) (next : Boundary b t) : False := by
   rcases pc with pc|pc|pc
   · have eq : fetch im s = some (.base (.LWU .x8 .x28 116)) :=
       (CodeAt.fetch_at code.batch.batch 24 0x074e6403 rfl s
@@ -80,16 +75,27 @@ private theorem first_read {op : Instruction} (code : Matched.Blocks im b) (pc :
     rename_i heq
     cases heq
     split at st <;> cases st
-    rfl
-  · exact branch (d := 100) ((CodeAt.fetch_at code.batch.batch 51 0x06620263 rfl s
-      (by rw [pc,loc,loc,BitVec.add_assoc]; rfl)).trans rfl)
-  · obtain ⟨_,r⟩ := (TopHash.PairBlock.full code.hash).branch s
-      (by rw [pc,loc,loc,BitVec.add_assoc]; rfl)
-    exact branch r
+    simp only [Boundary,execInstrBr,MachineState.setPC,pc,loc,BitVec.add_assoc,
+      BitVec.add_right_inj] at next
+    exact absurd next (by decide)
+  · have eq : fetch im s = some (.base (.BEQ .x4 .x6 100)) :=
+      (CodeAt.fetch_at code.batch.batch 51 0x06620263 rfl s
+        (by rw [pc,loc,loc,BitVec.add_assoc]; rfl)).trans rfl
+    cases Option.some.inj (f.symm.trans eq)
+    simp only [ordinaryStep,memoryArgumentsValid,memAccess,execInstrBr,if_true] at st
+    split at st <;> cases st <;> simp only [Boundary,MachineState.setPC,pc,loc,BitVec.add_assoc,
+      BitVec.add_right_inj] at next <;> exact absurd next (by decide)
+  · have eq : fetch im s = some (.base (.BEQ .x4 .x6 512)) :=
+      (CodeAt.fetch_at code.hash 34 _ rfl s
+        (by rw [pc,loc,loc,BitVec.add_assoc]; rfl)).trans rfl
+    cases Option.some.inj (f.symm.trans eq)
+    simp only [ordinaryStep,memoryArgumentsValid,memAccess,execInstrBr,if_true] at st
+    split at st <;> cases st <;> simp only [Boundary,MachineState.setPC,pc,loc,BitVec.add_assoc,
+      BitVec.add_right_inj] at next <;> exact absurd next (by decide)
 
 private theorem short {l r d : Nat} (code : Matched.Blocks im b)
     (a : Steps im s k r t) (z : Steps im s l d u) (le : k ≤ l) (hi : l ≤ k+1)
-    (pc : Boundary b t) : u.mem = t.mem := by
+    (pc : Boundary b t) (next : Boundary b u) : u = t := by
   induction a generalizing l d with
   | refl =>
     cases z with
@@ -98,7 +104,7 @@ private theorem short {l r d : Nat} (code : Matched.Blocks im b)
       have eq : n = 0 := by omega
       subst n
       cases tail
-      exact first_read code pc f st
+      exact (no_adjacent code pc f st next).elim
   | step f a _ ih =>
     cases z with
     | refl => omega
@@ -113,29 +119,38 @@ private theorem exit_pc (tr : History im b g p m n s xs t ys c) : Boundary b s :
   | turn pc => exact .inl pc
   | insert pc => exact .inr (.inr pc)
 
-theorem turn_tree (code : Matched.Blocks im b) (h : Bounds g p m)
+theorem turn_replay (code : Matched.Blocks im b)
     (pc : s.pc = loc b 324) (v : Live g p m n s xs i j) (run : Steps im s k k u)
     (a : Action g s xs i j ys k) {zs : Items} (rest : History im b g p m n u ys t zs c) :
-    u.getMem 0x2008 = s.getMem 0x2008 := by
-  obtain ⟨z,_,l,st,_,turn⟩ := TopBatch.Next.step code.batch pc v.cur
+    ∃ vs l, TopBatch.Next.Turn b g s u xs vs i j l := by
+  obtain ⟨z,vs,l,st,_,turn⟩ := TopBatch.Next.step code.batch pc v.cur
   obtain ⟨lo,hi⟩ := near a turn.effect
   have next : Boundary b z := by
     cases turn.dest with
     | again here => exact .inl here
     | filter here => exact .inr (.inl here)
     | matched here => exact .inr (.inr here)
-  have eq : u.mem = z.mem := by
+  have eq : u = z := by
     rcases le_total k l with le|le
-    · exact (short code run st le hi (exit_pc rest)).symm
-    · exact short code st run le lo next
+    · exact (short code run st le hi (exit_pc rest) next).symm
+    · exact short code st run le lo next (exit_pc rest)
+  subst z
+  exact ⟨vs,l,turn⟩
+
+theorem turn_tree (code : Matched.Blocks im b) (h : Bounds g p m)
+    (pc : s.pc = loc b 324) (v : Live g p m n s xs i j) (run : Steps im s k k u)
+    (a : Action g s xs i j ys k) {zs : Items} (rest : History im b g p m n u ys t zs c) :
+    u.getMem 0x2008 = s.getMem 0x2008 := by
+  obtain ⟨_,_,turn⟩ := turn_replay code pc v run a rest
   have := h.parent.1
   have := h.parent.2.2
   have := g.frame.2.2
   have := g.children.2
   have := g.slots.2
-  refine (congrFun eq _).trans (mem_of_halves (x := 0x2008) ⟨by decide,by decide⟩ ?_ ?_)
+  refine mem_of_halves (x := 0x2008) ⟨by decide,by decide⟩ ?_ ?_
   · exact turn.frame 0x2008 ⟨by decide,by decide⟩ (by omega) (by omega)
   · exact turn.frame 0x200c ⟨by decide,by decide⟩ (by omega) (by omega)
 
+#print axioms turn_replay
 #print axioms turn_tree
 end Alias29.U2752.HT3.Loop
