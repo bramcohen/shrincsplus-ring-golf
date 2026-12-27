@@ -91,8 +91,7 @@ theorem spill_total (q : Nat) (V : WarmCore.Cube) (w : Nat → Nat) (hq : q ≤ 
     (hw : ∀ l, 9 < l → w l = 0) :
     ∑ j ∈ range (q + 1), spill q V w j ≤ ∑ l ∈ range (q + 1), w l * highSum V q l := by
   unfold spill
-  rw [if_neg (by omega)]
-  simp only [addN_eq]
+  simp only [show ¬ q ≤ 9 by omega, if_false, addN_eq]
   rw [Finset.sum_comm]
   apply Finset.sum_le_sum
   intro l hl
