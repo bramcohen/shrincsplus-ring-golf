@@ -3485,6 +3485,7 @@ globs = [
   "SignTailAnswer",
   "SignTailChildren",
   "SignTailChildrenEnds",
+  "SignTailEdges",
   "SignTailFold",
   "SignTailLowerSource",
   "SignTailNonce",
