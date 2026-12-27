@@ -19,7 +19,7 @@ theorem addN_eq (f : Nat → Nat) (n : Nat) : addN f n = ∑ i ∈ range n, f i 
   | succ n ih => rw [addN, ih, Finset.sum_range_succ]
 
 /-- The degree split `(h, y)` regrouped by the total degree `n = h + y`. -/
-theorem split_le (m a b N : Nat) (hN : ∀ h y, h < a → y < b → h + y ≤ N) (P : Nat → Nat) :
+theorem split_le (m a b N : Nat) (hN : ∀ h y, h < a → y < b → h + y < 26 → h + y ≤ N) (P : Nat → Nat) :
     ∑ h ∈ range a, ∑ y ∈ range b, (if h + y < 26 then share m h y * P (h + y) else 0) ≤
       ∑ n ∈ range (N + 1), ∑ h ∈ range (n + 1), share m h (n - h) * P n := by
   have e : ∑ h ∈ range a, ∑ y ∈ range b,
@@ -27,7 +27,7 @@ theorem split_le (m a b N : Nat) (hN : ∀ h y, h < a → y < b → h + y ≤ N)
       ∑ x ∈ range a ×ˢ range b, (if x.1 + x.2 < 26 then share m x.1 x.2 * P (x.1 + x.2) else 0) :=
     (Finset.sum_product (range a) (range b)
       (fun x => if x.1 + x.2 < 26 then share m x.1 x.2 * P (x.1 + x.2) else 0)).symm
-  rw [e]
+  rw [e, ← Finset.sum_filter]
   have e2 : ∑ n ∈ range (N + 1), ∑ h ∈ range (n + 1), share m h (n - h) * P n =
       ∑ p ∈ (range (N + 1) ×ˢ range (N + 1)).filter (fun p => p.2 ≤ p.1),
         share m p.2 (p.1 - p.2) * P p.1 := by
@@ -46,16 +46,13 @@ theorem split_le (m a b N : Nat) (hN : ∀ h y, h < a → y < b → h + y ≤ N)
     simp only [Prod.mk.injEq] at e ⊢
     omega
   · rintro ⟨h, y⟩ hx
-    simp only [Finset.mem_coe, Finset.mem_product, Finset.mem_range] at hx
-    have := hN h y hx.1 hx.2
+    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range] at hx
+    have := hN h y hx.1.1 hx.1.2 hx.2
     simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range]
     omega
   · rintro ⟨h, y⟩ hx
-    by_cases h26 : h + y < 26
-    · simp only [if_pos h26, Nat.add_sub_cancel_left]
-      exact Nat.le_refl _
-    · simp only [if_neg h26]
-      exact Nat.zero_le _
+    simp only [Nat.add_sub_cancel_left]
+    exact Nat.le_refl _
 
 theorem proj_col (q l W : Nat) (hl : l ≤ q) (hq : q ≤ 28) (V : WarmCore.Cube) (hcube : CubeAt V l) :
     ∑ j ∈ range (q + 1), (∑ h ∈ range (min (q - l) 2 + 1), ∑ y ∈ range (q - l - min (q - l) 2 + 1),
@@ -99,7 +96,7 @@ theorem proj_col (q l W : Nat) (hl : l ≤ q) (hq : q ≤ 28) (V : WarmCore.Cube
   rw [← Finset.mul_sum]
   refine Nat.mul_le_mul_left _ ?_
   have hsplit := split_le (q - l) (min (q - l) 2 + 1) (q - l - min (q - l) 2 + 1) (min 25 (28 - l))
-    (fun h y hh hy => by omega) (fun n => packetSum V l n)
+    (fun h y hh hy h26 => by omega) (fun n => packetSum V l n)
   refine Nat.le_trans hsplit ?_
   have hc := hcube
   simp only [CubeAt, cubeSum, acc_eq, comb_eq] at hc
