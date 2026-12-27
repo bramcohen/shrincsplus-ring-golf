@@ -41,7 +41,6 @@ theorem Returned.half_child (r : Returned g s t) (v : Valid g) (bnd : Bounds g s
   · have e : Row.half.addr g.dest true = g.link 1 := by
       rw [Row.addr, Args.link]
       simp [Row.offset, signExtend12, atByte]
-      bv_omega
     rw [e, r.right]
     exact zext_trunc small
 
