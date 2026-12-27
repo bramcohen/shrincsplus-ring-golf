@@ -3466,6 +3466,7 @@ globs = [
   "SignStoreRingMeta",
   "SignStoreRingRecord",
   "SignStoreVisit",
+  "SignTopReadback",
   "SignTopTokens",
   "SignTreeLink2752",
   "SignUpperCallback",
