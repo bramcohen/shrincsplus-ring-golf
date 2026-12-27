@@ -3463,6 +3463,7 @@ globs = [
   "SignSeekPrefixInputs",
   "SignSelectedProfile",
   "SignSelectedSetup",
+  "SignSelectedUnpack",
   "SignSharedLinks",
   "SignStartInvariant",
   "SignStartupGuard",
