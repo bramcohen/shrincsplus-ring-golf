@@ -107,17 +107,23 @@ theorem marks_final (w : HeadTrail pr) (l : Layer) {j : Nat} (hj : j < count l) 
     Reveal.Written s (markBase l + 24 * j) (markValue l (pr.first (lower l)) j) := by
   cases l
   · -- ht2: written at call1, kept through the ht1 and ht0 handoffs and the header frames
+    have e : pr.first (lower .ht2) = pr.two.first := rfl
+    rw [e]
     exact group_written hj
       ((((headKept w.one.before).trans (handKept w.one.after (by intro h; cases h))).trans
         (headKept w.zero.before)).trans
         ((handKept w.zero.after (by intro h; cases h)).trans (headKept w.tail)))
       (w.two.after.marks j hj)
   · -- ht1: written at call0
+    have e : pr.first (lower .ht1) = pr.one.first := rfl
+    rw [e]
     exact group_written hj
       (((headKept w.zero.before).trans (handKept w.zero.after (by intro h; cases h))).trans
         (headKept w.tail))
       (w.one.after.marks j hj)
   · -- ht0: written at ring
+    have e : pr.first (lower .ht0) = pr.zero.first := rfl
+    rw [e]
     exact group_written hj (headKept w.tail) (w.zero.after.marks j hj)
 
 theorem triple_mark (w : HeadTrail pr) (l : Layer) {j : Nat} (hj : j < count l) :
