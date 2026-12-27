@@ -529,9 +529,14 @@ forces an earlier opening of a. This argument uses **no
 chosen D at an unopened leaf**. It works before knowing
 that there is any successful lower tree for this leaf.
 
-That opening came from a genuine active issue through a.
-There is now a screened D and the correct record for this
-leaf, by §2.1. For the other steps use the same implication.
+By the induction at the start of §5 every processed sign
+here is an actual active issue. By
+[the lookup and path identity](Uniform2754WorkerThreeDeepRead.md#52-agreement-including-before-a-later-failed-sign)
+the earlier ticket that opened a therefore issued through
+this very leaf. We now have its screened D(a) and the
+correct record by §2.1. In the column c just used, A = 0
+forces b(c) ≤ T[c]−1 at that first read, hence D(a)[c] ≥ 1.
+For the other steps use the same implication.
 In particular a submitted step at b(c)−1 with the selected
 live input is impossible **even if its folded operands
 differ**. At first use the live input there is hidden,
