@@ -3386,6 +3386,7 @@ globs = [
   "SignRevealTopCode",
   "SignRevealZero",
   "SignRevealedChainInputs",
+  "SignRevealedChainSat",
   "SignRevealedMarks",
   "SignRingCaps2752",
   "SignRingChain2752",
