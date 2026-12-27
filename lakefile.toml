@@ -3338,6 +3338,7 @@ globs = [
   "SignOwnerTable",
   "SignOwnerThirdCheckpoint",
   "SignOwnerThirdDraw",
+  "SignOwnerThirdMenuPoints",
   "SignOwnerThirdPacket",
   "SignOwnerThirdPoints",
   "SignOwnerThirdRevisit",
