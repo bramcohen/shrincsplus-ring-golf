@@ -14,6 +14,7 @@ import sys
 from tempfile import TemporaryFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import Uniform2754WorkerThreeSelection as selection
 import Uniform2754WorkerThreeSignerSlots as slots
 from Uniform2754WorkerThreeLowerInputs import reply as lower
 from Uniform2754WorkerThreeReadFrames import layout, RECTANGLES
@@ -533,6 +534,53 @@ def check_exit(vm, pc):
     assert (vm.x[5], vm.x[10]) == (1, 1)
 
 
+def owner_setup(vm, d, slot):
+    """At MenuReady use the current p and d but leave old private work in place."""
+    n = 1 << d
+    assert vm.get(4376) == d
+    p = vm.get(4320)
+    # Model arbitrary earlier control, frames, flags, and list contents.
+    high = selection.ENTRIES + 72 * sum(
+        selection.shape(d, j)[1] for j in range(1, 2 * n)
+    )
+    old = bytes([0xA5 if slot & 1 else 0x5A])
+    vm.mem[0x80000:high] = old * (high - 0x80000)
+    vm.put(slots.STATE + 40, 13)
+    vm.x[26] = n
+    ctl = 0x100000
+    loads = []
+
+    def trace(pc, w):
+        if w & 127 == 3:
+            addr = (vm.x[w >> 15 & 31] + slots.signed(w >> 20, 12)) & slots.MASK
+            loads.append(addr)
+
+    vm.run(0x6D8C, selection.SEEK[d], trace=trace)
+    assert loads == [4320, 4376, ctl + 8]
+    assert vm.get(slots.STATE + 40) == 0
+    assert vm.get(ctl) == JOIN[d - 1] and vm.get(ctl + 8) == p
+    assert vm.get(ctl + 16, 4) == 722181
+    assert vm.x[7] == vm.x[26] == 0
+    assert vm.x[4] == vm.x[6] == selection.frame(d, 1)
+    assert vm.x[28] == selection.frame(d, 2 * n - 1)
+    assert vm.get(0x2008) == p
+    for a in range(0x80000, 0x80000 + 8192 * n, 64):
+        assert vm.get(a + 56) == 0 and vm.mem[a : a + 56] == old * 56
+    pos = selection.ENTRIES
+    for j in range(1, 2 * n):
+        base = selection.frame(d, j)
+        cap = selection.shape(d, j)[1]
+        assert vm.get(base, 4) == vm.get(base + 4, 4) == pos
+        assert vm.get(base + 8, 4) == pos + 32 * cap
+        assert vm.get(base + 24) == 0
+        assert vm.get(base + 48, 4) == vm.get(base + 52, 4) == pos + 64 * cap
+        assert vm.get(base + 56, 4) == pos + 68 * cap
+        pos += 72 * cap
+    assert pos == high and vm.mem[selection.ENTRIES : high] == old * (
+        high - selection.ENTRIES
+    )
+
+
 def returns(src):
     """Isolate the scan, dispatch and failure handlers. Supply tree results here."""
     initial = slots.Image(src)
@@ -602,6 +650,8 @@ def returns(src):
                 assert vm.get(slots.STATE) == i + 1 and vm.get(slots.STATE + 8) == paid
                 assert vm.get(slots.field(0), 16) == salt
                 assert tuple(vm.get(4328 + 8 * j) for j in range(4)) == loc
+                if stage >= 3:
+                    owner_setup(vm, stage + 1, paid)
                 # A return at this boundary can have arbitrary volatile registers,
                 # a used request buffer and a new carry, PAD and cursor.
                 vm.x = [0] + [slots.MASK - j for j in range(1, 32)]
@@ -614,8 +664,6 @@ def returns(src):
                     rows.add(row)
                 if stage == 1:
                     pairs.add((slot, row))
-                if stage >= 3:
-                    assert vm.get(4376) == stage + 1
                 end = vm.run(JOIN[stage], (HALT, SCAN))
             if i + 1 == 1 << 25 or paid == 26:
                 check_exit(vm, end)
@@ -650,6 +698,8 @@ def returns(src):
         == 6
     )
     assert run([(b, 2)] * 26) == 26
+    for stage, loc in ((3, b), (4, c), (5, a)):
+        assert run([(loc, stage)] * 2) == 2
     for stage in ("outside", "token", 0, 1, 2, 3, 4, 5):
         loc = {4: c, 5: a}.get(stage, b)
         assert run([(loc, stage)], (1 << 25) - 1) == int(isinstance(stage, int))

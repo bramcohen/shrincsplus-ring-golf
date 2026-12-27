@@ -619,7 +619,7 @@ The 46 ROM bytes at [`capAt`](https://github.com/bramcohen/shrincsplus-ring-golf
 are four 7s, four 6s, twenty-four 8s, twelve 7s, 11 and 13.
 The first 45 are [`cap`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/Uniform2754CallsTrace.lean#L73-L78)
 and give [`Caps`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/SignRingToMenu.lean#L21-L23).
-Here use [`to_menu_storage`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/804ba7fb940f52f4990ee3dd9a1c668be421363f/src/SignRingToMenu.lean#L71-L104)
+Here use [`to_menu_storage`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/804ba7fb940f52f4990ee3dd9a1c668be421363f/src/SignRingToMenu.lean#L71-L139)
 at `804ba7fb940f52f4990ee3dd9a1c668be421363f`, with the
 same image and layout. Its height hypotheses follow from
 the paper calculation at `1b48` and preservation in §4.2.
@@ -890,6 +890,42 @@ gives equality of the first call through that point and no
 claim of a second completed call. A completed status followed
 by another visit to the same tree starts a new history.
 
+**A retry within one sign.** A new invocation at the
+same p can follow an owner miss even without starting a
+new machine. In that case the memory itself is not fresh.
+Use §5.1 to reach the next paid visit and §§3.2 and 4.2
+to reach `69cc` again whenever the owner search is
+entered. Here is why the comparison in §6.1 starts over.
+
+* By [Lower inputs §§2.2–2.4](Uniform2754WorkerThreeLowerInputs.md#23-transition-to-the-owner-bank)
+  each row is produced anew from the seed or the just
+  produced higher row. The copy at `6d64` overwrites all
+  `8·2^d` live endpoints. The store at `6d98` clears every
+  active menu flag, whatever else is in the old record.
+  [Lower inputs §§3.2–4](Uniform2754WorkerThreeLowerInputs.md#32-cache-invariant)
+  reads no stale payload on a miss. Each link, mark and
+  endpoint used on a hit was filled after this clear.
+* At `7164` store zero at B+40. Load p and d again. Each
+  of `74c0,7c28,840c` puts control at `0x100000`, writes
+  the new link and p there and stores `0xb0000+1285=722181`
+  at offset 16. Neither budget is inherited. As before a
+  return of status 4 at dispatch ends the sign.
+* By [Selection §2](Uniform2754WorkerThreeSelection.md#2-layout-and-registers)
+  each frame in this active heap is initialized before
+  Seek, including STEP=CUR=0, END=START, USED=OUT.
+  At Seek the phase and accumulated duplicate flag are
+  both zero. No old list entry or pointer is live.
+  COMPLETE need not start with a specified value, since
+  completion sets it before using it. The bounds in §4.1
+  then refer only to appends and completions in this
+  invocation.
+
+Thus the same-p argument applies without a fresh loader.
+In particular, on one fixed table a completed owner miss
+cannot be followed by a successful owner return at p in
+the same sign. The intervening scan and any visits at
+other places do not change this conclusion.
+
 ### 6.2 Induction over the list
 
 Process the invocations in order, and within each process
@@ -958,8 +994,14 @@ the stated first kᵢ pairs with `kᵢ≤n`, since projection
 preserves the prefix relation. In R itself
 [the one-invocation proof](Uniform2754WorkerThreeRingTrace.md#34-one-owner-history-at-a-fixed-place)
 gives `n≥1`, exactly the last answer good, and the two operands
-of the returned pair in that packet. The empty list therefore
-satisfies all three assertions. At insertion take the union
+of the returned pair in that packet. In particular qₙ differs
+from every qⱼ with j<n. Otherwise the fixed h would give
+aⱼ=aₙ, so the common carry and judge would give a good
+answer at j. Every such j had status zero to continue.
+This is a contradiction.
+
+The empty list therefore satisfies all three assertions.
+At insertion take the union
 of the old prefix set with the first kᵢ pairs, obtaining
 the prefix set through their maximum. The new list contributes
 one good occurrence exactly for `kᵢ=n`. In that case the
@@ -988,6 +1030,19 @@ The time at which to check agreement is still that first
 public read, and a release at p is available only at the
 actual entry giving it. The induction neither adds releases
 at earlier times nor discounts any repeated physical call.
+
+Two cases still need treatment in a win bound.
+
+* A good offer without a successful return need not give
+  an issue at p. A callback returning 1 can be vetoed in
+  phase zero by nonzero x26, ending in a miss. A visit can
+  also stop after the good HASH. With no successful
+  invocation the premise on R is missing. A win at such
+  a place needs a price or a proof using absence of release.
+* Even with R, a public query can hit qₙ before any release.
+  The singleton argument identifies the packet. One still
+  needs a price for the early guess or another argument
+  covering that first read.
 
 ## 7. Reproduction and limits
 
@@ -1035,7 +1090,16 @@ about 233 MB together, removed on close. It has three parts.
   repeated places, the 26th paid slot, all six status-four
   exits and the final scan on both skip and failure branches.
   The final-scan fixtures start with a supplied scan index.
-  The option `--retry-only` ends here.
+  At each height also use two consecutive owner misses at
+  the same place in one sign. Supply the intermediate state
+  at MenuReady using the current p and d, fill the old
+  private storage with nonzero bytes and set the prior
+  refusal count to 13. Execute the real clear, launch and
+  initialization to Seek. Check all active flags, frame
+  bounds, empty lists, counters and the three load addresses.
+  The untouched old list bytes remain nonzero. These tests
+  supply the owner return status as in the other handler
+  tests. The option `--retry-only` ends here.
 * Separately load the actual three images with an artificial
   key and two synthetic messages. Use one fixed response
   function of the full packet, including controlled test
