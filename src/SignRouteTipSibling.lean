@@ -1,5 +1,6 @@
 import SignRouteTipSaved
 import TopSeekZero
+import SignLowerTipIndex
 
 /-! Return the first inserted tip to its parent. Its first draw has
 no partners. The next draw descends to the adjacent tip. -/
@@ -7,8 +8,8 @@ namespace Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open LowerFrames (addr cut seekPC tipPC w)
-open TopSeek (word field loc Span Kept AfterZero word_eq_getWord32)
+open LowerFrames (addr cut seekPC tipPC w Header Descent)
+open TopSeek (word field Span Kept AfterZero word_eq_getWord32)
 open RingRows (Run)
 set_option autoImplicit false
 set_option maxRecDepth 18000
@@ -52,62 +53,6 @@ theorem Saved.draw (saved : Saved l (firstAnswer l h u) t z)
   · rw [start]
     exact ⟨(head_span l).2.2,le_trans (Nat.add_le_add_right (head_span l).2.1 32) (by decide)⟩
 
-/-- Reads at END, LIMIT and LEFT suffice for either of the next
-two seek tests. -/
-private structure Header (s : MachineState) (p x : Word) : Prop where
-  span : Span p 64
-  free : (word s p 4).ult (word s p 8) = true
-  left : word s p 16 = x
-
-private theorem visit {p x : Word} (pc : t.pc = seekPC l)
-    (ptr : t.getReg .x4 = p) (nr : p ≠ t.getReg .x6) (f : Header t p x) :
-    ∃ y, Steps image t 6 6 y ∧ y.pc = loc (seekPC l) (if x = 0 then 65 else 6) ∧
-      y.getReg .x4 = p ∧ Kept t y := by
-  have root : TopSeek.root t = false := by
-    rw [TopSeek.root,ptr]; exact beq_eq_false_iff_ne.mpr nr
-  have free : TopSeek.full t = false := by
-    rw [TopSeek.full,field,field,ptr,f.free]; rfl
-  have tip : TopSeek.tip t = (x == 0) := by rw [TopSeek.tip,field,ptr,f.left]
-  obtain ⟨y,path,here,pos,keep⟩ := (LowerFrames.site l).seek pc (ptr.symm ▸ f.span)
-  simp only [LowerSeek.seekPC,TopSeek.seekCost,root,free,tip,Bool.false_eq_true,if_false,
-    beq_iff_eq] at path here
-  exact ⟨y,path,here,pos.trans ptr,keep⟩
-
-private theorem header_of (init : Initial l r u s) {j : Nat} {x : Word}
-    (lo : 2 ≤ j) (hi : j < LowerFrames.count l) (span : Span (addr j) 64)
-    (left : ((if j < LowerFrames.count l / 2 then (w j <<< (7 : Nat)) + 0x92000 else 0).truncate 32).zeroExtend 64 = x)
-    (same : ∀ off ∈ [4,8,16], word y (addr j) off = word s (addr j) off) :
-    Header y (addr j) x := by
-  have f := init.ready.read j (by omega) hi
-  have rd := word_eq_getWord32 span.1 s
-  refine ⟨span,?_,?_⟩
-  · rw [same 4 (by decide),same 8 (by decide),rd,rd]
-    change ((s.getWord32 (addr j + 4)).zeroExtend 64).ult
-      ((s.getWord32 (addr j + 8)).zeroExtend 64) = true
-    rw [f.finish,f.limit,LowerFrames.room lo hi]
-  · rw [same 16 (by decide),rd]
-    exact (congrArg (BitVec.zeroExtend 64) f.left).trans left
-
-private theorem descend_right (pc : s.pc = seekPC l)
-    (ptr : s.getReg .x4 = parentPtr l) (mode : s.getReg .x7 = 0)
-    (nr : parentPtr l ≠ s.getReg .x6) (f : Header s (parentPtr l) (addr (cut l)))
-    (step : word s (parentPtr l) 24 = 1) (cursor : word s (parentPtr l) 28 = 0) :
-    ∃ y, Steps image s 18 18 y ∧ y.pc = seekPC l ∧
-      y.getReg .x4 = siblingPtr l ∧ Kept s y := by
-  obtain ⟨v,go,here,pos,keep⟩ := visit pc ptr nr f
-  rw [if_neg (by cases l <;> decide)] at here
-  obtain ⟨y,path,resume,done⟩ := (LowerFrames.site l).shared.join here (by rw [pos]; exact f.span)
-  have same (k : Nat) : field v k = word s (parentPtr l) k := by
-    rw [field,pos,word,word,MachineState.getMem,MachineState.getMem,keep.mem]
-  have empty : TopSeek.live v = false := by rw [TopSeek.live,same,cursor]; rfl
-  have idle : TopSeek.batch v = false := by rw [TopSeek.batch,keep.regs _ (by decide),mode]; rfl
-  have frame := done.frame
-  simp only [TopSeek.joinCost,TopSeek.joinPC,empty,idle,Bool.false_eq_true,
-    Bool.false_or,if_false] at path resume frame
-  rw [TopSeek.draw,same,same,f.left,step] at frame
-  rw [loc,Nat.mul_zero,BitVec.add_zero] at resume
-  exact ⟨y,go.trans path,resume,frame.trans (by cases l <;> rfl),keep.trans done.toKept⟩
-
 private theorem read_back (saved : Saved l (firstAnswer l h u) t z)
     (out : Landed h l u s t) (draw : AfterZero (parentPtr l) z y)
     (p : Word) (pick : p = parentPtr l ∨ p = siblingPtr l)
@@ -130,21 +75,17 @@ theorem Saved.sibling (saved : Saved l (firstAnswer l h u) t z)
   obtain ⟨y,run,pc,draw⟩ := saved.draw out init
   have root := (draw.regs .x6 (by decide)).trans ((saved.regs _ (by decide)).trans out.root)
   have header : Header y (parentPtr l) (addr (cut l)) :=
-    header_of init (j := cut l / 2) (by cases l <;> decide) (by cases l <;> decide)
-      (by unfold Span; cases l <;> decide) (by cases l <;> rfl)
-      (read_back saved out draw _ (.inl rfl))
-  obtain ⟨w,lower,here,pos,kept⟩ := descend_right pc draw.frame draw.mode
-    (by rw [root]; cases l <;> decide) header draw.step draw.cursor
-  have right : Header w (siblingPtr l) 0 := by
-    apply header_of init (j := cut l + 1) (by cases l <;> decide) (by cases l <;> decide)
-      (by unfold Span; cases l <;> decide) (by cases l <;> rfl)
-    intro off ho
-    refine Eq.trans ?_ (read_back saved out draw _ (.inr rfl) off ho)
-    rw [word,word,MachineState.getMem,MachineState.getMem,kept.mem]
-    rfl
-  obtain ⟨v,atTip,tip,node,last⟩ := visit here pos
-    (by rw [kept.regs _ (by decide),root]; cases l <;> decide) right
-  exact ⟨y,v,(run.trans lower).trans atTip,draw,kept.trans last,tip,node⟩
+    Header.installed init.ready (j := cut l / 2) (by cases l <;> decide) (by cases l <;> decide)
+      (by cases l <;> rfl) (read_back saved out draw _ (.inl rfl))
+  have right : Header y (siblingPtr l) 0 :=
+    Header.installed init.ready (j := cut l + 1) (by cases l <;> decide) (by cases l <;> decide)
+      (by cases l <;> rfl) (read_back saved out draw _ (.inr rfl))
+  have path : Descent y (parentPtr l) 1 (siblingPtr l) :=
+    .draw (by rw [root]; cases l <;> decide) header (by cases l <;> decide) draw.cursor
+      (y := siblingPtr l) (by rw [draw.step]; cases l <;> rfl)
+      (.tip (by rw [root]; cases l <;> decide) right)
+  obtain ⟨v,lower,tip,node,kept⟩ := path.run pc draw.frame draw.mode
+  exact ⟨y,v,run.trans lower,draw,kept,tip,node⟩
 
 /-- Only the parent STEP/CUR doubleword changes between the record
 insertion and the tip handler. In particular the first entry survives. -/
@@ -161,9 +102,7 @@ structure Second (l : Layer) (z v : MachineState) : Prop where
 
 private theorem second_leaf (l : Layer) :
     LowerFrames.leaf l (cut l + 1) (LowerFrames.origin l (cut l + 1)) = 1 := by
-  have origin : LowerFrames.origin l (cut l + 1) = w (cut l) := by
-    cases l <;> decide +kernel
-  rw [LowerFrames.leaf,if_neg (by omega),origin]
+  rw [LowerFrames.leaf_index (by cases l <;> decide) (by cases l <;> decide)]
   cases l <;> rfl
 
 theorem Saved.next (saved : Saved l (firstAnswer l h u) t z)
