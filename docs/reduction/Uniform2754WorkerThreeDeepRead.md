@@ -57,6 +57,16 @@ low bits and the third limb reduced modulo 131 and
 135 respectively. Write 𝒞 for the location closure of
 [Opening grant §3](Uniform2754WorkerThreeOpeningGrant.md#3-a-finite-closure-at-a-single-place).
 
+### 1.1 Inputs and notation
+
+The array law of §2.1, the closure rules for 𝒞, the
+reachable site ranges and the signer layout are
+unrefereed inputs to this argument. In particular
+the physical tuple gives `p < 412 · 2^28` by
+[Status §4.2](Uniform2754WorkerThreeStatus.md#42-a-joint-failure-moment).
+A packet field in `Fin (2^48)` alone gives only
+the wider range.
+
 ## 2. Draw the addresses after the labels
 
 ### 2.1 The independent sources
@@ -711,7 +721,11 @@ and compares their total with Lower inputs §2.4.
 
 It also checks the four price pairs, the four
 profiles of 180 field indices, and all 165 triples
-with `a≤11, b≤13, a+b+c=22` in naturals. Of these
+with `a≤11, b≤13, a+b+c=22` in naturals. These
+are the `GuardWord` entries of [Opening grant §3](Uniform2754WorkerThreeOpeningGrant.md#3-a-finite-closure-at-a-single-place).
+Here a and b are digits, distinct from the profile
+bits of §5.1, and c is the third digit, distinct
+from the price of §1. Of these triples,
 two take the active terminal cut 34 and one takes
 35. These checks cover arithmetic and ranges. The
 law of the arrays, the reader proof and the
