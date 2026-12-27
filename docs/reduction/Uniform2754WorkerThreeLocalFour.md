@@ -99,17 +99,17 @@ The inclusion `poolSmaller` supplied by `a.batchRow` puts that set
 inside a.Z j. This inclusion does not use a ticket or a pick.
 
 For each t take w′ = `target (futureTargets w q₀) t`.
-[priorHistory](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d2d52014889e49143e53996e69412118947a7edf/src/Uniform2754OrdinaryHistoryProbePoolPrior.lean#L21-L36) at 9 transports a.next j
-to w′ with the same v and N j. The site at zero is unchanged
-by `targetSite`. Use [smaller](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d2d52014889e49143e53996e69412118947a7edf/src/Alias29PinWideEnroll.lean#L23-L26) to restrict the
-transported history to the copied pool for i. The label is nonlive by
-`a.noncenter`. Hence [Warm.basicLaw](https://github.com/bramcohen/shrincsplus-ring-golf/blob/1ecf9bd5f05e00d09c48de9f48f07e205d7d12d0/src/Uniform2754ChainRimWarm.lean#L12-L58)
-gives precisely `Law p w′ (pool i) (Warm.basicWeight v (N j))`,
-which is [Qualified](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d2d52014889e49143e53996e69412118947a7edf/src/Uniform2754OrdinaryHistoryProbeSignedLast.lean#L18-L21) at pending.
-The three lemmas `narrow`, `freshAge` and `basicLaw` from that
-source use only `WarmCore` and `ProbeSeamBasic`, whose files agree
-between the two revisions. Their [history proof](Uniform2754WorkerThreeWarm.md#physical-proof)
-does not assume any equality of pair rates.
+Use [smaller](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d2d52014889e49143e53996e69412118947a7edf/src/Alias29PinWideEnroll.lean#L23-L26) to restrict `a.next j` to the copied pool for i.
+Then [priorHistory](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d2d52014889e49143e53996e69412118947a7edf/src/Uniform2754OrdinaryHistoryProbePoolPrior.lean#L21-L36) at 9 transports that history to w′ with
+the same v and N j. The site at zero is unchanged by `targetSite`.
+The label is nonlive by `a.noncenter`. Hence
+[LocalFour.basicLaw](https://github.com/bramcohen/shrincsplus-ring-golf/blob/50697a70ae8dbdfc9251d09de3b35132f6c15c20/src/Uniform2752LocalFourLaw.lean#L50-L67) gives precisely
+`Law p w′ (pool i) (Warm.basicWeight v (N j))`, which is
+[Qualified](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d2d52014889e49143e53996e69412118947a7edf/src/Uniform2754OrdinaryHistoryProbeSignedLast.lean#L18-L21) at pending.
+The same module proves [narrow and freshAge](https://github.com/bramcohen/shrincsplus-ring-golf/blob/50697a70ae8dbdfc9251d09de3b35132f6c15c20/src/Uniform2752LocalFourLaw.lean#L20-L48)
+directly. The [access field of idleRepriced](https://github.com/bramcohen/shrincsplus-ring-golf/blob/50697a70ae8dbdfc9251d09de3b35132f6c15c20/src/Uniform2752LocalFourReprice.lean#L30-L51)
+uses this restricted history in exactly that order. No equality
+of pair rates is required.
 
 **Same draw.** Call the new family a′. The
 [domain and fee](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d2d52014889e49143e53996e69412118947a7edf/src/Uniform2754OrdinaryHistoryProbeOwnerPlane.lean#L17-L23) of each draw use just choices,

@@ -80,11 +80,11 @@ All four bills must apply to the same assignment.
 
 ## Original twelve-item checklist
 
-Preserved verbatim for tracking. **Correction to item 10** —
-the fee is outside 958.914184783. Use the arithmetic above.
-**Update to item 11** — the seven-load pool also suffices
-under these conditional prices. Item 4 now has a fixed dispatch
-example and explicit game inputs for the sampling law.
+Preserved for tracking with item 10 corrected inline. The
+arithmetic above adds the fee once. For item 11 the seven-load
+pool also suffices under these conditional prices. Item 4 now
+has a fixed dispatch example and explicit game inputs for the
+sampling law.
 
 > 1. Freeze the candidate parameters, cutoff, screen, child repair and retry, including failure outputs. Match parsing, support, counts, and all changed rates to this point.
 > 2. C2/C12. Construct the exact Service. Prove Lazy.LocalMatches on every reachable key/context/pick, cached and optional retry branch, including call domination and validity.
@@ -95,7 +95,7 @@ example and explicit game inputs for the sampling law.
 > 7. C1 three. Bound actualThree, including physical coverage, paid fits, plain dates and the stopped restart, or a full substitute with the same bill.
 > 8. C1 other. Bound totalResidual for late, complete, incomplete, their designated endpoints and D1 inputs on the same assignment. Include 9.199 once.
 > 9. C3/C6 deep. Paper B and J available. Identify grouping, selector, reserve columns, 2433 ordered cells with O=6288259 with the same DeltaPriced/net schedule, and OneTerminal. These give TD ≤596802798. Supply generated bridges if using that route.
-> 10. C4/C10 four. Paper terminal now ≤103.713903664. The direct offset path still needs compatible witnesses and afterNine under repaired Current. The 0.123 fee is already in 958.914184783. The invoice variant instead needs Accepted.
+> 10. C4/C10 four. Paper terminal now ≤103.713903664. The direct offset path still needs compatible witnesses and afterNine under repaired Current. **Correction.** The 0.123 truncation fee is outside 958.914184783. Add it once to the posted four, giving 1062.751088447. The invoice variant instead needs Accepted.
 > 11. Assemble high/four/three/other at one policy and verify primary and secondary caps, Fits room, room+gain≥0 and both schedules under the actual ten-load pool. Then combine (10),(12), the reference comparison and the direct security corollary.
 > 12. C9. Actual submitted images, same-Q fixed-h program comparison, keygen, signing replies including failures, verification, pair freshness, calls, size or actual encoder/decoder and small-Q floor. Large Q is automatic. Direct path bypasses Evidence.
 
