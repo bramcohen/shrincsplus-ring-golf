@@ -34,11 +34,12 @@ theorem Retains.record_lt (keep : Retains s u) {x : Word} (e : InMenu x) {B : Na
 
 theorem Retains.nonce_lt (keep : Retains s u) {x : Word} (e : InMenu x)
     (h : (s.getWord32 (x+48)).toNat < 5) : (u.getWord32 (x+48)).toNat < 5 := by
+  have h48 : (48 : Word).toNat = 48 := rfl
   have eq : u.getWord32 (x+48) = s.getWord32 (x+48) := by
     unfold MachineState.getWord32
     rw [keep]
     obtain ⟨lo,hi,_⟩ := e
-    rw [alignToDword_toNat,BitVec.toNat_add,Nat.mod_eq_of_lt (by omega)]
+    rw [alignToDword_toNat,BitVec.toNat_add,h48,Nat.mod_eq_of_lt (by omega)]
     omega
   rw [eq]
   exact h
