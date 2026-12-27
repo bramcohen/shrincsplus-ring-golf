@@ -3500,6 +3500,7 @@ globs = [
   "SignTailChildrenEnds",
   "SignTailEdges",
   "SignTailFold",
+  "SignTailHandoff",
   "SignTailLowerSource",
   "SignTailNonce",
   "SignTailOwnerSource",
