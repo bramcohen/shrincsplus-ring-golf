@@ -3492,6 +3492,7 @@ globs = [
   "SignStoreVisit",
   "SignTailAlign",
   "SignTailAnswer",
+  "SignTailBefore",
   "SignTailChildren",
   "SignTailChildrenEnds",
   "SignTailEdges",
