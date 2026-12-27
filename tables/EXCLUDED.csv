@@ -408,7 +408,6 @@ Uniform2754ChainWarmProofFiveTightPrice,64024,unknown,b:density 0.90
 Uniform2754ChainWarmProofFour,8821,unknown,b:density 0.87
 Uniform2754ChainWarmProofFourCore,17638,unknown,b:density 0.80
 Uniform2754ChainWarmProofFourRates,31681,unknown,b:density 0.97
-Uniform2754ChainWarmProofMini,19655,unknown,b:density 0.90
 Uniform2754ChainWarmProofMiniLate,137214,unknown,b:density 0.98
 Uniform2754ChainWarmProofQ3Data,10250,unknown,b:density 0.87; d:family name
 Uniform2754ChainWarmProofSevenMenus,62160,unknown,b:density 0.97
@@ -426,7 +425,6 @@ Uniform2754ChainWarmProofTraceLagHornerMenuQ8,16461,unknown,b:density 0.88
 Uniform2754ChainWarmProofTraceLagHornerMenuQ8Frozen,98626,unknown,b:density 0.99
 Uniform2754ChainWarmProofTraceLagHornerMenuQ8Load,8921,unknown,b:density 0.68
 Uniform2754ChainWarmProofTraceLagHornerMenuQ8Quote,86439,unknown,b:density 0.98
-Uniform2754ChainWarmProofTraceLagHornerThermogramPilot,206113,unknown,"b:density 0.99; c:size 206,113"
 Uniform2754ChainWarmProofTraceLagTri8,4164,unknown,b:density 0.60
 Uniform2754ChainWarmProofTraceLagTri9,4544,unknown,b:density 0.61
 Uniform2754ChainWarmProofTraceLagWidth,9384,unknown,b:density 0.62

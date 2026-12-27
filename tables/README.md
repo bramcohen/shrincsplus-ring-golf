@@ -1,10 +1,10 @@
 # Generated tables not included in this repository
 
-The [initial public import](https://github.com/bramcohen/shrincsplus-ring-golf/blob/02ff005e56b922f80dbe13a4bb162a81947ffae4/README.md#layout) counted 12,195 modules for 55 roots: 10,114 Lean sources (33,719,349 bytes, excluding the aggregate and seven vendored modules) plus 2,081 omitted tables (530,277,800 bytes in that revision's CSV). That totals 537.87 MiB. It is not a measurement of the current import closure or the [12-group audit](../docs/Uniform2754GatePlan.md). At `416e02c5`, all 156 names removed from the original CSV have sources in `src/`. Commit `624c7677` restored `Alias29Blocks`, `Alias29Images` and `Alias29Sections`. The remaining 1,922 entries (494.79 MiB) in [EXCLUDED.csv](EXCLUDED.csv) are generated tables: large literal tables, certificates and table wrappers written by scripts. They are not included in this repository. 47 of them name a generator; the other 1,875 name none.[^rim] They are being replaced by Lean definitions that compute them. Modules that exist only in the private tree and are not generated tables are in neither category.
+The [initial public import](https://github.com/bramcohen/shrincsplus-ring-golf/blob/02ff005e56b922f80dbe13a4bb162a81947ffae4/README.md#layout) counted 12,195 modules for 55 roots: 10,114 Lean sources (33,719,349 bytes, excluding the aggregate and seven vendored modules) plus 2,081 omitted tables (530,277,800 bytes in that revision's CSV). That totals 537.87 MiB. It is not a measurement of the current import closure or the [12-group audit](../docs/Uniform2754GatePlan.md). At `416e02c5`, all 156 names removed from the original CSV have sources in `src/`. Commit `624c7677` restored `Alias29Blocks`, `Alias29Images` and `Alias29Sections`. Commit `5a8c3b6d` added Lean sources for `Uniform2754ChainWarmProofMini` and `Uniform2754ChainWarmProofTraceLagHornerThermogramPilot`. The remaining 1,920 entries (494.57 MiB) in [EXCLUDED.csv](EXCLUDED.csv) are generated tables: large literal tables, certificates and table wrappers written by scripts. They are not included in this repository. 47 of them name a generator; the other 1,873 name none.[^rim] They are being replaced by Lean definitions that compute them. Modules that exist only in the private tree and are not generated tables are in neither category.
 
-`EXCLUDED.csv` lists every one with its size, the generator its module header names ("unknown" when the header names none: 1,875 modules) and the classification reason (a = generator named in the header, b = literal density over 60%, c = over 200 KB, d = table family name). 47 name a generator; for 43 it is in `../generators/`; the generators of the four Uniform2754CarrierGuard{Cells,Contact,Exact} and Uniform2754CarrierSlackTable modules are not in the repository.
+`EXCLUDED.csv` lists every one with its size, the generator its module header names ("unknown" when the header names none: 1,873 modules) and the classification reason (a = generator named in the header, b = literal density over 60%, c = over 200 KB, d = table family name). 47 name a generator; for 43 it is in `../generators/`; the generators of the four Uniform2754CarrierGuard{Cells,Contact,Exact} and Uniform2754CarrierSlackTable modules are not in the repository.
 
-[^rim]: `unknown` describes the original module header, not whether a generator is available. All 38 excluded `Uniform2754ChainRimHistU*` modules are among those 1,875. [Regenerate them](#regenerating-the-rim-catalogue-proofs) with `generators/Uniform2754ChainRimBatch.py --lean-slots` and the Lean slot data.
+[^rim]: `unknown` describes the original module header, not whether a generator is available. All 38 excluded `Uniform2754ChainRimHistU*` modules are among those 1,873. [Regenerate them](#regenerating-the-rim-catalogue-proofs) with `generators/Uniform2754ChainRimBatch.py --lean-slots` and the Lean slot data.
 
 The D1 data tables kept out of the repository are described in [docs/Uniform2754D1DataTables.md](../docs/Uniform2754D1DataTables.md).
 
@@ -98,7 +98,6 @@ literal files, **not** the proof-only output of `--lean-slots`.
 | [Uniform2754RimArithmeticScaleAdaptiveJobs](#uniform2754rimarithmeticscaleadaptivejobs) | 4 | 0.21 | unknown |
 | [Alias29EndTails](#alias29endtails) | 1 | 0.20 | unknown |
 | [Uniform2754ChainWarmProofTraceLagHornerMenuQ](#uniform2754chainwarmprooftracelaghornermenuq) | 4 | 0.20 | unknown |
-| [Uniform2754ChainWarmProofTraceLagHornerThermogramPilot](#uniform2754chainwarmprooftracelaghornerthermogrampilot) | 1 | 0.20 | unknown |
 | [Uniform2754U](#uniform2754u) | 3 | 0.20 | unknown |
 | [Uniform2754CarrierGuardExact](#uniform2754carrierguardexact) | 1 | 0.19 | `Uniform2754CarrierGuardExact.py` (generator not in the repository) |
 | [Uniform2754ChainRimGuide](#uniform2754chainrimguide) | 1 | 0.18 | unknown |
@@ -183,7 +182,6 @@ literal files, **not** the proof-only output of `--lean-slots`.
 | [Uniform2754ChainScalarProofRank](#uniform2754chainscalarproofrank) | 1 | 0.02 | unknown |
 | [Uniform2754ChainRadiusProofJointShiftLightFiveFlat](#uniform2754chainradiusproofjointshiftlightfiveflat) | 1 | 0.02 | unknown |
 | [Uniform2754PairedHighBudget](#uniform2754pairedhighbudget) | 1 | 0.02 | unknown |
-| [Uniform2754ChainWarmProofMini](#uniform2754chainwarmproofmini) | 1 | 0.02 | unknown |
 | [Uniform2754ChainOrderedProofNativeExtraTail](#uniform2754chainorderedproofnativeextratail) | 1 | 0.02 | unknown |
 | [Uniform2754PairedHighMenu](#uniform2754pairedhighmenu) | 1 | 0.02 | unknown |
 | [Uniform2754RimArithmeticReducedE](#uniform2754rimarithmeticreducede) | 2 | 0.02 | unknown |
@@ -2101,12 +2099,6 @@ literal files, **not** the proof-only output of `--lean-slots`.
 | Uniform2754ChainWarmProofTraceLagHornerMenuQ8Load | 8,921 | unknown |
 | Uniform2754ChainWarmProofTraceLagHornerMenuQ8Quote | 86,439 | unknown |
 
-### Uniform2754ChainWarmProofTraceLagHornerThermogramPilot
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754ChainWarmProofTraceLagHornerThermogramPilot | 206,113 | unknown |
-
 ### Uniform2754U
 
 | Module | Bytes | Generator |
@@ -2778,12 +2770,6 @@ literal files, **not** the proof-only output of `--lean-slots`.
 | Module | Bytes | Generator |
 |---|---:|---|
 | Uniform2754PairedHighBudget | 19,815 | unknown |
-
-### Uniform2754ChainWarmProofMini
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754ChainWarmProofMini | 19,655 | unknown |
 
 ### Uniform2754ChainOrderedProofNativeExtraTail
 
