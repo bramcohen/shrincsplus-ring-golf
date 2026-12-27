@@ -3379,6 +3379,7 @@ globs = [
   "SignRingRow2",
   "SignRingRows2752",
   "SignRingRun2752",
+  "SignRingSeekFields",
   "SignRingSetup2752",
   "SignRingToMenu",
   "SignRingWalk",
