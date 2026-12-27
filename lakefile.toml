@@ -3360,6 +3360,7 @@ globs = [
   "SignPathTriples",
   "SignPathWire",
   "SignPlanOutput",
+  "SignPrefixOpened",
   "SignReject",
   "SignRejectRetry",
   "SignRetryEvidence2752",
