@@ -1,6 +1,11 @@
 # From signer entry to an issued opening at 2,752 bytes
 
-Unrefereed paper proof for [the three images](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/Images2752.lean#L13-L16)
+Paper proof. Sections 4–6 were refereed on 27 December for their
+uses in the machine reader argument. The prefix statements below
+make explicit the cases of an interrupted HT3 call and an interrupted
+paid visit.
+
+Use [the three images](https://github.com/bramcohen/shrincsplus-ring-golf/blob/f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1/src/Images2752.lean#L13-L16)
 at `f2c0aeecd0f58e1d8caff2b62ada0c9edb72fad1`. PCs are hexadecimal,
 except in links or quotations of decimal Lean statements. Memory
 addresses are decimal unless prefixed with `0x`. Intervals exclude
@@ -16,6 +21,17 @@ in [Ring and owner trace](Uniform2754WorkerThreeRingTrace.md) at
 At each revision `git rev-parse "$rev":src/SignImage2752.lean`
 gives `d1b338b018c6a1666395e55ab2b09f66dbd44441`. This compares
 the entire source, including data, at the three pins.
+
+The [submission](https://github.com/bramcohen/shrincsplus-ring-golf/blob/50207d911d0311835dc8368b9cc2bb9da514bcd1/src/Images2752.lean#L13-L16) at
+`50207d911d0311835dc8368b9cc2bb9da514bcd1` still uses the same images.
+The Git blobs at this revision and at `f2c0aeec` agree for
+[key generation](https://github.com/bramcohen/shrincsplus-ring-golf/blob/50207d911d0311835dc8368b9cc2bb9da514bcd1/src/KeygenImage2752.lean#L10-L16)
+(`7952c73eee8409f8361608a3d391a43b5a166dea`), signing
+(`d1b338b018c6a1666395e55ab2b09f66dbd44441`) and verification
+(`0a985c12abeaf40a9a5dc7c49b347c1fa3075ba8`). The 363 local
+source files reached from `Images2752` by following imports under
+`src`, including that module itself, also agree. The toolchain
+and package lock file are unchanged.
 
 ## 1. Successful issues
 
@@ -348,12 +364,29 @@ saving the last mark. Hence at least 8 + 42·5 = 218
 instructions are absent on K, all ordinary steps. All later
 insertions only increase the saving.
 
-For two successful signing calls with the same keys and oracle
-but different m, run the register induction on S against S.
-The loads above never read m. Each inserted instruction sees
-the same input on both sides, so even the mark stores agree.
-This gives the same HT3 tree and mark arrays, including
-their unselected data.
+**HT3 on any two prefixes.** Take any two sign invocations with
+the same sk and table h. Their messages may differ. Compare the
+parts of S actually executed, up to the shorter prefix or the
+first return from S. A prefix stopping before S contributes
+no HT3 events. At entry the four instructions of §2.1
+give equal PCs and registers. Memory agrees outside the message
+interval `[48,80)`. Maintain these equalities one instruction at
+a time. All loads above miss that interval, all HASH requests are
+in the common packet area, and the frame in §2.1 places every
+destination outside the interval. The two sides now both run S,
+so the links are equal and the mark setup and stores are paired
+instructions too. Thus fetch, branch, register result, every
+write and the full request and answer at every HASH agree. This
+also compares prefixes ending inside a group or during a mark
+copy. It uses no assumption that a return will occur.
+
+In particular, when both calls reach a return from S they have
+the same status, and on success the same tree and mark arrays,
+including unselected data. For any finite list compare each
+HT3 occurrence to one with the longest executed HT3 prefix.
+A shorter one contributes just its prefix of that history.
+The same reasoning applies to each finite initial list if the
+list continues. This is the base case needed in §6.2.
 
 At key return the loaded x12,x13,x15,x16 are the two limbs of
 Y₀ and the two limbs of Y₁, in that order. Thus
@@ -856,6 +889,22 @@ induction, covering consecutive misses, arbitrary intervening
 skips and repeated places. In particular we never assume that
 a failed search retained the old packet at 4096.
 
+**There are at most 26 owner launches on any prefix of one sign.**
+Count a launch on reaching `7164` with p at 4320, as in
+[Nonce risk §5](Uniform2754WorkerThreeNonceRisk.md#5-using-a-first-launch). Each reached scan has
+`r < 26` by §3.2. A skipped scan has no launch. A paid visit
+stores `r+1` at B+8 before any owner launch. Missing an earlier
+tree bypasses the launch. Otherwise the flag clear ends with the
+jump from `6da4` to `7164` and §4.3 dispatches one height.
+A menu callback or a second pass stays within this invocation
+and cannot repeat the reset at `7164`. Its return exits or takes
+the failure path above. Hence reaching a later marker requires
+a retry, with one more paid miss. The assigned slot numbers
+`r+1` at successive markers strictly increase in `1,…,26`.
+Stopping at the marker itself, inside the owner routine, on a
+failure or before the next scan cannot add a further marker.
+The count does not require issuance.
+
 ### 5.2 The only issuing branch
 
 The only remaining way to the success halt has the returning
@@ -1072,6 +1121,21 @@ request that is outside the examined histories, and does
 not assume that a machine or observer has already seen a
 particular answer.
 
+**An earlier sign at the issuing place.** Fix the whole table
+and key and suppose the previous signs and the current one
+issue. An earlier owner launch at the same p must have returned,
+since an interrupted or aborting search cannot issue. Its
+completed history at p agrees with the current issuing one by
+the invariant above, so it returned one. By §5.2 that very
+visit issued at p. It cannot be an earlier visit of the current
+sign. In a previous sign it is a previous issue at p even if its
+cuts differ. This conclusion is pointwise on the actual table.
+For the normalized coordinates of
+[Changing the base §4.1](Uniform2754WorkerThreeRebase.md#41-equality-through-the-reached-prefix) apply the argument
+on the common physical table `h_b`. The two completed searches
+there agree in status with the same local `Rₚ`. Any activity
+predicate fixed for that block is the same at the two issues.
+
 ### 6.3 Many calls, one selected packet
 
 Here is the form for
@@ -1194,7 +1258,11 @@ about 233 MB together, removed on close. It has three parts.
   Check all 100 loads, the six writes of x1 or x31 and
   the four tree HASH sites. From signer entry trace the
   first 42 mark writes through `60dc`, counting the 218
-  extra steps. The base ranges are justified on paper
+  extra steps. For two messages compare the PC sequences
+  and, at eight stops, every register and all memory outside
+  the message. These include the states before and after the
+  first group and chain HASH and a stop inside the first
+  mark copy. The base ranges are justified on paper
   in §2.2. With those bounds, check equality before
   all three data reads of x31, each in phase two, and
   re-encode every use and definition of x3 between the leaf
@@ -1210,8 +1278,10 @@ about 233 MB together, removed on close. It has three parts.
   repeated places, the 26th paid slot, all six status-four
   exits and the final scan on both skip and failure branches.
   The final-scan fixtures start with a supplied scan index.
-  At each height also use two consecutive owner misses at
-  the same place in one sign. Supply the intermediate state
+  At each height also use 26 consecutive owner misses at
+  the same place in one sign. Check one visit to `7164`
+  with the expected p and paid slot on every launch.
+  Supply the intermediate state
   at MenuReady using the current p and d, fill the old
   private storage with nonzero bytes and set the prior
   refusal count to 13. Execute the real clear, launch and
@@ -1234,9 +1304,9 @@ about 233 MB together, removed on close. It has three parts.
   unchanged to the verifier.
 
 Python 3.11.18 and 3.15.3 produced identical output for
-both complete messages. The SHA-256 of the 804 bytes of
+both complete messages. The SHA-256 of the 879 bytes of
 standard output was
-`8f47099fd5eea62bcfd45da3a3cbc5bccc61c804a0fb160251e4adf4e0475c80`.
+`1c11cc931f9c01393fbb9318a43dce47ed94fee75fe5a80d2a6dfdef78d61fea`.
 
 | Check | Result per message |
 |---|---:|

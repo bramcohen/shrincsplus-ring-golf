@@ -201,21 +201,39 @@ def tree_frame(sign, src):
     assert at(0x5FB0) == branch(1, 20, 0, 0x6090 - 0x5FB0)
     assert at(0x60D4) == imm(29, 29, 1)
     assert at(0x60D8) & 0xFFF == 111 and slots.jump_to(0x60D8, at(0x60D8)) == 0x5F94
-    vm = slots.Image(src)
-    vm.x[2] = slots.ROM
-    vm.put(0, SECRET, 32)
-    vm.put(48, MESSAGES[0], 32)
+    machines = []
+    for msg in MESSAGES:
+        vm = slots.Image(src)
+        vm.x[2] = slots.ROM
+        vm.put(0, SECRET, 32)
+        vm.put(48, msg, 32)
+        machines.append(vm)
+    left, right = machines
     marks = []
     skipped = 0
+    start = 4096
+    stops = (0x5808, 0x5E88, 0x5E8C, 0x5F94, 0x5F98, 0x60AC, 0x60B0, 0x60DC)
+    for stop in stops:
+        traces = []
+        for vm in machines:
+            trace = []
+            traces.append(trace)
 
-    def trace(pc, _w):
-        nonlocal skipped
-        if pc == 0x5F94:
-            marks.append((vm.x[9], vm.x[23], vm.x[29]))
-        if 0x5EFC <= pc < 0x5F1C or 0x5F94 <= pc < 0x5FA8:
-            skipped += 1
+            def visit(pc, _w):
+                nonlocal skipped
+                trace.append(pc)
+                if vm is left:
+                    if pc == 0x5F94:
+                        marks.append((vm.x[9], vm.x[23], vm.x[29]))
+                    if 0x5EFC <= pc < 0x5F1C or 0x5F94 <= pc < 0x5FA8:
+                        skipped += 1
 
-    assert vm.run(4096, 0x60DC, reply=table, trace=trace, limit=200000) == 0x60DC
+            assert vm.run(start, stop, reply=table, trace=visit, limit=200000) == stop
+        assert traces[0] == traces[1] and left.x == right.x
+        assert left.mem[:48] == right.mem[:48]
+        assert memoryview(left.mem)[80:] == memoryview(right.mem)[80:]
+        assert tuple(vm.get(48, 32) for vm in machines) == MESSAGES
+        start = stop
     assert marks == [(0, 41, j) for j in range(42)]
     assert skipped == 8 + 5 * len(marks) == 218 and 8 + 98 - skipped <= 4
     print(
@@ -723,13 +741,17 @@ def owner_setup(vm, d, slot):
     vm.x[26] = n
     ctl = 0x100000
     loads = []
+    markers = []
 
     def trace(pc, w):
+        if pc == 0x7164:
+            markers.append((vm.get(4320), vm.get(slots.STATE + 8)))
         if w & 127 == 3:
             addr = (vm.x[w >> 15 & 31] + slots.signed(w >> 20, 12)) & slots.MASK
             loads.append(addr)
 
     vm.run(0x6D8C, selection.SEEK[d], trace=trace)
+    assert markers == [(p, slot)] and 1 <= slot <= 26
     assert loads == [4320, 4376, ctl + 8]
     assert vm.get(slots.STATE + 40) == 0
     assert vm.get(ctl) == JOIN[d - 1] and vm.get(ctl + 8) == p
@@ -873,7 +895,7 @@ def returns(src):
     )
     assert run([(b, 2)] * 26) == 26
     for stage, loc in ((3, b), (4, c), (5, a)):
-        assert run([(loc, stage)] * 2) == 2
+        assert run([(loc, stage)] * 26) == 26
     for stage in ("outside", "token", 0, 1, 2, 3, 4, 5):
         loc = {4: c, 5: a}.get(stage, b)
         assert run([(loc, stage)], (1 << 25) - 1) == int(isinstance(stage, int))
@@ -885,6 +907,9 @@ def returns(src):
         check_exit(stop, stop.run(pc, HALT))
     print(
         "scan and dispatch tests passed for six tree returns, two exclusions and both exhaustion tests"
+    )
+    print(
+        "eight paired HT3 prefixes and 26 consecutive owner launches at each height"
     )
 
 
