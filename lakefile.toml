@@ -3220,6 +3220,7 @@ globs = [
   "SignMenuThirdDispatch",
   "SignMenuThirdReturn",
   "SignMenuTipLinks",
+  "SignMenuTipWord",
   "SignMenuWalkFrame",
   "SignNarrow2752",
   "SignNarrowFrame2752",
