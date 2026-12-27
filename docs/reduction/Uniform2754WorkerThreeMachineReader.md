@@ -8,7 +8,8 @@ the tree, policy, channel, coin law and counter for the
 as the argument of [security_of_leaf](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752Leaf221Glue.lean#L38-L70).
 
 This is a conditional paper proof. It uses the honest completeness
-field, the local image arguments of §§1–2 and 5 and the
+field, the local image arguments of §§1–2 and 5, the further
+obligations in §1.5 and the
 three numerical inputs of §6. It gives the link directly
 for the machine. The image arguments and numerical inputs
 still need Lean proofs. Source links use `32dcc5c6`.
@@ -29,7 +30,9 @@ discarded signing work or verifier call has been removed.
 ### 1.1 Below the first parent
 
 Use [the two image prefixes](Uniform2754WorkerThreeIssueLog.md#3-the-call-floor-on-every-table) on every table, including an
-unfinished run. The group calls are 34·13+5. The 412 leaves
+unfinished run. In particular the keygen floor is required
+even on tables where keygen aborts. The group calls are
+34·13+5. The 412 leaves
 each cost 41+21·42 chain calls. One more call makes the first
 parent. Splitting the prefixes there counts individual calls.
 The total number of compression blocks alone would give
@@ -71,7 +74,7 @@ secret. By [Completeness](https://github.com/bramcohen/shrincsplus-ring-golf/blo
 mass of ¬All is at most f **before** coefficient installation,
 at each sk. Split the counted win into its part on All and a
 part of mass at most f. Apply [transferAtKey](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752MachineTransfer.lean#L115-L126) to the first
-part only, as in [the deletion lemma](Uniform2754WorkerThreeIssueLog.md#1-one-deletion-before-change-of-measure). In the ideal term of
+part only, with domain D⁺ as in [the deletion lemma](Uniform2754WorkerThreeIssueLog.md#1-one-deletion-before-change-of-measure). In the ideal term of
 [idealEqTrial](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752MachineTransfer.lean#L134-L153) return a loss on ¬All and otherwise run the
 counted game at this sk. Write X for the indicator of All
 and a counted win in the installed experiment. We have
@@ -122,6 +125,12 @@ comparing a second extension in §5.
 
 ### 1.4 Where execution hypotheses enter
 
+For all relevant calls require the actual packet classifications
+in §§2.1–2.2. In particular the indexed coefficient, chain, HT3
+and key calls must be in the common class, and the lower
+tips, joins, judge draws and owner packets must be in their
+stated blocks. The layout by itself only partitions queries.
+
 We use two kinds of image arguments. For a reached paid
 interval take [the live prefixes](Uniform2754WorkerThreeSignerVisit.md#41-what-a-tree-may-change) through all [HT calls](Uniform2754WorkerThreeSignerVisit.md#42-top-path-and-the-three-lower-ht-calls)
 and [owner calls](Uniform2754WorkerThreeSignerVisit.md#43-ring-and-owner). At a miss the saved link and scan state
@@ -142,15 +151,53 @@ only local steps from the specified initial data. In
 particular no probability estimate about the signer is
 an input to the local failure bounds.
 
+### 1.5 Other proof obligations
+
+Here are the additional steps between the local image results
+and the numerical tests. All refer to the **same** installed
+experiment. The cited arguments are needed even with complete
+instruction traces.
+
+* The [joint sampling proof] gives the product source, the
+  conditional coin law for the quote and the installed
+  destination, with the same mask on both sides. Use the
+  full version before restriction as in §2.2.
+* [ExtPolicy](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752FinalPExtMeterBaseB.lean#L47-L67) requires incidence for **every** pre-step
+  observation. Use §4.1 with [the lower tests](Uniform2754WorkerThreeDeepRead.md#42-output-tests-on-the-same-steps) and
+  [the upper targets](Uniform2754WorkerThreeIssuedLeaves.md#4-paying-outputs-on-these-same-actions), including the linked slot guard.
+* The tables in [posted_pay_ext](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752FinalPExtMeterBound.lean#L484-L495) must pay exactly the mean of
+  `4 f + T + η` at each usable key after averaging the reader
+  coins. Use [terminal replay](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754TransportBottomDriverRecoveredStates.lean#L41-L50) and [rewardExt](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752FinalPExtMeterBaseB.lean#L97-L105) as in §4.2.
+* For §5.2 use the following five estimates under the
+  unfiltered joint law, with suffix terms zero off U.
+
+| Estimate | Paper argument |
+|---|---|
+| E A₀ ≤ E H₀ | [the live tests](Uniform2754WorkerThreeIssuedLeaves.md#6-the-credits-and-the-two-averages) and [the player reads of seeds](Uniform2754WorkerThreePlayerPath.md#4-payment-on-the-actual-comparison) |
+| E M ≤ γ E Z | [the live tests](Uniform2754WorkerThreeIssuedLeaves.md#6-the-credits-and-the-two-averages) at the selected middle place |
+| E A ≤ E H | [the hidden upper law](Uniform2754WorkerThreeUpperLaw.md#62-prices) at the chain steps |
+| E I ≤ f E D⋆ + C₀ f E M + δ | [the projected marker argument](Uniform2754WorkerThreeLaunchPrice.md#4-transfer-to-the-serviced-path) and [its transfer after the upper openings](Uniform2754WorkerThreeIssuedLeaves.md#34-the-comparison-before-a-first-inactive-issue) |
+| E Bₗ ≤ 6 N f² | [the linked bound](Uniform2754WorkerThreeIssuedLeaves.md#4-paying-outputs-on-these-same-actions) in the N-step suffix |
+
 ## 2. Concrete inputs to the installed law
 
-Use [L2752, W2752 and law2752](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752FinalPTops2752.lean#L43-L72) at D, and write
+Use [L2752, W2752 and law2752](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752FinalPTops2752.lean#L43-L72) with their finite-set
+argument equal to **D⁺**, the very argument to
+`transferAtKey` in §1.2. Take [the original draw](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Alias29ColumnReseed.lean#L14-L19) on D⁺,
+so that
 
-    K = (ρ,sk,x) ∼ keys = avgKeys nu (original D),
-    fail = productFail (L2752 D) (W2752 Ut Us Ub Uo),
+    K = (ρ,sk,x) ∼ keys = avgKeys nu (original D⁺),
+    fail = productFail (L2752 D⁺) (W2752 Ut Us Ub Uo),
     U = usable (fail K),   ε = Pr[¬U],   u = 1−ε.
 
-The layout is [layoutDeep](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752MaskOwnerWitness.lean#L129-L139). Its fixed class has the indexed
+Use [layoutDeep](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752MaskOwnerWitness.lean#L129-L139) D⁺ at every sk. For a one-block query j,
+`Bank.included` gives j ∈ book ⊆ D ⊆ D⁺. In particular
+[the coefficient requests](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754ImagesPhysical.lean#L15-L21) give the cover for
+[installation](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754ImagesFill.lean#L11-L28) at every seed on D⁺. Conversely a coordinate
+in D⁺ outside D has positive first component, so
+[the classifier](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752PacketClassifier.lean#L95-L99) gives only `.framed` or `.other`.
+The mask rows still use their full one-block sets.
+The layout's fixed class has the indexed
 coefficient inputs, every upper chain, HT3 and the key calls
 by [inG](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752MaskClasses.lean#L144-L156). Use [the physical placements](Uniform2754WorkerThreeDeepRead.md#21-the-independent-sources), including the extra
 indexed entries. Work at the installed table of ρ,sk and the
@@ -277,9 +324,26 @@ the possible witnesses. This constructs fp. Hence we
 have `Laws keys fail` by `law2752` and ε ≤ 2^−160 by
 [usableMass](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/MomentKeyMass.lean#L73-L88).
 
-Use [the joint sampling proof](Uniform2754WorkerThreeUpperLaw.md#52-the-source-key-and-the-permutation) with these choices. It
-provides both the product source K and the installed
-destination of (1). In particular the free-word move
+Use [the joint sampling proof](Uniform2754WorkerThreeUpperLaw.md#52-the-source-key-and-the-permutation) **before** its last sum over
+D⁺ outside D in (4). More explicitly, in [the product calculation](Uniform2754WorkerThreeJointLoss.md#22-conditioning-for-the-quote-averaging-for-the-input-fees)
+keep the whole source assignment. At fixed ρ,sk
+each normalized block has the uniform conditional law after
+averaging its record. The change of base is a permutation
+given the deep bank. Include all unused originals under ρ
+and all salt and message placeholders. At each remaining
+coordinate use independent background. Thus each additional
+source coordinate, even a placeholder at a frame, contributes
+a factor 1/M with M = 2^256. For every y on D⁺,
+
+    Pr[K = (r,k,y)] = nu(r) · |SecretKey|^−1 · M^(−|D⁺|).
+
+Use this very law for `law2752` and `usableMass`. Condition
+the auxiliary coin on this entire K in §3.1. On the other
+side of the change of variables keep D⁺ too. The physical
+frame and salt answers there come from the decoder and
+starts, and the background at other extra coordinates is
+unchanged. This gives the installed destination of (1)
+including the honest tests. In particular the free-word move
 preserves the whole mask, carries, records and activities,
 even at addresses not used on that path. The hypotheses
 on the local labels, cached tips, deep arrays and owner
@@ -339,7 +403,7 @@ the comparisons to alter any channel reply.
 ### 3.2 Insertions and safety
 
 Let j⋆ be the one-block query with integer 255. This is in
-D, unframed by [the message header](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Alias29MessageWords.lean#L10-L20), and outside the
+D ⊆ D⁺, unframed by [the message header](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Alias29MessageWords.lean#L10-L20), and outside the
 reserved classes. Indeed the ordinary packet tags are 0,
 1, 4 and 231, the salt seed has tag 2 and frames have tag 3.
 Use its one fixed background word even at an original
@@ -439,7 +503,10 @@ This proves the same permutation and input estimates as
 both purposes. No assertion that the player avoids j⋆
 was made. For the physical transcript erase the inserted
 steps by their **constructor positions**, keeping every
-original ask at j⋆.
+original ask at j⋆. Filtering by address would also delete
+those original asks. For the fee counter D⋆ delete just the
+initial four positions. Count every later ask at j⋆, even
+inside an unfinished pre-sign block.
 
 ## 4. A single policy for every price
 
@@ -525,28 +592,50 @@ the same saved read by [the disjointness argument](Uniform2754WorkerThreeReaderL
 
 ### 4.2 Terminal reward and Comparison
 
-For fixed K,b and each d take the driver
+Fix a usable K and a supported b. Write g for the game of
+§3.1 and pg′ for R₄(t). For each d take
 
-    ((V d).project P.x R₄(t) [] (fun _ => false)).player
+    AA d = ((V d).project P.x pg′ [] (fun _ => false)).player,
+    RR d = rewardExt P pg′ d (V d),
 
-where P is the policy in §4.1. Use [rewardExt](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752FinalPExtMeterBaseB.lean#L97-L105) with the
-same arguments. Apply [terminal replay](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754TransportBottomDriverRecoveredStates.lean#L41-L50) to the safe tree
-with empty initial history and empty core. The pre-step
-snapshots recovered using the terminal digest and signed
-lookups agree at every index with those from the actual
-digests and openings. This applies also at a framed
-repeat by [tickAsk](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754TransportBottomDriverTrace.lean#L73-L83), and to an issue with an absent payload
-by [tickSign](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754TransportBottomDriverTrace.lean#L85-L92). Clearing `otherBad` changes neither lookup.
-Consequently [readout](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754TransportBottomDriverVisible.lean#L41-L55) is exactly
+where P is the policy in §4.1. In [the table expectation](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754TransportBottomDriverVisible.lean#L45-L55)
+at g, dd₀, AA d, q, L, RR d the two tabulations are exactly
+the starts r and options H of §3.1. At each r,H the terminal
+core is
 
-    4 f + T + η,
+    c = (erun (config g) r H (AA d) q L emptyCore).1.
 
-where T sums the suffix fees and η is **one** indicator
-of a signal or at least one mark. Indeed identical snapshots
-give identical chosen rates, marks and balances by induction,
-and the initial four choices spend one slot each with
-no mark. This argument works when the suffix halts early.
-Missing indices add zero.
+This is [the ending](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754TransportBottomDriverCapped.lean#L59-L61) of V d by definition. Apply
+[terminal replay](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754TransportBottomDriverRecoveredStates.lean#L41-L50) with [the empty invariant](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Alias29ColumnEagerInv.lean#L232-L240) and §3.2.
+The two inputs to [the terminal lookups](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754TransportBottomDriverReadout.lean#L17-L22) are c and
+`z = {c with otherBad := false}`. They agree on `mst` and
+`cache`, which also fixes [the signed predicate](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Alias29ColumnEagerInv.lean#L311-L312). Thus
+`revisedExt` at z recovers the actual pre-step snapshots
+using H and the openings at r,H. This includes a framed
+repeat by [tickAsk](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754TransportBottomDriverTrace.lean#L73-L83) and an issue with absent payload
+by [tickSign](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754TransportBottomDriverTrace.lean#L85-L92).
+
+Now unfold [rewardExt](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752FinalPExtMeterBaseB.lean#L97-L105). Induction in [the state recurrence](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752FinalPExtMeterBaseB.lean#L68-L81)
+from initial memory and zero saved slots gives the same
+memory, balances and choices on these two snapshot lists.
+Each of the four initial choices spends one slot, charges f
+and marks nothing. Each missing index after a halt charges
+zero and never marks by `idle_none`. Write T for the sum
+of the N suffix fees, including the zero terms. Then
+
+    (RR d).fee z = 4 f + T,
+    (RR d).hit z ↔ some suffix choice marks its word.
+
+Let η indicate the union of [the signal](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Alias29ColumnSignal.lean#L16-L18) at c and a
+suffix mark, counted once. In [readout](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754TransportBottomDriverVisible.lean#L41-L55) the signal is tested at c,
+the hit and fee at z. The fee is added even on a signal.
+Consequently
+
+    readout g (RR d) c = 4 f + T + η,
+    tables g dd₀ (AA d) q L (RR d) = E_{r,H}[4 f + T + η].
+
+This is a fixed-d identity. No conditioning on an absence
+of hits has entered either expectation.
 
 Set n(K,b,d) = 0. On U use the mean of this readout at
 L = 2^40 given K for `amount K`, including the mean over
@@ -559,20 +648,39 @@ fees at all histories have been defined before inspecting
 a win or any hit. The mean is finite since the fees sum
 to at most q f.
 
-For each required L the same payment is bounded by the
-posted price. Indeed for any other permitted L both
-lifetimes are at least q, so [Scene.both](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754TransportBottomDriverOuterPack.lean#L50-L63) gives identical
-terminal cores. Use [posted_pay_ext](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752FinalPExtMeterBound.lean#L484-L495) with the decoder law
-at §3.1, the safety proof of §3.2 and timing of §3.3.
-This gives the inequality for every row after averaging d.
-Average over b and move the cast past the mean using
-[nonnegative quotes](Uniform2754WorkerThreeMaskCosts.md#31-an-amount-for-which-this-is-a-theorem). This is exactly `Comparison.main`
-in the strong case. In the remaining usable case use
-L = 2^40. The correction `1−tries^n` vanishes even at
-tries zero, giving `Comparison.rare`. In particular one
-coin, v and driver choice has satisfied all the price
-quantifiers. This proof uses neither a separate retry
-counter nor an event-conditioned price.
+For any permitted L different from 2^40 we have L = q
+and q ≤ 2^40, so [Scene.both](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754TransportBottomDriverOuterPack.lean#L50-L63) gives identical terminal
+cores. For either lifetime use [posted_pay_ext](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752FinalPExtMeterBound.lean#L484-L495) with the
+decoder law of §3.1, the safety proof of §3.2, the quiet
+game and timing of §3.3. For each row w this gives
+
+    E_{d,r,H}[4 f + T + η]
+        ≤ avg (fair q) (Stopped.Reader.posted g AA q L w).
+
+Unfold [the reader's posted value](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754TransportBottomDriverLists.lean#L45-L46) at d. It is
+
+    ENNReal.ofReal
+      ((sample g (AA d) q L w).law.ev
+        (Stopped.charge g (AA d) q L w) : ℝ)
+      = ENNReal.ofReal (Strong2754P.quote q g (AA d) L w : ℝ)
+
+by [the quote definition](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752FinalPSchedule.lean#L85-L87) with the very same
+[charge](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Alias29ColumnStopped.lean#L26-L37). Use the fixed L,w here. The infimum in
+`Stopped.posted` does not enter. By [nonnegative quotes](Uniform2754WorkerThreeMaskCosts.md#31-an-amount-for-which-this-is-a-theorem)
+and [avg_nonneg](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754TransportBottomDriverTapePrice.lean#L16-L22) we can average these casts first over d,
+then over b, and move the cast outside. This is the
+expectation for the coin (b,d) of §3.1, since d has law
+`fair q` conditional on b. Zero-weight tags add nothing.
+
+For strong h substitute
+g = (postedMasked Π v (fail K) h).game, obtaining
+`mainCost` inside the cast and thus `Comparison.main`.
+For usable h off strong substitute
+g = Wide.Scan2754P.game Π (Wide.data h) v and L = 2^40.
+In [the two costs](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752FinalPAveraged.lean#L71-L85) the extra term in `rareCost` is then
+zero at each coin since n = 0, even with zero tries.
+This gives `Comparison.rare`. The amount one on the
+remaining keys gives `Comparison.other`.
 
 ## 5. The top on the same experiment
 
@@ -786,7 +894,11 @@ with the same paths at eight earlier image pins. It
 checks the source interfaces, call and rate arithmetic,
 the worst endpoint in §5.3 and the ceilings in §6. It
 tests 49,152 suffix histories with a shared j⋆, cache
-hits, internal ticket replies and early stopping. A
+hits, internal ticket replies and early stopping. It replays
+the suffix fees and marks from each toy log, separating
+inserted asks by position and testing both signal values.
+The source checks cover the enlarged domain, the two sides
+of the payment theorem and the two quote definitions. A
 further 120,960 histories exercise linked slots.
 [The separate column replay](scripts/Uniform2754WorkerThreeColumns.py)
 recomputes the inputs for the three ordinary totals.

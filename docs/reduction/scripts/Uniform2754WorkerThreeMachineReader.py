@@ -86,6 +86,47 @@ def interfaces():
            "actual ≤ ENNReal.ofReal (((Q:ℚ)*(1/2^127)):ℝ)")
 
 
+def bridges():
+    expect("Uniform2754ImagesDomain", "theorem included {q : Query} (h : q.1 = 0) : q ∈ book")
+    expect("Uniform2754ImagesPhysical", "∀ a,request seed a ∈ book := fun _ => included rfl")
+    expect("Uniform2752PacketClassifier",
+           "if (frame q).isSome then .framed else if q.1 ≠ 0 then .other")
+    expect("Uniform2752MaskOwnerWitness", "def layoutDeep (D : Finset Query) : Layout D")
+    expect("Alias29ColumnReseed", "def original : ProbComp (Seed D)", "let x ← tableDraw D")
+    expect(FINAL + "Tops2752", "theorem law2752 {D : Finset Query}",
+           "avgKeys nu (Short2755.Primary.RootGame.Alias29.External.Experiment.original D)")
+    expect(DRIVER + "Visible", "let z := {c with otherBad := false} "
+           "(if signal g c ∨ R.hit z then 1 else 0) + R.fee z",
+           "def tables := expectedValue (tab (fun (_ : Msg) => (config g).r0Dist)) fun r => "
+           "expectedValue (tab (fun _ => d)) fun T => "
+           "readout g R (erun (config g) r T A q L emptyCore).1")
+    expect(DRIVER + "Capped", "(erun d r T (c.project x t es rel).player n L b).1")
+    expect("Alias29ColumnEagerInv", "theorem tinv_empty", "TInv P r0t V (emptyCore : Core G Msg D)")
+    expect(DRIVER + "RecoveredStates", "theorem states_from_terminal",
+           "states x (c.responding frame (fun z => digestAt f z.1 z.2) (signedAt f)) t n = "
+           "states x (c.responding frame T (opening d r T)) t n")
+    choice = "(traceChoices P n d (revisedExt P pg c f n) P.initMem 0 i)"
+    expect(FINAL + "ExtMeterBaseB", "incidence : ∀ m e s,",
+           "states P.x (c.responding frame (fun z => digestAt f z.1 z.2) (signedAt f)) pg n",
+           f"hit f := ∃ i, {choice}.mark (d i)",
+           f"fee f := ∑ i : Fin n, ENNReal.ofReal ({choice}.rate.fee : ℝ)")
+    expect(FINAL + "ExtMeterBound",
+           "let AA := fun t => ((V t).project P.x pg [] (fun _ => false)).player "
+           "let RR := fun t => rewardExt P pg t (V t) "
+           "avg (fair n) (fun t => tables game dd (AA t) n L (RR t)) ≤ "
+           "avg (fair n) (Stopped.Reader.posted game AA n L row)")
+    expect(DRIVER + "Lists", "def posted (i : I) := ENNReal.ofReal "
+           "((sample g (A i) q L w).law.ev (charge g (A i) q L w):ℝ)")
+    expect(FINAL + "Schedule", "(L : ℕ) (row : Row) := "
+           "(sample g a q L row).law.ev (Stopped.charge g a q L row)")
+    expect(DRIVER + "TapePrice",
+           "avg μ (fun i => ENNReal.ofReal (f i:ℝ)) = ENNReal.ofReal (μ.ev f:ℝ)")
+    expect(FINAL + "Averaged",
+           "Strong2754P.quote (Q-2) (postedMasked P (v k i) (fail k) h).game (adv k i) L w",
+           "Strong2754P.quote (Q-2) (Wide.Scan2754P.game P (Wide.data h) (v k i)) "
+           "(adv k i) (2^40) w + (1-(Wide.Scan2754P.tries P h (v k i).t)^(n k i))")
+
+
 def call_room():
     prefix = 34 * 13 + 5 + 412 * (41 + 21 * 42) + 1
     issue = prefix + 2 * 512 * 21 * 53 + 992 * 22 * 42 + 780143
@@ -334,9 +375,54 @@ def run_toy(commands, tape, pad, ticket, issued):
     return (events[pad:], digest, moves, hit), paid
 
 
+def replay_toy(cmds, tape, result, paid):
+    """Recover the fee, union and original asks from the terminal suffix log."""
+    events, _, _, hit = result
+    assert len(events) == min(len(tape), len(cmds.split(".")[0].replace("s", "**s")))
+    # '+' denotes a pre-sign insertion, '*' an original ask at the very same address.
+    constructors = cmds.split(".")[0].replace("s", "++s")[:len(events)]
+    charged = 0
+    original = 0
+    opened = False
+    seen = set()
+    marks = []
+    previous = 0
+    for i, (op, (tag, j, answer)) in enumerate(zip(constructors, events, strict=True)):
+        if op == "s":
+            assert tag == "issue"
+            opened |= j is not None
+            previous = int(answer is not None)
+            continue
+        assert tag == "read"
+        if j == J:
+            charged += 1
+            original += op != "+"
+        if op == "+":
+            assert j == J
+        elif op == "v":
+            assert j == (J if previous else "f")
+        if j not in seen:
+            if j == "x":
+                marks.append(tape[i] == 0)
+            if j == "u":
+                marks.append(not opened)
+            seen.add(j)
+        previous = answer
+    assert charged == paid - PADDING
+    assert original == charged - constructors.count("+")
+    assert original >= constructors.count("*")
+    assert any(marks) == hit
+    for signal in (False, True):
+        # Work in units of f. A mark and signal together pay one indicator.
+        readout = paid + S * int(signal or hit)
+        assert readout == PADDING + charged + S * min(1, int(signal) + sum(marks))
+    return (original > 0, "+" in constructors, hit)
+
+
 def shared_address():
     count = 0
     covered = set()
+    outcomes = set()
     for seq in product("*fxusav.", repeat=3):
         cmds = "".join(seq)
         for suffix in product((0, 1), repeat=5):
@@ -344,6 +430,7 @@ def shared_address():
                 before, g = run_toy(cmds, suffix, 0, ticket, sig)
                 after, h = run_toy(cmds, (1, 0, 1, 0)+suffix, PADDING, ticket, sig)
                 assert before == after and h == g + PADDING
+                outcomes.add(replay_toy(cmds, suffix, after, h))
                 if cmds == "fff":
                     assert len(after[1]) == 3
                 if cmds == "sus" and ticket is not None:
@@ -351,6 +438,7 @@ def shared_address():
                 covered.add(len(after[0]))
                 count += 1
     assert covered == set(range(6))
+    assert outcomes == set(product((False, True), repeat=3))
     print("suffix histories compared, including cache hits and early stops", count)
 
 
@@ -391,6 +479,7 @@ def linked_slots():
 
 if __name__ == "__main__":
     interfaces()
+    bridges()
     image_inputs()
     call_room()
     rate_rows()
