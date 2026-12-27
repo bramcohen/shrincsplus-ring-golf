@@ -24,7 +24,7 @@ theorem input_winning (j : Fin 21) :
     input r ps t ans (48 + j.val) =
       (OwnerCodec.bytes (lowerValue (tip r ps t) (winningMark ans j))).toNat := by
   have hi : 48 ≤ 48 + j.val ∧ 48 + j.val < 69 := by omega
-  have hj : (⟨48 + j.val - 48, by omega⟩ : Fin 21) = j := Fin.ext (by omega)
+  have hj : (⟨48 + j.val - 48, by omega⟩ : Fin 21) = j := Fin.ext (Nat.add_sub_cancel_left ..)
   unfold input expected
   rw [dif_pos hi]
   simp only [Option.getD_some]
