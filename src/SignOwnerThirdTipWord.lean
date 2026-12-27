@@ -26,6 +26,8 @@ private theorem tipWordPlace {h : Height} {x : Word} {k f z len o : Nat}
     (((OwnerMenu.args m f z len).dest + 16).toNat < h.parentRecord.toNat ∨
       h.parentRecord.toNat + 32 ≤ ((OwnerMenu.args m f z len).dest + 16).toNat) := by
   unfold OwnerMenu.args
+  dsimp only
+  clear m
   cases tg <;> cases h <;> decide
 
 theorem Third.tip_word (r : Third A old d p n b q s v t) :
