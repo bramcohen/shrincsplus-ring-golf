@@ -30,7 +30,7 @@ theorem pair_to_third (r : AfterPair region old d p n b q w v t)
       Transfer t y) t 50 := by
   obtain ⟨u,k,_,step,nm⟩ := r.nextMenu
   have first : Piece image q (Eq u) t 0 := ⟨k,.steps step (.next rfl)⟩
-  refine PaidSign.Piece.bind (c := 0) first ?_
+  refine PaidSign.Piece.bind (c := 50) first ?_
   rintro _ rfl
   refine PaidSign.Piece.bind (c := 1) (nm.third support) ?_
   intro t3 visit
