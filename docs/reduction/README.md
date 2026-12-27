@@ -45,6 +45,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Incoming](Uniform2754WorkerThreeIncoming.md) | Paper, unrefereed. Reproduced 3,394,028,800 block thresholds. | Use the extra center for a chosen last pair. Keep the two turns together when a direct grant or another pair suffices on the next day. |
 | [Pending sites](Uniform2754WorkerThreePending.md) | Paper, unrefereed. Checked 300,000 local comparisons and eight full-ring examples. | Project sides and joint pins onto actual histories. Carry every unfinished child through the next boundary and guard. |
 | [Four retained layers](Uniform2754WorkerThreeFourReceipt.md) | Paper, unrefereed. Reproduced 26 direct rows. | Combine the repaired pair rate with the terminal continuation. The installed model and the terminal rows need certification. |
+| [Physical four](Uniform2754WorkerThreePhysicalFour.md) | Paper, unrefereed. Replayed both sums. | Apply `lowBill exactValid` to the common retained sum and construct `ClosedHigh.Screened` with the original rates. Direct and terminal proof dependencies remain. |
 | [Shared leaves](Uniform2754WorkerThreeRefresh.md) | Paper, unrefereed. | Keep an unread shared leaf fresh until the bottom-up scan reaches it. Count the addresses locked by earlier reads. |
 | [Mixed block](Uniform2754WorkerThreeMixed.md) | Paper, unrefereed. | Average a marker at the same target as the padded book. Keep the forbidden fee through overflow and add the single warm shifts. |
 | [Mixed rows](Uniform2754WorkerThreeMixedRows.md) | Paper, unrefereed. Reproduced 5,565,024 exact coefficients. | Check ordinary, send and entry terms before the signed sum, including the last degree of an entrant. |
@@ -217,6 +218,7 @@ python3 -IB scripts/Uniform2754WorkerThreeTrialMean.py
 python3 -IB scripts/Uniform2754WorkerThreeTrial.py
 python3 -IB scripts/Uniform2754WorkerThreeWalkSum.py
 python3 -IB scripts/Uniform2754WorkerThreeFourReceipt.py --rows
+python3 -IB scripts/Uniform2754WorkerThreePhysicalFour.py
 python3 -IB scripts/Uniform2754WorkerThreeMixed.py --sample
 python3 -IB scripts/Uniform2754WorkerThreeIncoming.py
 python3 -IB scripts/Uniform2754WorkerThreePending.py
