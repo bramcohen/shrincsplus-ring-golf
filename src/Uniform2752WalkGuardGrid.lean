@@ -25,10 +25,10 @@ open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid)
 
 namespace Reuse
 
-theorem check_grid (cuts : Thresholds) (t : Fin 28) : Reuse.Check grid cuts t :=
+theorem check_grid (cuts : Thresholds) (t : Fin 28) : Check grid cuts t :=
   check_of_links grid rfl rfl rfl rfl cuts t
 
-theorem ready_grid (cuts : Thresholds) (t : Fin 28) : Reuse.ready grid cuts t :=
+theorem ready_grid (cuts : Thresholds) (t : Fin 28) : _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse.ready grid cuts t :=
   ready_of_links grid rfl rfl rfl rfl cuts t
 
 #print axioms check_grid
