@@ -3289,6 +3289,7 @@ globs = [
   "SignOwnerPair",
   "SignOwnerPairBound",
   "SignOwnerPairEndpoints",
+  "SignOwnerPairQuarter",
   "SignOwnerPairVisit",
   "SignOwnerParent",
   "SignOwnerPath",
