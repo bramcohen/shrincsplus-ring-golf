@@ -70,6 +70,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Upper leaves and screened offers](Uniform2754WorkerThreeUpperInputs.md) | Paper. Local runs and [write sites](scripts/Uniform2754WorkerThreeUpperFrames.py) checked. | Verify the upper leaf marks, actual offer judge and repeatability at each fixed suffix. Lower inputs supplies HT0 owner stability under its entry assumptions. |
 | [Selection in the sign image](Uniform2754WorkerThreeSelection.md) | Paper, unrefereed. Local runs reproduced. | On each successful tree return, identify the selected output among all examined entries at that site, including both passes and earlier discarded entries. Assumes effective leaf, menu and callback inputs. |
 | [Using completeness to identify the public signing log](Uniform2754WorkerThreeIssueLog.md) | Paper, unrefereed. | Use the all-message premise in the fixed loss, count 380724 calls on either loaded image and identify actual issued openings under compatible masks at both walk lengths. |
+| [Serving the lower rows and assembling the issued string](Uniform2754WorkerThreeDeepRead.md) | Paper, unrefereed. Range and price checks reproduced. | Sample deep rows with both seed placements deferred. Pay first reads and recover all 180 fields at an active issue. Obtain the lower event given the HT0 word and carry. |
 | [Sampling the actual owner search and its HT0 offers](Uniform2754WorkerThreePhysicalMenu.md) | Paper, unrefereed. Index and rate checks reproduced. | Condition on physical returns. Draw 46 labels per owner on successful blocks with distinct examined labels. Include owner joins and HT0 draws in replay and descent. |
 | [Repeated menu labels at a first owner visit](Uniform2754WorkerThreeNonceRisk.md) | Paper, unrefereed. Constants and small example reproduced. | Bound repetitions even with all unary and half maps fixed, apart from one exceptional event. Count first owner launches before a genuine nonce request. |
 | [Changing the row-two base without changing the owner selection](Uniform2754WorkerThreeRebase.md) | Paper, unrefereed. [Image checks](scripts/Uniform2754WorkerThreeRebase.py) reproduced. | Preserve the actual offer history at a zero reference bank. Physical status gives compatibility. Test auxiliary agreement at one representative. See §7 for nine cases including vetoes. |
@@ -262,6 +263,7 @@ python3 -IB scripts/Uniform2754WorkerThreePrefixFold.py --row 16 29 26 110
 python3 -IB scripts/Uniform2754WorkerThreeLarge.py --part check
 python3 -IB scripts/Uniform2754WorkerThreeDeep.py --audit-only
 python3 -IB scripts/Uniform2754WorkerThreeOpeningGrant.py
+python3 -IB scripts/Uniform2754WorkerThreeDeepRead.py
 python3 -IB scripts/Uniform2754WorkerThreePhysicalMenu.py
 python3 -IB scripts/Uniform2754WorkerThreeNonceRisk.py
 python3 -IB scripts/Uniform2754WorkerThreeReaderFees.py
