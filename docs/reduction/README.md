@@ -70,6 +70,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Upper leaves and screened offers](Uniform2754WorkerThreeUpperInputs.md) | Paper. Local runs and [write sites](scripts/Uniform2754WorkerThreeUpperFrames.py) checked. | Verify the upper leaf marks, actual offer judge and repeatability at each fixed suffix. Lower inputs supplies HT0 owner stability under its entry assumptions. |
 | [Selection in the sign image](Uniform2754WorkerThreeSelection.md) | Paper, unrefereed. Local runs reproduced. | On each successful tree return, identify the selected output among all examined entries at that site, including both passes and earlier discarded entries. Assumes effective leaf, menu and callback inputs. |
 | [Using completeness to identify the public signing log](Uniform2754WorkerThreeIssueLog.md) | Paper, unrefereed. | Use the all-message premise in the fixed loss, count 380724 calls on either loaded image and identify actual issued openings under compatible masks at both walk lengths. |
+| [Input fees and output tests for unframed requests](Uniform2754WorkerThreeReaderFees.md) | Paper, unrefereed. Arithmetic reproduced. | Derive the posted bound with a distinct fee and hit probability per request. Eight pairs at both endpoints, including the guard rate at row 45. |
 | [Serving every local first read from a released view](Uniform2754WorkerThreeLocalRead.md) | Paper, unrefereed. | Middle inputs, fresh words and both lifts of an owner-root target at the existing reader price. The quarter input event, signed mean loss and physical alignment remain open. |
 | [Full replies conditional on an owner history](Uniform2754WorkerThreeReplayLaw.md) | Paper, unrefereed. | Partition successful blocks by the examined history. Draw full answers at the resulting packets and fresh tape words on other first reads. Includes owner roots and quarter pairs. |
 | [Using the current opening for the route and the grant](Uniform2754WorkerThreeLookup.md) | Paper, unrefereed. | Store each processed lookup in the reader’s internal issue event. Erasure preserves the serviced history, tape indices and reader price. Use the actual ticket for routing and release, including absent payloads. |
@@ -258,6 +259,7 @@ python3 -IB scripts/Uniform2754WorkerThreePrefixFold.py --row 16 29 26 110
 python3 -IB scripts/Uniform2754WorkerThreeLarge.py --part check
 python3 -IB scripts/Uniform2754WorkerThreeDeep.py --audit-only
 python3 -IB scripts/Uniform2754WorkerThreeOpeningGrant.py
+python3 -IB scripts/Uniform2754WorkerThreeReaderFees.py
 python3 -IB scripts/Uniform2754WorkerThreeLowerInputs.py
 python3 -IB scripts/Uniform2754WorkerThreeUpperInputs.py
 python3 -IB scripts/Uniform2754WorkerThreeSelection.py
