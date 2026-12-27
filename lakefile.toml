@@ -3441,6 +3441,7 @@ globs = [
   "SignRouteOfferLoop",
   "SignRouteOfferRoot",
   "SignRouteOfferStep",
+  "SignRouteParentSearch",
   "SignRoutePrefix",
   "SignRoutePrefixData",
   "SignRoutePrefixDraw",
