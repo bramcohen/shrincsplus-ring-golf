@@ -31,6 +31,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [History](Uniform2754WorkerThreeHistory.md) | Paper, unrefereed. Reproduced 2,848 rate bounds and 11,260 pin configurations. | Check the conditioning at the last observation, the distinct owners of exceptional days and the adjacent-day dependence. The combined block price remains open. |
 | [Earlier answers](Uniform2754WorkerThreeAnswers.md) | Paper, unrefereed. Reproduced 3,560 rate rows and three sharp examples. | Check which rates survive a previous Immediate query and when to charge the pair and later event together. |
 | [Same cell](Uniform2754WorkerThreeSameCell.md) | Paper, unrefereed. Both inequalities reproduced. | See why using the original history can underpay a four-day block and how another admissible history covers this instance. |
+| [One physical repair price](Uniform2754WorkerThreeRepair.md) | Conditional paper proof. [Ledger and replay checks](scripts/Uniform2754WorkerThreeRepair.py) reproduced. | Bound the same repair in both ordinary columns. The three paid terminal rows give 9,622.938094936 µG. An integer test also covers coarser estimates. |
 | [Two days](Uniform2754WorkerThreeTwoDays.md) | Paper, unrefereed. Reproduced 791,120 integer comparisons through load 28 and 111,600 more at 29. | Compare two adjacent free days directly with the abstract transition for every increasing exit value. Check the shared rank outcomes and the continuation restriction. |
 | [Free block](Uniform2754WorkerThreeFreeBlock.md) | Paper, unrefereed. Reproduced 1,974,635,520 integer comparisons through load 28 and 393,903,360 more at 29. | Check three fully active days with fixed ranks and four with fresh middle words. The exit value may depend on the center count. |
 | [Onset](Uniform2754WorkerThreeOnset.md) | Paper, unrefereed. Reproduced the exact example and 29 last-day inequalities. | Check two additional payments that suffice for the first active block in the free prefix. |
@@ -245,6 +246,7 @@ python3 -IB scripts/Uniform2754WorkerThreeLeft.py
 python3 -IB scripts/Uniform2754WorkerThreeSameCell.py
 python3 -IB scripts/Uniform2754WorkerThreeProductGuard.py
 python3 -IB scripts/Uniform2754WorkerThreeProductBand.py
+python3 -IB scripts/Uniform2754WorkerThreeRepair.py
 python3 -IB scripts/Uniform2754WorkerThreeTwoDays.py
 python3 -IB scripts/Uniform2754WorkerThreeAnswers.py
 python3 -IB scripts/Uniform2754WorkerThreeSampling.py
