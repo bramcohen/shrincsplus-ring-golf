@@ -73,6 +73,19 @@ def check_frontier():
 
 
 def check_idle():
+    # Scale both sides of each conjunct of quoted by 2048.
+    failures = []
+    for dark, e in product((False, True), (1, 8)):
+        high = e == 8
+        allowance = (4 if high else 1) if dark else 8
+        first = 2048
+        assert 0 <= first and 0 <= e and 0 <= 2048
+        assert first <= 2048 and 256 * e <= 2048
+        if e > allowance:
+            failures.append((dark, e))
+    assert failures == [(True, 8)]
+    print("four idle fee cases, rejected (dark, endUnits)", failures)
+
     # Status released 6 1 1 false, with both runs dark and empty charts.
     old, warm = units(26, 6, 1, False)
     fee = 4 if old == 8 else 1

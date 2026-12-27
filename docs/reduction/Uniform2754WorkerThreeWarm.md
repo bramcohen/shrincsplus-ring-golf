@@ -143,6 +143,46 @@ is 4. The last conjunct of [P/AdjPad.quoted](https://github.com/bramcohen/shrinc
 8/2048 ≤ 4/2048. The physical estimate above cannot shrink a charge
 already defined to be 8/2048.
 
+## The exact obstruction to IdleBound
+
+For the original `pairRate`, arbitrary u, g, r and b, one has
+
+```text
+IdleBound u g r b ↔
+  (Clear g r b → ∀ j : darkLabels g r b, b j.val = .dark →
+    endUnits (status g r b j.val) ≠ 8).
+```
+
+Indeed, every instance of the left side takes a proof of `Clear`.
+Fix one. Put y = `Assignment.pack B x`. For j in [rest](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRimLayout.lean#L15), exclusion
+from the first image gives both exclusions of [offBoth](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRimUnit.lean#L33-L40). Exclusion
+from the second image puts j outside the image of `back r b y`.
+These are the [first steps of activated](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRimWarmIdle.lean#L29-L39) and work for any r. Now
+[unclaimed](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRimOwners.lean#L53-L59) with the nonempty picks gives
+`f = Flex.basicWeight v 1` for v = [the final status](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRimOwners.lean#L17-L18) of j.
+It is nonlive by [the subtype condition](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754OrdinaryHistoryProbePickNetTable.lean#L37-L41). Thus
+[the two values](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Alias29PinFlexOrdinary.lean#L13-L14) are 1 and [e/2048](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Alias29PinEndSimple.lean#L13), with
+e = [endUnits v](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Alias29PinEndRate.lean#L11-L14) in {1,8}.
+
+Here [dormant](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRimWarmLabels.lean#L126-L127) is [(1, fee/2048)](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRimVacant.lean#L22). The first five conjuncts
+of `quoted` hold because e is nonnegative and 256e ≤ 2048. The sixth
+says e ≤ fee. If b is dark at j, the fee is 1 for e = 1 and 4 for
+e = 8 by the [high test](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754ChainRimDormant.lean#L64-L65). Otherwise it is 8. This proves sufficiency.
+
+For necessity, test each j using D empty and A = Z = [vacant](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754OrdinaryHistoryProbePickStages.lean#L24).
+Use d = 0, root constantly none, score constantly zero and B empty.
+All three [embeddings](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754OrdinaryHistoryProbeOwnerLayout.lean#L18) in [Side](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754OrdinaryHistoryProbeOwnerSplitLate.lean#L14-L17) then have empty
+sources, including the one indexed by the complement of B. The two
+empty functions belong to [picks](https://github.com/bramcohen/shrincsplus-ring-golf/blob/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src/Uniform2754OrdinaryHistoryProbePickProject.lean#L19), and `rest` is the full subtype.
+The sixth conjunct at j therefore forces the displayed condition.
+
+In particular the constant example above works on every nonempty
+finite H. No uniqueness condition restricts the number of copies of
+an unmarked release. The repaired function `warmPairRate v u a b`
+uses `Warm.basicWeight v 1` if a and b are both none, and
+`pairRate v u a b` whenever either ticket is present. One must
+apply this change where the history is priced, before using the quote.
+
 ## Installation and rebuild
 
 Use the single change at [a9c97f77c9](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a9c97f77c9a6073133dadd0bbdd950cbde5ef6aa/src/Uniform2754ChainRimWarmSelected.lean#L1-L4) on the tree with
@@ -347,6 +387,6 @@ Run [the integer checks](scripts/Uniform2754WorkerThreeWarm.py) with
 `python3 -IB docs/reduction/scripts/Uniform2754WorkerThreeWarm.py`.
 They cover 207 allowed released statuses at index nine (34 changed),
 1,633 admissible pin inequalities, all three frontier bounds and the
-failed quote. To match the load witnesses and price constants to
+four fee cases, including the failed quote. To match the load witnesses and price constants to
 source, add `--source-dir` followed by the path to `src` at `fdc99f47`.
 The script does not check Lean proofs or evaluate the terminal sum.
