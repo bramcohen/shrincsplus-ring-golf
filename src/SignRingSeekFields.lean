@@ -135,7 +135,7 @@ theorem to_seek_fields (q : Hash) (a : Parameters s) (pc : s.pc = 0x69cc)
     exact (keep _ (by omega) (by omega)).trans
       ((copies.sibling i hi k hk).trans (copies.other _ uw).symm)
 
-/-- The three words of the guard at the seek are the words of the pre-copy state. -/
+/-- The three words of the guard at the seek are the words of the state at the end of the ring copy. -/
 theorem guard_triple {t z : MachineState}
     (h : ∀ k, Row2.Lane k → t.getMem (0x70018 + k) = z.getMem (8192 + k)) :
     PackValue.triple t.mem 1 = z.getMem (8192 + 16) ++ (z.getMem (8192 + 8) ++ z.getMem 8192) := by
@@ -146,7 +146,7 @@ theorem guard_triple {t z : MachineState}
   have h0 : t.getMem 0x70018 = z.getMem 8192 := by simpa using h 0 (Or.inl rfl)
   rw [read, a1, h 16 (Or.inr (Or.inr rfl)), h 8 (Or.inr (Or.inl rfl)), h0]
 
-/-- The three words of each sibling triple at the seek are the words of the pre-copy state. -/
+/-- The three words of each sibling triple at the seek are the words of the state at the end of the ring copy. -/
 theorem sibling_triple {t z : MachineState}
     (h : ∀ i, i < 44 → ∀ k, Row2.Lane k →
       t.getMem (Row2.dst .siblings i + k) = z.getMem (Row2.src 8288 i + k))
