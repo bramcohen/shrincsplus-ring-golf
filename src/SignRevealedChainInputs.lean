@@ -22,6 +22,9 @@ set_option maxHeartbeats 1300000
 variable {d s t : MachineState} {p : Place} {pr : Prior p d s} {r : Nat} {ps : Pairs}
   {ans : BitVec 256} {k : Fin 4}
 
+private theorem bounds (l : Layer) : 69 ≤ fieldOf l ∧ fieldOf l + count l ≤ 134 := by
+  cases l <;> simp only [fieldOf, count] <;> omega
+
 private theorem mark_at (keep : Stores.OwnerOffer.Batch.Retains s t) (w : HeadTrail pr)
     (h : OwnerFinish.Ranges (OwnerFinish.input r ps t ans)) (l : Layer) {j n : Nat}
     (hj : j < count l) (hn : n < 131) (e : n + 2 = fieldOf l + j) :
@@ -42,16 +45,16 @@ theorem revealed_plain (keep : Stores.OwnerOffer.Batch.Retains s t) (w : HeadTra
       BitVec.ofNat 129 (Alias29.U2752.Verifier.Combine.limbs
         (markValue l (pr.first (lower l)) i).first (markValue l (pr.first (lower l)) i).second
         (markValue l (pr.first (lower l)) i).third) := by
+  have bd := bounds l
   have hj : i < count l := by omega
-  have hb : Verifier.LayerFields.index L i < 131 := by
+  have idx : Verifier.LayerFields.index L i = fieldOf l - 2 + i := by
     unfold Verifier.LayerFields.index
-    have : fieldOf l + i < 133 := by
-      cases l <;> simp only [fieldOf, count] at hp hf ⊢ <;> omega
-    omega
+    rw [hf]
+  have hb : Verifier.LayerFields.index L i < 131 := by omega
   unfold Verifier.LayerFields.marks
   rw [dif_pos hb]
   show BitVec.ofNat 129 (h.head.marks ⟨Verifier.LayerFields.index L i, hb⟩).val = _
-  rw [mark_at keep w h l hj hb (by unfold Verifier.LayerFields.index; omega)]
+  rw [mark_at keep w h l hj hb (by omega)]
 
 theorem revealed_tip (keep : Stores.OwnerOffer.Batch.Retains s t) (w : HeadTrail pr)
     (h : OwnerFinish.Ranges (OwnerFinish.input r ps t ans)) (ys : OwnerCodec.Path k)
@@ -62,13 +65,12 @@ theorem revealed_tip (keep : Stores.OwnerOffer.Batch.Retains s t) (w : HeadTrail
         (markValue l (pr.first (lower l)) ((CountScreen.layer L.val).plain + i.val)).first
         (markValue l (pr.first (lower l)) ((CountScreen.layer L.val).plain + i.val)).second
         (markValue l (pr.first (lower l)) ((CountScreen.layer L.val).plain + i.val)).third := by
+  have bd := bounds l
   have hj : (CountScreen.layer L.val).plain + i.val < count l := by omega
-  have top : fieldOf l + count l ≤ 134 := by
-    cases l <;> simp only [fieldOf, count] <;> omega
   have idx : Verifier.LayerFields.index L (Verifier.Absorb.index L i.val) =
-      fieldOf l + ((CountScreen.layer L.val).plain + i.val) - 2 := by
+      fieldOf l - 2 + ((CountScreen.layer L.val).plain + i.val) := by
     unfold Verifier.LayerFields.index Verifier.Absorb.index
-    omega
+    rw [hf]
   unfold Verifier.PairsEnd.tip
   by_cases lt : fieldOf l + ((CountScreen.layer L.val).plain + i.val) < 133
   · have hb : Verifier.LayerFields.index L (Verifier.Absorb.index L i.val) < 131 := by omega
