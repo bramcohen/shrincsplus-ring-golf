@@ -19363,6 +19363,7 @@ globs = [
   "Wire2752Sig",
   "Wire2752Split",
   "Wire2755",
+  "WirePackSaltProbe",
   "WordCDF",
   "WordGate",
   "WordInjection",
