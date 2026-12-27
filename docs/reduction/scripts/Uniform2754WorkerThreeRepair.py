@@ -124,11 +124,48 @@ def revisions():
         print(pin[:8], "unchanged local modules", len(names & src.keys()),
               "imports outside the local tree", len(names - src.keys()))
 
-    # Compare data declarations across two older branches, not entire builds.
-    same = [WARM + x for x in ("Rows", "Invoice", "Q3", "TraceReady")]
-    same += [RIM + x for x in ("Sweep", "WarmLibrary", "WarmShared", "WarmMasks",
-                               "WarmSweep", "WarmCore", "WarmBridge", "WarmIdle")]
-    assert all(show(m) == show(m, FIX) for m in same)
+    # The price is read from the plan, not from its physical comparison proof.
+    old = modules(FIX)
+    same = [WARM, WARM + "Rows", WARM + "Invoice", WARM + "Q3", WARM + "TraceReady",
+            "Alias29ContactsInitial", "Alias29ExternalEvent", "Alias29Normalize", "Alias29HeavySum",
+            "Uniform2754OrdinaryHistoryProbePickBandsWell", "Uniform2754OrdinaryHistoryDrawFee"]
+    same += [RIM + x for x in (
+        "Sweep", "WarmLibrary", "WarmShared", "WarmMasks", "WarmSweep", "WarmCore",
+        "WarmBridge", "WarmIdle", "Action", "Book", "Books", "Feature", "Stack",
+        "WarmQuote", "WarmLift", "WarmLabels", "WarmKernel", "WarmCompact", "Rough",
+        "Broad", "Bridge", "OffsetAction", "OffsetTerminal", "Fallback", "Fees",
+        "Starts", "Shared", "Duplex", "LateRows", "Signed")]
+    assert len(set(same)) == 41 and all(src[m] == old[m] for m in same)
+    hist = {m for m in src.keys() | old.keys() if m.startswith(RIM + "Hist")}
+    assert hist and all(src[m] == old[m] for m in hist)
+    owners = RIM + "Owners"
+    assert src[owners] != old[owners]
+    for rev in (PIN, FIX):
+        early, = re.findall(r"^def earlyUnit .*?(?=\n\n)", show(owners, rev), re.M | re.S)
+        assert " ".join(early.split()) == (
+            "def earlyUnit (t : Wide.Ticket) (flag : Bool) := "
+            "Repeated.fee (28+t.d.val) t.j (options 8 t.j t.n) 1 flag")
+    expect(RIM + "Sweep", "if i=0 then 0 else W.read 7", "(W i (j.val+1) d).initial")
+    expect(WARM, "def canonical : RowPlan := ⟨keep, fine u k q d A D W keep, "
+           "loose k q d A D W, majorant A⟩")
+    expect(WARM + "Invoice", "canonical (Event.width i) 26 n d (lanes shelf unit (Event.width i)) "
+           "(finalLane HistU16B8N1.catalogue unit) sharedRaw.expand (keep i n d)")
+    expect(RIM + "Roles", "else pairRate (v j) u a l flag")
+    expect(RIM + "WarmLibrary", "theorem jointValid (now : Current)")
+    missing = {m for m in reach(graph, [WARM + "Rows"]) - src.keys() if m.startswith((RIM, WARM))}
+    absent = sorted(m for m in missing if m.startswith(RIM + "Hist"))
+    assert len(absent) == 38 and missing - set(absent) == {RIM + "Guide"}
+    print("available histogram sources compared", len(hist), "changed Owners, same earlyUnit")
+    print("outside local pricing sources", RIM + "Guide", "and", len(absent), "histogram imports")
+    print("absent catalogue modules after", RIM + "Hist", *(m[len(RIM + "Hist"):] for m in absent))
+    for q in range(8, 20):
+        expect(WARM + f"TraceFrameQ{q}", "theorem payable (fee : Row → ℚ)",
+               f"Frames.rates {q-1} (.inl s) ≤ fee (.inl s)",
+               f"Frames.rates {q-1} (.inr k) ≤ fee (.inr k)",
+               f"(Frames.table book fee).amount {q-1} (2^192) ≤ x",
+               f"Tight.Witness (2^500) {q-1} x")
+    expect(WARM + "TraceLagHornerMenuQ8Total", "theorem loadEightVia (g : checkedGroups) (r : Good)",
+           "∀ d : Fin 4,checkedBills d", "upper : ∀ d,complete8 d ≤ values d", "endPrice :")
     rate = "Uniform2754OrdinaryHistoryDrawPrecise"
     assert "none,none => Warm.basicWeight v 1" in show(rate, FIX)
     expect(rate, "none,none => basicWeight v 1")

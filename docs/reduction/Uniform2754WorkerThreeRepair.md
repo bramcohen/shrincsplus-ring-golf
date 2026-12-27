@@ -16,6 +16,33 @@ missing generated inputs are still open. In particular
 this argument does not supply `Current` or change the
 no-ticket branch of the installed rate.
 
+### Conditional on
+
+* **Direct bands.** Use [the direct comparison](Uniform2754WorkerThreeLocalFour.md#4-direct-bands-use-the-second-bound) at W, i.e.
+  [PlainChecks](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimOffsetMatrix.lean#L86-L94) for the second bound `netComputed1` on
+  j.val < 3, or directly for [localFour](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2752LocalFourCost.lean#L40-L46). This is a paper
+  step at the pin. [jointValid](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimWarmLibrary.lean#L51-L56) takes [Current](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimWarmIdle.lean#L23-L25) and hence
+  cannot supply this step for the installed [pairRate](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754OrdinaryHistoryDrawPrecise.lean#L16-L19).
+* **Warm sum w.** Use the 26 numerical [Tight.Witness](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainWarmProofRows.lean#L22-L29)
+  inequalities at the prices in [the 26 stated witnesses](Uniform2754WorkerThreeFourReceipt.md),
+  with the data equalities in §2.3 below. In particular
+  [loadFiveTight](https://github.com/bramcohen/shrincsplus-ring-golf/blob/1ecf9bd5f05e00d09c48de9f48f07e205d7d12d0/src/Uniform2754ChainWarmProofFiveTightPrice.lean#L213-L214), [loadEight](https://github.com/bramcohen/shrincsplus-ring-golf/blob/1ecf9bd5f05e00d09c48de9f48f07e205d7d12d0/src/Uniform2754ChainWarmProofTraceLagHornerMenuQ8Load.lean#L94-L96), [L9.load9](https://github.com/bramcohen/shrincsplus-ring-golf/blob/1ecf9bd5f05e00d09c48de9f48f07e205d7d12d0/src/Uniform2754ChainWarmProofTraceLagHornerAnyQ9Load.lean#L127-L129) and
+  [WarmTail.allRemaining](https://github.com/bramcohen/shrincsplus-ring-golf/blob/1ecf9bd5f05e00d09c48de9f48f07e205d7d12d0/src/Uniform2754ChainWarmProofCompleteWarm.lean#L50-L54) are from `1ecf9bd5`. The two
+  single indices for loads 5 and 9 are 4 and 8. The tail
+  has indices 9–27. At the integration pin [loadEightVia](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainWarmProofTraceLagHornerMenuQ8Total.lean#L80-L89)
+  still needs its groups, `Good`, bills, subtotal bounds
+  and final price. The `payable` statements in
+  [TraceFrameQ8](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainWarmProofTraceFrameQ8.lean#L68-L75) through [TraceFrameQ19](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainWarmProofTraceFrameQ19.lean#L68-L75) need fees bounding
+  both the live and wild rows, and bounds on the table
+  amounts. These conditional statements alone do not
+  provide the numerical inequalities.
+* **Terminal sum t.** For loads 6–19 use [the walk estimates](Uniform2754WorkerThreeLastWalk.md#3-adding-the-prices)
+  at the stated grid and menu. For 20–28 use
+  [the final nine flight comparisons](Uniform2754WorkerThreeLastWalk.md#1-from-measured-to-eight-subtotals) against `measured`.
+  Both use numerical logs. Neither family of inequalities
+  is supplied in Lean at this pin. The two choices for
+  loads 3–5 are separated in §2.2.
+
 ## 1. Identify the rate before bounding it
 
 Use A = ∅ in [the three StoreUAC tables](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2752FinalPProductAssemblyStoreC.lean#L21-L36). For **every** k,i
@@ -154,6 +181,64 @@ bounds, by [paidJoinedThree](https://github.com/bramcohen/shrincsplus-ring-golf/
 The sum for 6–28 is unchanged. The deck in (1) is the
 one priced by both columns.
 
+### 2.3 What must agree for a warm price to transfer
+
+Only transfer the **numerical witness**. For load i.val+1
+we need the same allowed local policies and the same value
+of `localCharge U i K` for the policy K of that witness.
+More generally it suffices to exhibit a policy here with no
+larger charge. We do not need equality of proofs of
+`Ready`, nor need we transport any `Funded` implication.
+
+Here is a sufficient equality test, in evaluation order.
+
+1. In [charge](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainWarmProofInvoice.lean#L28-L42) and [planRate](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimSweep.lean#L130-L136) match `Load.commonPrice`,
+   `Load.unitCap`, the width, the load, the four digits d and
+   [rootMix](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754OrdinaryHistoryProbePickBandsWell.lean#L136-L137). For each d the plan is [scheduled](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainWarmProofInvoice.lean#L28-L33) with the
+   same cut 26, U and keep decisions. [initial](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimSweep.lean#L111-L112) returns
+   zero at count zero. Otherwise it calls [read](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimSweep.lean#L31-L38) at depth
+   seven on the state with that count and other fields zero.
+2. Use [the Tight canonical plan](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainWarmProof.lean#L129-L150), with the same marked
+   states, step, rates and sums. A rejected state reads
+   `loose` using [the tail](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainWarmProof.lean#L45-L50) and [the rough cost](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainWarmProof.lean#L88-L94) at its
+   base. A kept state reads `fine`, which uses
+   `pairedStep` and tests `keep` at the next state,
+   ending at [pooled](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimOffsetAction.lean#L188-L191) with [the joint table](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimWarmLibrary.lean#L20-L22). Equality for
+   each read follows by induction from depth zero through
+   seven. This also covers a policy that switches to
+   `loose` before reaching the terminal pair.
+3. For the two numerical lane functions match [lanes and finalLane](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimAction.lean#L316-L324),
+   the [shelf](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimBooks.lean#L38-L44) catalogues and the final
+   `HistU16B8N1.catalogue`. Match their [signed reads](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimBook.lean#L47-L51),
+   [rounding and scales](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimBook.lean#L73-L79) and masks. These are actual
+   histogram entries, including the short reads.
+4. For W match [sharedRaw](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimWarmMasks.lean#L48-L66) and [Raw.expand](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimFeature.lean#L156-L162), including
+   the front and back groupings, [initialRows](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimStack.lean#L94-L126), [finalRows](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimStack.lean#L136-L151),
+   program and menu data. The [ticket arithmetic](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimStack.lean#L28-L46) uses
+   [firstMenu and anchor](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimStarts.lean#L42-L46), [earlyUnit](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimOwners.lean#L20-L21) and, via
+   [rateTicket](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimFeature.lean#L233-L234) and [endPair](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimDuplex.lean#L262-L263), [lateUnit](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimShared.lean#L17-L18) and [fresh](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimFees.lean#L39-L43).
+   Their ticket fees reduce to [Repeated.fee](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754OrdinaryHistoryDrawFee.lean#L15-L21). For both branches
+   of the plan match the resulting polynomial reads,
+   [terminal context](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimOffsetTerminal.lean#L66-L79), [menuCost](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimWarmQuote.lean#L181-L184), [kernel](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimWarmKernel.lean#L10-L15), [rough](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimRough.lean#L62-L70),
+   [broadCost](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimBroad.lean#L26-L29) and [price](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimBridge.lean#L45-L49). The idle lists in the kernel
+   use fixed [tiers](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimWarmLabels.lean#L113-L115) of [unspentFee](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimVacant.lean#L22-L22).
+
+Thus `initial` on these plans does **not** evaluate
+`pairRate`. It reads the indicated numeric functions
+and supplied data. The differing `none,none` branch is
+used by [the physical point](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRimRoles.lean#L60-L67) through the proof that a
+quoted row dominates the actual histories. Its replacement
+would change that comparison. Here §2.1 gives it afresh
+for the installed rate.
+
+The checks in §5 cover source bodies in this calculation.
+The generated catalogue entries and guide must also agree.
+For example the import tree of the row at this pin refers
+to 38 `ChainRimHist` modules and `ChainRimGuide` outside
+the checked source tree. We require equality of the
+actual data, or a fresh numerical witness at the new data.
+Matching the text of `scheduled` alone would not suffice.
+
 ## 3. Complete the other dates
 
 Use T = 2²⁰ ticks per µG, all before the scale change.
@@ -290,7 +375,9 @@ the split, reads the price declarations and tables, and
 computes the integer tests with rational arithmetic. It
 compares the local import sets of the named row and date
 inputs against `d2d52014` and `1a72f82b`, respectively.
-It also checks twelve warm source files against `1ecf9bd5`
+It also checks the pricing files in §2.3 against `1ecf9bd5`,
+checks the body of `earlyUnit` in the changed owners file,
+counts the absent catalogue imports
 and compares the existing joint-radius files against
 `fdc99f47`. Three of the latter files have changed only
 their import lines. These are checks on the specified
