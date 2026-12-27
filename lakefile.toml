@@ -3376,6 +3376,7 @@ globs = [
   "SignRevealTop",
   "SignRevealTopCode",
   "SignRevealZero",
+  "SignRevealedMarks",
   "SignRingCaps2752",
   "SignRingChain2752",
   "SignRingColumns2752",
