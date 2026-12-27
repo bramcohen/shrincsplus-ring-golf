@@ -3479,6 +3479,7 @@ globs = [
   "SignTailNonce",
   "SignTailRecover",
   "SignTailSlots",
+  "SignTailTopSource",
   "SignTopDigest",
   "SignTopReadback",
   "SignTopTokens",
