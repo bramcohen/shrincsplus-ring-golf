@@ -25,6 +25,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [High regions](Uniform2754WorkerThreeHighWalk.md) | Paper, unrefereed. Reproduced 168 stage prices. | Pair the high rows and propagate upper bounds. Loads 13–19 cost at most 29.230677762 µG. |
 | [Last walk](Uniform2754WorkerThreeLastWalk.md) | Paper, unrefereed. Reproduced 216 more stage prices and 4,050 carry checks. Measured Check rows and estimated Stream source size at loads 19–28. | Check loads 20–28 and add all 624 prices. Natural terminal ≤103.713903664 µG. Warm conditions still apply to the posted price. |
 | [Product pairs](Uniform2754WorkerThreeProductPairs.md) | Paper, unrefereed. Reproduced 718 quota rows. | Bound late pairs against one terminal witness and derive the four block-3 shifts. |
+| [Machine and extended reader](Uniform2754WorkerThreeMachineReader.md) | Conditional paper proof. [Reader and arithmetic checks](scripts/Uniform2754WorkerThreeMachineReader.py) reproduced. | Use the actual counted probability, four initial reads and the same installed law through verification. Lists the local image arguments and three numerical receipts for the 2,752-byte security statement. |
 | [Trace](Uniform2754WorkerThreeTrace.md) | Paper, unrefereed. Arithmetic and finite examples reproduced. | Check the law within each class, the order of the averages, the timing of the charges and the uncovered events. |
 | [Product scalar continuation](Uniform2754WorkerThreeProductScalar.md) | Paper, unrefereed. Reproduced 2,204 survivor rows and 75,648 radii. | Bound the large roots and first discard. Check the full radii, including degrees above four. |
 | [History](Uniform2754WorkerThreeHistory.md) | Paper, unrefereed. Reproduced 2,848 rate bounds and 11,260 pin configurations. | Check the conditioning at the last observation, the distinct owners of exceptional days and the adjacent-day dependence. The combined block price remains open. |
@@ -235,6 +236,7 @@ python3 -IB scripts/Uniform2754WorkerThreePending.py
 python3 -IB scripts/Uniform2754WorkerThreeWitness.py --weighted-onset
 python3 -IB scripts/Uniform2754WorkerThreeCheckSize.py 19 20 21 22 23 24 25 26 27 28
 python3 -IB scripts/Uniform2754WorkerThreeProductPairs.py
+python3 -IB scripts/Uniform2754WorkerThreeMachineReader.py
 python3 -IB scripts/Uniform2754WorkerThreeTrace.py
 python3 -IB scripts/Uniform2754WorkerThreeFactors.py
 python3 -IB scripts/Uniform2754WorkerThreeFactorCheck.py
