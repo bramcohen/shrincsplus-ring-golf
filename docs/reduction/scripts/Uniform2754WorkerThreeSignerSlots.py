@@ -155,6 +155,8 @@ class Image:
                     out = a ^ imm
                 elif f == 5 and 0 <= imm < 64:
                     out = a >> (imm & 63)
+                elif f == 5 and 1024 <= imm < 1088:
+                    out = signed(a, 64) >> (imm & 63)
                 elif f == 6:
                     out = a | imm
                 elif f == 7:
