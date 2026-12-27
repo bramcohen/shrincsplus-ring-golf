@@ -3191,6 +3191,7 @@ globs = [
   "SignMenuCachedLinks",
   "SignMenuCachedRoot",
   "SignMenuDigits2752",
+  "SignMenuHalfLinks",
   "SignMenuMiss2752",
   "SignMenuNextReady",
   "SignMenuParameters2752",
