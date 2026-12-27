@@ -24,23 +24,73 @@ This paper proof gives the data for
 at `42def88d` under the following local execution premises.
 They are the first-pass parts of the indicated image arguments.
 
-1. Use the fixed inputs and initialized frames of
-   [Failure scope §§2–3](Uniform2754WorkerThreeFailureScope.md#21-what-is-fixed-at-an-offer).
-   A reached call has the indicated tip and join packets, the
-   child order and the resumable first-list traversal in
-   [Selection §§3–4.1](Uniform2754WorkerThreeSelection.md#41-an-interrupted-search).
-   Require this description through the first decisive action,
-   also for a call that will return zero. At an isolated owner
-   use the same local transitions without an external timeout.
-2. Use the menu and capture behavior of
-   [Lower inputs §3](Uniform2754WorkerThreeLowerInputs.md#3-menus-and-their-price),
-   the callback and frame of
-   [Upper inputs §5](Uniform2754WorkerThreeUpperInputs.md#5-the-callback)
-   and the first-pass root exits of
-   [Selection §5](Uniform2754WorkerThreeSelection.md#5-selecting-at-the-root).
-   Each local operation on live inputs finishes. In particular
-   a request for the next child with a pending partner scan
-   resumes that scan, and the callback cannot alter its cursor.
+1. Start with the fixed inputs in
+   [Failure scope §§2–3](Uniform2754WorkerThreeFailureScope.md#21-what-is-fixed-at-an-offer)
+   and the frame layout and calling conventions of
+   [Selection §2](Uniform2754WorkerThreeSelection.md#2-layout-and-registers).
+   For [HT](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/ht3_image_2752.py#L468-L551) and
+   [owner](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/owner_image_2752.py#L33-L94) each frame has its stated
+   links, headers, bounds and modulus, END = START,
+   STEP = CUR = 0. Start at the root with x7 = x26 = 0,
+   the full offer count and no refusals. Each child has
+   this frame as its only parent. Appends extend the
+   corresponding entry area by one slot and preserve the
+   other live data except the specified flags, links,
+   caches and cursors. Use the same local rules on calls
+   returning zero and at an isolated owner without an
+   external timeout.
+
+2. Assume the following instruction effects on live
+   inputs, each taking finite time. A transfer to another
+   frame is one such effect. It does not assume that the
+   called frame can supply an entry.
+
+   * [seek, join, resume, have](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/ht3_image_2752.py#L600-L638).
+     At a nonroot END ≥ LIMIT transfers to `full`.
+     Otherwise dispatch to the tip or join. The root
+     goes to the join. At STEP = 2j+b take child b,
+     with left numbered zero. In phase x7 = 0 a zero
+     CUR descends to it, saving the parent state.
+     On `resume` use the sibling START for x16.
+     A nonzero CUR uses that pointer for x16 without
+     descending. The supplier offset is 32j and the
+     partner end offset is 32(j+b).
+   * [tip](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/ht3_image_2752.py#L563-L597) makes the indicated one
+     or two requests at the current index. The
+     [owner tip](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/owner_image_2752.py#L97-L129) calls the menu
+     with the cache and capture behavior of
+     [Lower inputs §3](Uniform2754WorkerThreeLowerInputs.md#3-menus-and-their-price).
+   * [scan, partner, right, advance](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/ht3_image_2752.py#L645-L665).
+     Test x16 against the end before reading. Compare
+     matching labels and advance x16 by 32 on each read.
+     On equality save that advanced cursor and supply the
+     pointers in left, right order. On exhaustion increment
+     STEP, clear CUR and go to `seek`.
+   * [matched, reduce, twins, saved](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/ht3_image_2752.py#L679-L743).
+     A root match goes to `offer`. A nonroot match makes
+     the join request. Use the packet and reduction rules of
+     [Selection §3](Uniform2754WorkerThreeSelection.md#3-what-an-append-records).
+     The twin loop checks both stored words at this site,
+     sets both TWIN flags and x26 on equality and preserves
+     x26 otherwise. The owner tip uses `tip_twins` and
+     `tip_saved`. In phase zero the append returns to
+     `resume`.
+   * [offer and callback return](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/ht3_image_2752.py#L853-L903).
+     Check and decrement the offer count, save the live
+     registers, call the judge, restore the registers and
+     branch on the result, count and flags as written.
+     Use [gate, hit, divide, half](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/sign_image_2752.py#L304-L385)
+     for the judge's draw and unrank, and
+     [starts, next, refuse](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/sign_image_2752.py#L386-L432) for the
+     screen and refusal count. Require the frame and
+     result of [Upper inputs §5](Uniform2754WorkerThreeUpperInputs.md#5-the-callback).
+     In particular the callback preserves the saved cursor
+     and does not change the tree's stored entries.
+
+Neither the order of the square nor supply through the
+last offer is a premise. Section 4 proves both on the
+relevant inputs and excludes `full` and `batch` there.
+No behavior after entry to those handlers is needed.
 
 No assumption is made that the tree as a whole returns on every
 table. We prove that the first pass suffices on the event used
@@ -299,8 +349,8 @@ owner tips is independent on the physical table.
 
 ## 4. Supply the offers without entering the second pass
 
-Assume §2 completes. The following claim is about the
-resumable traversal in premise 1.
+Assume §2 completes without declaring `short`. Start in
+phase x7 = 0 and use the local steps of premises 1–2.
 
 **Prefix claim.** Requests from the parent for up to u
 successive outputs of a nonroot frame return the corresponding
@@ -314,34 +364,67 @@ the indicated requests. For an owner the cache computes
 the same quarter and half values as §2 even when the
 right and left computations are interleaved.
 
-Induct from the two children. At step 2j the frame requests
-left entry j and compares it with right entries below j.
-At step 2j+1 it requests right entry j and compares it with
-left entries through j. The
-[continuation](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/ht3_image_2752.py#L600-L665)
-saves the next partner even if the last comparison matched.
-Resuming consumes that suffix before seeking a new supplier.
-Thus every comparison appears at most once, in the order
-of §2.2. Any demand through match u is met by the end of
-step 2m−1, because the two full lists have at least u
-matches. Obtaining the child entries through this step
-takes at most m requests to either child, covered by the
-induction hypothesis. Before supplying the r-th output,
-1≤r≤u, the frame itself has r−1 entries, so its cap test
-also passes. No child is asked for entry m. This proves
-the prefix claim, including when match u is the very last
+Induct from the two children. We derive the order from
+the local cursor operations. At a join about to start
+STEP = 2j+b with CUR zero, the child counts are j+b on
+the left and j on the right. This holds initially. While
+the parent waits, no other frame can request an output
+of the supplying child. That child has j entries. Its
+return adds one, at index j, and leaves j+b partners.
+The scan therefore runs over indices below j for a newly
+supplied left entry, and through j for a newly supplied
+right entry. It starts at the partner START.
+
+On a match the [continuation](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/ht3_image_2752.py#L645-L665)
+saves the next partner address before control leaves the
+frame. This is a nonzero pointer, including at the end.
+The two child counts stay fixed until exhaustion of this
+scan. On resumption the supplying entry and end bound are
+unchanged and the scan continues from that cursor. This
+also holds across a continuing root callback. Exhaustion
+increments STEP and clears CUR, with counts (j+1,j) or
+(j+1,j+1) as required for the next step. This proves the
+count invariant and the order of §2.2 without repeating
+a comparison.
+
+Any demand through match u is met by the end of step
+2m−1, because the two full lists have at least u matches.
+Obtaining the child entries through this step takes at
+most m requests to either child, covered by the induction
+hypothesis. Before supplying the r-th output, 1≤r≤u,
+the frame itself has r−1 entries, so its cap test also
+passes. It is never asked for output u+1. This proves
+the prefix claim even when match u is the very last
 comparison of the square.
 
-Apply the same reasoning at the root with u equal to the
-offer count. For every continuing callback one more offer
-can be supplied until the counter runs out. Entry values
-within a list are distinct, so the duplicate flag stays
-clear at all of these exits. It follows from
-[the root exits](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/ht3_image_2752.py#L853-L895)
-that callback one selects the current pair. A refusal at
-the limit terminates, and a continuing zero on the last
-offer leaves no more offers. A callback zero before that
-point is not a zero of the whole call.
+At the root use u equal to the offer count. A continuing
+zero before the last offer reaches another match, and
+after the last offer it exits without a further demand.
+Thus even an early transfer from `seek` on a full child
+is excluded. Neither `full` nor `batch` is entered on
+this first pass. The argument stops at the first
+decisive callback or the last allowed offer.
+
+There is a separate **accept then miss** test. For HT the
+[leaf code](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/ht3_image_2752.py#L258-L261) uses x26 = 131, but
+[tree entry](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/ht3_image_2752.py#L916-L931) runs the frame setup
+**after** that code. It [clears x26](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/ht3_image_2752.py#L545-L551),
+as does [owner setup](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/owner_image_2752.py#L89-L94).
+In phase x7 = 0 the only changes to this flag between
+restorations are the writes of one on a full-value twin
+at `twins` or `tip_twins`. This is a repeat in a
+generated prefix of a single list. Such a prefix is
+contained in the corresponding list of §2 by the
+induction just proved. Hence x26 remains zero when
+`short` is false. Matching residues, or equal values at
+different sites, do not set it.
+
+In [the root exits](https://github.com/bramcohen/shrincsplus-ring-golf/blob/42def88dbea789555e75762afc764b43ecb60fc9/generators/ht3_image_2752.py#L853-L903), x7 and x26
+are saved and restored around the callback. At `accept`
+the branch to `miss` for x7 = 0 and x26 ≠ 0 is therefore
+impossible off `short`. A return of one selects even on
+the last offer. A return of four propagates the stop.
+Only a zero tests the remaining offer count for a retry.
 
 In particular, no completion, filtering or second-pass
 ordering is needed on this event. Outside `short`, an
@@ -449,7 +532,7 @@ the 757 charged HT sites and the six repeat totals.
 For the power of 1−p it uses binary powering with
 upward rounding to a multiple of 2⁻¹⁹² after every
 multiplication. All remaining arithmetic is exact and
-the reported margins are rounded down. Finally it checks
+the reported margins are rounded down. It also checks
 16,534 prefixes against the square ordering on all pairs
 of binary lists of equal lengths one through five.
 On two lists of length two over four values it also
@@ -457,4 +540,20 @@ checks the stopped construction against all 65,536
 binary tables on the 16 ordered pairs. Among the 256
 prefixes, 112 have a duplicate child, eight have too few
 matches and 136 give two distinct addresses with the
-uniform two-word law. The check does not execute the signer.
+uniform two-word law.
+
+For the callback check the script uses the
+[selection fixtures](scripts/Uniform2754WorkerThreeSelection.py)
+and the pinned signer instructions. It runs from the
+frame setup to the callbacks with a test budget of two
+offers. In each of the six layouts both inputs give
+equal matching residues. Only one input repeats full
+values within a list. A simulated zero return on the
+first offer exercises `resume` through the new demand
+and the second match. The test checks the saved cursor,
+both flags at the left child and the restored x7 and
+x26 even with changed callback registers. It then
+checks returns 0, 1 and 4 at the last offer, for 36
+exits. Only the repeated fixture turns 1 into 0.
+The test supplies synthetic replies and callback codes.
+It does not run the judge or a full sign.

@@ -138,6 +138,61 @@ def prefix_tests():
     print("first-list prefixes", checked)
 
 
+def offer_exits():
+    """Exercise the two first-pass root exits on the pinned signer instructions."""
+    from contextlib import redirect_stdout
+    from io import StringIO
+    import sys
+
+    sys.path.insert(0, str(HERE))
+    from Uniform2754WorkerThreeSelection import Image, OFFER, RETURN, SEEK, frame, test_layout
+
+    vm = Image(lean("SignImage2752"))
+    exits = 0
+    for k in (0, 1, 2, 4, 5, 6):
+        for repeat in (False, True):
+            with redirect_stdout(StringIO()):
+                _, starts, _ = test_layout(k, vm)
+            # Exercise the last offer with a local budget of two. Both inputs
+            # match by residue. Only the repeated fixture has equal full values.
+            control = vm.x[3]
+            vm.put(control + 16, 2, 4)
+            words = {}
+
+            def reply(q):
+                if q & 255 == 231 or q & 4095 == 1280:
+                    modulus = 256  # owner menus
+                else:
+                    parent = vm.get(vm.x[4] + 20, 4)
+                    modulus = vm.get(parent + 12, 4)
+                assert modulus > 0
+                word = 0 if repeat else (len(words) + 1) * modulus
+                assert word < 2**119
+                return words.setdefault(q, word)
+
+            def offered(pc, i):
+                end = vm.run(pc, (OFFER[k], RETURN), limit=1500000, reply=reply)
+                assert end == OFFER[k] and vm.get(control + 16, 4) == 1 - i
+                assert vm.x[7] == 0 and vm.x[26] == int(i and repeat)
+                assert vm.x[17:19] == [starts[2] + 32*i, starts[3]]
+                assert vm.get(frame(k, 1) + 24, 4) == i + 1
+                assert vm.get(frame(k, 1) + 28, 4) == starts[2+i] + 32
+
+            offered(SEEK[k], 0)
+            vm.x[7], vm.x[26], vm.x[10] = 9, 9, 0
+            offered(vm.x[1], 1)
+            assert vm.get(starts[2] + 28, 4) == vm.get(starts[2] + 60, 4) == int(repeat)
+            saved = vm.x.copy()
+            for code, result in ((0, 0), (1, int(not repeat)), (4, 4)):
+                vm.x[:] = saved
+                # Scratch register values after the callback must be ignored.
+                vm.x[7], vm.x[26], vm.x[10] = 9, int(not repeat), code
+                assert vm.run(vm.x[1], RETURN) == RETURN
+                assert (vm.x[7], vm.x[26], vm.x[10]) == (0, int(repeat), result)
+                exits += 1
+    print("first-pass final callback exits", exits)
+
+
 def stopped_laws():
     # Two lists of two four-valued labels, matching by parity, with two outputs.
     # For each prefix reaching both cells, compare the full two-word law.
@@ -214,4 +269,5 @@ if __name__ == "__main__":
     ht_shapes(lengths)
     owner_shapes(lengths)
     prefix_tests()
+    offer_exits()
     stopped_laws()
