@@ -66,6 +66,18 @@ makes no estimate on the chance that the submitted
 **verification** place has not issued. That needs
 a different argument.
 
+### 1.1 Machine inputs to the charge
+
+The call count uses **all** the columns of the
+[signer layout](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a5260b9df4abb06ec4d0acdbef39b85aed0f19d2/generators/sign_image_2752.py#L34-L39),
+21 at HT0 and HT2 and 22 at HT1. The plain column
+counts P in Upper inputs §1 omit nine columns per
+layer. The proof also imports the separation of j⋆
+from every reserved family in §2.2, including both
+seed placements and the message frames. These are
+paper inputs about the physical packets and chain
+loops. The numerical check in §6 uses their values.
+
 ## 2. A charge before the sign
 
 ### 2.1 How many actions fit
