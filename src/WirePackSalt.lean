@@ -66,17 +66,27 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
 set_option autoImplicit false
 
+/-- The first HASH of the verifier, for abstract input bytes. -/
+theorem answer_eq (h : Hash) (input : ShrincsGolf.Input size .verify) (z : Bytes 2752)
+    (c : Contest.SaltWire.Salt) (hin : input.2.2 = z) (e : SaltReader.salt z 0 64 64 28 = c) :
+    answer h input = h (msg c input.1) := by
+  subst hin
+  unfold answer
+  rw [e]
+
+theorem salt_pack_cast {k : Fin 4} (sig : Wire.Sig2752 k) :
+    SaltReader.salt (Wire.pack sig) 0 64 64 28 =
+      ((sig.salt.val : Nat) : Contest.SaltWire.Salt) := by
+  apply ZMod.val_injective
+  rw [Wire.pack_salt, ZMod.val_natCast, Nat.mod_eq_of_lt sig.salt.isLt]
+
 /-- The first HASH of the verifier on a packed signature is the message query of its salt. -/
 theorem answer_pack (h : Hash) {k : Fin 4} (sig : Wire.Sig2752 k)
     (input : ShrincsGolf.Input size .verify) (hin : input.2.2 = Wire.pack sig) :
-    answer h input = h (msg ((sig.salt.val : Nat) : Contest.SaltWire.Salt) input.1) := by
-  unfold answer
-  rw [hin]
-  have e : SaltReader.salt (Wire.pack sig) 0 64 64 28 =
-      ((sig.salt.val : Nat) : Contest.SaltWire.Salt) := by
-    apply ZMod.val_injective
-    rw [Wire.pack_salt, ZMod.val_natCast, Nat.mod_eq_of_lt sig.salt.isLt]
-  rw [e]
+    answer h input = h (msg ((sig.salt.val : Nat) : Contest.SaltWire.Salt) input.1) :=
+  answer_eq h input _ _ hin (salt_pack_cast sig)
 
+#print axioms answer_eq
+#print axioms salt_pack_cast
 #print axioms answer_pack
 end Alias29.U2752.Verifier.Locate
