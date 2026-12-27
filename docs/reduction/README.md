@@ -70,6 +70,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Upper leaves and screened offers](Uniform2754WorkerThreeUpperInputs.md) | Paper. Local runs and [write sites](scripts/Uniform2754WorkerThreeUpperFrames.py) checked. | Verify the upper leaf marks, actual offer judge and repeatability at each fixed suffix. Lower inputs supplies HT0 owner stability under its entry assumptions. |
 | [Selection in the sign image](Uniform2754WorkerThreeSelection.md) | Paper, unrefereed. Local runs reproduced. | On each successful tree return, identify the selected output among all examined entries at that site, including both passes and earlier discarded entries. Assumes effective leaf, menu and callback inputs. |
 | [Using completeness to identify the public signing log](Uniform2754WorkerThreeIssueLog.md) | Paper, unrefereed. | Use the all-message premise in the fixed loss, count 380724 calls on either loaded image and identify actual issued openings under compatible masks at both walk lengths. |
+| [Paying for two or three linked public calls](Uniform2754WorkerThreeReaderLinks.md) | Paper, unrefereed. Rates and orders reproduced. | One counter pays ordered double leaves and the last three key requests. Other orders and a fresh intermediate match cost at most 6q·2^−256 together under the free-cell premises. |
 | [Paying for a first inactive issue on the same reader](Uniform2754WorkerThreeLaunchPrice.md) | Paper, unrefereed. Arithmetic and finite example reproduced. | Project before conditioning on success. Use 3115008 internal reads per sign, with a middle hit for each lost place. Additional fixed loss below 2^−225 after bias given the mask laws. |
 | [Serving the lower rows and assembling the issued string](Uniform2754WorkerThreeDeepRead.md) | Paper, unrefereed. Range and price checks reproduced. | Sample deep rows with both seed placements deferred. Pay first reads and recover all 180 fields at an active issue. Obtain the lower event given the HT0 word and carry. |
 | [Sampling the actual owner search and its HT0 offers](Uniform2754WorkerThreePhysicalMenu.md) | Paper, unrefereed. Index and rate checks reproduced. | Condition on physical returns. Draw 46 labels per owner on successful blocks with distinct examined labels. Include owner joins and HT0 draws in replay and descent. |
@@ -264,6 +265,7 @@ python3 -IB scripts/Uniform2754WorkerThreePrefixFold.py --row 16 29 26 110
 python3 -IB scripts/Uniform2754WorkerThreeLarge.py --part check
 python3 -IB scripts/Uniform2754WorkerThreeDeep.py --audit-only
 python3 -IB scripts/Uniform2754WorkerThreeOpeningGrant.py
+python3 -IB scripts/Uniform2754WorkerThreeReaderLinks.py
 python3 -IB scripts/Uniform2754WorkerThreeLaunchPrice.py
 python3 -IB scripts/Uniform2754WorkerThreeDeepRead.py
 python3 -IB scripts/Uniform2754WorkerThreePhysicalMenu.py
