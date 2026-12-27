@@ -52,19 +52,19 @@ theorem half_mark_limbs (h : Ranges (input r ps t ans)) :
       (record (tip r ps t) (Row.half.sibling (tip r ps t) ((tip r ps t).getReg .x17))).first
       (record (tip r ps t) (Row.half.sibling (tip r ps t) ((tip r ps t).getReg .x17))).second
       (record (tip r ps t) (Row.half.sibling (tip r ps t) ((tip r ps t).getReg .x17))).third :=
-  input_half
+  input_half (ans := ans)
 
 theorem quarter_mark_limbs (h : Ranges (input r ps t ans)) :
     (h.head.marks ⟨1, by omega⟩).val = Alias29.U2752.Verifier.Combine.limbs
       (record (tip r ps t) (Row.quarter.sibling (tip r ps t) (half (tip r ps t)))).first
       (record (tip r ps t) (Row.quarter.sibling (tip r ps t) (half (tip r ps t)))).second
       (record (tip r ps t) (Row.quarter.sibling (tip r ps t) (half (tip r ps t)))).third :=
-  input_quarter
+  input_quarter (ans := ans)
 
 theorem ring_nonce_value (h : Ranges (input r ps t ans))
     (mid : (tip r ps t).getMem 0x70cf8 = 0) (high : (tip r ps t).getMem 0x70d00 = 0) :
     h.head.ringNonce.val = ((tip r ps t).getWord32 (quarter (tip r ps t) + 48)).toNat :=
-  input_nonce mid high
+  input_nonce (ans := ans) mid high
 
 #print axioms input_half
 #print axioms input_quarter
