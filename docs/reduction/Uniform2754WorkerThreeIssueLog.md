@@ -26,6 +26,15 @@ tables. Sections 4–6 give the mask condition, a construction and
 the log argument. Completeness, failure laws and agreement
 of public histories enter at different steps.
 
+**Build scope.** These are paper implications with source
+references. At this pin the
+[build warning](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a5260b9df4abb06ec4d0acdbef39b85aed0f19d2/src/Uniform2752MachineTransferGame.lean#L30-L35)
+says that `Uniform2754FinalGame21` reaches excluded tables.
+The public smoke check therefore does not check this use of
+`eager` or the importing module with `winChance` and
+`trialStep_mean`. [The all-message equivalence file](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a5260b9df4abb06ec4d0acdbef39b85aed0f19d2/src/EveryMessageUniv.lean#L1-L5)
+also carries the author's `UNTESTED` label.
+
 ## 1. One deletion before change of measure
 
 Let s be `images2752`, pg its
@@ -56,8 +65,13 @@ and [the value of `FAILURE`](https://github.com/bramcohen/shrincsplus-ring-golf/
 
     Pr_{h uniform on D}[¬All(sk,H)] ≤ 2^−128                         (1)
 
-separately at each sk. Indeed the table law has total mass one.
-The complement is taken **after** the universal quantifier.
+separately at each sk. For this complement step use
+[`tsum_probOutput_tableDraw`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a5260b9df4abb06ec4d0acdbef39b85aed0f19d2/src/Alias29ColumnContest.lean#L231-L237).
+The finite table law has total mass one. Split its mass into
+the event and its complement. Since the first has mass at
+least `1−FAILURE` and `FAILURE = 2^−128 ≤ 1`, the second has
+mass at most `FAILURE`. The complement is taken **after**
+the universal quantifier.
 Here are the two changes of law justifying that comparison.
 
 1. For the fresh oracle in the premise,
@@ -82,19 +96,46 @@ argument uses no distribution of an oracle conditional on a
 player transcript. There is no factor for the number of
 messages or for how many times one is signed.
 
+**Honest fields lemma (paper).** Let `s = submission kg sg vf`.
+For the same types and parameters as in
+[`certificate_of_paths`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a5260b9df4abb06ec4d0acdbef39b85aed0f19d2/src/Assembly2752.lean#L76-L104),
+take just
+
+    k : KeyEvidence s A
+    m : MachineEvidence s Salt Body ordinary
+    a : AverageEvidence s.
+
+Then `s.Completeness ∧ s.CompressionBudgets`.
+
+**Proof.** Factor out lines 85–101 of that theorem. From
+`k.path,k.fits` use `Keygen.total_and_terminates` for the
+key result. Use `fixed_candidate_limits` on `m.verify_room`
+and the closed paths of `m.verify_path`. This supplies the
+cycles input of `Issued.verify_sign`. The room inequality
+follows by adding 293410 to `m.verify_room` and comparing
+with the instruction limit. The wire, query, acceptance,
+issue and verification fields of m thus give `agree`.
+For each sk use the budget equivalence of `k.path sk`
+with `k.fits,k.covers sk,k.cost sk` for the key moment.
+Split on `a.failures`.
+
+* In the direct case use `completeness_of_lost_key_run`
+  with the key result, `agree`, `a.key` and the given tail
+  and budget. Pair the key moment with `signMoment_le_direct`
+  followed by `(a.model sk).direct` in `compressionBudgets_iff`.
+* In the split case use `honest_fields_of_average` with
+  that key moment and model, the key result, `agree`,
+  `a.lost,a.eK,a.key` and the small, cover and early bounds.
+
+This proves both conclusions without a security hypothesis.
+
 **Assembly.** Give this version of the security implication
 the additional argument `complete : s.Completeness`.
-[`certificate_of_paths`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a5260b9df4abb06ec4d0acdbef39b85aed0f19d2/src/Assembly2752.lean#L76-L104)
-takes security as an input and proves completeness internally.
-For a caller of that theorem, first derive `complete` separately
-from its same k,m,a. Repeat lines 85–101 through `honest.1`,
-using the direct or split case of `a.failures`. Neither the
-construction of `key` and `agree` nor either case uses security.
-Apply the new implication to `complete` and supply the resulting
-security proof to the unchanged certificate theorem. Equivalently
-factor the honest derivation out once. This changes the input
-of the security proof, without using a projection from the
-certificate being constructed.
+Take the first component of the preceding lemma from the
+same k,m,a *before* applying `certificate_of_paths`. Pass
+`complete` to the security implication and the resulting
+security proof to the unchanged certificate theorem. No
+projection from the certificate being constructed is used.
 
 At fixed sk write w(h) for
 [`winChance`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a5260b9df4abb06ec4d0acdbef39b85aed0f19d2/src/Uniform2752MachineTransferGame.lean#L62-L66),
@@ -223,7 +264,12 @@ The room for an additional loss beside `1/2^132` is exactly
 as a direct increase of the inner price in `pay_limit`.
 This explains the use of `mixed_horizon_fixed` for the last
 step. The original Store top premise would be too restrictive.
-This last assembly is on paper.
+The X continuation for `transferAtKey` and `idealEqTrial`,
+the new implication with its completeness argument, and
+the bridge (2)–(4) to this final arithmetic are all paper
+steps. At this pin
+[`transfer_of_machine`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a5260b9df4abb06ec4d0acdbef39b85aed0f19d2/src/Uniform2752MachineTransferGame.lean#L124-L147)
+still uses the tree test and the deletion `717/2^142`.
 
 For `Q−2 > 2^127` the desired bound follows from total mass one.
 Section 3 covers `Q < 3`. The comparisons and receipts above are
@@ -254,8 +300,13 @@ Here are their bounds through the first parent.
 
 The following argument is needed because
 [`Runs`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a5260b9df4abb06ec4d0acdbef39b85aed0f19d2/src/LeafMarkPlain.lean#L27-L45)
-records the block count. To also count calls, strengthen each
-prefix by recording the difference of the call counts
+records compression blocks. Each call consumes at least
+one block, so the two Lean prefix totals only give the
+**upper** bound 380724 on calls in those prefixes. They
+cross-check the arithmetic below. The **lower** bound uses
+the following paper strengthening and the itemization into
+one-block calls. Strengthen each prefix by recording the
+difference of the call counts
 between its entry and exit, with arbitrary remaining fuel. On
 `Runs m H s t i j b` this difference is the count for the first
 i instructions. Indeed set the continuation fuel to zero. The
