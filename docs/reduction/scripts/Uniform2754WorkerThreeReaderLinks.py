@@ -1,11 +1,85 @@
 """Exact price and order checks for WorkerThreeReaderLinks.
 
-Python 3.11+, assertions enabled. Uses only synthetic two-symbol links.
+Python 3.11+, assertions enabled. Tests synthetic links and HT3 limb packing.
 """
 
+import argparse
 from collections import Counter
 from fractions import Fraction as F
 from itertools import permutations, product
+from pathlib import Path
+import sys
+
+
+def key_requests(source):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from Uniform2754WorkerThreeSignerVisit import Keygen
+
+    vm = Keygen(source)
+    vm.x[3], vm.x[17], vm.x[18] = 0xB2000, 0x20000, 0x20100
+    vm.put(vm.x[3], 0x1020)
+
+    def check(x, y, miss=False):
+        vm.put(vm.x[17], x, 16)
+        vm.put(vm.x[18], y, 16)
+        vm.put(vm.x[17] + 16, 1)
+        vm.put(vm.x[18] + 16, 1)
+        calls = []
+        a = x + (y << 128)
+        b = a ^ ((1 << 256) - 1)
+
+        def reply(packet):
+            calls.append(packet)
+            return (a, b, 0)[len(calls) - 1]
+
+        vm.run(0x1728 if miss else 0x1710, 0x10AC, reply=reply, limit=44)
+        assert calls == [
+            0x80003200 + (0 if miss else a << 128),
+            0x80003A00 + (a << 128),
+            0x280003A00 + (b << 128),
+        ]
+
+    return check
+
+
+def key_pairs(source=None):
+    check = key_requests(source) if source is not None else None
+    limb = 1 << 64
+    bound = 131 << 120
+    assert bound < limb**2
+
+    def merge(x, y):
+        assert 0 <= x < limb**2 and 0 <= y < limb**2
+        return (0x80003200, 0, x % limb, x // limb, y % limb, y // limb, 0, 0)
+
+    def decode(packet):
+        data = b"".join(w.to_bytes(8, "little") for w in packet[2:6])
+        return int.from_bytes(data[:16], "little"), int.from_bytes(data[16:], "little")
+
+    for i in range(256):
+        x, y = (1 << i) % limb**2, (1 << i) // limb**2
+        request = merge(x, y)
+        assert request[2 + i // 64] == 1 << (i % 64)
+        assert decode(request) == (x, y)
+        if check:
+            check(x, y)
+    assert decode(merge(0, 0)) == (0, 0)
+    pairs = set()
+    for r, low in product(range(131), (0, (1 << 120) - 1)):
+        x = (r << 120) + low
+        y = bound - 1 - x
+        assert x < bound and y < bound
+        assert decode(merge(x, y)) == (x, y)
+        assert decode(merge(y, x)) == (y, x)
+        if check:
+            check(x, y)
+            check(y, x)
+        pairs.add((x, y))
+    assert len(pairs) == 262
+    print("HT3 merge", 256, "bit positions,", len(pairs), "boundary pairs in both orders")
+    if check:
+        check(1, bound - 1, miss=True)
+        print("Keygen root traces", 256 + 2 * len(pairs) + 1)
 
 
 def bounds():
@@ -251,6 +325,9 @@ def sampling():
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--image", action="store_true", help="read KeygenImage2752.lean on stdin")
+    key_pairs(sys.stdin.read() if parser.parse_args().image else None)
     bounds()
     histories(2)
     histories(3)

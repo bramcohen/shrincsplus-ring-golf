@@ -282,6 +282,56 @@ has kind 2, layer 3 and height 8, distinct
 from all lower HT3 parents by
 [Upper verifier trace §6](Uniform2754WorkerThreeUpperTrace.md#6-parents-and-the-next-input).
 There is no overlap with either double stage.
+
+**Which pair is in the key packet.** For the 2,752-byte
+images both operands are 128 bits. The
+[value of a search tree in FieldTree.Sr](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/Alias29SrSpec.lean#L67-L78)
+does have the wider [FieldTree.Node](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/Alias29TreePackets.lean#L6-L12)
+type. That representation does not specify the operands at
+the key call. Here is the full path at revision `4c32b783`.
+
+* [RootPackets](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/KeygenRootPackets.lean#L12-L20)
+  opens [Startup](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/Alias29PkQueries.lean#L6-L17). Its
+  [Pair and Nodes](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/KeygenRootPackets.lean#L62-L68) give two
+  `BitVec 128` values and register pairs x12,x13 and x15,x16.
+  At the selected pointers
+  [TopCall.node and pair](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/TopReturn2752.lean#L91-L102)
+  concatenate exactly the word at offset 8 above the word
+  at offset 0. The left pointer is x17 and the right is x18.
+  These are the [two chosen pointers](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/HT3RootReturn2752.lean#L25-L30)
+  in the [final child choice](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/HT3FinalPair2752.lean#L23-L25).
+  The [signer return](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/TopReturn2752.lean#L189-L199) preserves
+  both pointers. The [keygen return](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/TopReturn2752.lean#L210-L224)
+  calls `Pk.root` on that pair, or on (0,0) on a miss.
+* This also retains the full mathematical child values.
+  Both root children are nonroot joins. By
+  [Selection §3.1](Uniform2754WorkerThreeSelection.md#31-leaves-and-joins) their projection
+  from an answer a is
+  `(a mod 2^120) + 2^120 · (word₂(a) mod 131)`.
+  This lies in [0,131·2^120), strictly below 2^128.
+  The three header bits in the first kind-1 packet belong to
+  the input triple at a tip. They are never additional bits
+  of either join result.
+* On the submitted side the last
+  [parent value and bound](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/VerifierParentBranch.lean#L65-L73)
+  give the same range for x. The
+  [entry and order](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/VerifierTopSteps.lean#L18-L30) use
+  x20,x21 and the parity of x22. The
+  [verifier pair](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/VerifierTop2752.lean#L10-L26) orders x
+  with `BitVec.ofNat 128 (candidate q m x pk)`. The
+  [continuing branch](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/VerifierTop2752.lean#L38-L44)
+  requires the candidate below 131·2^120 too. The rejecting
+  branch makes no key request. See also
+  [Upper verifier trace §§6–7](Uniform2754WorkerThreeUpperTrace.md#6-parents-and-the-next-input).
+
+Finally [merge_call](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/KeygenRootPackets.lean#L196-L201)
+uses [Pk.merge](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/Alias29PkQueries.lean#L19-L29). By
+[query_word](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/Alias29Query.lean#L72-L77), equality of these
+packets gives equality of words 2,3,4,5. If they are
+a,b,c,d, the ordered operands as naturals are exactly
+`(a + 2^64 b, c + 2^64 d)`. This proves injectivity on
+the required pairs. No equality of arbitrary 129-bit
+tree values is inferred from four limbs.
 Put `N=2^128` and `M=floor(N/5)`. By
 [the final comparison](Uniform2754WorkerThreeUpperTrace.md#7-root-and-exit)
 the terminal test can be on the fixed value
@@ -442,9 +492,9 @@ consequences off the reader hits and (4).
 
 1. At the key a different ordered pair would
    start on a free merge and stay free, which
-   has just been excluded. The merge packet
-   reads the ordered pair in full, so that
-   pair agrees.
+   has just been excluded. Equality of merge
+   packets determines the two 128-bit operands
+   in order by §3.2, so the pair agrees.
 2. At a double leaf the starting request must
    be the prescribed one at its nonce, hence
    uses the actual ordered triple. The successor
@@ -549,8 +599,8 @@ Neither later lower choices nor the decoder consult w.
 final endpoints, the tree records (including whole frozen
 blocks) and the three key replies. This projection omits
 the hidden sources H, their chain packet locations and the
-assembled table. Make a partial map on the linked classes
-using only this projection.
+chain table assembled in [Upper law §2](Uniform2754WorkerThreeUpperLaw.md#2-draw-the-chains-before-locating-their-replies).
+Make a partial map on the linked classes using only this projection.
 
 1. Begin at HT3. Its triples use just the exposed endpoints.
    In the order of [Upper law §3.1](Uniform2754WorkerThreeUpperLaw.md#31-blocks-and-inputs),
@@ -574,8 +624,8 @@ using only this projection.
    map. By §5.1 the domain on these classes is exactly the
    fixed set, including discarded examinations. On a linked
    packet outside the domain use the free rule. This proves
-   the decision factors through the projection even though
-   the larger conditioning variable P includes H.
+   the linked-class decision factors through the projection,
+   even though the larger conditioning variable P includes H.
 
 At a linked first public read the channel returns r's full
 word at an examined packet, the corresponding
@@ -606,8 +656,12 @@ different matter. Any actual query there has the table's
 value, hence w′(a) at a free a, at any time. No claim is
 made that the service simulates arbitrary failed private
 runs. On honest successes the record comparison in §5.3
-identifies completed examinations. Completed misses lie
-outside the successful cylinders and hence in frozen blocks.
+identifies completed examinations. Completed misses at the same
+input lie outside the successful cylinders and hence in frozen
+blocks. Indeed an extension of a successful record would agree
+with its witness on the common requests, so the comparison of
+[a completed zero with a one](Uniform2754WorkerThreeUpperLaw.md#32-which-records-to-use)
+would force their return flags to agree.
 
 At each step s let jₛ be its address if it is the first public
 read of a free cell anywhere in the service. Otherwise leave
@@ -672,9 +726,11 @@ Now take a matching submitted path at such a site, on the
 common prefix, off the charges and exceptions of §§3–5.
 A free first request would stay free unless one of the
 intermediate equalities occurred. An all-free match would be
-charged in order or counted out of order. Thus the key pair
-agrees. At a double tip the first request is the prescribed
-one at that nonce and its full answer forces the prescribed
+charged in order or counted out of order. At the key, therefore,
+the submitted merge is the prescribed merge. Section 3.2
+recovers both full HT3 child values in order. At a double tip
+the first request is the prescribed one at that nonce and
+its full answer forces the prescribed
 second request. It belongs to a completed examination. Its
 projected match gives precisely the selected entry by
 [Selection §6](Uniform2754WorkerThreeSelection.md#6-repeats-and-identification-on-the-examined-part). In a descent this
@@ -698,6 +754,33 @@ of `w=tₙ τ(l)` and `X∈[c,1]`, as well as (3),
 the coefficient of (4), the residue count and
 the aggregate inequalities in §5. It uses
 exact rational arithmetic.
+
+The limb check decodes the merge payload bytewise. It tests
+the zero pair, each of the 256 individual bit positions and
+262 pairs in both orders. For the latter use both endpoints
+of the low 120 bits for every residue 0 through 130 in the
+first operand and its complement within the node range in
+the second. The argument for every pair is in §3.2.
+
+For an additional check on the emitted instructions run
+
+```sh
+git show 4c32b783b59e7d957bd8ee69056791dbafce6b78:src/KeygenImage2752.lean |
+  python3 -IB scripts/Uniform2754WorkerThreeReaderLinks.py --image
+```
+
+This uses the [signer replay](Uniform2754WorkerThreeSignerVisit.md#6-replays-across-invocations) interpreter on
+the [keygen image](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4c32b783b59e7d957bd8ee69056791dbafce6b78/src/KeygenImage2752.lean#L1-L23).
+Start at the selected loads at PC `0x1710` with unrelated
+nonzero words after both operands. Check the exact three
+packets through the return to `0x1020` and the last HASH
+at `0x10a8`. Use the 256 single bits and both orders of the
+262 pairs, and start one further run on the miss path at
+`0x1728` with nonzero operands in memory. All 781 runs must
+give the specified merge, with zero nodes on a miss, and
+two successive repeats carrying the complete synthetic replies.
+This is a check of the return and packet code only. It assumes
+the indicated entry state for each run.
 
 For an order check take two addresses at each
 stage. For every choice of links to one of the
