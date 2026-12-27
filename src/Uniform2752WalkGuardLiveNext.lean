@@ -50,6 +50,7 @@ theorem live_next (W : Occupancy) (q a b late : Nat) (M : WarmCore.Cube) (hq : q
           Packet.fee o.1 (dot o.1 (Intake.entries (Flow.sample W q a b) o.1 o.2.1 o.2.2.1
             o.2.2.2.1 o.2.2.2.2) (fun n t => Packet.join (M o.1 n t) o.1)) := by
         simp only [hR, rows, Flow.price, Flow.memo_eq, pairs]
+        rfl
       rw [e]
       have e2 : 2 * o.1 + 2 = Shadow.width o.1 := by unfold Shadow.width; omega
       rw [e2]
