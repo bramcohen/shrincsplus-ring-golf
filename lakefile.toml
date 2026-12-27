@@ -3441,6 +3441,7 @@ globs = [
   "SignSaveTopStep",
   "SignSavedPath",
   "SignSeed2752",
+  "SignSeekPrefixInputs",
   "SignSelectedSetup",
   "SignSharedLinks",
   "SignStartInvariant",
