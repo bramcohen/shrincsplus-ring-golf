@@ -3495,6 +3495,7 @@ globs = [
   "SignVisitPrefix",
   "SignVisitRoute",
   "SignVisitRun",
+  "SignWinningMarks",
   "Signal",
   "Signing131",
   "Signing2755",
