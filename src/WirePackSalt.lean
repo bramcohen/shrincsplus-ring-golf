@@ -76,8 +76,8 @@ theorem salt_pack_cast {k : Fin 4} (sig : Wire.Sig2752 k) :
 theorem answer_pack (h : Hash) {k : Fin 4} (sig : Wire.Sig2752 k)
     (input : ShrincsGolf.Input size .verify) (hin : input.2.2 = Wire.pack sig) :
     answer h input = h (msg ((sig.salt.val : Nat) : Contest.SaltWire.Salt) input.1) :=
-  answer_eq h input _ ((congrArg (fun z => SaltReader.salt z 0 64 64 28) hin).trans
-    (salt_pack_cast sig))
+  (answer_def h input).trans (congrArg (fun c => h (msg c input.1))
+    ((congrArg (fun z => SaltReader.salt z 0 64 64 28) hin).trans (salt_pack_cast sig)))
 
 #print axioms salt_pack_cast
 #print axioms answer_pack
