@@ -30,6 +30,38 @@ def bank():
         return E.unpack(root, "EBankDefs", "sharedRawRankGroup")
 
 
+def entries(offset, helper, target):
+    # Subtract twice the target site before testing either child.
+    used = sends = added = 0
+    for bit in (3, 2, 1, 0):
+        b, c = helper >> bit & 1, target >> bit & 1
+        child = (2 * offset + b) % 2049
+        other = (2 * offset + 1 - b) % 2049
+        added += (child < 2) - (offset == 0)
+        if offset and (child < 2 or other == 1 - c):
+            used += 1
+            if child >= 2:
+                sends += 1
+        offset = (child - c) % 2049
+    return used, sends, added
+
+
+def check_entries():
+    rows = Counter()
+    for x, b, c in product(range(2049), range(16), range(16)):
+        m, e, a = entries(x, b, c)
+        assert 0 <= e <= m <= 1 and m == e + a
+        rows[m, e, a] += 1
+    assert set(rows) == {(0, 0, 0), (1, 0, 1), (1, 1, 0)}
+    # One center and two labelled sends at time 12 on the zero route.
+    x = (2**12 + 1027) % 2049
+    assert x == 1025
+    block = [entries(0, 0, 0)] + [entries(x, 8, 0)] * 2
+    m, e, a = map(sum, zip(*block))
+    assert (m, m - min(1, e), a) == (2, 1, 0)
+    print("Physical blocks", sum(rows.values()), sorted(rows.items()))
+
+
 def check_bins():
     bins = {}
     for n in sorted({n for _, n in R.S.W.BOOKS}):
@@ -285,6 +317,7 @@ def check(shape, shared, bins):
 
 
 def main():
+    check_entries()
     bins = check_bins()
     shared = bank()
     assert R.L.SHAPES == ((0, 4), (1, 3), (1, 2), (1, 1), (2, 0), (3, 0))

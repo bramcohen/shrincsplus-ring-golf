@@ -28,13 +28,26 @@ Require k + m ≤ 8 and m ≤ 4. Use exactly one of these rows.
 | Role | sw | sh | Further restriction |
 |---|---|---|---|
 | 0 | false | false | none |
-| 1 | true | false | A,L empty and W has size 1 |
+| 1 | true | false | W has size 1 |
 | 2 | false | true | L has size 1 |
 
-Call this condition on the three rows `RoleModeMatch`. In
-particular `RankStepHolds`, the assertion (1) with these
-hypotheses, **excludes** role 1 with m > 1. The extra 36 groups
-in §4 only test the extension in §3.1.
+Call this condition on the three rows `RoleModeMatch`. For
+`RankStepHolds`, the assertion (1) under these hypotheses,
+role 1 requires exactly one older entrant. Indeed
+[normalizedRate](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2754ChainHistoryGroupRates.lean#L20-L29)
+with sw true and sh false weights just that label at date 0.
+The free labels and any fresh labels have the ordinary rate.
+
+The caller can impose the stronger condition A,L empty in
+role 1. [spikeW in subtotal](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2754ChainHistoryGroupRates.lean#L66-L79)
+requires all three sizes (0,1,0). In
+[rawOffersExact](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2752FinalPProductCellCommonV2.lean#L54-L89),
+t counts selections from the free and older labels, l counts
+fresh selections, and m = t+l. The only role 1 term comes
+from t = 1, l = 0 and the older summand. All other retained
+selections use role 2 when l = 1 and role 0 otherwise.
+This accounts for 217 groups under the stronger restriction.
+The local statement also covers the other 36 groups in §4.
 
 Use only role 0 when g < 4 or m = 0. Take any d in {0,1,2,3},
 initial lane r in 0,…,48 and natural shift v. At h = 0 require
@@ -88,6 +101,89 @@ The right side uses precisely
 [laneMix](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2752FinalPProductStore.lean#L134-L135) with a page that ignores
 its block and state arguments. A single d is fixed before the
 left sum, including all its alternative activation dates.
+
+### 1.1 Why a send advances the bin
+
+The exponent here comes from
+[blockThetaV2](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2752FinalPCstDefsV2.lean#L33-L51).
+Take a physical realization of the picks and give every label
+outside P a dark run. In
+[suffixEntries](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2752FinalPCoreQuotaV2.lean#L59-L66)
+let Aₕ be the sum of `added` at the four target parents of block h.
+Peeling h from the interval [h,11) gives
+
+    suffixEntries(h) = Aₕ + suffixEntries(h+1).
+
+There are three counts that can occur at this step. By
+[eventUsed and eventExtra](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29ContactsPhysicalRun.lean#L16-L48),
+the labels used in the block are exactly the nondark labels
+off center at its start, and the extra labels are exactly the
+[wide runs](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29ContactsSegment.lean#L18-L24).
+That is m used labels and e sends. A send's chosen child hits
+neither target child. Its other child hits the unchosen target
+child, which triggers [Used](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29Contacts.lean#L21-L28) but adds no
+incoming label. Thus
+[blockLabels](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29Contacts.lean#L175-L180) reads
+
+    m = Aₕ + e,            2^(−Aₕ) = 2^(e−m).
+
+The intermediate [charge](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29Contacts.lean#L182-L187) subtracts at most
+one send, and [ChainBins.arrivals](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2754ChainBins.lean#L34-L37)
+counts all m tolls. All m enter nextLane
+in [ChainBins.row](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2754ChainBins.lean#L85-L91). Replacing Aₕ
+by m at fixed lane and bin can only increase the payment
+for a decreasing continuation with the same clamp.
+Inequality (1) bounds the Product row defined here. It makes
+no claim about that larger payment. A send's radius affects
+the exit in §3.1, independently of this exponent.
+
+To see the lane sign, fix the remaining amount z′ ≥ 0.
+By [futureStep](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29ContactsStrip.lean#L44-L51),
+[frameValue](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29ContactsPhysicalRun.lean#L80-L87) and
+[mass](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29Lanes.lean#L14-L17), the current amount inside
+[the suffix fee](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2752FinalPCstDefsV2.lean#L42-L52) is z′ F/N.
+Apply [binFee](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2752FinalPProductEventsV2.lean#L356-L362).
+The term at j has weight bin(N,F,j)/(2048 N) and multiplies
+the threshold by 2^j. When the suffix stays occupied,
+factor out the common terminal count, next suffix power
+of two and next [stageFactor](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2752FinalPCoreQuotaV2.lean#L68-L75).
+The current stage contributes σ₀(i) at h = 0, χ at h = 3
+and one otherwise, relative to the next stage. Expand σ₀
+by [fee_sigma0_split](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2752FinalPProductEventsV2.lean#L427-L436).
+At h = 3 take one term of the separate quota comparison with
+dyadic shift v. Elsewhere use v = 0. For each such term
+the threshold multiplier on the input lane is
+
+    2^j · 2^(e−m) · 2^s · 2^v = 2^(j+e−m+s+v).
+
+By [laneTheta_cl_le](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2752FinalPProductEventsV2.lean#L480-L485)
+the clamped successor threshold is at most this threshold.
+The [fee decreases with the threshold](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2752FinalPDiagLemmas.lean#L54-L58),
+so the read at cl(r,j+e−m+s+v) suffices.
+This argument uses a common nonnegative factor throughout
+and never divides by the terminal count or stage factor.
+
+If a later time is missing from the suffix, the current and
+next full-route tests both fail and all successor lanes then
+have physical threshold zero. If the current block itself
+fails [retention](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2754ChainBins.lean#L65-L78),
+[fullFrom](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29ContactsPhysicalRun.lean#L102-L108) fails now.
+Taking lane zero next gives the exact linear coefficient F/N
+by [fee_zero](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2752FinalPDiagLemmas.lean#L45-L46).
+For r = 0 the retained form reduces to the same payment by
+the tent sum. The local inequality treats v as given. The
+[quota comparison](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2752FinalPProductPairsV2.lean#L2870-L2888) and the bound
+on the remaining continuation are separate uses of the physical law.
+
+For a concrete check take the target at 0 following zero bits,
+one copy of it and two labels that start at 1. Give each of
+the latter the first twelve bits encoding 1027, then 1000.
+The [step rule](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29Population.lean#L10-L11) puts them at
+(2^12+1027) mod 2049 = 1025 at time 12. Both send and
+then stay silent in this block. It is retained, with arrivals
+2, charge 1 and A₃ = 0. The contribution j+e−m is j.
+See also [Product events §1](Uniform2754WorkerThreeProductEvents.md#1-three-counts-in-a-block)
+and [its physical row](Uniform2754WorkerThreeProductEvents.md#4-one-physical-row).
 
 ## 2. A necessary and sufficient finite test
 
@@ -155,9 +251,8 @@ In role 2 any older entrants are ordinary because sw is false.
 Thus permuting the labels to place the marked one first gives
 a bijection of pick and word tuples preserving each weight and
 the coordinate maximum. There is no factor m for choosing the
-marked label. It was specified in the roster. The same calculation
-also works with one marked older and m−1 ordinary free entrants
-for m > 1, which extends role 1 beyond §1.
+marked label. It was specified in the roster. In role 1 the
+m−1 unmarked labels can be any mixture of free and fresh.
 
 Use formal variables X for .two and J for .one in the count,
 and Z for a send. A survivor carries neither exit variable.
@@ -171,6 +266,9 @@ following date. By [atSlot](https://github.com/bramcohen/shrincsplus-ring-golf/b
 [the live test](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29ContactsEvents.lean#L14-L25) these survivors
 are exactly the labels live at 3. Hence i = k + m − a − c,
 also by [conservation](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2754ChainActiveShape.lean#L35-L48).
+The parameter names of [destCounts](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2754ChainActiveShape.lean#L27-L38)
+run in the opposite order. Its first count after the size is
+.one and the second is .two, so use `destCounts (k+m) c a`.
 Both the shift mixture and the test for an end survivor are now
 fixed by the exit coefficient.
 
@@ -240,8 +338,11 @@ Here are the details connecting
 [Product steps §5](Uniform2754WorkerThreeProductSteps.md#5-counting-the-detailed-rows) to this left side.
 Read each word using [word and digit](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29Alphabet.lean#L6-L7).
 At coordinate d let T_d be one plus the largest digit attained.
-Replace offers above T_d by T_d. This preserves comparison with
-every digit since [cap](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29PathWord.lean#L8-L11) bounds them.
+For a raw offer w set w′ = min(w,T_d). Every target digit u
+satisfies u < T_d, so u < w iff u < w′. This includes w = 0.
+Taking the maximum over labels commutes with the clip because
+it is increasing and fixes zero. Each digit is at most the cap,
+so T_d ≤ cap+1 by [cap](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29PathWord.lean#L8-L11).
 In particular, an unconditional offer of cap+1 always becomes T_d.
 By [offerAt](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29Synthetic.lean#L9-L11),
 [select](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29RowAtom.lean#L14),
@@ -261,8 +362,21 @@ The [admitted count](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d
     H(x) = Σ_{j=0}^11 bin(N,F(x),j) Z^j,
     Δ_d H(x) = H(x) − H(x + unit_d),
 
-extending by zero above the box. Four telescoping sums give
-H(y) = Σ_{x≥y} Δ₀Δ₁Δ₂Δ₃ H(x). For each x the condition y ≤ x
+extending H by zero above the box. On such functions write S_d
+for summing x_d from y_d through T_d, leaving the other three
+coordinates fixed. Then S_d Δ_d G equals G evaluated at y_d
+minus G at T_d+1. The latter vanishes even after differences
+on any other axes. In particular at y_d = T_d the sum has just
+one term. Operators on distinct coordinates commute.
+Eliminating one coordinate at a time gives
+
+    Σ_{y≤x≤T} Δ₀Δ₁Δ₂Δ₃ H(x)
+      = S₁S₂S₃ Δ₁Δ₂Δ₃ H(y₀,x₁,x₂,x₃)
+      = S₂S₃ Δ₂Δ₃ H(y₀,y₁,x₂,x₃)
+      = S₃ Δ₃ H(y₀,y₁,y₂,x₃) = H(y).
+
+The sums are signed polynomial sums, so this identity holds
+coefficient by coefficient. For each x the condition y ≤ x
 now factors over labels. For a half-open interval [l,j), let
 C(l,j) count whole words passing those digit bounds only.
 In particular C(l,l) = N. No independence of digits is used.
@@ -392,7 +506,18 @@ the pinned revision, with the same alphabet.
 python3 -IB scripts/Uniform2754WorkerThreeRankStep.py
 ```
 
-The [check](scripts/Uniform2754WorkerThreeRankStep.py) computes
+The [check](scripts/Uniform2754WorkerThreeRankStep.py) first
+verifies the exponent in §1.1 at all 2049 relative starting
+sites and all 16² pairs of four-bit strings. At each date
+subtract twice the target site from both child coordinates
+modulo 2049. The target children are then 0 and 1. The chosen
+helper child contributes one if it lands in this pair, less
+one if its parent is central, exactly the per-label difference
+in [added](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29Tree.lean#L8-L9). The 524,544 cases give
+523,008 unused labels, 1,024 incoming labels and 512 sends.
+It checks the two-send example too.
+
+The replay computes
 the local factors in a second way. For each run it evaluates
 the four slot events, including the live and central predicates,
 and both atom boosts. For each **individual** word it constructs
@@ -449,21 +574,23 @@ including absent exits. In addition check that the decoded bank
 has no entries outside the computed support. Thus a test does
 not disappear just because an edge is absent.
 
-| Groups in §1 | Groups | Nonempty | Including profiles | Exits including zeros | Stored edges | Prefix tests |
+| Group selection | Groups | Nonempty | Including profiles | Exits including zeros | Stored edges | Prefix tests |
 |---|---:|---:|---:|---:|---:|---:|
 | Shape 0 | 9 | 8 | 9 | 165 | 156 | 3,465 |
 | Shape 1 | 35 | 30 | 35 | 790 | 580 | 16,590 |
 | Shape 2 | 35 | 30 | 35 | 790 | 580 | 16,590 |
 | Shape 4 | 69 | 65 | 147 | 1,579 | 1,480 | 72,534 |
 | Shape 5 | 69 | 65 | 147 | 1,579 | 1,480 | 72,534 |
-| Total | 217 | 198 | 373 | 4,903 | 4,276 | 181,713 |
-| Extra role 1 | 36 | 36 | 36 | 922 | 862 | 19,362 |
+| With role 1 restricted to m = 1 | 217 | 198 | 373 | 4,903 | 4,276 | 181,713 |
+| Role 1 at m > 1 | 36 | 36 | 36 | 922 | 862 | 19,362 |
 | Entire bank | 253 | 234 | 409 | 5,825 | 5,138 | 201,075 |
 
-The group counts can be checked directly. With m from 0 to 4
+The replay prints the narrower count as `Roster`, the
+additional role 1 cases as `extra` by shape and the full count
+as `All`. The group counts can be checked directly. With m from 0 to 4
 there are 9+8+7+6+5 = 35 pairs (k,m). Shapes 4 and 5 each
-add 8 pairs for role 1 and 26 for role 2. The extension adds
-7+6+5 = 18 per shape. Each role 2 group gets four profile tests,
+add 8 pairs for role 1 at m = 1 and 26 for role 2. Role 1 at
+m > 1 adds 7+6+5 = 18 per shape. Each role 2 group gets four profile tests,
 including the zero group k = 0, m = 1. The 19 empty groups are
 the five empty rosters, eight groups of shapes 1,2 with k = 0
 and m > 0, and six of shapes 4,5 with k = 0, m = 1.
