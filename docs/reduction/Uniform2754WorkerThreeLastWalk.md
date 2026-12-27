@@ -29,10 +29,27 @@ after calculating each price.
 
 ## 1. From measured to eight subtotals
 
-For q from 20 to 28 take t.val = q−1. By
-[joined](../../src/Uniform2754ChainRadiusProofJointShiftLightJoined.lean) 67–86 the quantity to bound here is
-`measured t` itself. Use [grid and validated](../../src/Uniform2754ChainWarmProofTraceReady.lean)
-34–38 and the identifications of [Walk §1](Uniform2754WorkerThreeWalk.md).
+Put q = t.val+1. The conclusion needed in §3 is an upper
+bound on `joined t`. The two load ranges have different inputs.
+
+* **6–19.** [joinedBound](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainRadiusProofJointShiftLightJoined.lean#L67-L108) already gives the Lean reduction
+  from `measured t` to the sum of eight subtotals at the
+  published settings. For each q the source supplies
+  [flight6](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainRadiusProofJointShiftLightSmallUse6to7.lean#L41-L42) through [flight19](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainRadiusProofJointShiftReplayQ19.lean#L93-L94) by
+  [flightUpper](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainRadiusProofJointShiftLightTop.lean#L97-L103) with [validated](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainWarmProofTraceReady.lean#L34-L38), the
+  corresponding check and readiness proof. Applying
+  [entire](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainRadiusProofJointShiftLightTotal.lean#L146-L162) finishes the reduction.
+  The numerical bound on **the sum of the eight subtotals**
+  is the paper input here.
+* **20–28.** [joined](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainRadiusProofJointShiftLightJoined.lean#L86-L88) is `measured t` by definition.
+  The [last nine branches](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainRadiusProofJointShiftLightJoined.lean#L109-L117) use `le_rfl`.
+  Here the paper input is a numerical bound on
+  [measured t itself](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainRadiusProofJointShiftJoined.lean#L32-L45). Equation (1) below is one way
+  to obtain it. Any direct upper bound on this quantity
+  also suffices.
+
+For the last nine loads use the grid above and the
+identifications of [Walk §1](Uniform2754WorkerThreeWalk.md).
 For width u and weight w = `weight(u,q)` in
 [SixInputs](scripts/Uniform2754WorkerThreeSixInputs.py), choose
 
@@ -59,18 +76,24 @@ the published settings through load 19 and computes the two
 ceilings above for loads 20–28. Section 5 checks the agreement
 at 19. The high-load argument uses its own H throughout.
 
-For a Lean implementation the public
-[LateFlight.flight](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d1a4f5dd9f9f053e66d058ce92e3da28cd77d9e6/src/Uniform2754LightFlight.lean#L72-L85)
-would supply `Check` from nine checked streams, and
-[Sources.joined_large_of_charges](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d1a4f5dd9f9f053e66d058ce92e3da28cd77d9e6/src/Uniform2754LightLargeTickets.lean#L25-L50)
-would use that same choice with the prefix and charge proofs.
-Both files are labelled untested at this revision. The
-load-20 to load-28 instances remain to be supplied. The
-[readyInvoice](../../src/Uniform2754ChainRadiusProofJointShiftLightSixTransfer.lean)
-162–166 layout assumes q≤6. The argument here uses the
-general flight bound.
+The Lean source already gives the conditional implication.
+[LateFlight.flight](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754LightFlight.lean#L72-L85) takes checked streams to
+`Check` at each of the nine loads. In
+[Sources.joined_large_of_charges](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754LightLargeTickets.lean#L20-L50) supply that
+check at the chosen thresholds, first and terminal sources,
+menu steps and prices, prefix equalities, fits, ticket charges
+and `checkedUnits`. The proof gets `ready` from the prefixes
+and fits, applies `flightUpper` and `entire`, and concludes
+`joined t ≤ ceiling / 10^9`. The load instances remain open.
+This describes the source implication, without a build claim.
 
-The source implication we use is
+Writing every guard test as in [§5](#guard-rows) takes
+9,487,009 to 14,225,868 bytes per load, or 106,334,342 bytes
+in all. Even the nonzero rows alone take 79,247,535 bytes,
+above 32 MiB. The smaller Stream input in §5 omits these
+expanded rows. Neither size is a lower bound for a proof.
+
+For the numerical proof here, the two steps are
 
     measured t  ≤  Σ_{p=0}^7 flightStage grid H t p
                 ≤  Σ_{p=0}^7 subtotal grid H t p.                  (1)

@@ -36,11 +36,11 @@ no-ticket branch of the installed rate.
   both the live and wild rows, and bounds on the table
   amounts. These conditional statements alone do not
   provide the numerical inequalities.
-* **Terminal sum t.** For loads 6–19 use [the walk estimates](Uniform2754WorkerThreeLastWalk.md#3-adding-the-prices)
-  at the stated grid and menu. For 20–28 use
-  [the final nine flight comparisons](Uniform2754WorkerThreeLastWalk.md#1-from-measured-to-eight-subtotals) against `measured`.
-  Both use numerical logs. Neither family of inequalities
-  is supplied in Lean at this pin. The two choices for
+* **Terminal sum t.** The [walk bounds](Uniform2754WorkerThreeLastWalk.md#3-adding-the-prices) require the
+  numerical value or an upper bound on the sum of eight
+  subtotals at loads 6–19, and on `measured` itself at
+  loads 20–28. The logs support these paper bounds. The
+  reductions already in Lean and the two choices at
   loads 3–5 are separated in §2.2.
 
 ## 1. Identify the rate before bounding it
@@ -161,10 +161,23 @@ of 10⁻⁹ µG are
 
     6,334,534,243 + 952,579,650,540 = 958,914,184,783.
 
-For t use [measuredBound](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRadiusProofJointShiftJoined.lean#L42-L50) on this E and [joinedBound](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c0f310491e0ac341dd9add0edce702d5c996e66b/src/Uniform2754ChainRadiusProofJointShiftLightJoined.lean#L67-L96)
-at each load. Loads 1 and 2 vanish. At 3–19 the definition
-of `joined` uses eight subtotals. At 20–28 it is `measured`
-itself, so use [the final nine flight comparisons](Uniform2754WorkerThreeLastWalk.md#1-from-measured-to-eight-subtotals) there.
+Apply [measuredBound](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainRadiusProofJointShiftJoined.lean#L42-L50) to this E. For each load
+q = i.val+1 use [joinedBound](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainRadiusProofJointShiftLightJoined.lean#L67-L117). Loads 1 and 2 vanish.
+At 3–19, `joined i` is the sum of eight subtotals at the
+published settings. In particular for 6–19 the Lean proof
+already uses `flight6` through `flight19` with
+[entire](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754ChainRadiusProofJointShiftLightTotal.lean#L146-L162). The outstanding price is for the sum.
+
+At 20–28, `joinedBound` is reflexivity. Bound `measured i`
+itself. The [last nine walk estimates](Uniform2754WorkerThreeLastWalk.md#1-from-measured-to-eight-subtotals) use the
+flight comparison for that purpose. The conditional theorem
+[joined_large_of_charges](https://github.com/bramcohen/shrincsplus-ring-golf/blob/927dd6c0deb8bed521dd1e40876579c7aa6bc0fa/src/Uniform2754LightLargeTickets.lean#L25-L50) gives the price
+from the stated checks, prefixes, menu and ticket bounds.
+The instances are still needed on that route. Writing out
+their guard rows in [the measured text format](Uniform2754WorkerThreeLastWalk.md#5-how-much-data-would-the-six-tests-need)
+alone would exceed 32 MiB. A direct estimate can bypass
+those checks.
+
 Keep [the grid and menu identifications](Uniform2754WorkerThreeWalk.md#1-what-the-calculation-evaluates) for the numerical
 inputs. The terms of [the terminal sum](Uniform2754WorkerThreeLastWalk.md#3-adding-the-prices) are as follows,
 again in 10⁻⁹ µG.
