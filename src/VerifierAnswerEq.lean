@@ -16,8 +16,8 @@ theorem answer_def (h : Hash) (input : ShrincsGolf.Input size .verify) :
 
 theorem answer_eq (h : Hash) (input : ShrincsGolf.Input size .verify)
     (c : Contest.SaltWire.Salt) (e : SaltReader.salt input.2.2 0 64 64 28 = c) :
-    answer h input = h (msg c input.1) :=
-  (answer_def h input).trans (congrArg (fun c => h (msg c input.1)) e)
+    answer h input = h (msg c input.1) := by
+  rw [answer_def, e]
 
 #print axioms answer_def
 #print axioms answer_eq
