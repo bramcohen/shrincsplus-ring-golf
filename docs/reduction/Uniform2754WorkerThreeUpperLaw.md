@@ -214,8 +214,21 @@ Use [steps 2 and 3 of the invocation comparison](Uniform2754WorkerThreeSignerVis
 with [the live frames](Uniform2754WorkerThreeSelection.md#6-repeats-and-identification-on-the-examined-part), the
 [callback](Uniform2754WorkerThreeUpperInputs.md#5-the-callback) and the
 [repeated-visit argument](Uniform2754WorkerThreeUpperInputs.md#6-repeated-visits).
-The initialization and live data at the first selection
-event agree. At a common prefix a new request is determined
+Here we use those two steps **after** triple formation,
+so the original assumption of a common key and table can
+be dropped. The tree and layer select the port setup,
+frame geometry and counter caps, with the fixed image
+parameters. A first tip uses a site, nonce and endpoints.
+A second tip also uses the first reply. A join uses
+its site and earlier ordered entries. The callback uses the
+judge address, carry, ordered root entries and counters.
+No tip, join, judge or callback packet, port setup or
+counter cap at this stage carries any key, salt or message
+data outside e and the common replies. The leaf chosen for
+marks affects private writes alone. Thus the initialization
+and live data at the first selection event agree.
+
+At a common prefix a new request is determined
 by those data and the earlier answers. If the event makes
 a request, both invocations examine that address, so the
 intersection hypothesis supplies the next answer. This
@@ -356,9 +369,34 @@ to its row.
 
 At fixed ρ,sk write
 
-    F(i) = G ∪ (all blocks strictly higher than i) ∪ J(i).
+    F₀(i) = G ∪ (all blocks strictly higher than i) ∪ J(i).
 
-If y and y′ agree there, installation and the chain inverse
+Take F = F₀ on upper rows. At an owner p use
+F(p) = F₀(p) ∪ Dₚ, where Dₚ consists of all the
+[deep packets](Uniform2754WorkerThreeDeepRead.md#21-the-independent-sources) at p, all operands included.
+These are one-block queries in D. They have low byte
+231 and row 2 through 45. They miss every owner block,
+whose only packets with this byte have row 0 or 1.
+Thus this enlargement respects [own and apart](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FailureMask.lean#L52-L60)
+and changes no upper exclusion.
+
+In detail, at fixed sk the [bank recursion](Uniform2754WorkerThreeDeepRead.md#22-one-independent-reduction-at-every-deep-location)
+starts at row 45 with σ and zero, then uses only earlier
+degrees at the same site or the two children at p in the
+next row. All children are in range by doubling below 2049
+and reduction modulo 2049 thereafter. So Dₚ gives all 8n
+row-two values. At each of the 4n sites, for each of five
+nonces, both the zero-base and actual pair in the
+[switch](Uniform2754WorkerThreeRebase.md#21-the-permutation) belong to Lₚ. Every other
+owner access, including every unary, join and layer-zero
+draw, lies in [Bₚ](Uniform2754WorkerThreePhysicalMenu.md#21-the-addresses) ⊆ J(p).
+As Lₚ ⊆ Bₚ, this covers both directions of the switch.
+For the normalized predicate in §4.1 one can even use F₀
+alone. It already has the zero-base table and asks no
+bank question. Enlarging F fixes the physical comparison
+as well and leaves this predicate unchanged.
+
+If y and y′ agree on F(i), installation and the chain inverse
 give identical endpoints since G contains every chain and
 coefficient class. The HT3 record is the same. Induction
 through the strictly higher rows now gives the same
@@ -391,7 +429,8 @@ and row below 2. Hence the
 the place read from word zero divided by 256. At
 [this layout revision](https://github.com/bramcohen/shrincsplus-ring-golf/blob/4895020199da6c7a649c48de51bc18b57653596a/src/Uniform2752MaskClasses.lean#L129-L140)
 `placeOf` covers the quarter and half classes but omits
-that case. The abstract [Layout](https://github.com/bramcohen/shrincsplus-ring-golf/blob/89fd87e75a483895bf2e04786e8222ccca884d28/src/Uniform2752FailureMask.lean#L94-L102)
+that case. The [updated placeOf](https://github.com/bramcohen/shrincsplus-ring-golf/blob/2e2123b64e7c6912a70679ccd71ca1ebd24d1e43/src/Uniform2752MaskClasses.lean#L130-L140)
+now includes all three. The abstract [Layout](https://github.com/bramcohen/shrincsplus-ring-golf/blob/89fd87e75a483895bf2e04786e8222ccca884d28/src/Uniform2752FailureMask.lean#L94-L102)
 used here requires the inclusion just specified. Extra
 same-block entries in a larger disjoint layout cause no
 change. Ignore them in the predicates and include them
@@ -452,7 +491,15 @@ include an assembled chain table as background.
 3. Use independent background, extra coefficient entries
    **by index**, high salt parts, source placeholders and
    the player tape as in [the joint construction](Uniform2754WorkerThreeJointLoss.md#22-conditioning-for-the-quote-averaging-for-the-input-fees).
-   The extra indices lie outside those needed in §2.
+   The [extra indices](Uniform2754WorkerThreeRebase.md#3-supplying-the-higher-data-before-the-key) are the complement
+   of the installed index set, determined before drawing ρ
+   or placing it at σ. For any assignment z on r such
+   indices, its conditional probability given **any**
+   supported ρ is M^(−r), by the independent extension.
+   Summing over the raw fibres under nu gives the same
+   probability given the group coefficients. Hence this
+   part of B is independent of them, including when indexed
+   values happen to agree.
    From the resulting mask and argument token use the
    actual message fibre and option laws, independent fresh
    starts and the independent tape. On unusable keys use
@@ -555,6 +602,20 @@ the key drawn in order. For the lower part use the true
 conditional record laws of step 2 above. No later draw
 selects on w. The argument includes unusable keys.
 
+The invariant for the service is that no sign or verifier
+step reads N(P) **privately**. A selected tree uses only
+dom r inside its own block. Each singleton or frozen block
+is entirely outside N(P). The key calls and every revealed
+chain word are prescribed. For the lower part use the prescribed bank and
+[owner data](Uniform2754WorkerThreeDeepRead.md#23-return-to-the-physical-bank), with the
+[payload rule](Uniform2754WorkerThreeDeepRead.md#51-a-rule-on-every-history) even on histories
+without an actual issue. A verifier query goes through the
+public channel, including on a repeat. Neither private
+calculation fills the public cache. This is an invariant
+of the service, with no simulation of an arbitrary failed
+physical signing run. The later test of `All` takes
+place outside it.
+
 Define jₛ(P,d_{<s}) to be the address of a first public
 read in N(P) at tape step s of the original service, or
 ⊥ otherwise. Set it to ⊥ on an unusable key, at every
@@ -654,8 +715,16 @@ membership. At a leaf membership gives the failed isolated
 bit on v with the specified tₚ. Thus off `short`,
 [the first-pass implication](Uniform2754WorkerThreeLocalRows.md#5-the-row-and-its-cover) forces
 `exhausted` with u offers and 14 refusals in every case.
-This supplies `first` even if an isolated failure never
-exits. The `loss` calculation is independent of which
+For an infinite owner run use the contrapositive explicitly.
+Off `short` and off `stops`, [the finite prefix proof](Uniform2754WorkerThreeLocalRows.md#4-supply-the-offers-without-entering-the-second-pass)
+supplies every request through acceptance in finite time,
+with no full handler or duplicate veto. The
+[comparison with exhausted](Uniform2754WorkerThreeLocalRows.md#5-the-row-and-its-cover) includes
+acceptance on the last offer. Hence there is a finite
+first exit at one, contradicting §4.1. Thus off `short`
+even nontermination implies `stops`. This supplies `first`.
+
+The `loss` calculation is independent of which
 completions count. There is one row per i,x, with no
 factor for the number of witnesses.
 
@@ -699,6 +768,35 @@ actually signs successfully may enter the decoder.
   new branches. Those bounds were uniform in the mask
   subject to their stated guards. The weak maximum must
   be taken on the new support.
+* For [the live-input estimate](Uniform2754WorkerThreeIssuedLeaves.md#33-mean-of-the-input-count) fix B
+  and run the channel without consulting hits. A hidden
+  Z(c,s) with 0 < s < T has never been opened. Varying it
+  alone leaves the prefix unchanged. Every earlier test
+  while hidden used the tape regardless of the candidate,
+  and the §3 records, tickets on that prefix and cache are
+  unchanged. By (2) a fixed candidate costs at most
+  ceil(2^64/131)/2^185. At s = 0 the §3 record supplies
+  just one screened D(a) per opened leaf, also on repeats.
+  The [screen](Uniform2754WorkerThreeUpperInputs.md#52-the-screen-and-count) allows at most
+  two cuts b(c) = T[c]−D(a)[c] equal to zero per leaf.
+  Thus at most 2g distinct starts in the group have been
+  opened. Replacing the polynomial by any one agreeing
+  there preserves the prefix by the same induction. Each
+  nonempty class of prior openings is the entire evaluation
+  fibre, so a hidden start costs 1/F by (1). Summing at
+  first reads gives E A ≤ E H in that note, with rows
+  9 and 10 respectively.
+* For [the step forcing an issue](Uniform2754WorkerThreeIssuedLeaves.md#51-a-chain-implication-at-every-submitted-step) use the
+  ordered triple fixed in §3. With A = 0 and no output
+  mark, a submitted step giving its prescribed next label
+  must have used the prescribed packet with its live input
+  already available at first public read. For plain length
+  P and m₀ = ceil(P/2), coverage of slot m₀+2 forces a
+  reverse-index-zero step in columns P+6 through P+8.
+  Its output is one of that triple once the submitted tip
+  is identified. This forces an earlier opening, hence a
+  processed active issue on the synchronized path. Only
+  **then** use its D(a) and the §3 links to descend.
 * Under the other premises of
   [the signed comparison](Uniform2754WorkerThreeJointLoss.md#1-statement) and
   [the issued-leaf bound](Uniform2754WorkerThreeIssuedLeaves.md#1-bound), (1)–(5)
