@@ -3498,6 +3498,7 @@ globs = [
   "SignTailNonce",
   "SignTailOwnerSource",
   "SignTailRecover",
+  "SignTailSelectedDraw",
   "SignTailSlots",
   "SignTailTopSource",
   "SignTopDigest",
