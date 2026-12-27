@@ -20,6 +20,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Product root](Uniform2754WorkerThreeProductRoot.md) | Paper, unrefereed. Uses the depth-four site weights. | Derive the site and route shares, the scalar root law and the lane normalization for both widths. |
 | [Menu](Uniform2754WorkerThreeMenu.md) | Paper, unrefereed. All 216 comparisons reproduced. | Bound the 54 menu entries for the specified guide, final rank catalogue and terminal reads. |
 | [Product grids](Uniform2754WorkerThreeProductBand.md) | Paper, unrefereed. Replayed both grids at all 40 Product cells. | Check the terminal histograms and show the clipping orders agree on lanes 0 through 18 at each root. |
+| [One bound for all six prefix steps](Uniform2754WorkerThreeWalkGuard.md) | Paper, unrefereed. [29 seed and 116 cube inequalities](scripts/Uniform2754WorkerThreeWalkGuard.py) reproduced. | Proves `Check` and `ready` for all thresholds through load 28. The subtotal prices remain separate. |
 | [Walk](Uniform2754WorkerThreeWalk.md) | Paper, unrefereed. All 168 stage prices reproduced. | Retain the tagged window, select each final word and bound loads 3–9 by 0.036608571 µG. |
 | [Product steps](Uniform2754WorkerThreeProductSteps.md) | Paper, unrefereed. Reproduced 5,863 rows and checked two banks. | Derive the detailed recurrence on physical histories, including all refunds, first discard, chord and clipping. |
 | [Spill](Uniform2754WorkerThreeSpill.md) | Paper, unrefereed. Reproduced 72 stage prices and 828 transfer checks. | Apply separate upward roundings to carry and spill. Bound loads 10–12 by 0.833798375 µG. |
@@ -221,6 +222,7 @@ python3 -IB scripts/Uniform2754WorkerThreeProductScalar.py
 python3 -IB scripts/Uniform2754WorkerThreeStocks.py
 python3 -IB scripts/Uniform2754WorkerThreeProductRank.py
 python3 -IB scripts/Uniform2754WorkerThreeMenu.py
+python3 -IB scripts/Uniform2754WorkerThreeWalkGuard.py
 python3 -IB scripts/Uniform2754WorkerThreeWalk.py
 python3 -IB scripts/Uniform2754WorkerThreeSpill.py
 python3 -IB scripts/Uniform2754WorkerThreeWalk.py 10 11 12
