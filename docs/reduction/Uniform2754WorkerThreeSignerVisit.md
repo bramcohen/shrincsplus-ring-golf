@@ -194,8 +194,9 @@ increment at `5d14,5d28` and the JALs at `5ed4,5f58`.
 Thus neither path through multiply-add can change x31
 before its JALR, and nothing in leaves, including these
 calls, changes x1 before the leaf JALR. The four returns
-use zero displacement and write x0. Each live link is
-4-aligned. Clearing bit zero leaves the paired continuation
+use zero displacement and write x0. The words are `00008067`
+at K/S pairs `1740/5e00`, `1a6c/6160` and `000f8067` at
+`1b0c/6200`, `1b24/6218`. Each live link is 4-aligned. Clearing bit zero leaves the paired continuation
 unchanged. The outer JALR goes to the two distinct callers.
 
 #### Common loads
@@ -275,6 +276,15 @@ same frame bounds.
 In particular the frame and list ranges leave the entire
 control area free. During leaves the stores through x3
 advance only in the triple bank.
+
+The [tree entry and step lemmas](https://github.com/bramcohen/shrincsplus-ring-golf/blob/dd5e4e6dd346a347fd1b0731a590d00ce3f376f3/src/SignTreeLink2752.lean#L145-L185)
+establish the x3 invariant after the reload and preserve it
+up to the return. [link_loads](https://github.com/bramcohen/shrincsplus-ring-golf/blob/dd5e4e6dd346a347fd1b0731a590d00ce3f376f3/src/SignTreeLink2752.lean#L198-L209)
+restricts loads through x3 on that interval.
+[leaf_load](https://github.com/bramcohen/shrincsplus-ring-golf/blob/dd5e4e6dd346a347fd1b0731a590d00ce3f376f3/src/SignLeafLoads2752.lean#L66-L94)
+places leaf loads in the stated frame given `LeafBase`.
+The base conditions and the seek and batch arguments above
+still need the indicated register bounds.
 
 #### Register induction
 
@@ -1176,7 +1186,8 @@ about 233 MB together, removed on close. It has three parts.
 
 * Re-encode the 13 extra instructions and compare all 632
   common pairs, every direct destination and the four
-  returns. Propagate possible register differences over
+  return words, including both register fields and the displacement.
+  Propagate possible register differences over
   the resulting control graph. At a join take their union,
   separating the phase and the temporary x7−1 so the
   `5cb4` edge in §2.2 is reached only in phase two.
@@ -1222,7 +1233,10 @@ about 233 MB together, removed on close. It has three parts.
   routes and cuts. Pass the keygen output and issued bytes
   unchanged to the verifier.
 
-On Python 3.11 and 3.15 the two full runs agreed as follows.
+Python 3.11.18 and 3.15.3 produced identical output for
+both complete messages. The SHA-256 of the 804 bytes of
+standard output was
+`8f47099fd5eea62bcfd45da3a3cbc5bccc61c804a0fb160251e4adf4e0475c80`.
 
 | Check | Result per message |
 |---|---:|

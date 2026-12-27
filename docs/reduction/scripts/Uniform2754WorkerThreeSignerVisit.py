@@ -260,7 +260,7 @@ def tree_match(kg, sg):
     pcs = set(range(0x1148, 0x1B28, 4))
     changed = set()
     direct = 0
-    jalrs = set()
+    jalrs = {}
     for p in pcs:
         s = at(p)
         w = key[(p - 4096) // 4]
@@ -277,11 +277,17 @@ def tree_match(kg, sg):
         if w != z:
             changed.add(p)
         if op == 103:
-            jalrs.add(s)
+            jalrs[p, s] = w
         if op not in (111, 103) or op == 111 and w >> 7 & 31:
             assert s + 4 == before(p + 4)
     assert changed == {0x1814, 0x1878, 0x19E4, 0x1A08, 0x1A60, 0x1A68}
-    assert jalrs == {0x5E00, 0x6160, 0x6200, 0x6218}
+    # Both images must use jalr x0, 0(x1) or jalr x0, 0(x31) at these pairs.
+    assert jalrs == {
+        (0x1740, 0x5E00): 0x00008067,
+        (0x1A6C, 0x6160): 0x00008067,
+        (0x1B0C, 0x6200): 0x000F8067,
+        (0x1B24, 0x6218): 0x000F8067,
+    }
 
     # Memory equivalence and packet/return addresses are justified in the note.
     # This check is on register uses. At joins take the union of possible differences.
