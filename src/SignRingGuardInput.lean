@@ -5,7 +5,7 @@ import SignRingSiblingInputs
 /-! Statement and proofs; built by the lead before landing.
 
 The ring guard is copied unchanged into the packing field 1, so the numeric value of the packing
-input at the field 1 is the value whose three limbs are the words at 8192, 8200 and 8216 of the
+input at the field 1 is the value whose three limbs are the words at 8192, 8200 and 8208 of the
 pre-copy state, in the limb form the verifier reads back (`Combine.limbs`). -/
 namespace Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch.Prefix
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
