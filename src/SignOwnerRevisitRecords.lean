@@ -33,8 +33,8 @@ theorem AfterThird.revisit_records (a : AfterThird A old d p n b q s v t u y k) 
     · exact ne (pc.symm.trans other)
   · obtain ⟨_,_,_,left⟩ := (m.revisit rfl).left
     obtain ⟨_,_,_,_,right⟩ := (m.revisit rfl).right
-    exact ⟨_,_,(left.keep_away (by simp) (m.decision.outside · ·)).carry_third (by simp) out a.next,
-      (right.keep_away (by simp) (m.decision.outside · ·)).carry_third (by simp) out a.next⟩
+    exact ⟨_,_,(left.keep_away (h := Route.height p) (by simp) (m.decision.outside · ·)).carry_third (h := Route.height p) (by simp) out a.next,
+      (right.keep_away (h := Route.height p) (by simp) (m.decision.outside · ·)).carry_third (h := Route.height p) (by simp) out a.next⟩
 
 #print axioms AfterThird.revisit_records
 end Alias29.U2752.Signer.Scan.Attached.Route
