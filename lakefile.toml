@@ -19103,6 +19103,7 @@ globs = [
   "VerifierAbsorbState",
   "VerifierAbsorbTier",
   "VerifierAbsorbTurn",
+  "VerifierAnswerEq",
   "VerifierBudget2752",
   "VerifierBudgetFrames",
   "VerifierCombine2752",
