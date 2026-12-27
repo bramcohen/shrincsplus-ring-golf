@@ -68,10 +68,12 @@ The proof follows the dispatch, call, setup store, frame rows and
 final jump. Determinism of ordinary steps identifies the result
 with the state already carrying the initialized heap.
 
-[SignOwnerFunded](../src/SignOwnerFunded.lean) establishes
-`Ring.first_funded` for the same path as the ring copy and menu
-clear. The first descent and the 49-block cold menu call preserve
-that control word. The resumed owner has 722,181 offers left.
+[SignOwnerFunded](../src/SignOwnerFunded.lean) proves
+`Ring.seek_funded_inputs` from the ring copy, menu clear and owner
+setup. At the first seek the credit, search state and preserved
+packer inputs all refer to the same execution. `Ring.first_funded`
+continues through the first descent and the 49-block cold menu call.
+The resumed owner has 722,181 offers left.
 This bound covers callback hashes. Further menus and combines
 use a separate budget.
 
