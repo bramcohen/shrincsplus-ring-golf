@@ -3380,6 +3380,7 @@ globs = [
   "SignRingColumns2752",
   "SignRingCopy",
   "SignRingEarlier",
+  "SignRingGuardInput",
   "SignRingHash2752",
   "SignRingLaunch2752",
   "SignRingRow2",
