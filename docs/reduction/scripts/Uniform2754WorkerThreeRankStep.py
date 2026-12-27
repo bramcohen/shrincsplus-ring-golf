@@ -1,7 +1,7 @@
 """Check the exact cumulative rank inequalities for every legal active roster."""
 
 from collections import Counter
-from itertools import accumulate
+from itertools import accumulate, product
 from pathlib import Path
 import subprocess
 import sys
@@ -31,14 +31,131 @@ def bank():
 
 
 def check_bins():
+    bins = {}
     for n in sorted({n for _, n in R.S.W.BOOKS}):
+        bins[n] = []
         for f in range(n + 1):
             weights = [max(0, (2 * f - n) * 2048)]
             for j in range(1, 12):
                 w = 2048 * n // (1 << j)
                 weights.append(max(0, min(4096 * f - w, 2 * w - 2048 * f)))
             assert sum(weights) == 2048 * f
-            assert sum(w << (192 * j) for j, w in enumerate(weights)) == R.S.split(n, f)
+            packed = sum(w << (192 * j) for j, w in enumerate(weights))
+            assert packed == R.S.split(n, f)
+            bins[n].append(packed)
+    return bins
+
+
+def cdf(box, points):
+    # Number of four-coordinate offers at or below each corner. Start
+    # with a histogram of full words and sum up along each axis.
+    values = Counter(points)
+    for axis in range(4):
+        for x in box:
+            if x[axis]:
+                prev = x[:axis] + (x[axis] - 1,) + x[axis + 1 :]
+                values[x] += values[prev]
+    return values
+
+
+def run_list(start):
+    for j in range(5):
+        yield "initial", 0, j
+    for t in range(start, 4):
+        yield "visit", t, t
+        yield "send", t, t
+        for j in range(t + 1, 5):
+            yield "joins", t, j
+
+
+def events(kind, t, j):
+    for n in range(4):
+        if kind in ("visit", "send"):
+            yield kind if n == t else "silent"
+        elif kind == "joins" and n <= t:
+            yield "enter" if n == t else "silent"
+        else:
+            yield "follow" if n < j else "depart" if n == j else "silent"
+
+
+def atom(kind, t, j, boost):
+    if kind == "visit":
+        return 0, 0, t, 16
+    if kind == "send":
+        return t, t + 1, 4, 16 * boost
+    lo = 0 if kind == "initial" else t + 1
+    copies = 1 << (lo if j == 4 else 3 - j + lo)
+    return lo, j, j, copies
+
+
+def local(run, words, top, box):
+    kind, t, j = run
+    ev = tuple(events(*run))
+    occupied = sum(1 << n for n, e in enumerate(ev) if e in ("follow", "depart"))
+    wide = kind == "send"
+    final_bit = t + 1 if kind in ("visit", "send") else min(j + 1, 4)
+    radius = 2 if wide else 1
+    pos = final_bit - 1
+    blocks = 1 if pos == 0 or (radius == 2 and pos == 1) else 2
+    slot = 2 if ev[3] in ("enter", "follow") else 2 - blocks
+    copies = atom(*run, 1)[3]
+    lo, hi, visit, _ = atom(*run, 2)
+
+    def offer(word):
+        return tuple(
+            top[d] if d == visit else word[d] + 1 if lo <= d < hi else 0
+            for d in range(4)
+        )
+
+    center = kind == "initial"
+    assert center or copies % 2 == 0
+    units = copies if center else copies // 2
+    return (
+        4 if center else t,
+        occupied,
+        slot,
+        units << (192 * int(wide)),
+        cdf(box, map(offer, words)),
+    )
+
+
+def factors(shape, bins):
+    # Rebuild the inputs to the product using offers of individual words.
+    # Use interval counts only to compare the resulting factors.
+    book, start = R.L.SHAPES[shape]
+    words = list(R.S.W.words(book).elements())
+    top = tuple(max(col) + 1 for col in zip(*words))
+    box = list(product(*(range(t + 1) for t in top)))
+    count = cdf(box, (tuple(v + 1 for v in word) for word in words))
+    H = {x: bins[len(words)][count[x]] for x in box}
+    shifts = list(product(range(2), repeat=4))
+    atoms = [local(run, words, top, box) for run in run_list(start)]
+    ordinary, retained = Counter(), Counter()
+    windows = iter(R.S.grid(book))
+    corners = 0
+    for x in box:
+        delta = sum(
+            (-1) ** sum(e) * H.get(tuple(a + b for a, b in zip(x, e)), 0)
+            for e in shifts
+        )
+        if not delta:
+            continue
+        corners += 1
+        forward, full, intervals = next(windows)
+        assert forward == delta and full == tuple(a == b for a, b in zip(x, top))
+        for mask in range(0, 16, 2):
+            rows = [[0] * 3 for _ in range(5)]
+            for index, occupied, slot, units, counts in atoms:
+                if not occupied & mask:
+                    rows[index][slot] += units * counts[x]
+            key = tuple(rows[4]), tuple(map(tuple, rows[:4]))
+            assert key == R.S.runs(start, full, intervals, mask)
+            if not mask:
+                ordinary[key] += delta
+            retained[key] += (-1) ** mask.bit_count() * delta
+    assert next(windows, None) is None
+    print("Local", shape, "runs", len(atoms), "box", len(box), "corners", corners)
+    return ordinary, retained
 
 
 def groups(shape):
@@ -76,8 +193,8 @@ def thresholds(row, m, s, lo, hi):
     return [lo * at(t - 4 + m - s) + hi * at(t - 5 + m - s) for t in range(21)]
 
 
-def check(shape, shared):
-    inputs = R.S.profiles(shape)
+def check(shape, shared, bins):
+    inputs = factors(shape, bins)
     raw = [
         dict(R.prefixes(shape, role, *inputs))
         for role in range(6 if shape >= 4 else 1)
@@ -129,7 +246,7 @@ def check(shape, shared):
 
 
 def main():
-    check_bins()
+    bins = check_bins()
     shared = bank()
     assert R.L.SHAPES == ((0, 4), (1, 3), (1, 2), (1, 1), (2, 0), (3, 0))
     assert R.S.ROLES[:2] == ((1, 1, 1, 1), (2, 1, 1, 1))
@@ -137,7 +254,7 @@ def main():
         assert row == tuple(0 if t < d else max(1, 4 >> (t - d)) for t in range(4))
     total, extended = Counter(), Counter()
     for shape in SHAPES:
-        counts, extra = check(shape, shared)
+        counts, extra = check(shape, shared, bins)
         total.update(counts)
         extended.update(counts + extra)
     assert total["groups"] == 217 and total["tests"] == 181713

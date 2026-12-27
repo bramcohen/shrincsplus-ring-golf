@@ -31,6 +31,11 @@ Require k + m ≤ 8 and m ≤ 4. Use exactly one of these rows.
 | 1 | true | false | A,L empty and W has size 1 |
 | 2 | false | true | L has size 1 |
 
+Call this condition on the three rows `RoleModeMatch`. In
+particular `RankStepHolds`, the assertion (1) with these
+hypotheses, **excludes** role 1 with m > 1. The extra 36 groups
+in §4 only test the extension in §3.1.
+
 Use only role 0 when g < 4 or m = 0. Take any d in {0,1,2,3},
 initial lane r in 0,…,48 and natural shift v. At h = 0 require
 m = v = 0. For every exit (a,c), let V(a,c,·) be an arbitrary rational
@@ -138,7 +143,7 @@ and the block lookup these are all the cases.
 For a center divide the copies of its atom at boost one by 16.
 For an entrant divide half those copies by 32768 and multiply
 by the following profile at t. These follow from
-[unitCost and productCost](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2754ChainActive.lean#L10-L19)
+[unitCost](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2754ChainActive.lean#L10-L19)
 with [the two denominators](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2754ChainActive.lean#L62-L73).
 Ordinary entrants have profile (1,1,1,1). Role 1 has one older
 entrant with (2,1,1,1). Role 2 has one fresh entrant with
@@ -168,6 +173,66 @@ are exactly the labels live at 3. Hence i = k + m − a − c,
 also by [conservation](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Uniform2754ChainActiveShape.lean#L35-L48).
 Both the shift mixture and the test for an end survivor are now
 fixed by the exit coefficient.
+
+#### From an indexed choice to its price
+
+For a fixed label each nondark list index contributes once.
+The number of copies enters through the weight of this single
+index. To see the normalization directly set
+C = (run.atom 1).copies and use localCost in §1. The dark
+branch is impossible by Pick. At a center normalizedRate is
+one, so the factor is C/16. Elsewhere only the free, older
+and fresh cases occur. The rate is p(t)/4096 with p the
+profile above, so the factor is
+
+    C p(t) / (16·4096) = (C/2) p(t) / 32768.
+
+The division by two here is exact in integers. To check this
+and each word test, write the fields of an
+[Atom](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29RowAtom.lean#L8-L14) in the order
+(lo,hi,visit,copies,stay). Substitution into
+[streak and atom](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29ContactsRun.lean#L31-L39)
+gives this list at boost one.
+
+| Run | Range | Atom |
+|---|---|---|
+| initial j | j < 4 | (0,j,j,2^(3−j),0) |
+| initial 4 | | (0,4,4,1,1) |
+| joins t j | t < j < 4 | (t+1,j,j,2^(4+t−j),0) |
+| joins t 4 | t < 4 | (t+1,4,4,2^(t+1),1) |
+| visit t | t < 4 | (0,0,t,16,0) |
+| send t | t < 4 | (t,t+1,4,16,0) |
+
+Indeed an initial calls streak at l = 0 and a join at l = t+1.
+At j < 4 the exponent in Lean is (3−j)+l, where the natural
+subtraction loses nothing since j ≤ 3. Substitution for a join
+gives 4+t−j ≥ 1. At j = 4 the exponent is l, at least one for
+a join. The last two rows have C = 16. Thus all entrants have
+even C. At boost two only the send's copies change, to 32.
+This change is used in none of the first three atom fields
+that determine the offer. In particular a send has integer
+weight 8 before its profile and exactly one shift in Z.
+
+For the event calculation, read the four slots n = 0,…,3.
+An initial run follows while n < j and departs at n = j if
+j < 4. A join is silent for n < t, enters at t, follows for
+t < n < j and departs at j if j < 4. Afterwards both runs
+are silent. A visit or send has its named event at t only.
+The central predicate is true exactly for follow and depart.
+Consequently the central dates are [l,j] intersected with
+{0,1,2,3} in the first four rows and empty in the last two.
+The entry event of a join is **not central**. Its live flag
+is nevertheless true, as is the flag of a follow. At slot 3
+this gives a survivor precisely for j = 4, including the
+boundary join t = 3. A departure at 3 instead counts for
+occupancy but gives an exit.
+
+For a nonsurvivor, finalBit−1 is j on a streak and t on
+a visit or send. The radius is one except on a send, where
+it is two. Substituting these into blocks gives .one iff
+the final date is 0 or the date is 1 and the run is a send.
+This derives the exit variables of §3.1 and also explains
+why a join cannot give a short exit.
 
 ### 3.2 Whole words and occupancy
 
@@ -201,6 +266,28 @@ H(y) = Σ_{x≥y} Δ₀Δ₁Δ₂Δ₃ H(x). For each x the condition y ≤ x
 now factors over labels. For a half-open interval [l,j), let
 C(l,j) count whole words passing those digit bounds only.
 In particular C(l,l) = N. No independence of digits is used.
+
+For clarity, fix a run before summing its words. At a date d
+outside [lo,hi) with d ≠ visit the zero offer always passes.
+Inside [lo,hi) the inequality digit+1 ≤ x_d is exactly
+digit < x_d. At d = visit < 4 the clipped full offer passes
+precisely when x_d = T_d. There is no overlap between visit and
+the tested interval in any of the six rows. A visit field of
+4 never fires. The number of passing words is therefore
+C(lo,hi) times the full-offer indicator when present.
+Multiplying this count by the copies in the first two rows
+gives the center terms, including C(0,0) = N on immediate
+departure. For each join the two half-copy weights are
+2^(3+t−j) at j < 4 and 2^t at j = 4, with C(t+1,j) words
+before the full-offer test. A visit tests the empty interval
+and hence has N words. A send tests just [t,t+1) and has
+C(t,t+1) words. Its extra Z records wide = true, independently
+of how many words pass.
+
+Forbidding a central date removes the whole run, for every
+word, exactly when its central dates meet M. In particular a
+join departing at t+1 has **one** central date and an empty
+digit interval. Using the tested digits alone would miss this case.
 
 For M ⊆ {1,2,3} forbid central occupation at all dates in M.
 At x form the following polynomials, with the exit variables of
@@ -303,11 +390,34 @@ the pinned revision, with the same alphabet.
 python3 -IB scripts/Uniform2754WorkerThreeRankStep.py
 ```
 
-The [check](scripts/Uniform2754WorkerThreeRankStep.py) uses the raw
-integer counts from
-[ProductSignals](scripts/Uniform2754WorkerThreeProductSignals.py)
-and [ProductRank.prefixes](scripts/Uniform2754WorkerThreeProductRank.py).
-It checks the tent weights for every 0 ≤ F ≤ N at all three radices.
+The [check](scripts/Uniform2754WorkerThreeRankStep.py) computes
+the local factors in a second way. For each run it evaluates
+the four slot events, including the live and central predicates,
+and both atom boosts. For each **individual** word it constructs
+the clipped offer tuple. Start with a histogram of those tuples
+and sum along one axis at a time in increasing order. After the
+first d sweeps each entry counts offers bounded on those d axes
+and equal on the others, by induction on d. After four sweeps it
+counts the passing words at every corner. The same procedure on
+digit-plus-one tuples gives F(x). The check forms the full
+16-term signed difference at x, using the literal integer tents
+checked for every 0 ≤ F ≤ N at all three radices.
+
+For each nonzero corner and each of the eight masks it drops
+runs whose central bits intersect the mask, multiplies the
+remaining word counts by the integer units and the send shift,
+then adds by exit and date, keeping centers separate. These
+are the inputs used for the products. At **each** of these
+corners and masks it also compares the resulting factors to the
+interval calculation in
+[ProductSignals](scripts/Uniform2754WorkerThreeProductSignals.py).
+The ordered lists of nonzero corner differences must agree
+through exhaustion. The five shapes use respectively 5, 8, 12,
+23 and 23 runs. Of 31,314 grid points, 24,958 have nonzero
+difference, giving 199,664 factor comparisons.
+
+The [product and packing routine](scripts/Uniform2754WorkerThreeProductRank.py)
+takes those independently computed inputs to the raw prefixes.
 The packing in those counts is exact by
 [Product steps §9](Uniform2754WorkerThreeProductSteps.md#9-reproducing-the-integer-rows). In particular the
 nonnegative final coefficients sum to at most 4D < 2^188, below
