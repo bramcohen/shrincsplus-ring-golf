@@ -29,9 +29,13 @@ theorem owner_source {p : Place} {s : MachineState} (e : OwnerCodec.Earlier p s)
   have grp := owner_group a b
   unfold OwnerPath.height at tot grp
   rw [← hk] at rev tot grp
-  refine .inr (.inr ⟨_, by omega, ?_, rfl⟩)
+  have hq : PathSlots.count a b 0 - 1 - j ≤ OwnerPath.top (PathWire.owner (OwnerCodec.key p)) := by
+    change _ ≤ OwnerPath.top (PathWire.owner (PathWire.profile p))
+    omega
+  refine .inr (.inr ⟨_, hq, ?_, rfl⟩)
   apply Fin.ext
-  simp only [slot]
+  change 35 - (ownerStart (PathWire.profile p) + (PathSlots.count a b 0 - 1 - j)) =
+    PathSlots.first a b 0 + j
   omega
 
 #print axioms owner_source
