@@ -60,7 +60,7 @@ theorem live_next (W : Occupancy) (q a b late : Nat) (M : WarmCore.Cube) (hq : q
   refine Nat.le_trans (Finset.sum_le_sum per) ?_
   rw [Finset.sum_add_distrib, Finset.sum_const, smul_eq_mul]
   have hc := rowsAt_card q hq
-  rw [Nat.mul_assoc 2 ^ 17]
+  rw [Nat.mul_assoc (2 ^ 17)]
   exact Nat.add_le_add_left (Nat.mul_le_mul_right _ hc) _
 
 #print axioms live_next
