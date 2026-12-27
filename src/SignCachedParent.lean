@@ -18,10 +18,10 @@ set_option maxRecDepth 22000
 theorem value_parent (a : BitVec 256) :
     HT3.value (low a) (high a) = (PathMerge.parent a).toNat := by
   have h : high a = PathMerge.upper a := rfl
-  rw [h, HT3.value, PathMerge.parent, BitVec.toNat_append, Nat.or_comm, Nat.shiftLeft_eq]
-  unfold low
-  rw [nat_lor_eq_add_of_shift (b := (PathMerge.upper a).toNat)
-    (a := (a.extractLsb' 0 64).toNat) (a.extractLsb' 0 64).isLt, Nat.shiftLeft_eq]
+  have e := nat_lor_eq_add_of_shift (b := (PathMerge.upper a).toNat)
+    (a := (a.extractLsb' 0 64).toNat) (a.extractLsb' 0 64).isLt
+  rw [h, HT3.value, PathMerge.parent, BitVec.toNat_append, Nat.or_comm]
+  exact e.symm
 
 theorem parent_lt (a : BitVec 256) : (PathMerge.parent a).toNat < 131 * 2^120 := by
   rw [PathMerge.parent_value]
