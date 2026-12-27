@@ -10,9 +10,9 @@ HERE = Path(__file__).resolve().parent
 PIN = "89fd87e75a483895bf2e04786e8222ccca884d28"
 
 
-def source(name):
+def source(name, rev=PIN):
     return subprocess.check_output(
-        ["git", "-C", HERE, "show", f"{PIN}:src/{name}.lean"], text=True
+        ["git", "-C", HERE, "show", f"{rev}:src/{name}.lean"], text=True
     )
 
 
@@ -216,6 +216,81 @@ def partition(masses):
     print("full tables", checked, "joint atoms", fibre_count, "inactive successes", inactive)
 
 
+def witness_parameters():
+    rev = "d40d4c176c5c07b2b31e26efaf61ece393c92065"
+    assert "abbrev Seed := SecretKey × (D → Ans)" in source("Alias29ColumnReseed", rev)
+    assert "mask L (W x.1) x.2" in source("Uniform2752MaskAverage", rev)
+    upper = source("Uniform2752MaskUpperWitness", rev)
+    owner_src = source("Uniform2752MaskOwnerWitness", rev)
+    assert "fixed := {q | q.1 ∈ C.G}" in owner_src
+    assert "classes2752.layoutWith D deepAt deep_classes_none" in owner_src
+    assert "theorem layoutWith_fixed_G" in owner_src
+    for row in ("top", "suffix", "branch"):
+        assert "theorem mem_field_" + row in upper
+    assert "theorem mem_leafField" in owner_src
+    assert "(¬ Ub.W p.2 x ∧ ¬ Us.W p.2.2 x ∧ ¬ Ut.W p.2.2.2 x) ∧ Uo.W p x" in owner_src
+    assert "def usable (x : Failures)" in source("MomentKeyMass", rev)
+
+
+def read_record(endpoint, records, status):
+    """Compute three upper fields and the cleared owner field from the record."""
+    e = endpoint
+    bits = []
+    for r in records:
+        if None in r:
+            assert e is not None and r[1+r[0]] == e ^ r[0]
+            bits.append(False)
+            e ^= r[0]
+        else:
+            bits.append(e is not None and r[1+r[0]] != e ^ r[0] and r[2-r[0]] == 1)
+            e = None
+    return tuple(bits) + (not any(bits) and not status,)
+
+
+def record_fibres():
+    """Vary both placement arguments and the fixed, upper and normalized cells."""
+    counts = defaultdict(Counter)
+    fixed_words = defaultdict(set)
+    outputs = {}
+    incomplete = defaultdict(set)
+    bad_raw = bad_key = False
+    checked = 0
+    for rho, sk in vectors(2):
+        for fixed in vectors(4):
+            # Two placement bits select a final answer inside the fixed set.
+            endpoint = fixed[2*sk + rho]
+            for top, suffix, branch, own in product(BLOCKS, repeat=4):
+                e = endpoint
+                records, flags = [], []
+                for block in (top, suffix, branch):
+                    r, e, zero = classify(e, block)
+                    records.append(r)
+                    flags.append(zero)
+                _, ok, _ = owner(e, own)
+                rec = (endpoint, tuple(records), ok)
+                flags = tuple(flags) + (not any(flags) and not ok,)
+                assert read_record(*rec) == flags
+                assert outputs.setdefault(rec, flags) == flags
+                counts[rec][rho, sk] += 1
+                fixed_words[rec].add(fixed)
+                incomplete[rec[:-1]].add(flags)
+                checked += 1
+
+    # A toy usable predicate rejects any failure. A row testing a placement
+    # bit directly can change this predicate within the very same record.
+    for rec, hist in counts.items():
+        assert len(hist) == 4 and len(set(hist.values())) == 1
+        assert len(fixed_words[rec]) > 1
+        flags = outputs[rec]
+        if not any(flags):
+            bad_raw |= len({not (any(flags) or rho) for rho, sk in hist if sk == 0}) == 2
+            bad_key |= len({not (any(flags) or sk) for rho, sk in hist if rho == 0}) == 2
+    assert bad_raw and bad_key
+    assert any(len(s) > 1 for s in incomplete.values())
+    assert checked == 262144
+    print("placed tables", checked, "record fibres", len(counts), "negative controls", 3)
+
+
 def next_read(positions, prefix, usable):
     """One ignored prefix step, adaptive order, a repeat and an optional stop."""
     s = len(prefix)
@@ -284,4 +359,6 @@ if __name__ == "__main__":
         raise SystemExit("enable assertions")
     parameters()
     partition(chains())
+    witness_parameters()
+    record_fibres()
     permutations()

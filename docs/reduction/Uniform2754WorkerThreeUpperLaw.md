@@ -41,8 +41,8 @@ the free-word permutation.
 
 * Include the full final answers Z_T and thus all endpoints.
   Include the tree records, the frozen ordinary blocks and
-  the key data of §3, the carries, W* mask and availability
-  of every higher path. Include the lower data of §5, in
+  the key data of §3, the carries and availability of every
+  higher path. Compute the W* mask from records as in §5.1. Include the lower data of §5, in
   particular the physical status vector. Include the player
   tape, independent background, high salt parts and any
   independent unused array entries. Include also
@@ -529,7 +529,168 @@ H by §2. Thus for any supported b the joint mass of b,h′
 equals the mass of b times the right side of (1). This
 proves (1) with a single conditioning convention.
 
-In particular for [productFail](https://github.com/bramcohen/shrincsplus-ring-golf/blob/89fd87e75a483895bf2e04786e8222ccca884d28/src/Uniform2752MaskAverage.lean#L68-L82)
+#### Which row data may use the raw table and the secret
+
+Here is the extra premise on the rows in this argument. It
+matters when applying §6.2 to **other** instances of the Lean
+statements. The [upper row](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d40d4c176c5c07b2b31e26efaf61ece393c92065/src/Uniform2752MaskUpperWitness.lean#L46-L60)
+and [owner row](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d40d4c176c5c07b2b31e26efaf61ece393c92065/src/Uniform2752MaskOwnerWitness.lean#L159-L173)
+congruences compare two ordinary tables at one fixed choice
+of row parameters. In [`law_wfull`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d40d4c176c5c07b2b31e26efaf61ece393c92065/src/Uniform2752MaskOwnerWitness.lean#L201-L208)
+the parameters themselves can vary with ρ and sk. For example
+the type of `zeros` permits a different set of witnesses for
+each ρ. No congruence there identifies those sets.
+
+For example, consider just the row structures, without
+the first-pass hypotheses. Take the top row enabled
+everywhere with constant e. At each address take the
+whole zero set or the empty set according to a bit of ρ
+or sk. Disable the two other upper rows and make every
+owner exit successfully. These choices satisfy the
+within-row congruences. They put either all 412 top
+addresses or none into the mask, with all other fields
+empty, so the bit alone can change usability.
+
+Use [`Seed D = SecretKey × (D → Ans)`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d40d4c176c5c07b2b31e26efaf61ece393c92065/src/Alias29ColumnReseed.lean#L14-L19).
+Take `L sk = layoutDeep D` for every sk. Write `K=(ρ,(sk,x))`.
+Let B₀ denote the part of B used to evaluate the four rows,
+before adjoining their outputs. The two maps needed are
+
+```text
+rec  : RawTable × Seed D → B₀
+keep : B → B₀.
+```
+
+B₀ records the final chain replies, the HT3 atom, all upper
+atoms of §3.3 and the normalized owner success bits, including
+those off the active branch. A success atom identifies the
+completed local projection at its input e. Every singleton
+records the entire relevant block. One can retain the
+enablements, inputs and path carries as redundant data.
+The mask, its usability and the outcomes of real signs are
+absent from B₀. The larger B also has independent coordinates
+such as the tape, so a map from K is needed only for B₀.
+
+Require the following two identities.
+
+1. For **every** ordinary argument y the four row decisions
+   depend on ρ and sk only through `rec (ρ,(sk,y))`.
+   Concretely, there are fixed predicates `bt,bs,bb,bo` of
+   a record and the appropriate address such that, writing
+   `r = rec (ρ,(sk,y))`,
+
+   ```text
+   (Ut ρ sk).W t y ↔ bt r t       (Us ρ sk).W s y ↔ bs r s
+   (Ub ρ sk).W a y ↔ bb r a       (Uo ρ sk).W p y ↔ bo r p.
+   ```
+
+   It suffices to have these equivalences on the support at
+   which they are used. They identify the evaluated decisions.
+   Equality of the entire functions on arbitrary replacement
+   tables from equality at one record is unnecessary.
+2. On each supported joint draw, the coordinates of the
+   actual source table used in these evaluations give the
+   recorded data. In symbols, `rec K = keep B`. Here x is
+   the restriction to D of the source answer function, with
+   the normalization and placeholders of §5.2. If that
+   function is called H, the coordinate identity is
+   `x d = H d.val` for every `d : D`. In this note H in
+   (1) denotes the hidden variables instead. The identification
+   with the record is **after extraction**. Neither x on the
+   entire fixed set nor the raw installed words need be given
+   by B.
+
+For clarity, these are the choices and proofs of the two
+identities for W*.
+
+* Use a common E of the §3.1 inputs with a fixed default
+  for a disabled address. Use one `zeros a` at each address,
+  ranging over **all** the witnesses of §3.2 at each e,
+  including all raw tables and secrets. Keep no test of
+  which key supplied such a witness. On an enlarged block
+  pull the set back along restriction to the paper block.
+  To compute `enabled,e` at y, install the coefficients
+  using ρ and sk, invert the chains as in §2 and determine
+  the HT3 atom. Read the success paths down to the parent
+  of the address, using precisely the higher atoms.
+  In particular these two outputs are functions of the
+  indicated records at every y.
+* This construction also satisfies the higher-set
+  requirements at **fixed** ρ,sk. Use
+  [`G2752`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d40d4c176c5c07b2b31e26efaf61ece393c92065/src/Uniform2752MaskClasses.lean#L145-L156), which includes
+  the coefficient and chain classes, the HT3 tree and the
+  public-key calls. For
+  [`layoutDeep D`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d40d4c176c5c07b2b31e26efaf61ece393c92065/src/Uniform2752MaskOwnerWitness.lean#L142-L146)
+  the precise `fixed_G` statement is
+
+  ```text
+  ∀ d : D, d.val ∈ G2752 → d ∈ (layoutDeep D).fixed.
+  ```
+
+  Apply [`layoutWith_fixed_G`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d40d4c176c5c07b2b31e26efaf61ece393c92065/src/Uniform2752MaskOwnerWitness.lean#L92-L94)
+  with [`classes2752`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d40d4c176c5c07b2b31e26efaf61ece393c92065/src/Uniform2752MaskClasses.lean#L248-L251),
+  `deepAt` and `deep_classes_none`. In fact
+  [the fixed component](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d40d4c176c5c07b2b31e26efaf61ece393c92065/src/Uniform2752MaskOwnerWitness.lean#L80-L83)
+  is definitionally this set. Thus agreement there gives
+  the same installed inputs and recovered final replies
+  at this fixed ρ,sk. Agreement also on the indicated
+  [higher blocks](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d40d4c176c5c07b2b31e26efaf61ece393c92065/src/Uniform2752MaskUpperWitness.lean#L91-L106) gives
+  the same choices at the next row by induction. At the
+  owner use [`upperHiLeaf`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d40d4c176c5c07b2b31e26efaf61ece393c92065/src/Uniform2752MaskOwnerWitness.lean#L148-L157).
+  This proves `enabled_hi,e_hi,t_hi` under the packet
+  inclusions of §4.2.
+* To get `bt,bs,bb`, return false at a disabled address
+  or a success cylinder. A completed zero on an extension
+  of its success record is excluded by §3.2. On an enabled
+  singleton use membership of the recorded pair of e and
+  block in the common zero set. Thus even though the
+  expression for `W` reads a full block, changing omitted
+  cells within a success cylinder cannot change the bit.
+* For owners use common T,N and `exitOne`. T contains the
+  address, fixed parameters and recovered carry, taking
+  the default of §3.3 when needed. For N take the restriction
+  of the normalized ordinary argument to the owner block,
+  so `nb_F` follows by inclusion. One may use the disjoint
+  union of the block types tagged by p. Use the same
+  isolated zero-base routine of §4.1 on these inputs for
+  every ρ,sk. The predicate `bo` negates the recorded
+  finite-success bit. Equality of that bit suffices even
+  when active records leave some of N free.
+* Define `rec` by these deterministic extractions on the
+  product key, using the normalized success computation
+  for each owner. To see the second identity on the joint
+  draw, read the prescribed chain replies in increasing
+  column order and increasing step order within a column,
+  including each last reply at its actual address as in
+  §2. Thus the extracted endpoints are the given
+  ones. The HT3 block agrees on the domain of its record
+  or everywhere on a singleton. Disjointness in §3.3
+  recovers that atom. Induct through the other upper rows
+  in order, first recovering e and then the unique atom
+  from the corresponding coordinates. The normalized
+  owner blocks at the recovered carries yield exactly the
+  prepared status bits by the active and inactive record
+  laws of step 2. This gives `rec K = keep B` without
+  conditioning on a hidden address. The same extraction
+  after the free move gives the same record by §5.2.
+
+Finally use the [three field identities](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d40d4c176c5c07b2b31e26efaf61ece393c92065/src/Uniform2752MaskUpperWitness.lean#L112-L141)
+and [`mem_leafField`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d40d4c176c5c07b2b31e26efaf61ece393c92065/src/Uniform2752MaskOwnerWitness.lean#L181-L199).
+At record r the top, suffix and branch memberships are
+`bt r, bs r, bb r`. Leaf membership at p is
+
+```text
+¬ bb r p.2 ∧ ¬ bs r p.2.2 ∧ ¬ bt r p.2.2.2 ∧ bo r p.
+```
+
+By extensionality of each finite set this determines
+[`mask`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d40d4c176c5c07b2b31e26efaf61ece393c92065/src/Uniform2752FailureMask.lean#L134-L146). Applying
+[`usable`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d40d4c176c5c07b2b31e26efaf61ece393c92065/src/MomentKeyMass.lean#L14-L22) just tests four
+cardinalities. In particular any two supported draws with
+the same B give the same mask and the same usability,
+even if ρ, sk and their installed addresses differ.
+
+With these premises both functions defined using [productFail](https://github.com/bramcohen/shrincsplus-ring-golf/blob/89fd87e75a483895bf2e04786e8222ccca884d28/src/Uniform2752MaskAverage.lean#L68-L82)
 
     f* = productFail L W* K,            U = usable f*
 
@@ -746,7 +907,9 @@ The seven orders and denominators of
 ### 6.2 Prices
 
 Use W* throughout, including in the smaller key and in
-the disintegration for the full key. The former need only
+the disintegration for the full key. The live-input bound
+requires both record identities of §5.1 in addition to
+the within-row congruences. The smaller key need only
 retain the upper records and status bits to fix the mask.
 In particular no assessment of whether **this** draw
 actually signs successfully may enter the decoder.
@@ -829,8 +992,18 @@ cylinders, including a duplicate witness, and a zero
 test depending on a spare bit outside their union.
 Partition 65,536 tables into 32,144 atoms. Check the
 size of each, fixed-set constancy on sibling changes
-and the owner activity and status distinction. Finally
-invert 4,096 free-word moves with an adaptive choice,
+and the owner activity and status distinction.
+
+Check the record interfaces at `d40d4c17`. In a four-row
+binary example two placement bits select a final answer
+among four fixed coordinates. Vary both bits, all four
+fixed answers and the twelve block bits. The 262,144
+draws give 1,376 record fibres. In each fibre all four
+placement pairs have equal counts, the fixed answers can
+vary and the mask is constant. Omitting the owner bit or
+letting a row test either placement bit separately breaks
+constancy in this example. Finally invert 4,096 free-word
+moves with an adaptive choice,
 cache repeat and optional stop. These small examples
 test the probability argument. They do not model the
 tree search or the offer order.
