@@ -3335,6 +3335,7 @@ globs = [
   "SignOwnerTable",
   "SignOwnerThirdDraw",
   "SignOwnerThirdPacket",
+  "SignOwnerThirdPoints",
   "SignOwnerThirdRevisit",
   "SignOwnerWalk",
   "SignOwnerWinner",
