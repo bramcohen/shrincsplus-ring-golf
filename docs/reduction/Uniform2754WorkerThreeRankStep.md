@@ -267,7 +267,9 @@ now factors over labels. For a half-open interval [l,j), let
 C(l,j) count whole words passing those digit bounds only.
 In particular C(l,l) = N. No independence of digits is used.
 
-For clarity, fix a run before summing its words. At a date d
+Fix a run and substitute its [atom](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29ContactsRun.lean#L31-L39) in
+[offerAt](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29Synthetic.lean#L9-L11), using
+[select](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c8d4922e310e701005fe09f0a6313a51bcb9e606/src/Alias29RowAtom.lean#L8-L14) for the half-open interval. At a date d
 outside [lo,hi) with d ≠ visit the zero offer always passes.
 Inside [lo,hi) the inequality digit+1 ≤ x_d is exactly
 digit < x_d. At d = visit < 4 the clipped full offer passes
@@ -415,6 +417,15 @@ The ordered lists of nonzero corner differences must agree
 through exhaustion. The five shapes use respectively 5, 8, 12,
 23 and 23 runs. Of 31,314 grid points, 24,958 have nonzero
 difference, giving 199,664 factor comparisons.
+
+The same command includes six negative controls at the top corner
+of shape 4. Every run is allowed there, every word passes and the
+corner difference is H(T) = 2048 N. With slot 1 forbidden, omit
+departures from central occupation or add entry to it. With no
+slot forbidden, double send copies, omit the send shift, treat
+a final-slot join as a long exit or give sends radius one. Each
+single change gives a different factor from the interval calculation.
+For the radius check it matters that an entrant can send at date 1.
 
 The [product and packing routine](scripts/Uniform2754WorkerThreeProductRank.py)
 takes those independently computed inputs to the raw prefixes.
