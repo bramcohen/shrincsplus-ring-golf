@@ -20,15 +20,17 @@ theorem lower_source {p : Place} {s : MachineState} (e : OwnerCodec.Earlier p s)
         (PathWire.slot_align a b l hj).2⟩
       (lowerNode p l (e.pairs l) (e.lowerIn l) (count (PathWire.profile p) l - 1 - j)) := by
   have al := (PathWire.slot_align a b l hj).1
+  have fit := (PathWire.slot_align a b l hj).2
   rw [← hk] at al
+  have cnt : PathSlots.count a b (PathWire.lowerGroup l) = count (PathWire.profile p) l := by
+    rw [hk]
+    exact (PathWire.slots_reversed a b l).2.symm
   have bound : count (PathWire.profile p) l - 1 - j < count (PathWire.profile p) l := by
-    have : PathSlots.count a b (PathWire.lowerGroup l) = count (PathWire.profile p) l := by
-      rw [hk]
-      exact (PathWire.slots_reversed a b l).2.symm
     omega
   refine .inr (.inl ⟨l, _, bound, ?_, rfl⟩)
   apply Fin.ext
-  simp only [slot]
+  change 35 - (start (PathWire.profile p) l + (count (PathWire.profile p) l - 1 - j)) =
+    PathSlots.first a b (PathWire.lowerGroup l) + j
   omega
 
 #print axioms lower_source
