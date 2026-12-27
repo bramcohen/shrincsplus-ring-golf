@@ -3480,6 +3480,7 @@ globs = [
   "SignStoreRingRecord",
   "SignStoreVisit",
   "SignTailAlign",
+  "SignTailAnswer",
   "SignTailChildren",
   "SignTailChildrenEnds",
   "SignTailLowerSource",
