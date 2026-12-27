@@ -60,6 +60,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Combined receipt](Uniform2754WorkerThreeReceiptSum.md) | Conditional arithmetic. Reproduced both candidate grids. | Check the mean, regular and high bounds with the joint interior price and both heavy allowances at K = 5713. |
 | [Deep](Uniform2754WorkerThreeDeep.md) | Paper, unrefereed. Price arithmetic reproduced. Some route lemmas are absent from main. | Check the use of Early and Guard in the sufficient test and the delta, terminal, selector, reserve and grouping hypotheses. |
 | [Low bill](Uniform2754WorkerThreeLow.md) | Dependency proof on paper. | Trace items 6 and 8 through the exact rows and the sum over repeated helper uses. |
+| [Three ordinary columns](Uniform2754WorkerThreeColumns.md) | Conditional paper proof. [Integer replay](scripts/Uniform2754WorkerThreeColumns.py) of all 84 cells. | Use the public literals on 51 cells and one diagonal choice on the other 33. Check the three StoreUAC bounds and the alternative using all 40 Product cells. |
 | [Partial](Uniform2754WorkerThreePartial.md) | Paper, unrefereed. Both menus reproduced. | Check the first appearances, longest gap and two-side calculation for all 622 incomplete events. |
 | [Guard](Uniform2754WorkerThreeGuard.md) | Paper, unrefereed. Joint rows and prices reproduced. | Check the center count in the prefix proof and the inventory bound for H. The resulting condition on B is 861,162,770 ticks under the Deep hypotheses. |
 | [Early](Uniform2754WorkerThreeEarly.md) | Paper, unrefereed. All 129 rows reproduced. | Check the original weights and the bound of 395,776,955 ticks on the full early sum B. |
@@ -252,6 +253,7 @@ python3 -IB scripts/Uniform2754WorkerThreeThreshold.py
 python3 -IB scripts/Uniform2754WorkerThreeInteriorCheck.py
 python3 -IB scripts/Uniform2754WorkerThreeProjection.py
 python3 -IB scripts/Uniform2754WorkerThreeReceiptSum.py
+python3 -IB scripts/Uniform2754WorkerThreeColumns.py
 python3 -IB scripts/Uniform2754WorkerThreeSalt.py
 python3 -IB scripts/Uniform2754WorkerThreeRetryDraws.py
 python3 -IB scripts/Uniform2754WorkerThreeRetryNumbers.py
