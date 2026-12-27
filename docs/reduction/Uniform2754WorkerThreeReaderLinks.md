@@ -545,9 +545,40 @@ other upper, deep and owner cells in the same move. The change
 of base concerns owner packets. It fixes both linked families.
 Neither later lower choices nor the decoder consult w.
 
-At a linked first public read the channel can decide from the
-packet and the prepared nonchain data alone whether it is fixed.
-It returns r's full word at an examined packet, the corresponding
+**Which data the channel reads.** Project P to the exposed
+final endpoints, the tree records (including whole frozen
+blocks) and the three key replies. This projection omits
+the hidden sources H, their chain packet locations and the
+assembled table. Make a partial map on the linked classes
+using only this projection.
+
+1. Begin at HT3. Its triples use just the exposed endpoints.
+   In the order of [Upper law §3.1](Uniform2754WorkerThreeUpperLaw.md#31-blocks-and-inputs),
+   the parent record gives the enable bit and, on success,
+   the path and opposite tip fixing the incoming carry.
+   The child's triples are again exposed endpoints. These
+   are all the incoming data used for the next record.
+   Thus two preparations with the same projection take
+   the same branches at every level. The map builder has
+   no need to run an actual search to decide a branch.
+2. On a frozen block copy every linked entry. At a successful
+   double site, for each examined nonce form the first packet
+   of §3.2 at its endpoint triple and the second packet at the
+   recorded full first answer. Insert exactly these two keys
+   with their full recorded values. At the key, reconstruct
+   the merge from the recorded HT3 pair or its default, then
+   form each repeat from the preceding full answer. Insert
+   those three packets and replies.
+3. The disjoint headers of §3.2 locate the family, site and
+   stage. Test the **whole** packet for membership in this
+   map. By §5.1 the domain on these classes is exactly the
+   fixed set, including discarded examinations. On a linked
+   packet outside the domain use the free rule. This proves
+   the decision factors through the projection even though
+   the larger conditioning variable P includes H.
+
+At a linked first public read the channel returns r's full
+word at an examined packet, the corresponding
 prescription at a key call, the fixed word on a frozen block and
 the current tape word at a free cell. This is the nonchain rule of
 [Issued leaves §3.2](Uniform2754WorkerThreeIssuedLeaves.md#32-public-reads). No hidden
@@ -556,6 +587,27 @@ these replies. In particular the channel may answer an examined
 request **before** a signature has displayed it. The input tests
 on the separate chain and lower classes remain in force. There is
 no extra release test on a linked prescription.
+
+**Private uses.** In this service a private read of a free
+cell is unreachable, including before its first public use.
+The key is built from its three prescriptions. A sign uses
+the prepared payload and grants of
+[the channel fields](Uniform2754WorkerThreeMachineReader.md#33-channel-fields-on-every-reverse-history). Its linked
+data come from the selected records above. An absent record
+gives the prescribed absence behavior. No sign performs a
+new private tree search or samples from a complementary cell.
+All verifier reads are public. Thus a private consultation
+uses a fixed response and leaves the public cache alone.
+There is no private fallback to either w or d at a free
+address.
+
+A physical execution on the completed destination is a
+different matter. Any actual query there has the table's
+value, hence w′(a) at a free a, at any time. No claim is
+made that the service simulates arbitrary failed private
+runs. On honest successes the record comparison in §5.3
+identifies completed examinations. Completed misses lie
+outside the successful cylinders and hence in frozen blocks.
 
 At each step s let jₛ be its address if it is the first public
 read of a free cell anywhere in the service. Otherwise leave
@@ -675,9 +727,16 @@ a default key input on the disabled branch.
 
 For both settings enumerate all 2^14 tables and 2^6 tapes.
 Group by the fixed addresses and records. Check the full
-complement size in each of the 2,608 classes. A first probe,
-an unused private index, an adaptive path and a cached repeat
-define the service. Check preservation of the record and
+complement size in each of the 2,608 classes. Reconstruct the
+partial map from the examined nonce records or frozen block
+and the three key words. Compare its entire graph to the
+original fixed mask and replies. After a public probe, read
+a prescribed key word privately. Check that the map has no
+answer for an unqueried free key input and that neither lookup
+changes the cache. On the double branch read the private
+packet publicly after the adaptive path and check that this
+is its first public use. Repeat the initial probe on both
+branches. Check preservation of the record and
 agreement of every cached word with the destination. Check
 that every destination and spare tape occur together exactly
 once for each setting. All 2,097,152 input pairs pass. The

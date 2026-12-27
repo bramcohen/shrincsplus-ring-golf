@@ -132,8 +132,29 @@ def record(enabled, table):
     return mask, table & mask, selected, tuple(key)
 
 
-def play(enabled, atom, tape):
-    mask, fixed, selected, (family, early, target) = atom
+def prepared(enabled, atom):
+    # Reconstruct the response map from the selected append history or the
+    # frozen block, plus the key path. Compare against the original mask.
+    mask, fixed, selected, key = atom
+    if selected is None:
+        replies = {a: bit(fixed, a) for a in range(8)}
+    else:
+        replies = {}
+        for nonce in range(0, selected + 1, 4):
+            first = nonce + 1
+            reply = bit(fixed, first)
+            replies[first] = reply
+            replies[nonce + 2 + reply] = int(nonce == selected)
+    x = enabled
+    for stage, word in enumerate(key):
+        replies[8 + 2 * stage + x] = word
+        x = word
+    assert replies == {a: bit(fixed, a) for a in range(14) if bit(mask, a)}
+    return selected, key, replies
+
+
+def play(enabled, data, tape):
+    selected, (family, early, target), replies = data
     # The key replies set the family, order and nonce. The tape cannot
     # decide whether a site is frozen or which records are prescribed.
     if family:
@@ -147,8 +168,8 @@ def play(enabled, atom, tape):
 
     def ask(s, address):
         if address not in cache:
-            if bit(mask, address):
-                word = bit(fixed, address)
+            if address in replies:
+                word = replies[address]
             else:
                 moves.append((address, s))
                 word = bit(tape, s)
@@ -157,18 +178,28 @@ def play(enabled, atom, tape):
 
     probe = base + 2 * (length - 1) + target if early else base + start
     ask(0, probe)
-    # Index one is private and makes no entry in the public cache.
+    # The private step can consult its record only. Check both the genuine
+    # lookup and absence of a private reply at an unqueried free address.
+    private = 8 + enabled
+    free_input = 10 + (1 - family)
+    assert {private, free_input}.isdisjoint(cache)
+    assert replies[private] == family and replies.get(free_input) is None
+    assert private not in cache and free_input not in cache
     x = start
     chain = []
     for j in range(length):
         address = base + 2 * j + x
         chain.append(address)
         x = ask(2 + j, address)
+    if length == 2:
+        word = ask(4, private)
+        assert word == family and cache[private][1] == 4
     ask(5, probe)
+    assert cache[probe][1] == 0
 
     case = "no match"
     if x == goal:
-        free = [not bit(mask, a) for a in chain]
+        free = [a not in replies for a in chain]
         if not free[0]:
             assert not any(free)
             if family:
@@ -177,7 +208,7 @@ def play(enabled, atom, tape):
         elif not all(free):
             j = free.index(False)
             prev = chain[j - 1] ^ 1
-            assert bit(mask, prev) and bit(fixed, prev) == cache[chain[j - 1]][0]
+            assert replies[prev] == cache[chain[j - 1]][0]
             case = "equal intermediate"
         else:
             times = [cache[a][1] for a in chain]
@@ -196,8 +227,9 @@ def sampling():
         atoms += len(fibres)
         for atom, tables in fibres.items():
             assert len(tables) == 1 << (14 - atom[0].bit_count())
+            data = prepared(enabled, atom)
             for tape in range(64):
-                cache, moves, case = play(enabled, atom, tape)
+                cache, moves, case = play(enabled, data, tape)
                 cases[case] += len(tables)
                 for table in tables:
                     new, spare = table, tape
