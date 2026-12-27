@@ -34,8 +34,13 @@ theorem quarter_word32 {o i : Nat} {x : Word} (c : Cell o i x) (t : MachineState
     apply BitVec.eq_of_toNat_eq
     rw [alignToDword_toNat, a8, base]
     cases b <;> simp <;> omega
-  rw [getWord32_eq, aligned, byteOffset_eq, a8]
-  cases b <;> simp <;> omega
+  have idx : (x.toNat + (if b then 4 else 0) + 48) % 8 / 4 = (if b then 1 else 0) := by
+    cases b
+    · simp only [Bool.false_eq_true, if_false]
+      omega
+    · simp only [if_true]
+      omega
+  rw [getWord32_eq, aligned, byteOffset_eq, a8, idx]
 
 open Signer.MenuMiss in
 theorem quarter_child {o i k : Nat} {s t : MachineState} (ho : o < 64) (hi : i < 2) (hk : k < 25)
