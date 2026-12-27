@@ -3248,6 +3248,7 @@ globs = [
   "SignOwnerFunded",
   "SignOwnerHead",
   "SignOwnerInnerRows",
+  "SignOwnerJoinedLinks",
   "SignOwnerLastVisit",
   "SignOwnerLazyDispatch",
   "SignOwnerLazyEntry",
