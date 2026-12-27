@@ -75,13 +75,23 @@ private theorem bounds {a : Word} (h : StartupWord a) :
     omega
   · omega
 
-private theorem counts (roots : Roots tree (S.chosen t.out))
-    (d : Scan.Chosen (initialState images2752 .sign input) (TopTokens.mark (S.pair t.out)) tree) :
+/-- The save, count, seed and resume code preserves the upper caller
+memory and the band above the seed state up to the count workspace.
+The latter includes the tree word at 0x2008. -/
+def StartupFrame (s v : MachineState) : Prop :=
+  ∀ x : Word, 0x18f0 ≤ x.toNat → x.toNat < 0x10000 ∨ 0x58000 ≤ x.toNat →
+    v.getMem x = s.getMem x
+
+theorem StartupFrame.high (p : StartupFrame s v) : High s v :=
+  fun x lo => p x (by omega) (.inr lo)
+
+private theorem counts
+    (d : Scan.Chosen (initialState images2752 .sign input) (TopTokens.mark (chosenPair tree)) tree) :
     ∃ u j c, Steps image (tree.setPC 0x1018) j c u ∧ j ≤ 51860 ∧ c ≤ 51878 ∧
       u.pc = 0x1114 ∧ u.getReg .x2 = 0x18d0 ∧
-      BeforeSeed (initialState images2752 .sign input) u ∧ Cache tree u (S.pair t.out) ∧
-      High tree u ∧ (∃ a, Counts.Done a u) := by
-  have sel := roots.selected
+      BeforeSeed (initialState images2752 .sign input) u ∧ Cache tree u (chosenPair tree) ∧
+      StartupFrame tree u ∧ (∃ a, Counts.Done a u) := by
+  have sel := SaveTop.selected d.bounds
   have start : SaveTop.Selected (tree.setPC 0x1018) (SaveTop.source tree) :=
     ⟨sel.left, sel.right, sel.valid, sel.children⟩
   obtain ⟨a, copy, done⟩ := SaveTop.run rfl start
@@ -93,8 +103,12 @@ private theorem counts (roots : Roots tree (S.chosen t.out))
   obtain ⟨b, j, c, hj, hc, splitRun, splitDone⟩ :=
     TopTokens.run done.pc (done.state.trans d.state) done.base
   have stored := splitDone.stored
-  rw [(roots.copied heap).pair] at stored
-  have cache : Cache tree b (S.pair t.out) := by
+  have same : TopTokens.pair a = chosenPair tree := by
+    obtain ⟨l, r, x, y⟩ := done.pair
+    rw [TopTokens.pair, l, r, x, y, ← sel.left, ← sel.right]
+    rfl
+  rw [same] at stored
+  have cache : Cache tree b (chosenPair tree) := by
     refine ⟨heap.transfer ?_, stored⟩
     intro x hx
     unfold SavedPath.region at hx
@@ -117,14 +131,14 @@ private theorem counts (roots : Roots tree (S.chosen t.out))
   · intro x hx
     unfold region SavedPath.region at hx
     exact out.frame x (by omega)
-  · intro x lo
+  · intro x lo away
     exact (out.frame x (by omega)).trans ((splitDone.frame x (by omega)).trans
       ((done.frame x (by omega)).trans MachineState.getMem_setPC))
 
 private theorem first (pc : s.pc = 0x1114) (state : s.getReg .x2 = 0x18d0)
     (before : BeforeSeed entry s) (data : Cache tree s q) (h : Hash) :
     ∃ v, Live entry h (TopTokens.mark q) (withMemory entry h (projection tree q))
-        (2^25) 26 ([], fun _ => 0) v ∧ High s v ∧
+        (2^25) 26 ([], fun _ => 0) v ∧ StartupFrame s v ∧
       (∃ a, Narrow.Done s a ∧ ∀ x : Word, 0x10000 ≤ x.toNat → v.getMem x = a.getMem x) ∧
       FixedSegment image h (Eq v) s 1 3646 ∧
       ∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel + 3647) s) =
@@ -149,10 +163,9 @@ private theorem first (pc : s.pc = 0x1114) (state : s.getReg .x2 = 0x18d0)
   · intro x hx
     unfold region SavedPath.region at hx
     exact resumed_mem _ _ _ (by omega)
-  · intro x lo
-    refine (resumed_mem _ _ _ (by omega)).trans
-      ((ready.frame x (by omega) ?_ ?_).trans (row.frame x (by omega)))
-    all_goals rintro rfl; exact absurd lo (by decide)
+  · intro x lo away
+    exact (resumed_mem _ _ _ (by omega)).trans
+      ((ready.high x lo).trans (row.frame x (by omega)))
   · intro x lo
     exact (resumed_mem _ _ _ (by omega)).trans (ready.high x (by omega))
   · refine .steps (o := 57) run
@@ -162,6 +175,30 @@ private theorem first (pc : s.pc = 0x1114) (state : s.getReg .x2 = 0x18d0)
   · rw [show fuel + 3647 = fuel + 28 + 30 + 3589 by omega, run.execute,
       evalWithAnswerFn_map, Seed.execute row.pc base pre.same h, go.execute,
       evalWithAnswerFn_map, charge_charge, charge_charge]
+
+/-- Start the first scan for the actual pair read by the signer.
+The count tables and narrowed row come from this same execution. -/
+theorem start_pair_rows
+    (d : Scan.Chosen (initialState images2752 .sign input) (TopTokens.mark (chosenPair tree)) tree)
+    (h : Hash) :
+    let z := initialState images2752 .sign input
+    let q := chosenPair tree
+    ∃ v j c, j ≤ 55507 ∧ c ≤ 55654 ∧
+      Live z h (TopTokens.mark q) (withMemory z h (projection tree q))
+        (2^25) 26 ([], fun _ => 0) v ∧ StartupFrame tree v ∧
+      (∃ a u w, Counts.Done a u ∧ Narrow.Done u w ∧
+        ∀ x : Word, 0x10000 ≤ x.toNat → v.getMem x = w.getMem x) ∧
+      FixedSegment image h (Eq v) (tree.setPC 0x1018) 1 55524 ∧
+      ∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel + j) (tree.setPC 0x1018)) =
+        (evalWithAnswerFn h (Riscv.execute image fuel v)).charge c 1 := by
+  obtain ⟨u, j, c, run, steps, cycles, pc, base, pre, data, countFrame, ⟨a, count⟩⟩ :=
+    counts d
+  obtain ⟨v, live, firstFrame, ⟨w, row, keep⟩, segment, cost⟩ := first pc base pre data h
+  exact ⟨v, 3647+j, c+3776, by omega, by omega, live,
+    fun x lo away => (firstFrame x lo away).trans (countFrame x lo away),
+    ⟨a, u, w, count, row, keep⟩, (FixedSegment.steps run segment).weaken le_rfl (by omega),
+    fun fuel => by
+    rw [← Nat.add_assoc, run.execute, evalWithAnswerFn_map, cost, charge_charge]⟩
 
 /-- Keep the actual count and narrowing witnesses on the path
 to the first scan, including the complete frame above the seed. -/
@@ -179,13 +216,11 @@ theorem Roots.start_rows (roots : Roots tree (S.chosen t.out))
       FixedSegment image h (Eq v) (tree.setPC 0x1018) 1 55524 ∧
       ∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel + j) (tree.setPC 0x1018)) =
         (evalWithAnswerFn h (Riscv.execute image fuel v)).charge c 1 := by
-  obtain ⟨u, j, c, run, steps, cycles, pc, base, pre, data, countFrame, ⟨a, count⟩⟩ :=
-    counts roots (roots.chosen state frame)
-  obtain ⟨v, live, firstFrame, ⟨w, row, keep⟩, segment, cost⟩ := first pc base pre data h
-  exact ⟨v, 3647+j, c+3776, by omega, by omega, live, countFrame.trans firstFrame,
-    ⟨a, u, w, count, row, keep⟩, (FixedSegment.steps run segment).weaken le_rfl (by omega),
-    fun fuel => by
-    rw [← Nat.add_assoc, run.execute, evalWithAnswerFn_map, cost, charge_charge]⟩
+  have ready := roots.chosen state frame
+  rw [← roots.pair] at ready
+  obtain ⟨v, j, c, hj, hc, live, keep, rows, segment, run⟩ := start_pair_rows ready h
+  rw [roots.pair] at live
+  exact ⟨v, j, c, hj, hc, live, keep.high, rows, segment, run⟩
 
 /-- From the successful top-tree branch to the first digest scan.
 All scan items, including the saved quotients, come from the source
@@ -234,6 +269,8 @@ theorem Roots.start (roots : Roots tree (S.chosen t.out))
 
 #print axioms High.trans
 #print axioms High.kept
+#print axioms StartupFrame.high
+#print axioms start_pair_rows
 #print axioms Roots.start_rows
 #print axioms Roots.start_high
 #print axioms Roots.start_kept
