@@ -20,7 +20,7 @@ variable {p m n i j k : Nat} {xs ys : Items} {c : ExecCost}
 open TopBatch.Next (Action Query)
 open TopCombine (agrees cost slot ticks)
 
-private theorem same_query (a : Query g s t i j) (z : Query g s u i j) (n : Nat) :
+theorem same_query (a : Query g s t i j) (z : Query g s u i j) (n : Nat) :
     (agrees t (slot t n) ↔ agrees u (slot u n)) ∧ cost t n = cost u n := by
   have same (q : Word) : TopCombine.read t q = TopCombine.read u q := by
     rw [TopCombine.read,TopCombine.read,MachineState.getWord32,MachineState.getWord32,
@@ -151,6 +151,7 @@ theorem turn_tree (code : Matched.Blocks im b) (h : Bounds g p m)
   · exact turn.frame 0x2008 ⟨by decide,by decide⟩ (by omega) (by omega)
   · exact turn.frame 0x200c ⟨by decide,by decide⟩ (by omega) (by omega)
 
+#print axioms same_query
 #print axioms turn_replay
 #print axioms turn_tree
 end Alias29.U2752.HT3.Loop
