@@ -19,10 +19,16 @@ theorem words_limbs (x y z : Word) :
     (z ++ (y ++ x)).toNat = Alias29.U2752.Verifier.Combine.limbs x y z := by
   rw [BitVec.toNat_append, BitVec.toNat_append]
   unfold Alias29.U2752.Verifier.Combine.limbs
-  first
-    | (rw [Nat.pow_add]; ring)
-    | (have e : (2 : Nat)^128 = 2^64 * 2^64 := by norm_num
-       rw [e]; ring)
+  have hx := x.isLt
+  have hy := y.isLt
+  have h1 : y.toNat <<< 64 ||| x.toNat = y.toNat <<< 64 + x.toNat :=
+    (Nat.shiftLeft_add_eq_or_of_lt hx _).symm
+  rw [h1]
+  have h2 : y.toNat <<< 64 + x.toNat < 2 ^ (64 + 64) := by
+    rw [Nat.shiftLeft_eq, Nat.pow_add]
+    omega
+  rw [← Nat.shiftLeft_add_eq_or_of_lt h2, Nat.shiftLeft_eq, Nat.shiftLeft_eq, Nat.pow_add]
+  ring
 
 theorem sibling_limbs {start t z : MachineState} {r : Nat} {ps : Pairs} {ans : BitVec 256}
     (keep : Retains start t)
