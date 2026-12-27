@@ -112,13 +112,19 @@ Cancel R separately in the two inequalities. This proves
 (2) without subtracting any repair from a diagonal.
 
 Here is the complete [CellDataC](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductAssemblyC.lean#L19-L55)
-specialization. Use a single root with weight 1, coin type
-`Bucket q`, the uniform law and score X. The type is
-nonempty by a constant ticket vector. The fee expansion
-above gives `hfeeAt` with equality for every θ. Set
-the interpolation fields to a = 1, b = 0, t16 = width.
-Here width > 0, so a+b = 1 and (a+2b)t16 = width as
-required.
+specialization. Use a single root of weight 1 with score X.
+The coin type [Bucket q](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Alias29Batch.lean#L1-L7) is
+`Fin q → Ticket` for [Ticket](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Alias29ExactDraw.lean#L3-L10) =
+[Route × Ranks](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Alias29Layout.lean#L7-L10) =
+`(Fin 64 × Fin (2^46)) × Fin (255^15)`.
+All three factors contain zero. Thus `((0,0),0)` is a ticket
+and the constant vector at this ticket inhabits the bucket.
+Its cardinal n is positive. Give each bucket weight 1/n.
+The sum n·(1/n) = 1 gives [Law.unit](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/RateBridge.lean#L30-L37).
+The fee expansion above gives `hfeeAt` with equality for every θ.
+Set the interpolation fields to a = 1, b = 0, t16 = width.
+Here width > 0, so a+b = 1 and (a+2b)t16 = width as required.
+
 Set `st` false at this root. Give it lanes
 
     L(r) = m   for r < 16,      L(r) = f   for r ≥ 16.
@@ -129,16 +135,18 @@ Equation (2) and monotonicity prove **every** `scalarLane`
 inequality, including r = 0 and 48. This branch prices
 the whole distribution on buckets.
 
-To fill the common page fields copy q, V, Cst, O, G, R, M
-of any one chosen Product certificate, for example (9,16)
-in (load,width) order. Here R denotes the
-[receipt field](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductReceipt.lean#L61-L75).
-The type imposes no tie between that page's q and the load
-of a scalar root. Use any state and scale zero for `rs,sc`.
-Each of `hroot,hsc,hL,rootCost` requires `st`. No physical
-claim about this cell uses the borrowed page. Equivalently
-the same bounds follow immediately from (2) and
-[cellBoundsC](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductCellBoundsC.lean#L55-L75) without a page.
+Fill the page fields independently of every Product cell.
+Take the same q as the load, V = Cst = 0 and G = 0 pointwise.
+Use [Offers](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductReceipt.lean#L32-L34) with payment 0 and
+items [] at every block and state. Thus
+[stepSum](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductStore.lean#L140-L145) is zero on either page.
+For [Receipt and Model](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductReceipt.lean#L61-L75),
+`wt` is vacuous. The tests `nz, anti, step, last, term, recur`
+all reduce to 0 ≤ 0. Take the all-zero state and scale zero
+for `rs,sc`. Each of `hroot,hsc,hL,rootCost` requires `st`,
+which is false. Thus the 51 scalar cells need no Product
+comparison. Their only lane obligations are the
+`scalarLane` inequalities just proved.
 
 For these data [Phi](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductCellBounds.lean#L110-L112)
 at zero is f, and every positive choice e ≤ 15 in
@@ -147,16 +155,52 @@ costs m/(2−2⁻ᵉ) ≥ m/2. Thus h = min(m/2,f) exactly.
 
 ## 3. The forty Product cells
 
-Take [productCellDataCV2](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductScalarAllV2.lean#L227-L246)
-for each chosen cell. Require its `M` and `rootCost` arguments.
-In particular the latter ranges over all r ≤ 48 for every
-root with j.val < 8. This requirement is separate from the
-range of lanes used to read off the final prices. For M one
-can use [model_bank](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752QuietCellBank.lean#L23-L30) after
-identifying the guard. The
+Take [productCellDataCV2](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductScalarAllV2.lean#L227-L242)
+for each chosen (k,i), with q = i.val+1. The
 [scalar proof](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductScalarAllV2.lean#L214-L229)
 and [hfeeAt_prod](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductCellsAll.lean#L599-L619)
-are already arguments inside the construction.
+are already arguments inside the construction. Here are
+the two remaining checks.
+
+**Guard for M.** On the 33 retained cells the premise of
+[model_bank](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752QuietCellBank.lean#L23-L29) at the
+[actual table](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductCellsAll.lean#L524-L535) is
+
+    productGuard k i = bankG (i.val+1).
+
+It holds. Split on the two natural indices k.val,i.val.
+For (0,q−1), 9 ≤ q ≤ 27, the
+[guard selector](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductCellsAll.lean#L196-L239)
+reduces on the left to `Cell<q>_16.G<q>_16`.
+For (1,q−1), 12 ≤ q ≤ 25, it gives the width-32 version.
+In both cases project that very conjunct of
+[cell_guards_bank](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752QuietCellBankAll.lean#L51-L91).
+This is equality as functions. The offers for M are the
+ones at the same indices, with
+[productOffersOK](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductCellsAll.lean#L288-L302).
+
+For the comparison using all 40, the same proof covers 39.
+At (6,16) use [model_bank_6_16](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductModelCongr.lean#L31-L44)
+with k = 0, the [selected offers](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductCellsAll.lean#L151-L155)
+[Oe6_16](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductCell6_16V2.lean#L313-L318)
+and `productOffersOK` there. This uses only
+[supported equality](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductCell6_16Guard.lean#L108-L110)
+at the terminal block, r ≤ 48. A global function equality
+for that cell is unnecessary.
+
+**Physical root cost, open.** Write Oe = productExactOffers k i.
+For **each** j : Fin q with j.val < 8 and **each** natural r ≤ 48
+require the following inequality from
+[rootCost](https://github.com/bramcohen/shrincsplus-ring-golf/blob/3390f1afff8a834cf55985b1b34b1698c4912c1e/src/Uniform2752FinalPProductScalarAllV2.lean#L233-L242).
+
+    fee1 (nuLawProd k q (j.val+1)) (ZProd k q) (Th (t16Of k) r)
+      ≤ Load.unitCap k · (scRoot (Event.width k) q j ·
+          CstPhysV2 k q Oe 0 (rsRoot j) r).
+
+That is 33·8·49 = 12936 inequalities on the retained set.
+This includes lanes beyond those read for the final prices.
+Section 3.2 calculates V at the roots. The comparison with
+CstPhysV2 needs a separate proof.
 
 ### 3.1 Root weights and interpolation
 
@@ -392,10 +436,11 @@ python3 -IB docs/reduction/scripts/Uniform2754WorkerThreeColumns.py
 
 Append `--rows` for the 84 unweighted m,f,h triples,
 in (q,u) order, using all 40 Product cells. The script
-checks the 317 bank roots and 361 scalar roots of those
-40 cells. It reaches 460999 states across the cells and
-4427765 retained terms. The largest pre-round lane-zero
-accumulator is 142 bits. The two SHA-256 checks use ASCII
+checks the offer and guard dispatch against the 39 guard
+equalities and the supported case, then calculates the 317 bank
+roots and 361 scalar roots of those 40 cells. It reaches 460999
+states across the cells and 4427765 retained terms. The largest
+pre-round lane-zero accumulator is 142 bits. The two SHA-256 checks use ASCII
 integers or reduced fractions separated by spaces and LF
 after every row, including the last.
 

@@ -156,6 +156,28 @@ def check_tree(text, name, prefix, suffix, kind, leaf, depth, width):
     assert f"def {name} : {kind} := {tree(0, 1)}\n" in text, name
 
 
+def check_guards(dispatch):
+    """Match the actual offer and guard branches to the model hypotheses."""
+    cases = source("Uniform2752QuietCellBankAll").split("theorem cell_guards_bank :", 1)[1]
+    cases = cases.split(":=", 1)[0].split("∧")
+    assert len(cases) == 39
+    guards = {case.strip() for case in cases}
+    offers = dispatch.split("def productExactOffers ", 1)[1].split("def productGuard ", 1)[0]
+    table = dispatch.split("def productGuard ", 1)[1].split("def productScalar0 ", 1)[0]
+    for q, u in sorted(PRODUCT):
+        name = f"{q}_{u}"
+        prefix = f"| {int(u == 32)}, {q-1} => Cell{name}."
+        assert f"{prefix}Oe{name}\n" in offers
+        assert f"{prefix}G{name}\n" in table
+        if q == 6:
+            assert "def Oe6_16 : ExactOffers where" in page("Cell6_16V2")
+            assert "G6_16 s r = guardOf 6 (buildGuardFeeBank 6) s r" in page("Cell6_16Guard")
+            assert "theorem model_bank_6_16 " in page("ModelCongr")
+        else:
+            guards.remove(f"Cell{name}.G{name} = bankG {q}")
+    assert not guards
+
+
 def check_page(q, u, text, dispatch, quota):
     """Check the dispatch and each of the twelve banks in the selected page."""
     name = f"{q}_{u}"
@@ -334,6 +356,7 @@ def replay():
     base = Q(int(re.search(r"guardBase1Num : ℕ := (\d+)", common)[1]),
              int(re.search(r"guardBase1Den : ℕ := (\d+)", common)[1]))
     dispatch = page("CellsAll")
+    check_guards(dispatch)
     e = page("EBankDefs")
     check_tree(e, "sharedEBank", "eSub", "", "EdgeBank", "sharedRankGroupLeaf", 3, 128)
     shared = edge_bank(e)
