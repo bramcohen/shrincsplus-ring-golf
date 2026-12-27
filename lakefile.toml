@@ -3164,6 +3164,7 @@ globs = [
   "SignInitialZero",
   "SignLeafCombined",
   "SignLeafLoads2752",
+  "SignLeafPass",
   "SignLeafReadback",
   "SignLoadSites2752",
   "SignLoadedInsert",
