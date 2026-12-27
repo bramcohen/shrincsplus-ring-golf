@@ -42,6 +42,8 @@ theorem handoff_source {p : Place} {s : MachineState} (e : OwnerCodec.Earlier p 
         (PathWire.slot_align a b l (j := PathSlots.count a b (PathWire.lowerGroup l) - 1)
           (by omega)).2⟩ := by
     apply Fin.ext
+    show _ = PathSlots.first a b (PathWire.lowerGroup l) +
+      (PathSlots.count a b (PathWire.lowerGroup l) - 1)
     rw [hk, handoff_val a b i.succ, hl]
   rw [idx]
   exact src
@@ -60,7 +62,7 @@ set_option autoImplicit false
 theorem handoff_lower {p : Place} {a' : BitVec 256} {old d s : MachineState}
     (f : Records p a' old d s) {r : Nat} {ps : Pairs} {sig : Wire.Sig2752 (profile p)}
     (src : f.Sources r ps sig.path) (a b : Fin 2)
-    (hk : profile p = ⟨a.val + 2 * b.val, by omega⟩) (i : Fin 3) (l : Layer)
+    (hk : profile p = ⟨a.val + 2 * b.val, by omega⟩) (i : Fin 3) (l : Lower.Layer)
     (hl : PathWire.lowerGroup l = i.succ.castSucc) (x : BitVec 128)
     (label : x.toNat % 2^120 % Wire.pathMod (profile p) (Verifier.PathBudget.handoff (profile p) i.succ) =
       (let y := PathWire.lowerNode p l (f.prior.earlier.pairs l) (f.prior.earlier.lowerIn l) 0
