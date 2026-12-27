@@ -3197,6 +3197,7 @@ globs = [
   "SignMenuNextReady",
   "SignMenuParameters2752",
   "SignMenuPayload2752",
+  "SignMenuReturnedLinks",
   "SignMenuRoute2752",
   "SignMenuRouteComparison",
   "SignMenuRouteFirst",
