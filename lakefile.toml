@@ -3476,6 +3476,7 @@ globs = [
   "SignStoreVisit",
   "SignTailAlign",
   "SignTailNonce",
+  "SignTailOwnerSource",
   "SignTailRecover",
   "SignTailSlots",
   "SignTopDigest",
