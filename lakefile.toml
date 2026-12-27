@@ -5328,6 +5328,7 @@ globs = [
   "Uniform2752WalkGuardSlots",
   "Uniform2752WalkGuardSlotsRow",
   "Uniform2752WalkGuardSlotsSum",
+  "Uniform2752WalkGuardSpillAll",
   "Uniform2752WalkGuardSpillSplit",
   "Uniform2752WalkGuardSpillTotal",
   "Uniform2752WalkGuardSteps",
