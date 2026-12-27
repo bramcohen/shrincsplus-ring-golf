@@ -3430,6 +3430,7 @@ globs = [
   "SignRouteBatchAct",
   "SignRouteBatchBridge",
   "SignRouteBatchData",
+  "SignRouteBatchFollow",
   "SignRouteBatchFrame",
   "SignRouteBatchLists",
   "SignRouteBatchLoop",
