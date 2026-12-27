@@ -82,6 +82,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Changing the row-two base without changing the owner selection](Uniform2754WorkerThreeRebase.md) | Paper, unrefereed. [Image checks](scripts/Uniform2754WorkerThreeRebase.py) reproduced. | Preserve the actual offer history at a zero reference bank. Physical status gives compatibility. Test auxiliary agreement at one representative. See §7 for nine cases including vetoes. |
 | [Input fees and output tests for unframed requests](Uniform2754WorkerThreeReaderFees.md) | Paper, unrefereed. Arithmetic reproduced. | Derive the posted bound with a distinct fee and hit probability per request. Eight pairs at both endpoints, including the guard rate at row 45. |
 | [Serving every local first read from a released view](Uniform2754WorkerThreeLocalRead.md) | Paper, unrefereed. | Middle inputs, fresh words and both lifts of an owner-root target at the existing reader price. The quarter input event, signed mean loss and physical alignment remain open. |
+| [A signed comparison at the installed key](Uniform2754WorkerThreeJointLoss.md) | Paper, unrefereed. [Arithmetic and finite cases](scripts/Uniform2754WorkerThreeJointLoss.py) reproduced. | One reader step covers the fixed deletion. Give the joint loss with credits, including the first inactive issue. Upper identification and verification activity remain open. |
 | [Full replies conditional on an owner history](Uniform2754WorkerThreeReplayLaw.md) | Paper, unrefereed. | Partition successful blocks by the examined history. Draw full answers at the resulting packets and fresh tape words on other first reads. Includes owner roots and quarter pairs. |
 | [Using the current opening for the route and the grant](Uniform2754WorkerThreeLookup.md) | Paper, unrefereed. | Store each processed lookup in the reader’s internal issue event. Erasure preserves the serviced history, tape indices and reader price. Use the actual ticket for routing and release, including absent payloads. |
 | [From installed tables to kept wins at a fixed owner mask](Uniform2754WorkerThreeStatus.md) | Paper, unrefereed. | Partition by the success bits before choosing the services. Prove validity and the P comparison on that class. Reduce the leaf moment to a product at fixed exterior. Compatibility and the aggregate residual price remain open. |
@@ -275,6 +276,7 @@ python3 -IB scripts/Uniform2754WorkerThreeDeep.py --audit-only
 python3 -IB scripts/Uniform2754WorkerThreeOpeningGrant.py
 python3 -IB scripts/Uniform2754WorkerThreeLocalRows.py
 python3 -IB scripts/Uniform2754WorkerThreeMaskCosts.py
+python3 -IB scripts/Uniform2754WorkerThreeJointLoss.py
 python3 -IB scripts/Uniform2754WorkerThreePlayerPath.py
 python3 -IB scripts/Uniform2754WorkerThreeReaderLinks.py
 python3 -IB scripts/Uniform2754WorkerThreeLaunchPrice.py
