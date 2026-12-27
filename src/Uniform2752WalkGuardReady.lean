@@ -58,7 +58,7 @@ open LeanBridge (binding replayAt replayUpper)
 theorem ready_of_links (D : Books) (la : D.a = WarmCore.Cube16B1.data)
     (lb : D.b = WarmCore.Cube32B1.data) (lc : D.c = WarmCore.Cube64B1.data)
     (lm : D.m = WarmCore.Cube16B7.data) (H : Thresholds) (t : Fin 28) :
-    ready D H t := by
+    Reuse.ready D H t := by
   intro i j
   have hu : Event.width i = 16 ∨ Event.width i = 32 ∨ Event.width i = 64 := by
     fin_cases i <;> simp [Event.width]
