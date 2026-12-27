@@ -3430,6 +3430,7 @@ globs = [
   "SignRingWalk",
   "SignRouteBatchAct",
   "SignRouteBatchBridge",
+  "SignRouteBatchCells",
   "SignRouteBatchData",
   "SignRouteBatchFollow",
   "SignRouteBatchFrame",
