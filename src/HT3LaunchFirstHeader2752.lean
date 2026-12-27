@@ -21,10 +21,14 @@ private theorem label_zero {x : BitVec 32} (zero : x.toNat = 0) : x.zeroExtend 6
   rw [eq]
   rfl
 
-/-- The first pair handler starts after 24 + 62 + 4 + 25 instructions. -/
-theorem Loaded.first_table_header (r : Loaded m h seed ra sp s) :
+/-- The first pair keeps all but the packet, the new right record,
+frame 513 END and frame 256 cursor. -/
+theorem Loaded.first_table_frame (r : Loaded m h seed ra sp s) :
     ∃ w, Runs m h s w 115 262 1 ∧ FirstPair m s w ∧
-      TopHash.PairReady w ∧ Matched.Table w 0 1 ∧ TopHash.header w = 0x3200 := by
+      TopHash.PairReady w ∧ Matched.Table w 0 1 ∧ TopHash.header w = 0x3200 ∧
+      ∀ q : Word, q ≠ addr 513 → q ≠ addr 256 + 24 →
+        (q.toNat < 0x2000 ∨ 0x2060 ≤ q.toNat) →
+        (q.toNat < 0x4bbcb8 ∨ 0x4bbcd8 ≤ q.toNat) → w.getMem q = s.getMem q := by
   obtain ⟨u,path,e,t,_,tip,_,_,parsed,_,entry⟩ := r.right_entry
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,rec₁,par⟩ := r.trace
   have mode : u.getReg .x7 = 0 := (entry.kept _ (by decide)).trans
@@ -95,7 +99,16 @@ theorem Loaded.first_table_header (r : Loaded m h seed ra sp s) :
       par.keep _ (by decide) (by decide),mem _ (by decide) (by decide)]
     exact (heap.readback 256 (by decide) (by decide)).header
   obtain ⟨ready,table,_⟩ := pair.ready r safe
-  exact ⟨w,LeafAll.join path (LeafAll.steps (run.trans cmp)),pair,ready,table,header⟩
+  refine ⟨w,LeafAll.join path (LeafAll.steps (run.trans cmp)),pair,ready,table,header,?_⟩
+  intro q right cursor away far
+  exact (b.keep _ cursor).trans ((keep q right).trans (e.keep q away far))
+
+/-- The first pair handler starts after 24 + 62 + 4 + 25 instructions. -/
+theorem Loaded.first_table_header (r : Loaded m h seed ra sp s) :
+    ∃ w, Runs m h s w 115 262 1 ∧ FirstPair m s w ∧
+      TopHash.PairReady w ∧ Matched.Table w 0 1 ∧ TopHash.header w = 0x3200 := by
+  obtain ⟨w,run,pair,ready,table,header,_⟩ := r.first_table_frame
+  exact ⟨w,run,pair,ready,table,header⟩
 
 /-- The body of FirstHeader from Uniform2754StatusCleanFirst. -/
 theorem Loaded.first_header (r : Loaded m h seed ra sp s) :
@@ -104,6 +117,7 @@ theorem Loaded.first_header (r : Loaded m h seed ra sp s) :
   obtain ⟨w,run,pair,ready,table,header⟩ := r.first_table_header
   exact ⟨w,10,run,by decide,pair,ready,table,by rw [header]; decide⟩
 
+#print axioms Loaded.first_table_frame
 #print axioms Loaded.first_table_header
 #print axioms Loaded.first_header
 end Alias29.U2752.HT3.Launch
