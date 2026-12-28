@@ -3503,6 +3503,7 @@ globs = [
   "SignOwnerThirdReturnedPoints",
   "SignOwnerThirdRevisit",
   "SignOwnerThirdTipHalves",
+  "SignOwnerThirdTipOpening",
   "SignOwnerThirdTipWord",
   "SignOwnerWalk",
   "SignOwnerWinner",
