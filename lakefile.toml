@@ -2566,6 +2566,7 @@ globs = [
   "HT3LiveSlotSeekSpan",
   "HT3LiveTableFinish",
   "HT3LiveTableStart",
+  "HT3LiveThirdEntrySafe",
   "HT3LiveTipHashSeg",
   "HT3LiveTipHeapKeep",
   "HT3LiveTipJoinedRecord",
