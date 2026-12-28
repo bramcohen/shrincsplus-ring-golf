@@ -393,5 +393,18 @@ def check (outs : List Nat) : Bool :=
   let st := s.run (s.top+1)
   s.staticOK && st.ok && st.out == outs
 
+/-- Sweep `k` of a side: its blocks are anchored at `(k·S + b)·D`. -/
+def side (k : Nat) : Sweep :=
+  { s with Y0 := k*s.S*s.D, top := min (k*s.S*s.D + s.S*s.D) 2048 - 1 }
+
+/-- The output at stop `y` of the side whose sweep `k` has outputs `outs k`. -/
+def val (outs : Nat → List Nat) (y : Nat) : Nat :=
+  (outs (y/s.D/s.S)).getD ((s.side (y/s.D/s.S)).top - y) 0
+
+/-- The bill over the first `n` starts: left output at `y` times right output at `2048 - y - L`. -/
+def billSum (r : Sweep) (oL oR : Nat → List Nat) (L : Nat) : Nat → Nat
+  | 0 => 0
+  | n+1 => billSum r oL oR L n + s.val oL n * r.val oR (2048-n-L)
+
 end Sweep
 end Uniform2754.SideEval.Wide.Fwd
