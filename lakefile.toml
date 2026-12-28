@@ -2556,6 +2556,7 @@ globs = [
   "HT3LiveTableStart",
   "HT3LiveTipHashSeg",
   "HT3LiveTipHeapKeep",
+  "HT3LiveTipJoinedRecord",
   "HT3LiveTipLeft",
   "HT3LiveTipLimit",
   "HT3LiveTipLink",
