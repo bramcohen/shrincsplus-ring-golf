@@ -1190,3 +1190,195 @@ lines = ["radius 2 gaps through age eight for releases through 36 and 32 1022 78
 [Uniform2754WorkerThreeWitness]
 note = "Uniform2754WorkerThreeWitness.md"
 lines = ["one day 930"]
+
+[late_direct_atom_bank]
+uncited = true
+
+[late_direct_atom_tests]
+uncited = true
+
+[late_direct_atoms]
+note = "LateDirectAtoms.md"
+needs = ["GMP"]
+line_count = 3
+
+[late_direct_blocks]
+note = "LateDirectRateCache.md"
+needs = ["GMP"]
+sha256 = "bd7432a1b4bed287a67b4d76934df69e14feda3089b7c2a1ee0e946f7ade40a2"
+lines = ["import LateDirectBank", "namespace Uniform2754.LateProduct.Fast.Bank"]
+
+[late_direct_cached]
+note = "LateDirectPlan.md"
+needs = ["GMP"]
+args = ["{out}"]
+lines = ["c69335cac1179237222dd4a93796db75d4831f1049a4e0d58a909209eb8235ea  LateCachedData.lean", "3154ae2bf4bc796b07fa7867dfd37595dbd2fb974383333bce17cea7aa2a10d9  LateCachedCheck.lean"]
+
+[late_direct_cells]
+note = "LateDirectRoundedPool.md"
+needs = ["GMP"]
+lines = ["Cells 66 direct 723140559 total 1197539527 spare 2031417"]
+
+[late_direct_checks]
+note = "LateDirectRoundedPool.md"
+needs = ["GMP"]
+lines = ["Cells 66 direct 723140559 total 1197539527 spare 2031417"]
+
+[late_direct_column_time]
+note = "LateDirectRateCache.md"
+missing = "published reference for the generated Lean output"
+
+[late_direct_double_lanes]
+note = "LateDirectDoubleLanes.md"
+lines = ["20 32 231 10626 1092563470", "28 32 435 35960 6369763434"]
+
+[late_direct_fourth]
+note = "LateDirectFourth.md"
+args = ["0", "5"]
+lines = ["theorem fourth_4_false :", "theorem fourth_4_true :"]
+
+[late_direct_frame_check]
+note = "LateDirectRanges.md"
+needs = ["GMP"]
+lines = ["Fine 293966 pooled 8352 fallback 472340"]
+
+[late_direct_full_bills]
+note = "LateDirectFullBills.md"
+needs = ["GMP"]
+lines = ["Fine 92022 allocated 93012 pooled 26466 hex digits 578015"]
+
+[late_direct_grid_run]
+note = "LateDirectGridRun.md"
+lines = ["{13: 7681, 5: 17}"]
+
+[late_direct_idle]
+note = "LateDirectIdle.md"
+needs = ["GMP"]
+lines = ["1 9724 17110", "3 9724 17110"]
+
+[late_direct_idle_rows]
+note = "LateDirectShortBank.md"
+args = ["Prefix", "1"]
+lines = ["theorem row1_10_true :", "theorem rows1 (e l : Nat) (h : e+l \u2264 10) (i : Bool) :"]
+
+[late_direct_interleave]
+note = "LateDirectInterleave.md"
+needs = ["GMP"]
+lines = ["Margin ppm 1844 high 670097101 total 1160830654 spare 38740290"]
+
+[late_direct_invoice_cache]
+note = "LateDirectInvoiceCache.md"
+needs = ["GMP"]
+lines = ["Worst ppm 1191 high 671983643 total 1162717196 spare 36853748"]
+
+[late_direct_invoice_cut]
+note = "LateDirectInvoiceCut.md"
+needs = ["GMP"]
+lines = ["Worst ppm 1976 high 671288054 total 1162021607 spare 37549337"]
+
+[late_direct_level_bank]
+uncited = true
+
+[late_direct_level_scale]
+note = "LateDirectLevelScale.md"
+lines = ["Levels 22761"]
+
+[late_direct_low_grid]
+uncited = true
+
+[late_direct_mass]
+note = "LateDirectMass.md"
+needs = ["GMP"]
+lines = ["Mass checks 3120 additional pool entries removed 38990", "Worst ppm 1191 high 671987126 total 1162720679 spare 36850265"]
+
+[late_direct_middle]
+note = "LateDirectMiddle.md"
+needs = ["GMP"]
+lines = ["Fine 568739 worst ppm 1347 high 671836027 total 1162569580 spare 37001364"]
+
+[late_direct_pages]
+note = "LateDirectPages.md"
+needs = ["GMP"]
+lines = ["Margin ppm 5344 high 654649862 total 1145383415 spare 54187529"]
+
+[late_direct_pair_page]
+note = "LateDirectPairPage.md"
+needs = ["GMP"]
+lines = ["Keys 2690 fine entries 293966 slots 173727 hex digits 1712593"]
+
+[late_direct_pooled]
+note = "LateDirectRateCache.md"
+args = ["4"]
+sha256 = "e5197e649e383c770120047828a951083994178b2b84c7347ddf07e359b2ca26"
+lines = ["theorem sum4_28_true :", "theorem sums4 (d : Nat) (h : d \u2264 28) (i o : Bool) :"]
+
+[late_direct_prefix]
+note = "LateDirectRateCache.md"
+args = ["4"]
+sha256 = "02a7cbad32c5cd307e1cca3f4bc970d6c05b9ea75377c399943c0dfce8478572"
+lines = ["theorem row4_10_true :", "theorem rows4 (e l : Nat) (h : e+l \u2264 10) (i : Bool) :"]
+
+[late_direct_rate_layout]
+note = "LateDirectRateCache.md"
+needs = ["GMP"]
+lines = ["Fine headers 39512 entries 155517 digits 1093049", "Pool headers 15660 entries 168638 digits 994970"]
+
+[late_direct_reuse]
+note = "LateDirectPlan.md"
+needs = ["GMP"]
+lines = ["Fine rows, vectors, groups, products, distinct products 1209546 141059 730582 55634220 1857386"]
+
+[late_direct_root]
+note = "LateDirectRoot.md"
+needs = ["GMP"]
+lines = ["Opening terms 1221 largest bit length 1921"]
+
+[late_direct_round_rates]
+note = "LateDirectRateCache.md"
+needs = ["GMP"]
+lines = ["High ticks 653547440 late ticks 1144280993 remaining 55289951"]
+
+[late_direct_rounded_pool]
+note = "LateDirectRoundedPool.md"
+needs = ["GMP"]
+lines = ["Pooled words 264 source bytes 235762", "Cells 66 direct 723140559 total 1197539527 spare 2031417"]
+
+[late_direct_short_bank]
+note = "LateDirectShortBank.md"
+needs = ["GMP"]
+lines = ["def detailTable : Table where", "def poolTable : Table where"]
+
+[late_direct_six]
+note = "LateDirectSix.md"
+needs = ["GMP"]
+lines = ["Cells 66 direct 723135702 total 1197534670 spare 2036274"]
+
+[late_direct_six_fees]
+note = "LateDirectRoundedPool.md"
+needs = ["GMP"]
+lines = ["theorem totals : (\u2211 k, \u2211 i, ticks k i) = 723140559 := by decide +kernel", "theorem amounts : DirectAmountsFit numerator ticks := by decide +kernel"]
+
+[late_direct_slice]
+uncited = true
+
+[late_direct_tags]
+note = "LateDirectTags.md"
+needs = ["GMP"]
+lines = ["Fine 570227 worst ppm 2216 high 671148591 total 1161882144 spare 37688800"]
+
+[late_direct_term_valid]
+note = "LateDirectAtoms.md"
+lines = ["theorem terminal_valid : TermValid Bank.detailTable Bank.poolTable := by"]
+
+[late_direct_terminal_reuse]
+note = "LateDirectTerminalReuse.md"
+needs = ["GMP"]
+lines = ["Levels 22761 worst ppm 1976 high 671289582 total 1162023135 spare 37547809"]
+
+[late_direct_twin]
+uncited = true
+
+[late_direct_uniform_mass]
+note = "LateDirectUniformMass.md"
+needs = ["GMP"]
+lines = ["Worst ppm 879 high 672327540 total 1163061093 spare 36509851"]
