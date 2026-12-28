@@ -5462,6 +5462,8 @@ globs = [
   "Uniform2752JoinSplit",
   "Uniform2752JoinTable",
   "Uniform2752JoinTails",
+  "Uniform2752JoinWords",
+  "Uniform2752JoinWrite",
   "Uniform2752Joins",
   "Uniform2752JointSeam",
   "Uniform2752JointSeamAvg",
