@@ -119,7 +119,12 @@ Each query writes all seven remaining packet words.
 Frame j is at META + 64j with parent floor(j/2) and children 2j, 2j+1
 for joins. The assertions in `_frames` separate triples, frames, control
 and lists. For cap c the next allocation starts 72c bytes later, after
-2c slots of 32 bytes and c pointers of four bytes. Normalize a slot
+2c slots of 32 bytes, c pointers of four bytes and 4c spare bytes
+after STOP. The exclusive end LISTS + 72 times the sum of non-root
+caps is 0x74d0f0, 0x7b8880, 0x7b0840 and 0x4d7210 respectively for
+HT0–3, by summing the row widths in `ROWS`. In particular every
+lower-tree list lies below the callback preservation limit 0x7b8880.
+Normalize a slot
 address p locally to (p − START)/32. The list bound below 0xfcf000
 makes the 32-bit pointer stores exact. Initially END = START,
 LIMIT = START + 32c, USED = OUT = START + 64c and STOP = OUT + 4c.
@@ -136,8 +141,10 @@ always points left and x18 right, including on an odd draw.
 `reduce` stores word 0 and the masked part of word 1 extended by
 word 2 modulo 131, exactly `decode`. Its label uses x14 before this
 extension and weight ((2^64 − 1) mod m + 1) mod m. The product plus
-the low residue fits in 64 bits (the large HT3 root modulus has
-weight zero, all others are at most 512). This agrees with `agree`
+the low residue fits in 64 bits. Every
+listed modulus above 131 divides 2^64 and thus gives weight zero.
+Otherwise the weight and low residue are at most 130, giving a sum
+at most 130 times 2^56. This agrees with `agree`
 even on 119-bit tips because their parents have modulus one.
 Labels and full values are immutable. Only equality of **both** LO
 and HI in the scan of earlier slots can set TWIN or x26.
@@ -327,9 +334,10 @@ threshold one. Neither argument requires r = min(2s,2t+1) for completed
 A lengths s,t. For instance r = 33 consumes only 17 and 16 entries,
 compatible with later lengths 25 and 25.
 
-Hence failure implies some `Reads.short` or `other`. The lemma
+For HT0–2, failure thus implies some `Reads.short` or `other`. The lemma
 `Reads.cover` supplies the separate rounding remainder using
-`short_or_incomplete` and `any_incomplete_le`. This is an argument for
+`short_or_incomplete` and `any_incomplete_le`. HT3 uses `Top.Draw`
+instead. This is an argument for
 the specified scan, leaving its RV64 simulation separate.
 
 ## Owner row and scope
