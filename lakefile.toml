@@ -2585,6 +2585,7 @@ globs = [
   "KeygenHandoffInitial",
   "KeygenHandoffLiveControl",
   "KeygenHandoffMiss32Row",
+  "KeygenHandoffMiss65Row",
   "KeygenHandoffParentFields",
   "KeygenHandoffStart256",
   "KeygenHandoffStarts",
