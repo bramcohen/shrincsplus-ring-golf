@@ -1,5 +1,7 @@
 # Stopping rules on the pooled calculation
 
+**Historical calculation.** The marker factors shared through `three_grid_upper.lanes` use 1/1024 for grade zero. [The actual grade-zero charge](ThreeGridPooled.md) is 1/512. The old script is retained to reproduce these tables. Do not use their totals as upper certificates. The [slot pilot](ThreeGridSlots.md) uses the corrected factor.
+
 The opening and prefix estimate are fixed to [Pooled Prices](ThreeGridPooledPrices.md). Use the complete terminal table from [Exact](ThreeGridExact.md). Run `python3 -I -B docs/reduction/scripts/three_grid_stopping.py` for all rows or append the desired row numbers. This is an exact rational comparison of a finite set of policies with the same prefix rounding as before. No optimality over other policies is claimed.
 
 Each line gives row, candidate scale, booking, empty-mask subtotal, candidate price, running best price, running best positive increase, then the number of shape choices currently using each scale in order. All costs are ticks of 2⁻³² μG. Each price sums the ceilings of the 72 cell prices. Positive increase compares to the booking separately at each cell before adding. The table below uses the last line per row. The empty-mask column keeps the whole endTable and removes nonempty masks only at rolling dates. It is a floor for this particular prefix calculation. It can exceed the cost of a tighter prefix estimate.

@@ -1,6 +1,6 @@
 # Reserving return words in the pilot
 
-Use row 10, j=27, width 16, the [seven changes](ThreeGridChanges.md) and the same scale 1/2 policy as [Pairs](ThreeGridPairs.md). Run `python3 -I -B docs/reduction/scripts/three_grid_reserved.py` with the Pairs toolchain. The paper upper is **26017691356 ticks** (6.057716 μG rounded up). This still exceeds the individual booking of 9245999665 ticks. It does not decide feasibility.
+Use row 10, j=27, width 16, the [seven changes](ThreeGridChanges.md) and the same scale 1/2 policy as [Pairs](ThreeGridPairs.md). Run `python3 -I -B docs/reduction/scripts/three_grid_reserved.py` with the Pairs toolchain. The paper upper is **27793996037 ticks** (6.471294 μG rounded up). This still exceeds the individual booking of 9245999665 ticks. It does not decide feasibility.
 
 ## Selected witnesses
 
@@ -10,9 +10,9 @@ The selected outer has a different label, at most thirteen choices. Charge each 
 
     (13/2) · p(v) · m(v)
 
-where p is 1/1920 through v=10, 1/1024 through 16 and 1/512 thereafter. Use m=4 through 20 and m=2 thereafter.
+where p is 1/1920 through v=10, 1/1024 through 16 and 1/512 thereafter. Use m=4 throughout.
 
-Indeed the first required outer after a retained release needs nine steps. At gap nine from a unit release the extreme difference ±1023 requires the opposite last target bit from that required for twice the difference to equal 3σᵢ modulo 2049. A double-unit release first occurs at site 8. Thus through 10 only the different-owner bound is needed, and through 16 a returning label needs ten steps. Further selected outers before the next retained appointment each cost at most 1/512. The first multiplier four already pays any increase to at most 1/512 from a positive appointment cap of at least 1/2048. Later insertions have p·m ≥ 1/512. The geometric zeros still apply to the whole interval. After 20 no subsequent alias, marker or outer can occur by 29. For a final selected outer the active ending costs 1/1024 and the multiplier two suffices. If an unselected last outer follows a selected one, use the first multiplier four on its site probability relative to the unselected allowance. These are bounds at fixed chosen sites, before summing witness identities.
+Indeed the first required outer after a retained release needs nine steps. At gap nine from a unit release the extreme difference ±1023 requires the opposite last target bit from that required for twice the difference to equal 3σᵢ modulo 2049. A double-unit release first occurs at site 8. Thus through 10 only the different-owner bound is needed, and through 16 a returning label needs ten steps. Further selected outers before the next retained appointment each cost at most 1/512. The first multiplier four already pays any increase to at most 1/512 from a positive appointment cap of at least 1/2048. Later insertions have p·m ≥ 1/512. The geometric zeros still apply to the whole interval. After 20 no subsequent alias, marker or outer can occur by 29. For a final selected outer the active ending costs 1/512 and the multiplier four suffices. If an unselected last outer follows a selected one, use the first multiplier four on its site probability relative to the unselected allowance. These are bounds at fixed chosen sites, before summing witness identities.
 
 ## Scheduling
 
@@ -38,7 +38,7 @@ The table gives the active coefficient per lane, before charging an unselected f
 
 The fresh peak suffices through 18. For 19…23 with no later outer, copy the target turns from u to 28. The relative difference doubles at each step from ±1 or ±2. Through site 27 its magnitude is at most 512, so the suffix adds no flags or inner coverage. At 28 it remains nonzero. All prefixes in a maximizing site and suffix fiber at u therefore admit this same continuation with the prescribed record, including negative inner tests. They give a single fiber at 28 with at least the same multiplicity. Hence massAt 28 ≥ massAt u / 2^(28−u), and departAt takes gone even at equality. The [discount](../../src/Uniform2754ChainRepairPhysicalDiscount.lean) divides its 1/512 charge by three whenever u+12 is at most the lane's earliest site (32 for B and 36 for C). At 24…28 apply the A exclusion.
 
-For the oldest pool add 23/(2048·1024) per active lane. The sum of the different-owner caps over 7…27 is at most 23/2048. From a release at or after 1 there are at most two early gaps priced at 4 and 2 units of 1/2048, then at most sixteen more units. At 17…20 only gaps nine and ten can contribute, so add 3/(1024·1024). Later releases cannot reach an outer. The suffix calculation assigns ordinary colors recursively, then splits the active named labels between B and C with their binomial multiplicity. Multiply by the factorial of each final lane count once and use the first-word admission test for the named B count. All positive mesh roundings are upwards.
+For the oldest pool add respectively 15, 12 and 28/3 units of 1/(2048·512) to A, B and C. For an unselected last outer at site v multiply the site cap by the grade-zero fee 1/512, discounted by three when v+12 is at most the earliest lane date. For unused labels sum the different-owner caps on 7…27. For each release u=1…16 sum from u+9 through 27 with weights 4, 2, 1, 1, … in units of 1/2048. The script checks these three bounds. At 17…20 only gaps nine and ten can contribute, so add 3/(1024·512). Later releases cannot reach an outer. See [Old](ThreeGridOld.md) for the distinction between released and unused helpers. The suffix calculation assigns ordinary colors recursively, then splits the active named labels between B and C with their binomial multiplicity. Multiply by the factorial of each final lane count once and use the first-word admission test for the named B count. All positive mesh roundings are upwards.
 
 ## Sensitivity only
 
@@ -46,14 +46,14 @@ Append `--rates` to replace reservations by the [two cohort multipliers](ThreeGr
 
 | (X,Y) | All options, μG | Old options removed, μG |
 |---|---:|---:|
-| (0,0) | 4.621339 | 1.164749 |
-| (1,0) | 5.049518 | 1.277602 |
-| (1,1) | 5.696520 | 1.446224 |
-| (2,2) | 6.990579 | 1.787941 |
-| (4,4) | 10.389298 | 2.697072 |
+| (0,0) | 4.927972 | 1.250740 |
+| (1,0) | 5.387809 | 1.372788 |
+| (1,1) | 6.083297 | 1.555285 |
+| (2,2) | 7.476030 | 1.925593 |
+| (4,4) | 11.142558 | 2.913097 |
 
 Even zeroing both short return rates leaves this calculation above booking. Removing the old options is only a diagnostic. An unobserved helper can still be active in the continuation.
 
 The separate `--no-excess` diagnostic changes just the fours in the scheduling table to twos. This omits the excess needed for a singleton send followed by a possible gap-nine return. The difference between the two scheduled sums includes the cost of allowing that excess anywhere in the eligible word. Do not subtract the unscheduled (2,2) run from the scheduled upper to estimate this effect.
 
-The matched diagnostic gives 25905296527 ticks. The scheduled upper including the excess is higher by 112394829 ticks, about 0.026169 μG. See [Aging](ThreeGridAging.md) for the separate effect of retaining more mandatory lane charges in the directed comparison.
+The matched diagnostic gives 27671629950 ticks. The scheduled upper including the excess is higher by 122366087 ticks, about 0.028491 μG. See [Aging](ThreeGridAging.md) for the separate effect of retaining more mandatory lane charges in the directed comparison.

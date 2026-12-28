@@ -1,5 +1,7 @@
 # Wider prefix calculation after marker resizing
 
+**Historical calculation.** The marker factors shared through `three_grid_upper.lanes` use 1/1024 for grade zero. [The actual grade-zero charge](ThreeGridPooled.md) is 1/512. The old script is retained to reproduce these tables. Do not use their totals as upper certificates. The [slot pilot](ThreeGridSlots.md) uses the corrected factor.
+
 **Paper bound, too loose for rebooking.** This extends the [row-zero calculation](ThreeGridUpper.md) to rows 0 through 10. It retains all lane options. An exact conditional rank mean is taken on each relaxed list of positive path records. The relaxation loses too much to certify the budget. The tighter one-ordinary-label argument remains preferable in row zero.
 
 At (10,27,0), the coefficient upper at K=1,A=2,B=C=D=0 is about 3,811 times the corresponding two-digit-rank idle witness coefficient. Multiplying this upper coefficient by just the direct portion of the positive continuation already gives about 8,620 μG. For K=1,A=B=1,C=D=0 the analogous product is about 24,626 μG. These numbers lower-bound the **proposed upper estimate** when priced at full replay. They are neither lower bounds on the actual grid nor justified replacement bookings. A smaller estimate or a changed book is needed.

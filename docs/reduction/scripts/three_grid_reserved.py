@@ -15,14 +15,23 @@ spec.loader.exec_module(U)
 S = U.S
 
 
-def closing(tables, dormant=True):
-    assert sum(U.prim(v) for v in range(7, 28)) <= Q(23, 2048)
+def closing(tables, dormant=True, omit='', single=False):
+    roles = sum((U.roles(s, single) for s in range(3)), Counter())
+    for first, cap in [(28, 15), (32, 12), (36, Q(28, 3))]:
+        def price(v, weight):
+            return Q(weight, 3 if v + 12 <= first else 1)
+        assert sum(price(v, 2048 * U.prim(v)) for v in range(7, 28)) <= cap
+        for release in range(1, 17):
+            assert sum(price(v, 1 << max(0, 11 - (v-release)))
+                       for v in range(release+9, 28)) <= cap
 
     @cache
     def full(k, a, b, c):
         total = 0
-        for m, v in U.G.items():
+        for m, v in roles.items():
             for l in range(m + 1):
+                if (omit == 'named B' and l) or (omit == 'named C' and m-l):
+                    continue
                 key = (k, a, b + l, c + m - l, 0)
                 ways = comb(m, l) * factorial(a) * factorial(b + l) * factorial(c + m - l)
                 total += v * ways * tables[l].get(key, 0)
@@ -34,13 +43,24 @@ def closing(tables, dormant=True):
         if u:
             def old(i, j, t):
                 return value(k, a + i, b + j, c + t, g, h, u - 1, x)
-            active = old(1, 0, 0) + old(0, 1, 0) + old(0, 0, 1) if dormant else 0
-            return old(0, 0, 0) + (1047 * active + 2**21 - 1) // 2**21
+            active = 0
+            if dormant and omit != 'old':
+                if omit != 'old A':
+                    active += 1581 * old(1, 0, 0)
+                if omit != 'old B':
+                    active += 1572 * old(0, 1, 0)
+                if omit != 'old C':
+                    active += 1564 * old(0, 0, 1)
+            return old(0, 0, 0) + (active + 3 * 2**20 - 1) // (3 * 2**20)
         if x:
             def young(i, j, t):
                 return value(k, a + i, b + j, c + t, g, h, 0, x - 1)
-            active = 2051 * young(1, 0, 0) + 1027 * (young(0, 1, 0) + young(0, 0, 1))
+            if omit == 'young':
+                return young(0, 0, 0)
+            active = 2054 * young(1, 0, 0) + 1030 * (young(0, 1, 0) + young(0, 0, 1))
             return young(0, 0, 0) + (active + 2**20 - 1) // 2**20
+        if (h and omit == 'recent') or (g and omit == 'latest'):
+            return 0
         if h:
             def recent(i, j, t):
                 return value(k, a + i, b + j, c + t, g, h - 1, 0, 0)

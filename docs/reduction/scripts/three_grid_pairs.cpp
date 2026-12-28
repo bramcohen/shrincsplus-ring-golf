@@ -6,6 +6,7 @@
 #include <gmpxx.h>
 #include <iostream>
 #include <vector>
+#include <string_view>
 using namespace std;
 using Z=mpz_class;
 using Vec=array<Z,4>;
@@ -26,8 +27,68 @@ void mul(Poly& v,int n,const Vec& x,int mask){
    if(h)add(z,v[pos(s-1,h-1,k)],x[3]);
  }
 }
-int main(){
+// The slots calculator sends four forms (live, free, X, Y). Only the
+// cases with one or two scheduled arrivals require separate products.
+int slots(){
+ int n,r,d;
+ while(cin>>n>>r>>d){
+    const int m=offset(n+1);
+    int mask=d==20?n:0;
+    vector<vector<Poly>> acc(16,vector<Poly>(9*(n+1)*(n+1)));
+    auto key=[&](int l,int a,int b,int c){return ((l*(n+1)+a)*3+b)*3+c;};
+    while(r--){
+        Vec x,y,p,q;array<Z,16> coeff;
+        for(auto row:{&x,&y,&p,&q})for(auto& a:*row)cin>>a;
+        int sz=0,id[16];
+        for(int i=0;i<16;i++){
+            cin>>coeff[i];if(coeff[i]!=0)id[sz++]=i;
+        }
+        if(!cin)return 2;
+        for(int b=0;b<=2;b++)for(int c=0;c+b<=2;c++){
+            int t=b+c;
+            if(!t||(b&&d==8))continue;
+            Poly u(m);u[0]=1;
+            for(int z=1;z<=t;z++)mul(u,z,z<=b?p:q,mask);
+            for(int l=0;l<=n-t;l++){
+                if(l)mul(u,l+t,x,mask);
+                Poly v=u;
+                for(int a=0;a<=n-l-t;a++){
+                    int N=l+a+t;
+                    if(a)mul(v,N,y,mask);
+                    auto posn=key(l,a,b,c);
+                    for(int ii=0;ii<sz;ii++){
+                        int i=id[ii];
+                        auto &dst=acc[i][posn];
+                        if(dst.empty())dst.resize(offset(N+1));
+                        for(int s=0;s<=N;++s){
+                            int lo=pos(s,min(s,mask),0),hi=offset(s+1);
+                            for(int j=lo;j<hi;j++)if(v[j]!=0)
+                                mpz_addmul(dst[j].get_mpz_t(),v[j].get_mpz_t(),coeff[i].get_mpz_t());
+                        }
+                    }
+                }
+            }
+        }
+    }
+    for(int i=0;i<16;i++)for(int l=0;l<=n;l++)for(int a=0;a<=n-l;a++)
+    for(int b=0;b<=2;b++)for(int c=0;c+b<=2;c++){
+      auto &dst=acc[i][key(l,a,b,c)];if(dst.empty())continue;
+      for(int s=0;s<=l+a+b+c;s++)for(int h=0;h<=s;h++)for(int k=0;k<=s-h;k++){
+        auto& z=dst[pos(s,h,k)];
+        if(z<0)return 3;
+        if(z!=0)cout<<i<<' '<<l<<' '<<a<<' '<<b<<' '<<c<<' '<<k<<' '<<s-h-k<<' '<<h<<' '<<z<<'\n';
+      }
+    }
+    cout<<"end\n"<<flush;
+ }
+
+ return 0;
+}
+
+int main(int argc, char** argv){
  ios::sync_with_stdio(false);cin.tie(nullptr);
+ if(argc==2 && string_view(argv[1])=="--slots")return slots();
+ if(argc!=1)return 2;
  int n,r,mask;
  while(cin>>n>>r>>mask){
     const int m=offset(n+1);

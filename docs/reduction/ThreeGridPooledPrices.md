@@ -1,5 +1,7 @@
 # Pricing all pooled schedules
 
+**Historical calculation.** The marker factors shared through `three_grid_upper.lanes` use 1/1024 for grade zero. [The actual grade-zero charge](ThreeGridPooled.md) is 1/512. The old script is retained to reproduce these tables. Do not use their totals as upper certificates. The [slot pilot](ThreeGridSlots.md) uses the corrected factor.
+
 This paper calculation uses sections 1 and 2 of [the pooled observation](ThreeGridPooled.md), including the previous changes to marker and departure prices. It keeps all four cold lanes. It covers rows 0 through 10 and the 72 active cells in each. No minimal-helper split is used. The result depends on the continuation. The explicit fallback below is far too expensive for rebooking.
 
 Run `python3 -I -B docs/reduction/scripts/three_grid_pooled.py` with the same C++17 and GMP setup as [the wider calculation](ThreeGridMany.md). Without arguments this emits i,j,k,s,K,a,numerator,denominator before coloring, where K is centered and a is the number of active cold ordinary or inserted labels. The three named roles are separate. With an argument use one of the following.

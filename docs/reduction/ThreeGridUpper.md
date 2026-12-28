@@ -1,5 +1,7 @@
 # Row-zero coefficient upper bound after marked resize
 
+**Historical calculation.** The marker factors shared through `three_grid_upper.lanes` use 1/1024 for grade zero. [The actual grade-zero charge](ThreeGridPooled.md) is 1/512. The old script is retained to reproduce these tables. Do not use their totals as upper certificates. The [slot pilot](ThreeGridSlots.md) uses the corrected factor.
+
 **Paper calculation.** Use [the revised marked account](ThreeGridResize.md), leaving all original lane options and all other accounts unchanged. The result is an upper bound for each **head-averaged** grid cell at any supplied nonnegative, head-independent continuation, with a common table per cut. It includes the row weight, label factor, unit cap, grant and census factorials. It needs an upper table for the actual chosen Menu to yield a certificate. Neither an admissible Menu nor a numerical upper table is constructed here.
 
 Run `python3 -I -B docs/reduction/scripts/three_grid_upper.py`. It emits positive rational coefficients as j,k,K,A,B,C,D,numerator,denominator. There are 14,238 entries over 72 cells. Run with one argument, a CSV of unscaled continuation values b,K,A,B,C,D,numerator,denominator (optional header starting with b), to obtain j,k,old ticks,new ticks,increase. Required zeros must be explicit. The script rounds each cell up in units of 2⁻³² μG, keeps the larger of this and its booking, and reports the added ticks beyond the shared reserve and debits. A numerical table without outward error control gives only an estimate.

@@ -31,10 +31,11 @@ def tables():
     return result
 
 
-def roles(s):
+def roles(s, single=False):
     g = P.shapes.near(s)
     out = Counter({0: Q(1 << g)})
-    for x in (Q(6 if s else 1, 1024), Q(6, 1024), Q(2 << g, 512)):
+    far, middle = (4, 2) if single else (6, 6)
+    for x in (Q(far if s else 2, 1024), Q(middle, 1024), Q(2 << g, 512)):
         for n, v in list(out.items()):
             out[n + 1] += x * v
     return out
@@ -67,13 +68,13 @@ def prim(t):
     return blank(t) if t >= 7 else Q(0)
 B = H.B
 A = Q(14, 128)
-omega = Q(21, 512 * 1024)
+omega = Q(21, 512 * 512)
 
 
 def hidden(v):
     if v < 16:
         return 0
-    return Q(v - 15, 1024) * (Q(1, 4 * 14) + Q(1, 512))
+    return Q(v - 15, 512) * (Q(1, 4 * 14) + Q(1, 512))
 
 
 def marker(t, wide=False):
@@ -138,10 +139,10 @@ def witness(v, sharp):
     if not sharp:
         return A
     site = Q(1, 1920) if v <= 10 else Q(1, 1024) if v <= 16 else Q(1, 512)
-    return site * (4 if v <= 20 else 2) * Q(13, 2)
+    return site * 4 * Q(13, 2)
 
 
-def atoms(d, extra, silent=False, sharp=False, reserve=False, wide_cap=4):
+def atoms(d, extra, silent=False, sharp=False, reserve=False, wide_cap=4, slots=False, direct=False):
     assert not sharp or (silent and not extra)
     name = H.M.U.wordname(d)
     words = B.words(name)
@@ -166,12 +167,17 @@ def atoms(d, extra, silent=False, sharp=False, reserve=False, wide_cap=4):
                 for kind, v, free, test, vec in paths:
                     if free & (F | miss):
                         continue
-                    factor = int(kind != 2) + (witness(v, sharp) if kind and (allow >> (v - d + 1)) & 1 else 0)
+                    factor = int(kind != 2) + (witness(v, sharp) if not direct and kind and (allow >> (v - d + 1)) & 1 else 0)
                     if not factor:
                         continue
                     for i, x in enumerate(vec):
                         if x:
-                            a[i + 4 * int(bool(kind)), test & (F | miss)] += int(factor * x * den)
+                            w = int(factor * x * den)
+                            mask = test & (F | miss)
+                            a[i + 4 * int(bool(kind)), mask] += w
+                            if slots and kind:
+                                a[i + 8, mask] += w * (1 if v == d + 3 else 2)
+                                a[i + 12, mask] += w * (2 if v >= d + 2 else 0)
                 shifts = []
                 for e in range(4 if d else 1):
                     if e & prior != prior:
@@ -183,7 +189,7 @@ def atoms(d, extra, silent=False, sharp=False, reserve=False, wide_cap=4):
                         w = B.sign(e ^ prior) * B.sign(rem) * (1 << (rem & 7).bit_count())
                         shifts.append((4 * e + y, w))
                 for num, hits in hit:
-                    vals = [0] * 8
+                    vals = [0] * (16 if slots else 8)
                     for (idx, test), w in a.items():
                         vals[idx] += w * (r - hits[test])
                     C = counts[tuple(vals)]
@@ -192,8 +198,8 @@ def atoms(d, extra, silent=False, sharp=False, reserve=False, wide_cap=4):
     return (r, r * den, [(v, w) for v, w in counts.items() if any(w)])
 
 
-def mat(worker, d, extra, silent=False, sharp=False, reserve=False, wide_cap=4):
-    r, den, data = atoms(d, extra, silent, sharp, reserve, wide_cap)
+def mat(worker, d, extra, silent=False, sharp=False, reserve=False, wide_cap=4, direct=False):
+    r, den, data = atoms(d, extra, silent, sharp, reserve, wide_cap, direct=direct)
     n = 14 if d < 20 else 11
     print(d, extra, len(data), flush=True)
     print(n, len(data), 3 if d == 16 else n if reserve or d == 24 else 0, file=worker.stdin)
