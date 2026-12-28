@@ -501,3 +501,82 @@ in total, with a maximum per-process peak resident set of
 and 36,208,640 bytes. These measurements cover the Python arithmetic
 alone. The missing work includes the physical implications in §3,
 correctness of the arithmetic checker and the kernel runs.
+
+## Checker cost
+
+Measured 28 Dec 2026 on the arm64 build machine (Lean v4.33.1, `decide +kernel`,
+CPython 3.15). These numbers decide whether §§3–5 can be checked inside the
+10 h time gate. They say they cannot, on this route.
+
+**Kernel speed.** A 200,000-step `Nat` accumulator loop takes 7.7 s
+(about 38 µs per step, about 150 times CPython). `List.range 200,000`
+mapped and folded takes 19.7 s and 5.2 GB (about 600 times, and memory grows
+with the list). 20,000 products of 805-bit naturals take 0.8 s. Big-number
+products are cheap; the per-step overhead of 25–40 µs dominates.
+
+**Data instead of computation.** The block matrices cannot be shipped as
+tables. One case calls `matrix` 73–131 times (413–685 rows, entries up to
+805 bits). The 300 cases of (16,22) alone use 28,908 distinct matrices with
+4.68 M entries, 475 MB as decimal text, against the 32 MiB size gate.
+
+**Sharing.** A run of all 21,114 cases, instrumented to hash every subproblem
+key (1,343 CPU s on a contended machine), found the following.
+
+| Subproblem | Calls | Distinct over all 75 pairs |
+|---|---:|---:|
+| `matrix` | 2,559,900 | 1,267,377 |
+| `core` (mask fields) | 2,018,803 | 256,520 |
+| `tail` | 2,018,803 | 533 |
+| `price` | 3,429,024 | 1,950,096 |
+| `first_terms` | 126,960 | 4,781 |
+| `advance` | 3,345,258 | (per case) 79,076,417 row entries |
+
+Run as four processes of disjoint loads, the per-process distinct counts sum to
+1,268,489 matrices, against 1,267,377 globally. Pairs share almost nothing:
+the prices of each case enter the slot charges and arrival sites, so the
+subproblems really are distinct. Python's caches already do the sharing a DP
+table would, so a table keyed by (u, q, layer, state, flags) gains at most
+the factor 2 of calls over distinct matrices, not 30–300. The `advance`
+step alone is about 79 M row entries of 7–9 products and a maximum each. At
+about 30 µs per kernel step that is about 2·10⁴ s before any matrix is built.
+The whole check projects to about 10⁵ s or more.
+
+**The older Interior route** (2,033.78 μG) has the same per-case expansion
+(two `value` calls per bracket, `hi` and `lo`, with ungrouped counts). Its
+note reports 6,356 + 5,488 + 5,555 + 5,593 = 22,992 CPU s of Python,
+23 times this one, so it is worse to check.
+
+**Coarser bounds (negative result).** No coarse or closed-form per-pair bound
+fits. A case value behaves like price^13–15: +1% on slot fees gives
+×1.04–1.05, and +1 on the first-marker rate gives ×1.14–1.26. Limits e = 1, 2
+carry 88% of the mass, the branches about half each, width 64 only 4.2 μG, and
+every date 5–27 matters. Rows marked "sampled" are ratios to the base on a few
+pairs; the others are exact over all 75 pairs.
+
+| Method | J (μG) or factor | Work effect |
+|---|---:|---|
+| Base | 2135.47 | 1.27 M distinct matrices |
+| Small-mask cutoff m < 4 | 2304.11 | ~20% fewer exact fields |
+| Ignore flag bit 0 (8 → 4 flags) | 2339.25 | matrices ÷1.9 |
+| Both | 2522.07 | |
+| Ignore flag bits 0, 1 | 4387.7 | matrices ÷3.6 |
+| No flags | 11,047 | matrices ÷6.2 |
+| Cutoff m < 3 | ×2.7–3.7 (sampled) | |
+| Centre cutoff K = 3 from date 8 | ×2 (sampled) | none |
+| Limits (1,2,3,6,q) | ×1.1–4.8 (sampled) | cases −17% |
+| Limits (1,2,q) | ×10–7,800 (sampled) | |
+| Single limit q | ×530–108,000 (sampled) | |
+| Coarse flags on low-mass slices only | 2195.4 / 2335 / 2495 | matrices ÷3.0 / ÷3.7 / ÷4.1 |
+
+The flag coarsening rests on Interior §5 ("a clear flag suppresses only roots
+absent from that list"), which is not a written lemma. The slice selection was
+a greedy knapsack. Dropping single changes is not possible: the plain term is
+only 3–7% of X.
+
+**Budget.** The low charge depends only on F + J + L (`deep_le`,
+`hM1_of_balance`). So a move of F's unused cap to J that keeps the sum at
+4,711.5 keeps the charge at 108096324908263/10419000000 ≈ 10374.92 < 10375.
+J could rise to about 2,503.5 μG with F at 1,064.01, which is conditional on
+the table and terminal proofs. No coarsening in the table both fits that
+and cuts the work by 30–300 times. The saving must come from a different
+probabilistic argument or a different checking architecture.
