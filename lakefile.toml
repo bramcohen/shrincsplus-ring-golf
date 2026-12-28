@@ -2437,6 +2437,7 @@ globs = [
   "HT3LiveFirstPairNodeSpan",
   "HT3LiveFirstPairOfSibling",
   "HT3LiveFirstPairPersistent",
+  "HT3LiveFirstPairRightSpan",
   "HT3LiveFirstPairUpper",
   "HT3LiveFreshRecordAtDestination",
   "HT3LiveFreshSavedKeep",
