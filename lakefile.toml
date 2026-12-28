@@ -2275,6 +2275,7 @@ globs = [
   "HT3LazyStep64Keep",
   "HT3LazyTip522List",
   "HT3LazyTip522StartClean",
+  "HT3LazyTip523List",
   "HT3LazyTip523Survives261",
   "HT3LoopCost2752",
   "HT3LoopFixed2752",
