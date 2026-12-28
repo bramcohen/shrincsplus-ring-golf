@@ -5399,6 +5399,7 @@ globs = [
   "Uniform2752ImageAbstract2",
   "Uniform2752ImageLive",
   "Uniform2752ImageLiveInstance",
+  "Uniform2752JoinHeap",
   "Uniform2752JoinNetwork",
   "Uniform2752JoinPrice",
   "Uniform2752JoinSplit",
