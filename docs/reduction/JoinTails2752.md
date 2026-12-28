@@ -15,7 +15,9 @@ We will use at most 1,018 groups of at most 10,988 addresses each.
 ## Addresses
 
 Fix the layer t, tree word T (zero for HT3), secret inputs and independent
-coins. Let G be the uniform function from query packets to 256-bit replies.
+coins. Let G be the uniform table from 512-bit packets to 256-bit replies.
+This is the one-block restriction of the oracle. Every address below
+has the same block count, so its packet alone identifies the query.
 Other independent draws can also be carried in the prefix. Number the heap
 from 1, with N leaves, maximum depth D and tips N through 2N−1.
 Use N = 512, 992, 512, 412 and D = 9, 10, 9, 9 respectively. A producer
@@ -83,12 +85,12 @@ can occur, regardless of how many offers the caller accepts or refuses.
    Compute values normally at strict descendants. At each of the two
    reserved producers stop at the packets for A and B, before reading
    their final replies. For a doubled tip its kind-1 query is outside γ.
-3. Concatenate these two runs per producer, retaining a packet only on its
-   first occurrence. This is the selected list. It uses neither an answer in
-   γ nor the outcome of a test for twins on γ. It is defined on bad tables
-   too. A list of length at most b can be represented by b slots in
-   `JoinClash.seen` by repeating its first address, or using a fixed member
-   of γ for an empty list. Padding contributes no required comparisons.
+3. Concatenate A and B for each producer. Keep repeated packets in this
+   list. The event compares only **distinct** packets, so repeating one
+   does not introduce a comparison of that packet with itself. Selection
+   reads no answer or twin flag on γ and is defined even on bad tables.
+   Pad unused slots with a fixed member of γ. This may enlarge the event
+   used for the upper bound and preserves every required comparison.
 
 Why does this cover the running program? A lazy request resumes the saved
 half-step and partner cursor. Each pair (x,y) is tried only at
@@ -236,25 +238,43 @@ requires a separate argument. In particular the prefix here is a
 projection of the original table, never the transcript of a successful
 or failed previous visit.
 
-## Lean plan
+## Lean proof map
 
-1. Use `Query` and `query_word` to read the headers above. Enumerate the
-   two producer classes by a finite subtype. Combine the outside-table
-   restriction of [Pool.split](../../src/Uniform2752AnswerBits.lean) with
-   a new ordered word2/low equivalence. Prove the value identity using
-   `LeafAnswer.node_nat`, `PathMerge.parent_value` and `Clash.limb`.
-2. Define the completed packet streams recursively on the heap. Prove
-   the cursor-prefix, pointer-reuse and first-twin implications above.
-   These are new deterministic lemmas. `Trees.layout` and `valid_ht`
-   give shape and capacity facts only. Fill `JoinClash.split` with the
-   ordered split and `seen` with the padded packet streams.
-3. Replace the root by 28 restrictions of the same split and selector.
-   Prove pair coverage and the cardinality bounds, then apply
-   `NetworkClash.network_collision`. This supplies the probability
-   proof for the union, including full sites and the recovery pass.
-4. For HT0–2 instantiate `JoinTails.Reads.cover` with `Trees.sites`.
-   Supply `other` and `other_le` from step 3 and prove its `covers`
-   argument by the recovery induction and root rectangle count. The
-   constructor supplies the draws and remainder. Apply `Cover.loss_le`
-   for the resulting bound. HT3 uses step 3 separately and has its own
-   match law in `Uniform2752TopScan`.
+[JoinAll.other_le](../../src/Uniform2752JoinAll.lean) gives the $2^{-86}$
+bound for distinct selected packets with equal full values anywhere in
+the fixed tree. It allows any deterministic combining function of the
+modulus and decoded child streams, and any endpoint preparation using
+the base table. The following steps explain the inputs to that theorem.
+
+1. [JoinPackets.fields](../../src/Uniform2752JoinPackets.lean) recovers
+   the producer, nonce, mask and payload using `query_word`.
+   [JoinHeap](../../src/Uniform2752JoinHeap.lean) proves uniqueness of
+   the tip and internal coordinates. [JoinProducer.Tree.inject](../../src/Uniform2752JoinProducer.lean)
+   combines these into disjoint producer classes. Each slot specifies a
+   side, an eight-way nonce, an eight-way mask and six payload words.
+2. [JoinReplay.Rules.select_eq](../../src/Uniform2752JoinReplay.lean)
+   fills the reserved slots with zeros and proves invariance under changing
+   those replies. `Tree.actual` discharges its two premises by `tip_eq`
+   and `below`. The former handles the first hash of doubled tips and
+   `base_of_header` admits coefficient and chain packets into the base
+   table. The latter uses the fact that strict descendants of the two
+   producers have indices at least 4j.
+3. [JoinSplit.denotes](../../src/Uniform2752JoinSplit.lean) gives the
+   ordered word2/low-field identity.
+   [JoinTable.other_le](../../src/Uniform2752JoinTable.lean) passes from
+   list membership to padded slots. [JoinNetwork.other_le](../../src/Uniform2752JoinNetwork.lean)
+   covers the root by the 28 block pairs and calls `network_collision`.
+   [JoinRows](../../src/Uniform2752JoinRows.lean) verifies the required
+   sizes by enumerating the consumers with their actual child shapes.
+4. To supply the HT0–2 shortage cover, specialize the streams to
+   [the two scan orders](../../src/Uniform2752JoinPairs.lean). Supply
+   `other` and `other_le` from `JoinAll` to `JoinTails.Reads.cover` on
+   `Trees.sites`. Its remaining premise is the recovery implication above.
+   The constructor supplies the draws and rounding remainder.
+   `Cover.loss_le` consumes the resulting cover. HT3 has a separate
+   match law in [Uniform2752TopScan](../../src/Uniform2752TopScan.lean).
+
+The collision theorem concerns the completed streams. To use it for an
+execution one also needs the implication from an observed twin to two
+different selected packets. In particular the theorem alone says nothing
+about a program that stores the same pair twice instead of reusing it.
