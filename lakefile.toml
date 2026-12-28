@@ -2489,6 +2489,7 @@ globs = [
   "KeygenCyclesStrict",
   "KeygenEntry2752",
   "KeygenEntryOther2752",
+  "KeygenHandoffStart256",
   "KeygenImage2752",
   "KeygenImageChecks",
   "KeygenInitialData",
