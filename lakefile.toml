@@ -2645,6 +2645,7 @@ globs = [
   "HT3LiveThirdEmptySteps",
   "HT3LiveThirdEntryOriginal",
   "HT3LiveThirdEntryRightLabel",
+  "HT3LiveThirdEntryRun",
   "HT3LiveThirdEntrySafe",
   "HT3LiveThirdEntrySavedDraw",
   "HT3LiveThirdExitFinish",
