@@ -2439,6 +2439,7 @@ globs = [
   "HT3LiveSeekTriple",
   "HT3LiveTableFinish",
   "HT3LiveTableStart",
+  "HT3LiveTipHashSeg",
   "HT3LiveTipLeft",
   "HT3LiveTipLink",
   "HT3LiveTipModulus",
