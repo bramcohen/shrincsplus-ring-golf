@@ -2264,6 +2264,7 @@ globs = [
   "HT3LazyJoin130NodeClean",
   "HT3LazyJoin130StartClean",
   "HT3LazyMiss64StartClean",
+  "HT3LazyMissRight64Transport",
   "HT3LazyOutputCaller",
   "HT3LazyOutputNext",
   "HT3LazyOutputNode",
