@@ -2424,6 +2424,7 @@ globs = [
   "HT3LiveRowLimit",
   "HT3LiveRowNonroot",
   "HT3LiveSavedFrame",
+  "HT3LiveSeekNonce",
   "HT3LiveTableFinish",
   "HT3LiveTableStart",
   "HT3LiveTipLeft",
