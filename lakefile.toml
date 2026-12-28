@@ -2245,6 +2245,7 @@ globs = [
   "HT3LazyOutputRestore",
   "HT3LazyOutputSpace",
   "HT3LazyRightList",
+  "HT3LazyRightStartClean",
   "HT3LoopCost2752",
   "HT3LoopFixed2752",
   "HT3LoopFull2752",
