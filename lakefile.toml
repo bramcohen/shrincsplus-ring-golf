@@ -3475,6 +3475,7 @@ globs = [
   "SignRouteBatchData",
   "SignRouteBatchFollow",
   "SignRouteBatchFrame",
+  "SignRouteBatchInternalAddresses",
   "SignRouteBatchLists",
   "SignRouteBatchLoop",
   "SignRouteBatchRoot",
