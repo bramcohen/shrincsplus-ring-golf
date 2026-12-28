@@ -60,12 +60,14 @@ def delayed(u,z):
         yield a,u+z[0]-a,z[1],z[2],comb(u,a)
 
 
-def prefix(j,index,row=10,entries=delayed,ages=None,limit=None):
+def prefix(j,index,row=10,entries=delayed,ages=None,limit=None,restart=0,shared=None):
     if limit is not None:
         assert ages is None and entries is delayed and 0 < limit <= 11
     if ages is not None:
         assert (j,index,row)==(27,0,10) and ages in ('all','omit4')
-    q = row+4
+    assert 0<=restart<=3-j%4
+    extra = int(bool(restart and P.shapes.needed(row+4,j,restart)))
+    q = row+4-extra
     w,F,t,b = 16<<index,7-index,j+1,4*(j//4+1)
     f = max(0,4*((t-13)//4))
     last = min(F+3,j)
@@ -121,9 +123,24 @@ def prefix(j,index,row=10,entries=delayed,ages=None,limit=None):
                     yield kind,1<<end,tests,exit_at(d+end,x)
 
     st = {(l,n-l,0,0,0,0,0):Q(comb(n,l)*(w-1)**(n-l),w**n) for l in range(1,n+1)}
-    for d in range(0,b,4):
+    # The positive restart lengths with an extra share all but the last word.
+    start = 0
+    if shared is not None:
+        assert limit is not None
+        key = (j,index,q,limit)
+        if key in shared:
+            start,st = b-4,shared[key]
+    for d in range(start,b,4):
         final = int(d+4==b)
-        mat = matrix(d,tuple(triples(d)),1<<(j-d) if final else 0)
+        if final and shared is not None:
+            shared[key] = st
+        miss = 1<<(j-d) if final else 0
+        demand = None
+        if final and restart:
+            stop = 1<<(j+restart-d)
+            demand = (stop-1)^miss
+            miss |= stop
+        mat = matrix(d,tuple(triples(d)),miss,demand)
         out = Counter()
         # In the pilot the three active counts fit in separate base-16 digits.
         place = 16**((b-d-4)//4) if ages and d>=b-12 else 1
@@ -143,6 +160,8 @@ def prefix(j,index,row=10,entries=delayed,ages=None,limit=None):
     result = Counter()
     idle,key = rates(w,F,b)
     scale = P.rows.weight(row,index)*P.rows.unit_cap(index)*perm(q,3)*keep
+    if extra:
+        scale *= row+4
     if limit is not None:
         # Only the sum of resting cohorts affects the terminal weight.
         folded = Counter()
@@ -163,10 +182,10 @@ def prefix(j,index,row=10,entries=delayed,ages=None,limit=None):
 
 
 @cache
-def matrix(d,paths,miss):
+def matrix(d,paths,miss,demand=None):
     H.triples = lambda _: paths
     H.matrix.cache_clear()
-    return H.matrix(d,miss)
+    return H.matrix(d,miss,demand)
 
 
 def binary(v):
