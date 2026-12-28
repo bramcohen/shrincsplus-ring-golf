@@ -5401,6 +5401,7 @@ globs = [
   "Uniform2752JoinNetwork",
   "Uniform2752JoinPrice",
   "Uniform2752JoinSplit",
+  "Uniform2752JoinTable",
   "Uniform2752JoinTails",
   "Uniform2752Joins",
   "Uniform2752JointSeam",
