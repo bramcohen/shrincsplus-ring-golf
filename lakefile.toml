@@ -5446,6 +5446,7 @@ globs = [
   "Uniform2752JoinAll",
   "Uniform2752JoinClean",
   "Uniform2752JoinCursor",
+  "Uniform2752JoinFilter",
   "Uniform2752JoinHeap",
   "Uniform2752JoinNetwork",
   "Uniform2752JoinOffers",
