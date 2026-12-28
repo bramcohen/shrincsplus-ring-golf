@@ -2457,6 +2457,7 @@ globs = [
   "HT3LiveFourthList257Read",
   "HT3LiveFourthMode",
   "HT3LiveFourthNonroot",
+  "HT3LiveFourthParent257Read",
   "HT3LiveFourthParentRead",
   "HT3LiveFourthRecordMove",
   "HT3LiveFourthRoot",
