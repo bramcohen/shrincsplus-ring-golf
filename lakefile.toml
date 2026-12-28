@@ -2525,6 +2525,7 @@ globs = [
   "HT3LiveSecondPairRoot",
   "HT3LiveSeekAppendNonce",
   "HT3LiveSeekHeader",
+  "HT3LiveSeekNodeBefore",
   "HT3LiveSeekNonce",
   "HT3LiveSeekPackedHeader",
   "HT3LiveSeekPacketWords",
