@@ -2594,6 +2594,7 @@ globs = [
   "HT3LiveSecondReturnFrame",
   "HT3LiveSecondReturnKeep",
   "HT3LiveSecondReturnMode",
+  "HT3LiveSecondReturnOtherSpan",
   "HT3LiveSecondReturnParent",
   "HT3LiveSecondReturnParentRead",
   "HT3LiveSecondReturnRegs",
