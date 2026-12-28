@@ -2423,6 +2423,7 @@ globs = [
   "HT3LiveCrossStart",
   "HT3LiveCrossStartApart",
   "HT3LiveExitFinishWord",
+  "HT3LiveExitRegs",
   "HT3LiveExitStart",
   "HT3LiveHashStart",
   "HT3LiveHeapKeepUntouched",
