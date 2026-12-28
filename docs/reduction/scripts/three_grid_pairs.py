@@ -87,7 +87,7 @@ def marker(t, wide=False):
     return 4 if wide else 0
 
 
-def paths_at(d, silent=False, reserve=False, wide_cap=4):
+def paths_at(d, silent=False, reserve=False, wide_cap=4, cut=28):
     # Kinds 0,1,2 are live, ordinary arrival and selected silent arrival.
     # Output coordinates are idle, active, live and a special count
     # (new role at 16, active denied A at 24). Reservation mode uses
@@ -95,6 +95,12 @@ def paths_at(d, silent=False, reserve=False, wide_cap=4):
     # the active count for returns at 16 and special for denied A at 20.
 
     def exit(t, x, wide=False):
+        if cut == 12:
+            if d == 0:
+                return (x, 0, 0, x * marker(t + 16, wide))
+            if d == 4 and t == 7:
+                return (x, 0, 0, x / 512)
+            return (x, x / 512, 0, 0)
         if reserve and d <= 16:
             slot = t - d
             two = wide_cap if wide and slot <= 1 else 2 if slot == 0 else 0
@@ -116,7 +122,7 @@ def paths_at(d, silent=False, reserve=False, wide_cap=4):
         if silent:
             # Silent unit releases earn the same credit as visible visits.
             yield (2, v, 0, 0, exit(v, x))
-            if v == 27:
+            if v == cut - 1:
                 yield (1, v, 0, 0, (0, 0, x, 0))
             continue
         active = x * R.density(27 - v) if d >= 20 else 0
@@ -124,7 +130,7 @@ def paths_at(d, silent=False, reserve=False, wide_cap=4):
         if v == 19:
             active += x / 256
         yield (2, v, 0, 0, (x, active, 0, x * marker(v) if d == 16 else 0))
-        if v == 27:
+        if v == cut - 1:
             yield (1, v, 0, 0, (0, 0, x, 0))
     for kind, start, p in [(0, 0, Q(1))] + [(1, i, prim(d + i - 1) / 2) for i in range(4)]:
         if not p:
@@ -142,19 +148,19 @@ def witness(v, sharp):
     return site * 4 * Q(13, 2)
 
 
-def atoms(d, extra, silent=False, sharp=False, reserve=False, wide_cap=4, slots=False, direct=False):
+def atoms(d, extra, silent=False, sharp=False, reserve=False, wide_cap=4, slots=False, direct=False, cut=28):
     assert not sharp or (silent and not extra)
     name = H.M.U.wordname(d)
     words = B.words(name)
     r = sum(words.values())
-    miss = 8 if d == 24 else 0
+    miss = 8 if d == cut - 4 else 0
     if extra and d == 12:
         miss = 8
     if extra and d == 24:
         miss |= 4
-    paths = list(paths_at(d, silent, reserve, wide_cap))
+    paths = list(paths_at(d, silent, reserve, wide_cap, cut))
     den = lcm(*(Q(x).denominator for *_, vec in paths for x in vec))
-    den *= lcm(*(witness(v, sharp).denominator for v in range(7, 28)))
+    den *= lcm(*(witness(v, sharp).denominator for v in range(7, cut)))
     counts = defaultdict(lambda: [0] * 16)
     hit = [(n, B.hits(name, x)) for x, n in words.items()]
     # F tests direct failure. Flags and prior allow selections in the
@@ -182,7 +188,7 @@ def atoms(d, extra, silent=False, sharp=False, reserve=False, wide_cap=4, slots=
                 for e in range(4 if d else 1):
                     if e & prior != prior:
                         continue
-                    for y in range(4 if d < 24 else 1):
+                    for y in range(4 if d < cut - 4 else 1):
                         if (F ^ flags) & y * 4 != y * 4:
                             continue
                         rem = F ^ flags ^ y * 4
@@ -198,11 +204,12 @@ def atoms(d, extra, silent=False, sharp=False, reserve=False, wide_cap=4, slots=
     return (r, r * den, [(v, w) for v, w in counts.items() if any(w)])
 
 
-def mat(worker, d, extra, silent=False, sharp=False, reserve=False, wide_cap=4, direct=False):
-    r, den, data = atoms(d, extra, silent, sharp, reserve, wide_cap, direct=direct)
-    n = 14 if d < 20 else 11
+def mat(worker, d, extra, silent=False, sharp=False, reserve=False, wide_cap=4, direct=False, cut=28):
+    r, den, data = atoms(d, extra, silent, sharp, reserve, wide_cap, direct=direct, cut=cut)
+    assert cut in (12, 28)
+    n = 14 if d < cut - 8 else 11
     print(d, extra, len(data), flush=True)
-    print(n, len(data), 3 if d == 16 else n if reserve or d == 24 else 0, file=worker.stdin)
+    print(n, len(data), 3 if d == cut - 12 else n if reserve or d == 24 or (cut == 12 and d == 4) else 0, file=worker.stdin)
     for v, w in data:
         print(*v, *w, file=worker.stdin)
     worker.stdin.flush()
