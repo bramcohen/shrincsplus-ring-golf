@@ -45,6 +45,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Carry](Uniform2754WorkerThreeCarry.md) | Paper, unrefereed. Reproduced 2,369,441,600 thresholds and 930 one-day checks. | Pay for one extra center on a final pair in a free block. Check the two-day fee condition and the limits of the one-step coupling. |
 | [Padding](Uniform2754WorkerThreePadding.md) | Paper, unrefereed. Reproduced 24,576 coupled atoms and 35,930 residual counts. | Bound the ordinary abstract row after removing helpers, including the case with 15 centers after a clipped entry of 16. |
 | [Cut](Uniform2754WorkerThreeCut.md) | Paper, unrefereed. Reproduced 24,572 pin geometries and 81,640 label counts. | Bound off-center contributions at an interior cut. Charge the later grant and pair costs without multiplying two uses of one site. |
+| [All three named labels can start in C](Uniform2754WorkerThreeNamed.md) | Paper, unrefereed. [One simultaneous history and 195,328 suffixes](scripts/Uniform2754WorkerThreeNamed.py) checked. | Prove the far, middle and encoded near charges from one site at 29. |
 | [Refined factors](Uniform2754WorkerThreeFactors.md) | Paper, unrefereed. Reproduced 40 conditional histories. | Bound each physical continuation with joint pins and earlier answers. Check a price by clipped exit count, with an exact terminal calculation. |
 | [Witness](Uniform2754WorkerThreeWitness.md) | Paper, unrefereed. Includes direct checks of the count and an exact two-day exception. | Sum ordered witnesses without rejecting other candidates. Check the one-center shift, the exit jump condition and the first active block. |
 | [Incoming](Uniform2754WorkerThreeIncoming.md) | Paper, unrefereed. Reproduced 3,394,028,800 block thresholds. | Use the extra center for a chosen last pair. Keep the two turns together when a direct grant or another pair suffices on the next day. |
@@ -245,6 +246,7 @@ python3 -IB scripts/Uniform2754WorkerThreeCheckSize.py 19 20 21 22 23 24 25 26 2
 python3 -IB scripts/Uniform2754WorkerThreeProductPairs.py
 python3 -IB scripts/Uniform2754WorkerThreeMachineReader.py
 python3 -IB scripts/Uniform2754WorkerThreeTrace.py
+python3 -IB scripts/Uniform2754WorkerThreeNamed.py
 python3 -IB scripts/Uniform2754WorkerThreeFactors.py
 python3 -IB scripts/Uniform2754WorkerThreeFactorCheck.py
 python3 -IB scripts/Uniform2754WorkerThreeHistory.py
