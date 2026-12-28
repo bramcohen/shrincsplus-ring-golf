@@ -3280,6 +3280,7 @@ globs = [
   "SignOwnerFreshChildren",
   "SignOwnerFreshDispatchKeep",
   "SignOwnerFreshLength",
+  "SignOwnerFreshLinkKeep",
   "SignOwnerFunded",
   "SignOwnerHead",
   "SignOwnerInnerRows",
