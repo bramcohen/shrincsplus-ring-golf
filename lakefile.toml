@@ -2303,6 +2303,7 @@ globs = [
   "HT3LazyPair263Survives131",
   "HT3LazyPair263Waiting131",
   "HT3LazyPreservesDescend",
+  "HT3LazyRestore128",
   "HT3LazyReturn256Right64",
   "HT3LazyReturn256Step64",
   "HT3LazyRight64Keep",
