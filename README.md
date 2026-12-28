@@ -58,6 +58,47 @@ it across rows. Each row times the local dependencies first, then the root alone
 Compare dependency times **in the same order**, not as three cold builds. The
 summary excludes external setup and reports peak child RSS separately for each phase.
 
+The separate [reduction note replay](.github/workflows/replay-notes.yml) runs
+manually and on Wednesdays at 03:17 UTC. Use a fresh full checkout (some checks
+read historical Git objects), Python 3.11 or later and a POSIX host. From the root:
+
+```sh
+python3 -I -B tools/replay_notes.py --check   # inventory and citations only
+python3 -I -B tools/replay_notes.py three_grid_opening deep_middle_guard
+python3 -I -B tools/replay_notes.py           # all checks; can take hours
+```
+
+Each table in [replay.toml](docs/reduction/replay.toml) names a Python script
+without `.py`, its citing note and one or two complete output lines. Compare
+rounded tables at the note's precision before recording a printed line. Do not
+take a new run as the reference. Output defaults to stdout; `stream = "stderr"`
+selects a generator's diagnostic lines. If the note publishes a SHA-256 digest,
+`sha256` additionally checks the entire selected stream, including line endings.
+Where a note gives only a record
+count for the individual output rows, `line_count` checks that count instead
+of a literal line. It does not check the values in those rows.
+
+Optional `args` can include `{out}` for a temporary directory. Use `git_input`
+for a pinned `<full commit ID>:<path>` on stdin or as the file argument
+`{input}`. Use `commits` for other required revisions outside main's history.
+The runner does not fetch them. An `exporter` runs the named script with
+`--export` into a fresh directory before timing the reader on that directory.
+For tables assembled by a script's own `--report`, set `report_inputs` to a
+list of argument lists (e.g. `[["7"]]`). The runner concatenates the batches'
+stdout as report input. All batches and the report share one timeout; the
+table shows their combined time and maximum peak RSS.
+Missing tools (including C++, GMP or Boost), unavailable inputs, helper modules
+and gaps in published references are skips, not passes. Remove a skip when
+its input or reference becomes available.
+
+Actions distributes the manifest across seven jobs. Each validates the full
+inventory and runs one slice (`--shard INDEX COUNT`, zero-based). A nonzero
+exit, timeout (`--timeout`, default 7,200 seconds per script) or mismatch
+fails that job without stopping the other checks. Each summary lists checks
+over ten minutes and mismatches. Peak resident set size (RSS) is the child
+high-water mark, not the sum across concurrent processes. A pass reproduces
+the selected command and values, not the proof or every mode of the script.
+
 CI checks the module list, imports, exclusions and Lean source files before
 running the Python tests and regenerating the D1 bundle. For quick feedback
 in a clean checkout, run `python3 tools/buildable.py --check-globs` followed by
