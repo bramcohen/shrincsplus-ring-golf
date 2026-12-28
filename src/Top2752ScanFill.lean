@@ -241,7 +241,7 @@ theorem idle_step (c : CodeAt im base TopSeek.code) {T : Leaves} {P : Nat} {sl s
         rintro w z cost ⟨rfl, rfl, rfl⟩ -
         refine ⟨?_, fair_zero⟩
         exact ⟨h.ctx, regsT, memT, h.rep, rrT, by rw [h.twins, tw_l], fun h' => by simp at h',
-          fun _ => ⟨h.fail hy', ⟨by dsimp only; rw [len]; exact lenL, lenR, Or.inl ⟨cuT, q0, stT⟩⟩⟩⟩
+          fun _ => ⟨h.fail hy', ⟨by dsimp only; rw [len]; exact lenL, lenR, Or.inl ⟨cuT, q0, stT⟩⟩, q0⟩⟩
     · rintro w y cost ⟨c', ⟨t, a', c₁, c₂, ⟨-, f1⟩, -, ⟨h3, f2⟩, -, e2⟩, -, e1⟩ -
       exact ⟨h3, by rw [e1, e2]; exact (fair_steps run01).add (f1.add f2)⟩
   · rw [if_neg ev]
@@ -279,7 +279,7 @@ theorem idle_step (c : CodeAt im base TopSeek.code) {T : Leaves} {P : Nat} {sl s
         rintro w z cost ⟨rfl, rfl, rfl⟩ -
         refine ⟨?_, fair_zero⟩
         exact ⟨h.ctx, regsT, memT, rlT, h.rep, by rw [h.twins, tw_r], fun h' => by simp at h',
-          fun _ => ⟨h.fail hy', ⟨lenL, by dsimp only; rw [len]; exact lenR, Or.inl ⟨cuT, q0, stT⟩⟩⟩⟩
+          fun _ => ⟨h.fail hy', ⟨lenL, by dsimp only; rw [len]; exact lenR, Or.inl ⟨cuT, q0, stT⟩⟩, q0⟩⟩
     · rintro w y cost ⟨c', ⟨t, a', c₁, c₂, ⟨-, f1⟩, -, ⟨h3, f2⟩, -, e2⟩, -, e1⟩ -
       exact ⟨h3, by rw [e1, e2]; exact (fair_steps run01).add (f1.add f2)⟩
 

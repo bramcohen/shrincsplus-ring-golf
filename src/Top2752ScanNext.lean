@@ -245,7 +245,7 @@ theorem visit_join (c : HT3.Matched.Blocks im b) (T : Leaves) {j : Nat} {l r : S
           rw [addr_nat' (by omega)] at this
           omega)) node
       cases yb
-      · obtain ⟨tpc, curT⟩ := h.miss rfl
+      · obtain ⟨tpc, curT, -⟩ := h.miss rfl
         split
         · rename_i heq _; simp at heq
         · refine (SimRun.of_steps_val _ (Steps.refl t)).conseq (Nat.zero_le _) ?_

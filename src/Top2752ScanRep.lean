@@ -1,4 +1,5 @@
 import Top2752ScanFlags
+import Top2752ScanBlocks
 import HT3FrameRead2752
 
 /-!
@@ -158,10 +159,6 @@ theorem Rep.congr {m m' : MachineState} :
   | .join _ _ _, .tip _, _, h => h.elim
 
 /-! ### After the install -/
-
-def _root_.Alias29.U2752.Top.Shape.nodes : Shape → List Nat
-  | .tip j => [j]
-  | .join j l r => j :: (l.nodes ++ r.nodes)
 
 /-- The four changing words of an installed frame. -/
 structure Fresh (m : MachineState) (j : Nat) : Prop where

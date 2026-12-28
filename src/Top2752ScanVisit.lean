@@ -166,7 +166,7 @@ structure FillOut (base : Word) (T : Leaves) (P : Nat) (sl sr : Shape) (E : Bool
   hit : y.1 = true → ∃ p q', y.2.q = p :: q' ∧ t.pc = loc base 99 ∧ t.getReg .x4 = addr P ∧
     t.getReg .x17 = slotAt (2 * P) p.1 ∧ t.getReg .x18 = slotAt (2 * P + 1) p.2 ∧
     p.1 < y.2.l.es.length ∧ p.2 < y.2.r.es.length ∧ Cursor t P y.2.l y.2.r y.2.s q'
-  miss : y.1 = false → t.pc = loc base 159 ∧ Cursor t P y.2.l y.2.r y.2.s y.2.q
+  miss : y.1 = false → t.pc = loc base 159 ∧ Cursor t P y.2.l y.2.r y.2.s y.2.q ∧ y.2.q = []
 
 theorem FillOut.trans {T : Leaves} {P : Nat} {sl sr : Shape} {E : Bool} {s u t : MachineState}
     {y : Bool × Half} (regs : RegsPreserved visitRegs s u)
