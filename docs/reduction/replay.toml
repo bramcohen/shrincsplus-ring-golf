@@ -1382,3 +1382,8 @@ uncited = true
 note = "LateDirectUniformMass.md"
 needs = ["GMP"]
 lines = ["Worst ppm 879 high 672327540 total 1163061093 spare 36509851"]
+
+[D1Schedule2752]
+note = "Uniform2754WorkerThreeD1Schedule2752.md"
+line_count = 5
+sha256 = "783f56892136a3801ee71f61dfb871b0c7d3bd3417868596ddc62695f7d05d1c"
