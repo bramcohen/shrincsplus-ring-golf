@@ -40,11 +40,12 @@ structure Handoff (l : Layer) (q : Hash) (T : Tree) (f : Tree.Prepare)
   price : n + JoinSweep.cost r.charge (LowerFrames.count l-2) + slots t =
     JoinSweep.cost plan.charge (LowerFrames.count l-2) + slots s
 
-theorem Loaded.until_full (z : Loaded plan l q s T f out) (pc : AtSeek s l 1)
+theorem Loaded.until_counted (z : Loaded plan l q s T f out) (pc : AtSeek s l 1)
     (hl : T.layer = Tip.JoinTip.layer l) (env : Environment l s) (p : Place) :
     ∃ t n, Run q s t n ∧
       ((End p l s t ∧ n ≤ JoinSweep.cost plan.charge (LowerFrames.count l-2) + slots s) ∨
-        ∃ r, Handoff l q T f plan r s t n (out.length + slots s)) := by
+        ∃ r, Handoff l q T f plan r s t n (out.length + slots s) ∧
+          (0 < slots s → 0 < slots t)) := by
   generalize eq : slots s = fuel
   induction fuel using Nat.strong_induction_on generalizing plan s out with
   | h fuel ih =>
@@ -54,8 +55,8 @@ theorem Loaded.until_full (z : Loaded plan l q s T f out) (pc : AtSeek s l 1)
     have state := tr.env env
     rcases exit with ⟨full,ctrl,data,off,history⟩ | ⟨stop,root,x,loaded⟩
     · have old := history.prior_eq off path.saved path.covered
-      refine ⟨u,n,path.run,.inr ⟨r,full,ctrl,path.saved,path.mode z.mode,data,state,
-        tr.frame,path.child,path.label,off,?_,by omega⟩⟩
+      refine ⟨u,n,path.run,.inr ⟨r,⟨full,ctrl,path.saved,path.mode z.mode,data,state,
+        tr.frame,path.child,path.label,off,?_,by omega⟩,by omega⟩⟩
       rw [← old,same,eq]
     obtain ⟨v,k,used,limited,result⟩ := act q state stop
     rcases result with done | ⟨again,one,lt⟩
@@ -64,15 +65,26 @@ theorem Loaded.until_full (z : Loaded plan l q s T f out) (pc : AtSeek s l 1)
     obtain ⟨t,j,rest,last⟩ := ih (slots v) (by omega) next seek (again.env state) rfl
     have keep := tr.frame.trans (kept again.done)
     refine ⟨t,_,path.run.trans (used.trans rest),?_⟩
-    rcases last with ⟨done,bound⟩ | ⟨a,back⟩
+    rcases last with ⟨done,bound⟩ | ⟨a,back,positive⟩
     · exact .inl ⟨done.pre keep,by omega⟩
     have spent := back.spent
     rw [List.length_append,List.length_singleton] at spent
     have balance := back.price
-    exact .inr ⟨a,back.pc,back.ctrl,back.saved,back.mode,back.data,back.env,
+    have live : 0 < slots v := Nat.pos_of_ne_zero (fun eq => again.more (BitVec.eq_of_toNat_eq eq))
+    exact .inr ⟨a,⟨back.pc,back.ctrl,back.saved,back.mode,back.data,back.env,
       keep.trans back.frame,back.child.trans path.child,back.label.trans path.label,
-      back.off,by omega,by omega⟩
+      back.off,by omega,by omega⟩,fun _ => positive live⟩
 
+theorem Loaded.until_full (z : Loaded plan l q s T f out) (pc : AtSeek s l 1)
+    (hl : T.layer = Tip.JoinTip.layer l) (env : Environment l s) (p : Place) :
+    ∃ t n, Run q s t n ∧
+      ((End p l s t ∧ n ≤ JoinSweep.cost plan.charge (LowerFrames.count l-2) + slots s) ∨
+        ∃ r, Handoff l q T f plan r s t n (out.length + slots s)) := by
+  obtain ⟨t,n,path,done|⟨a,back,_⟩⟩ := z.until_counted pc hl env p
+  · exact ⟨t,n,path,.inl done⟩
+  · exact ⟨t,n,path,.inr ⟨a,back⟩⟩
+
+#print axioms Loaded.until_counted
 #print axioms Loaded.until_full
 end
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall
