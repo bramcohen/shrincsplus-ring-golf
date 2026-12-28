@@ -2449,6 +2449,7 @@ globs = [
   "HT3LiveSavedValue",
   "HT3LiveSeekHeader",
   "HT3LiveSeekNonce",
+  "HT3LiveSeekPackedHeader",
   "HT3LiveSeekTriple",
   "HT3LiveSlotSeekSpan",
   "HT3LiveTableFinish",
