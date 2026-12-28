@@ -2719,6 +2719,7 @@ globs = [
   "KeygenHandoffBranchFields",
   "KeygenHandoffCommon",
   "KeygenHandoffFinish256",
+  "KeygenHandoffFirstInsertMarks",
   "KeygenHandoffFrame",
   "KeygenHandoffGrandchild",
   "KeygenHandoffHeader256",
