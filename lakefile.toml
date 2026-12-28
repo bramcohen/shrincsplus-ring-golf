@@ -3239,6 +3239,7 @@ globs = [
   "SignOpeningCode",
   "SignOwnerAllRows",
   "SignOwnerAppendChildren",
+  "SignOwnerBatchCheckpoint",
   "SignOwnerBatchLoop",
   "SignOwnerBatchRoot",
   "SignOwnerClosed",
