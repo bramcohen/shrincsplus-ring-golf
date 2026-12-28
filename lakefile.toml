@@ -2447,6 +2447,7 @@ globs = [
   "HT3LiveRightExitDrawnSpan",
   "HT3LiveRightExitFrame",
   "HT3LiveRightExitOtherSpan",
+  "HT3LiveRightExitPairMemory",
   "HT3LiveRightExitSiblingAddress",
   "HT3LiveRightExitSiblingRead",
   "HT3LiveRightPairMemory",
