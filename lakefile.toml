@@ -2654,6 +2654,7 @@ globs = [
   "HT3LiveThirdRecordLabel",
   "HT3LiveThirdRecordMove",
   "HT3LiveThirdRecordSafe",
+  "HT3LiveThirdReturnRef",
   "HT3LiveThirdReturnRegs",
   "HT3LiveThirdReturnSavedDraw",
   "HT3LiveThirdReturnTree",
