@@ -4,7 +4,7 @@ import SignRouteBatchRootCells
 
 At the root of the trail built by `observedPair`, the selected word of the pair is one of the two
 root words, so when both are entries of the listed outputs it lies in the list area: its value is at
-least 0xc0000. -/
+least 0xc0000. This supplies the clause of `links_of_cells` for the root index. -/
 namespace Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Batch
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Uniform2752.Digest (Place)
