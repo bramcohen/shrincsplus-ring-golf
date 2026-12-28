@@ -136,13 +136,44 @@ Done:
 2. The transposition, `transpose`, `fwdStep` and `fwdLe` with `leftForward`. Any G ≥ 0 with
    origin + push G ≤ G on the states bounds the forward sums, and so the bills.
 
-Still to write:
+Since written:
 
-3. `areaFee` monotone in its units, and the block form of `areaPrices`.
-4. An integer forward sweep I, with a proof of the fixed-point inequality
-   origin + push(I/scale) ≤ I/scale. This needs fee ≥ price · value, grouped per (position,
-   endpoint); it does not have to equal `evaluate`.
-5. A new analogue of `areaGenerated`. Its bill is the kernel sum over blocks of the forward left ×
-   right values, and it applies the forward bounds (2, 4) to the two `sideReplay` bills in place of
-   `generatedBound`. The existing `areaGenerated` bounds the backward `evaluate` products, so its
-   `bill` cannot take the forward tables as typed.
+3. `areaFee` monotone in its units, and the block form of `areaPrices`
+   (`Uniform2754IncompleteAreaBlockPrices`).
+4. The integer forward sweep (`Uniform2754IncompleteAreaForwardSweep`, light, kernel-checked by
+   `decide +kernel`): `S` blocks packed as digits of one natural number, one sweep per (lane, side,
+   block group). `sweepFwdOK` and `outEq` (`Uniform2754IncompleteAreaForwardSweepOK`) show that a
+   passing sweep gives `FwdOK` for each digit's fee table, and that its outputs are the `fwdOut`
+   values.
+5. The analogue of `areaGenerated`: `areaSweepGenerated` (`Uniform2754IncompleteAreaForwardSide`).
+   From passing left and right sweeps and a kernel-checked bill `billSum ≤ N`, it gives
+   `unitTotal ≤ N / scale²`.
+6. The D1 integration, `Stem.D1.areaWords` (`Uniform2754IncompleteD1AreaLanes`): caps from the
+   lanes (`LaneCaps`, one `LaneFact` per (L, h, x) lane) and a dot product check at the caps
+   (`capDot ≤ ad`) give `AreaWords`, the area half of `CellCheckHat.Sound`. The root r = 1 has no
+   rate (`rateOne`), and m = 0 lanes serve every first generation (`unitAge`).
+
+The generator is `generators/AreaForward/gen_all.py`. It reads a table of lanes
+(L, h, base, x, price) and writes three modules per lane: left sweeps, right sweeps with the
+bill, and the heavy `laneFact`. It also writes a sha256 manifest of what it generated. The
+generated Lean stays out of git until the schedule table (base per L, x for r = 0 and r ≥ 2) is
+fixed.
+
+Still open: the schedule table itself, and the dot product check at the caps.
+
+### Time
+
+Measured with isobuild2 user time, at L = 32, S = 20, D = 16. One sweep over rows 0…1279 takes
+11.1 s. Of that, the gather of earlier rows' reads takes 6.2 s (43 reads a row at about 110 µs
+each) and the fee takes 4.2 s (0.9 s of it units). The cost is per row and per read, not per
+digit: at S = 5, 10 and 20 the same sweep takes 9.4, 9.7 and 11.4 s. Every sweep must start at
+row 0, because the recursion reaches back to start(e) − g and the units depend on the anchor at
+every distance. So a side costs about 2048² / (2·S·D) rows at ~8.7 ms a row. One lane (both
+sides) takes ~180 s at a peak of 8.3 GB, the same for D = 8 and D = 16. That makes ~2.8
+thread-h for 56 lanes, plus ~3 min for each extra (L, h) lane. Memory, ~1.7 MB a row plus
+0.1 MB per row and digit, holds S near 20.
+
+Two local changes would cut about 25% (to ~2.2 thread-h): a Horner-form gather, and masks
+cached per n in the digit sums. Each needs a re-proof in `Uniform2754IncompleteAreaForwardSweepOK`.
+They wait until the lanes pass. A larger D cuts time as 1/D but costs μG (§2: D = 16 is
++36.4 μG against +9.25 at D = 8).
