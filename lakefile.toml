@@ -2412,6 +2412,7 @@ globs = [
   "HT3LazyTip526NodeClean",
   "HT3LazyTip526StartClean",
   "HT3LazyTransitionRange",
+  "HT3LiveBufferLow",
   "HT3LiveBufferNat",
   "HT3LiveHeapKeepUntouched",
   "HT3LiveRowLeft",
