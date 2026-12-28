@@ -9056,6 +9056,8 @@ globs = [
   "Uniform2754ChainThreeUniform",
   "Uniform2754ChainThreeWitness",
   "Uniform2754ChainThreeWordCount",
+  "Uniform2754ChainThreeWordMatrix",
+  "Uniform2754ChainThreeWordProduct",
   "Uniform2754ChainThreeWords",
   "Uniform2754ChainWarmProof",
   "Uniform2754ChainWarmProofAfterFour",
