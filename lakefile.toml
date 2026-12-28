@@ -2610,6 +2610,7 @@ globs = [
   "HT3LiveTableFinish",
   "HT3LiveTableStart",
   "HT3LiveThirdEntrySafe",
+  "HT3LiveThirdFrameWord",
   "HT3LiveThirdMode",
   "HT3LiveThirdRecordLabel",
   "HT3LiveThirdRecordMove",
