@@ -14,7 +14,7 @@ theorem fields_top {k : Fin 4} (sig : Sig2752 k) : (fields sig)[139]? = some sig
     List.getElem?_append_right, List.length_ofFn, show 137 - 131 = 5 + 1 from rfl,
     List.getElem?_cons_succ, List.getElem?_append_right, List.length_ofFn,
     show 5 - 4 = 0 + 1 from rfl, List.getElem?_cons_succ, List.getElem?_cons_zero]
-  all_goals simp
+  all_goals (simp only [List.length_ofFn]; omega)
 
 #print axioms fields_top
 end Alias29.U2752.Wire
