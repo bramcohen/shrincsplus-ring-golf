@@ -3333,6 +3333,7 @@ globs = [
   "SignOwnerRootProgress",
   "SignOwnerRootRows",
   "SignOwnerRootSearch",
+  "SignOwnerRowCheckpoint",
   "SignOwnerScanFields",
   "SignOwnerScanOutput",
   "SignOwnerScanReads",
