@@ -3190,6 +3190,7 @@ globs = [
   "SignLowerFrames",
   "SignLowerInstall",
   "SignLowerLinks",
+  "SignLowerOneSlotBound",
   "SignLowerPacket",
   "SignLowerPath",
   "SignLowerPick",
