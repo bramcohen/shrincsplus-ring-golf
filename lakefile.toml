@@ -2424,6 +2424,7 @@ globs = [
   "HT3LiveCrossStartApart",
   "HT3LiveEvenSiblingSpan",
   "HT3LiveExitFinishWord",
+  "HT3LiveExitSeekPC",
   "HT3LiveExitStart",
   "HT3LiveHashStart",
   "HT3LiveHeapKeepUntouched",
