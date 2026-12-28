@@ -16,7 +16,6 @@ theorem lower_two_source (s : MachineState) (i : Nat) :
   simp only [Lower.source, atN, LowerLeaf.markAddr, LowerLeaf.slot, Lower.bank, Lower.width,
     LowerLeaf.width, LowerLeaf.layer]
   congr 1
-  omega
 
 #print axioms lower_two_source
 end Alias29.U2752.Signer.Scan.Reveal
