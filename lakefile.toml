@@ -2532,6 +2532,7 @@ globs = [
   "HT3LiveSeekPackedHeader",
   "HT3LiveSeekPacketWords",
   "HT3LiveSeekParent",
+  "HT3LiveSeekParentBefore",
   "HT3LiveSeekParentSpan",
   "HT3LiveSeekPayload",
   "HT3LiveSeekPorts",
