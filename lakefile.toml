@@ -2508,6 +2508,7 @@ globs = [
   "HT3LiveSavedSlot",
   "HT3LiveSavedTipStart",
   "HT3LiveSavedTree",
+  "HT3LiveSavedTreeAfterSeek",
   "HT3LiveSavedValue",
   "HT3LiveSeekAppendNonce",
   "HT3LiveSeekHeader",
