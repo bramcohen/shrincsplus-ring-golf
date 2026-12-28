@@ -2485,6 +2485,7 @@ globs = [
   "HT3LiveFourthRecordLabel",
   "HT3LiveFourthRecordMove",
   "HT3LiveFourthResumeCursor",
+  "HT3LiveFourthResumeDrawnSpan",
   "HT3LiveFourthResumeMode",
   "HT3LiveFourthResumeSibling",
   "HT3LiveFourthResumeSibling8",
