@@ -1,13 +1,14 @@
 # Join collisions in the 2,752-byte tree search
 
 For **one fixed tree** of HT0, HT1, HT2 or HT3, the probability of a repeated
-full node in any one producer list, including its recovery work, is at most
+full node in distinct allocated slots of any one producer is at most
 $2^{-86}$. This is a paper argument for the table algorithm in
 [the tree generator](../../generators/ht3_image_2752.py), including the key
 tree HT3. It also gives the weaker $2^{-80}$ wherever that is the requested
 allowance. The FTS owner tree has a different base case, discussed below.
 
-We count the calls that create the entries, even entries discarded later.
+We count even slots later deleted in recovery. A shared pointer may occur
+in both logical lists for free. We never require A ++ B to be duplicate-free.
 The largest root sees up to 10,988 entries **per child per pass**. Using
 one `JoinClash` for that entire root would violate its size hypothesis.
 We will use at most 1,018 groups of at most 10,988 addresses each.
@@ -92,33 +93,124 @@ can occur, regardless of how many offers the caller accepts or refuses.
    Pad unused slots with a fixed member of γ. This may enlarge the event
    used for the upper bound and preserves every required comparison.
 
-Why does this cover the running program? A lazy request resumes the saved
-half-step and partner cursor. Each pair (x,y) is tried only at
-max(2x,2y+1), because that is when its later endpoint arrives. The cursor
-is saved past the partner before returning a match. By induction on
-height, the entries actually delivered by either child are prefixes of
-its A. Every successful draw through half-step r has consumed r+1 entries
-in total, so r is below s+t'. On a missing draw the lazy pass suspends
-before scanning that draw. Completion resumes at precisely this cursor
-with the completed child prefixes. Consequently interruptions cannot
-change A. The batch loop visits larger heap indices first, so it has
-both completed children before constructing B. Neither scan uses its own
-output values for matching. Root feedback can shorten the work and
-cannot change these lists. This argument needs only the two scans'
-specified order and preserved tree buffers, as in the
-[callback contract](../HypertreeImage2752.md).
+## From completed lists to allocated slots
 
-For the first discrepancy caused by a twin, all lower lists used up to
-that comparison are unfiltered. Their distinct entries have distinct
-values. At a tip the nonce distinguishes entries. At an internal vertex
-two different pairs of pointers therefore give different ordered
-payloads. An identical pair within A or within B cannot recur by the
-enumerations above, and across runs it reuses the old pointer. Thus two
-separately stored entries that trigger the first twin flag come from
-**different** packets in the selection. This proves containment, including
-a lazy refusal and a deletion during recovery. It does not condition the
-probability calculation on absence of earlier twins. Equality of matching
-residues alone is an intended match and causes no loss.
+Fix the tree, table g and exterior inputs. Use [JoinClean.scan](../../src/Uniform2752JoinClean.lean)
+with the actual endpoint preparation f below. For **every** callback
+history satisfying the [buffer contract](../HypertreeImage2752.md),
+assume `NoTwins T f g 1 (JoinRows.layout T.layer)`. We show that no
+producer ever allocates equal full values in two slots, sets a twin
+flag or loses an entry to filtering. This is an invariant of the
+generator loops under the specified HASH and callback semantics.
+A Lean refinement of the RV64 instruction trace remains separate.
+
+**Initial state.** Take f to execute the endpoint preparation of
+`leaves` on the base table, including the fixed secret inputs. At
+`endpoint` chain i writes three words at x28 + 24i. After the last
+chain the nine words from chain plain+6 onwards go to
+TRIPLES + 72 times the leaf position. The destination advances by 72
+per leaf. Thus `TRIPLE` in each tip frame reads exactly f's three
+endpoints at the path index above. These writes finish before `_frames`.
+The tree routine saves the tree word in CONTROL+8. At entry and on
+callback continuation `_ports` restores x5 = 0, the packet address in
+x10, length 64 in x11, the reply address in x12 and packet word 1.
+Each query writes all seven remaining packet words.
+
+Frame j is at META + 64j with parent floor(j/2) and children 2j, 2j+1
+for joins. The assertions in `_frames` separate triples, frames, control
+and lists. For cap c the next allocation starts 72c bytes later, after
+2c slots of 32 bytes and c pointers of four bytes. Normalize a slot
+address p locally to (p − START)/32. The list bound below 0xfcf000
+makes the 32-bit pointer stores exact. Initially END = START,
+LIMIT = START + 32c, USED = OUT = START + 64c and STOP = OUT + 4c.
+STEP, CUR and the global twin indicator x26 start at zero. The root
+has no slots. We use its STEP separately below.
+
+**Contents.** Write A and B for the two body lists returned by
+`scan.run` at a producer. By unfolding `NoTwins` at its parent we have
+`Clear` (equal reads on A ++ B imply equal bodies) and `Unique`
+(no repeated read within either list). A slot represents its tip nonce
+or its ordered left and right references, with the packet specified
+above. At a tip the next nonce is (END − START)/32. At a join x17
+always points left and x18 right, including on an odd draw.
+`reduce` stores word 0 and the masked part of word 1 extended by
+word 2 modulo 131, exactly `decode`. Its label uses x14 before this
+extension and weight ((2^64 − 1) mod m + 1) mod m. The product plus
+the low residue fits in 64 bits (the large HT3 root modulus has
+weight zero, all others are at most 512). This agrees with `agree`
+even on 119-bit tips because their parents have modulus one.
+Labels and full values are immutable. Only equality of **both** LO
+and HI in the scan of earlier slots can set TWIN or x26.
+
+**Suspension and completion.** Induct over successful insertions and
+cursor moves, using completed child A lengths nx, ny as fixed bounds.
+At a join let out be the pairs already inserted in order. Use
+[JoinCursor.Inv](../../src/Uniform2752JoinCursor.lean) with the
+completed child label test and the producer cap.
+
+* STEP = s, CUR = 0 represents `Inv` at s with empty remainder.
+  During lazy descent the parent stays here. Each completed draw has
+  received one new slot from the indicated child, so at the next
+  request the children have supplied ceil(s/2) and floor(s/2) slots.
+  A child can itself be waiting for a descendant. No unreturned draw
+  advances any waiting frame. On return `resume` in the generator
+  reloads the parent, flips bit 6 of the child frame address to get
+  its sibling and starts at the sibling's START.
+* Draw s uses slot floor(s/2) on side s mod 2. The partner bound is
+  floor(s/2) + (s mod 2). After a successful lazy draw the two
+  available lengths are floor((s+2)/2) and floor((s+1)/2).
+  Child prefixes give the same test on these slots, so `lazy_draw`
+  establishes `Inv` at s+1 with the full matching step pending.
+  During `partner` the pending list consists of matches from x16 up
+  to the exclusive bound. A mismatch removes no pending match.
+  A match stores the address **after** that partner in CUR and
+  `emit` moves the head to out. Thus nonzero CUR at STEP = s
+  represents `Inv` at s+1 with that suffix, possibly empty. On scan
+  exhaustion `advance` writes s+1 and clears CUR.
+* By the Lean lemma `resume`, out is always a prefix of the first
+  scan. Mapping to bodies gives the A prefix. Hence `Unique` rules
+  out twins on each insertion. Tips have the same prefix property
+  directly by nonce order. This proves the child prefix premise
+  inductively, starting with all frames empty.
+* A blocked request transfers to batch without consuming that draw.
+  Descending heap order completes both children first. For nonzero
+  CUR the already available draw and partner range are unchanged.
+  For zero CUR, `batch_draw` stops at nx+ny using COMPLETE, or uses
+  `draw` with the partner bound clipped to the completed length.
+  An absent draw now contributes an empty step. At cap or exhaustion
+  `finish` identifies exactly A. The write COMPLETE = END freezes it.
+  This argument never infers a completed length from a blocked request.
+
+**Recovery.** At tips A = B and `tip_out` lists each slot once.
+At an internal producer induct on the number u of emitted B entries.
+The vector from OUT to USED names B.take u in order. The physical
+store from START to END represents
+
+    A ++ ((B.take u).filter (fun b => b ∉ A))
+
+in order, with one pointer per body. This holds at zero. By the
+child invariant the nested OUT loops enumerate B child entries in
+left-major order. Their matches give exactly the next B body up to
+the cap. By `pack_inj`, equality with an A body means equality of
+both full child values. Child `Clear` and the one-pointer property
+turn this into equality of both physical references in their respective
+child spaces. The converse follows by stable reads. This is precisely
+the test in `old_pair` over [START, COMPLETE). B indices need never
+agree with A indices.
+
+On a hit `use` appends only the old address. On a miss the body is
+absent from A and, by `Unique`, from the preceding B prefix. The
+new slot therefore has a different full value from every allocated
+slot by `Clear`. Appending its address preserves the invariant.
+There is room because each list has length at most c. The loop stops
+at STOP or after the final row, and `filter` copies every pointer
+because all flags remain zero. This closes the induction including
+allocations that would be compared before filtering.
+
+Consequently an observed first duplicate on insertion, even before
+any refusal or deletion, contradicts `NoTwins`. Apply `JoinClean.covered`
+and `JoinAll.other_le`, or directly `JoinClean.twin_le`. There is no
+conditioning on an earlier clean prefix or on the callback history.
 
 ## Product split and count
 
@@ -202,22 +294,51 @@ old pointers changes neither the count nor the values. This is the
 bottom-up implication of [Trees.root_short](../../src/Uniform2752TreeSupply.lean).
 At the root the threshold is the offer count by `root_offers`.
 
-It remains to count root callbacks. On entry to recovery with root
-half-step r, a child request failed before that step's partner scan.
-The root already tried all pairs in the rectangle of the first
-ceil(r/2) left and floor(r/2) right entries. Indeed the discovery step
-of every such pair is below r. Recovery preserves those pointers and
-skips exactly the B pairs inside that rectangle. Every skipped match
-therefore accounts for a distinct earlier offer. Every other B match is
-offered unless the callback stops, accepts or the offer count is reached.
-This gives at least the B match count up to the cap, even when the two
-passes choose different lists. Compare [Lemma 3.1](LoopExitsNote.md).
+For HT0–2, on a path to exhaustion with credit left, every callback
+has returned zero. Each offer decrements credit once. Return 4 stops,
+other nonzero returns accept off twins, and a zero return with zero
+credit ends the budget. None is exhaustion with credit left.
+`_offer` saves x4, x6, x7, x17, x18 and x26 through x31 in CONTROL
+starting at offset 24, reloads x3 and restores those registers. Thus
+after `_ports` the lazy loop resumes past the matching partner via
+CUR, or `right_out` continues with the advanced x31. The saved step,
+frames and child slots survive by the buffer contract.
+
+Use the actual root STEP r at transfer. The waiting request has no
+partner yet. Every step below r has run through its final partner.
+Thus the earlier offers are precisely `JoinOffers.earlier` with the
+stable label test on normalized physical slots. Indeed the step of
+(x,y) is max(2x,2y+1), below r exactly on the rectangle of widths
+ceil(r/2), floor(r/2). The two address comparisons in `combine` skip
+exactly this rectangle. Let L,R be the normalized child OUT vectors.
+Both are duplicate-free by recovery and `Unique`. Reading through
+them gives the logical B streams in order. Consequently each matching
+B index pair corresponds bijectively to a matching row of L,R, by
+mapping its indices to the two pointers. Hence on exhaustion the
+callback sequence is `JoinOffers.offers`, and
+[JoinOffers.exhaustion](../../src/Uniform2752JoinOffers.lean)
+gives strictly fewer B matches than the offer cap.
+
+HT3 has no callback or credit. Off twins its first lazy match selects
+immediately. If lazy search blocks, `combine` scans the whole B product
+without the rectangle skip and selects its first match. Reaching the
+zero-pair fallback therefore implies zero B matches, below the HT3
+threshold one. Neither argument requires r = min(2s,2t+1) for completed
+A lengths s,t. For instance r = 33 consumes only 17 and 16 entries,
+compatible with later lengths 25 and 25.
+
 Hence failure implies some `Reads.short` or `other`. The lemma
 `Reads.cover` supplies the separate rounding remainder using
 `short_or_incomplete` and `any_incomplete_le`. This is an argument for
 the specified scan, leaving its RV64 simulation separate.
 
 ## Owner row and scope
+
+This argument uses the original `ROWS`. With the larger HT0 widths
+11,800 and 2,540 in `fs_owner_layout.py`, the first two combined sizes
+are 47,200 and 10,160. The first exceeds the 43,952 root capacity of
+`JoinAll.other_le`. Applying the completed-list argument there would
+require a new layout and root split.
 
 For a single owner group with the same split and at most 32,768 entries,
 `collision_le` gives the $2^{-80}$ premise of `FreshRetry.owner_loss`.
@@ -273,8 +394,3 @@ the base table. The following steps explain the inputs to that theorem.
    The constructor supplies the draws and rounding remainder.
    `Cover.loss_le` consumes the resulting cover. HT3 has a separate
    match law in [Uniform2752TopScan](../../src/Uniform2752TopScan.lean).
-
-The collision theorem concerns the completed streams. To use it for an
-execution one also needs the implication from an observed twin to two
-different selected packets. In particular the theorem alone says nothing
-about a program that stores the same pair twice instead of reusing it.
