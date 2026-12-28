@@ -6032,6 +6032,7 @@ globs = [
   "Uniform2752JoinPre",
   "Uniform2752JoinPrefix",
   "Uniform2752JoinPreserve",
+  "Uniform2752JoinPreserved",
   "Uniform2752JoinPrice",
   "Uniform2752JoinProduce",
   "Uniform2752JoinProducer",
