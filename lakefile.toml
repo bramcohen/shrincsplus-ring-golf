@@ -2416,6 +2416,7 @@ globs = [
   "HT3LiveHeapKeepUntouched",
   "HT3LiveRowLeft",
   "HT3LiveRowLimit",
+  "HT3LiveRowNonroot",
   "HT3LiveTableFinish",
   "HT3LiveTableStart",
   "HT3LoopCost2752",
