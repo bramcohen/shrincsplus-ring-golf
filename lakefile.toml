@@ -2325,6 +2325,7 @@ globs = [
   "HT3LazyMiss65Left",
   "HT3LazyMiss65LimitClean",
   "HT3LazyMiss65LimitRead",
+  "HT3LazyMiss65RoomAt",
   "HT3LazyMiss65Row",
   "HT3LazyMissRight64Transport",
   "HT3LazyMissStep64Transport",
