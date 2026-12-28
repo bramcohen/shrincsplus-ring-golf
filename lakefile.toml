@@ -2419,6 +2419,7 @@ globs = [
   "HT3LiveBufferRoundtrip",
   "HT3LiveCrossLinkApart",
   "HT3LiveCrossStartApart",
+  "HT3LiveExitFinishWord",
   "HT3LiveExitStart",
   "HT3LiveHeapKeepUntouched",
   "HT3LiveRowLeft",
