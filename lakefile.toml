@@ -2285,6 +2285,7 @@ globs = [
   "HT3LazyRightStart32",
   "HT3LazyRightStartClean",
   "HT3LazyRightSurvives32",
+  "HT3LazyRightTransition",
   "HT3LazyStep64Keep",
   "HT3LazyTip522LimitWord",
   "HT3LazyTip522List",
