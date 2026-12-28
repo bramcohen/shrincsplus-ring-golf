@@ -2563,6 +2563,7 @@ globs = [
   "HT3LiveSecondPairRightSpan",
   "HT3LiveSecondPairRoot",
   "HT3LiveSecondReturnCursorRead",
+  "HT3LiveSecondReturnDrawnSpan",
   "HT3LiveSecondReturnFinish",
   "HT3LiveSecondReturnFrame",
   "HT3LiveSecondReturnMode",
