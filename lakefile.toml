@@ -2254,6 +2254,7 @@ globs = [
   "HT3LazyDown261Open",
   "HT3LazyDown261Room",
   "HT3LazyDown261Start",
+  "HT3LazyDown261Waiting130",
   "HT3LazyEmptySlot",
   "HT3LazyFirstChild",
   "HT3LazyFirstEnd",
