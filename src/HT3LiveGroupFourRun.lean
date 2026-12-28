@@ -1,0 +1,23 @@
+import HT3LaunchGroupFour2752
+import LeafAllChain
+
+/-! Statement and proofs; built by the lead before landing.
+
+A group four run takes 639 steps and seven HASH blocks. -/
+namespace Alias29.U2752.HT3.Launch.Group
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+open Frames (addr)
+open TopSeek
+open LeafMark (Mode Runs)
+set_option autoImplicit false
+
+theorem FourRun.run {m : Mode} {h : Hash} {s u v : MachineState} {w : List Word} {j : Nat}
+    {d : Addresses} {p : Nat} (b : FourRun m h s u v w j d p) : Runs m h u v 639 1668 7 := by
+  obtain ⟨a,x,y,b',t,head,_,steps,_,down,_,_,tail,_,run,_⟩ := b.trace
+  have front := LeafAll.join head (LeafAll.steps (steps.trans down))
+  exact LeafAll.price_eq (LeafAll.join (LeafAll.join front tail) run) (by omega) (by omega) rfl
+
+#print axioms FourRun.run
+end Alias29.U2752.HT3.Launch.Group
