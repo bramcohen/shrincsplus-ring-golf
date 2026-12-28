@@ -2472,6 +2472,7 @@ globs = [
   "HT3LiveFourthRecordFrameApart",
   "HT3LiveFourthRecordLabel",
   "HT3LiveFourthRecordMove",
+  "HT3LiveFourthResumeCursor",
   "HT3LiveFourthResumeSibling",
   "HT3LiveFourthReturnStart",
   "HT3LiveFourthRoot",
