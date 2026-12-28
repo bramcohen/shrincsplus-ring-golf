@@ -2284,6 +2284,7 @@ globs = [
   "HT3LazyPair261List",
   "HT3LazyPair261StartClean",
   "HT3LazyPair261Survives130",
+  "HT3LazyPair263StartClean",
   "HT3LazyReturn256Right64",
   "HT3LazyReturn256Step64",
   "HT3LazyRight64Keep",
