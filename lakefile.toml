@@ -2521,6 +2521,7 @@ globs = [
   "HT3LiveHashStart",
   "HT3LiveHeapKeepUntouched",
   "HT3LiveHeapPrependWrite",
+  "HT3LiveLazyJoinRun",
   "HT3LiveMatchedInsertedTree",
   "HT3LiveMatchedScanTree",
   "HT3LiveOpenEndBound",
