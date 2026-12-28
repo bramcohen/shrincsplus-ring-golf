@@ -2415,6 +2415,7 @@ globs = [
   "HT3LazyTip526StartClean",
   "HT3LazyTransitionRange",
   "HT3LiveAppendFrameBefore",
+  "HT3LiveAppendPersistentRegs",
   "HT3LiveBufferAlign",
   "HT3LiveBufferHigh",
   "HT3LiveBufferLow",
