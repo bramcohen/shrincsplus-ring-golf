@@ -2485,6 +2485,7 @@ globs = [
   "HT3LiveFourthResumeCursor",
   "HT3LiveFourthResumeMode",
   "HT3LiveFourthResumeSibling",
+  "HT3LiveFourthResumeSibling8",
   "HT3LiveFourthReturnStart",
   "HT3LiveFourthReturnStep",
   "HT3LiveFourthRoot",
