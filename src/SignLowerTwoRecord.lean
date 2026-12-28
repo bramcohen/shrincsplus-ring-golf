@@ -17,8 +17,8 @@ theorem lower_two_value {s t : MachineState} (b : LowerLeaf.All.Buffer .ht2 s t)
   rw [lower_two_source]
   have lt := LowerLeaf.two_slot_lt hi (digit s i).toNat
   have w0 := b.mark_word lt 0#64 (by decide)
-  have w8 := b.mark_word lt 8#64 (by decide)
-  have w16 := b.mark_word lt 16#64 (by decide)
+  have w8 := b.mark_word lt 8 (by decide)
+  have w16 := b.mark_word lt 16 (by decide)
   rw [BitVec.add_zero] at w0
   unfold lowerValue
   rw [w0,w8,w16]
