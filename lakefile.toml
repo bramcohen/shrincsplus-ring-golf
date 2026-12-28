@@ -19435,6 +19435,7 @@ globs = [
   "VerifierParentRecords",
   "VerifierParentReduce",
   "VerifierParentStep",
+  "VerifierPassingBlocks",
   "VerifierPassingCompose",
   "VerifierPassingLayer",
   "VerifierPassingLeafRun",
