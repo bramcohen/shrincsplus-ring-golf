@@ -23,7 +23,7 @@ theorem Output.node_after (o : Output u w j n p) :
   obtain ⟨n1,n2,n3⟩ := ne
   refine ⟨n1,n2,?_,?_,n3⟩
   · intro e
-    have e' : addr j + 16 = addr j + 0 := by rw [BitVec.add_zero]; exact e
+    have e' : addr j + 16 = addr j + 0#64 := by rw [BitVec.add_zero]; exact e
     exact absurd ((BitVec.add_right_inj _).mp e') (by decide)
   · intro e
     exact absurd ((BitVec.add_right_inj _).mp e) (by decide)
