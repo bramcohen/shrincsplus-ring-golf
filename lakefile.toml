@@ -2518,6 +2518,7 @@ globs = [
   "HT3LiveSavedValue",
   "HT3LiveSecondPairLeftSpan",
   "HT3LiveSecondPairNodeSpan",
+  "HT3LiveSecondPairRightSpan",
   "HT3LiveSecondPairRoot",
   "HT3LiveSeekAppendNonce",
   "HT3LiveSeekHeader",
