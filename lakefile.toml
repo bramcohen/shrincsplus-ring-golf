@@ -3571,6 +3571,7 @@ globs = [
   "SignTailTopQuotient",
   "SignTailTopSource",
   "SignTopDigest",
+  "SignTopMarkBounds",
   "SignTopReadback",
   "SignTopTokens",
   "SignTreeLink2752",
