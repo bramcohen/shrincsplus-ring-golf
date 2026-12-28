@@ -2576,6 +2576,7 @@ globs = [
   "HT3LiveSecondPairSlot",
   "HT3LiveSecondPairStart",
   "HT3LiveSecondPendingLabel",
+  "HT3LiveSecondReturnCursor",
   "HT3LiveSecondReturnCursorRead",
   "HT3LiveSecondReturnDrawnSpan",
   "HT3LiveSecondReturnFinish",
