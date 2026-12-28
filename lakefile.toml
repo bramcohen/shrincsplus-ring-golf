@@ -2234,6 +2234,7 @@ globs = [
   "HT3LaunchWaiting1282752",
   "HT3LazyEmptySlot",
   "HT3LazyFirstFinish",
+  "HT3LazyFirstPreserved",
   "HT3LazyFirstPreserves",
   "HT3LazyFirstSlot",
   "HT3LazyOutputNext",
