@@ -567,9 +567,27 @@ those off the active branch. A success atom identifies the
 completed local projection at its input e. Every singleton
 records the entire relevant block. One can retain the
 enablements, inputs and path carries as redundant data.
-The mask, its usability and the outcomes of real signs are
-absent from B₀. The larger B also has independent coordinates
-such as the tape, so a map from K is needed only for B₀.
+B₀ has no slots for seed positions, secret halves, the mask,
+its usability or the outcomes of real signs. The larger B
+also has independent coordinates such as the tape, so a map
+from K is needed only for B₀.
+
+**Fix the exposed record first.** On the full draw Ω let
+B(ω) be exactly the tuple in steps 1–3. The law for
+[RowsPremise](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752SecurityImages2752.lean#L55-L74)
+is the pushforward by `ω ↦ (K(ω), B(ω))`. The map keep
+projects B onto the listed row data. Use D = D⁺ here,
+before marginalizing the extra cells in (4), as in
+[Machine reader §2.2](Uniform2754WorkerThreeMachineReader.md#22-first-passes-and-the-source-law).
+This gives `joint_fst` at the enlarged domain. Equation (1)
+is for this **same** B.
+
+The record type and joint law in the interface alone do
+not impose this choice. With the whole key as both records,
+two identity maps and the diagonal coupling, one could
+evaluate the rows directly from the key. This would give
+the formal row equalities while disclosing the secret.
+Such a record cannot replace B in (1).
 
 Require the following two identities.
 
@@ -584,10 +602,10 @@ Require the following two identities.
    (Ub ρ sk).W a y ↔ bb r a       (Uo ρ sk).W p y ↔ bo r p.
    ```
 
-   It suffices to have these equivalences on the support at
-   which they are used. They identify the evaluated decisions.
-   Equality of the entire functions on arbitrary replacement
-   tables from equality at one record is unnecessary.
+   W* gives these equivalences for every ρ, sk and y,
+   as required by the four `rec_` fields. At equal records
+   the evaluated decisions agree. There is no need to identify
+   the functions at unrelated replacement tables.
 2. On each supported joint draw, the coordinates of the
    actual source table used in these evaluations give the
    recorded data. In symbols, `rec K = keep B`. Here x is
@@ -686,9 +704,20 @@ At record r the top, suffix and branch memberships are
 By extensionality of each finite set this determines
 [`mask`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d40d4c176c5c07b2b31e26efaf61ece393c92065/src/Uniform2752FailureMask.lean#L134-L146). Applying
 [`usable`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/d40d4c176c5c07b2b31e26efaf61ece393c92065/src/MomentKeyMass.lean#L14-L22) just tests four
-cardinalities. In particular any two supported draws with
-the same B give the same mask and the same usability,
-even if ρ, sk and their installed addresses differ.
+cardinalities. Write F for this reconstruction from r.
+Then on the support of Ω,
+
+    f*(K(ω)) = F(keep(B(ω))),   U(K(ω)) = usable(F(keep(B(ω)))).
+
+In particular for all supported ω, ω′ require
+
+    B(ω) = B(ω′)  ⇒  f*(K(ω)) = f*(K(ω′)) ∧ (U(K(ω)) ↔ U(K(ω′))).
+
+This holds even if ρ, sk and the installed addresses differ.
+The two displayed identities prove the implication for W*.
+They use only the fixed exposed record above. A formal
+version can take that record and its law as parameters,
+then prove the implication by the four membership tests.
 
 With these premises both functions defined using [productFail](https://github.com/bramcohen/shrincsplus-ring-golf/blob/89fd87e75a483895bf2e04786e8222ccca884d28/src/Uniform2752MaskAverage.lean#L68-L82)
 
