@@ -26,9 +26,15 @@ theorem earlier_source_cases (pr : Prior p d s)
         < 2^121 * 131 := by
   intro l j hj
   cases l
-  · exact zero j hj
-  · exact one j hj
-  · exact two j hj
+  · simp only [Attached.count] at hj
+    simp only [Attached.lower, PathWire.Prior.first, Lower.byLayer]
+    exact two j hj
+  · simp only [Attached.count] at hj
+    simp only [Attached.lower, PathWire.Prior.first, Lower.byLayer]
+    exact one j hj
+  · simp only [Attached.count] at hj
+    simp only [Attached.lower, PathWire.Prior.first, Lower.byLayer]
+    exact zero j hj
 
 #print axioms earlier_source_cases
 end Alias29.U2752.Signer.Scan.Attached.Route.HeadTrail
