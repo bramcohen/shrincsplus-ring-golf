@@ -3638,6 +3638,7 @@ globs = [
   "SignTopDecodedLimit",
   "SignTopDigest",
   "SignTopEarlierLimit",
+  "SignTopLoadedLimit",
   "SignTopMarkBounds",
   "SignTopReadback",
   "SignTopRevealLimit",
