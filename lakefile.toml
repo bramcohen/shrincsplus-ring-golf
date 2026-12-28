@@ -2532,6 +2532,7 @@ globs = [
   "HT3LiveSeekPayload",
   "HT3LiveSeekPorts",
   "HT3LiveSeekSlot",
+  "HT3LiveSeekSlotSpan",
   "HT3LiveSeekStart",
   "HT3LiveSeekTriple",
   "HT3LiveSeekTripleSpan",
