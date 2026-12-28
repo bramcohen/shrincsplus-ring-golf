@@ -2435,6 +2435,7 @@ globs = [
   "HT3LiveHashStart",
   "HT3LiveHeapKeepUntouched",
   "HT3LiveHeapPrependWrite",
+  "HT3LiveOpenEndBound",
   "HT3LiveOpenFinish",
   "HT3LiveRightSavedMode",
   "HT3LiveRowLeft",
