@@ -162,3 +162,148 @@ covers the ASCII menu digits without whitespace, in the driver's
 `groups()` order. The plan file starts with the word `Plan` followed by these digits.
 Change `--budget` in the combine steps to select a different whole-tick
 budget without rerunning the search.
+
+## Candidate for a faster check
+
+The band search alone leaves too much matrix work. The following
+alternative moves the word-law contraction into shared tables. It
+retains the selected prices. A [prototype](scripts/Uniform2752InteriorSlab.py)
+checks the algebra on four cases. The cost in the Lean kernel is
+unmeasured. The full-file SHA-256 of the default plan, including
+the summary lines and final newline, is
+`c656bebb8824d89a9663cc490a4a0973c6d2807ee51add2de982cb183aae7e6a`.
+The separate digit digest above ignores report formatting.
+
+### One polynomial per block type and exit interval
+
+Keep Fold's flag transitions. Denote the mandatory arrival indicator
+by f, the extra count by m, and the incoming and outgoing counts by
+c and h. The number of runs is c+m+f. Drop a term whenever this
+exceeds q. This is valid on the retained schedules **before** taking
+any grouped upper bounds. A label cannot make a second run in the
+same block. All other terms retain their original weights, so this
+also only decreases the positive numerical bound. Apply this test to
+the actual counts before grouping. The prototype compares against
+the original bound including the extra terms.
+
+For the small-count terms take K from Fold, c < K, m < 5. Fix book,
+day support, forced day or none, and both exit tests. Also fix
+
+    A = min(q, K−1 + 4·[support nonempty] + f).
+
+Clip both caps at A. The absence of a predecessor means a single
+tag, interpreted as marked. For nonempty support write U = 32,
+
+    x = max(sites) − AU,    y_d = sites[d] − AU.
+
+These are nonnegative for each supported d since a supported site
+has numerator at least qU. For empty support only m = 0 occurs.
+All the word laws now depend solely on the fixed indices. In
+[Words](scripts/Uniform2754WorkerThreeInteriorWords.py) the variable
+part for a forced day is
+
+    ∏_{i=0}^{m−1} (x + (A−c−i)U).
+
+Without a forced day, m = 0 uses a constant. For positive m the term
+with distinguished day d has variable part
+
+    (y_d + (A−c)U) ∏_{i=1}^{m−1} (x + (A−c−i)U).
+
+All factors have nonnegative coefficients since c+m+f ≤ A.
+Keep the same integer scales and exact mask counts. Sum coefficients
+with the same output indices (mask, tag, c, h) **before** evaluation.
+The basis has at most five elements for a forced day (powers 0–4)
+and twenty for an ordinary block (powers 0–3 and their products
+with one y_d). It works for all j, branches, flags and loads sharing
+those fixed indices. In particular, A = 7 or 8 for ordinary or
+forced blocks from block two whenever q ≥ 8.
+
+Pack each coefficient table into a natural, one 800-bit digit per
+output with mask as the outer index. Evaluate by scalar multiples
+and additions. For a carry check one can retain Fold's bound on the
+sum over all 16 masks for each (c,h) at 2^431−1 before slot charges.
+It also follows from the word-law bound. At each m the unrounded
+sum is at most R.MASS times 2^m/m! since the four sites are each
+below BU and each arrival costs 2B. Distinguishing one day gives
+the same bound by its factor 1/m. Rounding the laws adds at most
+16·4·R.DEN·B^4 per m. Summing m = 0,…,4 gives less than 2^431.
+The nonnegative expansion makes this a bound on partial evaluations
+as well. With each ordinary fee checked below 2^90 the four slots
+use less than 2^(431+360) per digit. The bit width includes room
+for the multiplication even before the mask sum is reduced.
+
+### Fold four mask bits
+
+For each bit from high to low split the packed value into equal
+halves L and H. At the required first slot use COST·H. At a free
+slot use COST·(L+H). Otherwise use
+
+    COST·L + Σ_n fee.excluding(n) · (H AND lanes[n]).
+
+The disjoint precomputed masks select c = n before the first slot
+and h = n afterwards. Their union covers every digit in H.
+Induction on the four bits gives precisely the original weighted
+mask sum. Extract the quiet mask before folding and multiply by
+COST^4. Its only possible set bit is the first slot, so a free
+slot cannot change its cost. Subtract this contribution digitwise
+to get the other continuation. Every digit dominates its quiet
+part, so the packed subtraction never borrows. In blocks 9 and 10
+use the full value with no second flag.
+
+For the remaining terms retain Fold's tail grouping. Write
+c′ = min(c,K), p = max(sites). Expand the price power
+
+    (p−c′U)^m = Σ_r binom(m,r) (p−qU)^r ((q−c′)U)^(m−r).
+
+Nonempty support gives p ≥ qU and c′ ≤ c ≤ q. Empty support again
+has only the constant. Incorporate the grouped scale factors into
+the coefficients, packing (tag, c′, min(h,K_next)) in 544-bit
+digits. The raw denominator scale F.MASS is below 2^453. Summing
+over h at fixed c,m before rescaling costs at most
+F.MASS·2^m/m! by the binomial run probabilities. Even the loose
+factor 16^18 for rescaling, times 29 incoming counts and a sum of
+less than eight over m, fits 544 bits. Extract the digits before
+applying Fold's four-slot fee cap. This leaves at most 15 scalar
+powers per evaluation.
+
+### Counts for costing
+
+For the default plan, before deduplicating equal numeric inputs,
+the structural counts are as follows.
+
+| Item | Total | Per band |
+|---|---:|---:|
+| Ordinary packed evaluations | 334,224 | 36 |
+| Forced packed evaluations | 126,902 | 13.67 |
+| Mask folds including free variants | 1,132,353 | 121.97 |
+| Tail evaluations | 461,126 | 49.67 |
+
+There are 792 distinct small-count templates over the whole plan,
+461, 187, 99 and 45 by book. Book zero has no supported arrivals and
+needs only the constant. The tail has 3,957 templates (504, 1,416,
+1,469 and 568). For live memory, process related bands together
+and release tables after their last use. From block two the plain
+packed word is at most 16·2·4·8·800 bits, or half that for an
+initial band. Forced days use up to nine h values. The four masks
+work on halves of geometrically decreasing size. Blocks zero and
+one have larger count ranges. A timing test should include those
+and the cost of building the templates.
+
+Run the prototype with the plan file as its only argument to obtain
+counts. With no argument it checks 486 combinations of flag, free
+and forced mode in (16,22,other,7,1), (16,22,other,11,4),
+(16,28,triple,27,28) and (16,5,other,3,5). For each combination
+it checks the packed small-count entries against Fold, the mask
+fold against direct splitting, and the tail against its original
+upper bound. This validates examples. The full price above was
+replayed with the original Fold arithmetic.
+
+This change leaves transport, the first sieve and the continuation
+advance in place. One independent transport saving uses nonnegative
+donor coordinates. Concatenate the eight coefficients of each lag
+along every allowed path through lag 13. Delete any vector dominated
+coordinatewise by another. The maximum of the resulting dot products
+is unchanged. The ordinary list goes from 176 to 48 vectors, the
+guard from 1,246 to 130 including the initial alternatives. At lags
+14–19 the separate maxima need only 7, 6, 5, 4, 3 and 2 vectors.
+These lists are shared across the entire calculation.
