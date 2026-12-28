@@ -2472,6 +2472,7 @@ globs = [
   "HT3LiveRightReturnParent",
   "HT3LiveRightReturnSibling",
   "HT3LiveRightReturnStart",
+  "HT3LiveRightReturnStep",
   "HT3LiveRightSavedMode",
   "HT3LiveRightScanLayout",
   "HT3LiveRightScanReady",
