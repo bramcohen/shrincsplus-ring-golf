@@ -2734,6 +2734,7 @@ globs = [
   "KeygenHandoffMiss65Row",
   "KeygenHandoffPairCount256",
   "KeygenHandoffPairNodeBefore256",
+  "KeygenHandoffPairPorts256",
   "KeygenHandoffPairSlot256",
   "KeygenHandoffPairSlotBound256",
   "KeygenHandoffPairSlotSpan256",
