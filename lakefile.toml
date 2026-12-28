@@ -2638,6 +2638,7 @@ globs = [
   "HT3LiveSiblingExitPersistent",
   "HT3LiveSiblingHeaderAtFrame",
   "HT3LiveSiblingHeaderRead",
+  "HT3LiveSiblingKeptPersistent",
   "HT3LiveSiblingPairMemory",
   "HT3LiveSiblingPersistent",
   "HT3LiveSiblingResumeRead",
