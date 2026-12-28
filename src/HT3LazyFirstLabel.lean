@@ -17,10 +17,10 @@ variable {m : Mode} {h : Hash} {s u t v z : MachineState} {a : Draw}
 
 theorem Returned.first_label (b : Returned m h s u t v z a w 0 1 i) (o : Output u w a.j 0 1) :
     TopSeek.label z (word u (addr a.j) 0) = 0 := by
-  have rec := b.append.record.label
-  rw [Nat.mod_one] at rec
+  have hrec := b.append.record.label
+  rw [Nat.mod_one] at hrec
   have clear : extractWord32 (z.getMem (TopHash.slot t + 24)) 0 = 0 :=
-    BitVec.eq_of_toNat_eq rec
+    BitVec.eq_of_toNat_eq hrec
   rw [← b.slot_before o]
   change (extractWord32 (z.getMem (TopHash.slot t + alignToDword (BitVec.ofNat 64 24)))
     (byteOffset (BitVec.ofNat 64 24) / 4)).zeroExtend 64 = 0
