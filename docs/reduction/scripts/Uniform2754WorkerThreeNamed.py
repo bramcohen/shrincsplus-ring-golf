@@ -1,4 +1,4 @@
-"""Named tariffs and one simultaneous three-label C history at the cut 28."""
+"""Named tariffs, first-word fees and simultaneous visits at the cut 28."""
 from collections import Counter
 from fractions import Fraction as Q
 from pathlib import Path
@@ -61,19 +61,26 @@ def words(text, name, size):
     return Counter(tuple((raw >> (16 * i + 4 * j)) & 15 for j in range(4)) for i in range(size))
 
 
-def losses():
+def losses(with_old):
     text = ALPHABET.read_text()
     middle = words(text, "middle", 1445)
     last = words(text, "last", 2025)
     lost = set()
-    for b, allowed, target, helper in (
+    cases = [
         (24, middle, (0, 0, 5, 7), (0, 0, 6, 6)),
         (36, last, (0, 1, 4, 7), (0, 0, 6, 6)),
         (40, last, (0, 1, 4, 7), (0, 0, 5, 7)),
-    ):
+    ]
+    if with_old:
+        cases[1:2] = [
+            (28, middle, (0, 1, 3, 8), (0, 0, 4, 8)),
+            (32, last, (1, 0, 4, 7), (0, 0, 5, 7)),
+            (36, last, (1, 1, 3, 7), (0, 0, 6, 6)),
+        ]
+    for b, allowed, target, helper in cases:
         assert allowed[target] and allowed[helper]
         lost.update(b + i for i in range(4) if helper[i] < target[i])
-    assert lost == {27, 37, 39, 41}
+    assert lost == {27, 37, 39, 41} | ({29, 32, 36} if with_old else set())
     return lost
 
 
@@ -81,8 +88,42 @@ def children(paths, d):
     return {(2 * path[d] + direction) % MOD for path in paths for direction in (0, 1)}
 
 
-def history():
-    lost = losses()
+def ordinary_draws():
+    quiet = (268435904, 268437377, 268437437)
+    goal = (512, 1985, 2045)
+    releases = (516, 1989, 0)
+    send = (50201 << 1) + 1
+    for code, z, low in zip(quiet, goal, releases):
+        path = sites(code, "")
+        assert code >> 28 and path[28] == z and unflagged(path, 0)
+        assert [s for s in range(4096) if ((2 << 12) + s) % MOD == z] == [low, low + MOD]
+        for word in (low, low + MOD):
+            path = sites((send << 12) + word, "")
+            assert path[15:17] == (1025, 2)
+            assert unflagged(path, 0, 15) and unflagged(path, 16)
+    yield quiet
+    for i in range(8):
+        yield tuple((send << 12) + s + MOD * ((i >> j) & 1) for j, s in enumerate(releases))
+
+
+def unflagged(path, start, end=28):
+    for t in range(start, end):
+        if 1 in children([path], t):
+            return False
+        if t < 27 and 2 * path[t + 1] % MOD == 3:
+            return False
+    return True
+
+
+def history(codes=()):
+    lost = losses(bool(codes))
+    old = [sites(code, "1" if j == 0 else "") for j, code in enumerate(codes)]
+    due = (37, 39, 41) + ((29, 32, 36) if codes else ())
+    if codes:
+        assert [p[28] for p in old] == [512, 1985, 2045]
+        for p, t in zip(old, due[3:]):
+            assert [v for v in range(28, 44) if 1 in children([p], v)] == [t]
+            assert all(p[v] != 0 for v in (28, 32, 36))
 
     def direct(path, t):
         sibling = 1
@@ -98,17 +139,18 @@ def history():
     image = sites(1, "00" + format(1029, "011b"))
     assert near[30:] == image[30:]
     roles = [far, middle, near]
-    paths = [center, *roles] + [spare] * 10
+    rest = [spare] * (10 - len(old))
+    paths = [center, *roles, *old] + rest
     assert len(paths) == 14
     assert all(direct(center, t) for t in range(27))
     assert not any(direct(a, 27) for a in paths)
     assert not {2, 3} <= children(paths, 28)
     assert [a[29] for a in roles] == [1028, 1027, 1026]
     assert {4, 5, 6, 7} <= children(roles, 29)
-    adjusted = [center, far, middle, image, carrier] + [spare] * 10
+    adjusted = [center, far, middle, image, *old, carrier] + rest
     for group in (paths, adjusted):
         assert all(any(direct(a, t) for a in group) for t in range(28, 44))
-        for i, t in enumerate((37, 39, 41), 1):
+        for i, t in enumerate(due, 1):
             role = group[i]
             assert all(role[d] not in (0, 1024, 1025) for d in range(28, t))
             assert role[t:t + 2] == (1025, 1)
@@ -116,7 +158,6 @@ def history():
             assert not any(direct(a, t) for a in others)
             assert not {2, 3} <= children(others, t + 1)
     assert center[44] == 0
-    print("first miss 27, visits at 37 39 41, all three individually needed for direct service")
 
 
 if __name__ == "__main__":
@@ -124,3 +165,9 @@ if __name__ == "__main__":
         raise SystemExit("Enable assertions.")
     tariffs()
     history()
+    print("first miss 27, visits at 37 39 41, all three individually needed for direct service")
+    draws = list(ordinary_draws())
+    assert len(set(draws)) == 9
+    for codes in draws:
+        history(codes)
+    print("also at 29 32 36, one unused triple and all eight triples released at 16")

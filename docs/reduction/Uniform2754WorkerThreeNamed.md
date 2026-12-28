@@ -3,7 +3,8 @@
 At row 10, j = 27, width 16, **all three named labels can wait
 through both four-turn words and then supply separate needed
 visits**. The first-word test on named B leaves this history
-intact. Section 1 gives the draws. Sections 2–3 prove smaller
+intact. Sections 1.1–1.2 show how three ordinary labels can
+use A, B and C alongside them. Sections 2–3 prove smaller
 charges for the two generation-one marks and give a common proof
 with the [encoded near charge](https://github.com/bramcohen/shrincsplus-ring-golf/blob/621474c83c3dbfef0cfaee583806bdde333b3014/docs/reduction/ThreeGridNearCredit.md).
 These are paper results for the [seven changes](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/ThreeGridChanges.md).
@@ -95,6 +96,87 @@ flag is true and gives B. At 28 it is false and gives C.
 The [named B test](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/ThreeGridChanges.md#L168-L188) at 28 counts zero.
 The history uses positive word masses in the local draw space.
 It does not identify a key or a particular signer run.
+
+### 1.1 When the first word uses A, B and C
+
+Here the opening fee is charged once, even if the first word
+leaves that helper idle. Take a compatible pair of words and write
+Aₛ, Bₛ and Cₛ for their lane counts at boundary s. At 28 let a be
+the number of fresh runs, m the number of marks, e the number of
+early marks and j′ the number of labels in B at 32 with a nonidle
+operation at 28. The [lane identities](https://github.com/bramcohen/shrincsplus-ring-golf/blob/8ab1a8647aa8d16535b4a1493d513e1496a2ffdd/src/Uniform2754ChainRepairPhysicalPoolRule.lean#L68-L85)
+and the [choice of last word](https://github.com/bramcohen/shrincsplus-ring-golf/blob/8ab1a8647aa8d16535b4a1493d513e1496a2ffdd/src/Uniform2754ChainRepairPhysicalBackward.lean#L21-L36)
+give the following partition.
+
+| Lane at 28 | Count | Operation at 28 |
+|---|---|---|
+| A | a + e | Arrives, joins or early mark |
+| B | m − e + A₃₂ | Late mark or idle before A at 32 |
+| C | B₃₂ − j′ | Idle before B at 32 |
+
+Indeed a label with A at 32 must have been idle at 28. At 32 the
+same rule with the last flag set gives B for a late mark or for
+idling into terminal B. Terminal A is empty. Thus C at 28 can
+pay for a late mark at 32 or wait through both words. This also
+explains the [two steps of the count recursion](https://github.com/bramcohen/shrincsplus-ring-golf/blob/8ab1a8647aa8d16535b4a1493d513e1496a2ffdd/docs/reduction/scripts/three_grid_exact.py#L171-L188).
+There is no terminal C or D to generate D here.
+
+For named B the second option in its row is excluded by the
+[second-word test](https://github.com/bramcohen/shrincsplus-ring-golf/blob/8ab1a8647aa8d16535b4a1493d513e1496a2ffdd/docs/reduction/ThreeGridSecond.md#L16-L26).
+For ordinary B it is possible. In particular a bound by the
+number of late marks alone would fail on the following draws.
+
+### 1.2 All three ordinary lanes together with three named C
+
+Keep §1 except for three of the ten spare helpers and the rank
+words at 28, 32 and 36. First use three different-owner prefixes
+with no projected flags. The site column gives the residue at 28.
+
+| Lane | Prefix code | Site | Further bits | Visit |
+|---|---:|---:|---|---:|
+| A | 268435904 | 512 | 1 | 29 |
+| B | 268437377 | −64 | 0 | 32 |
+| C | 268437437 | −4 | 0 | 36 |
+
+| First turn | Target | Helpers | Losing center turns |
+|---:|---|---|---|
+| 28 | 0 1 3 8 | 0 0 4 8 | 29 |
+| 32 | 1 0 4 7 | 0 0 5 7 | 32 |
+| 36 | 1 1 3 7 | 0 0 6 6 | 36, 37, 39 |
+
+All six listed visits, including the three in §1, now pass the
+same deletion tests. Add A to direct service at 28, B at 32
+and C to the terminal set. Each new helper visits from 1025
+to 1, has no other direct offer after the cut and stays cold at
+the word boundaries. No new marks are needed. A and B therefore
+come from fresh arrivals in consecutive words. C and the three
+named labels wait for the terminal eight turns. In particular the
+first word has zero late marks and one ordinary B.
+
+The same six visits also work with three copies of the
+[release at 16](https://github.com/bramcohen/shrincsplus-ring-golf/blob/8ab1a8647aa8d16535b4a1493d513e1496a2ffdd/docs/reduction/ThreeGridOld.md#L5-L16). Give each of the
+three helpers code 50201 through the first fifteen turns and
+bit one at 15. Each sends from 1025 and leaves site 2. On
+turns 16 through 27 use a twelve-bit word from the corresponding
+pair below. Keep all later bits as above.
+
+| Lane | Twelve-bit words |
+|---|---|
+| A | 516 or 2565 |
+| B | 1989 or 4038 |
+| C | 0 or 2049 |
+
+The site at 28 is the word minus four modulo 2049. Both choices
+per row give the required site without another
+[projected flag](https://github.com/bramcohen/shrincsplus-ring-golf/blob/8ab1a8647aa8d16535b4a1493d513e1496a2ffdd/docs/reduction/ThreeGridChanges.md#L60-L83). There are no other
+preimages among the 4096 words for that row. Thus conditional on
+the releases and the fixed target, the three prescribed sites
+have joint probability (1/2048)³ before charging any subsequent
+bits. All eight choices give the same lane assignment and
+comparison outcomes. This attains the three simultaneous fresh
+site rates in the [old pool](https://github.com/bramcohen/shrincsplus-ring-golf/blob/8ab1a8647aa8d16535b4a1493d513e1496a2ffdd/docs/reduction/ThreeGridReserved.md#L28-L41).
+It says nothing about attaining the extra payments for final
+outers or all the other terms of the upper sum.
 
 ## 2. A common tariff test at 29
 
@@ -211,8 +293,9 @@ From the repository root run the
 
     python3 -IB docs/reduction/scripts/Uniform2754WorkerThreeNamed.py
 
-It checks the actual word multiplicities for the three comparisons,
-the paths and the two deletion tests in §1. It also checks the
-coordinate intervals, the three tariffs and all 195,328 suffixes
-from 29 at or after the respective thresholds up to 44. The
+It checks the rank words, paths and both deletion tests in §1,
+including all nine additional triples in §1.2. It also checks
+the preimage counts at 28, the coordinate intervals, the three
+tariffs and all 195,328 suffixes from 29 at or after the
+respective thresholds up to 44. The
 account implications and the passage to the lane sum are on paper.
