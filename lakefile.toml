@@ -8927,6 +8927,8 @@ globs = [
   "Uniform2754ChainThreeProject",
   "Uniform2754ChainThreePrune",
   "Uniform2754ChainThreeQuota",
+  "Uniform2754ChainThreeRebookAudit",
+  "Uniform2754ChainThreeRebookData",
   "Uniform2754ChainThreeRestart",
   "Uniform2754ChainThreeRowBridge",
   "Uniform2754ChainThreeRowCore",

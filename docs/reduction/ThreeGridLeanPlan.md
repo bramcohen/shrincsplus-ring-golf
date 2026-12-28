@@ -2,6 +2,12 @@
 
 The [aligned allocation](ThreeGridAligned.md) covers a **subset** of the invoice. The first target is a kernel-checked statement about the transfers. The next is a bound on those cells under the physical hypotheses. The final budget still needs every remaining active cell.
 
+## Current table implementation
+
+[RebookData](../../src/Uniform2754ChainThreeRebookData.lean) gives the 45 move entries from [the allocation input](../../data/three_rebook_moves.csv). Each entry stores the original tick count, quoted charge and revised allowance. [Invoice](../../src/Uniform2754ChainThreeInvoice.lean) now uses `rebookedTicks` for `tripleCell`. Its original words remain the replay input. The new sum theorem checks the same row totals. [RebookAudit](../../src/Uniform2754ChainThreeRebookAudit.lean) checks the old values, scope, widths of replacements and comparisons against the recorded integers. It proves that other cells have their original allowance. The physical upper bounds remain separate.
+
+Run `python3 -IB generators/three_rebook.py --check` from the root. Append `--moves FILE` to compare with a fresh [aligned allocation](ThreeGridAligned.md) replay. Without `--check` the generator writes the data module. The CSV has one row per changed cell and uses actual widths. The generator reads the original invoice literals, verifies every original entry and row sum after packing and uses width indices in the Lean output. The audit module and the data module are both listed in the Lake library.
+
 ## 1. Preserve the original invoice as input
 
 Keep `tripleWord`, `readInterior`, `tripleTicks` and `reserveTicks` in [Invoice](../../src/Uniform2754ChainThreeInvoice.lean). The Python estimators parse the original literal lists. Editing the original list and rerunning the transfer against it would debit the same donor twice.
@@ -29,7 +35,7 @@ For each covered active triple prove two separate comparisons. First bound the w
 
 ## 4. Integration checks
 
-Regenerate the proposed moves from the original words, verify the closure of every added module and check the kernel dependencies of the new conservation, coverage and aggregate theorems. A useful first build is the data module and Invoice with the revised sum, followed by the importers that use `tripleCell`. The physical and numerical certificates can then land in smaller pieces. This document proposes the port. No Lean source or trusted numerical result is added here.
+Regenerate the proposed moves from the original words, verify the closure of every added module and check the kernel dependencies of the new conservation, coverage and aggregate theorems. A useful first build is the data module and Invoice with the revised sum, followed by the importers that use `tripleCell`. The physical and numerical certificates can then land in smaller pieces. The table edit does not discharge the physical or numerical certificate obligations.
 
 ## Proposed modules and effort
 
@@ -47,7 +53,7 @@ Use the existing `Uniform2754ChainThree` filename prefix. The names below omit t
 | PriceCheck and PriceSound | Executable integer recurrence with mesh rounding and refinement to rational prices. Reuse Decide, Fold, LabelFold and WordCount | 600–1,500 | 6–15 |
 | PriceRows and Covered | Cut and row obligations, revised cap-to-subtotal bridge and zero overrun on the 297 cells, reusing RowBridge, Grid and Ledger | 200–500 | 2–5 |
 
-**Table change only** about 140–300 Lean lines and 1–2.25 days plus the small move-to-source generator. The generator should read the checker output, verify its original-word fingerprint and emit deterministic source. Use a separate build of the changed Invoice and all its dependents before landing. No changes to the numerical cap, reserve or pruning allowance are part of this estimate.
+**Table change only** about 140–300 Lean lines and 1–2.25 days plus the small move-to-source generator. The generator checks the original tick counts and can verify the complete move list against the checker output. Use a separate build of the changed Invoice and all its dependents before landing. No changes to the numerical cap, reserve or pruning allowance are part of this estimate.
 
 **Through formal coverage of the subset** about 2,100–4,900 Lean lines and 20–49 contributor-days in total, excluding generated arithmetic payloads, full build runs, and the other cells. These ranges assume the paper inputs survive review. The numerical checker is the biggest schedule uncertainty. Before committing to a certificate format, measure one small row and the largest covered row at a single cut. Record source bytes, peak memory, kernel time and object size. If reduction dominates, split the row proof at word boundaries and share checked suffixes. No reliable overall kernel time or generated size follows from the Python runtime.
 

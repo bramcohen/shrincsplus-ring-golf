@@ -1,4 +1,5 @@
 import Uniform2754ChainPhysicalInvoiceSplit
+import Uniform2754ChainThreeRebookData
 import Uniform2754OutsideTripleResidualGate
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Three
 open Finset Contacts Batch
@@ -100,8 +101,14 @@ def tripleTicks (i : Fin 25) : ℕ :=
 def reserveTicks (i : Fin 25) : ℕ :=
   ([11489,535796,4030505,19258435,71161988,219863869,569213254,1285973788,2548130848,4476370948,6818516848,10304409939,13589480751,17137660233,20236918531,22939362346,24694048769,25963582650,24622446468,21972192295,19934852458,16466234662,13192458501,11394988826,12027135821] : List ℕ)[i.val]!
 
+/-- Read a revised allowance, retaining the original packed words for replay. -/
+def rebookedTicks (i : Fin 25) (j : Fin 44) (k : Fin 3) : ℕ :=
+  match rebookEntry i.val j.val k.val with
+  | some (_, _, replacement) => replacement
+  | none => readInterior (tripleWord i) j k
+
 def tripleCell (i : Fin 25) (j : Fin 44) (k : Fin 3) : ℚ :=
-  (readInterior (tripleWord i) j k : ℚ)/2^32
+  (rebookedTicks i j k : ℚ)/2^32
 
 def tripleCap (i : Fin 25) : ℚ := ((tripleTicks i + reserveTicks i : ℕ) : ℚ)/2^32
 
@@ -109,10 +116,14 @@ theorem tripleWordSum (i : Fin 25) :
     (∑ j,∑ k,readInterior (tripleWord i) j k) = tripleTicks i := by
   fin_cases i <;> decide +kernel
 
+theorem rebookedSum (i : Fin 25) :
+    (∑ j, ∑ k, rebookedTicks i j k) = tripleTicks i := by
+  fin_cases i <;> decide +kernel
+
 theorem tripleSum (i : Fin 25) :
     (∑ j,∑ k,tripleCell i j k) + (reserveTicks i : ℚ)/2^32 = tripleCap i := by
   unfold tripleCell tripleCap
-  rw [← tripleWordSum]
+  rw [← rebookedSum]
   push_cast
   simp only [sum_div,add_div]
 
