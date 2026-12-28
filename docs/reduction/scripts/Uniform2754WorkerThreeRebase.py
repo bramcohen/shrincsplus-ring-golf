@@ -90,7 +90,11 @@ def run(vm, d, mode, other, marks, upper_table):
         vm.put(0x44000 + 32 * i, x, 24)
     for j in (0, 1):
         vm.put(5184 + 8 * j + 6, 7 if other else 0, 1)
-    visit.owner_setup(vm, d, int(other))
+    # The scan normally writes the one-based paid slot before owner launch.
+    # Opposite parities preserve the two stale storage patterns.
+    paid = 1 if other else 26
+    vm.put(slots.STATE + 8, paid)
+    visit.owner_setup(vm, d, paid)
     calls = []
     roots = Counter()
     labels = {}

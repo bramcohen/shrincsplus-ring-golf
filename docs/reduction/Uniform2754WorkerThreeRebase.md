@@ -700,6 +700,10 @@ inputs at `6d8c` with stale owner storage, and runs the
 clear, launch, menu, selection and real callbacks. At
 each depth run three cases on a zero bank and again
 on a nonzero bank with different cuts and stale bytes.
+Each invocation starts after the scan would have stored
+the paid slot at `STATE + 8`. Supply slot 26 for the zero
+bank and slot 1 for the nonzero bank. The checker verifies
+the place and paid slot at `7164` on every launch.
 Compare every completed list entry including discarded
 values, every call in order up to the substitutions,
 and the actual pointers and counters at `2134`, immediately
