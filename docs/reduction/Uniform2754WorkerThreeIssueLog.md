@@ -20,9 +20,11 @@ lookup to a successful machine exit is needed.
 This strengthens the path input of
 [Machine §§1–4](Uniform2754WorkerThreeMachine.md#1-statement)
 and [Opening grant §2](Uniform2754WorkerThreeOpeningGrant.md#2-exactly-the-helpers-of-a-processed-prefix).
-Section 2 describes the specific change in the last arithmetic
-step. Section 3 gives the call floor for both images on **all**
-tables. Sections 4–6 give the mask condition, a construction and
+Section 2 gives an alternative last step that keeps an additive
+loss. [Machine reader §5.3](Uniform2754WorkerThreeMachineReader.md#53-zero-additive-loss) absorbs the loss using four
+initial reads and uses §1 and §§3–6 here. Section 3 gives
+the call floor for both images on **all** tables. Sections 4–6
+give the mask condition, a construction and
 the log argument. Completeness, failure laws and agreement
 of public histories enter at different steps.
 
@@ -285,8 +287,11 @@ of pg on key generation and on signing (sk,m) are each at
 least **380724**. This includes failures and unfinished exits.
 In particular the `floor` and `low` fields of
 [`Valid`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a5260b9df4abb06ec4d0acdbef39b85aed0f19d2/src/Uniform2754TransportBottomDriverOuterMeterActual.lean#L36-L45)
-hold for these programs. No `CandidateImage` or `KeyEvidence`
-premise is needed for either inequality.
+hold for these programs. They require at least three calls
+at key generation and at least one at each signing input.
+[Machine reader §1.1](Uniform2754WorkerThreeMachineReader.md#11-below-the-first-parent) also uses the keygen bound to prove
+two probability inequalities for small budgets. No `CandidateImage`
+or `KeyEvidence` premise is needed for either call bound.
 
 Use [`keygen`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a5260b9df4abb06ec4d0acdbef39b85aed0f19d2/src/HT3Launch2752.lean#L134-L148)
 with the sign and verify images of s, and
@@ -696,8 +701,10 @@ the full answer gₘ from (8). Then for the resulting core c,
 Indeed substitute (8) in
 [the prefix induction](Uniform2754WorkerThreeOpeningGrant.md#2-exactly-the-helpers-of-a-processed-prefix).
 By [the player step](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a5260b9df4abb06ec4d0acdbef39b85aed0f19d2/src/Uniform2754TransportBottomDriverRaw.lean#L28-L47)
-each public sign appends exactly this response to Λ, and (1)
-is used through the filter to rule out any absent response.
+each public sign appends exactly this response to Λ. The filter
+imposes `All`, so §1 gives a present response on every message.
+Bound (1) pays for imposing the filter. Equation (8) identifies
+the salt and digest of each present response.
 The previous induction on `sd` now uses the same first entries
 as Λ. At a framed read use `frame_msg` and the fourth conclusion
 of that induction. Nothing about membership in `sd` alone
