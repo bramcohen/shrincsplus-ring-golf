@@ -2448,6 +2448,7 @@ globs = [
   "HT3LiveRightSourceParent",
   "HT3LiveRightSourceStart",
   "HT3LiveRightStepRead",
+  "HT3LiveRightStoredStart",
   "HT3LiveRowLeft",
   "HT3LiveRowLimit",
   "HT3LiveRowNonroot",
