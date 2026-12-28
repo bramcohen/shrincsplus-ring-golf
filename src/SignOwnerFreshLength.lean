@@ -6,6 +6,13 @@ A visit to owner two has length zero: the visit to owner zero targets the first 
 one, so the target of owner two is the third frame, whose list has length zero. -/
 namespace Alias29.U2752.Signer.Scan.Attached.Route
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+open Uniform2752 Uniform2752.GiveUp
+open Uniform2752.Digest (Place Mark)
+open Alias29.Contest Alias29.SignRetry
+open PaidSign (Piece)
+open Stores
 open Owner (Height Target NextReady)
 set_option autoImplicit false
 
