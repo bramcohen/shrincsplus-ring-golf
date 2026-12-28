@@ -2459,6 +2459,7 @@ globs = [
   "HT3LiveRightExitUpper",
   "HT3LiveRightLeftLabelRead",
   "HT3LiveRightPairMemory",
+  "HT3LiveRightPairMemoryAfterTwins",
   "HT3LiveRightReturnParent",
   "HT3LiveRightReturnStart",
   "HT3LiveRightSavedMode",
