@@ -5450,6 +5450,7 @@ globs = [
   "Uniform2752JoinReuse",
   "Uniform2752JoinRows",
   "Uniform2752JoinSplit",
+  "Uniform2752JoinStore",
   "Uniform2752JoinTable",
   "Uniform2752JoinTails",
   "Uniform2752Joins",
