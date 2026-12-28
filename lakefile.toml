@@ -2414,6 +2414,7 @@ globs = [
   "HT3LazyTip526NodeClean",
   "HT3LazyTip526StartClean",
   "HT3LazyTransitionRange",
+  "HT3LiveAppendBankReturn",
   "HT3LiveAppendFrameBefore",
   "HT3LiveAppendPersistentRegs",
   "HT3LiveAppendSavedCursor",
