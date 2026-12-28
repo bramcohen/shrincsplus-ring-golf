@@ -2282,6 +2282,7 @@ globs = [
   "HT3LazyDown261Waiting130",
   "HT3LazyEmptySlot",
   "HT3LazyFirstChild",
+  "HT3LazyFirstCompare",
   "HT3LazyFirstEnd",
   "HT3LazyFirstFinish",
   "HT3LazyFirstLabel",
