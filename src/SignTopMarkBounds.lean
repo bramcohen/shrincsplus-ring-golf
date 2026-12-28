@@ -9,6 +9,8 @@ the three words of a record join to the node. -/
 namespace Alias29.U2752.Signer.HT3Disclose
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open Scan
+open Alias29.U2752.Top (Leaf)
+open Uniform2752.Visit.HT3 (disclose3)
 set_option autoImplicit false
 
 variable {s : MachineState} {i : Nat} {lf : Leaf} {ds : List Nat}
