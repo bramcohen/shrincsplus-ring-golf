@@ -282,7 +282,7 @@ the tree. In the HT tip case bits 16–27 give i, which
 recovers j by the two disjoint ranges above. For an owner
 tip word 1 gives p below bit 48 and z above, since p is
 below `2^48`. For either join bits 16–27 give s and bits
-28–32 recover the height, hence t and j for this tree.
+28–31 recover the height, hence t and j for this tree.
 Here `s,i<1024` and the heights are below 16. The owner
 height d is fixed in the invocation. This use of packet
 fields alone gives no uniqueness of **answers**.
@@ -299,11 +299,21 @@ Let m be the parent frame's MOD. The code sets
     t = (((2^64−1) mod m)+1) mod m = 2^64 mod m
     LABEL = (t · x14 + x13 mod m) mod m.
 
-All m are positive at these parents. For powers of two t=0,
-and all other m are at most 131, so the intermediate is at
-most `130·(2^56−1)+130 < 2^64`. This proves that LABEL is
-the residue of the low E bits. For E=119 the parent MOD is
-always one. Thus uniformly the test is agreement of the two
+This step uses the actual MOD table of §2. For a port
+require the following two facts.
+
+* Every parent modulus is positive. Its value is a power
+  of two at most 2^19 or one of 17, 56, 78, 90, 120, 124
+  and 131. In the first case t=0 and the sum is below m.
+  In the second it is at most `130·(2^56−1)+130 < 2^64`.
+  Thus [the product and sum](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L708-L719)
+  fit before the last reduction. LABEL is the residue of
+  the low E bits.
+* At E=119 the parent MOD is one. The HT1 tip parents
+  have heap indices 496 through 991 and the HT2 tip
+  parents 256 through 511. Both ranges have this value.
+
+Thus uniformly the test is agreement of the two
 **low 120-bit parts** modulo m, also for the smaller tip
 range. This is the residue needed by the slot argument.
 
@@ -341,7 +351,12 @@ The supplying child therefore has i entries. No other parent
 can request that child's next entry. The root needs no
 append limit of its own.
 
-On a new read, descend to that child. A successful response
+For a port keep the control implication **descent in
+phase zero requires CUR=0**. At the root `seek` jumps
+straight to `join`, bypassing the cap test. At any join
+a nonzero CUR branches to `have` before the child move.
+Only with CUR=0 and x7=0 can x4 take the child address
+and return to `seek`. A successful response
 adds exactly one entry at its END and jumps to `resume`,
 which recovers the parent and sibling using PARENT and XOR.
 Now the supplying entry is number i and the partners
@@ -428,8 +443,9 @@ for equality. At a nonroot site the code handles a match as follows.
    advances END and branches to `use`, which puts this address
    on the output list.
 3. The [STOP test](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L778-L845)
-   comes **after** the pointer write. At `right_out`
-   write `USED=OUT+4t`. Initially t=0 and c is positive.
+   comes **after** the pointer write. The invariant at
+   `right_out` is `USED=OUT+4t`. Initially t=0 and c is
+   positive.
    A nonmatch or a move to the next left child preserves
    `t<c`. A reuse takes `old_pair` directly to `use`
    without HASH. A miss takes `matched`, issues the
@@ -468,8 +484,10 @@ In phase zero the root goes from a match straight to
 With no callback, any previous duplicate sends it to the
 second pass, and otherwise it selects. With a callback,
 even its accepting return must pass x26=0 for selection in
-this phase. A duplicate causes a miss. On reaching `full`
-with a callback and a duplicate it also misses. So in
+this phase. A duplicate on this accepting return causes
+a miss. With a callback a duplicate also causes a miss
+if [a nonroot frame fills](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L752-L760)
+in phase zero. So in
 every phase-zero success, (1) guarantees uniqueness on every
 list and all descendants are present by §4.1.
 
@@ -479,11 +497,18 @@ selects a match. For the other roots the STEP=s check skips
 a matching pair just when its left and right indices are
 below `(s+1)/2` and `s/2`, respectively. Indeed the two
 addresses used in the test are START plus 32 times those
-bounds. A root entering the second pass at `full` has
-no unfinished scan of a matching partner. It was waiting
-on a new child, so these are the numbers of previously
-obtained root inputs. Every pair in this rectangle was
-compared at the later of its two reads. This gives the
+bounds. For these callback trees it is a nonroot frame
+that reaches `full` in phase zero. Every ancestor waiting
+for a child then has CUR=0 by §4.1. In particular the
+root has finished its previous partner scan and has
+received no new entry for STEP=s. The two bounds therefore
+count the previously obtained root inputs. The root
+keeps this STEP while the children finish. Their last
+[filter return](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L845-L850)
+goes directly to `combine` at the root. Every pair in
+the rectangle was compared at the later of its two reads.
+A pair outside it uses at least one entry first supplied
+after the switch. This gives the
 index test of [`newI`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29SrSpec.lean#L304-L316).
 A returned pair consists of usable children, so §4.2 applies.
 No append to the zero-cap root is needed in either phase.
@@ -595,7 +620,11 @@ git show a37ff80d8f24f108da3adcf070232593c1848c4c:src/SignImage2752.lean |
 uses [the local instruction reader](scripts/Uniform2754WorkerThreeSignerSlots.py)
 and the pinned image digests. The optional run checks
 all seven frame arrays, including heap indices, headers,
-address limits and child and parent links. It then uses
+address limits and child and parent links. It checks the
+modulus premises of §3.2 at each site. For STEP from 1
+through 4 it tests root dispatch with zero and nonzero
+CUR at each of the seven roots. These 56 synthetic cases
+stop before reading a child value. It then uses
 a synthetic table on which matching residues are zero.
 For HT it starts with supplied triples. For owner it uses
 zero row-two labels, fixed requested degrees and empty

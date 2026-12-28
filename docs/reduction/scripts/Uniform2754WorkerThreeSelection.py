@@ -207,6 +207,32 @@ def instruction_sites(vm):
     assert stores == [8, 24, 32, 40, 48, 56] * 2
 
 
+def root_cursor(k, vm, starts):
+    """Stop at the dispatch point before reading any child values."""
+    pc = SEEK[k]
+    caller = vm.x.copy()
+    root = frame(k, 1)
+    assert vm.get(root + 4, 4) == vm.get(root + 8, 4)
+    for step in range(1, 5):
+        side = step % 2
+        for cur in (0, starts[3 - side] + 32):
+            vm.x = caller.copy()
+            vm.put(root + 24, step, 4)
+            vm.put(root + 28, cur, 4)
+            path = []
+            at = vm.run(pc, (pc + 68, pc + 96, pc + 220), trace=lambda p, w: path.append(p))
+            assert path[:2] == [pc, pc + 24]
+            assert vm.x[9] == frame(k, 2 + side)
+            assert vm.x[8] == frame(k, 3 - side)
+            if cur:
+                assert at == pc + 96 and vm.x[4] == root and vm.x[16] == cur
+            else:
+                assert at == pc + 68 and vm.x[4] == vm.x[9]
+                vm.run(at, pc, limit=2)
+    vm.put(root + 24, 0)
+    vm.x = caller
+
+
 def test_layout(k, vm):
     n = SIZE[k] if k < 4 else 1 << k
     ctl = 0xB2000 if k < 4 else 0x100000
@@ -241,7 +267,10 @@ def test_layout(k, vm):
         assert (m > 0) == (j < n)
         assert (c == 0) == (j == 1)
         assert (a ^ 64) == frame(k, j ^ 1)
+        if k in (1, 2) and j >= n:
+            assert shape(k, j // 2)[2] == 1
         if m:
+            assert 0 < m <= 1 << 19 and (m & (m - 1) == 0 or m <= 131)
             # Even the largest product for the residue update fits.
             t = (1 << 64) % m
             assert t * ((1 << 56) - 1) + m - 1 <= MASK
@@ -273,6 +302,8 @@ def test_layout(k, vm):
         assert 0x80000 + 72 * n <= META
     else:
         assert 0x80000 + 8192 * n <= ctl
+    if vm:
+        root_cursor(k, vm, starts)
     print("tree", k, "frames", 2 * n - 1, "slots", (p - base) // 72, "end", hex(p))
     return n, starts, tree
 
@@ -609,6 +640,7 @@ def main():
                 resumed(vm, starts, tree, discarded)
     print("first-pair traversals", 7, "synthetic replies", total)
     if vm:
+        print("root dispatches", 7 * 4 * 2)
         print("instruction checks passed")
 
 
