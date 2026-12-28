@@ -3571,6 +3571,7 @@ globs = [
   "SignVisitRun",
   "SignWinningChainInputs",
   "SignWinningMarks",
+  "SignWireTopField",
   "Signal",
   "Signing131",
   "Signing2755",
