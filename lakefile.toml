@@ -2439,6 +2439,7 @@ globs = [
   "HT3LiveOpenEndBound",
   "HT3LiveOpenFinish",
   "HT3LiveRightSavedMode",
+  "HT3LiveRightSourceStart",
   "HT3LiveRowLeft",
   "HT3LiveRowLimit",
   "HT3LiveRowNonroot",
