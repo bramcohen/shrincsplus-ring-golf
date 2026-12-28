@@ -17,6 +17,7 @@ theorem Returned.slot_after (b : Returned m h s u t v z a w n p i) :
     TopHash.slot z = word z (addr a.j) 4 := by
   rw [TopHash.slot, b.frame, word, show alignToDword (BitVec.ofNat 64 4) = 0#64 from rfl,
     BitVec.add_zero]
+  rfl
 
 #print axioms Returned.slot_after
 end Alias29.U2752.HT3.Launch.Group.Lazy
