@@ -2610,6 +2610,7 @@ globs = [
   "HT3LiveSiblingHeaderRead",
   "HT3LiveSiblingPairMemory",
   "HT3LiveSiblingPersistent",
+  "HT3LiveSiblingResumeRead",
   "HT3LiveSiblingUpper",
   "HT3LiveSlotSeekSpan",
   "HT3LiveTableFinish",
