@@ -2454,6 +2454,7 @@ globs = [
   "HT3LiveOpenFinish",
   "HT3LivePairFreshSeg",
   "HT3LivePairHashSeg",
+  "HT3LivePairInsertedSeek",
   "HT3LivePairScanBound",
   "HT3LivePairScanSeg",
   "HT3LiveRightDrawLabel",
