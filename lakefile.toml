@@ -2657,6 +2657,7 @@ globs = [
   "HT3LiveThirdEntryRun",
   "HT3LiveThirdEntrySafe",
   "HT3LiveThirdEntrySavedDraw",
+  "HT3LiveThirdEntryStep257",
   "HT3LiveThirdExitFinish",
   "HT3LiveThirdExitFrame",
   "HT3LiveThirdExitMode",
