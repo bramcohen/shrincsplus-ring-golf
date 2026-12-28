@@ -2511,6 +2511,7 @@ globs = [
   "HT3LiveSaveBankRead",
   "HT3LiveSaveFrameRead",
   "HT3LiveSaveStartWord",
+  "HT3LiveSavedAppendStart",
   "HT3LiveSavedCursor",
   "HT3LiveSavedFrame",
   "HT3LiveSavedJoinedRecord",
