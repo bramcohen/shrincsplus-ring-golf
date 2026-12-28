@@ -2467,6 +2467,7 @@ globs = [
   "HT3LiveRightPairMemory",
   "HT3LiveRightPairMemoryAfterTwins",
   "HT3LiveRightReturnParent",
+  "HT3LiveRightReturnSibling",
   "HT3LiveRightReturnStart",
   "HT3LiveRightSavedMode",
   "HT3LiveRightScanLayout",
