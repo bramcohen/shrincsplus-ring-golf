@@ -2506,6 +2506,7 @@ globs = [
   "HT3LiveRowNonroot",
   "HT3LiveRowRoom",
   "HT3LiveSaveBankRead",
+  "HT3LiveSaveFrameRead",
   "HT3LiveSaveStartWord",
   "HT3LiveSavedCursor",
   "HT3LiveSavedFrame",
