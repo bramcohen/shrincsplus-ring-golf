@@ -60,6 +60,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [First use at the cut at 12](Uniform2754WorkerThreeFirstUse.md) | Conditional paper proof. [Replay](scripts/Uniform2754WorkerThreeFirstUse.py) covers rows 0 through 10. | Price the first site of each cold label and average the three named roles on a common target. |
 | [First use at the early restarts](Uniform2754WorkerThreeRestarts.md) | Conditional paper calculation. [Replay](scripts/Uniform2754WorkerThreeRestarts.py) covers 88 cells. | Keep the carrier turn and the extra marker date. Sixty-one cells still exceed booking. |
 | [Return prices after a direct run](Uniform2754WorkerThreeUnitReturn.md) | Conditional paper proof. The [checker](scripts/Uniform2754WorkerThreeUnitReturn.py) verifies the return factor and within-row transfers. | All eight unaligned cells fit jointly on each row through 10. |
+| [Two allocations for early restarts](Uniform2754WorkerThreeAllocation.md) | Conditional paper comparison. [Row and replay checks](scripts/Uniform2754WorkerThreeAllocation.py). | Sum covered cells before taking positive parts. |
 | [Left endpoint](Uniform2754WorkerThreeLeft.md) | Paper, unrefereed. Checked 2,093,056 last-child cases. | Keep old clearances and last-day resolves together on the refined history. Derive the three-atom price at heights through eight. |
 | [Sampling](Uniform2754WorkerThreeSampling.md) | Paper, unrefereed. Finite example reproduced. | Construct a dispatch for the sampling law. Check the joint law, the tier bound and the leaf-label condition for replay. |
 | [Late projection](Uniform2754WorkerThreeLateProjection.md) | Paper. Two readers agree on 447 prices and 50 plans. Lean build open. | Check the projected charge of 89,133,172 ticks and the combined E bound below 1,086.940226 µG. |
@@ -256,6 +257,7 @@ python3 -IB scripts/Uniform2754WorkerThreeHistory.py
 python3 -IB scripts/Uniform2754WorkerThreeFirstUse.py
 python3 -IB scripts/Uniform2754WorkerThreeRestarts.py
 python3 -IB scripts/Uniform2754WorkerThreeUnitReturn.py
+python3 -IB scripts/Uniform2754WorkerThreeAllocation.py
 python3 -IB scripts/Uniform2754WorkerThreeLeft.py
 python3 -IB scripts/Uniform2754WorkerThreeSameCell.py
 python3 -IB scripts/Uniform2754WorkerThreeProductGuard.py
