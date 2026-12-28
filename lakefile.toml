@@ -2367,6 +2367,7 @@ globs = [
   "HT3LazyPreparedRight64",
   "HT3LazyPreservesDescend",
   "HT3LazyRefilledRight64",
+  "HT3LazyReloadStep64",
   "HT3LazyRestore128",
   "HT3LazyReturn256Right64",
   "HT3LazyReturn256Step64",
