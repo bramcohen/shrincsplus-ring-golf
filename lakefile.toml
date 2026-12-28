@@ -2237,6 +2237,7 @@ globs = [
   "HT3LazyComparedLive",
   "HT3LazyComparedMissDown",
   "HT3LazyComparedPersistent",
+  "HT3LazyComparedSeekFromLive",
   "HT3LazyCross130Bridge",
   "HT3LazyCross130Cursor",
   "HT3LazyCross130LimitWord",
