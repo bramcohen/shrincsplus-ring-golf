@@ -2459,6 +2459,7 @@ globs = [
   "HT3LivePairHashSeg",
   "HT3LivePairInsertedSeek",
   "HT3LivePairScanBound",
+  "HT3LivePairScanBudget",
   "HT3LivePairScanEntry",
   "HT3LivePairScanResume",
   "HT3LivePairScanSeg",
