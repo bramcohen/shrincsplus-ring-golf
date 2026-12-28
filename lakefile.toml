@@ -2725,6 +2725,7 @@ globs = [
   "KeygenHandoffInitial",
   "KeygenHandoffLeftLabel512",
   "KeygenHandoffLeftLabelAfterTwins",
+  "KeygenHandoffLeftLabelDraw",
   "KeygenHandoffLiveControl",
   "KeygenHandoffLiveInstalledHeap",
   "KeygenHandoffMiss32Row",
