@@ -2263,6 +2263,7 @@ globs = [
   "HT3LazyPair261Survives130",
   "HT3LazyRight64Keep",
   "HT3LazyRightCallerClean",
+  "HT3LazyRightEmit",
   "HT3LazyRightFound",
   "HT3LazyRightHit",
   "HT3LazyRightList",
