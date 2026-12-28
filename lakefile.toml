@@ -2441,6 +2441,7 @@ globs = [
   "HT3LiveOpenFinish",
   "HT3LiveRightEntryLabel",
   "HT3LiveRightExitFrame",
+  "HT3LiveRightPairMemory",
   "HT3LiveRightSavedMode",
   "HT3LiveRightScanReady",
   "HT3LiveRightSourceParent",
