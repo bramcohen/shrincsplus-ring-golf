@@ -2515,6 +2515,7 @@ globs = [
   "HT3LiveSeekNonce",
   "HT3LiveSeekPackedHeader",
   "HT3LiveSeekPacketWords",
+  "HT3LiveSeekParent",
   "HT3LiveSeekPayload",
   "HT3LiveSeekPorts",
   "HT3LiveSeekSlot",
