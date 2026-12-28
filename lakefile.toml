@@ -3639,6 +3639,7 @@ globs = [
   "SignLeafLoads2752",
   "SignLeafPass",
   "SignLeafReadback",
+  "SignLiveHiddenIndex",
   "SignLoadSites2752",
   "SignLoadedInsert",
   "SignLoadedTip",
