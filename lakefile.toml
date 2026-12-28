@@ -19366,6 +19366,7 @@ globs = [
   "VerifierParentRecords",
   "VerifierParentReduce",
   "VerifierParentStep",
+  "VerifierPassingLayer",
   "VerifierPathBounds",
   "VerifierPathBudget2752",
   "VerifierPathDigits",
