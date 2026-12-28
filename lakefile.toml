@@ -2311,6 +2311,7 @@ globs = [
   "HT3LazyTip523ParentClean",
   "HT3LazyTip523Room",
   "HT3LazyTip523Survives261",
+  "HT3LazyTip525NodeClean",
   "HT3LazyTransitionRange",
   "HT3LoopCost2752",
   "HT3LoopFixed2752",
