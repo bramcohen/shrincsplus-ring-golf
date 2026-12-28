@@ -7,6 +7,13 @@ plus 64: the visit to owner zero targets the first frame, so the target of owner
 and fixes the predecessor register. -/
 namespace Alias29.U2752.Signer.Scan.Attached.Route
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+open Uniform2752 Uniform2752.GiveUp
+open Uniform2752.Digest (Place Mark)
+open Alias29.Contest Alias29.SignRetry
+open PaidSign (Piece)
+open Stores
 open Owner (Height Target NextReady)
 set_option autoImplicit false
 
