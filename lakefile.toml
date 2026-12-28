@@ -2234,6 +2234,7 @@ globs = [
   "HT3LaunchWaiting1282752",
   "HT3LazyComparedBuiltLive",
   "HT3LazyComparedDrained",
+  "HT3LazyComparedHitPair",
   "HT3LazyComparedLink",
   "HT3LazyComparedLive",
   "HT3LazyComparedMissDown",
