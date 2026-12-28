@@ -2420,6 +2420,7 @@ globs = [
   "HT3LiveCrossLinkApart",
   "HT3LiveCrossStartApart",
   "HT3LiveExitStart",
+  "HT3LiveHashStart",
   "HT3LiveHeapKeepUntouched",
   "HT3LiveRowLeft",
   "HT3LiveRowLimit",
