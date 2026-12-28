@@ -2251,6 +2251,7 @@ globs = [
   "HT3LazyFirstEnd",
   "HT3LazyFirstFinish",
   "HT3LazyFirstLabel",
+  "HT3LazyFirstOddJoin",
   "HT3LazyFirstPreserved",
   "HT3LazyFirstPreserves",
   "HT3LazyFirstSlot",
