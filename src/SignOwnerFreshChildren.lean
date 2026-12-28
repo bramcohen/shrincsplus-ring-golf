@@ -21,10 +21,10 @@ theorem NextVisit.third_ptr {h : Height} {x w : MachineState} {k f z len o : Nat
     (v : NextVisit h x w k f z len o) (ho : o = 2) :
     x.getReg .x4 = h.parentPtr + 64 := by
   have t := v.target
-  generalize hp : x.getReg .x4 = p at t
+  generalize hp : x.getReg .x4 = p at t ⊢
   cases t with
   | again => exact absurd ho (by decide)
-  | third => exact hp
+  | third => rfl
 
 #print axioms NextVisit.third_ptr
 end Alias29.U2752.Signer.Scan.Attached.Route
