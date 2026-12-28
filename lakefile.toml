@@ -2467,6 +2467,7 @@ globs = [
   "HT3LiveSeekStart",
   "HT3LiveSeekTriple",
   "HT3LiveSeekTripleSpan",
+  "HT3LiveSiblingPairMemory",
   "HT3LiveSlotSeekSpan",
   "HT3LiveTableFinish",
   "HT3LiveTableStart",
