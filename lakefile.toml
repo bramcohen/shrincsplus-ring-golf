@@ -2243,6 +2243,7 @@ globs = [
   "HT3LazyDown261Left",
   "HT3LazyDown261LimitWord",
   "HT3LazyDown261Node",
+  "HT3LazyDown261Open",
   "HT3LazyDown261Room",
   "HT3LazyDown261Start",
   "HT3LazyEmptySlot",
