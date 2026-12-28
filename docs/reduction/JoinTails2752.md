@@ -162,11 +162,58 @@ groups replace one consumer. All other consumers take one group each.
 Therefore `network_collision` bounds their union by
 $1018 · 2^{-96} ≤ 2^{-86}$. No independence between groups is needed.
 
-Use this union as `JoinTails.Cover.other` and this inequality as
-`other_le`. Construct the record directly since `Cover.ofClash` indexes
-clashes by charged sites only. The match shortages and rounding remainder
-are separate fields. In particular the collision proof alone does not
-identify the two scan orders' shortage events or prove the RV64 simulation.
+## Feeding the lower-tree shortage cover
+
+Use the union above as `other`. The `Cover.ofClash` shortcut indexes
+clashes by charged sites only. Instead use
+[Reads.cover](../../src/Uniform2752AnswerJoins.lean) with the following
+selection. Take failure here to mean an enforced twin refusal or exhaustion
+of eligible pairs before the offer cap with no callback acceptance or
+callback stop. Running out of the offer budget after making all the
+offers belongs to the offer-scan estimate.
+
+At each [charged site](../../src/Uniform2752TreeSites.lean) enumerate γ
+in packet order and take the inclusion of that enumeration as
+[Pool.addr](../../src/Uniform2752AnswerBits.lean), with width 120.
+Both producers are internal, even at HT1's last charged depth. From
+`Pool.View` use only the outside component. Compute the B **packets** of
+each producer before reading their answers, as above. If both lists have
+the prescribed child width and distinct packets, return their slot sets.
+Otherwise return the first prescribed number of slots in each respective
+class. To see that there are enough, vary the first payload word from
+zero through 10,987 with all other payload words zero and the producer
+header fixed. Allow the whole syntactic packet class in γ, regardless of
+reachability. The headers disjointly separate the sides. This defines
+`Reads.select` on every view. The fallback test examines packet identities,
+never output equality at the two reserved producers.
+
+Off `other`, prove by induction from the tips that if no charged
+`Reads.short` holds, each B list reaches cap. Tips supply their nonces.
+Full joins have modulus one and enough pairs by `Trees.valid_ht`.
+At a charged join, the induction hypothesis and distinctness argument
+give the real sets, so no fallback occurs. By `Pool.split_apply` and
+`low_val`, `Fixed.short` counts exactly the generator's matching pairs
+against the threshold in `Trees.layout`. The label computation in
+`_pair` uses the masked high word of the low field and the weight
+2^64 modulo the row modulus. Thus the count suffices, and retaining
+old pointers changes neither the count nor the values. This is the
+bottom-up implication of [Trees.root_short](../../src/Uniform2752TreeSupply.lean).
+At the root the threshold is the offer count by `root_offers`.
+
+It remains to count root callbacks. On entry to recovery with root
+half-step r, a child request failed before that step's partner scan.
+The root already tried all pairs in the rectangle of the first
+ceil(r/2) left and floor(r/2) right entries. Indeed the discovery step
+of every such pair is below r. Recovery preserves those pointers and
+skips exactly the B pairs inside that rectangle. Every skipped match
+therefore accounts for a distinct earlier offer. Every other B match is
+offered unless the callback stops, accepts or the offer count is reached.
+This gives at least the B match count up to the cap, even when the two
+passes choose different lists. Compare [Lemma 3.1](LoopExitsNote.md).
+Hence failure implies some `Reads.short` or `other`. The lemma
+`Reads.cover` supplies the separate rounding remainder using
+`short_or_incomplete` and `any_incomplete_le`. This is an argument for
+the specified scan, leaving its RV64 simulation separate.
 
 ## Owner row and scope
 
