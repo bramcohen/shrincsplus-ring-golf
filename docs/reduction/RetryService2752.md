@@ -1,6 +1,13 @@
 # Strict service bounds for honest signing at 2,752 bytes
 
-These are the nine local statements needed from the earlier service
+For [SignerLog.image](../../src/SignLogImage2752.lean) use §§8–10.
+The older limits in §§1–7 supply comparison prefixes only at
+owner and HT0. HT1 and HT2 keep their search limits. The log
+changes selection, and all six signing callbacks have local
+refusal exits. The relevant end point is redesign_run in
+[PhysStages](../../src/Uniform2752PhysStages.lean).
+
+Sections 1–7 give the nine local statements needed from the earlier service
 argument. The conclusion for item 17 is a bound on giving up, averaged
 over the current digest and the still fresh part of the outside table.
 A separate conclusion bounds the price of a fresh owner search or
@@ -429,9 +436,15 @@ the older runner. [Failure scope §2](Uniform2754WorkerThreeFailureScope.md)
 uses witnesses from signs which eventually succeed. Here we need
 every completed retry, even in a sign with no later success.
 
-### A lock for the installed order
+### A lock for SignerLog.image
 
-Use the unbounded-by-time visit (still subject to all search
+Use the limits, relocated arrays and local exits of
+[Longer searches](FSOwnerRedesign2752.md). Apply
+[SignLogTransport](../../src/SignLogTransport2752.lean) only
+on Clear windows, below word 7964 and outside changed.
+The 54 changed words and 42 appended words need their own
+semantics. In particular the assembled limits replace the
+original generator constants. Use the unbounded-by-time visit (still subject to all search
 counters), from a selected place through its first exit. Separate
 external time truncation. Fix the loaded inputs and use the
 packet definitions and initialization of
@@ -468,9 +481,16 @@ nonce, independent of acceptance or caching.
 | J₀ | p=a+512(b+1024(c+512d)) | both bottom ring rows, owner tips and joins, layer 0 draws |
 
 At p let F(p,t) be G and the union of the addressed Jᵢ for
-3≥i≥t, with t=3,2,1,0 in visit order. If first and owner
-failures have a single history code, use t=0 for both. This
-enlargement only locks an extra block at that same place.
+3≥i≥t, with t=3,2,1,0 in visit order. Keep first and owner
+distinct. The former locks through J₁ and the latter through
+J₀. In the block presentation of [Signer rows](SignerRowsCover2752.md)
+one may move fixed auxiliary calls from G to the relevant
+addressed region if the region is locked at every reached
+record there. For the fresh law first expose these auxiliary
+cells at the current address, then average the search conditional
+on them. Use the tape prefix of §2 when advancing the digest.
+A fixed digest in the block presentation does not justify
+revealing later digest answers.
 
 **Coverage proof.** Begin at path(3). It reads retained data.
 At launch i>0 the shift drops exactly the lower digits of p
@@ -491,8 +511,10 @@ the owner pair, joins and offers stay in J₀. The reset of the
 active flags prevents a hit from importing an old pointer.
 Opening, reveal and packing use retained data. Restoring the
 digest packet, marking the history and debiting a slot issue no
-new query. This exhausts the calls up to either exit in
-[the signer](../../generators/sign_image_2752.py). The argument
+new query. This exhausts the calls up to either exit, using
+[the signer](../../generators/sign_image_2752.py) for the
+unchanged routines and [Image §§1–3](FSOwnerImage2752.md)
+for the replacements. The argument
 does not inspect a subsequent visit or require full first lists.
 
 In particular the typed visit has no tag-3 packet even on an
@@ -507,12 +529,28 @@ OracleComp merely from runs on consistent hashes.
 
 ### Which locked rows can matter again?
 
-Use [excludes and used](../../src/Uniform2752DigestRates.lean).
-For a selected unused suffix (b,c,d), neither J₁ nor J₀ has
-been locked. A locked J₃ at d cannot come from a third failure
-since that would block selection. Every witness for it therefore
-passed that search. Similarly a locked J₂ at (c,d) was passed,
-and its J₃ is also locked. At each such row the higher path at
+Use [SignLogHistory](../../src/SignLogHistory2752.lean) and
+[SignLogAppend](../../src/SignLogAppend2752.lean). The bitmap
+tests exclude a third failure at d and a second at (c,d).
+The log tests exclude a first failure at (b,c,d) and an owner
+failure at p, using respectively 2(p >> 9) and 2p+1. They
+cannot alias by parity. These tests use the occupied prefix.
+A hit advances the scan but adds no record. A local miss
+updates exactly its own exclusion and enters retry. The
+[changed jumps](../../src/SignLogSites2752.lean) and log
+operations have no oracle read. On refusal 14 the judge
+returns four but the changed tree exits with zero, before
+the caller can take its reject-on-four branch. This zero is
+included even if the last offer credit was just debited.
+
+For a selectable p, a prior record sharing any reached row
+must have passed it, since a failure there would exclude p.
+Reaching that row also locked every higher block at the same
+suffix. Hence locked rows form an initial segment in execution
+order, always leaving at least the owner fresh. The possibilities
+are no replay or a fresh tail through i=2,1,0 with k>i replayed,
+as in [fresh_unshared, shared_tail and shared_upper](../../src/SignRows2752.lean).
+At each such row the higher path at
 the same suffix fixes the incoming carry. Changing the marked
 lower leaf only changes which marks are saved. By the comparison
 induction of [Upper inputs §6](Uniform2754WorkerThreeUpperInputs.md)
@@ -526,34 +564,13 @@ Truncation supplies no retry witness.
 Now expose the unlocked rows in order. Conditional on the
 earlier blocks and the digest, whether a row is reached and
 its incoming carry are fixed. Integrate its first-failure
-indicator by §3 on its fresh block, and use zero if unreached
-or replayed. The sum gives §6 without requiring fresh replies
-at a replay. A used suffix is already paid in §7.
-
-### Terminal exits
-
-This proves retention for a continuing zero. In the installed
-generator PAD starts at zero at *each* launch. On matched
-refusal 14, offer returns four, and attached or owners jumps
-to reject. There is no successor history for this case. The
-local union in §3 covers this outcome too, but iterating that
-union as if every four consumed one slot would undercount
-terminal failure. In particular, if at each ready prefix the
-conditional weighted mass of this extra terminal event is at
-most u times prefix mass, add at most
-
-    u · Σ_{j=0}^{25} r^j / (1−s)^(j+1)
-
-to the skip/retry endpoint. Indeed before this exit there are
-j retries separated and followed by j+1 runs of skips. Sum
-their geometric bounds, dropping the total fuel constraint.
-The joint local bound r suffices for u as a coarse estimate
-when both kinds of failure have the cover above. A tighter u
-needs its own calculation, including used suffixes. An image
-that routes four to local failure instead can use the slot
-argument if its history rules match. See the separate proposal
-in [Longer searches](FSOwnerRedesign2752.md). A terminal exit
-also needs its own representation in the machine interface.
+indicator on its fresh block, and use zero if unreached
+or replayed. Use §3 at HT2 and HT1 and §10 below at HT0 and
+owner. Sum for a failure bound, or retain the ordered stage
+prices to compose work. In particular an owner failure at a
+different a can share all three upper searches. Only the
+exact position is excluded by that record. The old selector
+and the estimate in §7 alone do not price this shared visit.
 
 ## 9. From a physical search to a fresh receipt
 
@@ -564,7 +581,7 @@ can only shorten a simulated episode. Use the entry, storage
 and counter invariants of the signer notes. This comparison
 does not prove those instruction-level invariants.
 
-**Owner.** [Owner coupling §§2–5](FSOwnerCoupling2752.md) already
+**Owner comparison prefix.** [Owner coupling §§2–5](FSOwnerCoupling2752.md) already
 gives the needed joint law at the installed limits. Its first
 component supplies the tape for §4. Take E to be flawed. On its
 complement each demanded quarter or half cache record costs eight
@@ -578,7 +595,7 @@ that carry is required.
 
 **HT first lists.** The older Uniform2754ChainServiceSaltMachineNewRows.lean
 uses cover, with realCost from Uniform2754ChainServiceSaltMachineNewPaid.lean.
-For the installed bands use the following construction. Let H
+For the original comparison bands use this construction. Let H
 be completion of the *virtual* first lists without shortage or
 a repeated retained label within a list. Couple to independent
 raw replies in the order of [Local rows §§2–3](Uniform2754WorkerThreeLocalRows.md).
@@ -687,7 +704,7 @@ up to U gives
 This is exactly the left side of checkBill_ok in §5. Hence the
 paid part costs at most b^g J/S, as required.
 
-**Scope.** Replayed successful upper searches may cost their
+**Scope of the comparison.** Replayed successful upper searches may cost their
 full debit at a fixed history. Use the deterministic cap there.
 The conditional estimates here price fresh episodes, including
 the work before a miss. They supply no change of execution order
@@ -695,3 +712,153 @@ or unconditional whole-sign moment. [Owner order §5](FSOwnerOrder2752.md)
 gives the obstruction for the installed order, and
 [the physical map](FSOwnerPhysicalMap2752.md) treats a proposal
 with different limits and routing.
+
+## 10. Physical prices on SignerLog.image
+
+Here are the witnesses for the interface in
+[PhysStages](../../src/Uniform2752PhysStages.lean), at a reached
+fresh block with the higher blocks fixed. Use the entry and
+frame assumptions in [Signer rows](SignerRowsCover2752.md),
+including the enlarged storage bounds. Count calls in the
+uninterrupted computation for the stage law. A time cutoff
+may use a prefix of this cost but cannot supply a miss.
+
+### Owner and HT0
+
+Use [Prefix projection](FSOwnerPrefix2752.md) and
+[the changed joins](FSOwnerRedesign2752.md). Write O,N for
+Oold and Nnew, h for hrate and q for qr. All four constants
+are indexed by the row. The limits and debit ceilings are
+
+| Search | O | N | Maximum stage calls | cap in PrefixFacts |
+|---|---:|---:|---:|---|
+| Owner 16 | 722181 | 1150000 | 2039176 | ownerCap w |
+| Owner 32 | 722181 | 1150000 | 2061967 | ownerCap w |
+| Owner 64 | 722181 | 1150000 | 2096726 | ownerCap w |
+| HT0 | 898520 | 1100000 | 1862763 | 1870411 |
+
+The owner bound here uses the enlarged cache and both list
+allocations, with fixed cost and 97. For HT0 it uses
+570411+192352+1100000. A log append and a local refusal exit
+have no additional HASH. These caps replace the old hard
+charges, including when the new search goes to completion.
+
+**Product.** Split the actual block B by packet class into
+Λ (all nondraw cells) and Δ (the whole draw table). Restriction
+and disjoint pasting are inverse. Auxiliary factors ignored by
+the stage may go into Λ. Condition first on any auxiliary
+inputs needed to fix the lists. The following detail ensures
+that bad and G really are predicates of Λ, even when a first
+list is short. No extension of the sample space in PrefixFacts
+is necessary.
+
+Order list slots bottom up, and at each site in output order.
+First allocate the old slots at *all* sites, then the added
+slots in bottom-up order. For a tip with two calls allocate both.
+Read whole physical nondraw replies at the addresses specified
+by the generated lower records. Stop assigning real addresses
+on the first repeat or inability to supply the required slot.
+Check the old root count before the enlarged tests. At a stop
+fill all remaining slots in a fixed order from unused nondraw
+cells. There are enough cells: even one nonroot binary join
+header allows two independent 119-bit operands, far more
+addresses than the total slot count (bounded by the stage
+caps). Use the whole legal operand domain, including packets
+not issued. Reserve the auxiliary cells separately.
+
+At each step the next index is a deterministic function of
+the already read values and has not occurred before. For real
+assignments this follows from §9 and the degree and nonce
+separation of the owner menu. For padding it holds by choice.
+Append all unconsumed cells in canonical order. This map is
+invertible by replaying the rule to scatter the answers.
+Consequently the complete slots have product law. In the
+second part of the allocation continue each node after its
+old prefix. A fresh match may still be in the last old strip.
+The complete old square comes first, so enlarging child
+lists never changes an already assigned match. Thus a stop
+during extension preserves the old assignment.
+
+**List predicates.** On these slots let bad be any old
+shortage or any enlarged within-list repeat. Let G be failure
+of any changed join's enlarged count test, evaluated on full
+slots including padding. A stop for a repeat is in bad. An
+old supply stop is detected by its old child slots. A new
+supply stop off bad is detected at the changed join whose
+full children were just tested. Therefore off bad the first O
+offers have their physical operands, and off both events all N
+do. By the product law the bounds from Prefix projection give
+
+    Pr[bad] ≤ L i,       Pr[G] ≤ 1/8192,
+
+with L as in [PhysPrefix](../../src/Uniform2752PhysPrefix.lean).
+Use the larger repeat counts even for the old-prefix test.
+
+**Common draw list.** Set n'=O and n=O on G, n=N otherwise.
+Off bad use the n distinct physical first-pass draw indices.
+The first O are precisely the projected ones. On bad take
+refuse false and ok' false. Else define refuse by at least
+fourteen raw hits among these n draws with their first fourteen
+all refused, continuing virtually after a stop. This single
+event contains either prefix's refusal stop there. Conditional
+on Λ these draw indices are fixed and distinct. Hence §3
+gives Pr[refuse]≤q^14 and the conditional no-acceptance bounds
+(1−h)^n and (1−h)^O. In particular the extra G term is at
+most Pr[G](1−h)^O, even if G depends on every old list.
+A later refusal after the guaranteed prefix needs no extension
+of refuse since reaching it already required no issue on the
+guaranteed prefix or an earlier refusal stop.
+
+**Success comparison.** Off bad set ok' true exactly for
+strict selection through O before a local refusal stop. Give
+that event the old first-pass debit d', including the actual
+fixed calls. Put d'=0 elsewhere. This is a restricted success
+indicator, so no comparison of completed second passes is
+required. On ok' the cursor induction in §9 and the old-square
+prefix show actual success with exactly d' calls. In particular
+take actual counts on both sides of this equality, using
+reserves only for inequalities. Changed offsets affect storage,
+and neither the log nor the bound checks add a call here.
+Off bad, failure of ok' outside refuse requires no strict
+acceptance through O. Failure of the physical stage outside
+refuse likewise requires none through n, since the flag cannot
+veto an available repeat-free prefix. These are the two
+conditional miss implications in PrefixFacts.
+
+Finally the success contribution of d' is bounded by the
+original owner or HT0 receipt on the projected arrays. Drop
+the restriction against added repeats by nonnegativity,
+keeping the original good-prefix condition. Its marginal is
+unchanged by the adaptive permutation. Apply §9 and include
+the fixed charge from the same row of the strict sheet. This
+gives ownerS w or ht0S respectively. There is no conditioning
+on success in this calculation. These choices supply all
+fields of PrefixFacts. Now owner_of_facts and ht0_of_facts
+charge the extra success term and the full failure term at
+the new caps.
+
+### HT1, HT2 and replay
+
+For i=2,3 the same §9 receipt bounds the success contribution
+by z_(3+i) Srᵢ after adding fixed setup. A local four ends no
+later than the original stop. Include it in §3's failure
+cover and pay each miss at z_(8+i), using 2210765 and
+2100739 respectively. Thus for every X≥1 and u≥0, splitting
+the expectation gives
+
+    E[R^d (if ok then X else u)]
+      ≤ z_(3+i) Srᵢ X + z_(8+i) rateᵢ u.
+
+For a locked successful prefix §8 gives success and the
+corresponding full cap, including 1870411 for HT0. This is
+[replay_price](../../src/Uniform2752PhysVisit.lean). Combine
+the fresh tail with that prefix by StageLaws or SharedLaws,
+integrating the owner first and HT2 last. Charge 154 only on
+issue. This order retains the true carry dependence.
+
+The [prefix check](scripts/fs_owner_prefix.py) and
+[independent recurrence check](scripts/fs_owner_redesign_check.py)
+give the projected counts and the conditional moment
+65505.498628232. The inequality still needs the image facts
+at the changed sites and the matching ready-state simulation.
+No conclusion here transports a run across a changed fetch.
