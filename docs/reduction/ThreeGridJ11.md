@@ -1,8 +1,16 @@
 # Date 11 at width 16
 
-**Row 10 is open.** The booking is 4.406728745 μG from [tripleWord](../../scripts/three_rows_estimate.py). The comparison below reads that entry directly. Under the proposed prices the restricted estimate is 2.241139 μG and the upper calculation is 11.963433 μG. The actual proof price could be far above the booking.
+**With the original opening prices, row 10 is open.** The booking is 4.406728745 μG from [tripleWord](../../scripts/three_rows_estimate.py). The comparison below reads that entry directly. Under the proposed prices the restricted estimate is 2.241139 μG and the upper calculation is 11.963433 μG. The actual proof price could be far above the booking.
 
 Run `python3 -I -B docs/reduction/scripts/three_grid_j11.py` with the [Pairs](ThreeGridPairs.md) toolchain. The default is row 10. Pass row numbers 0 through 10 to select other rows. Use `--directed` separately for the row 10 degree-ten calculation.
+
+### Optional first-use prices
+
+Run `python3 -I -B docs/reduction/scripts/three_grid_j11.py --first-use` for row 10, or append row numbers from 0 through 10. This runs the [first-use checker](Uniform2754WorkerThreeFirstUse.md) with the date-11 matrices and suffix tables. Following the checks it prints the row, booking, conservative and refined charges, then both differences from booking, in ticks of 2⁻³² μG.
+
+Both conditional prices fit all eleven rows. Row 10 uses 18,370,352,733 ticks conservatively or 18,138,091,452 with the last-outer refinement against 18,926,755,840 booked. This requires the new opening inequality and the joint target average before `byGrid`. The original comparison below keeps its original opening rule.
+
+### Original prices
 
 | Prices | Directed μG | Upper calculation μG |
 |---|---:|---:|

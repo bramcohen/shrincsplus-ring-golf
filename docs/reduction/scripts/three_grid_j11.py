@@ -1,4 +1,5 @@
 """Width 16 at the aligned date 11, four lanes and ordinary witness prices."""
+import argparse
 from collections import Counter
 from fractions import Fraction as Q
 from functools import cache, partial
@@ -150,10 +151,34 @@ def directed():
                 print('directed', name, float(amount), flush=True)
 
 
+def first_use(indices):
+    if not __debug__:
+        raise SystemExit('Enable assertions for the first-use checks.')
+    path = Path(__file__).with_name('Uniform2754WorkerThreeFirstUse.py')
+    spec = importlib.util.spec_from_file_location('first_use', path)
+    checker = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(checker)
+    checker.check_caps()
+    checker.check_sites()
+    checker.replay(indices, checker.named())
+
+
 if __name__ == '__main__':
-    if sys.argv[1:] == ['--directed']:
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--directed', action='store_true', help='run the historical row 10 comparison')
+    mode.add_argument('--first-use', action='store_true', help='report both conditional first-use prices in ticks')
+    parser.add_argument('rows', nargs='*', type=int, metavar='ROW', help='rows 0 through 10 (default 10)')
+    args = parser.parse_args()
+    if any(i not in range(11) for i in args.rows):
+        parser.error('rows must be between 0 and 10')
+    if args.directed:
+        if args.rows:
+            parser.error('--directed takes no rows')
         directed()
-        sys.exit()
-    mats = matrices()
-    for i in (list(map(int, sys.argv[1:])) or [10]):
-        report(i, mats, tables(i))
+    elif args.first_use:
+        first_use(args.rows or [10])
+    else:
+        mats = matrices()
+        for i in args.rows or [10]:
+            report(i, mats, tables(i))
