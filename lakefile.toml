@@ -3271,6 +3271,7 @@ globs = [
   "SignOwnerLazyRow",
   "SignOwnerLazyScan",
   "SignOwnerLazyWalk",
+  "SignOwnerMatchedRecords",
   "SignOwnerMenuStorage",
   "SignOwnerNeighbors",
   "SignOwnerNewTip",
