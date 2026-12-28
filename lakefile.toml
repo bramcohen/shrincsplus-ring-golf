@@ -2290,6 +2290,7 @@ globs = [
   "HT3LazyPair263NodeClean",
   "HT3LazyPair263StartClean",
   "HT3LazyPair263Survives131",
+  "HT3LazyPreservesDescend",
   "HT3LazyReturn256Right64",
   "HT3LazyReturn256Step64",
   "HT3LazyRight64Keep",
