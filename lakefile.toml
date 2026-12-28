@@ -2296,6 +2296,7 @@ globs = [
   "HT3LazyMiss32Left",
   "HT3LazyMiss32LimitClean",
   "HT3LazyMiss32Room",
+  "HT3LazyMiss32Row",
   "HT3LazyMiss64CallerClean",
   "HT3LazyMiss64Count",
   "HT3LazyMiss64Finish",
