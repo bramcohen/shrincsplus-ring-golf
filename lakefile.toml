@@ -2431,6 +2431,7 @@ globs = [
   "HT3LiveRowLeft",
   "HT3LiveRowLimit",
   "HT3LiveRowNonroot",
+  "HT3LiveRowRoom",
   "HT3LiveSavedFrame",
   "HT3LiveSavedJoinedRecord",
   "HT3LiveSavedKeep",
