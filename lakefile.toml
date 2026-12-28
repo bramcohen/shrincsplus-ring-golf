@@ -2450,6 +2450,7 @@ globs = [
   "HT3LiveFirstPairUpper",
   "HT3LiveFourthExitFrame",
   "HT3LiveFourthExitSiblingRead",
+  "HT3LiveFourthExitStepRead",
   "HT3LiveFourthMode",
   "HT3LiveFourthNonroot",
   "HT3LiveFourthParentRead",
