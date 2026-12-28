@@ -622,3 +622,36 @@ Interpretations that move the numbers:
 
 w2's own claims, the (1+k/q)⁴ growth with α fixed and fixing the schedule
 before elimination, were priced but not examined.
+
+### Knot refinement (w2): value passes, work about Fold's
+
+On the heaviest slice (16,22,other,7), all e together, past excess only enters
+through knots z ∈ {0,1,2,4,8,top}. A summand with z < x is evaluated once at
+k = x and added to lower knots by suffix sums. Exact script outputs:
+
+| Variant | Ticks | Ratio to Fold |
+|---|---:|---:|
+| Fold | 20,206,730 | 1 |
+| Knots 0,1,2,4,8,top, tuned θ G, linear between knots | 20,912,114 | 1.0349 |
+| Knots 0,1,2,3,4,6,8,12,top, same G | 20,727,782 | 1.0258 |
+| Knots 0,1,2,4,8,top, largest-ratio G | 30,583,537 | 1.514 |
+
+Work on this slice: Fold uses 546 distinct matrices and 24,957 advance
+entries. The knot scheme as implemented, with one matrix per exit band,
+uses 6,932 matrix evaluations and 231,446 entries. Merging the bands into one
+matrix per knot, as w2 describes, is estimated (not measured) at about Fold's
+count. The front check (first-coefficient table against the chord at every
+intermediate integer) needed 24 lifts in 64,064 checks, the largest ×1.039.
+The guard check at every x₈ raised nothing. Convexity of the block weights
+between knots was not tested.
+
+### Kernel scale, measured
+
+One complete Fold case (16,22,other,e=1,j=7) was emitted with its block
+matrices as data (1.13 MB, 2,450 entries). A Python replay of the data gives
+Fold's X exactly. In Lean the recurrence is checked by `decide +kernel`; a
+wrong X is rejected. The whole file takes 26.8 s wall and 1.02 GB, of which
+the data alone takes 7.9 s. So the kernel spends about 19 s on 3,186 advance
+entries, about 6 ms each, about 7,000 times CPython on the same replay
+(2.6 ms per case). At that rate the 79 M advance entries of all 75 pairs take
+about 4.7·10⁵ s, before any matrix is built.
