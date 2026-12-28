@@ -5,7 +5,9 @@ at `a37ff80d8f24f108da3adcf070232593c1848c4c`. Use
 [Signer slots](Uniform2754WorkerThreeSignerSlots.md),
 [Selection](Uniform2754WorkerThreeSelection.md) and
 [Upper inputs](Uniform2754WorkerThreeUpperInputs.md) for the other
-parts of that image. PC values in this note are hexadecimal.
+parts of that image. PCs are hexadecimal. In `first..last`
+both instruction addresses are included. Intervals written
+`[a,b)` exclude b, for both PCs and byte addresses.
 [Ring and owner trace](Uniform2754WorkerThreeRingTrace.md) gives
 the corresponding verifier calls.
 
@@ -15,8 +17,10 @@ Fix the signing key and the whole answer table h. Compare paid
 visits at the same packed position p, including visits on different
 messages. Use the live inputs of the three signer notes, in
 particular the same saved top or its replay, the actual paid
-digest fields, intact seed words at 16 and 24, x2=`0x18d0` and
-the indicated ROM. Use the [generated routines](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L632-L663)
+digest fields, intact seed words at 16 and 24 and the
+indicated ROM. Take x2=`0x18d0` from the prologue and the
+preservation argument in [Signer slots §1.1](Uniform2754WorkerThreeSignerSlots.md#11-when-x2-holds-the-state-address).
+Use the [generated routines](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L632-L663)
 with enough fuel for the returns under discussion. For claims
 about an issue take the successful path through the packer.
 
@@ -236,8 +240,8 @@ can leave a valid-looking flag in a bank used on this visit.
 ### 2.4 The words read on entry to owners
 
 Here are both ends of the write ranges in the entire
-`69cc–6da8` interval. PCs are hexadecimal, ranges half
-open. For the last two rows take the current n. Write
+`[69cc,6da8)` interval. For the last two rows take the
+current n. Write
 `f(i)=0x70000+24i`.
 
 | Store PCs or bases | Range containing each write | Static sites |
@@ -367,8 +371,14 @@ counts occurrences even if some packets or answers agree.
 ### 3.2 Cache invariant
 
 Each menu call uses [these ports](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L554-L561)
-with x5=0, x10=8192, x11=64, x12=8256 and word 1 of the request
-set to p. The [entry](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L741-L777)
+with x5=0, x10=8192, x11=64 and x12=8256. Word 1 at 8200
+holds p on entry and return. During the call it is scratch
+space. For a cache miss the store at `6e3c` puts `231+256p`
+in word 0. The stores at `7050,70dc` put the current serial
+x28 in word 1 for the pair and unary requests, respectively.
+The root uses a different packet, detailed below.
+
+The [entry](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L741-L777)
 at `6da8` saves x1, x3, x4, x6 through x9 and x28 through x31
 in `[x2+88,x2+176)`. This is `[0x1928,0x1980)`, past the path
 cursor at `x2+56` and below the port. No nested menu is needed.
@@ -437,7 +447,8 @@ By induction over misses this establishes the cache invariant.
 Hits do not change any triple or link of the live record. The
 root of each menu request is evaluated even when both halves
 were hits. At [the root call](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L829-L864)
-reload p, form `p+z·2^48` and load the half links just stored.
+reload p from 4320, store `p+z·2^48` at 8200 at PC
+`6f6c` and load the half links just stored.
 The high bits of the two endpoints go to bits 40 and 41 of
 word zero above `5·2^8`. Words 2 through 5 are their low
 limbs in order, and words 6 and 7 are zero. Thus `6fbc` uses
@@ -445,8 +456,9 @@ limbs in order, and words 6 and 7 are zero. Thus `6fbc` uses
 At `6fc0` retain M by shifting the second word left and right
 by eight and ORing with the reduced third word shifted left
 by 56. This fits two words. Write these at x20 and x20+8
-and return them in x15,x16. Restore p at 8200 and all saves
-before the return at `7024`. The remaining required registers
+and return them in x15,x16. At `6ff0,6ff4` reload p from
+4320 and restore it at 8200. Restore all saves before
+the return at `7024`. The remaining required registers
 x2, x5, x10 through x12, x26 and x27 were not changed.
 
 Only the requested slot, cache, save area and port area have
@@ -660,8 +672,8 @@ Take k to be the index of the actual completed owner entry,
 first of the two cut arguments is the **quarter** cut.
 
 At a menu call let `a₀,a₁,a₂,a₃` be the low-first answer
-words, and `q=a₂ mod 131`. The pair result at `70a8–70c8`
-and unary result at `7114–7134` both load the first three
+words, and `q=a₂ mod 131`. The pair result at `70a8..70c8`
+and unary result at `7114..7134` both load the first three
 words, use REMU with x3=131 and perform the same shifts as
 [`nextParts`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/src/Alias29RingResult.lean#L36-L44)
 at `wide=false`. The three resulting registers x13–x15 are
@@ -686,7 +698,7 @@ the stores at `7140,7144,7148` use x30 at record offset 24
 and the stores at `7150,7154,7158` use x22 at offset 0.
 Each writes the three words in that order. In
 [the opening](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L904-L921)
-`73e8–73fc` and `7424–7438` copy offsets 24, 32, 40 of the
+`73e8..73fc` and `7424..7438` copy offsets 24, 32, 40 of the
 opposite records to offsets 0, 8, 16 of their fields. This
 identifies the integer retained by the instructions with
 `Wire.labelOf`, including the case q at least 128.
