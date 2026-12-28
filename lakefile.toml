@@ -2423,6 +2423,7 @@ globs = [
   "HT3LiveCrossStartApart",
   "HT3LiveExitFinishWord",
   "HT3LiveExitStart",
+  "HT3LiveFreshSavedKeep",
   "HT3LiveHashStart",
   "HT3LiveHeapKeepUntouched",
   "HT3LiveRowLeft",
