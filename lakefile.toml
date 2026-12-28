@@ -12899,6 +12899,7 @@ globs = [
   "Uniform2754IncompleteD1IntegerBook",
   "Uniform2754IncompleteD1IntegerForward",
   "Uniform2754IncompleteD1Invoice",
+  "Uniform2754IncompleteD1InvoiceCap",
   "Uniform2754IncompleteD1JumpCache",
   "Uniform2754IncompleteD1JumpClose",
   "Uniform2754IncompleteD1JumpDigits",
