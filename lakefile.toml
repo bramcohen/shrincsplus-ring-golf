@@ -2557,6 +2557,7 @@ globs = [
   "HT3LiveTipParent",
   "HT3LiveTipParentField",
   "HT3LiveTipParentRead",
+  "HT3LiveTipRecordAfterScan",
   "HT3LiveTipRecordApart",
   "HT3LiveTipRoom",
   "HT3LiveTipScanLayout",
