@@ -2237,6 +2237,7 @@ globs = [
   "HT3LazyCross130Node",
   "HT3LazyCross130Room",
   "HT3LazyCross130Start",
+  "HT3LazyDown261Cursor",
   "HT3LazyEmptySlot",
   "HT3LazyFirstChild",
   "HT3LazyFirstEnd",
