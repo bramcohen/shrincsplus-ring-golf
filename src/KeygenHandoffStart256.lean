@@ -9,7 +9,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open HT3.Launch
-open Frames (addr)
+open HT3.Frames (addr)
 open TopSeek (word word_eq_getWord32)
 set_option autoImplicit false
 set_option maxRecDepth 16000
@@ -21,7 +21,7 @@ theorem Handoff0.start256 {sk : SecretKey} {w : MachineState} (a : Handoff0 sk w
   obtain ⟨_,v,heap,mem⟩ := stored.snapshot.init
   have same : word w (addr 256) 0 = word v (addr 256) 0 := by
     rw [word,word,parent.keep _ (by decide) (by decide),mem _ (by decide) (by decide)]
-  have start : ((Frames.lists 256).truncate 32).zeroExtend 64 = 0x48f450 := by decide +kernel
+  have start : ((HT3.Frames.lists 256).truncate 32).zeroExtend 64 = 0x48f450 := by decide +kernel
   rw [same,word_eq_getWord32 (by decide)]
   exact (congrArg (BitVec.zeroExtend 64)
     (heap.readback 256 (by decide) (by decide)).start).trans start
