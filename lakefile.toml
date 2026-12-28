@@ -2337,6 +2337,7 @@ globs = [
   "HT3LazyRightList",
   "HT3LazyRightModulus",
   "HT3LazyRightNodeClean",
+  "HT3LazyRightPairAssembly",
   "HT3LazyRightPrependCross",
   "HT3LazyRightPrependLeft",
   "HT3LazyRightPrependTip",
