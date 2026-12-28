@@ -2616,6 +2616,7 @@ globs = [
   "HT3LiveThirdMode",
   "HT3LiveThirdRecordLabel",
   "HT3LiveThirdRecordMove",
+  "HT3LiveThirdRecordSafe",
   "HT3LiveThirdReturnRegs",
   "HT3LiveThirdSeekStep",
   "HT3LiveTipHashSeg",
