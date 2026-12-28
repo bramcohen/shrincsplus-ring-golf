@@ -31,11 +31,11 @@ def tables():
     return result
 
 
-def roles(s, single=False):
+def roles(s, single=False, near=False):
     g = P.shapes.near(s)
     out = Counter({0: Q(1 << g)})
     far, middle = (4, 2) if single else (6, 6)
-    for x in (Q(far if s else 2, 1024), Q(middle, 1024), Q(2 << g, 512)):
+    for x in (Q(far if s else 2, 1024), Q(middle, 1024), Q((1 if near else 2) << g, 512)):
         for n, v in list(out.items()):
             out[n + 1] += x * v
     return out

@@ -15,8 +15,8 @@ spec.loader.exec_module(U)
 S = U.S
 
 
-def closing(tables, dormant=True, omit='', single=False):
-    roles = sum((U.roles(s, single) for s in range(3)), Counter())
+def closing(tables, dormant=True, omit='', single=False, near=False, idle=Q(1), raw=False):
+    roles = sum((U.roles(s, single, near) for s in range(3)), Counter())
     for first, cap in [(28, 15), (32, 12), (36, Q(28, 3))]:
         def price(v, weight):
             return Q(weight, 3 if v + 12 <= first else 1)
@@ -51,7 +51,8 @@ def closing(tables, dormant=True, omit='', single=False):
                     active += 1572 * old(0, 1, 0)
                 if omit != 'old C':
                     active += 1564 * old(0, 0, 1)
-            return old(0, 0, 0) + (active + 3 * 2**20 - 1) // (3 * 2**20)
+            den = idle.numerator * 3 * 2**20
+            return old(0, 0, 0) + (active * idle.denominator + den - 1) // den
         if x:
             def young(i, j, t):
                 return value(k, a + i, b + j, c + t, g, h, 0, x - 1)
@@ -69,6 +70,8 @@ def closing(tables, dormant=True, omit='', single=False):
             return value(k, a, b + 1, c, g - 1, 0, 0, 0) + value(k, a, b, c + 1, g - 1, 0, 0, 0)
         return full(k, a, b, c)
 
+    if raw:
+        return value
     return lambda k, h, g, u, x: value(k + 1, 0, 0, 0, g, h, u, x)
 
 

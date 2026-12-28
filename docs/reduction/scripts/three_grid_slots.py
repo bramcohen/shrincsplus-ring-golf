@@ -116,9 +116,7 @@ def run(ordinary, slots, tables, direct, pilot=False):
             report('omit '+omit, base, V.closing(tables, omit=omit))
 
 
-if __name__ == '__main__':
-    assert sys.argv[1:] in ([], ['--direct'], ['--pilot'])
-    direct = '--direct' in sys.argv
+def build(direct):
     with tempfile.TemporaryDirectory() as tmp:
         exe = str(Path(tmp) / 'pairs')
         src = str(Path(U.__file__).with_suffix('.cpp'))
@@ -129,4 +127,11 @@ if __name__ == '__main__':
                         for d in range(0, 28, 4)}
         with subprocess.Popen([exe, '--slots'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as worker:
             slots = {d: matrix(worker, d, direct) for d in range(8, 28, 4)}
+    return ordinary, slots
+
+
+if __name__ == '__main__':
+    assert sys.argv[1:] in ([], ['--direct'], ['--pilot'])
+    direct = '--direct' in sys.argv
+    ordinary, slots = build(direct)
     run(ordinary, slots, U.tables(), direct, pilot='--pilot' in sys.argv)

@@ -1,0 +1,7 @@
+# Untouched idle labels
+
+Run `python3 -I -B docs/reduction/scripts/three_grid_idle_rebate.py` for the exact cap and `python3 -I -B docs/reduction/scripts/three_grid_slot_pilot.py` for row 10, j=27, width 16. The latter uses [Slots](ThreeGridSlots.md) with grade-zero reuse at 1/512, the single-site far and middle prices, then [near credit](ThreeGridNearCredit.md), then the idle correction. The successive charges are 3.725601, 2.692 and 2.527574 μG, still above 2.152752 μG. [Outer](ThreeGridOuter.md) takes the next step.
+
+Fix the target. For a different owner, subtract the three first-alias turns forcing ordinary activity or alignment, as in [Old](ThreeGridOld.md). Earlier alias loss includes both signs through v−10. Charge **q = 1324368767/1342177280** on idle paths with no retained event. Unselected outer flags are allowed. Use the unconditional different-owner denominator.
+
+Start with q^(11−l) for l aligned labels, exempting three names in advance. Divide by q for every oldest-pool activation and every oldest-pool active ending. Every first activation of a different owner occurs in this pool. Repeated exemptions only increase the cost. For idle labels carrying only selected outers the coarse factor four for a following appointment is spare and covers 1/q. When tracking one such outer explicitly, refund the factor at settlement. The exceptional return comparison still fits since (42/128 + 14²/(128·256))/q² < 1/2.
