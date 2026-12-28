@@ -3,7 +3,8 @@ import VerifierPassingPrefix
 /-! Statement and proofs; built by the lead before landing.
 
 The block count of the composed run of a passing prefix is one plus the number of draws of the layer:
-the calls of the first plain stage and the remaining pairs add up to the number of draws. The states,
+the calls of the first plain stage and the remaining pairs add up to the number of draws, by
+FirstPlain.Pass.total (VerifierPlainCosts:65), a theorem about Pass and not one of its fields. The states,
 steps and ordinary cost are those of the composed run. -/
 namespace Alias29.U2752.Verifier.LayerBudget
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
