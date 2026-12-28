@@ -4128,6 +4128,7 @@ globs = [
   "SignOwnerThirdQuarterInMenu",
   "SignOwnerThirdReturnedPoints",
   "SignOwnerThirdRevisit",
+  "SignOwnerThirdSelectedQuarter",
   "SignOwnerThirdTipHalves",
   "SignOwnerThirdTipOpening",
   "SignOwnerThirdTipWord",
