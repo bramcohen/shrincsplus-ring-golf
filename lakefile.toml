@@ -2291,6 +2291,7 @@ globs = [
   "HT3LazyMiss64List",
   "HT3LazyMiss64NodeClean",
   "HT3LazyMiss64Start",
+  "HT3LazyMiss64StartAligned",
   "HT3LazyMiss64StartClean",
   "HT3LazyMissRight64Transport",
   "HT3LazyMissStep64Transport",
