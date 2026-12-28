@@ -88,7 +88,9 @@ def check_cube():
             worst = max(worst, covered)
             assert covered * 4**k <= variants * 2**k
     assert worst == Q(42, 128) + Q(196, 128 * 256) < Q(1, 2)
-    assert Q(2051, 2**20) <= 4 * Q(1047, 2**21)
+    old = [Q(x, 3 * 2**20) for x in (1581, 1572, 1564)]
+    young = [Q(x, 2**20) for x in (2054, 1030, 1030)]
+    assert all(c <= 4 * b for c, b in zip(young, old))
     least, at = min((first(v) * UNIT, v) for v in range(7, 28))
     assert (least, at) == (Q(14, 15), 11)
     assert 2 / least == Q(15, 7) < Q(3200265, 10**6)
@@ -150,6 +152,8 @@ def pilot():
     reserved = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(reserved)
     pairs = reserved.U
+    assert pairs.witness(27, True) == Q(13, 256)
+    assert pairs.roles(0)[1] == 2 * Q(2 + 6 + 8, 1024)
     pairs.paths_at = paired_paths(pairs.paths_at)
     assert all(first(t) == pairs.R.U.first(t) for t in range(7, 28))
     with tempfile.TemporaryDirectory() as tmp:

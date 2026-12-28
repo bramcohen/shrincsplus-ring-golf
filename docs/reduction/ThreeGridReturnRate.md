@@ -8,12 +8,12 @@ exactly nine turns after release needs four. The distinction matters
 when multiplying the rates for several helpers.
 
 Use j = 27, width 16, 14 original labels, the
-[seven changes](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/ThreeGridChanges.md) and the
-[reserved calculation](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/ThreeGridReserved.md#L1-L41). Sections 1–2 count
+[seven changes](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/docs/reduction/ThreeGridChanges.md) and the
+[reserved calculation](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/docs/reduction/ThreeGridReserved.md#L1-L41). Sections 1–2 count
 a single relative path. Sections 3–4 give a comparison of positive
 sums for this pilot. They assume the coverage, insertion and terminal
 bounds used there. This is a paper argument. The
-[common-multiplier test](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/ThreeGridReturn.md#L39-L52) alone does not
+[common-multiplier test](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/docs/reduction/ThreeGridReturn.md#L39-L52) alone does not
 certify the booking.
 
 ## 1. Count at a specified site
@@ -22,8 +22,8 @@ Fix the target and a helper prefix through site r. Write Δ for
 helper site minus target site at r, modulo m = 2049. For v = r+h put
 L = 2^h and read the h target bits starting at r as an integer t,
 earliest bit most significant. By
-[step](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/src/Alias29Population.lean#L8-L11) and
-[motion](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/src/Uniform2754ChainRepairRewind.lean#L15-L21), a helper suffix of value
+[step](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/src/Alias29Population.lean#L8-L11) and
+[motion](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/src/Uniform2754ChainRepairRewind.lean#L15-L21), a helper suffix of value
 w lands at difference LΔ+w−t. For twice that difference to be
 σ ∈ {−1,1}, the exact number of suffixes is
 
@@ -34,7 +34,7 @@ Indeed the allowed w in [0,L) are c, c+m, … below L. The rate is
 N/L. Take half for either prescribed turn at v. There is no factor
 two for the two signs when the kind of entry already specifies one.
 The relative motion also applies to an offset origin by
-[look](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/src/Uniform2754ChainThreeTrace.lean#L44-L60).
+[look](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/src/Uniform2754ChainThreeTrace.lean#L44-L60).
 
 This counts **unrestricted continuations of a prefix**. A condition
 on the suffix, such as a prohibition of earlier contacts, can only
@@ -53,8 +53,8 @@ difference ε at the next site. On a send the alternate child is
 the sibling, so a departure gives 2ε. The other possibility is
 zero and continues a centered stretch. A selected silent departure
 gives a unit difference by
-[change seven](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/ThreeGridChanges.md#L190-L216). These facts also follow
-from the [sibling and direct tests](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/src/Alias29ContactsRepair.lean#L48-L52).
+[change seven](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/docs/reduction/ThreeGridChanges.md#L190-L216). These facts also follow
+from the [sibling and direct tests](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/src/Alias29ContactsRepair.lean#L48-L52).
 In particular a centered helper's departing turn is a visit.
 Only the send alternative of a singleton at an alias can make a
 double-unit release.
@@ -86,11 +86,11 @@ assertion about the other labels.
 ## 3. Sum the alternatives at the departure
 
 Work with labelled terms before counting subsets of interchangeable
-labels. Use the [retained events](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/ThreeGridPairs.md#L7-L17) and the
-[single selected inner](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/ThreeGridChanges.md#L123-L157). Charge chosen outers
-at fixed identities by the [insertion bound](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/ThreeGridPairs.md#L19-L26).
+labels. Use the [retained events](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/docs/reduction/ThreeGridPairs.md#L7-L17) and the
+[single selected inner](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/docs/reduction/ThreeGridChanges.md#L123-L157). Charge chosen outers
+at fixed identities by the [insertion bound](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/docs/reduction/ThreeGridPairs.md#L19-L26).
 Each costs at most 1/128 including any increase at the following
-appointment. The [refined charges](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/ThreeGridReserved.md#L5-L15) also satisfy
+appointment. The [refined charges](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/docs/reduction/ThreeGridReserved.md#L5-L15) also satisfy
 this ceiling per identity. In the nine-turn case there is no space
 for an intervening selected outer. More generally the short windows
 below span at most fourteen turns from release to alias. A release to
@@ -154,7 +154,7 @@ are at most
 
 ordered choices of the two witnesses. In fact the outer at s+1 has
 doubled difference 3ε by the
-[two-child predicate](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/src/Alias29ContactsGuard.lean#L6-L7) and absence of a
+[two-child predicate](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/src/Alias29ContactsGuard.lean#L6-L7) and absence of a
 visit. The b aliases have doubled difference ±1. The k sends have
 doubled difference 4ε. These three sets are disjoint. The total
 nonsilent weight relative to the erased term is at most 42/128.
@@ -172,17 +172,17 @@ costs at most a factor four, as follows.
    untouched or has a gap of at least nineteen from the preceding
    release. The gap into the erased alias was at least nine, with a further
    turn for its release and at least ten to the next alias. The older base
-   in [prim](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/scripts/three_grid_pairs.py#L62-L67) is at least 1/2048 at the next
+   in [prim](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/docs/reduction/scripts/three_grid_pairs.py#L63-L68) is at least 1/2048 at the next
    alias, versus at most 4/2048 with the insertion. Keep the same
    next kind and turn. If that alias starts an alignment, assign
    it to its original word.
 2. With a subsequent named marker and no further activation, the
    erased label is eligible in the older pool. Restoring a unit
    release no later than 19 costs at most the factor two in the
-   [marker table](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/ThreeGridPairs.md#L52-L61). Work with fixed names before
+   [marker table](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/docs/reduction/ThreeGridPairs.md#L52-L61). Work with fixed names before
    dividing by the common subset count.
 3. Idle costs one on both sides. For a final ordinary active option
-   the [cold table](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/ThreeGridReserved.md#L28-L41) costs at most four times
+   the [cold table](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/docs/reduction/ThreeGridReserved.md#L28-L41) costs at most four times
    the older price in each lane. The latest erased release is at
    19, so the late A exclusion is unchanged. The coarser Pairs
    settlement has the same comparison.
@@ -219,7 +219,7 @@ sources and their witness exclusions remain in place. This gives
 the induction over s. Keep the new rate on **both** alternatives
 of an exceptional singleton at each step. After the induction one
 may enlarge the one choice of inner to nonempty subsets and use
-the [signed rank transform](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/ThreeGridPairs.md#L36-L46). The comparison
+the [signed rank transform](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/docs/reduction/ThreeGridPairs.md#L36-L46). The comparison
 is on nonnegative terms before inclusion and exclusion.
 
 ## 4. Word multipliers
@@ -244,7 +244,7 @@ since all positive return entries occur at v ≥ 7.
 
 For a smaller state, take maxima over v instead, retaining i at
 release. This gives coefficients for the
-[scheduled calculation](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/ThreeGridReserved.md#L17-L26).
+[scheduled calculation](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/docs/reduction/ThreeGridReserved.md#L17-L26).
 
 | Source | d = b+8 by i | d = b+12 by i |
 |---|---|---|
@@ -261,12 +261,12 @@ at b+16. Keep immediate active and named alternatives separate.
 At b=16 only the Y reservation is needed, and from b=20 neither is
 needed. The marker coefficients for an ending at b=16 stay those
 of the actual unpaired kind. In particular a blanket replacement
-of four by two in the [exit routine](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/scripts/three_grid_pairs.py#L89-L117) misses
+of four by two in the [exit routine](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/docs/reduction/scripts/three_grid_pairs.py#L90-L118) misses
 the singleton **visit** reservation at i=1. The extra reservation
 is unnecessary on a live center that visits in that slot.
 
 The common rate 2/2048 divided by the smallest
-[first(v)](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/scripts/three_grid_pilot.py#L23-L35) is 15/7, below the crossing
+[first(v)](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/docs/reduction/scripts/three_grid_pilot.py#L23-L35) is 15/7, below the crossing
 3.200265 in the lower test. This compares only the reactivation
 allowance after summing the specified branches. Keep the different
 first-arrival rates, witness charges and terminal options used by
@@ -286,16 +286,23 @@ and b in §3, the first-rate minimum and both word tables. The
 argument that the grouping preserves the other payments is on paper.
 
 For the numerical comparison run the same command with `--pilot`
-on the [Reserved source](https://github.com/bramcohen/shrincsplus-ring-golf/blob/bee06f6440ea7d1700a0750761d9cc440bb4eff6/docs/reduction/scripts/three_grid_reserved.py)
+on the [Reserved source](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/docs/reduction/scripts/three_grid_reserved.py)
 and its dependencies. Use the Pairs C++ and GMP setup. The checker
 changes the two reservation coefficients in memory and leaves
 the marker and closing rules unchanged. The source checkout must
 contain the pilot scripts. The reading of the gap limits uses Git.
 
-With pairing, the pilot gives **25,978,932,697 ticks**
-(6.048692 μG rounded up). The previous schedule gave 26,017,691,356
-ticks. Both include the cold charges and the residual. Pairing
-saves 38,758,659 ticks. The result still exceeds the 9,245,999,665
+Use the corrected grade-zero tariff of 1/512 before the
+long discount for both final outer flags and generation-zero far.
+The [closing routine](https://github.com/bramcohen/shrincsplus-ring-golf/blob/af34d5513b9da36621cbb59f866a853c7b658d0e/docs/reduction/scripts/three_grid_reserved.py#L18-L70)
+includes the residual and the lane-specific last-outer allowances.
+It uses the original named charges at generation one and the
+original encoded near charge.
+
+With pairing, the pilot gives **27,751,559,695 ticks**
+(6.461414 μG rounded up). The same schedule before pairing gives
+27,793,996,037 ticks. Pairing saves 42,436,342 ticks.
+The result still exceeds the 9,245,999,665
 ticks booked. The [age-dependent comparison](https://github.com/bramcohen/shrincsplus-ring-golf/blob/8ec8537c1ab3f2f602e1fbba923ec547794e32f6/docs/reduction/ThreeGridAging.md#L4-L11)
 also explains why the earlier crossing alone is inconclusive.
 It adds opening terms and tests uniform multipliers. The scheduled
