@@ -19,7 +19,7 @@ set_option maxRecDepth 12000
 set_option maxHeartbeats 1900000
 attribute [local irreducible] SaltWire.index SaltWire.hide RingRows.price
 
-theorem restart_piece {entry mark : _} {q : Hash} {hh : Stores.Owner.Height} {s : MachineState}
+theorem restart_piece {entry : MachineState} {mark : Mark} {q : Hash} {hh : Stores.Owner.Height} {s : MachineState}
     {j n k : Nat} (b : Stores.Owner.Lazy.Row s j n k) (pc : s.pc = hh.seek)
     (ptr : s.getReg .x4 = Stores.Owner.framePtr j) (room : Stores.Owner.Lazy.openAt s j)
     (saved : TopSeek.word s (Stores.Owner.framePtr j) 28 = Stores.Owner.Lazy.partner s j n k) :
