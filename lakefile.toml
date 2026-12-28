@@ -2235,6 +2235,7 @@ globs = [
   "HT3LaunchWaiting1282752",
   "HT3LazyAdvancedLeftTip",
   "HT3LazyAdvancedPairHistory",
+  "HT3LazyComparedBuiltDescent",
   "HT3LazyComparedBuiltDrained",
   "HT3LazyComparedBuiltLive",
   "HT3LazyComparedDrained",
