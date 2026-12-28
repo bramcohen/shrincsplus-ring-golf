@@ -57,16 +57,18 @@ theorem RootData.descend (z : RootData plan a s) (saved : AllSaved plan a q s T 
     (here : AtSeek t a (requestIndex 1 (stepAt s 1))) :
     OfferStep a q T f plan s out := by
   have hi : 3 < count a := by cases a <;> decide
-  obtain ⟨p,u,n,run,stop | ⟨_,pos,zero,need,back,addr⟩⟩ :=
+  obtain ⟨p,u,n,run,result⟩ :=
     ask saved cov mode le_rfl hi children off path keep here
-  · exact ⟨p,u,n,run.lower (by decide),.inl ⟨stop,
-      (run.earlier _ (by decide) (by decide) (by constructor <;> decide)).trans z.kids⟩⟩
+  obtain ⟨_,pos,cur⟩ := run.before (by omega) (by decide : 1 < 1+1)
+  have zero := cur.trans off
   have data : RootData p a u := by
     refine ⟨?_,by rw [run.label,z.left],by rw [run.label,z.right]⟩
     exact (run.earlier _ (by decide) (by decide) (by constructor <;> decide)).trans z.kids
   have next : Offers p a u out := by
     rw [Offers,run.child,pos,zero,← off]
     exact st
+  rcases result with stop | ⟨_,_,_,need,back,addr⟩
+  · exact ⟨p,u,n,run.lower (by decide),.inl ⟨stop,data,zero,next⟩⟩
   exact OfferStep.prepend (run.lower (by decide)) pos
     (data.back run.saved run.covered (run.mode mode) next zero need back addr)
 

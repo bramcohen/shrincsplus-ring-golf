@@ -25,14 +25,15 @@ variable {s t u : MachineState} {l : Layer} {plan r : Plan} {out : List Pair}
 theorem Loaded.seek (z : Loaded plan l q s T f out) (pc : AtSeek s l 1)
     (hl : T.layer = Tip.JoinTip.layer l) (p : Place) :
     ∃ r t n, Travel l q T f 1 plan r s t n ∧ Transfer s t ∧
-      ((t.pc = Batch.fullPC l ∧ t.getReg .x3 = 0xb2000 ∧ read t (base 1+16) = base 2) ∨
+      ((t.pc = Batch.fullPC l ∧ t.getReg .x3 = 0xb2000 ∧ RootData r l t ∧
+        JoinSweep.cursorAt t 1 = 0 ∧ Offers r l t out) ∨
        (Stop p l t ∧ t.getReg .x4 = t.getReg .x6 ∧ ∃ x, Loaded r l q t T f (out ++ [x]))) := by
   have children : JoinSweep.Deeper l q T f 1 :=
     fun _ lo hi => JoinSweep.requests hl lo hi
-  obtain ⟨r,t,n,path,⟨full,kids⟩ | ⟨data,here,frame,left,right,x,st⟩⟩ :=
+  obtain ⟨r,t,n,path,⟨full,data,zero,prior⟩ | ⟨data,here,frame,left,right,x,st⟩⟩ :=
     z.data.next z.saved z.cov z.mode z.prefixOk pc children
   · obtain ⟨tr,ctrl,_⟩ := z.preserve path
-    refine ⟨r,t,n,path,tr,.inl ⟨?_,ctrl,kids⟩⟩
+    refine ⟨r,t,n,path,tr,.inl ⟨?_,ctrl,data,zero,prior⟩⟩
     unfold JoinSweep.AtFull at full
     rw [full,Batch.fullPC,LowerSeek.fullIndex,LowerSeek.matchedIndex]
     split <;> rfl

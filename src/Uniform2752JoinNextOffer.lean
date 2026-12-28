@@ -66,7 +66,7 @@ theorem RootData.once (z : RootData plan a s) (saved : AllSaved plan a q s T f)
     exact z.execute saved cov mode path keep (here.trans frame) row seen
 
 def RootResult (a : Layer) (p : Plan) (s : MachineState) (xs : List Pair) :=
-  (AtFull s a ∧ read s (base 1+16) = base 2) ∨ (RootData p a s ∧
+  (AtFull s a ∧ RootData p a s ∧ cursorAt s 1 = 0 ∧ Offers p a s xs) ∨ (RootData p a s ∧
     s.pc = loc (seekPC a) (LowerSeek.matchedIndex (seekPC a)) ∧
     s.getReg .x4 = w (base 1) ∧ Issued s a 2 (s.getReg .x17) ∧
     Issued s a 3 (s.getReg .x18) ∧ ∃ x, Offers p a s (xs ++ [x]))
