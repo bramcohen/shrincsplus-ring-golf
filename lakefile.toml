@@ -2446,6 +2446,7 @@ globs = [
   "HT3LiveFreshRecordAtDestination",
   "HT3LiveFreshSavedKeep",
   "HT3LiveFreshSavedRecord",
+  "HT3LiveHashExitPC",
   "HT3LiveHashStart",
   "HT3LiveHeapKeepUntouched",
   "HT3LiveHeapPrependWrite",
