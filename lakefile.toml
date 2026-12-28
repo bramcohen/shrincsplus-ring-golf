@@ -2461,6 +2461,7 @@ globs = [
   "HT3LiveFourthExitDrawnSpan",
   "HT3LiveFourthExitFinish",
   "HT3LiveFourthExitFrame",
+  "HT3LiveFourthExitKeptStack",
   "HT3LiveFourthExitLabelRead",
   "HT3LiveFourthExitMode",
   "HT3LiveFourthExitParentRead",
