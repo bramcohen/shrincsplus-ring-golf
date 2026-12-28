@@ -2233,6 +2233,7 @@ globs = [
   "HT3LaunchVisits2752",
   "HT3LaunchWaiting1282752",
   "HT3LazyComparedDrained",
+  "HT3LazyComparedLink",
   "HT3LazyComparedPersistent",
   "HT3LazyCross130Cursor",
   "HT3LazyCross130LimitWord",
