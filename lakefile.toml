@@ -2432,6 +2432,7 @@ globs = [
   "HT3LiveExitSeekPC",
   "HT3LiveExitSlot",
   "HT3LiveExitStart",
+  "HT3LiveFirstPairNodeSpan",
   "HT3LiveFreshRecordAtDestination",
   "HT3LiveFreshSavedKeep",
   "HT3LiveFreshSavedRecord",
