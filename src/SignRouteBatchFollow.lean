@@ -37,7 +37,8 @@ theorem observedPair_next (hj : j < depth p l) :
   rfl
 
 /-- The pair sequence is a trail as soon as every selected word and every sibling is a cell, and
-the selected words below the root lie in the list area. -/
+the selected words at the indices 1 up to the depth, the root index included and index 0 left out,
+lie in the list area. -/
 theorem links_of_cells
     (child : ∀ j, j ≤ depth p l → Cell (Lower.chosen (lower l) (row p l) j (observedPair p l d a b)))
     (other : ∀ j, j ≤ depth p l → Cell (Lower.sibling (lower l) (row p l) j (observedPair p l d a b)))
