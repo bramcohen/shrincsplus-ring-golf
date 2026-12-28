@@ -1,10 +1,11 @@
+import Uniform2752FinalPProductRankCertKFastStep
 import Uniform2752FinalPProductRankCertKCornersData1
 
 /-! Statement and proofs; built by the lead before landing.
 
 New module (no old counterpart): data only. `SK_1_3` is the list of packed states (stored decoded, see
 `encS`) after each of the 8 corner runs of the packed certificate for
-`checkShapeSlice 1 3 0 5`, made a literal by one `eval%` of a scan. Nothing here is assumed:
+`checkShapeSlice 1 3 0 5`, made a literal by one `eval%` of a scan (computed with `stepKF`, written with `FastLit`). Nothing here is assumed:
 each entry is used only through the kernel-checked equalities `foldK_1_3_r`. -/
 set_option autoImplicit false
 
@@ -16,7 +17,8 @@ set_option maxRecDepth 64000
 
 def PSK_1_3 : List StoreK :=
   (([(PCK_1_0_0), (PCK_1_1_0), (PCK_1_2_0), (PCK_1_3_0), (PCK_1_4_0), (PCK_1_5_0), (PCK_1_6_0), (PCK_1_7_0)].scanl
-    (fun s c => c.foldl (stepK (Int.ofNat (2 ^ 120)) (Int.ofNat (2 ^ (16 * 120))) (Int.ofNat (2 ^ 2560)) (Int.ofNat (2 ^ (16 * 2560))) 1 3 0 5) s) (initK 1 3 0 5)).drop 1).map (decS 120 2560 129)
+    (fun s c => c.foldl (stepKF 120 2560 1 3 0 5) s) (initK 1 3 0 5)).drop 1).map (decS 120 2560 129)
+open FastLit in
 noncomputable def SK_1_3 : List StoreK := eval% PSK_1_3
 
 end Uniform2754.ChainDetailed.Product.RankCert

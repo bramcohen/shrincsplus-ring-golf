@@ -1,0 +1,24 @@
+import Uniform2752FinalPProductRankCertKFastStep
+import Uniform2752FinalPProductRankCertKCornersData4
+
+/-! Statement and proofs; built by the lead before landing.
+
+New module (no old counterpart): data only. `SK_4_4_0` is the list of packed states (stored decoded, see
+`encS`) after corner runs 0..17 (chunk 0 of 3) of the 46 corner runs of the packed certificate for
+`checkShapeSlice 4 4 0 4`, made a literal by one `eval%` of a scan (computed with `stepKF`, written with `FastLit`). Nothing here is assumed:
+each entry is used only through the kernel-checked equalities `foldK_4_4_r`. -/
+set_option autoImplicit false
+
+namespace Uniform2754.ChainDetailed.Product.RankCert
+
+set_option Elab.async false
+set_option maxHeartbeats 0
+set_option maxRecDepth 64000
+
+def PSK_4_4_0 : List StoreK :=
+  (([(PCK_4_0_0), (PCK_4_0_1), (PCK_4_0_2), (PCK_4_0_3), (PCK_4_1_0), (PCK_4_1_1), (PCK_4_1_2), (PCK_4_1_3), (PCK_4_2_0), (PCK_4_2_1), (PCK_4_2_2), (PCK_4_2_3), (PCK_4_3_0), (PCK_4_3_1), (PCK_4_3_2), (PCK_4_3_3), (PCK_4_3_4), (PCK_4_4_0)].scanl
+    (fun s c => c.foldl (stepKF 152 3048 4 4 0 4) s) (initK 4 4 0 4)).drop 1).map (decS 152 3048 129)
+open FastLit in
+noncomputable def SK_4_4_0 : List StoreK := eval% PSK_4_4_0
+
+end Uniform2754.ChainDetailed.Product.RankCert

@@ -1,4 +1,4 @@
-import Uniform2752FinalPProductRankCertK_4_4_D
+import Uniform2752FinalPProductRankCertK_4_4_D1
 import Uniform2752FinalPProductRankCertKGroups4
 
 /-! Statement and proofs; built by the lead before landing.
@@ -15,43 +15,43 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 64000
 
 theorem foldK_4_4_30 :
-    CK_4_6_3.foldl (stepK (Int.ofNat (2 ^ 152)) (Int.ofNat (2 ^ (16 * 152))) (Int.ofNat (2 ^ 3048)) (Int.ofNat (2 ^ (16 * 3048))) 4 4 0 4) ((encS 152 3048 (SK_4_4.getD 29 default))) =
-    encS 152 3048 (SK_4_4.getD 30 default) := by
+    CK_4_6_3.foldl (stepK (Int.ofNat (2 ^ 152)) (Int.ofNat (2 ^ (16 * 152))) (Int.ofNat (2 ^ 3048)) (Int.ofNat (2 ^ (16 * 3048))) 4 4 0 4) ((encS 152 3048 (SK_4_4_1.getD 11 default))) =
+    encS 152 3048 (SK_4_4_1.getD 12 default) := by
   rw [foldl_stepK_eq_groups, withGroups_pos 4 4 (by decide), cgK_4_6_3]
   decide +kernel
 #print axioms foldK_4_4_30
 
 theorem foldK_4_4_31 :
-    CK_4_6_4.foldl (stepK (Int.ofNat (2 ^ 152)) (Int.ofNat (2 ^ (16 * 152))) (Int.ofNat (2 ^ 3048)) (Int.ofNat (2 ^ (16 * 3048))) 4 4 0 4) ((encS 152 3048 (SK_4_4.getD 30 default))) =
-    encS 152 3048 (SK_4_4.getD 31 default) := by
+    CK_4_6_4.foldl (stepK (Int.ofNat (2 ^ 152)) (Int.ofNat (2 ^ (16 * 152))) (Int.ofNat (2 ^ 3048)) (Int.ofNat (2 ^ (16 * 3048))) 4 4 0 4) ((encS 152 3048 (SK_4_4_1.getD 12 default))) =
+    encS 152 3048 (SK_4_4_1.getD 13 default) := by
   rw [foldl_stepK_eq_groups, withGroups_pos 4 4 (by decide), cgK_4_6_4]
   decide +kernel
 #print axioms foldK_4_4_31
 
 theorem foldK_4_4_32 :
-    CK_4_7_0.foldl (stepK (Int.ofNat (2 ^ 152)) (Int.ofNat (2 ^ (16 * 152))) (Int.ofNat (2 ^ 3048)) (Int.ofNat (2 ^ (16 * 3048))) 4 4 0 4) ((encS 152 3048 (SK_4_4.getD 31 default))) =
-    encS 152 3048 (SK_4_4.getD 32 default) := by
+    CK_4_7_0.foldl (stepK (Int.ofNat (2 ^ 152)) (Int.ofNat (2 ^ (16 * 152))) (Int.ofNat (2 ^ 3048)) (Int.ofNat (2 ^ (16 * 3048))) 4 4 0 4) ((encS 152 3048 (SK_4_4_1.getD 13 default))) =
+    encS 152 3048 (SK_4_4_1.getD 14 default) := by
   rw [foldl_stepK_eq_groups, withGroups_pos 4 4 (by decide), cgK_4_7_0]
   decide +kernel
 #print axioms foldK_4_4_32
 
 theorem foldK_4_4_33 :
-    CK_4_7_1.foldl (stepK (Int.ofNat (2 ^ 152)) (Int.ofNat (2 ^ (16 * 152))) (Int.ofNat (2 ^ 3048)) (Int.ofNat (2 ^ (16 * 3048))) 4 4 0 4) ((encS 152 3048 (SK_4_4.getD 32 default))) =
-    encS 152 3048 (SK_4_4.getD 33 default) := by
+    CK_4_7_1.foldl (stepK (Int.ofNat (2 ^ 152)) (Int.ofNat (2 ^ (16 * 152))) (Int.ofNat (2 ^ 3048)) (Int.ofNat (2 ^ (16 * 3048))) 4 4 0 4) ((encS 152 3048 (SK_4_4_1.getD 14 default))) =
+    encS 152 3048 (SK_4_4_1.getD 15 default) := by
   rw [foldl_stepK_eq_groups, withGroups_pos 4 4 (by decide), cgK_4_7_1]
   decide +kernel
 #print axioms foldK_4_4_33
 
 theorem foldK_4_4_34 :
-    CK_4_7_2.foldl (stepK (Int.ofNat (2 ^ 152)) (Int.ofNat (2 ^ (16 * 152))) (Int.ofNat (2 ^ 3048)) (Int.ofNat (2 ^ (16 * 3048))) 4 4 0 4) ((encS 152 3048 (SK_4_4.getD 33 default))) =
-    encS 152 3048 (SK_4_4.getD 34 default) := by
+    CK_4_7_2.foldl (stepK (Int.ofNat (2 ^ 152)) (Int.ofNat (2 ^ (16 * 152))) (Int.ofNat (2 ^ 3048)) (Int.ofNat (2 ^ (16 * 3048))) 4 4 0 4) ((encS 152 3048 (SK_4_4_1.getD 15 default))) =
+    encS 152 3048 (SK_4_4_1.getD 16 default) := by
   rw [foldl_stepK_eq_groups, withGroups_pos 4 4 (by decide), cgK_4_7_2]
   decide +kernel
 #print axioms foldK_4_4_34
 
 theorem foldK_4_4_35 :
-    CK_4_7_3.foldl (stepK (Int.ofNat (2 ^ 152)) (Int.ofNat (2 ^ (16 * 152))) (Int.ofNat (2 ^ 3048)) (Int.ofNat (2 ^ (16 * 3048))) 4 4 0 4) ((encS 152 3048 (SK_4_4.getD 34 default))) =
-    encS 152 3048 (SK_4_4.getD 35 default) := by
+    CK_4_7_3.foldl (stepK (Int.ofNat (2 ^ 152)) (Int.ofNat (2 ^ (16 * 152))) (Int.ofNat (2 ^ 3048)) (Int.ofNat (2 ^ (16 * 3048))) 4 4 0 4) ((encS 152 3048 (SK_4_4_1.getD 16 default))) =
+    encS 152 3048 (SK_4_4_1.getD 17 default) := by
   rw [foldl_stepK_eq_groups, withGroups_pos 4 4 (by decide), cgK_4_7_3]
   decide +kernel
 #print axioms foldK_4_4_35
