@@ -2443,6 +2443,7 @@ globs = [
   "HT3LiveFirstPairRightSpan",
   "HT3LiveFirstPairSafe",
   "HT3LiveFirstPairUpper",
+  "HT3LiveFreshPersistentRegs",
   "HT3LiveFreshRecordAtDestination",
   "HT3LiveFreshSavedKeep",
   "HT3LiveFreshSavedRecord",
