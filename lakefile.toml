@@ -2633,6 +2633,7 @@ globs = [
   "HT3LiveSlotSeekSpan",
   "HT3LiveTableFinish",
   "HT3LiveTableStart",
+  "HT3LiveThirdEntryRightLabel",
   "HT3LiveThirdEntrySafe",
   "HT3LiveThirdFrameWord",
   "HT3LiveThirdLabelAtFourthStore",
