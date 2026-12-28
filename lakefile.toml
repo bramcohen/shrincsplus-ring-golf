@@ -2323,6 +2323,7 @@ globs = [
   "HT3LazyTip523ParentClean",
   "HT3LazyTip523Room",
   "HT3LazyTip523Survives261",
+  "HT3LazyTip523Waiting261",
   "HT3LazyTip524LimitWord",
   "HT3LazyTip524NodeClean",
   "HT3LazyTip524StartClean",
