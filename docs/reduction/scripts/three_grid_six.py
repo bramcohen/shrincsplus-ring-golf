@@ -13,12 +13,14 @@ R = D.R
 P = R.P
 
 
-def six(worker,N,base,j,s):
+def six(worker,N,base,j,s,role_prices=None):
+    if role_prices is None:
+        role_prices = R.roles
     if j%4!=3:
-        return R.price(worker,N,j,base,s)
+        return R.price(worker,N,j,base,s,role_prices)
     head = Counter()
     for (k,h,n),x in base.items():
-        for g,v in R.roles(s,0).items():
+        for g,v in role_prices(s,0).items():
             if k+h+g+n<=N:
                 head[k,h+g,n,h] += x*v
     W = Counter()

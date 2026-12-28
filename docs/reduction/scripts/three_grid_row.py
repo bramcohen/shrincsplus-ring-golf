@@ -60,7 +60,9 @@ def delayed(u,z):
         yield a,u+z[0]-a,z[1],z[2],comb(u,a)
 
 
-def prefix(j,index,row=10,entries=delayed,ages=None):
+def prefix(j,index,row=10,entries=delayed,ages=None,limit=None):
+    if limit is not None:
+        assert ages is None and entries is delayed and 0 < limit <= 11
     if ages is not None:
         assert (j,index,row)==(27,0,10) and ages in ('all','omit4')
     q = row+4
@@ -127,8 +129,12 @@ def prefix(j,index,row=10,entries=delayed,ages=None):
         place = 16**((b-d-4)//4) if ages and d>=b-12 else 1
         for (l,u,h,*z),p in st.items():
             for a,ready,old,recent,ways in entries(u,z):
+                if limit is not None and l+a>limit:
+                    break
                 y = p.numerator*ways*S//p.denominator
                 for k,r,x in mat[l,a]:
+                    if limit is not None and k+h+r>limit:
+                        continue
                     assert k+r<=l+a+final
                     out[k,ready,h+place*r,old,recent,z[3],l+a+final-k-r] += y*x//S
         st = {g:Q(p,S) for g,p in out.items() if p}
@@ -137,10 +143,16 @@ def prefix(j,index,row=10,entries=delayed,ages=None):
     result = Counter()
     idle,key = rates(w,F,b)
     scale = P.rows.weight(row,index)*P.rows.unit_cap(index)*perm(q,3)*keep
+    if limit is not None:
+        # Only the sum of resting cohorts affects the terminal weight.
+        folded = Counter()
+        for (l,u,h,*z),p in st.items():
+            folded[l,u,h,sum(z)] += p
+        st = folded
     for (l,u,h,*z),p in st.items():
         groups = (h%16,h//16%16,h//256) if ages else (h,)
         assert l+u+sum(groups)+sum(z)==q-2
-        for a in range(u+1):
+        for a in range((u if limit is None else min(u,limit-l-h))+1):
             weight = scale*p*Q(996,1000)**sum(z)*comb(u,a)*idle**(u-a)*key**a
             if ages:
                 for i in range(z[0]+1):
@@ -204,11 +216,13 @@ def colors(g,n):
     return out
 
 
-def price(worker,N,j,base,s):
+def price(worker,N,j,base,s,role_prices=None):
+    if role_prices is None:
+        role_prices = roles
     b = 4*(j//4+1)
     head = Counter()
     for (k,h,a),x in base.items():
-        for g,v in roles(s,b-j-1).items():
+        for g,v in role_prices(s,b-j-1).items():
             if k+h+g+a<=N:
                 head[k,h+g,a] += x*v
     W = Counter()
