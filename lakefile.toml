@@ -2585,6 +2585,7 @@ globs = [
   "HT3LiveSecondReturnParent",
   "HT3LiveSecondReturnParentRead",
   "HT3LiveSecondReturnRegs",
+  "HT3LiveSecondReturnSibling",
   "HT3LiveSecondReturnStart",
   "HT3LiveSecondReturnStep",
   "HT3LiveSecondReturnTree",
