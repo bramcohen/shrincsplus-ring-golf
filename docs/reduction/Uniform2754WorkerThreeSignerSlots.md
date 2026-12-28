@@ -46,8 +46,10 @@ particular, require the following of the intervening routines.
    [HT return convention](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L906-L918)
    and [owner return convention](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/owner_image_2752.py#L132-L141)
    where those calls are used.
-2. The state register x2 is `0x18d0`. The scan has the readiness
-   and history conditions in §3. Calls between local blocks
+2. Use x2=`0x18d0` **after the prologue**. Section 1.1 gives
+   the preservation argument and its control-flow premise.
+   The scan has the readiness and history conditions in §3.
+   Calls between local blocks
    preserve the needed saved labels, tokens, quotients, positions,
    path cursor, profile, opening inputs and already filled fields
    until their last use. The top used on descent is still the
@@ -87,6 +89,39 @@ treats the carry and digit intervals, and
 treat the lower data and owner menu. Selection does not
 assume item 2 across invocations. Each use of a value here
 still needs its own preservation up to that use.
+
+### 1.1 When x2 holds the state address
+
+In [the loaded state](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/ShrincsGolf/Programs.lean#L44-L53)
+x2 is the [data base](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/ShrincsGolf/Riscv.lean#L27), `0xff6000`.
+The first two words at `1000,1004` are `00002137,8d010113`.
+LUI sets x2 to `0x2000`, then ADDI adds the signed immediate
+`−0x730`. Thus x2 first holds `0x18d0` at `1008`.
+The next two instructions set x11 to zero and call HT3.
+See [the invocation](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/SignEntry2752.lean#L39-L49)
+and [start](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/SignEntry2752.lean#L72-L82) at `c32b017aa`.
+The sign image is identical at the two pins.
+
+For preservation take any subsequent segment whose executed
+PCs stay in the image at or above `1008`. Check the 7,964
+words by opcode. The 1,055 stores and 906 branches write
+no register. Each of the 35 system words is ECALL. A
+continuing call uses [writeHash](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/ShrincsGolf/Riscv.lean#L178-L181),
+which changes only memory and PC. The other words have
+opcodes `03,13,33,37,67,6f` in hex. Any register write
+in [an ordinary step](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/ShrincsGolf/Riscv.lean#L135-L150)
+uses bits 7 through 11 as destination. The only words
+with destination two in these classes are the first two
+above. Since [fetch](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/ShrincsGolf/Riscv.lean#L155-L160)
+uses the image directly, induction on the executed steps
+proves preservation throughout the segment.
+
+The check in §8 places every direct branch and jump target
+in this range. For the 51 indirect jump sites use the
+specified call and return destinations on the trace. The
+caller still has to establish those destinations when
+applying the local arguments. A register check by itself
+does not establish where an indirect transfer goes.
 
 ## 2. Saving the top and computing the mark
 
@@ -291,8 +326,9 @@ Use the [writer](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80
 [table](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L546-L554),
 [attached visits](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L632-L650) and
 [owner branch](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/sign_image_2752.py#L886-L905).
-Intervals are half open. For HT3 the two immediate loads
-at `1b48..1b54` set x17 and x18 to S(2) and S(3).
+Each table row gives a half-open PC interval [Begin,End).
+For HT3 the two LUI and ADDI pairs at `1b48..1b54`
+(first through last instruction) set x17 and x18 to S(2) and S(3).
 The writer loads through those addresses. Entries for the
 other six routines follow successful tree returns.
 
@@ -308,9 +344,10 @@ other six routines follow successful tree returns.
 
 Exactly one of the last three rows is used, according to d.
 For HT set `i=lf_l−s·cut_l/2`, with `cut=(512,960,512,312)`
-and `s=(0,a,0,b)_l` as in Upper verifier trace §6. The code
-subtracts only on the short branches and also halves the
-initial mask there. For owner set `i=o`. Thus at entry to
+and `s=(0,a,0,b)_l=[lf_l ≥ cut_l]` as in Upper verifier
+trace §6. Thus a and b are the short-path bits for HT1
+and HT3. Exactly when s=1 the code subtracts `cut_l/2`
+and halves the initial mask. For owner set `i=o`. Thus at entry to
 the loop x19 holds `i < 2^L`, x20 holds `2^(L−1)`, x21 is
 `0xffb300+32·row`, and x22 holds the cursor from `0x1908`.
 
@@ -410,10 +447,19 @@ For owner the table stores the reversed list for each d.
 For HT it stores the reversed **long** list, with one leading
 placeholder for HT3 in traversal order. On HT1 and HT3 the
 writer forces m to one when the shifted mask is one, exactly
-one turn before the tip. On a long path that halfword is
-already one. On a short path the override turns the next 16
-into one, and the leaf branch skips the unused last halfword.
-So it is a 16 that goes away in either shortening.
+one turn before the tip. Substituting j=L−2 in the address
+`0xffb300+32·l+2j` gives the following **unmodified** ROM
+halfwords, including the HT3 placeholder in the indexing.
+
+| Layer | Long j | Address | Value | Short j | Address | Value |
+|---|---:|---|---:|---:|---|---:|
+| HT1 | 8 | `0xffb330` | 1 | 7 | `0xffb32e` | 16 |
+| HT3 | 7 | `0xffb36e` | 1 | 6 | `0xffb36c` | 16 |
+
+On a long path the override is the identity. On a short
+path it turns the indicated 16 into one and the leaf branch
+skips the unused last halfword. So it is a 16 that goes
+away in either shortening.
 
 One can also check this from [the heap rows](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a37ff80d8f24f108da3adcf070232593c1848c4c/generators/ht3_image_2752.py#L440-L455)
 by integer division by two from the tip. Skip the first parent
@@ -691,7 +737,10 @@ python3 -IB docs/reduction/scripts/Uniform2754WorkerThreeSignerSlots.py \
 ```
 
 The [local check](scripts/Uniform2754WorkerThreeSignerSlots.py)
-reads 7,964 instructions and 40,960 data bytes. It reassembles
+reads 7,964 instructions and 40,960 data bytes. It executes
+the prologue from the loaded x2, checks all possible x2
+destinations and all 1,377 direct targets, and reads the
+four halfwords in §4.3 before the override. It reassembles
 the 18 divide and 283 decoder words. The 3,108 division probes
 check the invariant of §2 at all 65 prefixes apiece. The 2,025
 direct decoder probes cover all 15,510 pairs of lookup position

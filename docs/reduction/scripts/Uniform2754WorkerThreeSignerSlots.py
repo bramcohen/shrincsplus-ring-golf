@@ -220,6 +220,41 @@ class Image:
         raise AssertionError("unfinished test")
 
 
+def state_register(vm):
+    assert vm.ops[:2] == (0x00002137, 0x8D010113)
+    vm.reset()
+    vm.x[2] = ROM
+    vm.run(0x1000, 0x1008, limit=3)
+    assert vm.x[2] == STATE
+    vm.run(0x1008, 0x5808, limit=3)
+    assert (vm.x[1], vm.x[2], vm.x[11]) == (0x1010, STATE, 0)
+
+    writes, direct = [], []
+    stores = branches = calls = indirect = 0
+    for i, w in enumerate(vm.ops):
+        pc = 0x1000 + 4 * i
+        op = w & 127
+        if op in (0x63, 0x6F):
+            direct.append(jump_to(pc, w))
+        if op == 0x23:
+            stores += 1
+        elif op == 0x63:
+            branches += 1
+        elif op == 0x73:
+            assert w == 0x73
+            calls += 1
+        else:
+            assert op in (0x03, 0x13, 0x33, 0x37, 0x67, 0x6F)
+            indirect += op == 0x67
+            if (w >> 7) & 31 == 2:
+                writes.append(pc)
+    assert (stores, branches, calls, indirect) == (1055, 906, 35, 51)
+    assert writes == [0x1000, 0x1004]
+    assert len(direct) == 1377
+    assert all(0x1008 <= pc < 0x1000 + 4 * len(vm.ops) and pc % 4 == 0 for pc in direct)
+    print("x2 writers", *map(hex, writes), "direct targets checked", len(direct))
+
+
 def token(y):
     return (y // (1 << 19) // 5) % T
 
@@ -641,6 +676,7 @@ def walk(vm, rows, k, l, x):
         else:
             m = rows[slot][j]
             if l in (1, 3) and j == depth - 2:
+                assert m == (16 if short else 1)
                 m = 1
             assert m == mods[len(mods) - 1 - len(sent)]
             divs.append(m)
@@ -895,6 +931,7 @@ def main():
         check_export(vm, args.export)
     if vm:
         print("signer image digests match")
+        state_register(vm)
         inherited_words(vm)
         divisions(vm)
         decoder(vm)
