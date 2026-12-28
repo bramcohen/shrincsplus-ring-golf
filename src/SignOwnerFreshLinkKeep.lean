@@ -25,6 +25,9 @@ theorem Result.parent_link_third {g : Owner.Height}
   · cases g <;> decide
   · intro i eq
     have range := (search_found eq).2.1
+    have key : ∀ g : Owner.Height, g.thirdList.toNat < (g.parentRecord + 16).toNat + 8 := by
+      intro g; cases g <;> decide +kernel
+    have k := key g
     omega
 
 #print axioms Result.parent_link_third
