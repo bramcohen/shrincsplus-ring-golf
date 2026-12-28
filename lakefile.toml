@@ -8933,6 +8933,7 @@ globs = [
   "Uniform2754ChainThreePrune",
   "Uniform2754ChainThreeQuota",
   "Uniform2754ChainThreeRestart",
+  "Uniform2754ChainThreeReturnFactor",
   "Uniform2754ChainThreeRowBridge",
   "Uniform2754ChainThreeRowCore",
   "Uniform2754ChainThreeShell",
