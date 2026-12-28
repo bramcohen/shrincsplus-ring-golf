@@ -2270,6 +2270,7 @@ globs = [
   "HT3LazyJoin130Modulus",
   "HT3LazyJoin130NodeClean",
   "HT3LazyJoin130StartClean",
+  "HT3LazyJoin32CallerClean",
   "HT3LazyMiss64CallerClean",
   "HT3LazyMiss64List",
   "HT3LazyMiss64NodeClean",
