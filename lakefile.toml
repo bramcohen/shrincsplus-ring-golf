@@ -2564,6 +2564,7 @@ globs = [
   "HT3LiveSecondPairModulusRead",
   "HT3LiveSecondPairNodeSpan",
   "HT3LiveSecondPairNonroot",
+  "HT3LiveSecondPairParent",
   "HT3LiveSecondPairParentRead",
   "HT3LiveSecondPairReady",
   "HT3LiveSecondPairRightSpan",
