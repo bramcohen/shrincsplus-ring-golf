@@ -2270,6 +2270,7 @@ globs = [
   "HT3LazyOutputSpace",
   "HT3LazyPair261List",
   "HT3LazyPair261Survives130",
+  "HT3LazyReturn256Right64",
   "HT3LazyRight64Keep",
   "HT3LazyRightCallerClean",
   "HT3LazyRightEmit",
