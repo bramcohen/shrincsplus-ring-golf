@@ -3202,6 +3202,7 @@ globs = [
   "SignLowerTwoRecord",
   "SignLowerTwoSlotBound",
   "SignLowerTwoSource",
+  "SignLowerTwoSourceBound",
   "SignLowerWalk",
   "SignMemoryRetry",
   "SignMenuAfterPair",
