@@ -9851,6 +9851,7 @@ globs = [
   "Uniform2754ChainThreeSplit",
   "Uniform2754ChainThreeStep",
   "Uniform2754ChainThreeStream",
+  "Uniform2754ChainThreeSuffixBound",
   "Uniform2754ChainThreeTargetAverage",
   "Uniform2754ChainThreeTargetBits",
   "Uniform2754ChainThreeTight",
