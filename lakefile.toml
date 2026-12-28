@@ -2475,6 +2475,7 @@ globs = [
   "HT3LiveFourthReturnStart",
   "HT3LiveFourthRoot",
   "HT3LiveFourthScanBefore",
+  "HT3LiveFourthSeekMode",
   "HT3LiveFourthSiblingRead",
   "HT3LiveFourthSiblingStart",
   "HT3LiveFourthStart257",
