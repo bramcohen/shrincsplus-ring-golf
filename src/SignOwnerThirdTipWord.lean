@@ -5,7 +5,7 @@ import SignMenuTipWord
 /-! Statement and proofs; built by the lead before landing.
 
 The third menu call returns at the state `t` with its entry and its result. The word at the
-destination plus 16 of that menu holds both half links of the menu; it lies above `0x103000`,
+destination plus 16 of that menu lies above `0x103000`,
 away from the node frame and from the parent record. The dispatch, the optional insertion of the
 joined record and the draw keep it, so the word at the final state is the word at `t`. -/
 namespace Alias29.U2752.Signer.Scan.Attached.Route
