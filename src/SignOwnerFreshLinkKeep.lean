@@ -6,7 +6,8 @@ import SignOwnerFirstTable
 
 The third owner menu, entered at its frame and list of the height with length zero, keeps the word at
 the parent record plus 16: that word lies above 0x100000, away from the frame, outside the empty
-window of the list and never at the state word of a found record. -/
+window of the list and never at the state word of a found record. The last fact comes from the lower bound in the first
+component of `search_found` (OwnerTipScan2752.lean:248). -/
 namespace Alias29.U2752.Signer.OwnerMenu
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
