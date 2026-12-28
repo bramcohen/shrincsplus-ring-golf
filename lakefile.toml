@@ -2574,6 +2574,7 @@ globs = [
   "HT3LiveSavedTreeAfterSeek",
   "HT3LiveSavedValue",
   "HT3LiveSecondHeapRegs",
+  "HT3LiveSecondHeapTree",
   "HT3LiveSecondInsertedLabel",
   "HT3LiveSecondPairHeaderRead",
   "HT3LiveSecondPairLeftSpan",
