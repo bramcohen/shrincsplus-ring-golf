@@ -34,11 +34,11 @@ theorem Loaded.run (z : Loaded plan l q s T f out) (pc : AtSeek s l 1)
     have price := path.price
     have same := tr.slots_eq
     have state := tr.env env
-    rcases exit with ⟨full,ctrl,kids⟩ | ⟨stop,root,x,loaded⟩
+    rcases exit with ⟨full,ctrl,data,_,_⟩ | ⟨stop,root,x,loaded⟩
     · have mode := path.mode z.mode
       obtain ⟨t,k,rest,bound,done⟩ := Batch.clean_pass (plan := r) (q := q) (f := f) hl
         (fun i lo hi => (path.saved i lo hi).state) full mode.mode mode.clean mode.last
-        mode.root mode.ports ctrl kids state p
+        mode.root mode.ports ctrl data.kids state p
       exact ⟨t,_,path.run.trans rest,by omega,done.pre tr.frame⟩
     obtain ⟨v,k,used,limited,result⟩ := act q state stop
     rcases result with done | ⟨again,one,lt⟩

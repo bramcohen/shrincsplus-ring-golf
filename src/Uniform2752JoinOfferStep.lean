@@ -48,7 +48,7 @@ def RootHave (p : Plan) (a : Layer) (s : MachineState) (xs : List Pair) :=
 def OfferStep (a : Layer) (q : Hash) (T : Tree) (f : Tree.Prepare)
     (p : Plan) (s : MachineState) (xs : List Pair) :=
   ∃ r t n, Travel a q T f 1 p r s t n ∧
-    ((AtFull t a ∧ read t (base 1+16) = base 2) ∨ (RootData r a t ∧
+    ((AtFull t a ∧ RootData r a t ∧ cursorAt t 1 = 0 ∧ Offers r a t xs) ∨ (RootData r a t ∧
       ((AtSeek t a 1 ∧ stepAt t 1 = stepAt s 1+1 ∧ Offers r a t xs) ∨
        (t.pc = loc (seekPC a) (LowerSeek.matchedIndex (seekPC a)) ∧
         t.getReg .x4 = w (base 1) ∧ Issued t a 2 (t.getReg .x17) ∧
