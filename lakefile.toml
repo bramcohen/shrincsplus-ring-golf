@@ -2284,6 +2284,7 @@ globs = [
   "HT3LazyFirstChild",
   "HT3LazyFirstCompare",
   "HT3LazyFirstEnd",
+  "HT3LazyFirstEvenReturn",
   "HT3LazyFirstFinish",
   "HT3LazyFirstLabel",
   "HT3LazyFirstOddJoin",
