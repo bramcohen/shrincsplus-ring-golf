@@ -3434,6 +3434,7 @@ globs = [
   "SignOwnerThirdMenuPoints",
   "SignOwnerThirdPacket",
   "SignOwnerThirdPoints",
+  "SignOwnerThirdQuarterInMenu",
   "SignOwnerThirdReturnedPoints",
   "SignOwnerThirdRevisit",
   "SignOwnerThirdTipWord",
