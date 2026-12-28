@@ -3536,6 +3536,7 @@ globs = [
   "SignTailRecover",
   "SignTailSelectedDraw",
   "SignTailSlots",
+  "SignTailTopQuotient",
   "SignTailTopSource",
   "SignTopDigest",
   "SignTopReadback",
