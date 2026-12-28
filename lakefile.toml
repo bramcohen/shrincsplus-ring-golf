@@ -2457,6 +2457,7 @@ globs = [
   "HT3LiveFourthExitMode",
   "HT3LiveFourthExitParentRead",
   "HT3LiveFourthExitSiblingRead",
+  "HT3LiveFourthExitStepRead",
   "HT3LiveFourthList257Read",
   "HT3LiveFourthMode",
   "HT3LiveFourthModulus128Read",
