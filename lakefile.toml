@@ -2460,6 +2460,7 @@ globs = [
   "HT3LivePairScanBound",
   "HT3LivePairScanSeg",
   "HT3LiveRightDrawLabel",
+  "HT3LiveRightDrawUpper",
   "HT3LiveRightEmptySteps",
   "HT3LiveRightEntryLabel",
   "HT3LiveRightExitDrawnSpan",
