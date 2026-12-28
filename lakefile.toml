@@ -2823,6 +2823,7 @@ globs = [
   "KeygenHandoffPairSlot256",
   "KeygenHandoffPairSlotBound256",
   "KeygenHandoffPairSlotSpan256",
+  "KeygenHandoffParent257",
   "KeygenHandoffParentFields",
   "KeygenHandoffSecondPairHeader",
   "KeygenHandoffSecondPairPorts",
