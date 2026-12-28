@@ -2555,6 +2555,7 @@ globs = [
   "HT3LiveSecondPairReady",
   "HT3LiveSecondPairRightSpan",
   "HT3LiveSecondPairRoot",
+  "HT3LiveSecondReturnRegs",
   "HT3LiveSeekAppendNonce",
   "HT3LiveSeekHeader",
   "HT3LiveSeekModulus",
