@@ -17,8 +17,9 @@ D = S.D
 
 @cache
 def cap(H):
-    assert 5<=H<=28
-    src = subprocess.check_output(["git","show","HEAD:src/Uniform2754OrdinaryGapLimits.lean"],
+    assert 5<=H<=29
+    source = "Alias29WaveNumbers" if H >= 28 else "Uniform2754OrdinaryGapLimits"
+    src = subprocess.check_output(["git","show",f"HEAD:src/{source}.lean"],
                                   cwd=Path(__file__).parent,text=True)
     return int(re.search(rf"def cap{H} : ℕ := (\d+)",src)[1])
 
