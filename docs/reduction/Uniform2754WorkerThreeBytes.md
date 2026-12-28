@@ -4,11 +4,14 @@ Paper argument for [the verifier part of 2.2.4](https://github.com/bramcohen/shr
 Unrefereed. The finite arithmetic and selected instruction words are
 reproducible below. The machine argument here is by inspection of
 the source at `99cd7236450b45383ed40e8c3a66927019e899d1`.
-There is no new Lean build.
+The links to the five `VerifierImage` files use
+`a79f9bf3decd5dab07cc7c28ba75c47ad100b571`.
+Those five files are byte-identical at both revisions
+(§6.1). There is no new Lean build.
 
 ## 1. Two statements to use in descent
 
-Use [this image](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImage2752.lean#L13-L39), the same hash
+Use [this image](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImage2752.lean#L13-L39), the same hash
 answers throughout the comparison, and the actual little-endian input
 `(m, pk, b)`. Write `t = b mod 2^92` and `A = h (msg t m)`. Identify fixed-width
 words and byte strings with their unsigned integers in formulas.
@@ -57,7 +60,7 @@ accepted log needed to infer equality of the listed values.
 
 ## 2. Digest, coordinates and ring digits
 
-The [digest lemma](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImage2752.lean#L47-L80) ends at
+The [digest lemma](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImage2752.lean#L56-L82) ends at
 `0x1110`. For the input buffer the adjacent salt slices are bits
 `[0,64)` and `[64,92)`. For occurrence or memory claims retain the
 steps in that lemma's proof. In particular use
@@ -73,8 +76,8 @@ evaluated costs alone would not give that occurrence.
 The raw strip is the [low-limb reordering](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Uniform2754DrawDigest.lean#L13-L28).
 [Parsed](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Alias29DigestGateSteps.lean#L18-L37) sets `x16` to
 the flag and `x17` to the token. The next
-[branch](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageCode.lean#L54-L59) is BNE `x16,x0` in
-[entry](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageCode.lean#L71-L75). Falling through executes
+[branch](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageCode.lean#L54-L59) is BNE `x16,x0` in
+[entry](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageCode.lean#L71-L75). Falling through executes
 the exit with `x5 = x10 = 1`. This fails, and running out of steps
 any earlier is unfinished. Faults cannot succeed either, by
 [execute](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/ShrincsGolf/Riscv.lean#L203-L223). Thus the flag is
@@ -101,7 +104,7 @@ In particular `q < 5713 = 29 · 197`.
 
 ### 2.1 Place and path length
 
-Read [position and box](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageCode.lean#L77-L94)
+Read [position and box](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageCode.lean#L77-L93)
 with `x6 = u`, `x7 = V`, `x15 = q` and `x5 = 4096`. Successive
 multiplication and addition in `x9` give
 
@@ -144,11 +147,11 @@ in the packet even though the path lengths do not use them.
 ### 2.2 The inherited instructions
 
 Use the half-open old PC intervals of
-[ringDigits](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageCode.lean#L95-L102).
+[ringDigits](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageCode.lean#L95-L102).
 The arithmetic check below reassembles every inherited word of these
 six slices from the operations in `check_digits`. The other seven
 words are the four relocated LUIs for the alphabets, two
-instructions to form the address of `P` and one LD. The [data prefix](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageData.lean#L81-L101)
+instructions to form the address of `P` and one LD. The [data prefix](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageData.lean#L81-L101)
 starts with the five [alphabet arrays](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Alias29Images.lean#L18),
 at byte offsets 0, 510, 1020, 3910, 7960. The product constant is at
 `8470 + 46 + 188 = 0x2200` relative to `base`.
@@ -263,7 +266,7 @@ the four indices in the order stored at 4328 through 4352.
 ## 3. The unpacker on arbitrary bytes
 
 Let `L = 256^2549`, `lo = b mod L` and `hi = b / L`. The
-[descriptor rows](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageData.lean#L48-L79)
+[descriptor rows](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageData.lean#L48-L79)
 give a high radix `r`, starting bit `p`, width `w` and modulus.
 For field `i` let `Hᵢ` be the product of high radices of all preceding
 fields, including the implicit salt radix 1. We show that its three
@@ -280,14 +283,14 @@ This section derives (1) from the instructions. The
 begin with the arithmetic expression `descRead`. They do not prove
 the register or memory invariant used to obtain that expression.
 
-[copyHigh](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageCode.lean#L104-L109) copies the 203
+[copyHigh](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageCode.lean#L104-L109) copies the 203
 bytes at `[2629,2832)` to `0x6000` and supplies a final zero byte.
 The 51 little-endian 32-bit limbs represent `hi`. The base `x31`
 stays at `0x6000`. At the start of each field the limbs up to and
 including `x11` represent `hi / Hᵢ` and every limb above it is zero.
 Initial `x11 = x31 + 200`. The active span may include leading zeros.
 
-In [divide](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageCode.lean#L111-L118) the current address
+In [divide](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageCode.lean#L111-L118) the current address
 `x16` goes down by four, including the base before the final test fails.
 After a prefix of high-to-low limbs has been read, the written prefix
 is its quotient by `r` and `x17` its remainder. Indeed for next limb
@@ -306,7 +309,7 @@ quotient limbs just written. At the end of that field it vanishes
 exactly when the new quotient is zero. It survives the low extraction
 and the loop controls until the next division or the final branch.
 
-[extract and combine](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageCode.lean#L120-L137) start
+[extract and combine](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageCode.lean#L120-L137) start
 the aligned loads at `80 + 8 · (p / 64)`. For displacement `e = p mod 64`
 zero, the first two words already give the window. Otherwise the low
 window word is the first shifted right `e` OR the second shifted left
@@ -330,7 +333,7 @@ discarding the third limb of a mark would lose information.
 
 ### 3.2 Exactly one canonical read
 
-The two [expansions](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageCode.lean#L139-L146)
+The two [expansions](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageCode.lean#L139-L146)
 advance both pointers by 32 on every pass. The first emits 143
 records at `0x2000`, ending at `0x31e0` exclusive. At that point
 `x12` is at the start of the path descriptors. It advances by
@@ -338,8 +341,8 @@ records at `0x2000`, ending at `0x31e0` exclusive. At that point
 `0x5000`, ending at `0x5480` exclusive. The high array and its
 active pointer continue across the change. The two output regions,
 the high array and the earlier live regions are pairwise disjoint.
-The data layout follows from [before_size](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageData.lean#L93-L101)
-and [the image base](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImage2752.lean#L34-L40).
+The data layout follows from [before_size](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageData.lean#L93-L115)
+and [the image base](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImage2752.lean#L34-L40).
 The [products before each field](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Wire2752HighStride.lean#L45-L54)
 are exactly `Hᵢ`.
 
@@ -360,7 +363,7 @@ the pack into (1) and apply
 The salt follows from [read_pack](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Wire2752Read.lean#L118-L132)
 at index zero with width 92 and radix 1.
 This proves Read at PC 6496. By the
-[image lengths](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImage2752.lean#L24-L31) the preceding
+[image lengths](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImage2752.lean#L24-L31) the preceding
 blocks have 74, 84, 282 and 160 instruction words in the listing.
 These are static sizes. They are not a run cost.
 
@@ -415,7 +418,7 @@ region `[4320,4400)`, the 47 digits, the input bytes and
 the data tables.
 
 **Which slots come first.** For `k=a+2b'` the first section
-of [`moduli`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageData.lean#L58-L79) starts at
+of [`moduli`](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageData.lean#L58-L79) starts at
 256 and appends the reversal of the first `3+a+b'` members
 of `[128,512,512,16,16]`. Thus its first d entries are
 256, then `a+b'` copies of 16, then 512, 512, 128.
@@ -456,10 +459,10 @@ an exclusive bound `2^width · radix`.
 | 144–179 | Ordinary path quotients in encounter order | 104 | `pathRadix m` |
 
 The upper mark groups start at 48, 69, 91 and 112, with lengths
-21, 22, 21 and 22. See the [control rows](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageData.lean#L30-L44),
-[mark loads](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageChains.lean#L39-L47),
-[leaf nonce](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageChains.lean#L75-L85) and
-[ring nonce](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImagePath.lean#L21-L37). Field 133 has
+21, 22, 21 and 22. See the [control rows](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageData.lean#L30-L44),
+[mark loads](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageChains.lean#L39-L47),
+[leaf nonce](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageChains.lean#L76-L86) and
+[ring nonce](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImagePath.lean#L21-L37). Field 133 has
 the same bound as the other marks in these groups, since
 `262 · 2^120 = 131 · 2^121`. Its split differs. For a mark at a
 zero-length cut use the disclosed value itself, including its high
@@ -470,18 +473,29 @@ bit. One cannot read it from a nonexistent first chain call.
 Use `B = 2^120` and `N = 131 · B`. The sibling to compare is the
 one in the ordered pair opposite the current node. It can be selected
 by the low bit of the path index even when both children are equal.
-By [parent, climb and owner](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImagePath.lean#L71-L88)
+By [parent, climb and owner](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImagePath.lean#L71-L88)
 the owner uses `d−1` parents followed by one sibling handed to the
 first draw. Each parent shifts the index right once.
-By [tree and layers](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageChains.lean#L88-L105)
+By [tree and layers](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageChains.lean#L88-L104)
 the start depth is `s = (0,a,0,b')` componentwise. At layer `l`
 start with `lf_l − s_l · cut_l/2`, with cuts `512,960,512,312`.
 There are `h_l − s_l` parents for `h = (8,9,8,8)`. The first uses
 field `140+l`. The others advance the path cursor once each. The
 first three layers use one further slot for the pair passed to the
 next draw. HT3 goes directly from its last parent to the top block.
-Every repeated climb has at least one iteration. After the shifts
+Every repeated climb has at least one iteration. By
+[the coordinate bounds](#21-place-and-path-length) in §2.1
 the final index is below two in each case.
+
+* For the owner shift an index below `2^d` by d−1 places.
+  At HT0 and HT2 shift a leaf below 512 by eight places.
+* At HT1 a long leaf is below 960 and shifts by nine.
+  A short leaf is below 992, so `lf1−480 < 512` before
+  eight shifts.
+* At HT3 a long leaf is below 312 and shifts by eight.
+  On the short path §2.1 gives **lf3 < 412**. Hence
+  `lf3−156 ≤ 255` before seven shifts. The last leaf
+  reaches this bound.
 
 | k | Owner | HT0 | HT1 | HT2 | HT3 | Total |
 |---|---:|---:|---:|---:|---:|---:|
@@ -491,10 +505,10 @@ the final index is below two in each case.
 | 3 | 6 | 8 | 8 | 8 | 6 | 36 |
 
 The cursor starts at `0x5000`, advances by 32 on every
-[sibling](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImagePath.lean#L55-L69), is saved and
+[sibling](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImagePath.lean#L55-L69), is saved and
 restored across each layer's work, and ends at `0x5480`. In
 particular both modulus-one slots are consumed. These counts
-partition the [actual list](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageData.lean#L59-L79). The
+partition the [actual list](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageData.lean#L59-L79). The
 concatenation signs in that definition have no cursor effect.
 HT0 ends on 124 and HT2 on 90. The following 1 in each case
 is the first **ordinary** slot of the next layer, after that
@@ -518,7 +532,7 @@ by `m` gives (3) and `m · 2^104 · pathRadix m = N` gives the
 range. The mask reads only the low word since `m ≤ 512`.
 
 Otherwise put `D' = Q / 131` and `g = Q mod 131`. The
-[split and expansion](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImagePath.lean#L39-L53)
+[split and expansion](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImagePath.lean#L39-L53)
 divide the high word first and then the two 32-bit halves of the
 low word. Each new dividend after the first is below `131 · 2^32`,
 so the last two quotient pieces fit 32 bits each. The remainder
@@ -546,7 +560,7 @@ Use radix 65537 at 131, including the
 
 Use [the 2,752 carry data](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/Uniform2752ScreenCensus.lean#L24-L41)
 `C = (54398,55563,55713,55304)`.
-At [check](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImageChains.lean#L26-L38) the field address
+At [check](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImageChains.lean#L29-L38) the field address
 is `0x3000 + 352 + 32l`. With the indicated control row the computation
 is `y = C_l · Q + (x29 mod C_l)`. Thus
 
@@ -563,7 +577,7 @@ from the **sibling** in the inverse calculation.
 
 ### 4.3 Opposite top node
 
-The [top block](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/src/VerifierImagePath.lean#L90-L102) uses field
+The [top block](https://github.com/bramcohen/shrincsplus-ring-golf/blob/a79f9bf3decd5dab07cc7c28ba75c47ad100b571/src/VerifierImagePath.lean#L90-L101) uses field
 139 at `0x3140`, the saved token `t'` at 4384, and the public key.
 The literal instructions at old PCs `[0x2c4c,0x2c88)` load the
 public key at 32 and 40. For its limbs `p₀,p₁` and current node
@@ -582,10 +596,12 @@ of `pk − x / 2^19` modulo five. The two expansions and the shift give
 y = ((Q · 75723 + t') · 5 + r) · 2^19 + x mod 2^19.
 ```
 
-The exclusive padded upper bound is
-`190214365 · 2^62 · 75723 · 5 · 2^19 ≤ 2^128`. The comparison with
-131 checks `y < N` before inserting the low 19 bits, which cannot
-change that test. Since `r < 5` and `t' < 75723`, putting
+The exclusive padded upper bound satisfies
+`N < 190214365 · 2^62 · 75723 · 5 · 2^19 ≤ 2^128`.
+Thus the arithmetic fits two words, but the padding extends
+past N. The comparison with 131 checks `y < N` before
+inserting the low 19 bits. Because N is a multiple of 2^19,
+the insertion cannot change that test. Since `r < 5` and `t' < 75723`, putting
 `z' = (y / 2^19) / 5` gives both
 
 ```
@@ -708,6 +724,15 @@ on constants, loop dimensions and selected code words. They do
 not run the assembled verifier or count accepting inputs.
 
 ### 6.1 Assembled prefix and pin comparison
+
+To check the five source files against the earlier image, use
+
+```sh
+git diff --exit-code 99cd7236450b45383ed40e8c3a66927019e899d1 \
+  a79f9bf3decd5dab07cc7c28ba75c47ad100b571 -- \
+  src/VerifierImage2752.lean src/VerifierImageCode.lean src/VerifierImageData.lean \
+  src/VerifierImagePath.lean src/VerifierImageChains.lean
+```
 
 For the additional [read check](scripts/Uniform2754WorkerThreeReadFrames.py)
 use the [exported verifier](https://github.com/bramcohen/shrincsplus-ring-golf/blob/99cd7236450b45383ed40e8c3a66927019e899d1/docs/VerifierImage2752.md#L68-L82).

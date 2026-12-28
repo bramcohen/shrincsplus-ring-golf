@@ -71,7 +71,9 @@ def cursor(k):
         for leaf in range(SIZE[l]):
             if (leaf >= CUT[l]) == s:
                 i = leaf - s * (CUT[l] // 2)
-                assert 0 <= i >> parents < 2
+                assert 0 <= i < 1 << (parents + 1)
+                if l == 3 and s and leaf == SIZE[l] - 1:
+                    assert leaf == 411 and i == 255 and parents == 7
                 count += 1
     assert sum(map(len, blocks)) == 36
     return count
@@ -141,7 +143,8 @@ def check_carries():
         assert (r << w) * c <= 1 << 128
     w, r = TOP
     assert r == ceildiv(N, (5 * T) << (19 + w))
-    assert ((r << w) * T * 5) << 19 <= 1 << 128
+    padded = ((r << w) * T * 5) << 19
+    assert N < padded <= 1 << 128 and N % (1 << 19) == 0
     assert pow(2, 64, 5) == 1 and pow(2, 45, 5) == 2
     assert ((1 << 45) - 1) + 2 * 4 < 1 << 64
 
