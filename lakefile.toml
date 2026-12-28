@@ -2562,6 +2562,7 @@ globs = [
   "HT3LiveSecondReturnParentRead",
   "HT3LiveSecondReturnRegs",
   "HT3LiveSecondReturnStart",
+  "HT3LiveSecondReturnTree",
   "HT3LiveSeekAppendNonce",
   "HT3LiveSeekHeader",
   "HT3LiveSeekModulus",
