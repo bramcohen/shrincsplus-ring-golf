@@ -13,7 +13,7 @@ set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1600000
 
-theorem Handoff0.frame {sk : SecretKey} {s : MachineState} (a : Handoff0 sk s) (j : Nat)
+theorem Handoff0.frameFields {sk : SecretKey} {s : MachineState} (a : Handoff0 sk s) (j : Nat)
     (lo : 1 ≤ j) (hi : j < 824) (parent : j ≠ 256) (tip : j ≠ 512) :
     HT3.Frames.Fields j s := by
   obtain ⟨u,v,heap,keep⟩ := a.untouched
@@ -44,5 +44,5 @@ theorem Handoff0.frame {sk : SecretKey} {s : MachineState} (a : Handoff0 sk s) (
   cases heap.readback j lo hi
   constructor <;> first | (rw [word _ (by decide)]; assumption) | (rw [hdr]; assumption)
 
-#print axioms Handoff0.frame
+#print axioms Handoff0.frameFields
 end Alias29.U2752.KeygenPath
