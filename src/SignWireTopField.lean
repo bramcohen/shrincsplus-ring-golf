@@ -10,13 +10,11 @@ set_option autoImplicit false
 
 theorem fields_top {k : Fin 4} (sig : Sig2752 k) : (fields sig)[139]? = some sig.top.val := by
   unfold fields
-  first
-  | (rw [show (139 : Nat) = 137 + 1 + 1 from rfl, List.getElem?_cons_succ, List.getElem?_cons_succ,
-      List.getElem?_append_right (by simp), List.length_ofFn,
-      show 137 - 131 = 5 + 1 from rfl, List.getElem?_cons_succ,
-      List.getElem?_append_right (by simp), List.length_ofFn,
-      show 5 - 4 = 0 + 1 from rfl, List.getElem?_cons_succ, List.getElem?_cons_zero])
-  | (simp [List.getElem?_append_right])
+  rw [show (139 : Nat) = 137 + 1 + 1 from rfl, List.getElem?_cons_succ, List.getElem?_cons_succ,
+    List.getElem?_append_right, List.length_ofFn, show 137 - 131 = 5 + 1 from rfl,
+    List.getElem?_cons_succ, List.getElem?_append_right, List.length_ofFn,
+    show 5 - 4 = 0 + 1 from rfl, List.getElem?_cons_succ, List.getElem?_cons_zero]
+  all_goals simp
 
 #print axioms fields_top
 end Alias29.U2752.Wire
