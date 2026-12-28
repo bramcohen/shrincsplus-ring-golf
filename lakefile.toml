@@ -2410,6 +2410,7 @@ globs = [
   "HT3LazyTip526StartClean",
   "HT3LazyTransitionRange",
   "HT3LiveHeapKeepUntouched",
+  "HT3LiveRowLimit",
   "HT3LoopCost2752",
   "HT3LoopFixed2752",
   "HT3LoopFull2752",
