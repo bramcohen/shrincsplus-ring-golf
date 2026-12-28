@@ -2871,6 +2871,7 @@ globs = [
   "KeygenHandoffStarts",
   "KeygenHandoffTable128Nonroot",
   "KeygenHandoffThirdHeader514",
+  "KeygenHandoffThirdList514",
   "KeygenHandoffUntouched",
   "KeygenImage2752",
   "KeygenImageChecks",
