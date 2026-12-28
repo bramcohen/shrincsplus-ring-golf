@@ -16,6 +16,7 @@ if not __debug__:
 
 ROOT = Path(__file__).resolve().parents[3]
 PIN = "32dcc5c6bcb008c9985d5a703a08378f26accb0b"
+READER = "c32b017aa92485ad4c4e6ad654ed895ed13c8ea9"
 FINAL = "Uniform2752FinalP"
 DRIVER = "Uniform2754TransportBottomDriver"
 S = 2**128
@@ -29,13 +30,13 @@ B = 26 * C0
 
 
 @cache
-def source(name):
+def source(name, rev=PIN):
     file = name if name.endswith(".md") else f"src/{name}.lean"
-    return subprocess.check_output(["git", "show", f"{PIN}:{file}"], cwd=ROOT, text=True)
+    return subprocess.check_output(["git", "show", f"{rev}:{file}"], cwd=ROOT, text=True)
 
 
-def expect(name, *pieces):
-    body = " ".join(source(name).split())
+def expect(name, *pieces, rev=PIN):
+    body = " ".join(source(name, rev).split())
     for piece in pieces:
         assert piece in body, (name, piece)
 
@@ -127,6 +128,59 @@ def bridges():
            "(adv k i) (2^40) w + (1-(Wide.Scan2754P.tries P h (v k i).t)^(n k i))")
 
 
+def reader_inputs():
+    def reader(name, *pieces):
+        expect(name, *pieces, rev=READER)
+
+    reader("Uniform2752SecurityImages2752",
+           "structure RowsPremise",
+           "rec_top : ∀ ρ sk y t, (Ut ρ sk).W t y ↔ bt (record (ρ, (sk, y))) t",
+           "rec_suffix : ∀ ρ sk y s, (Us ρ sk).W s y ↔ bs (record (ρ, (sk, y))) s",
+           "rec_branch : ∀ ρ sk y b, (Ub ρ sk).W b y ↔ bb (record (ρ, (sk, y))) b",
+           "rec_owner : ∀ ρ sk y p, (Uo ρ sk).W p y ↔ bo (record (ρ, (sk, y))) p",
+           "joint_fst : Prod.fst <$> joint = _root_.Uniform2752.Reuse.Mask.avgKeys",
+           "rec_keep : ∀ z ∈ support joint, record z.1 = keep z.2",
+           "structure Reader2752", "hDm : _root_.Uniform2752.Reuse.Mask.runDomain2752 a ⊆ Dm",
+           "ft : ∀ ρ sk t x,", "fs : ∀ ρ sk s x,", "fb : ∀ ρ sk b x,", "fo : ∀ ρ sk p x,",
+           "rows : RowsPremise Dm Ut Us Ub Uo",
+           "coin v adv (fun _ _ => 0) Q amount (fun _ => 0)",
+           "top : win a Q ≤ ENNReal.ofReal (biasFactor:ℝ) *")
+    reader(DRIVER + "Projection", "theorem projects",
+           "erun d r T (c.project x t es rel).player n L b = c.track d r T x n L ((t,es),rel) b")
+    reader(DRIVER + "Trace", "def tickAsk", "(cached q es).getD (c.fiber es q v (T (z,m)))",
+           "prev L ((f a,.read q a :: es),rel) (askHash d r T z m b)",
+           "let rest := prev L ((f a,.read q a :: es),rel) b",
+           "def tickSign", "prev L ((f a,.issue m a :: es),avail) (askSign d r T m b)")
+    reader("Alias29ColumnSync", "def askHash (x : Salt) (m : Message) (c : View) :="
+           " (ehqLookup T x m (etouch d m r T c)).2",
+           "def askSign (m : Message) (c : View) := (esignLookup T m (etouch d m r T c)).2")
+    reader("Uniform2752SecurityImagesRootCost", "theorem security_images2752_rootCostV",
+           "380724 ≤ Q → Q - 2 ≤ 2^127 → Reader2752 a Q",
+           "(hM1 : 10^6 * (5713/4002 : ℚ) * Reentry.tableCost repairRate ≤ 10375)",
+           "(hH1 : 10^6 * largeBill coreHeavy ≤ 71358/100)",
+           "Columns.tbounds_of_rootCostV rc) hM1 hH1 hkg")
+    reader("Uniform2752ColumnsCellData",
+           "(k.val = 0 ∧ 8 ≤ i.val ∧ i.val ≤ 26) ∨ (k.val = 1 ∧ 11 ≤ i.val ∧ i.val ≤ 24)",
+           "def RootCostV (k : Fin 3) (i : Fin 28) : Prop := "
+           "∀ j : Fin (i.val + 1), j.val < 8 → ∀ r, r ≤ 48 → "
+           "Reentry.fee1 (nuLawProd k (i.val + 1) (j.val + 1)) "
+           "(Reentry.ZProd k (i.val + 1)) (Reentry.Th (CellCommon.t16Of k) r) ≤ "
+           "Load.unitCap k * (CellCommon.scRoot (Event.width k) (i.val + 1) j * "
+           "productPage k i 0 (CellCommon.rsRoot j) r)")
+    reader("Uniform2752ColumnsTargets",
+           "theorem colMean", "tgt33 hT)) ≤ 29625/10^6",
+           "theorem colFee", "tgt33 hT)) + (30980811/151000000000000 : ℚ) ≤ 9625/10^6",
+           "theorem colDiag", "tgt33 hT)) ≤ 704628/10^8")
+    reader("Uniform2752Security2752",
+           "witnessed_point2752_36cStoreUAV _ _ coin v adv (fun _ _ => 0) Q amount (fun _ => 0)",
+           "(a := 20000) (dd := 1150) (by norm_num) le_rfl ?hm ?hr ?hh (704628/10^8) colDiag",
+           "case top => exact top.trans le_add_self")
+    chosen = {(0, i) for i in range(8, 27)} | {(1, i) for i in range(11, 25)}
+    cases = sum(min(i + 1, 8) * 49 for _, i in chosen)
+    assert len(chosen) == 33 and cases == 12936
+    print("root comparison inputs", len(chosen), "index cases", cases)
+
+
 def call_room():
     prefix = 34 * 13 + 5 + 412 * (41 + 21 * 42) + 1
     issue = prefix + 2 * 512 * 21 * 53 + 992 * 22 * 42 + 780143
@@ -156,6 +210,7 @@ def ceilings():
     assert fee + reserve <= Q("9624.192")
     a, dd, repair = 20000, 1150, 10375
     assert a + dd == 21150 and dd <= 1150
+    assert repair + 29625 == 40000 and repair + 9625 == a
     assert repair + Q("28079.497") == Q("38454.497") < 40000
     assert repair + Q("9624.192") == Q("19999.192") < a
     assert Q("7034.284") < Q(36, 100)*19573 == Q("7046.28")
@@ -193,6 +248,7 @@ def image_inputs():
         "27432a7b26b9420f273042dc172511eec85b27ba",
         "dd5e4e6dd346a347fd1b0731a590d00ce3f376f3",
         "804ba7fb940f52f4990ee3dd9a1c668be421363f",
+        READER,
     )
 
     def git(*args):
@@ -226,7 +282,7 @@ def image_inputs():
     for rev in pins:
         changed = set(git("diff", "--no-renames", "--name-only", PIN, rev, "--", "src"))
         assert not changed & (found | external), (rev, sorted(changed & (found | external)))
-    print("unchanged local image sources", len(found), "earlier pins", len(pins))
+    print("unchanged local image sources", len(found), "comparison pins", len(pins))
 
 
 
@@ -480,6 +536,7 @@ def linked_slots():
 if __name__ == "__main__":
     interfaces()
     bridges()
+    reader_inputs()
     image_inputs()
     call_room()
     rate_rows()

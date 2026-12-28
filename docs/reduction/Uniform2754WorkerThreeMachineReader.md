@@ -9,10 +9,12 @@ as the argument of [security_of_leaf](https://github.com/bramcohen/shrincsplus-r
 
 This is a conditional paper proof. It uses the honest completeness
 field, the local image arguments of §§1–2 and 5, the further
-obligations in §1.5 and the
-three numerical inputs of §6. It gives the link directly
-for the machine. The image arguments and numerical inputs
-still need Lean proofs. Source links use `32dcc5c6`.
+obligations in §1.5 and the three numerical inputs of §6.
+The local image and numerical premises still need proof.
+The original source links use `32dcc5c6`. At `c32b017aa`
+the [reader interface](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752SecurityImages2752.lean#L76-L101) and
+[the checked-page theorem](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752SecurityImagesRootCost.lean#L29-L41)
+give the implication with the literal machine probability.
 
 ## 1. One counted run
 
@@ -45,6 +47,13 @@ Use [security_below_keygen_of](https://github.com/bramcohen/shrincsplus-ring-gol
 for **every** Q < 380724. This gives the `floor` field directly
 (or use [floor_of_calls](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752FloorBridge.lean#L73-L87) with the weakened bound 3).
 It also gives the `leaf` field below 380724 by nonnegativity.
+Here `floor` and `leaf` are the [probability bounds](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752Leaf221Glue.lean#L46-L56)
+for 1 ≤ Q < 3 and for 3 ≤ Q with Q−2 ≤ 2^127 respectively.
+The [floor and low fields of Valid](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2754TransportBottomDriverOuterMeterActual.lean#L39-L44)
+in Issue log §3 are call counts on a table. They follow
+by weakening the two 380724 bounds to three and one.
+The [small-budget split](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752SecurityImages2752.lean#L116-L134)
+needs only the keygen count.
 
 For the rest take
 
@@ -57,12 +66,29 @@ covered by probability at most one in `security_of_leaf`.
 ### 1.2 What we keep
 
 Take [the run domain](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752RunDomain.lean#L32-L44) D. It includes [every one-block query](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754ImagesDomain.lean#L10-L15).
-Enlarge it to a finite D⁺ containing all honest footprints at
-all sk in [the deletion lemma](Uniform2754WorkerThreeIssueLog.md#1-one-deletion-before-change-of-measure). We can also include every query
-in the compiled capped trees down to depth q, over the finite
-coins and keys below. For fixed tree and depth this last union
-is finite by induction on depth, since both answer types are
-finite. Use `extend D⁺ ∅` on an assignment there.
+Take a finite D⁺ containing D. The inclusion supplies
+[hDm](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752SecurityImages2752.lean#L77-L83). Require each of its four families of
+address blocks to contain the 2^256 ordered judge packets
+at every address, including disabled ones. This follows
+already from D. Each [judge packet](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752OfferClass.lean#L43-L68)
+is a one-block query. Its header selects the block by
+§2.1 below and its four payload words recover the two
+ordered arguments by [Local rows §1](Uniform2754WorkerThreeLocalRows.md#1-split-off-a-single-draw-table). Their index is the
+first 128-bit argument plus 2^128 times the second.
+Take the complement in that block as the other summand of
+[DrawSplit](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752MaskRows.lean#L42-L51). This supplies the split used in
+[UpperFacts](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752MaskFirstFacts.lean#L43-L52) and
+[OwnerFacts](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752MaskFirstFacts.lean#L70-L77).
+
+Enlarge D⁺ further to contain the honest footprints at
+all sk in [the deletion lemma](Uniform2754WorkerThreeIssueLog.md#1-one-deletion-before-change-of-measure) and every query in
+the compiled capped trees down to depth q, over the finite
+coins and keys below. For fixed tree and depth the latter
+union is finite by induction on depth, since both answer
+types are finite. Keep these two inclusions in the proof
+of `top`. They are local requirements of that proof.
+The reader record has no separate fields for them.
+Use `extend D⁺ ∅` on an assignment there.
 
 Apply [eager](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754FinalGame21.lean#L16-L56) with programs pg to the whole game on D⁺. Use
 [withCoins](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Alias29ColumnCoins.lean#L15-L73) with a common upper bound over sk on the coin
@@ -88,7 +114,9 @@ No success, failure, compression or cycle test has to survive
 the change of variables. Test All and the counted win at its
 destination. [The honest fields argument](Uniform2754WorkerThreeIssueLog.md#1-one-deletion-before-change-of-measure) obtains completeness
 from the honest inputs alone when this implication is used
-for the certificate.
+for the certificate. We use §1 of Issue log for this
+deletion. Its [§2](Uniform2754WorkerThreeIssueLog.md#2-passing-2-to-the-p-comparison) gives an alternative arithmetic
+finish. Here §5.3 absorbs the loss using four initial reads.
 
 ### 1.3 Room through the verifier
 
@@ -158,7 +186,7 @@ and the numerical tests. All refer to the **same** installed
 experiment. The cited arguments are needed even with complete
 instruction traces.
 
-* The [joint sampling proof] gives the product source, the
+* The [joint sampling proof](Uniform2754WorkerThreeUpperLaw.md#52-the-source-key-and-the-permutation) gives the product source, the
   conditional coin law for the quote and the installed
   destination, with the same mask on both sides. Use the
   full version before restriction as in §2.2.
@@ -266,15 +294,32 @@ answers for one search belong to that same block.
 No restriction to an actually reached address entered
 these definitions.
 
+For [RowsPremise](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752SecurityImages2752.lean#L55-L74) take the record of
+[Upper law §5.1](Uniform2754WorkerThreeUpperLaw.md#51-one-exposed-sigma-algebra) with domain D⁺. At **every**
+ρ, sk and y on D⁺ the four evaluated decisions are the
+fixed predicates bt, bs, bb and bo at the corresponding
+address and `rec (ρ,(sk,y))`. The joint draw of §2.2 has
+first marginal keys. On its support `rec K = keep B`,
+where B here is the exposed record of Upper law, distinct
+from the padding count in (2). The first assertion is a
+factorization on the entire domain. Only the equality to
+the sampled record uses support. Use the exposed record
+of that section on the very draw used in the upper
+estimate. Equal exposed records give equal masks and
+equal usability even across distinct keys. The abstract
+`rows` field alone does not specify which data are exposed.
+
 ### 2.2 First passes and the source law
 
-For fp use [the FirstPasses fields](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752MaskRows.lean#L113-L139) for each supported ρ.
+For [ft, fs, fb and fo](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752SecurityImages2752.lean#L84-L88) use the local
+arguments for every ρ, sk, address and ordinary argument.
+For fp at a supported ρ take [the FirstPasses fields](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752MaskRows.lean#L113-L139).
 Split off the 2^256 ordered judge packets at the given
 address. The complement includes all nondraw inputs in
 that block. In [one FirstPass](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752MaskRows.lean#L57-L77) at a disabled upper
-address take `short` constantly false, the first u indices
-in numerical order for u offers and carry zero. The
-embedding exists since u < 2^256. The loss is zero and
+address take `short` constantly false, the first m₀ indices
+in numerical order for m₀ offers and carry zero. The
+embedding exists since m₀ < 2^256. The loss is zero and
 `first` is vacuous. In every other case, with higher
 data fixed, use the short event, list of pairs and carry of [the four local bounds](Uniform2754WorkerThreeLocalRows.md) with
 [the screened callback](Uniform2754WorkerThreeUpperInputs.md#52-the-screen-and-count) for [judgeAll](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752Judge.lean#L24-L36). The local image
@@ -712,8 +757,9 @@ available prescriptions and the input tests. A skipped
 genuine request would give a hit. For a cached read use
 its first response. At an active issue the mask is
 [compatible on all visits](Uniform2754WorkerThreeUpperLaw.md#42-agreement-replacement-and-actual-signs), including retries, zero
-returns and bitmap skips. Hence [the first present ticket](Uniform2754WorkerThreeIssueLog.md#52-identification-at-issue)
-is the actual opening. The current grants are already
+returns and bitmap skips. Hence [identification at issue](Uniform2754WorkerThreeIssueLog.md#52-identification-at-issue)
+and [the posted walk](Uniform2754WorkerThreeIssueLog.md#53-using-the-posted-walk-unchanged) give the actual opening even
+after a cached read. The current grants are already
 available, so [the issued payload](Uniform2754WorkerThreeDeepRead.md#52-agreement-including-before-a-later-failed-sign) is the actual option,
 with the earlier paired replies still recoverable. This
 uses the last writers of [the signer path](Uniform2754WorkerThreeSignerVisit.md#52-the-only-issuing-branch). A first
@@ -735,16 +781,61 @@ the genuine lower data and the helper tests. Neither
 the HT0 place nor that earlier message was assumed
 active in advance.
 
-Finally [the common-core argument](Uniform2754WorkerThreeIssuedLeaves.md#54-one-processed-core-and-one-digest) deletes the inserted
-asks and preserves every processed sign, framed repeat
-and verifier read. An original j⋆ ask is retained by
-§3.4. The helper tests thus concern that very terminal
-list. If the submission matches a signed message and
-salt, [the binding argument](Uniform2754WorkerThreeBytes.md#1-two-statements-to-use-in-descent) identifies the bytes in
-the log. Otherwise the processed digest and event give
-the signal by [the terminal implication](Uniform2754WorkerThreeIssueLog.md#61-terminal-implication). The former
-contradicts the counted win, the latter η = 0. This
-proves (4). It also explains why no extra verifier
+**Which core supplies the list.** Write H_dst for the
+destination oracle. The starts are r of §3.1. The option
+table called B in [Issue log §5.1](Uniform2754WorkerThreeIssueLog.md#51-the-actual-answer-and-the-option-table) is H of §4.2,
+since on support
+
+    H(x,m) = dec (H_dst(msg x m))
+
+for every x,m by the fibre identity. Use the same posted
+`config g` for the chronological annotation in
+[Issue log §6](Uniform2754WorkerThreeIssueLog.md#6-which-log-entries-the-core-records) and for the run of §4.2.
+This choice is valid on All by the posted walk argument.
+
+Apply [Channel.projects](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2754TransportBottomDriverProjection.lean#L24-L61) to V d with
+program pg′, empty history, no releases, budgets q and L
+and the empty invariant. It identifies the entire result
+of `erun` in §4.2 with `track`, including its first
+component c. The [track recurrence](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2754TransportBottomDriverTrace.lean#L73-L105)
+also identifies that core at every processed prefix with
+the chronological annotation of the corresponding physical
+prefix. To see this, start both at `emptyCore` and erase
+only the inserted positions of §3.4.
+
+* An inserted ask is unframed. Its history and counter
+  change but its core is fixed. Keep an original ask at
+  j⋆. It too has no core update.
+* For every original read, including a verifier read,
+  both apply [askHash](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Alias29ColumnSync.lean#L21-L30) exactly when framed.
+  The cache in tickAsk chooses the word delivered to the
+  continuation. It does not suppress the core transition.
+* By (2) both counters permit every sign, including a
+  repeated one. Both apply [askSign](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Alias29ColumnSync.lean#L35-L42)
+  once to the same message. The decoded payload continues
+  the physical run by the response induction above.
+  The update uses the opening, independently of the
+  representation of that payload.
+
+Stopping gives no further event. Thus c itself, before
+the reset of `otherBad` in [readout](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2754TransportBottomDriverVisible.lean#L46-L55),
+has exactly the signed predicate, seen answers and list
+of Issue log §6. In particular c.sd lists first issues of
+distinct messages in reverse order, with equal digests at
+different messages retained separately. The reward copy z
+has the same list. The [signal](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Alias29ColumnSignal.lean#L16-L20)
+is tested at c.
+
+For the submitted message m and salt x put
+`A_msg = H_dst(msg x m)`. By [the common-core argument](Uniform2754WorkerThreeIssuedLeaves.md#54-one-processed-core-and-one-digest)
+the processed verifier read gives this whole answer even
+on reuse. Lower descent therefore supplies precisely
+`Scan2754P.event Π c.sd A_msg.toFin`, premise 3 of
+[the terminal implication](Uniform2754WorkerThreeIssueLog.md#61-terminal-implication). In the signed
+case [binding](Uniform2754WorkerThreeBytes.md#1-two-statements-to-use-in-descent) identifies the submitted bytes
+in the actual log, contradicting the counted win. In
+the other case the signal at c contradicts η = 0.
+This proves (4). It also explains why no extra verifier
 term, fee for failed private attempts, or second
 indicator of the same signal is required.
 
@@ -810,8 +901,9 @@ into (1) gives
 
     win a Q ≤ β E_keys amount.                                     (6)
 
-In particular we can add the nonnegative 2^−132 to the
-right for the literal `top`. The deletion in (1) has
+This is exactly [Reader2752.top](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752SecurityImages2752.lean#L97-L101). In the
+StoreUAV step one can add the nonnegative 2^−132
+on the right. The deletion in (1) has
 been paid once. There is no remaining debit to distribute
 over keys. The zero gap gives the `loss` field directly
 by [nonnegative perAction](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754FinalOuter.lean#L16-L22), and n = 0 gives the required
@@ -819,57 +911,69 @@ bound by 2^41.
 
 ## 6. The numerical inputs for the leaf
 
-Use [the 36 percent StoreUAC theorem](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752FinalPTopPoint36StoreUAC.lean#L32-L65) with its own
-`trueDirectFee` table. Although
-we used the law in `Tops2752`, the [other Comparison theorem](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752FinalPTops2752.lean#L223-L247)
-there takes a `Load.directFee` bound. One need not identify
-these two fees.
+Apply [security_images2752_rootCostV](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752SecurityImagesRootCost.lean#L29-L41).
+Section 1 supplies hkg. For the required range of Q
+take the reader of §§1–5, including the universal row
+facts at D⁺ and the joint record of §2. The remaining
+hypotheses are the following three inputs.
 
 Take the empty aligned set and [the 33-cell choice](Uniform2754WorkerThreeColumns.md). Write
 
     s₀ = 5713/4002,    M₁ = 10⁶ s₀ tableCost repairRate,
     H₁ = 10⁶ largeBill coreHeavy.
 
-The three inputs are
+1. [RootCostV](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752ColumnsCellData.lean#L22-L36) for k=0 with 8≤i≤26 or k=1 with 11≤i≤24.
+   Put n=i+1. For every j in Fin n with j.val < 8 and
+   every natural r ≤ 48 require
 
-1. [The physical rootCost comparisons](Uniform2754WorkerThreeColumns.md#3-the-forty-product-cells) for the 33 cells,
-   at j.val < 8 and r ≤ 48. Use the zero page on every
-   other cell and the guard identifications there.
+       fee1 (nuLawProd k n (j.val+1)) (ZProd k n) (Th (t16Of k) r)
+         ≤ unitCap k · (scRoot (width k) n j · productPage k i 0 (rsRoot j) r).
+
 2. M₁ ≤ 10375, **one** repair rate in both columns.
 3. H₁ ≤ 713.58, at the same coreHeavy as in `hh`.
 
-Each figure is a sufficient ceiling. The low and high costs
-still have to be bounded.
-The figures 9712 for M₁ and 1090 for the **scaled total**
-high price in the earlier calculation can still be used.
+The page is the checked table entry. The open comparison
+bounds the actual root fee by that entry with the indicated
+factors. This is a weaker requirement than constructing a
+physical model and proving a bound against its cost.
+[CellDataC.toV](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752FinalPProductAssemblyV.lean#L83-L118) composes the physical comparison
+with `R.bound M`, using nonnegativity of the two factors.
+A direct proof against the page suffices. The reader needs
+no separate guard identification. On the chosen cells
+[tbounds_of_rootCostV](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752ColumnsTBoundsCells.lean#L518-L522) gives the three
+targets per cell. Elsewhere use [the scalar cells](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752ColumnsCellData.lean#L49-L58).
 
-For the proof put a = 20000, dd = 1150, c = 7046.28/10⁶
-in this theorem. The a here is a rational budget, independent
-of the opponent. Then a+dd = 21150 and dd meets its cap.
-By [the three table identities](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2752FinalPProductAssemblyStoreC.lean#L21-L36) and [the column sums](Uniform2754WorkerThreeColumns.md#4-adding-the-columns), in μG
-we have the following bounds, rounded outwards.
+The local cost bounds M₁ and H₁ remain separate inputs.
+For the arithmetic at [the target implication](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752ColumnsTBoundsCells.lean#L560-L580),
+use [the three proved column ceilings](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752ColumnsTargets.lean#L126-L136).
 
-| Field | Left side in μG | Ceiling in μG |
+Take a = 20000, dd = 1150 and c = 7046.28/10⁶ in
+[StoreUAV](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752FinalPTopPoint36StoreUAV.lean#L35-L58), as in
+[the budget calculation](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752Security2752.lean#L108-L126).
+Here a is a rational budget, independent of the opponent.
+Then a+dd = 21150 and dd meets its cap. In μG the bounds are
+
+| Field | Upper bound in μG | Ceiling in μG |
 |---|---:|---:|
-| hm | M₁ + 28079.497 ≤ 38454.497 | 40000 |
-| hr | M₁ + 9624.192 ≤ 19999.192 | 20000 |
-| hcol | 7034.284 | 7046.28 |
+| hm | M₁ + 29625 ≤ 40000 | 40000 |
+| hr | M₁ + 9625 ≤ 20000 | 20000 |
+| hcol | 7046.28 | 7046.28 |
 | hh | s₀ (H₁ + 92 + 2·10^−10) < 1150 | 1150 |
 
-For hr this includes the reserve 10⁶·30980811/151000000000000
-once. For hcol use the single choice d = 2 **after** summing
-the roots at each Product cell. The `hc` bound is still
-0.36·19573 = 7046.28. It does not increase when a increases.
+For hr the column ceiling includes the reserve
+10⁶·30980811/151000000000000 once. For hcol the bound
+is 0.36·19573 = 7046.28. The tighter
+[earlier column estimates](Uniform2754WorkerThreeColumns.md#4-adding-the-columns) are unnecessary here.
 For hh the exact unscaled cap on H₁ is
 702879999999803/985000000000. The power correction is inside
 [the ratio](https://github.com/bramcohen/shrincsplus-ring-golf/blob/32dcc5c6bcb008c9985d5a703a08378f26accb0b/src/Uniform2754DrawPScale.lean#L14-L16) as in the theorem.
 
-Apply the theorem with keys and fail from §2, Msg = Message,
-the coin, input and drivers in §§3–4, amount in §4.2,
-n and gap zero and actual = win a Q (here a denotes the
-opponent again). The Comparison is §4.2, the law is §2.2,
-the two Q bounds are §1, and the remaining inputs follow
-from §5.3. We get
+For a required budget use keys and fail from §2,
+Msg = Message, the coin, input and drivers in §§3–4,
+amount in §4.2, n and gap zero and actual = win a Q
+(here a denotes the opponent again). The Comparison is
+§4.2, the law is §2.2 and the top estimate is (6).
+The [reader theorem](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c32b017aa92485ad4c4e6ad654ed895ed13c8ea9/src/Uniform2752SecurityImages2752.lean#L106-L134) uses the resulting bound
 
     win a Q ≤ ENNReal.ofReal (((Q:ℚ) * (1/2^127)):ℝ).
 
@@ -890,10 +994,14 @@ python3 -IB docs/reduction/scripts/Uniform2754WorkerThreeMachineReader.py
 
 [The replay](scripts/Uniform2754WorkerThreeMachineReader.py)
 compares the 366 local Lean sources under `Images2752`
-with the same paths at eight earlier image pins. It
-checks the source interfaces, call and rate arithmetic,
-the worst endpoint in §5.3 and the ceilings in §6. It
-tests 49,152 suffix histories with a shared j⋆, cache
+with the same paths at eight earlier image pins and
+the reader pin. It checks the source interfaces, call and
+rate arithmetic, the worst endpoint in §5.3 and the ceilings
+in §6. It also checks the two core transitions and counts
+33·8·49 = 12,936 index cases in the checked-page input.
+This count does not evaluate the inequalities.
+
+The replay tests 49,152 suffix histories with a shared j⋆, cache
 hits, internal ticket replies and early stopping. It replays
 the suffix fees and marks from each toy log, separating
 inserted asks by position and testing both signal values.
@@ -903,5 +1011,6 @@ further 120,960 histories exercise linked slots.
 [The separate column replay](scripts/Uniform2754WorkerThreeColumns.py)
 recomputes the inputs for the three ordinary totals.
 The finite tests do not prove the image premises, the
-physical root comparisons or the low and high costs.
+root comparisons against the checked pages or the low
+and high costs.
 They do not build Lean.
