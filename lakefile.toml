@@ -2860,6 +2860,7 @@ globs = [
   "KeygenHandoffSecondPairPorts",
   "KeygenHandoffStart256",
   "KeygenHandoffStarts",
+  "KeygenHandoffThirdHeader514",
   "KeygenHandoffUntouched",
   "KeygenImage2752",
   "KeygenImageChecks",
