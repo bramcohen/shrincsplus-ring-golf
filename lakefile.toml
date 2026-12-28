@@ -2472,6 +2472,7 @@ globs = [
   "HT3LiveFourthSiblingStart",
   "HT3LiveFourthStartRead",
   "HT3LiveFourthStepRead",
+  "HT3LiveFourthStoredStep",
   "HT3LiveFourthThirdLabelRead",
   "HT3LiveFreshBankReturn",
   "HT3LiveFreshPersistentRegs",
