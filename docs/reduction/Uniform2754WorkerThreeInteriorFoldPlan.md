@@ -580,3 +580,45 @@ J could rise to about 2,503.5 μG with F at 1,064.01, which is conditional on
 the table and terminal proofs. No coarsening in the table both fits that
 and cuts the work by 30–300 times. The saving must come from a different
 probabilistic argument or a different checking architecture.
+
+### Change of measure: J passes, matrices ×10–20
+
+A Python test of w2's proposal: charge excess exits at their source by a
+multiplicative suffix bound, with backward checks F_b(z) ≤ G_b(z) · V_b. All
+numbers are exact script outputs unless marked.
+
+| Heaviest slice (16,22,other,7), all e | Ticks | Ratio to Fold |
+|---|---:|---:|
+| Fold | 20,206,730 | 1 |
+| w2, G_b(z) = largest state ratio F_b(z)/F_b(0) | 30,096,140 | 1.489 |
+| w2, G_b(z) = (largest ratio)^θ_z, θ tuned on this slice | 20,706,250 | 1.025 |
+| w2, k = x_b + z, same G | 20,795,137 | 1.029 |
+| w2, excess bucketed (0,1,2,3,4,≤6,≤8,≤12,top), same G | 20,855,357 | 1.032 |
+
+The tuned exponents are θ = 0.54, 0.54, 0.70, 0.77, 0.82 for z = 1–5,
+0.88 for 6–7, 0.94 for 8–12 and 1 above. With only x = 0 allowed, the
+script reproduces Fold's e = 1 numerator exactly.
+
+Over all 3,825 (u, q, branch, j) slices, the bucketed variant with the same θ
+(not re-tuned) gives a nonspill part of 2,443,939,783 ticks against Fold's
+2,235,444,995 (×1.093), so J = 2,334.30 μG.
+
+The checker is larger, not smaller. Each pair of a source excess x and a price
+level k ≥ x needs its own block matrix. The full bucketed run uses 28.5 M
+matrices and 907 M advance entries (not deduplicated), against Fold's 1.27 M
+and 79 M. Merging large excesses into one band gave 10⁸–10²² ticks on the
+heavy slice.
+
+Interpretations that move the numbers:
+
+* Enlargement applies to every supported site, dates below 11 included.
+  Exempting those dates gives ×1.348 with the largest-ratio G.
+* Before j, a slot's fee is recomputed at sites + k.
+* For j < t ≤ 35, the fee is multiplied by ((q+k)/q)⁴ with α fixed.
+* For dates 36–43, D, O and the complete cover are recomputed at the enlarged
+  prices.
+* "Today's d" is the top of the exit band.
+* One G_b is shared by all states, flags and modes.
+
+w2's own claims, the (1+k/q)⁴ growth with α fixed and fixing the schedule
+before elimination, were priced but not examined.
