@@ -2234,6 +2234,7 @@ globs = [
   "HT3LaunchWaiting1282752",
   "HT3LazyComparedDrained",
   "HT3LazyComparedPersistent",
+  "HT3LazyCross130Bridge",
   "HT3LazyCross130Cursor",
   "HT3LazyCross130LimitWord",
   "HT3LazyCross130Node",
