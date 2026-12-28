@@ -10,8 +10,9 @@ The redesign's `Live.history` (`docs/reduction/FSOwnerImage2752.md` §2: "Live.h
   94-word coordinates routine at `0x1564` and the return at `0x137c` are installed words
   (`SignLogTransport2752.codeAt`).
 * `history'`: from the marked state at `0x1378`, the run reaches `restore_target` (`0x1220`) with
-  `select' = none`, or the paid prologue (`0x13c0`) with `select' = some place` and the row, pair
-  and bit registers, having advanced the digest index (`Advanced`).
+  `select' = none` and `Advanced`, or `select' = some place` and main's `Paying` (the paid prologue
+  `0x13c0`, row, pair and bit registers, `Arguments`). This is main's `Live.history` with `select'`;
+  `live_history'` states it from `Live` and `Records` exactly as main does.
 
 The state facts are taken as hypotheses at the scan state `s`: the bitmap invariant and the
 coordinate limits (from `Records` on `main`), and `LogInv`. The reply word at `4160` carries
@@ -172,8 +173,7 @@ theorem history' (ready : Ready entry h i s)
     (f : Frame s t) (mem : ∀ p, t.getMem p = (reply s a).getMem p) :
     ∃ j d u, Steps im t j d u ∧ j ≤ d ∧ d ≤ 314 ∧
       ((select' mark fs a = none ∧ u.pc = 0x1220 ∧ Advanced s u i a) ∨
-       (select' mark fs a = some place ∧ u.pc = 0x13c0 ∧ u.getReg .x18 = addr3 place ∧
-         u.getReg .x19 = addr2 place ∧ u.getReg .x20 = mask place ∧ Advanced s u i a)) := by
+       (select' mark fs a = some place ∧ Alias29.U2752.Signer.Scan.Paying s u i a place)) := by
   obtain ⟨j, d, v, run, le, cap, init, args, adv⟩ := coordinates' ready lim picked pc f mem
   have state := Alias29.U2752.Signer.Scan.Bitmap.preserve (t := v) ok
     (fun p hp => adv.outside p hp.outside)
@@ -197,9 +197,30 @@ theorem history' (ready : Ready entry h i s)
     | some q =>
       obtain ⟨hq, nq⟩ := (select'_some mark fs a q).mp e
       rw [picked] at hq; cases hq; exact absurd ex nq
-  · exact .inr ⟨(select'_some mark fs a place).mpr ⟨picked, ne⟩, dest, r18, r19, r20, fin⟩
+  · have keep : ∀ r, r ∉ Alias29.U2752.Signer.Scan.Bitmap.touched ++ Log.clob →
+        u.getReg r = v.getReg r := regs
+    exact .inr ⟨(select'_some mark fs a place).mpr ⟨picked, ne⟩, fin, dest, r18, r19, r20,
+      ⟨⟨(keep _ (by decide)).trans args.row, (keep _ (by decide)).trans args.slot⟩,
+        (keep _ (by decide)).trans args.valid, (keep _ (by decide)).trans args.token,
+        (keep _ (by decide)).trans args.column⟩⟩
+
+/-- **`Live.history` on the redesign image**, in main's form: the same hypotheses plus the log
+invariant `LogInv st.1 s`, and `select'` in place of `select`. -/
+theorem live_history' {n k : ℕ} {inv : Alias29.U2752.Signer.Scan.Invariant} {st : Uniform2752.GiveUp.St}
+    (live : Alias29.U2752.Signer.Scan.Live entry h mark inv (n+1) (k+1) st s)
+    (record : Alias29.U2752.Signer.Scan.Records inv) (log : LogInv st.1 s)
+    (picked : Uniform2752.Digest.pick mark a = some place) (pc : t.pc = 0x1378) (f : Frame s t)
+    (mem : ∀ p, t.getMem p = (reply s a).getMem p) :
+    let i := 2^25 - (n+1)
+    ∃ j d u, Steps im t j d u ∧ j ≤ d ∧ d ≤ 314 ∧
+      ((select' mark st.1 a = none ∧ u.pc = 0x1220 ∧ Advanced s u i a) ∨
+       (select' mark st.1 a = some place ∧ Alias29.U2752.Signer.Scan.Paying s u i a place)) := by
+  intro i
+  obtain ⟨ok, lim⟩ := record _ _ live.tables
+  exact history' live.ready ok lim log picked pc f mem
 
 #print axioms coordinates'
+#print axioms live_history'
 #print axioms low_of_pick
 #print axioms history'
 

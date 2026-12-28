@@ -2470,6 +2470,7 @@ globs = [
   "HT3LiveSeekTriple",
   "HT3LiveSeekTripleSpan",
   "HT3LiveSiblingPersistent",
+  "HT3LiveSiblingUpper",
   "HT3LiveSlotSeekSpan",
   "HT3LiveTableFinish",
   "HT3LiveTableStart",
