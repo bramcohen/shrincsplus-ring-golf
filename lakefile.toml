@@ -2246,6 +2246,7 @@ globs = [
   "HT3LazyFirstPreserves",
   "HT3LazyFirstSlot",
   "HT3LazyHitBlocks",
+  "HT3LazyHitRun",
   "HT3LazyOutputCaller",
   "HT3LazyOutputNext",
   "HT3LazyOutputNode",
