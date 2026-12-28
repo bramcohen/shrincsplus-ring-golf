@@ -2278,6 +2278,7 @@ globs = [
   "HT3LazyJoin32StartClean",
   "HT3LazyJoin65CallerClean",
   "HT3LazyJoin65NodeClean",
+  "HT3LazyJoin65Slot",
   "HT3LazyJoin65StartClean",
   "HT3LazyMiss64CallerClean",
   "HT3LazyMiss64List",
