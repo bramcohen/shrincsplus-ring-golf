@@ -2481,6 +2481,7 @@ globs = [
   "HT3LiveTipTreeApart",
   "HT3LiveTipTriple",
   "HT3LiveTipTripleExact",
+  "HT3LiveTwinExitKeep",
   "HT3LiveTwinFlagApart",
   "HT3LiveTwinFreshFlagApart",
   "HT3LiveTwinHitKeep",
