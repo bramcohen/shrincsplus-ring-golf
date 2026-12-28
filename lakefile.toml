@@ -2131,6 +2131,7 @@ globs = [
   "HT3FinalWalk2752",
   "HT3FirstEntry2752",
   "HT3FirstReturn2752",
+  "HT3FrameAddrRoundtrip",
   "HT3FrameFiveKeygen2752",
   "HT3FrameFiveLayout2752",
   "HT3FrameFiveSeek2752",
