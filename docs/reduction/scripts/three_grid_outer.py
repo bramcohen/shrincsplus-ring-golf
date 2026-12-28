@@ -36,7 +36,8 @@ def selected(full, direct):
     return out
 
 
-def step(d, st, matrices, *, choose=False, held=None, named=False, sample_weight=False):
+def step(d, st, matrices, *, choose=False, held=None, named=False, sample_weight=False,
+         cut=28, labels=14, refund=REFUND):
     """Return ordinary states and states with a distinguished outer still held."""
     ordinary, slots = matrices
     if choose:
@@ -44,7 +45,7 @@ def step(d, st, matrices, *, choose=False, held=None, named=False, sample_weight
     group = Counter()
     for (e, l, u, x, y, z, h, denied), v in st.items():
         for a, b, c, r, t, w in V.terms(u, x, y):
-            m = up(v*w, *REFUND[a-b-c])
+            m = up(v*w, *refund[a-b-c])
             left_x = x-b
             if b+c > 2:
                 m <<= b+c
@@ -63,7 +64,7 @@ def step(d, st, matrices, *, choose=False, held=None, named=False, sample_weight
                 group[e,l,a,b,c,r,t,z,h,denied,held is not None] += m
                 if held is not None and d >= held+8:
                     cost = 4 if d <= held+12 else 1
-                    group[e,l,a+1,b,c,r,t,z,h,denied,False] += up(m*cost,*REFUND[1])
+                    group[e,l,a+1,b,c,r,t,z,h,denied,False] += up(m*cost,*refund[1])
 
     out = Counter(), Counter()
     for (e,l,a,b,c,u,x,y,h,denied,keep), v in group.items():
@@ -71,18 +72,18 @@ def step(d, st, matrices, *, choose=False, held=None, named=False, sample_weight
         for f,k,r,g,w in mat:
             amt = up(v,w,S)
             z = l+a-k-r-g
-            if d == 24:
+            if d == cut-4:
                 assert not f
                 out[keep][k,h+r,g+denied,u,x] += amt
-            elif d == 16:
+            elif d == cut-12:
                 for m,uu,xx,yy in U.sample(u,x,y,g):
                     weight = (u-uu)+4*(x-xx) if sample_weight else 1
                     if weight:
-                        out[keep][f,k,uu,xx,yy,z,h+r,0] += up(amt,m*weight,364)
+                        out[keep][f,k,uu,xx,yy,z,h+r,0] += up(amt,m*weight,comb(labels,3))
                 if keep and g < 3:
                     cost = 4 if choose else 1
                     for m,uu,xx,yy in U.sample(u,x,y,g+1):
-                        out[0][f,k,uu,xx,yy,z,h+r,0] += up(amt,m*cost,364)
+                        out[0][f,k,uu,xx,yy,z,h+r,0] += up(amt,m*cost,comb(labels,3))
             else:
                 out[keep][f,k,u,x,y,z,h+r,g] += amt
     return out

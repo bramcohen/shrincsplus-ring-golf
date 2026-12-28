@@ -2,16 +2,17 @@
 from fractions import Fraction as Q
 
 
-def idle_cap():
+def idle_cap(cut=28):
     def sites(n):
         return (n+2048)//2049
 
     cap = Q(1)
-    for v in range(7, 28):
+    for v in range(7, cut):
         lower = (16 << v)//2049 - sites(1 << v)
         earlier = sum(2*sites(16 << i)*sites(1 << (v-i)) for i in range(7, v-9))
         cap -= Q(3*max(0, lower-earlier), 30 << v)
-    assert cap == Q(1324368767, 1342177280)
+    if cut==28:
+        assert cap == Q(1324368767, 1342177280)
     return cap
 
 

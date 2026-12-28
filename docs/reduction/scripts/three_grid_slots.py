@@ -15,15 +15,16 @@ spec.loader.exec_module(V)
 U, S = V.U, V.S
 
 
-def matrix(worker, d, direct):
-    r, den, data = U.atoms(d, False, True, True, d == 20, slots=True, direct=direct)
-    n = 14 if d < 20 else 11
+def matrix(worker, d, direct, cut=28):
+    r, den, data = U.atoms(d, False, True, True, d == cut-8, slots=True, direct=direct, cut=cut)
+    n = 14 if d < cut-8 else 11
     print('slots', d, len(data), flush=True)
-    print(n, len(data), d, file=worker.stdin)
+    # The multiplier selects four outputs by the word code 20.
+    print(n, len(data), d+28-cut, file=worker.stdin)
     for row, counts in data:
-        # Only word 20 needs all four output variables. At 16 and 24
-        # put the special count into the otherwise unused second variable.
-        if d in (16, 24):
+        # Only the penultimate word needs all four outputs. At the
+        # sampling and final words move the special count to column two.
+        if d in (cut-12, cut-4):
             row = tuple(row[i + j] for i in range(0, 16, 4) for j in (0, 3, 2, 1))
         print(*row, *counts, file=worker.stdin)
     worker.stdin.flush()
@@ -33,7 +34,7 @@ def matrix(worker, d, direct):
             return out
         j, l, a, b, c, k, h, g, num = map(int, line.split())
         q = r * den**(l + a + b + c)
-        if d in (16, 24):
+        if d in (cut-12, cut-4):
             h, g = g, h
         out[j // 4, l, a + b + c, b, c].append((j % 4, k, h, g, (num * S + q - 1) // q))
     raise RuntimeError(worker.wait())
@@ -45,7 +46,7 @@ def terms(u, x, y):
             for a in range(u+1) for b in range(x+1) for c in range(y+1)]
 
 
-def evolve(d, st, ordinary, slots, limit=2, drop=False, omit='', boundary=20):
+def evolve(d, st, ordinary, slots, limit=2, drop=False, omit='', boundary=20, cut=28, labels=14):
     group = Counter()
     for (e, l, u, x, y, z, h, denied), v in st.items():
         for a, b, c, r, t, w in terms(u, x, y):
@@ -61,10 +62,10 @@ def evolve(d, st, ordinary, slots, limit=2, drop=False, omit='', boundary=20):
     for (e, l, a, b, c, u, x, y, h, denied), v in group.items():
         mat = slots[d][e, l, a, b, c] if b+c else ordinary[d][e, l, a]
         for f, k, r, g, w in mat:
-            if boundary < 20 and d == 16 and g:
+            if boundary < cut-8 and d == cut-12 and g:
                 continue
             val = (v * w + S - 1) // S
-            if d == 24:
+            if d == cut-4:
                 assert not f
                 out[k, h+r, denied+g, u, x] += val
             else:
@@ -72,11 +73,12 @@ def evolve(d, st, ordinary, slots, limit=2, drop=False, omit='', boundary=20):
     if d + 4 != boundary:
         return out
     result = Counter()
+    denom = comb(labels,3)
     for (e, l, u, x, y, z, h, g), v in out.items():
         # At an earlier boundary all resting cohorts are eligible.
-        for i in range(1 if boundary == 20 else min(3, z)+1):
+        for i in range(1 if boundary == cut-8 else min(3, z)+1):
             for m, u0, x0, y0 in U.sample(u, x, y, g+i):
-                result[e, l, u0, x0, y0, z-i, h, 0] += (m * comb(z, i) * v + 363) // 364
+                result[e, l, u0, x0, y0, z-i, h, 0] += (m * comb(z, i) * v + denom - 1) // denom
     return result
 
 
@@ -116,17 +118,17 @@ def run(ordinary, slots, tables, direct, pilot=False):
             report('omit '+omit, base, V.closing(tables, omit=omit))
 
 
-def build(direct):
+def build(direct, cut=28):
     with tempfile.TemporaryDirectory() as tmp:
         exe = str(Path(tmp) / 'pairs')
         src = str(Path(U.__file__).with_suffix('.cpp'))
         subprocess.run(['c++', '-O3', '-std=c++17', '-isystem', '/opt/homebrew/include', '-L/opt/homebrew/lib',
                         src, '-lgmpxx', '-lgmp', '-o', exe], check=True)
         with U.P.M.processor(exe) as worker:
-            ordinary = {d: U.mat(worker, d, False, True, True, d == 20, direct=direct)
-                        for d in range(0, 28, 4)}
+            ordinary = {d: U.mat(worker, d, False, True, True, d == cut-8, direct=direct, cut=cut)
+                        for d in range(0, cut, 4)}
         with subprocess.Popen([exe, '--slots'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as worker:
-            slots = {d: matrix(worker, d, direct) for d in range(8, 28, 4)}
+            slots = {d: matrix(worker, d, direct, cut) for d in range(8, cut, 4)}
     return ordinary, slots
 
 

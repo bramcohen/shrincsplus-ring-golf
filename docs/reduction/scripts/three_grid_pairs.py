@@ -95,6 +95,14 @@ def paths_at(d, silent=False, reserve=False, wide_cap=4, cut=28):
     # the active count for returns at 16 and special for denied A at 20.
 
     def exit(t, x, wide=False):
+        if cut in (20, 24):
+            if d == cut-12:
+                return (x, 0, 0, x*marker(t+28-cut,wide))
+            if d == cut-8 and t != cut-5:
+                return (x, x/512, 0, 0)
+            if d >= cut-8:
+                return (x, 0, 0, x/512)
+            return (x, 0, 0, 0)
         if cut == 12:
             if d == 0:
                 return (x, 0, 0, x * marker(t + 16, wide))
@@ -206,10 +214,10 @@ def atoms(d, extra, silent=False, sharp=False, reserve=False, wide_cap=4, slots=
 
 def mat(worker, d, extra, silent=False, sharp=False, reserve=False, wide_cap=4, direct=False, cut=28):
     r, den, data = atoms(d, extra, silent, sharp, reserve, wide_cap, direct=direct, cut=cut)
-    assert cut in (12, 28)
+    assert cut in (12, 20, 24, 28)
     n = 14 if d < cut - 8 else 11
     print(d, extra, len(data), flush=True)
-    print(n, len(data), 3 if d == cut - 12 else n if reserve or d == 24 or (cut == 12 and d == 4) else 0, file=worker.stdin)
+    print(n, len(data), 3 if d == cut - 12 else n if reserve or d == cut-4 or (cut == 12 and d == 4) else 0, file=worker.stdin)
     for v, w in data:
         print(*v, *w, file=worker.stdin)
     worker.stdin.flush()
