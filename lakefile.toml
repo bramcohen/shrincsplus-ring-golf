@@ -2640,6 +2640,7 @@ globs = [
   "HT3LiveThirdEntryOriginal",
   "HT3LiveThirdEntryRightLabel",
   "HT3LiveThirdEntrySafe",
+  "HT3LiveThirdEntrySavedDraw",
   "HT3LiveThirdExitFinish",
   "HT3LiveThirdExitFrame",
   "HT3LiveThirdExitMode",
