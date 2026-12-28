@@ -1,0 +1,164 @@
+diff --git a/docs/reduction/KeygenScanMoment.md b/docs/reduction/KeygenScanMoment.md
+index 2ead8bb..ae07b7a 100644
+--- a/docs/reduction/KeygenScanMoment.md
++++ b/docs/reduction/KeygenScanMoment.md
+@@ -4,10 +4,10 @@ This note covers the `cost` input of [KeyEvidence2752](KeyEvidence2752.md), row
+
+     𝔼 g, z ^ compBlocks (extend (table sk) ∅ g) (plan.tree sk) ≤ z ^ 395260,   z = blockRate BUDGET_KEYGEN = 2^(16/395263).
+
+-It gives the measurement, what the scan is, the distribution facts that have a closed form, the
+-moment against its allowance, and what a Lean proof still needs. Most of the math stage is
+-already in Lean as `Allowance.search_price` ([KeygenPrice2752](../KeygenPrice2752.md#full-ht3-sample)).
+-What is open is the comparison of the image's scan with that sample.
++The independent sample has a proved price (`Allowance.search_price` in
++[KeygenPrice2752](../KeygenPrice2752.md#full-ht3-sample)). Lean also compares the
++`scanFull` model with that sample. [Section 4](#4-what-a-lean-proof-needs) lists the
++machine hypotheses needed to apply this result to the image.
+
+ ## Where 395,260 comes from
+
+@@ -43,11 +43,9 @@ runner's 395,523 blocks. The keys are `Random(1000 + k).randbytes(32)` for k = 0
+ | E[z^scan] / z^14537 | 0.98877 (bootstrap 95 % CI 0.9843 – 0.9931) |
+ | slack | 402.5 blocks |
+
+-The test key (395,523) sits above the mean. A uniform bound such as `B₁ + B₂ ≤ 395260` is false,
+-but the moment holds by about five standard errors.
+-
+-For a fixed `sk` and uniform `g`, the answers to distinct queries are iid uniform, so the law of
+-`N` does not depend on `sk`. Varying `sk` under one fixed hash samples that single law.
++The test key uses 395,520 tree blocks, so a uniform bound of 395,260 is false.
++Varying the key under one fixed hash gives an empirical check. The theorem fixes
++the key and averages over a uniform table of answers.
+
+ ## 1. What the scan is
+
+@@ -82,10 +80,16 @@ The scan is a lazy merge over a heap of 411 joins (positions 1 … 411) above 41
+ | 206–255 | 1 | 14 |
+ | 256–411 | 1 | 13 |
+
+-Every output is a fresh hash of a distinct query, so in the random-oracle model each level's
+-labels are iid uniform and independent of how the level below was matched. The modulus-one
+-joins are deterministic. With m = 1 every cross pair matches, so a join of two tips reaches
+-13 outputs after reading 4 + 4 entries. The randomness is all at positions 1 … 102.
++The sample uses independent uniform 120-bit values below the root. At the root
++it stores just the 19-bit labels. The comparison supplies the other 101 bits
++independently when it needs full values.
++Reducing modulo 56 gives residues 0 through 7 one extra preimage each, since
++`2^120 mod 56 = 8`. All other moduli in the table divide `2^120`. With m = 1
++every cross pair matches, so two tips supply 13 pairs after 4 + 4 reads.
++
++The image may repeat a query, in which case it gets the same answer. The comparison
++in [Section 4](#4-what-a-lean-proof-needs) follows the first pass only up to its
++stopping point on good draws. It charges a separate bound for shortages and ties.
+
+ ## 2. Distribution
+
+@@ -94,10 +98,16 @@ child prefix lengths needed to collect k equal-label pairs, and these depths nes
+ random levels. A product of per-level closed forms is too loose (see the stacking comparison in
+ [KeygenPrice2752](../KeygenPrice2752.md#grouping-the-all-match-levels): 9,283 against 7,300).
+
+-**The root does have a closed form.** With iid uniform labels modulo d = 2^19, after n complete
+-rounds there are n² cross pairs. The probability of no match is about `exp(−n²/d)`, a Rayleigh law
+-for the round count. The expected total root reads are about `sqrt(π d) = 1,283`; measured: 1,269.4.
+-Lean has a proved majorant: after n complete rounds the probability of still needing a read is at most
++**The root has an exact tail formula.** In the sample, let R be the number of root reads
++and d = 2^19. For r < 2 · 7183 let n = floor(r/2). Expose n labels on one side of the
++independent tapes. If these occupy U distinct residues, all r − n labels
++of the other side must miss those U residues to require another read. Thus
++
++    Pr(R > r) = E[(1 − U/d)^(r−n)].
++
++After n complete rounds the Rayleigh approximation gives `exp(−n²/d)` for this tail
++and about `sqrt(π d) = 1,283` for the mean read count. The measurement gave 1,269.4.
++Lean proves that after n complete rounds the probability of still needing a read is at most
+ `((d² + n²)/(d (d + n)))^n` (`TopReadTail`), and `RootRead.root_moment` proves E[z^s] ≤ z^1293.
+
+ **The root drives the spread.** Regressing the scan on the root reads gives a slope of 2.40 blocks per
+@@ -122,42 +132,52 @@ certificate checks piecewise lines in the pair count against the alternating sca
+
+ **Convexity term.** The premium `log_z E[z^scan] − E[scan]` is 36.7 blocks, computed exactly from the
+ samples. The normal approximation `(ln 2 · λ · sd)² / (2 ln 2 · λ)`, with λ = 16/395263, gives 36.6.
+-So the moment needs the scan mean to be at most `14,537 − 36.7 = 14,500.3`. The measured mean is
+-14,097.9.
++At that measured premium the largest admissible mean would be `14,537 − 36.7 = 14,500.3`.
++The measured mean is 14,097.9.
+
+-The proved bound leaves 18 blocks, which is the comparison allowance in `Allowance.permit`
+-(`Search.Permit Search.prefixCost 18 numerator`). The true law leaves about 400. A tighter
+-certificate could recover part of that difference, if the comparison ever needs more than 18 blocks.
++The proved bound leaves 18 whole blocks for the comparison in `Allowance.permit`
++(`Search.Permit Search.prefixCost 18 numerator`). The measured margin of about 400
++blocks plays no part in the proof.
+
+ ## 4. What a Lean proof needs
+
+-The counting and composition are proved for the independent sample:
+-
+-* per round at the root, the no-match probability as a counting bound over label tables
+-  (`TopReadTail`, `RootRead.root_moment`);
+-* per join, `Paid.moment` / `TopAllowanceBound`: for every demand t, the expected z^(2s) over
+-  uniform residue lists is at most an affine line in the pair count, including the excess matches
+-  on the last read and the reduction modulo 56 (`TopChildRaw`, `TopAllowanceSample`);
+-* composition over the heap and the root (`TopAllowanceLayers`, `TopAllowanceRoot`), then
+-  `search_price`, `masked` (projection to the sample with exceptional draws zeroed) and `permit`.
+-
+-`Local.allowance_budget` (`src/TopAllowanceBudget.lean`) turns these into
+-`s.budgetMoment sk .keygen BUDGET_KEYGEN ≤ 2^16`. Its open inputs are the comparison with the
+-image:
+-
+-1. `path : Local s b d sk` and `fits`: the keygen machine paths and cycle bound. On the
+-   KeyEvidence route the front and tails are now in Lean per branch (`Branch.launchAt0`, the
+-   `tailAt_of_*` lemmas); the middle is open.
+-2. `model : d.tree sk = Top.root scan sk`: the plan's tree is the Lean scan model.
+-3. `covers`, `split`, `x`, `sample`: the table covers the tree's footprint, the answer space
+-   splits into the sample and padding, and each site has fresh draws.
+-4. `usual`: on good draws, `Top.scanBlocks ≤ 18 + reads`. The image's lazy scan, including any
+-   switch to batch completion and the filtering of equal full values, costs at most the sample's
+-   reads plus 18.
+-5. `rare` and `cap`: off the good draws, an exceptional event (a site shortage, or two equal full
+-   values in one site) with probability at most `717/2^142 + 411/2^89`. The scan is then at most
+-   `412 + 18 + twoPass` (two passes over both child lists, 119,140).
+-
+-`Search.tree_cost` gives the same table moment in the form of `KeyEvidence.cost`, which is the
+-input of `keyEvidenceOfCost`, under the same comparison hypotheses. Either way the open work is
+-items 2–5. No new probability estimate is needed.
++Lean proves the following bounds for the independent sample.
++
++* At the root a count of label tables bounds the no-match probability in each round
++  (`TopReadTail`, `RootRead.root_moment`).
++* At each join, `Paid.moment` and `TopAllowanceBound` bound the expected z^(2s) over
++  the sample lists by an affine line in the pair count for each demand t. This includes
++  excess matches on the last read and reduction modulo 56 (`TopChildRaw`, `TopAllowanceSample`).
++* `TopAllowanceLayers` and `TopAllowanceRoot` compose the bounds over the heap and the
++  root. This gives `search_price`, `masked` (projection to the sample with exceptional
++  draws zeroed) and `permit`.
++
++`Local.allowance_budget` in [TopAllowanceBudget](../../src/TopAllowanceBudget.lean)
++takes a comparison as an input. For `Top.root scanFull sk`,
++[`Keygen.keygen_budget`](../../src/Top2752ScanUsual.lean) supplies it as follows.
++
++1. Use the tree footprint together with `Dscan` as the table domain.
++   [`swapSplit`](../../src/Top2752ScanSwap.lean) splits the padded table.
++   [`draws` and `sampleEquiv`](../../src/Top2752ScanOmega.lean) give the 411 site
++   draws and the independent sample projection.
++2. On draws with no shortage or tie at any site,
++   [`firstPass_swap`](../../src/Top2752ScanFed.lean) gives a picked pair and
++   the sample read count. No recovery is needed. This yields
++   [`usual`](../../src/Top2752ScanUsual.lean), the bound `scanBlocks ≤ 18 + reads`.
++3. A shortage or two equal full 120-bit values within one site is exceptional.
++   Equality of residues alone does not count. The probability is at most
++   `717/2^142 + 411/2^89` by [`exceptional_le`](../../src/KeygenSearchCharge.lean).
++   [`scanFull_blocks`](../../src/Top2752ScanBlocks.lean) bounds the scan for
++   every hash by `412 + 18 + twoPass`, with `twoPass = 119140`.
++
++The remaining arguments to `Keygen.keygen_budget` are the machine path
++`path : Local s b d sk`, the cycle bound `fits : b.bound < CYCLE_LIMIT` and
++the model equation `d.tree sk = Top.root scanFull sk`. For the image's
++narrowed pair, [`keygen_moment_of_tie`](../../src/Top2752KeygenTie.lean)
++uses the mapped version. It takes a `Tie sk`, the step bound `hm` and
++the cycle bound `fits` and concludes the keygen budget moment is at most `2^16`.
++
++For the table moment in row 9, [`Search.tree_cost`](../../src/KeygenSearchBudget.lean)
++takes the corresponding bounds on the tree cost, the masked price and the permit.
++Instantiating that interface requires matching the plan and the table to the
++comparison above.
