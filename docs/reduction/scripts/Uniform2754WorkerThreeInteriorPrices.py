@@ -36,7 +36,7 @@ class Prices(NamedTuple):
     guard: tuple
 
 
-def rates(u, q, e, j, triple):
+def rates(u, q, e, j, triple, *, cover_price=P.price):
     assert 4 <= q <= 28 and 1 <= j <= 27
     cover = P.F.coverage(q)
     assert min(cover) > 0
@@ -94,7 +94,7 @@ def rates(u, q, e, j, triple):
                 fee = ceildiv(max(v) * count * COST, UNIT)
             elif t <= 35:
                 x = (v[9],) + tuple(max(v[9 - i], v[10 - i]) for i in range(1, 8))
-                a, fee = P.price(q, cover[t], tuple(max(U, y) for y in v[:2] + x))
+                a, fee = cover_price(q, cover[t], tuple(max(U, y) for y in v[:2] + x))
             else:
                 fee = P.complete(44 - t, max(v[2:])) + ceildiv(sum(v[:2]) * COST, UNIT)
             if t <= 35:
