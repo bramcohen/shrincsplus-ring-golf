@@ -2452,6 +2452,7 @@ globs = [
   "HT3LiveFourthExitSiblingRead",
   "HT3LiveFourthMode",
   "HT3LiveFourthNonroot",
+  "HT3LiveFourthParentRead",
   "HT3LiveFourthRoot",
   "HT3LiveFourthScanBefore",
   "HT3LiveFourthSiblingRead",
