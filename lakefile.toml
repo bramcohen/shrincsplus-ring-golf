@@ -2638,6 +2638,7 @@ globs = [
   "HT3LiveTableFinish",
   "HT3LiveTableStart",
   "HT3LiveThirdEntryOriginal",
+  "HT3LiveThirdEntryRightLabel",
   "HT3LiveThirdEntrySafe",
   "HT3LiveThirdExitFinish",
   "HT3LiveThirdExitFrame",
