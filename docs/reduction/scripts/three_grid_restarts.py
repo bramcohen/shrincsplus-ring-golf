@@ -55,7 +55,7 @@ def matrix(worker, d, j, index, e):
     ranks = [(m, B.hits(name, x)) for x, m in words.items()]
     radix = sum(words.values())
     miss, demand, pair = 0, 15, 0
-    if d:
+    if d or j==3:
         miss = 1 << (j-d)
         demand ^= miss
         if e:

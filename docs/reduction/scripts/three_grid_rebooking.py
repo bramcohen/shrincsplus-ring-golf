@@ -37,9 +37,10 @@ def tables(i,cut):
     return result
 
 
-def opening(i,cut,mats):
+def opening(i,cut,mats,index=0):
+    w = 16<<index
     n = i+4
-    st = Counter({(0,l,n-l,0,0,0,0,0):ceil(Q(comb(n,l)*15**(n-l)*S,16**n))
+    st = Counter({(0,l,n-l,0,0,0,0,0):ceil(Q(comb(n,l)*(w-1)**(n-l)*S,w**n))
                   for l in range(1,n+1)})
     for d in range(0,cut,4):
         st = V.evolve(d,st,*mats,cut=cut,boundary=cut-8,labels=n)
@@ -47,7 +48,12 @@ def opening(i,cut,mats):
 
 
 def names(cut):
-    if cut == 20:
+    if cut==28:
+        # At 28 retain the single-site and near accounts of Outer.
+        return Counter({(l,m-l,0):comb(m,l)*v for m,v in
+                        sum((U.roles(s,True,True) for s in range(3)),Counter()).items()
+                        for l in range(m+1)})
+    if cut <= 20:
         return F.named()
     assert cut == 24
     # At the terminal site 36 test every site, including lag two.
@@ -66,9 +72,9 @@ def names(cut):
     return result
 
 
-def charge(i,cut,groups,ts,idle=Q(1)):
+def charge(i,cut,groups,ts,idle=Q(1),index=0):
     named = names(cut)
-    old = F.PEAK + max(sum(U.prim(v) for v in range(7,cut)),
+    old = F.PEAK + max(sum(U.prim(v) for v in range(7,cut))+Q(index,1920),
                        sum(Q(1<<max(0,11-d),2048) for d in range(9,cut-1)))/512
     young = Q(6,2048*512)
     rates = [(1,1,Q(1,4),Q(1,4)),(0,1,1,Q(1,4)),(old/idle,)*4,
@@ -103,16 +109,17 @@ def charge(i,cut,groups,ts,idle=Q(1)):
         return value
     pay = sum(v*settle(held,*key) for held,end in groups for key,v in end.items())
     close.cache_clear()
-    return U.P.rows.weight(i,0)*U.P.rows.unit_cap(0)*perm(i+4,3)*Q(pay,2048**3*S*S)
+    return U.P.rows.weight(i,index)*U.P.rows.unit_cap(index)*perm(i+4,3)*Q(pay,2048**3*S*S)
 
 
-def split(i,cut,full,direct,idle=Q(1)):
+def split(i,cut,full,direct,idle=Q(1),index=0):
+    w = 16<<index
     n = i+4
     refund = [(idle.denominator**j,idle.numerator**j) for j in range(n+1)]
     step = partial(O.step,cut=cut,labels=n,refund=refund)
     hit = tuple({d:O.selected(ms[d],ns[d]) for d in ms if d}
                 for ms,ns in zip(full,direct))
-    zero = Counter({(0,l,n-l,0,0,0,0,0):ceil(Q(comb(n,l)*15**(n-l)*S,16**n)*idle**(n-3-l))
+    zero = Counter({(0,l,n-l,0,0,0,0,0):ceil(Q(comb(n,l)*(w-1)**(n-l)*S,w**n)*idle**(n-3-l))
                     for l in range(1,n+1)})
     one,many = Counter(),Counter()
     before = {}
