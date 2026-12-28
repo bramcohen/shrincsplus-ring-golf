@@ -2417,6 +2417,7 @@ globs = [
   "HT3LiveBufferLow",
   "HT3LiveBufferNat",
   "HT3LiveBufferRoundtrip",
+  "HT3LiveCrossLink",
   "HT3LiveCrossLinkApart",
   "HT3LiveCrossStartApart",
   "HT3LiveExitFinishWord",
