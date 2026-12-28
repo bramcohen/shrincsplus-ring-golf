@@ -4027,6 +4027,7 @@ globs = [
   "SignOwnerFreshDispatchKeep",
   "SignOwnerFreshLength",
   "SignOwnerFreshLinkKeep",
+  "SignOwnerFreshVisitLink",
   "SignOwnerFunded",
   "SignOwnerHead",
   "SignOwnerInnerRows",
