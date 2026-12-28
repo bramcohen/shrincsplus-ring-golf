@@ -2448,6 +2448,7 @@ globs = [
   "HT3LiveFirstPairUpper",
   "HT3LiveFourthExitSiblingRead",
   "HT3LiveFourthNonroot",
+  "HT3LiveFourthRecordLabel",
   "HT3LiveFourthRoot",
   "HT3LiveFourthSiblingRead",
   "HT3LiveFreshPersistentRegs",
