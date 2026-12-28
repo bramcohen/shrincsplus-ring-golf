@@ -2468,6 +2468,7 @@ globs = [
   "HT3LiveFourthParentRead",
   "HT3LiveFourthRecordLabel",
   "HT3LiveFourthRecordMove",
+  "HT3LiveFourthReturnStart",
   "HT3LiveFourthRoot",
   "HT3LiveFourthScanBefore",
   "HT3LiveFourthSiblingRead",
