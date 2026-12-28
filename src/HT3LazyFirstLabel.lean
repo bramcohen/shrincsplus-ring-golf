@@ -19,7 +19,7 @@ theorem Returned.first_label (b : Returned m h s u t v z a w 0 1 i) (o : Output 
     TopSeek.label z (word u (addr a.j) 0) = 0 := by
   have hrec := b.append.record.label
   rw [Nat.mod_one] at hrec
-  have clear : extractWord32 (z.getMem (TopHash.slot t + 24)) 0 = 0 :=
+  have clear : extractWord32 (z.getMem (TopHash.slot t + 24#64)) 0 = 0 :=
     BitVec.eq_of_toNat_eq hrec
   rw [← b.slot_before o]
   change (extractWord32 (z.getMem (TopHash.slot t + alignToDword (BitVec.ofNat 64 24)))
