@@ -2458,6 +2458,7 @@ globs = [
   "HT3LiveFirstPairSafe",
   "HT3LiveFirstPairUpper",
   "HT3LiveFourthEmptySteps",
+  "HT3LiveFourthEntryRun",
   "HT3LiveFourthExitDrawnSpan",
   "HT3LiveFourthExitFinish",
   "HT3LiveFourthExitFrame",
