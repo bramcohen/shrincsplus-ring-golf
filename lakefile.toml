@@ -2440,6 +2440,7 @@ globs = [
   "HT3LiveOpenEndBound",
   "HT3LiveOpenFinish",
   "HT3LiveRightExitFrame",
+  "HT3LiveRightExitSiblingAddress",
   "HT3LiveRightSavedMode",
   "HT3LiveRightSourceParent",
   "HT3LiveRowLeft",
