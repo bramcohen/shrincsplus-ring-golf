@@ -3325,6 +3325,7 @@ globs = [
   "SignOwnerRetry",
   "SignOwnerReturned",
   "SignOwnerRevisitChildren",
+  "SignOwnerRevisitObserved",
   "SignOwnerRevisitRecords",
   "SignOwnerRightLinks",
   "SignOwnerRootCaller",
