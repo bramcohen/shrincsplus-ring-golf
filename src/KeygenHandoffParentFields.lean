@@ -9,7 +9,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open HT3.Launch
-open Frames (addr)
+open HT3.Frames (addr)
 open TopSeek (word word_eq_getWord32)
 set_option autoImplicit false
 set_option maxRecDepth 16000
