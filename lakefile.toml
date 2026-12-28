@@ -2565,6 +2565,7 @@ globs = [
   "HT3LiveSecondPairReady",
   "HT3LiveSecondPairRightSpan",
   "HT3LiveSecondPairRoot",
+  "HT3LiveSecondPairSlot",
   "HT3LiveSecondPairStart",
   "HT3LiveSecondPendingLabel",
   "HT3LiveSecondReturnCursorRead",
