@@ -2256,6 +2256,7 @@ globs = [
   "HT3LazyOutputNode",
   "HT3LazyOutputRestore",
   "HT3LazyOutputSpace",
+  "HT3LazyPair261Survives130",
   "HT3LazyRight64Keep",
   "HT3LazyRightCallerClean",
   "HT3LazyRightFound",
