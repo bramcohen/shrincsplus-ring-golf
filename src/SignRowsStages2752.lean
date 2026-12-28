@@ -11,12 +11,12 @@ image facts as named hypotheses.
 * `compose_eval`: the run of `compose S p` against a table is `outcome`, read off the four stage
   results `r3 r2 r1 r0` (each run on the carry of the one above).
 * `staged S p L x`: the stage results on the painted tapes, as a `Staged`. Under (I2) (`Local`:
-  each stage queries only its own and upper regions and the lock) it is `Ordered`
-  (`local_ordered`), so with (I3) (`Apart`) it is a `Visit4` over the blocks (`rows_visit`).
-* Lemma C: `replay3`, `replay2`, `replay1`. Under (I4) (a stage program at `p` is the one at an
-  earlier record `q` sharing its address) and with `q`'s cells locked, the stage results at `p` on
-  every painted tape are `q`'s at the table. `passed`: a record that failed at stage `st` passed
-  every stage above `st`, so `replayed_ok` makes those stages succeed at `p` on every redraw.
+  each stage, the owner included, queries only its own and upper regions and the lock) it is
+  `Ordered` (`local_ordered`), so with (I3) (`Apart`) it is a `Visit4` over the blocks
+  (`rows_visit`). The owner reads no `Rest` (`local_owner`).
+* Lemma C is in `SignRowsReplay2752`. It replays only the success flags and the carries, never
+  whole stage programs: a replayed stage reads the lower marked leaf, so its marks, machine state
+  and next carry depend on the lower address.
 -/
 set_option autoImplicit false
 
@@ -117,10 +117,12 @@ def staged : Staged Query (BitVec 256) (Stage ⊕ Out) where
 
 /-- Image fact (I2) at `p`: each HT stage queries only its own and upper regions and the lock,
 on every painted tape and every carry. -/
-structure Local (R₃ R₂ R₁ : Finset Query) : Prop where
+structure Local (R₃ R₂ R₁ R₀ : Finset Query) : Prop where
   w3 : ∀ ω, Within (↑R₃ ∪ L) (paint L x ω) (S.s3 p)
   w2 : ∀ ω o, Within (↑R₃ ∪ ↑R₂ ∪ L) (paint L x ω) (S.s2 p o)
   w1 : ∀ ω o, Within (↑R₃ ∪ ↑R₂ ∪ ↑R₁ ∪ L) (paint L x ω) (S.s1 p o)
+  /-- the owner stage too: it reads only the four regions and the lock, never `Rest` -/
+  w0 : ∀ ω o, Within (↑R₃ ∪ ↑R₂ ∪ ↑R₁ ∪ ↑R₀ ∪ L) (paint L x ω) (S.s0 p o)
 
 variable {S p L x}
 
@@ -141,7 +143,7 @@ theorem agree_sub {α : Type} {S' T : Set Query} {h g : Hash} (e : ∀ q ∈ T, 
   (within_agree e oa (within_mono st oa w)).1
 
 /-- **Lemma A at `p`**: under (I2) the stage results are `Ordered`. -/
-theorem local_ordered {R₃ R₂ R₁ R₀ : Finset Query} (loc : S.Local p L x R₃ R₂ R₁) :
+theorem local_ordered {R₃ R₂ R₁ R₀ : Finset Query} (loc : S.Local p L x R₃ R₂ R₁ R₀) :
     (S.staged p L x).Ordered R₃ R₂ R₁ R₀ := by
   have e3 : ∀ ω ω', (∀ q ∈ (↑R₃ ∪ ↑R₂ ∪ ↑R₁ : Set Query), ω q = ω' q) →
       S.r3 (paint L x ω) p = S.r3 (paint L x ω') p := fun ω ω' a =>
@@ -176,63 +178,41 @@ theorem local_ordered {R₃ R₂ R₁ R₀ : Finset Query} (loc : S.Local p L x 
       d1 := fun ω ω' a => congrArg Prod.fst (e1 ω ω' a)
       ok1 := fun ω ω' a => congrArg (fun r => r.2.1) (e1 ω ω' a) }
 
+/-- **The owner reads only the four regions**: under (I2), the owner's debit and outcome depend on
+the redraw only through `R₃ ∪ R₂ ∪ R₁ ∪ R₀` (not through `Rest`), as `StageLaws.s0` needs. -/
+theorem local_owner {R₃ R₂ R₁ R₀ : Finset Query} (loc : S.Local p L x R₃ R₂ R₁ R₀) :
+    Reads (↑R₃ ∪ ↑R₂ ∪ ↑R₁ ∪ ↑R₀) (S.staged p L x).d0 ∧
+      Reads (↑R₃ ∪ ↑R₂ ∪ ↑R₁ ∪ ↑R₀) (S.staged p L x).ok0 := by
+  have e3 : ∀ ω ω', (∀ q ∈ (↑R₃ ∪ ↑R₂ ∪ ↑R₁ ∪ ↑R₀ : Set Query), ω q = ω' q) →
+      S.r3 (paint L x ω) p = S.r3 (paint L x ω') p := fun ω ω' a =>
+    agree_sub (paint_agree a) (fun q hq => by
+      simp only [Set.mem_union] at hq ⊢; tauto) (loc.w3 ω)
+  have e2 : ∀ ω ω', (∀ q ∈ (↑R₃ ∪ ↑R₂ ∪ ↑R₁ ∪ ↑R₀ : Set Query), ω q = ω' q) →
+      S.r2 (paint L x ω) p = S.r2 (paint L x ω') p := fun ω ω' a => by
+    unfold r2
+    rw [e3 ω ω' a]
+    exact agree_sub (paint_agree a) (fun q hq => by
+      simp only [Set.mem_union] at hq ⊢; tauto) (loc.w2 ω _)
+  have e1 : ∀ ω ω', (∀ q ∈ (↑R₃ ∪ ↑R₂ ∪ ↑R₁ ∪ ↑R₀ : Set Query), ω q = ω' q) →
+      S.r1 (paint L x ω) p = S.r1 (paint L x ω') p := fun ω ω' a => by
+    unfold r1
+    rw [e2 ω ω' a]
+    exact agree_sub (paint_agree a) (fun q hq => by
+      simp only [Set.mem_union] at hq ⊢; tauto) (loc.w1 ω _)
+  have e0 : ∀ ω ω', (∀ q ∈ (↑R₃ ∪ ↑R₂ ∪ ↑R₁ ∪ ↑R₀ : Set Query), ω q = ω' q) →
+      S.r0 (paint L x ω) p = S.r0 (paint L x ω') p := fun ω ω' a => by
+    unfold r0
+    rw [e1 ω ω' a]
+    exact agree_sub (paint_agree a) le_rfl (loc.w0 ω _)
+  exact ⟨fun ω ω' a => congrArg Prod.fst (e0 ω ω' a),
+    fun ω ω' a => congrArg (fun r => r.2.isSome) (e0 ω ω' a)⟩
+
 /-- **The four rows (d) at `p`**: under (I2) and (I3) the attempt is a `Visit4` over the blocks. -/
-theorem rows_visit {R₃ R₂ R₁ R₀ : Finset Query} (loc : S.Local p L x R₃ R₂ R₁)
+theorem rows_visit {R₃ R₂ R₁ R₀ : Finset Query} (loc : S.Local p L x R₃ R₂ R₁ R₀)
     (ap : Staged.Apart R₃ R₂ R₁ R₀) (ω : Query → BitVec 256) :
     ((S.staged p L x).visit (R₂ := R₂) (R₁ := R₁) (R₀ := R₀)).attempt (blocks R₂ R₁ R₀ ω) =
       (S.staged p L x).attempt ω :=
   Staged.visit_attempt _ (local_ordered (R₀ := R₀) loc) ap ω
-
-/-! ### Lemma C: the replayed stages -/
-
-variable {q : Place}
-
-theorem paint_on_lock (ω : Query → BitVec 256) : ∀ c ∈ L, x c = paint L x ω c :=
-  fun c hc => by unfold paint; rw [if_pos hc]
-
-/-- HT2 at `p` replays the record at `q`. -/
-theorem replay3 (a3 : S.s3 p = S.s3 q) (w3 : Within L x (S.s3 q)) (ω : Query → BitVec 256) :
-    S.r3 (paint L x ω) p = S.r3 x q := by
-  unfold r3
-  rw [a3]
-  exact (within_agree (paint_on_lock ω) _ w3).1.symm
-
-theorem replay2 (a3 : S.s3 p = S.s3 q) (a2 : S.s2 p = S.s2 q) (w3 : Within L x (S.s3 q))
-    (w2 : Within L x (S.s2 q (S.r3 x q).2.2)) (ω : Query → BitVec 256) :
-    S.r2 (paint L x ω) p = S.r2 x q := by
-  unfold r2
-  rw [replay3 a3 w3 ω, a2]
-  exact (within_agree (paint_on_lock ω) _ w2).1.symm
-
-theorem replay1 (a3 : S.s3 p = S.s3 q) (a2 : S.s2 p = S.s2 q) (a1 : S.s1 p = S.s1 q)
-    (w3 : Within L x (S.s3 q)) (w2 : Within L x (S.s2 q (S.r3 x q).2.2))
-    (w1 : Within L x (S.s1 q (S.r2 x q).2.2)) (ω : Query → BitVec 256) :
-    S.r1 (paint L x ω) p = S.r1 x q := by
-  unfold r1
-  rw [replay2 a3 a2 w3 w2 ω, a1]
-  exact (within_agree (paint_on_lock ω) _ w1).1.symm
-
-/-- **Lemma C**: a record at `q` that failed at `st`, with its upper stages' programs equal to
-`p`'s (I4) and their queries locked, makes every stage of `p` above `st` succeed, with `q`'s
-debit, on every redraw. -/
-theorem replayed_ok {st : Stage} (rec : S.outcome x q = Sum.inl st) (ω : Query → BitVec 256) :
-    (idx st < 3 → S.s3 p = S.s3 q → Within L x (S.s3 q) →
-      S.r3 (paint L x ω) p = S.r3 x q ∧ (S.r3 (paint L x ω) p).2.1 = true) ∧
-    (idx st < 2 → S.s3 p = S.s3 q → S.s2 p = S.s2 q → Within L x (S.s3 q) →
-      Within L x (S.s2 q (S.r3 x q).2.2) →
-      S.r2 (paint L x ω) p = S.r2 x q ∧ (S.r2 (paint L x ω) p).2.1 = true) ∧
-    (idx st < 1 → S.s3 p = S.s3 q → S.s2 p = S.s2 q → S.s1 p = S.s1 q →
-      Within L x (S.s3 q) → Within L x (S.s2 q (S.r3 x q).2.2) →
-      Within L x (S.s1 q (S.r2 x q).2.2) →
-      S.r1 (paint L x ω) p = S.r1 x q ∧ (S.r1 (paint L x ω) p).2.1 = true) := by
-  obtain ⟨k3, k2, k1⟩ := S.passed rec
-  refine ⟨fun lt a3 w3 => ?_, fun lt a3 a2 w3 w2 => ?_, fun lt a3 a2 a1 w3 w2 w1 => ?_⟩
-  · have e := replay3 a3 w3 ω
-    exact ⟨e, e ▸ k3 lt⟩
-  · have e := replay2 a3 a2 w3 w2 ω
-    exact ⟨e, e ▸ k2 lt⟩
-  · have e := replay1 a3 a2 a1 w3 w2 w1 ω
-    exact ⟨e, e ▸ k1 lt⟩
 
 end Stages
 end
@@ -241,6 +221,6 @@ end
 #print axioms Stages.passed
 #print axioms Stages.local_ordered
 #print axioms Stages.rows_visit
-#print axioms Stages.replayed_ok
+#print axioms Stages.local_owner
 
 end Uniform2752.SignRows
