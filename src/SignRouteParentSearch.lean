@@ -4,8 +4,8 @@ import SignRouteTipAtPair
 /-! Statement and proofs; built by the lead before landing.
 
 The lower search that starts at the first matched pair can run the insertion into the empty list of
-the parent first. The insertion costs one block, writes only the fresh record of the parent and the
-cursor frame of the parent, and keeps the offer counter, the caller link and the safe words.
+the parent first. The insertion costs one block. Its destination is the list slot of the parent, and it keeps the
+offer counter, the caller link and the safe words, which is stated as a transfer.
 Every resume state of the search after the insertion is still a resume state of the search. -/
 namespace Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
