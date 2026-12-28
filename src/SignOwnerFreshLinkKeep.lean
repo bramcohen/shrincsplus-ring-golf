@@ -24,8 +24,8 @@ theorem Result.parent_link_third {g : Owner.Height}
   · cases g <;> decide
   · cases g <;> decide
   · intro i eq
-    have range := (search_found eq).2.1
-    have key : ∀ g : Owner.Height, g.thirdList < (g.parentRecord + 16).toNat + 8 := by
+    have range := (search_found eq).1
+    have key : ∀ g : Owner.Height, (g.parentRecord + 16).toNat + 8 ≤ g.thirdList := by
       intro g; cases g <;> decide +kernel
     have k := key g
     omega
