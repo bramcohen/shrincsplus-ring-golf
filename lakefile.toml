@@ -5426,6 +5426,7 @@ globs = [
   "Uniform2752ImageLiveInstance",
   "Uniform2752InteriorFoldCases",
   "Uniform2752InteriorFoldJoint",
+  "Uniform2752InteriorFoldRecur",
   "Uniform2752InteriorFoldRows",
   "Uniform2752InteriorFoldSpill",
   "Uniform2752InteriorFoldSum",
