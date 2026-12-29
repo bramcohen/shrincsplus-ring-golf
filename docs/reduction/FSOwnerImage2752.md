@@ -237,6 +237,18 @@ updated bitmap and log invariants, the saved retry words and the
 two counters. It installs the failed stage and refreshed salt in
 the next state. The caller still supplies the transition to 0x1450.
 
+[Live'.failed](../../src/SignLogFailed2752.lean) joins the write to
+the retry decision. The old scan supplies room through its paid
+counter relation. The caller preserves the retry words, bitmaps and
+log through the failure site, and supplies the advanced counters
+there. The write preserves those counters and retry words.
+
+`Live'.refused` starts instead at any of the six status-four cuts
+with the saved values from §1. Both theorems give the failed visit's
+zero-HASH continuation, including rejection when a counter runs out.
+Reaching either starting point from the paid prologue remains a
+separate obligation.
+
 ## 4. Paid path and actual charge
 
 Keep the three old upper searches in the order HT2, HT1, HT0.
