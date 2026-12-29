@@ -74,7 +74,10 @@ structure Routed (z : Site) (s u : MachineState) (b : Bool) (y x : RowLabel)
 private theorem frame {a c : Word} (res : Scan.Result (z.enter s) t) :
     RegsPreserved [.x1,.x16,.x17,.x18,.x21,.x23] s (z.placed t a c) := by
   intro r hr
-  cases r <;> first | exact absurd hr (by decide) | exact res.regs _ (by decide)
+  have clean : r ∉ Scan.scratch := by
+    cases r <;> first | exact absurd hr (by decide) | decide
+  have keep := res.regs r clean
+  cases r <;> first | exact absurd hr (by decide) | exact keep
 
 theorem Loaded.route (a : Loaded z s b y ps d (x::xs)) {k : ℕ}
     (pre : Prefix image h z.cut (z.enter s) t k) (limit : k ≤ 13)
@@ -91,6 +94,7 @@ theorem Loaded.route (a : Loaded z s b y ps d (x::xs)) {k : ℕ}
     exact a.layout.ready.root
   have pc : t.pc = z.start := by
     rw [out.pc]
+    change (z.callPC + 4 + 20) &&& ~~~1#64 = z.start
     cases z with
     | lower l => cases l <;> rfl
     | owner l => cases l <;> rfl
@@ -100,12 +104,14 @@ theorem Loaded.route (a : Loaded z s b y ps d (x::xs)) {k : ℕ}
   · have nz : t.getReg .x14 ≠ 0 := fun e => Bool.false_ne_true (a.side.mpr (side.symm.trans e))
     let u := z.placed t p (t.getReg .x20)
     refine ⟨u,_,path.trans (right h pc root addr nz),by omega,rfl,
-      limbs (s := u) (x := x) (y := y) record current,frame out.out,p,qs,rfl,mem,?_,sel,tail⟩
+      limbs (s := u) (x := x) (y := y) record current,frame out.out,p,qs,rfl,mem,?_,sel,
+      ⟨tail.chain.keep rfl,tail.labels⟩⟩
     exact congrArg (fun q => (p,q)) reg
   · have eq := side.trans (a.side.mp rfl)
     let u := z.placed t (t.getReg .x20) p
     refine ⟨u,_,path.trans (left h pc root addr eq),by omega,rfl,
-      limbs (s := u) (x := y) (y := x) current record,frame out.out,p,qs,rfl,mem,?_,sel,tail⟩
+      limbs (s := u) (x := y) (y := x) current record,frame out.out,p,qs,rfl,mem,?_,sel,
+      ⟨tail.chain.keep rfl,tail.labels⟩⟩
     exact congrArg (fun q => (q,p)) reg
 
 end Alias29.U2752.LogHeads.Bucket.Site

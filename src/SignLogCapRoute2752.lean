@@ -109,18 +109,23 @@ theorem left (h : Hash) {p : Word} (pc : s.pc = z.start)
     refine step (m := .alu .x17 .add (.reg .x20) (.imm 0)) (clear (Or.inr (Or.inl rfl)))
       (CodeAt.fetch_at z.code 1 _ rfl u rfl) rfl ?_
     change some ((u.setReg .x17 (s.getReg .x20 + 0)).setPC (z.start+4+4)) = _
-    rw [BitVec.add_zero,BitVec.add_assoc]
+    rw [show s.getReg .x20 + 0 = s.getReg .x20 from BitVec.add_zero _,BitVec.add_assoc]
+    rfl
   let w := (v.setReg .x18 p).setPC (z.start+12)
   have third : Prefix image h z.cut v w 1 := by
     refine step (m := .alu .x18 .add (.reg .x16) (.imm 18446744073709551584)) (clear (Or.inr (Or.inr (Or.inl rfl))))
       (CodeAt.fetch_at z.code 2 _ rfl v rfl) rfl ?_
     change some ((v.setReg .x18 (s.getReg .x16 + 18446744073709551584)).setPC (z.start+8+4)) = _
     rw [sub,BitVec.add_assoc]
+    rfl
   have fourth : Prefix image h z.cut w (w.setPC z.edge) 1 := by
     refine step (m := .jal .x0 (z.edge - (z.start+12))) (clear (Or.inr (Or.inr (Or.inr (Or.inl rfl)))))
-      (CodeAt.fetch_at z.code 3 _ rfl w rfl) ?_ ?_ <;> cases z with
-    | lower l => cases l <;> rfl
-    | owner l => cases l <;> rfl
+      (CodeAt.fetch_at z.code 3 _ rfl w rfl) ?_ ?_
+    · cases z with
+      | lower l => cases l <;> rfl
+      | owner l => cases l <;> rfl
+    · change some (w.setPC ((z.start+12) + (z.edge - (z.start+12)))) = _
+      rw [BitVec.add_comm (z.start+12),BitVec.sub_add_cancel]
   exact (((first.trans sec).trans third).trans fourth).trans
     (last (z := z) (s := w.setPC z.edge) rfl root)
 
@@ -143,17 +148,22 @@ theorem right (h : Hash) {p : Word} (pc : s.pc = z.start)
       (CodeAt.fetch_at z.code 4 _ rfl u rfl) rfl ?_
     change some ((u.setReg .x17 (s.getReg .x16 + 18446744073709551584)).setPC (z.start+16+4)) = _
     rw [sub,BitVec.add_assoc]
+    rfl
   let w := (v.setReg .x18 (s.getReg .x20)).setPC (z.start+24)
   have third : Prefix image h z.cut v w 1 := by
     refine step (m := .alu .x18 .add (.reg .x20) (.imm 0)) (clear (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl)))))))
       (CodeAt.fetch_at z.code 5 _ rfl v rfl) rfl ?_
     change some ((v.setReg .x18 (s.getReg .x20 + 0)).setPC (z.start+20+4)) = _
-    rw [BitVec.add_zero,BitVec.add_assoc]
+    rw [show s.getReg .x20 + 0 = s.getReg .x20 from BitVec.add_zero _,BitVec.add_assoc]
+    rfl
   have fourth : Prefix image h z.cut w (w.setPC z.edge) 1 := by
     refine step (m := .jal .x0 (z.edge - (z.start+24))) (clear (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))))))
-      (CodeAt.fetch_at z.code 6 _ rfl w rfl) ?_ ?_ <;> cases z with
-    | lower l => cases l <;> rfl
-    | owner l => cases l <;> rfl
+      (CodeAt.fetch_at z.code 6 _ rfl w rfl) ?_ ?_
+    · cases z with
+      | lower l => cases l <;> rfl
+      | owner l => cases l <;> rfl
+    · change some (w.setPC ((z.start+24) + (z.edge - (z.start+24)))) = _
+      rw [BitVec.add_comm (z.start+24),BitVec.sub_add_cancel]
   exact (((first.trans sec).trans third).trans fourth).trans
     (last (z := z) (s := w.setPC z.edge) rfl root)
 
