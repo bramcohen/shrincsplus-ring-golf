@@ -18,7 +18,7 @@ explicit hypotheses:
 
 * `Live.scanAt`: `Live` with `Both st.1 s`, `Carry entry tree h mark s` and `15 - k ≤ 2^25 - n`
   gives `ScanAt … st.1 (2^25 - n) (15 - k) s`.
-* `LogCap.ScanAt.live`: `ScanAt` with the tape and `inv` gives `Live … (2^25 - i) (15 - j) (fs, tape) s`.
+* `LogCap.ScanAt.toLive`: `ScanAt` with the tape and `inv` gives `Live … (2^25 - i) (15 - j) (fs, tape) s`.
 
 Hypotheses: none beyond the arguments. Both directions are satisfied at the start of the scan
 (`i = j = 0`, `n = 2^25`, `k = 15`, empty history), where `LogCap.boot_ready` gives `ScanAt` and
@@ -63,7 +63,7 @@ theorem Live.scanAt (l : Live entry h mark inv n k st s) (both : Both st.1 s)
   · rw [l.ready.limit, l.limit, bound_eq_limit]
 
 /-- Worker 8's `ScanAt` with the answer tape and the table invariant is `Cap.Live`. -/
-theorem _root_.Alias29.U2752.LogCap.ScanAt.live {fs : History Place} {tape : Fin (2^25) → Hash}
+theorem _root_.Alias29.U2752.LogCap.ScanAt.toLive {fs : History Place} {tape : Fin (2^25) → Hash}
     (d : ScanAt entry tree h mark fs i j s)
     (taped : ∀ x : Fin (2^25), x.val < i → tape x = h (SaltWire.index entry h x.val))
     (tables : inv fs (fun p => s.getMem p.val)) :
@@ -86,6 +86,6 @@ theorem _root_.Alias29.U2752.LogCap.ScanAt.live {fs : History Place} {tape : Fin
     exact ⟨d.pc, d.header, d.lo, d.hi, d.ix, by rw [lim, bound_eq_limit]; exact d.bound⟩
 
 #print axioms Live.scanAt
-#print axioms Alias29.U2752.LogCap.ScanAt.live
+#print axioms Alias29.U2752.LogCap.ScanAt.toLive
 
 end Alias29.U2752.SignerLog.Cap
