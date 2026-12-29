@@ -6,6 +6,7 @@ import SignRouteTipSaved
 namespace Alias29.U2752.SignerLog.Scan.PathWindow
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan.Attached (Layer)
 open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall
 open LowerFrames (tipPC seekPC)
