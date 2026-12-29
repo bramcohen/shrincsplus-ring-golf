@@ -152,6 +152,28 @@ This example tests the proposed per-site accounting. It makes no
 claim about the probability of reaching the site or the existence
 of a full execution realizing all maxima.
 
+### Installed rows in the failure-log image
+
+[OwnerSetup.run](../../src/SignLogOwnerSetup2752.lean) checks the
+instructions at 0x74c0, 0x7c28 and 0x840c. Setup stores 1,150,000 in
+the low word at 0x100010 and leaves the upper word unchanged. The
+first three nonroot capacities are 12,250, 2,640 and 1,250.
+[Built.arena and Built.funds](../../src/SignLogOwnerInventory2752.lean)
+read the final allocation pointer and the first-pass allowance at seek
+entry. Each inner slot contributes one unit and each leaf slot 49.
+
+| Height | Setup steps and cycles | First unused byte | First-pass allowance |
+| --- | ---: | ---: | ---: |
+| 4 | 802 | 0x4c9520 | 528,004 |
+| 5 | 1,576 | 0x4e3c20 | 477,284 |
+| 6 | 3,119 | 0x562520 | 711,812 |
+
+The allocation ends below 0x800000 in each case. Setup uses zero
+HASH blocks. With x2 at 0x18d0, `Built.active` gives the empty
+inventory and the initial waiting state at every internal frame.
+This establishes the first-pass starting state. It leaves completion
+and the charge for an actual prefix to the search proof.
+
 ## 3. Exact strict margins
 
 Assign each callback the ordinal of its issuance, even if its

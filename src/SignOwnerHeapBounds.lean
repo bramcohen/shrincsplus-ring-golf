@@ -62,7 +62,7 @@ private theorem linked (lt : j < 128) : extend (parentPtr j) = framePtr (j/2) :=
 private theorem children (lt : j < 64) : extend (child j false) = framePtr (2*j) :=
   (show ∀ y : Fin 64, extend (child y.val false) = framePtr (2*y.val) by decide) ⟨j,lt⟩
 
-private def FitsRows : List Nat → Nat → Word → Nat → Prop
+def FitsRows : List Nat → Nat → Word → Nat → Prop
   | [],i,_,lim => 2*lim ≤ i
   | d::ds,i,a,lim => 0x104000 ≤ a.toNat ∧ a.toNat % 8 = 0 ∧
       a.toNat + i*(72*d) ≤ 0x800000 ∧
@@ -140,7 +140,7 @@ private theorem build {a : Word} {ds : List Nat}
     rw [owner,extend_nat _ (by omega),small]
     omega
 
-private theorem read {cs : List Nat} {a : Word}
+theorem initial_of_nodes {cs : List Nat} {a : Word}
     (nodes : Nodes cs i a s) (fit : FitsRows cs i a h.count)
     (low : i ≤ j) (hi : j < 2*h.count) :
     Bounds h s j 0 ∧ s.getMem (framePtr j+24) = 0 := by
@@ -155,10 +155,10 @@ private theorem read {cs : List Nat} {a : Word}
       exact ih nodes.2 fit.2.2.2.2 (by omega)
 
 theorem initial (e : Installed h s) (lo : 1 ≤ j) (hi : j < 2*h.count) :
-    Bounds h s j 0 := (read e.nodes (fitsRows h) lo hi).1
+    Bounds h s j 0 := (initial_of_nodes e.nodes (fitsRows h) lo hi).1
 
 theorem initial_step (e : Installed h s) (lo : 1 ≤ j) (hi : j < 2*h.count) :
-    s.getMem (framePtr j+24) = 0 := (read e.nodes (fitsRows h) lo hi).2
+    s.getMem (framePtr j+24) = 0 := (initial_of_nodes e.nodes (fitsRows h) lo hi).2
 
 #print axioms initial
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap

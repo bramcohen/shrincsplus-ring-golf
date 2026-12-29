@@ -88,9 +88,9 @@ def Installed (h : Height) (t : MachineState) : Prop :=
     v.getReg .x9 = 0x104000 ∧ v.getReg .x13 = 0x101000 ∧ v.getReg .x14 = 0 ∧
     ports v = (0,0x2000,64,0x2040) ∧ ports t = ports w ∧ t.mem = w.mem
 
-private theorem rows_run {rs : List Row} (code : CodeAt image p (rowsCode rs i))
+theorem rows_run {im : Image} {rs : List Row} (code : CodeAt im p (rowsCode rs i))
     (valid : rowsValid rs i) (pc : s.pc = p) (c : Cursor i s) (pos : 0 < i) :
-    ∃ t, Steps image s (rowsCost rs i) (rowsCost rs i) t ∧
+    ∃ t, Steps im s (rowsCost rs i) (rowsCost rs i) t ∧
       t.pc = p + offset (rowsCode rs i).length ∧ Fixed s t ∧ RowsTrace rs i s t := by
   induction rs generalizing s p i with
   | nil => exact ⟨_,.refl s,pc.trans (BitVec.add_zero p).symm,.refl _,.nil _ _⟩
@@ -127,18 +127,19 @@ structure Seeking (h : Height) (t : MachineState) : Prop where
   radix : t.getReg .x27 = 131
   last : t.getReg .x28 = framePtr (2^h.value.toNat * 2 - 1)
 
-private theorem finish_run
-    (code : CodeAt image (h.entry + offset setup.length + offset (rowsCode h.rows 1).length) h.finish)
+theorem finish_run {im : Image}
+    (code : CodeAt im (h.entry + offset setup.length + offset (rowsCode h.rows 1).length) h.finish)
     (pc : s.pc = h.entry + offset setup.length + offset (rowsCode h.rows 1).length)
     (ctrl : s.getReg .x3 = 0x100000) (root : s.getReg .x6 = 0x101040) :
-    ∃ t, Steps image s 6 6 t ∧ Seeking h t ∧ Fixed s t ∧ ports t = ports s ∧ t.mem = s.mem := by
+    ∃ t, Steps im s 6 6 t ∧ Seeking h t ∧ Fixed s t ∧ ports t = ports s ∧
+      t.getReg .x9 = s.getReg .x9 ∧ t.mem = s.mem := by
   cases h
   · exact ⟨_,symRun_sound endFour code s pc True.intro,
-      ⟨rfl,ctrl,root,root,rfl,rfl,rfl,rfl⟩,⟨rfl,rfl,rfl,fun _ _ => rfl⟩,rfl,rfl⟩
+      ⟨rfl,ctrl,root,root,rfl,rfl,rfl,rfl⟩,⟨rfl,rfl,rfl,fun _ _ => rfl⟩,rfl,rfl,rfl⟩
   · exact ⟨_,symRun_sound endFive code s pc True.intro,
-      ⟨rfl,ctrl,root,root,rfl,rfl,rfl,rfl⟩,⟨rfl,rfl,rfl,fun _ _ => rfl⟩,rfl,rfl⟩
+      ⟨rfl,ctrl,root,root,rfl,rfl,rfl,rfl⟩,⟨rfl,rfl,rfl,fun _ _ => rfl⟩,rfl,rfl,rfl⟩
   · exact ⟨_,symRun_sound endSix code s pc True.intro,
-      ⟨rfl,ctrl,root,root,rfl,rfl,rfl,rfl⟩,⟨rfl,rfl,rfl,fun _ _ => rfl⟩,rfl,rfl⟩
+      ⟨rfl,ctrl,root,root,rfl,rfl,rfl,rfl⟩,⟨rfl,rfl,rfl,fun _ _ => rfl⟩,rfl,rfl,rfl⟩
 
 def Height.cost (h : Height) : Nat := 19 + rowsCost h.rows 1 + 6
 
@@ -159,7 +160,7 @@ theorem setup_tree_installed (pc : s.pc = h.entry) :
   let v := beginTree.res.st.toState s (beginTree.res.pc.eval s + (h.entry - 0x1000#64))
   have vpc : v.pc = h.entry + offset setup.length := by cases h <;> rfl
   obtain ⟨w,q,e,g,rows⟩ := rows_run bodyCode (valid_rows h) vpc ⟨rfl,rfl⟩ (by decide)
-  obtain ⟨t,u,k,f,regs,mem⟩ := finish_run finish e g.ctrl g.root
+  obtain ⟨t,u,k,f,regs,_,mem⟩ := finish_run finish e g.ctrl g.root
   have keep : Fixed v t := g.trans f
   refine ⟨t,(r.trans q).trans u,k,⟨v,w,rows,rfl,rfl,rfl,rfl,regs,mem⟩,keep.base,?_,?_,?_,?_⟩
   · exact (keep.mem _ (by decide)).trans rfl

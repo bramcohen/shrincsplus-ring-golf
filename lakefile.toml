@@ -4352,6 +4352,8 @@ globs = [
   "SignLogJoin2752",
   "SignLogKeys2752",
   "SignLogLoop2752",
+  "SignLogOwnerInventory2752",
+  "SignLogOwnerSetup2752",
   "SignLogPaid2752",
   "SignLogRefusal2752",
   "SignLogRefusalRetry2752",
