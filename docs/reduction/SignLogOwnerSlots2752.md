@@ -52,3 +52,11 @@ packed child pointers at offset 16 therefore propagates pair equality
 down to bit zero. The two sibling limbs at offsets 0 and 8 determine
 the label for the path slot. Their equality transfers the physical
 bound to that slot. This comparison leaves unrelated menu entries free.
+
+The final chosen pair supplies the root of the two opening selectors.
+Shared selector bytes and both child pointers at each level identify
+the half and quarter nodes, including their siblings. It suffices to
+compare payloads at the physical sibling addresses, the nonce at
+offset 48 of the selected quarter, and the records at the 21 winning
+mark addresses. The two fixed ranges [0x70000,0x70030) and
+[0x70060,0x70480) cover exactly the unreplaced head triples below 48.
