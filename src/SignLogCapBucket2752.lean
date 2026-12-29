@@ -1,5 +1,5 @@
 import SignLogCapPacket2752
-import SignLogHeadPartner2752
+import SignLogHeadTail2752
 import SignLogHeadExtend2752
 
 /-! See docs/reduction/SignLogCapBucket2752.md. -/
@@ -49,7 +49,7 @@ private theorem lookup (rel : List.Forall₂ (Record s) ps xs) :
     refine ⟨by simp only [List.length_cons,ih.1],?_⟩
     intro p hp
     rcases List.mem_cons.mp hp with rfl|tail
-    · exact ⟨_,List.mem_cons_self,head⟩
+    · exact ⟨_,(List.mem_cons_self ..),head⟩
     obtain ⟨z,hz,ok⟩ := ih.2 _ tail
     exact ⟨z,List.mem_cons_of_mem _ hz,ok⟩
 
@@ -92,7 +92,7 @@ theorem transport {v : BitVec 32} (rel : List.Forall₂ (Record s) ps xs)
   induction rel with
   | nil => exact .nil
   | cons head _ ih =>
-    exact .cons (Record.keep head (apart _ List.mem_cons_self) mem)
+    exact .cons (Record.keep head (apart _ (List.mem_cons_self ..)) mem)
       (ih fun p hp => apart _ (List.mem_cons_of_mem _ hp))
 
 theorem Contents.extended (a : Contents s q ps d xs) (short : xs.length < 256)
@@ -103,29 +103,18 @@ theorem Contents.extended (a : Contents s q ps d xs) (short : xs.length < 256)
   have ok := a.accept short fresh reg
   exact ⟨out.extended a.chain pend ok,transport (append_one a.labels record) apart (out.saved ok).2⟩
 
-private theorem links {a : Word} {v : BitVec 32} (chain : Chain s q ps d)
-    (valid : accessValid a 4 = true) (off : a ≠ q)
-    (rest : ∀ w ∈ ps, a ≠ w+28) :
-    Chain (s.setWord32 a v) q ps d := by
-  induction chain with
-  | nil good zero =>
-    exact .nil good ((Append.other_link valid good off _).trans zero)
-  | cons good read node _ ih =>
-    exact .cons good ((Append.other_link valid good off _).trans read) node
-      (ih (rest _ List.mem_cons_self) (fun w hw => rest _ (List.mem_cons_of_mem _ hw)))
-
 theorem Contents.scan (a : Contents s (Scan.selected s) (p::ps) d (x::xs))
     (ready : Scan.Ready s) (apart : ∀ w ∈ p::ps, Separate (Scan.cur s) w)
-    (off : ∀ w ∈ p::ps, Scan.cur s ≠ w+28) :
+    (off : ∀ w ∈ p::ps, Scan.cur s ≠ w+28)
+    (fits : ((p+28).truncate 32).zeroExtend 64 = p+28) (nz : p+28 ≠ 0) :
     ∃ t k, Steps SignerLog.image s k k t ∧ k ≤ 13 ∧
       t.pc = (s.getReg .x1 + 20) &&& ~~~1#64 ∧ t.getReg .x16 = p + 32 ∧
-      Record t p x ∧ Contents t (p+28) ps d xs := by
+      Record t p x ∧ Scan.selected t = p+28 ∧ Contents t (Scan.selected t) ps d xs := by
   obtain ⟨t,k,run,lim,out⟩ := Scan.scan Scan.scanSite ready a.chain
   obtain ⟨pc,partner,mem,tail⟩ := Scan.found a.chain out
-  have preserved := links (v := (p + 28).truncate 32) tail ready.cursor
-    (off _ List.mem_cons_self) (fun w hw => off _ (List.mem_cons_of_mem _ hw))
+  obtain ⟨_,sel,preserved⟩ := Scan.tail ready a.chain out off fits nz
   have labels := transport a.labels apart mem
   cases labels with
-  | cons head rest => exact ⟨t,k,run,lim,pc,partner,head,preserved.keep mem,rest⟩
+  | cons head rest => exact ⟨t,k,run,lim,pc,partner,head,sel,preserved,rest⟩
 
 end Alias29.U2752.LogHeads.Bucket
