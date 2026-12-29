@@ -7344,6 +7344,7 @@ globs = [
   "Uniform2752LargeFirstSchedule",
   "Uniform2752LargeFirstSlots",
   "Uniform2752LargeFirstSupport",
+  "Uniform2752LargeFirstTariff",
   "Uniform2752LargeFirstTimeline",
   "Uniform2752LargeFirstTotals",
   "Uniform2752LargeFirstWindow",
