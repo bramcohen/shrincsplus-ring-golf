@@ -34,14 +34,18 @@ the child counts are fixed by the parents' STEP and CUR.
 
 ## Potential
 
-    Φ = Σ_{j ≥ 2} (cap j − c j) · (7 cap j + 435) + Σ_{j < 412} (2 cap(2j) − STEP j) · (4 cap(2j) + 40)
+The charges are exact triangular sums (src/SignLogHT3WalkPotential2752.lean). Record `n` of a
+frame pays `7n + 435`: its twin scan over `n` older entries (at most `7n + 5`), the insertion
+and one descent chain. STEP `x` of a join pays `4(x/2 + 1) + 40`: a scan of at most
+`x/2 + 1` partners, the advance and the reseek. With `stepCap j = 2 cap(2j) + 1`,
 
-Each record pays for its insertion, its twin scan and one descent chain. Each STEP pays for its
-partner scan, its advance and the reseek. A suspended scan's tests are charged once across
-visits (`Lazy.Progress.advance`). At the HT3 capacities (C = 59570, Σ cap² = 119499898) the
-initial `Φ ≤ 1.343e9` ordinary cycles, and the HASH blocks are at most `C + 1`. The second pass
-and the builder fit in the rest of 4,408,522,852 (the account in
-Uniform2754WorkerThreeLogCap2752.md §Startup).
+    Φ = Σ_{2 ≤ j < 824} Σ_{c_j ≤ n < cap j} (7n + 435) + Σ_{1 ≤ j < 412} Σ_{STEP_j ≤ x < stepCap j} (4(x/2+1) + 40)
+
+and `Φ ≤ Φ₀ = 685,593,058` (`phi0_eq`). Of this, frames 2 and 3 records are 367,367,352 and
+the root's STEPs are 207,014,104. A suspended scan's partner tests are charged once across
+visits (`Lazy.Progress.advance`). At the frame-5 handler, the frame 2 and 3 record parts of Φ
+remain as `Σ_{n ≥ c} (7n + 435)`. They are handed to the M5 fill charge, which must be
+triangular in the same form.
 
 ## Lean plan
 
