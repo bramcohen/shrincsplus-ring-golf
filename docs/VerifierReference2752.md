@@ -65,3 +65,7 @@ result to the [submission interface](Images2752.md).
 This correspondence leaves a separate question for honest inputs.
 One still has to prove that the keygen and signing images produce a
 key and signature for which this computation returns that key.
+
+[Reference.accepted_iff](SignerVerifier2752.md) also characterizes
+acceptance using a unique typed record. The same argument reads the
+output of a successful owner emission.
