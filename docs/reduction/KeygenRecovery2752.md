@@ -151,7 +151,10 @@ these reads and the clipped range in either case. The same filter
 therefore gives q. The cursor index k ≤ partners t is bounded by the
 opposite complete length, and t < |X|+|Y|.
 
-**From main.** Set f = c+|X|+|Y|, so `mu P K es s ≤ f`. Dispatch as follows.
+**Proved.** [complete_w_bound](../../src/Top2752ScanLoopEntry.lean)
+uses f = c+|X|+|Y|, so `mu P K es s ≤ f`. From `HeldW`, the batch cursor
+and the draw bound, it reaches PC 300 within the completion allowance
+in [KeygenFuel2752](KeygenFuel2752.md#retry), using at most c blocks.
 
 * Full uses `moreB_full` and `full_exit_w` regardless of cursor.
 * With room and zero cursor use `claim0w_all`.
