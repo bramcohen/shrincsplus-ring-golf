@@ -30,7 +30,8 @@ theorem skip_link (l : Live' entry h mark inv (n+1) (k+1) st s) (record : Record
   obtain ⟨le,bound⟩ := run.bounded
   refine ⟨t,_,?_,run.again l.2 more,rfl⟩
   refine ⟨72 + DigestGate.ticks answer + j,by omega,fun fuel => ?_⟩
-  exact congrArg Execution.exit (run.run fuel)
+  have exitEq := congrArg Execution.exit (run.run fuel)
+  exact exitEq
 
 theorem pay_link (l : Live' entry h mark inv (n+1) (k+1) st s) (record : Records inv)
     (hit : selectPhys mark st.1 answer = some p) :
