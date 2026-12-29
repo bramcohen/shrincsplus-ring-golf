@@ -3908,6 +3908,8 @@ globs = [
   "ReaderMiddleGate2752",
   "ReaderSignal2752",
   "ReaderPlace2752",
+  "ReaderGridP2752",
+  "ReaderUpperCells2752",
   "ReaderPath2752",
   "ReaderSupply2752",
   "Recover",
