@@ -18,8 +18,8 @@ outside these generated families fall outside this inventory.
 
 The CSV gives the module name, size in bytes, generator named by the module header
 and classification reason (a = generator named in the header, b = literal density
-over 60%, c = over 200 KB, d = table family name). Of the 47 modules naming a generator,
-43 have one in [generators/](../generators/). The four missing generators belong to
+over 60%, c = over 200 KB, d = table family name). Of the 46 modules naming a generator,
+42 have one in [generators/](../generators/). The four missing generators belong to
 `Uniform2754CarrierGuard{Cells,Contact,Exact}` and `Uniform2754CarrierSlackTable`.
 The remaining 1,872 modules have `unknown` in the generator column.[^rim]
 

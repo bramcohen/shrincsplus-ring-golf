@@ -115,7 +115,7 @@ checks the two rolling tables as inputs; it does not generate them.
 | Uniform2754HighSourceOrbitPrices | 1 | 4,171 | 3 | Lean: 3 |
 | Uniform2754RimArithmeticDefCompress | 1 | 20,342 | 3 | Lean: 2, Mathlib: 1 |
 | Uniform2754ChainWarmProofFiveTightCore | 1 | 44,488 | 3 | Lean: 3 |
-| Uniform2754HighEndpointTicks | 1 | 52,306 | 3 | Lean: 1, Mathlib: 2 |
+| Uniform2754HighEndpointTicks (restored in [#461](https://github.com/bramcohen/shrincsplus-ring-golf/pull/461)) | 1 | 52,306 | 3 | Lean: 1, Mathlib: 2 |
 | Uniform2754OutsideTripleFutureTable | 1 | 58,771 | 3 | Lean: 1, Mathlib+VCVio: 2 |
 | Uniform2754SmallBase | 1 | 88,597 | 3 | Lean: 3 |
 | Uniform2754HighSourceRollingSparseBook | 1 | 137,499 | 3 | Mathlib+VCVio: 3 |

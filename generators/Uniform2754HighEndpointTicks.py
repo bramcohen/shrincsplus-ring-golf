@@ -113,7 +113,7 @@ def endTicks (k n j m : ℕ) : ℕ := (endRow k n j).getD m 0
 def endPrice (w : ℚ) (k n j m : ℕ) : ℚ := (endTicks k n j m : ℚ) / (2 ^ 20 * w)
 
 /-- The tick total of row `(k, n, j)` over the nine classes. -/
-def rowTotal (k n j : ℕ) : ℕ := ∑ m : Fin 9, endTicks k n j m.val
+def rowTotal (k n j : ℕ) : ℕ := ∑ m ∈ range 9, endTicks k n j m
 
 /-- The endpoint block: widths 0 to 2, loads 29 to 77, dates 26 to 35. -/
 def cells : Finset (ℕ × ℕ × ℕ) := Icc 0 2 ×ˢ Icc 29 77 ×ˢ Icc 26 35
@@ -121,8 +121,9 @@ def cells : Finset (ℕ × ℕ × ℕ) := Icc 0 2 ×ˢ Icc 29 77 ×ˢ Icc 26 35
 /-- **The weight cancels.**  For a nonzero weight, a priced row comes to its tick total. -/
 theorem rowPrice {w : ℚ} (hW : w ≠ 0) (k n j : ℕ) :
     w * ∑ m : Fin 9, endPrice w k n j m.val = (rowTotal k n j : ℚ) / 2 ^ 20 := by
-  simp only [endPrice, rowTotal, Nat.cast_sum, mul_sum, sum_div]
+  rw [rowTotal, Nat.cast_sum, sum_div, ← Fin.sum_univ_eq_sum_range, mul_sum]
   refine sum_congr rfl fun m _ => ?_
+  simp only [endPrice]
   field_simp
 
 /-- **The endpoint tick total.** -/
