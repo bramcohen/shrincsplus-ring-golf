@@ -3622,6 +3622,7 @@ globs = [
   "LeafAllOutsideSpanLow",
   "LeafAllReturnedLog",
   "LeafAllReturnedPc",
+  "LeafAllReturnedSpanLow",
   "LeafAllRun",
   "LeafAllStart",
   "LeafChain2752",
