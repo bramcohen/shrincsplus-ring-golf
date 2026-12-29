@@ -2591,6 +2591,7 @@ globs = [
   "HT3LeafSimKeygen",
   "HT3LeafSimRefresh",
   "HT3LeafSimWalk",
+  "HT3LiveAdvancedPrefixRange",
   "HT3LiveAdvancedRetained",
   "HT3LiveAdvancedSignerCycleLimit",
   "HT3LiveAdvancedSignerStepLimit",
