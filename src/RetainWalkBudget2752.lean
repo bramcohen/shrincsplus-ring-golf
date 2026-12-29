@@ -52,6 +52,26 @@ def walkMass (D : Books) (S : Thresholds) (t : Fin 28) (i : Fin 3)
   numerator D gridUnit i (t.val+1) (S i t).1 (S i t).2 0 +
     B 7 (terminal gridUnit i (t.val+1) false)
 
+theorem massPrice (D : Books) (S : Thresholds) (t : Fin 28) (i : Fin 3)
+    (B : Populations) :
+    charge D gridUnit i (t.val+1) (S i t).1 (S i t).2 0 +
+      scaledTable gridUnit i (t.val+1) B 7 (terminal gridUnit i (t.val+1) false) =
+        (walkMass D S t i B : ℚ) / (walkUnit (t.val+1) : ℚ) := by
+  have hd (q : ℕ) : divisor gridUnit i q 0 = walkUnit q := rfl
+  have hp (q : ℕ) : populationUnit gridUnit i q 7 = walkUnit q := rfl
+  rw [charge, scaledTable, hd, hp, ← add_div, ← Nat.cast_add]
+  <;> rfl
+
+theorem widthTotal_mono (t : Fin 28) (i : Fin 3) {m n : ℕ} (h : m ≤ n) :
+    (widthTotal t i m : ℚ) ≤ (widthTotal t i n : ℚ) :=
+  Nat.cast_le.mpr (Nat.mul_le_mul_left (widthAtom i * Load.pooled i.val (t.val+1)) h)
+
+private theorem cast_budget (M : Fin 3 → ℕ) (ticks U : ℕ) (hU : 0 < U)
+    (h : (∑ i, M i) * 10^9 ≤ ticks * U) :
+    (∑ i, (M i : ℚ)) / (U : ℚ) ≤ (ticks : ℚ) / 10^9 := by
+  rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+  exact_mod_cast h
+
 theorem walkBudget (D : Books) (S : Thresholds) (t : Fin 28) (ht : 2 < t.val+1)
     (B : Fin 3 → Populations) (M : Fin 3 → ℕ) (ticks : ℕ)
     (ok : ∀ i, ForwardBound D gridUnit i (t.val+1) (S i t).1 (S i t).2
@@ -69,15 +89,9 @@ theorem walkBudget (D : Books) (S : Thresholds) (t : Fin 28) (ht : 2 < t.val+1)
     ((widthDen * walkUnit (t.val+1) : ℕ) : ℚ))
   · rw [Finset.sum_div]
     refine sum_le_sum fun i _ => ?_
-    change Load.commonPrice i t * (Load.unitCap i *
-      (((numerator D gridUnit i (t.val+1) (S i t).1 (S i t).2 0 : ℕ) : ℚ) /
-        walkUnit (t.val+1) + (B i 7 (terminal gridUnit i (t.val+1) false) : ℚ) /
-        walkUnit (t.val+1))) * 10^6 ≤ _
-    rw [← add_div, ← Nat.cast_add, widthCost]
-    apply div_le_div_of_nonneg_right _ hu.le
-    exact_mod_cast Nat.mul_le_mul_left (widthAtom i * Load.pooled i.val (t.val+1)) (bound i)
-  · rw [div_le_div_iff₀ hu (by norm_num)]
-    exact_mod_cast budget
+    rw [massPrice, widthCost]
+    exact div_le_div_of_nonneg_right (widthTotal_mono t i (bound i)) hu.le
+  · exact cast_budget (fun i => widthTotal t i (M i)) ticks _ (Nat.mul_pos hd hU) budget
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse.Later.Walk2752.Source2752

@@ -20,10 +20,10 @@ set_option exponentiation.threshold 65536
 open Reentry.Partial Reentry.Partial.Flex
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 namespace Terminal
-open RetainPacked2752 (bits dueWord pop digitAt maskDigit maskWeight)
+open RetainPacked2752 (dueWord pop digitAt maskDigit maskWeight)
 
 theorem due_eq : ∀ (inc : Bool) (d : Fin 4) (m : Fin 16),
-    fromBits (bits (dueWord inc d m.val)) = Partial.due inc d (LightMaskList.maskOf m.val) := by
+    fromBits (RetainPacked2752.bits (dueWord inc d m.val)) = Partial.due inc d (LightMaskList.maskOf m.val) := by
   decide +kernel
 
 theorem card_eq : ∀ (inc : Bool) (d : Fin 4) (m : Fin 16),
@@ -33,22 +33,22 @@ theorem card_eq : ∀ (inc : Bool) (d : Fin 4) (m : Fin 16),
 theorem digit_eq (f : ℕ → ℕ) (s : ℕ) :
     digitAt f s = _root_.Alias29.Radix.unpack (f 1+1) (f (f 1+1)) s := by
   have h (R z r : ℕ) : z / R^r % R = _root_.Alias29.Radix.unpack R z r := by
-    induction r with
+    induction r generalizing z with
     | zero => simp [_root_.Alias29.Radix.unpack]
     | succ r ih =>
-      rw [_root_.Alias29.Radix.unpack, ← ih, Nat.div_div_eq_div_mul, pow_succ']
+      rw [_root_.Alias29.Radix.unpack, ← ih (z / R), Nat.div_div_eq_div_mul, pow_succ']
   exact h _ _ _
 
 theorem maskDigit_eq (u k E L l m : ℕ) (v : Bool) (s : ℕ) :
     maskDigit u k E L l m v s =
       if E+L ≤ 5 then unitCoeff u 7 k (fun a => if a then L else E)
-        (fromBits (bits l)) v (LightMaskList.maskOf m) s
-      else fullCoeff u 7 k (fun a => if a then L else E) (fromBits (bits l)) v s := by
+        (fromBits (RetainPacked2752.bits l)) v (LightMaskList.maskOf m) s
+      else fullCoeff u 7 k (fun a => if a then L else E) (fromBits (RetainPacked2752.bits l)) v s := by
   have free (n : Bool → ℕ) (R : ℕ) :
-      _root_.Alias29.PairLite.freeAt u 7 k n v R (bits l) =
-        freeCode u 7 k n (fromBits (bits l)) v R := by
+      _root_.Alias29.PairLite.freeAt u 7 k n v R (RetainPacked2752.bits l) =
+        freeCode u 7 k n (fromBits (RetainPacked2752.bits l)) v R := by
     simpa only [fromBits, Equiv.apply_symm_apply] using
-      freeAtEq u 7 k n v R (fromBits (bits l))
+      freeAtEq u 7 k n v R (fromBits (RetainPacked2752.bits l))
   simp only [maskDigit, digit_eq, directCode_bits, free, unitCoeff, fullCoeff]
   <;> rfl
 

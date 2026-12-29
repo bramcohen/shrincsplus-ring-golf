@@ -21,11 +21,11 @@ open Reentry.Partial Reentry.Partial.Flex
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 namespace Terminal
 open WideFinal
-open RetainPacked2752 (both allowed coldPack hotPack coeff)
+open RetainPacked2752 (coldPack hotPack coeff)
 
 private theorem both_le (f : Bool → ℕ) (z : ℕ) :
-    both f ≤ z ↔ ∀ i, f i ≤ z := by
-  rw [both, max_le_iff]
+    RetainPacked2752.both f ≤ z ↔ ∀ i, f i ≤ z := by
+  rw [RetainPacked2752.both, max_le_iff]
   constructor
   · rintro ⟨a,b⟩ (_|_)
     · exact a
@@ -53,9 +53,9 @@ private theorem four (P : (Fin 4 → Bool) → Prop) :
     exact u ▸ h (f 0) (f 1) (f 2) (f 3)
 
 private theorem flags (q : ℕ) (d : Fin 4) (w : Window) (i j a b c e : Bool) :
-    allowed q d (packedState w) i j a b c e = true ↔
+    RetainPacked2752.allowed q d (packedState w) i j a b c e = true ↔
       billFlag q d w 0 0 ![i,j,a,b,c,e] := by
-  simp only [allowed, RetainPacked2752.permits, decide_eq_true_eq]
+  simp only [RetainPacked2752.allowed, RetainPacked2752.permits, decide_eq_true_eq]
   <;> rfl
 
 private theorem by_upper {x y : ℕ} (h : ∀ z, x ≤ z ↔ y ≤ z) : x = y :=
@@ -65,7 +65,7 @@ theorem cold_eq (q : ℕ) (d : Fin 4) (w : Window) (x y : ℕ) :
     RetainPacked2752.cold q d (packedState w) x y = coldRows q d w 0 0 x y := by
   apply by_upper
   intro z
-  simp only [RetainPacked2752.cold, both_le, guarded_le, flags, coldRows, choices,
+  simp only [RetainPacked2752.cold, both_le, guarded_le, flags, coldRows, WideFinal.choices,
     Finset.sup_le_iff, mem_filter, mem_univ, true_and, four]
   <;> rfl
 
@@ -73,7 +73,7 @@ theorem hot_eq (q : ℕ) (d : Fin 4) (w : Window) (x y : ℕ) :
     RetainPacked2752.hot q d (packedState w) false x y = hotRows q d w 0 0 x y := by
   apply by_upper
   intro z
-  simp only [RetainPacked2752.hot, both_le, guarded_le, flags, hotRows, choices,
+  simp only [RetainPacked2752.hot, both_le, guarded_le, flags, hotRows, WideFinal.choices,
     Finset.sup_le_iff, mem_filter, mem_univ, true_and, two]
   <;> rfl
 
@@ -81,7 +81,7 @@ theorem quiet_eq (q : ℕ) (d : Fin 4) (w : Window) (x y : ℕ) :
     RetainPacked2752.hot q d (packedState w) true x y = quietRows q d w 0 0 x y := by
   apply by_upper
   intro z
-  simp only [RetainPacked2752.hot, both_le, guarded_le, flags, quietRows, choices,
+  simp only [RetainPacked2752.hot, both_le, guarded_le, flags, quietRows, WideFinal.choices,
     Finset.sup_le_iff, mem_filter, mem_univ, true_and, two]
   <;> rfl
 

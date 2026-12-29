@@ -10,7 +10,7 @@ open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
 open RetainPacked2752 (Tables)
 noncomputable section
 
-def tables (q : ℕ) : Tables where
+def tables (q : ℕ) : RetainPacked2752.Tables where
   front := fun d m r b => earlyBlock r q d b (LightMaskList.maskOf m)
   rear := fun r h v big a e i =>
     if r=0 then finalRows q h (LightMaskList.maskOf v) big e a i
