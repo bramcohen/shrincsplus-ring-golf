@@ -6,7 +6,7 @@ namespace Alias29.U2752.SignerLog.Scan.PathWindow
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
 open Alias29.U2752.Signer.Scan
-open Attached (Layer Handoff stepBound cycleBound)
+open Attached (Layer Handoff stepBound)
 open Attached.Route (row cursor Request Report Following index_word)
 open Uniform2752.Digest (Place)
 set_option autoImplicit false
@@ -32,7 +32,7 @@ theorem following {pairs : Lower.Pairs}
 theorem report (req : Request retryExtra old decoded p n b l s)
     (back : Report retryExtra p l s t) (hit : t.getReg .x10 = 1) :
     ∃ u j c pairs, Steps image t j c u ∧ j ≤ stepBound l (row p l) ∧
-      c ≤ cycleBound l (row p l) ∧ Handoff l (row p l) (cursor p l) pairs t u ∧
+      c ≤ Attached.cycleBound l (row p l) ∧ Handoff l (row p l) (cursor p l) pairs t u ∧
       Following retryExtra old decoded p n b l u ∧ LowerFrame s u := by
   have prev := req.toSaved.move back.frame back.base
   obtain ⟨cur,pairs,pick⟩ := back.selected hit
