@@ -166,7 +166,6 @@ literal files, **not** the proof-only output of `--lean-slots`.
 | [Uniform2754OutsideTripleEdgeTable](#uniform2754outsidetripleedgetable) | 1 | 0.05 | unknown |
 | [Uniform2754ChainDetailedMean](#uniform2754chaindetailedmean) | 1 | 0.05 | unknown |
 | [Uniform2754ChainDetailedData](#uniform2754chaindetaileddata) | 1 | 0.05 | unknown |
-| [Uniform2754HighEndpointTicks](#uniform2754highendpointticks) | 1 | 0.05 | `Uniform2754HighEndpointPrices.py` |
 | [Uniform2754ChainScalarProofAtoms](#uniform2754chainscalarproofatoms) | 1 | 0.05 | unknown |
 | [Uniform2754ChainCompactWindowBank](#uniform2754chaincompactwindowbank) | 1 | 0.05 | unknown |
 | [Uniform2754RimArithmeticScaleStreamBank](#uniform2754rimarithmeticscalestreambank) | 1 | 0.05 | unknown |
@@ -2553,12 +2552,6 @@ literal files, **not** the proof-only output of `--lean-slots`.
 | Module | Bytes | Generator |
 |---|---:|---|
 | Uniform2754ChainDetailedData | 54,229 | unknown |
-
-### Uniform2754HighEndpointTicks
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754HighEndpointTicks | 52,306 | `Uniform2754HighEndpointPrices.py` |
 
 ### Uniform2754ChainScalarProofAtoms
 

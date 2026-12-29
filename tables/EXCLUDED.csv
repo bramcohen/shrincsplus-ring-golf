@@ -430,7 +430,6 @@ Uniform2754ChainWarmProofTraceLagWidth,9384,unknown,b:density 0.62
 Uniform2754ChainWarmProofTracePilot,11772,unknown,b:density 0.97
 Uniform2754ChainWarmProofTraceRootRates,63578,unknown,b:density 0.97
 Uniform2754FullPrice,9808,unknown,b:density 0.93
-Uniform2754HighEndpointTicks,52306,Uniform2754HighEndpointPrices.py,b:density 0.89
 Uniform2754HighLoadGapPlan,3229,unknown,b:density 0.80
 Uniform2754HighSourceOrbitFirstLoad29,2450,unknown,b:density 0.84
 Uniform2754HighSourceOrbitFirstLoad30,29624,unknown,b:density 0.93
