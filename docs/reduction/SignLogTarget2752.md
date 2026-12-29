@@ -68,3 +68,20 @@ the segment starting at the resulting HT2 state. Together with the
 startup piece, records and unit skip fee, these give the existing
 log-signer cost bound. They do not equate logical calls with physical
 charges, or by themselves certify output equivalence.
+
+## Locked startup and the four row regions
+
+Take a finite ambient table D containing every possible machine
+request. Such a finite enlargement exists because the byte count
+in x11 has only 64 bits and each allowed payload length has a
+finite set of byte strings. This is a symbolic domain only.
+
+On this table let C contain every unclassified non-message request.
+Use the preimages of the four addresses for R. The startup is
+restricted to common requests, so it lies inside C on every tape.
+Each restricted segment asks only C and its own row on every input
+carry. To see membership in D, follow the ordinary run on the table
+with forbidden answers replaced by zero. The restriction omits
+requests from this run and creates none. This gives replay locality,
+even on the painted tapes. The separate startup agreement obligation
+is about the unmodified signer on the actual table.
