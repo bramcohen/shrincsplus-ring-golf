@@ -20,7 +20,7 @@ open Reentry.Partial Reentry.Partial.Flex
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 namespace Terminal
 open WideFinal
-open RetainPacked2752 (binom narrowSide wideSide Panel)
+open RetainPacked2752 (binom narrowSide wideSide)
 
 theorem binom_eq (h r : ℕ) : binom h r = h.choose r := by
   rw [binom, descend_eq, fact_eq, Nat.descFactorial_eq_factorial_mul_choose,
@@ -28,13 +28,13 @@ theorem binom_eq (h r : ℕ) : binom h r = h.choose r := by
 
 theorem sparse_eq (q p y s r : ℕ) (b : Region) (left right : ℕ → Bool)
     (hl : ∀ n, left n = true ↔ b.left n) (hr : ∀ n, right n = true ↔ b.right n)
-    (F G : Panel) :
+    (F G : RetainPacked2752.Panel) :
     RetainPacked2752.sparse q p y s r left right F G = sparseFast q p y s r b F G := by
   simp only [RetainPacked2752.sparse, sparseFast, packedAdd, addRange_eq, sumTo_eq,
     binom_eq, descend_eq, leftWeight, rightWeight, hl, hr]
   <;> rfl
 
-theorem menu_eq (q p y s : ℕ) (F G : Bool → Panel) :
+theorem menu_eq (q p y s : ℕ) (F G : Bool → RetainPacked2752.Panel) :
     RetainPacked2752.menu q p y s F G =
       ∑ b ∈ ([.short,.early,.late] : List Region).toFinset,
         sumTo (fun r => sparseFast q p y s r b (F b.high) (G b.high)) (q+1) := by
