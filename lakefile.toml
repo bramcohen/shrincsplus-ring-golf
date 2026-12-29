@@ -4314,6 +4314,7 @@ globs = [
   "SignLogAppend2752",
   "SignLogAttached2752",
   "SignLogHT3Path2752",
+  "SignLogHeapInsert2752",
   "SignLogHistory2752",
   "SignLogImage2752",
   "SignLogJoin2752",

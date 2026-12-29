@@ -279,6 +279,16 @@ For this record prove the following facts.
   and fields pass the unchanged packing checks and verifier
   for the associated key on the same h.
 
+[Insert.first](../../src/SignLogHeapInsert2752.lean) handles the
+first append to an empty lower tip on the log image, given
+`Tip.Vacant`. The value and zero link words take 18 instructions
+and 33 cycles. Equal pointers let the twin test, end update and
+return to seek take four more instructions and cycles. The result
+`Tip.SavedAt` identifies the complete 32-byte entry, the advanced
+cursor and the unchanged memory outside the entry and header
+word. The caller must still establish the empty slot. Later
+appends with possible twins require a separate scan.
+
 The local path targets can be written as follows. Calls v is
 the list of full inputs in the completed record, and TraceTo
 is the path relation of VisitData.Path annotated with that list
