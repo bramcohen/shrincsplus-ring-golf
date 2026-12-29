@@ -77,3 +77,14 @@ place, for every incoming target. Induct on the oracle program to pass
 the predicate through the answer recorder. Leaf selection and composition
 then preserve it by bind. This applies both to message tags and to the
 condition that every classified row address belongs to the current place.
+
+## All-answers site rule
+
+The direct query predicate quantifies over every continuation. A fixed
+answer function alone does not cover inconsistent answers at a repeated
+address. Keep the ordinary-step relation before the exit, and let a HASH
+advance with an arbitrary answer at each call. If the required predicate
+holds at all reachable valid HASH sites in this relation, induction on
+fuel proves the all-answers predicate. Use this rule on the three
+representative lower searches and the owner's segment. The earlier
+recorder and composition lemmas then handle the entire visit.
