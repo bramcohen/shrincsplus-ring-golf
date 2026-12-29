@@ -85,3 +85,18 @@ with forbidden answers replaced by zero. The restriction omits
 requests from this run and creates none. This gives replay locality,
 even on the painted tapes. The separate startup agreement obligation
 is about the unmodified signer on the actual table.
+
+## Agreement on reached segments
+
+On a fixed table first check the startup trace against the common
+predicate. Its guarded state is then precisely the unguarded state.
+For each segment reached by the unguarded program check its emitted
+requests against the stage permission. This suffices for equal
+evaluation, including the returned block count. The logical trace of
+the stage is the startup trace followed by the unguarded segment trace.
+In particular the returned block count does not charge startup again.
+
+Substitute the equal stage results in execution order. A failing flag
+closes that branch. The owner premise occurs only after all three
+successes and only at the selected salt, digest, place and incoming
+target. A caller can restrict the comparison to selected inputs.
