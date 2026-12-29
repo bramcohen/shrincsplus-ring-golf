@@ -443,3 +443,23 @@ The remaining comparison to the numerical prices needs the simultaneous
 contact, flag, guard and exit bounds on those averages. The finite list
 superset in `listsOn` is for the proof of coverage only. The price
 calculation must use the smaller interval enumeration.
+
+### From a single history to a retained row
+
+`split_value` fixes the initial count, eleven following counts, eleven
+arrival counts and the three-bit activity history. `recorded_peak`
+recovers the actual adjusted exits from those counts. For a given
+endpoint the upper and lower evaluations share their transition prices.
+Only the permitted exits differ. `filter_cost` applies the same test to
+the ordinary and single-change paths. `path_difference` therefore cancels
+precisely the histories inside the preceding bracket, with no subtraction
+at endpoint one.
+
+`fixed_contact` takes a bound for one such history at a time. The block
+pieces must sum to the stated plain and modified entries and obey both
+exit tests. `FirstRow.cost_le` handles the ordinary prefix before block
+⌊(j+1)/4⌋, the single-change suffix and the directed grid. The first
+eligible block combines the ordinary term with the modified term before
+rounding. `first_row` and `middle_row` use those bounds and the sums of
+the numerical quotes. The per-history contact estimate and the actual
+matrix evaluation remain inputs.

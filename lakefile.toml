@@ -7311,6 +7311,7 @@ globs = [
   "Uniform2752LargeFirstBooks",
   "Uniform2752LargeFirstCheck",
   "Uniform2752LargeFirstChoices",
+  "Uniform2752LargeFirstContact",
   "Uniform2752LargeFirstCost",
   "Uniform2752LargeFirstFine",
   "Uniform2752LargeFirstFixed",
