@@ -1,3 +1,4 @@
+import Uniform2754QueryAddress
 import Uniform2754TransportBottomDriverExact
 import Uniform2754TransportBottomDriverDeparture
 namespace Uniform2754.Compiler
@@ -26,8 +27,6 @@ def cached (q : Query) : History sz → Option (BitVec 256)
   | [] => none
   | .issue _ _ :: es => cached q es
   | .read j v :: es => if j = q then some v else cached q es
-
-def addr (q : Query) := if q.1 = 0 then q.2.toNat else 2^512
 
 def request : Session sz → ℕ
   | (.ask q _,_) => addr q
