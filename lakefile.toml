@@ -7324,6 +7324,7 @@ globs = [
   "Uniform2752LargeSweepPermutation",
   "Uniform2752LargeSweepPrefix",
   "Uniform2752LargeSweepPrices",
+  "Uniform2752LargeSweepProcess",
   "Uniform2752LargeSweepProducts",
   "Uniform2752LargeSweepProfile",
   "Uniform2752LargeSweepProfileCap",
