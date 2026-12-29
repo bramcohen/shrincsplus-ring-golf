@@ -4498,6 +4498,7 @@ globs = [
   "SignLogHT3OutputPair",
   "SignLogHT3OutputRow",
   "SignLogHT3Path2752",
+  "SignLogHT3Span2752",
   "SignLogHT3Steps2752",
   "SignLogHT3Window2752",
   "SignLogHT3Within2752",
