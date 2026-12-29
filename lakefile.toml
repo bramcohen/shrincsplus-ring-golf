@@ -2593,6 +2593,7 @@ globs = [
   "HT3LiveCompared256NodeBeforeStart",
   "HT3LiveCompared256Nonroot",
   "HT3LiveCompared256Parent",
+  "HT3LiveCompared256ParentBeforeSlot",
   "HT3LiveCompared256ParentSpan",
   "HT3LiveCompared256Run",
   "HT3LiveCompared256Slot",
