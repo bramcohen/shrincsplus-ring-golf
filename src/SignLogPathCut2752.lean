@@ -37,7 +37,7 @@ theorem cut (h : Hash) (a : Inputs l r k pairs s) (pc : s.pc = resultPC l)
   exact ⟨t,3+j,⟨(selected_both h pc hit).2.trans (before_reveal here run last),last⟩,
     by omega,res.pc,res.base,res.strip,res.lo,res.hi,res.target,res.leafNonce,res.path,res.frame⟩
 
-private theorem away {x : Word} (w : Attached.Route.Keep retryExtra x) :
+theorem away {x : Word} (w : Attached.Route.Keep retryExtra x) :
     x ≠ 0x18f8 ∧ (x.toNat < 0x70000 ∨ 0xff6000 ≤ x.toNat) := by
   rcases w with (d|d)|d|((d|d)|⟨i,hi,rfl⟩)|c|e
   · simp only [List.mem_cons,List.not_mem_nil,or_false] at d
