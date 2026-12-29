@@ -23,3 +23,11 @@ clobbered them. The retry words cover the saved message, high tables
 and both marks. Add the low seeds and the saved path addresses.
 The bitmap and log require a separate frame, since a failure updates
 one of them. The history length equals j throughout each scan.
+
+## Count-table invariant
+
+Every active state carries allCounts on its bitmap memory.
+The protected count cells lie between 0x10000 and 0x40000.
+They avoid the scan header and the failure writes. Carry can
+move either through equality of all these cells or through a
+fresh proof of allCounts and equality of the other retained words.

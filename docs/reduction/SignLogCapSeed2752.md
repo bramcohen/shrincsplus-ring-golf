@@ -20,3 +20,9 @@ the fixed hash at that query to obtain the actual reply state.
 The finish stores preserve the failure log, path, high memory and
 both low seed words. The two counters are zero. The first resume
 therefore reaches Ready at zero.
+
+## Table construction
+
+Use both Counts.Done and the exact Narrow.Done, including all
+398 differences. The seed writes lie below 0x10000, so
+allCounts.from_rows applies to the state just before first resume.

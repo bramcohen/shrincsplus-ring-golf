@@ -17,6 +17,7 @@ attribute [local irreducible] SaltWire.index SaltWire.hide
 
 theorem first {entry tree s : MachineState} {h : Hash} {mark : Mark}
     (d : FirstResume entry h mark s) (zero : s.getMem SignerLog.Log.LOG = 0)
+    (counts : Signer.Scan.allCounts (Signer.Scan.Bitmap.mem s))
     (path : Signer.Scan.SavedPath.Data tree s)
     (high : ∀ x : Word, 0xff6000 ≤ x.toNat → s.getMem x = entry.getMem x)
     (seed : ∀ x : Word, x = 16 ∨ x = 24 → s.getMem x = entry.getMem x) :
@@ -24,7 +25,7 @@ theorem first {entry tree s : MachineState} {h : Hash} {mark : Mark}
   have paid : (s.getMem 0x18d8).toNat = 0 := by rw [d.paid]; rfl
   have run := resume_steps installed d.pc d.state (i := 0) (j := 0)
     (by decide) (by decide) d.index paid
-  have data : Carry entry tree h mark s := ⟨d.saved,d.table,d.tokens,path,high,seed⟩
+  have data : Carry entry tree h mark s := ⟨d.saved,d.table,d.tokens,path,high,seed,counts⟩
   have both : Both [] s := ⟨d.bitmap,logInv_nil zero⟩
   let u := (restored (resumed s)).setPC (guardPC 0 0)
   have keep (x : Word) (hx : x.toNat < 4096 ∨ 4160 ≤ x.toNat) :

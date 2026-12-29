@@ -1,5 +1,6 @@
 import SignLogCapFirst2752
-import SignLogBootNarrow2752
+import SignLogCapNarrow2752
+import SignUpperStartup
 import SignGateTrace
 
 /-! See docs/reduction/SignLogCapSeed2752.md. -/
@@ -51,11 +52,15 @@ theorem seed_run (pc : s.pc = 0x1154) (state : s.getReg .x2 = 0x18d0)
   rw [call.one] at trace
   exact .steps call.prep trace.toFixed
 
-theorem counted (d : Counted z mark s) (initial : BeforeSeed z z)
+theorem counted {prev : MachineState} (built : Signer.Counts.Done prev s)
+    (d : Counted z mark s) (initial : BeforeSeed z z)
     (zero : s.getMem LOG = 0) (saved : SavedPath.Data tree s)
     (words : ∀ x : Word, x = 16 ∨ x = 24 → s.getMem x = z.getMem x) (h : Hash) :
     FixedSegment image h (LogCap.Ready z tree h mark 0 0) s 1 3651 := by
-  obtain ⟨t,run,pc,state,keep⟩ := BootNarrow.run d.pc
+  obtain ⟨t,run,narrow⟩ := NarrowRun.run d.pc
+  have pc := narrow.pc
+  have state := narrow.regs .x2 (by decide)
+  have keep := narrow.frame
   have base := state.trans d.state
   have pre : BeforeSeed z t := by
     apply (initial.keep d.frame).keep
@@ -96,7 +101,7 @@ theorem counted (d : Counted z mark s) (initial : BeforeSeed z z)
   refine .steps run ((seed_run pc base pre h).bind (b' := 0) (o' := 33) ?_)
   intro v eq
   cases eq
-  exact first front log data high low
+  exact first front log (allCounts.from_rows built narrow (fun x hx => ready.high x (by omega))) data high low
 
 #print axioms seed_run
 #print axioms counted

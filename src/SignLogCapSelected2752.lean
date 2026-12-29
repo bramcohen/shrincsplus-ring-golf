@@ -100,14 +100,14 @@ theorem selected {input : ShrincsGolf.Input sub.sizes .sign} (h : Hash)
         initialState (submission Keygen.Image2752.image ⟨b,data⟩ Verifier.image) .sign input := rfl
     exact eq SignerLog.code (images2752.image .sign).code Signer.payload
   rw [same] at d words ⊢
-  obtain ⟨u,j,c,_,cap,run,_,saved,counts,frame⟩ := selected_counts_both (input := input) d
+  obtain ⟨u,j,c,_,cap,run,⟨_,built⟩,saved,counts,frame⟩ := selected_counts_both (input := input) d
   have data : SavedPath.Data tree u :=
     ⟨saved,(PathData.loaded input).transfer fun x lo _ =>
       counts.frame x (.inr (.inr (by omega)))⟩
   have low (x : Word) (hx : x = 16 ∨ x = 24) :
       u.getMem x = (initialState images2752 .sign input).getMem x :=
     (frame x (.inl (by rcases hx with rfl|rfl <;> decide))).trans (words x hx)
-  have tail := counted counts (BeforeSeed.initial input)
+  have tail := counted built counts (BeforeSeed.initial input)
     ((frame LOG (by decide)).trans zero) data low h
   exact (FixedSegment.steps run tail).weaken le_rfl (by omega)
 

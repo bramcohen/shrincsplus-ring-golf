@@ -1,3 +1,4 @@
+import SignUpperCounts
 import SignLogCapGuard2752
 import SignLogWrite2752
 import SignSavedPath
@@ -27,6 +28,7 @@ structure Carry (entry tree : MachineState) (h : Hash) (mark : Mark) (s : Machin
   path : SavedPath.Data tree s
   high : ∀ x : Word, 0xff6000 ≤ x.toNat → s.getMem x = entry.getMem x
   seed : ∀ x : Word, x = 16 ∨ x = 24 → s.getMem x = entry.getMem x
+  counts : allCounts (Bitmap.mem s)
 
 structure ScanAt (entry tree : MachineState) (h : Hash) (mark : Mark) (fs : History Place)
     (i j : ℕ) (s : MachineState) : Prop where
@@ -62,16 +64,19 @@ theorem Pay.active (r : Pay entry tree h mark i j t) : Active i j := by
   obtain ⟨_,_,_,d,_⟩ := r
   exact d.live
 
-def StableWord (x : Word) : Prop :=
+def SavedWord (x : Word) : Prop :=
   RetryWord x ∨ SavedPath.region x ∨ x = 16 ∨ x = 24
 
-theorem Carry.transfer (d : Carry entry tree h mark s)
-    (keep : ∀ x, StableWord x → t.getMem x = s.getMem x) :
+def StableWord (x : Word) : Prop := SavedWord x ∨ CountCell x
+
+theorem Carry.of_counts (d : Carry entry tree h mark s)
+    (counts : allCounts (Bitmap.mem t))
+    (keep : ∀ x, SavedWord x → t.getMem x = s.getMem x) :
     Carry entry tree h mark t := by
   refine ⟨d.saved.keep (fun x hx => keep x (.inl hx)),?_,?_,
     d.path.transfer (fun x hx => keep x (.inr (.inl hx))),
     fun x hx => (keep x (.inl (.inr hx))).trans (d.high x hx),
-    fun x hx => (keep x (.inr (.inr hx))).trans (d.seed x hx)⟩
+    fun x hx => (keep x (.inr (.inr hx))).trans (d.seed x hx),counts⟩
   · intro i hi
     refine Eq.trans ?_ (d.table i hi)
     unfold MachineState.getWord32
@@ -82,8 +87,16 @@ theorem Carry.transfer (d : Carry entry tree h mark s)
     rw [keep _ (.inl (.inl (by split <;> decide)))]
     exact d.tokens x
 
+theorem Carry.transfer (d : Carry entry tree h mark s)
+    (keep : ∀ x, StableWord x → t.getMem x = s.getMem x) :
+    Carry entry tree h mark t :=
+  d.of_counts (allCounts.preserve d.counts (fun x hx => keep x (.inr hx)))
+    (fun x hx => keep x (.inl hx))
+
 theorem StableWord.away {x : Word} (hx : StableWord x) :
     x.toNat < 4096 ∨ 4192 ≤ x.toNat := by
+  rcases hx with hx|cell
+  case inr => have := cell.bounds; omega
   rcases hx with (d|d)|d|rfl|rfl
   · simp only [List.mem_cons,List.not_mem_nil,or_false] at d
     rcases d with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide
