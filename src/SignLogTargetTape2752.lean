@@ -99,7 +99,7 @@ theorem Started.decision (start : Started sk m h v) (load : Loaded z m) (T : Tar
     (bridgePhys T mark (visit sk m) m z (SaltWire.hide z h)).visit n k st a =
       fromResult st.1 (Function.update st.2 (Refresh.pos (2^25) n) a) p
         (evalWithAnswerFn h ((program v).visit (nonce (baseOf z h) (2^25) n) a p)) := by
-  rw [selected sk m load T _ hn k sel, paid_eval, start.visit_eq ok]
+  rw [selected_paid sk m load T _ hn k sel, paid_eval, start.visit_eq ok]
 
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages
