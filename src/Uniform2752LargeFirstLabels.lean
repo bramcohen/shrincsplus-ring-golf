@@ -48,8 +48,8 @@ theorem pick_labels {q t : ℕ} {p : Tapes (Fin q)} {f : FrameOf}
   have nd : xs.Nodup := hx.increasing.imp (fun {x y} h eq => by subst y; exact lt_irrefl _ h.1)
   have mark : ∀ i, ∃ l, f.marker p t (age xs ys i) (coordX xs ys i) l := by
     rintro (i|i)
-    · exact (mem_filter.mp (sub (List.mem_toFinset.mpr (xs.get_mem i)))).2
-    · exact (mem_filter.mp (hit _ (ys.get_mem i))).2
+    · exact ((@Finset.mem_filter _ _ (Classical.decPred _) _ _).mp (sub (List.mem_toFinset.mpr (xs.get_mem i)))).2
+    · exact ((@Finset.mem_filter _ _ (Classical.decPred _) _ _).mp (hit _ (ys.get_mem i))).2
   choose lbl h using mark
   have lim : ∀ i, age xs ys i ≤ 9 := by rintro (i|i) <;> simp only [age] <;> omega
   exact ⟨⟨lbl,FrameOf.injectiveMarks _ _ _ h lim (pick_inj nd hy)⟩,h⟩
