@@ -4397,6 +4397,7 @@ globs = [
   "SignLogTarget2752",
   "SignLogTargetDomain2752",
   "SignLogTargetPaid2752",
+  "SignLogTargetReplay2752",
   "SignLogToHT22752",
   "SignLogTransport2752",
   "SignLogWrite2752",
