@@ -187,7 +187,7 @@ theorem keygen_back (pc : s.pc = 0x1158) :
 
 theorem signer_back (pc : s.pc = 0x5818) :
     SimRun Signer.image s (hQuery (TopHash.packet (words s))) 61178 (Back 0x5a3c s) :=
-  back TopTwins.signer TopSeek.signer rfl (signer pc)
+  back TopTwins.signerLegacy TopSeek.signer rfl (signer pc)
 
 #print axioms keygen_back
 #print axioms signer_back

@@ -45,7 +45,8 @@ theorem boot_ready (base : s.getReg .x2 = 0x18d0)
     exact d.saved.hi
   · change s.getMem (s.getReg .x2) = _
     rw [base,ix] <;> rfl
-  · exact returned_limit (j := 0) (s := called s) base (by rw [paid]; rfl) (by decide)
+  · exact returned_limit (j := 0) (s := called s) base
+      (by change (s.getMem 0x18d8).toNat = 0; rw [paid]; rfl) (by decide)
   · rw [first_mem _ _ (by decide),paid] <;> rfl
   · exact both.frame fun x hx => first_mem s x (.inr (by have := history_band hx; omega))
 
