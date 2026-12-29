@@ -31,7 +31,7 @@ variable (dec : BitVec 256 → Option Answer)
 theorem selector_exists :
     ∃ l : Law FibTab, ∀ x, Pr[= x | SF dec] = ENNReal.ofReal (l.wt x : ℝ) := by
   unfold SF
-  exact table_law dec (fun i => i.2)
+  exact table_law dec (fun i : (Short2755.Primary.RootGame.Counter92.Salt × ShrincsGolf.Message) × Option Answer => i.2)
 
 def selectorLaw : Law FibTab := (selector_exists dec).choose
 
