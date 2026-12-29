@@ -20,7 +20,7 @@ variable {s t u v : MachineState}
 private theorem lanes {i : ℕ} (eq : ∀ x, Lane x →
     t.getMem (addr i + x) = s.getMem (addr i + x)) :
     triple t.mem i = triple s.mem i := by
-  have low := eq 0 (.inl rfl)
+  have low := eq 0#64 (.inl rfl)
   rw [BitVec.add_zero] at low
   change (t.getMem (addr i + 16) ++ (t.getMem (addr i + 8) ++ t.getMem (addr i))) =
     (s.getMem (addr i + 16) ++ (s.getMem (addr i + 8) ++ s.getMem (addr i)))
