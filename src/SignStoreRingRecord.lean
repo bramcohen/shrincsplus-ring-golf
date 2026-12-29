@@ -55,24 +55,25 @@ private theorem cut8 (b : BitVec 8) : (b.zeroExtend 64).truncate 8 = b := by
   apply BitVec.eq_of_toNat_eq
   simp
 
-theorem store (hi : i < 46) (r : Cursor s i) (hp : s.pc = pc 28) :
-    ∃ t, Steps image s 12 12 t ∧ t.pc = (if i+1 < 46 then pc 19 else pc 40) ∧
+theorem store_at {im : Image} (block : CodeAt im 0x69cc code)
+    (hi : i < 46) (r : Cursor s i) (hp : s.pc = pc 28) :
+    ∃ t, Steps im s 12 12 t ∧ t.pc = (if i+1 < 46 then pc 19 else pc 40) ∧
       Cursor t (i+1) ∧ RegsPreserved [.x8,.x9,.x27] s t ∧
       ∀ a, t.getMem a = if a = slot i then packed (s.getMem a) (s.getReg .x6)
           (s.getReg .x27) (s.getReg .x26) (s.getByte (capAt i)) (s.getByte (digitAt i))
         else s.getMem a := by
   obtain ⟨a,b,c,d,e⟩ := r
-  have h := run 28 4 shPair (by decide) s hp (by
+  have h := run_at block 28 4 shPair (by decide) s hp (by
     simp only [Result.obligs,shPair.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,a,aligned hi,true_and]
     repeat' first | constructor | exact valid hi _ _ (by decide) (by decide))
   let u := shPair.res.toState s
   have cap : u.getReg .x27 = capAt i := by
     change s.getReg .x24 + s.getReg .x9 = _
     rw [d,b,capAt,BitVec.ofNat_add]
-  have j := readCap u rfl (by
+  have j := readCap_at block u rfl (by
     rw [cap,add_zero]
     apply accessValid_of_nat <;> simp only [capAt,BitVec.toNat_ofNat,MEMORY_BYTES] <;> omega)
-  have k := run 33 2 sbCap (by decide) _ (show (read u 0).pc = pc 33 from rfl) (by
+  have k := run_at block 33 2 sbCap (by decide) _ (show (read u 0).pc = pc 33 from rfl) (by
     have eq : (read u 0).getReg .x8 = slot i := a
     simp only [Result.obligs,sbCap.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,eq,aligned hi,true_and]
     exact valid hi _ _ (by decide) (by decide))
@@ -81,10 +82,10 @@ theorem store (hi : i < 46) (r : Cursor s i) (hp : s.pc = pc 28) :
     change s.getReg .x10 + s.getReg .x9 + 1024 = _
     rw [b,c,add_right_comm,digitAt,BitVec.ofNat_add]
     rfl
-  have l := readDigit v rfl (by
+  have l := readDigit_at block v rfl (by
     rw [digit]
     apply accessValid_of_nat <;> simp only [digitAt,BitVec.toNat_ofNat,MEMORY_BYTES] <;> omega)
-  have m := run 36 4 sbDigit (by decide) _ (show (read v 1024).pc = pc 36 from rfl) (by
+  have m := run_at block 36 4 sbDigit (by decide) _ (show (read v 1024).pc = pc 36 from rfl) (by
     have eq : (read v 1024).getReg .x8 = slot i := a
     simp only [Result.obligs,sbDigit.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,eq,aligned hi,true_and]
     exact valid hi _ _ (by decide) (by decide))
@@ -129,6 +130,14 @@ theorem store (hi : i < 46) (r : Cursor s i) (hp : s.pc = pc 28) :
     split
     · next he => rw [he,mid,if_pos rfl,left,if_pos rfl]; rfl
     · next he => rw [mid,if_neg he,left,if_neg he]
+
+theorem store (hi : i < 46) (r : Cursor s i) (hp : s.pc = pc 28) :
+    ∃ t, Steps image s 12 12 t ∧ t.pc = (if i+1 < 46 then pc 19 else pc 40) ∧
+      Cursor t (i+1) ∧ RegsPreserved [.x8,.x9,.x27] s t ∧
+      ∀ a, t.getMem a = if a = slot i then packed (s.getMem a) (s.getReg .x6)
+          (s.getReg .x27) (s.getReg .x26) (s.getByte (capAt i)) (s.getByte (digitAt i))
+        else s.getMem a :=
+  store_at code_at hi r hp
 
 #print axioms store
 end Alias29.U2752.Signer.Scan.Stores.RingMeta

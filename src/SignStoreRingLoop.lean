@@ -44,9 +44,23 @@ structure Row (s t : MachineState) (i : Nat) : Prop where
 
 variable {s t u : MachineState} {i j : Nat}
 
-private theorem begin_loop (hp : s.pc = 0x69cc) :
-    ∃ t, Steps image s 19 19 t ∧ Row s t 0 := by
-  have r := run 0 19 init (by decide) s hp trivial
+/-- Number of subtractions selected by the metadata loop on the first i slots. -/
+def extras (s : MachineState) : Nat → Nat
+  | 0 => 0
+  | i+1 => extras s i + adjustments (next (position s i) (bits s i))
+
+theorem extras_le (s : MachineState) (i : Nat) : extras s i ≤ 2*i := by
+  induction i with
+  | zero => exact Nat.le_refl _
+  | succ i ih =>
+    have := adjustment_le (next (position s i) (bits s i))
+    rw [extras]
+    omega
+
+private theorem begin_loop {im : Image} (block : CodeAt im 0x69cc code)
+    (hp : s.pc = 0x69cc) :
+    ∃ t, Steps im s 19 19 t ∧ Row s t 0 := by
+  have r := run_at block 0 19 init (by decide) s hp trivial
   refine ⟨_,r,rfl,⟨rfl,rfl,rfl,rfl,rfl⟩,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,
     fun j e => (Nat.not_lt_zero j e).elim,?_⟩
   intro a ne np _
@@ -75,17 +89,19 @@ private theorem Row.byte (r : Row s t i) (hi : i < 46) (a : Word)
   · intro j hj
     exact disjoint hi (by omega) a ha
 
-private theorem step (row : Row s t i) (hi : i < 46) :
-    ∃ u j, Steps image t j j u ∧ 19 ≤ j ∧ j ≤ 21 ∧ Row s u (i+1) := by
-  obtain ⟨v,k,r,lo,up,e,x,y,b,z,g,f⟩ := positions (row.atLoop.trans (if_pos hi)) row.width
+private theorem step {im : Image} (block : CodeAt im 0x69cc code)
+    (row : Row s t i) (hi : i < 46) :
+    ∃ u j, Steps im t j j u ∧ j = 19 + adjustments (next (position s i) (bits s i)) ∧ Row s u (i+1) := by
+  obtain ⟨v,k,r,cost,e,x,y,b,z,g,f⟩ := positions_at block (row.atLoop.trans (if_pos hi)) row.width
+  rw [draw,row.x,row.y] at cost
   have cursor : Cursor v i :=
     ⟨(g _ (by decide)).trans row.cur.addr,(g _ (by decide)).trans row.cur.index,
      (g _ (by decide)).trans row.cur.port,(g _ (by decide)).trans row.cur.table,
      (g _ (by decide)).trans row.cur.limit⟩
-  obtain ⟨u,q,p,c,m,w⟩ := store hi cursor e
+  obtain ⟨u,q,p,c,m,w⟩ := store_at block hi cursor e
   have mem (a) : v.getMem a = t.getMem a := by rw [MachineState.getMem,f]; rfl
   have byt (a) : v.getByte a = t.getByte a := by rw [MachineState.getByte,mem]; rfl
-  refine ⟨u,_,r.trans q,by omega,by omega,p,c,
+  refine ⟨u,_,r.trans q,by omega,p,c,
     (m _ (by decide)).trans ((g _ (by decide)).trans row.width),?_,?_,
     (m _ (by decide)).trans ((g _ (by decide)).trans row.state),
     (m _ (by decide)).trans ((g _ (by decide)).trans row.hash),
@@ -108,16 +124,17 @@ private theorem step (row : Row s t i) (hi : i < 46) :
   · intro a h1 h2 ha
     rw [w,if_neg (ha i (by omega)),mem,row.frame a h1 h2 (fun j hj => ha j (by omega))]
 
-private theorem walk (hp : s.pc = 0x69cc) (i : Nat) (hi : i ≤ 46) :
-    ∃ t k, Steps image s k k t ∧ 19 + 19*i ≤ k ∧ k ≤ 19 + 21*i ∧ Row s t i := by
+private theorem walk {im : Image} (block : CodeAt im 0x69cc code)
+    (hp : s.pc = 0x69cc) (i : Nat) (hi : i ≤ 46) :
+    ∃ t k, Steps im s k k t ∧ k = 19 + 19*i + extras s i ∧ Row s t i := by
   induction i with
   | zero =>
-    obtain ⟨t,r,d⟩ := begin_loop hp
-    exact ⟨t,19,r,le_rfl,le_rfl,d⟩
+    obtain ⟨t,r,d⟩ := begin_loop block hp
+    exact ⟨t,19,r,rfl,d⟩
   | succ i ih =>
-    obtain ⟨t,k,r,a,b,d⟩ := ih (by omega)
-    obtain ⟨u,j,q,c,e,g⟩ := step d hi
-    exact ⟨_,_,r.trans q,by omega,by omega,g⟩
+    obtain ⟨t,k,r,a,d⟩ := ih (by omega)
+    obtain ⟨u,j,q,c,g⟩ := step block d hi
+    exact ⟨_,_,r.trans q,by rw [extras]; omega,g⟩
 
 /-- Actual registers and saved metadata at the first descending row. -/
 structure Ordinary (s t : MachineState) : Prop where
@@ -139,16 +156,24 @@ structure Ordinary (s t : MachineState) : Prop where
   saved : ∀ i, i < 46 → t.getMem (slot i) = item s i
   frame : Frame s t 46
 
-theorem to_ordinary (hp : s.pc = 0x69cc) :
-    ∃ t k, Steps image s k k t ∧ 901 ≤ k ∧ k ≤ 993 ∧ Ordinary s t := by
-  obtain ⟨u,k,r,lo,hi,row⟩ := walk hp 46 le_rfl
-  have q := run 40 8 start (by decide) u (row.atLoop.trans (if_neg (by decide))) trivial
-  refine ⟨_,k+8,r.trans q,by omega,by omega,rfl,row.state,rfl,row.hash,?_,?_,
+theorem to_ordinary_at {im : Image} (block : CodeAt im 0x69cc code)
+    (hp : s.pc = 0x69cc) :
+    ∃ t, Steps im s (901+extras s 46) (901+extras s 46) t ∧ Ordinary s t := by
+  obtain ⟨u,k,r,cost,row⟩ := walk block hp 46 le_rfl
+  have q := run_at block 40 8 start (by decide) u (row.atLoop.trans (if_neg (by decide))) trivial
+  have total : k + 8 = 901 + extras s 46 := by omega
+  refine ⟨_,(r.trans q).of_eq total total,rfl,row.state,rfl,row.hash,?_,?_,
     row.cur.port,row.len,row.result,rfl,rfl,rfl,row.width,row.head,row.pad,row.saved,row.frame⟩
   · change u.getReg .x8 + 18446744073709551608#64 = _
     rw [row.cur.addr]; rfl
   · change u.getReg .x9 + 18446744073709551615#64 = _
     rw [row.cur.index]; rfl
+
+theorem to_ordinary (hp : s.pc = 0x69cc) :
+    ∃ t k, Steps image s k k t ∧ 901 ≤ k ∧ k ≤ 993 ∧ Ordinary s t := by
+  obtain ⟨t,path,done⟩ := to_ordinary_at code_at hp
+  have := extras_le s 46
+  exact ⟨t,_,path,by omega,by omega,done⟩
 
 theorem Ordinary.outside (r : Ordinary s t) (a : Word)
     (lo : a ≠ 4096) (pad : a ≠ 4112) (bound : a.toNat < 5184 ∨ 5552 ≤ a.toNat) :
@@ -179,6 +204,7 @@ theorem Ordinary.history (r : Ordinary s t) (a : Word) (ha : Bitmap.Region a) :
   unfold Bitmap.Region at ha
   refine r.outside _ ?_ ?_ (.inr (by omega)) <;> rintro rfl <;> exact absurd ha (by decide)
 
+#print axioms to_ordinary_at
 #print axioms to_ordinary
 #print axioms Ordinary.history
 #print axioms Ordinary.keeps

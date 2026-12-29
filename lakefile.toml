@@ -4370,6 +4370,7 @@ globs = [
   "SignLogPaid2752",
   "SignLogRefusal2752",
   "SignLogRefusalRetry2752",
+  "SignLogRingEntry2752",
   "SignLogRoute2752",
   "SignLogRun2752",
   "SignLogSaltFrame2752",

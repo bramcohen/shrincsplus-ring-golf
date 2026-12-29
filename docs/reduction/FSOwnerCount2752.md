@@ -28,6 +28,18 @@ trace from PC 0x69cc until return to the retry scan or termination.
 The initial owner state has the height and position, cap bytes,
 path and menu tables, retry words and retained data supplied by the
 ring entry in [SignLoadedVisits](../../src/SignLoadedVisits.lean).
+
+[RingEntry.run](../../src/SignLogRingEntry2752.lean) follows the
+failure-log signer from 0x69cc to 0x6a8c without a HASH request.
+The 46 metadata slots cost 19 ordinary instructions each, plus
+one for each conditional subtraction taken for the position or
+its sibling. The prologue and exit add 19 and 8. This gives
+exactly 901 plus [the subtraction count](../../src/SignStoreRingLoop.lean)
+steps and cycles, between 901 and 993. With x2 at 0x18d0, the
+selected height and the menu parameters, `RingEntry.ready`
+identifies the initial state at row 45 and the block price from
+the packed cap bytes. Executing the rows is a separate step.
+
 All calls count compression blocks. The HASH sites below use a
 single 64-byte request each.
 
