@@ -63,8 +63,7 @@ theorem mdecode_live (r : Uniform2754.Calls.Wire.Ring) (h : M.kind r = .unary �
   congr 1
   generalize_proofs hx
   obtain ⟨-, -, hv⟩ := hx.choose_spec
-  rw [ringQuery_val] at hv
-  exact Uniform2754.Calls.Wire.Ring.unique hv
+  exact Uniform2754.Calls.Wire.Ring.unique (hv.trans (ringQuery_val r))
 
 theorem mdecode_deleted (r : Uniform2754.Calls.Wire.Ring) (h : M.kind r = .none) : M.decode (ringQuery r) = none := by
   unfold MData.decode
@@ -110,13 +109,13 @@ theorem gate_deleted (r : Uniform2754.Calls.Wire.Ring) (h : M.kind r = .none)
   obtain ⟨kk, c⟩ := s
   simp only at h1 dc
   match kk, c, dc, h1 with
-  | ⟨0, _⟩, _, _, h1 => exact absurd (congrArg Fin.val h1) (by decide)
+  | ⟨0, _⟩, _, _, h1 => exact absurd (congrArg Fin.val h1) (by simp)
   | ⟨1, _⟩, c, dc, _ =>
     have d : M.decode (ringQuery r) = some c := dc
     rw [mdecode_deleted M r h] at d
     cases d
-  | ⟨2, _⟩, _, _, h1 => exact absurd (congrArg Fin.val h1) (by decide)
-  | ⟨3, _⟩, _, _, h1 => exact absurd (congrArg Fin.val h1) (by decide)
+  | ⟨2, _⟩, _, _, h1 => exact absurd (congrArg Fin.val h1) (by simp)
+  | ⟨3, _⟩, _, _, h1 => exact absurd (congrArg Fin.val h1) (by simp)
 
 theorem deleted_background (r : Uniform2754.Calls.Wire.Ring) (h : M.kind r = .none)
     (hq : Q.decode (ringQuery r) = none) (hr : ringQuery r ∉ R.cells) (hu : ringQuery r ∉ U.cells) :
