@@ -6066,6 +6066,7 @@ globs = [
   "Uniform2752InteriorBandLayout",
   "Uniform2752InteriorBandLifts",
   "Uniform2752InteriorBandMatching",
+  "Uniform2752InteriorBandMatrix",
   "Uniform2752InteriorBandMix",
   "Uniform2752InteriorBandOrder",
   "Uniform2752InteriorBandPair",
