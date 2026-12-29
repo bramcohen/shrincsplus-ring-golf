@@ -4586,6 +4586,7 @@ globs = [
   "SignLogOfferReveal2752",
   "SignLogOfferScreen2752",
   "SignLogOfferSearch2752",
+  "SignLogOfferSpan2752",
   "SignLogOfferStart2752",
   "SignLogOfferSupply2752",
   "SignLogOpenParent2752",
