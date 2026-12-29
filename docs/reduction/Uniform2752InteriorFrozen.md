@@ -8,6 +8,9 @@ allocation would need a different plan. The computation uses exact
 integer and rational arithmetic in Python. The Lean comparison and kernel
 runtime remain open.
 
+The [selected grid schedule](#selected-schedule-with-208-sieve-evaluations)
+uses 9,704 bands to keep the number of sieve evaluations at 208.
+
 ## What to freeze
 
 One common upper limit q for all paths fails. At width 16, load 22,
@@ -162,6 +165,105 @@ covers the ASCII menu digits without whitespace, in the driver's
 `groups()` order. The plan file starts with the word `Plan` followed by these digits.
 Change `--budget` in the combine steps to select a different whole-tick
 budget without rerunning the search.
+
+## Selected schedule with 208 sieve evaluations
+
+The selected schedule uses **9,704 bands**. Generate the plan at a
+budget of 2,400 µG using the original unrounded rates. Keep that plan
+fixed for the grid replay. The resulting bound on J is **2,530,580,843
+ticks**, or **2,413.349956 µG** rounded up. This leaves 89.950044 µG
+under a cap of 2,503.3 µG, conditional on the same coverage argument
+as above. The integer calculation in Python does not certify Lean
+runtime.
+
+For each load q put M = 2q+4. Use the following offsets d. The
+endpoints are q+d in increasing order, followed by M. Ranges in
+the table include both ends.
+
+| q | d |
+|---|---|
+| 4–7 | none |
+| 8 | 8, 11 |
+| 9 | 7, 9, 12 |
+| 10 | 6, 7, 12 |
+| 11 | 5, 6, 7, 10 |
+| 12–13 | 4–7, 9, q+1 |
+| 14 | 3–7, 10, 16 |
+| 15 | 3–7, 9, 10, 17 |
+| 16 | 3–7, 9, 12 |
+| 17–18 | 2–9, 12 |
+| 19, 23 | 1–10, 12 |
+| 20–21 | 1–10, 32−q, q+1 |
+| 22, 24, 25 | 1–7, 9–11, 16 |
+| 26–27 | 2–7, 9–11, 16, q+3 |
+| 28 | 2–7, 9, 11, 16, 31 |
+
+The first interval begins at zero. Each interval includes its upper
+endpoint and the following interval starts one unit later. Check that
+every rate used on the nontriple branch lies in [0,M]. Keep the
+triple formula unchanged. For each endpoint evaluate the original
+sieve once. Also evaluate these eight pairs of load and rate
+
+    (14,22), (20,20), (22,22), (24,39), (26,27), (27,55), (28,38), (28,43).
+
+Within each interval take the maximum of the sampled entries
+coordinate by coordinate, for all three first-date classes and
+seven outgoing charges, **before** applying mix. This gives 200
+intervals and 208 evaluations. An exhaustive check agrees with the
+maximum over every integer in each interval. The eight extra samples
+account for the drops at the upper endpoints.
+
+For the proof it suffices to include each upper endpoint R. As in
+[Interior §3](Uniform2754WorkerThreeInterior.md), choose the legal
+marker count k′ at R before naming outgoing heads. For this fixed
+choice the only dependence on the rate r is the product of
+max(0,r−l) over l from zero through m+k′−1. Its value at R dominates
+its value at every r in the interval. The remaining level ratios
+are independent of r. Nonnegative sums, maxima, ceilings and the
+positive linear map mix preserve the comparison. This argument also
+covers an empty product or a zero factor. The computed sieve may
+choose different marker counts at two rates and need not be monotone.
+The check of all interval maxima is a reproducibility test. It is
+unnecessary in the kernel.
+
+| Bands | Original ticks | Grid increase | Grid ticks | Grid µG rounded up |
+|---:|---:|---:|---:|---:|
+| 9,284 | 2,624,867,545 | 18,989,897 | 2,643,857,442 | 2,521.378939 |
+| 9,349 | 2,605,657,693 | 18,435,238 | 2,624,092,931 | 2,502.530033 |
+| 9,704 | 2,516,516,996 | 14,063,847 | 2,530,580,843 | 2,413.349956 |
+
+The 9,349-band plan uses an original search budget of 2,605,711,360
+ticks. The menu choices are inputs. Optimality is unnecessary.
+
+Use [Grid](scripts/Uniform2752InteriorGrid.py) with the four original
+search shards from the preceding recipe. The plan digit string has
+SHA-256 `2e5be4c6dac16eb66b9ca0ffd425c146cedb6de1fb97470d6ff82ff4425ed159`.
+The table has one line per interval giving q, both inclusive bounds
+and the 21 integers in first-date order. Its SHA-256 is
+`a737b639c491762688706cd2ee287db70f1b1589a1dc80d04d2f508cea747bcd`.
+
+```sh
+driver=docs/reduction/scripts/Uniform2752InteriorFrozen.py
+grid=docs/reduction/scripts/Uniform2752InteriorGrid.py
+python3 -IB "$driver" --combine "$work"/search? --budget 2516582400 > "$work/plan2400"
+python3 -IB "$grid" --build-grid > "$work/table"
+python3 -IB "$grid" --check-grid
+for i in 0 1 2 3; do
+    python3 -IB "$grid" --plan "$work/plan2400" --shard "$i" > "$work/grid$i" &
+done
+wait
+python3 -IB "$grid" --plan "$work/plan2400" --combine "$work"/grid? --budget 2624900300 | tail -3
+```
+
+The last budget is the integer floor of 2,503.3 µG in ticks.
+Each independent replay process recomputes the small tables for its
+loads. A shared implementation can build the tables once.
+
+The alternative `--simple` menu uses the sorted distinct values of
+min(M, q+d) for d in {3, 4, 5, 6, 7, 9, 12, q+4}. Its 193 endpoints
+and six extra pairs (13,23), (14,22), (18,20), (25,27), (28,30),
+(28,38) give 2,565,737,624 ticks on the 9,704-band plan. The
+`--endpoint-only` flag omits the extra samples in either menu.
 
 ## Candidate for a faster check
 
