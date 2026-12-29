@@ -2440,6 +2440,7 @@ globs = [
   "HT3LiveCrossLinkApart",
   "HT3LiveCrossStart",
   "HT3LiveCrossStartApart",
+  "HT3LiveDrainedWaiting",
   "HT3LiveEmptyExitMemory",
   "HT3LiveEmptyScanMemory",
   "HT3LiveEvenSiblingSpan",
