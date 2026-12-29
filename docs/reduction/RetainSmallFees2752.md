@@ -42,3 +42,20 @@ through stage six. The seventh-start identity replaces the first list
 value by the initial sum. The forward invariant replaces the second
 list value by the common sweep. Their combination is the common score,
 so the final integer comparison can use this expression directly.
+
+## Checking the sample cells in pieces
+
+Both direct price samples reached the kernel memory limit at the table
+calls. The samples at load six have s = p = y = 0. Their rank row at
+j = 0 is zero except at word 15, whose value is 2^500. The plain front
+uses d = 0, m = 1, r = 0, b = 6 and the grouped front uses r = 1,
+b = 4. For both fronts the rear limit at word 15 is zero.
+
+Cache a finite list of pairs (key, value) by comparing it to the same
+list mapped to (key, original function at key). Equality implies
+equality at every listed key by induction. Look up the first matching
+key and fall back to the original function on a miss. Thus the
+replacement agrees everywhere, including on unlisted keys. Separate
+proofs for disjoint lists may be combined by concatenation. Project
+the three functions of a table into this format independently.
+The resulting table is equal to the original by function extensionality.
