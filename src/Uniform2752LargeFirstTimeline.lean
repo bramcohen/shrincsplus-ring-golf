@@ -86,7 +86,7 @@ def Timeline.adjust (t : Timeline) (k : Fin 3) (b : Fin 9) :=
 
 theorem tape_adjust (k : Fin 3) (a : Bucket q) (r : Ticket) (j : ℕ)
     (h : allowed (MiddleBand.physical k q) a r) (b : Fin 9) :
-    (tapeRecord k a r j).adjust k b = adjusted k a r b (MiddleBand.survivors k a r b) := by
+    (tapeRecord k a r j).adjust k b = MiddleBand.adjusted k a r b (MiddleBand.survivors k a r b) := by
   rw [Timeline.adjust,tape_exits k a r j h,adjusted_eq]
   rfl
 

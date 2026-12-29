@@ -33,7 +33,7 @@ def encode (k : Fin 3) (a : Bucket q) (r : Ticket) : History :=
     (Fin.ofNat 30 (following c a r b),
       if hb : b.val < 9 then
         let i : Fin 9 := ⟨b.val,hb⟩
-        Fin.ofNat 30 (adjusted k a r i (MiddleBand.survivors k a r i))
+        Fin.ofNat 30 (MiddleBand.adjusted k a r i (MiddleBand.survivors k a r i))
       else 0))
 
 theorem encode_exact (k : Fin 3) (a : Bucket q) (r : Ticket)
@@ -41,12 +41,12 @@ theorem encode_exact (k : Fin 3) (a : Bucket q) (r : Ticket)
     (encode k a r).1.val = (hits ((MiddleBand.physical k q).first r) a).card ∧
     (∀ b, ((encode k a r).2 b).1.val = following (MiddleBand.physical k q) a r b) ∧
     (∀ i : Fin 9, ((encode k a r).2 ⟨i.val,by omega⟩).2.val =
-      adjusted k a r i (MiddleBand.survivors k a r i)) ∧
+      MiddleBand.adjusted k a r i (MiddleBand.survivors k a r i)) ∧
     (∀ b : Fin 11, 9 ≤ b.val → ((encode k a r).2 b).2.val = 0) := by
   refine ⟨Nat.mod_eq_of_lt (lt_of_not_ge fun z => h (.inl z)),
     fun b => Nat.mod_eq_of_lt (following_lt h b),?_,?_⟩
   · intro i
-    have ht : adjusted k a r i (MiddleBand.survivors k a r i) ≤ 29 :=
+    have ht : MiddleBand.adjusted k a r i (MiddleBand.survivors k a r i) ≤ 29 :=
       adjusted_bound k a r true h i _
     simp only [encode,dif_pos i.isLt]
     exact Nat.mod_eq_of_lt (Nat.lt_succ_of_le ht)
