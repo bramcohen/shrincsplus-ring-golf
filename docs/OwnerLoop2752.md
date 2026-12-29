@@ -47,6 +47,21 @@ The tree word at 0x2008 survives every HASH. `Batch.unchanged` covers
 aligned 32-bit reads away from the HASH packet, END, COMPLETE, USED,
 the record allocation and the output list.
 
+## Child pointers at a comparison
+
+[History.turn_reads](../src/OwnerLoopTurn2752.lean) recovers the
+full memory frame of a recorded comparison. The turn may write USED
+and the output table. All other aligned words, including the packed
+links in the records, stay unchanged. When lookup reaches the matched
+site, x17 and x18 contain the entries from the row and column
+**before** the right cursor advanced. Both indices are in range.
+
+The action fixes the lookup cost, but a reused record can take six
+or seven instructions to append. The proof decodes the first
+instruction at each possible continuation. None can move to another
+continuation in one instruction. The recorded suffix therefore starts
+in the same state as the replayed comparison.
+
 ## Cost
 
 `Run.execute` gives exact resumption for every remaining fuel. For
