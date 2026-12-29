@@ -52,7 +52,7 @@ def paidDecision (z : MachineState) (y : Hash) (n : ℕ) (st : St) (a : BitVec 2
   let g := overlay z y n w
   fromResult st.1 w p ((S sk m (nonce (baseOf z g) (2^25) n) a).outcome g p)
 
-theorem selected {z : MachineState} {n : ℕ} {st : St} {a : BitVec 256} {p : Place}
+theorem selected_paid {z : MachineState} {n : ℕ} {st : St} {a : BitVec 256} {p : Place}
     {mark : Mark} (load : Loaded z m) (T : Tariff) (y : Hash) (hn : n < 2^25)
     (k : ℕ) (sel : selectPhys mark st.1 a = some p) :
     (bridgePhys T mark (visit sk m) m z y).visit n k st a = paidDecision sk m z y n st a p := by
@@ -87,7 +87,7 @@ theorem Continuation.paid (work : Continuation sk m h T mark inv) :
   apply HT2Only'.paidOnly
   intro n k st s live i a p sel
   have load : Loaded z m := loaded sk m
-  rw [selected sk m (n := n) (st := st) load T (SaltWire.hide z h) live.1.fuel.2 k sel]
+  rw [selected_paid sk m (n := n) (st := st) load T (SaltWire.hide z h) live.1.fuel.2 k sel]
   exact work n k st s live p sel
 
 theorem Continuation.paths (work : Continuation sk m h T mark inv)
