@@ -1,5 +1,6 @@
 import VerificationFixedHash
 import TopHashEntry
+import TopTwins
 
 /-!
 One HT3 insertion as a fixed-hash segment, in any image holding the shared hash code
@@ -8,6 +9,9 @@ One HT3 insertion as a fixed-hash segment, in any image holding the shared hash 
 * `tip_saved` : from the tip label, the tip query, one HASH, the reply and the entry store reach
   the twin scan at `base + 308` with the saved entry, as `FixedSegment im h (Eq u) s 1 79`.
 * `pair_saved` : the same from the nonroot pair query at `base + 136`, ordinary cost 60.
+* `then_twins` : a segment ending at the twin scan with a twin layout of `n` older entries
+  continues through the scan and the END save, at most `7n + 8` more ordinary cycles, to the
+  twin exit (resume, seek or use, by x7).
 -/
 set_option autoImplicit false
 
@@ -54,5 +58,18 @@ theorem pair_saved (h : PairReady s) (block : CodeAt im base code) (pc : s.pc = 
 
 #print axioms tip_saved
 #print axioms pair_saved
+
+theorem then_twins {b o n : Nat} {hash : Hash} {u : MachineState}
+    (run : FixedSegment im hash (Eq u) s b o) (twins : CodeAt im (base+308) TopTwins.code)
+    (pc : u.pc = base+308) (lay : TopTwins.Layout u n) :
+    ∃ t k, FixedSegment im hash (Eq t) s b (o+k) ∧ k ≤ 7*n+8 ∧ TopTwins.Exit u t n (base+308) := by
+  obtain ⟨t, k, steps, le, out⟩ := lay.run twins pc
+  refine ⟨t, k, ?_, le, out⟩
+  have path := run.bind (final := Eq t) (b' := 0) (o' := k) fun v e => by
+    subst e
+    simpa using FixedSegment.steps steps (.next rfl)
+  simpa using path
+
+#print axioms then_twins
 
 end Alias29.U2752.SignerLog.HT3Walk
