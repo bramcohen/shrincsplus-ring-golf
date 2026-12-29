@@ -154,3 +154,18 @@ the unchanged modulus at each inner node. The initial inventory is
 needed before the call, when all list lengths are zero. The shared
 clear then preserves the inventory without a memory-equality
 assumption on the heap.
+
+### Stopped execution from ordinary steps
+
+Consider ordinary execution starting at either owner stop. Up to the
+next ECALL it stays in five intervals, specified by start PC and word
+count as (0x11cc,40), (0x1368,4), (0x1450,4), (0x3bd4,5), (0x8ce8,12).
+The last interval appends a failure and jumps to retry. The helper
+at 0x3bd4 requires a valid return PC in x3. Entry by the JAL at
+0x11d8 sets it, and the helper preserves it through the JALR.
+Outside that helper, x3 is unrestricted. Check the 65 words directly,
+allowing ECALL as a boundary because ordinary execution cannot cross it.
+Thus an ordinary run ending outside these intervals never passed
+either owner stop. This gives a stopped prefix for the entire setup
+from 0x7164, including its indirect return from the separate head clear.
+The three costs are 808, 1,584 or 3,129 plus 390 instructions.
