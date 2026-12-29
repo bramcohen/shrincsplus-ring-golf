@@ -296,7 +296,18 @@ continues the scan through the 36 ordinary instructions after the reply.
 `parse_comparison` reaches the same state at 0x12fc on both refreshes
 with the original single query and a total of 66 ordinary cycles.
 The parser preserves all reply memory, including the four digest words.
-The target calculation and the paid visit's read coverage are separate.
+
+[SignLogSaltTarget2752](../../src/SignLogSaltTarget2752.lean)
+follows both refreshes through 23 target instructions and the digest
+comparisons. `target_comparison` reaches a common state with one HASH
+and `101 + ticks a` ordinary cycles. The PC is 0x1364 exactly on
+`Digest.pick mark a = none` and 0x1360 on a match.
+
+The [target proof](../../src/SignGateTarget.lean) uses the scan's
+register setup. When the quotient test passes, `TargetReads` requires
+one lookup word and the selected token. If it fails, the machine still
+performs both loads, but neither value needs a premise. A match still
+has to pass the history checks before a paid visit.
 
 ```lean
 theorem feeSkip (none : select' mark st.1 a = none) :
