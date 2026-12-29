@@ -2438,6 +2438,7 @@ globs = [
   "HT3LiveBufferRoundtrip",
   "HT3LiveBufferSpan",
   "HT3LiveCompared256Limit",
+  "HT3LiveCompared256NodeBeforeSlot",
   "HT3LiveCompared256Nonroot",
   "HT3LiveCompared256Parent",
   "HT3LiveCompared256Slot",
