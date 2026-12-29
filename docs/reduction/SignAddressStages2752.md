@@ -78,3 +78,33 @@ are allowed. Induction also gives identical compression counts and
 query confinement. If the selected run uses only those arguments,
 agreement of evaluation follows from the query confinement lemma for
 oracle programs. These are pointwise statements at one tape.
+
+## Concrete run on the submitted signer
+
+Fix the scan template returned by setup. Use a saved answer function as
+the carry and a successful final machine state as output. This allows
+reconstruction of the selected marks without passing the whole machine
+state through the replay equations.
+
+* Initialize the paid registers at 0x13c0 with the place coordinates and
+  bitmap pointers. Store the salt and four reply words, and use the
+  proved 310-step decoder expression to reach 0x1b48.
+* For HT2, HT1 and HT0 normalize the unselected lower coordinates, salt
+  and digest to zero. Reconstruct any earlier path on the incoming saved
+  answers. Run the current segment of the actual image up to the first
+  miss, reject or completed reveal. The reveal endpoints are 0x1e00,
+  0x1f64 and 0x20ac. Record new answers on top of the saved function.
+  Debit the compression count of the current segment only.
+* For the owner restore the actual salt, digest and all four coordinates.
+  Reconstruct up to 0x20ac using the saved answers, then run the actual
+  image to the retry join or halt. Only a successful halt yields output.
+
+This is an oracle program, with no probability estimate from its
+definition. Its single-run limit is the contest cycle limit. On an
+unreached path there is no new oracle call. A reject, fault or exhausted
+segment does not count as a success. The interpretation of those cases
+in the physical proof needs a separate exclusion or loss argument.
+For the normalized runs one must prove address and query agreement with
+the actual paid run. A recorded tape only justifies replay on queries
+it covers. The comparison with live visits, including template stability,
+is an additional obligation.
