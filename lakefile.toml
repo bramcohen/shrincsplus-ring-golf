@@ -4533,6 +4533,7 @@ globs = [
   "SignLogCapPacket2752",
   "SignLogCapPhysical2752",
   "SignLogCapPhysicalLists2752",
+  "SignLogCapPick2752",
   "SignLogCapPop2752",
   "SignLogCapPotential2752",
   "SignLogCapPrefix2752",
