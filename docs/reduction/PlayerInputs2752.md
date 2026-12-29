@@ -346,8 +346,9 @@ supported openings and the posted lookup budget. These are
 the success and comparison hypotheses of
 [Deep read §5.2](Uniform2754WorkerThreeDeepRead.md). If there is
 an inactive issuing place through this command, take the earliest
-one, giving FirstInactiveIssue. Otherwise the current issue is
-active. Missing required higher records or cuts gives
+one. This gives the literal earliest issue. For the priced event
+use the additional hypotheses and inclusion below. Otherwise
+the current issue is active. Missing required higher records or cuts gives
 HigherUnavailable. In the remaining case argue as follows.
 
 1. Every earlier paid miss has a failed address, including the
@@ -373,11 +374,66 @@ HigherUnavailable. In the remaining case argue as follows.
 This proves the split on the stated domain.
 [SignSplitK](../../src/Uniform2752PlayerPathKeep.lean) adds Keep,
 positive real weight and absence of indexed input events.
-Use [Machine reader §5.1](Uniform2754WorkerThreeMachineReader.md)
-for the retained comparison hypotheses. For unrestricted SignSplit
+These three guards alone do not exclude a prior genuine seed
+hit. For the priced application use the following stronger guard. For unrestricted SignSplit
 one needs them on every relevant prefix or a separate proof of
 agreement on failed invocations. For example, a real absent option
 and a serviced present option already give RSign at a single
 command, without a real inactive issue or missing higher data.
 The two named exceptions alone do not rule this out for arbitrary
 programs. No price for a new failure event is inferred here.
+
+### From an earliest inactive issue to the priced event
+
+Use the supported usable part of the joint draw. Keep includes
+destination All and usability here, with the unusable part paid
+separately as in [Machine reader §5.1](Uniform2754WorkerThreeMachineReader.md).
+Assume the real weight is positive only on counted capped wins.
+Use the enlarged tree and actual suffix slots of
+[Launch price §§2–3.1](Uniform2754WorkerThreeLaunchPrice.md).
+Exclude IGen on the serviced run and all indexed hits through
+the horizon, including hidden upper chain hits A as well as
+DeepEvent and the quarter and middle hits. These exclusions
+are stronger than the prefix exclusions needed below.
+
+At the common sign witness the earlier command histories agree
+by the replay argument above. Take the least real inactive
+issuing sign through it and let p be its **final** issuing
+place. Every earlier sign command is common, so this is also
+the least such common sign. All ensures a returned signature,
+hence a successful final owner return. A failed intermediate
+visit is irrelevant. At this inactive success the examined
+labels repeat by the physical status definition.
+
+Write a,v,r for the numbers of player asks, verifier asks and
+signs on the real win. With B = 3115008, Launch price (3) gives
+
+    a + v + (B+1)r ≤ Q−380724−102178r < N = Q−6
+
+from the 3217187 issuing floor. Use the corresponding suffix
+allowance after the initial steps. In particular the B inserted
+asks and the chosen sign command fit. Each inserted query has
+integer 255, uses the common background even on a repeat,
+changes no relevant cache entry and is silent in the lookup
+core. It consumes one actual slot. Thus erasing just the
+inserted commands gives the preceding common original commands,
+with the serviced command present after all B asks. This uses
+the enlarged history from the outset, with no reindexing of
+answers from a shorter tape.
+
+Any prior seed observer hit would be a first read of Salt,
+Coef or Bottom with the corresponding candidate half equal to
+the real one. It satisfies Gen even for the bottom test with
+a nonzero spare operand. By gen_list this implies IGen,
+excluded. Every other prior input hit would be an indexed hit,
+also excluded. These are exactly the prefix exclusions in
+Launch price §3.1 with A included. The sample therefore belongs
+to Iₚ and hence to the priced I. No output exclusion is used.
+Only this inclusion on the guarded domain is claimed. Take
+FirstInactiveIssue in the payment to be I itself. The literal
+earliest event on arbitrary samples need not be contained in I.
+
+Use [Player guards §3](PlayerGuards2752.md#3-payment-with-the-fourth-guard)
+for the corrected split and order of cases. In particular the
+original split before the IGen case in pay_cases_keep_g does
+not establish the priced interpretation.

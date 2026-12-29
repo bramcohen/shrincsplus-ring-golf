@@ -5,9 +5,8 @@ This specifies the two specializations in
 are paper targets in the namespace and open declarations of
 [CoupledDeepRule](../../src/Uniform2752CoupledDeepRule.lean)
 and [PlayerPathKeepG](../../src/Uniform2752PlayerPathKeepG.lean).
-Keep the statements of coupled_full, SignSplitK and pay_cases_keep_g.
-Change the concrete constructor and the premises used to **derive**
-SignSplitK. No new disjunct enters the sum.
+Keep coupled_full. Use the strengthened guard SignSplitKG below
+and a corresponding variant of pay_cases_keep_g. No new disjunct enters the sum.
 
 ## 1. Full domain
 
@@ -187,7 +186,7 @@ evaluated **after** merging the current grant.
 
     z i := Run p t x i
     G := Keep ∧ 0 < w (real pg sk h p t n) ∧
-         ¬ ∃ j < n, InputEvent j
+         ¬ IGen sk p t x n ∧ ¬ ∃ j < n, InputEvent j
     AtSign i m b :=
       i < n ∧ real pg sk h p t i = z i ∧
       (∃ k es rel, z i = ((Raw.sign m k, es), rel)) ∧
@@ -201,7 +200,7 @@ blanket successful-sign assumption. Bind i : ℕ, m : Message,
 b : Signature sz. The displayed definitions abbreviate terms,
 so all their section parameters can also be passed explicitly.
 
-    signSplitK_of_issues
+    signSplitKG_of_issues
       (ok : Keep → Issues pg sk h)
       (inactive : G → ∀ i, Inactive i → (∀ j < i, ¬ Inactive j) →
         FirstInactiveIssue)
@@ -209,10 +208,10 @@ so all their section parameters can also be passed explicitly.
         ¬ Ready i m b → HigherUnavailable)
       (payload : G → ∀ i m b, AtSign i m b → Active i m b →
         Ready i m b → Reply i m = some b) :
-      SignSplitK pg sk h p t x w Keep InputEvent
+      SignSplitKG pg sk h p t x w Keep InputEvent
         FirstInactiveIssue HigherUnavailable n
 
-**Proof.** Introduce the three guards and unpack RSign. Apply
+**Proof.** Introduce the four guards and unpack RSign. Apply
 ok to the witnessed message, obtaining b and hence AtSign.
 If any Inactive exists choose the least index by Nat.find and
 apply inactive with Nat.find_min. Otherwise the witness is
@@ -267,10 +266,79 @@ also the first on the real prefix.
   the same packed b. This remains a concrete signer proof
   obligation in Lean. Issues alone proves only presence.
 
-Instantiate the split argument of pay_cases_keep_g pointwise
+Instantiate the split argument of the §3 variant pointwise
 with this result. If Keep excludes no failed signs and no
 success lemma is available, a different sufficient premise
 is agreement of the two absent options on each guarded common
 sign whose real result is none. Split on the real option first,
 using that agreement to contradict Diff in the none branch.
 One cannot infer that branch from active successful issues.
+
+## 3. Payment with the fourth guard
+
+The exact replacement for the split input is
+
+    def SignSplitKG (pg : Programs sz) (sk : SecretKey) (h : Hash)
+        (p : Service sz (K × Coord)) (t : Raw sz Bool)
+        (x : K × Coord → Label) (w : RunState sz (K × Coord) → ℚ)
+        (Keep : Prop) (InputEvent : ℕ → Prop)
+        (FirstInactiveIssue HigherUnavailable : Prop) (n : ℕ) : Prop :=
+      Keep → 0 < w (real pg sk h p t n) → ¬ IGen sk p t x n →
+        (¬ ∃ j < n, InputEvent j) →
+        RSign pg sk h p t x n → FirstInactiveIssue ∨ HigherUnavailable
+
+Use this in a variant of
+[pay_cases_keep_g](../../src/Uniform2752PlayerPathKeepG.lean)
+with identical remaining parameters and conclusion. In its
+pointwise proof move the entire `by_cases ig : IGen ...`
+block, including the positive branch, immediately after
+`rw [hI] at i` and before the RAsk and RSign cases. The
+positive branch needs only wr, nonnegativity and the unit list
+indicator obtained by rewriting g1 with hI. In the negative
+branch call `split ω a s kp pos ig ie rs`. Retain ig for
+agree_all and DescentK. No change to the final bound is needed.
+
+For each sample let L i be the indexed event of coupled_full,
+and A i the hidden upper chain first-read hit at that same
+serviced suffix slot. Set
+
+    InputEvent i := L i ∨ A i
+
+For an unchanged service the adapter has signature
+
+    coupled_widen (L E : ℕ → Prop) (n : ℕ) :
+      (∀ i < n, L i → E i) →
+      Coupled pg sk h p t x L n → Coupled pg sk h p t x E n
+
+Indeed ¬E i implies ¬L i at the witness. If the upper rule
+changes the service, first prove agreement for that service
+off L and A. Widening does not transfer Coupled across a
+change of oracle, path or answer rule. In particular a hidden
+upper prescription skipped by the refined service must imply
+A at its first read under the upper service law.
+
+Use the guarded inclusion in
+[Player inputs §4](PlayerInputs2752.md#from-an-earliest-inactive-issue-to-the-priced-event)
+for the inactive premise of §2. It requires usability, counted
+win, the launch budget and the common enlarged history. Include
+usability in Keep on this summand and pay its complement once
+in the outer comparison. For the upper exclusion use the actual
+A on that history. At a prior seed hit use gen_list, hence the
+fourth guard. Neither A nor the seed exclusion follows from
+the three-family L alone.
+
+Finally take InputEv to be the nonseed serviced input union
+(or a subset), on the same slots. With D,Q,M,A denoting the
+counts of deep nonseed, quarter, middle and upper hits, one has
+
+    ind (InputEv ∨ ∃ i < n, InputEvent i) ≤ D + Q + M + A.
+
+A witness on either side supplies one counted slot by
+other_event_cases or the deep or upper definition. Overlap
+costs nothing extra. Seeds enter only via IGen and its list
+bound f·J after averaging, with J counting first form reads.
+When using Machine reader's A₀ split it into deep and quarter
+plus seed, replacing its seed contribution by this list
+payment. Never add f·J to the full A₀ allowance. The j⋆
+asks used for the launch charge have low byte 255, so even
+though they also cost f they are outside J.
