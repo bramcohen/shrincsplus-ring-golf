@@ -7526,6 +7526,7 @@ globs = [
   "Uniform2752M1",
   "Uniform2752MachineTransfer",
   "Uniform2752MachineTransferGame",
+  "Uniform2752MarkedTail",
   "Uniform2752MarksCovers",
   "Uniform2752MaskAverage",
   "Uniform2752MaskClasses",
