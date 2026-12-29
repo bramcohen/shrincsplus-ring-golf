@@ -78,3 +78,15 @@ three-way comparisons with the common branch words. For the screen,
 instantiate the image-independent row theorem at the capped address.
 The resulting PC is the tree's word 22, outside the owner exit
 windows, so the body is a stopped prefix as well.
+
+### Normalized selected return
+
+At an isolated offer the earlier upper-layer path need not exist.
+Read the stored path slots and sibling values instead. The low two
+salt words reconstruct an integer below 2^92 and the third word
+is zero. The normalized buffers zero every triple from 69 through
+143, including the two high nonce words. The radices there are
+positive. Thus among the fixed triples only the guard and indices
+4 through 47 require bounds from the ring. Indices 2, 3, 48 through
+68 and 138 use the opening data. The resulting bounds apply to
+every reply, so they can be established before submitting the offer.
