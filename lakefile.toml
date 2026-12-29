@@ -6076,6 +6076,8 @@ globs = [
   "Uniform2752InteriorBandFamilyPay",
   "Uniform2752InteriorBandFamilySplit",
   "Uniform2752InteriorBandFiber",
+  "Uniform2752InteriorBandFirstTerms",
+  "Uniform2752InteriorBandFirstTermsCheck",
   "Uniform2752InteriorBandFlag",
   "Uniform2752InteriorBandFrame",
   "Uniform2752InteriorBandFramePayment",
