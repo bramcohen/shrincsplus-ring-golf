@@ -6870,6 +6870,7 @@ globs = [
   "Uniform2752SecurityImages2752",
   "Uniform2752SecurityImagesRootCost",
   "Uniform2752SecurityInputs",
+  "Uniform2752SecurityInputsBands",
   "Uniform2752SecurityInputsFold",
   "Uniform2752SecurityInputsNarrow",
   "Uniform2752SeedAtStart",
