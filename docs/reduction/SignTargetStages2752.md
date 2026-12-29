@@ -43,3 +43,11 @@ Tags 2 and 3 classify as framed or other and never as an offer, so they
 have no row. Tag 3 is absent from G and the deep packets, whose low byte
 must be 231. This proves the required disjointness and message exclusions
 independently of the three remaining trace containments.
+
+The [literal check](scripts/SignTargetStages2752.py) reads all 7,964
+instruction words from the submitted image. It checks the saved bitmap
+arguments, shift and call site at each layer, dispatch to reject or miss,
+the divisor loaded into x12 and its store at 0x18f0, the lack of ECALL
+words within each reveal strip, and the final jump to 0x69cc. This is
+a check of instruction locations. The proofs of run behavior still need
+the path invariants.
