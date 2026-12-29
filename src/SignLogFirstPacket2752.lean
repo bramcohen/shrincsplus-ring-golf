@@ -123,8 +123,11 @@ theorem away_packet {x : Word} (hx : Attached.Route.Keep retryExtra x) :
   · omega
   · unfold Bitmap.Region at d
     omega
-  · unfold SavedPath.region at d
-    omega
+  · rcases d with d|rfl|rfl
+    · unfold SavedPath.region at d
+      omega
+    · decide
+    · decide
   · have low := (region_band (q := x) (.inr (.inr ⟨i,hi,e⟩))).1
     omega
   · simp only [Attached.Route.Counter,List.mem_cons,List.not_mem_nil,or_false] at c
