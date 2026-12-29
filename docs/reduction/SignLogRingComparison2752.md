@@ -283,3 +283,17 @@ the table and zeroes each of the 64 head slots for each child of the
 root. All counts are zero. Consequently the occupied-record comparison
 holds vacuously, and the initial frame cursors agree because both are
 zero. These facts put no constraint on unused record suffixes.
+
+### Paired indexed operations
+
+Reuse the indexed scan and append traces in SignLogHeadPartner2752 and
+SignLogHeadAppend2752. Require chains with the same list of live record
+addresses and terminal slot. A scan of the empty list takes the advance
+return. Otherwise both scans return the first address plus 32 and save
+its link address in the cursor. Each scan takes at most 13 instructions.
+For append, a length of 256 already forces rejection. Below that limit
+both comparisons use only the two occupied label words and the two
+candidate registers. If the candidate agrees, both sides reject. If
+all labels differ, both write the same 32-bit pointer at the terminal
+slot. Each walk takes at most 2,560 instructions. The two instruction
+counts need not be identified.
