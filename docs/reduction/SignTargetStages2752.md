@@ -196,3 +196,20 @@ the successful owner halt to the retry handler. Visit five ends with
 a normal issue. The 14 stage comparisons cover 11,463,641 live packets.
 The instruction counts of the instrumented run include replays and
 are unsuitable as costs.
+
+### A finite ambient table for replay
+
+Every machine request has index below \(2^{64}\) since the index is
+the byte count in x11 divided by 64, minus one in natural numbers.
+The dependent sum over these indices of the finite sets of query
+payloads is finite. Enlarge the ambient table by its image. This is
+an existence argument only and does not enumerate a table for the
+implementation.
+
+Put all unclassified non-message cells into the common set. On a
+restricted stage the emitted requests are permitted, and every
+request comes from the machine run with forbidden replies set to
+zero. A classified request belongs to the current row and an
+unclassified one belongs to the common set. This proves replay
+locality on every table. Any estimates depending on what is fixed
+in the common set must use this choice explicitly.
