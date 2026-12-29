@@ -3227,6 +3227,7 @@ globs = [
   "KeyPrior",
   "Keygen2752",
   "KeygenAdaptiveMoment",
+  "KeygenConvertedEarlier",
   "KeygenCyclesStrict",
   "KeygenEntry2752",
   "KeygenEntryOther2752",
