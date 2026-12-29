@@ -33,6 +33,7 @@ peak exceeds cap/W or the cap, and whether the makespan fits the budget (default
 
     python tools/schedule.py                       # default table, 2 workers, 24 GiB
     python tools/schedule.py --workers 3 --cap-gib 30 --json
+    python tools/schedule.py --list-missing-on-path  # unmeasured critical-path modules
     python tools/schedule.py --table other_machine.csv --mem-add-mib 2600 Uniform2754Roots
 
 Deterministic: ties are broken by module name; no randomness, no wall clock.
@@ -225,7 +226,10 @@ def main(argv):
     ap.add_argument('--mem-add-mib', type=float, default=0.0,
                     help='add to every peak after scaling (e.g. memory another platform counts and this table does not)')
     ap.add_argument('--time-scale', type=nonnegative, default=1.0, help='multiply every duration (e.g. a faster machine)')
-    ap.add_argument('--json', action='store_true', help='print the report as JSON')
+    output = ap.add_mutually_exclusive_group()
+    output.add_argument('--json', action='store_true', help='print the report as JSON')
+    output.add_argument('--list-missing-on-path', action='store_true',
+                        help='list only unmeasured modules on the critical path, dependencies first')
     ap.add_argument('--schedule-out', help='write the simulated schedule (start, end, worker, module) as CSV')
     a = ap.parse_args(argv)
     if a.workers < 1: sys.exit('--workers must be at least 1')
@@ -294,6 +298,7 @@ def main(argv):
         crit.append(m)
         # Follow the same maximum as bottom_levels, without subtracting rounded durations.
         m = min(users[m], key=lambda u: (-bl[u], u), default=None)
+    missing_on_path = [m for m in crit if m not in table]
     big_half = sorted((m for m in order if mem[m] > cap / a.workers), key=lambda m: (-mem[m], m))
     big_cap = sorted(m for m in order if mem[m] > cap)
     sources = {}
@@ -310,7 +315,7 @@ def main(argv):
         'makespan_s': round(main_run['makespan_s'], 1),
         'makespan_by_priority_s': {p: round(r['makespan_s'], 1) for p, r in runs.items()},
         'lower_bound_s': round(lower, 1), 'critical_path_s': round(cp_len, 1), 'critical_path_modules': len(crit),
-        'critical_path_without_row': sum(m not in table for m in crit),
+        'critical_path_without_row': len(missing_on_path),
         'critical_path_head': crit[:5], 'critical_path_tail': crit[-5:],
         'single_worker_total_cpu_s': round(total_cpu, 1), 'single_worker_total_wall_s': round(total_wall, 1),
         'peak_sum_mib': round(main_run['peak_sum_mib']),
@@ -327,6 +332,10 @@ def main(argv):
             w = csv.writer(f); w.writerow(['start_s', 'end_s', 'worker', 'module', 'peak_mib', 'running_sum_mib'])
             for s, e, wk, m, u in main_run['events']:
                 w.writerow([round(s, 1), round(e, 1), wk, m, round(mem[m]), round(u)])
+    if a.list_missing_on_path:
+        for name in missing_on_path:
+            print(name)
+        return
     if a.json:
         print(json.dumps(rep, indent=1)); return
     print(f"{rep['modules']} modules ({rep['targets'] if a.targets else 'every module with a complete closure'}); "

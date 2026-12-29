@@ -139,6 +139,13 @@ time. It allocates at most one worker slot per module, but uses the requested wo
 count for per-worker estimates. The reported critical path runs from a dependency
 with no local imports to a final target, including zero-duration steps.
 
+To find the modules that still need timings on the reported critical path, run
+`python3 tools/schedule.py --list-missing-on-path`. This prints one module per line,
+dependencies first, and nothing for a fully measured path. Use the same targets,
+timing table and duration options as the report. The line count matches
+`critical_path_without_row` in the corresponding `--json` report. If several paths
+tie, the list follows the single path chosen by the scheduler.
+
 Every row is a passing compile of one module with `lean -j 4 -R src -o .build/<M>.olean`
 (the `tools/build.py` command), measured on one Windows 11 machine (18 threads, 32 GiB RAM)
 that was running other Lean builds at the same time. Wall times are therefore inflated by
