@@ -3898,6 +3898,8 @@ globs = [
   "ReadBufferExt",
   "ReadBufferWrite",
   "ReadOutputWrite",
+  "ReaderGate2752",
+  "ReaderSupply2752",
   "Recover",
   "RecoverFinish",
   "RecoverFinishProcess",
