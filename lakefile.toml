@@ -7328,6 +7328,7 @@ globs = [
   "Uniform2752LargeFirstPrefix",
   "Uniform2752LargeFirstRoute",
   "Uniform2752LargeFirstRow",
+  "Uniform2752LargeFirstSlots",
   "Uniform2752LargeFirstSupport",
   "Uniform2752LargeFirstTimeline",
   "Uniform2752LargeFirstTotals",
