@@ -72,7 +72,7 @@ theorem CapReached.priced (work : CapReached h s S n x a u)
       fun z g _ => (root z).minimum i (of_not_not g),fun _ _ _ e => le_of_not_gt e,?_⟩
     · simpa only [not_not] using events.bucket
     · simpa only [not_not] using events.extra
-    · intro v good ok bad
+    · refine fun v good ok bad => ?_
       exact sim v (of_not_not good) ok (failed_local r n x a u v ref bad).2
   · exact cap_vacuous fun v bad => act (failed_local r n x a u v ref bad).1
 
