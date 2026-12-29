@@ -4583,6 +4583,7 @@ globs = [
   "SignLogCapTraversal2752",
   "SignLogCapTree2752",
   "SignLogCapTreeFrame2752",
+  "SignLogCapTwoBanks2752",
   "SignLogCapVisit2752",
   "SignLogCapWalk2752",
   "SignLogCapWin2752",
