@@ -22631,4 +22631,6 @@ globs = [
   "WrapRates",
   "WriteBytesAsWordsTail",
   "SignLogFailureCounts2752",
+  "SignLogCanonCalls2752",
+  "SignLogPacketClass2752",
 ]
