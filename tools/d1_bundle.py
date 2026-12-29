@@ -79,6 +79,8 @@ Channels CloseBatch SplitBatch SplitLayer PackedAnchor SeedPlan
 def collect(stage):
     lake = (ROOT / 'lakefile.toml').read_text()
     names = re.findall(r'^  "(Uniform2754IncompleteD1\w+)",?$', uniform_globs(lake).group(), re.M)
+    # The 2,752 line (D1.At2752) is built separately and is not part of this bundle.
+    names = [n for n in names if not n.endswith('2752')]
     paths = {n: ROOT / 'src' / (n+'.lean') for n in names}
     commands = {
         'generated': ['sh', TOOLS / 'd1_generate_all.sh', stage],
