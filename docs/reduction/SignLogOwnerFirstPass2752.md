@@ -59,3 +59,22 @@ at most ten instructions after the status dispatch. For a resume
 check the last jump separately, since the second pass skips it.
 For selection check the one or two twin tests followed by the
 eight child and return instructions.
+
+### Decoder and screen
+
+Use the saved link and frame from the packet reply. On a draw miss
+the carry test and return cost at most 73 cycles. Otherwise search
+the same split table, visiting at most 435 unsuccessful rows at
+20 cycles each and one successful row. Apply the existing division
+and half-decoder specifications at the installed code addresses.
+The output consists of 21 digits. Screening scans them and checks
+the nine rows in at most 353 cycles. Thus the callback after HASH
+costs at most 3,147 + 20 × 435 + 353 = 12,200 cycles. Each step
+costs at least one cycle.
+
+Use the original table, digit, and saved-register predicates. Verify
+each straight-line instruction slice on the capped image. Replay the
+three-way comparisons with the common branch words. For the screen,
+instantiate the image-independent row theorem at the capped address.
+The resulting PC is the tree's word 22, outside the owner exit
+windows, so the body is a stopped prefix as well.
