@@ -7529,6 +7529,7 @@ globs = [
   "Uniform2752MarkedBand",
   "Uniform2752MarkedCenters",
   "Uniform2752MarkedDraw",
+  "Uniform2752MarkedJoint",
   "Uniform2752MarkedMiddle",
   "Uniform2752MarkedOverlap",
   "Uniform2752MarkedParents",
