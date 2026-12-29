@@ -27,7 +27,7 @@ set_option maxHeartbeats 2000000 in
 theorem spillTotal : below (fun k q => W k q * middleSpill k q) ≤ 21242 := by
   rw [below_eq]
   unfold middleSpill
-  simp_rw [fastEq]
+  simp_rw [_root_.Short2755.Primary.Grid.Join.CoverageSplit.Rare.fastEq]
   decide +kernel
 
 theorem spillCap (p : Prices)
