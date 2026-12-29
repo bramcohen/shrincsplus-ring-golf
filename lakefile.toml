@@ -2631,6 +2631,7 @@ globs = [
   "HT3LiveFifthStep128",
   "HT3LiveFifthStep64",
   "HT3LiveFifthWaiting",
+  "HT3LiveFirstPairBank",
   "HT3LiveFirstPairKept",
   "HT3LiveFirstPairLeftSpan",
   "HT3LiveFirstPairMemory",
