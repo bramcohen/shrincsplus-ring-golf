@@ -21,7 +21,7 @@ variable {h : Height} {s t u : MachineState} {i j k n m r cap : Nat} {c : Nat �
 def Modulus (s : MachineState) (i : Nat) :=
   ∃ m, Uniform2752.JoinLabel.Fits m ∧ word s (framePtr i) 12 = divisor m
 
-private def steady (n : Nat) : Prop :=
+def steady (n : Nat) : Prop :=
   match symRun {} (test false n) 0x1000 (test false n).length with
   | none => False
   | some r => r.st.regs.r15 = .reg .x15
@@ -38,7 +38,7 @@ private theorem preserve (a : Effect (body false) s t) (b : Effect (test false n
   rw [eq]
   rfl
 
-private def Checks : List Row → List Nat → Nat → Nat → Prop
+def Checks : List Row → List Nat → Nat → Nat → Prop
   | [],[],i,lim => lim ≤ i
   | a::as,m::ms,i,lim =>
       (i < lim → a.leaf = false ∧ Uniform2752.JoinLabel.Fits m ∧ steady (2*i)) ∧ Checks as ms (2*i) lim
@@ -72,7 +72,7 @@ private theorem atNode (row : RowTrace false n i k s t)
       rw [show i+(j+1) = i+1+j by omega]
       exact next
 
-private theorem installed {rs : List Row} {ms cs : List Nat} (trace : RowsTrace rs i s t)
+theorem installed {rs : List Row} {ms cs : List Nat} (trace : RowsTrace rs i s t)
     (valid : Schedule rs cs i) (values : SetupFields rs ms) (check : Checks rs ms i k)
     (pos : 0 < i) (heap : s.getReg .x13 = 0x101000)
     (id : cs ≠ [] → s.getReg .x14 = 0) (lo : i ≤ j) (hi : j < k) :
