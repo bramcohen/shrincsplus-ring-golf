@@ -44,7 +44,9 @@ theorem owner_result (path : Prefix image h ownerStop s t i)
     (done : Endpoint image ownerStop t) (limit : i ≤ CYCLE_LIMIT) :
     (haltRun h s).1 = t ∧ (haltRun h s).2.steps = i := by
   have eq := path.finish done limit
-  exact ⟨congrArg Prod.fst eq,congrArg Prod.snd eq⟩
+  have state := congrArg Prod.fst eq
+  have cost := congrArg Prod.snd eq
+  exact ⟨state,cost⟩
 
 theorem PairEnd.compare {n : ℕ} (d : PairEnd u v n)
     (left : Prefix image h ownerStop s u i) (right : Prefix image h ownerStop t v j)

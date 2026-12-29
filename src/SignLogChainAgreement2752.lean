@@ -20,7 +20,9 @@ structure TreePath (h : Hash) (l : Layer) (s t : MachineState) (i : ℕ) : Prop 
 theorem TreePath.result (d : TreePath h l s t i) (small : i ≤ CYCLE_LIMIT) :
     (treeRun h s l).1 = t ∧ (treeRun h s l).2.steps = i := by
   have eq := d.path.finish (Or.inl (Or.inl d.pc)) small
-  exact ⟨congrArg Prod.fst eq,congrArg Prod.snd eq⟩
+  have state := congrArg Prod.fst eq
+  have cost := congrArg Prod.snd eq
+  exact ⟨state,cost⟩
 
 theorem three_paths (top : TreePath h .ht2 s t i) (mid : TreePath h .ht1 t u j)
     (low : TreePath h .ht0 u v k) (small : i+j+k ≤ CYCLE_LIMIT) :
@@ -57,6 +59,7 @@ def OnSuccess (h : Hash) (s v : MachineState) (r : Salt) (a : BitVec 256)
 
 theorem OnSuccess.agreement (d : OnSuccess h s v r a p b) (small : b ≤ CYCLE_LIMIT) :
     Agreement h s v r a p b := by
+  unfold OnSuccess
   intro T top mid low
   exact (d top mid low).compare small
 
