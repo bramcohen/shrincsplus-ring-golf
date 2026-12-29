@@ -72,7 +72,7 @@ private theorem oneTurn (atCode : CodeAt im 0x3be8 code) (v : Valid p) (w : Vali
     rw [show turn.pc = .ite .ne (.bin .add (.reg .x13) (.c 0xffffffffffffffff#64))
       (.c 0) (.c 0x3bfc) (.c 0x3c14) from rfl,branch_ne]
     change (if s.getReg .x13 + 18446744073709551615#64 = 0 then (0x3c14:Word) else 0x3bfc) = _
-    rw [dec,small]
+    simp only [dec,small]
     split <;> split <;> first | rfl | omega
   · change s.getReg .x9 + 8 = _
     rw [cur.left,advance]
