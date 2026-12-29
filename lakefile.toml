@@ -4462,6 +4462,7 @@ globs = [
   "SignLogCapBucketRun2752",
   "SignLogCapBuilder2752",
   "SignLogCapCaller2752",
+  "SignLogCapCarried2752",
   "SignLogCapComplete2752",
   "SignLogCapControl2752",
   "SignLogCapCountRows2752",
