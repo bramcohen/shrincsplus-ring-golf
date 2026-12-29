@@ -17,25 +17,25 @@ set_option maxRecDepth 32000
 set_option exponentiation.threshold 65536
 
 namespace Sweep
-open RetainBatch2752 (value append_eq expand_eq)
-open RetainPacked2752 (inRange regularGood regularRest regularColumns freshColumns
+open RetainBatch2752 (append_eq expand_eq)
+open RetainPacked2752 (regularGood regularRest regularColumns freshColumns
   regularList ordinaryPrice freshPrice youngList merged)
 
 theorem regular_value (u b q : ℕ) (F : RetainPacked2752.Price) (hu : u ≤ 64)
     (hb : b ≤ 7) (hq : q ≤ 28) (x : RetainPacked2752.Output) :
     RetainBatch2752.value (perColumn u b q F) (regularGood u b q x) +
     RetainBatch2752.value (RetainPacked2752.priceAt F) (regularRest u b q x) = ordinaryPrice u b q F x := by
-  by_cases hg : inRange q x = true
+  by_cases hg : RetainPacked2752.inRange q x = true
   · have validX : valid (restore x.2) q := by
-      rw [inRange, decide_eq_true_eq] at hg
+      rw [RetainPacked2752.inRange, decide_eq_true_eq] at hg
       exact hg
     have hm : ∀ r, RetainPacked2752.incoming u b q x.2 r ≤ 2^590 := by
       change ∀ r, RetainPacked2752.incoming u b q (packedState (restore x.2)) r ≤ 2^590
       rw [packedIncoming]
       exact small q u b (restore x.2) hq hu validX
-    simp only [regularGood, regularRest, if_pos hg, value, add_zero, regularColumns]
+    simp only [regularGood, regularRest, if_pos hg, RetainBatch2752.value, add_zero, regularColumns]
     exact columns_eq u b q F x.2 x.1 true _ hb hq hm
-  · simp only [regularGood, regularRest, if_neg hg, value, zero_add, regularList,
+  · simp only [regularGood, regularRest, if_neg hg, RetainBatch2752.value, zero_add, regularList,
       RetainPacked2752.concat_eq, RetainPacked2752.emitCost_eq]
     <;> rfl
 
