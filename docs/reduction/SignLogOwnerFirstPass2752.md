@@ -33,3 +33,70 @@ same hash and exact header answer. An empty list cannot win.
 Therefore a missing output from the isolated owner program implies
 a loss on the ordered packets, conditional on the physical traversal,
 the callback steps and the data needed to type a selected return.
+
+### Entry through HASH
+
+The three owner copies share words 0 through 21, while the patched
+branch at word 35 occurs only after the reply. Check the initial
+two instructions separately. A positive count puts the next fetch
+at word 2. The next 20 instructions end with an indirect call, so
+the fetch check needs no successor for the last instruction. The
+existing register proof supplies the destination 0x20ec. Check the
+17 packet stores and setup instructions by the same method. The
+endpoint 0x2130 lies outside the owner exit windows, so all 39 steps
+form a stopped prefix. The ECALL there reads the original packet and
+returns the specified hash at 0x2134.
+
+### Return through the patched test
+
+At word 35 the branch offset changes from 84 to 80. Status four
+would therefore reach the zero-return instruction at word 55.
+Require a winning list before invoking the ordinary return lemma.
+The gate then implies status zero or one. The 13 restored words give
+x9 = x10 − 4, so both offsets fall through to word 36. Reuse the
+old path only after checking this branch. The remaining paths have
+at most ten instructions after the status dispatch. For a resume
+check the last jump separately, since the second pass skips it.
+For selection check the one or two twin tests followed by the
+eight child and return instructions.
+
+### Decoder and screen
+
+Use the saved link and frame from the packet reply. On a draw miss
+the carry test and return cost at most 73 cycles. Otherwise search
+the same split table, visiting at most 435 unsuccessful rows at
+20 cycles each and one successful row. Apply the existing division
+and half-decoder specifications at the installed code addresses.
+The output consists of 21 digits. Screening scans them and checks
+the nine rows in at most 353 cycles. Thus the callback after HASH
+costs at most 3,147 + 20 × 435 + 353 = 12,200 cycles. Each step
+costs at least one cycle.
+
+Use the original table, digit, and saved-register predicates. Verify
+each straight-line instruction slice on the capped image. Replay the
+three-way comparisons with the common branch words. For the screen,
+instantiate the image-independent row theorem at the capped address.
+The resulting PC is the tree's word 22, outside the owner exit
+windows, so the body is a stopped prefix as well.
+
+### Normalized selected return
+
+At an isolated offer the earlier upper-layer path need not exist.
+Read the stored path slots and sibling values instead. The low two
+salt words reconstruct an integer below 2^92 and the third word
+is zero. The normalized buffers zero every triple from 69 through
+143, including the two high nonce words. The radices there are
+positive. Thus among the fixed triples only the guard and indices
+4 through 47 require bounds from the ring. Indices 2, 3, 48 through
+68 and 138 use the opening data. The resulting bounds apply to
+every reply, so they can be established before submitting the offer.
+
+### Reusing the initial ring bounds
+
+At seek retain the normalized buffers, the header and the bounds
+on the guard and ring marks. The menu frame preserves all three.
+An ordinary callback changes the refusal word, save area, HASH
+scratch, output digits and packet position. Each of these lies
+outside the retained inputs. Thus resume carries the same bounds
+to the next offer. The heap witness only needs to show the chosen
+links, opening and sibling properties for successful selections.
