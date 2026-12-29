@@ -4430,6 +4430,7 @@ globs = [
   "SignLogTopEnterCode",
   "SignLogTopExitCode",
   "SignLogTransport2752",
+  "SignLogVisit2752",
   "SignLogWrite2752",
   "SignLookupTable",
   "SignLoopTermination",
