@@ -31,10 +31,12 @@ namespace Alias29.U2752.SignerLog.Cap
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.Contest Alias29.SignRetry
+open Alias29.Contest hiding Outside
+open Alias29.SignRetry
 open Uniform2752 Uniform2752.GiveUp
 open Uniform2752.Digest (Mark Place)
-open Alias29.U2752.Signer.Scan (Frame Header Outside TargetReady Invariant exitCode restoreCode
+open Alias29.Contest.SaltWire.Machine (Header)
+open Alias29.U2752.Signer.Scan (Frame Outside TargetReady Invariant exitCode restoreCode
   restore restored)
 open Alias29.U2752.SignerLog.History (im)
 set_option maxRecDepth 20000
@@ -81,7 +83,7 @@ theorem exit_at : CodeAt im 0x1360 exitCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
 /-- **`Ready.skip` on the capped image.** -/
-theorem skip (ready : Ready entry h i s) (pc : t.pc = 0x1364) (f : Frame s t) :
+theorem skip (ready : Ready entry h i s) (live : i < 2^25) (pc : t.pc = 0x1364) (f : Frame s t) :
     Steps im t 2 2 (advance t i) := by
   let v := execInstrBr t (.ADDI .x25 .x25 1)
   have plus : fetch im t = some (.base (.ADDI .x25 .x25 1)) :=
@@ -90,11 +92,6 @@ theorem skip (ready : Ready entry h i s) (pc : t.pc = 0x1364) (f : Frame s t) :
   have op : fetch im v = some (.base (.BLTU .x25 .x26 (BitVec.ofInt 13 (-304)))) :=
     (CodeAt.fetch_at exit_at 2 _ rfl v vp).trans rfl
   have hl : limitOf t ≤ 2^25 := by rw [Frame.limitOf f]; exact bound_le _
-  have small : i < 2^64 := by
-    have := congrArg BitVec.toNat ready.ix
-    rw [BitVec.toNat_ofNat] at this
-    by_contra no
-    omega
   have val : t.getReg .x25 + 1 = BitVec.ofNat 64 (i+1) := by
     rw [f.regs _ (by decide), ready.ix, BitVec.ofNat_add]
     rfl
@@ -106,13 +103,7 @@ theorem skip (ready : Ready entry h i s) (pc : t.pc = 0x1364) (f : Frame s t) :
       some (advance t i) := by
     have cmp : (v.getReg .x25).ult (v.getReg .x26) = decide (i+1 < limitOf t) := by
       rw [BitVec.ult, inc, bnd, BitVec.toNat_ofNat, BitVec.toNat_ofNat,
-        Nat.mod_eq_of_lt (by omega : limitOf t < 2^64)]
-      by_cases go : i+1 < 2^64
-      · rw [Nat.mod_eq_of_lt go]
-      · have : i + 1 = 2^64 := by omega
-        rw [this, Nat.mod_self]
-        simp only [decide_eq_decide]
-        omega
+        Nat.mod_eq_of_lt (by omega : limitOf t < 2^64), Nat.mod_eq_of_lt (by omega : i+1 < 2^64)]
     by_cases go : i+1 < limitOf t
     · have lt : (v.getReg .x25).ult (v.getReg .x26) = true := by rw [cmp]; exact decide_eq_true go
       simp only [ordinaryStep, memoryArgumentsValid, memAccess, execInstrBr, if_true, lt, vp,
@@ -244,14 +235,32 @@ theorem Live.markedNext (l : Live entry h mark inv (n+1) (k+1) st s)
   have next := l.more more f
   have hn := l.fuel.2
   have lim : limitOf s = bound (15 - (k+1)) := l.limit
-  have eq : 2^25 - n = 2^25 - (n+1) + 1 := by omega
+  have wm : ∀ p, (tested t (2^25 - n) (limitOf s)).getMem p = t.getMem p := fun _ => rfl
+  have wpaid : (tested t (2^25 - n) (limitOf s)).getMem 0x18d8 = s.getMem 0x18d8 := (wm _).trans (mem _ paid_out)
+  have wlim : limitOf (tested t (2^25 - n) (limitOf s)) = limitOf s :=
+    congrArg (fun x : Word => bound x.toNat) wpaid
+  have w26 : (tested t (2^25 - n) (limitOf s)).getReg .x26 = t.getReg .x26 := rfl
+  have w25 : (tested t (2^25 - n) (limitOf s)).getReg .x25 = t.getReg .x25 := rfl
   have hd := next.ready.header
-  refine ⟨next.fuel, next.slot, next.paid, next.length, next.open, next.tape,
+  refine ⟨next.fuel, next.slot, ?_, next.length, next.open, ?_,
     ⟨if_pos (by rw [lim]; exact more), ⟨hd.first, hd.m0, hd.m1, hd.m2, hd.m3, hd.pad⟩,
-      next.ready.lo, next.ready.hi, ix, next.ready.limit⟩, next.target.frame ?_ (fun _ _ => rfl),
+      next.ready.lo, next.ready.hi, w25.trans ix, ?_⟩, next.target.frame ?_ (fun _ _ => rfl),
     next.tables⟩
-  intro r hr
-  cases r <;> first | rfl | exact absurd hr (by decide)
+  · rw [wpaid]
+    exact l.paid
+  · intro j hj
+    change Function.update st.2 (Refresh.pos (2^25) n) (h (SaltWire.index entry h (2^25 - (n+1)))) j
+      = _
+    by_cases same : j = Refresh.pos (2^25) n
+    · rw [same, Function.update_self]
+      rfl
+    · rw [Function.update_of_ne same]
+      have ne : j.val ≠ 2^25 - (n+1) := fun e => same (Fin.ext e)
+      exact l.tape j (by omega)
+  · rw [wlim, w26, keep _ (by decide)]
+    exact l.ready.limit
+  · intro r hr
+    cases r <;> first | rfl | exact absurd hr (by decide)
 
 /-- At the cap the restore after a history rejection reaches the shared reject. -/
 theorem Live.markedStop (l : Live entry h mark inv (n+1) (k+1) st s)

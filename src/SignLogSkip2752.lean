@@ -46,10 +46,10 @@ theorem exit_at' : CodeAt im 0x1360 exitCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
 /-- **`Ready.skip` on the capped image** (`Cap.skip`): the test at `0x1368` is against the cap
-`limitOf t`. The bound `live` is kept for the callers' sake. -/
-theorem skip' (ready : Ready entry h i s) (_live : i < 2^25) (pc : t.pc = 0x1364) (f : Frame s t) :
+`limitOf t`. -/
+theorem skip' (ready : Ready entry h i s) (live : i < 2^25) (pc : t.pc = 0x1364) (f : Frame s t) :
     Steps im t 2 2 (advance t i) :=
-  Alias29.U2752.SignerLog.Cap.skip ready pc f
+  Alias29.U2752.SignerLog.Cap.skip ready live pc f
 
 /-- **The pick-`none` successor.** -/
 theorem skip_none' (ready : Ready entry h i s)

@@ -28,12 +28,14 @@ namespace Alias29.U2752.SignerLog.Cap
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.Contest Alias29.SignRetry
+open Alias29.Contest hiding Outside
+open Alias29.SignRetry
 open PaidSign (Piece)
 open Uniform2752 Uniform2752.GiveUp
 open Uniform2752.Digest (Mark Place)
 open Uniform2754.Calls.Digest (Stage)
-open Alias29.U2752.Signer.Scan (Frame Header Outside TargetReady Invariant Bitmap Saved RetryWord
+open Alias29.Contest.SaltWire.Machine (Header)
+open Alias29.U2752.Signer.Scan (Frame Outside TargetReady Invariant Bitmap Saved RetryWord
   savedHistory saved_iff halt)
 open Alias29.U2752.SignerLog.History (im)
 open Alias29.U2752.SignerLog.Keys (LogInv)
