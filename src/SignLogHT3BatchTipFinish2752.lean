@@ -64,7 +64,8 @@ theorem frame_w {j : Nat} (hj : j < 824) : frame j = TopBatch.w (frame j).toNat 
   rw [frame_nat (by omega)]; rfl
 
 /-- The `Tip` facts of `finish_tip` at a full tip frame. -/
-theorem tip_facts {k : Nat} (heap : Heap r s c st cur) (shape : Shape r M) (outs : Outs r)
+theorem tip_facts {k : Nat} (heap : Heap r s c st cur) (shape : Shape r M)
+    (top : ∀ j, 2 ≤ j → j < 824 → listStart r j + 72 * cap j ≤ 2^24)
     (outEq : TopBatch.read s ((frame k).toNat + 48) = outStart r k)
     (lo : 412 ≤ k) (hk : k < 824) (ptr : s.getReg .x4 = frame k)
     (x6 : s.getReg .x6 = frame 1) :
@@ -72,7 +73,7 @@ theorem tip_facts {k : Nat} (heap : Heap r s c st cur) (shape : Shape r M) (outs
   have fk := frame_nat (j := k) (by omega)
   have al := shape.listAlign k (by omega) hk
   have llo := shape.listLo k (by omega) hk
-  have ltop := outs.top k (by omega) hk
+  have ltop := top k (by omega) hk
   have bnd := heap.bound k (by omega) hk
   refine ⟨⟨by rw [ptr, ← frame_w hk], by omega, by omega⟩, ?_, by omega, ?_, ?_, ?_, outEq,
     by omega, by unfold outStart; omega, by omega, by unfold outStart; omega,
@@ -116,7 +117,8 @@ theorem seek_full_any (code : CodeAt im b TopSeek.code) (heap : Heap r s c st cu
 /-- A full nonroot tip in mode one: seek, then `finish_tip`. -/
 theorem finish_full_tip (code : CodeAt im b TopSeek.code)
     (batch : CodeAt im (loc b 159) TopBatch.code)
-    (heap : Heap r s c st cur) (shape : Shape r M) (outs : Outs r) {k : Nat}
+    (heap : Heap r s c st cur) (shape : Shape r M)
+    (top : ∀ j, 2 ≤ j → j < 824 → listStart r j + 72 * cap j ≤ 2^24) {k : Nat}
     (lo : 412 ≤ k) (hk : k < 824) (pc : s.pc = b) (ptr : s.getReg .x4 = frame k)
     (x6 : s.getReg .x6 = frame 1) (x7 : s.getReg .x7 = 1) (full : c k = cap k)
     (outEq : TopBatch.read s ((frame k).toNat + 48) = outStart r k) :
@@ -131,7 +133,7 @@ theorem finish_full_tip (code : CodeAt im b TopSeek.code)
   have tout : TopBatch.read t ((frame k).toNat + 48) = outStart r k := by
     unfold TopBatch.read MachineState.getWord32 at outEq ⊢
     simpa only [g] using outEq
-  have tip := tip_facts ht shape outs tout lo hk tx4 tx6
+  have tip := tip_facts ht shape top tout lo hk tx4 tx6
   obtain ⟨u, run2, fin⟩ := TopBatch.finish_tip batch tpc (by rw [tx7]; decide) tip
   exact ⟨t, u, _, run.trans run2, keep, rfl, fin⟩
 
