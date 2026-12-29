@@ -5,11 +5,16 @@ verification compression and cycle limits for the loaded 2,752-byte
 image to `Remaining`. The fixed HASH is arbitrary and stays the same
 throughout the execution.
 
-**The conclusion is conditional.** For each successfully parsed
-signature, `Layers` still requires an execution proof for each layer
-from PC 8188 through PC 11008 within its two allowances. The proof
-must cover rejected draws, failed checks and fuel cutoffs. Only states
+[remaining_proved](../src/VerifierLayerRun.lean) establishes this
+premise for all four layers, from PC 8188 through PC 11008. Each layer
+covers rejected draws, failed checks and fuel cutoffs. Only states
 that continue need to establish the tree entry.
+
+[limits_proved](../src/VerifierLimits2752.lean) therefore applies
+unconditionally. [images2752_verify_run](../src/VerifierReferenceExit.lean)
+specializes the numerical bounds below to the three submitted images.
+The [reference computation](VerifierReference2752.md) also establishes
+which inputs succeed, and that every success uses exactly 2,257 blocks.
 
 ## Boundaries
 

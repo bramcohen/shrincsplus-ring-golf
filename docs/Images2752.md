@@ -20,10 +20,11 @@ The signature uses the sibling-remainder variant and the corrected
 * `images2752_admission` proves `Submission.Admission` for these exact
   images. It checks both the strict per-image size limits and the buffer
   layout. `images2752_bytes` gives the total size.
-* `images2752_cycle_limit` instantiates the numerical inequality
-  542,914 ≤ 550,400. Proving that every verification run fits 542,914
-  cycles is a separate obligation. The all-input compression bound
-  likewise needs a whole-run theorem.
+* [Verifier limits](VerifierBudget2752.md) bound every verification run
+  by 502,029 cycles and 2,257 compressions. This also meets the earlier
+  542,914-cycle target and the 550,400-cycle allowance.
+* [Reference.verify](VerifierReference2752.md) characterizes acceptance
+  and rejection on every input. Acceptance uses exactly 2,257 compressions.
 * [KeygenImageChecks](../src/KeygenImageChecks.lean) checks the loader
   entry and the finalization path given the tree's return state.
   [VerifierImage2752](../src/VerifierImage2752.lean) checks the loaded
@@ -31,9 +32,9 @@ The signature uses the sibling-remainder variant and the corrected
   [VerifierPathDigits](../src/VerifierPathDigits.lean) proves the
   quotient arithmetic and the wire capacity for the four path profiles.
 
-The other certificate obligations remain open, including full functional
-correctness, termination and the two compression moments. The programs
-are experimental. Use only public test keys with the test tools.
+The verifier result leaves honest agreement, termination of keygen and
+signing, and the two compression moments separate. The programs are
+experimental. Use only public test keys with the test tools.
 
 ## Build and run
 
