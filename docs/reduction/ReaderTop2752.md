@@ -151,7 +151,7 @@ Use the following ordered proof on the common draw.
    The list may overcount later hits. The inclusion never needs to
    identify an actual player command beyond a disagreement.
 2. Otherwise remove any input hit, paying its class. When none fires,
-   Coupled excludes a differing ask. At a differing sign use SignSplitK
+   Coupled excludes a differing ask. At a differing sign use SignSplitKG
    and the physical identification of first inactive or unavailable
    events. Each needs a witness among the listed charges. Agreement
    with the serviced path on earlier commands is enough.
