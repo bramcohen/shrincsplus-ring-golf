@@ -100,3 +100,31 @@ Substitute the equal stage results in execution order. A failing flag
 closes that branch. The owner premise occurs only after all three
 successes and only at the selected salt, digest, place and incoming
 target. A caller can restrict the comparison to selected inputs.
+
+## Reproducible checks
+
+Run from the repository root with a C++17 compiler. Both checks build
+temporary copies of the public runner. The images come from the
+submitted Lean literals. No other repository is required.
+
+```
+python3 -I -B docs/reduction/scripts/SignLogRefusalFixture2752.py
+python3 -I -B docs/reduction/scripts/SignLogTargetFixture2752.py
+```
+
+The first check changes only HASH replies on the public input. It
+uses the two consecutive salts of this fixture and fixed judge
+answers keyed by the first two words of the query. It checks the
+fourteenth refusal and the subsequent successful HT2 search. A
+control skips nonce zero by returning an invalid digest and reaches
+the same second nonce. Both runs stop at HT1 entry.
+
+The second check compares the ordered query bytes of the live run
+with the representative and the selected replay. It forces three
+tree misses by setting the return register to zero and forces the
+owner retry by redirecting the successful halt to the owner log
+entry. The fifth visit issues. For each of the four retries it checks
+the log length and all stored keys, including the even branch key
+and odd owner key. The 14 segment comparisons cover 11,463,641 live
+requests. These comparisons test only the specified inputs and
+include extra executions, so their total cost is not a signer price.
