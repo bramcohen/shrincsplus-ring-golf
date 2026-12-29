@@ -7316,6 +7316,7 @@ globs = [
   "Uniform2752LargeSweepRefined",
   "Uniform2752LargeSweepRemoval",
   "Uniform2752LargeSweepSchedule",
+  "Uniform2752LargeSweepSelected",
   "Uniform2752LargeSweepSelection",
   "Uniform2752LargeSweepSupport",
   "Uniform2752LargeSweepTails",
