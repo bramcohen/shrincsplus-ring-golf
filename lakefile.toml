@@ -6108,6 +6108,8 @@ globs = [
   "Uniform2752InteriorBandMenu",
   "Uniform2752InteriorBandMenuPayment",
   "Uniform2752InteriorBandMix",
+  "Uniform2752InteriorBandMixRows",
+  "Uniform2752InteriorBandMixShape",
   "Uniform2752InteriorBandOrder",
   "Uniform2752InteriorBandPair",
   "Uniform2752InteriorBandParallel",
