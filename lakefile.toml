@@ -2294,6 +2294,7 @@ globs = [
   "HT3LaunchFifth2752",
   "HT3LaunchFifthLoaded2752",
   "HT3LaunchFirstHeader2752",
+  "HT3LaunchFirstSeekState",
   "HT3LaunchFourth2752",
   "HT3LaunchFourthStore2752",
   "HT3LaunchFourthTip2752",
