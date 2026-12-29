@@ -13,7 +13,7 @@ shapes, no twins elsewhere and the initial half, and `TopCall.Saved z 0x1020`.
 `passAt T o w`: some start state `s` with `RootOut 0x1148 T s w o`, and `TopCall.Saved w 0x1020`.
 
 Statements. `first_field`: from `seekAt ls z`, `firstPass (triples ls)` runs within `rootBound`
-steps with `c.blocks ≤ rootBound`, `c.cycles ≤ 130 * c.blocks + 4 * rootBound` and `passAt`.
+(2,027,799,506) steps with `c.blocks ≤ 59570`, `c.cycles ≤ 130 * c.blocks + 4 * rootBound` and `passAt`.
 `picked_field`: `passAt T (.picked a c) w` is already the terminal offer state for
 `KeygenTie.narrow (a.val, c.val)`, after zero steps.
 -/
@@ -68,10 +68,10 @@ theorem saved_out {T : Leaves} {s t : MachineState} {o : Outcome} (sv : TopCall.
 
 theorem first_field (ls : List Leaf) (z : MachineState) (h : seekAt ls z) :
     SimRun Keygen.Image2752.image z (firstPass (triples ls)) rootBound (fun w o c =>
-      c.blocks ≤ rootBound ∧ c.cycles ≤ 130 * c.blocks + 4 * rootBound ∧
+      c.blocks ≤ 59570 ∧ c.cycles ≤ 130 * c.blocks + 4 * rootBound ∧
         passAt (triples ls) o w) :=
-  (first_run HT3.Matched.keygen TopCall.keygen (triples ls) h.1).conseq le_rfl
-    (fun w o c ⟨ro, f⟩ hs => ⟨by have := f.2; omega, by have := f.1; omega,
+  (first_priced HT3.Matched.keygen TopCall.keygen (triples ls) h.1).conseq le_rfl
+    (fun w o c ⟨ro, f, hb⟩ hs => ⟨hb, by have := f.1; omega,
       ⟨z, ro⟩, saved_out h.2 ro⟩)
 
 theorem picked_field (T : Leaves) (a c : Tree) (w : MachineState)
