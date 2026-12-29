@@ -26,7 +26,8 @@ variable {s z : MachineState} {h : Hash} {mark : Mark} {tree : MachineState}
 theorem counted_slots (before : PathWire.Span z s) (d : Counted z mark s) (initial : BeforeSeed z z)
     (zero : s.getMem LOG = 0) (saved : SavedPath.Data tree s) (h : Hash) :
     ∃ u, ExitLink im h s u 3619 ∧ FirstResume z h mark u ∧
-      u.getMem LOG = 0 ∧ SavedPath.Data tree u ∧ PathWire.Span z (firstScan u) := by
+      u.getMem LOG = 0 ∧ SavedPath.Data tree u ∧ PathWire.Span z (firstScan u) ∧
+      ∀ x : Word, 0x58000 ≤ x.toNat → (firstScan u).getMem x = s.getMem x := by
   obtain ⟨t,run,pc,state,keep⟩ := BootNarrow.run d.pc
   have base := state.trans d.state
   have pre : BeforeSeed z t := by
@@ -55,8 +56,11 @@ theorem counted_slots (before : PathWire.Span z s) (d : Counted z mark s) (initi
     intro a ha
     unfold SavedPath.region at ha
     exact (ready.high a (by omega)).trans (keep a (by omega))
-  exact ⟨u,(ExitLink.steps run).trans (seed_link pc base pre h),front,log,data,
-    first_span before keep ready⟩
+  refine ⟨u,(ExitLink.steps run).trans (seed_link pc base pre h),front,log,data,
+    first_span before keep ready,?_⟩
+  intro x hx
+  exact (resumed_mem u 0 x (by omega)).trans
+    ((ready.high x (by omega)).trans (keep x (by omega)))
 
 theorem selected_slots {input : ShrincsGolf.Input images2752.sizes .sign}
     (choice : Chosen (initialState images2752 .sign input) mark tree)
@@ -64,16 +68,18 @@ theorem selected_slots {input : ShrincsGolf.Input images2752.sizes .sign}
     (zero : tree.getMem LOG = 0) (h : Hash) :
     let entry := initialState images2752 .sign input
     ∃ u, ExitLink im h (tree.setPC 0x1018) u 55479 ∧ FirstResume entry h mark u ∧
-      u.getMem LOG = 0 ∧ SavedPath.Data tree u ∧ PathWire.Span entry (firstScan u) := by
+      u.getMem LOG = 0 ∧ SavedPath.Data tree u ∧ PathWire.Span entry (firstScan u) ∧
+      ∀ x : Word, 0x58000 ≤ x.toNat → (firstScan u).getMem x = tree.getMem x := by
   intro entry
   obtain ⟨s,j,c,lim,_,run,_,saved,d,keep⟩ := selected_counts choice
   have before : PathWire.Span entry s := span.trans fun x lo _ => keep x (by omega)
   have data : SavedPath.Data tree s :=
     ⟨saved,(PathData.loaded input).transfer fun x lo _ => d.frame x (.inr (.inr (by omega)))⟩
-  obtain ⟨v,path,rest⟩ := counted_slots before d (BeforeSeed.initial input)
+  obtain ⟨v,path,ready,log,stored,pads,high⟩ := counted_slots before d (BeforeSeed.initial input)
     ((keep LOG (by decide)).trans zero) data h
   have init : ExitLink im h (tree.setPC 0x1018) s j := ExitLink.steps run
-  exact ⟨v,(init.trans path).weaken (by omega),rest⟩
+  exact ⟨v,(init.trans path).weaken (by omega),ready,log,stored,pads,
+    fun x hx => (high x hx).trans (keep x hx)⟩
 
 #print axioms counted_slots
 #print axioms selected_slots

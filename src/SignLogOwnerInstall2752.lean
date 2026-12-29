@@ -12,13 +12,17 @@ set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1400000
 
-theorem install_span (s : MachineState) (target cursor : ℕ) (pc : Word) :
-    PathWire.Span s (install s target cursor pc) := by
-  intro x hx _
+theorem install_above (s : MachineState) (target cursor : ℕ) (pc : Word) :
+    ∀ x : Word, 0x70678 ≤ x.toNat → (install s target cursor pc).getMem x = s.getMem x := by
+  intro x hx
   simp only [install,MachineState.getMem_setPC,MachineState.writeWords]
   rw [MachineState.getMem_setMem_ne (by rintro rfl; exact absurd hx (by decide)),
     MachineState.getMem_setMem_ne (by rintro rfl; exact absurd hx (by decide)),
     MachineState.getMem_setMem_ne (by rintro rfl; exact absurd hx (by decide))]
+
+theorem install_span (s : MachineState) (target cursor : ℕ) (pc : Word) :
+    PathWire.Span s (install s target cursor pc) :=
+  fun x lo _ => install_above s target cursor pc x (by omega)
 
 theorem install_slots (s : MachineState) (target r : ℕ) (pc : Word) (k : Fin 4)
     (number : s.getMem 0x1900 = HT3.word k.val) (index : s.getMem 4368 = HT3.word r)
@@ -39,6 +43,7 @@ theorem normalized_slots (v : MachineState) (sa : Salt) (a : BitVec 256) (p : Pl
   rw [ownerStart,Attached.Route.owner_cursor]
   exact install_slots _ _ _ _ _ number index slots z
 
+#print axioms install_above
 #print axioms install_span
 #print axioms install_slots
 #print axioms normalized_slots

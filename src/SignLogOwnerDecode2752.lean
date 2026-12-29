@@ -18,20 +18,28 @@ theorem pay_args (v : MachineState) (sa : Salt) (a : BitVec 256) (p : Place) :
     Arguments (pay v sa a p) a p ∧ (pay v sa a p).getMem 4160 = a.extractLsb' 0 64 :=
   ⟨⟨⟨rfl,rfl⟩,rfl,rfl,rfl⟩,rfl⟩
 
-theorem pay_span (v : MachineState) (sa : Salt) (a : BitVec 256) (p : Place) :
-    PathWire.Span v (pay v sa a p) := by
-  intro x lo _
+theorem pay_above (v : MachineState) (sa : Salt) (a : BitVec 256) (p : Place) :
+    ∀ x : Word, 0x70678 ≤ x.toNat → (pay v sa a p).getMem x = v.getMem x := by
+  intro x lo
   simp only [pay,MachineState.getMem_setPC,MachineState.getMem_setReg,MachineState.writeWords]
   iterate 6 rw [MachineState.getMem_setMem_ne (by rintro rfl; exact absurd lo (by decide))]
 
-theorem decode_span (v : MachineState) (sa : Salt) (a : BitVec 256) (p : Place) :
-    PathWire.Span v (decode (pay v sa a p)) := by
-  apply (pay_span v sa a p).trans
-  intro x lo _
+theorem pay_span (v : MachineState) (sa : Salt) (a : BitVec 256) (p : Place) :
+    PathWire.Span v (pay v sa a p) :=
+  fun x lo _ => pay_above v sa a p x (by omega)
+
+theorem decode_above (v : MachineState) (sa : Salt) (a : BitVec 256) (p : Place) :
+    ∀ x : Word, 0x70678 ≤ x.toNat → (decode (pay v sa a p)).getMem x = v.getMem x := by
+  intro x lo
+  refine Eq.trans ?_ (pay_above v sa a p x lo)
   apply Stores.attached_frame' (t := pay v sa a p) rfl rfl (paid_decode v sa a p).1
   refine ⟨by unfold Alias29.Images.Fields.Outside; omega,?_⟩
   simp only [List.mem_cons,List.not_mem_nil,or_false]
   rintro (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;> exact absurd lo (by decide)
+
+theorem decode_span (v : MachineState) (sa : Salt) (a : BitVec 256) (p : Place) :
+    PathWire.Span v (decode (pay v sa a p)) :=
+  fun x lo _ => decode_above v sa a p x (by omega)
 
 theorem pay_fields (v : MachineState) (sa : Salt) (pick : Uniform2752.Digest.pick mark a = some p) :
     let s := decode (pay v sa a p)
@@ -54,7 +62,9 @@ theorem paid_slots (sa : Salt) (target : ℕ) (pick : Uniform2752.Digest.pick ma
   exact normalized_slots v sa a p target ⟨num,idx,before.move span,span.pads.zero pads⟩
 
 #print axioms pay_args
+#print axioms pay_above
 #print axioms pay_span
+#print axioms decode_above
 #print axioms decode_span
 #print axioms pay_fields
 #print axioms paid_slots
