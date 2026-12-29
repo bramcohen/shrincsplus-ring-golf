@@ -2357,6 +2357,7 @@ globs = [
   "HT3LaunchPair2752",
   "HT3LaunchParentFields2752",
   "HT3LaunchPartner2752",
+  "HT3LaunchProgressRetained",
   "HT3LaunchRefill1282752",
   "HT3LaunchRefill2752",
   "HT3LaunchRefillCompare2752",
