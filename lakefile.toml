@@ -2626,6 +2626,7 @@ globs = [
   "HT3LiveMatchedScanTree",
   "HT3LiveMiddle259Eight",
   "HT3LiveMiddle259Off16",
+  "HT3LiveMiddle259Off24",
   "HT3LiveMiddle259Zero",
   "HT3LiveNextGroupRun",
   "HT3LiveNextGroupSteps",
