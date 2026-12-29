@@ -59,7 +59,7 @@ theorem counted_exit (d : ScanAt entry tree h mark fs i j old)
   · obtain ⟨u,k,c,_,run,_,cost,path,next,_⟩ := SignerLog.Scan.PathWindow.report req rep one
     refine FixedSegment.weaken (.steps run (.next (.inl ⟨next,handoff_tables path tab⟩))) le_rfl ?_
     exact cost.trans (handoff_cost _ _)
-  · have tail := (lower_back d req rep).exit installed miss
+  · have tail := (lower_back d req rep tab).exit installed miss
     have slack : handoffCost l = 54 + (handoffCost l - 54) := by cases l <;> decide
     rw [slack]
     exact tail.bind (b' := 0) (o' := handoffCost l - 54) fun _ done =>

@@ -20,3 +20,7 @@ j+1. The retry and bitmap parts of the frame handle ordinary saved
 data and both physical tables. The extra addresses supply the
 remaining part of Carry and Both. The pending row address is
 exactly the saved word required at the third-stage handler.
+
+The count-table premise is supplied at the report endpoint.
+Carry.of_counts uses it alongside the ordinary retained words.
+The extra path, seed and log predicate is unchanged.

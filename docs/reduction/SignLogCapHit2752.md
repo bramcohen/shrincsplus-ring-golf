@@ -17,3 +17,6 @@ The extra retained words coincide with the handoff frame. Project
 the successful report to its run, cycle bound and following request.
 Turn the steps into a fixed segment. In the row composition this
 discharges the success hypothesis, leaving the prefix and search.
+
+The handoff frame also preserves the count cells from the report
+to the next request. This gives HT1 its incoming table facts.

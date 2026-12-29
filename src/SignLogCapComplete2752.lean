@@ -19,7 +19,7 @@ structure PaidRows (z tree : MachineState) (h : Hash) (mark : Mark)
     FixedSegment image h (LaunchHT2 z tree h mark i j) t 0 3075642
   searchRun : ∀ i j s fs old decoded p, ScanAt z tree h mark fs i j old →
     Uniform2752.GiveUp.Phys.selectPhys mark fs (h (SaltWire.index z h i)) = some p →
-    Request extra old decoded p (2^25-(i+1)) (26-(j+1)) .ht2 s → SearchRun h extra p .ht2 s
+    Request extra old decoded p (2^25-(i+1)) (26-(j+1)) .ht2 s → HasCounts s → CountedRun h extra p .ht2 s
   middle : ∀ i j s, AtHT1 z tree h mark i j s →
     FixedSegment image h (fun u => low i j u ∨ Cut (Ready z tree h mark) (i+1) (j+1) u)
       s 2210764 695328043

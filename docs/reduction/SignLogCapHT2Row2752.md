@@ -21,3 +21,10 @@ apply the launch theorem. On success retain the old witnesses,
 decoded state and HT1 request. On failure retain the cut. This
 step does not require deterministic execution of a successful
 prefix because a closed segment already meets the bound.
+
+## Counted launches
+
+The last conjunct of LaunchHT2 gives allCounts at the actual
+launch. The search supplier takes that table proof and returns
+a CountedRun. The success branch retains the tables at the next
+request, and the failure branch restores them in the scan.

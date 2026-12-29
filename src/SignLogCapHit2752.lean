@@ -19,15 +19,15 @@ variable {entry tree old decoded s t : MachineState} {h : Hash} {mark : Mark}
 theorem hit_ht2 (h : Hash)
     (req : Request extra old decoded p (2^25-(i+1)) (26-(j+1)) .ht2 s) :
     HitHT2 h old decoded p i j s := by
-  intro t rep one
-  obtain ⟨u,k,c,_,run,_,cost,_,next,_⟩ := SignerLog.Scan.PathWindow.report req rep one
+  intro t rep tab one
+  obtain ⟨u,k,c,_,run,_,cost,path,next,_⟩ := SignerLog.Scan.PathWindow.report req rep one
   have bound : c ≤ 6850 := cost
-  have go : NextHT1 old decoded p i j u := next
+  have go : NextHT1 old decoded p i j u := ⟨next,carry_handoff path tab⟩
   exact (FixedSegment.steps run (FixedSegment.next go)).weaken le_rfl bound
 
 theorem ht2 (d : ScanAt entry tree h mark fs i j old)
     (req : Request extra old decoded p (2^25-(i+1)) (26-(j+1)) .ht2 s)
-    (body : SearchRun h extra p .ht2 s) :
+    (body : CountedRun h extra p .ht2 s) :
     FixedSegment image h (fun u => NextHT1 old decoded p i j u ∨
       Cut (Ready entry tree h mark) (i+1) (j+1) u) s 2100738 715253559 :=
   launch_ht2 d req body (hit_ht2 h req)
@@ -36,12 +36,12 @@ theorem ht2_row {entry tree t : MachineState} {h : Hash} {mark : Mark} {i j : �
     (prefixRun : FixedSegment image h (LaunchHT2 entry tree h mark i j) t 0 3075642)
     (parts : ∀ s fs old decoded p, ScanAt entry tree h mark fs i j old →
       Uniform2752.GiveUp.Phys.selectPhys mark fs (h (SaltWire.index entry h i)) = some p →
-      Request extra old decoded p (2^25-(i+1)) (26-(j+1)) .ht2 s →
-      SearchRun h extra p .ht2 s) :
+      Request extra old decoded p (2^25-(i+1)) (26-(j+1)) .ht2 s → HasCounts s →
+      CountedRun h extra p .ht2 s) :
     FixedSegment image h (fun u => AtHT1 entry tree h mark i j u ∨
       Cut (Ready entry tree h mark) (i+1) (j+1) u) t 2100738 718329201 :=
-  row_ht2 prefixRun fun s fs old decoded p d sel req =>
-    ⟨parts s fs old decoded p d sel req,hit_ht2 h req⟩
+  row_ht2 prefixRun fun s fs old decoded p d sel req tab =>
+    ⟨parts s fs old decoded p d sel req tab,hit_ht2 h req⟩
 
 #print axioms hit_ht2
 #print axioms ht2

@@ -1,4 +1,5 @@
 import SignLogCapExit2752
+import SignLogCapTables2752
 import SignMenuRouteFrame
 
 /-! See docs/reduction/SignLogCapReturn2752.md. -/
@@ -19,7 +20,7 @@ theorem back_ht2 {entry tree old decoded s t : MachineState} {h : Hash} {mark : 
     {fs : History Place} {i j : ℕ} {p : Place}
     (d : ScanAt entry tree h mark fs i j old)
     (req : Request extra old decoded p (2^25-(i+1)) (26-(j+1)) .ht2 s)
-    (rep : Report extra p .ht2 s t) : Back entry tree h mark fs i j p .ht2 t := by
+    (rep : Report extra p .ht2 s t) (tab : HasCounts t) : Back entry tree h mark fs i j p .ht2 t := by
   have a := req.toSaved.move rep.frame rep.base
   have live := d.live
   unfold Active at live
@@ -34,7 +35,7 @@ theorem back_ht2 {entry tree old decoded s t : MachineState} {h : Hash} {mark : 
     · exact a.keep x (.inr (.inl row))
     · exact a.keep x (.inr (.inr pair))
     · exact a.extra x (.inr log)
-  · apply d.carry.transfer
+  · apply d.carry.of_counts tab
     rintro x (retry|other)
     · exact a.keep x (.inl retry)
     · exact a.extra x (.inl other)

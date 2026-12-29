@@ -14,6 +14,8 @@ set_option maxHeartbeats 1500000
 theorem StableWord.safe {x : Word} (hx : StableWord x) : ¬ SignerLog.Refusal.Region x := by
   intro h
   have b := history_band h
+  rcases hx with hx|cell
+  case inr => have := cell.bounds; omega
   rcases hx with (d|d)|d|rfl|rfl
   · simp only [List.mem_cons,List.not_mem_nil,or_false] at d
     rcases d with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> exact absurd b (by decide)

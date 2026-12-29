@@ -22,3 +22,9 @@ is AtHT1 and the second is the incremented cut. Supply the
 remaining three fixed segments to Rows. Assemble with the key
 evidence, installed windows and verifier termination. The
 result is conditional on the listed component proofs.
+
+## Counted search
+
+The search field takes HasCounts at the launch and returns a
+CountedRun at the same row price. This combines the builder and
+search charges. Its report includes the tables at the result PC.
