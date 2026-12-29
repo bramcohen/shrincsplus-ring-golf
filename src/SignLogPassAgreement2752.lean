@@ -45,6 +45,7 @@ theorem pass_of_path {target : ℕ}
       ∃ t i, TreePath h l s t i ∧ i ≤ b ∧
         next (readTarget (evalWithAnswerFn h (run v l target chosen)).1) t)
     (small : b ≤ CYCLE_LIMIT) : Pass h v s l target base chosen next b := by
+  unfold Pass
   intro rep pick actual hit
   obtain ⟨cover,t,i,path,cost,ok⟩ := build hit
   obtain ⟨state,steps⟩ := path.result (cost.trans small)
