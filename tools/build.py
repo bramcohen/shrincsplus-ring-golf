@@ -369,9 +369,9 @@ def main(argv):
     OUT.mkdir(exist_ok=True)
     os.environ['LEAN_PATH'] = str(OUT) + os.pathsep + os.environ.get('LEAN_PATH', '')
     # Each module has one writer, and only completed imports are read.
-    # The timing log is shared even by independent modules.
+    # Serialize progress lines and timing records, leaving Lean processes independent.
     stamp = {}
-    timings = Lock()
+    output_lock = Lock()
     compiled = []
     start = time.monotonic()
 
@@ -382,12 +382,13 @@ def main(argv):
         stamp[k] = hashlib.sha256(src_path(k).read_bytes() + ''.join(stamp[x] for x in deps[k]).encode()).hexdigest()
         if dest.exists() and tag.exists() and tag.read_text() == stamp[k]: return
         tag.unlink(missing_ok=True)
-        print('Checking', k, flush=True)
+        with output_lock:
+            print('Checking', k, flush=True)
         t0 = time.monotonic()
         extra = VENDORED_ARGS if is_vendored(k) else []
         subprocess.run(['lean', '-j', str(threads), *extra, '-R', str(SRC), '-o', str(dest), str(src_path(k))], check=True)
         elapsed = round(time.monotonic() - t0, 2)
-        with timings, open(OUT / 'runs.jsonl', 'a') as f:
+        with output_lock, open(OUT / 'runs.jsonl', 'a') as f:
             f.write(json.dumps({'module': k, 'seconds': elapsed, 'lean_threads': threads}) + '\n')
             if timed:
                 compiled.append((elapsed, k))

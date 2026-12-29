@@ -176,12 +176,14 @@ if "broken" in src.read_text():
 
     def test_parallel_build_and_serial_cache_agree(self):
         (self.root / "overlap").touch()
-        result = self.build("--parallel")
+        result = self.run_tool("-u", "tools/build.py", "Root", "--parallel")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertFalse(self.summary.exists())
         log = self.cache / "runs.jsonl"
         modules = [json.loads(line)["module"] for line in log.read_text().splitlines()]
         self.assertCountEqual(modules, ["A", "B", "C", "Root"])
+        progress = [line for line in result.stdout.splitlines() if line.startswith("Checking")]
+        self.assertCountEqual(progress, [f"Checking {m}" for m in modules])
         self.assertEqual(modules[-1], "Root")
         for flags in ((), ("--parallel",)):
             result = self.build(*flags)

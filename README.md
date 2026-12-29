@@ -180,7 +180,8 @@ By default the checker runs one Lean process at a time. If you have memory for
 two, try `UNIFORM_LEAN_THREADS=1 lake env python3 tools/build.py --parallel ModuleA ModuleB`
 with your target names. This overlaps independent modules, including imports of
 a single target. A chain of imports still runs in order. The two processes share
-the usual cache and timing log; diagnostics can interleave. On failure, the checker
+the usual cache and timing log. The checker prints one `Checking <module>` line
+per compilation. Lean diagnostics can still interleave. On failure, the checker
 waits for any other running check but does not start dependents of the failed
 module. Use one checker per checkout, and omit `--parallel` for reports.
 
