@@ -22,12 +22,15 @@ set_option maxHeartbeats 1500000
 variable {s tree v : MachineState} {mark : Mark} {sk : SecretKey} {m : Message}
     {h : Hash} {a b c : ℕ}
 
-private theorem initial_empty (input : ShrincsGolf.Input images2752.sizes .sign)
+private abbrev tableSource : Submission :=
+  submission Keygen.Image2752.image Signer.image Verifier.image
+
+private theorem initial_empty (input : ShrincsGolf.Input tableSource.sizes .sign)
     (a : Word) (lo : 0x10000 ≤ a.toNat) (hi : a.toNat < 0x40000) :
-    (initialState images2752 .sign input).getMem a = 0 := by
-  have base : dataBase (images2752.image .sign) = 0xff6000 := Signer.base_eq
-  have len : (images2752.image .sign).data.length = 40960 := Signer.data_length
-  exact initialState_sign_getMem_zero images2752 input a rfl rfl (by omega)
+    (initialState tableSource .sign input).getMem a = 0 := by
+  have base : dataBase (tableSource.image .sign) = 0xff6000 := Signer.base_eq
+  have len : (tableSource.image .sign).data.length = 40960 := Signer.data_length
+  exact initialState_sign_getMem_zero tableSource input a rfl rfl (by omega)
     (by rw [base]; omega) (by rw [base,len]; decide)
 
 private theorem away_start {a : Word} (hp : StartupWord a) :
@@ -43,12 +46,12 @@ private theorem away_start {a : Word} (hp : StartupWord a) :
 /-- Complete path from the selected branch destination to the return
 of the second count call. Keep both tables and the zero
 padding used to narrow the row for HT3, and the relocated heap. -/
-private theorem selected_counts_both {input : ShrincsGolf.Input images2752.sizes .sign}
-    (d : Chosen (initialState images2752 .sign input) mark s) :
+private theorem selected_counts_both {input : ShrincsGolf.Input tableSource.sizes .sign}
+    (d : Chosen (initialState tableSource .sign input) mark s) :
     ∃ u j c, j ≤ 51860 ∧ c ≤ 51878 ∧ Steps image (s.setPC 0x1018) j c u ∧
       (∃ start, Counts.Done start u) ∧
       (∀ i, 2 ≤ i → i < 824 → SaveTop.Saved (s.setPC 0x1018) u (SaveTop.source s) i) ∧
-      Counted (initialState images2752 .sign input) mark u ∧
+      Counted (initialState tableSource .sign input) mark u ∧
       ∀ a : Word, a.toNat < 32 ∨ 0x58000 ≤ a.toNat → u.getMem a = s.getMem a := by
   have tree := SaveTop.selected d.bounds
   have tree' : SaveTop.Selected (s.setPC 0x1018) (SaveTop.source s) :=
@@ -94,18 +97,18 @@ theorem selected {input : ShrincsGolf.Input sub.sizes .sign} (h : Hash)
     (words : ∀ x : Word, x = 16 ∨ x = 24 → tree.getMem x = (initialState sub .sign input).getMem x) :
     FixedSegment image h (LogCap.Ready (initialState sub .sign input) tree h mark 0 0)
       (tree.setPC 0x1018) 1 55529 := by
-  have same : initialState sub .sign input = initialState images2752 .sign input := by
+  have same : initialState sub .sign input = initialState tableSource .sign input := by
     have eq (a b : List (BitVec 32)) (data : List (BitVec 8)) :
         initialState (submission Keygen.Image2752.image ⟨a,data⟩ Verifier.image) .sign input =
         initialState (submission Keygen.Image2752.image ⟨b,data⟩ Verifier.image) .sign input := rfl
-    exact eq SignerLog.code (images2752.image .sign).code Signer.payload
+    exact eq SignerLog.code Signer.code Signer.payload
   rw [same] at d words ⊢
   obtain ⟨u,j,c,_,cap,run,⟨_,built⟩,saved,counts,frame⟩ := selected_counts_both (input := input) d
   have data : SavedPath.Data tree u :=
     ⟨saved,(PathData.loaded input).transfer fun x lo _ =>
       counts.frame x (.inr (.inr (by omega)))⟩
   have low (x : Word) (hx : x = 16 ∨ x = 24) :
-      u.getMem x = (initialState images2752 .sign input).getMem x :=
+      u.getMem x = (initialState tableSource .sign input).getMem x :=
     (frame x (.inl (by rcases hx with rfl|rfl <;> decide))).trans (words x hx)
   have tail := counted built counts (BeforeSeed.initial input)
     ((frame LOG (by decide)).trans zero) data low h

@@ -21,3 +21,9 @@ low seed words and selected records. The high memory agrees with
 the original image, so the path table is still loaded. Transfer
 these facts to the counted state, use its capped continuation and
 weaken to the common bound.
+
+The table and seed lemmas refer to the submission carrying the
+original signer. Name that submission explicitly. Its data agrees
+with the log signer's data, so the initial states agree by the
+code-independent definition of initialization. This use of initial
+memory leaves all executed steps on the log signer.
