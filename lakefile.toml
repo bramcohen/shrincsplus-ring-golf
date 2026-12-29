@@ -10942,6 +10942,7 @@ globs = [
   "Uniform2754ChainThreeProject",
   "Uniform2754ChainThreePrune",
   "Uniform2754ChainThreeQuietEntry",
+  "Uniform2754ChainThreeQuietImage",
   "Uniform2754ChainThreeQuietPaths",
   "Uniform2754ChainThreeQuota",
   "Uniform2754ChainThreeQuotient",
