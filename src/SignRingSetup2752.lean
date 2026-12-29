@@ -22,10 +22,11 @@ shrincs_block top := symRun {} (part 84 7) (pc 84) 7
 private def proposed (s : MachineState) : Word :=
   1#64 <<< ((s.getMem (s.getReg .x10 + 280#64) + s.getReg .x9 + 1#64).toNat % 64)
 
-theorem count (hp : s.pc = pc 63) (r : Start d j s) (hj : j ≤ 45) :
-    ∃ t k, Steps image s k k t ∧ t.pc = pc 70 ∧ Start d j t ∧
+theorem count (hp : s.pc = pc 63) (r : Start d j s) (hj : j ≤ 45)
+    (prog : Program := .signer) :
+    ∃ t k, Steps prog.im s k k t ∧ t.pc = pc 70 ∧ Start d j t ∧
       t.getReg .x21 = w (width d j) ∧ t.mem = s.mem := by
-  have a := symRun_sound power (here 63 6 (by decide)) s hp (by
+  have a := symRun_sound power (prog.here 63 6 (by decide)) s hp (by
     simp only [Result.obligs,power.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,r.port.input]
     decide)
   let u := power.res.toState s
@@ -48,7 +49,7 @@ theorem count (hp : s.pc = pc 63) (r : Start d j s) (hj : j ≤ 45) :
   · rw [if_pos small] at p
     exact ⟨_,_,a,p,ready,by rw [len,q,width,min_eq_left small.le],rfl⟩
   · rw [if_neg small] at p
-    have c := symRun_sound clamp (here 69 1 (by decide)) u p True.intro
+    have c := symRun_sound clamp (prog.here 69 1 (by decide)) u p True.intro
     refine ⟨_,_,a.trans c,rfl,⟨⟨r.state,⟨r.port.mode,r.port.input,r.port.len,r.port.output⟩,
       r.pointer,r.row,r.src,r.limit,r.path,r.height,r.lo,r.hi⟩,r.dst⟩,?_,rfl⟩
     rw [width,min_eq_right (le_of_not_gt small)]
@@ -87,10 +88,11 @@ private theorem cap_eq (x : BitVec 8) :
   omega
 
 private theorem configure (hp : s.pc = pc 70) (r : Start d j s) (hj : j ≤ 45)
-    (len : s.getReg .x21 = w (width d j)) :
-    ∃ t k, Steps image s k k t ∧ t.pc = pc 91 ∧ Site d j 0 (degree s j) t ∧ t.mem = s.mem := by
+    (len : s.getReg .x21 = w (width d j))
+    (prog : Program := .signer) :
+    ∃ t k, Steps prog.im s k k t ∧ t.pc = pc 91 ∧ Site d j 0 (degree s j) t ∧ t.mem = s.mem := by
   have al : (addr j).toNat%8 = 0 := by rw [addr,w,BitVec.toNat_ofNat]; omega
-  have a := symRun_sound config (here 70 14 (by decide)) s hp (by
+  have a := symRun_sound config (prog.here 70 14 (by decide)) s hp (by
     simp only [Result.obligs,config.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,r.pointer,al,
       true_and]
     repeat' first | apply And.intro | exact valid hj _ _ (by decide) (by decide))
@@ -104,7 +106,7 @@ private theorem configure (hp : s.pc = pc 70) (r : Start d j s) (hj : j ≤ 45)
   rw [r.row] at p
   by_cases last : j = 45
   · subst j
-    have b := symRun_sound top (here 84 7 (by decide)) u (show u.pc = pc 84 from p) (by
+    have b := symRun_sound top (prog.here 84 7 (by decide)) u (show u.pc = pc 84 from p) (by
       simp only [Result.obligs,top.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,ready.pointer,ready.port.input]
       decide)
     refine ⟨_,_,a.trans b,rfl,⟨⟨r.state,⟨r.port.mode,r.port.input,r.port.len,r.port.output⟩,
@@ -126,10 +128,11 @@ private theorem configure (hp : s.pc = pc 70) (r : Start d j s) (hj : j ≤ 45)
     · rw [degree,if_neg last]
       omega
 
-theorem setup (hp : s.pc = pc 63) (r : Start d j s) (hj : j ≤ 45) :
-    ∃ t k, Steps image s k k t ∧ t.pc = pc 91 ∧ Site d j 0 (degree s j) t ∧ t.mem = s.mem := by
-  obtain ⟨u,_,a,pu,ru,len,mem⟩ := count hp r hj
-  obtain ⟨t,_,b,pt,rt,out⟩ := configure pu ru hj len
+theorem setup (hp : s.pc = pc 63) (r : Start d j s) (hj : j ≤ 45)
+    (prog : Program := .signer) :
+    ∃ t k, Steps prog.im s k k t ∧ t.pc = pc 91 ∧ Site d j 0 (degree s j) t ∧ t.mem = s.mem := by
+  obtain ⟨u,_,a,pu,ru,len,mem⟩ := count hp r hj prog
+  obtain ⟨t,_,b,pt,rt,out⟩ := configure pu ru hj len prog
   have f : Frame s u := fun _ _ => by rw [MachineState.getMem,mem]; rfl
   rw [f.degree_eq hj] at rt
   exact ⟨_,_,a.trans b,pt,rt,out.trans mem⟩

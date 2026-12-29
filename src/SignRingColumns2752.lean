@@ -70,8 +70,9 @@ theorem Site.keep (r : Site d j i n s) (f : Hold s t) : Site d j i n t := by
 
 shrincs_block save := symRun {} (part 203 6) (pc 203) 6
 
-theorem commit (hp : s.pc = pc 203) (r : Site d j i n s) (hi : i < width d j) :
-    ∃ t, Steps image s 6 6 t ∧ t.pc = (if i+1 < width d j then pc 91 else pc 209) ∧
+theorem commit (hp : s.pc = pc 203) (r : Site d j i n s) (hi : i < width d j)
+    (prog : Program := .signer) :
+    ∃ t, Steps prog.im s 6 6 t ∧ t.pc = (if i+1 < width d j then pc 91 else pc 209) ∧
       Site d j (i+1) n t ∧ Frame s t ∧
       ∀ off ∈ [0,8,16], t.getMem (s.getReg .x20 + off) =
         if off = 0 then s.getReg .x13 else if off = 8 then s.getReg .x14 else s.getReg .x15 := by
@@ -79,7 +80,7 @@ theorem commit (hp : s.pc = pc 203) (r : Site d j i n s) (hi : i < width d j) :
   have room : Room (s.getReg .x20) := by
     rw [r.dst,show buffer j + 32*i = buffer j + i*2^5 by omega,← w_add,← w_shl]
     exact (buffer_ok j).room (by omega)
-  have a := symRun_sound save (here 203 6 (by decide)) s hp (by
+  have a := symRun_sound save (prog.here 203 6 (by decide)) s hp (by
     simp only [Result.obligs,save.res,Oblig.all,Oblig.holds,Addr.eval,E.eval]
     repeat' first | apply And.intro | exact room.valid _ (by decide) (by decide))
   let t := save.res.toState s
@@ -108,8 +109,9 @@ theorem commit (hp : s.pc = pc 203) (r : Site d j i n s) (hi : i < width d j) :
     rcases hx with rfl | rfl | rfl <;> simp only [add_right_inj] <;> simp
 
 theorem column (h : Hash) (hp : s.pc = pc 91) (r : Site d j i n s)
-    (hj : j ≤ 45) (hi : i < width d j) :
-    ∃ t, Run h s t (1+n) ∧ t.pc = (if i+1 < width d j then pc 91 else pc 209) ∧
+    (hj : j ≤ 45) (hi : i < width d j)
+    (prog : Program := .signer) :
+    ∃ t, RunOn prog.im h s t (1+n) ∧ t.pc = (if i+1 < width d j then pc 91 else pc 209) ∧
       Site d j (i+1) n t ∧ Frame s t := by
   have sm : i < 2049 := lt_of_lt_of_le hi (width_max d j)
   have src : Buffer (s.getReg .x19) := by rw [r.src]; exact buffer_ok _
@@ -120,14 +122,15 @@ theorem column (h : Hash) (hp : s.pc = pc 91) (r : Site d j i n s)
   have start : (s.getReg .x22 <<< (14:Nat)) + s.getReg .x27 =
       w (i*2^14 + (j*2^26 + 256)) := by rw [r.index,r.base,factor,w_shl,w_add]
   obtain ⟨u,a,pu,f⟩ := body h hp r.port r.limit src ok sm r.index start
-    (n:=n) (by have := r.bound; omega) r.choice
-  obtain ⟨t,b,pt,g,mem,_⟩ := commit pu (r.keep f) hi
+    (n:=n) (by have := r.bound; omega) r.choice prog
+  obtain ⟨t,b,pt,g,mem,_⟩ := commit pu (r.keep f) hi prog
   exact ⟨t,a.trans (.steps b),pt,g,f.mem.trans mem⟩
 
 theorem columns (h : Hash) (hj : j ≤ 45) (r : Site d j i n s)
     (hp : s.pc = if i < width d j then pc 91 else pc 209) (k : Nat)
-    (endAt : i+k = width d j) :
-    ∃ t, Run h s t (k*(1+n)) ∧ t.pc = pc 209 ∧ Site d j (width d j) n t ∧ Frame s t := by
+    (endAt : i+k = width d j)
+    (prog : Program := .signer) :
+    ∃ t, RunOn prog.im h s t (k*(1+n)) ∧ t.pc = pc 209 ∧ Site d j (width d j) n t ∧ Frame s t := by
   induction k generalizing i s with
   | zero =>
     rw [Nat.add_zero] at endAt
@@ -137,7 +140,7 @@ theorem columns (h : Hash) (hj : j ≤ 45) (r : Site d j i n s)
     exact ⟨_,.steps (Steps.refl _),hp,r,fun _ _ => rfl⟩
   | succ k ih =>
     have lt : i < width d j := by omega
-    obtain ⟨u,a,pu,f,mem⟩ := column h (hp.trans (if_pos lt)) r hj lt
+    obtain ⟨u,a,pu,f,mem⟩ := column h (hp.trans (if_pos lt)) r hj lt prog
     obtain ⟨t,b,pt,g,out⟩ := ih f pu (by omega)
     rw [Nat.succ_mul,Nat.add_comm]
     exact ⟨_,a.trans b,pt,g,mem.trans out⟩
