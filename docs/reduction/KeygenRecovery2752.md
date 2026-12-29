@@ -292,45 +292,41 @@ account independently.
 
 ## Root search and return
 
-**New.** Instantiate [TopBatch.Children](../../src/TopBatchSearch2752.lean)
-at boundary 1 with lengths m,n of U₂,U₃. The root frame spans 64
-bytes. Its static left field makes `prepared` set x28 to addr 2,
-spanning both child frames, and x29,x30 to D(2), D(2)+4m.
-The reads at x28+112,+116 give D(3), D(3)+4n. Memory is unchanged.
-For each [Range](../../src/TopCombineWalk.lean) use `out_facts` and
-`Kid.size` for the span and endpoint. At each position i, `kid_row`
-identifies the pointer with A(k)+32 Uₖ[i] and proves the 32-byte
-record fits, for k = 2,3. No position is needed in an empty range.
+[RootSearch.layout](../../src/Top2752RootLayout.lean) proves
+[TopBatch.Children](../../src/TopBatchSearch2752.lean) at boundary 1
+with lengths m,n of U₂,U₃. The root frame spans 64 bytes. Its static
+left field makes `prepared` set x28 to addr 2, spanning both child
+frames, and x29,x30 to D(2), D(2)+4m. The reads at x28+112,+116 give
+D(3), D(3)+4n. Memory is unchanged. For each
+[Range](../../src/TopCombineWalk.lean), `out_facts` and `Kid.size`
+give the span and endpoint. At each position i, `kid_row` identifies
+the pointer with A(k)+32 Uₖ[i] and proves the 32-byte record fits,
+for k = 2,3. No position is needed in an empty range.
 
-**New.** For in-range i,j, unfold `Match` on these pointers.
-Read the low half at slot offset 24 by the calculation of
-`label_word`. Apply `Slot.label` with 2/2 = 3/2 = 1 and
-`ofNat_half_inj` to obtain equivalence with
+The nonroot `label_iff` requires 2 ≤ P. Here `layout` reads the low
+half at slot offset 24 directly. By `Slot.label` with 2/2 = 3/2 = 1
+and `ofNat_half_inj`, `Match` at in-range i,j is equivalent to
 
     agree 1 (atE (H 2).es U₂[i]) (atE (H 3).es U₃[j]) = true.
 
-The nonroot `label_iff` has a 2 ≤ P hypothesis. Use its field
-calculation directly here. By `pairsB_rows`, each row preserves
-the right order under filtering and mapping, and concatenation
-preserves the left order. Thus `NoRows` is equivalent to an empty
-pair list. For `First i j`, all earlier rows are empty and all
-earlier columns in row i fail, so the head is (U₂[i],U₃[j]).
-Conversely a nonempty head comes from the least nonempty row and
-its least passing column, giving `First` and that head. This is an
-existential statement about positions, valid even for repeated indices.
+[RootSearch.first_head](../../src/Top2752RootFirst.lean) skips each
+failed row and each earlier column in the matching row, so `First i j`
+gives head (U₂[i],U₃[j]). The same walk through the last row gives
+`noRows_iff`, including empty ranges. With `TopCombine.choose` this
+proves `rootPick_none_iff` and `rootPick_some_iff`. The latter gives
+matching positions even if usable indices repeat.
 
-**From main.** `combine_root` returns either `NoRows` at miss or a
-`Pair` containing `First` at offer, with mode 2 and `Kept`.
-`pickH_val` identifies the values of both selected trees.
-
-**New.** On miss, `rootPick` is none and PC 376 is b+0x5e0.
+[RootSearch.steps](../../src/Top2752RootReturn.lean) runs `combine_root`
+from PC 318. On miss, `rootPick` is none and PC 376 is b+0x5e0.
 On offer, `Pair.left` and `Pair.right` put the two selected pointers
-in x17 and x18. Transport the slots by `Kept.mem`, apply `node_slot`
-and `pickH_val`, and unfold `scanFull.pair` and `narrow` to get the
-mapped `rootPick` pair. The starts are eight-byte aligned by
-`out_facts`, hence so are these pointers. Apply `fits_of_bounds`
-using the record bounds. PC 368 is b+0x5c0 and mode 2 rules out
-retry. Both paths keep `Saved` by `Kept`. Bind this deterministic
-search to the heap simulation and return the pure `rootPick`.
-It adds at most (8n+6)m+6 steps and zero blocks. The summed step
-bound and `Fair` now give the stated cycle inequality.
+in x17 and x18. The slots transfer by `Kept.mem`, and `node_slot`
+and `pickH_val` give the two values narrowed to 128 bits.
+The starts are eight-byte aligned by `out_facts`, hence so are these
+pointers. The record bounds give `Fits` even for slots in the second
+half of the allocation. PC 368 is b+0x5c0 and mode 2 rules out retry.
+
+Both exits preserve `Saved` and cost at most (8n+6)m+6 steps.
+`RootSearch.run` gives the corresponding `SimRun` of `pure (rootPick H)`
+within 412,807,016 steps at the two capacity bounds, with zero blocks
+and one cycle per step. The preceding `batchDown` simulation must
+still supply the root frame, `Env`, `Saved` and two `Kid` proofs.

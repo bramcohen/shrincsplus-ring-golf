@@ -36,22 +36,22 @@ class Prices(NamedTuple):
     guard: tuple
 
 
-def rates(u, q, e, j, triple, *, cover_price=P.price):
+def rates(u, q, e, j, triple, *, cover_price=P.price, extra=None, front_end=None):
     assert 4 <= q <= 28 and 1 <= j <= 27
     cover = P.F.coverage(q)
     assert min(cover) > 0
-    direct = P.allowances(triple)
+    direct = P.allowances(triple) if extra is None else extra
     base = P.basic(u, q)
     selected = []
 
     @lru_cache(maxsize=None)
-    def site(s, block, flags, terminal=False):
+    def site(s, block, flags, terminal=False, first=False):
         if not base[s]:
             return 0
         v = base[s] + (e if s >= 11 else 0)
         if 11 <= s <= 14:
             v += P.F.initial_extra(u)
-        if 10 <= s - j <= 19:
+        if not first and 10 <= s - j < len(direct):
             v += direct[s - j]
         if terminal:
             v += 2 * e
@@ -115,10 +115,10 @@ def rates(u, q, e, j, triple, *, cover_price=P.price):
 
         def bound(start, stop):
             return ceildiv(
-                max((site(s, block, f) for s in range(start, stop)), default=0), U
+                max((site(s, block, f, first=True) for s in range(start, stop)), default=0), U
             )
 
         cut = 4 * block + 11
-        stop = j + (3 if triple else 10)
+        stop = j + (3 if triple else (front_end or 10))
         front.append(Front(bound(j + 1, min(stop, cut)), bound(cut, stop)))
     return Prices(tuple(charges), arrivals, tuple(front), guard)

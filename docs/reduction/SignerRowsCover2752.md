@@ -252,11 +252,15 @@ must be the actual skip successor of the next item. The frame equation
 `step n j h (refresh x (δ, ω)) = plan.frame (δ, ω)`, with δ on the separate tape at `i`, then
 splits as follows:
 
-* the skip branch. *(Revised.)* `live_history'` (`SignLogScan2752`) assumes `pick = some`, so it
-  covers only the skip after a pick that is excluded (to `0x1220`, `Advanced`). The `pick = none`
-  successor must be supplied too. A skip preserves the failed history only and advances the scan
-  (keep any other abstract state actually needed). The successor state, slot, terminal and debit
-  laws are still owed, including the six local-zero exits on callback result 4 (GR §1, item 1);
+* On a skip, [skip_frame](../../src/SignLogSkipFrame2752.lean) ties `PhysSelect.kind`,
+  `Refresh.frame` and the physical loop to the current scan of `SignerLog.image`. A direct
+  `pick = none` takes two instructions after the target comparison and needs no history
+  reads. An excluded pick also runs the history check and restores the saved registers.
+  Both paths issue only the digest query, charge one block, keep the failed history and
+  slot count, and update the tape at the current index.
+  [SkipRun.again and SkipRun.rejected](../../src/SignLogSkipRun2752.lean) give the next live
+  state or the final failure after three more instructions. `skipped_suffix` composes this
+  through exhaustion when every remaining selection is empty.
 * the attempt branch: `live_history'` to `Paying`, then Lemmas A–C;
 * `back`: the history gains `(p, s)` with `s` the first failing stage. The log keeps `LogInv` by
   `inv_branch` / `inv_owner`, and the bitmap marks keep `Bitmap.inv`.
@@ -275,8 +279,9 @@ with their exits. That is the bulk, and it is where (I2) and (I4) get checked si
    `OracleComp` stages, `Ordered` and the `Visit4` from (I2) and (I3), and Lemma C for flags and
    carries only on the actual frame tape. (I1)–(I4) are named hypotheses (`Local`,
    `ReplayFacts`).
-4. Open: the image execution, meaning (I1) at machine level and (I2)/(I4) site by site, and the
-   `pick = none` successor.
+4. The skip successor is proved above. The paid path still needs (I1) at machine level and
+   the site checks for (I2)/(I4), including the six local-zero exits on callback result 4
+   (GR §1, item 1).
 
 *Transport note.* `Stages.staged` and `rows_visit` are stated on an unrestricted redraw
 `Query → W` with `paint` over all queries. The frame redraws only `D → W`, and the table is its
