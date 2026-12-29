@@ -4462,6 +4462,7 @@ globs = [
   "SignLogPayHigh2752",
   "SignLogPrefix2752",
   "SignLogRefusal2752",
+  "SignLogRefusalRegionBand",
   "SignLogRefusalRegionOutside",
   "SignLogRefusalRetry2752",
   "SignLogRequest2752",
