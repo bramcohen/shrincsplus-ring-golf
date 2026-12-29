@@ -18,7 +18,7 @@ set_option maxRecDepth 32000
 set_option exponentiation.threshold 65536
 
 namespace Sweep
-open RetainBatch2752 (Vec value dot bundle_eq scale_eq)
+open RetainBatch2752 (Vec bundle_eq)
 open RetainPacked2752 (emitVec rowKey fitsVec fitsVec_le)
 
 def vectorPrice (u b q : ℕ) (F : RetainPacked2752.Price) (a : RetainPacked2752.Row) (e : ℕ) :=
@@ -31,12 +31,17 @@ theorem normalizeKey (q : ℕ) (w : Window) (i j : Bool) (n e : ℕ) :
       groupAt q w i j n e := by
   simp only [groupAt, restore, RetainPacked2752.Row.window, rowKey, packedState]
   simp only [min_eq_left (min_le_right w.y (q-w.x-(w.k+n)))]
-  split <;> rfl
+  by_cases h : min w.y (q-w.x-(w.k+n)) = 0
+  · simp only [if_pos h]
+  · simp only [if_neg h]
+    exact congrArg (fun tag => (⟨w.k, w.x, w.tx, min w.y (q-w.x-(w.k+n)),
+      tag, n, e, i, j⟩ : GroupKey)) (if_neg h : (if min w.y (q-w.x-(w.k+n)) = 0 then 0 else w.ty) = w.ty)
 
 theorem vectorValue (u b q : ℕ) (F : RetainPacked2752.Price) (hb : b ≤ 7) (hq : q ≤ 28)
     (a : RetainPacked2752.Row) (V : Vec) :
-    RetainBatch2752.value (RetainPacked2752.priceAt F) (emitVec u b q a V) = dot (vectorPrice u b q F a) V (a.n+1) := by
-  rw [dot, packedAdd, addRange_eq]
+    RetainBatch2752.value (RetainPacked2752.priceAt F) (emitVec u b q a V) =
+      RetainBatch2752.dot (vectorPrice u b q F a) V (a.n+1) := by
+  rw [RetainBatch2752.dot, packedAdd, addRange_eq]
   by_cases hw : a.k+a.x+a.n ≤ q
   · let w := restore a.window
     have single (M : Vec) (cap : ∀ e ≤ a.n, M e ≤ 2^590) :
@@ -63,9 +68,9 @@ theorem vectorValue (u b q : ℕ) (F : RetainPacked2752.Price) (hb : b ≤ 7) (h
       intro j _
       unfold RetainPacked2752.basis
       split <;> norm_num
-    rw [scale_eq, single (RetainPacked2752.basis e) low]
+    rw [RetainBatch2752.scale_eq, single (RetainPacked2752.basis e) low]
     simp [RetainPacked2752.basis, ite_mul, he]
-  · simp [emitVec, hw, vectorPrice, value]
+  · simp [emitVec, hw, vectorPrice, RetainBatch2752.value]
 
 theorem render_eq (u b q : ℕ) (F : RetainPacked2752.Price) (hb : b ≤ 7) (hq : q ≤ 28)
     (xs : RetainBatch2752.Batch (RetainPacked2752.Row × ℕ)) :
