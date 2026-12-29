@@ -214,3 +214,16 @@ width is twice the current width, so 2i+1 is strictly smaller.
 The three loads from each index read offsets 0, 8, 16 of its
 32-byte record. Compare these six words and x3 at entry to the
 pair call. The fourth limb of each record is immaterial.
+
+### Completed columns
+
+After i columns compare the first i triples of the destination buffer.
+Each non-seed column can still read the entire active source buffer
+because every intervening store either leaves a word alone or writes
+the same value in both runs. At instruction 203 the next destination
+is exactly the record at index i. The six-instruction commit writes
+three lanes, advances the pointer and counter, and branches according
+to the common width. Prefix induction therefore extends the comparison
+to i+1. Carry forward every successful sibling and guard comparison
+using the same preservation statement. After any positive number of
+columns the two radix registers agree, including in the seed row.

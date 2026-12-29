@@ -26,7 +26,9 @@ theorem indices (hi : i < width d j) :
     2*i%2049 < width d (j+1) ∧ (2*i+1)%2049 < width d (j+1) := by
   unfold width at hi ⊢
   rw [show d+(j+1)+1 = (d+j+1)+1 by omega,pow_succ]
-  omega
+  have bound := (lt_min_iff.mp hi).1
+  exact ⟨lt_min (lt_of_le_of_lt (Nat.mod_le _ _) (by omega)) (Nat.mod_lt _ (by decide)),
+    lt_min (lt_of_le_of_lt (Nat.mod_le _ _) (by omega)) (Nat.mod_lt _ (by decide))⟩
 
 structure Children (s t : MachineState) : Prop extends Value s t where
   r16 : t.getReg .x16 = s.getReg .x16
