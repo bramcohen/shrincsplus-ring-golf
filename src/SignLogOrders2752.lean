@@ -79,7 +79,7 @@ theorem square (m t : ℕ) (ht : t ≤ 2*m) :
     simp only [newp, List.getElem?_take, if_pos a, List.take_take,
       Nat.min_eq_left a.le, Nat.min_eq_left (Nat.succ_le_of_lt a)]
 
-theorem prefix : x.draws (oldWidth i.val) <+: x.draws (width i.val) := by
+theorem draws_prefix : x.draws (oldWidth i.val) <+: x.draws (width i.val) := by
   obtain ⟨l, e⟩ := disc_prefix x.agree x.left x.right (Nat.mul_le_mul_left 2 (width_le i))
   exact ⟨l.map pack, by unfold draws; rw [← List.map_append, e]⟩
 
@@ -93,14 +93,14 @@ theorem unique (h : x.Good i) : (x.order i).Nodup :=
 
 theorem size (h : x.Good i) :
     ((x.order i).take (data i.val).offers).length = (data i.val).offers := by
-  have enough := h.2.2.trans (x.prefix i).length_le
+  have enough := h.2.2.trans (x.draws_prefix i).length_le
   rw [order, List.take_take, Nat.min_eq_left (priced_le i), List.length_take,
     Nat.min_eq_left enough]
 
 theorem priced (h : x.Good i) :
     (x.order i).take (data i.val).offers =
       (x.draws (oldWidth i.val)).take (data i.val).offers := by
-  obtain ⟨l, e⟩ := x.prefix i
+  obtain ⟨l, e⟩ := x.draws_prefix i
   rw [order, List.take_take, Nat.min_eq_left (priced_le i), ← e,
     List.take_append_of_le_length h.2.2]
 
