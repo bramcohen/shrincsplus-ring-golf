@@ -70,7 +70,7 @@ theorem paid_start (ring : Ring retryExtra old d p n k s) (base : Seeded entry o
     (l : Ordinary s u) (r : Ordinary ((ownerStart z sa a p target).setPC 0x69cc) v) :
     Common u v := by
   have first : Seeded entry s :=
-    fun x hx => (ring.extra x (.inl (.inr hx))).trans (base x hx)
+    fun x hx => (ring.extra x (.inl (.inr (.inl hx)))).trans (base x hx)
   exact Common.start (t := (ownerStart z sa a p target).setPC 0x69cc)
     ⟨eq.packedPos,eq.bitsWord,eq.row,eq.height,eq.caps,eq.digits⟩ guard first
     (owner_seed other sa a p target) l r

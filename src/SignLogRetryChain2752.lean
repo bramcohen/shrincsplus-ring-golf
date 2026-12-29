@@ -1,5 +1,5 @@
 import SignLogIssue2752
-import SignLogRetryProgress2752
+import SignLogCapFailurePrefix2752
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp

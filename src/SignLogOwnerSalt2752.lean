@@ -22,11 +22,11 @@ structure SaltWords (sa : Salt) (s : MachineState) : Prop where
 
 variable {sa : Salt} {s t v : MachineState}
 
-theorem salt_initial (input : ShrincsGolf.Input images2752.sizes .sign) :
-    (initialState images2752 .sign input).getMem 0x70010 = 0 := by
-  have base : dataBase (images2752.image .sign) = 0xff6000 := Signer.base_eq
-  have len : (images2752.image .sign).data.length = 40960 := Signer.data_length
-  exact initialState_sign_getMem_zero images2752 input 0x70010 rfl rfl (by decide)
+theorem salt_initial (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+    (initialState legacy2752 .sign input).getMem 0x70010 = 0 := by
+  have base : dataBase (legacy2752.image .sign) = 0xff6000 := Signer.base_eq
+  have len : (legacy2752.image .sign).data.length = 40960 := Signer.data_length
+  exact initialState_sign_getMem_zero legacy2752 input 0x70010 rfl rfl (by decide)
     (by rw [base]; decide) (by rw [base,len]; decide)
 
 theorem salt_start (pad : v.getMem 0x70010 = 0) (sa : Salt) (a : BitVec 256)

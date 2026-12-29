@@ -1,5 +1,5 @@
 import SignLogIssueStages2752
-import SignLogRetryEntry2752
+import SignLogRetryChain2752
 import SignLogRetryLower2752
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry

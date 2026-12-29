@@ -45,7 +45,7 @@ theorem DrawnPair.insert (d : DrawnPair h l u s t z v y) :
   obtain ⟨x,k,_,quiet,bound,save⟩ := save_at (stores_new l) data
   obtain ⟨path,calls⟩ := quiet.sound h
   have frame := saved_frame save (by cases l <;> decide)
-    ⟨le_trans (by decide : 0x70000 ≤ 0xc0000) (right_span l).1,(right_span l).2.1⟩
+    ⟨le_trans (by decide : 0x710e0 ≤ 0xc0000) (right_span l).1,(right_span l).2.1⟩
   have node := (save.regs .x4 (by decide)).trans d.sibling.node
   have read (q : Word) (ne : q ≠ siblingPtr l) (lo : q.toNat < 0xc0000) :=
     save.mem q ne (.inl (lt_of_lt_of_le lo (right_span l).1))

@@ -42,7 +42,7 @@ theorem nonroot (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
 
 theorem inserted_frame {a : BitVec 256} (table : HT3.Matched.Table s n m)
     (out : OwnerMatched.Inserted (seekPC l) (matched l) s t a n m)
-    (node : 0x70000 ≤ (s.getReg .x4).toNat)
+    (node : 0x710e0 ≤ (s.getReg .x4).toNat)
     (upper : (TopHash.slot s).toNat + 32 ≤ 0xff6000) : LowerFrame s t := by
   apply LowerFrame.of_full
   intro x hx

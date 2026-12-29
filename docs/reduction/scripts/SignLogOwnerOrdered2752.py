@@ -29,6 +29,9 @@ def check():
                    if old[a+i] != new[a+i]]
         assert changed == [(35, 0x04048a63, 0x04048863)]
     assert 3147 + 20 * 435 + 353 == 12200
+    assert 40 + 12200 + 13 + 1 + 3 == 12257
+    assert 35 + 80 // 4 == 55
+    assert 35 + 84 // 4 == 56
     print(total, "identical decoder and packet words, 3 patched returns")
 
 

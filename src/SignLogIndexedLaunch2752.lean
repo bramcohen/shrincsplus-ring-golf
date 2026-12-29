@@ -7,7 +7,7 @@ import SignMenuRoutePath
 /-! See docs/reduction/SignLogIndexedCover2752.md. -/
 namespace Alias29.U2752.LogCap
 open SignerLog (image sub)
-open SignerLog.Scan (ht2_band ht3_run retry_top retryExtra initial_sign_eq)
+open SignerLog.Scan (ht2_band ht3_run retry_top retryExtra legacy_initial)
 open Uniform2752.Loop (History)
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -55,18 +55,19 @@ theorem decoder_match (pc : t.pc = 0x13c0) (base : t.getReg .x2 = 0x18d0)
   rw [Stores.attached_eq' pc base run,← Stores.attached_eq pc base old]
   exact old
 
-theorem ScanAt.initial_request (input : ShrincsGolf.Input images2752.sizes .sign)
+theorem ScanAt.initial_request (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (live : ScanAt entry tree h mark fs i j s)
-    (init : entry = initialState images2752 .sign input)
+    (init : entry = initialState legacy2752 .sign input)
     (pay : Paying s t i a p) (run : Steps image t 310 424 u)
-    (hit : AttachedEntry entry h s u n k a p) (out : HT3.Output p.2.2.2.val u v) :
+    (hit : AttachedEntry entry h s u n k a p) (out : HT3.Output p.2.2.2.val u v)
+    (path : HT3.PathFrame u v) :
     Request retryExtra s u p n k .ht2 v := by
-  have high : Stores.Menu.High (initialState images2752 .sign input) s := by
+  have high : Stores.Menu.High (initialState legacy2752 .sign input) s := by
     rw [← init]
     exact live.carry.high
   have base := (pay.keep .x2 (by decide)).trans live.target.state
   have old := decoder_match pay.pc base run
-  have highT : Stores.Menu.High (initialState images2752 .sign input) t := by
+  have highT : Stores.Menu.High (initialState legacy2752 .sign input) t := by
     refine high.trans ?_
     intro x hx
     apply pay.outside
@@ -74,14 +75,15 @@ theorem ScanAt.initial_request (input : ShrincsGolf.Input images2752.sizes .sign
   have pars := Stores.Menu.Parameters.of_loaded input (high.trans (.of_keeps hit.protectedMemory))
     (Stores.Menu.Degrees.from_loaded input highT pay.pc base old)
   have data : SavedPath.Data tree s := live.carry.path
-  have f := retry_top out
+  have f := retry_top out path
   have extra (x : Word) (hx : retryExtra x) : u.getMem x = s.getMem x := by
-    rcases hx with ((b|b)|low)|⟨i,hi,rfl⟩
+    rcases hx with ((b|b)|low|pack)|⟨i,hi,rfl⟩
     · exact hit.heap_frame x (by omega) (by omega)
     · exact hit.keep x (.inl (.inr (by omega)))
     · rcases low with rfl|rfl <;>
         exact (hit.memory _ ⟨by unfold Images.Fields.Outside; decide,by decide⟩).trans
           ((reply_frame s a).mem _ ⟨by decide,by decide,.inl (by decide)⟩)
+    · exact SignerLog.Scan.decode_pack hit x pack
     · have log := f (BitVec.ofNat 64 (0x58200 + 8*i)) (.inr (.inr (.inl (.inr ⟨i,hi,rfl⟩))))
       refine log.symm.trans (ht2_band hit out _ ?_ ?_) <;>
         rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)] <;> omega
@@ -112,9 +114,9 @@ theorem ScanAt.launch (input : ShrincsGolf.Input sub.sizes .sign)
     ∃ u w z c, Steps image t z c w ∧ z ≤ 5833 ∧ c ≤ 6058 ∧
       Request extra s u p (2^25-(i+1)) (26-(j+1)) .ht2 w ∧ HasCounts w := by
   obtain ⟨u,decode,hit⟩ := d.attached sel pay
-  obtain ⟨v,l,c,walk,len,cap,out,_⟩ := ht3_run hit d.carry.path.children d.carry.path.table.top
+  obtain ⟨v,l,c,walk,len,cap,out,path⟩ := ht3_run hit d.carry.path.children d.carry.path.table.top
   refine ⟨u,v,_,_,decode.trans walk,by omega,by omega,
-    d.initial_request input (init.trans (initial_sign_eq input)) pay decode hit out,?_⟩
+    d.initial_request input (init.trans (legacy_initial input)) pay decode hit out path,?_⟩
   exact allCounts.preserve d.carry.counts fun x hx => ht2_counts_word hit out x hx.bounds.1 hx.bounds.2
 
 theorem Pay.launch (input : ShrincsGolf.Input sub.sizes .sign)

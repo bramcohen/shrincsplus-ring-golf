@@ -1,3 +1,6 @@
+import SignLogIndexedBootRecord2752
+import SignLogCapBootSpan2752
+import Top2752Narrow
 import SignLogIndexedRoot2752
 
 /-! The capped boot frame, with the root tokens and count table retained.
@@ -19,41 +22,31 @@ set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 20000
 
-structure BootFrame (entry tree : MachineState) (h : Hash) (p : Node × Node)
-    (s : MachineState) : Prop where
-  pc : bootStop s
-  state : s.getReg .x2 = 0x18d0
-  counter : s.getMem 0x18d0 = 0
-  paid : s.getMem 0x18d8 = 0
-  log : s.getMem SignerLog.Log.LOG = 0
-  bitmap : Bitmap.inv [] (Bitmap.mem s)
-  saved : Saved entry h s
-  table : Alias29.Images.Hot.Table s
-  tokens : Stored s p
-  path : SavedPath.Data tree s
-  high : ∀ x : Word, 0xff6000 ≤ x.toNat → s.getMem x = entry.getMem x
-  seed : ∀ x : Word, x = 16 ∨ x = 24 → s.getMem x = entry.getMem x
-  counts : allCounts (Bitmap.mem s)
-
 variable {sk : SecretKey} {m : Message} {h : Hash} {tree : MachineState} {p : Node × Node}
 
 theorem BootFrame.front
     (d : BootFrame (tailEntry sk m) tree h p (evalWithAnswerFn h (bothRun sk m)).1)
     (room : (evalWithAnswerFn h (bothRun sk m)).2.steps + 33 ≤ 4416150000)
-    (safe : ∀ q ∈ calls h (bothRun sk m), common q) :
+    (safe : ∀ q ∈ calls h (bothRun sk m), common q)
+    (span : BootSpan (tailEntry sk m) (evalWithAnswerFn h (bothRun sk m)).1)
+    (pair : evalWithAnswerFn h (root scanFull sk) = some p) :
     IndexedFront sk m tree h (mark p) ∧ Started sk m h (evalWithAnswerFn h (startup sk m)) := by
   have limit := room.trans (show 4416150000 ≤ CYCLE_LIMIT by decide +kernel)
   obtain ⟨same,_⟩ := boot_before_scan d.pc (by omega)
   have frame : BootFrame (tailEntry sk m) tree h p (bootRun sk m h).1 := by rw [same]; exact d
+  obtain ⟨l,r⟩ := Top.root_small h sk pair
+  have pads : PadZero (bootRun sk m h).1 := by rw [same]; exact span.pads
   exact indexed_start d.pc room safe frame.state frame.counter frame.paid
     ⟨frame.bitmap,logInv_nil frame.log⟩
-    ⟨frame.saved,frame.table,frame.tokens.tokens,frame.path,frame.high,frame.seed,frame.counts⟩
+    ⟨frame.saved,frame.table,frame.tokens.tokens,frame.path,frame.high,frame.seed,frame.counts,
+      ⟨p,rfl,frame.tokens,Top.quotient_lt l,Top.quotient_lt r⟩,pads⟩
 
 def BootPaths (sk : SecretKey) (m : Message) : Prop :=
   ∀ (h : Hash) (p : Node × Node), evalWithAnswerFn h (root scanFull sk) = some p →
     ∃ tree, BootFrame (tailEntry sk m) tree h p (evalWithAnswerFn h (bothRun sk m)).1 ∧
       (evalWithAnswerFn h (bothRun sk m)).2.steps + 33 ≤ 4416150000 ∧
       (∀ q ∈ calls h (bothRun sk m), common q) ∧
+      BootSpan (tailEntry sk m) (evalWithAnswerFn h (bothRun sk m)).1 ∧
       (Started sk m h (evalWithAnswerFn h (startup sk m)) →
         PaidProgress (tailEntry sk m) tree h (mark p) (visit sk m))
 
@@ -61,8 +54,8 @@ theorem BootPaths.stops (paths : BootPaths sk m) (h : Hash) (p : Node × Node)
     (pair : evalWithAnswerFn h (root scanFull sk) = some p)
     (miss : (evalWithAnswerFn h (SignerLog.sub.run .sign (sk,m))).output = none) :
     stopped (capDriver (jobPhys (mark p) (visit sk m)) m (tailEntry sk m)) 0 0 [] h = 1 := by
-  obtain ⟨tree,frame,room,safe,paid⟩ := paths h p pair
-  obtain ⟨front,start⟩ := frame.front room safe
+  obtain ⟨tree,frame,room,safe,span,paid⟩ := paths h p pair
+  obtain ⟨front,start⟩ := frame.front room safe span pair
   exact front.stops (paid start) miss
 
 #print axioms BootFrame.front

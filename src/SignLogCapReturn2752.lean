@@ -13,7 +13,7 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 1600000
 
 def extra (x : Word) : Prop :=
-  (Signer.Scan.SavedPath.region x ∨ x = 16 ∨ x = 24) ∨
+  (Signer.Scan.SavedPath.region x ∨ (x = 16 ∨ x = 24) ∨ PackWord x) ∨
     ∃ k : ℕ, k ≤ 26 ∧ x = BitVec.ofNat 64 (0x58200 + 8*k)
 
 theorem back_ht2 {entry tree old decoded s t : MachineState} {h : Hash} {mark : Mark}

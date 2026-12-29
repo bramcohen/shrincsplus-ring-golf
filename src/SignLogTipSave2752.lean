@@ -59,8 +59,8 @@ theorem save_at {node dest : Word} (code : Walk.Placed im (storeBlocks l))
   exact ⟨v,k,steps,q,cap,done⟩
 
 theorem saved_frame {node dest : Word} (out : Tip.SavedAt l node dest a t v)
-    (ptr : 0x70000 ≤ node.toNat ∧ node.toNat < 0xff6000)
-    (arena : 0x70000 ≤ dest.toNat ∧ dest.toNat + 32 ≤ 0xff6000) : LowerFrame t v := by
+    (ptr : 0x710e0 ≤ node.toNat ∧ node.toNat < 0xff6000)
+    (arena : 0x710e0 ≤ dest.toNat ∧ dest.toNat + 32 ≤ 0xff6000) : LowerFrame t v := by
   apply LowerFrame.of_full
   intro x hx
   have band := (away hx).2

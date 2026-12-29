@@ -31,7 +31,7 @@ theorem CountedPaths.paid (a : CountedPaths z tree h mark) :
     exact a.owner i j s ring table
 
 theorem counted_components {x : ShrincsGolf.Input sub.sizes .sign}
-    (top : FixedSegment image h (TopBack (initialState sub .sign x) tree mark)
+    (top : FixedSegment image h (PackedTopBack (initialState sub .sign x) tree mark)
       (Signer.Entry.treeState (initialState sub .sign x)) 609051 4288985052)
     (a : CountedPaths (initialState sub .sign x) tree h mark) : Components h x :=
   ⟨tree,mark,_,_,top,a.paid⟩

@@ -21,12 +21,12 @@ structure Buffers (k : Fin 4) (r : ℕ) (s : MachineState) : Prop where
 variable {v : MachineState} {mark : Mark}
     {a : BitVec 256} {p : Place} {s t : MachineState} {k : Fin 4} {r : ℕ}
 
-theorem startup_buffers (input : ShrincsGolf.Input images2752.sizes .sign)
+theorem startup_buffers (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (keep : ∀ x : Word, 0x70678 ≤ x.toNat → x.toNat < 0x710e0 →
-      v.getMem x = (initialState images2752 .sign input).getMem x)
+      v.getMem x = (initialState legacy2752 .sign input).getMem x)
     (sa : Salt) (target : ℕ) (pick : Uniform2752.Digest.pick mark a = some p) :
     Buffers (profile p) (ownerRow a (profile p)) (ownerStart v sa a p target) := by
-  have span : PathWire.Span (initialState images2752 .sign input) v :=
+  have span : PathWire.Span (initialState legacy2752 .sign input) v :=
     fun x lo hi => keep x (by omega) hi
   have zero : Omitted v :=
     (Omitted.initial input).transfer fun x lo hi => keep x lo (by omega)

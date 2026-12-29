@@ -1,3 +1,4 @@
+import SignLogCapFailurePrefix2752
 import SignLogResumeSaved2752
 
 namespace Alias29.U2752.SignerLog.Scan
@@ -19,10 +20,6 @@ variable {entry s t u v : MachineState} {h : Hash} {n k : ℕ}
 
 open Uniform2754.Calls.Digest (Stage)
 
-
-structure FailurePrefix (h : Hash) (w : MachineState) (f : Stage) (b : ℕ) : Prop where
-  path : ∃ t j, ExitLink image h w t j ∧ j + 45 ≤ b ∧ t.pc = failurePC f ∧
-    RetryFrame w t ∧ ∀ q, SavedPath.region q → t.getMem q = w.getMem q
 
 variable {tree w : MachineState} {f : Stage} {b : ℕ}
 

@@ -69,7 +69,7 @@ theorem retry_progress (scan : ScanAt entry tree h mark fs i j old)
     omega
   · apply scan.both.frame
     intro x hx
-    refine (fr.mem x (.inr (.inl hx))).trans ?_
+    refine (fr.mem x (.inr (.inl (.inl hx)))).trans ?_
     rcases hx with row|pair|log
     · exact req.keep x (.inr (.inl row))
     · exact req.keep x (.inr (.inr pair))
@@ -78,10 +78,11 @@ theorem retry_progress (scan : ScanAt entry tree h mark fs i j old)
     rintro x (retry|other)
     · exact (fr.mem x (.inl retry)).trans (req.keep x (.inl retry))
     · refine Eq.trans ?_ (req.extra x (.inl other))
-      rcases other with reg|rfl|rfl
+      rcases other with reg|(rfl|rfl)|pack
       · exact path x reg
       · exact fr.mem _ (.inr (.inr (by decide)))
       · exact fr.mem _ (.inr (.inr (by decide)))
+      · exact fr.mem _ (.inr (.inl (.inr pack)))
 
 #print axioms reached_end
 #print axioms saved_stage

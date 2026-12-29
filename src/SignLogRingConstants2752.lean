@@ -36,8 +36,8 @@ theorem FieldConstants.keep (c : FieldConstants s) (same : High s t) : FieldCons
     move_reads c.alphabet.guard same (by decide) (by decide)⟩,
     (same 16776328 (by decide)).trans c.divisor⟩
 
-theorem FieldConstants.initial (input : ShrincsGolf.Input images2752.sizes .sign) :
-    FieldConstants (initialState images2752 .sign input) :=
+theorem FieldConstants.initial (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+    FieldConstants (initialState legacy2752 .sign input) :=
   ⟨loaded_bank input,loaded_radix input⟩
 
 #print axioms move_reads

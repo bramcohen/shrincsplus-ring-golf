@@ -45,10 +45,14 @@ theorem ceilings (l : Layer) :
   cases l <;> decide +kernel
 
 theorem extra_safe (x : Word) (a : LogCap.extra x) : Safe x := by
-  rcases a with (old|rfl|rfl)|⟨i,hi,rfl⟩
+  rcases a with (old|(rfl|rfl)|pack)|⟨i,hi,rfl⟩
   · exact safe_saved old
   · unfold Safe; decide
   · unfold Safe; decide
+  · have := pack.bounds
+    unfold Safe
+    have ne : x ≠ 0x18f8 := by rintro rfl; omega
+    omega
   · unfold Safe
     rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
     omega

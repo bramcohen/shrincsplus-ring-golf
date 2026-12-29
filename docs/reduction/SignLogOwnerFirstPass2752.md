@@ -100,3 +100,25 @@ scratch, output digits and packet position. Each of these lies
 outside the retained inputs. Thus resume carries the same bounds
 to the next offer. The heap witness only needs to show the chosen
 links, opening and sibling properties for successful selections.
+
+### Total local behavior
+
+For an arbitrary packet there are two alternatives. On status four
+the reload takes thirteen instructions, the branch takes one and the
+zero-return sequence takes three. This returns zero at the tree link
+within 12,257 steps of entry. The other two statuses give the ordinary
+callback postcondition within 12,265 steps. This distinction permits
+a total local execution statement without assigning an impossible
+status-four return to the patched image.
+
+### Heap interface
+
+For the heap's extra predicate require the normalized context and,
+conditionally on status one, the selection fields. The selected
+return equation implies status one. The pair witness supplies
+validity, and the stored-path argument supplies the typed result.
+Alternatively, with the context available at seek, ask only for the
+frame from the traversal to each pair and the conditional selection
+fields. The frame transports the context to the pair, and the
+callback transports it to the next seek. The heap order itself
+remains an input in either formulation.

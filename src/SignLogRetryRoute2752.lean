@@ -1,3 +1,4 @@
+import SignLogCapRefusalPrefix2752
 import SignLogCapFrame2752
 import SignLogResumePath2752
 import SignMenuRoute2752
@@ -14,18 +15,6 @@ set_option maxHeartbeats 1400000
 
 variable {s t w u entry tree : MachineState} {h : Hash} {p : Place}
     {n k j b : ℕ} {st : St} {a : BitVec 256} {mark : Mark}
-
-theorem refusal_prefix (r : Refusal.Row) (path : ExitLink image h w t j) (room : j + 54 ≤ b)
-    (pc : t.pc = r.stop) (four : t.getReg .x10 = 4)
-    (base : t.getReg .x3 = r.control) (link : t.getMem r.control = r.caller)
-    (fr : RetryFrame w t) (keep : ∀ q, SavedPath.region q → t.getMem q = w.getMem q) :
-    FailurePrefix h w (failedStage r) b := by
-  obtain ⟨v,run,miss⟩ := r.refused pc four base link
-  have mem (q : Word) : v.getMem q = t.getMem q := congrFun miss.mem q
-  have eq : r.failure = failurePC (failedStage r) := by cases r <;> rfl
-  exact ⟨v,_,path.trans (ExitLink.steps run),by omega,miss.pc.trans eq,
-    ⟨(miss.regs .x2 (by decide)).trans fr.stack,fun q hq => (mem q).trans (fr.mem q hq)⟩,
-    fun q hq => (mem q).trans (keep q hq)⟩
 
 theorem HT2Entry.resume_refusal (hit : HT2Entry entry h st s u w n k a p)
     (live : Live' entry h mark (withMemory entry h (SavedPath.projection tree))

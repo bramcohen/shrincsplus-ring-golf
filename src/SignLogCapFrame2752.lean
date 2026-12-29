@@ -1,4 +1,5 @@
 import SignLogWrite2752
+import SignLogCapPads2752
 import SignSavedPath
 import SignMenuRouteFrame
 
@@ -31,13 +32,13 @@ theorem packed_pos (d : Stores.Decoded u p) : (u.getMem 4320).toNat = Keys.pos p
   simp only [Nat.or_assoc,Nat.or_comm]
 
 def RetryAddress (q : Word) : Prop :=
-  RetryWord q ∨ Refusal.Region q ∨ q ∈ [16,24,0x18d0,0x18d8,0x1910,0x1918,0x1920,4320]
+  RetryWord q ∨ (Refusal.Region q ∨ LogCap.PackWord q) ∨ q ∈ [16,24,0x18d0,0x18d8,0x1910,0x1918,0x1920,4320]
 
 structure RetryFrame (v t : MachineState) : Prop where
   stack : t.getReg .x2 = 0x18d0
   mem : ∀ q, RetryAddress q → t.getMem q = v.getMem q
 
-def pathSeed (q : Word) : Prop := SavedPath.region q ∨ q = 16 ∨ q = 24
+def pathSeed (q : Word) : Prop := SavedPath.region q ∨ (q = 16 ∨ q = 24) ∨ LogCap.PackWord q
 
 def retryExtra (q : Word) : Prop :=
   pathSeed q ∨ ∃ i : ℕ, i ≤ 26 ∧ q = BitVec.ofNat 64 (0x58200 + 8*i)
@@ -48,15 +49,16 @@ theorem route_retry (stack : t.getReg .x2 = 0x18d0)
   refine ⟨⟨stack,?_⟩,fun q hq => fr q (.inr (.inr (.inl (.inl (.inl hq)))))⟩
   intro q hq
   apply fr
-  rcases hq with hq | (row | pair | log) | regs
+  rcases hq with hq | ((row | pair | log) | pack) | regs
   · exact .inl hq
   · exact .inr (.inl (.inl row))
   · exact .inr (.inl (.inr pair))
   · exact .inr (.inr (.inl (.inr log)))
+  · exact .inr (.inr (.inl (.inl (.inr (.inr pack)))))
   · simp only [List.mem_cons] at regs
     rcases regs with rfl|rfl|regs
-    · exact .inr (.inr (.inl (.inl (.inr (.inl rfl)))))
-    · exact .inr (.inr (.inl (.inl (.inr (.inr rfl)))))
+    · exact .inr (.inr (.inl (.inl (.inr (.inl (.inl rfl))))))
+    · exact .inr (.inr (.inl (.inl (.inr (.inl (.inr rfl))))))
     right; right; right
     simp only [List.not_mem_nil,or_false] at regs
     rcases regs with rfl|rfl|rfl|rfl|rfl|rfl <;>
