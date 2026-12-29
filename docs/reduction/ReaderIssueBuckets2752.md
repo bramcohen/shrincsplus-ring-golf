@@ -52,12 +52,12 @@ give an upper bound of 2^−v for that union.
     2^v · 2d · choose(n,257) · (d−1)^(n−257) · A
        < d^n · (A−n+257).
 
-| Row | n | d | v | Left and right bit lengths |
+| Row | n | d | v | Shifted left and right bit lengths |
 |---|---:|---:|---:|---|
-| Owner | 9667 | 128 | 191 | 67492,67684 |
-| HT0 | 10611 | 124 | 159 | 73647,73806 |
-| HT1 | 9270 | 78 | 85 | 58194,58280 |
-| HT2 | 10988 | 90 | 79 | 71267,71347 |
+| Owner | 9667 | 128 | 191 | 67683,67684 |
+| HT0 | 10611 | 124 | 159 | 73806,73806 |
+| HT1 | 9270 | 78 | 85 | 58279,58280 |
+| HT2 | 10988 | 90 | 79 | 71346,71347 |
 
 Use natural subtraction A−(n−257). For small proof terms compute
 choose by 257 successive exact divisions, checking

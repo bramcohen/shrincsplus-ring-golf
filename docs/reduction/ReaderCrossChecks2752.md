@@ -51,10 +51,9 @@ comparison uses 2^−98 for incomplete residues and 2^−79 as a
 common upper bound on all three HT collision-count tails, including
 HT1's 2^−85. No table entry v=87 is assumed.
 
-R2 as cited in WrittenCoverage uses [LocalRows §§2–3](Uniform2754WorkerThreeLocalRows.md)
-and ReaderFirstPass. That short predicate tests shortage and
-repeated retained values only. It does **not** include the bucket
-stop. Add the test once there as in IssueBuckets. The separate
+[LocalRows §§2–3](Uniform2754WorkerThreeLocalRows.md) now includes
+the SignerLog bucket stop and the HT0 integer comparison in §3.5.
+Use its strengthened nonshort hypothesis in ReaderFirstPass. The separate
 [LogCap root child bucket](Uniform2754WorkerThreeLogCap2752.md)
 already prices overflow at the enlarged lengths. When using that
 estimate for the same event one may restrict it to the shorter
