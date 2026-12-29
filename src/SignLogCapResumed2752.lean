@@ -20,6 +20,7 @@ variable {z : Site} {s t u : MachineState} {ps : List Word} {d : Word} {p : Plac
 
 structure AtScan (z : Site) (s : MachineState) (b : Bool) (y : Label)
     (ps : List Word) (d : Word) (xs : List Label) : Prop where
+  index : s.getReg .x13 = TopSeek.field s 24
   row : RootRow s b y
   zone : Zone z s
   loaded : Loaded z s b y ps d xs
@@ -29,7 +30,7 @@ theorem Live.scan (a : Live z s b y ps d xs) (zone : Zone z s) (h : Hash) :
     ∃ t, SignerLog.Scan.TargetStages.Issue.Prefix SignerLog.image h z.cut s t 19 ∧
       Reload s t ∧ AtScan z t b y ps d xs := by
   obtain ⟨v,path,get,load⟩ := a.load h
-  refine ⟨v,path,get,a.row.move get.same,zone.move get.same,load,?_⟩
+  refine ⟨v,path,get,get.index.trans get.same.bit.symm,a.row.move get.same,zone.move get.same,load,?_⟩
   rw [show Scan.cur v = Scan.cur s from congrArg (· + 28) get.node]
   exact a.bounds
 

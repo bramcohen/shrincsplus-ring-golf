@@ -112,6 +112,7 @@ structure Reload (s t : MachineState) : Prop extends Kept s t where
   node : t.getReg .x4 = s.getReg .x4
   opposite : t.getReg .x8 = other s
   active : t.getReg .x9 = draw s
+  index : t.getReg .x13 = field s 24
   bit : t.getReg .x14 = side (field s 24)
   current : t.getReg .x20 = TopSeek.first s (draw s) + ((field s 24 >>> (1 : Nat)) <<< (5 : Nat))
 
@@ -126,7 +127,7 @@ theorem reload (h : Hash) (pc : s.pc = z.seek) (rootEq : s.getReg .x4 = s.getReg
   have active : live s = true := bne_iff_ne.mpr cur
   refine ⟨t,((slice_run (installed z) (free z) (lead.trans run)).2.sound h).1,
     atCall,kids.toKept.trans row.toRow.toKept,?_,row.other.trans kids.partner,
-    row.draw.trans kids.drawn,row.side.trans kids.bit,?_⟩
+    row.draw.trans kids.drawn,row.step.trans kids.step,row.side.trans kids.bit,?_⟩
   · rw [row.frame,kids.frame,if_pos (by simp [active])]
   · rw [row.drawPtr,current,startAt,displacement,kids.drawn,kids.step]
     simp only [TopSeek.first,MachineState.getMem,kids.mem]
