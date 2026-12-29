@@ -78,12 +78,14 @@ theorem seek_prefix : (engine.take 65) = LogHeap.Seek.words .ht2 := by decide
 
 def part (i n : Nat) := (engine.drop i).take n
 
+-- Hash calls are words 95, 111 and 128; each block stops before its ECALL.
+
 shrincs_block orient := symRun {} (part 44 1) 0x1000 1
-shrincs_block leafLoad := symRun {} (part 65 31) 0x1000 31
-shrincs_block leafPad := symRun {} (part 96 16) 0x1000 16
+shrincs_block leafLoad := symRun {} (part 65 30) 0x1000 30
+shrincs_block leafPad := symRun {} (part 96 15) 0x1000 15
 shrincs_block leafLimbs := symRun {} (part 112 3) 0x1000 3
 shrincs_block rootPair := symRun {} (part 115 1) 0x1000 1
-shrincs_block pairLoad := symRun {} (part 116 13) 0x1000 13
+shrincs_block pairLoad := symRun {} (part 116 12) 0x1000 12
 shrincs_block pairLimbs := symRun {} (part 129 1) 0x1000 1
 shrincs_block build := symRun {} (part 130 27) 0x1000 27
 shrincs_block twinEnd := symRun {} (part 158 1) 0x1000 1
