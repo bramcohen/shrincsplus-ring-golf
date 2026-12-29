@@ -1,6 +1,6 @@
 import SignLogKeyLost2752
 import SignTopTokens
-import Uniform2752GiveUpMarks
+import Uniform2752MarkPartition
 
 /-! Condition on the mark of the two original root nodes, before narrowing.
 See SignLogMarkTail2752. -/
