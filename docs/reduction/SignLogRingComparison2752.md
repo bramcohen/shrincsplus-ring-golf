@@ -241,3 +241,20 @@ the full active source for the next row. Induct down from row 45 through
 row 2. The result includes the final buffer and each in-range selected
 triple. To use it for all records one must still supply the column and
 degree bounds for the requested serials.
+
+### Coverage of requested serials
+
+Start with an owner index below 2^d, for d from 4 to 6. At step j the
+current index is below both 2^(d+j) and 2,049. Doubling it and appending
+one bit produces a number below both 2^(d+j+1) and 4,098. Toggling the
+last bit stays within the same bounds. In either case one conditional
+subtraction of 2,049 gives a valid column. The halfword stores are exact
+since every reduced column fits in 16 bits.
+
+For the serial within a column, use the four digit bounds in each
+ordinary alphabet word. The first eight digits have maxima 7 and 6
+in groups of four. The next 24 have maximum 8, followed by 12 with
+maximum 7. The guard alphabet gives bounds 11 and 13 at indices 44
+and 45, and bounds its remaining byte at index 46 by 22. Row 45 runs
+through serial 35, covering the sibling digit and the guard digit plus
+13. The comparison only uses the individual bounds.
