@@ -1,7 +1,7 @@
 import SignLogHT3Route2752
 import SignLogHT3LivePrice2752
 import SignLogSlice2752
-import SignLogPathCalls2752
+import SignLogHeadTrace2752
 import SignLogUntilPrefix2752
 
 /-! See docs/reduction/SignLogHT3SliceTrace2752.md. -/
