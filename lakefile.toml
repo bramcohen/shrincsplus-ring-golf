@@ -4410,6 +4410,8 @@ globs = [
   "SignLogComplete2752",
   "SignLogCompleteRows2752",
   "SignLogCode2752",
+  "SignLogCapLive2752",
+  "SignLogCapRetry2752",
   "SignLogHT3OutputBit",
   "SignLogHT3OutputCounter",
   "SignLogHT3OutputPaid",

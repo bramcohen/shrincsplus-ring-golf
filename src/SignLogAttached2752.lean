@@ -9,8 +9,10 @@ statements are main's with `im` in place of `image`.
 
 * `Stores.save_run'`, `pay_run'`, `profile_run'`, `enter_decode'`, `decode'`, `to_attached'`,
   `attached_eq'`, `attached_frame'`, `decoded'`: main's lemmas, on `im`.
-* `Live.attached'`: main's `Live.attached`, selected by `selectPhys`. The entry to the tree walk
-  holds after 310 steps on `im`.
+* `Cap.Live.attached'`: main's `Live.attached` for the capped `Live` (`SignLogCapLive2752`),
+  selected by `selectPhys`. The entry to the tree walk holds after 310 steps on `im`. Main's
+  `AttachedEntry` is used with slot argument `k + 11`, so that its `paid` field reads
+  `paid + k = 15` with the capped image's 15 slots.
 * `AttachedOnly'`, `AttachedOnly'.paidOnly`: main's reduction of `PaidOnly` to the continuation at
   `0x1b48`, for `Live'`, `after'` and `selectPhys`.
 
@@ -295,7 +297,8 @@ variable {entry s t u : MachineState} {h : Hash} {n k : ℕ}
 open SaltWire (seed message block)
 open SaltWire.Machine (low high)
 
-private theorem Ready.salt (ready : Ready entry h (2^25 - (n+1)) s) (a : BitVec 256) :
+private theorem _root_.Alias29.U2752.SignerLog.Cap.Ready.salt
+    (ready : Alias29.U2752.SignerLog.Cap.Ready entry h (2^25 - (n+1)) s) (a : BitVec 256) :
     let salt := Loop.nonce (Loop.baseOf entry h) (2^25) n
     (reply s a).getMem 4104 = BitVec.ofNat 64 salt.val ∧
     (reply s a).getMem 4112 = BitVec.ofNat 64 (salt.val / 2^64) := by
@@ -320,11 +323,13 @@ private theorem Ready.salt (ready : Ready entry h (2^25 - (n+1)) s) (a : BitVec 
 
 
 /-- The actual visit prefix. The paid counter increment cannot wrap,
-including when there is no slot left for a retry. -/
-theorem Live.attached' (live : Live entry h mark inv (n+1) (k+1) st s)
+including when there is no slot left for a retry. On the capped image main's `AttachedEntry`
+is used with slot argument `k + 11`, so its `paid` field reads `paid + k = 15`. -/
+theorem _root_.Alias29.U2752.SignerLog.Cap.Live.attached'
+    (live : Alias29.U2752.SignerLog.Cap.Live entry h mark inv (n+1) (k+1) st s)
     (select : Phys.selectPhys mark st.1 a = some p)
     (pay : Paying s t (2^25 - (n+1)) a p) :
-    ∃ u, Steps im t 310 424 u ∧ AttachedEntry entry h s u n k a p := by
+    ∃ u, Steps im t 310 424 u ∧ AttachedEntry entry h s u n (k+11) a p := by
   have base := (pay.keep .x2 (by decide)).trans live.target.state
   obtain ⟨u,run,_,pc,ub,row,pair,bit,ix,paid,lo,hi⟩ := Stores.to_attached' pay.pc base
   have raw : t.getMem 4160 = a.extractLsb' 0 64 :=
@@ -349,7 +354,7 @@ def AttachedOnly' (entry : MachineState) (h : Hash) (mark : Mark) (inv : Invaria
   ∀ n k st s, Live' entry h mark inv (n+1) (k+1) st s →
     let a := h (SaltWire.index entry h (2^25 - (n+1)))
     ∀ p, Phys.selectPhys mark st.1 a = some p → 1 ≤ loop.charge n k st a ∧
-    ∀ u, AttachedEntry entry h s u n k a p →
+    ∀ u, AttachedEntry entry h s u n (k+11) a p →
       Piece im h (after' entry h mark inv n k (loop.visit n k st a)) u (loop.charge n k st a - 1)
 
 theorem AttachedOnly'.paidOnly {loop : PaidLoop St (BitVec 256)}
@@ -365,7 +370,7 @@ theorem AttachedOnly'.paidOnly {loop : PaidLoop St (BitVec 256)}
 
 #print axioms Stores.to_attached'
 #print axioms Stores.decoded'
-#print axioms Live.attached'
+#print axioms Alias29.U2752.SignerLog.Cap.Live.attached'
 #print axioms AttachedOnly'.paidOnly
 
 end Alias29.U2752.Signer.Scan

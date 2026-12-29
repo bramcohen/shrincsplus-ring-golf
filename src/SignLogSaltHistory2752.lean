@@ -5,14 +5,17 @@ import SignLogPaid2752
 On the redesigned image, follow a refreshed message digest to the next scan, final
 rejection test, or paid prologue. A bare target miss never needs a history premise.
 A match reads the coordinates, tests the row and pair, and consults the failure log
-only if both bitmap tests pass.
+only if both bitmap tests pass. On the capped image (`SignLogCapLive2752`) the next scan is
+at `0x1238` only while the next index is below the cap `limitOf s`; the model trace `issuedOf`
+does not see the cap, so `HistoryExit.issued` states the machine side with `limitOf s`.
 -/
 
 namespace Alias29.U2752.SignerLog.Scan
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Alias29.Contest Alias29.Contest.SaltWire
-open Alias29.U2752.Signer.Scan (Ready Frame Advanced Paying TargetReads advance tested)
+open Alias29.U2752.Signer.Scan (Frame Advanced Paying TargetReads)
+open Alias29.U2752.SignerLog.Cap (Ready advance tested limitOf)
 open Alias29.U2752.Signer.Scan.Bitmap (inv mem)
 open Alias29.U2752.Signer.Scan.Coordinates (Limits)
 open Alias29.U2752.SignerLog.Keys (LogInv)
@@ -43,13 +46,13 @@ x25 are back in place, including x28 to x30 after a history rejection. -/
 structure HistoryExit (s : MachineState) (i : ℕ) (mark : Mark) (fs : History Place)
     (a : BitVec 256) (t : MachineState) : Prop extends Advanced s t i a where
   route :
-    (selectPhys mark fs a = none ∧ t.pc = (if i+1 < 2^25 then 0x1238 else 0x136c) ∧
+    (selectPhys mark fs a = none ∧ t.pc = (if i+1 < limitOf s then 0x1238 else 0x136c) ∧
       Frame s (t.setReg .x25 (s.getReg .x25))) ∨
     ∃ p, selectPhys mark fs a = some p ∧ Paying s t i a p
 
 theorem HistoryExit.skip (out : HistoryExit s i mark fs a t)
     (miss : selectPhys mark fs a = none) :
-    t.pc = (if i+1 < 2^25 then 0x1238 else 0x136c) ∧
+    t.pc = (if i+1 < limitOf s then 0x1238 else 0x136c) ∧
       Frame s (t.setReg .x25 (s.getReg .x25)) := by
   rcases out.route with ⟨_, yes⟩ | ⟨_, hit, _⟩
   · exact yes
@@ -63,13 +66,16 @@ theorem HistoryExit.paying (out : HistoryExit s i mark fs a t)
     exact pay
 
 theorem HistoryExit.again (out : HistoryExit s i mark fs a t)
-    (ready : Ready entry g i s) (more : i+1 < 2^25) (miss : selectPhys mark fs a = none) :
+    (ready : Ready entry g i s) (more : i+1 < limitOf s) (miss : selectPhys mark fs a = none) :
     Ready entry g (i+1) t := by
   obtain ⟨pc, frame⟩ := out.skip miss
   have hd := frame.header ready.header
+  have lim : limitOf t = limitOf s := by
+    unfold limitOf
+    rw [out.outside _ Alias29.U2752.SignerLog.Cap.paid_out]
   exact ⟨pc.trans (if_pos more), ⟨hd.first,hd.m0,hd.m1,hd.m2,hd.m3,hd.pad⟩,
     (out.keep _ (by decide)).trans ready.lo, (out.keep _ (by decide)).trans ready.hi,
-    out.counter, (out.keep _ (by decide)).trans ready.limit⟩
+    out.counter, by rw [lim]; exact (out.keep _ (by decide)).trans ready.limit⟩
 
 /-- After a skip, the next digest can use the target premises from before this scan. -/
 theorem HistoryExit.next_reads {b : BitVec 256} (out : HistoryExit s i mark fs a t)
@@ -106,7 +112,10 @@ theorem pick_history (ready : Ready entry g i s) (live : i < 2^25)
       refine Eq.trans ?_ (exit.frame.regs r ?_)
       · cases r <;> first | rfl | exact absurd hr (by decide)
       · cases r <;> first | decide | exact absurd hr (by decide)
-    refine ⟨_, _, _, run, le_rfl, by decide, fun _ => rfl, adv, .inl ⟨?_, rfl, ?_⟩⟩
+    have apc : (advance t i).pc = (if i+1 < limitOf s then 0x1238 else 0x136c) := by
+      show (if i+1 < limitOf t then _ else _) = _
+      rw [Alias29.U2752.SignerLog.Cap.Frame.limitOf exit.frame]
+    refine ⟨_, _, _, run, le_rfl, by decide, fun _ => rfl, adv, .inl ⟨?_, apc, ?_⟩⟩
     · unfold selectPhys
       rw [picked]
       rfl
@@ -122,8 +131,9 @@ theorem pick_history (ready : Ready entry g i s) (live : i < 2^25)
     obtain ⟨j, d, v, run, le, cap, result⟩ := history' ready ok lim log picked
       (t := t.setPC 0x1378) rfl (exit.frame.setPC _) exit.memory
     rcases result with ⟨skip, pc, adv⟩ | ⟨hit, pay⟩
-    · have restore := restore_steps' pc live adv.counter ((adv.keep _ (by decide)).trans ready.limit)
-      have next : Advanced s (tested v (i+1)) i a := by
+    · have restore := restore_steps' pc live (Alias29.U2752.SignerLog.Cap.bound_le _) adv.counter
+        ((adv.keep _ (by decide)).trans ready.limit)
+      have next : Advanced s (tested v (i+1) (limitOf s)) i a := by
         refine ⟨adv.counter, ?_, adv.memory⟩
         intro r hr
         refine Eq.trans ?_ (adv.keep r hr)
@@ -168,7 +178,8 @@ theorem HistoryExit.issued {m : Message} {Out : Type}
     (visit : Salt → BitVec 256 → Place → OracleComp HashSpec (Stage ⊕ Out)) :
     let q := SaltWire.index entry (extend D ∅ x.1) (2^25 - (n+1))
     let tr := issuedOf (jobPhys mark visit) m (baseOf entry h) (2^25) h n fs
-    (selectPhys mark fs o.1 = none ∧ t.pc = (if 0 < n then 0x1238 else 0x136c) ∧ tr = [q]) ∨
+    (selectPhys mark fs o.1 = none ∧ t.pc = (if 2^25 - n < limitOf s then 0x1238 else 0x136c) ∧
+      tr = [q]) ∨
     ∃ p, selectPhys mark fs o.1 = some p ∧ Paying s t (2^25 - (n+1)) o.1 p ∧
       tr = q :: Uniform2752.Asked.calls h
         (visit (nonce (baseOf entry (extend D ∅ x.1)) (2^25) n) o.1 p) := by
@@ -176,7 +187,7 @@ theorem HistoryExit.issued {m : Message} {Out : Type}
   rcases out.route with ⟨miss, pc, _⟩ | ⟨p, hit, pay⟩
   · have skip : (jobPhys mark visit).select fs o.1 = none := miss
     rw [skip] at calls
-    simp only [show 2^25 - (n+1) + 1 < 2^25 ↔ 0 < n by omega] at pc
+    rw [show 2^25 - (n+1) + 1 = 2^25 - n by omega] at pc
     exact .inl ⟨miss, pc, calls⟩
   · have selected : (jobPhys mark visit).select fs o.1 = some p := hit
     rw [selected] at calls

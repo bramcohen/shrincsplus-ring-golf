@@ -47,7 +47,8 @@ theorem skip_frame (live : Live' entry h mark inv (n+1) (k+1) st s)
     loop.charge n k st o.1 = 1 ∧ loop.visit n k st o.1 = .skip next ∧
     ∃ u j c, SkipRun entry h mark inv n k st s u j c ∧
       (pick mark o.1 = none → j = 2 ∧ c = 2) ∧
-      (0 < n → Live' entry h mark inv n (k+1) next u) := by
+      (2^25 - n < Alias29.U2752.SignerLog.Cap.bound (15 - (k+1)) →
+        Live' entry h mark inv n (k+1) next u) := by
   intro q loop next
   have hn : n < 2^25 := live.1.fuel.2
   have answer : h q = o.1 := by
@@ -87,36 +88,43 @@ theorem skip_none_run (live : Live' entry h mark inv (n+1) (k+1) st s)
   obtain ⟨rfl, rfl⟩ := run.direct miss
   exact ⟨u,run⟩
 
-/-- Each skip charges one block, retains the history and spends no slot.
-The final three instructions reject without any additional query. -/
+/-- Each skip charges one block, retains the history and spends no slot. The scan rejects
+once the next index reaches the cap, after `d ≤ n+1` digest blocks; the final three
+instructions reject without any additional query. -/
 theorem skipped_suffix (live : Live' entry h mark inv (n+1) (k+1) st s)
     (records : Records inv)
     (miss : ∀ d, d < n+1 → selectPhys mark st.1
       (h (SaltWire.index entry h (2^25 - (d+1)))) = none) :
-    ∃ last j c, last.pc = 0x136c ∧ LogInv st.1 last ∧
+    ∃ last j c d, d ≤ n+1 ∧ last.pc = 0x136c ∧ LogInv st.1 last ∧
       (∀ p, Outside p → last.getMem p = s.getMem p) ∧
-      j ≤ 396 * (n+1) + 3 ∧ c ≤ 555 * (n+1) + 3 ∧
+      j ≤ 396 * d + 3 ∧ c ≤ 555 * d + 3 ∧
       ∀ fuel, evalWithAnswerFn h (Riscv.execute im (fuel+j) s) =
-        ⟨.failure,halt last,c,n+1⟩ := by
+        ⟨.failure,halt last,c,d⟩ := by
   induction n generalizing st s with
   | zero =>
     let a := h (SaltWire.index entry h (2^25 - (0+1)))
     have ht := Alias29.U2752.Signer.Plan.ticks_le a
     obtain ⟨t,j,c,run⟩ := skip_run live (fun _ _ => records) (miss 0 (by decide))
     obtain ⟨le,cap⟩ := run.bounded
-    exact ⟨t,75 + ticks a + j,234 + ticks a + c,run.last rfl,run.log live.2,run.outside,
-      by omega, by omega, run.rejected⟩
+    have stop : ¬ 2^25 - 0 < Alias29.U2752.SignerLog.Cap.bound (15 - (k+1)) := by
+      have := Alias29.U2752.SignerLog.Cap.bound_le (15 - (k+1))
+      omega
+    exact ⟨t,75 + ticks a + j,234 + ticks a + c,1,le_rfl,run.last stop,run.log live.2,run.outside,
+      by omega, by omega, run.rejected stop⟩
   | succ n ih =>
     let a := h (SaltWire.index entry h (2^25 - (n+1+1)))
     have ht := Alias29.U2752.Signer.Plan.ticks_le a
     obtain ⟨t,j,c,run⟩ := skip_run live (fun _ _ => records) (miss (n+1) (by omega))
     obtain ⟨le,cap⟩ := run.bounded
-    obtain ⟨last,i,b,pc,log,keep,hi,hb,tail⟩ :=
-      ih (run.again live.2 (by omega)) (fun d hd => miss d (by omega))
-    refine ⟨last,i + (72 + ticks a + j),231 + ticks a + c + b,pc,log,
-      fun p hp => (keep p hp).trans (run.outside p hp), by omega, by omega, fun fuel => ?_⟩
-    rw [← Nat.add_assoc, run.run, tail]
-    simp only [Execution.charge, Nat.add_comm 1, a]
+    by_cases more : 2^25 - (n+1) < Alias29.U2752.SignerLog.Cap.bound (15 - (k+1))
+    · obtain ⟨last,i,b,d,hd,pc,log,keep,hi,hb,tail⟩ :=
+        ih (run.again live.2 more) (fun d hd => miss d (by omega))
+      refine ⟨last,i + (72 + ticks a + j),231 + ticks a + c + b,d+1,by omega,pc,log,
+        fun p hp => (keep p hp).trans (run.outside p hp), by omega, by omega, fun fuel => ?_⟩
+      rw [← Nat.add_assoc, run.run, tail]
+      simp only [Execution.charge, Nat.add_comm 1, a]
+    · exact ⟨t,75 + ticks a + j,234 + ticks a + c,1,by omega,run.last more,run.log live.2,
+        run.outside, by omega, by omega, run.rejected more⟩
 
 #print axioms skip_frame
 #print axioms skip_none_run

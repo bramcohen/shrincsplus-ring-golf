@@ -7,13 +7,16 @@ import SignLogPaid2752
 
 * `wire`, `accepts`, `verify`: `Signer.IssueWire` on `images2752` (the same split-salt wire; the
   verifier image is unchanged).
-* `ready'`, `Visits'`: `Signer.Issuance.ready` and `Visits` with `Live'` (`Live` and the log
-  invariant `LogInv`), `select'` in place of `select`, and paths of `SignerLog.image`.
+* `ready'`, `Visits'`: `Signer.Issuance.ready` and `Visits` with `Live'` (the capped `Live` of
+  `SignLogCapLive2752` and the log invariant `LogInv`), `select'` in place of `select`, and paths
+  of `SignerLog.image`.
 * `reject`: the shared reject at `0x136c` on `SignerLog.image` as an `Issued.Path`.
 * `loop'`: `Issued.Loop images2752 wire h (SplitSalt.ask m) (accepts h m pk) (ready' z h P)
-  (2^25) 26` from the loader and `Visits'`. The scan call, route, skip and jump are
-  `SignLogRoute2752.call`/`route`, `SignLogSkip2752.skip'`/`jump'`; the history test is
-  `live_history'`, its miss branch `restore_steps'` with `Live.markedNext`. `LogInv` is kept on
+  (2^25) 15` from the loader and `Visits'`: fuel `2^25` absolute indices and the capped image's
+  15 paid slots. The scan call, route, skip and jump are `SignLogRoute2752.call`/`route`,
+  `SignLogSkip2752.skip'`/`jump'`; the history test is `live_history'`, its miss branch
+  `restore_steps'` with `Cap.Live.markedNext`. A skip or a history miss whose next index has
+  reached the cap ends in the shared reject (`Cap.Live.stop`, `Cap.Live.markedStop`). `LogInv` is kept on
   every non-paid successor because the log words are `Outside`.
 * `signing'`: `Issued.Signing images2752 …` from `loop'` and an entry path into `ready'`.
 
@@ -31,7 +34,8 @@ open Alias29.Contest.SaltWire
 open Uniform2752.Loop (nonce nonce_index baseOf)
 open Uniform2752.Digest (Mark Place pick)
 open Uniform2752.GiveUp (St)
-open Alias29.U2752.Signer.Scan (Live savedHistory Paying)
+open Alias29.U2752.Signer.Scan (savedHistory Paying)
+open Alias29.U2752.SignerLog.Cap (Live bound limitOf)
 open Alias29.U2752.Signer.Issuance (Stable Extra stable salt)
 open Alias29.U2752.SignerLog.History (im select')
 open Alias29.U2752.SignerLog.Keys (LogInv)
@@ -100,7 +104,7 @@ theorem reject {post : MachineState → Prop} (pc : s.pc = 0x136c) :
 /-- **The issue loop on the log image.** -/
 theorem loop' (loaded : Uniform2752.Loop.Loaded z m) (visits : Visits' z h m pk P) :
     Issued.Loop images2752 wire h (Issued.SplitSalt.ask m) (accepts h m pk)
-      (ready' z h P) (2^25) 26 := by
+      (ready' z h P) (2^25) 15 := by
   constructor
   · rintro n _ k _ done u ⟨mark, st, ⟨live, _⟩, _⟩
     have := live.fuel.1
@@ -122,16 +126,15 @@ theorem loop' (loaded : Uniform2752.Loop.Loaded z m) (visits : Visits' z h m pk 
   | none =>
     have atInc : t.pc = 0x1364 := by rw [pc, DigestGate.nextPC, picked]; rfl
     refine .steps (Alias29.U2752.SignerLog.Scan.skip' live.ready (by omega) atInc f) ?_
-    by_cases more : 0 < n
-    · have eq : stable (Alias29.U2752.Signer.Scan.advance t i) = stable u :=
+    by_cases more : 2^25 - n < bound (15 - (k+1))
+    · have eq : stable (Alias29.U2752.SignerLog.Cap.advance t i) = stable u :=
         funext fun p => f.mem p.val p.property
-      have logt : LogInv st.1 (Alias29.U2752.Signer.Scan.advance t i) :=
+      have logt : LogInv st.1 (Alias29.U2752.SignerLog.Cap.advance t i) :=
         Alias29.U2752.SignerLog.Keys.LogInv.frame log (fun j hj => by
           change t.getMem _ = _
           exact f.mem _ (Alias29.U2752.SignerLog.Scan.log_outside j hj))
       exact .next (.inl ⟨mark, _, ⟨live.more more f, logt⟩, eq.symm ▸ keep⟩)
-    · exact reject (show (Alias29.U2752.Signer.Scan.advance t i).pc = 0x136c from
-        if_neg (by unfold i; omega))
+    · exact reject (live.stop more f)
   | some place =>
     have atJump : t.pc = 0x1360 := by rw [pc, DigestGate.nextPC, picked]; rfl
     refine .steps (Alias29.U2752.SignerLog.Scan.jump' atJump) ?_
@@ -144,30 +147,29 @@ theorem loop' (loaded : Uniform2752.Loop.Loaded z m) (visits : Visits' z h m pk 
     · have ix : v.getReg .x25 = BitVec.ofNat 64 (2^25 - n) := by
         rw [adv.counter, show 2^25 - (n+1) + 1 = 2^25 - n by omega]
       refine .steps (Alias29.U2752.SignerLog.Scan.restore_steps' dest
-        (by omega : 2^25 - n ≤ 2^25) ix
+        (by omega : 2^25 - n ≤ 2^25) (Alias29.U2752.SignerLog.Cap.bound_le _) ix
         ((adv.keep .x26 (by decide)).trans live.ready.limit)) ?_
-      by_cases more : 0 < n
-      · have eq : stable (Alias29.U2752.Signer.Scan.tested v (2^25 - n)) = stable u :=
+      by_cases more : 2^25 - n < bound (15 - (k+1))
+      · have eq : stable (Alias29.U2752.SignerLog.Cap.tested v (2^25 - n) (limitOf u)) = stable u :=
           funext fun p => adv.outside p.val p.property
-        have logt : LogInv st.1 (Alias29.U2752.Signer.Scan.tested v (2^25 - n)) :=
+        have logt : LogInv st.1 (Alias29.U2752.SignerLog.Cap.tested v (2^25 - n) (limitOf u)) :=
           Alias29.U2752.SignerLog.Keys.LogInv.frame log (fun j hj => by
             change v.getMem _ = _
             exact adv.outside _ (Alias29.U2752.SignerLog.Scan.log_outside j hj))
         exact .next (.inl ⟨mark, _,
           ⟨live.markedNext more ix adv.keep adv.outside, logt⟩, eq.symm ▸ keep⟩)
-      · exact reject (show (Alias29.U2752.Signer.Scan.tested v (2^25 - n)).pc = 0x136c from
-          if_neg (by omega))
+      · exact reject (live.markedStop more v)
     · exact (visits n k mark st u ⟨live, log⟩ keep place hit v pay).bind
         fun _ result => .next (.inr result)
 
 /-- `Issued.Signing images2752` from an entry path into the first live scan and `Visits'`. -/
 theorem signing' {sk : SecretKey}
     (entry : Issued.Path h im True
-      (ready' (initialState images2752 .sign (sk,m)) h P (2^25) 26)
+      (ready' (initialState images2752 .sign (sk,m)) h P (2^25) 15)
       (initialState images2752 .sign (sk,m)))
     (loaded : Uniform2752.Loop.Loaded (initialState images2752 .sign (sk,m)) m)
     (visits : Visits' (initialState images2752 .sign (sk,m)) h m pk P) :
-    Issued.Signing images2752 wire h sk m (Issued.SplitSalt.ask m) (accepts h m pk) (2^25) 26 :=
+    Issued.Signing images2752 wire h sk m (Issued.SplitSalt.ask m) (accepts h m pk) (2^25) 15 :=
   ⟨_, entry, loop' loaded visits⟩
 
 #print axioms verify

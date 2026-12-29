@@ -3,7 +3,8 @@ import EvaluatedHashStep
 
 /-! The two skips of the signer with the failure log. Follow the ordinary
 instructions, the one digest HASH, and the branch back or through the final
-reject. The paid path is never needed. -/
+reject. The paid path is never needed. On the capped image (`SignLogCapLive2752`) the scan
+continues while the next index is below `bound (15 - (k+1))` and rejects otherwise. -/
 
 namespace Alias29.U2752.SignerLog.Scan
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
@@ -13,8 +14,8 @@ open Alias29.Contest hiding Outside
 open Alias29.SignRetry
 open Uniform2752 Uniform2752.GiveUp
 open Uniform2752.Digest (Mark Place pick)
-open Alias29.U2752.Signer.Scan (Frame reply advance tested Outside Invariant Records Live
-  TFixed atHash halt)
+open Alias29.U2752.Signer.Scan (Frame reply Outside Invariant Records TFixed atHash halt)
+open Alias29.U2752.SignerLog.Cap (advance tested Live bound limitOf)
 open Alias29.U2752.SignerLog.History (im)
 open Alias29.U2752.SignerLog.Keys (LogInv)
 open DigestGate (ticks)
@@ -32,8 +33,8 @@ structure SkipExit (entry : MachineState) (h : Hash) (mark : Mark) (inv : Invari
     (n k : ℕ) (st : St) (s u : MachineState) : Prop where
   counter : u.getReg .x25 = BitVec.ofNat 64 (2^25 - n)
   outside : ∀ x, Outside x → u.getMem x = s.getMem x
-  last : n = 0 → u.pc = 0x136c
-  more : 0 < n → Live entry h mark inv n (k+1)
+  last : ¬ 2^25 - n < bound (15 - (k+1)) → u.pc = 0x136c
+  more : 2^25 - n < bound (15 - (k+1)) → Live entry h mark inv n (k+1)
     (st.1, Function.update st.2 (Refresh.pos (2^25) n)
       (h (SaltWire.index entry h (2^25 - (n+1))))) u
 
@@ -56,7 +57,7 @@ private theorem skip_tail (l : Live' entry h mark inv (n+1) (k+1) st s) :
     have loc : t.pc = 0x1364 := by rw [pc, DigestGate.nextPC, picked]; rfl
     have run := skip' l.1.ready (by omega) loc f
     refine ⟨_, _, _, run, le_rfl, by decide, fun _ => ⟨rfl, rfl⟩,
-      ?_, f.mem, fun last => if_neg (by omega), fun more => l.1.more more f⟩
+      ?_, f.mem, fun last => l.1.stop last f, fun more => l.1.more more f⟩
     exact congrArg (BitVec.ofNat 64) ix
   | some p =>
     have loc : t.pc = 0x1360 := by rw [pc, DigestGate.nextPC, picked]; rfl
@@ -65,10 +66,10 @@ private theorem skip_tail (l : Live' entry h mark inv (n+1) (k+1) st s) :
         rfl (f.setPC _) mem
     rcases out with ⟨_, dest, adv⟩ | ⟨hit, _⟩
     · have counter : u.getReg .x25 = BitVec.ofNat 64 (2^25 - n) := by rw [adv.counter, ix]
-      have restore := restore_steps' dest (Nat.sub_le _ _) counter
-        ((adv.keep _ (by decide)).trans l.1.ready.limit)
+      have restore := restore_steps' dest (Nat.sub_le _ _) (Alias29.U2752.SignerLog.Cap.bound_le _)
+        counter ((adv.keep _ (by decide)).trans l.1.ready.limit)
       refine ⟨_, _, _, ((jump' loc).trans run).trans restore, by omega, by omega, ?_,
-        counter, adv.outside, fun last => if_neg (by omega),
+        counter, adv.outside, fun last => l.1.markedStop last u,
         fun more => l.1.markedNext more counter adv.keep adv.outside⟩
       simp
     · rw [Phys.select'_eq, miss] at hit
@@ -121,22 +122,24 @@ theorem skip_run (l : Live' entry h mark inv (n+1) (k+1) st s) :
       front, rest.execute, evalWithAnswerFn_map, charge_charge,
       show 142 + (89 + ticks a + c) = 231 + ticks a + c by omega]
 
-/-- A nonfinal skip advances only the counter and answer tape. -/
+/-- A skip below the cap advances only the counter and answer tape. -/
 theorem SkipRun.again (run : SkipRun entry h mark inv n k st s t j c)
-    (log : LogInv st.1 s) (more : 0 < n) :
+    (log : LogInv st.1 s) (more : 2^25 - n < bound (15 - (k+1))) :
     Live' entry h mark inv n (k+1)
       (st.1, Function.update st.2 (Refresh.pos (2^25) n)
         (h (SaltWire.index entry h (2^25 - (n+1))))) t :=
   ⟨run.more more, run.log log⟩
 
-/-- On the last digest the three remaining instructions add no further block. -/
-theorem SkipRun.rejected (run : SkipRun entry h mark inv 0 k st s t j c) :
-    let q := SaltWire.index entry h (2^25 - (0+1))
+/-- Once the next index reaches the cap the three remaining instructions add no further
+block. -/
+theorem SkipRun.rejected (run : SkipRun entry h mark inv n k st s t j c)
+    (stop : ¬ 2^25 - n < bound (15 - (k+1))) :
+    let q := SaltWire.index entry h (2^25 - (n+1))
     ∀ fuel, evalWithAnswerFn h (Riscv.execute im (fuel + (75 + ticks (h q) + j)) s) =
       ⟨.failure, halt t, 234 + ticks (h q) + c, 1⟩ := by
   intro q fuel
   rw [show fuel + (75 + ticks (h q) + j) = fuel + 3 + (72 + ticks (h q) + j) by omega,
-    run.run, failure' (run.last rfl)]
+    run.run, failure' (run.last stop)]
   simp only [Execution.charge]
   congr 1
   dsimp only [q]

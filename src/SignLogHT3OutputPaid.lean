@@ -16,5 +16,13 @@ theorem AttachedEntry.paid_after {entry u v : MachineState} {s : MachineState} {
   rw [out.frame 0x18d8 (by unfold HT3.Protected; decide)]
   exact hit.paid
 
+/-- The capped reading (`AttachedEntry` at slot argument `k + 11`, `SignLogAttached2752`). -/
+theorem AttachedEntry.paid_after_cap {entry u v : MachineState} {s : MachineState} {h : Hash}
+    {n k : ℕ} {a : BitVec 256} {p : Place} (hit : AttachedEntry entry h s u n (k+11) a p)
+    (out : HT3.Output p.2.2.2.val u v) : (v.getMem 0x18d8).toNat + k = 15 := by
+  have := hit.paid_after out
+  omega
+
 #print axioms AttachedEntry.paid_after
+#print axioms AttachedEntry.paid_after_cap
 end Alias29.U2752.SignerLog.Scan

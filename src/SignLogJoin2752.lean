@@ -1,8 +1,12 @@
 import SignHistoryRetry
 import SignLogPaid2752
+import SignLogCapRetry2752
 
-/-! The retry join at 0x1450 on the failure-log signer. The paid-slot test
-comes first. Only a continuing retry needs the saved state and history. -/
+/-! The retry join at 0x1450 on the capped failure-log signer
+(`docs/reduction/Uniform2754WorkerThreeLogCap2752.md` §2). The paid-slot test against 15 comes
+first. A continuing retry resumes through the cap helper at `0x3bd4` and continues only while the
+advanced index is below the cap of the incremented paid count (`SignLogCapRetry2752`). Only a
+continuing retry needs the saved state and history. -/
 namespace Alias29.U2752.SignerLog.Scan
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -12,7 +16,9 @@ open PaidSign (Piece)
 open Uniform2752 Uniform2752.GiveUp
 open Uniform2752.Digest (Mark Place)
 open Uniform2754.Calls.Digest (Stage)
-open Alias29.U2752.Signer.Scan
+open Alias29.U2752.Signer.Scan (Invariant Saved RetryWord savedHistory saved_iff Bitmap)
+open Alias29.U2752.SignerLog.Cap (Live ResumeData tested resumed atResume retryTarget limitOf
+  bound resumed_mem)
 open Alias29.U2752.SignerLog.History (im)
 open Alias29.U2752.SignerLog.Keys (LogInv)
 set_option autoImplicit false
@@ -23,90 +29,52 @@ attribute [local irreducible] SaltWire.index SaltWire.hide
 variable {entry s t : MachineState} {h : Hash} {mark : Mark} {inv : Invariant}
   {j n k : Nat} {st : St} {p : Place} {f : Stage}
 
-private theorem retry_at' : CodeAt im 0x1450 retryCode :=
-  CodeAt.of_take (by decide) (by decide) (by decide) rfl
-
-private theorem resume_at' : CodeAt im 0x11cc resumeCode :=
-  CodeAt.of_take (by decide) (by decide) (by decide) rfl
-
 /-- Check PAID before reading the saved counter or restoring the packet. -/
 theorem slot_steps' (pc : s.pc = 0x1450) (state : s.getReg .x2 = 0x18d0) :
-    Steps im s 3 3 (retryTarget s) := by
-  have ok : slots.res.obligs s := by
-    change accessValid (s.getReg .x2 + 8) 8 = true
-    rw [state]
-    decide
-  have run : Steps im s 2 2 (loadedPaid s) := symRun_sound slots retry_at' s pc ok
-  let v := loadedPaid s
-  have op : fetch im v = some (.base (.BGEU .x6 .x7 (BitVec.ofInt 13 (-236)))) :=
-    (CodeAt.fetch_at retry_at' 2 _ rfl v rfl).trans rfl
-  have lt : (v.getReg .x6).ult (v.getReg .x7) = true ↔ (s.getMem 0x18d8).toNat < 26 := by
-    change (s.getMem (s.getReg .x2 + 8)).ult 26 = true ↔ _
-    rw [state, BitVec.ult, decide_eq_true_eq]
-    rfl
-  have step : ordinaryStep v (.base (.BGEU .x6 .x7 (BitVec.ofInt 13 (-236)))) =
-      some (retryTarget s) := by
-    simp only [ordinaryStep, memoryArgumentsValid, memAccess, execInstrBr, if_true, lt,
-      show v.pc = 0x1458 from rfl, retryTarget]
-    by_cases more : (s.getMem 0x18d8).toNat < 26
-    · rw [if_neg (not_not.mpr more), if_pos more]; rfl
-    · rw [if_pos more, if_neg more]; rfl
-  exact run.trans (.step op step (.refl _))
+    Steps im s 3 3 (retryTarget s) :=
+  Alias29.U2752.SignerLog.Cap.slot_steps pc state
 
-private theorem slot_more' (pc : s.pc = 0x1450) (state : s.getReg .x2 = 0x18d0)
-    (more : (s.getMem 0x18d8).toNat < 26) : Steps im s 4 4 (atResume s) := by
-  let v := retryTarget s
-  have vp : v.pc = 0x145c := if_pos more
-  have jump : fetch im v = some (.base (.JAL .x0 (BitVec.ofInt 21 (-656)))) :=
-    (CodeAt.fetch_at retry_at' 3 _ rfl v vp).trans rfl
-  have step : ordinaryStep v (.base (.JAL .x0 (BitVec.ofInt 21 (-656)))) =
-      some (v.setPC (v.pc + signExtend21 (BitVec.ofInt 21 (-656)))) := rfl
-  rw [vp] at step
-  exact (slot_steps' pc state).trans (.step jump step (.refl _))
-
-/-- With a slot left, resume and restore reach the shared salt test. -/
+/-- With a slot left, resume and restore reach the shared salt test against the cap. -/
 theorem retry_steps' (pc : s.pc = 0x1450) (state : s.getReg .x2 = 0x18d0)
-    (more : (s.getMem 0x18d8).toNat < 26) (bound : j ≤ 2^25)
+    (more : (s.getMem 0x18d8).toNat < 15) (bound : j ≤ 2^25)
     (ix : s.getMem 0x18d0 = BitVec.ofNat 64 j) :
-    Steps im s 32 32 (tested (resumed (atResume s)) j) := by
-  let v := atResume s
-  have ok : resume.res.obligs v := by
-    change accessValid (v.getReg .x2 + 0) 8 = true ∧
-      accessValid (v.getReg .x2 + 24) 8 = true ∧ accessValid (v.getReg .x2 + 16) 8 = true
-    rw [show v.getReg .x2 = 0x18d0 from state]
-    decide
-  have run : Steps im v 21 21 (resumed v) := symRun_sound resume resume_at' v rfl ok
-  have counter : (resumed v).getReg .x25 = BitVec.ofNat 64 j := by
-    change s.getMem (s.getReg .x2) = _
-    rw [state, ix]
-  exact (slot_more' pc state more).trans (run.trans (restore_steps' rfl bound counter rfl))
+    Steps im s 37 37 (tested (resumed (atResume s)) j (limitOf s)) :=
+  Alias29.U2752.SignerLog.Cap.retry_steps pc state more bound ix
 
-def retryBound (n k : Nat) : Nat := if 0 < k then (if 0 < n then 32 else 35) else 6
+def retryBound (n k : Nat) : Nat :=
+  if 0 < k then (if 2^25 - n < bound (15 - k) then 37 else 40) else 6
 
-/-- No HASH on any path. The last paid slot needs no index, and the last
-salt needs no live data or history. A continuing retry preserves the log. -/
+/-- No HASH on any path. The last paid slot needs no index, and a retry at the cap needs no live
+data or history. A continuing retry preserves the log. -/
 theorem retry_segment' (pc : s.pc = 0x1450) (state : s.getReg .x2 = 0x18d0)
-    (paid : (s.getMem 0x18d8).toNat + k = 26)
+    (paid : (s.getMem 0x18d8).toNat + k = 15)
     (ix : 0 < k → s.getMem 0x18d0 = BitVec.ofNat 64 (2^25 - n))
-    (data : 0 < k → 0 < n → n ≤ 2^25 ∧ ResumeData entry h mark inv n k st s ∧ LogInv st.1 s) :
+    (data : 0 < k → 2^25 - n < bound (15 - k) →
+      n ≤ 2^25 ∧ ResumeData entry h mark inv n k st s ∧ LogInv st.1 s) :
     FixedSegment im h (after' entry h mark inv n k (.retry st)) s 0 (retryBound n k) := by
   unfold retryBound
+  have lim : limitOf s = bound (15 - k) := by
+    unfold limitOf
+    rw [show (s.getMem 0x18d8).toNat = 15 - k by omega]
   by_cases hk : 0 < k
   · rw [if_pos hk]
     have run := retry_steps' pc state (by omega) (Nat.sub_le _ _) (ix hk)
-    by_cases hn : 0 < n
+    by_cases hn : 2^25 - n < bound (15 - k)
     · rw [if_pos hn]
       obtain ⟨upper,d,log⟩ := data hk hn
-      have logt : LogInv st.1 (tested (resumed (atResume s)) (2^25 - n)) := by
+      have cap := Alias29.U2752.SignerLog.Cap.bound_le (15 - k)
+      have logt : LogInv st.1 (tested (resumed (atResume s)) (2^25 - n) (limitOf s)) := by
         apply log.frame
         intro i hi
         apply resumed_mem (atResume s)
         right
         rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega)]
         omega
-      exact .steps run (.next ⟨d.live state (fun _ => rfl) paid (ix hk) ⟨hn,upper⟩ hk, logt⟩)
+      exact .steps run (.next ⟨d.live state (fun _ => rfl) paid (ix hk) ⟨by omega, upper⟩ hk hn,
+        logt⟩)
     · rw [if_neg hn]
-      have done : (tested (resumed (atResume s)) (2^25 - n)).pc = 0x136c := if_neg (by omega)
+      have done : (tested (resumed (atResume s)) (2^25 - n) (limitOf s)).pc = 0x136c :=
+        if_neg (by rw [lim]; exact hn)
       refine .steps (o := 3) run ?_
       exact (reject' (h := h) done).bind (b' := 0) (o' := 0) (fun _ no => no.elim)
   · rw [if_neg hk]
@@ -118,7 +86,7 @@ theorem retry_segment' (pc : s.pc = 0x1450) (state : s.getReg .x2 = 0x18d0)
 representations and the surviving words of the original scan. -/
 theorem Live'.retryJoin (live : Live' entry h mark (savedHistory entry h) (n+1) (k+1) st s)
     (pc : t.pc = 0x1450) (state : t.getReg .x2 = 0x18d0)
-    (paid : (t.getMem 0x18d8).toNat + k = 26)
+    (paid : (t.getMem 0x18d8).toNat + k = 15)
     (ix : 0 < k → t.getMem 0x18d0 = BitVec.ofNat 64 (2^25 - n))
     (keep : ∀ a, RetryWord a → t.getMem a = s.getMem a)
     (ok : Bitmap.inv ((p,f)::st.1) (Bitmap.mem t)) (log : LogInv ((p,f)::st.1) t) :
@@ -131,7 +99,7 @@ theorem Live'.retryJoin (live : Live' entry h mark (savedHistory entry h) (n+1) 
   have bound := live.1.fuel.2
   have d : Saved entry h t := (saved_iff.mp live.1.tables).1.keep keep
   refine ⟨by omega, ⟨?_, ?_, d.message, d.lo, d.hi, ?_, ?_, ?_⟩, log⟩
-  · change ((p,f)::st.1).length + k = 26
+  · change ((p,f)::st.1).length + k = 15
     rw [List.length_cons]
     have := live.1.length
     omega

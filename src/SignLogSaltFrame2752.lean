@@ -1,6 +1,7 @@
 import Uniform2752IssuedFrame
 import SignLogImage2752
 import SignGateHash
+import SignLogRoute2752
 
 /-!
 The first request of a refreshed attempt on the redesign image. The scan starts at 0x1238.
@@ -15,7 +16,8 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Contest Alias29.Contest.SaltWire
 open Alias29.Contest.SaltWire.Machine.Example (scanCode)
-open Alias29.U2752.Signer.Scan (Ready copied prepare atHash reply)
+open Alias29.U2752.Signer.Scan (copied prepare atHash reply)
+open Alias29.U2752.SignerLog.Cap (Ready)
 open Alias29.U2752.SignLoop.Counter (TPrefix)
 open Uniform2752 Uniform2752.Refresh
 open Uniform2752.Loop (Job History issuedOf nonce baseOf)

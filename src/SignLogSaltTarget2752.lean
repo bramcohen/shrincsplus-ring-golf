@@ -13,7 +13,8 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Contest Alias29.Contest.SaltWire
-open Alias29.U2752.Signer.Scan (Ready Frame reply parsed TargetReads targetLookup
+open Alias29.U2752.SignerLog.Cap (Ready)
+open Alias29.U2752.Signer.Scan (Frame reply parsed TargetReads targetLookup
   targetCode target_run_at)
 open Alias29.U2752.SignLoop.Counter (TPrefix)
 open Uniform2752.Digest (Mark pick)

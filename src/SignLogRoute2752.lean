@@ -1,3 +1,4 @@
+import SignLogCapLive2752
 import SignLogHistory2752
 import SignGateRoute
 
@@ -47,7 +48,7 @@ theorem test_at' : CodeAt im 0x1358 DigestGate.test := CodeAt.sub body_at' 72 2 
 
 variable {s t entry : MachineState} {i : Nat} {h : Hash} {mark : Mark}
 
-theorem call (ready : Ready entry h i s) :
+theorem call (ready : Alias29.U2752.SignerLog.Cap.Ready entry h i s) :
     Call im s (atHash s) 12 12 (Alias29.Contest.SaltWire.index entry h i) := by
   have first : fetch im s = some (.base (.ADDI .x18 .x25 0)) :=
     (CodeAt.fetch_at copy_at' 0 _ rfl s ready.pc).trans rfl
@@ -64,7 +65,7 @@ theorem call (ready : Ready entry h i s) :
   exact ⟨.step first rfl run.prep, run.atHash, run.one, run.dst⟩
 
 /-- The 36 ordinary instructions after the hash need 54 cycles. -/
-theorem parse (ready : Ready entry h i s) (a : BitVec 256) :
+theorem parse (ready : Alias29.U2752.SignerLog.Cap.Ready entry h i s) (a : BitVec 256) :
     Steps im (reply s a) 36 54 (parsed s a) ∧
     (parsed s a).pc = 0x12fc ∧ DigestGate.Parsed a (parsed s a) ∧
     Frame s (parsed s a) := by
@@ -188,7 +189,7 @@ theorem target_run {s : MachineState} {a : BitVec 256} {mark : Mark}
 
 /-- After both comparisons the unmatched branch is at the counter
 increment. The matched one is at the jump to the coordinates call. -/
-theorem route (r : Ready entry h i s) (target : TargetReady s mark) (a : BitVec 256) :
+theorem route (r : Alias29.U2752.SignerLog.Cap.Ready entry h i s) (target : TargetReady s mark) (a : BitVec 256) :
     ∃ t, Steps im (reply s a) (59 + ticks a) (89 + ticks a) t ∧
       t.pc = nextPC 0x1358 mark a ∧ Frame s t ∧
       ∀ p, t.getMem p = (reply s a).getMem p := by
@@ -207,3 +208,16 @@ theorem route (r : Ready entry h i s) (target : TargetReady s mark) (a : BitVec 
 #print axioms route
 
 end Alias29.U2752.Signer.Scan.Log
+
+namespace Alias29.U2752.SignerLog.Cap
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open Alias29.Contest.SaltWire.Machine
+
+/-- `Ready.call` for the capped `Ready`, so that `ready.call` keeps its meaning. -/
+theorem Ready.call {s entry : MachineState} {i : Nat} {h : Hash} (ready : Ready entry h i s) :
+    Call Alias29.U2752.SignerLog.History.im s (Alias29.U2752.Signer.Scan.atHash s) 12 12
+      (Alias29.Contest.SaltWire.index entry h i) :=
+  Alias29.U2752.Signer.Scan.Log.call ready
+
+end Alias29.U2752.SignerLog.Cap

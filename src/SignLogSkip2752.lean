@@ -7,9 +7,9 @@ The skip successor when the pick is `none`, on `SignerLog.image` (the referee's 
 `live_history'` covers only `pick = some`).
 
 * `exit_at'`: main's six exit words at `0x1360` are installed on the redesign image.
-* `skip'`: main's `Ready.skip` on the redesign image. From the unmatched branch at `0x1364` the
-  counter increment and the budget test reach `advance t i`, the next scan at `0x1238`, or the
-  shared reject at `0x136c` on the last digest.
+* `skip'`: main's `Ready.skip` on the capped image (`Cap.skip`). From the unmatched branch at
+  `0x1364` the counter increment and the test against the cap reach the capped `advance t i`, the
+  next scan at `0x1238`, or the shared reject at `0x136c` once the next index reaches the cap.
 * `skip_none'`: the pick-`none` successor. Starting from the state `t` after the scan (`0x1364`,
   `Frame s t`, reply memory), two steps reach `advance t i`. The memory is that of `t`, so the
   failed history `fs` keeps `LogInv` and the bitmap invariant, the history is unchanged, and the
@@ -29,7 +29,8 @@ namespace Alias29.U2752.SignerLog.Scan
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.U2752.Signer.Scan (Ready Frame reply reply_frame Outside advance exitCode)
+open Alias29.U2752.Signer.Scan (Frame reply reply_frame Outside exitCode)
+open Alias29.U2752.SignerLog.Cap (Ready advance)
 open Alias29.U2752.SignerLog.History (im select')
 open Alias29.U2752.SignerLog.Keys (LogInv)
 open Uniform2752.Digest (Mark Place)
@@ -44,38 +45,11 @@ variable {entry s t : MachineState} {h : Hash} {i : ℕ} {mark : Mark} {a : BitV
 theorem exit_at' : CodeAt im 0x1360 exitCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-/-- **`Ready.skip` on the redesign image.** -/
-theorem skip' (ready : Ready entry h i s) (live : i < 2^25) (pc : t.pc = 0x1364) (f : Frame s t) :
-    Steps im t 2 2 (advance t i) := by
-  let v := execInstrBr t (.ADDI .x25 .x25 1)
-  have plus : fetch im t = some (.base (.ADDI .x25 .x25 1)) :=
-    (CodeAt.fetch_at exit_at' 1 _ rfl t pc).trans rfl
-  have vp : v.pc = 0x1368 := congrArg (· + 4) pc
-  have op : fetch im v = some (.base (.BLTU .x25 .x26 (BitVec.ofInt 13 (-304)))) :=
-    (CodeAt.fetch_at exit_at' 2 _ rfl v vp).trans rfl
-  have val : t.getReg .x25 + 1 = BitVec.ofNat 64 (i+1) := by
-    rw [f.regs _ (by decide), ready.ix, BitVec.ofNat_add]
-    rfl
-  have inc : v.getReg .x25 = BitVec.ofNat 64 (i+1) := val
-  have bound : v.getReg .x26 = 2^25 := (f.regs _ (by decide)).trans ready.limit
-  have step : ordinaryStep v (.base (.BLTU .x25 .x26 (BitVec.ofInt 13 (-304)))) =
-      some (advance t i) := by
-    by_cases go : i+1 < 2^25
-    · have lt : (v.getReg .x25).ult (v.getReg .x26) = true := by
-        rw [BitVec.ult, decide_eq_true_eq, inc, bound, BitVec.toNat_ofNat,
-          Nat.mod_eq_of_lt (by omega : i+1 < 2^64)]
-        exact go
-      simp only [ordinaryStep, memoryArgumentsValid, memAccess, execInstrBr, if_true, lt, vp,
-        advance, if_pos go, ← val]
-      rfl
-    · have lt : (v.getReg .x25).ult (v.getReg .x26) = false := by
-        rw [BitVec.ult, decide_eq_false_iff_not, inc, bound, BitVec.toNat_ofNat,
-          Nat.mod_eq_of_lt (by omega : i+1 < 2^64)]
-        exact go
-      simp only [ordinaryStep, memoryArgumentsValid, memAccess, execInstrBr, if_true, lt, vp,
-        advance, if_neg go, ← val]
-      rfl
-  exact .step plus rfl (.step op step (.refl _))
+/-- **`Ready.skip` on the capped image** (`Cap.skip`): the test at `0x1368` is against the cap
+`limitOf t`. The bound `live` is kept for the callers' sake. -/
+theorem skip' (ready : Ready entry h i s) (_live : i < 2^25) (pc : t.pc = 0x1364) (f : Frame s t) :
+    Steps im t 2 2 (advance t i) :=
+  Alias29.U2752.SignerLog.Cap.skip ready pc f
 
 /-- **The pick-`none` successor.** -/
 theorem skip_none' (ready : Ready entry h i s)

@@ -1,3 +1,4 @@
+import SignLogCapLive2752
 import SignLogHistory2752
 import SignLogAppend2752
 import SignHistoryPath
@@ -24,7 +25,8 @@ namespace Alias29.U2752.SignerLog.Scan
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.U2752.Signer.Scan (Ready Frame reply reply_frame Outside Advanced Arguments
+open Alias29.U2752.SignerLog.Cap (Ready)
+open Alias29.U2752.Signer.Scan (Frame reply reply_frame Outside Advanced Arguments
   stableRegs advanceMarked)
 open Alias29.U2752.Signer.Scan.Bitmap (addr3 addr2 mask)
 open Alias29.U2752.SignerLog.History (im select' select'_some check')
@@ -207,7 +209,7 @@ theorem history' (ready : Ready entry h i s)
 /-- **`Live.history` on the redesign image**, in main's form: the same hypotheses plus the log
 invariant `LogInv st.1 s`, and `select'` in place of `select`. -/
 theorem live_history' {n k : ℕ} {inv : Alias29.U2752.Signer.Scan.Invariant} {st : Uniform2752.GiveUp.St}
-    (live : Alias29.U2752.Signer.Scan.Live entry h mark inv (n+1) (k+1) st s)
+    (live : Alias29.U2752.SignerLog.Cap.Live entry h mark inv (n+1) (k+1) st s)
     (record : Alias29.U2752.Signer.Scan.Records inv) (log : LogInv st.1 s)
     (picked : Uniform2752.Digest.pick mark a = some place) (pc : t.pc = 0x1378) (f : Frame s t)
     (mem : ∀ p, t.getMem p = (reply s a).getMem p) :

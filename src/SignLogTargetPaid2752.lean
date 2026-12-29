@@ -92,18 +92,18 @@ theorem Continuation.paid (work : Continuation sk m h T mark inv) :
 
 theorem Continuation.paths (work : Continuation sk m h T mark inv)
     (record : Records inv) (fee : T.skip = 1)
-    (front : Piece image h (Live' (entry sk m) h mark inv (2^25) 26 ([],fun _ => 0))
+    (front : Piece image h (Live' (entry sk m) h mark inv (2^25) 15 ([],fun _ => 0))
       (entry sk m) T.setup) :
     LocalPaths' (entry sk m) h m T mark (visit sk m) :=
   ⟨inv,front,work.paid.marked record (loaded sk m) fee⟩
 
 theorem Continuation.bound (work : Continuation sk m h T mark inv)
     (record : Records inv) (fee : T.skip = 1)
-    (front : Piece image h (Live' (entry sk m) h mark inv (2^25) 26 ([],fun _ => 0))
+    (front : Piece image h (Live' (entry sk m) h mark inv (2^25) 15 ([],fun _ => 0))
       (entry sk m) T.setup) (fuel : ℕ) :
     let z := entry sk m
     (evalWithAnswerFn h (Riscv.execute image fuel z)).compressions ≤
-      count z h (2^25) 26 (bridgePhys T mark (visit sk m) m z (SaltWire.hide z h)) :=
+      count z h (2^25) 15 (bridgePhys T mark (visit sk m) m z (SaltWire.hide z h)) :=
   (work.paths record fee front).bound (loaded sk m) fee fuel
 
 end

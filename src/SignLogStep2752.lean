@@ -7,13 +7,14 @@ Main's `Live.step` (`SignGatePaid`) on `SignerLog.image`.
 
 * `segment'`: main's `Ready.segment` on `im`, from `SignLogRoute2752.call` and `.route`.
 * `reject'`: the shared three-instruction reject at `0x136c` on `im`.
-* `Live'`, `after'`: main's `Live` and `after` with the log invariant `LogInv st.1 s` added.
+* `Live'`, `after'`: the capped `Live` (`SignLogCapLive2752`: 15 slots, absolute index below
+  `bound (15 - k)`) and main's `after` with the log invariant `LogInv st.1 s` added.
 * `Marked'`: main's `Marked` with `Piece im`, `Live'`, `after'` and the redesign's loop
   `bridgePhys` (`SignLogLoop2752`). This is the paid-branch hypothesis.
 * `step'`: main's `Live.step` on `im` for `bridgePhys`. A live scan state pays the digest block. On
   `pick = none` it skips to the next live state, with `LogInv` kept since the log words are
-  `Outside`, or rejects on the last digest. On `pick = some` it jumps to `0x1378` and continues by
-  `Marked'`. Main's `Live.more` holds unchanged because it names no image.
+  `Outside`, or rejects once the next index reaches the cap. On `pick = some` it jumps to `0x1378` and continues by
+  `Marked'`. The capped `Live.more` and `Live.stop` name no image.
 
 Of the paid path, only `Marked'` is left as a hypothesis.
 -/
@@ -28,7 +29,8 @@ open PaidSign (Piece)
 open Uniform2752 Uniform2752.GiveUp
 open Uniform2754.Calls.Digest (Stage)
 open Uniform2752.Digest (Mark Place pick)
-open Alias29.U2752.Signer.Scan (Ready Frame reply advance Live Invariant after halt TargetReady)
+open Alias29.U2752.Signer.Scan (Frame reply Invariant halt TargetReady)
+open Alias29.U2752.SignerLog.Cap (Ready advance Live bound)
 open Alias29.U2752.SignerLog.History (im)
 open Alias29.U2752.SignerLog.Keys (LogInv)
 set_option maxRecDepth 20000
@@ -132,9 +134,9 @@ theorem step' (l' : Live' entry h mark inv (n+1) (k+1) st s) (loaded : Loop.Load
         exact (Alias29.U2752.Signer.Scan.reply_frame s a).mem _ (log_outside j hj))
     have atInc : t.pc = 0x1364 := by rw [pc, DigestGate.nextPC, picked]; rfl
     have run := skip' l.ready live atInc f
-    by_cases more : 0 < n
+    by_cases more : 2^25 - n < bound (15 - (k+1))
     · exact ⟨_, .steps run (.next ⟨l.more more f, logt⟩)⟩
-    · have atEnd : (advance t i).pc = 0x136c := if_neg (by unfold i; omega)
+    · have atEnd : (advance t i).pc = 0x136c := l.stop more f
       have done := reject' (h := h) atEnd
       refine ⟨5, .steps (o := 3) run ?_⟩
       exact done.bind (b' := 0) (o' := 0) (fun _ no => no.elim)

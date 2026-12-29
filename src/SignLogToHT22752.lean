@@ -39,10 +39,11 @@ theorem ht2_band (hit : AttachedEntry entry h s u n k a p) (out : HT3.Output p.2
   · refine ⟨?_, ?_, .inr (by omega)⟩ <;> rintro rfl <;> exact absurd range (by decide)
 
 /-- The intermediate decoder state and the parameters passed to HT2.
-`ht3_saved` reads the packed coordinate, salt and digest from the last state. -/
+`ht3_saved` reads the packed coordinate, salt and digest from the last state. The attached
+entry carries slot argument `k + 11` (the capped image's 15 slots, `SignLogAttached2752`). -/
 structure HT2Entry (entry : MachineState) (h : Hash) (st : St) (s u v : MachineState)
     (n k : ℕ) (a : BitVec 256) (p : Place) : Prop where
-  decoded : AttachedEntry entry h s u n k a p
+  decoded : AttachedEntry entry h s u n (k+11) a p
   output : HT3.Output p.2.2.2.val u v
   path : HT3.PathFrame u v
   log : LogInv st.1 v
