@@ -6082,6 +6082,8 @@ globs = [
   "Uniform2752InteriorBandEdges",
   "Uniform2752InteriorBandEleven",
   "Uniform2752InteriorBandEmbeddings",
+  "Uniform2752InteriorBandEncoded",
+  "Uniform2752InteriorBandEncodedCover",
   "Uniform2752InteriorBandEncoding",
   "Uniform2752InteriorBandEndCheck",
   "Uniform2752InteriorBandEnds",
