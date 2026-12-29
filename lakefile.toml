@@ -7292,6 +7292,7 @@ globs = [
   "Uniform2752LargePortTotals",
   "Uniform2752LargeRetained",
   "Uniform2752LargeSweep",
+  "Uniform2752LargeSweepAssembly",
   "Uniform2752LargeSweepBudget",
   "Uniform2752LargeSweepCrossing",
   "Uniform2752LargeSweepEncoding",
