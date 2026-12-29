@@ -6598,6 +6598,8 @@ globs = [
   "Uniform2752InteriorBandTicks_q8",
   "Uniform2752InteriorBandTicks_q9",
   "Uniform2752InteriorBandTie",
+  "Uniform2752InteriorBandTraceMark",
+  "Uniform2752InteriorBandTracePay",
   "Uniform2752InteriorBandTraces",
   "Uniform2752InteriorBandTransform",
   "Uniform2752InteriorBandTransport",
