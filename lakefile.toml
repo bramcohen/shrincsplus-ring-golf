@@ -2774,6 +2774,7 @@ globs = [
   "HT3LivePairWordsRightHigh",
   "HT3LivePairWordsRightLow",
   "HT3LivePairWordsTree",
+  "HT3LiveParentFieldsAfterZeroStart",
   "HT3LiveRefillRetryLeftFinish",
   "HT3LiveRefillRetryLeftStart",
   "HT3LiveRefilledRun",
