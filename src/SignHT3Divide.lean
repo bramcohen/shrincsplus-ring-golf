@@ -22,6 +22,13 @@ shrincs_block scale := symRun {} (part 48 8) 0x1c08 8
 theorem divide_at : CodeAt image 0x151c CODE_divmod_128_64 :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
+/-- The two code windows fetched during the HT3 walk, up to the call to HT2. -/
+structure WalkCode (im : Image) : Prop where
+  walk : CodeAt im 0x1b48 code
+  div : CodeAt im 0x151c CODE_divmod_128_64
+
+theorem walkCode : WalkCode image := ⟨code_at, divide_at⟩
+
 def regs (s : MachineState) :=
   (s.getReg .x2, s.getReg .x17, s.getReg .x19, s.getReg .x20, s.getReg .x21, s.getReg .x22)
 
@@ -59,10 +66,11 @@ private theorem mode_result (s : MachineState) :
   simp only [beq_iff_eq]
   rfl
 
-private theorem adjust {f : Word}
+private theorem adjust {im : Image} (block : CodeAt im 0x1b48 code)
+    {f : Word}
     (pc : s.pc = if f = 0 then 0x1c00 else 0x1bf4)
     (flag : s.getReg .x23 = f) :
-    ∃ t n, Steps image s n n t ∧ n ≤ 3 ∧ t.pc = 0x1c00 ∧ regs t = regs s ∧ t.mem = s.mem ∧
+    ∃ t n, Steps im s n n t ∧ n ≤ 3 ∧ t.pc = 0x1c00 ∧ regs t = regs s ∧ t.mem = s.mem ∧
     t.getReg .x10 = s.getReg .x10 ∧
     t.getReg .x11 = (if f = 0 then s.getReg .x11 else (s.getReg .x11 <<< (8 : Nat)) >>> (8 : Nat)) ∧
     t.getReg .x12 = s.getReg .x12 ∧ t.getReg .x23 = f ∧
@@ -71,32 +79,34 @@ private theorem adjust {f : Word}
   · rw [if_pos fast] at pc ⊢
     exact ⟨s,0,.refl _,by decide,pc,rfl,rfl,rfl,rfl,rfl,flag,fun h => (h fast).elim⟩
   · rw [if_neg fast] at pc ⊢
-    have b : CodeAt image 0x1bf4 (part 43 3) := CodeAt.sub code_at 43 3 (by decide)
+    have b : CodeAt im 0x1bf4 (part 43 3) := CodeAt.sub block 43 3 (by decide)
     have more := symRun_sound strip b s pc True.intro
     obtain ⟨mid,top⟩ := strip_result s
     exact ⟨_,3,more,by decide,rfl,rfl,rfl,rfl,mid,rfl,flag,fun _ => top⟩
 
-private theorem prepare (pc : s.pc = 0x1be8)
+private theorem prepare {im : Image} (block : CodeAt im 0x1b48 code)
+    (pc : s.pc = 0x1be8)
     (lo : s.getReg .x10 = x) (hi : s.getReg .x11 = y) (divisor : s.getReg .x12 = w) :
-    ∃ t n, Steps image s n n t ∧ n ≤ 6 ∧ t.pc = 0x1c00 ∧ regs t = regs s ∧ t.mem = s.mem ∧
+    ∃ t n, Steps im s n n t ∧ n ≤ 6 ∧ t.pc = 0x1c00 ∧ regs t = regs s ∧ t.mem = s.mem ∧
     t.getReg .x10 = x ∧ t.getReg .x11 = upper y w ∧ t.getReg .x12 = w ∧
     t.getReg .x23 = test w ∧ (test w ≠ 0 → t.getReg .x24 = y >>> (56 : Nat)) := by
-  have a : CodeAt image 0x1be8 (part 40 3) := CodeAt.sub code_at 40 3 (by decide)
+  have a : CodeAt im 0x1be8 (part 40 3) := CodeAt.sub block 40 3 (by decide)
   have go := symRun_sound mode a s pc True.intro
   obtain ⟨flag,dest⟩ := mode_result s
   rw [divisor] at flag dest
-  obtain ⟨t,n,rest,cap,here,reg,mem,x0,y0,d,f,save⟩ := adjust dest flag
+  obtain ⟨t,n,rest,cap,here,reg,mem,x0,y0,d,f,save⟩ := adjust block dest flag
   have same : (mode.res.toState s).getReg .x11 = y := hi
   rw [same] at y0 save
   exact ⟨t,3+n,go.trans rest,by omega,here,reg,mem,x0.trans lo,y0,d.trans divisor,f,save⟩
 
-private theorem rescale (pc : s.pc = 0x1c04)
+private theorem rescale {im : Image} (block : CodeAt im 0x1b48 code)
+    (pc : s.pc = 0x1c04)
     (lo : s.getReg .x10 = low (quotient x y w)) (hi : s.getReg .x11 = high (quotient x y w))
     (flag : s.getReg .x23 = test w) (saved : test w ≠ 0 → s.getReg .x24 = y >>> (56 : Nat)) :
-    ∃ t n c, Steps image s n c t ∧ n ≤ 9 ∧ c ≤ 18 ∧ t.pc = 0x1c28 ∧ regs t = regs s ∧ t.mem = s.mem ∧
+    ∃ t n c, Steps im s n c t ∧ n ≤ 9 ∧ c ≤ 18 ∧ t.pc = 0x1c28 ∧ regs t = regs s ∧ t.mem = s.mem ∧
       (t.getReg .x10, t.getReg .x11) = encoded x y w := by
-  have a : CodeAt image 0x1c04 (part 47 1) := CodeAt.sub code_at 47 1 (by decide)
-  have b : CodeAt image 0x1c08 (part 48 8) := CodeAt.sub code_at 48 8 (by decide)
+  have a : CodeAt im 0x1c04 (part 47 1) := CodeAt.sub block 47 1 (by decide)
+  have b : CodeAt im 0x1c08 (part 48 8) := CodeAt.sub block 48 8 (by decide)
   have go := symRun_sound branch a s pc True.intro
   let u := branch.res.toState s
   have dest : u.pc = if test w = 0 then 0x1c28 else 0x1c08 := by
@@ -113,25 +123,34 @@ private theorem rescale (pc : s.pc = 0x1c04)
     rw [if_neg fast,← lo,← hi,← saved fast]
     rfl
 
+theorem divide_of_code {im : Image} (prog : WalkCode im)
+    (pc : s.pc = 0x1be8)
+    (lo : s.getReg .x10 = x) (hi : s.getReg .x11 = y) (divisor : s.getReg .x12 = w)
+    (pos : 0 < w.toNat) (small : w.toNat < 2^63) :
+    ∃ t n c, Steps im s n c t ∧ n ≤ 664 ∧ c ≤ 679 ∧
+      t.pc = 0x1c28 ∧ regs t = regs s ∧ t.mem = s.mem ∧
+      (t.getReg .x10, t.getReg .x11) = encoded x y w := by
+  obtain ⟨u,i,a,ic,up,ur,um,x0,y0,d0,flag,save⟩ := prepare prog.walk pc lo hi divisor
+  have here : CodeAt im 0x1c00 (part 46 1) := CodeAt.sub prog.walk 46 1 (by decide)
+  have call := symRun_sound callDiv here u up True.intro
+  let v := callDiv.res.toState u
+  have d : v.getReg .x12 = word w.toNat := by rw [word,BitVec.ofNat_toNat]; exact d0
+  obtain ⟨z,n,c,nc,cc,run,ret,q,r,_,keep,mem⟩ := divmod128_64_spec prog.div v rfl
+    x (upper y w) w.toNat pos small x0 y0 d
+  have same : z.mem = v.mem := funext mem
+  obtain ⟨t,j,dur,b,jc,dc,tp,tr,tm,out⟩ := rescale prog.walk (x := x) (y := y) (w := w) (s := z)
+    (ret.trans (by rw [show v.getReg .x1 = 0x1c04 from rfl]; decide)) q r ((keep _ (by decide)).trans flag)
+    (fun h => (keep _ (by decide)).trans (save h))
+  exact ⟨_,i+1+n+j,i+1+c+dur,((a.trans call).trans run).trans b,by omega,by omega,tp,
+    tr.trans ((div_regs keep).trans ur),tm.trans (same.trans um),out⟩
+
 theorem divide (pc : s.pc = 0x1be8)
     (lo : s.getReg .x10 = x) (hi : s.getReg .x11 = y) (divisor : s.getReg .x12 = w)
     (pos : 0 < w.toNat) (small : w.toNat < 2^63) :
     ∃ t n c, Steps image s n c t ∧ n ≤ 664 ∧ c ≤ 679 ∧
       t.pc = 0x1c28 ∧ regs t = regs s ∧ t.mem = s.mem ∧
-      (t.getReg .x10, t.getReg .x11) = encoded x y w := by
-  obtain ⟨u,i,a,ic,up,ur,um,x0,y0,d0,flag,save⟩ := prepare pc lo hi divisor
-  have here : CodeAt image 0x1c00 (part 46 1) := CodeAt.sub code_at 46 1 (by decide)
-  have call := symRun_sound callDiv here u up True.intro
-  let v := callDiv.res.toState u
-  have d : v.getReg .x12 = word w.toNat := by rw [word,BitVec.ofNat_toNat]; exact d0
-  obtain ⟨z,n,c,nc,cc,run,ret,q,r,_,keep,mem⟩ := divmod128_64_spec divide_at v rfl
-    x (upper y w) w.toNat pos small x0 y0 d
-  have same : z.mem = v.mem := funext mem
-  obtain ⟨t,j,dur,b,jc,dc,tp,tr,tm,out⟩ := rescale (x := x) (y := y) (w := w) (s := z)
-    (ret.trans (by rw [show v.getReg .x1 = 0x1c04 from rfl]; decide)) q r ((keep _ (by decide)).trans flag)
-    (fun h => (keep _ (by decide)).trans (save h))
-  exact ⟨_,i+1+n+j,i+1+c+dur,((a.trans call).trans run).trans b,by omega,by omega,tp,
-    tr.trans ((div_regs keep).trans ur),tm.trans (same.trans um),out⟩
+      (t.getReg .x10, t.getReg .x11) = encoded x y w :=
+  divide_of_code walkCode pc lo hi divisor pos small
 
 #print axioms divide
 end Alias29.U2752.Signer.Scan.HT3

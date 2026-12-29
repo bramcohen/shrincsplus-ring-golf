@@ -120,22 +120,29 @@ theorem Output.keep (out : Output r s t) (x : Word) (hx : RetryWord x ∨ Bitmap
 
 /-- Run the entire HT3 path, including the call instruction to HT2.
 The machine starts immediately after coordinate decoding. -/
-theorem to_ht2_framed (pc : s.pc = 0x1b48) (base : s.getReg .x2 = 0x18d0)
+theorem to_ht2_framed_of_code {im : Image} (prog : WalkCode im)
+    (pc : s.pc = 0x1b48) (base : s.getReg .x2 = 0x18d0)
     (hr : r < 412) (row : s.getMem 4352 = word r) (path : s.getMem 0x1908 = 0x710e0)
     (heap : Children s) (table : Table s) :
-    ∃ t n c, Steps image s n c t ∧ n ≤ 5523 ∧ c ≤ 5634 ∧ Output r s t ∧ HT3.PathFrame s t := by
+    ∃ t n c, Steps im s n c t ∧ n ≤ 5523 ∧ c ≤ 5634 ∧ Output r s t ∧ HT3.PathFrame s t := by
   have bound : top r ≤ 8 ∧ 1 ≤ top r := by unfold top; split <;> decide
-  obtain ⟨u,n,go,cap,cur,out,children⟩ := first pc base hr row path heap
-  obtain ⟨v,k,c,body,lim,clim,leafState,kept,preserved,strip⟩ := iterate_framed (i := 0) (top r - 1)
+  obtain ⟨u,n,go,cap,cur,out,children⟩ := first_of_code prog.walk pc base hr row path heap
+  obtain ⟨v,k,c,body,lim,clim,leafState,kept,preserved,strip⟩ := iterate_framed_of_code prog (i := 0) (top r - 1)
     cur hr (by omega) children (out.table table)
   rw [Nat.zero_add] at leafState
-  obtain ⟨t,l,h,last,endCap,endC,enter⟩ := leafState.finish hr
+  obtain ⟨t,l,h,last,endCap,endC,enter⟩ := leafState.finish_of_code prog hr
   refine ⟨_,n+k+l,n+c+h,(go.trans body).trans last,by omega,by omega,combine hr out kept strip enter,?_⟩
   intro x high away
   refine (enter.frame x ?_).trans ((preserved x high away).trans (out.frame x ?_ ?_))
   · simp only [List.mem_cons,List.not_mem_nil,or_false]
     rintro (rfl|rfl|rfl|rfl|rfl|rfl) <;> exact absurd high (by decide)
   all_goals rintro rfl; exact absurd high (by decide)
+
+theorem to_ht2_framed (pc : s.pc = 0x1b48) (base : s.getReg .x2 = 0x18d0)
+    (hr : r < 412) (row : s.getMem 4352 = word r) (path : s.getMem 0x1908 = 0x710e0)
+    (heap : Children s) (table : Table s) :
+    ∃ t n c, Steps image s n c t ∧ n ≤ 5523 ∧ c ≤ 5634 ∧ Output r s t ∧ HT3.PathFrame s t :=
+  to_ht2_framed_of_code walkCode pc base hr row path heap table
 
 theorem to_ht2 (pc : s.pc = 0x1b48) (base : s.getReg .x2 = 0x18d0)
     (hr : r < 412) (row : s.getMem 4352 = word r) (path : s.getMem 0x1908 = 0x710e0)
@@ -144,6 +151,7 @@ theorem to_ht2 (pc : s.pc = 0x1b48) (base : s.getReg .x2 = 0x18d0)
   obtain ⟨t,n,c,go,cap,cycles,out,_⟩ := to_ht2_framed pc base hr row path heap table
   exact ⟨t,n,c,go,cap,cycles,out⟩
 
+#print axioms to_ht2_framed_of_code
 #print axioms to_ht2_framed
 #print axioms to_ht2
 end Alias29.U2752.Signer.Scan.HT3

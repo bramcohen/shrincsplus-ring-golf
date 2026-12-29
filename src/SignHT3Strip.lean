@@ -70,13 +70,14 @@ def Strip (s t : MachineState) (r i j : Nat) : Prop :=
   ∀ k, i ≤ k → k < i+j →
     (t.getMem (dst (k+1)),t.getMem (dst (k+1)+8)) = record s r k (i+j-(k+1))
 
-theorem iterate_framed (j : Nat) (cur : Cursor r j (tab i) (dst i) s)
+theorem iterate_framed_of_code {im : Image} (prog : WalkCode im)
+    (j : Nat) (cur : Cursor r j (tab i) (dst i) s)
     (hr : r < 412) (sum : i+j+1 = top r) (heap : Children s) (table : Table s) :
-    ∃ t n c, Steps image s n c t ∧ n ≤ 687*j+9 ∧ c ≤ 702*j+9 ∧
+    ∃ t n c, Steps im s n c t ∧ n ≤ 687*j+9 ∧ c ≤ 702*j+9 ∧
       Loaded r 0 (tab (i+j)) (dst (i+j)) t ∧ Frame i s t ∧ HT3.PathFrame s t ∧ Strip s t r i j := by
   induction j generalizing i s with
   | zero =>
-    obtain ⟨t,n,run,cap,endState,mem⟩ := cur.load hr (Nat.zero_le _)
+    obtain ⟨t,n,run,cap,endState,mem⟩ := cur.load_of_code prog.walk hr (Nat.zero_le _)
     refine ⟨_,_,_,run,by omega,by omega,endState,?_,fun x _ _ => congrFun mem x,?_⟩
     · intro x _
       exact congrFun mem x
@@ -84,14 +85,14 @@ theorem iterate_framed (j : Nat) (cur : Cursor r j (tab i) (dst i) s)
   | succ j ih =>
     have bound : top r ≤ 8 := by unfold top; split <;> decide
     have hi : i < 7 := by omega
-    obtain ⟨v,n,load,cap,state,mem⟩ := cur.load hr (by omega)
+    obtain ⟨v,n,load,cap,state,mem⟩ := cur.load_of_code prog.walk hr (by omega)
     have same : Frame i s v := fun x _ => congrFun mem x
-    obtain ⟨w,k,c,body,lim,clim,next,out⟩ := state.internal hi (by omega) (same.table (by omega) table)
+    obtain ⟨w,k,c,body,lim,clim,next,out⟩ := state.internal_of_code prog hi (by omega) (same.table (by omega) table)
     have write : Written i (record s r i j) s w := by
       rw [← same.record_eq (by omega) hr (by omega : j+1 ≤ top r) _ hi]
       exact ⟨out.lo,out.hi,fun x p q => (out.frame x p q).trans (congrFun mem x)⟩
     have kept := write.frameAt hi
-    obtain ⟨step,again,unchanged⟩ := next.next hr (by omega) (kept.children heap)
+    obtain ⟨step,again,unchanged⟩ := next.next_of_code prog.walk hr (by omega) (kept.children heap)
     rw [tab_next] at again
     have now : Frame i s (more.res.toState w) := fun x hx => (congrFun unchanged x).trans (kept x hx)
     obtain ⟨t,l,h,tail,lc,hc,finalSt,rest,preserved,strip⟩ := ih again (by omega)
@@ -113,6 +114,12 @@ theorem iterate_framed (j : Nat) (cur : Cursor r j (tab i) (dst i) s)
       exact Prod.ext ((congrFun unchanged _).trans write.lo) ((congrFun unchanged _).trans write.hi)
     · rw [strip q (by omega) (by omega), show i+1+j = i+j.succ by omega,
         now.record_eq (by omega) hr (by omega : i+j.succ-(q+1)+1 ≤ top r) q (by omega)]
+
+theorem iterate_framed (j : Nat) (cur : Cursor r j (tab i) (dst i) s)
+    (hr : r < 412) (sum : i+j+1 = top r) (heap : Children s) (table : Table s) :
+    ∃ t n c, Steps image s n c t ∧ n ≤ 687*j+9 ∧ c ≤ 702*j+9 ∧
+      Loaded r 0 (tab (i+j)) (dst (i+j)) t ∧ Frame i s t ∧ HT3.PathFrame s t ∧ Strip s t r i j :=
+  iterate_framed_of_code walkCode j cur hr sum heap table
 
 theorem iterate (j : Nat) (cur : Cursor r j (tab i) (dst i) s)
     (hr : r < 412) (sum : i+j+1 = top r) (heap : Children s) (table : Table s) :

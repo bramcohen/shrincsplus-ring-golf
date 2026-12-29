@@ -126,12 +126,13 @@ private theorem small_key (h : ¬r < 312) :
   rw [e, BitVec.add_assoc, show word 156 + 0xffffffffffffff64#64 = 0#64 from rfl,
     BitVec.add_zero, key, if_neg h]
 
-theorem start (pc : s.pc = 0x1b48) (base : s.getReg .x2 = 0x18d0)
+theorem start_of_code {im : Image} (block : CodeAt im 0x1b48 code)
+    (pc : s.pc = 0x1b48) (base : s.getReg .x2 = 0x18d0)
     (hr : r < 412) (row : s.getMem 4352 = word r) (path : s.getMem 0x1908 = d) :
-    ∃ t n, Steps image s n n t ∧ n ≤ 13 ∧ Cursor r (top r) 0xffb360 d t ∧ t.mem = s.mem := by
-  have a : CodeAt image 0x1b48 (part 0 8) := CodeAt.sub code_at 0 8 (by decide)
-  have b : CodeAt image 0x1b68 (part 8 2) := CodeAt.sub code_at 8 2 (by decide)
-  have c : CodeAt image 0x1b70 (part 10 3) := CodeAt.sub code_at 10 3 (by decide)
+    ∃ t n, Steps im s n n t ∧ n ≤ 13 ∧ Cursor r (top r) 0xffb360 d t ∧ t.mem = s.mem := by
+  have a : CodeAt im 0x1b48 (part 0 8) := CodeAt.sub block 0 8 (by decide)
+  have b : CodeAt im 0x1b68 (part 8 2) := CodeAt.sub block 8 2 (by decide)
+  have c : CodeAt im 0x1b70 (part 10 3) := CodeAt.sub block 10 3 (by decide)
   have go := symRun_sound setup a s pc (by
     simp only [Result.obligs, setup.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, base]; decide)
   let u := setup.res.toState s
@@ -142,7 +143,7 @@ theorem start (pc : s.pc = 0x1b48) (base : s.getReg .x2 = 0x18d0)
     change (if (u.getReg .x19).ult 312 then 0x1b70 else 0x1b68) = _
     simp only [ux, word, BitVec.ult, decide_eq_true_eq, BitVec.toNat_ofNat,
       Nat.mod_eq_of_lt (by omega : r < 2^64), show (312 : Word).toNat = 312 from rfl]
-  have mid : ∃ v n, Steps image s n n v ∧ n ≤ 10 ∧ v.pc = 0x1b70 ∧
+  have mid : ∃ v n, Steps im s n n v ∧ n ≤ 10 ∧ v.pc = 0x1b70 ∧
       v.getReg .x2 = 0x18d0 ∧ v.getReg .x17 = 0x50040 ∧ v.getReg .x18 = 0x50060 ∧
       v.getReg .x19 = word (key r) ∧ v.getReg .x20 = word (2^top r) ∧ v.mem = s.mem := by
     by_cases long : r < 312
@@ -166,6 +167,11 @@ theorem start (pc : s.pc = 0x1b48) (base : s.getReg .x2 = 0x18d0)
     rw [vb, MachineState.getMem, mem]
     exact path
 
+theorem start (pc : s.pc = 0x1b48) (base : s.getReg .x2 = 0x18d0)
+    (hr : r < 412) (row : s.getMem 4352 = word r) (path : s.getMem 0x1908 = d) :
+    ∃ t n, Steps image s n n t ∧ n ≤ 13 ∧ Cursor r (top r) 0xffb360 d t ∧ t.mem = s.mem :=
+  start_of_code code_at pc base hr row path
+
 structure Chosen (r j : Nat) (m d : Word) (s : MachineState) : Prop where
   pc : s.pc = 0x1b90
   base : s.getReg .x2 = 0x18d0
@@ -177,10 +183,11 @@ structure Chosen (r j : Nat) (m d : Word) (s : MachineState) : Prop where
   table : s.getReg .x21 = m
   dest : s.getReg .x22 = d
 
-theorem Cursor.pick (cur : Cursor r j m d s) (hr : r < 412) (hj : j ≤ top r) :
-    ∃ t n, Steps image s n n t ∧ n ≤ 5 ∧ Chosen r j m d t ∧ t.mem = s.mem := by
-  have a : CodeAt image 0x1b7c (part 13 2) := CodeAt.sub code_at 13 2 (by decide)
-  have b : CodeAt image 0x1b84 (part 15 3) := CodeAt.sub code_at 15 3 (by decide)
+theorem Cursor.pick_of_code {im : Image} (block : CodeAt im 0x1b48 code)
+    (cur : Cursor r j m d s) (hr : r < 412) (hj : j ≤ top r) :
+    ∃ t n, Steps im s n n t ∧ n ≤ 5 ∧ Chosen r j m d t ∧ t.mem = s.mem := by
+  have a : CodeAt im 0x1b7c (part 13 2) := CodeAt.sub block 13 2 (by decide)
+  have b : CodeAt im 0x1b84 (part 15 3) := CodeAt.sub block 15 3 (by decide)
   have go := symRun_sound choose a s cur.pc True.intro
   let v := choose.res.toState s
   have flag : v.getReg .x7 = bit r j := by
@@ -204,6 +211,10 @@ theorem Cursor.pick (cur : Cursor r j m d s) (hr : r < 412) (hj : j ≤ top r) :
     · rw [sibling,if_neg first]
       exact cur.lo
 
+theorem Cursor.pick (cur : Cursor r j m d s) (hr : r < 412) (hj : j ≤ top r) :
+    ∃ t n, Steps image s n n t ∧ n ≤ 5 ∧ Chosen r j m d t ∧ t.mem = s.mem :=
+  Cursor.pick_of_code code_at cur hr hj
+
 structure Loaded (r j : Nat) (m d : Word) (s : MachineState) : Prop where
   pc : s.pc = if j = 0 then 0x1c44 else 0x1ba0
   base : s.getReg .x2 = 0x18d0
@@ -216,10 +227,11 @@ structure Loaded (r j : Nat) (m d : Word) (s : MachineState) : Prop where
   table : s.getReg .x21 = m
   dest : s.getReg .x22 = d
 
-theorem Cursor.load (cur : Cursor r j m d s) (hr : r < 412) (hj : j ≤ top r) :
-    ∃ t n, Steps image s n n t ∧ n ≤ 9 ∧ Loaded r j m d t ∧ t.mem = s.mem := by
-  obtain ⟨v,n,go,cap,hit,mem⟩ := cur.pick hr hj
-  have code : CodeAt image 0x1b90 (part 18 4) := CodeAt.sub code_at 18 4 (by decide)
+theorem Cursor.load_of_code {im : Image} (block : CodeAt im 0x1b48 code)
+    (cur : Cursor r j m d s) (hr : r < 412) (hj : j ≤ top r) :
+    ∃ t n, Steps im s n n t ∧ n ≤ 9 ∧ Loaded r j m d t ∧ t.mem = s.mem := by
+  obtain ⟨v,n,go,cap,hit,mem⟩ := cur.pick_of_code block hr hj
+  have code : CodeAt im 0x1b90 (part 18 4) := CodeAt.sub block 18 4 (by decide)
   have valid := ptr_valid (sibling_bounds hr hj).2
   have run := symRun_sound read code v hit.pc (by
     simp only [Result.obligs, read.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, hit.other,
@@ -249,6 +261,10 @@ theorem Cursor.load (cur : Cursor r j m d s) (hr : r < 412) (hj : j ≤ top r) :
     rw [hit.other]
   · change v.getMem (v.getReg .x18 + 8) = v.getMem _
     rw [hit.other]
+
+theorem Cursor.load (cur : Cursor r j m d s) (hr : r < 412) (hj : j ≤ top r) :
+    ∃ t n, Steps image s n n t ∧ n ≤ 9 ∧ Loaded r j m d t ∧ t.mem = s.mem :=
+  Cursor.load_of_code code_at cur hr hj
 
 #print axioms Cursor.load
 #print axioms bit_zero

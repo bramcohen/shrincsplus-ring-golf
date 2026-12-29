@@ -39,11 +39,12 @@ private theorem more_valid (child : s.getReg .x17 = ptr i) (hi : i < 412) :
     word, BitVec.toNat_add, BitVec.toNat_ofNat]
   omega
 
-theorem Down.next (cur : Down r j m d s) (hr : r < 412) (hj : j+1 ≤ top r)
+theorem Down.next_of_code {im : Image} (block : CodeAt im 0x1b48 code)
+    (cur : Down r j m d s) (hr : r < 412) (hj : j+1 ≤ top r)
     (heap : Children s) :
-    Steps image s 4 4 (more.res.toState s) ∧ Cursor r j (m+2) d (more.res.toState s) ∧
+    Steps im s 4 4 (more.res.toState s) ∧ Cursor r j (m+2) d (more.res.toState s) ∧
     (more.res.toState s).mem = s.mem := by
-  have c : CodeAt image 0x1c34 (part 59 4) := CodeAt.sub code_at 59 4 (by decide)
+  have c : CodeAt im 0x1c34 (part 59 4) := CodeAt.sub block 59 4 (by decide)
   obtain ⟨lo,_,hi⟩ := node_bounds hr hj
   obtain ⟨l,u⟩ := heap _ lo (hi (by omega))
   refine ⟨symRun_sound more c s cur.pc (more_valid cur.child (hi (by omega))),
@@ -56,6 +57,12 @@ theorem Down.next (cur : Down r j m d s) (hr : r < 412) (hj : j+1 ≤ top r)
     exact u
   · change s.getReg .x21 + 2 = _
     rw [cur.table]
+
+theorem Down.next (cur : Down r j m d s) (hr : r < 412) (hj : j+1 ≤ top r)
+    (heap : Children s) :
+    Steps image s 4 4 (more.res.toState s) ∧ Cursor r j (m+2) d (more.res.toState s) ∧
+    (more.res.toState s).mem = s.mem :=
+  Down.next_of_code code_at cur hr hj heap
 
 /-- Offset into the saved top quotients. A left turn discloses the
 right quotient and conversely. -/
@@ -124,12 +131,13 @@ private theorem store_opposite (input : s.getReg .x7 = 0x18d0 + opposite r j) :
     · exact b
     · exact a
 
-theorem Loaded.first (cur : Loaded r (j+1) 0xffb360 d s) (hr : r < 412)
+theorem Loaded.first_of_code {im : Image} (block : CodeAt im 0x1b48 code)
+    (cur : Loaded r (j+1) 0xffb360 d s) (hr : r < 412)
     (hj : j+1 ≤ top r) :
-    ∃ t, Steps image s 14 14 t ∧ Down r j 0xffb360 d t ∧ Opposite r (j+1) s t := by
-  have a : CodeAt image 0x1ba0 (part 22 3) := CodeAt.sub code_at 22 3 (by decide)
-  have b : CodeAt image 0x1bac (part 25 4) := CodeAt.sub code_at 25 4 (by decide)
-  have c : CodeAt image 0x1bbc (part 29 7) := CodeAt.sub code_at 29 7 (by decide)
+    ∃ t, Steps im s 14 14 t ∧ Down r j 0xffb360 d t ∧ Opposite r (j+1) s t := by
+  have a : CodeAt im 0x1ba0 (part 22 3) := CodeAt.sub block 22 3 (by decide)
+  have b : CodeAt im 0x1bac (part 25 4) := CodeAt.sub block 25 4 (by decide)
+  have c : CodeAt im 0x1bbc (part 29 7) := CodeAt.sub block 29 7 (by decide)
   have go := symRun_sound edge a s (cur.pc.trans (if_neg (by omega))) True.intro
   let v := edge.res.toState s
   have pc : v.pc = 0x1bac := by
@@ -143,6 +151,11 @@ theorem Loaded.first (cur : Loaded r (j+1) 0xffb360 d s) (hr : r < 412)
   exact ⟨_,(go.trans addr).trans put,⟨rfl,cur.base,cur.child,cur.route,mask,cur.table,cur.dest⟩,
     ⟨save.lo,save.hi,save.frame⟩⟩
 
+theorem Loaded.first (cur : Loaded r (j+1) 0xffb360 d s) (hr : r < 412)
+    (hj : j+1 ≤ top r) :
+    ∃ t, Steps image s 14 14 t ∧ Down r j 0xffb360 d t ∧ Opposite r (j+1) s t :=
+  Loaded.first_of_code code_at cur hr hj
+
 theorem Opposite.children (out : Opposite r j s t) (heap : Children s) : Children t := by
   intro i lo hi
   have bound : (ptr i + 16).toNat < 0x58000 := by
@@ -154,27 +167,35 @@ theorem Opposite.children (out : Opposite r j s t) (heap : Children s) : Childre
 
 /-- Complete the special first iteration. Apart from field 139 the
 whole memory, including the saved heap and pending retry, is unchanged. -/
-theorem first (pc : s.pc = 0x1b48) (base : s.getReg .x2 = 0x18d0)
+theorem first_of_code {im : Image} (block : CodeAt im 0x1b48 code)
+    (pc : s.pc = 0x1b48) (base : s.getReg .x2 = 0x18d0)
     (hr : r < 412) (row : s.getMem 4352 = word r) (path : s.getMem 0x1908 = d)
     (heap : Children s) :
-    ∃ t n, Steps image s n n t ∧ n ≤ 40 ∧ Cursor r (top r - 1) 0xffb362 d t ∧
+    ∃ t n, Steps im s n n t ∧ n ≤ 40 ∧ Cursor r (top r - 1) 0xffb362 d t ∧
       Opposite r (top r) s t ∧ Children t := by
   let j := top r - 1
   have eq : j+1 = top r := by unfold j top; split <;> decide
-  obtain ⟨u,n,go,cap,cur,mem⟩ := start pc base hr row path
+  obtain ⟨u,n,go,cap,cur,mem⟩ := start_of_code block pc base hr row path
   rw [← eq] at cur
-  obtain ⟨v,k,load,lim,data,same⟩ := cur.load hr eq.le
-  obtain ⟨w,save,down,out⟩ := data.first hr eq.le
+  obtain ⟨v,k,load,lim,data,same⟩ := cur.load_of_code block hr eq.le
+  obtain ⟨w,save,down,out⟩ := data.first_of_code block hr eq.le
   have kept : v.mem = s.mem := same.trans mem
   have recd : Opposite r (top r) s w := by
     rw [← eq]
     refine ⟨out.lo.trans ?_,out.hi.trans ?_,fun x a b => (out.frame _ a b).trans ?_⟩
     all_goals rw [MachineState.getMem,kept]; rfl
   have children := recd.children heap
-  obtain ⟨step,res,last⟩ := down.next hr eq.le children
+  obtain ⟨step,res,last⟩ := down.next_of_code block hr eq.le children
   refine ⟨_,n+k+14+4,((go.trans load).trans save).trans step,by omega,res,
     ⟨recd.lo,recd.hi,recd.frame⟩,?_⟩
   exact fun i a b => children i a b
+
+theorem first (pc : s.pc = 0x1b48) (base : s.getReg .x2 = 0x18d0)
+    (hr : r < 412) (row : s.getMem 4352 = word r) (path : s.getMem 0x1908 = d)
+    (heap : Children s) :
+    ∃ t n, Steps image s n n t ∧ n ≤ 40 ∧ Cursor r (top r - 1) 0xffb362 d t ∧
+      Opposite r (top r) s t ∧ Children t :=
+  first_of_code code_at pc base hr row path heap
 
 #print axioms first
 

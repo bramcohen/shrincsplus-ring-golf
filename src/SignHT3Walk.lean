@@ -34,10 +34,11 @@ theorem tab_next (i : Nat) : tab i + 2 = tab (i+1) := by
   rw [tab,tab,word,word,Nat.mul_add,← Nat.add_assoc, BitVec.ofNat_add (0xffb362+2*i) (2*1)]
   rfl
 
-private theorem loadMod (pc : s.pc = 0x1bd8) (hi : i < 7) (base : s.getReg .x21 = tab i) :
-    Steps image s 1 1 ((s.setReg .x12 (modAt s i)).setPC 0x1bdc) := by
-  have code : CodeAt image 0x1bd8 [0x000ad603] := CodeAt.sub code_at 36 1 (by decide)
-  have op : fetch image s = some (.base (.LHU .x12 .x21 0)) := (code.fetch s pc).trans rfl
+private theorem loadMod {im : Image} (block : CodeAt im 0x1b48 code)
+    (pc : s.pc = 0x1bd8) (hi : i < 7) (base : s.getReg .x21 = tab i) :
+    Steps im s 1 1 ((s.setReg .x12 (modAt s i)).setPC 0x1bdc) := by
+  have code : CodeAt im 0x1bd8 [0x000ad603] := CodeAt.sub block 36 1 (by decide)
+  have op : fetch im s = some (.base (.LHU .x12 .x21 0)) := (code.fetch s pc).trans rfl
   have valid : accessValid (tab i) 2 = true := by
     simp only [accessValid,rangeValid,MEMORY_BYTES, Bool.and_eq_true, decide_eq_true_eq, tab_nat hi]
     omega
@@ -46,13 +47,14 @@ private theorem loadMod (pc : s.pc = 0x1bd8) (hi : i < 7) (base : s.getReg .x21 
     LoadKind.width, if_pos valid, pc]
   rfl
 
-private theorem last (pc : s.pc = 0x1bdc) (hj : j < 8)
+private theorem last {im : Image} (block : CodeAt im 0x1b48 code)
+    (pc : s.pc = 0x1bdc) (hj : j < 8)
     (mask : s.getReg .x20 = word (2^j)) (entry : s.getReg .x12 = modAt s i) :
-    ∃ t n, Steps image s n n t ∧ n ≤ 3 ∧ t.pc = 0x1be8 ∧ regs t = regs s ∧ t.mem = s.mem ∧
+    ∃ t n, Steps im s n n t ∧ n ≤ 3 ∧ t.pc = 0x1be8 ∧ regs t = regs s ∧ t.mem = s.mem ∧
       t.getReg .x10 = s.getReg .x10 ∧ t.getReg .x11 = s.getReg .x11 ∧
       t.getReg .x12 = modulus s i j := by
-  have a : CodeAt image 0x1bdc (part 37 2) := CodeAt.sub code_at 37 2 (by decide)
-  have b : CodeAt image 0x1be4 (part 39 1) := CodeAt.sub code_at 39 1 (by decide)
+  have a : CodeAt im 0x1bdc (part 37 2) := CodeAt.sub block 37 2 (by decide)
+  have b : CodeAt im 0x1be4 (part 39 1) := CodeAt.sub block 39 1 (by decide)
   have go := symRun_sound testLast a s pc True.intro
   let u := testLast.res.toState s
   have dest : u.pc = if j = 0 then 0x1be4 else 0x1be8 := by
@@ -65,11 +67,12 @@ private theorem last (pc : s.pc = 0x1bdc) (hj : j < 8)
   · exact ⟨u,2,go,by decide,dest.trans (if_neg done),rfl,rfl,rfl,rfl,
       by rw [modulus,if_neg done]; exact entry⟩
 
-private theorem chooseMod (cur : Loaded r (j+1) (tab i) (dst i) s) (hi : i < 7) (hj : j < 8) :
-    ∃ t n, Steps image s n n t ∧ n ≤ 7 ∧ t.pc = 0x1be8 ∧ regs t = regs s ∧ t.mem = s.mem ∧
+private theorem chooseMod {im : Image} (block : CodeAt im 0x1b48 code)
+    (cur : Loaded r (j+1) (tab i) (dst i) s) (hi : i < 7) (hj : j < 8) :
+    ∃ t n, Steps im s n n t ∧ n ≤ 7 ∧ t.pc = 0x1be8 ∧ regs t = regs s ∧ t.mem = s.mem ∧
       t.getReg .x10 = s.getReg .x10 ∧ t.getReg .x11 = s.getReg .x11 ∧
       t.getReg .x12 = modulus s i j := by
-  have a : CodeAt image 0x1ba0 (part 22 3) := CodeAt.sub code_at 22 3 (by decide)
+  have a : CodeAt im 0x1ba0 (part 22 3) := CodeAt.sub block 22 3 (by decide)
   have go := symRun_sound edge a s (cur.pc.trans (if_neg (by omega))) True.intro
   let v := edge.res.toState s
   have pc : v.pc = 0x1bd8 := by
@@ -81,13 +84,13 @@ private theorem chooseMod (cur : Loaded r (j+1) (tab i) (dst i) s) (hi : i < 7) 
       omega
     simp only [cur.table, bne_iff_ne]
     exact if_pos ne
-  have load := loadMod pc hi cur.table
+  have load := loadMod block pc hi cur.table
   let u := (v.setReg .x12 (modAt v i)).setPC 0x1bdc
   have mask : u.getReg .x20 = word (2^j) := by
     have eq := cur.mask
     rw [pow_succ, Nat.mul_div_cancel _ (by decide)] at eq
     exact eq
-  obtain ⟨t,n,q,cap,tp,reg,mem,x,y,d⟩ := last (s := u) (i := i) rfl hj mask rfl
+  obtain ⟨t,n,q,cap,tp,reg,mem,x,y,d⟩ := last block (s := u) (i := i) rfl hj mask rfl
   refine ⟨t,3+1+n,(go.trans load).trans q,by omega,tp,reg,mem,x,y,?_⟩
   exact d
 
@@ -143,20 +146,21 @@ private theorem put_words (hi : i < 7) (out : s.getReg .x22 = dst i) :
     · exact b
     · exact a
 
-theorem Loaded.internal (cur : Loaded r (j+1) (tab i) (dst i) s)
+theorem Loaded.internal_of_code {im : Image} (prog : WalkCode im)
+    (cur : Loaded r (j+1) (tab i) (dst i) s)
     (hi : i < 7) (hj : j < 8) (table : Table s) :
-    ∃ t n c, Steps image s n c t ∧ n ≤ 674 ∧ c ≤ 689 ∧
+    ∃ t n c, Steps im s n c t ∧ n ≤ 674 ∧ c ≤ 689 ∧
       Down r j (tab i) (dst (i+1)) t ∧ Written i (record s r i j) s t := by
-  obtain ⟨u,n,q,cap,pc,reg,mem,x,y,d⟩ := chooseMod cur hi hj
+  obtain ⟨u,n,q,cap,pc,reg,mem,x,y,d⟩ := chooseMod prog.walk cur hi hj
   obtain ⟨small,bound⟩ := mod_bounds table hi j
-  obtain ⟨v,k,c,run,kc,cc,vp,vr,vm,words⟩ := divide pc (x.trans cur.lo) (y.trans cur.hi) d small bound
+  obtain ⟨v,k,c,run,kc,cc,vp,vr,vm,words⟩ := divide_of_code prog pc (x.trans cur.lo) (y.trans cur.hi) d small bound
   have same := vr.trans reg
   simp only [regs, Prod.mk.injEq] at same
   obtain ⟨base,child,route,mask,addr,dest⟩ := same
   have shift := mask.trans cur.mask
   rw [pow_succ, Nat.mul_div_cancel _ (by decide)] at shift
   obtain ⟨valid,step,saved⟩ := put_words hi (dest.trans cur.dest)
-  have code : CodeAt image 0x1c28 (part 56 3) := CodeAt.sub code_at 56 3 (by decide)
+  have code : CodeAt im 0x1c28 (part 56 3) := CodeAt.sub prog.walk 56 3 (by decide)
   have done := symRun_sound put code v vp valid
   rw [words] at saved
   refine ⟨_,n+k+3,n+c+3,(q.trans run).trans done,by omega,by omega,
@@ -165,6 +169,12 @@ theorem Loaded.internal (cur : Loaded r (j+1) (tab i) (dst i) s)
   intro p h₁ h₂
   rw [saved.frame _ h₁ h₂, MachineState.getMem, vm, mem]
   rfl
+
+theorem Loaded.internal (cur : Loaded r (j+1) (tab i) (dst i) s)
+    (hi : i < 7) (hj : j < 8) (table : Table s) :
+    ∃ t n c, Steps image s n c t ∧ n ≤ 674 ∧ c ≤ 689 ∧
+      Down r j (tab i) (dst (i+1)) t ∧ Written i (record s r i j) s t :=
+  Loaded.internal_of_code walkCode cur hi hj table
 
 #print axioms Loaded.internal
 end Alias29.U2752.Signer.Scan.HT3
