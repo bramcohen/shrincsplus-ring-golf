@@ -20,10 +20,10 @@ audited declaration is checked for:
 |---|---|---|---|
 | 1a | `keygen_total_of_tie` | `src/Top2752KeygenOffLost.lean` (a worker branch, `e1bff0badf234d2764fd51c61918a610fd9f9ccf`) | **PASS** (flagging `first_retry_field` / `first_tie` block bound; see §1.3) |
 | 1b | `keygen_off_lost` | `src/Top2752KeygenOffLost.lean` (a worker branch, `e1bff0badf234d2764fd51c61918a610fd9f9ccf`) | **PASS** (flagging `first_retry_field` / `first_tie` block bound; see §1.3) |
-| 2a | `Uniform2752.Machine.installedWin_permuted` | `src/ReaderPermuted2752.lean` (`bramcohen/w10-issue-machine`, `145c97e3fcf8270e0288cfd456d2ed37d2c324ed`) | **PASS** |
-| 2b | `Uniform2752.Machine.readerSource_price` | `src/ReaderSourcePrice2752.lean` (`bramcohen/w10-issue-machine`, `145c97e3fcf8270e0288cfd456d2ed37d2c324ed`) | **PASS** |
-| 2c | `Uniform2752.Machine.reindexed_source_price` | `src/ReaderUsable2752.lean` (`bramcohen/w10-issue-machine`, `145c97e3fcf8270e0288cfd456d2ed37d2c324ed`) | **PASS** |
-| 2d | `Uniform2752.Machine.reader_unusable_mass` | `src/ReaderUsable2752.lean` (`bramcohen/w10-issue-machine`, `145c97e3fcf8270e0288cfd456d2ed37d2c324ed`) | **PASS** |
+| 2a | `Uniform2752.Machine.installedWin_permuted` | `src/ReaderPermuted2752.lean` (a worker branch, `145c97e3fcf8270e0288cfd456d2ed37d2c324ed`) | **PASS** |
+| 2b | `Uniform2752.Machine.readerSource_price` | `src/ReaderSourcePrice2752.lean` (a worker branch, `145c97e3fcf8270e0288cfd456d2ed37d2c324ed`) | **PASS** |
+| 2c | `Uniform2752.Machine.reindexed_source_price` | `src/ReaderUsable2752.lean` (a worker branch, `145c97e3fcf8270e0288cfd456d2ed37d2c324ed`) | **PASS** |
+| 2d | `Uniform2752.Machine.reader_unusable_mass` | `src/ReaderUsable2752.lean` (a worker branch, `145c97e3fcf8270e0288cfd456d2ed37d2c324ed`) | **PASS** |
 
 ---
 
@@ -235,7 +235,7 @@ Exact evaluation of the Lean step and block definitions gives:
 
 ## 2. Reader marginals note and machine-to-grid Lean (`145c97e3fcf8270e0288cfd456d2ed37d2c324ed`)
 
-All four audited declarations on branch `bramcohen/w10-issue-machine`
+All four audited declarations on branch a worker branch
 (`145c97e3fcf8270e0288cfd456d2ed37d2c324ed`, accompanied by
 `docs/reduction/ReaderMarginals2752.md`,
 `docs/reduction/ReaderIssueMachine2752.md`, and
@@ -380,7 +380,7 @@ theorem reader_unusable_mass {K Ω : Type} [Fintype Ω] [Nonempty Ω]
 
 ### 2.2 Separation of proved infrastructure from unproved physical inputs (and satisfiability of each)
 
-Across the 14 Lean modules on `bramcohen/w10-issue-machine` and §4 of
+Across the 14 Lean modules on a worker branch and §4 of
 `docs/reduction/ReaderMarginals2752.md`, the following pieces are **already
 proved in Lean** with no remaining physical assumptions:
 
