@@ -40,7 +40,7 @@ theorem deep_charge (es : List (Entry sz)) (c : DCell) :
     (s.deepQuote es c).bid.lowFee =
       if (miss (s.test es) [] c).isSome then deepPrice c.1 else 0 := by
   unfold deepQuote deepPrice
-  cases (miss (s.test es) [] c).isSome <;> dsimp only <;> split_ifs <;> rfl
+  cases (miss (s.test es) [] c).isSome <;> dsimp only <;> split_ifs <;> first | rfl | contradiction
 
 theorem deep_tick (es : List (Entry sz)) (c : DCell) :
     (s.deepQuote es c).bid.rate.k = 1 := by
@@ -50,10 +50,13 @@ theorem deep_tick (es : List (Entry sz)) (c : DCell) :
 theorem deep_output (es : List (Entry sz)) (c : DCell) (w : Answer) :
     (s.deepQuote es c).bid.target w ↔
       c.2 ≠ gen s.base c.1 ∧ outputLabel c.1 w = s.base.U c.1 := by
+  unfold deepQuote
+  dsimp only
   by_cases h : c.2 = gen s.base c.1
-  · simp only [deepQuote, if_pos h, ne_eq, not_true_eq_false, false_and]
-    split_ifs <;> simp [Action.bid, Action.projected]
-  simp only [deepQuote, if_neg h, ne_eq, h, not_false_eq_true, true_and, outputLabel]
+  · rw [if_pos h]
+    split_ifs <;> simp [Action.bid, Action.projected, h]
+  rw [if_neg h, and_iff_right h]
+  unfold outputLabel
   split_ifs <;> simp only [Action.bid, Action.projected, Option.some.injEq] <;>
     exact ⟨fun e => Fin.ext e.symm, fun e => (congrArg Fin.val e).symm⟩
 
