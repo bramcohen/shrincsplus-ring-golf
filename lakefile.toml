@@ -4425,6 +4425,7 @@ globs = [
   "SignLogBootTokens2752",
   "SignLogBootTop2752",
   "SignLogBothStops2752",
+  "SignLogCapSeek2752",
   "SignLogChainAgreement2752",
   "SignLogChoicePair2752",
   "SignLogChoiceProgress2752",
