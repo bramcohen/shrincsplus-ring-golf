@@ -5154,6 +5154,7 @@ globs = [
   "TopBatchSearch2752",
   "TopBatchTips2752",
   "TopCall2752",
+  "TopCallBank",
   "TopCallCallerFrame",
   "TopCharge",
   "TopChildGrid",
