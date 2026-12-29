@@ -18,7 +18,7 @@ def counts():
 
 def emit(k, e, late):
     assert min(k, e, late) >= 0 and k+e+late <= 6
-    print("""import RetainSelected2752
+    print(f"""import RetainIndexed{k}{e}{late}62752
 
 namespace RetainPacked2752.Selection
 open RetainBatch2752
@@ -36,6 +36,7 @@ set_option maxRecDepth 48000
 
 theorem {name}_eq :
     entries 16 6 {k} {e} {late} {flags} = {name} := by
+  rw [← Projected.Indexed.entries_eq Projected.Indexed.b{k}{e}{late}]
   decide +kernel
 """)
     print("end RetainPacked2752.Selection")
