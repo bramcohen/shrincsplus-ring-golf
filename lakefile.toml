@@ -2492,6 +2492,7 @@ globs = [
   "HT3LiveFourthExitStack",
   "HT3LiveFourthExitStepRead",
   "HT3LiveFourthExitThirdLabelRead",
+  "HT3LiveFourthExitTree",
   "HT3LiveFourthExitZeroLabel",
   "HT3LiveFourthKeptZeroLabel",
   "HT3LiveFourthList257Read",
