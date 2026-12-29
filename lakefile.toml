@@ -2761,6 +2761,7 @@ globs = [
   "HT3LiveMiddle259Off16",
   "HT3LiveMiddle259Off24",
   "HT3LiveMiddle259Zero",
+  "HT3LiveMiddle518Zero",
   "HT3LiveNextGroupRun",
   "HT3LiveNextGroupSteps",
   "HT3LiveOfferedCallFrame",
