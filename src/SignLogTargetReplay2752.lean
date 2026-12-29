@@ -9,7 +9,7 @@ open Alias29.U2752.MaskClasses (row2752)
 open Uniform2752 Uniform2752.GiveUp Uniform2752.GiveUp.Phys
 open Uniform2752.Digest (Place)
 open Uniform2752.Loop (History)
-open Uniform2752.SignRows (Within within_mono within_bind within_pure AddressStages Staged Record)
+open Uniform2752.SignRows (Within within_mono within_bind within_pure AddressStages Staged)
 open ShrincsGolfCandidate.Match
 open scoped Classical
 noncomputable section
@@ -26,7 +26,7 @@ theorem tree_within {L : Type} (l : Alias29.U2752.Signer.Scan.Attached.Layer) (t
     Within (↑D : Set Query) g (fromLeaf (fun j => run v l t (x j)) i l) := by
   unfold fromLeaf
   apply within_bind
-  · exact Record.within (machine_within cover (stop l) CYCLE_LIMIT (start v (x i) t l) g) _
+  · exact Uniform2752.SignRows.Record.within (machine_within cover (stop l) CYCLE_LIMIT (start v (x i) t l) g) _
   · exact within_pure _ _ _
 
 include cover in
