@@ -55,7 +55,6 @@ theorem paid_mark (read : a.observedAt pg adv g u i = ((Raw.ask r k,es),rel))
       (u.2.2 (Suffix.idx i))) :
     (a.payment pg adv g u s d).event := by
   refine Or.inr ⟨i,?_⟩
-  change (a.offerAt pg adv g u (seedBid (d.withActions s.quote).quote) i).target (u.2.2 (Suffix.idx i))
   rw [a.quoted_at pg adv g u s d i read plain fresh]
   exact hit
 
