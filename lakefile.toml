@@ -2646,6 +2646,7 @@ globs = [
   "HT3LiveSecondInsertedLabel",
   "HT3LiveSecondInsertedValue",
   "HT3LiveSecondInsertionCost",
+  "HT3LiveSecondInsertionPrefixRun",
   "HT3LiveSecondKeptDraw",
   "HT3LiveSecondLabelsAgree",
   "HT3LiveSecondPairFront",
