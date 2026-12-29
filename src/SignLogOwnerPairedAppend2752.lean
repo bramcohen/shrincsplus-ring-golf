@@ -42,14 +42,10 @@ structure Appended (s t u v : MachineState) (q : Word) (xs : List Word) : Prop w
     u.mem = (s.setWord32 q w).mem ∧ v.mem = (t.setWord32 q w).mem
   miss : ¬ Accept s xs 256 → u.mem = s.mem ∧ v.mem = t.mem
 
-theorem paired_append (a : Candidates s t xs) (l : Chain s p xs q) (r : Chain t p xs q)
-    (x : LogHeads.Append.Cursor s p 256) (y : LogHeads.Append.Cursor t p 256) :
-    ∃ u v i j, Steps SignerLog.image s i i u ∧ Steps SignerLog.image t j j v ∧
-      i ≤ 2560 ∧ j ≤ 2560 ∧ Appended s t u v q xs := by
-  obtain ⟨u,i,left,hi,lu⟩ := LogHeads.Append.append LogHeads.appendSite l x
-  obtain ⟨v,j,right,hj,rv⟩ := LogHeads.Append.append LogHeads.appendSite r y
+theorem Candidates.matched (a : Candidates s t xs) (lu : Outcome s u q xs 256)
+    (rv : Outcome t v q xs 256) : Appended s t u v q xs := by
   have miss : ¬ Accept s xs 256 → ¬ Accept t xs 256 := fun bad ok => bad (a.accept.mp ok)
-  refine ⟨u,v,i,j,left,right,hi,hj,lu,rv,?_,?_,?_⟩
+  refine ⟨lu,rv,?_,?_,?_⟩
   · by_cases ok : Accept s xs 256
     · rw [(rv.saved (a.accept.mpr ok)).1,(lu.saved ok).1,a.link]
     · rw [(rv.miss (miss ok)).1,(lu.miss ok).1,a.link]
@@ -58,6 +54,15 @@ theorem paired_append (a : Candidates s t xs) (l : Chain s p xs q) (r : Chain t 
     rw [(rv.saved (a.accept.mpr ok)).2,a.address]
   · exact fun bad => ⟨(lu.miss bad).2,(rv.miss (miss bad)).2⟩
 
+theorem paired_append (a : Candidates s t xs) (l : Chain s p xs q) (r : Chain t p xs q)
+    (x : LogHeads.Append.Cursor s p 256) (y : LogHeads.Append.Cursor t p 256) :
+    ∃ u v i j, Steps SignerLog.image s i i u ∧ Steps SignerLog.image t j j v ∧
+      i ≤ 2560 ∧ j ≤ 2560 ∧ Appended s t u v q xs := by
+  obtain ⟨u,i,left,hi,lu⟩ := LogHeads.Append.append LogHeads.appendSite l x
+  obtain ⟨v,j,right,hj,rv⟩ := LogHeads.Append.append LogHeads.appendSite r y
+  exact ⟨u,v,i,j,left,right,hi,hj,a.matched lu rv⟩
+
+#print axioms Candidates.matched
 #print axioms candidates
 #print axioms Candidates.accept
 #print axioms paired_append

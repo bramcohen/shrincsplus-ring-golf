@@ -297,3 +297,10 @@ candidate registers. If the candidate agrees, both sides reject. If
 all labels differ, both write the same 32-bit pointer at the terminal
 slot. Each walk takes at most 2,560 instructions. The two instruction
 counts need not be identified.
+
+The indexed dispatch adds seven instructions before the bounded walk
+and changes x9. The stored candidate and its two comparison registers
+survive. A successful walk appends the candidate address to both lists
+and moves their terminal slot to that address plus 28, provided the new
+record has an empty link separate from the previous terminal slot.
+On rejection both lists keep their original terminal slot.
