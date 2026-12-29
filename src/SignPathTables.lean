@@ -72,8 +72,8 @@ theorem bytes (k i j : Nat) (hk : k < 7) (hi : i < (row k).length) (hj : j < 2) 
   · decide
   · decide +kernel
 
-theorem loaded (input : ShrincsGolf.Input images2752.sizes .sign) :
-    Table (initialState images2752 .sign input) := by
+theorem loaded (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+    Table (initialState legacy2752 .sign input) := by
   intro k hk i hi
   have lim := width k hk
   refine half _ _ _ (by unfold addr; omega) (by unfold addr; omega) ?_
@@ -100,8 +100,8 @@ theorem Table.transfer {s t : MachineState} (h : Table s)
     unfold addr
     omega
 
-theorem from_keeps (input : ShrincsGolf.Input images2752.sizes .sign) {s : MachineState}
-    (keep : Stores.Keeps (initialState images2752 .sign input) s) : Table s :=
+theorem from_keeps (input : ShrincsGolf.Input legacy2752.sizes .sign) {s : MachineState}
+    (keep : Stores.Keeps (initialState legacy2752 .sign input) s) : Table s :=
   (loaded input).transfer fun a lo _ => keep a (.inr (.inr (by omega)))
 
 theorem Table.top {s : MachineState} (t : Table s) : HT3.Table s := by

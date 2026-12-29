@@ -15,6 +15,16 @@ def images2752 : Submission :=
 
 theorem images2752_signature : images2752.sizes.signature = 2752 := rfl
 
+/-- Original 72,816-byte signer used by the loaded-data and path proofs. -/
+def legacy2752 : Submission :=
+  submission Keygen.Image2752.image Signer.image Verifier.image
+
+theorem legacy2752_sign : legacy2752.image .sign = Signer.image := rfl
+theorem legacy2752_keygen : legacy2752.image .keygen = images2752.image .keygen := rfl
+theorem legacy2752_verify : legacy2752.image .verify = images2752.image .verify := rfl
+set_option maxRecDepth 8000 in
+theorem legacy2752_sizes : legacy2752.sizes = images2752.sizes := rfl
+
 private theorem add_sizes (k s v : ℕ)
     (hk : k = 2856) (hs : s = 72816) (hv : v = 114992) :
     k + s + v = 190664 := by rw [hk, hs, hv]
@@ -40,4 +50,8 @@ theorem images2752_cycle_limit :
 #print axioms images2752_bytes
 #print axioms images2752_cycle_limit
 #print axioms images2752_admission
+#print axioms legacy2752_sign
+#print axioms legacy2752_keygen
+#print axioms legacy2752_verify
+#print axioms legacy2752_sizes
 end Alias29.U2752
