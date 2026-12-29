@@ -20,8 +20,8 @@ theorem Chain.terminal (a : Chain s q xs endSlot) :
   | cons _ _ _ _ ih => exact ih
 
 private theorem aligned (a : accessValid q 4 = true) : q.toNat % 4 = 0 := by
-  unfold accessValid at a
-  exact of_decide_eq_true (Bool.and_eq_true.mp a).2
+  simp only [accessValid,Bool.and_eq_true,decide_eq_true_eq] at a
+  exact a.2
 
 theorem other_link (atEnd : accessValid endSlot 4 = true) (atSlot : accessValid q 4 = true)
     (apart : endSlot ≠ q) (value : BitVec 32) :
