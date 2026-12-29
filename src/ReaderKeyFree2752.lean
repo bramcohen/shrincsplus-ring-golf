@@ -144,9 +144,11 @@ theorem sim_walkL : ∀ k i co, i + k ≤ htN l →
         (by omega)) fun _ => sim_bind x x' _ _ _ _ (ih (i + 1) co' (by omega)) fun _ =>
           sim_pure x x' _
     unfold refreshL
-    split
-    · exact sim_coefs sk sk' x x' hp l t (i / 12) hl ht (by unfold nGrps; omega)
-    · exact sim_pure x x' _
+    by_cases h0 : i % 12 = 0
+    · rw [if_pos h0, if_pos h0]
+      exact sim_coefs sk sk' x x' hp l t (i / 12) hl ht (by unfold nGrps; omega)
+    · rw [if_neg h0, if_neg h0]
+      exact sim_pure x x' _
 
 end run
 
