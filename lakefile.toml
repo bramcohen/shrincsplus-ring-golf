@@ -3258,6 +3258,7 @@ globs = [
   "KeygenHandoffHeader256AfterRight",
   "KeygenHandoffHeader257AtFourth",
   "KeygenHandoffHeap128Modulus",
+  "KeygenHandoffHeap64Modulus",
   "KeygenHandoffInitial",
   "KeygenHandoffLeftComparedNonroot128",
   "KeygenHandoffLeftComparedParent128",
