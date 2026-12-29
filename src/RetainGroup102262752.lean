@@ -1,0 +1,116 @@
+import RetainSelected10262752
+import RetainSample00162752
+import RetainPricePack1662752
+import RetainPricePack1762752
+
+namespace RetainPacked2752.ColdClip.Input6
+open Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse.Later.Walk2752.Source2752.Terminal (tables)
+open PriceCache (Cards)
+set_option maxHeartbeats 50000000
+set_option maxRecDepth 48000
+set_option synthInstance.maxSize 1024
+set_option exponentiation.threshold 65536
+
+open RetainBatch2752
+
+noncomputable def fees1022 : Rates priced6 :=
+  (Rates.branch (fun d m r _ => decide ((d.val*16+m)*4+r < 233))
+    (Rates.branch (fun d m r _ => decide ((d.val*16+m)*4+r < 185))
+      quotePanel76
+      quotePanel80)
+    (Rates.branch (fun d m r _ => decide ((d.val*16+m)*4+r < 241))
+      quotePanel84
+      quotePanel85))
+
+def profile1022_00 : Batch ColdJoin.Key := [
+  ((2,0,2),63023774636995212009467279691115578102019383021230898929230430640216990382698564222753509479509364408320),
+  ((2,1,2),3639976196901410606039230346173975838658905475951836122047644719018073487183451560890655430029493534720),
+  ((2,0,3),11440062091893910402956026533228550824232195782662291230283762386054430089530437588375963976468187054080)
+]
+
+theorem profile1022_00_eq :
+    charges 16 priced6 (1,0,2,false,true,0,0) = profile1022_00 := by
+  refine Rates.quoted fees1022 16 1 0 2 false true 0 0 _ _
+    Selection.selected102_2_eq ?_
+  decide +kernel
+
+def profile1022_10 : Batch ColdJoin.Key := [
+  ((2,0,1),126047549273990424018934559382231156204038766042461797858460861280433980765397128445507018959018728816640),
+  ((2,1,1),7279952393802821212078460692347951677317810951903672244095289438036146974366903121781310860058987069440),
+  ((2,0,2),120635261573989686139650259732598829125271579522939729558416475310972583597842828720994377279123129303040)
+]
+
+theorem profile1022_10_eq :
+    charges 16 priced6 (1,0,2,false,true,1,0) = profile1022_10 := by
+  refine Rates.quoted fees1022 16 1 0 2 false true 1 0 _ _
+    Selection.selected102_2_eq ?_
+  decide +kernel
+
+def profile1022_11 : Batch ColdJoin.Key := [
+  ((2,0,1),252095098547980848037869118764462312408077532084923595716921722560867961530794256891014037918037457633280),
+  ((2,1,1),14559904787605642424156921384695903354635621903807344488190578876072293948733806243562621720117974138880),
+  ((2,0,2),146788989837354265465977460075617546745563132866355602475378656701041148824083181365016587613902435123200)
+]
+
+theorem profile1022_11_eq :
+    charges 16 priced6 (1,0,2,false,true,1,1) = profile1022_11 := by
+  refine Rates.quoted fees1022 16 1 0 2 false true 1 1 _ _
+    Selection.selected102_2_eq ?_
+  decide +kernel
+
+def profile1022_20 : Batch ColdJoin.Key := [
+  ((2,0,0),252095098547980848037869118764462312408077532084923595716921722560867961530794256891014037918037457633280),
+  ((2,1,0),14559904787605642424156921384695903354635621903807344488190578876072293948733806243562621720117974138880),
+  ((2,0,1),436780797928383102946776932797481113204157534961109753312530851699672614033249564530473653210619768995840)
+]
+
+theorem profile1022_20_eq :
+    charges 16 priced6 (1,0,2,false,true,2,0) = profile1022_20 := by
+  refine Rates.quoted fees1022 16 1 0 2 false true 2 0 _ _
+    Selection.selected102_2_eq ?_
+  decide +kernel
+
+def profile1022_21 : Batch ColdJoin.Key := [
+  ((2,0,0),504190197095961696075738237528924624816155064169847191433843445121735923061588513782028075836074915266560),
+  ((2,1,0),29119809575211284848313842769391806709271243807614688976381157752144587897467612487125243440235948277760),
+  ((2,0,1),684598529235515992266907746815802003398355017563171793342153115557537191323294176907002972532551891025920)
+]
+
+theorem profile1022_21_eq :
+    charges 16 priced6 (1,0,2,false,true,2,1) = profile1022_21 := by
+  refine Rates.quoted fees1022 16 1 0 2 false true 2 1 _ _
+    Selection.selected102_2_eq ?_
+  decide +kernel
+
+def profile1022_30 : Batch ColdJoin.Key := [
+  ((2,0,0),1264582145417573667228506692259529136315543821752680095016457505554800121741626943237917103725986558771200)
+]
+
+theorem profile1022_30_eq :
+    charges 16 priced6 (1,0,2,false,true,3,0) = profile1022_30 := by
+  refine Rates.quoted fees1022 16 1 0 2 false true 3 0 _ _
+    Selection.selected102_2_eq ?_
+  decide +kernel
+
+def profile1022_31 : Batch ColdJoin.Key := [
+  ((2,0,0),2151238157592646907203721146960737826611167538787264763467097835425984169996843982167945539674597823610880)
+]
+
+theorem profile1022_31_eq :
+    charges 16 priced6 (1,0,2,false,true,3,1) = profile1022_31 := by
+  refine Rates.quoted fees1022 16 1 0 2 false true 3 1 _ _
+    Selection.selected102_2_eq ?_
+  decide +kernel
+
+noncomputable def group1022 : Profile 16 priced6 :=
+  let b := empty 16 priced6
+  let b := put b _ _ profile1022_00_eq
+  let b := put b _ _ profile1022_10_eq
+  let b := put b _ _ profile1022_11_eq
+  let b := put b _ _ profile1022_20_eq
+  let b := put b _ _ profile1022_21_eq
+  let b := put b _ _ profile1022_30_eq
+  let b := put b _ _ profile1022_31_eq
+  b
+
+end RetainPacked2752.ColdClip.Input6
