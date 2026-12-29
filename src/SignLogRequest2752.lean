@@ -54,14 +54,17 @@ theorem initial_request (input : ShrincsGolf.Input images2752.sizes .sign)
     (live : Live' entry h mark (scanMemoryPlus entry h tree) (n+1) (k+1) st s)
     (init : entry = initialState images2752 .sign input)
     (pay : Paying s t (2^25 - (n+1)) a p) (run : Steps image t 310 424 u)
-    (hit : AttachedEntry entry h s u n k a p) (out : HT3.Output p.2.2.2.val u v) :
+    (hit : AttachedEntry entry h s u n k a p) (out : HT3.Output p.2.2.2.val u v)
+    (path : HT3.PathFrame u v) :
     Request retryExtra s u p n k .ht2 v := by
-  have high : Stores.Menu.High (initialState images2752 .sign input) s := by
-    rw [← init]
+  have high : Stores.Menu.High (initialState legacy2752 .sign input) s := by
+    have source : entry = initialState legacy2752 .sign input :=
+      init.trans ((initial_sign_eq input).symm.trans (legacy_initial input))
+    rw [← source]
     exact loaded_high live
   have base := (pay.keep .x2 (by decide)).trans live.1.target.state
   have old := decoder_match pay.pc base run
-  have highT : Stores.Menu.High (initialState images2752 .sign input) t := by
+  have highT : Stores.Menu.High (initialState legacy2752 .sign input) t := by
     refine high.trans ?_
     intro x hx
     apply pay.outside
@@ -69,14 +72,15 @@ theorem initial_request (input : ShrincsGolf.Input images2752.sizes .sign)
   have pars := Stores.Menu.Parameters.of_loaded input (high.trans (.of_keeps hit.protectedMemory))
     (Stores.Menu.Degrees.from_loaded input highT pay.pc base old)
   have data : SavedPath.Data tree s := SavedPath.projected.mp live.1.tables.2.1
-  have f := retry_top out
+  have f := retry_top out path
   have extra (x : Word) (hx : retryExtra x) : u.getMem x = s.getMem x := by
-    rcases hx with ((b|b)|low)|⟨i,hi,rfl⟩
+    rcases hx with ((b|b)|low|pack)|⟨i,hi,rfl⟩
     · exact hit.heap_frame x (by omega) (by omega)
     · exact hit.keep x (.inl (.inr (by omega)))
     · rcases low with rfl|rfl <;>
         exact (hit.memory _ ⟨by unfold Images.Fields.Outside; decide,by decide⟩).trans
           ((reply_frame s a).mem _ ⟨by decide,by decide,.inl (by decide)⟩)
+    · exact SignerLog.Scan.decode_pack hit x pack
     · have log := f (BitVec.ofNat 64 (0x58200 + 8*i)) (.inr (.inr (.inl (.inr ⟨i,hi,rfl⟩))))
       refine log.symm.trans (ht2_band hit out _ ?_ ?_) <;>
         rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)] <;> omega
@@ -98,7 +102,7 @@ theorem request_run (input : ShrincsGolf.Input images2752.sizes .sign)
   obtain ⟨u,decode,hit⟩ := live.1.attached' sel pay
   obtain ⟨v,l,c,walk,len,cap,out,path⟩ := ht3_run hit data.children data.table.top
   refine ⟨u,v,_,_,decode.trans walk,by omega,by omega,
-    ⟨hit,out,path,live.2.frame ?_⟩,initial_request input live init pay decode hit out⟩
+    ⟨hit,out,path,live.2.frame ?_⟩,initial_request input live init pay decode hit out path⟩
   intro i hi
   apply ht2_band hit out <;> rw [BitVec.toNat_ofNat] <;> omega
 

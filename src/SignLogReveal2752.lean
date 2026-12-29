@@ -24,12 +24,12 @@ theorem reveal_advance (a : Inputs l r k p s) (path : Lower.Output (lower l) r k
       u.pc = Attached.afterReveal l ∧ u.getReg .x2 = 0x18d0 ∧
       Reveal.Frame t u (Attached.markBase l) (Attached.markBase l + 24*Attached.count l) ∧
       Attached.revealed l s u ∧ Steps image u (advanceCost l) (advanceCost l) v ∧
-      Handoff l r k p s v := by
+      Handoff l r k p s v ∧ ∀ x, x ≠ 0x18f8 → v.getMem x = u.getMem x := by
   obtain ⟨u,copy,here,x2,frame,marks⟩ := a.reveal path
   obtain ⟨v,call,jump,base,pad⟩ := Attached.advance here x2
   have first : Direct.inside revealWindows t.pc := by rw [path.pc]; cases l <;> decide
   have second : Direct.inside revealWindows u.pc := by rw [here]; cases l <;> decide
   exact ⟨u,v,Direct.transport reveal_valid first copy,here,x2,frame,marks,
-    Direct.transport reveal_valid second call,Attached.assemble a path frame marks jump base pad⟩
+    Direct.transport reveal_valid second call,Attached.assemble a path frame marks jump base pad,pad⟩
 
 end Alias29.U2752.SignerLog.Scan
