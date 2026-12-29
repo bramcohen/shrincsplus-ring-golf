@@ -40,6 +40,12 @@ def catalog():
         h = 10-(length-1).bit_length()
         items.append(f"⟨{length},{age},{h},{cap},{price},76,{total},some {cap.bit_length()}⟩")
         proofs.append(f"D1MixedEvidence.checked.key{i}")
+    # Keep the original 66 lookup indices. The two new mixed keys
+    # follow all scalar items in the catalog.
+    if len(items) != 44:
+        raise ValueError("unexpected mixed price count")
+    extra_items, extra_proofs = items[42:], proofs[42:]
+    items, proofs = items[:42], proofs[:42]
     plain = {}
     for row in PLAIN.splitlines():
         *key, total = map(int, row.split())
@@ -54,7 +60,7 @@ def catalog():
                               f"D1Plain{length}P{price}.bound{2*i+age}⟩")
     if plain or len(items) != 66:
         raise ValueError("unexpected price list")
-    return items, proofs
+    return items + extra_items, proofs + extra_proofs
 
 
 def statement():

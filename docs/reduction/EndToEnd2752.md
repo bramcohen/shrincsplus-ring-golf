@@ -123,7 +123,7 @@ The unit choice gives `other`. Both n and gap are identically zero.
 
 **Player and signer.** The finite-sum bridge is
 [pay_cases_keep_g](../../src/Uniform2752PlayerPathKeepG.lean). Given
-`Coupled`, `SignSplitK`, `DescentK`, it bounds kept real reward by the
+`Coupled`, `SignSplitKG`, `DescentK`, it bounds kept real reward by the
 sum of the indicators of residual failures, inputs and output-or-scan,
 plus 2^128 times the sum of first seed opportunities. For each fixed
 exterior, divide by the 2^256 pairs of secret halves. A candidate fixes
@@ -131,6 +131,21 @@ one half, leaving at most 2^128 pairs, hence f per opportunity. Use
 [fee_sum](../../src/Uniform2752PlayerPathPolicy.lean) to include this
 in the input fees. Keep is an indicator in the sum. Renormalizing on
 Keep would invalidate the count.
+
+**Use the pointwise cover before averaging.** The conclusion of
+`pay_cases_keep_g` adds the three indicators R, U (input here) and B,
+plus the seed allowance J. Covering their union cannot bound their
+sum when two fire together. Use the case analysis inside its proof on
+one kept positive reward instead. First charge a seed match (IGen),
+including a match before a later discrepancy, and stop on that branch.
+With no seed match, charge an input hit if present. Otherwise Coupled
+excludes RAsk, a signing discrepancy uses SignSplitKG, and in the
+remaining case agree_all supplies the agreement needed by DescentK.
+On each branch it suffices to exhibit **one** term of the physical
+cover below. Off the retained descent case the auxiliary scan list
+may be set to [] by `event_nil`. This changes no actual issue log.
+Only after this implication average the seed indicator over the full
+pair space by the count above, once inside A₀. Do not add J again.
 
 For the actual instantiation, match answers up to the first charged
 discrepancy. An active issue must reproduce its opening and update the
@@ -375,7 +390,7 @@ trivial cover in §3. Here is a division of the work below those inputs.
 | Keygen execution | Prove hkg for every hash and secret, including aborts. The prefix is 447 + 412·923 + 1 = 380724 raw calls. [keygen_compressions](../../src/Uniform2752KeygenFloor.lean) alone counts blocks. Supply `PrefixCalls` to `hkg_of_prefix`, or prove [OneBlockPlan](../../src/Uniform2752KeygenOneBlock.lean) for the plan in KeyEvidence and apply `hkg_of_oneBlockPlan`. |
 | Upper row law | Build the four rows, first passes and common supported record in §2 on [runDomain2752](../../src/Uniform2752RunDomain.lean) or a suitable extension. Verify the conditional hidden-input estimates on that coupling. |
 | Player path | Instantiate [coupled_full](../../src/Uniform2752CoupledRest.lean) with gate identification, GateDisj, Prescribed, BgForm, TableWord and Background. Supply the physical exterior law for the seed count and match every residual event of `pay_cases_keep_g` to the union in §2. |
-| Signer and descent | Prove the signing call floor, `SignSplitK`, first inactive issue transfer, history and binding, and `DescentK` on the same kept run. [Action-table row 1](../../src/Uniform2752FinalPExtMeterRates.lean) already carries (1+2^−60) times the ceiling. The physical payment still needs proof. |
+| Signer and descent | Prove the signing call floor, `SignSplitKG`, first inactive issue transfer, history and binding, and `DescentK` on the same kept run. [Action-table row 1](../../src/Uniform2752FinalPExtMeterRates.lean) already carries (1+2^−60) times the ceiling. The physical payment still needs proof. |
 | Reader integration | Construct coin, v, adv, amount and the timed channel. Prove safety and decoder identities, the linked-event bound, `cmp` for every requested price and `top` for the literal experiment, with n = gap = 0. Return R uniformly in a,Q. |
 | Retained and late | Certify warm and terminal on one repaired guide. Port the twelve small-load cases and check the pooled composition in §3. |
 | Interior | Instantiate sched, pos, dom and hX for Fold, including all three row classes. If using separate invoices instead, supply triple, other and gap with the same joint cap. For D1, `checkedInvoice` needs hasPrices and CellCheck on every relevant nonempty cell. |

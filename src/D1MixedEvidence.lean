@@ -40,6 +40,8 @@ import D1Mixed4M0C10P9Link
 import D1Mixed4M0C8P9Link
 import D1Mixed4M0C16P7Link
 import D1Mixed4M0C12P7Link
+import D1Mixed1M2C3P7Link
+import D1Mixed2M2C3P7Link
 import D1MixedStatement
 namespace Uniform2754.SideEval.Wide.D1MixedEvidence
 set_option Elab.async false
@@ -87,5 +89,7 @@ theorem checked : Checks where
   key39 := D1Mixed4M0C8P9.evidence
   key40 := D1Mixed4M0C16P7.evidence
   key41 := D1Mixed4M0C12P7.evidence
+  key42 := D1Mixed1M2C3P7.evidence
+  key43 := D1Mixed2M2C3P7.evidence
 #print axioms checked
 end Uniform2754.SideEval.Wide.D1MixedEvidence
