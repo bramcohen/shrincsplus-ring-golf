@@ -7410,6 +7410,7 @@ globs = [
   "Uniform2752LargeFirstTapeTicket",
   "Uniform2752LargeFirstTapeRecords",
   "Uniform2752LargeFirstTapeEval",
+  "Uniform2752LargeFirstObservedAtom",
   "Uniform2752LargeFirstTotals",
   "Uniform2752LargeFirstTrajectories",
   "Uniform2752LargeFirstWindow",
