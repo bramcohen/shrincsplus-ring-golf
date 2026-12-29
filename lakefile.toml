@@ -7425,6 +7425,7 @@ globs = [
   "Uniform2752LocalFourSeats",
   "Uniform2752LocalFourSecond",
   "Uniform2752LocalFourTariffs",
+  "Uniform2752LocalRows",
   "Uniform2752Loop",
   "Uniform2752Loop2752",
   "Uniform2752LoopExample",
