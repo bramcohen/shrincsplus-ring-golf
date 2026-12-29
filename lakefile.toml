@@ -4387,6 +4387,7 @@ globs = [
   "SignLogAgree2752",
   "SignLogAppend2752",
   "SignLogAttached2752",
+  "SignLogBoot2752",
   "SignLogExitLink2752",
   "SignLogFrameRates2752",
   "SignLogHT3Path2752",
