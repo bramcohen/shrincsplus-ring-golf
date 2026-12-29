@@ -1,0 +1,54 @@
+# Live stages of the failure-log signer
+
+Use [SignerLog.sub](../../src/SignLogImage2752.lean) throughout.
+The lower response handlers return zero after the fourteenth
+refusal. In a two-nonce run on the default public input, fourteen
+HT2 refusals at d = 0 returned zero at 0x1c88. The next stops were
+0x142c and 0x1450. Nonce one reached d = 1 and passed HT2 on the
+first offer. The corresponding original signer halted at 0x1374
+before reading nonce one.
+
+The four miss entries are 0x142c, 0x143c, 0x8cd8 and 0x8ce8. The
+last two enter the branch and owner log writes before the common
+retry. Keep the log invariant with the live history. Select using
+`selectPhys` and evaluate the paid visit via `jobPhys` and
+`bridgePhys`. An issue denotes a successful halt. A rejection or
+timeout still requires a separate exclusion.
+
+The logical stages use the actual 310-step paid decoder and three
+tree segments on the failure-log image. Each tree is indexed by its
+upper address. Run its zero-leaf representative, record its replies,
+take its success flag and cost, then evaluate the selected leaf using
+only those replies. On a passing stage inclusion of the selected
+trace in the representative trace suffices to recover the target.
+The failing stage needs no selected target. Pass that natural number
+to the next segment. The owner uses the actual digest and salt.
+## Choosing the stage program before the table
+
+The first live template depends on oracle answers written into the top
+heap. A fixed machine state outside the table binder would also freeze
+the incoming HT2 target. Instead take only the secret key and message
+as static inputs. Run the signer from entry to the initial scan at
+0x1238 inside the oracle computation. Restrict startup to non-message
+queries with no classified row. A caller can reuse its resulting state
+for all four stages on a fixed table.
+
+In the logical stage interface, each stage binds the same startup
+computation before its former guarded segment. The startup has no
+place, nonce or incoming target parameter. For a fixed hash each such
+bind returns the same template, preserving the six flag and carry
+equations. Its calls satisfy every address restriction, so adding these
+binds preserves both the tags and the row predicate.
+
+On the public default input the startup run reaches 0x1238 after
+395,521 queries. These include one seed, 447 PRF calls, 380,276
+chain calls and 14,797 other unclassified calls. None has tag word
+3 or any row. This is a fixture check only.
+
+This construction compares evaluated results. The logical ordered
+trace contains another startup prefix for each reached stage. It must
+not be used as an equality of raw traces or a price for the submitted
+signer. An exact trace consumer would need a separately accounted
+setup or a template cached in its state. To connect to the image one
+still needs the startup packet condition and equality of the returned
+state to the actual setup state on the applicable tables.
