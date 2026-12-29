@@ -9,7 +9,9 @@ the pair handler in 115 steps, 262 cycles and one compression.
 The END write at frame 513 and cursor write at frame 256 leave
 `addr 256 + 32` unchanged. Reading that word back from the installed heap
 gives `0x3200`. The theorem also supplies the pair and empty-table
-preconditions.
+preconditions. `Loaded.first_table_frame` also preserves all memory
+outside the packet, the right record and those two frame writes. The
+[caller workspace proof](HT3Workspace2752.md) uses this stronger result.
 
 `Loaded.first_header` packages this result with `k = 10` in the form of
 `FirstHeader` from `Uniform2754StatusCleanFirst`. In that module, given

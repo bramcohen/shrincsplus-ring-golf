@@ -42,10 +42,11 @@ pairs a record with its actual earlier register store.
 ## Remaining traversal
 
 `Signer64.extend` carries every store witness through a later run
-that preserves the bank from the exit. The outlying caller workspace
-and path padding are established at the first parent. For root
-startup, `Signer64.caller` still needs their preservation from that
-first seek and restoration of the stack. [LeafValues.disclose](../src/HT3RouteMarksLeaves.lean)
+that preserves the bank from the exit.
+[Signer64.callerStates](HT3Workspace2752.md) carries the caller workspace,
+path padding and packer words through both exits. Further steps can use
+`CallerState.move` with their stack and memory preservation.
+[LeafValues.disclose](../src/HT3RouteMarksLeaves.lean)
 uses a successful ideal cache and opening, the reveal entry conditions
 and survival of only the 22 selected marks from the exit. The rest
 of the tree traversal and the salt and HT2 searches remain separate.
