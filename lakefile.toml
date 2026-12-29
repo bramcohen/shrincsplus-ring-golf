@@ -4466,6 +4466,7 @@ globs = [
   "SignLogCapCountedAssembly2752",
   "SignLogCapCountedPaid2752",
   "SignLogCapDirectory2752",
+  "SignLogCapDual2752",
   "SignLogCapEntry2752",
   "SignLogCapExit2752",
   "SignLogCapFailure2752",
