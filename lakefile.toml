@@ -3127,6 +3127,7 @@ globs = [
   "HT3MatchedOutput2752",
   "HT3MatchedSeek2752",
   "HT3MatchedUse2752",
+  "HT3ParentCallStack",
   "HT3ParentLink",
   "HT3ParentSaved",
   "HT3ParentStack",
