@@ -1,20 +1,20 @@
 import SignLogWeightedRates2752
-import SignLogImage2752
 
 /-! SignLogWeighted2752. The eligibility probability is kept as a factor
 until the final numerical bound. Both runs use the same hash. -/
 namespace Uniform2752.GiveUp.Phys.LogPrefix
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleComp.EvalDist
 open Alias29.Contest Alias29.Contest.SaltWire Alias29.SignRetry
-open Alias29.U2752.SignerLog (sub)
 open Uniform2754.Calls.Digest (Stage)
 open Uniform2752.Loop (Loaded)
 open scoped Classical BigOperators
 noncomputable section
 set_option autoImplicit false
-attribute [local irreducible] footprint stream seed message index
+set_option maxRecDepth 14000
+set_option maxHeartbeats 1400000
+attribute [local irreducible] pool footprint stream seed message index
 
-variable {Out : Type} {sk : SecretKey} {m : Message} {D : Finset Query}
+variable {sub : Submission} {Out : Type} {sk : SecretKey} {m : Message} {D : Finset Query}
   {lost : OracleComp HashSpec Bool} {mark : Digest.Mark}
   {visit : Salt → BitVec 256 → Digest.Place → OracleComp HashSpec (Stage ⊕ Out)}
 
@@ -37,7 +37,7 @@ def signing : RetryPrefix.Signing sub sk m lost (jobPhys mark visit) (2^25) 26 w
   sep := sep
   reads := reads
   access := access entry mark visit lost R.base R.foot
-  ready := fun x hx => ready_start entry mark visit _ x hx
+  ready := fun x hx => ready_start entry mark visit (fun z => evalWithAnswerFn (extend D ∅ z.1) lost = false) x hx
   keep := by
     intro x _ y same q hq
     have same' : Refresh.Free (lockedRun entry R.base R.foot []) (2^25) x y := same
