@@ -2,7 +2,8 @@
 
 For both rear radii, replace reduction of the catalogue and the policy
 tree by a single symbolic identity on row functions. The target is the
-rear component of [the table input](../../src/RetainTableInputs2752.lean).
+pair of functions [finalRows](../../src/Uniform2754ChainRimStack.lean)
+and [finalRows4](../../src/Uniform2754ChainRadiusProofJointShiftBack.lean).
 Use the natural loops in [WarmCook](../../src/WarmCook2752.lean).
 The slot list for radius two agrees with the rear schedule in
 [WarmSource](../../src/WarmSource2752.lean) when equipped with the
@@ -20,7 +21,7 @@ fields for the two radii with the independent enumeration, checks
 invoices for loads 6 through 28. These are estimates and consistency
 checks. The argument below uses no hypothesis about computed rows.
 
-The first two direct groups and their [word version](RetainRearWords2752.md)
+The first two direct groups and their packed stream counterparts
 each exceeded the local 8,000 MB ceiling. Do not evaluate either
 recurrence on a closed input in the proof of this bridge.
 
