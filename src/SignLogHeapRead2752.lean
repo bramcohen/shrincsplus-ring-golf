@@ -1,6 +1,6 @@
 import SignLogHeapFrames2752
 
-/-! See docs/reduction/SignLogInstaller2752.md. -/
+/-! See docs/reduction/SignLogHeadInstall2752.md. -/
 namespace Alias29.U2752.LogHeap
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv

@@ -51,3 +51,17 @@ The search interface includes initialization costs within its two
 allowances. It takes the builder output and returns both a fixed-hash
 segment and the report for the same state. The builder itself and
 the transfer following the report are charged separately.
+
+## Capped image
+
+The ten port instructions precede a setup allowance of
+403 + 74 times the frame count, followed by the first descent.
+The 403 includes clearing both head arrays. The definition of
+`Offers.Seek` includes these charges and 40 cycles for port setup
+inside the ordinary search allowance.
+
+`Offers.search_run` produces `LogCap.SearchRun` from the request,
+count table and `Seek` after each builder output. The stronger
+`counted_report` retains the count table at the report. For HT1 and HT0,
+`counted_reveal` also includes the [four entry instructions](SignLogHeadRequest2752.md).
+The invariant for `Search` and its initialization remain premises.

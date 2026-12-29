@@ -1,6 +1,6 @@
 import SignLogLinear2752
 
-/-! See docs/reduction/SignLogWalk2752.md. -/
+/-! See docs/reduction/SignLogOfferEnter2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.Walk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -48,7 +48,7 @@ theorem fetched {w : BitVec 32} (code : Placed im bs) (word : lookup s.pc bs = s
     rw [Placed] at code
     simp only [lookup] at word
     split at word
-    next good => exact code.1.fetch_at _ _ word s good.1
+    next good => exact CodeAt.fetch_at code.1 _ _ word s good.1
     next => exact ih code.2 word
 
 private theorem advance {m : Micro} {f : Word → Bool}

@@ -1,6 +1,6 @@
-import SignLogPathCalls2752
+import SignLogHeadTrace2752
 
-/-! See docs/reduction/SignLogBootFront2752.md. -/
+/-! See docs/reduction/SignLogCapBoot2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Issue
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv

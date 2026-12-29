@@ -1,3 +1,4 @@
+import SignLogCapFrame2752
 import SignLogToHT22752
 import SignLogResumeWrite2752
 
@@ -19,31 +20,6 @@ variable {entry s t u v : MachineState} {h : Hash} {n k : ℕ}
 
 
 open Uniform2754.Calls.Digest (Stage)
-
-theorem packed_pos (d : Stores.Decoded u p) : (u.getMem 4320).toNat = Keys.pos p := by
-  have := p.1.isLt
-  have := p.2.1.isLt
-  have := p.2.2.1.isLt
-  have := p.2.2.2.isLt
-  rw [d.packed,Stores.packCoords]
-  simp only [BitVec.toNat_or,BitVec.toNat_shiftLeft,BitVec.toNat_ofNat]
-  rw [Nat.mod_eq_of_lt (show p.1.val < 2^64 by omega),
-    Nat.mod_eq_of_lt (show p.2.1.val < 2^64 by omega),
-    Nat.mod_eq_of_lt (show p.2.2.1.val < 2^64 by omega),
-    Nat.mod_eq_of_lt (show p.2.2.2.val < 2^64 by omega),
-    Nat.mod_eq_of_lt (show p.2.1.val <<< 9 < 2^64 by rw [Nat.shiftLeft_eq]; omega),
-    Nat.mod_eq_of_lt (show p.2.2.1.val <<< 19 < 2^64 by rw [Nat.shiftLeft_eq]; omega),
-    Nat.mod_eq_of_lt (show p.2.2.2.val <<< 28 < 2^64 by rw [Nat.shiftLeft_eq]; omega)]
-  unfold Keys.pos
-  rw [← Keys.pos_or _ _ _ _ (by omega) (by omega) (by omega)]
-  simp only [Nat.or_assoc,Nat.or_comm]
-
-def RetryAddress (q : Word) : Prop :=
-  RetryWord q ∨ Refusal.Region q ∨ q ∈ [16,24,0x18d0,0x18d8,0x1910,0x1918,0x1920,4320]
-
-structure RetryFrame (v t : MachineState) : Prop where
-  stack : t.getReg .x2 = 0x18d0
-  mem : ∀ q, RetryAddress q → t.getMem q = v.getMem q
 
 theorem HT2Entry.retryData (hit : HT2Entry entry h st s u v n k a p)
     (live : Live' entry h mark inv (n+1) (k+1) st s) (record : Records inv)
