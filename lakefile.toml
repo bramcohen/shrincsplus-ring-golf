@@ -3654,6 +3654,7 @@ globs = [
   "LeafAllParentLink",
   "LeafAllParentLog",
   "LeafAllParentSpanLow",
+  "LeafAllParentTree",
   "LeafAllReturnedCaller",
   "LeafAllReturnedLog",
   "LeafAllReturnedPc",
