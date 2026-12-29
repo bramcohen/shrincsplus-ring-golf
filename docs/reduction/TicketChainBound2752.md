@@ -47,12 +47,14 @@ The construction below eliminates both bottlenecks:
   evaluation along the 7-to-8-level height chain uses an algebraic degree cutoff
   $k_{\text{cut}} = j_{\max} + h(D - 1)$ and a rolling window of at most
   $h / g \in \{3, 7\}$ registers on `.draw` runs, retaining only residuals
-  queried by upper `.split` levels. Across all 26 loads $q = 3 \dots 28$, the
-  entire calculation uses **385,964 linear pushes** and **9,679 slice
-  convolutions** ($< 1\text{ minute}$ of GMP arithmetic, $< 500\text{ MB}$ RSS)
-  with **`+0.000000 µG` loss** (`Regime A`), plus a 4-line closed-form exit-band
-  convolution variant (`Regime B`, `+16.13 µG` out of `~119 µG` common-fee room)
-  and an aligned `.split`-block variant (`Regime C`, `+0.27 µG` on $q \le 16$).
+  queried by upper `.split` levels. Across all 26 loads $q = 3 \dots 28$ (on the
+  reachable count-key set), the entire calculation stores **79,246 non-trivial
+  `Vector Nat (D + 1)` polynomials** and executes **376,868 linear pushes** plus
+  **9,679 slice convolutions** ($< 1\text{ minute}$ of GMP arithmetic,
+  $< 500\text{ MB}$ RSS) with **`+0.000000 µG` loss** (`Regime A`), plus a
+  4-line closed-form exit-band convolution variant (`Regime B`, `+16.13 µG` out
+  of `~119 µG` common-fee room) and an aligned `.split`-block variant
+  (`Regime C`, `74,247` stored polynomials, `+0.27 µG` on $q \le 16$).
 
 Reproduce all exact-integer dominance and no-carry checks from the repository root:
 
@@ -206,17 +208,51 @@ $\text{Dom}(h_i) \subseteq \{0, \dots, \max \mathcal{R}\}$ closed under active
 
 ### Lemma 3.0 (Fuel elimination on the height chain)
 
-In `Cook.visit`, `cook R V 1 512 h_i k` is called with fuel $N = 512 \ge \max \mathcal{R}$.
-Wait-free termination holds without fuel exhaustion: every `.draw` transition
-reduces $k \ge 1$ to $k - v \le k - 2 < k$ (consuming $1$ unit of fuel while
-decreasing $k$ by at least $2$), and every `.split` transition with $k > m h_i$
-moves strictly down to $h_{i-1}$ with residual $k - m h_i \le k$ ($m \ge 1$
-decreases $k$ by $\ge h_i \ge 2$; $m = 0$ keeps $k$ and drops height by $1$, and
-there are at most $L \le 7$ height drops, whereas $k + L \le 500 + 7 \le 512$
-whenever $\max \mathcal{R} \le 505$, or directly by induction on $(i, k)$ for any
-$N \ge k + i$). Thus `cook R V 1 512 h_i k` satisfies the exact fixed-point
-equations at every $(h_i, k) \in \text{Dom}$ without `CookCert`'s fuel-$0$
-$\mathbf{1} \le T(h, k)$ constraint on `.draw` states.
+In `Cook.visit` ([Uniform2754ChainRimCook.lean](../../src/Uniform2754ChainRimCook.lean)),
+`cook R V 1 512 h_i k` is called with fuel $N = 512$. Across all 12 slots and
+loads $q \in \{3, \dots, 28\}$, the positive height list $0 < h_0 < h_1 < \dots < h_L$
+satisfies $L \le 7$ and $\min(R.\text{bands}(h_i)) = h_0 \in \{2, 4\}$ (so every
+band step has $v \ge 2$). Define the nonnegative integer measure on states:
+
+$$\mu(0, k) := 0, \qquad \mu(h_i, 0) := 0, \qquad \mu(h_i, k) := \lceil k / 2 \rceil + i \quad (k \ge 1,\; 0 \le i \le L).$$
+
+*Claim:* For every state $(h, k)$ and every fuel $N \ge \mu(h, k) + 1$,
+`cook R V 1 N h k` stabilizes at the fuel-free fixed point (in particular,
+`cook R V 1 (N + 1) h k = cook R V 1 N h k`).
+
+*Proof (by strong induction on $\mu(h, k)$):* Write $N = n + 1$ with
+$n \ge \mu(h, k)$.
+
+1. **Base and `.stop` cases:** If $k = 0$, $h = 0$, or
+   $R.\text{quote}(h_i, k) = \text{.stop}$, `cook R V 1 (n + 1) h k = 1`
+   immediately without recursive calls.
+2. **`.draw` case ($h = h_i$, $k \ge 1$):** Each recursive call is
+   `cook R V 1 n h_i (k - v)` for $v \in R.\text{bands}(h_i)$ ($v \ge h_0 \ge 2$).
+   If $k \le v$, natural subtraction gives $k - v = 0$, so
+   $\mu(h_i, 0) = 0 \le \mu(h_i, k) - 1 \le n - 1$ ($\text{since } k \ge 1 \implies \lceil k / 2 \rceil \ge 1$).
+   If $k > v \ge 2$, then $1 \le k - v \le k - 2$, so
+   $\lceil (k - v) / 2 \rceil \le \lceil (k - 2) / 2 \rceil = \lceil k / 2 \rceil - 1$,
+   giving $\mu(h_i, k - v) = \lceil (k - v) / 2 \rceil + i \le \mu(h_i, k) - 1 \le n - 1$.
+   In both cases $n \ge \mu(h_i, k - v) + 1$, so every child call has already
+   stabilized by the induction hypothesis.
+3. **`.split c` case ($h = h_i$, $k \ge 1$):** Each recursive call is
+   `cook R V 1 n (R.down h_i) (k - m * h_i)` for $0 \le m \le c$. If $i = 0$
+   ($R.\text{down}(h_0) = 0$) or $k \le m h_i$ ($k - m h_i = 0$), the child
+   state has $\mu = 0 \le \mu(h_i, k) - 1 \le n - 1$. If $i \ge 1$ and
+   $k > m h_i$, the child state is $(h_{i-1}, k - m h_i)$ with
+   $1 \le k - m h_i \le k$, so
+   $\mu(h_{i-1}, k - m h_i) = \lceil (k - m h_i) / 2 \rceil + (i - 1) \le \lceil k / 2 \rceil + i - 1 = \mu(h_i, k) - 1 \le n - 1$.
+   Again $n \ge \mu_{\text{child}} + 1$, so every child call has stabilized.
+
+Every root $r \in \mathcal{R}$ satisfies $r \le 512$, and every transition
+preserves $k \le 512$ and $i \le L \le 7$. Thus at every reachable
+$(h_i, k) \in \text{Dom}$,
+
+$$\mu(h_i, k) + 1 \le \lceil 512 / 2 \rceil + 7 + 1 = 264 \le 512,$$
+
+so fuel $N = 512$ never reaches $0$ (`248` units of spare fuel), and
+`cook R V 1 512 h_i k` satisfies the exact fixed-point equations without
+`CookCert`'s fuel-$0$ $\mathbf{1} \le T(h, k)$ constraint on `.draw` states. $\square$
 
 ### Theorem 3.1 (Algebraic `.draw` degree cutoff & rolling-window evaluation — Regime A)
 
@@ -338,39 +374,69 @@ dominates $\text{cook}_D(h, k)$ for every $k \in I$ simultaneously. $\square$
 
 ## 4. Measured µG loss (`q = 3..28`) and competition gate budget
 
-Evaluating `commonPairRowP` (`intPrices` on `(a worker branch, ed99052caddac5db06858018c60733c5d045462c)`)
-across all 26 loads $t \in \{2, \dots, 27\}$ ($q = t + 1 \in \{3, \dots, 28\}$)
-gives the following exact and upper-bound load totals in µG:
+### Reachable count keys in `zMax` vs `pairCap`
 
-| `t` | `q` | `pairCap` (µG) | `exact intPrices` (µG) | `Regime A: cut_sq64` (µG) | `Regime B: exit_band_H` (µG) | `Regime C: blk4_le30` (µG) | Exact states | `Regime A` stored polys | `Regime C` stored polys |
+In [Uniform2754WorkerThreeGroupedPair2752](Uniform2754WorkerThreeGroupedPair2752.md)
+(which defines `pairCap`) and in installed `MenuDP.backRow`
+([Uniform2754ChainRimWarmMasks.lean](../../src/Uniform2754ChainRimWarmMasks.lean)),
+rear isolated masks $v \in \{4, 8\}$ are pooled only over the **reachable**
+count keys $n = \text{lateClass}(v, \text{limitOf}(q, h)) \in \{0, 1, 2, 3, 4, 5, 10, 11\} \cap [0, q]$,
+where `(lastKey (n, v)).1 ≤ 1` (since `Draws.blockLimit h = max 10 h` maps every
+$h \in \{6, 7, 8, 9\}$ to $10$). The intermediate indices $n \in \{6, 7, 8, 9\}$
+have `(lastKey (n, v)).1 = n + 2 ≥ 8` and are never queried by
+`backRow q (lateClass v (limitOf q h)) v`.
+
+On `(a worker branch, ed99052caddac5db06858018c60733c5d045462c)`,
+`Uniform2752RetainFeeTickets.zMax` omitted the reachable-key clause
+`x.1.val ≤ 5 ∨ 10 ≤ x.1.val` (equivalently `(lastKey (x.1.val, x.2)).1 ≤ 1`)
+from its `.sup` filter and maximized over all `MenuDP.allowed q (x.1.val, x.2) ∧ x.2 ≠ ∅`.
+Because `floor_due(q, z, d, 6) > floor_due(q, z, d, 10)`, including those four
+unreachable keys inflates `commonPairRowP intPrices` by `+0.042668 µG`
+(`1016.613217 µG` vs `1016.570548 µG`), nudging the unfiltered `intPrices` above
+`pairCap` (`1016.573717 µG`) by `+0.039500 µG` across nine loads
+($q \in \{15, 16, 17, 18, 19, 20, 22, 25, 28\}$, peak $+0.017282\text{ µG}$ at
+$q = 18$). Adding `x.1.val ≤ 5 ∨ 10 ≤ x.1.val` to `zMax`'s filter preserves
+`backRow_le_zMax` (since `limitOf q h ∉ {6, 7, 8, 9}`) and reduces
+`commonPairRowP intPrices` — and **`Regime A: cut_sq64`** (`+0.000000 µG` loss) —
+to **`1016.570548 µG ≤ 1016.573717 µG = pairCap`**, strictly below `pairCap t`
+on **every individual load $q = 3 \dots 28$**.
+
+The table below reports both `intPrices` definitions (`reachable zMax`, where
+`Regime A` matches `intPrices (reach)` to all 6 decimal places and stays strictly
+below `pairCap` at every load, and `unfiltered zMax` from `ed99052cad`, alongside
+`Regime A/B/C` evaluated on the same `unfiltered zMax` baseline so per-regime
+losses are directly comparable), together with the exact per-load deduplicated
+counts from [TicketChainBound2752.py](scripts/TicketChainBound2752.py):
+
+| `t` | `q` | `pairCap` (µG) | `intPrices` reach `zMax` = `Regime A (reach)` (µG) | `intPrices` unfilt `zMax` = `Regime A (unfilt)` (µG) | `Regime B: exit_band_H` (unfilt, µG) | `Regime C: blk4_le30` (unfilt, µG) | Exact states | `Regime A` stored polys | `Regime C` stored polys |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 3 | `0.000003` | `0.000003` | `0.000003` | `0.000003` | `0.000003` | `4729` | `438` | `550` |
-| 3 | 4 | `0.000109` | `0.000108` | `0.000108` | `0.000108` | `0.000108` | `4983` | `798` | `840` |
-| 4 | 5 | `0.001578` | `0.001577` | `0.001577` | `0.001577` | `0.001577` | `5206` | `1083` | `1075` |
-| 5 | 6 | `0.012903` | `0.012903` | `0.012903` | `0.012903` | `0.012903` | `5340` | `1421` | `1368` |
-| 6 | 7 | `0.071114` | `0.071114` | `0.071114` | `0.071114` | `0.071114` | `5499` | `1702` | `1640` |
-| 7 | 8 | `0.291440` | `0.291438` | `0.291438` | `0.291440` | `0.291497` | `5555` | `1998` | `1924` |
-| 8 | 9 | `0.946153` | `0.946150` | `0.946150` | `0.946164` | `0.946241` | `5589` | `2222` | `2136` |
-| 9 | 10 | `2.498303` | `2.498298` | `2.498298` | `2.498385` | `2.498334` | `5600` | `2433` | `2320` |
-| 10 | 11 | `5.658299` | `5.658287` | `5.658287` | `5.659195` | `5.658326` | `5672` | `2679` | `2558` |
-| 11 | 12 | `11.349173` | `11.349155` | `11.349155` | `11.352381` | `11.351942` | `5613` | `2822` | `2686` |
-| 12 | 13 | `19.927491` | `19.927468` | `19.927468` | `19.947382` | `19.955724` | `5559` | `2955` | `2808` |
-| 13 | 14 | `32.503332` | `32.503277` | `32.503277` | `32.530062` | `32.522698` | `5848` | `3322` | `3080` |
-| 14 | 15 | `46.030442` | `46.030508` | `46.030508` | `46.058573` | `46.061075` | `5763` | `3427` | `3237` |
-| 15 | 16 | `58.519961` | `58.520215` | `58.520215` | `58.606173` | `58.708293` | `5726` | `3514` | `3338` |
-| 16 | 17 | `68.676181` | `68.677792` | `68.677792` | `68.846392` | `69.504088` | `5711` | `3620` | `3347` |
-| 17 | 18 | `79.398964` | `79.416246` | `79.416246` | `79.671207` | `79.777804` | `5599` | `3632` | `3343` |
-| 18 | 19 | `84.768161` | `84.782672` | `84.782672` | `85.618076` | `85.481276` | `5960` | `3979` | `3733` |
-| 19 | 20 | `89.528251` | `89.534702` | `89.534702` | `90.397021` | `91.827034` | `5952` | `4062` | `3800` |
-| 20 | 21 | `89.596323` | `89.596095` | `89.596095` | `90.957402` | `92.297231` | `5939` | `4165` | `3936` |
-| 21 | 22 | `87.257178` | `87.257290` | `87.257290` | `88.089394` | `88.607214` | `5772` | `4104` | `3822` |
-| 22 | 23 | `75.469872` | `75.469601` | `75.469601` | `76.582483` | `78.270148` | `5695` | `4091` | `3795` |
-| 23 | 24 | `67.723844` | `67.723597` | `67.723597` | `69.270945` | `75.205991` | `5672` | `4128` | `3852` |
-| 24 | 25 | `62.141866` | `62.142257` | `62.142257` | `64.094481` | `67.502895` | `7634` | `5089` | `4842` |
-| 25 | 26 | `47.309931` | `47.309702` | `47.309702` | `48.156602` | `47.935141` | `6123` | `4545` | `4311` |
-| 26 | 27 | `50.051291` | `50.051072` | `50.051072` | `55.271184` | `54.679136` | `6247` | `4670` | `4387` |
-| 27 | 28 | `36.841554` | `36.841688` | `36.841688` | `37.814525` | `40.700406` | `6054` | `4488` | `4255` |
-| **Sum** | **3..28** | **`1016.573717`** | **`1016.613217`** | **`1016.613217`** | **`1032.745171`** | **`1049.868198`** | **`149040`** | **`81387`** | **`76983`** |
+| 2 | 3 | `0.000003` | `0.000003` | `0.000003` | `0.000003` | `0.000003` | `4757` | `407` | `390` |
+| 3 | 4 | `0.000109` | `0.000108` | `0.000108` | `0.000108` | `0.000108` | `5035` | `787` | `731` |
+| 4 | 5 | `0.001578` | `0.001577` | `0.001577` | `0.001577` | `0.001577` | `5250` | `1077` | `990` |
+| 5 | 6 | `0.012903` | `0.012903` | `0.012903` | `0.012903` | `0.012903` | `5396` | `1416` | `1307` |
+| 6 | 7 | `0.071114` | `0.071114` | `0.071114` | `0.071114` | `0.071114` | `5556` | `1684` | `1576` |
+| 7 | 8 | `0.291440` | `0.291438` | `0.291438` | `0.291440` | `0.291497` | `5604` | `1966` | `1839` |
+| 8 | 9 | `0.946153` | `0.946150` | `0.946150` | `0.946164` | `0.946241` | `5617` | `2172` | `2044` |
+| 9 | 10 | `2.498303` | `2.498297` | `2.498298` | `2.498385` | `2.498334` | `5623` | `2362` | `2200` |
+| 10 | 11 | `5.658299` | `5.658287` | `5.658287` | `5.659195` | `5.658326` | `5692` | `2604` | `2461` |
+| 11 | 12 | `11.349173` | `11.349151` | `11.349155` | `11.352381` | `11.351942` | `5651` | `2750` | `2601` |
+| 12 | 13 | `19.927491` | `19.927451` | `19.927468` | `19.947382` | `19.955724` | `5617` | `2880` | `2725` |
+| 13 | 14 | `32.503332` | `32.503266` | `32.503277` | `32.530062` | `32.522698` | `5904` | `3209` | `2967` |
+| 14 | 15 | `46.030442` | `46.030346` | `46.030508` | `46.058573` | `46.061075` | `5832` | `3321` | `3131` |
+| 15 | 16 | `58.519961` | `58.519835` | `58.520215` | `58.606173` | `58.708293` | `5788` | `3410` | `3234` |
+| 16 | 17 | `68.676181` | `68.676028` | `68.677792` | `68.846392` | `69.504088` | `5803` | `3515` | `3242` |
+| 17 | 18 | `79.398964` | `79.398781` | `79.416246` | `79.671207` | `79.777804` | `5726` | `3536` | `3247` |
+| 18 | 19 | `84.768161` | `84.767954` | `84.782672` | `85.618076` | `85.481276` | `6057` | `3855` | `3609` |
+| 19 | 20 | `89.528251` | `89.528027` | `89.534702` | `90.397021` | `91.827034` | `6086` | `3940` | `3678` |
+| 20 | 21 | `89.596323` | `89.596095` | `89.596095` | `90.957402` | `92.297231` | `6050` | `4049` | `3820` |
+| 21 | 22 | `87.257178` | `87.256873` | `87.257290` | `88.089394` | `88.607214` | `5940` | `3994` | `3712` |
+| 22 | 23 | `75.469872` | `75.469600` | `75.469601` | `76.582483` | `78.270148` | `5875` | `3981` | `3685` |
+| 23 | 24 | `67.723844` | `67.723594` | `67.723597` | `69.270945` | `75.205991` | `5850` | `4022` | `3746` |
+| 24 | 25 | `62.141866` | `62.141593` | `62.142257` | `64.094481` | `67.502895` | `7898` | `4973` | `4726` |
+| 25 | 26 | `47.309931` | `47.309687` | `47.309702` | `48.156602` | `47.935141` | `6381` | `4422` | `4188` |
+| 26 | 27 | `50.051291` | `50.051027` | `50.051072` | `55.271184` | `54.679136` | `6503` | `4546` | `4263` |
+| 27 | 28 | `36.841554` | `36.841362` | `36.841688` | `37.814525` | `40.700406` | `6312` | `4368` | `4135` |
+| **Sum** | **3..28** | **`1016.573717`** | **`1016.570548`** | **`1016.613217`** | **`1032.745171`** | **`1049.868198`** | **`151803`** | **`79246`** | **`74247`** |
 
 ### Summary of margins and consumers
 
@@ -378,7 +444,11 @@ gives the following exact and upper-bound load totals in µG:
   * **Loss vs `exact intPrices` across `q = 3..28`:** **`+0.000000 µG`**
     ($< 10^{-15}\text{ µG}$ at 64-bit `min_pos` upward rounding; even 44-bit
     `min_pos` rounding loses $< 10^{-8}\text{ µG}$).
-  * **Common-fee headroom:** preserves **100% of the `~119 µG` common-fee room**.
+  * **`pairCap` & common-fee headroom:** with `x.1.val ≤ 5 ∨ 10 ≤ x.1.val` in
+    `zMax`, `Regime A` evaluates to **`1016.570548 µG ≤ 1016.573717 µG = pairCap`**
+    (strictly below `pairCap t` at every load $q = 3 \dots 28$, preserving 100%
+    of the `~119 µG` common-fee room; even with the unfiltered `zMax`,
+    `1016.613217 µG` leaves `> 1.80 µG` below `1136 - 117.578906 = 1018.421094 µG`).
   * **`WarmDirect2752` compatibility:** because every `initialRows` and
     `finalRows` entry is inflated by at most $(1 + 2^{-63})^4 < 1 + 10^{-18}$,
     `Direct2752.price t` ([WarmDirect2752.lean](../../src/WarmDirect2752.lean),
@@ -387,12 +457,14 @@ gives the following exact and upper-bound load totals in µG:
     slippage**.
 * **Regime B (`exit_band_H`):** **`+16.131954 µG`** total loss across `q = 3..28`
   (`+0.165 µG` on `q = 3..16`, `+3.483 µG` on `q = 17..21`, `+5.445 µG` on
-  `q = 22..25`, `+7.040 µG` on `q = 26..28`), consuming less than $14\%$ of the
-  `~119 µG` common-fee room; shrinking exit sub-band width from $g$ to $0$
-  collapses Regime B continuously into Regime A (`+0.000000 µG`).
+  `q = 22..25`, `+7.040 µG` on `q = 26..28`, `158,400` stored polynomials,
+  `589,312` linear pushes), consuming less than $14\%$ of the `~119 µG`
+  common-fee room; shrinking exit sub-band width from $g$ to $0$ collapses
+  Regime B continuously into Regime A (`+0.000000 µG`).
 * **Regime C (`blk4_le30`):** **`+0.269333 µG`** total loss across `q = 3..16`
   (`+7.149259 µG` if enabled on `q = 3..21` and disabled on `q = 22..28`;
-  `+33.254981 µG` across all `q = 3..28`).
+  `+33.254981 µG` across all `q = 3..28`; `74,247` stored polynomials and
+  `338,258` linear pushes across `q = 3..28`).
 
 ### Competition gate budget (Regime A, all 26 loads `q = 3..28` combined)
 
@@ -400,7 +472,7 @@ gives the following exact and upper-bound load totals in µG:
 |---|---:|---:|---|
 | **Size** | `32 MiB` | **`0 bytes`** of `(h, k)` or `(n, s, j)` certificate tables in `.lean` source; `< 50 KB` total code across 3 parametric modules | `> 600x` under |
 | **Memory** | `24 GiB` | At most $h / g \le 7$ rolling registers + queried outputs of one pass live at once (`< 50 MB` per pass, `< 500 MB` peak RSS) | `> 40x` under |
-| **Time** | `10 h` | **449** passes, **79,246** exact non-trivial stored `Vector Nat (D + 1)` polynomials (`81,387` incl. float grid; $1{,}350\times$ fewer objects than $1.1 \times 10^8$ `(n, s, j)` terms), **376,868** single-limb scalar-shift pushes + **9,679** slice convolutions ($< 900$ rear 3D, $\sim 8{,}800$ tiny front 2D) $\implies$ **`< 1 minute` GMP CPU time** | `> 300x` under |
+| **Time** | `10 h` | **449** passes (`151,803` reachable `(h, k)` states), **79,246** non-trivial stored `Vector Nat (D + 1)` polynomials ($1{,}380\times$ fewer objects than $1.1 \times 10^8$ `(n, s, j)` terms), **376,868** single-limb scalar-shift pushes + **9,679** slice convolutions ($< 900$ rear 3D, $\sim 8{,}800$ tiny front 2D) $\implies$ **`< 1 minute` GMP CPU time** | `> 300x` under |
 
 ---
 
