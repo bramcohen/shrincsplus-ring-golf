@@ -243,3 +243,73 @@ For heights 4,5,6 the nonroot comparison sums P′ are respectively 23224848, 21
                     ≤ 2·63620 + 1150000 = 1277240.
 
 For the physical owner_row let menu and search both mean the prepared physical state with an existential paired start and the retained entry data. Use the left charge from compared_search for ring, weakening by price_bound and 32881286 ≤ 45051910. The menus segment is reflexive, weakened to the stated allowance. All actual lazy menu work is in seek. Project the left run above to FixedSegment ending in Typed.selected_return or the framed failure predicate with its retry cut. Use the ordinary retry suffix in the separate 4000000 allowance. Selection uses owner_row's own selected_segment with 84945, distinct from the PairedStop prefix reserve. For the paired result even 807293+32881286+1249460+598000558+4000000 is below 700000000 on each side. This allocation gives both projections without moving a single ECALL across an offer.
+
+# Interfaces for the lower transitions
+
+This section fills in the proof obligations in [the lower traversal inventory, §3](LowerTraversalInventory2752.md). It uses the definitions at 1e5f0f82f. The arguments are on paper. In particular none of G1–G4 is assumed to compile.
+
+## Quantifiers at entry and on resume
+
+In I alone keep x2 as a parameter. The requirement x2=0x18d0 in the execution phases above comes from Environment.state **when Search is applied**. First.toReady.state only identifies x2 with the pre-installation value. Likewise do not require the external counts table, a bound on pad or a specific target in I. The invariant on the memory link and tree means preservation relative to the search input. Initially use Ready.index and Ready.mem at 0xb2008 to equate packet word one with the current tree. Read the low count by extracting half zero from Ready.count. A requirement on its high half at every callback boundary would be stronger than Again.done.debit.
+
+At an offer the snapshot's pass is zero by induction. Initially use Ready.batch. Seek, row, dispatch, hash setup, ECALL return, parse, twin and append paths never assign x7 on the used slices. Their branch to the old pass changer is excluded by Full. At the offer preserve this fact **before** executing the callback. For any Again project x4, x6, x7, x26 and x27 from done.snapshot by the Snapshot projections. Resume.pc simplifies to seek since the source pass is zero. Its ctrl, hash, src, len, dst and pos fields give the six missing control and packet facts. Use done.base for x2. For every aligned word in the triple, frame, list, head and chain domains, the address is in [0x80000,0xb2000) or [0xc0000,0x800000). Thus Outside, Away and inequality to 0x2008 follow immediately. The same test includes 0xb2000 and 0xb2008. Apply done.frame and then extract each word32. In particular the already advanced root cursor survives. The count at 0xb2010 uses **only** debit and more. With positive old count there is no modular borrow. The new count is the old natural minus one. No value of x8, x9, x13, x14, x16, x20, x21 or x22 is required on return. The next root join reloads them or assigns them before use.
+
+## Dispatch and row entry (D1–D4)
+
+For every nonroot invitation compare the two natural slot indices first. If n_i=c_i then END=LIMIT, the unsigned free test is false, visit ends at fullIndex and the next single installed jump lands at Miss. This consumes no reservation. Otherwise the three fields of LowerFrames.Header are frame_span, the strict unsigned comparison by 32(n_i+1)≤32c_i and no truncation, and the immutable LEFT word. Header.installed with unchanged END is too restrictive after a prior supply. An uninterrupted free descent can be packaged backwards using Descent.tip, then Descent.draw once per free join with CUR zero and child LEFT+64e. If the descent encounters a full node or a live join first, stop using the individual visit and Window.join lemmas there. Descent is optional and only describes paths ending at a tip.
+
+At a join, TopSeek.joinPC is 24 for live CUR, otherwise 55 in batch and 0 in direct mode. Window.join gives nine steps for live and twelve for direct descent. Its Children fields put x4 at the join in the live case and at the supplier in the descent case. At 24 for live, x9 is supplier, x8 peer, x13=x, x14=e, x16=CUR. For a fresh return, words 18…23 copy the supplier x4 to x9, load its parent to x4, read x13 there, take x14=x13 AND 1, toggle bit 6 of x9 into x8 and load x16 from peer START. The supplier's frame was at LEFT+64e and LEFT is 128-aligned. Thus the XOR gives precisely the other frame.
+
+For nonroot RowInput take n=j+e−d. Give frame_span for x4,x8,x9 and the two numerical bounds for x4. The active equations are
+
+    current = A_supplier + 32j
+    x16     = A_peer + 32d
+    clipped = A_peer + 32(j+e).
+
+The supplier has j+1 occupied slots. Since 0≤d≤j+e≤c_peer, x16 is aligned and x16+32n=clipped≤L_peer. This proves both Span fields including n=0. In the root live case **do not** instantiate RowInput. Its x16 is a link-cell address and can be 4 modulo 8. Instead execute just 24…32 from the three frame spans. They only read START and calculate x20 and x22. The x7=0 branch goes directly to 38.
+
+## Scan, orientation, advance and the two stop PCs
+
+At 38 include the call setting x1 to scanPC+4. For a nonroot use Scan.deeper. The effective prefix through the tag load costs four in place of the old one. The next iteration starts at 39 with x21 equal to the label of x20. For each unequal probe consume one peer slot. On equality x16 has already advanced, and word 43 stores it at x4+28. Either exit now uses the same orientation or advance block as at root.
+
+For the root, the four-byte accesses for Scan.Ready are x20+24 in the live supplier, x4+28 in its parent frame and x8+8 in the peer descriptor. The last read yields L_peer. With zero CUR, selected is L_peer+4a for the supplier label a. With nonzero CUR it is the previously returned peer's link address. This address can point **at** a null link. It is never the record payload address. Use the following induction for each bucket separately.
+
+* At clear split each of the 64 zero words into two word32 zeros. Chain.nil holds at each of the resulting 128 aligned head cells with terminal equal to that cell.
+* On successful indexed insertion take the old Chain to its terminal. Rebuild by induction down that Chain. At nil the store makes the terminal point to the new slot z. Use Chain.cons with Node z from alignment, z≥0xc0000 and z+32≤L_i, then Chain.nil at z+28 from the pending zero. At cons the old incoming pointer is unchanged and the induction hypothesis gives the tail. Head cells differing by four in the same word are disjoint for word32 reads. Use extraction after replaceWord32 for this case as well as for a link sharing a word with its tag. No other bucket changes.
+* For a suspended scan take the tail of Chain.cons after each hit. Until this suffix ends the root requests no child. Consequently a later insertion cannot silently extend a suspended suffix. The complete chains remain available separately for the next insertion.
+
+On a hit the helper writes q+28 to root+28 and returns at 44 with x16=q+32. Frame this store by the aligned state word root+24, whose low half STEP survives. It is outside Safe and distinct from pad, control, all heads and all records. On null there is no such store and the return is at 51. For a lower Span lift the ordinary call, helper and return together to Prefix and TracePrefix with empty query list and FixedSegment.steps, using the source exclusions above. Keep x1 dead afterwards. The helper has no hash calls.
+
+At 44, e=0 executes 44,45,46,47 and sets (x17,x18)=(x20,x16−32). For e=1 the executed indices are 44,48,49,50 and the pair is reversed. Both jumps end at matched l. At 51 execute 51,52,53,54. Increment x13, store its low half at frame+24, zero frame+28 and jump to seek. This is exactly the Write of incWord with no other word changed. At matched l the root equality x4=x6 takes one BEQ to 0x3d20, 0x4834 or 0x5338 respectively. These are (parent l).base. The branch changes only PC. Hence x3=0xb2000 and Pair follows by the two occupied Entry bounds. The lower Miss addresses in the site table are these same bases plus 220 bytes, i.e. (parent l).pc 55. This proves Stop at Full or append failure with the pair and path implications vacuous. A later callback veto belongs to Exit.veto and does not by itself require another application of Search.
+
+## Explicit Trail including the shortened HT1 path
+
+Take r=row p l and use row_bound. Write D=depth p l and z=Lower.route (lower l) r. The leaf index is E=2^(D+1)+z. For HT0 and HT2 it is 512+r. For HT1 with r<960 it is 1024+r. For 960≤r<992 it is 512+(r−480)=r+32. Thus N≤E<2N in every case. Define pairs D by the root operands. For j descending from D to 1 read pairs (j−1) as children at chosen j, and extend beyond D arbitrarily.
+
+The chosen record at j belongs to frame floor(E/2^j). At D the top route bit selects child 2 or 3. At the inductive step, bit j−1 adds 0 or 1 to twice the parent index. The bit test agrees with the natural test since z<1024. The parent is an internal frame since j>0 and E<2N. Its creation witness therefore supplies both occupied children, and extraction at +16 gives precisely the next pair. This simultaneously establishes Lower.Trail.next, child and other. Indeed each occupied slot satisfies Entry and thus Cell, including the siblings. The stronger lower bound 0xc0000 gives lists. The two initial register identities are by construction. This proof gives the path even before specializing to non-veto.
+
+## Arbitrary occupied prefixes at draw and save
+
+For a free nonroot frame i write n=n_i and Z=A_i+32n. For TopHash.Space use the two frame spans at i and floor(i/2), Span Z 32 since n<c_i, and the inequalities that both frame ends are at most 0xb2000≤A_i≤Z. For Table take m from **the parent** at +12. Before and aligned follow at A_i, count is the definition of Z. The parent is internal, so m belongs to
+
+    {1,8,16,17,32,78,90,120,124,128,131,256,512}.
+
+All these numbers are positive and at most 2^19. For m≤256 the remainder of 2^64 is below 256, and for 512 it is zero. This proves Fits. Reading through PARENT gives modEq. PairReady uses the five Ports fields from the phase invariant, nonroot by index, frame_span and the first sixteen bytes of each occupied operand. This gives the inputs for pair packet generation at any list length. At i=2 or 3 keep the pending result through the indexed append instead of applying a nonroot result that assumes a twin scan.
+
+For a tip its parent has m=1, including the short HT1 leaves. TipReady gets the same Ports, frame_span and the full aligned 72 bytes at 0x80000+72·leaf. Use drawSteps with the current header and count. At words 67…70 the two loads, subtraction and logical shift by five give x17=n. The shift by 33 is into x18 and leaves x17 unchanged. Follow the one or two calls with this nonce and the same parse on the final reply a. The final three-word tail clears x18 and sets the layer width. The reduction gives Parsed with x13, x14, x15 the low, middle and high values. The writes to packet or reply are disjoint from x4's frame and the destination. Carry x17=n through parsing.
+
+Use a replacement for Tip.Vacant with Parsed, x17=n, x4=node, x7=0, slot=Z, start=A_i, modulus=1 and Space. Only n=0 specializes to Vacant. The 17 store words before append write the low and high values, word32 n at Z+16 and zero at Z+20. Remainder by one gives zero at Z+24 and the initialized link at Z+28 is zero. The old prefix is disjoint. This is the exact pending tip record. Every lower tip has depth at least two. Execute append_call and Append.deeper, obtaining x16=A_i. In the twin loop after b inequalities x16=A_i+32b with b≤n and END still Z. At equality mark both slots and set x26, retaining all other payloads and fields. At b=n exit without a new flag. Update END once to Z+32. The x7=0 return at append+56 reaches 18. This also proves the deeper pair case with the corresponding two child pointers and computed label replacing the tip metadata. The nonempty case never needs a false start=slot equation.
+
+## Placement split for G1–G4
+
+The following are the installed words read directly from SignLogCode at the offsets in the inventory. They are hexadecimal. This is a static check independent of the shared build capfall1.
+
+| layer | seek word 38 | matched word 42 | Full |
+|---|---|---|---|
+|HT0|22c000ef|0cc000ef|22c0006f|
+|HT1|f58ff0ef|db8ff0ef|22c0006f|
+|HT2|c55fe0ef|ab5fe0ef|22c0006f|
+
+* G1 and G3 share the same changed address. Split the store block before its word 17 and the matched code before its word 42. The initial pieces end at appendPC. Check the unchanged suffix separately starting at appendPC+4. For the deep case the five installed steps through Append.deeper replace one old load. x1 and x9 may differ from the legacy state. Neither is read before overwrite on this return path. For the indexed case leave that suffix entirely and take the helper's saved or miss destination.
+* For G2 obtain original seek slices using the original words on Signer.image. Obtain the corresponding installed slices through Window.segment on SignerLog.image or its proven slice. Do not require the list with element 38 replaced on the old image. For G4 factor the common row proof through 37, restart at 39 only on the deeper arm, and use 44 or 51 on the root arm. The deeper scan adds three ordinary steps. On this path x1 is dead. Restrict any use of TopSeek.Shared to the unmodified windows actually visited.
+* Keep the exact Steps and ECALL witnesses for these pieces. A pure instruction contributes one empty trace edge and its instructionCycles, an ECALL contributes its singleton trace and one block. Check the non-stop source predicate at each piece before composing. Never infer the installed FixedSegment or TracePrefix just from the old total instruction count. The fixed-cost allowances in the preceding budget already count both installed helper detours.
