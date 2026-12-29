@@ -30,3 +30,15 @@ uniform cutoff leaves 2851 keys. Testing each branch against its own
 minimum leaves 1139 keys in each branch. These counts describe the
 Python evaluator. The Lean shortcut uses a checked predicate at the
 actual argument, so its validity does not depend on the support counts.
+
+## Composing the checks
+
+Use the low-degree evaluator below two and the factored tariff at all
+other degrees. Each branch agrees with the same original tariff.
+For any two lists representing the seventh start and the ordinary
+output, evaluate the former at the unseen direct price and the latter
+at the ordinary price. Multiply only the direct value by the multiplier
+through stage six. The seventh-start identity replaces the first list
+value by the initial sum. The forward invariant replaces the second
+list value by the common sweep. Their combination is the common score,
+so the final integer comparison can use this expression directly.
