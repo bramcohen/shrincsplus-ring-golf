@@ -7272,6 +7272,8 @@ globs = [
   "Uniform2752KeygenPrefix",
   "Uniform2752KeygenTailAt",
   "Uniform2752LargeCut",
+  "Uniform2752LargeDateCaps",
+  "Uniform2752LargeDirect",
   "Uniform2752LargeOriginalCaps",
   "Uniform2752LargePort",
   "Uniform2752LargePortExit",

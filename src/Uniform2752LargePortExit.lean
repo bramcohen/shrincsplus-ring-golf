@@ -14,7 +14,7 @@ open Finset
 open scoped Classical
 noncomputable section
 
-private def credit (gain : ℚ) (k : Fin 3) (q : ℕ) : ℚ :=
+def credit (gain : ℚ) (k : Fin 3) (q : ℕ) : ℚ :=
   if k = 1 ∧ q = 29 then gain else 0
 
 private theorem credit_sum (g : ℚ) : below (credit g) = g := by
@@ -30,6 +30,17 @@ private theorem credit_sum (g : ℚ) : below (credit g) = g := by
   · intro k _ hk
     simp [credit, hk]
   · simp
+
+/-- Subtract the integer saving only from the price at width 32 and load 29. -/
+def revised (t : Fin 3 → ℕ → ℕ) (g : ℚ) (k : Fin 3) (q : ℕ) : ℚ :=
+  t k q - credit g k q
+
+theorem revised_sum (t : Fin 3 → ℕ → ℕ) (g : ℚ) :
+    below (revised t g) = below (fun k q => (t k q : ℚ)) - g := by
+  have h := below_add (revised t g) (credit g)
+  rw [credit_sum] at h
+  apply eq_sub_iff_add_eq.mpr
+  simpa only [revised, sub_add_cancel] using h.symm
 
 /-- Bounds at (width 32, load 29) in weighted ticks. The unchanged part
 is v, x is the old bracket, y and z are the replacements. The final
