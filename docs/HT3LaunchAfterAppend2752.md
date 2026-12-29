@@ -70,11 +70,22 @@ states that for any remaining fuel, the rest of the call list is
 exactly the list from the destination state. This covers all scan
 lengths without assuming any particular HASH answers.
 
-Two steps remain to connect `AfterAppend.clean` to the status route.
+## Readout from the initial states
 
-1. Prove there that each one-block query has `q.1 = 0`, use this to
-   reduce `addr q` to `q.2.toNat`, and apply `header_outside` to both tags.
+[Group.keygen_readout and Group.signer_readout](../src/HT3LaunchImageCalls.lean)
+locate these two packets in the call list of each image at
+`CYCLE_LIMIT`. The list splits into the calls made up to the frame 64
+decision, the two packets, and the calls from the destination with
+the remaining fuel. The initial prefix costs 380,737 blocks. Its
+number of queries is left open.
+
+`ImageReadout` proves `q.1 = 0` for each of the two packets in that
+list, with the ordered tags above. It makes no claim about the size of
+other queries. Two steps remain on the status route.
+
+1. Use the one-block facts to reduce `addr q` to `q.2.toNat` there and
+   apply `header_outside` to both tags.
 2. Connect the `OracleComp.construct` predicate in `AfterAppend.clean`
    to `PathAll` in `CleanRuns`.
 
-This proof imports no status tables.
+These proofs import no status tables.
