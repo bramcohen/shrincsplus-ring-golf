@@ -4387,6 +4387,7 @@ globs = [
   "SignLogHT3Path2752",
   "SignLogHistory2752",
   "SignLogImage2752",
+  "SignLogIssuance2752",
   "SignLogJoin2752",
   "SignLogKeys2752",
   "SignLogLocations2752",
