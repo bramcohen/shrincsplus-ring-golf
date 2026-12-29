@@ -6,7 +6,8 @@ import Uniform2752RetainThermalGrid
 nonempty rear, one for the coarse empty rear and one for each fine (mask, mask) cell; `Valid`
 says each one dominates its contracted value. Then `commonPairRow t ≤ commonPairRowP P t`.
 `intPrices` is the valid choice with the ticket-integer fees of `Uniform2752RetainFeeTickets`
-and the terminal price on the t-grid of `Uniform2752RetainThermalGrid`. -/
+and the terminal price on the t-grid of `Uniform2752RetainThermalGrid`; no field uses a classical
+ceiling. -/
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752
 open Finset Contacts Cover Batch Paths
@@ -153,7 +154,7 @@ def intPrices : Prices where
   empty q K j b c p l := ∑ s ∈ range (K-j+1), ∑ y ∈ range (q+1),
     ((K-j).descFactorial s : ℚ) * feeUnitInt q K s p y * thermalGrid q K j b c p l s y
   fine q d m v K j b c p l := ∑ s ∈ range (K-j+1), ∑ y ∈ range (q+1),
-    ((K-j).descFactorial s : ℚ) * fee q d m v K (j+b) s p y * thermalGrid q K j b c p l s y
+    ((K-j).descFactorial s : ℚ) * feeFineInt q d m v K (j+b) s p y * thermalGrid q K j b c p l s y
 
 theorem intPrices_valid : intPrices.Valid := by
   refine ⟨fun q K j b c p l _ => ?_, fun q K j b c p l => ?_,
@@ -170,8 +171,9 @@ theorem intPrices_valid : intPrices.Valid := by
       (mul_nonneg (Nat.cast_nonneg _) (feeUnitInt_nonneg ..))
   · rw [response_fee]
     refine sum_le_sum fun s _ => sum_le_sum fun y _ => ?_
-    exact mul_le_mul_of_nonneg_left (thermal_le_grid ..)
-      (mul_nonneg (Nat.cast_nonneg _) (fee_nonneg ..))
+    exact mul_le_mul (mul_le_mul_of_nonneg_left (fee_le_fineInt ..) (Nat.cast_nonneg _))
+      (thermal_le_grid ..) (thermal_nonneg ..)
+      (mul_nonneg (Nat.cast_nonneg _) (feeFineInt_nonneg ..))
 
 theorem commonPairRow_le_int (t : Fin 28) (lo : 3 ≤ t.val+1) :
     commonPairRow t ≤ commonPairRowP intPrices t :=

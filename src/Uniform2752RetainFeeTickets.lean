@@ -174,6 +174,120 @@ theorem feeUnitInt_nonneg (q K s p y : ℕ) : 0 ≤ feeUnitInt q K s p y := by
       · exact le_rfl)
   · exact le_rfl
 
+/-! ### The fine region: per-mask ticket integers with decidable pooling -/
+
+/-- `frontRow` with its pooled class given by a decidable filter. -/
+def xClass (q : ℕ) (d : Fin 4) (K : ℕ) (m : Mask) (big : Bool) (l j : ℕ) : ℕ :=
+  if 13 ≤ q ∧ big then
+    ((univ : Finset (Fin 4 × Mask)).filter fun x => x.2 ∈ first x.1 ∧ x.2.card = m.card).sup
+      fun x => initialRows q x.1 K x.2 big l 0 j
+  else initialRows q d K m big l 0 j
+
+theorem frontRow_le_xClass (q : ℕ) (d : Fin 4) (K : ℕ) (m : Mask) (big : Bool) (l j : ℕ) :
+    frontRow q d K m big l j ≤ xClass q d K m big l j := by
+  unfold frontRow xClass
+  split_ifs
+  · unfold ceilingOn
+    apply Finset.sup_le
+    intro x hx
+    have hx' := (mem_filter.mp hx).2
+    exact Finset.le_sup (f := fun x : Fin 4 × Mask => initialRows q x.1 K x.2 big l 0 j)
+      (mem_filter.mpr ⟨mem_univ _, hx'.1, hx'.2⟩)
+  · exact le_rfl
+
+/-- `backRow` with its pooled class given by a decidable filter. -/
+def zClass (q n : ℕ) (v : Mask) (big : Bool) (s e j : ℕ) : ℕ :=
+  if 13 ≤ q ∧ (big ∨ 4 ≤ s) then
+    ((univ : Finset (Fin 12 × Mask)).filter fun x =>
+        allowed q (x.1.val, x.2) ∧ lastKey (x.1.val, x.2) = lastKey (n % 12, v)).sup
+      fun x => finalRows q x.1.val x.2 big e s j
+  else finalRows q n v big e s j
+
+theorem backRow_le_zClass (q n : ℕ) (v : Mask) (big : Bool) (s e j : ℕ) :
+    backRow q n v big s e j ≤ zClass q n v big s e j := by
+  unfold backRow zClass
+  split_ifs
+  · unfold ceilingOn
+    apply Finset.sup_le
+    intro x hx
+    have hx' := (mem_filter.mp hx).2
+    exact Finset.le_sup (f := fun x : Fin 12 × Mask => finalRows q x.1.val x.2 big e s j)
+      (mem_filter.mpr ⟨mem_univ _, hx'.1, hx'.2⟩)
+  · exact le_rfl
+
+def frontMaskInt (q : ℕ) (d : Fin 4) (K : ℕ) (m : Mask) (reg : Region) (r i : ℕ) : ℚ :=
+  ∑ a ∈ range (q+1), ∑ e ∈ range (a+1),
+    if i = (q+1)*a+(e-r) then (xClass q d K m reg.high a e : ℚ) / factor a 0 * leftWeight reg r a e
+    else 0
+
+def rearMaskInt (q n : ℕ) (v : Mask) (reg : Region) (s r i : ℕ) : ℚ :=
+  ∑ e ∈ range (q+1), ∑ j ∈ range (e+1),
+    if i = (q+1)*(e-s-r)+j then
+      (zClass q (lateClass v n) v reg.high s e j : ℚ) / factor e s * rightWeight reg s r e j
+    else 0
+
+theorem frontMaskInt_nonneg (q : ℕ) (d : Fin 4) (K : ℕ) (m : Mask) (reg : Region) (r i : ℕ) :
+    0 ≤ frontMaskInt q d K m reg r i :=
+  sum_nonneg fun _ _ => sum_nonneg fun _ _ => by
+    split_ifs
+    · exact mul_nonneg (div_nonneg (Nat.cast_nonneg _) (factorOk _ _).le) (Nat.cast_nonneg _)
+    · exact le_rfl
+
+theorem rearMaskInt_nonneg (q n : ℕ) (v : Mask) (reg : Region) (s r i : ℕ) :
+    0 ≤ rearMaskInt q n v reg s r i :=
+  sum_nonneg fun _ _ => sum_nonneg fun _ _ => by
+    split_ifs
+    · exact mul_nonneg (div_nonneg (Nat.cast_nonneg _) (factorOk _ _).le) (Nat.cast_nonneg _)
+    · exact le_rfl
+
+theorem sharedP_le_int (q : ℕ) (d : Fin 4) (K : ℕ) (m : Mask) (reg : Region) (r i : ℕ) :
+    (sharedRaw.expand.P q d K m reg r).coeff i ≤ frontMaskInt q d K m reg r i := by
+  change (leftFeature reg q r (sharedRaw.F q d K m reg.high)).coeff i ≤ _
+  unfold leftFeature feature frontMaskInt
+  simp only [finsetSum_coeff, coeff_C_mul_X_pow]
+  refine sum_le_sum fun a _ => sum_le_sum fun e _ => ?_
+  split_ifs
+  · refine mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg _)
+    refine div_le_div_of_nonneg_right ?_ (factorOk _ _).le
+    exact_mod_cast frontRow_le_xClass q d K m reg.high a e
+  · exact le_rfl
+
+theorem sharedT_le_int (q : ℕ) (d : Fin 4) (n : ℕ) (v : Mask) (reg : Region) (s r i : ℕ) :
+    (sharedRaw.expand.T q d n v reg s r).coeff i ≤ rearMaskInt q n v reg s r i := by
+  change (rightFeature reg q s r (sharedRaw.G q (lateClass v n) v reg.high s)).coeff i ≤ _
+  unfold rightFeature feature rearMaskInt
+  simp only [finsetSum_coeff, coeff_C_mul_X_pow]
+  refine sum_le_sum fun e _ => sum_le_sum fun j _ => ?_
+  split_ifs
+  · refine mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg _)
+    change (backRow q (lateClass v n) v reg.high s e j : ℚ) / factor e s ≤ _
+    refine div_le_div_of_nonneg_right ?_ (factorOk _ _).le
+    exact_mod_cast backRow_le_zClass q (lateClass v n) v reg.high s e j
+  · exact le_rfl
+
+/-- The fine fee with per-mask ticket integers. -/
+def feeFineInt (q : ℕ) (d : Fin 4) (m v : Mask) (K h s p y : ℕ) : ℚ :=
+  (p.factorial : ℚ) * ∑ reg ∈ ([.short,.early,.late] : List Region).toFinset, ∑ r ∈ range (q+1),
+    ∑ x ∈ antidiagonal ((q+1)*p+y),
+      frontMaskInt q d K m reg r x.1 * rearMaskInt q (limitOf q h) v reg s r x.2
+
+theorem fee_le_fineInt (q : ℕ) (d : Fin 4) (m v : Mask) (K h s p y : ℕ) :
+    fee q d m v K h s p y ≤ feeFineInt q d m v K h s p y := by
+  unfold fee feeFineInt
+  refine mul_le_mul_of_nonneg_left (sum_le_sum fun reg _ => sum_le_sum fun r _ => ?_)
+    (Nat.cast_nonneg _)
+  rw [Polynomial.coeff_mul]
+  refine sum_le_sum fun x _ => ?_
+  exact mul_le_mul (sharedP_le_int ..) (sharedT_le_int ..) (sharedT_nonneg ..)
+    (frontMaskInt_nonneg ..)
+
+theorem feeFineInt_nonneg (q : ℕ) (d : Fin 4) (m v : Mask) (K h s p y : ℕ) :
+    0 ≤ feeFineInt q d m v K h s p y :=
+  mul_nonneg (Nat.cast_nonneg _) (sum_nonneg fun _ _ => sum_nonneg fun _ _ => sum_nonneg fun _ _ =>
+    mul_nonneg (frontMaskInt_nonneg ..) (rearMaskInt_nonneg ..))
+
+#print axioms fee_le_fineInt
+
 #print axioms feePlus_le_int
 #print axioms feeUnit_le_int
 
