@@ -3126,6 +3126,7 @@ globs = [
   "HT3MatchedSeek2752",
   "HT3MatchedUse2752",
   "HT3ParentStack",
+  "HT3ParentTree",
   "HT3PendingData2752",
   "HT3PendingDraw2752",
   "HT3PendingKeygen2752",
