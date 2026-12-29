@@ -31,6 +31,10 @@ def check():
     ordinary = 90000000 + 4107830338 + extra
     blocks = 380724 + 119140
     assert ordinary <= 4408522852 and blocks <= 609051
+    assert 4408522852 - extra == 4218522852
+    assert 4288985052 - extra == 4098985052
+    assert ordinary - 4288985052 == 98845286
+    assert 4408522852 - ordinary == 20692514
     print('constant slack', reserve + extra - fixed)
     print('ordinary slack', 4408522852 - ordinary, 'block slack', 609051 - blocks)
 

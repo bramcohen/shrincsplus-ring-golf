@@ -66,3 +66,19 @@ priced theorem without unfolding the scan or its layouts. Do not
 evaluate a numerical fill sum. Isolate prefix composition from the
 counter arithmetic. Bind using the difference from the full budget at
 each endpoint. No recomputation of the query trace is necessary.
+
+## Variable total at the join
+
+Let C be the caller's ordinary budget. Use b ≤ 609051 and o ≤ C
+even for a closed prefix. At every reached handoff require b+B ≤ 499864
+and o+P+190000000 ≤ C. Bind with residual allowances 609051-b and
+C-o. The two prefix bounds ensure both subtractions are exact even
+when there is no handoff. The suffix bound above and the handoff
+inequalities prove that each suffix fits. This uses a single application
+of the bind lemma and linear arithmetic without expanding P.
+
+For C = 4408522852 the allowed o+P is 4218522852. The earlier
+4197830338 bound leaves 20692514 spare. For C = 4288985052 the
+allowed o+P is 4098985052. The earlier estimate exceeds this by
+98845286, so that specialization needs a stronger prefix estimate.
+The parametric lemma supplies neither prefix estimate on its own.
