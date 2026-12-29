@@ -21,9 +21,9 @@ set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 
-variable {p : Place} {l : Layer} {s d : MachineState} {x : Label × Label}
+variable {p : Place} {l : Layer} {s d : MachineState} {x : Uniform2752.GiveUp.LogRows.Orders.Label × Uniform2752.GiveUp.LogRows.Orders.Label}
 
-structure Limbs (s : MachineState) (x : Label × Label) : Prop where
+structure Limbs (s : MachineState) (x : Uniform2752.GiveUp.LogRows.Orders.Label × Uniform2752.GiveUp.LogRows.Orders.Label) : Prop where
   left0 : s.getMem (s.getReg .x17) = wire x 0
   left1 : s.getMem (s.getReg .x17 + 8) = wire x 1
   right0 : s.getMem (s.getReg .x18) = wire x 2
