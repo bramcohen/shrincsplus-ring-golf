@@ -19,23 +19,14 @@ the installed table ρ. With the rows of `W2752` free in `(ρ, sk)` this is fals
 `RecordMap` alone is satisfiable by `recB = id`; the content that is not vacuous is the ρ-free type of
 the rows and `productFail_rec_congr`.
 
-`RecordMap` is a private fine record, not the exposed B0 of UpperLaw §5.1: the mask's `field` takes
-`∃ y` agreeing with `x` on `F a`, and `F a` holds the own cells, free completions included, so a
-record under which the mask is a function must carry them. Only the decision bit
-`usable (productFail …)` is exposed (`Reader2752.decision_factor`).
+`RecordMap` is a private fine record. The exposed row record B₀ also determines the mask of
+`W2752`: row congruence reduces the existential over completions agreeing on F to the predicate
+at x. See `RowsPremise.exact_mask` in `Uniform2752ReaderReconstruct`. On joint support the
+projection to B₀ therefore already determines usability, without an extra decision bit.
 
-NAMED INPUTS (for the math owner):
-* UpperLaw §6.2 with B = (B0, decision bit): the rest of §6.2 tolerates that one extra bit;
-* the key coordinate: with fixed endpoints (one canonical source cell per chain class,
-  `ReaderComparison2752`) the instance is `K = Unit` and `keyRec` constant; until then a nontrivial
-  `keyRec sk` is a coordinate of the fine record.
-
-`RowsPremise.record` (`Uniform2752SecurityImages2752`, UpperLaw §5.1) alone does not give the §6.2
-claim: (a) `record` may read ρ (`record = id` satisfies its fields), so U can still vary with ρ;
-(b) it factors each row predicate at the counterfactual table `y`, while the mask's `field` takes
-`∃ y` agreeing with `x` on `F a`, so the mask is not a function of `record (ρ, (sk, x))`. The
-congruence that works is `x` on `readCells` (`productFail_rec_congr`). `RecordMap` is kept separate
-from `RowsPremise`.
+Factorization through `RowsPremise.record` alone permits access to ρ. The restriction on the
+rows here remains necessary for the separate invariance argument. With fixed endpoints
+(`ReaderComparison2752`) one can take K = Unit and a constant key record.
 
 Note: `docs/reduction/UsableRecord2752.md`.
 -/

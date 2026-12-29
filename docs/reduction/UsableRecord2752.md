@@ -28,36 +28,29 @@ passes the instance.
 
 ## Exposed data
 
-`RecordMap` is a private fine record, not the exposed B0 of UpperLaw §5.1. The mask's `field` takes
-`∃ y` agreeing with x on `F a`, and `F a` holds the own cells, free completions included. So any
-record under which the mask is a function must carry those cells, which contradicts §5.1 if it were
-B0. Only the decision bit is exposed:
+The private fine record `RecordMap` and the exposed row record B₀ give
+two ways to recover the same mask. The fine record keeps the key record
+and all table entries on `readCells`. For fixed endpoints a constant
+key record with K = Unit suffices. In general the private key record
+need not appear in B₀.
+
+For the exposed record, `RowsPremise` factors all four row predicates
+through `record`. At every upper address the existential over completions
+agreeing on F is equivalent to the predicate at x itself, by row
+congruence in one direction and the witness x in the other. The owner
+case also tests that the three upper addresses are clear. Therefore
+these four predicates determine the entire mask of `W2752`.
+See [the reconstruction proof](ReaderReconstruction2752.md).
 
 | statement | content |
 |---|---|
-| `Reader2752.decisionBit` | `usable (productFail … z)` |
-| `Reader2752.decision_factor` | the bit is a function of `recMap.recB` |
+| `Reader2752.decision_factor` | The private fine record determines usability. |
+| `RowsPremise.exact_mask` | The row record determines the mask at every key. |
+| `RowsPremise.supported` | On joint support the exposed projection gives the same mask. |
 
-`RowsPremise` (decision-level `record`/`keep`, B0) is unchanged.
-
-## Named inputs, for the math owner
-
-1. **One extra bit.** UpperLaw §6.2 now reads "usable is (B0, bit)-measurable", which is immediate.
-   The rest of §6.2 has to tolerate the bit in B.
-2. **Key coordinate.** With fixed endpoints (one canonical source cell per chain class, `ReaderComparison2752`
-   on `bramcohen/w11-reader-rec`) the instance is `K = Unit` and `keyRec` is constant, so this input
-   disappears. Until then, a nontrivial `keyRec sk` is a coordinate of the fine record only.
-
-`RecordMap` by itself is satisfiable by `recB = id`. The content that is not vacuous is the ρ-free
-type of the rows and `productFail_rec_congr`.
-
-## Why `RowsPremise.record` is not enough
-
-`RowsPremise` (UpperLaw §5.1) factors each row predicate through
-`record : RawTable × Seed → B₀`, but:
-
-- (a) `record` may read ρ, since `record = id` satisfies its fields;
-- (b) it factors the predicate at the counterfactual table `y`, while the mask's `field` takes `∃ y`
-  agreeing with x on `F a`, so the mask is not a function of `record (ρ, (sk, x))`.
-
-`RecordMap` is a separate input next to it, which leaves the landed structure unedited.
+In particular §6.2 requires no additional decision bit on joint support.
+The separate issue is access to ρ. A representation through a record
+alone permits a record as detailed as the identity, so it cannot prove
+independence from ρ. The reader enforces the restriction on its rows
+by type. The intended application must also construct the specified
+coarse exposure and joint law.
