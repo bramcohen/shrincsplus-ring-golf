@@ -67,16 +67,16 @@ structure Inv (b : Word) (r : MachineState) (M : Nat → Nat) (p : Point) (s : M
   shape : Shape r M
   heap : Heap r s c st cur
   regs : ∀ i ∈ kept, s.getReg i = r.getReg i
-  root : r.getReg .x6 = frame 1
+  rootReg : r.getReg .x6 = frame 1
   ports : TopHash.Ports r
   mode : s.getReg .x7 = 0
   pc : s.pc = (match p with | .seek _ => b | .resume _ => TopSeek.loc b 18)
-  frame : s.getReg .x4 = frame p.frame
+  ptr : s.getReg .x4 = frame p.frame
   range : 1 ≤ p.frame ∧ p.frame < 824 ∧ (∀ k, p = .resume k → 2 ≤ k)
   path : OnPath st p.frame
   above : ∀ a, Anc a p.frame → cur a = 0 ∧ (2 ≤ a → c a < cap a)
   fresh : cur 1 = 0
-  joins : ∀ j, 1 ≤ j → j < 412 → (∀ k, p = .resume k → j ≠ k/2) → JoinOk r c st cur j
+  joinOk : ∀ j, 1 ≤ j → j < 412 → (∀ k, p = .resume k → j ≠ k/2) → JoinOk r c st cur j
   received : ∀ k, p = .resume k → Received c st cur k
   records : Records s
 
