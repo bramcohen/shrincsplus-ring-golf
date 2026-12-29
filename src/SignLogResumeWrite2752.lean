@@ -1,4 +1,3 @@
-import SignLogCapFailurePrefix2752
 import SignLogResumeLink2752
 
 namespace Alias29.U2752.SignerLog.Scan
@@ -21,6 +20,14 @@ attribute [local irreducible] SaltWire.index SaltWire.hide
 variable {entry s t : MachineState} {h : Hash} {mark : Mark} {inv : Invariant}
   {j n k : Nat} {st : St} {p : Place} {f : Stage}
 
+
+theorem region_band {q : Word} (mem : Refusal.Region q) :
+    0x58000 ≤ q.toNat ∧ q.toNat < 0x70000 := by
+  rcases mem with h | h | ⟨i,hi,rfl⟩
+  · omega
+  · omega
+  · rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
+    omega
 
 theorem retry_out {q : Word} (w : RetryWord q) : ¬ Refusal.Region q := by
   intro mem

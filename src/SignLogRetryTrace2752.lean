@@ -15,6 +15,11 @@ structure LowerTrace (h : Hash) (s t : MachineState) (j : ℕ) : Prop where
 
 variable {h : Hash} {s t u : MachineState} {j k c b : ℕ} {f : Stage}
 
+theorem LowerFrame.failure (a : LowerFrame s t) (stack : t.getReg .x2 = 0x18d0)
+    (pc : t.pc = failurePC f) (link : ExitLink image h s t j) (room : j + 45 ≤ b) :
+    FailurePrefix h s f b :=
+  ⟨t,j,link,room,pc,a.retry stack,fun q w => a.route q (.inr (.inr (.inl (.inl w))))⟩
+
 theorem LowerTrace.refl : LowerTrace h s s 0 :=
   ⟨ExitLink.refl,⟨fun _ _ => rfl,fun _ _ => rfl⟩⟩
 
