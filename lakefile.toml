@@ -2478,6 +2478,7 @@ globs = [
   "HT3LiveFourthExitKeptStack",
   "HT3LiveFourthExitLabelRead",
   "HT3LiveFourthExitMode",
+  "HT3LiveFourthExitOtherReg",
   "HT3LiveFourthExitOtherSpan",
   "HT3LiveFourthExitParentRead",
   "HT3LiveFourthExitParentWord",
