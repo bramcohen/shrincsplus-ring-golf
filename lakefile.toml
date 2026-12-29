@@ -4499,6 +4499,7 @@ globs = [
   "SignLogCapPrefix2752",
   "SignLogCapPriced2752",
   "SignLogCapProjection2752",
+  "SignLogCapReach2752",
   "SignLogCapReenter2752",
   "SignLogCapReframe2752",
   "SignLogCapReload2752",
