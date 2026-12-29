@@ -14575,6 +14575,7 @@ globs = [
   "Uniform2754IncompleteD1UpperScale",
   "Uniform2754IncompleteD1WaitingGap",
   "Uniform2754IncompleteD1WaitingSet",
+  "Uniform2754IncompleteD1Wave2752",
   "Uniform2754IncompleteD1WordTable",
   "Uniform2754IncompleteD1YoungActive",
   "Uniform2754IncompleteD1YoungEnd",
