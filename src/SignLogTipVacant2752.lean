@@ -16,7 +16,7 @@ set_option maxHeartbeats 2500000
 
 variable {s t u v z : MachineState} {l : Layer} {a : BitVec 256} {h : Hash} {im : Image}
 
-def headSlot (l : Layer) := LogHeap.lists l (cut l)
+def headSlot (l : Layer) := LogHeap.lists l (LowerFrames.cut l)
 
 theorem head_span (l : Layer) :
     0xc0000 ≤ (headSlot l).toNat ∧ (headSlot l).toNat ≤ 0xfcf000 ∧
@@ -26,11 +26,11 @@ theorem head_span (l : Layer) :
 structure FirstSlot (l : Layer) (t : MachineState) : Prop where
   slot : TopHash.slot t = headSlot l
   start : TopHash.start t = headSlot l
-  parent : TopHash.parent t = addr (cut l / 2)
+  parent : TopHash.parent t = addr (LowerFrames.cut l / 2)
   modulus : TopHash.modulus t = 1
 
 private theorem narrow (l : Layer) :
-    ((LogHeap.lists l (cut l)).truncate 32).zeroExtend 64 = headSlot l := by
+    ((LogHeap.lists l (LowerFrames.cut l)).truncate 32).zeroExtend 64 = headSlot l := by
   apply BitVec.eq_of_toNat_eq
   have bound := (head_span l).2.1
   unfold headSlot at *
@@ -40,11 +40,11 @@ private theorem narrow (l : Layer) :
 theorem first_slot (out : Tip.Landed h l u s t) (init : LogHeap.First l u s) :
     FirstSlot l t := by
   obtain ⟨v,_,heap⟩ := init.heap
-  have n := heap.readback (cut l) (by cases l <;> decide) (by cases l <;> decide)
-  have p := heap.readback (cut l / 2) (by cases l <;> decide) (by cases l <;> decide)
-  have rd := TopSeek.word_eq_getWord32 (p := addr (cut l)) (by cases l <;> decide) s
-  have rp := TopSeek.word_eq_getWord32 (p := addr (cut l / 2)) (by cases l <;> decide) s
-  have par : TopHash.parent t = addr (cut l / 2) := by
+  have n := heap.readback (LowerFrames.cut l) (by cases l <;> decide) (by cases l <;> decide)
+  have p := heap.readback (LowerFrames.cut l / 2) (by cases l <;> decide) (by cases l <;> decide)
+  have rd := TopSeek.word_eq_getWord32 (p := addr (LowerFrames.cut l)) (by cases l <;> decide) s
+  have rp := TopSeek.word_eq_getWord32 (p := addr (LowerFrames.cut l / 2)) (by cases l <;> decide) s
+  have par : TopHash.parent t = addr (LowerFrames.cut l / 2) := by
     rw [TopHash.parent,out.node,out.mem _ (by unfold Tip.Away; cases l <;> decide)]
     refine (rd 20).trans ((congrArg (BitVec.zeroExtend 64) n.parent).trans ?_)
     cases l <;> rfl
@@ -61,7 +61,7 @@ theorem first_slot (out : Tip.Landed h l u s t) (init : LogHeap.First l u s) :
     refine (rp 12).trans ((congrArg (BitVec.zeroExtend 64) p.modulus).trans ?_)
     cases l <;> rfl
 
-theorem FirstSlot.space (data : FirstSlot l t) (ptr : t.getReg .x4 = addr (cut l)) :
+theorem FirstSlot.space (data : FirstSlot l t) (ptr : t.getReg .x4 = addr (LowerFrames.cut l)) :
     TopHash.Space t := by
   obtain ⟨lo,hi,al⟩ := head_span l
   have endMem : 0xfcf000 + 32 ≤ MEMORY_BYTES := by decide
@@ -74,7 +74,7 @@ theorem FirstSlot.space (data : FirstSlot l t) (ptr : t.getReg .x4 = addr (cut l
 
 
 theorem first_vacant (out : Tip.Landed h l u s t) (init : LogHeap.First l u s) :
-    Tip.Vacant l (addr (cut l)) (headSlot l) (Tip.firstAnswer l h u) t := by
+    Tip.Vacant l (addr (LowerFrames.cut l)) (headSlot l) (Tip.firstAnswer l h u) t := by
   have data := first_slot out init
   exact ⟨out.parsed,out.nonce,out.node,out.batch,data.slot,data.start,data.modulus,data.space out.node⟩
 

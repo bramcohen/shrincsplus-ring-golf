@@ -33,8 +33,8 @@ theorem setup_prefix (h : Hash) (port : Ports l s t) :
     ∃ u k c, Steps image t k c u ∧ k ≤ c ∧ c ≤ setupCost l ∧
       Prefix image h (stop l) t u k ∧ TracePrefix h (stop l) t u k [] ∧
       LogHeap.First l s u ∧ LowerFrame t u := by
-  have one : ∀ v : MachineState, (start l).toNat ≤ v.pc.toNat →
-      v.pc.toNat < (start l).toNat + 4 * (LogHeap.words l).length → ¬ stop l v := by
+  have one : ∀ v : MachineState, (LowerFrames.start l).toNat ≤ v.pc.toNat →
+      v.pc.toNat < (LowerFrames.start l).toNat + 4 * (LogHeap.words l).length → ¬ stop l v := by
     intro v lo hi
     rw [LogHeap.code_length] at hi
     have band := And.intro lo hi

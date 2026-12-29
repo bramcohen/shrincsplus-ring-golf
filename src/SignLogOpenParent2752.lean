@@ -25,7 +25,7 @@ theorem MatchedPair.low (a : MatchedPair h l u s t z v y x m)
   refine ⟨out.controls.2.1.trans ((a.ordered.regs _ (by decide)).trans
     ((a.inserted.regs _ (by decide)).trans ((a.sibling.frame.regs _ (by decide)).trans
       ((a.next.regs _ (by decide)).trans ((a.saved.regs _ (by decide)).trans a.first.state))))),?_,?_⟩
-  · have lo := (LogHeap.list_span (l := l) (j := cut l/2) (by cases l <;> decide)).1
+  · have lo := (LogHeap.list_span (l := l) (j := LowerFrames.cut l/2) (by cases l <;> decide)).1
     refine (out.mem _ (by decide) ?_ (.inl ?_) (by intro j hj; omega)).trans
       (a.heap_at _ (by decide) (by decide) ?_ ?_ ?_)
     · rw [a.ordered.frame]

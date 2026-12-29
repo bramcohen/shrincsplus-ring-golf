@@ -19,14 +19,14 @@ open Tip (Second Landed secondLimb secondWords secondHeader firstAnswer)
 variable {l : Layer} {s t u v z : MachineState} {h : Hash} {a : BitVec 256}
 
 private theorem fixed_low (next : Second l z v)
-    (saved : Tip.SavedAt l (addr (cut l)) (headSlot l) a t z)
+    (saved : Tip.SavedAt l (addr (LowerFrames.cut l)) (headSlot l) a t z)
     (x : Word) (hx : x.toNat < 0x92000) :
     v.getMem x = t.getMem x := by
   have lo := (head_span l).1
   refine (next.mem _ ?_).trans (saved.mem _ ?_ (.inl (by omega)))
   all_goals rintro rfl; cases l <;> exact absurd hx (by decide)
 
-theorem sibling_ready (next : Second l z v) (saved : Tip.SavedAt l (addr (cut l)) (headSlot l) (firstAnswer l h u) t z)
+theorem sibling_ready (next : Second l z v) (saved : Tip.SavedAt l (addr (LowerFrames.cut l)) (headSlot l) (firstAnswer l h u) t z)
     (out : Landed h l u s t) : TopHash.TipReady v := by
   have reg (j : Reg) (x : j ∉ TopSeek.scratch) (y : j ∉ [.x8,.x9,.x16,.x19]) :=
     (next.regs j x).trans (saved.regs j y)
@@ -40,11 +40,11 @@ theorem sibling_ready (next : Second l z v) (saved : Tip.SavedAt l (addr (cut l)
   · rw [next.triple_ptr]
     constructor <;> decide
 
-theorem sibling_index (next : Second l z v) (saved : Tip.SavedAt l (addr (cut l)) (headSlot l) (firstAnswer l h u) t z)
+theorem sibling_index (next : Second l z v) (saved : Tip.SavedAt l (addr (LowerFrames.cut l)) (headSlot l) (firstAnswer l h u) t z)
     (out : Landed h l u s t) : v.getMem 0x2008 = u.getMem 0xb2008 :=
   (fixed_low next saved _ (by decide)).trans out.index
 
-theorem sibling_limb (next : Second l z v) (saved : Tip.SavedAt l (addr (cut l)) (headSlot l) (firstAnswer l h u) t z)
+theorem sibling_limb (next : Second l z v) (saved : Tip.SavedAt l (addr (LowerFrames.cut l)) (headSlot l) (firstAnswer l h u) t z)
     (out : Landed h l u s t) (init : LogHeap.First l u s) (j : Nat) (hj : j < 9) :
     secondLimb v j = secondLimb u j := by
   let x := 0x80048 + w (8*j)
@@ -55,7 +55,7 @@ theorem sibling_limb (next : Second l z v) (saved : Tip.SavedAt l (addr (cut l))
     (init.mem _ ?_ ?_ (.inl (by unfold LowerFrames.base; omega))))
   all_goals generalize x = q at *; rintro rfl; exact absurd b (by decide)
 
-theorem sibling_words (next : Second l z v) (saved : Tip.SavedAt l (addr (cut l)) (headSlot l) (firstAnswer l h u) t z)
+theorem sibling_words (next : Second l z v) (saved : Tip.SavedAt l (addr (LowerFrames.cut l)) (headSlot l) (firstAnswer l h u) t z)
     (out : Landed h l u s t) (init : LogHeap.First l u s) :
     TopHash.tipWords v = secondWords l (u.getMem 0xb2008) (secondLimb u) := by
   have eq := sibling_limb next saved out init
@@ -77,7 +77,7 @@ theorem sibling_words (next : Second l z v) (saved : Tip.SavedAt l (addr (cut l)
   | _+8 => rfl
 
 theorem sibling_draw (next : Second l z v)
-    (saved : Tip.SavedAt l (addr (cut l)) (headSlot l) (firstAnswer l h u) t z)
+    (saved : Tip.SavedAt l (addr (LowerFrames.cut l)) (headSlot l) (firstAnswer l h u) t z)
     (out : Landed h l u s t) (init : LogHeap.First l u s) :
     ∃ y, Prefix image h (stop l) v y (Tip.drawSteps l) ∧
       TracePrefix h (stop l) v y (Tip.drawSteps l) (drawCalls l h v) ∧
