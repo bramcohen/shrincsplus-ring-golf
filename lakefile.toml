@@ -4494,6 +4494,7 @@ globs = [
   "SignLogCapNext2752",
   "SignLogCapNormalize2752",
   "SignLogCapOrders2752",
+  "SignLogCapOwnerDraw2752",
   "SignLogCapOwnerFrame2752",
   "SignLogCapOwnerHeap2752",
   "SignLogCapOwnerMachine2752",
