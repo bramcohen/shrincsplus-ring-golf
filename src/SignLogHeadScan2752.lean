@@ -48,7 +48,7 @@ variable {im : Image} {s : MachineState}
 theorem readLabel (site : Placed im) (pc : s.pc = 0x3c18)
     (valid : accessValid (s.getReg .x20 + 24) 4 = true) :
     Steps im s 1 1 (tagged s) := by
-  refine one (m := .load .wu .x21 .x20 24) (site.fetch_at 0 _ rfl s pc) rfl rfl ?_
+  refine one (m := .load .wu .x21 .x20 24) (CodeAt.fetch_at site 0 _ rfl s pc) rfl rfl ?_
   rw [Micro.exec,LoadKind.width,if_pos valid,pc]
   rfl
 
@@ -57,11 +57,11 @@ theorem deeper (site : Placed im) (pc : s.pc = 0x3c18)
     Steps im s 3 3 ((tagged s).setPC (s.getReg .x1 &&& ~~~1#64)) := by
   let a := (tagged s).setPC 0x3c20
   have branch : Steps im (tagged s) 1 1 a := by
-    refine one (m := .branch .eq .x4 .x6 8) (site.fetch_at 1 _ rfl (tagged s) rfl) rfl rfl ?_
+    refine one (m := .branch .eq .x4 .x6 8) (CodeAt.fetch_at site 1 _ rfl (tagged s) rfl) rfl rfl ?_
     change some ((tagged s).setPC (if s.getReg .x4 == s.getReg .x6 then 0x3c24 else 0x3c20)) = _
     simp only [beq_iff_eq,if_neg deep] <;> rfl
   have ret : Steps im a 1 1 (a.setPC (s.getReg .x1 &&& ~~~1#64)) := by
-    refine one (m := .jalr .x0 .x1 0) (site.fetch_at 2 _ rfl a rfl) rfl rfl ?_
+    refine one (m := .jalr .x0 .x1 0#64) (CodeAt.fetch_at site 2 _ rfl a rfl) rfl rfl ?_
     rw [Micro.exec,BitVec.add_zero]
     rfl
   exact ((readLabel site pc valid).trans branch).trans ret
@@ -70,17 +70,17 @@ theorem prepare (site : Placed im) (h : Ready s) :
     ∃ t k, Steps im s k k t ∧ k ≤ 7 ∧ AtSlot s t := by
   let a := (tagged s).setPC 0x3c24
   have branch : Steps im (tagged s) 1 1 a := by
-    refine one (m := .branch .eq .x4 .x6 8) (site.fetch_at 1 _ rfl (tagged s) rfl) rfl rfl ?_
+    refine one (m := .branch .eq .x4 .x6 8) (CodeAt.fetch_at site 1 _ rfl (tagged s) rfl) rfl rfl ?_
     change some ((tagged s).setPC (if s.getReg .x4 == s.getReg .x6 then 0x3c24 else 0x3c20)) = _
     simp only [beq_iff_eq,if_pos h.root] <;> rfl
   let b := (a.setReg .x23 (saved s)).setPC 0x3c28
   have load : Steps im a 1 1 b := by
-    refine one (m := .load .wu .x23 .x4 28) (site.fetch_at 3 _ rfl a rfl) rfl rfl ?_
+    refine one (m := .load .wu .x23 .x4 28) (CodeAt.fetch_at site 3 _ rfl a rfl) rfl rfl ?_
     rw [Micro.exec,show a.getReg .x4 + 28 = cur s from rfl,LoadKind.width,if_pos h.cursor]
     rfl
   let c := b.setPC (if saved s = 0 then 0x3c2c else 0x3c38)
   have test : Steps im b 1 1 c := by
-    refine one (m := .branch .ne .x23 .x0 16) (site.fetch_at 4 _ rfl b rfl) rfl rfl ?_
+    refine one (m := .branch .ne .x23 .x0 16) (CodeAt.fetch_at site 4 _ rfl b rfl) rfl rfl ?_
     change some (b.setPC (if saved s != 0 then 0x3c38 else 0x3c2c)) = _
     simp only [bne_iff_ne,ne_eq,ite_not] <;> rfl
   have front := (((readLabel site h.pc h.valid).trans branch).trans load).trans test
@@ -88,16 +88,16 @@ theorem prepare (site : Placed im) (h : Ready s) :
   · have pc : c.pc = 0x3c2c := by unfold c; exact if_pos empty
     let d := (c.setReg .x23 (pointer s (s.getReg .x8 + 8))).setPC 0x3c30
     have limit : Steps im c 1 1 d := by
-      refine one (m := .load .wu .x23 .x8 8) (site.fetch_at 5 _ rfl c pc) rfl rfl ?_
+      refine one (m := .load .wu .x23 .x8 8) (CodeAt.fetch_at site 5 _ rfl c pc) rfl rfl ?_
       rw [Micro.exec,show c.getReg .x8 = s.getReg .x8 from rfl,
         LoadKind.width,if_pos (h.limit empty),pc]
       rfl
     let e := (d.setReg .x21 (label s <<< (2 : Nat))).setPC 0x3c34
     have shift : Steps im d 1 1 e :=
-      one (m := .alu .x21 .sll (.reg .x21) (.imm 2)) (site.fetch_at 6 _ rfl d rfl) rfl rfl rfl
+      one (m := .alu .x21 .sll (.reg .x21) (.imm 2)) (CodeAt.fetch_at site 6 _ rfl d rfl) rfl rfl rfl
     let f := (e.setReg .x23 (firstSlot s)).setPC 0x3c38
     have add : Steps im e 1 1 f :=
-      one (m := .alu .x23 .add (.reg .x23) (.reg .x21)) (site.fetch_at 7 _ rfl e rfl) rfl rfl rfl
+      one (m := .alu .x23 .add (.reg .x23) (.reg .x21)) (CodeAt.fetch_at site 7 _ rfl e rfl) rfl rfl rfl
     refine ⟨f,7,((front.trans limit).trans shift).trans add,le_rfl,rfl,?_,rfl,?_⟩
     · unfold selected; rw [if_pos empty] <;> rfl
     · intro x hx

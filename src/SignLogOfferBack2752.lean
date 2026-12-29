@@ -65,7 +65,7 @@ theorem branch_new (pc : s.pc = (parent l).pc 35) :
     fetch image s = some (.base (.BEQ .x9 .x0 80)) := by
   have placed : CodeAt image ((parent l).pc 35) [0x04048863] := by
     cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
-  exact (placed.fetch_at 0 _ rfl _ (pc.trans (BitVec.add_zero _).symm)).trans rfl
+  exact (CodeAt.fetch_at placed 0 _ rfl _ (pc.trans (BitVec.add_zero _).symm)).trans rfl
 
 theorem go35 (pc : s.pc = (parent l).pc 35) : ¬ stop l s := by
   unfold stop
