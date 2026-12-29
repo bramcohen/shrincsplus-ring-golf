@@ -180,3 +180,15 @@ the guard equality separately from the 46 metadata records. In the
 same step carry the two seed words at 16 and 24 from the entry.
 Together with the equal header and zero pad this fixes the inputs
 read by the seed packet before hashing.
+
+### Packet and result comparisons
+
+At a seed call compare x4 and the two seed words. At a pair call compare
+x28 and both triples in x13 through x18. At a link call compare x28
+and the first triple. The packet stores cover offsets 8 and 24 through
+56. The other words at offsets 0 and 16 are the common header and pad.
+Compare all eight words at the ECALL. The same answer supplies three
+words at 4160, 4168, 4176. Seed uses the first two. Pair and link
+also need the same radix in x3 for the remainder instruction.
+The radix after seed is 135, after link it is 131, and the pair
+retains its incoming radix.
