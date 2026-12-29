@@ -6159,6 +6159,8 @@ globs = [
   "Uniform2752InteriorBandPhysicalColumn",
   "Uniform2752InteriorBandPhysicalErase",
   "Uniform2752InteriorBandPhysicalList",
+  "Uniform2752InteriorBandPhysicalPath",
+  "Uniform2752InteriorBandPhysicalTransport",
   "Uniform2752InteriorBandPlan",
   "Uniform2752InteriorBandPrice",
   "Uniform2752InteriorBandProgram",
