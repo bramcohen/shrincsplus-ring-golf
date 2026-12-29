@@ -172,3 +172,39 @@ a constant guessed operand chosen after seeing the tested value is
 not covered. For transcription separate the weighted sum lemma, three
 prefix invariance proofs and the stepCharge sum. The physical kernels
 and the R6 packet classification remain inputs.
+
+## 5. Index and rate checks for R6 and R10
+
+A live unary at output degree e uses the **input** degree e+1.
+In [DeepRead §2.2](Uniform2754WorkerThreeDeepRead.md), at j=45
+degree 35 retains the low 128 bits and degree 34 retains W.
+Therefore (45,34) tests the low half, paying floorQ in row 7.
+Its output mark uses W. At (45,33) the input is W, paying rateV
+in row 8, and the output uses C. The degree-35 call itself is a
+seed. Every other missing deep input uses C, including a child
+zero at a pair. A quarter also uses degree-zero C. This exhausts
+the input cases and proves agreement with liveH0.
+
+At one owner the menu index i is below 616, 274 or 211 by height.
+In [LowerInputs §3.1](Uniform2754WorkerThreeLowerInputs.md) both
+components of P(i) are at most floor(sqrt i). Since 616≤25²,
+274≤17² and 211≤15², there are at most 25,17,15 possible indices
+at a fixed half. Applying P again at an index below 25 gives
+at most five possible nonces at a fixed quarter. The larger
+root and upper capacities of the log image leave these tip caps
+unchanged. At each variable v the selected index is itself
+examined. Delete it before taking the image of the other examined
+indices at this same site and degree. Hence |E_v|≤24 at a half
+and ≤4 at a quarter. Repeated labels can only reduce these bounds.
+
+With the definitions at [ReaderPath lines 56–59](../../src/ReaderPath2752.lean),
+
+    m = floor((2^64+130)/131) / 2^185
+    readerGamma = m / (1−24m)
+    readerGamma' = (1+2^−60) readerGamma.
+
+The numerator of m is at most 2^64, so 24m ≤ 24/2^121 < 1.
+Thus the excluded mass is at most 24m and the remaining mass
+is positive. The conditional atom bound uses readerGamma. The
+row-1 fee uses readerGamma', covering the residual multiplier
+since 3115008·2^−128 ≤ 2^−60.
