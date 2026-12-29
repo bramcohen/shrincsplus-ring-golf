@@ -68,35 +68,39 @@ def readerInitial (r : Replica (readerBaseDraw s adv D))
     (z : ReaderPopulation r.I) : ReaderSample D :=
   installBase D σ sites (readerKey z.2.1 z.2.2) (r.out z.1)
 
+/-- The same product mean applies before and after installation. -/
+theorem Replica.halves {A : Type} {p : ProbComp A} (r : Replica p)
+    (g : SecretKey → A → ℚ) (nn : ∀ sk x, 0 ≤ g sk x) :
+    expectedValue ($ᵗ SecretKey : ProbComp SecretKey) (fun sk =>
+      expectedValue p (fun x => ENNReal.ofReal (g sk x : ℝ))) =
+    ENNReal.ofReal (umean (ReaderPopulation r.I)
+      (fun z => g (readerKey z.2.1 z.2.2) (r.out z.1)) : ℝ) := by
+  let v (sk : SecretKey) := umean r.I (fun i => g sk (r.out i))
+  let e : ReaderPopulation r.I ≃ SecretKey × r.I :=
+    (Equiv.prodComm _ _).trans (Equiv.prodCongr readerKeyEquiv (Equiv.refl _))
+  have avg : umean (ReaderPopulation r.I)
+      (fun z => g (readerKey z.2.1 z.2.2) (r.out z.1)) = umean SecretKey v :=
+    (umean_equiv e (fun z => g z.1 (r.out z.2))).trans (umean_prod _)
+  have step (sk : SecretKey) := r.mean (g sk) (nn sk)
+  rw [avg, ← uniformMean v (fun sk => umean_nonneg fun i => nn sk (r.out i))]
+  simp only [step]
+  apply expectedValue_congr
+  intro sk
+  simp only [uniform, probOutput_uniformSample]
+
 def readerReplicated (r : Replica (readerBaseDraw s adv D)) :
     Replica (readerDraw s adv D σ sites) where
   I := ReaderPopulation r.I
   out := readerInitial s adv D σ sites r
   mean := by
     intro f hf
-    let g (sk : SecretKey) (i : r.I) := f (installBase D σ sites sk (r.out i))
-    let e : ReaderPopulation r.I ≃ SecretKey × r.I :=
-      (Equiv.prodComm _ _).trans (Equiv.prodCongr readerKeyEquiv (Equiv.refl _))
-    have avg : umean (ReaderPopulation r.I) (fun z => f (readerInitial s adv D σ sites r z)) =
-        umean SecretKey (fun sk => umean r.I (g sk)) :=
-      (umean_equiv e (fun p => g p.1 p.2)).trans (umean_prod _)
-    rw [avg, ← uniformMean (fun sk => umean r.I (g sk)) (fun sk => umean_nonneg fun _ => hf _)]
     have eq : expectedValue (readerDraw s adv D σ sites) (fun z => ENNReal.ofReal (f z : ℝ)) =
         expectedValue ($ᵗ SecretKey : ProbComp SecretKey) (fun sk =>
           expectedValue (readerBaseDraw s adv D) (fun b =>
             ENNReal.ofReal (f (installBase D σ sites sk b) : ℝ))) := by
       simp only [readerDraw, readerBaseDraw, installedDraw, redraw, expectedValue_bind,
         expectedValue_pure, installBase]
-    rw [eq]
-    have step (sk : SecretKey) :
-        expectedValue (readerBaseDraw s adv D) (fun b =>
-          ENNReal.ofReal (f (installBase D σ sites sk b) : ℝ)) =
-        ENNReal.ofReal (umean r.I (g sk) : ℝ) :=
-      r.mean (fun b => f (installBase D σ sites sk b)) (fun _ => hf _)
-    simp only [step]
-    apply expectedValue_congr
-    intro sk
-    simp only [uniform, probOutput_uniformSample]
+    exact eq.trans (r.halves (fun sk b => f (installBase D σ sites sk b)) (fun _ _ => hf _))
 
 theorem readerInitial_law (r : Replica (readerBaseDraw s adv D)) :
     𝒮[readerDraw s adv D σ sites] =
@@ -104,6 +108,7 @@ theorem readerInitial_law (r : Replica (readerBaseDraw s adv D)) :
   (readerReplicated s adv D σ sites r).law
 
 #print axioms readerKeyEquiv
+#print axioms Replica.halves
 #print axioms readerReplicated
 #print axioms readerInitial_law
 end

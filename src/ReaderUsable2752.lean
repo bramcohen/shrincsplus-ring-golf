@@ -18,7 +18,7 @@ set_option maxHeartbeats 1200000
 variable {K Ω : Type} [Fintype Ω] [Nonempty Ω] {p : ProbComp K}
     (r : Replica p) (e : ReaderPopulation Ω ≃ r.I)
 
-theorem reindexed_source_price [Fintype K]
+theorem reindexed_source_price [Fintype K] [DecidableEq K]
     (charge : ReaderPopulation Ω → ℚ) (amount : K → ENNReal)
     (nn : ∀ i, 0 ≤ charge i)
     (price : ∀ k, (∑ i ∈ univ.filter (fun i => r.out (e i) = k),
@@ -48,7 +48,8 @@ theorem reader_unusable_mass (bad : K → Failures) (law : Laws p bad)
     rw [umean_prod_fst (B := Fin (2^128) × Fin (2^128)) (fun ω => if ¬ Us ω then 1 else 0)]
     unfold umean ε
     rw [Fintype.card_subtype, card_filter]
-    push_cast <;> simp
+    push_cast
+    simp
   have prob : Pr[fun k => ¬ usable (bad k) | p] = ENNReal.ofReal (ε : ℝ) := by
     rw [← expectedValue_ite_one, ← avg]
     refine Eq.trans ?_ ((r.reindex e).mean f nn)

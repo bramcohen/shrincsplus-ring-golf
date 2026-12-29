@@ -50,23 +50,8 @@ def sourceReplica (r : Replica (readerBaseDraw s adv D)) :
   out := readerSource s adv D r
   mean := by
     intro f hf
-    let g (sk : SecretKey) (i : r.I) := f ((r.out i).1, sk, (r.out i).2.1)
-    let e : ReaderPopulation r.I ≃ SecretKey × r.I :=
-      (Equiv.prodComm _ _).trans (Equiv.prodCongr readerKeyEquiv (Equiv.refl _))
-    have avg : umean (ReaderPopulation r.I) (fun z => f (readerSource s adv D r z)) =
-        umean SecretKey (fun sk => umean r.I (g sk)) :=
-      (umean_equiv e (fun p => g p.1 p.2)).trans (umean_prod _)
-    rw [base_source_mean s adv D f hf, avg,
-      ← uniformMean (fun sk => umean r.I (g sk)) (fun sk => umean_nonneg fun _ => hf _)]
-    have step (sk : SecretKey) :
-        expectedValue (readerBaseDraw s adv D) (fun b =>
-          ENNReal.ofReal (f (b.1, sk, b.2.1) : ℝ)) =
-        ENNReal.ofReal (umean r.I (g sk) : ℝ) :=
-      r.mean (fun b => f (b.1, sk, b.2.1)) (fun _ => hf _)
-    simp only [step]
-    apply expectedValue_congr
-    intro sk
-    simp only [uniform, probOutput_uniformSample]
+    exact (base_source_mean s adv D f hf).trans
+      (r.halves (fun sk b => f (b.1, sk, b.2.1)) (fun _ _ => hf _))
 
 /-- No finiteness condition on the quoted amount is needed. -/
 theorem readerSource_amount (r : Replica (readerBaseDraw s adv D))

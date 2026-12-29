@@ -31,16 +31,11 @@ theorem represents [DecidableEq K] : r.leaves.Represents p := by
   intro k
   let f (y : K) : ℚ := if y = k then 1 else 0
   have nn : ∀ y, 0 ≤ f y := by intro y; unfold f; split <;> simp
-  have atom : expectedValue p (fun y => ENNReal.ofReal (f y : ℝ)) = Pr[= k | p] := by
-    rw [expectedValue_def, tsum_eq_single k]
-    · simp [f]
-    · intro y hy
-      simp [f, hy]
   have mass : r.leaves.mass k = umean r.I (fun i => f (r.out i)) := by
     change (∑ _i ∈ univ.filter (fun i => r.out i = k), (1 : ℚ) / Fintype.card r.I) =
       (∑ i, f (r.out i)) / Fintype.card r.I
     rw [← sum_div, sum_filter]
-  rw [mass, ← atom]
+  rw [mass, ← atom_mean p k]
   exact r.mean f nn
 
 #print axioms pad

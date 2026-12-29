@@ -17,6 +17,7 @@ destination can include the unused words and the player's private tape. -/
 theorem uniform_reindex {A B : Type} [Fintype A] [Nonempty A]
     (f : A → B) (e : A → A) (inj : Function.Injective e) :
     𝒮[(fun x => f (e x)) <$> uniform A] = 𝒮[f <$> uniform A] := by
+  let _ : DecidableEq B := Classical.typeDecidableEq B
   apply evalSPMF_ext
   intro b
   simp only [probOutput_map_eq_tsum_ite, tsum_fintype, uniform,

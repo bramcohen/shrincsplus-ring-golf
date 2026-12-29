@@ -15,8 +15,9 @@ set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1400000
 set_option synthInstance.maxSize 35000
+set_option synthInstance.maxHeartbeats 400000
 
-theorem uniform_charge_le {I K : Type} [Fintype I] [Nonempty I] [Fintype K]
+theorem uniform_charge_le {I K : Type} [Fintype I] [Nonempty I] [Fintype K] [DecidableEq K]
     (key : I → K) (charge : I → ℚ) (amount : K → ENNReal)
     (nn : ∀ i, 0 ≤ charge i)
     (price : ∀ k, (∑ i ∈ univ.filter (fun i => key i = k),

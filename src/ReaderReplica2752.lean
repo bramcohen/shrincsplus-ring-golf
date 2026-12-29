@@ -54,10 +54,10 @@ theorem replica_exists {A : Type} (p : ProbComp A) : Nonempty (Replica p) := by
     intro k
     rw [probOutput_uniformFin, uniform,
       @probOutput_uniformSample (Fin (n+1)) (SampleableType.ofFintype _), Fintype.card_fin]
-    <;> push_cast
-    <;> rfl
+    push_cast
+    rfl
 
-private theorem atom_mean {A : Type} (p : ProbComp A) (x : A) :
+theorem atom_mean {A : Type} [DecidableEq A] (p : ProbComp A) (x : A) :
     expectedValue p (fun y => ENNReal.ofReal (((if y = x then 1 else 0) : ℚ) : ℝ)) =
       Pr[= x | p] := by
   rw [expectedValue_def, tsum_eq_single x]
@@ -67,6 +67,7 @@ private theorem atom_mean {A : Type} (p : ProbComp A) (x : A) :
 
 theorem Replica.law {A : Type} {p : ProbComp A} (r : Replica p) :
     𝒮[p] = 𝒮[r.out <$> uniform r.I] := by
+  let _ : DecidableEq A := Classical.typeDecidableEq A
   apply evalSPMF_ext
   intro x
   let f (y : A) : ℚ := if y = x then 1 else 0
@@ -75,6 +76,7 @@ theorem Replica.law {A : Type} {p : ProbComp A} (r : Replica p) :
   exact (r.mean f nn).trans (uniformMean (fun i => f (r.out i)) (fun _ => nn _)).symm
 
 #print axioms replica_exists
+#print axioms atom_mean
 #print axioms Replica.law
 end
 end Uniform2752.Machine
