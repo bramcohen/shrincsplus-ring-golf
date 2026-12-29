@@ -4465,6 +4465,7 @@ globs = [
   "SignLogTopExitCode",
   "SignLogTopFramesCode",
   "SignLogTopHashCode",
+  "SignLogTopInstall",
   "SignLogTopSeekCode",
   "SignLogTopTwinsCode",
   "SignLogTransport2752",
