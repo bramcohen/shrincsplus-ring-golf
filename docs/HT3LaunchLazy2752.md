@@ -64,7 +64,7 @@ reach 380,740 cumulative HASH blocks. Signing retains 389,340 marks.
 
 ## Third HASH after the frame 64 comparison
 
-[Advanced.third](../src/HT3LaunchLazyCalls.lean) identifies the query
+[Advanced.third](../src/HT3LaunchThirdCall.lean) identifies the query
 in this transition for both loaders. On a miss it reads pair 128 at the
 entry state. On a match it takes 39 ordinary steps to frame 521, then
 reads the fresh tip with nonce zero. The frame word for a tip precedes
