@@ -72,7 +72,7 @@ theorem fibre_hits {Ω C V : Type} [Fintype Ω] [Fintype C] [Fintype V] (e : Ω 
             unfold ind; rw [if_pos (all v')]
           simp only [one, mul_one, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
           ring
-  · push_neg at ht
+  · push Not at ht
     have z1 : (∑ v', ind (test (e.symm (c, v')) ∧ hit (e.symm (c, v')))) = 0 :=
       Finset.sum_eq_zero fun v' _ => ind_and_false _ _ (ht v')
     have z2 : (∑ v', rate * ind (test (e.symm (c, v')))) = 0 :=
@@ -149,9 +149,6 @@ def rowFee (row : ℕ → Fin 14) (n : ℕ) : ℚ := ∑ i ∈ range n, (actionT
 def stepCharge (k : Option LiveKind) : ℚ := match k with
   | some k => k.charge
   | none => 0
-
-theorem ind_some (o : Option LiveKind) (k : LiveKind) :
-    ind (o = some k) = if o = some k then 1 else 0 := rfl
 
 theorem stepCharge_split (o : Option LiveKind) :
     stepCharge o =
