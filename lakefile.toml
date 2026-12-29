@@ -4486,6 +4486,7 @@ globs = [
   "SignLogCapOwnerHeap2752",
   "SignLogCapOwnerMachine2752",
   "SignLogCapOwnerRest2752",
+  "SignLogCapOwnerSweep2752",
   "SignLogCapPacket2752",
   "SignLogCapPhysical2752",
   "SignLogCapPop2752",
