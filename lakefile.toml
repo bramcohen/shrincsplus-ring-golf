@@ -2678,6 +2678,7 @@ globs = [
   "HT3LiveThirdExitParentRead",
   "HT3LiveThirdExitStart",
   "HT3LiveThirdFrameWord",
+  "HT3LiveThirdKeptPersistent",
   "HT3LiveThirdKeptSavedDraw",
   "HT3LiveThirdKeptTree",
   "HT3LiveThirdLabelAtFourthStore",
