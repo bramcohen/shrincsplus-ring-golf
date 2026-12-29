@@ -54,7 +54,7 @@ theorem sweep_spill {q : ℕ} {k : Fin 3} {c : Tests q} (h : Counts k c)
   refine key.trans (le_of_eq ?_)
   unfold sweepCharge
   push_cast
-  ring
+  simp only [div_pow,one_pow,mul_one,← mul_div_assoc]
 
 theorem sweep_unrestricted (k : Fin 3) (q : ℕ) (E : Bucket q → Ticket → Prop)
     {w t : ℚ} (hw : 0 ≤ w)

@@ -68,7 +68,8 @@ theorem marked_ticket_spill (u : ℚ) (q : ℕ) (bad : Bucket q → Ticket → P
   simp_rw [e]
   refine key.trans (le_of_eq ?_)
   push_cast
-  ring
+  simp only [div_pow,one_pow,mul_one,← mul_div_assoc]
+  rw [← mul_assoc (10:ℚ), mul_comm ((q : ℚ) / 512), ← mul_div_assoc]
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry
