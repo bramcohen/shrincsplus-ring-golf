@@ -31,7 +31,7 @@ def Issued (f : Attached.Route.Records p a old d u) (q : Hash) (m : Message)
       (Uniform2752.Digest.layout z.digest).2 = mark (Uniform2752.Digest.layout z.digest).1 ∧
       Wire.fields z.fields = f.emittedFields q ∧
       ∀ pk : PublicKey,
-        let r := evalWithAnswerFn q (images2752.run .verify (m,pk,readBuffer v 80 2752))
+        let r := evalWithAnswerFn q (legacy2752.run .verify (m,pk,readBuffer v 80 2752))
         (r.output = some () ↔ candidate q z.digest z.fields pk = some pk) ∧
         (r.output = none ↔ candidate q z.digest z.fields pk ≠ some pk) ∧
         (r.output = some () → r.compressions = 2257)
