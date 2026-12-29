@@ -2729,6 +2729,7 @@ globs = [
   "HT3LiveHeapPrependWrite",
   "HT3LiveInsert128Label",
   "HT3LiveInsert128SavedDraw",
+  "HT3LiveInsertKeepThirdSafe",
   "HT3LiveInsertKeepThirdStack",
   "HT3LiveInsertKeepThirdTree",
   "HT3LiveKeptWaiting",
