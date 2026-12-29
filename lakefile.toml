@@ -3076,6 +3076,7 @@ globs = [
   "HT3LiveTipLimit",
   "HT3LiveTipLink",
   "HT3LiveTipModulus",
+  "HT3LiveTipNonce",
   "HT3LiveTipNonroot",
   "HT3LiveTipParent",
   "HT3LiveTipParentField",
