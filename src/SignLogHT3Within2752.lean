@@ -9,7 +9,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open HT3.FirstEntry (words Stored)
-open HT3.Launch (Loaded payload_eq)
+open HT3.Launch (payload_eq)
 set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
@@ -47,7 +47,7 @@ theorem bounded_signer {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getReg .x
     (key : readBuffer s 0 32 = sk) (h : Hash) :
     ∃ w i j, Within h s i ∧ LeafMark.Runs .sign h s w i j 380724 ∧
       i ≤ 31226465 ∧ j ≤ 89047877 ∧
-      Loaded .sign h (sk.extractLsb' 128 128) (s.getReg .x1) (s.getReg .x2) w := by
+      HT3.Launch.Loaded .sign h (sk.extractLsb' 128 128) (s.getReg .x1) (s.getReg .x2) w := by
   obtain ⟨v,entry,out⟩ := call.call pc
   obtain ⟨front,beginRun⟩ := restrict_run (h := h) (s := s) (t := v) (k := 4) (c := 4) (b := 0)
     (by intro fuel; rw [entry.execute,evalWithAnswerFn_map])
