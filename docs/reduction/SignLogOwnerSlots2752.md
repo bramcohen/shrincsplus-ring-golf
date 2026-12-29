@@ -60,3 +60,13 @@ compare payloads at the physical sibling addresses, the nonce at
 offset 48 of the selected quarter, and the records at the 21 winning
 mark addresses. The two fixed ranges [0x70000,0x70030) and
 [0x70060,0x70480) cover exactly the unreplaced head triples below 48.
+
+## Selection at a paired callback
+
+The first two query words depend on 4328 and 4320. The remaining
+four payload words are the labels at the two root pointers. Equality
+of those six inputs gives equal oracle answers. By the decoded
+selection criterion, a hit depends only on that answer, the target
+and the veto. The two refusal counts need not agree for this
+equivalence. This proves selection at the paired callback, conditional
+on reaching both callbacks. It does not assert equal scan lengths.
