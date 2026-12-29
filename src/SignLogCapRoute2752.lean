@@ -70,7 +70,7 @@ private theorem clear (pc : s.pc = z.start ∨ s.pc = z.start+4 ∨ s.pc = z.sta
     rintro (e|e) <;> rcases pc with e'|e'|e'|e'|e'|e'|e'|e' <;>
       rw [e'] at e <;> cases l <;> exact absurd e (by decide)
 
-private theorem step {m : Micro} {w : BitVec 32} (no : ¬ z.cut s)
+theorem step {m : Micro} {w : BitVec 32} (no : ¬ z.cut s)
     (op : fetch image s = decodeInstruction w) (eq : (decodeInstruction w).bind classify = some m)
     (exec : m.exec s = some t) : Prefix image h z.cut s t 1 := by
   cases e : decodeInstruction w with
