@@ -33,6 +33,12 @@ Repeated indices can encode replication weights. -/
 abbrev ReaderFibres :=
   Σ b : B, (Cells (N b) → A) × (Fin (n b) → A)
 
+local instance readerFibres_nonempty [Nonempty B] [Nonempty A] :
+    Nonempty (ReaderFibres (A := A) N n) := by
+  obtain ⟨b⟩ := ‹Nonempty B›
+  obtain ⟨a⟩ := ‹Nonempty A›
+  exact ⟨⟨b, fun _ => a, fun _ => a⟩⟩
+
 variable (S : ∀ b : B, Fin (2^128) → Fin (2^128) → Adaptive (A := A) (N b) (n b))
 
 def readerExchange (x : ReaderPopulation (ReaderFibres (A := A) N n)) :
