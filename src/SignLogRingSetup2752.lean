@@ -17,9 +17,9 @@ variable {d j : Nat}
 private def proposed (s : MachineState) : Word :=
   1#64 <<< ((s.getMem (s.getReg .x10 + 280#64) + s.getReg .x9 + 1#64).toNat % 64)
 
-theorem count (hp : s.pc = pc 63) (r : Start d j s) (hj : j ≤ 45) :
+theorem count_exact (hp : s.pc = pc 63) (r : Start d j s) (hj : j ≤ 45) :
     ∃ t k, Steps image s k k t ∧ k ≤ 7 ∧ t.pc = pc 70 ∧ Start d j t ∧
-      t.getReg .x21 = w (width d j) ∧ t.mem = s.mem := by
+      t.getReg .x21 = w (width d j) ∧ t.mem = s.mem ∧ t.getReg .x3 = s.getReg .x3 := by
   have a := symRun_sound power (here 63 6 (by decide)) s hp (by
     simp only [Result.obligs,power.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,r.port.input]
     decide)
@@ -41,13 +41,19 @@ theorem count (hp : s.pc = pc 63) (r : Start d j s) (hj : j ≤ 45) :
   simp only [decide_eq_true_eq] at p
   by_cases small : 2^(d+j+1) < 2049
   · rw [if_pos small] at p
-    exact ⟨_,_,a,by decide,p,ready,by rw [len,q,width,min_eq_left small.le],rfl⟩
+    exact ⟨_,_,a,by decide,p,ready,by rw [len,q,width,min_eq_left small.le],rfl,rfl⟩
   · rw [if_neg small] at p
     have c := symRun_sound clamp (here 69 1 (by decide)) u p True.intro
     refine ⟨_,_,a.trans c,by decide,rfl,⟨⟨r.state,⟨r.port.mode,r.port.input,r.port.len,r.port.output⟩,
-      r.pointer,r.row,r.src,r.limit,r.path,r.height,r.lo,r.hi⟩,r.dst⟩,?_,rfl⟩
+      r.pointer,r.row,r.src,r.limit,r.path,r.height,r.lo,r.hi⟩,r.dst⟩,?_,rfl,rfl⟩
     rw [width,min_eq_right (le_of_not_gt small)]
     exact r.limit
+
+theorem count (hp : s.pc = pc 63) (r : Start d j s) (hj : j ≤ 45) :
+    ∃ t k, Steps image s k k t ∧ k ≤ 7 ∧ t.pc = pc 70 ∧ Start d j t ∧
+      t.getReg .x21 = w (width d j) ∧ t.mem = s.mem := by
+  obtain ⟨t,k,run,len,pt,rt,width,mem,_⟩ := count_exact hp r hj
+  exact ⟨t,k,run,len,pt,rt,width,mem⟩
 
 private theorem valid (hj : j ≤ 45) (a : Word) (b : Nat) (ha : a.toNat < 8)
     (hb : b = 1 ∨ b = 2 ∧ a.toNat%2 = 0) : accessValid (addr j + a) b = true := by
@@ -81,9 +87,35 @@ private theorem cap_eq (x : BitVec 8) :
   simp only [BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,BitVec.toNat_setWidth,w,BitVec.toNat_ofNat]
   omega
 
+def siblingTag (s : MachineState) (j : ℕ) : Word :=
+  ((extractHalfword (s.getMem (addr j)) 1).zeroExtend 64 <<< (14:Nat)) + factor j +
+    ((extractByte (s.getMem (addr j)) 6).zeroExtend 64 <<< (8:Nat))
+def guardTag (s : MachineState) (j : ℕ) : Word :=
+  ((extractHalfword (s.getMem (addr j)) 0).zeroExtend 64 <<< (14:Nat)) + factor j +
+    ((((s.getByte 5166).zeroExtend 64) + 13#64) <<< (8:Nat))
+theorem config_tag (r : Start d j s) :
+    (config.res.toState s).getReg .x29 = siblingTag s j := by
+  have base : (s.getReg .x9 <<< (26:Nat)) + w 256 = factor j := by rw [r.row,w_shl,w_add,factor]
+  simp only [Result.toState_getReg,config.res,RegFile.get,E.eval,UnOp.eval,BinOp.eval,
+    LoadKind.fromWord,r.pointer,siblingTag]
+  rw [← base]
+  simp only [BitVec.add_assoc]
+  rfl
+theorem top_tag (r : Start d 45 s) (base : s.getReg .x27 = factor 45) :
+    (top.res.toState s).getReg .x31 = guardTag s 45 := by
+  simp only [Result.toState_getReg,top.res,RegFile.get,E.eval,UnOp.eval,BinOp.eval,
+    LoadKind.fromWord,r.pointer,r.port.input,base,guardTag]
+  rfl
+
+structure Tags (j : ℕ) (s t : MachineState) : Prop where
+  radix : t.getReg .x3 = s.getReg .x3
+  want : t.getReg .x29 = siblingTag s j
+  guard : t.getReg .x31 = if j = 45 then guardTag s j else 0
+  seed : j = 45 → t.getReg .x31 ≠ 0
+
 private theorem configure (hp : s.pc = pc 70) (r : Start d j s) (hj : j ≤ 45)
     (len : s.getReg .x21 = w (width d j)) :
-    ∃ t k, Steps image s k k t ∧ k ≤ 21 ∧ t.pc = pc 91 ∧ Site d j 0 (degree s j) t ∧ t.mem = s.mem := by
+    ∃ t k, Steps image s k k t ∧ k ≤ 21 ∧ t.pc = pc 91 ∧ Site d j 0 (degree s j) t ∧ t.mem = s.mem ∧ Tags j s t := by
   have al : (addr j).toNat%8 = 0 := by rw [addr,w,BitVec.toNat_ofNat]; omega
   have a := symRun_sound config (here 70 14 (by decide)) s hp (by
     simp only [Result.obligs,config.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,r.pointer,al,
@@ -103,32 +135,46 @@ private theorem configure (hp : s.pc = pc 70) (r : Start d j s) (hj : j ≤ 45)
       simp only [Result.obligs,top.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,ready.pointer,ready.port.input]
       decide)
     refine ⟨_,_,a.trans b,by decide,rfl,⟨⟨r.state,⟨r.port.mode,r.port.input,r.port.len,r.port.output⟩,
-      r.pointer,r.row,r.src,r.limit,r.path,r.height,r.lo,r.hi⟩,r.dst,len,rfl,z,?_,?_⟩,rfl⟩
+      r.pointer,r.row,r.src,r.limit,r.path,r.height,r.lo,r.hi⟩,r.dst,len,rfl,z,?_,?_⟩,rfl,?_⟩
     · rw [if_neg (top_nonzero ready z)]
       rfl
     · change 35 ≤ 255; decide
+    · exact ⟨rfl,config_tag r,(top_tag ready z).trans (if_pos rfl).symm,
+        fun _ => top_nonzero ready z⟩
   · have ne : w j ≠ 45#64 := by
       intro e
       have k := congrArg BitVec.toNat e
       simp only [w,BitVec.toNat_ofNat] at k
       omega
     rw [if_pos (by simp [ne])] at p
-    refine ⟨_,_,a,by decide,p,⟨ready.toFixed,r.dst,len,rfl,z,?_,?_⟩,rfl⟩
+    refine ⟨_,_,a,by decide,p,⟨ready.toFixed,r.dst,len,rfl,z,?_,?_⟩,rfl,?_⟩
     · rw [if_pos (show u.getReg .x31 = 0 from rfl),degree,if_neg last]
       simp only [Result.toState_getReg,config.res,RegFile.get,E.eval,UnOp.eval,BinOp.eval,
         LoadKind.fromWord,r.pointer]
       exact cap_eq _
     · rw [degree,if_neg last]
       omega
+    · exact ⟨rfl,config_tag r,(if_neg last).symm,fun e => (last e).elim⟩
+
+theorem setup_exact (hp : s.pc = pc 63) (r : Start d j s) (hj : j ≤ 45) :
+    ∃ t k, Steps image s k k t ∧ k ≤ 28 ∧ t.pc = pc 91 ∧ Site d j 0 (degree s j) t ∧ t.mem = s.mem ∧ Tags j s t := by
+  obtain ⟨u,i,a,li,pu,ru,len,mem,rad⟩ := count_exact hp r hj
+  obtain ⟨t,k,b,lk,pt,rt,out,tags⟩ := configure pu ru hj len
+  have f : Frame s u := fun _ _ => by rw [MachineState.getMem,mem]; rfl
+  rw [f.degree_eq hj] at rt
+  refine ⟨_,_,a.trans b,by omega,pt,rt,out.trans mem, tags.radix.trans rad,?_,?_,tags.seed⟩
+  · simp only [tags.want,siblingTag,MachineState.getMem,mem]
+  · simp only [tags.guard,guardTag,MachineState.getByte,MachineState.getMem,mem]
 
 theorem setup (hp : s.pc = pc 63) (r : Start d j s) (hj : j ≤ 45) :
     ∃ t k, Steps image s k k t ∧ k ≤ 28 ∧ t.pc = pc 91 ∧ Site d j 0 (degree s j) t ∧ t.mem = s.mem := by
-  obtain ⟨u,i,a,li,pu,ru,len,mem⟩ := count hp r hj
-  obtain ⟨t,k,b,lk,pt,rt,out⟩ := configure pu ru hj len
-  have f : Frame s u := fun _ _ => by rw [MachineState.getMem,mem]; rfl
-  rw [f.degree_eq hj] at rt
-  exact ⟨_,_,a.trans b,by omega,pt,rt,out.trans mem⟩
+  obtain ⟨t,k,run,len,pt,rt,mem,_⟩ := setup_exact hp r hj
+  exact ⟨t,k,run,len,pt,rt,mem⟩
 
+#print axioms count_exact
+#print axioms config_tag
+#print axioms top_tag
+#print axioms setup_exact
 #print axioms count
 #print axioms valid
 #print axioms nonzero

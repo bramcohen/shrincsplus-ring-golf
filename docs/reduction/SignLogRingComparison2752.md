@@ -227,3 +227,17 @@ to the common width. Prefix induction therefore extends the comparison
 to i+1. Carry forward every successful sibling and guard comparison
 using the same preservation statement. After any positive number of
 columns the two radix registers agree, including in the seed row.
+
+### Alternating rows
+
+The sibling serial uses halfword 1 and byte 6 of the current metadata
+record. The guard serial uses halfword 0 and the guard byte increased
+by 13. Equal bytes 0 through 3 give equal halfwords by looking up bit i
+of halfword k in byte 2k + floor(i/8), at bit i modulo 8. On row 45
+the guard serial is nonzero, so the first row requires no source buffer
+or initial radix assumption. Every row has positive width. Its last
+column and the nine-instruction swap therefore supply both the radix and
+the full active source for the next row. Induct down from row 45 through
+row 2. The result includes the final buffer and each in-range selected
+triple. To use it for all records one must still supply the column and
+degree bounds for the requested serials.
