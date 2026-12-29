@@ -49,23 +49,34 @@ def current (z : MachineState) (h : Hash) (n : ℕ) (a : BitVec 256) : Stages O 
 variable {z : MachineState} {m : Message} {n : ℕ} {p : Place}
   {mark : Digest.Mark} {st : St} {a : BitVec 256}
 
+def fromResult (fs : Loop.History Place) (w : Fin (2^25) → BitVec 256)
+    (p : Place) : Stage ⊕ Out → Decision St
+  | .inl f => .retry ((p,f)::fs,w)
+  | .inr _ => .issue
+
+private theorem selected_step (j : Loop.Job Place Out) (m : Message) (base : Salt)
+    (h : Hash) (n : ℕ) (fs : Loop.History Place) (w : Fin (2^25) → BitVec 256)
+    (a : BitVec 256) (p : Place) (r : Stage ⊕ Out)
+    (here : h (msg (nonce base (2^25) n) m) = a)
+    (sel : j.select fs a = some p)
+    (ev : evalWithAnswerFn h (j.visit (nonce base (2^25) n) a p) = r) :
+    GiveUp.lift w (Loop.step j m base (2^25) h n fs) = fromResult fs w p r := by
+  rw [Loop.step, here, sel]
+  simp only [ev]
+  cases r <;> rfl
+
 theorem selected (loaded : Loaded z m) (T : Tariff) (y : Hash) (hn : n < 2^25)
     (k : ℕ) (sel : Digest.select mark st.1 a = some p) :
     let h := tape z y n st a
     (bridge2 T mark P.visit m z y).visit n k st a =
-      match (P.current z h n a).outcome h p with
-      | .inl f => .retry ((p,f)::st.1, Function.update st.2 (Refresh.pos (2^25) n) a)
-      | .inr _ => .issue := by
+      fromResult st.1 (Function.update st.2 (Refresh.pos (2^25) n) a) p
+        ((P.current z h n a).outcome h p) := by
   let w := Function.update st.2 (Refresh.pos (2^25) n) a
   let h := overlay z y n w
   have here : h (msg (nonce (baseOf z h) (2^25) n) m) = a :=
     (overlay_current loaded y hn w).trans (Function.update_self _ _ _)
-  change GiveUp.lift w (Loop.step (job mark P.visit) m (baseOf z h) (2^25) h n st.1) =
-    match (P.current z h n a).outcome h p with
-    | .inl f => .retry ((p,f)::st.1,w)
-    | .inr _ => .issue
-  simp only [Loop.step, job, here, sel, visit, Stages.compose_eval, current]
-  cases (P.S (nonce (baseOf z h) (2^25) n) a).outcome h p <;> rfl
+  exact selected_step (job mark P.visit) m (baseOf z h) h n st.1 w a p
+    ((P.current z h n a).outcome h p) here sel ((P.current z h n a).compose_eval h p)
 
 theorem retry (loaded : Loaded z m) (T : Tariff) (y : Hash) (hn : n < 2^25)
     (k : ℕ) (sel : Digest.select mark st.1 a = some p) (f : Stage)

@@ -74,9 +74,8 @@ theorem transfer (loaded : Loop.Loaded z m) (range : LiveRange v z h mark)
       (bridge2 T mark (program v).visit m z (SaltWire.hide z h)).visit n b st a := by
     unfold model
     rw [(F.model v).selected loaded _ _ hn b sel, (program v).selected loaded _ _ hn b sel]
-    exact congrArg (fun (r : Stage ⊕ Unit) => match r with
-      | Sum.inl f => .retry ((p,f)::st.1,Function.update st.2 (Refresh.pos (2^25) n) a)
-      | Sum.inr _ => .issue) eq
+    exact congrArg (AddressStages.fromResult st.1
+      (Function.update st.2 (Refresh.pos (2^25) n) a) p) eq
   obtain ⟨seek,price,run⟩ := work n b st old live p sel
   refine ⟨seek,price,?_⟩
   intro s tree pay data
