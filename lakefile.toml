@@ -4455,6 +4455,7 @@ globs = [
   "SignLogCapInduct2752",
   "SignLogCapRun2752",
   "SignLogCapTree2752",
+  "SignLogCapCode2752",
   "SignLogCapView2752",
   "SignLogCapGeom2752",
   "SignLogCapDescend2752",
