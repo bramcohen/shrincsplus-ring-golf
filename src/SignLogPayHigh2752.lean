@@ -61,8 +61,7 @@ theorem actual_of_requests (room : Room a b)
   have start : Started sk m h (evalWithAnswerFn h (startup sk m)) := ⟨clean,rfl⟩
   obtain ⟨u,j,c,hj,_,run,counted,zero,saved,low⟩ := selected_frame_both hit.chosen words hit.log
   have initial : BeforeSeed (tailEntry sk m) (tailEntry sk m) := by
-    unfold tailEntry
-    rw [initial_sign_eq]
+    rw [show tailEntry sk m = initialState images2752 .sign (sk,m) from initial_sign_eq (sk,m)]
     exact BeforeSeed.initial (sk,m)
   obtain ⟨w,last,live⟩ := counted_plus counted initial zero saved low h
   have budget := hit.budget

@@ -27,8 +27,7 @@ theorem enter_top (sk : SecretKey) (m : Message) :
     Steps image z 4 4 (Signer.Entry.treeState z) ∧
       Signer.Entry.Invocation sk m z (Signer.Entry.treeState z) := by
   have init := Signer.Entry.initial sk m
-  unfold tailEntry
-  rw [initial_sign_eq]
+  rw [show tailEntry sk m = initialState images2752 .sign (sk,m) from initial_sign_eq (sk,m)]
   have code : CodeAt image 0x1000 Signer.Entry.callCode :=
     CodeAt.sub enter_at 0 4 (by decide)
   exact ⟨symRun_sound Signer.Entry.setup code _ init.pc True.intro, Signer.Entry.arguments init⟩

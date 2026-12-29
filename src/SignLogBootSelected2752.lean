@@ -98,8 +98,7 @@ theorem selected_counts {input : ShrincsGolf.Input images2752.sizes .sign}
   exact ⟨u,j,c,hj,hc,run,done,saved,counted,fun a ha => frame a (.inr ha)⟩
 
 theorem log_empty (sk : SecretKey) (m : Message) : (tailEntry sk m).getMem LOG = 0 := by
-  unfold tailEntry
-  rw [initial_sign_eq]
+  rw [show tailEntry sk m = initialState images2752 .sign (sk,m) from initial_sign_eq (sk,m)]
   have base : dataBase (images2752.image .sign) = 0xff6000 := Signer.base_eq
   have len : (images2752.image .sign).data.length = 40960 := Signer.data_length
   exact initialState_sign_getMem_zero images2752 (sk,m) LOG rfl rfl (by decide)

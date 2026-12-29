@@ -107,8 +107,7 @@ theorem from_counts {sk : SecretKey} {m : Message} {b cap : ℕ}
       Live' (tailEntry sk m) h mark (scanMemory (tailEntry sk m) h tree)
         (2^25) 26 initialTape v := by
   have initial : BeforeSeed (tailEntry sk m) (tailEntry sk m) := by
-    unfold tailEntry
-    rw [initial_sign_eq]
+    rw [show tailEntry sk m = initialState images2752 .sign (sk,m) from initial_sign_eq (sk,m)]
     exact BeforeSeed.initial (sk,m)
   obtain ⟨v,finish,live⟩ := counted_link d initial zero saved h
   exact ⟨v,(prefixRun.trans finish).weaken budget,live⟩
