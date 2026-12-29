@@ -18,12 +18,12 @@ set_option exponentiation.threshold 65536
 
 namespace Sweep
 open RetainBatch2752 (value append_eq expand_eq)
-open RetainPacked2752 (Output Column priceAt cachedRows cachedRows_eq)
+open RetainPacked2752 (Output Column cachedRows cachedRows_eq)
 open RetainPacked2752.Products (slice interval value_interval)
 
 theorem slice_value (F : RetainPacked2752.Price) (u b q : ℕ) (hb : b ≤ 7) (hq : q ≤ 28)
     (p : Column → Bool) (xs : RetainBatch2752.Batch Column) :
-    RetainBatch2752.value (priceAt F) (slice u b q p xs) =
+    RetainBatch2752.value (RetainPacked2752.priceAt F) (slice u b q p xs) =
       RetainBatch2752.value (perColumn u b q F) (xs.filter fun x => p x.1) := by
   rw [slice, RetainBatch2752.radix_eq, cachedRows_eq, render_eq u b q F hb hq]
   <;> rfl
@@ -33,7 +33,7 @@ theorem join_slice (F : Output → ℕ) (u b q : ℕ) (hb : b ≤ 7) (hq : q ≤
     RetainBatch2752.value F (slice u b q (interval lo hi) xs) =
       RetainBatch2752.value F (slice u b q (interval lo mid) xs ++ slice u b q (interval (mid+1) hi) xs) := by
   let G : RetainPacked2752.Price := fun h _ w => F (h,w)
-  have eq : F = priceAt G := by funext x; cases x; rfl
+  have eq : F = RetainPacked2752.priceAt G := by funext x; cases x; rfl
   rw [eq, append_eq, slice_value G u b q hb hq, slice_value G u b q hb hq,
       slice_value G u b q hb hq]
   exact value_interval _ lo mid hi hl hh xs
@@ -52,7 +52,7 @@ theorem staged (s : Config) (b : ℕ) (xs : RetainBatch2752.Batch Output)
       (ordinary ++ RetainBatch2752.scale (multiplier s.u s.q b) fresh)) := by
   intro F
   let G : RetainPacked2752.Price := fun h _ w => F (h,w)
-  have eq : F = priceAt G := by funext x; cases x; rfl
+  have eq : F = RetainPacked2752.priceAt G := by funext x; cases x; rfl
   rw [transport s b xs rep hu hq lo hi F, inject, RetainPacked2752.cachedMerged_eq,
     RetainPacked2752.merged, reg, empty, List.append_nil, eq, cachedRows_eq,
     render_eq _ _ _ G (by omega) hq, render_eq _ _ _ G (by omega) hq,

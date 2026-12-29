@@ -19,12 +19,12 @@ set_option exponentiation.threshold 65536
 namespace Sweep
 open RetainBatch2752 (value append_eq expand_eq)
 open RetainPacked2752 (inRange regularGood regularRest regularColumns freshColumns
-  regularList priceAt ordinaryPrice freshPrice youngList merged)
+  regularList ordinaryPrice freshPrice youngList merged)
 
 theorem regular_value (u b q : ℕ) (F : RetainPacked2752.Price) (hu : u ≤ 64)
     (hb : b ≤ 7) (hq : q ≤ 28) (x : RetainPacked2752.Output) :
     RetainBatch2752.value (perColumn u b q F) (regularGood u b q x) +
-    RetainBatch2752.value (priceAt F) (regularRest u b q x) = ordinaryPrice u b q F x := by
+    RetainBatch2752.value (RetainPacked2752.priceAt F) (regularRest u b q x) = ordinaryPrice u b q F x := by
   by_cases hg : inRange q x = true
   · have validX : valid (restore x.2) q := by
       rw [inRange, decide_eq_true_eq] at hg
@@ -42,7 +42,7 @@ theorem regular_value (u b q : ℕ) (F : RetainPacked2752.Price) (hu : u ≤ 64)
 theorem merged_eq (u b q : ℕ) (F : RetainPacked2752.Price) (hu : u ≤ 64)
     (hb : b ≤ 7) (hq : q ≤ 28) (xs : RetainBatch2752.Batch RetainPacked2752.Output)
     (W : RetainPacked2752.State → ℕ) :
-    RetainBatch2752.value (priceAt F) (merged u b q xs (youngList u b q W)) =
+    RetainBatch2752.value (RetainPacked2752.priceAt F) (merged u b q xs (youngList u b q W)) =
       RetainBatch2752.value (ordinaryPrice u b q F) xs + RetainBatch2752.value (freshPrice u b q F) (youngList u b q W) := by
   rw [merged, append_eq, render_eq u b q F hb hq, append_eq, expand_eq, expand_eq,
     expand_eq, add_right_comm]

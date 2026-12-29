@@ -21,19 +21,19 @@ open Reentry.Partial Reentry.Partial.Flex
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 namespace Terminal
 open WideFinal
-open RetainPacked2752 (sample triangle asleep descend fact rowNumerator feeCalc)
+open RetainPacked2752 (triangle asleep descend fact rowNumerator feeCalc)
 
 private theorem pairSample (k : ℕ) (f : ℕ → ℕ) (j len : ℕ) :
-    let row := sample f j (len+1)
+    let row := RetainPacked2752.sample f j (len+1)
     row.zipWith (fun x y => 2048*x + (if k=0 then 1 else 8)*y) row.tail =
-      sample (fun i => 2048*f i + (if k=0 then 1 else 8)*f (i+1)) j len := by
+      RetainPacked2752.sample (fun i => 2048*f i + (if k=0 then 1 else 8)*f (i+1)) j len := by
   induction len generalizing j with
   | zero => rfl
   | succ n ih =>
     exact congrArg (List.cons (2048*f j + (if k=0 then 1 else 8)*f (j+1))) (ih (j+1))
 
 theorem triangle_eq (f : ℕ → ℕ) (i n k len : ℕ) :
-    triangle f i n k len = sample (sleepy f n k) i len := by
+    triangle f i n k len = RetainPacked2752.sample (sleepy f n k) i len := by
   induction n generalizing k len with
   | zero => rfl
   | succ n ih =>

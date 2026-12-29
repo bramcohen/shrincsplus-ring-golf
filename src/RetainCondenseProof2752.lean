@@ -18,7 +18,7 @@ set_option exponentiation.threshold 65536
 
 namespace Sweep
 open RetainBatch2752 (value append_eq expand_eq)
-open RetainPacked2752 (Output Column priceAt cachedRows cachedRows_eq)
+open RetainPacked2752 (Output Column cachedRows cachedRows_eq)
 open RetainPacked2752 (youngList mass regularGood regularRest freshColumns Config)
 open RetainPacked2752.Products (inject multiplier)
 
@@ -32,7 +32,7 @@ theorem condensedStage (s : Config) (b : ℕ) (xs : RetainBatch2752.Batch Output
       (ordinary ++ RetainBatch2752.scale (multiplier s.u s.q b) fresh)) := by
   intro F
   let G : RetainPacked2752.Price := fun h _ w => F (h,w)
-  have eq : F = priceAt G := by funext x; cases x; rfl
+  have eq : F = RetainPacked2752.priceAt G := by funext x; cases x; rfl
   have next := staged s b xs _ fresh rep hu hq lo hi rfl reg.2 start
   rw [next F, eq, cachedRows_eq, render_eq _ _ _ G (by omega) hq,
     render_eq _ _ _ G (by omega) hq, append_eq, append_eq, reg.1]

@@ -19,7 +19,7 @@ set_option exponentiation.threshold 65536
 
 namespace Sweep
 open RetainBatch2752 (Vec value dot bundle_eq scale_eq)
-open RetainPacked2752 (priceAt emitVec rowKey basis fitsVec fitsVec_le)
+open RetainPacked2752 (emitVec rowKey fitsVec fitsVec_le)
 
 def vectorPrice (u b q : ℕ) (F : RetainPacked2752.Price) (a : RetainPacked2752.Row) (e : ℕ) :=
   if a.k+a.x+a.n ≤ q then
@@ -30,17 +30,17 @@ theorem normalizeKey (q : ℕ) (w : Window) (i j : Bool) (n e : ℕ) :
     groupAt q (restore (rowKey q (packedState w) i j n).window) i j n e =
       groupAt q w i j n e := by
   simp only [groupAt, restore, RetainPacked2752.Row.window, rowKey, packedState]
-  rw [min_eq_left (min_le_right _ _)]
+  simp only [min_eq_left (min_le_right w.y (q-w.x-(w.k+n)))]
   split <;> rfl
 
 theorem vectorValue (u b q : ℕ) (F : RetainPacked2752.Price) (hb : b ≤ 7) (hq : q ≤ 28)
     (a : RetainPacked2752.Row) (V : Vec) :
-    RetainBatch2752.value (priceAt F) (emitVec u b q a V) = dot (vectorPrice u b q F a) V (a.n+1) := by
+    RetainBatch2752.value (RetainPacked2752.priceAt F) (emitVec u b q a V) = dot (vectorPrice u b q F a) V (a.n+1) := by
   rw [dot, packedAdd, addRange_eq]
   by_cases hw : a.k+a.x+a.n ≤ q
   · let w := restore a.window
     have single (M : Vec) (cap : ∀ e ≤ a.n, M e ≤ 2^590) :
-        RetainBatch2752.value (priceAt F) (RetainPacked2752.emitRow u b q a.n a.window a.inc a.seen M) =
+        RetainBatch2752.value (RetainPacked2752.priceAt F) (RetainPacked2752.emitRow u b q a.n a.window a.inc a.seen M) =
           ∑ e ∈ range (a.n+1), M e * vectorPrice u b q F a e := by
       rw [RetainPacked2752.emitRow_eq]
       simp only [vectorPrice, if_pos hw]
@@ -59,17 +59,17 @@ theorem vectorValue (u b q : ℕ) (F : RetainPacked2752.Price) (hb : b ≤ 7) (h
       omega
     rw [RetainPacked2752.concat_eq, packedAdd, addRange_eq]
     refine sum_congr rfl fun e he => ?_
-    have low : ∀ j ≤ a.n, basis e j ≤ 2^590 := by
+    have low : ∀ j ≤ a.n, RetainPacked2752.basis e j ≤ 2^590 := by
       intro j _
-      unfold basis
+      unfold RetainPacked2752.basis
       split <;> norm_num
-    rw [scale_eq, single (basis e) low]
-    simp [basis, ite_mul, he]
+    rw [scale_eq, single (RetainPacked2752.basis e) low]
+    simp [RetainPacked2752.basis, ite_mul, he]
   · simp [emitVec, hw, vectorPrice, value]
 
 theorem render_eq (u b q : ℕ) (F : RetainPacked2752.Price) (hb : b ≤ 7) (hq : q ≤ 28)
     (xs : RetainBatch2752.Batch (RetainPacked2752.Row × ℕ)) :
-    RetainBatch2752.value (priceAt F) (RetainPacked2752.renderRows u b q xs) =
+    RetainBatch2752.value (RetainPacked2752.priceAt F) (RetainPacked2752.renderRows u b q xs) =
       RetainBatch2752.value (RetainBatch2752.cell (vectorPrice u b q F) (fun a => a.n+1)) xs :=
   bundle_eq _ _ _ _ _ _ _ (vectorValue u b q F hb hq)
 

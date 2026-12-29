@@ -19,7 +19,7 @@ set_option exponentiation.threshold 65536
 namespace Sweep
 open RetainBatch2752 (value append_eq expand_eq)
 open RetainPacked2752 (inRange regularGood regularRest regularColumns freshColumns
-  regularList priceAt ordinaryPrice freshPrice youngList merged)
+  regularList ordinaryPrice freshPrice youngList merged)
 open RetainPacked2752.Products (multiplier common inject)
 open Reentry.Partial Reentry.Partial.Flex
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
@@ -27,7 +27,7 @@ open PhysicalSum.ChainRim.Duty.LatePair.Joint
 theorem merged_scaled (c : ℕ) (u b q : ℕ) (F : RetainPacked2752.Price) (hu : u ≤ 64)
     (hb : b ≤ 7) (hq : q ≤ 28) (xs : RetainBatch2752.Batch RetainPacked2752.Output)
     (W : RetainPacked2752.State → ℕ) :
-    RetainBatch2752.value (priceAt F) (merged u b q xs (RetainBatch2752.scale c (youngList u b q W))) =
+    RetainBatch2752.value (RetainPacked2752.priceAt F) (merged u b q xs (RetainBatch2752.scale c (youngList u b q W))) =
       RetainBatch2752.value (ordinaryPrice u b q F) xs + c * RetainBatch2752.value (freshPrice u b q F) (youngList u b q W) := by
   rw [merged, append_eq, render_eq u b q F hb hq, append_eq, expand_eq, expand_eq,
     expand_eq, RetainBatch2752.scale_eq, add_right_comm]
@@ -54,7 +54,7 @@ theorem exactStep (D : Books) (i : Fin 3) (q e t : ℕ) (hq : q ≤ 28)
   let c := multiplier u q b.val
   rw [exactMass, common, if_neg (show b.val ≠ 0 by omega), RetainBatch2752.radix_eq,
       inject, RetainPacked2752.cachedMerged_eq]
-  change RetainBatch2752.value (priceAt (packedPrice F))
+  change RetainBatch2752.value (RetainPacked2752.priceAt (packedPrice F))
     (merged u b.val q xs (RetainBatch2752.scale c
       (youngList u b.val q (fun w => W (b.val-1) (markAt w))))) = _
   rw [merged_scaled c u b.val q (packedPrice F) hu (by omega) hq, ordinary_eq,
