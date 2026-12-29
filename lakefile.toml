@@ -7315,6 +7315,7 @@ globs = [
   "Uniform2752LargeFirstFine",
   "Uniform2752LargeFirstFixed",
   "Uniform2752LargeFirstFlags",
+  "Uniform2752LargeFirstGate",
   "Uniform2752LargeFirstHistory",
   "Uniform2752LargeFirstLabels",
   "Uniform2752LargeFirstMarked",
