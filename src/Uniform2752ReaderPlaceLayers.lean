@@ -329,6 +329,32 @@ theorem all_placed (sk : SecretKey) (y : Query → BitVec 256) (k : ℕ) (hk : k
       y ((allSched sk).d0 k) :=
   (allSched sk).placed_tp y k (by rw [allSched_n]; exact hk)
 
+/-- A query that is not a chain step of the walk is unclassified. -/
+theorem cls_none (q : Query) (h : ∀ l t lf c st, classifyQuery q ≠ .wotsChain l t lf c st) :
+    cls q = none := by
+  unfold cls
+  generalize hk : classifyQuery q = k at h
+  cases k <;> first | rfl | exact absurd rfl (h _ _ _ _ _)
+
+theorem allSched_cls (sk : SecretKey) : (allSched sk).cls = cls := by
+  unfold allSched
+  exact ofGood_cls cls _ _ _ _
+
+/-- The chain placement leaves every cell that is not a chain step unchanged. -/
+theorem placed_off_chain (sk : SecretKey) (y : Query → BitVec 256) (d : Query)
+    (h : ∀ l t lf c st, classifyQuery d ≠ .wotsChain l t lf c st) :
+    (allSched sk).placeUpTo (allSched sk).n y d = y d :=
+  (allSched sk).placed_off _ y d fun j _ he => by
+    rw [allSched_cls, cls_none d h] at he
+    cases he
+
+/-- In particular the physical table equals the normalized one at every judge offer packet,
+hence on every upper block whose cells are offers. -/
+theorem placed_offer (sk : SecretKey) (y : Query → BitVec 256) (d : Query) (l : ℕ)
+    (h : classifyQuery d = .offer l) : (allSched sk).placeUpTo (allSched sk).n y d = y d :=
+  placed_off_chain sk y d fun _ _ _ _ _ he => by rw [h] at he; cases he
+
 #print axioms good_all
+#print axioms placed_offer
 #print axioms all_placed
 end Uniform2752.Reader.PlaceLayers

@@ -227,6 +227,9 @@ def ofGood [DecidableEq Query] (dflt : Query) (p : OracleComp HashSpec β) (n : 
     (hp : Good cls 0 n p) : Sched Query (BitVec 256) :=
   ofProgram cls dflt p n (fun x => (hp x).1) (fun x => (hp x).2)
 
+theorem ofGood_cls [DecidableEq Query] (dflt : Query) (p : OracleComp HashSpec β) (n : ℕ)
+    (hp : Good cls 0 n p) : (ofGood cls dflt p n hp).cls = cls := rfl
+
 #print axioms kth_agree
 #print axioms ofProgram
 #print axioms good_bind
