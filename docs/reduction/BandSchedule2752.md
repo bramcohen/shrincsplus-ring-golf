@@ -1,6 +1,6 @@
 # A positive schedule on the selected bands
 
-Paper proof of the first three inputs of
+Paper proof of the schedule construction and the pos and dom premises of
 [Bands.joint_of_kernel](../../src/Uniform2752InteriorBandAssembly.lean)
 at `b74acc6983`. Use the original [selected plan](../../src/Uniform2752InteriorBandPlan.lean)
 with the original 208 sieve evaluations. Here is the statement for
