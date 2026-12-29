@@ -1,90 +1,59 @@
-import Uniform2752LargeFirstExpanded
+import Uniform2752LargeFirstChoices
+import Alias29ContactsMarkDistinct
 
-namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover
-open Finset SweepMatrix
+namespace Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small
+open Finset Large
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
-set_option maxHeartbeats 900000
-set_option maxRecDepth 12000
-namespace Refresh
 
-variable {q : ℕ}
+abbrev Pick (xs : List Arc) (ys : List Marker) := Fin xs.length ⊕ Fin ys.length
 
-/-- A label may be reused at different dates. Its position is unique
-at any one date. -/
-def consistent (A : Finset (ℕ × ℕ)) (f : A → Fin q) :=
-  ∀ u v : A, u.val.1 = v.val.1 → f u = f v → u = v
+def age (xs : List Arc) (ys : List Marker) : Pick xs ys → ℕ
+  | .inl i => (xs.get i).1.val
+  | .inr i => 6 + (ys.get i).1.val
 
-def realizes (p : Tapes (Fin q)) (A : Finset (ℕ × ℕ)) (f : A → Fin q) :=
-  ∀ u : A, (p.pos (f u) u.val.1).val = u.val.2
+def coordX (xs : List Arc) (ys : List Marker) : Pick xs ys → ℤ
+  | .inl i => (xs.get i).2.val
+  | .inr i => (ys.get i).2.val
 
-theorem realizes_consistent {p : Tapes (Fin q)} {A : Finset (ℕ × ℕ)} {f : A → Fin q}
-    (h : realizes p A f) : consistent A f := by
-  intro u v date label
-  apply Subtype.ext
-  exact Prod.ext date (by rw [← h u,← h v,date,label])
+theorem pick_inj {xs : List Arc} {ys : List Marker} (hx : xs.Nodup) (hy : ys.Nodup) :
+    Function.Injective (fun i => (age xs ys i, coordX xs ys i)) := by
+  intro i j he
+  have a := congrArg Prod.fst he
+  have b := congrArg Prod.snd he
+  cases i with
+  | inl i =>
+    cases j with
+    | inl j =>
+      simp only [age,coordX] at a b
+      exact congrArg Sum.inl (hx.get_inj_iff.mp (Prod.ext (Fin.ext a) (Fin.ext (by omega))))
+    | inr j => simp only [age] at a; omega
+  | inr i =>
+    cases j with
+    | inl j => simp only [age] at a; omega
+    | inr j =>
+      simp only [age,coordX] at a b
+      exact congrArg Sum.inr (hy.get_inj_iff.mp (Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega))))
 
-theorem labels_iff (p : Tapes (Fin q)) (A : Finset (ℕ × ℕ)) :
-    (∀ u ∈ A, occupied p u.1 u.2) ↔ ∃ f : A → Fin q, consistent A f ∧ realizes p A f := by
-  constructor
-  · intro h
-    have hit (u : A) := h u.val u.property
-    let f : A → Fin q := fun u => Classical.choose (hit u)
-    have ok : realizes p A f := fun u => Classical.choose_spec (hit u)
-    exact ⟨f,realizes_consistent ok,ok⟩
-  · rintro ⟨f,_,ok⟩ u hu
-    exact ⟨f ⟨u,hu⟩,ok ⟨u,hu⟩⟩
+theorem pick_size {q : ℕ} {xs : List Arc} {ys : List Marker}
+    (e : Pick xs ys ↪ Fin q) : xs.length + ys.length ≤ q := by
+  simpa [Pick] using Fintype.card_le_of_injective e e.injective
 
-def legalLabels (q : ℕ) (A : Finset (ℕ × ℕ)) :=
-  (univ : Finset (A → Fin q)).filter (consistent A)
+theorem pick_labels {q t : ℕ} {p : Tapes (Fin q)} {f : FrameOf}
+    {xs : List Arc} {ys : List Marker} (hx : Enumerated xs)
+    (sub : xs.toFinset ⊆ pool f p t) (hy : ys.Nodup)
+    (hit : ∀ x ∈ ys, x ∈ occupied f p t) :
+    ∃ e : Pick xs ys ↪ Fin q, ∀ i, f.marker p t (age xs ys i) (coordX xs ys i) (e i) := by
+  have nd : xs.Nodup := hx.increasing.imp (fun {x y} h eq => by subst y; exact lt_irrefl _ h.1)
+  have mark : ∀ i, ∃ l, f.marker p t (age xs ys i) (coordX xs ys i) l := by
+    rintro (i|i)
+    · exact (mem_filter.mp (sub (List.mem_toFinset.mpr (xs.get_mem i)))).2
+    · exact (mem_filter.mp (hit _ (ys.get_mem i))).2
+  choose lbl h using mark
+  have lim : ∀ i, age xs ys i ≤ 9 := by rintro (i|i) <;> simp only [age] <;> omega
+  exact ⟨⟨lbl,FrameOf.injectiveMarks _ _ _ h lim (pick_inj nd hy)⟩,h⟩
 
-theorem label_sum (p : Tapes (Fin q)) (A : Finset (ℕ × ℕ)) (a : ℚ) (ha : 0 ≤ a) :
-    (if ∀ u ∈ A, occupied p u.1 u.2 then a else 0) ≤
-      ∑ f ∈ legalLabels q A, if realizes p A f then a else 0 := by
-  have nn (f : A → Fin q) : 0 ≤ if realizes p A f then a else 0 := by split <;> simp [ha]
-  split
-  · next h =>
-      obtain ⟨f,good,ok⟩ := (labels_iff p A).mp h
-      have hmem : f ∈ legalLabels q A := mem_filter.mpr ⟨mem_univ _,good⟩
-      exact (if_pos ok : (if realizes p A f then a else 0) = a).ge.trans
-        (single_le_sum (fun x _ => nn x) hmem)
-  exact sum_nonneg fun x _ => nn x
-
-end Refresh
-
-namespace Refresh
-open Contacts Paths Batch
-open Uniform2752InteriorBandTariff
-open _root_.Alias29.Digest (Ticket)
-variable {q : ℕ}
-
-def labeled (P : Plan q) (k : Fin 3) (j : ℕ) (b : Bool) (t : Timeline)
-    (a : Bucket q) (r : Ticket) (M : Fin 11 → Miss) (K : Consts) (T : ℕ → Terms) : ℚ :=
-  if summaryTests k j t a r M then
-    let S := ordinaryDates j M
-    let w := Event.path k r
-    ∑ m ∈ plans w S j T, ∑ f ∈ legalLabels q (footprint w S m),
-      if realizes (Event.tapes k a) (footprint w S m) f then
-        pickCost S K T m * selected P k j b a r else 0
-  else 0
-
-theorem expanded_le_labeled (P : Plan q) (k : Fin 3) (j : ℕ) (b : Bool) (t : Timeline)
-    (a : Bucket q) (r : Ticket) (M : Fin 11 → Miss) (K : Consts) (T : ℕ → Terms) :
-    expanded P k j b t a r M K T ≤ labeled P k j b t a r M K T := by
-  unfold expanded labeled
-  split
-  · dsimp only
-    rw [sum_filter]
-    refine sum_le_sum fun m _ => ?_
-    apply label_sum
-    exact mul_nonneg (prod_nonneg fun _ _ => pricePick_nonneg K _ _) (selected0 P k j b a r)
-  exact le_rfl
-
-end Refresh
-
-#print axioms Refresh.realizes_consistent
-#print axioms Refresh.label_sum
-#print axioms Refresh.expanded_le_labeled
+#print axioms pick_labels
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover
+end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small
