@@ -6869,6 +6869,7 @@ globs = [
   "Uniform2752PlanGroups",
   "Uniform2752PlanPaths",
   "Uniform2752PlayerPathCount",
+  "Uniform2752PlayerPathPay",
   "Uniform2752PlayerPathPolicy",
   "Uniform2752PrefixFoldMoments",
   "Uniform2752PriceTables",
