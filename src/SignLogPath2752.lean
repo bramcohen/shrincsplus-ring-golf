@@ -72,26 +72,39 @@ theorem selected (pc : s.pc = resultPC l) (hit : s.getReg .x10 = 1) :
     Steps image s 3 3 (out s (pathPC l)) :=
   (selected_both (fun _ => 0) pc hit).1
 
+theorem after_dispatch_framed (a : Inputs l r k p s) (pc : s.pc = resultPC l)
+    (hit : s.getReg .x10 = 1) :
+    ∃ t n c, Steps image s n c t ∧ n ≤ 684*Lower.depth (lower l) r+682 ∧
+      c ≤ 699*Lower.depth (lower l) r+688 ∧ Lower.Output (lower l) r k p s t ∧ HT3.PathFrame s t := by
+  let u := out s (pathPC l)
+  have up : u.pc = Lower.entry (lower l) := by cases l <;> rfl
+  have trail : Lower.Trail (lower l) r p u := ⟨a.trail.child,a.trail.other,a.trail.next⟩
+  obtain ⟨t,n,c,run,cap,cc,res,mid⟩ := Lower.to_reveal_framed up a.base a.bound a.row a.cursor a.room
+    a.left a.right trail a.table
+  have here : Inside u := start (by rw [up]; cases l <;> decide)
+  exact ⟨_,3+n,3+c,(selected pc hit).trans (transport here run),by omega,by omega,
+    ⟨res.pc,res.base,res.strip,res.lo,res.hi,res.target,res.leafNonce,res.path,res.frame⟩,mid⟩
+
 theorem after_dispatch (a : Inputs l r k p s) (pc : s.pc = resultPC l)
     (hit : s.getReg .x10 = 1) :
     ∃ t n c, Steps image s n c t ∧ n ≤ 684*Lower.depth (lower l) r+682 ∧
       c ≤ 699*Lower.depth (lower l) r+688 ∧ Lower.Output (lower l) r k p s t := by
-  let u := out s (pathPC l)
-  have up : u.pc = Lower.entry (lower l) := by cases l <;> rfl
-  have trail : Lower.Trail (lower l) r p u := ⟨a.trail.child,a.trail.other,a.trail.next⟩
-  obtain ⟨t,n,c,run,cap,cc,res⟩ := Lower.to_reveal up a.base a.bound a.row a.cursor a.room
-    a.left a.right trail a.table
-  have here : Inside u := start (by rw [up]; cases l <;> decide)
-  exact ⟨_,3+n,3+c,(selected pc hit).trans (transport here run),by omega,by omega,
-    res.pc,res.base,res.strip,res.lo,res.hi,res.target,res.leafNonce,res.path,res.frame⟩
+  obtain ⟨t,j,c,run,b,cost,res,mid⟩ := after_dispatch_framed a pc hit
+  exact ⟨t,j,c,run,b,cost,res⟩
 
 theorem handoff (a : Inputs l r k p s) (pc : s.pc = resultPC l)
     (hit : s.getReg .x10 = 1) :
     ∃ t n c, Steps image s n c t ∧ n ≤ stepBound l r ∧ c ≤ Attached.cycleBound l r ∧
       Handoff l r k p s t ∧ LowerFrame s t := by
-  obtain ⟨u,n,c,go,cap,cc,path⟩ := after_dispatch a pc hit
-  obtain ⟨v,t,copy,_,_,_,_,call,out⟩ := reveal_advance a path
+  obtain ⟨u,n,c,go,cap,cc,path,mid⟩ := after_dispatch_framed a pc hit
+  obtain ⟨v,t,copy,_,_,frame,_,call,out,pad⟩ := reveal_advance a path
+  have pads : PathWire.SamePads s t := by
+    apply (PathWire.same_of_frame mid).trans
+    apply PathWire.same_of_range
+    intro x lo _
+    have := Attached.mark_bounds l
+    exact (pad x (by rintro rfl; exact absurd lo (by decide))).trans (frame x (by omega))
   unfold stepBound Attached.cycleBound
-  exact ⟨_,_,_,(go.trans copy).trans call,by omega,by omega,out,LowerFrame.handoff out⟩
+  exact ⟨_,_,_,(go.trans copy).trans call,by omega,by omega,out,LowerFrame.handoff out pads⟩
 
 end Alias29.U2752.SignerLog.Scan.PathWindow

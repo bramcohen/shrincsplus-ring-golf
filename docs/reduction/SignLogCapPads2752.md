@@ -40,3 +40,16 @@ Factor the three intervals into a shared lemma. Use one symbolic Fin 36
 index with pad_nat, constant list cases for head and root addresses,
 and arithmetic on interval endpoints at call sites. No enumeration of
 paths, execution steps, or machine states is needed.
+
+## Earlier entry interface
+
+For the separate fixed-segment startup, a successful TopBack identifies
+the chosen pair and the seed words. It cannot by itself give either pad
+values or bounds on the two nodes. Keep TopBack unchanged for the indexed
+proof. For fixed-segment entry require PackedTopBack, adding PadZero and
+the two quotient bounds only on success. These follow from BootSpan and
+the root evaluation with the chosen-pair equality as above. A rejecting
+return has no extra obligation. Reuse the stored pair in selected_counts,
+transfer the six words through narrowing and seed setup, and then apply
+the strengthened first-resume lemma. This uses two interval transports
+and the existing count proof, with no second execution of startup.

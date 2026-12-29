@@ -25,7 +25,7 @@ theorem paths
   intro h p pair
   obtain ⟨tree,back⟩ := top h p pair
   obtain ⟨frame,limit,safe,span⟩ := back.boot
-  exact ⟨tree,frame,limit,safe,paid h p tree pair back (owner_startup frame limit span)⟩
+  exact ⟨tree,frame,limit,safe,span,paid h p tree pair back (owner_startup frame limit span)⟩
 
 #print axioms paths
 end Alias29.U2752.LogCap.BootProof

@@ -48,7 +48,7 @@ theorem CountedPaths.rows (a : CountedPaths z tree h mark) {t : MachineState}
   exact a.owner i j s ring tab
 
 theorem counted_assembly {x : ShrincsGolf.Input sub.sizes .sign}
-    (top : FixedSegment image h (TopBack (initialState sub .sign x) tree mark)
+    (top : FixedSegment image h (PackedTopBack (initialState sub .sign x) tree mark)
       (Signer.Entry.treeState (initialState sub .sign x)) 609051 4288985052)
     (a : CountedPaths (initialState sub .sign x) tree h mark) : Assembly h x :=
   ⟨tree,mark,entry (x := x) top,fun _ _ _ pay => a.rows pay⟩

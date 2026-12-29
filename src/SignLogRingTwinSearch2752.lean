@@ -54,7 +54,7 @@ theorem compared_search (ring : Ring retryExtra old dec p n k s) (primed : Prime
   have lo : 4 ≤ (height p).value.toNat := by cases height p <;> decide
   have hi : (height p).value.toNat ≤ 6 := by cases height p <;> decide
   have low : Seeded entry s :=
-    fun x hx => (ring.extra x (.inl (.inr hx))).trans (seed x hx)
+    fun x hx => (ring.extra x (.inl (.inr (.inl hx)))).trans (seed x hx)
   obtain ⟨x,y,run⟩ := RingRows.Twin.clear (d := (height p).value.toNat) (s := s) (t := t) h
     ⟨ring.pc,ring.base,congrArg BitVec.toNat ring.height,ring.parameters.caps⟩
     ⟨primed.pc,primed.stack,congrArg BitVec.toNat primed.height,primed.parameters.caps⟩

@@ -33,11 +33,12 @@ private theorem fixed_word {x : Word} (hx : Keep pathSeed x) :
   · omega
   · unfold Bitmap.Region at a
     omega
-  · rcases a with a|rfl|rfl
+  · rcases a with a|(rfl|rfl)|pack
     · unfold SavedPath.region at a
       omega
     · decide
     · decide
+    · have := pack.bounds; omega
   · simp only [Counter,List.mem_cons,List.not_mem_nil,or_false] at a
     rcases a with rfl|rfl|rfl|rfl|rfl <;> decide
   · rcases a with a|a|rfl
@@ -71,8 +72,8 @@ theorem of_full (d : Attached.Route.Frame retryExtra s t) : LowerFrame s t := by
   · exact d q (.inr (.inr (.inl (.inl e))))
   · exact d q (.inr (.inr (.inr c)))
 
-theorem handoff (a : Handoff l r k p s t) : LowerFrame s t :=
-  of_full (retry_handoff a)
+theorem handoff (a : Handoff l r k p s t) (path : PathWire.SamePads s t) : LowerFrame s t :=
+  of_full (retry_handoff a path)
 
 theorem retry (a : LowerFrame s t) (stack : t.getReg .x2 = 0x18d0) : RetryFrame s t :=
   (route_retry stack a.full).1

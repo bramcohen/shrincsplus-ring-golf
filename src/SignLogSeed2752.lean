@@ -28,18 +28,18 @@ theorem live_seed (live : Live' entry h mark (retryMemory entry h tree) n k st s
 
 theorem request_seed (req : Request retryExtra old decoded p n k l s)
     (a : Seeded entry old) : Seeded entry s :=
-  fun q hq => (req.extra q (.inl (.inr hq))).trans (a q hq)
+  fun q hq => (req.extra q (.inl (.inr (.inl hq)))).trans (a q hq)
 
 theorem following_seed (next : Following retryExtra old decoded p n k l s)
     (a : Seeded entry old) : Seeded entry s := by
   cases l <;> simp only [Following] at next <;>
-    exact fun q hq => (next.extra q (.inl (.inr hq))).trans (a q hq)
+    exact fun q hq => (next.extra q (.inl (.inr (.inl hq)))).trans (a q hq)
 
 theorem after_seed (after : TargetStages.Retry.After h old decoded p n k l target s)
     (a : Seeded entry old) : Seeded entry s := by
   obtain ⟨_,t,_,frame,next,_⟩ := after
   intro q hq
-  exact (frame.route q (.inr (.inr (.inl (.inr hq))))).symm.trans
+  exact (frame.route q (.inr (.inr (.inl (.inr (.inl hq)))))).symm.trans
     (following_seed next a q hq)
 
 end Alias29.U2752.SignerLog.Scan

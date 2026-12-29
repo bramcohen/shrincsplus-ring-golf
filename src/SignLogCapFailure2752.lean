@@ -16,7 +16,7 @@ theorem StableWord.safe {x : Word} (hx : StableWord x) : ¬ SignerLog.Refusal.Re
   have b := history_band h
   rcases hx with hx|cell
   case inr => have := cell.bounds; omega
-  rcases hx with (d|d)|d|rfl|rfl
+  rcases hx with (d|d)|d|(rfl|rfl)|pack
   · simp only [List.mem_cons,List.not_mem_nil,or_false] at d
     rcases d with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> exact absurd b (by decide)
   · omega
@@ -24,6 +24,7 @@ theorem StableWord.safe {x : Word} (hx : StableWord x) : ¬ SignerLog.Refusal.Re
     omega
   · exact absurd b (by decide)
   · exact absurd b (by decide)
+  · have := pack.bounds; omega
 
 theorem failure {entry tree s : MachineState} {h : Hash} {mark : Mark}
     {fs : History Place} {i j : ℕ} {p : Place} {f : Stage}

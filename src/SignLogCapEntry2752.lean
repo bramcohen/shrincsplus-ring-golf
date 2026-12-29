@@ -21,8 +21,12 @@ structure TopBack (entry tree : MachineState) (mark : Mark) (t : MachineState) :
     t.getMem SignerLog.Log.LOG = 0 ∧
     ∀ x : Word, x = 16 ∨ x = 24 → t.getMem x = entry.getMem x
 
+structure PackedTopBack (entry tree : MachineState) (mark : Mark) (t : MachineState) : Prop
+    extends TopBack entry tree mark t where
+  pack : t.getReg .x10 ≠ 0 → PackedChoice t
+
 theorem top_exit {x : ShrincsGolf.Input sub.sizes .sign} {tree t : MachineState}
-    {mark : Mark} (h : Hash) (d : TopBack (initialState sub .sign x) tree mark t) :
+    {mark : Mark} (h : Hash) (d : PackedTopBack (initialState sub .sign x) tree mark t) :
     FixedSegment image h (Ready (initialState sub .sign x) tree h mark 0 0) t 1 55530 := by
   have op : fetch image t = some (.base (.BNE .x10 .x0 8)) :=
     (CodeAt.fetch_at at_entry 4 _ rfl t d.pc).trans rfl
@@ -44,11 +48,11 @@ theorem top_exit {x : ShrincsGolf.Input sub.sizes .sign} {tree t : MachineState}
       simp only [ordinaryStep,memoryArgumentsValid,memAccess,execInstrBr,if_true,
         bne_iff_ne,show t.getReg .x0 = 0 from rfl,d.pc,if_pos zero] <;> rfl
     have run : Steps image t 1 1 (t.setPC 0x1018) := .step op step (.refl _)
-    exact .steps run (selected (input := x) h chosen empty words)
+    exact .steps run (selected (input := x) h chosen (d.pack zero) empty words)
 
 theorem entry {x : ShrincsGolf.Input sub.sizes .sign} {tree : MachineState}
     {h : Hash} {mark : Mark}
-    (top : FixedSegment image h (TopBack (initialState sub .sign x) tree mark)
+    (top : FixedSegment image h (PackedTopBack (initialState sub .sign x) tree mark)
       (Signer.Entry.treeState (initialState sub .sign x)) 609051 4288985052) :
     FixedSegment image h (Ready (initialState sub .sign x) tree h mark 0 0)
       (initialState sub .sign x) 609052 4289040586 := by

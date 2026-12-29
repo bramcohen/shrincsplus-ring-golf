@@ -17,9 +17,9 @@ variable {l : Layer} {s t old decoded : MachineState} {n b : ℕ} {p : Place}
 
 theorem following {pairs : Lower.Pairs}
     (prev : Attached.Route.Saved retryExtra old decoded p n b s)
-    (out : Handoff l (row p l) (cursor p l) pairs s t) :
+    (out : Handoff l (row p l) (cursor p l) pairs s t) (fr : LowerFrame s t) :
     Following retryExtra old decoded p n b l t := by
-  have f := retry_handoff out
+  have f := fr.full
   have next := prev.move f out.base
   cases l with
   | ht2 | ht1 =>
@@ -38,6 +38,6 @@ theorem report (req : Request retryExtra old decoded p n b l s)
   obtain ⟨cur,pairs,pick⟩ := back.selected hit
   obtain ⟨u,j,c,w,lim,cost,out,fr⟩ :=
     handoff (pick.inputs prev (cur.trans req.cursor)) back.back hit
-  exact ⟨u,j,c,pairs,w,lim,cost,out,following prev out,(LowerFrame.of_full back.frame).trans fr⟩
+  exact ⟨u,j,c,pairs,w,lim,cost,out,following prev out fr,(LowerFrame.of_full back.frame).trans fr⟩
 
 end Alias29.U2752.SignerLog.Scan.PathWindow

@@ -94,7 +94,10 @@ theorem reveal_request (lower : l ≠ .ht2) (pc : s.pc = revealEntry l)
 
 theorem extra_skip : ¬ extra 0x18f8 := by
   rintro (prior|⟨i,hi,eq⟩)
-  · exact absurd prior (by unfold Signer.Scan.SavedPath.region; decide)
+  · rcases prior with reg|seed|pack
+    · exact absurd reg (by unfold Signer.Scan.SavedPath.region; decide)
+    · exact absurd seed (by decide)
+    · exact absurd pack.bounds (by decide)
   · have h : 0x18f8 = (BitVec.ofNat 64 (0x58200 + 8*i)).toNat := congrArg BitVec.toNat eq
     rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)] at h
     omega
