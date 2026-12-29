@@ -30,6 +30,9 @@ ring and owner run on reached successes are still required.
 
 ## First HT2 match
 
+The [return to seek](SignVisitHT2Parent.md) follows the pair through
+its first parent HASH and reads the query back from the child links.
+
 [VisitData.to_ht2_pair](../src/SignVisitHT2Pair.lean) starts at a
 live scan where the next salt answer selects a place. It executes
 the one-block salt query and the zero-block opening to obtain the
