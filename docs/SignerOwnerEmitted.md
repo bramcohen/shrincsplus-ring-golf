@@ -36,3 +36,7 @@ For the fixed fields, `emit_from_memory` uses the pre-offer source
 bounds. The alternative `emit` accepts the bounds for just the values
 used with the actual reply. These results start at the offer count test
 and do not establish that a search reaches a selected offer.
+
+[Emitted.round_trip](SignerVerifier2752.md) connects this buffer to
+the submitted verifier under the original scan and salt preservation
+conditions.
