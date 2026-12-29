@@ -16,6 +16,7 @@ relevant inputs. -/
 namespace Uniform2752.Asked
 open ShrincsGolf OracleComp
 open Uniform2752.KeyTreeSep (QAll)
+attribute [local semireducible] QAll
 open scoped Classical
 set_option autoImplicit false
 noncomputable section
