@@ -4398,6 +4398,7 @@ globs = [
   "SignLogCapPotential2752",
   "SignLogCapPrefix2752",
   "SignLogCapStop2752",
+  "SignLogCapTail2752",
   "SignLogHT3OutputBit",
   "SignLogHT3OutputCounter",
   "SignLogHT3OutputPaid",
