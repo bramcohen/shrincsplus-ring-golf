@@ -7378,6 +7378,7 @@ globs = [
   "Uniform2752LargeFirstPlain",
   "Uniform2752LargeFirstPlanQuote",
   "Uniform2752LargeFirstTargetColumn",
+  "Uniform2752LargeFirstMeanPlan",
   "Uniform2752LargeFirstTotals",
   "Uniform2752LargeFirstTrajectories",
   "Uniform2752LargeFirstWindow",
