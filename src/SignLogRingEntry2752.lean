@@ -1,6 +1,6 @@
 import SignLogRingBytes2752
 import SignLogOwnerRing2752
-import SignLogSeed2752
+import SignLogCapSeeded2752
 
 /-! The normalized installation writes the target, refusal counter
 and cursor only. Extract the remaining ring inputs from a physical

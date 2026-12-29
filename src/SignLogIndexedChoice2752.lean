@@ -1,6 +1,6 @@
 import SignLogIndexedRetry2752
 import SignLogIndexedStopped2752
-import SignLogChoiceProgress2752
+import SignLogCapChoices2752
 
 /-! Use the successful and failed halves of the same HT2 comparison.
 See docs/reduction/SignLogIndexedCover2752.md. -/
