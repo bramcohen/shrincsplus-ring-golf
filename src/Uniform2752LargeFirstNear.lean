@@ -40,16 +40,16 @@ theorem pair_unique {X : Type} {p : X → X → Prop} {xs : List X}
     · exact ih tail ta tb
 
 theorem near_unique {xs : List Arc} (e : Enumerated xs) {x y : Arc}
-    (hx : x ∈ xs) (hy : y ∈ xs) (nx : Large.Direct.near x) (ny : Large.Direct.near y) : x = y := by
-  have a := (Large.Profile.edge x (e.valid x hx)).2.1.mp nx
-  have b := (Large.Profile.edge y (e.valid y hy)).2.1.mp ny
+    (hx : x ∈ xs) (hy : y ∈ xs) (nx : Contacts.Sieve.Large.Direct.near x) (ny : Contacts.Sieve.Large.Direct.near y) : x = y := by
+  have a := (Contacts.Sieve.Large.Profile.edge x (e.valid x hx)).2.1.mp nx
+  have b := (Contacts.Sieve.Large.Profile.edge y (e.valid y hy)).2.1.mp ny
   exact pair_unique e.increasing x y hx hy
     (fun h => (a.trans b.symm).not_lt h.2) (fun h => (b.trans a.symm).not_lt h.2)
 
 theorem interior_price {q : ℕ} (f : FrameOf) (p : Tapes (Fin q)) (t : ℕ)
     (xs : List Arc) (n c : ℕ) :
     routePrice f p t xs n c =
-      choices (fun x => (part (gaps xs.toFinset) x).card) n c (occupied f p t)
+      choices (fun x => (part (gaps xs.toFinset) x).card) n c (Contacts.Sieve.Small.occupied f p t)
         (fun ys => if ∀ y ∈ ys, inside y then markerPrice f p t xs ys else 0) := by
   apply choices_congr
   intro ys pos
@@ -60,29 +60,31 @@ theorem interior_price {q : ℕ} (f : FrameOf) (p : Tapes (Fin q)) (t : ℕ)
   simp [part,outside] at h
 
 
-def nearTag (xs : List Arc) := Large.Profile.tag Large.Direct.near xs.toFinset
+def nearTag (xs : List Arc) := Contacts.Sieve.Large.Profile.tag Contacts.Sieve.Large.Direct.near xs.toFinset
 
 theorem near_age {xs : List Arc} (e : Enumerated xs) {x : Arc}
-    (hx : x ∈ xs) (nx : Large.Direct.near x) : nearTag xs = x.1.val+1 := by
-  have eq : xs.toFinset.filter Large.Direct.near = {x} := by
-    ext y
-    rw [mem_filter,List.mem_toFinset,mem_singleton]
-    exact ⟨fun h => near_unique e h.1 hx h.2 nx,by rintro rfl; exact ⟨hx,nx⟩⟩
-  simp [nearTag,Large.Profile.tag,eq]
+    (hx : x ∈ xs) (nx : Contacts.Sieve.Large.Direct.near x) : nearTag xs = x.1.val+1 := by
+  unfold nearTag Contacts.Sieve.Large.Profile.tag
+  refine sum_eq_single x ?_ ?_
+  · intro y hy ne
+    obtain ⟨mem,n⟩ := (@Finset.mem_filter _ _ (Classical.decPred _) _ _).mp hy
+    exact (ne (near_unique e (List.mem_toFinset.mp mem) hx n nx)).elim
+  · intro missing
+    exact (missing ((@Finset.mem_filter _ _ (Classical.decPred _) _ _).mpr ⟨List.mem_toFinset.mpr hx,nx⟩)).elim
 
 theorem near_limit {xs : List Arc} (e : Enumerated xs) : nearTag xs ≤ 6 := by
-  by_cases h : ∃ x ∈ xs.toFinset, Large.Direct.near x
+  by_cases h : ∃ x ∈ xs.toFinset, Contacts.Sieve.Large.Direct.near x
   · obtain ⟨x,hx,nx⟩ := h
     rw [near_age e (List.mem_toFinset.mp hx) nx]
     omega
-  · rw [nearTag,(Large.Profile.zero _ _).mpr h]
+  · rw [nearTag,(Contacts.Sieve.Large.Profile.zero _ _).mpr h]
     decide
 
 def nearPrice (p : Change → ℚ) (xs : List Arc) (j : ℕ) :=
   if nearTag xs = 0 then p .normal else quote p (nearTag xs) j
 
 theorem near_average (p : Change → ℚ) {xs : List Arc} (e : Enumerated xs)
-    {x : Arc} (hx : x ∈ xs) (nx : Large.Direct.near x) (j : ℕ) :
+    {x : Arc} (hx : x ∈ xs) (nx : Contacts.Sieve.Large.Direct.near x) (j : ℕ) :
     nearPrice p xs j = (∑ w, p (readWord (x.1.val+1) j w)) /
       (Fintype.card (Fin (x.1.val+1+1) → Bool) : ℚ) := by
   rw [nearPrice,near_age e hx nx,if_neg (Nat.succ_ne_zero _),word_average]
