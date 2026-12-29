@@ -7,6 +7,25 @@ at `0x1b48` through the call instruction at `0x1c84`. The next PC is
 `0x4d18`, with link `0x1c88`. The bound is 5,523 ordinary instructions
 and 5,634 cycles including the divisions. This part makes no HASH call.
 
+## Failure-log signer
+
+[SignLogHT3Path2752](../src/SignLogHT3Path2752.lean) reuses this
+execution on `SignerLog.image`. The proof of `ht3_code` checks that
+the 80 instructions starting at `0x1b48` and the 18 divider instructions
+at `0x151c` are unchanged. These are the two code windows required by
+`HT3.to_ht2_framed_of_code`. The original entry points specialize
+the same proofs to the installed signer.
+
+The signers load the same input and data. If the scan still holds the
+initial words at `0xffb360` and `0xffb368`, `ht3_table` supplies the
+seven positive moduli. From the decoded `AttachedEntry`, `ht3_run` uses the
+pre-scan heap and moduli to reach the HT2 call
+with the same bounds and memory guarantees. `ht3_saved` identifies
+the packed coordinates at 4320, the copied salt and the four digest
+words at entry to HT2.
+`ht3_log_word` preserves the failure count and all 26 slots.
+Execution inside HT2 remains separate.
+
 ## Entry requirements
 
 * Register x2 is `0x18d0`. Memory at 4352 holds the selected row

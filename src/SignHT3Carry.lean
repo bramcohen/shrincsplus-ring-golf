@@ -32,12 +32,13 @@ structure Carry (s t : MachineState) (r : Nat) : Prop where
   target : t.getMem 0x18f0 = word (label s r % 55304)
   frame : ∀ x, x ∉ [0x70d68,0x70d70,0x18f0] → t.getMem x = s.getMem x
 
-private theorem save (pc : s.pc = 0x1c50) (base : s.getReg .x2 = 0x18d0)
+private theorem save {im : Image} (block : CodeAt im 0x1b48 code)
+    (pc : s.pc = 0x1c50) (base : s.getReg .x2 = 0x18d0)
     (lo : s.getReg .x10 = low (label s r / 55304))
     (hi : s.getReg .x11 = high (label s r / 55304))
     (target : s.getReg .x12 = word (label s r % 55304)) :
-    Steps image s 5 5 (store.res.toState s) ∧ Carry s (store.res.toState s) r := by
-  have c : CodeAt image 0x1c50 (part 66 5) := CodeAt.sub code_at 66 5 (by decide)
+    Steps im s 5 5 (store.res.toState s) ∧ Carry s (store.res.toState s) r := by
+  have c : CodeAt im 0x1c50 (part 66 5) := CodeAt.sub block 66 5 (by decide)
   refine ⟨symRun_sound store c s pc ?_,?_,?_,?_,?_⟩
   · simp only [Result.obligs, store.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, base]
     decide
@@ -53,14 +54,15 @@ private theorem save (pc : s.pc = 0x1c50) (base : s.getReg .x2 = 0x18d0)
     rintro y (rfl|rfl|rfl) <;> simp only [Addr.eval,E.eval,base] <;>
       rintro rfl <;> exact absurd hx (by decide)
 
-private theorem do_carry (cur : Loaded r 0 m d s) :
-    ∃ t n c, Steps image s n c t ∧ n ≤ 656 ∧ c ≤ 662 ∧ t.pc = 0x1c64 ∧
+private theorem do_carry {im : Image} (prog : WalkCode im)
+    (cur : Loaded r 0 m d s) :
+    ∃ t n c, Steps im s n c t ∧ n ≤ 656 ∧ c ≤ 662 ∧ t.pc = 0x1c64 ∧
       t.getReg .x2 = 0x18d0 ∧ t.getReg .x17 = ptr (leaf r) ∧ t.getReg .x22 = d ∧
       Carry s t r := by
-  have code : CodeAt image 0x1c44 (part 63 3) := CodeAt.sub code_at 63 3 (by decide)
+  have code : CodeAt im 0x1c44 (part 63 3) := CodeAt.sub prog.walk 63 3 (by decide)
   have go := symRun_sound carry code s (cur.pc.trans (if_pos rfl)) True.intro
   let v := carry.res.toState s
-  obtain ⟨u,n,c,nc,cc,run,ret,x,y,z,keep,mem⟩ := divmod128_64_spec divide_at v rfl
+  obtain ⟨u,n,c,nc,cc,run,ret,x,y,z,keep,mem⟩ := divmod128_64_spec prog.div v rfl
     _ _ 55304 (by decide) (by decide) cur.lo cur.hi rfl
   have pc : u.pc = 0x1c50 := ret.trans (by rw [show v.getReg .x1 = 0x1c50 from rfl]; decide)
   have base := (keep .x2 (by decide)).trans cur.base
@@ -70,7 +72,7 @@ private theorem do_carry (cur : Loaded r 0 m d s) :
   have lo : u.getReg .x10 = low (label u r / 55304) := by rw [eq]; exact x
   have hi : u.getReg .x11 = high (label u r / 55304) := by rw [eq]; exact y
   have target : u.getReg .x12 = word (label u r % 55304) := by rw [eq]; exact z
-  obtain ⟨put,out⟩ := save pc base lo hi target
+  obtain ⟨put,out⟩ := save prog.walk pc base lo hi target
   refine ⟨_,3+n+5,3+c+5,(go.trans run).trans put,by omega,by omega,rfl,base,?_,dest,?_,
     ?_,?_,fun x hx => (out.frame x hx).trans (mem x)⟩
   · simp only [node,pow_zero,Nat.div_one] at child
@@ -79,11 +81,12 @@ private theorem do_carry (cur : Loaded r 0 m d s) :
   · rw [← eq]; exact out.hi
   · rw [← eq]; exact out.target
 
-private theorem read_nonce (pc : s.pc = 0x1c64) (hr : r < 412)
+private theorem read_nonce {im : Image} (block : CodeAt im 0x1b48 code)
+    (pc : s.pc = 0x1c64) (hr : r < 412)
     (addr : s.getReg .x17 = ptr (leaf r)) :
-    Steps image s 1 1 (nonce.res.toState s) ∧
+    Steps im s 1 1 (nonce.res.toState s) ∧
       (nonce.res.toState s).getReg .x7 = nonceValue s r := by
-  have code : CodeAt image 0x1c64 (part 71 1) := CodeAt.sub code_at 71 1 (by decide)
+  have code : CodeAt im 0x1c64 (part 71 1) := CodeAt.sub block 71 1 (by decide)
   refine ⟨symRun_sound nonce code s pc ?_, ?_⟩
   · have := leaf_bounds hr
     simp only [Result.obligs, nonce.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, addr,
@@ -103,10 +106,11 @@ structure Launch (d : Word) (s t : MachineState) : Prop where
   pad : t.getMem 0x18f8 = 0
   frame : ∀ x, x ∉ [0x70cd8,0x1908,0x18f8] → t.getMem x = s.getMem x
 
-private theorem launch (pc : s.pc = 0x1c68) (base : s.getReg .x2 = 0x18d0)
-    (dest : s.getReg .x22 = d) : ∃ t, Steps image s 8 8 t ∧ Launch d s t := by
-  have a : CodeAt image 0x1c68 (part 72 5) := CodeAt.sub code_at 72 5 (by decide)
-  have b : CodeAt image 0x1c7c (part 77 3) := CodeAt.sub code_at 77 3 (by decide)
+private theorem launch {im : Image} (block : CodeAt im 0x1b48 code)
+    (pc : s.pc = 0x1c68) (base : s.getReg .x2 = 0x18d0)
+    (dest : s.getReg .x22 = d) : ∃ t, Steps im s 8 8 t ∧ Launch d s t := by
+  have a : CodeAt im 0x1c68 (part 72 5) := CodeAt.sub block 72 5 (by decide)
+  have b : CodeAt im 0x1c7c (part 77 3) := CodeAt.sub block 77 3 (by decide)
   have go := symRun_sound finish a s pc (by
     simp only [Result.obligs, finish.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, base]; decide)
   let u := finish.res.toState s
@@ -146,11 +150,12 @@ structure Enter (r : Nat) (d : Word) (s t : MachineState) : Prop where
   pad : t.getMem 0x18f8 = 0
   frame : ∀ x, x ∉ [0x70d68,0x70d70,0x18f0,0x70cd8,0x1908,0x18f8] → t.getMem x = s.getMem x
 
-theorem Loaded.finish (cur : Loaded r 0 m d s) (hr : r < 412) :
-    ∃ t n c, Steps image s n c t ∧ n ≤ 665 ∧ c ≤ 671 ∧ Enter r d s t := by
-  obtain ⟨u,n,c,go,cap,cc,pc,base,addr,dest,out⟩ := do_carry cur
-  obtain ⟨step,read⟩ := read_nonce pc hr addr
-  obtain ⟨t,call,res⟩ := launch (s := nonce.res.toState u) rfl base dest
+theorem Loaded.finish_of_code {im : Image} (prog : WalkCode im)
+    (cur : Loaded r 0 m d s) (hr : r < 412) :
+    ∃ t n c, Steps im s n c t ∧ n ≤ 665 ∧ c ≤ 671 ∧ Enter r d s t := by
+  obtain ⟨u,n,c,go,cap,cc,pc,base,addr,dest,out⟩ := do_carry prog cur
+  obtain ⟨step,read⟩ := read_nonce prog.walk pc hr addr
+  obtain ⟨t,call,res⟩ := launch prog.walk (s := nonce.res.toState u) rfl base dest
   have nv : nonceValue u r = nonceValue s r := by
     have size : (ptr (leaf r)+16).toNat < 0x58000 ∧ 0x50000 ≤ (ptr (leaf r)+16).toNat := by
       have := leaf_bounds hr
@@ -168,6 +173,10 @@ theorem Loaded.finish (cur : Loaded r 0 m d s) (hr : r < 412) :
     simp only [List.mem_cons,List.not_mem_nil,or_false,not_or] at hx
     exact (res.frame _ (by simpa using hx.2.2.2)).trans
       (out.frame _ (by simpa using And.intro hx.1 (And.intro hx.2.1 hx.2.2.1)))
+
+theorem Loaded.finish (cur : Loaded r 0 m d s) (hr : r < 412) :
+    ∃ t n c, Steps image s n c t ∧ n ≤ 665 ∧ c ≤ 671 ∧ Enter r d s t :=
+  Loaded.finish_of_code walkCode cur hr
 
 #print axioms Loaded.finish
 end Alias29.U2752.Signer.Scan.HT3
