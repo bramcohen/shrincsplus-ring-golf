@@ -7402,6 +7402,7 @@ globs = [
   "Uniform2752LargeFirstPaidJoint",
   "Uniform2752LargeFirstPaidTrial",
   "Uniform2752LargeFirstPaidSplit",
+  "Uniform2752LargeFirstShiftPrice",
   "Uniform2752LargeFirstTotals",
   "Uniform2752LargeFirstTrajectories",
   "Uniform2752LargeFirstWindow",
