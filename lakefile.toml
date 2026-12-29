@@ -6053,6 +6053,7 @@ globs = [
   "Uniform2752InteriorBandBudget",
   "Uniform2752InteriorBandChoices",
   "Uniform2752InteriorBandChoose",
+  "Uniform2752InteriorBandCore",
   "Uniform2752InteriorBandDates",
   "Uniform2752InteriorBandDirect",
   "Uniform2752InteriorBandDirectCaps",
