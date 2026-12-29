@@ -183,3 +183,44 @@ from a lower request and its count table. `piece_parent` and
 initial search. `VisitData.parent_price` gives 5,375,278 plus the
 three remaining search allowances. The continuation still covers
 the next descent, later draws and resumes after declined offers.
+
+## Read-only descent to a new tip
+
+[Descent.run](../src/SignLowerDescent.lean) checks a path through any
+number of lower frames on the live signer image. Each frame must be
+nonroot, aligned, in range and have END below LIMIT. In lazy mode with
+CUR zero, each internal frame selects its left or right child from the
+low bit of STEP. LEFT zero identifies the final tip. A path with `d`
+draws takes exactly `18*d + 6` instructions and cycles. It preserves
+memory and all registers outside `TopSeek.scratch`, so every frame
+test can use the memory at entry. The earlier one-draw path to the
+second tip now uses the same result.
+
+[leaf_index](../src/SignLowerTipIndex.lean) identifies the exported
+leaf at every installed tip. HT0 and HT2 map frames 512 through 1023
+to leaves 0 through 511. HT1 maps frames 1024 through 1983 to leaves
+0 through 959 and frames 992 through 1023 to leaves 960 through 991.
+[Descent.fresh](../src/SignLowerFreshTip.lean) uses the original
+START/END, header and triple pointer words and the live HASH ports to
+prove `FreshTip`. This gives the installed header, a zero nonce, the
+triple address `0x80000 + 72*i` for the exported leaf `i` and
+`TopHash.TipReady` at the tip handler.
+
+[Returned.third](../src/SignRouteTipDescent.lean) applies both
+results after the first parent insertion. STEP one at the grandparent
+takes the right edge. STEP zero at that child takes the left edge.
+The two draws and final tip test take 42 instructions and cycles,
+with zero HASH blocks. The triple for leaf two starts at `0x80090`.
+
+| Layer | Grandparent | Right child | Tip frame | Installed header | Tip PC |
+| --- | ---: | ---: | ---: | --- | --- |
+| HT0 | 128 | 257 | 514 | `0x20100` | `0x3a58` |
+| HT1 | 256 | 513 | 1026 | `0x21100` | `0x452c` |
+| HT2 | 128 | 257 | 514 | `0x22100` | `0x5030` |
+
+[loaded_third](../src/SignRouteTipThird.lean) reaches this handler
+from the lower request and count table and retains leaf two's
+readback. `include_descent` moves an initial search across any such
+read-only path. `VisitData.Searches.of_third` leaves the price from
+`parent_price` unchanged. The continuation still covers the third
+tip's HASH, later draws and resumes after declined offers.
