@@ -50,3 +50,15 @@ The initial high frame transports them without comparing the code
 images. Equal digest limbs fix the route word and the two indices
 of the serialization. Compare only 46 digit bytes. The last word
 has padding that may depend on its previous contents.
+
+### Live records at an offer
+
+Use the START and END words of each frame to bound the occupied
+32-byte records. Compare the two label limbs and packed child pointers
+of an occupied record. The last word need not agree. A physical
+witness for each selected child and sibling places that pointer in
+an occupied prefix. Only the two registers at the root need comparison
+before following the path. Induction then gives the same root of the
+opening on each side. The first two metadata records supply its selectors.
+Keep the opening sibling triples, nonce and winning marks separate
+from this comparison, since they use other storage.
