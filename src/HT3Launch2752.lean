@@ -1,3 +1,4 @@
+import SignHT3LegacyCode2752
 import HT3FirstReturn2752
 import LeafTreeCall
 
@@ -29,14 +30,14 @@ theorem follow (m : Mode) (h : Hash) (pc : s.pc = LeafAll.caller m + 0x10) :
         (fun u a cost => (u.pc = seek m + 0x238 ∧ Stored s u a) ∧ cost = ⟨i,j,1,1⟩) := by
     cases m with
     | keygen => exact FirstEntry.exact_run TopCall.keygen pc TopHash.keygen Frames.keygen_firstTip
-    | sign => exact FirstEntry.exact_run TopCall.signer pc TopHash.signer Frames.signer_firstTip
+    | sign => exact FirstEntry.exact_run TopCall.signer pc TopHash.signerLegacy Frames.signer_firstTip
   obtain ⟨i,j,hi,hj,run⟩ := sim
   obtain ⟨u,path,here,stored⟩ := TreeLeaf.fixed_prefix
     (cost := ⟨i,j,1,1⟩) (P := fun u a => u.pc = seek m + 0x238 ∧ Stored s u a) run h
   have ins : CodeAt m.image (seek m + 0x238) TopTwins.code := by
     cases m with
     | keygen => exact TopTwins.keygen
-    | sign => exact TopTwins.signer
+    | sign => exact TopTwins.signerLegacy
   have code : CodeAt m.image (seek m) TopSeek.code := by
     cases m with
     | keygen => exact TopSeek.keygen
