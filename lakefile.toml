@@ -4440,6 +4440,7 @@ globs = [
   "SignLogAttached2752",
   "SignLogFirstResume",
   "SignLogFirstTip",
+  "SignLogHT3Offsets2752",
   "SignLogHT3OutputBit",
   "SignLogHT3OutputCounter",
   "SignLogHT3OutputPaid",
