@@ -6447,6 +6447,8 @@ globs = [
   "Uniform2752InteriorBandSievePayment",
   "Uniform2752InteriorBandSieveRef",
   "Uniform2752InteriorBandSieveRefCheck",
+  "Uniform2752InteriorBandSieveShortRef",
+  "Uniform2752InteriorBandSieveShortRefCheck",
   "Uniform2752InteriorBandSiteOrder",
   "Uniform2752InteriorBandSiteWord",
   "Uniform2752InteriorBandSmall",
