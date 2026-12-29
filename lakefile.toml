@@ -21446,6 +21446,8 @@ globs = [
   "VerifierAnswerEq",
   "VerifierBudget2752",
   "VerifierBudgetFrames",
+  "VerifierCached2752",
+  "VerifierCachedEnds",
   "VerifierCombine2752",
   "VerifierCombineCode",
   "VerifierCombineStore",
