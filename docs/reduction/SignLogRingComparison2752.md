@@ -386,3 +386,11 @@ validates the tag load. At a resumed scan, use the saved suffix
 instead of the bucket head. In either case the selected list is
 common. On a match retain its tail under the new cursor. On an empty
 list both machines reach Advance with the same inventory.
+
+At append, take each candidate address from the next free record of
+the same child. Common starts and counts give equal addresses. Each
+stored chain member lies in that child's occupied prefix, so both
+comparison limbs agree. The calling jump and parent load change only
+control and x1 and x9. Carry the two tables through those instructions
+by unchanged memory. Match both returns and extend the common table
+only on success. END advances later, after the return.
