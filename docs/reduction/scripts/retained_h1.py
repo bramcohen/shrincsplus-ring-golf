@@ -23,23 +23,39 @@ def main():
     assert list(map(len, tables)) == [23, 27, 28]
     weights = audit.early.weights()
     margins = {}
+    savings = {}
     for k, table in enumerate(tables):
         u = 16 << k
         for q, cap in enumerate(table, 46):
             upper = audit.sw.bound(u, q, False)
             ticks = weights[u, q] * upper
             assert ceil(ticks) == cap and ticks < cap
+            # The two rows at 5 cancel at the upper cap. Keep the same
+            # direction at the lower cap when computing the difference.
+            saving = weights[u, q] * (
+                audit.sw.valued(u, q, 5, 4, -1) - audit.sw.valued(u, q, 5, 3, -1)
+                - audit.sw.valued(u, q, 4, 4, 1) + audit.sw.valued(u, q, 4, 3, -1)
+            )
+            audit.sw.layers.cache_clear()
+            assert saving > 0, (u, q, saving)
+            savings[u, q] = saving
             margins[u, q] = (cap - ticks, (cap - ticks) / cap)
     assert set(margins) == {pair for pair in weights if pair[1] >= 46}
     closest = [min(margins, key=lambda p: margins[p][i]) for i in (0, 1)]
     assert closest == [(16, 48), (32, 47)]
+    for i in (0, 1):
+        def revised(pair):
+            gap, frac = margins[pair]
+            return (gap + savings[pair]) * (frac / gap if i else 1)
+        pair = min(margins, key=revised)
+        print("minimum", i, pair, floor(revised(pair) * 10**12))
     audit.geometry()
     for u, q in closest:
         w = weights[u, q]
         total = audit.sw.spill(u, q)
         spread = Fraction()
         previous = 0
-        for e in (1, 2, 3, 5, 8, 13, 20, 29):
+        for e in (1, 2, 3, 4, 5, 8, 13, 20, 29):
             def cumulative(limit, direction):
                 return audit.sw.valued(u, q, e, limit, direction) if limit else 0
 
@@ -51,10 +67,10 @@ def main():
             spread += hi - lo
             previous = e
         cap = tables[(u // 16).bit_length() - 1][q - 46]
-        gap = margins[u, q][0]
+        gap = margins[u, q][0] + savings[u, q]
         assert gap <= cap - w * total <= gap + w * spread
         assert w * spread < Fraction(1, 10**22)
-        print(u, q, cap, floor(gap * 10**12), ceil(w * spread * 10**25))
+        print(u, q, cap, floor(savings[u, q] * 10**12), floor(gap * 10**12), ceil(w * spread * 10**25))
         audit.sw.layers.cache_clear()
 
 

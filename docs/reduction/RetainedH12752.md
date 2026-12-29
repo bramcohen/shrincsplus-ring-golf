@@ -105,29 +105,45 @@ the number of remaining blocks. Write the results F⁺ and F⁻. Therefore
 
     Pr[regular ∩ T(30,16)] ≤ F⁺₁(1) + Σ_{p,e} (F⁺ₑ(e) − F⁻ₑ(p)).
 
-Here the endpoints are 1,2,3,5,8,13,20,29. Add S(30,16) on both
-sides and multiply by W. The right side is exactly the directed
-quantity whose ceiling is `sweepTicks`. This establishes the first
-comparison using the cited schedule lemma.
+Use endpoints 1,2,3,4,5,8,13,20,29 for the physical partition. The
+stored allowance retains the original list without 4. All brackets
+other than (3,5] are unchanged. In place of F⁺₅(5) − F⁻₅(3) use
 
-### Narrowest sweep rows
+    F⁺₄(4) − F⁻₄(3) + F⁺₅(5) − F⁻₅(4).
+
+Both halves satisfy the same fixed-endpoint argument. In particular,
+the first uses endpoint 4 throughout the contact and terminal prices.
+The saving in ticks after canceling the common upper term is
+
+    W (F⁻₅(4) − F⁻₅(3) − F⁺₄(4) + F⁻₄(3)).
+
+Check its sign row by row. No monotonicity in the endpoint or
+cancellation across different prices is needed. This check gives a
+positive value on each of the 78 live rows. Adding the same S(30,16)
+and multiplying by W therefore gives a number below the original
+directed total, whose ceiling is `sweepTicks`.
+
+### Sweep margins with exit 4
 
 Run `python3 -IB docs/reduction/scripts/retained_h1.py` from the root.
-It checks all 78 ceilings against [LargePortTotals](../../src/Uniform2752LargePortTotals.lean).
-It also contracts both closest rows forwards, comparing each of the
-eight positive bracket contributions with both backward directions.
-The forward calculation shares the price inputs. It tests summation
-and rounding, not the physical contact lemma.
+It checks all 78 original ceilings against [LargePortTotals](../../src/Uniform2752LargePortTotals.lean)
+and computes the directed savings above with exact rationals.
+The least revised absolute margin exceeds 0.172063280366 tick at
+(64,71). The least revised fraction of the cap exceeds 0.014041606237
+at (64,47). The table shows the two closest rows under the old rule.
+The script also contracts all nine positive brackets forwards for
+these rows and compares each with both backward directions. The forward
+calculation shares the price inputs. It checks summation and rounding.
+The physical contact lemma remains a separate obligation.
 
-| Criterion | u | q | Cap | Margin in ticks, rounded down to 12 places | Width of directed interval |
-|---|---:|---:|---:|---:|---:|
-| Smallest absolute margin | 16 | 48 | 128678 | 0.020396959509 | < 10⁻²⁴ |
-| Smallest fractional margin | 32 | 47 | 960682 | 0.030838409013 | < 5·10⁻²³ |
+| u | q | Cap | Old margin | Saving | New margin | Width of revised directed interval |
+|---|---:|---:|---:|---:|---:|---:|
+| 16 | 48 | 128678 | 0.020396959509 | 4103.945517773573 | 4103.965914733082 | ≤ 1.1·10⁻²⁴ |
+| 32 | 47 | 960682 | 0.030838409013 | 51545.992385285406 | 51546.023223694419 | ≤ 5.16·10⁻²³ |
 
-At (16,48) the spill uses about 25801.10207610 ticks. The upper
-bound on the retained intersection is below 2.195385210·10⁻²³
-against a residual budget above 2.195385644·10⁻²³. The narrow margin
-is much larger than the contraction rounding uncertainty.
+Margins and savings in ticks are rounded down independently to twelve
+decimal places. At (16,48) the spill continues to use about
+25801.10207610 ticks.
 
 ## 3. firstRetained and middleRetained, q = 29,…,45
 
@@ -254,7 +270,7 @@ date comparison sum the nine arguments to the final ceiling in
 replaces the schedule domination, matching or history estimates.
 
 The companion [sweep budget](../../src/Uniform2752LargeSweepBudget.lean)
-stores the directed retained part with denominator 2^176 u^q. Each
+stores the original eight-bracket directed retained part with denominator 2^176 u^q. Each
 backward vector entry lies on the 2^−176 grid. The binomial starting
 weights then give this common denominator even after summing bracket
 differences. The kernel checks the price after adding the exact spill
