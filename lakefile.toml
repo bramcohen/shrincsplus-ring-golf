@@ -2654,6 +2654,7 @@ globs = [
   "HT3LivePairScanSeg",
   "HT3LivePairWordsLeftHigh",
   "HT3LivePairWordsLeftLow",
+  "HT3LivePairWordsRightLow",
   "HT3LiveRefillRetryLeftFinish",
   "HT3LiveRefillRetryLeftStart",
   "HT3LiveRefilledRun",
