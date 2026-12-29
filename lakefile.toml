@@ -7298,6 +7298,7 @@ globs = [
   "Uniform2752LargeSweepCharge",
   "Uniform2752LargeSweepChronology",
   "Uniform2752LargeSweepCompare",
+  "Uniform2752LargeSweepCover",
   "Uniform2752LargeSweepCrossing",
   "Uniform2752LargeSweepCumulant",
   "Uniform2752LargeSweepDecode",

@@ -342,10 +342,26 @@ source to itself or any older site. Splitting off that source retains
 every source site as a possible destination for earlier edges.
 Reversing the list then permits chronological elimination.
 
-For the application, one still needs a process covering each nonzero
-term, the common edge and base prices, and a proof that the monomial
-sum covers the physical choices. The source acquisition sum must
-also be bounded by the formal marker price. The concrete schedule, slot covers, fresh and
-exit prices, incoming edge maxima, word counts and terminal guard
-bounds also remain to be supplied. None of these applications follows
-merely from the equality of the two moment calculations.
+[lagProcess](../../src/Uniform2752LargeSweepProcess.lean) gives one
+such process with fresh allowances per label and prescribed bit
+transitions after each visit. The enumeration provides an order even
+when physical dates tie. A positive excess needs a reachable lag of
+one to ten turns. The construction assigns zero to a repeated visit
+whose previous prescription has yet to finish, including equality
+of the end and new start times.
+
+[Markers.cover](../../src/Uniform2752LargeSweepCover.lean) evaluates
+the polynomial on a set of present sites. Its value is at least one
+if a large marker occurs or if the short markers reach the threshold.
+[Markers.acquire_eq](../../src/Uniform2752LargeSweepSlot.lean) evaluates
+the acquisition sum for the same coefficients at the common local
+maximum. For five large markers disjoint from the short sites, positive
+degree and positive threshold this gives exactly the formal price.
+The expansion sums over subsets of sites, preserving distinct sites
+of equal weight.
+
+For the application, the physical contacts must be covered by these
+processes and the actual slot alternatives must imply the marker
+condition. The concrete schedule, fresh and exit allowances, incoming
+edge maxima, word counts, rate inequalities and terminal guard
+bounds remain to be supplied.
