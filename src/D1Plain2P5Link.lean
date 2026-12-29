@@ -1,0 +1,123 @@
+import Uniform2754IncompleteSideBatchTotal
+import Uniform2754IncompleteSideCertificate
+import D1Plain2P5
+
+namespace Uniform2754.SideEval.Wide.D1Plain2P5
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 100000
+set_option Elab.async false
+
+def spec : Batch :=
+  ⟨2046, 2, 9, 5, 120, 78, 29, 76, 2, 2,
+    fun i => ([3] : List ℕ).getD i 0,
+    fun i => ([1] : List ℕ).getD i 3⟩
+
+theorem grid : spec.Grid := by
+  constructor <;> simp only [spec] <;> decide
+
+theorem prefixEq (r : ℕ) :
+    prefixOnes ((2047-r)*2) = ones 120 ((2047-r)*2) :=
+  onesDrop (by decide) (Nat.mul_le_mul_right 2 (Nat.sub_le 2047 r))
+
+theorem fitsEq : fits = spec.fits := by
+  funext r z
+  rw [fits,prefixEq]
+  rfl
+
+
+theorem bankEq0 : bank0 = spec.stack 0 2 := by decide +kernel
+theorem bankEq1 : bank1 = spec.stack 1 2 := by decide +kernel
+theorem bankEq2 : bank2 = spec.stack 2 2 := by decide +kernel
+theorem bankEq3 : bank3 = spec.stack 3 2 := by decide +kernel
+theorem bankEq4 : bank4 = spec.stack 4 2 := by decide +kernel
+theorem bankEq5 : bank5 = spec.stack 5 2 := by decide +kernel
+theorem bankEq6 : bank6 = spec.stack 6 2 := by decide +kernel
+theorem bankEq7 : bank7 = spec.stack 7 2 := by decide +kernel
+theorem bankEq8 : bank8 = spec.stack 8 2 := by decide +kernel
+theorem bankEq9 : bank9 = spec.stack 9 2 := by decide +kernel
+theorem bankEq10 : bank10 = spec.stack 10 2 := by decide +kernel
+theorem weightedEq (v j : ℕ) (hj : j ≤ 10) :
+    weighted v j = spec.weighted v j := by
+  interval_cases j
+  · rw [weighted,multiply0Eq,bankEq0]; rfl
+  · rw [weighted,multiply1Eq,bankEq1]; rfl
+  · rw [weighted,multiply2Eq,bankEq2]; rfl
+  · rw [weighted,multiply3Eq,bankEq3]; rfl
+  · rw [weighted,multiply4Eq,bankEq4]; rfl
+  · rw [weighted,multiply5Eq,bankEq5]; rfl
+  · rw [weighted,multiply6Eq,bankEq6]; rfl
+  · rw [weighted,multiply7Eq,bankEq7]; rfl
+  · rw [weighted,multiply8Eq,bankEq8]; rfl
+  · rw [weighted,multiply9Eq,bankEq9]; rfl
+  · rw [weighted,multiply10Eq,bankEq10]; rfl
+theorem maskEq0 : 1329227995784915872903807060280344575 = vec 120 2 (fun k =>
+    if spec.keep k 0 then 2^120-1 else 0) := by decide +kernel
+theorem maskEq1 : 1329227995784915872903807060280344575 = vec 120 2 (fun k =>
+    if spec.keep k 1 then 2^120-1 else 0) := by decide +kernel
+theorem maskEq2 : 1329227995784915872903807060280344575 = vec 120 2 (fun k =>
+    if spec.keep k 2 then 2^120-1 else 0) := by decide +kernel
+
+theorem allowEq (v j : ℕ) : allow v j = spec.allow v j := by
+  match j with
+  | 0 => rw [allow,maskEq0]; rfl
+  | 1 => rw [allow,maskEq1]; rfl
+  | 2 => rw [allow,maskEq2]; rfl
+  | i+3 => rw [allow,Batch.allow,if_neg (by omega)] <;> omega
+
+theorem costEq : cost = spec.cost := by
+  funext e v
+  simp only [cost,prefixEq,allowEq,weightedEq v _ (Nat.sub_le 10 _),
+    Batch.cost,decode,combine,upward,roundUp,Nat.shiftLeft_eq,one_mul,Nat.mul_assoc]
+  rfl
+
+theorem verifiedLeft : spec.checked 1 Left.result := by
+  refine ⟨?_,Left.ok⟩
+  have h := Left.chain
+  rw [Left.runSide,costEq,fitsEq] at h
+  exact h
+
+theorem verifiedRight : spec.checked 2 Right.result := by
+  refine ⟨?_,Right.ok⟩
+  have h := Right.chain
+  rw [Right.runSide,costEq,fitsEq] at h
+  exact h
+
+theorem amount0 :
+    spec.amount 0 0 Left.result Right.result = output.getD 0 0 :=
+  congrArg (fun xs => xs.getD 0 0) calculated
+theorem fitsL0 : fits 0 Left.values.1 = true := by decide +kernel
+theorem fitsR0 : fits 0 Right.values.1 = true := by decide +kernel
+theorem bound0 :
+    block 0 2 9 3 5 (2^76) 0 2047 ≤ output.getD 0 0 := by
+  have h := Batch.blockLe (k := 0) (m := 0) grid (by decide) (by decide)
+    (by decide) (by decide) verifiedLeft verifiedRight
+    (by rw [←fitsEq]; exact fitsL0) (by rw [←fitsEq]; exact fitsR0)
+  have e := h.trans_eq amount0
+  change block 0 spec.L spec.h (spec.cap 0) spec.p spec.scale 0 (2049-spec.L) ≤ _ at e
+  simp only [Batch.scale, spec, List.getD, List.getElem?_cons_zero,
+    Option.getD] at e
+  exact e
+def key0 : Key 0 2 9 3 :=
+  ⟨5, 76, output.getD 0 0, by decide, by decide, by decide, bound0⟩
+#print axioms key0
+theorem amount1 :
+    spec.amount 0 1 Left.result Right.result = output.getD 1 0 :=
+  congrArg (fun xs => xs.getD 1 0) calculated
+theorem fitsL1 : fits 0 Left.values.2 = true := by decide +kernel
+theorem fitsR1 : fits 0 Right.values.2 = true := by decide +kernel
+theorem bound1 :
+    block 1 2 9 3 5 (2^76) 0 2047 ≤ output.getD 1 0 := by
+  have h := Batch.blockLe (k := 0) (m := 1) grid (by decide) (by decide)
+    (by decide) (by decide) verifiedLeft verifiedRight
+    (by rw [←fitsEq]; exact fitsL1) (by rw [←fitsEq]; exact fitsR1)
+  have e := h.trans_eq amount1
+  change block 1 spec.L spec.h (spec.cap 0) spec.p spec.scale 0 (2049-spec.L) ≤ _ at e
+  simp only [Batch.scale, spec, List.getD, List.getElem?_cons_zero,
+    Option.getD] at e
+  exact e
+def key1 : Key 1 2 9 3 :=
+  ⟨5, 76, output.getD 1 0, by decide, by decide, by decide, bound1⟩
+#print axioms key1
+#print axioms verifiedLeft
+#print axioms verifiedRight
+end Uniform2754.SideEval.Wide.D1Plain2P5

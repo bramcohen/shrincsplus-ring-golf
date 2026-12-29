@@ -101,11 +101,13 @@ def moves(u, q, last, start, t, k, c, p, flags, g, i):
 
 
 def compute(u, q, last, initial, seeds, indices):
+    """Replay one initial count, or all counts together when initial is None."""
     block = last // 4 * 4
     start = max(0, block - (12 if last % 4 < 2 else 8))
     # Keys carry center, count, pending mode, flags, group and active length.
-    rows = {(i, initial, 0, 0, 0 if start else 7, 0): x
-            for i, x in enumerate(seeds[initial]) if x and i in indices}
+    counts = range(q+1) if initial is None else (initial,)
+    rows = {(i, c, 0, 0, 0 if start else 7, 0): x
+            for c in counts for i, x in enumerate(seeds[c]) if x and i in indices}
     for t in range(4, last + 1):
         phase = t % 4
         close = phase == 3 or t == last
