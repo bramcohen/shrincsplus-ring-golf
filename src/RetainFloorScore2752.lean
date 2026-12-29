@@ -29,14 +29,14 @@ theorem clears_factored (q : ℕ) (H : ReaderHints) (ledger : List (List ℕ)) :
     Clears q (factored q ledger (packedTables q H)) := by
   rw [packedTables_eq, factored_eq]
   intro d m r b s p y h D hd
-  refine RetainPacked2752.Low.price_zero q (FloorLane.cut q r b) ledger (tables q) d m r b s p y h D hd ?_
+  refine RetainPacked2752.Low.price_zero q (FloorLane.cut q r b m d) ledger (tables q) d m r b s p y h D hd ?_
   intro big a j ha _
   unfold FloorLane.cut at ha
   split at ha
   next ok =>
-    refine WideFinal.earlyBlock_floor (q := q) (r := r) (b := b) (n := a) ok.1 ok.2.1 ok.2.2 ?_ d m big j
-    unfold RetainFrontFloor2752.budget
-    split at ha <;> split <;> omega
+    change WideFinal.earlyBlock r q d b (LightMaskList.maskOf m) big a j = 0
+    rw [WideFinal.earlyBlock_eq, WideFinal.front_cap ok.1 ok.2.1]
+    exact RetainFrontFloor2752.grouped_zero ok.1 ok.2.1 ok.2.2 d m big j ha
   next => omega
 
 def reduced (s : RetainPacked2752.Config) (ledger : List (List ℕ)) (T : RetainPacked2752.Tables) :=
