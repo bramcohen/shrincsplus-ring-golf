@@ -2285,6 +2285,7 @@ globs = [
   "HT3LaunchAppendPair2752",
   "HT3LaunchAppendedFrame",
   "HT3LaunchAppendedStack",
+  "HT3LaunchAppendedState",
   "HT3LaunchBound2752",
   "HT3LaunchBranchFields2752",
   "HT3LaunchCallTrace",
