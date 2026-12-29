@@ -99,15 +99,15 @@ variable {im : Image} {i n : Nat} {r : Result} {s : MachineState}
 variable {base : Word} {xs : List (BitVec 32)}
 
 /-- A block of the engine at any placement whose words agree on it. -/
-theorem segment {cfg : Config} (c : CodeAt im base xs) (len : xs.length = 317)
+theorem segment {cfg : Config} (c : CodeAt im base xs)
     (same : (xs.drop i).take n = part i n)
     (run : symRun cfg (part i n) 0x1000 n = some r)
-    (indep : allPcIndep (part i n) = true) (bound : i+n ≤ 317)
+    (indep : allPcIndep (part i n) = true) (bound : i+n ≤ xs.length)
     (pc : s.pc = loc base i) (valid : r.obligs s) :
     Steps im s r.steps r.cycles (out base i r s) := by
   have at_ : CodeAt im (loc base i) (part i n) := by
     rw [← same]
-    exact CodeAt.sub c i n (len ▸ bound)
+    exact CodeAt.sub c i n bound
   exact symRun_reloc run indep at_ s pc valid
 
 #print axioms segment

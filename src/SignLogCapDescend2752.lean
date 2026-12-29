@@ -147,11 +147,11 @@ theorem draw_field (fx : Fixed l q s) (inner : Inner l q) (x4 : s.getReg .x4 = a
 
 /-! ### The seek code on the window -/
 
-open SignerLog.Scan.Offers (W Run engine_W lift_span span_here transfer_trans)
+open SignerLog.Scan.Offers (W Run engine_W ht2Code lift_span span_here transfer_trans arrive)
 
 theorem seek_W : CodeAt W 0x4f2c (LogHeap.Seek.words .ht2) := by
   have a := CodeAt.sub engine_W 0 65 (by decide)
-  rw [show (CapEngine.engine.drop 0).take 65 = LogHeap.Seek.words .ht2 by decide] at a
+  rw [show (ht2Code.drop 0).take 65 = LogHeap.Seek.words .ht2 by decide] at a
   exact a
 
 theorem seek_site : (CodeAt W 0x4f2c (LogHeap.Seek.words .ht0) ∧ (0x4f2c : Word) = 0x3954) ∨
@@ -174,7 +174,7 @@ theorem pad_kept (k : Kept s t) : SignerLog.Scan.Offers.pad t = SignerLog.Scan.O
 of memory is a search run with no blocks. -/
 theorem run_kept {n c : Nat} (run : Steps W s n c t) (k : Kept s t) : Run h .ht2 s t 0 c :=
   ⟨(lift_span run span_here).weaken (Nat.le_refl _) (by omega) (by omega),
-    transfer_kept k, pad_kept k⟩
+    transfer_kept k, pad_kept k, ⟨_, arrive run⟩⟩
 
 /-! ### The descend cut -/
 
@@ -190,7 +190,7 @@ theorem Inv.repoint {p' : Nat} (i : Inv l p false s) : Inv l p' false s :=
 theorem to_miss (pc : s.pc = loc 0x4f2c 175) :
     ∃ t, Steps W s 1 1 t ∧ t.pc = (Signer.Scan.Attached.Route.LowerCall.parent .ht2).pc 55 ∧
       Kept s t := by
-  have run := CapEngine.segment engine_W CapEngine.engine_length rfl CapEngine.toMiss rfl
+  have run := CapEngine.segment engine_W (by decide) CapEngine.toMiss
     (by decide) (by decide) pc trivial
   exact ⟨_, run, (dest (x := 0x122c) rfl (by decide)).trans (by decide), TopSeek.kept rfl rfl⟩
 
