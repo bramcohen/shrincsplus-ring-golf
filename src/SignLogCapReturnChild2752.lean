@@ -59,9 +59,9 @@ theorem child (h : Hash) (pc : s.pc = z.insertPC+48)
       | owner l => cases l <;> rfl
     · have pass : v.getReg .x7 = v.getReg .x0 := lazy
       simp only [Micro.exec,CmpOp.eval,beq_iff_eq,if_pos pass]
-      cases z with
-      | lower l => cases l <;> rfl
-      | owner l => cases l <;> rfl
+      rw [show v.pc = atEnd z + 8 from rfl,BitVec.add_comm (atEnd z + 8),
+        BitVec.sub_add_cancel]
+      rfl
   exact (add.trans store).trans jump
 
 theorem Inserted.child (a : Inserted z s t d) (h : Hash) (span : Span (s.getReg .x4) 64)

@@ -36,12 +36,12 @@ theorem Bank.raised (a : Bank z s base tag ps ends xs) :
     Bank z (Site.raised s) base tag ps ends xs :=
   a.move (fun _ _ => rfl)
 
-theorem Bank.fresh (a : Bank z (raised s) base tag ps ends xs)
-    (pc : s.pc = loc z.seek 18) (row : RootRow (raised s) b y) (zone : Zone z (raised s))
-    (child : s.getReg .x4 = draw (raised s))
-    (sibling : s.getReg .x4 ^^^ 64 = other (raised s)) (zero : Scan.saved (raised s) = 0)
-    (array : Append.pointer (raised s) (other (raised s)+8) = base)
-    (label : Append.pointer (raised s) (source (raised s)+24) = BitVec.ofNat 64 (tag y).val) :
+theorem Bank.fresh (a : Bank z (Site.raised s) base tag ps ends xs)
+    (pc : s.pc = loc z.seek 18) (row : RootRow (Site.raised s) b y) (zone : Zone z (Site.raised s))
+    (child : s.getReg .x4 = draw (Site.raised s))
+    (sibling : s.getReg .x4 ^^^ 64 = other (Site.raised s)) (zero : Scan.saved (Site.raised s) = 0)
+    (array : Append.pointer (Site.raised s) (other (Site.raised s)+8) = base)
+    (label : Append.pointer (Site.raised s) (source (Site.raised s)+24) = BitVec.ofNat 64 (tag y).val) :
     Fresh z s b y (ps (tag y)) (ends (tag y)) (group tag (tag y) xs) := by
   refine ⟨pc,row,zone,child,sibling,zero,?_,?_⟩
   · rw [firstHead,array,label]
