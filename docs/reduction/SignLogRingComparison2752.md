@@ -373,3 +373,9 @@ inputs intact. At +600 the single unconditional jump goes to
 the owner's miss at +1156. On a nonempty root scan, the return
 address is +176 from search entry. An empty scan takes +204.
 Append success takes +576 and failure takes +1156.
+
+All four destinations lie outside the five owner stop windows.
+Apply the ordinary prefix lemma to each path independently, using
+the common destination only to verify that exclusion. Each execution
+therefore gives both a stopped prefix and an ordinary cycle charge
+without identifying the two step counts.
