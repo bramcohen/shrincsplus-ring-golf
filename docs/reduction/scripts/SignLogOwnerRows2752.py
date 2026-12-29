@@ -18,6 +18,12 @@ def check():
     def word(pc):
         return code[(pc - 4096) // 4]
 
+    def jump(pc, reg):
+        jal = word(pc)
+        assert jal & 4095 == (reg << 7) + 0x6f
+        return (pc + (jal & 0xff000) + ((jal >> 20 & 1) << 11)
+                + ((jal >> 21 & 1023) << 1) - ((jal >> 31) << 20))
+
     def loaded(pc, reg):
         a, b = word(pc), word(pc + 4)
         assert a & 4095 == (reg << 7) + 55
@@ -37,12 +43,10 @@ def check():
         for offset, cap in zip((204, 336, 468), (12250, 2640, 1250)):
             assert loaded(start + offset, 16) == 32 * cap
             assert loaded(start + offset + 8, 17) == 4 * cap
-        pc = seek - 16
-        jal = word(pc)
-        assert jal & 4095 == 0xef
-        target = (pc + (jal & 0xff000) + ((jal >> 20 & 1) << 11)
-                  + ((jal >> 21 & 1023) << 1) - ((jal >> 31) << 20))
-        assert target == 0x3be8
+        assert jump(seek - 16, 1) == 0x3be8
+        assert jump(seek + 152, 1) == 0x3c18
+        assert jump(seek + 528, 1) == 0x3c54
+        assert jump(seek + 600, 0) == seek + 1156
         cursor = 0x104000
         heads = []
         for level, cap in enumerate([0, 12250, 2640, 1250] + tail):

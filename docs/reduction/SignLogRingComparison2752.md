@@ -355,3 +355,21 @@ A root scan can change only the word at 0x101058. No frame starts
 there, since frame starts differ from 0x101000 by multiples of 64.
 No occupied record intersects that word either. Both inventories
 retain their old counts, common starts and common live triples.
+
+The tag used by the root is the 120-bit field modulo 128.
+Since 128 divides 2^64, its value is the low limb modulo 128.
+Thus live label agreement fixes the bucket. Require the 32-bit
+tag at offset 24 to represent this value for each supplier, separately
+from the common triples used by the callback. Writing offset 28
+preserves that tag even though both fields occupy the same word.
+
+### Owner dispatch sites
+
+Use the three offsets from the search entry checked in
+scripts/SignLogOwnerRows2752.py. At +152 and +528 the call adds
+one instruction, giving bounds 14 and 2568 for scan and append.
+Both calls set x1 to the next instruction and leave the other
+inputs intact. At +600 the single unconditional jump goes to
+the owner's miss at +1156. On a nonempty root scan, the return
+address is +176 from search entry. An empty scan takes +204.
+Append success takes +576 and failure takes +1156.
