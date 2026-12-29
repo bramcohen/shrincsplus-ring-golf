@@ -281,8 +281,14 @@ For a selected place, `selected_frame` identifies the rest of
 `Loop.issuedOf` with the comparison visit's ordered calls, assuming
 `RunCovers` on that visit. The trace transfer in
 [Uniform2752IssuedFrame](../../src/Uniform2752IssuedFrame.lean)
-preserves repeated calls and every answer. The machine path after
-the reply and the paid visit's read coverage still need to be supplied.
+preserves repeated calls and every answer.
+
+[SignLogSaltParse2752](../../src/SignLogSaltParse2752.lean)
+continues the scan through the 36 ordinary instructions after the reply.
+`parse_comparison` reaches the same state at 0x12fc on both refreshes
+with the original single query and a total of 66 ordinary cycles.
+The parser preserves all reply memory, including the four digest words.
+The target calculation and the paid visit's read coverage are separate.
 
 ```lean
 theorem feeSkip (none : select' mark st.1 a = none) :
