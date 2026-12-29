@@ -2865,6 +2865,7 @@ globs = [
   "HT3LiveSecondPairNonroot",
   "HT3LiveSecondPairPacketLeftHigh",
   "HT3LiveSecondPairPacketLeftLow",
+  "HT3LiveSecondPairPacketRightLow",
   "HT3LiveSecondPairPacketTree",
   "HT3LiveSecondPairParent",
   "HT3LiveSecondPairParentRead",
