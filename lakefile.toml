@@ -3619,6 +3619,7 @@ globs = [
   "LazyPairCounts",
   "LazyPairScan",
   "LazyPairSites",
+  "LeafAllBelowSeed",
   "LeafAllCallIndex",
   "LeafAllCallLog",
   "LeafAllCallSeed",
