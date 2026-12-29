@@ -2633,6 +2633,7 @@ globs = [
   "HT3LiveFifthWaiting",
   "HT3LiveFirstAscentKeep",
   "HT3LiveFirstAscentRefEq",
+  "HT3LiveFirstInsertionAscentBank",
   "HT3LiveFirstPairBank",
   "HT3LiveFirstPairKept",
   "HT3LiveFirstPairLeftSpan",
