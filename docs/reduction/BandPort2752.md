@@ -1,15 +1,13 @@
 # From generated rows to the packed hM1 input at 2,752
 
-Proposed Lean terms against `5c04708742`, unbuilt. Use the same
+Proposed Lean terms against `7b845903b7`, unbuilt. Use the same
 selected plan and [PathsAt schedule](BandSchedule2752.md) throughout.
-There are two totals. [joint_of_kernel](../../src/Uniform2752InteriorBandAssembly.lean)
-closes at 2,530,580,843 ticks even if the kernel strictly improves
-every band. For a smaller total use its proof with the new rows via
-[joint_of_route](../../src/Uniform2752InteriorBandRoute.lean).
-The change is in the numerator and tick tables, leaving the path
-partition, predecessor and spill fixed.
+The primary route pays each trace fibre once and converts to ticks
+after summing cases, once per width and load. Sections 1–3 suffice.
+The per-case comparison and its two distinct joint bounds remain
+as a fallback in §§4–6.
 
-## 1. Schedule and comparison
+## 1. Schedule and cover
 
 ```lean
 import Uniform2752InteriorBandProgramSound
@@ -33,7 +31,179 @@ def Covers (p : ∀ k q, PathsAt (I k q) k q) : Prop :=
   ∀ (k : Fin 3) (i : Fin 28), 4 ≤ i.val + 1 → ∀ a r,
     interiorD k (i.val+1) a r → Helpers.A k (i.val+1) a r →
       1 ≤ ∑ x ∈ (p k (i.val+1)).paths, (p k (i.val+1)).mass x a r
+```
 
+Use [BandCover](BandCover2752.md) for Covers. The same p must be
+used on both sides of the comparison. In the Lean excerpts below,
+read the blocks in order in the open namespace, closing it after
+the last declaration used.
+
+## 2. Primary route through 75 pair bounds
+
+Use the actual [unconditional path mean](../../src/Uniform2752InteriorBandSchedule.lean)
+for price. The local cost comparison is reflexive. For each selected
+case supply one [BandProof](../../src/Uniform2752InteriorBandProgramSound.lean).
+Its pay field requires, for **each entire trace fibre**, the sum over
+all matching descriptions x of
+
+    avg (fun a => avg ((p k q).mass x a)) · D,    D = (16·2^k)^q · 2^200,
+
+bounded by a single Program.charge. This includes all labels, orders
+and alternative indices in the fibre. Equivalently put the finite sum
+inside the two averages by avg_fsum twice. It is insufficient to
+bound each member separately by that same charge.
+[Checked.price_bound](../../src/Uniform2752InteriorBandTraces.lean)
+sums the fibres once. The recurrence and eval fields still need to
+identify the case value at the actual predecessor.
+
+```lean
+def DrawPaid (p : ∀ k q, PathsAt (I k q) k q) (f : Kernel) : Prop :=
+  ∀ k q, 4 ≤ q → q ≤ 28 → ∀ c ∈ cases selected k q,
+    ∃ (X J : Type) (_ : Fintype X) (_ : Fintype J),
+      Nonempty (BandProof X J (p k q) c
+        (fun x => avg (fun a => avg ((p k q).mass x a))) f)
+
+theorem paidSound (p : ∀ k q, PathsAt (I k q) k q)
+    {f : Kernel} (paid : DrawPaid p f) :
+    Sound f (fun k q => (p k q).sched selected) :=
+  sound_of_programs p f
+    (fun k q _ x => avg (fun a => avg ((p k q).mass x a)))
+    (fun _ _ _ _ _ _ _ _ => le_rfl) paid
+
+def pairY (f : Kernel) (k : Fin 3) (q : ℕ) : ℕ :=
+  ∑ c ∈ cases selected k q, f k q c (previous k q c)
+
+def PairBound (f : Kernel) (cs : Fin 3 → ℕ → ℕ) : Prop :=
+  ∀ (k : Fin 3) (q : ℕ), 4 ≤ q → q ≤ 28 →
+    W k q * ((pairY f k q : ℚ) / ((16 * 2^k.val : ℚ)^q * 2^200)) ≤ cs k q
+
+theorem onePair (f : Kernel) (k : Fin 3) (q : ℕ) {a b y t : ℕ}
+    (hb : 0 < b) (hw : W k q = (a : ℚ) / b)
+    (sumBound : pairY f k q ≤ y)
+    (arith : a * y ≤ t * b * ((16 * 2^k.val)^q * 2^200)) :
+    W k q * ((pairY f k q : ℚ) / ((16 * 2^k.val : ℚ)^q * 2^200)) ≤ t :=
+  tick_of_nat k q hb hw ((Nat.mul_le_mul_left a sumBound).trans arith)
+
+theorem pairHcs (p : ∀ k q, PathsAt (I k q) k q) (cover : Covers p)
+    {f : Kernel} (hf : Sound f (fun k q => (p k q).sched selected))
+    {cs : Fin 3 → ℕ → ℕ} (wt : PairBound f cs)
+    (k : Fin 3) (i : Fin 28) (lo : 4 ≤ i.val + 1) :
+    W k (i.val+1) * prob (i.val+1) (fun a r =>
+      interiorD k (i.val+1) a r ∧ Helpers.A k (i.val+1) a r) ≤ cs k (i.val+1) := by
+  let q := i.val+1
+  have hi : q ≤ 28 := by
+    change i.val+1 ≤ 28
+    omega
+  let s := (p k q).sched selected
+  have h : prob q (fun a r => interiorD k q a r ∧ Helpers.A k q a r) ≤
+      ∑ c ∈ cases selected k q, avg (fun a => avg (s c a)) := by
+    unfold prob
+    rw [← avg_fsum]
+    refine avgMono fun a => ?_
+    rw [← avg_fsum]
+    refine avgMono fun r => ?_
+    unfold Masks.ind
+    split_ifs with hE
+    · exact (p k q).dom selected (Nat.succ_pos _) a r (cover k i lo a r hE.1 hE.2)
+    · exact sum_nonneg fun c _ => (p k q).nonneg selected c a r
+  refine le_trans ?_ (wt k q lo hi)
+  refine mul_le_mul_of_nonneg_left ?_ (W_nonneg k q)
+  refine h.trans ?_
+  rw [pairY, Nat.cast_sum, Finset.sum_div]
+  exact sum_le_sum (hf k q lo hi)
+
+def PairTotal (cs : Fin 3 → ℕ → ℕ) (N : ℚ) : Prop :=
+  (∑ k : Fin 3, ∑ i : Fin 28, (if 4 ≤ i.val + 1 then
+    (spillTicks k (i.val+1) : ℚ) + cs k (i.val+1) else 0)) ≤ N
+
+theorem jointPairs (p : ∀ k q, PathsAt (I k q) k q) (cover : Covers p)
+    {f : Kernel} (paid : DrawPaid p f)
+    {cs : Fin 3 → ℕ → ℕ} {N : ℚ} (wt : PairBound f cs)
+    (tot : PairTotal cs N) : 2^20 * bill ≤ N :=
+  joint_of_rows Helpers.A Helpers.B₁ Helpers.B₂ Helpers.B₃ Helpers.B₄
+    Helpers.h₁ Helpers.h₂ Helpers.h₃ Helpers.h₄ Helpers.cover
+    (fun k q => (spillTicks k q : ℚ)) (fun k q => (cs k q : ℚ))
+    spill_ceil (pairHcs p cover (paidSound p paid) wt) tot
+```
+
+Here [joint_of_rows](../../src/Uniform2752InteriorFoldRows.lean)
+takes pairHcs as hcs. At fixed k,q the common D lets the sum of
+the kernel costs equal pairY/D before any tick rounding. For W=a/b
+with b positive, check just
+
+    a · pairY ≤ cs · b · ((16·2^k)^q · 2^200)
+
+in naturals and use [tick_of_nat](../../src/Uniform2752InteriorFoldTickDefs.lean)
+with the existing weight_k_q. Only the sum of the computed values
+must fit. Neither Certified nor an xOf comparison is used here.
+The physical checks per case remain. A scalar read from a file
+must still be proved to bound pairY for that very f. For instance
+at k = 1, q = 4 take y = 44723738485871201550645592 and t = 125.
+Apply onePair with weight_1_4, the proof of sumBound for the
+concrete kernel and the literal arithmetic by decide +kernel.
+
+Use the affine files described in §4. With the same work directory
+as the generator, run
+`python3 -I -B docs/reduction/scripts/BandPairs2752.py --work DIR --rows`.
+The [exact script](scripts/BandPairs2752.py) verifies all four hashes,
+reconstructs the groups, reads the exact Lean fractions, and emits
+k, q, sum of Y, pair ceiling and original tickSum. Use its fourth
+column as cs on the 75 active pairs and zero elsewhere. Generate
+PairTotal by the same cast from natural sums as
+[total](../../src/Uniform2752InteriorBandTicks.lean), now with cs
+in place of tickSum and no inner case sum.
+
+The sum of pair ceilings is 2,220,768,243. Add 3,752,528 spill ticks
+once to get **2,224,520,771**, saving 4,904 ticks. All 75 pair
+ceilings are also below the original tickSum. The least margin is
+31 at width 32, q = 4 (125 versus 156). Thus if the old total
+suffices, use cs = tickSum with totalNat cast to rationals. That
+choice gives only 2,530,580,843 as the joint ceiling and requires
+the corresponding lower F, as in [BandBalance §3](BandBalance2752.md#3-reallocating-to-retained-instead).
+
+## 3. The 75-pair hM1 application
+
+```lean
+section
+open Ordinary2754.Triple.Repair.Lag.Physical
+
+theorem fromTicks {F N : ℚ} (S : Ledger2752.Sheet) (hS : S.scale = 5713/4002)
+    (retain : (∑ i : Fin 26, Ordinary2754.retainedAt i) ≤ F + 123/1000)
+    (joint : 2^20 * bill ≤ N) (late : lateSum ≤ 1144)
+    (room : F + N/2^20 + 1144 ≤ 47115/10) :
+    10^6 * (5713/4002 : ℚ) * tableCost repairRate ≤ 10375 := by
+  have hj : bill ≤ N/2^20 :=
+    (le_div_iff₀ (by norm_num : (0 : ℚ) < 2^20)).mpr
+      (by rw [mul_comm]; exact joint)
+  exact hM1_of_balance S hS retain hj late room
+
+theorem affinePairs (S : Ledger2752.Sheet) (hS : S.scale = 5713/4002)
+    (retain : (∑ i : Fin 26, Ordinary2754.retainedAt i) ≤
+      1446026997566/10^9 + 123/1000)
+    (late : lateSum ≤ 1144)
+    (p : ∀ k q, PathsAt (I k q) k q) (cover : Covers p)
+    {f : Kernel} (paid : DrawPaid p f)
+    {cs : Fin 3 → ℕ → ℕ} (wt : PairBound f cs)
+    (tot : PairTotal cs 2224520771) :
+    10^6 * (5713/4002 : ℚ) * tableCost repairRate ≤ 10375 :=
+  fromTicks (F := 1446026997566/10^9) (N := 2224520771)
+    S hS retain (jointPairs p cover paid wt tot) late (by norm_num)
+end
+```
+
+Use affinePairs in the hM1 slot of
+[the security application](../../src/Uniform2752SecurityInputsFold.lean)
+with its same sheet and scale proof. This retains the F cap of
+[BandAffine](BandAffine2752.md) and gains 4904/2^20 in balance slack.
+
+## 4. Fallback through individual cases
+
+[joint_of_kernel](../../src/Uniform2752InteriorBandAssembly.lean)
+closes at 2,530,580,843 ticks even if the kernel strictly improves
+every band. To retain the smaller per-case total use jointRows
+below via [joint_of_route](../../src/Uniform2752InteriorBandRoute.lean).
+
+```lean
 def Checks (rs : Table) (f : Kernel) : Prop :=
   ∀ (k : Fin 3) (q : ℕ), 4 ≤ q → q ≤ 28 → ∀ c ∈ cases selected k q,
     f k q c (previous k q c) ≤ xOf (rs k q) c
@@ -53,8 +223,7 @@ theorem fixedJoint (p : ∀ k q, PathsAt (I k q) k q) (cover : Covers p)
     hf cert
 ```
 
-Use [BandCover](BandCover2752.md) for Covers. The paths and cover
-must be supplied together. Sound can be the term
+Sound can also be the term
 `sound_of_programs p f price cost proofs` from
 [ProgramSound](../../src/Uniform2752InteriorBandProgramSound.lean).
 Its BandProof.eval identifies the rounded value with the same
@@ -66,7 +235,7 @@ cannot supply them.
 Checks bandsAt f is definitionally Certified f. For other tables the
 optional oldCertified needs **per-case** comparison. A smaller total
 does not imply cmp. Neither cmp nor fixedJoint is needed below.
-## 2. Read the per-case comparison
+### Read the per-case comparison
 
 The [generator](scripts/Uniform2754WorkerThreeInteriorCheap.py) profile
 is **affine** (20 bits, strict guard growth). Use the four verified
@@ -92,7 +261,7 @@ each such key exactly once and rejecting leftovers, just as in
 [collect](scripts/Uniform2752InteriorBandTicks.py). A temporary
 three-column shard split by load requires the combiner first.
 
-Write `(branch,e,j,Y,ticks)` in the new rs k q. Keep the original
+For this fallback write `(branch,e,j,Y,ticks)` in the new rs k q. Keep the original
 bandsAt for comparison. In a separate namespace generate fresh
 load modules and an aggregate table, using 2220773147 in collect
 and 2224525675 throughout final_module. Retain the original plan
@@ -196,7 +365,7 @@ require a successful row lookup separately when establishing eval.
 rowChecks by itself is just reflexivity and gives no evidence for
 the recurrence, the choice of profile or any price bound.
 
-## 3. Carry the new total to the joint bound
+## 5. Carry the new total to the joint bound
 
 ```lean
 def X (rs : Table) (k : Fin 3) (q : ℕ) (c : Case) : ℚ := xOf (rs k q) c
@@ -239,20 +408,10 @@ with changed row sums. The sum includes spill once per active
 width and load. For the original table, the types reduce to those
 of checkTicks and total.
 
-## 4. Use the existing hM1 balance
+## 6. Fallback hM1 balance
 
 ```lean
 open Ordinary2754.Triple.Repair.Lag.Physical
-
-theorem fromTicks {F N : ℚ} (S : Ledger2752.Sheet) (hS : S.scale = 5713/4002)
-    (retain : (∑ i : Fin 26, Ordinary2754.retainedAt i) ≤ F + 123/1000)
-    (joint : 2^20 * bill ≤ N) (late : lateSum ≤ 1144)
-    (room : F + N/2^20 + 1144 ≤ 47115/10) :
-    10^6 * (5713/4002 : ℚ) * tableCost repairRate ≤ 10375 := by
-  have hj : bill ≤ N/2^20 :=
-    (le_div_iff₀ (by norm_num : (0 : ℚ) < 2^20)).mpr
-      (by rw [mul_comm]; exact joint)
-  exact hM1_of_balance S hS retain hj late room
 
 theorem affine (S : Ledger2752.Sheet) (hS : S.scale = 5713/4002)
     (retain : (∑ i : Fin 26, Ordinary2754.retainedAt i) ≤
