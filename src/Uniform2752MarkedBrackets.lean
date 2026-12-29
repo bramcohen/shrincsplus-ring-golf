@@ -21,6 +21,7 @@ theorem bracket_sum {X : Type} (S : Finset X) (m : X → ℕ) (price : X → ℚ
     ∑ x ∈ S.filter (fun x => bracket D (m x) e), price x =
       cumulative S m price e - cumulative S m price a := by
   classical
+  letI : DecidableEq X := Classical.typeDecidableEq X
   let lo := S.filter fun x => m x ≤ a
   let hi := S.filter fun x => m x ≤ e
   have sub : lo ⊆ hi := by
@@ -32,7 +33,8 @@ theorem bracket_sum {X : Type} (S : Finset X) (m : X → ℕ) (price : X → ℚ
     simp only [hi,lo,mem_filter,mem_sdiff,bracket_iff ha lt prev,not_and,not_le]
     tauto
   rw [setEq]
-  exact eq_sub_of_add_eq (sum_sdiff sub)
+  apply eq_sub_of_add_eq
+  exact sum_sdiff (f := price) sub
 
 theorem first_bracket_sum {X : Type} (S : Finset X) (m : X → ℕ) (price : X → ℚ)
     {D : Finset ℕ} {e : ℕ} (first : ∀ f ∈ D, e ≤ f) :
