@@ -117,3 +117,46 @@ For any selected a, a second full-value occurrence before compression gives a se
 ## Charge
 
 Apply Plan.lost_bound with the above D, draws and onMiss, or use empty_short and root_paid as in TopKey. The schedule has 102 sites at four units and 309 at one, totaling 717. The single charge remains 717/2^142, within both key_direct and key_split. Enlarging D changes no run and adds no charged queries. The proof uses no probability estimate for a confluence exception, duplicate query or retry event. It supplies the probabilistic A4 premise for the scan model and leaves its separate image simulation and signing failure bills as their own obligations.
+
+## Checks on the A4 interfaces
+
+**Tip parents.** With j=i.val+1, both children are tips exactly when
+206 ≤ j ≤ 411. Indeed 2j ≥ 412 then, while j ≤ 205 gives 2j+1 ≤ 411.
+There is no mixed site. On 206…255 the row is (1,5,14), and on
+256…411 it is (1,5,13), in modulus, child, target order in
+[TopScan](../../src/Uniform2752TopScan.lean). Thus c=5 throughout
+these 206 sites. Equivalently rewrite c back to cap (2j) by schedule
+and reduce the tip branch of cap. The two five-entry lists together
+use ten of 4c=20 slots. For j ≤ 205 each child uses at most c initial
+and c additional entries by the two truncations, so 4c also suffices
+there. This count allows repeated queries.
+
+**Enlarging the domain.** Set p=d.lost sk and D₀ to the footprint of
+its lift. Couple a uniform table on D with its restriction to D₀.
+Every restriction has exactly (2^256)^|D ∖ D₀| extensions, hence
+the restricted table is uniform. Run p against both extensions by
+the default answer outside each domain. At the initial node and
+after each common prefix, a next query lies in D₀ by the footprint
+definition, which takes the union over all continuations. It therefore
+gets the same answer and selects the same continuation. Induction
+through the computation gives identical ordered requests, including
+repeats, and identical return. In particular mapping isNone at the
+end changes no requests. The distributional step is exactly
+[withRandomOracle_eager](../../src/HonestOracleEager.lean) used in
+Plan.lost_bound. The extra table entries and canonical completion
+are used to define events on this finite probability space. No
+completion call is inserted into the running program, so the
+charged trace is unchanged.
+
+**Allowances.** At common denominator 2^142, the direct allowance
+has numerator 2047·2³=16376 and the split allowance has numerator
+28·2⁹=14336. Both exceed 717. These are the two comparisons already
+proved as key_direct and key_split in [KeyFailure](../../src/Uniform2752KeyFailure.lean).
+They are alternative uses of the same event.
+
+**Model.** [Top2752KeygenTie](../../src/Top2752KeygenTie.lean)
+lines 100–103 defines plan and proves Alias29.U2752.KeygenTie.model
+by reflexivity for every sk with f=narrow. The generic
+keygen_budget_map takes the model as a hypothesis for arbitrary d.
+The reflexivity proof identifies the scan plan only. Relating its
+execution to the image still requires the separate simulation facts.
