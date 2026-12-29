@@ -463,3 +463,39 @@ eligible block combines the ordinary term with the modified term before
 rounding. `first_row` and `middle_row` use those bounds and the sums of
 the numerical quotes. The per-history contact estimate and the actual
 matrix evaluation remain inputs.
+
+### Exact word counts for the First rows
+
+Fix the target's rank word throughout a block. `FirstAlphabet` uses
+`Paths.radix` and `Paths.digitAt` and keeps repeated words with their
+multiplicities. `ticket_mask` identifies the physical unpaid set with
+the intersection of the misses of all labels. By `actual_run`, a
+label entering at local index r in [0,4] follows one run up to its
+first divergence or survives the block. Entry at 4 has no digit
+test and contributes one survivor. `fixed_target` sums all sixteen
+helper directions with the target directions held fixed. The first
+difference at d has multiplicity 8 / 2^(d−r) and survival has
+multiplicity 2^r.
+
+`FirstRank` computes the inclusive counts for each mask by multiplying
+the two-coefficient factors, tracking the exact number of survivors.
+`target_sum` sums the target multiplicity once for the whole block.
+`Masks.partial_count` proves the invariant of each subtraction in
+`EarlyBlocks.pack`. The entries still count samples, with agreement
+on every processed bit and inclusion on every remaining bit. Hence
+the subtractions in natural numbers recover exact counts. Only then
+does `Masks.payment` round each price upward to the 2^−320 grid.
+
+`Front.mix_eq` distributes the six near ages among the unchanged,
+free and compulsory cases. A free date erases a price factor while
+keeping the original mask for flags and the test at j. A compulsory
+arrival contributes to the survivor calculation and total arrivals,
+with the falling factorial and the arrival denominator using one
+fewer ordinary arrival. `Rates.lower_history` lifts both entry bounds
+to a fixed timeline. `word_contact` takes the remaining comparison
+from the physical average to these unrounded, weighted word sums.
+
+The single-run calculation does not supply the simultaneous label
+assignment bound. That step still needs to preserve the actual
+timeline, guard and near cases when summing physical draws. The
+directed numerical evaluation of the rows is also separate.
