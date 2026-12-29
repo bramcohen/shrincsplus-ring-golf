@@ -19,13 +19,16 @@ the installed table ρ. With the rows of `W2752` free in `(ρ, sk)` this is fals
 `RecordMap` alone is satisfiable by `recB = id`; the content that is not vacuous is the ρ-free type of
 the rows and `productFail_rec_congr`.
 
-NAMED INPUTS (for the math owner to confirm against B's paper definition):
-* the identification `rec_cells`: the coordinates of `H` on `readCells (layoutDeep D)` (the fixed set,
-  the upper blocks and the owner fixed sets) are records of B;
-* the key coordinate `rec_key`: the rows may read the secret key through `keyRec`, so B then carries
-  `keyRec sk`. The §6.2 claim "usable is B-measurable" needs B's paper definition to include that
-  coordinate (B's stated exclusions, ρ, H off the records, openings, tests, log, All, win, do not
-  list it).
+`RecordMap` is a private fine record, not the exposed B0 of UpperLaw §5.1: the mask's `field` takes
+`∃ y` agreeing with `x` on `F a`, and `F a` holds the own cells, free completions included, so a
+record under which the mask is a function must carry them. Only the decision bit
+`usable (productFail …)` is exposed (`Reader2752.decision_factor`).
+
+NAMED INPUTS (for the math owner):
+* UpperLaw §6.2 with B = (B0, decision bit): the rest of §6.2 tolerates that one extra bit;
+* the key coordinate: with fixed endpoints (one canonical source cell per chain class,
+  `ReaderComparison2752`) the instance is `K = Unit` and `keyRec` constant; until then a nontrivial
+  `keyRec sk` is a coordinate of the fine record.
 
 `RowsPremise.record` (`Uniform2752SecurityImages2752`, UpperLaw §5.1) alone does not give the §6.2
 claim: (a) `record` may read ρ (`record = id` satisfies its fields), so U can still vary with ρ;
