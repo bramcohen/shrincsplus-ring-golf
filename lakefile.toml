@@ -5231,6 +5231,7 @@ globs = [
   "Uniform2752CoverCovers",
   "Uniform2752CoverOtherLow",
   "Uniform2752CoverPlug",
+  "Uniform2752DescentAssembly",
   "Uniform2752DescentCover",
   "Uniform2752DescentPrefix",
   "Uniform2752DescentRows",
