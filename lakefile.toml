@@ -7296,6 +7296,7 @@ globs = [
   "Uniform2752LargeSweepBalance",
   "Uniform2752LargeSweepBudget",
   "Uniform2752LargeSweepCrossing",
+  "Uniform2752LargeSweepDifference",
   "Uniform2752LargeSweepDonor",
   "Uniform2752LargeSweepEncoding",
   "Uniform2752LargeSweepEntries",
