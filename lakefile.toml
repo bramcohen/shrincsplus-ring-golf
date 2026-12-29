@@ -4839,6 +4839,7 @@ globs = [
   "SignTailSlots",
   "SignTailTopQuotient",
   "SignTailTopSource",
+  "SignTargetStages2752",
   "SignTopDecodedLimit",
   "SignTopDigest",
   "SignTopEarlierLimit",
