@@ -3647,6 +3647,7 @@ globs = [
   "LeafAllOutsideSeed",
   "LeafAllOutsideSpan",
   "LeafAllOutsideSpanLow",
+  "LeafAllParentIndex",
   "LeafAllParentLink",
   "LeafAllParentSpanLow",
   "LeafAllReturnedCaller",
