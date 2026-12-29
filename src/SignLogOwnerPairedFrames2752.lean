@@ -48,11 +48,8 @@ theorem alike (l : Ready h s u) (r : Ready h t v) (lo : 1 ≤ j) (hi : j < 2*h.c
   · exact congrArg (BitVec.zeroExtend 64) (b.limit.trans a.limit.symm)
 
 theorem paired (l : Ready h s u) (r : Ready h t v) : PairedInventory h (fun _ => 0) u v := by
-  have empty (x : Word) (used : PathWire.Occupied h (fun _ => 0) u x) : False := by
-    obtain ⟨_,_,_,_,lt,_⟩ := used
-    exact Nat.not_lt_zero _ lt
   exact ⟨l.inventory,r.inventory,fun _ lo hi => (alike l r lo hi).first,
-    fun x used => (empty x used).elim,fun x used => (empty x used).elim⟩
+    PathWire.CommonRecords.empty h u v⟩
 
 theorem heads_zero (l : Ready h s u) (i : ℕ) (hi : i < 64) (j : ℕ) (hj : j = 2 ∨ j = 3) :
     u.getMem (LogHeads.slot (headPtr u j) i) = 0 := by
