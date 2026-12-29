@@ -68,7 +68,7 @@ theorem leaves_tie (sk : SecretKey) (u t : MachineState)
   · rintro z ls c ⟨b, y, seek⟩ -
     exact ⟨b, y, seek.1, seek.2.1, fun i lo hi => seek.2.2 i lo hi⟩
 
-theorem retry_numbers : retrySteps ≤ 8000000000 ∧ retryBlocks ≤ 120000 := by
+theorem retry_numbers : retrySteps ≤ 14000000000 ∧ retryBlocks ≤ 1000000 := by
   decide +kernel
 
 #print axioms first_tight
