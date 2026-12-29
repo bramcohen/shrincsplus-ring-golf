@@ -35,3 +35,14 @@ Adding them to 0x71a0, 0x7258 and 0x7310 gives 0x8ce8 each time.
 The first word there is 0x81013383, a load. Thus the issued test is
 false independently of register contents. This check concerns only
 the local branches, with no assumption about total execution time.
+
+## Local refusal
+
+The callback can stop with status four. The subtraction and taken
+branch at the local stop skip to offset 84. The three instructions
+there clear the status, load the saved return address and return.
+None of these five instruction addresses is an owner stop. Each
+refusal therefore supplies a five-step prefix ending in an ordinary
+zero return. The failure jump adds four steps, giving nine in all.
+The other run may already have returned zero. Budget these prefixes
+independently because the two refusal counters may differ.
