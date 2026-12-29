@@ -269,3 +269,11 @@ paths from [Four receipt](Uniform2754WorkerThreeFourReceipt.md#replay)
 as positional arguments. For the optional timing probe compile
 the C file with optimization and GMP, then pipe the output of
 `--shapes` to the executable. Its output has no role in the proof.
+
+To compare the vector, output and shared matrix counts with the
+[replay manifest](replay.toml), run
+
+    python3 -I -B tools/replay_notes.py warm_stages_2752
+
+The default checker reads direct prices from the [repaired sources](https://github.com/bramcohen/shrincsplus-ring-golf/tree/1ecf9bd5f05e00d09c48de9f48f07e205d7d12d0/src).
+The replay runner skips this check if that commit is unavailable locally.

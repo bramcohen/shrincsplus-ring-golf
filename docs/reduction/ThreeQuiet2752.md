@@ -198,3 +198,7 @@ omits the example would need its own exclusion argument.
 from the repository root.
 
     python3 -I -B docs/reduction/scripts/ThreeQuiet2752.py
+
+To compare both output lines with the [replay manifest](replay.toml), run
+
+    python3 -I -B tools/replay_notes.py ThreeQuiet2752
