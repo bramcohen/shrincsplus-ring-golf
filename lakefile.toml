@@ -2816,6 +2816,7 @@ globs = [
   "HT3LiveTwinSlotEnd",
   "HT3LiveUntouched256Left",
   "HT3LiveUntouched256Limit",
+  "HT3LiveUpperUntouchedEight",
   "HT3LiveUpperUntouchedZero",
   "HT3LiveWaiting128CountOne",
   "HT3LiveWaiting128StartAligned",
