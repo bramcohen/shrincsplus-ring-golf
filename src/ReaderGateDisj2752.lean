@@ -221,8 +221,7 @@ def padQ : Query := ⟨0, BitVec.ofNat 512 255⟩
 
 theorem padQ_low : padQ.2.toNat % 256 = 255 := by
   show (BitVec.ofNat 512 255).toNat % 256 = 255
-  rw [BitVec.toNat_ofNat]
-  norm_num
+  rw [BitVec.toNat_ofNat] <;> norm_num
 
 omit hd tw in
 theorem padQ_bg (Δ : Deep sz K) (bg : Query → BitVec 256) (sk : SecretKey)
