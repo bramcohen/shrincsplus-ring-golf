@@ -4567,6 +4567,7 @@ globs = [
   "SignLogTargetTape2752",
   "SignLogToHT22752",
   "SignLogTopBatchCode",
+  "SignLogTopCallCode",
   "SignLogTopEnterCode",
   "SignLogTopExitCode",
   "SignLogTopHashCode",
