@@ -4377,6 +4377,7 @@ globs = [
   "SignHT3FirstSalt",
   "SignHT3HeapRoute",
   "SignHT3Keep",
+  "SignHT3LegacyCode2752",
   "SignHT3OpenPath",
   "SignHT3OpenValues",
   "SignHT3Path",
