@@ -1,4 +1,4 @@
-"""Evaluate the five-coordinate joint bound in the accompanying note.
+"""Evaluate the direct joint bounds with an optional extra coordinate at load 27.
 
 All inputs come from project sources. Each row gives the load, the
 ceiling in millionths of one µG and the numerator at denominator 2^544.
@@ -26,6 +26,7 @@ LIMIT = 28
 MASKS = range(1, 16)
 UNIT = 1 << 544
 ROW_DIGEST = "f0a9de4747458bcdf8501ce8c293aa0898f7f449c1b0cd77729a6c3d0bd48295"
+EXTRA_DIGEST = "f8ef975cf891c646223401c0775edb815d891d5840ff2f9a8387a95b943e8dbd"
 MOMENT_DIGEST = "671e4e17b019fc6ec81b3d97e949d9d8fb350e58b25542924e6d98ad10c90dae"
 
 
@@ -397,79 +398,82 @@ def prepare(q, big):
     return first, rear
 
 
-# For products store the first four coefficients and the total mass.
-# For a ceiling or a dot product recover the tail by exact subtraction.
-ZERO = (0, 0, 0, 0, 0)
+# Store coefficients below the cutoff and total mass. Recover the
+# saturated coefficient by exact subtraction before each ceiling or dot.
 
 
 def plus(x, y):
-    return tuple(a + b for a, b in zip(x, y))
+    return tuple(a + b for a, b in zip(x, y, strict=True))
 
 
 def times(x, n):
     return tuple(a*n for a in x)
 
 
-def full(x):
-    return (*x[:4], sum(x))
+def full(x, cut=4):
+    return (*x[:cut], sum(x))
 
 
 def buckets(x):
-    a, b, c, d, mass = x
-    assert a + b + c + d <= mass
-    return (a, b, c, d, mass - a - b - c - d)
+    tail = x[-1] - sum(x[:-1])
+    assert tail >= 0
+    return (*x[:-1], tail)
 
 
 def mul(x, y):
-    a, b, c, d, e = x
-    r, s, t, u, v = y
-    return (a*r, a*s + b*r, a*t + b*s + c*r, a*u + b*t + c*s + d*r, e*v)
+    a, b, c, d = x[:4]
+    r, s, t, u = y[:4]
+    low = (a*r, a*s + b*r, a*t + b*s + c*r, a*u + b*t + c*s + d*r)
+    assert len(x) == len(y) in (5, 6)
+    if len(x) == 6:
+        low += (a*y[4] + b*u + c*t + d*s + x[4]*r,)
+    return (*low, x[-1]*y[-1])
 
 
-def front_terms(row):
-    out = defaultdict(lambda: [0]*5)
+def front_terms(row, cut=4):
+    out = defaultdict(lambda: [0]*(cut + 1))
     for (n, h), x in row.items():
         for r in range(h + 1):
             t = h - r
-            out[n - r, r][min(4, t)] += (comb(h, r)*x) << (7*t)
-    return {key: full(x) for key, x in out.items()}
+            out[n - r, r][min(cut, t)] += (comb(h, r)*x) << (7*t)
+    return {key: full(x, cut) for key, x in out.items()}
 
 
-def rear_terms(row):
-    out = defaultdict(lambda: [0]*5)
+def rear_terms(row, cut=4):
+    out = defaultdict(lambda: [0]*(cut + 1))
     for (e, s, y), x in row.items():
-        out[e, s][min(4, y)] += x << (7*y)
-    return {key: full(x) for key, x in out.items()}
+        out[e, s][min(cut, y)] += x << (7*y)
+    return {key: full(x, cut) for key, x in out.items()}
 
 
-def overlap(q, k, panels):
+def overlap(q, k, panels, cut=4):
     # Common extra 42*p bits for the overlap denominator.
     for p in range(q - k + 1):
         for d in range(p + 1):
             # Each region uses one pair of menus for the whole r range.
             # The last region applies to every front degree when e > 12.
-            cut = min(k + 1, max(0, 13 - (p - d)))
+            boundary = min(k + 1, max(0, 13 - (p - d)))
             for big, orders, marks in (
-                (False, range(min(12, p) - d + 1), range(cut)),
-                (True, range(max(0, 13 - d), p - d + 1), range(cut)),
-                (True, range(p - d + 1), range(cut, k + 1)),
+                (False, range(min(12, p) - d + 1), range(boundary)),
+                (True, range(max(0, 13 - d), p - d + 1), range(boundary)),
+                (True, range(p - d + 1), range(boundary, k + 1)),
             ):
                 if not orders or not marks:
                     continue
-                out = [0]*5
+                out = [0]*(cut + 1)
                 for r in orders:
                     a = panels[big].get((d, r))
                     if a:
                         m = perm(p - d, r) << (42*(p - r))
                         for i, x in enumerate(a):
                             out[i] += x*m
-                if out[4]:
+                if out[-1]:
                     yield p, d, big, marks, tuple(out)
 
 
-def compose_fees(left, right):
+def compose_fees(left, right, cut=4):
     # One direct sum at each (s, p), with the original high-degree decision.
-    cols = defaultdict(lambda: [0]*5)
+    cols = defaultdict(lambda: [0]*(cut + 1))
     for p, d, big, marks, x in left:
         row = right[big]
         for s in marks:
@@ -485,49 +489,49 @@ def compose_fees(left, right):
         num = factorial(p) << max(0, -shift)
         den = 1 << max(0, shift)
         r = [up(num*x, den) for x in buckets(a)]
-        out[s, p] = full(r)
+        out[s, p] = full(r, cut)
     return out
 
 
-def all_fees(q, books, k, rears):
+def all_fees(q, books, k, rears, cut=4):
     fs = {}
     for m in range(16 if k < 5 else 1):
-        inputs = [front_terms(f[k, m]) for f, _ in books]
-        left = list(overlap(q, k, inputs))
+        inputs = [front_terms(f[k, m], cut) for f, _ in books]
+        left = list(overlap(q, k, inputs, cut))
         for idx, right in rears.items():
             if (m == 0) == (idx == -1):
-                fs[m, idx] = compose_fees(left, right)
+                fs[m, idx] = compose_fees(left, right, cut)
     return fs
 
 
-def fee_inputs(q):
+def fee_inputs(q, cut=4):
     books = [prepare(q, big) for big in range(1 + (q >= 13))]
-    rears = {v: [rear_terms(tab[v]) for _, tab in books] for v in books[0][1]}
+    rears = {v: [rear_terms(tab[v], cut) for _, tab in books] for v in books[0][1]}
     for k in range(q + 1):
-        yield k, all_fees(q, books, k, rears)
+        yield k, all_fees(q, books, k, rears, cut)
 
 
 @cache
-def factors(low, medium):
-    z = (1, 0, 0, 0, 1)
+def factors(low, medium, cut=4):
+    z = (1,) + (0,)*(cut - 1) + (1,)
     for w in [1]*low + [4]*medium:
-        z = mul(z, (16, w, 0, 0, 16 + w))
+        z = mul(z, (16, w) + (0,)*(cut - 2) + (16 + w,))
     return z
 
 
-def prices(q, numerators):
+def prices(q, numerators, cut=4):
     out = []
     for c in range(min(q, 6) + 1):
-        col = [0]*5
+        col = [0]*(cut + 1)
         for i in range(q - c + 1):
             t = up(numerators[c][i] << 74, moments.DEN << (7*i))
-            col[min(i, 4)] = max(col[min(i, 4)], t)
+            col[min(i, cut)] = max(col[min(i, cut)], t)
         out.append(col)
     return out
 
 
-def hot_rows(q, last_book, numerators):
-    z = prices(q, numerators)
+def hot_rows(q, last_book, numerators, cut=4):
+    z = prices(q, numerators, cut)
     env = [times(row, 16**c) for c, row in enumerate(z)]
     right = {}
     for h in range(q + 1):
@@ -535,7 +539,7 @@ def hot_rows(q, last_book, numerators):
             r = env[c]
             env[c] = [16*x + 8*y for x, y in zip(r, r[1:] + r[-1:])]
         for b in range(min(h, 25) + 1):
-            masks = [ZERO]*16
+            masks = [(0,)*(cut + 1)]*16
             for c in range(min(h, 6) + 1):
                 for v, x in enumerate(last_book.get((h, b, c), ())):
                     if x:
@@ -560,45 +564,44 @@ def left_words(k, j, charge):
     return weights
 
 
-def left_rows(k, d, length, g, weights, ids):
+def left_rows(k, d, length, g, weights, ids, cut=4):
     # One packed column per l, with b increasing up the digits.
     out = {}
     for m in ids:
         digits = [sum(z*g.get((k, n, short, d, l), 0) for n, short, z in weights[m])
                   for l in range(length + 1)]
         for b in range(min(25, d) + 1):
-            row = [0]*5
+            row = [0]*(cut + 1)
             for l, x in enumerate(digits):
                 v = (x >> (STRIDE*b)) & (B - 1)
                 if v:
                     scale = up(v, 1 << 232)
-                    for i, t in enumerate(factors(length - l, l)):
+                    for i, t in enumerate(factors(length - l, l, cut)):
                         row[i] += scale*t
-            if row[4]:
+            if row[-1]:
                 out[b, m] = tuple(row)
     return out
 
 
 def dot(x, r):
-    a, b, c, d, e = buckets(x)
-    return a*r[0] + b*r[1] + c*r[2] + d*r[3] + e*r[4]
+    return sum(a*b for a, b in zip(buckets(x), r, strict=True))
 
 
-def menu_fold(a, fee, p):
-    ans = ZERO
+def menu_fold(a, fee, p, cut=4):
+    ans = (0,)*(cut + 1)
     for s in range(a + 1):
         f = fee.get((s, p))
         if f:
-            val = mul(factors(0, a - s), f)
+            val = mul(factors(0, a - s, cut), f)
             ans = plus(ans, times(val, perm(a, s) << (a - s)))
     return ans
 
 
-def contract(q, src, numerators, g, panels):
+def contract(q, src, numerators, g, panels, cut=4):
     """Sum the dot products. The k loop here runs over K in the note."""
     assert max(max(z) for z in src[3].values()) < (1 << 34)
     assert (1 << 128)*13**q*15*(1 << 234) < B
-    terminal = hot_rows(q, src[4], numerators)
+    terminal = hot_rows(q, src[4], numerators, cut)
     total = 0
     for k, charges in panels:
         masks = range(16 if k < 5 else 1)
@@ -607,11 +610,11 @@ def contract(q, src, numerators, g, panels):
 
             @cache
             def take(m, key, p):
-                return menu_fold(a, charges[m, key], p)
+                return menu_fold(a, charges[m, key], p, cut)
 
             weights = left_words(k, j, src[3])
             for d in range(q - k + 1):
-                left = left_rows(k, d, q - k - d, g, weights, masks)
+                left = left_rows(k, d, q - k - d, g, weights, masks, cut)
                 for b in range(min(25, d) + 1):
                     h = j + b
                     p = d - b
@@ -660,13 +663,14 @@ def dimensions(q, state, g, panels, totals):
         yield k, charges
 
 
-def evaluate(q, source, table, totals=None):
+def evaluate(q, source, table, totals=None, cut=4):
+    assert cut in (4, 5)
     state = early(q, source)
     g = mid_rows(q, state)
-    panels = fee_inputs(q)
+    panels = fee_inputs(q, cut)
     if totals is not None:
         panels = dimensions(q, state, g, panels, totals)
-    return contract(q, source, table, g, panels)
+    return contract(q, source, table, g, panels, cut)
 
 
 def main():
@@ -675,6 +679,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--load", type=int, choices=range(3, LIMIT + 1))
     parser.add_argument("--counts", action="store_true", help="report table sizes on stderr")
+    parser.add_argument("--refine27", action="store_true", help="keep index four at load 27")
     args = parser.parse_args()
     totals = Counter() if args.counts else None
     table = terminal_inputs()
@@ -682,7 +687,8 @@ def main():
     total = 0
     digest = sha256()
     for q in ([args.load] if args.load else range(3, LIMIT + 1)):
-        z = evaluate(q, source, table, totals)
+        cut = 5 if args.refine27 and q == 27 else 4
+        z = evaluate(q, source, table, totals, cut)
         cap = up(10**6 * z, UNIT)
         assert (cap - 1) * UNIT < 10**6 * z <= cap * UNIT
         line = f"{q} {cap} {z:#x}"
@@ -690,10 +696,10 @@ def main():
         digest.update((line + "\n").encode("ascii"))
         total += cap
     if not args.load:
-        booked = 1000 * total + 105096406426
-        assert booked <= 1136 * 10**9
-        assert digest.hexdigest() == ROW_DIGEST
-        print("millionths", total, "before-fee billionths", booked)
+        assert digest.hexdigest() == (EXTRA_DIGEST if args.refine27 else ROW_DIGEST)
+        print("direct millionths", total, "room under 1136", 1136 * 10**6 - total)
+        if args.refine27:
+            assert total + 117578906 <= 1136 * 10**6
         print("rows sha256", digest.hexdigest())
     if totals is not None:
         totals["older"] = older.cache_info().currsize
