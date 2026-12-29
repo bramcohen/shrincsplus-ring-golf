@@ -110,7 +110,7 @@ theorem feeEmpty_nonneg (q K s p y : ℕ) : 0 ≤ feeEmpty q K s p y := by
 
 theorem finalRows_empty (q h : ℕ) (big : Bool) : finalRows q h ∅ big = oneTicket := by
   unfold finalRows
-  simp [Wide.History2754.firstLoss, menuSlots, iLayer]
+  simp [Wide.History2754.firstLoss, MenuDP.menuSlots, iLayer]
 
 theorem backRow_empty_le (q n : ℕ) (big : Bool) (s e j : ℕ) :
     backRow q n ∅ big s e j ≤ oneTicket e s j := by
@@ -119,7 +119,8 @@ theorem backRow_empty_le (q n : ℕ) (big : Bool) (s e j : ℕ) :
   · unfold ceilingOn
     apply Finset.sup_le
     intro x hx
-    have hk := (mem_filter.mp hx).2.2
+    simp only [Finset.mem_filter] at hx
+    have hk := hx.2.2
     have hv : x.2 = ∅ := by
       simp only [lastKey, if_neg empty_not_isolated, Finset.card_empty] at hk
       split_ifs at hk with h1 h2
@@ -134,13 +135,13 @@ def unitG (e s j : ℕ) : ℚ := if e = 0 ∧ s = 0 ∧ j = 0 then 1 else 0
 
 theorem sharedG_empty_le (q : ℕ) (big : Bool) (s e j : ℕ) :
     sharedRaw.G q 0 ∅ big s e j ≤ unitG e s j := by
-  change (backRow q 0 ∅ big s e j : ℚ) / factor e s ≤ unitG e s j
+  change (backRow q 0 ∅ big s e j : ℚ) / MenuDP.factor e s ≤ unitG e s j
   have hb := backRow_empty_le q 0 big s e j
   unfold oneTicket at hb
   unfold unitG
   split_ifs at hb ⊢ with h
   · obtain ⟨rfl, rfl, rfl⟩ := h
-    have f1 : factor 0 0 = 1 := by simp [factor]
+    have f1 : MenuDP.factor 0 0 = 1 := by simp [MenuDP.factor]
     rw [f1, div_one]
     exact_mod_cast hb
   · have : backRow q 0 ∅ big s e j = 0 := Nat.le_zero.mp hb

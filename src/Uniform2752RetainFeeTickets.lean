@@ -6,7 +6,7 @@ first mask; `zMax` is the rear ticket integer z(e,s,u), the maximum of `finalRow
 nonempty masks with their attainable count keys and over the pooled classes. Neither uses a
 classical ceiling: each pooled class is contained in the family the maximum runs over. The
 front and rear coefficient maxima are bounded by the feature coefficients with these integers
-at denominators `factor n 0` = 2^(42n) and `factor e s` = 2^(42e+11s). -/
+at denominators `MenuDP.factor n 0` = 2^(42n) and `MenuDP.factor e s` = 2^(42e+11s). -/
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752
 open Finset Contacts Cover Batch Paths
@@ -34,15 +34,16 @@ theorem frontRow_le_xMax (q : ℕ) {d : Fin 4} {m : Mask} (hm : m ∈ first d) (
   · unfold ceilingOn
     apply Finset.sup_le
     intro x hx
+    simp only [Finset.mem_filter] at hx
     exact Finset.le_sup (f := fun x : Fin 4 × Mask => initialRows q x.1 K x.2 big l 0 j)
-      (mem_filter.mpr ⟨mem_univ _, (mem_filter.mp hx).2.1⟩)
+      (mem_filter.mpr ⟨mem_univ _, hx.2.1⟩)
   · exact Finset.le_sup (f := fun x : Fin 4 × Mask => initialRows q x.1 K x.2 big l 0 j)
       (mem_filter.mpr ⟨mem_univ _, hm⟩)
 
 /-- Rear ticket integer z(e,s,j): the maximum over nonempty masks, their keys at load q and the
 members of their pooled classes. -/
 def zMax (q : ℕ) (big : Bool) (s e j : ℕ) : ℕ :=
-  max (((univ : Finset (Fin 12 × Mask)).filter fun x => allowed q (x.1.val, x.2) ∧ x.2 ≠ ∅).sup
+  max (((univ : Finset (Fin 12 × Mask)).filter fun x => MenuDP.allowed q (x.1.val, x.2) ∧ x.2 ≠ ∅).sup
         fun x => finalRows q x.1.val x.2 big e s j)
     (((univ.erase (∅ : Mask)) ×ˢ range (q+1)).sup
         fun x => finalRows q (lateClass x.1 (limitOf q x.2)) x.1 big e s j)
@@ -53,11 +54,12 @@ theorem key_ne_empty {v : Mask} (hv : v ≠ ∅) (n : ℕ) (x : ℕ × Mask)
   have h0 : lastKey x = (0, 0) := by
     simp only [lastKey, hx, if_neg empty_not_isolated, Finset.card_empty]
   rw [h0] at hk
-  unfold lastKey at hk
-  split_ifs at hk with h1 h2
-  · exact absurd (Prod.mk.inj hk).1 (by omega)
-  · exact absurd (Prod.mk.inj hk).1 (by omega)
-  · exact hv (Finset.card_eq_zero.mp (Prod.mk.inj hk).2.symm)
+  simp only [lastKey] at hk
+  by_cases hi : isolated v
+  · simp only [hi, if_true] at hk
+    split_ifs at hk <;> simp [Prod.ext_iff] at hk
+  · simp only [hi, if_false, Prod.mk.injEq, true_and] at hk
+    exact hv (Finset.card_eq_zero.mp hk.symm)
 
 theorem backRow_le_zMax (q : ℕ) {v : Mask} (hv : v ≠ ∅) {h : ℕ} (hh : h ≤ q) (big : Bool)
     (s e j : ℕ) :
@@ -68,23 +70,24 @@ theorem backRow_le_zMax (q : ℕ) {v : Mask} (hv : v ≠ ∅) {h : ℕ} (hh : h 
     unfold ceilingOn
     apply Finset.sup_le
     intro x hx
-    have hx' := (mem_filter.mp hx).2
+    simp only [Finset.mem_filter] at hx
+    have hx' := hx.2
     exact Finset.le_sup (f := fun x : Fin 12 × Mask => finalRows q x.1.val x.2 big e s j)
       (mem_filter.mpr ⟨mem_univ _, hx'.1, key_ne_empty hv _ (x.1.val, x.2) hx'.2⟩)
   · refine le_max_of_le_right ?_
     exact Finset.le_sup (f := fun x : Mask × ℕ => finalRows q (lateClass x.1 (limitOf q x.2)) x.1 big e s j)
-      (mem_product.mpr ⟨mem_erase.mpr ⟨hv, mem_univ _⟩, mem_range.mpr (by omega)⟩)
+      (b := (v, h)) (mem_product.mpr ⟨mem_erase.mpr ⟨hv, mem_univ _⟩, mem_range.mpr (by omega)⟩)
 
 /-- Front coefficient with the ticket integer. -/
 def frontInt (q K : ℕ) (reg : Region) (r i : ℕ) : ℚ :=
   ∑ a ∈ range (q+1), ∑ e ∈ range (a+1),
-    if i = (q+1)*a+(e-r) then (xMax q K reg.high a e : ℚ) / factor a 0 * leftWeight reg r a e
+    if i = (q+1)*a+(e-r) then (xMax q K reg.high a e : ℚ) / MenuDP.factor a 0 * leftWeight reg r a e
     else 0
 
 /-- Rear coefficient with the ticket integer. -/
 def rearInt (q : ℕ) (reg : Region) (s r i : ℕ) : ℚ :=
   ∑ e ∈ range (q+1), ∑ j ∈ range (e+1),
-    if i = (q+1)*(e-s-r)+j then (zMax q reg.high s e j : ℚ) / factor e s * rightWeight reg s r e j
+    if i = (q+1)*(e-s-r)+j then (zMax q reg.high s e j : ℚ) / MenuDP.factor e s * rightWeight reg s r e j
     else 0
 
 theorem frontInt_nonneg (q K : ℕ) (reg : Region) (r i : ℕ) : 0 ≤ frontInt q K reg r i :=
@@ -102,7 +105,9 @@ theorem rearInt_nonneg (q : ℕ) (reg : Region) (s r i : ℕ) : 0 ≤ rearInt q 
 theorem frontAll_le_int (q K : ℕ) (reg : Region) (r i : ℕ) :
     frontAll q K reg r i ≤ frontInt q K reg r i := by
   unfold frontAll
-  refine Finset.fold_max_le.mpr ⟨frontInt_nonneg .., fun x _ => ?_⟩
+  apply (Finset.fold_max_le _).mpr
+  refine ⟨frontInt_nonneg q K reg r i, ?_⟩
+  intro x _
   split_ifs with hm
   · change (leftFeature reg q r (sharedRaw.F q x.1 K x.2 reg.high)).coeff i ≤ _
     unfold leftFeature feature frontInt
@@ -118,7 +123,9 @@ theorem frontAll_le_int (q K : ℕ) (reg : Region) (r i : ℕ) :
 theorem rearPlus_le_int (q : ℕ) (reg : Region) (s r i : ℕ) :
     rearPlus q reg s r i ≤ rearInt q reg s r i := by
   unfold rearPlus
-  refine Finset.fold_max_le.mpr ⟨rearInt_nonneg .., fun x hx => ?_⟩
+  apply (Finset.fold_max_le _).mpr
+  refine ⟨rearInt_nonneg q reg s r i, ?_⟩
+  intro x hx
   obtain ⟨h1, h2⟩ := mem_product.mp hx
   have hv : x.1 ≠ ∅ := (mem_erase.mp h1).1
   have hh : x.2 ≤ q := Nat.lt_succ_iff.mp (mem_range.mp h2)
@@ -128,7 +135,7 @@ theorem rearPlus_le_int (q : ℕ) (reg : Region) (s r i : ℕ) :
   refine sum_le_sum fun e _ => sum_le_sum fun j _ => ?_
   split_ifs
   · refine mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg _)
-    change (backRow q (lateClass x.1 (limitOf q x.2)) x.1 reg.high s e j : ℚ) / factor e s ≤ _
+    change (backRow q (lateClass x.1 (limitOf q x.2)) x.1 reg.high s e j : ℚ) / MenuDP.factor e s ≤ _
     refine div_le_div_of_nonneg_right ?_ (factorOk _ _).le
     exact_mod_cast backRow_le_zMax q hv hh reg.high s e j
   · exact le_rfl
@@ -190,7 +197,8 @@ theorem frontRow_le_xClass (q : ℕ) (d : Fin 4) (K : ℕ) (m : Mask) (big : Boo
   · unfold ceilingOn
     apply Finset.sup_le
     intro x hx
-    have hx' := (mem_filter.mp hx).2
+    simp only [Finset.mem_filter] at hx
+    have hx' := hx.2
     exact Finset.le_sup (f := fun x : Fin 4 × Mask => initialRows q x.1 K x.2 big l 0 j)
       (mem_filter.mpr ⟨mem_univ _, hx'.1, hx'.2⟩)
   · exact le_rfl
@@ -199,7 +207,7 @@ theorem frontRow_le_xClass (q : ℕ) (d : Fin 4) (K : ℕ) (m : Mask) (big : Boo
 def zClass (q n : ℕ) (v : Mask) (big : Bool) (s e j : ℕ) : ℕ :=
   if 13 ≤ q ∧ (big ∨ 4 ≤ s) then
     ((univ : Finset (Fin 12 × Mask)).filter fun x =>
-        allowed q (x.1.val, x.2) ∧ lastKey (x.1.val, x.2) = lastKey (n % 12, v)).sup
+        MenuDP.allowed q (x.1.val, x.2) ∧ lastKey (x.1.val, x.2) = lastKey (n % 12, v)).sup
       fun x => finalRows q x.1.val x.2 big e s j
   else finalRows q n v big e s j
 
@@ -210,20 +218,21 @@ theorem backRow_le_zClass (q n : ℕ) (v : Mask) (big : Bool) (s e j : ℕ) :
   · unfold ceilingOn
     apply Finset.sup_le
     intro x hx
-    have hx' := (mem_filter.mp hx).2
+    simp only [Finset.mem_filter] at hx
+    have hx' := hx.2
     exact Finset.le_sup (f := fun x : Fin 12 × Mask => finalRows q x.1.val x.2 big e s j)
       (mem_filter.mpr ⟨mem_univ _, hx'.1, hx'.2⟩)
   · exact le_rfl
 
 def frontMaskInt (q : ℕ) (d : Fin 4) (K : ℕ) (m : Mask) (reg : Region) (r i : ℕ) : ℚ :=
   ∑ a ∈ range (q+1), ∑ e ∈ range (a+1),
-    if i = (q+1)*a+(e-r) then (xClass q d K m reg.high a e : ℚ) / factor a 0 * leftWeight reg r a e
+    if i = (q+1)*a+(e-r) then (xClass q d K m reg.high a e : ℚ) / MenuDP.factor a 0 * leftWeight reg r a e
     else 0
 
 def rearMaskInt (q n : ℕ) (v : Mask) (reg : Region) (s r i : ℕ) : ℚ :=
   ∑ e ∈ range (q+1), ∑ j ∈ range (e+1),
     if i = (q+1)*(e-s-r)+j then
-      (zClass q (lateClass v n) v reg.high s e j : ℚ) / factor e s * rightWeight reg s r e j
+      (zClass q (lateClass v n) v reg.high s e j : ℚ) / MenuDP.factor e s * rightWeight reg s r e j
     else 0
 
 theorem frontMaskInt_nonneg (q : ℕ) (d : Fin 4) (K : ℕ) (m : Mask) (reg : Region) (r i : ℕ) :
@@ -260,7 +269,7 @@ theorem sharedT_le_int (q : ℕ) (d : Fin 4) (n : ℕ) (v : Mask) (reg : Region)
   refine sum_le_sum fun e _ => sum_le_sum fun j _ => ?_
   split_ifs
   · refine mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg _)
-    change (backRow q (lateClass v n) v reg.high s e j : ℚ) / factor e s ≤ _
+    change (backRow q (lateClass v n) v reg.high s e j : ℚ) / MenuDP.factor e s ≤ _
     refine div_le_div_of_nonneg_right ?_ (factorOk _ _).le
     exact_mod_cast backRow_le_zClass q (lateClass v n) v reg.high s e j
   · exact le_rfl
