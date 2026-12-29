@@ -7498,6 +7498,7 @@ globs = [
   "Uniform2752ReaderProgram",
   "Uniform2752ReaderPlaceTop",
   "Uniform2752ReaderPlaceLayers",
+  "Uniform2752ReaderPlaceLive",
   "Uniform2752MaskClasses",
   "Uniform2752MaskFirstFacts",
   "Uniform2752MaskLayout",
