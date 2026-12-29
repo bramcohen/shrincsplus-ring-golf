@@ -4479,6 +4479,7 @@ globs = [
   "SignLogAgree2752",
   "SignLogAppend2752",
   "SignLogAttached2752",
+  "SignLogCapFreshDraw2752",
   "SignLogCapPotential2752",
   "SignLogCapPrefix2752",
   "SignLogCapSlots2752",
