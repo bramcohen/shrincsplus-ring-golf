@@ -169,3 +169,14 @@ Thus an ordinary run ending outside these intervals never passed
 either owner stop. This gives a stopped prefix for the entire setup
 from 0x7164, including its indirect return from the separate head clear.
 The three costs are 808, 1,584 or 3,129 plus 390 instructions.
+
+### The separate guard byte
+
+The 46 metadata entries use bytes 5120 through 5165. Instruction
+87 of the row block loads byte 5166 directly from 4096 + 1070.
+The final packed decoder word at 5160 has 56 determined bits, so
+it covers the extra byte. Byte 5167 remains unrestricted. Preserve
+the guard equality separately from the 46 metadata records. In the
+same step carry the two seed words at 16 and 24 from the entry.
+Together with the equal header and zero pad this fixes the inputs
+read by the seed packet before hashing.

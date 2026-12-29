@@ -54,7 +54,7 @@ theorem after_frame (base : s.getReg .x2 = 0x18d0) (x : Word) (low : x.toNat < 5
 theorem matching (b : s.getReg .x2 = 0x18d0) (c : t.getReg .x2 = 0x18d0)
     (x : Check.Words s a) (y : Check.Words t a) (cs : FieldConstants s) (ct : FieldConstants t) :
     (decode t).getMem 4360 = (decode s).getMem 4360 ∧
-    ∀ i, i < 46 → (decode t).getByte (digitAt i) = (decode s).getByte (digitAt i) := by
+    ∀ i, i < 47 → (decode t).getByte (digitAt i) = (decode s).getByte (digitAt i) := by
   have u := pre_words b x
   have v := pre_words c y
   constructor

@@ -20,14 +20,15 @@ set_option maxHeartbeats 2000000
 variable {entry tree old t d s v : MachineState} {p : Place} {n k : ℕ}
   {mark : Mark} {h : Hash} {st : St} {a : BitVec 256}
 
-theorem paid_inputs (input : ShrincsGolf.Input images2752.sizes .sign)
+theorem paid_inputs_guard (input : ShrincsGolf.Input images2752.sizes .sign)
     (live : Live' entry h mark (scanMemoryPlus entry h tree) (n+1) (k+1) st old)
     (init : entry = initialState images2752 .sign input)
     (paid : Paying old t (2^25 - (n+1)) a p) (run : Steps image t 310 424 d)
     (ring : Ring retryExtra old d p n k s)
     (newHigh : High (initialState images2752 .sign input) v)
     (pick : Uniform2752.Digest.pick mark a = some p)
-    (sa : Salt) (target : ℕ) : SameInputs s (ownerStart v sa a p target) := by
+    (sa : Salt) (target : ℕ) : SameInputs s (ownerStart v sa a p target) ∧
+      (ownerStart v sa a p target).getByte 5166 = s.getByte 5166 := by
   have oldHigh : High (initialState images2752 .sign input) old := by
     rw [← init]
     exact loaded_high live
@@ -50,13 +51,28 @@ theorem paid_inputs (input : ShrincsGolf.Input images2752.sizes .sign)
   have row := (PathWire.owner_words paid.pc base prior paid.args words.1).2
   rw [Stores.attached_eq paid.pc base prior] at row
   have endpoint : d = decode t := Stores.attached_eq' paid.pc base run
-  apply ring_inputs ring input oldHigh newHigh pick
+  refine ⟨ring_inputs ring input oldHigh newHigh pick ?_ ?_ ?_ target,?_⟩
   · rw [endpoint]
     exact bits
   · rw [endpoint]
     exact row.symm
   · rw [endpoint]
-    exact digits
+    exact fun i hi => digits i (by omega)
+  · change extractByte ((ownerStart v sa a p target).getMem 5160) 6 = extractByte (s.getMem 5160) 6
+    rw [ownerStart,install_low _ _ _ _ 5160 (by decide),
+      ring.fields _ (by unfold Attached.Route.Fields; decide),endpoint]
+    exact digits 46 (by decide)
 
+theorem paid_inputs (input : ShrincsGolf.Input images2752.sizes .sign)
+    (live : Live' entry h mark (scanMemoryPlus entry h tree) (n+1) (k+1) st old)
+    (init : entry = initialState images2752 .sign input)
+    (paid : Paying old t (2^25 - (n+1)) a p) (run : Steps image t 310 424 d)
+    (ring : Ring retryExtra old d p n k s)
+    (newHigh : High (initialState images2752 .sign input) v)
+    (pick : Uniform2752.Digest.pick mark a = some p)
+    (sa : Salt) (target : ℕ) : SameInputs s (ownerStart v sa a p target) := by
+  exact (paid_inputs_guard input live init paid run ring newHigh pick sa target).1
+
+#print axioms paid_inputs_guard
 #print axioms paid_inputs
 end Alias29.U2752.SignerLog.Scan.TargetStages

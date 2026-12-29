@@ -1,6 +1,6 @@
 import SignLogRingDigitWords2752
 
-/-! Read exactly the digit bytes needed by the metadata loop. -/
+/-! Read exactly the digit bytes needed by the metadata loop and guard. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.RingDigits
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -37,7 +37,7 @@ theorem seq_bits (m n : Mem) (u v j b : ℕ) (hj : j ≤ 5)
       (symbol Alphabet.last (v/1445/1445/1445/1445/1445/1445/2025/2025%2025))
       (symbol Alphabet.guard (u/255/255%255)) b (last rfl)
 
-theorem seq_byte (m n : Mem) (u v i : ℕ) (hi : i < 46) :
+theorem seq_byte (m n : Mem) (u v i : ℕ) (hi : i < 47) :
     extractByte (seq1 m u v (alignToDword (digitAt i))) (byteOffset (digitAt i)) =
       extractByte (seq1 n u v (alignToDword (digitAt i))) (byteOffset (digitAt i)) := by
   have pos : (digitAt i).toNat = 5120+i := by

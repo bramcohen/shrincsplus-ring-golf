@@ -24,7 +24,7 @@ theorem suffix_bits (base : Word) (x : Check.Words s a) (y : Check.Words t a) :
     x.1,x.2.1,x.2.2.1,x.2.2.2,y.1,y.2.1,y.2.2.1,y.2.2.2]
 
 theorem suffix_byte (base : Word) (x : Check.Words s a) (y : Check.Words t a)
-    (cs : FieldConstants s) (ct : FieldConstants t) (i : ℕ) (hi : i < 46) :
+    (cs : FieldConstants s) (ct : FieldConstants t) (i : ℕ) (hi : i < 47) :
     (Fields.suffix0 base t).getByte (digitAt i) =
       (Fields.suffix0 base s).getByte (digitAt i) := by
   have fr : Fields.front t = Fields.front s := by
