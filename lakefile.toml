@@ -6127,6 +6127,7 @@ globs = [
   "Uniform2752InteriorBandPhysicalErase",
   "Uniform2752InteriorBandPhysicalList",
   "Uniform2752InteriorBandPlan",
+  "Uniform2752InteriorBandPrice",
   "Uniform2752InteriorBandProgram",
   "Uniform2752InteriorBandProgramSound",
   "Uniform2752InteriorBandRank",
