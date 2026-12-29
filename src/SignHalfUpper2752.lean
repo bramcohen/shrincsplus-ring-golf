@@ -81,10 +81,11 @@ private theorem blocks {ws : Fin (k+1) → Nat} (tail : ∀ i, 0 < i.val → ws 
   rw [Uniform2752.Rank.digitBlock,tail_eq tail]
   rfl
 
-private theorem check_block (hb : base = 0x10000 ∨ base = 0x28000) (hn : n ≤ 11) (hs : sum ≤ limit base) (h : Table base width s)
+private theorem check_block {im : Image} (site : CodeAt im 0x20b0 HalfDecode.code)
+    (hb : base = 0x10000 ∨ base = 0x28000) (hn : n ≤ 11) (hs : sum ≤ limit base) (h : Table base width s)
     (pc : s.pc = 0x20bc) (small : rank < 2^64)
     (r : s.getReg .x10 = BitVec.ofNat 64 rank) (p : s.getReg .x11 = ptr base n sum) :
-    ∃ t, Steps program s 2 2 t ∧
+    ∃ t, Steps im s 2 2 t ∧
       t.pc = (if rank < block width n sum 0 then 0x20d0 else 0x20c4) ∧
       t.getReg .x5 = BitVec.ofNat 64 (block width n sum 0) ∧
       RegsPreserved [.x5] s t ∧ ∀ a, t.getMem a = s.getMem a := by
@@ -92,7 +93,7 @@ private theorem check_block (hb : base = 0x10000 ∨ base = 0x28000) (hn : n ≤
   have valid : accessValid (s.getReg .x11) 8 = true := by
     rw [p,ptr]
     exact valid8 (by omega) (by unfold MEMORY_BYTES; omega)
-  have q := symRun_sound test (CodeAt.sub placed 3 2 (by decide)) s pc (by
+  have q := symRun_sound test (CodeAt.sub site 3 2 (by decide)) s pc (by
     simpa [Result.obligs,test.res,Oblig.all,Oblig.holds,Addr.eval,E.eval] using valid)
   have val : (s.getMem (s.getReg .x11)).toNat = block width n sum 0 := by
     rw [p, h n hn sum hs, block, if_pos (Nat.zero_le _), Nat.sub_zero]
@@ -104,16 +105,17 @@ private theorem check_block (hb : base = 0x10000 ∨ base = 0x28000) (hn : n ≤
     rw [← val,BitVec.ofNat_toNat]
     rfl
 
-private theorem skip_block (hb : base = 0x10000 ∨ base = 0x28000) (hn : n ≤ 11) (hs : sum ≤ limit base) (pos : 0 < sum)
+private theorem skip_block {im : Image} (site : CodeAt im 0x20b0 HalfDecode.code)
+    (hb : base = 0x10000 ∨ base = 0x28000) (hn : n ≤ 11) (hs : sum ≤ limit base) (pos : 0 < sum)
     (pc : s.pc = 0x20c4) (small : rank < 2^64)
     (r : s.getReg .x10 = BitVec.ofNat 64 rank) (p : s.getReg .x11 = ptr base n sum)
     (v : s.getReg .x5 = BitVec.ofNat 64 (block width n sum 0)) (le : block width n sum 0 ≤ rank) :
-    ∃ t, Steps program s 3 3 t ∧ t.pc = 0x20bc ∧
+    ∃ t, Steps im s 3 3 t ∧ t.pc = 0x20bc ∧
       t.getReg .x10 = BitVec.ofNat 64 (rank - block width n sum 0) ∧
       t.getReg .x11 = ptr base n (sum-1) ∧
       RegsPreserved [.x10,.x11] s t ∧ ∀ a, t.getMem a = s.getMem a := by
   have cap := hs.trans (limit_le base)
-  have q := symRun_sound skipPart (CodeAt.sub placed 5 3 (by decide)) s pc True.intro
+  have q := symRun_sound skipPart (CodeAt.sub site 5 3 (by decide)) s pc True.intro
   refine ⟨_,q,rfl,?_,?_,SymState.regsPreserved rfl _ _,fun _ => rfl⟩
   · change s.getReg .x10 - s.getReg .x5 = _
     rw [r,v,bv_ofNat_sub le small]
@@ -121,18 +123,19 @@ private theorem skip_block (hb : base = 0x10000 ∨ base = 0x28000) (hn : n ≤ 
     rw [sub_imm _ (BitVec.ofNat 64 8) 18446744073709551608#64 (by decide),p,ptr,ptr,bv_ofNat_sub (by omega) (by omega)]
     exact congrArg (BitVec.ofNat 64) (by omega)
 
-private theorem scan (hb : base = 0x10000 ∨ base = 0x28000) (fuel : Nat) (hn : n ≤ 11) (hs : sum ≤ limit base) (h : Table base width s)
+private theorem scan {im : Image} (site : CodeAt im 0x20b0 HalfDecode.code)
+    (hb : base = 0x10000 ∨ base = 0x28000) (fuel : Nat) (hn : n ≤ 11) (hs : sum ≤ limit base) (h : Table base width s)
     (pc : s.pc = 0x20bc) (small : rank < 2^64)
     (valid : rank < ∑ i ∈ Finset.range fuel, block width n sum i)
     (r : s.getReg .x10 = BitVec.ofNat 64 rank) (p : s.getReg .x11 = ptr base n sum) :
     let x := seek (block width n sum) fuel rank
-    ∃ t, Steps program s (5*x.1+2) (5*x.1+2) t ∧ t.pc = 0x20d0 ∧
+    ∃ t, Steps im s (5*x.1+2) (5*x.1+2) t ∧ t.pc = 0x20d0 ∧
       t.getReg .x10 = BitVec.ofNat 64 x.2 ∧ t.getReg .x11 = ptr base n (sum-x.1) ∧
       RegsPreserved [.x5,.x10,.x11] s t ∧ ∀ a, t.getMem a = s.getMem a := by
   induction fuel generalizing s sum rank with
   | zero => simp at valid
   | succ f ih =>
-    obtain ⟨u,ru,pcu,v,gu,mu⟩ := check_block hb hn hs h pc small r p
+    obtain ⟨u,ru,pcu,v,gu,mu⟩ := check_block site hb hn hs h pc small r p
     by_cases lt : rank < block width n sum 0
     · rw [if_pos lt] at pcu
       simp only [seek,if_pos lt,Nat.sub_zero]
@@ -153,7 +156,7 @@ private theorem scan (hb : base = 0x10000 ∨ base = 0x28000) (fuel : Nat) (hn :
         rw [← shift]
         dsimp only
         omega
-      obtain ⟨w,rw',pcw,rw10,rw11,gw,mw⟩ := skip_block hb hn hs pos pcu small
+      obtain ⟨w,rw',pcw,rw10,rw11,gw,mw⟩ := skip_block site hb hn hs pos pcu small
         ((gu _ (by decide)).trans r) ((gu _ (by decide)).trans p) v (by omega)
       obtain ⟨t,rt,pct,rt10,rt11,gt,mt⟩ := ih (s := w) (by omega)
         ((h.keep mu).keep mw) pcw (by omega) sub rw10 rw11
@@ -174,7 +177,8 @@ private theorem jump {counter : Word} (hk : k < 11) (h : counter = BitVec.ofNat 
   · have nz : counter ≠ 0#64 := by rw [h]; exact ofNat_ne (b := 0) (by omega) (by omega) z
     rw [if_pos (bne_iff_ne.mpr nz),loop,if_neg z]
 
-private theorem one (hb : base = 0x10000 ∨ base = 0x28000) (first : Nat)
+private theorem one {im : Image} (site : CodeAt im 0x20b0 HalfDecode.code)
+    (hb : base = 0x10000 ∨ base = 0x28000) (first : Nat)
     (hk : k < 11) (hs : sum ≤ limit base) (h : Table base width s)
     (valid : rank < ∑ i ∈ Finset.range first, block width k sum i) (small : rank < 2^64)
     (high : out+8 ≤ 0x420b0)
@@ -183,7 +187,7 @@ private theorem one (hb : base = 0x10000 ∨ base = 0x28000) (first : Nat)
     (dst : s.getReg .x13 = BitVec.ofNat 64 out) (len : s.getReg .x14 = BitVec.ofNat 64 (k+1)) :
     let x := seek (block width k sum) first rank
     x.1 ≤ sum ∧ x.2 < count width k (sum-x.1) ∧
-    ∃ t, Steps program s (10+5*x.1) (10+5*x.1) t ∧ t.pc = loop k ∧
+    ∃ t, Steps im s (10+5*x.1) (10+5*x.1) t ∧ t.pc = loop k ∧
       t.getReg .x10 = BitVec.ofNat 64 x.2 ∧ t.getReg .x11 = ptr base k (sum-x.1) ∧
       t.getReg .x13 = BitVec.ofNat 64 (out+8) ∧ t.getReg .x14 = BitVec.ofNat 64 k ∧
       RegsPreserved clobber s t ∧
@@ -196,7 +200,7 @@ private theorem one (hb : base = 0x10000 ∨ base = 0x28000) (first : Nat)
     by_contra h
     simp [block,h] at suffix
   rw [block,if_pos le] at suffix
-  have step := symRun_sound down (CodeAt.sub placed 1 2 (by decide)) s pc True.intro
+  have step := symRun_sound down (CodeAt.sub site 1 2 (by decide)) s pc True.intro
   let u := down.res.toState s
   have gu : RegsPreserved [.x11,.x28] s u := SymState.regsPreserved rfl _ _
   have mu : ∀ a, u.getMem a = s.getMem a := fun _ => rfl
@@ -206,7 +210,7 @@ private theorem one (hb : base = 0x10000 ∨ base = 0x28000) (first : Nat)
       bv_ofNat_sub (by omega) (by omega)]
     exact congrArg (BitVec.ofNat 64) (by omega)
   have initial : u.getReg .x28 = ptr base k sum := col
-  obtain ⟨w,walk,pcw,rw10,rw11,gw,mw⟩ := scan hb first (by omega) hs (h.keep mu) rfl small
+  obtain ⟨w,walk,pcw,rw10,rw11,gw,mw⟩ := scan site hb first (by omega) hs (h.keep mu) rfl small
     valid ((gu _ (by decide)).trans r) col
   have dest : w.getReg .x13 = BitVec.ofNat 64 out :=
     (gw _ (by decide)).trans ((gu _ (by decide)).trans dst)
@@ -215,9 +219,9 @@ private theorem one (hb : base = 0x10000 ∨ base = 0x28000) (first : Nat)
   have ok : accessValid (w.getReg .x13) 8 = true := by
     rw [dest]
     exact valid8 aligned (by unfold MEMORY_BYTES; omega)
-  change Steps program u (5*x.1+2) (5*x.1+2) w at walk
+  change Steps im u (5*x.1+2) (5*x.1+2) w at walk
   change w.getReg .x11 = ptr base k (sum-x.1) at rw11
-  have store := symRun_sound emit (CodeAt.sub placed 8 6 (by decide)) w pcw (by
+  have store := symRun_sound emit (CodeAt.sub site 8 6 (by decide)) w pcw (by
     simpa [Result.obligs,emit.res,Oblig.all,Oblig.holds,Addr.eval,E.eval] using ok)
   have dec : w.getReg .x14 + 18446744073709551615#64 = BitVec.ofNat 64 k := by
     rw [sub_imm _ (BitVec.ofNat 64 1) 18446744073709551615#64 (by decide),rem,bv_ofNat_sub (by omega) (by omega),
@@ -244,7 +248,8 @@ private theorem one (hb : base = 0x10000 ∨ base = 0x28000) (first : Nat)
       BitVec.toNat_ofNat]
     omega
 
-private theorem digits (hb : base = 0x10000 ∨ base = 0x28000) (n : Nat)
+private theorem digits {im : Image} (site : CodeAt im 0x20b0 HalfDecode.code)
+    (hb : base = 0x10000 ∨ base = 0x28000) (n : Nat)
     (ws : Fin n → Nat) (tail : ∀ i : Fin n, 0 < i.val → ws i = width)
     (hn : n ≤ 11) (hs : sum ≤ limit base) (h : Table base width s)
     (valid : rank < ways ws sum) (small : rank < 2^64)
@@ -252,7 +257,7 @@ private theorem digits (hb : base = 0x10000 ∨ base = 0x28000) (n : Nat)
     (aligned : out % 8 = 0) (pc : s.pc = loop n) (stride : s.getReg .x7 = 8192)
     (r : s.getReg .x10 = BitVec.ofNat 64 rank) (p : s.getReg .x11 = ptr base n sum)
     (dst : s.getReg .x13 = BitVec.ofNat 64 out) (len : s.getReg .x14 = BitVec.ofNat 64 n) :
-    ∃ t, Steps program s (10*n+5*sum) (10*n+5*sum) t ∧ t.pc = 0x20e8 ∧
+    ∃ t, Steps im s (10*n+5*sum) (10*n+5*sum) t ∧ t.pc = 0x20e8 ∧
       t.getReg .x13 = BitVec.ofNat 64 (out+8*n) ∧ t.getReg .x14 = 0 ∧
       RegsPreserved clobber s t ∧
       (∀ a : Word, a.toNat < out ∨ out+8*n ≤ a.toNat → t.getMem a = s.getMem a) ∧
@@ -271,7 +276,7 @@ private theorem digits (hb : base = 0x10000 ∨ base = 0x28000) (n : Nat)
     rw [ways_eq,by_digit,blocks tail] at valid
     let x := seek (block width k sum) (ws 0) rank
     obtain ⟨le,suffix,u,steps,pcu,u10,u11,u13,u14,gu,mu⟩ :=
-      one hb (ws 0) hn hs h valid small (by omega) aligned pc stride r p dst len
+      one site hb (ws 0) hn hs h valid small (by omega) aligned pc stride r p dst len
     have table : Table base width u := by
       intro i hi j hj
       rw [mu,if_neg]
@@ -306,6 +311,44 @@ private theorem digits (hb : base = 0x10000 ∨ base = 0x28000) (n : Nat)
 
 /-- Shared call on a valid rank. Both instructions and cycles equal the
 linear bound, including initialization and return. -/
+theorem run_at {im : Image} (site : CodeAt im 0x20b0 HalfDecode.code)
+    (base width : Nat) (hb : base = 0x10000 ∨ base = 0x28000)
+    (s : MachineState) (n sum rank out : Nat) (ws : Fin n → Nat)
+    (tail : ∀ i : Fin n, 0 < i.val → ws i = width)
+    (hn : n ≤ 11) (pos : 0 < n) (hs : sum ≤ limit base) (valid : rank < ways ws sum) (small : rank < 2^64)
+    (low : 0x42000 ≤ out) (high : out+8*n ≤ 0x420b0) (aligned : out % 8 = 0)
+    (h : Table base width s) (pc : s.pc = 0x20b0)
+    (r : s.getReg .x10 = BitVec.ofNat 64 rank) (p : s.getReg .x11 = ptr base n sum)
+    (dst : s.getReg .x13 = BitVec.ofNat 64 out) (len : s.getReg .x14 = BitVec.ofNat 64 n)
+    (ret : (s.getReg .x1).toNat % 2 = 0) :
+    ∃ t, Steps im s (10*n+5*sum+2) (10*n+5*sum+2) t ∧ t.pc = s.getReg .x1 ∧
+      t.getReg .x13 = BitVec.ofNat 64 (out+8*n) ∧ t.getReg .x14 = 0 ∧
+      (∀ i : Fin n, (t.getMem (BitVec.ofNat 64 (out+i.val*8))).toNat =
+        half ws sum rank i) ∧
+      (∀ a : Word, a.toNat < out ∨ out+8*n ≤ a.toNat → t.getMem a = s.getMem a) ∧
+      (∀ r : Reg, r ∈ [.x1,.x2,.x9,.x19,.x31] → t.getReg r = s.getReg r) := by
+  have entry := symRun_sound start (CodeAt.sub site 0 1 (by decide)) s pc True.intro
+  let u := start.res.toState s
+  have gu : RegsPreserved [.x7] s u := SymState.regsPreserved rfl _ _
+  have first : u.pc = loop n := by rw [loop,if_neg pos.ne']; rfl
+  obtain ⟨t,walk,pct,t13,t14,gt,mt,cs⟩ := digits site hb n ws tail hn hs (s := u) h valid small low high aligned first
+    rfl ((gu _ (by decide)).trans r) ((gu _ (by decide)).trans p)
+    ((gu _ (by decide)).trans dst) ((gu _ (by decide)).trans len)
+  have back := Steps.of_ret site 14 rfl t pct
+  have g := gu.trans gt (c := .x7 :: clobber) (by decide) (by decide)
+  refine ⟨_,((entry.trans walk).trans back).of_eq (by change 1+_+1 = _; omega)
+    (by change 1+_+1 = _; omega),?_,MachineState.getReg_setPC.trans t13,
+    MachineState.getReg_setPC.trans t14,cs,mt,?_⟩
+  · change t.getReg .x1 &&& ~~~1#64 = _
+    rw [g _ (by decide),Alias29.Images.FieldTree.bv_and_not_one_of_even ret]
+  · intro a ha
+    rw [MachineState.getReg_setPC]
+    apply g
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at ha
+    rcases ha with rfl|rfl|rfl|rfl|rfl <;> decide
+
+/-- Shared call on a valid rank. Both instructions and cycles equal the
+linear bound, including initialization and return. -/
 theorem run (base width : Nat) (hb : base = 0x10000 ∨ base = 0x28000)
     (s : MachineState) (n sum rank out : Nat) (ws : Fin n → Nat)
     (tail : ∀ i : Fin n, 0 < i.val → ws i = width)
@@ -320,26 +363,8 @@ theorem run (base width : Nat) (hb : base = 0x10000 ∨ base = 0x28000)
       (∀ i : Fin n, (t.getMem (BitVec.ofNat 64 (out+i.val*8))).toNat =
         half ws sum rank i) ∧
       (∀ a : Word, a.toNat < out ∨ out+8*n ≤ a.toNat → t.getMem a = s.getMem a) ∧
-      (∀ r : Reg, r ∈ [.x1,.x2,.x9,.x19,.x31] → t.getReg r = s.getReg r) := by
-  have entry := symRun_sound start (CodeAt.sub placed 0 1 (by decide)) s pc True.intro
-  let u := start.res.toState s
-  have gu : RegsPreserved [.x7] s u := SymState.regsPreserved rfl _ _
-  have first : u.pc = loop n := by rw [loop,if_neg pos.ne']; rfl
-  obtain ⟨t,walk,pct,t13,t14,gt,mt,cs⟩ := digits hb n ws tail hn hs (s := u) h valid small low high aligned first
-    rfl ((gu _ (by decide)).trans r) ((gu _ (by decide)).trans p)
-    ((gu _ (by decide)).trans dst) ((gu _ (by decide)).trans len)
-  have back := Steps.of_ret placed 14 rfl t pct
-  have g := gu.trans gt (c := .x7 :: clobber) (by decide) (by decide)
-  refine ⟨_,((entry.trans walk).trans back).of_eq (by change 1+_+1 = _; omega)
-    (by change 1+_+1 = _; omega),?_,MachineState.getReg_setPC.trans t13,
-    MachineState.getReg_setPC.trans t14,cs,mt,?_⟩
-  · change t.getReg .x1 &&& ~~~1#64 = _
-    rw [g _ (by decide),Alias29.Images.FieldTree.bv_and_not_one_of_even ret]
-  · intro a ha
-    rw [MachineState.getReg_setPC]
-    apply g
-    simp only [List.mem_cons,List.not_mem_nil,or_false] at ha
-    rcases ha with rfl|rfl|rfl|rfl|rfl <;> decide
+      (∀ r : Reg, r ∈ [.x1,.x2,.x9,.x19,.x31] → t.getReg r = s.getReg r) :=
+  run_at placed base width hb s n sum rank out ws tail hn pos hs valid small low high aligned h pc r p dst len ret
 
 def Half : Prop :=
   ∀ (base width : Nat), (base = 0x10000 ∨ base = 0x28000) →
