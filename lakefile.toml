@@ -2628,6 +2628,7 @@ globs = [
   "HT3LiveLeftComparedNodeSpan128",
   "HT3LiveLeftComparedNonroot128",
   "HT3LiveLeftComparedParent128",
+  "HT3LiveLeftComparedParentBeforeSlot128",
   "HT3LiveLeftComparedParentSpan128",
   "HT3LiveLeftComparedSlot128",
   "HT3LiveLeftComparedSlotSpan128",
