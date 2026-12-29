@@ -22,10 +22,10 @@ theorem Window.join (c : Window im base) (pc : s.pc = loc base 6)
     simp only [Result.obligs, children.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]
     exact ⟨span.load 28 (by decide) (by decide), span.load 16 (by decide) (by decide),
       span.1, span.load 24 (by decide) (by decide)⟩)
-  have ap : a.pc = loc base (if live s then 24 else 15) :=
+  have ap : a.pc = loc base (if TopSeek.live s then 24 else 15) :=
     branch 0x1048 0x1024 rfl (by decide) (by decide)
   have keep : Kept s a := kept rfl rfl
-  by_cases cur : live s = true
+  by_cases cur : TopSeek.live s = true
   · simp only [joinCost, joinPC, cur, if_true] at ap ⊢
     exact ⟨a, run, ap, keep, by rw [if_pos (by simp [cur])]; rfl, rfl, rfl, rfl, rfl, rfl⟩
   simp only [joinCost, joinPC, cur] at ap ⊢
@@ -58,7 +58,7 @@ theorem Window.first_child (c : Window im base) (pc : s.pc = loc base 6)
   have first : field s 16 = q.zeroExtend 64 := by rw [read]; exact congrArg (BitVec.zeroExtend 64) left
   have zero : field s 24 = 0 := by rw [read]; exact congrArg (BitVec.zeroExtend 64) step
   have empty : field s 28 = 0 := by rw [read]; exact congrArg (BitVec.zeroExtend 64) cur
-  have inactive : live s = false := by rw [live, empty]; rfl
+  have inactive : TopSeek.live s = false := by rw [TopSeek.live, empty]; rfl
   have lazy : batch s = false := by rw [batch, mode]; rfl
   have pos := pre.frame
   simp only [joinCost, joinPC, inactive, lazy, Bool.false_eq_true, Bool.false_or, if_false]
