@@ -4437,6 +4437,7 @@ globs = [
   "SignLogStep2752",
   "SignLogToHT22752",
   "SignLogTopBatchCode",
+  "SignLogTopBatchImage",
   "SignLogTopCallCode",
   "SignLogTopCombineCode",
   "SignLogTopEnterCode",
