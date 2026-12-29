@@ -62,3 +62,16 @@ before following the path. Induction then gives the same root of the
 opening on each side. The first two metadata records supply its selectors.
 Keep the opening sibling triples, nonce and winning marks separate
 from this comparison, since they use other storage.
+
+### Transport of ordinary row fragments
+
+For a short instruction trace starting at or before 0x6cf8, allow
+40 additional instruction positions above that address. All 195 words
+starting at 0x6a8c are shared. For an ordinary step from PC p, check
+that every possible destination q is at least 0x6a8c and less than
+0x6cfc + 4 floor(max(0,p - 0x6cf8)/4). Thus an initial upper bound
+of 0x6cf8 can increase by at most four per step. A trace of length
+at most 40 remains inside the checked window through its last fetch.
+HASH calls have a separate rule for valid arguments and one block.
+Composing the two rules adds the block and ordinary charges separately
+while preserving the prefix ending at the same state.
