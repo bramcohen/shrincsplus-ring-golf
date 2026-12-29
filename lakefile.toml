@@ -5962,6 +5962,8 @@ globs = [
   "Uniform2752ImageAbstract2",
   "Uniform2752ImageLive",
   "Uniform2752ImageLiveInstance",
+  "Uniform2752InteriorBandRoute",
+  "Uniform2752InteriorBands",
   "Uniform2752InteriorFoldBook10",
   "Uniform2752InteriorFoldBook11",
   "Uniform2752InteriorFoldBook12",
