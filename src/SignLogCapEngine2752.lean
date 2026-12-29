@@ -74,7 +74,7 @@ theorem engine_length : engine.length = 317 := by decide
 theorem engine_at : CodeAt SignerLog.image 0x4f2c engine :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-theorem seek_prefix : (engine.take 65) = TopSeek.capCode := by decide
+theorem seek_prefix : (engine.take 65) = LogHeap.Seek.words .ht2 := by decide
 
 def part (i n : Nat) := (engine.drop i).take n
 

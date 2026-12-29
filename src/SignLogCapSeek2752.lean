@@ -1,4 +1,4 @@
-import SignLogCode2752
+import SignLogHeapSeek2752
 import SignLowerSeek
 import SignLogHeadScan2752
 
@@ -8,13 +8,16 @@ indexed Scan routine at 0x3c18. Every shared step lemma whose blocks
 avoid word 38 is restated here over the capped words; see
 docs/reduction/SignLogCapSearch2752.md. -/
 
-namespace Alias29.U2752.TopSeek
+namespace Alias29.U2752.LogHeap.Seek
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1600000
+
+open TopSeek
+open Signer.Scan.Attached (Layer)
 
 def capCode : List (BitVec 32) := middleCode.set 38 0xc55fe0ef
 
@@ -23,95 +26,13 @@ theorem capCode_at : CodeAt SignerLog.image 0x4f2c capCode :=
 
 theorem capCode_length : capCode.length = 65 := by decide
 
-def CapShared (im : Image) (base : Word) : Prop := CodeAt im base capCode
+theorem capCode_words : capCode = words .ht2 := rfl
 
 variable {im : Image} {base : Word} {i n : Nat} {r : Result} {s t u : MachineState}
   {xs : List (BitVec 32)}
 
-theorem CapShared.segment (c : CapShared im base)
-    (run : symRun {} xs 0x1000 n = some r)
-    (indep : allPcIndep xs = true) (bound : i+n ≤ 65)
-    (same : (capCode.drop i).take n = xs)
-    (pc : s.pc = loc base i) (valid : r.obligs s) :
-    Steps im s r.steps r.cycles (out base i r s) := by
-  have at_ : CodeAt im (loc base i) xs := by
-    rw [← same]
-    exact CodeAt.sub c i n (capCode_length ▸ bound)
-  exact symRun_reloc run indep at_ s pc valid
-
--- copied from TopSeekDispatch
-theorem CapShared.join (c : CapShared im base) (pc : s.pc = loc base 6)
-    (span : Span (s.getReg .x4) 64) :
-    ∃ t, Steps im s (joinCost s) (joinCost s) t ∧ t.pc = loc base (joinPC s) ∧
-      Children s t := by
-  let a := out base 6 children.res s
-  have run : Steps im s 9 9 a := c.segment children rfl (by decide) rfl pc (by
-    simp only [Result.obligs, children.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]
-    exact ⟨span.load 28 (by decide) (by decide), span.load 16 (by decide) (by decide),
-      span.1, span.load 24 (by decide) (by decide)⟩)
-  have ap : a.pc = loc base (if live s then 24 else 15) :=
-    branch 0x1048 0x1024 rfl (by decide) (by decide)
-  have keep : Kept s a := kept rfl rfl
-  by_cases cur : live s = true
-  · simp only [joinCost, joinPC, cur, if_true] at ap ⊢
-    exact ⟨a, run, ap, keep, by rw [if_pos (by simp [cur])]; rfl, rfl, rfl, rfl, rfl, rfl⟩
-  simp only [joinCost, joinPC, cur] at ap ⊢
-  let b := out base 15 batchTest.res a
-  have test : Steps im a 1 1 b := c.segment batchTest rfl (by decide) rfl ap trivial
-  have bp : b.pc = loc base (if batch s then 55 else 16) :=
-    branch 0x10a0 0x1004 rfl (by decide) (by decide)
-  have preserve : Kept s b := keep.trans (kept rfl rfl)
-  by_cases mode : batch s = true
-  · simp only [mode, if_true] at bp ⊢
-    exact ⟨b, run.trans test, bp, preserve, by rw [if_pos (by simp [mode])]; rfl,
-      rfl, rfl, rfl, rfl, rfl⟩
-  simp only [mode] at bp ⊢
-  have child := c.segment descend rfl (by decide) rfl bp trivial
-  refine ⟨_, (run.trans test).trans child, dest (x := 0xfc0) rfl (by decide),
-    preserve.trans (kept rfl rfl), ?_, rfl, rfl, rfl, rfl, rfl⟩
-  rw [if_neg (by simp [cur, mode])]
-  rfl
-
-theorem CapShared.first_child (c : CapShared im base) (pc : s.pc = loc base 6)
-    {p : Word} {q : BitVec 32} (ptr : s.getReg .x4 = p)
-    (mode : s.getReg .x7 = 0) (span : Span p 64) (left : s.getWord32 (p + 16) = q)
-    (step : s.getWord32 (p + 24) = 0) (cur : s.getWord32 (p + 28) = 0) :
-    ∃ t, Steps im s 12 12 t ∧ t.pc = base ∧ t.getReg .x4 = q.zeroExtend 64 ∧ Kept s t := by
-  obtain ⟨t, run, next, pre⟩ := c.join pc (by rw [ptr]; exact span)
-  have read (off : Nat) : field s off =
-      (s.getWord32 (p + BitVec.ofNat 64 off)).zeroExtend 64 := by
-    rw [field, ptr, word_eq_getWord32 span.1]
-  have first : field s 16 = q.zeroExtend 64 := by rw [read]; exact congrArg (BitVec.zeroExtend 64) left
-  have zero : field s 24 = 0 := by rw [read]; exact congrArg (BitVec.zeroExtend 64) step
-  have empty : field s 28 = 0 := by rw [read]; exact congrArg (BitVec.zeroExtend 64) cur
-  have inactive : live s = false := by rw [live, empty]; rfl
-  have lazy : batch s = false := by rw [batch, mode]; rfl
-  have pos := pre.frame
-  simp only [joinCost, joinPC, inactive, lazy, Bool.false_eq_true, Bool.false_or, if_false]
-    at run next pos
-  rw [draw, first, zero, show offset 0 = 0#64 from rfl, BitVec.add_zero] at pos
-  rw [loc, Nat.mul_zero, BitVec.add_zero] at next
-  exact ⟨t, run, next, pos, pre.toKept⟩
-
-theorem CapShared.initial_root (c : CapShared im base) (pc : s.pc = base)
-    {p : Word} {q : BitVec 32} (ptr : s.getReg .x4 = p) (ref : s.getReg .x6 = p)
-    (mode : s.getReg .x7 = 0) (span : Span p 64) (left : s.getWord32 (p + 16) = q)
-    (step : s.getWord32 (p + 24) = 0) (cur : s.getWord32 (p + 28) = 0) :
-    ∃ t, Steps im s 13 13 t ∧ t.pc = base ∧ t.getReg .x4 = q.zeroExtend 64 ∧ Kept s t := by
-  let a := out base 0 rootTest.res s
-  have start : Steps im s 1 1 a := c.segment rootTest rfl (by decide) rfl
-    (by rw [loc, Nat.mul_zero, BitVec.add_zero]; exact pc) trivial
-  have here : a.pc = loc base (if root s then 6 else 1) :=
-    branch 0x1018 0x1004 rfl (by decide) (by decide)
-  have atRoot : root s = true := by rw [root, ptr, ref, beq_self_eq_true]
-  rw [if_pos atRoot] at here
-  have frame : a.getReg .x4 = p := ptr
-  have keep : Kept s a := kept rfl rfl
-  obtain ⟨t,run,next,pos,after⟩ := c.first_child here frame mode span left step cur
-  exact ⟨t,start.trans run,next,pos,keep.trans after⟩
-
 -- copied from TopSeekRows
-theorem CapShared.resume (c : CapShared im base) (pc : s.pc = loc base 18)
+theorem Window.resume (c : Window im base) (pc : s.pc = loc base 18)
     (child : Span (s.getReg .x4) 64) (par : Span (field s 20) 64)
     (sibling : Span (s.getReg .x4 ^^^ 64) 64) :
     ∃ t, Steps im s 6 6 t ∧ t.pc = loc base 24 ∧ Kept s t ∧
@@ -120,17 +41,17 @@ theorem CapShared.resume (c : CapShared im base) (pc : s.pc = loc base 18)
       t.getReg .x13 = word s (field s 20) 24 ∧
       t.getReg .x14 = side (word s (field s 20) 24) ∧
       t.getReg .x16 = first s (s.getReg .x4 ^^^ 64) := by
-  have run := c.segment parent rfl (by decide) rfl pc (by
+  have run := c.segment parent rfl (by decide) (fun l => by cases l <;> rfl) pc (by
     simp only [Result.obligs, parent.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]
     exact ⟨sibling.1, sibling.load 0 (by decide) (by decide),
       par.1, par.load 24 (by decide) (by decide), child.1, child.load 20 (by decide) (by decide)⟩)
   exact ⟨_, run, dest (x := 0x1018) rfl (by decide), kept rfl rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-theorem CapShared.range (c : CapShared im base) (pc : s.pc = loc base 24)
+theorem Window.range (c : Window im base) (pc : s.pc = loc base 24)
     (p : Span (s.getReg .x8) 64) (d : Span (s.getReg .x9) 64) :
     ∃ t, Steps im s (rowCost s) (rowCost s) t ∧ t.pc = loc base (rowPC s) ∧ Range s t := by
   let a := out base 24 starts.res s
-  have run : Steps im s 9 9 a := c.segment starts rfl (by decide) rfl pc (by
+  have run : Steps im s 9 9 a := c.segment starts rfl (by decide) (fun l => by cases l <;> rfl) pc (by
     simp only [Result.obligs, starts.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]
     exact ⟨p.1, p.load 0 (by decide) (by decide), d.1, d.load 0 (by decide) (by decide)⟩)
   have ap : a.pc = loc base (if s.getReg .x7 == 0 then 38 else 33) :=
@@ -145,7 +66,7 @@ theorem CapShared.range (c : CapShared im base) (pc : s.pc = loc base 24)
   have mode : batch s = true := bne_iff_ne.mpr h
   rw [if_neg (mt beq_iff_eq.mp h)] at ap
   let b := out base 33 checkDraw.res a
-  have check : Steps im a 2 2 b := c.segment checkDraw rfl (by decide) rfl ap (by
+  have check : Steps im a 2 2 b := c.segment checkDraw rfl (by decide) (fun l => by cases l <;> rfl) ap (by
     simp only [Result.obligs, checkDraw.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]
     exact ⟨d.1, d.load 44 (by decide) (by decide)⟩)
   have bp : b.pc = loc base (if long s then 51 else 35) :=
@@ -159,7 +80,7 @@ theorem CapShared.range (c : CapShared im base) (pc : s.pc = loc base 24)
     rfl
   rw [if_neg big] at bp
   let u := out base 35 checkEnd.res b
-  have cmp : Steps im b 2 2 u := c.segment checkEnd rfl (by decide) rfl bp (by
+  have cmp : Steps im b 2 2 u := c.segment checkEnd rfl (by decide) (fun l => by cases l <;> rfl) bp (by
     simp only [Result.obligs, checkEnd.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]
     exact ⟨p.1, p.load 44 (by decide) (by decide)⟩)
   have up : u.pc = loc base (if within s then 38 else 37) :=
@@ -174,7 +95,7 @@ theorem CapShared.range (c : CapShared im base) (pc : s.pc = loc base 24)
       Bool.false_eq_true, if_false]
     rfl
   rw [if_neg ok] at up ⊢
-  have last := c.segment clip rfl (by decide) rfl up trivial
+  have last := c.segment clip rfl (by decide) (fun l => by cases l <;> rfl) up trivial
   refine ⟨_, ((run.trans check).trans cmp).trans last, dest (x := 0x1004) rfl (by decide),
     ⟨keepU.trans (kept rfl rfl),rfl,rfl,rfl,rfl,rfl⟩, rfl,rfl,?_⟩
   rw [clipped, if_pos (by simp [mode, small, Bool.eq_false_iff.mpr ok])]
@@ -185,34 +106,34 @@ private theorem tested (base : Word) (s : MachineState) :
     (out base 39 exhausted.res s).pc = loc base (if past s then 51 else 40) :=
   branch 0x1030 0x1004 rfl (by decide) (by decide)
 
-theorem CapShared.exhaust (c : CapShared im base) (pc : s.pc = loc base 39)
+theorem Window.exhaust (c : Window im base) (pc : s.pc = loc base 39)
     (stop : past s = true) :
     ∃ t, Steps im s 1 1 t ∧ t.pc = loc base 51 ∧ Cursor s t := by
-  have run := c.segment exhausted rfl (by decide) rfl pc trivial
+  have run := c.segment exhausted rfl (by decide) (fun l => by cases l <;> rfl) pc trivial
   have next := tested base s
   rw [if_pos stop] at next
   exact ⟨_, run, next, kept rfl rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-theorem CapShared.compare (c : CapShared im base) (pc : s.pc = loc base 39)
+theorem Window.compare (c : Window im base) (pc : s.pc = loc base 39)
     (more : (s.getReg .x16).ult (s.getReg .x22) = true) (valid : Span (s.getReg .x16) 32) :
     ∃ t, Steps im s 4 4 t ∧
       t.pc = loc base (if s.getReg .x21 != label s (s.getReg .x16) then 39 else 43) ∧
       Cursor s t ∧ t.getReg .x16 = s.getReg .x16 + 32 := by
-  have run := c.segment exhausted rfl (by decide) rfl pc trivial
+  have run := c.segment exhausted rfl (by decide) (fun l => by cases l <;> rfl) pc trivial
   have next := tested base s
   rw [if_neg (by rw [past, more]; decide)] at next
-  have read := c.segment compareLabel rfl (by decide) rfl next (by
+  have read := c.segment compareLabel rfl (by decide) (fun l => by cases l <;> rfl) next (by
     simp only [Result.obligs, compareLabel.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]
     exact ⟨valid.1, valid.load 24 (by decide) (by decide)⟩)
   have keep : Kept s (out base 39 exhausted.res s) := kept rfl rfl
   exact ⟨_, run.trans read, branch 0xffc 0x100c rfl (by decide) (by decide),
     ⟨keep.trans (kept rfl rfl), rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl⟩
 
-theorem CapShared.advance (c : CapShared im base) (pc : s.pc = loc base 51)
+theorem Window.advance (c : Window im base) (pc : s.pc = loc base 51)
     (valid : Span (s.getReg .x4) 64) :
     ∃ t, Steps im s 4 4 t ∧ t.pc = base ∧ Write s t (incWord s) ∧
       t.getReg .x13 = s.getReg .x13 + 1 := by
-  have run := c.segment increment rfl (by decide) rfl pc (by
+  have run := c.segment increment rfl (by decide) (fun l => by cases l <;> rfl) pc (by
     simp only [Result.obligs, increment.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]
     exact ⟨valid.load 28 (by decide) (by decide), valid.1, valid.load 24 (by decide) (by decide)⟩)
   have back : (out base 51 increment.res s).pc = loc base 0 := dest (x := 0xf34) rfl (by decide)
@@ -224,7 +145,7 @@ theorem CapShared.advance (c : CapShared im base) (pc : s.pc = loc base 51)
   · rw [mem, if_pos rfl]
   · intro a ne; rw [mem, if_neg ne]
 
-private theorem Cursor.write {w : Word} (a : Cursor s t) (b : Write t u w) :
+private theorem cursorWrite {w : Word} (a : Cursor s t) (b : Write t u w) :
     Write s u w := by
   have addr : stateAddr t = stateAddr s := congrArg (· + 24) a.frame
   refine ⟨a.regs.trans b.regs (fun _ h => h) (fun _ h => h), b.frame.trans a.frame,
@@ -233,7 +154,7 @@ private theorem Cursor.write {w : Word} (a : Cursor s t) (b : Write t u w) :
   rw [b.keep _ (by rw [addr]; exact h), MachineState.getMem, a.mem]
   rfl
 
-theorem CapShared.skip (c : CapShared im base) (pc : s.pc = loc base 39) {n : Nat} (no : Skipped s n) :
+theorem Window.skip (c : Window im base) (pc : s.pc = loc base 39) {n : Nat} (no : Skipped s n) :
     ∃ t, Steps im s (4*n) (4*n) t ∧ t.pc = loc base 39 ∧ Cursor s t ∧
       t.getReg .x16 = slot s n := by
   induction n with
@@ -254,7 +175,7 @@ theorem CapShared.skip (c : CapShared im base) (pc : s.pc = loc base 39) {n : Na
     rw [inc, pos, slot, slot, Nat.mul_succ, BitVec.ofNat_add, BitVec.add_assoc]
     rfl
 
-theorem CapShared.found (c : CapShared im base)
+theorem Window.found (c : Window im base)
     {j : Nat} (choosePair : Matched im base j) (pc : s.pc = loc base 39)
     (valid : Span (s.getReg .x4) 64) {n : Nat} (no : Skipped s n)
     (present : Present s n) (eq : s.getReg .x21 = label s (slot s n)) :
@@ -273,11 +194,11 @@ theorem CapShared.found (c : CapShared im base)
   obtain ⟨t, choose, destPC, write, left, right⟩ := choosePair next (by rw [both.frame]; exact valid)
   rw [pos] at inc
   rw [both.side, both.draw, inc, BitVec.add_sub_cancel] at left right
-  have stored := both.write write
+  have stored := cursorWrite both write
   rw [savedWord, stateAddr, both.frame, inc, MachineState.getMem, both.mem] at stored
   exact ⟨t, (run.trans test).trans choose, destPC, stored, left, right⟩
 
-theorem CapShared.exhausted_range (c : CapShared im base) (pc : s.pc = loc base 39)
+theorem Window.exhausted_range (c : Window im base) (pc : s.pc = loc base 39)
     (valid : Span (s.getReg .x4) 64) {n : Nat} (no : Skipped s n)
     (endOfRow : (slot s n).ult (s.getReg .x22) = false) :
     ∃ t, Steps im s (4*n+5) (4*n+5) t ∧ t.pc = base ∧ Write s t (incWord s) ∧
@@ -286,12 +207,12 @@ theorem CapShared.exhausted_range (c : CapShared im base) (pc : s.pc = loc base 
   obtain ⟨v, test, next, b⟩ := c.exhaust here (by rw [past, pos, a.limit, endOfRow]; rfl)
   have both := a.trans b
   obtain ⟨t, step, destPC, write, inc⟩ := c.advance next (by rw [both.frame]; exact valid)
-  have stored := both.write write
+  have stored := cursorWrite both write
   rw [incWord, stateAddr, both.frame, both.step, MachineState.getMem, both.mem] at stored
   rw [both.step] at inc
   exact ⟨t, (run.trans test).trans step, destPC, stored, inc⟩
 
-theorem CapShared.partners (c : CapShared im base)
+theorem Window.partners (c : Window im base)
     {j : Nat} (choosePair : Matched im base j) (pc : s.pc = loc base 39)
     (frame : Span (s.getReg .x4) 64) (n : Nat) (space : Span (s.getReg .x16) (32*n))
     (endOfRow : (s.getReg .x22).toNat = (s.getReg .x16).toNat + 32*n) :
@@ -324,48 +245,20 @@ theorem CapShared.partners (c : CapShared im base)
 
 open LowerSeek (fullIndex matchedIndex)
 
-/-- The lower seek dispatch on the capped words, as in `LowerSeek.Site.seek`. -/
-theorem CapShared.seek (c : CapShared im base) (ne : base ≠ 0x3954) (pc : s.pc = base)
-    (span : Span (s.getReg .x4) 64) :
-    ∃ t, Steps im s (seekCost s) (seekCost s) t ∧ t.pc = loc base (LowerSeek.seekPC base s) ∧
-      t.getReg .x4 = s.getReg .x4 ∧ Kept s t := by
-  let a := out base 0 rootTest.res s
-  have start : Steps im s 1 1 a := c.segment rootTest rfl (by decide) rfl
-    (by rw [loc,Nat.mul_zero,BitVec.add_zero]; exact pc) trivial
-  have ap : a.pc = loc base (if root s then 6 else 1) :=
-    branch 0x1018 0x1004 rfl (by decide) (by decide)
-  have ka : Kept s a := kept rfl rfl
-  by_cases hr : root s = true
-  · simp only [seekCost,LowerSeek.seekPC,hr,if_true] at ap ⊢
-    exact ⟨a,start,ap,rfl,ka⟩
-  simp only [seekCost,LowerSeek.seekPC,if_neg hr,fullIndex,if_neg ne] at ap ⊢
-  let b := out base 1 LowerSeek.room.res a
-  have test : Steps im a 3 3 b := c.segment LowerSeek.room rfl (by decide) rfl ap (by
-    simp only [Result.obligs,LowerSeek.room.res,Oblig.all,Oblig.holds,Addr.eval,E.eval]
-    exact ⟨span.load 8 (by decide) (by decide),span.1,span.load 4 (by decide) (by decide)⟩)
-  have bp : b.pc = loc base (if full s then 175 else 4) :=
-    branch 0x12b8 0x100c (by
-      simp only [LowerSeek.room.res,E.eval,CmpOp.eval,UnOp.eval,LoadKind.fromWord,
-        full,field,word,show alignToDword (BitVec.ofNat 64 4) = 0#64 from rfl,BitVec.add_zero]
-      rfl) (by decide) (by decide)
-  have kb : Kept s b := ka.trans (kept rfl rfl)
-  by_cases hf : full s = true
-  · rw [if_pos hf] at bp
-    rw [if_pos hf,if_pos hf]
-    exact ⟨b,start.trans test,bp,rfl,kb⟩
-  rw [if_neg hf] at bp
-  rw [if_neg hf,if_neg hf]
-  have last := c.segment tipTest rfl (by decide) rfl bp (by
-    simp only [Result.obligs,tipTest.res,Oblig.all,Oblig.holds,Addr.eval,E.eval]
-    exact ⟨span.1,span.load 16 (by decide) (by decide)⟩)
-  exact ⟨_,(start.trans test).trans last,branch 0x10f4 0x1008 rfl (by decide) (by decide),
-    rfl,kb.trans (kept rfl rfl)⟩
-
-/-- Saving the cursor and ordering the pair, as in `LowerSeek.Site.matched`. -/
-theorem CapShared.matched (c : CapShared im base) : Matched im base 115 := by
+/-- Saving the cursor and ordering the pair, as in `LowerSeek.Site.matched`,
+for the two layers with the longer tip. -/
+theorem matchedMid {l : Layer} (mid : l ≠ .ht0) (c : CodeAt im base (words l)) :
+    Matched im base 115 := by
+  have win : Window im base := ⟨l,c⟩
+  have len : (words l).length = 65 := by cases l <;> rfl
+  have sl (i n : Nat) (fit : i+n ≤ 65)
+      (e : ∀ l : Layer, l ≠ .ht0 → ((words l).drop i).take n = LowerSeek.slice i n) :
+      CodeAt im (loc base i) (LowerSeek.slice i n) := by
+    rw [← e l mid]
+    exact CodeAt.sub c i n (by omega)
   intro s pc valid
   let a := out base 43 putCursor.res s
-  have saved : Steps im s 2 2 a := c.segment putCursor rfl (by decide) rfl pc (by
+  have saved : Steps im s 2 2 a := win.segment putCursor rfl (by decide) (fun l => by cases l <;> rfl) pc (by
     simp only [Result.obligs,putCursor.res,Oblig.all,Oblig.holds,Addr.eval,E.eval]
     exact ⟨valid.1,valid.load 28 (by decide) (by decide)⟩)
   have ap : a.pc = loc base (if s.getReg .x14 != 0 then 48 else 45) :=
@@ -384,27 +277,29 @@ theorem CapShared.matched (c : CapShared im base) : Matched im base 115 := by
   by_cases side : (s.getReg .x14 != 0) = true
   · rw [if_pos side] at ap
     rw [if_pos side,if_pos side]
-    have choice := c.segment LowerSeek.right rfl (by decide) rfl ap trivial
+    have choice := symRun_reloc LowerSeek.right rfl (sl 48 3 (by decide)
+      (fun l h => by cases l <;> first | rfl | exact absurd rfl h)) _ ap trivial
     exact ⟨_,saved.trans choice,dest (x := 0x110c) rfl (by decide),
       carry _ (kept rfl rfl) rfl,minus,rfl⟩
   · rw [if_neg side] at ap
     rw [if_neg side,if_neg side]
-    have choice := c.segment LowerSeek.left rfl (by decide) rfl ap trivial
+    have choice := symRun_reloc LowerSeek.left rfl (sl 45 3 (by decide)
+      (fun l h => by cases l <;> first | rfl | exact absurd rfl h)) _ ap trivial
     exact ⟨_,saved.trans choice,dest (x := 0x1118) rfl (by decide),
       carry _ (kept rfl rfl) rfl,rfl,minus⟩
 
 
 /-- Word 38 of the capped HT2 seek calls the indexed Scan routine. -/
-theorem capCall (c : CapShared im 0x4f2c) (pc : s.pc = 0x4fc4) :
+theorem capCall (c : CodeAt im 0x4f2c (words .ht2)) (pc : s.pc = 0x4fc4) :
     Steps im s 1 1 ((s.setReg .x1 0x4fc8).setPC 0x3c18) := by
   refine LogHeads.Append.one (m := .jal .x1 (0x3c18 - 0x4fc4))
-    (CodeAt.fetch_at c 38 _ rfl s (by rw [pc]; rfl)) rfl rfl ?_
+    (c.fetch_at 38 _ rfl s (by rw [pc]; rfl)) rfl rfl ?_
   rw [Micro.exec,pc]
   rfl
 
 /-- Below the root the routine only reads the label and returns to word 39,
 so the call costs three instructions more than the old label read. -/
-theorem capLabel (c : CapShared im 0x4f2c) (site : LogHeads.Scan.Placed im)
+theorem capLabel (c : CodeAt im 0x4f2c (words .ht2)) (site : LogHeads.Scan.Placed im)
     (pc : s.pc = 0x4fc4) (valid : accessValid (s.getReg .x20 + 24) 4 = true)
     (deep : s.getReg .x4 ≠ s.getReg .x6) :
     Steps im s 4 4
@@ -415,21 +310,18 @@ theorem capLabel (c : CapShared im 0x4f2c) (site : LogHeads.Scan.Placed im)
   exact call.trans ret
 
 #print axioms capCode_at
+#print axioms capCode_length
+#print axioms capCode_words
+#print axioms Window.resume
+#print axioms Window.range
+#print axioms Window.exhaust
+#print axioms Window.compare
+#print axioms Window.advance
+#print axioms Window.skip
+#print axioms Window.found
+#print axioms Window.exhausted_range
+#print axioms Window.partners
+#print axioms matchedMid
 #print axioms capCall
 #print axioms capLabel
-#print axioms CapShared.segment
-#print axioms CapShared.join
-#print axioms CapShared.first_child
-#print axioms CapShared.initial_root
-#print axioms CapShared.resume
-#print axioms CapShared.range
-#print axioms CapShared.exhaust
-#print axioms CapShared.compare
-#print axioms CapShared.advance
-#print axioms CapShared.skip
-#print axioms CapShared.found
-#print axioms CapShared.exhausted_range
-#print axioms CapShared.partners
-#print axioms CapShared.seek
-#print axioms CapShared.matched
-end Alias29.U2752.TopSeek
+end Alias29.U2752.LogHeap.Seek
