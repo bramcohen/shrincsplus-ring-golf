@@ -2178,6 +2178,7 @@ globs = [
   "HT3LaunchGroupRecords2752",
   "HT3LaunchGroupSide2752",
   "HT3LaunchGroupTip2752",
+  "HT3LaunchImageCalls",
   "HT3LaunchInsert1282752",
   "HT3LaunchInsert2752",
   "HT3LaunchInsertBound2752",
