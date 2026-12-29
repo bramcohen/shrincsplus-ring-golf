@@ -204,3 +204,13 @@ later test preserves every equality already established. Off-packet
 words also survive each hash call. Iterate this argument downward from
 the column's maximum serial to its base, taking a unary call exactly
 when the current serial exceeds the base. The last test pair is included.
+
+### Accesses to the preceding row
+
+For column i of a non-seed row j the two source indices are
+2i modulo 2,049 and (2i+1) modulo 2,049. If the next width is
+2,049, the residues are in range immediately. Otherwise the next
+width is twice the current width, so 2i+1 is strictly smaller.
+The three loads from each index read offsets 0, 8, 16 of its
+32-byte record. Compare these six words and x3 at entry to the
+pair call. The fourth limb of each record is immaterial.

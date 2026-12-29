@@ -22,7 +22,7 @@ private theorem norm {z : Nat} (lt : z < 4098) : reduce (w z) = w (z%2049) := by
 private theorem first (hp : s.pc = pc 119) (m : s.getReg .x23 = 2049#64) :
     ∃ t k, Steps image s k k t ∧ k ≤ 3 ∧ t.pc = pc 122 ∧
       t.getReg .x6 = reduce (s.getReg .x22 <<< (1:Nat)) ∧
-      t.getReg .x4 = s.getReg .x4 ∧ Hold s t := by
+      t.getReg .x4 = s.getReg .x4 ∧ Hold s t ∧ t.mem = s.mem ∧ t.getReg .x3 = s.getReg .x3 := by
   have a := symRun_sound left (here 119 2 (by decide)) s hp True.intro
   have p : (left.res.toState s).pc =
       if (s.getReg .x22 <<< (1:Nat)).ult (s.getReg .x23) then pc 122 else pc 121 := rfl
@@ -31,11 +31,11 @@ private theorem first (hp : s.pc = pc 119) (m : s.getReg .x23 = 2049#64) :
   split
   next e =>
     rw [if_pos e] at p
-    exact ⟨_,_,a,by decide,p,rfl,rfl,SymState.regsPreserved rfl _ _,fun _ _ => rfl⟩
+    exact ⟨_,_,a,by decide,p,rfl,rfl,⟨SymState.regsPreserved rfl _ _,fun _ _ => rfl⟩,rfl,rfl⟩
   next e =>
     rw [if_neg e] at p
     have d := symRun_sound cutLeft (here 121 1 (by decide)) _ p True.intro
-    refine ⟨_,_,a.trans d,by decide,rfl,?_,rfl,?_,fun _ _ => rfl⟩
+    refine ⟨_,_,a.trans d,by decide,rfl,?_,rfl,⟨?_,fun _ _ => rfl⟩,rfl,rfl⟩
     · change (s.getReg .x22 <<< (1:Nat)) - s.getReg .x23 = _
       rw [m]
     · intro r hr
@@ -44,7 +44,7 @@ private theorem first (hp : s.pc = pc 119) (m : s.getReg .x23 = 2049#64) :
 private theorem second (hp : s.pc = pc 122) (m : s.getReg .x23 = 2049#64) :
     ∃ t k, Steps image s k k t ∧ k ≤ 3 ∧ t.pc = pc 125 ∧
       t.getReg .x7 = reduce (s.getReg .x6 + 1) ∧ t.getReg .x6 = s.getReg .x6 ∧
-      t.getReg .x4 = s.getReg .x4 ∧ Hold s t := by
+      t.getReg .x4 = s.getReg .x4 ∧ Hold s t ∧ t.mem = s.mem ∧ t.getReg .x3 = s.getReg .x3 := by
   have a := symRun_sound right (here 122 2 (by decide)) s hp True.intro
   have p : (right.res.toState s).pc =
       if (s.getReg .x6 + 1).ult (s.getReg .x23) then pc 125 else pc 124 := rfl
@@ -53,22 +53,35 @@ private theorem second (hp : s.pc = pc 122) (m : s.getReg .x23 = 2049#64) :
   split
   next e =>
     rw [if_pos e] at p
-    exact ⟨_,_,a,by decide,p,rfl,rfl,rfl,SymState.regsPreserved rfl _ _,fun _ _ => rfl⟩
+    exact ⟨_,_,a,by decide,p,rfl,rfl,rfl,⟨SymState.regsPreserved rfl _ _,fun _ _ => rfl⟩,rfl,rfl⟩
   next e =>
     rw [if_neg e] at p
     have d := symRun_sound cutRight (here 124 1 (by decide)) _ p True.intro
-    refine ⟨_,_,a.trans d,by decide,rfl,?_,rfl,rfl,?_,fun _ _ => rfl⟩
+    refine ⟨_,_,a.trans d,by decide,rfl,?_,rfl,rfl,⟨?_,fun _ _ => rfl⟩,rfl,rfl⟩
     · change (s.getReg .x6 + 1) - s.getReg .x23 = _
       rw [m]
     · intro r hr
       cases r <;> first | exact absurd hr (by decide) | rfl
 
-theorem children (hp : s.pc = pc 119) (m : s.getReg .x23 = 2049#64)
+
+def source (p : Word) (i : ℕ) := p + (w i <<< (5:Nat))
+
+structure Gathered (i : ℕ) (s t : MachineState) : Prop where
+  mem : t.mem = s.mem
+  radix : t.getReg .x3 = s.getReg .x3
+  r13 : t.getReg .x13 = s.getMem (source (s.getReg .x19) (2*i%2049))
+  r14 : t.getReg .x14 = s.getMem (source (s.getReg .x19) (2*i%2049) + 8)
+  r15 : t.getReg .x15 = s.getMem (source (s.getReg .x19) (2*i%2049) + 16)
+  r16 : t.getReg .x16 = s.getMem (source (s.getReg .x19) ((2*i+1)%2049))
+  r17 : t.getReg .x17 = s.getMem (source (s.getReg .x19) ((2*i+1)%2049) + 8)
+  r18 : t.getReg .x18 = s.getMem (source (s.getReg .x19) ((2*i+1)%2049) + 16)
+
+theorem children_exact (hp : s.pc = pc 119) (m : s.getReg .x23 = 2049#64)
     (src : Buffer (s.getReg .x19)) {i : Nat} (hi : i < 2049) (ix : s.getReg .x22 = w i) :
     ∃ t k, Steps image s k k t ∧ k ≤ 17 ∧ t.pc = pc 136 ∧
-      t.getReg .x4 = s.getReg .x4 ∧ t.getReg .x28 = s.getReg .x4 + s.getReg .x24 ∧ Hold s t := by
-  obtain ⟨u,ka,a,la,pu,l,xu,au⟩ := first hp m
-  obtain ⟨v,kd,d,ld,pv,r,f,xv,av⟩ := second pu ((au.reg _ (by decide)).trans m)
+      t.getReg .x4 = s.getReg .x4 ∧ t.getReg .x28 = s.getReg .x4 + s.getReg .x24 ∧ Hold s t ∧ Gathered i s t := by
+  obtain ⟨u,ka,a,la,pu,l,xu,au,mu,ru⟩ := first hp m
+  obtain ⟨v,kd,d,ld,pv,r,f,xv,av,mv,rv⟩ := second pu ((au.reg _ (by decide)).trans m)
   have hold := au.trans av
   have lo : v.getReg .x6 = w (2*i%2049) := by
     rw [f,l,ix,w_shl,pow_one,Nat.mul_comm,norm (by omega)]
@@ -83,9 +96,22 @@ theorem children (hp : s.pc = pc 119) (m : s.getReg .x23 = 2049#64)
     repeat' first | apply And.intro | exact (src'.room (by omega)).valid _ (by decide) (by decide))
   have last : Steps image v 11 11 (gather.res.toState v) := g
   refine ⟨_,_,(a.trans d).trans last,by omega,rfl,xv.trans xu,?_,hold.trans
-    ⟨SymState.regsPreserved rfl _ _,fun _ _ => rfl⟩⟩
-  change v.getReg .x4 + v.getReg .x24 = _
-  rw [xv,xu,hold.reg _ (by decide)]
+    ⟨SymState.regsPreserved rfl _ _,fun _ _ => rfl⟩,?_⟩
+  · change v.getReg .x4 + v.getReg .x24 = _
+    rw [xv,xu,hold.reg _ (by decide)]
+
+  · have mem : v.mem = s.mem := mv.trans mu
+    have fixed (x : Word) : s.getMem x = v.getMem x := congrFun mem.symm x
+    refine ⟨mem,rv.trans ru,?_,?_,?_,?_,?_,?_⟩
+    all_goals rw [fixed,source,← hold.reg .x19 (by decide)]
+    all_goals first | rw [← lo]; rfl | rw [← hi']; rfl
+
+theorem children (hp : s.pc = pc 119) (m : s.getReg .x23 = 2049#64)
+    (src : Buffer (s.getReg .x19)) {i : Nat} (hi : i < 2049) (ix : s.getReg .x22 = w i) :
+    ∃ t k, Steps image s k k t ∧ k ≤ 17 ∧ t.pc = pc 136 ∧
+      t.getReg .x4 = s.getReg .x4 ∧ t.getReg .x28 = s.getReg .x4 + s.getReg .x24 ∧ Hold s t := by
+  obtain ⟨t,k,path,bound,last,base,serial,hold,_⟩ := children_exact hp m src hi ix
+  exact ⟨t,k,path,bound,last,base,serial,hold⟩
 
 theorem body (h : Hash) (hp : s.pc = pc 91) (p : Port s) (m : s.getReg .x23 = 2049#64)
     (src : Buffer (s.getReg .x19)) (slot : Room (s.getReg .x30))
@@ -126,6 +152,7 @@ theorem body (h : Hash) (hp : s.pc = pc 91) (p : Port s) (m : s.getReg .x23 = 20
 #print axioms norm
 #print axioms first
 #print axioms second
+#print axioms children_exact
 #print axioms children
 #print axioms body
 end Alias29.U2752.Signer.Scan.RingRows.LogCharge
