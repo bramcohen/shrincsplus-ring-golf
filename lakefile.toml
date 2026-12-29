@@ -4806,6 +4806,7 @@ globs = [
   "SignStageDecision2752",
   "SignStageImage2752",
   "SignStageRecord2752",
+  "SignStageSites2752",
   "SignStartInvariant",
   "SignStartupGuard",
   "SignStoreBounds",

@@ -51,3 +51,16 @@ the divisor loaded into x12 and its store at 0x18f0, the lack of ECALL
 words within each reveal strip, and the final jump to 0x69cc. This is
 a check of instruction locations. The proofs of run behavior still need
 the path invariants.
+
+## Reducing the trace inputs to machine sites
+
+Follow ordinary steps and answered HASH steps of the submitted image,
+requiring the source state of each step to precede the stop. This is a
+subrelation of the existing visit path. A segment asks only the packets
+of valid HASH instructions reachable along these prefixes. Induct on
+the remaining steps. A stop, exhausted run, invalid instruction or
+failed step makes no query. An ordinary step preserves the obligation
+at its successor. At a HASH, append the answered step and use the
+hypothesis for the current packet. Mapping the cost changes no queries.
+Thus packet membership is needed only at a reachable valid HASH site,
+with no bound on the number of sites required in the induction.
