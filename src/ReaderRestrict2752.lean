@@ -56,8 +56,7 @@ def restrict : Sched ↥Dm α where
     · next h => exact hx ⟨d, h⟩ hd
     · rfl
 
-omit [DecidableEq D] in
-theorem swap_val [DecidableEq D] (a b c : ↥Dm) : (Equiv.swap a b c).1 = Equiv.swap a.1 b.1 c.1 := by
+theorem swap_val (a b c : ↥Dm) : (Equiv.swap a b c).1 = Equiv.swap a.1 b.1 c.1 := by
   by_cases h1 : c = a
   · subst h1
     rw [Equiv.swap_apply_left, Equiv.swap_apply_left]
