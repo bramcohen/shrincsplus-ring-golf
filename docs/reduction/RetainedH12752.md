@@ -540,3 +540,40 @@ mask tests by these priced samples. It must account for reuse of labels
 at distinct dates, the allowed simultaneous assignments, the guard
 and the near cases. Directed numerical evaluation is a separate
 obligation.
+
+### Position tests and late roots
+
+[Columns.compare](../../src/Uniform2752LargeSweepColumns.lean)
+uses a fixed set of labels selected for terminal column tests. For
+those labels it preserves positions through 44 and directions below
+44, and reconstructs the tested terminal column. For other labels
+it preserves positions through 45 and directions below 45. The
+extra fair bit makes this exchange bijective. The
+[45-bit witness bound](../../src/Uniform2752LargeSweepTapeDrop.lean)
+allows two completions of a 44-bit prefix.
+
+[Refresh.projected_charge](../../src/Uniform2752LargeFirstCharge.lean)
+takes an unpaid slot s other than j. At s every center must follow
+the target. If D is absent the sibling is unvisited. If O is absent
+too, neither a visit nor a send to the outer child is possible.
+This contradicts the immediate test before j. After j the child
+must be joined and unvisited.
+
+For 36 ≤ s ≤ 42, [complete_cover](../../src/Uniform2752LargeFirstTree.lean)
+descends both halves from this child. A half either uses its marker
+or descends again. Union within a term counts a shared marker once.
+At s = 43 the [last_marker](../../src/Uniform2752LargeSweepTips.lean)
+argument uses only the marker opposite to the target bit. Thus every
+selected marker at date 45 satisfies the retained endpoint rule.
+The six noncentral guard offsets then give zero correction to a
+selected marker.
+
+[complete_price](../../src/Uniform2752LargeFirstForest.lean) embeds
+these sets into the existing EndTree family. Within a term, equal
+dates give equal ages and coordinates at that age range from zero
+through at most 128. Reduction modulo 2049 is injective on this
+translated interval. [tip_rounded](../../src/Uniform2752LargeFirstTipPrice.lean)
+therefore gives the rounded complete-cover cost for physical
+date-and-site pairs, conditional on the individual marker price cap.
+This local argument leaves the simultaneous assignment and aggregate
+price comparisons outstanding.
