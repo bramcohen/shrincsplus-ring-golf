@@ -2390,6 +2390,7 @@ globs = [
   "HT3LaunchRefilledStep64",
   "HT3LaunchReload2752",
   "HT3LaunchReloadFrame",
+  "HT3LaunchReloadState",
   "HT3LaunchReloadTip2752",
   "HT3LaunchRetained2752",
   "HT3LaunchRetry2752",
