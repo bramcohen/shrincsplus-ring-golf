@@ -4425,6 +4425,7 @@ globs = [
   "SignLogSkipRun2752",
   "SignLogStep2752",
   "SignLogToHT22752",
+  "SignLogTopEnterCode",
   "SignLogTransport2752",
   "SignLogWrite2752",
   "SignLookupTable",
