@@ -114,20 +114,23 @@ theorem retry_segment' (pc : s.pc = 0x1450) (state : s.getReg .x2 = 0x18d0)
     refine .steps (o := 3) (slot_steps' pc state) ?_
     exact (reject' (h := h) done).bind (b' := 0) (o' := 0) (fun _ no => no.elim)
 
-/-- Recover the next scan from a paid failure with both updated history
-representations and the surviving words of the original scan. -/
-theorem Live'.retryJoin (live : Live' entry h mark (savedHistory entry h) (n+1) (k+1) st s)
+/-- At the retry join a continuing scan may carry an invariant stronger
+than savedHistory. Only that branch must establish the extra memory facts. -/
+theorem Live'.retryJoinWith (live : Live' entry h mark (savedHistory entry h) (n+1) (k+1) st s)
     (pc : t.pc = 0x1450) (state : t.getReg .x2 = 0x18d0)
     (paid : (t.getMem 0x18d8).toNat + k = 26)
     (ix : 0 < k → t.getMem 0x18d0 = BitVec.ofNat 64 (2^25 - n))
     (keep : ∀ a, RetryWord a → t.getMem a = s.getMem a)
-    (ok : Bitmap.inv ((p,f)::st.1) (Bitmap.mem t)) (log : LogInv ((p,f)::st.1) t) :
+    (ok : Bitmap.inv ((p,f)::st.1) (Bitmap.mem t)) (log : LogInv ((p,f)::st.1) t)
+    (restore : 0 < k → 0 < n → ∀ m, savedHistory entry h ((p,f)::st.1) m →
+      (∀ a : {a : Word // Outside a}, a.val.toNat < 4096 ∨ 4160 ≤ a.val.toNat →
+        m a = t.getMem a.val) → inv ((p,f)::st.1) m) :
     let a := h (SaltWire.index entry h (2^25 - (n+1)))
     let next : St := ((p,f)::st.1, Function.update st.2 (Refresh.pos (2^25) n) a)
-    Piece im h (after' entry h mark (savedHistory entry h) n k (.retry next)) t 0 := by
+    FixedSegment im h (after' entry h mark inv n k (.retry next)) t 0 (retryBound n k) := by
   intro a next
-  refine ⟨_,retry_segment' pc state paid ix ?_⟩
-  intro _ _
+  refine retry_segment' pc state paid ix ?_
+  intro hk hn
   have bound := live.1.fuel.2
   have d : Saved entry h t := (saved_iff.mp live.1.tables).1.keep keep
   refine ⟨by omega, ⟨?_, ?_, d.message, d.lo, d.hi, ?_, ?_, ?_⟩, log⟩
@@ -153,10 +156,24 @@ theorem Live'.retryJoin (live : Live' entry h mark (savedHistory entry h) (n+1) 
     rw [keep _ (.inl (by split <;> decide))]
     exact live.1.target.tokens x
   · intro m eq
-    exact ⟨t,d,ok,eq⟩
+    exact restore hk hn m ⟨t,d,ok,eq⟩ eq
+
+/-- Recover the next scan from a paid failure with both updated history
+representations and the surviving words of the original scan. -/
+theorem Live'.retryJoin (live : Live' entry h mark (savedHistory entry h) (n+1) (k+1) st s)
+    (pc : t.pc = 0x1450) (state : t.getReg .x2 = 0x18d0)
+    (paid : (t.getMem 0x18d8).toNat + k = 26)
+    (ix : 0 < k → t.getMem 0x18d0 = BitVec.ofNat 64 (2^25 - n))
+    (keep : ∀ a, RetryWord a → t.getMem a = s.getMem a)
+    (ok : Bitmap.inv ((p,f)::st.1) (Bitmap.mem t)) (log : LogInv ((p,f)::st.1) t) :
+    let a := h (SaltWire.index entry h (2^25 - (n+1)))
+    let next : St := ((p,f)::st.1, Function.update st.2 (Refresh.pos (2^25) n) a)
+    Piece im h (after' entry h mark (savedHistory entry h) n k (.retry next)) t 0 :=
+  ⟨_,live.retryJoinWith pc state paid ix keep ok log (fun _ _ _ d _ => d)⟩
 
 #print axioms slot_steps'
 #print axioms retry_steps'
 #print axioms retry_segment'
+#print axioms Live'.retryJoinWith
 #print axioms Live'.retryJoin
 end Alias29.U2752.SignerLog.Scan

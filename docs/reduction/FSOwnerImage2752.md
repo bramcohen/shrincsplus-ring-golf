@@ -177,6 +177,19 @@ last-fuel case. The existing reload at 0x1220 is essential.
 
 ## 3. Local failure and retry
 
+[Live'.failed_memory](../../src/SignLogRetryMemory2752.lean) carries
+a stable memory projection through all four failure handlers and the
+retry join. `Live'.refused_memory` also includes the nine dispatch
+steps from each of the six status-four sites. Both paths spend zero
+HASH blocks. Allow 13 ordinary cycles for the handler and add the
+retry bound of 6, 35 or 32 cycles below.
+
+`Live'.failed_saved` keeps the same tree witness and its 822 records.
+`Live'.failed_visit_data` keeps the chosen tree, count tables and menu
+at scan admission. Only a continuing retry requires the extra words
+to have survived to the failure cut. The caller still has to reach
+the cut with its saved values and advanced counters.
+
 Use [FailureAt](../../src/SignHistoryRetry.lean) unchanged on
 third and second. On first and owner require respectively PC
 0x8cd8 and 0x8ce8 and (t.getMem 4320).toNat = pos p.

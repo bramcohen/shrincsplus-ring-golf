@@ -4411,6 +4411,7 @@ globs = [
   "SignLogRefusalRegionBand",
   "SignLogRefusalRegionOutside",
   "SignLogRefusalRetry2752",
+  "SignLogRetryMemory2752",
   "SignLogRoute2752",
   "SignLogRun2752",
   "SignLogSaltFrame2752",
