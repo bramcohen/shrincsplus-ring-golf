@@ -238,6 +238,16 @@ as a debit on every successful visit. Bypass
 [PaidOnly](../../src/SignHistoryPath.lean) conclusion or port
 the continuation argument with prefix-dependent credit.
 
+The five calls above include one first-tip query on each tree
+and a second one on HT1 and HT2. From the first reply,
+[TipReply.finish](../../src/SignLogExtraTip2752.lean) checks the
+log image through the start of insertion. HT0 takes 13 ordinary
+instructions and 16 cycles. HT1 and HT2 prepare the next packet
+in 15 instructions, issue one more block and then parse its reply,
+for 29 instructions and 161 cycles in total after the first reply.
+`Path.prefix` retains the optional query in order. The saved index
+and all memory outside the packet and reply are unchanged.
+
 Define a deterministic Visit record from one table, decoded
 launch and mark. Store the actual requests and replies, selected
 links and the outcome at every reached stage. Use a list in
