@@ -7294,6 +7294,7 @@ globs = [
   "Uniform2752LargeSweep",
   "Uniform2752LargeSweepBudget",
   "Uniform2752LargeSweepCrossing",
+  "Uniform2752LargeSweepFibers",
   "Uniform2752LargeSweepMatrix",
   "Uniform2752LargeSweepSchedule",
   "Uniform2752LargeSweepTrace",
