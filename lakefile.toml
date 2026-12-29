@@ -2610,6 +2610,7 @@ globs = [
   "HT3LiveSecondPairSlot",
   "HT3LiveSecondPairStart",
   "HT3LiveSecondPendingLabel",
+  "HT3LiveSecondRecordInserted",
   "HT3LiveSecondRecordOfJoined",
   "HT3LiveSecondReturnCursor",
   "HT3LiveSecondReturnCursorRead",
