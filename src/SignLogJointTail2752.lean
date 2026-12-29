@@ -1,34 +1,32 @@
 import SignLogWeightedRates2752
-import SignLogImage2752
 
 /-! SignLogWeighted2752. The eligibility probability is kept as a factor
 until the final numerical bound. Both runs use the same hash. -/
 namespace Uniform2752.GiveUp.Phys.LogPrefix
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleComp.EvalDist
 open Alias29.Contest Alias29.Contest.SaltWire Alias29.SignRetry
-open Alias29.U2752.SignerLog (sub)
 open Uniform2754.Calls.Digest (Stage)
 open Uniform2752.Loop (Loaded)
 open scoped Classical BigOperators
 noncomputable section
 set_option autoImplicit false
-attribute [local irreducible] footprint stream seed message index
+set_option maxRecDepth 14000
+set_option maxHeartbeats 1400000
+attribute [local irreducible] pool footprint stream seed message index
 
-variable {Out : Type} {sk : SecretKey} {m : Message} {D : Finset Query}
+variable {sub : Submission} {Out : Type} {sk : SecretKey} {m : Message} {D : Finset Query}
   {lost : OracleComp HashSpec Bool} {mark : Digest.Mark}
   {visit : Salt → BitVec 256 → Digest.Place → OracleComp HashSpec (Stage ⊕ Out)}
 
-local notation "entry" => (initialState sub Program.sign (sk,m))
-
-variable (R : TableReach (D := D) entry visit)
-    (loaded : Loaded entry m)
-    (pool_in : pool entry ⊆ D)
+variable (R : TableReach (D := D) (initialState sub Program.sign (sk,m)) visit)
+    (loaded : Loaded (initialState sub Program.sign (sk,m)) m)
+    (pool_in : pool (initialState sub Program.sign (sk,m)) ⊆ D)
     (covers : footprint (liftM (withKeyEvent lost (sub.run .sign (sk,m))) : OracleComp World _) ⊆ D)
-    (sep : ∀ q ∈ footprint (liftM lost : OracleComp World Bool), q ∉ Set.range (message entry))
+    (sep : ∀ q ∈ footprint (liftM lost : OracleComp World Bool), q ∉ Set.range (message (initialState sub Program.sign (sk,m))))
     (inBase : ∀ q ∈ footprint (liftM lost : OracleComp World Bool),
       ∀ hq : q ∈ D, (⟨q,hq⟩ : D) ∈ R.base)
-    (reads : ∀ h, evalWithAnswerFn h lost = false → Loop.VisitReads (jobPhys mark visit) entry (2^25) h)
-    (rate : FrameRate entry mark visit lost R.base R.foot)
+    (reads : ∀ h, evalWithAnswerFn h lost = false → Loop.VisitReads (jobPhys mark visit) (initialState sub Program.sign (sk,m)) (2^25) h)
+    (rate : FrameRate (initialState sub Program.sign (sk,m)) mark visit lost R.base R.foot)
 
 def signing : RetryPrefix.Signing sub sk m lost (jobPhys mark visit) (2^25) 26 where
   domain := D
@@ -36,11 +34,11 @@ def signing : RetryPrefix.Signing sub sk m lost (jobPhys mark visit) (2^25) 26 w
   covers := covers
   sep := sep
   reads := reads
-  access := access entry mark visit lost R.base R.foot
-  ready := fun x hx => ready_start entry mark visit _ x hx
+  access := access (initialState sub Program.sign (sk,m)) mark visit lost R.base R.foot
+  ready := fun x hx => ready_start (initialState sub Program.sign (sk,m)) mark visit (fun z => evalWithAnswerFn (extend D ∅ z.1) lost = false) x hx
   keep := by
     intro x _ y same q hq
-    have same' : Refresh.Free (lockedRun entry R.base R.foot []) (2^25) x y := same
+    have same' : Refresh.Free (lockedRun (initialState sub Program.sign (sk,m)) R.base R.foot []) (2^25) x y := same
     exact (same'.extend_eq (fun hq' => Set.mem_union_left _
       (Set.mem_union_left _ (inBase q hq hq')))).symm
   moves := moves R loaded reads
@@ -48,7 +46,7 @@ def signing : RetryPrefix.Signing sub sk m lost (jobPhys mark visit) (2^25) 26 w
 
 variable (cover : ∀ h, evalWithAnswerFn h lost = false →
     (evalWithAnswerFn h (sub.run .sign (sk,m))).output = none →
-    RetryPrefix.gaveUp (jobPhys mark visit) m entry (2^25) 26 h = true)
+    RetryPrefix.gaveUp (jobPhys mark visit) m (initialState sub Program.sign (sk,m)) (2^25) 26 h = true)
 
 include R loaded pool_in covers sep inBase reads rate cover
 

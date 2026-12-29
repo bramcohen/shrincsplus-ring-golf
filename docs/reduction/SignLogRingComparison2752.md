@@ -1,0 +1,130 @@
+# Ring to owner comparison at 2,752
+
+## Approach
+
+Start with a physical ring call after HT0 and a normalized owner
+call at its one-instruction jump to the ring. Compare the inputs read
+by the row and menu loops. Neither stale scratch space nor an unused
+record suffix is part of the comparison. Keep separate prefix lengths
+and lower memory frames for the two executions.
+
+## Estimate
+
+The metadata loop has 46 iterations. It stores two 16-bit indices
+and three bytes per row. This gives 322 observed bytes, omitting
+46 old top bytes. The ordinary rows use 2,049 columns at most.
+The first row seeds its columns. Later rows read two columns in the
+other buffer, retaining three limbs of each label. The final copy
+uses 45 records of three limbs each. These are finite bounds on
+the comparison work. A signing budget still requires separate
+estimates for the menu and offer loops.
+
+## Proof
+
+The words at 4360 and 4368 determine the shifted bits and position
+by induction on the row index. At each row, both 16-bit writes
+and the side bit are consequently equal. Cap and digit bytes come
+from the loaded table and the common paid decode. Byte seven is
+unchanged by all five writes and must be excluded from the equality.
+
+The menu consumes a selected entry only below its live end. Match
+its root pointers and child links on the selected path. Match the
+chosen half and quarter pointers, their adjacent records, and the
+winning digit records. The shared query and target determine the
+draw. The pass and twin fields decide the veto. A paired selected
+callback then uses the physical head and path bounds as described
+in SignLogOwnerSlots2752.md. At a miss, independently follow each
+retry cut to the log as in SignLogOwnerReturn2752.md.
+
+The metadata, copy, and selected-read statements are local lemmas.
+A complete comparison also needs execution proofs establishing the
+reads at each live entry and reaching corresponding callbacks.
+
+## Decoder input agreement
+
+Use the field decoder's table read theorem on both sides. The five
+windows occupy 510 + 510 + 2890 + 4050 + 510 = 8470 bytes from
+0xffc000. The radix is the word at 16776328. The independent check
+in scripts/SignLogRingComparison2752.py verifies all six windows.
+The initial high frame transports them without comparing the code
+images. Equal digest limbs fix the route word and the two indices
+of the serialization. Compare only 46 digit bytes. The last word
+has padding that may depend on its previous contents.
+
+### Live records at an offer
+
+Use the START and END words of each frame to bound the occupied
+32-byte records. Compare the two label limbs and packed child pointers
+of an occupied record. The last word need not agree. A physical
+witness for each selected child and sibling places that pointer in
+an occupied prefix. Only the two registers at the root need comparison
+before following the path. Induction then gives the same root of the
+opening on each side. The first two metadata records supply its selectors.
+Keep the opening sibling triples, nonce and winning marks separate
+from this comparison, since they use other storage.
+
+### Transport of ordinary row fragments
+
+For a short instruction trace starting at or before 0x6cf8, allow
+40 additional instruction positions above that address. All 195 words
+starting at 0x6a8c are shared. For an ordinary step from PC p, check
+that every possible destination q is at least 0x6a8c and less than
+0x6cfc + 4 floor(max(0,p - 0x6cf8)/4). Thus an initial upper bound
+of 0x6cf8 can increase by at most four per step. A trace of length
+at most 40 remains inside the checked window through its last fetch.
+HASH calls have a separate rule for valid arguments and one block.
+Composing the two rules adds the block and ordinary charges separately
+while preserving the prefix ending at the same state.
+
+### Row cost
+
+The seed call costs 19 ordinary instructions before HASH and five
+after. The pair call costs 21 before and ten after. The link call
+costs 14 before and ten after. The latter two each pay three extra
+cycles for REMU. Their respective ordinary costs are 24, 34 and 27.
+The path test with its optional three stores costs at most four.
+The guard and its optional four stores cost at most five. One more
+branch reaches either the commit or another link. Thus each repeated
+link including the tests costs at most 37. Charge ten for the initial
+tests even when no link is needed.
+
+A column starts with three instructions. The child-address branch
+adds at most 17 before the pair call, since each reduced child index
+costs at most three and the gather costs eleven. The seed branch skips
+the gather. Thus the first call and its setup cost at most 54. Adding
+the initial ten tests and six commit instructions leaves 70 ordinary
+cycles plus 37 for each link. The per-row setup and swap require at
+most 28 and nine, respectively.
+
+At width w and degree n the column work totals w(70+37n).
+This equals 33w + 37w(1+n). Using 2,049 for every row width,
+the ordinary allowance for k rows and b blocks is therefore
+k(37 + 33 × 2049) + 37b. With 44 rows and at most 807,293
+blocks it is 32,846,617 cycles. Metadata and the final short copy
+add at most 993 and 5,577, respectively.
+
+### Indexed child arrays
+
+Apply the shared 390-cycle head clearing routine at 0x3be8. Owner
+frame 1 points to frame 2. The two limit fields at offsets 8 and
+72 from frame 2 are the two array bases. The inventory gives an
+eight-byte aligned start plus a multiple of 32 for each base and
+bounds it between 0x104000 and 0x800000. The two 512-byte clears
+therefore preserve the entire frame table below 0x103000, the low
+inputs and the high tables. A zero-length inventory update at frame
+1 recovers the same inventory after the routine. These bounds alone
+do not establish disjointness from other live records.
+
+### From the row copy to owner selection
+
+The first seven instructions at 0x6d8c are common to the two images.
+The setup and each clear turn have three instructions. A turn may jump
+backward on its final branch, but never advances by more than four bytes
+per instruction. Check that bound by decoding the first six words and
+check the final jump separately. Transport the setup and each turn
+with a prefix stopped at neither owner exit. Keep the old steps at
+the same time so determinism transfers the flag and memory conclusions
+of the existing clear theorem. For N owners this costs 4 + 384N ordinary
+cycles, at most 24,580, with zero hash blocks. The ring allowance of
+45,051,910 therefore covers both the 32,853,187 bound up to the copy
+and this clear. The next PC is 0x7164.

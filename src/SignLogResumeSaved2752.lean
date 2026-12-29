@@ -1,0 +1,79 @@
+import SignLogResumeFrame2752
+import SignSavedPath
+
+namespace Alias29.U2752.SignerLog.Scan
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+open Alias29.Contest Alias29.SignRetry
+open PaidSign (Piece)
+open Uniform2752 Uniform2752.GiveUp
+open Uniform2752.Digest (Mark Place)
+open Uniform2754.Calls.Digest (Stage)
+open Alias29.U2752.Signer.Scan
+open Alias29.U2752.SignerLog.History (im)
+open Alias29.U2752.SignerLog.Keys (LogInv)
+set_option autoImplicit false
+set_option maxRecDepth 12000
+set_option maxHeartbeats 1300000
+attribute [local irreducible] SaltWire.index SaltWire.hide
+
+variable {entry s t : MachineState} {h : Hash} {mark : Mark} {inv : Invariant}
+  {j n k : Nat} {st : St} {p : Place} {f : Stage}
+
+variable {tree : MachineState}
+
+theorem Live'.resume_saved (live : Live' entry h mark (withMemory entry h (SavedPath.projection tree)) (n+1) (k+1) st s)
+    (pc : t.pc = 0x1450) (state : t.getReg .x2 = 0x18d0)
+    (paid : (t.getMem 0x18d8).toNat + k = 26)
+    (ix : t.getMem 0x18d0 = BitVec.ofNat 64 (2^25 - n))
+    (keep : ∀ a, RetryWord a → t.getMem a = s.getMem a)
+    (saved : SavedPath.Data tree t) (ok : Both ((p,f)::st.1) t) (hn : 0 < n) (hk : 0 < k) :
+    ∃ v st', ExitLink image h t v 32 ∧
+      Live' entry h mark (withMemory entry h (SavedPath.projection tree)) n k st' v ∧ st'.1 = (p,f)::st.1 := by
+  let a := h (SaltWire.index entry h (2^25 - (n+1)))
+  let next : St := ((p,f)::st.1, Function.update st.2 (Refresh.pos (2^25) n) a)
+  have run := retry_steps' pc state (by omega) (Nat.sub_le _ _) ix
+  have logt : LogInv next.1 (tested (resumed (atResume t)) (2^25 - n)) := by
+    apply ok.log.frame
+    intro i hi
+    apply resumed_mem (atResume t)
+    right
+    rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega)]
+    omega
+  have bound := live.1.fuel.2
+  have d : Saved entry h t := (saved_iff.mp live.1.tables.1).1.keep keep
+  have data : ResumeData entry h mark (withMemory entry h (SavedPath.projection tree)) n k next t := by
+    refine ⟨?_, ?_, d.message, d.lo, d.hi, ?_, ?_, ?_⟩
+    · change ((p,f)::st.1).length + k = 26
+      rw [List.length_cons]
+      have := live.1.length
+      omega
+    · intro i hi
+      change Function.update st.2 (Refresh.pos (2^25) n) a i = _
+      by_cases same : i = Refresh.pos (2^25) n
+      · rw [same, Function.update_self]
+        rfl
+      · rw [Function.update_of_ne same]
+        have ne : i.val ≠ 2^25 - (n+1) := fun e => same (Fin.ext e)
+        exact live.1.tape i (by omega)
+    · intro i hi
+      refine Eq.trans ?_ (live.1.target.table i hi)
+      unfold MachineState.getWord32
+      rw [keep _ (.inr ?_)]
+      rw [alignToDword_toNat, BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega : 16736256+4*i < 2^64)]
+      omega
+    · intro x
+      rw [keep _ (.inl (by split <;> decide))]
+      exact live.1.target.tokens x
+    · intro m eq
+      refine ⟨⟨t,d,ok.bitmap,eq⟩,?_⟩
+      apply (SavedPath.stable tree).keep (Bitmap.mem t) _ (SavedPath.projected.mpr saved)
+      intro q hq
+      have hr := SavedPath.retained _ hq
+      unfold Retained at hr
+      exact eq q (.inr (by omega))
+  exact ⟨_,next,ExitLink.steps run,
+    ⟨data.live state (fun _ => rfl) paid ix ⟨hn,by omega⟩ hk,logt⟩,rfl⟩
+
+end Alias29.U2752.SignerLog.Scan

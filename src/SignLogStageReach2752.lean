@@ -1,10 +1,8 @@
 import SignLogStageSpan2752
-import SignLogJointTail2752
 
 namespace Uniform2752.GiveUp.Phys.LogPrefix
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleComp.EvalDist
 open Alias29.Contest Alias29.Contest.SaltWire Alias29.SignRetry
-open Alias29.U2752.SignerLog (sub)
 open Uniform2754.Calls.Digest (Stage)
 open Uniform2752.Loop (Loaded)
 open scoped Classical BigOperators
