@@ -102,6 +102,47 @@ theorem union_hits {Ω L : Type} [Fintype Ω] [Fintype L] (event : Ω → Prop)
     _ ≤ ∑ l, ∑ ω, rate l * ind (test l ω) := Finset.sum_le_sum fun l _ => per l
     _ = ∑ ω, ∑ l, rate l * ind (test l ω) := Finset.sum_comm
 
+
+/-! ## In the triple-sum form of the gates -/
+
+theorem sum3_eq {Ω₀ A S : Type} [Fintype Ω₀] [Fintype A] [Fintype S] (f : Ω₀ → A → S → ℚ) :
+    (∑ ω, ∑ a, ∑ s, f ω a s) = ∑ x : Ω₀ × A × S, f x.1 x.2.1 x.2.2 := by
+  rw [Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun ω _ => ?_
+  rw [Fintype.sum_prod_type]
+
+/-- `eD`, `eM`, `eA` from tested hits: the cost of an event covered by tested hits is at most
+the live fees of the tests, given the fibre count of each test. -/
+theorem union_hits3 {Ω₀ A S L : Type} [Fintype Ω₀] [Fintype A] [Fintype S] [Fintype L]
+    (event : Ω₀ → A → S → Prop) (test hit : L → Ω₀ → A → S → Prop) (rate : L → ℚ)
+    (cover : ∀ ω a s, event ω a s → ∃ l, test l ω a s ∧ hit l ω a s)
+    (per : ∀ l, (∑ ω, ∑ a, ∑ s, ind (test l ω a s ∧ hit l ω a s)) ≤
+      ∑ ω, ∑ a, ∑ s, rate l * ind (test l ω a s)) :
+    (∑ ω, ∑ a, ∑ s, ind (event ω a s)) ≤ ∑ ω, ∑ a, ∑ s, ∑ l, rate l * ind (test l ω a s) := by
+  rw [sum3_eq (fun ω a s => ind (event ω a s)), sum3_eq (fun ω a s => ∑ l, rate l * ind (test l ω a s))]
+  refine union_hits (fun x : Ω₀ × A × S => event x.1 x.2.1 x.2.2)
+    (fun l x => test l x.1 x.2.1 x.2.2) (fun l x => hit l x.1 x.2.1 x.2.2) rate
+    (fun x hx => cover x.1 x.2.1 x.2.2 hx) fun l => ?_
+  have := per l
+  rw [sum3_eq (fun ω a s => ind (test l ω a s ∧ hit l ω a s)),
+    sum3_eq (fun ω a s => rate l * ind (test l ω a s))] at this
+  exact this
+
+/-- `eD` (or `eA`) itself: `D0 ≤ ind event` pointwise and `H0` the live fee of the tests. -/
+theorem eD_of {Ω₀ A S L : Type} [Fintype Ω₀] [Fintype A] [Fintype S] [Fintype L]
+    (D0 H0 : Ω₀ → A → S → ℚ) (event : Ω₀ → A → S → Prop)
+    (test hit : L → Ω₀ → A → S → Prop) (rate : L → ℚ)
+    (hD : ∀ ω a s, D0 ω a s ≤ ind (event ω a s))
+    (hH : ∀ ω a s, H0 ω a s = ∑ l, rate l * ind (test l ω a s))
+    (cover : ∀ ω a s, event ω a s → ∃ l, test l ω a s ∧ hit l ω a s)
+    (per : ∀ l, (∑ ω, ∑ a, ∑ s, ind (test l ω a s ∧ hit l ω a s)) ≤
+      ∑ ω, ∑ a, ∑ s, rate l * ind (test l ω a s)) :
+    (∑ ω, ∑ a, ∑ s, D0 ω a s) ≤ ∑ ω, ∑ a, ∑ s, H0 ω a s := by
+  calc (∑ ω, ∑ a, ∑ s, D0 ω a s) ≤ ∑ ω, ∑ a, ∑ s, ind (event ω a s) :=
+        Finset.sum_le_sum fun ω _ => Finset.sum_le_sum fun a _ => Finset.sum_le_sum fun s _ => hD ω a s
+    _ ≤ _ := union_hits3 event test hit rate cover per
+    _ = ∑ ω, ∑ a, ∑ s, H0 ω a s := by simp only [hH]
+
 /-! ## The pointwise budget -/
 
 /-- The charged step kinds of §3. -/
@@ -186,6 +227,8 @@ theorem budget_of_kinds (kind : ℕ → Option LiveKind) (row : ℕ → Fin 14) 
 
 #print axioms fibre_hits
 #print axioms union_hits
+#print axioms union_hits3
+#print axioms eD_of
 #print axioms charge_le_row
 #print axioms budget_of_kinds
 
