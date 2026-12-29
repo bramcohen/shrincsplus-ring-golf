@@ -4,9 +4,9 @@
 **Date:** 2026-12-29  
 **Audited `public/main` commit:** `d9e9edd2fd` (`src/Top2752Recovery.lean:1-210`)  
 **Companion scratch artifacts (local workspace only, not for `src/`):**
-- `/Users/bram/ring-fts-project/carbon-a1/test_top2752_recovery.py` (independent Python reference model, 45-branch coverage tracker, `A4` `Pass` / `b_dedup` / confluence verifier, and direct RV64IM machine-code simulator of `generators/ht3_image_2752.py`)
-- `/Users/bram/ring-fts-project/carbon-a1/scratch_recover_eval.lean` (single-file Lean 4 `#eval` harness running untouched `Alias29.U2752.Top.recover`, `firstPass`, `fullPass`, `batchDown`, `pairsB`, `useB`, `loneB`, `pickH`, and `rootPick` via `evalWithAnswerFn`)
-- `/Users/bram/ring-fts-project/carbon-a1/verify_lean_vs_python_recover.py` (bit-for-bit Lean `#eval` vs Python manifest + RV64IM frame comparator)
+- `` (independent Python reference model, 45-branch coverage tracker, `A4` `Pass` / `b_dedup` / confluence verifier, and direct RV64IM machine-code simulator of `generators/ht3_image_2752.py`)
+- `` (single-file Lean 4 `#eval` harness running untouched `Alias29.U2752.Top.recover`, `firstPass`, `fullPass`, `batchDown`, `pairsB`, `useB`, `loneB`, `pickH`, and `rootPick` via `evalWithAnswerFn`)
+- `` (bit-for-bit Lean `#eval` vs Python manifest + RV64IM frame comparator)
 
 ---
 
@@ -32,7 +32,7 @@
 
 ## 2. Test Suite Breakdown (29 Lean `#eval` $\leftrightarrow$ Python Synced Cases + Extended 49-Case Python & RV64IM Runs)
 
-Both `/Users/bram/ring-fts-project/carbon-a1/test_top2752_recovery.py` and `/Users/bram/ring-fts-project/carbon-a1/scratch_recover_eval.lean` share the exact same SplitMix64 512-bit $\to$ 256-bit deterministic oracle `makeOracle(seed, pool, constWord, mode)` and terminal-triple generator `makeTriples(seed, count)`, and fold a 64-bit SplitMix rolling digest over every field of all 822 nodes (`j`, `|es|`, every `(e.v, e.li, e.ri)`, `done`, `|pre_out|`, every `idx ∈ pre_out`, `|use|`, every `idx ∈ use`) and every node of the final `Option (Tree × Tree)`.
+Both `` and `` share the exact same SplitMix64 512-bit $\to$ 256-bit deterministic oracle `makeOracle(seed, pool, constWord, mode)` and terminal-triple generator `makeTriples(seed, count)`, and fold a 64-bit SplitMix rolling digest over every field of all 822 nodes (`j`, `|es|`, every `(e.v, e.li, e.ri)`, `done`, `|pre_out|`, every `idx ∈ pre_out`, `|use|`, every `idx ∈ use`) and every node of the final `Option (Tree × Tree)`.
 
 | Category (29-Case Lean `#eval` $\leftrightarrow$ Python Manifest) | Cases | Purpose & Edge Cases Forced | Outcome Breakdown |
 |---|---:|---|---|
