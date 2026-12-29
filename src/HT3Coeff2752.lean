@@ -38,10 +38,9 @@ theorem signer (pc : s.pc = 0x5808) (zero : s.getReg .x11 = 0)
   rw [leaf_eq _ _ hf]
   exact at_ports ports hf
 
-private theorem triple_get {ls : List Top.Leaf} (lt : f < ls.length)
-    (out : Output t f (ls.getD f [])) :
+theorem triple_get {ls : List Top.Leaf} (lt : f < ls.length)
+    (triple : HT3Marks.Triple t f (Top.triple (ls.getD f []))) :
     HT3Marks.Triple t f ((Top.triples ls).getD f (0,0,0)) := by
-  have triple := out.triple
   rw [List.getD_eq_getElem _ _ lt] at triple
   rw [Top.triples,List.getD_eq_getElem _ _ (by rw [List.length_map]; exact lt),List.getElem_map]
   exact triple
@@ -53,7 +52,7 @@ theorem Built.triples (a : Built h sk s t) (hf : f < 412) :
   have lt : f < (evalWithAnswerFn h (Top.leaves sk)).length := by
     rw [(Top.leaves_shape h sk).1]
     exact hf
-  exact triple_get lt (a.outputs f hf)
+  exact triple_get lt (a.outputs f hf).triple
 
 theorem Built.opened (built : Built h sk s t)
     (cache : evalWithAnswerFn h (Top.cached S.toScan sk) = some a)
@@ -80,6 +79,7 @@ theorem Built.disclose (built : Built h sk s t)
   exact ⟨v,run,run.revealed d shape src built.stores kept entry.bound⟩
 
 #print axioms signer
+#print axioms triple_get
 #print axioms Built.triples
 #print axioms Built.opened
 #print axioms Built.disclose
