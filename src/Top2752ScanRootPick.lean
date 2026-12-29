@@ -136,6 +136,7 @@ theorem kid_label {s : MachineState} {j : Nat} (hj : j < 824) {es : List Ent}
     read_rec s (by omega) A1 (by decide) rfl 0 (by decide), show (24#64 : Word) = 24 from rfl,
     (k.node.slots _ lt).label, atE,
     List.getD_eq_getElem _ _ lt]
+  rfl
 
 theorem frame2 : (addr 1 + 16 : Word) = TopBatch.w (0x92000 + 64 * 1 + 16) := by
   rw [addr_w (by decide)]; exact w_add _ _
@@ -339,7 +340,7 @@ theorem root_pick (h : RootAt 0x1148 T A H t) :
     have p18 : (HT3.Root.chosen t i j).getReg .x18 = slotAt 3 R[j] := by
       simp only [HT3.Root.chosen, MachineState.getReg_setReg_eq]
       rw [rgt]; rfl
-    rw [Option.map_some, Function.comp_apply, TopCall.pair,
+    rw [Function.comp_apply, TopCall.pair,
       node_at p17 rfl (inp.left.node.slots _ li), node_at p18 rfl (inp.right.node.slots _ rj)]
     simp only [scanFull, KeygenTie.narrow, pick_up H 2 _ (by decide), pick_up H 3 _ (by decide), atE,
       List.getD_eq_getElem _ _ li, List.getD_eq_getElem _ _ rj]
