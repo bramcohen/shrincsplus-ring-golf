@@ -151,6 +151,15 @@ particular pay_cases_keep still asks for unrestricted Descent.
 One cannot silently drop that guard or charge a failure of
 synchronization to an unpriced event.
 
+Use [pay_cases_keep_g](../../src/Uniform2752PlayerPathKeepG.lean)
+for that application. Its DescentK hypotheses are Keep, positive
+real weight, no IGenP, no indexed InputEvent before n and equality
+of states at every i ≤ n. Equality at n transfers positivity.
+The prefix equalities identify the verification and its earlier
+reads with the retained comparison. Apply the proof above there.
+Outside these hypotheses xs may be set to the empty list by
+event_nil for the event indicator.
+
 ## 2. Five installation conditions
 
 Use [Deep read §§2–3](Uniform2754WorkerThreeDeepRead.md) and
@@ -201,9 +210,33 @@ on earlier rows in construction order, the chosen coordinate is
 fixed and its independent fibre draw averaged over U is uniform
 on full words. All other local coordinates are independently
 uniform. Multiplying these conditional laws gives the old table
-law. This completion proves the table equation. To preserve the
-original observer on unused sites one must still restrict tests
-to the physical range or justify their fees separately.
+law. This completion proves the table equation. Use the following extension of
+the observer with this completion.
+
+Compute the same closure on all sites, with no additional primitive
+sends. By induction from row 45 upwards its restriction to physical
+sites is unchanged, since every child of a physical parent is
+physical. An unused parent can acquire membership through two
+physical children after reduction modulo 2049. This is harmless
+and is why one must still apply the join rule there.
+
+Classify each added first read by degree, exactly once, under
+[Machine reader §4.1](Uniform2754WorkerThreeMachineReader.md).
+For a missing input μ fix the other sources, including prepared
+functions and the tape. Until μ becomes available, changing Uμ
+preserves the history. A packet requiring μ skips before comparing,
+and a packet producing μ cannot use its prepared answer since
+availability of its inputs would grant μ by closure. Signs use
+only granted values. This induction works also when μ is physical
+and the requesting parent is added. Thus the first missing slot
+has the same one-guess bound as in Deep read §4.1. The free mark
+uses a fresh slot with target fixed before that slot. The input
+and mark bounds are (m,m) ordinarily, (v₀,m) at (45,33) and
+(f,v₀) at (45,34), hence rows 2, 8 and 7 respectively. Row 45
+is already saturated, so no seed is added. This reclassifies an
+ask in the existing horizon and introduces no second test or
+extra step. It requires using the extended range in the policy
+as well as the service.
 
 ### TableWord (family table construction)
 
