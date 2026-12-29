@@ -2682,6 +2682,7 @@ globs = [
   "HT3LiveSiblingResumeRead",
   "HT3LiveSiblingUpper",
   "HT3LiveSlotSeekSpan",
+  "HT3LiveSlots129Outside",
   "HT3LiveTableFinish",
   "HT3LiveTableStart",
   "HT3LiveThirdAfterZeroFinish",
