@@ -4592,6 +4592,7 @@ globs = [
   "SignVisitCounters",
   "SignVisitData",
   "SignVisitExample",
+  "SignVisitHT2Pair",
   "SignVisitLower",
   "SignVisitOwner",
   "SignVisitPath",

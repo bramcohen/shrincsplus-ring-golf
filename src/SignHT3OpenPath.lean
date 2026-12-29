@@ -24,7 +24,7 @@ variable {S : OpenScan} {t : Top2752 S.toScan} {p : Place} {o : Opened} {s u : M
 
 /-- Each lower coordinate is too small to contribute to the tree
 argument at bit 28, including both short-path profiles. -/
-private theorem tree_arg (d : Stores.Decoded s p) :
+theorem tree_arg (d : Stores.Decoded s p) :
     s.getMem 4320 >>> (28 : Nat) = word p.2.2.2.val := by
   have first : word p.1.val >>> (28 : Nat) = 0 := by
     rw [← BitVec.toNat_inj, word, BitVec.toNat_ushiftRight, BitVec.toNat_ofNat,

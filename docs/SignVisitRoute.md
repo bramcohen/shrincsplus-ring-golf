@@ -27,3 +27,21 @@ lower tree bound exceeds j.
 three tree allowances and the salt query. The runs of the tree bodies,
 agreement with the loop decision on reached retries, and the remaining
 ring and owner run on reached successes are still required.
+
+## First HT2 match
+
+[VisitData.to_ht2_pair](../src/SignVisitHT2Pair.lean) starts at a
+live scan where the next salt answer selects a place. It executes
+the one-block salt query and the zero-block opening to obtain the
+paying state and the first `Request`. The chosen tree, count tables
+and high payload come from the live scan. This supplies both inputs
+to [loaded_pair](../src/SignRouteTipAtPair.lean).
+
+The same execution reaches the first matched HT2 pair at `0x50f8`
+within 570,416 HASH blocks. That includes the salt, at most 570,411
+blocks for the leaf builder and two blocks for each tip. The offer
+counter is still 1,328,199. The [decoded row](../src/SignHT3OpenPath.lean)
+is stored at `0x2008`, the original seed words remain at 16 and 24,
+and all 512 leaf exports can be read back. The bound ends before the
+first parent HASH. Selecting a salt and completing the lower search
+remain separate obligations.
