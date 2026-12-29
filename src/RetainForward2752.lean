@@ -48,13 +48,22 @@ theorem forwardPrice (D : Books) (R : ℕ) (i : Fin 3) (q e t : ℕ) (A : Table)
   let tail := fun n => A (7-n) (suffix n)
   let value := charge D R i q e t
   have advance (n : ℕ) (hn : n < 6) : value (n+1) + tail (n+1) ≤ tail n := by
-    have h := ok.step ⟨7-(n+1), by omega⟩ (by dsimp; omega) (by dsimp; omega) (suffix n)
-    rw [add_comm]
-    have b : 7-(n+1)+1 = 7-n := by omega
-    have len : 7-(7-(n+1)+1) = n := by omega
-    simp only [value, charge, numerator, divisor, if_neg (show n+1 ≠ 0 by omega),
-      stageTotal, len, tail, suffix, walk]
-    simpa only [startStep, ordinaryStep, b, suffix] using h
+    let j : Fin 11 := ⟨7-(n+1), by omega⟩
+    have len : 7-(j.val+1) = n := by dsimp [j]; omega
+    have idx : j.val+1 = 7-n := by dsimp [j]; omega
+    have one : value (n+1) = startStep D R i q e t j (suffix n) := by
+      unfold value charge numerator
+      rw [if_neg (Nat.succ_ne_zero n)]
+      change ((stageTotal R i q j (encodeYoung q
+        (prescribed D (Event.width i) q e t (j.val-1))) : ℕ) : ℚ) /
+        (divisor R i q (n+1) : ℚ) = _
+      unfold stageTotal
+      rw [len]
+      <;> rfl
+    have h := ok.step j (by dsimp [j]; omega) (by dsimp [j]; omega) (suffix n)
+    rw [idx] at h
+    rw [one, add_comm]
+    exact h
   have bound (n : ℕ) (hn : n ≤ 6) :
       (∑ p ∈ range (n+1), value p) + tail n ≤ value 0 + tail 0 := by
     induction n with

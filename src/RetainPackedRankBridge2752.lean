@@ -25,7 +25,7 @@ theorem directCode_bits (u b k : ℕ) (n : Bool → ℕ) (v : Bool) (R : ℕ)
         (fun _ _ => Nat.zero_le _) (mem_univ d)
       rw [natTotal, y] at p
       exact (Nat.eq_zero_of_le_zero p).symm
-    · simp only [natCode, rankEvalEq, calcSumEq]
+    · simp only [natCode, rankEvalEq, sumLite]
   simpa only [fromBits, Equiv.apply_symm_apply] using h (fromBits a) (fromBits c)
 
 private theorem tag_mul (t j x : ℕ) :
