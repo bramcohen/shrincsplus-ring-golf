@@ -4404,6 +4404,7 @@ globs = [
   "SignLogLoop2752",
   "SignLogPaid2752",
   "SignLogRefusal2752",
+  "SignLogRefusalRegionBand",
   "SignLogRefusalRegionOutside",
   "SignLogRefusalRetry2752",
   "SignLogRoute2752",
