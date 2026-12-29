@@ -29,6 +29,27 @@ size limits. `sub_bytes` sums code and data across the three programs.
   verifier bounds and execution paths. `verify_issued` reuses acceptance
   for the same wire, digest query and validity predicate.
 
+## Reaching the first scan
+
+[Startup.with_data](../src/SignLogFirstScan2752.lean) starts at
+`0x1114` with the selected tree, relocated records, completed count
+tables and the two stored tokens. It checks one seed query and
+reaches the first live scan with 26 paid slots, an empty failure
+history and the saved tree, count tables and payload in
+`VisitData.inv`.
+
+The [narrowing loop](../src/SignLogNarrow2752.lean) takes 3,589
+ordinary steps. The [seed and header](../src/SignLogSeed2752.lean)
+take 19 ordinary steps, one HASH, ten stores and setup instructions,
+then 28 reload and test steps. From the second count return, this
+totals 3,647 instructions, 3,776 cycles and one compression. The
+interpreter equality and the fixed segment end at the same state.
+
+The loader initializes the count word at `0x58200` to zero. It
+lies in the gap between bitmap regions. The caller must show that
+the earlier startup code preserved this word through the second
+count return. This interval preserves it through scan admission.
+
 ## Remaining inputs to the certificate
 
 `SignerLog.certificate_of_paths` specializes [the generic assembly](../src/Assembly2752.lean).
