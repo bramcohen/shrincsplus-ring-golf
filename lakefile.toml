@@ -4391,6 +4391,7 @@ globs = [
   "SignLogKeys2752",
   "SignLogLocations2752",
   "SignLogLoop2752",
+  "SignLogOrderLoss2752",
   "SignLogOrders2752",
   "SignLogPaid2752",
   "SignLogRefusal2752",

@@ -65,3 +65,26 @@ words recovers both labels by division with remainder. The consumer
 indexes payloads by an arbitrary equivalence, so apply its inverse
 to these words. Applying the forward equivalence in Header.answer
 recovers the four words exactly.
+
+### Pricing from slot witnesses
+
+A slot projection is an equivalence to the selected coordinates
+times a nonempty remainder. For an event covered by a test on the
+first factor, monotonicity, transport by the equivalence and uniform
+product projection bound its probability by the test probability.
+The equivalence can vary between tests.
+
+For an owner node with profile head (b,m), use two disjoint sets of
+m coordinates with alphabet of size 2^b. The uniform match-count
+bound is short b m n for target n. Bound the union with the two
+child events by adding the prices of both subtrees. This gives
+the recurrence of Uniform2754.Shortage.loss, so each of the three
+profile bills bounds its event. For the upper trees use the fixed
+sets of JoinTails, including their incomplete-block allowance.
+
+For repeats, take a set of at most 2^30 ordered representatives of
+distinct slot pairs, one per within-list pair. Each equality test
+has probability at most 1/2^119 on independent slots. Use the union
+bound once over this set. No uniformity after conditioning on
+success of a previous test is required. SignLogOrderLoss2752 keeps
+the projection and event coverage explicit.
