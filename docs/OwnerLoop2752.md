@@ -62,6 +62,27 @@ instruction at each possible continuation. None can move to another
 continuation in one instruction. The recorded suffix therefore starts
 in the same state as the replayed comparison.
 
+## Child pointers through a full batch
+
+[OwnerLoop.full_linked](../src/OwnerLoopBatchLinks2752.lean) takes
+the same input as `full` and returns its usual `Run` and `Batch`
+together with [ChildTrace](../src/OwnerLoopChildWords2752.lean).
+At the end of the filter, the first `g.r` slots retain their original
+child pairs. Every slot appended by a HASH contains a pair of pointers
+from the input lists of the two child frames.
+
+The [linked walk](../src/OwnerLoopLinked2752.lean) applies
+`History.turn_reads` at the comparison that leads to each fresh
+append. The append stores both pointers at offset 16. A twin mark
+writes at offset 24 and the two pointer stores are outside the
+records. These facts preserve earlier pairs across all later appends.
+
+[Batch.survivor_children](../src/OwnerLoopSurvivor2752.lean)
+classifies any printed survivor by its allocation index. For an old
+slot, the caller still has to justify the original pair. For a fresh
+slot, the caller gets the two in-range child indices and the exact
+values read from the input lists.
+
 ## Cost
 
 `Run.execute` gives exact resumption for every remaining fuel. For
