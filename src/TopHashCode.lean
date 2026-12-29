@@ -17,7 +17,7 @@ def code : List (BitVec 32) := (Keygen.Image2752.treeWords.drop 206).take 77
 theorem keygen : CodeAt (images2752.image .keygen) 0x1480 code :=
   CodeAt.sub Keygen.Image2752.tree_at 206 77 (by decide)
 
-theorem signer : CodeAt (images2752.image .sign) 0x5b40 code :=
+theorem signer : CodeAt Signer.image 0x5b40 code :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
 shrincs_block tip := symRun {noAlias := true} (code.take 30) 4096 30
