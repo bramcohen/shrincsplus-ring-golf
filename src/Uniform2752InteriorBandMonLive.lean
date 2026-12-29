@@ -13,7 +13,7 @@ variable {ι : Type} {J : Finset ι} {n : ℕ} {x : ι → Arc} (a : FirstLists 
 
 theorem mon_live (seen : ι → Prop) (large : ∀ i ∈ a.fixed A, seen i)
     (q : Fin (a.k A) → Marker)
-    (small : ∀ t, seen (a.enc.index (a.len A) q t)) :
+    (small : ∀ t, seen (a.enc.index (a.len A) (a.fixed A) q t)) :
     ∀ i ∈ a.mon A q, seen i := by
   classical
   intro i hi
