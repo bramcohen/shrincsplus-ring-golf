@@ -38,7 +38,7 @@ theorem tailAt_of_ended {t : MachineState} {tree : OracleComp HashSpec (Option P
     TailAt M B (M + 17 * B) 94 t := by
   refine ⟨tree, run.conseq le_rfl ?_⟩
   intro u x c out st
-  refine ⟨out.blocks, ?_, Keygen.Image2752.finish Signer.image Verifier.image u _ out.pc out.nodes⟩
+  refine ⟨out.blocks, ?_, Keygen.Image2752.finish SignerLog.image Verifier.image u _ out.pc out.nodes⟩
   have := out.price
   have := out.blocks
   omega
