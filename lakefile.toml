@@ -4570,6 +4570,7 @@ globs = [
   "SignLogCapReturn2752",
   "SignLogCapReturnChild2752",
   "SignLogCapRootPoint2752",
+  "SignLogCapRootWindow2752",
   "SignLogCapRoute2752",
   "SignLogCapRowBoot2752",
   "SignLogCapRows2752",
