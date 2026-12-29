@@ -3,7 +3,9 @@ import Uniform2752CoupledDisj
 /-! `Prescribed` and `TableWord` by construction.
 
 The prepared and recorded words are table lookups at their cells:
-* `prescribed_canon`: if `Δ.D λ u` is the table word at the genuine cell of `λ`, then `Prescribed`;
+* `prescribed_canon`: if, at every decoded nonseed location `λ`, the placed word `Δ.D λ (U λ)` is
+  the table word at the genuine cell of `λ`, then `Prescribed`.  Only the actual label `U λ` is
+  constrained, so `D` may vary over the other labels of a fibre;
 * `tableword_canon`: if the quarter words, the recorded words and the matching middle
   candidates' words are the table words at their cells, then `TableWord` for `fams3`.
 These hold for every choice of the retained values `U`, the zeros `Z` and the record: the
@@ -52,10 +54,11 @@ open Uniform2754.Calls.Wire (Ring)
 def deepQuery (c : DCell) : Query := ⟨0, BitVec.ofNat _ (cellVal c)⟩
 
 theorem prescribed_canon (Δ : Deep sz K) (T : Query → BitVec 256)
-    (hD : ∀ l u, Δ.D l u = T (deepQuery (l, gen Δ l))) : Prescribed Δ T := by
-  intro q c e _ g
-  obtain ⟨-, h0, hv⟩ := deepAt_some Δ e
-  rw [hD, query_eq h0 (Bottom.packet _ _ _ _ _ _).isLt hv]
+    (hD : ∀ l, kind Δ l ≠ .out → kind Δ l ≠ .seed →
+      Δ.D l (Δ.U l) = T (deepQuery (l, gen Δ l))) : Prescribed Δ T := by
+  intro q c e ns g
+  obtain ⟨no, h0, hv⟩ := deepAt_some Δ e
+  rw [hD c.1 no ns, query_eq h0 (Bottom.packet _ _ _ _ _ _).isLt hv]
   obtain ⟨l, o⟩ := c
   simp only at g
   subst g
