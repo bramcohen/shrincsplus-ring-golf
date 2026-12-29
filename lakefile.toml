@@ -6433,6 +6433,7 @@ globs = [
   "Uniform2752InteriorBandOrderSort",
   "Uniform2752InteriorBandOrdered",
   "Uniform2752InteriorBandOrdinary",
+  "Uniform2752InteriorBandOrdinaryPaid",
   "Uniform2752InteriorBandOrdinaryRate",
   "Uniform2752InteriorBandOrdinarySel",
   "Uniform2752InteriorBandOwnerFiber",
