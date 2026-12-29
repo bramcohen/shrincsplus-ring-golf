@@ -26,6 +26,7 @@ variable {sk : SecretKey} {m : Message} {h : Hash} {mark : Mark}
 structure TopTravel (sk : SecretKey) (m : Message) (h : Hash) (mark : Mark) (a : ℕ) : Prop
     extends TopReturn sk m h mark a where
   span : BootSpan (tailEntry sk m) (topRun sk m h).1
+  seedWords : SeedWords (tailEntry sk m) (topRun sk m h).1
   before : Prefix image h either (Signer.Entry.treeState (tailEntry sk m))
     (topRun sk m h).1 (topRun sk m h).2.steps
   queries : ∃ qs, TracePrefix h either (Signer.Entry.treeState (tailEntry sk m))
@@ -63,34 +64,37 @@ theorem leave_quiet (pc : tree.pc = 0x1010) (hit : tree.getReg .x10 ≠ 0) :
 
 theorem selected_span (d : Chosen (tailEntry sk m) mark tree)
     (log : tree.getMem LOG = (tailEntry sk m).getMem LOG)
-    (span : BootSpan (tailEntry sk m) tree) :
+    (span : BootSpan (tailEntry sk m) tree) (words : SeedWords (tailEntry sk m) tree) :
     ∃ s j, j ≤ 51860 ∧ Quiet image either (tree.setPC 0x1018) s j ∧
       Counted (tailEntry sk m) mark s ∧ s.getMem LOG = 0 ∧
-      SavedPath.Data tree s ∧ BootSpan (tailEntry sk m) s := by
+      SavedPath.Data tree s ∧ BootSpan (tailEntry sk m) s ∧
+      SeedWords (tailEntry sk m) s := by
   have same : tailEntry sk m = initialState images2752 .sign (sk,m) := initial_sign_eq _
   have zero := log.trans (log_empty sk m)
-  rw [same] at d span ⊢
-  obtain ⟨s,j,cost,hj,_,run,_,saved,counted,frame⟩ := selected_counts d
+  rw [same] at d span words ⊢
+  obtain ⟨s,j,cost,hj,_,run,_,saved,counted,frame⟩ := selected_counts_both d
   have here : BootRange.Inside (tree.setPC 0x1018) := BootRange.start (by
     change BootRange.body 0x1018 = true
     decide)
   refine ⟨s,j,hj,BootRange.ordinary here run,counted,(frame LOG (by decide)).trans zero,
     ⟨saved,(PathData.loaded (sk,m)).transfer fun x lo _ =>
-      counted.frame x (.inr (.inr (by omega)))⟩,?_⟩
-  intro x lo hi
-  exact (frame x (by omega)).trans (span x lo hi)
+      counted.frame x (.inr (.inr (by omega)))⟩,?_,?_⟩
+  · intro x lo hi
+    exact (frame x (.inr (by omega))).trans (span x lo hi)
+  · intro x hx
+    exact (frame x (.inl (by rcases hx with rfl|rfl <;> decide))).trans (words x hx)
 
 theorem TopTravel.front_full (top : TopTravel sk m h mark a) (room : a ≤ CYCLE_LIMIT) :
     bootStop (evalWithAnswerFn h (bothRun sk m)).1 ∧
     BootSpan (tailEntry sk m) (evalWithAnswerFn h (startup sk m)) ∧
     Front sk m h mark (scanMemoryPlus (tailEntry sk m) h (topRun sk m h).1)
       (evalWithAnswerFn h (startup sk m)) a := by
-  obtain ⟨s,j,cap,travel,d,zero,saved,span⟩ := selected_span top.chosen top.log top.span
+  obtain ⟨s,j,cap,travel,d,zero,saved,span,words⟩ := selected_span top.chosen top.log top.span top.seedWords
   have initial : BeforeSeed (tailEntry sk m) (tailEntry sk m) := by
     unfold tailEntry
     rw [initial_sign_eq]
     exact BeforeSeed.initial (sk,m)
-  obtain ⟨u,r,c,first,kept,live⟩ := counted_span d initial zero saved span h
+  obtain ⟨u,r,c,first,kept,live⟩ := counted_span d initial zero saved span words h
   obtain ⟨qs,trace,ok⟩ := top.queries
   obtain ⟨p0,q0⟩ := (enter_quiet sk m).sound h
   obtain ⟨p1,q1⟩ := (leave_quiet top.pc top.hit).sound h

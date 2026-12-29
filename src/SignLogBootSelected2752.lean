@@ -43,13 +43,13 @@ private theorem away_start {a : Word} (hp : StartupWord a) :
 /-- Complete path from the selected branch destination to the return
 of the second count call. Keep both tables and the zero
 padding used to narrow the row for HT3, and the relocated heap. -/
-theorem selected_counts {input : ShrincsGolf.Input images2752.sizes .sign}
+theorem selected_counts_both {input : ShrincsGolf.Input images2752.sizes .sign}
     (d : Chosen (initialState images2752 .sign input) mark s) :
     ∃ u j c, j ≤ 51860 ∧ c ≤ 51878 ∧ Steps image (s.setPC 0x1018) j c u ∧
       (∃ start, Counts.Done start u) ∧
       (∀ i, 2 ≤ i → i < 824 → SaveTop.Saved (s.setPC 0x1018) u (SaveTop.source s) i) ∧
       Counted (initialState images2752 .sign input) mark u ∧
-      ∀ a : Word, 0x58000 ≤ a.toNat → u.getMem a = s.getMem a := by
+      ∀ a : Word, a.toNat < 32 ∨ 0x58000 ≤ a.toNat → u.getMem a = s.getMem a := by
   have tree := SaveTop.selected d.bounds
   have tree' : SaveTop.Selected (s.setPC 0x1018) (SaveTop.source s) :=
     ⟨tree.left,tree.right,tree.valid,tree.children⟩
@@ -87,6 +87,16 @@ theorem selected_counts {input : ShrincsGolf.Input images2752.sizes .sign}
     exact (out.frame a (by omega)).trans
       ((splitDone.frame a (by omega)).trans (done.frame a (by omega)))
 
+theorem selected_counts {input : ShrincsGolf.Input images2752.sizes .sign}
+    (d : Chosen (initialState images2752 .sign input) mark s) :
+    ∃ u j c, j ≤ 51860 ∧ c ≤ 51878 ∧ Steps image (s.setPC 0x1018) j c u ∧
+      (∃ start, Counts.Done start u) ∧
+      (∀ i, 2 ≤ i → i < 824 → SaveTop.Saved (s.setPC 0x1018) u (SaveTop.source s) i) ∧
+      Counted (initialState images2752 .sign input) mark u ∧
+      ∀ a : Word, 0x58000 ≤ a.toNat → u.getMem a = s.getMem a := by
+  obtain ⟨u,j,c,hj,hc,run,done,saved,counted,frame⟩ := selected_counts_both d
+  exact ⟨u,j,c,hj,hc,run,done,saved,counted,fun a ha => frame a (.inr ha)⟩
+
 theorem log_empty (sk : SecretKey) (m : Message) : (tailEntry sk m).getMem LOG = 0 := by
   unfold tailEntry
   rw [initial_sign_eq]
@@ -106,6 +116,22 @@ theorem selected_frame (d : Chosen (tailEntry sk m) mark tree)
   exact ⟨u,j,cost,hj,hc,run,counted,(frame LOG (by decide)).trans zero,
     saved,(PathData.loaded (sk,m)).transfer fun x lo _ =>
       counted.frame x (.inr (.inr (by omega)))⟩
+
+theorem selected_frame_both (d : Chosen (tailEntry sk m) mark tree)
+    (words : ∀ x : Word, x = 16 ∨ x = 24 → tree.getMem x = (tailEntry sk m).getMem x)
+    (log : tree.getMem LOG = (tailEntry sk m).getMem LOG) :
+    ∃ u j cost, j ≤ 51860 ∧ cost ≤ 51878 ∧ Steps image (tree.setPC 0x1018) j cost u ∧
+      Counted (tailEntry sk m) mark u ∧ u.getMem LOG = 0 ∧ SavedPath.Data tree u ∧
+      (∀ x : Word, x = 16 ∨ x = 24 → u.getMem x = (tailEntry sk m).getMem x) := by
+  have same : tailEntry sk m = initialState images2752 .sign (sk,m) := initial_sign_eq _
+  have zero := log.trans (log_empty sk m)
+  rw [same] at d words ⊢
+  obtain ⟨u,j,cost,hj,hc,run,_,saved,counted,frame⟩ := selected_counts_both d
+  refine ⟨u,j,cost,hj,hc,run,counted,(frame LOG (by decide)).trans zero,
+    ⟨saved,(PathData.loaded (sk,m)).transfer fun x lo _ =>
+      counted.frame x (.inr (.inr (by omega)))⟩,?_⟩
+  intro x hx
+  exact (frame x (.inl (by rcases hx with rfl|rfl <;> decide))).trans (words x hx)
 
 theorem selected_gaveUp (start : Started sk m h v)
     (prefixRun : ExitLink image h (tailEntry sk m) (tree.setPC 0x1018) c)
