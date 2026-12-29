@@ -1,4 +1,4 @@
-import SignLogCapBanks2752
+import SignLogCapBankBase2752
 import SignLogCapReturnChild2752
 
 /-! See docs/reduction/SignLogCapDual2752.md. -/

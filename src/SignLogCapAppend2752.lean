@@ -10,7 +10,7 @@ open SignerLog (image)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
 open SignerLog.Scan.PathWindow (slice slice_at slice_run)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-open Append (Chain Pending Accept Outcome loaded bucket)
+open Alias29.U2752.LogHeads.Append (Chain Pending Accept Outcome bucket)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2500000
@@ -64,7 +64,7 @@ theorem insert (h : Hash) (pc : s.pc = z.insertPC)
     (near : Append.parent s = s.getReg .x6)
     (chain : Chain s (bucket s) ps d) (ok : Accept s ps 256) :
     ∃ t n, Prefix image h z.cut s t n ∧ n ≤ 2568 ∧ Inserted z s t d ∧
-      Outcome (loaded (z.inserting s)) t d ps 256 := by
+      Outcome (Append.loaded (z.inserting s)) t d ps 256 := by
   have site : CodeAt image 0x3c54 helper :=
     CodeAt.of_take (by decide) (by decide) (by decide) rfl
   let im := slice 0x3c54 helper
@@ -113,7 +113,7 @@ theorem extend (h : Hash) (pc : s.pc = z.insertPC)
   have chain := (dir.contents k).chain
   rw [← ptr] at chain
   obtain ⟨u,n,pre,limit,result,out⟩ := insert h pc span near chain (dir.accept key newLabel cap reg)
-  let a := loaded (z.inserting s)
+  let a := Append.loaded (z.inserting s)
   have data : Directory a head tag slots ends xs :=
     ⟨fun i => contents_mem (dir.contents i) rfl,dir.apart⟩
   have pending : Pending a (ends k) (a.getReg .x8) :=
