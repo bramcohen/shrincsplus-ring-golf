@@ -448,7 +448,6 @@ Uniform2754LateRateBankB4,335593,Uniform2754LateRateBankRows.py,"a:header ""Rege
 Uniform2754LateRateBankB5,342853,Uniform2754LateRateBankRows.py,"a:header ""Regenerate with `Uniform2754LateRateBankRows.py""; b:density 0.91; c:size 342,853"
 Uniform2754OutsideTripleDepleteTable,25989,unknown,b:density 0.97; d:family name
 Uniform2754OutsideTripleDepleteWholeTable,58797,unknown,b:density 0.98; d:family name
-Uniform2754OutsideTripleEdgeTable,55901,unknown,b:density 0.96; d:family name
 Uniform2754OutsideTripleExceptionTable,64049,unknown,b:density 0.99; d:family name
 Uniform2754OutsideTripleFutureTable,58771,unknown,b:density 0.99; d:family name
 Uniform2754OutsideTripleInteriorFuturePacked,278766,unknown,"b:density 0.99; c:size 278,766"

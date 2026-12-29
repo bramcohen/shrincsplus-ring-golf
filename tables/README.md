@@ -21,7 +21,7 @@ and classification reason (a = generator named in the header, b = literal densit
 over 60%, c = over 200 KB, d = table family name). Of the 46 modules naming a generator,
 42 have one in [generators/](../generators/). The four missing generators belong to
 `Uniform2754CarrierGuard{Cells,Contact,Exact}` and `Uniform2754CarrierSlackTable`.
-The remaining 1,872 modules have `unknown` in the generator column.[^rim]
+The remaining 1,871 modules have `unknown` in the generator column.[^rim]
 
 [^rim]: `unknown` means the original header did not name a generator. This includes
     all 38 excluded `Uniform2754ChainRimHistU*` modules. [Regenerate them](#regenerating-the-rim-catalogue-proofs)
@@ -163,7 +163,6 @@ literal files, **not** the proof-only output of `--lean-slots`.
 | [Uniform2754ChainCompactPilot](#uniform2754chaincompactpilot) | 1 | 0.06 | unknown |
 | [Uniform2754OutsideTripleDepleteWholeTable](#uniform2754outsidetripledepletewholetable) | 1 | 0.06 | unknown |
 | [Uniform2754OutsideTripleFutureTable](#uniform2754outsidetriplefuturetable) | 1 | 0.06 | unknown |
-| [Uniform2754OutsideTripleEdgeTable](#uniform2754outsidetripleedgetable) | 1 | 0.05 | unknown |
 | [Uniform2754ChainDetailedMean](#uniform2754chaindetailedmean) | 1 | 0.05 | unknown |
 | [Uniform2754ChainDetailedData](#uniform2754chaindetaileddata) | 1 | 0.05 | unknown |
 | [Uniform2754ChainScalarProofAtoms](#uniform2754chainscalarproofatoms) | 1 | 0.05 | unknown |
@@ -2534,12 +2533,6 @@ literal files, **not** the proof-only output of `--lean-slots`.
 | Module | Bytes | Generator |
 |---|---:|---|
 | Uniform2754OutsideTripleFutureTable | 58,771 | unknown |
-
-### Uniform2754OutsideTripleEdgeTable
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754OutsideTripleEdgeTable | 55,901 | unknown |
 
 ### Uniform2754ChainDetailedMean
 

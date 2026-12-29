@@ -82,6 +82,13 @@ def collect(stage):
     # The 2,752 line (D1.At2752) is built separately and is not part of this bundle.
     names = [n for n in names if not n.endswith('2752')]
     paths = {n: ROOT / 'src' / (n+'.lean') for n in names}
+    # The catalog is both a standalone module and a generated bundle input.
+    # Keep its original position in the manifest and check both copies.
+    catalog = paths.pop(PREFIX+'Catalog', None)
+    if catalog is not None:
+        manifest = (ROOT / 'docs' / 'd1_generated.sha256').read_text().splitlines()
+        if f'{sha256(catalog.read_bytes()).hexdigest()}  {catalog.name}' not in manifest:
+            raise ValueError(f'Stale committed catalog {catalog.name}')
     commands = {
         'generated': ['sh', TOOLS / 'd1_generate_all.sh', stage],
         'slices': [sys.executable, '-I', '-B', TOOLS / 'd1_slices.py', stage, 'all'],
