@@ -1,8 +1,8 @@
 import SignLogTargetTail2752
-import SignLogKeyLost2752
+import SignLogMarkGate2752
 
 /-! The physical signer and shared missing-root event. The finite table can
-be chosen after fixing the key and message. See SignLogKeyScan2752. -/
+be chosen after fixing the key and message. See SignLogMarkTail2752. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages
 open ShrincsGolf ShrincsGolf.Riscv OracleComp OracleComp.EvalDist
 open Alias29.Contest Alias29.Contest.SaltWire
@@ -18,7 +18,7 @@ set_option maxRecDepth 14000
 attribute [local irreducible] footprint seed message index stream
 
 variable (sk : SecretKey) (m : Message) (mark : Digest.Mark)
-local notation "gate" => (KeygenTie.plan.lost sk)
+local notation "gate" => (markedLost sk mark)
 local notation "startState" => (entry sk m)
 
 /-- Only the active row witnesses from the physical comparison frame. -/
@@ -58,22 +58,12 @@ theorem key_weighted (rows : HasRows sk m mark) (cover : CoversFailure sk m mark
         ENNReal.ofReal (RetryH.H (1 - 1/120000) (1/10^10) (2^25) 26 : ℝ) := by
   obtain ⟨E,subE,ok,⟨fp⟩⟩ := rows (pool startState ∪
     footprint (liftM (withKeyEvent gate (sub.run .sign (sk,m))) : OracleComp World _))
-  exact weighted sk m (KeygenTie.lost_words sk)
+  exact weighted sk m (marked_words sk mark)
     (fun _ h => subE (Finset.mem_union_left _ h))
     (fun _ h => subE (Finset.mem_union_right _ h)) (active_rate sk m mark ok fp) cover
-
-theorem key_tail (rows : HasRows sk m mark) (cover : CoversFailure sk m mark) :
-    Pr[fun z => z.1 = false ∧ z.2.output = none |
-      withRandomOracle (withKeyEvent gate (sub.run .sign (sk,m)))] ≤ (1 : ENNReal) / 2^395 := by
-  refine (key_weighted sk m mark rows cover).trans ?_
-  have h : (RetryH.H (1 - 1/120000) (1/10^10) (2^25) 26 : ℝ) ≤ ((1/2^395 : ℚ) : ℝ) :=
-    Rat.cast_le.mpr (RetryH.tail _ _ (by norm_num) le_rfl (by norm_num) le_rfl)
-  refine (mul_le_of_le_one_left' probEvent_le_one).trans ((ENNReal.ofReal_le_ofReal h).trans_eq ?_)
-  norm_num [ENNReal.ofReal_div_of_pos, ENNReal.ofReal_pow]
 
 #print axioms active_rate
 #print axioms rows_of_all
 #print axioms key_weighted
-#print axioms key_tail
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages
