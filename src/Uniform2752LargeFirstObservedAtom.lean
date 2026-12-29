@@ -48,6 +48,60 @@ open Contacts Paths Batch Ordering Donor
 open _root_.Alias29.Digest (Ticket)
 variable {q : ℕ}
 
+theorem encode_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width k))
+    (z : Fin 11) (L : Law) (i h : FirstState) (m : Fin 15)
+    (f : Option (Fin q)) (fee : Miss → ℚ) :
+    let C := sameSite (bundle45 k v) (Event.path k r) z
+    let a := f.map (turn C)
+    i.1.val = (C 0).card → h.1.val = (C 4).card → m.val = (freshSet C).card →
+    (∀ l, f = some l → l ∈ freshSet C) →
+    (∀ l ∈ freshSet C, turn C l ∈ L.support) →
+    ∃ e : Pool (Option (Fin q)) Ranks → Rank.Atoms (Paths.radix z.val) L a i m,
+      (∀ u u', e u = e u' → ∀ l ∈ carrier C, u (some l) z = u' (some l) z) ∧
+      ∀ u, (e u).1 = u none z ∧ Rank.atom (Rank.digitsAt z) (Rank.dirs k z r) L a i h m fee (e u) =
+        Rank.fixedCost L a i m * fee (tapeMask (bundle45 k v) (Event.path k r) u z) := by
+  intro C a inc outc arr hf ok
+  obtain ⟨g,ig,eg⟩ := Ordering.listing (C 0) inc.symm
+  have count : (additional (freshSet C) f).card = m.val - must a := by
+    rw [extra_count _ f hf (turn C),arr]
+  obtain ⟨b,ib,eb⟩ := Ordering.listing _ count
+  have fresh (j : Fin (m.val-must a)) : b j ∈ freshSet C := by
+    have mem : b j ∈ additional (freshSet C) f := by rw [← eb];exact mem_image_of_mem b (mem_univ j)
+    rw [← (groups C f hf).1]
+    exact mem_union_left _ mem
+  let times := fun j => (⟨turn C (b j),ok _ (fresh j)⟩ : ↥L.support)
+  let E (u : Pool (Option (Fin q)) Ranks) : Rank.Atoms (Paths.radix z.val) L a i m :=
+    let d := tapeDraw k z v u
+    ⟨u none z,fun j => d (g j),fun j => (times j,d (b j)),Rank.extraDraw d (turn C) f⟩
+  refine ⟨E,?_,?_⟩
+  · intro u u' eq l hl
+    rw [carrier,← (groups C f hf).1,← eg,← eb] at hl
+    rcases mem_union.mp hl with h0 | h1
+    · obtain ⟨j,_,rfl⟩ := mem_image.mp h0
+      exact congrArg (fun x => (x.2.1 j).1) eq
+    rcases mem_union.mp h1 with ha | hc
+    · obtain ⟨j,_,rfl⟩ := mem_image.mp ha
+      exact congrArg (fun x => (x.2.2.1 j).2.1) eq
+    have recover (f : Option (Fin q)) (mem : l ∈ chosen f)
+        (same : Rank.extraDraw (tapeDraw k z v u) (turn C) f =
+          Rank.extraDraw (tapeDraw k z v u') (turn C) f) : u (some l) z = u' (some l) z := by
+      cases f with
+      | none => simp [chosen] at mem
+      | some x =>
+        have hx : l = x := mem_singleton.mp mem
+        subst l
+        exact congrArg (fun d => (d ⟨0,Nat.zero_lt_one⟩).1) same
+    exact recover f hc (congrArg (fun x => x.2.2.2) eq)
+  intro u
+  let y := (E u).2
+  have eval : Rank.evaluate (Rank.digitsAt z) (Rank.digitsAt z (u none z)) (Rank.dirs k z r)
+      L.support a y = (tapeMask (bundle45 k v) (Event.path k r) u z,(C 4).card) :=
+    tape_eval k r v u z f hf g ig eg b ib eb L.support times (fun _ => rfl)
+  refine ⟨rfl,?_⟩
+  change Rank.atom (Rank.digitsAt z) (Rank.dirs k z r) L a i h m fee (u none z,y) = _
+  have feasible : L.feasible a i h m := Ordering.supported C L i h m inc outc arr f hf ok
+  simp only [Rank.atom,eval,if_pos feasible,if_pos outc.symm]
+
 theorem observed_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width k))
     (u : Pool (Option (Fin q)) Ranks) (z : Fin 11) (L : Law) (i h : FirstState) (m : Fin 15)
     (f : Option (Fin q)) (fee : Miss → ℚ) :
@@ -60,26 +114,11 @@ theorem observed_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.widt
       x.1 = u none z ∧ Rank.atom (Rank.digitsAt z) (Rank.dirs k z r) L a i h m fee x =
         Rank.fixedCost L a i m * fee (tapeMask (bundle45 k v) (Event.path k r) u z) := by
   intro C a inc outc arr hf ok
-  obtain ⟨g,ig,eg⟩ := Ordering.listing (C 0) inc.symm
-  have count : (additional (freshSet C) f).card = m.val - must a := by
-    rw [extra_count _ f hf (turn C),arr]
-  obtain ⟨b,ib,eb⟩ := Ordering.listing _ count
-  have fresh (j : Fin (m.val-must a)) : b j ∈ freshSet C := by
-    have mem : b j ∈ additional (freshSet C) f := by rw [← eb];exact mem_image_of_mem b (mem_univ j)
-    rw [← (groups C f hf).1]
-    exact mem_union_left _ mem
-  let times := fun j => (⟨turn C (b j),ok _ (fresh j)⟩ : ↥L.support)
-  let d := tapeDraw k z v u
-  let y : Rank.Samples (Paths.radix z.val) L.support a i.1.val (m.val-must a) :=
-    ⟨fun j => d (g j),fun j => (times j,d (b j)),Rank.extraDraw d (turn C) f⟩
-  have eval : Rank.evaluate (Rank.digitsAt z) (Rank.digitsAt z (u none z)) (Rank.dirs k z r)
-      L.support a y = (tapeMask (bundle45 k v) (Event.path k r) u z,(C 4).card) :=
-    tape_eval k r v u z f hf g ig eg b ib eb L.support times (fun _ => rfl)
-  refine ⟨⟨u none z,y⟩,rfl,?_⟩
-  have feasible : L.feasible a i h m := Ordering.supported C L i h m inc outc arr f hf ok
-  simp only [Rank.atom,eval,if_pos feasible,if_pos outc.symm]
+  obtain ⟨e,_,he⟩ := encode_atom k r v z L i h m f fee inc outc arr hf ok
+  exact ⟨e u,he u⟩
 
 end Refresh
+#print axioms Refresh.encode_atom
 #print axioms Ordering.supported
 #print axioms Ordering.listing
 #print axioms Refresh.observed_atom
