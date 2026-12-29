@@ -1387,3 +1387,26 @@ lines = ["Worst ppm 879 high 672327540 total 1163061093 spare 36509851"]
 note = "Uniform2754WorkerThreeD1Schedule2752.md"
 line_count = 5
 sha256 = "783f56892136a3801ee71f61dfb871b0c7d3bd3417868596ddc62695f7d05d1c"
+
+[Uniform2752InteriorBandTicks]
+note = "Uniform2752InteriorBandTicks.md"
+missing = "four generated part files for --emit and comparison of the generated SHA-256 manifest"
+
+[Uniform2752InteriorFrozen]
+note = "Uniform2752InteriorFrozen.md"
+missing = "four generated search logs for --combine"
+
+[Uniform2752InteriorGrid]
+note = "Uniform2752InteriorFrozen.md"
+args = ["--build-grid"]
+line_count = 200
+sha256 = "a737b639c491762688706cd2ee287db70f1b1589a1dc80d04d2f508cea747bcd"
+
+[Uniform2752InteriorSlab]
+note = "Uniform2752InteriorFrozen.md"
+# With no plan argument the prototype checks the four examples in the note.
+line_count = 4
+
+[Uniform2752InteriorTransport]
+note = "Uniform2752InteriorTransport.md"
+lines = ["144 boundary and random comparisons passed"]
