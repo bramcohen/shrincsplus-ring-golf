@@ -1,0 +1,142 @@
+import SignLogHeapInstall2752
+
+/-! See docs/reduction/SignLogInstaller2752.md. -/
+namespace Alias29.U2752.LogHeap
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+open Signer.Scan.Attached (Layer)
+open SignerLog.Scan.PathWindow (slice slice_at slice_run Quiet)
+open LowerFrames (choose w pc atRow atTip atSave count count_le addr low high aligned valid cut bias leaf header links base put parentNode triples closeRow nextPC)
+set_option autoImplicit false
+set_option maxRecDepth 22000
+set_option maxHeartbeats 2600000
+
+variable {s : MachineState} {l : Layer} {j : Nat} {p first level : Word}
+
+private theorem parent_exec (l : Layer) :
+    symRun {} (part l (atRow l+20) (choose l 10 11 11)) (pc l (atRow l+20))
+      (choose l 10 11 11) = some (parentNode l) := by
+  cases l
+  · exact LowerFrames.inner2
+  · exact LowerFrames.inner1
+  · exact LowerFrames.inner0
+
+private theorem triples_exec (l : Layer) :
+    symRun {} (part l (atTip l+5) (choose l 8 9 9)) (pc l (atTip l+5))
+      (choose l 8 9 9) = some (triples l) := by
+  cases l
+  · exact LowerFrames.triples2
+  · exact LowerFrames.triples1
+  · exact LowerFrames.triples0
+
+private theorem link_steps
+    (hp : s.pc = if j < count l / 2 then pc l (atRow l+20) else pc l (atTip l)) (hj : j < 1984)
+    (a : s.getReg .x4 = addr j) (ix : s.getReg .x8 = w j) (head : s.getReg .x13 = first)
+    (lev : s.getReg .x14 = level) (ram : s.getReg .x20 = 0x92000) :
+    ∃ t k c, Steps (block l) s k c t ∧ k ≤ c ∧ c ≤ 17 ∧ t.pc = pc l (atSave l) ∧
+      t.getReg .x19 = header l j first level ∧ RegsPreserved [.x19,.x20,.x21] s t ∧
+      ∀ off : Word, t.getMem (addr j + off) = links l j first off (s.getMem (addr j + off)) := by
+  by_cases inner : j < count l / 2
+  · rw [if_pos inner] at hp
+    have ok : (parentNode l).obligs s := by
+      cases l <;> exact ⟨aligned hj a,valid hj a 16 4 (by decide) (by decide) (by decide)⟩
+    have run := symRun_sound (parent_exec l) (here l _ _ (by cases l <;> decide)) s hp ok
+    refine ⟨_,_,_,run,by cases l <;> decide,by cases l <;> decide,by cases l <;> rfl,?_,
+      SymState.regsPreserved (st := (parentNode l).st) (by cases l <;> rfl) s _,?_⟩
+    · rw [header,if_pos inner,← ix,← head,← lev]
+      cases l <;> rfl
+    · intro off
+      have same : ((parentNode l).toState s).mem = (LowerFrames.inner0.res.toState s).mem := by cases l <;> rfl
+      rw [MachineState.getMem,same]
+      change (LowerFrames.inner0.res.toState s).getMem _ = _
+      simp only [Result.toState_getMem,LowerFrames.inner0.res,memEval_cons,memEval_nil,
+        Addr.eval,E.eval,BinOp.eval,a,ix,ram,BitVec.add_right_inj,links,if_pos inner]
+      split_ifs <;> first | rfl | (subst off; rfl)
+  · rw [if_neg inner] at hp
+    obtain ⟨u,k,start,bound,up,pos,regs,mem⟩ := tip_position hp hj a ix head
+    have ub := (regs .x4 (by decide)).trans a
+    have ok : (triples l).obligs u := by
+      cases l <;> exact ⟨aligned hj ub,valid hj ub 40 4 (by decide) (by decide) (by decide)⟩
+    have run := symRun_sound (triples_exec l) (here l _ _ (by cases l <;> decide)) u up ok
+    have kc : (triples l).steps ≤ (triples l).cycles := by cases l <;> decide
+    have cc : (triples l).cycles ≤ 12 := by cases l <;> decide
+    refine ⟨_,_,_,start.trans run,by omega,by omega,by cases l <;> rfl,?_,?_,?_⟩
+    · rw [header,if_neg inner,← pos]
+      cases l <;> rfl
+    · intro r hr
+      exact (SymState.regsPreserved (st := (triples l).st) (clob := [.x19,.x20,.x21])
+        (by cases l <;> rfl) u _ r hr).trans (regs r (by simp at hr ⊢; tauto))
+    · intro off
+      have same : ((triples l).toState u).mem = (LowerFrames.triples0.res.toState u).mem := by cases l <;> rfl
+      rw [MachineState.getMem,same]
+      change (LowerFrames.triples0.res.toState u).getMem _ = _
+      simp only [Result.toState_getMem,LowerFrames.triples0.res,memEval_cons,memEval_nil,
+        Addr.eval,E.eval,BinOp.eval,ub,pos,BitVec.add_right_inj,links,if_neg inner]
+      simp only [mem]
+      by_cases fresh : off = 40#64
+      · subst off; rfl
+      · simp only [if_neg fresh]
+
+private theorem close_exec (l : Layer) :
+    symRun {} (part l (atSave l) 5) (pc l (atSave l)) 5 = some (closeRow l) := by
+  cases l
+  · exact LowerFrames.close2
+  · exact LowerFrames.close1
+  · exact LowerFrames.close0
+
+/-- The exact replacement for a doubleword at an arbitrary offset. -/
+def word (l : Layer) (j : Nat) (p first level off old : Word) : Word :=
+  if off = 32#64 then header l j first level else links l j first off (common l j p off old)
+
+theorem installRow (hp : s.pc = pc l (atRow l)) (hj : j < count l)
+    (a : s.getReg .x4 = addr j) (ix : s.getReg .x8 = w j) (ptr : s.getReg .x9 = p)
+    (head : s.getReg .x13 = first) (lev : s.getReg .x14 = level)
+    (m : s.getReg .x17 = w (modulus l j)) (cap : s.getReg .x18 = w (capacity l j)) :
+    ∃ t k c, Steps (block l) s k c t ∧ k ≤ c ∧ c ≤ 42 ∧ t.pc = nextPC l (j+1) ∧
+      t.getReg .x4 = addr (j+1) ∧ t.getReg .x8 = w (j+1) ∧ t.getReg .x9 = advance l j p ∧
+      RegsPreserved [.x4,.x8,.x9,.x19,.x20,.x21] s t ∧
+      ∀ off : Word, t.getMem (addr j + off) =
+        word l j p first level off (s.getMem (addr j + off)) := by
+  obtain ⟨start,up⟩ := put_steps hp hj a m
+  have bound := count_le l
+  let u := (put l).toState s
+  have more : u.getReg .x9 = advance l j p := by
+    simp only [u,Result.toState_getReg,put,LowerFrames.install.res,RegFile.get,E.eval,BinOp.eval,ptr,cap]
+    rfl
+  obtain ⟨v,k,c,run,kn,cn,vp,hdr,regs,mem⟩ := link_steps up (by omega) a ix head lev rfl
+  have vb := (regs .x4 (by decide)).trans a
+  have vi := (regs .x8 (by decide)).trans ix
+  have plus : v.getReg .x8 + 1 = w (j+1) := by rw [vi]; exact bv_ofNat_add _ 1
+  have ok : (closeRow l).obligs v := by
+    cases l <;> exact valid (by omega) vb 32 8 (by decide) (by decide) (by decide)
+  have last : Steps (block l) v 5 5 ((closeRow l).toState v) := by
+    have h := symRun_sound (close_exec l) (here l _ _ (by cases l <;> decide)) v vp ok
+    cases l <;> exact h
+  refine ⟨_,_,_,start.trans (run.trans last),by omega,by omega,?_,?_,?_,?_,?_,?_⟩
+  · have eq : ((closeRow l).toState v).pc =
+        if ((if (v.getReg .x8 + 1).ult (w (count l)) then 1#64 else 0#64) != 0)
+          then pc l 7 else pc l (atSave l+5) := by cases l <;> rfl
+    rw [eq,plus,BitVec.ult,bv_ofNat_toNat_of_lt (by omega),bv_ofNat_toNat_of_lt (by omega)]
+    by_cases small : j+1 < count l <;> simp [nextPC,small]
+  · have eq : ((closeRow l).toState v).getReg .x4 = v.getReg .x4 + 64 := by cases l <;> rfl
+    rw [eq,vb,addr,addr,base,base,Nat.mul_add,Nat.mul_one,← Nat.add_assoc]
+    exact bv_ofNat_add _ _
+  · cases l <;> exact plus
+  · have eq : ((closeRow l).toState v).getReg .x9 = v.getReg .x9 := by cases l <;> rfl
+    exact eq.trans ((regs .x9 (by decide)).trans more)
+  · intro r hr
+    refine (SymState.regsPreserved (st := (closeRow l).st)
+      (clob := [.x4,.x8,.x9,.x19,.x20,.x21]) (by cases l <;> rfl) v _ r hr).trans ?_
+    rw [regs _ (by simp at hr ⊢; tauto)]
+    exact SymState.regsPreserved (st := LowerFrames.install.res.st)
+      (clob := [.x4,.x8,.x9,.x19,.x20,.x21]) rfl s _ r hr
+  · intro off
+    have same : ((closeRow l).toState v).mem = (LowerFrames.close0.res.toState v).mem := by cases l <;> rfl
+    rw [MachineState.getMem,same]
+    change (LowerFrames.close0.res.toState v).getMem _ = _
+    simp only [Result.toState_getMem,LowerFrames.close0.res,memEval_cons,memEval_nil,
+      Addr.eval,E.eval,vb,hdr,BitVec.add_right_inj,word]
+    rw [mem,put_mem a ix ptr m cap]
+
+end Alias29.U2752.LogHeap
