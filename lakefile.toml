@@ -2460,6 +2460,7 @@ globs = [
   "HT3LiveAppendRecordHigh",
   "HT3LiveAppendRecordLeft",
   "HT3LiveAppendRecordLow",
+  "HT3LiveAppendRecordRight",
   "HT3LiveAppendSavedCursor",
   "HT3LiveAppendSavedKeep",
   "HT3LiveAppendSavedLabel",
