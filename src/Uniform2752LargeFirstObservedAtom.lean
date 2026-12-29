@@ -54,6 +54,8 @@ def tracks (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width k))
   let C := sameSite (bundle45 k v) (Event.path k r) z
   let dirs := fun l (j : Fin 4) => (bundle45 k v).dir l (4*z.val+j.val)
   ∃ (g : Fin i.1.val → Fin q) (b : Fin (m.val-must a) → Fin q),
+    (∃ h, g = (Ordering.listing (C 0) (c := i.1.val) h).choose) ∧
+    (∃ h, b = (Ordering.listing (additional (freshSet C) f) (c := m.val-must a) h).choose) ∧
     Function.Injective g ∧ univ.image g = C 0 ∧
     Function.Injective b ∧ univ.image b = additional (freshSet C) f ∧
     (∀ j, (x.2.1 j).2 = dirs (g j)) ∧
@@ -81,10 +83,14 @@ theorem encode_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width 
       ∀ u, (e u).1 = u none z ∧ Rank.atom (Rank.digitsAt z) (Rank.dirs k z r) L a i h m fee (e u) =
         Rank.fixedCost L a i m * fee (tapeMask (bundle45 k v) (Event.path k r) u z) := by
   intro C a inc outc arr hf ok
-  obtain ⟨g,ig,eg⟩ := Ordering.listing (C 0) inc.symm
+  let g := (Ordering.listing (C 0) inc.symm).choose
+  have ig : Function.Injective g := (Ordering.listing (C 0) inc.symm).choose_spec.1
+  have eg : univ.image g = C 0 := (Ordering.listing (C 0) inc.symm).choose_spec.2
   have count : (additional (freshSet C) f).card = m.val - must a := by
     rw [extra_count _ f hf (turn C),arr]
-  obtain ⟨b,ib,eb⟩ := Ordering.listing _ count
+  let b := (Ordering.listing _ count).choose
+  have ib : Function.Injective b := (Ordering.listing _ count).choose_spec.1
+  have eb : univ.image b = additional (freshSet C) f := (Ordering.listing _ count).choose_spec.2
   have fresh (j : Fin (m.val-must a)) : b j ∈ freshSet C := by
     have mem : b j ∈ additional (freshSet C) f := by rw [← eb];exact mem_image_of_mem b (mem_univ j)
     rw [← (groups C f hf).1]
@@ -113,7 +119,7 @@ theorem encode_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width 
         exact congrArg (fun d => (d ⟨0,Nat.zero_lt_one⟩).1) same
     exact recover f hc (congrArg (fun x => x.2.2.2) eq)
   · intro u
-    exact ⟨g,b,ig,eg,ib,eb,fun _ => rfl,fun _ => ⟨rfl,rfl⟩,
+    exact ⟨g,b,⟨inc.symm,rfl⟩,⟨count,rfl⟩,ig,eg,ib,eb,fun _ => rfl,fun _ => ⟨rfl,rfl⟩,
       fun l hl => extra_dirs (tapeDraw k z v u) (turn C) f l hl⟩
   intro u
   let y := (E u).2
