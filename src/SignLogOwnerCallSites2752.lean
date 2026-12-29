@@ -26,7 +26,7 @@ private theorem call_at {w : BitVec 32} {a off : Word} (site : CodeAt image a [w
     (pc : s.pc = a) (op : (decodeInstruction w).bind classify = some (.jal .x1 off))
     (cost : (decodeInstruction w).map instructionCycles = some 1) :
     Steps image s 1 1 ((s.setReg .x1 (a+4)).setPC (a+off)) := by
-  refine one (site.fetch_at 0 _ rfl s (by rw [pc]; exact (BitVec.add_zero _).symm)) op cost ?_
+  refine one (CodeAt.fetch_at site 0 _ rfl s (by rw [pc]; exact (BitVec.add_zero _).symm)) op cost ?_
   rw [Micro.exec,pc]
 
 def scanWord : Height → BitVec 32
@@ -55,7 +55,7 @@ theorem full_exit (pc : s.pc = h.seek+600) : Steps image s 1 1 (s.setPC h.miss) 
   have site : CodeAt image (h.seek+600) [0x22c0006f] := by
     cases h <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
   refine one (m := .jal .x0 0x22c)
-    (site.fetch_at 0 _ rfl s (by rw [pc]; exact (BitVec.add_zero _).symm)) rfl rfl ?_
+    (CodeAt.fetch_at site 0 _ rfl s (by rw [pc]; exact (BitVec.add_zero _).symm)) rfl rfl ?_
   rw [Micro.exec,pc]
   cases h <;> rfl
 
