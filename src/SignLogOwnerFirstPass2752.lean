@@ -23,7 +23,7 @@ set_option maxHeartbeats 2200000
 
 def Ordered {ι : Type} (h : Hash) (l : Tree) (c : Fin (newCT 0)) (f : ι → Ans)
     (I : MachineState → ℕ → List ι → Prop) : Prop :=
-  ∀ s b x xs, I s b (x::xs) → ∃ u t i j left,
+  ∀ s b x xs, I s b (x::xs) → pad s < 14 → Wins c f (x::xs) s → ∃ u t i j left,
     Prefix image h ownerStop s u i ∧ i + left ≤ b ∧
     pad u = pad s ∧ slots u = slots s ∧
     (u.getMem 0x18f0).toNat = c.val ∧ h (query u) = f x ∧
@@ -42,7 +42,7 @@ theorem Ordered.run (order : Ordered h l c f I) (init : I s b xs)
   | nil => simp [Wins,lost] at win
   | cons x xs ih =>
     obtain ⟨u,t,i,j,left,pre,work,eq,credit,carry,answer,safe,path,cost,done,typed,next⟩ :=
-      order s b x xs init
+      order s b x xs init small win
     have ok : Wins c f (x::xs) u := by unfold Wins; rw [eq]; exact win
     have hit := winning done carry (eq.trans_lt small) safe (by rw [credit]; exact size) answer ok
     rw [List.length_cons]

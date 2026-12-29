@@ -33,3 +33,29 @@ same hash and exact header answer. An empty list cannot win.
 Therefore a missing output from the isolated owner program implies
 a loss on the ordered packets, conditional on the physical traversal,
 the callback steps and the data needed to type a selected return.
+
+### Entry through HASH
+
+The three owner copies share words 0 through 21, while the patched
+branch at word 35 occurs only after the reply. Check the initial
+two instructions separately. A positive count puts the next fetch
+at word 2. The next 20 instructions end with an indirect call, so
+the fetch check needs no successor for the last instruction. The
+existing register proof supplies the destination 0x20ec. Check the
+17 packet stores and setup instructions by the same method. The
+endpoint 0x2130 lies outside the owner exit windows, so all 39 steps
+form a stopped prefix. The ECALL there reads the original packet and
+returns the specified hash at 0x2134.
+
+### Return through the patched test
+
+At word 35 the branch offset changes from 84 to 80. Status four
+would therefore reach the zero-return instruction at word 55.
+Require a winning list before invoking the ordinary return lemma.
+The gate then implies status zero or one. The 13 restored words give
+x9 = x10 − 4, so both offsets fall through to word 36. Reuse the
+old path only after checking this branch. The remaining paths have
+at most ten instructions after the status dispatch. For a resume
+check the last jump separately, since the second pass skips it.
+For selection check the one or two twin tests followed by the
+eight child and return instructions.
