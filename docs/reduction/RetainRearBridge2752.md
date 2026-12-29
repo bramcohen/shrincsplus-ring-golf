@@ -204,3 +204,20 @@ in the recipe is the supremum at that cut. Start with cut
 $1+\sup H$, which retains every credit. This argument uses one
 empty case and one cons case. Its proof size is independent of the
 number of policy words and ticket coefficients.
+
+## Implementing the mask selection without a case table
+
+Use the ordered sublist of $[0,1,2,3]$ consisting of the active
+positions. Its head option is the first successful membership test,
+as follows by induction on the original list. Every mask element
+occurs in the sublist and the sublist has no duplicates. If it is
+nonempty with head $i$, the assertion that all elements equal $i$
+is equivalent to its tail being empty. A nonempty tail would contain
+another element equal to $i$, contradicting distinctness. Thus the
+limit is used precisely for a one-element list whose index is at
+least two. At that list length the tail is the unit row, so the
+special case agrees with an ordinary fold that uses the limit as
+its count. The zero-length case returns the unit. The remaining
+case always uses the load. This needs only three list shapes and
+one comparison, independent of the mask. The same proof works
+for the two radii with a common argument for the ticket push.
