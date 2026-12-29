@@ -63,6 +63,21 @@ theorem score_eq (S : Thresholds) (t : Fin 28) (i : Fin 3) :
   simp only [score, cfg, RetainPacked2752.fastScore, fastPrice_eq, initial_eq]
   <;> rfl
 
+private theorem castTick (a b u : ℕ) (hu : 0 < u)
+    (h : a * 10^9 ≤ b * u) : (a : ℚ) / u ≤ (b : ℚ) / 10^9 := by
+  rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+  exact_mod_cast h
+
+theorem priceTarget (i : Fin 3) (t : Fin 28) (m : ℕ) (h : m ≤ target t i) :
+    Load.commonPrice i t * (Load.unitCap i * ((m : ℚ) / walkUnit (t.val+1))) * 10^6 ≤
+      (widthTicks (t.val+1) i : ℚ) / 10^9 := by
+  rw [Source2752.widthCost]
+  have hd : 0 < widthDen := by unfold widthDen; positivity
+  have hu : 0 < walkUnit (t.val+1) := by unfold walkUnit rowUnit gridUnit; positivity
+  apply castTick _ _ _ (Nat.mul_pos hd hu)
+  refine le_trans ?_ (targetRoom t i)
+  exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left (widthAtom i * Load.pooled i.val (t.val+1)) h)
+
 theorem width_bound (S : Thresholds) (t : Fin 28) (i : Fin 3)
     (h : score S t i ≤ target t i) :
     Walk2752.widthCost S t i ≤ (widthTicks (t.val+1) i : ℚ) / 10^9 := by
@@ -71,19 +86,9 @@ theorem width_bound (S : Thresholds) (t : Fin 28) (i : Fin 3)
   have ok := Sweep.forward grid gridUnit i q (S i t).1 (S i t).2 observe
     (RetainPacked2752.fastPlan (setup S t i)) (fastSound grid i q _ _ (by unfold q; omega))
   refine (width_forward S t i _ ok).trans ?_
-  change Load.commonPrice i t * (Load.unitCap i *
-    ((numerator grid gridUnit i q (S i t).1 (S i t).2 0 : ℚ) / walkUnit q +
-     (B 7 (terminal gridUnit i q false) : ℚ) / walkUnit q)) * 10^6 ≤ _
-  rw [← add_div, ← Nat.cast_add, Source2752.widthCost]
-  have hd : 0 < widthDen := by unfold widthDen; positivity
-  have hu : 0 < walkUnit q := by unfold walkUnit rowUnit gridUnit; positivity
-  rw [div_le_div_iff₀ (by positivity) (by norm_num)]
-  have le : widthTotal t i (walkMass grid S t i B) * 10^9 ≤
-      widthTicks q i * (widthDen * walkUnit q) := by
-    refine le_trans ?_ (targetRoom t i)
-    rw [score_eq] at h
-    exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left (widthAtom i * Load.pooled i.val (t.val+1)) h)
-  exact_mod_cast le
+  rw [massPrice grid S t i B]
+  rw [score_eq] at h
+  exact priceTarget i t (walkMass grid S t i B) h
 
 theorem refinedJoined (S : Thresholds) (t : Fin 28) (ht : 6 ≤ t.val+1)
     (structural : joined t ≤ ∑ p ∈ range 8, subtotal grid S t p)

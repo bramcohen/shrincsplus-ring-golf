@@ -90,3 +90,12 @@ the two integer charges after combining two equal denominators.
 The latter substitutes $T$ itself after the positive multiplier
 has been cancelled. This separates the two casts from all plan
 definitions and uses a single instance of the positivity proof.
+
+The equalities of divisors are essential here. At position zero
+the deck uses the last row unit, and at block seven the number
+of remaining rolls is zero. Rewrite those two indices explicitly
+before any comparison of rational expressions. For equal denominators
+use the existing mass-price identity. For unequal denominators keep
+the multiplier outside the row unit and use the same two index
+equalities. This takes one deck rewrite and one zero-roll rewrite
+and does not require reducing any wave or tariff values.
