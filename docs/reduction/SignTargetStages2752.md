@@ -88,3 +88,15 @@ holds at all reachable valid HASH sites in this relation, induction on
 fuel proves the all-answers predicate. Use this rule on the three
 representative lower searches and the owner's segment. The earlier
 recorder and composition lemmas then handle the entire visit.
+
+## Judge packets
+
+The four offer handlers use word zero equal to 4096 times the selected
+leaf plus 4 plus 256 times the level. The second word is the remaining
+packed position shifted by 9, 19, 28 or 37 bits. Therefore the tag is
+never 3 and the offer decoder recovers the level, leaf and parent.
+At level zero this yields the full position. At levels one through
+three the row identifier is respectively b + 1024(c + 512d),
+c + 512d and d. These formulas require no condition on either child
+label. Check the address by the coordinate bounds 512, 992, 512, 412,
+then use the packet equations at a decoded offer state.
