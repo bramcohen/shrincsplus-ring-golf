@@ -54,7 +54,7 @@ theorem ordinary_return (r : Returned (parent l) s u x) (ra : s.getMem 0xb2000 =
     (valid : Pair (regs s)) (choices : x = 0 ∨ x = 1) :
     ∃ t k, Quiet image (stop l) u t k ∧ k ≤ 25 ∧ Done (parent l) s t x ∧
       ∀ p, p ≠ 0x2008 → t.getMem p = u.getMem p := by
-  have link := (r.frame 0xb2000 (by unfold Away Outside Unchanged; decide)).trans ra
+  have link := (r.frame 0xb2000 (by unfold Away Stores.UpperOffer.Outside Unchanged; decide)).trans ra
   rcases choices with no|yes
   · by_cases none : count s - 1 = 0
     · obtain ⟨t,e,p,x,b,g,m⟩ := last_declined r.pc link (r.result.trans no)
@@ -63,7 +63,7 @@ theorem ordinary_return (r : Returned (parent l) s u x) (ra : s.getMem 0xb2000 =
         finish r (.last no none ⟨p,x⟩) b g (fun _ => same m),fun _ => same m⟩
     · obtain ⟨t,k,e,le,out⟩ := resume r.pc (r.result.trans no)
         (by rw [r.debit]; exact none)
-      have pos := out.pos.trans (r.frame 0xb2008 (by unfold Away Outside Unchanged; decide))
+      have pos := out.pos.trans (r.frame 0xb2008 (by unfold Away Stores.UpperOffer.Outside Unchanged; decide))
       refine ⟨_,_,resume_run r.pc (r.result.trans no) (by rw [r.debit]; exact none) e le,
         by rw [le]; split <;> decide,finish r (.resume no none ⟨?_,out.ctrl,out.hash,out.src,out.len,out.dst,pos⟩)
           out.state out.snapshot out.frame,out.frame⟩
@@ -86,7 +86,7 @@ theorem decision_return (oracle : Hash) (decision : Decision (parent l) s u a)
         t.getReg .x2 = 0x18d0 ∧ t.mem = u.mem) ∨ Completed (parent l) s t a) := by
   by_cases four : status (parent l) s a = 4
   · have r := decision.back
-    have savedLink := (r.frame 0xb2000 (by unfold Away Outside Unchanged; decide)).trans ra
+    have savedLink := (r.frame 0xb2000 (by unfold Away Stores.UpperOffer.Outside Unchanged; decide)).trans ra
     obtain ⟨t,p,q,pc,val,base,mem⟩ := refused oracle r.pc (r.result.trans four) savedLink
     exact ⟨t,17,p,q,by decide,.inl ⟨four,pc,val,base.trans r.state,mem⟩⟩
   have choices : status (parent l) s a = 0 ∨ status (parent l) s a = 1 := by
