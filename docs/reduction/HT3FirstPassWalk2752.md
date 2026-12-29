@@ -107,12 +107,14 @@ Bound: a suspended join's `stepLeft` already counts its draw as done, and
 
 ## Lean plan
 
-* `Walk.Inv s` : `Inventory`, the control invariant, the registers (x6 root, x7 = 0, x3
-  control, x2, x28), the mark bank and LiveHeap.
-* `Walk.event` : from `Inv s` at `seek` or `resume`, a FixedSegment run reaches one of: `Inv t`
-  with `Φ t + cost ≤ Φ s`; exit A; or the batch entry.
-* `Walk.run` : well-founded induction on Φ.
+Namespace `Alias29.U2752.SignerLog.HT3Walk`, all generic in the image and the code base.
 
-Reuse `TopSeekDispatch` (seek, join, first_child), `TopSeekDescend`, `Lazy.Entry.run`,
-`Arrival.dispatch`, `Round/Work.trans`, `Progress.advance` and `TopTwins`. These are all
-generic in the image and the frame.
+* `SignLogHT3WalkInv2752` : `Inv b r M p s c st cur` (shape, heap, kept registers, x6 root,
+  x7 = 0, control point `seek k` / `resume k`, draw path, demanding ancestors with room,
+  `JoinOk` for every join, `Received` at a resume, record pointers), `mu`, `beta`.
+* `…DescendEvent`, `…TipEvent`, `…Exhaust`, `…MatchEvent` : one theorem per table row, each
+  ending in `Inv` at the next point with `cycles + μ' ≤ μ`.
+* `…DrawAt`, `…MatchInsert`, `…PairStore` : the shared draw in list indices, the matched pair
+  insertion, and the record pointers after it.
+* Next: the two live rows, the exits (full seek → batch at `0x5cb8`; root match → offer), then
+  `Walk.run` by well-founded induction on `μ`, whose block count is `β₀ − β`.
