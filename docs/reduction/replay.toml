@@ -1414,3 +1414,29 @@ line_count = 4
 [Uniform2752InteriorTransport]
 note = "Uniform2752InteriorTransport.md"
 lines = ["144 boundary and random comparisons passed"]
+
+[ThreeQuiet2752]
+note = "ThreeQuiet2752.md"
+lines = ["miss 8 cut 12 second word 16 through 19", "far Used 18 sites [1024, 0]"]
+
+[warm_stages_2752]
+note = "WarmStages2752.md"
+commits = ["1ecf9bd5f05e00d09c48de9f48f07e205d7d12d0"]
+lines = ["vectors 1423392970 outputs 469118013", "shared inner, starting outer, ordinary outer, total 41691805 203444202 1223086735 1468222742"]
+
+[d1_book_sources_2752]
+note = "D1Book2752.md"
+lines = ["Uniform2754IncompleteD1Catalog matches 5703 bytes", "Uniform2754OutsideTripleEdgeTable matches 55901 bytes"]
+
+[deep_other_2752]
+note = "DeepOther2752.md"
+lines = ["templates agree for 32 pairs, zero cells 128"]
+
+[d1_book_proofs_2752]
+note = "D1Book2752.md"
+lines = ["101 proof modules, bytes 1790313"]
+
+[d1_book_replay_2752]
+note = "D1Book2752.md"
+# Each job checks its totals before printing one line with a variable CPU time.
+line_count = 49
