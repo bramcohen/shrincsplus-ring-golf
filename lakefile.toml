@@ -2183,6 +2183,7 @@ globs = [
   "HT3LaunchInsertBound2752",
   "HT3LaunchInsertFrame2752",
   "HT3LaunchLazy1282752",
+  "HT3LaunchLazyCalls",
   "HT3LaunchLazyCarry2752",
   "HT3LaunchLazyDemand2752",
   "HT3LaunchLazyDispatch2752",
