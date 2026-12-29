@@ -7,14 +7,14 @@ outside the packed evaluation. Only roots change. For
 [the rear](RetainRearBridge2752.md), use the same 53D+4 bits per
 digit as in [the two-wide reader](RetainWarmLink2752.md), with
 D the requested maximum degree. Use one full square of side D+1
-per degree. This avoids requiring any reflection or quadrant
+per degree plus one zero row for the packed increment. This avoids requiring any reflection or quadrant
 reconstruction for the four-wide case.
 
 The [check](scripts/RetainShiftPack2752.py) finds 36,652 distinct
 front schedules across loads 6 through 28, all first slots, masks,
 counts up to load and groups zero through four. Multiple masks
 can share a schedule. At D=28 an uncompressed square stack has
-24,389 digits, each of 1,488 bits, or 4,536,354 bytes. The
+24,389 digits, each of 1,488 bits, or 4,536,354 bytes. With the extra row the working word is 4,692,780 bytes. The
 four-wide budget fits with 173 units between its largest bound
 and the strict limit.
 
@@ -64,7 +64,7 @@ therefore suffices.
 For an active slot the two requests use the original mode and
 its ordinary mode (no special pad at degree zero). In both cases
 the single bound and the mass sum certify the level budget.
-The square has space for every increment below degree D. Use
+The layout uses D+2 rows, keeping the first D+1, and D+1 columns. The extra row catches any shift of the last retained row, and the horizontal shift begins below degree D so cannot overflow. At degree n≤D the row D+1 is zero by the orientation test. Thus masking the extra row does not change the evaluated plane. Use
 WarmJoin2752.root on a successful plan with this layout and
 the ordinary mask operation. It gives the packed sheets with
 degrees descending. Reverse the D+1 planes, retaining the order
