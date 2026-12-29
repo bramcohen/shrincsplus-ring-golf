@@ -125,6 +125,92 @@ theorem trail {A : Word → Prop} {s : MachineState} {l : Lower.Layer} {r : Nat}
   · intro j hj; rw [chosen_eq]; exact path_next _ _ _ _ _ j hj
   · intro i hi; rw [chosen_eq]; exact (sides ha' hb' (i+1) hi).1.2.2
 
+/-! ### Following the row through the frames
+
+Records live in frames; a record of an internal frame f links one record
+of frame 2f (low half) and one of frame 2f+1 (high half). Going down from
+the offered pair of frames 2 and 3 by the row's bits visits the frames
+F(D) = 2 + b(D), F(j) = 2·F(j+1) + b(j). If every frame of this path above
+level 0 is internal, the selected trail exists. This covers uneven trees. -/
+
+/-- The frame visited at level j. -/
+def frameAt (l : Lower.Layer) (r D : Nat) : Nat → Nat
+  | j => if D ≤ j then 2 + (if bit l r D = 0 then 0 else 1)
+    else 2 * frameAt l r D (j+1) + (if bit l r j = 0 then 0 else 1)
+termination_by j => D - j
+
+theorem frameAt_top (l : Lower.Layer) (r D : Nat) :
+    frameAt l r D D = 2 + (if bit l r D = 0 then 0 else 1) := by
+  rw [frameAt, if_pos (Nat.le_refl _)]
+
+theorem frameAt_below (l : Lower.Layer) (r D j : Nat) (hj : j < D) :
+    frameAt l r D j = 2 * frameAt l r D (j+1) + (if bit l r j = 0 then 0 else 1) := by
+  rw [frameAt, if_neg (by omega)]
+
+section
+variable {R : Nat → Word → Prop} {Inner : Nat → Prop} {s : MachineState}
+  {l : Lower.Layer} {r D : Nat} {a b : Word}
+
+/-- Along the path the pair at level j lies in frames 2F, 2F+1 one level
+down, where F is the frame visited at level j+1 (or the root at the top). -/
+theorem path_frames
+    (link : ∀ f x, Inner f → R f x → R (2*f) (children s x).1 ∧ R (2*f+1) (children s x).2)
+    (inner : ∀ j, 1 ≤ j → j ≤ D → Inner (frameAt l r D j))
+    (ha : R 2 a) (hb : R 3 b) :
+    ∀ k, k ≤ D →
+      R (2 * (if D-k = D then 1 else frameAt l r D (D-k+1))) (down l r D s (a, b) k).1 ∧
+      R (2 * (if D-k = D then 1 else frameAt l r D (D-k+1)) + 1) (down l r D s (a, b) k).2
+  | 0, _ => by simp only [Nat.sub_zero, if_true]; exact ⟨ha, hb⟩
+  | k+1, hk => by
+    obtain ⟨h1, h2⟩ := path_frames link inner ha hb k (by omega)
+    have e : D-(k+1)+1 = D-k := by omega
+    rw [if_neg (by omega), e]
+    -- the frame visited at level D-k
+    have fr : frameAt l r D (D-k) =
+        2 * (if D-k = D then 1 else frameAt l r D (D-k+1)) +
+          (if bit l r (D-k) = 0 then 0 else 1) := by
+      by_cases top : D-k = D
+      · rw [if_pos top, top, frameAt_top]
+      · rw [if_neg top, frameAt_below l r D (D-k) (by omega)]
+    have pick : R (frameAt l r D (D-k)) (side l r (D-k) (down l r D s (a, b) k)) := by
+      rw [fr]
+      generalize (if D-k = D then 1 else frameAt l r D (D-k+1)) = F at h1 h2 ⊢
+      unfold side
+      by_cases h0 : bit l r (D-k) = 0
+      · simp only [if_pos h0, Nat.add_zero]; exact h1
+      · simp only [if_neg h0]; exact h2
+    exact link _ _ (inner (D-k) (by omega) (by omega)) pick
+
+/-- The selected trail along a path of internal frames. -/
+theorem trail_frames
+    (rec : ∀ f x, R f x → Cell x ∧ 0xc0000 ≤ x.toNat)
+    (link : ∀ f x, Inner f → R f x → R (2*f) (children s x).1 ∧ R (2*f+1) (children s x).2)
+    (inner : ∀ j, 1 ≤ j → j ≤ Lower.depth l r → Inner (frameAt l r (Lower.depth l r) j))
+    (ha : R 2 a) (hb : R 3 b) :
+    ∃ pairs : Pairs, pairs (Lower.depth l r) = (a, b) ∧ Lower.Trail l r pairs s ∧
+      ∀ i, i < Lower.depth l r → 0xc0000 ≤ (chosen l r (i+1) pairs).toNat := by
+  have both (j : Nat) (hj : j ≤ Lower.depth l r) :
+      ∃ f, R f (path l r (Lower.depth l r) s (a, b) j).1 ∧
+        ∃ g, R g (path l r (Lower.depth l r) s (a, b) j).2 :=
+    have h := path_frames (l := l) (r := r) link inner ha hb (Lower.depth l r - j) (by omega)
+    ⟨_, by rw [show Lower.depth l r - (Lower.depth l r - j) = j by omega] at h; exact h.1, _,
+      by rw [show Lower.depth l r - (Lower.depth l r - j) = j by omega] at h; exact h.2⟩
+  have cells (j : Nat) (hj : j ≤ Lower.depth l r) :
+      (Cell (side l r j (path l r (Lower.depth l r) s (a, b) j)) ∧
+        0xc0000 ≤ (side l r j (path l r (Lower.depth l r) s (a, b) j)).toNat) ∧
+      Cell (other l r j (path l r (Lower.depth l r) s (a, b) j)) := by
+    obtain ⟨f, hf, g, hg⟩ := both j hj
+    unfold side other
+    split
+    · exact ⟨rec _ _ hf, (rec _ _ hg).1⟩
+    · exact ⟨rec _ _ hg, (rec _ _ hf).1⟩
+  refine ⟨path l r (Lower.depth l r) s (a, b), path_top _ _ _ _ _, ⟨?_, ?_, ?_⟩, ?_⟩
+  · intro j hj; rw [chosen_eq]; exact (cells j hj).1.1
+  · intro j hj; rw [sibling_eq]; exact (cells j hj).2
+  · intro j hj; rw [chosen_eq]; exact path_next _ _ _ _ _ j hj
+  · intro i hi; rw [chosen_eq]; exact (cells (i+1) hi).1.2
+end
+
 open Attached.Route in
 /-- The offer's `Trail` from the registers and two linked records. -/
 theorem offer {A : Word → Prop} {s : MachineState} {p : Uniform2752.Digest.Place}
@@ -139,4 +225,5 @@ theorem offer {A : Word → Prop} {s : MachineState} {p : Uniform2752.Digest.Pla
 #print axioms Linked.transfer
 #print axioms trail
 #print axioms offer
+#print axioms trail_frames
 end Alias29.U2752.LogCap.Tree

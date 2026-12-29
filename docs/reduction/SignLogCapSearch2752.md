@@ -58,32 +58,73 @@ to a valid cell above 0xc0000.
 
 ## Estimate
 
-Potential, with cap_j − n_j free slots in frame j and m offer slots
-left:
+The potential is a sum over the nonroot frames j, plus one offer term.
+Here free_j = cap_j − n_j, and m is the number of offer slots left:
 
-* Φb = 2 · Σ_j (cap_j − n_j).
-* Φo = L · Σ_j (cap_j − n_j) + 4 · (remaining partner tests)
-  + 7 · (remaining twin tests) + 2560 · (free root-child slots)
-  + R · m.
+* Φb = 2 · Σ_j free_j (hash blocks).
+* Φo = Σ_j (300 · free_j + 4 · partners_j + 7 · twins_j + appends_j)
+  + 35 · m (ordinary cycles).
 
-The partner tests for the pair below frame q total cap² in the
-alternating order. The twin tests in a frame of capacity c total
-c(c − 1)/2, so a sibling pair costs at most 11·cap². Removing the
-root pair gives 11(P − c²) with c = 10,988. The resume from a retried
-offer back to the next offer costs R ≈ 35 ordinary cycles: the root
-seek, the saved cursor, one Scan call, orientation, and the offer
-branch. Each record costs about 150 linear cycles, counting:
+The terms are:
 
-* its descent;
-* its construction, including the leaf or pair input and the reduced
-  limbs;
-* its return;
-* the parent's range setup, match or advance, and next seek.
+* partners_q, for an internal nonroot q: cap² − before(σ_q) − done_q.
+  Here before(σ) = ⌊σ/2⌋·⌈σ/2⌉ counts the partner tests of all
+  demands before σ, and done_q counts the tests already run at σ_q.
+  The tests of all demands total cap².
+* twins_j, for j ≥ 4: twins(cap_j) − twins(n_j), with
+  twins(n) = n(n − 1)/2.
+* appends_j, for the root children: 2560 · free_j.
 
-With L = 230 and R = 40 the initial potential is at most
-11(P − c²) + 5120c + 230C + 40M = 643,100,000-ish less than
-`work .ht2` + 206M. The exact constants come from the symbolic
-block costs. They must satisfy L·C + R·M + 40 + setupCost ≤ 764·C.
+At the first tip every count is zero. There Φo is
+300·C + 4(P − c²) + 7·Σ twins(cap) + 5120c + 35·credit
+≤ 300·C + 11(P − c²) + 5120c + 35·credit.
+This is at most `work l` − 40 − setupCost, which
+SignLogCapBudget2752.fits checks for all three layers.
+
+The ordinary cycles of one record are charged to its 300. They cover:
+
+* the parent's seek and descent into the frame, or the resume of a
+  saved cursor;
+* the record's own input, either the leaf hashes or the pair hash;
+* the build;
+* the fixed part of the twin scan or the Append;
+* the return to the parent and its range setup, label read and
+  advance.
+
+Each record pays for at most one descent and one advance of its
+parent, because the parent's demand counter counts its children's
+records. Each retried offer pays its own 35 ordinary cycles:
+1+9+9+1+4+6+1+3+1, agreed with Andreas.
+
+The emulator checked this on one full HT2 run (seed 1). It is an
+RV64IM model of the capped image, using the image words from
+SignLogCode2752 and SHA-256 in place of the oracle, with the real
+frame setup from 0x4d28. The run hit the miss after 1,341,730 offers,
+having used 232.0M ordinary cycles and 74,851 blocks. The ceilings
+are 664.5M and 1.53M. The invariant above held at every seek checked.
+
+## Induction
+
+The potential is global, and frames outside the active subtree do
+not change. A bound for one subtree is therefore a bound on the drop
+of the global potential. Each lemma gives one of two outcomes: the
+miss, or the stated state with cost + K + Φo(after) ≤ Φo(before):
+
+* Produce(q): from a seek at a nonroot q, reach the return to q's
+  parent at 0x4f74 with one new record of q. K is the parent's share
+  of that record.
+* Cont(q): from the return into q, either match, build a record and
+  return to q's parent, or exhaust, advance and produce again.
+
+The proof is by induction on the height of q. The inner loop is by
+strong induction on Φo, which falls by at least 300 with each child
+record.
+
+Root: a seek with a saved cursor resumes the bucket chain. Otherwise
+the root descends, a root child produces a record, and the Scan
+helper walks that record's bucket. Every chain entry is an offer;
+an empty chain advances the root. The I-states are the first tip and
+the root seek after `Again`.
 
 ## Lean
 
@@ -91,7 +132,9 @@ Planned modules:
 
 * SignLogCapEngine2752: the capped engine words, block costs, and
   CodeAt facts on SignerLog.image.
-* SignLogCapTree2752: the frame geometry (worker 8's LogHeap
-  schedule) and the invariant.
+* SignLogCapTrail2752: linked records give the offer trail.
+* SignLogCapTree2752: the frame view, the invariant and the potential.
+* SignLogCapBlocks2752: exact effects of the build, twin, finish and
+  miss blocks.
 * SignLogCapSteps2752: one lemma per cut point.
 * SignLogCapSearch2752: the potential, the `Search` proof and `Seek`.
