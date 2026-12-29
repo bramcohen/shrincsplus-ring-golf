@@ -43,8 +43,8 @@ theorem ring_inputs (ring : Ring retryExtra old d p n k s)
     (pick : Uniform2752.Digest.pick mark a = some p)
     (bits : (decode (pay v sa a p)).getMem 4360 = d.getMem 4360)
     (row : HT3.word (PathWire.ownerRow a (PathWire.profile p)) = d.getMem 4368)
-    (digits : ∀ x : Word, 5120 ≤ x.toNat → x.toNat < 5168 →
-      (decode (pay v sa a p)).getMem x = d.getMem x)
+    (digits : ∀ i, i < 46 →
+      (decode (pay v sa a p)).getByte (digitAt i) = d.getByte (digitAt i))
     (target : ℕ) : SameInputs s (ownerStart v sa a p target) := by
   obtain ⟨args,digest⟩ := pay_args v sa a p
   have coords := Stores.decoded' (t := pay v sa a p) rfl rfl (paid_decode v sa a p).1 args pick digest
@@ -66,7 +66,8 @@ theorem ring_inputs (ring : Ring retryExtra old d p n k s)
       rw [alignToDword_toNat,digitAt,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
       omega
     rw [MachineState.getByte,MachineState.getByte,ownerStart,install_low _ _ _ _ (alignToDword (digitAt i)) (by omega),
-      digits _ bound.1 bound.2,ring.fields _ (.inr (.inl bound))]
+      ring.fields _ (.inr (.inl bound))]
+    exact digits i hi
 
 #print axioms install_low
 #print axioms owner_seed
