@@ -47,6 +47,7 @@ structure Engine (S : Type) where
        (Offer t ∧ o + Φ t ≤ Φ s + c ∧ b + Ψ t ≤ Ψ s) ∨
        (Seek 1 t ∧ ¬ Saved 1 t ∧ o + Φ t ≤ Φ s + c ∧ b + Ψ t ≤ Ψ s))
   rootInner : ¬ Leaf 1
+  top : ∀ q, height q ≤ height 1
 
 variable {S : Type} (E : Engine S)
 
@@ -197,7 +198,66 @@ theorem reach (s : S) (seek : E.Seek 1 s) :
     · exact Or.inl ⟨miss, by omega, k⟩
     · exact Or.inr ⟨off, by omega, k⟩
 
+
+/-- The reserve of a whole search. -/
+def total : Nat := reserve E (E.height 1) + E.D + E.K + E.M
+
+/-- From a return into any frame, the search climbs to the root and reaches
+a miss or an offer, with the record's share K still unspent. -/
+theorem climb : ∀ n q s, q ≤ n → 1 ≤ q → E.Ret q s → Reached E (total E) E.K s := by
+  intro n
+  induction n using Nat.strongRecOn with
+  | _ n ih =>
+  intro q s hq one ret
+  by_cases r : q = 1
+  · subst r
+    obtain ⟨t, b, o, run, out⟩ := E.root s E.K (Or.inr ⟨ret, rfl⟩)
+    rcases out with ⟨miss, c, k⟩ | ⟨off, c, k⟩ | ⟨sk, fr, c, k⟩
+    · exact ⟨t, b, o, run, Or.inl ⟨miss, by unfold total; omega, k⟩⟩
+    · exact ⟨t, b, o, run, Or.inr ⟨off, c, k⟩⟩
+    · obtain ⟨t', b', o', r', out'⟩ := root_fresh E (E.Φ t) t (Nat.le_refl _) sk fr
+      refine ⟨t', _, _, E.trans run r', ?_⟩
+      rcases out' with ⟨miss, c', k'⟩ | ⟨off, c', k'⟩
+      · exact Or.inl ⟨miss, by unfold total at *; omega, by omega⟩
+      · exact Or.inr ⟨off, by omega, by omega⟩
+  have up : q / 2 < q := Nat.div_lt_self (by omega) (by decide)
+  have up1 : 1 ≤ q / 2 := by omega
+  obtain ⟨t, b, o, run, out⟩ := E.scan q s E.K r (Or.inr ⟨ret, rfl⟩)
+  rcases out with ⟨miss, c, k⟩ | ⟨par, c, k⟩ | ⟨sk, fr, c, k⟩
+  · exact ⟨t, b, o, run, Or.inl ⟨miss, by unfold total; omega, k⟩⟩
+  · obtain ⟨t', b', o', r', out'⟩ := ih (q/2) (by omega) (q/2) t (Nat.le_refl _) up1 par
+    refine ⟨t', _, _, E.trans run r', ?_⟩
+    rcases out' with ⟨miss, c', k'⟩ | ⟨off, c', k'⟩
+    · exact Or.inl ⟨miss, by omega, by omega⟩
+    · exact Or.inr ⟨off, by omega, by omega⟩
+  · obtain ⟨t1, b1, o1, r1, out1⟩ := produce E (E.height 1) q t (E.top q) r sk
+    rcases out1 with ⟨miss, c1, k1⟩ | ⟨par, c1, k1⟩
+    · exact ⟨t1, _, _, E.trans run r1, Or.inl ⟨miss, by unfold total; omega, by omega⟩⟩
+    obtain ⟨t', b', o', r', out'⟩ := ih (q/2) (by omega) (q/2) t1 (Nat.le_refl _) up1 par
+    refine ⟨t', _, _, E.trans (E.trans run r1) r', ?_⟩
+    rcases out' with ⟨miss, c', k'⟩ | ⟨off, c', k'⟩
+    · exact Or.inl ⟨miss, by omega, by omega⟩
+    · exact Or.inr ⟨off, by omega, by omega⟩
+
+/-- A start that runs to a miss, or to a return into some frame with K paid,
+reaches a miss or an offer. -/
+theorem launch {Start : S → Prop} {c : Nat}
+    (start : ∀ s, Start s → ∃ t b o, E.Run s t b o ∧
+      ((E.Miss t ∧ o ≤ E.Φ s + c + total E ∧ b ≤ E.Ψ s) ∨
+       (∃ q, 1 ≤ q ∧ E.Ret q t ∧ o + E.K + E.Φ t ≤ E.Φ s + c ∧ b + E.Ψ t ≤ E.Ψ s)))
+    (s : S) (st : Start s) : Reached E (total E) c s := by
+  obtain ⟨t, b, o, run, out⟩ := start s st
+  rcases out with ⟨miss, h, k⟩ | ⟨q, one, ret, h, k⟩
+  · exact ⟨t, b, o, run, Or.inl ⟨miss, h, k⟩⟩
+  obtain ⟨t', b', o', r', out'⟩ := climb E q q t (Nat.le_refl _) one ret
+  refine ⟨t', _, _, E.trans run r', ?_⟩
+  rcases out' with ⟨miss, h', k'⟩ | ⟨off, h', k'⟩
+  · exact Or.inl ⟨miss, by omega, by omega⟩
+  · exact Or.inr ⟨off, by omega, by omega⟩
+
 #print axioms produce
+#print axioms climb
+#print axioms launch
 #print axioms reach
 
 end Alias29.U2752.LogCap.Abstract

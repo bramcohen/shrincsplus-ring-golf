@@ -29,23 +29,32 @@ theorem Run.trans {b o c d : Nat} (x : Run h l s t b o) (y : Run h l t u c d) :
   ⟨(x.1.thenSpan y.1).weaken (Nat.le_refl _) (Nat.le_refl _) (by omega),
     transfer_trans x.2.1 y.2.1, y.2.2.trans x.2.2⟩
 
-open Alias29.U2752.LogCap.Abstract (Engine reach reserve)
+open Alias29.U2752.LogCap.Abstract (Engine Reached reach launch total)
 
-/-- The invariant of the assembled search: a root seek whose potentials
-fit the budgets. -/
-def Budgeted (E : Engine MachineState) (s : MachineState) (b o : Nat) : Prop :=
-  E.Seek 1 s ∧ E.Ψ s ≤ b ∧ E.Φ s + E.A + (reserve E (E.height 1) + E.D + E.K + E.M) ≤ o
+/-- The invariant of the assembled search: a root seek or a start state,
+whose potentials fit the budgets. -/
+def Budgeted (E : Engine MachineState) (Start : MachineState → Prop) (s : MachineState)
+    (b o : Nat) : Prop :=
+  (E.Seek 1 s ∨ Start s) ∧ E.Ψ s ≤ b ∧ E.Φ s + E.A + total E ≤ o
 
 /-- An abstract engine whose runs are search runs, whose misses and offers
-stop, and whose resumes give a root seek with the slot paid, is a search. -/
-theorem search_of (E : Engine MachineState)
+stop, and whose resumes give a root seek with the slot paid, is a search
+from its root seeks and from any start that runs into a return. -/
+theorem search_of (E : Engine MachineState) {Start : MachineState → Prop}
     (run : ∀ {s t b o}, E.Run s t b o → Run h l s t b o)
+    (start : ∀ s, Start s → ∃ t b o, E.Run s t b o ∧
+      ((E.Miss t ∧ o ≤ E.Φ s + E.A + total E ∧ b ≤ E.Ψ s) ∨
+       (∃ q, 1 ≤ q ∧ E.Ret q t ∧ o + E.K + E.Φ t ≤ E.Φ s + E.A ∧ b + E.Ψ t ≤ E.Ψ s)))
     (miss : ∀ t, E.Miss t → Stop p l t ∧ ∀ u, ¬ Again h l t u)
     (offer : ∀ t, E.Offer t → Stop p l t ∧
       ∀ u, Again h l t u → E.Seek 1 u ∧ E.Ψ u ≤ E.Ψ t ∧ E.Φ u + E.A ≤ E.Φ t) :
-    Search h p l (Budgeted E) := by
-  intro s b o ⟨seek, hb, ho⟩ _
-  obtain ⟨t, c, d, r, out⟩ := reach E s seek
+    Search h p l (Budgeted E Start) := by
+  intro s b o ⟨from_, hb, ho⟩ _
+  have reached : Reached E (total E) E.A s := by
+    rcases from_ with seek | st
+    · exact reach E s seek
+    · exact launch E start s st
+  obtain ⟨t, c, d, r, out⟩ := reached
   have x := run r
   rcases out with ⟨m, hd, hc⟩ | ⟨f, hd, hc⟩
   · obtain ⟨st, none⟩ := miss t m
@@ -55,7 +64,7 @@ theorem search_of (E : Engine MachineState)
     refine ⟨t, c, d, E.Ψ t, o - d, x.1, by omega, by omega, x.2.1, x.2.2, st, ?_⟩
     intro u a
     obtain ⟨sk, pb, po⟩ := next u a
-    exact ⟨sk, pb, by omega⟩
+    exact ⟨Or.inl sk, pb, by omega⟩
 
 #print axioms transfer_trans
 #print axioms Run.trans
