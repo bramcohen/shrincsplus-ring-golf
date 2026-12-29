@@ -6392,6 +6392,7 @@ globs = [
   "Uniform2752InteriorBandPathCount",
   "Uniform2752InteriorBandPayment",
   "Uniform2752InteriorBandPeak",
+  "Uniform2752InteriorBandPhysicalBill",
   "Uniform2752InteriorBandPhysicalColumn",
   "Uniform2752InteriorBandPhysicalErase",
   "Uniform2752InteriorBandPhysicalList",
