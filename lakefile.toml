@@ -3628,6 +3628,7 @@ globs = [
   "LeafAllCallSpanLow",
   "LeafAllCallStack",
   "LeafAllChain",
+  "LeafAllFrameSeed",
   "LeafAllGroup",
   "LeafAllLeaves",
   "LeafAllLogBelow",
