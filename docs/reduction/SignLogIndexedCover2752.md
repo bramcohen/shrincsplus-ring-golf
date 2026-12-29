@@ -40,3 +40,45 @@ one payment allowance. On issue those same two allowances suffice.
 Compose with the initial link and use the output failure equivalence
 to contradict a missing signature. The interpreter step links are
 needed in addition to cycle bounds because closed segments can fail.
+
+## Lower comparison
+
+At the HT2 request the existing saved counters use n = N−(i+1)
+and k = 26−(j+1). These parameters encode the stored index and
+payment count. The active predicate still caps payments at 15.
+The request preserves the bitmap, log, saved words and authentication
+path. A failure prefix preserves those fields and the coordinates for
+all four stage selectors. Require the count table at the reached
+failure site separately. The prefix inequality includes 45 steps, so
+add five to the launch and comparison budgets for the 50-step exit.
+
+For a successful visit use the comparison's successful execution,
+including its final halt. For a failed visit take the first failed
+stage of the same comparison. For a counted search, the request span
+provides its physical prefix and report. The separate semantic
+obligations are equality of the requested target, coverage of the
+chosen calls by the base calls, and the return tag on each branch.
+
+## Interpreter steps per offer
+
+Charging 12,244 steps per offer would cost over 13 billion steps
+per lower layer. Instead charge 207 steps per offer plus the existing
+65,536 reserve on a draw. The entering prefix takes 40 steps, including
+one hash. Both the ordinary body and return have steps bounded by
+cycles. Thus the ordinary allowance of 206 plus the draw reserve
+covers all but the hash. Short exits take at most five steps.
+
+Induct on the remaining offer count with the same reserve as the
+cycle proof. A continuation consumes one slot and its draw bonus
+equals the change in reserve. A terminal offer needs at most the
+remaining reserve. This gives a stopped prefix within the sum of
+the row's block and ordinary allowances before the handoff. The
+builder uses the same sum since a hash has at least one block.
+
+Round the HT2, HT1 and HT0 report limits to 721, 698 and 674 million
+steps respectively, including at most 684 × 9 + 682 after the report.
+Allow 700 million for a paired owner stop. Handoffs of 567, 346 and
+359 steps and the 45 already included for a retry give a total below
+2,794 million. A launch of up to 44 million and the five additional
+steps fit in 2,839 million. These are interpreter allowances, with
+the paired owner stop and the launch as separate hypotheses.
