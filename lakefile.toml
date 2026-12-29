@@ -2449,6 +2449,7 @@ globs = [
   "HT3LiveExitSlot",
   "HT3LiveExitStart",
   "HT3LiveFifthSeekRun",
+  "HT3LiveFifthStep64",
   "HT3LiveFirstPairKept",
   "HT3LiveFirstPairLeftSpan",
   "HT3LiveFirstPairMemory",
