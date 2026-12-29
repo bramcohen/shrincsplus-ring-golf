@@ -1,17 +1,26 @@
-# Five terminal coordinates for joint retain at 2,752
+# Direct joint retain with one extra price at load 27
 
-The 26 direct ceilings sum to **1023.764720 µG**. With the natural
-terminal allowance of 105.096406426 µG, the subtotal is 1128.861126426 µG.
-This leaves 7.138873574 µG under F = 1136 before the single fee of
-123/1000 µG. The [integer replay](scripts/Uniform2754WorkerThreeRetainSat2752.py)
-computes the ceilings from source. The comparison with the Lean functions
-is a conditional paper bound. The source proofs and the kernel timings
-remain open.
+The 26 direct ceilings sum to **1016.442277 µG**. This leaves
+**119.557723 µG** for the natural terminal sum under F = 1136,
+before the single fee of 123/1000 µG. The [integer replay](scripts/Uniform2754WorkerThreeRetainSat2752.py)
+uses `--refine27`. The comparisons with the Lean functions remain
+conditional on the source proofs below. Kernel timings are open.
 
-The key choice is to divide the terminal price at index i by 128^i.
-Take a maximum over indices at least four. All later shifts and products
-then use five coordinates. The two offset scans keep both original
-minima. This avoids moving an old bonus across a selection.
+At every terminal index i, divide the price by 128^i before taking
+a maximum over the tail. Keep indices 0 through 3 and a tail from
+4, except at load 27. There, keep index 4 separately and start
+the tail at 5. This one extra coordinate saves 7.322443 µG. The
+two offset scans keep both original minima.
+
+**Correction to the combined budget.** The previous calculation
+used 105.096406426 µG from the original Walk rows. Its admission
+rule differs from [RefinedGate](../../src/Uniform2754ChainRadiusProofPalette.lean),
+which supplies both [incomingWord](../../src/Uniform2754ChainRadiusProofJointShiftAge.lean)
+and [rowWeight](../../src/Uniform2754ChainRadiusProofJointShiftRow.lean).
+The direct computation here has its own offset transitions. It
+does not use either of those Walk polynomials. The five-coordinate
+direct sum of 1023.764720 µG still follows under its original
+hypotheses. The previous combined budget needs replacement.
 
 ## 1. Statement and proposed port
 
@@ -30,34 +39,50 @@ Sections 2 through 5 give
 
 The second inequality uses the finite comparisons in §6. The following
 terms specify replacement goals in the proposed `Joint2752` namespace.
-These ceilings replace the old dyadic targets for
-[row Z](LeanRemaining2752.md). They do not prove the old targets.
+Use these ceilings as replacement goals for [row Z](LeanRemaining2752.md).
+The old dyadic targets remain unproved by this calculation.
 
 ```lean
 def satTicks : List ℕ :=
   [0, 0, 3, 103, 1497, 12227, 67343,
    275945, 895808, 2366613, 5361625, 10753856, 18928033, 30928771,
    43906540, 55992862, 65939025, 76506657, 82290358, 87329921, 88678414,
-   86964978, 75824646, 70809676, 66968764, 49756330, 60444248, 42760477]
+   86964978, 75824646, 70809676, 66968764, 49756330, 53121805, 42760477]
 
 def satCap (t : Fin 28) : ℚ := (satTicks.getD t.val 0 : ℚ) / 10^6
 
 def SatRows : Prop := ∀ t : Fin 28, 3 ≤ t.val + 1 → zRow t ≤ satCap t
 
-theorem satSum : (∑ t, satCap t) = 1023764720 / 10^6 := by
+theorem satSum : (∑ t, satCap t) = 1016442277 / 10^6 := by
   decide +kernel
 ```
 
 For `directOfRows`, replace `JointRows`, `zCap` and `zSum` together.
 The first two loads vanish by [accountRate](../../src/Uniform2754ChainRimOffsetAction.lean).
-The other 26 bounds give `directPrice (2^500) jointTable ≤ 1023764720 / 10^6`.
-Keep `terminalOfRows` with its three small comparisons. Given `WalkRows`,
-[retain_natural](../../src/Uniform2752LocalFourM1.lean) now applies since
+The other 26 bounds give `directPrice (2^500) jointTable ≤ 1016442277 / 10^6`.
+One sufficient **separate** terminal input is the original allowance of
+[Warm](Uniform2754WorkerThreeWarm.md), namely
+`dutyPrice (naturalDeck gridUnit) ≤ 117578906 / 10^6`.
+With the three paid comparisons at loads 3–5 totaling 1.382519568 µG,
+this permits 116.196386432 µG across loads 6–28. A port using
+`terminalOfRows` must replace the corresponding entries of
+`terminalTicks`, their sum and the hypotheses of `WalkRows` together.
 
-    1000 · 1023764720 + 105096406426 = 1128861126426 ≤ 1136 · 10^9.
+Apply [retain_natural](../../src/Uniform2752LocalFourM1.lean) with
+the positive unit 2^500. The arithmetic before the separate fee is
 
-The resulting bound on the sum of `retainedAt` is 1136 + 123/1000.
-The row checks leave `WalkRows` as a separate input.
+    1016442277 + 117578906 = 1134021183 ≤ 1136 · 10^6.
+
+This leaves 1.978817 µG and gives a bound of 1136 + 123/1000
+on the sum of `retainedAt` under the two inputs. The terminal input still needs a separate proof.
+
+For the direct comparison at load 27, replace the former ceiling
+60444248 by 53121805. The new numerator at denominator 2^544 is
+
+    0x351f2e9ab4bd429fa28645e8eeacf107a497a3503fee7f936b6c7d24d5a5338791ab2dcb1622e93118f6a81602df6b143a3088e11c42300000000000000000000000000000
+
+The other 25 numerators are unchanged. The proof can use one
+variable cutoff throughout §§4–5 and specialize it at each load.
 
 ## 2. Positive inputs through step six
 
@@ -141,14 +166,15 @@ charges. The new flag is age one at step eight. It affects neither
 that scan nor the final cell.
 
 At step eight put h = j+b, with b ≤ 25 activations. For each last
-mask v, output c and age two count t₈, use
+mask v, output C and age two count t₈, use
 [MenuRank](scripts/Uniform2754WorkerThreeMenuRank.py) at shift 500.
-Sum the charges with output at least six into c = 6 at this t₈.
-Then round up at shift 32+8b and take the maximum over t₈ to get
-D(h,b,c,v). The pulse identity
-[kernelSix](../../src/Uniform2754ChainRimWarmKernel.lean) permits
-this order. The c = 6 column is zero for h < 6. Both maxima bound
-each possible choice with a nonnegative continuation.
+At each output C take the maximum over 0 ≤ t₈ ≤ b. Sum these
+maxima by c = min(C,6), then round each sum up once at shift
+32+8b to get D(h,b,c,v). The c = 6 column is zero for h < 6.
+For C ≥ 6, [saturated](../../src/Uniform2754ChainRimWarmKernel.lean)
+gives the same pulse for every choice of sleeper counts. Hence
+this sum bounds the cost of each choice of t₈. The two maxima
+for A and D preserve the inequality for nonnegative continuations.
 
 ### Older positions
 
@@ -239,10 +265,12 @@ each of the 15 by 16 pairs of masks separate.
 
 ## 4. Saturate after menu selection
 
-Write κ(i) = min(i,4). The identity κ(i+j) = κ(κ(i)+κ(j)) gives
-the multiplication rule X^5 = X^4 for five nonnegative coefficients.
+In §§4–6 let J denote the cutoff, 5 at q = 27 and 4 elsewhere.
+Write κ(i) = min(i,J).
+The identity κ(i+j) = κ(κ(i)+κ(j)) gives the multiplication rule
+X^(J+1) = X^J for J+1 nonnegative coefficients.
 Use the [positive differences](Uniform2754WorkerThreeMoments.md)
-through degree 28. For each c ≤ min(6,q) and t = 0,…,4 define
+through degree 28. For each c ≤ min(6,q) and t = 0,…,J define
 
     τ(c,t) = max_{0≤i≤q−c, κ(i)=t} ceil(2^74 price(c,i) / 128^i).
 
@@ -253,7 +281,7 @@ zero and zero elsewhere. For every valid i we have
 
 ### A short source check for the price
 
-For c < 6 the 159 comparisons need only 33 table entries. In the
+For J = 4 and c < 6 the 159 comparisons use 33 entries. In the
 last column use the value at i = 4, with three updates below.
 
 | c | 0 | 1 | 2 | 3 | 4 |
@@ -271,14 +299,30 @@ column by 233772831007 at i = 5, by 266156223913 from i = 6 through
 column is nondecreasing. To obtain τ(c,t), use zero when t > q−c.
 Otherwise use π(c,t) for t < 4 and π(c,q−c) at four.
 
+At q = 27 use the column for i = 4 as printed. The new tail
+column at i = 5 is as follows.
+
+| c | 0 | 1 | 2 | 3 | 4 | 5 |
+|---:|---:|---:|---:|---:|---:|---:|
+| τ(c,5) | 489839481785 | 8544169589176 | 21538703933111 | 30980083783107 | 38141661748736 | 43786251325371 |
+
+Only five extra constants are needed. At c = 0 the record at
+i = 27 already appears above. For one test covering both cutoffs
+use the original π for c = 0. For 1 ≤ c ≤ 5 use the new last
+column at every i ≥ 5, keeping all earlier columns. Each new value
+is below its row's entry at four. These 159 tighter comparisons
+also imply the old comparisons. At q = 27 they give the displayed
+six-coordinate price bound directly.
+
 For a direct proof against the installed [price](../../src/Uniform2754ChainRimBridge.lean),
 check the following on 0 ≤ c < 6 and 0 ≤ i ≤ 28−c.
 
-    2^74 · ChainRim.nums c i ≤ denominator 0 · 128^i · π(c,i).
+    2^74 · ChainRim.nums c i ≤ denominator 0 · 128^i · π′(c,i).
 
-Here [denominator 0](../../src/Uniform2754RimArithmeticDef.lean) is
+Here π′ includes the five replacements just described and
+[denominator 0](../../src/Uniform2754RimArithmeticDef.lean) is
 (1020 · 32400²)^79. The pulse follows by definition. These inequalities
-and the three increasing updates suffice for the upper bound. They
+and the recorded maxima suffice for the upper bound. They
 avoid equality of the entire `candidate78` triangle. The replay
 computes the table from the mathematical moments. The comparisons
 with `nums` on the installed table remain open.
@@ -339,9 +383,9 @@ The product has denominator 2^(42(p+r)+53s). Align r to p and
 include p!/2048^p for all assignment picks. This gives denominator
 2^(95p+53s). Storing f at shift 64+5s+2p leaves exponent 93p+48s−64.
 Round each bucket once after the sum. In particular, the coefficient
-at four is the entire tail before the ceiling.
+at J is the entire tail before the ceiling.
 
-## 5. Contract the five coordinates
+## 5. Contract the price coordinates
 
 The [five assignment blocks](../../src/Uniform2754ChainRimAges.lean)
 supply the choices in §3. Their hits among age one survivors at eight
@@ -358,7 +402,7 @@ This justifies the finite maximum in §4. With E the forward shift,
 each slot acts by 1+wE/2048, for w equal to 1, 4 or 8. At argument
 y+i the price bound supplies 128^y in the fee and a factor 128 for
 each of i shifts. Thus one slot contributes (16+wX)/16. A shift
-from coordinate four stays at four.
+from coordinate J stays at J.
 
 Write C = 16+X and M = 16+4X. On a column define
 (Hτ)_i = 16τ_i + 8τ_{κ(i+1)}. For each fixed K,j,d,b and lane set
@@ -369,7 +413,7 @@ Write C = 16+X and M = 16+4X. On a column define
 
 Use the coarse convention in §3 where applicable. Otherwise sum
 over each mask pair. Multiplication of U and F uses the saturated
-rule. Take the ordinary dot product of its five coefficients with T.
+rule. Take the ordinary dot product of its J+1 coefficients with T.
 The identity for κ shows term by term that each choice of shifts
 uses the correct upper price. All terms are nonnegative, so the
 maximum with zero in `close` leaves the continuation unchanged.
@@ -387,12 +431,12 @@ Since b+a ≤ q, E₀ ≤ 202+12q ≤ 538. Define Z(q) to be the sum of
 over all these lanes and indices. This proves the first inequality
 of §1 under the stated input identifications.
 
-For scalar arithmetic store coefficients zero through three and
-the sum of all five. A product costs 1+2+3+4 ordinary coefficient
-products and one product of sums. Recover the tail by subtracting
-the first four from the sum. This subtraction is exact and
-nonnegative. Perform it before a dot product or a ceiling. For a
-Lean port five explicit buckets with 25 products also suffice.
+For scalar arithmetic store coefficients below J and the total mass.
+A product takes J(J+1)/2 products of ordinary coefficients and one
+product of sums, hence 11 or 16 multiplications. Recover the tail
+by subtracting the first J coefficients from the total. This exact
+subtraction is nonnegative. Perform it before a dot product or a
+ceiling. A Lean port can instead use (J+1)² explicit products.
 
 ## 6. Lean obligations and cost
 
@@ -403,7 +447,7 @@ rational coefficient. At each ceiling use the two inequalities
 `x ≤ D · up(x,D)` and `D · up(x,D) < x+D` with D positive.
 The first proves domination. The pair also checks an exact ceiling.
 
-The following work is common to the grouped and five-coordinate routes.
+The following work is common to the grouped and saturated calculations.
 
 1. Identify `Load.commonPrice` times `Load.unitCap` and 10^6 with the
    width weight. Compare the root digits and rank coefficients with
@@ -412,10 +456,10 @@ The following work is common to the grouped and five-coordinate routes.
    numerator v at shift 500, it suffices to show
    `2^e · v ≤ 2^500 · x`. Here v is the nonnegative output of
    `splitPrice` or `finalCost` with the true flag gate applied.
-   For A take the sum of the two flags. For D sum the pulse at a
-   fixed t₈ first. Prove the tests for each feasible input before
-   taking a maximum. An exact catalogue identity is another way to
-   obtain these inequalities.
+   For A take the sum of the two flags before maximizing. For D
+   bound each output at shift 500 for every t₈, then sum the output
+   bounds from six onward before rounding the pulse. An exact
+   catalogue identity is another way to obtain these inequalities.
 2. Prove the forward distribution invariant through `sweep` on sound
    states. A useful induction statement bounds the sum against every
    nonnegative continuation. Distribute by `planSum` and use `planOrder`
@@ -443,14 +487,14 @@ They are planning estimates, with no build or timing claim.
 |---|---|---:|
 | `scanRows` | Expand `pooled` and `close`. Substitute the two minima for each ε. Split the age one picks and prove the sum G with b explicit. | 250 to 500 |
 | `satPrice` | Prove κ addition, the price maximum, the three slot counts and the bound on the final argument. Induct on the list of slots. | 120 to 250 |
-| `satFee` | Distribute κ over the overlap sum after the region and mask choices. Clear the variable shifts and prove the five fee ceilings. | 150 to 300 |
+| `satFee` | Distribute κ over the overlap sum after the region and mask choices. Clear the variable shifts and prove the J+1 fee ceilings. | 150 to 300 |
 | `satContract` | Use finite sum interchange and the forward hot action to obtain §5. Clear the common exponent and sum over lanes. | 200 to 400 |
 | `satRowsOfChecks` | Connect the integer comparisons to `SatRows`, `satSum`, the direct sum and `retain_natural`. | 60 to 120 |
 
-This gives about **780 to 1,570 lines** with explicit b and five
-ordinary buckets. A port that cannot reuse the source comparisons
-also needs the three common steps above. The estimates exclude the
-optional proofs of the base B packing and the eleven-product formula.
+This gives about **780 to 1,570 lines** with explicit b and
+an ordinary sum over the buckets. A port that cannot reuse the source
+comparisons also needs the three common steps above. The estimates exclude the
+optional proofs of the base B packing and the product of sums formula.
 Neither the deletion lemma nor a joint three-destination choice is a
 dependency.
 
@@ -477,7 +521,7 @@ The replay's `--counts` option gives the following totals over the
 
 The two scans cost more storage than the single grouped choice.
 The final lane counts agree with [RetainGrouped](RetainGrouped2752.md).
-The five-coordinate calculation avoids the degree-q extraction of
+This calculation avoids the degree-q extraction of
 [RetainGrid](RetainGrid2752.md). It still needs the source comparisons,
 the finite sums and all rounding proofs.
 
@@ -489,7 +533,9 @@ enabled. No generated table files are needed.
 ```sh
 S=docs/reduction/scripts
 python3.11 -IB "$S/Uniform2754WorkerThreeRetainSatCheck2752.py"
-python3.11 -IB "$S/Uniform2754WorkerThreeRetainSat2752.py" --counts
+python3.11 -IB "$S/Uniform2754WorkerThreeRetainSatCheck2752.py" --six
+python3.11 -IB "$S/Uniform2754WorkerThreeRetainSat2752.py" --refine27 --counts
+python3.11 -IB "$S/Uniform2754WorkerThreeRetainSatCheck2752.py" --row27
 ```
 
 The [small checks](scripts/Uniform2754WorkerThreeRetainSatCheck2752.py)
@@ -498,17 +544,28 @@ They compare both scans with the packed columns, including assignment
 after step eight. They also check 2,471 hot shifts, 435 products,
 2,225 fee coordinates by rational arithmetic and 628 ticket maps
 against [MenuRows](scripts/Uniform2754WorkerThreeMenuRows.py).
-The ticket cases cover load 7 and both regions at load 13.
+The ticket cases cover load 7 and both regions at load 13. With
+`--six` the fee tests cover 5,478 coordinates, including load 27,
+and the other tests use the same cases with the extra coordinate.
 
 For the 33 entries of §4, run the check script with `--prices`.
 It prints c, i and π(c,i) through i = 4 and then each increase.
 It compares the expanded values with all the load-specific maxima
-computed from the moments.
+computed from the moments. Use `--prices --six` to check the
+extra column and print all 38 records for the tighter comparison.
 
-The full replay prints q, the ceiling in millionths and the hexadecimal
+The `--row27` check repeats the changed contraction with explicit
+binomial expansions of the three slot types. It reconstructs the
+lane weights one digit at a time and evaluates the shifts
+at min(5,i+j) directly. It shares the books, two scans, menu
+coefficients and moment inputs with the main replay. Compare its
+output line to the one from `--refine27 --load 27`.
+
+The full replay with `--refine27` prints q, the ceiling in millionths and the hexadecimal
 numerator Z(q). Each row ends with a newline. The SHA-256 of those
 26 lines is
-`f0a9de4747458bcdf8501ce8c293aa0898f7f449c1b0cd77729a6c3d0bd48295`.
-The last two lines report the totals and digest. Counts go to standard
-error. Use `--load 28` to run one load with the same input checks.
-A single load omits the combined digest and budget test.
+`f8ef975cf891c646223401c0775edb815d891d5840ff2f9a8387a95b943e8dbd`.
+The last two lines report the direct total, remaining room and digest.
+Counts go to standard error. Use `--refine27 --load 27` for the one
+changed row. A single load omits the combined digest and budget test.
+Omitting `--refine27` reproduces the original five-coordinate rows.
