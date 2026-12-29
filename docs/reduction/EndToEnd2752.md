@@ -132,6 +132,21 @@ one half, leaving at most 2^128 pairs, hence f per opportunity. Use
 in the input fees. Keep is an indicator in the sum. Renormalizing on
 Keep would invalidate the count.
 
+**Use the pointwise cover before averaging.** The conclusion of
+`pay_cases_keep_g` adds the three indicators R, U (input here) and B,
+plus the seed allowance J. Covering their union cannot bound their
+sum when two fire together. Use the case analysis inside its proof on
+one kept positive reward instead. First charge a seed match (IGen),
+including a match before a later discrepancy, and stop on that branch.
+With no seed match, charge an input hit if present. Otherwise Coupled
+excludes RAsk, a signing discrepancy uses SignSplitK, and in the
+remaining case agree_all supplies the agreement needed by DescentK.
+On each branch it suffices to exhibit **one** term of the physical
+cover below. Off the retained descent case the auxiliary scan list
+may be set to [] by `event_nil`. This changes no actual issue log.
+Only after this implication average the seed indicator over the full
+pair space by the count above, once inside A₀. Do not add J again.
+
 For the actual instantiation, match answers up to the first charged
 discrepancy. An active issue must reproduce its opening and update the
 same signed list, even on repeats. Keep distinct messages with equal
