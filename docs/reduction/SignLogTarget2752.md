@@ -52,3 +52,19 @@ signer. An exact trace consumer would need a separately accounted
 setup or a template cached in its state. To connect to the image one
 still needs the startup packet condition and equality of the returned
 state to the actual setup state on the applicable tables.
+
+## Paid branch
+
+After writing the current answer on the overlay, a selection by
+`selectPhys` makes the visit decision the lift of the four-stage
+outcome. It charges `chargePhys`. A first failure prepends the place
+and stage to the logical history, updates the tape and requires
+`Live'` at the decreased counters. This includes the failure log.
+An issue has no continuing state.
+
+Use `Live'.to_ht2` for the paid decoder and HT3 walk. The remaining
+physical obligations are the available heap and table, the fee, and
+the segment starting at the resulting HT2 state. Together with the
+startup piece, records and unit skip fee, these give the existing
+log-signer cost bound. They do not equate logical calls with physical
+charges, or by themselves certify output equivalence.
