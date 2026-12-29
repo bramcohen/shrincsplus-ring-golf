@@ -21,7 +21,9 @@ class ScheduleTest(unittest.TestCase):
             shutil.copyfile(Path(__file__).with_name(name), root / 'tools' / name)
         self.table = root / 'times.csv'
         self.table.write_text('module,wall_s,cpu_s,peak_mib\nRoot,4,3,10\n')
-        self.cmd = [sys.executable, '-B', root / 'tools/schedule.py', '--table', self.table, '--json']
+        base = [sys.executable, '-B', root / 'tools/schedule.py', '--table', self.table]
+        self.cmd = [*base, '--json']
+        self.list_cmd = [*base, '--list-missing-on-path']
 
     def assert_rejected(self, diagnostic, *args):
         schedule = self.table.with_name('schedule.csv')
@@ -102,6 +104,31 @@ class ScheduleTest(unittest.TestCase):
         report = json.loads(subprocess.check_output([*self.cmd, '--missing', 'zero', 'Root']))
         self.assertEqual(report['critical_path_head'], ['Leaf', 'Root'])
         self.assertEqual(report['critical_path_without_row'], 1)
+
+    def test_list_missing_on_selected_path(self):
+        src = self.table.parent / 'src'
+        (src / 'Root.lean').write_text('import Left\nimport Right\n')
+        (src / 'Left.lean').write_text('import First\n')
+        (src / 'First.lean').write_text('import Leaf\n')
+        (src / 'Right.lean').write_text('import Other\n')
+        (src / 'Other.lean').write_text('import Lean\n')
+        self.table.write_text('module,wall_s,cpu_s,peak_mib\nLeft,9,1,1\nRight,1,9,1\nRoot,0,0,0\n')
+        for column, expected in [('wall', ['Leaf', 'First']), ('cpu', ['Other'])]:
+            with self.subTest(column=column):
+                args = ['--time', column, '--missing', 'zero', 'Root']
+                report = json.loads(subprocess.check_output([*self.cmd, *args]))
+                lines = subprocess.check_output(
+                    [*self.list_cmd, *args], text=True).splitlines()
+                self.assertEqual(lines, expected)
+                self.assertEqual(len(lines), report['critical_path_without_row'])
+
+    def test_list_fully_measured_path_is_empty(self):
+        self.table.write_text('module,wall_s,cpu_s,peak_mib\nLeaf,0,0,0\nRoot,1,1,1\n')
+        self.assertEqual(subprocess.check_output(
+            [*self.list_cmd, 'Root']), b'')
+
+    def test_list_and_json_are_mutually_exclusive(self):
+        self.assert_rejected('--list-missing-on-path', '--list-missing-on-path')
 
     def test_critical_path_follows_longest_successor_without_subtraction(self):
         self.table.write_text('module,wall_s,cpu_s,peak_mib\nLeaf,1e12,0,1\nRoot,0.1,0,1\n')
