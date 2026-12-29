@@ -1,4 +1,4 @@
-import Uniform2752LargeFirstFrontWeight
+import Uniform2752LargeFirstPlain
 import Uniform2752LargeFirstTariff
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover
@@ -60,7 +60,7 @@ def planQuote (P : Plan q) (k : Fin 3) (j : ℕ) (b : Bool) (t : Timeline)
   let D := ordinaryDates j M
   let w := Event.path k r
   ∑ m ∈ plans w D j T, ∑ f ∈ legalLabels q (footprint w D m),
-    pickCost D K T m * guardQuote k r (footprint w D m) f
+    pickCost D K T m * cappedQuote k r (footprint w D m) f
       (fun v => frontWeight P k j b t r M S (fun l => (v l).1) (bundle45 k v))
 
 theorem fixed_mask (P : Plan q) (k : Fin 3) (j : ℕ) (b : Bool) (t : Timeline)
@@ -76,7 +76,7 @@ theorem fixed_mask (P : Plan q) (k : Fin 3) (j : ℕ) (b : Bool) (t : Timeline)
     (fun m f a => if realizes (Event.tapes k a) (footprint w D m) f ∧
       Guard (Event.terminal k ∘ a) (Event.terminal k r) then
       frontWeight P k j b t r M S (Event.owner k ∘ a) (Event.tapes k a) else 0)
-    (fun m f => guardQuote k r (footprint w D m) f
+    (fun m f => cappedQuote k r (footprint w D m) f
       (fun v => frontWeight P k j b t r M S (fun l => (v l).1) (bundle45 k v))) ?_ ?_
   · intro a
     have eq : occupiedBy (unpackTicket k) (Event.owner k r) a =
@@ -92,7 +92,7 @@ theorem fixed_mask (P : Plan q) (k : Fin 3) (j : ℕ) (b : Bool) (t : Timeline)
       (maskRate (Event.tapes k a) (Event.path k r) M) (selected P k j b a r)
     convert h using 1 <;> congr 4
   intro m hm f _
-  exact front_split P k j b t r M S hj _ f
+  exact front_capped P k j b t r M S hj _ f
     (fun _ hu => footprint_date (fun _ hs => mem_range.mp (mem_filter.mp hs).1) hm hu)
 
 end Refresh
