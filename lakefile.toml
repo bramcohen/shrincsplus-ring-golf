@@ -7536,6 +7536,7 @@ globs = [
   "Uniform2752MarkedSpill",
   "Uniform2752MarkedTail",
   "Uniform2752MarkedTickets",
+  "Uniform2752MarkedVisits",
   "Uniform2752MarksCovers",
   "Uniform2752MaskAverage",
   "Uniform2752MaskClasses",
