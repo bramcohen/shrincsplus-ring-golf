@@ -4439,6 +4439,7 @@ globs = [
   "SignLogTopCombineCode",
   "SignLogTopEnterCode",
   "SignLogTopExitCode",
+  "SignLogTopFramesCode",
   "SignLogTopHashCode",
   "SignLogTopSeekCode",
   "SignLogTopTwinsCode",
