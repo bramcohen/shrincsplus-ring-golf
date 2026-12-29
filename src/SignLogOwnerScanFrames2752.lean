@@ -43,9 +43,8 @@ theorem OffCursor.start (a : OffCursor s u) (i : Nat) (hi : i < 128) :
     omega
   rw [TopSeek.first,TopSeek.first,a _ ne]
 
-theorem Scanned.frames (run : Scanned s t u v xs) (root : s.getReg .x4 = 0x101040)
+theorem off_frames (l : OffCursor s u) (r : OffCursor t v)
     (f : PairedInventory h c s t) : PairedInventory h c u v := by
-  obtain ⟨l,r⟩ := run.off root
   have width := Heap.width h
   have live (x : Word) (used : Occupied h c u x) : Occupied h c s x := by
     obtain ⟨i,j,lo,hi,lt,eq⟩ := used
@@ -73,6 +72,11 @@ theorem Scanned.frames (run : Scanned s t u v xs) (root : s.getReg .x4 = 0x10104
     rw [r _ ne,l _ ne]
     exact f.live.child x (live x used)
 
+theorem Scanned.frames (run : Scanned s t u v xs) (root : s.getReg .x4 = 0x101040)
+    (f : PairedInventory h c s t) : PairedInventory h c u v :=
+  off_frames (run.off root).1 (run.off root).2 f
+
+#print axioms off_frames
 #print axioms off_store
 #print axioms Scanned.off
 #print axioms OffCursor.start

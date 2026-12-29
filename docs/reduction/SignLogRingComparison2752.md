@@ -379,3 +379,10 @@ Apply the ordinary prefix lemma to each path independently, using
 the common destination only to verify that exclusion. Each execution
 therefore gives both a stopped prefix and an ordinary cycle charge
 without identifying the two step counts.
+
+For the first scan combine the common supplier tag and the opposite
+head table. Frame bounds validate both pointer reads. Occupancy
+validates the tag load. At a resumed scan, use the saved suffix
+instead of the bucket head. In either case the selected list is
+common. On a match retain its tail under the new cursor. On an empty
+list both machines reach Advance with the same inventory.
