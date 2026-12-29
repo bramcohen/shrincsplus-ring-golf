@@ -25,7 +25,7 @@ variable {sk : SecretKey} {m : Message} {h : Hash} {mark : Mark}
 
 structure TopTravel (sk : SecretKey) (m : Message) (h : Hash) (mark : Mark) (a : ℕ) : Prop
     extends TopReturn sk m h mark a where
-  span : PathWire.Span (tailEntry sk m) (topRun sk m h).1
+  span : BootSpan (tailEntry sk m) (topRun sk m h).1
   before : Prefix image h either (Signer.Entry.treeState (tailEntry sk m))
     (topRun sk m h).1 (topRun sk m h).2.steps
   queries : ∃ qs, TracePrefix h either (Signer.Entry.treeState (tailEntry sk m))
@@ -63,10 +63,10 @@ theorem leave_quiet (pc : tree.pc = 0x1010) (hit : tree.getReg .x10 ≠ 0) :
 
 theorem selected_span (d : Chosen (tailEntry sk m) mark tree)
     (log : tree.getMem LOG = (tailEntry sk m).getMem LOG)
-    (span : PathWire.Span (tailEntry sk m) tree) :
+    (span : BootSpan (tailEntry sk m) tree) :
     ∃ s j, j ≤ 51860 ∧ Quiet image either (tree.setPC 0x1018) s j ∧
       Counted (tailEntry sk m) mark s ∧ s.getMem LOG = 0 ∧
-      SavedPath.Data tree s ∧ PathWire.Span (tailEntry sk m) s := by
+      SavedPath.Data tree s ∧ BootSpan (tailEntry sk m) s := by
   have same : tailEntry sk m = initialState images2752 .sign (sk,m) := initial_sign_eq _
   have zero := log.trans (log_empty sk m)
   rw [same] at d span ⊢
@@ -80,9 +80,9 @@ theorem selected_span (d : Chosen (tailEntry sk m) mark tree)
   intro x lo hi
   exact (frame x (by omega)).trans (span x lo hi)
 
-theorem TopTravel.front (top : TopTravel sk m h mark a) (room : a ≤ CYCLE_LIMIT) :
+theorem TopTravel.front_full (top : TopTravel sk m h mark a) (room : a ≤ CYCLE_LIMIT) :
     bootStop (evalWithAnswerFn h (bothRun sk m)).1 ∧
-    PathWire.Span (tailEntry sk m) (evalWithAnswerFn h (startup sk m)) ∧
+    BootSpan (tailEntry sk m) (evalWithAnswerFn h (startup sk m)) ∧
     Front sk m h mark (scanMemoryPlus (tailEntry sk m) h (topRun sk m h).1)
       (evalWithAnswerFn h (startup sk m)) a := by
   obtain ⟨s,j,cap,travel,d,zero,saved,span⟩ := selected_span top.chosen top.log top.span
@@ -122,6 +122,14 @@ theorem TopTravel.front (top : TopTravel sk m h mark a) (room : a ≤ CYCLE_LIMI
   refine ⟨order,by rw [start]; exact kept,⟨clean,rfl⟩,by omega,records_withMemory _ _ _,?_⟩
   rw [start]
   exact live
+
+theorem TopTravel.front (top : TopTravel sk m h mark a) (room : a ≤ CYCLE_LIMIT) :
+    bootStop (evalWithAnswerFn h (bothRun sk m)).1 ∧
+    PathWire.Span (tailEntry sk m) (evalWithAnswerFn h (startup sk m)) ∧
+    Front sk m h mark (scanMemoryPlus (tailEntry sk m) h (topRun sk m h).1)
+      (evalWithAnswerFn h (startup sk m)) a := by
+  obtain ⟨stop,span,ready⟩ := top.front_full room
+  exact ⟨stop,span.path,ready⟩
 
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages
