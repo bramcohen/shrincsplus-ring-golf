@@ -25,7 +25,8 @@ It applies to any recorded batch on either image.
 The [ordinary turn proof](../src/HT3LoopTurn2752.lean) compares each
 recorded action with the ordered scan. A reuse action establishes
 the same first hit and scan cost. Its append can take six or seven
-instructions. The proof handles a one-instruction difference by
-checking the read-only instruction at each possible exit. For a new
+instructions. No exit instruction can reach another allowed boundary
+in a single step. This rules out a one-instruction difference and identifies
+the actual endpoint, including its registers and memory. For a new
 pair, the packet keeps the tree word and the record, twin marks and
 pointer writes lie above it. Setup and filtering also leave it intact.
