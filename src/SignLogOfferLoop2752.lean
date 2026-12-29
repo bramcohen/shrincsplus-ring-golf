@@ -56,25 +56,27 @@ theorem loop (search : Search h p l I) (start : I s b o) (env : Environment l s)
     (pos : 0 < slots s) (small : pad s < 14) :
     ∃ t, Span h l s t (b + slots s) (o + 206 * slots s + reserve s)
       (b + o + 12244 * slots s) ∧ End p l s t := by
-  obtain ⟨u,c,d,left,rest,first,hc,hd,tr,eq,stopAt,next⟩ := search s b o start env
-  have rem := tr.slots_eq
-  have state := tr.env env
-  have sr : reserve u = reserve s := by unfold reserve; rw [eq]
-  have su : pad u < 14 := eq.trans_lt small
-  obtain ⟨v,k,path,trace,fixed,limit,out⟩ := priced h state stopAt
-  have step : Span h l u v (offerCalls l u).length (206 + bonus l h u) 12244 :=
-    ⟨fixed,k,_,path,trace,limit⟩
-  have used := first.thenSpan step
-  have one : (offerCalls l u).length ≤ 1 := length_le
-  rcases out with done | ⟨again,lt⟩
-  · have final : bonus l h u ≤ reserve u := last_bonus su
-    exact ⟨v,used.weaken (by omega) (by omega) (by omega),done.pre tr.frame⟩
-  obtain ⟨sv,paid⟩ := again_bonus again su
-  obtain ⟨t,tail,done⟩ :=
-    loop search (next v again) (again.env state) (again_slots again) sv
-  exact ⟨t,(used.thenSpan tail).weaken (by omega) (by omega) (by omega),
-    done.pre (tr.frame.trans (kept again.done))⟩
-termination_by slots s
-decreasing_by omega
+  generalize hslots : Attached.Route.LowerCall.slots s = fuel
+  induction fuel using Nat.strong_induction_on generalizing s b o with
+  | h fuel ih =>
+    obtain ⟨u,c,d,left,rest,first,hc,hd,tr,eq,stopAt,next⟩ := search s b o start env
+    have rem := tr.slots_eq
+    have state := tr.env env
+    have sr : reserve u = reserve s := by unfold reserve; rw [eq]
+    have su : pad u < 14 := eq.trans_lt small
+    obtain ⟨v,k,path,trace,fixed,limit,out⟩ := priced h state stopAt
+    have step : Span h l u v (offerCalls l u).length (206 + bonus l h u) 12244 :=
+      ⟨fixed,k,_,path,trace,limit⟩
+    have used := first.thenSpan step
+    have one : (offerCalls l u).length ≤ 1 := length_le
+    rcases out with done | ⟨again,lt⟩
+    · have final : bonus l h u ≤ reserve u := last_bonus su
+      exact ⟨v,used.weaken (by omega) (by omega) (by omega),done.pre tr.frame⟩
+    obtain ⟨sv,paid⟩ := again_bonus again su
+    obtain ⟨t,tail,done⟩ :=
+      ih (Attached.Route.LowerCall.slots v) (by omega) (s := v) (b := left) (o := rest)
+        (next v again) (again.env state) (again_slots again) sv rfl
+    exact ⟨t,(used.thenSpan tail).weaken (by omega) (by omega) (by omega),
+      done.pre (tr.frame.trans (kept again.done))⟩
 
 end Alias29.U2752.SignerLog.Scan.Offers

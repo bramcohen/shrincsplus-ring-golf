@@ -45,7 +45,7 @@ theorem afterAnswer (out : Answered h s u a) (base : s.getReg .x2 = 0x18d0)
     rw [refusals,if_neg (fun z => none z.1),save.mem,hpad]
   obtain ⟨yes,_,split⟩ := hit
   have good := (matched out).mp yes
-  have idx : OfferUpper.rank h u = index h a := by
+  have idx : OfferUpper.rank h u = Stores.UpperOffer.Callback.index h a := by
     rw [OfferUpper.rank,OfferZero.reply out.reply]; rfl
   obtain ⟨v,n,k,f,price,fill,digits⟩ := decodeRows z (halves_run z) h split.pc
     (table_at_split out save tab) split.left split.right (split.index.trans idx) (small h a)
