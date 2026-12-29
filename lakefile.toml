@@ -7702,6 +7702,7 @@ globs = [
   "Uniform2752RankList",
   "Uniform2752Raw",
   "Uniform2752RawPrice",
+  "Uniform2752ReaderGuards",
   "Uniform2752Receipt",
   "Uniform2752ReceiptCells",
   "Uniform2752ReceiptSum",
