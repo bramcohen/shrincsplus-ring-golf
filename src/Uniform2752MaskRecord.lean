@@ -12,13 +12,29 @@ the installed table ρ. With the rows of `W2752` free in `(ρ, sk)` this is fals
 * `readCells L`: every table coordinate that any fixed set `F` of `L` contains.
 * `productFail_rec_rho`, `productFail_rec_congr` (no hypothesis): the failure value at
   `(ρ, sk, x)` depends only on `keyRec sk` and `x` on `readCells (layoutDeep D)`.
-* `RecordMap` (NAMED INPUT; B is not defined in Lean): `rec : RawTable × Seed D → B` with the
+* `RecordMap` (NAMED INPUT; B is not defined in Lean): `recB : RawTable × Seed D → B` (the note's `rec`) with the
   identification that equal records give equal key records and equal `x` on `readCells`.
-* `mask_measurable`, `usable_measurable`: the failure value and `U` are functions of `rec`.
+* `mask_measurable`, `usable_measurable`: the failure value and `U` are functions of `recB`.
 
-`RecordMap` alone is satisfiable by `rec = id`; the content that is not vacuous is the ρ-free type of
-the rows and `productFail_rec_congr`. The identification of the `readCells` coordinates of `H` with
-records of B stays a named input.
+`RecordMap` alone is satisfiable by `recB = id`; the content that is not vacuous is the ρ-free type of
+the rows and `productFail_rec_congr`.
+
+NAMED INPUTS (for the math owner to confirm against B's paper definition):
+* the identification `rec_cells`: the coordinates of `H` on `readCells (layoutDeep D)` (the fixed set,
+  the upper blocks and the owner fixed sets) are records of B;
+* the key coordinate `rec_key`: the rows may read the secret key through `keyRec`, so B then carries
+  `keyRec sk`. The §6.2 claim "usable is B-measurable" needs B's paper definition to include that
+  coordinate (B's stated exclusions, ρ, H off the records, openings, tests, log, All, win, do not
+  list it).
+
+`RowsPremise.record` (`Uniform2752SecurityImages2752`, UpperLaw §5.1) alone does not give the §6.2
+claim: (a) `record` may read ρ (`record = id` satisfies its fields), so U can still vary with ρ;
+(b) it factors each row predicate at the counterfactual table `y`, while the mask's `field` takes
+`∃ y` agreeing with `x` on `F a`, so the mask is not a function of `record (ρ, (sk, x))`. The
+congruence that works is `x` on `readCells` (`productFail_rec_congr`). `RecordMap` is kept separate
+from `RowsPremise`.
+
+Note: `docs/reduction/UsableRecord2752.md`.
 -/
 namespace Uniform2752.Reuse.Mask
 open Alias29.Shortage Alias29.Shortage.Keys
@@ -28,6 +44,7 @@ open Short2755.Primary.RootGame.CellChoice.Build.KeyTail
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
+set_option maxRecDepth 40000
 
 variable {D : Finset Query}
 
@@ -58,13 +75,11 @@ theorem mask_eq_of_agree (L : Layout D) (W : Witness D) {x x' : D → Ans}
   have hl : leafField L W x = leafField L W x' := by
     have hp : ∀ p, ∀ d ∈ L.leaf.F p, x d = x' d :=
       fun p d hd => h d (Or.inr (Or.inr (Or.inr ⟨p, hd⟩)))
-    ext p
-    simp only [leafField, clear, Finset.mem_filter, Finset.mem_univ, true_and, hb, hs, ht]
-    constructor
-    · rintro ⟨hc, y, hy, w⟩
-      exact ⟨hc, y, fun d hd => (hy d hd).trans (hp p d hd), w⟩
-    · rintro ⟨hc, y, hy, w⟩
-      exact ⟨hc, y, fun d hd => (hy d hd).trans (hp p d hd).symm, w⟩
+    unfold leafField
+    refine Finset.filter_congr fun p _ => and_congr ?_ ?_
+    · unfold clear; rw [hb, hs, ht]
+    · exact ⟨fun ⟨y, hy, w⟩ => ⟨y, fun d hd => (hy d hd).trans (hp p d hd), w⟩,
+        fun ⟨y, hy, w⟩ => ⟨y, fun d hd => (hy d hd).trans (hp p d hd).symm, w⟩⟩
   rw [hl, hb, hs, ht]
 
 variable {K : Type} (keyRec : SecretKey → K)
@@ -103,25 +118,27 @@ theorem productFail_rec_congr {z z' : Alias29.U2754.Images.RawTable × Seed D}
 /-- NAMED INPUT. The record map onto the exposed data `B` and the identification: equal records
 give equal key records and equal `H` on every coordinate that the mask reads. -/
 structure RecordMap (D : Finset Query) (K B : Type) (keyRec : SecretKey → K) where
-  rec : Alias29.U2754.Images.RawTable × Seed D → B
-  rec_key : ∀ z z', rec z = rec z' → keyRec z.2.1 = keyRec z'.2.1
-  rec_cells : ∀ z z', rec z = rec z' → ∀ d ∈ readCells (layoutDeep D), z.2.2 d = z'.2.2 d
+  recB : Alias29.U2754.Images.RawTable × Seed D → B
+  rec_key : ∀ z z', recB z = recB z' → keyRec z.2.1 = keyRec z'.2.1
+  rec_cells : ∀ z z', recB z = recB z' → ∀ d ∈ readCells (layoutDeep D), z.2.2 d = z'.2.2 d
 
 /-- The failure value is a function of the records. -/
 theorem mask_measurable {B : Type} (R : RecordMap D K B keyRec) :
     ∃ g : B → Failures, ∀ z,
-      productFail (L2752 D) (W2752rec keyRec Ut Us Ub Uo) z = g (R.rec z) := by
-  refine ⟨fun b => if h : ∃ z, R.rec z = b then
-    productFail (L2752 D) (W2752rec keyRec Ut Us Ub Uo) h.choose else ⟨∅, ∅, ∅, ∅⟩, fun z => ?_⟩
-  have h : ∃ z', R.rec z' = R.rec z := ⟨z, rfl⟩
-  simp only [dif_pos h]
+      productFail (L2752 D) (W2752rec keyRec Ut Us Ub Uo) z = g (R.recB z) := by
+  refine ⟨fun b => @dite _ (∃ z, R.recB z = b) (Classical.propDecidable _)
+    (fun h => productFail (L2752 D) (W2752rec keyRec Ut Us Ub Uo) h.choose)
+    (fun _ => ⟨∅, ∅, ∅, ∅⟩), fun z => ?_⟩
+  have h : ∃ z', R.recB z' = R.recB z := ⟨z, rfl⟩
+  beta_reduce
+  rw [@dif_pos _ (Classical.propDecidable _) h]
   have e := h.choose_spec
   exact productFail_rec_congr keyRec Ut Us Ub Uo (R.rec_key _ _ e.symm) (R.rec_cells _ _ e.symm)
 
 /-- **UpperLaw §6.2.** The usable flag is a function of the records. -/
 theorem usable_measurable {B : Type} (R : RecordMap D K B keyRec) :
     ∃ g : B → Prop, ∀ z,
-      usable (productFail (L2752 D) (W2752rec keyRec Ut Us Ub Uo) z) ↔ g (R.rec z) := by
+      usable (productFail (L2752 D) (W2752rec keyRec Ut Us Ub Uo) z) ↔ g (R.recB z) := by
   obtain ⟨g, hg⟩ := mask_measurable keyRec Ut Us Ub Uo R
   exact ⟨fun b => usable (g b), fun z => by rw [hg z]⟩
 

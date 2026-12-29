@@ -1,6 +1,7 @@
 import Uniform2752ColumnsTargets
 import Uniform2752Leaf221Glue
 import Uniform2752RunDomain
+import Uniform2752MaskRecord
 /-!
 # `images2752.Security` from the reader, the 99 targets and the keygen call floor
 
@@ -9,8 +10,13 @@ import Uniform2752RunDomain
 `win a Q = Pr[won ∧ calls ≤ Q | images2752.securityExperiment a]`:
 * `Dm` (MachineReader's D⁺) with `hDm : runDomain2752 a ⊆ Dm` (D⁺ contains the run domain; the
   `DrawSplit` fields of the facts need its blocks to carry the 2^256 draw cells);
-* the four W* rows `Ut Us Ub Uo` and the first-pass facts `ft fs fb fo` at `layoutDeep Dm`;
+* key records `keyRec : SecretKey → K` and the four W* rows `Ut Us Ub Uo : K → Row`, so no row
+  reads ρ and the key only through `keyRec` (UpperLaw §6.2), with the first-pass facts `ft fs fb fo`
+  at `layoutDeep Dm`; the chain sees the rows as `fun _ sk => Ut (keyRec sk)` (`W2752rec`);
 * `rows : RowsPremise …`: UpperLaw §5.1's premises (i) record factorization, (ii) `rec K = keep B`;
+* `recMap : RecordMap Dm K Bx keyRec`: UpperLaw §6.2's record map and the identification of the mask's
+  read cells with records, under which `usable_measurable` makes the usable flag a function of the
+  records;
 * the reader: `coin v adv amount`, `cmp` (n = gap = 0) and `top` (6) at `win a Q`.
 
 `security_images2752 : images2752.Security` from
@@ -77,15 +83,22 @@ structure RowsPremise (Dm : Finset ShrincsGolf.Query)
 structure Reader2752 (a : ShrincsGolf.Adversary _root_.Alias29.U2752.images2752.sizes) (Q : ℕ) where
   Dm : Finset ShrincsGolf.Query
   hDm : _root_.Uniform2752.Reuse.Mask.runDomain2752 a ⊆ Dm
-  Ut : _root_.Alias29.U2754.Images.RawTable → ShrincsGolf.SecretKey → _root_.Uniform2752.Reuse.Mask.UpperRow (_root_.Uniform2752.Reuse.Mask.layoutDeep Dm).top (_root_.Uniform2752.Reuse.Mask.upperHiTop (_root_.Uniform2752.Reuse.Mask.layoutDeep Dm))
-  Us : _root_.Alias29.U2754.Images.RawTable → ShrincsGolf.SecretKey → _root_.Uniform2752.Reuse.Mask.UpperRow (_root_.Uniform2752.Reuse.Mask.layoutDeep Dm).suffix (_root_.Uniform2752.Reuse.Mask.upperHiSuffix (_root_.Uniform2752.Reuse.Mask.layoutDeep Dm))
-  Ub : _root_.Alias29.U2754.Images.RawTable → ShrincsGolf.SecretKey → _root_.Uniform2752.Reuse.Mask.UpperRow (_root_.Uniform2752.Reuse.Mask.layoutDeep Dm).branch (_root_.Uniform2752.Reuse.Mask.upperHiBranch (_root_.Uniform2752.Reuse.Mask.layoutDeep Dm))
-  Uo : _root_.Alias29.U2754.Images.RawTable → ShrincsGolf.SecretKey → _root_.Uniform2752.Reuse.Mask.OwnerRow (_root_.Uniform2752.Reuse.Mask.layoutDeep Dm)
-  ft : ∀ ρ sk t x, _root_.Uniform2752.Reuse.Mask.UpperFacts (Ut ρ sk) t x 3
-  fs : ∀ ρ sk s x, _root_.Uniform2752.Reuse.Mask.UpperFacts (Us ρ sk) s x 2
-  fb : ∀ ρ sk b x, _root_.Uniform2752.Reuse.Mask.UpperFacts (Ub ρ sk) b x 1
-  fo : ∀ ρ sk p x, _root_.Uniform2752.Reuse.Mask.OwnerFacts (Uo ρ sk) p x
-  rows : RowsPremise Dm Ut Us Ub Uo
+  /-- Key records: the rows read the secret key only through `keyRec`, and never read ρ. -/
+  K : Type
+  keyRec : ShrincsGolf.SecretKey → K
+  Ut : K → _root_.Uniform2752.Reuse.Mask.UpperRow (_root_.Uniform2752.Reuse.Mask.layoutDeep Dm).top (_root_.Uniform2752.Reuse.Mask.upperHiTop (_root_.Uniform2752.Reuse.Mask.layoutDeep Dm))
+  Us : K → _root_.Uniform2752.Reuse.Mask.UpperRow (_root_.Uniform2752.Reuse.Mask.layoutDeep Dm).suffix (_root_.Uniform2752.Reuse.Mask.upperHiSuffix (_root_.Uniform2752.Reuse.Mask.layoutDeep Dm))
+  Ub : K → _root_.Uniform2752.Reuse.Mask.UpperRow (_root_.Uniform2752.Reuse.Mask.layoutDeep Dm).branch (_root_.Uniform2752.Reuse.Mask.upperHiBranch (_root_.Uniform2752.Reuse.Mask.layoutDeep Dm))
+  Uo : K → _root_.Uniform2752.Reuse.Mask.OwnerRow (_root_.Uniform2752.Reuse.Mask.layoutDeep Dm)
+  ft : ∀ k t x, _root_.Uniform2752.Reuse.Mask.UpperFacts (Ut k) t x 3
+  fs : ∀ k s x, _root_.Uniform2752.Reuse.Mask.UpperFacts (Us k) s x 2
+  fb : ∀ k b x, _root_.Uniform2752.Reuse.Mask.UpperFacts (Ub k) b x 1
+  fo : ∀ k p x, _root_.Uniform2752.Reuse.Mask.OwnerFacts (Uo k) p x
+  rows : RowsPremise Dm (fun _ sk => Ut (keyRec sk)) (fun _ sk => Us (keyRec sk))
+    (fun _ sk => Ub (keyRec sk)) (fun _ sk => Uo (keyRec sk))
+  /-- UpperLaw §6.2's record map with the identification (`usable_measurable`). -/
+  Bx : Type
+  recMap : _root_.Uniform2752.Reuse.Mask.RecordMap Dm K Bx keyRec
   Msg : Type
   C : Type
   [fMsg : Fintype Msg]
@@ -95,7 +108,7 @@ structure Reader2752 (a : ShrincsGolf.Adversary _root_.Alias29.U2752.images2752.
   v : (_root_.Alias29.U2754.Images.RawTable × Experiment.Seed Dm) → C → Wide.Scan2754P.Input point2752
   adv : (_root_.Alias29.U2754.Images.RawTable × Experiment.Seed Dm) → C → Adv Salt Msg Answer
   amount : (_root_.Alias29.U2754.Images.RawTable × Experiment.Seed Dm) → ℝ≥0∞
-  cmp : Comparison point2752 (_root_.Uniform2752.Reuse.Mask.productFail (_root_.Uniform2752.Reuse.Mask.L2752 Dm) (_root_.Uniform2752.Reuse.Mask.W2752 Ut Us Ub Uo))
+  cmp : Comparison point2752 (_root_.Uniform2752.Reuse.Mask.productFail (_root_.Uniform2752.Reuse.Mask.L2752 Dm) (_root_.Uniform2752.Reuse.Mask.W2752rec keyRec Ut Us Ub Uo))
     coin v adv (fun _ _ => 0) Q amount (fun _ => 0)
   top : win a Q ≤ ENNReal.ofReal (biasFactor:ℝ) *
     expectedValue (_root_.Uniform2752.Reuse.Mask.avgKeys _root_.Uniform2752.Reuse.Mask.nu (Experiment.original Dm)) amount
@@ -126,8 +139,10 @@ theorem security_images2752
     by_cases hs : Q < 380724
     · rw [zero a Q hs]; exact bot_le
     let r := R a Q (not_lt.mp hs) hhi
-    have := security_2752_targets r.Ut r.Us r.Ub r.Uo r.coin r.v r.adv Q r.amount (win a Q)
-      r.ft r.fs r.fb r.fo hT hM1 hH1 h3 hhi r.cmp r.top
+    have := security_2752_targets (fun _ sk => r.Ut (r.keyRec sk)) (fun _ sk => r.Us (r.keyRec sk))
+      (fun _ sk => r.Ub (r.keyRec sk)) (fun _ sk => r.Uo (r.keyRec sk)) r.coin r.v r.adv Q r.amount (win a Q)
+      (fun _ sk => r.ft (r.keyRec sk)) (fun _ sk => r.fs (r.keyRec sk)) (fun _ sk => r.fb (r.keyRec sk))
+      (fun _ sk => r.fo (r.keyRec sk)) hT hM1 hH1 h3 hhi r.cmp r.top
     refine this.trans (le_of_eq ?_)
     congr 1
   · intro a Q _ h3
