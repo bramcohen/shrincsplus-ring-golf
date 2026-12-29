@@ -14,9 +14,13 @@ import Uniform2752MaskRecord
   reads ρ and the key only through `keyRec` (UpperLaw §6.2), with the first-pass facts `ft fs fb fo`
   at `layoutDeep Dm`; the chain sees the rows as `fun _ sk => Ut (keyRec sk)` (`W2752rec`);
 * `rows : RowsPremise …`: UpperLaw §5.1's premises (i) record factorization, (ii) `rec K = keep B`;
-* `recMap : RecordMap Dm K Bx keyRec`: UpperLaw §6.2's record map and the identification of the mask's
-  read cells with records, under which `usable_measurable` makes the usable flag a function of the
-  records;
+* `recMap : RecordMap Dm K Bx keyRec`: a private fine record (not the exposed B0 of UpperLaw §5.1),
+  which must carry every cell the mask reads, free completions included; under it
+  `usable_measurable` makes the usable flag a function of `recMap.recB`. Only the decision bit
+  `Reader2752.decisionBit` is exposed (`Reader2752.decision_factor`), so UpperLaw §6.2 reads
+  "usable is (B0, bit)-measurable". Named input for the math owner: the rest of §6.2 tolerates that
+  one extra bit in B. With fixed endpoints (one canonical source cell per chain class) the intended
+  instance is `K = Unit`, `keyRec` constant;
 * the reader: `coin v adv amount`, `cmp` (n = gap = 0) and `top` (6) at `win a Q`.
 
 `security_images2752 : images2752.Security` from
@@ -96,7 +100,8 @@ structure Reader2752 (a : ShrincsGolf.Adversary _root_.Alias29.U2752.images2752.
   fo : ∀ k p x, _root_.Uniform2752.Reuse.Mask.OwnerFacts (Uo k) p x
   rows : RowsPremise Dm (fun _ sk => Ut (keyRec sk)) (fun _ sk => Us (keyRec sk))
     (fun _ sk => Ub (keyRec sk)) (fun _ sk => Uo (keyRec sk))
-  /-- UpperLaw §6.2's record map with the identification (`usable_measurable`). -/
+  /-- A private fine record for UpperLaw §6.2 (`usable_measurable`); not exposed, only its decision
+  bit is (`decisionBit`, `decision_factor`). -/
   Bx : Type
   recMap : _root_.Uniform2752.Reuse.Mask.RecordMap Dm K Bx keyRec
   Msg : Type
@@ -114,6 +119,19 @@ structure Reader2752 (a : ShrincsGolf.Adversary _root_.Alias29.U2752.images2752.
     expectedValue (_root_.Uniform2752.Reuse.Mask.avgKeys _root_.Uniform2752.Reuse.Mask.nu (Experiment.original Dm)) amount
 
 attribute [instance] Reader2752.fMsg Reader2752.dMsg Reader2752.fC
+
+/-- The exposed decision bit: whether the mask at `z` is usable. -/
+def Reader2752.decisionBit {a : ShrincsGolf.Adversary _root_.Alias29.U2752.images2752.sizes} {Q : ℕ}
+    (r : Reader2752 a Q) (z : _root_.Alias29.U2754.Images.RawTable × Experiment.Seed r.Dm) : Prop :=
+  _root_.Short2755.Primary.RootGame.CellChoice.Build.KeyTail.usable
+    (_root_.Uniform2752.Reuse.Mask.productFail (_root_.Uniform2752.Reuse.Mask.L2752 r.Dm)
+      (_root_.Uniform2752.Reuse.Mask.W2752rec r.keyRec r.Ut r.Us r.Ub r.Uo) z)
+
+/-- The decision bit is a function of the private fine record (UpperLaw §6.2). -/
+theorem Reader2752.decision_factor {a : ShrincsGolf.Adversary _root_.Alias29.U2752.images2752.sizes}
+    {Q : ℕ} (r : Reader2752 a Q) :
+    ∃ g : r.Bx → Prop, ∀ z, r.decisionBit z ↔ g (r.recMap.recB z) :=
+  _root_.Uniform2752.Reuse.Mask.usable_measurable r.keyRec r.Ut r.Us r.Ub r.Uo r.recMap
 
 /-- **`images2752.Security`.** -/
 theorem security_images2752
@@ -149,5 +167,6 @@ theorem security_images2752
     exact (le_of_eq (zero a Q (by omega))).trans bot_le
 
 #print axioms security_images2752
+#print axioms Reader2752.decision_factor
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

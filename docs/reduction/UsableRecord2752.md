@@ -26,13 +26,27 @@ None of the seven `*_2752` tops in `Uniform2752FinalPTops2752` changes, and neit
 downstream of them; the record rows are an instance. `security_images2752` keeps its conclusion and
 passes the instance.
 
+## Exposed data
+
+`RecordMap` is a private fine record, not the exposed B0 of UpperLaw §5.1. The mask's `field` takes
+`∃ y` agreeing with x on `F a`, and `F a` holds the own cells, free completions included. So any
+record under which the mask is a function must carry those cells, which contradicts §5.1 if it were
+B0. Only the decision bit is exposed:
+
+| statement | content |
+|---|---|
+| `Reader2752.decisionBit` | `usable (productFail … z)` |
+| `Reader2752.decision_factor` | the bit is a function of `recMap.recB` |
+
+`RowsPremise` (decision-level `record`/`keep`, B0) is unchanged.
+
 ## Named inputs, for the math owner
 
-1. **Identification (`RecordMap.rec_cells`).** The coordinates of H on `readCells` are records of B.
-   B is not defined in Lean.
-2. **Key coordinate (`RecordMap.rec_key`).** The rows may read the secret key through `keyRec`, so B
-   carries `keyRec sk`. The §6.2 claim needs B's paper definition to include that coordinate. B's
-   listed exclusions (ρ, H off the records, openings, tests, log, All, win) do not mention it.
+1. **One extra bit.** UpperLaw §6.2 now reads "usable is (B0, bit)-measurable", which is immediate.
+   The rest of §6.2 has to tolerate the bit in B.
+2. **Key coordinate.** With fixed endpoints (one canonical source cell per chain class, `ReaderComparison2752`
+   on `bramcohen/w11-reader-rec`) the instance is `K = Unit` and `keyRec` is constant, so this input
+   disappears. Until then, a nontrivial `keyRec sk` is a coordinate of the fine record only.
 
 `RecordMap` by itself is satisfiable by `recB = id`. The content that is not vacuous is the ρ-free
 type of the rows and `productFail_rec_congr`.
