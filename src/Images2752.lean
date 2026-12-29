@@ -26,6 +26,7 @@ def legacy2752 : Submission :=
 theorem legacy2752_sign : legacy2752.image .sign = Signer.image := rfl
 theorem legacy2752_keygen : legacy2752.image .keygen = images2752.image .keygen := rfl
 theorem legacy2752_verify : legacy2752.image .verify = images2752.image .verify := rfl
+set_option maxRecDepth 8000 in
 theorem legacy2752_sizes : legacy2752.sizes = images2752.sizes := rfl
 
 private theorem add_sizes (k s v : ℕ)
