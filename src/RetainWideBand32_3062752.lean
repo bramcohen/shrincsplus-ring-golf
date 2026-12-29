@@ -1,0 +1,16 @@
+import RetainWideData32_362752
+import RetainSecondBand062752
+
+namespace RetainPacked2752.Width32Q6
+open RetainBatch2752 Products
+set_option maxHeartbeats 30000000
+set_option maxRecDepth 48000
+
+def targets3_0 : Batch Output := [
+]
+
+theorem targets3_0_eq : band3 0 0 = targets3_0 := by
+  rw [band3, ← Lookup.part_eq Check6.book0]
+  decide +kernel
+
+end RetainPacked2752.Width32Q6
