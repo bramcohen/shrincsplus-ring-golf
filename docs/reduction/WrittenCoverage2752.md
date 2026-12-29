@@ -224,7 +224,11 @@ choice of rows satisfies.
   `bramcohen/w2-retained-land`) at four of the 408 cells, all at date 37:
   (32, 39) 2593 > 2589, (16, 40) 773 > 770, (32, 40) 1062 > 1051 and
   (32, 41) 420 > 417 (checked). So §5 does not prove `finalDate` as
-  stated. The note is also conditional on DeepFinal §§1–4, DeepJointCensus
+  stated. Correction ([VacuityAudit17_2752](VacuityAudit17_2752.md) finding
+  3): `dateCap` itself has cell-by-cell support from DeepFinal §§4–5 and
+  the RetainedH1 notes, which this row does not cite. The HighTerminal
+  table is a different, smaller bound that fits `LargePort.heavy` with its
+  own `Prices`. The note is also conditional on DeepFinal §§1–4, DeepJointCensus
   §2 and PrefixFold §5.
 * **R1 (O).** Neither cited note defines the rows. Both defer to
   ReaderAssembly §2, MachineReader §2.1, UpperLaw §§3, 4.1 and Rebase §4.
