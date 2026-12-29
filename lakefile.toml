@@ -4507,6 +4507,7 @@ globs = [
   "SignLogCapStream2752",
   "SignLogCapSubmission2752",
   "SignLogCapSupply2752",
+  "SignLogCapSweep2752",
   "SignLogCapTables2752",
   "SignLogCapTail2752",
   "SignLogCapTermination2752",
