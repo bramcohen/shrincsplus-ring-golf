@@ -16,7 +16,7 @@ open PaidSign (Piece)
 open Uniform2752 Uniform2752.GiveUp
 open Uniform2752.Digest (Mark Place)
 open Uniform2754.Calls.Digest (Stage)
-open Alias29.U2752.Signer.Scan (Invariant Saved RetryWord savedHistory saved_iff Bitmap)
+open Alias29.U2752.Signer.Scan (Invariant Saved RetryWord savedHistory saved_iff)
 open Alias29.U2752.SignerLog.Cap (Live ResumeData tested resumed atResume retryTarget limitOf
   bound resumed_mem)
 open Alias29.U2752.SignerLog.History (im)
@@ -89,7 +89,7 @@ theorem Live'.retryJoin (live : Live' entry h mark (savedHistory entry h) (n+1) 
     (paid : (t.getMem 0x18d8).toNat + k = 15)
     (ix : 0 < k → t.getMem 0x18d0 = BitVec.ofNat 64 (2^25 - n))
     (keep : ∀ a, RetryWord a → t.getMem a = s.getMem a)
-    (ok : Bitmap.inv ((p,f)::st.1) (Bitmap.mem t)) (log : LogInv ((p,f)::st.1) t) :
+    (ok : Alias29.U2752.Signer.Scan.Bitmap.inv ((p,f)::st.1) (Alias29.U2752.Signer.Scan.Bitmap.mem t)) (log : LogInv ((p,f)::st.1) t) :
     let a := h (SaltWire.index entry h (2^25 - (n+1)))
     let next : St := ((p,f)::st.1, Function.update st.2 (Refresh.pos (2^25) n) a)
     Piece im h (after' entry h mark (savedHistory entry h) n k (.retry next)) t 0 := by
