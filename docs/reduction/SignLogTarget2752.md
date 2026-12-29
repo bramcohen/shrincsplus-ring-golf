@@ -128,3 +128,15 @@ the log length and all stored keys, including the even branch key
 and odd owner key. The 14 segment comparisons cover 11,463,641 live
 requests. These comparisons test only the specified inputs and
 include extra executions, so their total cost is not a signer price.
+
+## One table for live comparisons
+
+The overlay first hides the message family and then writes its known
+answers. Outside that family it agrees with the original table.
+Consequently the base salt is unchanged. The guarded launch and all
+four stages avoid the entire message family. Structural induction gives
+identical values and ordered calls for each such guarded computation
+under the overlay and the original table. The paid decision can
+therefore use the original hash directly after digest selection.
+The startup and reached-segment premises for the resulting comparison
+need to hold only on this original table.
