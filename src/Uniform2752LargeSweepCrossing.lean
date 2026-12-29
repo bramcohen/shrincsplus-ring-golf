@@ -22,11 +22,11 @@ theorem survivors_next (k : Fin 3) (a : Bucket q) (r : Ticket) (b c : Fin 9)
 end MiddleBand
 namespace LargePort.SweepMatrix
 
-theorem sweep_bracket_iff {e m : ℕ} (he : e ∈ MiddleBand.endpoints true false) :
-    MiddleBand.bracket (MiddleBand.endpoints true false) m e ↔
+theorem sweep_bracket_iff {e m : ℕ} (he : e ∈ MiddleBand.endpoints true true) :
+    MiddleBand.bracket (MiddleBand.endpoints true true) m e ↔
       m ≤ e ∧ (e = 1 ∨ preceding e < m) := by
-  have first : 1 ∈ MiddleBand.endpoints true false := by simp [MiddleBand.endpoints]
-  have pos : ∀ f ∈ MiddleBand.endpoints true false, 1 ≤ f := by
+  have first : 1 ∈ MiddleBand.endpoints true true := by simp [MiddleBand.endpoints]
+  have pos : ∀ f ∈ MiddleBand.endpoints true true, 1 ≤ f := by
     intro f hf
     simp [MiddleBand.endpoints] at hf
     omega
@@ -56,8 +56,8 @@ theorem sweep_bracket_iff {e m : ℕ} (he : e ∈ MiddleBand.endpoints true fals
     omega
 
 theorem peak_crossing {q : ℕ} (k : Fin 3) (a : Bucket q) (r : Ticket)
-    {e : ℕ} (he : e ∈ MiddleBand.endpoints true false) :
-    MiddleBand.atPeak k true false e a r ↔
+    {e : ℕ} (he : e ∈ MiddleBand.endpoints true true) :
+    MiddleBand.atPeak k true true e a r ↔
       MiddleBand.sweepAllowed (MiddleBand.physical k q) a r ∧
         (∀ b, MiddleBand.adjusted k a r b (MiddleBand.survivors k a r b) ≤ e) ∧
         (e = 1 ∨ ∃ b, preceding e < MiddleBand.adjusted k a r b (MiddleBand.survivors k a r b)) := by
