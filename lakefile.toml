@@ -4469,6 +4469,7 @@ globs = [
   "SignLogCapHT2Row2752",
   "SignLogCapHit2752",
   "SignLogCapInstalled2752",
+  "SignLogCapLand2752",
   "SignLogCapLimit2752",
   "SignLogCapLowerRows2752",
   "SignLogCapNarrow2752",
