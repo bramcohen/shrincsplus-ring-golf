@@ -62,7 +62,7 @@ theorem Anc.child {a x : Nat} (lo : 1 ≤ k) (h : Anc a (2*k + x % 2)) : a = k �
 
 theorem kept_safe {i : Reg} (h : i ∈ kept) : i ∉ TopSeek.scratch := by
   simp only [kept, List.mem_cons, List.not_mem_nil, or_false] at h
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 theorem Inv.descend (inv : Inv b r M (.seek k) s c st cur) (code : CodeAt im b TopSeek.code)
     (lo : 1 ≤ k) (hk : k < 412) (dem : cur k = 0) (room : 2 ≤ k → c k < cap k) :

@@ -60,7 +60,7 @@ structure Received (c st : Nat → Nat) (cur : Nat → Word) (k : Nat) : Prop wh
   fresh : cur (k/2) = 0
 
 /-- The registers every event keeps. -/
-def kept : List Reg := [.x2, .x3, .x5, .x6, .x10, .x11, .x12, .x27]
+def kept : List Reg := [.x2, .x3, .x5, .x6, .x10, .x11, .x12, .x27, .x28]
 
 structure Inv (b : Word) (r : MachineState) (M : Nat → Nat) (p : Point) (s : MachineState)
     (c st : Nat → Nat) (cur : Nat → Word) : Prop where

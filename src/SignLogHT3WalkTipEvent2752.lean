@@ -55,7 +55,7 @@ theorem Store.regs (keep : TopSeek.Kept s t) {a : BitVec 256} {l rr : Word} {m :
 
 theorem kept_store {i : Reg} (h : i ∈ kept) : i ∉ storeScratch := by
   simp only [kept, List.mem_cons, List.not_mem_nil, or_false] at h
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 theorem InList.grow {c' : Nat → Nat} (hs : Heap r s c st cur) (hv : Heap r v c' st cur)
     (le : ∀ j, 2 ≤ j → j < 824 → c j ≤ c' j) {j : Nat} {p : Word} (lo : 2 ≤ j) (hj : j < 824)
