@@ -2394,6 +2394,7 @@ globs = [
   "HT3LaunchReloadFrame",
   "HT3LaunchReloadState",
   "HT3LaunchReloadTip2752",
+  "HT3LaunchRequestFullState",
   "HT3LaunchRetained2752",
   "HT3LaunchRetry2752",
   "HT3LaunchReturn2562752",
