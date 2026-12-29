@@ -3013,6 +3013,7 @@ globs = [
   "KeygenHandoffParentFields",
   "KeygenHandoffSecondPairHeader",
   "KeygenHandoffSecondPairParent",
+  "KeygenHandoffSecondPairParentSpan",
   "KeygenHandoffSecondPairPorts",
   "KeygenHandoffSecondPairReady",
   "KeygenHandoffSecondPairSlot",
