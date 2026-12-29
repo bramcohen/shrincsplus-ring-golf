@@ -34,29 +34,28 @@ theorem packet_mem (cover : Covers D) (l b c : ℕ) (x : LogRows.Payload) :
   exact eq ▸ cover s
 
 variable (sk : SecretKey) (m : Message) (mark : Digest.Mark)
-local notation "entry" => (initialState sub .sign (sk,m))
 
 def CapSearch (cover : Covers D) : Prop :=
   ∀ (i j : ℕ) (fs : Loop.History Digest.Place) (x : RetryPrefix.Env D (2^25)),
     SignLogCapPotential.Active i j →
-    ReadyCap entry mark (visit sk m)
+    ReadyCap (initialState sub .sign (sk,m)) mark (visit sk m)
       (fun z => evalWithAnswerFn (extend D ∅ z.1) (markedLost sk mark) = false) i j fs x →
     ∀ a p, selectPhys mark fs a = some p →
     ∀ k : Fin 4, eligible fs p k → ∀ w : D → Ans,
-      CapReached (header (p := p) (i := k) (packet_mem cover _ _ _)) entry
+      CapReached (header (p := p) (i := k) (packet_mem cover _ _ _)) (initialState sub .sign (sk,m))
         (S sk m) (remFuel i) x a
-        (Refresh.paint (lockedRun entry (LogRows.C entry D)
-          (footPhys (LogRows.C entry D) (LogRows.R D)) fs) x.1 w)
+        (Refresh.paint (lockedRun (initialState sub .sign (sk,m)) (LogRows.C (initialState sub .sign (sk,m)) D)
+          (footPhys (LogRows.C (initialState sub .sign (sk,m)) D) (LogRows.R D)) fs) x.1 w)
 
 def cap_input (cover : Covers D) (work : CapSearch sk m mark cover) :
-    CapRowInput entry mark (visit sk m) (S sk m) (markedLost sk mark)
-      (LogRows.C entry D) (LogRows.R D) where
-  replay := logReplay sk m entry cover
+    CapRowInput (initialState sub .sign (sk,m)) mark (visit sk m) (S sk m) (markedLost sk mark)
+      (LogRows.C (initialState sub .sign (sk,m)) D) (LogRows.R D) where
+  replay := logReplay sk m (initialState sub .sign (sk,m)) cover
   apart := LogRows.regionsApart D
-  common := LogRows.common entry
-  seedOff := LogRows.noSeedR entry
+  common := LogRows.common (initialState sub .sign (sk,m))
+  seedOff := LogRows.noSeedR (initialState sub .sign (sk,m))
   first i j fs x live ready a p sel k active w :=
-    (work i j fs x live ready a p sel k active w).pass (logReplay sk m entry cover)
+    (work i j fs x live ready a p sel k active w).pass (logReplay sk m (initialState sub .sign (sk,m)) cover)
 
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages

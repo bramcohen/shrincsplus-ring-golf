@@ -21,7 +21,6 @@ set_option maxRecDepth 20000
 variable {D : Finset Query} {sk : SecretKey} {m : Message} {mark : Digest.Mark}
     {p : Digest.Place} {k : Fin 4} {n : ℕ} {u : D → Ans} {tape : Fin (2^25) → Ans}
     {sa : Salt} {a : BitVec 256} {ref : Hash} {cover : Covers D}
-local notation "originState" => (initialState sub .sign (sk,m))
 
 def RowMachine (sk : SecretKey) (m : Message) (cover : Covers D) (p : Digest.Place)
     (k : Fin 4) (n : ℕ) (u : D → Ans) (tape : Fin (2^25) → Ans)
@@ -37,7 +36,7 @@ def RowMachine (sk : SecretKey) (m : Message) (cover : Covers D) (p : Digest.Pla
   | _ => lower .ht2
 
 theorem RowMachine.local_order (work : RowMachine sk m cover p k n u tape sa a ref) :
-    CapLocal (header (p := p) (i := k) (packet_mem cover _ _ _)) originState n u tape
+    CapLocal (header (p := p) (i := k) (packet_mem cover _ _ _)) (initialState sub .sign (sk,m)) n u tape
       (S sk m sa a) ref := by
   fin_cases k
   · exact OwnerMachine.local_order work
@@ -67,8 +66,8 @@ theorem PhysicalRows.search (work : PhysicalRows sk m mark cover) :
     (work i j fs x live ready a p sel k active w reach).local_order
 
 def PhysicalRows.input (work : PhysicalRows sk m mark cover) :
-    CapRowInput originState mark (visit sk m) (S sk m) (markedLost sk mark)
-      (LogRows.C originState D) (LogRows.R D) :=
+    CapRowInput (initialState sub .sign (sk,m)) mark (visit sk m) (S sk m) (markedLost sk mark)
+      (LogRows.C (initialState sub .sign (sk,m)) D) (LogRows.R D) :=
   cap_input sk m mark cover work.search
 
 end
