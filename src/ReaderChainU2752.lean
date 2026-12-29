@@ -131,7 +131,9 @@ theorem chain_word (U0 : UData sz) (sk : SecretKey) (y T : Query → BitVec 256)
     unfold UData.Presc at ps
     rwa [if_pos hc] at ps
   have ph' : ∃ k < Uniform2752.Reader.PlaceLayers.total, q = (allSched sk).tp k T := ph
-  obtain ⟨k, hk, rfl⟩ := ph'
+  obtain ⟨k, hk0, rfl⟩ := ph'
+  have hk : k < (allSched sk).n := by
+    rw [Uniform2752.Reader.PlaceLayers.allSched_n]; exact hk0
   have hcl : cls ((allSched sk).tp k T) = some k := by
     have := (allSched sk).htp k hk T
     rwa [allSched_cls] at this
@@ -144,7 +146,9 @@ theorem chain_word (U0 : UData sz) (sk : SecretKey) (y T : Query → BitVec 256)
     have := (allSched sk).htp k hk Tc
     rwa [allSched_cls] at this
   rw [ha _ (by rw [hcl']; rfl)]
-  exact all_placed sk y k hk
+  have h := all_placed sk y k hk0
+  rw [Uniform2752.Reader.PlaceLayers.allSched_n] at h
+  exact h
 
 /-- The chain part does not depend on the key. -/
 theorem chain_free (U0 : UData sz) (sk sk' : SecretKey) (y y' : Query → BitVec 256)

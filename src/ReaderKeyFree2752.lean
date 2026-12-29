@@ -25,6 +25,7 @@ set_option autoImplicit false
 namespace Uniform2752.Reader.KeyFree
 open ShrincsGolf OracleComp
 open Uniform2752.Reader.Program
+open Uniform2752.Reader.Place
 open Uniform2752.Reader.Schedule
 open Uniform2752.Reader.PlaceLayers
 open Alias29.Images.FieldTree (Node coefsM seqM wirePrfHt chainNodeOf startOf grpCalls nGrps)
@@ -186,9 +187,13 @@ theorem tp_free (k : ℕ) : (allSched sk).tp k x = (allSched sk').tp k x' := by
 end all
 
 /-- The distinguished cells do not depend on the key. -/
+theorem allSched_d0 (sk : SecretKey) (k : ℕ) :
+    (allSched sk).d0 k = kth cls (stepL 3 0 0 0 0 [] 0) (allTrees sk) k (fun _ => 0) := by
+  unfold allSched ofGood ofProgram
+  rfl
+
 theorem d0_free (sk sk' : SecretKey) (k : ℕ) : (allSched sk).d0 k = (allSched sk').d0 k := by
-  change kth cls (stepL 3 0 0 0 0 [] 0) (allTrees sk) k (fun _ => 0) =
-    kth cls (stepL 3 0 0 0 0 [] 0) (allTrees sk') k (fun _ => 0)
+  rw [allSched_d0, allSched_d0]
   unfold kth
   rw [(sim_all sk sk' (fun _ => 0) (fun _ => 0) (fun _ _ => rfl) (fun _ _ _ _ _ _ _ _ => rfl)).1]
 
@@ -200,7 +205,8 @@ theorem placed_prf (m : ℕ) (y : Query → BitVec 256) (l t g c : ℕ) :
     (allSched sk).placeUpTo m y (wirePrfHt l t g c (seed128 sk)) =
       y (wirePrfHt l t g c (seed128 sk)) :=
   (allSched sk).placed_off m y _ fun j _ he => by
-    rw [allSched_cls, cls_prfL] at he
+    have h0 : cls (wirePrfHt l t g c (seed128 sk)) = none := cls_prfL _ _ _ _ _ _
+    rw [allSched_cls, h0] at he
     cases he
 
 theorem prf_place (m : ℕ) (y y' : Query → BitVec 256) (hp : PrfAgree sk sk' y y') :
@@ -217,28 +223,34 @@ theorem swap_cls (a b d : Query) (j : ℕ) (ha : cls a = some j) (hb : cls b = s
   · rw [ha]; rfl
   · exact hd
 
+theorem swap_on {D α : Type} [DecidableEq D] (S R : Set D) (disj : ∀ d ∈ R, d ∉ S) (d0 : D)
+    (h0 : d0 ∈ S) (tp : (D → α) → D) (htp : ∀ x, tp x ∈ S)
+    (hread : ∀ x x', (∀ d ∈ R, x d = x' d) → tp x = tp x') (x : D → α) (d : D) :
+    (swapStep S R disj d0 h0 tp htp hread).equiv x d = x (Equiv.swap (tp x) d0 d) := rfl
+
 theorem step_free (m : ℕ) (X X' : Query → BitVec 256) (ha : Agree X X')
     (hp : PrfAgree sk sk' X X') : Agree ((allSched sk).step m |>.equiv X)
       ((allSched sk').step m |>.equiv X') := by
   intro d hd
-  by_cases hm : m < total
-  · have e : (allSched sk).step m = swapStep ((allSched sk).S m) ((allSched sk).R m)
+  by_cases hm0 : m < total
+  · have hm : m < (allSched sk).n := by rw [allSched_n]; exact hm0
+    have hm' : m < (allSched sk').n := by rw [allSched_n]; exact hm0
+    have e : (allSched sk).step m = swapStep ((allSched sk).S m) ((allSched sk).R m)
         ((allSched sk).disj m) ((allSched sk).d0 m) ((allSched sk).hd0 m hm) ((allSched sk).tp m)
         ((allSched sk).htp m hm) ((allSched sk).reads m hm) := dif_pos hm
     have e' : (allSched sk').step m = swapStep ((allSched sk').S m) ((allSched sk').R m)
-        ((allSched sk').disj m) ((allSched sk').d0 m) ((allSched sk').hd0 m hm)
-        ((allSched sk').tp m) ((allSched sk').htp m hm) ((allSched sk').reads m hm) := dif_pos hm
-    rw [e, e']
-    change X (Equiv.swap ((allSched sk).tp m X) ((allSched sk).d0 m) d) =
-      X' (Equiv.swap ((allSched sk').tp m X') ((allSched sk').d0 m) d)
-    rw [tp_free sk sk' X X' ha hp m, d0_free sk sk' m]
+        ((allSched sk').disj m) ((allSched sk').d0 m) ((allSched sk').hd0 m hm')
+        ((allSched sk').tp m) ((allSched sk').htp m hm') ((allSched sk').reads m hm') := dif_pos hm'
+    rw [e, e', swap_on, swap_on, tp_free sk sk' X X' ha hp m, d0_free sk sk' m]
     apply ha
-    have h1 := (allSched sk').htp m hm X'
-    have h2 := (allSched sk').hd0 m hm
+    have h1 := (allSched sk').htp m hm' X'
+    have h2 := (allSched sk').hd0 m hm'
     rw [allSched_cls] at h1 h2
     exact swap_cls _ _ d m h1 h2 hd
-  · have e : (allSched sk).step m = Sched.idStep := dif_neg hm
-    have e' : (allSched sk').step m = Sched.idStep := dif_neg hm
+  · have hm : ¬ m < (allSched sk).n := by rw [allSched_n]; exact hm0
+    have hm' : ¬ m < (allSched sk').n := by rw [allSched_n]; exact hm0
+    have e : (allSched sk).step m = Sched.idStep := dif_neg hm
+    have e' : (allSched sk').step m = Sched.idStep := dif_neg hm'
     rw [e, e']
     exact ha d hd
 
@@ -265,7 +277,9 @@ theorem placed_free (y : Query → BitVec 256) (k : ℕ) (hk : k < total) :
     (allSched sk).placeUpTo total y ((allSched sk).tp k ((allSched sk).placeUpTo total y)) =
       y ((allSched sk').d0 k) := by
   rw [← d0_free sk sk' k]
-  exact all_placed sk y k hk
+  have h := all_placed sk y k hk
+  rw [allSched_n] at h
+  exact h
 end place
 
 #print axioms sim_all
