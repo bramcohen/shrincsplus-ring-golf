@@ -2257,6 +2257,7 @@ globs = [
   "HT3Frames2752",
   "HT3FramesFirstOf",
   "HT3FramesKeptRegs",
+  "HT3FramesRoom129",
   "HT3FramesRoom64",
   "HT3GrandchildKeygen2752",
   "HT3GrandchildLayout2752",
