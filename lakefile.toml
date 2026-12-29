@@ -2574,6 +2574,7 @@ globs = [
   "HT3LiveRetrySavedDraw",
   "HT3LiveRetrySteps",
   "HT3LiveReturn256Labels",
+  "HT3LiveReturn256Pair128Run",
   "HT3LiveRightDrawLabel",
   "HT3LiveRightDrawUpper",
   "HT3LiveRightEmptySteps",
