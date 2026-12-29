@@ -170,3 +170,16 @@ reachability or completeness for other runs.
 | HT2 | 50a8, 50e8, 512c, 54a4, 5698 |
 | Ring | 6b54, 6c04, 6c68, 70a4, 7110 |
 | Owner root and merges | 6fbc, 7934, 8118 |
+
+### Concrete interface
+
+[SignTargetGuard2752](../../src/SignTargetGuard2752.lean) instantiates
+the restriction with [Asked.restrict](../../src/SignRestrict2752.lean).
+In the namespace `Alias29.U2752.Signer.Scan.TargetStages` take
+`Guard.S v` and `Guard.visit v`. The six flag fields in order are
+`guardCalls.compose v`, `guardCalls.ok3 v`, `guardCalls.ok2 v`,
+`guardCalls.ok1 v`, `guardCalls.carry3 v` and `guardCalls.carry2 v`.
+The tag fields are `Guard.third v m`, `Guard.second v m`,
+`Guard.first v m` and `Guard.owner v m`. Use `Guard.ownRows v` for the
+whole attempt. `Guard.same` and `Guard.paid` state the remaining
+hypotheses explicitly.

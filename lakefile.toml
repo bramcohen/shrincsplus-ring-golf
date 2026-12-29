@@ -4851,6 +4851,7 @@ globs = [
   "SignTailTopQuotient",
   "SignTailTopSource",
   "SignTargetDirect2752",
+  "SignTargetGuard2752",
   "SignTargetOffer2752",
   "SignTargetRegions2752",
   "SignTargetReplay2752",
