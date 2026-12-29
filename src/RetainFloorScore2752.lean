@@ -1,5 +1,5 @@
 import RetainFrontFloorBridge2752
-import RetainFloorLane2752
+import RetainFinalRows2752
 import RetainPackedScore2752
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse.Later.Walk2752.Source2752
@@ -40,14 +40,14 @@ theorem clears_factored (q : ℕ) (H : ReaderHints) (ledger : List (List ℕ)) :
   next => omega
 
 def reduced (s : RetainPacked2752.Config) (ledger : List (List ℕ)) (T : RetainPacked2752.Tables) :=
-  let F := RetainPacked2752.lastPrice s.u s.q (FloorLane.lane s.q (Products.factored s.q ledger T))
+  let F := FloorLane.triangular s.u s.q (Products.factored s.q ledger T)
   Products.multiplier s.u s.q 7 * RetainPacked2752.initial s (F true) +
     RetainBatch2752.value (RetainPacked2752.priceAt (F false)) (Products.common s 7)
 
 theorem reduced_eq (cfg : RetainPacked2752.Config) (ledger : List (List ℕ)) (H : ReaderHints) :
     reduced cfg ledger (packedTables cfg.q H) = commonScore cfg ledger (tables cfg.q) := by
   unfold reduced commonScore
-  rw [FloorLane.lane_eq (clears_factored cfg.q H ledger), packedTables_eq]
+  rw [FloorLane.triangular_eq, FloorLane.lane_eq (clears_factored cfg.q H ledger), packedTables_eq]
 
 def floorScore (H : ReaderHints) (S : Thresholds) (t : Fin 28) (i : Fin 3) :=
   reduced (setup S t i) sixRows (packedTables (t.val+1) H)
