@@ -535,6 +535,10 @@ missing = "generated IncompleteStageMoments.csv and IncompletePackJoinRows.csv"
 note = "AreaBlocks2752.md"
 lines = ["93932 block comparisons checked"]
 
+[KeygenFuel2752]
+note = "KeygenFuel2752.md"
+lines = ["steps 8971198467 blocks 557373 aux 35854785264", "tree 35927243754 cycles 35927244261 spare 32792232475"]
+
 [KeygenScanMoment]
 note = "KeygenScanMoment.md"
 args = ["--keys", "400", "--rows"]
