@@ -74,6 +74,32 @@ gives 5,375,275 plus the three remaining search allowances. The
 continuation must still cover the second insertion, subsequent
 draws and resumes after declined offers.
 
+## Cost from a lower request through the first matched pair
+
+[`loaded_pair_exact`](../src/SignRoutePairCost.lean) starts at the
+request with its count table. It stops at the matched branch before
+the parent HASH. The [exact trace](../src/LowerLeafExactRing.lean)
+supplies the instruction, cycle and HASH counts for this path.
+`Exact.runs` gives the charged interpreter equality for any remaining
+fuel, and `Exact.ring` recovers the block trace.
+
+| Layer | Prologue, leaves and frame setup cycles at most | Descent, two tips and insertions cycles at most | Total cycles at most | Exact HASH blocks |
+| --- | ---: | ---: | ---: | ---: |
+| HT0 | 124,930,468 | 648 | 124,931,116 | 570,413 |
+| HT1 | 211,254,407 | 956 | 211,255,363 | 917,687 |
+| HT2 | 124,930,511 | 938 | 124,931,449 | 570,415 |
+
+The setup column includes the four entry instructions, the
+[leaf builder](../src/LowerLeafBridge.lean) and up to
+`36 + 74 × length` cycles for frame setup. At HT2 the left descent
+costs 150 cycles. Each tip costs 321 cycles including both HASH calls
+and reply reduction. The first insertion costs at most 38 cycles,
+the transition to the sibling costs 45 and its insertion and return
+to the matched branch cost at most 63 together.
+
+The caller still accounts for the salt and the HT3 opening. Later
+search, parent work and retries are outside this prefix.
+
 ## The second insertion and the first parent pair
 
 [TwoTips.insert](../src/SignRouteTipInsert.lean) uses the sibling's

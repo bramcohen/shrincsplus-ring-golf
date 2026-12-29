@@ -88,13 +88,11 @@ structure Initial (l : Layer) (s u t : MachineState) : Prop where
   frame : Preserved s t
   env : Environment l t
 
-theorem initial (req : Request A old decoded p n b l s)
-    (tab : allCounts (Bitmap.mem s)) (leaves : Leaves h l s L leafPrice) :
-    ∃ u t k, Run h s t k ∧ k ≤ leafPrice ∧ L u ∧ Initial l s u t := by
-  obtain ⟨a,go,enter⟩ := LowerFrames.entry req.pc
-  rw [req.link] at enter
-  obtain ⟨v,k,r,cost,out,loaded⟩ := leaves a enter
-  obtain ⟨t,_,_,build,_,_,pc,node,ready⟩ := LowerFrames.startup out.pc
+theorem Initial.of_ready {a : MachineState} (req : Request A old decoded p n b l s)
+    (tab : allCounts (Bitmap.mem s)) (enter : Leaf l (resultPC l) s a)
+    (out : LeafReturn l a u) (pc : t.pc = LowerFrames.seekPC l)
+    (node : t.getReg .x4 = LowerFrames.addr 2) (ready : LowerFrames.Ready l u t) :
+    Initial l s u t := by
   have f := ((prologue enter).trans out.frame).trans (prepared ready)
   have index := ready.index.trans (out.index.trans (enter.index.trans req.treeIndex))
   have saved := (ready_keep ready 0xb2008 (by decide) (by decide) (by decide)).trans
@@ -104,8 +102,17 @@ theorem initial (req : Request A old decoded p n b l s)
   have base := ready.state.trans (out.base.trans ((enter.kept .x2 (by decide)).trans req.base))
   have ra := (ready_keep ready 0xb2000 (by decide) (by decide) (by decide)).trans
     (out.link.trans enter.saved)
+  exact ⟨pc,node,ready,index,saved,pad,f,base,ra,f.counts tab⟩
+
+theorem initial (req : Request A old decoded p n b l s)
+    (tab : allCounts (Bitmap.mem s)) (leaves : Leaves h l s L leafPrice) :
+    ∃ u t k, Run h s t k ∧ k ≤ leafPrice ∧ L u ∧ Initial l s u t := by
+  obtain ⟨a,go,enter⟩ := LowerFrames.entry req.pc
+  rw [req.link] at enter
+  obtain ⟨v,k,r,cost,out,loaded⟩ := leaves a enter
+  obtain ⟨t,_,_,build,_,_,pc,node,ready⟩ := LowerFrames.startup out.pc
   exact ⟨v,t,0+(k+0),.trans (.steps go) (r.trans (.steps build)),by omega,loaded,
-    pc,node,ready,index,saved,pad,f,base,ra,f.counts tab⟩
+    Initial.of_ready req tab enter out pc node ready⟩
 
 def Begin (l : Layer) (s : MachineState) (L : MachineState → Prop)
     (I : MachineState → Nat → Prop) (price : Nat) :=

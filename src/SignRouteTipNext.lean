@@ -150,10 +150,10 @@ structure Sibling (h : Hash) (l : Layer) (u v y : MachineState) : Prop where
   cursor : word y (parentPtr l) 28 = 0
   frame : TopHash.Frame v y
 
-theorem Second.reduce (next : Second l z v) (saved : Saved l (firstAnswer l h u) t z)
+theorem Second.reduce_exact (next : Second l z v) (saved : Saved l (firstAnswer l h u) t z)
     (out : Landed h l u s t) (init : Initial l r u s) :
-    ∃ y, Run h v y (blocks l) ∧ Sibling h l u v y := by
-  obtain ⟨y,path,parsed,nonce,frame⟩ := Draw.run h next.pc (next.ready saved out)
+    ∃ y, LowerLeaf.Exact h v y (drawSteps l) (drawCycles l) (blocks l) ∧ Sibling h l u v y := by
+  obtain ⟨y,path,parsed,nonce,frame⟩ := Draw.run_exact h next.pc (next.ready saved out)
   have words := next.words saved out init
   have tag : TopHash.tipHeader v = secondHeader l (secondLimb u) := congrFun words 0
   have index := next.index saved out
@@ -165,6 +165,12 @@ theorem Second.reduce (next : Second l z v) (saved : Saved l (firstAnswer l h u)
     exact next.step
   · rw [word,frame.mem _ (by cases l <;> decide)]
     exact next.cursor
+
+theorem Second.reduce (next : Second l z v) (saved : Saved l (firstAnswer l h u) t z)
+    (out : Landed h l u s t) (init : Initial l r u s) :
+    ∃ y, Run h v y (blocks l) ∧ Sibling h l u v y := by
+  obtain ⟨y,path,sibling⟩ := next.reduce_exact saved out init
+  exact ⟨y,path.ring,sibling⟩
 
 theorem Sibling.transfer (sib : Sibling h l u v y) : Transfer v y := by
   refine ⟨sib.frame.regs _ (by decide),sib.frame.mem _ (by decide),
@@ -182,6 +188,7 @@ theorem two_tips (h : Hash) (init : Initial l r u s) :
 
 #print axioms first_slots
 #print axioms Second.words
+#print axioms Second.reduce_exact
 #print axioms Second.reduce
 #print axioms Sibling.transfer
 #print axioms two_tips
