@@ -2531,6 +2531,7 @@ globs = [
   "HT3LiveFourthSiblingRead",
   "HT3LiveFourthSiblingStack",
   "HT3LiveFourthSiblingStart",
+  "HT3LiveFourthSiblingThirdRecord",
   "HT3LiveFourthStart257",
   "HT3LiveFourthStartRead",
   "HT3LiveFourthStepRead",
