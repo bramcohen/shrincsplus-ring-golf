@@ -29,7 +29,7 @@ theorem HT2Entry.retryData (hit : HT2Entry entry h st s u v n k a p)
     exact hit.decoded.paid
   · rw [fr.mem _ (.inr (.inr (by decide))),hit.output.frame _ (by unfold HT3.Protected; decide)]
     exact hit.decoded.counter
-  · exact Both.frame ⟨(hit.records live record).1,hit.log⟩ fun q hq => fr.mem q (.inr (.inl hq))
+  · exact Both.frame ⟨(hit.records live record).1,hit.log⟩ fun q hq => fr.mem q (.inr (.inl (.inl hq)))
 
 theorem HT2Entry.savedFor (hit : HT2Entry entry h st s u v n k a p)
     (fr : RetryFrame v t) (f : Stage) : SavedFor t p f := by

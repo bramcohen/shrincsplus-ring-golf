@@ -1,4 +1,5 @@
 import SignLogRetryChain2752
+import SignLogRetryProgress2752
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages
 open ShrincsGolf RiscvZkvm.Rv64
