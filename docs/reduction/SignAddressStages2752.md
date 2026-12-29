@@ -42,3 +42,19 @@ from the owner requires three successes followed by no output. These
 four conditions imply exactly the recorded post-state, including both the
 stage and the updated tape. Three successes followed by an output imply
 issue. None of these implications needs a bound on the debit.
+
+## Pair cut on the submitted image
+
+Start with the chosen tree for the initial state of `images2752`.
+The setup lemma gives a live empty history, 26 paid slots and the
+execution shift from 0x1018. At each selected paid entry, 0x13c0,
+charge one draw and the lower search bound. A continuing lower miss
+must give the corresponding flag condition on the updated tape.
+Then the paid decision just proved identifies the live retry endpoint.
+A ring arrival needs room for the pair prefix and a continuation after
+that prefix. These are precisely the two exits of the loaded visit.
+Use the search-to-runs lemma inside `SearchTasks.remaining` at the
+pair cut, then the image's `paid` theorem. The setup shift and the
+paid obligation refer to the same image, mark, hash and invariant.
+This construction leaves comparison of the search results with the
+machine, funding and the owner continuation to the image witnesses.

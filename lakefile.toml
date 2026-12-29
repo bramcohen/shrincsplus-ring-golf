@@ -4802,6 +4802,7 @@ globs = [
   "SignSelectedUnpack",
   "SignSharedLinks",
   "SignStageDecision2752",
+  "SignStageImage2752",
   "SignStartInvariant",
   "SignStartupGuard",
   "SignStoreBounds",
