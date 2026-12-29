@@ -40,7 +40,7 @@ def lowerRow : Attached.Layer → Refusal.Row
   | .ht0 => .ht0
 
 theorem report_zero {p : Place} {l : Attached.Layer}
-    (rep : Attached.Route.Report SavedPath.region p l s t)
+    (rep : Attached.Route.Report pathSeed p l s t)
     (log : Refusal.LogFrame s t) (path : ExitLink image h s t j)
     (room : j + 49 ≤ b) (zero : t.getReg .x10 = 0) :
     FailurePrefix h s (Attached.stage l) b := by
