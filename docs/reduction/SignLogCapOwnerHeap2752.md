@@ -2,8 +2,9 @@
 
 The heap traversal spends its own step budget up to a positive-count
 offer. The state records both base registers, the return link, a valid
-pair, the half-decoder table, and absence of a veto. The callback
-supplier may require an additional invariant J for the typed return.
+pair, the half-decoder table, and absence of a veto. The additional invariant J supplies the typed return only on selection.
+Traversal.ordered executes the callback with a winning suffix and pad
+below 14. There is no Done obligation on a patched status-four exit.
 A resumption restores the traversal invariant for the suffix of the order.
 
 Composing one such traversal with one callback constructs Ordered from

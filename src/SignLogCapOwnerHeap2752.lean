@@ -1,4 +1,4 @@
-import SignLogOwnerFirstPass2752
+import SignLogOwnerTraversal2752
 import SignOwnerOfferRun
 
 /-! See docs/reduction/SignLogCapOwnerHeap2752.md. -/
@@ -26,26 +26,27 @@ structure AtPair (l : Tree) (s : MachineState) : Prop where
   clear : ¬ Veto s
 
 def Handle (h : Hash) (l : Tree) (J : MachineState → Prop) : Prop :=
-  ∀ u, J u → AtPair l u → ∃ t j, Prefix image h ownerStop u t j ∧ j ≤ 12265 ∧
-    Done l u t (h (query u)) ∧ (t.getReg .x10 = 1 → Typed t)
+  ∀ u, J u → AtPair l u → ∀ t, Done l u t (h (query u)) → t.getReg .x10 = 1 → Typed t
 
 variable {ι : Type} {h : Hash} {l : Tree} {c : Fin (newCT 0)} {f : ι → Ans}
     {I : MachineState → ℕ → List ι → Prop} {J : MachineState → Prop} {xs : List ι}
 
 def Heap (h : Hash) (l : Tree) (c : Fin (newCT 0)) (f : ι → Ans)
     (I : MachineState → ℕ → List ι → Prop) (J : MachineState → Prop) : Prop :=
-  ∀ s b x xs, I s b (x::xs) → ∃ u i left, Prefix image h ownerStop s u i ∧
+  ∀ s b x xs, I s b (x::xs) → pad s < 14 → Wins c f (x::xs) s → ∃ u i left, Prefix image h ownerStop s u i ∧
     i + left ≤ b ∧ pad u = pad s ∧ slots u = slots s ∧
     (u.getMem 0x18f0).toNat = c.val ∧ h (query u) = f x ∧ AtPair l u ∧ J u ∧
     ∀ t, Done l u t (h (query u)) → Resume l u t → I t left xs
 
 theorem Heap.ordered (walk : Heap h l c f I J) (callback : Handle h l J) :
     Ordered h l c f I := by
-  intro s b x ys init
-  obtain ⟨u,i,left,pre,lim,eq,credit,carry,answer,pair,extra,next⟩ := walk s b x ys init
-  obtain ⟨t,j,path,cost,done,typed⟩ := callback u extra pair
-  exact ⟨u,t,i,j,left,pre,lim,eq,credit,carry,answer,fun _ => pair.clear,
-    path,cost,done,typed,next t done⟩
+  apply Traversal.ordered
+  intro s b x ys init small win
+  obtain ⟨u,i,left,pre,lim,eq,credit,carry,answer,pair,extra,next⟩ := walk s b x ys init small win
+  have ready : Ready l u :=
+    ⟨pair.pc,pair.ctrl,pair.link,pair.base,pair.more,pair.valid,pair.table⟩
+  exact ⟨u,i,left,pre,lim,eq,credit,ready,carry,answer,fun _ => pair.clear,
+    fun t done => ⟨callback u extra pair t done,next t done⟩⟩
 
 def Prepared (h : Hash) (c : Fin (newCT 0)) (f : ι → Ans) (xs : List ι)
     (start : MachineState) : Prop :=

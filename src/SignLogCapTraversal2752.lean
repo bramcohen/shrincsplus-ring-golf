@@ -67,7 +67,7 @@ def ownerModel (h : Hash) (p : Place) (l : Tree) (c : Fin (newCT 0)) (J : Machin
 theorem owner_heap {tree : Tree} {c : Fin (newCT 0)} {J : MachineState → Prop} :
     Heap h tree c (answer h p 0)
       (fun s b => Complete (ownerModel h p tree c J) (s,b)) J := by
-  intro s b x xs init
+  intro s b x xs init _ _
   obtain ⟨⟨u,left⟩,⟨⟨j,path,small⟩,eq,credit,carry,atPair,extra,fields,⟨pair,rfl,words⟩⟩,next⟩ :=
     Complete.head init
   exact ⟨u,j,left,path,small,eq,credit,carry,congrArg h (owner fields words),atPair,extra,
