@@ -102,3 +102,15 @@ the ordinary allowance for k rows and b blocks is therefore
 k(37 + 33 × 2049) + 37b. With 44 rows and at most 807,293
 blocks it is 32,846,617 cycles. Metadata and the final short copy
 add at most 993 and 5,577, respectively.
+
+### Indexed child arrays
+
+Apply the shared 390-cycle head clearing routine at 0x3be8. Owner
+frame 1 points to frame 2. The two limit fields at offsets 8 and
+72 from frame 2 are the two array bases. The inventory gives an
+eight-byte aligned start plus a multiple of 32 for each base and
+bounds it between 0x104000 and 0x800000. The two 512-byte clears
+therefore preserve the entire frame table below 0x103000, the low
+inputs and the high tables. A zero-length inventory update at frame
+1 recovers the same inventory after the routine. These bounds alone
+do not establish disjointness from other live records.
