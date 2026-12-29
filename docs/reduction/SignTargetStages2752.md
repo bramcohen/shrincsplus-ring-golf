@@ -29,3 +29,17 @@ and live runs, coverage of the selected leaf's queries and valid exits.
 In particular rejection or exhaustion is not an ordinary retry. The
 bounds for the physical cuts and certification of the image search and
 owner continuations are independent obligations.
+
+## Table regions
+
+Use the [packet classifier](../../src/Uniform2752MaskClasses.lean).
+At indices 3, 2, 1, 0 take the inverse images of the top, suffix,
+branch and leaf addresses under row2752. Higher indices have empty
+regions. Applying rank to a common classified address gives equality
+of indices, then constructor injectivity gives address agreement.
+The common set contains the seed, G, the deep owner cells and additional
+loss, mark and group inputs supplied outside rows and message queries.
+Tags 2 and 3 classify as framed or other and never as an offer, so they
+have no row. Tag 3 is absent from G and the deep packets, whose low byte
+must be 231. This proves the required disjointness and message exclusions
+independently of the three remaining trace containments.
