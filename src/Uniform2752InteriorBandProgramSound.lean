@@ -11,7 +11,7 @@ open Finset
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
-
+set_option maxHeartbeats 1200000
 
 variable {I X J : Type} [Fintype X] [Fintype J]
     {k : Fin 3} {q : ℕ} {c : Case} {f : Kernel}
