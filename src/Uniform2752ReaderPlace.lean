@@ -103,4 +103,25 @@ theorem sum_place {β : Type} [AddCommMonoid β] [Fintype D] [DecidableEq D] [Fi
 #print axioms PlaceStep.equiv
 #print axioms place_off
 #print axioms sum_place
+
+/-- A chain-class step: the source word at the distinguished cell `d0` goes to the true packet
+`tp x`, computed from the table on `R` only; the two cells are exchanged and all others stay. -/
+def swapStep [DecidableEq D] (S R : Set D) (disj : ∀ d ∈ R, d ∉ S) (d0 : D) (h0 : d0 ∈ S)
+    (tp : (D → α) → D) (htp : ∀ x, tp x ∈ S)
+    (hread : ∀ x x', (∀ d ∈ R, x d = x' d) → tp x = tp x') : PlaceStep D α where
+  S := S
+  R := R
+  disj := disj
+  σ x := Equiv.swap (tp x) d0
+  supp x d hd := Equiv.swap_apply_of_ne_of_ne (fun e => hd (e ▸ htp x)) (fun e => hd (e ▸ h0))
+  reads x x' h := by rw [hread x x' h]
+
+theorem swapStep_tp [DecidableEq D] (S R : Set D) (disj : ∀ d ∈ R, d ∉ S) (d0 : D) (h0 : d0 ∈ S)
+    (tp : (D → α) → D) (htp : ∀ x, tp x ∈ S)
+    (hread : ∀ x x', (∀ d ∈ R, x d = x' d) → tp x = tp x') (x : D → α) :
+    (swapStep S R disj d0 h0 tp htp hread).equiv x (tp x) = x d0 := by
+  change x (Equiv.swap (tp x) d0 (tp x)) = x d0
+  rw [Equiv.swap_apply_left]
+
+#print axioms swapStep_tp
 end Uniform2752.Reader.Place
