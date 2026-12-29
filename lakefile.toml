@@ -5230,6 +5230,7 @@ globs = [
   "Uniform2752CoverOtherLow",
   "Uniform2752CoverPlug",
   "Uniform2752DescentCover",
+  "Uniform2752DescentPrefix",
   "Uniform2752DescentRows",
   "Uniform2752DigestCensus",
   "Uniform2752DigestFields",
