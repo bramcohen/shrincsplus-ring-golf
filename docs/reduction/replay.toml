@@ -1414,3 +1414,13 @@ line_count = 4
 [Uniform2752InteriorTransport]
 note = "Uniform2752InteriorTransport.md"
 lines = ["144 boundary and random comparisons passed"]
+
+[Uniform2754WorkerThreeInteriorCheap]
+note = "Uniform2754WorkerThreeInteriorCheap.md"
+args = ["--profile", "affine", "--group", "1988", "--no-reference"]
+lines = ["1988 4 4935362373082652805254709"]
+
+[Uniform2754WorkerThreeInteriorCheapCheck]
+note = "Uniform2754WorkerThreeInteriorCheap.md"
+lines = ["Guard coefficients 65 strict and 65 private", "Core fields 1535152 tail fields 155322"]
+
