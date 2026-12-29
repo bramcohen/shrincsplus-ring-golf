@@ -12,7 +12,7 @@ the keygen moment bound, the keygen premises of completeness and a complete `Key
 Statements.
 * `first_tight`: from `retrySeek ls s`, `firstPass (triples ls)` within `rootBound` steps, at most
   59570 blocks, cycles at most `130 * blocks + 4 * rootBound`, ending in `tiePass`
-  (`first_priced`, as `first_retry_field` with its block bound).
+  (`first_priced` with `firstPass_with_indices`).
 * `leaves_tie`: from the state after the 12-step entry, `Top.leaves sk` within 29276211 steps, at
   most 380723 blocks, cycles at most `130 * blocks + 37602250`, ending in `retrySeek`
   (`LeafSim.leaves_run` at the prices `walk_prices`, then `leaves_seek`).
@@ -39,8 +39,8 @@ theorem first_tight (ls : List Leaf) (s : MachineState) (h : retrySeek ls s) :
       c.blocks ≤ 59570 ∧ c.cycles ≤ 130 * c.blocks + 4 * rootBound ∧
         tiePass (triples ls) o t) := by
   obtain ⟨seek, last, outs⟩ := h
-  refine ((first_priced HT3.Matched.keygen TopCall.keygen (triples ls) seek.1).inv
-    (firstPass_indices (triples ls))).conseq le_rfl ?_
+  have run := first_priced HT3.Matched.keygen TopCall.keygen (triples ls) seek.1
+  refine (firstPass_with_indices run).conseq le_rfl ?_
   rintro t o c ⟨⟨ro, fair, hb⟩, idx⟩ steps
   refine ⟨hb, by have := fair.1; omega, ⟨?_, idx⟩⟩
   cases o with
