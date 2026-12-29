@@ -2668,6 +2668,7 @@ globs = [
   "HT3LiveRightStoredStep",
   "HT3LiveRightStoredUpper",
   "HT3LiveRightUpperAfterTwins",
+  "HT3LiveRightWrites517Off40",
   "HT3LiveRiseKeptMarks",
   "HT3LiveRiseKeptRecord",
   "HT3LiveRiseKeptStart",
