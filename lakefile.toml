@@ -2218,6 +2218,7 @@ globs = [
   "HT3CallerFrameLog",
   "HT3CallerFrameSeed",
   "HT3CallerSpanBoot",
+  "HT3CallerSpanLow",
   "HT3CallerStateSpan",
   "HT3Coeff2752",
   "HT3CoeffFrame",
