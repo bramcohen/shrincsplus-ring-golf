@@ -11,7 +11,7 @@ def emit(b, c, states):
     rows = [(k, w) for k, w in states if k[0]+k[1] == c]
     assert rows == sorted(rows)
     step = ["Third", "Fourth", "Fifth", "Sixth"][b-3]
-    parent = f"Retain{step}Data62752" if b == 3 or c < 5 else f"Retain{step}Join62752"
+    parent = f"Retain{step}Data62752" if b == 3 or c < 5 else f"RetainCondense{b}{c}2752"
     if b == 3 and c >= 5:
         print(f"import RetainSecondBand{c}62752")
     print(f"""import {parent}
