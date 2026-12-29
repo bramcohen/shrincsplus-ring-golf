@@ -94,3 +94,14 @@ the earlier prefix suffice for the startup used by the comparison.
 Read the mark from the stored root tokens. The stopped indicator is
 one for every successful root and missing output, which is the
 premise of the capped actual cover constructor.
+
+## Selected launch
+
+The capped guard affects the next scan, leaving the paying decoder
+and HT3 walk unchanged. At index i the copied x25 gives the salt
+for n = N−(i+1). The decoder saves i+1 and j+1, with j < 15,
+and reaches the tree in 310 steps. The saved path supplies the
+children and table for at most 5,523 further steps. Count cells
+lie between 0x10000 and 0x40000, disjoint from writes by both parts.
+Retain the actual decoder state for the lower request. This yields
+5,833 interpreter steps and 6,058 ordinary cycles from the payment.

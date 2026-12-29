@@ -13,6 +13,8 @@ def check():
 
     assert 12 + 1 + 61 + 1 + 314 + 7 <= scan
     assert 13 + 4 + 33 <= 50
+    assert 310 + 5523 == 5833 and 424 + 5634 == 6058
+    assert 5833 + 2794000000 + 5 <= pay
     for j in range(payments):
         bound = scans - slope*j
         for i in (j, bound - slope - 2, bound - slope - 1, bound - 1):
