@@ -6154,6 +6154,8 @@ globs = [
   "Uniform2752InteriorBandMixShape",
   "Uniform2752InteriorBandOrder",
   "Uniform2752InteriorBandOrdered",
+  "Uniform2752InteriorBandOrdinary",
+  "Uniform2752InteriorBandOrdinarySel",
   "Uniform2752InteriorBandPair",
   "Uniform2752InteriorBandParallel",
   "Uniform2752InteriorBandPartition",
