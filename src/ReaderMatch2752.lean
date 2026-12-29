@@ -1,4 +1,5 @@
-import RootEarlyDraw
+import Match_CodeWBase
+import Mathlib.Data.ENNReal.Inv
 
 /-! ReaderCompletion2752. Match equal-size fibres of two uniform replicas of the same law. -/
 namespace Uniform2752.Machine.Completion
