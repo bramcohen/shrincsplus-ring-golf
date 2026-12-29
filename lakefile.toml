@@ -7351,6 +7351,7 @@ globs = [
   "Uniform2752LargeSweepTails",
   "Uniform2752LargeSweepTrace",
   "Uniform2752LargeSweepWalk",
+  "Uniform2752LargeSweepWhole",
   "Uniform2752LargeSweepWords",
   "Uniform2752Layout",
   "Uniform2752Leaf221Glue",
