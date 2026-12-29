@@ -2565,6 +2565,7 @@ globs = [
   "HT3LiveLeftComparedBank",
   "HT3LiveLeftComparedLabel",
   "HT3LiveLeftComparedNodeBeforeSlot128",
+  "HT3LiveLeftComparedNodeBeforeStart128",
   "HT3LiveLeftComparedNodeSpan128",
   "HT3LiveLeftComparedNonroot128",
   "HT3LiveLeftComparedParent128",
