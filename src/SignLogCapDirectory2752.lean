@@ -1,5 +1,5 @@
 import SignLogCapBucket2752
-import SignLogOwnerOtherChains2752
+import SignLogOtherChains2752
 
 /-! See docs/reduction/SignLogCapDirectory2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket

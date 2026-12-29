@@ -4770,6 +4770,7 @@ globs = [
   "SignLogOrderLoss2752",
   "SignLogOrderReached2752",
   "SignLogOrders2752",
+  "SignLogOtherChains2752",
   "SignLogOwnerAfter2752",
   "SignLogOwnerAppend2752",
   "SignLogOwnerAtAppend2752",
