@@ -49,3 +49,32 @@ Signing retains all 389,340 mark witnesses.
 
 The next steps are the sibling of tip 520 on a match and the
 frame 128 pair HASH on a miss.
+
+## Ordered HASH calls
+
+[AfterAppend.calls](../src/HT3LaunchAfterAppendCalls.lean) identifies
+both inputs to the interpreter in order for either loader. On a miss,
+the first packet uses nonce one and the second contains the reduced
+reply to that first packet. On a match, frame 520 starts with nonce
+zero. The tip headers below give the frame word before the nonce and
+high limbs are added.
+
+| Frame 64 | First packet | Second packet | Low 12 bits in order |
+| --- | --- | --- | --- |
+| Match | Pair 64, `0x20003200` | Tip 520, `0x83100` | 512, 256 |
+| Miss | Tip 512, `0x3100` | Pair 256, `0x3200` | 256, 512 |
+
+`AfterAppend.tags` checks the low bits on the serialized one-block
+queries themselves. [CallTrace.path](../src/HT3LaunchCallTrace.lean)
+states that for any remaining fuel, the rest of the call list is
+exactly the list from the destination state. This covers all scan
+lengths without assuming any particular HASH answers.
+
+Two steps remain to connect `AfterAppend.clean` to the status route.
+
+1. Prove there that each one-block query has `q.1 = 0`, use this to
+   reduce `addr q` to `q.2.toNat`, and apply `header_outside` to both tags.
+2. Connect the `OracleComp.construct` predicate in `AfterAppend.clean`
+   to `PathAll` in `CleanRuns`.
+
+This proof imports no status tables.
