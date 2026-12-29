@@ -9,6 +9,8 @@ the diagonal of the key law. So the structure as stated constrains nothing; the 
 (the record is the exposed B0 after extraction, not the whole key) is not captured by its fields.
 -/
 set_option autoImplicit false
+set_option linter.constructorNameAsVariable false
+set_option maxRecDepth 40000
 
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P
 open OracleComp OracleSpec OracleComp.EvalDist
