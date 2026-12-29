@@ -37,7 +37,7 @@ theorem unit_pos (i : Fin 3) (q b : ℕ) : 0 < advanceUnit (Event.width i) b q 1
     unfold den
     split_ifs <;> omega
   have hr : 0 < radix b := by unfold radix; split_ifs <;> omega
-  unfold advanceUnit scale
+  unfold advanceUnit Paired.Duty.Numeric.scale
   positivity
 
 theorem planSound (D : Books) (i : Fin 3) (q e t : ℕ) :
