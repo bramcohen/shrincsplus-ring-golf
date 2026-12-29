@@ -4683,6 +4683,7 @@ globs = [
   "Top2752ScanLoopB",
   "Top2752ScanLoopW",
   "Top2752ScanMoreB",
+  "Top2752ScanMoreIndices",
   "Top2752ScanNext",
   "Top2752ScanNode",
   "Top2752ScanOmega",
