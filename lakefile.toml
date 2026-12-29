@@ -2296,6 +2296,7 @@ globs = [
   "HT3LaunchDown2752",
   "HT3LaunchDownBound2752",
   "HT3LaunchDrain2752",
+  "HT3LaunchDrainedDownState",
   "HT3LaunchDrainedState",
   "HT3LaunchEmptyRead2752",
   "HT3LaunchFifth2752",
