@@ -53,6 +53,32 @@ inside the existing fourteen-refusal term. Use this version
 throughout the proof below. Keeping the original halt instead
 requires a separate early-failure bound or exclusion on good keys.
 
+**Checked local exits.** On `SignerLog.image`,
+[Row.refused](../../src/SignLogRefusal2752.lean) starts at the
+subtract-four instruction with x10 = 4, x3 restored and the caller
+link saved at mem[x3]. Five instructions return with x10 = 0.
+Four more skip the caller's reject and success arms and reach the
+failure handler with memory unchanged. This is the pre-write cut of §4.
+
+| Row | Subtract four | Saved link | Handler | Steps from handler to retry |
+| --- | --- | --- | --- | ---: |
+| HT0 | 0x3da8 | 0x1f74 | 0x8cd8 | 13 |
+| HT1 | 0x48bc | 0x1e10 | 0x143c | 5 |
+| HT2 | 0x53c0 | 0x1c88 | 0x142c | 4 |
+| Owner 4 | 0x7bc8 | 0x7190 | 0x8ce8 | 12 |
+| Owner 5 | 0x83ac | 0x7248 | 0x8ce8 | 12 |
+| Owner 6 | 0x8c10 | 0x7300 | 0x8ce8 | 12 |
+
+[Row.retry](../../src/SignLogRefusalRetry2752.lean) continues to 0x1450
+with x2 = 0x18d0, preserving mem[4320] and all words outside the two
+bitmaps and the 27 log words. HT1 and HT2 require the saved pointer in
+the respective bitmap. They OR the saved mask into the pair byte or
+set the third-coordinate byte to one, preserving all 27 log words.
+HT0 and the owners require count < 26 and append the branch or owner
+key computed from mem[4320]. Reaching the six cuts with the saved
+values, identifying the packed point and establishing the new history
+invariant of §3 remain separate obligations.
+
 ## 2. Selector, memory and scan
 
 Use Place, Stage, History and St from
