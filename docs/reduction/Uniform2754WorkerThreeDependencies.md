@@ -1,5 +1,9 @@
 # Which claims would finish the sampled proof?
 
+> **Walk update.** The dependencies below use an earlier Walk allowance.
+> Any total that uses those rows requires repricing.
+> See [Refined Walk bills](Uniform2754WorkerThreeWalkBill2752.md).
+
 **Referee map, 24 December.** This is a paper argument with open inputs for
 the 2,752 candidate. References to main use
 `ee113a28c82b35999ca111387cd6ee0c3fd856c2`.
