@@ -1,4 +1,4 @@
-import SignLogRetryRoute2752
+import SignLogCapFrame2752
 import SignMenuRouteFrame
 
 namespace Alias29.U2752.SignerLog.Scan

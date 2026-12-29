@@ -1,3 +1,4 @@
+import SignLogCapFrame2752
 import SignLogResumePath2752
 import SignMenuRoute2752
 
@@ -13,31 +14,6 @@ set_option maxHeartbeats 1400000
 
 variable {s t w u entry tree : MachineState} {h : Hash} {p : Place}
     {n k j b : ℕ} {st : St} {a : BitVec 256} {mark : Mark}
-
-def pathSeed (q : Word) : Prop := SavedPath.region q ∨ q = 16 ∨ q = 24
-
-def retryExtra (q : Word) : Prop :=
-  pathSeed q ∨ ∃ i : ℕ, i ≤ 26 ∧ q = BitVec.ofNat 64 (0x58200 + 8*i)
-
-theorem route_retry (stack : t.getReg .x2 = 0x18d0)
-    (fr : Attached.Route.Frame retryExtra w t) :
-    RetryFrame w t ∧ ∀ q, SavedPath.region q → t.getMem q = w.getMem q := by
-  refine ⟨⟨stack,?_⟩,fun q hq => fr q (.inr (.inr (.inl (.inl (.inl hq)))))⟩
-  intro q hq
-  apply fr
-  rcases hq with hq | (row | pair | log) | regs
-  · exact .inl hq
-  · exact .inr (.inl (.inl row))
-  · exact .inr (.inl (.inr pair))
-  · exact .inr (.inr (.inl (.inr log)))
-  · simp only [List.mem_cons] at regs
-    rcases regs with rfl|rfl|regs
-    · exact .inr (.inr (.inl (.inl (.inr (.inl rfl)))))
-    · exact .inr (.inr (.inl (.inl (.inr (.inr rfl)))))
-    right; right; right
-    simp only [List.not_mem_nil,or_false] at regs
-    rcases regs with rfl|rfl|rfl|rfl|rfl|rfl <;>
-      unfold Attached.Route.Counter Attached.Route.Fields <;> decide
 
 theorem refusal_prefix (r : Refusal.Row) (path : ExitLink image h w t j) (room : j + 54 ≤ b)
     (pc : t.pc = r.stop) (four : t.getReg .x10 = 4)

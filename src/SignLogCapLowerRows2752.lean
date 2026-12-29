@@ -1,6 +1,6 @@
 import SignLogCapRows2752
 import SignLogCapHit2752
-import SignLogResumeFrame2752
+import SignLogCapFrame2752
 
 /-! Complete the HT1 and HT0 return arms from the same selected scan. -/
 namespace Alias29.U2752.LogCap
