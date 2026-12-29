@@ -81,7 +81,7 @@ theorem common_seed (z : MachineState) : common (seed z) := by
   decide
 
 def BootSpan (s t : MachineState) :=
-  ∀ x : Word, 0x70678 ≤ x.toNat → x.toNat < 0x710e0 → t.getMem x = s.getMem x
+  ∀ x : Word, 0x70010 ≤ x.toNat → x.toNat < 0x710e0 → t.getMem x = s.getMem x
 
 theorem BootSpan.path (span : BootSpan s z) : PathWire.Span s z :=
   fun x lo hi => span x (by omega) hi
