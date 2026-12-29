@@ -7387,6 +7387,7 @@ globs = [
   "Uniform2752LargeFirstRelative",
   "Uniform2752LargeFirstPositionCap",
   "Uniform2752LargeFirstBoundaryFrame",
+  "Uniform2752LargeFirstBoundaryWord",
   "Uniform2752LargeFirstTotals",
   "Uniform2752LargeFirstTrajectories",
   "Uniform2752LargeFirstWindow",
