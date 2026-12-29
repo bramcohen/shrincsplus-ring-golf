@@ -80,6 +80,8 @@ structure Regs (s : MachineState) : Prop where
   store : s.getReg .x28 = 0xa1fc0
   buffer : s.getReg .x10 = 0x2000
   input : s.getReg .x12 = 0x2040
+  length : s.getReg .x11 = 64
+  hash : s.getReg .x5 = 0
 
 /-- The frame invariant, with frame `p` possibly holding a pending record. -/
 structure Inv (p : Nat) (pending : Bool) (s : MachineState) : Prop where

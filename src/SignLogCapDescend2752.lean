@@ -101,7 +101,8 @@ theorem Regs.kept (r : Regs s) (k : Kept s t) : Regs t :=
   ⟨(k.regs .x3 (by decide)).trans r.ctrl, (k.regs .x6 (by decide)).trans r.root,
     (k.regs .x7 (by decide)).trans r.mode, (k.regs .x27 (by decide)).trans r.modulus,
     (k.regs .x28 (by decide)).trans r.store, (k.regs .x10 (by decide)).trans r.buffer,
-    (k.regs .x12 (by decide)).trans r.input⟩
+    (k.regs .x12 (by decide)).trans r.input, (k.regs .x11 (by decide)).trans r.length,
+    (k.regs .x5 (by decide)).trans r.hash⟩
 
 /-! ### Frame addresses -/
 
