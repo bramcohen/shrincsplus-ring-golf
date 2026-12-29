@@ -13,6 +13,17 @@ attribute [local irreducible] Finset.univ
 def block_arrivals (k : Fin 3) (r : Ticket) (b : Fin 11) : Finset Ticket :=
   univ.biUnion fun i : Fin 4 => arrival k r (4*b.val+i.val)
 
+theorem block_zero (k : Fin 3) (r : Ticket) :
+    block_arrivals k r 0 = ∅ := by
+  apply eq_empty_iff_forall_notMem.mpr
+  intro x hx
+  obtain ⟨i,_,hi⟩ := mem_biUnion.mp hx
+  have h : 4+k.val+(4*(0 : Fin 11).val+i.val) ≤ 10 := by
+    simp only [Fin.val_zero]
+    omega
+  rw [arrival_empty k r _ h] at hi
+  exact notMem_empty _ hi
+
 theorem block_rate (k : Fin 3) (r : Ticket) (b : Fin 11) :
     (block_arrivals k r b).card * 1024 ≤ Fintype.card Ticket := by
   let A := fun i : Fin 4 => arrival k r (4*b.val+i.val)

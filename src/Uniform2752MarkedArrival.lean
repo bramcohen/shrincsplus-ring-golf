@@ -26,6 +26,22 @@ private theorem forced_visit {k : Fin 3} {r x : Ticket} {t : ℕ}
   rw [Path.follows, Path.follows] at e
   exact (requiredSource h.1 e).1
 
+theorem arrival_empty (k : Fin 3) (r : Ticket) (t : ℕ) (smallRange : 4+k.val+t ≤ 10) :
+    arrival k r t = ∅ := by
+  have small (x : Ticket) : ((Event.path k x).site t).val < 1024 := by
+    refine lt_of_lt_of_le (path_lt _ _ (Event.owner k x).isLt t) ?_
+    rw [Event.width,show (16 : ℕ) = 2^4 by decide,← pow_add,← pow_add]
+    exact Nat.pow_le_pow_right (by decide : 0 < 2) (show 4+k.val+t ≤ 10 by omega)
+  apply eq_empty_iff_forall_notMem.mpr
+  intro x hx
+  have e := congrArg Fin.val (forced_visit hx).1
+  have ax := small x
+  have ar := small r
+  have d : ((Event.path k r).dir t).toNat ≤ 1 := by cases (Event.path k r).dir t <;> decide
+  simp only [source] at e
+  rw [Nat.mod_eq_of_lt (by omega)] at e
+  omega
+
 theorem arrival_rate (k : Fin 3) (r : Ticket) (t : ℕ) (ht : t < 44) :
     (arrival k r t).card * 4096 ≤ Fintype.card Ticket := by
   by_cases big : 11 ≤ 4+k.val+t
@@ -36,21 +52,7 @@ theorem arrival_rate (k : Fin 3) (r : Ticket) (t : ℕ) (ht : t < 44) :
       (source ((Event.path k r).site t) ((Event.path k r).dir t)) ((Event.path k r).site (t+1))
       (fun _ hx => (forced_visit hx).1) (fun _ hx => (forced_visit hx).2)
       h (e := 2) (by decide)
-  have small (x : Ticket) : ((Event.path k x).site t).val < 1024 := by
-    refine lt_of_lt_of_le (path_lt _ _ (Event.owner k x).isLt t) ?_
-    rw [Event.width,show (16 : ℕ) = 2^4 by decide,← pow_add,← pow_add]
-    exact Nat.pow_le_pow_right (by decide : 0 < 2) (show 4+k.val+t ≤ 10 by omega)
-  have empty : arrival k r t = ∅ := by
-    apply eq_empty_iff_forall_notMem.mpr
-    intro x hx
-    have e := congrArg Fin.val (forced_visit hx).1
-    have ax := small x
-    have ar := small r
-    have d : ((Event.path k r).dir t).toNat ≤ 1 := by cases (Event.path k r).dir t <;> decide
-    simp only [source] at e
-    rw [Nat.mod_eq_of_lt (by omega)] at e
-    omega
-  rw [empty, card_empty, Nat.zero_mul]
+  rw [arrival_empty k r t (by omega), card_empty, Nat.zero_mul]
   exact Nat.zero_le _
 
 #print axioms arrival_rate
