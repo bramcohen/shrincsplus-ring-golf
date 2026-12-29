@@ -4452,6 +4452,7 @@ globs = [
   "SignLogCapSubmission2752",
   "SignLogCapTermination2752",
   "SignLogCapTrail2752",
+  "SignLogCapInduct2752",
   "SignLogCapVisit2752",
   "SignLogCapWindow2752",
   "SignLogChainAgreement2752",
