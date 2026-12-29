@@ -395,21 +395,22 @@ theorem CapShared.matched (c : CapShared im base) : Matched im base 115 := by
 
 
 /-- Word 38 of the capped HT2 seek calls the indexed Scan routine. -/
-theorem capCall (pc : s.pc = 0x4fc4) :
-    Steps SignerLog.image s 1 1 ((s.setReg .x1 0x4fc8).setPC 0x3c18) := by
+theorem capCall (c : CapShared im 0x4f2c) (pc : s.pc = 0x4fc4) :
+    Steps im s 1 1 ((s.setReg .x1 0x4fc8).setPC 0x3c18) := by
   refine LogHeads.Append.one (m := .jal .x1 (0x3c18 - 0x4fc4))
-    (capCode_at.fetch_at 38 _ rfl s (by rw [pc]; rfl)) rfl rfl ?_
+    (CodeAt.fetch_at c 38 _ rfl s (by rw [pc]; rfl)) rfl rfl ?_
   rw [Micro.exec,pc]
   rfl
 
 /-- Below the root the routine only reads the label and returns to word 39,
 so the call costs three instructions more than the old label read. -/
-theorem capLabel (pc : s.pc = 0x4fc4) (valid : accessValid (s.getReg .x20 + 24) 4 = true)
+theorem capLabel (c : CapShared im 0x4f2c) (site : LogHeads.Scan.Placed im)
+    (pc : s.pc = 0x4fc4) (valid : accessValid (s.getReg .x20 + 24) 4 = true)
     (deep : s.getReg .x4 ≠ s.getReg .x6) :
-    Steps SignerLog.image s 4 4
+    Steps im s 4 4
       (((s.setReg .x1 0x4fc8).setReg .x21 (LogHeads.Scan.label s)).setPC 0x4fc8) := by
-  have call := capCall pc
-  have ret := LogHeads.Scan.deeper LogHeads.Scan.scanSite (s := (s.setReg .x1 0x4fc8).setPC 0x3c18)
+  have call := capCall c pc
+  have ret := LogHeads.Scan.deeper site (s := (s.setReg .x1 0x4fc8).setPC 0x3c18)
     rfl valid deep
   exact call.trans ret
 
