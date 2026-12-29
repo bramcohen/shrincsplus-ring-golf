@@ -4294,6 +4294,7 @@ globs = [
   "SignGateCost",
   "SignGateHash",
   "SignGatePaid",
+  "SignGatePaidLiveLength",
   "SignGateRoute",
   "SignGateTape",
   "SignGateTarget",
