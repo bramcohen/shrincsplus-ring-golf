@@ -4526,6 +4526,7 @@ globs = [
   "SignLogCapHT2Row2752",
   "SignLogCapHalfSteps2752",
   "SignLogCapHit2752",
+  "SignLogCapInsertionArrival2752",
   "SignLogCapInstalled2752",
   "SignLogCapJunction2752",
   "SignLogCapLand2752",
