@@ -4143,6 +4143,7 @@ globs = [
   "SignLogAttached2752",
   "SignLogHistory2752",
   "SignLogImage2752",
+  "SignLogJoin2752",
   "SignLogKeys2752",
   "SignLogLoop2752",
   "SignLogPaid2752",

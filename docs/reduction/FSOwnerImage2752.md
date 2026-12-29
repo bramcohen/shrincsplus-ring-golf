@@ -187,6 +187,19 @@ Otherwise it reloads the saved values and enters the next scan.
 These cases also explain why an unconditional next-state lemma
 at 0x1450 would be false.
 
+[Scan.retry_segment'](../../src/SignLogJoin2752.lean) checks the
+retry join on `SignerLog.image` with zero HASH blocks. The ordinary
+cycle bounds from 0x1450 are 6 when the paid slots run out,
+35 when there is a slot but no salt left, and 32 on a live resume.
+The first case needs no saved salt index. Only the live case needs
+the restored data and history. Its packet rewrite preserves the
+count and the tracked log entries.
+
+`Live'.retryJoin` supplies that data from the previous scan, the
+updated bitmap and log invariants, the saved retry words and the
+two counters. It installs the failed stage and refreshed salt in
+the next state. The caller still supplies the transition to 0x1450.
+
 ## 4. Paid path and actual charge
 
 Keep the three old upper searches in the order HT2, HT1, HT0.
