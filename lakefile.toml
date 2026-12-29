@@ -4706,6 +4706,7 @@ globs = [
   "Top2752ScanTipEnd",
   "Top2752ScanTips",
   "Top2752ScanUseLay",
+  "Top2752ScanUseLookup",
   "Top2752ScanUseModel",
   "Top2752ScanUseStep",
   "Top2752ScanUseTurn",
