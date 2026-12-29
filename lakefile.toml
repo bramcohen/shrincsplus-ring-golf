@@ -2400,6 +2400,7 @@ globs = [
   "HT3LaunchRequestFullState",
   "HT3LaunchRetained2752",
   "HT3LaunchRetry2752",
+  "HT3LaunchRetryState",
   "HT3LaunchReturn2562752",
   "HT3LaunchReturnSource2752",
   "HT3LaunchReturnedFrame",
