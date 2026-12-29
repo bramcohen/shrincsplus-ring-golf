@@ -8,6 +8,9 @@ allocation would need a different plan. The computation uses exact
 integer and rational arithmetic in Python. The Lean comparison and kernel
 runtime remain open.
 
+The [selected grid schedule](#selected-schedule-with-208-sieve-evaluations)
+uses 9,704 bands to keep the number of sieve evaluations at 208.
+
 ## What to freeze
 
 One common upper limit q for all paths fails. At width 16, load 22,
@@ -45,123 +48,42 @@ the following choices.
 
 | Budget in µG | Bands | Total ticks |
 |---:|---:|---:|
-| 2,503.5 | 9,284 | 2,624,867,545 |
-| 2,503 | 9,285 | 2,624,565,094 |
-| 2,460 | 9,444 | 2,579,323,956 |
-| 2,400 | 9,704 | 2,516,516,996 |
-| 2,350 | 9,970 | 2,464,090,991 |
-| 2,250 | 10,758 | 2,359,215,616 |
+| 2,503.5 | 9,284 | 2,624,867,545 | 18,989,897 | 2,643,857,442 | 2,521.378939 |
+| 9,349 | 2,605,657,693 | 18,435,238 | 2,624,092,931 | 2,502.530033 |
+| 9,704 | 2,516,516,996 | 14,063,847 | 2,530,580,843 | 2,413.349956 |
 
-The default plan's SHA-256 digest is
-`9070df1370013a386b9fe05390f5eeda70421cee6c66894e092f8cf212b7ffe6`.
-Any further upward rounding in a different checker must fit within
-the chosen budget.
+The 9,349-band plan uses an original search budget of 2,605,711,360
+ticks. The menu choices are inputs. Optimality is unnecessary.
 
-## Why the upper bound holds
-
-Choose the partition before evaluating the group's probability. Use
-the same permanent count restrictions as [Interior §2](Uniform2754WorkerThreeInterior.md#2-positive-schedules)
-and charge spill once per (u,q). For a retained schedule write d_b
-for exits in block b and let
-
-    D = max over b = 0,…,8 of (d_b − 2·[u=16 and b=0])₊.
-
-Each helper label has at most one run per block, so D ≤ q. Use
-the first endpoint e with D ≤ e. The initial band includes D = 0.
-For a later band with preceding endpoint p, the condition is p < D ≤ e.
-Every schedule in a fixed representation lies in exactly one band.
-The triple and other branch partitions may differ because the original
-positive sum already separates the two representations. In particular,
-no common event is discarded because different groups use different
-prices.
-
-For b < 9 the high cap is e plus the block-zero adjustment above.
-The low cap is p plus that adjustment when a predecessor exists.
-Both caps are unrestricted in blocks 9 and 10. Use Fold's
-`P.rates(u,q,e,j,triple,cover_price=price)` throughout the band.
-In particular use the **high** cap in the first-marker deduction
-`max(0, early−c, late−(c−hi)₊)`, even on unmarked transitions.
-
-The only needed input to the exit allowances is an upper bound on
-the number of exits in each relevant block. Each such number is at
-most e, plus the stated allowance in the first block. This pays the
-ordinary site allowances, including the extra two at dates 11–14
-for width 16, and the three exit allowances at the guard. At the
-first marker at least (c−hi)₊ entering centers survive the block.
-The incoming flags, donor bounds and tariffs are evaluated afresh
-with this upper bound throughout. No monotonicity of the optimized
-donor vectors as e changes is required. All rank and mask restrictions
-and the grouped center and tail bounds remain those of Fold.
-
-For exact paths keep V for all high-cap continuations and E for
-those with at least one low-cap violation. Start with (guard,0).
-A permitted transition of weight w and suffix (v,a) contributes
-(wv,wv) on a violation and (wv,wa) otherwise. In the initial band
-mark every transition, so V alone suffices there. For later bands
-an induction on the suffix gives the required indicator at entry.
-Apply this argument before replacing any two continuations by their
-maximum. The grouped updates, maxima and upward ceilings are monotone
-in the nonnegative entries. Thus each group's sum of E bounds the
-physical contribution. No subtraction of rounded quantities occurs.
-
-## Choosing and verifying a plan
-
-The [driver](scripts/Uniform2752InteriorFrozen.py) tries the following
-lists of interior endpoints in order. Delete entries ≥ q and append q.
-
-| Index | Interior endpoints |
-|---:|---|
-| 0 | none |
-| 1 | 4 |
-| 2 | 2, 6 |
-| 3 | 1, 3, 7 |
-| 4 | 1, 2, 4, 8 |
-| 5 | 1, 2, 3, 6, 12 |
-
-After a candidate costs at most 16,000 ticks the search for that
-group stops. For each band with Fold numerator x use
-`ceil(weight · x / (u^q · W.ROUND))` ticks. Round up the weighted spill separately for
-each pair. There are 2²⁰ ticks per µG.
-
-The optimization minimizes total band count within these evaluated
-menus, breaking ties by total ticks. It does not claim an optimum
-over arbitrary partitions. For a nonnegative penalty λ per band,
-let m_g be the minimum of x + λn in group g, where x is its cost
-in ticks and n its number of bands. Independent minimizers at
-a penalty with feasible cost supply a band limit N. Write B for
-the tick budget after spill. Any solution within both limits has
-
-    Σ_g (x_g + λn_g − m_g) ≤ B + λN − Σ_g m_g.
-
-Every summand is nonnegative. This permits pruning partial sums above
-the right side and keeping only the smallest excess for each partial
-band count. The final choice is exact for the listed search space.
-The same logic also handles menus with repeated lengths after clipping
-at q. Optimality is unnecessary for verifying a particular plan. A checker
-only needs to validate the partition and recompute its selected bands.
-
-From the repository root, run the following with Python 3.11 or newer.
-The shards are independent and can also run sequentially.
+Use [Grid](scripts/Uniform2752InteriorGrid.py) with the four original
+search shards from the preceding recipe. The plan digit string has
+SHA-256 `2e5be4c6dac16eb66b9ca0ffd425c146cedb6de1fb97470d6ff82ff4425ed159`.
+The table has one line per interval giving q, both inclusive bounds
+and the 21 integers in first-date order. Its SHA-256 is
+`a737b639c491762688706cd2ee287db70f1b1589a1dc80d04d2f508cea747bcd`.
 
 ```sh
 driver=docs/reduction/scripts/Uniform2752InteriorFrozen.py
-work=$(mktemp -d)
+grid=docs/reduction/scripts/Uniform2752InteriorGrid.py
+python3 -IB "$driver" --combine "$work"/search? --budget 2516582400 > "$work/plan2400"
+python3 -IB "$grid" --build-grid > "$work/table"
+python3 -IB "$grid" --check-grid
 for i in 0 1 2 3; do
-    python3 -IB "$driver" --shard "$i" > "$work/search$i" &
+    python3 -IB "$grid" --plan "$work/plan2400" --shard "$i" > "$work/grid$i" &
 done
 wait
-python3 -IB "$driver" --combine "$work"/search? > "$work/plan"
-tail -3 "$work/plan"
-python3 -IB "$driver" --plan "$work/plan" > "$work/replay"
-python3 -IB "$driver" --plan "$work/plan" --combine "$work/replay" | tail -3
+python3 -IB "$grid" --plan "$work/plan2400" --combine "$work"/grid? --budget 2624900300 | tail -3
 ```
 
-The combiner checks key coverage and trusts the arithmetic in the
-logs. The replay computes only the selected bands. The plan digest
-covers the ASCII menu digits without whitespace, in the driver's
-`groups()` order. The plan file starts with the word `Plan` followed by these digits.
-Change `--budget` in the combine steps to select a different whole-tick
-budget without rerunning the search.
+The last budget is the integer floor of 2,503.3 µG in ticks.
+Each independent replay process recomputes the small tables for its
+loads. A shared implementation can build the tables once.
+
+The alternative `--simple` menu uses the sorted distinct values of
+min(M, q+d) for d in {3, 4, 5, 6, 7, 9, 12, q+4}. Its 193 endpoints
+and six extra pairs (13,23), (14,22), (18,20), (25,27), (28,30),
+(28,38) give 2,565,737,624 ticks on the 9,704-band plan. The
+`--endpoint-only` flag omits the extra samples in either menu.
 
 ## Candidate for a faster check
 
