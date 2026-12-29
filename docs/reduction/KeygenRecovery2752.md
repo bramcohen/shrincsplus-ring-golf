@@ -64,8 +64,8 @@ Strengthen `Pass` on retry with the boundary at 823. Merely unpacking
 the existential starting state in `First.passAt` does not supply these
 initial facts.
 
-**New.** Project the two recursive `Rep` proofs onto H₀ by induction
-on shape. At each join `setH` fixes the parent and `flatten_outside`
+**Proved.** [passAt.descending](../../src/Top2752ScanFlatten.lean)
+projects the two recursive `Rep` proofs onto H₀ by induction on shape. At each join `setH` fixes the parent and `flatten_outside`
 protects it and the opposite subtree. Use `Blocks.root_nodes`,
 `nodes_nodup` and `nodes_lt` for separation and bounds. For coverage,
 each k in 2..823 has a unique chain by floor division by two back to
@@ -142,7 +142,8 @@ with the child bounds and slot relations.
 The complete lengths are at most the child capacities even when
 the full lengths need twice those capacities.
 
-**New.** Convert `Cursor` to `MoreB.CursorB`. With zero cursor take
+**Proved.** [Cursor.to_batch and Descending.join](../../src/Top2752ScanFlatten.lean)
+convert `Cursor` to `MoreB.CursorB`. With zero cursor take
 the first disjunct unchanged. Otherwise s = t+1. At t = 2a the old
 lengths are (a+1,a), so `newP` reads X[a] and tests exactly the first
 a entries of Y. At t = 2a+1 they are (a+1,a+1), and it reads Y[a]
@@ -163,7 +164,14 @@ opposite complete length, and t < |X|+|Y|.
 All three end at PC 300 with `LoopOutW`. Freeze the resulting list F,
 r = |F| ≤ c.
 
-**New.** Induct on `moreB` fuel for prefix extension and `SmallLR F`.
+**Proved.** [batchNode_completed](../../src/Top2752ScanDescend.lean)
+uses prefix extension through `tipsB`, `moreB` and `useB` on every
+oracle branch. The initial list survives within the first `done` entries
+even when `useB` appends more. `Descending.advance` needs the pending
+memory words preserved. `Descending.tip_batch` discharges this condition
+at a tip and moves the boundary down one frame.
+
+**New.** Induct on `moreB` fuel for `SmallLR F`.
 The live queue is bounded by X,Y by the same indexed-read and range
 argument, and every newly drawn queue satisfies these bounds.
 `askB` appends exactly these indices. The full, exhausted and zero-fuel

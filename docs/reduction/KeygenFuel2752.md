@@ -129,6 +129,16 @@ Retain the saved link and the correspondence with the flattened
 subtrees throughout. The recovery traversal processes 823 down to 2
 as in [batchDown](../../src/Top2752Recovery.lean#L111-L147).
 
+[passAt.descending](../../src/Top2752ScanFlatten.lean) places the two
+first-pass subtrees in the exact heap used by `recover`. The invariant
+keeps the first-pass lists and cursors in pending frames. In finished
+frames it tracks the old list as a prefix of `es.take done`, distinct
+from the filtered indices in `use`.
+[batchNode_completed and Descending.tip_batch](../../src/Top2752ScanDescend.lean)
+prove this prefix property for every answer at either kind of frame
+and advance the invariant through one machine tip. The representation
+of finished frames in memory and the machine join are separate obligations.
+
 Each tip uses at most 111·5+4+86 = 645 steps by
 [tip_batch](../../src/Top2752ScanTipBatch.lean#L60-L67), with ≤ 5
 new blocks. For an internal nonroot node the following four allowances
@@ -153,7 +163,8 @@ add.
    partners(t) opposite entries survive in the complete prefixes.
    Thus t < a+b, the cursor index is within the opposite prefix, and
    recomputing `newP` on the longer prefixes preserves the pending
-   queue. These are obligations of the cursor conversion. Each new
+   queue. [Cursor.to_batch and Descending.join](../../src/Top2752ScanFlatten.lean)
+   prove the cursor conversion and the bound on the saved step. Each new
    ask extends the list by one up to c, hence costs at most c blocks
    in total. This remains true if the input was already full.
 
