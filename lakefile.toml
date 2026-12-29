@@ -5975,6 +5975,7 @@ globs = [
   "Uniform2752InteriorFoldJoint",
   "Uniform2752InteriorFoldLaw",
   "Uniform2752InteriorFoldNear",
+  "Uniform2752InteriorFoldNearX",
   "Uniform2752InteriorFoldRecur",
   "Uniform2752InteriorFoldRoute",
   "Uniform2752InteriorFoldRows",
