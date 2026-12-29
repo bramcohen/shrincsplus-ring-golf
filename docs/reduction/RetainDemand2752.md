@@ -90,3 +90,19 @@ identities once. Use induction on the residual range and on the
 list. No kernel check executes a full fallback or computes a
 packed tariff. The sole fixed arithmetic facts are the bit
 widths. The fallback does not establish a numerical width bound.
+
+## Individual reads
+
+For degree n≤q≤28 set D=n or use a shared D with n≤D≤31.
+Apply the coverage lemma to every shifted front slot using the
+start and invoice bounds. At each grouped shift the front check
+then passes for both sides, so the grouped front digit is exact.
+For a two-wide rear slot the original invoice bound and the
+four slot indices imply a successful rear book check. For the
+four-wide slot use the same candidate plan for both modes, since
+their level lists agree. Apply the coverage lemma at the actual
+count of the selected rear slots. The two rear digit theorems
+now apply for all supplied counts up to q, masks below sixteen,
+and both component indices at most n. These equalities hold for
+arbitrary hints. They require no plan hypotheses. They say nothing
+about the numerical value of a sum across the remaining Walk states.
