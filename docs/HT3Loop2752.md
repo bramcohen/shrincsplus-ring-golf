@@ -73,6 +73,37 @@ Deriving the input layout from the outer traversal, continuing after
 the exit, and identifying the computation with a separate high-level
 tree specification remain outside these results.
 
+## Charging lookups to output pointers
+
+[Batch.amortized_exact](../src/HT3LoopAmortized2752.lean) applies
+to any existing `Batch` with the code witness `Matched.Blocks` and
+the layout and modulus `Bounds`. For P pointers before filtering,
+including reused pointers and those later discarded, it bounds the
+same instruction count by
+
+```
+setup + 8(R + 1)L + (7r + 16)P + (7r + 54)B + 7B(B - 1)/2 + 10
+```
+
+A label miss costs eight steps. Row endings cost five or six.
+A lookup that reuses an old pair costs at most 7r + 16 steps
+including the comparison and append. An unsuccessful lookup costs
+at most 7r + 12 and [reaches HASH](../src/HT3LoopIssueCost2752.lean)
+with the right cursor already advanced. The next insertion adds
+exactly one pointer. The [turn bound](../src/HT3LoopTurnCost2752.lean)
+charges eight steps for the comparison and reserves 7r + 8 per
+pointer for either lookup. A fresh insertion into a table of n
+records takes at most 7n + 58 more steps, of which four fit in the
+unused lookup allowance.
+
+The [history proof](../src/HT3LoopHistoryCost2752.lean) sums that
+remaining 7n + 54 over n from r through r + B − 1. Filtering costs
+at most 8P + 10. With the original `Input`, `Batch.amortized`
+bounds the insertion sum by (7(r + C) + 47)B using B ≤ C.
+`Batch.amortized_cap` also replaces P by C, giving
+`amortizedBudget`. These bounds hold across HASH replies and need
+no additional hypothesis on the entry PC.
+
 ## Execution under a fixed HASH
 
 [Loop.full_fixed](../src/HT3LoopFixed2752.lean) takes the same input
