@@ -99,15 +99,16 @@ theorem gateAt_upper_fam {q : Query} (hr : q ∉ R.cells) (h : q.2.toNat % 256 �
 
 theorem gateAt_upper {q : Query} (hu : q ∈ U.cells) :
     gateAt (fams4 (K := K) U R Q zavail M hid vs fi vo un pl) q ≠ none := by
+  have d : (fams4 (K := K) U R Q zavail M hid vs fi vo un pl 3).decode q =
+      some (⟨q, hu⟩ : {q // q ∈ U.cells}) := by
+    change (@dite _ (q ∈ U.cells) (Classical.propDecidable _) (fun h => some ⟨q, h⟩)
+      (fun _ => none)) = some (⟨q, hu⟩ : {q // q ∈ U.cells})
+    rw [dif_pos hu]
   intro e
   unfold gateAt at e
   split at e
   · cases e
-  · next hn =>
-    refine hn ⟨⟨3, by norm_num⟩, (⟨q, hu⟩ : {q // q ∈ U.cells}), ?_⟩
-    change (@dite _ (q ∈ U.cells) (Classical.propDecidable _) (fun h => some ⟨q, h⟩)
-      (fun _ => none)) = some ⟨q, hu⟩
-    rw [dif_pos hu]
+  · next hn => exact hn ⟨3, _, d⟩
 
 /-- At an upper cell outside the recorded cells, `TableWord` is the upper case. -/
 theorem tableword_upper (T : Query → BitVec 256) {q : Query} (hu : q ∈ U.cells)
