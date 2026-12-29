@@ -213,3 +213,10 @@ zero. A classified request belongs to the current row and an
 unclassified one belongs to the common set. This proves replay
 locality on every table. Any estimates depending on what is fixed
 in the common set must use this choice explicitly.
+
+For the painted tape take each finite row to be the filter of the
+ambient table by its address. Distinct row numbers give distinct
+address ranks. The lock need only include the lifted common set.
+Applying the same argument to the owner segment shows that it too
+reads only its row and the lock. These are the locality and
+disjointness inputs to `Stages.rows_visit` and `Stages.local_owner`.

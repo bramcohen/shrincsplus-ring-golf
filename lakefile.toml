@@ -4284,6 +4284,7 @@ globs = [
   "SignGateTrace",
   "SignGiveUpCover2752",
   "SignGuardDomain2752",
+  "SignGuardLocal2752",
   "SignGuardReplay2752",
   "SignHT0Callback",
   "SignHT0Owner",
