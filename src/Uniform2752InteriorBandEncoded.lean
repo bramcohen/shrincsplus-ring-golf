@@ -20,9 +20,9 @@ structure Encoded (g : Family ι) (a : Small.FirstLists ι J x n) : Prop where
   coords : ∀ i ∈ J, g.indexed i (x i)
   valid : ∀ i ∈ J, x i ∈ arcs
   least : ∀ S ∈ a.sets, Minimal S
-  role : ∀ i : Fin n, ∀ p : Small.Marker, Small.inside p →
-    (g.request (a.enc.tag (i,p))).role = .first g.first (Small.age p) ∧
-    (g.request (a.enc.tag (i,p))).coord = p.2.val
+  role : ∀ i : Fin n, ∀ p : Small.Marker, ∀ m : Fin (n+1), ∀ r : Fin n, Small.inside p →
+    (g.request (a.enc.tag ((i,p),m,r))).role = .first g.first (Small.age p) ∧
+    (g.request (a.enc.tag ((i,p),m,r))).coord = p.2.val
 
 namespace Encoded
 variable {a : Small.FirstLists ι J x n}
@@ -40,7 +40,7 @@ theorem mon_eq : (g.layout w).model.Mon g.first = a.markers := by
   rcases mem_union.mp hi with hi|hi
   · exact ⟨_,(h.coords i (a.sub S hi)).1⟩
   obtain ⟨j,_,rfl⟩ := mem_image.mp hi
-  exact ⟨_,(h.role (Fin.castLE (a.len S) j) (p j) (a.inside S p hp j)).1⟩
+  exact ⟨_,(h.role (Fin.castLE (a.len S) j) (p j) _ _ (a.inside S p hp j)).1⟩
 
 #print axioms mon_eq
 end
@@ -65,7 +65,7 @@ def batch (h : g.Encoded a) (S : Finset Arc) : g.Batch J x where
     have mem : p ∈ a.lists S := by split at hp <;> first | assumption | contradiction
     refine ⟨a.enc.places (a.len S) (a.sub S) p,fun i => ?_⟩
     have inside := a.inside S p mem i
-    exact ⟨inside,h.role (Fin.castLE (a.len S) i) (p i) inside⟩
+    exact ⟨inside,h.role (Fin.castLE (a.len S) i) (p i) _ _ inside⟩
 
 def catalog (h : g.Encoded a) : Catalog g J x where
   sets := a.sets
