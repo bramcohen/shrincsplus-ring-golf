@@ -10259,6 +10259,7 @@ globs = [
   "Uniform2754ChainThreeNamedAdmit",
   "Uniform2754ChainThreeNamedAnchor",
   "Uniform2754ChainThreeNamedB",
+  "Uniform2754ChainThreeNamedBins",
   "Uniform2754ChainThreeNamedEvaluate",
   "Uniform2754ChainThreeNamedFar",
   "Uniform2754ChainThreeNamedFold",
