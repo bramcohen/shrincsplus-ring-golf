@@ -2884,6 +2884,7 @@ globs = [
   "HT3LiveUpperUntouched260Zero",
   "HT3LiveUpperUntouched520Eight",
   "HT3LiveUpperUntouched520Off16",
+  "HT3LiveUpperUntouched520Off40",
   "HT3LiveUpperUntouched520Zero",
   "HT3LiveUpperUntouchedEight",
   "HT3LiveUpperUntouchedSixteen",
