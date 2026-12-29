@@ -4500,6 +4500,7 @@ globs = [
   "SignLogCapReload2752",
   "SignLogCapRestore2752",
   "SignLogCapResume2752",
+  "SignLogCapResumed2752",
   "SignLogCapRetain2752",
   "SignLogCapReturn2752",
   "SignLogCapRoute2752",
