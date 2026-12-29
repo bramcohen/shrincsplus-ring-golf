@@ -2841,6 +2841,7 @@ globs = [
   "HT3LiveRiseStep32Clean",
   "HT3LiveRoom258",
   "HT3LiveRouteRetained",
+  "HT3LiveRouteSignerStepLimit",
   "HT3LiveRowLeft",
   "HT3LiveRowLimit",
   "HT3LiveRowNonroot",
