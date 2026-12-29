@@ -2451,6 +2451,7 @@ globs = [
   "HT3LiveFifthCursor64",
   "HT3LiveFifthSeekRun",
   "HT3LiveFifthStep64",
+  "HT3LiveFifthWaiting",
   "HT3LiveFirstPairKept",
   "HT3LiveFirstPairLeftSpan",
   "HT3LiveFirstPairMemory",
