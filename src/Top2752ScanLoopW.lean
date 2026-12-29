@@ -23,7 +23,7 @@ Statements.
 * `partner_step_w`: `partner_step_b` (`Top2752ScanMoreB`) with the bounds on `cX`, `cY` replaced by
   `|X| ≤ capacity (2P)`, `|Y| ≤ capacity (2P + 1)`.
 * `claim0w_all`, `claimHw_all`: `claim0_all` and `claimH_all` with `HeldW` and `LoopOutW`, same
-  step bounds.
+  step bounds. Both wide claims count the exact increase in list length as compression blocks.
 -/
 
 namespace Alias29.U2752.Top.Mem
@@ -289,7 +289,7 @@ def Claim0W (im : Image) (b : Word) (T : Leaves) (P : Nat) (K : Ch) (f : Nat) : 
     s.pc = TopCombine.loc b 141 → s.getReg .x4 = addr P → s.getReg .x7 = 1 → HeldW T P K s es →
     curOf s P = 0 → stepOf s P = sm → mu P K es sm ≤ f →
     SimRun im s (runB P K f es sm []) ((2 * f + 1) * unitB P K)
-      (fun t es' c => LoopOutW b T P K s t es' ∧ Fair c)
+      (fun t es' c => LoopOutW b T P K s t es' ∧ Fair c ∧ es.length + c.blocks = es'.length)
 
 def ClaimHW (im : Image) (b : Word) (T : Leaves) (P : Nat) (K : Ch) (f : Nat) : Prop :=
   ∀ (s : MachineState) (es : List Ent) (t j : Nat),
@@ -298,7 +298,8 @@ def ClaimHW (im : Image) (b : Word) (T : Leaves) (P : Nat) (K : Ch) (f : Nat) : 
     t < K.X.length + K.Y.length → es.length < capAt P → mu P K es (t + 1) ≤ f →
     SimRun im s (runB P K f es (t + 1)
         ((newP P K.X K.Y t).filter fun p => decide (j ≤ partnerIdx t p)))
-      ((2 * f + 2) * unitB P K) (fun u es' c => LoopOutW b T P K s u es' ∧ Fair c)
+      ((2 * f + 2) * unitB P K)
+      (fun u es' c => LoopOutW b T P K s u es' ∧ Fair c ∧ es.length + c.blocks = es'.length)
 
 /-- `seek` at a full frame goes to `full`. -/
 theorem full_exit_w (c : HT3.Matched.Blocks im b) {T : Leaves} {P : Nat} {K : Ch} (hP : 2 ≤ P)
@@ -306,7 +307,7 @@ theorem full_exit_w (c : HT3.Matched.Blocks im b) {T : Leaves} {P : Nat} {K : Ch
     (p4 : s.getReg .x4 = addr P) (p7 : s.getReg .x7 = 1) (h : HeldW T P K s es)
     (full : capAt P ≤ es.length) :
     SimRun im s (pure es : OracleComp HashSpec (List Ent)) 4
-      (fun t es' c => LoopOutW b T P K s t es' ∧ Fair c) := by
+      (fun t es' c => LoopOutW b T P K s t es' ∧ Fair c ∧ es.length + c.blocks = es'.length) := by
   obtain ⟨L1, L2⟩ := big3 P (by omega)
   have hb := h.node.bound
   have cP := capAt_le hP
@@ -317,7 +318,7 @@ theorem full_exit_w (c : HT3.Matched.Blocks im b) {T : Leaves} {P : Nat} {K : Ch
   rintro u es' cost ⟨rfl, rfl, rfl⟩ -
   exact ⟨⟨tpc.trans (full_pc b), t4, (k.regs .x7 (by decide)).trans p7,
     h.keep24 hP hP2 (RegsPreserved.ports (kept_visit k) ports_visit) (fun p _ => m0 p),
-    kept_visit k, fun p _ _ => m0 p⟩, fair_steps run⟩
+    kept_visit k, fun p _ _ => m0 p⟩, fair_steps run, rfl⟩
 
 theorem claim0w_of (c : HT3.Matched.Blocks im b) (T : Leaves) {P : Nat} (K : Ch) (hP : 2 ≤ P)
     (hP2 : P < 412) {f : Nat} (ih : ∀ f', f = f' + 1 → ClaimHW im b T P K f') :
@@ -359,7 +360,7 @@ theorem claim0w_of (c : HT3.Matched.Blocks im b) (T : Leaves) {P : Nat} (K : Ch)
     rw [runB, moreB_done f dn]
     refine (SimRun.of_steps_val es run).conseq (by omega) ?_
     rintro u es' cost ⟨rfl, rfl, rfl⟩ -
-    exact ⟨⟨u2pc.trans (full_pc b), u24, u27, h2, regs12, fun p _ _ => mem12 p⟩, fair_steps run⟩
+    exact ⟨⟨u2pc.trans (full_pc b), u24, u27, h2, regs12, fun p _ _ => mem12 p⟩, fair_steps run, rfl⟩
   obtain ⟨u2pc, hv⟩ := hhave (by rw [st1, st]; omega)
   rw [st1, st] at hv
   obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by unfold mu at hm; omega⟩
@@ -369,8 +370,9 @@ theorem claim0w_of (c : HT3.Matched.Blocks im b) (T : Leaves) {P : Nat} (K : Ch)
   rw [runB, moreB_draw f' full (by omega)]
   have e : (2 * (f' + 1) + 1) * unitB P K = (2 * f' + 2) * unitB P K + unitB P K := by ring
   refine (SimRun.steps_then run rest).conseq (by omega) ?_
-  rintro u es' cost ⟨c', ⟨o, fc⟩, -, ec⟩ -
-  exact ⟨o.pre regs12 (fun p _ _ => mem12 p), by rw [ec]; exact (fair_steps run).add fc⟩
+  rintro u es' cost ⟨c', ⟨o, fc, counted⟩, -, ec⟩ -
+  exact ⟨o.pre regs12 (fun p _ _ => mem12 p), by rw [ec]; exact (fair_steps run).add fc,
+    by simpa only [ec, ExecCost.add, Nat.zero_add] using counted⟩
 
 theorem claimHw_of (c : HT3.Matched.Blocks im b) (T : Leaves) {P : Nat} (K : Ch) (hP : 2 ≤ P)
     (hP2 : P < 412) {f : Nat} (ih : ∀ f', f = f' + 1 → ClaimHW im b T P K f') :
@@ -400,8 +402,9 @@ theorem claimHw_of (c : HT3.Matched.Blocks im b) (T : Leaves) {P : Nat} (K : Ch)
     have rest := h0 w es (t + 1) wpc w4 w7 hW cuw stw hm
     have e : (2 * f + 2) * unitB P K = (2 * f + 1) * unitB P K + unitB P K := by ring
     refine (SimRun.steps_then run rest).conseq (by omega) ?_
-    rintro u es' cost ⟨c', ⟨o, fc⟩, -, ec⟩ -
-    exact ⟨o.pre (scratch_visit regs) memW, by rw [ec]; exact (fair_steps run).add fc⟩
+    rintro u es' cost ⟨c', ⟨o, fc, counted⟩, -, ec⟩ -
+    exact ⟨o.pre (scratch_visit regs) memW, by rw [ec]; exact (fair_steps run).add fc,
+      by simpa only [ec, ExecCost.add, Nat.zero_add] using counted⟩
   have hf : ¬ capAt P ≤ es.length := by omega
   obtain ⟨f', rfl⟩ : ∃ f', f = f' + 1 := ⟨f - 1, by unfold mu at hm; omega⟩
   rw [qe, runB, moreB_ask f' hf, askB_eq]
@@ -424,7 +427,8 @@ theorem claimHw_of (c : HT3.Matched.Blocks im b) (T : Leaves) {P : Nat} (K : Ch)
     (by rw [eY]; exact (hW.nY.slots ri l2).lo) (by rw [eY]; exact (hW.nY.slots ri l2).hi)
   have e : (2 * (f' + 1) + 2) * unitB P K = (2 * f' + 2) * unitB P K + 2 * unitB P K := by ring
   refine (SimRun.steps_then run (SimRun.bind pr
-      (P₂ := fun _ _ _ u es' c => LoopOutW b T P K w u es' ∧ Fair c)
+      (P₂ := fun _ _ _ u es' c => LoopOutW b T P K w u es' ∧ Fair c ∧
+        es.length + 1 + c.blocks = es'.length)
       (m₂ := 15 + (2 * f' + 2) * unitB P K) ?_)).conseq (by omega) ?_
   · rintro w' e c₁ ⟨wpc', ins, -⟩ -
     have h' := hW.ins hP hP2 ins
@@ -438,8 +442,8 @@ theorem claimHw_of (c : HT3.Matched.Blocks im b) (T : Leaves) {P : Nat} (K : Ch)
     by_cases full' : capAt P ≤ (es ++ [e]).length
     · rw [moreB_full f' full']
       refine (full_exit_w c hP hP2 pc' ins.frame w'7 h' full').conseq (by omega) ?_
-      rintro u es' cost ⟨o, fc⟩ -
-      exact ⟨o.pre regsI memI, fc⟩
+      rintro u es' cost ⟨o, fc, counted⟩ -
+      exact ⟨o.pre regsI memI, fc, by simpa only [List.length_append, List.length_singleton] using counted⟩
     obtain ⟨u1, run1, pc1, u14, k1⟩ := seek_join c.scan pc' hP hP2 ins.frame h'.env.root
       (h'.env.statics P (by omega) le_rfl (by omega)) h'.node.finish
       (by unfold capAt at full'; omega)
@@ -465,14 +469,18 @@ theorem claimHw_of (c : HT3.Matched.Blocks im b) (T : Leaves) {P : Nat} (K : Ch)
     rw [← q'e] at rest
     have run12 := run1.trans run2
     refine (SimRun.steps_then run12 rest).conseq (by omega) ?_
-    rintro u es' cost ⟨c', ⟨o, fc⟩, -, e2⟩ -
+    rintro u es' cost ⟨c', ⟨o, fc, counted⟩, -, e2⟩ -
     refine ⟨(o.pre (fun r hr => ((kept_visit k2) r hr).trans ((kept_visit k1) r hr))
-      (fun p _ _ => (m2 p).trans (m1 p))).pre regsI memI, ?_⟩
-    rw [e2]; exact (fair_steps run12).add fc
-  · rintro u es' cost ⟨c', ⟨w', e, c₁, c₂, ⟨-, -, kk, hk, ce⟩, -, ⟨o, f2⟩, -, e2⟩, -, e3⟩ -
-    refine ⟨o.pre (scratch_visit regs) memW, ?_⟩
+      (fun p _ _ => (m2 p).trans (m1 p))).pre regsI memI, ?_, ?_⟩
+    · rw [e2]; exact (fair_steps run12).add fc
+    · simpa only [e2, ExecCost.add, Nat.zero_add, List.length_append, List.length_singleton]
+        using counted
+  · rintro u es' cost ⟨c', ⟨w', e, c₁, c₂, ⟨-, -, kk, hk, ce⟩, -, ⟨o, f2, counted⟩, -, e2⟩, -, e3⟩ -
     rw [e3, e2, ce]
-    exact (fair_steps run).add (Fair.add (fair_cost (by omega) (by omega)) f2)
+    refine ⟨o.pre (scratch_visit regs) memW, ?_, ?_⟩
+    · exact (fair_steps run).add (Fair.add (fair_cost (by omega) (by omega)) f2)
+    · simp only [ExecCost.add, Nat.zero_add]
+      omega
 
 theorem claimHw_all (c : HT3.Matched.Blocks im b) (T : Leaves) {P : Nat} (K : Ch) (hP : 2 ≤ P)
     (hP2 : P < 412) : ∀ f, ClaimHW im b T P K f

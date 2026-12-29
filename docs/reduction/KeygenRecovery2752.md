@@ -167,8 +167,12 @@ r = |F| ≤ c.
 The live queue is bounded by X,Y by the same indexed-read and range
 argument, and every newly drawn queue satisfies these bounds.
 `askB` appends exactly these indices. The full, exhausted and zero-fuel
-cases return the current list. Keep the block count bounded by the
-increase in length through the wide loop proof.
+cases return the current list.
+
+**Proved.** [claim0w_all and claimHw_all](../../src/Top2752ScanLoopW.lean)
+keep the exact block count through the wide loop. The number of
+blocks plus the initial list length equals |F|. Each appended answer
+costs one block. A full or exhausted loop exits without adding any.
 
 
 ### Combining the usable pairs
