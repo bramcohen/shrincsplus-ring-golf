@@ -365,7 +365,7 @@ def rear_class(v, h):
     return 5 + band.bit_count() + (v == 8)
 
 
-def prepare(q, big):
+def prepare(q, big, *, nonempty=False):
     """Take coefficientwise maxima in one region before any saturation."""
     raw = {}
     for k, m, poly in front_rows(q, big):
@@ -386,7 +386,8 @@ def prepare(q, big):
     peaks = defaultdict(Counter)
     for v, h, poly in rear_rows(q, big):
         group = rear_class(v, h)
-        peaks[-1] |= Counter(poly)
+        if v or not nonempty:
+            peaks[-1] |= Counter(poly)
         if q >= 13:
             peaks[group] |= Counter({key: z for key, z in poly.items() if big or key[1] >= 4})
         if h <= 5:
