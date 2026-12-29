@@ -4,7 +4,7 @@
 
 Use the actual handoff state at 0x5cb8 and the two remaining budgets.
 Keep the exit tree and mark outside the fixed segment so that the caller
-can use the existing entry rule. A closed startup path needs no handoff.
+can use the top price in the boot proof. A closed startup path needs no handoff.
 
 ## Estimate of the truth
 
@@ -25,5 +25,5 @@ An ordinary step or hash has exactly one continuation. Weakening only
 enlarges costs. A closed prefix can use any tree and mark. At a reached
 endpoint choose the witnesses of the suffix and bind with equality to
 that state. The two handoff inequalities permit weakening the sum to
-609051 blocks and 4408522852 ordinary cycles. Finally apply the entry
-rule, which accounts for caller setup and the return branch.
+609051 blocks and 4408522852 ordinary cycles. This price stops at the return PC.
+Caller setup and the return branch use the separate packed return proof.

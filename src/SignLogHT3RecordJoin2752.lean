@@ -69,16 +69,7 @@ theorem joined (prefixRun : FixedSegment image h (Within (initialState sub .sign
   rintro _ rfl
   exact tail
 
-theorem startup (prefixRun : FixedSegment image h (Within (initialState sub .sign x) b o)
-    (Signer.Entry.treeState (initialState sub .sign x)) b o)
-    (hb : b ≤ 609051) (ho : o ≤ 4408522852) :
-    ∃ tree mark, FixedSegment image h (LogCap.Ready (initialState sub .sign x) tree h mark 0 0)
-      (initialState sub .sign x) 609052 4408578386 := by
-  obtain ⟨tree,mark,path⟩ := joined prefixRun hb ho
-  exact ⟨tree,mark,LogCap.entry path⟩
-
 #print axioms Handoff.root
 #print axioms Handoff.within
 #print axioms joined
-#print axioms startup
 end Alias29.U2752.SignerLog.HT3Return
