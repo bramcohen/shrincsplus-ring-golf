@@ -36,54 +36,66 @@ theorem Fixed.cells (a : Fixed s t) (left : t.getReg .x17 = s.getReg .x17)
     have e := (links.both pair hj).2
     rw [words,words,a _ (.inr (.inr (.inr e.1))),a _ (entryCell e 8 (by decide))]
 
-private theorem menuCell (e : InMenu x) (i : Word) (hi : i.toNat ≤ 48) :
-    fixedAddr (x+i) := by
+/-- A list append may change a link at offset 28. Opening an existing
+entry only needs its own packed children and the persistent menu data. -/
+def openingAddr (base q : Word) :=
+  q.toNat < 0x18f8 ∨ (0x80000 ≤ q.toNat ∧ q.toNat < 0x100000) ∨
+    0x800000 ≤ q.toNat ∨ q = base+16
+
+def OpeningMemory (s t : MachineState) :=
+  ∀ q, openingAddr (s.getReg .x17) q → t.getMem q = s.getMem q
+
+private theorem menuCell {base : Word} (e : InMenu x) (i : Word) (hi : i.toNat ≤ 48) :
+    openingAddr base (x+i) := by
   unfold InMenu at e
-  right; right; left
+  right; left
   rw [BitVec.toNat_add_of_lt (by omega)]
   omega
 
-private theorem Fixed.recordEq (a : Fixed s t) (e : InMenu x) :
+private theorem OpeningMemory.recordEq (a : OpeningMemory s t) (e : InMenu x) :
     record t x = record s x := by
   rw [record,record,a _ (menuCell e 24 (by decide)),a _ (menuCell e 32 (by decide)),
     a _ (menuCell e 40 (by decide))]
 
-theorem Fixed.bankEq (a : Fixed s t) (j : Fin 21) (d : Fin 54) :
+theorem OpeningMemory.bankEq (a : OpeningMemory s t) (j : Fin 21) (d : Fin 54) :
     lowerValue t (bank j d) = lowerValue s (bank j d) := by
   have pos : (bank j d).toNat = 0x800000 + 24*(54*j.val + d.val) := by
     rw [bank,atN,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
-  have extra (i : Word) (hi : i.toNat ≤ 16) : fixedAddr (bank j d + i) := by
-    right; right; right
+  have extra (i : Word) (hi : i.toNat ≤ 16) : openingAddr (s.getReg .x17) (bank j d + i) := by
+    right; right; left
     rw [BitVec.toNat_add_of_lt (by omega)]
     omega
-  rw [lowerValue,lowerValue,a _ (.inr (.inr (.inr (by omega)))),
+  rw [lowerValue,lowerValue,a _ (.inr (.inr (.inl (by omega)))),
     a _ (extra 8 (by decide)),a _ (extra 16 (by decide))]
 
-private theorem Fixed.childEq (a : Fixed s t) (r : Row) (b : Bool)
-    (e : (r = .half ∧ Entry x) ∨ (r = .quarter ∧ InMenu x)) :
+private theorem OpeningMemory.childEq (a : OpeningMemory s t) (r : Row) (b : Bool)
+    (e : (r = .half ∧ x = s.getReg .x17 ∧ Entry x) ∨ (r = .quarter ∧ InMenu x)) :
     r.child t x b = r.child s x b := by
   rw [Row.child,Row.child,WordMem.getWord32_eq,WordMem.getWord32_eq,a]
   have small : (if b then (4 : Word) else 0).toNat ≤ 4 := by cases b <;> decide
-  rcases e with ⟨rfl,valid⟩|⟨rfl,valid⟩
+  rcases e with ⟨rfl,base,valid⟩|⟨rfl,valid⟩
   · unfold Entry at valid
     have offset : (signExtend12 Row.half.offset).toNat = 16 := rfl
     right; right; right
+    rw [← base]
+    apply BitVec.eq_of_toNat_eq
     rw [alignToDword_toNat,Row.addr,BitVec.toNat_add,BitVec.toNat_add,
-      Nat.mod_eq_of_lt (by omega),Nat.mod_eq_of_lt (by omega)]
+      Nat.mod_eq_of_lt (by omega),Nat.mod_eq_of_lt (by omega),
+      BitVec.toNat_add_of_lt (by omega)]
     omega
   · unfold InMenu at valid
     have offset : (signExtend12 Row.quarter.offset).toNat = 48 := rfl
-    right; right; left
+    right; left
     rw [alignToDword_toNat,Row.addr,BitVec.toNat_add,BitVec.toNat_add,
       Nat.mod_eq_of_lt (by omega),Nat.mod_eq_of_lt (by omega)]
     omega
 
-theorem Fixed.reads (a : Fixed s t) (root : t.getReg .x17 = s.getReg .x17)
+theorem OpeningMemory.reads (a : OpeningMemory s t) (root : t.getReg .x17 = s.getReg .x17)
     (e : Entry (s.getReg .x17)) (menu : MenuLinks s) : ReadCells s t 0 := by
-  refine ⟨root,?_,fun b => a.childEq _ b (.inl ⟨rfl,e⟩),
+  refine ⟨root,?_,fun b => a.childEq _ b (.inl ⟨rfl,rfl,e⟩),
     fun b => a.childEq _ b (.inr ⟨rfl,menu.halves _⟩),?_,?_,?_,?_⟩
   · intro r
-    rw [MachineState.getByte,a _ (by cases r <;> unfold fixedAddr <;> decide)]
+    rw [MachineState.getByte,a _ (by cases r <;> unfold openingAddr <;> left <;> decide)]
     rfl
   · rintro _ rfl
     exact a.recordEq (menu.halves _)
@@ -92,13 +104,13 @@ theorem Fixed.reads (a : Fixed s t) (root : t.getReg .x17 = s.getReg .x17)
   · have q : InMenu (quarter s) := menu.quarters _
     unfold InMenu at q
     rw [WordMem.getWord32_eq,WordMem.getWord32_eq,a]
-    right; right; left
+    right; left
     rw [alignToDword_toNat,BitVec.toNat_add_of_lt (by omega)]
     omega
   · intro i
     exact a.bankEq i ⟨53 - Stores.OwnerOffer.Callback.decoded 0 i,by omega⟩
 
-theorem Fixed.opening (a : Fixed s t) (root : t.getReg .x17 = s.getReg .x17)
+theorem OpeningMemory.opening (a : OpeningMemory s t) (root : t.getReg .x17 = s.getReg .x17)
     (e : Entry (s.getReg .x17)) (menu : MenuLinks s) (data : Opening s) :
     MenuLinks t ∧ Opening t := by
   have read := a.reads root e menu
@@ -112,5 +124,18 @@ theorem Fixed.opening (a : Fixed s t) (root : t.getReg .x17 = s.getReg .x17)
   · intro j d
     rw [a.bankEq j d]
     exact data.choices j d
+
+theorem Fixed.opening (a : Fixed s t) (root : t.getReg .x17 = s.getReg .x17)
+    (e : Entry (s.getReg .x17)) (menu : MenuLinks s) (data : Opening s) :
+    MenuLinks t ∧ Opening t := by
+  have same : OpeningMemory s t := by
+    intro q hq
+    apply a
+    rcases hq with low|mid|high|rfl
+    · exact .inl low
+    · unfold fixedAddr; omega
+    · unfold fixedAddr; omega
+    · exact entryCell e _ (by decide)
+  exact same.opening root e menu data
 
 end Alias29.U2752.LogHeads.Bucket.Site
