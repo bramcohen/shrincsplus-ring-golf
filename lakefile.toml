@@ -6131,6 +6131,7 @@ globs = [
   "Uniform2752InteriorBandRowCheck",
   "Uniform2752InteriorBandSchedule",
   "Uniform2752InteriorBandSeparation",
+  "Uniform2752InteriorBandShape",
   "Uniform2752InteriorBandSieve",
   "Uniform2752InteriorBandSievePayment",
   "Uniform2752InteriorBandSmall",
