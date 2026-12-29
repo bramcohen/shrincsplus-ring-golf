@@ -4515,6 +4515,7 @@ globs = [
   "SignLogCapCaller2752",
   "SignLogCapCarried2752",
   "SignLogCapChildControl2752",
+  "SignLogCapChildReserve2752",
   "SignLogCapChildStart2752",
   "SignLogCapChildSteps2752",
   "SignLogCapComplete2752",
