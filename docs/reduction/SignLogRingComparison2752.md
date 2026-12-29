@@ -114,3 +114,17 @@ therefore preserve the entire frame table below 0x103000, the low
 inputs and the high tables. A zero-length inventory update at frame
 1 recovers the same inventory after the routine. These bounds alone
 do not establish disjointness from other live records.
+
+### From the row copy to owner selection
+
+The first seven instructions at 0x6d8c are common to the two images.
+The setup and each clear turn have three instructions. A turn may jump
+backward on its final branch, but never advances by more than four bytes
+per instruction. Check that bound by decoding the first six words and
+check the final jump separately. Transport the setup and each turn
+with a prefix stopped at neither owner exit. Keep the old steps at
+the same time so determinism transfers the flag and memory conclusions
+of the existing clear theorem. For N owners this costs 4 + 384N ordinary
+cycles, at most 24,580, with zero hash blocks. The ring allowance of
+45,051,910 therefore covers both the 32,853,187 bound up to the copy
+and this clear. The next PC is 0x7164.

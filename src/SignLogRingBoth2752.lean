@@ -4,7 +4,7 @@ import SignLogRingSeek2752
 /-! The two charged ring prefixes arrive at menu clear with the
 same live metadata. See SignLogRingComparison2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open Alias29.U2752.Signer.Scan
 open Alias29.Contest.SaltWire (Salt)
 open Uniform2752.Digest (Place)
