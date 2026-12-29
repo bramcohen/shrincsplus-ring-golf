@@ -4503,6 +4503,7 @@ globs = [
   "SignLogCapAppend2752",
   "SignLogCapArrives2752",
   "SignLogCapAssembly2752",
+  "SignLogCapAtScan2752",
   "SignLogCapBankArrival2752",
   "SignLogCapBankFreeze2752",
   "SignLogCapBanks2752",

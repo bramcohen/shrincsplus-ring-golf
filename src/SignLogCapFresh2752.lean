@@ -1,4 +1,4 @@
-import SignLogCapResumed2752
+import SignLogCapAtScan2752
 
 /-! See docs/reduction/SignLogCapFresh2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site

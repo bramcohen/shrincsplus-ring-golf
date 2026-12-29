@@ -1,3 +1,4 @@
+import SignLogCapDirectory2752
 import SignLogCapFresh2752
 
 /-! See docs/reduction/SignLogCapAppend2752.md. -/
@@ -84,11 +85,15 @@ theorem insert (h : Hash) (pc : s.pc = z.insertPC)
   obtain ⟨next,mem⟩ := out.saved ok
   refine ⟨u,1+n,(insert_call h pc).trans pre,by omega,⟨?_,?_,mem⟩,out⟩
   · rw [next]
+    change (z.insertPC + 4 + 44) &&& ~~~1#64 = z.insertPC + 48
     cases z with
     | lower l => cases l <;> rfl
     | owner l => cases l <;> rfl
   · intro r hr
-    cases r <;> first | exact absurd hr (by decide) | exact out.regs _ (by decide)
+    have clean : r ∉ Append.clobber := by
+      cases r <;> first | exact absurd hr (by decide) | decide
+    have keep := out.regs r clean
+    cases r <;> first | exact absurd hr (by decide) | exact keep
 
 variable {head ends : Fin 128 → Word} {slots : Fin 128 → List Word}
     {tag : RowLabel → Fin 128} {xs : List RowLabel} {x : RowLabel} {k : Fin 128}
