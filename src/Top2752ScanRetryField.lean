@@ -11,8 +11,6 @@ Definitions. `retrySteps = downSteps 822 + rootSteps`, `retryBlocks = downBlocks
 and block allowance of the retry pass. `tiePass T o w`: `retryPass T o w ∧ FirstIndices o`.
 
 Statements.
-* `first_tie`: from `retrySeek ls s`, `firstPass (triples ls)` runs within `rootBound` steps to
-  `tiePass`, with the bounds of `first_retry_field`.
 * `picked_tie`: `picked_field` for `tiePass`.
 * `retry_run`: from `RetryAt T x w` and `FirstIndices (.retry x)`, `recover T x` runs within
   `retrySteps` steps to `TopCall.Terminal 0x1148 z (o.map (narrow ∘ scanFull.pair))` and
@@ -45,13 +43,6 @@ def retryBlocks : Nat := downBlocks 822
 def tiePass (T : Leaves) (o : Outcome) (w : MachineState) : Prop :=
   retryPass T o w ∧ FirstIndices o
 
-theorem first_tie (ls : List Leaf) (s : MachineState) (h : retrySeek ls s) :
-    SimRun Keygen.Image2752.image s (firstPass (triples ls)) rootBound (fun t o c =>
-      c.blocks ≤ rootBound ∧ c.cycles ≤ 130 * c.blocks + 4 * rootBound ∧
-        tiePass (triples ls) o t) :=
-  ((first_retry_field ls s h).inv (firstPass_indices (triples ls))).conseq le_rfl
-    fun _ _ _ ⟨⟨b, c, p⟩, i⟩ _ => ⟨b, c, p, i⟩
-
 theorem picked_tie (T : Leaves) (a c : Tree) (w : MachineState)
     (h : tiePass T (.picked a c) w) :
     ∃ k cyc z, k ≤ 0 ∧ cyc ≤ 0 ∧ Steps Keygen.Image2752.image w k cyc z ∧
@@ -81,7 +72,6 @@ theorem retry_tie (T : Leaves) (x : Half) (w : MachineState) (h : tiePass T (.re
       TopCall.Saved z 0x1020) :=
   retry_run h.1 h.2
 
-#print axioms first_tie
 #print axioms picked_tie
 #print axioms retry_run
 #print axioms retry_tie

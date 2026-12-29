@@ -42,7 +42,7 @@ theorem first_tight (ls : List Leaf) (s : MachineState) (h : retrySeek ls s) :
   refine ((first_priced HT3.Matched.keygen TopCall.keygen (triples ls) seek.1).inv
     (firstPass_indices (triples ls))).conseq le_rfl ?_
   rintro t o c ⟨⟨ro, fair, hb⟩, idx⟩ steps
-  refine ⟨hb, by have := fair.1; omega, ?_, idx⟩
+  refine ⟨hb, by have := fair.1; omega, ⟨?_, idx⟩⟩
   cases o with
   | picked a c => exact ⟨⟨s, ro⟩, saved_out seek.2 ro⟩
   | retry x => exact ro.retryAt seek.2 last outs
