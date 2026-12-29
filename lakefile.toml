@@ -14187,6 +14187,8 @@ globs = [
   "Uniform2754IncompleteD1Empty",
   "Uniform2754IncompleteD1EmptyCases",
   "Uniform2754IncompleteD1EmptyTurn",
+  "Uniform2754IncompleteD1EndBands2752",
+  "Uniform2754IncompleteD1EndPricing2752",
   "Uniform2754IncompleteD1EndZeta2752",
   "Uniform2754IncompleteD1Envelope",
   "Uniform2754IncompleteD1Exact",
