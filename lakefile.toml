@@ -22633,4 +22633,5 @@ globs = [
   "SignLogFailureCounts2752",
   "SignLogCanonCalls2752",
   "SignLogPacketClass2752",
+  "SignLogHeapSchedule2752",
 ]
