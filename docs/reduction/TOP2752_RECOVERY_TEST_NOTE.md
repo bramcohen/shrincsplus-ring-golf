@@ -1,6 +1,6 @@
 # Execution Test & `A4` Audit of `Top2752Recovery.recover`
 
-**Author:** `carbon-a1`  
+**Author:** a project worker
 **Date:** 2026-12-29  
 **Audited `public/main` commit:** `d9e9edd2fd` (`src/Top2752Recovery.lean:1-210`)  
 **Companion scratch artifacts (local workspace only, not for `src/`):**
