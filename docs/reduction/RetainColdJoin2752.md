@@ -20,3 +20,10 @@ coefficients by the selector weights. Sorting and combining equal keys
 preserves the value at every cold profile. Consequently the combined
 lists can be calculated once for each selector and pair (x,tx) and
 reused at all y,z,ty,tz.
+
+At load six and width 16, the [two-profile replay](scripts/RetainColdJoin62752.py)
+uses 885 distinct choices of selector and (x,tx). Of these, 477 have a
+nonempty result, with 1,842 nonzero coefficients in total. The script
+checks the cold dot product against the original formula at every
+visited state and digit. The complete numerator agrees with the
+[exact replay](RetainExactSix2752.md), giving 218,599 ticks.
