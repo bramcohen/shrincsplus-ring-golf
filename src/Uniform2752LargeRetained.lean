@@ -20,14 +20,14 @@ noncomputable section
 theorem heavy_of_retained
     (sweepRetained : ∀ k i, i ∈ range 98 → live k i → 46 ≤ i+1 →
       W k (i+1) * (sweepCharge k (i+1) + prob (i+1) (fun a r =>
-        Event.regular k a r ∧ sweepAllowed (physical k (i+1)) a r)) ≤ sweepTicks k (i+1))
+        Event.regular k a r ∧ sweepAllowed (MiddleBand.physical k (i+1)) a r)) ≤ sweepTicks k (i+1))
     (firstRetained : ∀ k i, i ∈ range 98 → live k i → i+1 < 46 →
       W k (i+1) * ((∑ j ∈ range 26, prob (i+1) (fun a r =>
-        deepAt j k (i+1) a r ∧ allowed (physical k (i+1)) a r)) +
+        deepAt j k (i+1) a r ∧ MiddleBand.allowed (MiddleBand.physical k (i+1)) a r)) +
           spillS (Event.width k) (i+1)) ≤ firstPrice k (i+1))
     (middleRetained : ∀ k i, i ∈ range 98 → live k i → i+1 < 46 →
       W k (i+1) * (∑ j ∈ Ico 26 36, prob (i+1) (fun a r =>
-        deepAt j k (i+1) a r ∧ allowed (physical k (i+1)) a r)) ≤ midPrice k (i+1))
+        deepAt j k (i+1) a r ∧ MiddleBand.allowed (MiddleBand.physical k (i+1)) a r)) ≤ midPrice k (i+1))
     (finalDate : ∀ k i, i ∈ range 98 → live k i → i+1 < 46 →
       ∀ j ∈ Ico 36 44, W k (i+1) * prob (i+1) (deepAt j k (i+1)) ≤ dateCap k (i+1) j) :
     10^6 * largeBill coreHeavy ≤ 71358/100 := by
