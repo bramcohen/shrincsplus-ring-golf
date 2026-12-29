@@ -2546,6 +2546,7 @@ globs = [
   "HT3LiveLazyJoinRun",
   "HT3LiveLazyMissAdvanced",
   "HT3LiveLazyMissRange",
+  "HT3LiveLeftComparedWaiting",
   "HT3LiveMatchedInsertedTree",
   "HT3LiveMatchedScanTree",
   "HT3LiveOpenEndBound",
