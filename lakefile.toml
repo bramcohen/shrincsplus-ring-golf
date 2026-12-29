@@ -4803,6 +4803,7 @@ globs = [
   "SignSharedLinks",
   "SignStageDecision2752",
   "SignStageImage2752",
+  "SignStageRecord2752",
   "SignStartInvariant",
   "SignStartupGuard",
   "SignStoreBounds",

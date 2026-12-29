@@ -58,3 +58,23 @@ pair cut, then the image's `paid` theorem. The setup shift and the
 paid obligation refer to the same image, mark, hash and invariant.
 This construction leaves comparison of the search results with the
 machine, funding and the owner continuation to the image witnesses.
+
+## Recording a stage without repeating its oracle calls
+
+Use the finite [machine run with a stop](../../src/Uniform2752KeygenLaunch.lean)
+on the signer image. A lower tree retains marks for a selected leaf.
+The choice of which marks to copy may change stores inside the tree.
+To keep the leaf out of the flag calculation, run the search at a
+representative leaf, recording its answers, and replay at the selected
+leaf by pure evaluation from those answers. No additional oracle call
+is made by the replay.
+
+The exact obligation for this reduction is inclusion of the selected
+run's queries in the representative run's queries, plus agreement of
+the two flags. Induct on the representative oracle computation. Each
+query updates the saved function at one argument, preserving every
+already correct answer and adding the current one. Repeated queries
+are allowed. Induction also gives identical compression counts and
+query confinement. If the selected run uses only those arguments,
+agreement of evaluation follows from the query confinement lemma for
+oracle programs. These are pointwise statements at one tape.
