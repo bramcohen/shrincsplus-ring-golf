@@ -1,4 +1,4 @@
-import SignLogPathCalls2752
+import SignLogHeadTrace2752
 import SignLogRetryLeaf2752
 
 /-! See docs/reduction/SignLogLeafPrefix2752.md. -/
