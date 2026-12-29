@@ -79,19 +79,21 @@ theorem seek_prefix : (engine.take 65) = LogHeap.Seek.words .ht2 := by decide
 def part (i n : Nat) := (engine.drop i).take n
 
 -- Hash calls are words 95, 111 and 128; each block stops before its ECALL.
+-- Blocks that load after a store to another base register need noAlias; their
+-- obligations then include the address inequalities.
 
 shrincs_block orient := symRun {} (part 44 1) 0x1000 1
-shrincs_block leafLoad := symRun {} (part 65 30) 0x1000 30
-shrincs_block leafPad := symRun {} (part 96 15) 0x1000 15
+shrincs_block leafLoad := symRun {noAlias := true} (part 65 30) 0x1000 30
+shrincs_block leafPad := symRun {noAlias := true} (part 96 15) 0x1000 15
 shrincs_block leafLimbs := symRun {} (part 112 3) 0x1000 3
 shrincs_block rootPair := symRun {} (part 115 1) 0x1000 1
-shrincs_block pairLoad := symRun {} (part 116 12) 0x1000 12
+shrincs_block pairLoad := symRun {noAlias := true} (part 116 12) 0x1000 12
 shrincs_block pairLimbs := symRun {} (part 129 1) 0x1000 1
-shrincs_block build := symRun {} (part 130 27) 0x1000 27
+shrincs_block build := symRun {noAlias := true} (part 130 27) 0x1000 27
 shrincs_block twinEnd := symRun {} (part 158 1) 0x1000 1
 shrincs_block twinLo := symRun {} (part 159 2) 0x1000 2
 shrincs_block twinHi := symRun {} (part 161 2) 0x1000 2
-shrincs_block twinMark := symRun {} (part 163 4) 0x1000 4
+shrincs_block twinMark := symRun {noAlias := true} (part 163 4) 0x1000 4
 shrincs_block twinNext := symRun {} (part 167 2) 0x1000 2
 shrincs_block finish := symRun {} (part 169 3) 0x1000 3
 shrincs_block toMiss := symRun {} (part 175 1) 0x1000 1
@@ -101,9 +103,9 @@ variable {im : Image} {i n : Nat} {r : Result} {s : MachineState}
 variable {base : Word} {xs : List (BitVec 32)}
 
 /-- A block of the engine at any placement whose words agree on it. -/
-theorem segment (c : CodeAt im base xs) (len : xs.length = 317)
+theorem segment {cfg : Config} (c : CodeAt im base xs) (len : xs.length = 317)
     (same : (xs.drop i).take n = part i n)
-    (run : symRun {} (part i n) 0x1000 n = some r)
+    (run : symRun cfg (part i n) 0x1000 n = some r)
     (indep : allPcIndep (part i n) = true) (bound : i+n ≤ 317)
     (pc : s.pc = loc base i) (valid : r.obligs s) :
     Steps im s r.steps r.cycles (out base i r s) := by
