@@ -16,7 +16,7 @@ set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2000000
 
-open Stores.UpperOffer (part post saved Same Restored remaining status)
+open Stores.UpperOffer (part post saved Same Restored remaining status ports Snapshot)
 open PathWindow (Quiet)
 variable {l : Layer} {s t u v : MachineState} {h : Hash} {k c : Nat}
 
@@ -79,12 +79,29 @@ theorem resume_run (pc : s.pc = (parent l).pc 22) (no : s.getReg .x10 = 0)
   obtain ⟨u,test,whereAt,g⟩ := check_more here f.ctrl
   rw [f.count,if_neg more] at whereAt
   have r := tail_run (l := l) (n := 2) (by rw [here]; cases l <;> decide +kernel) test le_rfl
-  have eq : k = 17 + (k-17) := by split at le <;> omega
-  obtain ⟨_,run⟩ := Walk.remove (pre.trans test) all eq
-  have ok : Walk.short (suffix l) 8 u.pc := by rw [whereAt]; cases l <;> decide +kernel
-  have a := tail_run ok run (by split at le <;> omega)
+  have d := f.thenSame g
+  have valid : ports.res.obligs u := by
+    simp only [Result.obligs,ports.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,d.ctrl]
+    decide
+  have port := Stores.UpperOffer.run (parent l) 39 7 ports (by decide) (by decide) rfl u whereAt valid
+  let w := post ports.res u ((parent l).pc 39)
+  have front := tail_run (l := l) (n := 7) (by rw [whereAt]; cases l <;> decide +kernel) port le_rfl
+  have eq : k = 24 + (k-24) := by split at le <;> omega
+  obtain ⟨_,run⟩ := Walk.remove ((pre.trans test).trans port) all eq
+  have ok : Walk.short (suffix l) (k-24) w.pc := by
+    rw [le]
+    by_cases pass : (saved s).pass = 0
+    · have here : w.pc = (parent l).pc 46 := by
+        simp only [w,post,SymState.toState_pc,ports.res,E.eval,CmpOp.eval,bne_iff_ne]
+        have same : u.getReg .x7 = (saved s).pass := congrArg Snapshot.pass d.snapshot
+        rw [same,pass]
+        cases l <;> rfl
+      rw [if_pos pass,here]
+      cases l <;> decide +kernel
+    · rw [if_neg pass]
+      rfl
   rw [eq]
-  exact combine (combine q r) a
+  exact combine (combine (combine q r) front) (tail_run ok run le_rfl)
 
 theorem select_run (pc : s.pc = (parent l).pc 22) (yes : s.getReg .x10 = 1)
     (good : ¬ ((saved s).pass = 0 ∧ (saved s).twins ≠ 0))

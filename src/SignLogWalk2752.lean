@@ -4,6 +4,7 @@ import SignLogLinear2752
 namespace Alias29.U2752.SignerLog.Scan.Walk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan.Attached (Layer)
 open PathWindow (Quiet)
 open TargetStages (stop)

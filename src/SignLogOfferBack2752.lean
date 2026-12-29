@@ -29,14 +29,14 @@ theorem combine (x : Quiet image (stop l) s u k) (y : Quiet image (stop l) u v c
     exact .step go op step (ih y)
 
 def suffix (l : Layer) : Walk.Blocks :=
-  [((parent l).pc 36,(code (parent l)).drop 36),((parent l).rightOut,[0x074e6403])]
+  [((parent l).pc 36,(code (parent l)).drop 36)]
 
 theorem suffix_old (l : Layer) : Walk.Placed Signer.image (suffix l) := by
-  cases l <;> refine ⟨?_,?_,trivial⟩ <;>
+  cases l <;> refine ⟨?_,trivial⟩ <;>
     exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
 theorem suffix_new (l : Layer) : Walk.Placed image (suffix l) := by
-  cases l <;> refine ⟨?_,?_,trivial⟩ <;>
+  cases l <;> refine ⟨?_,trivial⟩ <;>
     exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
 theorem tail_run {n : Nat} (ok : Walk.short (suffix l) n s.pc)
