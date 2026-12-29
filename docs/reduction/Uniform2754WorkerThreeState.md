@@ -1,5 +1,10 @@
 # State of the direct proof on 24 December
 
+> **Walk update.** The historical Walk totals in this dated review have
+> been superseded. The corrected terminal allowance with three paid small
+> loads is 114.847216979 µG.
+> See [Refined Walk bills](Uniform2754WorkerThreeWalkBill2752.md).
+
 **Paper results, unrefereed.** The next work is the concrete
 service (item 2), then the reference comparison (3), then
 replay and local charges (5 and 6). No full security claim

@@ -13,6 +13,62 @@
 #endif
 
 namespace grouped {
+FILE *dump = nullptr;
+
+// Optional dyadic trial. Every output integer is an upper endpoint.
+double roundUp(double x, int shift) {
+    return ldexp(ceil(ldexp(x, shift)), -shift);
+}
+void digit(double x, int shift) {
+    double value = ldexp(x, shift);
+    assert(isfinite(value) && value >= 0 && value == floor(value));
+    fprintf(dump, " %.0f", value);
+}
+void grids() {
+    for (int k = 0; k < D; ++k) {
+        for (int n = 0; n <= k; ++n)
+            for (int t = 0; t <= n; ++t)
+                for (int j = 0; j <= k; ++j) {
+                    int shift = 32 + 8*n;
+                    for (auto &book : lane)
+                        for (double &x : book[k][n][t][j])
+                            x = roundUp(x, shift);
+                    for (auto &mask : A[k][n][t][j])
+                        for (double &x : mask)
+                            x = roundUp(x, shift);
+                    for (double &x : B[k][n][t][j])
+                        x = roundUp(x, shift);
+                }
+        for (int c = 0; c < 7; ++c)
+            init[c][k] = roundUp(init[c][k], 74 - 8*k);
+    }
+}
+void header() {
+    for (int c = 0; c <= min(6, q); ++c) {
+        fprintf(dump, "T %d", c);
+        for (int i = 0; i <= q-c; ++i)
+            digit(init[c][i], 74 - 8*i);
+        fputc('\n', dump);
+    }
+    for (int h = 0; h <= q; ++h)
+        for (int b = 0; b <= min(25, h); ++b)
+            for (int v = 0; v < 16; ++v) {
+                fprintf(dump, "D %d %d %d", h, b, v);
+                for (int c = 0; c <= min(6, h); ++c) {
+                    double w = 0;
+                    for (int t = 0; t <= b; ++t)
+                        w = max(w, B[h][b][t][c][v]);
+                    digit(w, 32 + 8*b);
+                }
+                fputc('\n', dump);
+            }
+}
+void roundState(State &a) {
+    if (dump)
+        states(a, [&](int k,int i,int g,int c,int f,int m,int h,double z) {
+            a[k][i][g][c][f][m][h] = roundUp(z, 32);
+        });
+}
 constexpr int firstCut = 5, lastCut = 6;
 void early() {
     memset(w1, 0, sizeof w1);
@@ -32,6 +88,7 @@ void early() {
                 }
         }
     }
+    roundState(w1);
     for (int s = 2; s <= 6; ++s) {
         double rate = s == 2 ? 16./15 : s == 3 ? 31./30 : s == 4 ? 481./480 : 1;
         for (int c = 0; c <= q; ++c)
@@ -55,6 +112,7 @@ void early() {
                     }
                 }
         });
+        roundState(out);
     }
 }
 
@@ -135,6 +193,23 @@ Pair price() {
             makeFees(K, true);
             makeFees(K, false);
         }
+        if (dump)
+            for (int m = 0; m < (K < firstCut ? 16 : 1); ++m)
+                for (int v = 0; v < (m ? 16 : 1); ++v)
+                    for (int a = 0; a <= (v == 4 || v == 8 ? min(5,q) : 0); ++a) {
+                        int u = key(v,a);
+                        for (int s = 0; s <= K; ++s)
+                            for (int p = 0; p <= q-K; ++p) {
+                                fprintf(dump, "F %d %d %d %d %d", K,m,u,s,p);
+                                for (int y = 0; y <= s+p; ++y) {
+                                    auto &x = (m ? fee[m][u] : large).f[s][p][y];
+                                    int shift = 64 + 8*y + 5*s + 2*p;
+                                    x = roundUp(x, shift);
+                                    digit(x, shift);
+                                }
+                                fputc('\n', dump);
+                            }
+                    }
         for (int j = 0; j <= K; ++j) {
             // Index 0 sums the nonempty first masks for the coarse region.
             Poly left[16]{};
@@ -153,6 +228,17 @@ Pair price() {
                             left[0][d][l] += x;
                         }
                 }
+            if (dump)
+                for (int m = 0; m < (K < firstCut ? 16 : 1); ++m)
+                    for (int d = 0; d <= q-K; ++d) {
+                        fprintf(dump, "U %d %d %d %d", K,j,m,d);
+                        for (int l = 0; l <= q-K-d; ++l) {
+                            auto &x = left[m][d][l];
+                            x = roundUp(x, 32);
+                            digit(x, 32);
+                        }
+                        fputc('\n', dump);
+                    }
             for (int b = 0; b <= min(25, q-K); ++b) {
                 int h = j+b;
                 bool coarse = K >= firstCut || h >= lastCut;
@@ -198,7 +284,7 @@ Pair price() {
 } // namespace grouped
 
 int main(int argc, char **argv) {
-    if (argc != 2)
+    if (argc != 2 && (argc != 3 || string(argv[2]) != "--grid"))
         return 2;
     mode = FE_UPWARD;
     if (fesetround(mode))
@@ -208,15 +294,22 @@ int main(int argc, char **argv) {
     volatile double normal = numeric_limits<double>::min();
     assert(normal * .5 == 0x1p-1023);
     load(argv[1]);
+    if (argc == 3)
+        grouped::grids();
     signals();
     ifstream in(string(argv[1]) + "/menus");
     for (int n = 3; n <= 28; ++n) {
         in >> q;
         assert(in && q == n);
         readMenu(in);
+        if (argc == 3) {
+            grouped::dump = stdout;
+            grouped::header();
+        }
         auto z = grouped::price();
         assert(isfinite(z[0] + z[1]));
         printf("%d %a %a %a\n", q, z[0], z[1], z[0]+z[1]);
-        fflush(stdout);
+        if (fflush(stdout) || ferror(stdout))
+            return 4;
     }
 }
