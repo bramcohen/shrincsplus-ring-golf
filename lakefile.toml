@@ -5041,6 +5041,7 @@ globs = [
   "Top2752ScanUseModel",
   "Top2752ScanUseOne",
   "Top2752ScanUseStep",
+  "Top2752ScanUseSweep",
   "Top2752ScanUseTurn",
   "Top2752ScanUsual",
   "Top2752ScanValid",
