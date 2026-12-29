@@ -7312,6 +7312,7 @@ globs = [
   "Uniform2752LargeSweepRefined",
   "Uniform2752LargeSweepSchedule",
   "Uniform2752LargeSweepSupport",
+  "Uniform2752LargeSweepTails",
   "Uniform2752LargeSweepTrace",
   "Uniform2752LargeSweepWalk",
   "Uniform2752LargeSweepWords",
