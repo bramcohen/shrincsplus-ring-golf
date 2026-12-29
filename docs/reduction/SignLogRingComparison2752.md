@@ -269,3 +269,17 @@ lie in [0x44000, 0x48000) and the packer records in [0x70000, 0x80000).
 Menu clearing and tree installation preserve both intervals. Keep the
 actual copy results on the same executions used for the budget, since
 two existential prefixes alone would not identify the stored data.
+
+### Matching the empty inventories
+
+Keep the row allocation witness before the indexed head clear and the
+memory equality on addresses below the end of the frame table. For a
+frame j in a row starting at i, the record start is the row base plus
+72 times the row capacity times (j-i). Its limit is the start plus 32
+times the capacity. If j is outside this row, advance the base by the
+whole row allocation and double i. The same schedule and initial base
+give the same starts and limits on the two sides. The clear preserves
+the table and zeroes each of the 64 head slots for each child of the
+root. All counts are zero. Consequently the occupied-record comparison
+holds vacuously, and the initial frame cursors agree because both are
+zero. These facts put no constraint on unused record suffixes.

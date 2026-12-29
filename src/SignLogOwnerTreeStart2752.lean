@@ -58,6 +58,8 @@ structure Ready (h : Height) (s t : MachineState) : Prop where
   position : t.getMem 0x100008 = s.getReg .x11
   posCopy : t.getMem 0x2008 = s.getReg .x11
   frame : ∀ a, OutsideTree a → Beyond a → t.getMem a = s.getMem a
+  allocated : ∃ w, Nodes (caps h) 1 0x104000 w ∧ Prior 128 w t ∧
+    LogHeads.Cleared (headPtr w 2) (headPtr w 3) 64 w t
   heads : ∃ w, Inventory h w (fun _ => 0) ∧ LogHeads.Cleared (headPtr w 2) (headPtr w 3) 64 w t
 
 theorem install (pc : s.pc = h.entry) :
@@ -84,7 +86,8 @@ theorem install (pc : s.pc = h.entry) :
   rw [unchanged_cost] at q
   have eq : 19 + rowsCost h.rows 1 + 396 = h.cost + 390 := by unfold Height.cost; omega
   refine ⟨t,((r.trans q).trans u).of_eq eq eq,k,next,b.trans g.base,packet.trans regs,?_,?_,?_,?_,
-    w,inv,cleared⟩
+    ⟨w,trace.nodes (layout h) (by decide) rfl (fun _ => rfl),
+      fun x hx => keep x (.inl (by omega)),cleared⟩,w,inv,cleared⟩
   · exact (keep _ (by unfold Beyond; decide)).trans ((g.mem _ (by decide)).trans rfl)
   · exact (keep _ (by unfold Beyond; decide)).trans ((g.mem _ (by decide)).trans rfl)
   · exact (keep _ (by unfold Beyond; decide)).trans ((g.mem _ (by decide)).trans rfl)
