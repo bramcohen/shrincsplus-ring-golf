@@ -1,19 +1,28 @@
 # Lower leaf imports for triple agreement
 
-The argument in SignLogTripleAgree2752 uses two inputs. The first
-is the log builder with its fixed memory frame and group cuts. The
-second is batch agreement. Importing both used to bring two different
-declarations of LowerCall.Loaded into one environment.
+## Approach
 
-Keep the lower builder proof through LowerLeaf.All.prices in
-LowerLeafAllCore. Its statement depends only on the leaf groups,
-ranges and installed trace. Neither the proof nor the group cuts use
-the subsequent caller interface. LowerLeafBridge imports the core and
-keeps its original caller declarations. SignLogLeafBuild2752 imports
-only the core in place of that bridge. Thus the join supplies the only
-LowerCall.Loaded on the triple agreement path.
+Triple agreement uses the log builder's group cuts and the join's
+batch agreement. The two caller libraries each declare a different
+LowerCall.Loaded. The agreement proof only needs the resulting leaf
+witness, so put that witness in SignLogLeafWitness2752.
 
-This moves existing proofs verbatim. It adds no induction, computation
-or arithmetic. Check the two import paths separately, comparing the
-concatenated source with the previous declarations. Check the three
-agreement theorems together with the group cuts on the join path.
+## Estimate
+
+The proof uses two group cuts and equality of the two seed words,
+tree register and input index. It reads nine output words for the
+first triple. The split changes no instruction count or bound.
+
+## Proof and elaboration cost
+
+Move the definitions of Trace, Segment and Built verbatim from
+SignLogLeafBuild2752 to SignLogLeafWitness2752. They use group
+specifications, memory ranges and relinking, with no reference to
+a caller. The builder keeps its original trace lemmas and construction
+proof and imports LowerLeafBridge. Triple agreement imports the
+witness and the join's batch agreement. Only the join's caller is
+reachable on this second path. Neither caller library changes.
+
+This introduces no new arithmetic or induction. Compare all declarations
+with the previous source. Check the builder and the three agreement
+theorems in separate import environments.
