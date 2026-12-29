@@ -19,8 +19,7 @@ theorem logWin_eq_win (a : ShrincsGolf.Adversary images2752.sizes) (Q : ℕ) :
     cases t
     rfl
   unfold logWin
-  rw [event]
-  rfl
+  rw [event] <;> rfl
 
 def LogReader.toReader2752 {a : ShrincsGolf.Adversary images2752.sizes}
     {Q : ℕ} (r : LogReader a Q) : Reader2752 a Q where
