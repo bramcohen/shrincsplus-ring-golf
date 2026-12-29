@@ -7580,6 +7580,7 @@ globs = [
   "Uniform2752MaskFirstFacts",
   "Uniform2752MaskLayout",
   "Uniform2752MaskOwnerWitness",
+  "Uniform2752MaskRecord",
   "Uniform2752MaskRows",
   "Uniform2752MaskScan",
   "Uniform2752MaskUpperWitness",
