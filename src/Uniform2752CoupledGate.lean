@@ -24,6 +24,9 @@ Named assumptions left:
 * `Background` (§2.1): at a non-genuine query outside the deep cells, forms and families, the
   table word is the background word.
 * For each family, its own laws are fields; the instances prove them.
+* Inherited by `coupled_gate` from `Uniform2752CoupledDeepRule`: `Prescribed` (§2.2, the table word
+  at a genuine non-seed deep cell) and `BgForm` (§2.1, the table word at a non-genuine non-deep
+  form).
 -/
 
 set_option autoImplicit false

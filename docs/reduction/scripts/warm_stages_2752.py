@@ -1,6 +1,7 @@
 """Count the shared terminal walk and check the 104 warm caps at cut 26."""
 from collections import Counter
-from math import comb
+from math import comb, ceil
+from fractions import Fraction
 from pathlib import Path
 import sys
 
@@ -20,7 +21,34 @@ def tags(n, g):
     return g if n else 1
 
 
-def sizes(q):
+def widths_at(q, b, envelope):
+    if b >= 5:
+        return 1
+    if not envelope:
+        return 3
+    return 1 + int(b < (3 if q >= 24 else 4))
+
+
+def envelope_caps(caps):
+    def ratio(u, b):
+        d, m = scale(u, b)
+        e, t = scale(16, b)
+        return Fraction(t*d, e*m)
+
+    assert [ratio(32,b) for b in range(2,5)] == [
+        Fraction(31,30), Fraction(961,945), Fraction(14911,14895)]
+    assert [ratio(64,b) for b in range(2,5)] == [
+        Fraction(21,20), Fraction(651,635), Fraction(10101,10085)]
+    extra = [0,0]
+    for q, row in caps.items():
+        for i,(u,start) in enumerate(((32, 3 if q >= 24 else 4),(64,2))):
+            r = max(ratio(u,b) for b in range(start,5))
+            extra[i] += ceil((r**q-1) * row[i+1])
+    print("envelope extras", extra, "room", 6574817553-sum(extra))
+    assert sum(extra) == 5984813831
+
+
+def sizes(q, envelope=False):
     """Multiplicities of matrix shapes, excluding terminal fees and prefix generation."""
     sizes = Counter()
 
@@ -41,7 +69,7 @@ def sizes(q):
                     rows = sum((r+1 if early else 1) for r in range(c+1) if (r > 5) == wide)
                     add("inner", count, rows, 2*c+1 + (2*c if wide else 4*c))
             for b in range(2, 7):
-                widths = 3 if b < 5 else 1
+                widths = widths_at(q,b,envelope)
                 gy, gz = (2 if b == 2 else 4), (2 if b <= 3 else 4)
                 ordinary = tags(x, 4) * (1 + gy*n) * widths
                 start = young * widths
@@ -62,8 +90,8 @@ def sizes(q):
     return sizes
 
 
-def summary(lo, hi):
-    shapes = sum((sizes(q) for q in range(lo, hi+1)), Counter())
+def summary(lo, hi, envelope=False):
+    shapes = sum((sizes(q,envelope) for q in range(lo, hi+1)), Counter())
     for kind in ("inner", "outer"):
         data = [(r, c, g) for (s, r, c), g in shapes.items() if s == kind]
         print(lo, hi, kind, "products", sum(g for r,c,g in data),
@@ -74,7 +102,7 @@ def summary(lo, hi):
               "outputs", sum(r*g for (_,r,c),g in shapes.items()))
 
 
-def matrix_digits():
+def matrix_digits(envelope=False):
     # Share within one load and block. Recount every starting outer row.
     inner = starts = ordinary = 0
     for q in range(3, 29):
@@ -90,7 +118,7 @@ def matrix_digits():
         for n in range(q+1):
             for b in range(2, 7):
                 gy, gz = (2 if b == 2 else 4), (2 if b <= 3 else 4)
-                ordinary += ((3 if b < 5 else 1)*(1+gz*n+gy*(n+gz*comb(n, 2))) *
+                ordinary += (widths_at(q,b,envelope)*(1+gz*n+gy*(n+gz*comb(n, 2))) *
                              (triangle(n)+triangle(n-2)))
     print("shared inner, starting outer, ordinary outer, total", inner, starts, ordinary,
           inner+starts+ordinary)
@@ -174,14 +202,15 @@ def receipts(files):
     print("caps", len(data)*4, "decimal bytes", len(str([x for row in data for x in row])))
     if files:
         check_logs(list(map(Path,files)), caps)
+    envelope_caps(caps)
     return data
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions")
-    if sys.argv[1:] == ["--shapes"]:
-        for (_, r, c), g in sum((sizes(q) for q in range(3, 29)), Counter()).items():
+    if sys.argv[1:] in (["--shapes"], ["--envelope"]):
+        for (_, r, c), g in sum((sizes(q,sys.argv[1] == "--envelope") for q in range(3, 29)), Counter()).items():
             print(r, c, g)
         sys.exit()
     if sys.argv[1:] == ["--caps"]:
@@ -192,4 +221,7 @@ if __name__ == "__main__":
     for pair in ((3,12),(13,19),(20,28),(3,28)):
         summary(*pair)
     matrix_digits()
+    print("width envelope")
+    summary(3,28,True)
+    matrix_digits(True)
     support()

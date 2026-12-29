@@ -20,7 +20,7 @@ def balanced(left, right):
 def generate(name, length, age, cap, price, expected=None):
     if not re.fullmatch(r"[A-Z][A-Za-z0-9_]*", name):
         raise ValueError("invalid Lean namespace")
-    if not (1 <= length <= 4 and age in (0, 1) and 2 <= cap <= 28 and price in (7, 9)):
+    if not (1 <= length <= 4 and age in (0, 1, 2) and 2 <= cap <= 28 and price in (7, 9)):
         raise ValueError("outside mixed grid")
     stop = 2048 - length
     n = stop + 1
