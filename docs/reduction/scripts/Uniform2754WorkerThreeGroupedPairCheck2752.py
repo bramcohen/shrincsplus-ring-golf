@@ -14,6 +14,44 @@ import Uniform2754WorkerThreeRetainSat2752 as sat
 from Uniform2754WorkerThreeSixInputs import WIDTHS, weight
 
 
+def check_last():
+    """Check that t=0 attains every peak and compare the pulse sums."""
+    # Separate winners detect a swapped peak and sum. Half ticks detect early rounding.
+    tick = 1 << (468 - 8)
+    sample = [(6, 1, t, {(0, 6+t): tick, (1, 6+t): tick // 2}) for t in (0, 1)]
+    assert sat.last_charges(sample)[7, 1, 6][:2] == [2, 1]
+
+    first = {}
+    checks = 0
+
+    def ranks():
+        nonlocal checks
+        for j, b, t, data in sat.last.all_ranks(sat.LIMIT):
+            if b > 25:
+                continue
+            if t == 0:
+                first[j, b] = data
+            else:
+                for v in range(16):
+                    for c in range(j + b + 1):
+                        assert data[v, c] <= first[j, b][v, c], (j, b, t, v, c)
+                        checks += 1
+            yield j, b, t, data
+
+    charges = sat.last_charges(ranks())
+    rows = 0
+    for (j, b), data in first.items():
+        h = j + b
+        rows += 16 * (h + 1)
+        for v in range(16):
+            for c in range(min(h, 6) + 1):
+                z = data[v, c] if c < 6 else sum(data[v, i] for i in range(6, h + 1))
+                x = charges.get((h, b, c), (0,) * 16)[v]
+                assert x == -(-z // (1 << (468 - 8*b)))
+    assert (rows, checks) == (134160, 1372800)
+    print("last outputs", rows, "comparisons", checks)
+
+
 def separate(q, root, enter, tags):
     """Leave the full free power on the first state and divide it out at step two."""
     denom = lcm(*(weight(u, q).denominator for u in WIDTHS))
@@ -166,8 +204,13 @@ def main():
     if not __debug__:
         raise RuntimeError("Enable assertions for this replay")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--load", type=int, choices=range(3, sat.LIMIT + 1))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--load", type=int, choices=range(3, sat.LIMIT + 1))
+    mode.add_argument("--last", action="store_true", help="check the last book only")
     args = parser.parse_args()
+    if args.last:
+        check_last()
+        return
     table = sat.terminal_inputs()
     source = sat.books()
     digest = sha256()

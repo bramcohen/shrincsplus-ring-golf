@@ -83,6 +83,24 @@ def triples(u, step, phase):
         assert not any(x)
 
 
+def last_charges(ranks):
+    """Take a peak per output at shift 500, then sum the pulse and round once."""
+    peaks = Counter()
+    for j, b, _, data in ranks:
+        if b > 25:
+            continue
+        for (v, c), z in data.items():
+            key = j + b, b, c, v
+            peaks[key] = max(peaks[key], z)
+    sums = Counter()
+    for (h, b, c, v), z in peaks.items():
+        sums[h, b, min(c, 6), v] += z
+    finish = defaultdict(lambda: [0]*16)
+    for (h, b, c, v), z in sums.items():
+        finish[h, b, c][v] = up(z, 1 << (500 - 32 - 8*b))
+    return dict(finish)
+
+
 def books():
     """Each positive rank is rounded up to shift 32+8*n."""
     enter = {}
@@ -105,17 +123,8 @@ def books():
                 else:
                     row = charge[k, n, j]
                     row[m] = max(row[m], a + b)
-    finish = defaultdict(lambda: [0]*16)
-    for k, b, t, data in last.all_ranks(LIMIT):
-        if b > 25:
-            continue
-        sums = Counter()
-        for (v, c), z in data.items():
-            sums[v, min(c, 6)] += z
-        for (v, c), z in sums.items():
-            col = finish[k + b, b, c]
-            col[v] = max(col[v], up(z, 1 << (500 - 32 - 8*b)))
-    return roots(), enter, tag, dict(charge), dict(finish)
+    finish = last_charges(last.all_ranks(LIMIT))
+    return roots(), enter, tag, dict(charge), finish
 
 
 @cache

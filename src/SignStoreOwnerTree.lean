@@ -97,8 +97,8 @@ theorem rows_run {im : Image} {rs : List Row} (code : CodeAt im p (rowsCode rs i
   | cons r rs ih =>
     rw [rowsCode] at code
     rw [rowsValid] at valid
-    obtain ⟨a,b⟩ := splitCode code
-    obtain ⟨u,q,e,d,f,v,setup,trace⟩ := Row.run_trace a valid.2.1 pc c pos valid.1
+    obtain ⟨a,b⟩ := splitCodeOn code
+    obtain ⟨u,q,e,d,f,v,setup,trace⟩ := Row.run_trace_on a valid.2.1 pc c pos valid.1
     obtain ⟨v',w,g,k,rest⟩ := ih b valid.2.2 e d (by omega)
     refine ⟨v',q.trans w,?_,f.trans k,.cons setup trace rest⟩
     rw [g,rowsCode,List.length_append,offset_add,BitVec.add_assoc]

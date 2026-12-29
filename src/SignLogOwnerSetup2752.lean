@@ -61,8 +61,8 @@ structure Built (h : Height) (s t : MachineState) : Prop where
 
 theorem run (pc : s.pc = h.entry) :
     ∃ t, Steps image s h.cost h.cost t ∧ Built h s t := by
-  obtain ⟨entry,tail⟩ := splitCode (code_at h)
-  obtain ⟨bodyCode,finish⟩ := splitCode tail
+  obtain ⟨entry,tail⟩ := splitCodeOn (code_at h)
+  obtain ⟨bodyCode,finish⟩ := splitCodeOn tail
   have r := symRun_reloc beginSetup (by decide) entry s pc True.intro
   let v := beginSetup.res.st.toState s (beginSetup.res.pc.eval s + (h.entry - 0x1000#64))
   have vpc : v.pc = h.entry + offset start.length := by cases h <;> rfl

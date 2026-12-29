@@ -40,7 +40,7 @@ structure Fixed (s t : MachineState) : Prop where
   root : t.getReg .x6 = s.getReg .x6
   mem : ∀ p : Word, p.toNat < 0x101000 ∨ 0x103000 ≤ p.toNat → t.getMem p = s.getMem p
 
-variable {im : Image} {s t u : MachineState} {i n : Nat} {p : Word} {leaf : Bool}
+variable {s t u : MachineState} {i n : Nat} {p : Word} {leaf : Bool}
 
 theorem Fixed.refl (s : MachineState) : Fixed s s := ⟨rfl, rfl, rfl, fun _ _ => rfl⟩
 
@@ -65,6 +65,8 @@ def offset (k : Nat) := atByte (4*k)
 Relocation affects the PC alone. -/
 def Effect (ws : Code) (s t : MachineState) : Prop :=
   ∃ r : Result, symRun {} ws 0x1000 ws.length = some r ∧ t = r.st.toState s t.pc
+
+variable {im : Image}
 
 private theorem body_run (code : CodeAt im p (body leaf)) (pc : s.pc = p)
     (c : Cursor i s) (lt : i < 128) :
@@ -217,7 +219,7 @@ def Row.valid (r : Row) (n : Nat) : Prop :=
 def Row.cost (r : Row) (i : Nat) : Nat :=
   r.setup.length + (bodyLen r.leaf + 2)*i
 
-theorem splitCode {a b : Code} (code : CodeAt im p (a ++ b)) :
+theorem splitCodeOn {a b : Code} (code : CodeAt im p (a ++ b)) :
     CodeAt im p a ∧ CodeAt im (p + offset a.length) b := by
   have h := CodeAt.sub code 0 a.length (by simp)
   have g := CodeAt.sub code a.length b.length (by simp)
@@ -229,13 +231,13 @@ theorem offset_add (m n : Nat) : offset (m+n) = offset m + offset n := by
   rw [offset, Nat.mul_add, atByte, BitVec.ofNat_add]
   rfl
 
-theorem Row.run_trace {r : Row} (code : CodeAt im p (r.code (2*i)))
+theorem Row.run_trace_on {r : Row} (code : CodeAt im p (r.code (2*i)))
     (valid : r.valid (2*i)) (pc : s.pc = p) (c : Cursor i s) (pos : 0 < i) (lim : 2*i ≤ 128) :
     ∃ t, Steps im s (r.cost i) (r.cost i) t ∧ t.pc = p + offset (r.code (2*i)).length ∧
       Cursor (2*i) t ∧ Fixed s t ∧
       ∃ u, Effect r.setup s u ∧ RowTrace r.leaf (2*i) i i u t := by
-  obtain ⟨prep,rest⟩ := splitCode code
-  obtain ⟨store,check⟩ := splitCode rest
+  obtain ⟨prep,rest⟩ := splitCodeOn code
+  obtain ⟨store,check⟩ := splitCodeOn rest
   have len : (body r.leaf).length = bodyLen r.leaf := by cases r.leaf <;> rfl
   rw [len] at check
   obtain ⟨u,a,b,d,e,setup⟩ := plain_run valid.1 prep pc c
@@ -247,6 +249,17 @@ theorem Row.run_trace {r : Row} (code : CodeAt im p (r.code (2*i)))
   refine ⟨t,a.trans g,h.trans ?_,j,e.trans k,u,setup,trace⟩
   simp only [Row.code, List.length_append, len, show (test r.leaf (2*i)).length = 2 from rfl,
     offset_add, BitVec.add_assoc]
+
+theorem splitCode {a b : Code} (code : CodeAt image p (a ++ b)) :
+    CodeAt image p a ∧ CodeAt image (p + offset a.length) b := by
+  exact splitCodeOn code
+
+theorem Row.run_trace {r : Row} (code : CodeAt image p (r.code (2*i)))
+    (valid : r.valid (2*i)) (pc : s.pc = p) (c : Cursor i s) (pos : 0 < i) (lim : 2*i ≤ 128) :
+    ∃ t, Steps image s (r.cost i) (r.cost i) t ∧ t.pc = p + offset (r.code (2*i)).length ∧
+      Cursor (2*i) t ∧ Fixed s t ∧
+      ∃ u, Effect r.setup s u ∧ RowTrace r.leaf (2*i) i i u t := by
+  exact Row.run_trace_on code valid pc c pos lim
 
 theorem Row.run {r : Row} (code : CodeAt image p (r.code (2*i)))
     (valid : r.valid (2*i)) (pc : s.pc = p) (c : Cursor i s) (pos : 0 < i) (lim : 2*i ≤ 128) :
