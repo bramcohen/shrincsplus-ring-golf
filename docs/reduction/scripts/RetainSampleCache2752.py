@@ -26,7 +26,7 @@ def sample(name):
 def data(name):
     kind = name.rstrip("01")
     rows = sample(name)
-    print(f"def sample{name} : List ({kind} × Nat) := [")
+    print(f"def sample{name} : List (RetainPacked2752.PriceCache.{kind} × Nat) := [")
     for i, (key, val) in enumerate(rows):
         key_text = ",".join(map(str, key))
         suffix = "," if i+1<len(rows) else ""
@@ -48,8 +48,8 @@ set_option synthInstance.maxSize 1024
 set_option exponentiation.threshold 65536
 """)
     data(name)
-    print(f"""theorem sample{name}_eq : Valid (read{kind} (tables 6)) sample{name} := by
-  unfold Valid
+    print(f"""theorem sample{name}_eq : RetainPacked2752.PriceCache.Valid (RetainPacked2752.PriceCache.read{kind} (tables 6)) sample{name} := by
+  unfold RetainPacked2752.PriceCache.Valid
   decide +kernel
 
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse.Later.Walk2752.Source2752.Terminal""")

@@ -8,7 +8,7 @@ set_option maxRecDepth 36000
 set_option synthInstance.maxSize 1024
 set_option exponentiation.threshold 65536
 
-def sampleRear1 : List (Rear × Nat) := [
+def sampleRear1 : List (RetainPacked2752.PriceCache.Rear × Nat) := [
   ((1,0,15,false,0,0,0),0),
   ((1,0,15,false,0,1,0),0),
   ((1,0,15,false,0,1,1),0),
@@ -53,8 +53,8 @@ def sampleRear1 : List (Rear × Nat) := [
   ((1,0,15,false,2,5,5),263397671086324647530340895291459390934470786625306624)
 ]
 
-theorem sampleRear1_eq : Valid (readRear (tables 6)) sampleRear1 := by
-  unfold Valid
+theorem sampleRear1_eq : RetainPacked2752.PriceCache.Valid (RetainPacked2752.PriceCache.readRear (tables 6)) sampleRear1 := by
+  unfold RetainPacked2752.PriceCache.Valid
   decide +kernel
 
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse.Later.Walk2752.Source2752.Terminal

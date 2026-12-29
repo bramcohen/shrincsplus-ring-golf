@@ -16,7 +16,7 @@ theorem plainSample :
     RetainPacked2752.priceTables 6 (RimArithmetic.candidate78.take 6) (tables 6)
       0 1 0 6 0 0 0 0 4 =
       1232340874046894933352160158305923425263466007793641527211150262106841425728 := by
-  have h := patch_eq (tables 6) sampleFront0 sampleRear0 sampleRank
+  have h := RetainPacked2752.PriceCache.patch_eq (tables 6) sampleFront0 sampleRear0 sampleRank
     sampleFront0_eq sampleRear0_eq sampleRank_eq
   rw [← h]
   decide +kernel
@@ -25,7 +25,7 @@ theorem groupedSample :
     RetainPacked2752.priceTables 6 (RimArithmetic.candidate78.take 6) (tables 6)
       0 1 1 4 0 0 0 2 3 =
       389800108447635800676692058973428578702994662912392737683801874828245018407 := by
-  have h := patch_eq (tables 6) sampleFront1 sampleRear1 sampleRank
+  have h := RetainPacked2752.PriceCache.patch_eq (tables 6) sampleFront1 sampleRear1 sampleRank
     sampleFront1_eq sampleRear1_eq sampleRank_eq
   rw [← h]
   decide +kernel
