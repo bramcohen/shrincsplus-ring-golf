@@ -3025,6 +3025,7 @@ globs = [
   "KeygenHandoffSecondPairPorts",
   "KeygenHandoffSecondPairReady",
   "KeygenHandoffSecondPairSlot",
+  "KeygenHandoffSecondPairSlotSpan",
   "KeygenHandoffStart256",
   "KeygenHandoffStarts",
   "KeygenHandoffTable128Nonroot",
