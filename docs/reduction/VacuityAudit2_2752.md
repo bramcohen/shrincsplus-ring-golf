@@ -18,8 +18,8 @@ audited declaration is checked for:
 | # | Declaration | File and commit | Verdict |
 |---|---|---|---|
 | 1 | `Retain2752.zRow_le_groupedRow` | `src/Uniform2752RetainComplete.lean` (`bramcohen/w8-retain-account`, `bd8410d0daccbb70c74ab4401e3d9e48ff8ab9eb`) | **PASS** |
-| 2a | `Seed.installedPath2752` | `src/ReaderPath2752.lean` (`opus-h1-readerpath`, `4a8160702050cd00097626986c4457e627131127`) | **PASS** |
-| 2b | `Seed.installedPath2752_gates` | `src/ReaderGrid2752.lean` (`opus-h1-readergrid`, `dd13664e827228aa68819dcecfe0e76af7ce3844`) | **PASS** |
+| 2a | `Seed.installedPath2752` | `src/ReaderPath2752.lean` (a worker branch, `4a8160702050cd00097626986c4457e627131127`) | **PASS** |
+| 2b | `Seed.installedPath2752_gates` | `src/ReaderGrid2752.lean` (a worker branch, `dd13664e827228aa68819dcecfe0e76af7ce3844`) | **PASS** |
 
 ---
 
@@ -277,7 +277,7 @@ modules is listed below by group:
        `hU` (prescribed upper lookup),
        `hT` (ungated, non-deep, non-`Inst` queries equal `bg`), and
        `hI : ∀ q, Inst q → Gen sk q`.
-     * *(Note on stacked branch `opus-h1-middlegate`, `796f0614cd`:
+     * *(Note on stacked branch a worker branch, `796f0614cd`:
        `ReaderMiddleGate2752.deleted_T0` and `physMid_hit` already prove that
        deleted middle rings `M.kind r = .none` leave `gateAt` into `bg` and lose
        no `HitMid` event.)*
@@ -304,7 +304,7 @@ modules is listed below by group:
      helper-closure descent (`covered_of_mem`, `local_step`);
    * `signal`: under `Keep`, `¬ IGen`, `¬ ∃ j < N, gridIE … j`, and full agreement
      `∀ i ≤ N, real … i = Run … i`, `Scan2754P.event P (xsA ω a s) (yA ω a s) → η ω.1 a s`.
-     *(Note on stacked branch `opus-h1-signal`,
+     *(Note on stacked branch a worker branch,
      `b4034c14c793219c71796c98162cbbce3ac6609b`:
      `ReaderSignal2752.signal_of_parts` reduces `signal` further to three R9
      obligations: `bytes : Keep → Signed → False`,
