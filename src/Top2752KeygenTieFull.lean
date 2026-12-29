@@ -110,7 +110,7 @@ theorem tie_hm (sk : SecretKey) :
   omega
 
 theorem tie_fits (sk : SecretKey) : (budgetOf (tie sk)).bound < CYCLE_LIMIT := by
-  have r := Top.Mem.retry_numbers
+  obtain ⟨r1, r2⟩ := Top.Mem.retry_numbers
   have b : rootBound = 2027799506 := rfl
   have l : CYCLE_LIMIT = 68719476736 := rfl
   simp only [budgetOf, tie, Keygen.Budget.bound, Keygen.Budget.ordinary]
