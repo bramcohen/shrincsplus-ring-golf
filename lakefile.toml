@@ -2557,6 +2557,7 @@ globs = [
   "HT3LeafSimBody",
   "HT3LiveAdvancedRetained",
   "HT3LiveAfterAppendRetained",
+  "HT3LiveAfterAppendSignerStepLimit",
   "HT3LiveAfterRefillRetained",
   "HT3LiveAppendBankReturn",
   "HT3LiveAppendFrame256",
