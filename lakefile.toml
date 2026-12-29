@@ -2823,6 +2823,7 @@ globs = [
   "HT3LiveTwinSlotEnd",
   "HT3LiveUntouched256Left",
   "HT3LiveUntouched256Limit",
+  "HT3LiveUpperUntouched130Zero",
   "HT3LiveUpperUntouchedEight",
   "HT3LiveUpperUntouchedSixteen",
   "HT3LiveUpperUntouchedSixtyFive24",
