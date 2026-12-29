@@ -4510,6 +4510,7 @@ globs = [
   "SignLogCapSelected2752",
   "SignLogCapSkip2752",
   "SignLogCapSlots2752",
+  "SignLogCapStable2752",
   "SignLogCapState2752",
   "SignLogCapStop2752",
   "SignLogCapStream2752",
