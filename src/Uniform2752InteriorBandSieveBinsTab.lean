@@ -1,0 +1,58 @@
+import Uniform2752InteriorBandSieveBinsPack
+
+/-!
+Literal `bins(i)` tables in the Python layout: per key `(M, eta)` a list of
+`(low, series)` with `low` decreasing and `series` a list of `(col, count)`.
+`binsLook rows M eta low col` reads one count. A table passes `good i rows`
+when every packed column row agrees with `rowN` (and is well formed); then
+it holds `bins i` (`bins_of_good`).
+-/
+
+namespace Uniform2752InteriorBandSieveBinsTab
+open Uniform2752InteriorBandSieveBinsRef Uniform2752InteriorBandSievePacked
+open Uniform2752InteriorBandSieveBinsPack Uniform2752InteriorBandSieveAggLookup
+
+abbrev Rows := List (Nat × Nat × List (Nat × List (Nat × Nat)))
+
+def keyRows : Rows → Nat → Nat → List (Nat × List (Nat × Nat))
+  | [], _, _ => []
+  | (M', e', r) :: R, M, e => if M' = M ∧ e' = e then r else keyRows R M e
+
+def colRow (r : List (Nat × List (Nat × Nat))) (col : Nat) : List (Nat × Nat) :=
+  r.map fun x => (x.1, look col x.2)
+
+/-- The count of a table at `(M, eta)`, lower bound `low`, column `col`. -/
+def binsLook (rows : Rows) (M eta' low col : Nat) : Nat := look low (colRow (keyRows rows M eta') col)
+
+/-- The check for one `eta` and the sizes `M` with `M / 12 = part`. -/
+def goodE (i : Nat) (rows : Rows) (eta' part : Nat) : Bool :=
+  (List.range 34).all fun M => (M / 12 != part) || (List.range 21).all fun col =>
+    Desc 129 (colRow (keyRows rows M eta') col) &&
+    (colRow (keyRows rows M eta') col).all (fun x => decide (x.2 < 2 ^ 288)) &&
+    (rowN i M eta' col == encW 288 (colRow (keyRows rows M eta') col))
+
+def good (i : Nat) (rows : Rows) : Prop := ∀ eta' < 3, ∀ part < 3, goodE i rows eta' part = true
+
+theorem good_spec (i : Nat) (rows : Rows) (h : good i rows) (M eta' col : Nat)
+    (hM : M < 34) (heta : eta' < 3) (hcol : col < 21) :
+    Desc 129 (colRow (keyRows rows M eta') col) = true ∧
+    (colRow (keyRows rows M eta') col).all (fun x => decide (x.2 < 2 ^ 288)) = true ∧
+    rowN i M eta' col = encW 288 (colRow (keyRows rows M eta') col) := by
+  have h := h eta' heta (M / 12) (by omega)
+  unfold goodE at h
+  simp only [List.all_eq_true, List.mem_range, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at h
+  rcases h M hM with h | h
+  · simp at h
+  obtain ⟨⟨h1, h2⟩, h3⟩ := h col hcol
+  exact ⟨h1, List.all_eq_true.mpr h2, h3⟩
+
+/-- A good table holds `bins i`. -/
+theorem bins_of_good (i : Nat) (rows : Rows) (h : good i rows) (M eta' low col : Nat)
+    (hi : i < 34) (hM : M < 34) (heta : eta' < 3) (hcol : col < 21) (hlow : low < 129) :
+    bins i M eta' low col = binsLook rows M eta' low col := by
+  obtain ⟨h1, h2, h3⟩ := good_spec i rows h M eta' col hM heta hcol
+  rw [bins_row i M eta' low col hi hM heta hcol hlow, h3, W2_eq, encW_eq 288 129 _ h1,
+    field 129 288 _ (fun t _ => look_lt t _ (Nat.pow_pos (by decide)) _ h2) low hlow]
+  rfl
+
+end Uniform2752InteriorBandSieveBinsTab
