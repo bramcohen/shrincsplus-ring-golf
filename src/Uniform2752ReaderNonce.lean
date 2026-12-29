@@ -94,6 +94,11 @@ private theorem tip_link {l w i : ℕ} (k : PacketKind) (e : k = .htLeafFirst l 
   subst k
   rfl
 
+private theorem tip_one (v : ℕ → BitVec 64) (a : BitVec 256) :
+    tipWord (mkQuery 1 le_rfl v) a 1 = v 1 := by
+  rw [tipWord, if_neg (by decide : (1 : ℕ) ≠ 0), if_pos rfl]
+  exact query_word 1 le_rfl v (by decide : 1 < 8*1)
+
 theorem double_link (p : Packet) (ok : Allowed site p) (a : BitVec 256) :
     link p.query a = p.repeatQuery a := by
   refine (tip_link _ (input_class site p ok) p.query a).trans ?_
@@ -106,8 +111,8 @@ theorem double_link (p : Packet) (ok : Allowed site p) (a : BitVec 256) :
     exact p.header a
   by_cases k : i = 1
   · subst i
-    simp only [tipWord, if_neg h, if_true, p.query_eq, query_word 1 le_rfl _ (by decide : 1 < 8*1)]
-    rfl
+    refine (tip_one p.input a).trans ?_
+    simp only [Packet.input, Packet.again, if_neg (by decide : (1 : ℕ) ≠ 0), if_pos rfl]
   simp only [tipWord, Packet.again, if_neg h, if_neg k]
 
 theorem double_hit {sz : Sizes}

@@ -58,7 +58,7 @@ theorem placed_coupled :
     Coupled (machinePrograms SignerLog.sub) sk (p.prepared.installed a g u sk T)
       ((schema (p.prepared.layer g u)).service (Panel.suffix u.2.2)) (p.prepared.tree a q)
       Desk.labels (p.prepared.input a g u) (q-4) := by
-  have gd := p.data.disjoint p.setup.base rs us (PreparedLeaf.opened g u)
+  have gd := p.data.disjoint p.setup.base (PreparedLeaf.opened g u) rs us
   refine p.prepared.coupled a g u sk T clear gd pl.1 ?_ pl.2.1
     (p.placed_background g u sk T pl)
   intro addr deep form ng
@@ -84,8 +84,8 @@ theorem placed_destination (lo : 4 ≤ q)
       (fun d c => read c.1 (firstFour lo d)
         ((v c.1).prepared.installed a (game c.1) (r c.1,H c.1,d) (keys c.1) c.2.val)) :=
   PreparedLeaf.match_of_gates (fun i => (v i).prepared) game r H keys I
-    (fun i => (v i).data.disjoint (v i).setup.base (recOK i) (upOK i)
-      (opening (config (game i)) (r i) (H i))) lo a read
+    (fun i => (v i).data.disjoint (v i).setup.base
+      (opening (config (game i)) (r i) (H i)) (recOK i) (upOK i)) lo a read
 
 end FourLeaf
 end

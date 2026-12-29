@@ -44,9 +44,14 @@ variable (a : ShrincsGolf.Adversary SignerLog.sub.sizes) (Q : ℕ)
     (x : ∀ w j, C (w,j) → ReaderBase D)
     (y : ∀ w j, C (w,j) → ReaderSample D)
 
+private theorem book_sites {D : Finset ShrincsGolf.Query}
+    (sub : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (seed : BitVec 128)
+    (j : _root_.Alias29.U2754.Images.Address) : _root_.Alias29.U2754.Images.request seed j ∈ D :=
+  sub (_root_.Alias29.U2754.Images.Bank.included (q := _root_.Alias29.U2754.Images.request seed j) rfl)
+
 theorem sites (domain : logDomain a ⊆ D) (σ : SecretKey → BitVec 128) :
-    ∀ sk j, request (σ sk) j ∈ D :=
-  fun _ _ => domain (log_book_sub a (_root_.Alias29.U2754.Images.Bank.included rfl))
+    ∀ sk j, _root_.Alias29.U2754.Images.request (σ sk) j ∈ D :=
+  fun sk j => book_sites ((log_book_sub a).trans domain) (σ sk) j
 
 def destination (lost : SecretKey → OracleComp HashSpec Bool)
     (C : E × Halves → Type) (y : ∀ w j, C (w,j) → ReaderSample D) : PairValues (Copies C) :=
@@ -64,7 +69,7 @@ theorem transfer (h : Places C x (readerBaseDraw SignerLog.sub a D))
     logWin a Q ≤ ShrincsGolf.FAILURE + castQ biasFactor *
       castQ (gridMean (destination a Q D lost C y)) := by
   let j₀ : Halves := (0,0)
-  let r := base C x h j₀
+  let r := _root_.Uniform2752.Machine.Completion.base C x h j₀
   obtain ⟨d, hd⟩ := destination_grid SignerLog.sub a D C x h j₀ σ (sites a D domain σ) y law
   have eq : destination a Q D lost C y =
       readerIndicator (Ω := Copies C) (D := D) SignerLog.sub a Q lost
