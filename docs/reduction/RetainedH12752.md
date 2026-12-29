@@ -577,3 +577,47 @@ therefore gives the rounded complete-cover cost for physical
 date-and-site pairs, conditional on the individual marker price cap.
 This local argument leaves the simultaneous assignment and aggregate
 price comparisons outstanding.
+
+### Averaging over assignments and target tickets
+
+[Tariff.covers_of_positions](../../src/Uniform2752LargeFirstPositionCap.lean)
+reduces the First comparison to a position estimate. Fix an admissible
+timeline and its exact initial center set S. Write u for the owner
+width and c for the size of S. The trial draws one target ticket and
+q independent helper tapes, each with an owner and 45 fair directions.
+The weight in [trialMass](../../src/Uniform2752LargeFirstRelative.lean)
+vanishes off the prescribed owner set. It sums the mask probabilities,
+ordinary plans, consistent label assignments and selected route prices.
+The rank words are averaged within the mask probability. Different
+dates may use the same helper. Simultaneous distinct sites require
+different helpers.
+
+Let B be the schedule bill with the last guard factor replaced by
+one, multiplied by (u−1)^(q−c)/u^q. This factor is the probability
+of the exact set S. For h between zero and four, fix an ordered
+h-tuple d of allowed nonzero offsets. Sum over injective assignments
+of h outside labels. Each assigned helper must end at the specified
+offset from the target at date 44. [positionMass](../../src/Uniform2752LargeFirstPositionMass.lean)
+is the expectation of the trial weight times the number of these
+assignments. The open inequality bounds this by B times (r/2048)^h,
+where r is the terminal rate selected by the last flag. For h = 0
+the unique empty assignment gives the ordinary estimate.
+
+The column comparison preserves the cap at one. For the first bound,
+drop the guard test and use all 45 directions. For the second, fix
+the exact set at the target and the outside witnesses. The labels
+tested for the guard keep 44 directions and their terminal columns.
+All other labels keep 45 directions. The retained-tip exclusion
+ensures every required helper site is still read. Averaging the
+target column by a reversible swap leaves the required sites,
+timeline tests, rank masks and route price unchanged.
+[The column count](../../src/Uniform2752LargeFirstGuardGroups.lean)
+sums over the offset tuples and divides by 1020^(1+C+h), where C
+is the final center count. The witness ordering contributes the
+factor 1/h!. The two bounds can be pooled over all plans and target
+tickets before the cap is applied, since the sum of minima is at
+most the minimum of the sums.
+
+The position estimate still needs a simultaneous counting argument
+for the near cases, marker assignments and repeated labels. The
+reduction alone gives no numerical bound.
