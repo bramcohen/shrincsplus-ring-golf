@@ -95,3 +95,10 @@ the gather. Thus the first call and its setup cost at most 54. Adding
 the initial ten tests and six commit instructions leaves 70 ordinary
 cycles plus 37 for each link. The per-row setup and swap require at
 most 28 and nine, respectively.
+
+At width w and degree n the column work totals w(70+37n).
+This equals 33w + 37w(1+n). Using 2,049 for every row width,
+the ordinary allowance for k rows and b blocks is therefore
+k(37 + 33 × 2049) + 37b. With 44 rows and at most 807,293
+blocks it is 32,846,617 cycles. Metadata and the final short copy
+add at most 993 and 5,577, respectively.
