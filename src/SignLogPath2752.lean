@@ -9,7 +9,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Alias29.U2752.Signer.Scan
 open Attached (Layer Inputs callPC resultPC pathPC out lower Handoff revealSteps revealCycles
-  advanceCost stepBound cycleBound)
+  advanceCost stepBound)
 set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1600000
@@ -86,11 +86,11 @@ theorem after_dispatch (a : Inputs l r k p s) (pc : s.pc = resultPC l)
 
 theorem handoff (a : Inputs l r k p s) (pc : s.pc = resultPC l)
     (hit : s.getReg .x10 = 1) :
-    ∃ t n c, Steps image s n c t ∧ n ≤ stepBound l r ∧ c ≤ cycleBound l r ∧
+    ∃ t n c, Steps image s n c t ∧ n ≤ stepBound l r ∧ c ≤ Attached.cycleBound l r ∧
       Handoff l r k p s t ∧ LowerFrame s t := by
   obtain ⟨u,n,c,go,cap,cc,path⟩ := after_dispatch a pc hit
   obtain ⟨v,t,copy,_,_,_,_,call,out⟩ := reveal_advance a path
-  unfold stepBound cycleBound
+  unfold stepBound Attached.cycleBound
   exact ⟨_,_,_,(go.trans copy).trans call,by omega,by omega,out,LowerFrame.handoff out⟩
 
 end Alias29.U2752.SignerLog.Scan.PathWindow
