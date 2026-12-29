@@ -4344,6 +4344,7 @@ globs = [
   "SignImage2752",
   "SignImageAgree",
   "SignImagePlan2752",
+  "SignImageReplay2752",
   "SignImageStages2752",
   "SignInitialData",
   "SignInitialKey",

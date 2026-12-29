@@ -108,3 +108,14 @@ For the normalized runs one must prove address and query agreement with
 the actual paid run. A recorded tape only justifies replay on queries
 it covers. The comparison with live visits, including template stability,
 is an additional obligation.
+
+## Replay from image traces
+
+The three region bounds can be stated on the lists of actual queries
+of the representative runs. Induction on a run gives query confinement
+from list containment, including the empty list for an unreached stage.
+Recording preserves this confinement. The flag and carry equations then
+follow by projection at equal addresses. Thus the only localization
+inputs for replay are the three trace containments at the retry table
+and exclusion of message coordinates. The final cover also needs the
+stage rows for the very same program and frame.
