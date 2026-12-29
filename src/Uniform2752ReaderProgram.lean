@@ -160,6 +160,75 @@ theorem ofProgram_tp [DecidableEq Query] (dflt : Query) (p : OracleComp HashSpec
     (hlen : ∀ x, (classified cls (queryList x p)).length = n) (k : ℕ) (x : Query → BitVec 256) :
     (ofProgram cls dflt p n hord hlen).tp k x = kth cls dflt p k x := rfl
 
+/-! ### Ordered programs, compositionally -/
+
+theorem queryList_bind {γ : Type} (x : Query → BitVec 256) (p : OracleComp HashSpec β)
+    (f : β → OracleComp HashSpec γ) :
+    queryList x (p >>= f) = queryList x p ++ queryList x (f (evalWithAnswerFn x p)) := by
+  induction p using OracleComp.inductionOn with
+  | pure b => simp [queryList_pure]
+  | query_bind q g ih =>
+    rw [bind_assoc, queryList_cons, queryList_cons, ih, evalWithAnswerFn_bind]
+    rfl
+
+theorem ordered_append : ∀ (l₁ l₂ : List Query) (c : ℕ),
+    Ordered cls c l₁ → Ordered cls (c + (classified cls l₁).length) l₂ → Ordered cls c (l₁ ++ l₂)
+  | [], l₂, c, _, h => by simpa [classified] using h
+  | q :: l₁, l₂, c, h₁, h₂ => by
+    rcases hq : cls q with _ | j
+    · simp only [Ordered, hq, List.cons_append] at h₁ ⊢
+      rw [classified_cons_none cls q l₁ hq] at h₂
+      exact ordered_append l₁ l₂ c h₁ h₂
+    · simp only [Ordered, hq, List.cons_append] at h₁ ⊢
+      rw [classified_cons_some cls q l₁ j hq, List.length_cons] at h₂
+      exact ⟨h₁.1, ordered_append l₁ l₂ (c + 1) h₁.2 (by rwa [Nat.add_assoc, Nat.add_comm 1])⟩
+
+theorem classified_append (l₁ l₂ : List Query) :
+    classified cls (l₁ ++ l₂) = classified cls l₁ ++ classified cls l₂ := List.filter_append _ _
+
+/-- Under every table, the program's classified queries carry classes `c, …, c + n − 1` in order. -/
+def Good (c n : ℕ) (p : OracleComp HashSpec β) : Prop :=
+  ∀ x, Ordered cls c (queryList x p) ∧ (classified cls (queryList x p)).length = n
+
+theorem good_pure (c : ℕ) (b : β) : Good cls c 0 (pure b : OracleComp HashSpec β) :=
+  fun _ => ⟨trivial, rfl⟩
+
+theorem good_bind {γ : Type} (c n₁ n₂ : ℕ) (p : OracleComp HashSpec β)
+    (f : β → OracleComp HashSpec γ) (hp : Good cls c n₁ p) (hf : ∀ b, Good cls (c + n₁) n₂ (f b)) :
+    Good cls c (n₁ + n₂) (p >>= f) := by
+  intro x
+  rw [queryList_bind]
+  obtain ⟨o₁, l₁⟩ := hp x
+  obtain ⟨o₂, l₂⟩ := hf (evalWithAnswerFn x p) x
+  refine ⟨ordered_append cls _ _ c o₁ (by rwa [l₁]), ?_⟩
+  rw [classified_append, List.length_append, l₁, l₂]
+
+theorem good_query_none (c n : ℕ) (q : Query) (f : BitVec 256 → OracleComp HashSpec β)
+    (hq : cls q = none) (hf : ∀ v, Good cls c n (f v)) :
+    Good cls c n (liftM (HashSpec.query q) >>= f) := by
+  intro x
+  rw [queryList_cons, classified_cons_none cls q _ hq]
+  obtain ⟨o, l⟩ := hf (x q) x
+  exact ⟨by simp only [Ordered, hq]; exact o, l⟩
+
+theorem good_query_some (c n : ℕ) (q : Query) (f : BitVec 256 → OracleComp HashSpec β)
+    (hq : cls q = some c) (hf : ∀ v, Good cls (c + 1) n (f v)) :
+    Good cls c (n + 1) (liftM (HashSpec.query q) >>= f) := by
+  intro x
+  rw [queryList_cons, classified_cons_some cls q _ c hq]
+  obtain ⟨o, l⟩ := hf (x q) x
+  exact ⟨by simp only [Ordered, hq, true_and]; exact o, by rw [List.length_cons, l]⟩
+
+theorem good_cast (c n n' : ℕ) {p : OracleComp HashSpec β} (h : n = n') (hp : Good cls c n p) :
+    Good cls c n' p := h ▸ hp
+
+/-- A program good from `0` with `n` classified queries is an adaptive schedule. -/
+def ofGood [DecidableEq Query] (dflt : Query) (p : OracleComp HashSpec β) (n : ℕ)
+    (hp : Good cls 0 n p) : Sched Query (BitVec 256) :=
+  ofProgram cls dflt p n (fun x => (hp x).1) (fun x => (hp x).2)
+
 #print axioms kth_agree
 #print axioms ofProgram
+#print axioms good_bind
+#print axioms ofGood
 end Uniform2752.Reader.Program
