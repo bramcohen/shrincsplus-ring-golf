@@ -3618,6 +3618,7 @@ globs = [
   "LazyPairSites",
   "LeafAllCallLog",
   "LeafAllCallSeed",
+  "LeafAllCallSpanLow",
   "LeafAllChain",
   "LeafAllGroup",
   "LeafAllLeaves",
