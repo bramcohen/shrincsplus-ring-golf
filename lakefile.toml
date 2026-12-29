@@ -2545,6 +2545,7 @@ globs = [
   "HT3LiveGroupTipRun",
   "HT3LiveHashExitPC",
   "HT3LiveHashStart",
+  "HT3LiveHeap128Modulus",
   "HT3LiveHeapKeepUntouched",
   "HT3LiveHeapPrependWrite",
   "HT3LiveInsert128Label",
