@@ -6175,6 +6175,8 @@ globs = [
   "Uniform2752InteriorBandTargetColumns",
   "Uniform2752InteriorBandTargetSite",
   "Uniform2752InteriorBandTargets",
+  "Uniform2752InteriorBandTariff",
+  "Uniform2752InteriorBandTariffCheck",
   "Uniform2752InteriorBandTicks",
   "Uniform2752InteriorBandTicks_q10",
   "Uniform2752InteriorBandTicks_q11",
