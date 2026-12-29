@@ -7336,6 +7336,7 @@ globs = [
   "Uniform2752LargeSweepOrdinary",
   "Uniform2752LargeSweepOuter",
   "Uniform2752LargeSweepOverwrite",
+  "Uniform2752LargeSweepPair",
   "Uniform2752LargeSweepPartial",
   "Uniform2752LargeSweepPermutation",
   "Uniform2752LargeSweepPrefix",
