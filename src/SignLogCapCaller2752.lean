@@ -62,12 +62,25 @@ theorem caller_zero (r : Row) (s : MachineState) (pc : s.pc = r.caller)
   obtain ⟨t,step,done,regs,_,mem⟩ := zero_jump r y rfl
   exact ⟨t,.step li four (.step check4 skip (.step check0 take step)),done,regs .x2,mem⟩
 
+private def rejectWord : Row → BitVec 32
+  | .ht0 => 0xbf0ff06f
+  | .ht1 => 0xd54ff06f
+  | .ht2 => 0xedcff06f
+  | .owner4 => 0x9d4fa06f
+  | .owner5 => 0x91cfa06f
+  | .owner6 => 0x864fa06f
+
 private theorem reject_jump (r : Row) (s : MachineState) (pc : s.pc = r.caller + 8) :
-    ∃ t, Steps image s 1 1 t ∧ t.pc = 0x136c ∧ (∀ i, t.getReg i = s.getReg i) ∧
-      t.mem = s.mem ∧ (∀ x, t.getMem x = s.getMem x) := by
-  cases r <;>
-    exact Log.site (CodeAt.of_take (by decide) (by decide) (by decide) rfl) (by decide) rfl
-      ⟨rfl,rfl⟩ (fun i => by cases i <;> rfl) rfl rfl s pc
+    Steps image s 1 1 (s.setPC 0x136c) := by
+  let off := (0x136c - (r.caller + 8)).truncate 21
+  have code : CodeAt image (r.caller + 8) [rejectWord r] := by
+    cases r <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
+  have op : fetch image s = some (.base (.JAL .x0 off)) :=
+    (CodeAt.fetch code _ pc).trans (by cases r <;> rfl)
+  have step : ordinaryStep s (.base (.JAL .x0 off)) =
+      some (s.setPC (s.pc + signExtend21 off)) := rfl
+  rw [pc,show r.caller + 8 + signExtend21 off = 0x136c by unfold off; cases r <;> rfl] at step
+  exact .step op step (.refl _)
 
 theorem caller_four (r : Row) (s : MachineState) (pc : s.pc = r.caller)
     (status : s.getReg .x10 = 4) :
@@ -89,8 +102,7 @@ theorem caller_four (r : Row) (s : MachineState) (pc : s.pc = r.caller)
     change some (u.setPC (r.caller + 4 + 4)) = _
     rw [BitVec.add_assoc]
     rfl
-  obtain ⟨t,step,done,regs,_,mem⟩ := reject_jump r v rfl
-  exact ⟨t,.step li four (.step check4 take step),done,regs .x2,mem⟩
+  exact ⟨_,.step li four (.step check4 take (reject_jump r v rfl)),rfl,rfl,fun _ => rfl⟩
 
 #print axioms caller_zero
 #print axioms caller_four
