@@ -2946,6 +2946,7 @@ globs = [
   "HT3LiveSecondPendingLabel",
   "HT3LiveSecondRecordInserted",
   "HT3LiveSecondRecordOfJoined",
+  "HT3LiveSecondRetainedAfterFourth",
   "HT3LiveSecondReturnCursor",
   "HT3LiveSecondReturnCursorRead",
   "HT3LiveSecondReturnDrawnSpan",
