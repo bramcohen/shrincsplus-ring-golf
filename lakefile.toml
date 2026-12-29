@@ -2399,6 +2399,7 @@ globs = [
   "HT3LaunchReturn2562752",
   "HT3LaunchReturnSource2752",
   "HT3LaunchReturnedFrame",
+  "HT3LaunchReturnedState",
   "HT3LaunchRight2752",
   "HT3LaunchRightLabel2752",
   "HT3LaunchRightLoaded2752",
