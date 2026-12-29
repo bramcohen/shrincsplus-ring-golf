@@ -159,8 +159,8 @@ theorem batch_agree {s1 t1 : MachineState} (q1 : Batch l h seed tree g i s1 t1) 
       exact result_agree r1 r2 o ho
     · exact ih rest2 i' (by omega) hi o ho
 
-theorem cut_agree {s1 s2 t1 t2 : MachineState} (c1 : CutJ l h tree s1 t1 g)
-    (c2 : CutJ l h tree s2 t2 g)
+theorem cut_agree {s1 s2 t1 t2 : MachineState} (c1 : Cut l h tree s1 t1 g)
+    (c2 : Cut l h tree s2 t2 g)
     (key : s1.getMem 24 ++ s1.getMem 16 = s2.getMem 24 ++ s2.getMem 16)
     (i : Nat) (hi : i < size l g) (o : Nat) (ho : o < 9) :
     t1.getMem (triples (12*g+i) + BitVec.ofNat 64 (8*o)) =

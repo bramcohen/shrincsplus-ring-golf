@@ -35,7 +35,7 @@ theorem LastOffer.bill {clean : CleanHeap l q T f}
     (last : LastOffer l q T f clean.plan start t n p) :
     ∃ plan s xs i r u x m,
       Meter l q T f clean.plan start plan s xs i ∧ Travel l q T f 1 plan r s u m ∧
-      Loaded r l q u T f (xs ++ [x]) ∧ u.pc = (parent l).base ∧ Run q u t 1 ∧
+      JoinLoaded r l q u T f (xs ++ [x]) ∧ u.pc = (parent l).base ∧ Run q u t 1 ∧
       n = xs.length + 1 + work l u ∧ xs.length + 1 ≤ slots start := by
   obtain ⟨a,v,ys,i,b,w,y,m,prev,path,offer,pc,used,_,price⟩ := last.exactPrice
   have sum := clean.emitted_total (path.child.trans prev.child) path.saved

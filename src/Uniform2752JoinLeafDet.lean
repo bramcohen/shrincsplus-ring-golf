@@ -63,14 +63,14 @@ def triple9 (x : Word) : List Word := [x,x+8,x+16,x+24,x+32,x+40,x+48,x+56,x+64]
 and tree word under the same hash leave the same nine words at every
 leaf frame's triple. -/
 def LeafDet (seed : BitVec 128) (q : Hash) (p : Place) (l : Layer) : Prop :=
-  ∀ s₁ u₁ s₂ u₂, Seeded seed p l s₁ → LeafLoaded l q s₁ u₁ → Seeded seed p l s₂ → LeafLoaded l q s₂ u₂ →
+  ∀ s₁ u₁ s₂ u₂, Seeded seed p l s₁ → Loaded l q s₁ u₁ → Seeded seed p l s₂ → Loaded l q s₂ u₂ →
     ∀ j, LowerFrames.count l/2 ≤ j → j < LowerFrames.count l →
       ∀ a ∈ triple9 (JoinSweep.tripleBase l j), u₁.getMem a = u₂.getMem a
 
 /-- Named input (shape). The words at offsets 16, 40 and 64 of every
 leaf frame's triple are 0 or 1. -/
 def LeafFlags (seed : BitVec 128) (q : Hash) (p : Place) (l : Layer) : Prop :=
-  ∀ s u, Seeded seed p l s → LeafLoaded l q s u → ∀ j, LowerFrames.count l/2 ≤ j → j < LowerFrames.count l →
+  ∀ s u, Seeded seed p l s → Loaded l q s u → ∀ j, LowerFrames.count l/2 ≤ j → j < LowerFrames.count l →
     ∀ a ∈ [JoinSweep.tripleBase l j + 16,JoinSweep.tripleBase l j + 40,
       JoinSweep.tripleBase l j + 64], (u.getMem a).toNat ≤ 1
 
@@ -82,7 +82,7 @@ def Triples (l : Layer) (q : Hash) (u : MachineState) (f : Tree.Prepare) : Prop 
 /-- One preparation describes the triples left by every leaf run
 entered with this seed and tree word under this hash. -/
 def LeafFunction (seed : BitVec 128) (q : Hash) (p : Place) (l : Layer) : Prop :=
-  ∃ f : Tree.Prepare, ∀ s u, Seeded seed p l s → LeafLoaded l q s u → Triples l q u f
+  ∃ f : Tree.Prepare, ∀ s u, Seeded seed p l s → Loaded l q s u → Triples l q u f
 
 /-- The mask and six words of frame j's triple in u. -/
 def bodyOf (u : MachineState) (l : Layer) (j : Nat) : Fin 8 × (Fin 6 → Uniform2752.JoinPackets.PacketWord) :=
@@ -92,14 +92,14 @@ def bodyOf (u : MachineState) (l : Layer) (j : Nat) : Fin 8 × (Fin 6 → Unifor
     ![u.getMem x,u.getMem (x+8),u.getMem (x+24),u.getMem (x+32),u.getMem (x+48),u.getMem (x+56)])
 
 def canon (seed : BitVec 128) (q : Hash) (p : Place) (l : Layer) : Tree.Prepare :=
-  if h : ∃ s u, Seeded seed p l s ∧ LeafLoaded l q s u then
+  if h : ∃ s u, Seeded seed p l s ∧ Loaded l q s u then
     fun _ j => bodyOf (Classical.choose (Classical.choose_spec h)) l j
   else fun _ _ => (0,fun _ => 0)
 
 theorem leafFunction (det : LeafDet seed q p l) (flags : LeafFlags seed q p l) :
     LeafFunction seed q p l := by
   refine ⟨canon seed q p l,fun s u entry out j lo hi => ?_⟩
-  have h : ∃ s u, Seeded seed p l s ∧ LeafLoaded l q s u := ⟨s,u,entry,out⟩
+  have h : ∃ s u, Seeded seed p l s ∧ Loaded l q s u := ⟨s,u,entry,out⟩
   have spec := Classical.choose_spec (Classical.choose_spec h)
   have same := det s u _ _ entry out spec.1 spec.2 j lo hi
   have fl := flags s u entry out j lo hi

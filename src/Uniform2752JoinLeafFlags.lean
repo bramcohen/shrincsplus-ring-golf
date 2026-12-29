@@ -171,7 +171,7 @@ theorem Batch.bits (q : Batch l h seed tree g i s t) (i' : Nat) (lo : i ≤ i')
       exact r.bits j hj
     · exact ih (by omega)
 
-theorem All.CutJ.bits (c : CutJ l h tree s t g) (i : Nat) (hi : i < size l g) (j : Nat)
+theorem All.Cut.bits (c : Cut l h tree s t g) (i : Nat) (hi : i < size l g) (j : Nat)
     (hj : j ∈ [2,5,8]) :
     (t.getMem (triples (12*g+i) + BitVec.ofNat 64 (8*j))).toNat < 2 := by
   have j9 : j < 9 := by
@@ -186,7 +186,7 @@ theorem All.CutJ.bits (c : CutJ l h tree s t g) (i : Nat) (hi : i < size l g) (j
 
 #print axioms det
 #print axioms turn_bit
-#print axioms All.CutJ.bits
+#print axioms All.Cut.bits
 end Alias29.U2752.LowerLeaf
 
 namespace Alias29.U2752.Signer.Scan.Attached.Route.LowerCall
@@ -202,7 +202,7 @@ theorem leaf_small {l : Layer} {j : Nat} (lo : LowerFrames.count l/2 ≤ j)
     (hi : j < LowerFrames.count l) : leaf (layer l) j < LowerLeaf.count l := by
   have c := JoinSweep.layer_count l
   have sz := sizes (layer l)
-  have le : leaves (layer l) ≤ LowerLeaf.count l := by cases l <;> decide
+  have le : Uniform2752.JoinHeap.leaves (layer l) ≤ LowerLeaf.count l := by cases l <;> decide
   unfold leaf
   split <;> omega
 
@@ -224,7 +224,7 @@ theorem leafFlags (seed : BitVec 128) (q : Hash) (p : Place) (l : Layer) :
   have bit (o : Nat) (ho : o ∈ [2,5,8]) :
       (u.getMem (JoinSweep.tripleBase l j + BitVec.ofNat 64 (8*o))).toNat ≤ 1 := by
     rw [base]
-    have := LowerLeaf.All.CutJ.bits cut (f%12) hs o ho
+    have := LowerLeaf.All.Cut.bits cut (f%12) hs o ho
     omega
   simp only [List.mem_cons, List.not_mem_nil, or_false] at ha
   rcases ha with rfl|rfl|rfl

@@ -16,7 +16,7 @@ variable {A : Word → Prop} {old : MachineState} {p : Place} {n b : Nat} {q : H
 
 /-- The budget of each lower call: its visit price at the seed's recipe. -/
 noncomputable def recipeBudget (seed : BitVec 128) (q : Hash) (p : Place) (l : Layer) : Nat :=
-  visitPrice (recipe seed) (LowerLeaf.All.blocksJ l) l q p 0
+  visitPrice (recipe seed) (LowerLeaf.All.blocks l) l q p 0
 
 theorem calls_recipe (key : old.getMem 24 ++ old.getMem 16 = seed)
     (ok : ∀ x, A x → LowerCall.Safe x) (covers : ∀ x, CountCell x → A x)
