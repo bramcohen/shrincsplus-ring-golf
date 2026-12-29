@@ -73,6 +73,10 @@ private theorem records (done : FixedFrom n u t) (data : List.Forall₂ (Record 
     exact .cons (high_record done head (entries _ (List.mem_cons_self ..)))
       (ih fun v hv => entries v (List.mem_cons_of_mem _ hv))
 
+theorem fixed_contents (data : Contents u q ps d xs) (done : FixedFrom n u t)
+    (start : n+8 ≤ q.toNat) (entries : ∀ w ∈ ps, Room n w) : Contents t q ps d xs :=
+  ⟨links done data.chain start entries,records done data.labels entries⟩
+
 theorem Routed.after_call (go : Routed z s u b y x ps d xs)
     (entries : ∀ w ∈ ps, Room n w) (done : FixedFrom n u t)
     (node : t.getReg .x4 = u.getReg .x4)
