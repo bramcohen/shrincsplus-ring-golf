@@ -602,19 +602,107 @@ Let `z := ownerStart v r a p t_0`. We prove `PairedStop h s_ring z 700000000`
        Applying **`Attached.Route.Records.paired_selected`** (`src/SignLogOwnerSelectedStop2752.lean:35`,
        **already proved**!) yields **`PairedStop h s_ring z 700000000`** (`Or.inl`, `Typed t_phys ∧ Typed t_mod`)!
 
-3. **Step budget check (`≤ 700,000,000`):**
-   - Ring + `LogMenu.clear` + initial setup: `≤ 33,688,579` steps (`1 + 33,688,579 = 33,688,580` on model).
-   - Menu root hashes (`≤ 64 * 45 = 2,880` roots) + Wagner frame scans/appends (`< 25,000,000` steps,
-     bounded by the existing owner menu ordinary work budget in `688,266,438` cycles,
-     `src/SignLogCapCountRows2752.lean:94`).
-   - Offer loop (`slots ≤ 1,150,000`): just as in `SignLogIndexedOffers2752.lean:65` (`loop_steps`),
-     each non-draw offer takes `39 + 73 + 15 = 127 ≤ 207` steps, and at most `14` draw hits
-     take `≤ 12,265` steps each (`14 * 12,265 = 171,710` reserve)! Thus `≤ 1,150,000` offers
-     cost at most `207 * 1,150,000 + 171,710 = 238,221,710` steps!
+3. **Step budget check (`≤ 700,000,000`, detailed in §5.3 below):**
+   - Ring + `LogMenu.clear` + initial setup (`TargetStages.paid_search`):
+     `≤ 33,688,579` steps on physical (`1 + 33,688,579 = 33,688,580` on model).
+   - Leaf `OwnerMenu` calls + Wagner frame scans/appends (all non-offer heap traversal):
+     for `caps (height p) = [0, c_1, …, c_h]` (`h ∈ {4, 5, 6}`, `src/SignLogOwnerRows2752.lean:15`),
+     write `H_h = 2 c_1 = 24,500`, `C_h = ∑_{l=1}^h 2^l c_l`, `L_h = 2^h c_h`, and
+     `P'_h = ∑_{l=2}^h 2^{l-1} c_l^2`. By Lemma 5.2 (§5.3), non-offer menu and Wagner
+     traversal takes at most
+     `W_step(h) := 1,485 · L_h + 11 · P'_h + 2,568 · H_h + 166 · C_h + 744 ≤ 342,142,288`
+     RISC-V steps (attained at `h = 4`; `322,906,992` at `h = 5`; `334,636,672` at `h = 6`),
+     and under the coarser cycle-level coefficients of `SignLogOwnerRow2752` (§5.3) at most
+     `2,679 · L_h + 11 · P'_h + 2,560 · H_h + 766 · C_h ≤ 388,735,704` steps (`≤ 403,103,464`
+     even maximizing `L_h`, `P'_h`, `C_h` independently across `h`).
+   - Root nonempty scan + offer callback loop (`slots ≤ 1,150,000`):
+     walking from `(height p).seek` (or child `resume`) through `both_scans` (`≤ 14` steps)
+     and operand orientation (`≤ 20` steps) to `(caller p).base` takes `≤ 1 + 19 + 14 + 20 = 54 ≤ 59`
+     steps, and each non-draw callback (`OwnerPass.Ready.total`, `src/SignLogOwnerBody2752.lean:51`)
+     takes `39 + 1 + 73 + 15 = 128` steps (`59 + 128 = 187 ≤ 207` steps per non-draw offer),
+     while the at most `14` draw hits (`13` screen/veto refusals + `1` winning selection or
+     `14`th-draw `status = 4` cut) add `≤ 14 × 12,265 = 171,710` callback steps
+     (`59 + 12,265 < 207 + 12,265`), totaling at most
+     `207 × 1,150,000 + 171,710 = 238,221,710` steps.
    - Post-selection `Typed` opening + `Pack.strip` + `TailCode`: `84,845` steps
-     (or `4` steps on `RetryCut`).
-   - Total owner steps: `33,688,580 + 25,000,000 + 238,221,710 + 84,845 < 297,000,000 ≤ 700,000,000`
-     (leaving `> 400,000,000` steps and `> 6.6 × 10^{10}` `CYCLE_LIMIT` slack).
+     (`≤ 84,945` cycles, `src/SignLogOwnerCycles2752.lean:50`; or `4` steps on `RetryCut`).
+   - **Total owner steps:**
+     `33,688,580 + 342,142,288 + 238,221,710 + 84,845 = 614,137,423 ≤ 700,000,000`
+     (`85,862,577` steps of slack; or `≤ 675,098,599 ≤ 700,000,000` under the componentwise-maximized
+     cycle coefficients, and `≤ 691,012,668 ≤ 700,000,000` directly from `SignLogOwnerRow2752.owner_row`,
+     see §5.3).
+
+### 5.3 Addendum: Closed-form Wagner/menu bound over `caps h` and `owner_row` comparison
+
+*(Clarification replacing the earlier `< 25,000,000` placeholder and `688,266,438` citation in §5.2 step 3.)*
+In `src/SignLogCapCountRows2752.lean:98` and `src/SignLogOwnerRow2752.lean:33`, `688,266,438`
+is **not** a menu-only bound: it is the **whole-owner** residual ordinary-cycle allowance
+(`45,051,910` ring `+ 13,504 × 2,630` menu `+ searchOrdinary` [`603,699,008`, including
+`206 × 1,150,000` offer ordinary cycles] `+ 4,000,000` exit = `688,266,438`), paired with
+`2,746,229` hash blocks (`807,293` ring `+ 13,504 × 49` menu `+ 2 × 63,620 + 1,150,000` search).
+Adding `688,266,438` on top of separate ring and offer terms double-counts both and exceeds
+`700,000,000`, whereas `< 25,000,000` omits the deeper level-`2..h` quadratic scans (`11 P'_h`).
+Both routes below give exact bounds strictly inside `700,000,000`:
+
+1. **Lemma 5.2 (Closed-form RISC-V step bound over `caps h`):**
+   For `h = height p ∈ {.four, .five, .six}`, `caps h = [0, c_1, …, c_h]`
+   (`src/SignLogOwnerRows2752.lean:15`) installs capacities:
+
+   | `h` | `[c_1, …, c_h]` | `H_h = 2 c_1` | `C_h = ∑_{l=1}^h 2^l c_l` | `L_h = 2^h c_h` | `P'_h = ∑_{l=2}^h 2^{l-1} c_l^2` | `W_step(h)` |
+   | --- | --- | ---: | ---: | ---: | ---: | ---: |
+   | `4` | `[12250, 2640, 1250, 616]` | `24,500` | `54,916` | `9,856` | `23,224,848` | `342,142,288` |
+   | `5` | `[12250, 2640, 1250, 162, 274]` | `24,500` | `56,420` | `8,768` | `21,600,368` | `322,906,992` |
+   | `6` | `[12250, 2640, 1250, 162, 77, 211]` | `24,500` | `63,620` | `13,504` | `21,918,688` | `334,636,672` |
+
+   Every non-offer instruction between `(height p).seek` and `PairedStop` partitions into four
+   disjoint closed-form charges:
+   * **Leaf `OwnerMenu` calls (`≤ 1,485 · L_h` steps, excluding the `7 n` leaf twin loop charged in `P'_h`):**
+     `Active.tip` enters `OwnerMenu.run` (`src/OwnerMenu2752.lean:128`) only when `END < LIMIT`,
+     and `OwnerTip.finish` advances `END` by `32`, so at most `L_h` calls occur. Each call runs
+     `OwnerTip.prepare` (`7` steps), `Menu.call_walk` (`src/SignMenuRun2752.lean:288`:
+     `7` entry `+ 2 × (11 + 693 + 5)` cold-half walks `+ 23` `root_packet_walk` `+ 1` `ECALL`
+     `+ 20` `answer_walk` `≤ 1,469` steps, since each `MenuMiss.fill` [`src/SignMenuMiss2752.lean:662`]
+     uses `75` glue steps `+ 3` `MenuChain` runs of degree `d ≤ 7` at `7 + 27·7 + 3 + 8 = 207`
+     steps each [`src/MenuChainRun2752.lean:199`]), and `OwnerTip.finish` fixed steps
+     (`3` `init` `+ 2` `search_bound` base `+ 3` `exitCost` `= 8 ≤ 9` steps,
+     `src/OwnerTip2752.lean:123`), totaling `7 + 1,469 + 9 = 1,485` steps per leaf
+     (and `≤ 49 + 2,630 = 2,679` cycles/steps in `SignLogOwnerRow2752.menus`).
+   * **Deeper partner and twin loops at levels `l = 2..h` (`≤ 11 · P'_h` steps):**
+     - *Partner scans at inner parent `j` of level-`l` siblings (`2^{l-1}` parents, draws `0 ≤ n < 2 c_l`):*
+       By `Lazy.Result.cost` (`src/SignOwnerLazyWalk.lean:133`), each scan chunk from cursor `k`
+       to `k'` costs `≤ 4 (k' - k)` loop steps (plus `+9` on a hit or `+5` on empty advance,
+       charged linearly in `C_h`), telescoping over draw `n` to `4 · count n = 4 ⌈n/2⌉` steps;
+       summing over `0 ≤ n < 2 c_l` gives `∑_{n=0}^{2 c_l - 1} 4 ⌈n/2⌉ = 4 c_l^2` per sibling pair,
+       hence `4 P'_h` steps.
+     - *Twin scans at level-`l` frames (`l ∈ 2..h`):*
+       Neither `OwnerMatched.Inserted` (`l < h`, `cost ≤ 7 n + 65`, `src/SignOwnerHeapInsert.lean:105`)
+       nor `OwnerTip.finish` (`l = h`, `cost ≤ 7 n + 9`, `src/OwnerTip2752.lean:123`) aborts on a
+       deeper twin (they set `x26 = 1` and advance `END`), so `n` takes each value `0 ≤ n < c_l`
+       at most once per frame; across both siblings, `2 ∑_{n=0}^{c_l - 1} 7 n = 7 c_l (c_l - 1) < 7 c_l^2`,
+       giving `< 7 P'_h` steps, and `(4 + 7) P'_h = 11 P'_h` combined.
+   * **Root-child indexed bucket appends (`l = 1`, `≤ 2,568 · H_h` steps):**
+     `both_appends` (`src/SignLogOwnerPairedSites2752.lean:19`) costs `≤ 2,568` steps per call
+     and is entered only when `END < LIMIT` at root child `j ∈ {2, 3}`. Every `Accept` advances
+     `END` by `32`, and at most one call takes `¬ Accept → h.miss` (terminating the visit while
+     still consuming an unallocated slot `c(2) + c(3) < H_h`). Hence `both_appends` runs at most
+     `H_h = 2 c_1 = 24,500` times: `2,568 × 24,500 = 62,916,000` steps.
+   * **Linear frame control, descents, inner joins, and empty scans (`≤ 166 · C_h + 744` steps):**
+     Each committed nonroot slot (`≤ C_h`) pays at most `18 + 6 = 24` descent/tip-test steps
+     (`Active.descend`, `Active.tip`, `src/SignOwnerHeapSeek.lean:44`, `src/SignOwnerHeapMenu.lean:34`),
+     at most `34 + 66 = 100` inner-match and `OwnerMatched` hash/commit fixed steps (`l < h`),
+     and at most `16 + 14 + 12 = 42` parent-resume and empty-scan advance steps (`24 + 100 + 42 = 166`),
+     while the single unfinished root-to-leaf chain (`≤ h ≤ 6` open frames before `Active.full`
+     [`4 + 1` steps], `¬ Accept`, `status = 4`, or selection) adds `≤ 6 × 124 = 744` steps.
+
+   Summing gives `W_step(h) ≤ 342,142,288` and total visit steps `≤ 614,137,423 ≤ 700,000,000`.
+
+2. **Direct whole-owner row bound (`SignLogOwnerRow2752.owner_row`):**
+   Alternatively, once the four segment hypotheses (`ring`, `menus`, `seek`, `retry`) of
+   `owner_row` (`src/SignLogOwnerRow2752.lean:25–33`, `docs/reduction/SignLogOwnerCycles2752.md`,
+   `docs/reduction/Uniform2754WorkerThreeLogTermination2752.md` §4) are instantiated, every
+   `ECALL` hash block is `1` interpreter step and every ordinary instruction costs `≥ 1` cycle,
+   so the entire owner execution from `0x69cc` (`1` step after `owner_jump`) uses at most
+   `1 + 2,746,229 + 688,266,438 = 691,012,668 ≤ 700,000,000` steps (`8,987,332` steps of slack).
 
 ---
 
@@ -698,8 +786,9 @@ To keep peak memory low and single-file elaboration fast (`< 30 s` per file, zer
 5. **`src/SignLogOwnerLockstep2752.lean` (~140 lines):**
    Compose `TargetStages.paid_search` (`127e2c0807`) with `both_scans`, `both_appends`,
    `OwnerPass.Ready.total` (`127e2c0807`), `OwnerInputs.sources`, and `Records.paired_selected`
-   with the `207 * slots + 171,710` draw-reserve step bound to prove
-   `PairedStop h s_ring (ownerStart v r a p t_0) 700000000` (§5.2).
+   with the closed-form `caps (height p)` step bound `W_step(h) ≤ 342,142,288` (or `owner_row`
+   `691,012,668`, §5.2–5.3) and `207 * slots + 171,710` offer-loop bound to prove
+   `PairedStop h s_ring (ownerStart v r a p t_0) 700,000,000` (§5.2).
 6. **`src/SignLogFailureCounts2752.lean` (~90 lines):**
    Define `After2`, `After1`, `After0` (§5.1), prove Lemma 5.1 (`unique_end` launch recovery
    at `w`), and prove `HasCounts (runPrefix h w f).1` across all four stages (§6.1).
