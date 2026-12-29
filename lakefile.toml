@@ -2668,6 +2668,7 @@ globs = [
   "HT3LiveThirdExitFinish",
   "HT3LiveThirdExitFrame",
   "HT3LiveThirdExitMode",
+  "HT3LiveThirdExitParent",
   "HT3LiveThirdExitParentRead",
   "HT3LiveThirdExitStart",
   "HT3LiveThirdFrameWord",
