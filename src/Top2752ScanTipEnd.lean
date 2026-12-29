@@ -16,7 +16,8 @@ x6 = frame 1, x7 = 1, `Static s j`, the OUT word of frame `j` equal to `outAt j`
 (`loc b 141`) with x4 = frame `j - 1` and x7 = 1. COMPLETE of frame `j` is the list end, USED is
 `outAt j + 4·|lone|`, and the pointer list at `outAt j` holds the slot addresses of the lone entries
 in order. Every other dword is kept except the frame's COMPLETE/USED dwords and the 20 bytes of
-the pointer list.
+the pointer list. `tip_end_layout` additionally preserves OUT, the low half of the
+word containing USED.
 -/
 
 namespace Alias29.U2752.Top.Mem
@@ -118,7 +119,7 @@ theorem seek_pc (b : Word) : TopBatch.seek (TopCombine.loc b 300) = TopCombine.l
     BitVec.sub_eq_add_neg, BitVec.add_assoc]
   exact congrArg (b + ·) (by decide)
 
-theorem tip_end (c : HT3.Matched.Blocks im b) {s : MachineState} {j : Nat} {es : List Ent}
+theorem tip_end_layout (c : HT3.Matched.Blocks im b) {s : MachineState} {j : Nat} {es : List Ent}
     (hj : 412 ≤ j) (hj' : j < 824) (pc : s.pc = TopCombine.loc b 300)
     (p4 : s.getReg .x4 = addr j) (p6 : s.getReg .x6 = addr 1) (p7 : s.getReg .x7 = 1)
     (st : Static s j) (out : half s (frameAt j 48) 0 = outAt j)
@@ -127,6 +128,7 @@ theorem tip_end (c : HT3.Matched.Blocks im b) {s : MachineState} {j : Nat} {es :
       t.getReg .x4 = addr (j - 1) ∧ t.getReg .x7 = 1 ∧
       RegsPreserved [.x4, .x7, .x8, .x9, .x13, .x14, .x15] s t ∧
       TopBatch.read t (0x92000 + 64 * j + 44) = (lists j).toNat + 32 * 5 ∧
+      half t (frameAt j 48) 0 = outAt j ∧
       TopBatch.read t (0x92000 + 64 * j + 52) = outAt j + 4 * (loneB es (List.range 5)).length ∧
       TopBatch.Output t (outAt j) ((loneB es (List.range 5)).map fun i => (lists j).toNat + 32 * i) ∧
       (∀ z : Word, (z.toNat + 8 ≤ 0x92000 + 64 * j + 44 ∨ 0x92000 + 64 * j + 56 ≤ z.toNat) →
@@ -165,16 +167,39 @@ theorem tip_end (c : HT3.Matched.Blocks im b) {s : MachineState} {j : Nat} {es :
   have surv := survivors_lone len flags
   have slen := TopBatch.survivors_length (TopBatch.tipItems s (lists j).toNat 5)
   rw [TopBatch.item_count] at slen
-  refine ⟨t, _, run, ?_, ?_, ?_, ?_, fin.regs, fin.complete, ?_, ?_, ?_⟩
+  refine ⟨t, _, run, ?_, ?_, ?_, ?_, fin.regs, fin.complete, ?_, ?_, ?_, ?_⟩
   · unfold TopBatch.tipCost TopBatch.endCost; split <;> omega
   · rw [fin.pc, if_neg nr, seek_pc]
   · rw [fin.cursor, next]
   · rw [fin.mode, if_neg nr]
+  · have kept := fin.words (0x92000 + 64 * j + 48) ⟨by omega, by omega⟩ (by omega)
+      (by omega) (.inl (by omega))
+    have prev := rd 48 0 (by omega) rfl (by omega)
+    have curr := read_frame t hj' (show 48 < 64 by decide) rfl 0 (by decide)
+    exact curr.symm.trans (kept.trans (prev.trans out))
   · rw [fin.used, surv, List.length_map]
   · rw [← surv]; exact fin.data
   · intro z h1 h2; exact fin.mem z h1 h2
 
+theorem tip_end (c : HT3.Matched.Blocks im b) {s : MachineState} {j : Nat} {es : List Ent}
+    (hj : 412 ≤ j) (hj' : j < 824) (pc : s.pc = TopCombine.loc b 300)
+    (p4 : s.getReg .x4 = addr j) (p6 : s.getReg .x6 = addr 1) (p7 : s.getReg .x7 = 1)
+    (st : Static s j) (out : half s (frameAt j 48) 0 = outAt j)
+    (node : Node s j es tipLR 5) (len : es.length = 5) :
+    ∃ t n, Steps im s n n t ∧ n ≤ 86 ∧ t.pc = TopCombine.loc b 141 ∧
+      t.getReg .x4 = addr (j - 1) ∧ t.getReg .x7 = 1 ∧
+      RegsPreserved [.x4, .x7, .x8, .x9, .x13, .x14, .x15] s t ∧
+      TopBatch.read t (0x92000 + 64 * j + 44) = (lists j).toNat + 32 * 5 ∧
+      TopBatch.read t (0x92000 + 64 * j + 52) = outAt j + 4 * (loneB es (List.range 5)).length ∧
+      TopBatch.Output t (outAt j) ((loneB es (List.range 5)).map fun i => (lists j).toNat + 32 * i) ∧
+      (∀ z : Word, (z.toNat + 8 ≤ 0x92000 + 64 * j + 44 ∨ 0x92000 + 64 * j + 56 ≤ z.toNat) →
+        (z.toNat + 8 ≤ outAt j ∨ outAt j + 20 ≤ z.toNat) → t.getMem z = s.getMem z) := by
+  obtain ⟨t, n, run, steps, pc', frame, mode, regs, complete, -, used, data, mem⟩ :=
+    tip_end_layout c hj hj' pc p4 p6 p7 st out node len
+  exact ⟨t, n, run, steps, pc', frame, mode, regs, complete, used, data, mem⟩
+
 #print axioms survivors_lone
+#print axioms tip_end_layout
 #print axioms tip_end
 
 end Alias29.U2752.Top.Mem
