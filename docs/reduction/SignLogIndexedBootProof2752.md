@@ -60,21 +60,23 @@ payment comparison.
 
 Fix the key, message and hash. Suppose the abstract root is the pair p.
 The top correspondence must supply a return state t with nonzero x10,
-the same pair in the two selected records, a caller frame from entry
+the same pair in the two selected records, the buffer equality BootSpan from entry
 and the top postcondition for the mark of p. It must also give a path
 from the tree entry to t with the ordered queries of the abstract root.
 An existential postcondition allowing rejection alone cannot establish
 these premises.
 
 Apply the hit field at nonzero x10. It identifies the returned tree and
-provides the chosen records, zero log and seed words. The caller frame
-gives the buffer interval by its low-span projection. For each query of
+provides the chosen records, zero log and seed words. The interval
+[0x70010,0x710e0) lies in the unchanged region [0x6210,0x80000) of
+Front in SignLogHT3LeafSeek2752.md. Pass its restriction directly to
+Returned. This permits changes in the leaf scratch. For each query of
 the path, membership in the root calls implies membership in the root
 footprint, and the root common-query theorem applies. Use the independent
 fixed-segment price to bound this very path. Its two prefix projections
 now have the same length and query list required by the boot proof.
 
-The conversion uses one path price, one caller-frame projection, and
+The conversion uses one path price, one buffer equality, and
 two footprint lemmas. It does not unfold the search, the heap, the
 fixed-segment induction or the hash function. Keep the path price
 outside the conversion so the same statement accepts a shorter direct
