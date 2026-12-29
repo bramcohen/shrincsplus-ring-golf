@@ -4454,6 +4454,8 @@ globs = [
   "SignLogRetryHandoff2752",
   "SignLogRetryProgress2752",
   "SignLogRetryRoute2752",
+  "SignLogReveal2752",
+  "SignLogRevealWindow2752",
   "SignLogRoute2752",
   "SignLogRowCarry2752",
   "SignLogRowCertificate2752",
