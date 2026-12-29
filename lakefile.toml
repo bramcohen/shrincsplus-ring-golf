@@ -4395,6 +4395,7 @@ globs = [
   "SignLogAppend2752",
   "SignLogAttached2752",
   "SignLogCapPotential2752",
+  "SignLogCapStop2752",
   "SignLogHT3OutputBit",
   "SignLogHT3OutputCounter",
   "SignLogHT3OutputPaid",
