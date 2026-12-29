@@ -52,9 +52,9 @@ theorem tariffNum_eq (D a on L masks : ℕ) (B : Tickets) (P T : Prices)
             sleepy (T j) (L+(a-i)+(on-j)) (z+(a-i)+(on-j)) y := by
   rw [tariffNum, dots_eq _ _ _ hz]
   have eq (x : ℕ) (_ : 0 ≤ x) (hx : x ≤ 0+L) :
-      column D a on L masks B P T x =
+      RetainPacked2752.Products.column D a on L masks B P T x =
         ∑ v ∈ range masks, maskDot D a on B P T v x := by
-    rw [column, add_eq]
+    rw [RetainPacked2752.Products.column, add_eq]
     apply sum_congr rfl
     intro v _
     rw [corr_eq _ _ _ _ _ (by omega), front_dot]
