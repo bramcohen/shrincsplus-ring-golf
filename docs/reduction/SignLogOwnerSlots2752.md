@@ -42,3 +42,13 @@ The resulting typed return uses the checked instruction windows of
 SignLogOwnerReturn2752. The uniform bound through the pending halt
 is 84,845 steps, or 84,846 including the halt. It applies only after
 selection and supplies no bound for the earlier search.
+
+## Agreement on the owner descent
+
+Compare only the entries reached by the physical offer. At most six
+pairs contribute. The initial pair is in registers 17 and 18. Each
+step chooses the same side from the same row bit. Equality of the
+packed child pointers at offset 16 therefore propagates pair equality
+down to bit zero. The two sibling limbs at offsets 0 and 8 determine
+the label for the path slot. Their equality transfers the physical
+bound to that slot. This comparison leaves unrelated menu entries free.
