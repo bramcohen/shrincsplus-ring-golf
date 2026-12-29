@@ -121,14 +121,17 @@ the tip branch in 645 steps. `tips_loop` extends to five, and
 USED and transfer to P−1. Range membership gives the index and size
 bounds after filtering.
 
-**New.** Strengthen `TipDone`. Retain COMPLETE = A + 160 returned by
-`tip_end`, and expose OUT = D through `finish_tip`'s
-`FinishedTip.words` at B+48. The coarse memory exception in `TipDone`
-covers both fields. Induct on `tipsB` to keep the input prefix through
-every append and attach this with `SimRun.inv`. Keep the one-block
-charge per appended tip through the loop. This establishes the new
-`Kid` and completion clauses at P, with the other nodes transported
-as above.
+**Proved.** [tip_batch_counted](../../src/Top2752ScanTipBatch.lean)
+keeps `TipDone`, `Fair`, COMPLETE = A + 160 and OUT = D. It charges
+exactly 5 − |es| compression blocks for a tip with |es| old entries.
+[tips_loop_counted](../../src/Top2752ScanTips.lean) counts one block
+per remaining draw. [tip_end_layout](../../src/Top2752ScanTipEnd.lean)
+uses `FinishedTip.words` at B+48 to retain OUT while USED changes in
+the other half of the word. Finishing the list adds no blocks.
+
+**New.** Combine these fields with the input-prefix invariant and the
+filtered pointers to establish `Kid` and the completion clauses at P,
+transporting the other nodes as above.
 
 ### Joins, 411 down to 2
 

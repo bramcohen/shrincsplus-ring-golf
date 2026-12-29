@@ -16,6 +16,7 @@ Statement (`tips_loop`). At tip `j` (`412 ≤ j < 824`), from seek with x4 = fra
 `tipsB T j m es` within `111·m + 4` steps, with a `Fair` cost. It ends at `full` (`loc b 300`)
 with x4 = frame `j`, x7 = 1, `Env t T j`, the five entries represented, the registers outside
 `visitRegs` kept and every word outside `Writes j 5` kept.
+`tips_loop_counted` also records that the remaining `m` draws cost exactly `m` blocks.
 -/
 
 namespace Alias29.U2752.Top.Mem
@@ -99,15 +100,15 @@ theorem writes_static {j c i off : Nat} (hj : j < 824) (hi : i < 824) (ho : off 
 theorem dest1 (b : Word) : HT3.Matched.destination b 1 = TopCombine.loc b 141 := by
   unfold HT3.Matched.destination; simp
 
-theorem tips_loop (c : HT3.Matched.Blocks im b) (T : Leaves) {j : Nat} (hj : 412 ≤ j)
+theorem tips_loop_counted (c : HT3.Matched.Blocks im b) (T : Leaves) {j : Nat} (hj : 412 ≤ j)
     (hj' : j < 824) :
     ∀ (m : Nat) (s : MachineState) (es : List Ent), es.length + m = 5 →
       s.pc = TopCombine.loc b 141 → s.getReg .x4 = addr j → s.getReg .x7 = 1 → Env s T j →
       Node s j es tipLR 5 →
       SimRun im s (tipsB T j m es) (111 * m + 4) (fun t es' c =>
-        t.pc = TopCombine.loc b 300 ∧ t.getReg .x4 = addr j ∧ t.getReg .x7 = 1 ∧ Env t T j ∧
-        Node t j es' tipLR 5 ∧ es'.length = 5 ∧ RegsPreserved visitRegs s t ∧
-        (∀ p, ¬ Writes j 5 p → t.getMem p = s.getMem p) ∧ Fair c)
+        (t.pc = TopCombine.loc b 300 ∧ t.getReg .x4 = addr j ∧ t.getReg .x7 = 1 ∧ Env t T j ∧
+          Node t j es' tipLR 5 ∧ es'.length = 5 ∧ RegsPreserved visitRegs s t ∧
+          (∀ p, ¬ Writes j 5 p → t.getMem p = s.getMem p) ∧ Fair c) ∧ c.blocks = m)
   | 0, s, es, len, pc, p4, p7, env, node => by
     obtain ⟨L1, L3⟩ := bounds j hj'
     rw [cap_tip hj] at L3
@@ -119,19 +120,19 @@ theorem tips_loop (c : HT3.Matched.Blocks im b) (T : Leaves) {j : Nat} (hj : 412
       fun r hr => k.regs r (fun h => hr (List.mem_append_right _ h))
     refine (SimRun.of_steps_val _ run).conseq (by omega) ?_
     rintro u es' cost ⟨rfl, rfl, rfl⟩ -
-    exact ⟨tpc.trans (full_pc b), t4, (k.regs .x7 (by decide)).trans p7,
+    exact ⟨⟨tpc.trans (full_pc b), t4, (k.regs .x7 (by decide)).trans p7,
       env.keep le_rfl (RegsPreserved.ports regs ports_visit) (fun p _ _ => m0 p) (fun _ _ _ _ _ _ => m0 _)
         ((m0 _).trans env.tree),
-      node_congr (fun p _ => m0 p) node, by omega, regs, fun p _ => m0 p, fair_steps run⟩
+      node_congr (fun p _ => m0 p) node, by omega, regs, fun p _ => m0 p, fair_steps run⟩, rfl⟩
   | m + 1, s, es, len, pc, p4, p7, env, node => by
     have run := tip_any c T hj hj' pc p4 env.root p7 env.ports node (by omega)
       (env.statics j (by omega) le_rfl hj') (env.statics (j / 2) (by omega) (by omega) (by omega))
       (env.leaves j hj hj') env.tree
     show SimRun im s (tipP T j es.length >>= fun e => tipsB T j m (es ++ [e])) _ _
     refine (SimRun.bind run (P₂ := fun _ _ _ t es' c =>
-        t.pc = TopCombine.loc b 300 ∧ t.getReg .x4 = addr j ∧ t.getReg .x7 = 1 ∧ Env t T j ∧
-        Node t j es' tipLR 5 ∧ es'.length = 5 ∧ RegsPreserved visitRegs s t ∧
-        (∀ p, ¬ Writes j 5 p → t.getMem p = s.getMem p) ∧ Fair c)
+        (t.pc = TopCombine.loc b 300 ∧ t.getReg .x4 = addr j ∧ t.getReg .x7 = 1 ∧ Env t T j ∧
+          Node t j es' tipLR 5 ∧ es'.length = 5 ∧ RegsPreserved visitRegs s t ∧
+          (∀ p, ¬ Writes j 5 p → t.getMem p = s.getMem p) ∧ Fair c) ∧ c.blocks = m)
       (m₂ := 111 * m + 4) ?_).conseq (by omega) ?_
     · rintro t e c₁ ⟨tpc, ins, -⟩ -
       have regs : RegsPreserved visitRegs s t :=
@@ -139,19 +140,35 @@ theorem tips_loop (c : HT3.Matched.Blocks im b) (T : Leaves) {j : Nat} (hj : 412
       have envT : Env t T j := env.keep le_rfl (RegsPreserved.ports regs ports_visit)
         (fun p lo hi => ins.mem p (writes_low hj' lo hi))
         (fun i _ _ hi off ho => ins.mem _ (writes_static hj' hi ho)) (ins.tree.trans env.tree)
-      refine (tips_loop c T hj hj' m t (es ++ [e]) (by simp; omega) (tpc.trans (dest1 b))
+      refine (tips_loop_counted c T hj hj' m t (es ++ [e]) (by simp; omega) (tpc.trans (dest1 b))
         ins.frame ((ins.regs .x7 (by decide)).trans p7) envT ins.node).conseq le_rfl ?_
-      rintro u es' c₂ ⟨upc, u4, u7, envU, nodeU, lenU, regsU, memU, fU⟩ -
-      exact ⟨upc, u4, u7, envU, nodeU, lenU, fun r hr => (regsU r hr).trans (regs r hr),
-        fun p hp => (memU p hp).trans (ins.mem p hp), fU⟩
-    · rintro u es' cost ⟨t, e, c₁, c₂, ⟨-, -, kk, hk, ce⟩, -, ⟨a1, a2, a3, a4, a5, a6, a7, a8, f2⟩,
-        -, e2⟩ -
-      refine ⟨a1, a2, a3, a4, a5, a6, a7, a8, ?_⟩
+      rintro u es' c₂ ⟨⟨upc, u4, u7, envU, nodeU, lenU, regsU, memU, fU⟩, blocks⟩ -
+      exact ⟨⟨upc, u4, u7, envU, nodeU, lenU, fun r hr => (regsU r hr).trans (regs r hr),
+        fun p hp => (memU p hp).trans (ins.mem p hp), fU⟩, blocks⟩
+    · rintro u es' cost ⟨t, e, c₁, c₂, ⟨-, -, kk, hk, ce⟩, -,
+        ⟨⟨a1, a2, a3, a4, a5, a6, a7, a8, f2⟩, blocks⟩, -, e2⟩ -
       rw [e2, ce]
+      refine ⟨⟨a1, a2, a3, a4, a5, a6, a7, a8, ?_⟩, ?_⟩
       exact Fair.add (Fair.add (fair_cost (by omega) (by omega))
         (Fair.add (fair_cost (by omega) (by omega)) (fair_cost (by omega) (by omega)))) f2
+      simp only [ExecCost.add]
+      omega
+
+theorem tips_loop (c : HT3.Matched.Blocks im b) (T : Leaves) {j : Nat} (hj : 412 ≤ j)
+    (hj' : j < 824) :
+    ∀ (m : Nat) (s : MachineState) (es : List Ent), es.length + m = 5 →
+      s.pc = TopCombine.loc b 141 → s.getReg .x4 = addr j → s.getReg .x7 = 1 → Env s T j →
+      Node s j es tipLR 5 →
+      SimRun im s (tipsB T j m es) (111 * m + 4) (fun t es' c =>
+        t.pc = TopCombine.loc b 300 ∧ t.getReg .x4 = addr j ∧ t.getReg .x7 = 1 ∧ Env t T j ∧
+        Node t j es' tipLR 5 ∧ es'.length = 5 ∧ RegsPreserved visitRegs s t ∧
+        (∀ p, ¬ Writes j 5 p → t.getMem p = s.getMem p) ∧ Fair c) := by
+  intro m s es len pc p4 p7 env node
+  exact (tips_loop_counted c T hj hj' m s es len pc p4 p7 env node).conseq le_rfl
+    fun _ _ _ h _ => h.1
 
 #print axioms Env.keep
+#print axioms tips_loop_counted
 #print axioms tips_loop
 
 end Alias29.U2752.Top.Mem
