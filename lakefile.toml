@@ -4390,6 +4390,7 @@ globs = [
   "SignLogAttached2752",
   "SignLogHT3OutputCounter",
   "SignLogHT3OutputPaid",
+  "SignLogHT3OutputPair",
   "SignLogHT3OutputRow",
   "SignLogHT3Path2752",
   "SignLogHistory2752",
