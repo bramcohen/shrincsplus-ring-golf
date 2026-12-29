@@ -60,10 +60,10 @@ theorem pairScreen (l : Layer) (pc : s.pc = rowsPC l)
   exact ⟨_,⟨le_rfl,steps,q⟩,here.trans (by cases l <;> rfl),keep,value⟩
 
 theorem screened (l : Layer) (atPC : entry.pc = entryPC l) :
-    ∃ t, Travel z entry (screeningCost l (digits entry)) (screeningCost l (digits entry)) t ∧
+    ∃ t, Travel z entry (UpperScreen.screeningCost l (digits entry)) (UpperScreen.screeningCost l (digits entry)) t ∧
       Restored entry t ∧ t.pc = if passed l (digits entry) then maskPC l + 8 else refusePC l := by
   obtain ⟨s,a,keep,ptr,last⟩ := countScreen z l atPC
-  unfold screeningCost
+  unfold UpperScreen.screeningCost
   by_cases few : countBelow l (digits entry) (UpperScreen.size l) < UpperScreen.size l - 2
   · rw [if_pos few] at last
     have bad : ¬passed l (digits entry) := fun h => (not_lt.mpr h.1) few
