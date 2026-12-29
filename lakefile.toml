@@ -4430,6 +4430,7 @@ globs = [
   "SignLogToHT22752",
   "SignLogTopBatchCode",
   "SignLogTopCallCode",
+  "SignLogTopCombineCode",
   "SignLogTopEnterCode",
   "SignLogTopExitCode",
   "SignLogTopHashCode",
