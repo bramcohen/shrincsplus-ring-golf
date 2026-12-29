@@ -2362,6 +2362,7 @@ globs = [
   "HT3LaunchRefillLoaded2752",
   "HT3LaunchRefillMatch2752",
   "HT3LaunchRefillMatchLoaded2752",
+  "HT3LaunchRefillSignerCycleLimit",
   "HT3LaunchRefillSignerStepLimit",
   "HT3LaunchRefillTable2752",
   "HT3LaunchRefillWords2752",
