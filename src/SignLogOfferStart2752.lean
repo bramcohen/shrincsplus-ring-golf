@@ -38,7 +38,8 @@ theorem installed (first : LogHeap.First l s t) : Preserved s t := by
     exact absurd hx (by unfold Safe; decide)
   · rintro rfl
     exact absurd hx (by unfold Safe; decide)
-  · have start : 0x80000 ≤ base 1 := by decide
+  · unfold LogHeap.Outside
+    have start : 0x80000 ≤ base 1 := by decide
     have finish : base (length l+1) ≤ 0xff6000 := by cases l <;> decide
     unfold Safe at hx
     omega
@@ -56,10 +57,10 @@ theorem begin_search (h : Hash) (pc : s.pc = resumePC l) (env : Environment l s)
     (zero : pad s = 0) :
     ∃ t, Span h l s t 0 (40+setupCost l) (0+(40+setupCost l)) ∧
       LogHeap.First l s t ∧ Environment l t ∧ pad t = 0 := by
-  obtain ⟨v,pre,calls,ports,_⟩ := ports_prefix h pc
+  obtain ⟨v,pre,calls,ports⟩ := ports_prefix h pc
   obtain ⟨d,lead⟩ := recover pre calls
   have bound := max_cycles lead
-  obtain ⟨t,j,c,run,le,lim,path,tr,first,_⟩ := setup_prefix h ports
+  obtain ⟨t,j,c,run,le,lim,path,tr,first⟩ := setup_prefix h ports
   have saved := first.mem 0xb2000 (by decide) (by decide) (.inr (by cases l <;> decide))
   have frame := installed first
   refine ⟨t,⟨?_,_,_,pre.trans path,calls.trans tr,by omega⟩,first,
@@ -68,7 +69,7 @@ theorem begin_search (h : Hash) (pc : s.pc = resumePC l) (env : Environment l s)
   exact (FixedSegment.steps (lead.trans run)
     (FixedSegment.next (post := fun w => w = t) rfl)).weaken le_rfl (by omega)
 
-theorem after_builder (req : Request retryExtra old decoded p n k l s)
+theorem after_builder (req : Request LogCap.extra old decoded p n k l s)
     (tab : allCounts (Bitmap.mem s)) (lead : LowerFrames.Leaf l (resultPC l) s a)
     (built : Leaf.Built l h a t) :
     t.pc = resumePC l ∧ Environment l t ∧ pad t = 0 ∧ Preserved s t := by

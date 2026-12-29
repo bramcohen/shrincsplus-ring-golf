@@ -44,7 +44,7 @@ theorem ceilings (l : Layer) :
     work l + 206 * credit l + 14*65536 = ordinary l ∧ fuel l + 1000000 < CYCLE_LIMIT := by
   cases l <;> decide +kernel
 
-theorem extra_safe (x : Word) (a : retryExtra x) : Safe x := by
+theorem extra_safe (x : Word) (a : LogCap.extra x) : Safe x := by
   rcases a with (old|rfl|rfl)|⟨i,hi,rfl⟩
   · exact safe_saved old
   · unfold Safe; decide
@@ -54,7 +54,7 @@ theorem extra_safe (x : Word) (a : retryExtra x) : Safe x := by
     omega
 
 def ResultAt (h : Hash) (p : Place) (l : Layer) (s : MachineState) :=
-  ∃ t, Span h l s t (blocks l) (ordinary l) (fuel l) ∧ Report retryExtra p l s t
+  ∃ t, Span h l s t (blocks l) (ordinary l) (fuel l) ∧ Report LogCap.extra p l s t
 
 variable {I : MachineState → Nat → Nat → Prop} {b o c d : Nat}
 

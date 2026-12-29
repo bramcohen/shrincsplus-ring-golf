@@ -1,6 +1,6 @@
 import SignLogLinear2752
 
-/-! See docs/reduction/SignLogWalk2752.md. -/
+/-! See docs/reduction/SignLogOfferEnter2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.Walk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv

@@ -1,6 +1,6 @@
 import Uniform2752KeygenLaunch
 
-/-! Prefixes of the stopped interpreter. See SignLogAgreement2752. -/
+/-! Prefixes of the stopped interpreter. See SignLogOfferLoop2752. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Issue
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
