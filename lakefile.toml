@@ -4435,6 +4435,7 @@ globs = [
   "SignLogTopSeekCode",
   "SignLogTopTwinsCode",
   "SignLogTransport2752",
+  "SignLogTreeLeafCode",
   "SignLogWrite2752",
   "SignLookupTable",
   "SignLoopTermination",
