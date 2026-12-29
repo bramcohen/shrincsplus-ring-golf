@@ -61,3 +61,23 @@ reach 380,740 cumulative HASH blocks. Signing retains 389,340 marks.
 | --- | ---: | ---: |
 | Keygen | 29,278,128 | 87,100,656 |
 | Signing | 31,228,120 | 89,051,884 |
+
+## Third HASH after the frame 64 comparison
+
+[Advanced.third](../src/HT3LaunchThirdCall.lean) identifies the query
+in this transition for both loaders. On a miss it reads pair 128 at the
+entry state. On a match it takes 39 ordinary steps to frame 521, then
+reads the fresh tip with nonce zero. The frame word for a tip precedes
+the addition of the nonce and high limbs.
+
+| Frame 64 | Third packet | Frame word | Low 12 bits of the three packets |
+| --- | --- | --- | --- |
+| Match | Tip 521 | `0x93100` | 512, 256, 256 |
+| Miss | Pair 128 | `0x10003200` | 256, 512, 512 |
+
+`Advanced.tags` combines the [first two calls](HT3LaunchAfterAppend2752.md#ordered-hash-calls)
+with this one and reads the tags on the serialized one-block queries.
+`Advanced.clean` carries a path predicate accepting both tags back
+through all three calls. As for the first two, connecting that predicate
+to the status route and proving that the route accepts the tags remain
+separate steps.
