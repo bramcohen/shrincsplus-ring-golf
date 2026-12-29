@@ -70,3 +70,13 @@ selection criterion, a hit depends only on that answer, the target
 and the veto. The two refusal counts need not agree for this
 equivalence. This proves selection at the paired callback, conditional
 on reaching both callbacks. It does not assert equal scan lengths.
+
+## Entry to the ring
+
+The normalized owner starts at the instruction after the HT0 reveal.
+The single jump from 0x20ac to 0x69cc leaves registers and memory
+unchanged. The normalized decode also supplies the height and the
+degree bounds needed by the menu. Its six salt and digest writes lie
+below the loaded tables. The three installation writes miss both
+5120 and those tables, preserving the degree and cap certificates.
+This gives the normalized ring preconditions with a one-step charge.
