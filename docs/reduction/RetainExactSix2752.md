@@ -61,3 +61,16 @@ would take its block past 3000 contributions. For an input list X and
 a split point n, concatenate the certificates for take n X and drop n X.
 Their concatenation has source X by the take-and-drop identity.
 No assumption on the split point is required for soundness.
+
+## The seventh start
+
+For the direct terminal contribution, enumerate states in order of the
+four counts and then the three tags, using the same bounds as the
+initial sum. Emit a singleton of weight equal to the stage-six prefix
+mass when that mass is positive, and the empty list otherwise. Use an
+incoming bit of false on the singleton. Evaluate it at the direct
+terminal function with the seen bit forced to false. The empty case
+contributes zero. In the singleton case, evaluation multiplies the mass
+by exactly the direct charge. Applying the concatenation identity once
+per loop gives the initial sum. This certificate is independent of the
+ordinary destinations and can be checked before their prices are known.
