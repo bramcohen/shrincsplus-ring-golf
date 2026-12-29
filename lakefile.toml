@@ -4775,6 +4775,7 @@ globs = [
   "Top2752ScanRoot",
   "Top2752ScanSeek",
   "Top2752ScanSep",
+  "Top2752ScanSkip",
   "Top2752ScanSwap",
   "Top2752ScanTape",
   "Top2752ScanTapeCalls",
