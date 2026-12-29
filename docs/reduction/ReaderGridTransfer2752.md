@@ -172,3 +172,61 @@ the physical records, their mixture, mask invariance, free fibres,
 coverage, completeness and the path estimates. Those are separate
 obligations. In particular an averaged source law alone supplies
 neither common usability nor the conditional free law of §3.
+
+## 6. Exact physical hypotheses and suppliers at f83141861
+
+Take one finite rational probability mass μ on full pre-exchange
+leaves b. All projections below are on this **one** space. Write
+[b satisfies E] for a zero-one indicator. All fibre identities are
+unnormalized, so empty fibres need no conditional choice.
+
+**CM (common mask and exterior).** There are projections e(b), j(b)
+and a probability vector p such that for every e,j
+
+    ∑ b μ(b) [e(b)=e, j(b)=j] = p(e)/M.
+
+On support, usable(F(K(b))) = U(e(b)). The private coins, service
+tape, and, on U, Δ, suffix tree and labeling are functions of e.
+The gate at b uses this Δ and secret key(j(b)). Here key(j)
+means the two-half encoding. With p(e)>0 use the matching leaves
+as completions of e,j with κ=M μ(b)/p(e). This supplies exactly
+the normalized kernels in §4.
+
+[ReaderGuards §2](ReaderGuards2752.md) supplies the intended common
+data and [ReaderMixture §3](ReaderMixture2752.md) the conditioning
+order. Both depend on actual record and row invariance. The parameters
+hΔ and hk of installedPath2752_gates cover only the gate equalities.
+I find no concrete Lean supplier of CM for the physical draw.
+
+**PM (physical mixture).** For every j, assignment g on D and coin
+prefix c₀ in the finite tape support, with τ the TS mass,
+
+    M ∑ b μ(b) [j(b)=j, T(b)|D=g, c(b)=c₀]
+      = τ(c₀) ∑ ρ ν(ρ) ∑ z [I(j,ρ,z)=g] / M^|D|.
+
+This includes unusable leaves. It is enough to sum this identity
+against R. A uniform normalized source marginal by itself does
+not specify the physical T. [ReaderMixture §§2–3](ReaderMixture2752.md)
+and [ReaderExchange §1](ReaderExchange2752.md) give the block
+argument. It depends on the record kernels of UpperLaw and the
+restoration identities listed in §2 above. raw_ev supplies the message
+substep only. I find no assembled physical PM theorem on main.
+
+**FF (free fibres).** Partition supported usable leaves by P as in
+§3, fixing j,c,N, the complement replies and the schedule as a
+function. Let w(b) be T(b) restricted to N and d(b) the suffix.
+For every class P, assignment w and suffix d of length Q−6 require
+
+    ∑ b∈P μ(b) [w(b)=w, d(b)=d]
+      = (∑ b∈P μ(b)) / M^(|N| + (Q−6)).
+
+On every such leaf T=fill_P(w(b)), and gridDest restricted to D
+is fill_P(dest A_P w(b) d(b)) restricted to D. Establish the last
+identity by §3. [ReaderMixture §§4–5](ReaderMixture2752.md) supplies
+the proposed partition and count assuming free-completion invariance.
+[ReaderPlaceFill2752](../../src/ReaderPlaceFill2752.lean) supplies
+placement reindexing and [CoupledExchange](../../src/Uniform2752CoupledExchange.lean)
+the exchange algebra. Neither states this mass identity for μ.
+I find no concrete Lean supplier of FF. In particular P and e
+need not refine one another. Fixing e inside FF fixes d and would
+usually make FF false.
