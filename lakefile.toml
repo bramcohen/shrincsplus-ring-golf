@@ -4505,6 +4505,7 @@ globs = [
   "SignLogCapSubmission2752",
   "SignLogCapSupply2752",
   "SignLogCapTables2752",
+  "SignLogCapTail2752",
   "SignLogCapTermination2752",
   "SignLogCapTopBack2752",
   "SignLogCapTopEnter2752",
