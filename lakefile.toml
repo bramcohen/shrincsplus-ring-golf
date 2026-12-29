@@ -3644,6 +3644,7 @@ globs = [
   "LeafAllOutsideSeed",
   "LeafAllOutsideSpan",
   "LeafAllOutsideSpanLow",
+  "LeafAllParentSpanLow",
   "LeafAllReturnedLog",
   "LeafAllReturnedPc",
   "LeafAllReturnedSaved",
