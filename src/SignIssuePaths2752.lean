@@ -31,7 +31,7 @@ def salt (z : MachineState) (h : Hash) (n : Nat) := nonce (baseOf z h) (2^25) n
 def Visits (z : MachineState) (h : Hash) (m : Message) (pk : PublicKey) (P : Extra) : Prop :=
   ∀ n k mark st s, Live z h mark (savedHistory z h) (n+1) (k+1) st s →
     P mark st.1 (stable s) →
-    let a := h (index z h (2^25 - (n+1)))
+    let a := h (Alias29.Contest.SaltWire.index z h (2^25 - (n+1)))
     ∀ place, Uniform2752.Digest.select mark st.1 a = some place →
     ∀ u, Scan.Paying s u (2^25 - (n+1)) a place →
       Issued.Path h image True (fun v => ready z h P n k v ∨
@@ -63,8 +63,8 @@ theorem loop (loaded : Uniform2752.Loop.Loaded z m) (visits : Visits z h m pk P)
     omega
   rintro n hn k _ u ⟨mark, st, live, keep⟩
   let i := 2^25 - (n+1)
-  let a := h (index z h i)
-  have query : Issued.SplitSalt.ask m (salt z h n) = index z h i :=
+  let a := h (Alias29.Contest.SaltWire.index z h i)
+  have query : Issued.SplitSalt.ask m (salt z h n) = Alias29.Contest.SaltWire.index z h i :=
     nonce_index loaded (by decide : 2^25 ≤ 2^64) h n hn
   have call := live.ready.call
   refine .steps call.prep (.next ⟨salt z h n, ?_, ?_⟩)
@@ -109,7 +109,7 @@ theorem narrowKeep (d : Narrow.Done s t) (a : Word) (w : Scan.StartupWord a) :
     omega
   · omega
 
-theorem seedResume (d : Counted z mark s) (initial : BeforeSeed z z)
+theorem seedResume {mark : Mark} (d : Counted z mark s) (initial : BeforeSeed z z)
     (done : Narrow.Done s t) (h : Hash) :
     FirstResume z h mark (Scan.Seed.done t (h (seed z))) := by
   have pre := (initial.keep d.frame).keep (narrowKeep done)
