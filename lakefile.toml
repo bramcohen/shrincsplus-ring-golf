@@ -5196,6 +5196,7 @@ globs = [
   "Uniform2752CoupledRest",
   "Uniform2752CoupledSchema",
   "Uniform2752CoupledService",
+  "Uniform2752CoupledTables",
   "Uniform2752CoverCovers",
   "Uniform2752CoverOtherLow",
   "Uniform2752CoverPlug",
