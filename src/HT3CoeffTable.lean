@@ -80,26 +80,32 @@ theorem setup (entry : TreeLeaf.Ready (prologue .sign) s g) (hg : g < 35)
       (TreeLeaf.groupCost g).blocks := path
   exact ⟨t,LeafAll.join pre (LeafAll.steps steps),c.first,converted q c⟩
 
-theorem Table.follow {m : Mode} (table : Table s g X) (q : LeafAll.Outcome m h s t g j) :
+/-- A leaf frame suffices to reuse the exact table in either image. -/
+theorem Table.preserve {m : Mode} {f : Nat} (table : Table s g X)
+    (kept : ∀ p, LeafAll.OutsideLeaf m f p → t.getMem p = s.getMem p) :
     Table t g X := by
-  refine ⟨(q.frame 0x2008 ?_).trans table.tree,?_⟩
+  refine ⟨(kept 0x2008 ?_).trans table.tree,?_⟩
   · refine ⟨?_,.inl ?_⟩
     · unfold LeafAll.OutsideLoop Outside; cases m <;> decide
-    · change 0x2008 < 0x80000 + 72*(12*g+j)
+    · change 0x2008 < 0x80000 + 72*f
       omega
   have frame (p : Word) (lo : 0x5000 ≤ p.toNat) (hi : p.toNat < 0x6000) :
       t.getMem p = s.getMem p :=
-    q.frame p ⟨⟨⟨.inr (.inl (by omega)),fun _ => ⟨.inl (by omega),.inl (by omega)⟩⟩,
+    kept p ⟨⟨⟨.inr (.inl (by omega)),fun _ => ⟨.inl (by omega),.inl (by omega)⟩⟩,
       .inl hi⟩,.inl (by omega)⟩
   intro i hi
   have := (LeafAll.digit_range g).2
   obtain ⟨c0,c1,c2⟩ := LeafPoly.coeff_offsets (i := i) (by omega)
   rw [← table.coeff i hi,LeafPoly.words,LeafPoly.words,frame,frame,frame] <;> omega
 
+theorem Table.follow {m : Mode} (table : Table s g X) (q : LeafAll.Outcome m h s t g j) :
+    Table t g X := table.preserve q.frame
+
 theorem Table.next (table : Table s g X) (q : LeafAll.Outcome .sign h s t g j) :
     Table t g X := table.follow q
 
 #print axioms converted_for
+#print axioms Table.preserve
 #print axioms Table.follow
 #print axioms ideal
 #print axioms converted
