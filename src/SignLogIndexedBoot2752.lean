@@ -1,3 +1,4 @@
+import SignLogIndexedBootRecord2752
 import SignLogIndexedRoot2752
 
 /-! The capped boot frame, with the root tokens and count table retained.
@@ -18,22 +19,6 @@ noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 20000
-
-structure BootFrame (entry tree : MachineState) (h : Hash) (p : Node × Node)
-    (s : MachineState) : Prop where
-  pc : bootStop s
-  state : s.getReg .x2 = 0x18d0
-  counter : s.getMem 0x18d0 = 0
-  paid : s.getMem 0x18d8 = 0
-  log : s.getMem SignerLog.Log.LOG = 0
-  bitmap : Bitmap.inv [] (Bitmap.mem s)
-  saved : Saved entry h s
-  table : Alias29.Images.Hot.Table s
-  tokens : Stored s p
-  path : SavedPath.Data tree s
-  high : ∀ x : Word, 0xff6000 ≤ x.toNat → s.getMem x = entry.getMem x
-  seed : ∀ x : Word, x = 16 ∨ x = 24 → s.getMem x = entry.getMem x
-  counts : allCounts (Bitmap.mem s)
 
 variable {sk : SecretKey} {m : Message} {h : Hash} {tree : MachineState} {p : Node × Node}
 

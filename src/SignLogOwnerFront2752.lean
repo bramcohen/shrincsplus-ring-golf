@@ -1,7 +1,8 @@
 import SignLogCapBootSpan2752
 import SignLogOwnerBuffers2752
 import SignLogHigh2752
-import SignLogIndexedBoot2752
+import SignLogIndexedBootRecord2752
+import SignLogHT3Path2752
 
 /-! See docs/reduction/SignLogIndexedCover2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages

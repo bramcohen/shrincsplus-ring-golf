@@ -1,0 +1,36 @@
+# Producing the capped boot frame
+
+## Approach
+
+For each hash with a successful root, follow the entry call, the top
+return and the selected branch to the first boot stop. Track the
+selected pair itself through the copy and division. Its mark alone
+does not specify the two quotients. Retain the full six-word record.
+
+## Estimate
+
+The entry costs four steps, the selected branch one. Copying takes
+14,382 steps. The token split and count builds take at most 1,324
+and 36,154 steps. Narrowing takes 3,589 and the seed call takes 30,
+including its reply. Allow 33 more to reach the first scan. This
+leaves 4,416,094,483 of the 4,416,150,000 steps for the top call.
+The only query outside the top call is the seed.
+
+## Proof
+
+The pair read after the copy equals the two children selected by
+the return registers. The split stores token words at 4992 and 5000
+and quotient words at 5008, 5016, 5024 and 5032. All six are below
+the count tables and outside the seed writes. Transport each equality
+by the corresponding memory frame. The count build and narrowing
+witnesses give the count invariant after the seed. Transfer the saved
+path, bitmap, empty log, high table and seed words on their respective
+regions. Carry the salt pad and owner buffers on [0x70010,0x710e0).
+
+The entry, branch, copy, split, count build and narrowing run without
+a query or an earlier stop. For the seed, use the ordinary preparation,
+the hash step at 0x11a0 and the ten finishing instructions. Concatenate
+the state and query prefixes and finish at 0x11cc. The last query has
+tag two and no row. The remaining top input must relate the successful
+abstract root to that same concrete pair, its return registers, memory
+and common query trace.
