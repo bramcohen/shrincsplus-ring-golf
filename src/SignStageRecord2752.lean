@@ -52,7 +52,8 @@ theorem saved (h : Hash) (p : OracleComp HashSpec α) (g : Hash) (x : Query)
     change (evalWithAnswerFn h (run (k (h q)) (Function.update g q (h q)))).2 x = h x
     apply ih
     by_cases e : x = q
-    · exact .inr (by simp [e])
+    · subst x
+      exact .inr (Function.update_self _ _ _)
     rw [Function.update_of_ne e]
     simpa only [List.mem_cons, e, false_or] using hx
 
