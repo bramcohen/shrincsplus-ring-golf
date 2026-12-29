@@ -59,3 +59,26 @@ replacement agrees everywhere, including on unlisted keys. Separate
 proofs for disjoint lists may be combined by concatenation. Project
 the three functions of a table into this format independently.
 The resulting table is equal to the original by function extensionality.
+
+## Width 16 without pooling
+
+[Raw support replay](scripts/RetainRawSupport62752.py) keeps the full
+four-bit word m. It recovers the pooled selection after removing the
+prefix and checks the front values agree for each of 250 fronts.
+There are 4855 states and 5904 selected rows. The resulting tariff
+support and table argument counts are as follows.
+
+| Cutoff | Tariffs | Front entries | Rear entries | Rank entries |
+|---|---:|---:|---:|---:|
+| None | 18360 | 1741 | 4387 | 7280 |
+| Two | 3091 | 1518 | 3328 | 2240 |
+| Individual minimum | 1277 | 1180 | 3328 | 1840 |
+
+These are scheduling estimates for the sparse formula. For a degree D
+include all front indices h ≤ a ≤ D. For each nonzero rank word and
+each allowed fresh count i, include all rear indices i ≤ e ≤ i+D
+and j ≤ e. At this load these ranges stay in the short region. Count
+all 16 words for each allowed rank index, including the zero ranks.
+The table excludes the work of proving the cutoffs. In particular,
+the two-branch check at degree two uses six entries per front before
+deduplication. All unchecked lookups retain their original definition.
