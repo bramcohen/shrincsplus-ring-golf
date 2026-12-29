@@ -1,4 +1,4 @@
-import SignLogCapOwnerWin2752
+import SignLogCapOwnerHeap2752
 import SignLogCapProjection2752
 
 /-! See docs/reduction/SignLogCapOwnerMachine2752.md. -/
@@ -52,7 +52,7 @@ def OwnerMachine (hdr : Header D 0 p b c) (s : MachineState) (n : ℕ)
       let g := oracleAt (i := 0) (p := p) s n u tape v
       let f := ownerHash p g
       (root z).Good 0 → ¬ ovf z →
-      OwnerPass.Prepared f (carry z) (fun j => f (OfferClass.packet 0 b c (payload j)))
+      LogCap.OwnerPass.Prepared f (carry z) (fun j => f (OfferClass.packet 0 b c (payload j)))
         ((root z).order 0) (ownerState sk m sa a ref p g)
 
 theorem OwnerMachine.local_order {hdr : Header D 0 p b c}
@@ -66,9 +66,12 @@ theorem OwnerMachine.local_order {hdr : Header D 0 p b c}
     funext fun j => (packet_projected hdr g (payload j)).symm
   unfold g at eq
   rw [eq]
-  apply Bool.eq_true_of_not_eq_false
-  intro win
-  exact owner_miss bad ((steps v ok clear).issued_of_win rfl win)
+  obtain ⟨l,I,start,j,d,order,init,pre,zero,size,room⟩ := steps v ok clear
+  change (evalWithAnswerFn g (segment sk m (.leaf p)
+    (fun w => owner w sa a p ((S sk m sa a).r1 ref p).2.2))).2 = none at bad
+  simp only [segment,evalWithAnswerFn_bind,restrict_eval] at bad
+  exact order.loss (v := evalWithAnswerFn g (launch sk m)) (p := p) (r := sa) (a := a)
+    (target := ((S sk m sa a).r1 ref p).2.2) init pre zero size room bad
 
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages
