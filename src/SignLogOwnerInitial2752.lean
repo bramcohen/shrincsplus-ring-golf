@@ -1,5 +1,4 @@
 import SignLogOwnerDecode2752
-import SignLogBootSeed2752
 
 /-! Transport the initially empty path buffer to every normalized
 owner call. The top-tree frame is needed only on this buffer. -/
@@ -15,7 +14,7 @@ set_option autoImplicit false
 set_option maxRecDepth 17000
 set_option maxHeartbeats 1600000
 
-variable {v s t z u : MachineState} {h : Hash} {a : BitVec 256} {p : Place} {mark : Mark}
+variable {v : MachineState} {a : BitVec 256} {p : Place} {mark : Mark}
 
 theorem initial_stored (input : ShrincsGolf.Input images2752.sizes .sign) (k : Fin 4) :
     Stored k (initialState images2752 .sign input) := by
@@ -34,14 +33,6 @@ theorem initial_stored (input : ShrincsGolf.Input images2752.sizes .sign) (k : F
   exact Prod.ext (empty (addr (slot j)) (by omega) (by omega))
     (empty (addr (slot j)+8) (by omega) (by omega))
 
-theorem first_span (before : Span z s)
-    (narrow : ∀ x : Word, x.toNat < 160256 ∨ 163440 ≤ x.toNat → t.getMem x = s.getMem x)
-    (seeded : Seed.Ready z h t u) : Span z (firstScan u) := by
-  apply before.trans
-  intro x lo _
-  exact (resumed_mem u 0 x (by omega)).trans
-    ((seeded.high x (by omega)).trans (narrow x (by omega)))
-
 theorem startup_slots (input : ShrincsGolf.Input images2752.sizes .sign)
     (span : Span (initialState images2752 .sign input) v)
     (sa : Salt) (target : ℕ) (pick : Uniform2752.Digest.pick mark a = some p) :
@@ -51,6 +42,5 @@ theorem startup_slots (input : ShrincsGolf.Input images2752.sizes .sign)
     (span.pads.zero (PathWire.initial_zero input))
 
 #print axioms initial_stored
-#print axioms first_span
 #print axioms startup_slots
 end Alias29.U2752.SignerLog.Scan.TargetStages
