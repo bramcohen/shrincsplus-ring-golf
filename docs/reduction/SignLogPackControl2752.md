@@ -31,3 +31,15 @@ through a nonempty ordinary path back to the same PC would give the
 same exit with a strictly greater cost. This excludes the earlier
 return, so every step transfers to the stopped interpreter. The
 terminal comparison of SignLogAgreement2752 then applies.
+
+## Valid inputs
+
+Use SignPackValid.body separately on each state after loading its
+profile. Validity is local to each state. It gives the successful
+branch through all 180 digits, a preserved return link and at most
+79415 steps. Carry out the high-byte transfer and the two-instruction
+accept return on that same state. Transport this complete path by the
+strip argument. Both executions therefore arrive at the pack status
+test with nonzero x10, even if the profiles and stored fields differ.
+No compatibility hypothesis on the two sets of pack bytes is needed
+to compare the terminal instruction and registers.
