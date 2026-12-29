@@ -2594,6 +2594,7 @@ globs = [
   "HT3LiveSecondInsertedLabel",
   "HT3LiveSecondInsertedValue",
   "HT3LiveSecondInsertionCost",
+  "HT3LiveSecondKeptDraw",
   "HT3LiveSecondPairFront",
   "HT3LiveSecondPairHeaderRead",
   "HT3LiveSecondPairLeftSpan",
