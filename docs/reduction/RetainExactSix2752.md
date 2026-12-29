@@ -54,3 +54,10 @@ column before merging. Each block must also show that the fallback
 expansion is empty. Both properties compose under concatenation.
 Apply the weighted-sum equality with the downstream per-column price
 to substitute these shortened lists in the forward recurrence.
+
+At steps four through six, degree two alone produces up to 13062
+ordinary contributions. Split the input list before the next state
+would take its block past 3000 contributions. For an input list X and
+a split point n, concatenate the certificates for take n X and drop n X.
+Their concatenation has source X by the take-and-drop identity.
+No assumption on the split point is required for soundness.
