@@ -6261,6 +6261,7 @@ globs = [
   "Uniform2752InteriorBandLateHit",
   "Uniform2752InteriorBandLatePhysical",
   "Uniform2752InteriorBandLatePrice",
+  "Uniform2752InteriorBandLateRate",
   "Uniform2752InteriorBandLateSel",
   "Uniform2752InteriorBandLateSum",
   "Uniform2752InteriorBandLateTree",
