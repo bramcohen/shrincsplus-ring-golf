@@ -10644,6 +10644,7 @@ globs = [
   "Uniform2754ChainThreeNamedQuotient",
   "Uniform2754ChainThreeNamedReach",
   "Uniform2754ChainThreeNamedRevised",
+  "Uniform2754ChainThreeNamedRevisedSweep",
   "Uniform2754ChainThreeNamedRolling",
   "Uniform2754ChainThreeNamedSites",
   "Uniform2754ChainThreeOpening",
