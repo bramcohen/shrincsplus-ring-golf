@@ -30,6 +30,24 @@ structure Ready (l : Tree) (s : MachineState) : Prop where
 variable {ι : Type} {c : Fin (newCT 0)} {f : ι → Ans} {x : ι} {xs : List ι}
     {s : MachineState} {h : Hash} {l : Tree} {I : MachineState → ℕ → List ι → Prop}
 
+theorem Ready.body (ready : Ready l s) (h : Hash) :
+    ∃ v i, Prefix image h ownerStop s v i ∧ i ≤ 12240 ∧
+      Signer.Scan.Stores.OwnerOffer.Callback.Returned l s v (h (query s)) := by
+  obtain ⟨u,first,out⟩ := enter h ready.pc ready.ctrl ready.sp ready.more ready.pair
+  obtain ⟨v,d,k,run,r,le,_⟩ :=
+    Signer.Scan.Stores.OwnerOffer.Callback.Capped.after_hash out ready.sp ready.table
+  have bound := run.le_cycles
+  have body := SignerLog.Scan.TargetStages.Issue.OwnerExit.stopped h run
+    (by rw [r.pc]; cases l <;> decide)
+  exact ⟨v,_,first.trans body,by omega,r⟩
+
+theorem Ready.ordinary (ready : Ready l s)
+    (choices : status s (h (query s)) = 0 ∨ status s (h (query s)) = 1) :
+    ∃ t j, Prefix image h ownerStop s t j ∧ j ≤ 12265 ∧ Done l s t (h (query s)) := by
+  obtain ⟨v,i,path,bound,r⟩ := ready.body h
+  obtain ⟨t,j,last,cost,done⟩ := ordinary_return r ready.link ready.pair choices
+  exact ⟨t,_,path.trans (stopped_return h last done),by omega,done⟩
+
 theorem Ready.execute (ready : Ready l s) (carry : (s.getMem 0x18f0).toNat = c.val)
     (small : pad s < 14) (answer : h (query s) = f x) (win : Wins c f (x::xs) s) :
     ∃ t j, Prefix image h ownerStop s t j ∧ j ≤ 12265 ∧ Done l s t (h (query s)) := by
@@ -38,14 +56,7 @@ theorem Ready.execute (ready : Ready l s) (carry : (s.getMem 0x18f0).toNat = c.v
     rcases Gate.owner (f := f) (x := x) (xs := xs) c carry small win with yes|⟨no,_⟩
     · exact .inr yes
     · exact .inl no
-  obtain ⟨u,first,out⟩ := enter h ready.pc ready.ctrl ready.sp ready.more ready.pair
-  obtain ⟨v,d,k,run,r,le,_⟩ :=
-    Signer.Scan.Stores.OwnerOffer.Callback.Capped.after_hash out ready.sp ready.table
-  have bound := run.le_cycles
-  have body := SignerLog.Scan.TargetStages.Issue.OwnerExit.stopped h run
-    (by rw [r.pc]; cases l <;> decide)
-  obtain ⟨t,j,last,cost,done⟩ := ordinary_return r ready.link ready.pair choices
-  exact ⟨t,_,(first.trans body).trans (stopped_return h last done),by omega,done⟩
+  exact ready.ordinary choices
 
 def Traversal (h : Hash) (l : Tree) (c : Fin (newCT 0)) (f : ι → Ans)
     (I : MachineState → ℕ → List ι → Prop) : Prop :=
@@ -65,6 +76,8 @@ theorem Traversal.ordered (walk : Traversal h l c f I) : Ordered h l c f I := by
   obtain ⟨t,j,path,cost,done⟩ := ready.execute carry (eq.trans_lt small) answer ok
   exact ⟨u,t,i,j,left,pre,work,eq,credit,carry,answer,safe,path,cost,done,post t done⟩
 
+#print axioms Ready.body
+#print axioms Ready.ordinary
 #print axioms Ready.execute
 #print axioms Traversal.ordered
 end Alias29.U2752.LogCap.OwnerPass
