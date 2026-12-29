@@ -50,6 +50,16 @@ Here is why there are no further debits.
   a zero-block return, including exhaustion and stop. A retry through
   the outer scan begins another answer. It never rehashes the seed
   or the old digest inside this owner visit.
+* In the failure-log image, [RingCopy.run](../../src/SignLogRingCopy2752.lean)
+  covers 0x6cf8 to 0x6d8c. With x2 at 0x18d0 and x19 pointing to
+  the aligned source buffer at or above 0x80000 within the 24-bit
+  address space, the two loops copy 44 sibling triples and
+  8 × 2^height label triples. Setup also copies the guard.
+  The complete transfer takes 1,737, 3,017 or 5,577 ordinary steps
+  and cycles at heights 4, 5 or 6 respectively, with zero HASH
+  requests. The log words at 0x58200 through 0x582d0 lie between
+  the label and sibling destinations. Both the log invariant and
+  the menu parameters survive the copy.
 * [RingRows.to_menu](../../src/SignRingToMenu.lean) counts
   price d 44 exactly. By prices and [exactCosts](../../src/Uniform2754CallsTrace.lean)
   this is F=780143,793974,807293 respectively. Row-two copies,
