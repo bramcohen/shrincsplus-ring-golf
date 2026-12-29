@@ -4470,6 +4470,7 @@ globs = [
   "SignLogCapLimit2752",
   "SignLogCapLowerRows2752",
   "SignLogCapNarrow2752",
+  "SignLogCapOrders2752",
   "SignLogCapPotential2752",
   "SignLogCapPrefix2752",
   "SignLogCapPriced2752",
