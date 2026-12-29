@@ -1,4 +1,4 @@
-import SignLogCapLive2752
+import SignLogCapLiveSuffix2752
 
 /-! See docs/reduction/SignLogCapStable2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site

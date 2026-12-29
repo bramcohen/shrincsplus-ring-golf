@@ -1,6 +1,6 @@
 import SignLogCapReload2752
 
-/-! See docs/reduction/SignLogCapLive2752.md. -/
+/-! See docs/reduction/SignLogCapLiveSuffix2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
