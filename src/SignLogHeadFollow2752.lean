@@ -52,7 +52,10 @@ theorem follow (site : Site im) (pc : s.pc = 0x3c94)
     rw [Micro.exec,show a.getReg .x16 = p from atNode,LoadKind.width,if_pos node.link]
     rfl
   have jump : Steps im b 1 1 (b.setPC 0x3c78) :=
-    one (m := .jal .x0 (0xffffffffffffffdc:Word)) (CodeAt.fetch_at site 9 _ rfl b rfl) rfl rfl rfl
+    by
+      refine one (m := .jal .x0 (0xffffffffffffffdc:Word)) (CodeAt.fetch_at site 9 _ rfl b rfl) rfl rfl ?_
+      rw [Micro.exec,show b.pc = 0x3c9c from rfl]
+      rfl
   refine ⟨_,(link.trans load).trans jump,⟨?_,rfl⟩,rfl,rfl,rfl,count⟩
   intro x hx
   cases x <;> first | rfl | exact absurd hx (by unfold clobber; decide)

@@ -46,19 +46,19 @@ private theorem depth (hp : s.pc = pc l 7) (ix : s.getReg .x8 = w (j+1))
     refine ⟨_,_,start.trans run,by decide,rfl,?_,?_,?_,rfl⟩
     · change s.getReg .x13 <<< (1 : Nat) = _
       rw [head]
-      simp only [origin,position,if_pos cross]
+      simp only [origin,LowerFrames.position,if_pos cross]
     · change s.getReg .x14 + (-1#64) = _
       rw [lev]
-      simp only [level,position,if_pos cross]
+      simp only [level,LowerFrames.position,if_pos cross]
     · intro r hr
       cases r <;> first | exact absurd hr (by decide) | rfl
   · rw [if_neg cross] at vp
     unfold origin at cross
     refine ⟨_,_,start,by decide,vp,?_,?_,
       SymState.regsPreserved (st := (checkDepth l).st) rfl s _,rfl⟩
-    · simp only [origin,position,if_neg cross]
+    · simp only [origin,LowerFrames.position,if_neg cross]
       exact head
-    · simp only [level,position,if_neg cross]
+    · simp only [level,LowerFrames.position,if_neg cross]
       exact lev
 
 structure Cursor (l : Layer) (j : Nat) (s : MachineState) : Prop where

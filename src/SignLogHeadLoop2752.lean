@@ -68,7 +68,7 @@ private theorem oneTurn (atCode : CodeAt im 0x3be8 code) (v : Valid p) (w : Vali
   have run : Steps im s 6 6 (turn.toState s) :=
     symRun_sound turn_ok (CodeAt.sub atCode 5 6 (by decide)) s (cur.pc.trans (if_pos hi)) ok
   refine ⟨_,run,⟨?_,?_,?_,dec⟩,SymState.regsPreserved (st := turn.st) rfl s _,rfl,?_⟩
-  · change turn.pc.eval s = _
+  · rw [Result.toState_pc]
     rw [show turn.pc = .ite .ne (.bin .add (.reg .x13) (.c 0xffffffffffffffff#64))
       (.c 0) (.c 0x3bfc) (.c 0x3c14) from rfl,branch_ne]
     change (if s.getReg .x13 + 18446744073709551615#64 = 0 then (0x3c14:Word) else 0x3bfc) = _

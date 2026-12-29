@@ -1,7 +1,7 @@
 import SignLogHeapRange2752
 import SignLogHeapReady2752
 import SignLogHeadSeek2752
-import SignLowerTip
+import SignLowerTipIndex
 
 /-! See docs/reduction/SignLogHeadSeek2752.md. -/
 namespace Alias29.U2752.LogHeap
@@ -113,8 +113,9 @@ structure First (l : Layer) (s t : MachineState) : Prop extends Ready l s t wher
     t.getMem (0x80000 + w (8*i)) = s.getMem (0x80000 + w (8*i))
 
 private theorem first_leaf (l : Layer) : leaf l (cut l) (origin l (cut l)) = 0#64 := by
-  have head : origin l (cut l) = w (cut l) := by cases l <;> decide +kernel
-  rw [leaf,if_neg (Nat.lt_irrefl _),head,BitVec.sub_self]
+  have lo : count l / 2 ≤ cut l := by cases l <;> decide
+  have hi : cut l < count l := by cases l <;> decide
+  rw [LowerFrames.leaf_index lo hi,LowerFrames.leafIndex,if_neg (Nat.lt_irrefl _),Nat.sub_self]
 
 theorem first (ready : Ready l s t) (hp : t.pc = tipPC l) (ptr : t.getReg .x4 = addr (cut l)) :
     First l s t := by

@@ -8,7 +8,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
 open SignerLog.Scan.PathWindow (slice slice_at slice_run Quiet)
-open LowerFrames (choose w start size atRow pc count count_le)
+open LowerFrames (choose w start atRow pc count count_le)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2600000
@@ -68,7 +68,7 @@ def words : Layer → List (BitVec 32)
 def part (l : Layer) (i n : Nat) := ((words l).drop i).take n
 def block (l : Layer) := slice (start l) (words l)
 
-theorem code_length (l : Layer) : (words l).length = size l := by cases l <;> rfl
+theorem code_length (l : Layer) : (words l).length = LowerFrames.size l := by cases l <;> rfl
 
 theorem code_at (l : Layer) : CodeAt (block l) (start l) (words l) :=
   slice_at (by cases l <;> decide) (by cases l <;> decide) (by cases l <;> decide)
@@ -76,7 +76,7 @@ theorem code_at (l : Layer) : CodeAt (block l) (start l) (words l) :=
 theorem installed (l : Layer) : CodeAt SignerLog.image (start l) (words l) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-theorem here (l : Layer) (i n : Nat) (fits : i+n ≤ size l) :
+theorem here (l : Layer) (i n : Nat) (fits : i+n ≤ LowerFrames.size l) :
     CodeAt (block l) (pc l i) (part l i n) :=
   CodeAt.sub (code_at l) i n (by rw [code_length]; exact fits)
 
@@ -124,7 +124,7 @@ def Selects (l : Layer) (i lower cost : Nat) (f : Nat → Nat × Nat) : Prop :=
       RegsPreserved [.x16,.x17,.x18] s t ∧ t.mem = s.mem
 
 private theorem arm (l : Layer) (i lower n upper m cap : Nat)
-    (ok : i+2+n ≤ size l ∧ upper ≤ 1984 ∧ n ≤ 4)
+    (ok : i+2+n ≤ LowerFrames.size l ∧ upper ≤ 1984 ∧ n ≤ 4)
     (branch : symRun {} (part l i 2) (pc l i) 2 = some (test l i n upper))
     (body : symRun {} (part l (i+2) n) (pc l (i+2)) n = some (assign l n m cap))
     {cost : Nat} {f : Nat → Nat × Nat}
