@@ -25,11 +25,12 @@ open Uniform2753.CountScreen.Rates (hits)
 
 structure Travel (z : Layer) (s : MachineState) (n c : Nat) (t : MachineState) : Prop where
   bound : n ≤ c
+  steps : Steps SignerLog.image s n c t
   run : Quiet SignerLog.image (stop z) s t n
 
 theorem Travel.trans {z : Layer} {k n c d : Nat}
     (a : Travel z s n c t) (b : Travel z t k d u) : Travel z s (n+k) (c+d) u :=
-  ⟨Nat.add_le_add a.bound b.bound,Offers.combine a.run b.run⟩
+  ⟨Nat.add_le_add a.bound b.bound,a.steps.trans b.steps,Offers.combine a.run b.run⟩
 
 def segment (p : Word) (n : Nat) : Walk.Blocks := [(p,region p n)]
 
@@ -38,7 +39,8 @@ theorem moved {n c k count : Nat} {p : Word} (run : Steps program s n c t)
     (dst : Walk.Placed SignerLog.image (segment p count))
     (ok : Walk.short (segment p count) k s.pc) (bound : n ≤ k) :
     Travel z s n c t :=
-  ⟨run.le_cycles,(Walk.shorter z src dst ok run bound).2⟩
+  let both := Walk.shorter z src dst ok run bound
+  ⟨run.le_cycles,both.1,both.2⟩
 
 theorem estimate {n c : Nat} (pc : s.pc = l.entry)
     (run : Steps program s n c t) (le : n ≤ 46) : Travel z s n c t := by

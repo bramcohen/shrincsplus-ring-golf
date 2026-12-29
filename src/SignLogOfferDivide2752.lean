@@ -38,7 +38,10 @@ theorem fromSlice {p : Word} {xs : List (BitVec 32)} {k c : Nat}
     (atCode : CodeAt SignerLog.image p xs)
     (low : 0x151c ≤ p.toNat) (high : p.toNat + 4*xs.length ≤ 0x2100)
     (run : Steps (slice p xs) s k c t) : Travel z s k c t := by
-  refine ⟨run.le_cycles,(slice_run atCode ?_ run).2⟩
+  suffices clear : ∀ w : MachineState, p.toNat ≤ w.pc.toNat →
+      w.pc.toNat < p.toNat + 4 * xs.length → ¬ stop z w by
+    obtain ⟨steps,q⟩ := slice_run atCode clear run
+    exact ⟨run.le_cycles,steps,q⟩
   intro w lo hi
   have band : 0x151c ≤ w.pc.toNat ∧ w.pc.toNat < 0x2100 := by omega
   rintro (e|e|e) <;> rw [e] at band <;> cases z <;> exact absurd band (by decide)

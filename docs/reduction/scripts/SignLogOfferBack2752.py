@@ -8,7 +8,8 @@ def check(src):
     read = runpy.run_path(str(scripts / 'SignLogBootTop2752.py'))['code']
     direct = runpy.run_path(str(scripts / 'SignLogReveal2752.py'))['direct']
     old = read((src / 'SignImage2752.lean').read_text())
-    new = read((src / 'SignLogImage2752.lean').read_text())
+    cap = src / 'SignLogCode2752.lean'
+    new = read((cap if cap.exists() else src / 'SignLogImage2752.lean').read_text())
     for base, right in ((0x3d20, 0x3c34), (0x4834, 0x4748), (0x5338, 0x524c)):
         j = (base-4096)//4
         assert old[j+35] == 0x04048a63 and new[j+35] == 0x04048863

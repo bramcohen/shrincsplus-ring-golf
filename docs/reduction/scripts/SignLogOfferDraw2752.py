@@ -8,7 +8,8 @@ def check(src):
     read = runpy.run_path(str(scripts / 'SignLogBootTop2752.py'))['code']
     direct = runpy.run_path(str(scripts / 'SignLogReveal2752.py'))['direct']
     old = read((src / 'SignImage2752.lean').read_text())
-    new = read((src / 'SignLogImage2752.lean').read_text())
+    cap = src / 'SignLogCode2752.lean'
+    new = read((cap if cap.exists() else src / 'SignLogImage2752.lean').read_text())
 
     def window(start, size, steps):
         j = (start - 4096) // 4
