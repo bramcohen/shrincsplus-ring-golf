@@ -365,3 +365,45 @@ processes and the actual slot alternatives must imply the marker
 condition. The concrete schedule, fresh and exit allowances, incoming
 edge maxima, word counts, rate inequalities and terminal guard
 bounds remain to be supplied.
+
+### From individual tapes to a covered event
+
+For a fixed assignment of labels to contacts,
+[first_witness](../../src/Uniform2752LargeSweepFresh.lean) starts a
+label off center, removes the excluded owner from its first fiber,
+and accounts for the specified bits after arrival.
+[chain_price](../../src/Uniform2752LargeSweepChain.lean) applies the
+weighted suffix count repeatedly to that same label.
+The product over labels and union bound over assignments are in
+[labels_cover](../../src/Uniform2752LargeSweepLabels.lean).
+This requires one witness for every accepted draw. A shared label
+uses a single tape across all its contacts.
+
+[event_price](../../src/Uniform2752LargeSweepEvent.lean) combines
+coverage with the matching bound. Its fixed-contact estimate is
+needed only for a union of sites realized by at least one event
+outcome. [active_acquire](../../src/Uniform2752LargeSweepActive.lean)
+allows a physical coefficient to be smaller than the formal one.
+Only sites in terms of nonzero physical weight need to obey the
+local maximum.
+
+### Incoming charges
+
+The ordinary and guard exclusions use the coordinate hypotheses in
+[Frame](../../src/Uniform2752LargeSweepFrame.lean),
+[Exit](../../src/Uniform2752LargeSweepExit.lean) and
+[Guard](../../src/Uniform2752LargeSweepGuard.lean).
+Given the resulting minimum lags and uniqueness per contributing
+lag, [weighted_pair](../../src/Uniform2752LargeSweepIncoming.lean)
+derives the coefficients 4 and 1 on ordinary D and O source rates.
+For the guard these become 10, 4 and 1. The same module prices
+repeated exit lags using a count limit.
+
+[physical_incoming](../../src/Uniform2752LargeSweepOuter.lean)
+uses the actual target path to define all candidate X sites.
+One suffix of that path supplies both the residue shift and the
+orientation at each lag. The guard includes the maximum over the
+two lag-nine orientations. Here the grid terms use probability
+units, so each excess includes division by 2048. The input weights
+must already include the rate denominator. A bound on every final
+suffix-table entry is still an explicit premise.
