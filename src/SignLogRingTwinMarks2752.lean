@@ -44,12 +44,12 @@ theorem path_write (hp : s.pc = pc 193) (slot : Room (s.getReg .x30)) :
       rintro x (rfl|rfl|rfl) <;> rintro rfl <;>
         simp only [Addr.eval,E.eval] at hz <;> exact room.excluded _ (by decide) hz
     · intro z
-      rw [if_pos hit] <;> rfl
+      rw [if_pos hit]; rfl
   · simp [hit] at p
     refine ⟨_,_,a,by decide,p,⟨SymState.regsPreserved rfl _ _,fun _ _ => rfl⟩,
       rfl,rfl,⟨rfl,rfl,rfl,rfl⟩,?_⟩
     intro z
-    rw [if_neg hit] <;> rfl
+    rw [if_neg hit]; rfl
 
 theorem guard_write (hp : s.pc = pc 197) :
     ∃ t k, Steps image s k k t ∧ k ≤ 5 ∧ t.pc = pc 202 ∧ Marked s t 8192 (s.getReg .x31) := by
@@ -68,12 +68,12 @@ theorem guard_write (hp : s.pc = pc 197) :
       rintro x (rfl|rfl|rfl) <;> rintro rfl <;>
         simp only [Addr.eval] at hz <;> exact absurd hz (by decide)
     · intro z
-      rw [if_pos hit] <;> rfl
+      rw [if_pos hit]; rfl
   · simp [hit] at p
     refine ⟨_,_,a,by decide,p,⟨SymState.regsPreserved rfl _ _,fun _ _ => rfl⟩,
       rfl,rfl,⟨rfl,rfl,rfl,rfl⟩,?_⟩
     intro z
-    rw [if_neg hit] <;> rfl
+    rw [if_neg hit]; rfl
 
 
 #print axioms path_write
