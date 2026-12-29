@@ -13,7 +13,7 @@ open Alias29.U2752.SignerLog.History (im)
 open PaidSign (Piece count)
 open Uniform2752 Uniform2752.GiveUp Uniform2752.GiveUp.Phys
 open Uniform2752.Digest (Place Mark)
-open Uniform2752.Loop (nonce baseOf Loaded)
+open Uniform2752.Loop (nonce baseOf)
 open Uniform2754.Calls.Digest (Stage)
 open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
 open scoped Classical
@@ -43,7 +43,7 @@ variable (sk : SecretKey) (m : Message)
 
 def entry := initialState sub .sign (sk,m)
 
-theorem loaded : Loaded (entry sk m) m :=
+theorem loaded : Uniform2752.Loop.Loaded (entry sk m) m :=
   (Alias29.Images.StartupGuard.initial_inputs sub sk m rfl rfl layout_ok size_lt_limit).message
 
 def paidDecision (z : MachineState) (y : Hash) (n : ℕ) (st : St) (a : BitVec 256)
@@ -53,7 +53,7 @@ def paidDecision (z : MachineState) (y : Hash) (n : ℕ) (st : St) (a : BitVec 2
   fromResult st.1 w p ((S sk m (nonce (baseOf z g) (2^25) n) a).outcome g p)
 
 theorem selected_paid {z : MachineState} {n : ℕ} {st : St} {a : BitVec 256} {p : Place}
-    {mark : Mark} (load : Loaded z m) (T : Tariff) (y : Hash) (hn : n < 2^25)
+    {mark : Mark} (load : Uniform2752.Loop.Loaded z m) (T : Tariff) (y : Hash) (hn : n < 2^25)
     (k : ℕ) (sel : selectPhys mark st.1 a = some p) :
     (bridgePhys T mark (visit sk m) m z y).visit n k st a = paidDecision sk m z y n st a p := by
   let w := Function.update st.2 (Refresh.pos (2^25) n) a
@@ -86,7 +86,7 @@ theorem Continuation.paid (work : Continuation sk m h T mark inv) :
   intro z
   apply HT2Only'.paidOnly
   intro n k st s live i a p sel
-  have load : Loaded z m := loaded sk m
+  have load : Uniform2752.Loop.Loaded z m := TargetStages.loaded sk m
   rw [selected_paid sk m (n := n) (st := st) load T (SaltWire.hide z h) live.1.fuel.2 k sel]
   exact work n k st s live p sel
 
@@ -95,7 +95,7 @@ theorem Continuation.paths (work : Continuation sk m h T mark inv)
     (front : Piece image h (Live' (entry sk m) h mark inv (2^25) 26 ([],fun _ => 0))
       (entry sk m) T.setup) :
     LocalPaths' (entry sk m) h m T mark (visit sk m) :=
-  ⟨inv,front,work.paid.marked record (loaded sk m) fee⟩
+  ⟨inv,front,work.paid.marked record (TargetStages.loaded sk m) fee⟩
 
 theorem Continuation.bound (work : Continuation sk m h T mark inv)
     (record : Records inv) (fee : T.skip = 1)
@@ -104,7 +104,7 @@ theorem Continuation.bound (work : Continuation sk m h T mark inv)
     let z := entry sk m
     (evalWithAnswerFn h (Riscv.execute image fuel z)).compressions ≤
       count z h (2^25) 26 (bridgePhys T mark (visit sk m) m z (SaltWire.hide z h)) :=
-  (work.paths record fee front).bound (loaded sk m) fee fuel
+  (work.paths record fee front).bound (TargetStages.loaded sk m) fee fuel
 
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages
