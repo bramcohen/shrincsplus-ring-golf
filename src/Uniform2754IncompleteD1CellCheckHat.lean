@@ -1,4 +1,5 @@
 import Uniform2754IncompleteD1CellCheck
+import Uniform2754IncompleteD1BillPrice
 
 /-! A cell check over literal moment majorants `Mhat` in place of the exact
 `moments`. The bill at the exact moments picks, for each count, the cheapest
@@ -31,16 +32,11 @@ set_option exponentiation.threshold 4096
 
 /-! ### Monotonicity in the moments -/
 
-theorem premiumMono {M N : ℕ → ℚ≥0} (le : ∀ d, M d ≤ N d) (q k : ℕ) (p : ℚ≥0) :
-    premium M q k p ≤ premium N q k p := by
-  unfold premium
-  exact Finset.sup_mono_fun fun d _ => by gcongr; exact le _
-
 theorem costMono {M N : ℕ → ℚ≥0} (le : ∀ d, M d ≤ N d) (q c : ℕ) (a : Item) :
     cost M q c a ≤ cost N q c a := by
   unfold cost
   gcongr
-  exact premiumMono le q c _
+  exact premiumMono (M := M) (N := N) (q := q) (fun d _ => le d) _ c
 
 /-! ### Bookless copies of the moment-free parts of a scheduled bill -/
 
@@ -95,9 +91,10 @@ theorem areaDot_eq (L : ℕ) :
   simp only [routeOf_eq]
   rfl
 
-/-- The selection condition of `Bill.priceAt`. -/
+/-- The selected counts requiring a catalog price. For c ≤ L the selected charge
+is already zero by `Schedule.missing`, including forest lengths seven and eight. -/
 def Live (a : Schedule) (q m L c : ℕ) : Prop :=
-  a.explicit q m L = true ∧ ¬ Layout.Backward.maxTravel m q L < 2048-L ∧ 2 ≤ c ∧ c ≤ q
+  a.explicit q m L = true ∧ ¬ Layout.Backward.maxTravel m q L < 2048-L ∧ 2 ≤ c ∧ c ≤ q ∧ L < c
 
 instance (a : Schedule) (q m L c : ℕ) : Decidable (Live a q m L c) := by
   unfold Live; exact inferInstance
@@ -136,7 +133,30 @@ theorem liveShort {L c : ℕ} (h : Live a q m L c) : L < 9 ∧ c < q+1 := by
   simp only [Schedule.explicit,useForest,Bool.or_eq_true,Bool.and_eq_true,
     decide_eq_true_eq] at e
   have l8 : L ≤ 8 := by rcases e with ⟨_,_,h8,_⟩|⟨h8,_⟩ <;> exact h8
-  exact ⟨by omega, by have := h.2.2.2; omega⟩
+  exact ⟨by omega, Nat.lt_succ_of_le h.2.2.2.1⟩
+
+/-- Every scheduled cell has a simultaneous choice for all required forest counts.
+This only proves applicability, independently of the cost and the marker bounds. -/
+theorem fitsWitness (s : Schedule) (q t m : ℕ) (hq : q ≤ 28) :
+    ∃ pick, Fits s pick q t m := by
+  have one (L c : ℕ) : ∃ i : ℕ, Live s q m L c →
+      i < _root_.Uniform2754.D1.prices.length ∧
+        applies m L (Secondary.height t L) c (pickAt i) := by
+    by_cases live : Live s q m L c
+    · obtain ⟨sel,travel,_,le,more⟩ := live
+      simp only [Schedule.explicit,Bool.or_eq_true,decide_eq_true_eq] at sel
+      have forest := sel.resolve_right (fun z => travel z.2)
+      simp only [useForest,Bool.and_eq_true,decide_eq_true_eq] at forest
+      have lo : 1 ≤ L := forest.2.1
+      have six : L ≤ 6 := forest.2.2.2.resolve_right (by omega)
+      obtain ⟨b,mem,ok⟩ := available lo six (min_le_right (35-t) _) (le.trans hq) m
+      obtain ⟨i,lt,eq⟩ := List.getElem_of_mem mem
+      refine ⟨i,fun _ => ⟨lt,?_⟩⟩
+      unfold pickAt
+      rw [List.getD_eq_getElem _ _ lt,eq]
+      exact ok
+    · exact ⟨0,fun h => (live h).elim⟩
+  exact ⟨fun L c => (one L c).choose,fun L _ c _ => (one L c).choose_spec⟩
 
 theorem priceAt_chosen {N : ℕ → ℚ≥0} (le : ∀ d, M d ≤ N d) {pick : ℕ → ℕ → ℕ}
     (fits : Fits a pick q t m) (L c : ℕ) :
@@ -151,10 +171,13 @@ theorem priceAt_chosen {N : ℕ → ℚ≥0} (le : ∀ d, M d ≤ N d) {pick : �
       exact List.getElem_mem lt
     exact (priceAt_le a book M hi mem fit).trans (costMono le q c _)
   · rename_i h
+    by_cases few : c ≤ L
+    · exact le_of_eq (a.missing book hi M t m L c (.inr (.inr (.inr few))))
     unfold Bill.priceAt
     split
-    · rename_i h'
-      exact absurd h' h
+    · rename_i selected
+      exact (h ⟨selected.1, selected.2.1, selected.2.2.1, selected.2.2.2,
+        Nat.lt_of_not_ge few⟩).elim
     · exact le_rfl
 
 /-! ### The primed bill totals
@@ -220,7 +243,7 @@ theorem areaTotal_le {N : ℕ → ℚ≥0} (le : ∀ d, M d ≤ N d) {ad : ℕ �
   · simp only [e, if_false, Bool.false_eq_true]
     unfold Bill.atLength
     rw [if_neg (show ¬ (a.bill book M q t m hi).explicitForest (s+1) = true from e), areaDot_eq]
-    exact mul_le_mul (premiumMono le q 0 _)
+    exact mul_le_mul (premiumMono (M := M) (N := N) (q := q) (fun d _ => le d) _ 0)
       (dots s (mem_range.mp hs) (by simpa using e)) zero_le zero_le
 
 /-- `Bill.fits` with the primed totals at `N ≥ M`. -/
@@ -331,6 +354,8 @@ theorem markerWords_noForest {a : Schedule} (nf : ∀ L, a.forest L = false)
     decide_eq_true_eq] at e
   exact h.2.1 e.2
 
+#print axioms fitsWitness
+#print axioms priceAt_chosen
 #print axioms CellCheckHat.cover
 #print axioms checkedInvoiceHat
 #print axioms markerWords_noForest
