@@ -4471,6 +4471,7 @@ globs = [
   "SignLogCapExit2752",
   "SignLogCapFailure2752",
   "SignLogCapFirst2752",
+  "SignLogCapFixed2752",
   "SignLogCapFrame2752",
   "SignLogCapFresh2752",
   "SignLogCapGate2752",
