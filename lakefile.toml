@@ -4777,6 +4777,8 @@ globs = [
   "Top2752ScanTipBatch",
   "Top2752ScanTipEnd",
   "Top2752ScanTips",
+  "Top2752ScanUseEnter",
+  "Top2752ScanUseInitial",
   "Top2752ScanUseLay",
   "Top2752ScanUseModel",
   "Top2752ScanUseStep",

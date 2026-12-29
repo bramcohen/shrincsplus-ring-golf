@@ -191,18 +191,21 @@ costs one block. A full or exhausted loop exits without adding any.
 
 ### Combining the usable pairs
 
-**New.** Build [Next.Initial](../../src/TopBatchNextFull.lean) for
-`gP P r m n`. The parent END is A+32r. The write in `completed`
-copies this to B+44, preserving the lower half at 40. The static
-left field at 16, OUT, STOP and this write give `Head`. USED still
-equals OUT. The child `Kid` fields give the two list ranges, and
-`kid_row` and `data_of` give the data after the write. The parent
-is nonroot and has positive capacity. Widen its node bound to 2c.
-By `Next.load` reach PC 322 with x29 at the left start. This initializes
-[CombAt](../../src/Top2752ScanUseStep.lean) for F and empty output.
-Follow the entry split of `Next.full`. For m = 0 go to PC 351 with
-`pairs_nil`, otherwise `TopCombine.begin_right` gives PC 324 and
-the first right cursor.
+**Lean.** [CombineStart.initial](../../src/Top2752ScanUseInitial.lean)
+constructs [Next.Initial](../../src/TopBatchNextFull.lean) for
+`gP P r m n` at PC 300. Its inputs are the lazy loop's frame, mode,
+environment and node, both child `Kid`s, and the parent's initial
+USED and STOP. The COMPLETE write copies END to B+44, keeping the
+low half at B+40. The resulting `Head`, the parent node widened to
+two capacities and the preserved child outputs give the layout data.
+
+[CombineStart.load and CombineStart.enter](../../src/Top2752ScanUseEnter.lean)
+also take `SmallLR F`. After nine steps at PC 322, `CombAt` holds
+for F and empty output with x29 at the left start. If m = 0 the
+tenth step goes to PC 351 and `pairsB` is empty. Otherwise the first
+right cursor is ready at PC 324 after eleven steps, and `pairsB`
+equals `pairsFrom` at (0,0). Both exits retain the exact memory
+update and register frame.
 
 **New.** At PC 324 retain `CombAt` for current entries E and output
 indices O. In particular F is a prefix of E, `SmallLR E` holds, and
