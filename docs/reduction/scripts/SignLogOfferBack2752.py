@@ -14,15 +14,18 @@ def check(src):
         j = (base-4096)//4
         assert old[j+35] == 0x04048a63 and new[j+35] == 0x04048863
         assert set(direct(base+140, new[j+35])) == {base+144, base+220}
-        assert new[(right-4096)//4] == 0x074e6403
+        assert set(direct(base+180, new[j+45])) == {right, base+184}
         for start, n in ((22, 13), (36, 1), (37, 5), (47, 5), (39, 8), (49, 8)):
             todo = {base+4*start}
             for i in range(n):
                 nxt = set()
                 for p in todo:
+                    if p == right:
+                        assert start == 39 and i == 7
+                        continue
                     k = (p-4096)//4
                     assert old[k] == new[k] and new[k] != 0x73
-                    assert j+22 <= k < j+58 or p == right
+                    assert j+22 <= k < j+58
                     if i+1 < n:
                         nxt.update(direct(p, new[k]))
                 todo = nxt

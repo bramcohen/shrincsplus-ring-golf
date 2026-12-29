@@ -38,3 +38,11 @@ budget debit in the resumed case. Combining the 40-step entry, the
 callback bound of 12179 and this 25-step suffix gives at most 12244
 steps. The only missing segment in this composition is the callback
 body from the answer to the decision.
+
+## Capped image
+
+The branch at index 45 can land on a changed instruction at the
+batch continuation. Only the other arm executes index 46. Stop
+the shared proof after the seven port instructions, inspect the
+pass field, and transfer either zero further instructions or just
+index 46. No code placement is needed at the batch continuation.
