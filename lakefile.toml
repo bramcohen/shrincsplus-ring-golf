@@ -3302,6 +3302,7 @@ globs = [
   "KeygenImageChecks",
   "KeygenInitialData",
   "KeygenInitialKey",
+  "KeygenLeafBodyEarlier",
   "KeygenRootPackets",
   "KeygenRunOutput",
   "KeygenRunResult",
