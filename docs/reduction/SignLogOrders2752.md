@@ -58,3 +58,10 @@ from the machine failure to the ordered scan are separate inputs.
 ## Lean
 
 SignLogOrders2752 constructs the order and its FirstPass projection.
+
+The four 64-bit payload words are the low and high halves of
+each retained 128-bit label, left then right. Equality of the four
+words recovers both labels by division with remainder. The consumer
+indexes payloads by an arbitrary equivalence, so apply its inverse
+to these words. Applying the forward equivalence in Header.answer
+recovers the four words exactly.

@@ -1,4 +1,4 @@
-import SignLogRowLimits2752
+import SignLogRowExecution2752
 import Alias29PortShape
 
 /-! Ordered offer indices from the first pass. See docs/reduction/SignLogOrders2752.md. -/
@@ -18,14 +18,28 @@ set_option maxRecDepth 12000
 abbrev Label := Fin (2^128)
 abbrev Index := Fin (2^256)
 
-def pack (p : Label × Label) : Index :=
-  ⟨p.1.val + 2^128 * p.2.val, by omega⟩
+def wire (p : Label × Label) : Fin 4 → BitVec 64
+  | 0 => BitVec.ofNat 64 p.1.val
+  | 1 => BitVec.ofNat 64 (p.1.val / 2^64)
+  | 2 => BitVec.ofNat 64 p.2.val
+  | _ => BitVec.ofNat 64 (p.2.val / 2^64)
 
-theorem pack_injective : Function.Injective pack := by
-  rintro ⟨a,b⟩ ⟨x,y⟩ h
-  have e : a.val + 2^128 * b.val = x.val + 2^128 * y.val := congrArg Fin.val h
-  exact Prod.ext (Fin.ext (by change a.val = x.val; omega))
-    (Fin.ext (by change b.val = y.val; omega))
+theorem wire_injective : Function.Injective wire := by
+  intro x y h
+  have a := congrArg BitVec.toNat (congrFun h 0)
+  have b := congrArg BitVec.toNat (congrFun h 1)
+  have c := congrArg BitVec.toNat (congrFun h 2)
+  have d := congrArg BitVec.toNat (congrFun h 3)
+  simp only [wire, BitVec.toNat_ofNat] at a b c d
+  exact Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega))
+
+def pack (p : Label × Label) : Index := payload.symm (wire p)
+
+theorem pack_injective : Function.Injective pack :=
+  payload.symm.injective.comp wire_injective
+
+theorem payload_pack (p : Label × Label) : payload (pack p) = wire p :=
+  payload.apply_symm_apply _
 
 def oldWidth : ℕ → ℕ
   | 0 => 9667
@@ -120,3 +134,40 @@ def fromOrders (sp : DrawSplit J) (B : (J → Ans) → Prop) (i : Fin 4)
 
 end
 end Uniform2752.GiveUp.LogRows.Orders
+
+namespace Uniform2752.GiveUp.LogRows
+open ShrincsGolf RiscvZkvm.Rv64
+open Alias29.Shortage (Ans)
+open Alias29.SearchCost (lost)
+open Alias29.U2752.OfferClass (packet)
+open DirectRows (strictHit matchOffer)
+open Uniform2752.CountScreen (newCT)
+open Uniform2752.Reuse.Mask (FirstPass)
+open ShrincsGolfCandidate.Match (pr)
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxRecDepth 14000
+set_option maxHeartbeats 1400000
+
+variable {D : Finset Query} {i : Fin 4} {p : Digest.Place} {b c : ℕ}
+
+def Header.fromOrders (h : Header D i p b c) (s : MachineState) (n : ℕ)
+    (u : D → Ans) (tape : Fin (2^25) → Ans)
+    (B : (D → Ans) → Prop) (carry : Fin (newCT i.val))
+    (root : ((drawSplit h.draw).N → Ans) → Orders.Root)
+    (small : pr (fun z => ¬ (root z).Good i) ≤ (Uniform2753.CountScreen.Rates.loss i.val : ℝ))
+    (simulation : ∀ v : R D i.val p → Ans, (root (((drawSplit h.draw).equiv v).1)).Good i →
+      B ((place (R D i.val p)).install u v) →
+      lost (strictHit carry) (matchOffer carry)
+        (fun j => Refresh.prefixHash s n ((place (R D i.val p)).install u v,tape)
+          (packet i.val b c (payload j))) ((root (((drawSplit h.draw).equiv v).1)).order i)
+            14 = true) :
+    FirstPass i.val (R D i.val p) (fun v => B ((place (R D i.val p)).install u v)) :=
+  Orders.fromOrders (drawSplit h.draw) _ i carry root small fun v ok fail => by
+    have e := simulation v ok fail
+    rw [h.answer s n u tape v] at e
+    exact e
+
+end
+end Uniform2752.GiveUp.LogRows
