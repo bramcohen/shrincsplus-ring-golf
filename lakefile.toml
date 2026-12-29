@@ -4465,6 +4465,7 @@ globs = [
   "SignLogTopTwinsCode",
   "SignLogTransport2752",
   "SignLogTreeClear",
+  "SignLogTreeFetch",
   "SignLogTreeLeafCode",
   "SignLogTreeStart",
   "SignLogWrite2752",
