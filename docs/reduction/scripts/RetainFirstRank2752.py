@@ -11,7 +11,7 @@ def name(k, e, l):
 
 
 def line(k, e, l):
-    assert 4 <= k+e+l <= 6 and 4 <= e+l <= 5
+    assert 4 <= k+e+l <= 6 and 0 <= e+l <= 5
     s = """import RetainFirstRank2752
 
 namespace RetainPacked2752.First64
@@ -48,7 +48,7 @@ end RetainPacked2752.First64
 
 def patch(c, k, body):
     n = c-k
-    if not 4 <= n <= 5:
+    if c < 4 or k > 3 or n > 5:
         return body
     imports = ""
     book = "First64.empty"
