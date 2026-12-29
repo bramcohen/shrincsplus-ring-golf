@@ -203,6 +203,17 @@ theorem failed (live : Live' z h mark inv' (n+1) (k+1) st s)
     Piece im h (after' z h mark inv' n k (.retry next)) t 0
 ```
 
+[Scan.write](../../src/SignLogWrite2752.lean) checks the write above
+on `SignerLog.image`. Its `Both fs s` combines the bitmap invariant on
+`Bitmap.mem s` with the log invariant on the same machine state.
+The saved pointer and mask identify the updated bitmap cell, while
+`mem[4320]` identifies the point on the two append paths.
+`Both.record` shows that the new state represents `(p,f) :: fs`.
+`Scan.write_refusal` also proves this from each of the six
+status-four cuts in §1. The caller supplies the saved values and
+`fs.length < 26`. The proof stops at 0x1450, before the retry
+counters are tested.
+
 Check 4,5,13,12 instructions at third, second, first, owner.
 In the last two cases the writes are exactly L 0 and L (length+1).
 The local frame is stronger than the displayed conclusion.
