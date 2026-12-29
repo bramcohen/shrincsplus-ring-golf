@@ -76,3 +76,17 @@ applying the three width hypotheses requires exactly three uses
 of the division bound. These estimates cover the symbolic bridge.
 They give no runtime bound for constructing the separate numerical
 hypotheses.
+
+## Keeping the comparison independent of the plan
+
+To keep casts away from the full score expression, first prove for
+variables $a,b,u$ with $u>0$ that $10^9 a\le bu$ implies
+$a/u\le b/10^9$. Cross multiply once and cast the two products.
+Then prove the price bound for any natural $m\le T$ by using
+monotonicity of $A m$, the target inequality and the previous
+three-variable lemma with $u=dU$. The ordinary and common sweeps
+both apply this same bound. The former substitutes the sum of
+the two integer charges after combining two equal denominators.
+The latter substitutes $T$ itself after the positive multiplier
+has been cancelled. This separates the two casts from all plan
+definitions and uses a single instance of the positivity proof.
