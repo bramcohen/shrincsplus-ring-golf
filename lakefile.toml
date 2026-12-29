@@ -2846,6 +2846,7 @@ globs = [
   "HT3LiveTipHeapKeep",
   "HT3LiveTipJoinedRecord",
   "HT3LiveTipLeft",
+  "HT3LiveTipLimbLow",
   "HT3LiveTipLimit",
   "HT3LiveTipLink",
   "HT3LiveTipModulus",
