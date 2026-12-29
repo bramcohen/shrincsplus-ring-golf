@@ -2551,6 +2551,7 @@ globs = [
   "HT3LivePairScanEntry",
   "HT3LivePairScanResume",
   "HT3LivePairScanSeg",
+  "HT3LiveRefilledRun",
   "HT3LiveReloadSteps",
   "HT3LiveRetrySavedDraw",
   "HT3LiveRetrySteps",
