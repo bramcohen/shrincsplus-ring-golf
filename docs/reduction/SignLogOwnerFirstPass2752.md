@@ -90,3 +90,13 @@ positive. Thus among the fixed triples only the guard and indices
 4 through 47 require bounds from the ring. Indices 2, 3, 48 through
 68 and 138 use the opening data. The resulting bounds apply to
 every reply, so they can be established before submitting the offer.
+
+### Reusing the initial ring bounds
+
+At seek retain the normalized buffers, the header and the bounds
+on the guard and ring marks. The menu frame preserves all three.
+An ordinary callback changes the refusal word, save area, HASH
+scratch, output digits and packet position. Each of these lies
+outside the retained inputs. Thus resume carries the same bounds
+to the next offer. The heap witness only needs to show the chosen
+links, opening and sibling properties for successful selections.
