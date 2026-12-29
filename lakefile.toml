@@ -5183,6 +5183,7 @@ globs = [
   "Uniform2752CoupledGate",
   "Uniform2752CoupledMiddle",
   "Uniform2752CoupledQuarter",
+  "Uniform2752CoupledRest",
   "Uniform2752CoupledSchema",
   "Uniform2752CoupledService",
   "Uniform2752CoverCovers",
