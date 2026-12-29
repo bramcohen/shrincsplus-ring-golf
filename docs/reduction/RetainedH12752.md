@@ -420,3 +420,26 @@ from early roots to ordinary destinations. The tape bound includes the
 initial date and caps guard-tested labels at 44, other labels at 45.
 The physical producer must still identify the tested labels and preserve
 the uniform guard column.
+
+### First and middle proof map
+
+* `FirstBooks.verified` uses the stored wave words and the scan witnesses
+  from `generators/LargeFirstBooks.py` at loads 29 through 45. It checks
+  the same five caps for all 36 dates. `window_choices` reads the tape
+  for at most min(h,36−j) doublings and bounds later image growth by two
+  per step.
+* `deep_route` chooses a large family on the actual draw. The small-list
+  continuation sums over jointly injective assignments to the two lists.
+  Every legal length works for this same family. In particular a length
+  chosen from the interval data needs no independence from the draw.
+* `retained_le` averages the nonnegative route sum on allowed draws.
+  `firstPlan q r` uses the full five-depth test for at most five arcs and
+  at most 144 remaining cells, and the depth-two test elsewhere. When the
+  required weight exceeds eight times the remaining labels it requests
+  one more label than is available. `impossible_zero` then makes the
+  assignment sum vanish.
+
+The remaining comparison to the numerical prices needs the simultaneous
+contact, flag, guard and exit bounds on those averages. The finite list
+superset in `listsOn` is for the proof of coverage only. The price
+calculation must use the smaller interval enumeration.
