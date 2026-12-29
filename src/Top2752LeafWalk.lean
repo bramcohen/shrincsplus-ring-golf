@@ -132,7 +132,8 @@ theorem refresh_run {sk : SecretKey} {b s : MachineState} {pre : List Top.Leaf} 
       pure (coefsOf (LeafAll.digits g) (joinAns as))) _ _
     have rc : refreshCost g 0 = LeafAll.throughCost g := if_pos rfl
     rw [rc]
-    refine (SimRun.bind_flat (LeafAll.through (m := .keygen) (at_.1 rfl) hg c.key) ?_).conseq
+    refine (SimRun.bind_flat (m₂ := 0) (LeafAll.through (m := .keygen) (at_.1 rfl) hg c.key)
+      ?_).conseq
       (by omega) (fun _ _ _ h _ => h)
     rintro t as k ⟨u, q, kept, conv, rfl⟩ -
     refine (SimRun.of_steps_val _ (Steps.refl t)).conseq le_rfl ?_
