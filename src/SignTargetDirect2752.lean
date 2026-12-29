@@ -15,6 +15,7 @@ noncomputable section
 set_option autoImplicit false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1600000
+attribute [local semireducible] QAll
 
 variable (v : MachineState)
 

@@ -21,6 +21,7 @@ noncomputable section
 set_option autoImplicit false
 set_option maxRecDepth 12000
 set_option maxHeartbeats 1600000
+attribute [local semireducible] QAll
 
 def permitted (u : Addr) (q : Query) : Prop :=
   unpackWord q.2 0 ≠ 3 ∧ ∀ b, row2752 q = some b → b = u
