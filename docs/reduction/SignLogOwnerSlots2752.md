@@ -1,0 +1,44 @@
+# Normalized owner inputs at 2,752
+
+## Approach
+
+An owner call in the stage model installs a target and cursor in a
+freshly decoded state. Its earlier tree walks were evaluated separately.
+Do not require the normalized call to contain the physical walk records.
+Instead use the initial empty slots and check both packer inputs against
+the same profile. The signatures themselves may differ.
+
+## Estimate
+
+There are 180 triples of 24 bytes each beginning at 0x70000. The path
+occupies the last 36. Of those, 4 to 6 come from the current owner.
+The other 30 to 32 can be zero. In the first 144 triples only 69
+through 143 inclusive are skipped, with the ring nonce at 138 replaced
+during the opening. All these zeros fit the corresponding ranges.
+
+## Proof
+
+Preserve the interval [0x70678,0x710e0) through startup and the paid
+decode. The installed words are below the interval. The ring copies
+and owner scans provide frames covering it. Split at 0x70d80.
+
+For path slot j in walk order the wire index is 35 − j. Earlier slots
+retain both limbs, and the last slots receive the owner quotients.
+The identity between height plus cursor and 36 partitions the slots.
+The high padding word of every slot stays zero. This gives a typed
+path without a witness for any earlier walk.
+
+For the head, compare the salt, guard and 44 ring sibling triples.
+Opening reads replace fields 2 and 3, fields 48 through 68, and field
+138. A valid physical ring nonce is below five, so both upper limbs
+are zero. The two sibling records, the winning marks, and the low
+nonce value therefore suffice to match all replacements. For every
+other field from 69 through 143 the normalized value is zero, hence
+bounded above by the physical value. Apply the physical strict bounds
+pointwise. This argument assumes the stated read agreements and
+leaves their derivation from the paired execution separate.
+
+The resulting typed return uses the checked instruction windows of
+SignLogOwnerReturn2752. The uniform bound through the pending halt
+is 84,845 steps, or 84,846 including the halt. It applies only after
+selection and supplies no bound for the earlier search.
