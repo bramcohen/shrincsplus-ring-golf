@@ -3637,6 +3637,7 @@ globs = [
   "LeafAllLogBelow",
   "LeafAllLogOutside",
   "LeafAllLoop",
+  "LeafAllOutsideCaller",
   "LeafAllOutsideSeed",
   "LeafAllOutsideSpan",
   "LeafAllOutsideSpanLow",
