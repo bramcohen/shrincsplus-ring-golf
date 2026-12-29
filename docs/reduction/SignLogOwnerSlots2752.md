@@ -80,3 +80,13 @@ degree bounds needed by the menu. Its six salt and digest writes lie
 below the loaded tables. The three installation writes miss both
 5120 and those tables, preserving the degree and cap certificates.
 This gives the normalized ring preconditions with a one-step charge.
+
+## Salt padding and copied words
+
+The salt has two data limbs and a zero pad at 0x70010. This
+additional word must survive startup. The bound below 2^92 forces
+the physical pad to zero. For the normalized run use the initial zero
+and the frame through startup, pay, decode and installation. At the
+seek, the guard is copied from 8192 and sibling j from 8288 + 32j.
+Only offsets 0, 8 and 16 of each source are needed. Sibling j lands
+in triple 4 + j, leaving triples 2 and 3 for the opening.
