@@ -88,3 +88,22 @@ has probability at most 1/2^119 on independent slots. Use the union
 bound once over this set. No uniformity after conditioning on
 success of a previous test is required. SignLogOrderLoss2752 keeps
 the projection and event coverage explicit.
+
+### Additional shortage for the extended order
+
+For the owner, stop the recursive certificate after the four
+changed levels. The last changed level has modulus 256 for width
+16 and 16 otherwise. Either price is bounded by the sum of the
+two nonnegative allowances in CapsRedesign.
+
+HT0 has two changed levels below the root with power-of-two
+moduli. For the root, swap in an independent uniform residue at
+each of the 120-bit coordinates, keeping the original remainder
+as the new residue wherever its block is complete. This permutation
+preserves the product law. On the two disjoint sets of 11800
+coordinates the original count agrees with the padded count
+unless some coordinate is in the last incomplete block. Their
+total correction is at most 23600 times 124 divided by 2^120.
+Add the costs of the two child subtrees. SignLogOrderExtra2752
+bounds these additional events by 1/8192 independently of the
+old-prefix certificate.
