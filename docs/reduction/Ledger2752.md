@@ -1,6 +1,6 @@
 # Security ledger at 2,752 bytes
 
-Snapshot `e81e339092`. The target here is the last argument of
+Snapshot `f4df605267`. The target here is the last argument of
 [images2752_certificate_of](../../src/Assembly2752Limits.lean),
 `images2752.Completeness → images2752.Security`. Introduce Completeness
 before building the reader. The outer theorem uses KeyEvidence,
@@ -48,6 +48,7 @@ is asserted.
 | h16, h32, h64 | b | [LargePhysical §2](LargePhysical2752.md) and [LargeSums](LargeSums2752.md) price regular once per draw at q = 46–68, 46–72 and 46–73 respectively. The totals equal the caps 1199707, 4037459 and 47150 ticks. |
 | rest, hm | b | [LargePhysical §§3–4](LargePhysical2752.md) and [LargeSums](LargeSums2752.md) cover q = 29–45, dates 0–25 and 26–35. Including internal spill gives 388974387 ≤ 390189042 and 9278169 ≤ 9286386 ticks. The Lean early bound permits a further 303597 ticks. |
 | hf | b | [LargePhysical §5](LargePhysical2752.md) and [LargeSums](LargeSums2752.md) give 114961936 ticks at dates 36–43. Keep the center coordinate, charge loss on each price and compare the sum at stop 44. All six comparisons use the cited physical estimates and arithmetic tables. |
+| Alternative large-load count test | b | [SplitAudit §4](Uniform2754WorkerThreeSplitAudit2752.md) uses [Helpers.A and B₁–B₄](../../src/Uniform2752InteriorFoldHelpers.lean) throughout rest and hm. Remove the explicit spill term from the computed early expression before rounding. The capped sums are 390189040 and 9286386 ticks. Add the spill ceiling 303597 once via he_of_counts. Sweep and unrestricted hf are unchanged. |
 | hM1, sheet and scale | a | [hM1_of_balance](../../src/Uniform2752LocalFourHM1Fold.lean) gives 10⁶·(5713/4002)·tableCost repairRate ≤ 10375 from retain, joint, late and F+J+L ≤ 4711.5. The security wrappers supply scale 5713/4002 by reflexivity with all other sheet fields zero. |
 | F, J, L and hF, hJ, hL | b | [RetainJoint](RetainJoint2752.md), [BandPort §§1–3](BandPort2752.md) and [LatePort](LatePort2752.md) give the choices above. F ≤ 1064.02 and 1432, J ≤ 2135.5 and 2503.3, L = 1144. Use [balance_of_caps](../../src/Uniform2752SecurityInputsBands.lean) or [hM1_of_fold](../../src/Uniform2752LocalFourHM1Fold.lean). |
 | retain at Z | a | [fourCheck_joint](../../src/Uniform2752LocalFourJoint.lean) with [sharedReady](../../src/Uniform2754ChainRimWarmMasks.lean), [actualFour_total](../../src/Uniform2752LocalFourNatural.lean) and [retain_natural](../../src/Uniform2752LocalFourM1.lean) take unit 2⁵⁰⁰, direct and terminal bounds. Use Temperature.joint sharedRaw.expand directly. No Current premise. |
@@ -55,9 +56,10 @@ is asserted.
 | Natural terminal through q = 5 | a | [measuredBound](../../src/Uniform2754ChainRadiusProofJointShiftJoined.lean) sums measured. The first two vanish by forwardRate. [paidThree](../../src/Uniform2754ChainRadiusProofJointShiftLightPriceThree.lean), [paidFourOnce](../../src/Uniform2754ChainRadiusProofJointShiftLightFourOnce.lean) and [paidFive](../../src/Uniform2754ChainRadiusProofJointShiftLightFiveTotal.lean) give 350957700, 54626071 and 976935797 billionths. |
 | Natural terminal q = 6–28 | b | [RetainObligations](RetainObligations2752.md) and [WalkPort](WalkPort2752.md) give the conditional sum 103713886858 billionths. Apply [joinedBound](../../src/Uniform2754ChainRadiusProofJointShiftLightJoined.lean), [joined_eq_sum](../../src/Uniform2754LightJoinedSplit.lean) through 19, then [joined_large](../../src/Uniform2754LightLargeTickets.lean), [flightUpper](../../src/Uniform2754ChainRadiusProofJointShiftLightTop.lean) and [entire](../../src/Uniform2754ChainRadiusProofJointShiftLightTotal.lean) at the late cuts. |
 | Walk numerical inputs | b | [Walk](Uniform2754WorkerThreeWalk.md), [Spill](Uniform2754WorkerThreeSpill.md), [HighWalk](Uniform2754WorkerThreeHighWalk.md) and [LastWalk](Uniform2754WorkerThreeLastWalk.md) give conditional bounds for 69 width/load combinations and 162 late stage pairs. [RetainedTerminal §6](RetainedTerminal2752.md) checks the aggregation. Keep projection and spill ceilings separate. |
+| Source comparisons to retain | b | [RetainSource](RetainSource2752.md) reduces the retained bound to 257 closed propositions on the chosen grid. Sum the eight position ceilings at each width and load. Each late guard gives the test and storage via [grossEnough](../../src/Uniform2754ChainRadiusProofJointShiftLightGross.lean) and [columnStored](../../src/Uniform2754ChainRadiusProofJointShiftLightStore.lean). |
 | Retain replay identification | d | [RetainDelta, input identification](RetainDelta2752.md) and [Walk §1](Uniform2754WorkerThreeWalk.md) condition their calculations on the actual books, menu, terminal moments and weights. The histogram and policy checks alone do not identify all generated inputs to directPrice and finalTicket. |
 | joint, plan, positive schedule and dom | b | [BandSchedule](BandSchedule2752.md) and [BandCover](BandCover2752.md) construct the paths and cover on interiorD ∧ Helpers.A. Use [PathsAt.nonneg and PathsAt.dom](../../src/Uniform2752InteriorBandSchedule.lean). Select one minimum guard set before relaxing. |
-| Interior helper bounds and spill | a | [Helpers.h₁ through h₄](../../src/Uniform2752InteriorFoldHelpers.lean) and [spill_ceil, spill_ceil_sum](../../src/Uniform2752InteriorFoldSpill.lean) supply the count side of the interior route. This A differs from the constant true large-load A. |
+| Interior helper bounds and spill | a | [Helpers.h₁ through h₄](../../src/Uniform2752InteriorFoldHelpers.lean) and [spill_ceil, spill_ceil_sum](../../src/Uniform2752InteriorFoldSpill.lean) supply the count side of the interior route. The alternative large-load route uses this same A. |
 | Trace to Sound | a | [Program.trace_pay](../../src/Uniform2752InteriorBandTracePay.lean), [physical_program](../../src/Uniform2752InteriorBandPhysicalProgram.lean) and [sound_of_programs](../../src/Uniform2752InteriorBandProgramSound.lean) consume the marked trace, physical rows, evaluation and price proofs. |
 | Physical Sound and arithmetic comparison | b | [InteriorCheap §§2–6](Uniform2754WorkerThreeInteriorCheap.md) on the [Interior](Uniform2754WorkerThreeInterior.md) and [Fold](Uniform2754WorkerThreeInteriorFold.md) hypotheses uses a single fibre payment, strict guard growth and the 20-bit affine deduction. Ordinary evaluation f ≤ packed Y ≤ old X at the selected predecessor. All 9704 comparisons passed including nine zeros. |
 | 75 width/load bounds to affine joint | b | [BandPort §§1–3](BandPort2752.md) uses [joint_of_rows](../../src/Uniform2752InteriorFoldRows.lean) on three widths and q = 4–28. For the same kernel as Sound, bound the sum at the actual predecessors by the sum of Y before applying [tick_of_nat](../../src/Uniform2752InteriorFoldTickDefs.lean). [BandPairs](scripts/BandPairs2752.py) reproduced 2220768243 + 3752528 spill ticks. Rounding once per pair saves 4904 ticks over [per-case rounding](BandAffine2752.md). The kernel bounds and their Lean application remain to be proved. |
@@ -67,11 +69,15 @@ is asserted.
 
 ## Missing supplier (d)
 
-Identify the numerical retain inputs with the chosen source functions.
-One way to discharge this directly is to prove the 26 Z ceilings of
-[RetainJoint](RetainJoint2752.md) and the 69 receipts and 162 stage
-pairs of [WalkPort §3](WalkPort2752.md) on the same grid. This avoids
-a separate compiler or floating-point correctness premise.
+Prove the fields of Evidence in [RetainSource](RetainSource2752.md).
+The [generator](scripts/RetainSource2752.py) lists 26 direct zRow
+bounds at denominator 2⁷¹, 69 width bills for loads 6–28 and 162
+stage guards for loads 20–28. The guards include 4050 scalar
+storage comparisons. [RetainSuppliers](RetainSuppliers2752.md)
+shows how a Receipt bounds its bill and successive Saved witnesses
+with the matching list and storage bounds give a guard. Keep the
+same cuts in both proofs. The replay provides candidate numbers.
+The inequalities still need proofs on the source functions.
 
 This is the gap between the numerical inputs and the source expressions on this route. I found no additional missing paper step at the interfaces above. The paper rows still need formalization. In particular no assembled
 reader, unconditional call floor, six large-load certificates, physical
