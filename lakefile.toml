@@ -2728,6 +2728,7 @@ globs = [
   "HT3LiveLazyMissAdvanced",
   "HT3LiveLazyMissRange",
   "HT3LiveLeftComparedBank",
+  "HT3LiveLeftComparedCursor128",
   "HT3LiveLeftComparedLabel",
   "HT3LiveLeftComparedNodeBeforeSlot128",
   "HT3LiveLeftComparedNodeBeforeStart128",
