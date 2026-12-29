@@ -183,3 +183,16 @@ The tag fields are `Guard.third v m`, `Guard.second v m`,
 `Guard.first v m` and `Guard.owner v m`. Use `Guard.ownRows v` for the
 whole attempt. `Guard.same` and `Guard.paid` state the remaining
 hypotheses explicitly.
+
+Run `python3 -I -B docs/reduction/scripts/SignTargetFixture2752.py`
+from the root to repeat the check with a C++17 compiler. The script
+instruments a temporary copy of the public runner and uses its default
+public inputs. It records the live query bytes and compares them in
+order with the normalized runs. For the three trees it checks both the
+representative and selected runs and compares the selected target
+after success. It forces the return register to signal a miss on the
+first three visits at the selected layer. On the fourth it redirects
+the successful owner halt to the retry handler. Visit five ends with
+a normal issue. The 14 stage comparisons cover 11,463,641 live packets.
+The instruction counts of the instrumented run include replays and
+are unsuitable as costs.
