@@ -2554,6 +2554,7 @@ globs = [
   "HT3LiveLazyMissAdvanced",
   "HT3LiveLazyMissRange",
   "HT3LiveLeftComparedBank",
+  "HT3LiveLeftComparedLabel",
   "HT3LiveLeftComparedWaiting",
   "HT3LiveMatchedInsertedTree",
   "HT3LiveMatchedScanTree",
