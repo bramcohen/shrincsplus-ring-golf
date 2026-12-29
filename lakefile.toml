@@ -3917,6 +3917,7 @@ globs = [
   "ReaderGrid2752",
   "ReaderIssueDomain2752",
   "ReaderPath2752",
+  "ReaderPlacement2752",
   "ReaderSupply2752",
   "Recover",
   "RecoverFinish",
