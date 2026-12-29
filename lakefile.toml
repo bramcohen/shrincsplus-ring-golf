@@ -5071,6 +5071,7 @@ globs = [
   "Uniform2752CompressionBudgets",
   "Uniform2752CoupledDeepRule",
   "Uniform2752CoupledExchange",
+  "Uniform2752CoupledGate",
   "Uniform2752CoupledSchema",
   "Uniform2752CoupledService",
   "Uniform2752CoverCovers",
