@@ -7339,6 +7339,7 @@ globs = [
   "Uniform2752LargeFirstPlan",
   "Uniform2752LargeFirstPrefix",
   "Uniform2752LargeFirstProduct",
+  "Uniform2752LargeFirstProjection",
   "Uniform2752LargeFirstRank",
   "Uniform2752LargeFirstRates",
   "Uniform2752LargeFirstRefresh",
