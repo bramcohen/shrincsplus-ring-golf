@@ -3225,6 +3225,7 @@ globs = [
   "KeygenHandoffBeforeStep",
   "KeygenHandoffBranchFields",
   "KeygenHandoffCommon",
+  "KeygenHandoffCompared256ParentBeforeSlot",
   "KeygenHandoffCompared256ParentSpan",
   "KeygenHandoffFinish256",
   "KeygenHandoffFinish257",
