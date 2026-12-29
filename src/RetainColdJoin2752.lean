@@ -1,4 +1,5 @@
 import RetainCatalog2752
+import RetainRadix2752
 
 namespace RetainPacked2752.ColdJoin
 open RetainBatch2752
@@ -66,14 +67,14 @@ theorem lane_eq (q : Nat) (fee : Tariff) (w : State) (d : Fin 4) (s m r : Nat) :
 def index (key : Key) := key.1.val + 4*(key.2.1 + 32*key.2.2)
 
 def joined (q : Nat) (fee : Tariff) (c x tx : Nat) (xs : Batch Selection.Key) :=
-  collect index (expand (lane q fee c x tx) xs)
+  radix index 12 (expand (lane q fee c x tx) xs)
 
 theorem joined_eq (q : Nat) (fee : Tariff) (w : State) (E L : Nat)
     (xs : Batch Selection.Key) :
     value (readCold q {w with k := w.k+E+L})
       (joined q fee (w.k+E+L) w.x w.tx xs) =
       value (Selection.quote (lanePrice q fee) w E L) xs := by
-  rw [joined, collect_eq, expand_eq]
+  rw [joined, radix_eq, expand_eq]
   congr 1
   funext key
   rcases key with ⟨d,s,m,r⟩
