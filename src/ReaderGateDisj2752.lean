@@ -163,18 +163,20 @@ theorem cw_of_tw : ∀ q r, M.decode q = some r → ∀ c, c ∈ M.cands r → M
 include hd tw in
 theorem hR_of_tw : ∀ q ∈ R.cells, R.Presc q → R.W q = T q := by
   intro q hq ps
-  have d : (fams4 (K := K) U R Q zavail M hid vs fi vo un pl 2).decode q = some ⟨q, hq⟩ := by
+  have d : (fams4 (K := K) U R Q zavail M hid vs fi vo un pl 2).decode q =
+      some (⟨q, hq⟩ : {q // q ∈ R.cells}) := by
     change (@dite _ (q ∈ R.cells) (Classical.propDecidable _) (fun h => some ⟨q, h⟩)
-      (fun _ => none)) = some ⟨q, hq⟩
+      (fun _ => none)) = some (⟨q, hq⟩ : {q // q ∈ R.cells})
     rw [dif_pos hq]
   exact (tableword_cell (fams4 (K := K) U R Q zavail M hid vs fi vo un pl) hd tw d ps).symm
 
 include hd tw in
 theorem hU_of_tw : ∀ q ∈ U.cells, U.Presc q → U.W q = T q := by
   intro q hq ps
-  have d : (fams4 (K := K) U R Q zavail M hid vs fi vo un pl 3).decode q = some ⟨q, hq⟩ := by
+  have d : (fams4 (K := K) U R Q zavail M hid vs fi vo un pl 3).decode q =
+      some (⟨q, hq⟩ : {q // q ∈ U.cells}) := by
     change (@dite _ (q ∈ U.cells) (Classical.propDecidable _) (fun h => some ⟨q, h⟩)
-      (fun _ => none)) = some ⟨q, hq⟩
+      (fun _ => none)) = some (⟨q, hq⟩ : {q // q ∈ U.cells})
     rw [dif_pos hq]
   exact (tableword_cell (fams4 (K := K) U R Q zavail M hid vs fi vo un pl) hd tw d ps).symm
 
@@ -207,9 +209,11 @@ theorem low_bg (Δ : Deep sz K) (bg : Query → BitVec 256) (sk : SecretKey)
     (pc : Place (fams4 (K := K) U R Q zavail M hid vs fi vo un pl) Δ bg sk T) {q : Query}
     (h : q.2.toNat % 256 = 255 ∨ q.2.toNat % 256 = 3) (hr : q ∉ R.cells) (hu : q ∉ U.cells) :
     T q = bg q := by
-  have sh : Shape q := Or.inr (Or.inl ⟨by omega, by omega, by omega⟩)
+  have h' : q.2.toNat % 256 ≠ 1 ∧ q.2.toNat % 256 ≠ 2 ∧ q.2.toNat % 256 ≠ 231 := by
+    rcases h with h | h <;> omega
+  have sh : Shape q := Or.inr (Or.inl h')
   obtain ⟨dn, nf⟩ := shape_disj Δ sh
-  exact pc.2.2 q dn (gate_none_low U R Q zavail M hid vs fi vo un pl (by omega) hr hu)
+  exact pc.2.2 q dn (gate_none_low U R Q zavail M hid vs fi vo un pl h'.2.2 hr hu)
     (not_gen_of_form nf)
 
 /-- The padding query. -/
