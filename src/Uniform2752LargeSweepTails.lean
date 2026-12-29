@@ -1,5 +1,9 @@
 import Uniform2752LargeSweepDonor
 
+set_option autoImplicit false
+namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor
+open Finset
+noncomputable section
 
 variable {X Y : Type} [Fintype X] [Fintype Y] [DecidableEq Y]
 variable [DecidableEq X]
