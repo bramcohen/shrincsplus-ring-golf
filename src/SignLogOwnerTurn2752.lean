@@ -63,7 +63,10 @@ theorem finish_run (pc : s.pc = front h) (ctrl : s.getReg .x3 = 0x100000)
     · exact symRun_sound (enter_ok .six) start s pc True.intro
   have keep : u.mem = s.mem := by cases h <;> rfl
   have f : u.getReg .x6 = s.getReg .x6 := by cases h <;> rfl
-  have link : u.getReg .x1 &&& ~~~1#64 = resume h := by cases h <;> rfl
+  have ra : u.getReg .x1 = resume h := by cases h <;> rfl
+  have link : u.getReg .x1 &&& ~~~1#64 = resume h := by
+    rw [ra]
+    cases h <;> decide
   have callpc : u.pc = 0x3be8 := by cases h <;> rfl
   obtain ⟨v,middle,out,regs,flag,back,_⟩ :=
     LogHeads.clear heads_at callpc (call_layout inv root f keep)
