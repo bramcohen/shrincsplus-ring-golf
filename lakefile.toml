@@ -2254,6 +2254,7 @@ globs = [
   "HT3GrandchildLayout2752",
   "HT3GrandchildSeek2752",
   "HT3GrandchildTransfer2752",
+  "HT3HeapKept",
   "HT3KeygenChain",
   "HT3KeygenGroup",
   "HT3KeygenGroups",
