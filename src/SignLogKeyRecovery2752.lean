@@ -21,7 +21,7 @@ theorem word_tips (j : Nat) : ∀ m es, QAll KeyWord (tipsB T j m es) := by
   | zero => intro es; exact qall_pure _ _
   | succ m ih =>
     intro es
-    rw [tipsB]
+    unfold tipsB
     exact qall_bind _ _ _ (word_tip T j _) fun _ => ih _
 
 theorem word_more (j n : Nat) (le re X Y : List Ent) :
@@ -31,7 +31,7 @@ theorem word_more (j n : Nat) (le re X Y : List Ent) :
   | zero => intro es s q; exact qall_pure _ _
   | succ f ih =>
     intro es s q
-    rw [moreB]
+    unfold moreB
     split
     · exact qall_pure _ _
     cases q with
@@ -49,7 +49,7 @@ theorem word_use (j : Nat) (le re F : List Ent) :
   | nil => intro es out; exact qall_pure _ _
   | cons p ps ih =>
     intro es out
-    rw [useB]
+    unfold useB
     split
     · exact ih _ _
     · exact qall_bind _ _ _ (word_askB _ _ _ _) fun _ => ih _ _
@@ -67,7 +67,7 @@ theorem word_down : ∀ n H, QAll KeyWord (batchDown T n H) := by
   | zero => intro H; exact qall_pure _ _
   | succ n ih =>
     intro H
-    rw [batchDown]
+    unfold batchDown
     exact qall_bind _ _ _ (word_node T _ _) ih
 
 theorem word_recover (x : Half) : QAll KeyWord (recover T x) :=

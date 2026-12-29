@@ -26,7 +26,7 @@ theorem word_fill (j : Nat) {nl nr : St → OracleComp HashSpec (Bool × St)}
   | zero => intro x; exact qall_pure _ _
   | succ n ih =>
     intro x
-    rw [fillP]
+    unfold fillP
     split
     · exact qall_pure _ _
     split
@@ -48,7 +48,7 @@ theorem word_next (u : Shape) : ∀ s, QAll KeyWord (nextP T u s) := by
     cases s with
     | join => exact qall_pure _ _
     | tip es =>
-      rw [nextP]
+      unfold nextP
       split
       · exact qall_bind _ _ _ (word_tip T _ _) fun _ => qall_pure _ _
       · exact qall_pure _ _
@@ -57,7 +57,7 @@ theorem word_next (u : Shape) : ∀ s, QAll KeyWord (nextP T u s) := by
     cases s with
     | tip => exact qall_pure _ _
     | join es a b n ps =>
-      rw [nextP]
+      unfold nextP
       split
       · refine qall_bind _ _ _ (word_fill j il ir _ _) ?_
         intro x
