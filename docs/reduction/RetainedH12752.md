@@ -407,3 +407,16 @@ two lag-nine orientations. Here the grid terms use probability
 units, so each excess includes division by 2048. The input weights
 must already include the rate denominator. A bound on every final
 suffix-table entry is still an explicit premise.
+
+### Donor audit follow-up
+
+The process retains the full transition mass at every site in A ∪ R.
+At a previously visited terminal site the excess moves to the basic
+charge. Distinct occupied sites pay at most the sum of terminal excesses
+(`terminal_total`). Only early roots can supply matching edges.
+The order uses odd early indices 2t+1, even arrival indices 2(s−9),
+and late or guard indices 72+date. The near condition applies only
+from early roots to ordinary destinations. The tape bound includes the
+initial date and caps guard-tested labels at 44, other labels at 45.
+The physical producer must still identify the tested labels and preserve
+the uniform guard column.

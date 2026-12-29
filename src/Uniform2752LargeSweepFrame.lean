@@ -75,12 +75,31 @@ theorem Leg.nonzero_of_reachable (d : Leg) (h : d.reachable) : d.delta ≠ 0 := 
   have pos : 0 < 2^(11-(d.start-d.finish))-1 := by omega
   exact ne_of_gt (by positivity)
 
-theorem frame_order {X : Type} (slot : X → ℕ) (d : X → X → Leg)
-    (latest : ∀ x y, (d x y).start ≤ slot y+9)
-    (near : ∀ x y, (d x y).live → (d x y).start ≤ slot x+9 → (d x y).sameFrame) :
-    ∀ x y, (d x y).reachable → slot x < slot y :=
-  fun x y h => ((d x y).earlier _ _ (latest x y) (near x y h.1)
-    ((d x y).nonzero_of_reachable h)).1
+theorem frame_order {X : Type} (kind : X → SlotKind) (d : X → X → Leg)
+    (timed : ∀ x y, (kind y).timed (d x y).start)
+    (near : ∀ x y t, kind x = .early t → (kind y).ordinary →
+      (d x y).live → (d x y).start ≤ t.val+9 → (d x y).sameFrame) :
+    ∀ x y, (kind x).source ∧ (d x y).reachable → (kind x).index < (kind y).index := by
+  rintro x y ⟨src,h⟩
+  have time := timed x y
+  cases eq : kind x with
+  | arrival s => simp [eq,SlotKind.source] at src
+  | late s => simp [eq,SlotKind.source] at src
+  | early t =>
+    have far (ord : (kind y).ordinary) : t.val+10 ≤ (d x y).start := by
+      have miss : ¬ (d x y).start ≤ t.val+9 := fun short =>
+        (d x y).nonzero_of_reachable h ((d x y).miss (near x y t eq ord h.1 short))
+      omega
+    cases ey : kind y with
+    | late s => simp only [SlotKind.index]; omega
+    | early a =>
+      have := far (by simp [ey,SlotKind.ordinary])
+      simp only [ey,SlotKind.timed,SlotKind.index] at time ⊢
+      omega
+    | arrival s =>
+      have := far (by simp [ey,SlotKind.ordinary])
+      simp only [ey,SlotKind.timed,SlotKind.index] at time ⊢
+      omega
 
 #print axioms frame_order
 end

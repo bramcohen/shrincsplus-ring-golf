@@ -50,7 +50,7 @@ theorem first_witness (owner : Y → Fin width) (hx : omitSite < width) (hy : ds
     (hs : List Hop) (rest : followsTape p T D u hs)
     (price : labelBudget width n / 2^(u-n) * (hs.map Hop.price).prod ≤ c) :
     witnessed p μ T D c := by
-  refine Or.inr ⟨u,_,hs,tape_first owner old sub nu ud src off arrive fixed,rest,?_⟩
+  refine Or.inr ⟨u,_,hs,ud,tape_first owner old sub nu ud src off arrive fixed,rest,?_⟩
   apply le_trans _ price
   apply mul_le_mul_of_nonneg_right (fresh_le_budget hx hy nu)
   have step (a : Hop) : 0 ≤ a.price := by
