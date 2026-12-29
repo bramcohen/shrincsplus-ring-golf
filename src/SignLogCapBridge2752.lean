@@ -63,7 +63,7 @@ theorem Live.scanAt (l : Live entry h mark inv n k st s) (both : Both st.1 s)
   · rw [l.ready.limit, l.limit, bound_eq_limit]
 
 /-- Worker 8's `ScanAt` with the answer tape and the table invariant is `Cap.Live`. -/
-theorem _root_.Alias29.U2752.LogCap.ScanAt.toLive {fs : History Place} {tape : Fin (2^25) → Hash}
+theorem _root_.Alias29.U2752.LogCap.ScanAt.toLive {fs : History Place} {tape : Fin (2^25) → BitVec 256}
     (d : ScanAt entry tree h mark fs i j s)
     (taped : ∀ x : Fin (2^25), x.val < i → tape x = h (SaltWire.index entry h x.val))
     (tables : inv fs (fun p => s.getMem p.val)) :
