@@ -27,7 +27,7 @@ theorem reindexed_source_price [Fintype K] [DecidableEq K]
     ENNReal.ofReal (((∑ ω, ∑ a, ∑ b, charge (ω, a, b)) /
       ((Fintype.card Ω : ℚ) * (2^128 * 2^128)) : ℚ) : ℝ) ≤ expectedValue p amount := by
   rw [sameEV (r.reindex e).law, expectedValue_map]
-  simpa only [ReaderPopulation, umean, Fintype.sum_prod_type, Fintype.card_prod,
+  simpa only [Replica.reindex, ReaderPopulation, umean, Fintype.sum_prod_type, Fintype.card_prod,
     Fintype.card_fin, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] using
     uniform_charge_le (fun i => r.out (e i)) charge amount nn price
 

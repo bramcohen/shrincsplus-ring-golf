@@ -58,7 +58,9 @@ theorem readerSource_amount (r : Replica (readerBaseDraw s adv D))
     (amount : RawTable × Seed D → ENNReal) :
     expectedValue (avgKeys nu (original D)) amount =
       expectedValue (uniform (ReaderPopulation r.I)) (fun z => amount (readerSource s adv D r z)) := by
-  simpa only [expectedValue_map] using sameEV (sourceReplica s adv D r).law amount
+  have law := sameEV (sourceReplica s adv D r).law amount
+  rw [expectedValue_map] at law
+  exact law
 
 #print axioms sourceReplica
 #print axioms readerSource_amount
