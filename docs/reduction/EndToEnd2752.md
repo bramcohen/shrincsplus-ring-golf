@@ -1,12 +1,9 @@
 # From the 2,752-byte images to the security field
 
-Source audit at `8cbb8497e5`. The target is unconditional. The proof below
+Source audit at `49c983665f`. The target is unconditional. The proof below
 is conditional on the outstanding inputs in §5. The central theorem already
-exists as [security_inputs_bands](../../src/Uniform2752SecurityInputsBands.lean).
-It is possible to assemble this field without a new global screen or a call
-to the old `Ledger.security`. In particular, the candidate in
-[security_of_fits](../../src/Uniform2754LedgerSecurity.lean) has different
-images. Paths below are relative to `src/` unless linked.
+exists as [security_inputs_fold](../../src/Uniform2752SecurityInputsFold.lean).
+Treat `top2752'` (different allocation) and `Ledger.security` (different images) as legacy here.
 
 ## 1. Statement and order of application
 
@@ -25,19 +22,35 @@ verification. Write win(a,Q) for its left side.
 Use [images2752_certificate_of](../../src/Assembly2752Limits.lean) with
 KeyEvidence, SignEvidence and AverageEvidence for these images. Its last
 argument receives Completeness from the honest proof. Within that argument
-construct the reader of §2 using Completeness and apply the bands theorem
+construct the reader of §2 using Completeness and apply the Fold theorem
 with §3 and the keygen floor. This yields `Certificate s 502029` once
 those inputs exist. The number 502029 bounds verification cycles. It never
 replaces Q. This choice avoids a circular appeal to the finished certificate.
 
-The following is the call chain, in order from consumer to supplier.
+### Inputs before composition
 
-1. `SecurityInputsNarrow.security_inputs_bands` calls
+Amounts are in μG unless marked. A checked numerical implication still
+requires proof of its physical premises. Owners below are suggestions.
+
+| Input | Booked | Evidence at this revision | Owner |
+|---|---|---|---|
+| R | Every a,Q in the reader range, n = gap = 0 | Conditional payment and transfer in §2. No uniform term for cmp and top on the same data. | Reader, player, signer |
+| hkg | ≥ 380724 calls on every run | ≥ 380724 compressions proved, call conversion conditional (§5). | Keygen |
+| Rank | All narrow steps | All 21 slice certificates give the instance below. | Product, closed |
+| F | 1432 before 0.123 | 1062.634 paper, warm and terminal inputs open. | Retained |
+| J | 2135.5 jointly | 2239197523 ticks checked for the table, physical schedule open. | Interior |
+| L | 1144 | 1198008721 ticks by composition on paper, twelve cases to port. | Late |
+| M1 | 10375 | 108096324908263/10419000000 from the three caps and paired bound. | Small-load assembly |
+| H1 | 713.58 | 109·4002/4379 + 520025277/2^20 conditional on the six sums in §3. | Large loads |
+
+### Call chain from consumer to supplier
+
+1. `SecurityInputsNarrow.security_inputs_fold` calls
    [Narrow.security_images2752_rankStep](../../src/Uniform2752FinalPProductRootCostV5N.lean)
    with R, M1, H1 and hkg. Bring
    [rankStepHoldsNarrow_fact](../../src/Uniform2752FinalPProductRankSlicesAll.lean)
    into scope. It uses `RankCert.fullSlicesHold` over 21 slices. This closes
-   the instance in the bands statement even though `security_inputs_certified`
+   the instance in the Fold statement even though `security_inputs_certified`
    in that file instantiates a different allocation.
 2. `StepsR.Narrow.rootCostV_chosen` supplies the root comparisons to
    [security_images2752_rootCostV](../../src/Uniform2752SecurityImagesRootCost.lean).
@@ -168,13 +181,13 @@ by r, while M1 already includes r.
 
 ### Small loads
 
-[Physical.hM1_of_balance](../../src/Uniform2752LocalFourHM1Fold.lean)
-needs the following three actual bounds. The bands caps are simultaneous.
+[Physical.hM1_of_fold](../../src/Uniform2752LocalFourHM1Fold.lean)
+needs the following three actual bounds. The Fold caps are simultaneous.
 
 | Input | Required inequality | Cap in μG |
 |---|---|---:|
-| retain | Σ over Fin 26 of retainedAt ≤ F + 0.123 | F ≤ 1064.02 |
-| joint | totalCost exactRows ≤ J | J ≤ 2503.3 |
+| retain | Σ over Fin 26 of retainedAt ≤ F + 0.123 | F ≤ 1432 |
+| joint | totalCost exactRows ≤ J | J ≤ 2135.5 |
 | late | lateSum ≤ L | L ≤ 1144 |
 
 * **Retained.** [retain_of_table](../../src/Uniform2752TopInputsComposed.lean)
@@ -183,7 +196,7 @@ needs the following three actual bounds. The bands caps are simultaneous.
   specializes the warm inequality for every due deck to the checked
   natural deck, then substitutes its terminal cap in billionths of μG.
   [WarmCharge](WarmCharge2752.md) gives the paper choice
-  958.920 + 103.714 = 1062.634 ≤ 1064.02. Supply the repaired warm
+  958.920 + 103.714 = 1062.634 ≤ 1432. Supply the repaired warm
   inequality and terminal certificate on that deck. The 0.123 is added
   once outside F. A terminal bound alone does not pay the direct part.
 * **Three, complete, incomplete/D1.** `splitTotal` gives the exact
@@ -192,34 +205,77 @@ needs the following three actual bounds. The bands caps are simultaneous.
   and `gap` on gapRows (G). Add their upper bounds to obtain Y+C+G.
   These are row costs, so the equality of finite sums suffices even
   when underlying events overlap. [Stem.D1.checkedInvoice](../../src/Uniform2754IncompleteD1CellCheck.lean)
-  is a conditional route for gapRows. The bands proof below covers all
+  is a conditional route for gapRows. The Fold proof below covers all
   three together. No separate D1 surcharge or three-grid bill is then due.
-* **Joint interior.** [Bands.joint_of_kernel](../../src/Uniform2752InteriorBandAssembly.lean)
-  needs one nonnegative schedule with pointwise mass ≥ 1 on
-  `interiorD ∧ Helpers.A` for loads 4 through 28, `Sound` and
-  `Certified` for the same kernel. `Sound.hX` bounds each mean by its
-  certified numerator divided by (16·2^k)^load · 2^200.
-  Equivalently the path approach [joint_of_paths](../../src/Uniform2752InteriorBandSchedule.lean)
-  requires cover, cost and bill. For each cell the interior indicator
-  is bounded by the spill indicator plus the sum of masses. Average
-  over the common bucket and target, then multiply by nonnegative W.
-  [joint_of_schedules](../../src/Uniform2752InteriorBandTicks.lean)
-  supplies the selected grid's tick comparisons and total to
-  [joint_of_route](../../src/Uniform2752InteriorBandRoute.lean).
-  `Bands.joint_cap` converts 2530580843 ticks to the stated J cap.
-  The tick table does not establish that the physical masses fit it.
-* **Late.** [late_of_rows](../../src/Uniform2752TopInputsComposed.lean)
-  uses [Late.bill](../../src/Uniform2754ChainLateProof.lean) at
-  L = 864437447/2^20 ≤ 1144. It needs `cell ≤ ticks` for j = 32…43,
-  all widths and loads 3…28. `Late.small` handles lower loads.
-  [Late.Rows.Six.verified](../../src/LateDirectChecked.lean) covers
-  direct loads 7…28. Its `weighted` still takes `lo` for 3…6 and
-  concludes `pooled direct ≤ 723609753`. A pooled inequality cannot
-  imply every cell bound. A pooled route must connect the remaining
-  late charges and their sum to lateSum, or supply the row premise.
+* **Joint interior.** [InteriorFold.joint_of_route](../../src/Uniform2752InteriorFoldRoute.lean)
+  needs one schedule, nonnegativity pos, domination dom on
+  `interiorD ∧ Helpers.A` at loads 4…28 and hX bounding each mean by
+  caseX divided by (16·2^k)^load · 2^200. For dom it suffices to select
+  a member with mass at least one per covered draw by `joint_of_choice`.
+  Outside Helpers.A pay the spill once. Inside it the sum of nonnegative
+  masses dominates the indicator even if several cases qualify.
+  Average over the common bucket and target, multiply by nonnegative W
+  and sum. [joint_of_schedules](../../src/Uniform2752InteriorFoldJoint.lean)
+  uses [caseT and case_total](../../src/Uniform2752InteriorFoldTicks.lean).
+  The [paper sum](Uniform2754WorkerThreeInteriorFold.md) is 2239184196
+  ticks. [Separate ceilings](Uniform2754WorkerThreeInteriorFoldPlan.md)
+  add 13327, leaving 36525 under 2239234048. The table check does
+  not establish that the physical schedule fits caseX.
+* **Why joint matters.** There are no individual Y,C,G caps in Fold.
+  [Three.aggregate](../../src/Uniform2754ChainThreeInvoice.lean) needs
+  Invoice for the [separate target](../../src/Uniform2754ChainPhysicalInvoiceBudget.lean)
+  1870.230649. [CompleteBand](CompleteBand2752.md) reports 289527734
+  ticks against 376.549258 on paper. The D1 invoice above concludes
+  508.13 conditionally. Even the three separate ceilings sum to
+  2754.909907, above J. They cannot replace the joint proof.
+* **Late.** Use the pooled proof below at L = 1144. The alternative
+  [late_of_rows](../../src/Uniform2752TopInputsComposed.lean) takes
+  individual cell inequalities. A pooled inequality need not imply them.
 
-[Bands.balance_of_caps](../../src/Uniform2752SecurityInputsBands.lean)
-gives F+J+L ≤ 4711.32 ≤ 4711.5. [deep_le](../../src/Uniform2752LocalFourM1.lean)
+#### Late from the twelve small cells
+
+[Late.Rows.Six.weighted](../../src/LateDirectChecked.lean) already uses
+`verified` for loads 7…28. Its remaining `lo` bounds the full sum of
+PooledRows.charge over dates for each width and load 3…6. The following
+are the [Six.ticks](../../src/LateDirectSixFees.lean) entries at indices
+2…5. [Six.early](../../src/LateDirectSixBound.lean) equates these to
+directTicks on this range.
+
+| Width | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|
+| 16 | 78 | 745299 | 3870819 | 8189112 |
+| 32 | 6 | 39544 | 596996 | 2774833 |
+| 64 | 1 | 320 | 8515 | 109062 |
+
+Port the six cases of [earlyPrice](../../src/Uniform2753Early.lean)
+(all load 3, widths 16 and 32 at load 4, width 16 at load 5) and
+the complementary six of [sixCells](../../src/Uniform2753ThroughSix.lean).
+Each displayed integer agrees with the conclusion used in the matching
+case after rewriting tailOffer. Specialize the same total lemma at 16
+and reduce the right side with Six.early and the table, without importing
+the older target. This matters because Uniform2753Tail is absent here.
+The comparison of all twelve literals is a source check. The port must
+still elaborate with the underlying totals available.
+
+Thus `Six.weighted lo` supplies 723609753 ticks. By
+[pooled_split](../../src/Uniform2754ChainLateProofDpPooled.lean) the
+other summands are projected and incomplete. Use `weightedProjection`
+from [the shared rows generator](../../generators/Uniform2754ChainLateProofDpSharedRows.py)
+and [weightedIncompleteClosed](../../src/Uniform2754ChainLateProofDpIncompleteClosed.lean).
+[weightedLate](../../src/Uniform2754ChainLateProofDpWeightedClose.lean)
+combines them by addition, since
+
+    723609753 + 89609654 + 384789314 = 1198008721 ≤ 1199570944.
+
+[batched_late_le_cap](../../src/Uniform2752LocalFourHM1Caps.lean)
+converts the last ceiling divided by 2^20 to 1144. This proves the
+paper implication for lateSum, which is Edge.late times 10^6. Include
+the generated direct fees and shared rows when checking the composition.
+
+#### Small-load total
+
+`fold_caps_balance` gives F+J+L ≤ 1432+2135.5+1144 = 4711.5.
+[deep_le](../../src/Uniform2752LocalFourM1.lean)
 uses `lowBill exactValid` to add 0.123 and 9.199, giving ≤ 4720.822
 before scaling. With `paired_candidate`, `m1_le_10375_balance` and
 `hM1_of_balance` give
@@ -227,17 +283,22 @@ before scaling. With `paired_candidate`, `m1_le_10375_balance` and
     M1 = 10^6 r tableCost(repairRate)
        ≤ (5713/4379) · 2786.815191 + r · 4720.822 < 10375.
 
-This is the reason the caps can move together. The older `top2752'`
-requires J ≤ 2034 and `security_inputs_fold` requires J ≤ 2135.5.
-Substituting the band cap in either would leave a false cap comparison.
+The [bands variant](../../src/Uniform2752SecurityInputsBands.lean)
+instead books F = 1064.02 and J = 2503.3. Its tick ceiling 2530580843
+exceeds the Fold ceiling. It requires changing both caps and using its
+own theorem, even though the same balance argument applies.
 
 ### Large loads
 
 [HeavyBillParts.hH1_of_inputs](../../src/Uniform2752HeavyBillParts.lean)
-allows the specialization in `top2752'` independently of the small-load
-allocation. Take Rp to be the true regular probability, A always true and
+allows a trivial cover. Take Rp to be the true regular probability, A always true and
 all four exceptional sets empty. Then hR is reflexive, the four cardinal
-bounds hold and cover is vacuous. The remaining six inputs are as follows.
+bounds hold and cover is vacuous. The remaining six inputs are below. [DeepSweep](DeepSweep.md) gives the
+three width bounds on paper for a majorant, hence also for the true
+probability by nonnegative weights. [DeepFull](Uniform2754WorkerThreeDeepFull.md)
+reports 388974387 and 9278169 ticks for rest and hm. [DeepFinal](DeepFinal.md)
+reports 114961936 for hf including its census loss. These paper bounds
+still require physical Lean proofs.
 
 | Input | Weighted sum in ticks | Ceiling |
 |---|---|---:|
@@ -305,7 +366,7 @@ finishes the quantifiers.
 
 ## 5. Remaining work by proposed owner
 
-At the bands interface the open security inputs reduce to R, hkg, the
+At the Fold interface the open security inputs reduce to R, hkg, the
 six large-load inequalities and retain, joint, late. This count uses the
 trivial cover in §3. Here is a division of the work below those inputs.
 
@@ -313,14 +374,14 @@ trivial cover in §3. Here is a division of the work below those inputs.
 |---|---|
 | Keygen execution | Prove hkg for every hash and secret, including aborts. The prefix is 447 + 412·923 + 1 = 380724 raw calls. [keygen_compressions](../../src/Uniform2752KeygenFloor.lean) alone counts blocks. Supply `PrefixCalls` to `hkg_of_prefix`, or prove [OneBlockPlan](../../src/Uniform2752KeygenOneBlock.lean) for the plan in KeyEvidence and apply `hkg_of_oneBlockPlan`. |
 | Upper row law | Build the four rows, first passes and common supported record in §2 on [runDomain2752](../../src/Uniform2752RunDomain.lean) or a suitable extension. Verify the conditional hidden-input estimates on that coupling. |
-| Player path | Instantiate [coupled_deep](../../src/Uniform2752CoupledDeepRule.lean) with Prescribed, BgForm, OtherDisj, OtherFree and OtherOff. Supply the physical exterior law for the seed count and match every residual event of `pay_cases_keep_g` to the union in §2. |
+| Player path | Instantiate [coupled_full](../../src/Uniform2752CoupledRest.lean) with gate identification, GateDisj, Prescribed, BgForm, TableWord and Background. Supply the physical exterior law for the seed count and match every residual event of `pay_cases_keep_g` to the union in §2. |
 | Signer and descent | Prove the signing call floor, `SignSplitK`, first inactive issue transfer, history and binding, and `DescentK` on the same kept run. [Action-table row 1](../../src/Uniform2752FinalPExtMeterRates.lean) already carries (1+2^−60) times the ceiling. The physical payment still needs proof. |
 | Reader integration | Construct coin, v, adv, amount and the timed channel. Prove safety and decoder identities, the linked-event bound, `cmp` for every requested price and `top` for the literal experiment, with n = gap = 0. Return R uniformly in a,Q. |
-| Retained and late | Certify warm and terminal on one repaired guide. Separately discharge the late row bounds or finish the pooled connection described in §3. |
-| Interior | Instantiate pos, dom, Sound and Certified for the selected bands, including all three row classes. If using separate invoices instead, supply triple, other and gap with the same joint cap. For D1, `checkedInvoice` needs hasPrices and CellCheck on every relevant nonempty cell. |
+| Retained and late | Certify warm and terminal on one repaired guide. Port the twelve small-load cases and check the pooled composition in §3. |
+| Interior | Instantiate sched, pos, dom and hX for Fold, including all three row classes. If using separate invoices instead, supply triple, other and gap with the same joint cap. For D1, `checkedInvoice` needs hasPrices and CellCheck on every relevant nonempty cell. |
 | Large-load estimates | Certify h16, h32, h64, rest, hm, hf on the stated live range and common cut. |
 | Honest execution | Supply [KeygenPath.keyEvidence](../../src/Uniform2752KeygenPath.lean) with Front and its three numerical checks. Construct SignEvidence and AverageEvidence for the same images. For signer give-up, [rowsCover_of_tail](../../src/SignRowsTail2752.lean) takes ReplayFacts and TailRows. Match these to the actual frame and paid visit. This cover belongs to the honest proof, distinct from the reader's four row laws. |
-| Certificate assembly | Import the rank instance, specialize the bands inputs and apply §1. Check the combined certificate under the 24 GiB, 32 MiB and 10 h limits. No build or resource claim follows from this source audit. |
+| Certificate assembly | Import the rank instance, specialize the Fold inputs and apply §1. Check the combined certificate under the 24 GiB, 32 MiB and 10 h limits. No build or resource claim follows from this source audit. |
 
 [TopInputs2752](TopInputs2752.md) maps the honest fields in more detail.
 [CHECKLIST](../CHECKLIST.md) tracks the underlying estimates and builds.
