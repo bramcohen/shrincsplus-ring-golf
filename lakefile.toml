@@ -4753,6 +4753,8 @@ globs = [
   "Top2752ScanPrefix",
   "Top2752ScanQueue",
   "Top2752ScanRep",
+  "Top2752ScanRetry",
+  "Top2752ScanRetryTip",
   "Top2752ScanRoot",
   "Top2752ScanSeek",
   "Top2752ScanSep",
