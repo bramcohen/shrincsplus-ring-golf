@@ -4,6 +4,9 @@ import HonestPointwise
 /-!
 # 17e restated: conditioning on the mark value
 
+(Since 29 Dec stated on `legacy2752`, the submission with the earlier `Signer.image`: its
+inputs come from `Uniform2752ImageLiveInstance`, which is about that image.)
+
 The signer's mark is a function of the hash: it is computed from the HT3 key tree
 (`SignSelectedSetup.Chosen.selected`), while `job`, `LiveImage` and `Inputs` take a fixed mark. So
 `ImageLiveInstance.Inputs.machine` at a fixed mark is not satisfiable for a general `lost`. This
@@ -30,7 +33,7 @@ Statements.
 
 Named inputs, per `μ`: `inputs μ : Inputs sk m (lostMu μ) μ visit` (prices, machine, window,
 key_sep, now asked only where the real mark is `μ`), and `fresh μ` (`FreshVisitAvg` at
-`signDomain images2752 sk m (lostMu μ) μ visit`). The referee's added obligations are inside these:
+`signDomain legacy2752 sk m (lostMu μ) μ visit`). The referee's added obligations are inside these:
 (a) key_sep for `lostMu` (the key tree's footprint misses the message-salt range) is
 `(inputs μ).key_sep`; (b) the visit feet must miss the key tree's footprint, which now lies in the
 base, is a hypothesis of every route to `fresh μ` (`FootMissesBase`, `FreshScan.ScanMissesBase`).
@@ -184,15 +187,15 @@ set_option maxHeartbeats 1600000 in
 theorem gives_up_2752_marks (K : OracleComp HashSpec Y) (μOf : Y → Digest.Mark)
     (inputs : ∀ μ : Digest.Mark, Inputs sk m (lostMu lost K μOf μ) μ visit)
     (fresh : ∀ μ : Digest.Mark, Uniform2752.GiveUp.Avg2.FreshVisitAvg
-      (D := signDomain images2752 sk m (lostMu lost K μOf μ) μ visit)
-      (initialState images2752 .sign (sk,m)) μ visit (lostMu lost K μOf μ)
+      (D := signDomain legacy2752 sk m (lostMu lost K μOf μ) μ visit)
+      (initialState legacy2752 .sign (sk,m)) μ visit (lostMu lost K μOf μ)
       (runReach_of_live (image2752 (inputs μ))
-        (signDomain images2752 sk m (lostMu lost K μOf μ) μ visit)).base
+        (signDomain legacy2752 sk m (lostMu lost K μOf μ) μ visit)).base
       (runReach_of_live (image2752 (inputs μ))
-        (signDomain images2752 sk m (lostMu lost K μOf μ) μ visit)).foot
+        (signDomain legacy2752 sk m (lostMu lost K μOf μ) μ visit)).foot
       Uniform2752.FreshRetry.ceiling) :
     Pr[fun z => z.1 = false ∧ z.2.output = none |
-      withRandomOracle (withKeyEvent lost (images2752.run .sign (sk,m)))] ≤
+      withRandomOracle (withKeyEvent lost (legacy2752.run .sign (sk,m)))] ≤
         (1 : ENNReal) / 2^395 := by
   have hc : ENNReal.ofReal (Uniform2752.RetryH.H (1 - 1/120000) (1/10^10) (2^25) 26 : ℝ) ≤
       (1 : ENNReal) / 2^395 := by
@@ -202,8 +205,8 @@ theorem gives_up_2752_marks (K : OracleComp HashSpec Y) (μOf : Y → Digest.Mar
     refine (ENNReal.ofReal_le_ofReal h).trans_eq ?_
     norm_num [ENNReal.ofReal_div_of_pos, ENNReal.ofReal_pow]
   calc _ ≤ ∑' μ : Digest.Mark, Pr[fun z => z.1 = false ∧ z.2.output = none |
-          withRandomOracle (withKeyEvent (lostMu lost K μOf μ) (images2752.run .sign (sk,m)))] :=
-        joint_le_tsum lost K μOf (images2752.run .sign (sk,m)) (fun r => r.output = none)
+          withRandomOracle (withKeyEvent (lostMu lost K μOf μ) (legacy2752.run .sign (sk,m)))] :=
+        joint_le_tsum lost K μOf (legacy2752.run .sign (sk,m)) (fun r => r.output = none)
     _ ≤ ∑' μ : Digest.Mark, Pr[fun b => b = false |
           withRandomOracle (lostMu lost K μOf μ)] *
           ENNReal.ofReal (Uniform2752.RetryH.H (1 - 1/120000) (1/10^10) (2^25) 26 : ℝ) :=
