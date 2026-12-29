@@ -7406,6 +7406,7 @@ globs = [
   "Uniform2752LargeFirstAgeBill",
   "Uniform2752LargeFirstShiftCost",
   "Uniform2752LargeFirstRawMass",
+  "Uniform2752LargeFirstJointDraw",
   "Uniform2752LargeFirstTotals",
   "Uniform2752LargeFirstTrajectories",
   "Uniform2752LargeFirstWindow",
