@@ -433,4 +433,19 @@ theorem extra_tree' (col : Nat) (gP : Nat → List Profile) (gL : Nat → Nat) (
     rw [hr] at hrun
     exact extra_tree col gP gL t t' W hr hrun hne hinc hl hW q r caps i h
 
+
+/-! ## Literal helpers with fixed types (cheap to elaborate) -/
+
+abbrev KLeaf := CKey × Nat × List Profile
+
+def kl (r a : List Nat) (m f g : Nat) : KLeaf := ((r, a, m, f), g, [])
+
+def kb (L : List KLeaf) : KT CKey Profile := .bucket L
+
+def kn (piv : Nat) (l r : KT CKey Profile) : KT CKey Profile := .node piv l r
+
+def al (g w : Nat) : AT := .leaf g w
+
+def an (piv : Nat) (l r : AT) : AT := .node piv l r
+
 end Uniform2752InteriorBandSieveTree
