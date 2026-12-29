@@ -7537,6 +7537,7 @@ globs = [
   "Uniform2752MarkedMiddle",
   "Uniform2752MarkedOverlap",
   "Uniform2752MarkedParents",
+  "Uniform2752MarkedPeak",
   "Uniform2752MarkedPhysical",
   "Uniform2752MarkedResolve",
   "Uniform2752MarkedSites",
