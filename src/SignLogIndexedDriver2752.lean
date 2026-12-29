@@ -38,8 +38,7 @@ theorem Issues.active (ok : Issues entry h m mark V n i j fs) : Active i j := by
   by_contra off
   have dead : ¬ SignLogCapPotential.Active i j := off
   unfold Issues at ok
-  rw [runCap,if_neg dead] at ok
-  contradiction
+  cases n <;> rw [runCap,if_neg dead] at ok <;> contradiction
 
 theorem Issues.next (ok : Issues entry h m mark V (n+1) i j fs) (loaded : Loop.Loaded entry m) :
     match selectPhys mark fs (answer entry h i) with
