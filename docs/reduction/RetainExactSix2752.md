@@ -38,3 +38,19 @@ long lists further as needed. Concatenation preserves expansion and
 the sum against any test function, so the independent list checks
 compose without an extra rounding allowance. The width-16 replay checks
 the first two destination maps against the respective generators.
+
+## Combining columns inside a block
+
+For step three, the seven degree blocks of the preceding state list
+produce 0, 2632, 3385, 3830, 1716, 410 and 35 ordinary contributions.
+Sorting each block independently and combining equal columns leaves
+0, 392, 614, 916, 573, 207 and 35 entries. This reduces the stored
+ordinary input from 12008 to 2737 entries.
+
+The sorting key packs four three-bit counts, two two-bit tags, two
+flags and a three-bit early count. A collision cannot change the
+weighted sum because the radix fold checks equality of the whole
+column before merging. Each block must also show that the fallback
+expansion is empty. Both properties compose under concatenation.
+Apply the weighted-sum equality with the downstream per-column price
+to substitute these shortened lists in the forward recurrence.
