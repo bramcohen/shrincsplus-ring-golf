@@ -311,3 +311,59 @@ record and grant identities on successful prefixes, fresh slot
 and prescription laws for the actual enlarged service, and the
 conditional repeat estimate. The proof uses the cited paper
 results for these. No Lean realization of them is claimed here.
+
+## 6. Lean wiring for the finite sum
+
+At the player interface use the namespace
+`Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed`.
+[pay_cases_keep_g](../../src/Uniform2752PlayerPathKeepG.lean)
+binds the four arguments as functions of ω,a,s. Its R is a
+local let. The physical events and their aggregate counts below
+need definitions at the application site. The names in the
+left column are proposed local names, with z abbreviating
+(ω,a,s). Use [ind](../../src/Uniform2752PlayerPathPay.lean)
+with rational values.
+
+| Local term | Definition and existing Lean inputs |
+|---|---|
+| launchI z | Usable, retained counted win and an earliest inactive actual sign satisfying the common enlarged prefix, B asks and prior input exclusions of §2. Use as FirstInactiveIssue. The actual visit and inactive predicate must come from the physical trace. |
+| linkedL z | Usable and either event of §5, using the actual free first reads. Use launchI z ∨ linkedL z as UpperFail. The linked address, successor and prescription records are physical inputs. A mark alone does not define linkedL. |
+| starCount z | ∑ i : Fin N, ind (Usable z ∧ Star z i). Star means an ask at query ⟨0, BitVec.ofNat 512 255⟩, repeats included. |
+| middleCount z | ∑ i : Fin N, ind (Usable z ∧ Mid z i), with Mid below. |
+| launchDelta ε | (1 : ℚ) / 2^1500 + 3115008 * 2^40 * Short2755.Windows.floorQ * ε. Here ε is the full mass of unusable draws. |
+
+Use the following slot predicates, with p,t,x,md,hid taken at z
+and md the active middle record. The first is D⋆'s summand,
+the second M's. The same predicates work for an enlarged upper
+service with unchanged middle decoding.
+
+    Ask i q es := ∃ k rel,
+      Run p t x i.val = ((Raw.ask q k, es), rel)
+    Star z i := ∃ es, Ask i ⟨0, BitVec.ofNat 512 255⟩ es
+    Mid z i := ∃ q es r, Ask i q es ∧ cached q es = none ∧
+      md.decode q = some r ∧ md.Hit hid es r
+
+Use [Run](../../src/Uniform2752PlayerPathReal.lean),
+[cached](../../src/Uniform2754TransportBottomDriverService.lean),
+[MData.decode and MData.Hit](../../src/Uniform2752CoupledMiddle.lean).
+[other_event_cases](../../src/Uniform2752CoupledRest.lean)
+provides the middle-or-quarter implication on fams3. Count
+only the middle predicate above, never all OtherEvent. Likewise
+[actionTable2752](../../src/Uniform2752FinalPExtMeterRates.lean)
+row 6 supplies the rate for D⋆ but also handles seeds. Counting
+all row 6 slots would conflate those accounts.
+
+For E the normalized triple sum, define K by §3 on the joint
+draw. Sufficient intermediate inequalities for an arithmetic
+lemma are
+
+    E (ind ∘ launchI) ≤ 1 / 2^1500 + 119808 * floorQ * E K
+    119808 * E K ≤ E starCount + 119808 * E middleCount
+                    + 3115008 * 2^40 * ε
+    E (ind ∘ linkedL) ≤ 6 * N * floorQ^2.
+
+Use the pointwise indicator inequality for the §2 substitution,
+multiply the second inequality by nonnegative floorQ, add and
+distribute. For the unnormalized sum use total weight W times
+each constant, including launchDelta ε. No independence between
+the two indicators is used.
