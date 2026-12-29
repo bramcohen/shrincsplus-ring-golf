@@ -12,6 +12,7 @@ open ShrincsGolfCandidate.S2795.Wire (mkQuery)
 open LowerFrames (tipPC choose w seekPC First)
 open Issued (QueryAt)
 open RingRows (Run)
+open LowerLeaf (Exact)
 set_option autoImplicit false
 set_option maxRecDepth 17000
 set_option maxHeartbeats 2100000
@@ -77,15 +78,16 @@ theorem Landed.transfer (out : Landed h l u s t) : Transfer s t := by
   unfold Away
   omega
 
-theorem descend {r : MachineState} (h : Hash) (init : Initial l r u s) :
-    ∃ t, Run h s t (blocks l) ∧ Landed h l u s t := by
+theorem descend_exact {r : MachineState} (h : Hash) (init : Initial l r u s) :
+    ∃ t, Exact h s t (18*LowerFrames.joins l + 6 + drawSteps l)
+      (18*LowerFrames.joins l + 6 + drawCycles l) (blocks l) ∧ Landed h l u s t := by
   obtain ⟨v,walk,atTip,ptr,keep⟩ := LowerFrames.to_tip init.ready init.pc init.node
   have f := LowerFrames.first (init.ready.keep keep) atTip ptr
   let a := h (LowerFrames.Packet.query l u)
   let q := LowerFrames.Packet.request l v
   let z := writeHash q a
   have op := LowerFrames.Packet.at_hash f
-  have issue : Run h q z 1 := by
+  have issue : Exact h q z 1 130 1 := by
     unfold z a q
     rw [← op.input]
     exact .hash op.op op.mode op.valid (by rw [op.input]; rfl)
@@ -94,7 +96,7 @@ theorem descend {r : MachineState} (h : Hash) (init : Initial l r u s) :
     rw [BitVec.add_assoc]
     rfl
   obtain ⟨ans,index⟩ := first_reply f a
-  obtain ⟨t,run,parsed,frame⟩ := finish h pc ans
+  obtain ⟨t,run,parsed,frame⟩ := finish_exact h pc ans
   have tag : z.getReg .x9 = LowerFrames.Packet.tag l u := tag_read f
   have out : Parsed l t (firstAnswer l h u) := by
     unfold firstAnswer
@@ -110,11 +112,17 @@ theorem descend {r : MachineState} (h : Hash) (init : Initial l r u s) :
     (reg _ (by decide) (by decide)).trans f.saved,
     (reg _ (by decide) (by decide)).trans f.last,frame.index.trans index,
     (reg _ (by decide) (by decide)).trans (keep.regs _ (by decide)),?_⟩
-  · have cost : 0 + (1 + (blocks l - 1)) = blocks l := by cases l <;> rfl
-    exact cost ▸ Run.trans (.steps (walk.trans (LowerFrames.Packet.run f))) (issue.trans run)
+  · have draw := (Exact.steps (LowerFrames.Packet.run f)).trans (issue.trans run)
+    exact ((Exact.steps walk).trans draw).price_eq rfl rfl (by cases l <;> rfl)
   · intro x hx
     exact (frame.mem _ hx).trans ((LowerFrames.Packet.reply_frame f a x hx).trans (congrFun keep.mem x))
 
+theorem descend {r : MachineState} (h : Hash) (init : Initial l r u s) :
+    ∃ t, Run h s t (blocks l) ∧ Landed h l u s t := by
+  obtain ⟨t,path,out⟩ := descend_exact h init
+  exact ⟨t,path.ring,out⟩
+
 #print axioms Landed.transfer
+#print axioms descend_exact
 #print axioms descend
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip

@@ -1,6 +1,7 @@
 import LowerLeafGroup
 import LowerLeafRanges
 import SignRouteTree
+import LowerLeafExactRing
 
 /-! All lower signer groups up to the JALR back to the tree.
 Keep execution cuts at every group, including its seed, tree index,
@@ -121,12 +122,6 @@ set_option maxHeartbeats 1100000
 
 variable {h : Hash} {s t u : MachineState}
 
-theorem LowerLeaf.Exact.ring {k c b : Nat} (r : Exact h s t k c b) : Run h s t b := by
-  induction r with
-  | steps x => exact .steps x
-  | hash op mode valid one => exact .hash op mode valid one
-  | trans _ _ a b => exact a.trans b
-
 namespace Signer.Scan.Attached.Route.LowerCall
 open Uniform2752.Digest (Place)
 variable {l : Layer} {A : Word → Prop} {old decoded : MachineState} {p : Place}
@@ -136,13 +131,14 @@ def Loaded (l : Layer) (h : Hash) (s t : MachineState) : Prop :=
   ∃ a k c, LowerFrames.Leaf l (resultPC l) s a ∧ Exact h a t k c (LowerLeaf.All.blocks l) ∧
     c ≤ LowerLeaf.All.cycleBound l ∧ Built l h a t
 
-theorem leaves (h : Hash) (l : Layer) (sp : s.getReg .x2 = 0x18d0) :
-    Leaves h l s (Loaded l h s) (LowerLeaf.All.blocks l) := by
-  intro a enter
+theorem leaves_exact {a : MachineState} (h : Hash) (sp : s.getReg .x2 = 0x18d0)
+    (enter : LowerFrames.Leaf l (resultPC l) s a) :
+    ∃ t k c, Exact h a t k c (LowerLeaf.All.blocks l) ∧ c ≤ LowerLeaf.All.cycleBound l ∧
+      LeafReturn l a t ∧ Loaded l h s t := by
   have pc : a.pc = LowerLeaf.base l := enter.pc.trans (by cases l <;> rfl)
   obtain ⟨t,k,c,path,price,out⟩ :=
     LowerLeaf.All.build h pc ((enter.kept _ (by decide)).trans sp)
-  refine ⟨t,_,path.ring,le_rfl,?_,a,k,c,enter,path,price,out⟩
+  refine ⟨t,k,c,path,price,?_,a,k,c,enter,path,price,out⟩
   refine ⟨?_,out.stack,out.fixed _ (by unfold LowerLeaf.All.Protected; decide),
     out.fixed _ (by unfold LowerLeaf.All.Protected; decide),out.fixed _ (.inl (by decide)),?_⟩
   · rw [out.pc,enter.ret]
@@ -153,6 +149,12 @@ theorem leaves (h : Hash) (l : Layer) (sp : s.getReg .x2 = 0x18d0) :
     unfold LowerLeaf.All.Protected
     omega
 
+theorem leaves (h : Hash) (l : Layer) (sp : s.getReg .x2 = 0x18d0) :
+    Leaves h l s (Loaded l h s) (LowerLeaf.All.blocks l) := by
+  intro a enter
+  obtain ⟨t,k,c,path,_,out,loaded⟩ := leaves_exact h sp enter
+  exact ⟨t,_,path.ring,le_rfl,out,loaded⟩
+
 theorem run_with_leaves (req : Request A old decoded p n b l s)
     (ok : ∀ x, A x → Safe x) (tab : allCounts (Bitmap.mem s))
     (start : Begin l s (Loaded l h s) I seekPrice) (search : Search h p l I) :
@@ -160,6 +162,7 @@ theorem run_with_leaves (req : Request A old decoded p n b l s)
       Report A p l s t ∧ Preserved s t :=
   run req ok tab (leaves h l req.base) start search
 
+#print axioms leaves_exact
 #print axioms leaves
 #print axioms run_with_leaves
 end Signer.Scan.Attached.Route.LowerCall

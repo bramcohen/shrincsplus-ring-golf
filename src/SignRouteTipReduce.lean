@@ -1,4 +1,5 @@
 import SignRouteTipExtra
+import LowerLeafExactRing
 
 /-! End of both lower tip paths, from the HASH reply to the first
 load of the list end. HT0 keeps 56 bits from the middle limb, HT1
@@ -11,6 +12,7 @@ open ShrincsGolfCandidate.S2795.Wire (mkQuery)
 open LowerFrames (tipPC choose w seekPC First)
 open Issued (QueryAt)
 open RingRows (Run)
+open LowerLeaf (Exact)
 set_option autoImplicit false
 set_option maxRecDepth 17000
 set_option maxHeartbeats 2100000
@@ -112,8 +114,16 @@ def reply (l : Layer) (h : Hash) (header index : Word) (a : BitVec 256) :=
   | .ht0 => a
   | _ => h (query header index a)
 
-theorem finish (h : Hash) (pc : s.pc = tipPC l + 124) (ans : Answer s a) :
-    ∃ t, Run h s t (blocks l - 1) ∧
+/-- After the first reply HT0 only parses it. Both other layers
+prepare a second packet in 15 steps, call HASH and then parse. -/
+def replySteps (l : Layer) : Nat := choose l 13 29 29
+def replyCycles (l : Layer) : Nat := choose l 16 161 161
+
+def drawSteps (l : Layer) := 30 + (1 + replySteps l)
+def drawCycles (l : Layer) := 30 + (130 + replyCycles l)
+
+theorem finish_exact (h : Hash) (pc : s.pc = tipPC l + 124) (ans : Answer s a) :
+    ∃ t, Exact h s t (replySteps l) (replyCycles l) (blocks l - 1) ∧
       Parsed l t (reply l h (s.getReg .x9) (s.getMem 0x2008) a) ∧ Frame s t := by
   rcases Classical.em (l = .ht0) with rfl|more
   · obtain ⟨t,steps,out,frame⟩ := parse (l:=.ht0) pc ans
@@ -121,7 +131,7 @@ theorem finish (h : Hash) (pc : s.pc = tipPC l + 124) (ans : Answer s a) :
   obtain ⟨steps,op⟩ := second more pc ans
   let b := h (query (s.getReg .x9) (s.getMem 0x2008) a)
   obtain ⟨answer,frame⟩ := second_reply l ans b
-  have ask : Run h (packet l s) (writeHash (packet l s) b) 1 := by
+  have ask : Exact h (packet l s) (writeHash (packet l s) b) 1 130 1 := by
     unfold b
     rw [← op.input]
     exact .hash op.op op.mode op.valid (by rw [op.input]; rfl)
@@ -129,10 +139,19 @@ theorem finish (h : Hash) (pc : s.pc = tipPC l + 124) (ans : Answer s a) :
     cases l <;> first | rfl | exact (more rfl).elim
   obtain ⟨t,done,out,w⟩ := parse pos answer
   refine ⟨t,?_,?_,frame.trans w⟩
-  · rw [show blocks l - 1 = 0 + (1+0) by cases l <;> first | rfl | exact (more rfl).elim]
-    exact .trans (.steps steps) (ask.trans (.steps done))
+  · exact ((Exact.steps steps).trans (ask.trans (.steps done))).price_eq
+      (by cases l <;> first | rfl | exact (more rfl).elim)
+      (by cases l <;> first | rfl | exact (more rfl).elim)
+      (by cases l <;> first | rfl | exact (more rfl).elim)
   · cases l <;> first | exact out | exact (more rfl).elim
 
+theorem finish (h : Hash) (pc : s.pc = tipPC l + 124) (ans : Answer s a) :
+    ∃ t, Run h s t (blocks l - 1) ∧
+      Parsed l t (reply l h (s.getReg .x9) (s.getMem 0x2008) a) ∧ Frame s t := by
+  obtain ⟨t,path,out,frame⟩ := finish_exact h pc ans
+  exact ⟨t,path.ring,out,frame⟩
+
 #print axioms parse
+#print axioms finish_exact
 #print axioms finish
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip
