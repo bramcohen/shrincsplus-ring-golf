@@ -1,11 +1,18 @@
-import SignLogLinear2752
+import Alias29Reloc
+import SignLogCode2752
 
-/-! See docs/reduction/SignLogSlice2752.md. -/
+/-! See docs/reduction/SignLogHeadInstall2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.PathWindow
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 set_option autoImplicit false
+
+inductive Quiet (im : Image) (cut : MachineState → Prop) :
+    MachineState → MachineState → ℕ → Prop where
+  | refl {s : MachineState} : Quiet im cut s s 0
+  | step {s u t : MachineState} {n : Nat} {i : Instruction} : ¬ cut s → fetch im s = some i → ordinaryStep s i = some u →
+      Quiet im cut u t n → Quiet im cut s t (n+1)
 
 def pad (p : Word) := (p.toNat - 0x1000) / 4
 

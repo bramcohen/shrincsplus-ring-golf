@@ -1,6 +1,6 @@
 import SignLogHeapLinks2752
 
-/-! See docs/reduction/SignLogInstaller2752.md. -/
+/-! See docs/reduction/SignLogHeadInstall2752.md. -/
 namespace Alias29.U2752.LogHeap
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -163,19 +163,6 @@ private theorem loop (start : Cursor l 0 s) (hj : j < count l) :
       · unfold base at range
         rw [outside _ (by unfold base; omega),heap.fieldAt i lo (by omega) off ho]
 
-/-- The first seek starts at the root with batch mode off. -/
-structure Exit (l : Layer) (s t : MachineState) : Prop where
-  pc : t.pc = seekPC l
-  root : t.getReg .x4 = 0x92040
-  start : t.getReg .x6 = 0x92040
-  batch : t.getReg .x7 = 0
-  cursor : t.getReg .x9 = lists l (count l)
-  saved : t.getReg .x26 = 0
-  radix : t.getReg .x27 = 131
-  last : t.getReg .x28 = addr (length l)
-  kept : RegsPreserved clobber s t
-  heap : Heap l (length l) s t
-
 private theorem init_exec (l : Layer) :
     symRun {} (part l 0 7) (pc l 0) 7 = some (init l) := by
   cases l
@@ -183,15 +170,15 @@ private theorem init_exec (l : Layer) :
   · exact LowerFrames.begin1
   · exact LowerFrames.begin0
 
-private theorem seek_exec (l : Layer) :
-    symRun {} (part l (atSave l+5) 6) (pc l (atSave l+5)) 6 = some (seek l) := by
-  cases l
-  · exact LowerFrames.seek2
-  · exact LowerFrames.seek1
-  · exact LowerFrames.seek0
+
+structure Primed (l : Layer) (s t : MachineState) : Prop where
+  atPC : t.pc = pc l (atSave l+5)
+  root : t.getReg .x6 = 0x92040
+  keep : RegsPreserved clobber s t
+  heap : Heap l (length l) s t
 
 theorem run (hp : s.pc = start l) :
-    ∃ t k c, Steps (block l) s k c t ∧ k ≤ c ∧ c ≤ 13 + 74 * length l ∧ Exit l s t := by
+    ∃ t k c, Steps (block l) s k c t ∧ k ≤ c ∧ c ≤ 7 + 74 * length l ∧ Primed l s t := by
   let u := (init l).toState s
   have start : Steps (block l) s 7 7 u := by
     have ok : (init l).obligs s := by cases l <;> trivial
@@ -202,38 +189,16 @@ theorem run (hp : s.pc = start l) :
   obtain ⟨v,k,c,steps,kc,cc,done,kept,heap⟩ := loop cur (j := length l) (by cases l <;> decide)
   have vp := done.atPC
   rw [length_eq,nextPC,if_neg (Nat.lt_irrefl _)] at vp
-  have last : Steps (block l) v 6 6 ((seek l).toState v) := by
-    have ok : (seek l).obligs v := by cases l <;> trivial
-    have h := symRun_sound (seek_exec l) (here l _ _ (by cases l <;> decide)) v vp ok
-    cases l <;> exact h
-  have root : v.getReg .x6 = 0x92040 :=
-    (kept .x6 (by decide)).trans (by cases l <;> rfl)
-  have ptr := done.list
-  rw [length_eq] at ptr
   have pre : u.mem = s.mem := by cases l <;> rfl
-  have post : ((seek l).toState v).mem = v.mem := by cases l <;> rfl
-  refine ⟨_,_,_,start.trans (steps.trans last),by omega,by omega,by cases l <;> rfl,
-    by cases l <;> exact root,by cases l <;> exact root,by cases l <;> rfl,?_,
-    by cases l <;> rfl,by cases l <;> rfl,by cases l <;> rfl,?_,?_,?_⟩
-  · exact (show ((seek l).toState v).getReg .x9 = v.getReg .x9 from by cases l <;> rfl).trans ptr
+  refine ⟨_,_,_,start.trans steps,by omega,by omega,vp,?_,?_,?_,?_⟩
+  · exact (kept .x6 (by decide)).trans (by cases l <;> rfl)
   · intro r hr
     have h : r ∉ scratch := fun m => hr (List.mem_append_left _ m)
-    exact (SymState.regsPreserved (st := (seek l).st) (clob := clobber) (by cases l <;> rfl)
-      v _ r hr).trans ((kept r h).trans (SymState.regsPreserved (st := (init l).st)
-        (clob := clobber) (by cases l <;> rfl) s _ r hr))
+    exact (kept r h).trans (SymState.regsPreserved (st := (init l).st)
+      (clob := clobber) (by cases l <;> rfl) s _ r hr)
   · intro a ha
-    simpa only [MachineState.getMem,pre,post] using heap.outside a ha
+    simpa only [MachineState.getMem,pre] using heap.outside a ha
   · intro i lo hi off ho
-    simpa only [MachineState.getMem,pre,post] using heap.fieldAt i lo hi off ho
-
-theorem install {im : Image} {cut : MachineState → Prop}
-    (code : CodeAt im (start l) (words l)) (hp : s.pc = start l)
-    (clear : ∀ u : MachineState, (start l).toNat ≤ u.pc.toNat →
-      u.pc.toNat < (start l).toNat + 4 * (words l).length → ¬ cut u) :
-    ∃ t k c, Steps im s k c t ∧ Quiet im cut s t k ∧ k ≤ c ∧
-      c ≤ 13 + 74 * length l ∧ Exit l s t := by
-  obtain ⟨t,k,c,steps,hk,hc,exit⟩ := run hp
-  obtain ⟨actual,quiet⟩ := slice_run code clear steps
-  exact ⟨t,k,c,actual,quiet,hk,hc,exit⟩
+    simpa only [MachineState.getMem,pre] using heap.fieldAt i lo hi off ho
 
 end Alias29.U2752.LogHeap
