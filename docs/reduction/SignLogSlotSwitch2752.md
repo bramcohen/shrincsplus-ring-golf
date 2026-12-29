@@ -44,6 +44,8 @@ Seeded and only CapChoices defines all_choices.
 Check imports transitively, including the initial and retry consumers.
 Exclude the old continuation and old boot modules from the capped
 closure. The new join specializes AfterWrite.finish with the supplied
-windows, so its proof is one application without unfolding the image,
-enumerating counters or evaluating a program. Use the existing proofs
+windows, then splits the resulting cut into its two alternatives. Readiness
+implies the active guard, while the terminal alternative supplies its
+negation and the reject PC. Each alternative adds a zero-cost next
+step. This avoids unfolding the image or enumerating counters. Use the existing proofs
 of packed address bounds and the shared prefix lemmas unchanged.
