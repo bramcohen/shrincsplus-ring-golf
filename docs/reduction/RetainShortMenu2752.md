@@ -15,3 +15,19 @@ to p, and h from r to a, with all original remaining guards.
 Extending any of these shorter sums only adds zero terms. This
 changes no rounding because the entire reduction precedes the
 numerator calculation and the single final ceiling.
+
+## Table lookup test
+
+An index function can suggest an offset into a list of previously
+verified key-value pairs. Read the value only if the key agrees in
+full. On any miss, use the original function. List membership and the
+validation equation show that a hit agrees with that same function.
+The proof needs no ordering or uniqueness hypothesis.
+
+For the three positive requests of the first profile, holding the
+input rows and short formula fixed, the sequential lookup used
+23.84 seconds of user CPU and 4.48 GiB peak resident memory in the
+local arithmetic check. Offsets into triangular blocks of the same
+lists used 1.94 seconds and 1.07 GiB. Both tests used precomputed
+literal inputs, excluding construction and verification of those
+inputs from the measurements.
