@@ -7352,6 +7352,7 @@ globs = [
   "Uniform2752LargeFirstTariff",
   "Uniform2752LargeFirstTimeline",
   "Uniform2752LargeFirstTotals",
+  "Uniform2752LargeFirstTrajectories",
   "Uniform2752LargeFirstWindow",
   "Uniform2752LargeFirstWitness",
   "Uniform2752LargeFirstWord",
