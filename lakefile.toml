@@ -5095,6 +5095,7 @@ globs = [
   "SignLogCapTables2752",
   "SignLogCapTail2752",
   "SignLogCapTermination2752",
+  "SignLogCode2752",
   "SignLogExitLink2752",
   "SignLogFirstResume",
   "SignLogFirstTip",
