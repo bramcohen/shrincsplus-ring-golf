@@ -187,3 +187,20 @@ top-depth choice. Preserve the cap word and policy as parameters
 until the outer identity. This proof supplies a conversion to a
 natural recurrence. A separate certificate still has to evaluate
 or bound that recurrence.
+
+## A suffix invariant for the induction
+
+Let $H$ be the set of all credits, including any zero. At a suffix
+with exclusive upper cut $b$, take $F=\{v\in H:v<b\}$.
+Maintain that the descending list contains each positive member of
+$F$ exactly once and no other value. If the list is empty then
+$\sup F=0$ in the naturals, the active bands are empty and the
+height-zero rule is a draw. Otherwise the leading value $h$ belongs
+to $F$ and bounds every other member by strict descent, hence
+$\sup F=h$. Every positive member of $H$ through $h$ lies below $b$,
+so the active bands are exactly the list entries. Removing $h$
+gives the same invariant with cut $h$, since $h<b$. The down step
+in the recipe is the supremum at that cut. Start with cut
+$1+\sup H$, which retains every credit. This argument uses one
+empty case and one cons case. Its proof size is independent of the
+number of policy words and ticket coefficients.
