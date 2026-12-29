@@ -82,7 +82,7 @@ theorem enter (h : Hash) (pc : s.pc = (parent l).base) (ctrl : s.getReg .x3 = 0x
   have atHash : (packet (parent l) t).pc = (parent l).callback + 68 := by cases l <;> rfl
   have go : ¬ stop l (packet (parent l) t) := by unfold stop; rw [atHash]; cases l <;> decide
   have fetchCall : fetch image (packet (parent l) t) = some (.base .ECALL) :=
-    (code.fetch_at 17 0x73 (by cases l <;> rfl) _ atHash).trans rfl
+    (CodeAt.fetch_at code 17 0x73 (by cases l <;> rfl) _ atHash).trans rfl
   have ask := Prefix.hash (h := h) go fetchCall op.mode op.valid
   have calls := TracePrefix.hash (h := h) go fetchCall op.mode op.valid
   rw [op.input] at ask calls

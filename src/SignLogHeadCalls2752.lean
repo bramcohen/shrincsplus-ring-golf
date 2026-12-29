@@ -33,7 +33,7 @@ private theorem jump {w : BitVec 32} {a off : Word} (site : CodeAt image a [w]) 
     (op : (decodeInstruction w).bind classify = some (.jal .x1 off))
     (cost : (decodeInstruction w).map instructionCycles = some 1) :
     Steps image s 1 1 ((s.setReg .x1 (a+4)).setPC (a+off)) := by
-  refine Append.one (site.fetch_at 0 _ rfl s (by rw [pc]; exact (BitVec.add_zero _).symm)) op cost ?_
+  refine Append.one (CodeAt.fetch_at site 0 _ rfl s (by rw [pc]; exact (BitVec.add_zero _).symm)) op cost ?_
   rw [Micro.exec,pc]
 
 theorem scan_call (pc : s.pc = scanPC l) : Steps image s 1 1 (scanning l s) := by
@@ -56,7 +56,7 @@ theorem full (pc : s.pc = fullPC l) : Steps image s 1 1 (s.setPC (missPC l)) := 
   have site : CodeAt image (fullPC l) [0x22c0006f] := by
     cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
   refine Append.one (m := .jal .x0 0x22c)
-    (site.fetch_at 0 _ rfl s (by rw [pc]; exact (BitVec.add_zero _).symm)) rfl rfl ?_
+    (CodeAt.fetch_at site 0 _ rfl s (by rw [pc]; exact (BitVec.add_zero _).symm)) rfl rfl ?_
   rw [Micro.exec,pc]
   cases l <;> rfl
 
