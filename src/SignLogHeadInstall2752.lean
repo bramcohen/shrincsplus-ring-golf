@@ -103,7 +103,8 @@ theorem install (code : CodeAt im (start l) (words l)) (shared : CodeAt im 0x3be
   obtain ⟨u,body,zero,keep,flag,ret,_⟩ :=
     LogHeads.clear (s := a) localSite (by cases l <;> rfl) (layout old root)
   obtain ⟨middle,q₂⟩ := slice_run shared free body
-  have pc' : u.pc = pc l (atSave l+8) := ret.trans (by cases l <;> rfl)
+  have link : a.getReg .x1 = pc l (atSave l+8) := by cases l <;> rfl
+  have pc' : u.pc = pc l (atSave l+8) := ret.trans (by rw [link]; cases l <;> decide)
   obtain ⟨last,q₃⟩ := slice_run code clear (back pc')
   exact ⟨_,_,_,(first.trans middle).trans last,join (join q₁ q₂) q₃,by omega,by omega,
     completed h zero keep flag⟩
