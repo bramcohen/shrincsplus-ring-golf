@@ -155,7 +155,10 @@ these reads and the clipped range in either case. The same filter
 therefore gives q. The cursor index k ≤ partners t is bounded by the
 opposite complete length, and t < |X|+|Y|.
 
-**From main.** Set f = c+|X|+|Y|, so `mu P K es s ≤ f`. Dispatch as follows.
+**Proved.** [complete_w_bound](../../src/Top2752ScanLoopEntry.lean)
+uses f = c+|X|+|Y|, so `mu P K es s ≤ f`. From `HeldW`, the batch cursor
+and the draw bound, it reaches PC 300 within the completion allowance
+in [KeygenFuel2752](KeygenFuel2752.md#retry), using at most c blocks.
 
 * Full uses `moreB_full` and `full_exit_w` regardless of cursor.
 * With room and zero cursor use `claim0w_all`.
@@ -178,8 +181,12 @@ at a tip and moves the boundary down one frame.
 The live queue is bounded by X,Y by the same indexed-read and range
 argument, and every newly drawn queue satisfies these bounds.
 `askB` appends exactly these indices. The full, exhausted and zero-fuel
-cases return the current list. Keep the block count bounded by the
-increase in length through the wide loop proof.
+cases return the current list.
+
+**Proved.** [claim0w_all and claimHw_all](../../src/Top2752ScanLoopW.lean)
+keep the exact block count through the wide loop. The number of
+blocks plus the initial list length equals |F|. Each appended answer
+costs one block. A full or exhausted loop exits without adding any.
 
 
 ### Combining the usable pairs
