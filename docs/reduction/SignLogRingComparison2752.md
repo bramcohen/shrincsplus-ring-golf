@@ -128,3 +128,29 @@ of the existing clear theorem. For N owners this costs 4 + 384N ordinary
 cycles, at most 24,580, with zero hash blocks. The ring allowance of
 45,051,910 therefore covers both the 32,853,187 bound up to the copy
 and this clear. The next PC is 0x7164.
+
+### Capped owner installation
+
+Use the same three tree entries and the same row loops as in
+`SignStoreOwnerTree`. The prologue loads 1,150,000 into x8 and
+the row setups load 32 and 4 times the reserved record count
+into x16 and x17. The levels with 2, 4, 8 nodes now reserve
+12,250, 2,640, 1,250 records per node respectively. Keep the
+other levels and the moduli unchanged. After the last row the
+third instruction of the six-word finish calls 0x3be8.
+
+The script `scripts/SignLogOwnerRows2752.py` checks the loads and
+calls in the capped image. For each node with base A and capacity
+C, records lie in [A,A+32C), with the next base A+72C. Thus the
+512-byte index starting at A+32C for either child is disjoint from
+all record ranges since 40C ≥ 512 there. Both children have C =
+12,250. Their heads start at 0x163b40 and 0x23b090. Summing the
+row lengths gives exclusive heap ends 0x4c9520, 0x4e3c20 and
+0x562520 at heights 4, 5 and 6. The maximum fits below 0x800000.
+
+Use `Schedule` to recover every stored node from `RowsTrace` with
+the revised capacities. Check `SetupFields` separately to recover
+the unchanged modulus at each inner node. The initial inventory is
+needed before the call, when all list lengths are zero. The shared
+clear then preserves the inventory without a memory-equality
+assumption on the heap.
