@@ -2215,6 +2215,8 @@ globs = [
   "HT3BeforeSeek2752",
   "HT3BeforeStatic2752",
   "HT3BeforeTransfer2752",
+  "HT3CallerSpanBoot",
+  "HT3CallerStateSpan",
   "HT3Coeff2752",
   "HT3CoeffFrame",
   "HT3CoeffGroup",
