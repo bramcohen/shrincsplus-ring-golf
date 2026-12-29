@@ -52,11 +52,10 @@ structure Appended (l : Layer) (i : Nat) (s t : MachineState) : Prop where
   same : ∀ j, 1 ≤ j → j < count l → i ≠ j → delivered t l j = delivered s l j
   debit : (if count l/2 ≤ i then blocks l else 1) + reserve l t = reserve l s
 
-theorem Write.append (h : Write s t) (lo : 2 ≤ i) (hi : i < count l)
-    (cur : Focus s i) (rows : Rows l s) (free : delivered s l i < capacity l i) :
-    Appended l i s t := by
+theorem Write.active (h : Write s t) (lo : 2 ≤ i) (hi : i < count l)
+    (cur : Focus s i) (row : RowFrame l i s) (free : delivered s l i < capacity l i) :
+    RowFrame l i t ∧ delivered t l i = delivered s l i + 1 := by
   have := count_le l
-  have row := rows i lo hi
   have p := h.patch hi cur row free
   have first := (first_same hi cur.frame h.frame h.first).trans row.first
   have addr : (t.getReg .x4).toNat = base i := by rw [h.frame];exact cur.address hi
@@ -69,12 +68,25 @@ theorem Write.append (h : Write s t) (lo : 2 ≤ i) (hi : i < count l)
   have len : read t (base i+4) = start l i + 32*(delivered s l i+1) := by
     rw [e,last,← num,b];omega
   have added : delivered t l i = delivered s l i + 1 := by rw [delivered,len];omega
+  exact ⟨row.update lo hi p first len free,added⟩
+
+theorem Write.append (h : Write s t) (lo : 2 ≤ i) (hi : i < count l)
+    (cur : Focus s i) (rows : Rows l s) (free : delivered s l i < capacity l i) :
+    Appended l i s t := by
+  have := count_le l
+  have row := rows i lo hi
+  have p := h.patch hi cur row free
+  obtain ⟨active,added⟩ := h.active lo hi cur row free
   have same (j : Nat) (_ : 1 ≤ j) (hj : j < count l) (ne : i ≠ j) :
       delivered t l j = delivered s l j := by
     rw [delivered,delivered,p.frames hi hj ne _ (by omega) (by omega)
       ⟨by unfold base;omega,by unfold base;omega⟩]
-  exact ⟨p,rows.update hi p (fun _ => first) (fun _ => len) (fun _ => free),added,same,
-    reserve_append lo hi free added (fun j low => same j (by omega))⟩
+  refine ⟨p,?_,added,same,reserve_append lo hi free added (fun j low => same j (by omega))⟩
+  intro j low high
+  by_cases eq : i = j
+  · subst j
+    exact active
+  exact (rows j low high).copy (p.copy hi high eq)
 
 #print axioms Write.append
 end

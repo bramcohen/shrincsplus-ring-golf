@@ -42,6 +42,28 @@ theorem RowFrame.copy (f : RowFrame l j s) (h : FrameCopy l j s t) : RowFrame l 
 theorem Rows.retry (rows : Rows l s) (h : Restored s t) : Rows l t :=
   fun j lo hi => (rows j lo hi).copy (h.frame hi)
 
+theorem RowFrame.update (f : RowFrame l j s) (low : 2 ≤ j) (high : j < count l)
+    (patch : Patch l j s t) (head : read t (base j) = start l j)
+    (len : read t (base j+4) = start l j+32*n) (size : n ≤ capacity l j) :
+    RowFrame l j t := by
+  have := count_le l
+  have first : 0xc0000 ≤ start l j := (list_span high.le).1
+  have last := len
+  have num : delivered t l j = n := by rw [delivered,last];omega
+  have same (x : Nat) (al : x%4 = 0) (small : x+4 ≤ 64)
+      (sep : (8 ≤ x ∧ x+4 ≤ 24) ∨ 32 ≤ x) :
+      read t (base j+x) = read s (base j+x) := by
+    apply patch.keep <;> unfold base <;> first | omega | constructor <;> omega
+  exact ⟨head,by rw [num];exact last,by rw [num];exact size,
+    (same 8 (by decide) (by decide) (by decide)).trans f.limit,
+    (same 16 (by decide) (by decide) (by decide)).trans f.kids,
+    (same 20 (by decide) (by decide) (by decide)).trans f.parent,
+    (patch.label high (by omega)).trans f.label,
+    by rw [same 40 (by decide) (by decide) (by decide)];exact f.ptr,
+    (same 48 (by decide) (by decide) (by decide)).trans f.out,
+    (same 52 (by decide) (by decide) (by decide)).trans f.used,
+    (same 56 (by decide) (by decide) (by decide)).trans f.stop⟩
+
 theorem Rows.update (rows : Rows l s) (hi : i < count l)
     (patch : Patch l i s t)
     (head : 2 ≤ i → read t (base i) = start l i)
@@ -52,23 +74,7 @@ theorem Rows.update (rows : Rows l s) (hi : i < count l)
   by_cases eq : i = j
   case neg => exact f.copy (patch.copy hi high eq)
   subst i
-  have := count_le l
-  have first : 0xc0000 ≤ start l j := (list_span high.le).1
-  have last := len low
-  have num : delivered t l j = n := by rw [delivered,last];omega
-  have same (x : Nat) (al : x%4 = 0) (small : x+4 ≤ 64)
-      (sep : (8 ≤ x ∧ x+4 ≤ 24) ∨ 32 ≤ x) :
-      read t (base j+x) = read s (base j+x) := by
-    apply patch.keep <;> unfold base <;> first | omega | constructor <;> omega
-  exact ⟨head low,by rw [num];exact last,by rw [num];exact size low,
-    (same 8 (by decide) (by decide) (by decide)).trans f.limit,
-    (same 16 (by decide) (by decide) (by decide)).trans f.kids,
-    (same 20 (by decide) (by decide) (by decide)).trans f.parent,
-    (patch.label hi (by omega)).trans f.label,
-    by rw [same 40 (by decide) (by decide) (by decide)];exact f.ptr,
-    (same 48 (by decide) (by decide) (by decide)).trans f.out,
-    (same 52 (by decide) (by decide) (by decide)).trans f.used,
-    (same 56 (by decide) (by decide) (by decide)).trans f.stop⟩
+  exact f.update low high patch (head low) (len low) (size low)
 
 #print axioms Rows.update
 #print axioms Rows.retry

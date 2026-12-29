@@ -44,10 +44,11 @@ theorem Write.prepend {u : MachineState} (h : Write u t) (same : Same s u) :
   · intro z ok ne far
     exact (h.keep z ok (by rwa [same.base]) (by rwa [first,pos])).trans (same.mem z)
 
-theorem dispatch_tip (q : Hash) (lo : 2 ≤ i) (hi : i < count l)
+theorem dispatch_tip_mode (q : Hash) (lo : 2 ≤ i) (hi : i < count l)
     (cut : count l/2 ≤ i) (cur : Focus s i) (row : RowFrame l i s)
-    (free : delivered s l i < capacity l i) (pc : s.pc = seekPC l) (mode : s.getReg .x7 = 0) :
-    ∃ t, Run q s t (blocks l) ∧ t.pc = loc (seekPC l) 18 ∧ Write s t := by
+    (free : delivered s l i < capacity l i) (pc : s.pc = seekPC l) :
+    ∃ t, Run q s t (blocks l) ∧ t.pc = OwnerMatched.destination (seekPC l) (Signer.Scan.Attached.Route.LowerCall.Tip.matched l)
+      (s.getReg .x7) ∧ Write s t := by
   obtain ⟨lay,_⟩ := row.layout cur lo hi cut
   have nf : TopSeek.full s = false := by
     cases e : TopSeek.full s
@@ -70,8 +71,14 @@ theorem dispatch_tip (q : Hash) (lo : 2 ≤ i) (hi : i < count l)
   obtain ⟨v,t,go,f,first,pos,_,add,_⟩ := step_any q here r.ready tab
   refine ⟨t,by simpa only [Nat.zero_add] using Run.trans (.steps path) go,?_,
     (Write.tip f first pos add cur' hi row').prepend same⟩
-  rw [add.pc,OwnerMatched.destination,f.regs .x7 (by decide),keep.regs .x7 (by decide),
-    mode,if_pos rfl]
+  rw [add.pc,f.regs .x7 (by decide),keep.regs .x7 (by decide)]
+
+theorem dispatch_tip (q : Hash) (lo : 2 ≤ i) (hi : i < count l)
+    (cut : count l/2 ≤ i) (cur : Focus s i) (row : RowFrame l i s)
+    (free : delivered s l i < capacity l i) (pc : s.pc = seekPC l) (mode : s.getReg .x7 = 0) :
+    ∃ t, Run q s t (blocks l) ∧ t.pc = loc (seekPC l) 18 ∧ Write s t := by
+  simpa only [OwnerMatched.destination,mode,if_true] using
+    dispatch_tip_mode q lo hi cut cur row free pc
 
 #print axioms dispatch_tip
 end
