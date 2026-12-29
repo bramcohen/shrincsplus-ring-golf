@@ -12,7 +12,6 @@ open ShrincsGolfCandidate.CodeW
 open Short2755.Primary.RootGame.Alias29.External.Experiment (Seed original tableMean)
 open Short2755.Primary.RootGame.Alias29.External.Projection (TS sameEV)
 open Short2755.Primary.RootGame.Counter92 (uniform uniformMean redraw)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (key)
 open Uniform2752.Reuse.Mask (avgKeys nu)
 open scoped ENNReal Classical
 noncomputable section
@@ -25,7 +24,7 @@ variable (s : Submission) (adv : Adversary s.sizes) (D : Finset Query)
 
 def readerSource (r : Replica (readerBaseDraw s adv D))
     (z : ReaderPopulation r.I) : RawTable × Seed D :=
-  ((r.out z.1).1, key z.2.1 z.2.2, (r.out z.1).2.1)
+  ((r.out z.1).1, readerKey z.2.1 z.2.2, (r.out z.1).2.1)
 
 private theorem base_source_mean (f : RawTable × Seed D → ℚ) (hf : ∀ y, 0 ≤ f y) :
     expectedValue (avgKeys nu (original D)) (fun y => ENNReal.ofReal (f y : ℝ)) =

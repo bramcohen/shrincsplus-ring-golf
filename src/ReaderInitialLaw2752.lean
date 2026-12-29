@@ -1,6 +1,5 @@
 import ReaderReplica2752
 import ReaderDestination2752
-import Uniform2752PlayerPathReal
 
 /-! ReaderTop2752 §2, before the exchange. Realize the draw on a
 population independent of the two halves of the key. -/
@@ -10,7 +9,6 @@ open Alias29.Contest Alias29.U2754.Images
 open ShrincsGolfCandidate.CodeW
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins TS)
 open Short2755.Primary.RootGame.Counter92 (uniform uniformMean redraw)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (key key_lo key_hi key_toNat)
 open scoped ENNReal Classical
 noncomputable section
 set_option autoImplicit false
@@ -18,18 +16,38 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 35000
 
+/-- Definitionally the key of Uniform2752PlayerPathReal. Keeping the
+packing here avoids importing the service and price proofs. -/
+def readerKey (a s : Fin (2^128)) : SecretKey := BitVec.ofNat 256 (a.val + 2^128 * s.val)
+
+private theorem readerKey_toNat (a s : Fin (2^128)) : (readerKey a s).toNat = a.val + 2^128 * s.val := by
+  unfold readerKey
+  rw [BitVec.toNat_ofNat]
+  apply Nat.mod_eq_of_lt
+  have := a.isLt
+  have := s.isLt
+  omega
+
 def readerKeyEquiv : Fin (2^128) × Fin (2^128) ≃ SecretKey where
-  toFun p := key p.1 p.2
+  toFun p := readerKey p.1 p.2
   invFun sk :=
     (⟨sk.toNat % 2^128, Nat.mod_lt _ (by decide)⟩,
       ⟨sk.toNat / 2^128, by have := sk.isLt; omega⟩)
   left_inv := by
     rintro ⟨a, b⟩
-    exact Prod.ext (Fin.ext (key_lo a b)) (Fin.ext (key_hi a b))
+    apply Prod.ext <;> apply Fin.ext
+    · change (readerKey a b).toNat % 2^128 = a.val
+      rw [readerKey_toNat]
+      have := a.isLt
+      omega
+    · change (readerKey a b).toNat / 2^128 = b.val
+      rw [readerKey_toNat]
+      have := a.isLt
+      omega
   right_inv := by
     intro sk
     apply BitVec.eq_of_toNat_eq
-    rw [key_toNat]
+    rw [readerKey_toNat]
     exact Nat.mod_add_div _ _
 
 variable (s : Submission) (adv : Adversary s.sizes) (D : Finset Query)
@@ -48,7 +66,7 @@ def installBase (sk : SecretKey) (b : ReaderBase D) : ReaderSample D :=
 
 def readerInitial (r : Replica (readerBaseDraw s adv D))
     (z : ReaderPopulation r.I) : ReaderSample D :=
-  installBase D σ sites (key z.2.1 z.2.2) (r.out z.1)
+  installBase D σ sites (readerKey z.2.1 z.2.2) (r.out z.1)
 
 def readerReplicated (r : Replica (readerBaseDraw s adv D)) :
     Replica (readerDraw s adv D σ sites) where
