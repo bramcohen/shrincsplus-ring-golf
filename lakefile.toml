@@ -6265,6 +6265,7 @@ globs = [
   "Uniform2752JoinLazyStop",
   "Uniform2752JoinLeafBuild",
   "Uniform2752JoinLeafDet",
+  "Uniform2752JoinLeafDetChain",
   "Uniform2752JoinLeafFlags",
   "Uniform2752JoinLeafFrame",
   "Uniform2752JoinLeafLayout",
