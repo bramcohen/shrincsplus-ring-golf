@@ -7340,6 +7340,7 @@ globs = [
   "Uniform2752LargeFirstTotals",
   "Uniform2752LargeFirstWindow",
   "Uniform2752LargeFirstWord",
+  "Uniform2752LargeFirstWordContact",
   "Uniform2752LargeRetained",
   "Uniform2752LargeSweep",
   "Uniform2752LargeSweepActive",
