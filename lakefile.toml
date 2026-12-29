@@ -7291,6 +7291,7 @@ globs = [
   "Uniform2752LargePortSpill",
   "Uniform2752LargePortTotals",
   "Uniform2752LargeFirstChoices",
+  "Uniform2752LargeFirstWindow",
   "Uniform2752LargeRetained",
   "Uniform2752LargeSweep",
   "Uniform2752LargeSweepActive",
