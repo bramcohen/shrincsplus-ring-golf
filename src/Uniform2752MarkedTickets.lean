@@ -18,6 +18,11 @@ open _root_.Uniform2752.Spill (hits piWt marked_spill)
 open scoped Classical
 noncomputable section
 
+private theorem joint_ind (P Q : Prop) [Decidable P] [Decidable Q] :
+    _root_.Uniform2752.Spill.ind P * _root_.Uniform2752.Spill.ind Q = Masks.ind (P ∧ Q) := by
+  unfold Masks.ind _root_.Uniform2752.Spill.ind
+  by_cases h : P <;> by_cases t : Q <;> simp [h,t]
+
 theorem marked_ticket_spill (u : ℚ) (q : ℕ) (bad : Bucket q → Ticket → Prop)
     (B₁ B₂ : Ticket → Fin q → Finset Ticket)
     (B₃ : Ticket → Fin 10 → Fin q → Finset Ticket) (B₄ : Ticket → Fin 11 → Fin q → Finset Ticket)
@@ -54,10 +59,7 @@ theorem marked_ticket_spill (u : ℚ) (q : ℕ) (bad : Bucket q → Ticket → P
     refine le_trans (le_of_eq ?_) (h₃ r b S hs)
     rw [avg_pi]
     refine sum_congr rfl fun a _ => ?_
-    rw [hw, mul_assoc]
-    congr 1
-    unfold Masks.ind _root_.Uniform2752.Spill.ind
-    by_cases h : bad a r <;> by_cases t : S ⊆ hits (B₃ r b) a <;> simp [h, t]
+    rw [hw, mul_assoc, joint_ind]
   have key := marked_spill w hw0 hw1 (fun a => bad a r) (B₁ r) (B₂ r) (B₃ r) (B₄ r)
     (m₁ := 34) (m₂ := 19) (m₃ := 13) (m₄ := 15)
     (fun l => mass _ _ (h₁ r l)) (fun l => mass _ _ (h₂ r l)) joint
