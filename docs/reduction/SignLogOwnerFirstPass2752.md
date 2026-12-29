@@ -110,3 +110,15 @@ within 12,257 steps of entry. The other two statuses give the ordinary
 callback postcondition within 12,265 steps. This distinction permits
 a total local execution statement without assigning an impossible
 status-four return to the patched image.
+
+### Heap interface
+
+For the heap's extra predicate require the normalized context and,
+conditionally on status one, the selection fields. The selected
+return equation implies status one. The pair witness supplies
+validity, and the stored-path argument supplies the typed result.
+Alternatively, with the context available at seek, ask only for the
+frame from the traversal to each pair and the conditional selection
+fields. The frame transports the context to the pair, and the
+callback transports it to the next seek. The heap order itself
+remains an input in either formulation.
