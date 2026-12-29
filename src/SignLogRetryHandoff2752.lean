@@ -44,10 +44,10 @@ theorem retry_handoff (out : Handoff l r k pairs s t) :
     have mark : 0x58000 ≤ markBase l := by cases l <;> decide
     rcases low with rfl|rfl
     · refine out.frame _ ⟨⟨.inl (by decide),?_⟩,by decide,
-        .inl (by have : (16 : Word).toNat = 16 := rfl; omega)⟩
+        .inl (Nat.lt_of_lt_of_le (by decide) mark)⟩
       cases l <;> decide
     · refine out.frame _ ⟨⟨.inl (by decide),?_⟩,by decide,
-        .inl (by have : (24 : Word).toNat = 24 := rfl; omega)⟩
+        .inl (Nat.lt_of_lt_of_le (by decide) mark)⟩
       cases l <;> decide
   intro q band
   have lo : 0x70000 ≤ markBase l := by cases l <;> decide
