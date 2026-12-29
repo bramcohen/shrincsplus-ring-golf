@@ -113,7 +113,7 @@ theorem kid_data {s : MachineState} {j : Nat} (hj : j < 824) {es : List Ent}
   omega
 
 /-- The pointer at entry `i` of a used list. -/
-theorem kid_ptr {s : MachineState} {j : Nat} (hj : j < 824) {es : List Ent}
+theorem kid_ptr {s : MachineState} {j : Nat} (_hj : j < 824) {es : List Ent}
     {lr : Nat → Ent → Nat × Nat} {c : Nat} {U : List Nat} (k : Kid s j es lr c U) {i : Nat}
     (hi : i < U.length) :
     TopCombine.ptr s (TopCombine.addr (TopBatch.w (outAt j)) i) = TopBatch.w (ptrP j U[i]) := by
@@ -133,7 +133,8 @@ theorem kid_label {s : MachineState} {j : Nat} (hj : j < 824) {es : List Ent}
   rw [kid_ptr hj k hi, show TopBatch.w (ptrP j U[i]) + 24 = TopBatch.w (ptrP j U[i] + 24) from
     w_add _ _, rd,
     show ptrP j U[i] + 24 = (lists j).toNat + 32 * U[i] + 24 + 4 * 0 by unfold ptrP; omega,
-    read_rec s (by omega) A1 (by decide) rfl 0 (by decide), (k.node.slots _ lt).label, atE,
+    read_rec s (by omega) A1 (by decide) rfl 0 (by decide), show (24#64 : Word) = 24 from rfl,
+    (k.node.slots _ lt).label, atE,
     List.getD_eq_getElem _ _ lt]
 
 theorem frame2 : (addr 1 + 16 : Word) = TopBatch.w (0x92000 + 64 * 1 + 16) := by
@@ -155,6 +156,7 @@ theorem RootAt.input {b : Word} (h : RootAt b T A H t) : RootIn t H := by
       if_pos (by decide)]
     apply BitVec.eq_of_toNat_eq
     rw [BitVec.toNat_ofNat, addr_nat' (by decide)]
+    rfl
   · simpa using f2.kid
   · simpa using f3.kid
 
@@ -175,7 +177,8 @@ theorem RootIn.words (h : RootIn t H) :
     rw [h.child, show TopBatch.w (0x92000 + 64 * 2) + 48 = TopBatch.w (0x92000 + 64 * 2 + 48)
       from w_add _ _, rd, frame_read t (j := 2) (by decide) (show 48 < 64 by decide) rfl 0
       (by decide) rfl, h.left.out]
-  · simp only [TopBatch.prepared, MachineState.getReg_setReg_eq]
+  · simp only [TopBatch.prepared, MachineState.getReg_setReg_eq, MachineState.getReg_setReg_ne,
+      ne_eq, reduceCtorEq, not_false_eq_true]
     rw [h.child, show TopBatch.w (0x92000 + 64 * 2) + 52 = TopBatch.w (0x92000 + 64 * 2 + 48 + 4 * 1)
       from w_add _ _, rd, frame_read t (j := 2) (by decide) (show 48 < 64 by decide) rfl 1
       (by decide) rfl, h.left.used]
@@ -226,7 +229,9 @@ theorem RootIn.match_iff (h : RootIn t H) {i j : Nat} (hi : i < (H 2).use.length
   · intro q
     have := congrArg BitVec.toNat q
     rwa [TopBatch.small (by omega), TopBatch.small (by omega)] at this
-  · intro q; rw [q]
+  · intro q
+    rw [show modulus 1 = HT3.Frames.modulus 1 from rfl] at q
+    rw [q]
 
 /-- `RootAt` is the root scan's ready state. -/
 theorem RootAt.ready {b : Word} (h : RootAt b T A H t) :
@@ -279,7 +284,7 @@ theorem root_pick (h : RootAt 0x1148 T A H t) :
       pairs_none L R f fun a ha c hc => Bool.eq_false_iff.mpr fun q =>
         nr a ha c hc ((hM a c ha hc).mpr q)
     have upc : u.pc = (0x1148 : Word) + 0x5e0 := by
-      rw [pc, TopBatch.miss, TopBatch.atPC, loc, BitVec.add_assoc]; rfl
+      rw [pc, TopBatch.miss, TopBatch.atPC, TopCombine.loc, BitVec.add_assoc]; rfl
     have sv := rdy.saved_after keep
     rw [pick, hn]
     refine (SimRun.of_steps_val _ run).conseq (kb.trans (bound _ _ (by omega) (by omega))) ?_
@@ -322,7 +327,7 @@ theorem root_pick (h : RootAt 0x1148 T A H t) :
       omega
     obtain ⟨v, scan, keepV, pairV, modeV, term, saved⟩ := HT3.Root.offer TopBatch.keygen_batch rdy fi al
     refine (SimRun.of_steps_val _ scan).conseq
-      ((show 5 + pairCost _ i j ≤ _ from cost ▸ kb).trans (bound _ _ (by omega) (by omega))) ?_
+      ((show 5 + TopCombine.pairCost _ i j ≤ _ from cost ▸ kb).trans (bound _ _ (by omega) (by omega))) ?_
     rintro z o c ⟨rfl, rfl, rfl⟩ -
     refine ⟨?_, saved, rfl, fair_steps scan⟩
     obtain ⟨tpc, tm, f17, f18, tp⟩ := term
