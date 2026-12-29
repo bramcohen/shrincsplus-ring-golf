@@ -2390,6 +2390,7 @@ globs = [
   "HT3LaunchSigner2752",
   "HT3LaunchStatic2752",
   "HT3LaunchTable2752",
+  "HT3LaunchTallyRetained",
   "HT3LaunchThird2752",
   "HT3LaunchThirdCall",
   "HT3LaunchThirdStore2752",
