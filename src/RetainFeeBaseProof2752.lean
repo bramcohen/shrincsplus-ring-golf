@@ -20,10 +20,10 @@ open Reentry.Partial Reentry.Partial.Flex
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 namespace Terminal
 open Reentry.Uniform2754.HighSource.Rolling
-open RetainPacked2752 (ledgerRow difference iterateDiff basePrice)
+open RetainPacked2752 (ledgerRow difference iterateDiff)
 
-private theorem ledgerRow_eq (ledger : Ledger) (j : ℕ) :
-    ledgerRow ledger j = lookup ledger j := by
+private theorem ledgerRow_eq (ledger : List (List ℕ)) (j : ℕ) :
+    ledgerRow ledger j = Reentry.Uniform2754.HighSource.Rolling.lookup ledger j := by
   induction j generalizing ledger with
   | zero => cases ledger <;> rfl
   | succ j ih =>
@@ -48,14 +48,14 @@ private theorem iter_eq (n : ℕ) (xs : List ℤ) :
 
 def sixRows := RimArithmetic.candidate78.take 6
 
-theorem basePrice_eq : basePrice sixRows = bare := by
+theorem basePrice_eq : RetainPacked2752.basePrice sixRows = bare := by
   rw [sixRows, RetainPacked2752.six_eq]
   funext j i
-  simp only [basePrice, first_eq, iter_eq, ledgerRow_eq, bare, PhysicalSum.ChainRim.nums]
+  simp only [RetainPacked2752.basePrice, first_eq, iter_eq, ledgerRow_eq, bare, PhysicalSum.ChainRim.nums]
   <;> rfl
 
 theorem sixFee_eq (q : ℕ) :
-    RetainPacked2752.feeCalc q (basePrice sixRows) (groups q) = tariff q := by
+    RetainPacked2752.feeCalc q (RetainPacked2752.basePrice sixRows) (groups q) = tariff q := by
   rw [basePrice_eq, feeCalc_eq]
 
 end Terminal
