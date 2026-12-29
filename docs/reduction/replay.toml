@@ -1603,6 +1603,18 @@ note = "D1Wave2752.md"
 line_count = 1
 sha256 = "feb80b6c5c31de2963e6fdacaedcd88317004c25cded8538ba62cc3e0e7d8588"
 
+[RetainGrid2752]
+note = "RetainGrid2752.md"
+missing = "the --grid output stream of the native RetainGrouped2752 run"
+
+[RetainGrouped2752]
+note = "RetainGrouped2752.md"
+lines = ["single deletions by degree 59160", "packed products 429"]
+
+[d1_fields_2752]
+note = "D1Fields2752.md"
+lines = ["synthetic 1500 93000 25500"]
+
 [Uniform2752InteriorSlab]
 note = "Uniform2752InteriorFrozen.md"
 # With no plan argument the prototype checks the four examples in the note.

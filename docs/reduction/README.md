@@ -60,6 +60,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Shared leaves](Uniform2754WorkerThreeRefresh.md) | Paper, unrefereed. | Keep an unread shared leaf fresh until the bottom-up scan reaches it. Count the addresses locked by earlier reads. |
 | [Mixed block](Uniform2754WorkerThreeMixed.md) | Paper, unrefereed. | Average a marker at the same target as the padded book. Keep the forbidden fee through overflow and add the single warm shifts. |
 | [Mixed rows](Uniform2754WorkerThreeMixedRows.md) | Paper, unrefereed. Reproduced 5,565,024 exact coefficients. | Check ordinary, send and entry terms before the signed sum, including the last degree of an entrant. |
+| [Pending sites](Uniform2754WorkerThreePending.md) | Paper, unrefereed. Checked 300,000 local comparisons and eight full-ring examples. | Project sides and joint pins onto actual histories. Carry every unfinished child through the next boundary and guard. |
 | [Pins](Uniform2754WorkerThreePins.md) | Paper, unrefereed. Reproduced 28,672 early positions, 20,500 endpoint pairs and 3,066 right-edge outcomes. | Project the pin law onto distinct owners and see when the right endpoint's turn is forced. Keep pending tests on their conditional slices. |
 | [First use at the cut at 12](Uniform2754WorkerThreeFirstUse.md) | Conditional paper proof. [Replay](scripts/Uniform2754WorkerThreeFirstUse.py) covers rows 0 through 10. | Price the first site of each cold label and average the three named roles on a common target. |
 | [First use at the early restarts](Uniform2754WorkerThreeRestarts.md) | Conditional paper calculation. [Replay](scripts/Uniform2754WorkerThreeRestarts.py) covers 88 cells. | Keep the carrier turn and the extra marker date. Sixty-one cells still exceed booking. |
@@ -125,6 +126,7 @@ See [the project checklist](../CHECKLIST.md) for integration status.
 | [Smaller per-band certificates](Uniform2754WorkerThreeInteriorCheap.md) | [Generator](scripts/Uniform2754WorkerThreeInteriorCheap.py), [hashes](scripts/Uniform2754WorkerThreeInteriorCheap.sha256) and [scalar checks](scripts/Uniform2754WorkerThreeInteriorCheapCheck.py) for 9,704 bounds. | Affine target J ≤ 2,121.473003 µG. Conditional Sound argument and finite comparison. New tick proofs and Lean cost test remain. |
 | [The two physical bills at K = 5713](Uniform2754WorkerThreeSplitAudit2752.md) | Conditional paper and [integer replay](scripts/Uniform2754WorkerThreeSplitAudit2752.py). | Use the joint retained price, 75 interior comparisons and the permanent count test on 51 high-load pairs. The physical inputs remain open. |
 | [One terminal price per center and recent count](Uniform2754WorkerThreeHighTerminal2752.md) | Conditional paper and [integer replay](scripts/Uniform2754WorkerThreeHighTerminal2752.py). | A degree-three weight gives 408 row ceilings totaling 108,970,753 ticks for dates 36–43 at loads 29–45. |
+| [Raw calls on a successful sign](Uniform2754WorkerThreeSignCallFloor2752.md) | Paper port with proposed Lean statements. | Retained launch, three exact leaf builds and the first reached ring give at least 3,217,187 calls per successful signing action, including repeats. |
 | [Projection](Uniform2754WorkerThreeProjection.md) | Paper, unrefereed. Finite examples reproduced. | Verify the maximal keep on each table and the minimum charge for an unrestricted projection. The installed mass inequality is open. |
 | [Fourteen ordinary cells](Uniform2754WorkerThreeTrialMean.md) | Paper, unrefereed. Arithmetic reproduced. | Reuse the Lean literals on 70 cells, subtract the excess before bounding pairs and check the same nine windows. Only width 16 loads 11–24 need both new ordinary estimates. |
 | [Trial excess](Uniform2754WorkerThreeTrial.md) | Paper, unrefereed. Arithmetic reproduced. | Apply the excess and mean columns on one clipped trial, check all nine windows and specialize the short and weak bounds to 2²⁵ attempts. |
@@ -258,6 +260,7 @@ python3 -IB scripts/Uniform2754WorkerThreeFourReceipt.py --rows
 python3 -IB scripts/Uniform2754WorkerThreePhysicalFour.py
 python3 -IB scripts/Uniform2754WorkerThreeLocalFour.py
 python3 -IB scripts/Uniform2754WorkerThreeMixed.py --sample
+python3 -IB scripts/Uniform2754WorkerThreePending.py
 python3 -IB scripts/Uniform2754WorkerThreeIncoming.py
 python3 -IB scripts/Uniform2754WorkerThreePending.py
 python3 -IB scripts/Uniform2754WorkerThreeWitness.py --weighted-onset
