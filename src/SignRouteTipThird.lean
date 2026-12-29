@@ -64,9 +64,13 @@ theorem include_descent {j i : Nat} {P : MachineState → Prop}
   · obtain ⟨q,used,left,path,lim,e,stop,more⟩ := later f k resume env
     exact ⟨q,used,left,path,lim,e,stop,fun j again => .inr (more j again)⟩
 
+def FromParent (h : Hash) (l : Layer) (r : MachineState) (L : MachineState → Prop)
+    (f : MachineState) : Prop :=
+  ∃ u s t z v y x m w, L u ∧ TwoTips h l r u s t z v y ∧
+    PairEntry h l u y x m ∧ Returned h l r u m w f
+
 def AtThird (h : Hash) (l : Layer) (r : MachineState) (L : MachineState → Prop) :=
-  ViaTip l (cut l + 2) 2 (fun f => ∃ u s t z v y x m w, L u ∧ TwoTips h l r u s t z v y ∧
-    PairEntry h l u y x m ∧ Returned h l r u m w f)
+  ViaTip l (cut l + 2) 2 (FromParent h l r L)
 
 theorem include_third (later : Search h p l (AtThird h l r L price I)) :
     Search h p l (AfterParentSeek h l r L price (AtThird h l r L price I)) := by
