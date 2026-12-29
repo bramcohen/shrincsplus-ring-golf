@@ -7528,6 +7528,7 @@ globs = [
   "Uniform2752MachineTransferGame",
   "Uniform2752MarkedBand",
   "Uniform2752MarkedCenters",
+  "Uniform2752MarkedMiddle",
   "Uniform2752MarkedOverlap",
   "Uniform2752MarkedSpill",
   "Uniform2752MarkedTail",
