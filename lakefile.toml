@@ -2232,6 +2232,7 @@ globs = [
   "HT3DiscloseDigits",
   "HT3DiscloseRecords",
   "HT3DiscloseRun",
+  "HT3EntryCallerFrame",
   "HT3FinalFrame2752",
   "HT3FinalKeygen2752",
   "HT3FinalLists2752",
