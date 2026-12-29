@@ -139,15 +139,9 @@ theorem exit_case {w : Path} {j d : ℕ} (run : initialZeros w j d) (exit : Bool
   refine (skip (withExit w j d exit) j d 0 hz).trans ?_
   simp [scan,readWord,withExit,show j+d+1 = j+1+d by omega]
 
-theorem free_case {w : Path} {j d : ℕ} (exit : Bool) (t : ℕ)
-    (found : scan (bit w j) d j = .free t) :
-    scan (withExit w j d exit) d j = .free t := by
-  suffices gen : ∀ (s r : ℕ → Bool) (n k : ℕ),
-      (∀ a < n, s (k+1+a) = r (k+1+a)) →
-      scan s n k = .free t → scan r n k = .free t by
-    apply gen _ _ d j _ found
-    intro a ha
-    simp [withExit,Nat.ne_of_lt ha]
+theorem free_congr (t : ℕ) : ∀ (s r : ℕ → Bool) (n k : ℕ),
+    (∀ a < n, s (k+1+a) = r (k+1+a)) →
+    scan s n k = .free t → scan r n k = .free t := by
   intro s r n
   induction n with
   | zero =>
@@ -165,6 +159,13 @@ theorem free_case {w : Path} {j d : ℕ} (exit : Bool) (t : ℕ)
     intro a ha
     rw [show k+1+1+a = k+1+(a+1) by omega]
     exact same _ (by omega)
+
+theorem free_case {w : Path} {j d : ℕ} (exit : Bool) (t : ℕ)
+    (found : scan (bit w j) d j = .free t) :
+    scan (withExit w j d exit) d j = .free t := by
+  apply free_congr t _ _ d j _ found
+  intro a ha
+  simp [withExit,Nat.ne_of_lt ha]
 
 end BoundaryFrame
 #print axioms BoundaryFrame.free_D
