@@ -18,8 +18,8 @@ outside these generated families fall outside this inventory.
 
 The CSV gives the module name, size in bytes, generator named by the module header
 and classification reason (a = generator named in the header, b = literal density
-over 60%, c = over 200 KB, d = table family name). Of the 47 modules naming a generator,
-43 have one in [generators/](../generators/). The four missing generators belong to
+over 60%, c = over 200 KB, d = table family name). Of the 46 modules naming a generator,
+42 have one in [generators/](../generators/). The four missing generators belong to
 `Uniform2754CarrierGuard{Cells,Contact,Exact}` and `Uniform2754CarrierSlackTable`.
 The remaining 1,872 modules have `unknown` in the generator column.[^rim]
 
@@ -166,7 +166,6 @@ literal files, **not** the proof-only output of `--lean-slots`.
 | [Uniform2754OutsideTripleEdgeTable](#uniform2754outsidetripleedgetable) | 1 | 0.05 | unknown |
 | [Uniform2754ChainDetailedMean](#uniform2754chaindetailedmean) | 1 | 0.05 | unknown |
 | [Uniform2754ChainDetailedData](#uniform2754chaindetaileddata) | 1 | 0.05 | unknown |
-| [Uniform2754HighEndpointTicks](#uniform2754highendpointticks) | 1 | 0.05 | `Uniform2754HighEndpointPrices.py` |
 | [Uniform2754ChainScalarProofAtoms](#uniform2754chainscalarproofatoms) | 1 | 0.05 | unknown |
 | [Uniform2754ChainCompactWindowBank](#uniform2754chaincompactwindowbank) | 1 | 0.05 | unknown |
 | [Uniform2754RimArithmeticScaleStreamBank](#uniform2754rimarithmeticscalestreambank) | 1 | 0.05 | unknown |
@@ -2553,12 +2552,6 @@ literal files, **not** the proof-only output of `--lean-slots`.
 | Module | Bytes | Generator |
 |---|---:|---|
 | Uniform2754ChainDetailedData | 54,229 | unknown |
-
-### Uniform2754HighEndpointTicks
-
-| Module | Bytes | Generator |
-|---|---:|---|
-| Uniform2754HighEndpointTicks | 52,306 | `Uniform2754HighEndpointPrices.py` |
 
 ### Uniform2754ChainScalarProofAtoms
 
