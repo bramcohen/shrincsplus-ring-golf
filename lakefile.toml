@@ -4514,6 +4514,7 @@ globs = [
   "SignLogCapForest2752",
   "SignLogCapFrame2752",
   "SignLogCapFresh2752",
+  "SignLogCapFreshDraw2752",
   "SignLogCapFreshList2752",
   "SignLogCapGate2752",
   "SignLogCapGuard2752",
