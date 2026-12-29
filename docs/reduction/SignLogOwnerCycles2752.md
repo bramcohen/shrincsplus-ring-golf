@@ -32,3 +32,35 @@ A nonzero result takes the three instructions to the success halt.
 A zero result jumps to 0x136c and uses the supplied rejection segment.
 Both branches terminate within the estimate without a validity
 assumption on the packed fields.
+
+## Composition from the ring entry
+
+### Approach
+
+At 0x69cc split the owner row into the ring, menu, search and exit.
+Capture the incoming paid witness in the intermediate predicates.
+A search exit either reaches an actual selected return or enters
+an owner failure handler. A callback refusal that continues searching
+is still part of the search.
+
+### Estimate
+
+Using section 4 of Uniform2754WorkerThreeLogTermination2752, count
+807,293 ring blocks, 49 per menu invocation for 13,504 invocations,
+and twice 63,620 plus 1,150,000 for search. The respective ordinary
+allowances are 45,051,910, 2,630 per menu invocation, and
+
+    11 (173287348 - 12250²) + 2560 × 24500 + 764 × 63620 + 206 × 1150000.
+
+Reserve 4,000,000 ordinary cycles for both possible exits. This covers
+the selected return with 3,915,055 cycles to spare. In total the row
+uses at most 2,746,229 blocks and 688,266,438 ordinary cycles.
+
+### Proof
+
+Bind segments at the two intermediate predicates, then split on the
+search outcome. A selected return closes with the instruction bound
+above, which can have any postcondition. A failure uses its supplied
+continuation to the common cut. The two exits are alternatives, so the
+larger allowance suffices. This conditional composition leaves the
+three preceding segment bounds and the handler proof to their callers.
