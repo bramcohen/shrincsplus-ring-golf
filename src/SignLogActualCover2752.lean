@@ -36,7 +36,9 @@ theorem Started.link (start : Started sk m h v) :
 def Room (a b : ℕ) : Prop :=
   a + (396 * 2^25 + (6222+b)*26) ≤ CYCLE_LIMIT
 
-theorem example_room : Room (2^30) (2000000000 - 6222) := by decide +kernel
+theorem example_room : Room (2^30) (2000000000 - 6222) := by
+  unfold Room
+  decide +kernel
 
 structure Front (sk : SecretKey) (m : Message) (h : Hash) (mark : Digest.Mark)
     (inv : Invariant) (v : MachineState) (a : ℕ) : Prop where

@@ -5,7 +5,7 @@
 Keep the top tree contribution separate. In addition to TopReturn
 require its path to stop at neither 0x11cc nor 0x1238 before the
 return at 0x1010, its common queries and its frame on the owner path
-buffer [0x70678, 0x710e0), including triples 69 through 143. Chosen alone does not include that buffer.
+buffer [0x70010, 0x710e0), including the last word of triple 0 and triples 69 through 143. Chosen alone does not include that buffer.
 Account explicitly for all instructions outside HT3.
 
 ## Estimate

@@ -14,7 +14,7 @@ set_option maxHeartbeats 1800000
 
 variable {s t : MachineState} {h : Hash}
 
-private theorem single (go : ¬ ownerStop s) (run : Steps image s 1 1 t) :
+private theorem single (go : ¬ ownerStop s) {c : ℕ} (run : Steps image s 1 c t) :
     Prefix image h ownerStop s t 1 := by
   cases run with
   | step op step tail =>

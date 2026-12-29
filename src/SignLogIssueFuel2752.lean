@@ -72,7 +72,13 @@ theorem WillIssue.next (ok : WillIssue entry h m mark V (n+1) (k+1) fs)
         | .inr _ => Decision.issue := by
     change Loop.step (jobPhys mark V) m (Loop.baseOf entry h) (2^25) h n fs = _
     rw [Loop.step,Loop.nonce_index loaded (by decide) h n hn]
-    rfl
+    simp only [jobPhys,answerAt,saltAt]
+    cases selectPhys mark fs (h (SaltWire.index entry h (2^25 - (n+1)))) with
+    | none => rfl
+    | some p =>
+      dsimp only
+      cases evalWithAnswerFn h (V (Loop.nonce (Loop.baseOf entry h) (2^25) n)
+        (h (SaltWire.index entry h (2^25 - (n+1)))) p) <;> rfl
   rw [eq] at ok
   cases e : selectPhys mark fs (answerAt entry h n) with
   | none => rw [e] at ok; exact ok

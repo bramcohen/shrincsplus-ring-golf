@@ -35,8 +35,7 @@ structure TopTravel (sk : SecretKey) (m : Message) (h : Hash) (mark : Mark) (a :
 theorem enter_quiet (sk : SecretKey) (m : Message) :
     Quiet image either (tailEntry sk m) (Signer.Entry.treeState (tailEntry sk m)) 4 := by
   have pc : (tailEntry sk m).pc = 0x1000 := by
-    unfold tailEntry
-    rw [initial_sign_eq]
+    rw [show tailEntry sk m = initialState images2752 .sign (sk,m) from initial_sign_eq (sk,m)]
     exact (Signer.Entry.initial sk m).pc
   have localCode : CodeAt (slice 0x1000 Signer.Entry.callCode) 0x1000 Signer.Entry.callCode :=
     slice_at (by decide) (by decide) (by decide)
@@ -91,8 +90,7 @@ theorem TopTravel.front_full (top : TopTravel sk m h mark a) (room : a ≤ CYCLE
       (evalWithAnswerFn h (startup sk m)) a := by
   obtain ⟨s,j,cap,travel,d,zero,saved,span,words⟩ := selected_span top.chosen top.log top.span top.seedWords
   have initial : BeforeSeed (tailEntry sk m) (tailEntry sk m) := by
-    unfold tailEntry
-    rw [initial_sign_eq]
+    rw [show tailEntry sk m = initialState images2752 .sign (sk,m) from initial_sign_eq (sk,m)]
     exact BeforeSeed.initial (sk,m)
   obtain ⟨u,r,c,first,kept,live⟩ := counted_span d initial zero saved span words h
   obtain ⟨qs,trace,ok⟩ := top.queries

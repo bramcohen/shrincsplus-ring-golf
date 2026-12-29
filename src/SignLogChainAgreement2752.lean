@@ -59,7 +59,7 @@ def OnSuccess (h : Hash) (s v : MachineState) (r : Salt) (a : BitVec 256)
 
 theorem OnSuccess.agreement (d : OnSuccess h s v r a p b) (small : b ≤ CYCLE_LIMIT) :
     Agreement h s v r a p b := by
-  unfold OnSuccess
+  unfold Agreement
   intro T top mid low
   exact (d top mid low).compare small
 

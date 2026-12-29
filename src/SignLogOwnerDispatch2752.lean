@@ -8,7 +8,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Alias29.U2752.Signer.Scan.OwnerPath (Height entry resume height)
+open Alias29.U2752.Signer.Scan.OwnerPath (Height entry height)
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 1800000
@@ -16,16 +16,16 @@ set_option maxHeartbeats 1800000
 def dispatched (l : Height) (s : MachineState) := (s.setReg .x6 4).setPC (entry l)
 
 structure Branches (im : Image) : Prop where
-  test : ∀ l, CodeAt im (resume l) [0x00400313,0x00651463]
-  hit : ∀ l, CodeAt im (resume l + 12) [0x00051463]
+  test : ∀ l : Height, CodeAt im (OwnerPath.resume l) [0x00400313,0x00651463]
+  hit : ∀ l : Height, CodeAt im (OwnerPath.resume l + 12) [0x00051463]
 
 theorem dispatch {im : Image} (code : Branches im) (l : Height) (s : MachineState) (h : Hash)
-    (pc : s.pc = resume l) (ok : s.getReg .x10 = 1) :
+    (pc : s.pc = OwnerPath.resume l) (ok : s.getReg .x10 = 1) :
     Prefix im h ownerStop s (dispatched l s) 3 := by
   have a := code.test l
   have b := code.hit l
-  let u := (s.setReg .x6 4).setPC (resume l + 4)
-  let v := (s.setReg .x6 4).setPC (resume l + 12)
+  let u := (s.setReg .x6 4).setPC (OwnerPath.resume l + 4)
+  let v := (s.setReg .x6 4).setPC (OwnerPath.resume l + 12)
   have load : fetch im s = some (.base (.ADDI .x6 .x0 4)) :=
     (CodeAt.fetch a s pc).trans rfl
   have one : ordinaryStep s (.base (.ADDI .x6 .x0 4)) = some u := by
@@ -46,11 +46,11 @@ theorem dispatch {im : Image} (code : Branches im) (l : Height) (s : MachineStat
   have g : ¬ ownerStop s := by unfold ownerStop; rw [pc]; cases l <;> decide
   have gu : ¬ ownerStop u := by
     unfold ownerStop
-    rw [show u.pc = resume l + 4 from rfl]
+    rw [show u.pc = OwnerPath.resume l + 4 from rfl]
     cases l <;> decide
   have gv : ¬ ownerStop v := by
     unfold ownerStop
-    rw [show v.pc = resume l + 12 from rfl]
+    rw [show v.pc = OwnerPath.resume l + 12 from rfl]
     cases l <;> decide
   exact ((Prefix.ordinary g load one).trans (Prefix.ordinary gu test two)).trans
     (Prefix.ordinary gv test' three)
