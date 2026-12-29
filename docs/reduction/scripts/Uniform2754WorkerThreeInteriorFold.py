@@ -280,9 +280,9 @@ def terminal(guard):
 
 
 @lru_cache(maxsize=4096)
-def first_terms(q, first, triple, coefficient, exit_cap, k, before):
+def first_terms(q, first, triple, coefficient, exit_cap, k, before, blend=J.mix):
     def mix(c):
-        return J.mix(q, coefficient.rate(c, exit_cap), first, triple)
+        return blend(q, coefficient.rate(c, exit_cap), first, triple)
 
     v = [mix(c) for c in range(k)]
     if k <= before:
@@ -292,7 +292,7 @@ def first_terms(q, first, triple, coefficient, exit_cap, k, before):
     return tuple(v)
 
 
-def value(u, q, j, triple, e, previous, prices):
+def value(u, q, j, triple, e, previous, prices, *, blend=J.mix):
     """Sum paths first admitted by e at one first date and in one branch."""
     first = max(0, next(s for s, x in enumerate(X.basic(u, q)) if x) - j - 1)
     last = 2 if triple else 6
@@ -324,7 +324,7 @@ def value(u, q, j, triple, e, previous, prices):
             if b == j // 4:
                 _, before, _ = W.sizes(book)
                 terms = first_terms(
-                    q, first, triple, prices.front[f], hi, CENTERS[b], min(before, 28)
+                    q, first, triple, prices.front[f], hi, CENTERS[b], min(before, 28), blend
                 )
                 extra[0] = a
                 row = []
