@@ -47,6 +47,48 @@ visits (`Lazy.Progress.advance`). At the frame-5 handler, the frame 2 and 3 reco
 remain as `Σ_{n ≥ c} (7n + 435)`. They are handed to the M5 fill charge, which must be
 triangular in the same form.
 
+## Lazy schedule and control invariant
+
+The lazy range code (TopSeekRows.range with x7 = 0) fixes the schedule. At STEP `x` a join draws
+record `x/2` of child `2j + x%2` against the first `x/2 + x%2` records of the other child. So
+every left/right pair is tested exactly once. Siblings have equal capacities.
+
+A join is in one of three states:
+
+* *demanding*: CUR = 0, not drawn, with `c(2j) = (x+1)/2` and `c(2j+1) = x/2`. The drawn child
+  owes record `x/2`. An untouched join is demanding at `x = 0`.
+* *suspended*: drawn, with CUR the saved scan cursor inside the partner range. The drawn child
+  has `x/2 + 1` records.
+* *active*: drawn, the scan running in registers.
+
+Control is at `seek k` or at `resume k` (k just inserted a record).
+
+* Every strict ancestor of the control frame is demanding toward it, with room (`c < cap`).
+* Every other join is demanding at `x = 0` or suspended.
+* A join's list grows only while its parent demands from it, and only by one record per demand.
+  The demand began with a seek on it that found room, so no insertion overflows.
+
+## Accounting
+
+Let `d j = STEP j + [j drawn]` and `Ψ = Σ_j 4 · (partners left in j's current scan)`. Then
+
+    μ = phi c d + 200 · Σ_j (stepCap j − STEP j) + Ψ + 200 · [control at a seek].
+
+Here `phi` is the triangular potential above, with draws charged `4(x/2+1) + 40`. A seek chain
+from the root costs at most `13 + 8·18 = 157` before its terminal frame. Re-entering a suspended
+join costs dispatch 6, join 9 and range 9.
+
+| event | cost | μ drop |
+|---|---|---|
+| chain, then tip record `c` | `≤ 157 + 7c + 93` | `7c + 435 + 200` |
+| chain, then suspended join, match `i`, pair record `c` | `≤ 181 + 4i + 5 + 68 + 7c` | `7c + 435 + 200 + 4i` |
+| chain, then suspended join, exhausted after `m` | `≤ 181 + 4m + 5` | `200 + 4m` |
+| resume, draw `x`, match after `i+1` tests, pair `c` | `≤ 15 + 4(i+1) + 73 + 7c` | `≥ 40 + 4(i+1) + 7c + 435` |
+| resume, draw `x`, exhausted after `m₀ ≤ x/2+1` | `20 + 4m₀` | `4(x/2+1) + 40` |
+| chain to a full frame, or root offer | exit | not needed |
+
+`μ₀ ≤ 685,593,058 + 200 · 59,981 + 200 = 697,589,458`.
+
 ## Lean plan
 
 * `Walk.Inv s` : `Inventory`, the control invariant, the registers (x6 root, x7 = 0, x3
