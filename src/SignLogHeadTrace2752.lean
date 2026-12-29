@@ -84,5 +84,6 @@ theorem finish (a : TracePrefix h cut s t n qs)
   rw [← Nat.sub_add_cancel room,a (k-n),empty h run last,List.append_nil]
 
 end TracePrefix
+end
 
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue
