@@ -6134,6 +6134,7 @@ globs = [
   "Uniform2752InteriorBandMix",
   "Uniform2752InteriorBandMixRows",
   "Uniform2752InteriorBandMixShape",
+  "Uniform2752InteriorBandMonLive",
   "Uniform2752InteriorBandOrder",
   "Uniform2752InteriorBandOrdered",
   "Uniform2752InteriorBandPair",

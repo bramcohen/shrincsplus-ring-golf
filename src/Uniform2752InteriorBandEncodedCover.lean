@@ -1,4 +1,4 @@
-import Uniform2752InteriorBandFirstLists
+import Uniform2752InteriorBandMonLive
 import Uniform2752InteriorBandListCover
 
 /-! Physical coverage using the same encoded monomials and
@@ -32,12 +32,8 @@ theorem physical (j : ℕ) (hj : j ≤ 27)
     exact le_rfl
   intro q hq
   obtain ⟨ord,interior⟩ := mem_filter.mp hq
-  have live : ∀ i ∈ a.mon A q, seen i := by
-    intro i hi
-    rcases mem_union.mp hi with h|h
-    · exact large i h
-    obtain ⟨t,_,rfl⟩ := mem_image.mp h
-    exact small _ _ ((ordered_distinct ord).1 t) (interior t)
+  have live := a.mon_live seen large q
+    (fun t => small _ _ ((ordered_distinct ord).1 t) (interior t))
   rw [if_pos live,a.coeff_eq ha q,value,cells,den]
 
 #print axioms physical
