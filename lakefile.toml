@@ -2776,6 +2776,7 @@ globs = [
   "HT3LivePairWordsTree",
   "HT3LiveRefillDrainCursor128",
   "HT3LiveRefillDrainNonzero128",
+  "HT3LiveRefillDrainRightSpan128",
   "HT3LiveRefillRetryLeftFinish",
   "HT3LiveRefillRetryLeftStart",
   "HT3LiveRefillRetryRoom128",
