@@ -69,7 +69,7 @@ theorem weighted :
       withRandomOracle (withKeyEvent lost (sub.run .sign (sk,m)))] ≤
       Pr[fun b => b = false | withRandomOracle lost] *
         ENNReal.ofReal (RetryH.H (1 - 1/120000) (1/10^10) (2^25) 26 : ℝ) := by
-  refine LogPrefix.joint_weighted (tableReach sk m D) (tailLoaded sk m) pool_in covers ?_
+  refine LogPrefix.joint_weighted (sub := sub) (sk := sk) (m := m) (tableReach sk m D) (tailLoaded sk m) pool_in covers ?_
     (fun q hq _ => Or.inl (footprint_of_qall _ _ keys q hq))
     (fun h _ => visitReads sk m mark h) rate cover
   rintro q hq ⟨r,rfl⟩
