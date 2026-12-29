@@ -100,9 +100,9 @@ open Strong2754.Physical (decoderP)
 open ReaderService
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ind)
 attribute [local irreducible] frame
-open _root_.Uniform2752.Machine (ReaderBase readerBaseDraw readerInitial readerIndicator
+open _root_.Uniform2752.Machine (ReaderBase ReaderSample readerBaseDraw readerInitial readerIndicator
   installBase readerKey installedWin_permuted lossAndSign)
-open _root_.Uniform2752.Machine.Completion (Copies Halves Places destination_apply dst_injective)
+open _root_.Uniform2752.Machine.Completion (Copies Halves Places PreservesInstalled destination_grid)
 open _root_.Alias29.Contest (footprint)
 open _root_.Alias29.U2754.Images (request)
 open ShrincsGolf (SecretKey World HashSpec withRandomOracle)
@@ -135,9 +135,10 @@ def routedReader (low : 380724 ≤ Q) (hi : Q-2 ≤ 2^127)
     {E : Type} [Fintype E] [Nonempty E] [DecidableEq E]
     (C : E × Halves → Type) [∀ i, Fintype (C i)] [∀ i, Nonempty (C i)]
     (x : ∀ w j, C (w,j) → ReaderBase D)
-    (step : ∀ w j, C (w,j) → C (w,j))
+    (y : ∀ w j, C (w,j) → ReaderSample D)
     (h : Places C x (readerBaseDraw SignerLog.sub a D))
-    (inj : ∀ w j, Function.Injective (step w j))
+    (law : PreservesInstalled C x
+      (fun j => installBase D σ (sites a D domain σ) (readerKey j.1 j.2)) y)
     (coverLost : ∀ sk, footprint (liftM (lost sk) : OracleComp World Bool) ⊆ D)
     (covers : ∀ sk m, footprint (liftM (lossAndSign SignerLog.sub lost sk m) :
       OracleComp World _) ⊆ D)
@@ -158,7 +159,7 @@ def routedReader (low : 380724 ≤ Q) (hi : Q-2 ≤ 2^127)
     (path :
       let y := fun w j c => RoutedLeaf.pay (productFail (L2752 D) (W2752 Ut Us Ub Uo)) T a Q L hu
         (keep w) (tag w j c) (obs w j c)
-      (∑ ω, ∑ l, ∑ u, destination a Q D domain σ lost C x step ω l u) ≤
+      (∑ ω, ∑ l, ∑ u, destination a Q D lost C y ω l u) ≤
         (Fintype.card {ω : Copies C // ¬ keep ω.1} : ℚ) * (2^128 * 2^128) +
         (∑ ω, ∑ l, ∑ u, ((liftPair C y ω l u).fee + ind (liftPair C y ω l u).event)) +
         ((Fintype.card (Copies C) : ℚ) * (2^128 * 2^128)) *
@@ -169,7 +170,7 @@ def routedReader (low : 380724 ≤ Q) (hi : Q-2 ≤ 2^127)
   let F := productFail (L2752 D) (W2752 Ut Us Ub Uo)
   let y := fun w j c => RoutedLeaf.pay F T a Q L hu (keep w) (tag w j c) (obs w j c)
   refine completedReader a Q D Ut Us Ub Uo low hi domain ft fs fb fo rows T rep hu full
-    (assigned T L) σ lost C x step h inj coverLost covers key tail keep stable
+    (assigned T L) σ lost C x y h law coverLost covers key tail keep stable
     (fun w j c => (y w j c).fee) (fun w j c => (y w j c).event) tag obs
     (fun w j c => (y w j c).nn) ?_ present (fun b => (L b).proposedBy)
     (fun _ => rfl) ?_ ?_ path

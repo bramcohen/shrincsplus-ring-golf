@@ -1,6 +1,7 @@
+import ReaderDestinationGrid2752
 import Uniform2752ReaderLogSource
 
-/-! The failure-log destination uses only the selected local exchange.
+/-! The failure-log destination is matched jointly over exteriors and completions.
 All copies of a placement have one common key and issue loss test. -/
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
 open Short2755 Short2755.Primary Short2755.Primary.RootGame
@@ -26,9 +27,9 @@ open Strong2754.Physical (decoderP)
 open ReaderService
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ind)
 attribute [local irreducible] frame
-open _root_.Uniform2752.Machine (ReaderBase readerBaseDraw readerInitial readerIndicator
+open _root_.Uniform2752.Machine (ReaderBase ReaderSample readerBaseDraw readerInitial readerIndicator
   installBase readerKey installedWin_permuted lossAndSign)
-open _root_.Uniform2752.Machine.Completion (Copies Halves Places destination_apply dst_injective)
+open _root_.Uniform2752.Machine.Completion (Copies Halves Places PreservesInstalled destination_grid)
 open _root_.Alias29.Contest (footprint)
 open _root_.Alias29.U2754.Images (request)
 open ShrincsGolf (SecretKey World HashSpec withRandomOracle)
@@ -41,22 +42,19 @@ variable (a : ShrincsGolf.Adversary SignerLog.sub.sizes) (Q : ℕ)
     {E : Type} [Fintype E] [Nonempty E] [DecidableEq E]
     (C : E × Halves → Type) [∀ i, Fintype (C i)] [∀ i, Nonempty (C i)]
     (x : ∀ w j, C (w,j) → ReaderBase D)
-    (step : ∀ w j, C (w,j) → C (w,j))
+    (y : ∀ w j, C (w,j) → ReaderSample D)
 
 theorem sites (domain : logDomain a ⊆ D) (σ : SecretKey → BitVec 128) :
     ∀ sk j, request (σ sk) j ∈ D :=
   fun _ _ => domain (log_book_sub a (_root_.Alias29.U2754.Images.Bank.included rfl))
 
-def destination (domain : logDomain a ⊆ D) (σ : SecretKey → BitVec 128)
-    (lost : SecretKey → OracleComp HashSpec Bool)
-    (C : E × Halves → Type) (x : ∀ w j, C (w,j) → ReaderBase D)
-    (step : ∀ w j, C (w,j) → C (w,j)) : PairValues (Copies C) :=
-  readerIndicator SignerLog.sub a Q lost (fun z =>
-    installBase D σ (sites a D domain σ) (readerKey z.2.1 z.2.2)
-      (x z.1.1 z.2 (step z.1.1 z.2 (z.1.2 (z.1.1,z.2)))))
+def destination (lost : SecretKey → OracleComp HashSpec Bool)
+    (C : E × Halves → Type) (y : ∀ w j, C (w,j) → ReaderSample D) : PairValues (Copies C) :=
+  readerIndicator (Ω := Copies C) (D := D) SignerLog.sub a Q lost (fun z => y z.1.1 z.2 (z.1.2 (z.1.1,z.2)))
 
 theorem transfer (h : Places C x (readerBaseDraw SignerLog.sub a D))
-    (inj : ∀ w j, Function.Injective (step w j))
+    (law : PreservesInstalled C x
+      (fun j => installBase D σ (sites a D domain σ) (readerKey j.1 j.2)) y)
     (coverLost : ∀ sk, footprint (liftM (lost sk) : OracleComp World Bool) ⊆ D)
     (covers : ∀ sk m, footprint (liftM (lossAndSign SignerLog.sub lost sk m) :
       OracleComp World _) ⊆ D)
@@ -64,20 +62,19 @@ theorem transfer (h : Places C x (readerBaseDraw SignerLog.sub a D))
     (tail : ∀ sk m, Pr[fun p => p.1 = false ∧ p.2.output = none |
       withRandomOracle (lossAndSign SignerLog.sub lost sk m)] ≤ 1 / 2^395) :
     logWin a Q ≤ ShrincsGolf.FAILURE + castQ biasFactor *
-      castQ (gridMean (destination a Q D domain σ lost C x step)) := by
+      castQ (gridMean (destination a Q D lost C y)) := by
   let j₀ : Halves := (0,0)
   let r := base C x h j₀
-  let d := dst C x step h j₀
-  let y := fun z => readerInitial SignerLog.sub a D σ (sites a D domain σ) r (d z)
-  have eq : destination a Q D domain σ lost C x step =
-      readerIndicator SignerLog.sub a Q lost y := by
+  obtain ⟨d, hd⟩ := destination_grid SignerLog.sub a D C x h j₀ σ (sites a D domain σ) y law
+  have eq : destination a Q D lost C y =
+      readerIndicator (Ω := Copies C) (D := D) SignerLog.sub a Q lost
+        (fun z => readerInitial SignerLog.sub a D σ (sites a D domain σ) r (d z)) := by
     unfold destination
     refine congrArg (readerIndicator SignerLog.sub a Q lost (Ω := Copies C) (D := D)) ?_
-    exact funext fun z =>
-      (destination_apply SignerLog.sub a D C x h j₀ σ (sites a D domain σ) step z).symm
+    exact funext fun z => (hd z).2.symm
   rw [eq]
   exact installedWin_permuted SignerLog.sub a Q D ((log_domain_sub a).trans domain)
-    σ (sites a D domain σ) lost coverLost covers key tail r d (dst_injective C x step h j₀ inj)
+    σ (sites a D domain σ) lost coverLost covers key tail r d d.injective
 
 end Cmp
 end

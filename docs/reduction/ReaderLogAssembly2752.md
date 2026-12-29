@@ -28,11 +28,18 @@ For `completedReader` in
 the placement law identifies the base distribution for each fixed j
 after averaging over the exterior and that one choice. The reference
 pair (0,0) chooses the index type of the base replica. The source map
-reindexes the copies separately at each pair. The destination first
-applies the injective local exchange at the selected coordinate and
-then uses the same source map. Its value at that coordinate is
+reindexes the copies separately at each pair. The destination sample is y w j c.
+For each pair j, its law averaged over the exterior w and completion c
+must equal the law of
 
-    installBase D σ sites (readerKey j.1 j.2) (x w j (step w j c)).
+    installBase D σ sites (readerKey j.1 j.2) (x w j c).
+
+This is [PreservesInstalled](../../src/ReaderDestinationMatch2752.lean).
+The service tape belongs to the exterior, so it can exchange words
+with the free cells under this joint average. The
+[grid matching theorem](../../src/ReaderDestinationGrid2752.lean)
+supplies one permutation of the completed population preserving j.
+The source comparison continues to use the original placement.
 
 The per-key loss and joint single-message tail enter only the
 [destination comparison](../../src/Uniform2752ReaderLogDestination.lean).

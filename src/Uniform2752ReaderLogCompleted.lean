@@ -29,9 +29,9 @@ open Strong2754.Physical (decoderP)
 open ReaderService
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ind)
 attribute [local irreducible] frame
-open _root_.Uniform2752.Machine (ReaderBase readerBaseDraw readerInitial readerIndicator
+open _root_.Uniform2752.Machine (ReaderBase ReaderSample readerBaseDraw readerInitial readerIndicator
   installBase readerKey installedWin_permuted lossAndSign)
-open _root_.Uniform2752.Machine.Completion (Copies Halves Places destination_apply dst_injective)
+open _root_.Uniform2752.Machine.Completion (Copies Halves Places PreservesInstalled destination_grid)
 open _root_.Alias29.Contest (footprint)
 open _root_.Alias29.U2754.Images (request)
 open ShrincsGolf (SecretKey World HashSpec withRandomOracle)
@@ -63,9 +63,10 @@ def completedReader (low : 380724 ≤ Q) (hi : Q-2 ≤ 2^127)
     {E : Type} [Fintype E] [Nonempty E] [DecidableEq E]
     (C : E × Halves → Type) [∀ i, Fintype (C i)] [∀ i, Nonempty (C i)]
     (x : ∀ w j, C (w,j) → ReaderBase D)
-    (step : ∀ w j, C (w,j) → C (w,j))
+    (y : ∀ w j, C (w,j) → ReaderSample D)
     (h : Places C x (readerBaseDraw SignerLog.sub a D))
-    (inj : ∀ w j, Function.Injective (step w j))
+    (law : PreservesInstalled C x
+      (fun j => installBase D σ (sites a D domain σ) (readerKey j.1 j.2)) y)
     (coverLost : ∀ sk, footprint (liftM (lost sk) : OracleComp World Bool) ⊆ D)
     (covers : ∀ sk m, footprint (liftM (lossAndSign SignerLog.sub lost sk m) :
       OracleComp World _) ⊆ D)
@@ -93,7 +94,7 @@ def completedReader (low : 380724 ≤ Q) (hi : Q-2 ≤ 2^127)
         Pr[= y | atomLaw (Q-2) (gameAt (productFail (L2752 D) (W2752 Ut Us Ub Uo)) T Q (slots T a Q P b₀) hu b)
           (optionsAt (productFail (L2752 D) (W2752 Ut Us Ub Uo)) T Q (slots T a Q P b₀) b)])
     (path :
-      (∑ ω, ∑ l, ∑ u, destination a Q D domain σ lost C x step ω l u) ≤
+      (∑ ω, ∑ l, ∑ u, destination a Q D lost C y ω l u) ≤
         (Fintype.card {ω : Copies C // ¬ keep ω.1} : ℚ) * (2^128 * 2^128) +
         (∑ ω, ∑ l, ∑ u, (liftPair C fee ω l u + ind (liftPair C η ω l u))) +
         ((Fintype.card (Copies C) : ℚ) * (2^128 * 2^128)) *
@@ -108,8 +109,8 @@ def completedReader (low : 380724 ≤ Q) (hi : Q-2 ≤ 2^127)
   have count := completed_count SignerLog.sub a D C x h j₀ F keep stable T rep
   refine physicalReader a Q D Ut Us Ub Uo low hi domain ft fs fb fo rows T rep hu full P
     (Usable := fun ω : Copies C => keep ω.1) (fee := liftPair C fee) (η := liftPair C η)
-    (X := destination a Q D domain σ lost C x step) ?_
-    (transfer a Q D domain σ lost C x step h inj coverLost covers key tail)
+    (X := destination a Q D lost C y) ?_
+    (transfer a Q D domain σ lost C x y h law coverLost covers key tail)
   intro b₀
   refine ⟨count, ?_, path⟩
   exact completed_source C r (src C x h j₀) F T a Q P b₀ hu
