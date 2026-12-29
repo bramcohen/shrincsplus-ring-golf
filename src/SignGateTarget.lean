@@ -3,7 +3,10 @@ import Alias29HotIndex
 
 /-! The signer computes which saved token to test between the quotient
 gate and the two branches. The low seven and four bits of the two
-coordinates are spliced into the table and carry fields. -/
+coordinates are spliced into the table and carry fields. The local
+version `target_run_at` works on any image with these 23 instructions.
+Only a digest passing the quotient gate needs the values of the
+lookup word and the selected token. -/
 namespace Alias29.U2752.Signer.Scan
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -107,15 +110,36 @@ private def idx (hi tab raw : Word) :=
   hi + tab + ((raw >>> (18:ℕ)) &&& 127) +
     (((raw >>> (18:ℕ) >>> (7:ℕ)) &&& 15) * 4992)
 
-private def addr (v : Word) := (rv64_remu v 5265 <<< (2:ℕ)) + 0xff6000
+def targetLookup (v : Word) := (rv64_remu v 5265 <<< (2:ℕ)) + 0xff6000
 
-private theorem idx_nat (s : MachineState) (ht : Hot.Table s) (q v raw : Word) :
+/-- The same register setup as `TargetReady` and the two values needed on this digest.
+The loads still execute on a failed quotient test, but their values cannot change the exit. -/
+structure TargetReads (s : MachineState) (mark : Mark) (a : BitVec 256) : Prop where
+  state : s.getReg .x2 = 0x18d0
+  lut : s.getReg .x3 = 0xff6000
+  period : s.getReg .x4 = 5265
+  radix : s.getReg .x27 = 29
+  stride : s.getReg .x28 = 10782720
+  offset : s.getReg .x29 = 223142400
+  first : s.getReg .x30 = 183091200
+  second : s.getReg .x31 = 6717440
+  lookup : good a →
+    ((s.getWord32 (targetLookup (v a))).zeroExtend 64).toNat = Hot.tableWord ((v a).toNat%5265)
+  token : ∀ h : good a, let x := (Uniform2752.Digest.layout ⟨a,h⟩).1
+    (s.getMem (if x.1.2.2.2.val < 256 then 5000 else 4992)).toNat = (mark x).val
+
+theorem TargetReady.reads {s : MachineState} {mark : Mark} (h : TargetReady s mark)
+    (a : BitVec 256) : TargetReads s mark a :=
+  ⟨h.state, h.lut, h.period, h.radix, h.stride, h.offset, h.first, h.second,
+    fun _ => Hot.lut s h.table _, fun _ => h.tokens _⟩
+
+private theorem idx_nat (s : MachineState) (q v raw : Word)
+    (hl : ((s.getWord32 (targetLookup v)).zeroExtend 64).toNat = Hot.tableWord (v.toNat%5265)) :
     (idx (rv64_remu (rv64_divu q 75723) 29 * 10782720)
-      ((s.getWord32 (addr v)).zeroExtend 64) raw).toNat = flat q.toNat v.toNat raw.toNat := by
+      ((s.getWord32 (targetLookup v)).zeroExtend 64) raw).toNat = flat q.toNat v.toNat raw.toNat := by
   have shift : raw >>> (18:ℕ) >>> (7:ℕ) = raw >>> (25:ℕ) := by
     apply BitVec.eq_of_toNat_eq
     simp only [BitVec.toNat_ushiftRight, Nat.shiftRight_eq_div_pow, Nat.div_div_eq_div_mul]
-  have hl : ((s.getWord32 (addr v)).zeroExtend 64).toNat = Hot.tableWord (v.toNat%5265) := Hot.lut s ht v
   unfold idx
   rw [shift, BitVec.toNat_add, BitVec.toNat_add, BitVec.toNat_add, BitVec.toNat_mul,
     BitVec.toNat_mul, Hot.low7, Hot.low4, hl]
@@ -125,11 +149,12 @@ private theorem idx_nat (s : MachineState) (ht : Hot.Table s) (q v raw : Word) :
 private def load (s : MachineState) :=
   (s.setReg .x14 ((s.getWord32 (s.getReg .x14)).zeroExtend 64)).setPC (s.pc+4)
 
-private theorem load_step (s : MachineState) (hp : s.pc = 0x1310)
+private theorem load_step {im : Image} (codeAt : CodeAt im 0x12fc targetCode)
+    (s : MachineState) (hp : s.pc = 0x1310)
     (ok : accessValid (s.getReg .x14) 4 = true) :
-    Steps image s 1 1 (load s) := by
-  have h : CodeAt image 0x1310 [0x00076703#32] := CodeAt.sub target_at 5 1 (by decide)
-  have f : fetch image s = some (.base (.LWU .x14 .x14 0)) := (h.fetch s hp).trans rfl
+    Steps im s 1 1 (load s) := by
+  have h : CodeAt im 0x1310 [0x00076703#32] := CodeAt.sub codeAt 5 1 (by decide)
+  have f : fetch im s = some (.base (.LWU .x14 .x14 0)) := (h.fetch s hp).trans rfl
   refine Steps.step f ?_ (Steps.refl _)
   rw [classify_sound (m := .load .wu .x14 .x14 0) (by rfl), Micro.exec,
     show s.getReg .x14 + 0 = s.getReg .x14 from BitVec.add_zero _, LoadKind.width, if_pos ok]
@@ -139,8 +164,8 @@ private def tagAddr (s : MachineState) :=
   slot (idx (s.getReg .x13) (s.getReg .x14) (s.getReg .x6))
     (s.getReg .x2) (s.getReg .x29) (s.getReg .x30) (s.getReg .x31)
 
-private theorem computed (s : MachineState) {mark : Mark} (h : TargetReady s mark)
-    {a : BitVec 256} (out : DigestGate.Parsed a s) :
+private theorem computed (s : MachineState) {mark : Mark} {a : BitVec 256}
+    (h : TargetReads s mark a) (out : DigestGate.Parsed a s) (ok : good a) :
     tagAddr (load (look.res.toState s)) =
       if (point (flat (combine (v a) (z a)).toNat (v a).toNat (unpackWord a 0).toNat)).2.1 < 256
         then 5000 else 4992 := by
@@ -150,31 +175,34 @@ private theorem computed (s : MachineState) {mark : Mark} (h : TargetReady s mar
   rw [h.radix, h.stride, h.period, h.lut, h.state, h.offset, h.first, h.second, slot_point]
   rw [out.carry, out.raw, out.first]
   exact congrArg (fun i => if (point i).2.1 < 256 then (5000:Word) else 4992)
-    (idx_nat s h.table _ _ _)
+    (idx_nat s _ _ _ (h.lookup ok))
 
-theorem target_run {s : MachineState} {a : BitVec 256} {mark : Mark}
-    (pc : s.pc = 0x12fc) (out : DigestGate.Parsed a s) (ready : TargetReady s mark) :
-    ∃ t, Steps image s 23 35 t ∧ t.pc = 0x1358 ∧ DigestGate.Target mark a t ∧
+/-- Run the target calculation with a local lookup and a single conditional token read. -/
+theorem target_run_at {im : Image} (codeAt : CodeAt im 0x12fc targetCode)
+    {s : MachineState} {a : BitVec 256} {mark : Mark}
+    (pc : s.pc = 0x12fc) (out : DigestGate.Parsed a s) (ready : TargetReads s mark a) :
+    ∃ t, Steps im s 23 35 t ∧ t.pc = 0x1358 ∧ DigestGate.Target mark a t ∧
       RegsPreserved [.x13,.x14,.x15,.x24] s t ∧ ∀ p, t.getMem p = s.getMem p := by
   let u := look.res.toState s
   let b := load u
-  have c₁ : CodeAt image 0x12fc lookCode := CodeAt.sub target_at 0 5 (by decide)
-  have c₂ : CodeAt image 0x1314 lastCode := CodeAt.sub target_at 6 17 (by decide)
-  have first : Steps image s 5 14 u := symRun_sound look c₁ s pc (by exact True.intro)
+  have c₁ : CodeAt im 0x12fc lookCode := CodeAt.sub codeAt 0 5 (by decide)
+  have c₂ : CodeAt im 0x1314 lastCode := CodeAt.sub codeAt 6 17 (by decide)
+  have first : Steps im s 5 14 u := symRun_sound look c₁ s pc (by exact True.intro)
   have ok : accessValid (u.getReg .x14) 4 = true := by
     change accessValid ((rv64_remu (s.getReg .x7) (s.getReg .x4) <<< (2:ℕ)) + s.getReg .x3) 4 = true
     rw [ready.period, ready.lut]
     exact Hot.lutaddr _
   have lastOk : lastPart.res.obligs b := by
-    change accessValid (tagAddr b) 8 = true
-    rw [show tagAddr b = _ from computed s ready out]
+    change accessValid (slot (idx (b.getReg .x13) (b.getReg .x14) (b.getReg .x6))
+      (s.getReg .x2) (s.getReg .x29) (s.getReg .x30) (s.getReg .x31)) 8 = true
+    rw [ready.state, ready.offset, ready.first, ready.second, slot_point]
     split <;> decide
-  have final : Steps image b 17 20 _ := symRun_sound lastPart c₂ b rfl lastOk
-  refine ⟨lastPart.res.toState b, (first.trans (load_step u rfl ok)).trans final, rfl, ?_, ?_, ?_⟩
+  have final : Steps im b 17 20 _ := symRun_sound lastPart c₂ b rfl lastOk
+  refine ⟨lastPart.res.toState b, (first.trans (load_step codeAt u rfl ok)).trans final, rfl, ?_, ?_, ?_⟩
   · intro good
     change (s.getMem (tagAddr b)).toNat = _
-    rw [show tagAddr b = _ from computed s ready out, ← (coordinates_eq good).2]
-    exact ready.tokens _
+    rw [show tagAddr b = _ from computed s ready out good, ← (coordinates_eq good).2]
+    exact ready.token good
   · have ureg : RegsPreserved [.x13,.x14] s u :=
       SymState.regsPreserved (st := look.res.st) (by decide) s _
     have breg : RegsPreserved [.x14] u b := by
@@ -190,6 +218,14 @@ theorem target_run {s : MachineState} {a : BitVec 256} {mark : Mark}
   · intro p
     rfl
 
+theorem target_run {s : MachineState} {a : BitVec 256} {mark : Mark}
+    (pc : s.pc = 0x12fc) (out : DigestGate.Parsed a s) (ready : TargetReady s mark) :
+    ∃ t, Steps image s 23 35 t ∧ t.pc = 0x1358 ∧ DigestGate.Target mark a t ∧
+      RegsPreserved [.x13,.x14,.x15,.x24] s t ∧ ∀ p, t.getMem p = s.getMem p :=
+  target_run_at target_at pc out (ready.reads a)
+
+#print axioms TargetReady.reads
+#print axioms target_run_at
 #print axioms TargetReady.frame
 #print axioms target_run
 
