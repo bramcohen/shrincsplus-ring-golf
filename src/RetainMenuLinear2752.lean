@@ -22,7 +22,7 @@ theorem sparse_zero (q D y i r : ℕ) (l u : ℕ → Bool) (F G : Panel)
 
 theorem menu_zero (q D y i : ℕ) (F G : Bool → Panel)
     (hy : D+i < y) : menu q D y i F G = 0 := by
-  simp only [menu, add_eq, sparse_zero q D y i _ _ _ _ _ hy, sum_const_zero, add_zero]
+  simp only [menu, add_eq, sparse_zero q D y i _ _ _ _ _ hy, sum_const_zero, Nat.add_zero]
 
 theorem sparse_linear (q D y i r : ℕ) (l u : ℕ → Bool) (F : Panel)
     (P : ℕ → ℕ) (G : ℕ → Panel) :
@@ -64,7 +64,14 @@ theorem menu_linear (q D y i : ℕ) (F : Bool → Panel)
 theorem groups_linear (q : ℕ) (T : Tables) (d : Fin 4) (m r b s p y D j i x : ℕ) :
     menuGroups q T d m r b s p y D j i x =
       ∑ v ∈ range 16, ranksAt T s p y v j * ticketsAt q T d m r b s p D v i x := by
-  simp only [menuGroups, rearSum, add_eq, pay_mul, ranksAt, ticketsAt]
+  have rear :
+      (fun big => rearSum T r (limitAt q s p) s p y j big i) =
+      (fun big e n => ∑ v ∈ range 16,
+        T.rank s p y j v * T.rear r (late (limitAt q s p) v) v big i e n) := by
+    funext big e n
+    simp only [rearSum, add_eq, pay_mul]
+  rw [menuGroups, rear]
+  simp only [ranksAt, ticketsAt]
   exact menu_linear q D x i (T.front d m r b) (T.rank s p y j)
     (fun v big => T.rear r (late (limitAt q s p) v) v big i)
 

@@ -52,15 +52,17 @@ def walkMass (D : Books) (S : Thresholds) (t : Fin 28) (i : Fin 3)
   numerator D gridUnit i (t.val+1) (S i t).1 (S i t).2 0 +
     B 7 (terminal gridUnit i (t.val+1) false)
 
+private theorem joinMass (x y u : ℕ) :
+    (x : ℚ) / u + (y : ℚ) / u = ((x+y : ℕ) : ℚ) / u := by
+  rw [Nat.cast_add, add_div]
+
 theorem massPrice (D : Books) (S : Thresholds) (t : Fin 28) (i : Fin 3)
     (B : Populations) :
     charge D gridUnit i (t.val+1) (S i t).1 (S i t).2 0 +
       scaledTable gridUnit i (t.val+1) B 7 (terminal gridUnit i (t.val+1) false) =
         (walkMass D S t i B : ℚ) / (walkUnit (t.val+1) : ℚ) := by
-  have hd (q : ℕ) : divisor gridUnit i q 0 = walkUnit q := rfl
-  have hp (q : ℕ) : populationUnit gridUnit i q 7 = walkUnit q := rfl
-  rw [charge, scaledTable, hd, hp, ← add_div, ← Nat.cast_add]
-  <;> rfl
+  exact joinMass (numerator D gridUnit i (t.val+1) (S i t).1 (S i t).2 0)
+    (B 7 (terminal gridUnit i (t.val+1) false)) (walkUnit (t.val+1))
 
 theorem widthTotal_mono (t : Fin 28) (i : Fin 3) {m n : ℕ} (h : m ≤ n) :
     (widthTotal t i m : ℚ) ≤ (widthTotal t i n : ℚ) :=

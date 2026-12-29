@@ -49,7 +49,7 @@ theorem warm (f : ℕ → ℕ) (L z x : ℕ) (hz : z ≤ L) :
       ring
 
 theorem inner (Q : ℕ → ℕ) (L j : ℕ) (hj : j ≤ L) :
-    bin L (fun i => 2048^i * Q (L-i)) (L-j) = sleepy Q (L-j) 0 j := by
+    RetainPacked2752.Products.bin L (fun i => 2048^i * Q (L-i)) (L-j) = sleepy Q (L-j) 0 j := by
   rw [bin_eq _ _ _ (by omega), sleepy_zero,
     ← sum_range_reflect (fun i => (L-j).choose i * 2048^(L-j-i) * Q (j+i)) (L-j+1)]
   apply sum_congr rfl

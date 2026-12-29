@@ -65,7 +65,8 @@ theorem cold_eq (q : ℕ) (d : Fin 4) (w : Window) (x y : ℕ) :
     RetainPacked2752.cold q d (packedState w) x y = coldRows q d w 0 0 x y := by
   apply by_upper
   intro z
-  simp only [RetainPacked2752.cold, both_le, guarded_le, flags, coldRows, WideFinal.choices,
+  simp only [RetainPacked2752.cold, both_le, guarded_le]
+  simp only [flags, coldRows, WideFinal.choices,
     Finset.sup_le_iff, mem_filter, mem_univ, true_and, four]
   <;> rfl
 
@@ -73,7 +74,8 @@ theorem hot_eq (q : ℕ) (d : Fin 4) (w : Window) (x y : ℕ) :
     RetainPacked2752.hot q d (packedState w) false x y = hotRows q d w 0 0 x y := by
   apply by_upper
   intro z
-  simp only [RetainPacked2752.hot, both_le, guarded_le, flags, hotRows, WideFinal.choices,
+  simp only [RetainPacked2752.hot, both_le, guarded_le]
+  simp only [flags, hotRows, WideFinal.choices,
     Finset.sup_le_iff, mem_filter, mem_univ, true_and, two]
   <;> rfl
 
@@ -81,7 +83,8 @@ theorem quiet_eq (q : ℕ) (d : Fin 4) (w : Window) (x y : ℕ) :
     RetainPacked2752.hot q d (packedState w) true x y = quietRows q d w 0 0 x y := by
   apply by_upper
   intro z
-  simp only [RetainPacked2752.hot, both_le, guarded_le, flags, quietRows, WideFinal.choices,
+  simp only [RetainPacked2752.hot, both_le, guarded_le]
+  simp only [flags, quietRows, WideFinal.choices,
     Finset.sup_le_iff, mem_filter, mem_univ, true_and, two]
   <;> rfl
 
