@@ -2239,6 +2239,7 @@ globs = [
   "HT3FinalRoot2752",
   "HT3FinalState2752",
   "HT3FinalWalk2752",
+  "HT3FirstAscentRetained",
   "HT3FirstEntry2752",
   "HT3FirstReturn2752",
   "HT3FrameAddrRoundtrip",
