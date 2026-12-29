@@ -49,9 +49,9 @@ theorem top_exit {x : ShrincsGolf.Input sub.sizes .sign} {tree t : MachineState}
 theorem entry {x : ShrincsGolf.Input sub.sizes .sign} {tree : MachineState}
     {h : Hash} {mark : Mark}
     (top : FixedSegment image h (TopBack (initialState sub .sign x) tree mark)
-      (Signer.Entry.treeState (initialState sub .sign x)) 609051 4288985052) :
+      (Signer.Entry.treeState (initialState sub .sign x)) 609051 4408522852) :
     FixedSegment image h (Ready (initialState sub .sign x) tree h mark 0 0)
-      (initialState sub .sign x) 609052 4289040586 := by
+      (initialState sub .sign x) 609052 4408578386 := by
   have code : CodeAt image 0x1000 Signer.Entry.callCode := CodeAt.sub at_entry 0 4 (by decide)
   have run : Steps image (initialState sub .sign x) 4 4
       (Signer.Entry.treeState (initialState sub .sign x)) :=

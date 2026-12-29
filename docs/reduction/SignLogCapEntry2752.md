@@ -9,7 +9,7 @@ on a nonzero return. Allow an early closed execution.
 ## Estimate
 
 Four ordinary instructions launch the tree. Allocate 609,051
-blocks and 4,288,985,052 ordinary cycles for the tree itself.
+blocks and 4,408,522,852 ordinary cycles for the tree itself.
 A nonzero return uses one branch and then at most 55,529 ordinary
 cycles and one block. The zero return uses two steps followed by
 three instructions at reject. Both fit the entry budget.

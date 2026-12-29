@@ -15,7 +15,7 @@ set_option maxHeartbeats 1800000
 def Assembly (h : Hash) (x : ShrincsGolf.Input sub.sizes .sign) : Prop :=
   let entry := initialState sub .sign x
   ∃ (tree : MachineState) (mark : Mark),
-    FixedSegment image h (Ready entry tree h mark 0 0) entry 609052 4289040586 ∧
+    FixedSegment image h (Ready entry tree h mark 0 0) entry 609052 4408578386 ∧
     ∀ i j t, Pay entry tree h mark i j t →
       Rows image h (Cut (Ready entry tree h mark) (i+1) (j+1)) t
 

@@ -36,7 +36,7 @@ theorem Rows.paid (rows : Rows im h final t) :
 
 theorem local_of_rows {s : Submission} {x : Input s.sizes .sign} {ready pay : Index}
     (entry : FixedSegment (s.image .sign) h (ready 0 0) (initialState s .sign x)
-      609052 4289040586)
+      609052 4408578386)
     (active : ∀ i j t, ready i j t → Active i j)
     (paying : ∀ i j t, pay i j t → Active i j)
     (scan : ∀ i j t, ready i j t → FixedSegment (s.image .sign) h

@@ -32,7 +32,7 @@ structure PaidRows (z tree : MachineState) (h : Hash) (mark : Mark)
 def Components (h : Hash) (x : ShrincsGolf.Input sub.sizes .sign) : Prop :=
   let z := initialState sub .sign x
   ∃ tree mark low owner,
-    FixedSegment image h (TopBack z tree mark) (Signer.Entry.treeState z) 609051 4288985052 ∧
+    FixedSegment image h (TopBack z tree mark) (Signer.Entry.treeState z) 609051 4408522852 ∧
     PaidRows z tree h mark low owner
 
 theorem Components.assembly {h : Hash} {x : ShrincsGolf.Input sub.sizes .sign}
