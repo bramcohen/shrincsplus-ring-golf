@@ -1,6 +1,7 @@
 import SignLogStageReach2752
-import SignLogStageLocations2752
-import SignLogTargetPaid2752
+import SignLogTargetDomain2752
+import SignLogRowRegions2752
+import SignStartupGuard
 import SignLogRowRate2752
 
 /-! The frame rate and image cover imply the joint tail on the target stages.
@@ -19,6 +20,11 @@ set_option maxRecDepth 14000
 attribute [local irreducible] footprint seed message index stream
 
 variable (sk : SecretKey) (m : Message) {D : Finset Query}
+
+def tailEntry := initialState sub .sign (sk,m)
+
+theorem tailLoaded : Loop.Loaded (tailEntry sk m) m :=
+  (Alias29.Images.StartupGuard.initial_inputs sub sk m rfl rfl layout_ok size_lt_limit).message
 
 def guardAt (j : ℕ) (p : Digest.Place) := permitted (LogRows.addr j p)
 
@@ -40,21 +46,21 @@ theorem zones (s : MachineState) (D : Finset Query) :
   | none => exact Or.inl (Or.inr ⟨e,nm⟩)
   | some b => exact Or.inr ⟨hj,e.trans (congrArg some (ok.2 b e)),key⟩
 
-def tableReach (D : Finset Query) : TableReach (D := D) (entry sk m) (visit sk m) :=
-  (LogPrefix.reach (guarded sk m) (compose sk m) (zones (entry sk m) D)).toTable
+def tableReach (D : Finset Query) : TableReach (D := D) (tailEntry sk m) (visit sk m) :=
+  (LogPrefix.reach (guarded sk m) (compose sk m) (zones (tailEntry sk m) D)).toTable
 
 theorem visitReads (mark : Digest.Mark) (h : Hash) :
-    Loop.VisitReads (jobPhys mark (visit sk m)) (entry sk m) (2^25) h :=
-  LogPrefix.visit_reads (guarded sk m) (compose sk m) (zones (entry sk m) ∅) mark h
+    Loop.VisitReads (jobPhys mark (visit sk m)) (tailEntry sk m) (2^25) h :=
+  LogPrefix.visit_reads (guarded sk m) (compose sk m) (zones (tailEntry sk m) ∅) mark h
 
 variable {lost : OracleComp HashSpec Bool} {mark : Digest.Mark}
   (keys : QAll KeyWord lost)
-  (pool_in : pool (entry sk m) ⊆ D)
+  (pool_in : pool (tailEntry sk m) ⊆ D)
   (covers : footprint (liftM (withKeyEvent lost (sub.run .sign (sk,m))) : OracleComp World _) ⊆ D)
-  (rate : LogRows.Rate (entry sk m) mark (visit sk m) lost (LogRows.C (entry sk m) D) (LogRows.R D))
+  (rate : LogRows.Rate (tailEntry sk m) mark (visit sk m) lost (LogRows.C (tailEntry sk m) D) (LogRows.R D))
   (cover : ∀ h, evalWithAnswerFn h lost = false →
     (evalWithAnswerFn h (sub.run .sign (sk,m))).output = none →
-    RetryPrefix.gaveUp (jobPhys mark (visit sk m)) m (entry sk m) (2^25) 26 h = true)
+    RetryPrefix.gaveUp (jobPhys mark (visit sk m)) m (tailEntry sk m) (2^25) 26 h = true)
 
 include keys pool_in covers rate cover
 
@@ -63,12 +69,13 @@ theorem weighted :
       withRandomOracle (withKeyEvent lost (sub.run .sign (sk,m)))] ≤
       Pr[fun b => b = false | withRandomOracle lost] *
         ENNReal.ofReal (RetryH.H (1 - 1/120000) (1/10^10) (2^25) 26 : ℝ) := by
-  refine LogPrefix.joint_weighted (tableReach sk m D) (loaded sk m) pool_in covers ?_
+  refine LogPrefix.joint_weighted (tableReach sk m D) (tailLoaded sk m) pool_in covers ?_
     (fun q hq _ => Or.inl (footprint_of_qall _ _ keys q hq))
     (fun h _ => visitReads sk m mark h) rate cover
   rintro q hq ⟨r,rfl⟩
   exact not_keyWord_message _ _ (footprint_of_qall _ _ keys _ hq)
 
+#print axioms tailLoaded
 #print axioms guarded
 #print axioms zones
 #print axioms tableReach
