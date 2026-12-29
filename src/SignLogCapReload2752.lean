@@ -78,10 +78,10 @@ private theorem first (z : Site) (pc : s.pc = z.seek)
     simp only [Result.obligs, children.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]
     exact ⟨span.load 28 (by decide) (by decide),span.load 16 (by decide) (by decide),
       span.1,span.load 24 (by decide) (by decide)⟩)
-  have dest : b.pc = loc z.seek (if live a then 24 else 15) :=
+  have dest : b.pc = loc z.seek (if TopSeek.live a then 24 else 15) :=
     TopSeek.branch 0x1048 0x1024 rfl (by decide) (by decide)
-  have active : live s = true := bne_iff_ne.mpr cur
-  have also : live a = true := active
+  have active : TopSeek.live s = true := bne_iff_ne.mpr cur
+  have also : TopSeek.live a = true := active
   rw [if_pos also] at dest
   have keep : Kept s a := kept rfl rfl
   exact ⟨b,lead.trans run,dest,keep.trans (kept rfl rfl),
@@ -124,7 +124,7 @@ theorem reload (h : Hash) (pc : s.pc = z.seek) (rootEq : s.getReg .x4 = s.getReg
   have mode := (kids.regs .x7 (by decide)).trans lazy
   obtain ⟨t,run,atCall,row⟩ := range_run z mid mode
     (by rw [kids.partner]; exact partner) (by rw [kids.drawn]; exact source)
-  have active : live s = true := bne_iff_ne.mpr cur
+  have active : TopSeek.live s = true := bne_iff_ne.mpr cur
   refine ⟨t,((slice_run (installed z) (free z) (lead.trans run)).2.sound h).1,
     atCall,kids.toKept.trans row.toRow.toKept,?_,row.other.trans kids.partner,
     row.draw.trans kids.drawn,row.step.trans kids.step,row.side.trans kids.bit,?_⟩
