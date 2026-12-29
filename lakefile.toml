@@ -2775,6 +2775,7 @@ globs = [
   "HT3LivePairWordsTree",
   "HT3LiveRefillRetryLeftFinish",
   "HT3LiveRefillRetryLeftStart",
+  "HT3LiveRefillRetryRoom128",
   "HT3LiveRefilledRun",
   "HT3LiveReloadBankKeep",
   "HT3LiveReloadSteps",
