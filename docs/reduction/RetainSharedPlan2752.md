@@ -55,3 +55,21 @@ on failure. The theorem replayScore_eq applies to any supplied book,
 so the equality with the reference score needs no numerical check.
 One can produce a single load at a time. Avoid committing all plans
 or checking a 39-case table to justify the substitution.
+
+## Using a plan
+
+Pass a load and --lean to the script to emit a local module importing
+RetainThresholds2752. The generated score theorem rewrites replayScore
+at that load to the same score with the indicated hints. The front
+and rear readers use their slot indices directly. The four-wide
+reader uses eight plus its index. A degree for which no book is
+given gets an empty plan. A rejected plan cannot affect the score
+because the fallback is part of the reader definition.
+
+A small diagnostic of the encoding is possible at load six, slot
+eight. There are only two roots including zero, and 13 stored
+entries with no level longer than four. For this diagnostic check
+sufficient for the nonzero root with the actual list of eight fees.
+The coverage scan decodes at most 13 entries, each with at most
+eight requests. It never computes a coefficient. This diagnostic
+is independent of the score theorem.

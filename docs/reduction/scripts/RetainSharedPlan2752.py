@@ -74,12 +74,45 @@ def packed(q, slot, degree):
     return plan[::-1]
 
 
+def emit_lean(q):
+    source = Path(__file__).resolve().parents[3] / "src" / "RetainThresholds2752.lean"
+    ns = next(line for line in source.read_text().splitlines() if line.startswith("namespace ")) + ".Terminal"
+    print("import RetainThresholds2752\n")
+    print(ns)
+    print(f"namespace Plans{q}")
+    print("set_option autoImplicit false\n")
+    for d in sorted({q, min(q, 12)}):
+        print(f"def book{d} : Nat → WarmAction2752.Plan")
+        for j in range(12):
+            if j != 4:
+                print(f"  | {j} => {packed(q, j, d)}")
+        print("  | _ => []\n")
+    print("def fetch (d : Nat) : Nat → WarmAction2752.Plan :=")
+    for d in sorted({q, min(q, 12)}):
+        print(f"  if d = {d} then book{d} else")
+    print("  fun _ => []\n")
+    print("def hints : ReaderHints where")
+    print("  front := fun _ _ _ _ _ d _ s => fetch d s.j")
+    print("  rear := fun _ _ _ d s => fetch d s.j")
+    print("  four := fun _ _ _ d i => fetch d (8+i.val)\n")
+    print(f"theorem score (i : Fin 3) : replayScore {q-1} i =")
+    print(f"    floorScore hints (loadCuts highCuts {q-1}) {q-1} i :=")
+    print(f"  replayScore_eq hints {q-1} i\n")
+    print(f"end Plans{q}")
+    print("end " + ns.split()[1])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("q", type=int, choices=range(6, 29))
     parser.add_argument("--degree", type=int, choices=range(32))
     parser.add_argument("--show", action="store_true")
+    parser.add_argument("--lean", action="store_true", help="emit one Lean reader book")
     args = parser.parse_args()
+    if args.lean:
+        if args.degree is not None or args.show:
+            parser.error("--lean uses both standard degrees and the complete plan")
+        return emit_lean(args.q)
     q = args.q
     degree = q if args.degree is None else args.degree
     for slot in range(12):
