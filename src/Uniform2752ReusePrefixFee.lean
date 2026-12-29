@@ -226,18 +226,18 @@ def Mon (A : List ℕ) : Prop := ∀ i, i + 1 < A.length → A.getD i 0 ≤ A.ge
 /-- Output cap of the original (`2^96`), named; not a 2,753 quantity. -/
 def amountCap : ℕ := 2^96
 
-structure Row where
+structure PrefixRow where
   last : ℕ
   amount : ℕ
   ix : ℕ
 
-def expand (p : ℕ) : List Row → List ℕ
+def expand (p : ℕ) : List PrefixRow → List ℕ
   | [] => []
   | r::rs => List.replicate (r.last-p) r.amount ++ expand r.last rs
 
 def pick (ls : List Line) (i : ℕ) := ls.getD i ⟨0,0,0⟩
 
-def rowsOK (S : ℕ) (ls : List Line) (m d extra n p y : ℕ) : List Row → Bool
+def rowsOK (S : ℕ) (ls : List Line) (m d extra n p y : ℕ) : List PrefixRow → Bool
   | [] => p == n
   | r::rs => decide (p < r.last ∧ y ≤ r.amount ∧ extra ≤ r.amount ∧
         r.amount ≤ amountCap ∧ r.ix < ls.length) &&
@@ -276,7 +276,7 @@ theorem extend {P : ℕ → ℕ → Prop} {p y n a q v : ℕ} {xs : List ℕ}
 def Charge (S : ℕ) (ls : List Line) (m d extra t y : ℕ) :=
   extra ≤ y ∧ y ≤ amountCap ∧ ∃ i < ls.length, (pick ls i).bill S m t d (y-extra) = true
 
-theorem cover {S : ℕ} {ls : List Line} {m d extra n p y : ℕ} {rs : List Row}
+theorem cover {S : ℕ} {ls : List Line} {m d extra n p y : ℕ} {rs : List PrefixRow}
     (ok : rowsOK S ls m d extra n p y rs = true) :
     Covers (Charge S ls m d extra) p y n (expand p rs) := by
   induction rs generalizing p y with
@@ -291,7 +291,7 @@ theorem cover {S : ℕ} {ls : List Line} {m d extra n p y : ℕ} {rs : List Row}
     exact le_trans (Nat.add_le_add_left (Nat.mul_le_mul_left _
       (Nat.add_le_add_right (Nat.mul_le_mul_right _ hi) _)) _) (Nat.le_of_ble_eq_true bill)
 
-theorem sheet {S : ℕ} {ls : List Line} {m d extra n : ℕ} {rs : List Row}
+theorem sheet {S : ℕ} {ls : List Line} {m d extra n : ℕ} {rs : List PrefixRow}
     (ok : rowsOK S ls m d extra n 0 S rs = true) :
     Mon (S :: expand 0 rs) ∧ ∀ j, 0 < j → j ≤ n →
       Charge S ls m d extra j ((S :: expand 0 rs).getD j 0) := by
