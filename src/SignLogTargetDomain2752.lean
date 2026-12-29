@@ -104,7 +104,8 @@ theorem disjointC (s : MachineState) (k : ℕ) (p : Place) :
     Disjoint (R D k p) (C s D) := by
   apply Set.disjoint_left.mpr
   intro d r c
-  exact Option.noConfusion (c.1.symm.trans r.2)
+  have impossible := c.1.symm.trans r.2
+  cases impossible
 
 open ShrincsGolf.Riscv OracleComp
 open Uniform2752 Uniform2752.GiveUp.Phys
@@ -121,14 +122,17 @@ theorem mem_bound {N : ℕ} (q : Query) (ok : q.1 < N) : q ∈ tableBound N := b
 
 def Covers (D : Finset Query) : Prop := ∀ s : MachineState, hashInput s ∈ D
 
-theorem enlarge (D : Finset Query) : ∃ E : Finset Query, D ⊆ E ∧ Covers E := by
-  refine ⟨D ∪ tableBound (2^64), Finset.subset_union_left, ?_⟩
+theorem enlargeN (D : Finset Query) (N : ℕ) (hN : 2^64 ≤ N) : ∃ E : Finset Query, D ⊆ E ∧ Covers E := by
+  refine ⟨D ∪ tableBound N, Finset.subset_union_left, ?_⟩
   intro s
   apply Finset.mem_union_right
   apply mem_bound
-  change (s.getReg .x11).toNat / 64 - 1 < 2^64
+  change (s.getReg .x11).toNat / 64 - 1 < N
   have h := (s.getReg .x11).isLt
   omega
+
+theorem enlarge (D : Finset Query) : ∃ E : Finset Query, D ⊆ E ∧ Covers E :=
+  enlargeN D _ le_rfl
 
 variable {α : Type} {h : Hash}
 
