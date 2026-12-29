@@ -2651,6 +2651,7 @@ globs = [
   "HT3LiveRightStoredStep",
   "HT3LiveRightStoredUpper",
   "HT3LiveRightUpperAfterTwins",
+  "HT3LiveRiseKeptMarks",
   "HT3LiveRiseKeptRecord",
   "HT3LiveRiseKeptStart",
   "HT3LiveRouteRetained",
