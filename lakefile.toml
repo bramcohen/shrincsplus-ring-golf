@@ -4435,7 +4435,6 @@ globs = [
   "SignLogCode2752",
   "SignLogComplete2752",
   "SignLogCompleteRows2752",
-  "SignLogCode2752",
   "SignLogCapLive2752",
   "SignLogCapRetry2752",
   "SignLogFrameRates2752",
