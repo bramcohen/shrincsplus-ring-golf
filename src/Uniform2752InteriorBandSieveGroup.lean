@@ -160,6 +160,41 @@ theorem mem_msortF (x : Nat × γ) : ∀ f l, x ∈ msortF f l ↔ x ∈ l
     · rename_i a b t
       rw [mem_mergeF, mem_msortF x f, mem_msortF x f, ← mem_evens_odds]
 
+theorem perm_mergeF : ∀ f (l₁ l₂ : List (Nat × γ)), (mergeF f l₁ l₂).Perm (l₁ ++ l₂)
+  | 0, l₁, l₂ => by simp only [mergeF]; exact List.Perm.refl _
+  | _ + 1, [], l₂ => by simp only [mergeF, List.nil_append]; exact List.Perm.refl _
+  | _ + 1, a :: l₁, [] => by simp only [mergeF, List.append_nil]; exact List.Perm.refl _
+  | f + 1, a :: l₁, b :: l₂ => by
+    unfold mergeF
+    split
+    · exact (perm_mergeF f l₁ (b :: l₂)).cons a
+    · exact ((perm_mergeF f (a :: l₁) l₂).cons b).trans List.perm_middle.symm
+
+theorem perm_evens_odds : ∀ l : List γ, (evens l ++ odds l).Perm l
+  | [] => List.Perm.refl _
+  | [a] => List.Perm.refl _
+  | a :: b :: l => by
+    simp only [evens, odds, List.cons_append]
+    exact ((List.perm_middle).trans ((perm_evens_odds l).cons b)).cons a
+
+theorem perm_msortF : ∀ f (l : List (Nat × γ)), (msortF f l).Perm l
+  | 0, l => List.Perm.refl _
+  | f + 1, l => by
+    unfold msortF
+    split
+    · exact List.Perm.refl _
+    · exact List.Perm.refl _
+    · rename_i a b t
+      exact (perm_mergeF _ _ _).trans (((perm_msortF f _).append (perm_msortF f _)).trans (perm_evens_odds _))
+
+theorem perm_sum {δ : Type} (g : δ → Nat) {l₁ l₂ : List δ} (p : l₁.Perm l₂) :
+    (l₁.map g).sum = (l₂.map g).sum := by
+  induction p with
+  | nil => rfl
+  | cons x _ ih => simp only [List.map_cons, List.sum_cons, ih]
+  | swap x y l => simp only [List.map_cons, List.sum_cons]; omega
+  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+
 end
 
 /-! ## The walk -/
@@ -197,7 +232,8 @@ theorem walk_sound (enc : α → Nat) : ∀ (T : List (Nat × α × List β)) (S
     walk S T = true → (∀ s ∈ S, s.1 = enc s.2.1) →
     (∀ s ∈ S, ∃ r ∈ T, r.2.1 = s.2.1 ∧ s.2.2 ∈ r.2.2) ∧
     (∀ r ∈ T, ∀ x ∈ r.2.2, (r.2.1, x) ∈ S.map (·.2)) ∧
-    (∀ r ∈ T, r.1 = enc r.2.1)
+    (∀ r ∈ T, r.1 = enc r.2.1) ∧
+    (∀ r ∈ T, ∃ s ∈ S, s.2.1 = r.2.1)
   | [], S, h, _ => by
     simp only [walk, List.isEmpty_iff] at h
     subst h
@@ -209,14 +245,14 @@ theorem walk_sound (enc : α → Nat) : ∀ (T : List (Nat × α × List β)) (S
     have hsplit := List.takeWhile_append_dropWhile (p := fun s : Nat × α × β => s.1 == e) (l := S)
     have hS' : ∀ s ∈ S.dropWhile (fun s => s.1 == e), s.1 = enc s.2.1 := fun s hs =>
       hS s ((List.dropWhile_sublist _).mem hs)
-    obtain ⟨i1, i2, i3⟩ := walk_sound enc T _ hrest hS'
+    obtain ⟨i1, i2, i3, i4⟩ := walk_sound enc T _ hrest hS'
     have hcode : e = enc a := by
       obtain ⟨s, hs⟩ := List.exists_mem_of_ne_nil _ hne
       have h1 := mem_takeWhile_imp _ _ _ hs
       simp only [beq_iff_eq] at h1
       have h2 := hblk s hs
       rw [← h1, hS s ((List.takeWhile_sublist _).mem hs), h2.1]
-    refine ⟨?_, ?_, ?_⟩
+    refine ⟨?_, ?_, ?_, ?_⟩
     · intro s hs
       rw [← hsplit, List.mem_append] at hs
       rcases hs with hs | hs
@@ -236,6 +272,12 @@ theorem walk_sound (enc : α → Nat) : ∀ (T : List (Nat × α × List β)) (S
       rcases List.mem_cons.mp hr with rfl | hr
       · exact hcode
       · exact i3 r hr
+    · intro r hr
+      rcases List.mem_cons.mp hr with rfl | hr
+      · obtain ⟨s, hs⟩ := List.exists_mem_of_ne_nil _ hne
+        exact ⟨s, (List.takeWhile_sublist _).mem hs, (hblk s hs).1⟩
+      · obtain ⟨s, hs, he⟩ := i4 r hr
+        exact ⟨s, (List.dropWhile_sublist _).mem hs, he⟩
 
 theorem incr_head : ∀ (a : Nat) (l : List Nat), incr (a :: l) = true → ∀ x ∈ l, a < x
   | _, [], _ => by simp
@@ -264,6 +306,88 @@ theorem incr_nodup (enc : α → Nat) : ∀ T : List (Nat × α × List β), inc
     have := incr_head _ _ h r'.1 (List.mem_map.mpr ⟨r', hr', rfl⟩)
     rw [hc r (List.mem_cons_self ..), hc r' (List.mem_cons_of_mem _ hr'), he] at this
     exact Nat.lt_irrefl _ this
+
+theorem eq_of_nodup_map {δ ε : Type} (f : δ → ε) : ∀ (l : List δ), (l.map f).Nodup →
+    ∀ x ∈ l, ∀ y ∈ l, f x = f y → x = y
+  | [], _, x, hx, _, _, _ => absurd hx List.not_mem_nil
+  | a :: l, h, x, hx, y, hy, he => by
+    rw [List.map_cons, List.nodup_cons] at h
+    rcases List.mem_cons.mp hx with h1 | h1 <;> rcases List.mem_cons.mp hy with h2 | h2
+    · rw [h1, h2]
+    · subst h1
+      exact absurd (List.mem_map.mpr ⟨y, h2, he.symm⟩) h.1
+    · subst h2
+      exact absurd (List.mem_map.mpr ⟨x, h1, he⟩) h.1
+    · exact eq_of_nodup_map f l h.2 x h1 y h2 he
+
+/-- The distinct keys of `E`. -/
+def keysOf (E : List (α × β)) : List α := dedup (E.map (·.1))
+
+theorem nodup_keysOf (E : List (α × β)) : (keysOf E).Nodup := nodup_dedup _
+
+/-- The distinct items of a key. -/
+def itemsOf (E : List (α × β)) (k : α) : List β := dedup ((E.filter fun e => e.1 == k).map (·.2))
+
+/-- The entries with their key codes, sorted with fuel `n`. -/
+def coded (enc : α → Nat) (n : Nat) (E : List (α × β)) : List (Nat × α × β) :=
+  msortF n (E.map fun e => (enc e.1, e.1, e.2))
+
+/-- A table `T` of `(code, key, items)` rows, in any order, groups `E`: a sum
+over the distinct keys of `E`, each weighed with its distinct items through a
+function `G` that only sees which items are present, is the sum over the rows.
+The kernel checks `walk` and `incr` after sorting both lists by code. -/
+theorem group_sum (enc : α → Nat) (n m : Nat) (E : List (α × β)) (T : List (Nat × α × List β))
+    (hw : walk (coded enc n E) (msortF m T) = true) (hi : incr ((msortF m T).map (·.1)) = true)
+    (G : α → List β → Nat) (hG : ∀ k P P', (∀ x, x ∈ P ↔ x ∈ P') → G k P = G k P') :
+    ((keysOf E).map fun k => G k (itemsOf E k)).sum = (T.map fun r => G r.2.1 r.2.2).sum := by
+  have hS : ∀ s ∈ coded enc n E, s.1 = enc s.2.1 := by
+    intro s hs
+    obtain ⟨e, _, rfl⟩ := List.mem_map.mp ((mem_msortF s n _).mp hs)
+    rfl
+  have memS : ∀ (s : Nat × α × β), s ∈ coded enc n E ↔ s ∈ E.map fun e => (enc e.1, e.1, e.2) :=
+    fun s => mem_msortF s n _
+  obtain ⟨i1, i2, i3, i4⟩ := walk_sound enc (msortF m T) _ hw hS
+  have nd := incr_nodup enc _ hi i3
+  -- items of a row are the items of its key
+  have items : ∀ r ∈ msortF m T, ∀ x, x ∈ r.2.2 ↔ x ∈ itemsOf E r.2.1 := by
+    intro r hr x
+    rw [itemsOf, mem_dedup, List.mem_map]
+    constructor
+    · intro hx
+      obtain ⟨s, hs, hsx⟩ := List.mem_map.mp (i2 r hr x hx)
+      obtain ⟨e, he, rfl⟩ := List.mem_map.mp ((memS s).mp hs)
+      refine ⟨e, List.mem_filter.mpr ⟨he, ?_⟩, ?_⟩
+      · have : e.1 = r.2.1 := congrArg Prod.fst hsx
+        simp [this]
+      · exact congrArg Prod.snd hsx
+    · rintro ⟨e, he, rfl⟩
+      obtain ⟨he, hk⟩ := List.mem_filter.mp he
+      have hk : e.1 = r.2.1 := by simpa using hk
+      obtain ⟨r', hr', hk', hx⟩ := i1 (enc e.1, e.1, e.2) ((memS _).mpr (List.mem_map.mpr ⟨e, he, rfl⟩))
+      have : r' = r := eq_of_nodup_map (·.2.1) _ nd r' hr' r hr (by simpa [hk] using hk')
+      rw [← this]
+      exact hx
+  -- the keys are the row keys
+  have keys : ∀ k, k ∈ keysOf E ↔ k ∈ (msortF m T).map (·.2.1) := by
+    intro k
+    rw [keysOf, mem_dedup, List.mem_map, List.mem_map]
+    constructor
+    · rintro ⟨e, he, rfl⟩
+      obtain ⟨r, hr, hk, _⟩ := i1 (enc e.1, e.1, e.2) ((memS _).mpr (List.mem_map.mpr ⟨e, he, rfl⟩))
+      exact ⟨r, hr, hk⟩
+    · rintro ⟨r, hr, rfl⟩
+      obtain ⟨s, hs, hk⟩ := i4 r hr
+      obtain ⟨e, he, rfl⟩ := List.mem_map.mp ((memS s).mp hs)
+      exact ⟨e, he, hk⟩
+  calc ((keysOf E).map fun k => G k (itemsOf E k)).sum
+      = (((msortF m T).map (·.2.1)).map fun k => G k (itemsOf E k)).sum :=
+        sum_nodup_eq _ _ _ (nodup_dedup _) nd keys
+    _ = ((msortF m T).map fun r => G r.2.1 r.2.2).sum := by
+        rw [List.map_map]
+        congr 1
+        refine List.map_congr_left fun r hr => ?_
+        exact hG _ _ _ fun x => (items r hr x).symm
+    _ = (T.map fun r => G r.2.1 r.2.2).sum := perm_sum _ (perm_msortF m T)
 
 end
 
