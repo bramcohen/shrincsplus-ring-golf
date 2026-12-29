@@ -126,7 +126,7 @@ These are the inputs of `physicalReader` at every admissible `a` and `Q`.
 | R4 | the tags `T`, `rep`, `hu`, `full` (common preparation) | (c) | [ReaderPreparation2752](ReaderPreparation2752.md) | P |
 | R5 | `rows : RowsPremise D Ut Us Ub Uo` | (c) | [LeanRemaining2752](LeanRemaining2752.md) row R5 (the proposed `rowsPremise_any` exists nowhere). The checklist notes that the identity record satisfies `RowsPremise`, so its content is to be restated | T (no content) |
 | R6 | `panels`, services, decoders and terminal replay (the `PhysicalTag` slots) | (c) | [ReaderService2752](ReaderService2752.md) | P |
-| R7 | the `ReaderGate` fields: placement `hD hQ hR hU cw`, disjointness `rs us`, `pl`, installation, other rule | (b) | Main has the producers ReaderPlace2752, ReaderPlaceFill2752, ReaderGateDisj2752, ReaderGateOff2752 and ReaderUpperCells2752. Branch `opus-h1-fill` `61d53bd804` adds the placement producer for `installed_match` (queue PASS `20261229T155436-opus-h1-fill2`). No `ReaderGate` value is built. Math: [ReaderMixture2752](ReaderMixture2752.md) §4 | — |
+| R7 | the `ReaderGate` fields: placement `hD hQ hR hU cw`, disjointness `rs us`, `pl`, installation, other rule | (b) | Main has the producers ReaderPlace2752, ReaderPlaceFill2752, ReaderGateDisj2752, ReaderGateOff2752 and ReaderUpperCells2752. The reduction `ReaderGateP.ofPlaced` / `GridData.gate` is on main. (Correction: the Reader modules of `opus-h1-fill` are byte-identical to main's.) No `ReaderGate` value is built. See the named inputs below. Math: [ReaderMixture2752](ReaderMixture2752.md) §4 | — |
 | R8 | `transfer : win a Q ≤ FAILURE + biasFactor · gridMean X` (uses C) | (c) | [ReaderTop2752](ReaderTop2752.md) (1). The proposed `installedWin2752` exists nowhere | O |
 | R9 | the `GridBounds` producers: `lastWriter`, the call-floor fit `fits`, `StepsOff`, `signal`, the per-exterior block bounds | (b) | `ReaderSupply2752` on main proves `prefix_agree`, `earliestI` (launch `I`) and `residual_blocks` from these. Branch `bramcohen/gemini-w14-r9` `23348c9ae1` has `ReaderResidual2752`; no queue job. Math: [ReaderGuards2752](ReaderGuards2752.md) §§3–4 | — |
 | R10 | the ReaderPath §3 estimates `E D₀ ≤ E H₀`, `E M ≤ γ E Z`, `E A ≤ E Hu` and the pointwise budget (3) | (c) | [ReaderPath2752](ReaderPath2752.md) §3; consumed by `installedPath2752` | P |
@@ -291,6 +291,85 @@ choice of rows satisfies.
   EarlyFirst and EarlySites.
 * Every numeric leaf depends on a script. The scripts named above are in
   docs/reduction/scripts. The H2 table generator is outside it.
+
+## Named inputs of the 6 (b) leaves
+
+Each (b) leaf is a reduction. This section lists what its Lean still
+takes. Each input gets the Lean that produces it, if any (most producers
+are themselves reductions), the note that argues it, and that note's
+grade in the same T/P/O scale ("none needed" means the Lean already
+closes it with no hypothesis). Two readers read the statements and notes
+in parallel. No build or script was run, and modules reserved to other
+lanes were not opened. Two claims were checked against the source: the
+`opus-h1-fill` Reader modules are byte-identical to main's, and the
+SignLogCapLive2752 numbers (15 slots, `bound j = 2^25 − j·2^21`) are as
+stated in the note.
+
+| Grade | Inputs | Count |
+|---|---|---|
+| none needed | K.tie, K.tie_hm/fits, K.keyEvidence/moment/total, Z.pairTicks | 4 |
+| T | S11.loaded, A5.CapStageModel, A5.ActiveCappedRows.first/HasCappedRows, A5.CapRowInput, A5.CappedFirstPass | 5 |
+| P | Z.rows, R9.fits, S11.entry, A5.supply, A5.TreeModel/RootModel, A5.slot events, A5.CapActualCover | 7 |
+| O | R7 (all six groups), R9.lastWriter, R9.StepsOff, R9.signal, R9.hKb, R9.hIb, R9.hLb, R9.hε/ILaunch, S11.Visits', A5.Reached | 15 |
+
+| Input | Lean producer | Note | Grade | Gaps |
+|---|---|---|---|---|
+| Z.rows: `commonPairRowC t ≤ pairCap t` at loads 3…28 (or `commonPairRowP intPrices t ≤ pairCap t` via `commonPairRow_le_int`) | none | [Uniform2754WorkerThreeGroupedPair2752](Uniform2754WorkerThreeGroupedPair2752.md) §§2–5; [RetainGrid2752](RetainGrid2752.md) | P | §5.1: the state and lane grids at steps 2–6 are not in Lean, only the fees and the terminal price are gridded. §5.5: grid, size and digit checks. §6: "comparisons to the installed functions remain open". No kernel cost estimate |
+| Z.pairTicks | `pairTicks`, `pairSum` (Uniform2752RetainAssembly, `opus-f1-common`) | GroupedPair2752 §1 | none needed | The 28 entries match the note and sum to 1,016,573,717. RetainGrouped2752 and RetainGrid2752 still carry the superseded 1029.94 total |
+| R7.hD hQ hR hU cw (placement) | main: `ReaderGateP.ofPlaced` with `place_placeT` (ReaderPlace2752), `GridData.gate` (ReaderGateDisj2752). Nothing is left when `T = placeT … Tf` | [ReaderMixture2752](ReaderMixture2752.md) §4; [VacuityAudit7_2752](VacuityAudit7_2752.md) §2.3 | O | Nothing shows that the physical table is `placeT` (audit §2.3 pieces 1, 4, 5: "bridge not yet written"). `Tf` is unspecified |
+| R7.rs us (disjointness) | none for a concrete `R` or `U`; `gate_disj4` and `fams4_disj` only consume them | ReaderMixture §4 | O | No concrete `UData` or `RData`. `cls_shape` waits on PlaceLayers, which is not on main. `R.cells ∩ U.cells = ∅` (audit §2.3 piece 2) |
+| R7.pl | none | ReaderMixture §4 item 4 | O | The `tp` characterisation, and `liveOp = liveLab` on physical chain packets (audit §2.3 piece 3) |
+| R7.Inst hT hI (installation) | main: `ofPlaced`; `place_fill_iff`, `placeIndex` (ReaderPlaceFill2752) take `hI`, which `hI_of_seed` gives | ReaderMixture §4 | O | The same table identification. `hI_of_seed` needs that no genuine address is a prescribed deep cell |
+| R7.ho hb (other rule, background) | none; no `Deep` instance is defined | ReaderMixture §4 | O | These should hold by definition once `Δω` is defined with `other := gateOther (fams4 …) bg`. No module does that yet |
+| R7.allSites vs fi vo un | none | ReaderMixture §4 item 2 (one sentence each) | O | Concrete `MData` and `QData`. `UniqueM` is referred to "the distinctness argument of §2" |
+| R9.lastWriter | branch `gemini-w14-r9` `23348c9ae1`: `lastWriter_grid` (ReaderLastWriter2752), which assumes `hwriter` (equal `Wire.fields` at every active sign) | [ReaderGuards2752](ReaderGuards2752.md) §3 | O | `hwriter` is the whole physical content |
+| R9.fits (sign call floor) | none (`successful_sign_calls` and 3217187 appear nowhere in main `src`) | [Uniform2754WorkerThreeSignCallFloor2752](Uniform2754WorkerThreeSignCallFloor2752.md) §§1–6 | P | The counted HT3 tree (§3) and the control path (§4, through SignerVisit §§2–5). The §6 weighted `count_steps` induction. Stated for the old `Signer.image` |
+| R9.StepsOff | `gemini-w14-r9`: `stepsOff_grid` (ReaderStepsOff2752), which assumes `htrace` (a `GateDescentTrace` per retained sample) and is stated on `ReaderGateOff`, not on `ReaderGateP` | ReaderGuards §3 | O | The trace fields (unary and pair query steps, `Id`, `At 45`) are the content |
+| R9.signal | main: `signal_of_parts`; `gemini-w14-r9`: `signal_of_kept_pad_2752`, `signal_of_kept_priced_2752`, `bytes_not_signed` | ReaderGuards §3; ReaderR9_2752 §§2.2–2.3 (branch; a Lean summary) | O | Still assumes `hbind_kept` (`BoundTo` per issued signature), `hcov_kept`, the per-sign floor `hB` (that is, `fits`) and walk agreement |
+| R9.hKb | `gemini-w14-r9`: `hKb_of_markers`, `kc_usable_le`, `kc_unusable_le` (ReaderResidual2752) | ReaderGuards §4 | O | The injections `signOf` (with `fib26`), `padSlot`, `midSlot` and the unusable-case injection are all hypotheses |
+| R9.hIb | `gemini-w14-r9`: `hI_of_vp_fibers`, population-summed only | ReaderGuards §4 | O | `hBad`, `hCov`, `hPp`, `hRep` are assumed. The branch replaces the per-exterior `hIb` of `residual_blocks` with `hI_pop` (`residual_pop`), so main's form has no producer |
+| R9.hLb | `gemini-w14-r9`: `tape_linked_sum`, `hL_of_tapes`, `linked_scalar_bound` (population form) | ReaderGuards §4 | O | `hcov`, `hnt`, `hpair` and the split `E₀ × Tp N ≃ Ω₀` are assumed |
+| R9.hε, `ILaunch → I` | none | ReaderGuards §4 | O | `ILaunch → I` is an extra input of `installedPath2752_gates` (ReaderGrid2752), missing from the R9 row above |
+| K.tie | `KeygenTie.tie sk` (Top2752KeygenTieFull, `opus-d1-keytie`). It takes no `variable` and no hypothesis, and has no sorry or axiom in the readable files | KeygenTieRefinement.md §§1–5 (O), KeygenLeaves2752.md | none needed | `picked_tie`, `retry_tie`, `first_priced` and the retry constants are in reserved scan modules, which were not read. The `#print axioms` output was not seen. The notes trail the Lean (KeygenLeaves gives XL = 87096240, the Lean 37602250) |
+| K.tie_hm, K.tie_fits | same file, by `omega` and `decide +kernel` | KeygenFuel2752.md | none needed | none in Lean |
+| K.keyEvidence, moment_2752, total_2752 | same file | [KeyEvidence2752](KeyEvidence2752.md), [KeygenScanMoment](KeygenScanMoment.md) | none needed | Stated for the branch's `images2752` (old signer). After the split they go through `path_of_tie_log` (SignLogComplete2752). KeyEvidence2752 still marks rows 1, 4, 6 and 9 OPEN |
+| S11.loaded | `tailLoaded` (SignLogTargetTail2752, `carbon-a1-caporders`) at `sub`, with `sub_eq` by `rfl` | none needed | T | A one-line application, not yet written |
+| S11.entry | none in `Issued.Path` form. Partial: `BootFrame.live`, `boot_link`, `enter_top`, `leave_top`, `front'` | SignLogBoot2752, SignLogBootTop2752, SignIssuePaths2752; old signer: Uniform2754WorkerThreeSignerVisit §§2–3.1 | P | `BootFrame` and the stored tokens at 0x11cc. The successful top return and frame. `ExitLink` to `Issued.Path`. The choice of `P` |
+| S11.Visits' | none. Partial: `Live'.to_ht2`, `HT2Entry.resume_path`, `inv_branch`, `inv_owner`, `Issue.from_ht2` (which gives only `Succeeds`) | SignerVisit §§4–5 (old signer), FSOwnerImage2752 §4, [VacuityAudit10_2752](VacuityAudit10_2752.md) §2.2 | O | No note argues the verifier-accepting path that `accepts` needs (SignerVisit §7 disclaims it). Probably stale against the cap; see below |
+| A5.CapStageModel | none (the name appears only in SignLogCapTail2752). Every field exists under the pre-cap names | [CapCoverAudit2752](CapCoverAudit2752.md) §1; SignLogTarget2752 (carbon branches) | T | A glue module that copies four fields across the duplicated `C`, `R`, `guardAt` and `addr` constants |
+| A5.ActiveCappedRows.first, HasCappedRows | none; `hasCappedRows_of_all` and `.ofReadyPhys` are adapters | SignLogCapActive2752 | T (given CapSearch) | caporders lacks SignLogCapTail2752 and caprows lacks CapSearch. The branches must be joined, then glued as above |
+| A5.CapRowInput | `cap_input` (SignLogCapActive2752, caporders) from `CapSearch` (`CapReached` at every active eligible stage and paint) | SignLogCapActive2752 | T | `CapSearch` is the open premise |
+| A5.CappedFirstPass | `CapReached.pass` with `logReplay` (SignLogCapOrders2752) | SignLogCapOrders2752 | T | none beyond `CapReached` |
+| A5.supply of `capReached_of_rootModel` | none | Uniform2754WorkerThreeLocalRows §§2, 4, 5; Uniform2754WorkerThreeLogCap2752 §4 | P | `sim` (a local failure gives `lost … 14`) rests on LocalRows premises 1–2 and the §4 prefix claim, written for the old widths. `carry` must depend only on the nondraw part. The 14 is not traced (CapRowsAudit open items) |
+| A5.TreeModel, RootModel | combinators `singleTip`, `doubleTip`, `unaryStep`, `joinNode`, `joinNodeFixedSite` (SignLogCapNondraw2752); no concrete `RootModel` for any of the four rows | LocalRows §§2.1–2.2 | P | The per-row instantiation (bands, packet embeddings, region disjointness, `label_mod_*`) and `#allRepPairs ≤ 2^40 / 2^34 / 2^33` |
+| A5.slot events | partial: `joinNode_oldShort_owner`, `joinNode_extraShort_owner`, `joinNode_fixed_short`; consumed by `capEvents_owner/ht0/ht12` | LocalRows §§3.2–3.4; LogCap §4 | P | The `Owner 9667`, `Owner 12250`, `Owner 11800` and `Upper k` hypotheses are not discharged on a concrete tree |
+| A5.CapActualCover | `BootPaths.actualCover`, `RootPaths.actualCover` (`w10-logcap-owner` `e94fbc8b42`) from `BootPaths`, `RootPaths` | SignLogIndexedCover2752 (w10); [CapCoverAudit2752](CapCoverAudit2752.md) §§2–5 | P | `AtRequest` (§3), the capped `BootFrame` (§4), and the paired owner stop and launch as separate hypotheses |
+| A5.Reached, ComparedVisit | none | SignLogTarget2752 "Agreement on reached segments"; SignLogIndexedCover2752 "Lower comparison" | O | The memory identity between the startup and request states at every location the stages read. A per-stage clean-query check on the image. Agreement of the failure stage with `RetryFrame` |
+
+### Cross-cutting
+
+* **S11 is probably stale against the cap.** SignLogIssuance2752 predates
+  the 80-word cap on SignLogCode2752. `Visits'` returns to `Live'`,
+  whose `limit` is `x26 = 2^25` at 26 slots. The capped image holds
+  `2^25 − j·2^21` there with 15 slots ([SignLogCapLive2752](SignLogCapLive2752.md)).
+  So `Visits'` looks unsatisfiable after a failed payment and should be
+  restated on `Cap.Live`. This is inferred from the statements and the
+  note, not from the machine code.
+* **A5 is spread over three unmerged branches.** `cap_tail_lt` is on
+  caprows and w10, but not caporders. Nondraw, SlotCouple and `cap_input`
+  are on caporders only, and the covers are on w10 only.
+  SignLogCompleteRows2752 uses the uncapped `HasRows` and `ActualCover`,
+  so nothing yet feeds the capped tail into completeness.
+* **Every (b) producer is one more reduction.** Z goes to 26
+  evaluations, R7 to a concrete `Deep`/`UData`/`MData` instance and the
+  table bridge, and R9 and A5 to physical witnesses. Only K closes, and
+  its notes trail its Lean.
+* The long paper proofs (SignerVisit, LocalRows, SignCallFloor) are
+  pinned to the old signer. For the capped failure-log signer, the
+  differences exist only as short approach and estimate notes, plus
+  LogCap §4.
+* The `gemini-w14-r9` modules have no queue job and their proofs were
+  not checked.
 
 ## How this was read
 
