@@ -172,7 +172,7 @@ def SlotKind.timed : SlotKind → ℕ → Prop
   | .arrival a, s => s = a
   | .late _, _ => True
 
-def lagProcess (kind : X → SlotKind) (active : ∀ x ∈ A, (kind x).source)
+def lagProcess {n : ℕ} (kind : X → SlotKind) (active : ∀ x ∈ A, (kind x).source)
     (p : Fin n ≃ ↥(A ∪ R)) (d : X → X → Leg)
     (fresh budget : X → L → ℚ)
     (hf : ∀ y l, 0 ≤ fresh y l) (cap : ∀ y l, fresh y l ≤ budget y l)
