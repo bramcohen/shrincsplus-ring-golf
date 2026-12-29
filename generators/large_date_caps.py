@@ -65,7 +65,7 @@ def dateCap (k : Fin 3) (q j : ℕ) : ℕ :=
     ((dates.getD ((j-36)*3+k.val) []).getD (q-29) 0)
 
 private def allLoads (j : ℕ) : ℕ :=
-  ∑ k : Fin 3, ∑ i ∈ range 98, dateCap k (i+1) j
+  ∑ k : Fin 3, ∑ i ∈ Ico 28 45, dateCap k (i+1) j
 
 set_option maxHeartbeats 1000000 in
 set_option maxRecDepth 8000 in
@@ -81,14 +81,16 @@ theorem dateBounds (p : Prices)
     obtain ⟨lo, hi⟩ := mem_Ico.mp hj
     simpa only [Nat.sub_add_cancel lo] using perDate ⟨j-36, by omega⟩
   rw [← e]
-  unfold below allLoads
+  rw [below_eq]
+  unfold allLoads
   rw [Nat.cast_sum]
   refine sum_le_sum fun k _ => ?_
   rw [Nat.cast_sum]
   refine sum_le_sum fun i hi => ?_
-  split_ifs with he
-  · exact h k i hi he.1 he.2 j hj
-  · exact Nat.cast_nonneg _
+  have := mem_Ico.mp hi
+  have cut : ∀ t : Fin 3, 46 ≤ edgeCut t := by decide +kernel
+  have hk := cut k
+  exact h k i (mem_range.mpr (by omega)) ⟨by omega, by omega⟩ (by omega) j hj
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort

@@ -40,6 +40,27 @@ def below (p : Row) : ℚ :=
   ∑ k : Fin 3, ∑ i ∈ range 98,
     if live k i ∧ i+1 < 46 then p k (i+1) else 0
 
+/-- The live cutoff exceeds 45 at every width. Reindex only the part
+strictly below 46. Load q is represented by i = q - 1. -/
+theorem below_eq (p : Row) :
+    below p = ∑ k : Fin 3, ∑ i ∈ Ico 28 45, p k (i+1) := by
+  have cut : ∀ k : Fin 3, 46 ≤ edgeCut k := by decide +kernel
+  have sub : Ico 28 45 ⊆ range 98 := by
+    intro i hi
+    have := mem_Ico.mp hi
+    exact mem_range.mpr (by omega)
+  unfold below
+  refine sum_congr rfl fun k _ => ?_
+  refine Eq.trans (sum_subset sub ?_).symm ?_
+  · intro i _ hi
+    apply if_neg
+    rintro ⟨⟨lo, _⟩, high⟩
+    exact hi (mem_Ico.mpr ⟨by omega, by omega⟩)
+  · refine sum_congr rfl fun i hi => ?_
+    have := mem_Ico.mp hi
+    have hk := cut k
+    exact if_pos ⟨⟨by omega, by omega⟩, by omega⟩
+
 structure Prices where
   regular : Row
   early : Row

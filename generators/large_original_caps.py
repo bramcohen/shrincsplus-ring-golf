@@ -41,24 +41,18 @@ noncomputable section
         for k, prefix in enumerate(("if k = 0 then", "else if k = 1 then", "else")):
             output.append(f"    {prefix} {ticks[17*k:17*(k+1)]}")
         output.append("  if q < 29 then 0 else prices.getD (q-29) 0\n")
-    output.append("""private theorem original_le (t : Fin 3 → ℕ → ℕ) :
-    below (fun k q => (t k q : ℚ)) ≤ (↑(∑ k : Fin 3, ∑ i ∈ range 98, t k (i+1)) : ℚ) := by
-  unfold below
-  rw [Nat.cast_sum]
-  refine sum_le_sum fun k _ => ?_
-  rw [Nat.cast_sum]
-  refine sum_le_sum fun i _ => ?_
-  split_ifs
-  · exact le_rfl
-  · positivity
+    output.append("""private theorem original_eq (t : Fin 3 → ℕ → ℕ) :
+    below (fun k q => (t k q : ℚ)) = (↑(∑ k : Fin 3, ∑ i ∈ Ico 28 45, t k (i+1)) : ℚ) := by
+  rw [below_eq]
+  simp only [Nat.cast_sum]
 
 theorem firstOriginal_sum : below (fun k q => (firstOriginal k q : ℚ)) ≤ 390492639 := by
-  have h : ∑ k : Fin 3, ∑ i ∈ range 98, firstOriginal k (i+1) = 390492639 := by decide +kernel
-  simpa only [h, Nat.cast_ofNat] using original_le firstOriginal
+  have h : ∑ k : Fin 3, ∑ i ∈ Ico 28 45, firstOriginal k (i+1) = 390492639 := by decide +kernel
+  rw [original_eq, h, Nat.cast_ofNat]
 
 theorem middleOriginal_sum : below (fun k q => (middleOriginal k q : ℚ)) ≤ 9286386 := by
-  have h : ∑ k : Fin 3, ∑ i ∈ range 98, middleOriginal k (i+1) = 9286386 := by decide +kernel
-  simpa only [h, Nat.cast_ofNat] using original_le middleOriginal
+  have h : ∑ k : Fin 3, ∑ i ∈ Ico 28 45, middleOriginal k (i+1) = 9286386 := by decide +kernel
+  rw [original_eq, h, Nat.cast_ofNat]
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort

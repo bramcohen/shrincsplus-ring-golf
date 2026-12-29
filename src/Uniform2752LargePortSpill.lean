@@ -25,17 +25,10 @@ def middleSpill (k : Fin 3) (q : ℕ) : ℚ :=
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 2000000 in
 theorem spillTotal : below (fun k q => W k q * middleSpill k q) ≤ 21242 := by
-  have cap : (∑ k : Fin 3, ∑ i ∈ range 98,
-      if (28 < i+1 ∧ i+1 < edgeCut k) ∧ i+1 < 46 then W k (i+1) * middleSpill k (i+1)
-      else 0) ≤ 21242 := by
-    unfold middleSpill
-    simp_rw [_root_.Short2755.Primary.Grid.Join.CoverageSplit.Rare.fastEq]
-    decide +kernel
-  refine le_trans (le_of_eq ?_) cap
-  unfold below
-  refine sum_congr rfl fun k _ => sum_congr rfl fun i _ => ?_
-  unfold live
-  split_ifs <;> rfl
+  rw [below_eq]
+  unfold middleSpill
+  simp_rw [fastEq]
+  decide +kernel
 
 theorem spillCap (p : Prices)
     (h : ∀ k i, i ∈ range 98 → live k i → i+1 < 46 →
