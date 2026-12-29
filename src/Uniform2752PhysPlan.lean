@@ -1,3 +1,4 @@
+import Uniform2752PhysKind
 import Uniform2752PhysSheet
 import Uniform2752PhysVisit
 
@@ -36,12 +37,6 @@ open Finset BigOperators ShrincsGolfCandidate.Match
 open scoped Classical
 noncomputable section
 set_option maxHeartbeats 1600000
-
-/-- What one digest does. -/
-inductive Kind
-  | skip
-  | fresh (w : Width)
-  | shared (i : ℕ) (w : Width)
 
 structure Plan (H Ω : Type) where
   kind : BitVec 256 → Kind

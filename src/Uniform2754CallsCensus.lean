@@ -1,3 +1,4 @@
+import Uniform2754CallsWidth
 import Uniform2754FailureStage
 import Uniform2754ImagesStateAPI
 import Uniform2754CallsDraw
@@ -15,9 +16,6 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 500000
 set_option maxRecDepth 3500
-
-def tier (m : ℕ) : Width := if m = 745 then .w16 else if m = 820 then .w32 else .w64
-def width (s : Place) := tier (rawMass s)
 
 theorem total : mass (fun _ => True) = denom := by
   simp only [mass,if_true]

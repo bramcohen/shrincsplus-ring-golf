@@ -59,6 +59,14 @@ Use Place, Stage, History and St from
 [Digest rates](../../src/Uniform2752DigestRates.lean),
 [Loop](../../src/Uniform2752Loop.lean) and
 [Paid bridge](../../src/Uniform2752PaidBridge.lean).
+The executable history check imports the deterministic
+[selector](../../src/Uniform2752PhysPick.lean), its
+[result type](../../src/Uniform2752PhysKind.lean) and
+[width](../../src/Uniform2754CallsWidth.lean). The
+[selector bounds](../../src/Uniform2752PhysSelect.lean) use the same
+definitions. Checking `SignLogSkip2752` through the bitmap and failure
+log does not require the generated cost tables.
+
 For p = (a,b,c,d) define pos p = a + 512*(b + 1024*(c+512*d)).
 Use Nat for the following keys and prove the Word conversions exact.
 

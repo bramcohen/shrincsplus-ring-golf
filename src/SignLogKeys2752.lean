@@ -1,5 +1,5 @@
 import SignLogSites2752
-import Uniform2752PhysSelect
+import Uniform2752PhysPick
 
 /-!
 The log keys of `docs/reduction/FSOwnerImage2752.md` §2, and what the log check of

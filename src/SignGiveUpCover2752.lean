@@ -1,3 +1,4 @@
+import Uniform2752PhysJob
 import SignRows2752
 import Uniform2752FreshFromQuotes
 
@@ -37,31 +38,9 @@ open scoped Classical BigOperators
 noncomputable section
 attribute [local irreducible] footprint seed message index stream
 
-/-- The redesign's selection. -/
-def selectPhys (mark : Digest.Mark) (fs : History Digest.Place) (a : BitVec 256) :
-    Option Digest.Place :=
-  (Digest.pick mark a).filter (fun p => decide (¬ Uniform2752.PhysSelect.excluded fs p))
-
-theorem selectPhys_some {mark : Digest.Mark} {fs : History Digest.Place} {a : BitVec 256}
-    {p : Digest.Place} (h : selectPhys mark fs a = some p) :
-    Digest.pick mark a = some p ∧ ¬ Uniform2752.PhysSelect.excluded fs p := by
-  unfold selectPhys at h
-  cases e : Digest.pick mark a with
-  | none => rw [e] at h; cases h
-  | some q =>
-    rw [e] at h
-    by_cases x : Uniform2752.PhysSelect.excluded fs q
-    · simp [Option.filter, x] at h
-    · obtain rfl : q = p := by simpa [Option.filter, x] using h
-      exact ⟨rfl, x⟩
-
 section
 variable {Out : Type} (s : MachineState) {D : Finset Query} (mark : Digest.Mark)
   (visit : Salt → BitVec 256 → Digest.Place → OracleComp HashSpec (Stage ⊕ Out))
-
-def jobPhys : Job Digest.Place Out where
-  select := selectPhys mark
-  visit := visit
 
 /-- `Established` with the redesign's selection. -/
 def EstablishedPhys (r : ℕ) (fs : History Digest.Place) (x : RetryPrefix.Env D (2^25)) : Prop :=

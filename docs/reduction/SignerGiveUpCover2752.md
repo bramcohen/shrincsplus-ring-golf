@@ -43,9 +43,11 @@ On the route as written:
 
 The 2,752 signer is the redesign. Its paid visit runs in **physical order HT2, HT1, HT0, owner**.
 Its selection is E = `select'`, the pick filtered by the exact exclusion `PhysSelect.excluded`, in
-Lean `selectPhys` and `jobPhys`. It is not `Digest.select` / `used`. At a digest that E selects,
-the old job agrees with `jobPhys` for that one visit, but not throughout the loop, so the chain is
-restated with `jobPhys` (§6). Three consequences follow:
+Lean [`selectPhys` and `jobPhys`](../../src/Uniform2752PhysJob.lean).
+The old `Digest.select` tests `blocked`, and `used` records a shared suffix.
+The old job agrees with `jobPhys` on each visit selected by E. Its choices
+can differ over the course of the loop, so §6 restates the chain with
+`jobPhys`. Three consequences follow:
 
 * **The common cells and the tape.** The common set is GR §2's `G` plus the seed: the key event
   and mark computation, fixed HT3 cells, coefficient and group calls, chain calls, and the deeper
