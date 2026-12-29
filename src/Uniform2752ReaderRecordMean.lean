@@ -30,8 +30,8 @@ theorem record_mean
   by_cases h : z ∈ support r.joint
   · have eq : productFail (L2752 D) (W2752 Ut Us Ub Uo) z.1 =
         r.reconstruct (r.keep z.2) := r.supported z h
-    simp only [Function.comp_apply, eq]
-  · simp only [probOutput_eq_zero_of_not_mem_support h, zero_mul, mul_zero]
+    simp only [eq]
+  · simp only [probOutput_eq_zero_of_not_mem_support h, zero_mul]
 
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P.RowsPremise
