@@ -220,3 +220,16 @@ address ranks. The lock need only include the lifted common set.
 Applying the same argument to the owner segment shows that it too
 reads only its row and the lock. These are the locality and
 disjointness inputs to `Stages.rows_visit` and `Stages.local_owner`.
+
+### First failure and selected targets
+
+For a missed tree use only the program counter of the representative.
+The selected target is never consumed on this branch, so there is no
+trace inclusion premise for the failed layer. For a passing tree
+check the success counter of the representative and inclusion of the
+selected calls in its trace. The next target is then the word read
+from the selected run. Apply this rule in order, using the resulting
+number as input to the next segment. At the owner check either the
+retry counter or the successful halt test. This separates the four
+first-failure cases and the success case without requiring the
+selected leaf to have the same final machine state as its representative.
