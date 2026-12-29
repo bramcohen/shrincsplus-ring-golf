@@ -88,7 +88,7 @@ theorem BootSpan.path (span : BootSpan s z) : PathWire.Span s z :=
 
 theorem counted_span (d : Counted z mark s) (initial : BeforeSeed z z)
     (zero : s.getMem LOG = 0) (saved : SavedPath.Data tree s)
-    (path : BootSpan z s) (h : Hash) :
+    (path : BootSpan z s) (words : SeedWords z s) (h : Hash) :
     ∃ u, Prefix image h either s u 3619 ∧ TracePrefix h either s u 3619 [seed z] ∧
       FirstResume z h mark u ∧ BootSpan z (firstScan u) ∧
       Live' z h mark (scanMemoryPlus z h tree) (2^25) 26 initialTape (firstScan u) := by
@@ -125,10 +125,17 @@ theorem counted_span (d : Counted z mark s) (initial : BeforeSeed z z)
     intro x hx
     exact (resumed_mem u 0 x (.inr (by omega))).trans ((ready.high x (by omega)).trans
       ((keep x (.inr (by omega))).trans (d.frame x (.inr (.inr hx)))))
+  have low : SeedWords z (firstScan u) := by
+    intro x hx
+    have small : x.toNat < 32 := by rcases hx with rfl|rfl <;> decide
+    have ne : x ≠ 0x18e0 ∧ x ≠ 0x18e8 := by rcases hx with rfl|rfl <;> decide
+    exact (resumed_mem u 0 x (.inl (by omega))).trans
+      ((ready.frame x (.inl (by omega)) ne.1 ne.2).trans
+        ((keep x (.inl (by omega))).trans (words x hx)))
   have beginAt : BootRange.Inside s := BootRange.start (by rw [d.pc]; decide)
   obtain ⟨x,y⟩ := (BootRange.ordinary beginAt run).sound h
   obtain ⟨p,q⟩ := seed_span pc base pre h
-  refine ⟨u,x.trans p,y.trans q,front,?_,add_high live high⟩
+  refine ⟨u,x.trans p,y.trans q,front,?_,add_high live high low⟩
   intro a lo hi
   exact (resumed_mem u 0 a (.inr (by omega))).trans ((ready.high a (by omega)).trans
     ((keep a (.inr (by omega))).trans (path a lo hi)))

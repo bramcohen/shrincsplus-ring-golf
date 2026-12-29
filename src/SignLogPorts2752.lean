@@ -84,7 +84,7 @@ theorem ports_prefix (h : Hash) (pc : s.pc = resumePC l) :
     rcases hx with hr|bm|(path|⟨i,hi,e⟩)|counter|field
     · exact absurd hr (by unfold RetryWord; decide)
     · exact absurd bm (by unfold Bitmap.Region; decide)
-    · exact absurd path (by unfold SavedPath.region; decide)
+    · exact absurd path (by unfold pathSeed SavedPath.region; decide)
     · have band := region_band (q := 0x2008) (.inr (.inr ⟨i,hi,e⟩))
       exact absurd band (by decide)
     · exact absurd counter (by unfold Attached.Route.Counter; decide)

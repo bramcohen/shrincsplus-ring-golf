@@ -35,7 +35,7 @@ theorem branch_matched (l : Layer) :
 theorem SiblingSaved.match_pair (save : SiblingSaved h l u y x) :
     ∃ m, Steps (LogHeap.Seek.block l) x 25 25 m ∧ m.pc = loc (seekPC l) (matched l) ∧
       TopSeek.AfterOne (parentPtr l) (headSlot l) (rightSlot l) x m := by
-  have left : x.getReg .x4 ^^^ 64 = addr (cut l) := by rw [save.node]; cases l <;> rfl
+  have left : x.getReg .x4 ^^^ 64 = addr (LowerFrames.cut l) := by rw [save.node]; cases l <;> rfl
   apply (LogHeap.Seek.shared l).one_draw (branch_matched l) save.pc save.mode
     save.parent save.step
   · rw [save.node]; unfold TopSeek.Span; cases l <;> decide

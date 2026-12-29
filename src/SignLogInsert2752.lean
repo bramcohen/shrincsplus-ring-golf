@@ -25,7 +25,7 @@ structure SiblingSaved (h : Hash) (l : Layer) (u y x : MachineState) : Prop
   mode : x.getReg .x7 = 0
   parent : field x 20 = parentPtr l
   step : word x (parentPtr l) 24 = 1
-  left : first x (addr (cut l)) = headSlot l
+  left : first x (addr (LowerFrames.cut l)) = headSlot l
   label : x.getMem (headSlot l + 24) = 0
 
 theorem keep_left (save : SavedAt l (siblingPtr l) (rightSlot l) (secondAnswer l h u) y x)

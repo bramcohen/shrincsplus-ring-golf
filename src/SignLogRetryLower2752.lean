@@ -32,7 +32,7 @@ theorem LowerFrame.refusal (fr : LowerFrame s t) (r : Refusal.Row)
     (base : t.getReg .x3 = r.control) (link : t.getMem r.control = r.caller)
     (stack : t.getReg .x2 = 0x18d0) : FailurePrefix h s (failedStage r) b :=
   refusal_prefix r path room pc four base link (fr.retry stack)
-    (fun q hq => fr.route q (.inr (.inr (.inl hq))))
+    (fun q hq => fr.route q (.inr (.inr (.inl (.inl hq)))))
 
 def lowerRow : Attached.Layer → Refusal.Row
   | .ht2 => .ht2

@@ -20,7 +20,7 @@ open Tip (parentPtr siblingPtr)
 
 variable {l : Layer} {r u s t z y : MachineState} {h : Hash} {a : BitVec 256}
 
-theorem draw_saved (saved : Tip.SavedAt l (addr (cut l)) (headSlot l) (Tip.firstAnswer l h u) t z)
+theorem draw_saved (saved : Tip.SavedAt l (addr (LowerFrames.cut l)) (headSlot l) (Tip.firstAnswer l h u) t z)
     (out : Tip.Landed h l u s t) (init : LogHeap.First l u s) :
     ∃ y, Steps (LogHeap.Seek.block l) z 21 21 y ∧ y.pc = seekPC l ∧ AfterZero (parentPtr l) z y := by
   have ptr := (saved.regs .x4 (by decide)).trans out.node
@@ -28,14 +28,14 @@ theorem draw_saved (saved : Tip.SavedAt l (addr (cut l)) (headSlot l) (Tip.first
   have mode := (saved.regs .x7 (by decide)).trans out.batch
   have parent : field z 20 = parentPtr l := by
     rw [field,ptr,word]
-    have keep := saved.mem (addr (cut l) + 16) (by cases l <;> decide)
+    have keep := saved.mem (addr (LowerFrames.cut l) + 16) (by cases l <;> decide)
       (.inl (lt_of_lt_of_le (by cases l <;> decide) lo))
     rw [show alignToDword (BitVec.ofNat 64 20) = 16 from rfl,keep]
     have p := (first_slot out init).parent
     rw [TopHash.parent,out.node] at p
     exact p
   have step : word z (parentPtr l) 24 = 0 := by
-    have f := init.toReady.read (cut l / 2) (by cases l <;> decide) (by cases l <;> decide)
+    have f := init.toReady.read (LowerFrames.cut l / 2) (by cases l <;> decide) (by cases l <;> decide)
     have keep := saved.mem (parentPtr l + 24) (by cases l <;> decide)
       (.inl (lt_of_lt_of_le (by cases l <;> decide) lo))
     have old : word z (parentPtr l) 24 = word s (parentPtr l) 24 := by
@@ -53,12 +53,12 @@ theorem draw_saved (saved : Tip.SavedAt l (addr (cut l)) (headSlot l) (Tip.first
   · rw [start]
     exact ⟨(head_span l).2.2,le_trans (Nat.add_le_add_right (head_span l).2.1 32) (by decide)⟩
 
-private theorem read_back (saved : Tip.SavedAt l (addr (cut l)) (headSlot l) (Tip.firstAnswer l h u) t z)
+private theorem read_back (saved : Tip.SavedAt l (addr (LowerFrames.cut l)) (headSlot l) (Tip.firstAnswer l h u) t z)
     (out : Tip.Landed h l u s t) (draw : AfterZero (parentPtr l) z y)
     (p : Word) (pick : p = parentPtr l ∨ p = siblingPtr l)
     (off : Nat) (ho : off ∈ [4,8,16]) : word y p off = word s p off := by
   let q := p + alignToDword (BitVec.ofNat 64 off)
-  have range : q ≠ parentPtr l + 24 ∧ q ≠ addr (cut l) ∧
+  have range : q ≠ parentPtr l + 24 ∧ q ≠ addr (LowerFrames.cut l) ∧
       0x2060 ≤ q.toNat ∧ q.toNat < 0xc0000 := by
     simp only [List.mem_cons,List.not_mem_nil,or_false] at ho
     rcases pick with rfl|rfl <;> rcases ho with rfl|rfl|rfl <;> cases l <;> decide
@@ -68,17 +68,17 @@ private theorem read_back (saved : Tip.SavedAt l (addr (cut l)) (headSlot l) (Ti
   unfold q at old
   rw [word,word,old]
 
-theorem saved_sibling (saved : Tip.SavedAt l (addr (cut l)) (headSlot l) (Tip.firstAnswer l h u) t z)
+theorem saved_sibling (saved : Tip.SavedAt l (addr (LowerFrames.cut l)) (headSlot l) (Tip.firstAnswer l h u) t z)
     (out : Tip.Landed h l u s t) (init : LogHeap.First l u s) :
     ∃ y v, Steps (LogHeap.Seek.block l) z 45 45 v ∧ AfterZero (parentPtr l) z y ∧ Kept y v ∧
       v.pc = tipPC l ∧ v.getReg .x4 = siblingPtr l := by
   obtain ⟨y,run,pc,draw⟩ := draw_saved saved out init
   have root := (draw.regs .x6 (by decide)).trans ((saved.regs _ (by decide)).trans out.root)
-  have header : Header y (parentPtr l) (addr (cut l)) :=
-    header_installed init.toReady (j := cut l / 2) (by cases l <;> decide) (by cases l <;> decide)
+  have header : Header y (parentPtr l) (addr (LowerFrames.cut l)) :=
+    header_installed init.toReady (j := LowerFrames.cut l / 2) (by cases l <;> decide) (by cases l <;> decide)
       (by cases l <;> rfl) (read_back saved out draw _ (.inl rfl))
   have right : Header y (siblingPtr l) 0 :=
-    header_installed init.toReady (j := cut l + 1) (by cases l <;> decide) (by cases l <;> decide)
+    header_installed init.toReady (j := LowerFrames.cut l + 1) (by cases l <;> decide) (by cases l <;> decide)
       (by cases l <;> rfl) (read_back saved out draw _ (.inr rfl))
   have path : Descent y (parentPtr l) 1 (siblingPtr l) :=
     .draw (by rw [root]; cases l <;> decide) header (by cases l <;> decide) draw.cursor
@@ -88,22 +88,22 @@ theorem saved_sibling (saved : Tip.SavedAt l (addr (cut l)) (headSlot l) (Tip.fi
   exact ⟨y,v,run.trans lower,draw,kept,tip,node⟩
 
 private theorem second_leaf (l : Layer) :
-    LowerFrames.leaf l (cut l + 1) (LowerFrames.origin l (cut l + 1)) = 1 := by
+    LowerFrames.leaf l (LowerFrames.cut l + 1) (LowerFrames.origin l (LowerFrames.cut l + 1)) = 1 := by
   rw [LowerFrames.leaf_index (by cases l <;> decide) (by cases l <;> decide)]
   cases l <;> rfl
 
-theorem next_sibling (saved : Tip.SavedAt l (addr (cut l)) (headSlot l) (Tip.firstAnswer l h u) t z)
+theorem next_sibling (saved : Tip.SavedAt l (addr (LowerFrames.cut l)) (headSlot l) (Tip.firstAnswer l h u) t z)
     (out : Tip.Landed h l u s t) (init : LogHeap.First l u s) :
     ∃ v, Steps (LogHeap.Seek.block l) z 45 45 v ∧ Tip.Second l z v := by
   obtain ⟨y,v,path,draw,keep,pc,ptr⟩ := saved_sibling saved out init
   have mem (q : Word) (ne : q ≠ parentPtr l + 24) : v.getMem q = z.getMem q :=
     (congrFun keep.mem q).trans (draw.keep q ne)
-  have f := init.toReady.read (cut l + 1) (by cases l <;> decide) (by cases l <;> decide)
-  have tip : LowerFrames.count l / 2 ≤ cut l + 1 := by cases l <;> decide
+  have f := init.toReady.read (LowerFrames.cut l + 1) (by cases l <;> decide) (by cases l <;> decide)
+  have tip : LowerFrames.count l / 2 ≤ LowerFrames.cut l + 1 := by cases l <;> decide
   have same (d : Word) (hd : d ∈ [0,32,40]) :
       v.getMem (siblingPtr l + d) = s.getMem (siblingPtr l + d) := by
     let q := siblingPtr l + d
-    have facts : q ≠ parentPtr l + 24 ∧ q ≠ addr (cut l) ∧ 0x2060 ≤ q.toNat ∧
+    have facts : q ≠ parentPtr l + 24 ∧ q ≠ addr (LowerFrames.cut l) ∧ 0x2060 ≤ q.toNat ∧
         q.toNat < 0xc0000 := by
       simp only [List.mem_cons,List.not_mem_nil,or_false] at hd
       rcases hd with rfl|rfl|rfl <;> cases l <;> decide
@@ -132,7 +132,7 @@ theorem next_sibling (saved : Tip.SavedAt l (addr (cut l)) (headSlot l) (Tip.fir
     exact (congrArg (BitVec.zeroExtend 64) f.finish).trans
       (congrArg (BitVec.zeroExtend 64) f.start).symm
 
-theorem sibling_prefix (saved : Tip.SavedAt l (addr (cut l)) (headSlot l)
+theorem sibling_prefix (saved : Tip.SavedAt l (addr (LowerFrames.cut l)) (headSlot l)
       (Tip.firstAnswer l h u) t z)
     (out : Tip.Landed h l u s t) (init : LogHeap.First l u s) :
     ∃ v, Prefix image h (stop l) z v 45 ∧ TracePrefix h (stop l) z v 45 [] ∧
@@ -157,7 +157,7 @@ theorem to_sibling (h : Hash) (f : LogHeap.First l u s) :
         (LowerFrames.Packet.query l u :: extraCalls l (replied l h u s)
           (h (LowerFrames.Packet.query l u))) ∧
       k ≤ 23 ∧ Tip.Landed h l u s t ∧
-      Tip.SavedAt l (addr (cut l)) (headSlot l) (Tip.firstAnswer l h u) t z ∧
+      Tip.SavedAt l (addr (LowerFrames.cut l)) (headSlot l) (Tip.firstAnswer l h u) t z ∧
       Tip.Second l z v ∧ LowerFrame s v := by
   obtain ⟨t,z,k,path,calls,cap,out,saved,fr⟩ := first_save h f
   obtain ⟨v,steps,trace,next,last⟩ := sibling_prefix saved out f

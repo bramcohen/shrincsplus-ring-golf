@@ -39,7 +39,7 @@ theorem packed_pos (d : Stores.Decoded u p) : (u.getMem 4320).toNat = Keys.pos p
   simp only [Nat.or_assoc,Nat.or_comm]
 
 def RetryAddress (q : Word) : Prop :=
-  RetryWord q ∨ Refusal.Region q ∨ q ∈ [0x18d0,0x18d8,0x1910,0x1918,0x1920,4320]
+  RetryWord q ∨ Refusal.Region q ∨ q ∈ [16,24,0x18d0,0x18d8,0x1910,0x1918,0x1920,4320]
 
 structure RetryFrame (v t : MachineState) : Prop where
   stack : t.getReg .x2 = 0x18d0
@@ -58,7 +58,8 @@ theorem HT2Entry.retryData (hit : HT2Entry entry h st s u v n k a p)
 theorem HT2Entry.savedFor (hit : HT2Entry entry h st s u v n k a p)
     (fr : RetryFrame v t) (f : Stage) : SavedFor t p f := by
   have keep (q : Word) (hq : q ∈ [0x1910,0x1918,0x1920,4320]) : t.getMem q = u.getMem q := by
-    refine (fr.mem q (.inr (.inr (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hq))))).trans
+    refine (fr.mem q (.inr (.inr (List.mem_cons_of_mem _ (List.mem_cons_of_mem _
+      (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hq))))))).trans
       (hit.output.frame _ ?_)
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hq
     rcases hq with rfl|rfl|rfl|rfl <;> unfold HT3.Protected <;> decide

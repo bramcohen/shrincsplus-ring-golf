@@ -71,9 +71,12 @@ theorem initial_request (input : ShrincsGolf.Input images2752.sizes .sign)
   have data : SavedPath.Data tree s := SavedPath.projected.mp live.1.tables.2.1
   have f := retry_top out
   have extra (x : Word) (hx : retryExtra x) : u.getMem x = s.getMem x := by
-    rcases hx with (b|b)|⟨i,hi,rfl⟩
+    rcases hx with ((b|b)|low)|⟨i,hi,rfl⟩
     · exact hit.heap_frame x (by omega) (by omega)
     · exact hit.keep x (.inl (.inr (by omega)))
+    · rcases low with rfl|rfl <;>
+        exact (hit.memory _ ⟨by unfold Images.Fields.Outside; decide,by decide⟩).trans
+          ((reply_frame s a).mem _ ⟨by decide,by decide,.inl (by decide)⟩)
     · have log := f (BitVec.ofNat 64 (0x58200 + 8*i)) (.inr (.inr (.inl (.inr ⟨i,hi,rfl⟩))))
       refine log.symm.trans (ht2_band hit out _ ?_ ?_) <;>
         rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)] <;> omega

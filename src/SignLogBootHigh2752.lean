@@ -23,7 +23,8 @@ attribute [local irreducible] seed SaltWire.index
 variable {s z : MachineState} {h : Hash} {mark : Mark} {tree : MachineState}
 
 theorem counted_plus (d : Counted z mark s) (initial : BeforeSeed z z)
-    (zero : s.getMem LOG = 0) (saved : SavedPath.Data tree s) (h : Hash) :
+    (zero : s.getMem LOG = 0) (saved : SavedPath.Data tree s)
+    (words : SeedWords z s) (h : Hash) :
     ∃ v, ExitLink im h s v 3647 ∧
       Live' z h mark (scanMemoryPlus z h tree) (2^25) 26 initialTape v := by
   obtain ⟨t,run,pc,state,keep⟩ := BootNarrow.run d.pc
@@ -59,7 +60,14 @@ theorem counted_plus (d : Counted z mark s) (initial : BeforeSeed z z)
     intro x hx
     exact (resumed_mem u 0 x (.inr (by omega))).trans ((ready.high x (by omega)).trans
       ((keep x (.inr (by omega))).trans (d.frame x (.inr (.inr hx)))))
-  exact ⟨_,((ExitLink.steps run).trans (seed_link pc base pre h)).trans last,add_high live high⟩
+  have low : SeedWords z (firstScan u) := by
+    intro x hx
+    have small : x.toNat < 32 := by rcases hx with rfl|rfl <;> decide
+    have ne : x ≠ 0x18e0 ∧ x ≠ 0x18e8 := by rcases hx with rfl|rfl <;> decide
+    exact (resumed_mem u 0 x (.inl (by omega))).trans
+      ((ready.frame x (.inl (by omega)) ne.1 ne.2).trans
+        ((keep x (.inl (by omega))).trans (words x hx)))
+  exact ⟨_,((ExitLink.steps run).trans (seed_link pc base pre h)).trans last,add_high live high low⟩
 
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages

@@ -24,13 +24,15 @@ variable {tree : MachineState}
 
 def retryMemory (entry : MachineState) (h : Hash) (tree : MachineState) : Invariant :=
   withMemory entry h (fun m => SavedPath.projection tree m ∧
-    ∀ x : {a : Word // Outside a}, 0xff6000 ≤ x.val.toNat → m x = entry.getMem x.val)
+    (∀ x : {a : Word // Outside a}, 0xff6000 ≤ x.val.toNat → m x = entry.getMem x.val) ∧
+    (∀ x : {a : Word // Outside a}, x.val = 16 ∨ x.val = 24 → m x = entry.getMem x.val))
 
 theorem Live'.resume_high (live : Live' entry h mark (retryMemory entry h tree) (n+1) (k+1) st s)
     (pc : t.pc = 0x1450) (state : t.getReg .x2 = 0x18d0)
     (paid : (t.getMem 0x18d8).toNat + k = 26)
     (ix : t.getMem 0x18d0 = BitVec.ofNat 64 (2^25 - n))
     (keep : ∀ a, RetryWord a → t.getMem a = s.getMem a)
+    (low : ∀ q : Word, q = 16 ∨ q = 24 → t.getMem q = s.getMem q)
     (saved : SavedPath.Data tree t) (ok : Both ((p,f)::st.1) t) (hn : 0 < n) (hk : 0 < k) :
     ∃ v st', ExitLink image h t v 32 ∧
       Live' entry h mark (retryMemory entry h tree) n k st' v ∧ st'.1 = (p,f)::st.1 := by
@@ -70,11 +72,14 @@ theorem Live'.resume_high (live : Live' entry h mark (retryMemory entry h tree) 
       rw [keep _ (.inl (by split <;> decide))]
       exact live.1.target.tokens x
     · intro m eq
-      refine ⟨⟨t,d,ok.bitmap,eq⟩,?_,?_⟩
+      refine ⟨⟨t,d,ok.bitmap,eq⟩,?_,?_,?_⟩
       rotate_left
       · intro x hx
         exact (eq x (.inr (by omega))).trans
-          ((keep x.val (.inr hx)).trans (live.1.tables.2.2 x hx))
+          ((keep x.val (.inr hx)).trans (live.1.tables.2.2.1 x hx))
+      · intro x hx
+        have lt : x.val.toNat < 4096 := by rcases hx with e|e <;> rw [e] <;> decide
+        exact (eq x (.inl lt)).trans ((low x.val hx).trans (live.1.tables.2.2.2 x hx))
       apply (SavedPath.stable tree).keep (Bitmap.mem t) _ (SavedPath.projected.mpr saved)
       intro q hq
       have hr := SavedPath.retained _ hq
@@ -113,8 +118,16 @@ theorem HT2Entry.resume_path_high (hit : HT2Entry entry h st s u w n k a p)
     exact d.paid
   have ix : v.getMem 0x18d0 = BitVec.ofNat 64 (2^25 - n) :=
     (frame _ (fun e => absurd (region_band e) (by decide))).trans d.counter
+  have low : ∀ q : Word, q = 16 ∨ q = 24 → v.getMem q = s.getMem q := by
+    intro q hq
+    rcases hq with rfl|rfl <;>
+      refine (frame _ (fun e => absurd (region_band e) (by decide))).trans
+        ((fr.mem _ (.inr (.inr (by decide)))).trans
+        ((hit.output.frame _ ⟨.inl (by decide),by decide⟩).trans
+        ((hit.decoded.memory _ ⟨by unfold Alias29.Images.Fields.Outside; decide,by decide⟩).trans
+        ((reply_frame s a).mem _ ⟨by decide,by decide,.inl (by decide)⟩))))
   obtain ⟨z,next,restore,again,hist⟩ := live.resume_high done stack paid ix
-    (fun q w => (frame _ (retry_out w)).trans (d.keep q w)) saved both hn hk
+    (fun q w => (frame _ (retry_out w)).trans (d.keep q w)) low saved both hn hk
   exact ⟨z,next,((link.trans (ExitLink.steps run)).trans restore).weaken (by omega),again,hist⟩
 
 end Alias29.U2752.SignerLog.Scan

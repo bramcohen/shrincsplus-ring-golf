@@ -23,20 +23,20 @@ variable {l : Layer} {s t u v z y x m : MachineState} {h : Hash}
 structure DrawnPair (h : Hash) (l : Layer) (u s t z v y : MachineState) : Prop where
   init : LogHeap.First l u s
   first : Tip.Landed h l u s t
-  saved : SavedAt l (addr (cut l)) (headSlot l) (firstAnswer l h u) t z
+  saved : SavedAt l (addr (LowerFrames.cut l)) (headSlot l) (firstAnswer l h u) t z
   next : Tip.Second l z v
   sibling : Tip.Sibling h l u v y
 
-def rightSlot (l : Layer) := lists l (cut l + 1)
+def rightSlot (l : Layer) := lists l (LowerFrames.cut l + 1)
 
 theorem right_span (l : Layer) :
     0xc0000 ≤ (rightSlot l).toNat ∧ (rightSlot l).toNat + 32 ≤ 0xff6000 ∧
       (rightSlot l).toNat % 8 = 0 := by
-  have span := LogHeap.list_span (l := l) (j := cut l + 1) (by cases l <;> decide)
+  have span := LogHeap.list_span (l := l) (j := LowerFrames.cut l + 1) (by cases l <;> decide)
   exact ⟨span.1,le_trans (Nat.add_le_add_right span.2.1 32) (by decide),span.2.2⟩
 
 theorem first_gap (l : Layer) : (headSlot l).toNat + 32 ≤ (rightSlot l).toNat := by
-  have bound : cut l < LowerFrames.count l := by cases l <;> decide
+  have bound : LowerFrames.cut l < LowerFrames.count l := by cases l <;> decide
   have := LogHeap.cap_pos (by cases l <;> decide) bound
   rw [headSlot,rightSlot,LogHeap.list_step bound]
   omega
@@ -45,7 +45,7 @@ theorem first_gap (l : Layer) : (headSlot l).toNat + 32 ≤ (rightSlot l).toNat 
 The other frame words still come from the original installation. -/
 theorem DrawnPair.heap (d : DrawnPair h l u s t z v y) (q : Word)
     (lo : 0x92000 ≤ q.toNat) (hi : q.toNat < 0xc0000)
-    (node : q ≠ addr (cut l)) (state : q ≠ parentPtr l + 24) :
+    (node : q ≠ addr (LowerFrames.cut l)) (state : q ≠ parentPtr l + 24) :
     y.getMem q = s.getMem q :=
   (d.sibling.frame.mem _ (.inr (by omega))).trans ((d.next.mem _ state).trans
     ((d.saved.mem _ node (.inl (lt_of_lt_of_le hi (head_span l).1))).trans
@@ -114,7 +114,7 @@ theorem emptyFrame (init : LogHeap.First l u s) {j : Nat} (lo : 2 ≤ j) (hi : j
 theorem DrawnPair.vacant (d : DrawnPair h l u s t z v y) :
     Vacant l (siblingPtr l) (rightSlot l) (secondAnswer l h u) y ∧
     TopHash.parent y = parentPtr l := by
-  have empty : EmptyFrame l (cut l + 1) y := by
+  have empty : EmptyFrame l (LowerFrames.cut l + 1) y := by
     apply emptyFrame d.init (by cases l <;> decide) (by cases l <;> decide) d.sibling.node (by cases l <;> rfl)
     rintro _ (rfl|rfl|rfl) <;> apply d.heap <;> cases l <;> decide
   refine ⟨⟨d.sibling.parsed,d.sibling.nonce,d.sibling.node,d.sibling.batch,
