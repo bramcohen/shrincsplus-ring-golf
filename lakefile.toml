@@ -3908,6 +3908,7 @@ globs = [
   "ReadBufferExt",
   "ReadBufferWrite",
   "ReadOutputWrite",
+  "ReaderBytes2752",
   "ReaderGate2752",
   "ReaderGateOff2752",
   "ReaderGrid2752",
