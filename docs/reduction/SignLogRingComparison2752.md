@@ -87,3 +87,11 @@ The guard and its optional four stores cost at most five. One more
 branch reaches either the commit or another link. Thus each repeated
 link including the tests costs at most 37. Charge ten for the initial
 tests even when no link is needed.
+
+A column starts with three instructions. The child-address branch
+adds at most 17 before the pair call, since each reduced child index
+costs at most three and the gather costs eleven. The seed branch skips
+the gather. Thus the first call and its setup cost at most 54. Adding
+the initial ten tests and six commit instructions leaves 70 ordinary
+cycles plus 37 for each link. The per-row setup and swap require at
+most 28 and nine, respectively.
