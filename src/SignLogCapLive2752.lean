@@ -225,29 +225,26 @@ theorem Live.markedNext (l : Live entry h mark inv (n+1) (k+1) st s)
     Live entry h mark inv n (k+1)
       (st.1, Function.update st.2 (Refresh.pos (2^25) n)
         (h (SaltWire.index entry h (2^25 - (n+1))))) (tested t (2^25 - n) (limitOf s)) := by
-  let u := (restored t).setReg .x25 (s.getReg .x25)
+  have hn := l.fuel.2
+  have cap := bound_le (15 - (k+1))
+  have lim : limitOf s = bound (15 - (k+1)) := l.limit
+  let w := tested t (2^25 - n) (limitOf s)
+  -- The restored registers with the old index: a frame of `s`.
+  let u := w.setReg .x25 (s.getReg .x25)
   have f : Frame s u := by
     refine ⟨?_, mem⟩
     intro r hr
     cases r <;> first | rfl | exact l.target.stride.symm | exact l.target.offset.symm |
       exact l.target.first.symm | exact absurd hr (by decide) |
       (refine Eq.trans ?_ (keep _ ?_); rfl; decide)
-  have next := l.more more f
-  have hn := l.fuel.2
-  have lim : limitOf s = bound (15 - (k+1)) := l.limit
-  have wm : ∀ p, (tested t (2^25 - n) (limitOf s)).getMem p = t.getMem p := fun _ => rfl
-  have wpaid : (tested t (2^25 - n) (limitOf s)).getMem 0x18d8 = s.getMem 0x18d8 := (wm _).trans (mem _ paid_out)
-  have wlim : limitOf (tested t (2^25 - n) (limitOf s)) = limitOf s :=
-    congrArg (fun x : Word => bound x.toNat) wpaid
-  have w26 : (tested t (2^25 - n) (limitOf s)).getReg .x26 = t.getReg .x26 := rfl
-  have w25 : (tested t (2^25 - n) (limitOf s)).getReg .x25 = t.getReg .x25 := rfl
-  have hd := next.ready.header
-  refine ⟨next.fuel, next.slot, ?_, next.length, next.open, ?_,
+  have wpaid : w.getMem 0x18d8 = s.getMem 0x18d8 := mem _ paid_out
+  have wlim : limitOf w = limitOf s := congrArg (fun x : Word => bound x.toNat) wpaid
+  have hd := f.header l.ready.header
+  refine ⟨⟨by omega, by omega⟩, l.slot, ?_, l.length, more, ?_,
     ⟨if_pos (by rw [lim]; exact more), ⟨hd.first, hd.m0, hd.m1, hd.m2, hd.m3, hd.pad⟩,
-      next.ready.lo, next.ready.hi, w25.trans ix, ?_⟩, next.target.frame ?_ (fun _ _ => rfl),
-    next.tables⟩
-  · rw [wpaid]
-    exact l.paid
+      (f.regs _ (by decide)).trans l.ready.lo, (f.regs _ (by decide)).trans l.ready.hi, ix, ?_⟩,
+    (f.ready l.target).frame ?_ (fun _ _ => rfl), ?_⟩
+  · exact (congrArg (fun x : Word => x.toNat + (k+1)) wpaid).trans l.paid
   · intro j hj
     change Function.update st.2 (Refresh.pos (2^25) n) (h (SaltWire.index entry h (2^25 - (n+1)))) j
       = _
@@ -257,10 +254,13 @@ theorem Live.markedNext (l : Live entry h mark inv (n+1) (k+1) st s)
     · rw [Function.update_of_ne same]
       have ne : j.val ≠ 2^25 - (n+1) := fun e => same (Fin.ext e)
       exact l.tape j (by omega)
-  · rw [wlim, w26, keep _ (by decide)]
-    exact l.ready.limit
+  · exact ((keep _ (by decide)).trans l.ready.limit).trans (congrArg (BitVec.ofNat 64) wlim.symm)
   · intro r hr
     cases r <;> first | rfl | exact absurd hr (by decide)
+  · have same : (fun p : {p : Word // Outside p} => w.getMem p.val) =
+        (fun p => s.getMem p.val) := funext fun p => mem _ p.property
+    rw [same]
+    exact l.tables
 
 /-- At the cap the restore after a history rejection reaches the shared reject. -/
 theorem Live.markedStop (l : Live entry h mark inv (n+1) (k+1) st s)
