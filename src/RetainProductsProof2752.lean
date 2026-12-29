@@ -81,7 +81,7 @@ theorem corr_eq (d L : ℕ) (f g : ℕ → ℕ) (z : ℕ) (hz : z ≤ L) :
       apply sum_subset (range_mono (by omega))
       intro j _ hj
       simp only [mem_range] at hj
-      simp [a, pad, hj]
+      simp only [a, pad, if_neg hj, zero_mul]
     _ = _ := by
       apply sum_congr rfl
       intro j hj
