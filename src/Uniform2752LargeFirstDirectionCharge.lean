@@ -61,7 +61,7 @@ theorem direction_charge (p : Tariff) (k : Fin 3) (j : ℕ) (t : Timeline) (r : 
         (∏ z, p.directionFee k j t c z (tapeMask (bundle45 k v) (Event.path k r) u z)) *
           p.shiftFactor k q t n) ≤
       (Fintype.card (Pool (Option (Fin q)) Ranks) : ℚ) *
-        ∑ x, p.shiftCost k q j t n (Event.path k r) c x := by
+        ∑ x with p.compatible k t r v c labels x, p.shiftCost k q j t n (Event.path k r) c x := by
   refine le_trans ?_ (p.rank_charge k j t r v n c labels counts fits)
   rw [sum_mul]
   refine le_of_eq (sum_congr rfl fun u _ => ?_)

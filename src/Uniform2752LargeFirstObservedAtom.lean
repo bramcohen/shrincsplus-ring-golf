@@ -48,6 +48,25 @@ open Contacts Paths Batch Ordering Donor
 open _root_.Alias29.Digest (Ticket)
 variable {q : ℕ}
 
+def tracks (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width k))
+    (z : Fin 11) (f : Option (Fin q)) {L : Law} {a : Option (Fin 4)} {i : FirstState} {m : Fin 15}
+    (x : Rank.Atoms (Paths.radix z.val) L a i m) : Prop :=
+  let C := sameSite (bundle45 k v) (Event.path k r) z
+  let dirs := fun l (j : Fin 4) => (bundle45 k v).dir l (4*z.val+j.val)
+  ∃ (g : Fin i.1.val → Fin q) (b : Fin (m.val-must a) → Fin q),
+    Function.Injective g ∧ univ.image g = C 0 ∧
+    Function.Injective b ∧ univ.image b = additional (freshSet C) f ∧
+    (∀ j, (x.2.1 j).2 = dirs (g j)) ∧
+    (∀ j, (x.2.2.1 j).1.val = turn C (b j) ∧ (x.2.2.1 j).2.2 = dirs (b j)) ∧
+    ∀ l, f = some l → ∀ j, (x.2.2.2 j).2 = dirs l
+
+theorem extra_dirs {n : ℕ} (d : Fin q → Rank.Draw n) (t : Fin q → Fin 4)
+    (f : Option (Fin q)) (l : Fin q) (h : f = some l) :
+    ∀ j, (Rank.extraDraw d t f j).2 = (d l).2 := by
+  subst f
+  intro j
+  rfl
+
 theorem encode_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width k))
     (z : Fin 11) (L : Law) (i h : FirstState) (m : Fin 15)
     (f : Option (Fin q)) (fee : Miss → ℚ) :
@@ -58,6 +77,7 @@ theorem encode_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width 
     (∀ l ∈ freshSet C, turn C l ∈ L.support) →
     ∃ e : Pool (Option (Fin q)) Ranks → Rank.Atoms (Paths.radix z.val) L a i m,
       (∀ u u', e u = e u' → ∀ l ∈ carrier C, u (some l) z = u' (some l) z) ∧
+      (∀ u, tracks k r v z f (L := L) (a := a) (i := i) (m := m) (e u)) ∧
       ∀ u, (e u).1 = u none z ∧ Rank.atom (Rank.digitsAt z) (Rank.dirs k z r) L a i h m fee (e u) =
         Rank.fixedCost L a i m * fee (tapeMask (bundle45 k v) (Event.path k r) u z) := by
   intro C a inc outc arr hf ok
@@ -73,7 +93,7 @@ theorem encode_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width 
   let E (u : Pool (Option (Fin q)) Ranks) : Rank.Atoms (Paths.radix z.val) L a i m :=
     let d := tapeDraw k z v u
     ⟨u none z,fun j => d (g j),fun j => (times j,d (b j)),Rank.extraDraw d (turn C) f⟩
-  refine ⟨E,?_,?_⟩
+  refine ⟨E,?_,?_,?_⟩
   · intro u u' eq l hl
     rw [carrier,← (groups C f hf).1,← eg,← eb] at hl
     rcases mem_union.mp hl with h0 | h1
@@ -92,6 +112,9 @@ theorem encode_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width 
         subst l
         exact congrArg (fun d => (d ⟨0,Nat.zero_lt_one⟩).1) same
     exact recover f hc (congrArg (fun x => x.2.2.2) eq)
+  · intro u
+    exact ⟨g,b,ig,eg,ib,eb,fun _ => rfl,fun _ => ⟨rfl,rfl⟩,
+      fun l hl => extra_dirs (tapeDraw k z v u) (turn C) f l hl⟩
   intro u
   let y := (E u).2
   have eval : Rank.evaluate (Rank.digitsAt z) (Rank.digitsAt z (u none z)) (Rank.dirs k z r)
@@ -114,7 +137,7 @@ theorem observed_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.widt
       x.1 = u none z ∧ Rank.atom (Rank.digitsAt z) (Rank.dirs k z r) L a i h m fee x =
         Rank.fixedCost L a i m * fee (tapeMask (bundle45 k v) (Event.path k r) u z) := by
   intro C a inc outc arr hf ok
-  obtain ⟨e,_,he⟩ := encode_atom k r v z L i h m f fee inc outc arr hf ok
+  obtain ⟨e,_,_,he⟩ := encode_atom k r v z L i h m f fee inc outc arr hf ok
   exact ⟨e u,he u⟩
 
 end Refresh
