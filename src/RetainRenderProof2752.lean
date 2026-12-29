@@ -35,12 +35,12 @@ theorem normalizeKey (q : ℕ) (w : Window) (i j : Bool) (n e : ℕ) :
 
 theorem vectorValue (u b q : ℕ) (F : RetainPacked2752.Price) (hb : b ≤ 7) (hq : q ≤ 28)
     (a : RetainPacked2752.Row) (V : Vec) :
-    value (priceAt F) (emitVec u b q a V) = dot (vectorPrice u b q F a) V (a.n+1) := by
+    RetainBatch2752.value (priceAt F) (emitVec u b q a V) = dot (vectorPrice u b q F a) V (a.n+1) := by
   rw [dot, packedAdd, addRange_eq]
   by_cases hw : a.k+a.x+a.n ≤ q
   · let w := restore a.window
     have single (M : Vec) (cap : ∀ e ≤ a.n, M e ≤ 2^590) :
-        value (priceAt F) (RetainPacked2752.emitRow u b q a.n a.window a.inc a.seen M) =
+        RetainBatch2752.value (priceAt F) (RetainPacked2752.emitRow u b q a.n a.window a.inc a.seen M) =
           ∑ e ∈ range (a.n+1), M e * vectorPrice u b q F a e := by
       rw [RetainPacked2752.emitRow_eq]
       simp only [vectorPrice, if_pos hw]
@@ -69,8 +69,8 @@ theorem vectorValue (u b q : ℕ) (F : RetainPacked2752.Price) (hb : b ≤ 7) (h
 
 theorem render_eq (u b q : ℕ) (F : RetainPacked2752.Price) (hb : b ≤ 7) (hq : q ≤ 28)
     (xs : RetainBatch2752.Batch (RetainPacked2752.Row × ℕ)) :
-    value (priceAt F) (RetainPacked2752.renderRows u b q xs) =
-      value (RetainBatch2752.cell (vectorPrice u b q F) (fun a => a.n+1)) xs :=
+    RetainBatch2752.value (priceAt F) (RetainPacked2752.renderRows u b q xs) =
+      RetainBatch2752.value (RetainBatch2752.cell (vectorPrice u b q F) (fun a => a.n+1)) xs :=
   bundle_eq _ _ _ _ _ _ _ (vectorValue u b q F hb hq)
 
 end Sweep

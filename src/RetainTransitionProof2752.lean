@@ -71,10 +71,10 @@ def reference (D : Books) (i : Fin 3) (q e t : ℕ) :=
 
 theorem referenceSound (D : Books) (i : Fin 3) (q e t : ℕ)
     (pos : ∀ b : Fin 11, 1 ≤ b.val → b.val ≤ 6 → 0 < advanceUnit (Event.width i) b.val q 1) :
-    Sound D i q e t observe (reference D i q e t) := by
+    Sweep.Sound D i q e t observe (reference D i q e t) := by
   refine ⟨fun _ _ _ => rfl, pos, ?_⟩
   intro b _ _ F
-  let xs := replay (reference D i q e t) b.val
+  let xs := RetainBatch2752.replay (reference D i q e t) b.val
   change RetainBatch2752.value (observe (ordinaryStep (Event.width i) b.val q F)) xs +
     ingress D i q e t b F ≤ RetainBatch2752.value (RetainPacked2752.priceAt (packedPrice F))
       (RetainPacked2752.transition (Event.width i) b.val q xs (supply D i q e t b.val))

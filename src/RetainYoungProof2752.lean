@@ -58,13 +58,13 @@ def youngPlan (u q : ℕ) (W : ℕ → RetainPacked2752.State → ℕ) :=
 
 theorem youngSound (D : Books) (i : Fin 3) (q e t : ℕ)
     (pos : ∀ b : Fin 11, 1 ≤ b.val → b.val ≤ 6 → 0 < advanceUnit (Event.width i) b.val q 1) :
-    Sound D i q e t observe (youngPlan (Event.width i) q
+    Sweep.Sound D i q e t observe (youngPlan (Event.width i) q
       (fun j w => prescribed D (Event.width i) q e t j (markAt w))) := by
   refine ⟨fun _ _ _ => rfl, pos, ?_⟩
   intro b _ _ F
   let u := Event.width i
   let W := prescribed D u q e t
-  let xs := replay (youngPlan u q (fun j w => W j (markAt w))) b.val
+  let xs := RetainBatch2752.replay (youngPlan u q (fun j w => W j (markAt w))) b.val
   change RetainBatch2752.value (observe (ordinaryStep u b.val q F)) xs +
     ingress D i q e t b F ≤ RetainBatch2752.value (RetainPacked2752.priceAt (packedPrice F))
       (RetainPacked2752.transition u b.val q xs

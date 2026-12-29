@@ -24,7 +24,7 @@ open Sweep
 open RetainPacked2752 (fastScore fastPrice fastPlan)
 
 theorem fastSound (D : Books) (i : Fin 3) (q e t : ℕ) (hq : q ≤ 28) :
-    Sound D i q e t observe (fastPlan (config D i q e t)) := by
+    Sweep.Sound D i q e t observe (fastPlan (config D i q e t)) := by
   refine ⟨fun _ _ _ => rfl, fun b _ _ => unit_pos i q b.val, ?_⟩
   intro b _ hi F
   let u := Event.width i

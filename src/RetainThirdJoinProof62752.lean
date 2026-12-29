@@ -36,7 +36,7 @@ theorem stage3 : Represents s6 4 (band3 0 6) := by
 
 theorem append3 (F : RetainPacked2752.Output → ℕ) (lo mid hi : ℕ)
     (l : lo ≤ mid) (h : mid ≤ hi) :
-    value F (band3 lo hi) = value F (band3 lo mid) + value F (band3 (mid+1) hi) := by
+    RetainBatch2752.value F (band3 lo hi) = RetainBatch2752.value F (band3 lo mid) + RetainBatch2752.value F (band3 (mid+1) hi) := by
   unfold band3
   rw [join_slice F 16 3 6 (by decide) (by decide) lo mid hi l h, append_eq]
 

@@ -27,8 +27,8 @@ open PhysicalSum.ChainRim.Duty.LatePair.Joint
 theorem merged_scaled (c : ℕ) (u b q : ℕ) (F : RetainPacked2752.Price) (hu : u ≤ 64)
     (hb : b ≤ 7) (hq : q ≤ 28) (xs : RetainBatch2752.Batch RetainPacked2752.Output)
     (W : RetainPacked2752.State → ℕ) :
-    value (priceAt F) (merged u b q xs (RetainBatch2752.scale c (youngList u b q W))) =
-      value (ordinaryPrice u b q F) xs + c * value (freshPrice u b q F) (youngList u b q W) := by
+    RetainBatch2752.value (priceAt F) (merged u b q xs (RetainBatch2752.scale c (youngList u b q W))) =
+      RetainBatch2752.value (ordinaryPrice u b q F) xs + c * RetainBatch2752.value (freshPrice u b q F) (youngList u b q W) := by
   rw [merged, append_eq, render_eq u b q F hb hq, append_eq, expand_eq, expand_eq,
     expand_eq, RetainBatch2752.scale_eq, add_right_comm]
   refine congrArg₂ Nat.add
@@ -40,7 +40,7 @@ theorem merged_scaled (c : ℕ) (u b q : ℕ) (F : RetainPacked2752.Price) (hu :
     (RetainPacked2752.member_young u b q W x hx hq)
 
 def exactMass (D : Books) (i : Fin 3) (q e t : ℕ) : Populations :=
-  fun b F => value (observe F) (common (config D i q e t) b)
+  fun b F => RetainBatch2752.value (observe F) (common (config D i q e t) b)
 
 theorem exactStep (D : Books) (i : Fin 3) (q e t : ℕ) (hq : q ≤ 28)
     (b : Fin 11) (lo : 1 ≤ b.val) (hi : b.val ≤ 6) (F : Cont) :
@@ -54,12 +54,12 @@ theorem exactStep (D : Books) (i : Fin 3) (q e t : ℕ) (hq : q ≤ 28)
   let c := multiplier u q b.val
   rw [exactMass, common, if_neg (show b.val ≠ 0 by omega), RetainBatch2752.radix_eq,
       inject, RetainPacked2752.cachedMerged_eq]
-  change value (priceAt (packedPrice F))
+  change RetainBatch2752.value (priceAt (packedPrice F))
     (merged u b.val q xs (RetainBatch2752.scale c
       (youngList u b.val q (fun w => W (b.val-1) (markAt w))))) = _
   rw [merged_scaled c u b.val q (packedPrice F) hu (by omega) hq, ordinary_eq,
       youngList_eq u b.val q (W (b.val-1))]
-  exact congrArg (fun a => value (observe (ordinaryStep u b.val q F)) xs + c * a)
+  exact congrArg (fun a => RetainBatch2752.value (observe (ordinaryStep u b.val q F)) xs + c * a)
     (supply_eq D i q e t b F)
 
 theorem multiplier_pos (i : Fin 3) (q b : ℕ) : 0 < multiplier (Event.width i) q b := by

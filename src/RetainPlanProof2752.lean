@@ -41,7 +41,7 @@ theorem unit_pos (i : Fin 3) (q b : ℕ) : 0 < advanceUnit (Event.width i) b q 1
   positivity
 
 theorem planSound (D : Books) (i : Fin 3) (q e t : ℕ) :
-    Sound D i q e t observe (RetainPacked2752.plan (config D i q e t)) :=
+    Sweep.Sound D i q e t observe (RetainPacked2752.plan (config D i q e t)) :=
   youngSound D i q e t (fun b _ _ => unit_pos i q b.val)
 
 theorem planBudget (D : Books) (S : Thresholds) (t : Fin 28) (ht : 2 < t.val+1)

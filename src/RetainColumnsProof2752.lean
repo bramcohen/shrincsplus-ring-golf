@@ -37,7 +37,7 @@ theorem perColumn_eq (u b q : ℕ) (F : RetainPacked2752.Price)
 theorem columnsAt_eq (u b q : ℕ) (F : RetainPacked2752.Price)
     (w : Window) (i j : Bool) (M : Vec) (n : ℕ) (hb : b ≤ 7)
     (hq : q ≤ 28) (hm : ∀ r, M r ≤ 2^590) :
-    value (perColumn u b q F) (columnsAt q (packedState w) i j M n) =
+    RetainBatch2752.value (perColumn u b q F) (columnsAt q (packedState w) i j M n) =
       RetainPacked2752.cost 5 u b q (packedState w) i j M F n := by
   rw [packedCost, evalCost_eq, groupCost _ _ _ _ _ _ _ _ _ hb hq hm]
   by_cases hn : w.k+w.x+n ≤ q
@@ -51,7 +51,7 @@ theorem columnsAt_eq (u b q : ℕ) (F : RetainPacked2752.Price)
 theorem columns_eq (u b q : ℕ) (F : RetainPacked2752.Price)
     (x : RetainPacked2752.State) (i j : Bool) (M : Vec) (hb : b ≤ 7)
     (hq : q ≤ 28) (hm : ∀ r, M r ≤ 2^590) :
-    value (perColumn u b q F) (columns q x i j M) =
+    RetainBatch2752.value (perColumn u b q F) (columns q x i j M) =
       RetainPacked2752.add (RetainPacked2752.cost 5 u b q x i j M F) (q+1) := by
   rw [columns, RetainPacked2752.concat_eq]
   refine congrArg (fun f => RetainPacked2752.add f (q+1)) ?_

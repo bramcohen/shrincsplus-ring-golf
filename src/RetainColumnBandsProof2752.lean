@@ -23,15 +23,15 @@ open RetainPacked2752.Products (slice interval value_interval)
 
 theorem slice_value (F : RetainPacked2752.Price) (u b q : ℕ) (hb : b ≤ 7) (hq : q ≤ 28)
     (p : Column → Bool) (xs : RetainBatch2752.Batch Column) :
-    value (priceAt F) (slice u b q p xs) =
-      value (perColumn u b q F) (xs.filter fun x => p x.1) := by
+    RetainBatch2752.value (priceAt F) (slice u b q p xs) =
+      RetainBatch2752.value (perColumn u b q F) (xs.filter fun x => p x.1) := by
   rw [slice, RetainBatch2752.radix_eq, cachedRows_eq, render_eq u b q F hb hq]
   <;> rfl
 
 theorem join_slice (F : Output → ℕ) (u b q : ℕ) (hb : b ≤ 7) (hq : q ≤ 28)
     (lo mid hi : ℕ) (hl : lo ≤ mid) (hh : mid ≤ hi) (xs : RetainBatch2752.Batch Column) :
-    value F (slice u b q (interval lo hi) xs) =
-      value F (slice u b q (interval lo mid) xs ++ slice u b q (interval (mid+1) hi) xs) := by
+    RetainBatch2752.value F (slice u b q (interval lo hi) xs) =
+      RetainBatch2752.value F (slice u b q (interval lo mid) xs ++ slice u b q (interval (mid+1) hi) xs) := by
   let G : RetainPacked2752.Price := fun h _ w => F (h,w)
   have eq : F = priceAt G := by funext x; cases x; rfl
   rw [eq, append_eq, slice_value G u b q hb hq, slice_value G u b q hb hq,

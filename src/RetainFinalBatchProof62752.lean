@@ -30,11 +30,11 @@ open RetainPacked2752.Check6
 
 theorem checked6_eq : Represents s6 7 checked6 := by
   intro F
-  have e2 : value F (band6 2 2) = value F targets6_2 := by
+  have e2 : RetainBatch2752.value F (band6 2 2) = RetainBatch2752.value F targets6_2 := by
     rw [band6, join_parts F 16 6 6 (by decide) (by decide) 2 full6, parts6_2]
-  have e3 : value F (band6 3 3) = value F targets6_3 := by
+  have e3 : RetainBatch2752.value F (band6 3 3) = RetainBatch2752.value F targets6_3 := by
     rw [band6, join_parts F 16 6 6 (by decide) (by decide) 3 full6, parts6_3]
-  have e4 : value F (band6 4 4) = value F targets6_4 := by
+  have e4 : RetainBatch2752.value F (band6 4 4) = RetainBatch2752.value F targets6_4 := by
     rw [band6, join_parts F 16 6 6 (by decide) (by decide) 4 full6, parts6_4]
   rw [stage6 F, RetainPacked2752.sevenBands band6 F (append6 F)]
   simp only [checked6, append_eq, targets6_0_eq, targets6_1_eq, e2, e3, e4,

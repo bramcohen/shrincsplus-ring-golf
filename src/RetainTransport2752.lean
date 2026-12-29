@@ -24,7 +24,7 @@ open RetainPacked2752.Products (common multiplier inject)
 open RetainPacked2752 (Output Config mass)
 
 def Represents (s : Config) (b : ℕ) (xs : RetainBatch2752.Batch Output) :=
-  ∀ F : Output → ℕ, value F (common s b) = value F xs
+  ∀ F : Output → ℕ, RetainBatch2752.value F (common s b) = RetainBatch2752.value F xs
 
 theorem transport (s : Config) (b : ℕ) (xs : RetainBatch2752.Batch Output)
     (rep : Represents s b xs) (hu : s.u ≤ 64) (hq : s.q ≤ 28) (lo : 1 ≤ b) (hi : b ≤ 6) :
