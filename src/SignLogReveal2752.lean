@@ -15,7 +15,7 @@ def revealWindows : Direct.Windows :=
   [(0x1d68,42),(0x1f0c,26),(0x2054,23),(0x3748,4),(0x3e08,33),
    (0x41ec,4),(0x491c,34),(0x69cc,99),(0x6b6c,39)]
 
-theorem reveal_valid : revealWindows.all (Direct.valid revealWindows) := by decide +kernel
+theorem reveal_valid : revealWindows.all (Direct.valid (Direct.checked revealWindows)) := by decide +kernel
 
 variable {s t : MachineState} {l : Layer} {r k : ℕ} {p : Lower.Pairs}
 
