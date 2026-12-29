@@ -2978,6 +2978,7 @@ globs = [
   "HT3LiveThirdReturnStackOrigin",
   "HT3LiveThirdReturnSteps",
   "HT3LiveThirdReturnTree",
+  "HT3LiveThirdSeekRootFalse",
   "HT3LiveThirdSeekStep",
   "HT3LiveThirdStoredParent",
   "HT3LiveThirdStoredStart",
