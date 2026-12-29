@@ -264,14 +264,18 @@ def menus(q):
     return tuple(cost.items())
 
 
-def add_short(H, q, r, falling):
+def add_short(H, q, r, falling, menu_rows=None, price=None):
+    if menu_rows is None:
+        menu_rows = menus(q)
+    if price is None:
+        price = small
     @cache
     def terms(i, m, g, c):
-        choice = small(q, r, m, c, g, falling)
+        choice = price(q, r, m, c, g, falling)
         return levels(i, choice) if choice else ()
 
     extra = [[[0] * 21 for _ in range(CUT + 1)] for _ in range(MAXM + 1)]
-    for (i, menu), cols in menus(q):
+    for (i, menu), cols in menu_rows:
         mx = [0] * (CUT + 1 - i)
         for m, g, c in menu:
             for l, x in enumerate(terms(i, m, g, c)):
@@ -333,7 +337,7 @@ def levels(i, tail):
 
 
 @lru_cache(maxsize=256)
-def sieve(q, r):
+def sieve(q, r, *, price=small, menu=None, demand=None):
     assert 4 <= q <= 45 and (0 if q <= 28 else q) <= r < B
     falling = [1]
     for j in range(q):
@@ -346,8 +350,8 @@ def sieve(q, r):
         for g in G:
             if m <= MAXM and g <= MAXG:
                 continue
-            c = 4 * g - caps(q)[0] // 4 - 4 * eta
-            t = small(q, r, m, c, g, falling)
+            c = demand(q, m, g, eta) if demand else 4 * g - caps(q)[0] // 4 - 4 * eta
+            t = price(q, r, m, c, g, falling)
             if t is not None:
                 P.append((g, t))
         if P:
@@ -383,7 +387,7 @@ def sieve(q, r):
         for j, row in enumerate(partial, start):
             for col, v in enumerate(row):
                 H[j][col] += ceildiv(v, den)
-    add_short(H, q, r, falling)
+    add_short(H, q, r, falling, menu(q) if menu else None, price)
     return tuple(
         tuple(
             max(sum(row[7 * f + z] for f in range(first, 3)) for row in H)
