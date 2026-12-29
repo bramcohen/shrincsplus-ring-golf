@@ -36,7 +36,7 @@ theorem encoded_step (k : Fin 3) (a : Bucket q) (r : Ticket)
   rw [exitIndex,hc,hm,after]
   by_cases hb : b.val < 9
   · rw [if_pos hb,incoming_eq,following_eq]
-    simp only [encode,dif_pos hb,adjusted,entering_eq]
+    simp only [encode,dif_pos hb,MiddleBand.adjusted,entering_eq]
     rfl
   · simp only [if_neg hb,encode,dif_neg hb]
 
