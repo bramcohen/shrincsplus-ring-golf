@@ -42,3 +42,12 @@ the cut and fee. The proof needs no numerical reduction of the fee,
 reader, hot or cold products or forward state list. Reuse the existing
 price equality and ledger equality by rewriting. Only the 64 bit
 tests already supplied by RetainFrontFloor2752 carry numerical work.
+
+## Stronger bound used by the evaluator
+
+After the uniform calculation, RetainSlotFloor2752 proves that at
+loads 6 through 19 one may add the number of later selected slots to
+M whenever r ≤ min(4,q−b). The evaluator uses this stronger value.
+The proof above applies for each fixed mask since it only uses
+vanishing below the chosen degree. The original counts are lower
+bounds on the savings for eligible masks.
