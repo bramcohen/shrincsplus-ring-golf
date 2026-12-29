@@ -3022,6 +3022,7 @@ globs = [
   "KeygenHandoffSecondPairHeader",
   "KeygenHandoffSecondPairNodeBeforeSlot",
   "KeygenHandoffSecondPairParent",
+  "KeygenHandoffSecondPairParentBeforeSlot",
   "KeygenHandoffSecondPairParentSpan",
   "KeygenHandoffSecondPairPorts",
   "KeygenHandoffSecondPairReady",
