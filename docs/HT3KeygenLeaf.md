@@ -32,3 +32,30 @@ satisfies `LeafAll.Outcome` with the exact keygen `leafSteps` and
 Connecting `X` to the PRF answers and carrying all 412 triples through
 the remaining groups and return are separate steps. This leaf result
 does not require a prior correspondence between the two machines.
+
+## Branchwise keygen execution
+
+[LeafSim.leaf](../src/HT3KeygenSimLeaf.lean) proves a `SimRun` against
+`Top.leafMarks` from the same entry and coefficient table. On each
+answer branch the returned leaf determines the triple in memory.
+The proof retains the state at export, the actual dispatch, the
+register and memory frame, and the exact `leafSteps` and `leafCycles`
+costs with 923 blocks and 923 calls.
+
+* The [round](../src/HT3KeygenSimRound.lean) matches the image's
+  query to `Top.stepQuery` before taking an arbitrary answer. It
+  accounts for the extra selector and loads on absorbing chains.
+* The [chain](../src/HT3KeygenSimChain.lean) threads each answer
+  through the next mark and writes the final endpoint.
+* The [Horner setup](../src/HT3KeygenSimOne.lean) reads the current
+  coefficients. The [22-chain loop](../src/HT3KeygenSimLoop.lean)
+  passes each completed endpoint to the remaining chains and
+  preserves the coefficient table.
+
+The scope is one leaf after any group refresh. The group PRF and
+iteration over the 412 leaves belong to the enclosing walk.
+
+[LeafSim.leafStep](../src/HT3KeygenSimStep.lean) packages this result
+as the [single-leaf interface](../src/HT3LeafSimBody.lean) for that
+walk. It records the next PC, destination, leaf number and group offset
+alongside the stored triple and the same exact price.
