@@ -17,6 +17,11 @@ open _root_.Uniform2752.Spill (hits marked_subset)
 open scoped Classical
 noncomputable section
 
+private theorem center_joint (P Q : Prop) [Decidable P] [Decidable Q] :
+    _root_.Uniform2752.Spill.ind P * _root_.Uniform2752.Spill.ind Q = Masks.ind (P ∧ Q) := by
+  unfold Masks.ind _root_.Uniform2752.Spill.ind
+  by_cases h : P <;> by_cases t : Q <;> simp [h,t]
+
 theorem center_price {q : ℕ} (bad : Bucket q → Prop)
     (B D : Fin q → Finset Ticket)
     (hb : ∀ l, ((B l).card : ℚ) ≤ Fintype.card Ticket * (1 / 2048))
@@ -43,10 +48,7 @@ theorem center_price {q : ℕ} (bad : Bucket q → Prop)
   refine le_trans (le_of_eq ?_) (key.trans (le_of_eq ?_))
   · rw [avg_pi]
     refine sum_congr rfl fun a _ => ?_
-    rw [hw, mul_assoc]
-    congr 1
-    unfold Masks.ind _root_.Uniform2752.Spill.ind
-    by_cases h : bad a <;> by_cases t : S ⊆ hits B a <;> simp [h, t]
+    rw [hw, mul_assoc, center_joint]
   · ring
 
 end
