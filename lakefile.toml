@@ -7310,6 +7310,7 @@ globs = [
   "Uniform2752LargeSweepGate",
   "Uniform2752LargeSweepGroup",
   "Uniform2752LargeSweepIndex",
+  "Uniform2752LargeSweepJoined",
   "Uniform2752LargeSweepLag",
   "Uniform2752LargeSweepLimits",
   "Uniform2752LargeSweepMatching",

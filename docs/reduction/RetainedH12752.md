@@ -311,7 +311,7 @@ to any admissible sample weights.
 ### Contact estimates
 
 The following lemmas address different sums in Sites §4 and Sweep §4.
-They must still be instantiated and related to each other.
+The matching lemmas are now connected by a conditional bound.
 
 * [lag_probability](../../src/Uniform2752LargeSweepLag.lean) bounds the
   fraction of equal-length bit suffixes arriving at a prescribed site.
@@ -330,12 +330,22 @@ They must still be instantiated and related to each other.
   proves that through degree four the selected moment agrees with the
   mixed difference of the cumulant formula.
 
-A necessary bridge is to group the fixed-contact matchings in
-`matchTotal` by source slot and sum over compatible monomials to obtain
-the recursive sum `matchingSum`. This requires proving the permitted
-edge directions, preserving residual nonheads and accounting for all
-site coefficients. The source acquisition sum must then be bounded by
-the formal marker price. The concrete schedule, slot covers, fresh and
+[records_price](../../src/Uniform2752LargeSweepJoined.lean) combines the
+two matching sums. For a source set A and disjoint terminal set R,
+each process numbers **all** targets in A ∪ R. Every nonzero excess
+must come from A on a permitted edge.
+[matchTotal_direct](../../src/Uniform2752LargeSweepNumbered.lean) pads
+each nonzero assignment with empty choices off the targets. The padding
+is injective. [flat_le](../../src/Uniform2752LargeSweepFlat.lean) sums
+over disjoint monomials newest first, forbidding edges from a new
+source to itself or any older site. Splitting off that source retains
+every source site as a possible destination for earlier edges.
+Reversing the list then permits chronological elimination.
+
+For the application, one still needs a process covering each nonzero
+term, the common edge and base prices, and a proof that the monomial
+sum covers the physical choices. The source acquisition sum must
+also be bounded by the formal marker price. The concrete schedule, slot covers, fresh and
 exit prices, incoming edge maxima, word counts and terminal guard
 bounds also remain to be supplied. None of these applications follows
 merely from the equality of the two moment calculations.
