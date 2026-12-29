@@ -113,7 +113,7 @@ theorem Inv.tip (inv : Inv b r M (.seek k) s c st cur)
     (lo : 412 ≤ k) (hk : k < 824) (room : c k < cap k) (hash : Hash) :
     ∃ v o, FixedSegment im hash (Eq v) s 1 o ∧ o ≤ 7 * c k + 93 ∧
       Inv b r M (.resume k) v (Function.update c k (c k + 1)) st cur ∧
-      o + mu r (.resume k) (Function.update c k (c k + 1)) st cur ≤ mu r (.seek k) c st cur ∧
+      o + mu r (.resume k) (Function.update c k (c k + 1)) st cur < mu r (.seek k) c st cur ∧
       1 + beta (Function.update c k (c k + 1)) = beta c := by
   have ports : TopHash.Ports s := by
     obtain ⟨a1, a2, a3, a4, a5⟩ := inv.ports

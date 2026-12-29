@@ -139,7 +139,7 @@ theorem Inv.live_exhaust (inv : Inv b r M (.seek j) s c st cur)
     (hn : n = 11 + 4 * (owed (st j) - pos r j (st j) (cur j))) :
     ∃ v o, Steps im s o o v ∧
       Inv b r M (.seek j) v c (Function.update st j (st j + 1)) (Function.update cur j 0) ∧
-      o + mu r (.seek j) c (Function.update st j (st j + 1)) (Function.update cur j 0) ≤
+      o + mu r (.seek j) c (Function.update st j (st j + 1)) (Function.update cur j 0) <
         mu r (.seek j) c st cur := by
   have ok := inv.joinOk j (by omega) hj (fun _ h => by cases h)
   obtain ⟨rc, _⟩ := ok.suspended live
@@ -207,7 +207,7 @@ theorem Inv.live_match (inv : Inv b r M (.seek j) s c st cur)
       Inv b r M (.resume j) v (Function.update c j (c j + 1)) st
         (Function.update cur j (u.getReg .x16)) ∧
       o + mu r (.resume j) (Function.update c j (c j + 1)) st
-        (Function.update cur j (u.getReg .x16)) ≤ mu r (.seek j) c st cur ∧
+        (Function.update cur j (u.getReg .x16)) < mu r (.seek j) c st cur ∧
       1 + beta (Function.update c j (c j + 1)) = beta c := by
   have ok := inv.joinOk j (by omega) hj (fun _ h => by cases h)
   obtain ⟨rc, _⟩ := ok.suspended live

@@ -209,7 +209,7 @@ theorem Inv.resume_exhaust (inv : Inv b r M (.resume k) s c st cur)
     (at24 : AtRange r t0 (k/2) (st (k/2)) 0) (hn : n = 11 + 4 * owed (st (k/2))) :
     ∃ v o, Steps im s o o v ∧
       Inv b r M (.seek (k/2)) v c (Function.update st (k/2) (st (k/2) + 1)) cur ∧
-      o + mu r (.seek (k/2)) c (Function.update st (k/2) (st (k/2) + 1)) cur ≤
+      o + mu r (.seek (k/2)) c (Function.update st (k/2) (st (k/2) + 1)) cur <
         mu r (.resume k) c st cur := by
   have k2 : 2 ≤ k := inv.range.2.2 k rfl
   have hk : k < 824 := inv.range.2.1

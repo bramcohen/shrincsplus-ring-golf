@@ -126,7 +126,7 @@ theorem Inv.resume_match (inv : Inv b r M (.resume k) s c st cur)
       Inv b r M (.resume (k/2)) v (Function.update c (k/2) (c (k/2) + 1)) st
         (Function.update cur (k/2) (u.getReg .x16)) ∧
       o + mu r (.resume (k/2)) (Function.update c (k/2) (c (k/2) + 1)) st
-        (Function.update cur (k/2) (u.getReg .x16)) ≤ mu r (.resume k) c st cur ∧
+        (Function.update cur (k/2) (u.getReg .x16)) < mu r (.resume k) c st cur ∧
       1 + beta (Function.update c (k/2) (c (k/2) + 1)) = beta c := by
   have k2 : 2 ≤ k := inv.range.2.2 k rfl
   have hk : k < 824 := inv.range.2.1
