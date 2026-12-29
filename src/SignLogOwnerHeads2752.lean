@@ -8,7 +8,7 @@ namespace Alias29.U2752.Signer.Scan.Stores.Owner.Heap
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.U2752.LogHeads (Valid Layout Cleared field slot)
+open Alias29.U2752.LogHeads (Valid Cleared field slot)
 open TopSeek (word)
 set_option autoImplicit false
 set_option maxRecDepth 16000
@@ -35,7 +35,7 @@ theorem Bounds.head_valid (b : Bounds h s i n) : Valid (headPtr s i) := by
   omega
 
 theorem Inventory.head_layout (inv : Inventory h s c) (root : s.getReg .x6 = 0x101040) :
-    Layout s (headPtr s 2) (headPtr s 3) := by
+    LogHeads.Layout s (headPtr s 2) (headPtr s 3) := by
   have size : 1 < h.count := by cases h <;> decide
   have ptr : field s (s.getReg .x6) 16 = 0x101080 := by
     rw [root]
