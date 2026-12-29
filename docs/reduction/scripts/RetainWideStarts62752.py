@@ -140,7 +140,7 @@ theorem checked_eq (F : Output → Nat) :
     value F (common config6 2) = value F checked := by
   rw [first_eq, firstRows_eq]
   change value F (band {u} 1 6 0 6 reduced) = _
-{proof}  simp only [checked, append_eq, {eqs}, Nat.add_assoc]
+{proof}  simp only [checked, append_eq, Nat.reduceAdd, {eqs}, Nat.add_assoc]
 
 end RetainPacked2752.Width{u}Q6
 """
