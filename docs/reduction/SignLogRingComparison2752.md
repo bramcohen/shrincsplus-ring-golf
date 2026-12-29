@@ -258,3 +258,14 @@ maximum 7. The guard alphabet gives bounds 11 and 13 at indices 44
 and 45, and bounds its remaining byte at index 46 by 22. Row 45 runs
 through serial 35, covering the sibling digit and the guard digit plus
 13. The comparison only uses the individual bounds.
+
+### From the copy to the seek
+
+The sibling copy at index i reads 8288 + 32i, which equals the address
+of row i+2. Its guard source is 8192. The label source is buffer 2 at
+the end of row 2, and its width is 8 times the owner count at every
+supported depth. Copy three lanes from each record. The label destinations
+lie in [0x44000, 0x48000) and the packer records in [0x70000, 0x80000).
+Menu clearing and tree installation preserve both intervals. Keep the
+actual copy results on the same executions used for the budget, since
+two existential prefixes alone would not identify the stored data.

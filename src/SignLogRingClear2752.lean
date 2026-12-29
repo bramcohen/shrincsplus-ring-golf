@@ -9,7 +9,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Stores.RingMeta (Ordinary item capAt)
 open Uniform2754.Calls (cap cost fixed Width exactCosts)
-open Alias29.U2752.SignerLog.Scan.TargetStages (metadata_run)
+open Alias29.U2752.SignerLog.Scan.TargetStages (Metadata metadata_run)
 open Alias29.U2752.SignerLog.Scan.TargetStages.RowWindow (Charge)
 set_option autoImplicit false
 set_option maxRecDepth 18000
@@ -36,13 +36,13 @@ private theorem caps (r : Ordinary s t) (h : Caps s) (j : Nat) (hj : j ≤ 45) :
   rw [r.saved j (by omega), item, Stores.RingMeta.packed, cap_byte, h j (by omega),
     BitVec.toNat_ofNat, Nat.mod_eq_of_lt bound]
 
-private theorem blocks_price (r : Ordinary s t) (h : Caps s) (k : Nat) (hk : k ≤ 44) :
+theorem blocks_price (r : Ordinary s t) (h : Caps s) (k : Nat) (hk : k ≤ 44) :
     blocks t d k = price d k := by
   induction k with
   | zero => rfl
   | succ k ih => rw [blocks, caps r h _ (by omega), price, ih (by omega)]
 
-private theorem initial (r : Ordinary s t) (state : s.getReg .x2 = 0x18d0)
+theorem initial (r : Ordinary s t) (state : s.getReg .x2 = 0x18d0)
     (ht : (s.getMem 4376).toNat = d) (lo : 4 ≤ d) (hi : d ≤ 6) :
     Start d 45 t := by
   have fresh := r.outside 4376 (by decide) (by decide) (.inl (by decide))
@@ -80,17 +80,15 @@ structure AtClear (d : ℕ) (s t : MachineState) : Prop extends MenuReady d s t 
 
 attribute [local irreducible] price
 
-theorem to_clear (h : Hash) (pc : s.pc = 0x69cc) (state : s.getReg .x2 = 0x18d0)
-    (ht : (s.getMem 4376).toNat = d) (lo : 4 ≤ d) (hi : d ≤ 6) (data : Caps s) :
-    ∃ t, Charge h s t (price d 44) 32853187 ∧ AtClear d s t := by
-  obtain ⟨v,k,pre⟩ := metadata_run pc h
+theorem after_rows {v u : MachineState} {k : ℕ} (h : Hash) (lo : 4 ≤ d) (hi : d ≤ 6)
+    (pre : Metadata h s v k) (rows : Charge h v u (price d 44) (allowance 44 (price d 44)))
+    (here : u.pc = pc 218) (out : Start d 1 u) (frame : Frame v u) :
+    ∃ t, Charge h s t (price d 44) 32853187 ∧ AtClear d s t ∧ Row2.Output u t d := by
   have r := pre.data
   have first : Charge h s v 0 k :=
     ⟨fun post ok => .steps pre.steps (.next ok),k,pre.prefixRun,by omega⟩
-  obtain ⟨u,rows,here,out,frame⟩ := descend h 44 (by decide) (initial r state ht lo hi) r.entry
   obtain ⟨work,aligned,bound⟩ := out.short
   obtain ⟨t,copy,result⟩ := Row2.LogCharge.copy_run h here out.state out.height lo hi work aligned bound
-  rw [blocks_price r data 44 le_rfl] at rows
   have path := (first.trans rows).trans copy
   rw [Nat.zero_add,Nat.add_zero] at path
   have budget : k + allowance 44 (price d 44) + (457+80*2^d) ≤ 32853187 := by
@@ -102,7 +100,7 @@ theorem to_clear (h : Hash) (pc : s.pc = 0x69cc) (state : s.getReg .x2 = 0x18d0)
   have low (a : Word) (la : 4192 ≤ a.toNat) (ua : a.toNat < 5552) :
       t.getMem a = v.getMem a :=
     (result.keep hi a (.inr (.inr (by omega)))).trans (frame a (by unfold Safe; omega))
-  refine ⟨t,path.weaken budget,⟨result.pc,result.state,?_,result.owners,?_,?_,?_,u,result⟩,?_,?_,?_⟩
+  refine ⟨t,path.weaken budget,⟨⟨result.pc,result.state,?_,result.owners,?_,?_,?_,u,result⟩,?_,?_,?_⟩,result⟩
   · rw [result.keep hi 4376 (Or.inr (Or.inr (by decide))), out.height]
   · intro a ha
     exact (result.keep hi a (.inl ha)).trans ((frame a (safe_retry ha)).trans (r.retry a ha))
@@ -127,6 +125,16 @@ theorem to_clear (h : Hash) (pc : s.pc = 0x69cc) (state : s.getReg .x2 = 0x18d0)
     · rintro rfl; exact absurd ha (by unfold InputStorage PathStorage Storage; decide)
     · unfold InputStorage PathStorage Storage at ha; omega
 
+theorem to_clear (h : Hash) (pc : s.pc = 0x69cc) (state : s.getReg .x2 = 0x18d0)
+    (ht : (s.getMem 4376).toNat = d) (lo : 4 ≤ d) (hi : d ≤ 6) (data : Caps s) :
+    ∃ t, Charge h s t (price d 44) 32853187 ∧ AtClear d s t := by
+  obtain ⟨v,k,pre⟩ := metadata_run pc h
+  have r := pre.data
+  obtain ⟨u,rows,here,out,frame⟩ := descend h 44 (by decide) (initial r state ht lo hi) r.entry
+  rw [blocks_price r data 44 le_rfl] at rows
+  obtain ⟨t,run,clear,_⟩ := after_rows h lo hi pre rows here out frame
+  exact ⟨t,run,clear⟩
+
 
 theorem ring_segment (h : Hash) (pc : s.pc = 0x69cc) (state : s.getReg .x2 = 0x18d0)
     (ht : (s.getMem 4376).toNat = d) (lo : 4 ≤ d) (hi : d ≤ 6) (data : Caps s) :
@@ -141,6 +149,7 @@ theorem ring_segment (h : Hash) (pc : s.pc = 0x69cc) (state : s.getReg .x2 = 0x1
 #print axioms safe_retry
 #print axioms copy_storage
 #print axioms price_bound
+#print axioms after_rows
 #print axioms to_clear
 #print axioms ring_segment
 end Alias29.U2752.Signer.Scan.RingRows.LogCharge
