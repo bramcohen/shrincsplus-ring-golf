@@ -28,17 +28,17 @@ theorem loaded_parent (h : Hash) (req : Request A old decoded p n b l r)
   obtain ⟨w,f,run,out⟩ := a.returned d
   exact ⟨u,s,t,z,v,y,x,m,w,f,k,first,bound,path.trans run.ring,loaded,d,a,out⟩
 
-def AfterParent (h : Hash) (l : Layer) (r : MachineState) (L : MachineState → Prop)
+def AfterParentSeek (h : Hash) (l : Layer) (r : MachineState) (L : MachineState → Prop)
     (price : Nat) (I : MachineState → Nat → Prop) (f : MachineState) (k : Nat) :=
   (k = price ∧ ∃ u s t z v y x m w, L u ∧ TwoTips h l r u s t z v y ∧
     PairEntry h l u y x m ∧ Returned h l r u m w f) ∨ I f k
 
-theorem include_parent (later : Search h p l (AfterParent h l r L price I)) :
-    Search h p l (AtPair h l r L (1 + price) (AfterParent h l r L price I)) := by
+theorem include_parent_seek (later : Search h p l (AfterParentSeek h l r L price I)) :
+    Search h p l (AtPair h l r L (1 + price) (AfterParentSeek h l r L price I)) := by
   intro m budget entry env
   rcases entry with ⟨rfl,u,s,t,z,v,y,x,loaded,d,a⟩|resume
   · obtain ⟨w,f,run,out⟩ := a.returned d
-    have after : AfterParent h l r L price I f price :=
+    have after : AfterParentSeek h l r L price I f price :=
       .inl ⟨rfl,u,s,t,z,v,y,x,m,w,loaded,d,a,out⟩
     have tr := out.transfer a d
     obtain ⟨q,k,left,path,lim,g,stop,more⟩ := later f price after (tr.env env)
@@ -51,13 +51,13 @@ theorem include_parent (later : Search h p l (AfterParent h l r L price I)) :
 theorem piece_parent {budget : Nat} (req : Request A old decoded p n b l r)
     (ok : ∀ q, A q → Safe q) (covers : ∀ q, CountCell q → A q)
     (tab : allCounts (Bitmap.mem old)) (leaves : Leaves h l r L leafPrice)
-    (later : Search h p l (AfterParent h l r L price I))
+    (later : Search h p l (AfterParentSeek h l r L price I))
     (fits : leafPrice + blocks l + blocks l + 1 + price + (LowerFrames.offers l).toNat ≤ budget) :
     PaidSign.Piece image h (Report A p l r) r budget :=
-  piece_pair req ok covers tab leaves (include_parent later) (by omega)
+  piece_pair req ok covers tab leaves (include_parent_seek later) (by omega)
 
 #print axioms loaded_parent
-#print axioms include_parent
+#print axioms include_parent_seek
 #print axioms piece_parent
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip
 
@@ -67,18 +67,18 @@ open Uniform2752.Digest (Mark Place)
 open Attached (Layer)
 open Attached.Route (Request)
 open Attached.Route.LowerCall (Search)
-open Attached.Route.LowerCall.Tip (AfterParent blocks include_parent)
+open Attached.Route.LowerCall.Tip (AfterParentSeek blocks include_parent_seek)
 set_option autoImplicit false
 
 theorem Searches.of_parent {h : Hash} {entry tree old : MachineState} {mark : Mark}
     {p : Place} {n b : Nat} {seek : Layer → Nat}
     (later : ∀ {d l s}, Request region old d p n b l s → Data entry tree s mark →
-      ∃ I, Search h p l (AfterParent h l s (Attached.Route.LowerCall.Loaded l h s) (seek l) I)) :
+      ∃ I, Search h p l (AfterParentSeek h l s (Attached.Route.LowerCall.Loaded l h s) (seek l) I)) :
     Searches h entry tree old mark p n b (fun l => blocks l + (1 + seek l)) := by
   apply Searches.of_pair
   intro d l s req data
   obtain ⟨I,search⟩ := later req data
-  exact ⟨_,include_parent search⟩
+  exact ⟨_,include_parent_seek search⟩
 
 theorem parent_price (seek : Layer → Nat) :
     lowerPrice (fun l => blocks l + (1 + seek l)) =
