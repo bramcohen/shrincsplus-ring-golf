@@ -1,0 +1,40 @@
+# Exact forward snapshots at load six
+
+[Replay](scripts/RetainExactSix2752.py) checks the three load-six prices in
+[the Walk bill](Uniform2754WorkerThreeWalkBill2752.md). Run it with
+`python3 -I -B docs/reduction/scripts/RetainExactSix2752.py`.
+The script uses the same digit and tariff functions as the forward model.
+It checks the arithmetic and supplies inputs for the Lean certificates.
+
+For all three widths the counts agree. A column includes the early count
+as part of its key. The last column of the table gives the largest bit
+length of a merged coefficient across the three widths.
+
+| Step | Ordinary | Fresh | Merged | Destinations | Bits |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 0 | 182 | 182 | 267 | 215 |
+| 2 | 1469 | 861 | 1582 | 1405 | 403 |
+| 3 | 12008 | 1435 | 3598 | 3558 | 610 |
+| 4 | 34096 | 1435 | 4345 | 4164 | 837 |
+| 5 | 40732 | 1435 | 4349 | 4168 | 1015 |
+| 6 | 40816 | 1435 | 4349 | 4168 | 1181 |
+
+Write D(b) for the product of stage denominators from b to the end.
+An ordinary row keeps its integer coefficient. A fresh row at b acquires
+the factor D(1)/D(b), an integer by construction. Thus after each step
+the coefficient represents a mass with denominator D(1)/D(b+1).
+Indeed, a new start has denominator one and the transition multiplies
+the common denominator by D(b)/D(b+1). Equal keys can be added before
+the transition because their outgoing coefficients are identical.
+
+At step seven charge the terminal tariff to all ordinary outputs and
+the final start scaled by D(1)/D(7). Multiply their sum by the width
+weight and divide by 2^192 D(1). Rounding upward once in billionths
+gives 218599, 13499 and 111 for widths 16, 32 and 64 respectively.
+
+For the certificate, sort destinations by total degree and then by
+state. Split the ordinary expansion at those boundaries and subdivide
+long lists further as needed. Concatenation preserves expansion and
+the sum against any test function, so the independent list checks
+compose without an extra rounding allowance. The width-16 replay checks
+the first two destination maps against the respective generators.
