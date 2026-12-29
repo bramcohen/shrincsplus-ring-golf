@@ -2435,6 +2435,7 @@ globs = [
   "HT3LiveBufferNat",
   "HT3LiveBufferRoundtrip",
   "HT3LiveBufferSpan",
+  "HT3LiveCompared256Span",
   "HT3LiveCrossLabelApart",
   "HT3LiveCrossLink",
   "HT3LiveCrossLinkApart",
