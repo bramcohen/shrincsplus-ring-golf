@@ -16,6 +16,16 @@ set_option maxHeartbeats 2000000
 def BootSpan (entry s : MachineState) : Prop :=
   ∀ x : Word, 0x70010 ≤ x.toNat → x.toNat < 0x710e0 → s.getMem x = entry.getMem x
 
+theorem BootSpan.pads {sk : SecretKey} {m : Message} {s : MachineState}
+    (span : BootSpan (tailEntry sk m) s) : PadZero s := by
+  intro x hx
+  have := hx.bounds
+  refine (span x (by omega) (by omega)).trans ?_
+  have base : dataBase (SignerLog.sub.image .sign) = 0xff6000 := SignerLog.base_eq
+  have len : (SignerLog.sub.image .sign).data.length = 40960 := Signer.data_length
+  exact ShrincsGolfCandidate.S2795.Machine.Base.initialState_sign_getMem_zero
+    SignerLog.sub (sk,m) x rfl rfl (by omega) (by rw [base]; omega) (by rw [base,len]; decide)
+
 /-- The memory facts of the five successive blocks after the top return. -/
 theorem BootSpan.after_top {entry tree copied split counted narrow boot : MachineState}
     {src : Nat → Word} {p : Alias29.Images.FieldTree.Node × Alias29.Images.FieldTree.Node}
@@ -49,6 +59,7 @@ theorem startup_eq_first {sk : SecretKey} {m : Message} {h : Hash}
     (by rw [eq]; exact ix) (by rw [eq]; exact paid)).1
   exact start.trans (congrArg firstScan eq)
 
+#print axioms BootSpan.pads
 #print axioms BootSpan.after_top
 #print axioms BootSpan.first
 #print axioms startup_eq_first

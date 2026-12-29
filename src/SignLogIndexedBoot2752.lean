@@ -35,15 +35,7 @@ theorem BootFrame.front
   obtain ⟨same,_⟩ := boot_before_scan d.pc (by omega)
   have frame : BootFrame (tailEntry sk m) tree h p (bootRun sk m h).1 := by rw [same]; exact d
   obtain ⟨l,r⟩ := Top.root_small h sk pair
-  have pads : PadZero (bootRun sk m h).1 := by
-    rw [same]
-    intro x hx
-    have := hx.bounds
-    refine (span x (by omega) (by omega)).trans ?_
-    have base : dataBase (SignerLog.sub.image .sign) = 0xff6000 := SignerLog.base_eq
-    have len : (SignerLog.sub.image .sign).data.length = 40960 := Signer.data_length
-    exact ShrincsGolfCandidate.S2795.Machine.Base.initialState_sign_getMem_zero
-      SignerLog.sub (sk,m) x rfl rfl (by omega) (by rw [base]; omega) (by rw [base,len]; decide)
+  have pads : PadZero (bootRun sk m h).1 := by rw [same]; exact span.pads
   exact indexed_start d.pc room safe frame.state frame.counter frame.paid
     ⟨frame.bitmap,logInv_nil frame.log⟩
     ⟨frame.saved,frame.table,frame.tokens.tokens,frame.path,frame.high,frame.seed,frame.counts,
