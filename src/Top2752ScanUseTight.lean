@@ -290,7 +290,7 @@ theorem use_tight (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412) :
         refine (SimRun.of_steps_val (es, out) st).conseq (by omega) ?_
         rintro u r cost ⟨rfl, rfl, rfl⟩ -
         exact ⟨⟨here, h.keep mem regs, grow, regsL, fun p _ => getMem_of_mem mem p,
-          fair_steps st⟩, le_rfl⟩
+          fair_steps st⟩, by simp⟩
       · have tr := turns_row (Ru := Ru) more
         rw [pairs_row le_rfl more]
         have ih' := ih (show turns Lu Ru (i + 1) 0 ≤ n by omega)
