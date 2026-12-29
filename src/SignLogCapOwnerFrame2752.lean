@@ -1,5 +1,5 @@
 import SignLogCapJunction2752
-import SignLogCapTraversal2752
+import SignLogCapOfferModels2752
 
 /-! See docs/reduction/SignLogCapOwnerFrame2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site

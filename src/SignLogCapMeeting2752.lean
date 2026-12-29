@@ -1,3 +1,4 @@
+import SignLogCapArrives2752
 import SignLogCapWalk2752
 
 /-! See docs/reduction/SignLogCapMeeting2752.md. -/
@@ -20,20 +21,6 @@ set_option maxHeartbeats 2200000
 variable {ι : Type} {l : Layer} {s t u : MachineState} {h : Hash} {p : Place}
     {c : Fin (newCT (parent l).idx)} {f : ι → Ans} {xs : List ι}
     {I : MachineState → ℕ → ℕ → Prop} {J : MachineState → List ι → Prop}
-
-def boundary (l : Layer) (s : MachineState) :=
-  s.pc = (parent l).pc 55 ∨ s.pc = (parent l).base
-
-def Arrives (h : Hash) (l : Layer) (s t : MachineState) : Prop :=
-  ∃ n, Prefix image h (boundary l) s t n
-
-theorem Arrives.unique (x : Arrives h l s t) (y : Arrives h l s u)
-    (a : boundary l t) (b : boundary l u) : t = u := by
-  obtain ⟨n,left⟩ := x
-  obtain ⟨m,right⟩ := y
-  have lrun := left.finish (Or.inl a) (Nat.le_max_left n m)
-  have rrun := right.finish (Or.inl b) (Nat.le_max_right n m)
-  exact congrArg Prod.fst (lrun.symm.trans rrun)
 
 def FirstSearch (h : Hash) (p : Place) (l : Layer)
     (I : MachineState → ℕ → ℕ → Prop) : Prop :=
