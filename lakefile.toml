@@ -2525,6 +2525,7 @@ globs = [
   "HT3LiveFourthSeekMode",
   "HT3LiveFourthSeekStart",
   "HT3LiveFourthSeekStep",
+  "HT3LiveFourthSiblingPersistent",
   "HT3LiveFourthSiblingRead",
   "HT3LiveFourthSiblingStart",
   "HT3LiveFourthStart257",
