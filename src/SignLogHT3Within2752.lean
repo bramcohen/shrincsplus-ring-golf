@@ -22,11 +22,11 @@ private theorem seek : CodeAt restricted 0x5a3c TopSeek.code :=
   restrict_code TopSeek.signer (by decide) (by decide)
 
 private theorem twins : CodeAt restricted 0x5c74 TopTwins.code :=
-  restrict_code (show CodeAt Signer.image 0x5c74 TopTwins.code from TopTwins.signer)
+  restrict_code (show CodeAt Signer.image 0x5c74 TopTwins.code from TopTwins.signerLegacy)
     (by decide) (by decide)
 
 private theorem tip : CodeAt restricted 0x5b40 TopHash.code :=
-  restrict_code (show CodeAt Signer.image 0x5b40 TopHash.code from TopHash.signer)
+  restrict_code (show CodeAt Signer.image 0x5b40 TopHash.code from TopHash.signerLegacy)
     (by decide) (by decide)
 
 variable {s : MachineState}
