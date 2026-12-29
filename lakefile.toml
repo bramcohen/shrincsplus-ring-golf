@@ -9924,6 +9924,7 @@ globs = [
   "Uniform2754ChainThreeNamedFar",
   "Uniform2754ChainThreeNamedLink",
   "Uniform2754ChainThreeNamedPoly",
+  "Uniform2754ChainThreeNamedSites",
   "Uniform2754ChainThreeOpening",
   "Uniform2754ChainThreeOuter",
   "Uniform2754ChainThreePack",
