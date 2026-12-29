@@ -4486,6 +4486,7 @@ globs = [
   "SignLogCapReenter2752",
   "SignLogCapRestore2752",
   "SignLogCapResume2752",
+  "SignLogCapRetain2752",
   "SignLogCapReturn2752",
   "SignLogCapRows2752",
   "SignLogCapScan2752",
