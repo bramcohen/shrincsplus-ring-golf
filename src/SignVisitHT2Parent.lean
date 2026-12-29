@@ -20,16 +20,16 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 300000
 attribute [local irreducible] SaltWire.index SaltWire.hide RingRows.price
 
-variable {input : ShrincsGolf.Input images2752.sizes .sign} {h : Hash}
+variable {input : ShrincsGolf.Input legacy2752.sizes .sign} {h : Hash}
   {old : MachineState} {mark : Mark} {p : Place} {n b : Nat} {st : St}
 
 /-- One block beyond the first matched pair. The new query can be
 read from the state at seek without the intermediate HASH registers. -/
-theorem to_ht2_parent (live : Live (initialState images2752 .sign input) h mark
-      (inv (initialState images2752 .sign input) h mark) (n+1) (b+1) st old)
+theorem to_ht2_parent (live : Live (initialState legacy2752 .sign input) h mark
+      (inv (initialState legacy2752 .sign input) h mark) (n+1) (b+1) st old)
     (select : Digest.select mark st.1
-      (h (SaltWire.index (initialState images2752 .sign input) h (2^25 - (n+1)))) = some p) :
-    let entry := initialState images2752 .sign input
+      (h (SaltWire.index (initialState legacy2752 .sign input) h (2^25 - (n+1)))) = some p) :
+    let entry := initialState legacy2752 .sign input
     ∃ tree d r u s t z v y x m w f k,
       Request region old d p n b .ht2 r ∧ Attached.Route.LowerCall.Loaded .ht2 h r u ∧
       TwoTips h .ht2 r u s t z v y ∧ PairEntry h .ht2 u y x m ∧

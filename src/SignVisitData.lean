@@ -39,14 +39,14 @@ theorem stable (entry : MachineState) (mark : Mark) :
   rintro m m' ⟨tree,choice,proof⟩ frame
   exact ⟨tree,choice,(SavedPath.stable tree).keep m m' proof frame⟩
 
-theorem of_rows {input : ShrincsGolf.Input images2752.sizes .sign}
-    (choice : Chosen (initialState images2752 .sign input) mark tree)
-    (counted : Counted (initialState images2752 .sign input) mark s)
+theorem of_rows {input : ShrincsGolf.Input legacy2752.sizes .sign}
+    (choice : Chosen (initialState legacy2752 .sign input) mark tree)
+    (counted : Counted (initialState legacy2752 .sign input) mark s)
     (counts : Counts.Done u s)
     (saved : ∀ i, 2 ≤ i → i < 824 → SaveTop.Saved (tree.setPC 0x1018) s (SaveTop.source tree) i)
     (row : Narrow.Done s t)
     (frame : ∀ x : Word, 0x10000 ≤ x.toNat → v.getMem x = t.getMem x) :
-    memory (initialState images2752 .sign input) mark (Bitmap.mem v) := by
+    memory (initialState legacy2752 .sign input) mark (Bitmap.mem v) := by
   have payload := counted.payload_after_rows row frame
   have high := payload_iff.mp payload
   refine ⟨⟨⟨tree,choice,SavedPath.projected.mpr ⟨?_,?_⟩⟩,
@@ -75,9 +75,9 @@ theorem failed (live : Live entry h mark (inv entry h mark) (n+1) (k+1) st s)
   · exact .inl (.inr (by omega))
   · exact .inr (.inr (.inr cnt))
 
-theorem setup {input : ShrincsGolf.Input images2752.sizes .sign}
-    (choice : Chosen (initialState images2752 .sign input) mark tree) (h : Hash) :
-    let z := initialState images2752 .sign input
+theorem setup {input : ShrincsGolf.Input legacy2752.sizes .sign}
+    (choice : Chosen (initialState legacy2752 .sign input) mark tree) (h : Hash) :
+    let z := initialState legacy2752 .sign input
     ∃ v j c, j ≤ 55507 ∧ c ≤ 55654 ∧
       Live z h mark (inv z h mark) (2^25) 26 ([],fun _ => 0) v ∧
       ∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel + j) (tree.setPC 0x1018)) =
@@ -92,15 +92,15 @@ theorem cost {Out : Type} {T : Tariff}
     {visit : SaltWire.Salt → BitVec 256 → Place → OracleComp HashSpec (Stage ⊕ Out)}
     {blocks : Nat}
     (sk : SecretKey) (m : Message) (h : Hash) (fee : T.skip = 1)
-    (treeRun : let z := initialState images2752 .sign (sk,m)
+    (treeRun : let z := initialState legacy2752 .sign (sk,m)
             ∀ u, Entry.Invocation sk m z u →
               Piece image h (fun t => t.pc = 0x1010 ∧ (t.getReg .x10 ≠ 0 → Chosen z mark t))
                 u blocks)
     (fits : blocks + 1 ≤ T.setup)
-    (paid : let z := initialState images2752 .sign (sk,m)
+    (paid : let z := initialState legacy2752 .sign (sk,m)
             PaidOnly z h mark (inv z h mark) (bridge2 T mark visit m z (SaltWire.hide z h))) :
-    let z := initialState images2752 .sign (sk,m)
-    (evalWithAnswerFn h (images2752.run .sign (sk,m))).compressions ≤
+    let z := initialState legacy2752 .sign (sk,m)
+    (evalWithAnswerFn h (legacy2752.run .sign (sk,m))).compressions ≤
       PaidSign.count z h (2^25) 26 (bridge2 T mark visit m z (SaltWire.hide z h)) := by
   apply PaidOnly.cost sk m h fee (records_withMemory _ _ _) _ paid
   refine Entry.startup sk m treeRun ?_ fits

@@ -82,11 +82,11 @@ def First (sk : SecretKey) (h : Hash) :=
   Loaded .sign h (sk.extractLsb' 128 128) 0x1010 0x18d0
 
 theorem invocation (inv : Signer.Entry.Invocation sk msg
-    (initialState images2752 .sign (sk,msg)) s) (h : Hash) :
+    (initialState legacy2752 .sign (sk,msg)) s) (h : Hash) :
     ∃ t i j, Runs .sign h s t i j 380724 ∧ i ≤ 31226465 ∧ j ≤ 89047877 ∧
       First sk h t := by
-  have reads : (readBuffer (initialState images2752 .sign (sk,msg)) 0 32,
-      readBuffer (initialState images2752 .sign (sk,msg)) 48 32) = (sk,msg) :=
+  have reads : (readBuffer (initialState legacy2752 .sign (sk,msg)) 0 32,
+      readBuffer (initialState legacy2752 .sign (sk,msg)) 48 32) = (sk,msg) :=
     (Signer.Entry.initial sk msg).inputs
   have key : readBuffer s 0 32 = sk := by
     rw [← (Prod.mk.inj reads).1]
@@ -96,7 +96,7 @@ theorem invocation (inv : Signer.Entry.Invocation sk msg
   exact ⟨t,i,j,r,a,b,done⟩
 
 theorem loaded_signer (sk : SecretKey) (msg : Message) (h : Hash) :
-    let s := initialState images2752 .sign (sk,msg)
+    let s := initialState legacy2752 .sign (sk,msg)
     ∃ t i j, Runs .sign h s t i j 380724 ∧ i ≤ 31226469 ∧ j ≤ 89047881 ∧
       First sk h t := by
   obtain ⟨start,inv⟩ := Signer.Entry.start sk msg
@@ -105,7 +105,7 @@ theorem loaded_signer (sk : SecretKey) (msg : Message) (h : Hash) :
     by omega,by omega,done⟩
 
 theorem tree (inv : Signer.Entry.Invocation sk msg
-    (initialState images2752 .sign (sk,msg)) s)
+    (initialState legacy2752 .sign (sk,msg)) s)
     (rest : ∀ t, First sk h t → Piece Signer.image h P t b) :
     Piece Signer.image h P s (380724 + b) := by
   obtain ⟨t,i,j,r,_,_,done⟩ := invocation inv h

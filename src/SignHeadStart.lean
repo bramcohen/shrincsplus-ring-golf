@@ -22,12 +22,12 @@ attribute [local irreducible] SaltWire.index SaltWire.hide RingRows.price
 
 variable {tree old : MachineState} {h : Hash} {S : OpenScan} {t : Top2752 S.toScan}
   {p : Place} {r : Nat} {seek : Layer → Nat}
-  {input : ShrincsGolf.Input images2752.sizes .sign}
+  {input : ShrincsGolf.Input legacy2752.sizes .sign}
 
 theorem start (roots : Roots tree (S.chosen t.out)) (state : tree.getReg .x2 = 0x18d0)
     (frame : ∀ a, StartupWord a ∨ (0x10000 ≤ a.toNat ∧ a.toNat < 0x40000) →
-      tree.getMem a = (initialState images2752 .sign input).getMem a) (h : Hash) :
-    let z := initialState images2752 .sign input
+      tree.getMem a = (initialState legacy2752 .sign input).getMem a) (h : Hash) :
+    let z := initialState legacy2752 .sign input
     ∃ v j c, j ≤ 55507 ∧ c ≤ 55654 ∧ SavedScan z tree v S t h (2^25) 26 ([],fun _ => 0) ∧
       FixedSegment image h (Eq v) (tree.setPC 0x1018) 1 55524 ∧
       ∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel + j) (tree.setPC 0x1018)) =
@@ -48,14 +48,14 @@ theorem start (roots : Roots tree (S.chosen t.out)) (state : tree.getReg .x2 = 0
 the paid visit through owner search or the earlier retry. -/
 theorem first (roots : Roots tree (S.chosen t.out)) (state : tree.getReg .x2 = 0x18d0)
     (frame : ∀ a, StartupWord a ∨ (0x10000 ≤ a.toNat ∧ a.toNat < 0x40000) →
-      tree.getMem a = (initialState images2752 .sign input).getMem a)
+      tree.getMem a = (initialState legacy2752 .sign input).getMem a)
     (blank : Blank tree) (limit : r < 2^25)
     (skip : ∀ i, i < r → Digest.select (TopTokens.mark (S.pair t.out)) []
-      (h (SaltWire.index (initialState images2752 .sign input) h i)) = none)
+      (h (SaltWire.index (initialState legacy2752 .sign input) h i)) = none)
     (hit : Digest.select (TopTokens.mark (S.pair t.out)) []
-      (h (SaltWire.index (initialState images2752 .sign input) h r)) = some p)
-    (rest : Remaining (initialState images2752 .sign input) tree S t h (2^25 - (r+1)) 25 [] p seek) :
-    let z := initialState images2752 .sign input
+      (h (SaltWire.index (initialState legacy2752 .sign input) h r)) = some p)
+    (rest : Remaining (initialState legacy2752 .sign input) tree S t h (2^25 - (r+1)) 25 [] p seek) :
+    let z := initialState legacy2752 .sign input
     let bound := r+2 + price p seek
     Piece image h (Endpoint h (tree.setPC 0x1018) bound
       (Receipt z tree S t h (2^25 - (r+1)) 25 [] p seek)) (tree.setPC 0x1018) bound := by

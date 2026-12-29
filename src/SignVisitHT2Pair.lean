@@ -25,7 +25,7 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 1500000
 attribute [local irreducible] SaltWire.index SaltWire.hide RingRows.price
 
-variable {input : ShrincsGolf.Input images2752.sizes .sign} {h : Hash}
+variable {input : ShrincsGolf.Input legacy2752.sizes .sign} {h : Hash}
   {old : MachineState} {mark : Mark} {p : Place} {n b : Nat} {st : St}
 
 /-- Count the issued one-block queries even when the segment budget
@@ -53,11 +53,11 @@ private theorem traced {s : MachineState} {post : MachineState → Prop}
 
 /-- One block for the salt, none for the opening, 570411 for
 the leaf builder and two for each HT2 tip. -/
-theorem to_ht2_pair_exact (live : Live (initialState images2752 .sign input) h mark
-      (inv (initialState images2752 .sign input) h mark) (n+1) (b+1) st old)
+theorem to_ht2_pair_exact (live : Live (initialState legacy2752 .sign input) h mark
+      (inv (initialState legacy2752 .sign input) h mark) (n+1) (b+1) st old)
     (select : Digest.select mark st.1
-      (h (SaltWire.index (initialState images2752 .sign input) h (2^25 - (n+1)))) = some p) :
-    let entry := initialState images2752 .sign input
+      (h (SaltWire.index (initialState legacy2752 .sign input) h (2^25 - (n+1)))) = some p) :
+    let entry := initialState legacy2752 .sign input
     let a := h (SaltWire.index entry h (2^25 - (n+1)))
     ∃ tree paid d r u s t z v y x m i c,
       Run h old paid 1 ∧ Paying old paid (2^25 - (n+1)) a p ∧
@@ -104,11 +104,11 @@ theorem to_ht2_pair_exact (live : Live (initialState images2752 .sign input) h m
     omega
   · exact (pair.index tips).trans (top.index.trans (HT3.Opening.tree_arg attached.coords))
 
-theorem to_ht2_pair (live : Live (initialState images2752 .sign input) h mark
-      (inv (initialState images2752 .sign input) h mark) (n+1) (b+1) st old)
+theorem to_ht2_pair (live : Live (initialState legacy2752 .sign input) h mark
+      (inv (initialState legacy2752 .sign input) h mark) (n+1) (b+1) st old)
     (select : Digest.select mark st.1
-      (h (SaltWire.index (initialState images2752 .sign input) h (2^25 - (n+1)))) = some p) :
-    let entry := initialState images2752 .sign input
+      (h (SaltWire.index (initialState legacy2752 .sign input) h (2^25 - (n+1)))) = some p) :
+    let entry := initialState legacy2752 .sign input
     let a := h (SaltWire.index entry h (2^25 - (n+1)))
     ∃ tree paid d r u s t z v y x m k,
       Run h old paid 1 ∧ Paying old paid (2^25 - (n+1)) a p ∧

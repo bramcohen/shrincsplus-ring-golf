@@ -36,12 +36,12 @@ structure Chosen (entry : MachineState) (mark : Mark) (s : MachineState) : Prop 
   frame : ∀ a, StartupWord a ∨ (0x10000 ≤ a.toNat ∧ a.toNat < 0x40000) →
     s.getMem a = entry.getMem a
 
-private theorem initial_empty (input : ShrincsGolf.Input images2752.sizes .sign)
+private theorem initial_empty (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (a : Word) (lo : 0x10000 ≤ a.toNat) (hi : a.toNat < 0x40000) :
-    (initialState images2752 .sign input).getMem a = 0 := by
-  have base : dataBase (images2752.image .sign) = 0xff6000 := base_eq
-  have len : (images2752.image .sign).data.length = 40960 := data_length
-  exact initialState_sign_getMem_zero images2752 input a rfl rfl (by omega)
+    (initialState legacy2752 .sign input).getMem a = 0 := by
+  have base : dataBase (legacy2752.image .sign) = 0xff6000 := base_eq
+  have len : (legacy2752.image .sign).data.length = 40960 := data_length
+  exact initialState_sign_getMem_zero legacy2752 input a rfl rfl (by omega)
     (by rw [base]; omega) (by rw [base,len]; decide)
 
 private theorem disjoint {a : Word} (hp : StartupWord a) :
@@ -71,12 +71,12 @@ theorem saved_preserve {src : Nat → Word} {u : MachineState} {i : Nat}
 /-- Complete path from the selected branch destination to the return
 of the second count call. Keep both tables and the zero
 padding used to narrow the row for HT3, and the relocated heap. -/
-theorem Chosen.run_counts_high {input : ShrincsGolf.Input images2752.sizes .sign}
-    (d : Chosen (initialState images2752 .sign input) mark s) :
+theorem Chosen.run_counts_high {input : ShrincsGolf.Input legacy2752.sizes .sign}
+    (d : Chosen (initialState legacy2752 .sign input) mark s) :
     ∃ u j c, j ≤ 51860 ∧ c ≤ 51878 ∧ Steps image (s.setPC 0x1018) j c u ∧
       (∃ start, Counts.Done start u) ∧
       (∀ i, 2 ≤ i → i < 824 → SaveTop.Saved (s.setPC 0x1018) u (SaveTop.source s) i) ∧
-      Counted (initialState images2752 .sign input) mark u ∧
+      Counted (initialState legacy2752 .sign input) mark u ∧
       ∀ a : Word, 0x58000 ≤ a.toNat → u.getMem a = s.getMem a := by
   have tree := SaveTop.selected d.bounds
   have tree' : SaveTop.Selected (s.setPC 0x1018) (SaveTop.source s) :=
@@ -115,31 +115,31 @@ theorem Chosen.run_counts_high {input : ShrincsGolf.Input images2752.sizes .sign
     exact (out.frame a (by omega)).trans
       ((splitDone.frame a (by omega)).trans (done.frame a (by omega)))
 
-theorem Chosen.run_counts {input : ShrincsGolf.Input images2752.sizes .sign}
-    (d : Chosen (initialState images2752 .sign input) mark s) :
+theorem Chosen.run_counts {input : ShrincsGolf.Input legacy2752.sizes .sign}
+    (d : Chosen (initialState legacy2752 .sign input) mark s) :
     ∃ u j c, j ≤ 51860 ∧ c ≤ 51878 ∧ Steps image (s.setPC 0x1018) j c u ∧
       (∃ start, Counts.Done start u) ∧
       (∀ i, 2 ≤ i → i < 824 → SaveTop.Saved (s.setPC 0x1018) u (SaveTop.source s) i) ∧
-      Counted (initialState images2752 .sign input) mark u := by
+      Counted (initialState legacy2752 .sign input) mark u := by
   obtain ⟨u,j,c,hj,hc,run,counts,saved,counted,_⟩ := d.run_counts_high
   exact ⟨u,j,c,hj,hc,run,counts,saved,counted⟩
 
 /-- Complete path from the selected branch destination to the return
 of the second count call. Keep the width-54 count table as well as the scan inputs. -/
-theorem Chosen.run_table {input : ShrincsGolf.Input images2752.sizes .sign}
-    (d : Chosen (initialState images2752 .sign input) mark s) :
+theorem Chosen.run_table {input : ShrincsGolf.Input legacy2752.sizes .sign}
+    (d : Chosen (initialState legacy2752 .sign input) mark s) :
     ∃ u j c, j ≤ 51860 ∧ c ≤ 51878 ∧ Steps image (s.setPC 0x1018) j c u ∧
       Alias29.Images.Dp.DpInMem u 0x28000 54 435 ∧
-      Counted (initialState images2752 .sign input) mark u := by
+      Counted (initialState legacy2752 .sign input) mark u := by
   obtain ⟨u,j,c,hj,hc,r,⟨_,done⟩,_,counted⟩ := d.run_counts
   exact ⟨u,j,c,hj,hc,r,done.ht0,counted⟩
 
 /-- Complete path from the selected branch destination to the return
 of the second count call. No query occurs in this interval. -/
-theorem Chosen.run {input : ShrincsGolf.Input images2752.sizes .sign}
-    (d : Chosen (initialState images2752 .sign input) mark s) :
+theorem Chosen.run {input : ShrincsGolf.Input legacy2752.sizes .sign}
+    (d : Chosen (initialState legacy2752 .sign input) mark s) :
     ∃ u j c, j ≤ 51860 ∧ c ≤ 51878 ∧ Steps image (s.setPC 0x1018) j c u ∧
-      Counted (initialState images2752 .sign input) mark u := by
+      Counted (initialState legacy2752 .sign input) mark u := by
   obtain ⟨u,j,c,hj,hc,r,_,counted⟩ := d.run_table
   exact ⟨u,j,c,hj,hc,r,counted⟩
 
@@ -151,9 +151,9 @@ theorem Chosen.run {input : ShrincsGolf.Input images2752.sizes .sign}
 /-- From the selected branch to the first scan, including narrowing,
 seed hashing and the header reload. The resource bounds include the
 HASH instruction, and all fuel remaining at scan entry is arbitrary. -/
-theorem Chosen.execute {input : ShrincsGolf.Input images2752.sizes .sign}
-    (d : Chosen (initialState images2752 .sign input) mark s) (h : Hash) :
-    let z := initialState images2752 .sign input
+theorem Chosen.execute {input : ShrincsGolf.Input legacy2752.sizes .sign}
+    (d : Chosen (initialState legacy2752 .sign input) mark s) (h : Hash) :
+    let z := initialState legacy2752 .sign input
     ∃ v j c, j ≤ 55507 ∧ c ≤ 55654 ∧
       Live z h mark (savedHistory z h) (2^25) 26 ([],fun _ => 0) v ∧
       ∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel + j) (s.setPC 0x1018)) =
@@ -173,15 +173,15 @@ theorem Chosen.cost {Out : Type} {T : Tariff}
     {visit : SaltWire.Salt → BitVec 256 → Place → OracleComp HashSpec (Stage ⊕ Out)}
     {blocks : Nat}
     (sk : SecretKey) (m : Message) (h : Hash) (fee : T.skip = 1)
-    (tree : let z := initialState images2752 .sign (sk,m)
+    (tree : let z := initialState legacy2752 .sign (sk,m)
             ∀ u, Entry.Invocation sk m z u →
               Piece image h (fun t => t.pc = 0x1010 ∧ (t.getReg .x10 ≠ 0 → Chosen z mark t))
                 u blocks)
     (fits : blocks + 1 ≤ T.setup)
-    (paid : let z := initialState images2752 .sign (sk,m)
+    (paid : let z := initialState legacy2752 .sign (sk,m)
             PaidOnly z h mark (savedHistory z h) (bridge2 T mark visit m z (SaltWire.hide z h))) :
-    let z := initialState images2752 .sign (sk,m)
-    (evalWithAnswerFn h (images2752.run .sign (sk,m))).compressions ≤
+    let z := initialState legacy2752 .sign (sk,m)
+    (evalWithAnswerFn h (legacy2752.run .sign (sk,m))).compressions ≤
       count z h (2^25) 26 (bridge2 T mark visit m z (SaltWire.hide z h)) := by
   apply Counted.cost sk m h fee tree _ fits paid
   intro t _ _ chosen
