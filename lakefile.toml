@@ -6013,6 +6013,7 @@ globs = [
   "Uniform2752InteriorFoldNearXGlue",
   "Uniform2752InteriorFoldRecur",
   "Uniform2752InteriorFoldRootDeduct",
+  "Uniform2752InteriorFoldRootElim",
   "Uniform2752InteriorFoldRoute",
   "Uniform2752InteriorFoldRows",
   "Uniform2752InteriorFoldSpill",
