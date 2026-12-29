@@ -5980,6 +5980,7 @@ globs = [
   "Uniform2752InteriorFoldCover",
   "Uniform2752InteriorFoldCoverage",
   "Uniform2752InteriorFoldDom",
+  "Uniform2752InteriorFoldGuardMask",
   "Uniform2752InteriorFoldHelpers",
   "Uniform2752InteriorFoldJoint",
   "Uniform2752InteriorFoldLaw",
