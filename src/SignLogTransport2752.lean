@@ -6,7 +6,7 @@ Transport of loaded-code facts from the installed signer to the redesign's sign 
 (`docs/reduction/FSOwnerImage2752.md` §1: "for an unchanged interval prove equal fetched
 instructions and translate the step induction up to its first exit").
 
-* `Clear pc` : the word index of `pc` is below 7964 and not among the 54 changed words.
+* `Clear pc` : the word index of `pc` is below 7964 and not among the changed words.
 * `fetch_eq` : at a clear `pc` (or any misaligned or low `pc`), both images fetch the same.
 * `codeAt` : `CodeAt Signer.image pc code` with every word of the window clear gives
   `CodeAt SignerLog.image pc code`.

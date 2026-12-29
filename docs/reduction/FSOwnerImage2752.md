@@ -224,8 +224,9 @@ Otherwise it reloads the saved values and enters the next scan.
 These cases also explain why an unconditional next-state lemma
 at 0x1450 would be false.
 
-[Scan.retry_segment'](../../src/SignLogJoin2752.lean) checks the
-retry join on `SignerLog.image` with zero HASH blocks. The ordinary
+The following bounds describe the historical 26-slot image.
+In `SignLogJoin2752.lean` at b27d74cd46, `Scan.retry_segment'` checks
+the retry join with zero HASH blocks. The ordinary
 cycle bounds from 0x1450 are 6 when the paid slots run out,
 35 when there is a slot but no salt left, and 32 on a live resume.
 The first case needs no saved salt index. Only the live case needs

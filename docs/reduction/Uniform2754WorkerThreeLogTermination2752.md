@@ -122,7 +122,7 @@ two saved counters, x2, the updated history of length j+1, and
 the saved message, seed, marks and tables needed on continuation.
 This cut follows the history update even on the last payment.
 
-Replace the retry split in [SignLogJoin](../../src/SignLogJoin2752.lean).
+Replace the historical 26-slot retry split in `SignLogJoin2752.lean` at b27d74cd46.
 Write i′ = i+1 and j′ = j+1.
 
 | Condition | From 1450 through the final branch | Endpoint |
