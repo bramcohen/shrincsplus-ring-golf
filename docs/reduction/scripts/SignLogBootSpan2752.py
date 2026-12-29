@@ -11,6 +11,9 @@ def check(src):
     old = read((src / 'SignImage2752.lean').read_text())
     body = set(range(0x1018, 0x11a4, 4))
     helper = set(range(0x1460, 0x1564, 4))
+    assert max(0x58000, 163440, 0x18f0, 4160) <= 0x70678
+    assert 0x70000 + 69*24 == 0x70678
+    assert 0x70678 + (144-69)*24 == 0x70d80 < 0x710e0
     calls = []
     for p in sorted(body | helper):
         j = (p-4096)//4

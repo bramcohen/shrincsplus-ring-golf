@@ -80,11 +80,17 @@ theorem common_seed (z : MachineState) : common (seed z) := by
   change (2 : Word) ≠ 3
   decide
 
+def BootSpan (s t : MachineState) :=
+  ∀ x : Word, 0x70678 ≤ x.toNat → x.toNat < 0x710e0 → t.getMem x = s.getMem x
+
+theorem BootSpan.path (span : BootSpan s z) : PathWire.Span s z :=
+  fun x lo hi => span x (by omega) hi
+
 theorem counted_span (d : Counted z mark s) (initial : BeforeSeed z z)
     (zero : s.getMem LOG = 0) (saved : SavedPath.Data tree s)
-    (path : PathWire.Span z s) (h : Hash) :
+    (path : BootSpan z s) (h : Hash) :
     ∃ u, Prefix image h either s u 3619 ∧ TracePrefix h either s u 3619 [seed z] ∧
-      FirstResume z h mark u ∧ PathWire.Span z (firstScan u) ∧
+      FirstResume z h mark u ∧ BootSpan z (firstScan u) ∧
       Live' z h mark (scanMemoryPlus z h tree) (2^25) 26 initialTape (firstScan u) := by
   obtain ⟨t,run,pc,state,keep⟩ := BootNarrow.run d.pc
   have base := state.trans d.state
