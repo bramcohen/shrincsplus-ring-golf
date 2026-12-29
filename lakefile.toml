@@ -7312,6 +7312,7 @@ globs = [
   "Uniform2752LargeSweepExpansion",
   "Uniform2752LargeSweepFibers",
   "Uniform2752LargeSweepFlat",
+  "Uniform2752LargeSweepFrame",
   "Uniform2752LargeSweepFresh",
   "Uniform2752LargeSweepGate",
   "Uniform2752LargeSweepGroup",
