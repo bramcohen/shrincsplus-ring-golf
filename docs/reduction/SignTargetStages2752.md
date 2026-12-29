@@ -146,3 +146,27 @@ outcomes preserve both the reported first failure and the continuation
 at the pair cut. The tariff depends only on the selection and the
 history. Consequently transferring the original stage tasks requires
 the range conditions only at selected live entries.
+
+### Packet cases
+
+The permission check for a single block separates common packets
+(PRF and chains), judge draws, lower tree hashes and owner hashes.
+The lower tree number comes from word 1. For the owner use the packed
+position from the high 56 bits of word 0 on ring calls, the low 48 bits
+of word 1 on owner root calls and all of word 1 on owner merges.
+A ring call that has no row still passes. No converse requiring a
+ring row for every such call is needed.
+
+The following sites were observed in a local run with retries forced
+after each of the four stages, followed by a successful visit. They
+identify the instruction locations to check. The list does not prove
+reachability or completeness for other runs.
+
+| Calls | HASH program counters (hex) |
+|---|---|
+| Judge | 2130, 268c, 2c54, 31b0 |
+| HT0 | 3ad0, 3b14, 3e88, 407c |
+| HT1 | 45a4, 45e4, 4628, 49a0, 4ba8 |
+| HT2 | 50a8, 50e8, 512c, 54a4, 5698 |
+| Ring | 6b54, 6c04, 6c68, 70a4, 7110 |
+| Owner root and merges | 6fbc, 7934, 8118 |

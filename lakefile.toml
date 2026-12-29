@@ -4688,6 +4688,7 @@ globs = [
   "SignPrefixOpeningFrame",
   "SignReject",
   "SignRejectRetry",
+  "SignRestrictedPackets2752",
   "SignRestrictedPaid2752",
   "SignRestrictedSame2752",
   "SignRestrictedSites2752",
