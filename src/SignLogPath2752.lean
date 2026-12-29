@@ -1,5 +1,7 @@
 import SignLogPathWindow2752
 import SignLogLowerFrame2752
+import SignLogUntilPrefix2752
+import SignLogSegments2752
 
 /-! See docs/reduction/SignLogPath2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.PathWindow
@@ -27,8 +29,9 @@ private theorem taken (s : MachineState) (r : Reg) (ne : s.getReg .x10 ≠ s.get
   rw [classify_sound (m := .branch .ne .x10 r 8) rfl, Micro.exec]
   simp only [CmpOp.eval,bne_iff_ne,if_pos ne]
 
-theorem selected (pc : s.pc = resultPC l) (hit : s.getReg .x10 = 1) :
-    Steps image s 3 3 (out s (pathPC l)) := by
+theorem selected_both (h : Hash) (pc : s.pc = resultPC l) (hit : s.getReg .x10 = 1) :
+    Steps image s 3 3 (out s (pathPC l)) ∧
+      TargetStages.Issue.Prefix image h (TargetStages.stop l) s (out s (pathPC l)) 3 := by
   let u := out s (callPC l + 8)
   let v := out s (callPC l + 16)
   have code := loaded l
@@ -48,7 +51,25 @@ theorem selected (pc : s.pc = resultPC l) (hit : s.getReg .x10 = 1) :
   have jump : ordinaryStep v (.base (.BNE .x10 .x0 8)) = some (out s (pathPC l)) := by
     rw [taken v .x0 (by change s.getReg .x10 ≠ 0; rw [hit]; decide)]
     cases l <;> rfl
-  exact .step first load (.step test skip (.step zero jump (.refl _)))
+  refine ⟨.step first load (.step test skip (.step zero jump (.refl _))),?_⟩
+  have a : ¬ TargetStages.stop l s := by
+    unfold TargetStages.stop
+    rw [pc]
+    cases l <;> decide
+  have b : ¬ TargetStages.stop l u := by
+    unfold TargetStages.stop
+    rw [show u.pc = callPC l + 8 from rfl]
+    cases l <;> decide
+  have c : ¬ TargetStages.stop l v := by
+    unfold TargetStages.stop
+    rw [show v.pc = callPC l + 16 from rfl]
+    cases l <;> decide
+  exact ((TargetStages.Issue.Prefix.ordinary (h := h) a first load).trans
+    (.ordinary b test skip)).trans (.ordinary c zero jump)
+
+theorem selected (pc : s.pc = resultPC l) (hit : s.getReg .x10 = 1) :
+    Steps image s 3 3 (out s (pathPC l)) :=
+  (selected_both (fun _ => 0) pc hit).1
 
 theorem after_dispatch (a : Inputs l r k p s) (pc : s.pc = resultPC l)
     (hit : s.getReg .x10 = 1) :

@@ -84,7 +84,7 @@ theorem fetched (ok : ws.all (valid test)) (here : inside ws s.pc)
       exact pass
   next => cases old
 
-private theorem move {m : Micro} (ok : allowed ws s.pc m) (step : m.exec s = some t) :
+theorem move {m : Micro} (ok : allowed ws s.pc m) (step : m.exec s = some t) :
     inside ws t.pc := by
   cases m <;> simp only [allowed,Bool.and_eq_true] at ok <;>
     simp only [Micro.exec,Option.some.injEq] at step
