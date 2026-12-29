@@ -4840,6 +4840,7 @@ globs = [
   "SignTailTopQuotient",
   "SignTailTopSource",
   "SignTargetRegions2752",
+  "SignTargetReplay2752",
   "SignTargetStages2752",
   "SignTopDecodedLimit",
   "SignTopDigest",
