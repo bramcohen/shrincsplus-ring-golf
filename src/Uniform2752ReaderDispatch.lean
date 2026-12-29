@@ -1,5 +1,4 @@
 import Uniform2752ReaderHits
-import Uniform2752ReaderQuotes
 import Uniform2752ReaderFee
 
 /-! Nonlinked actions and their actual first-read prices. Each of

@@ -77,13 +77,13 @@ first. Checking both witnesses against the final history without the
 second restriction would allow the wrong order.
 
 Each saved read fixes the successor address through its response.
-The [first index](../../src/Uniform2752ReaderFirstIndex.lean) is
+The [first index](../../src/Uniform2752ReaderRoute.lean) is
 unique because the address stays cached. If two charged terminals
 share a predecessor, iterating the successor index by the shorter
 distance reaches a charged terminal. If the distances differ, that
 same index is a zero-cost intermediate step on the longer chain,
 a contradiction. At equal distances the terminals coincide. Thus
-the [prefix argument](../../src/Uniform2752ReaderForward.lean)
+the [prefix argument](../../src/Uniform2752ReaderRoute.lean)
 never spends a saved tick twice.
 
 ## Finite check of chronological order
