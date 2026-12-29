@@ -4429,6 +4429,7 @@ globs = [
   "SignLogStep2752",
   "SignLogToHT22752",
   "SignLogTopBatchCode",
+  "SignLogTopCallCode",
   "SignLogTopEnterCode",
   "SignLogTopExitCode",
   "SignLogTopHashCode",
