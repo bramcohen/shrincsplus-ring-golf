@@ -89,9 +89,13 @@ def discounted(age, x, triple):
 def direct(triple):
     # Scan all residues, grouped by the list of incident intervals.
     ps = patterns(triple)
-    arcs = sorted(set(v for P in ps for v in P))
     if triple:
         assert len(ps) == 3
+    return scan(ps, lambda i, x: discounted(i, x, triple))
+
+
+def scan(ps, discount):
+    arcs = sorted(set(v for P in ps for v in P))
     costs = [Q(0)] * 20
     for n in range(10, 17):
         bypoint = [0] * MOD
@@ -100,7 +104,7 @@ def direct(triple):
             d = n - i - 1
             if d > 10:
                 continue
-            value[j] = ((1 << (11 - d)) - 1) * discounted(i, x, triple)
+            value[j] = ((1 << (11 - d)) - 1) * discount(i, x)
             for z in reaches(i, x, n):
                 bypoint[z % MOD] |= 1 << j
         if not value:

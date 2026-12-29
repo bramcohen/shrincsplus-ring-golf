@@ -1440,3 +1440,8 @@ lines = ["101 proof modules, bytes 1790313"]
 note = "D1Book2752.md"
 # Each job checks its totals before printing one line with a variable CPU time.
 line_count = 49
+
+[CompleteBand2752]
+note = "CompleteBand2752.md"
+args = ["22"]
+lines = ["load 22 36538353 37935237 1396884"]
