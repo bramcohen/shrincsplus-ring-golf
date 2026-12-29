@@ -162,8 +162,16 @@ Do **not** equate `RunReach`, the count-only `GiveUpJob.Reach` and `CandidateJob
 * **E route, reached classes:** `RunReach` / `RunCovers` with `base = G`,
   `foot p t = G ∪ ⋃_{t ≤ k ≤ 3} J_k(p)` and `full p = foot p 0`. `outside_fail` and `outside_full`
   are GR §2. `fresh_visit` is RowsCover2752 (§3). `ready` is `ReadyPhys`. `RunReach` provides the
-  addresses and `RunCovers` accepts `jobPhys`. But `keepRun`, `RunJob` and `Gate` still use
-  `Digest.select` / `job`, so the E route needs selector-specific `keep`, rates and moves (GR §7
-  caveat). These are not yet in Lean.
+  addresses and `RunCovers` accepts `jobPhys`.
+  [Uniform2752SelectorReads](../../src/Uniform2752SelectorReads.lean) takes any job `J`,
+  so `SelectorReads.keep` uses that job's selector on the new digest. Given
+  `TableReach` for the visit and `PrefixReads` on the selected run, `move_eq`
+  preserves the actual skip or retry, including the recorded stage, under agreement on
+  the new lock and visible tape. `refresh_eq` equates the selectively repainted
+  attempt to the comparison frame. `RunReach.toTable` and `prefixReads_of_visit`
+  give the two read premises from the stronger address and message bounds.
+  The image-specific read premises remain open. `RunJob` and `Gate` still use
+  `Digest.select` / `job`. The E route still needs readiness transfer, rates and
+  the full moves argument (GR §7 caveat).
 * **B route, whole footprint:** the literal `CandidateJob` with lock `G ∪ {seed} ∪ ⋃ U(q)`, plus
   GR §6's implication that exact-log exhaustion implies comparison exhaustion pointwise.
