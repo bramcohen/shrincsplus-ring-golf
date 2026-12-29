@@ -4384,6 +4384,7 @@ globs = [
   "SignLoadedInsert",
   "SignLoadedTip",
   "SignLoadedVisits",
+  "SignLogAdmission2752",
   "SignLogAgree2752",
   "SignLogAppend2752",
   "SignLogAttached2752",
