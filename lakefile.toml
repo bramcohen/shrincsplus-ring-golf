@@ -2588,6 +2588,7 @@ globs = [
   "HT3LiveLeftComparedWaiting",
   "HT3LiveMatchedInsertedTree",
   "HT3LiveMatchedScanTree",
+  "HT3LiveNextGroupSteps",
   "HT3LiveOpenEndBound",
   "HT3LiveOpenFinish",
   "HT3LivePairFreshSeg",
