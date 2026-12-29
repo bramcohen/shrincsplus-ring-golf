@@ -6018,6 +6018,7 @@ globs = [
   "Uniform2752ImageLiveInstance",
   "Uniform2752InteriorBandAgeSum",
   "Uniform2752InteriorBandArcs",
+  "Uniform2752InteriorBandAssembly",
   "Uniform2752InteriorBandBins",
   "Uniform2752InteriorBandBudget",
   "Uniform2752InteriorBandChoices",
