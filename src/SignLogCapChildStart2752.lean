@@ -60,8 +60,8 @@ theorem Inserted.pick (ins : Inserted (.owner l) s t d)
     ins.keepChild node q (fun e => by rw [e] at low; omega) away
   have cur : v.getReg .x4 = (Site.owner l).childFrame b :=
     (ins.regs .x4 (by decide)).trans node
-  have par : field v 20 = 0x101040 := by
-    rw [field,cur,word_eq_getWord32 (child_span (Site.owner l) b).1]
+  have par : TopSeek.field v 20 = 0x101040 := by
+    rw [TopSeek.field,cur,word_eq_getWord32 (child_span (Site.owner l) b).1]
     unfold Append.parent Append.pointer at near
     rw [node] at near
     rw [WordMem.getWord32_eq] at near ⊢
@@ -69,8 +69,8 @@ theorem Inserted.pick (ins : Inserted (.owner l) s t d)
     exact near.trans root
   have r : (raised v).getReg .x4 = 0x101040 := par
   have same (off : Nat) (ok : off = 16 ∨ off = 24 ∨ off = 28) :
-      field (raised v) off = word s 0x101040 off := by
-    rw [field,r]
+      TopSeek.field (raised v) off = word s 0x101040 off := by
+    rw [TopSeek.field,r]
     unfold word
     rw [ins.keepChild node _
       (by intro eq; rw [← eq] at lo; rcases ok with rfl|rfl|rfl <;> exact absurd lo (by decide))

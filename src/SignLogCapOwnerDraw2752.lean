@@ -46,7 +46,7 @@ theorem Fresh.ownerSweep (fresh : Fresh (.owner l) s b y ps d xs)
     (pre : Prefix image h ownerStop u s n) (budgetOk : n+15+38*xs.length+(18+reserve) ≤ budget)
     (refusals : pad s = pad u) (credit : slots s = slots u)
     (start : Control l p c (raised s)) (ctx : Context p a sa (raised s))
-    (partners : Partners p a (raised s) b ps) (small : (field (raised s) 24).toNat+1 < 2^32)
+    (partners : Partners p a (raised s) b ps) (small : (TopSeek.field (raised s) 24).toNat+1 < 2^32)
     (finish : ∀ v m t i, Prefix image h ownerStop v t i → i+reserve ≤ m →
       pad t = pad v → slots t = slots v → Boundary (.owner l) (raised s) t →
       Control l p c t → Fixed (raised s) t → P (v,m)) :

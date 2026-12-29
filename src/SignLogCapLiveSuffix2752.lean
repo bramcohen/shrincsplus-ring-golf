@@ -16,7 +16,7 @@ variable {z : Site} {s t : MachineState} {ps : List Word} {d q : Word}
     {x y : RowLabel} {xs : List RowLabel} {b : Bool}
 
 def source (s : MachineState) :=
-  TopSeek.first s (draw s) + ((field s 24 >>> (1 : Nat)) <<< (5 : Nat))
+  TopSeek.first s (draw s) + ((TopSeek.field s 24 >>> (1 : Nat)) <<< (5 : Nat))
 
 structure RootRow (s : MachineState) (b : Bool) (y : RowLabel) : Prop where
   root : s.getReg .x4 = s.getReg .x6
@@ -24,7 +24,7 @@ structure RootRow (s : MachineState) (b : Bool) (y : RowLabel) : Prop where
   span : Span (s.getReg .x4) 64
   partner : Span (other s) 64
   child : Span (draw s) 64
-  sideEq : b = true ↔ side (field s 24) = 0
+  sideEq : b = true ↔ side (TopSeek.field s 24) = 0
   valid : accessValid (source s + 24) 4 = true
   apart : Separate (Scan.cur s) (source s)
   record : Record s (source s) y
@@ -53,8 +53,8 @@ theorem contents_mem (a : Contents s q ps d xs) (mem : t.mem = s.mem) :
 
 theorem Live.load (a : Live z s b y ps d xs) (h : Hash) :
     ∃ t, Prefix image h z.cut s t 19 ∧ Reload s t ∧ Loaded z t b y ps d xs := by
-  have eq : field s 28 = Scan.saved s := by
-    unfold field Scan.saved Scan.cur Append.pointer
+  have eq : TopSeek.field s 28 = Scan.saved s := by
+    unfold TopSeek.field Scan.saved Scan.cur Append.pointer
     rw [TopSeek.word_eq_getWord32 a.row.span.1]
     rfl
   obtain ⟨v,path,pc,get⟩ := reload h a.pc a.row.root a.row.span

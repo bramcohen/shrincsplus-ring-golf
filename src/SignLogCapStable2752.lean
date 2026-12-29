@@ -40,7 +40,7 @@ structure SameRow (s t : MachineState) : Prop where
   node : t.getReg .x4 = s.getReg .x4
   ref : t.getReg .x6 = s.getReg .x6
   pass : t.getReg .x7 = s.getReg .x7
-  bit : field t 24 = field s 24
+  bit : TopSeek.field t 24 = TopSeek.field s 24
   child : draw t = draw s
   opposite : other t = other s
   address : source t = source s
@@ -69,8 +69,8 @@ theorem Zone.move (a : Zone z s) (move : SameRow s t) : Zone z t := by
   · rw [move.address]; exact a.high
 
 theorem Reload.same (get : Reload s t) : SameRow s t := by
-  have keep (i : Nat) : field t i = field s i := by
-    simp only [field,TopSeek.word,MachineState.getMem,get.mem,get.node]
+  have keep (i : Nat) : TopSeek.field t i = TopSeek.field s i := by
+    simp only [TopSeek.field,TopSeek.word,MachineState.getMem,get.mem,get.node]
   have child : draw t = draw s := by rw [draw,draw,keep,keep]
   refine ⟨get.node,get.regs .x6 (by decide),get.regs .x7 (by decide),keep _,child,?_,?_,
     congrFun get.mem _,congrFun get.mem _⟩
@@ -84,28 +84,28 @@ theorem Routed.same (go : Routed z s u b y x ps d xs) (back : Back z u t)
   have fixed (q : Word) (ok : z.safe q) (ne : q ≠ alignToDword (Scan.cur s)) :
       t.getMem q = s.getMem q :=
     (back.keep q ok).trans ((congrFun mem q).trans (MachineState.getMem_setMem_ne ne))
-  have left : field t 16 = field s 16 := by
-    unfold field TopSeek.word
+  have left : TopSeek.field t 16 = TopSeek.field s 16 := by
+    unfold TopSeek.field TopSeek.word
     rw [node,fixed]
     · rw [zone.root]
-      cases z <;> decide
+      cases z <;> simp only [rootAddr,safe] <;> decide
     · unfold Scan.cur
       rw [zone.root]
-      cases z <;> decide
-  have step : field t 24 = field s 24 := by
-    have current : field t 24 = field u 24 := by
-      unfold field TopSeek.word
+      cases z <;> simp only [rootAddr] <;> decide
+  have step : TopSeek.field t 24 = TopSeek.field s 24 := by
+    have current : TopSeek.field t 24 = TopSeek.field u 24 := by
+      unfold TopSeek.field TopSeek.word
       rw [back.node,back.keep]
       rw [go.regs .x4 (by decide),zone.root]
-      cases z <;> decide
+      cases z <;> simp only [rootAddr,safe] <;> decide
     rw [current]
-    unfold field
+    unfold TopSeek.field
     rw [go.regs .x4 (by decide),TopSeek.word_eq_getWord32 row.span.1,
       TopSeek.word_eq_getWord32 row.span.1]
     change Append.pointer u (s.getReg .x4 + 24) = Append.pointer s (s.getReg .x4 + 24)
     have link := Append.other_link (s := s) (q := s.getReg .x4 + 24)
       (row.span.load 28 (by decide) (by decide)) (row.span.load 24 (by decide) (by decide))
-      (by rw [zone.root]; cases z <;> decide) ((p+28).truncate 32)
+      (by rw [zone.root]; cases z <;> simp only [rootAddr] <;> decide) ((p+28).truncate 32)
     unfold Append.pointer at link ⊢
     simp only [WordMem.getWord32_eq,MachineState.getMem,mem,Scan.cur] at link ⊢
     exact link

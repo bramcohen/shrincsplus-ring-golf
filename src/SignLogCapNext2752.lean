@@ -22,13 +22,13 @@ set_option maxHeartbeats 2200000
 variable {h : Hash} {p : Place} {b : Bool} {y : RowLabel} {d : Word}
     {z : Site} {s t start : MachineState} {ps : List Word} {xs : List RowLabel}
 
-theorem Advanced.cleared (a : Advanced z s t) : field t 28 = 0 := by
+theorem Advanced.cleared (a : Advanced z s t) : TopSeek.field t 28 = 0 := by
   change (extractWord32 (t.getMem (stateAddr t)) 1).zeroExtend 64 = 0
   have pos : stateAddr t = stateAddr s := congrArg (· + 24) a.frame
   rw [pos,a.stored,incWord,(extractWord32_replaceWord32_same _ _).2] <;> rfl
 
-theorem Advanced.incremented (a : Advanced z s t) (small : (field s 24).toNat + 1 < 2^32) :
-    (field t 24).toNat = (field s 24).toNat + 1 := by
+theorem Advanced.incremented (a : Advanced z s t) (small : (TopSeek.field s 24).toNat + 1 < 2^32) :
+    (TopSeek.field t 24).toNat = (TopSeek.field s 24).toNat + 1 := by
   change ((extractWord32 (t.getMem (stateAddr t)) 0).zeroExtend 64).toNat = _
   have pos : stateAddr t = stateAddr s := congrArg (· + 24) a.frame
   have one : (1 : Word).toNat = 1 := rfl

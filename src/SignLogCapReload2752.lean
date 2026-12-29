@@ -58,7 +58,7 @@ private theorem runAt (z : Site) (run : symRun {} (part i n) 0x1000 n = some r)
 
 private theorem first (z : Site) (pc : s.pc = z.seek)
     (rootEq : s.getReg .x4 = s.getReg .x6)
-    (span : Span (s.getReg .x4) 64) (cur : field s 28 ≠ 0) :
+    (span : Span (s.getReg .x4) 64) (cur : TopSeek.field s 28 ≠ 0) :
     ∃ t, Steps (block z) s 10 10 t ∧ t.pc = loc z.seek 24 ∧ Children s t := by
   let a := out z.seek 0 rootTest.res s
   have lead : Steps (block z) s 1 1 a := runAt z rootTest rfl (by decide)
@@ -112,12 +112,12 @@ structure Reload (s t : MachineState) : Prop extends Kept s t where
   node : t.getReg .x4 = s.getReg .x4
   opposite : t.getReg .x8 = other s
   active : t.getReg .x9 = draw s
-  index : t.getReg .x13 = field s 24
-  bit : t.getReg .x14 = side (field s 24)
-  current : t.getReg .x20 = TopSeek.first s (draw s) + ((field s 24 >>> (1 : Nat)) <<< (5 : Nat))
+  index : t.getReg .x13 = TopSeek.field s 24
+  bit : t.getReg .x14 = side (TopSeek.field s 24)
+  current : t.getReg .x20 = TopSeek.first s (draw s) + ((TopSeek.field s 24 >>> (1 : Nat)) <<< (5 : Nat))
 
 theorem reload (h : Hash) (pc : s.pc = z.seek) (rootEq : s.getReg .x4 = s.getReg .x6)
-    (span : Span (s.getReg .x4) 64) (cur : field s 28 ≠ 0) (lazy : s.getReg .x7 = 0)
+    (span : Span (s.getReg .x4) 64) (cur : TopSeek.field s 28 ≠ 0) (lazy : s.getReg .x7 = 0)
     (partner : Span (other s) 64) (source : Span (draw s) 64) :
     ∃ t, Prefix image h z.cut s t 19 ∧ t.pc = z.callPC ∧ Reload s t := by
   obtain ⟨a,lead,mid,kids⟩ := first z pc rootEq span cur
@@ -133,10 +133,10 @@ theorem reload (h : Hash) (pc : s.pc = z.seek) (rootEq : s.getReg .x4 = s.getReg
     simp only [TopSeek.first,MachineState.getMem,kids.mem]
 
 
-def raised (s : MachineState) := s.setReg .x4 (field s 20)
+def raised (s : MachineState) := s.setReg .x4 (TopSeek.field s 20)
 
 theorem fresh (h : Hash) (pc : s.pc = loc z.seek 18)
-    (child : Span (s.getReg .x4) 64) (par : Span (field s 20) 64)
+    (child : Span (s.getReg .x4) 64) (par : Span (TopSeek.field s 20) 64)
     (sibling : Span (s.getReg .x4 ^^^ 64) 64) (lazy : s.getReg .x7 = 0)
     (drawn : s.getReg .x4 = draw (raised s))
     (opposite : s.getReg .x4 ^^^ 64 = other (raised s)) :
@@ -159,8 +159,8 @@ theorem fresh (h : Hash) (pc : s.pc = loc z.seek 18)
   have node : a.getReg .x4 = (raised s).getReg .x4 := rfl
   have drawEq : a.getReg .x9 = draw (raised s) := drawn
   have otherEq : a.getReg .x8 = other (raised s) := opposite
-  have stepEq : a.getReg .x13 = field (raised s) 24 := rfl
-  have sideEq : a.getReg .x14 = side (field (raised s) 24) := rfl
+  have stepEq : a.getReg .x13 = TopSeek.field (raised s) 24 := rfl
+  have sideEq : a.getReg .x14 = side (TopSeek.field (raised s) 24) := rfl
   obtain ⟨t,run,atCall,row⟩ := range_run z mid ((keep.regs .x7 (by decide)).trans lazy)
     sibling child
   refine ⟨t,((slice_run (installed z) (free z) (lead.trans run)).2.sound h).1,

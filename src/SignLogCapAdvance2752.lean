@@ -54,7 +54,7 @@ structure Advanced (z : Site) (s t : MachineState) : Prop where
   pc : t.pc = z.seek
   regs : RegsPreserved (.x1 :: TopSeek.scratch) s t
   frame : t.getReg .x4 = s.getReg .x4
-  index : s.getReg .x13 = field s 24
+  index : s.getReg .x13 = TopSeek.field s 24
   stored : t.getMem (stateAddr s) = incWord s
   keep : ∀ a, a ≠ stateAddr s → t.getMem a = s.getMem a
 

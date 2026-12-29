@@ -21,15 +21,15 @@ structure Boundary (z : Site) (s t : MachineState) : Prop where
   ref : t.getReg .x4 = t.getReg .x6
   mode : t.getReg .x7 = 0
   twins : t.getReg .x26 = 0
-  clear : field t 28 = 0
-  next : (field t 24).toNat = (field s 24).toNat + 1
+  clear : TopSeek.field t 28 = 0
+  next : (TopSeek.field t 24).toNat = (TopSeek.field s 24).toNat + 1
   keep : ∀ q, z.safe q → q ≠ z.rootAddr+24 → t.getMem q = s.getMem q
 
 variable {z : Site} {s t w u : MachineState} {b : Bool} {y : RowLabel}
 
 theorem Protected.boundary (a : Protected z s w) (node : s.getReg .x4 = z.rootAddr)
     (row : RootRow w b y) (zero : w.getReg .x26 = 0)
-    (advance : Advanced z w t) (small : (field s 24).toNat+1 < 2^32) : Boundary z s t := by
+    (advance : Advanced z w t) (small : (TopSeek.field s 24).toNat+1 < 2^32) : Boundary z s t := by
   obtain ⟨root,clear,next,keep⟩ := a.exit node advance small
   exact ⟨advance.pc,root,advance.frame.trans
     (row.root.trans (advance.regs .x6 (by decide)).symm),
@@ -53,7 +53,7 @@ variable {l : Tree} {p : Place} {c : Fin (newCT 0)} {h : Hash} {d : Word}
 theorem OwnerBlock.boundary
     (a : OwnerBlock h l p c b y d s ps xs (18+reserve) (u,budget) [])
     (root : s.getReg .x4 = 0x101040) (ptr : s.getReg .x20 = source s)
-    (small : (field s 24).toNat+1 < 2^32) :
+    (small : (TopSeek.field s 24).toNat+1 < 2^32) :
     ∃ t i, Prefix image h ownerStop u t i ∧ i+reserve ≤ budget ∧
       pad t = pad u ∧ slots t = slots u ∧ Boundary (.owner l) s t ∧
       Control l p c t ∧ Fixed s t := by

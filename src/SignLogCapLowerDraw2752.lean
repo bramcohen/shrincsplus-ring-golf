@@ -50,7 +50,7 @@ theorem LowerFrame.exit (f : LowerFrame l p c s ps) (adv : Advanced (.lower l) s
 
 theorem Fresh.lowerSweep (fresh : Fresh (.lower l) s b y ps d xs)
     (pre : Arrives h l u s) (start : LowerFrame l p c (raised s) ps)
-    (small : (field (raised s) 24).toNat+1 < 2^32)
+    (small : (TopSeek.field (raised s) 24).toNat+1 < 2^32)
     (finish : ∀ v t, Arrives h l v t → Boundary (.lower l) (raised s) t →
       LowerFrame l p c t [] → P v) :
     ∃ B, Sweep (lowerModel h p l c) h (boundary l)

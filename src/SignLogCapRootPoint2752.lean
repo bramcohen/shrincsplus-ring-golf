@@ -29,8 +29,8 @@ structure Point (l : Tree) (p : Place) (c : Fin (newCT 0)) (a : BitVec 256) (sa 
   pc : s.pc = (Site.owner l).seek
   ref : s.getReg .x4 = s.getReg .x6
   mode : s.getReg .x7 = 0
-  step : (field s 24).toNat = k
-  clear : field s 28 = 0
+  step : (TopSeek.field s 24).toNat = k
+  clear : TopSeek.field s 28 = 0
   ctrl : Control l p c s
   ctx : Context p a sa s
 
@@ -44,7 +44,7 @@ def Arrival (h : Hash) (l : Tree) (p : Place) (c : Fin (newCT 0)) (a : BitVec 25
     (s : MachineState) (m : Nat) : Prop :=
   ∃ u i reserve ps d, Prefix image h ownerStop s u i ∧ i+9761+reserve ≤ m ∧
     pad u = pad s ∧ slots u = slots s ∧ Fresh (.owner l) u b y ps d xs ∧
-    Control l p c (raised u) ∧ Context p a sa (raised u) ∧ (field (raised u) 24).toNat = k ∧
+    Control l p c (raised u) ∧ Context p a sa (raised u) ∧ (TopSeek.field (raised u) 24).toNat = k ∧
     EntryTree (raised u) (top (owner (profile p))) (source (raised u)) ∧
     (∀ q ∈ ps, EntryTree (raised u) (top (owner (profile p))) q) ∧
     ∀ t, Boundary (.owner l) (raised u) t → Fixed (raised u) t → X (k+1) t reserve
