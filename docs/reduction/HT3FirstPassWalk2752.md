@@ -70,24 +70,40 @@ Control is at `seek k` or at `resume k` (k just inserted a record).
 
 ## Accounting
 
-Let `d j = STEP j + [j drawn]` and `Ψ = Σ_j 4 · (partners left in j's current scan)`. Then
+The measure is charged per event, not per seek chain. With `d j = STEP j + [CUR j ≠ 0]`,
+`pos j` the partner index of a suspended cursor, and `owed x = x/2 + x%2`:
 
-    μ = phi c d + 200 · Σ_j (stepCap j − STEP j) + Ψ + 200 · [control at a seek].
+    joinCost j = stepLeft(stepCap j, d j) + 220 · (stepCap j − STEP j)
+                 + [CUR j ≠ 0] · 4 · (owed (STEP j) − pos j)
+    μ = Σ_{nodes} recLeft(cap j, c j) + Σ_{joins} joinCost j + credit
+    credit(seek k) = 18 · (9 − ⌊log₂ k⌋) + 50   (between 50 and 212),   credit(resume k) = 0.
 
-Here `phi` is the triangular potential above, with draws charged `4(x/2+1) + 40`. A seek chain
-from the root costs at most `13 + 8·18 = 157` before its terminal frame. Re-entering a suspended
-join costs dispatch 6, join 9 and range 9.
+Draws are charged `stepCost x = 4(x/2+1) + 40` and records `recCost c = 7c + 435`. One descent
+spends exactly 18 of the seek credit; the credit left at any seek is at least 50.
 
-| event | cost | μ drop |
+| event | cycles | μ drop |
 |---|---|---|
-| chain, then tip record `c` | `≤ 157 + 7c + 93` | `7c + 435 + 200` |
-| chain, then suspended join, match `i`, pair record `c` | `≤ 181 + 4i + 5 + 68 + 7c` | `7c + 435 + 200 + 4i` |
-| chain, then suspended join, exhausted after `m` | `≤ 181 + 4m + 5` | `200 + 4m` |
-| resume, draw `x`, match after `i+1` tests, pair `c` | `≤ 15 + 4(i+1) + 73 + 7c` | `≥ 40 + 4(i+1) + 7c + 435` |
-| resume, draw `x`, exhausted after `m₀ ≤ x/2+1` | `20 + 4m₀` | `4(x/2+1) + 40` |
-| chain to a full frame, or root offer | exit | not needed |
+| seek `k`, demanding join with room: descend | `≤ 18` (root 13) | `18` |
+| seek `k`, tip with room: tip record `c` | `≤ 7c + 93`, 1 block | `7c + 435 + credit(k)` |
+| resume `k`, draw `x` on `k/2` exhausted | `21 + 4·owed x` | `stepCost x + 220 − credit(k/2)` |
+| resume `k`, match at partner `i`, pair record `c` | `≤ 89 + 7c + 4(i+1)`, 1 block | `7c + 435 + stepCost x − 4(owed x − (i+1))` |
+| seek `j`, suspended (live) join, exhausted after `m` | `30 + 4m` | `220 + 4m` |
+| seek `j`, live join, match after `i+1`, pair record `c` | `≤ 98 + 7c + 4(i+1)`, 1 block | `7c + 435 + 4(i+1) + credit(j)` |
+| seek of a full frame, or a match at the root | exit | not needed |
 
-`μ₀ ≤ 685,593,058 + 200 · 59,981 + 200 = 697,589,458`.
+The advance weight 220 is needed by the resume-exhausted row: the drop must cover
+`21 + 4·owed x + credit(k/2)` with `stepCost x − 4·owed x ≥ 40` and `credit ≤ 212`, so
+the weight must be at least `193`.
+
+Every row is checked in Lean (`Inv.descend`, `Inv.tip`, `Inv.resume_exhaust`, `Inv.resume_match`;
+the live rows are next). The record-block measure `β = Σ_{nodes} (cap j − c j)` falls by one
+at each insertion.
+
+Bound: a suspended join's `stepLeft` already counts its draw as done, and
+`stepCost x ≥ 4·owed x + 40`, so `μ ≤ phi c STEP + 220 · Σ(stepCap − STEP) + 212`. Since
+`Σ_{joins} stepCap j = 59,981`,
+
+    μ₀ ≤ 685,593,058 + 220 · 59,981 + 212 = 698,789,090.
 
 ## Lean plan
 
