@@ -1,5 +1,9 @@
 # Loads ten through twelve and the prefix carry
 
+> **Walk update.** The separate carry and spill tests still apply. The
+> corrected Walk ceilings for loads 10–12 sum to 0.962421678 µG.
+> See [Refined Walk bills](Uniform2754WorkerThreeWalkBill2752.md).
+
 **Paper result, unrefereed.** Under the same input identifications
 as [Walk](Uniform2754WorkerThreeWalk.md) §1, the three upper bounds
 for [joined](../../src/Uniform2754ChainRadiusProofJointShiftLightJoined.lean) 76–78 are as follows. The arguments are
