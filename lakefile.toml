@@ -4486,6 +4486,7 @@ globs = [
   "SignLogCapLand2752",
   "SignLogCapLimit2752",
   "SignLogCapLive2752",
+  "SignLogCapLowerDraw2752",
   "SignLogCapLowerRows2752",
   "SignLogCapLowerSweep2752",
   "SignLogCapMachine2752",
