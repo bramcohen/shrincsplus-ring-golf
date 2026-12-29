@@ -2750,6 +2750,7 @@ globs = [
   "HT3LiveLeftComparedStartSlot128",
   "HT3LiveLeftComparedStep128",
   "HT3LiveLeftComparedWaiting",
+  "HT3LiveMatch64ModulusClean",
   "HT3LiveMatchedInsertedTree",
   "HT3LiveMatchedScanTree",
   "HT3LiveMiddle259Eight",
