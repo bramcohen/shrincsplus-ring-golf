@@ -10908,6 +10908,8 @@ globs = [
   "Uniform2754ChainThreeProfilePrice",
   "Uniform2754ChainThreeProject",
   "Uniform2754ChainThreePrune",
+  "Uniform2754ChainThreeQuietEntry",
+  "Uniform2754ChainThreeQuietPaths",
   "Uniform2754ChainThreeQuota",
   "Uniform2754ChainThreeQuotient",
   "Uniform2754ChainThreeRankSupport",
