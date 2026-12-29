@@ -1,4 +1,4 @@
-import RetainTables2752
+import RetainTableInputs2752
 import RetainSparseMenuProof2752
 import RetainFeeBaseProof2752
 
@@ -25,13 +25,6 @@ open WideFinal
 open PhysicalSum.ChainRim.PackedRow.MenuDP
 open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
 open RetainPacked2752 (Tables rearSum menuGroups limitAt)
-
-def tables (q : ℕ) : Tables where
-  front := fun d m r b => earlyBlock r q d b (LightMaskList.maskOf m)
-  rear := fun r h v big a e i =>
-    if r=0 then finalRows q h (LightMaskList.maskOf v) big e a i
-    else finalRows4 q h (LightMaskList.maskOf v) big e a i
-  rank := fun s p y j v => directRank (2^500) s (LightMaskList.maskOf v) p y j
 
 theorem isolated_eq : ∀ m : Fin 16, isolated (LightMaskList.maskOf m.val) ↔
     m.val = 4 ∨ m.val = 8 := by
