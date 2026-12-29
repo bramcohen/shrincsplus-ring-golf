@@ -495,7 +495,48 @@ fewer ordinary arrival. `Rates.lower_history` lifts both entry bounds
 to a fixed timeline. `word_contact` takes the remaining comparison
 from the physical average to these unrounded, weighted word sums.
 
-The single-run calculation does not supply the simultaneous label
-assignment bound. That step still needs to preserve the actual
-timeline, guard and near cases when summing physical draws. The
-directed numerical evaluation of the rows is also separate.
+### Joint masks and the physical average
+
+For fixed owners and paths, the labels that ever visit the center of
+block z are exactly its initial labels and its fresh arrivals.
+`Ordering.separate` uses the single-run property to make these sets
+disjoint. `Ordering.survivor_count` counts the compulsory arrival
+once, outside the ordered list of additional arrivals.
+[Rank.physical_block](../../src/Uniform2752LargeFirstJoint.lean)
+recovers the full unpaid mask and outgoing count from these three
+groups. The choice of order is arbitrary. `Rank.record_eval` identifies
+the corresponding sample in the finite sum.
+
+The rank average keeps one target rank per block. If c labels start
+the block and m arrive, its denominator for rank words is
+`radix(z)^(1+c+m)`. A label that reappears in another block contributes
+a different coordinate. [Refresh.exchange](../../src/Uniform2752LargeFirstRefresh.lean)
+swaps exactly the selected label and block coordinates with fresh
+coordinates. This requires injectivity only inside each block. The
+other input to the integrand must be invariant under this replacement.
+
+In particular, the original event can read an off-center rank in
+`GoodSend`. Applying the exchange to that event on the basis of center
+masks alone would be unjustified. Instead, `Refresh.fiber_ranks`
+first resamples all rank words in the average at a fixed initial
+subset. The path and the terminal column stay fixed. At unpaid dates
+before j, keep the off-center parent or immediate requirement. After j,
+keep the off-center parent or joined requirement. The test at j,
+the flag transitions, the terminal guard and all three counts per
+block are retained. [Refresh.fee_upper](../../src/Uniform2752LargeFirstRequired.lean)
+bounds the resulting fee by a function of the participant masks and
+the fixed position data. `Refresh.fiber_bound` then integrates out
+unused rank words.
+
+On the pricing side, [Tariff.aggregate](../../src/Uniform2752LargeFirstTrajectories.lean)
+sums the individual costs over all eleven blocks and the oriented
+near words. Each block averages its target once across all of its
+helpers. The direction pattern can depend on the near word because
+the block sum is independent of that pattern for each fixed word.
+The bound uses the same prices at both ends of an exit bracket.
+
+The outstanding comparison must bound the integrated position and
+mask tests by these priced samples. It must account for reuse of labels
+at distinct dates, the allowed simultaneous assignments, the guard
+and the near cases. Directed numerical evaluation is a separate
+obligation.
