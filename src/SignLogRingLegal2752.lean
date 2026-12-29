@@ -20,8 +20,8 @@ set_option maxHeartbeats 1800000
 
 variable {s t v : MachineState} {a : BitVec 256} {mark : Mark} {p : Place}
 
-theorem legal_owner (input : ShrincsGolf.Input images2752.sizes .sign)
-    (high : High (initialState images2752 .sign input) v)
+theorem legal_owner (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (high : High (initialState legacy2752 .sign input) v)
     (pick : Uniform2752.Digest.pick mark a = some p) (sa : Salt) (target : ℕ) :
     Legal (height p).value.toNat (ownerStart v sa a p target) := by
   constructor

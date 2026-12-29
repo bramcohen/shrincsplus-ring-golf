@@ -16,12 +16,12 @@ set_option maxHeartbeats 1400000
 
 variable {s t : MachineState}
 
-theorem Omitted.initial (input : ShrincsGolf.Input images2752.sizes .sign) :
-    Omitted (initialState images2752 .sign input) := by
-  have base : dataBase (images2752.image .sign) = 0xff6000 := Signer.base_eq
-  have len : (images2752.image .sign).data.length = 40960 := Signer.data_length
+theorem Omitted.initial (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+    Omitted (initialState legacy2752 .sign input) := by
+  have base : dataBase (legacy2752.image .sign) = 0xff6000 := Signer.base_eq
+  have len : (legacy2752.image .sign).data.length = 40960 := Signer.data_length
   intro x lo hi
-  exact initialState_sign_getMem_zero images2752 input x rfl rfl (by omega)
+  exact initialState_sign_getMem_zero legacy2752 input x rfl rfl (by omega)
     (by rw [base]; omega) (by rw [base,len]; decide)
 
 theorem Omitted.owner (zero : Omitted s) (sa : Salt) (a : BitVec 256) (p : Place) (target : ℕ) :

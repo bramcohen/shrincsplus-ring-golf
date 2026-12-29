@@ -23,20 +23,20 @@ structure Primed (p : Place) (a : BitVec 256) (sa : Salt) (s : MachineState) : P
   slots : Buffers (profile p) (ownerRow a (profile p)) s
   salt : SaltWords sa s
 
-theorem TopTravel.primed {sk : SecretKey} {m : Message} {h : Hash}
-    {mark : Mark} {n : ℕ} {a : BitVec 256} {p : Place}
-    (top : TopTravel sk m h mark n) (room : n ≤ CYCLE_LIMIT)
+theorem OwnerStartup.primed {sk : SecretKey} {m : Message} {h : Hash}
+    {mark : Mark} {a : BitVec 256} {p : Place}
+    (top : OwnerStartup sk m h)
     (sa : Salt) (target : ℕ) (pick : Uniform2752.Digest.pick mark a = some p) :
     let s := ownerStart (evalWithAnswerFn h (startup sk m)) sa a p target
     Prefix image h ownerStop s (s.setPC 0x69cc) 1 ∧ Primed p a sa (s.setPC 0x69cc) := by
   intro s
-  obtain ⟨_,span,front⟩ := top.front_full room
-  have high := loaded_high front.live
-  have same : tailEntry sk m = initialState images2752 .sign (sk,m) := initial_sign_eq _
+  have span := top.span
+  have high : Stores.Menu.High (LogCap.tailEntry sk m) (evalWithAnswerFn h (startup sk m)) := top.high
+  have same : LogCap.tailEntry sk m = initialState legacy2752 .sign (sk,m) := legacy_initial _
   rw [same] at span high
   have zero := (span 0x70010 (by decide) (by decide)).trans (salt_initial (sk,m))
   obtain ⟨params,ht,base⟩ := owner_parameters (sk,m) high sa a p target
-  have buf := top.buffers room sa target pick
+  have buf := top.buffers sa target pick
   have salt := salt_start zero sa a p target
   refine ⟨owner_jump s h rfl,rfl,base,ht,?_,?_,?_,?_⟩
   · exact params.keep (fun _ _ => rfl) rfl
@@ -47,5 +47,5 @@ theorem TopTravel.primed {sk : SecretKey} {m : Message} {h : Hash}
   · exact ⟨buf.path.move (fun _ _ _ => rfl) (fun _ _ => rfl),buf.empty.transfer (fun _ _ _ => rfl)⟩
   · exact ⟨salt.lo,salt.hi,salt.pad⟩
 
-#print axioms TopTravel.primed
+#print axioms OwnerStartup.primed
 end Alias29.U2752.SignerLog.Scan.TargetStages

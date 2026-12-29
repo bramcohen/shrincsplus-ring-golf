@@ -1,3 +1,4 @@
+import SignLogCapScan2752
 import SignLogRingDecode2752
 import SignLogRingEntry2752
 import SignLogHigh2752
@@ -17,27 +18,27 @@ set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
-variable {entry tree old t d s v : MachineState} {p : Place} {n k : ℕ}
-  {mark : Mark} {h : Hash} {st : St} {a : BitVec 256}
+variable {entry tree old t d s v : MachineState} {p : Place} {n k i j : ℕ}
+  {mark : Mark} {h : Hash} {fs : Uniform2752.Loop.History Place} {a : BitVec 256}
 
-theorem paid_inputs_guard (input : ShrincsGolf.Input images2752.sizes .sign)
-    (live : Live' entry h mark (scanMemoryPlus entry h tree) (n+1) (k+1) st old)
-    (init : entry = initialState images2752 .sign input)
-    (paid : Paying old t (2^25 - (n+1)) a p) (run : Steps image t 310 424 d)
+theorem paid_inputs_guard (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (live : LogCap.ScanAt entry tree h mark fs i j old)
+    (init : entry = initialState legacy2752 .sign input)
+    (paid : Paying old t i a p) (run : Steps image t 310 424 d)
     (ring : Ring retryExtra old d p n k s)
-    (newHigh : High (initialState images2752 .sign input) v)
+    (newHigh : High (initialState legacy2752 .sign input) v)
     (pick : Uniform2752.Digest.pick mark a = some p)
     (sa : Salt) (target : ℕ) : SameInputs s (ownerStart v sa a p target) ∧
       (ownerStart v sa a p target).getByte 5166 = s.getByte 5166 := by
-  have oldHigh : High (initialState images2752 .sign input) old := by
+  have oldHigh : High (initialState legacy2752 .sign input) old := by
     rw [← init]
-    exact loaded_high live
-  have base := (paid.keep .x2 (by decide)).trans live.1.target.state
+    exact live.carry.high
+  have base := (paid.keep .x2 (by decide)).trans live.target.state
   have words : Images.Check.Words t a := by
     unfold Images.Check.Words
     rw [paid.memory,paid.memory,paid.memory,paid.memory]
-    exact ⟨live.1.ready.call.answer a 0 (by decide),live.1.ready.call.answer a 1 (by decide),
-      live.1.ready.call.answer a 2 (by decide),live.1.ready.call.answer a 3 (by decide)⟩
+    exact ⟨(LogCap.call live).answer a 0 (by decide),(LogCap.call live).answer a 1 (by decide),
+      (LogCap.call live).answer a 2 (by decide),(LogCap.call live).answer a 3 (by decide)⟩
   have before : FieldConstants t := by
     apply ((FieldConstants.initial input).keep oldHigh).keep
     intro q hq
@@ -63,12 +64,12 @@ theorem paid_inputs_guard (input : ShrincsGolf.Input images2752.sizes .sign)
       ring.fields _ (by unfold Attached.Route.Fields; decide),endpoint]
     exact digits 46 (by decide)
 
-theorem paid_inputs (input : ShrincsGolf.Input images2752.sizes .sign)
-    (live : Live' entry h mark (scanMemoryPlus entry h tree) (n+1) (k+1) st old)
-    (init : entry = initialState images2752 .sign input)
-    (paid : Paying old t (2^25 - (n+1)) a p) (run : Steps image t 310 424 d)
+theorem paid_inputs (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (live : LogCap.ScanAt entry tree h mark fs i j old)
+    (init : entry = initialState legacy2752 .sign input)
+    (paid : Paying old t i a p) (run : Steps image t 310 424 d)
     (ring : Ring retryExtra old d p n k s)
-    (newHigh : High (initialState images2752 .sign input) v)
+    (newHigh : High (initialState legacy2752 .sign input) v)
     (pick : Uniform2752.Digest.pick mark a = some p)
     (sa : Salt) (target : ℕ) : SameInputs s (ownerStart v sa a p target) := by
   exact (paid_inputs_guard input live init paid run ring newHigh pick sa target).1

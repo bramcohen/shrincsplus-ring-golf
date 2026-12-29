@@ -105,3 +105,24 @@ children and table for at most 5,523 further steps. Count cells
 lie between 0x10000 and 0x40000, disjoint from writes by both parts.
 Retain the actual decoder state for the lower request. This yields
 5,833 interpreter steps and 6,058 ordinary cycles from the payment.
+
+## Owner buffers at the first scan
+
+Carry the equality of memory with the loaded input on
+`[0x70010,0x710e0)` as an explicit premise at the boot stop. This
+covers the salt pad and the buffer interval beginning at 0x70678.
+The only possible writes in the 33-step suffix are in
+`[4096,4160)`. Thus the whole interval, the seed words at 16 and 24
+and the high table starting at 0xff6000 pass to the first scan
+without additional steps. The boot frame already supplies the last
+two equalities. The copy, token, count, narrowing and seed frames preserve
+the interval successively. Their respective upper write bounds are
+0x56700, 5040, 0x40000, 163440 and 0x18f0, all below 0x70010.
+This reduces the interval premise to the top return, given these
+frames for the states of the actual boot prefix.
+
+Use the original signer's payload for load lemmas. The instruction
+list is irrelevant to initial memory. At payment, take the high
+table and seed words from the indexed scan and the answer from its
+physical call at index i. The two remaining loop counters in the ring
+request only parameterize the saved frame.

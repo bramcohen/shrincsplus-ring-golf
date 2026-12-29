@@ -37,9 +37,9 @@ theorem owner_seed (low : Seeded entry v) (sa : Salt) (a : BitVec 256) (p : Plac
   · exact (show (pay v sa a p).getMem x = v.getMem x by rcases hx with rfl|rfl <;> rfl).trans (low x hx)
 
 theorem ring_inputs (ring : Ring retryExtra old d p n k s)
-    (input : ShrincsGolf.Input images2752.sizes .sign)
-    (oldHigh : High (initialState images2752 .sign input) old)
-    (newHigh : High (initialState images2752 .sign input) v)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (oldHigh : High (initialState legacy2752 .sign input) old)
+    (newHigh : High (initialState legacy2752 .sign input) v)
     (pick : Uniform2752.Digest.pick mark a = some p)
     (bits : (decode (pay v sa a p)).getMem 4360 = d.getMem 4360)
     (row : HT3.word (PathWire.ownerRow a (PathWire.profile p)) = d.getMem 4368)

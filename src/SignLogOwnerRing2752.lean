@@ -30,14 +30,14 @@ theorem owner_jump (s : MachineState) (h : Hash) (pc : s.pc = 0x20ac) :
   rw [pc]
   rfl
 
-theorem owner_parameters (input : ShrincsGolf.Input images2752.sizes .sign)
-    (keep : High (initialState images2752 .sign input) v)
+theorem owner_parameters (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (keep : High (initialState legacy2752 .sign input) v)
     (sa : Salt) (a : BitVec 256) (p : Place) (target : ℕ) :
     Parameters (ownerStart v sa a p target) ∧
       (ownerStart v sa a p target).getMem 4376 = (Attached.Route.height p).value ∧
       (ownerStart v sa a p target).getReg .x2 = 0x18d0 := by
   let u := pay v sa a p
-  have high : High (initialState images2752 .sign input) u :=
+  have high : High (initialState legacy2752 .sign input) u :=
     keep.trans fun x lo => pay_above v sa a p x (by omega)
   obtain ⟨w,run,_,_,base,_⟩ := Stores.to_attached (s := u) rfl rfl
   have eq : w = decode u := Stores.attached_eq (s := u) rfl rfl run
