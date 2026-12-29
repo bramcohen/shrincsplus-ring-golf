@@ -27,7 +27,7 @@ theorem non_stop (pc : s.pc = (parent l).pc 22) (go : s.getReg .x10 ≠ 4) :
   obtain ⟨u,run,q,pos,zero,x,f⟩ := restored pc
   let v := u.setPC ((parent l).pc 36)
   have op : fetch Signer.image u = some (.base (.BEQ .x9 .x0 84)) :=
-    ((Stores.UpperOffer.code_at (parent l)).fetch_at 35 0x04048a63 rfl u pos).trans rfl
+    (CodeAt.fetch_at (Stores.UpperOffer.code_at (parent l)) 35 0x04048a63 rfl u pos).trans rfl
   have act (off : BitVec 13) : ordinaryStep u (.base (.BEQ .x9 .x0 off)) = some v := by
     have ne := mt zero.mp go
     simp only [ordinaryStep,memoryArgumentsValid,memAccess,execInstrBr,if_true,pos,
