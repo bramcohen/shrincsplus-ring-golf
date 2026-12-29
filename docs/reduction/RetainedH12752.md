@@ -277,3 +277,65 @@ differences. The kernel checks the price after adding the exact spill
 and multiplying by W on every live row. Proving that the physical
 intersection is bounded by this stored rational still requires the
 schedule comparison in §2.
+
+## 6. Lean proof map for the nine-bracket sweep
+
+Start at [sweep_of_words](../../src/Uniform2752LargeSweepWords.lean).
+For one width and load this yields exactly the weighted inequality in
+`sweepRetained`. It is conditional on the following two estimates for
+the **same** choice of word samples, rates and terminal vector.
+
+1. `contact` bounds one unconditional probability with the bracket,
+   initial count, all successor counts, adjusted exits and all arrival
+   counts fixed. The right side is the binomial starting mass times
+   the terminal price and eleven word entries. No division by the
+   probability of the selected history occurs.
+2. `evalBound` bounds the sum of the nine directed contractions by
+   `1001 / 1000 * ninePrice k q`. The additional factor allows a
+   conservative evaluation of the entries. The
+   [nine-price comparison](../../src/Uniform2752LargeSweepNine.lean)
+   checks this allowance against the original retained budget. The
+   reference price alone gives no inequality for a choice of words.
+
+[encoded_step](../../src/Uniform2752LargeSweepIndex.lean) proves that
+each actual retained transition is feasible and has the indicated exit
+index. [profile_cap](../../src/Uniform2752LargeSweepProfileCap.lean)
+sums over arrival profiles, rejecting impossible ones, and
+[cover_of_products](../../src/Uniform2752LargeSweepProducts.lean)
+sums the accepted histories. [Words.capped](../../src/Uniform2752LargeSweepEntries.lean)
+recovers the nonnegative word sum from the signed masks for either
+cap. [walk_le](../../src/Uniform2752LargeSweepWalk.lean) compares the
+crossing recurrence with directed evaluations. These reductions apply
+to any admissible sample weights.
+
+### Contact estimates
+
+The following lemmas address different sums in Sites §4 and Sweep §4.
+They must still be instantiated and related to each other.
+
+* [lag_probability](../../src/Uniform2752LargeSweepLag.lean) bounds the
+  fraction of equal-length bit suffixes arriving at a prescribed site.
+  Using it on a label requires a positive lag and uniform unexposed bits.
+* [chronological_bound](../../src/Uniform2752LargeSweepChronology.lean)
+  sums over labels in contact order. The order hypothesis allows an old
+  source to appear at the next step only on an unchanged label. In the
+  resulting `matchTotal`, each source can supply at most one excess.
+* [unresolved_bound](../../src/Uniform2752LargeSweepSubset.lean) eliminates
+  whole source slots from `matchingSum`. Its deterministic price inequality
+  includes all candidate slots and applies to any unresolved subsequence.
+  A selected tail can remain a destination for an earlier slot.
+* [active_price](../../src/Uniform2752LargeSweepRates.lean) gives the
+  selected-set inequality for the formal slot price under the rounded
+  rate and ratio bounds. [checked_moment](../../src/Uniform2752LargeSweepCompare.lean)
+  proves that through degree four the selected moment agrees with the
+  mixed difference of the cumulant formula.
+
+A necessary bridge is to group the fixed-contact matchings in
+`matchTotal` by source slot and sum over compatible monomials to obtain
+the recursive sum `matchingSum`. This requires proving the permitted
+edge directions, preserving residual nonheads and accounting for all
+site coefficients. The source acquisition sum must then be bounded by
+the formal marker price. The concrete schedule, slot covers, fresh and
+exit prices, incoming edge maxima, word counts and terminal guard
+bounds also remain to be supplied. None of these applications follows
+merely from the equality of the two moment calculations.
