@@ -10,11 +10,11 @@ variable {X : Type} [Fintype X] [DecidableEq X]
 def charge (b : X → ℚ) (e : X → X → ℚ) (R : Finset X) (f : X → Option X) :=
   ∏ y ∈ R, choice b e y (f y)
 
-theorem charge_split {E : X → X → Prop} {A U R : Finset X} {f : X → Option X}
-    (ok : admissible E (A ∪ U) (U ∪ R) f) (out : outward E U) (dis : Disjoint U R)
+theorem charge_split {E : X → X → Prop} {A U W R : Finset X} {f : X → Option X}
+    (ok : admissible E (A ∪ U) (W ∪ R) f) (out : outward E U W) (dis : Disjoint W R)
     (b : X → ℚ) (e : X → X → ℚ) :
-    charge b e (U ∪ R) f =
-      charge b e (U ∪ residual R (newest U R f)) (earlier U f) *
+    charge b e (W ∪ R) f =
+      charge b e (W ∪ residual R (newest U R f)) (earlier U f) *
         edges e R (newest U R f) := by
   have sub : residual R (newest U R f) ⊆ R := filter_subset _ _
   rw [charge,charge,prod_union dis,prod_union (Disjoint.mono_right sub dis),mul_assoc]

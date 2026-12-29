@@ -7,27 +7,27 @@ noncomputable section
 
 variable {X : Type} [Fintype X] [DecidableEq X]
 
-/-- Edges from U cannot go back to U. This includes the guard case
+/-- Edges from U cannot go to U or the older sites in W. This includes the guard case
 when all guard witnesses are in the downstream set R. -/
-def outward (E : X → X → Prop) (U : Finset X) :=
-  ∀ x ∈ U, ∀ y ∈ U, ¬ E x y
+def outward (E : X → X → Prop) (U W : Finset X) :=
+  ∀ x ∈ U, ∀ y ∈ W, ¬ E x y
 
-theorem no_local {E : X → X → Prop} {A U R : Finset X} {f : X → Option X}
-    (ok : admissible E (A ∪ U) (U ∪ R) f) (out : outward E U)
-    (y : X) (hy : y ∉ R ∨ y ∈ U) : keep U (f y) = none := by
+theorem no_local {E : X → X → Prop} {A U W R : Finset X} {f : X → Option X}
+    (ok : admissible E (A ∪ U) (W ∪ R) f) (out : outward E U W)
+    (y : X) (hy : y ∉ R ∨ y ∈ W) : keep U (f y) = none := by
   cases eq : keep U (f y) with
   | none => rfl
   | some x =>
     obtain ⟨src,hx⟩ := (keep_iff _ _ _).mp eq
     obtain ⟨_,mem,e⟩ := ok.2 y x src
-    have hu : y ∈ U := hy.elim (fun h => (mem_union.mp mem).resolve_right h) id
+    have hu : y ∈ W := hy.elim (fun h => (mem_union.mp mem).resolve_right h) id
     exact False.elim (out x hx y hu e)
 
 def merge (R : Finset X) (g : R → Option X) (h : X → Option X) (y : X) :=
   if hy : y ∈ R then (g ⟨y,hy⟩).or (h y) else h y
 
-theorem recover_matching {E : X → X → Prop} {A U R : Finset X} {f : X → Option X}
-    (ok : admissible E (A ∪ U) (U ∪ R) f) (out : outward E U) :
+theorem recover_matching {E : X → X → Prop} {A U W R : Finset X} {f : X → Option X}
+    (ok : admissible E (A ∪ U) (W ∪ R) f) (out : outward E U W) :
     merge R (newest U R f) (earlier U f) = f := by
   funext y
   unfold merge

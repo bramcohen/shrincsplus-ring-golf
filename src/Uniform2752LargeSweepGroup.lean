@@ -24,17 +24,17 @@ theorem charge_nonneg {b : X → ℚ} {e : X → X → ℚ}
   | some x => exact he x y
 
 theorem direct_split (E : X → X → Prop) (b : X → ℚ) (v : Root X)
-    (A U R : Finset X) (hb : ∀ x, 0 ≤ b x) (out : outward E U) (dis : Disjoint U R) :
-    direct E b v.edge (A ∪ U) (U ∪ R) ≤
+    (A U W R : Finset X) (hb : ∀ x, 0 ≤ b x) (out : outward E U W) (dis : Disjoint W R) :
+    direct E b v.edge (A ∪ U) (W ∪ R) ≤
       ∑ g ∈ matchings R, (if tails g ⊆ U then
-        direct E b v.edge A (U ∪ residual R g) else 0) * edges v.edge R g := by
-  let F := family E (A ∪ U) (U ∪ R)
+        direct E b v.edge A (W ∪ residual R g) else 0) * edges v.edge R g := by
+  let F := family E (A ∪ U) (W ∪ R)
   let split := fun f : X → Option X => (newest U R f,earlier U f)
   let T := (matchings R) ×ˢ (univ : Finset (X → Option X))
   let w := fun p : (R → Option X) × (X → Option X) =>
-    if tails p.1 ⊆ U ∧ admissible E A (U ∪ residual R p.1) p.2 then
-      charge b v.edge (U ∪ residual R p.1) p.2 * edges v.edge R p.1 else 0
-  have good (f) (hf : f ∈ F) : admissible E (A ∪ U) (U ∪ R) f := (mem_filter.mp hf).2
+    if tails p.1 ⊆ U ∧ admissible E A (W ∪ residual R p.1) p.2 then
+      charge b v.edge (W ∪ residual R p.1) p.2 * edges v.edge R p.1 else 0
+  have good (f) (hf : f ∈ F) : admissible E (A ∪ U) (W ∪ R) f := (mem_filter.mp hf).2
   have inv (f) (hf : f ∈ F) : merge R (split f).1 (split f).2 = f :=
     recover_matching (good f hf) out
   have inj : Set.InjOn split (↑F) := by

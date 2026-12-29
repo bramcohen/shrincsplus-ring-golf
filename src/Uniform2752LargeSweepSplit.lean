@@ -41,9 +41,9 @@ theorem newest_distinct (U R : Finset X) {f : X → Option X} (d : distinct f) :
   intro y z x hy hz
   exact Subtype.ext (d _ _ x ((keep_iff _ _ _).mp hy).1 ((keep_iff _ _ _).mp hz).1)
 
-theorem split_valid {E : X → X → Prop} {A U R : Finset X} {f : X → Option X}
-    (ok : admissible E (A ∪ U) (U ∪ R) f) :
-    admissible E A (U ∪ residual R (newest U R f)) (earlier U f) := by
+theorem split_valid {E : X → X → Prop} {A U W R : Finset X} {f : X → Option X}
+    (ok : admissible E (A ∪ U) (W ∪ R) f) :
+    admissible E A (W ∪ residual R (newest U R f)) (earlier U f) := by
   constructor
   · exact fun y z x hy hz => ok.1 y z x ((earlier_iff _ _ _ _).mp hy).1
       ((earlier_iff _ _ _ _).mp hz).1
