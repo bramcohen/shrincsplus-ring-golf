@@ -27,17 +27,5 @@ theorem refusal_prefix (r : Refusal.Row) (path : ExitLink image h w t j) (room :
     ⟨(miss.regs .x2 (by decide)).trans fr.stack,fun q hq => (mem q).trans (fr.mem q hq)⟩,
     fun q hq => (mem q).trans (keep q hq)⟩
 
-theorem HT2Entry.resume_refusal (hit : HT2Entry entry h st s u w n k a p)
-    (live : Live' entry h mark (withMemory entry h (SavedPath.projection tree))
-      (n+1) (k+1) st s)
-    (r : Refusal.Row) (path : ExitLink image h w t j) (room : j + 54 ≤ b)
-    (pc : t.pc = r.stop) (four : t.getReg .x10 = 4)
-    (base : t.getReg .x3 = r.control) (link : t.getMem r.control = r.caller)
-    (fr : RetryFrame w t) (keep : ∀ q, SavedPath.region q → t.getMem q = w.getMem q)
-    (hn : 0 < n) (hk : 0 < k) :
-    ∃ v y, ExitLink image h w v b ∧
-      Live' entry h mark (withMemory entry h (SavedPath.projection tree)) n k y v ∧
-      y.1 = (p,failedStage r)::st.1 :=
-  hit.resume_path live (refusal_prefix r path room pc four base link fr keep) hn hk
-
+#print axioms refusal_prefix
 end Alias29.U2752.SignerLog.Scan
