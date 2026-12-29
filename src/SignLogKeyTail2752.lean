@@ -1,3 +1,4 @@
+import SignLogStageLocations2752
 import SignLogTargetTail2752
 import SignLogMarkGate2752
 
@@ -19,7 +20,7 @@ attribute [local irreducible] footprint seed message index stream
 
 variable (sk : SecretKey) (m : Message) (mark : Digest.Mark)
 local notation "gate" => (markedLost sk mark)
-local notation "startState" => (entry sk m)
+local notation "startState" => (tailEntry sk m)
 
 /-- Only the active row witnesses from the physical comparison frame. -/
 def ActiveRows (D : Finset Query) :=

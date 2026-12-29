@@ -18,7 +18,7 @@ set_option maxRecDepth 14000
 def ActualCover (sk : SecretKey) (m : Message) : Prop :=
   ∀ h p, evalWithAnswerFn h (root scanFull sk) = some p →
     (evalWithAnswerFn h (sub.run .sign (sk,m))).output = none →
-    RetryPrefix.gaveUp (jobPhys (Signer.TopTokens.mark p) (visit sk m)) m (entry sk m)
+    RetryPrefix.gaveUp (jobPhys (Signer.TopTokens.mark p) (visit sk m)) m (tailEntry sk m)
       (2^25) 26 h = true
 
 theorem conditioned {sk : SecretKey} {m : Message} (work : ActualCover sk m) (μ : Digest.Mark) :
