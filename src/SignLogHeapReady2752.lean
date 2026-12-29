@@ -1,7 +1,7 @@
-import SignLogHeapRead2752
-import SignLogPorts2752
+import SignLogHeadInstall2752
+import SignLogPortFields2752
 
-/-! See docs/reduction/SignLogInstaller2752.md. -/
+/-! See docs/reduction/SignLogHeadSeek2752.md. -/
 namespace Alias29.U2752.LogHeap
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -16,6 +16,24 @@ set_option maxHeartbeats 2600000
 
 open SignerLog.Scan.PathWindow (Ports portOffers)
 variable {s t u : MachineState} {l : Layer}
+
+def Outside (l : Layer) (a : Word) : Prop :=
+  a.toNat < base 1 ∨ (base (length l + 1) ≤ a.toNat ∧
+    (a.toNat < 0xc0000 ∨ 0x300000 ≤ a.toNat))
+
+theorem Indexed.outside (idx : Indexed l s t) (a : Word) (out : Outside l a) :
+    t.getMem a = s.getMem a := by
+  obtain ⟨v,h,c⟩ := idx.cleared
+  refine (c.other _ ?_).trans (h.outside _ (out.imp id And.left))
+  intro i hi
+  have away (p : Word) (lo : 0xc0000 ≤ p.toNat) (up : p.toNat ≤ 0x200000) :
+      a ≠ LogHeads.slot p i := by
+    intro eq
+    unfold Outside base at out
+    rw [eq,LogHeads.slot,BitVec.toNat_add,bv_ofNat_toNat_of_lt (by omega),
+      Nat.mod_eq_of_lt (by omega)] at out
+    omega
+  constructor <;> apply away <;> cases l <;> decide +kernel
 
 /-- The initialized words and registers which survive the read-only
 part of seek. The control link and tree index stay at 0xb2000/8. -/
@@ -34,8 +52,8 @@ structure Ready (l : Layer) (s t : MachineState) : Prop where
   index : t.getMem 0x2008 = s.getMem 0xb2008
   count : t.getMem 0xb2010 = low (s.getMem 0xb2010) (portOffers l)
   mem : ∀ a, a ≠ 0x2008 → a ≠ 0xb2010 →
-    (a.toNat < base 1 ∨ base (length l+1) ≤ a.toNat) → t.getMem a = s.getMem a
-  heap : ∃ p, Ports l s p ∧ Heap l (length l) p t
+    Outside l a → t.getMem a = s.getMem a
+  heap : ∃ p, Ports l s p ∧ Indexed l p t
 
 theorem Ready.keep (ready : Ready l s t) (keep : TopSeek.Kept t u) : Ready l s u := by
   obtain ⟨p,ports,heap⟩ := ready.heap
@@ -64,6 +82,6 @@ theorem prepare (port : Ports l s t) (exit : Exit l t u) : Ready l s u := by
 theorem Ready.read (ready : Ready l s t) (j : Nat) (lo : 1 ≤ j) (hi : j < LowerFrames.count l) :
     Fields l j t := by
   obtain ⟨_,_,heap⟩ := ready.heap
-  exact heap.readback j lo hi
+  exact heap.read j lo hi
 
 end Alias29.U2752.LogHeap

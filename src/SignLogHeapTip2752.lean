@@ -1,9 +1,9 @@
 import SignLogHeapRange2752
 import SignLogHeapReady2752
-import SignLogHeapSeek2752
+import SignLogHeadSeek2752
 import SignLowerTip
 
-/-! See docs/reduction/SignLogInstaller2752.md. -/
+/-! See docs/reduction/SignLogHeadSeek2752.md. -/
 namespace Alias29.U2752.LogHeap
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -144,8 +144,8 @@ theorem first (ready : Ready l s t) (hp : t.pc = tipPC l) (ptr : t.getReg .x4 = 
 
 theorem Exit.descend (exit : Exit l s t) :
     ∃ u, Steps (Seek.block l) t 13 13 u ∧ u.pc = seekPC l ∧ u.getReg .x4 = 0x92080 ∧
-      TopSeek.Kept t u ∧ Heap l (length l) s u := by
-  have f := exit.heap.readback 1 le_rfl (by cases l <;> decide)
+      TopSeek.Kept t u ∧ Indexed l s u := by
+  have f := exit.heap.read 1 le_rfl (by cases l <;> decide)
   have left : t.getWord32 (0x92040 + 16) = 0x92080 := by
     have h := f.left
     rw [if_pos (by cases l <;> decide)] at h
