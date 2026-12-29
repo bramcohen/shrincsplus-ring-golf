@@ -2391,6 +2391,7 @@ globs = [
   "HT3LaunchSibling2752",
   "HT3LaunchSigner2752",
   "HT3LaunchStatic2752",
+  "HT3LaunchStopFrame",
   "HT3LaunchTable2752",
   "HT3LaunchThird2752",
   "HT3LaunchThirdCall",
