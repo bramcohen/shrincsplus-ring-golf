@@ -2361,6 +2361,7 @@ globs = [
   "HT3LaunchLiveHeap2752",
   "HT3LaunchMatched2752",
   "HT3LaunchMatchedRightUntouched",
+  "HT3LaunchNextGroupStack",
   "HT3LaunchOffer2752",
   "HT3LaunchOfferFrame",
   "HT3LaunchOfficial2752",
