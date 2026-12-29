@@ -3128,6 +3128,7 @@ globs = [
   "HT3ResumeScan2752",
   "HT3ResumeState2752",
   "HT3ResumeThree2752",
+  "HT3RootAcceptedPcHit",
   "HT3RootFixed2752",
   "HT3RootFixedEnd2752",
   "HT3RootKeygen2752",
