@@ -11,6 +11,8 @@ set_option autoImplicit false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 800000
 
+variable {im : Image}
+
 section
 
 variable {s t : MachineState} {hdr dest : Word} {base d n : Nat} {x : Triple}
@@ -26,10 +28,10 @@ structure Checked (s t : MachineState) (hdr dest : Word) (d n : Nat) (x : Triple
     t.getMem z = s.getMem z
   mark : load t (dest+24) = if d = n then x else load s (dest+24)
 
-private theorem test (h : AtDegree s hdr dest base d n x) :
-    Steps image s 1 1 (s.setPC (if d = n then 28992 else 29004)) := by
-  have ins : fetch image s = some (.base (.BNE .x28 .x29 16)) :=
-    (CodeAt.fetch_at code_at 69 _ rfl s h.pc).trans rfl
+private theorem test (inst : CodeAt im 28712 code) (h : AtDegree s hdr dest base d n x) :
+    Steps im s 1 1 (s.setPC (if d = n then 28992 else 29004)) := by
+  have ins : fetch im s = some (.base (.BNE .x28 .x29 16)) :=
+    (CodeAt.fetch_at inst 69 _ rfl s h.pc).trans rfl
   have eq : serial base n = serial base d ↔ d = n := by
     have := h.degree
     have := h.count
@@ -42,11 +44,11 @@ private theorem test (h : AtDegree s hdr dest base d n x) :
     h.pos, h.stop, h.pc, if_congr bne_iff_ne rfl rfl, ite_not, if_congr eq rfl rfl]
   rfl
 
-private theorem route (pc : t.pc = 29004) (p : t.getReg .x4 = w base)
+private theorem route (inst : CodeAt im 28712 code) (pc : t.pc = 29004) (p : t.getReg .x4 = w base)
     (serial' : t.getReg .x28 = serial base n) (hi : n ≤ 7) (bd : base+1792 < 2^32) :
-    Steps image t 1 1 (t.setPC (if n = 0 then 29008 else 28888)) := by
-  have ins : fetch image t = some (.base (.BLTU .x4 .x28 (-116))) :=
-    (CodeAt.fetch_at code_at 73 _ rfl t pc).trans rfl
+    Steps im t 1 1 (t.setPC (if n = 0 then 29008 else 28888)) := by
+  have ins : fetch im t = some (.base (.BLTU .x4 .x28 (-116))) :=
+    (CodeAt.fetch_at inst 73 _ rfl t pc).trans rfl
   refine Steps.step ins ?_ (.refl _)
   rw [classify_sound (m := .branch .ltu .x4 .x28 (-116)) rfl, Micro.exec, CmpOp.eval,
     p, serial', pc, serial, BitVec.ult_eq_decide,
@@ -55,9 +57,9 @@ private theorem route (pc : t.pc = 29004) (p : t.getReg .x4 = w base)
     simp only [decide_eq_true_eq]; omega) rfl rfl, ite_not]
   rfl
 
-theorem degree (h : AtDegree s hdr dest base d n x) :
-    ∃ t, Steps image s (2+extra d n) (2+extra d n) t ∧ Checked s t hdr dest d n x := by
-  have first := test h
+theorem degree (inst : CodeAt im 28712 code) (h : AtDegree s hdr dest base d n x) :
+    ∃ t, Steps im s (2+extra d n) (2+extra d n) t ∧ Checked s t hdr dest d n x := by
+  have first := test inst h
   by_cases same : d = n
   · rw [if_pos same] at first
     let u := s.setPC 28992
@@ -69,10 +71,10 @@ theorem degree (h : AtDegree s hdr dest base d n x) :
       have b := h.record.valid (k := 32) (by decide) (by decide)
       have c := h.record.valid (k := 40) (by decide) (by decide)
       repeat' first | constructor | exact a | exact b | exact c
-    have sub : CodeAt image 28992 (part 70 3) := CodeAt.sub code_at 70 3 (by decide)
+    have sub : CodeAt im 28992 (part 70 3) := CodeAt.sub inst 70 3 (by decide)
     have write := symRun_sound saveMark sub u rfl valid
     let v := saveMark.res.toState u
-    have back := route (t := v) rfl h.initial h.pos h.count h.bound
+    have back := route inst (t := v) rfl h.initial h.pos h.count h.bound
     let z := v.setPC (if n = 0 then 29008 else 28888)
     have regs (i : Reg) : z.getReg i = s.getReg i := by cases i <;> rfl
     have keep (i : Word) (away : i.toNat < dest.toNat+24 ∨ dest.toNat+48 ≤ i.toNat) :
@@ -101,7 +103,7 @@ theorem degree (h : AtDegree s hdr dest base d n x) :
     simp [load,z,v,saveMark.res,memEval,Addr.eval,E.eval,base',lo,mid,hi,
       BitVec.add_assoc]
   · rw [if_neg same] at first
-    have back := route (t := s.setPC 29004) rfl h.initial h.pos h.count h.bound
+    have back := route inst (t := s.setPC 29004) rfl h.initial h.pos h.count h.bound
     rw [extra, if_neg same]
     refine ⟨_, first.trans back, rfl, ?_, ?_, fun _ _ => rfl, (if_neg same).symm⟩
     · exact ⟨h.ports.radix,h.ports.op,h.ports.src,h.ports.len,h.ports.dst,h.ports.header,h.ports.pad⟩
@@ -128,8 +130,8 @@ private theorem link_even {v : Word} (even : v.toNat % 2 = 0) : v &&& ~~~1#64 = 
   · simp only [BitVec.getLsbD_and, BitVec.getLsbD_not, hi, decide_true, Bool.true_and]
     simp [e]
 
-theorem exit (h : AtDegree s hdr dest base d 0 x) (chk : Checked s t hdr dest d 0 x) :
-    ∃ u, Steps image t 5 5 u ∧ Done s u hdr dest (x, if d = 0 then x else load s (dest+24)) := by
+theorem exit (inst : CodeAt im 28712 code) (h : AtDegree s hdr dest base d 0 x) (chk : Checked s t hdr dest d 0 x) :
+    ∃ u, Steps im t 5 5 u ∧ Done s u hdr dest (x, if d = 0 then x else load s (dest+24)) := by
   have pc : t.pc = 29008 := chk.pc
   have out : t.getReg .x22 = dest := (chk.regs _).trans h.out
   have valid : finish.res.obligs t := by
@@ -139,7 +141,7 @@ theorem exit (h : AtDegree s hdr dest base d 0 x) (chk : Checked s t hdr dest d 
     have c := h.record.valid (k := 16) (by decide) (by decide)
     have e := h.record.valid (k := 56) (by decide) (by decide)
     repeat' first | constructor | exact a | exact b | exact c | exact e
-  have sub : CodeAt image 29008 (part 74 5) := CodeAt.sub code_at 74 5 (by decide)
+  have sub : CodeAt im 29008 (part 74 5) := CodeAt.sub inst 74 5 (by decide)
   have run := symRun_sound finish sub t pc valid
   let u := finish.res.toState t
   have reg : RegsPreserved clobbered t u := SymState.regsPreserved rfl t _
@@ -213,14 +215,23 @@ private theorem mark_price (d n : Nat) :
   unfold extra markCost
   split_ifs <;> omega
 
-theorem descend (q : Hash) (h : AtDegree s hdr dest base d n x) :
-    ∃ t, Path q s (steps d n) n (ordinary d n) t ∧
+/-- Requests following the initial pair, in descending serial order. -/
+def unaryQueries (q : Hash) (hdr : Word) (base : Nat) : Nat → Triple → List Query
+  | 0, _ => []
+  | n+1, x => query hdr (serial base n) x zero ::
+      unaryQueries q hdr base n (absorb q hdr (serial base n) x zero)
+
+def queries (q : Hash) (s : MachineState) (hdr : Word) (base nonce : Nat) :=
+  firstQuery s hdr base nonce :: unaryQueries q hdr base 7 (initial q s hdr base nonce)
+
+theorem descend (inst : CodeAt im 28712 code) (q : Hash) (h : AtDegree s hdr dest base d n x) :
+    ∃ t, Traced im q s (steps d n) n (ordinary d n) t (unaryQueries q hdr base n x) ∧
       Done s t hdr dest ((walk q hdr base d n x).1,
         if d ≤ n then (walk q hdr base d n x).2 else load s (dest+24)) := by
   induction n generalizing s x with
   | zero =>
-    obtain ⟨t, run, chk⟩ := degree h
-    obtain ⟨u, last, done⟩ := exit h chk
+    obtain ⟨t, run, chk⟩ := degree inst h
+    obtain ⟨u, last, done⟩ := exit inst h chk
     have time : 2+extra d 0 + 5 = steps d 0 := by
       unfold extra steps markCost
       split_ifs <;> omega
@@ -228,9 +239,9 @@ theorem descend (q : Hash) (h : AtDegree s hdr dest base d n x) :
     · simpa only [steps,ordinary,Nat.mul_zero] using time
     · simpa only [walk, Nat.le_zero] using done
   | succ n ih =>
-    obtain ⟨v, save, chk⟩ := degree h
+    obtain ⟨v, save, chk⟩ := degree inst h
     obtain ⟨b, call, cur, scratch, kept⟩ :=
-      onward q h (t := v) chk.pc chk.ports chk.regs
+      onward inst q h (t := v) chk.pc chk.ports chk.regs
     obtain ⟨t, rest, done⟩ := ih cur
     have regs : RegsPreserved smallRegs s b := fun r he =>
       (kept r he).trans (chk.regs r)
@@ -240,7 +251,7 @@ theorem descend (q : Hash) (h : AtDegree s hdr dest base d n x) :
       have out : (dest+48).toNat = dest.toNat+48 := h.record.add (k := 48) (by decide)
       have hi := h.apart
       exact (scratch _ (Or.inr (by omega))).trans (chk.frame _ (by omega))
-    refine ⟨t, (((Path.steps save).trans call).trans rest).cost ?_ ?_ ?_,
+    refine ⟨t, (((Traced.steps save).trans call).trans rest).cost ?_ ?_ ?_,
       done.pc.trans (regs _ (by decide)), done.ports, regs.trans done.regs (by decide)
         (fun _ h => h), ?_, done.links.trans same, done.flag, done.root, ?_⟩
     · unfold steps; omega
@@ -254,10 +265,11 @@ theorem descend (q : Hash) (h : AtDegree s hdr dest base d n x) :
 
 /-- The fixed-hash path has 243 instructions, 8 one-block HASH calls
 and 259 ordinary cycles. The total cycle count is 1299. -/
-theorem run (q : Hash) (h : Ready s hdr base d nonce dest) :
-    ∃ t, Path q s 243 8 259 t ∧ Done s t hdr dest (spec q s hdr base d nonce) := by
-  obtain ⟨u, first, input, scratch, kept⟩ := start q h
-  obtain ⟨t, rest, done⟩ := descend q input
+theorem runAt (inst : CodeAt im 28712 code) (q : Hash) (h : Ready s hdr base d nonce dest) :
+    ∃ t, Traced im q s 243 8 259 t (queries q s hdr base nonce) ∧
+      Done s t hdr dest (spec q s hdr base d nonce) := by
+  obtain ⟨u, first, input, scratch, kept⟩ := start inst q h
+  obtain ⟨t, rest, done⟩ := descend inst q input
   rw [if_pos h.degree] at done
   have out : (dest+48).toNat = dest.toNat+48 := h.record.add (k := 48) (by decide)
   refine ⟨t, (first.trans rest).cost ?_ rfl ?_, done.pc.trans (kept _ (by decide)),
@@ -269,11 +281,17 @@ theorem run (q : Hash) (h : Ready s hdr base d nonce dest) :
   · intro z outside away
     exact (done.frame z outside away).trans (scratch z outside)
 
+theorem run (q : Hash) (h : Ready s hdr base d nonce dest) :
+    ∃ t, Path q s 243 8 259 t ∧ Done s t hdr dest (spec q s hdr base d nonce) := by
+  obtain ⟨t, path, done⟩ := runAt code_at q h
+  exact ⟨t, path.toPath, done⟩
+
 theorem piece (q : Hash) (h : Ready s hdr base d nonce dest) :
     ∃ t pair, PaidSign.Piece image q (Eq t) s 8 ∧ Done s t hdr dest pair := by
   obtain ⟨t, path, done⟩ := run q h
   exact ⟨t, _, ⟨259,path.fixed⟩, done⟩
 
+#print axioms runAt
 #print axioms run
 #print axioms piece
 

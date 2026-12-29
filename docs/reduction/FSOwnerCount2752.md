@@ -56,6 +56,15 @@ Here is why there are no further debits.
   flag clearing, dispatch and frame initialization use no HASH,
   as in [to_seek_funded](../../src/SignOwnerFunded.lean). A truncated
   execution costs at most the full prefix allowance.
+* [MenuChain.run](../../src/SignLogMenuChain2752.lean) on the
+  failure-log image accounts for one quarter or half chain
+  from a ready frame at 0x7028. The two-record request at
+  0x70a4 is followed by seven unary requests at 0x7110, in
+  serial order 6 down to 0. Saving the chosen degree and
+  the endpoint is included in the 243 instructions, eight
+  one-block calls and 259 ordinary cycles. This counts one
+  chain when called. The cache tests decide which calls occur.
+
 * Labels are computed from the reply already in registers or
   memory. The owner tree's parent moduli are 128,512,512, then
   zero, one or two copies of 16, then 256. The menu tip uses
