@@ -64,7 +64,7 @@ if __name__ == '__main__':
     if out:
         out.mkdir()
     modules = dict(sources())
-    assert len(modules) == 101
+    assert len(modules) == 105
     for name, text in modules.items():
         file = (out or ROOT/'src')/(name+'.lean')
         if out:

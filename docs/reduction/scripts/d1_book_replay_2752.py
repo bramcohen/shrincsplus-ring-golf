@@ -162,7 +162,7 @@ def check():
     for line in tariffs.MIXED.splitlines():
         l,m,c,p,total = map(int,line.split())
         jobs.append(((l,p,[c],76,m),[total]))
-    assert len(jobs) == 49 and sum(len(v) for _, v in jobs) == 66
+    assert len(jobs) == 51 and sum(len(v) for _, v in jobs) == 68
     for i in map(int,sys.argv[1:] or range(len(jobs))):
         assert 0 <= i < len(jobs)
         args,target = jobs[i]

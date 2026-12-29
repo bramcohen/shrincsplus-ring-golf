@@ -79,6 +79,8 @@ theorem checkedPrices : Checked prices :=
    ⟨by decide, by decide, by decide, D1Plain6P7.bound3⟩,
    ⟨by decide, by decide, by decide, D1Plain6P7.bound4⟩,
    ⟨by decide, by decide, by decide, D1Plain6P7.bound5⟩,
+   ⟨D1MixedEvidence.checked.key42,rfl⟩,
+   ⟨D1MixedEvidence.checked.key43,rfl⟩,
    trivial⟩
 #print axioms checkedPrices
 end Uniform2754.D1
