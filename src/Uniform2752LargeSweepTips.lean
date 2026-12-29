@@ -29,17 +29,17 @@ private theorem tip_residue {a b : ℕ} (ha : a < 4098) (hb : b < 2049)
   omega
 
 theorem tip_gap (b : Bool) {n r g c x : ℕ}
-    (hi : n ≤ 128) (smallR : r < n) (bit : c < 2) (offset : guardOffset g)
+    (hi : n ≤ 128) (smallR : r < n) (bit : c < 2) (offset : g = 0 ∨ guardOffset g)
     (hx : x ≤ n) (last : n = 1 → x = (!b).toNat) :
     ¬ (b.toNat * n * 2 + r * 2 + g * 2 + c) ≡
       ((if b = false then 3 else 0) * n + 1024 + x) [MOD 2049] := by
   apply tip_residue
-  all_goals rcases offset with h|h|h|h|h|h <;> cases b <;>
+  all_goals rcases offset with h|h|h|h|h|h|h <;> cases b <;>
     simp only [Bool.toNat_false,Bool.toNat_true,Bool.not_true,Bool.not_false,
       if_true,Bool.true_eq_false,if_false,zero_mul,one_mul] at * <;> omega
 
-theorem guard_tip_miss (p : Path) {a i x src g : ℕ} (date : a + 1 + i = 44)
-    (late : 36 ≤ a) (tip : retainedTip (p.dir a) i x) (offset : guardOffset g)
+theorem protected_tip_miss (p : Path) {a i x src g : ℕ} (date : a + 1 + i = 44)
+    (late : 36 ≤ a) (tip : retainedTip (p.dir a) i x) (offset : g = 0 ∨ guardOffset g)
     (hs : src ≡ (p.site 44).val + g [MOD 2049]) :
     ¬ (fiber src 1 (markerSite p a i x)).Nonempty := by
   rintro ⟨b,hb⟩
@@ -72,6 +72,12 @@ theorem guard_tip_miss (p : Path) {a i x src g : ℕ} (date : a + 1 + i = 44)
   · apply Nat.ModEq.add_left_cancel' (4*(p.site a).val*2^i)
     ring_nf at direct ⊢
     exact direct
+
+theorem guard_tip_miss (p : Path) {a i x src g : ℕ} (date : a + 1 + i = 44)
+    (late : 36 ≤ a) (tip : retainedTip (p.dir a) i x) (offset : guardOffset g)
+    (hs : src ≡ (p.site 44).val + g [MOD 2049]) :
+    ¬ (fiber src 1 (markerSite p a i x)).Nonempty :=
+  protected_tip_miss p date late tip (Or.inr offset) hs
 
 /-- Guards have no positive correction to later contacts when only
 retained tips can occur at the final date. -/
