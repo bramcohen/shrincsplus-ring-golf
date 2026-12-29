@@ -46,7 +46,9 @@ theorem columnsAt_eq (u b q : ℕ) (F : RetainPacked2752.Price)
     refine sum_congr rfl fun e he => ?_
     rw [RetainPacked2752.column_eq, perColumn_eq _ _ _ _ _ _ _ _ _ hn (mem_range.mp he)]
     <;> rfl
-  · simp only [columnsAt, packedState, if_neg hn, value]
+  · have hw : ¬ (packedState w).k+(packedState w).x+n ≤ q := hn
+    rw [columnsAt, if_neg hw, if_neg hn]
+    rfl
 
 theorem columns_eq (u b q : ℕ) (F : RetainPacked2752.Price)
     (x : RetainPacked2752.State) (i j : Bool) (M : Vec) (hb : b ≤ 7)
