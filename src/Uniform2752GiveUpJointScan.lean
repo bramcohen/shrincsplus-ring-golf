@@ -8,7 +8,7 @@ Statement. `gives_up_2752_of_scan`: for the item-17e `Inputs` and a scan set
 `scan : Digest.Place → Stage → Set D`, the four `FreshScan` hypotheses `FootAvoidsScan`,
 `ScanMissesBase`, `ScanMissesSeed` and `RowsCoverScan`, taken at the actual read sets (base
 `liftSet D (baseSet lost)`, foot `liftSet D (footSet sk m visit p st)`, with
-`D = signDomain images2752 sk m lost mark visit`), give
+`D = signDomain legacy2752 sk m lost mark visit`), give
 `Pr[good key ∧ no output] ≤ 1/2^395` for the 2,752 signer.
 
 Proof: `FreshQuotes2.fresh_of_scan` gives `FreshVisitAvg … FreshRetry.ceiling` and
@@ -43,19 +43,19 @@ variable {Out : Type} {sk : SecretKey} {m : Message}
 
 /-- The 2,752 give-up bound from the instance inputs and the scan-route hypotheses. -/
 theorem gives_up_2752_of_scan (I : Inputs sk m lost mark visit)
-    (scan : Digest.Place → Stage → Set (signDomain images2752 sk m lost mark visit))
-    (hfoot : FootAvoidsScan (initialState images2752 .sign (sk,m)) mark visit lost
-      (fun p st => liftSet (signDomain images2752 sk m lost mark visit) (footSet sk m visit p st))
+    (scan : Digest.Place → Stage → Set (signDomain legacy2752 sk m lost mark visit))
+    (hfoot : FootAvoidsScan (initialState legacy2752 .sign (sk,m)) mark visit lost
+      (fun p st => liftSet (signDomain legacy2752 sk m lost mark visit) (footSet sk m visit p st))
       scan)
-    (hbase : ScanMissesBase (initialState images2752 .sign (sk,m)) mark visit lost
-      (liftSet (signDomain images2752 sk m lost mark visit) (baseSet lost)) scan)
-    (hseed : ScanMissesSeed (initialState images2752 .sign (sk,m)) mark visit lost scan)
-    (rows : RowsCoverScan (initialState images2752 .sign (sk,m)) mark visit lost
-      (liftSet (signDomain images2752 sk m lost mark visit) (baseSet lost))
-      (fun p st => liftSet (signDomain images2752 sk m lost mark visit) (footSet sk m visit p st))
+    (hbase : ScanMissesBase (initialState legacy2752 .sign (sk,m)) mark visit lost
+      (liftSet (signDomain legacy2752 sk m lost mark visit) (baseSet lost)) scan)
+    (hseed : ScanMissesSeed (initialState legacy2752 .sign (sk,m)) mark visit lost scan)
+    (rows : RowsCoverScan (initialState legacy2752 .sign (sk,m)) mark visit lost
+      (liftSet (signDomain legacy2752 sk m lost mark visit) (baseSet lost))
+      (fun p st => liftSet (signDomain legacy2752 sk m lost mark visit) (footSet sk m visit p st))
       scan) :
     Pr[fun z => z.1 = false ∧ z.2.output = none |
-      withRandomOracle (withKeyEvent lost (images2752.run .sign (sk,m)))] ≤
+      withRandomOracle (withKeyEvent lost (legacy2752.run .sign (sk,m)))] ≤
         (1 : ENNReal) / 2^395 :=
   JointLive.gives_up_2752 I (FreshQuotes2.fresh_of_scan hfoot hbase hseed rows)
 

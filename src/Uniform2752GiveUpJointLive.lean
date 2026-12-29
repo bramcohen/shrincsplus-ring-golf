@@ -14,7 +14,7 @@ Statement.
   `key_of_live` and `family_of_live`, and the cover `joint_cover_of_live`.
 * `gives_up_joint_of_live_loaded`: `loaded` replaced by the four loader facts
   (`LoadedOfImage.loaded_of_layout`).
-* `gives_up_2752`: at the item-17e instance `ImageLiveInstance.image2752 I` on `images2752`, with
+* `gives_up_2752`: at the item-17e instance `ImageLiveInstance.image2752 I` on `legacy2752`, with
   `loaded` discharged by `loaded_2752`. The hypotheses left are the instance's named `Inputs` and
   `fresh` over the actual read sets: base `liftSet D (baseSet lost)` (the key event's footprint) and
   foot `liftSet D (footSet sk m visit p st)` (the non-message queries of runs stopping at `st`).
@@ -85,22 +85,22 @@ open Uniform2752.GiveUp.ImageLiveInstance (Inputs image2752 baseSet footSet load
 /-- The read sets the 2,752 `fresh` is asked over: the key event's footprint and the actual
 fail reads. -/
 theorem gives_up_2752_sets (I : Inputs sk m lost mark visit) :
-    (runReach_of_live (image2752 I) (signDomain images2752 sk m lost mark visit)).base =
-        liftSet (signDomain images2752 sk m lost mark visit) (baseSet lost) ∧
-      ∀ p st, (runReach_of_live (image2752 I) (signDomain images2752 sk m lost mark visit)).foot
-          p st = liftSet (signDomain images2752 sk m lost mark visit) (footSet sk m visit p st) :=
+    (runReach_of_live (image2752 I) (signDomain legacy2752 sk m lost mark visit)).base =
+        liftSet (signDomain legacy2752 sk m lost mark visit) (baseSet lost) ∧
+      ∀ p st, (runReach_of_live (image2752 I) (signDomain legacy2752 sk m lost mark visit)).foot
+          p st = liftSet (signDomain legacy2752 sk m lost mark visit) (footSet sk m visit p st) :=
   ⟨rfl, fun _ _ => rfl⟩
 
 /-- The give-up bound of the 2,752 signer: the named `Inputs` and `fresh` are what is left. -/
 theorem gives_up_2752 (I : Inputs sk m lost mark visit)
     (fresh : Uniform2752.GiveUp.Avg2.FreshVisitAvg
-      (D := signDomain images2752 sk m lost mark visit)
-      (initialState images2752 .sign (sk,m)) mark visit lost
-      (runReach_of_live (image2752 I) (signDomain images2752 sk m lost mark visit)).base
-      (runReach_of_live (image2752 I) (signDomain images2752 sk m lost mark visit)).foot
+      (D := signDomain legacy2752 sk m lost mark visit)
+      (initialState legacy2752 .sign (sk,m)) mark visit lost
+      (runReach_of_live (image2752 I) (signDomain legacy2752 sk m lost mark visit)).base
+      (runReach_of_live (image2752 I) (signDomain legacy2752 sk m lost mark visit)).foot
       Uniform2752.FreshRetry.ceiling) :
     Pr[fun z => z.1 = false ∧ z.2.output = none |
-      withRandomOracle (withKeyEvent lost (images2752.run .sign (sk,m)))] ≤
+      withRandomOracle (withKeyEvent lost (legacy2752.run .sign (sk,m)))] ≤
         (1 : ENNReal) / 2^395 :=
   gives_up_joint_of_live (image2752 I) (loaded_2752 sk m) fresh
 

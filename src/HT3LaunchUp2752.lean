@@ -71,7 +71,7 @@ theorem keygen_ascent (sk : SecretKey) (h : Hash) :
   exact ⟨t,v,_,_,LeafAll.join front path,by omega,by omega,loaded,out⟩
 
 theorem signer_ascent (sk : SecretKey) (msg : Message) (h : Hash) :
-    let s := initialState images2752 .sign (sk,msg)
+    let s := initialState legacy2752 .sign (sk,msg)
     ∃ t v i j, Runs .sign h s v i j 380726 ∧ i ≤ 31226660 ∧ j ≤ 89048366 ∧
       First sk h t ∧ FirstAscent .sign h t v ∧ Retained.Range h s v 0 389340 i := by
   obtain ⟨t,i,j,front,hi,hj,loaded,marks⟩ := loaded_signer_retained sk msg h

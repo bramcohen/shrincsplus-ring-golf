@@ -38,7 +38,7 @@ theorem keygen_route64 (sk : SecretKey) (h : Hash) :
   exact ⟨t,v,x,z,y,_,_,i,j,n,LeafAll.join prior out.run,by omega,by omega,by omega,by omega,r,prior,out⟩
 
 theorem signer_route64 (sk : SecretKey) (msg : Message) (h : Hash) :
-    let s := initialState images2752 .sign (sk,msg)
+    let s := initialState legacy2752 .sign (sk,msg)
     ∃ t v x z y p q i j n, Runs .sign h s y (p+i) (q+j) (380737+n) ∧
       p ≤ 31227766 ∧ q ≤ 89051089 ∧ p+i ≤ 31227906 ∧ q+j ≤ 89051376 ∧
       First sk h t ∧ Runs .sign h s z p q 380737 ∧ Route .sign h t v x z y i j n ∧

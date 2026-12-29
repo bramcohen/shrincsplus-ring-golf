@@ -36,7 +36,7 @@ theorem keygen_refill64 (sk : SecretKey) (h : Hash) :
   exact ⟨t,x,z,y,_,_,i,LeafAll.join prior out.run,by omega,by omega,by omega,by omega,r,prior,out⟩
 
 theorem signer_refill64 (sk : SecretKey) (msg : Message) (h : Hash) :
-    let s := initialState images2752 .sign (sk,msg)
+    let s := initialState legacy2752 .sign (sk,msg)
     ∃ t x z y p q i, Runs .sign h s y (p+i) (q+(i+147)) 380738 ∧
       p ≤ 31227766 ∧ q ≤ 89051089 ∧ p+i ≤ 31227960 ∧ q+(i+147) ≤ 89051430 ∧
       First sk h t ∧ Runs .sign h s z p q 380737 ∧ Continued .sign h t x z y i ∧

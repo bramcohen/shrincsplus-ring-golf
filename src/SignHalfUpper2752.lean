@@ -16,7 +16,7 @@ set_option autoImplicit false
 set_option maxRecDepth 8000
 set_option maxHeartbeats 800000
 
-abbrev program := images2752.image .sign
+abbrev program := legacy2752.image .sign
 def code := Alias29.Images.unpack 32 15 Alias29.Images.Sections.CODE_unrank_half
 
 theorem placed : CodeAt program 0x20b0 code :=

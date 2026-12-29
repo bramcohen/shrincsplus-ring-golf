@@ -27,7 +27,7 @@ theorem keygen_first_pair (sk : SecretKey) (h : Hash) :
   exact ⟨t,w,_,_,LeafAll.join front path,by omega,by omega,loaded,pair⟩
 
 theorem signer_first_pair (sk : SecretKey) (msg : Message) (h : Hash) :
-    let s := initialState images2752 .sign (sk,msg)
+    let s := initialState legacy2752 .sign (sk,msg)
     ∃ t w i j, Runs .sign h s w i j 380725 ∧ i ≤ 31226588 ∧ j ≤ 89048147 ∧
       First sk h t ∧ FirstPair .sign t w ∧ Retained.Range h s w 0 389340 i := by
   obtain ⟨t,i,j,front,hi,hj,loaded,marks⟩ := loaded_signer_retained sk msg h
