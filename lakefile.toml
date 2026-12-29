@@ -2417,6 +2417,7 @@ globs = [
   "HT3LaunchThird2752",
   "HT3LaunchThirdCall",
   "HT3LaunchThirdStore2752",
+  "HT3LaunchTransitionFrame",
   "HT3LaunchTransitionStack",
   "HT3LaunchUp2752",
   "HT3LaunchVisits2752",
