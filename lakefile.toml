@@ -4743,6 +4743,7 @@ globs = [
   "Top2752ScanFuel",
   "Top2752ScanFuelPrice",
   "Top2752ScanHave",
+  "Top2752ScanIndices",
   "Top2752ScanInputs",
   "Top2752ScanInsert",
   "Top2752ScanLoopB",
