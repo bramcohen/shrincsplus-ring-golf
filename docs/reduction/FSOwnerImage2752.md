@@ -348,6 +348,20 @@ one lookup word and the selected token. If it fails, the machine still
 performs both loads, but neither value needs a premise. A match still
 has to pass the history checks before a paid visit.
 
+[SignLogSaltHistory2752](../../src/SignLogSaltHistory2752.lean)
+follows both refreshes through that decision. A target miss needs no
+coordinate, bitmap or log premise and takes two more cycles. On a match
+the coordinates determine a row byte. A clear row leads to a pair-bit
+test. The image reads the failure-log count only if both tests pass.
+Rejection restores the scan registers. Both kinds of skip advance x25
+once and reach 0x1238 or, on the last salt, 0x136c. A selected place
+reaches 0x13c0 with the row, pair and bit registers of `Paying`.
+
+`history_comparison` keeps the single query on both paths.
+`HistoryExit.issued` identifies it as the whole `jobPhys` trace on a skip.
+On selection the rest of the model trace is the chosen visit's ordered
+calls. Relating those later calls to the machine remains separate.
+
 ```lean
 theorem feeSkip (none : select' mark st.1 a = none) :
     model.charge n k st a = 1 ∧ model.visit n k st a = .skip (st.1, updated)
