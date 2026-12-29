@@ -4431,6 +4431,7 @@ globs = [
   "SignLogTopBatchCode",
   "SignLogTopEnterCode",
   "SignLogTopExitCode",
+  "SignLogTopSeekCode",
   "SignLogTransport2752",
   "SignLogWrite2752",
   "SignLookupTable",
