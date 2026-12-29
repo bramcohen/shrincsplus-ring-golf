@@ -4962,6 +4962,7 @@ globs = [
   "Top2752ScanIndices",
   "Top2752ScanInputs",
   "Top2752ScanInsert",
+  "Top2752ScanJoinBatch",
   "Top2752ScanJoinOne",
   "Top2752ScanLoopB",
   "Top2752ScanLoopEntry",
