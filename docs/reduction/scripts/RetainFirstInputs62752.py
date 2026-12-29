@@ -29,10 +29,10 @@ def rows():
 
 def emit():
     print(f"""import RetainPriceCache2752
-import RetainTableInputs2752
+import RetainListedRear2752
 
 namespace {NS}
-open Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse.Later.Walk2752.Source2752.Terminal (tables)
+open Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse.Later.Walk2752.Source2752.Terminal (tables readRear_eq)
 set_option maxHeartbeats 50000000
 set_option maxRecDepth 36000
 set_option synthInstance.maxSize 1024
@@ -41,9 +41,10 @@ set_option exponentiation.threshold 65536
     groups = {"Rear": [], "Rank": []}
     for name, kind, data in rows():
         show(name, f"PriceCache.{kind}", data)
+        step = "  rw [readRear_eq]\n" if kind == "Rear" else ""
         print(f"""theorem {name}_eq :
     PriceCache.Valid (PriceCache.read{kind} (tables 6)) {name} := by
-  unfold PriceCache.Valid
+{step}  unfold PriceCache.Valid
   decide +kernel
 """)
         if kind in groups:

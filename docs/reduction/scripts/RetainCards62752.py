@@ -88,13 +88,14 @@ set_option exponentiation.threshold 65536
 def block(kind, key):
     label = name(kind, key)
     data = ",\n".join(f"  ({literal(k)},{v})" for k, v in contents(kind, key))
+    step = "  rw [readRear_eq]\n" if kind == "Rear" else ""
     return f"""def {label} : List (PriceCache.{kind} × Nat) := [
 {data}
 ]
 
 theorem {label}_eq :
     PriceCache.Valid (PriceCache.read{kind} (tables 6)) {label} := by
-  unfold PriceCache.Valid
+{step}  unfold PriceCache.Valid
   decide +kernel
 
 """
@@ -111,7 +112,10 @@ def sources():
 
 
 def module(kind, rows):
-    return (header(["RetainCards2752", "RetainTableInputs2752"]) +
+    base = header(["RetainCards2752", "RetainTableInputs2752"])
+    if kind == "Rear":
+        base = base.replace("RetainTableInputs2752", "RetainListedRear2752").replace("(tables)", "(tables readRear_eq)")
+    return (base +
             "".join(block(kind, key) for key in rows) + f"end {NS}\n")
 
 

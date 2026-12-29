@@ -1,8 +1,8 @@
 import RetainCards2752
-import RetainTableInputs2752
+import RetainListedRear2752
 
 namespace RetainPacked2752.ColdClip.Input6
-open Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse.Later.Walk2752.Source2752.Terminal (tables)
+open Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse.Later.Walk2752.Source2752.Terminal (tables readRear_eq)
 open PriceCache (Cards)
 set_option maxHeartbeats 50000000
 set_option maxRecDepth 48000
@@ -36,6 +36,7 @@ def rear0_0_3_3 : List (PriceCache.Rear × Nat) := [
 
 theorem rear0_0_3_3_eq :
     PriceCache.Valid (PriceCache.readRear (tables 6)) rear0_0_3_3 := by
+  rw [readRear_eq]
   unfold PriceCache.Valid
   decide +kernel
 
@@ -69,6 +70,7 @@ def rear0_0_5_2 : List (PriceCache.Rear × Nat) := [
 
 theorem rear0_0_5_2_eq :
     PriceCache.Valid (PriceCache.readRear (tables 6)) rear0_0_5_2 := by
+  rw [readRear_eq]
   unfold PriceCache.Valid
   decide +kernel
 
@@ -99,6 +101,7 @@ def rear0_0_5_3 : List (PriceCache.Rear × Nat) := [
 
 theorem rear0_0_5_3_eq :
     PriceCache.Valid (PriceCache.readRear (tables 6)) rear0_0_5_3 := by
+  rw [readRear_eq]
   unfold PriceCache.Valid
   decide +kernel
 
@@ -134,6 +137,7 @@ def rear0_0_6_1 : List (PriceCache.Rear × Nat) := [
 
 theorem rear0_0_6_1_eq :
     PriceCache.Valid (PriceCache.readRear (tables 6)) rear0_0_6_1 := by
+  rw [readRear_eq]
   unfold PriceCache.Valid
   decide +kernel
 
@@ -167,6 +171,7 @@ def rear0_0_6_2 : List (PriceCache.Rear × Nat) := [
 
 theorem rear0_0_6_2_eq :
     PriceCache.Valid (PriceCache.readRear (tables 6)) rear0_0_6_2 := by
+  rw [readRear_eq]
   unfold PriceCache.Valid
   decide +kernel
 
@@ -197,6 +202,7 @@ def rear0_0_6_3 : List (PriceCache.Rear × Nat) := [
 
 theorem rear0_0_6_3_eq :
     PriceCache.Valid (PriceCache.readRear (tables 6)) rear0_0_6_3 := by
+  rw [readRear_eq]
   unfold PriceCache.Valid
   decide +kernel
 
@@ -230,6 +236,7 @@ def rear0_0_7_2 : List (PriceCache.Rear × Nat) := [
 
 theorem rear0_0_7_2_eq :
     PriceCache.Valid (PriceCache.readRear (tables 6)) rear0_0_7_2 := by
+  rw [readRear_eq]
   unfold PriceCache.Valid
   decide +kernel
 
@@ -260,6 +267,7 @@ def rear0_0_7_3 : List (PriceCache.Rear × Nat) := [
 
 theorem rear0_0_7_3_eq :
     PriceCache.Valid (PriceCache.readRear (tables 6)) rear0_0_7_3 := by
+  rw [readRear_eq]
   unfold PriceCache.Valid
   decide +kernel
 
@@ -293,6 +301,7 @@ def rear0_0_9_2 : List (PriceCache.Rear × Nat) := [
 
 theorem rear0_0_9_2_eq :
     PriceCache.Valid (PriceCache.readRear (tables 6)) rear0_0_9_2 := by
+  rw [readRear_eq]
   unfold PriceCache.Valid
   decide +kernel
 
@@ -323,6 +332,7 @@ def rear0_0_9_3 : List (PriceCache.Rear × Nat) := [
 
 theorem rear0_0_9_3_eq :
     PriceCache.Valid (PriceCache.readRear (tables 6)) rear0_0_9_3 := by
+  rw [readRear_eq]
   unfold PriceCache.Valid
   decide +kernel
 
@@ -358,6 +368,7 @@ def rear0_0_10_1 : List (PriceCache.Rear × Nat) := [
 
 theorem rear0_0_10_1_eq :
     PriceCache.Valid (PriceCache.readRear (tables 6)) rear0_0_10_1 := by
+  rw [readRear_eq]
   unfold PriceCache.Valid
   decide +kernel
 
@@ -391,6 +402,7 @@ def rear0_0_10_2 : List (PriceCache.Rear × Nat) := [
 
 theorem rear0_0_10_2_eq :
     PriceCache.Valid (PriceCache.readRear (tables 6)) rear0_0_10_2 := by
+  rw [readRear_eq]
   unfold PriceCache.Valid
   decide +kernel
 
