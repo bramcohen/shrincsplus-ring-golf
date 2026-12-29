@@ -4521,6 +4521,7 @@ globs = [
   "SignLogCapMachine2752",
   "SignLogCapMeeting2752",
   "SignLogCapNarrow2752",
+  "SignLogCapNewTag2752",
   "SignLogCapNext2752",
   "SignLogCapNondraw2752",
   "SignLogCapNormalize2752",
