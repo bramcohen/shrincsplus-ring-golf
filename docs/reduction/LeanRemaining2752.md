@@ -1,6 +1,6 @@
 # Closing security at 2,752 bytes
 
-Snapshot `dfa585ec23`. The finish line is a declaration with type
+Snapshot `81c8ba4b4f`. The finish line is a declaration with type
 `Alias29.U2752.images2752.Security` in an ordinary Lean import, with
 no assumptions on the reader, the machine, or numerical comparisons.
 The [ledger](Ledger2752.md) stops one implication earlier. Its reader
@@ -70,7 +70,7 @@ service and the installed experiment must come from the same draw.
 | R4 | Missing `prepare2752` in `ReaderPreparation2752.lean` | reader rows | L | R1. [Common preparation](ReaderPreparation2752.md) for rows, cmp and top. Fix the player tape, triangular draws, lifts, selector and tag law. Prove key cancellation at positive mass. Use defaults off support. |
 | R5 | Main rows, especially RowsPremise.joint_fst and rec_keep | reader rows | L | R4. Record the four decisions on every key. Prove the first marginal is avgKeys nu (original Dm), and equality to keep on support. [ReaderMixture §§2–3](ReaderMixture2752.md) needs cylinder completion and owner permutation. |
 | R6 | Main Msg, C, coin, v, adv, amount, cmp and [Comparison.main, rare, other](../../src/Uniform2752FinalPAveraged.lean) | reader rows | L | R3, R5. Build the [service](ReaderService2752.md), timed policy, both decoders and terminal replay for all permitted lifetimes and prices. Fix n and gap to zero and the amount to the supported lifetime mean with the stated defaults. |
-| R7 | Missing `coupledFour2752` in `ReaderGate2752.lean` applying [coupled_gate](../../src/Uniform2752CoupledGate.lean) | player path | L | R6. Physical gate and clock in [ReaderMixture §4](ReaderMixture2752.md). Include upper chain, tree, judge and key cells as the fourth family. Match suffix i to reader 4+i. Check placement, disjointness and unavailable live inputs. |
+| R7 | Main [coupled_full4](../../src/Uniform2752CoupledUpper.lean), missing physical instance `coupledFour2752` in `ReaderGate2752.lean` | player path | L | R6. Physical gate and clock in [ReaderMixture §4](ReaderMixture2752.md). Include upper chain, tree, judge and key cells as the fourth family. Match suffix i to reader 4+i. Check placement, disjointness and unavailable live inputs. |
 | R8 | Missing `installedWin2752` in `ReaderTop2752.lean`, deletion and two marginals | player path | L | C, R5, R7. Prove [ReaderTop (1)](ReaderTop2752.md) via [idealEqTrial and transferAtKey](../../src/Uniform2752MachineTransfer.lean) and the exchange. Retain secret, coins and honest test jointly. Keep the source amount marginal. |
 | R9 | Main [SignSplitKG](../../src/Uniform2752PlayerGuards.lean), [DescentK](../../src/Uniform2752PlayerPathKeepG.lean) and [residual_sum](../../src/Uniform2752PlayerResidual.lean) inputs | player path | L | G, F, R7. Supply common exteriors, synchronized sign and verifier logs, grants, earliest inactive issue, prefix closure and terminal guards. Prove hI, hK and hL under the full draw. [ReaderGuards](ReaderGuards2752.md) gives the specialization. |
 | R10 | Missing `installedPath2752` in `ReaderPath2752.lean` for [ReaderPath (1)](ReaderPath2752.md) | player path | L | R9. Pay live hits on the original tape, count uncached forms once, extend by zero and include unusable mass. With N = Q−6 and f = 2⁻¹²⁸ the extra residual is launchDelta ε + 6Nf². |
@@ -89,7 +89,7 @@ inequality, numerical majorant and summation.
 | H0 | Port LargePort.rp, keepAll and the hR, A, B₁–B₄, h₁–h₄, cover arguments of [hH1_of_inputs](../../src/Uniform2752HeavyBillParts.lean) | heavy bill | S | Set Rp to the actual regular probability, keepAll true, four empty sets. Match live i to q=i+1. |
 | H1 | Port LargePort.h16, h32, h64 | heavy bill | L | H0. Physical.sweep and Arithmetic.sweep, sw16, sw32, sw64 for 78 regular rows at loads 46 and above. Caps 1199707, 4037459 and 47150 ticks. |
 | H2 | Port LargePort.rest and hm | heavy bill | L | H0. Physical.first, mid and Arithmetic.first, mid, firstSum, midSum, spillSum. Split (32,29) in both sums. Use 388974387 and 9256927 + 21242 ticks. Keep the outer 303597 allowance separate. |
-| H3 | Port LargePort.hf | heavy bill | L | H0. Physical.finalDate and Arithmetic.finalSum. Use all nine labels together at 408 triples, including loss at the matching stop. Sum 114961936 ticks. |
+| H3 | Port LargePort.hf | heavy bill | L | H0. Physical.finalDate and Arithmetic.finalSum. Use [HighTerminal §5](Uniform2754WorkerThreeHighTerminal2752.md) at 408 triples. Set lastTicks k n j b to the row ceiling at b.val = 0 and zero elsewhere. Sum 108970753 ticks, leaving 5991183 below 114961936. Prove the physical and prefix comparisons for the whole date before summing. |
 | H4 | Alternative count test, missing `cappedRest` and `cappedMiddle` in `LargeCapped2752.lean` | unowned | L | Optional replacement for H2 and the keepAll choice. Use [SplitAudit §4](Uniform2754WorkerThreeSplitAudit2752.md) with Helpers.A throughout. Remove the explicit spill before rounding. Prove rest ≤ 390189042 and hm ≤ 9286386 on A. |
 | H | Port LargePort.heavy | heavy bill | S | H1, H2, H3. Instantiate the two proof structures for one table to give hH1, namely 10⁶ · largeBill coreHeavy ≤ 71358/100. |
 
@@ -134,7 +134,10 @@ does not turn a named assumption into a proved fact.
 | [DrawSplit, FirstPass, FirstPasses](../../src/Uniform2752MaskRows.lean), UpperFacts, OwnerFacts | R2, R3 via firstPasses_of_facts and law_of_facts. |
 | [Schema, FreeNone, RuleOff](../../src/Uniform2752CoupledSchema.lean), [Uses, OffN](../../src/Uniform2752CoupledService.lean), [Adaptive](../../src/Uniform2752CoupledExchange.lean) | R7 instantiates the schema and schedule. R8 uses sum_transfer on the actual free coordinates. |
 | [Deep, OtherDisj, OtherFree, OtherOff, Prescribed, BgForm](../../src/Uniform2752CoupledDeepRule.lean) | R7. Use the placed representative at the actual label. The snapshot's [prescribed_canon](../../src/Uniform2752CoupledTables.lean) asks for equality at every label. Prove Prescribed directly or narrow that premise. |
-| Family.free_law, presc_law, dec_enc, GateDisj, TableWord, Background and the equality of the other rule | R7 on every history. Verify the fourth family separately. The three-family instance cannot pay an upper hit. |
+| Family.free_law, presc_law, dec_enc, GateDisj, TableWord, Background and the equality of the other rule | R7 on every history. Use the four-family instance for upper hits. See [coupled_gate](../../src/Uniform2752CoupledGate.lean). |
+| [UData, PhysLive, UpShape, gate_disj4 and tableword4](../../src/Uniform2752CoupledUpper.lean) | R7. For every chain query at the physical packet, the submitted live operand equals its actual label. Verify Shape on all upper cells, including free ones. Extend W by table lookup on unused arguments and prove CandWord. |
+| [covered_of_steps](../../src/Uniform2752DescentRows.lean) arguments hAt, mateStep, actStep, pairStep and start | R9. Use both ordered root outputs, unary and pair steps at each first occurrence and the final active cut 13+c. Instantiate event_of_covered at the actual gathered list. |
+| Pending StepsOff in `Uniform2752DescentAssembly.lean` | R9. Physical steps off the paid events belong to the synchronized descent. The exact fields await the module on main. |
 | QData, MData, RData, VarSel, FixedIn, ValOut, UniqueM, CandWord, RecShape and the installation assumptions | R7 via [ReaderMixture §4](ReaderMixture2752.md). Match candidates to actual words. Pair seeds and show equality off installed addresses for [bg_reduce](../../src/Uniform2752CoupledInstall.lean). |
 | [Coupled](../../src/Uniform2752PlayerPathCases.lean), AllSites, AvailSpec, Close, Required, ProjEq and the three terminal memberships of [covered_of_mem](../../src/Uniform2752DescentCover.lean) | R7 for the table, R9 for first occurrences, hidden inputs, closure growth, no marks and the actual submitted bits through degree 35. |
 | pay_cases_keep_gk arguments w0, w1, Keep, InputEvent, coupled, split, descent and the event data | R9. Use weight one, retained wins, SignSplitKG with no IGen and DescentK. Use the actual list in the physical descent and event_nil on the auxiliary list. |
@@ -148,10 +151,8 @@ does not turn a named assumption into a proved fact.
 | Six.weighted low input and [weightedLate](../../src/Uniform2754ChainLateProofDpWeightedClose.lean) inputs | L. Use the late direct proof and [weightedIncompleteClosed](../../src/Uniform2754ChainLateProofDpIncompleteClosed.lean). |
 | RankStepHoldsNarrow, hT, R, hM1, hH1, hkg | X. The rank instance and rootCostV_chosen already supply the first two. The others are R, M, H and G. |
 
-Two names require care. No declaration named `StepsOff` or `PhysLive`
-was found in this snapshot. Check later imports before assigning them
-a proof status. [Request Physical](../../src/Uniform2752ReqCallsPackets.lean)
-is a different structure with nonneg, stable, base, request, work
+[Request Physical](../../src/Uniform2752ReqCallsPackets.lean)
+is a separate structure with nonneg, stable, base, request, work
 and loss fields. If used for the signing failure estimate, supply
 it under A. It cannot discharge LargePort.Physical.
 
