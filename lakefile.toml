@@ -2458,6 +2458,7 @@ globs = [
   "HT3LiveAppendFrameBefore",
   "HT3LiveAppendPersistentRegs",
   "HT3LiveAppendRecordHigh",
+  "HT3LiveAppendRecordLeft",
   "HT3LiveAppendRecordLow",
   "HT3LiveAppendSavedCursor",
   "HT3LiveAppendSavedKeep",
