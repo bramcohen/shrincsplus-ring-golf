@@ -2285,6 +2285,7 @@ globs = [
   "HT3LaunchBound2752",
   "HT3LaunchBranchFields2752",
   "HT3LaunchCallTrace",
+  "HT3LaunchCallerDescend",
   "HT3LaunchCompare2752",
   "HT3LaunchContinuedSignerStepLimit",
   "HT3LaunchDown2752",
