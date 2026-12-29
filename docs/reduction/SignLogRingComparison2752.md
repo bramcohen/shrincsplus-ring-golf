@@ -329,3 +329,24 @@ list while i ≤ j < count. Later rows preserve every earlier inner
 frame, and the final clear preserves all 128 frame positions. The two
 reads at offset 12 therefore agree even when several distinct moduli
 satisfy the fit predicate.
+
+A successful partner scan writes the link address p + 28 into the
+root frame cursor. For an occupied record the address is nonzero
+and below 2^32, so truncation and zero extension preserve it. The
+cursor is below 0x104000 and each record link is above that boundary.
+The cursor store therefore preserves the remaining chain. Subsequent
+selection starts at that link and sees exactly the remaining suffix.
+
+At append dispatch the frame is child 2 or 3, so its parent field
+is the root and its limit field supplies the bucket base. A register
+index k below 128 shifted left twice gives exactly 4k. First scan
+uses the same address rule with x8 as frame and the saved label as
+index, provided that the root cursor is zero.
+
+For a frame with room, the pending record is at END and its link
+at END + 28, strictly below LIMIT. A chain ends at its bucket head
+or at the link of a member. The head is at least LIMIT. Each member
+in this frame has index below the current count, so its link is below
+END. This proves separation from every terminal of this frame with
+no pairwise comparisons between records. The pending link must
+already read zero at dispatch.

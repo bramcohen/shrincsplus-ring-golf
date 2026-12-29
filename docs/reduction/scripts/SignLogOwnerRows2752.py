@@ -28,6 +28,11 @@ def check():
     for start, seek, tail in ((0x74c0, 0x7798, [616]),
                               (0x7c28, 0x7f7c, [162, 274]),
                               (0x840c, 0x87e0, [162, 77, 211])):
+        height = len(tail) + 3
+        # Each row sets x15 with addi x15, x0, immediate.
+        moduli = [word(pc) >> 20 for pc in range(start, seek, 4)
+                  if word(pc) & 0xfffff == (15 << 7) + 19]
+        assert moduli == [128, 512, 512] + [16] * (height - 4) + [256, 0]
         assert loaded(start + 12, 8) == 1150000
         for offset, cap in zip((204, 336, 468), (12250, 2640, 1250)):
             assert loaded(start + offset, 16) == 32 * cap
@@ -49,7 +54,13 @@ def check():
                 cursor += 72 * cap
         assert cursor <= 0x800000
         assert heads[0] + 512 <= heads[1]
-        print(f"height {len(tail)+3} heads {heads[0]:#x} {heads[1]:#x} end {cursor:#x}")
+        for base in heads:
+            assert base % 8 == 0
+            for k in range(moduli[0]):
+                addr = base + 4 * k
+                assert addr & ~7 == base + 8 * (k // 2)
+                assert addr + 4 <= base + 512
+        print(f"height {height} heads {heads[0]:#x} {heads[1]:#x} end {cursor:#x}")
 
 
 if __name__ == "__main__":
