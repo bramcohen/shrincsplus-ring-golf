@@ -7371,6 +7371,7 @@ globs = [
   "Uniform2752LargeFirstHorizon",
   "Uniform2752LargeFirstGuardTransfer",
   "Uniform2752LargeFirstTermSplit",
+  "Uniform2752LargeFirstGuardAverage",
   "Uniform2752LargeFirstTotals",
   "Uniform2752LargeFirstTrajectories",
   "Uniform2752LargeFirstWindow",
