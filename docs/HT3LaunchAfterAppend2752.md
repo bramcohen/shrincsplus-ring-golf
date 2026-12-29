@@ -70,8 +70,11 @@ states that for any remaining fuel, the rest of the call list is
 exactly the list from the destination state. This covers all scan
 lengths without assuming any particular HASH answers.
 
-`AfterAppend.clean` has the body of the status route’s `CleanRuns`.
-It carries any path predicate accepting the two one-block tags back
-from the destination. For the status route, a one-block query has
-`q.1 = 0`, so `addr q` is `q.2.toNat` and `header_outside` accepts
-both tags. The proof imports no status tables.
+Two steps remain to connect `AfterAppend.clean` to the status route.
+
+1. Prove there that each one-block query has `q.1 = 0`, use this to
+   reduce `addr q` to `q.2.toNat`, and apply `header_outside` to both tags.
+2. Connect the `OracleComp.construct` predicate in `AfterAppend.clean`
+   to `PathAll` in `CleanRuns`.
+
+This proof imports no status tables.
