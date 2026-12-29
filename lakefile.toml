@@ -7310,6 +7310,7 @@ globs = [
   "Uniform2752LargeFirstBooks",
   "Uniform2752LargeFirstCheck",
   "Uniform2752LargeFirstChoices",
+  "Uniform2752LargeFirstCost",
   "Uniform2752LargeFirstLabels",
   "Uniform2752LargeFirstRoute",
   "Uniform2752LargeFirstWindow",
