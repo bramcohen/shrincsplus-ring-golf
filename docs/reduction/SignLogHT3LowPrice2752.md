@@ -64,5 +64,5 @@ T(n+1) = T(n)+n and linear arithmetic. Group the constant expenses
 before comparing individual frame increments. Use the installed
 priced theorem without unfolding the scan or its layouts. Do not
 evaluate a numerical fill sum. Isolate prefix composition from the
-counter arithmetic and pass the endpoint to the continuation by
-equality. No recomputation of the query trace is necessary.
+counter arithmetic. Bind using the difference from the full budget at
+each endpoint. No recomputation of the query trace is necessary.
