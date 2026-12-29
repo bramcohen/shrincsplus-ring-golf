@@ -112,3 +112,22 @@ so classification is entirely determined by those low bits and word
 one. The same argument applies to kind 2 for internal nodes. A tree
 identifier equal to the corresponding packed prefix gives the same
 address as the stage's judge draws.
+
+## Restriction for the direct consumer
+
+A quantifier over every possible answer sequence includes replies that
+disagree at repeated requests. Use a query restriction before leaf
+selection, permitting a packet only if its first word differs from 3 and
+any classified row is the current stage address. Apply the same
+restriction at the owner with the full place. It depends only on the
+tree address at each stage. Thus the flag and carry equations persist.
+Every surviving call satisfies the message-tag requirement and any
+classified address is one of the four addresses of the current place.
+
+On deterministic runs, check the condition on the original ordered
+calls. When it holds, the restriction preserves each response and the
+ordered list of calls. Bind the unchanged stage outputs in order. Only
+reached stages need this condition. No change to the submitted program
+or assumption about the probability of a blocked call is involved.
+Agreement on physical executions still requires proving packet coverage
+for those executions.
