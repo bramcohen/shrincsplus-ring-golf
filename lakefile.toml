@@ -2973,6 +2973,7 @@ globs = [
   "HT3LiveSeekSlot",
   "HT3LiveSeekSlotSpan",
   "HT3LiveSeekStart",
+  "HT3LiveSeekTipReady",
   "HT3LiveSeekTriple",
   "HT3LiveSeekTripleSpan",
   "HT3LiveSiblingExitPersistent",
