@@ -54,9 +54,32 @@ The frame also retains the bitmap and retry words.
 `Roots.first` starts at `0x1018` if the caller already has the
 selected state and loader frame. `Roots.admitted` covers skips from
 a live scan with the cache projection and an arbitrary history.
-Constructing the input trees, finding an admissible digest, the HT2
-search and preservation across a failed paid visit are separate
-obligations.
+Constructing the input trees, the HT2 search and preservation across
+a failed paid visit are separate obligations.
+
+## First admission or exhaustion
+
+[Roots.from_root_total](../src/SignHT3FirstSalt.lean) takes the same
+`Ready`, `TopCombine.First`, `Workspace` and `Roots` premises and a
+fixed HASH. It derives the digest decisions. There are two cases.
+
+* If any salt selects a place, [FirstSalt](../src/SignSaltExhausted.lean)
+  identifies the least such index `r`, the place and the skips at
+  every earlier index. The signer reaches HT2 with the same
+  `Preserved` witness and costs as `Roots.from_root_preserved`.
+  The seed and the first `r + 1` digests cost `r + 2` blocks.
+* Otherwise, the signer skips all `2^25` salts, enters the failure
+  tail at `0x136c` and executes its three instructions through ECALL.
+  From root entry the bounds are `R + 55,511 + 249 × 2^25`
+  instructions and `R + 55,658 + 378 × 2^25` cycles. The exact
+  charge is `1 + 2^25` blocks.
+
+[Live.exhausted](../src/SignSaltExhausted.lean) also applies to a
+shorter remaining scan with a nonempty history. Each skip produces
+a live state with updated tape and unchanged history and paid slots,
+except for the last skip which branches to failure. The theorem
+counts one digest block per remaining salt. Neither case presumes
+that a particular HASH must admit a salt.
 
 ## Retained marks through the first opening
 
