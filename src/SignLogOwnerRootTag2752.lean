@@ -5,7 +5,7 @@ import JoinLabelWords
 See SignLogRingComparison2752.md. -/
 namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogRows
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open Uniform2752.JoinLabel (compute weight divisor rem_val Fits)
+open Uniform2752.JoinLabel (compute weight rem_val)
 open Alias29.U2752.LogHeads.Append (pointer other_link)
 open Alias29.U2752.LogHeads.Scan (label)
 open PathWire (Occupied CommonRecords)
@@ -20,12 +20,11 @@ def rootTag (x : Word) : Fin 128 := ⟨x.toNat % 128,Nat.mod_lt _ (by decide)⟩
 
 theorem root_compute (x y : Word) :
     compute 120 128 x y = BitVec.ofNat 64 (rootTag x).val := by
-  have fit : Fits 128 := by unfold Fits; decide
+  have fit : Uniform2752.JoinLabel.Fits 128 := by unfold Uniform2752.JoinLabel.Fits; decide
   apply BitVec.eq_of_toNat_eq
-  rw [compute,show weight 128 = 0 by decide,BitVec.zero_mul,BitVec.add_zero,
+  rw [compute,show weight 128 = 0#64 by decide,BitVec.zero_mul,BitVec.add_zero,
     rem_val fit,rem_val fit,Nat.mod_mod,BitVec.toNat_ofNat,Nat.mod_eq_of_lt
-      (show (rootTag x).val < 2^64 from (rootTag x).isLt.trans (by decide))]
-  rfl
+      (show (rootTag x).val < 2^64 from (rootTag x).isLt.trans (by decide))] <;> rfl
 
 def Tagged (s : MachineState) (p : Word) :=
   pointer s (p+24) = BitVec.ofNat 64 (rootTag (s.getMem p)).val
