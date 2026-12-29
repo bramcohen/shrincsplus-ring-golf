@@ -10,7 +10,8 @@ open LogCap.OwnerPass (pad slots)
 open SignerLog (image)
 open SignerLog.Scan.OfferWire (ownerModel)
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
-open Uniform2752.GiveUp.LogRows.Orders (Label pack)
+open Uniform2752.GiveUp.LogRows.Orders (pack)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 set_option autoImplicit false
@@ -18,12 +19,12 @@ set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
 variable {h : Hash} {l : Tree} {p : Place} {c : Fin (newCT 0)}
-    {y : Label} {b : Bool} {J : MachineState → Prop}
-    {P : MachineState × ℕ → Prop} {B : MachineState × ℕ → List Label → Prop}
+    {y : RowLabel} {b : Bool} {J : MachineState → Prop}
+    {P : MachineState × ℕ → Prop} {B : MachineState × ℕ → List RowLabel → Prop}
 
 def OwnerSeek (h : Hash) (l : Tree) (p : Place) (c : Fin (newCT 0))
-    (J : MachineState → Prop) (b : Bool) (y : Label)
-    (B : MachineState × ℕ → List Label → Prop) : Prop :=
+    (J : MachineState → Prop) (b : Bool) (y : RowLabel)
+    (B : MachineState × ℕ → List RowLabel → Prop) : Prop :=
   ∀ s x xs, B s (x::xs) →
     ∃ w ps d i left, Prefix image h ownerStop s.1 w i ∧ i+19+left ≤ s.2 ∧
       pad w = pad s.1 ∧ slots w = slots s.1 ∧ OwnerFrame l p c w ps ∧

@@ -7,7 +7,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Signer.Scan.Stores.OwnerOffer (Tree)
 open Signer.Scan.PathWire (owner profile)
 open Signer.Scan.OwnerPath (top)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open Alias29.Contest.SaltWire (Salt)
@@ -20,7 +20,7 @@ set_option maxRecDepth 20000
 set_option maxHeartbeats 1900000
 
 structure Insertion (P : Word → Prop) (l : Tree) (p : Place) (c : Fin (newCT 0))
-    (b : Bool) (j : Nat) (y : Label) (s : MachineState) : Prop where
+    (b : Bool) (j : Nat) (y : RowLabel) (s : MachineState) : Prop where
   pc : s.pc = (Site.owner l).insertPC
   node : s.getReg .x4 = (Site.owner l).childFrame b
   near : Append.parent s = s.getReg .x6
@@ -39,7 +39,7 @@ structure Insertion (P : Word → Prop) (l : Tree) (p : Place) (c : Fin (newCT 0
   area : Allocated P s (top (owner (profile p))) (s.getReg .x8)
 
 variable {P : Word → Prop} {start s t : MachineState} {l : Tree} {p : Place}
-    {b : Bool} {xs ys : List Label} {j n m reserve : Nat} {y : Label}
+    {b : Bool} {xs ys : List RowLabel} {j n m reserve : Nat} {y : RowLabel}
     {h : Hash} {c : Fin (newCT 0)} {a : BitVec 256} {sa : Salt} {X : OwnerData}
     {base alt : Word} {ps qs : Fin 128 → List Word} {ends peer : Fin 128 → Word}
 

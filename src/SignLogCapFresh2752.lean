@@ -5,20 +5,20 @@ namespace Alias29.U2752.LogHeads.Bucket.Site
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open SignerLog (image)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open TopSeek (Span field draw other)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
 variable {z : Site} {s t : MachineState} {ps : List Word} {d : Word}
-    {y : Label} {xs : List Label} {b : Bool}
+    {y : RowLabel} {xs : List RowLabel} {b : Bool}
 
 def firstHead (s : MachineState) :=
   Append.pointer s (other s + 8) + (Append.pointer s (source s + 24) <<< (2 : Nat))
 
-structure Fresh (z : Site) (s : MachineState) (b : Bool) (y : Label)
-    (ps : List Word) (d : Word) (xs : List Label) : Prop where
+structure Fresh (z : Site) (s : MachineState) (b : Bool) (y : RowLabel)
+    (ps : List Word) (d : Word) (xs : List RowLabel) : Prop where
   pc : s.pc = TopSeek.loc z.seek 18
   row : RootRow (raised s) b y
   zone : Zone z (raised s)

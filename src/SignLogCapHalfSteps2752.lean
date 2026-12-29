@@ -4,7 +4,8 @@ import SignLogCapSweep2752
 /-! See docs/reduction/SignLogCapHalfSteps2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open Uniform2752.GiveUp.LogRows.Orders (Label Root RootModel pack width stopStep)
+open Uniform2752.GiveUp.LogRows.Orders (Root RootModel pack width stopStep)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.GiveUp.LogRows.Orders.Stream (Model Complete)
 open Alias29.Shortage (Ans)
 noncomputable section
@@ -13,11 +14,11 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 
 variable {S U : Type} {r : Model S U} {h : Hash} {cut : MachineState → Prop}
-    {root : Root} {i : Fin 4} {tag : Label → Fin 128} {xs ys : List Label}
+    {root : Root} {i : Fin 4} {tag : RowLabel → Fin 128} {xs ys : List RowLabel}
     {I : Nat → S → Prop} {s : S}
 
 structure RealDraws (r : Model S U) (h : Hash) (cut : MachineState → Prop)
-    (i : Fin 4) (tag : Label → Fin 128) (xs ys : List Label) (I : Nat → S → Prop) : Prop where
+    (i : Fin 4) (tag : RowLabel → Fin 128) (xs ys : List RowLabel) (I : Nat → S → Prop) : Prop where
   left : ∀ j, j < width i.val → 2*j < stopStep xs ys → ∀ x, NewEntry tag xs j x →
     ∀ s, I (2*j) s → ∃ B, Sweep r h cut (fun y => pack (x,y)) (I (2*j+1)) B ∧
       B s (group tag (tag x) (ys.take j))

@@ -7,12 +7,12 @@ open Signer.Scan
 open Stores.OwnerOffer (Entry)
 open Lower (children)
 open PathWire (words)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
 
-variable {s t : MachineState} {x : Word} {j : ℕ} {v : Label}
+variable {s t : MachineState} {x : Word} {j : ℕ} {v : RowLabel}
 
 theorem bounded_payload (a : Record s x v) (small : v.val < 131 * 2^120) :
     payloadBound s x := by

@@ -5,7 +5,8 @@ import SignLogCapDirectory2752
 namespace Alias29.U2752.LogHeads.Bucket
 open ShrincsGolfCandidate.Match (newp)
 open Uniform2752.GiveUp.LogRows (offers)
-open Uniform2752.GiveUp.LogRows.Orders (Label Index Root pack width)
+open Uniform2752.GiveUp.LogRows.Orders (Index Root pack width)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.GiveUp.LogRows.Orders.Stream (Model Run Rounds block prefixList)
 noncomputable section
 set_option autoImplicit false
@@ -13,17 +14,17 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 
 variable {S U : Type} {r : Model S U} {root : Root} {i : Fin 4}
-    {A : ℕ → S → Prop} {tag : Label → Fin 128}
+    {A : ℕ → S → Prop} {tag : RowLabel → Fin 128}
 
-def leftPairs (tag : Label → Fin 128) (root : Root) (j : ℕ) :=
+def leftPairs (tag : RowLabel → Fin 128) (root : Root) (j : ℕ) :=
   root.left[j]?.toList.flatMap fun x =>
     (group tag (tag x) (root.right.take j)).map fun y => pack (x,y)
 
-def rightPairs (tag : Label → Fin 128) (root : Root) (j : ℕ) :=
+def rightPairs (tag : RowLabel → Fin 128) (root : Root) (j : ℕ) :=
   root.right[j]?.toList.flatMap fun y =>
     (group tag (tag y) (root.left.take (j+1))).map fun x => pack (x,y)
 
-def Agrees (root : Root) (tag : Label → Fin 128) :=
+def Agrees (root : Root) (tag : RowLabel → Fin 128) :=
   ∀ x y, root.agree x y = decide (tag x = tag y)
 
 theorem Agrees.even (h : Agrees root tag) (j : ℕ) :
@@ -54,7 +55,7 @@ theorem Agrees.odd (h : Agrees root tag) (j : ℕ) :
 def room (root : Root) (i : Fin 4) (j : ℕ) :=
   offers i.val - (prefixList root j).length
 
-structure Alternating (r : Model S U) (root : Root) (i : Fin 4) (tag : Label → Fin 128)
+structure Alternating (r : Model S U) (root : Root) (i : Fin 4) (tag : RowLabel → Fin 128)
     (A : ℕ → S → Prop) : Prop where
   left : ∀ j, j < width i.val → ∀ t, A (2*j) t →
     Run r (A (2*j+1)) t (room root i (2*j)) (leftPairs tag root j)

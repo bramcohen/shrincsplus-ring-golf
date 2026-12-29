@@ -7,7 +7,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Stores.OwnerOffer (Tree Entry)
 open Signer.Scan.PathWire (owner profile)
 open Signer.Scan.OwnerPath (top)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 set_option autoImplicit false
 set_option maxRecDepth 20000
@@ -17,14 +17,14 @@ def Forest (P : Word → Prop) (s : MachineState) (j : Nat) (ps : Fin 128 → Li
   ∀ i, ∀ q ∈ ps i, EntryTree s j q ∧ Allocated P s j q
 
 structure Planted (P : Word → Prop) (l : Tree) (p : Place) (s : MachineState) (b : Bool)
-    (xs : List Label) (base : Word) (ps : Fin 128 → List Word) (ends : Fin 128 → Word) : Prop where
+    (xs : List RowLabel) (base : Word) (ps : Fin 128 → List Word) (ends : Fin 128 → Word) : Prop where
   ptr : Append.pointer s ((Site.owner l).childFrame b + 8) = base
   bank : Bank (.owner l) s base (rowTag 0) ps ends xs
   trees : Forest P s (top (owner (profile p))) ps
   cells : ∀ i, LinkCell P (ends i)
 
 variable {P : Word → Prop} {s t : MachineState} {l : Tree} {p : Place}
-    {b : Bool} {xs : List Label} {base x : Word} {ps : Fin 128 → List Word}
+    {b : Bool} {xs : List RowLabel} {base x : Word} {ps : Fin 128 → List Word}
     {ends : Fin 128 → Word} {j : Nat}
 
 theorem Fixed.framePool (a : Fixed s t) (pool : Pool P) : TreeFrame P s t := by

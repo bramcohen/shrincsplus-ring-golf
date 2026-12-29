@@ -8,13 +8,13 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open SignerLog (image)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
 open SignerLog.Scan.OfferWire (Limbs)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
 variable {s t u : MachineState} {z : Site} {h : Hash} {ps : List Word}
-  {d : Word} {x y : Label} {xs : List Label} {b : Bool}
+  {d : Word} {x y : RowLabel} {xs : List RowLabel} {b : Bool}
 
 def callPC (z : Site) := z.start - 24
 
@@ -52,8 +52,8 @@ theorem call (h : Hash) (pc : s.pc = z.callPC) :
 def ordered {α : Type} (b : Bool) (x y : α) : α × α :=
   if b then (y,x) else (x,y)
 
-structure Loaded (z : Site) (s : MachineState) (b : Bool) (y : Label)
-    (ps : List Word) (d : Word) (xs : List Label) : Prop where
+structure Loaded (z : Site) (s : MachineState) (b : Bool) (y : RowLabel)
+    (ps : List Word) (d : Word) (xs : List RowLabel) : Prop where
   pc : s.pc = z.callPC
   layout : Layout (z.enter s) ps
   bucket : Contents (z.enter s) (Scan.selected (z.enter s)) ps d xs
@@ -61,8 +61,8 @@ structure Loaded (z : Site) (s : MachineState) (b : Bool) (y : Label)
   separate : Separate (Scan.cur s) (s.getReg .x20)
   side : b = true ↔ s.getReg .x14 = 0
 
-structure Routed (z : Site) (s u : MachineState) (b : Bool) (y x : Label)
-    (ps : List Word) (d : Word) (xs : List Label) : Prop where
+structure Routed (z : Site) (s u : MachineState) (b : Bool) (y x : RowLabel)
+    (ps : List Word) (d : Word) (xs : List RowLabel) : Prop where
   pc : u.pc = z.dest
   limbs : Limbs u (ordered b x y)
   regs : RegsPreserved [.x1,.x16,.x17,.x18,.x21,.x23] s u

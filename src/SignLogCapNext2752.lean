@@ -10,7 +10,7 @@ open SignerLog (image)
 open SignerLog.Scan.Offers (Arrives)
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open LogCap.OwnerPass (pad slots)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open TopSeek (stateAddr incWord field)
@@ -19,8 +19,8 @@ set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
-variable {h : Hash} {p : Place} {b : Bool} {y : Label} {d : Word}
-    {z : Site} {s t start : MachineState} {ps : List Word} {xs : List Label}
+variable {h : Hash} {p : Place} {b : Bool} {y : RowLabel} {d : Word}
+    {z : Site} {s t start : MachineState} {ps : List Word} {xs : List RowLabel}
 
 theorem Advanced.cleared (a : Advanced z s t) : field t 28 = 0 := by
   change (extractWord32 (t.getMem (stateAddr t)) 1).zeroExtend 64 = 0

@@ -12,7 +12,8 @@ open SignerLog (image)
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open SignerLog.Scan.OfferWire (ownerModel)
 open LogCap.OwnerPass (Context Selection pad slots)
-open Uniform2752.GiveUp.LogRows.Orders (Label pack)
+open Uniform2752.GiveUp.LogRows.Orders (pack)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open Alias29.Contest.SaltWire (Salt)
@@ -39,7 +40,7 @@ def Checkpoint (h : Hash) (l : Tree) (p : Place) (c : Fin (newCT 0)) (a : BitVec
     slots t = slots u.1 ∧ Point l p c a sa k t ∧ X k t m
 
 def Arrival (h : Hash) (l : Tree) (p : Place) (c : Fin (newCT 0)) (a : BitVec 256)
-    (sa : Salt) (X : OwnerData) (k : Nat) (b : Bool) (y : Label) (xs : List Label)
+    (sa : Salt) (X : OwnerData) (k : Nat) (b : Bool) (y : RowLabel) (xs : List RowLabel)
     (s : MachineState) (m : Nat) : Prop :=
   ∃ u i reserve ps d, Prefix image h ownerStop s u i ∧ i+9761+reserve ≤ m ∧
     pad u = pad s ∧ slots u = slots s ∧ Fresh (.owner l) u b y ps d xs ∧
@@ -49,7 +50,7 @@ def Arrival (h : Hash) (l : Tree) (p : Place) (c : Fin (newCT 0)) (a : BitVec 25
     ∀ t, Boundary (.owner l) (raised u) t → Fixed (raised u) t → X (k+1) t reserve
 
 variable {h : Hash} {l : Tree} {p : Place} {c : Fin (newCT 0)} {a : BitVec 256}
-    {sa : Salt} {k : Nat} {X : OwnerData} {b : Bool} {y : Label} {xs : List Label}
+    {sa : Salt} {k : Nat} {X : OwnerData} {b : Bool} {y : RowLabel} {xs : List RowLabel}
     {u : MachineState × Nat}
 
 theorem Checkpoint.sweep (init : Checkpoint h l p c a sa X k u)

@@ -7,19 +7,20 @@ namespace Alias29.U2752.LogHeads.Bucket
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Uniform2752.GiveUp.LogRows.Orders (Label wire wire_injective)
+open Uniform2752.GiveUp.LogRows.Orders (wire wire_injective)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Append (Accept Chain Cursor Outcome Pending)
 set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 
 variable {s t : MachineState} {q d p : Word} {ps : List Word}
-    {x y : Label} {xs : List Label}
+    {x y : RowLabel} {xs : List RowLabel}
 
-def Encodes (x : Label) (lo hi : Word) : Prop :=
+def Encodes (x : RowLabel) (lo hi : Word) : Prop :=
   lo = BitVec.ofNat 64 x.val ∧ hi = BitVec.ofNat 64 (x.val / 2^64)
 
-def Record (s : MachineState) (p : Word) (x : Label) :=
+def Record (s : MachineState) (p : Word) (x : RowLabel) :=
   Encodes x (s.getMem p) (s.getMem (p+8))
 
 theorem Encodes.unique {lo hi : Word} (a : Encodes x lo hi) (b : Encodes y lo hi) :
@@ -37,7 +38,7 @@ theorem limbs (a : Record s (s.getReg .x17) x) (b : Record s (s.getReg .x18) y) 
     SignerLog.Scan.OfferWire.Limbs s (x,y) := ⟨a.1,a.2,b.1,b.2⟩
 
 structure Contents (s : MachineState) (q : Word) (ps : List Word) (d : Word)
-    (xs : List Label) : Prop where
+    (xs : List RowLabel) : Prop where
   chain : Chain s q ps d
   labels : List.Forall₂ (Record s) ps xs
 

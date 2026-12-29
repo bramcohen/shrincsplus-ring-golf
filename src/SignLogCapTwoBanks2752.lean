@@ -4,23 +4,23 @@ import SignLogCapOwnerAppend2752
 namespace Alias29.U2752.LogHeads.Bucket.Site
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Stores.OwnerOffer (Tree)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1600000
 
 def TwoBanks (P : Word → Prop) (l : Tree) (p : Place) (s : MachineState) (b : Bool)
-    (xs ys : List Label) :=
+    (xs ys : List RowLabel) :=
   ∃ base ps ends alt qs peer, Planted P l p s b xs base ps ends ∧
     Planted P l p s (!b) ys alt qs peer ∧ ∀ i j, ends i ≠ peer j
 
-def RootBanks (P : Word → Prop) (l : Tree) (p : Place) (xs ys : List Label)
+def RootBanks (P : Word → Prop) (l : Tree) (p : Place) (xs ys : List RowLabel)
     (k : Nat) (s : MachineState) :=
   TwoBanks P l p s true (xs.take ((k+1)/2)) (ys.take (k/2))
 
 variable {P : Word → Prop} {s t : MachineState} {l : Tree} {p : Place}
-    {b : Bool} {xs ys : List Label} {base alt x : Word} {ps qs : Fin 128 → List Word}
+    {b : Bool} {xs ys : List RowLabel} {base alt x : Word} {ps qs : Fin 128 → List Word}
     {ends peer : Fin 128 → Word} {k : Fin 128} {j : Nat}
 
 theorem TwoBanks.swap (a : TwoBanks P l p s b xs ys) : TwoBanks P l p s (!b) ys xs := by

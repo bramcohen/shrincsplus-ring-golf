@@ -12,7 +12,8 @@ open SignerLog (image)
 open SignerLog.Scan.Offers (Arrives boundary)
 open SignerLog.Scan.OfferWire (lowerModel FieldsAt)
 open SignerLog.Scan.TargetStages (basePlace)
-open Uniform2752.GiveUp.LogRows.Orders (Label pack)
+open Uniform2752.GiveUp.LogRows.Orders (pack)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 set_option autoImplicit false
@@ -20,8 +21,8 @@ set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
 variable {h : Hash} {l : Layer} {p : Place} {c : Fin (newCT (parent l).idx)}
-    {s u t : MachineState} {ps : List Word} {d : Word} {xs : List Label}
-    {x y : Label} {b : Bool} {P : MachineState → Prop} {B : MachineState → List Label → Prop}
+    {s u t : MachineState} {ps : List Word} {d : Word} {xs : List RowLabel}
+    {x y : RowLabel} {b : Bool} {P : MachineState → Prop} {B : MachineState → List RowLabel → Prop}
 
 structure LowerFrame (l : Layer) (p : Place) (c : Fin (newCT (parent l).idx))
     (s : MachineState) (ps : List Word) : Prop where
@@ -77,7 +78,7 @@ theorem Routed.after_lower (go : Routed (.lower l) s u b y x ps d xs)
     · decide
 
 def LowerSeek (h : Hash) (l : Layer) (p : Place) (c : Fin (newCT (parent l).idx))
-    (b : Bool) (y : Label) (B : MachineState → List Label → Prop) : Prop :=
+    (b : Bool) (y : RowLabel) (B : MachineState → List RowLabel → Prop) : Prop :=
   ∀ s x xs, B s (x::xs) →
     ∃ w ps d, Arrives h l s w ∧ LowerFrame l p c w ps ∧
       Loaded (.lower l) w b y ps d (x::xs) ∧

@@ -9,7 +9,8 @@ open SignerLog (image)
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open SignerLog.Scan.OfferWire (ownerModel)
 open LogCap.OwnerPass (Context Selection pad slots)
-open Uniform2752.GiveUp.LogRows.Orders (Label pack)
+open Uniform2752.GiveUp.LogRows.Orders (pack)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open Alias29.Contest.SaltWire (Salt)
@@ -19,8 +20,8 @@ set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 
 variable {l : Tree} {p : Place} {c : Fin (newCT 0)} {h : Hash} {d : Word}
-    {ps : List Word} {xs : List Label} {reserve budget n : ℕ} {s u : MachineState}
-    {b : Bool} {y : Label} {a : BitVec 256} {sa : Salt} {P : MachineState × ℕ → Prop}
+    {ps : List Word} {xs : List RowLabel} {reserve budget n : ℕ} {s u : MachineState}
+    {b : Bool} {y : RowLabel} {a : BitVec 256} {sa : Salt} {P : MachineState × ℕ → Prop}
 
 structure Partners (p : Place) (a : BitVec 256) (s : MachineState) (b : Bool)
     (ps : List Word) : Prop where

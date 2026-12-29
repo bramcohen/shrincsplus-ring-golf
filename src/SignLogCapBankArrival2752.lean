@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Stores.OwnerOffer (Tree)
 open Signer.Scan.PathWire (owner profile)
 open Signer.Scan.OwnerPath (top)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open Alias29.Contest.SaltWire (Salt)
@@ -19,7 +19,7 @@ set_option maxRecDepth 22000
 set_option maxHeartbeats 1800000
 
 variable {P : Word → Prop} {s u : MachineState} {l : Tree} {p : Place}
-    {b : Bool} {xs ys : List Label} {j i m reserve : Nat} {y : Label}
+    {b : Bool} {xs ys : List RowLabel} {j i m reserve : Nat} {y : RowLabel}
     {h : Hash} {c : Fin (newCT 0)} {a : BitVec 256} {sa : Salt} {X : OwnerData}
 
 theorem TwoBanks.arrival (banks : TwoBanks P l p (raised u) b xs ys) (pool : Pool P)

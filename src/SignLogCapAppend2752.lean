@@ -8,7 +8,7 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open SignerLog (image)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
 open SignerLog.Scan.PathWindow (slice slice_at slice_run)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Append (Chain Pending Accept Outcome loaded bucket)
 set_option autoImplicit false
 set_option maxRecDepth 22000
@@ -91,7 +91,7 @@ theorem insert (h : Hash) (pc : s.pc = z.insertPC)
     cases r <;> first | exact absurd hr (by decide) | exact out.regs _ (by decide)
 
 variable {head ends : Fin 128 → Word} {slots : Fin 128 → List Word}
-    {tag : Label → Fin 128} {xs : List Label} {x : Label} {k : Fin 128}
+    {tag : RowLabel → Fin 128} {xs : List RowLabel} {x : RowLabel} {k : Fin 128}
 
 theorem extend (h : Hash) (pc : s.pc = z.insertPC)
     (span : TopSeek.Span (s.getReg .x4) 64) (near : Append.parent s = s.getReg .x6)

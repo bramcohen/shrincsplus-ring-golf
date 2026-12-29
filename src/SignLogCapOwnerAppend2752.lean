@@ -7,7 +7,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Signer.Scan.Stores.OwnerOffer (Tree Entry)
 open Signer.Scan.PathWire (owner profile)
 open Signer.Scan.OwnerPath (top)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open SignerLog (image)
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
@@ -16,8 +16,8 @@ set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 
 variable {P : Word → Prop} {s : MachineState} {l : Tree} {p : Place}
-    {b : Bool} {xs ys : List Label} {base alt : Word} {ps qs : Fin 128 → List Word}
-    {ends other : Fin 128 → Word} {j : Nat} {k : Fin 128} {y : Label}
+    {b : Bool} {xs ys : List RowLabel} {base alt : Word} {ps qs : Fin 128 → List Word}
+    {ends other : Fin 128 → Word} {j : Nat} {k : Fin 128} {y : RowLabel}
 
 theorem Planted.append (a : Planted P l p s b (xs.take j) base ps ends)
     (opp : Planted P l p s (!b) ys alt qs other) (pool : Pool P) (h : Hash)

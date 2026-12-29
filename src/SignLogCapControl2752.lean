@@ -6,7 +6,7 @@ namespace Alias29.U2752.LogHeads.Bucket.Site
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Stores.OwnerOffer (Tree Entry count)
 open SignerLog.Scan.OfferWire (FieldsAt)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open TopSeek (stateAddr)

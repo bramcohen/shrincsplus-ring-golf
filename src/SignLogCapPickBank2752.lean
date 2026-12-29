@@ -4,13 +4,13 @@ import SignLogCapPick2752
 namespace Alias29.U2752.LogHeads.Bucket.Site
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open TopSeek (field draw other side Span loc)
 set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
 
-variable {z : Site} {s : MachineState} {b : Bool} {j : Nat} {y : Label}
+variable {z : Site} {s : MachineState} {b : Bool} {j : Nat} {y : RowLabel}
 
 theorem Pick.scanRow (a : Pick z s b j) (limit : j < 12250)
     (high : z.floorAddr + 8 ≤ (z.itemPtr s b j).toNat)
@@ -44,8 +44,8 @@ theorem Pick.scanRow (a : Pick z s b j) (limit : j < 12250)
     · cases z <;> simp only [floorAddr,Site.safe] at high ⊢ <;> omega
     · cases z <;> simp only [floorAddr,Site.safe] at high ⊢ <;> omega
 
-theorem Pick.fromBank {base : Word} {tag : Label → Fin 128} {ps : Fin 128 → List Word}
-    {ends : Fin 128 → Word} {xs : List Label}
+theorem Pick.fromBank {base : Word} {tag : RowLabel → Fin 128} {ps : Fin 128 → List Word}
+    {ends : Fin 128 → Word} {xs : List RowLabel}
     (a : Pick z (raised s) b j) (limit : j < 12250)
     (pc : s.pc = loc z.seek 18) (child : s.getReg .x4 = z.childFrame b)
     (high : z.floorAddr + 8 ≤ (z.itemPtr (raised s) b j).toNat)

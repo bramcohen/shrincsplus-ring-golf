@@ -4,30 +4,30 @@ import SignLogOwnerOtherChains2752
 /-! See docs/reduction/SignLogCapDirectory2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Alias29.U2752.Signer.Scan.Stores.Owner.LogRows (untouched)
 open Append (Accept Chain Cursor Outcome Pending)
 set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 
-def group (tag : Label → Fin 128) (k : Fin 128) (xs : List Label) :=
+def group (tag : RowLabel → Fin 128) (k : Fin 128) (xs : List RowLabel) :=
   xs.filter (fun x => decide (tag x = k))
 
-structure Directory (s : MachineState) (head : Fin 128 → Word) (tag : Label → Fin 128)
-    (ps : Fin 128 → List Word) (ends : Fin 128 → Word) (xs : List Label) : Prop where
+structure Directory (s : MachineState) (head : Fin 128 → Word) (tag : RowLabel → Fin 128)
+    (ps : Fin 128 → List Word) (ends : Fin 128 → Word) (xs : List RowLabel) : Prop where
   contents : ∀ k, Contents s (head k) (ps k) (ends k) (group tag k xs)
   apart : ∀ i j, i ≠ j → ends i ≠ ends j
 
 variable {s t : MachineState} {head ends : Fin 128 → Word} {ps : Fin 128 → List Word}
-    {tag : Label → Fin 128} {xs : List Label} {x : Label} {k : Fin 128}
+    {tag : RowLabel → Fin 128} {xs : List RowLabel} {x : RowLabel} {k : Fin 128}
 
 theorem empty (slots : ∀ i, accessValid (head i) 4 = true)
     (zero : ∀ i, Append.pointer s (head i) = 0) (distinct : Function.Injective head)
-    (tag : Label → Fin 128) : Directory s head tag (fun _ => []) head [] :=
+    (tag : RowLabel → Fin 128) : Directory s head tag (fun _ => []) head [] :=
   ⟨fun i => ⟨.nil (slots i) (zero i),.nil⟩,fun _ _ ne eq => ne (distinct eq)⟩
 
-theorem group_snoc (tag : Label → Fin 128) (i : Fin 128) (xs : List Label) (x : Label) :
+theorem group_snoc (tag : RowLabel → Fin 128) (i : Fin 128) (xs : List RowLabel) (x : RowLabel) :
     group tag i (xs ++ [x]) = if i = tag x then group tag i xs ++ [x] else group tag i xs := by
   by_cases e : i = tag x
   · subst i

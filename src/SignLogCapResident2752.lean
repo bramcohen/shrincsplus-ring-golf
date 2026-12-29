@@ -7,20 +7,20 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Stores.OwnerOffer (Tree Entry)
 open Signer.Scan.PathWire (owner profile)
 open Signer.Scan.OwnerPath (top)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open TopSeek (loc Span)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2000000
 
-def Resident (l : Tree) (p : Place) (s : MachineState) (b : Bool) (xs : List Label) :=
+def Resident (l : Tree) (p : Place) (s : MachineState) (b : Bool) (xs : List RowLabel) :=
   ∃ base ps ends, Append.pointer s ((Site.owner l).childFrame b + 8) = base ∧
     Bank (.owner l) s base (rowTag 0) ps ends xs ∧
     ∀ i, ∀ q ∈ ps i, EntryTree s (top (owner (profile p))) q
 
 variable {l : Tree} {p : Place} {s t : MachineState} {b : Bool} {j : Nat}
-    {xs : List Label} {y : Label}
+    {xs : List RowLabel} {y : RowLabel}
 
 theorem Resident.move (a : Resident l p s b xs) (endAt : Boundary (.owner l) s t)
     (fixed : Fixed s t) : Resident l p t b xs := by

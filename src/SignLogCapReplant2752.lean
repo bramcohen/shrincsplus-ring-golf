@@ -7,15 +7,15 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Signer.Scan.Stores.OwnerOffer (Tree)
 open Signer.Scan.PathWire (owner profile)
 open Signer.Scan.OwnerPath (top)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2100000
 
 variable {P : Word → Prop} {s t : MachineState} {l : Tree} {p : Place}
-    {b : Bool} {xs ys : List Label} {base alt d x : Word} {ps qs : Fin 128 → List Word}
-    {ends other : Fin 128 → Word} {j : Nat} {k : Fin 128} {y : Label}
+    {b : Bool} {xs ys : List RowLabel} {base alt d x : Word} {ps qs : Fin 128 → List Word}
+    {ends other : Fin 128 → Word} {j : Nat} {k : Fin 128} {y : RowLabel}
 
 theorem Allocated.root (a : Allocated P s j x) : P x := by
   cases j with

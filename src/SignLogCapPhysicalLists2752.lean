@@ -2,7 +2,8 @@ import SignLogCapFreshList2752
 
 /-! See docs/reduction/SignLogCapPhysicalLists2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket
-open Uniform2752.GiveUp.LogRows.Orders (Label RootModel rootAgree width)
+open Uniform2752.GiveUp.LogRows.Orders (RootModel rootAgree width)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.CapRowBounds (rowMod)
 open Alias29.Shortage (Ans)
 set_option autoImplicit false
@@ -12,11 +13,11 @@ set_option maxHeartbeats 1800000
 theorem rowRange (i : Fin 4) : 0 < rowMod i.val ∧ rowMod i.val ≤ 128 := by
   fin_cases i <;> decide
 
-def rowTag (i : Fin 4) (x : Label) : Fin 128 :=
+def rowTag (i : Fin 4) (x : RowLabel) : Fin 128 :=
   ⟨x.val % 2^120 % rowMod i.val,
     Nat.lt_of_lt_of_le (Nat.mod_lt _ (rowRange i).1) (rowRange i).2⟩
 
-theorem rowTag_eq (i : Fin 4) (x y : Label) :
+theorem rowTag_eq (i : Fin 4) (x y : RowLabel) :
     rootAgree i x y = decide (rowTag i x = rowTag i y) := by
   unfold rootAgree
   by_cases eq : rowTag i x = rowTag i y
@@ -27,13 +28,13 @@ theorem rowTag_eq (i : Fin 4) (x y : Label) :
       fun e => eq (Fin.ext e)
     rw [decide_eq_false ne,decide_eq_false eq]
 
-theorem bounded_of_no_overflow (i : Fin 4) (xs : List Label)
+theorem bounded_of_no_overflow (i : Fin 4) (xs : List RowLabel)
     (ok : ¬ ∃ b < rowMod i.val, 257 ≤
       (xs.filter (fun x => x.val % 2^120 % rowMod i.val = b)).length) :
     BoundedGroups (rowTag i) xs := by
   intro y
   have eq : (fun x => decide (rowTag i x = rowTag i y)) =
-      (fun x : Label => decide (x.val % 2^120 % rowMod i.val = (rowTag i y).val)) := by
+      (fun x : RowLabel => decide (x.val % 2^120 % rowMod i.val = (rowTag i y).val)) := by
     funext x
     exact (rowTag_eq i x y).symm
   rw [group,eq]

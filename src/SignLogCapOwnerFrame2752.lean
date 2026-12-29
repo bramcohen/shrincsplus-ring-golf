@@ -8,7 +8,8 @@ open Signer.Scan.Stores.OwnerOffer (Tree Entry Pair regs query count)
 open Signer.Scan.Attached.Route (OwnerInputs)
 open LogCap.OwnerPass (AtPair Context pad slots)
 open SignerLog.Scan.OfferWire (FieldsAt answer)
-open Uniform2752.GiveUp.LogRows.Orders (Label pack)
+open Uniform2752.GiveUp.LogRows.Orders (pack)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open Alias29.Contest.SaltWire (Salt)
@@ -17,7 +18,7 @@ set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
 variable {s u : MachineState} {l : Tree} {p : Place} {c : Fin (newCT 0)}
-    {ps : List Word} {d : Word} {x y : Label} {xs : List Label} {b : Bool}
+    {ps : List Word} {d : Word} {x y : RowLabel} {xs : List RowLabel} {b : Bool}
 
 structure OwnerFrame (l : Tree) (p : Place) (c : Fin (newCT 0))
     (s : MachineState) (ps : List Word) : Prop where

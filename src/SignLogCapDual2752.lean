@@ -5,7 +5,7 @@ import SignLogCapReturnChild2752
 namespace Alias29.U2752.LogHeads.Bucket.Site
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Stores.Owner.LogRows (untouched)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open SignerLog (image)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
 open Append (Pending bucket)
@@ -13,9 +13,9 @@ set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
-variable {s t : MachineState} {z : Site} {base alt : Word} {tag : Label → Fin 128}
-    {ps qs : Fin 128 → List Word} {ends other : Fin 128 → Word} {xs ys : List Label}
-    {k : Fin 128} {x : Label} {d : Word}
+variable {s t : MachineState} {z : Site} {base alt : Word} {tag : RowLabel → Fin 128}
+    {ps qs : Fin 128 → List Word} {ends other : Fin 128 → Word} {xs ys : List RowLabel}
+    {k : Fin 128} {x : RowLabel} {d : Word}
 
 theorem Bank.untouched (a : Bank z s alt tag qs other ys)
     (valid : accessValid d 4 = true) (zero : Append.pointer s d = 0)

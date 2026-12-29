@@ -5,13 +5,13 @@ namespace Alias29.U2752.LogHeads.Bucket.Site
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Signer.Scan.Stores.OwnerOffer (Tree Entry)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 1800000
 
 variable {P : Word → Prop} {x d : Word} {s t : MachineState} {l : Tree}
-    {b : Bool} {y : Label}
+    {b : Bool} {y : RowLabel}
 
 theorem Pool.disjoint (pool : Pool P) (cell : LinkCell P d) (hx : P x) : Separate d x := by
   have away := (pool.link cell).2.2 x hx

@@ -4,7 +4,7 @@ import SignLogCapControl2752
 namespace Alias29.U2752.LogHeads.Bucket.Site
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Stores.OwnerOffer (Tree)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open TopSeek (field stateAddr)
@@ -25,7 +25,7 @@ structure Boundary (z : Site) (s t : MachineState) : Prop where
   next : (field t 24).toNat = (field s 24).toNat + 1
   keep : ∀ q, z.safe q → q ≠ z.rootAddr+24 → t.getMem q = s.getMem q
 
-variable {z : Site} {s t w u : MachineState} {b : Bool} {y : Label}
+variable {z : Site} {s t w u : MachineState} {b : Bool} {y : RowLabel}
 
 theorem Protected.boundary (a : Protected z s w) (node : s.getReg .x4 = z.rootAddr)
     (row : RootRow w b y) (zero : w.getReg .x26 = 0)
@@ -48,7 +48,7 @@ theorem Boundary.before (a : Boundary z s t) (get : Reload u s) : Boundary z u t
     fun q safe ne => (a.keep q safe ne).trans (congrFun get.mem q)⟩
 
 variable {l : Tree} {p : Place} {c : Fin (newCT 0)} {h : Hash} {d : Word}
-    {ps : List Word} {xs : List Label} {reserve budget : ℕ}
+    {ps : List Word} {xs : List RowLabel} {reserve budget : ℕ}
 
 theorem OwnerBlock.boundary
     (a : OwnerBlock h l p c b y d s ps xs (18+reserve) (u,budget) [])

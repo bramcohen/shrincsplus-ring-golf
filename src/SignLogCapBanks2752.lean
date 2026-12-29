@@ -4,7 +4,7 @@ import SignLogCapFresh2752
 /-! See docs/reduction/SignLogCapBanks2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open TopSeek (field draw other loc stateAddr)
 set_option autoImplicit false
 set_option maxRecDepth 22000
@@ -16,15 +16,15 @@ def floorAddr : Site → ℕ
 
 def head (base : Word) (i : Fin 128) := base + (BitVec.ofNat 64 i.val <<< (2 : Nat))
 
-structure Bank (z : Site) (s : MachineState) (base : Word) (tag : Label → Fin 128)
-    (ps : Fin 128 → List Word) (ends : Fin 128 → Word) (xs : List Label) : Prop where
+structure Bank (z : Site) (s : MachineState) (base : Word) (tag : RowLabel → Fin 128)
+    (ps : Fin 128 → List Word) (ends : Fin 128 → Word) (xs : List RowLabel) : Prop where
   dir : Directory s (head base) tag ps ends xs
   high : ∀ i, z.floorAddr + 8 ≤ (head base i).toNat
   room : ∀ i, ∀ q ∈ ps i, Room z.floorAddr q
 
-variable {s t u : MachineState} {z : Site} {base : Word} {tag : Label → Fin 128}
-    {ps : Fin 128 → List Word} {ends : Fin 128 → Word} {xs : List Label}
-    {y : Label} {b : Bool}
+variable {s t u : MachineState} {z : Site} {base : Word} {tag : RowLabel → Fin 128}
+    {ps : Fin 128 → List Word} {ends : Fin 128 → Word} {xs : List RowLabel}
+    {y : RowLabel} {b : Bool}
 
 theorem Bank.move (a : Bank z s base tag ps ends xs) (mem : FixedFrom z.floorAddr s t) :
     Bank z t base tag ps ends xs :=

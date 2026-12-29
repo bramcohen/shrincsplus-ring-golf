@@ -11,7 +11,7 @@ open SignerLog (image)
 open SignerLog.Scan.Offers (Arrives)
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open LogCap.OwnerPass (pad slots)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 set_option autoImplicit false
@@ -19,23 +19,23 @@ set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
 inductive Reach (z : Site) (r : MachineState → MachineState → Prop) (b : Bool)
-    (y : Label) (d : Word) (start : MachineState) (ps : List Word) (xs : List Label) :
-    MachineState → List Word → List Label → Prop where
+    (y : RowLabel) (d : Word) (start : MachineState) (ps : List Word) (xs : List RowLabel) :
+    MachineState → List Word → List RowLabel → Prop where
   | initial : Reach z r b y d start ps xs start ps xs
   | next {w u v t qs x ys} (prev : Reach z r b y d start ps xs w qs (x::ys))
       (scan : AtScan z w b y qs d (x::ys)) (go : Routed z w u b y x qs d ys)
       (resume : r u v) (get : Reload v t) (pc : t.pc = z.callPC) :
       Reach z r b y d start ps xs t qs.tail ys
 
-variable {h : Hash} {p : Place} {b : Bool} {y : Label} {d : Word}
-    {start : MachineState} {ps : List Word} {xs : List Label}
+variable {h : Hash} {p : Place} {b : Bool} {y : RowLabel} {d : Word}
+    {start : MachineState} {ps : List Word} {xs : List RowLabel}
 
 section Lower
 variable {l : Layer} {c : Fin (newCT (parent l).idx)}
 
 def LowerBlock (h : Hash) (l : Layer) (p : Place) (c : Fin (newCT (parent l).idx))
-    (b : Bool) (y : Label) (d : Word) (start : MachineState) (ps : List Word)
-    (xs : List Label) (s : MachineState) (ys : List Label) : Prop :=
+    (b : Bool) (y : RowLabel) (d : Word) (start : MachineState) (ps : List Word)
+    (xs : List RowLabel) (s : MachineState) (ys : List RowLabel) : Prop :=
   ∃ w qs, Arrives h l s w ∧ Reach (.lower l) (Again h l) b y d start ps xs w qs ys ∧
     AtScan (.lower l) w b y qs d ys ∧ LowerFrame l p c w qs
 
@@ -64,16 +64,16 @@ def resumed (h : Hash) (l : Tree) (u v : MachineState) :=
   Done l u v (h (query u)) ∧ Resume l u v
 
 def OwnerBlock (h : Hash) (l : Tree) (p : Place) (c : Fin (newCT 0))
-    (b : Bool) (y : Label) (d : Word) (start : MachineState) (ps : List Word)
-    (xs : List Label) (reserve : ℕ) (s : MachineState × ℕ) (ys : List Label) : Prop :=
+    (b : Bool) (y : RowLabel) (d : Word) (start : MachineState) (ps : List Word)
+    (xs : List RowLabel) (reserve : ℕ) (s : MachineState × ℕ) (ys : List RowLabel) : Prop :=
   ∃ w qs n, Prefix image h ownerStop s.1 w n ∧ n + 38*ys.length + reserve ≤ s.2 ∧
     pad w = pad s.1 ∧ slots w = slots s.1 ∧
     Reach (.owner l) (resumed h l) b y d start ps xs w qs ys ∧
     AtScan (.owner l) w b y qs d ys ∧ OwnerFrame l p c w qs ∧ w.getReg .x20 = source w
 
 def Selects (h : Hash) (l : Tree) (p : Place) (c : Fin (newCT 0))
-    (b : Bool) (y : Label) (d : Word) (start : MachineState) (ps : List Word)
-    (xs : List Label) (J : MachineState → Prop) : Prop :=
+    (b : Bool) (y : RowLabel) (d : Word) (start : MachineState) (ps : List Word)
+    (xs : List RowLabel) (J : MachineState → Prop) : Prop :=
   ∀ w qs x ys, Reach (.owner l) (resumed h l) b y d start ps xs w qs (x::ys) →
     AtScan (.owner l) w b y qs d (x::ys) → OwnerFrame l p c w qs →
     ∀ u, Routed (.owner l) w u b y x qs d ys → OwnerKept l p c w u → J u

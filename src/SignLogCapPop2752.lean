@@ -9,7 +9,7 @@ namespace Alias29.U2752.LogHeads.Bucket
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open SignerLog (image)
 open SignerLog.Scan.PathWindow (slice slice_at slice_run)
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
@@ -39,11 +39,11 @@ structure Layout (s : MachineState) (ps : List Word) : Prop where
   fits : ∀ w ∈ ps, ((w+28).truncate 32).zeroExtend 64 = w+28
   nz : ∀ w ∈ ps, w+28 ≠ 0
 
-variable {s t : MachineState} {ps : List Word} {d : Word} {xs : List Label}
-    {cut : MachineState → Prop} {x : Label}
+variable {s t : MachineState} {ps : List Word} {d : Word} {xs : List RowLabel}
+    {cut : MachineState → Prop} {x : RowLabel}
 
-structure Popped (s t : MachineState) (ps : List Word) (d : Word) (x : Label)
-    (xs : List Label) : Prop where
+structure Popped (s t : MachineState) (ps : List Word) (d : Word) (x : RowLabel)
+    (xs : List RowLabel) : Prop where
   out : Scan.Result s t
   pc : t.pc = (s.getReg .x1 + 20) &&& ~~~1#64
   partner : ∃ p qs, ps = p::qs ∧ t.getReg .x16 = p+32 ∧ Record t p x ∧

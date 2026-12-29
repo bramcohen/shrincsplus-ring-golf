@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Stores.OwnerOffer (Tree)
 open Signer.Scan.PathWire (owner profile)
 open Signer.Scan.OwnerPath (top)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Append (Chain pointer)
 set_option autoImplicit false
@@ -14,7 +14,7 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 1000000
 
 variable {P A : Word → Prop} {s t : MachineState} {q d x : Word} {ws : List Word}
-    {j : Nat} {xs : List Label}
+    {j : Nat} {xs : List RowLabel}
 
 theorem preserveChain (chain : Chain s q ws d) (first : pointer t q = pointer s q)
     (links : ∀ w ∈ ws, pointer t (w+28) = pointer s (w+28)) : Chain t q ws d := by

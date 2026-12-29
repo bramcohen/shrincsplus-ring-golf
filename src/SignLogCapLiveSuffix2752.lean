@@ -6,19 +6,19 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open SignerLog (image)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open TopSeek (Span field draw other side)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
 variable {z : Site} {s t : MachineState} {ps : List Word} {d q : Word}
-    {x y : Label} {xs : List Label} {b : Bool}
+    {x y : RowLabel} {xs : List RowLabel} {b : Bool}
 
 def source (s : MachineState) :=
   TopSeek.first s (draw s) + ((field s 24 >>> (1 : Nat)) <<< (5 : Nat))
 
-structure RootRow (s : MachineState) (b : Bool) (y : Label) : Prop where
+structure RootRow (s : MachineState) (b : Bool) (y : RowLabel) : Prop where
   root : s.getReg .x4 = s.getReg .x6
   lazy : s.getReg .x7 = 0
   span : Span (s.getReg .x4) 64
@@ -29,8 +29,8 @@ structure RootRow (s : MachineState) (b : Bool) (y : Label) : Prop where
   apart : Separate (Scan.cur s) (source s)
   record : Record s (source s) y
 
-structure Live (z : Site) (s : MachineState) (b : Bool) (y : Label)
-    (ps : List Word) (d : Word) (xs : List Label) : Prop where
+structure Live (z : Site) (s : MachineState) (b : Bool) (y : RowLabel)
+    (ps : List Word) (d : Word) (xs : List RowLabel) : Prop where
   pc : s.pc = z.seek
   row : RootRow s b y
   nz : Scan.saved s ≠ 0

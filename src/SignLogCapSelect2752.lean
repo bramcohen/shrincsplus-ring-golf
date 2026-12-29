@@ -9,7 +9,7 @@ open Stores.OwnerOffer.Callback (status)
 open PathWire (profile ownerRow observed owner)
 open OwnerCodec (tip)
 open LogCap.OwnerPass (Context Selection)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open Alias29.Contest.SaltWire (Salt)
@@ -47,8 +47,8 @@ theorem Fixed.selection (fixed : Fixed s t) (left : t.getReg .x17 = s.getReg .x1
 def pairState (s : MachineState) (w : Word × Word) :=
   (s.setReg .x17 w.1).setReg .x18 w.2
 
-variable {h : Hash} {b : Bool} {y : Label} {d : Word} {l : Tree}
-    {ps : List Word} {xs : List Label} {c : Fin (newCT 0)} {sa : Salt}
+variable {h : Hash} {b : Bool} {y : RowLabel} {d : Word} {l : Tree}
+    {ps : List Word} {xs : List RowLabel} {c : Fin (newCT 0)} {sa : Salt}
 
 theorem selects_of_partners (ptr : s.getReg .x20 = source s) (ctx : Context p a sa s)
     (all : ∀ q ∈ ps, Selection p a (pairState s (ordered b q (s.getReg .x20)))) :

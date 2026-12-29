@@ -3,20 +3,21 @@ import SignLogCapNondraw2752
 
 /-! See docs/reduction/SignLogCapFreshList2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket
-open Uniform2752.GiveUp.LogRows.Orders (Label Root stopStep)
+open Uniform2752.GiveUp.LogRows.Orders (Root stopStep)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 
-variable {xs ys : List Label} {j : Nat} {x : Label} {tag : Label → Fin 128}
+variable {xs ys : List RowLabel} {j : Nat} {x : RowLabel} {tag : RowLabel → Fin 128}
 
-structure NewEntry (tag : Label → Fin 128) (xs : List Label) (j : Nat) (x : Label) : Prop where
+structure NewEntry (tag : RowLabel → Fin 128) (xs : List RowLabel) (j : Nat) (x : RowLabel) : Prop where
   item : xs[j]? = some x
   append : xs.take (j+1) = xs.take j ++ [x]
   fresh : x ∉ xs.take j
   cap : (group tag (tag x) (xs.take j ++ [x])).length ≤ 256
 
-def BoundedGroups (tag : Label → Fin 128) (xs : List Label) :=
+def BoundedGroups (tag : RowLabel → Fin 128) (xs : List RowLabel) :=
   ∀ y, (group tag (tag y) xs).length ≤ 256
 
 theorem BoundedGroups.entry (b : BoundedGroups tag xs) (distinct : xs.Nodup)
@@ -28,7 +29,7 @@ theorem BoundedGroups.entry (b : BoundedGroups tag xs) (distinct : xs.Nodup)
   intro mem
   exact (List.nodup_append.mp (distinct.sublist sub)).2.2 x mem x (by simp) rfl
 
-structure StoppedLists (r : Root) (tag : Label → Fin 128) (xs ys : List Label) : Prop where
+structure StoppedLists (r : Root) (tag : RowLabel → Fin 128) (xs ys : List RowLabel) : Prop where
   left : r.left = xs.take ((stopStep xs ys + 1)/2)
   right : r.right = ys.take (stopStep xs ys/2)
   leftUnique : xs.Nodup

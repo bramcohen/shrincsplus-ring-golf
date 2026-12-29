@@ -8,7 +8,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Stores
 open Signer.Scan.Attached (Layer)
 open Signer.Scan.Attached.Route.LowerCall (Again parent)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 set_option autoImplicit false
@@ -16,10 +16,10 @@ set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
 variable {z : Site} {s t u : MachineState} {ps : List Word} {d : Word} {p : Place}
-    {x y : Label} {xs : List Label} {b : Bool} {h : Hash}
+    {x y : RowLabel} {xs : List RowLabel} {b : Bool} {h : Hash}
 
-structure AtScan (z : Site) (s : MachineState) (b : Bool) (y : Label)
-    (ps : List Word) (d : Word) (xs : List Label) : Prop where
+structure AtScan (z : Site) (s : MachineState) (b : Bool) (y : RowLabel)
+    (ps : List Word) (d : Word) (xs : List RowLabel) : Prop where
   index : s.getReg .x13 = TopSeek.field s 24
   row : RootRow s b y
   zone : Zone z s

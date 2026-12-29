@@ -4,7 +4,8 @@ import SignLogCapAlternation2752
 /-! See docs/reduction/SignLogCapSweep2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open Uniform2752.GiveUp.LogRows.Orders (Label Index Root pack width)
+open Uniform2752.GiveUp.LogRows.Orders (Index Root pack width)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.GiveUp.LogRows.Orders.Stream (Model Run Complete)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
 open SignerLog (image)
@@ -14,13 +15,13 @@ set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 
 variable {S U : Type} {r : Model S U} {h : Hash} {cut : MachineState → Prop}
-    {B : S → List Label → Prop} {P : S → Prop} {f : Label → Index}
-    {xs : List Label} {s : S}
+    {B : S → List RowLabel → Prop} {P : S → Prop} {f : RowLabel → Index}
+    {xs : List RowLabel} {s : S}
 
 /-- The caller reaches a labelled scan on each nonempty suffix.
 Its continuation only has to handle the actual partner exit. -/
 structure Sweep (r : Model S U) (h : Hash) (cut : MachineState → Prop)
-    (f : Label → Index) (P : S → Prop) (B : S → List Label → Prop) : Prop where
+    (f : RowLabel → Index) (P : S → Prop) (B : S → List RowLabel → Prop) : Prop where
   empty : ∀ s, B s [] → P s
   seek : ∀ s x xs, B s (x::xs) →
     ∃ w ps d, Layout w ps ∧ Contents w (Scan.selected w) ps d (x::xs) ∧
@@ -40,10 +41,10 @@ theorem Sweep.run (sweep : Sweep r h cut f P B) (clear : Clear cut) (start : B s
       obtain ⟨u,emit,next⟩ := route t k pre limit out
       exact .step emit (fun v step => ih (next v step) n)
 
-variable {root : Root} {i : Fin 4} {tag : Label → Fin 128} {A : ℕ → S → Prop}
+variable {root : Root} {i : Fin 4} {tag : RowLabel → Fin 128} {A : ℕ → S → Prop}
 
 structure Dispatch (r : Model S U) (h : Hash) (cut : MachineState → Prop)
-    (root : Root) (i : Fin 4) (tag : Label → Fin 128) (A : ℕ → S → Prop) : Prop where
+    (root : Root) (i : Fin 4) (tag : RowLabel → Fin 128) (A : ℕ → S → Prop) : Prop where
   left : ∀ j, j < width i.val → ∀ s, A (2*j) s →
     match root.left[j]? with
     | none => A (2*j+1) s

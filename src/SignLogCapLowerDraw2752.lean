@@ -7,7 +7,8 @@ open Signer.Scan.Attached (Layer)
 open Signer.Scan.Attached.Route.LowerCall (parent)
 open SignerLog.Scan.Offers (Arrives boundary)
 open SignerLog.Scan.OfferWire (lowerModel)
-open Uniform2752.GiveUp.LogRows.Orders (Label pack)
+open Uniform2752.GiveUp.LogRows.Orders (pack)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open TopSeek (field stateAddr)
@@ -16,8 +17,8 @@ set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
 variable {l : Layer} {p : Place} {c : Fin (newCT (parent l).idx)} {h : Hash} {d : Word}
-    {ps : List Word} {xs : List Label} {s u t : MachineState}
-    {b : Bool} {y : Label} {P : MachineState → Prop}
+    {ps : List Word} {xs : List RowLabel} {s u t : MachineState}
+    {b : Bool} {y : RowLabel} {P : MachineState → Prop}
 
 theorem LowerFrame.move (f : LowerFrame l p c s ps) (node : t.getReg .x4 = s.getReg .x4)
     (twins : t.getReg .x26 = s.getReg .x26)

@@ -6,13 +6,13 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Stores.OwnerOffer (Tree Outside)
 open Signer.Scan.Stores.OwnerOffer.Callback (Away)
 open Signer.Scan.Attached.Route (OwnerInputs)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
-variable {h : Hash} {b : Bool} {y x : Label} {d : Word} {l : Tree}
-    {s t start u : MachineState} {ps qs : List Word} {xs ys : List Label}
+variable {h : Hash} {b : Bool} {y x : RowLabel} {d : Word} {l : Tree}
+    {s t start u : MachineState} {ps qs : List Word} {xs ys : List RowLabel}
 
 def fixedAddr (q : Word) : Prop :=
   q.toNat < 0x18f8 ∨ (0x1900 ≤ q.toNat ∧ q.toNat < 0x1928) ∨

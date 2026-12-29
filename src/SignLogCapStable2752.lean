@@ -4,14 +4,14 @@ import SignLogCapLiveSuffix2752
 namespace Alias29.U2752.LogHeads.Bucket.Site
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open TopSeek (field draw other side)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
 variable {z : Site} {s t u : MachineState} {ps : List Word} {d : Word}
-    {x y : Label} {xs : List Label} {b : Bool}
+    {x y : RowLabel} {xs : List RowLabel} {b : Bool}
 
 def rootAddr : Site → Word
   | .owner _ => 0x101040

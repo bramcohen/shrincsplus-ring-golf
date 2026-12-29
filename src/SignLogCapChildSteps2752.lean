@@ -9,7 +9,8 @@ open SignerLog (image)
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open SignerLog.Scan.OfferWire (ownerModel owner_heap answer)
 open LogCap.OwnerPass (Context Selection pad slots Handle Prepared)
-open Uniform2752.GiveUp.LogRows.Orders (Label Root RootModel width stopStep)
+open Uniform2752.GiveUp.LogRows.Orders (Root RootModel width stopStep)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open Alias29.Contest.SaltWire (Salt)
@@ -23,7 +24,7 @@ def selectedAt (h : Hash) (p : Place) (a : BitVec 256) (sa : Salt) (w : MachineS
   Context p a sa w ∧ (status w (h (query w)) = 1 → Selection p a w)
 
 structure ChildSteps (h : Hash) (l : Tree) (p : Place) (c : Fin (newCT 0)) (a : BitVec 256)
-    (sa : Salt) (X : OwnerData) (xs ys : List Label) : Prop where
+    (sa : Salt) (X : OwnerData) (xs ys : List RowLabel) : Prop where
   left : ∀ j, j < width 0 → 2*j < stopStep xs ys → ∀ x, NewEntry (rowTag 0) xs j x →
     ∀ s m, Point l p c a sa (2*j) s → X (2*j) s m →
     Arrival h l p c a sa X (2*j) true x (group (rowTag 0) (rowTag 0 x) (ys.take j)) s m
@@ -32,7 +33,7 @@ structure ChildSteps (h : Hash) (l : Tree) (p : Place) (c : Fin (newCT 0)) (a : 
     Arrival h l p c a sa X (2*j+1) false y (group (rowTag 0) (rowTag 0 y) (xs.take (j+1))) s m
 
 variable {h : Hash} {l : Tree} {p : Place} {c : Fin (newCT 0)} {a : BitVec 256}
-    {sa : Salt} {X : OwnerData} {xs ys : List Label} {root : Root}
+    {sa : Salt} {X : OwnerData} {xs ys : List RowLabel} {root : Root}
 
 theorem ChildSteps.draws (steps : ChildSteps h l p c a sa X xs ys)
     (lists : StoppedLists root (rowTag 0) xs ys) :

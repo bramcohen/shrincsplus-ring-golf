@@ -12,7 +12,8 @@ open Attached.Route.LowerCall (parent Again)
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open Uniform2752.GiveUp.LogRows (digit upperDigits payload)
-open Uniform2752.GiveUp.LogRows.Orders (Index Label Root pack)
+open Uniform2752.GiveUp.LogRows.Orders (Index Root pack)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.GiveUp.LogRows.Orders.Stream (Model Rounds Complete)
 open TargetStages (rowIndex basePlace)
 open TargetStages.Issue (Prefix ownerStop)
@@ -30,7 +31,7 @@ def answer (h : Hash) (p : Place) (i : Fin 4) (x : Index) : Ans :=
   h (OfferClass.packet i.val (digit p i) (upperDigits p i) (payload x))
 
 def LivePair (s : MachineState) (i : Index) :=
-  ∃ x : Label × Label, pack x = i ∧ Limbs s x
+  ∃ x : RowLabel × RowLabel, pack x = i ∧ Limbs s x
 
 def lowerModel (h : Hash) (p : Place) (l : Layer) (c : Fin (newCT (parent l).idx)) :
     Model MachineState MachineState where

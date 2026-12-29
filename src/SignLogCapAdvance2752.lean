@@ -9,14 +9,14 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open SignerLog (image)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
 open SignerLog.Scan.PathWindow (slice slice_at slice_run)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open TopSeek
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 
 variable {z : Site} {s t : MachineState} {ps : List Word} {d : Word}
-    {y : Label} {b : Bool}
+    {y : RowLabel} {b : Bool}
 
 private theorem advance (z : Site) (h : Hash) (pc : s.pc = loc z.seek 51)
     (valid : Span (s.getReg .x4) 64) :

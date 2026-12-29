@@ -8,7 +8,7 @@ open Signer.Scan.Stores.OwnerOffer (Tree count)
 open Signer.Scan.Stores.OwnerOffer.Callback (Done Resume)
 open Signer.Scan.Attached (Layer)
 open Signer.Scan.Attached.Route.LowerCall (Again parent)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open SignerLog.Scan.OfferWire (FieldsAt)
@@ -17,7 +17,7 @@ set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
 variable {s t u w : MachineState} {ps : List Word} {d : Word} {p : Place}
-    {x y : Label} {xs : List Label} {b : Bool} {h : Hash}
+    {x y : RowLabel} {xs : List RowLabel} {b : Bool} {h : Hash}
     {l : Tree} {reply : BitVec 256}
 
 private theorem more (zero : u.getReg .x7 = 0) (done : Done l u t reply)

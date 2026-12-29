@@ -6,14 +6,14 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Attached (Layer)
 open Signer.Scan.Attached.Route.LowerCall (Again)
 open Signer.Scan.Stores.OwnerOffer (Tree)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open TopSeek (field stateAddr)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
-variable {h : Hash} {b : Bool} {y : Label} {d : Word}
-    {z : Site} {s t start : MachineState} {ps qs : List Word} {xs ys : List Label}
+variable {h : Hash} {b : Bool} {y : RowLabel} {d : Word}
+    {z : Site} {s t start : MachineState} {ps qs : List Word} {xs ys : List RowLabel}
     {r : MachineState → MachineState → Prop}
 
 def Returns (z : Site) (r : MachineState → MachineState → Prop) :=

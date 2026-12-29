@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Signer.Scan.Stores.OwnerOffer (Tree Entry Snapshot Outside)
 open Signer.Scan.Stores.OwnerOffer.Callback (Done Away)
-open Uniform2752.GiveUp.LogRows.Orders (Label)
+open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open Append (Chain pointer)
@@ -15,7 +15,7 @@ set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
 variable {s u t : MachineState} {l : Tree} {p : Place} {c : Fin (newCT 0)}
-    {ps : List Word} {q d : Word} {x y : Label} {xs : List Label} {b : Bool}
+    {ps : List Word} {q d : Word} {x y : RowLabel} {xs : List RowLabel} {b : Bool}
     {reply : BitVec 256}
 
 private theorem high_mem (done : Done l u t reply) (w : Word) (hi : 0x100070 ≤ w.toNat) :
