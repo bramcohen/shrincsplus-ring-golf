@@ -3612,6 +3612,7 @@ globs = [
   "LeafAllLeaves",
   "LeafAllLogOutside",
   "LeafAllLoop",
+  "LeafAllOutsideSeed",
   "LeafAllRun",
   "LeafAllStart",
   "LeafChain2752",
