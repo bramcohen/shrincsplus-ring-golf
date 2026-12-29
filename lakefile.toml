@@ -4330,6 +4330,7 @@ globs = [
   "SignLogKeys2752",
   "SignLogLoop2752",
   "SignLogPaid2752",
+  "SignLogPairStore2752",
   "SignLogRefusal2752",
   "SignLogRefusalRetry2752",
   "SignLogRoute2752",

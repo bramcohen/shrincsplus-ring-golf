@@ -121,6 +121,16 @@ No hypothesis says that all lists fill or that the search succeeds.
    code in this same episode. A global cap assigned as padding would
    not have this property.
 
+[PairStore](../../src/SignLogPairStore2752.lean) checks the machine
+part of item 2 at all three owner sites and the three lower trees
+of the log image. A matched root jumps to offer in one instruction.
+For a nonroot with the pair and table invariants, the path to the
+first twin test consists of 13 preparation steps, one HASH and 29
+steps for parsing and storage. It takes 60 ordinary cycles plus one
+block. The result retains both child links, the full packet, the
+answer and the saved tree word. Relating the packet to the abstract
+child function and following the twin check remain separate.
+
 Here is the extraction from these local facts. In phase zero a root
 match goes to offer, including when a twin has been marked. In the
 callback version the twin check on acceptance leads to miss, never
