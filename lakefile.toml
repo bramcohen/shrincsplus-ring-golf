@@ -2336,6 +2336,7 @@ globs = [
   "HT3LaunchMatched2752",
   "HT3LaunchMatchedRightUntouched",
   "HT3LaunchOffer2752",
+  "HT3LaunchOfferFrame",
   "HT3LaunchOfficial2752",
   "HT3LaunchPair2752",
   "HT3LaunchParentFields2752",
