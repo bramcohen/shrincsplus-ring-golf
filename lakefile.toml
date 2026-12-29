@@ -2508,6 +2508,7 @@ globs = [
   "HT3LiveFourthResumeDrawnSpan",
   "HT3LiveFourthResumeKeep",
   "HT3LiveFourthResumeMode",
+  "HT3LiveFourthResumeSafe",
   "HT3LiveFourthResumeSibling",
   "HT3LiveFourthResumeSibling8",
   "HT3LiveFourthReturnStart",
