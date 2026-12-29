@@ -69,7 +69,34 @@ def summary(lo, hi):
         print(lo, hi, kind, "products", sum(g for r,c,g in data),
               "digits", sum(r*c*g for r,c,g in data), "max", max(r*c for r,c,g in data))
 
-def packed(matrix, vector):
+    if lo == 3 and hi == 28:
+        print("vectors", sum(c*g for (_,r,c),g in shapes.items()),
+              "outputs", sum(r*g for (_,r,c),g in shapes.items()))
+
+
+def matrix_digits():
+    # Share within one load and block. Recount every starting outer row.
+    inner = starts = ordinary = 0
+    for q in range(3, 29):
+        for c in range(q+1):
+            for x in range(q-c+1):
+                n = q-c-x
+                starts += tags(x, 2)*(1+2*n)*(16*triangle(n)+2*(n+1))
+            for r in range(c+1):
+                h = 1 if r > 5 else 2
+                a = 2*c+1 + 2*c*h
+                inner += (2+r+1)*a
+                inner += 5*((r+1)*(a + 2*c+1 + (4*c+1)*h) + max(r-1, 0)*2*c*h)
+        for n in range(q+1):
+            for b in range(2, 7):
+                gy, gz = (2 if b == 2 else 4), (2 if b <= 3 else 4)
+                ordinary += ((3 if b < 5 else 1)*(1+gz*n+gy*(n+gz*comb(n, 2))) *
+                             (triangle(n)+triangle(n-2)))
+    print("shared inner, starting outer, ordinary outer, total", inner, starts, ordinary,
+          inner+starts+ordinary)
+
+
+def packed(matrix, vector, shared=False):
     """Integer sample of the variable column scale test, with exact reference dots."""
     w = 91
     n = len(vector)
@@ -79,11 +106,16 @@ def packed(matrix, vector):
         return x << d if d >= 0 else -(-x >> -d)
 
     exps = [x.bit_length() for x in vector]
+    if shared:
+        shift = [max(col).bit_length() for col in zip(*matrix)]
+        # Fold J into every F_i. G_j increases by the same J, leaving X unchanged.
+        common = max(e+s for e,s in zip(exps,shift))
+        exps = [common-s for s in shift]
     v = sum(up(x, w-e) << (192*(n-1-i)) for i,(x,e) in enumerate(zip(vector,exps)))
     a = 0
     scales = []
     for j, row in enumerate(matrix):
-        y = [x << e if value else 0 for x,e,value in zip(row,exps,vector)]
+        y = [x << e if shared or value else 0 for x,e,value in zip(row,exps,vector)]
         g = max(y).bit_length()
         scales.append(g)
         a += sum(up(x,w-g) << (192*(j*n+i)) for i,x in enumerate(y))
@@ -91,7 +123,10 @@ def packed(matrix, vector):
     for j, (row,g) in enumerate(zip(matrix,scales)):
         exact = sum(x*y for x,y in zip(row,vector)) << (2*w)
         bound = ((z >> (192*((j+1)*n-1))) % (1 << 192)) << g
-        assert exact <= bound and (bound-exact) << w <= 12*n*exact
+        assert exact <= bound
+        assert (bound-exact) << w <= (3*n << (2*w+g))
+        if not shared:
+            assert (bound-exact) << w <= 12*n*exact
 
 
 def support():
@@ -119,7 +154,8 @@ def support():
         rows.append([0]*n)
         packed(rows, [0]*n)
         packed(rows, [(i%7) << ((i*23) % 638) for i in range(n)])
-    print("packed test rows", 56)
+        packed(rows, [(i%7) << ((i*23) % 638) for i in range(n)], True)
+    print("packed test rows", 84)
 
 
 def receipts(files):
@@ -155,4 +191,5 @@ if __name__ == "__main__":
     receipts(sys.argv[1:])
     for pair in ((3,12),(13,19),(20,28),(3,28)):
         summary(*pair)
+    matrix_digits()
     support()

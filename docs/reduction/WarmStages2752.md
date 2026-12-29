@@ -179,6 +179,52 @@ test must still pass. Use more precision or the exact fallback
 on a failed width. A relative bound cannot justify rounding down
 to a previously printed integer.
 
+## Reuse the packed matrices
+
+The fastest schedule to try first is a variant of the 192-bit test.
+Fix the F_i **once per matrix**, for example take the negative
+binary length of the largest coefficient in column i. A zero
+column can be dropped. Use the same X and G as above with these
+new F_i, independently of v. For each vector take J so the largest
+v_i 2^(−F_i) lies in [2^(J−1), 2^J). Return zero on an all-zero
+vector. Use
+
+    Y_i = ⌈v_i 2^(w−F_i−J)⌉,     output scale 2^(G_j+J−2w).
+
+Again every exact product is bounded by its rounded product with
+absolute error at most 3·2^−w in units of 2^(G_j+J). The 1/4
+lower bound need no longer hold. In particular the 2^−74
+relative estimate above is **not** used for shared matrices. Test
+the returned width price directly and revert to vector-specific
+scales or the exact dot on a failed check. This requires no bound
+on the number of failures for soundness.
+
+At fixed q and b the inner matrix depends on kind, mode, c and
+the side of the r = 5 cut. Keep the scalar base outside it.
+For b ≥ 2 the kind is always 4. The ordinary outer matrix depends
+on width, n, y, ty and the column restriction e ≥ 2 if applicable.
+Indeed [incoming](scripts/Uniform2754WorkerThreeSixFlow.py) uses
+k,x only via n, and tx enters the vector. At fixed n the row count
+summed over y,ty is 1+g_z n+g_y(n+g_z choose(n,2)), where g_y
+and g_z count positive tags. Recount every starting outer matrix.
+The resulting upper counts of matrix digits to **construct** are
+
+    41,691,805 inner + 1,223,086,735 ordinary outer
+        + 203,444,202 starting outer = 1,468,222,742.
+
+This is distinct from the 32,822,647,418 digits to multiply below.
+It assumes one construction per key within a block and no reuse
+across loads. To limit storage, process an ordinary outer bank
+at fixed n, looping over k+x = q−n and the corresponding tx.
+The necessary inner results are indexed by k,x,tx,rem,remTag,e,l
+and so belong to just this n. Compute and discard those panels in
+turn while keeping the smaller inner matrices indexed by c. At
+1 µs per constructed digit the model adds 1,468 CPU seconds
+instead of 32,823. It still needs 1,423,392,970 vector entries to
+pack and 469,118,013 output digits to extract. At 1 µs per entry
+these add another 1,893 seconds. These figures assume the first
+trial passes and omit overhead outside these operations.
+
 ## Expected Lean cost and limits
 
 The checker counts dense matrices after the reductions above. A
@@ -217,7 +263,7 @@ From the repository root run
     python3 -I -B docs/reduction/scripts/warm_stages_2752.py --caps
 
 The default checks the witness totals, denominator nesting, settings,
-840 sampled rank rows and 56 synthetic packed rows. It does not
+840 sampled rank rows and 84 synthetic packed rows. It does not
 recompute the 624 prices. For that replay supply the two transcript
 paths from [Four receipt](Uniform2754WorkerThreeFourReceipt.md#replay)
 as positional arguments. For the optional timing probe compile
