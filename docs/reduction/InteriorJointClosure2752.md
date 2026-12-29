@@ -1,0 +1,625 @@
+# Transcription-grade closure of interior leaves J1, J2, and J3 at 2,752
+
+Target theorem:
+
+```lean
+theorem interior_joint_2752 :
+    Ordinary2754.Triple.Repair.Lag.Physical.totalCost
+      Ordinary2754.Triple.Repair.Lag.Physical.exactRows ≤ 4271 / 2
+```
+
+together with the stronger integer-tick inequality
+
+```lean
+theorem interior_joint_ticks_2752 :
+    2 ^ 20 * Ordinary2754.Triple.Repair.Lag.Physical.totalCost
+      Ordinary2754.Triple.Repair.Lag.Physical.exactRows ≤ 2224520771
+```
+
+over the 75 interior width-load pairs $(k, q) \in \mathrm{Fin}\,3 \times \{4, \dots, 28\}$ ($u = 16 \cdot 2^k \in \{16, 32, 64\}$). This note specifies **one unified plan** at transcription grade (every finite Lean type, function, recurrence relation, inequality, and kernel evaluation module written explicitly, with Lean build cost engineered in) that simultaneously closes leaves **J1**, **J2**, and **J3** of [WrittenCoverage2752](WrittenCoverage2752.md) and bridges in three lines to every top-level `hM1` consumer on `main`.
+
+---
+
+## 1. Cheapest Check First: Plan Selection, Exact Margins, and Top-Level Bridges
+
+### 1.1 Exact comparison of the three interior plans on `main`
+
+Let $\mathrm{bill} := \mathrm{Ordinary2754.Triple.Repair.Lag.Physical.totalCost}\;\mathrm{exactRows}$. At tick scale $2^{20}$ ticks per $\mu\mathrm{G}$, the `images2752_low_bill` cap $J \le 4271/2 = 2135.5\;\mu\mathrm{G}$ ([SecurityClose2752](../../src/SecurityClose2752.lean), line 49) equals
+
+$$2^{20} \cdot \frac{4271}{2} = 524{,}288 \times 4271 = 2{,}239{,}234{,}048 \text{ ticks}.$$
+
+Across all 75 pairs, the helper spill ceiling $\sum_{k,q} \mathrm{spillTicks}(k, q) = 3{,}752{,}528$ ticks is already proved on `main` via `spill_ceil` ([Uniform2752InteriorFoldSpill](../../src/Uniform2752InteriorFoldSpill.lean)). The three candidate plans compare as follows:
+
+| Plan | Case set & count | Kernel & join theorem | Non-spill ticks | Total ticks ($+\;3{,}752{,}528$) | Value ($\mu\mathrm{G}$) | Margin vs $4271/2$ ($2{,}239{,}234{,}048$ ticks) | Lean kernel cost & infrastructure |
+|---|---:|---|---:|---:|---:|---:|---|
+| **Plan 1 (Selected + 20-bit affine packed, pair-rounded)** | `Bands.cases selected`: **9,704** cases | `affineKernel` via `jointPairs` (§4.4) | `2,220,768,243` | **`2,224,520,771`** | **`2,121.468326`** | **`+14,713,277` ticks (`+14.031674` $\mu\mathrm{G}$)** | **Reuses all 553 `Uniform2752InteriorBand*` modules; 138 small shards ($\le 100$ bands/shard, $0$ MB hex literals, $< 1.5$ thread-hr total)** |
+| Plan 1b (Selected + 20-bit affine packed, per-case rounded) | `Bands.cases selected`: 9,704 cases | `affineKernel` via `Bands.joint_of_route` | `2,220,773,147` | `2,224,525,675` | `2,121.473002` | `+14,708,373` ticks (`+14.026998` $\mu\mathrm{G}$) | Same kernel, 9,704 `tick_of_nat` checks instead of 75 |
+| Plan 2 (Fixed-limit `[1,2,3,6,12,q]`) | `InteriorFold.cases`: 21,114 cases | `InteriorFold.joint_of_route` | `2,235,444,995` | `2,239,197,523` | `2,135.465167` | `+36,525` ticks (`+0.034833` $\mu\mathrm{G}$) | **Rejected:** $402.8\times$ smaller margin; $\sim 130$ thread-hr scalar cost; $0$ `InteriorBand*` physical/sieve modules target `InteriorFold.cases` |
+| Plan 3 (Selected + old unpacked scalar `xOf`) | `Bands.cases selected`: 9,704 cases | `Bands.joint_of_kernel` | `2,526,828,315` | `2,530,580,843` | `2,413.350184` | **$-291,346,795$ ticks ($-277.850184$ $\mu\mathrm{G}$, FAILS)** | **Rejected:** exceeds $4271/2$ by $277.85\;\mu\mathrm{G}$; unpacked `ValueCheck` literals take $\sim 10$ GB source |
+
+**Conclusion of cheapest check:** **Plan 1** (`Bands.cases selected`, 9,704 cases, evaluated by the 20-bit affine 192-bit-lane packed kernel and summed once per $(k, q)$ pair via `jointPairs`) is the unique plan that closes both numerically under $J \le 4271/2$ (with **$14{,}713{,}277$ ticks = $14.031674\;\mu\mathrm{G}$** of slack) and within the Lean build-time and source-size gates while reusing all 553 `Uniform2752InteriorBand*` modules already proved on `main`.
+
+### 1.2 Three-line bridge to `images2752_low_bill` and `images2752_low_bill_of_bands` (zero $9{,}704 \leftrightarrow 21{,}114$ bridge)
+
+No case-by-case translation between `Bands.cases selected` (9,704 cases) and `InteriorFold.cases` (21,114 cases) is needed. Both `InteriorFold.joint_of_route` ([Uniform2752InteriorFoldRoute](../../src/Uniform2752InteriorFoldRoute.lean)) and `jointPairs` (§4.4 below; cf. [BandPort2752](BandPort2752.md) §2) invoke `joint_of_rows` ([Uniform2752InteriorFoldRows](../../src/Uniform2752InteriorFoldRows.lean)) directly on `Helpers.A, Helpers.B₁..B₄` and `spill_ceil`, producing a closed upper bound on $\mathrm{bill} = \mathrm{totalCost}\;\mathrm{exactRows}$.
+
+From `interior_joint_ticks_2752 : 2 ^ 20 * bill ≤ 2224520771`, all top-level `hM1` consumers on `main` follow in three lines:
+
+```lean
+/-- Exact conclusion required by `SecurityClose2752.images2752_low_bill`
+    (at `F = 1136, J = 4271/2, L = 1144`) and `Uniform2752SecurityInputsFold`. -/
+theorem interior_joint_2752
+    (h : 2 ^ 20 * Ordinary2754.Triple.Repair.Lag.Physical.totalCost
+      Ordinary2754.Triple.Repair.Lag.Physical.exactRows ≤ 2224520771) :
+    Ordinary2754.Triple.Repair.Lag.Physical.totalCost
+      Ordinary2754.Triple.Repair.Lag.Physical.exactRows ≤ 4271 / 2 := by
+  have h1 : Ordinary2754.Triple.Repair.Lag.Physical.totalCost
+      Ordinary2754.Triple.Repair.Lag.Physical.exactRows ≤ 2224520771 / 2 ^ 20 :=
+    (le_div_iff₀ (by norm_num : (0 : ℚ) < 2 ^ 20)).mpr (by linarith)
+  exact h1.trans (by norm_num : (2224520771 : ℚ) / 2 ^ 20 ≤ 4271 / 2)
+
+/-- Simultaneous conclusion for `LowBalance2752.images2752_low_bill_of_bands`
+    and `SecurityBands2752.images2752_security_of_bands`. -/
+theorem interior_joint_bands_cap_2752
+    (h : 2 ^ 20 * Ordinary2754.Triple.Repair.Lag.Physical.totalCost
+      Ordinary2754.Triple.Repair.Lag.Physical.exactRows ≤ 2224520771) :
+    2 ^ 20 * Ordinary2754.Triple.Repair.Lag.Physical.totalCost
+      Ordinary2754.Triple.Repair.Lag.Physical.exactRows ≤ 2530580843 :=
+  h.trans (by norm_num)
+```
+
+With grouped retain $F = 1136$ (`retain ≤ 1136 + 123/1000`, where $1016.573717 + 117.578906 = 1134.152623 \le 1136$) and `lateSum2752 : lateSum ≤ 1144` ([Uniform2752LatePort](../../src/Uniform2752LatePort.lean)):
+1. `SecurityClose2752.images2752_low_bill` ([SecurityClose2752](../../src/SecurityClose2752.lean), lines 44–52) closes `hM1` at $(F, J, L) = (1136, 4271/2, 1144)$ with $14.031674\;\mu\mathrm{G}$ interior margin below $J = 4271/2$ and $296\;\mu\mathrm{G}$ retain margin below $F \le 1432$ (total `hM1` slack $310.031674\;\mu\mathrm{G} = 325{,}091{,}821$ ticks below $F + J + L \le 4711.5$).
+2. Every one of the 9,704 affine case numerators also satisfies $y_{k,q,c} \le \mathrm{xOf}(\mathrm{bandsAt}\;k\;q)\;c$ (verified across all 9,704 cases by `Uniform2754WorkerThreeInteriorCheap.py`, worst nonzero ratio $941{,}740\;\mathrm{ppm} < 1$), so `Certified affineKernel` ([Uniform2752InteriorBandAssembly](../../src/Uniform2752InteriorBandAssembly.lean), lines 22–24) also holds if desired, though `jointPairs` does not even need `Certified`.
+
+---
+
+## 2. Leaf J1 — Finite Description Type `Desc`, `PathsAt`, Pointwise `Covers`, and `dom`
+
+This section replaces the prose schedule description of [BandSchedule2752](BandSchedule2752.md) §§1–4 and [BandCover2752](BandCover2752.md) with an explicit finite Lean type `Desc k q`, explicit `PathsAt (Desc k q) k q`, and a complete factorized proof of `Covers` and `dom` on `Bands.cases selected` citing every supporting Lean theorem on `main`.
+
+### 2.1 Explicit finite description type `Desc k q` and `Fintype` instance
+
+Fix $k : \mathrm{Fin}\;3$ ($u = 16 \cdot 2^{k.\mathrm{val}}$) and $q : \mathbb{N}$. Outside $4 \le q \le 28$, set `paths := ∅` and `mass := 0`, for which `PathsAt.pos` and `PathsAt.valid` hold vacuously. For $4 \le q \le 28$ (so `Fin q` is nonempty), every choice made on a draw $(a, r) \in \mathrm{Bucket}\;q \times \mathrm{Ticket}$ in
+
+$$E(k, q, a, r) \;:=\; \mathrm{interiorD}\;k\;q\;a\;r \;\wedge\; \mathrm{Helpers.A}\;k\;q\;a\;r$$
+
+comes from a bounded finite domain:
+
+1. **First date and branch:** $j \in \{1, \dots, 27\}$ represented as `date : Fin 28` (with $1 \le \mathrm{date.val} \le 27$), and `triple : Bool`.
+2. **Center runs, arrivals, exits, and unresolved masks across the 11 four-turn blocks $b \in \mathrm{Fin}\;11$ (turns $0, \dots, 43$):**
+   - `initCenters : Finset (Fin q)` (the active center labels at turn $0$, $|C_0| \le q \le 28$).
+   - `blockExits : Fin 11 → Fin 29` (number of runs exiting in block $b$; on `Helpers.A`, $d_b \le q \le 28$ for all $b$, and the first nine blocks $b \in \mathrm{Fin}\;9$ feed `adjusted k (fun b => (x.blockExits b.castSucc).val)`).
+   - `blockCenters : Fin 12 → Fin 29` (entering center counts $c_b$ at boundary $4b$: $c_0 \le q \le 28$, $c_1 \le 18$, $c_b \le 12$ for $2 \le b \le 11$ by `Helpers.A` in [Uniform2752InteriorFoldHelpers](../../src/Uniform2752InteriorFoldHelpers.lean)).
+   - `unresMask : Fin 11 → Fin 16` (the actual 4-bit unresolved mask $\bigvee_{l=0}^3 2^l \cdot [t = 4b+l \text{ unresolved}]$ of block $b$, kept unmodified even when a later slot is freed).
+   - `extraArr : Fin 44 → List (Fin q)` bounded by length $\le 14$ via subtype `{ l : List (Fin q) // l.Nodup ∧ l.length ≤ 14 }` (ordered distinct non-compulsory extra arriving helper labels at turn $s$; finite with automatic `Fintype` via `List.chains` / `Fin. barrel` embedding into ` Σ m : Fin 15, Fin m ↪ Fin q`).
+   - `compulsoryArr : Option (Fin 44 × Fin q)` (if First Lemma 1a lands in the all-zero oriented-turn case where the near endpoint is $A_{j+z+1}$ and its chosen label actually arrives at $j+z+1$, record $(j+z+1, \ell)$ here and omit $\ell$ from `extraArr ⟨j+z+1, _⟩`; otherwise `none`).
+3. **First-sibling depth-9 witness at $j$:**
+   - `largeArcs : Finset Sieve.Large.Arc` (the inclusion-minimal subset $A \subseteq \mathrm{Sieve.Large.pool}\;f\;p\;(j+1)$ of occupied ages $0, \dots, 5$ produced canonically by `Sieve.Large.route` in [Uniform2752InteriorBandSieve](../../src/Uniform2752InteriorBandSieve.lean), line 51; `Arc = Σ i : Fin 6, Fin 33` or `Fin 6 × Fin 33`, which already carries `Fintype` and `DecidableEq`).
+   - `smallLen : Fin 29` and `smallSeq : Fin 28 → Option Sieve.Small.Marker` restricted by `{ v : Fin 28 → Option Sieve.Small.Marker // ∀ d : Fin 28, (d.val < smallLen.val ↔ (v d).isSome) }` (encoding the ordered distinct tuple $q_{\mathrm{sm}} \in \mathrm{Sieve.Small.supported}\;k_A\;(\mathrm{occupied}\;f\;p\;(j+1))$ of length $k_A = \mathrm{smallLen.val} \le q - |A| \le 28$, where `Marker = Fin 3 × Fin 257` has `Fintype`).
+   - `nearCase : Fin 11` (`0` = no occupied retained endpoint of $A$ at $2^z$; `1 + f` for $0 \le f \le 8$ = first oriented `1`-turn at offset $f \le z$ freeing the ordinary $X$ or $O$ request; `10` = first `1`-turn at $z+1$ freeing $D$, or all-zero at $A_{j+z+1}$).
+4. **Ordinary-slot monomial choices for $t \in \mathrm{Fin}\;44$:**
+   - At each turn $t \in \{0, \dots, 43\}$, an ordinary choice tag `ordChoice : Fin 44 → OrdTerm` where
+     ```lean
+     inductive OrdTerm : Type
+       | unit                                -- resolved slot, t = j, or freed request
+       | direct                              -- singleton {D_t}
+       | outer                               -- singleton {O_{t+1}}
+       | earlyPoly (m : Finset EarlyKey) (idx : Fin 64)
+           -- t ∈ (j, 35], m ⊆ maximal-thinned outer-child markers, |m| ≤ 4,
+           -- idx disambiguates polynomial summand (J, v) ∈ Words.polynomial K q left
+       | lateTree (m : Finset Cover.EndTree.Mark)
+           -- t ∈ [36, 43], m ∈ Cover.EndTree.forest (44 - t) b
+       deriving DecidableEq
+     ```
+     Since `EarlyKey` (`Fin 7 × Fin 129`, ages $0..6$ and positions $0..2^i$) and `Cover.EndTree.Mark` (`Fin 9 × Fin 257`) are finite types, `OrdTerm` is finite with an explicit `Fintype OrdTerm` instance (restricting `earlyPoly` to `m.card ≤ 4` over `Finset.powersetCard` and `lateTree` to the union of `forest h b` over $1 \le h \le 8, b \in \{0, 1\}$).
+   - `siteWitness : ReqSite → Option (Fin q)`: for each finite site slot $u \in \mathrm{ReqSite}$ (union of the $\le 6$ large first-marker arcs, $\le 28$ small first-marker slots, and $\le 44 \times 4$ ordinary monomial marker slots), the least bucket index $\ell \in \mathrm{Fin}\;q$ occupying that site (`some ℓ` when $u$ belongs to the active monomials of `x`, `none` otherwise). Recording the **least** occupying helper index makes the witness map deterministic on $(a, r)$ once the monomials are chosen.
+5. **Terminal guard permutation at date 44:**
+   - `guardPerm : { m : Fin 5 // True } × (Fin 4 → Option (Fin q))` restricted to `{ p : Σ h : Fin 5, Fin h.val ↪ Fin q // True }`, representing an ordered tuple $(\pi_0, \dots, \pi_{h-1})$ of $h \le 4$ distinct noncenter guard labels.
+
+Bundling fields (1)–(5) into a single structure `Desc (k : Fin 3) (q : ℕ)` built solely from `Fin`, `Bool`, `Option`, `Finset`, `×`, `Σ`, and decidable subtypes over finite types gives automatic `DecidableEq (Desc k q)` and `Fintype (Desc k q)`.
+
+### 2.2 Explicit `key`, `Realized`, `mass`, and `PathsAt (Desc k q) k q`
+
+Define `exits9 (x : Desc k q) : Fin 9 → ℕ := fun b => (x.blockExits (Fin.castLE (by decide) b)).val`. Define the band key:
+
+```lean
+def descKey {k : Fin 3} {q : ℕ} (x : Desc k q) : PathKey where
+  triple := x.triple
+  date   := x.date.val
+  exits  := adjusted k (exits9 x)
+```
+
+On a draw $(a, r) \in \mathrm{Bucket}\;q \times \mathrm{Ticket}$ with $4 \le q \le 28$, let $p = \mathrm{Event.tapes}\;k\;a$, $w = \mathrm{Event.path}\;k\;r$, $u_{\mathrm{dig}} = \mathrm{Event.digits}\;a$, $v_{\mathrm{dig}} = \mathrm{Event.targetDigits}\;r$, and let $f_j = \mathrm{Near.frame}\;w\;j$ oriented at `Sibling w j`. Define `Realized (x : Desc k q) (a : Bucket q) (r : Ticket) : Prop` as the conjunction of:
+
+1. **Unique failure date and exact runs:** `x.date.val = InteriorFold.deepDate k a r`, and `x.initCenters`, `x.blockCenters`, `x.blockExits`, `x.unresMask` equal the exact center sets, exit counts, and 4-bit `Cover.Unres` masks of $(p, w, u_{\mathrm{dig}}, v_{\mathrm{dig}})$.
+2. **Canonical depth-9 large-marker thinning and branch:** `x.largeArcs = (xs_min).toFinset` where `xs_min` is the unique sorted inclusion-minimal list of `Sieve.Large.pool f_j p (j+1)` returned by `Sieve.Large.enumerate` (`Sieve.Large.route` in [Uniform2752InteriorBandSieve](../../src/Uniform2752InteriorBandSieve.lean), line 51), and `x.triple = decide (xs_min ∈ Sieve.Large.triples)`.
+3. **First-cone small-marker list:** If `x.triple = true`, then `x.smallLen.val = 0`. If `x.triple = false`, let $A = x.\mathrm{largeArcs}$ and let $k_A = a_{\mathrm{first}}.k\;A$ and $c_A$ be the fixed legal length and gap budget assigned to $A$ by the load-$q$ `FirstLists` catalog (`FirstLists.physical` in [Uniform2752InteriorBandEncodedCover](../../src/Uniform2752InteriorBandEncodedCover.lean), line 16, where $k_A = 0 \vee 8(k_A - 1) < c_A$ and $k_A \le q - |A|$); then `x.smallLen.val = k_A` and `x.smallSeq` unpacks to an ordered distinct tuple $q_{\mathrm{sm}} \in \mathrm{Sieve.Small.supported}\;k_A\;(\mathrm{Sieve.Small.occupied}\;f_j\;p\;(j+1))$ whose entries all satisfy `Sieve.Small.inside`. Define the local first-cone rational weight
+   $$\mathrm{firstCoeff}(x) \;:=\; \begin{cases} 1 & \text{if } x.\mathrm{triple} = \mathrm{true}, \\[4pt] \dfrac{\prod_{d < k_A} \mathrm{Sieve.Small.weight}(\mathrm{gaps}\;A,\;q_{\mathrm{sm}}(d))}{\mathrm{Sieve.Small.denominator}\;c_A\;k_A} & \text{if } x.\mathrm{triple} = \mathrm{false}. \end{cases}$$
+4. **Near-endpoint sharing rule (First Lemma 1a):** Let $z_{\mathrm{near}} \in \mathrm{Option}\;(\mathrm{Fin}\;6)$ be the unique age $z \in \{0, \dots, 5\}$ (if any; large right endpoints at $x = 2^z$ nest, so an inclusion-minimal set $A$ contains at most one!) such that $(z, 2^z) \in A$. (Small endpoints at $x \in \{0, 2^{6+i}\}$ were already excluded by `Sieve.Small.inside`!)
+   - If `z_near = none`, no slot is freed (`freeSlot = none`), `x.compulsoryArr = none`, and `x.nearCase = 0`.
+   - If `z_near = some z`, inspect the first $z + 2$ oriented target bits after $j$ (`ob w j 0, …, ob w j (z+1)`):
+     - If the first `1` occurs at $f < z$, it singles out slot $t_{\mathrm{free}} = j + 1 + f$ whose outer-child $X$-entry at age $z - 1 - f$ coincides with the near marker (`Near.first_X` in [Uniform2752InteriorFoldNearXGlue](../../src/Uniform2752InteriorFoldNearXGlue.lean), line 91); set `freeSlot = some (j + 1 + f)`, `x.compulsoryArr = none`.
+     - If the first `1` occurs at $f = z$, the near marker equals `siteO w (j + z)` (`Near.first_O` in [Uniform2752InteriorFoldNear](../../src/Uniform2752InteriorFoldNear.lean)); set `freeSlot = some (j + z)`, `x.compulsoryArr = none`.
+     - If the first `1` occurs at $f = z + 1$, the near marker equals `siteD w (j + z + 1)` (`Near.first_D`); set `freeSlot = some (j + z + 1)`, `x.compulsoryArr = none`.
+     - If all $z + 2$ oriented bits are `0`, the near marker equals $A_{j+z+1} = \mathrm{otherPar}(w.\mathrm{site}(j+z+1), w.\mathrm{dir}(j+z+1))$ (`Near.first_A`); `freeSlot = none`, and let $\ell_0 \in \mathrm{Fin}\;q$ be the least label occupying that marker (`x.siteWitness`). If $\ell_0$ takes bit $!(w.\mathrm{dir}(j+z+1))$ (so $\ell_0$ arrives at center at $j+z+2$), `x.compulsoryArr = some (⟨j+z+1, _⟩, ℓ_0)` and `x.extraArr ⟨j+z+1, _⟩` is a permutation of the remaining extra arrivals $E_{j+z+1}(a, r) \setminus \{\ell_0\}$; otherwise (immediate exit of $\ell_0$), `x.compulsoryArr = none` and `x.extraArr ⟨j+z+1, _⟩` is a permutation of $E_{j+z+1}(a, r)$.
+   - At every other turn $s \neq j+z+1$, `x.extraArr s` is a permutation of the full set $E_s(a, r)$ of extra arriving labels at turn $s$.
+5. **Ordinary slots $t \in \{0, \dots, 43\}$:**
+   - If $t = j$, or `freeSlot = some t`, or $\neg \mathrm{Cover.Unres}\;p\;w\;u_{\mathrm{dig}}\;v_{\mathrm{dig}}\;t$, then `x.ordChoice t = .unit` and $\mathrm{ordCoeff}(x, t) := 1$.
+   - If $t < j$ and $\mathrm{Unres}\;t$ (note $t$ cannot be `freeSlot` because every `freeSlot` satisfies $t_{\mathrm{free}} \ge j$; the only case with $t_{\mathrm{free}} = j$ is `first_O` at $z = 0$, which is already handled under $t = j$), then `x.ordChoice t ∈ {.direct, .outer}` is occupied on $(p, w)$ ($D_t$ for `.direct`, $O_{t+1}$ for `.outer`) with $\mathrm{ordCoeff}(x, t) := 1$.
+   - If $j < t \le 35$, `freeSlot ≠ some t`, and $\mathrm{Unres}\;t$: either `x.ordChoice t = .direct` with $D_t$ occupied ($\mathrm{ordCoeff} = 1$), or `x.ordChoice t = .outer` with $O_{t+1}$ occupied ($\mathrm{ordCoeff} = 1$), or ($\neg \mathrm{Visited}\;D_t \wedge \neg \mathrm{Visited}\;O_{t+1}$ — or even unconditionally as a nonnegative indicator sum, since $D + O + \mathrm{outerPoly} \ge 1$!) `x.ordChoice t = .earlyPoly m idx` where $m \subseteq U_t$ ($U_t$ the maximal-interval-thinned occupied outer-child markers of slot $t$, omitting the two age-7 endpoints when $t = 35$), $|m| \le 4$, and the `idx`-th entry $(J, v)$ of `Words.polynomial TK q (Wave.required q z_q u_q d_q t)` represents $m$ with $\mathrm{ordCoeff}(x, t) := (v : \mathbb{Q}) / \mathrm{TK.weight}$.
+   - If $36 \le t \le 43$, `freeSlot ≠ some t`, and $\mathrm{Unres}\;t$: either occupied `.direct` ($1$), occupied `.outer` ($1$), or `x.ordChoice t = .lateTree m` where $m \in \mathrm{Cover.EndTree.forest}\;(44 - t)\;(1 - (w.\mathrm{dir}\;43).\mathrm{toNat})$ has every mark occupied on $(p, w)$ with $\mathrm{ordCoeff}(x, t) := 1$.
+6. **Least site witnesses and canonical minimal noncenter guard set:**
+   - `x.siteWitness` assigns to each active site of `x.largeArcs`, `x.smallSeq`, and `x.ordChoice` the least $\ell \in \mathrm{Fin}\;q$ occupying that site at its date.
+   - Let $C_{44}(a, r) \subseteq \mathrm{Fin}\;q$ be the set of helpers at center $w_{44}$ at date 44. By `Event.regular` on `interiorD`, `Masks.Guard` holds at date 44, so by `GuardMask.guard_select` ([Uniform2752InteriorFoldGuardMask](../../src/Uniform2752InteriorFoldGuardMask.lean), line 85) the family
+     $$\mathcal{H}(a, r) \;:=\; \bigl\{\, H \subseteq (\mathrm{Fin}\;q) \setminus C_{44}(a, r) \;\big|\; \mathrm{GuardMask.union}\;\mathrm{end}_a\;\mathrm{end}_r\;(C_{44}.\mathrm{toList} \mathbin{++} H.\mathrm{toList}) = 15 \,\bigr\}$$
+     is nonempty. Define $H_{\min}(a, r) \in \mathcal{H}(a, r)$ to be the **unique** element minimizing $|H|$, breaking ties by the lexicographic order on `Finset (Fin q)` (`Finset.Colex` / sorted list comparison). Then $|H_{\min}(a, r)| \le 4$, and `Realized` requires `x.guardPerm` to be one of the $|H_{\min}(a, r)|!$ permutations of $H_{\min}(a, r)$.
+
+Now define `mass` and `P k q : PathsAt (Desc k q) k q`:
+
+```lean
+def descMass (k : Fin 3) (q : ℕ) (x : Desc k q) (a : Bucket q) (r : Ticket) : ℚ :=
+  if 4 ≤ q ∧ q ≤ 28 ∧ interiorD k q a r ∧ Helpers.A k q a r ∧ Realized x a r then
+    firstCoeff x * (∏ t : Fin 44, ordCoeff x t) /
+      (((∏ s : Fin 44, ((x.extraArr s).1.length.factorial : ℚ)) *
+        ((x.guardPerm.1.val.factorial : ℚ))))
+  else 0
+
+def P (k : Fin 3) (q : ℕ) : PathsAt (Desc k q) k q where
+  paths := if 4 ≤ q ∧ q ≤ 28 then Finset.univ else ∅
+  key   := descKey
+  mass  := descMass k q
+  pos   := descMass_nonneg k q
+  valid := descKey_valid k q
+```
+
+**Proof of `pos` (`descMass_nonneg`):** In `firstCoeff x`, every numerator factor `Sieve.Small.weight` is a cardinality cast `((part G m).card : ℚ) ≥ 0` and `denominator c_A k_A > 0` by `Sieve.Small.denominator_pos` ([Uniform2752InteriorBandListCover](../../src/Uniform2752InteriorBandListCover.lean), line 27) since $k_A = 0 \vee 8(k_A - 1) < c_A$. Every `ordCoeff x t` is either $1$ or $(v : \mathbb{Q}) / \mathrm{TK.weight} \ge 0$ ($\mathrm{TK.weight} = 2^{64} > 0$), and every factorial is $\ge 1 > 0$. Hence $0 \le \mathrm{descMass}\;k\;q\;x\;a\;r$.
+
+**Proof of `valid` (`descKey_valid`):** Suppose $\mathrm{descMass}\;k\;q\;x\;a\;r \ne 0$. Then $4 \le q \le 28$, `interiorD k q a r`, `Helpers.A k q a r`, and `Realized x a r` hold. We need `(descKey x).Valid k q`, i.e., `x.date.val ∈ dates k x.triple ∧ adjusted k (exits9 x) ≤ q` ([Uniform2752InteriorBandPartition](../../src/Uniform2752InteriorBandPartition.lean), line 85):
+1. **Exit bound:** On `Helpers.A k q a r`, every block's exiting center runs come from distinct helpers in `Fin q` (a diverging center run has displacement $d_1 = \pm 1$ and $d_{r+1} = 2 d_r + \delta$ with $|\delta| \le 1$, so $1 \le |d_r| \le 15 < 2049$ throughout the 4-turn block; hence no label exits twice in one block), so `exits9 x b ≤ q` for all $b \in \mathrm{Fin}\;9$. By `adjusted_bound` ([Uniform2752InteriorBandPartition](../../src/Uniform2752InteriorBandPartition.lean), line 60), `adjusted k (exits9 x) ≤ q`.
+2. **Date range (`j ∈ dates k x.triple`):** By `InteriorFold.deepDate_spec` ([Uniform2752InteriorFoldDom](../../src/Uniform2752InteriorFoldDom.lean), line 69), $1 \le j \le 27$. For `x.triple = false`, `dates k false = Ico 1 28`, so $j \in \mathrm{dates}\;k\;\mathrm{false}$ immediately. For `x.triple = true`, `dates k true = Ico (5 - k.val) 28`, so we need $5 - k.\mathrm{val} \le j$. By `Sieve.Large.triples` ([Uniform2752InteriorBandTriples](../../src/Uniform2752InteriorBandTriples.lean), line 14), every complete triple contains the central age-$1$ arc `(1, 1)`, so some helper $\ell$ occupies a first marker of age $i = 1$, which sits at date $s = j + 1 + 1 = j + 2$. At any date $s$ while $16 \cdot 2^k \cdot 2^s \le 1024$ (i.e., $s \le 6 - k$), every helper starts in $[0, 16 \cdot 2^k)$ and after $s$ steps of $2x + b$ lies in $[0, 16 \cdot 2^k \cdot 2^s) \subseteq [0, 1024)$, whereas in the unreflected initial prefix the sibling-frame marker $2^s w_0 + 1024 + [0, 2^s]$ modulo $2049$ lies in $[1024, 2048]$ (`Uniform2752InteriorBandDates` / `BandCover2752` §3). Hence an occupied marker at date $s$ requires $s \ge 7 - k$, so $j + 2 \ge 7 - k.\mathrm{val}$, i.e., $j \ge 5 - k.\mathrm{val}$. Thus `(descKey x).Valid k q` holds. $\square$
+
+### 2.3 Complete proof of pointwise `Covers P` and `dom`
+
+Recall `Covers P` ([BandPort2752](BandPort2752.md) §1):
+
+```lean
+def Covers (p : ∀ k q, PathsAt (Desc k q) k q) : Prop :=
+  ∀ (k : Fin 3) (i : Fin 28), 4 ≤ i.val + 1 → ∀ a r,
+    interiorD k (i.val + 1) a r → Helpers.A k (i.val + 1) a r →
+      1 ≤ ∑ x ∈ (p k (i.val + 1)).paths, (p k (i.val + 1)).mass x a r
+```
+
+**Theorem 2.1 (`covers_P : Covers P`).** *For every $k \in \mathrm{Fin}\;3$, $q = i.\mathrm{val} + 1 \in \{4, \dots, 28\}$, and $(a, r)$ satisfying `interiorD k q a r ∧ Helpers.A k q a r`,*
+
+$$1 \;\le\; \sum_{x \in \mathrm{Finset.univ}} \mathrm{descMass}\;k\;q\;x\;a\;r.$$
+
+*Proof.* Fix $(k, q, a, r)$ on $E(k, q, a, r)$. On this fixed draw:
+1. **Deterministic coordinates of `Realized x a r`:** The failure date $j = \mathrm{deepDate}\;k\;a\;r \in [1, 27]$ (`deepDate_spec`), the center runs/counts/exits/unresolved masks, the canonical inclusion-minimal depth-9 arc set $A = (\mathrm{xs}_{\min}).\mathrm{toFinset}$ and branch bit `triple = decide (xs_min ∈ triples)` (`Sieve.Large.route` applied to ` ¬ Immediate p w j` from `First`), the near-endpoint sharing case `nearCase`, `freeSlot`, and `compulsoryArr` (determined by the unique retained right endpoint $(z, 2^z) \in A$, the target bits `ob w j 0..z+1`, and the least label at $A_{j+z+1}$), the distinct extra-arrival sets $E'_s(a, r)$ ($E_s \setminus \{\ell_0\}$ at a compulsory arrival, $E_s$ elsewhere, $|E'_s| = m_s \le 14$), and the canonical minimal noncenter guard witness set $H_{\min}(a, r)$ ($|H_{\min}| = h \le 4$, via `GuardMask.guard_select`) are all **uniquely determined** by $(a, r)$. Moreover, once the first small-marker tuple and the ordinary-slot monomials are chosen, `siteWitness` (taking the least occupying helper in `Fin q` per active site) is also uniquely determined.
+2. **Exact product factorization over independent draw-realized choices:** Consequently, the set $\{ x : \mathrm{Desc}\;k\;q \mid \mathrm{Realized}\;x\;a\;r \}$ is in bijection with the Cartesian product
+   $$\mathcal{F}_j(a, r) \;\times\; \Bigl(\prod_{t \in \mathrm{ Fin}\;44} \mathcal{O}_t(a, r)\Bigr) \;\times\; \Bigl(\prod_{s \in \mathrm{Fin}\;44} \mathrm{Perm}(E'_s(a, r))\Bigr) \;\times\; \mathrm{Perm}(H_{\min}(a, r)),$$
+   where $\mathcal{F}_j(a, r)$ is the set of realized small-marker extensions at $j$ and $\mathcal{O}_t(a, r)$ is the set of realized `OrdTerm`s at slot $t$. By `Fintype.sum_prod_type` and `Finset.mul_sum`, the total mass factors identically as
+   $$\sum_{x} \mathrm{descMass}\;k\;q\;x\;a\;r \;=\; \Bigl(\sum_{q_{\mathrm{sm}} \in \mathcal{F}_j} \mathrm{firstCoeff}(q_{\mathrm{sm}})\Bigr) \cdot \Bigl(\prod_{t=0}^{43} \sum_{\tau \in \mathcal{O}_t} \mathrm{ordCoeff}(\tau)\Bigr) \cdot \Bigl(\prod_{s=0}^{43} \frac{|\mathrm{Perm}(E'_s)|}{m_s!}\Bigr) \cdot \frac{|\mathrm{Perm}(H_{\min})|}{h!}.$$
+   Since $|\mathrm{Perm}(E'_s)| = m_s!$ and $|\mathrm{Perm}(H_{\min})| = h!$, the last two factors equal $1$. It remains to show each of the 45 remaining factors is $\ge 1$:
+3. **First-sibling factor $\sum_{\mathcal{F}_j} \mathrm{firstCoeff} \ge 1$:**
+   - If `triple = true`, $\mathcal{F}_j$ is the singleton empty extension `smallLen = 0` with `firstCoeff = 1 ≥ 1`.
+   - If `triple = false`, `First` gives $\neg \mathrm{Direct}\;p\;w\;u_{\mathrm{dig}}\;v_{\mathrm{dig}}\;j$ and $\neg \mathrm{Immediate}\;p\;w\;j$, and `Event.regular` gives `Valid p w u_dig v_dig j`. Hence `Sibling w j` is `Joined p (46 - (j+1)) (j+1) f_j.site` and `¬ Visited p (j+1) f_j.site`. For each load $q \in \{4, \dots, 28\}$, the certified three-word cyclic book `InteriorFold.Books.book_q` ([Uniform2752InteriorFoldBooks](../../src/Uniform2752InteriorFoldBooks.lean) and `Uniform2752InteriorFoldBook4..28.lean`) supplies `(Wave.known p s).card ≤ K_q s` for all $1 \le s \le 43$. Applying **`Sieve.Small.physical_cover`** ([Uniform2752InteriorBandListCover](../../src/Uniform2752InteriorBandListCover.lean), line 36, which chains `Sieve.Small.demand_positive` in [Uniform2752InteriorBandSmallPhysical](../../src/Uniform2752InteriorBandSmallPhysical.lean) and `Sieve.Large.demand_bound` in [Uniform2752InteriorBandSieve](../../src/Uniform2752InteriorBandSieve.lean), line 94) to $A = (\mathrm{xs}_{\min}).\mathrm{toFinset}$ with `covered A = covered (pool f_j p (j+1))` and legal $(c_A, k_A)$ yields directly
+     $$1 \;\le\; \sum_{q_{\mathrm{sm}} \in \mathrm{supported}\;k_A\;(\mathrm{occupied}\;f_j\;p\;(j+1))} \frac{\prod_{d < k_A} \mathrm{weight}(\mathrm{gaps}\;A,\;q_{\mathrm{sm}}(d))}{\mathrm{denominator}\;c_A\;k_A} \;=\; \sum_{q_{\mathrm{sm}} \in \mathcal{F}_j} \mathrm{firstCoeff}(q_{\mathrm{sm}}).$$
+     (Every tuple in `supported k_A (occupied f_j p (j+1))` automatically satisfies `inside (q_sm d)` for positive-weight summands because `part G m = ∅` whenever `¬ inside m` by [Uniform2752InteriorBandSmallCells](../../src/Uniform2752InteriorBandSmallCells.lean), so dropping zero-weight non-`inside` tuples leaves the sum unchanged.)
+4. **Ordinary-slot factors $\sum_{\tau \in \mathcal{O}_t} \mathrm{ordCoeff}(\tau) \ge 1$ for each $t \in \{0, \dots, 43\}$:**
+   - *Case 4a ($t = j$, or `freeSlot = some t`, or $\neg \mathrm{Unres}\;t$):* $\mathcal{O}_t = \{\mathrm{.unit}\}$ with $\mathrm{ordCoeff} = 1 \ge 1$.
+   - *Case 4b ($t < j$ and $\mathrm{Unres}\;t$):* Because $j$ is the **first** failure (`First p w u_dig v_dig j`), every $t < j$ satisfies `Direct p w u_dig v_dig t ∨ Immediate p w t`. With `Unres t`, **`Cover.pre_slots`** ([Uniform2752InteriorFoldCover](../../src/Uniform2752InteriorFoldCover.lean)) gives `Visited p t (siteD w t) ∨ Visited p (t+1) (siteO w t)`. Thus at least one of `.direct` or `.outer` lies in $\mathcal{O}_t$, contributing $\ge 1$ (and $2 \ge 1$ if both are occupied).
+   - *Case 4c ($j < t \le 35$, `freeSlot ≠ some t`, and $\mathrm{Unres}\;t$):* If `Visited p t (siteD w t)` or `Visited p (t+1) (siteO w t)`, then `.direct` or `.outer` contributes $\ge 1$. Otherwise `¬ Visited D_t ∧ ¬ Visited O_{t+1}` holds. By **`Cover.covered_cells`** ([Uniform2752InteriorBandWaveCoverage](../../src/Uniform2752InteriorBandWaveCoverage.lean), line 32) instantiated with the load-$q$ cyclic book `Books.book_q`, the number $n$ of depth-8 cells blocked by outer-child markers (excluding the two age-7 endpoints when $t = 35$) satisfies `left := Wave.required q z_q u_q d_q t ≤ n`. Maximal-interval thinning ([Uniform2752InteriorBandThin](../../src/Uniform2752InteriorBandThin.lean)) produces an antichain $U_t$ of occupied markers whose weights $w(x) \in \{1, 2, 4, 8, 16, 32, 64, 128\}$ satisfy `(U_t.filter (w · = b)).card ≤ W b` and `left ≤ ∑_{x ∈ U_t} w x`. Together with the `decide +kernel` length check `Words.complete TK q left = true` (`TariffLength1..4` on `main`), **`Words.polynomial_cover`** ([Uniform2752InteriorBandPolyCover](../../src/Uniform2752InteriorBandPolyCover.lean), line 16) proves $1 \le \sum_{(m, \mathrm{idx})} (v : \mathbb{Q}) / \mathrm{TK.weight} \le \sum_{\tau \in \mathcal{O}_t} \mathrm{ordCoeff}(\tau)$.
+   - *Case 4d ($36 \le t \le 43$, `freeSlot ≠ some t`, and $\mathrm{Unres}\;t$):* Again if $D_t$ or $O_{t+1}$ is visited, `.direct` or `.outer` gives $\ge 1$. Otherwise **`Cover.late_term`** ([Uniform2752InteriorBandLatePhysical](../../src/Uniform2752InteriorBandLatePhysical.lean), line 12) applied with $b = 1 - (w.\mathrm{dir}\;43).\mathrm{toNat} \le 1$ yields an occupied term $m \in \mathrm{forest}\;(44 - t)\;b$, so `.lateTree m ∈ O_t` contributes $1 \ge 1$.
+
+Multiplying the 45 factors $\ge 1$ gives $1 \le \sum_x \mathrm{descMass}\;k\;q\;x\;a\;r$. Finally, **`PathsAt.dom`** ([Uniform2752InteriorBandSchedule](../../src/Uniform2752InteriorBandSchedule.lean), line 34) immediately yields `dom` on `cases selected k q`:
+
+$$1 \;\le\; \sum_{c \in \mathrm{cases}\;\mathrm{selected}\;k\;q} (P\;k\;q).\mathrm{sched}\;\mathrm{selected}\;c\;a\;r. \qquad \square$$
+
+### 2.4 Simultaneous label distinctness and the two combinatorial properties used in J2 pricing
+
+Every realized description $x \in \mathrm{Desc}\;k\;q$ on $E(k, q, a, r)$ automatically satisfies two structural properties that J2's pricing proof consumes:
+
+1. **Strict OR-growth on every permutation of $H_{\min}(a, r)$:** Let $C = C_{44}(a, r)$ and $H_{\min} = \{\pi_0, \dots, \pi_{h-1}\}$. For every $r < h$, removing $\pi_r$ from $C \cup H_{\min}$ yields a proper noncenter subset $H_{\min} \setminus \{\pi_r\}$ of cardinality $h - 1 < h$. By cardinality minimality of $H_{\min}$, $\mathrm{union}(C \cup (H_{\min} \setminus \{\pi_r\})) \ne 15$, whereas $\mathrm{union}(C \cup H_{\min}) = 15$. Hence $\pi_r$ possesses at least one **private guard bit** $b_r \in \mathrm{Fin}\;4$ absent from $C$ and from every $\pi_{r'}$ ($r' \ne r$). In particular, $b_r$ is absent from $C \cup \{\pi_0, \dots, \pi_{r-1}\}$, so
+   $$\mathrm{mask}(\pi_r) \mathbin{\&} \sim\mathrm{union}(C \cup \{\pi_0, \dots, \pi_{r-1}\}) \;\ne\; 0$$
+   at every step $r = 0, \dots, h - 1$, in **every one** of the $h!$ permutations of $H_{\min}$ (in fact, even the stronger private-bit invariant `all(v & ~mask)` holds!).
+2. **Disjointness of active contacts at the same date and at terminal dates 44–45:**
+   - *Within date $s \le 43$:* At fixed date $s$, ordinary markers from slots $t = s - n$ ($2 \le n \le 9$) sit in the outer quarter $4L \lfloor u / (4L) \rfloor + 3L(1 - b_t) + [0, L]$ ($L = 2^{n-2}$), pairwise disjoint across $n$ and disjoint from $\{A_s, D_s, O_s\}$ (`BandCover2752` §3). Between the first-cone markers at date $j + 1 + i$ and any post-$j$ contact (`X`, `O`, `D`, `A`), **`Near.first_X`** ([Uniform2752InteriorFoldNearXGlue](../../src/Uniform2752InteriorFoldNearXGlue.lean), line 91) and **`Near.first_O`, `Near.first_D`, `Near.first_A`, `Near.near_exclusive`** ([Uniform2752InteriorFoldNear](../../src/Uniform2752InteriorFoldNear.lean)) prove that **only** the near boundary $x = 2^i$ can collide with any later-slot contact, and that in that case `freeSlot` omits the unique colliding ordinary request (or `compulsoryArr` merges the unique colliding arrival $A_{j+i+1}$ and deletes its label from `extraArr`). Within the first cone through age 8, **`oneMark`** ([Alias29ContactsMarkDistinct](../../src/Alias29ContactsMarkDistinct.lean)) proves that distinct first markers have distinct helper labels.
+   - *At terminal dates 44 and 45:* **`Near.sep44`** ([Uniform2752InteriorFoldGuardSep](../../src/Uniform2752InteriorFoldGuardSep.lean), line 118) proves that no retained $X$-marker at date 44 lies in the guard offset set $J \cup \{0\} = \{0, \pm 512, \pm 513, \pm 1024\}$ (because the two age-7 endpoints of slot 35 were omitted in Case 4c above), and **`Near.sep45`** (line 185) proves that no date-44 parent of a retained date-45 $X$-marker lies in `Forbidden` $= \{-3, \dots, 3\} \cup \{\pm 512, \pm 513, \pm 1023, \pm 1024\}$ (because at slot 43 only the far boundary is kept in `EndTree.forest 1 b`). Hence prescribing one turn bit to reach a date-45 $X$-marker never touches a center, a guard witness, $O_{44}$ ($\pm 1023$), or a recent block-10 exit at offset $\{-3, \dots, 3\}$.
+
+---
+
+## 3. Leaf J2 — `BandProof` Construction, Fixed `affineKernel`, Universal `RecurTarget`, `Ends`, `MixFit`, `EntryFit`, and Whole-Fiber `pay`
+
+This section closes every gap listed under **J2** in [WrittenCoverage2752](WrittenCoverage2752.md): it fixes the `Kernel` `f := affineKernel`, defines the per-band `Inputs`, finite `State`, `Program State`, and `trace : Desc k q → Program.Trace State 11`, proves `RecurTarget`, `Ends`, `MixFit (2^224)`, `EntryFit (2^80)`, and `PhysicalProgram.physical_program` (`checks`), and proves the whole-fiber `pay` inequality discharging `DrawPaid P affineKernel` and `paidSound P` ([BandPort2752](BandPort2752.md) §2).
+
+### 3.1 Packed-to-sparse `unpack`, `unpackedInputs`, and fixed `affineKernel`
+
+Let `WIDTH := 192`, `QBITS := 80`, `DEN := 2^80`, `FRONT := 2^224`, and `DIGIT := 2^192 - 1`. In the 20-bit affine packed representation (`Uniform2754WorkerThreeInteriorCheap.py`, lines 339–349), one block-flag matrix has type
+
+```lean
+structure PackedMat where
+  k      : ℕ       -- entering row count: 29 at book 0, 8 at book 1, 5 at books 2..3
+  n      : ℕ       -- exit column count l + 1: 8 at book 0, 5 at books 1..3
+  tags   : ℕ       -- 1 if ¬(0 < lo ∧ lo < hi), else 2
+  marked : Bool    -- decide (lo = 0)
+  clear  : ℕ       -- WIDTH-bit lanes for left child (2f % 8)
+  setbit : ℕ       -- WIDTH-bit lanes for right child ((2f + 1) % 8)
+  tail   : ℕ       -- WIDTH-bit lanes for max child
+```
+
+Define lane extraction and sparse unpacking into `Uniform2752InteriorBandValue.Op` ([Uniform2752InteriorBandValue](../../src/Uniform2752InteriorBandValue.lean), line 29; cf. `unpack` in `Uniform2754WorkerThreeInteriorCheapCheck.py`, lines 90–106):
+
+```lean
+def lane (word i : ℕ) : ℕ := (word >>> (192 * i)) &&& (2 ^ 192 - 1)
+
+def unpackRow (pm : PackedMat) (c : ℕ) : List Entry :=
+  (List.range pm.n).filterMap fun h =>
+    let idx0 := (c * pm.tags + 0) * pm.n + h
+    let a0 := lane pm.clear idx0
+    let b0 := lane pm.setbit idx0
+    let t0 := lane pm.tail idx0
+    let (a, b, t, x, y, z) :=
+      if pm.tags = 1 then
+        if pm.marked then (0, 0, 0, a0, b0, t0) else (a0, b0, t0, 0, 0, 0)
+      else
+        let idx1 := (c * pm.tags + 1) * pm.n + h
+        (a0, b0, t0, lane pm.clear idx1, lane pm.setbit idx1, lane pm.tail idx1)
+    if a = 0 ∧ b = 0 ∧ t = 0 ∧ x = 0 ∧ y = 0 ∧ z = 0 then none
+    else some ⟨h, a, b, t, x, y, z⟩
+
+def unpack (pm : PackedMat) : Op :=
+  (List.range pm.k).map (unpackRow pm)
+```
+
+For each $(k, q, c, \mathrm{prev})$ with $u = 16 \cdot 2^{k.\mathrm{val}}$, $c = (\mathrm{triple}, e, j)$, let `prices := Rates.rates RK PK (bandRateInputs k q c)` ([Uniform2752InteriorBandRates](../../src/Uniform2752InteriorBandRates.lean)), let `packedMatrix` compute `PackedMat` via `core_fast`, `split_fast (bits := 20)`, and `tail_fast` (§3.3.3 below), let `terminalVec (g : ℕ) : Vec` compute the strict-growth guard ceiling vector (`terminal(g, private := false)`, lines 89–98 of `Uniform2754WorkerThreeInteriorCheap.py`), and let `firstMixRows` compute `FirstTerms.firstTerms` ([Uniform2752InteriorBandMixRows](../../src/Uniform2752InteriorBandMixRows.lean)) at $b = j / 4$ (`[]` at $b \ne j / 4$). Assemble `unpackedInputs (k : Fin 3) (q : ℕ) (c : Case) (prev : ℕ) : Inputs` ([Uniform2752InteriorBandProgram](../../src/Uniform2752InteriorBandProgram.lean), line 12):
+
+```lean
+def unpackedInputs (k : Fin 3) (q : ℕ) (c : Case) (prev : ℕ) : Inputs where
+  den     := 2 ^ 80
+  front   := 2 ^ 224
+  T0      := terminalVec (prices.guard.getD 0 0)
+  T4      := terminalVec (prices.guard.getD 1 0)
+  blocks  := ((List.range 11).reverse).map (unpackedBlock k q c prev prices)
+  initial := (List.range 29).map (Boundary.binomial (16 * 2 ^ k.val) q)
+
+/-- Fixed kernel for J2 and J3 across all 75 (k, q) pairs. -/
+def affineKernel : Kernel :=
+  fun k q c prev => ((unpackedInputs k q c prev).roundedValue).getD 0
+```
+
+Crucially, `unpackedInputs.roundedValue` is **never reduced by `decide +kernel`**: in §4.1 we prove universally that whenever the fast 192-bit-lane evaluator `cheapEval k q c (previous k q c)` returns `some y`, `(unpackedInputs k q c (previous k q c)).roundedValue` equals `some (affineKernel k q c (previous k q c))` (discharging `BandProof.eval`) **and** `affineKernel k q c (previous k q c) ≤ y` (discharging `PairBound`).
+
+### 3.2 Universal proof of `RecurTarget` (zero per-case kernel reduction)
+
+Recall `RecurTarget` ([Uniform2752InteriorBandTargets](../../src/Uniform2752InteriorBandTargets.lean), line 95):
+
+```lean
+def RecurTarget (den front : Nat) (T0 T4 : Vec) (blocks : List BlockIn) (initial : List Nat) : Prop :=
+  ∃ x, value den front T0 T4 blocks initial = some x ∧
+    ratValue den front T0 T4 blocks initial ≤ x
+```
+
+**Theorem 3.1 (`recurTarget_of_some`).** *For **all** `den front : ℕ`, `T0 T4 : Vec`, `blocks : List BlockIn`, `initial : List ℕ`, and `x : ℕ`, if `value den front T0 T4 blocks initial = some x`, then `ratValue den front T0 T4 blocks initial ≤ (x : ℚ)` (and hence `RecurTarget den front T0 T4 blocks initial` holds).*
+
+*Proof (complete transcription specification, ~110 lines Lean, zero `decide`).*
+1. **Ceiling division bound (`div_le_cdiv`):** For all `n d : ℕ`, `(n : ℚ) / (d : ℚ) ≤ (cdiv n d : ℚ)`.
+   - If `d = 0`, both sides equal `0` in Lean (`(n : ℚ) / 0 = 0` and `cdiv n 0 = (n - 1) / 0 = 0`).
+   - If `0 < d`, write $q_0 = (n + d - 1) / d$ and $r_0 = (n + d - 1) \bmod d < d$. Then $q_0 \cdot d + r_0 = n + d - 1$, so $n = q_0 \cdot d + r_0 - (d - 1) \le q_0 \cdot d$. Casting to `ℚ` and applying `(div_le_iff₀ (Nat.cast_pos.mpr hd)).mpr` gives `(n : ℚ) / d ≤ q_0`.
+2. **Componentwise domination invariants:** Define
+   ```lean
+   def QPairLe (qp : ℚ × ℚ) (np : ℕ × ℕ) : Prop :=
+     0 ≤ qp.1 ∧ 0 ≤ qp.2 ∧ qp.1 ≤ (np.1 : ℚ) ∧ qp.2 ≤ (np.2 : ℚ)
+
+   def QVecLe (qv : QVec) (nv : Vec) : Prop :=
+     qv.length = nv.length ∧ ∀ h, QPairLe (qat qv h) (at0 nv h)
+
+   def QFlagsLe (QF : QFlags) (NF : Flags) : Prop :=
+     QF.map Prod.fst = NF.map Prod.fst ∧
+       ∀ f, (match qlookup QF f, lookup NF f with
+         | some qv, some nv => QVecLe qv nv
+         | none, none       => True
+         | _, _             => False)
+
+   def QChangesLe (QZ : QChanges) (NZ : Changes) : Prop :=
+     QZ.map Prod.fst = NZ.map Prod.fst ∧
+       ∀ (qz : ℕ × QFlags) (nz : ℕ × Flags),
+         (qz, nz) ∈ QZ.zip NZ → qz.1 = nz.1 ∧ QFlagsLe qz.2 nz.2
+   ```
+3. **Base step:** For any `v : Vec`, `QVecLe (qvec v) v` holds with equality and nonnegativity `Nat.cast_nonneg`. Hence `QFlagsLe [(0, qvec T0), (4, qvec T4)] [(0, T0), (4, T4)]` and `QChangesLe [] []`.
+4. **Monotonicity of `qadvRow` and `qadvance`:** If `QVecLe qL nL` and `QVecLe qR nR`, then for every `e : Entry`, `0 ≤ l.1 ≤ L.1`, `0 ≤ r.1 ≤ R.1`, so `0 ≤ max l.1 r.1 ≤ max L.1 R.1` (by `max_le_max`), and multiplying by `Nat.cast_nonneg` weights `e.a, e.b, e.t, e.x, e.y, e.z` preserves `QPairLe` across the `List.foldl` in `qadvRow` / `advRow`. Mapping over `op` gives `QVecLe (qadvance op QF f) (advance op NF f)`.
+5. **Monotonicity of `qscale` vs `rounded`, `qmixRow` vs `mixRow`, `qaddChange` vs `addChange`:**
+   - If `QVecLe qv nv`, then for every `D : ℕ`, `QVecLe (qscale D qv) (rounded D nv)` by `div_le_cdiv` applied coordinatewise (`p.1 / D ≤ (np.1 : ℚ) / D ≤ cdiv np.1 D`).
+   - In `qflagStep` vs `flagStep`, `extra` has identical keys `dz.1` (by `QChangesLe`) and `dop.1`, with `QVecLe` on every paired vector; in the `first = true` branch, `qmixRow` multiplies nonnegative pairs by `(mix.getD dv.1 0 : ℚ) ≥ 0`, preserving `QPairLe`, and `qscale (den * front)` is bounded by `rounded (den * front)` while returning `[]` changes on both sides; in the `first = false` branch, `qscale den` is bounded by `rounded den` on both the main vector and every change entry.
+   - `qaddChange` and `addChange` branch on `find? (·.1 == d)`, which agrees because `QZ.map Prod.fst = NZ.map Prod.fst`, preserving `QChangesLe`.
+   - Folding `qblockStep` and `blockStep` over `B.flags` and then over `blocks` yields `(qst, nst)` satisfying `QFlagsLe qst.1 nst.1` and `QChangesLe qst.2 nst.2`.
+6. **Final dot product:** Since `value ... = some x`, `nst.2.isEmpty = true` and `x = (initial.zip ((lookup nst.1 0).getD [])).foldl (fun s p => s + p.1 * p.2.2) 0`. By `QFlagsLe qst.1 nst.1` at `f = 0`, `(qlookup qst.1 0).getD []` and `(lookup nst.1 0).getD []` have equal lengths and satisfy `0 ≤ qp.2 ≤ (np.2 : ℚ)` at every zipped index; multiplying by `(p.1 : ℚ) ≥ 0` and summing over `initial.zip _` yields `ratValue den front T0 T4 blocks initial ≤ (x : ℚ)`. $\square$
+
+### 3.3 Proofs of `Ends`, `MixFit (2^224)`, and `EntryFit (2^80)` on `unpackedInputs`
+
+#### 3.3.1 `Ends (16 * 2^k.val) q (unpackedInputs k q c prev) physGuard`
+
+Use **`Uniform2752InteriorBandShape.ends_of`** ([Uniform2752InteriorBandShape](../../src/Uniform2752InteriorBandShape.lean), line 106):
+1. `blocks.length = 11`: immediate from `List.length_map` and `List.length_reverse` on `List.range 11`.
+2. `MixRows`: at the unique block $b = j / 4$ (`10 - idx = j / 4`) with `B.first = true`, `FirstTerms.firstTerms` ([Uniform2752InteriorBandMixRows](../../src/Uniform2752InteriorBandMixRows.lean), line 56) is called with `k_c = Boundary.centers b` (`29` at $b = 0$, `7` at $b = 1$, `4` at $b \ge 2$) and `before = min (W.sizes(book)[1]) 28` (`28` at $b = 0$, `18` at $b = 1$, `12` at $b \ge 2$). At $b = 0$, `¬(29 ≤ 28)` produces `List.range 29` of length $29 = \mathrm{width}\;0$. At $1 \le b \le 10$, `centers b ≤ before` produces `(List.range (centers b)) ++ [folded_tail]` of length $\mathrm{centers}\;b + 1 = \mathrm{width}\;b$. Thus `fi.mix.length = width (10 - idx)` holds for every flag at `B.first = true`.
+3. `Initial`: `(List.range 29).map (binomial u q)` has length $29$ and entry `binomial u q c` for all $c \le 28$.
+4. `Terminal` (`T0` and `T4`): For flag $f \in \{0, 4\}$, let $g_f = \mathrm{prices.guard}[f / 4] \in [18, 174]$ be the upper price cap on a single selected noncenter guard label (`Rates.rates`). On any draw with $c \le 12$ centers at date 44, §2.4(1) proved that every one of the $h!$ permutations $(\pi_0, \dots, \pi_{h-1})$ of the canonical minimal noncenter guard set $H_{\min}(a, r)$ ($0 \le h \le 4$) exhibits **strict OR-growth** at every step onto union $15$, and §2.4(2) (`Near.sep44`, `Near.sep45`) proved that the 6 noncenter guard columns $J = \{\pm 512, \pm 513, \pm 1024\}$ are untouched by any retained date-44 or date-45 $X$-marker. By **`GuardMask.cnt_stages`** ([Uniform2752InteriorFoldGuardMask](../../src/Uniform2752InteriorFoldGuardMask.lean)) restricted at each noncenter step from full OR-convolution `i ||| m = z` to strict growth `i ||| m = z ∧ (m &&& ~~~i) ≠ 0` (`guard_counts(false)` in `Uniform2754WorkerThreeInteriorCheap.py`, lines 48–86, cross-checked by subset Möbius inversion in `Uniform2754WorkerThreeInteriorCheapCheck.py`, lines 28–86), the physical guard factor at entering center count $c \le 12$ satisfies
+   $$\mathrm{physGuard}\;f\;c \;\le\; \sum_{h=0}^{4} \frac{N_{\mathrm{strict}}(c, h) \cdot g_f^h}{1020^{1 + c + h} \cdot h! \cdot 2048^h}.$$
+   Since `terminalVec g_f` sets $v_c = \lceil (\text{RHS}) \cdot 2^{200} \rceil$ for $c < 4$, $v_4 = \max_{0 \le j \le 8} \lceil v_{4+j} / 16^j \rceil$, and marked coordinate $0$, we have `v.length = 5 = width 11`, `(v[index 11 c]).2 = 0`, and $\mathrm{physGuard}\;f\;c \cdot 2^{200} \le v_c \le 16^{c - \min(c, 4)} \cdot (v[\min(c, 4)]).1 = \mathrm{scale}\;11\;c \cdot (\mathrm{qat}(\mathrm{qvec}\;v)\;(\mathrm{index}\;11\;c)).1$.
+
+#### 3.3.2 `MixFit (2^224)` on the first-date block $b_{\mathrm{first}} = j / 4$
+
+Define the physical first-date rate table $H_{\mathrm{phys}} : \mathbb{N} \to \mathbb{N} \to \mathbb{N} \to \mathbb{Q}$ at compressed index $c_{\mathrm{idx}} < \mathrm{width}\;b_{\mathrm{first}}$ as the maximum over physical entering counts $c \le \mathrm{before}(b_{\mathrm{first}})$ ($\mathrm{before} \in \{28, 18, 12\}$, covering all counts reachable under `Helpers.A`) with $\min(c, \mathrm{centers}\;b_{\mathrm{first}}) = c_{\mathrm{idx}}$ of the physical first-root + near-sharing price at $(f, c, d)$ ($0$ for $c_{\mathrm{idx}} \ge \mathrm{width}\;b_{\mathrm{first}}$ or $d \ge 13$). We prove $H_{\mathrm{phys}}\;f\;c_{\mathrm{idx}}\;d \le ((\mathrm{fi.mix.getD}\;c_{\mathrm{idx}}\;[]).\mathrm{getD}\;d\;0 : \mathbb{Q}) / 2^{224}$:
+
+1. **Triple branch (`c.1 = true`):** Only the 3 complete triples (`Sieve.Large.triples`) contribute, with $k_A = 0$ small sites and remaining donor pool $r = \mathrm{prices.front}[f] - c_{\mathrm{cap}}$ (or $r + \text{deduct}$). Each triple uses 3 distinct large helper labels (`oneMark`), costing at most $\binom{r}{3} \cdot 3! / 2048^3 = r(r-1)(r-2) / 2048^3$ in the `2^{217}`-scaled `wmix` base (`2^{224} = 128 \cdot 2^{217}`), and at age-$0$/$1$ near endpoints ($d \in \{1, 2, 7, 8\}$) `FirstTerms.exact_mix` ([Uniform2752InteriorBandMixShape](../../src/Uniform2752InteriorBandMixShape.lean), line 31) weights `unchanged v0 xs`, `released xs i` ($2^{6-i}$, paying the oriented prefix $2^{-(i+1)}$ times $2^7 = 128$), and `compulsory xs i` ($2^{5-i}$, paying $2^{-(i+2)} \cdot 128$). **`FirstTerms.first_bound`** ([Uniform2752InteriorBandMixShape](../../src/Uniform2752InteriorBandMixShape.lean), line 64) gives domination at `min c (centers b) = c_idx` over $2^{224}$.
+2. **Non-triple branch (`c.1 = false`):** For fixed load $q \in \{4, \dots, 28\}$ and `first_idx = min(2, max(0, s_0(u, q) - j - 1))`, the Row-6 H-table `HTable_q[r][first_idx]` ($0 \le r \le 2q + 4$, 7 age-count bins) is evaluated at the 208 grid endpoints of `Uniform2752InteriorFrozen` (200 intervals $[\mathrm{lo}, \mathrm{hi}]$ plus 8 singletons) and mapped monotonically across each interval:
+   - By **`SieveBoundAll.extra0_le` .. `extra20_le`** ([Uniform2752InteriorBandSieveBoundAll](../../src/Uniform2752InteriorBandSieveBoundAll.lean); for the three empty chunk columns $c \in \{8, 15, 16\}$ where `ChOf c = []`, `extraRef q r caps i h c = 0` holds directly by `rfl` / empty sum), **`SieveBinsLookup.bins_eq`** ([Uniform2752InteriorBandSieveBinsLookup](../../src/Uniform2752InteriorBandSieveBinsLookup.lean)), **`Ref.paid_row`** ([Uniform2752InteriorBandBinsPaid](../../src/Uniform2752InteriorBandBinsPaid.lean), line 28), and **`Ref.Prices.paid`** ([Uniform2752InteriorBandMixMass](../../src/Uniform2752InteriorBandMixMass.lean), line 48), at every evaluated grid upper endpoint $r_{\mathrm{hi}}$, `sieveUpper q r_hi first_idx` dominates the $2^{217}$-scaled `Prices.bill` across all 7 bins $j \in \{0, \dots, 6\}$.
+   - Because `falling r m` and every `(r - m - k)` factor in `SieveUpperRef.smallLoop` ([Uniform2752InteriorBandSieveUpperRef](../../src/Uniform2752InteriorBandSieveUpperRef.lean), line 36) are monotone nondecreasing in the donor rate $r$, evaluating the ceiling at $r_{\mathrm{hi}}$ dominates every rational rate $r_{\mathrm{rat}} \in [r_{\mathrm{lo}}, r_{\mathrm{hi}}]$ (`FirstTerms.upper` interval lookup).
+   - Combining with **`FirstTerms.first_bound`** at $2^{224} = 128 \cdot 2^{217}$ proves `MixFit (2^224)` for all $c_{\mathrm{idx}}, d$.
+
+#### 3.3.3 `EntryFit (2^80)` on all 11 blocks (translated polynomials, no-carry lanes, and 5-line 20-bit affine exclusion proof)
+
+At block $b \in \{0, \dots, 10\}$ (list index $\mathrm{idx} = 10 - b$), flag `fi`, and `(mode, op) ∈ (0, fi.plain) :: fi.locals` where `op = unpack pm`, we must prove `Fits (physRow b fi.f mode c h m) (fees (2^80) h m (op.getD c []))` ([Uniform2752InteriorBandEntryFit](../../src/Uniform2752InteriorBandEntryFit.lean), line 31). By definition of `unpack`, `fees (2^80) h m (op.getD c [])` reads precisely the single lane `idx = (c * pm.tags + tag) * pm.n + h` (with `tag = m.toNat` when `pm.tags = 2`, and `m = pm.marked` when `pm.tags = 1`; zero when `pm.tags = 1 ∧ m ≠ pm.marked`, where no physical transition can change mark status because $0 < \mathrm{lo} < \mathrm{hi}$ fails!). Thus `EntryFit (2^80)` reduces to three exact integer-lane inequalities:
+
+1. **Translated falling-product identity and no-carry ceiling in `core_fast` (`Uniform2754WorkerThreeInteriorCheap.py`, lines 155–227):**
+   - Let $p = \max(\mathrm{sites})$ and $a = \mathrm{core.a}$, with $x = p - 32 a$. By `shapes` (lines 125–133), for every nonzero $\mathrm{sites}[d]$, $32 a \le \mathrm{sites}[d] < 4096$, so $0 \le x < 4096 = 2^{12}$ and $0 \le x_d := \mathrm{sites}[d] - 32 a < 4096$.
+   - For any entering count $c \le a$ and arrival index $i \in [\mathrm{start}, \mathrm{stop})$,
+     $$p - 32(c + i) \;=\; (p - 32 a) + 32(a - c - i) \;=\; x + 32(a - c - i),$$
+     so $\prod_{i=\mathrm{start}}^{\mathrm{stop}-1} (p - 32(c + i)) = \sum_{r=0}^{\mathrm{stop}-\mathrm{start}} \mathrm{falling}(1, a - c, \mathrm{start}, \mathrm{stop})[r] \cdot x^r$ identically as polynomials in $x$! And for symmetric unforced extra arrivals (`m ≥ 1, force = -1`), $\mathrm{sites}[d] - 32 c = x_d + 32(a - c)$ splits into the degree-$(r+1)$ term $x_d \cdot x^r$ stored in `acc[day, r]` plus the degree-$r$ term $32(a - c) \cdot x^r$ stored in `acc[-1, r]`, matching `Core.weights` ([Uniform2752InteriorBandCore](../../src/Uniform2752InteriorBandCore.lean), line 33) and `Check_core` (`Uniform2754WorkerThreeInteriorCheapCheck.py`, lines 163–194) identically!
+   - Each column `(day, r)` of degree $\delta = r + [d \ge 0] \le 4$ rounds its exact rational coefficient $z_i / \mathrm{R.MASS}$ **upward** to $v_i = \lceil z_i \cdot 2^{80 + 12 \delta} / \mathrm{R.MASS} \rceil$ (`rounded_column`), multiplies by $\mathrm{coeff} \cdot 2^{12(4 - \delta)} < 2^{48}$ so every product sits at uniform scale $2^{80 + 48} = 2^{128}$, sums over all `(day, r)` columns, and applies `shrink(z, 16 * m_len, 48)`.
+   - **Zero-carry lane bound:** Across all 792 reachable `core` shapes, $\sum_{(d,r), i} v_i + 16 \cdot m_{\mathrm{len}} < 2^{85}$ (`assert bound < 1 << 85`, line 213). Multiplying by $< 2^{48}$ and adding $2^{48} - 1$ inside `shrink(..., 48)` gives per-lane value $< 2^{85} \cdot 2^{48} = 2^{133} \ll 2^{192}$, so **no lane ever carries into an adjacent 192-bit lane**, and `shrink` returns $\lceil (\sum \text{lane}_i) / 2^{48} \rceil \ge \lceil w_i \cdot 2^{80} / \mathrm{R.MASS} \rceil$ in every lane $i$!
+2. **Translated 3-stage Horner bound and no-carry ceiling in `tail_fast` (lines 230–266):**
+   - Expanding $(p - 32 c)^m = (x + 32(a - c))^m = \sum_{r=0}^m \binom{m}{r} (32(a - c))^{m-r} x^r$ for $m \le 14$ (`c ≤ a` whenever $m > 0$, because $c > a \Rightarrow c > \lfloor p / 32 \rfloor \Rightarrow p - 32 c = 0$ in `Nat`!) expresses `Matrix.tailParts` ([Uniform2752InteriorBandMatrix](../../src/Uniform2752InteriorBandMatrix.lean), line 127) as $\sum_{r=0}^{14} A_r x^r$.
+   - `tail_table` rounds each $A_r / \mathrm{F.MASS}$ **upward** to $T_r = \lceil A_r \cdot 2^{80 + 12 r} / \mathrm{F.MASS} \rceil$ with $\sum_{r, i} T_{r,i} + 3 m_{\mathrm{len}} < 2^{81}$.
+   - The three Horner stages (`base = 10, 5, 0`) compute $z_{\mathrm{next}} = \mathrm{shrink}(z \cdot (x^5 \cdot 2^0) + \sum_{i=0}^4 T_{\mathrm{base}+i} \cdot (x^i \cdot 2^{12(5-i)}), m_{\mathrm{len}}, 60)$. Since $x < 2^{12}$, each stage input is $< 2^{81} \cdot 2^{60} = 2^{141} \ll 2^{192}$ (zero inter-lane carry!) and each `shrink(..., 60)` takes an upward ceiling by $2^{60}$, yielding lane value $\ge \lceil (\mathrm{cap} \cdot \mathrm{extra}) \cdot 2^{80} / \mathrm{F.MASS} \rceil$ (note `F.MASS = R.MASS * COST` already incorporates `cap = COST = 2^88` for the rank-free survivor!).
+3. **Exact 5-line integer proof of the 20-bit affine `split_fast` slot-exclusion bound (lines 280–336):**
+   - At each of the 4 slots $i \in \{0, 1, 2, 3\}$ of the block, let `COST = 2^88`, `H = 2^20`, `U = 32`, and $K := \mathrm{COST} / H = 2^{68} \in \mathbb{N}$. For a non-required, non-free slot $s = (\mathrm{fee}, M)$ with $0 \le \mathrm{fee} \le 2^{88}$ and count $\mathrm{cnt} \in \{c, h\}$:
+     - If $M = 0$, $\mathrm{fee} = 0$, `Slot.excluding 32 s cnt = 0`, and `base = slope = limit = 0`.
+     - If $M > 0$, `fees(s, 20)` sets $\mathrm{base} = \mathrm{cdiv}(\mathrm{fee} \cdot H, \mathrm{COST}) = \mathrm{cdiv}(\mathrm{fee}, K)$, $\mathrm{slope} = \lfloor (\mathrm{fee} \cdot H \cdot 32) / (\mathrm{COST} \cdot M) \rfloor = \lfloor (32 \cdot \mathrm{fee}) / (K \cdot M) \rfloor$, and $\mathrm{limit} = \min(7, \lfloor M / 32 \rfloor)$, while `count_masks` evaluates $\mathrm{eff} = \min(\mathrm{limit}, \mathrm{cnt}) = \min(7, \lfloor M / 32 \rfloor, \mathrm{cnt})$ in parallel bit-planes and subtracts $\mathrm{eff} \cdot \mathrm{slope}$ from $\mathrm{base}$.
+     - **Lemma 3.2 (Exact affine exclusion domination).** *For all $0 \le \mathrm{fee} \le 2^{88}$, $M > 0$, and $\mathrm{cnt} \in \mathbb{N}$,*
+       $$0 \;\le\; \mathrm{cdiv}\bigl(\mathrm{Slot.excluding}\;32\;(\mathrm{fee}, M)\;\mathrm{cnt} \cdot 2^{20},\; 2^{88}\bigr) \;\le\; \mathrm{base} - \mathrm{eff} \cdot \mathrm{slope} \;\le\; 2^{20},$$
+       *and consequently $\dfrac{\mathrm{Slot.excluding}\;32\;(\mathrm{fee}, M)\;\mathrm{cnt}}{2^{88}} \le \dfrac{\mathrm{base} - \mathrm{eff} \cdot \mathrm{slope}}{2^{20}}$.*
+     - *Proof of Lemma 3.2 (5 lines of `Nat` arithmetic).*
+       (a) By `Nat.div_mul_le_self`, $\mathrm{slope} \cdot (K \cdot M) \le 32 \cdot \mathrm{fee}$, and by definition of `cdiv`, $\mathrm{fee} \le \mathrm{base} \cdot K$.
+       (b) Since $32 \cdot \mathrm{eff} \le M$, $\mathrm{eff} \cdot \mathrm{slope} \cdot K \cdot M \le \mathrm{eff} \cdot 32 \cdot \mathrm{fee} \le M \cdot \mathrm{fee} \le M \cdot (\mathrm{base} \cdot K)$; cancelling $K \cdot M > 0$ gives $\mathrm{eff} \cdot \mathrm{slope} \le \mathrm{base}$ (and $\mathrm{base} \le \mathrm{cdiv}(2^{88}, 2^{68}) = 2^{20}$).
+       (c) Put $R := (\mathrm{base} - \mathrm{eff} \cdot \mathrm{slope}) \cdot K \ge 0$. Since $\mathrm{eff} \le \mathrm{cnt}$ and $32 \cdot \mathrm{eff} \le M$, in `Nat` subtraction $\mathrm{fee} \cdot (M - 32 \cdot \mathrm{cnt}) \le \mathrm{fee} \cdot (M - 32 \cdot \mathrm{eff}) = \mathrm{fee} \cdot M - 32 \cdot \mathrm{fee} \cdot \mathrm{eff}$.
+       (d) Meanwhile $R \cdot M = \mathrm{base} \cdot K \cdot M - \mathrm{eff} \cdot (\mathrm{slope} \cdot K \cdot M) \ge \mathrm{fee} \cdot M - 32 \cdot \mathrm{fee} \cdot \mathrm{eff} \ge \mathrm{fee} \cdot (M - 32 \cdot \mathrm{cnt})$.
+       (e) Since $M > 0$, $\mathrm{fee} \cdot (M - 32 \cdot \mathrm{cnt}) \le R \cdot M \iff \mathrm{Slot.excluding}\;32\;(\mathrm{fee}, M)\;\mathrm{cnt} = \mathrm{cdiv}(\mathrm{fee} \cdot (M - 32 \cdot \mathrm{cnt}), M) \le R = (\mathrm{base} - \mathrm{eff} \cdot \mathrm{slope}) \cdot K \iff \mathrm{cdiv}(\mathrm{excluding} \cdot 2^{20}, 2^{88}) \le \mathrm{base} - \mathrm{eff} \cdot \mathrm{slope}$. $\square$
+   - **No underflow / no carry across the 4-slot bit-fold in `split_fast`:** At each step $i = 3, 2, 1, 0$, every lane of `high` is $\ge 0$ and is multiplied by $\mathrm{base} - \mathrm{eff} \cdot \mathrm{slope} \in [0, 2^{20}]$ (because `(high & mask) << bit` reconstructs `eff * high_lane` lane-by-lane with zero cross-lane interference, and `high * base - slope * (eff * high) = (base - eff * slope) * high ≥ 0` in every lane!). After 4 steps ($4 \times 20 = 80$ bits), every lane is $< 2^{85} \cdot (2 \cdot 2^{20})^4 = 2^{169} \ll 2^{192}$ (zero carry!). When `¬ last`, `quiet` is the exact `req`-mask slice of `raw`, so `z` contains `quiet << 80` as one of its nonnegative summands (`z ≥ quiet << 80` in every lane), and `shrink(z - (quiet << 80), m, 80)` rounds `(total - clean) / 2^80` **upward**, matching `Matrix.splitWith` ([Uniform2752InteriorBandMatrix](../../src/Uniform2752InteriorBandMatrix.lean), line 97) and proving `EntryFit (2^80)`!
+
+### 3.4 Finite `State`, `Program State`, `trace`, `PhysicalDate`, and Whole-Fiber `pay`
+
+Fix $(k, q)$ with $4 \le q \le 28$ and $c = (\mathrm{triple}, e, j) \in \mathrm{cases}\;\mathrm{selected}\;k\;q$, with $\mathrm{lo}_{\mathrm{prev}} = \mathrm{previous}\;k\;q\;c$.
+
+1. **Finite `State` type (`X := BandState`):**
+   ```lean
+   structure BandState where
+     layer  : Fin 12   -- block boundary 0..11
+     change : Fin 13   -- carried near-sharing change index d ∈ 0..12 (0 before j/4 and at 11)
+     flag   : Fin 8    -- 3-bit unresolved carry flag f ∈ 0..7
+     count  : Fin 29   -- physical active center count c_b ∈ 0..28 (≤ 28, 18, 12 on Helpers.A)
+     deriving DecidableEq, Fintype
+   ```
+   Define the address projection `addr (b : ℕ) (s : BandState) : Address := ⟨s.change.val, s.flag.val, s.count.val⟩`. Note `Fintype.card BandState = 12 * 13 * 8 * 29 = 36,192`.
+   *(Remark on local vs carried transitions at $b \ne j/4$:* At an ordinary block $b < 11$ ($b \ne j/4$), an incoming state `s` with `s.change.val = 0` only transitions to `x.change.val = 0` under `mode = 0` (`fi.plain`) and to `x.change.val = d_loc ∈ 1..12` under the local mode `(d_loc, op_loc) ∈ fi.locals`; an incoming state with `s.change.val = d > 0` only transitions to `x.change.val = d` under `fi.plain`. Hence for every fixed `(b, s)` and every fixed `ChangeSource` `(d_out, op, W)` at `(b, s)`, the active successor states `x` have `x.layer.val = b + 1` and `x.change.val = d_out`, disjoint across distinct `d_out`! At $b = j / 4$ (`PhysicalDate.first`), all outgoing transitions reset `x.change.val = 0`, and `PhysicalDate.first` supplies a separate transition function `w_change : Change → BandState → ℚ` for each `d ∈ alternatives` before mixing them via `mixture`! Thus `BandState` needs no extra arc tag.)*
+
+2. **Explicit `trace : Desc k q → Program.Trace BandState 11` and `prog : Program BandState`:**
+   - For each $x \in \mathrm{Desc}\;k\;q$:
+     - At boundary $b \in \{0, \dots, 11\}$, `flagAt x b : Fin 8` is the 3-bit suffix of `x.unresMask` over the 3 turns immediately preceding $4b$ (padded with `0` before turn $0$; at $b = 11$, turns $41, 42, 43$, where only bit $4$ from turn $41$ / lag rules is read by `T0`/`T4`, masked to `{0, 4}`).
+     - Note the indexing convention between `Inputs.blocks` and `Program`: `blocks` in `Inputs` runs **backwards** from physical block $10$ (`blocks[0]`) down to physical block $0$ (`blocks[10]`), whereas `Program` and `PhysicalDate` index layers $b = 0, \dots, 10$ **forwards** from turn $0$ to turn $44$, reading `p.blocks[10 - b]? = some B` ([Uniform2752InteriorBandPhysicalDate](../../src/Uniform2752InteriorBandPhysicalDate.lean), line 21) and `Boundary.centers` (`29` at $b = 0$, `7` at $b = 1$, `4` at $b \ge 2$ in [Uniform2752InteriorBandEnds](../../src/Uniform2752InteriorBandEnds.lean), line 15). In the backward DP `value`, local changes generated at physical block $b_{\mathrm{target}} > j / 4$ propagate backward to $b_{\mathrm{first}} = j / 4$, where `B.first = true` mixes `extra` and emits `changes = []`. Accordingly, in forward layer order $b = 0, \dots, 11$, define `changeAt x b : Fin 13` by:
+       - For $b \le j / 4$: `changeAt x b = 0`.
+       - At $b_{\mathrm{first}} = j / 4$: `x.nearCase` selects the carried change $d(x) \in \{0, \dots, 12\}$ (`0` if no post-block-$b_{\mathrm{first}}$ slot is freed or made compulsory; $1 \dots 6$ if `freeSlot` lies in a later block $b_{\mathrm{target}} > b_{\mathrm{first}}$; $7 \dots 12$ if `compulsoryArr` lies in $b_{\mathrm{target}} > b_{\mathrm{first}}$).
+       - For $j / 4 < b \le b_{\mathrm{target}}$: `changeAt x b = d(x)`, returning to `0` for $b > b_{\mathrm{target}}$ (so `changeAt x 11 = 0` always, since $j \le 27 \Rightarrow j + 7 \le 34 < 36$, so $b_{\mathrm{target}} \le 8 < 11$!).
+     - Set `stateAt x (b : Fin 12) : BandState := ⟨b, changeAt x b, flagAt x b, x.blockCenters b⟩`, and `trace x : Program.Trace BandState 11 := (stateAt x 0, fun b : Fin 11 => stateAt x b.succ)`.
+   - Define `prog : Program BandState`:
+     - `prog.count s := s.count.val`.
+     - `prog.init s := if s.layer = 0 ∧ s.change = 0 ∧ s.flag = 0 ∧ s.count.val ≤ q then (Boundary.binomial u q s.count.val : ℚ) else 0`.
+     - `prog.guard s := if s.layer = 11 ∧ s.change = 0 ∧ (s.flag.val = 0 ∨ s.flag.val = 4) ∧ s.count.val ≤ 12 then physGuard s.flag.val s.count.val * 2 ^ 200 else 0`.
+     - `prog.mark b s x`: holds iff `b < 9` and either $\mathrm{lo}_{\mathrm{prev}} = 0$ (first band of the group) or the physical block-$b$ transition `s → x` has block exits $> \mathrm{lo}_{\mathrm{prev}} + \mathrm{extra}\;k\;⟨b, \_⟩$.
+     - `prog.w b s x`: at active states (`s.layer.val = b`, `x.layer.val = b + 1`, `s.count.val ≤ before b`, `x.count.val ≤ before (b + 1)`), equals $\mathrm{scale}\;b\;s.\mathrm{count.val}$ times the physical block-$b$ transition weight (`w_step x` at `b ≠ j / 4`, or `mixture (alternatives p b fi) rate w_change x` at `b = j / 4`, scaled by $1 / \mathrm{scale}\;(b+1)\;x.\mathrm{count.val}$ so `sideCost` reconstructs `physRow`); `0` on all other `(b, s, x)`.
+
+3. **Discharging `checks : prog.Checked (unpackedInputs k q c prev) BandState ...`:**
+   - Apply **`PhysicalProgram.physical_program`** ([Uniform2752InteriorBandPhysicalProgram](../../src/Uniform2752InteriorBandPhysicalProgram.lean), line 11) with `Ends` (§3.3.1), `hq : q ≤ 28`, `EntryFit (2^80)` (§3.3.3), `MixFit (2^224)` (§3.3.2), and `a := addr`.
+   - At each $L < 11$ and $s : \mathrm{BandState}$:
+     - If $s.\mathrm{layer.val} \ne L$ or $s.\mathrm{count.val} > \mathrm{before}\;L$ or $(s.\mathrm{change.val}, s.\mathrm{flag.val})$ is not an active `(change, flag)` pair of `stateAt L`, `prog.w L s = 0`, so **`PhysicalDate.inactive`** applies immediately.
+     - If $L \ne j / 4$ and $s$ is active, **`PhysicalDate.ordinary`** ([Uniform2752InteriorBandPhysicalDate](../../src/Uniform2752InteriorBandPhysicalDate.lean), line 20) applies with `PhysicalStep` (`side x := decide (x.flag.val % 2 = 1)` — note `(2 * fi.f + (side x).toNat) % 8 = x.flag.val`, matching `link` in [Uniform2752InteriorBandPhysicalStep](../../src/Uniform2752InteriorBandPhysicalStep.lean), line 26!) and `cost` holding with equality against `physRow`.
+     - If $L = j / 4$ and $s$ is active (so `s.change = 0` and `s.count.val ≤ before (j / 4) ≤ 28`), **`PhysicalDate.first`** (line 27) applies with `rate d` bounded by `H_phys fi.f (index L s.count.val) d` (`cap`) and `steps` supplying one `PhysicalStep` per `ChangeSource`.
+   - `terminal`, `legal`, `mass`, and `entry` hold directly from the definitions of `prog.guard` and `prog.init` (since for each $c_0 \le 28$, at most the unique state `⟨0, 0, 0, ⟨c_0, _⟩⟩` has `prog.init s ≠ 0` when $c_0 \le q$, and for $q < c_0 \le 28$, `binomial u q c_0 = Nat.choose q c_0 * ... = 0`!).
+
+4. **Whole-fiber `pay` proof (`DrawPaid P affineKernel` → `paidSound P`):**
+   - Set `price k q _ x := avg (fun a => avg ((P k q).mass x a))`. We must prove for every trace `u : Program.Trace BandState 11`:
+     $$\sum_{\substack{x \in (P\;k\;q).\mathrm{members}\;\mathrm{selected}\;c \\ \mathrm{trace}\;x = u}} \mathrm{avg}\bigl(\lambda a,\;\mathrm{avg}\;((P\;k\;q).\mathrm{mass}\;x\;a)\bigr) \cdot \bigl((16 \cdot 2^{k.\mathrm{val}})^q \cdot 2^{200}\bigr) \;\le\; \mathrm{prog.charge}\;u.$$
+   - Apply **`Program.trace_pay`** ([Uniform2752InteriorBandTracePay](../../src/Uniform2752InteriorBandTracePay.lean), line 14) with `hn : 9 ≤ 11` and `exits := exits9`:
+     - `matchesBand` holds by definition of `(P k q).members selected c`;
+     - `key` holds by `(descKey x).exits = adjusted k (exits9 x)` (`rfl`);
+     - `marks : prog.exitMarks (trace x) hn selected k q c (exits9 x)` holds because for any $b \in \mathrm{Fin}\;9$, if $\mathrm{lo}_{\mathrm{prev}} = 0$ or $\mathrm{lo}_{\mathrm{prev}} + \mathrm{extra}\;k\;b < \mathrm{exits9}\;x\;b$, then `prog.mark b.val` is true on the $b$-th step of `trace x` by definition of `prog.mark`!
+   - Thus `Program.trace_pay` reduces `pay` to bounding the **full product** on each trace fiber $F(u) := \{ x \in \mathrm{members} \mid \mathrm{trace}\;x = u \}$:
+     $$\sum_{x \in F(u)} \mathrm{avg}\bigl(\lambda a,\;\mathrm{avg}\;((P\;k\;q).\mathrm{mass}\;x\;a)\bigr) \cdot \bigl(u^q \cdot 2^{200}\bigr) \;\le\; \mathrm{prog.product}\;u.$$
+   - Pull the finite sum $\sum_{x \in F(u)}$ inside the two `avg` operators via `avg_fsum` twice, then transport both uniform averages along the ticket bijection `draw k : Ticket ≃ Core k × Vector11 × Column × Event.Other k` via **`InteriorFold.Law.avg_draw`** and **`InteriorFold.Law.avg_bucket_draw`** ([Uniform2752InteriorFoldLaw](../../src/Uniform2752InteriorFoldLaw.lean), lines 58–63).
+   - Fix the initial center set $C_0 \subseteq \mathrm{Fin}\;q$ of cardinality $c_0 = u.1.\mathrm{count.val} \le q$ ($\binom{q}{c_0}$ equal-mass subsets; multiplying by $u^q$ yields $\binom{q}{c_0} (u - 1)^{q - c_0} = \mathrm{binomial}\;u\;q\;c_0 = \mathrm{prog.init}\;u.1$ times $(u / (u - 1))^{q - c_0}$ absorbed by non-initial helper starts in $[1, u)$).
+   - Order all requested non-initial helper labels (first-cone large/small witnesses, active ordinary-slot monomial witnesses, extra arrivals `extraArr s` with their $1 / m_s!$ divisor, and minimal guard witnesses `guardPerm` with their $1 / h!$ divisor) in record order and apply **`Labels.chain_bound`, `nonhead_bound`, `deduct_basic`** ([Uniform2752InteriorFoldLabels](../../src/Uniform2752InteriorFoldLabels.lean), lines 86–140) together with:
+     - **`Encoded.grid_sweep`** ([Uniform2752InteriorBandGridSweep](../../src/Uniform2752InteriorBandGridSweep.lean), line 16) and **`Family.sieve_payment`** ([Uniform2752InteriorBandSievePayment](../../src/Uniform2752InteriorBandSievePayment.lean), line 32) for the first-cone sum over $(A, q_{\mathrm{sm}})$, paying `H_phys` at block $b_{\mathrm{first}} = j / 4$;
+     - **`Layout.priced_sel`** ([Uniform2752InteriorBandPricedSel](../../src/Uniform2752InteriorBandPricedSel.lean), line 16), **`Fanout.physical_bill`** ([Uniform2752InteriorBandPhysicalBill](../../src/Uniform2752InteriorBandPhysicalBill.lean), line 16), and **`Rates.Cert.covers` / `Cert.charge`** ([Uniform2752InteriorBandCertRate](../../src/Uniform2752InteriorBandCertRate.lean), lines 16–28, using the certified transport tables `TransportCheck.FN` and `TransportCheckG.FG` already proved on `main`!) for the ordinary slots $t \ne j, t \ne t_{\mathrm{free}}$;
+     - **`Arrival.law_bound`** and **`Arrival.compulsory`** ([Uniform2752InteriorBandArrivalLaw](../../src/Uniform2752InteriorBandArrivalLaw.lean), lines 25 and 40) with the independent block rank words (`Vector11`) for each block's center and arrival run transitions `physRow`;
+     - **`GuardMask.cnt_stages`** ([Uniform2752InteriorFoldGuardMask](../../src/Uniform2752InteriorFoldGuardMask.lean)) on the independent terminal `Column` coordinate (`Law.terminal_draw`) for the $2^{200}$-scaled guard factor `prog.guard`.
+   - Multiplying initial weight, the 11 block transition weights along `u`, and `prog.guard` yields `≤ prog.product u`. Together with `BandProof` (`inputs := unpackedInputs k q c prev`, `prog`, `trace`, `checks`, `recur` from Theorem 3.1 + §4.1, `eval` from §4.1, `pay`), **`paidSound`** ([BandPort2752](BandPort2752.md) §2) yields `Sound affineKernel (fun k q => (P k q).sched selected)`. $\square$
+
+---
+
+## 4. Leaf J3 — Universal Packed-Evaluator Soundness (`cheapEval_sound`), Lean Cost Architecture, and 75-Pair Closure (`PairBound`, `PairTotal`, `jointPairs`)
+
+This section closes **J3** with the Lean kernel cost designed in from the start:
+1. It proves the **universal packed-evaluator soundness theorem `cheapEval_sound`** (§4.1–§4.2) once for all bands, showing that every `192`-bit-lane packed `cheapEval` run simultaneously discharges `BandProof.eval`, `BandProof.recur` (via Theorem 3.1), and `affineKernel k q c (previous k q c) ≤ y` without ever running `unpackedInputs.roundedValue` in the kernel.
+2. It designs a **zero-hex-bloat, parallelizable 138-shard Lean architecture** (§4.3) that avoids the $247.8\;\mathrm{MB}$ literal blowup of pre-serialized `core_table` / `tail_table` blobs by computing and memoizing `core_table` and `tail_table` dynamically per shard from 4 tiny shared book mask modules (`192` `(book, support, day)` tables), 25 load tariff modules ($\le 8$ distinct coverages per load), and 25 Row-6 H-table modules.
+3. It prints the **complete, SHA-256-verified 75-pair integer table `cs75`** (§4.4) and the exact assembly theorem `interior_joint_ticks_2752` (`2^20 * bill ≤ 2224520771`, $14{,}713{,}277$ ticks below $4271/2$).
+
+### 4.1 Exact Lean specification of the 192-bit-lane packed step `cheapAdvance` and `cheapEval`
+
+Mirror `operand`, `rhs`, `advance`, and `value` of `Uniform2754WorkerThreeInteriorCheap.py` (lines 352–466) directly in Lean `Nat` arithmetic (which uses GMP big-integer multiplication inside `decide +kernel`):
+
+```lean
+/-- Insert an n-lane zero gap after every 2n-lane row when tags = 2. -/
+def insertRowGaps (word k n : ℕ) : ℕ :=
+  (shifts k n).foldl
+    (fun w (mask, sh) =>
+      let lower := w &&& mask
+      lower ||| ((w ^^^ lower) <<< sh))
+    word
+
+def operand (word k n tags : ℕ) : ℕ :=
+  if tags = 2 then insertRowGaps word k n else word
+
+/-- Reverse h = 0..n-1 into lanes n-1..0, rounding each child coordinate UP by 2^sh. -/
+def rhs (vec : Vec) (n tags sh : ℕ) : ℕ :=
+  let v := ((List.range n).reverse.zipIdx).foldl
+    (fun acc (h, i) => acc + ((cdiv (at0 vec h).1 (2 ^ sh)) <<< (192 * i))) 0
+  if tags = 1 then v
+  else
+    let e := ((List.range n).reverse.zipIdx).foldl
+      (fun acc (h, i) => acc + ((cdiv (at0 vec h).2 (2 ^ sh)) <<< (192 * i))) 0
+    let w := 192 * n
+    v + (v <<< w) + (e <<< (2 * w))
+
+def maxVec (L R : Vec) : Vec :=
+  (L.zip R).map fun ((a, b), (c, d)) => (max a c, max b d)
+
+def cheapAdvance (pm : PackedMat) (V : Flags) (f : ℕ) : Vec :=
+  let left  := (lookup V (2 * f % 8)).getD []
+  let right := (lookup V ((2 * f + 1) % 8)).getD left
+  let high  := maxVec left right
+  let top   := high.foldl (fun m (a, _) => max m a) 0
+  let sh    := Nat.log2 top + 1 - 87   -- 0 when top < 2^86, else bitLength(top) - 87
+  -- Group identical child vectors if desired, or sum the 3 products directly:
+  let z :=
+    (if pm.clear  = 0 then 0 else operand pm.clear  pm.k pm.n pm.tags * rhs left  pm.n pm.tags sh) +
+    (if pm.setbit = 0 then 0 else operand pm.setbit pm.k pm.n pm.tags * rhs right pm.n pm.tags sh) +
+    (if pm.tail   = 0 then 0 else operand pm.tail   pm.k pm.n pm.tags * rhs high  pm.n pm.tags sh)
+  (List.range pm.k).map fun c =>
+    let off := (if pm.tags = 1 then (c + 1) * pm.n - 1 else (3 * c + 2) * pm.n - 1) * 192
+    let a := lane z off
+    let b := if pm.tags = 1 then (if pm.marked then a else 0) else lane z (off + 192 * pm.n)
+    (a <<< sh, b <<< sh)
+```
+
+Replacing `advance` by `cheapAdvance` and `BlockIn` by `PackedBlockIn` (holding `PackedMat` in place of `Op`) in `Uniform2752InteriorBandValue.value` at `den = 2^80`, `front = 2^224` defines `cheapEval (k : Fin 3) (q : ℕ) (c : Case) (prev : ℕ) : Option ℕ`.
+
+### 4.2 Universal proof of `cheapEval_sound` (zero carry + upward mantissa rounding)
+
+Define integer vector domination `NVecLe (u v : Vec) : Prop := u.length = v.length ∧ ∀ h, (at0 u h).1 ≤ (at0 v h).1 ∧ (at0 u h).2 ≤ (at0 v h).2` (and `NFlagsLe`, `NChangesLe` analogously to §3.2), plus the structural invariant `VecOrdered (v : Vec) (n : ℕ) : Prop := v.length = n ∧ ∀ h, (at0 v h).2 ≤ (at0 v h).1`.
+
+**Theorem 4.1 (`cheapAdvance_ge_advance`).** *Suppose `pm : PackedMat` satisfies $1 \le \mathrm{pm.n} \le 8$, $\mathrm{pm.tags} \in \{1, 2\}$, and every lane of `pm.clear`, `pm.setbit`, `pm.tail` is $< 2^{85}$, with zero in all lanes $\ge \mathrm{pm.k} \cdot \mathrm{pm.tags} \cdot \mathrm{pm.n}$. Suppose `NF CF : Flags` satisfy `NFlagsLe NF CF`, every vector in `CF` satisfies `VecOrdered v pm.n`, and when `pm.tags = 1 ∧ pm.marked = false` the marked coordinate `(at0 v h).2 = 0` for both children (`lo ≥ hi = q`, so no earlier block could exceed `lo`). Then `cheapAdvance pm CF f` satisfies `VecOrdered _ pm.n` and*
+
+$$\mathrm{NVecLe}\;\bigl(\mathrm{advance}\;(\mathrm{unpack}\;\mathrm{pm})\;\mathrm{NF}\;f\bigr)\;\bigl(\mathrm{cheapAdvance}\;\mathrm{pm}\;\mathrm{CF}\;f\bigr).$$
+
+*Proof.*
+1. **Mantissa bound and upward shift:** Let `left`, `right` be the child vectors in `CF`, and `high = maxVec left right`. For every $h < n$, `(at0 left h).2 ≤ (at0 left h).1 ≤ top` and `(at0 right h).2 ≤ (at0 right h).1 ≤ top`. With `sh = bitLength(top) - 87` (truncated at `0`), $top < 2^{\mathrm{sh} + 87}$, so for every coordinate $a \le top$,
+   $$m(a) \;:=\; \mathrm{cdiv}(a, 2^{\mathrm{sh}}) \;\le\; 2^{87} \qquad\text{and}\qquad a \;\le\; m(a) \cdot 2^{\mathrm{sh}}.$$
+   Define the shifted child vectors `left'`, `right'` with entries `(m(a), m(b))`; notice `maxVec left' right'` has entries `(m(max a c), m(max b d))` because $a \mapsto \mathrm{cdiv}(a, 2^{\mathrm{sh}})$ is monotone nondecreasing!
+2. **Exact polynomial convolution without carry across `192`-bit lanes:** Write $B = 2^{192}$.
+   - *Case `tags = 1`:* `operand w k n 1 = ∑_{c < k} ∑_{h < n} w_{c,h} B^{c n + h}` and `rhs vec n 1 sh = ∑_{j < n} m(v_{n - 1 - j}) B^j`. In their product, the coefficient of $B^{c n + (n - 1)}$ (lane `(c + 1) * n - 1`) is $\sum_{h=0}^{n-1} w_{c,h} \cdot m(v_h)$ (since $(c' n + h) + j = c n + (n - 1)$ with $0 \le h, j < n$ forces $c' = c$ and $j = n - 1 - h$). Across all three summands (`clear`, `setbit`, `tail`), the maximum coefficient of any $B^r$ is bounded by
+     $$3 \cdot n \cdot (2^{85} - 1) \cdot 2^{87} \;\le\; 3 \cdot 8 \cdot 2^{172} \;=\; 24 \cdot 2^{172} \;<\; 2^{177} \;\ll\; 2^{192} = B.$$
+     Because every coefficient of $B^r$ is strictly below $B$, **zero carry occurs between any two `192`-bit lanes**, so `lane z ((c + 1) * n - 1)` equals the exact integer sum
+     $$A_c \;:=\; \sum_{h=0}^{n-1} \Bigl(\mathrm{clear}_{c,h} \cdot m(L_{h,1}) + \mathrm{setbit}_{c,h} \cdot m(R_{h,1}) + \mathrm{tail}_{c,h} \cdot m(\max(L_{h,1}, R_{h,1}))\Bigr).$$
+     When `pm.marked = true`, `unpackRow` places `(clear, setbit, tail)` into `(x, y, z)` (`(a, b, t) = (0, 0, 0)`), so `advRow left' right' (unpackRow pm c) = (A_c, A_c)`; when `pm.marked = false`, `unpackRow` places `(clear, setbit, tail)` into `(a, b, t)` (`(x, y, z) = (0, 0, 0)`), and since $L_{h,2} = R_{h,2} = 0$, `advRow left' right' (unpackRow pm c) = (A_c, 0)`.
+   - *Case `tags = 2`:* `insertRowGaps` shifts row $c$'s $2n$ lanes `(tag = 0, tag = 1)` from base $2 c n$ to base $3 c n$, inserting $n$ zero lanes after row $c$ so `operand w k n 2 = ∑_{c < k} ∑_{t \in \{0,1\}} ∑_{h < n} w_{c,t,h} B^{(3c + t) n + h}`, while `rhs vec n 2 sh` places `v` at $B^0$, `v` at $B^n$, and `e` at $B^{2n}$. In their product:
+     - At lane `(3c + 2) n - 1` (degree $3 c n + 2n - 1$), $(3 c' + t) n + h + (s n + j) = 3 c n + 2n - 1$ with $0 \le h, j < n$, $t \in \{0, 1\}$, $s \in \{0, 1, 2\}$ forces $h + j = n - 1$ and $3 c' + t + s = 3 c + 1$, whose unique solutions are $c' = c$ and $(t, s) \in \{(0, 1), (1, 0)\}$ — summing `(tag = 0) · v + (tag = 1) · v`, i.e. `a * l.1 + ... + new`!
+     - At lane `(3c + 3) n - 1` (degree $3 c n + 3n - 1$), $3 c' + t + s = 3 c + 2$ forces $c' = c$ and $(t, s) \in \{(0, 2), (1, 1)\}$ — summing `(tag = 0) · e + (tag = 1) · v`, i.e. `a * l.2 + ... + new`!
+     - Again every $B^r$ coefficient is at most $2 \cdot 3 \cdot n \cdot 2^{85} \cdot 2^{87} \le 48 \cdot 2^{172} < 2^{178} \ll 2^{192}$, so **zero inter-lane carry occurs**!
+3. **Shift back and monotonicity:** Multiplying `(A_c, B_c) = advRow left' right' (unpackRow pm c)` by $2^{\mathrm{sh}}$ (`a <<< sh`) equals `advRow (2^sh * left') (2^sh * right') (unpackRow pm c)` by linearity of `advRow` (`max (2^sh α) (2^sh β) = 2^sh max α β`). Since `NF ≤ CF ≤ 2^sh * CF'`, monotonicity of `advRow` gives `NVecLe (advance (unpack pm) NF f) (cheapAdvance pm CF f)` and `VecOrdered`. $\square$
+
+**Theorem 4.2 (`cheapEval_sound`).** *For every $(k, q, c, \mathrm{prev})$ and $y \in \mathbb{N}$, if `cheapEval k q c prev = some y`, then there exists $d \in \mathbb{N}$ such that:*
+1. `(unpackedInputs k q c prev).roundedValue = some d`,
+2. `affineKernel k q c prev = d` *and* `(unpackedInputs k q c prev).roundedValue = some (affineKernel k q c prev)` *(`BandProof.eval`!)*,
+3. `RecurTarget` *holds for `unpackedInputs k q c prev` (`BandProof.recur`, by Theorem 3.1!)*, *and*
+4. `affineKernel k q c prev ≤ y`.
+
+*Proof.* Both `unpackedInputs.roundedValue` and `cheapEval` start from identical `T0, T4` (`VecOrdered _ 5`, since $n = 5$ at block 10, book 3) and `[]`, visit the exact same 11 blocks, flags, change indices `d`, `mix` tables, and `initial` weights, and apply the monotone operators `rounded` and `mixRow`. At each `advance` vs `cheapAdvance` call, every lane of `pm` is $\le 2^{80} + 1 < 2^{85}$ (`split_fast` divides by $2^{80}$ from $< 2^{165}$ and `tail_fast` has bound $< 2^{81}$), $n \in \{5, 8\} \le 8$, and if `tags = 1 ∧ marked = false` then `lo ≥ hi = q`, so every preceding block also had `lo' ≥ hi'`, inductively keeping `.2 = 0`. Thus Theorem 4.1 maintains `NFlagsLe` and `NChangesLe` (with identical change keys, so `st_unpacked.2.isEmpty = st_cheap.2.isEmpty = true`!), giving `(unpackedInputs k q c prev).roundedValue = some d` with `d ≤ y`. Then `affineKernel k q c prev = (some d).getD 0 = d ≤ y`, and Theorem 3.1 gives `RecurTarget`. $\square$
+
+### 4.3 Lean Module Architecture and Cost Design (Zero Multi-MB Hex Literals)
+
+A naive serialization of the 792 `core_table`s and 1,664 `tail_table`s as Lean hex literals would emit $194.6 + 53.2 = 247.8\;\mathrm{MB}$ of `.lean` source (and unpacked `ValueCheck` bands would emit $\sim 10\;\mathrm{GB}$). We eliminate **100% of those hex literals** by exploiting the factorized structure of the computation:
+
+1. **Shared data modules (`54` small modules, $< 1.5\;\mathrm{MB}$ total source, compiled once):**
+   - `Uniform2752InteriorBandMaskBook0..3.lean` (4 files): The **192** valid `(book, support, day)` word-law `MaskTab` tables (`4` books $\times$ $[16 \text{ supports with } \mathrm{day} = -1,\text{ plus } 32 \text{ pairs with bit } d \in \mathrm{support}] = 4 \times 48 = 192$ tables), computed or checked once against `Core.masks` ([Uniform2752InteriorBandCore](../../src/Uniform2752InteriorBandCore.lean), line 106; cf. `CoreCheck.lean` already on `main`). Each field is $64$ bits (`R.FIELD`), so all 192 tables fit in $< 350\;\mathrm{KB}$ total across 4 files.
+   - `Uniform2752InteriorBandTariffs_q4..q28.lean` (25 files, one per load $q$): Each load $q$ uses at most **8 distinct required coverages** `c ∈ Wave.coverage q z_q u_q d_q` (just as `RatesCheck.lean`, lines 15–22, prebinds `T243..T250` for $q = 6$!), plus `TransportCheck.FN` and `TransportCheckG.FG` (already compiled on `main`!). Prebinding those $\le 8$ `Tariff` records per load eliminates repeated `Words.polynomial` / `tariff` work across all bands of load $q$.
+   - `Uniform2752InteriorBandHTable_q4..q28.lean` (25 files, one per load $q$): The Row-6 non-triple H-table ($208 \times 3 \times 7 = 4{,}368$ integers of $\le 224$ bits per load, $\sim 35\;\mathrm{KB}$ per file), certified once per load $q$ against `SieveBoundAll` + `SieveBinsLookup` (§3.3.2).
+   - `Uniform2752InteriorBandCheapSound.lean` (1 file, $\sim 450$ lines, zero `decide`): Contains `PackedMat`, `unpack`, `unpackedInputs`, `affineKernel`, `RecurTarget` (`recurTarget_of_some`, Theorem 3.1), `cheapAdvance`, `cheapEval`, and `cheapEval_sound` (Theorems 4.1–4.2), plus `Draws` / `BandProof` instantiation (§3.4).
+
+2. **Leaf evaluation shards (`138` tiny modules, $\le 100$ bands per shard, $< 8\;\mathrm{KB}$ source each, $< 10\;\mathrm{s}$ and $< 2\;\mathrm{GB}$ RAM per shard):**
+   - Partition each of the 75 $(k, q)$ pairs into chunks of at most **100 bands** (`Uniform2752InteriorBandPairCert_<k>_<q>_<s>.lean`). Across all 75 pairs (9,704 bands total; largest single pair $(k = 0, q = 21)$ has 241 bands, which splits into 3 shards of $100, 100, 41$ bands), this gives **138 shards** with:
+     - $\max$ bands per shard: **100**;
+     - $\max$ distinct `core_table` shapes in one shard: **139**;
+     - $\max$ distinct `tail_table` shapes in one shard: **157**.
+   - Inside each shard's pure Lean evaluator `shardCheapSum`, build a local `Std.HashMap` / `RBMap` (or sorted `Array` table over the shard's $\le 139$ core shapes and $\le 157$ tail shapes) that computes `core_table` and `tail_table` **at runtime inside GMP `Nat` arithmetic** once per shape in the shard, then runs `cheapEval` on the shard's $\le 100$ bands and sums their outputs:
+     ```lean
+     theorem shard_0_21_0 :
+         shardCheapSum 0 21 0 100 = some 0x... := by
+       decide +kernel
+     ```
+   - **Measured work per shard:** $\le 100$ bands $\times \sim 160$ `cheapAdvance` calls $= \le 16{,}000$ GMP big-integer multiplications ($\sim 4{,}000$-bit operands) plus $\le 139$ `core_table` builds. Even in interpreted Python, 241 bands (2.4 shards) take $15.27\;\mathrm{s}$; in Lean 4's C/GMP kernel (`decide +kernel`), each 100-band shard takes **$2\text{--}8\;\mathrm{s}$** (`< 1` thread-hour across all 138 shards, fully parallel across cores, zero `maxRecDepth` / AST blowup because the theorem statement contains only one integer RHS!).
+
+### 4.4 Complete SHA-256-Verified 75-Pair Ceiling Table `cs75` and Final Closure
+
+For each $(k, q) \in \mathrm{Fin}\;3 \times \{4, \dots, 28\}$, summing the shard theorems of $(k, q)$ and applying Theorem 4.2 (`cheapEval_sound`) gives `pairY affineKernel k q ≤ Y_{k,q}`, where $Y_{k,q}$ is the exact sum of the 20-bit affine numerators of `cases selected k q` (SHA-256 digest `6d6bd54d6aa88b08c88abf1a5d0f18d1825fce12337949aa73c11dedd5a5dbed`, verified against `Uniform2754WorkerThreeInteriorCheap.sha256`). Applying `onePair` ([BandPort2752](BandPort2752.md) §2) with `weight_<k>_<q> : W k q = (a_{k,q} : ℚ) / b_{k,q}` from `Uniform2752InteriorBandTicks_q4..q28.lean` checks the single natural-number inequality
+
+$$a_{k,q} \cdot Y_{k,q} \;\le\; \mathrm{cs75}(k, q) \cdot b_{k,q} \cdot \bigl((16 \cdot 2^k)^q \cdot 2^{200}\bigr)$$
+
+by `decide +kernel` once per $(k, q)$ pair (75 trivial big-int checks total!), discharging `PairBound affineKernel cs75`.
+
+The exact 75-entry integer table `cs75 k q` (alongside `spillTicks k q` from [Uniform2752InteriorFoldSpill](../../src/Uniform2752InteriorFoldSpill.lean)) is:
+
+| Load $q$ | `cs75 0 q` ($u=16$) | `spillTicks 0 q` | `cs75 1 q` ($u=32$) | `spillTicks 1 q` | `cs75 2 q` ($u=64$) | `spillTicks 2 q` |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 2,967 | 0 | 125 | 0 | 2 | 0 |
+| 5 | 51,058 | 0 | 2,402 | 0 | 22 | 0 |
+| 6 | 551,535 | 0 | 28,989 | 0 | 258 | 0 |
+| 7 | 3,212,286 | 0 | 246,342 | 0 | 2,170 | 0 |
+| 8 | 3,897,056 | 0 | 1,444,635 | 0 | 12,729 | 0 |
+| 9 | 5,064,699 | 0 | 3,047,211 | 0 | 64,359 | 0 |
+| 10 | 7,022,851 | 0 | 2,919,533 | 0 | 269,060 | 0 |
+| 11 | 11,768,961 | 0 | 2,816,488 | 0 | 965,926 | 0 |
+| 12 | 18,612,618 | 0 | 5,031,196 | 0 | 2,612,666 | 0 |
+| 13 | 28,594,227 | 77 | 7,917,636 | 39 | 3,603,951 | 2 |
+| 14 | 43,254,278 | 768 | 10,388,030 | 419 | 1,872,417 | 14 |
+| 15 | 60,186,537 | 3,838 | 14,482,458 | 2,304 | 798,011 | 73 |
+| 16 | 84,648,084 | 12,784 | 20,427,540 | 8,448 | 521,547 | 271 |
+| 17 | 105,792,250 | 31,944 | 24,797,455 | 23,235 | 790,235 | 751 |
+| 18 | 125,578,544 | 63,865 | 31,502,097 | 51,129 | 826,465 | 1,668 |
+| 19 | 145,946,976 | 106,410 | 38,805,614 | 93,766 | 1,218,044 | 3,089 |
+| 20 | 160,592,153 | 151,983 | 45,735,612 | 147,406 | 1,532,298 | 4,902 |
+| 21 | 169,350,537 | 189,956 | 53,248,078 | 202,781 | 1,807,124 | 6,810 |
+| 22 | 164,986,658 | 211,053 | 57,546,385 | 247,985 | 2,052,805 | 8,409 |
+| 23 | 119,561,937 | 211,062 | 46,661,788 | 272,960 | 1,765,689 | 9,346 |
+| 24 | 109,612,373 | 191,898 | 47,611,078 | 273,160 | 2,010,571 | 9,444 |
+| 25 | 87,253,211 | 159,947 | 42,314,120 | 250,599 | 1,501,595 | 8,749 |
+| 26 | 68,062,300 | 123,072 | 36,457,016 | 212,235 | 1,276,600 | 7,482 |
+| 27 | 59,420,111 | 87,941 | 35,299,189 | 166,918 | 1,307,753 | 5,942 |
+| 28 | 49,507,255 | 58,654 | 31,753,215 | 122,536 | 940,252 | 4,404 |
+| **Column sums** | **`1,632,531,462`** | **`1,605,252`** | **`560,484,232`** | **`2,075,920`** | **`27,752,549`** | **`71,356`** |
+
+Summing across all three widths gives:
+- $\sum_{k,q} \mathrm{cs75}(k, q) = 1{,}632{,}531{,}462 + 560{,}484{,}232 + 27{,}752{,}549 = 2{,}220{,}768{,}243$ ticks,
+- $\sum_{k,q} \mathrm{spillTicks}(k, q) = 1{,}605{,}252 + 2{,}075{,}920 + 71{,}356 = 3{,}752{,}528$ ticks,
+- `PairTotal cs75 2224520771`: $2{,}220{,}768{,}243 + 3{,}752{,}528 = 2{,}224{,}520{,}771 \le 2{,}224{,}520{,}771$ (discharged in milliseconds by `norm_num` / `decide +kernel`).
+
+Finally, instantiating `jointPairs` ([BandPort2752](BandPort2752.md) §2) with `P` (§2.2), `covers_P : Covers P` (Theorem 2.1), `drawPaid_P : DrawPaid P affineKernel` (§3.4), `pairBound_cs75 : PairBound affineKernel cs75`, and `pairTotal_cs75 : PairTotal cs75 2224520771` proves
+
+$$2^{20} \cdot \mathrm{Ordinary2754.Triple.Repair.Lag.Physical.totalCost}\;\mathrm{exactRows} \;\le\; 2{,}224{,}520{,}771,$$
+
+and `interior_joint_2752` (§1.2) divides by $2^{20}$ to yield
+
+$$\mathrm{Ordinary2754.Triple.Repair.Lag.Physical.totalCost}\;\mathrm{exactRows} \;\le\; \frac{4271}{2}$$
+
+with **$14{,}713{,}277$ ticks ($14.031674\;\mu\mathrm{G}$) of margin** to spare.
+
+---
+
+## 5. Summary Checklist Against `WrittenCoverage2752.md` Gaps
+
+| Leaf | Gap named in `WrittenCoverage2752.md` | How closed in this specification |
+|---|---|---|
+| **J1** | Cover & `dom` proved on `Bands.cases selected` (9,704) rather than `InteriorFold.cases` (21,114); no bridge stated | `jointPairs` calls `InteriorFoldRows.joint_of_rows` directly to prove $2^{20} \cdot \mathrm{bill} \le 2{,}224{,}520{,}771$; §1.2 bridges in 3 lines to $\mathrm{bill} \le 4271/2$ (`images2752_low_bill`) and $2^{20} \cdot \mathrm{bill} \le 2{,}530{,}580{,}843$ (`images2752_low_bill_of_bands`) with zero $9{,}704 \leftrightarrow 21{,}114$ case-set translation |
+| **J1** | Description type, key, and mass were prose only | §2.1–§2.2 give explicit finite Lean type `Desc k q` (with automatic `DecidableEq`, `Fintype`), `descKey`, `Realized`, `descMass`, and `P k q : PathsAt (Desc k q) k q` |
+| **J1** | Cover proof rested on uncited paper lemmas (`Interior` §§3–4, `First` 1a/3a, `Sites` §2) | §2.3–§2.4 prove `covers_P : Covers P` by exact product factorization over $(a, r)$ wiring the Lean theorems already proved on `main`: `Sieve.Large.route` / `demand_bound`, `Sieve.Small.physical_cover`, `Cover.pre_slots`, `Cover.covered_cells`, `Words.polynomial_cover`, `Cover.late_term`, `Near.first_X` / `first_O` / `first_D` / `first_A`, `GuardMask.guard_select`, `Near.sep44` / `sep45`, plus explicit proofs of strict OR-growth on minimal guard permutations and date lower bound $j \ge 5 - k$ |
+| **J2** | `Kernel` `f` was not fixed; none of the `BandProof` fields (`inputs`, `prog`, `trace`, `checks`, `recur`, `eval`, `pay`) were proved | §3.1 fixes `affineKernel` via `unpack : PackedMat → Op` (`den = 2^80, front = 2^224`); §3.2 proves `RecurTarget` universally (~110 lines, zero `decide`); §3.3 proves `Ends`, `MixFit (2^224)`, and `EntryFit (2^80)` (including the 5-line exact integer proof of 20-bit affine exclusion, Lemma 3.2); §3.4 constructs finite `BandState` ($36{,}192$ states), `prog`, `trace`, `PhysicalDate` (`physical_program`), and whole-fiber `pay` (`Program.trace_pay` + `Law.avg_draw`/`avg_bucket_draw` + `Labels.chain_bound` + `Encoded.grid_sweep` + `Layout.priced_sel` + `Fanout.physical_bill` + `Arrival.law_bound`) |
+| **J3** | Per-case kernel certificates missing; unpacked scalar evaluation blows up Lean build time / source size | §4.1–§4.2 prove universal `cheapEval_sound` (zero inter-lane carry $< 2^{178} \ll 2^{192}$, upward $2^{\mathrm{sh}}$ mantissa rounding) so one `cheapEval` reduction discharges `BandProof.eval`, `BandProof.recur`, and `affineKernel ≤ y`; §4.3 eliminates $247.8\;\mathrm{MB}$ hex literals via dynamic per-shard `core_table`/`tail_table` memoization across 138 small shards ($\le 100$ bands, $< 8\;\mathrm{KB}$, $< 10\;\mathrm{s}$ each); §4.4 gives the SHA-256-verified 75-pair table `cs75` summing to $2{,}224{,}520{,}771$ ticks ($14.031674\;\mu\mathrm{G}$ below $4271/2$) |

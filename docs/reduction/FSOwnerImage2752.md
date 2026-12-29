@@ -203,6 +203,17 @@ theorem failed (live : Live' z h mark inv' (n+1) (k+1) st s)
     Piece im h (after' z h mark inv' n k (.retry next)) t 0
 ```
 
+[Scan.write](../../src/SignLogWrite2752.lean) checks the write above
+on `SignerLog.image`. Its `Both fs s` combines the bitmap invariant on
+`Bitmap.mem s` with the log invariant on the same machine state.
+The saved pointer and mask identify the updated bitmap cell, while
+`mem[4320]` identifies the point on the two append paths.
+`Both.record` shows that the new state represents `(p,f) :: fs`.
+`Scan.write_refusal` also proves this from each of the six
+status-four cuts in §1. The caller supplies the saved values and
+`fs.length < 26`. The proof stops at 0x1450, before the retry
+counters are tested.
+
 Check 4,5,13,12 instructions at third, second, first, owner.
 In the last two cases the writes are exactly L 0 and L (length+1).
 The local frame is stronger than the displayed conclusion.
@@ -358,6 +369,20 @@ one lookup word and the selected token. If it fails, the machine still
 performs both loads, but neither value needs a premise. A match still
 has to pass the history checks before a paid visit.
 
+[SignLogSaltHistory2752](../../src/SignLogSaltHistory2752.lean)
+follows both refreshes through that decision. A target miss needs no
+coordinate, bitmap or log premise and takes two more cycles. On a match
+the coordinates determine a row byte. A clear row leads to a pair-bit
+test. The image reads the failure-log count only if both tests pass.
+Rejection restores the scan registers. Both kinds of skip advance x25
+once and reach 0x1238 or, on the last salt, 0x136c. A selected place
+reaches 0x13c0 with the row, pair and bit registers of `Paying`.
+
+`history_comparison` keeps the single query on both paths.
+`HistoryExit.issued` identifies it as the whole `jobPhys` trace on a skip.
+On selection the rest of the model trace is the chosen visit's ordered
+calls. Relating those later calls to the machine remains separate.
+
 ```lean
 theorem feeSkip (none : select' mark st.1 a = none) :
     model.charge n k st a = 1 ∧ model.visit n k st a = .skip (st.1, updated)
@@ -404,10 +429,33 @@ theorem priorApart (r : ReadyHistory h fs) (hp : ¬ excluded fs p) :
     Disjoint (locked fs) (ownerRegion p)
 ```
 
-Apply [All.build and prices](../../src/LowerLeafBridge.lean)
-to the actual leaf entry, then use determinism up to return.
-Show the launch and initialization on either side cost zero
-HASH. The second tip call belongs to search. For truncated
+[SignerLog.Leaf.build](../../src/SignLogLeafBuild2752.lean) proves the
+leaf-builder part of `fullBuild` on `SignerLog.image`. It starts at the
+builder entry with x2 equal to 0x18d0. The return through x1 preserves
+the link, stack pointer and [protected memory](../../src/LowerLeafRanges.lean),
+including both bitmaps, the log and the saved caller words at 0xb2000
+and 0xb2008. The group cuts retain the triples and selected marks.
+
+| Layer | Entry PC | One-block HASH calls | Cycle bound including HASH |
+|---|---|---|---|
+| HT2 | 0x5420 | 570,411 | 124,854,769 |
+| HT1 | 0x491c | 917,683 | 211,107,625 |
+| HT0 | 0x3e08 | 570,411 | 124,854,726 |
+
+The [instruction check](../../src/SignLogLeafWindow2752.lean) covers the
+builder and its helper. The [step proof](../../src/SignLogLeafSteps2752.lean)
+uses a zero link on the installed image to rule out a fetch after the
+return. It restores the caller's link throughout the new run and tracks
+the helper's return through x31. `Trace.prefix` keeps the queries in order.
+`Trace.fixed` exposes their cost to a paid continuation. The launch before
+builder entry and the descent from its return to the first tip remain
+separate from this proof.
+
+The counts and bounds come from
+[All.build and prices](../../src/LowerLeafBridge.lean). To complete
+`fullBuild`, identify the builder segment of the given run and show
+the launch and initialization on either side cost zero HASH.
+The second tip call belongs to search. For truncated
 prefixes only claim an upper bound up to the executed cut.
 In ownerSites start at 0x69cc and end at the current failure
 join or terminal instruction. IsHashCall excludes HALT.
