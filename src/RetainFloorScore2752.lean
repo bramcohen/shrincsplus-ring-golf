@@ -1,3 +1,4 @@
+import RetainReverseFee2752
 import RetainRankMass2752
 import RetainFrontFloorBridge2752
 import RetainFinalRows2752
@@ -52,14 +53,14 @@ theorem finalMass_eq (s : RetainPacked2752.Config) (F : RetainPacked2752.Price) 
   next => rfl
 
 def reduced (s : RetainPacked2752.Config) (ledger : List (List ℕ)) (T : RetainPacked2752.Tables) :=
-  let F := FloorLane.triangular s.u s.q (Products.factored s.q ledger T)
+  let F := FloorLane.triangular s.u s.q (Sources.WalkDots.reverseFee s.q ledger T)
   Products.multiplier s.u s.q 7 * RetainPacked2752.initial s (F true) +
     RetainBatch2752.value (RetainPacked2752.priceAt (F false)) (finalMass s)
 
 theorem reduced_eq (cfg : RetainPacked2752.Config) (ledger : List (List ℕ)) (H : ReaderHints) :
     reduced cfg ledger (packedTables cfg.q H) = commonScore cfg ledger (tables cfg.q) := by
   simp only [reduced, commonScore]
-  rw [finalMass_eq, FloorLane.triangular_eq, FloorLane.lane_eq (clears_factored cfg.q H ledger), packedTables_eq]
+  rw [Sources.WalkDots.reverseFee_eq, finalMass_eq, FloorLane.triangular_eq, FloorLane.lane_eq (clears_factored cfg.q H ledger), packedTables_eq]
 
 def floorScore (H : ReaderHints) (S : Thresholds) (t : Fin 28) (i : Fin 3) :=
   reduced (setup S t i) sixRows (packedTables (t.val+1) H)
