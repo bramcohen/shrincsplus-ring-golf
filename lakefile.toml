@@ -2429,6 +2429,7 @@ globs = [
   "HT3LiveAppendSavedKeep",
   "HT3LiveAppendSavedLabel",
   "HT3LiveAppendSavedRecord",
+  "HT3LiveAppendedWaiting",
   "HT3LiveBufferAlign",
   "HT3LiveBufferHigh",
   "HT3LiveBufferLow",
