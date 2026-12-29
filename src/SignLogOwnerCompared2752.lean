@@ -1,0 +1,57 @@
+import SignLogOwnerReadCells2752
+import SignLogOwnerSelection2752
+import SignLogOwnerPaired2752
+
+/-! One successful physical callback suffices when the two
+offers read matching cells. See SignLogOwnerSlots2752.md. -/
+namespace Alias29.U2752.Signer.Scan
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open Alias29.U2752.SignerLog.Scan.TargetStages (Buffers)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening (Typed)
+open Uniform2752.Digest (Place)
+open PathWire (profile owner ownerRow observed slot ownerStart ownerNode Siblings
+  Header Linked MenuLinks ZeroPads)
+open Stores.OwnerOffer (regs query Pair)
+open Stores.OwnerOffer.Callback (Done)
+open OwnerCodec (tip)
+open OwnerFinish (OpeningReads Ranges input)
+open PackValue (triple)
+set_option autoImplicit false
+set_option maxRecDepth 18000
+set_option maxHeartbeats 1800000
+
+variable {s t u v d old : MachineState} {p : Place} {a : BitVec 256}
+    {hash : Hash}
+
+namespace Attached.Route.Records
+local notation "row" => ownerRow a (profile p)
+local notation "leftPairs" => observed (profile p) row s
+local notation "rightPairs" => observed (profile p) row u
+open Stores.OwnerOffer (OfferCells)
+open PathWire (OwnerCells)
+open OwnerFinish (ReadCells fixed_triples)
+
+theorem compared (f : Records p a old d s)
+    (buf : Buffers (profile p) row u)
+    (first : Done (OwnerFinish.tree (owner (profile p))) s t (hash (query s)))
+    (second : Done (OwnerFinish.tree (owner (profile p))) u v (hash (query u)))
+    (hit : t.getReg .x10 = 1) (pair : Pair (regs s))
+    (header : Header s) (header' : Header u)
+    (links : Linked (profile p) row s) (menu : MenuLinks (tip row leftPairs s))
+    (small : f.Bounded) (pads : ZeroPads old)
+    (ok : Ranges (input row leftPairs s (hash (query s))))
+    (cells : OwnerCells (profile p) row s u) (offer : OfferCells s u)
+    (fixed : ∀ x : Word, (0x70000 ≤ x.toNat ∧ x.toNat < 0x70030) ∨
+      (0x70060 ≤ x.toNat ∧ x.toNat < 0x70480) → u.getMem x = s.getMem x)
+    (read : ReadCells (tip row leftPairs s) (tip row rightPairs u) (hash (query s))) :
+    Typed t ∧ Typed v := by
+  have hit' := (offer.selection cells first second).mpr hit
+  refine f.paired buf first second hit hit' pair (cells.pair pair) header header'
+    links (cells.linked links) menu (read.menu menu) small pads ok cells.nodes
+    (fixed_triples fixed) ?_
+  rw [offer.query_eq cells]
+  exact read.opening
+
+#print axioms compared
+end Attached.Route.Records
+end Alias29.U2752.Signer.Scan

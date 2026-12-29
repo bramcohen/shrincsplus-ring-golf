@@ -18,17 +18,15 @@ variable {sub : Submission} {Out : Type} {sk : SecretKey} {m : Message} {D : Fin
   {lost : OracleComp HashSpec Bool} {mark : Digest.Mark}
   {visit : Salt → BitVec 256 → Digest.Place → OracleComp HashSpec (Stage ⊕ Out)}
 
-local notation "entry" => (initialState sub Program.sign (sk,m))
-
-variable (R : TableReach (D := D) entry visit)
-    (loaded : Loaded entry m)
-    (pool_in : pool entry ⊆ D)
+variable (R : TableReach (D := D) (initialState sub Program.sign (sk,m)) visit)
+    (loaded : Loaded (initialState sub Program.sign (sk,m)) m)
+    (pool_in : pool (initialState sub Program.sign (sk,m)) ⊆ D)
     (covers : footprint (liftM (withKeyEvent lost (sub.run .sign (sk,m))) : OracleComp World _) ⊆ D)
-    (sep : ∀ q ∈ footprint (liftM lost : OracleComp World Bool), q ∉ Set.range (message entry))
+    (sep : ∀ q ∈ footprint (liftM lost : OracleComp World Bool), q ∉ Set.range (message (initialState sub Program.sign (sk,m))))
     (inBase : ∀ q ∈ footprint (liftM lost : OracleComp World Bool),
       ∀ hq : q ∈ D, (⟨q,hq⟩ : D) ∈ R.base)
-    (reads : ∀ h, evalWithAnswerFn h lost = false → Loop.VisitReads (jobPhys mark visit) entry (2^25) h)
-    (rate : FrameRate entry mark visit lost R.base R.foot)
+    (reads : ∀ h, evalWithAnswerFn h lost = false → Loop.VisitReads (jobPhys mark visit) (initialState sub Program.sign (sk,m)) (2^25) h)
+    (rate : FrameRate (initialState sub Program.sign (sk,m)) mark visit lost R.base R.foot)
 
 def signing : RetryPrefix.Signing sub sk m lost (jobPhys mark visit) (2^25) 26 where
   domain := D
@@ -36,11 +34,11 @@ def signing : RetryPrefix.Signing sub sk m lost (jobPhys mark visit) (2^25) 26 w
   covers := covers
   sep := sep
   reads := reads
-  access := access entry mark visit lost R.base R.foot
-  ready := fun x hx => ready_start entry mark visit (fun z => evalWithAnswerFn (extend D ∅ z.1) lost = false) x hx
+  access := access (initialState sub Program.sign (sk,m)) mark visit lost R.base R.foot
+  ready := fun x hx => ready_start (initialState sub Program.sign (sk,m)) mark visit (fun z => evalWithAnswerFn (extend D ∅ z.1) lost = false) x hx
   keep := by
     intro x _ y same q hq
-    have same' : Refresh.Free (lockedRun entry R.base R.foot []) (2^25) x y := same
+    have same' : Refresh.Free (lockedRun (initialState sub Program.sign (sk,m)) R.base R.foot []) (2^25) x y := same
     exact (same'.extend_eq (fun hq' => Set.mem_union_left _
       (Set.mem_union_left _ (inBase q hq hq')))).symm
   moves := moves R loaded reads
@@ -48,7 +46,7 @@ def signing : RetryPrefix.Signing sub sk m lost (jobPhys mark visit) (2^25) 26 w
 
 variable (cover : ∀ h, evalWithAnswerFn h lost = false →
     (evalWithAnswerFn h (sub.run .sign (sk,m))).output = none →
-    RetryPrefix.gaveUp (jobPhys mark visit) m entry (2^25) 26 h = true)
+    RetryPrefix.gaveUp (jobPhys mark visit) m (initialState sub Program.sign (sk,m)) (2^25) 26 h = true)
 
 include R loaded pool_in covers sep inBase reads rate cover
 

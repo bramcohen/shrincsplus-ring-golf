@@ -11,7 +11,7 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 1600000
 
 structure LowerFrame (s t : MachineState) : Prop where
-  route : Attached.Route.Frame SavedPath.region s t
+  route : Attached.Route.Frame pathSeed s t
   log : Refusal.LogFrame s t
 
 namespace LowerFrame
@@ -24,7 +24,7 @@ theorem trans (a : LowerFrame s t) (d : LowerFrame t u) : LowerFrame s u :=
   ⟨fun x hx => (d.route x hx).trans (a.route x hx),
    fun i hi => (d.log i hi).trans (a.log i hi)⟩
 
-private theorem fixed_word {x : Word} (hx : Keep SavedPath.region x) :
+private theorem fixed_word {x : Word} (hx : Keep pathSeed x) :
     LowerLeaf.All.Protected x := by
   unfold LowerLeaf.All.Protected
   rcases hx with (a|a)|a|a|a|a
@@ -33,8 +33,11 @@ private theorem fixed_word {x : Word} (hx : Keep SavedPath.region x) :
   · omega
   · unfold Bitmap.Region at a
     omega
-  · unfold SavedPath.region at a
-    omega
+  · rcases a with a|rfl|rfl
+    · unfold SavedPath.region at a
+      omega
+    · decide
+    · decide
   · simp only [Counter,List.mem_cons,List.not_mem_nil,or_false] at a
     rcases a with rfl|rfl|rfl|rfl|rfl <;> decide
   · rcases a with a|a|rfl
@@ -77,7 +80,7 @@ theorem retry (a : LowerFrame s t) (stack : t.getReg .x2 = 0x18d0) : RetryFrame 
 theorem failure (a : LowerFrame s t) (stack : t.getReg .x2 = 0x18d0)
     (pc : t.pc = failurePC f) (link : ExitLink image h s t j) (room : j + 45 ≤ b) :
     FailurePrefix h s f b :=
-  ⟨t,j,link,room,pc,a.retry stack,fun q w => a.route q (.inr (.inr (.inl w)))⟩
+  ⟨t,j,link,room,pc,a.retry stack,fun q w => a.route q (.inr (.inr (.inl (.inl w))))⟩
 
 end LowerFrame
 end Alias29.U2752.SignerLog.Scan

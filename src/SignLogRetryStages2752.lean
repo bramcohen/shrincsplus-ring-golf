@@ -54,7 +54,7 @@ theorem ends_of_miss {f : Stage} {cap : ℕ}
     (m : Miss w (runPrefix h w f).1 f (runPrefix h w f).2 cap)
     (room : cap + 45 ≤ b) : Ends h w b f :=
   ⟨(Nat.add_le_add m.cost (le_refl 45)).trans room,m.pc,m.frame.retry m.stack,
-    fun q hq => m.frame.route q (.inr (.inr (.inl hq)))⟩
+    fun q hq => m.frame.route q (.inr (.inr (.inl (.inl hq))))⟩
 
 theorem agreement (middle bottom near : Ready)
     (third : Compare h v w .ht2 0 (0,0,0,p.2.2.2) (0,0,p.2.2) middle b3)
