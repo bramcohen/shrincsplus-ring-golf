@@ -2617,6 +2617,7 @@ globs = [
   "HT3LiveInsert128SavedDraw",
   "HT3LiveKeptWaiting",
   "HT3LiveLabelAway64",
+  "HT3LiveLazyJoinBankKeep",
   "HT3LiveLazyJoinRun",
   "HT3LiveLazyMissAdvanced",
   "HT3LiveLazyMissRange",
