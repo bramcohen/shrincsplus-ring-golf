@@ -273,6 +273,17 @@ An unindexed fee p a cannot be justified by averaging over fresh
 table entries. Store the new answer in the tape at pos n, use
 the real index and count the scan once on every branch.
 
+[SignLogSaltFrame2752](../../src/SignLogSaltFrame2752.lean) checks the
+scan on `SignerLog.image` from `Ready` at 0x1238 through the HASH reply.
+With the seed retained and the tape visible, `scan_refresh` records
+one query at the original index and reads back the fresh digest at 4160.
+For a selected place, `selected_frame` identifies the rest of
+`Loop.issuedOf` with the comparison visit's ordered calls, assuming
+`RunCovers` on that visit. The trace transfer in
+[Uniform2752IssuedFrame](../../src/Uniform2752IssuedFrame.lean)
+preserves repeated calls and every answer. The machine path after
+the reply and the paid visit's read coverage still need to be supplied.
+
 ```lean
 theorem feeSkip (none : select' mark st.1 a = none) :
     model.charge n k st a = 1 ∧ model.visit n k st a = .skip (st.1, updated)
