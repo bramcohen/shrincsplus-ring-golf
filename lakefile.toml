@@ -2376,6 +2376,7 @@ globs = [
   "HT3LaunchRefillTable2752",
   "HT3LaunchRefillWords2752",
   "HT3LaunchRefilled2752",
+  "HT3LaunchRefilledStack",
   "HT3LaunchReload2752",
   "HT3LaunchReloadTip2752",
   "HT3LaunchRetained2752",
