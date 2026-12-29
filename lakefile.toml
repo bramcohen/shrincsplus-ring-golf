@@ -3308,6 +3308,7 @@ globs = [
   "KeygenInitialKey",
   "KeygenLeafBodyEarlier",
   "KeygenLeafBodyPrefix",
+  "KeygenLeafStepPrefix",
   "KeygenPrfPreservedEarlier",
   "KeygenRootPackets",
   "KeygenRunOutput",
