@@ -304,3 +304,28 @@ survive. A successful walk appends the candidate address to both lists
 and moves their terminal slot to that address plus 28, provided the new
 record has an empty link separate from the previous terminal slot.
 On rejection both lists keep their original terminal slot.
+
+For each child, index the 128 buckets by k. A bucket points at byte
+offset 4k in a 512-byte region aligned to eight bytes. Its containing
+word has index floor(k/2), below 64. Both halves of that word are zero
+after the clear. Thus each 32-bit access is valid and reads zero,
+which initializes an empty chain ending at its own head address.
+The common limits make those terminal addresses equal across runs.
+
+For the other buckets, it suffices to track pairwise distinct terminal
+addresses. Every nonterminal pointer is nonzero, while the written slot
+was zero. Thus it cannot be any nonterminal on another chain. It cannot
+be the end of another chain by distinctness. The 32-bit store therefore
+preserves every other chain, including one beginning in the opposite
+half of the same word. For the next step, the fresh record link must
+differ from all old terminals. A rejected candidate needs no freshness
+argument to preserve the table.
+
+To compare the modulus at an inner index j, use the row trace itself.
+The active row starts at i and contains i frames. If j < 2i the
+modulus is the first entry in the remaining schedule. Otherwise drop
+that entry and continue at 2i. The schedule check rules out an empty
+list while i ≤ j < count. Later rows preserve every earlier inner
+frame, and the final clear preserves all 128 frame positions. The two
+reads at offset 12 therefore agree even when several distinct moduli
+satisfy the fit predicate.

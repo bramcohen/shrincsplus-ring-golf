@@ -28,6 +28,8 @@ theorem SearchStart.installed (r : SearchStart d s u) :
 structure InitialPair (d : Height) (u v : MachineState) : Prop where
   frames : PairedInventory d (fun _ => 0) u v
   limits : ∀ j, 1 ≤ j → j < 2*d.count → headPtr v j = headPtr u j
+  divisors : ∀ j, 1 ≤ j → j < d.count →
+    TopSeek.word v (framePtr j) 12 = TopSeek.word u (framePtr j) 12
   cursors : ∀ j, 1 ≤ j → j < 2*d.count →
     u.getMem (framePtr j+24) = 0 ∧ v.getMem (framePtr j+24) = 0
   heads : ∀ j, j = 2 ∨ j = 3 → ∀ i, i < 64 →
@@ -40,7 +42,10 @@ theorem ComparedSearch.initial (run : ComparedSearch h p a sa s t u v) :
   obtain ⟨_,l,x⟩ := run.first.installed
   obtain ⟨_,r,y⟩ := run.second.installed
   have packet := y.trans (run.offer.pos.trans x.symm)
-  refine ⟨paired l r,fun _ lo hi => (alike l r lo hi).limit,?_,?_,?_,packet⟩
+  refine ⟨paired l r,fun _ lo hi => (alike l r lo hi).limit,?_,?_,?_,?_,packet⟩
+  · intro j lo hi
+    exact congrArg (BitVec.zeroExtend 64)
+      ((r.innerAt j lo hi).modulus.trans (l.innerAt j lo hi).modulus.symm)
   · intro j lo hi
     have f := alike l r lo hi
     exact ⟨f.zero,f.other⟩

@@ -58,6 +58,7 @@ structure Ready (h : Height) (s t : MachineState) : Prop where
   position : t.getMem 0x100008 = s.getReg .x11
   posCopy : t.getMem 0x2008 = s.getReg .x11
   frame : ∀ a, OutsideTree a → Beyond a → t.getMem a = s.getMem a
+  innerAt : ∀ j, 1 ≤ j → j < h.count → Inner j (Heap.rowModulus (moduli h) 1 j) 0 t
   allocated : ∃ w, Nodes (caps h) 1 0x104000 w ∧ Prior 128 w t ∧
     LogHeads.Cleared (headPtr w 2) (headPtr w 3) 64 w t
   heads : ∃ w, Inventory h w (fun _ => 0) ∧ LogHeads.Cleared (headPtr w 2) (headPtr w 3) 64 w t
@@ -83,11 +84,17 @@ theorem install (pc : s.pc = h.entry) :
     have r := (inv.cells 3 (by decide) (by omega)).slot_range j hj
     unfold Beyond at hx
     constructor <;> intro eq <;> rw [eq] at hx <;> omega
+  have prior : Prior 128 w t := fun x hx => keep x (.inl (by omega))
+  have innerAt (j : Nat) (lo : 1 ≤ j) (hi : j < h.count) :
+      Inner j (Heap.rowModulus (moduli h) 1 j) 0 t := by
+    have size := (Heap.width h).2
+    exact prior.innerFields (by omega) (Heap.installed_at trace (layout h) (fields h)
+      (checks h) (by decide) rfl (fun _ => rfl) lo hi).2
   rw [unchanged_cost] at q
   have eq : 19 + rowsCost h.rows 1 + 396 = h.cost + 390 := by unfold Height.cost; omega
   refine ⟨t,((r.trans q).trans u).of_eq eq eq,k,next,b.trans g.base,packet.trans regs,?_,?_,?_,?_,
-    ⟨w,trace.nodes (layout h) (by decide) rfl (fun _ => rfl),
-      fun x hx => keep x (.inl (by omega)),cleared⟩,w,inv,cleared⟩
+    innerAt,⟨w,trace.nodes (layout h) (by decide) rfl (fun _ => rfl),
+      prior,cleared⟩,w,inv,cleared⟩
   · exact (keep _ (by unfold Beyond; decide)).trans ((g.mem _ (by decide)).trans rfl)
   · exact (keep _ (by unfold Beyond; decide)).trans ((g.mem _ (by decide)).trans rfl)
   · exact (keep _ (by unfold Beyond; decide)).trans ((g.mem _ (by decide)).trans rfl)
