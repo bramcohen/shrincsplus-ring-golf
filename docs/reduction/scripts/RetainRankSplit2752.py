@@ -10,7 +10,7 @@ def emit(m, n, part):
     assert 4 <= n <= min(m, 5) and m <= 6
     stem = f"Degree{m}From{n}To{n}"
     prefix = f"RetainRank{m}{n}{n}"
-    groups = [list(range(i, min(i+2, n+1))) for i in range(0, n+1, 2)]
+    groups = [[i] for i in range(n+1)] if n == 5 else [list(range(i, min(i+2, n+1))) for i in range(0, n+1, 2)]
     if part == "join":
         for i in range(len(groups)):
             print(f"import {prefix}Part{i}2752")
