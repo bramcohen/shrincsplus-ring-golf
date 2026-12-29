@@ -2331,6 +2331,7 @@ globs = [
   "HT3LaunchLazyTwins2752",
   "HT3LaunchLazyVisit2752",
   "HT3LaunchLeftCompare2752",
+  "HT3LaunchLeftCompareFrame",
   "HT3LaunchLiveDescent2752",
   "HT3LaunchLiveHeap2752",
   "HT3LaunchMatched2752",
