@@ -252,3 +252,12 @@ the digest of the nine integer outputs per row. For the unrounded
 date comparison sum the nine arguments to the final ceiling in
 `deep_final.row` before taking ceilings. No numerical comparison here
 replaces the schedule domination, matching or history estimates.
+
+The companion [sweep budget](../../src/Uniform2752LargeSweepBudget.lean)
+stores the directed retained part with denominator 2^176 u^q. Each
+backward vector entry lies on the 2^−176 grid. The binomial starting
+weights then give this common denominator even after summing bracket
+differences. The kernel checks the price after adding the exact spill
+and multiplying by W on every live row. Proving that the physical
+intersection is bounded by this stored rational still requires the
+schedule comparison in §2.
