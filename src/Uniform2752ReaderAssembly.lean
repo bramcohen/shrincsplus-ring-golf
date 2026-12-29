@@ -1,3 +1,4 @@
+import Uniform2752ReaderRecord
 import Uniform2752ReaderGrid
 import Uniform2752SecurityImages2752
 import Uniform2752MaskFirstFacts
@@ -40,6 +41,7 @@ variable (a : ShrincsGolf.Adversary images2752.sizes) (Q : ℕ)
 
 def preparedReader (low : 380724 ≤ Q) (hi : Q-2 ≤ 2^127)
     (domain : runDomain2752 a ⊆ D)
+    {K : Type} (κ : ShrincsGolf.SecretKey → K) (fact : RowFactors (D := D) κ Ut Us Ub Uo)
     (ft : ∀ ρ sk t x, UpperFacts (Ut ρ sk) t x 3)
     (fs : ∀ ρ sk s x, UpperFacts (Us ρ sk) s x 2)
     (fb : ∀ ρ sk b x, UpperFacts (Ub ρ sk) b x 1)
@@ -59,15 +61,21 @@ def preparedReader (low : 380724 ≤ Q) (hi : Q-2 ≤ 2^127)
     Reader2752 a Q where
   Dm := D
   hDm := domain
-  Ut := Ut
-  Us := Us
-  Ub := Ub
-  Uo := Uo
-  ft := ft
-  fs := fs
-  fb := fb
-  fo := fo
-  rows := rows
+  K := K
+  keyRec := κ
+  Ut k := Ut referenceTable (fact.rep k)
+  Us k := Us referenceTable (fact.rep k)
+  Ub k := Ub referenceTable (fact.rep k)
+  Uo k := Uo referenceTable (fact.rep k)
+  ft k := ft referenceTable (fact.rep k)
+  fs k := fs referenceTable (fact.rep k)
+  fb k := fb referenceTable (fact.rep k)
+  fo k := fo referenceTable (fact.rep k)
+  rows := by
+    rw [← fact.top, ← fact.suffix, ← fact.branch, ← fact.owner]
+    exact rows
+  Bx := FineRecord D K
+  recMap := fineMap D κ
   Msg := ShrincsGolf.Message
   C := Option T.B × Uniform2754.Compiler.Tape (Q-2)
   coin k := paired (T.xi k) (Q-2)
@@ -75,7 +83,10 @@ def preparedReader (low : 380724 ≤ Q) (hi : Q-2 ≤ 2^127)
   adv _ i := (z i.1).player i.2
   amount := T.amount (fun k => usable (productFail (L2752 D) (W2752 Ut Us Ub Uo) k))
     (tagValue (productFail (L2752 D) (W2752 Ut Us Ub Uo)) T Q z hu)
-  cmp := prepared_comparison (productFail (L2752 D) (W2752 Ut Us Ub Uo)) T Q z hu idle
+  cmp := by
+    unfold W2752rec
+    rw [← fact.top, ← fact.suffix, ← fact.branch, ← fact.owner]
+    exact prepared_comparison (productFail (L2752 D) (W2752 Ut Us Ub Uo)) T Q z hu idle
   top := grid_top (productFail (L2752 D) (W2752 Ut Us Ub Uo)) T Q z hu rep full
     (law_of_facts Ut Us Ub Uo ft fs fb fo) low hi paid b (by rw [← failure_floor]; exact transfer)
 
