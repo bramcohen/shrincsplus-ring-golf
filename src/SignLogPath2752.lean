@@ -7,6 +7,7 @@ import SignLogSegments2752
 namespace Alias29.U2752.SignerLog.Scan.PathWindow
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
 open Attached (Layer Inputs callPC resultPC pathPC out lower Handoff revealSteps revealCycles
   advanceCost stepBound)
