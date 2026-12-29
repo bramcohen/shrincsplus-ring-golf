@@ -7490,6 +7490,7 @@ globs = [
   "Uniform2752MarksCovers",
   "Uniform2752MaskAverage",
   "Uniform2752ReaderPreparation",
+  "Uniform2752ReaderRowsTrivial",
   "Uniform2752MaskClasses",
   "Uniform2752MaskFirstFacts",
   "Uniform2752MaskLayout",
