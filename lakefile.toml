@@ -2334,6 +2334,7 @@ globs = [
   "HT3LaunchLiveDescent2752",
   "HT3LaunchLiveHeap2752",
   "HT3LaunchMatched2752",
+  "HT3LaunchMatchedRightUntouched",
   "HT3LaunchOffer2752",
   "HT3LaunchOfficial2752",
   "HT3LaunchPair2752",
