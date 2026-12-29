@@ -1,4 +1,4 @@
-import Uniform2752LargeSweepCompare
+import Uniform2752LargeSweepPermutation
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib.Data.Fintype.Powerset
 
@@ -7,35 +7,14 @@ namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor
 open Finset
 noncomputable section
 
-theorem mixed_perm (r : ℚ) (F : ℚ → ℚ) {xs ys : List ℚ} (p : xs.Perm ys) :
-    mixed r F xs = mixed r F ys := by
-  induction p with
-  | nil => rfl
-  | cons x h ih => simp only [mixed,ih]
-  | swap a b l =>
-    funext z
-    simp only [mixed]
-    rw [add_right_comm z (2048*b)]
-    ring
-  | trans _ _ ih jh => exact ih.trans jh
-
-theorem chosen_perm (r z : ℚ) {xs ys : List ℚ} (p : xs.Perm ys) :
-    chosen r (fun j => z^j) xs = chosen r (fun j => z^j) ys := by
-  funext k
-  simpa only [← chosen_mixed,List.reverse_reverse] using
-    congrFun (mixed_perm r (fun x => x^k) ((List.reverse_perm xs).trans (p.trans (List.reverse_perm ys).symm))) z
+theorem power_perm (r z : ℚ) {xs ys : List ℚ} (p : xs.Perm ys) :
+    chosen r (fun j => z^j) xs = chosen r (fun j => z^j) ys :=
+  funext fun k => chosen_perm r z k (List.Perm.refl []) p
 
 theorem ordinary_perm (r : ℚ) {xs ys : List ℚ} (p : xs.Perm ys) (z : ℚ) (k : ℕ) :
-    ordinary r xs z k = ordinary r ys z k := by
-  unfold ordinary
-  induction p generalizing z with
-  | nil => rfl
-  | cons x h ih => simp only [weighted,ih]
-  | swap a b l =>
-    simp only [weighted]
-    rw [add_right_comm z (2048*b)]
-    ring
-  | trans _ _ ih jh => exact (ih _).trans (jh _)
+    ordinary r xs z k = ordinary r ys z k :=
+  weighted_perm r (fun t => t^k) p z
+
 variable {X : Type} [DecidableEq X]
 
 def exactTerm (w : X → ℚ) (r : ℚ) (U : Finset X) :=
@@ -43,7 +22,7 @@ def exactTerm (w : X → ℚ) (r : ℚ) (U : Finset X) :=
 
 theorem exact_insert (w : X → ℚ) (r : ℚ) (x : X) (U : Finset X) (hx : x ∉ U) :
     exactTerm w r (insert x U) = incr r (w x) (exactTerm w r U) :=
-  chosen_perm _ _ ((toList_insert hx).map w)
+  power_perm _ _ ((toList_insert hx).map w)
 
 theorem exact_sum (w : X → ℚ) (r : ℚ) (S : Finset X) (k : ℕ) :
     ∑ U ∈ S.powerset, exactTerm w r U k = ordinary r (S.toList.map w) 0 k := by

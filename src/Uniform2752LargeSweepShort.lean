@@ -20,7 +20,7 @@ theorem term_union (w : X → ℚ) (r : ℚ) (J U : Finset X) (h : Disjoint J U)
     apply (List.perm_ext_iff_of_nodup (nodup_toList _) nd).mpr
     simp
   unfold exactTerm
-  rw [chosen_perm r 0 (perm.map w),List.map_append,chosen_append]
+  rw [power_perm r 0 (perm.map w),List.map_append,chosen_append]
 
 theorem chosen_sum {Y : Type} (r : ℚ) (m : Y → ℕ → ℚ) (T : Finset Y)
     (ws : List ℚ) (k : ℕ) :
