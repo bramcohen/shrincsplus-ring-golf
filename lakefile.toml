@@ -2991,6 +2991,7 @@ globs = [
   "KeygenHandoffParent257",
   "KeygenHandoffParentFields",
   "KeygenHandoffSecondPairHeader",
+  "KeygenHandoffSecondPairParent",
   "KeygenHandoffSecondPairPorts",
   "KeygenHandoffSecondPairReady",
   "KeygenHandoffSecondPairSlot",
