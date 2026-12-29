@@ -2533,6 +2533,7 @@ globs = [
   "HT3LiveHeapPrependWrite",
   "HT3LiveInsert128Label",
   "HT3LiveLazyJoinRun",
+  "HT3LiveLazyMissAdvanced",
   "HT3LiveLazyMissRange",
   "HT3LiveMatchedInsertedTree",
   "HT3LiveMatchedScanTree",
