@@ -266,6 +266,18 @@ For this record prove the following facts.
   shifted addresses, link copies, alignment, counter increments
   and disjoint stores. For the unchanged HT1 and HT2 use their
   original shapes. The critical enlarged end is HT0 at 0x77e980.
+  [Arena.totals](../../src/SignLogArena2752.lean) gives the three lower
+  endpoints, exclusive. HT2 uses 101,064 slots through 0x7b0840, HT1
+  uses 101,520 through 0x7b8880 and HT0 uses 98,224 through 0x77e980.
+  Each slot uses two 32-byte records and two 4-byte indices. The proof
+  checks row separation, alignment and room after 32-bit truncation.
+  [Arena.select](../../src/SignLogArenaRows2752.lean) checks every row
+  test and assignment on the log image, including the HT0 capacities
+  11,800 and 2,540.
+  [Arena.select_store](../../src/SignLogArenaWrite2752.lean) runs from
+  the first test through the common stores, with x9 advancing to the
+  next row. The child and tip arms and the complete initialization
+  loop are separate obligations.
   Include preservation of the log, position, heap, reply and
   paid words on the appropriate paths. At an upper success
   prove the next target is the selected opposite-tip residue,
