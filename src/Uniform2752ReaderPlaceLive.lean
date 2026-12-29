@@ -164,7 +164,8 @@ def HeadZero : List Query → Prop
 
 /-- Every classified query is a chain step with a small node. -/
 def Elems (l : List Query) : Prop :=
-  ∀ q ∈ l, ∃ (l' t lf c st : ℕ) (ends : List Node) (x : Node), q = stepL l' t lf c st ends x ∧ Small x
+  ∀ q ∈ l, ∃ (l' t lf c st : ℕ) (ends : List Node) (x : Node), q = stepL l' t lf c st ends x ∧ Small x ∧
+    l' < 4 ∧ t < treesL l' ∧ lf < Alias29.Images.Tree.htN l' ∧ c < chainsL l' ∧ st + 1 < widthL l' c
 
 theorem linked_cons (x : Query → BitVec 256) (q : Query) (l : List Query)
     (h : ∀ q', l.head? = some q' → 0 < stepOf q' → operandOf q' = chainNodeOf (x q))
@@ -274,7 +275,7 @@ theorem chain_inv (lf c : ℕ) (ends : List Node) (hlf : lf < Alias29.Images.Tre
       exact ⟨stepOf_stepL l t lf c st ends x0 hl ht hlf hc (by omega), operandOf_stepL _ _ _ _ _ _ _⟩
     · intro q' hq'
       rcases List.mem_cons.mp hq' with e' | e'
-      · exact ⟨l, t, lf, c, st, ends, x0, e', hx0⟩
+      · exact ⟨l, t, lf, c, st, ends, x0, e', hx0, hl, ht, hlf, hc, by omega⟩
       · exact e q' e'
 
 theorem lp_chainsLs (lf : ℕ) (co : List ℕ) (hlf : lf < Alias29.Images.Tree.htN l) :
@@ -366,8 +367,22 @@ theorem tp_some (sk : SecretKey) (k : ℕ) (hk : k < total) (x : Query → BitVe
 /-- Every true packet is a chain step `stepL l t lf c st ends x` with a small node. -/
 theorem tp_form (sk : SecretKey) (k : ℕ) (hk : k < total) (x : Query → BitVec 256) :
     ∃ (l t lf c st : ℕ) (ends : List Node) (n : Node),
-      (allSched sk).tp k x = stepL l t lf c st ends n ∧ Small n :=
+      (allSched sk).tp k x = stepL l t lf c st ends n ∧ Small n ∧
+      l < 4 ∧ t < treesL l ∧ lf < Alias29.Images.Tree.htN l ∧ c < chainsL l ∧ st + 1 < widthL l c :=
   (lp_all sk x).2.2 _ (List.mem_of_getElem? (tp_some sk k hk x))
+
+/-- The true packet of class `k` is the chain step whose index is `k`: the step `st` of chain `c`
+of leaf `lf` of tree `t` at layer `l` with `idxL l t lf c st = k`. -/
+theorem tp_index (sk : SecretKey) (k : ℕ) (hk : k < total) (x : Query → BitVec 256) :
+    ∃ (l t lf c st : ℕ) (ends : List Node) (n : Node),
+      (allSched sk).tp k x = stepL l t lf c st ends n ∧ idxL l t lf c st = k ∧ Small n ∧
+      l < 4 ∧ t < treesL l ∧ lf < Alias29.Images.Tree.htN l ∧ c < chainsL l ∧ st + 1 < widthL l c := by
+  obtain ⟨l, t, lf, c, st, ends, n, e, hs, hl, ht, hlf, hc, hst⟩ := tp_form sk k hk x
+  have h1 := cls_step l t lf c st ends n hl ht hlf hc hst
+  have h2 : (allSched sk).cls ((allSched sk).tp k x) = some k :=
+    (allSched sk).htp k (by rw [allSched_n]; exact hk) x
+  rw [allSched_cls, e, h1] at h2
+  exact ⟨l, t, lf, c, st, ends, n, e, Option.some.inj h2, hs, hl, ht, hlf, hc, hst⟩
 
 /-- A true packet that is not a chain start carries `chainNodeOf` of the reply at the previous
 true packet. -/
@@ -386,6 +401,7 @@ theorem tp_link_placed (sk : SecretKey) (y : Query → BitVec 256) (k : ℕ) (hk
   rw [tp_link sk k hk _ hs, all_placed sk y k (Nat.lt_of_succ_lt hk)]
 
 #print axioms tp_form
+#print axioms tp_index
 #print axioms tp_link
 #print axioms tp_link_placed
 end Uniform2752.Reader.PlaceLive
