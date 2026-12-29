@@ -131,3 +131,18 @@ reached stages need this condition. No change to the submitted program
 or assumption about the probability of a blocked call is involved.
 Agreement on physical executions still requires proving packet coverage
 for those executions.
+
+### Transferring the paid entry
+
+The ordered calls of a selected stage are exactly those of its
+representative machine segment. Recording answers adds no query, and
+the final projection is pure. Thus the site checks for the three
+representatives and the actual owner imply the four range conditions.
+In each case the site check concerns a fixed table and only a reached
+stage.
+
+At a live entry use the table with the current answer written. Equal
+outcomes preserve both the reported first failure and the continuation
+at the pair cut. The tariff depends only on the selection and the
+history. Consequently transferring the original stage tasks requires
+the range conditions only at selected live entries.

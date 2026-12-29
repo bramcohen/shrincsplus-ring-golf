@@ -4689,6 +4689,7 @@ globs = [
   "SignReject",
   "SignRejectRetry",
   "SignRestrictedSame2752",
+  "SignRestrictedSites2752",
   "SignRestrictedStages2752",
   "SignRetryEvidence2752",
   "SignRetryLimits",
