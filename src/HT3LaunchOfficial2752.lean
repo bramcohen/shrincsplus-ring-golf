@@ -69,11 +69,11 @@ theorem keygen_from_ports (sk : SecretKey) (h : Hash) :
     LeafAll.Split.of_prefix (le_trans hi (by decide)) late⟩
 
 theorem signer_from_ports (sk : SecretKey) (msg : Message) (h : Hash) :
-    let s := initialState images2752 .sign (sk,msg)
+    let s := initialState legacy2752 .sign (sk,msg)
     ∃ u v i j, LeafAll.AtPorts .sign h (sk.extractLsb' 128 128) 0x1010 0x18d0 u ∧
-      LeafAll.Split .sign (sk,msg) h u 31165300 88986565 380723 ∧
+      LeafAll.SplitOn legacy2752 .sign (sk,msg) h u 31165300 88986565 380723 ∧
       FromPorts .sign h u v 31165300 88986565 i j ∧ i ≤ 31226696 ∧ j ≤ 89048402 ∧
-      LeafAll.Split .sign (sk,msg) h v i j 380726 ∧ Retained.Range h s v 0 389340 i := by
+      LeafAll.SplitOn legacy2752 .sign (sk,msg) h v i j 380726 ∧ Retained.Range h s v 0 389340 i := by
   obtain ⟨u,early,ports,start⟩ := LeafAll.signer_split sk msg h
   obtain ⟨t,v,i,j,late,hi,hj,_,tip,marks⟩ := signer_next_tip sk msg h
   obtain ⟨lt,le,path⟩ := between (d := 3) early late (by decide)

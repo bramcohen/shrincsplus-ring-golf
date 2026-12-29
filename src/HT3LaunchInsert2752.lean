@@ -91,7 +91,7 @@ theorem keygen_insert (sk : SecretKey) (h : Hash) :
   exact ⟨t,u,_,_,LeafAll.join front path,by omega,by omega,loaded,out⟩
 
 theorem signer_insert (sk : SecretKey) (msg : Message) (h : Hash) :
-    let s := initialState images2752 .sign (sk,msg)
+    let s := initialState legacy2752 .sign (sk,msg)
     ∃ t u i j, Runs .sign h s u i j 380726 ∧ i ≤ 31226639 ∧ j ≤ 89048345 ∧
       First sk h t ∧ FirstInsertion .sign h t u ∧ Retained.Range h s u 0 389340 i := by
   obtain ⟨t,i,j,front,hi,hj,loaded,marks⟩ := loaded_signer_retained sk msg h
