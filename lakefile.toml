@@ -6153,6 +6153,7 @@ globs = [
   "Uniform2752JoinJob",
   "Uniform2752JoinKept",
   "Uniform2752JoinLazyOpen",
+  "Uniform2752JoinLazyRecipe",
   "Uniform2752JoinLazyRow",
   "Uniform2752JoinLazySearch",
   "Uniform2752JoinLazyStop",
