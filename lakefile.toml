@@ -7500,6 +7500,7 @@ globs = [
   "Uniform2752ReaderPlaceLayers",
   "Uniform2752ReaderPlaceLive",
   "Uniform2752ReaderPlaceBlocks",
+  "Uniform2752ReaderPlaceCompose",
   "Uniform2752MaskClasses",
   "Uniform2752MaskFirstFacts",
   "Uniform2752MaskLayout",
