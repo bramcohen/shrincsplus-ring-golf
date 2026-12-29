@@ -1,4 +1,8 @@
-import SignLogCapRowBoot2752
+import SignLogCapFrame2752
+import SignLogCapProjection2752
+import SignLogOrders2752
+import SignOwnerOfferHash
+import SignUpperOfferHash
 import Alias29StartBase
 
 /-! See docs/reduction/SignLogCapPacket2752.md. -/

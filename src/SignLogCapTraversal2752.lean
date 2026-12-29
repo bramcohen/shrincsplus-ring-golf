@@ -1,6 +1,7 @@
 import SignLogCapStream2752
 import SignLogCapBucket2752
 import SignLogCapMeeting2752
+import SignLogCapOwnerHeap2752
 
 /-! See docs/reduction/SignLogCapTraversal2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.OfferWire

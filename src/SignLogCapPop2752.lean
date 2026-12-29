@@ -1,5 +1,8 @@
 import SignLogCapBucket2752
 import SignLogCapMeeting2752
+import SignLogPackPrefix2752
+import SignLogHeadCalls2752
+import SignLogSlice2752
 
 /-! See docs/reduction/SignLogCapPop2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket
