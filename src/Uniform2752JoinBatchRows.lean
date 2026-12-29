@@ -78,7 +78,8 @@ theorem copy_output {d : Nat} (out : TopBatch.Output s d xs)
     intro z lo up valid
     exact h z (by omega) (by omega) valid
 
-theorem Published.later (r : Published l j init s n xs) (step : Move l i s t)
+theorem Published.outside (r : Published l j init s n xs)
+    (step : JoinNode.Outside s t (base i) (start l i) (buffer l i+8*capacity l i))
     (lt : i < j) (hi : j < count l) : Published l j init t n xs := by
   have := count_le l
   have lo : 0xc0000 ≤ start l i := (list_span (lt.trans hi).le).1
@@ -87,10 +88,10 @@ theorem Published.later (r : Published l j init s n xs) (step : Move l i s t)
   have top := room hi
   have sep := separation lt hi
   have f : Band s t (base j) (base j+64) :=
-    step.outside.band (by unfold base;omega) (.inr (by unfold base;omega))
+    step.band (by unfold base;omega) (.inr (by unfold base;omega))
       (.inl (by unfold base;omega))
   have d : Band s t (buffer l j) (buffer l j+4*xs.length) :=
-    step.outside.band (by unfold buffer at *;omega) (.inr (by unfold buffer base at *;omega))
+    step.band (by unfold buffer at *;omega) (.inr (by unfold buffer base at *;omega))
       (.inr (by unfold buffer at *;omega))
   have eq : delivered t l j = delivered s l j := by
     rw [delivered,delivered,f _ (by omega) (by omega) ⟨by unfold base;omega,by unfold base;omega⟩]
@@ -101,6 +102,10 @@ theorem Published.later (r : Published l j init s n xs) (step : Move l i s t)
   · exact (f _ (by omega) (by omega) ⟨by unfold base;omega,by unfold base;omega⟩).trans r.lower
   · exact (f _ (by omega) (by omega) ⟨by unfold base;omega,by unfold base;omega⟩).trans r.upper
   · exact fun x hx => (r.ptr _ hx).mono eq.ge
+
+theorem Published.later (r : Published l j init s n xs) (step : Move l i s t)
+    (lt : i < j) (hi : j < count l) : Published l j init t n xs :=
+  r.outside step.outside lt hi
 
 theorem Finished.push (h : Finished l init i s) (lo : 2 ≤ i) (step : Move l i s t)
     (g : Graph l (delivered t l) t) (out : Published l i init t n xs) :

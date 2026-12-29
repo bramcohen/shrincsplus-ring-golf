@@ -47,15 +47,9 @@ theorem Appended.graph (a : Appended l i s t) (g : Graph l (bump (delivered s l)
   · subst j;exact a.added.symm
   · exact (a.same j (by omega) hi (by omega)).symm
 
-theorem Write.cursors (h : Write s t) (lo : 2 ≤ i) (hi : i < count l)
-    (cur : Focus s i) (row : RowFrame l i s) (a : Appended l i s t)
-    (c : Cursors l s) : Cursors l t := by
-  apply c.change hi a.patch
-  · intro j low high
-    by_cases eq : i = j
-    · subst j;rw [a.added];omega
-    · exact (a.same j (by omega) high eq).ge
-  intro kids
+theorem Write.keeps_cursor (h : Write s t) (hi : i < count l)
+    (cur : Focus s i) (row : RowFrame l i s) :
+    stepAt t i = stepAt s i ∧ cursorAt t i = cursorAt s i := by
   have := count_le l
   have first := (row.pointers cur hi).1
   have low : 0xc0000 ≤ start l i := (list_span hi.le).1
@@ -72,6 +66,18 @@ theorem Write.cursors (h : Write s t) (lo : 2 ≤ i) (hi : i < count l)
     rw [TopBatch.read,TopBatch.read,WordMem.getWord32_eq,WordMem.getWord32_eq,old]
   have step : stepAt t i = stepAt s i := same _ (by omega) (by omega)
   have ptr : cursorAt t i = cursorAt s i := same _ (by omega) (by omega)
+  exact ⟨step,ptr⟩
+
+theorem Write.cursors (h : Write s t) (lo : 2 ≤ i) (hi : i < count l)
+    (cur : Focus s i) (row : RowFrame l i s) (a : Appended l i s t)
+    (c : Cursors l s) : Cursors l t := by
+  apply c.change hi a.patch
+  · intro j low high
+    by_cases eq : i = j
+    · subst j;rw [a.added];omega
+    · exact (a.same j (by omega) high eq).ge
+  intro kids
+  obtain ⟨step,ptr⟩ := h.keeps_cursor hi cur row
   rw [drawsAt,parked,step,ptr]
   exact ⟨c.seen i (by omega) kids,c.saved i (by omega) kids⟩
 
