@@ -25,7 +25,7 @@ theorem earlyFold (μ q z : ℕ) (d : Fin 4) (big : Bool) (ds : List (Fin 4)) :
 theorem frontStack (μ q v : ℕ) (d : Fin 4) (big : Bool) :
     Shift.stackFees4 μ q d (LightMaskList.maskOf v) big =
       RetainFrontFields2752.fold q (Ordinary2754.cap q) μ big (slots v d) := by
-  rw [Shift.stackFees4, slots_eq, earlyFold]
+  rw [Shift.stackFees4, frontSlots_eq, earlyFold]
 
 theorem frontStrip (μ q v : ℕ) (d : Fin 4) (big far : Bool) (r : ℕ) (hr : r ≤ 512) :
     Shift.initialFees4 μ q d (LightMaskList.maskOf v) big far r =

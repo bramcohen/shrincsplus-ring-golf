@@ -34,7 +34,7 @@ theorem far_start (μ q z k : ℕ) (d : Fin 4) :
     norm_num [window_eq, RetainFrontFields2752.start, WarmCaps2752.start, Nat.shiftLeft_eq,
       Nat.mul_comm q 2]
 
-theorem slots_eq (v : ℕ) (d : Fin 4) :
+theorem frontSlots_eq (v : ℕ) (d : Fin 4) :
     Assignment.earlySlots (LightMaskList.maskOf v) d [0,1,2,3] =
       RetainFrontFields2752.slots v d := by
   unfold Assignment.earlySlots RetainFrontFields2752.slots
