@@ -19,7 +19,8 @@ pc, x4 and x7.
 Statement (`root_run`). For the HT3 blocks and the call code at `b`, from `At` at frame 1 with
 the root shapes, no twins elsewhere and any half `x`, the machine simulates
 `fillP 1 … (cap₂ + cap₃) x >>= pure ∘ decide1 ∘ Prod.snd` within `rootBound` steps, with a
-`Fair` cost and `RootOut`. `first_run` is the same for `firstPass T` from the initial half.
+`Fair` cost and `RootOut`. `first_priced` also bounds the block count of `firstPass T`
+from the initial half at 59,570. `first_run` projects out the original interface.
 -/
 
 namespace Alias29.U2752.Top.Mem
@@ -200,10 +201,8 @@ def RootOut (b : Word) (T : Leaves) (s t : MachineState) : Outcome → Prop
       u.getReg .x26 = twinWord (x.l.twins || x.r.twins) ∧
       t.getReg .x4 = u.getReg .x28 ∧ RegsPreserved [.x4, .x7] u t ∧ ∀ p, t.getMem p = u.getMem p
 
-def rootUnit : Nat :=
-  fillUnit rootShapes.1 rootShapes.2 (max (vcost rootShapes.1) (vcost rootShapes.2))
-
-def rootBound : Nat := (rootShapes.1.cap + rootShapes.2.cap + 3) * rootUnit + 6
+/-- Maximum first-pass price over the two root subtrees, plus the six-step exit. -/
+def rootBound : Nat := 2027799506
 
 theorem ctx_pc {m : MachineState} {T : Leaves} (p : Word) (h : Ctx m T) : Ctx (m.setPC p) T :=
   Ctx.keep (S := .tip 412) ⟨le_rfl, by decide⟩ h
@@ -222,22 +221,20 @@ theorem node_pc (m : MachineState) (p : Word) (r : Reg) :
     TopCall.node (m.setPC p) r = TopCall.node m r := by
   unfold TopCall.node; simp only [MachineState.getReg_setPC, MachineState.getMem_setPC]
 
-theorem root_run (c : HT3.Matched.Blocks im b) (rc : TopCall.Code im b) (T : Leaves)
+theorem root_priced (c : HT3.Matched.Blocks im b) (rc : TopCall.Code im b) (T : Leaves)
     {s : MachineState} {x : Half}
     (a : At (TopCombine.loc b 141) T 1 rootShapes.1 rootShapes.2 false s x) :
     SimRun im s (fillP 1 (nextP T rootShapes.1) (nextP T rootShapes.2)
         (rootShapes.1.cap + rootShapes.2.cap) x >>= fun y => pure (decide1 y.2)) rootBound
-      (fun t o c => RootOut b T s t o ∧ Fair c) := by
+      (fun t o c => RootOut b T s t o ∧ Fair c ∧ c.blocks ≤ 59570) := by
   have k := root_kids
-  have vl := visit_mono (visit c T _ k.wl root_nodes.1)
-    (le_max_left (vcost rootShapes.1) (vcost rootShapes.2))
-  have vr := visit_mono (visit c T _ k.wr root_nodes.2)
-    (le_max_right (vcost rootShapes.1) (vcost rootShapes.2))
+  have vl := visit_priced c T _ k.wl root_nodes.1
+  have vr := visit_priced c T _ k.wr root_nodes.2
   rw [← fillP_succ T 1 rootShapes.1 rootShapes.2 _ x (by unfold room; omega)]
   have fr := fill_run c.scan k vl vr a (f := rootShapes.1.cap + rootShapes.2.cap)
     (by unfold room; omega)
-  refine (SimRun.bind fr (P₂ := fun _ _ _ t o c => RootOut b T s t o ∧ Fair c) (m₂ := 6) ?_).conseq
-    (by unfold rootBound rootUnit; omega) ?_
+  refine (SimRun.bind fr (P₂ := fun _ _ _ t o c => RootOut b T s t o ∧ Fair c ∧ c.blocks = 0)
+    (m₂ := 6) ?_).conseq (rootV_tight x) ?_
   · rintro t ⟨yb, y⟩ c₁ ⟨h, -⟩ _
     have keep (p : Word) : (t.setPC p).getMem = t.getMem := rfl
     cases yb
@@ -250,7 +247,7 @@ theorem root_run (c : HT3.Matched.Blocks im b) (rc : TopCall.Code im b) (T : Lea
       refine (SimRun.of_steps_val _ run).conseq (by omega) ?_
       rintro u o cost ⟨rfl, rfl, rfl⟩ -
       refine ⟨⟨wpc, w7, t, h.ctx, h.regs, h.mem, h.left, h.right, ?_, w4, keepW, getMem_of_mem memW⟩,
-        fair_steps run⟩
+        fair_steps run, rfl⟩
       rw [h.twins]; cases y.l.twins <;> cases y.r.twins <;> rfl
     · obtain ⟨p, q', hq, tpc, t4, t17, t18, p1, p2, -⟩ := h.hit rfl
       dsimp only at hq p1 p2
@@ -277,7 +274,7 @@ theorem root_run (c : HT3.Matched.Blocks im b) (rc : TopCall.Code im b) (T : Lea
           by rw [w4, MachineState.getReg_setPC, hu, MachineState.getReg_setPC],
           fun r hr => by rw [keepW r hr, MachineState.getReg_setPC, hu, MachineState.getReg_setPC],
           fun p => by rw [getMem_of_mem memW p, MachineState.getMem_setPC, hu,
-            MachineState.getMem_setPC]⟩, fair_steps run⟩
+            MachineState.getMem_setPC]⟩, fair_steps run, rfl⟩
         rw [h.twins]; cases y.l.twins <;> cases y.r.twins <;> rfl
       · have tf : (y.l.twins || y.r.twins) = false := Bool.eq_false_iff.mpr tw
         have d : decide1 y = .picked (pick rootShapes.1 y.l p.1) (pick rootShapes.2 y.r p.2) := by
@@ -303,13 +300,31 @@ theorem root_run (c : HT3.Matched.Blocks im b) (rc : TopCall.Code im b) (T : Lea
         refine ⟨⟨ctx_pc _ h.ctx, regs_pc _ h.regs,
           fun p a b c => by rw [MachineState.getMem_setPC]; exact h.mem p a b c,
           rfl, fun ⟨_, h'⟩ => h' (by rw [MachineState.getReg_setPC]; exact x26), ?_, ?_, ?_⟩,
-          fair_steps off⟩
+          fair_steps off, rfl⟩
         · rw [MachineState.getReg_setPC, t17]; exact fits_slot (by decide) (by omega)
         · rw [MachineState.getReg_setPC, t18]; exact fits_slot (by decide) (by omega)
         · rw [TopCall.pair, node_pc, node_pc, node_slot t17 (nX.slots p.1 p1),
             node_slot t18 (nY.slots p.2 p2), pick_val, pick_val, eX, eY]
-  · rintro u o cost ⟨t, a', c₁, c₂, ⟨-, f1⟩, -, ⟨hh, f2⟩, -, e⟩ -
-    exact ⟨hh, by rw [e]; exact f1.add f2⟩
+  · rintro u o cost ⟨t, a', c₁, c₂, ⟨-, f1, hq, -⟩, -, ⟨hh, f2, zero⟩, -, e⟩ -
+    rw [e]
+    exact ⟨hh, f1.add f2, by simp only [ExecCost.add, zero, Nat.add_zero]; exact hq.trans (rootQ_le x)⟩
+
+theorem root_run (c : HT3.Matched.Blocks im b) (rc : TopCall.Code im b) (T : Leaves)
+    {s : MachineState} {x : Half}
+    (a : At (TopCombine.loc b 141) T 1 rootShapes.1 rootShapes.2 false s x) :
+    SimRun im s (fillP 1 (nextP T rootShapes.1) (nextP T rootShapes.2)
+        (rootShapes.1.cap + rootShapes.2.cap) x >>= fun y => pure (decide1 y.2)) rootBound
+      (fun t o c => RootOut b T s t o ∧ Fair c) :=
+  (root_priced c rc T a).conseq le_rfl (fun _ _ _ h _ => ⟨h.1, h.2.1⟩)
+
+/-- Both first-pass exits meet the same uniform step and block bounds. -/
+theorem first_priced (c : HT3.Matched.Blocks im b) (rc : TopCall.Code im b) (T : Leaves)
+    {s : MachineState}
+    (a : At (TopCombine.loc b 141) T 1 rootShapes.1 rootShapes.2 false s
+      ⟨St.init rootShapes.1, St.init rootShapes.2, 0, []⟩) :
+    SimRun im s (firstPass T) rootBound
+      (fun t o c => RootOut b T s t o ∧ Fair c ∧ c.blocks ≤ 59570) :=
+  root_priced c rc T a
 
 /-- `firstPass` from the initial half. -/
 theorem first_run (c : HT3.Matched.Blocks im b) (rc : TopCall.Code im b) (T : Leaves)
@@ -319,6 +334,8 @@ theorem first_run (c : HT3.Matched.Blocks im b) (rc : TopCall.Code im b) (T : Le
     SimRun im s (firstPass T) rootBound (fun t o c => RootOut b T s t o ∧ Fair c) :=
   root_run c rc T a
 
+#print axioms root_priced
+#print axioms first_priced
 #print axioms root_run
 #print axioms first_run
 

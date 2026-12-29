@@ -15,13 +15,14 @@ All sums below use these constants, independent of the answers or key.
 
 ## Spend the actual prefix in a bind
 
-The old [vcost](../../src/Top2752ScanNext.lean#L32-L35) reserves a whole
-child traversal on every draw. At the root that gives a step allowance
+The old recurrence reserved a whole child traversal on every draw.
+At the root that gave a step allowance
 of 60,979,695,945,695,117,797,292,835. A bound on the realized steps
 in its postcondition alone does not let `SimRun.conseq` reduce the
 required starting fuel.
 
-Use a variant of [SimRun0.bind](../../src/Alias29Sim.lean#L256-L280).
+[SimRun.bind_remaining](../../src/Top2752ScanBind.lean#L11) is a variant
+of [SimRun0.bind](../../src/Alias29Sim.lean#L256-L280).
 Given a total M, run the first part at m ≤ M. For every output satisfying
 its postcondition with actual cost a and a.steps ≤ m, allow the continuation
 to use a bound n depending on that output and a, with a.steps + n ≤ M.
@@ -46,6 +47,12 @@ a postcondition for every branch of a simulation.
 
 ## First pass
 
+[First-pass execution](../../src/Top2752ScanRoot.lean#L321) now proves the
+step and block bounds for every branch starting at the root seek. The
+[concrete keygen field](../../src/Top2752ScanFirst.lean#L69) carries them
+through to the picked or retry state. The whole-image estimate still
+depends on the other phases.
+
 A successful visit adds one entry at the visited node
 ([nextP_grows](../../src/Top2752ScanFuel.lean#L46-L49)).
 A failed child ends the entire fill immediately and that failure passes
@@ -61,7 +68,8 @@ Associate a step allowance V and a block allowance Q with the subtree.
   Write I = V(left)+V(right)+(d+1)U. Use
   V = I + r(U+J), Q = Q(left)+Q(right)+r.
 
-Prove by structural induction on the shape that a visit can run at V.
+[The visit proof](../../src/Top2752ScanNext.lean) runs at V by structural
+induction on the shape.
 On success require steps + V(new) ≤ V(old) and blocks + Q(new) ≤ Q(old).
 On failure require just steps ≤ V(old) and blocks ≤ Q(old).
 These inequalities refer to the entire visited subtree. The sibling
@@ -91,10 +99,11 @@ retaining the updated sum on success.
    ≤ 39+4X ≤ U. Thus if the child used a steps, the new I satisfies
    18+a+6+15+4X+I(new) ≤ I(old). Stop on a hit or recurse at zero
    cursor with I(new). The block inequality follows from the child's
-   postcondition. This is induction on d, with the final failed draw
-   covered by the +1. Use `fillP_succ` as in
-   [fill_run](../../src/Top2752ScanFill.lean#L296-L316) for the model
-   fuel boundary. At d = 0 a requested child must already be full.
+   postcondition. [The fill loop](../../src/Top2752ScanFill.lean#L206)
+   inducts on the model fuel f under d ≤ f. The final failed draw is
+   covered by the +1. The [join](../../src/Top2752ScanNext.lean#L217)
+   uses `fillP_succ` at the model fuel boundary. At d = 0 a requested
+   child must already be full.
 3. After a successful fill, `pair_step` costs at most J and appends one
    entry at the join. The one unit of r spent here pays U for general
    entry, J for insertion and one block. This restores V and Q for
@@ -102,12 +111,20 @@ retaining the updated sum on success.
 
 At the root use general entry with initially empty children and add
 six steps for the decision, including the transition into retry
-([root_run](../../src/Top2752ScanRoot.lean#L225-L251)). There is no
+([root_priced](../../src/Top2752ScanRoot.lean#L224)). There is no
 root insertion. This gives
 
     mP = 412·111·6 + Σ(j=2..411) [(X+c+2)U + cJ] + (X₁+2)U₁ + 6
        = 274,392 + 1,201,504,852 + 826,217,478 = 2,027,996,722
     BP = Σ(j=2..823) C(j) = 59,570,    XP = 4 mP.
+
+This sum leaves one spare U per nonroot join. In the
+[Lean recurrence](../../src/Top2752ScanFuelPrice.lean), the idle allowance I includes
+U and each available parent slot pays U + J. Thus the internal contribution
+is (X+c+1)U + cJ at capacity. Summing the spare U over frames 2 through
+411 gives 197,216 steps. The proved `rootBound` is **2,027,799,506**
+with the same 59,570 blocks. The larger mP above remains valid for the
+uniform budget and the replay script.
 
 The maximum is an upper bound for either outcome. The picked branch
 is already terminal by [picked_field](../../src/Top2752ScanFirst.lean#L77-L83).
