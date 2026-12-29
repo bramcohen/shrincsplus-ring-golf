@@ -64,3 +64,16 @@ at its successor. At a HASH, append the answered step and use the
 hypothesis for the current packet. Mapping the cost changes no queries.
 Thus packet membership is needed only at a reachable valid HASH site,
 with no bound on the number of sites required in the induction.
+
+## Direct consumer
+
+The flag and carry equations use no table or frame hypothesis. Project
+the first component of the tree result for the flag. Project the
+selected output for the carry, using the additional equality of the
+selected leaf. These give the five equations and the definitional visit
+equality separately. For an all-answers query bound, assume the same
+predicate on each raw representative run and the owner run at the fixed
+place, for every incoming target. Induct on the oracle program to pass
+the predicate through the answer recorder. Leaf selection and composition
+then preserve it by bind. This applies both to message tags and to the
+condition that every classified row address belongs to the current place.
