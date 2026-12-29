@@ -64,7 +64,7 @@ theorem screened (l : Layer) (atPC : entry.pc = entryPC l) :
       Restored entry t ∧ t.pc = if passed l (digits entry) then maskPC l + 8 else refusePC l := by
   obtain ⟨s,a,keep,ptr,last⟩ := countScreen z l atPC
   unfold screeningCost
-  by_cases few : countBelow l (digits entry) (size l) < size l - 2
+  by_cases few : countBelow l (digits entry) (UpperScreen.size l) < UpperScreen.size l - 2
   · rw [if_pos few] at last
     have bad : ¬passed l (digits entry) := fun h => (not_lt.mpr h.1) few
     rw [if_pos few,if_neg bad]

@@ -49,20 +49,20 @@ theorem lastCount {n c : Nat} (pc : s.pc = checkPC l)
   · rw [pc]; cases l <;> decide +kernel
 
 private structure Cur (l : Layer) (entry : MachineState) (i : Nat) (s : MachineState) : Prop where
-  pc : s.pc = if i < size l then countPC l else checkPC l
+  pc : s.pc = if i < UpperScreen.size l then countPC l else checkPC l
   ptr : s.getReg .x13 = word (0x42000+8*i)
   acc : s.getReg .x14 = word (countBelow l (digits entry) i)
   bound : s.getReg .x15 = word (top l)
-  left : s.getReg .x16 = word (size l-i)
+  left : s.getReg .x16 = word (UpperScreen.size l-i)
   saved : Restored entry s
 
-private theorem step (cur : Cur l entry i s) (hi : i < size l) :
+private theorem step (cur : Cur l entry i s) (hi : i < UpperScreen.size l) :
     ∃ t, Travel z s (turnCost l) (turnCost l) t ∧ Cur l entry (i+1) t := by
   have len := size_le l
-  have dec : word (size l-i) + 18446744073709551615 = word (size l-(i+1)) := by
-    rw [show size l-i = size l-(i+1)+1 by omega,add_word,BitVec.add_assoc]
+  have dec : word (UpperScreen.size l-i) + 18446744073709551615 = word (UpperScreen.size l-(i+1)) := by
+    rw [show UpperScreen.size l-i = UpperScreen.size l-(i+1)+1 by omega,add_word,BitVec.add_assoc]
     exact BitVec.add_zero _
-  have eq : word (size l-(i+1)) = 0 ↔ size l ≤ i+1 := by
+  have eq : word (UpperScreen.size l-(i+1)) = 0 ↔ UpperScreen.size l ≤ i+1 := by
     rw [BitVec.toNat_eq,nat_word (by omega),show (0 : Word).toNat = 0 from rfl]
     omega
   have ok : accessValid (s.getReg .x13) 8 = true := by
@@ -90,7 +90,7 @@ private theorem step (cur : Cur l entry i s) (hi : i < size l) :
     split <;> rfl
   · rw [out.left,cur.left,dec]
 
-private theorem walk (l : Layer) (pc : entry.pc = entryPC l) (n : Nat) (hn : n ≤ size l) :
+private theorem walk (l : Layer) (pc : entry.pc = entryPC l) (n : Nat) (hn : n ≤ UpperScreen.size l) :
     ∃ t, Travel z entry (5+turnCost l*n) (5+turnCost l*n) t ∧ Cur l entry n t := by
   induction n with
   | zero =>
@@ -105,14 +105,14 @@ private theorem walk (l : Layer) (pc : entry.pc = entryPC l) (n : Nat) (hn : n �
 theorem countScreen (l : Layer) (pc : entry.pc = entryPC l) :
     ∃ t, Travel z entry (startCost l) (startCost l) t ∧ Restored entry t ∧
       t.getReg .x13 = word (0x420a8+8*extra l) ∧
-      t.pc = if countBelow l (digits entry) (size l) < size l - 2 then refusePC l else resetPC l := by
-  obtain ⟨s,r,cur⟩ := walk z l pc (size l) le_rfl
+      t.pc = if countBelow l (digits entry) (UpperScreen.size l) < UpperScreen.size l - 2 then refusePC l else resetPC l := by
+  obtain ⟨s,r,cur⟩ := walk z l pc (UpperScreen.size l) le_rfl
   obtain ⟨t,q,keep,here⟩ := checkCount l (cur.pc.trans (if_neg (Nat.lt_irrefl _)))
   have q := lastCount z (cur.pc.trans (if_neg (Nat.lt_irrefl _))) q le_rfl
   refine ⟨_,r.trans q,⟨keep.link.trans cur.saved.link,keep.base.trans cur.saved.base,
     fun a => (keep.mem a).trans (cur.saved.mem a)⟩,?_,?_⟩
-  · rw [keep.ptr,cur.ptr,show 0x42000+8*size l = 0x420a8+8*extra l by unfold size; omega]
-  · have := count_le l (digits entry) (size l)
+  · rw [keep.ptr,cur.ptr,show 0x42000+8*UpperScreen.size l = 0x420a8+8*extra l by unfold UpperScreen.size; omega]
+  · have := count_le l (digits entry) (UpperScreen.size l)
     have len := size_le l
     rw [here,cur.acc,nat_word (by omega)]
 

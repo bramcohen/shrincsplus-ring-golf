@@ -33,6 +33,8 @@ theorem halves_run : Halves z := by
     hs valid small low high aligned h pc r p dst len ret
   have here : CodeAt SignerLog.image 0x20b0 HalfDecode.code :=
     CodeAt.of_take (by decide) (by decide) (by decide) rfl
-  exact ⟨t,_,_,fromSlice z here (by decide) (by decide) steps,le_rfl,rest⟩
+  exact ⟨t,_,_,fromSlice z here (by
+    intro w stopped
+    rcases stopped with e|e|e <;> rw [e] <;> cases z <;> decide) steps,le_rfl,rest⟩
 
 end Alias29.U2752.SignerLog.Scan.OfferPath
