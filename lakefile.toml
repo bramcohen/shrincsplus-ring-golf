@@ -2707,6 +2707,7 @@ globs = [
   "HT3LiveFourthSeekFinish",
   "HT3LiveFourthSeekMode",
   "HT3LiveFourthSeekRetained",
+  "HT3LiveFourthSeekSignerCycleLimit",
   "HT3LiveFourthSeekStart",
   "HT3LiveFourthSeekStep",
   "HT3LiveFourthSiblingFinish",
