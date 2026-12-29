@@ -94,16 +94,19 @@ theorem hdr_tag (t k layer i1 i2 : ℕ) (ht : t < 256) :
   rw [BitVec.toNat_ofNat, Nat.mod_mod_of_dvd _ (by norm_num : 256 ∣ 2 ^ 64)]
   omega
 
+/-- A coefficient request is a PRF query. -/
+theorem classify_prf (b : Bool) (layer word1 idx1 idx2 : ℕ) (sd : BitVec 128) :
+    classifyQuery (wirePrf b layer word1 idx1 idx2 sd) = .prf := by
+  have ht := hdr_tag TAG_PRF (if b then 1 else 0) layer idx1 idx2 (by decide)
+  unfold wirePrf
+  rw [classify_mk _ (by simp only [if_true]; intro e; rw [e] at ht; exact absurd ht (by decide))]
+  simp only [if_true]
+  exact classifyWords_prf _ _ ht
+
 theorem cls_prf (b : Bool) (layer word1 idx1 idx2 : ℕ) (sd : BitVec 128) :
     cls (wirePrf b layer word1 idx1 idx2 sd) = none := by
-  have ht := hdr_tag TAG_PRF (if b then 1 else 0) layer idx1 idx2 (by decide)
-  have hk : classifyQuery (wirePrf b layer word1 idx1 idx2 sd) = .prf := by
-    unfold wirePrf
-    rw [classify_mk _ (by simp only [if_true]; intro e; rw [e] at ht; exact absurd ht (by decide))]
-    simp only [if_true]
-    exact classifyWords_prf _ _ ht
   unfold cls
-  rw [hk]
+  rw [classify_prf]
   rfl
 
 /-! ### The leaf walk asks its chain steps in class order -/
