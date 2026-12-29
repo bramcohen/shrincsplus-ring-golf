@@ -394,3 +394,27 @@ comparison limbs agree. The calling jump and parent load change only
 control and x1 and x9. Carry the two tables through those instructions
 by unchanged memory. Match both returns and extend the common table
 only on success. END advances later, after the return.
+
+The scan preserves both complete bucket tables as well as the
+currently selected suffix. For a head or link address at least
+0x104000 the aligned word is still above 0x101058. Its pointer
+therefore survives the cursor store. Induction on each chain keeps
+the same links, members and terminal. Frame START, LIMIT and MOD
+are also unchanged, since their aligned words are at offsets 0 and
+8 and the cursor write is at offset 24 of the root.
+
+### Scope of the owner comparison
+
+| Result | Assumptions still supplied by the caller |
+| --- | --- |
+| `ComparedSearch.initial`, `InitialPair.buckets` | Two executions at search entry from the charged ring comparison |
+| `table_step` | Two child dispatch states, room at END, zero pending links, common bucket table, live members and equal candidate limbs |
+| `first_scan` | An occupied supplier with its stored tag, empty cursor, common opposite table with live members |
+| `resume_scan` | A common occupied suffix at the saved link, and both scan entries |
+| `Buckets.off` | A write confined to the root cursor word and valid member addresses |
+
+The local call results include the jump to the shared routine and stop
+at the return address. The surrounding search must still supply the
+child computation, move END on a save, and preserve the suspended
+search across a continuing callback. The local cycle bounds alone do
+not establish the total search budget.

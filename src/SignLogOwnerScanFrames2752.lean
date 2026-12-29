@@ -22,7 +22,7 @@ theorem off_store {w : BitVec 32} (root : s.getReg .x4 = 0x101040)
   intro x ne
   have eq : u.getMem x = (t.setWord32 (cur s) w).getMem x := congrFun mem x
   rw [eq,WordMem.setWord32_eq,cur,root]
-  exact MachineState.getMem_setMem_ne (by intro e; apply ne; first | exact e | exact e.symm)
+  exact MachineState.getMem_setMem_ne (by intro e; exact ne e)
 
 theorem Scanned.off (run : Scanned s t u v xs) (root : s.getReg .x4 = 0x101040) :
     OffCursor s u ∧ OffCursor t v := by
