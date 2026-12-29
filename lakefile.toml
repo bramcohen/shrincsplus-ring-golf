@@ -4933,6 +4933,7 @@ globs = [
   "Top2752InitialSeek",
   "Top2752KeygenEvidence",
   "Top2752KeygenTie",
+  "Top2752KeygenTieFull",
   "Top2752LeafWalk",
   "Top2752Leaves",
   "Top2752Narrow",
