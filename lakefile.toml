@@ -4453,6 +4453,7 @@ globs = [
   "SignLogTransport2752",
   "SignLogTreeClear",
   "SignLogTreeLeafCode",
+  "SignLogTreeStart",
   "SignLogWrite2752",
   "SignLookupTable",
   "SignLoopTermination",
