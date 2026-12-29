@@ -4193,6 +4193,7 @@ globs = [
   "SignLogRoute2752",
   "SignLogRun2752",
   "SignLogSaltFrame2752",
+  "SignLogSaltHistory2752",
   "SignLogSaltParse2752",
   "SignLogSaltTarget2752",
   "SignLogScan2752",
