@@ -21,7 +21,7 @@ theorem TopTravel.buffers {sk : SecretKey} {m : Message} {h : Hash}
   have span := (top.front_full room).2.1
   have same : tailEntry sk m = initialState images2752 .sign (sk,m) := initial_sign_eq _
   rw [same] at span
-  exact startup_buffers (sk,m) span sa target pick
+  exact startup_buffers (sk,m) (fun x lo hi => span x (by omega) hi) sa target pick
 
 #print axioms TopTravel.buffers
 end Alias29.U2752.SignerLog.Scan.TargetStages
