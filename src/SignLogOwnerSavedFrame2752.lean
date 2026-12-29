@@ -32,7 +32,7 @@ theorem write_end (hi : j < 128) (mem : t.mem = (s.setWord32 (framePtr j+4) w).m
     congrFun mem a
   refine ⟨hi,?_,?_,?_⟩
   · rw [TopSeek.first,TopSeek.first,read,WordMem.setWord32_eq,base,half,
-      MachineState.getMem_setMem_eq,(WordMem.extractWord32_replaceWord32_other _ _).1]
+      MachineState.getMem_setMem_eq,(WordMem.extractWord32_replaceWord32_other _ _).2]
   · have last : t.getWord32 (framePtr j+4) = w := by
       have eq : t.getWord32 (framePtr j+4) =
           (s.setWord32 (framePtr j+4) w).getWord32 (framePtr j+4) := by
