@@ -58,7 +58,7 @@ def walk(records, low, high, credit):
 def check(src):
     cap = src / 'SignLogCode2752.lean'
     if cap.exists():
-        read = runpy.run_path(str(src.parent/'docs/reduction/scripts/SignLogBootTop2752.py'))['code']
+        read = runpy.run_path(str(src.parent/'docs/reduction/scripts/SignLogHeadClear2752.py'))['read']
         code = read(cap.read_text())
         j = (0x3c78 - 4096)//4
         assert code[j:j+len(WORDS)] == WORDS
