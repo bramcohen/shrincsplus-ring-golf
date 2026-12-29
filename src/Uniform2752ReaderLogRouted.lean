@@ -157,22 +157,22 @@ def routedReader (low : 380724 ≤ Q) (hi : Q-2 ≤ 2^127)
         Pr[= y | atomLaw (Q-2) (gameAt (productFail (L2752 D) (W2752 Ut Us Ub Uo)) T Q (slots T a Q (assigned T L) b) hu b)
           (optionsAt (productFail (L2752 D) (W2752 Ut Us Ub Uo)) T Q (slots T a Q (assigned T L) b) b)])
     (path :
-      let y := fun w j c => RoutedLeaf.pay (productFail (L2752 D) (W2752 Ut Us Ub Uo)) T a Q L hu
+      let paymentAt := fun w j c => RoutedLeaf.pay (productFail (L2752 D) (W2752 Ut Us Ub Uo)) T a Q L hu
         (keep w) (tag w j c) (obs w j c)
       (∑ ω, ∑ l, ∑ u, destination a Q D lost C y ω l u) ≤
         (Fintype.card {ω : Copies C // ¬ keep ω.1} : ℚ) * (2^128 * 2^128) +
-        (∑ ω, ∑ l, ∑ u, ((liftPair C y ω l u).fee + ind (liftPair C y ω l u).event)) +
+        (∑ ω, ∑ l, ∑ u, ((liftPair C paymentAt ω l u).fee + ind (liftPair C paymentAt ω l u).event)) +
         ((Fintype.card (Copies C) : ℚ) * (2^128 * 2^128)) *
           (1/2^1500 + 3115008 * 2^40 * floorQ *
             lostMass (productFail (L2752 D) (W2752 Ut Us Ub Uo)) T) +
         ((Fintype.card (Copies C) : ℚ) * (2^128 * 2^128)) * (6 * (Q-6 : ℕ) * floorQ^2)) :
     LogReader a Q := by
   let F := productFail (L2752 D) (W2752 Ut Us Ub Uo)
-  let y := fun w j c => RoutedLeaf.pay F T a Q L hu (keep w) (tag w j c) (obs w j c)
+  let paymentAt := fun w j c => RoutedLeaf.pay F T a Q L hu (keep w) (tag w j c) (obs w j c)
   refine completedReader a Q D Ut Us Ub Uo low hi domain ft fs fb fo rows T rep hu full
     (assigned T L) σ lost C x y h law coverLost covers key tail keep stable
-    (fun w j c => (y w j c).fee) (fun w j c => (y w j c).event) tag obs
-    (fun w j c => (y w j c).nn) ?_ present (fun b => (L b).proposedBy)
+    (fun w j c => (paymentAt w j c).fee) (fun w j c => (paymentAt w j c).event) tag obs
+    (fun w j c => (paymentAt w j c).nn) ?_ present (fun b => (L b).proposedBy)
     (fun _ => rfl) ?_ ?_ path
   · exact fun w j c off => Payment.off off (tag w j c) (atTag F T a Q L hu (obs w j c))
   · exact fun b₀ b w j c hk hit => RoutedLeaf.checks F T a Q L hu b₀ b (obs w j c) hk hit
