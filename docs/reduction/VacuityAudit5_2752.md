@@ -19,7 +19,7 @@ audited declaration is checked for:
 | # | Declarations | Files and commit | Verdict |
 |---|---|---|---|
 | 1 | `InteriorFold.Bands.Port.jointPairs`, `affinePairs`, `rowKernel`, `rowEval`, `pairBound`, `pairTotal`, `covered` | `src/Uniform2752InteriorBandPort.lean`, `src/Uniform2752InteriorBandPairs.lean`, `src/Uniform2752InteriorBandPairRows_q4.lean`–`q28.lean` (`bramcohen/bandport-j1`, `b7d61b2f0e2c4a8421eef3c3f05438c451df26a5`) | **PASS** |
-| 2 | `LargePort.heavy_of_pointwise` (`Pointwise.sweep`, `first`, `middle`, `finalDate`) | `src/Uniform2752LargeDirect.lean` and supporting `src/Uniform2752Large*` modules (`bramcohen/w2-large-projections`, `a7148501e752e067a7dd5bb3cebaac6f28ccb565`) | **PASS** *(with one H3 table-routing note on 4 of 408 triples)* |
+| 2 | `LargePort.heavy_of_pointwise` (`Pointwise.sweep`, `first`, `middle`, `finalDate`) | `src/Uniform2752LargeDirect.lean` and supporting `src/Uniform2752Large*` modules (a worker branch, `a7148501e752e067a7dd5bb3cebaac6f28ccb565`) | **PASS** *(with one H3 table-routing note on 4 of 408 triples)* |
 
 ---
 
@@ -214,7 +214,7 @@ discharges the two numerical hypotheses unconditionally:
 
 ---
 
-## 2. Pointwise large-load heavy bill (`bramcohen/w2-large-projections`, `a7148501e752e067a7dd5bb3cebaac6f28ccb565`)
+## 2. Pointwise large-load heavy bill (a worker branch, `a7148501e752e067a7dd5bb3cebaac6f28ccb565`)
 
 `LargePort.heavy_of_pointwise` lives in `src/Uniform2752LargeDirect.lean:69` in
 namespace `Short2755.Primary.RootGame.Alias29.Reentry.LargePort`, building on
