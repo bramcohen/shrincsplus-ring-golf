@@ -32,10 +32,10 @@ theorem fastSound (D : Books) (i : Fin 3) (q e t : ℕ) (hq : q ≤ 28) :
   let W := prescribed D u q e t
   let xs := RetainBatch2752.replay (fastPlan (config D i q e t)) b.val
   change RetainBatch2752.value (observe (ordinaryStep u b.val q F)) xs +
-    ingress D i q e t b F ≤ RetainBatch2752.value (RetainPacked2752.priceAt (packedPrice F))
+    ingress D i q e t b F ≤ RetainBatch2752.value (RetainPacked2752.priceAt (Sweep.packedPrice F))
       (RetainPacked2752.merged u b.val q xs
         (RetainPacked2752.youngList u b.val q (fun w => W (b.val-1) (markAt w))))
-  rw [merged_eq u b.val q (packedPrice F) hu (by omega) hq,
+  rw [merged_eq u b.val q (Sweep.packedPrice F) hu (by omega) hq,
       ordinary_eq, youngList_eq u b.val q (W (b.val-1))]
   exact le_of_eq (congrArg (RetainBatch2752.value (observe (ordinaryStep u b.val q F)) xs + ·)
     (supply_eq D i q e t b F).symm)
