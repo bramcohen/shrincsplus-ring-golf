@@ -1,4 +1,4 @@
-"""Write the numerical modules for the 42 mixed and 12 scalar D1 keys.
+"""Write the numerical modules for the 44 mixed and 12 scalar D1 keys.
 
 Pass the output directory as the sole argument. Module names are printed
 in dependency order. Each proposed integer is checked by the Lean kernel.
@@ -55,6 +55,8 @@ MIXED = """\
 4 0 8 9 87819196529432352115763582427575107
 4 0 16 7 1177937173917393600811028474868833064
 4 0 12 7 221985788376468493756942892720755515
+1 2 3 7 1713202902902448196121220464
+2 2 3 7 29439512654049535485812631592
 """
 
 # Use the original joint220 precisions. A lane at age one also supplies
@@ -127,7 +129,7 @@ def write_book(out):
         length, age, cap, price, expected = map(int, row.split())
         key = f"D1Mixed{length}M{age}C{cap}P{price}"
         write(key, mixed(key, length, age, cap, price, expected))
-    if len(modules) != 42 or sum(len(x[3]) for x in SCALAR) != 12:
+    if len(modules) != 44 or sum(len(x[3]) for x in SCALAR) != 12:
         raise ValueError("unexpected D1 key count")
     for length, price, bits, caps in SCALAR:
         key = f"D1Plain{length}P{price}"

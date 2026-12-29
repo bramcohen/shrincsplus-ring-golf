@@ -68,6 +68,15 @@ theorem reject' (pc : s.pc = 0x136c) :
   obtain ⟨run, last⟩ := reject_steps pc
   exact .steps run (.closed (.stop last rfl))
 
+/-- The shared reject returns failure in exactly three cycles and issues no HASH. -/
+theorem failure' (pc : s.pc = 0x136c) (h : Hash) (fuel : Nat) :
+    evalWithAnswerFn h (Riscv.execute im (fuel+3) s) =
+      ⟨.failure, halt s, 3, 0⟩ := by
+  obtain ⟨run, last⟩ := reject_steps pc
+  rw [show fuel+3 = fuel+1+2 from rfl, run.execute, evalWithAnswerFn_map,
+    execute_halt fuel last rfl]
+  rfl
+
 /-- `Live` with the log invariant of the failed history. -/
 def Live' (entry : MachineState) (h : Hash) (mark : Mark) (inv : Invariant)
     (n k : Nat) (st : St) (s : MachineState) : Prop :=
@@ -141,6 +150,7 @@ theorem step' (l' : Live' entry h mark inv (n+1) (k+1) st s) (loaded : Loop.Load
 
 #print axioms segment'
 #print axioms reject'
+#print axioms failure'
 #print axioms step'
 
 end Alias29.U2752.SignerLog.Scan
