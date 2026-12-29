@@ -2820,6 +2820,7 @@ globs = [
   "HT3LiveUpperUntouchedSixteen",
   "HT3LiveUpperUntouchedSixtyFive24",
   "HT3LiveUpperUntouchedThirtyUp130",
+  "HT3LiveUpperUntouchedThirtyUp260",
   "HT3LiveUpperUntouchedZero",
   "HT3LiveWaiting128CountOne",
   "HT3LiveWaiting128StartAligned",
