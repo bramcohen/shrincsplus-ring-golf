@@ -32,8 +32,8 @@ private theorem inc {m : Micro} (ok : plain m) (step : m.exec s = some t) :
 
 inductive Quiet (im : Image) (cut : MachineState → Prop) :
     MachineState → MachineState → ℕ → Prop where
-  | refl {s} : Quiet im cut s s 0
-  | step {s u t n i} : ¬ cut s → fetch im s = some i → ordinaryStep s i = some u →
+  | refl {s : MachineState} : Quiet im cut s s 0
+  | step {s u t : MachineState} {n : Nat} {i : Instruction} : ¬ cut s → fetch im s = some i → ordinaryStep s i = some u →
       Quiet im cut u t n → Quiet im cut s t (n+1)
 
 theorem Quiet.sound {cut : MachineState → Prop} (h : Hash) (q : Quiet image cut s t n) :
