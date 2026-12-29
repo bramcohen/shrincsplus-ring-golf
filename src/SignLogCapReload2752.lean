@@ -132,4 +132,41 @@ theorem reload (h : Hash) (pc : s.pc = z.seek) (rootEq : s.getReg .x4 = s.getReg
   · rw [row.drawPtr,current,startAt,displacement,kids.drawn,kids.step]
     simp only [TopSeek.first,MachineState.getMem,kids.mem]
 
+
+def raised (s : MachineState) := s.setReg .x4 (field s 20)
+
+theorem fresh (h : Hash) (pc : s.pc = loc z.seek 18)
+    (child : Span (s.getReg .x4) 64) (par : Span (field s 20) 64)
+    (sibling : Span (s.getReg .x4 ^^^ 64) 64) (lazy : s.getReg .x7 = 0)
+    (drawn : s.getReg .x4 = draw (raised s))
+    (opposite : s.getReg .x4 ^^^ 64 = other (raised s)) :
+    ∃ t, Prefix image h z.cut s t 15 ∧ t.pc = z.callPC ∧ Reload (raised s) t := by
+  let a := out z.seek 18 TopSeek.parent.res s
+  have lead : Steps (block z) s 6 6 a := runAt z TopSeek.parent rfl (by decide)
+    (by intro v; cases v with
+        | lower l => cases l <;> rfl
+        | owner l => cases l <;> rfl) pc (by
+    simp only [Result.obligs, TopSeek.parent.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]
+    exact ⟨sibling.1,sibling.load 0 (by decide) (by decide),
+      par.1,par.load 24 (by decide) (by decide),child.1,child.load 20 (by decide) (by decide)⟩)
+  have mid : a.pc = loc z.seek 24 := TopSeek.dest (x := 0x1018) rfl (by decide)
+  have pre : Kept (raised s) s := by
+    refine ⟨?_,rfl⟩
+    intro reg hr
+    cases reg <;> first | rfl | exact absurd hr (by decide)
+  have keep : Kept s a := kept rfl rfl
+  have old := pre.trans keep
+  have node : a.getReg .x4 = (raised s).getReg .x4 := rfl
+  have drawEq : a.getReg .x9 = draw (raised s) := drawn
+  have otherEq : a.getReg .x8 = other (raised s) := opposite
+  have stepEq : a.getReg .x13 = field (raised s) 24 := rfl
+  have sideEq : a.getReg .x14 = side (field (raised s) 24) := rfl
+  obtain ⟨t,run,atCall,row⟩ := range_run z mid ((keep.regs .x7 (by decide)).trans lazy)
+    sibling child
+  refine ⟨t,((slice_run (installed z) (free z) (lead.trans run)).2.sound h).1,
+    atCall,old.trans row.toRow.toKept,row.frame.trans node,row.other.trans otherEq,
+    row.draw.trans drawEq,row.step.trans stepEq,row.side.trans sideEq,?_⟩
+  rw [row.drawPtr,current,startAt,displacement,drawEq,stepEq]
+  simp only [TopSeek.first,MachineState.getMem,old.mem]
+
 end Alias29.U2752.LogHeads.Bucket.Site
