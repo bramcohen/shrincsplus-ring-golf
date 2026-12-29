@@ -1,4 +1,5 @@
 import SignLogStageReach2752
+import SignLogJointTail2752
 import SignLogTargetDomain2752
 import SignLogRowRegions2752
 import SignStartupGuard

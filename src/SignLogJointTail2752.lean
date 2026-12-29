@@ -1,5 +1,4 @@
 import SignLogWeightedRates2752
-import SignLogImage2752
 
 /-! SignLogWeighted2752. The eligibility probability is kept as a factor
 until the final numerical bound. Both runs use the same hash. -/
