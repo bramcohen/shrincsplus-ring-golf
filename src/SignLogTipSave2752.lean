@@ -75,7 +75,7 @@ theorem first_save (h : Hash) (f : LogHeap.First l u v) :
         (LowerFrames.Packet.query l u :: extraCalls l (replied l h u v)
           (h (LowerFrames.Packet.query l u))) ∧
       k ≤ 23 ∧ Tip.Landed h l u v t ∧
-      Tip.SavedAt l (addr (cut l)) (headSlot l) (Tip.firstAnswer l h u) t z ∧
+      Tip.SavedAt l (addr (LowerFrames.cut l)) (headSlot l) (Tip.firstAnswer l h u) t z ∧
       LowerFrame v z := by
   obtain ⟨pre,trace,_⟩ := packet_run h f
   obtain ⟨t,reply,qs,landed⟩ := land h f

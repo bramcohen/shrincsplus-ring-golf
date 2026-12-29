@@ -53,13 +53,13 @@ def parentMod (l : Layer) : Nat := LowerFrames.choose l 16 1 8
 
 theorem MatchedPair.heap_at (a : MatchedPair h l u s t z v y x m)
     (q : Word) (lo : 0x92000 ≤ q.toNat) (hi : q.toNat < 0xc0000)
-    (left : q ≠ addr (cut l)) (right : q ≠ siblingPtr l) (par : q ≠ parentPtr l + 24) :
+    (left : q ≠ addr (LowerFrames.cut l)) (right : q ≠ siblingPtr l) (par : q ≠ parentPtr l + 24) :
     m.getMem q = s.getMem q :=
   (a.mem q par right (.inl (lt_of_lt_of_le hi (right_span l).1))).trans
     (a.toDrawnPair.heap q lo hi left par)
 
 theorem MatchedPair.empty (a : MatchedPair h l u s t z v y x m) :
-    EmptyFrame l (cut l / 2) m := by
+    EmptyFrame l (LowerFrames.cut l / 2) m := by
   apply emptyFrame a.init (by cases l <;> decide) (by cases l <;> decide)
     a.ordered.frame (by cases l <;> rfl)
   rintro _ (rfl|rfl|rfl) <;> apply a.heap_at <;> cases l <;> decide
@@ -86,7 +86,7 @@ theorem MatchedPair.parent (a : MatchedPair h l u s t z v y x m) :
   · rw [a.ordered.frame]
     cases l <;> decide
   · rw [a.empty.dest]
-    have hi := (LogHeap.list_span (l := l) (j := cut l/2) (by cases l <;> decide)).2.1
+    have hi := (LogHeap.list_span (l := l) (j := LowerFrames.cut l/2) (by cases l <;> decide)).2.1
     omega
 
 end Alias29.U2752.SignerLog.Scan.PathWindow

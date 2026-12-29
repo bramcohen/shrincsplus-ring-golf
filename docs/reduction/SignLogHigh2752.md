@@ -32,3 +32,28 @@ only at this reached entry. Prefixing the existing 389 and 5833 step
 links gives the same 6222 step overhead per paid visit. On a miss with
 another paid slot, the retry proof must reestablish the strengthened
 projection. The same outer budget then proves the actual cover.
+
+## Retention of the two seed words
+
+### Approach
+
+Carry the two entry words at addresses 16 and 24 as a separate
+conjunct on the same outside-memory projection. Keep the ordinary
+startup coverage statement intact. Require these words explicitly
+from the top tree when constructing the stronger live state.
+
+### Estimate
+
+Both addresses are below 32. Copy, split, counts and narrowing
+preserve this range. The seed calculation preserves words below
+4096 except for two higher addresses. The first resume also
+preserves words below 4096. No additional steps are needed.
+
+### Proof
+
+StartupWord omits these two addresses. Strengthen the copy-to-count
+frame independently, then compose its low range with the supplied
+top return equality. Apply the three remaining frames in order.
+The resulting equality at first scan is exactly the extra conjunct.
+Later projection-preserving transitions transport it with the data
+and saved path.

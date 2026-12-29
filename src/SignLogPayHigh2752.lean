@@ -51,19 +51,20 @@ theorem RequestPaths.paid (rest : RequestPaths (tailEntry sk m) h mark tree v b)
 theorem actual_of_requests (room : Room a b)
     (work : ∀ (h : Hash) (p : Node × Node), evalWithAnswerFn h (root scanFull sk) = some p →
       TopReturn sk m h (Signer.TopTokens.mark p) a ∧
+      SeedWords (tailEntry sk m) (topRun sk m h).1 ∧
       (∀ q ∈ calls h (startup sk m), common q) ∧
       RequestPaths (tailEntry sk m) h (Signer.TopTokens.mark p) (topRun sk m h).1
         (evalWithAnswerFn h (startup sk m)) b) :
     ActualCover sk m := by
   intro h p pair miss
-  obtain ⟨hit,clean,rest⟩ := work h p pair
+  obtain ⟨hit,words,clean,rest⟩ := work h p pair
   have start : Started sk m h (evalWithAnswerFn h (startup sk m)) := ⟨clean,rfl⟩
-  obtain ⟨u,j,c,hj,_,run,counted,zero,saved⟩ := selected_frame hit.chosen hit.log
+  obtain ⟨u,j,c,hj,_,run,counted,zero,saved,low⟩ := selected_frame_both hit.chosen words hit.log
   have initial : BeforeSeed (tailEntry sk m) (tailEntry sk m) := by
     unfold tailEntry
     rw [initial_sign_eq]
     exact BeforeSeed.initial (sk,m)
-  obtain ⟨w,last,live⟩ := counted_plus counted initial zero saved h
+  obtain ⟨w,last,live⟩ := counted_plus counted initial zero saved low h
   have budget := hit.budget
   have link : ExitLink image h (tailEntry sk m) w a :=
     (((top_link hit).trans (ExitLink.steps run)).trans last).weaken (by omega)
