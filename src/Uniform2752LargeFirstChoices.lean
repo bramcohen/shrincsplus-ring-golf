@@ -11,13 +11,14 @@ variable {X : Type}
 def choices (w : X → ℕ) : ℕ → ℕ → Finset X → (List X → ℚ) → ℚ
   | 0, _, _, pay => pay []
   | n+1, c, s, pay => ∑ x ∈ s, (w x : ℚ) / c *
-      choices w n (c-8) (s.erase x) (fun xs => pay (x :: xs))
+      choices w n (c-8) (@Finset.erase X (Classical.typeDecidableEq X) s x) (fun xs => pay (x :: xs))
 
 theorem choices_cover (w : X → ℕ) (n c : ℕ) (s : Finset X) (pay : List X → ℚ)
     (fit : n = 0 ∨ 8*(n-1) < c) (mass : c ≤ ∑ x ∈ s, w x)
     (small : ∀ x ∈ s, w x ≤ 8)
     (covers : ∀ xs, xs.length = n → xs.Nodup → (∀ x ∈ xs, x ∈ s) → 1 ≤ pay xs) :
     1 ≤ choices w n c s pay := by
+  letI : DecidableEq X := Classical.typeDecidableEq X
   induction n generalizing c s pay with
   | zero => exact covers [] rfl (by simp) (by simp)
   | succ n ih =>
@@ -59,7 +60,7 @@ theorem occupied_choices {H : Type} {p : Tapes H} {f : FrameOf} {t : ℕ} {S : F
     (covers : ∀ xs, xs.length = k → xs.Nodup → (∀ x ∈ xs, x ∈ occupied f p t) → 1 ≤ pay xs) :
     1 ≤ choices (fun x => (part (gaps S) x).card) k c (occupied f p t) pay := by
   apply choices_cover _ _ _ _ _ legal _ _ covers
-  · have h := lower (aligned S) (occupied f p t) (filter_subset _ (fun z => f.blocked p t 9 z))
+  · have h := lower (aligned S) (occupied f p t) (filter_subset (fun z => f.blocked p t 9 z) (gaps S))
       (fun _ hz => hit eq (mem_filter.mp hz).1 (mem_filter.mp hz).2)
     unfold weight at h
     rw [← Nat.cast_sum] at h
