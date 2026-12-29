@@ -5,7 +5,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from RetainStart62752 import certificate
-from RetainForward2752 import digits, streams, young
+from RetainForward2752 import digits, streams, young, kind, scale, terms
 
 RANGES = [(0, 1)] + [(i, i) for i in range(2, 7)]
 
@@ -45,6 +45,65 @@ theorem firstRows_eq : firstRows config6 = reduced := by
   unfold reduced
   rw [← seed_eq]
   rfl
+
+end RetainPacked2752.Width{u}Q6
+"""
+
+
+def partition(u, c):
+    parts = [Counter() for _ in range(6)]
+    den = scale(u, 1)[0]
+    for k, x, y, tx, ty, word, bits in young(u, 1, next(streams(u, 6)), 6):
+        for e, late, mass in digits(word, 6-k-x, 6, bits):
+            if k+e+late != c:
+                continue
+            rem = min(y, 6-x-c)
+            factor = mass * den**(6-e-late) * (16*255)**(6-c)
+            for h, dest, tag, v in terms(kind(u, 1), k, e, late, 0, 0):
+                key = dest, c-dest, x, rem, tag, tx, ty if rem else 0, h
+                parts[min(k, 5)][key] += factor*v
+    assert sum(parts, Counter()) == certificate(c, c, u)
+    return parts
+
+
+def output(rows):
+    data = []
+    for key, w in sorted(rows.items()):
+        if w:
+            h = str(bool(key[-1])).lower()
+            state = ",".join(map(str, key[:-1]))
+            data.append(f"  (({h},⟨{state}⟩),{w})")
+    return ",\n".join(data)
+
+
+def split_band(u, c):
+    deps = [f"RetainWideSeed{u}62752", "RetainStartParts2752"]
+    modules = []
+    names = []
+    for i, part in enumerate(partition(u, c)):
+        name = f"keep{c}_{i}"
+        names.append(name)
+        mod = f"RetainWideKeep{u}_{c}{i}62752"
+        modules.append(mod)
+        yield mod, head(u, deps) + f"""def {name} : Batch Output := [
+{output(part)}]
+
+theorem {name}_eq : keepBand {u} 6 {c} {i} {i} reduced = {name} := by
+  decide +kernel
+
+end RetainPacked2752.Width{u}Q6
+"""
+    label = f"rows{c}{c}"
+    eqs = ", ".join(n+"_eq" for n in names)
+    yield f"RetainWideStart{u}_{c}{c}62752", head(u, modules) + f"""def {label} : Batch Output := [
+{output(certificate(c, c, u))}]
+
+theorem {label}_sorted :
+    radix stateIndex 27 ({" ++ ".join(names)}) = {label} := by decide +kernel
+
+theorem {label}_eq (F : Output → Nat) :
+    value F (band {u} 1 6 {c} {c} reduced) = value F {label} := by
+  rw [startParts_eq, startParts, {eqs}, {label}_sorted]
 
 end RetainPacked2752.Width{u}Q6
 """
@@ -92,7 +151,13 @@ if __name__ == "__main__":
     cmd = sys.argv[2]
     if cmd == "seed":
         print(seed(u), end="")
+    elif cmd.startswith("keep"):
+        print(list(split_band(u, int(cmd[4])))[int(cmd[5])][1], end="")
     elif cmd == "join":
         print(join(u), end="")
     else:
-        print(band(u, *map(int, cmd)), end="")
+        lo, hi = map(int, cmd)
+        if lo >= 4 or (u == 64 and lo == 3):
+            print(list(split_band(u, lo))[-1][1], end="")
+        else:
+            print(band(u, lo, hi), end="")
