@@ -7290,6 +7290,7 @@ globs = [
   "Uniform2752LargePortRows",
   "Uniform2752LargePortSpill",
   "Uniform2752LargePortTotals",
+  "Uniform2752LargeFirstBands",
   "Uniform2752LargeFirstBook29",
   "Uniform2752LargeFirstBook30",
   "Uniform2752LargeFirstBook31",
