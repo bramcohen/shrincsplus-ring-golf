@@ -39,3 +39,14 @@ retry cut to the log as in SignLogOwnerReturn2752.md.
 The metadata, copy, and selected-read statements are local lemmas.
 A complete comparison also needs execution proofs establishing the
 reads at each live entry and reaching corresponding callbacks.
+
+## Decoder input agreement
+
+Use the field decoder's table read theorem on both sides. The five
+windows occupy 510 + 510 + 2890 + 4050 + 510 = 8470 bytes from
+0xffc000. The radix is the word at 16776328. The independent check
+in scripts/SignLogRingComparison2752.py verifies all six windows.
+The initial high frame transports them without comparing the code
+images. Equal digest limbs fix the route word and the two indices
+of the serialization. Compare only 46 digit bytes. The last word
+has padding that may depend on its previous contents.
