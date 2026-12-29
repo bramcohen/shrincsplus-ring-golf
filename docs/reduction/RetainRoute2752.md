@@ -1,4 +1,16 @@
-# Retain without Current at 2,752 bytes
+# Retain without Current at 2,752 bytes (Fold F=1432 only)
+
+The numerical cap here is for the Fold split only. For a different
+pre-fee F subtract the same terminal 103.713903664 to get the
+direct cap, then the same warm 958.914184783 to get the sufficient
+difference allowance. This arithmetic also applies to the
+[installed offset comparison](RetainCost2752.md).
+
+| F | Direct cap | Difference allowance |
+|---:|---:|---:|
+| 1064.02 | 960.306096336 | 1.391911553 |
+| 1154.15 | 1050.436096336 | 91.521911553 |
+| 1432 | 1328.286096336 | 369.371911553 |
 
 ## 1. Statement
 

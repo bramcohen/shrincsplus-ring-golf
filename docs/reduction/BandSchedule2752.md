@@ -1,6 +1,6 @@
 # A positive schedule on the selected bands
 
-Paper proof of the first three inputs of
+Paper proof of the schedule construction and the pos and dom premises of
 [Bands.joint_of_kernel](../../src/Uniform2752InteriorBandAssembly.lean)
 at `b74acc6983`. Use the original [selected plan](../../src/Uniform2752InteriorBandPlan.lean)
 with the original 208 sieve evaluations. Here is the statement for
@@ -67,7 +67,8 @@ An index x is a finite description of the following choices.
 * Record the monomial chosen at each required ordinary slot in §3,
   and a witnessing label per distinct requested site. Keep the
   distinct ordered extra arrivals per date and the ordered distinct
-  noncenter guard labels. Record the compulsory arrival separately.
+  noncenter guard labels of §3. Keep the actual Guard test through
+  that selection. Record the compulsory arrival separately.
 * Keep distinct alternatives of each sum distinct in the index,
   even for equal numerical coefficients. Include the coefficient
   choices when they vary with the local data. They range over a
@@ -172,17 +173,63 @@ its outward child. Write D and O also for their occupancy indicators.
   the actual mask prevents a free unresolved slot from being
   misclassified as resolved in later flag updates.
 
-The [guard](../../src/Alias29ContactsGuard.lean) asks for S, T and
-either R or both Boolean cases of X. Choose one witness for each
-required clause. Keep all surviving centers and the distinct
-noncenter labels among these witnesses, at most four. Each such label
-affects the target, hence has a common two-step descendant. The
-congruence 4d+i ≡ j′ mod 2049 with i,j′ in 0,…,3 gives nonzero offsets
-±512, ±513, ±1024. This is the list in
-[Sites §5](Uniform2754WorkerThreeEarlySites.md#5-final-column-and-ordinary-words).
-The same witness may satisfy more than one clause. Count the selected
-set once per ordering, without duplicating an assignment according to
-which clause chose the label.
+### Select the guard witnesses on the draw
+
+Keep the actual [Guard](../../src/Alias29ContactsGuard.lean) indicator
+until this step. Fix the target and all helper columns. Give each
+label the four bits of
+[Sites §5](Uniform2754WorkerThreeEarlySites.md#5-final-column-and-ordinary-words),
+
+    S, T, (R ∨ X false), (R ∨ X true).
+
+Guard holds exactly when their union is 15. Indeed an R witness
+supplies both last bits. Without one the two X witnesses are
+necessary and sufficient, and may be different labels.
+
+First OR **all** center masks at date 44 into C. On a Guard draw
+choose one subset H of noncenter labels of least cardinality for
+which C together with the masks of H covers all four bits. Break
+ties by a fixed order on subsets of the labelled bucket. Such a set
+exists since all noncenters suffice. Take H empty if C = 15.
+Off Guard assign no witness term. This test and choice precede
+any deletion of the negative information in the prescription.
+There is no extra factor for the number of possible minimal covers.
+
+For each a in H, deleting a leaves a bit uncovered by minimality.
+That bit belongs to a and is missing from C and every other label
+of H. Such private bits are distinct. Thus h = |H| ≤ 4 and in every
+permutation each of the h successive OR steps strictly increases the
+mask. This holds also for the last step, with final mask 15. Each
+chosen label affects the target, hence has a common two-step
+descendant. The congruence 4d+i ≡ j′ mod 2049 with i,j′ in 0,…,3
+gives the nonzero offsets ±512, ±513, ±1024.
+
+Retain all h! orderings of **that one set**, each with coefficient
+1/h!, even for equal offsets. Labels are distinct. The ordered sum
+is exactly the Guard indicator, including the empty ordering. A
+single label supplying several bits is counted just once. This
+choice permits both the trivial guard bound one and the following
+column-count upper bounds on the same event.
+
+For the latter, after selecting H one can discard the tie-break
+and global minimum-size test, keeping the private-bit test on the
+ordered list relative to C. Alternatively retain just strict growth.
+At fixed target column use the ordinary c center steps of Sites §5.
+For each of the h noncenter steps replace its update by
+
+    v′[z] = Σ_{i OR j = z, z ≠ i} v[i] O[j].
+
+This counts precisely the strictly growing ordered prefixes by
+induction. Read coordinate 15 after h steps. For the private-bit
+version instead retain the center mask and list of at most four
+noncenter masks and test deletion of each list member at the end.
+Every selected ordering passes both tests. Private bits imply
+strict growth, while strict growth in one order alone need not
+imply private bits. The column denominator 1020^(1+c+h), factor
+1/h! and position charge (g/2048)^h stay as in Sites §5.
+The column sum uses the original product law with the indicated
+tests inside the sum. It never treats the selected labels as
+independent conditional on selection.
 
 For any supported first representation and near case, multiplying
 the required ordinary cover sums and the guard sum gives at least

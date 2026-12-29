@@ -31,3 +31,7 @@ These are the endpoints of chains 19, 20 and 21. The
 
 The result ends at PC `0x117c`. The subsequent HT3 traversal and
 selection of the public-key root are separate obligations.
+
+[The branchwise leaf walk](HT3LeafSim.md) stops earlier at `0x1158`.
+It proves the same triple layout on every branch of `Top.leaves sk`
+before packet setup and the first scan tip.
