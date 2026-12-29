@@ -4567,6 +4567,7 @@ globs = [
   "SignLogNonroot2752",
   "SignLogOfferBack2752",
   "SignLogOfferBody2752",
+  "SignLogOfferBuilder2752",
   "SignLogOfferContinue2752",
   "SignLogOfferCost2752",
   "SignLogOfferCounter2752",
