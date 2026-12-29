@@ -30,3 +30,15 @@ outside this two-way choice. The lower search witnesses and pair owner
 finish in [the loaded visit](../../src/SignLoadedVisits.lean) concern the
 actual image. The address factorization alone supplies neither these
 witnesses nor the fresh-tail row laws.
+
+## The paid tape and image exits
+
+On a selected place the current answer of the overlay equals the just
+written answer by `overlay_current`. Consequently the selected branch of
+`Loop.step` runs the four stages on this overlay with its nonce. Expand
+`compose_eval` once. A miss in HT2 requires the first flag false. An HT1
+miss requires true then false. HT0 requires true, true, false. A retry
+from the owner requires three successes followed by no output. These
+four conditions imply exactly the recorded post-state, including both the
+stage and the updated tape. Three successes followed by an output imply
+issue. None of these implications needs a bound on the debit.
