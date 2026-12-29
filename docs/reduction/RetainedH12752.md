@@ -1,0 +1,254 @@
+# H1 on retained ticket draws
+
+This note derives the four premises of
+[`LargePort.heavy_of_retained`](../../src/Uniform2752LargeRetained.lean)
+from the schedule bounds in [LargePhysical](LargePhysical2752.md) and the
+papers it cites. Those bounds are paper inputs. The Lean reductions do
+not yet certify their probability estimates. The numerical tests below
+compare schedule upper bounds against the committed prices. They do not
+enumerate ticket tuples.
+
+Write `u = 16·2^k`, `q = i+1`, `W = 2^20·10^6·weightW k q`, B = 2048
+and Eⱼ = `deepAt j k q`. We use the uniform product of q helper tickets
+and one target ticket, with no conditioning on a selected history.
+The live ranges are 29 through 68, 72 and 73 for u = 16, 32 and 64.
+In particular W is positive on every row.
+
+## 1. Which event has to be priced?
+
+For initial and date-four cutoffs a and b define
+
+    S(a,b) = C(q,a)/u^a + C(q,b)/(16u)^b
+             + 10 C(q,13)/B^13 + 11 C(q,15)/1024^15.
+
+Let T(a,b) mean fewer than a initial centers, fewer than b centers at
+four, at most 12 centers at each of 8,12,…,44 and at most 14 arriving
+labels in each block. An arrival is a transition from a different site
+to the target site. An immediate non-arrival contributes zero here.
+An arrival on the fourth turn contributes one and survives to the next
+boundary. A compulsory arrival is included in the same label set.
+
+In [MarkedPhysical](../../src/Uniform2752MarkedPhysical.lean) the first
+two filters test site equality at zero and four. The ten boundary filters
+test it at 8+4b. The block filter is the union of the four transition
+tests. Thus T(30,16) is exactly `sweepAllowed` and T(34,19) is exactly
+`allowed` on `physical k q`. The separate resolution filter does not
+restrict either event.
+
+Let Cᵢ be the set of central labels at local time i of one block.
+[MarkedRun](../../src/Uniform2752MarkedRun.lean) gives a single central
+interval per label. Hence the four differences Cᵢ₊₁ ∖ Cᵢ are disjoint.
+Sum the four identities
+
+    |Cᵢ| + |Cᵢ₊₁ ∖ Cᵢ| = |Cᵢ₊₁| + |Cᵢ ∖ Cᵢ₊₁|.
+
+The number of exits is the entering count plus the arrival count minus
+the survivor count. This proves that the schedule counts the same exits
+as [MarkedSurvivors](../../src/Uniform2752MarkedSurvivors.lean).
+Take M to be the maximum over blocks 0 through 8 after subtracting two
+at block zero for u = 16 only, floored at zero. No arrival occurs in
+block zero, since both parents are below 1024 and their children agree
+only for the same parent. Later blocks have at most 15+14 runs in Sweep
+and 18+14 in First. Thus M ≤ 29 and M ≤ 33 respectively.
+
+For a price endpoint e write Fₑ(l) for the nonnegative history sum at
+that price with M ≤ l. Assign a draw to the least qualifying endpoint.
+Use the initial term F₁(1), including M = 0. For consecutive endpoints
+p,e use Fₑ(e) − Fₑ(p). This is an exact restriction of one sum because
+each history preserves all entry, arrival and survivor counts. Any
+subsequent relaxation is made within that restriction. In particular
+one cannot subtract Fₚ(p). See [MarkedBrackets](../../src/Uniform2752MarkedBrackets.lean)
+and [MarkedPartition](../../src/Uniform2752MarkedPartition.lean).
+
+## 2. sweepRetained, q ≥ 46
+
+Use [Sweep §§2–5](Uniform2754WorkerThreeEarlySweep.md) up to the step
+before adding omissions. The following explains why that step bounds
+the required intersection even if the spill overestimates the omitted
+mass. An upper bound on the unrestricted probability alone would not
+justify subtracting S.
+
+Fix an actual regular draw in T(30,16). Record all runs, their common
+target words and the exact slots unresolved by centers. Through turn 35
+an unresolved slot either has a singleton witness or the short markers
+have total weight Z at least the required length c. Thus the sum of the
+singleton indicators plus (Z/c)^d dominates one, with d = 4, 3, 2 on
+loads 46–51, 52–60, 61–73 respectively. A dropped test costs one.
+Through the remaining eight turns use the complete-cover recurrence
+of Sweep §5. Products of these nonnegative covers still dominate one
+when labels recur. For m arriving labels divide ordered choices by m!.
+
+Apply Sweep §4 Lemma 1 at fixed run data. Keeping only the last
+prescription of a reused label makes its possible excess a matching
+edge. Eliminate distinct outgoing sites of a root before relaxing
+donor choices. This bounds the assignment sum by the product of
+unresolved-slot prices Hₜ and prescribed contact prices Pₛ/B. At the
+terminal column use the offset counts and the minimum with one from
+[LargePhysical §2](LargePhysical2752.md). Average the common target
+word once per block, recovering exact unresolved masks before charging
+them. This ordering is essential since the signed rank expansion does
+not preserve inequalities term by term.
+
+For completeness, let Kᵢₑₗ(c,h) be the resulting nonnegative block
+matrix entry from c entering labels to h survivors with the exit bound
+l, including the width-16 allowance. It is the sum over arrival counts
+and exact unresolved masks of their word multiplicity times the product
+of Hₜ over that mask, with the rank denominator and arrival prices in
+Sweep §5. Blocks 9 and 10 keep only the permanent limits. For terminal
+vector gₑ and initial weights v(c) = C(q,c)(u−1)^(q−c)/u^q, c ≤ 29,
+
+    Fₑ(l) = v K₀ₑₗ K₁ₑₗ ⋯ K₁₀ₑₗ gₑ.
+
+Rounding g and each succeeding backward matrix action upwards or
+downwards on the 2^−176 grid brackets this product by induction on
+the number of remaining blocks. Write the results F⁺ and F⁻. Therefore
+
+    Pr[regular ∩ T(30,16)] ≤ F⁺₁(1) + Σ_{p,e} (F⁺ₑ(e) − F⁻ₑ(p)).
+
+Here the endpoints are 1,2,3,5,8,13,20,29. Add S(30,16) on both
+sides and multiply by W. The right side is exactly the directed
+quantity whose ceiling is `sweepTicks`. This establishes the first
+comparison using the cited schedule lemma.
+
+### Narrowest sweep rows
+
+Run `python3 -IB docs/reduction/scripts/retained_h1.py` from the root.
+It checks all 78 ceilings against [LargePortTotals](../../src/Uniform2752LargePortTotals.lean).
+It also contracts both closest rows forwards, comparing each of the
+eight positive bracket contributions with both backward directions.
+The forward calculation shares the price inputs. It tests summation
+and rounding, not the physical contact lemma.
+
+| Criterion | u | q | Cap | Margin in ticks, rounded down to 12 places | Width of directed interval |
+|---|---:|---:|---:|---:|---:|
+| Smallest absolute margin | 16 | 48 | 128678 | 0.020396959509 | < 10⁻²⁴ |
+| Smallest fractional margin | 32 | 47 | 960682 | 0.030838409013 | < 5·10⁻²³ |
+
+At (16,48) the spill uses about 25801.10207610 ticks. The upper
+bound on the retained intersection is below 2.195385210·10⁻²³
+against a residual budget above 2.195385644·10⁻²³. The narrow margin
+is much larger than the contraction rounding uncertainty.
+
+## 3. firstRetained and middleRetained, q = 29,…,45
+
+Put T = T(34,19). For a date set I use the same bracket sum with
+terminal and transition vectors indexed also by the First flags.
+Write B(I) for its directed total, summed over j in I and over the
+triple and other cases. The endpoints are 1,2,3,5,8,13,20,33, with
+4 inserted at (32,29). We claim
+
+    Σ_{j∈I} Pr[Eⱼ ∩ T] ≤ B(I)
+
+for I = [0,26) and [26,36), with the corresponding guard prices.
+
+Indeed fix j and an actual draw in the intersection. Before j every
+slot unresolved by a center needs D or O. At j use the first-frame
+orientation of [First §§2–5](Uniform2754WorkerThreeEarlyFirst.md).
+Choose an inclusion-minimal family of large intervals preserving their
+occupied union. Each has a private cell. After subtracting the endpoint
+allowances, let c be the required occupied small-list weight. After
+d choices its remaining weight is at least c−8d. Weight a choice by
+its length divided by that lower bound while the list is active.
+The sum over the next choices is at least one. Backward induction on
+the permitted list lengths in [FirstInterval §2](DeepFirstInterval.md)
+gives a cover of weight at least one, with complete triples treated
+separately. This is the source of the two branch sums.
+
+Only the nested near endpoint can share a simultaneous requirement.
+For age z, the first one at position f in the next z+1 oriented target
+bits pays 2^−f in the indexing of FirstInterval §5. If none occurs,
+the compulsory arrival and immediate non-arrival alternatives each
+pay 2^(−z−2). Keep the rank mask on a freed slot. The comparison holds
+uniformly in the remaining target route for each choice, so summing
+does not condition the route on which list was picked. Apply First
+§§6–7 to eliminate contacts, keeping the exit restriction and flags.
+For the shorter middle window use [DeepMiddle §§1–2](DeepMiddle.md).
+At distance 44−j equal to 9,10,11–12,13–16,17–18 add respectively
+(15,27), (3,63), (3,3), (0,3), (0,0) to the triple and other guard
+numerators at each original flag. These cover simultaneous heads
+including the possible lag-nine excess. A compulsory arrival is
+already counted in the transition, whereas an immediate non-arrival
+uses its separate price.
+
+First §8 Lemmas 8–10 now count the surviving runs at each fixed target
+word and then average the word. Start at flag zero with c ≤ min(q,33).
+The exact-mask operators have nonnegative coefficients. Consequently
+the same nested difference argument applies on the 2^−200 grid.
+This proves the claim by summing the two branches, then the dates.
+It uses the retained part of First §9 before adding any exceptional
+mass.
+
+For the early row bound W times B([0,26)) **plus W S(34,19)**.
+For the middle row bound W times B([26,36)) alone. The original
+ceilings of these quantities without endpoint 4 are the individual
+successive differences in [LargeOriginalCaps](../../src/Uniform2752LargeOriginalCaps.lean).
+At (32,29) let x be the original weighted (3,5] contribution, y the
+sum of the new (3,4] and (4,5] contributions, and z the remaining
+computed quote. By [DeepFull §2](Uniform2754WorkerThreeDeepFull.md),
+
+    ceil(z+y) ≤ ceil(z+x) − floor(x−y).
+
+The lower bounds on the two floors are 1518252 and 29459. This gives
+exactly `firstPrice` and `midPrice` as upper bounds. At that pair
+the recomputed early and middle quotes are below 46833662.780 and
+1367698.589 ticks, against 46833664 and 1367699. The middle spill
+is absent here. The consumer pays it once through the marked
+exceptional-event bound, using the same T for every date.
+
+## 4. finalDate, q = 29,…,45 and j = 36,…,43
+
+Use the unrestricted event. Write L for the unit cap and W = wL.
+Pull L through the bucket average as in [DeepFinal §1](DeepFinal.md).
+The nine complete pieces partition occurrence cost. At stop s = 40
+for j < 40 order degrees 3 through 10 and keep a residual. At s = 44
+otherwise apply the region inequality to the sum of the pieces and
+order degrees 3 through q. The second comparison gives no separate
+bound on an individual physical piece.
+
+Here is the resulting closed expression using the tables of DeepFinal
+§§2–4. Set Q = 2048, H = 45−j, D = 2^(s−1−j). Let Bₛ be the
+denominator of the integer terminal table V. For each retained joint
+census state (c,a,h,z) of numerator y use
+
+    e_d = [x^d] (1+8x)^h (1+4x)^z (1+2x)^(a−h−z) (1+x)^(q−a)
+    P_r = Σ_{i,b} [Y^i Z^b] U · V(i+r,b),  r = 0,1,
+
+where U is the product of the three lane factors in DeepFinal §2.
+The reserve product occurs in the census weight once. The selected
+noncenters give the elementary symmetric coefficient e_d. Reinserting
+their lane factors preserves domination since their normalized
+constant terms are at least one. The common center count c must stay
+in U until after applying V. Add one loss state of weight 2E₀ with
+profile (q,3,1) and maximize each P_r over c separately. This is
+valid by the sorted-rate comparison and prefix loss estimate in
+[LargePhysical §5](LargePhysical2752.md), without assuming monotonicity
+in c.
+
+For the ordered degrees the corresponding positive tick charges are
+
+    T_d = W Σ_states y e_d (A_d P_0 + C_d P_1) / (2^256 D Q^(q+d) Bₛ).
+
+The multipliers A_d,C_d sum the off and carried path counts with
+multiplicity d! as in DeepFinal §3. For s = 40 use the additional
+residual
+
+    T_* = W min(1,2q/2^H) Σ_{d=11}^q 2 b(H,d) d! Σ_states y e_d / (2^256 Q^d).
+
+By the preceding region comparison W Pr[Eⱼ] is at most the sum of
+these charges. For s = 40 round the eight T_d and T_* up separately.
+For s = 44 first combine all d ≥ 11 and round the nine resulting
+labels up separately. In either case their sum is `dateCap k q j`
+by the indexing in [LargeDateCaps](../../src/Uniform2752LargeDateCaps.lean).
+This proves the last comparison under the cited history and table
+bounds. In the 408-row replay the smallest gap between that sum and
+the unrounded charges is greater than 0.04070256 tick at (16,34,43).
+
+## 5. Scope of the arithmetic checks
+
+Run the two generation commands in the headers of LargeOriginalCaps
+and LargeDateCaps to reproduce the price columns. The special-pair
+brackets are checked by the DeepFull script. The date generator checks
+the digest of the nine integer outputs per row. For the unrounded
+date comparison sum the nine arguments to the final ceiling in
+`deep_final.row` before taking ceilings. No numerical comparison here
+replaces the schedule domination, matching or history estimates.
