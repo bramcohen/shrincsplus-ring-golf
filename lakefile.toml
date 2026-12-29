@@ -7102,6 +7102,7 @@ globs = [
   "Uniform2752SecurityInputsFold",
   "Uniform2752SecurityInputsNarrow",
   "Uniform2752SeedAtStart",
+  "Uniform2752SelectorReads",
   "Uniform2752SheetParam",
   "Uniform2752ShortBranch",
   "Uniform2752ShortCost",
