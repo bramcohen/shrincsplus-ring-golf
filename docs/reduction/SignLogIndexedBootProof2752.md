@@ -34,3 +34,24 @@ the state and query prefixes and finish at 0x11cc. The last query has
 tag two and no row. The remaining top input must relate the successful
 abstract root to that same concrete pair, its return registers, memory
 and common query trace.
+
+## Lean cost
+
+Separate the count and window checks from the boot frame. The count
+module needs the copy, token and count results and the loaded path.
+The window module needs only the slice and fetch lemmas. Its finite
+validation covers 99 + 65 instruction positions once. Every ordinary
+run then uses the same induction on the supplied step derivation.
+Reuse both results through imports. Do not reduce a whole interpreter
+run or enumerate the possible hashes, counts or addresses.
+
+At the seed boundary use the existing preparation and finish results
+for 19 and 10 instructions. Compose two prefixes and a single query.
+The six token locations need six rewrites of one frame lemma. The
+rest of memory uses quantified interval bounds. Each transfer has
+constant proof size in the trace length. The final step arithmetic
+reduces to the single inequality
+`4 + n + 1 + j + 3619 + 33 ≤ 4416150000` with
+`n ≤ 4416094483` and `j ≤ 51860`. Keep the path-to-payment
+implication in its own module so the boot proof does not import the
+payment comparison.

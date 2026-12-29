@@ -1,4 +1,4 @@
-import SignLogCapBootFront2752
+import SignLogSlice2752
 import SignLogRevealWindow2752
 
 /-! See docs/reduction/SignLogIndexedBootProof2752.md. -/
@@ -85,8 +85,7 @@ theorem move {m : Micro} (link : helper s.pc → body (s.getReg .x1 &&& ~~~1#64)
     exact link d
 
 
-open Alias29.U2752.LogCap (bootStop scanStop)
-def either (s : MachineState) := bootStop s ∨ scanStop s
+def either (s : MachineState) := s.pc = 0x11cc ∨ s.pc = 0x1238
 
 theorem reverse_fetch {i : Instruction} (h : inside windows s.pc)
     (op : fetch image s = some i) : checked s.pc i := by
@@ -113,7 +112,7 @@ theorem ordinary {n c : ℕ} (first : Inside s) (run : Steps image s n c t) :
   | @step s u t i n c op step rest ih =>
     obtain ⟨here,link⟩ := first
     have go : ¬ either s := by
-      unfold either bootStop scanStop
+      unfold either
       rintro (e|e) <;> rw [e] at here <;> exact absurd here (by decide)
     have ok := reverse_fetch here op
     refine .step go op step (ih ?_)

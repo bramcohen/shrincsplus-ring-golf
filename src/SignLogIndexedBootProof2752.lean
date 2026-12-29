@@ -51,13 +51,13 @@ theorem enter_quiet (sk : SecretKey) (m : Message) :
       u.pc.toNat < (0x1000 : Word).toNat + 4 * Signer.Entry.callCode.length → ¬ either u := by
     intro u lo hi
     have band := And.intro lo hi
-    unfold either bootStop scanStop
+    unfold either
     rintro (e|e) <;> rw [e] at band <;> exact absurd band (by decide)
   exact (slice_run placed clear run).2
 
 theorem leave_quiet (pc : tree.pc = 0x1010) (hit : tree.getReg .x10 ≠ 0) :
     Quiet image either tree (tree.setPC 0x1018) 1 := by
-  have go : ¬ either tree := by unfold either bootStop scanStop; rw [pc]; decide
+  have go : ¬ either tree := by unfold either; rw [pc]; decide
   have one {u : MachineState} {c : ℕ} (run : Steps image tree 1 c u) :
       Quiet image either tree u 1 := by
     cases run with

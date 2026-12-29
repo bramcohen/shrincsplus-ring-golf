@@ -1,3 +1,4 @@
+import SignLogCapSeed2752
 import SignLogIndexedBootRecord2752
 import SignLogIndexedBootCounts2752
 import SignLogIndexedBootSeed2752

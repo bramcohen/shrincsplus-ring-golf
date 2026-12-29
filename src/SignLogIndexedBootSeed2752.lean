@@ -1,3 +1,4 @@
+import SignLogCapBootFront2752
 import SignLogIndexedBootRange2752
 import SignLogCapSeed2752
 import SignLogTargetDomain2752
@@ -25,7 +26,6 @@ variable {s z : MachineState} {h : Hash} {mark : Mark} {tree : MachineState}
 
 open Issue (Prefix TracePrefix)
 open CapBootRange (either)
-open Alias29.U2752.LogCap (bootStop scanStop)
 open PathWindow (slice slice_at slice_run)
 open ShrincsGolfCandidate.S2795.Wire (query_word)
 
@@ -49,7 +49,7 @@ theorem seed_span (pc : s.pc = 0x1154) (state : s.getReg .x2 = 0x18d0)
   obtain ⟨p,q⟩ := (CapBootRange.ordinary start call.prep).sound h
   have go : ¬ either (Seed.request s) := by
     have here : (Seed.request s).pc = 0x11a0 := rfl
-    unfold either bootStop scanStop
+    unfold either
     rw [here]
     decide
   have x := Prefix.hash (h := h) go call.atHash.op call.atHash.mode call.atHash.valid
@@ -68,7 +68,7 @@ theorem seed_span (pc : s.pc = 0x1154) (state : s.getReg .x2 = 0x18d0)
       u.pc.toNat < (0x11a4 : Word).toNat + 4 * Seed.finishCode.length → ¬ either u := by
     intro u lo hi
     have band := And.intro lo hi
-    unfold either bootStop scanStop
+    unfold either
     rintro (e|e) <;> rw [e] at band <;> exact absurd band (by decide)
   obtain ⟨m,n⟩ := (slice_run span_finish_at clear finish).2.sound h
   exact ⟨p.trans (x.trans m),q.trans (y.trans n)⟩

@@ -1,7 +1,7 @@
 import SignLogBootCopy2752
 import SignLogBootTokens2752
 import SignLogBootCounts2752
-import SignLogCapSeed2752
+import SignSavedPath
 import SignLogHT3Path2752
 
 /-! See docs/reduction/SignLogIndexedBootProof2752.md. -/
@@ -10,11 +10,10 @@ open SignerLog (image sub)
 open SignerLog.Scan
 open Alias29.U2752.Signer hiding image
 open Alias29.U2752.Signer.Scan
-open Alias29.U2752.SignerLog.Log (LOG)
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Uniform2752 Uniform2752.GiveUp
+open Uniform2752
 open Uniform2752.Digest (Mark)
 set_option autoImplicit false
 set_option maxRecDepth 16000
