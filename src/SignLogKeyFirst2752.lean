@@ -10,17 +10,26 @@ set_option autoImplicit false
 set_option maxRecDepth 8000
 set_option maxHeartbeats 800000
 
+/-- The scan can only request a tip or a join. Keep the predicate
+abstract so that the key test and the startup guard share the same induction. -/
+structure ScanQueries (P : Query → Prop) : Prop where
+  tip : ∀ j n t, P (tipQuery j n t)
+  join : ∀ j l r, P (joinQuery j l r)
+
+variable {P : Query → Prop} (g : ScanQueries P)
+include g
 variable (T : List (Node × Node × Node))
 
-theorem word_tip (j n : Nat) : QAll KeyWord (tipP T j n) :=
-  qall_query _ _ _ (keyWord_wireCircuit _ _ _ _ _ _) fun _ => qall_pure _ _
+theorem word_tip (j n : Nat) : QAll P (tipP T j n) :=
+  qall_query _ _ _ (g.tip _ _ _) fun _ => qall_pure _ _
 
-theorem word_ask (j : Nat) (l r : St) (p : Nat × Nat) : QAll KeyWord (askP j l r p) :=
-  qall_query _ _ _ (keyWord_wireCircuit _ _ _ _ _ _) fun _ => qall_pure _ _
+theorem word_ask (j : Nat) (l r : St) (p : Nat × Nat) : QAll P (askP j l r p) :=
+  qall_query _ _ _ (g.join _ _ _) fun _ => qall_pure _ _
 
+omit g in
 theorem word_fill (j : Nat) {nl nr : St → OracleComp HashSpec (Bool × St)}
-    (left : ∀ s, QAll KeyWord (nl s)) (right : ∀ s, QAll KeyWord (nr s)) :
-    ∀ n x, QAll KeyWord (fillP j nl nr n x) := by
+    (left : ∀ s, QAll P (nl s)) (right : ∀ s, QAll P (nr s)) :
+    ∀ n x, QAll P (fillP j nl nr n x) := by
   intro n
   induction n with
   | zero => intro x; exact qall_pure _ _
@@ -41,7 +50,7 @@ theorem word_fill (j : Nat) {nl nr : St → OracleComp HashSpec (Bool × St)}
       · exact ih _
       · exact qall_pure _ _
 
-theorem word_next (u : Shape) : ∀ s, QAll KeyWord (nextP T u s) := by
+theorem word_next (u : Shape) : ∀ s, QAll P (nextP T u s) := by
   induction u with
   | tip j =>
     intro s
@@ -50,7 +59,7 @@ theorem word_next (u : Shape) : ∀ s, QAll KeyWord (nextP T u s) := by
     | tip es =>
       unfold nextP
       split
-      · exact qall_bind _ _ _ (word_tip T _ _) fun _ => qall_pure _ _
+      · exact qall_bind _ _ _ (word_tip g T _ _) fun _ => qall_pure _ _
       · exact qall_pure _ _
   | join j l r il ir =>
     intro s
@@ -62,12 +71,12 @@ theorem word_next (u : Shape) : ∀ s, QAll KeyWord (nextP T u s) := by
       · refine qall_bind _ _ _ (word_fill j il ir _ _) ?_
         intro x
         split
-        · exact qall_bind _ _ _ (word_ask _ _ _ _) fun _ => qall_pure _ _
+        · exact qall_bind _ _ _ (word_ask g _ _ _ _) fun _ => qall_pure _ _
         all_goals exact qall_pure _ _
       · exact qall_pure _ _
 
-theorem word_first : QAll KeyWord (firstPass T) :=
-  qall_bind _ _ _ (word_fill 1 (word_next T _) (word_next T _) _ _) fun _ => qall_pure _ _
+theorem word_first : QAll P (firstPass T) :=
+  qall_bind _ _ _ (word_fill 1 (word_next g T _) (word_next g T _) _ _) fun _ => qall_pure _ _
 
 #print axioms word_tip
 #print axioms word_ask

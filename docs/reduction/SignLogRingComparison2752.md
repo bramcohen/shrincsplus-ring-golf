@@ -1,0 +1,64 @@
+# Ring to owner comparison at 2,752
+
+## Approach
+
+Start with a physical ring call after HT0 and a normalized owner
+call at its one-instruction jump to the ring. Compare the inputs read
+by the row and menu loops. Neither stale scratch space nor an unused
+record suffix is part of the comparison. Keep separate prefix lengths
+and lower memory frames for the two executions.
+
+## Estimate
+
+The metadata loop has 46 iterations. It stores two 16-bit indices
+and three bytes per row. This gives 322 observed bytes, omitting
+46 old top bytes. The ordinary rows use 2,049 columns at most.
+The first row seeds its columns. Later rows read two columns in the
+other buffer, retaining three limbs of each label. The final copy
+uses 45 records of three limbs each. These are finite bounds on
+the comparison work. A signing budget still requires separate
+estimates for the menu and offer loops.
+
+## Proof
+
+The words at 4360 and 4368 determine the shifted bits and position
+by induction on the row index. At each row, both 16-bit writes
+and the side bit are consequently equal. Cap and digit bytes come
+from the loaded table and the common paid decode. Byte seven is
+unchanged by all five writes and must be excluded from the equality.
+
+The menu consumes a selected entry only below its live end. Match
+its root pointers and child links on the selected path. Match the
+chosen half and quarter pointers, their adjacent records, and the
+winning digit records. The shared query and target determine the
+draw. The pass and twin fields decide the veto. A paired selected
+callback then uses the physical head and path bounds as described
+in SignLogOwnerSlots2752.md. At a miss, independently follow each
+retry cut to the log as in SignLogOwnerReturn2752.md.
+
+The metadata, copy, and selected-read statements are local lemmas.
+A complete comparison also needs execution proofs establishing the
+reads at each live entry and reaching corresponding callbacks.
+
+## Decoder input agreement
+
+Use the field decoder's table read theorem on both sides. The five
+windows occupy 510 + 510 + 2890 + 4050 + 510 = 8470 bytes from
+0xffc000. The radix is the word at 16776328. The independent check
+in scripts/SignLogRingComparison2752.py verifies all six windows.
+The initial high frame transports them without comparing the code
+images. Equal digest limbs fix the route word and the two indices
+of the serialization. Compare only 46 digit bytes. The last word
+has padding that may depend on its previous contents.
+
+### Live records at an offer
+
+Use the START and END words of each frame to bound the occupied
+32-byte records. Compare the two label limbs and packed child pointers
+of an occupied record. The last word need not agree. A physical
+witness for each selected child and sibling places that pointer in
+an occupied prefix. Only the two registers at the root need comparison
+before following the path. Induction then gives the same root of the
+opening on each side. The first two metadata records supply its selectors.
+Keep the opening sibling triples, nonce and winning marks separate
+from this comparison, since they use other storage.

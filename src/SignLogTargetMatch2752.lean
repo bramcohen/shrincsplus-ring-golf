@@ -7,7 +7,7 @@ open ShrincsGolf OracleComp RiscvZkvm.Rv64
 open Alias29.Contest.SaltWire (Salt)
 open Uniform2752.Digest (Place)
 open Uniform2752.Reuse.Mask (Addr)
-open Uniform2752.SignRows (AddressStages Stages TreeResult Record)
+open Uniform2752.SignRows (AddressStages Stages TreeResult)
 open Uniform2752.Asked (calls calls_bind calls_pure restrict_trace)
 open scoped Classical
 noncomputable section
@@ -41,7 +41,7 @@ theorem Started.segment_eq (start : Started sk m h v) (u : Addr)
   exact ⟨rfl,rfl⟩
 
 theorem record_calls (x : OracleComp HashSpec α) (g : Hash) :
-    calls h (Record.run x g) = calls h x := by
+    calls h (Uniform2752.SignRows.Record.run x g) = calls h x := by
   induction x using OracleComp.inductionOn generalizing g with
   | pure _ => rfl
   | query_bind q k ih =>
