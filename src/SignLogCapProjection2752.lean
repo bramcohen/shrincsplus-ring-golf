@@ -1,5 +1,5 @@
 import SignLogCapActive2752
-import SignRouteOfferFrame
+import SignLogCapRowIndex2752
 
 /-! See docs/reduction/SignLogCapProjection2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages
@@ -21,13 +21,6 @@ set_option maxHeartbeats 2400000
 
 variable {sk : SecretKey} {m : Message} {h ref : Hash} {p : Place} {l : Layer}
     {sa : Salt} {a : BitVec 256}
-
-def rowIndex (l : Layer) : Fin 4 := ⟨(parent l).idx,(parent l).lt⟩
-
-def basePlace (p : Place) : Layer → Place
-  | .ht2 => (0,0,0,p.2.2.2)
-  | .ht1 => (0,0,p.2.2)
-  | .ht0 => (0,p.2)
 
 def rowTarget (sk : SecretKey) (m : Message) (sa : Salt) (a : BitVec 256)
     (ref : Hash) (p : Place) : Layer → ℕ

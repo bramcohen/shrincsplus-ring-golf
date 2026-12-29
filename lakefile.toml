@@ -4584,6 +4584,7 @@ globs = [
   "SignLogCapRootWindow2752",
   "SignLogCapRoute2752",
   "SignLogCapRowBoot2752",
+  "SignLogCapRowIndex2752",
   "SignLogCapRows2752",
   "SignLogCapScan2752",
   "SignLogCapSeed2752",
