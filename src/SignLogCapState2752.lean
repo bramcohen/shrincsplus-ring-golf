@@ -1,100 +1,112 @@
-import SignLogCapGuard2752
-import SignLogWrite2752
-import SignSavedPath
-import Uniform2752PhysJob
+import SignLogCapTree2752
+import SignLogCapRun2752
 
-/-! See docs/reduction/SignLogCapState2752.md. -/
-namespace Alias29.U2752.LogCap
+/-! See docs/reduction/SignLogCapSearch2752.md, "Induction". The machine
+view of the capped search, generic in the layer: the fixed frame fields,
+the record counts against each frame's demand counter, the saved cursors,
+the record links, the ancestor path of the frame being searched, and the
+seek and return states the abstract engine of SignLogCapInduct2752 runs
+between. -/
+namespace Alias29.U2752.LogCap.State
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.Contest Alias29.Contest.SaltWire.Machine
-open Alias29.U2752.Signer.Scan
-open Uniform2752 Uniform2752.GiveUp
-open Uniform2752.Digest (Mark Place)
-open Uniform2752.Loop (History)
-open SignerLog.Scan (Both)
+open Signer.Scan.Attached (Layer)
+open LowerFrames (addr count choose w origin level header leaf)
+open LogHeap (lists capacity modulus limit output stop)
+open TopSeek (word)
+open Tree (used demand cursor slot range)
 set_option autoImplicit false
-set_option maxRecDepth 16000
-set_option maxHeartbeats 1400000
-attribute [local irreducible] SaltWire.index SaltWire.hide
 
-structure Carry (entry tree : MachineState) (h : Hash) (mark : Mark) (s : MachineState) : Prop where
-  saved : Saved entry h s
-  table : Alias29.Images.Hot.Table s
-  tokens : ∀ x : Digest.Packet,
-    (s.getMem (if x.1.2.2.2.val < 256 then 5000 else 4992)).toNat = (mark x).val
-  path : SavedPath.Data tree s
-  high : ∀ x : Word, 0xff6000 ≤ x.toNat → s.getMem x = entry.getMem x
-  seed : ∀ x : Word, x = 16 ∨ x = 24 → s.getMem x = entry.getMem x
+variable (l : Layer)
 
-structure ScanAt (entry tree : MachineState) (h : Hash) (mark : Mark) (fs : History Place)
-    (i j : ℕ) (s : MachineState) : Prop where
-  live : Active i j
-  order : j ≤ i
-  pc : s.pc = 0x1238
-  header : Header entry s 3
-  lo : s.getReg .x8 = (h (SaltWire.seed entry)).extractLsb' 0 64
-  hi : s.getReg .x9 = ((h (SaltWire.seed entry)).extractLsb' 64 64 <<< (36 : Nat)) >>> (36 : Nat)
-  ix : s.getReg .x25 = BitVec.ofNat 64 i
-  bound : s.getReg .x26 = limit j
-  paid : (s.getMem 0x18d8).toNat = j
-  length : fs.length = j
-  both : Both fs s
-  target : TargetReady s mark
-  carry : Carry entry tree h mark s
+/-- Frames are 1 .. count-1; those below count/2 have children. -/
+def Frame (j : Nat) : Prop := 1 ≤ j ∧ j < count l
+def Inner (j : Nat) : Prop := 1 ≤ j ∧ j < count l / 2
 
-def Ready (entry tree : MachineState) (h : Hash) (mark : Mark) : Index :=
-  fun i j s => ∃ fs, ScanAt entry tree h mark fs i j s
+/-- The frame words the search never writes, as the setup left them. -/
+structure Fixed (j : Nat) (s : MachineState) : Prop where
+  start : s.getWord32 (addr j + 0) = (lists l j).truncate 32
+  limit : s.getWord32 (addr j + 8) = (limit l j (lists l j)).truncate 32
+  modulus : s.getWord32 (addr j + 12) = (w (modulus l j)).truncate 32
+  left : s.getWord32 (addr j + 16) =
+    (if j < count l / 2 then ((w j <<< (7 : Nat)) + 0x92000) else 0).truncate 32
+  parent : s.getWord32 (addr j + 20) = (((w j >>> (1 : Nat)) <<< (6 : Nat)) + 0x92000).truncate 32
+  header : s.getMem (addr j + 32) = header l j (origin l j) (level l j)
+  triple : count l / 2 ≤ j →
+    s.getWord32 (addr j + 40) = (72 * leaf l j (origin l j) + 0x80000).truncate 32
 
-def Pay (entry tree : MachineState) (h : Hash) (mark : Mark) : Index :=
-  fun i j t => ∃ fs s p, ScanAt entry tree h mark fs i j s ∧
-    Phys.selectPhys mark fs (h (SaltWire.index entry h i)) = some p ∧
-    Paying s t i (h (SaltWire.index entry h i)) p
+/-- Frame j holds `used` records, packed from its list start, within its
+capacity. -/
+structure Filled (j : Nat) (s : MachineState) : Prop where
+  finish : s.getWord32 (addr j + 4) = (lists l j + w (32 * used l s j)).truncate 32
+  room : used l s j ≤ capacity l j
 
-variable {entry tree s t : MachineState} {h : Hash} {mark : Mark} {i j : ℕ}
+/-- The record counts of an inner frame against its demand counter σ.
+Demands τ < σ took one record of child τ % 2 each; a saved cursor, or a
+pending record (just returned, not yet scanned), adds one on side σ % 2. -/
+def Counts (j : Nat) (pending : Bool) (s : MachineState) : Prop :=
+  let σ := demand s j
+  let extra := pending || cursor s j != 0
+  used l s (2*j) = (σ + 1) / 2 + (if extra && σ % 2 == 0 then 1 else 0) ∧
+  used l s (2*j+1) = σ / 2 + (if extra && σ % 2 == 1 then 1 else 0)
 
-theorem Ready.active (r : Ready entry tree h mark i j s) : Active i j := by
-  obtain ⟨_,d⟩ := r
-  exact d.live
+/-- A saved cursor of a nonroot inner frame is one past a matched partner
+among the first `range σ` records of the sibling of the demanded child. -/
+def Saved (j : Nat) (s : MachineState) : Prop :=
+  cursor s j ≠ 0 → ∃ k, 1 ≤ k ∧ k ≤ range (demand s j) ∧
+    cursor s j = slot l (2*j + (1 - demand s j % 2)) k
 
-theorem Pay.active (r : Pay entry tree h mark i j t) : Active i j := by
-  obtain ⟨_,_,_,d,_⟩ := r
-  exact d.live
+/-- Record i of frame j: a cell at or above 0xc0000. -/
+def Rec (j : Nat) (s : MachineState) (x : Word) : Prop :=
+  ∃ i, i < used l s j ∧ x = slot l j i
 
-def StableWord (x : Word) : Prop :=
-  RetryWord x ∨ SavedPath.region x ∨ x = 16 ∨ x = 24
+/-- Every record of a nonroot inner frame links a record of each child. -/
+def Links (j : Nat) (s : MachineState) : Prop :=
+  ∀ x, Rec l j s x → Rec l (2*j) s (word s x 16) ∧ Rec l (2*j+1) s (word s x 20)
 
-theorem Carry.transfer (d : Carry entry tree h mark s)
-    (keep : ∀ x, StableWord x → t.getMem x = s.getMem x) :
-    Carry entry tree h mark t := by
-  refine ⟨d.saved.keep (fun x hx => keep x (.inl hx)),?_,?_,
-    d.path.transfer (fun x hx => keep x (.inr (.inl hx))),
-    fun x hx => (keep x (.inl (.inr hx))).trans (d.high x hx),
-    fun x hx => (keep x (.inr (.inr hx))).trans (d.seed x hx)⟩
-  · intro i hi
-    refine Eq.trans ?_ (d.table i hi)
-    unfold MachineState.getWord32
-    rw [keep _ (.inl (.inr ?_))]
-    rw [alignToDword_toNat,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega : 16736256+4*i < 2^64)]
-    omega
-  · intro x
-    rw [keep _ (.inl (.inl (by split <;> decide)))]
-    exact d.tokens x
+/-- The ancestors of frame q demand the next frame on the path to q and
+hold no saved cursor: the search is below them. -/
+inductive Path (s : MachineState) : Nat → Prop
+  | root : Path s 1
+  | down (q : Nat) : 2 ≤ q → cursor s (q/2) = 0 → demand s (q/2) % 2 = q % 2 →
+      Path s (q/2) → Path s q
 
-theorem StableWord.away {x : Word} (hx : StableWord x) :
-    x.toNat < 4096 ∨ 4192 ≤ x.toNat := by
-  rcases hx with (d|d)|d|rfl|rfl
-  · simp only [List.mem_cons,List.not_mem_nil,or_false] at d
-    rcases d with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide
-  · omega
-  · unfold SavedPath.region at d
-    omega
-  · decide
-  · decide
+/-- Registers the search keeps throughout. -/
+structure Regs (s : MachineState) : Prop where
+  ctrl : s.getReg .x3 = 0xb2000
+  root : s.getReg .x6 = addr 1
+  mode : s.getReg .x7 = 0
+  modulus : s.getReg .x27 = 131
+  store : s.getReg .x28 = 0xa1fc0
+  buffer : s.getReg .x10 = 0x2000
+  input : s.getReg .x12 = 0x2040
 
-#print axioms Ready.active
-#print axioms Pay.active
-#print axioms Carry.transfer
-#print axioms StableWord.away
-end Alias29.U2752.LogCap
+/-- The frame invariant, with frame `p` possibly holding a pending record. -/
+structure Inv (p : Nat) (pending : Bool) (s : MachineState) : Prop where
+  regs : Regs s
+  fixed : ∀ j, Frame l j → Fixed l j s
+  filled : ∀ j, Frame l j → Filled l j s
+  counts : ∀ j, Inner l j → Counts l j (pending && j == p) s
+  saved : ∀ j, 2 ≤ j → Inner l j → Saved l j s
+  links : ∀ j, 2 ≤ j → Inner l j → Links l j s
+
+/-- A seek at frame q: pc at the seek code with x4 at frame q, below a
+descending path. -/
+structure Seek (q : Nat) (s : MachineState) : Prop where
+  pc : s.pc = LowerFrames.seekPC l
+  frame : s.getReg .x4 = addr q
+  inv : Inv l q false s
+  path : Path s q
+  inside : Frame l q
+
+/-- A return into frame q: x4 at the child c that just appended its record
+`used c - 1`, which q's demand asked for. -/
+structure Ret (q : Nat) (s : MachineState) : Prop where
+  pc : s.pc = LowerFrames.seekPC l + 72
+  child : s.getReg .x4 = addr (2*q + demand s q % 2)
+  inv : Inv l q true s
+  path : Path s q
+  inner : Inner l q
+  fresh : cursor s q = 0
+
+end Alias29.U2752.LogCap.State
