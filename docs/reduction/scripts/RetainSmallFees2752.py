@@ -6,6 +6,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from RetainExactSix2752 import walk, streams, digits, refined
 from Uniform2754WorkerThreeWalkFees import selected, hot
+from Uniform2754WorkerThreeMenuRows import front
 
 
 def keys(u):
@@ -46,3 +47,15 @@ if __name__ == "__main__":
     print(len(states), len(rows), len(groups), len(charges), sorted(counts.items()))
     assert (len(states), len(rows), len(groups), len(charges)) == (5001, 1170, 4797, 15851)
     assert [counts[d] for d in range(7)] == [8627, 4373, 1911, 705, 200, 34, 1]
+    starts = {key[:4] for key in charges if key[-1] < 2}
+    assert len(starts) == 183
+    assert all(key[:4] in starts for key in charges)
+    for big in (False, True):
+        degrees = {}
+        for d, m, r, b in sorted(starts):
+            assert 2*r <= 6-b
+            rows = front(6, d, 6-b, r, m, big)
+            degrees[d, m, r, b] = min(n for n, _, _ in rows)
+        assert Counter(degrees.values()) == {2: 52, 3: 75, 4: 46, 5: 10}
+        retained = sum(key[-1] >= degrees[key[:4]] for key in charges)
+        print("big", big, "retained", retained)

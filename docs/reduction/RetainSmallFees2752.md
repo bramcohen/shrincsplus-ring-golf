@@ -22,3 +22,11 @@ For M = 2 only three positions per Boolean branch are needed. A
 check of those six entries can therefore replace
 evaluation of the tariff at D = 0 or D = 1. If any check fails,
 retain the original tariff for that front.
+
+The pooled keys use 183 distinct fronts. The script checks each branch
+of each such front using the row generator. For each branch 52 fronts
+start at degree two, 75 at three, 46 at four and 10 at five. Thus the
+uniform cutoff leaves 2851 keys. Testing each branch against its own
+minimum leaves 1139 keys in each branch. These counts describe the
+Python evaluator. The Lean shortcut uses a checked predicate at the
+actual argument, so its validity does not depend on the support counts.
