@@ -1,5 +1,5 @@
-import SignLogLeafSteps2752
-import LowerLeafAllCore
+import SignLogLeafWitness2752
+import LowerLeafBridge
 import Uniform2752TracePrefix
 
 /-! Run all three lower leaf builders on the failure-log image. The trace
@@ -16,14 +16,6 @@ open SignLoop.Counter (TPrefix)
 set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1200000
-
-inductive Trace (h : Hash) :
-    MachineState → MachineState → List Query → ℕ → ℕ → Prop where
-  | steps {s t k c} (run : Steps image s k c t) : Trace h s t [] k c
-  | hash {q s} (op : Issued.QueryAt image q s) (one : q.blocks = 1) :
-      Trace h s (writeHash s (h q)) [q] 1 0
-  | trans {s t u tr xs k o j c} (first : Trace h s t tr k o) (next : Trace h t u xs j c) :
-      Trace h s u (tr ++ xs) (k+j) (o+c)
 
 variable {l : Layer} {s t : MachineState} {h : Hash} {k c b o : ℕ} {tr : List Query}
 
@@ -98,26 +90,11 @@ theorem Invariant.trace (inv : Invariant l s) (r : Word) (run : Exact h s t k c 
     obtain ⟨next,_,_,y,b,k⟩ := last mid
     exact ⟨next,_,_,x.trans y,by rw [List.length_append, a, b],by omega⟩
 
-def Segment (h : Hash) (s t : MachineState) : Prop := ∃ tr k o, Trace h s t tr k o
-
 private theorem part (inv : Invariant l s) (r : Word) (seg : LowerLeaf.All.Segment h s t) :
     Invariant l t ∧ Segment h (relink r s) (relink r t) := by
   obtain ⟨_,_,_,run⟩ := seg
   obtain ⟨endAt,_,_,trace,-,-⟩ := inv.trace r run
   exact ⟨endAt,_,_,_,trace⟩
-
-/-- The installed group witnesses use the zero link. Their actual counterparts
-are the relinked states, with the same memory, inputs and outputs. -/
-structure Built (l : Layer) (h : Hash) (s t : MachineState) : Prop where
-  pc : t.pc = s.getReg .x1 &&& ~~~1#64
-  link : t.getReg .x1 = s.getReg .x1
-  stack : t.getReg .x2 = s.getReg .x2
-  fixed : Fixed s t
-  cuts : ∀ g, g < groups l → ∃ a b,
-    Ready l a g (s.getReg .x11) ∧ Group l h a b g (s.getReg .x11) ∧
-    Segment h s (relink (s.getReg .x1) a) ∧
-    Segment h (relink (s.getReg .x1) a) (relink (s.getReg .x1) b) ∧
-    Segment h (relink (s.getReg .x1) b) t ∧ Fixed s a ∧ Stored l g b t
 
 /-- The entry PC and stack pointer suffice. The installed run can use any
 return link, so use zero and then relink its steps and group cuts. -/
