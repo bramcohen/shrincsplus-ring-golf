@@ -4484,6 +4484,7 @@ globs = [
   "SignLogCapMachine2752",
   "SignLogCapMeeting2752",
   "SignLogCapNarrow2752",
+  "SignLogCapNext2752",
   "SignLogCapNormalize2752",
   "SignLogCapOrders2752",
   "SignLogCapOwnerFrame2752",
