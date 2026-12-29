@@ -4211,6 +4211,7 @@ globs = [
   "SignLogSkipFrame2752",
   "SignLogSkipRun2752",
   "SignLogStep2752",
+  "SignLogStoredPosition2752",
   "SignLogTransport2752",
   "SignLookupTable",
   "SignLoopTermination",
