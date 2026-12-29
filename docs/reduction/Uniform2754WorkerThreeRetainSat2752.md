@@ -166,14 +166,15 @@ charges. The new flag is age one at step eight. It affects neither
 that scan nor the final cell.
 
 At step eight put h = j+b, with b ≤ 25 activations. For each last
-mask v, output c and age two count t₈, use
+mask v, output C and age two count t₈, use
 [MenuRank](scripts/Uniform2754WorkerThreeMenuRank.py) at shift 500.
-Sum the charges with output at least six into c = 6 at this t₈.
-Then round up at shift 32+8b and take the maximum over t₈ to get
-D(h,b,c,v). The pulse identity
-[kernelSix](../../src/Uniform2754ChainRimWarmKernel.lean) permits
-this order. The c = 6 column is zero for h < 6. Both maxima bound
-each possible choice with a nonnegative continuation.
+At each output C take the maximum over 0 ≤ t₈ ≤ b. Sum these
+maxima by c = min(C,6), then round each sum up once at shift
+32+8b to get D(h,b,c,v). The c = 6 column is zero for h < 6.
+For C ≥ 6, [saturated](../../src/Uniform2754ChainRimWarmKernel.lean)
+gives the same pulse for every choice of sleeper counts. Hence
+this sum bounds the cost of each choice of t₈. The two maxima
+for A and D preserve the inequality for nonnegative continuations.
 
 ### Older positions
 
@@ -455,10 +456,10 @@ The following work is common to the grouped and saturated calculations.
    numerator v at shift 500, it suffices to show
    `2^e · v ≤ 2^500 · x`. Here v is the nonnegative output of
    `splitPrice` or `finalCost` with the true flag gate applied.
-   For A take the sum of the two flags. For D sum the pulse at a
-   fixed t₈ first. Prove the tests for each feasible input before
-   taking a maximum. An exact catalogue identity is another way to
-   obtain these inequalities.
+   For A take the sum of the two flags before maximizing. For D
+   bound each output at shift 500 for every t₈, then sum the output
+   bounds from six onward before rounding the pulse. An exact
+   catalogue identity is another way to obtain these inequalities.
 2. Prove the forward distribution invariant through `sweep` on sound
    states. A useful induction statement bounds the sum against every
    nonnegative continuation. Distribute by `planSum` and use `planOrder`
