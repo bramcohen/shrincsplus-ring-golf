@@ -23,23 +23,25 @@ def allowed (ws : Windows) (p : Word) : Micro → Bool
 def checked (ws : Windows) (p : Word) (i : Instruction) : Bool :=
   if isEcall i then true else (classify i).any (allowed ws p)
 
-def scan (ws : Windows) (p : ℕ) : List (BitVec 32) → Bool
+abbrev Test := Word → Instruction → Bool
+
+def scan (test : Test) (p : ℕ) : List (BitVec 32) → Bool
   | [] => true
   | w :: rest =>
-    (decodeInstruction w).any (checked ws (BitVec.ofNat 64 p)) && scan ws (p+4) rest
+    (decodeInstruction w).any (test (BitVec.ofNat 64 p)) && scan test (p+4) rest
 
 def offset (a : ℕ) := (a - 0x1000) / 4
 
-def valid (ws : Windows) (w : ℕ × ℕ) : Bool :=
+def valid (test : Test) (w : ℕ × ℕ) : Bool :=
   decide (0x1000 ≤ w.1 ∧ w.1 % 4 = 0 ∧
     ∀ j < w.2, offset w.1 + j < 7964 ∧ offset w.1 + j ∉ changed) &&
-    scan ws w.1 ((Signer.image.code.drop (offset w.1)).take w.2)
+    scan test w.1 ((Signer.image.code.drop (offset w.1)).take w.2)
 
-variable {ws : Windows} {s t : MachineState} {i : Instruction}
+variable {ws : Windows} {test : Test} {s t : MachineState} {i : Instruction}
 
 private theorem scan_at {xs : List (BitVec 32)} {p j : ℕ} {w : BitVec 32}
-    (ok : scan ws p xs) (word : xs[j]? = some w) (dec : decodeInstruction w = some i) :
-    checked ws (BitVec.ofNat 64 (p+4*j)) i := by
+    (ok : scan test p xs) (word : xs[j]? = some w) (dec : decodeInstruction w = some i) :
+    test (BitVec.ofNat 64 (p+4*j)) i := by
   induction xs generalizing p j with
   | nil => simp at word
   | cons x xs ih =>
@@ -53,8 +55,8 @@ private theorem scan_at {xs : List (BitVec 32)} {p j : ℕ} {w : BitVec 32}
       rw [show p + 4 * (j+1) = p+4 + 4*j by omega]
       exact ih ok.2 word
 
-theorem fetched (ok : ws.all (valid ws)) (here : inside ws s.pc)
-    (op : fetch Signer.image s = some i) : fetch image s = some i ∧ checked ws s.pc i := by
+theorem fetched (ok : ws.all (valid test)) (here : inside ws s.pc)
+    (op : fetch Signer.image s = some i) : fetch image s = some i ∧ test s.pc i := by
   rw [inside,List.any_eq_true] at here
   obtain ⟨w,mem,range⟩ := here
   rw [decide_eq_true_eq] at range
@@ -103,7 +105,7 @@ private theorem move {m : Micro} (ok : allowed ws s.pc m) (step : m.exec s = som
   case jal => subst t; exact ok
   case jalr => contradiction
 
-theorem transport {n c : ℕ} (ok : ws.all (valid ws)) (here : inside ws s.pc)
+theorem transport {n c : ℕ} (ok : ws.all (valid (checked ws))) (here : inside ws s.pc)
     (run : Steps Signer.image s n c t) : Steps image s n c t := by
   induction run with
   | refl => exact .refl _
