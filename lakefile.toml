@@ -4676,6 +4676,7 @@ globs = [
   "Top2752Open",
   "Top2752Recovery",
   "Top2752Retained",
+  "Top2752RetryCost",
   "Top2752Scan",
   "Top2752ScanAnyMode",
   "Top2752ScanBlocks",
