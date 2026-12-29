@@ -4448,6 +4448,7 @@ globs = [
   "SignLogBootTokens2752",
   "SignLogBootTop2752",
   "SignLogBothStops2752",
+  "SignLogCapActive2752",
   "SignLogCapAssembly2752",
   "SignLogCapBoot2752",
   "SignLogCapBootFront2752",
