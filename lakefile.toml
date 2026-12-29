@@ -10339,6 +10339,7 @@ globs = [
   "Uniform2754ChainThreeNamedLink",
   "Uniform2754ChainThreeNamedLocal",
   "Uniform2754ChainThreeNamedPoly",
+  "Uniform2754ChainThreeNamedQuotient",
   "Uniform2754ChainThreeNamedReach",
   "Uniform2754ChainThreeNamedRolling",
   "Uniform2754ChainThreeNamedSites",
