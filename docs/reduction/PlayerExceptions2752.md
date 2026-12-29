@@ -63,6 +63,18 @@ sample need not be a signal. Use the following variant of the
 pointwise proof inside `pay`. It changes the premise and the final
 event used for payment. It does not infer the unguarded premise.
 
+Write G for Keep, positive real weight, absence of the earlier
+paid prefix cases and agreement at every prefix through n. The
+guarded premise (DescentK) used here is
+
+    G → 0 < w (Run p t x n) →
+      InactiveVerify ∨ UpperFail ∨ InputEv ∨ OutputHit ∨
+      Scan2754P.event P xs y.
+
+The second antecedent follows from G by terminal agreement. In
+particular no implication about a service after divergence is
+needed. To obtain G in the pointwise proof proceed as follows.
+
 1. Discard samples outside Keep or with nonpositive real weight.
    On the rest, pay the union of serviced input hits and indexed
    common-prefix input hits once. Include in the latter only
@@ -94,6 +106,19 @@ event used for payment. It does not infer the unguarded premise.
    Thus in the summed bound take B to be **marks or signal**.
    No unconditional inclusion of the raw event in the signal is
    used.
+
+If the guarded variant keeps the old B expression (OutputHit or
+raw event), there is an equivalent way to obtain the upper bound.
+Use the sample-dependent list argument of the player inequality.
+Take xs = c.sd on G with no Bₗ, serviced input or mark, and xs = []
+elsewhere. This affects only the argument of the comparison event,
+never the service or the reward. On G outside that smaller set one
+of the four exceptions already holds. On the smaller set the event
+implies signal by step 3. Elsewhere
+[gathered](../../src/Uniform2754FinalPEvent.lean) is empty and
+[onSet](../../src/Alias29ExternalEvent.lean) requires a guard witness
+in that empty type. Thus this B is pointwise at most η on usable
+samples, even when the comparison theorem sums B unconditionally.
 
 Each paid indicator dominates the retained weight on its case
 since the weight is at most one. This proves the needed pointwise
