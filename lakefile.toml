@@ -2366,6 +2366,7 @@ globs = [
   "HT3LaunchOfficial2752",
   "HT3LaunchPair2752",
   "HT3LaunchPairAppendFrame",
+  "HT3LaunchPairAppendState",
   "HT3LaunchPairReturnStack",
   "HT3LaunchParentFields2752",
   "HT3LaunchPartner2752",
