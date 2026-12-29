@@ -75,3 +75,15 @@ at most 40 remains inside the checked window through its last fetch.
 HASH calls have a separate rule for valid arguments and one block.
 Composing the two rules adds the block and ordinary charges separately
 while preserving the prefix ending at the same state.
+
+### Row cost
+
+The seed call costs 19 ordinary instructions before HASH and five
+after. The pair call costs 21 before and ten after. The link call
+costs 14 before and ten after. The latter two each pay three extra
+cycles for REMU. Their respective ordinary costs are 24, 34 and 27.
+The path test with its optional three stores costs at most four.
+The guard and its optional four stores cost at most five. One more
+branch reaches either the commit or another link. Thus each repeated
+link including the tests costs at most 37. Charge ten for the initial
+tests even when no link is needed.

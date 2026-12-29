@@ -32,6 +32,12 @@ theorem Charge.weaken (a : Charge h s t b o) (more : o ≤ d) : Charge h s t b d
   obtain ⟨i,x,le⟩ := a.prefixRun
   exact ⟨fun p ok => (a.segment p ok).weaken le_rfl more,i,x,by omega⟩
 
+theorem Charge.ordinary (h : Hash) (run : Steps Signer.image s n c t)
+    (low : 0x6a8c ≤ s.pc.toNat) (high : s.pc.toNat ≤ 0x6cf8) (lim : n ≤ 40) (le : n ≤ c) :
+    Charge h s t 0 c := by
+  obtain ⟨path,pre⟩ := short_run h run low (by omega) lim
+  exact ⟨fun post ok => .steps path (.next ok),n,pre,by omega⟩
+
 theorem Charge.steps (h : Hash) (run : Steps Signer.image s n n t)
     (low : 0x6a8c ≤ s.pc.toNat) (high : s.pc.toNat ≤ 0x6cf8) (lim : n ≤ 40) :
     Charge h s t 0 n := by
@@ -57,6 +63,7 @@ theorem Charge.hash (h : Hash) (op : fetch Signer.image s = some (.base .ECALL))
 
 #print axioms Charge.trans
 #print axioms Charge.weaken
+#print axioms Charge.ordinary
 #print axioms Charge.steps
 #print axioms Charge.hash
 end Alias29.U2752.SignerLog.Scan.TargetStages.RowWindow
