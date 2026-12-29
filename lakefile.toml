@@ -4572,6 +4572,7 @@ globs = [
   "SignLogCapSweep2752",
   "SignLogCapTables2752",
   "SignLogCapTail2752",
+  "SignLogCapTailWord2752",
   "SignLogCapTermination2752",
   "SignLogCapTopBack2752",
   "SignLogCapTopEnter2752",
