@@ -70,7 +70,7 @@ def ratePk3 : ℚ := (1 + 1 / 2^129) / ((2^128 / 5 : ℕ) : ℚ)
 
 def actionTable2752 : Fin 14 → ActionRate
   | 0  => ⟨1, 0, 0⟩
-  | 1  => ⟨1, Uniform2754.Menu.Transport.Probe.ceiling, Uniform2754.Menu.m⟩
+  | 1  => ⟨1, (1 + 1/2^60) * Uniform2754.Menu.Transport.Probe.ceiling, Uniform2754.Menu.m⟩
   | 2  => ⟨1, Uniform2754.Menu.m, Uniform2754.Menu.m⟩
   | 3  => ⟨1, 0, 2 * Uniform2754.Menu.m⟩
   | 4  => ⟨1, 0, rateM⟩
