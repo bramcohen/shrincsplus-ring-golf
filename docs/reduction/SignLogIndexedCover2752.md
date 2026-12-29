@@ -82,3 +82,26 @@ Allow 700 million for a paired owner stop. Handoffs of 567, 346 and
 2,794 million. A launch of up to 44 million and the five additional
 steps fit in 2,839 million. These are interpreter allowances, with
 the paired owner stop and the launch as separate hypotheses.
+
+## Startup and root
+
+Stop at the earlier of the boot and scan addresses. Require the boot
+address, the two zero counters, saved input and path, the empty bitmap
+and log, the count table and the stored tokens of the root pair. The
+boot-only stopped interpreter then agrees in state and step count.
+The 33-step suffix to the scan makes no calls, so common calls on
+the earlier prefix suffice for the startup used by the comparison.
+Read the mark from the stored root tokens. The stopped indicator is
+one for every successful root and missing output, which is the
+premise of the capped actual cover constructor.
+
+## Selected launch
+
+The capped guard affects the next scan, leaving the paying decoder
+and HT3 walk unchanged. At index i the copied x25 gives the salt
+for n = N−(i+1). The decoder saves i+1 and j+1, with j < 15,
+and reaches the tree in 310 steps. The saved path supplies the
+children and table for at most 5,523 further steps. Count cells
+lie between 0x10000 and 0x40000, disjoint from writes by both parts.
+Retain the actual decoder state for the lower request. This yields
+5,833 interpreter steps and 6,058 ordinary cycles from the payment.
