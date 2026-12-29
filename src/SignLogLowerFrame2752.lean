@@ -1,6 +1,5 @@
-import SignLogResumePath2752
+import SignLogRetryHandoff2752
 import SignLogLeafBuild2752
-import SignMenuRouteFrame
 
 /-! See docs/reduction/SignLogLowerFrame2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan
@@ -16,8 +15,8 @@ structure LowerFrame (s t : MachineState) : Prop where
   log : Refusal.LogFrame s t
 
 namespace LowerFrame
-open Attached (Layer Handoff markBase)
-open Attached.Route (Keep Counter Fields)
+open Attached (Layer Handoff)
+open Attached.Route (Keep Counter)
 variable {s t u : MachineState} {h : Hash} {l : Layer}
   {r k j b : ℕ} {p : Lower.Pairs} {f : Stage}
 
@@ -51,34 +50,29 @@ theorem leaf (a : Leaf.Built l h s t) : LowerFrame s t := by
   rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
   omega
 
-theorem handoff (a : Handoff l r k p s t) : LowerFrame s t := by
-  refine ⟨Attached.Route.Frame.handoff SavedPath.retained a,?_⟩
-  intro i hi
-  apply a.frame
-  have small : 0x58200 ≤ (BitVec.ofNat 64 (0x58200 + 8*i)).toNat ∧
-      (BitVec.ofNat 64 (0x58200 + 8*i)).toNat < 0x59000 := by
-    rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
-    omega
-  have bound : 0x59000 ≤ markBase l := by cases l <;> decide
-  refine ⟨⟨.inl (by omega),?_⟩,?_,.inl (by omega)⟩
-  · simp only [List.mem_cons,List.not_mem_nil,or_false]
-    rintro (e|e|e|e|e) <;> rw [e] at small <;> cases l <;> exact absurd small (by decide)
-  · intro e
-    rw [e] at small
-    exact absurd small (by decide)
-
-theorem retry (a : LowerFrame s t) (stack : t.getReg .x2 = 0x18d0) : RetryFrame s t := by
-  refine ⟨stack,?_⟩
-  intro x hx
-  rcases hx with w|(m|m|⟨i,hi,rfl⟩)|c
-  · exact a.route.retry x (.inl w)
-  · exact a.route.retry x (.inr (.inl m))
-  · exact a.route.retry x (.inr (.inr m))
+theorem full (a : LowerFrame s t) : Attached.Route.Frame retryExtra s t := by
+  intro q hq
+  rcases hq with w|m|(e|⟨i,hi,rfl⟩)|c
+  · exact a.route q (.inl w)
+  · exact a.route q (.inr (.inl m))
+  · exact a.route q (.inr (.inr (.inl e)))
   · exact a.log i hi
-  · simp only [List.mem_cons,List.not_mem_nil,or_false] at c
-    rcases c with rfl|rfl|rfl|rfl|rfl|rfl
-    all_goals first | exact a.route.counter _ (by unfold Counter; decide)
-                    | exact a.route.fields _ (by unfold Fields; decide)
+  · exact a.route q (.inr (.inr (.inr c)))
+
+theorem of_full (d : Attached.Route.Frame retryExtra s t) : LowerFrame s t := by
+  refine ⟨?_,fun i hi => d _ (.inr (.inr (.inl (.inr ⟨i,hi,rfl⟩))))⟩
+  intro q hq
+  rcases hq with w|m|e|c
+  · exact d q (.inl w)
+  · exact d q (.inr (.inl m))
+  · exact d q (.inr (.inr (.inl (.inl e))))
+  · exact d q (.inr (.inr (.inr c)))
+
+theorem handoff (a : Handoff l r k p s t) : LowerFrame s t :=
+  of_full (retry_handoff a)
+
+theorem retry (a : LowerFrame s t) (stack : t.getReg .x2 = 0x18d0) : RetryFrame s t :=
+  (route_retry stack a.full).1
 
 theorem failure (a : LowerFrame s t) (stack : t.getReg .x2 = 0x18d0)
     (pc : t.pc = failurePC f) (link : ExitLink image h s t j) (room : j + 45 ≤ b) :
