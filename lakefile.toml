@@ -2671,6 +2671,7 @@ globs = [
   "HT3LiveSecondInsertionRetained",
   "HT3LiveSecondKeptDraw",
   "HT3LiveSecondLabelsAgree",
+  "HT3LiveSecondPairBeforeStart",
   "HT3LiveSecondPairFront",
   "HT3LiveSecondPairHeaderRead",
   "HT3LiveSecondPairLeftSpan",
