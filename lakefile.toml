@@ -6895,6 +6895,7 @@ globs = [
   "Uniform2752PlayerPathCount",
   "Uniform2752PlayerPathPay",
   "Uniform2752PlayerPathPolicy",
+  "Uniform2752PlayerPathReal",
   "Uniform2752PrefixFoldMoments",
   "Uniform2752PriceTables",
   "Uniform2752PricedCount",
