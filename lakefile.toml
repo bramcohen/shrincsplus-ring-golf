@@ -4649,6 +4649,7 @@ globs = [
   "Timing",
   "TinyPlan",
   "Top2752Blocks",
+  "Top2752InitialSeek",
   "Top2752KeygenTie",
   "Top2752Leaves",
   "Top2752Narrow",
