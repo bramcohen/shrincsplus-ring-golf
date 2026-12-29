@@ -2525,6 +2525,7 @@ globs = [
   "HT3LiveFreshSavedKeep",
   "HT3LiveFreshSavedRecord",
   "HT3LiveGroupFourRun",
+  "HT3LiveGroupFourSavedDraw",
   "HT3LiveGroupPairRun",
   "HT3LiveGroupTipRun",
   "HT3LiveHashExitPC",
