@@ -4406,6 +4406,7 @@ globs = [
   "SignLogSkipFrame2752",
   "SignLogSkipRate2752",
   "SignLogSkipRun2752",
+  "SignLogStageLocations2752",
   "SignLogStep2752",
   "SignLogTarget2752",
   "SignLogTargetDomain2752",
