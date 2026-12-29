@@ -350,3 +350,8 @@ in this frame has index below the current count, so its link is below
 END. This proves separation from every terminal of this frame with
 no pairwise comparisons between records. The pending link must
 already read zero at dispatch.
+
+A root scan can change only the word at 0x101058. No frame starts
+there, since frame starts differ from 0x101000 by multiples of 64.
+No occupied record intersects that word either. Both inventories
+retain their old counts, common starts and common live triples.
