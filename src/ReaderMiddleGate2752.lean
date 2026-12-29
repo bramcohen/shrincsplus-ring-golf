@@ -51,12 +51,12 @@ variable {sz : Sizes} {K : Type}
 section middle
 variable {V : Type} (M : MData V) (hid : History sz → V → Prop)
 
-theorem ringQuery_val (r : Ring) : (ringQuery r).2.toNat = r.packet := by
+theorem ringQuery_val (r : Uniform2754.Calls.Wire.Ring) : (ringQuery r).2.toNat = r.packet := by
   unfold ringQuery
   simp only [BitVec.toNat_ofNat]
-  exact Nat.mod_eq_of_lt (Ring.bound r)
+  exact Nat.mod_eq_of_lt (Uniform2754.Calls.Wire.Ring.bound r)
 
-theorem mdecode_live (r : Ring) (h : M.kind r = .unary ∨ M.kind r = .half) :
+theorem mdecode_live (r : Uniform2754.Calls.Wire.Ring) (h : M.kind r = .unary ∨ M.kind r = .half) :
     M.decode (ringQuery r) = some r := by
   unfold MData.decode
   rw [dif_pos ⟨r, h, rfl, (ringQuery_val r).symm⟩]
@@ -64,23 +64,25 @@ theorem mdecode_live (r : Ring) (h : M.kind r = .unary ∨ M.kind r = .half) :
   generalize_proofs hx
   obtain ⟨-, -, hv⟩ := hx.choose_spec
   rw [ringQuery_val] at hv
-  exact Ring.unique hv
+  exact Uniform2754.Calls.Wire.Ring.unique hv
 
-theorem mdecode_deleted (r : Ring) (h : M.kind r = .none) : M.decode (ringQuery r) = none := by
+theorem mdecode_deleted (r : Uniform2754.Calls.Wire.Ring) (h : M.kind r = .none) : M.decode (ringQuery r) = none := by
   unfold MData.decode
   rw [dif_neg]
   rintro ⟨r', k, -, hv⟩
   rw [ringQuery_val] at hv
-  rw [Ring.unique hv] at k
+  rw [Uniform2754.Calls.Wire.Ring.unique hv] at k
   rcases k with k | k <;> rw [h] at k <;> cases k
 
-theorem hit_live {es : History sz} {r : Ring} (h : M.Hit hid es r) :
+theorem hit_live {es : History sz} {r : Uniform2754.Calls.Wire.Ring} (h : M.Hit hid es r) :
     M.kind r = .unary ∨ M.kind r = .half := by
-  unfold MData.Hit at h
   cases e : M.kind r with
   | unary => exact .inl rfl
   | half => exact .inr rfl
-  | none => rw [e] at h; exact h.elim
+  | none =>
+    unfold MData.Hit at h
+    rw [e] at h
+    exact False.elim h
 
 /-- No lost physical hit. -/
 theorem physMid_hit (Δ : Deep sz K) (x : K × Coord → Label) {n : ℕ} (t : Raw sz Bool) (d : Tp n)
@@ -99,19 +101,24 @@ variable (U : UData sz) {V : Type} (R : RData) (Q : QData) (zavail : History sz 
   (M : MData V) (hid : History sz → V → Prop) (vs : VarSel M) (fi : FixedIn M) (vo : ValOut M)
   (un : UniqueM M) (pl : PhysLive U)
 
-theorem gate_deleted (r : Ring) (h : M.kind r = .none) (s : GCell (fams4 (K := K) U R Q zavail M hid vs fi vo un pl))
+theorem gate_deleted (r : Uniform2754.Calls.Wire.Ring) (h : M.kind r = .none)
+    (s : GCell (fams4 (K := K) U R Q zavail M hid vs fi vo un pl))
     (e : gateAt (fams4 (K := K) U R Q zavail M hid vs fi vo un pl) (ringQuery r) = some s) :
     s.1 ≠ 1 := by
   intro h1
   have dc := gateAt_some _ e
   obtain ⟨kk, c⟩ := s
-  simp only at h1
-  subst h1
-  have d : M.decode (ringQuery r) = some c := dc
-  rw [mdecode_deleted M r h] at d
-  cases d
+  simp only at h1 dc
+  match kk, c, dc, h1 with
+  | ⟨0, _⟩, _, _, h1 => exact absurd (congrArg Fin.val h1) (by decide)
+  | ⟨1, _⟩, c, dc, _ =>
+    have d : M.decode (ringQuery r) = some c := dc
+    rw [mdecode_deleted M r h] at d
+    cases d
+  | ⟨2, _⟩, _, _, h1 => exact absurd (congrArg Fin.val h1) (by decide)
+  | ⟨3, _⟩, _, _, h1 => exact absurd (congrArg Fin.val h1) (by decide)
 
-theorem deleted_background (r : Ring) (h : M.kind r = .none)
+theorem deleted_background (r : Uniform2754.Calls.Wire.Ring) (h : M.kind r = .none)
     (hq : Q.decode (ringQuery r) = none) (hr : ringQuery r ∉ R.cells) (hu : ringQuery r ∉ U.cells) :
     gateAt (fams4 (K := K) U R Q zavail M hid vs fi vo un pl) (ringQuery r) = none := by
   cases e : gateAt (fams4 (K := K) U R Q zavail M hid vs fi vo un pl) (ringQuery r) with
@@ -140,7 +147,7 @@ theorem deleted_background (r : Ring) (h : M.kind r = .none)
 end gate
 
 /-- A deleted middle cell with no other family cell is background in the gate's model table. -/
-theorem deleted_T0 {V : Type} (G : ReaderGateOff sz K V) (r : Ring) (h : G.M.kind r = .none)
+theorem deleted_T0 {V : Type} (G : ReaderGateOff sz K V) (r : Uniform2754.Calls.Wire.Ring) (h : G.M.kind r = .none)
     (hq : G.Q.decode (ringQuery r) = none) (hr : ringQuery r ∉ G.R.cells)
     (hu : ringQuery r ∉ G.U.cells) (dn : deepAt G.Δ (ringQuery r) = none)
     (ni : ¬ G.Inst (ringQuery r)) : G.T₀ (ringQuery r) = G.bg (ringQuery r) :=
@@ -155,4 +162,3 @@ theorem deleted_T0 {V : Type} (G : ReaderGateOff sz K V) (r : Ring) (h : G.M.kin
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
 
-/- p 1798544233 -/
