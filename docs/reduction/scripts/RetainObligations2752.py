@@ -85,6 +85,13 @@ def inventory():
                 'Uniform2754LightStreamFlight','Uniform2754ChainRimWarmMasks',
                 'Uniform2754ChainRimWarmSweep']
     targets.append("WarmDirect2752")
+    targets.extend(["Uniform2754ChainRimOffsetLibrary", J+"Deck",
+                    "Uniform2752LocalFourRetained", J+"LightTop", J+"LightTotal"])
+    main = ["Uniform2754ChainRim"+x for x in ("OffsetLibrary","WarmMasks","WarmSweep")]
+    main += [J+x for x in ("Deck","Joined","LightJoined","LightTop","LightTotal")]
+    missing = set().union(*(gaps(name) for name in main))
+    print("Main route distinct excluded, unlisted",len(missing & EXCLUDED),len(missing-EXCLUDED))
+    assert not missing-EXCLUDED
     for name in targets:
         holes = gaps(name)
         print(name,len(holes & EXCLUDED),len(holes-EXCLUDED),
