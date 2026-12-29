@@ -5186,6 +5186,7 @@ globs = [
   "Uniform2752ComparisonBills",
   "Uniform2752CompressionBudgets",
   "Uniform2752CoupledDeepRule",
+  "Uniform2752CoupledDisj",
   "Uniform2752CoupledExchange",
   "Uniform2752CoupledGate",
   "Uniform2752CoupledMiddle",
