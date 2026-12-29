@@ -192,3 +192,15 @@ words at 4160, 4168, 4176. Seed uses the first two. Pair and link
 also need the same radix in x3 for the remainder instruction.
 The radix after seed is 135, after link it is 131, and the pair
 retains its incoming radix.
+
+### Paired conditional writes
+
+At PC 193 the sibling test compares x28 with x29 and optionally writes
+the current triple at x30. At PC 197 the guard test compares x28 with
+x31 and optionally writes the triple at 8192. For either test and any
+address, equal old values imply equal new values. At a matching serial
+the three new lanes agree independently of the old values. Thus each
+later test preserves every equality already established. Off-packet
+words also survive each hash call. Iterate this argument downward from
+the column's maximum serial to its base, taking a unary call exactly
+when the current serial exceeds the base. The last test pair is included.
