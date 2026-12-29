@@ -47,6 +47,12 @@ def check():
         assert jump(seek + 152, 1) == 0x3c18
         assert jump(seek + 528, 1) == 0x3c54
         assert jump(seek + 600, 0) == seek + 1156
+        assert [word(seek + i) for i in (576, 580, 584)] == [
+            0x02040813, 0x01022223, 0xe00380e3]
+        branch = word(seek + 584)
+        offset = (((branch >> 8 & 15) << 1) + ((branch >> 25 & 63) << 5)
+                  + ((branch >> 7 & 1) << 11) - ((branch >> 31) << 12))
+        assert 584 + offset == 72
         cursor = 0x104000
         heads = []
         for level, cap in enumerate([0, 12250, 2640, 1250] + tail):

@@ -418,3 +418,22 @@ at the return address. The surrounding search must still supply the
 child computation, move END on a save, and preserve the suspended
 search across a continuing callback. The local cycle bounds alone do
 not establish the total search budget.
+
+### Commit after a saved append
+
+The common three-word block at seek + 576 computes x8 + 32,
+stores its low 32 bits into the END field and tests x7.
+On the paid path x7 is zero. The displacement is −512 from
+seek + 584, so the next PC is seek + 72. The block costs three
+ordinary steps. Room at the pending address places the new END
+at or below LIMIT, below 2^32. START in the other half of the
+word is preserved. The only aligned address touched is the
+frame base, outside all live records and indexed links.
+
+With both machines at the saved return, assume the pending triples
+agree. The three-step commit changes no live label or child word,
+including those of the pending record. Apply the paired inventory
+append to the two frame updates. This yields the common count
+increment at the chosen child and common live triples up to the
+new ends. The caller must provide the inventory after the link
+store and before this commit.
