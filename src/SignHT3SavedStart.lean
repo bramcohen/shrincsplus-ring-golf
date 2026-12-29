@@ -33,7 +33,7 @@ structure Cache (tree s : MachineState) (q : Node × Node) : Prop where
   stored : TopTokens.Stored s q
 
 variable {tree entry s u v : MachineState} {q : Node × Node}
-  {S : OpenScan} {t : Top2752 S.toScan} {input : ShrincsGolf.Input images2752.sizes .sign}
+  {S : OpenScan} {t : Top2752 S.toScan} {input : ShrincsGolf.Input legacy2752.sizes .sign}
 
 /-- The count, narrowing, seed and scan workspaces end below the bitmap.
 This also protects the signer's packing fields and retained node bank. -/
@@ -76,10 +76,10 @@ private theorem bounds {a : Word} (h : StartupWord a) :
   · omega
 
 private theorem counts (roots : Roots tree (S.chosen t.out))
-    (d : Scan.Chosen (initialState images2752 .sign input) (TopTokens.mark (S.pair t.out)) tree) :
+    (d : Scan.Chosen (initialState legacy2752 .sign input) (TopTokens.mark (S.pair t.out)) tree) :
     ∃ u j c, Steps image (tree.setPC 0x1018) j c u ∧ j ≤ 51860 ∧ c ≤ 51878 ∧
       u.pc = 0x1114 ∧ u.getReg .x2 = 0x18d0 ∧
-      BeforeSeed (initialState images2752 .sign input) u ∧ Cache tree u (S.pair t.out) ∧
+      BeforeSeed (initialState legacy2752 .sign input) u ∧ Cache tree u (S.pair t.out) ∧
       High tree u := by
   have sel := roots.selected
   have start : SaveTop.Selected (tree.setPC 0x1018) (SaveTop.source tree) :=
@@ -100,11 +100,11 @@ private theorem counts (roots : Roots tree (S.chosen t.out))
     unfold SavedPath.region at hx
     exact splitDone.frame x (by omega)
   have empty (x : Word) (lo : 0x10000 ≤ x.toNat) (hi : x.toNat < 0x40000) : b.getMem x = 0 := by
-    have base : dataBase (images2752.image .sign) = 0xff6000 := base_eq
-    have len : (images2752.image .sign).data.length = 40960 := data_length
+    have base : dataBase (legacy2752.image .sign) = 0xff6000 := base_eq
+    have len : (legacy2752.image .sign).data.length = 40960 := data_length
     rw [splitDone.frame _ (by omega), done.frame _ (by omega), MachineState.getMem_setPC,
       d.frame _ (.inr ⟨lo, hi⟩)]
-    exact initialState_sign_getMem_zero images2752 input x rfl rfl (by omega)
+    exact initialState_sign_getMem_zero legacy2752 input x rfl rfl (by omega)
       (by rw [base]; omega) (by rw [base, len]; decide)
   obtain ⟨u, j', c', hj', hc', build, out⟩ := Counts.run splitDone.pc empty
   refine ⟨u, _, _, (copy.trans splitRun).trans build, by omega, by omega, out.pc,
@@ -161,8 +161,8 @@ records and the loaded image. -/
 theorem Roots.start_high (roots : Roots tree (S.chosen t.out))
     (state : tree.getReg .x2 = 0x18d0)
     (frame : ∀ a, StartupWord a ∨ (0x10000 ≤ a.toNat ∧ a.toNat < 0x40000) →
-      tree.getMem a = (initialState images2752 .sign input).getMem a) (h : Hash) :
-    let z := initialState images2752 .sign input
+      tree.getMem a = (initialState legacy2752 .sign input).getMem a) (h : Hash) :
+    let z := initialState legacy2752 .sign input
     let q := S.pair t.out
     ∃ v j c, j ≤ 55507 ∧ c ≤ 55654 ∧
       Live z h (TopTokens.mark q) (withMemory z h (projection tree q))
@@ -178,8 +178,8 @@ theorem Roots.start_high (roots : Roots tree (S.chosen t.out))
 theorem Roots.start_kept (roots : Roots tree (S.chosen t.out))
     (state : tree.getReg .x2 = 0x18d0)
     (frame : ∀ a, StartupWord a ∨ (0x10000 ≤ a.toNat ∧ a.toNat < 0x40000) →
-      tree.getMem a = (initialState images2752 .sign input).getMem a) (h : Hash) :
-    let z := initialState images2752 .sign input
+      tree.getMem a = (initialState legacy2752 .sign input).getMem a) (h : Hash) :
+    let z := initialState legacy2752 .sign input
     let q := S.pair t.out
     ∃ v j c, j ≤ 55507 ∧ c ≤ 55654 ∧
       Live z h (TopTokens.mark q) (withMemory z h (projection tree q))
@@ -192,8 +192,8 @@ theorem Roots.start_kept (roots : Roots tree (S.chosen t.out))
 theorem Roots.start (roots : Roots tree (S.chosen t.out))
     (state : tree.getReg .x2 = 0x18d0)
     (frame : ∀ a, StartupWord a ∨ (0x10000 ≤ a.toNat ∧ a.toNat < 0x40000) →
-      tree.getMem a = (initialState images2752 .sign input).getMem a) (h : Hash) :
-    let z := initialState images2752 .sign input
+      tree.getMem a = (initialState legacy2752 .sign input).getMem a) (h : Hash) :
+    let z := initialState legacy2752 .sign input
     let q := S.pair t.out
     ∃ v j c, j ≤ 55507 ∧ c ≤ 55654 ∧
       Live z h (TopTokens.mark q) (withMemory z h (projection tree q))
