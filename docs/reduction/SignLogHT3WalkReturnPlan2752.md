@@ -159,3 +159,72 @@ Cheapest falsifying checks, in order:
    against the installer's widths (`72C` from `0xc0000`, last at `0x4d7210 < 2^24`).
 2. `Input.parentEq` and `modulus` hold at every frame from Shape.
 3. `insertionCost r blocks` at `r = Cⱼ`, `blocks = Cⱼ` is below `16Cⱼ² + 850Cⱼ`.
+
+## Tip phase (done in Lean, 29 Dec)
+
+`SignLogHT3BatchTip{Finish,Insert,Phase,Step,Run,Start}2752` and `SignLogHT3BatchDone2752`.
+The invariant `Snap f` keeps the first-pass `Heap` against a snapshot that is taken again
+after each finished tip. A finished tip keeps END at `START + 32·5`, so `Heap` still holds at
+every frame. `Snap.tips` charges each remaining tip record its `recCost`, which comes out of
+the residual `recLeft`. It also charges 90 static steps per tip (seek 4 plus
+`finish_tip ≤ 21 + 13·5`), 37,080 in all. Each record costs one block.
+
+## Join phase design (frames 411..5)
+
+**Why the tip invariant does not carry over.** A finished join holds up to `2Cⱼ` records:
+the lazy prefix plus the combine extension. Its END can therefore pass `START + 32·cap`, and
+`Heap.finish`/`Heap.bound` fail at that frame. No choice of snapshot repairs this, because
+`Heap.start` and `Heap.finish` both read the live state.
+
+**Invariant `JSnap f`** (seek of frame `f`, mode one, `5 ≤ f ≤ 411`):
+
+* `HeapUpTo f q s c st cur`. This is the `Heap` fields with `finish`, `bound`, `step` and
+  `cursor` restricted to frames `j ≤ f`, plus `start` at every frame and `outside` against
+  `Written q`.
+* `Shape q`, the 72C footprint, OUT/STOP for all frames, and `fresh` (USED = OUT) for `j ≤ f`.
+* `Done` for every `j > f`, as in `Snap`. A finished join also has
+  `END ≤ START + 64·cap` and its records up to COMPLETE unchanged.
+* `Records` restricted to `j ≤ f`, the ports, x6, the kept registers, and the link.
+
+**Events at join `f` in mode one, before full.**
+
+1. Seek: the join dispatches to the live branch (`range`) or to `batch_draw`. `batch_draw`
+   either sends `done` to `loc 159` or goes on to `range`, then `partners`.
+2. The draws read only the children's START and COMPLETE (`startAt`, `complete`) and records
+   below COMPLETE. Both children are `Done`, so their reads are fixed.
+3. On a hit the pair packet goes through HASH and the twin scan, then stores into list `f`.
+   `TopTwins.target` then returns to seek, as in mode one. This is the first-pass
+   `PairStore`/`MatchInsert` argument with `HeapUpTo` in place of `Heap`. Only frame `f` is
+   written, and `f` is below every finished frame.
+4. On exhaustion the draw advances: STEP goes up by one and CUR is cleared.
+
+**Price of the events.** The residual `mu` pays for them as in the first pass. A draw at
+STEP `x` pays `stepCost x`, out of `stepLeft (stepCap f) (st f)`, since STEP stays below
+`total ≤ 2D_f = stepCap f`. An insertion at count `n` pays `recCost n`, out of `recLeft`.
+Mode one adds `batch_draw` (10) and the range clipping (≤ 5) to each draw. That is at most
+20 more than a mode-zero draw, so at most `20·2D = 1,191,400` in all. It is booked statically
+against the slack: the account's cap is 1,052,065,617 and the paper total is 1,024.5M.
+
+**At full (`loc 159` → combine `loc 300`).** `HT3.FixedBatch.batch` (worker 9,
+`SignLogHT3FixedBatch2752`, not on main yet) gives a `FixedSegment` to `Loop.Batch` within
+`Loop.budget`. `Batch.amortized_exact` then tightens the step count to
+`setup + 8(n+1)m + (7r+16)|ys| + insertionCost r blocks + 10`, with `m, n ≤ D_f`,
+`r, blocks ≤ C_f`. `Loop.Input` comes from `JSnap f`: the frame words, the children's OUT
+and USED, and each child output pointer's span in its complete prefix. The filter exit
+decrements to `f−1` and keeps mode one. `JSnap (f−1)` follows, with `f` now `Done`.
+
+**Static per-frame charge.** `F_f = setup + 8(D_f+1)D_f + (7C_f+16)C_f + insertionCost C_f C_f
++ 10 + 500`, summed over `5..411`. The paper total is 235.7M, already in the 1,024.5M.
+
+**Handoff.** `JSnap 5` (frame 5 in mode one, before its lazy completion) is translated into
+worker 9's `Low.Handoff` (`pc = 0x5cb8` = `loc 159` …). Check first: worker 9's handoff is at
+`loc 159` (full) of frame 5, not at the seek. If so, frame 5's lazy completion is mine, and the
+induction stops at the seek-full of frame 5.
+
+Cheapest falsifying checks for this phase, in order:
+
+1. The mode-one draw reads no child END. Verified in `TopSeekRows` (`startAt`, `complete`,
+   `limit` and `current` read START, COMPLETE, STEP and the x8/x9 frames only).
+2. Pair stores at `f` write only frame `f`, the packet and list `f` below `START + 32·cap`
+   (first-pass `store_mem`, needs only the frame-`f` fields).
+3. Combine writes at most `C_f` records past COMPLETE: `Batch.blocks ≤ g.cap`.
