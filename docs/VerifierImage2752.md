@@ -116,5 +116,8 @@ prefix costs 215 cycles and one compression. With the test oracle, the
 companion images' example (secret bytes `00..1f`, message bytes `20..3f`)
 accepted in 142,320 instructions, 478,575 cycles and 2,257 compressions.
 All 2,257 requests and answers agreed with the reference checker.
-The example is one execution. End-to-end Lean proofs of correctness,
-termination and the all-input cycle and compression bounds remain open.
+For arbitrary inputs and HASH, Lean proves [termination and the
+resource bounds](VerifierBudget2752.md) for this verifier. The
+[reference computation](VerifierReference2752.md) determines the
+outcome and gives an exact count of 2,257 compressions on acceptance.
+The honest keygen and signer still need to supply matching inputs.
