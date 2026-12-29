@@ -4808,6 +4808,7 @@ globs = [
   "SignRouteTipSibling",
   "SignRouteTipSlot",
   "SignRouteTipThird",
+  "SignRouteTipThirdCost",
   "SignRouteTipThree",
   "SignRouteTree",
   "SignRouteWaiting",
