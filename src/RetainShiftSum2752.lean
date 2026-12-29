@@ -13,7 +13,8 @@ theorem local_shift (f g : ℕ → ℕ) (n k x : ℕ)
   induction n generalizing k x with
   | zero => exact eq x le_rfl (by omega)
   | succ n ih =>
-    rw [sleepy, sleepy g, ih (k-1) x (fun y lo hi => eq y lo (by omega)),
+    simp only [sleepy]
+    rw [ih (k-1) x (fun y lo hi => eq y lo (by omega)),
       ih (k-1) (x+1) (fun y lo hi => eq y (by omega) (by omega))]
 
 theorem sum_shift (m : ℕ) (c r : ℕ → ℕ) (f : ℕ → ℕ → ℕ) (n k x : ℕ) :
@@ -25,7 +26,7 @@ theorem sum_shift (m : ℕ) (c r : ℕ → ℕ) (f : ℕ → ℕ → ℕ) (n k x
     rw [sleepy, ih, ih, mul_sum, mul_sum, ← sum_add_distrib]
     apply sum_congr rfl
     intro j _
-    rw [sleepy (f j) (n+1), show x+1+r j = x+r j+1 by omega]
+    rw [sleepy, show x+1+r j = x+r j+1 by omega]
     ring
 
 theorem compose_hot (f : ℕ → ℕ) (n k m x : ℕ) (hk : k ≤ n) :

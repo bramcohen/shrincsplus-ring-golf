@@ -52,9 +52,22 @@ def walkMass (D : Books) (S : Thresholds) (t : Fin 28) (i : Fin 3)
   numerator D gridUnit i (t.val+1) (S i t).1 (S i t).2 0 +
     B 7 (terminal gridUnit i (t.val+1) false)
 
-private theorem joinMass (x y u : ℕ) :
-    (x : ℚ) / u + (y : ℚ) / u = ((x+y : ℕ) : ℚ) / u := by
-  rw [Nat.cast_add, add_div]
+private theorem divisor_last (R : ℕ) (i : Fin 3) (q : ℕ) :
+    divisor R i q 0 = 2^192 * rowUnit R q := by
+  unfold divisor
+  apply congrArg (fun n : ℕ => 2^192 * n)
+  rw [deckUnit, if_pos (by rfl)]
+
+private theorem population_last (R : ℕ) (i : Fin 3) (q : ℕ) :
+    populationUnit R i q 7 = 2^192 * rowUnit R q := by
+  unfold populationUnit
+  apply congrArg (fun n : ℕ => 2^192 * n)
+  change rollUnit (Event.width i) q (rowUnit R q) 0 = _
+  rw [rollUnit]
+
+private theorem joinMass (x y a b u : ℕ) (ha : a = u) (hb : b = u) :
+    (x : ℚ) / a + (y : ℚ) / b = ((x+y : ℕ) : ℚ) / u := by
+  rw [ha, hb, Nat.cast_add, add_div]
 
 theorem massPrice (D : Books) (S : Thresholds) (t : Fin 28) (i : Fin 3)
     (B : Populations) :
@@ -62,7 +75,9 @@ theorem massPrice (D : Books) (S : Thresholds) (t : Fin 28) (i : Fin 3)
       scaledTable gridUnit i (t.val+1) B 7 (terminal gridUnit i (t.val+1) false) =
         (walkMass D S t i B : ℚ) / (walkUnit (t.val+1) : ℚ) := by
   exact joinMass (numerator D gridUnit i (t.val+1) (S i t).1 (S i t).2 0)
-    (B 7 (terminal gridUnit i (t.val+1) false)) (walkUnit (t.val+1))
+    (B 7 (terminal gridUnit i (t.val+1) false))
+    (divisor gridUnit i (t.val+1) 0) (populationUnit gridUnit i (t.val+1) 7)
+    (walkUnit (t.val+1)) (divisor_last gridUnit i _) (population_last gridUnit i _)
 
 theorem widthTotal_mono (t : Fin 28) (i : Fin 3) {m n : ℕ} (h : m ≤ n) :
     (widthTotal t i m : ℚ) ≤ (widthTotal t i n : ℚ) :=

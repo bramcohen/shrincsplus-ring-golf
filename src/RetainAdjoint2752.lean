@@ -49,23 +49,32 @@ theorem adjoint (f g : ℕ → ℕ) (d : ℕ) (hf : ∀ y, d < y → f y = 0) (n
         2048*sleepy g n n (x+y) + 8*sleepy g n n (x+1+y) := by
       rw [show x+1+y = x+y+1 by omega]
       simp [sleepy]
-    have dist (u v w : ℕ) : u*(2048*v+8*w) = 2048*(u*v)+8*(u*w) := by ring
-    have plus (y : ℕ) : x+(y+1) = x+1+y := by omega
-    simp only [step, plus, dist, sum_add_distrib, ← mul_sum]
-    rw [ih x, ih (x+1)]
+    have dist (m : ℕ) (A B C : ℕ → ℕ) :
+        (∑ y ∈ range m, A y * (2048*B y + 8*C y)) =
+        2048 * (∑ y ∈ range m, A y * B y) + 8 * (∑ y ∈ range m, A y * C y) := by
+      rw [mul_sum, mul_sum, ← sum_add_distrib]
+      apply sum_congr rfl
+      intro y _
+      ring
+    have shifted (y : ℕ) : g (x+(y+1)) = g (x+1+y) :=
+      congrArg g (by omega)
+    simp only [step, shifted]
+    rw [dist _ (liftPoly f n) (fun y => g (x+y)) (fun y => g (x+1+y)),
+      dist _ f (fun y => sleepy g n n (x+y)) (fun y => sleepy g n n (x+1+y)),
+      ih x, ih (x+1)]
 
 theorem front_dot (D a : ℕ) (B : Tickets) (v : ℕ) (g : ℕ → ℕ) (x : ℕ) :
-    (∑ y ∈ range (D+a+1), front D a B v y * g (x+y)) =
+    (∑ y ∈ range (D+a+1), RetainPacked2752.Products.front D a B v y * g (x+y)) =
       ∑ i ∈ range (a+1), RetainPacked2752.descend a i *
         ∑ y ∈ range (D+i+1), B v i y * sleepy g (a-i) (a-i) (x+y) := by
-  simp only [front, add_eq, sum_mul]
+  simp only [RetainPacked2752.Products.front, add_eq, sum_mul]
   rw [sum_comm]
   apply sum_congr rfl
   intro i hi
   have h := mem_range.mp hi
-  let f := front.padTicket D B v i
+  let f := RetainPacked2752.Products.front.padTicket D B v i
   have hf (y : ℕ) (hy : D+i < y) : f y = 0 := by
-    simp only [f, front.padTicket, if_neg (not_le.mpr hy)]
+    simp only [f, RetainPacked2752.Products.front.padTicket, if_neg (not_le.mpr hy)]
   have eq := adjoint f g (D+i) hf (a-i) x
   rw [show D+i+(a-i) = D+a by omega] at eq
   simp only [mul_assoc, ← mul_sum]
