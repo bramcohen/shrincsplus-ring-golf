@@ -14,7 +14,7 @@ set_option maxHeartbeats 1800000
 variable {s t : MachineState}
 
 private theorem path (hp : s.pc = pc 193) (slot : Room (s.getReg .x30)) :
-    ∃ t k, Steps image s k k t ∧ k ≤ 5 ∧ k ≤ 4 ∧ t.pc = pc 197 ∧ Hold s t ∧
+    ∃ t k, Steps image s k k t ∧ k ≤ 4 ∧ t.pc = pc 197 ∧ Hold s t ∧
       t.getReg .x4 = s.getReg .x4 ∧ t.getReg .x28 = s.getReg .x28 := by
   have a := symRun_sound cmpPath (here 193 1 (by decide)) s hp True.intro
   let u := cmpPath.res.toState s
@@ -35,7 +35,7 @@ private theorem path (hp : s.pc = pc 193) (slot : Room (s.getReg .x30)) :
         simp only [Addr.eval,E.eval] at hz <;> exact room.excluded _ (by decide) hz
 
 private theorem guard (hp : s.pc = pc 197) :
-    ∃ t k, Steps image s k k t ∧ t.pc = pc 202 ∧ Hold s t ∧
+    ∃ t k, Steps image s k k t ∧ k ≤ 5 ∧ t.pc = pc 202 ∧ Hold s t ∧
       t.getReg .x4 = s.getReg .x4 ∧ t.getReg .x28 = s.getReg .x28 := by
   have a := symRun_sound cmpGuard (here 197 1 (by decide)) s hp True.intro
   let u := cmpGuard.res.toState s

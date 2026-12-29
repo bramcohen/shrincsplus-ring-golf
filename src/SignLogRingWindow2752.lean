@@ -11,7 +11,7 @@ set_option maxRecDepth 24000
 set_option maxHeartbeats 2000000
 
 def window : Direct.Windows := [(0x6a8c,195)]
-def reach (p : Word) : Direct.Windows := [(0x6a8c,156+(p.toNat-0x6cf8)/4)]
+def reach (p : Word) : Direct.Windows := [(0x6a8c,157+(p.toNat-0x6cf8)/4)]
 def test (p : Word) (i : Instruction) := Direct.checked (reach p) p i
 
 theorem verified : window.all (Direct.valid test) := by decide +kernel
@@ -34,8 +34,8 @@ theorem next_pc (here : Direct.inside window s.pc)
       rw [classify_sound typ] at step
       exact Direct.move (m := m) check step
 
-theorem short_run (h : Hash) (run : Steps Signer.image s n c t)
-    (low : 0x6a8c ≤ s.pc.toNat) (high : s.pc.toNat + 4*n ≤ 0x6d98) (limit : n ≤ 40) :
+private theorem by_word (h : Hash) (run : Steps Signer.image s n c t)
+    (low : 0x6a8c ≤ s.pc.toNat) (high : s.pc.toNat / 4 + n ≤ 0x6d98 / 4) (limit : n ≤ 40) :
     Steps image s n c t ∧ Prefix image h ownerStop s t n := by
   induction run with
   | refl => exact ⟨.refl _,Prefix.refl⟩
@@ -52,7 +52,13 @@ theorem short_run (h : Hash) (run : Steps Signer.image s n c t)
     rw [Nat.add_comm k 1]
     exact (Prefix.ordinary avoid same step).trans pre
 
+theorem short_run (h : Hash) (run : Steps Signer.image s n c t)
+    (low : 0x6a8c ≤ s.pc.toNat) (high : s.pc.toNat + 4*n ≤ 0x6d98) (limit : n ≤ 40) :
+    Steps image s n c t ∧ Prefix image h ownerStop s t n := by
+  exact by_word h run low (by omega) limit
+
 #print axioms verified
 #print axioms next_pc
+#print axioms by_word
 #print axioms short_run
 end Alias29.U2752.SignerLog.Scan.TargetStages.RowWindow
