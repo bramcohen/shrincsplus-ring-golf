@@ -19,8 +19,8 @@ set_option maxHeartbeats 2000000
 variable {l : Layer} {s t u : MachineState} {h : Hash}
 
 def before (l : Layer) : Walk.Blocks :=
-  [((parent l).base,(code (parent l)).take 35),
-   ((parent l).pc 55,(code (parent l)).drop 55),
+  [((parent l).base,(Stores.UpperOffer.code (parent l)).take 35),
+   ((parent l).pc 55,(Stores.UpperOffer.code (parent l)).drop 55),
    ((parent l).callback,packetCode (parent l))]
 
 theorem before_old (l : Layer) : Walk.Placed Signer.image (before l) := by
