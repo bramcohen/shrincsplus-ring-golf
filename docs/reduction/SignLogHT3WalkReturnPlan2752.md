@@ -84,3 +84,78 @@ should check in a few minutes under 6 GB.
    credits passed on, or worker 9's frames 5..2 are priced against the same `Φ`.
 3. `use_entry1` and `EntryOut` (named by the note) are not in reachable modules. The plan
    assumes `TopCombineUse.reuse` covers the same path.
+
+## Status (29 Dec, local commits on top of walk-land2)
+
+* `SignLogHT3WalkStart2752`: `Inv.start`, `mu_le` (698,789,090), `beta_le` (59,570).
+* `SignLogHT3WalkSums2752`: C, Q, D, R, N and the closing totals.
+* `SignLogHT3WalkRootExit2752`: `Exit.root_offer`, `RootOffer.selected`, `RootOffer.restart`.
+* `SignLogHT3WalkRunCont2752`: `Inv.run_cont`. The first pass hands the continuation the
+  residual `e` with `mu ≤ e + n` at each exit, so the second pass prices against the same
+  measure.
+
+Answers from primary: one Φ; stop at the frame-5 handoff and pass `PhiLo`/`BLo` (state
+dependent) to worker 9; `TopCombineUse.reuse` and `HT3MatchedUse2752.batch` replace
+`use_entry1`/`EntryOut`.
+
+## Φ in terms of `mu`
+
+The first-pass charges are each below the note's constants:
+
+* an insertion at count `n` costs `recCost n = 7n + 435`, against `8n + 850`;
+* a draw at STEP `x` costs `stepCost x + 220 = 4(⌊x/2⌋+1) + 264`, against `5(⌊x/2⌋+1) + 400`;
+* the seek credit is at most 212, against the chain allowance of 250.
+
+So put `Φ = mu + G`. `G` is a sum of per-index terms in the same counters `(c j, st j, cur j)`,
+each antitone along the first-pass moves, plus the second-pass terms (combine, old pair,
+uses, rows, frames, the extension from `C` to `2C` records). Those are constant in the first
+pass. Then `Inv.run_cont` with `K := G` prices the first pass against `Φ`, with no new event
+proofs.
+
+## Descent design (frames 823..6, cost only)
+
+The value correspondence of SignLogHT3HeapReturn2752 is not needed for the price. Its abstract
+side lives in the excluded module family. The pricing invariant `BInv n` holds at the seek of
+frame `n+1` in mode one:
+
+* frames `k ≤ n+1` keep the first-pass `Heap` facts: list `c k`, STEP and CUR;
+* frames `k > n+1` are done: COMPLETE `= START + 32 dₖ`, END `= START + 32 eₖ` with
+  `eₖ ≤ 2Cₖ`, and the output list `OUT..USED` holds `uₖ ≤ Cₖ` pointers into the complete
+  prefix;
+* Shape, the registers (x3, x6, x28, ports) and memory outside the widened footprint
+  (frames, `[A, A + 72C)`, packet) are preserved.
+
+Per frame `j = n+1`:
+
+1. Mode-one lazy completion at seek: the batch draws (`TopSeekRows.batch_draw`, `range`,
+   `partners`) and the insertions (pair in mode one returns to seek). These are the first-pass
+   events with the draw step replaced; they are priced by the same `stepLeft` and `recLeft`
+   terms of `mu`, with no new potential.
+2. At full (`loc 300`): for a join, `HT3LoopFull2752.full` and `Batch.amortized_exact`. The
+   price is `steps ≤ setup + 8·m·n + (7r+16)·|ys| + insertionCost r blocks + 10`, with
+   `m, n ≤ Dⱼ`, `|ys| ≤ Cⱼ` and `r + blocks ≤ 2Cⱼ`. This is charged to the combine square
+   `9Dⱼ²`, the old-pair term `8Cⱼ²`, the twin term and 1500 per frame. For a tip,
+   `TopBatchTips2752.finish_tip`, exact in `n ≤ 5`.
+3. The filter exit (`Filtered`) decrements x4 to frame `j−1`, keeps mode one and returns to
+   seek. That re-establishes `BInv (n−1)`, with frame `j` now done.
+
+Handoff: `BInv 4` at the seek of frame 5 is the worker 9 interface. My account delivers
+`FixedSegment treeState → BInv 4` within `90,000,000 + Φ₀ − PhiLo` cycles and
+`380,724 + 2C − BLo` blocks.
+
+New modules for the descent (after `Phi`):
+
+| module | content |
+|---|---|
+| `SignLogHT3BatchInv2752` | `BInv`, the widened footprint, entry from `ExitR` (restart or seek-full) |
+| `SignLogHT3BatchSeek2752` | the mode-one events at seek (batch draw, saved cursor, insertion), against `mu` |
+| `SignLogHT3BatchFrame2752` | `Loop.Input` from `BInv` at full; `Batch` → `BInv (n−1)` with the amortized price |
+| `SignLogHT3BatchTip2752` | the tip frames 823..412 through `finish_tip` |
+| `SignLogHT3BatchDown2752` | induction on `n` from 822 down to 4 |
+
+Cheapest falsifying checks, in order:
+
+1. `Layout` needs `d + 4·cap ≤ 2^24` and the children's outputs above `d + 4·cap`. Check
+   against the installer's widths (`72C` from `0xc0000`, last at `0x4d7210 < 2^24`).
+2. `Input.parentEq` and `modulus` hold at every frame from Shape.
+3. `insertionCost r blocks` at `r = Cⱼ`, `blocks = Cⱼ` is below `16Cⱼ² + 850Cⱼ`.
