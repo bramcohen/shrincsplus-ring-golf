@@ -1,5 +1,8 @@
 # Lower-frame return cases
 
+These suffix bounds use the 26-slot image. The [capped join](SignLogSlotSwitch2752.md)
+adds five instructions to the same prefix allowance.
+
 ## Approach
 
 Use the common lower frame for both normal zero status and the

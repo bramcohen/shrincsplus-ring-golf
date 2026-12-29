@@ -1,5 +1,8 @@
 # Route frames and the nine-instruction refusal return
 
+These suffix bounds use the 26-slot image. The [capped join](SignLogSlotSwitch2752.md)
+adds five instructions to the same prefix allowance.
+
 ## Approach
 
 Use the lower route frame with the saved path and the 27 log

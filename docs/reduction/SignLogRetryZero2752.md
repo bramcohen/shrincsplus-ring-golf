@@ -1,5 +1,8 @@
 # Direct zero status at the six caller tests
 
+These suffix bounds use the 26-slot image. The [capped join](SignLogSlotSwitch2752.md)
+adds five instructions to the same prefix allowance.
+
 ## Approach
 
 Start at a caller with x10 zero and arbitrary scratch registers.

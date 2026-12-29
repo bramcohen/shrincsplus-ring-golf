@@ -1,5 +1,8 @@
 # Composing lower paths up to a retry cut
 
+These suffix bounds use the 26-slot image. The [capped join](SignLogSlotSwitch2752.md)
+adds five instructions to the same prefix allowance.
+
 ## Approach
 
 Package the instruction exit link and the shared lower frame

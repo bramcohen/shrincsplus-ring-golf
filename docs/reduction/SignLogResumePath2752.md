@@ -1,5 +1,8 @@
 # Continuing a failure from the physical HT2 entry
 
+These suffix bounds use the 26-slot image. The [capped join](SignLogSlotSwitch2752.md)
+adds five instructions to the same prefix allowance.
+
 ## Approach
 
 Stop the physical path at the stage's failure PC. Require its

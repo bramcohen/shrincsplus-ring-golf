@@ -17,7 +17,13 @@ resume costs 33 ordinary instructions. Otherwise three instructions
 reach 0x136c. Both branches take at most 37 ordinary instructions and
 no hash blocks. Initial entry starts at 0x11cc with both counters zero
 and costs 33. The failure and refusal prefixes still reserve 45 and 54
-steps respectively before the continuation.
+steps respectively before the continuation. These allowances are
+part of the shared prefix interface. They include 13 steps for the
+writer and 32 for the earlier retry. For the capped continuation add
+37−32 = 5 to the budget, as in the room premise of retry_progress.
+The direct case then costs at most 50, a zero-status caller at most
+54, and the nine-step refusal route at most 59. The latter starts at
+the refusal test, before the caller.
 
 ## Proof
 

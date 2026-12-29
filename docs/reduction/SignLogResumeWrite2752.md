@@ -1,5 +1,8 @@
 # From a failed stage or refusal to the next live scan
 
+These suffix bounds use the 26-slot image. The [capped join](SignLogSlotSwitch2752.md)
+adds five instructions to the same prefix allowance.
+
 ## Approach
 
 At the failure site retain the saved retry words, the paid slot

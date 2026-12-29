@@ -1,5 +1,8 @@
 # Transporting the retry data from HT2
 
+These suffix bounds use the 26-slot image. The [capped join](SignLogSlotSwitch2752.md)
+adds five instructions to the same prefix allowance.
+
 ## Approach
 
 At HT2 recover the paid and salt counters from the decoder. Use
