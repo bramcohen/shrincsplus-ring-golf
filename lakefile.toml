@@ -7526,6 +7526,7 @@ globs = [
   "Uniform2752PhysicalFour",
   "Uniform2752PlanGroups",
   "Uniform2752PlanPaths",
+  "Uniform2752PlayerGuards",
   "Uniform2752PlayerPathCases",
   "Uniform2752PlayerPathCount",
   "Uniform2752PlayerPathKeep",
