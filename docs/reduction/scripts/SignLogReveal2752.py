@@ -36,6 +36,11 @@ def check(src):
         j = (pc-4096)//4
         assert old[j] == new[j], hex(pc)
         todo.extend(direct(pc, old[j]))
+    headers = {0x1d68, 0x1f0c, 0x2054}
+    interior = seen - headers
+    assert len(interior) == 301
+    for p in seen:
+        assert set(direct(p, old[(p - 4096)//4])) <= interior
     ranges = []
     for p in sorted(seen):
         if not ranges or ranges[-1][1] != p:

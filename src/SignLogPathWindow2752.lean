@@ -50,7 +50,7 @@ private theorem forward (link : divider s.pc → body (s.getReg .x1 &&& ~~~1#64)
   · exact .inr h
   · exact .inl ⟨h,fun _ => by rw [MachineState.getReg_setPC,keep]; exact link d⟩
 
-private theorem move {m : Micro} (link : divider s.pc → body (s.getReg .x1 &&& ~~~1#64))
+theorem move {m : Micro} (link : divider s.pc → body (s.getReg .x1 &&& ~~~1#64))
     (ok : allowed s.pc m) (step : m.exec s = some t) : Inside t := by
   cases m <;> simp only [allowed,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at ok <;>
     simp only [Micro.exec,Option.some.injEq] at step
