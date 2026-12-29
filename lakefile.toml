@@ -4418,6 +4418,8 @@ globs = [
   "SignLogSkip2752",
   "SignLogSkipFrame2752",
   "SignLogSkipRun2752",
+  "SignLogStartupCode2752",
+  "SignLogStartupCounts2752",
   "SignLogStep2752",
   "SignLogToHT22752",
   "SignLogTransport2752",
