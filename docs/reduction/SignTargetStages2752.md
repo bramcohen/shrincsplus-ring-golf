@@ -100,3 +100,15 @@ three the row identifier is respectively b + 1024(c + 512d),
 c + 512d and d. These formulas require no condition on either child
 label. Check the address by the coordinate bounds 512, 992, 512, 412,
 then use the packet equations at a decoded offer state.
+
+## Lower tip packets
+
+Read the low 16 bits of the first header. They are 256 + 4096 times
+the lower layer, since each of the three label contributions is shifted
+by at least 40. The second request retains the low 40 bits and adds
+2048, changing the class from kind 1 to kind 9. For both requests
+word one is the tree identifier. Neither tag is a message or an offer,
+so classification is entirely determined by those low bits and word
+one. The same argument applies to kind 2 for internal nodes. A tree
+identifier equal to the corresponding packed prefix gives the same
+address as the stage's judge draws.

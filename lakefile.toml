@@ -4846,6 +4846,7 @@ globs = [
   "SignTargetReplay2752",
   "SignTargetSiteAll2752",
   "SignTargetStages2752",
+  "SignTargetTips2752",
   "SignTopDecodedLimit",
   "SignTopDigest",
   "SignTopEarlierLimit",
