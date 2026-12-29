@@ -6067,6 +6067,7 @@ globs = [
   "Uniform2752InteriorFoldRootElim",
   "Uniform2752InteriorFoldRoute",
   "Uniform2752InteriorFoldRows",
+  "Uniform2752InteriorFoldSieve",
   "Uniform2752InteriorFoldSpill",
   "Uniform2752InteriorFoldSum",
   "Uniform2752InteriorFoldTickDefs",
