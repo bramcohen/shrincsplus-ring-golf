@@ -1,3 +1,4 @@
+import SignHT3LegacyCode2752
 import HT3Descent2752
 import TopCall2752
 import TopHashEntry
@@ -327,7 +328,7 @@ theorem keygen (pc : s.pc = 0x1158) :
 theorem signer (pc : s.pc = 0x5818) :
     SimRun Signer.image s (hQuery (TopHash.packet (words s))) 61149
       (result 0x5c74 s) :=
-  run TopCall.signer pc TopHash.signer Frames.signer_firstTip
+  run TopCall.signer pc TopHash.signerLegacy Frames.signer_firstTip
 
 #print axioms exact_run_index
 #print axioms keygen
