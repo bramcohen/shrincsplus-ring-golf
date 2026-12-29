@@ -7313,6 +7313,7 @@ globs = [
   "Uniform2752LargeFirstChoices",
   "Uniform2752LargeFirstContact",
   "Uniform2752LargeFirstCost",
+  "Uniform2752LargeFirstEntries",
   "Uniform2752LargeFirstFine",
   "Uniform2752LargeFirstFixed",
   "Uniform2752LargeFirstFlags",
