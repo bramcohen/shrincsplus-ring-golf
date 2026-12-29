@@ -1,0 +1,41 @@
+# Ring to owner comparison at 2,752
+
+## Approach
+
+Start with a physical ring call after HT0 and a normalized owner
+call at its one-instruction jump to the ring. Compare the inputs read
+by the row and menu loops. Neither stale scratch space nor an unused
+record suffix is part of the comparison. Keep separate prefix lengths
+and lower memory frames for the two executions.
+
+## Estimate
+
+The metadata loop has 46 iterations. It stores two 16-bit indices
+and three bytes per row. This gives 322 observed bytes, omitting
+46 old top bytes. The ordinary rows use 2,049 columns at most.
+The first row seeds its columns. Later rows read two columns in the
+other buffer, retaining three limbs of each label. The final copy
+uses 45 records of three limbs each. These are finite bounds on
+the comparison work. A signing budget still requires separate
+estimates for the menu and offer loops.
+
+## Proof
+
+The words at 4360 and 4368 determine the shifted bits and position
+by induction on the row index. At each row, both 16-bit writes
+and the side bit are consequently equal. Cap and digit bytes come
+from the loaded table and the common paid decode. Byte seven is
+unchanged by all five writes and must be excluded from the equality.
+
+The menu consumes a selected entry only below its live end. Match
+its root pointers and child links on the selected path. Match the
+chosen half and quarter pointers, their adjacent records, and the
+winning digit records. The shared query and target determine the
+draw. The pass and twin fields decide the veto. A paired selected
+callback then uses the physical head and path bounds as described
+in SignLogOwnerSlots2752.md. At a miss, independently follow each
+retry cut to the log as in SignLogOwnerReturn2752.md.
+
+The metadata, copy, and selected-read statements are local lemmas.
+A complete comparison also needs execution proofs establishing the
+reads at each live entry and reaching corresponding callbacks.
