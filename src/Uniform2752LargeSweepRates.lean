@@ -8,7 +8,7 @@ noncomputable section
 
 variable {X : Type} [DecidableEq X]
 
-/-- The short sites admit repeated weights. The designated list is a
+/-- Distinct short sites can carry equal weights. The designated list is a
 list of sites with multiplicity of weights preserved. -/
 structure Markers (X : Type) [DecidableEq X] where
   big : Finset X

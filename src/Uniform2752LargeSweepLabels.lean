@@ -27,7 +27,7 @@ theorem assignments_eq {n : ℕ} (v : Fin n → Contact S L X) (s : S) :
     rw [pathPrice]
     simp only [Fin.cons_zero,Fin.cons_succ]
 
-/-- An outcome may admit many label witnesses. No independence between
+/-- One outcome may have many label witnesses. No independence between
 the witness events is needed for this sum. -/
 theorem assignments_cover {n : ℕ} (v : Fin n → Contact S L X) (s : S)
     (I : Finset Y) (w : Y → ℚ) (C : (Fin n → L) → Finset Y)
