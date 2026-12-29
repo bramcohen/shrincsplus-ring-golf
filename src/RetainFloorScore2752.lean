@@ -1,3 +1,4 @@
+import RetainRankMass2752
 import RetainFrontFloorBridge2752
 import RetainFinalRows2752
 import RetainPackedScore2752
@@ -39,15 +40,26 @@ theorem clears_factored (q : ℕ) (H : ReaderHints) (ledger : List (List ℕ)) :
     exact RetainFrontFloor2752.grouped_zero ok.1 ok.2.1 ok.2.2 d m big j ha
   next => omega
 
+def finalMass (s : RetainPacked2752.Config) :=
+  if s.u ≤ 64 ∧ s.q ≤ 28 then RankDot.massAt s 7 else Products.common s 7
+
+theorem finalMass_eq (s : RetainPacked2752.Config) (F : RetainPacked2752.Price) :
+    RetainBatch2752.value (RetainPacked2752.priceAt F) (finalMass s) =
+      RetainBatch2752.value (RetainPacked2752.priceAt F) (Products.common s 7) := by
+  rw [finalMass]
+  split
+  next ok => exact RankDot.mass_eq s ok.1 ok.2 7 (by decide) F
+  next => rfl
+
 def reduced (s : RetainPacked2752.Config) (ledger : List (List ℕ)) (T : RetainPacked2752.Tables) :=
   let F := FloorLane.triangular s.u s.q (Products.factored s.q ledger T)
   Products.multiplier s.u s.q 7 * RetainPacked2752.initial s (F true) +
-    RetainBatch2752.value (RetainPacked2752.priceAt (F false)) (Products.common s 7)
+    RetainBatch2752.value (RetainPacked2752.priceAt (F false)) (finalMass s)
 
 theorem reduced_eq (cfg : RetainPacked2752.Config) (ledger : List (List ℕ)) (H : ReaderHints) :
     reduced cfg ledger (packedTables cfg.q H) = commonScore cfg ledger (tables cfg.q) := by
-  unfold reduced commonScore
-  rw [FloorLane.triangular_eq, FloorLane.lane_eq (clears_factored cfg.q H ledger), packedTables_eq]
+  simp only [reduced, commonScore]
+  rw [finalMass_eq, FloorLane.triangular_eq, FloorLane.lane_eq (clears_factored cfg.q H ledger), packedTables_eq]
 
 def floorScore (H : ReaderHints) (S : Thresholds) (t : Fin 28) (i : Fin 3) :=
   reduced (setup S t i) sixRows (packedTables (t.val+1) H)
