@@ -5197,6 +5197,7 @@ globs = [
   "Uniform2752CoupledDisj",
   "Uniform2752CoupledExchange",
   "Uniform2752CoupledGate",
+  "Uniform2752CoupledInstall",
   "Uniform2752CoupledMiddle",
   "Uniform2752CoupledQuarter",
   "Uniform2752CoupledRest",
