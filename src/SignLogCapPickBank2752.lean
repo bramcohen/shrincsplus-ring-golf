@@ -20,18 +20,19 @@ theorem Pick.scanRow (a : Pick z s b j) (limit : j < 12250)
   have addr : alignToDword (Scan.cur s) = z.rootAddr+24 := by
     unfold Scan.cur
     rw [a.root]
-    cases z <;> rfl
+    cases z <;> simp only [rootAddr] <;> decide
   have low : (z.rootAddr + 24).toNat < (source s).toNat := by
     refine lt_of_lt_of_le ?_ high
     cases z <;> rename_i layer <;> cases layer <;> decide
   have pos : (source s + 8).toNat = (source s).toNat + 8 := by
+    have eight : (8 : Word).toNat = 8 := rfl
     have room := span.2
     unfold MEMORY_BYTES at room
     rw [BitVec.toNat_add_of_lt (by omega)]
     rfl
   constructor
   · refine ⟨a.ref,a.mode,?_,?_,?_,?_,span.load 24 (by decide) (by decide),?_,data⟩
-    · rw [a.root]; cases z <;> rename_i layer <;> cases layer <;> decide
+    · rw [a.root]; cases z <;> simp only [Span,rootAddr] <;> decide
     · rw [a.frames.2]; exact child_span _ _
     · rw [a.frames.1]; exact child_span _ _
     · rw [a.bit]; cases b <;> decide
@@ -39,7 +40,7 @@ theorem Pick.scanRow (a : Pick z s b j) (limit : j < 12250)
       rw [addr]
       constructor <;> intro bad <;> have := congrArg BitVec.toNat bad <;> omega
   · refine ⟨a.root,?_,?_,?_,?_⟩
-    · rw [a.frames.1]; cases z <;> rename_i layer <;> cases layer <;> cases b <;> decide
+    · rw [a.frames.1]; cases z <;> cases b <;> simp only [Site.safe,childFrame,rootAddr] <;> decide
     · rw [a.frames.1,addr]; cases z <;> rename_i layer <;> cases layer <;> cases b <;> decide
     · cases z <;> simp only [floorAddr,Site.safe] at high ⊢ <;> omega
     · cases z <;> simp only [floorAddr,Site.safe] at high ⊢ <;> omega

@@ -25,10 +25,10 @@ structure Pick (z : Site) (s : MachineState) (b : Bool) (j : Nat) : Prop where
 variable {z : Site} {s : MachineState} {b : Bool} {j : Nat}
 
 theorem child_span (z : Site) (b : Bool) : Span (z.childFrame b) 64 := by
-  cases z <;> rename_i layer <;> cases layer <;> cases b <;> decide
+  cases z <;> cases b <;> simp only [Span,childFrame,rootAddr] <;> decide
 
 theorem child_other (z : Site) (b : Bool) : z.childFrame b ^^^ 64 = z.childFrame (!b) := by
-  cases z <;> cases b <;> rfl
+  cases z <;> cases b <;> simp only [childFrame,rootAddr] <;> decide
 
 theorem Pick.bit (a : Pick z s b j) : side (TopSeek.field s 24) = if b then 0 else 1 := by
   apply BitVec.eq_of_toNat_eq
@@ -54,7 +54,9 @@ theorem Pick.current (a : Pick z s b j) (small : j < 12250) :
   omega
 
 theorem Pick.empty (a : Pick z s b j) : Scan.saved s = 0 := by
-  have span : Span (s.getReg .x4) 64 := by rw [a.root]; cases z <;> rename_i layer <;> cases layer <;> decide
+  have span : Span (s.getReg .x4) 64 := by
+    rw [a.root]
+    cases z <;> simp only [Span,rootAddr] <;> decide
   have eq : TopSeek.field s 28 = Scan.saved s := by
     unfold TopSeek.field Scan.saved Scan.cur Append.pointer
     rw [TopSeek.word_eq_getWord32 span.1]
