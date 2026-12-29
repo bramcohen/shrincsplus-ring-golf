@@ -25,7 +25,7 @@ theorem walkStart (r : Loaded m h seed ra sp s) (lo : 1 ≤ j) (hi : j < 824) :
     listStart s j = start j := by
   have room := range hi
   have first := (row r lo hi).first
-  rw [TopSeek.word,show alignToDword (BitVec.ofNat 64 0) = 0 from rfl,BitVec.add_zero] at first
+  rw (config := { transparency := .default }) [TopSeek.word,show alignToDword (BitVec.ofNat 64 0) = 0 from rfl,BitVec.add_zero] at first
   have read : (extractWord32 (s.getMem (frame j)) 0).zeroExtend 64 = w (start j) := first
   have eq := congrArg BitVec.toNat read
   rw [BitVec.zeroExtend,BitVec.toNat_setWidth_of_le (by decide),natWord (by omega)] at eq
