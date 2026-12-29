@@ -5,6 +5,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from RetainStart62752 import certificate
+from RetainFirstRank2752 import patch
 from RetainForward2752 import digits, streams, young, kind, scale, terms
 
 RANGES = [(0, 1)] + [(i, i) for i in range(2, 7)]
@@ -85,7 +86,7 @@ def split_band(u, c):
         names.append(name)
         mod = f"RetainWideKeep{u}_{c}{i}62752"
         modules.append(mod)
-        yield mod, head(u, deps) + f"""def {name} : Batch Output := [
+        s = head(u, deps) + f"""def {name} : Batch Output := [
 {output(part)}]
 
 theorem {name}_eq : keepBand {u} 6 {c} {i} {i} reduced = {name} := by
@@ -93,6 +94,7 @@ theorem {name}_eq : keepBand {u} 6 {c} {i} {i} reduced = {name} := by
 
 end RetainPacked2752.Width{u}Q6
 """
+        yield mod, patch(c, i, s) if u == 64 else s
     label = f"rows{c}{c}"
     eqs = ", ".join(n+"_eq" for n in names)
     yield f"RetainWideStart{u}_{c}{c}62752", head(u, modules) + f"""def {label} : Batch Output := [
