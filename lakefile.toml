@@ -7495,6 +7495,7 @@ globs = [
   "Uniform2752ReaderMachine",
   "Uniform2752ReaderPlace",
   "Uniform2752ReaderSchedule",
+  "Uniform2752ReaderProgram",
   "Uniform2752MaskClasses",
   "Uniform2752MaskFirstFacts",
   "Uniform2752MaskLayout",

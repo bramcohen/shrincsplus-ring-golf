@@ -33,11 +33,12 @@ structure Sched (D α : Type) where
   n : ℕ
   cls : D → Option ℕ
   d0 : ℕ → D
-  hd0 : ∀ k, cls (d0 k) = some k
+  hd0 : ∀ k, k < n → cls (d0 k) = some k
   tp : ℕ → (D → α) → D
-  htp : ∀ k x, cls (tp k x) = some k
+  htp : ∀ k, k < n → ∀ x, cls (tp k x) = some k
   /-- The true packet of step `k` reads only earlier classes and unclassified cells. -/
-  reads : ∀ k x x', (∀ d, (∀ j, cls d = some j → j < k) → x d = x' d) → tp k x = tp k x'
+  reads : ∀ k, k < n → ∀ x x', (∀ d, (∀ j, cls d = some j → j < k) → x d = x' d) →
+    tp k x = tp k x'
 
 namespace Sched
 variable (s : Sched D α)
@@ -51,9 +52,20 @@ def R (k : ℕ) : Set D := {d | ∀ j, s.cls d = some j → j < k}
 omit [DecidableEq D] in
 theorem disj (k : ℕ) : ∀ d ∈ s.R k, d ∉ s.S k := fun _ hd hS => lt_irrefl k (hd k hS)
 
-/-- Step `k` of the schedule: swap the distinguished cell with the true packet. -/
+/-- The step that moves nothing. -/
+def idStep : PlaceStep D α where
+  S := ∅
+  R := Set.univ
+  disj _ _ h := h
+  σ _ := Equiv.refl _
+  supp _ _ _ := rfl
+  reads _ _ _ := rfl
+
+/-- Step `k` of the schedule: swap the distinguished cell with the true packet (none past `n`). -/
 def step (k : ℕ) : PlaceStep D α :=
-  swapStep (s.S k) (s.R k) (s.disj k) (s.d0 k) (s.hd0 k) (s.tp k) (s.htp k) (s.reads k)
+  if hk : k < s.n then
+    swapStep (s.S k) (s.R k) (s.disj k) (s.d0 k) (s.hd0 k hk) (s.tp k) (s.htp k hk) (s.reads k hk)
+  else idStep
 
 /-- Steps `0, …, m − 1`, first step first. -/
 def placeUpTo : ℕ → (D → α) ≃ (D → α)
@@ -64,8 +76,11 @@ theorem placeUpTo_succ (m : ℕ) (x : D → α) :
     s.placeUpTo (m + 1) x = (s.step m).equiv (s.placeUpTo m x) := rfl
 
 theorem step_off (k : ℕ) (x : D → α) (d : D) (hd : s.cls d ≠ some k) :
-    (s.step k).equiv x d = x d :=
-  (s.step k).equiv_off x d hd
+    (s.step k).equiv x d = x d := by
+  unfold step
+  split
+  · exact PlaceStep.equiv_off _ x d hd
+  · exact PlaceStep.equiv_off _ x d (fun h => h)
 
 /-- Steps `a, …, b − 1` leave a cell outside those classes unchanged. -/
 theorem stable (a : ℕ) (x : D → α) (d : D) :
@@ -100,14 +115,17 @@ theorem placed_tp (y : D → α) (k : ℕ) (hk : k < s.n) :
     intro d hd
     rw [later d (fun j h1 _ he => by have := hd j he; omega), placeUpTo_succ,
       s.step_off k _ d (fun he => lt_irrefl k (hd k he))]
-  have htpeq : s.tp k (s.placeUpTo s.n y) = s.tp k X := s.reads k _ _ onR
+  have htpeq : s.tp k (s.placeUpTo s.n y) = s.tp k X := s.reads k hk _ _ onR
   rw [htpeq]
-  have hcls := s.htp k X
+  have hcls := s.htp k hk X
   rw [later _ (fun j h1 _ he => by rw [hcls] at he; injection he with he; omega), placeUpTo_succ]
-  refine (swapStep_tp (s.S k) (s.R k) (s.disj k) (s.d0 k) (s.hd0 k) (s.tp k) (s.htp k)
-    (s.reads k) X).trans ?_
+  have hs : s.step k = swapStep (s.S k) (s.R k) (s.disj k) (s.d0 k) (s.hd0 k hk) (s.tp k)
+      (s.htp k hk) (s.reads k hk) := dif_pos hk
+  rw [hs]
+  refine (swapStep_tp (s.S k) (s.R k) (s.disj k) (s.d0 k) (s.hd0 k hk) (s.tp k) (s.htp k hk)
+    (s.reads k hk) X).trans ?_
   rw [hX, s.placed_off k y (s.d0 k) fun j hj he => by
-    rw [s.hd0 k] at he; injection he with he; omega]
+    rw [s.hd0 k hk] at he; injection he with he; omega]
 
 /-- Placement preserves sums over a finite table type, hence the uniform law. -/
 theorem sum_placeUpTo {β : Type} [AddCommMonoid β] (m : ℕ) [Fintype D] [Fintype α] [DecidableEq α]
