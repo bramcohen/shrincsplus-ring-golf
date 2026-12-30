@@ -75,6 +75,45 @@ theorem commit_matches (m : matchesAt l s n i t r) (rlt : r < widthAt t)
       rw [← hj]
       exact new
 
+/-- Before batch t starts only indices below the old counts are inspected: the left
+child below (t+1)/2 and the right below t/2, so a child's append at its old count keeps
+`emitted` at r = 0. -/
+theorem emitted_tags0 (hl : ∀ a < (t+1)/2, tag l u (2*i) a = tag l s (2*i) a)
+    (hr : ∀ b < t/2, tag l u (2*i+1) b = tag l s (2*i+1) b) :
+    emitted l u i t 0 = emitted l s i t 0 := by
+  unfold emitted
+  simp only [batch,List.range_zero,List.map_nil,List.filter_nil,List.append_nil]
+  apply List.flatMap_congr
+  intro a ha
+  simp only [List.mem_range] at ha
+  apply List.filter_congr
+  intro x hx
+  simp only [List.mem_map,List.mem_range] at hx
+  obtain ⟨y,hy,rfl⟩ := hx
+  unfold orient agrees widthAt at *
+  split
+  · rw [hl _ (by omega),hr _ (by omega)]
+  · rw [hl _ (by omega),hr _ (by omega)]
+
+/-- A child's append keeps the parent's waiting matches. -/
+theorem waiting_matches (m : matchesAt l s n i t 0)
+    (hl : ∀ a < (t+1)/2, tag l u (2*i) a = tag l s (2*i) a)
+    (hr : ∀ b < t/2, tag l u (2*i+1) b = tag l s (2*i+1) b)
+    (old : ∀ j < n i, ∀ ab, linked l s i j ab → linked l u i j ab) (count : n' i = n i) :
+    matchesAt l u n' i t 0 := by
+  obtain ⟨len,links⟩ := m
+  have e := emitted_tags0 hl hr (s := s) (u := u)
+  refine ⟨?_,fun j ab hj => ?_⟩
+  · show (emitted l u i t 0).length = n' i
+    rw [e,count]; exact len
+  · change (emitted l u i t 0)[j]? = some ab at hj
+    rw [e] at hj
+    have lt : j < n i := by
+      have := (List.getElem?_eq_some_iff.mp hj).1
+      rw [len] at this; exact this
+    exact old j lt ab (links j ab hj)
+
 #print axioms emitted_tags
+#print axioms waiting_matches
 #print axioms commit_matches
 end Alias29.U2752.LogHeads.Bucket.Site.S11
