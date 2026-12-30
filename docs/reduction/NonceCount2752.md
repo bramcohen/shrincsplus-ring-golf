@@ -353,3 +353,19 @@ menu preserves all three fields definitionally, as does the change
 of point in SignedRow.menu. It suffices that the row's raw table
 and release function agree with those of its base. No equality
 between a pre-existing arbitrary menu and this menu is inferred.
+
+### Connecting the gate to the PM tuple
+
+Fix a usable trial, an issued place and its supplier block. The
+actual offer follows by atPlaceOffer. The block reports success
+for this reachable offer. For its retained fills use the zeros of
+the gate, at locator. To read the PM grid use the destination
+identity and trial hash definition, restricting to the bank at
+each ring packet. For the tuple apply actualCells with the deep
+computation at the base. The operand identity is Installed.zeros
+at the attached expanded row, using lastKeeps and keyAt. Replacing
+the computed zeros by siteZeros now identifies each nonce word
+with the grid answer at the corresponding gate packet. Apply
+Block.rankEvidence. The cache of a member is fixed even if there
+are several columns projecting to that member. Only equality to
+the particular block projection in the current trial is needed.
