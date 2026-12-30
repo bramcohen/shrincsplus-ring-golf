@@ -195,3 +195,5 @@ in Terminal.exactScore_eq identifies the two natural totals, and
 width_eq gives the exact price. The older exactTarget floors before
 multiplying by a(7), so it cannot exceed firstLimit. The direction
 needed here is to use the full firstLimit with exactScore.
+
+[SourceWalkSparse2752](../../src/SourceWalkSparse2752.lean) identifies widthCost exactly with the cached sparse score in first population units.

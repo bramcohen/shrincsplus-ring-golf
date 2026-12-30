@@ -5442,6 +5442,7 @@ globs = [
   "SourceWalkExact2752",
   "SourceWalkGrid2752",
   "SourceWalkReceipt2752",
+  "SourceWalkSparse2752",
   "Sparse",
   "Split",
   "SplitCost",
