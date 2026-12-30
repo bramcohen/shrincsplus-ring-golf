@@ -16,7 +16,8 @@ records (cost plan H3, machine side). `SignLogTipSave2752.save_new` covers the v
   `x1 :: HT3.Matched.changed` kept, START kept, END advanced by 32, the new record (low limb,
   `Tip.high l a`, links `x17, 0`, label `TopHash.residue` of the parent modulus, flag of `tw`),
   a twin `tw < n` whose +24 dword is flagged, every other dword at or above 0x2060 kept apart from
-  the frame's first dword, the new slot and the twin cell, and the tree word kept.
+  the frame's first dword, the new slot and the twin cell, the tree word kept, x8 on the new slot
+  and x16 one slot past it.
   `TipTwin t l a n tw`: `tw` is the first earlier slot with the reply's two limbs.
 * `tip_stored`: `tip_scan` with that exit, and the exit word `TopSeek.loc (seekPC l) 18`.
 
@@ -137,6 +138,8 @@ structure TipStored (l : Layer) (t z : MachineState) (a : BitVec 256) (n : Nat) 
     (x.toNat < (slot t).toNat ∨ (slot t).toNat + 32 ≤ x.toNat) →
     (∀ i, tw = some i → x ≠ HT3.Matched.old t i + 24) → z.getMem x = t.getMem x
   tree : z.getMem 0x2008 = t.getMem 0x2008
+  record : z.getReg .x8 = slot t
+  cursor : z.getReg .x16 = slot t + 32
 
 private theorem ne_nat {x y : Word} (e : x.toNat ≠ y.toNat) : x ≠ y := fun q => e (congrArg BitVec.toNat q)
 
@@ -145,7 +148,7 @@ theorem TipStored.agree {r : MachineState} {tw : Option Nat} (st : TipStored l t
     (A : Agree r z) : TipStored l t z a n tw := by
   have e4 := A.regs .x4 (by decide) (by decide)
   have m' (x : Word) := A.getMem x
-  refine ⟨fun x hx => ?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,st.twinLt,fun i e => ?_,fun x lo nx gap tw' => ?_,?_⟩
+  refine ⟨fun x hx => ?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,st.twinLt,fun i e => ?_,fun x lo nx gap tw' => ?_,?_,?_,?_⟩
   · have h1 : x ≠ .x1 := fun e => hx (e ▸ List.mem_cons_self)
     have h9 : x ≠ .x9 := fun e => hx (e ▸ by decide)
     exact (A.regs x h1 h9).trans (st.regs x hx)
@@ -161,6 +164,8 @@ theorem TipStored.agree {r : MachineState} {tw : Option Nat} (st : TipStored l t
   · rw [m']; exact st.twin i e
   · rw [m']; exact st.keep x lo nx gap tw'
   · rw [m']; exact st.tree
+  · rw [A.regs .x8 (by decide) (by decide)]; exact st.record
+  · rw [A.regs .x16 (by decide) (by decide)]; exact st.cursor
 
 /-- The tip store with its exit: the resume word, the new record and the first twin. -/
 theorem tip_stored (h : Hash) (p : Pending l a n t) (low : 0x2060 ≤ (t.getReg .x4).toNat) :
@@ -247,7 +252,7 @@ theorem tip_stored (h : Hash) (p : Pending l a n t) (low : 0x2060 ≤ (t.getReg 
     rw [mem _ (away _ (ne_nat (by rw [hd]; omega))),hother _ (ne_nat (by rw [hd,s24]; omega))
       (notTwin _ (by rw [hd]; omega))]
   have st : TipStored l t r a n tw := by
-    refine ⟨(vr.trans d.regs (by decide) (by decide)),?_,?_,?_,?_,?_,?_,?_,?_,?_,lt,?_,?_,?_⟩
+    refine ⟨(vr.trans d.regs (by decide) (by decide)),?_,?_,?_,?_,?_,?_,?_,?_,?_,lt,?_,?_,?_,?_,?_⟩
     · rw [x26,hx26]
     · have eq := d.start
       rw [hv4,vkeep _ (.inl x4lt)] at eq
@@ -293,6 +298,8 @@ theorem tip_stored (h : Hash) (p : Pending l a n t) (low : 0x2060 ≤ (t.getReg 
         hother _ (ne_nat (by rw [s24]; change 0x2008 ≠ _; omega))
           (fun j e => ne_nat (by have hj := lt j e; have := old24 j hj; change 0x2008 ≠ _; omega)),
         vkeep _ (.inl (by change 0x2008 < _; omega))]
+    · exact (d.regs .x8 (by decide)).trans mk0
+    · rw [d.cursor,hv7,p.batch,if_pos rfl,mk0]
   refine ⟨z,k,tw,run,trace,bound,?_,st.agree A,spec⟩
   have zr : z.pc = r.pc := rfl
   rw [zr,d.pc,OwnerMatched.destination,hv7,p.batch,if_pos rfl]

@@ -22657,4 +22657,5 @@ globs = [
   "SignLogHeapTraverse2752",
   "SignLogTipStoreRun2752",
   "SignLogTipRun2752",
+  "SignLogHeapRuleTip2752",
 ]
