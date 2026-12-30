@@ -2584,3 +2584,24 @@ pair has a separate bridge comparing both complete lists by rfl.
 OneData → OneMade pilot saves 77,003 bytes. SHA256 `bc64b2b8720b5cf4f2bcceb018a30ef633da42362574702d744d692ba347d862`. The added inputs already occur in OneStep and One.
 
 ScaleStage → ScaleBuilt saves 76,688 bytes and ScaleTwo → ScaleDuo saves 37,120 including all eight guard reports. SHA256 `5519f562b6d63d3b075af17ef6118a98838219a7f3debfe0af0ba9ef98d587f1` and `3cf385a2ada5bbc8353efd3eaa7653bf0b04146c1abb08458aa7f81b172884f2`. Redirect the ScaleTwo import in ScaleBuilt as well.
+
+## Radius fee and U vectors
+
+For c<6 take row c of candidate78. At stage j the value at i is
+the signed j-th difference with shift operator E−256, using zero
+extension. This holds at j=0 by the definition of the row, and
+ChainRim.step proves the induction step. Thus ChainRim.nums c j
+is the nonnegative part at index zero. Use this function for the
+23−c entries of row c. Python iteration on rows zero and one and
+then the remaining four agrees on all 123 indices, including 35
+implicit zeros. None of the 88 explicit entries lies outside the
+triangle. Two nested list lookups with zero defaults therefore
+preserve the entire fee function. For the bridge compare all six
+finite rows to the original by kernel reduction. The original
+feesComputed check stays intact. Keep first and den unchanged.
+
+For U4, U6 and U5 apply the earlier eight-entry second-difference
+encoding to owners as well as every v list. Its initial two terms
+are both 2^64 independent of the actual first entry. The subtraction
+in the decoder is safe by the identity 2x+d=y+v at each step.
+Pilot U4 and U6 before U5, checking all the reconstructed lists.
