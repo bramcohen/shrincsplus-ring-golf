@@ -322,3 +322,7 @@ take their local moment or centered increment assumptions explicitly.
 [NonceRow](../../src/Uniform2752NonceRow.lean) evaluates fresh-table
 exponential products and bounds a bucket using only the atom bound
 and domain size.
+
+[NonceExposure](../../src/Uniform2752NonceExposure.lean) gives the
+prefix cancellation and clipped tail from conditional means with
+bounded changes, including the scaled square budget.
