@@ -356,3 +356,44 @@ destination by identifying every issued digest answer.
 
 ReaderInstalledQuarter2752 supplies the old QuarterGate on a usable
 draw including the suffix, event, layout, both zeros and hidden field.
+
+## RunGrid and the two writer consumers
+
+For B : Draw Ω Empty V N D, baseOf : Ω × Half × Half → C,
+table and trial on the same product and secret : C → SecretKey, set
+
+    Traced B trial := ∀ y (u : B.usable y.1), ∃ d S h,
+      Attached d S h (key y.2.1 y.2.2) (B.gate ⟨y.1,u⟩ y.2.1 y.2.2) ∧
+      (trial y).P = d.point.
+
+This follows from attachedExpanded and the digest-point identification
+for the member at the inverse link. Assume deep and message coverage,
+the RunGrid hash and grid clauses, secret (baseOf y) = (trial y).sk,
+and every time is an event on unusable rows. Then construct
+
+    ∀ z p (a : VisitWitness (trial z) D C p),
+      AtSource baseOf table (compute secret) trial z a → QuarterGate a V.
+
+Take an old y and j supplied by AtSource. If y is unusable then
+a.clear excludes the mandatory event at a.stop < a.old.N. Thus
+apply grid and Traced on y, rewrite the trial to a.old and apply
+quarterGate using the hash equality on y, its secret obtained from
+OnDraw.seed and the given old pair equality. Classical choice out of
+Nonempty supplies the record without eliminating a proposition into
+data. No identification of the source with the target is used.
+
+For R9a let PanelAt w b es m rel be the existential in trialWriterB.
+Given this predicate at every signing node in InputsB, introduce the
+node, select its witnesses and apply preparedB. Thus the consumer
+
+    theorem splitInstalled (w : Trial K) (b : PanelData w)
+        (input : ∀ i < w.N, w.Clear → w.Agree i →
+          ∀ m k es rel, Run w.p w.tree w.x i = ((Raw.sign m k,es),rel) →
+            PanelAt w b es m rel) :
+        SignSplitKG programs w.sk w.h w.p w.tree w.x (fun _ => 1) w.Keep w.E
+          (ILaunch programs w.sk w.h w.p w.tree w.x w.N w.E w.Active w.Fits) False w.N
+
+uses splitB with physicalBootGoal. Separately trialInputsB has the
+signature of trialInputs with Prepared replaced by PanelAt. Apply
+trialInputsFromWriter with trialWriterB on the prior node. In
+particular its panel argument does not require Clear.
