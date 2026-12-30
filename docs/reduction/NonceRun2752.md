@@ -691,3 +691,88 @@ and third inputs, then the final answers. The two pkRootOf results
 are equal. If the trial stores the public key computed in this
 way, compile and pad preserve equality given the same adversary,
 coins and cap.
+
+### Which fields must be replayed for the event
+
+Use a view of a gate consisting of Δ, the quarter decoder and
+zero fields, zavail, M, hid and the upper family. At a public
+query q with history es let the local predicate be the disjunction
+
+* deepAt Δ q = some c and miss Δ es c = some (μ, Δ.U μ)
+* Q.decode q = some r and Q.Hit zavail es r
+* q belongs to the upper cells and U.Hit es q
+* loc q ≠ p and M.decode q = some r and M.Hit hid es r.
+
+All unbound witnesses are existential. In particular the condition
+loc q ≠ p guards only the middle case. No stored answer word or
+currently visible release vector appears in this predicate.
+
+The old gate is disjoint. For any fresh public ask at that gate,
+the predicate implies InputEvent. The first case is the deep
+disjunct. For the other three apply gateAt_of_decode at the actual
+family index 0, 3 or 1. For index 3 the decoded cell is the subtype
+of q with its membership proof. The family Hit fields ignore the
+release vector, so this supplies OtherEvent at the actual release
+vector without comparing it to the release vector on the new side.
+
+Conversely, at a target input event, other_event_cases4 gives exactly
+the quarter, middle and upper alternatives in addition to deep.
+In the middle alternative use Marker.middle_identified on this ask.
+If the marker is not p then loc q ≠ p. Thus the predicate holds at
+the target whenever the marker is not p. This direction does not
+require disjointness of the target families.
+
+For the common test use the query and public history of the old
+Run at i, checking cached = none. The source implication then uses
+its own Run directly. For the target implication transfer only the
+first projection of Run by prefix_agree, transferred and target
+agreement, rebuilding the old Ask with the old second projection.
+This suffices even if the two vectors of released labels differ.
+
+To obtain a literal RecordRun, read a finite list of table cells
+whose rows are not leaf p, returning the hash function equal to
+their answers on the list and zero elsewhere. Induct on the list,
+extending the returned function at its head. Every branch satisfies
+QAll (Away p) and duplicate cells agree. Use isolatedRun on this
+program. Evaluate the above predicate on fields reconstructed from
+this restricted function, and test off-place activity on the same
+record. The required installation equalities are local: deep decode,
+miss and labels, quarter decode, zeros, labels and availability,
+upper membership, chain, release and operands, and for queries away
+from the middle marker p the middle decoder and the selected label
+data. Equality of the full candidate answer arrays, the actual
+signing function and the background hash would be too strong.
+
+### Assembly on the installed draw
+
+Use Installed.trial at the actual destination table with pk the
+keygen evaluation (default zero), also on the complement of usable.
+Assume base determines coins and both secret halves, the trial
+sites are in D, and the installed tree is the trial compilation
+on usable rows. The common condition follows from Fibre.keygen,
+the pay condition from trialPoint and installedPay on all copies.
+The same argument works for any trial with the indicated hash,
+common property, point, onDraw and off identities.
+
+For a marked witness at z choose y,j by AtSource. Source usability
+is forced by Clear and the all-true event on unusable rows. Use
+Traced at y, the secret at its base and the trial hash to form
+quarterGate. Retain the equality of its G with the actual gate at
+y: substitute the size equality in OnDraw, then the projection is
+definitionally that gate. Choose this gate together with the source
+index, usability, old trial equality and base equality. Choosing
+only a QuarterGate would hide which gate's fields to replay.
+
+Use a recipe indexed by base and marked place that computes the
+view and the off-place retained flags from the finite snapshot.
+The per-copy installation conditions compare the reconstructed
+fields with the installed gate at that copy in both directions,
+and require flag agreement only away from the marked place.
+Instantiate at y and z, rewriting base y to base z. The source
+implication uses reconstructed-to-installed, the target implication
+installed-to-reconstructed. The fixed point identifies the two
+trial parameters. Applying localFacts with these witnesses,
+the actual draw, and one signer transition for every active node
+constructs RunGrid.facts. In particular neither the recipe nor its
+per-copy correctness statement needs the index of a previous visit
+or a proof about the occurrence of an input event.
