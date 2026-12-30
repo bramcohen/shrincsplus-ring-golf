@@ -909,3 +909,39 @@ ReaderInstalledRecover2752 completes the trace transport in §15 by
 ReturnedOffer.keptHead on the banked payment receipt. SignedRow.ofPhysical
 therefore needs no separate TraceHead input. The physical order and
 numeric comparison obligations remain. Queue verification is pending.
+
+## 17. One lookup per row before expansion
+
+Use one fixed function get u of place and ticket for each member u.
+Define routeRows rows get u by updating only (rows u).signing.rows
+with table at that signer's pair, (rows u).menu.active, and get u.
+Let rs be this modified family. All draws, trials, scan hypotheses and
+menu observations below use rs. This avoids transporting a run through
+a change to the signing function.
+
+For a usable column z and inverse member u let w be its trial. At every
+active agreeing sign step on m before w.N require
+
+```lean
+(∀ p, w.kept p → OrderAt w m (rs u).signing.pair p) ∧
+Routed.Projected w m (get u)
+```
+
+Call this condition LookupPrior. Then the two conclusions are
+
+```lean
+LookupPrior rows get Q sites back inside → PriorEvidence rs Q sites back inside
+RunGrid (installedDraw rs Q sites back) base dest hb (compute secret)
+  (runTrial rs Q sites back inside)
+```
+
+The first uses the coverage and scan hypotheses in §13.1. At z trialKept
+identifies the actual retention function with the one used for the table.
+Use scanAt to specialize Routed.numeric and rewrite that function in the
+table. This proves PhysicalPrior with the given orders. Apply ofPhysical,
+using the retained head stored by the payment search. For the second
+conclusion also assume the destination, key and coins equations of §13
+and MenuRows for rs at the chosen rebuild function. Apply recorded to
+MenuRows and combine with the first conclusion by runGrid. The two
+uses of the inverse member therefore agree even when the queried ticket
+and the trial depend on earlier signature replies.
