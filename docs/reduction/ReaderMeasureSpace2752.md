@@ -676,3 +676,23 @@ the displaced location and cells outside the schedule.
 ReaderMeasureChain2752 proves trace_eq and stable for ofProgram.
 Only distinguished positions and unclassified reads of the first
 placed run have to agree.
+
+## The four-layer finite domain
+
+Apply the chain result to PlaceLayers.allSched sk, which is
+ofGood on allTrees sk by good_all. The involution preserves D
+whenever D contains Bank.book. Indeed a classified packet is in
+the bank by actualUpper.parsed and Bank.included. Every swap is
+internal to its class, and unclassified addresses stay fixed.
+Restrict the involution by pairing its value with this containment
+proof in both directions. Subtype extensionality proves both
+inverses. Extend the normalized array with the fixed outside
+table first. Agreement on the distinguished words and on the
+unclassified reads in the first placed trace gives equality of
+the restrictions by the full trace result. For any run domain
+covered by D use Physical.placed_extension and extend_in at the
+input and output. This identifies each value of the existing
+finiteSchedule with the source at the restricted permutation,
+pointwise, even when different letters have equal values.
+The statement is about the ideal chain program. Its correspondence
+to executed instruction traces is a separate machine obligation.
