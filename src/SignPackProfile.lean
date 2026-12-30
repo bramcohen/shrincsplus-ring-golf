@@ -1,4 +1,4 @@
-import Images2752
+import LegacyImages2752
 import VerifierImageData
 
 /-! The signer emits four schedules for the 36 path digits. Decode

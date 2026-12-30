@@ -1,6 +1,6 @@
 import SignGatePaid
 import SignInitialZero
-import Images2752
+import LegacyImages2752
 
 /-! The two history tables in the 2,752-byte signing image. One byte records a
 third-coordinate failure. Each 64-byte row holds 512 second-coordinate bits.

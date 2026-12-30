@@ -1,5 +1,5 @@
 import SignGatePaid
-import Images2752
+import LegacyImages2752
 
 /-! Compression count of the real submission at a fixed hash.
 The two remaining local obligations are startup to the scan and

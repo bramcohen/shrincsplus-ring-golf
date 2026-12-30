@@ -1,4 +1,4 @@
-import Images2752
+import LegacyImages2752
 import IssuedSaltQuery2752
 
 /-! The raw issued wire on the installed images.

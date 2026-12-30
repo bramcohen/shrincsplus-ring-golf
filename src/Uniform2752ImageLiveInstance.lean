@@ -1,5 +1,5 @@
 import Uniform2752ImageLive
-import Images2752
+import LegacyImages2752
 import SignImagePlan2752
 
 /-!

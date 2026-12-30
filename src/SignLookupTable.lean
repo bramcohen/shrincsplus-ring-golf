@@ -1,4 +1,4 @@
-import Images2752
+import LegacyImages2752
 import Alias29HotData
 
 /-! The 2,752-byte signer's lookup table after loading both input buffers. -/
