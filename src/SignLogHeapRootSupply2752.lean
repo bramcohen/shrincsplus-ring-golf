@@ -18,9 +18,8 @@ ending in `Offers.ResultAt`.
 
 Hypotheses of `result_root`: `FramedRuns` (the run form of the per-step frame, see
 `SignLogHeapSearchOffer2752`) and `Fits l`. `fits_ht0` and `fits_ht1` prove `Fits` for the first two
-layers. At `ht2` the inequality is false at the present per-round charge of 62 cycles
-(`399,095,231` needed against `work = 390,018,868`), so the theorem says nothing at `ht2` until the
-per-round charge or `work` is re-split; that change is open.
+layers by evaluation; `fits_all` in `SignLogHeapResultAll2752` proves it for every layer from the
+repriced `work` (`initial_search_room`).
 -/
 
 namespace Alias29.U2752.LogHeap.Logical.Traverse
