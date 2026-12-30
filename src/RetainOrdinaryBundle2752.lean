@@ -1,3 +1,4 @@
+import RetainOrdinaryShift2752
 import RetainOrdinaryColumns2752
 import RetainRankMass2752
 
@@ -30,9 +31,8 @@ def tariff (u d q : ℕ) (F : Column → ℕ) (x : Output) (j : ℕ) :=
 
 def family (u d q : ℕ) (x : Output) (V : Vec) :=
   let w := fun z t => V (z*4+t)
-  let bits := (combined x.2 w u d q 1 1).log2 + 1
-  let R := 2^bits
-  let word := combined x.2 w u d q R (R^(q+1))
+  let bits := (shiftWord x.2 w u d q 0).log2 + 1
+  let word := shiftWord x.2 w u d q bits
   columns q x.2 x.1 true (fun r => read bits r word)
 
 theorem blocks (f : ℕ → ℕ) (n : ℕ) :
@@ -56,7 +56,7 @@ theorem digits (bits word : ℕ) :
 theorem family_eq (u d q : ℕ) (F : Column → ℕ) (x : Output) (V : Vec) :
     value F (family u d q x V) = dot (tariff u d q F x) V (len q x) := by
   unfold family
-  dsimp only
+  simp only [shiftWord_eq, pow_zero, one_pow]
   rw [digits, ordinary_columns _ _ _ _ _ _ Nat.lt_log2_self, dot, len, blocks]
   refine sum_congr rfl fun z _ => ?_
   have e (t : ℕ) (ht : t < 4) :
