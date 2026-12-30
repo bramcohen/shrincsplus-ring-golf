@@ -456,3 +456,16 @@ in signPayments. This proves PaySupport.issued without assuming any
 scan trace, service preparation, or that a successful reply is kept.
 The read implication still concerns the internal accesses of the
 earlier signs and is separate.
+
+The two boot premises above can be removed entirely. On a successful
+reply from_result supplies a successful halt. If root returned none,
+outerMiss would supply an arrival at 0x1010 with x10 zero. Peel this
+arrival off the successful path and apply halt_post against the miss
+path with empty postcondition. This is impossible. In the some case,
+(topAgreement sk m h pair top).returned supplies exactly the tree and
+Returned required by arrivedBank. Consequently for every trial at the
+installed dimensions and every successful reply z to any m,
+
+    w.place m z ∈ signPayments w.sk m w.h.
+
+There is no clearance, key generation, or active-mask hypothesis here.
