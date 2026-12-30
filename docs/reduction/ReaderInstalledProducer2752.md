@@ -1167,3 +1167,42 @@ marked. No output equality is inverted.
 ReaderInstalledForwardLine2752 implements the prefix invariant by
 projecting each forward column to the existing column theorem for
 nonwrites. Queue verification pending.
+
+## 23. Pointwise equations suffice for every cut
+
+Use RowRead. A table V j i k is indexed by row, column and degree.
+Define chainLen j to be 35 on row 45 and Forward.rowCap j elsewhere.
+Define inputRad j k to be 135 exactly at (45,35) and 131 otherwise.
+Let childrenAt V j i be the pair of degree-zero entries of row j+1 at
+2*i and 2*i+1 reduced modulo 2049. Use the following interface.
+
+```lean
+abbrev Nodes := ℕ → ℕ → ℕ → Node
+
+structure Equations (h : Hash) (A : Accepted) (lo hi : BitVec 64) (V : Nodes) : Prop where
+  seed : ∀ i, i < width (Forward.depth A) 45 →
+    V 45 i 35 = seedNode (h (Unary.query (Unpack.tag A)
+      (w (initial i 45) + w (256*35)) ⟨lo,hi,0⟩))
+  pair : ∀ j, 2 ≤ j → j < 45 → ∀ i, i < width (Forward.depth A) j →
+    V j i (chainLen j) = Unary.decode (h (pairQuery (Unpack.tag A)
+      (w (initial i j+256*chainLen j)) (childrenAt V j i).1 (childrenAt V j i).2)) 131
+  link : ∀ j, 2 ≤ j → j ≤ 45 → ∀ i, i < width (Forward.depth A) j →
+    ∀ k, k < chainLen j → V j i k = Unary.decode
+      (h (Unary.query (Unpack.tag A) (Unary.tag (w (initial i j)) k)
+        (V j i (k+1)))) (inputRad j (k+1))
+
+theorem Equations.cut (eq : Equations h A lo hi V) (low : 2 ≤ j) (high : j ≤ 45)
+    (inside : i < width (Forward.depth A) j) (hn : n ≤ chainLen j) (hk : k ≤ n) :
+    cutNode h (Unpack.tag A) (w (initial i j)) k n (inputRad j n) (V j i n) = V j i k
+```
+
+Induct on n. Zero forces k = 0. At n+1 the highest cut is immediate.
+For a strict cut, the first step is exactly link at n. Since n is
+strictly below chainLen j, inputRad j n is 131 even on row 45. Apply
+the induction hypothesis. At k = 0 the recursive cut agrees with
+closeAt by induction using closePlain on the tail. This also identifies
+the final buffer without any inverse operation on hash outputs.
+
+For the next row, both reduced children of a column in range are in
+range. Indeed 2*i+b is strictly below twice the old power of two
+for b ≤ 1, reduction cannot increase it, and the remainder is < 2049.
