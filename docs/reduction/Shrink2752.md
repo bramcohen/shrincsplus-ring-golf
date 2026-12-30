@@ -2482,3 +2482,5 @@ of names for other groups, by rfl. Since the definitions consume
 only prior words, replacing earlier groups by definitionally equal
 words preserves every later stage. No comparison module belongs to
 the deployment graph.
+
+Pilot Kernel → Direct saves 22,700 bytes including the common fold. SHA256 `cc27fabea81052fea8ba6735eb4b93742bcebac8bb7864c72c95c73c79b9df82` for Direct, `ddfb30a12f0dfa85f76671aa8cd1db37739148569c29ad52552430ef050c7c19` for the fold. CompareKernel checks both complete words.
