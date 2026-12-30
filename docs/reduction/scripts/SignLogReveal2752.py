@@ -24,7 +24,7 @@ def direct(pc, word):
 def check(src):
     read = runpy.run_path(str(src.parent / 'docs/reduction/scripts/SignLogBootTop2752.py'))['code']
     old = read((src / 'SignImage2752.lean').read_text())
-    new = read((src / 'SignLogImage2752.lean').read_text())
+    new = read((src / 'SignLogCode2752.lean').read_text())
     todo = [0x1d68, 0x1f0c, 0x2054]
     seen = set()
     while todo:

@@ -271,7 +271,7 @@ def instrument():
 
 def check(directory):
     source = (ROOT / "src/SignImage2752.lean").read_text()
-    log = (ROOT / "src/SignLogImage2752.lean").read_text()
+    log = (ROOT / "src/SignLogCode2752.lean").read_text()
     (directory / "code").write_bytes(image_part(log, "code", "image", 32, 32024))
     (directory / "data").write_bytes(image_part(source, "payload", "image", 8, 40960))
     (directory / "fixture.cpp").write_text(instrument())

@@ -1,5 +1,7 @@
 """Compare the startup code windows and check the interpreter step budgets."""
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 
@@ -12,15 +14,21 @@ def code(text):
     return words
 
 
-def check(src):
+def check(src, before_cap):
     old = code((src / "SignImage2752.lean").read_text())
-    new = code((src / "SignLogImage2752.lean").read_text())
+    new = code(before_cap)
+    installed = code((src / "SignLogCode2752.lean").read_text())
+    assert len(installed) == len(new)
+    changes = []
     assert (len(old), len(new)) == (7964, 8006)
     intervals = [(0x1000, 0x1238), (0x1368, 0x136c),
                  (0x1460, 0x151c), (0x151c, 0x1564)]
     for start, end in intervals:
         i, j = (start - 4096) // 4, (end - 4096) // 4
         assert old[i:j] == new[i:j]
+        changes.extend((4096 + 4*k, old[k], installed[k])
+                       for k in range(i, j) if old[k] != installed[k])
+    assert changes == [(0x11d8, 0x02000d37, 0x1fd021ef)]
     assert new[(0x11a0 - 4096) // 4] == 0x73
     copies = 4 + 410 * 21 + 412 * 14
     before_narrow = copies + 1324 + 16517 + 19637
@@ -33,4 +41,8 @@ def check(src):
 
 
 if __name__ == "__main__":
-    check(Path(__file__).resolve().parents[3] / "src")
+    root = Path(__file__).resolve().parents[3]
+    revision = "65b842e45d25b5eabb3d9e939bbb1143a5835860:src/SignLogCode2752.lean"
+    before_cap = (Path(sys.argv[1]).read_text() if len(sys.argv) == 2 else
+                  subprocess.check_output(["git", "show", revision], cwd=root, text=True))
+    check(root / "src", before_cap)

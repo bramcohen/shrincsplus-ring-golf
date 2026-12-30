@@ -8,9 +8,13 @@ WORDS = [0x00000d13, 0x01036403, 0x00846483, 0x04846403, 0x04000693,
          0xfe0696e3, 0x00008067]
 
 
+def read(text):
+    parser = Path(__file__).with_name('SignLogBootTop2752.py')
+    return runpy.run_path(str(parser))['code'](text)
+
+
 def check(src):
     scripts = src.parent / 'docs/reduction/scripts'
-    read = runpy.run_path(str(scripts / 'SignLogBootTop2752.py'))['code']
     direct = runpy.run_path(str(scripts / 'SignLogReveal2752.py'))['direct']
     cap = src / 'SignLogCode2752.lean'
     if cap.exists():

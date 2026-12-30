@@ -8,7 +8,7 @@ def check(src):
     read = runpy.run_path(str(here / "SignLogBootTop2752.py"))["code"]
     direct = runpy.run_path(str(here / "SignLogReveal2752.py"))["direct"]
     old, new = (read((src / name).read_text())
-                for name in ("SignImage2752.lean", "SignLogImage2752.lean"))
+                for name in ("SignImage2752.lean", "SignLogCode2752.lean"))
     paths = [(0x1c9c, 0x1d68), (0x1e24, 0x1f0c), (0x1f88, 0x2054)]
     body = {p for a,b in paths for p in range(a,b,4)}
     exits = {b for a,b in paths}

@@ -1,5 +1,12 @@
 # Local startup obligation at the HT3 entry
 
+This estimate applies to the image before the termination cap, at
+`65b842e45d25b5eabb3d9e939bbb1143a5835860`. The check also compares
+the installed image. Of these 208 words, 207 still agree. At `0x11d8`
+the old `0x02000d37` became `0x1fd021ef`, a call to the limit helper.
+For the installed suffix use [the capped startup check](SignLogCapBoot2752.md).
+The step estimate below does not cover that call.
+
 ## Approach
 
 Use the actual first four instructions to enter the tree at 0x5808,
