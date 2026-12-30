@@ -106,6 +106,7 @@ structure AtHead (h : Height) (s u : MachineState) (n : ℕ) : Prop extends Kept
   step : u.getReg .x13 = atByte n
   bit : u.getReg .x14 = atByte (n%2)
   addr : u.getReg .x20 = drawn s 1 n
+  shift : ((atByte n >>> (1 : Nat)) <<< (5 : Nat)) = atByte (32*(n/2))
 
 theorem rootRange (b : Lazy.Row s 1 n 0) (pc : s.pc = loc h.seek 18)
     (child : s.getReg .x4 = framePtr (source 1 n))
@@ -120,7 +121,7 @@ theorem rootRange (b : Lazy.Row s 1 n 0) (pc : s.pc = loc h.seek 18)
   have ok : Walk.ownerCheck (enter h) 9 t.pc := by rw [a.pc]; cases h <;> decide +kernel
   have run := Walk.ownerSteps (old h) (new h) ok test le_rfl
   refine ⟨u,back.trans run,a.toKept.trans d.toKept,here,d.frame.trans a.ptr,
-    d.other.trans a.other,d.step.trans a.step,d.side.trans a.side,?_⟩
+    d.other.trans a.other,d.step.trans a.step,d.side.trans a.side,?_,by simpa only [displacement,a.step] using disp a b⟩
   rw [d.drawPtr,current,disp a b,startAt,a.draw,TopSeek.first,MachineState.getMem,a.mem]
   rfl
 
