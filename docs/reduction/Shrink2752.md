@@ -1366,3 +1366,5 @@ one multiplication by B per term. These counts ignore sharing
 and do not establish a kernel speedup. As a separate arithmetic
 check, for 0 ≤ h ≤ N ≤ 34 all 7770 nonempty prefixes agreed
 with g i = choose(h,i) · (−1)^i · (i³+N+1).
+
+[ShrinkHorner2752](../../src/ShrinkHorner2752.lean) uses signed digits, a zero-length fast path and the original pruned summation domain. The short_value bridge requires pass and the triangular bound.

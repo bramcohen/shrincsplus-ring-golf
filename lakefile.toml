@@ -4691,6 +4691,7 @@ globs = [
   "ShrinkGuardRow2752",
   "ShrinkGuardSlice2752",
   "ShrinkGuardSweep2752",
+  "ShrinkHorner2752",
   "ShrinkJoint2752",
   "ShrinkLeaf2752",
   "ShrinkLoad2752",
