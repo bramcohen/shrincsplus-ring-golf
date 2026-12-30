@@ -51,3 +51,32 @@ the difference and the constant scale to obtain the centered
 identity of clippedTail. This uses no tail independence after
 testing previous equalities. Use the existing clipChange bound
 for the single-coordinate constants.
+
+## Mean and clipping
+
+Use the two-coordinate involution from NonceRun on any finite
+index set, including the current row. In the equality count use
+the sharper bound 63 fee / 64 on atom. For each i,j the weighted
+test has expectation at most (63 fee / 64) u(i) w(j). When i=j
+the test is zero, otherwise this follows by the two-coordinate
+estimate and nonnegative weights. Sum and use that each weight
+vector has total one.
+
+To compare with the clipped statistic, multiply the two bucket
+sums for each output y and interchange finite sums. For a fixed
+pair i,j the inner sum over y has only the possible term y=g(i)
+and that term occurs exactly for g(i)=g(j). Subtracting the
+diagonal therefore gives offDiag. Clipping decreases each of
+the two nonnegative bucket masses and keeps the subtraction
+unchanged. Thus the clipped mean satisfies the same upper bound.
+Combine with the prefix calculation to obtain the 2^(-4095)
+exception fraction for the clipped test.
+
+When each output bucket has size at most 2048 and both vectors
+are light, each mass is at most 2048 times 2^20 fee, exactly cap.
+Clipping is then the identity. For each fixed output y apply
+bucketMoment with hit a := project a = y and p := atom. The
+two bounds are the singleton atom estimate and n ≤ 2 times the
+alphabet size combined with atomBounds. Apply occupancyTail.
+Outside the per-output exceptions and the clipped exception the
+unclipped offDiag is at most fee.
