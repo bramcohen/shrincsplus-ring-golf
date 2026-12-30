@@ -2135,3 +2135,5 @@ compute all entries over the 315 basis terms, including zero padding.
 Pilots 1 and 4 matched the original 96 records each.
 
 The two pilots total 44,480 bytes plus 648 shared, saving 790,801 of 835,929. All original Good checks remain. The generator verifies all 16 source bases have 315 terms each. Reports pending for book_agree and both sameRecords proofs.
+
+All 572 records reproduced from the atoms twice. The generated trees were identical and all inputs matched the inventory. Manifest SHA256 `70e23eb56bc0ba8cdd804e54e0a88dadea9a263a74c6da0468c49b3bd5330e85` for 1 4 0 5 3 2. In ReducedStripeBook change all six imports from ReducedStripeN to ReducedPackedN. Preserve the atom dependency edits from the exact bank pass. Total 132,420 plus 648 shared in place of 2,077,756, saving 1,944,688 bytes. The other four files only define records with Good proofs.
