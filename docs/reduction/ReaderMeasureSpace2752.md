@@ -162,3 +162,8 @@ ReaderMeasurePhysical2752.Book specializes the same extension to
 Physical.Data at SignerLog.sub.sizes. freeP is computed at the actual
 secret. Site.install, Book.read, Book.after and Book.invariant identify
 the installed table, assignment and destination on that space.
+
+ReaderMeasureSwap2752.Copies gives the local read, replacement,
+domain, price, locality and undo laws. Copies.twice saves displaced
+words without casts by restricting a full assignment at the new
+index. exchanged_rep applies the resulting permutation.
