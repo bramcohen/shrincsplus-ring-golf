@@ -11,6 +11,10 @@ images or their execution paths. Recheck on the integration image.
 
 | Input or conclusion | Module and declaration |
 | --- | --- |
+| Common retained footprint and its stability | ReaderMeasureFoot2752, Policy.kept and ReaderMeasureFootStable2752, Policy.freeze_eq |
+| Four-family data and actual physical book | ReaderMeasureFamilies2752, Snapshot.data and ReaderMeasureFactory2752, Factory.direct |
+| Stable matching and acceptance of unused chain positions | ReaderMeasureMatch2752, Factory.placement and ReaderMeasureAccept2752, Factory.chain_send |
+| Common law from one frozen-record service function | ReaderMeasureLaw2752, Factory.law |
 | Physical book, with the layer and service tree fixed before choosing the column | ReaderMeasureDirect2752, Direct.common |
 | Partial injection from normalized coordinates to physical free addresses | ReaderMeasurePadding2752, Direct.Placement |
 | Producer from an oracle computation of the free set | ReaderMeasureProducer2752, Direct.produce |
@@ -27,9 +31,12 @@ m.pad.common. The denominator construction simply copies leaves.
 Using another preparation with the same number of rows would
 not justify transporting the tests.
 
-The application still has to give the book, verify the upper and
-owner tests for its calls, and show that every required normalized
-coordinate survives placement. For example, a procedure reading
+Factory.law now supplies the book and both local stability tests.
+Instantiate the policy and the service function on the snapshot.
+The application still has to tie that service to the actual
+examined records, prove that the chain reference has the intended
+machine meaning and show that every required normalized coordinate
+survives placement. For example, a procedure reading
 all of D before returning the correct free set would give no
 accepted matches. The unconditional free-fibre count would still
 hold. A required source-to-table equality would have no proof
