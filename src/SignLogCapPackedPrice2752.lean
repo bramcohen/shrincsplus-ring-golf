@@ -39,10 +39,10 @@ theorem status_packed (front : Front (tailEntry sk m) L)
 /-- A price that only recognizes the PC suffices even on a failed top search. -/
 theorem packed_of_price {post : MachineState → Prop}
     (price : FixedSegment image h post (Signer.Entry.treeState (tailEntry sk m))
-      609051 4408522852)
+      609051 7299987591)
     (ends : ∀ v, post v → v.pc = 0x1010) :
     ∃ tree tag, FixedSegment image h (PackedTopBack (tailEntry sk m) tree tag)
-      (Signer.Entry.treeState (tailEntry sk m)) 609051 4408522852 := by
+      (Signer.Entry.treeState (tailEntry sk m)) 609051 7299987591 := by
   obtain ⟨L,z,_,front,start,path,_,_⟩ := signer_seek sk m h
   have sim := walk_status (top_blocks matched_blocks) (top_call top_call_code) start
   obtain ⟨v,_,_,out,_,_,walk⟩ :=
