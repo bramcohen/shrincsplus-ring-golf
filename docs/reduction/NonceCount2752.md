@@ -696,3 +696,22 @@ two-source candidate matches. Painting again keeps the match.
 This proves RankVisits by the sector split, using the quarter
 case twice for each half. No equality of unprojected replies
 between a realizing hash and the ordinary hash is needed.
+
+## Presecret installation of the quarter examination field
+
+For each member keep its existing examinations and include the
+packets of the present quarters of the chosen snapshot on active
+leaves. Use the member's ordinary table and seed to compute these
+packets. In Lean the added predicate on a ring is an existential
+over p, activity, the success witness, owner, quarter sector and
+present rank, with equality to the ordinary packet at that cell.
+Only the examination field changes. In particular the ordinary
+vector depends on the seed and table, so it is definitionally the
+same before and after installation. Compilation preserves examinations
+and middle lists. For each active member and live quarter apply the
+new disjunct to its own indices and reflexivity. The preceding
+argument then gives LiveVisits for the entire installed source.
+This constructor makes no assertion that a separately supplied
+menu has those examinations or that its other obligations survive
+a change in the examination predicate. They must use the installed
+source throughout.
