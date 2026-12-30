@@ -70,3 +70,7 @@ extendible nonhead. Its transition test is for one completion at a time.
 [ParamAmount](../../src/Uniform2752InteriorParamAmount.lean) produces
 the actual Assignment witness, then compares it with Model.total.
 liveRate requires strict support.
+
+[ParamSlice](../../src/Uniform2752InteriorParamSlice.lean) packages
+each active draw with its own history type and proves Slices.slices
+from the positive draw comparison, transition data and matching cap.
