@@ -621,3 +621,34 @@ not apply directly to this case. The append instruction
 sequence preserves x4 and x8. Its final store replaces only
 the upper half of the node word with the fresh slot plus 32,
 which fits by the arena bound. A miss skips both stores.
+
+The handoff uses only addresses in the low protected ranges,
+the two control words, the padding word and the high callback
+area. These all avoid both the arena and the node frame. The
+same separation works on a failed append, where the register
+holding the control pointer and the caller base are unchanged.
+The miss PC precludes any subsequent callback.
+
+Split the return at row 4. For rows 2 and 3 the parent is
+frame 1 and the tag is needed, with cost at most 2571. At
+rows 4 and above the parent is distinct from frame 1, the
+tag is unnecessary and the scan costs at most 7n+10. Use
+the same outcome in either case. On success it supplies the
+frame conditions and updated arena. On a miss it supplies
+a stop with no outgoing callback. This consumes only the
+return portion of the production charge.
+
+A matched row writes its cursor before hashing. This changes
+neither the length map nor the active row's START, END,
+limit, parent or modulus. The cursor word is below the arena,
+so the charged account transports both banks and every link.
+Consequently the returned pair can be saved using the post-scan
+account. A row with no match writes STEP instead and resumes
+the seek with the same lengths and the next base scan index.
+
+For a tip at or beyond count/2 use the existing leaf segment.
+Its frame suffices for the arena proof since the conditional
+child-pointer obligation is empty there. Its parent cannot
+be frame 1. The returned frame and arena therefore follow
+with the original tip cost of 103+7n ordinary and the layer's
+one or two hash blocks. There is no indexed miss at a tip.
