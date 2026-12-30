@@ -59,3 +59,6 @@ unmeasured estimate. Large rational evaluation is outside the estimate.
 Concrete word laws, chronological and exclusion data, schedule prices
 and physical rows are parameters. In particular the local transition
 comparison must hold simultaneously on the specified live fibre.
+
+[ParamCredit](../../src/Uniform2752InteriorParamCredit.lean) proves
+the simultaneous exit sum and Scaled envelope at a live prefix.
