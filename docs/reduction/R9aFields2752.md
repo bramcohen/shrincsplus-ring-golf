@@ -203,3 +203,7 @@ result is to be a single service for the experiment.
 ReaderFieldsPanel2752 constructs the panel by changing only payload.
 CallArgs.installed, unsupported and exists_iff specify its domain and
 the exact compatibility test.
+
+ReaderFieldsAgreement2752 restricts comparison to the savedSlot
+intervals and the selected values. install_of_reads takes the
+per-visit buffer result and a comparison on equal public arguments.
