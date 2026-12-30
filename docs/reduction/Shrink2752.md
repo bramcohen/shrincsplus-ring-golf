@@ -2137,3 +2137,23 @@ Pilots 1 and 4 matched the original 96 records each.
 The two pilots total 44,480 bytes plus 648 shared, saving 790,801 of 835,929. All original Good checks remain. The generator verifies all 16 source bases have 315 terms each. Reports pending for book_agree and both sameRecords proofs.
 
 All 572 records reproduced from the atoms twice. The generated trees were identical and all inputs matched the inventory. Manifest SHA256 `70e23eb56bc0ba8cdd804e54e0a88dadea9a263a74c6da0468c49b3bd5330e85` for 1 4 0 5 3 2. In ReducedStripeBook change all six imports from ReducedStripeN to ReducedPackedN. Preserve the atom dependency edits from the exact bank pass. Total 132,420 plus 648 shared in place of 2,077,756, saving 1,944,688 bytes. The other four files only define records with Good proofs.
+
+## Eliminate stripe partial sum literals
+
+For a fixed column and cuts C let q(i,m) be chunk C i m.
+Compute the short section answers once as integer literals with eval%
+and keep their kernel comparisons. For the initial 48 jobs use the
+first section equality. Given the prefix equality q(0,i) = a and
+the next section q(i,m) = b, glue i m gives q(0,i+m) = a+b.
+Let Lean infer the type of this proof term. The next use of glue
+sees i+m definitionally as the next offset. The conclusion retains
+the sum expression instead of duplicating a large integer on every
+line. Require the final total to agree with the old literal by
+conversion in finish or the final early equality. No section
+comparison alone determines an externally required total.
+
+If h : x = y over integers, define rhs h to return y via the
+implicit parameter. The saved steps may use rhs StripeLateNcJ in
+place of the literal because each public theorem still states exactly
+the old literal. The same proof save_eq therefore checks for every
+step, including transposed cuts. The two pilots are Early0 and Late1.
