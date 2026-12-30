@@ -1267,3 +1267,5 @@ the two summands and commuting the common outside multiplier with
 wideVec and for smaller entries use the original cached row. Consequently
 this substitution also commutes with the common content factor, and
 the same bundle and stage induction proves equality for all loads.
+
+[SourceWideSplit2752](../../src/SourceWideSplit2752.lean) combines both halves at each destination and proves equality for every output price.
