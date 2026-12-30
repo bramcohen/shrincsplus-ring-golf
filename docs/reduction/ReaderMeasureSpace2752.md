@@ -93,3 +93,6 @@ TagLaw, they take any decorated block tree and selector draw.
 ReaderMeasureSpace2752.Space.draw gives a positive normalized draw
 with Column the two actual 128-bit halves. group removes both uniform
 coordinates while retaining the entire fine index.
+
+ReaderMeasureCM2752.cm sums the actual Leaf weights at each exterior
+and column. marginal_total normalizes the exterior probability vector.

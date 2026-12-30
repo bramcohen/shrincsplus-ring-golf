@@ -4203,6 +4203,7 @@ globs = [
   "ReaderGridPPop2752",
   "ReaderIssueDomain2752",
   "ReaderLiveFees2752",
+  "ReaderMeasureCM2752",
   "ReaderMeasurePoint2752",
   "ReaderMeasureRep2752",
   "ReaderMeasureSpace2752",
