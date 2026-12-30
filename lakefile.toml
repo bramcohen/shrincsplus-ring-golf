@@ -22641,4 +22641,5 @@ globs = [
   "SignLogHeapRuleAppend2752",
   "SignLogHeapRootAllowance2752",
   "SignLogHeapTwinAllowance2752",
+  "SignLogHeapBudget2752",
 ]
