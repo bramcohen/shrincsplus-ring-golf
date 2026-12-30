@@ -48,7 +48,7 @@ structure WriteTable (r : Retained x d w z s i) where
     PairWriteAt x.h (mergeHeader 6 0 ((dir >>> m).toNat / 2) m)
       (BitVec.ofNat 64 (Verifier.OwnerRoot.location r.a).val)
       (rawPair r 0 (r.nodes 0) dir m) (r.nodes 0 (m+1))
-  columns : ∀ l v, DrawRead r l (r.pair l) v → Columns x.h r.a r.wire l v (Y l)
+  topColumns : ∀ v, DrawRead r 3 (r.pair 3) v → Columns x.h r.a r.wire 3 v (Y 3)
   lowerTables : r.lowerTables Y
   first : PairWriteAt x.h (mergeHeader 2 3 ((leafIndex 3 (leafWord r.a 3)).toNat / 2)
       (shallow (profileIndex r.a) 3)) (Verifier.DrawEntry.tree r.a 3)
@@ -60,9 +60,9 @@ structure WriteTable (r : Retained x d w z s i) where
       (Verifier.DrawEntry.tree r.a 3) (rawPair r 4 (r.nodes 4) (r.dirAt 3) m)
       (r.nodes 4 (m+1))
 
-def WriteTable.records (c : WriteTable r) : CreationTable r := by
+def WriteTable.records (c : WriteTable r) (f : Front x d w y u z a b) (k : Held a b s t) : CreationTable r := by
   refine ⟨c.A,c.M,c.Y,c.head,c.rows,c.ownerStart,c.ownerCompared.matched,c.topCompared.matched,
-    ?_,c.columns,Retained.triplesOfExports c.lowerTables.exports,?_,?_⟩
+    ?_,c.head.allColumns f k c.lowerTables c.topColumns,Retained.triplesOfExports c.lowerTables.exports,?_,?_⟩
   · intro m hm
     have got := pairParent (c.ring m hm)
     rw [mergeCircuit] at got
@@ -84,7 +84,7 @@ def WriteTable.records (c : WriteTable r) : CreationTable r := by
 theorem WriteTable.selected (c : WriteTable r) (f : Front x d w y u z a b)
     (launch : Launch x d w) (k : Held a b s t) :
     CapIssue.SelectedAt x.entry x.h x.m (CapIssue.packetKey x.h x.roots) x.n i :=
-  c.records.selected f launch k
+  (c.records f k).selected f launch k
 
 #print axioms WriteTable.records
 
