@@ -956,3 +956,21 @@ gives CacheLocal. Then menuOfCache gives MenuRows whenever there
 is a usable row. Applying cacheGrid directly covers the empty
 case too. These implications leave the physical extraction of
 CacheEvidence and the ordinary upper origin explicit.
+
+### Factoring out the choice proof
+
+For a type X of copies with usable subset U, base b, observation
+s(p,x), value v(x) defined on U and arbitrary relation R(p), suppose
+v(y) and v(z) are related in that order whenever both are usable
+with equal bases and observations. For each triple (a,p,h) there
+is a value t related on the right to every v(y) with b(y)=a and
+s(p,y)=h. If the fibre is inhabited, use v(z) for any witness and
+apply the premise. Otherwise take v(w) for the fixed usable w and
+eliminate the impossible y. Choose t as a function of the triple.
+This version avoids dependent selection of a subtype in the large
+signed row expression. No equivalence laws on R are used.
+
+In menuOfCache take R to be MenuMatch and s the masked trial hash.
+Evaluating equality of s at a query in D away from p gives precisely
+the locality premise. Convert the left value from the ordinary menu
+to the compiled menu as above, using the same six projections.
