@@ -916,3 +916,5 @@ The frozen remainder counter reproduced SHA-256
 The well-formedness proof now rewrites Bool.and_eq_true before the
 projection. Its type is equality of propositions. The predicate,
 theorem and all tested domains are unchanged.
+
+[ShrinkMetaBank2752](../../src/ShrinkMetaBank2752.lean) checks all 675 addresses on sharedEBank and provides the interval theorem plus the exact cap-nine interface.
