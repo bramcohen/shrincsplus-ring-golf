@@ -9885,6 +9885,7 @@ globs = [
   "Uniform2752NonceLiveAgreement",
   "Uniform2752NonceLiveProjection",
   "Uniform2752NonceLiveReplay",
+  "Uniform2752NonceLiveSource",
   "Uniform2752NonceLocalZeros",
   "Uniform2752NonceMachineAddress",
   "Uniform2752NonceMachineFill",
