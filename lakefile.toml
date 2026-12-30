@@ -4194,6 +4194,7 @@ globs = [
   "ReaderFieldsRetained2752",
   "ReaderFieldsSaved2752",
   "ReaderFieldsSources2752",
+  "ReaderFieldsTemplate2752",
   "ReaderFirstIssue2752",
   "ReaderFirstOccurrence2752",
   "ReaderGate2752",

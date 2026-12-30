@@ -338,3 +338,6 @@ equal first seeks. One may instead use the typed endpoint argument
 above after continuing both searches. The existential paired seeks
 must be threaded through the subsequent callbacks. They cannot be
 substituted for a separately chosen Front without a uniqueness proof.
+
+ReaderFieldsTemplate2752 generalizes paidTraced to an arbitrary
+reference startup and gives the equal-length comparison of seeks.
