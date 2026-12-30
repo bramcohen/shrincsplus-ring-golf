@@ -1,6 +1,6 @@
 import Uniform2752LargeFirstReadOnTime
 import Uniform2752LargeFirstReadRowLayout
-import Uniform2752RetainedPrefixOrder
+import Uniform2752LargeFirstReadRowTie
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff
 open Finset SweepMatrix Contacts Paths Cases Refresh Retained.Prefix
@@ -27,7 +27,7 @@ variable [Fintype G] [DecidableEq G] [DecidableEq N] [Fintype N] [Subsingleton N
 
 variable (hide : G → Prop) (m : ℕ)
 
-def rowOrder := (Retained.Prefix.enumerate (fun v => priority ((row).loc v))).choose
+def rowOrder := stableOrder (fun v => priority ((row).loc v)) rowTie
 
 /-- Zero is sound because any row yields OnTime by Reads.on_time
 (using reach_width and reach_time) and embeds the first markers
@@ -60,7 +60,7 @@ theorem row_count [Fintype L] (hq : 0 < q) (adm : FirstCover.admissible k q m t)
       exact (late ⟨(row).on_time D valid isGuard i hi layout.frame layout.endAt,size⟩).elim
     simp [not_nonempty_iff_eq_empty.mp ne]
   exact (row).count D _ m _ _ _ hq adm
-    (Retained.Prefix.enumerate (fun v => priority ((row).loc v))).choose_spec
+    (stable_sorted (fun v => priority ((row).loc v)) rowTie)
     tests same (recover_rows p k t r S c x fallback labels _ date near D unique)
 
 #print axioms row_count
