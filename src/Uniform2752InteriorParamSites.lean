@@ -22,7 +22,16 @@ theorem short_arith (base a b i : Nat) (ha : a < 1024) (hb : b < 1024) (hi : i �
   rw [Nat.add_assoc _ 1024, Nat.mod_add_mod]
   intro eq
   obtain ⟨u,v,h⟩ := congruent _ _ eq
-  rcases Nat.lt_or_ge v u with h'|h' <;> omega
+  rcases Nat.lt_or_ge v u with lt|le
+  · have small : b+(1024+i) < 2049 :=
+      Nat.add_lt_add_of_lt_of_le hb (Nat.add_le_add_left hi 1024)
+    have lower := Nat.mul_le_mul_left 2049 lt
+    rw [Nat.mul_succ, Nat.add_comm] at lower
+    exact (Nat.ne_of_lt (Nat.lt_of_lt_of_le (Nat.add_lt_add_right small (2049*v))
+      (Nat.le_trans lower (Nat.le_add_left _ a)))) same.symm
+  · have lt : a < b+(1024+i) := Nat.lt_of_lt_of_le ha
+      (Nat.le_trans (Nat.le_add_right 1024 i) (Nat.le_add_left _ b))
+    exact (Nat.ne_of_lt (Nat.add_lt_add_of_lt_of_le lt (Nat.mul_le_mul_left 2049 le))) same
 theorem next_site (base a i : Nat) :
     (2*((base+a)%2049)+i)%2049 = (2*base+(2*a+i))%2049 := by
   rw [← Nat.mod_add_mod, Nat.mul_mod_mod, Nat.mod_add_mod, Nat.mul_add, Nat.add_assoc]
@@ -69,6 +78,12 @@ theorem arrival_iff : ArrivesAt k r x t ↔
   arrival_arith _ _ ((Event.path k x).site t).isLt ((Event.path k r).site t).isLt
     (Event.turn x t) (Event.turn r t)
 
+theorem appendBit {d x : Nat} (h : x < 2^d) (b : Bool) :
+    2*x+b.toNat < 2^(d+1) := by
+  rw [Nat.pow_succ,Nat.mul_comm _ 2]
+  exact Nat.lt_of_lt_of_le (Nat.add_lt_add_left (by cases b <;> decide : b.toNat < 2) (2*x))
+    (Nat.mul_le_mul_left 2 (Nat.succ_le_of_lt h))
+
 theorem translated (start : site k x t = site k r t) (d : ℕ) :
     ∃ b i j : ℕ, i < 2^d ∧ j < 2^d ∧
       site k x (t+d) = (b+i)%2049 ∧ site k r (t+d) = (b+j)%2049 := by
@@ -82,10 +97,8 @@ theorem translated (start : site k x t = site k r t) (d : ℕ) :
     obtain ⟨b,i,j,hi,hj,hx,hr⟩ := ih
     refine ⟨2*b,2*i+(Event.turn x (t+d)).toNat,2*j+(Event.turn r (t+d)).toNat,
       ?_,?_,?_,?_⟩
-    · rw [Nat.pow_succ]
-      cases Event.turn x (t+d) <;> simp only [Bool.toNat_true,Bool.toNat_false] <;> omega
-    · rw [Nat.pow_succ]
-      cases Event.turn r (t+d) <;> simp only [Bool.toNat_true,Bool.toNat_false] <;> omega
+    · exact appendBit hi _
+    · exact appendBit hj _
     · rw [← Nat.add_assoc,moves,hx,next_site]
     · rw [← Nat.add_assoc,moves,hr,next_site]
 
@@ -94,7 +107,7 @@ theorem noArrival (start : site k x t = site k r t) {s : ℕ}
   obtain ⟨b,i,j,hi',hj,hx,hr⟩ := translated start (s-t)
   rw [Nat.add_sub_of_le lo] at hx hr
   have cap : 2^(s-t) ≤ (1024 : ℕ) :=
-    Nat.pow_le_pow_right (by decide : 0 < 2) (show s-t ≤ 10 by omega)
+    Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.sub_le_iff_le_add.mpr (by rw [Nat.add_comm]; exact hi))
   intro arrive
   have eq := arrive.1
   unfold arrivalSite at eq
@@ -110,6 +123,7 @@ theorem noArrival (start : site k x t = site k r t) {s : ℕ}
 #print axioms arrival_arith
 #print axioms moves
 #print axioms arrival_iff
+#print axioms appendBit
 #print axioms translated
 #print axioms noArrival
 end
