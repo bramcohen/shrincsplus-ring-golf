@@ -63,3 +63,40 @@ unselected coordinates below N, the same product as before.
 
 Use a generic one-dimensional lemma and four linearity rewrites.
 No concrete array or rank polynomial is evaluated by the proof.
+
+## Positive center counts
+
+For a nonzero projected mass, each coordinate is either its actual
+word digit or the sentinel N = cap(b)+1. All book words have the
+same sum S by Paths.allowed. When all four coordinates are below
+N, the projected tuple is an actual word. The first four summands
+in center vanish, and its last summand uses the number of words
+strictly smaller at all four coordinates. There are none because
+their digit sum would be strictly less than S. This proves that
+for positive k the inner all-low box can be skipped, including at
+evaluation argument zero. In detail, use the fiber cardinality
+projectionPrice to find a projected source whenever fastMass is
+positive. Use cnt_eq and exactCount to identify the last count
+with the cardinality of the admitted set. A positive cardinality
+would give the impossible second word.
+
+There is also no contribution if a zero coordinate precedes the
+first sentinel. Every earlier center summand fails its sentinel
+test, and every later count includes a zero threshold. Thus split
+the remaining box by the first sentinel. Earlier coordinates run
+from one through cap, later coordinates from zero through N. The
+coordinate at the split is exactly N. Its output bit must be false
+and contributes sign one. Earlier signs are one at selected bits
+and minus one at unselected bits. On later coordinates use the
+original axis rule with a singleton upper slice. The cases are
+disjoint and exhaust the contributing points. With k zero the
+same initial recursion uses the full lower range and keeps the
+all-low box. Each case follows by splitting the axis at N, using
+zero on the discarded ranges, and moving the remaining signs
+outside the sum. This requires no additional checks on the books.
+
+For k positive, counting before individual mass or sign tests gives
+(1+N)^3 + (N−1)(1+N)^2 + (N−1)^2(1+N) + (N−1)^3 positions.
+This is 1,400 at the first book and 2,952 at the middle book.
+The positive masses there number 773 and 1,581, of which only
+10 and 19 respectively have center zero at positive argument.
