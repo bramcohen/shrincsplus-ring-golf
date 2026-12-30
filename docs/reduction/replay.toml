@@ -1809,3 +1809,7 @@ sha256 = "a6efd2cf889bb9466cfd6ee4d62df41d59bcf116657593e32fb8fe32c8ed9e27"
 note = "WarmStages2752.md"
 line_count = 20
 sha256 = "90668731b4d3cbf1315cfbf60e8a2d2f2742506ca954617f0c9e9e3b5076ac6c"
+
+[RetainRankAxes2752]
+note = "RetainRankAxes2752.md"
+missing = "script not yet committed; owner adds it with a replay entry"
