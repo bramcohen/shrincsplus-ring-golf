@@ -1,6 +1,6 @@
 import Uniform2752LargeFirstReadZeroCost
 import Uniform2752LargeFirstReadNearCost
-import Uniform2752LargeFirstTrialBudget
+import Uniform2752LargeFirstReadRejected
 
 /-! The weighted sums below contain no enumeration of positions,
 label choices or tape bits. The inequalities are stated separately
@@ -24,7 +24,7 @@ def staticPrice (c : Change) (front : ℚ) (d : ℕ) (β : ℚ)
     (cost : ∀ M, p.History k t c → PriceList P k j r M) : Prop :=
   ∀ y, let M := p.historyMask k t (Event.path k r) c y
     p.shiftCost k q j t h (Event.path k r) c y = p.appliedCost k q j t h c M →
-    taggedPrice P k j K T D r M d β (cost M y) ≤
+    passing j t M → taggedPrice P k j K T D r M d β (cost M y) ≤
       front * ((p.terminalRate t : ℚ) / 2048)^h * (∏ z, p.netPrice k t c j z (M z)) *
         ∏ a, (1 / (p.volume k t r c y a : ℚ))
 
@@ -38,7 +38,9 @@ theorem normal_price
     p.historyPrices P k j t S K T δ D r .normal p.initial.zero
       (fun (_ : Unit) _ => none) (fun _ _ => True) (fun _ _ _ _ => True) 0 1 := by
   intro y M ok
-  refine ⟨zeroCost P p k j t S δ r M y fallback b,?_,bound y ok⟩
+  by_cases test : passing j t M
+  case neg => exact rejected P p k j t S K T δ D r M _ _ _ _ _ _ _ _ y test
+  refine ⟨zeroCost P p k j t S δ r M y fallback b,?_,bound y ok test⟩
   intro xs hx tag m hm a ha
   exact zero_bound P p k j t S δ r M y fallback b xs m a T early (en xs hx) tag hm ha adm
 
@@ -50,7 +52,9 @@ theorem exit_price (d : Fin 6) (exit : Bool)
     p.historyPrices P k j t S K T δ D r c (p.initial.mass d / 2)
       (fun l => assign l c) (exitTest k j r d exit) (nearTest d) (d.val+1) (shareRate k j r d) := by
   intro c y M ok
-  refine ⟨nearCost P p k j t S δ r M d exit y fallback b,?_,bound y ok⟩
+  by_cases test : passing j t M
+  case neg => exact rejected P p k j t S K T δ D r M _ _ _ _ _ _ _ _ y test
+  refine ⟨nearCost P p k j t S δ r M d exit y fallback b,?_,bound y ok test⟩
   intro xs hx tag m hm a ha
   exact near_bound P p k j t S δ r M d exit y fallback b xs m a T early (en xs hx) tag hm ha adm
 
