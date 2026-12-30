@@ -44,15 +44,21 @@ theorem bill_of_ready (hide : ∀ y : Bundle P, Positions y → Prop)
     (fixed : ∀ xs ∈ D, nearTag xs = d → routeDates w j M xs = U)
     (hc : timed c) (ok : passing j t M) (unit : (p.rates k).price j = 1)
     (front : ℚ) (nn : 0 ≤ front)
-    (funded : ready r x → Nonempty (Account P p k j t δ r M c x date b K T D d β front)) :
+    (funded : ready r x → (D.filter fun xs => nearTag xs = d).Nonempty →
+      Nonempty (Account P p k j t δ r M c x date b K T D d β front)) :
     taggedPrice P k j K T D r M d β (fun xs m a =>
       jointCost P p k j t S δ r M c labels x xs m a fallback date near (hide ⟨xs,a⟩) b) ≤
       front * ((p.terminalRate t : ℚ) / 2048)^h * (∏ z, p.netPrice k t c j z (M z)) *
         ∏ y, (1 / (p.volume k t r c x y : ℚ))
     := by
+  by_cases hit : (D.filter fun xs => nearTag xs = d).Nonempty
+  case neg =>
+    rw [taggedPrice,not_nonempty_iff_eq_empty.mp hit,sum_empty]
+    exact mul_nonneg (mul_nonneg (mul_nonneg nn (by positivity))
+      (prod_nonneg fun _ _ => net_nonneg ..)) (prod_nonneg fun _ _ => by positivity)
   by_cases ok' : ready r x
   · exact account_bill P p k j t S δ r M c labels x fallback date near b K T D d β
-      hide pos en fixed hc ok unit front (funded ok').some
+      hide pos en fixed hc ok unit front (funded ok' hit).some
   rw [unpaid P p k j t S δ r M c labels x fallback date near b K T D d β hide ok']
   exact mul_nonneg (mul_nonneg (mul_nonneg nn (by positivity))
     (prod_nonneg fun _ _ => net_nonneg ..)) (prod_nonneg fun _ _ => by positivity)

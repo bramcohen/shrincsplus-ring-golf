@@ -24,7 +24,7 @@ local notation "w" => Event.path k r
 def accounts {N : Type} [Fintype N] [DecidableEq N] [Subsingleton N] (c : Change) (date : N → ℕ)
     (front : ℚ) (d : ℕ) (β : ℚ) : Prop :=
   ∀ x, let M := p.historyMask k t w c x
-    passing j t M → room q t → ready r x →
+    passing j t M → room q t → ready r x → (D.filter fun xs => nearTag xs = d).Nonempty →
       Nonempty (Account P p k j t δ r M c x date b K T D d β front)
 
 variable (en : ∀ xs ∈ D, Enumerated xs) (unit : (p.rates k).price j = 1)
