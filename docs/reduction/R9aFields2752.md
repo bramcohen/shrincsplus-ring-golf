@@ -382,3 +382,32 @@ deep triples between physical states through isolated offers.
 ReaderFieldsDigits2752.same_digit uses the actual successful callbacks.
 selected_record compares the two- and three-word bank layouts at the
 resulting address, with the split high word read at 32 bits.
+
+## Producing the isolated Offer and joining the two slot ranges
+
+Let the normalized template at table entry be V, with nextBank ht0 V.
+For a TracedSearch from (ownerStart V σ a p y).setPC 0x69cc,
+modelHigh preserves every memory word at or above 0x800000.
+install_above and decode_above show those words were V's. Thus
+highFrame.next and Held.rh.next give the bank bound at the isolated
+callback. Transfer RingFields from the physical first seek by
+pair.fixed and Held.right.triple. Move pair.prepared through Held.right.
+For a successful isolated ChosenOffer use menuBounds.opening and the
+bank bound, then Prepared.sources.ranges at the actual callback
+answer. Package these with the moved buffers.path, header, salt
+halves, links, pair, selected callback and siblings. This is an Offer
+with no additional range premise. The same Held transports pair.fixed
+to FixedHead between the two actual callback inputs.
+
+For each visit take its physical callback s. A low witness consists of
+the isolated endpoint's indexed Offer, its Prefix and TracePrefix and
+the transported FixedHead. An upper witness consists of a Prior at s
+and its HeadTrail, obtained by the two moves in Front.upperSaved.
+At each layer supply the two Completed events and Back 1 at the prior's
+first states, with the same answer and the selected incoming words.
+Apply selected_record at j, take bytes and use triple_mark twice.
+For a savedSlot n either n < 48 and low_projection applies, or choose
+the unique upper layer and local j as in the preceding split.
+Consequently all savedSlot locations agree. This formulation lets
+each side have different layer entry states, physical prefixes, prior
+objects and places. It never uses equality of the original memories.
