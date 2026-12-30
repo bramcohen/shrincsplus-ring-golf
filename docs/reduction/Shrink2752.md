@@ -1026,3 +1026,5 @@ by reflexivity. All lookups and bounds still take the original s.
 Pointwise rewriting in checkRange gives the same range theorem.
 
 [ShrinkTrieOffers2752](../../src/ShrinkTrieOffers2752.lean) shares raw offers at a four-coordinate key. The standalone offers_eq check used propext and Quot.sound with choose treated as opaque.
+
+[ShrinkTrieCache2752](../../src/ShrinkTrieCache2752.lean) gives equality of the shared checker and the sparse checker as functions of rank.
