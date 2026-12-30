@@ -370,3 +370,5 @@ Multiplying by upper weights at shifts 32 and 32+8b gives exactly
 E=202+8b+2a+3q−p, at most 510 since a+b≤q≤28. This scalar identity
 retains y through q, so it requires no unproved vanishing of fees at
 indices outside the shorter packed range.
+
+[SourceThermal2752](../../src/SourceThermal2752.lean) evaluates thermalGrid by an exact natural triple binomial sum including the saturated pulse.

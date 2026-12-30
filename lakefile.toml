@@ -5439,6 +5439,7 @@ globs = [
   "SourceMoments2752",
   "SourceRowContent2752",
   "SourceTargets2752",
+  "SourceThermal2752",
   "SourceTicketFactors2752",
   "SourceTicketFold2752",
   "SourceTicketFresh2752",
