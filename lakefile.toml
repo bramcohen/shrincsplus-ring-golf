@@ -9848,6 +9848,7 @@ globs = [
   "Uniform2752NoncePoint",
   "Uniform2752NoncePrefix",
   "Uniform2752NoncePrior",
+  "Uniform2752NonceProduct",
   "Uniform2752NonceReached",
   "Uniform2752NonceReadBank",
   "Uniform2752NonceReadCarry",
