@@ -2015,3 +2015,35 @@ two hashes on unobserved packets is needed.
 
 ReaderInstalledPhysicalEvent2752 transcribes the index, mask replay,
 and physical event lemmas. Verification pending.
+
+## 47. A banked first payment at any chosen place
+
+Fix a successful top scan and a message. For any digest selecting p,
+replace only the answer at the first message query. Use the existing
+SaltWire.reveal on the full hash, with no hiding. This is a proof
+witness for a payment, never a test used to install a lookup.
+
+```lean
+def firstHash (sk : SecretKey) (m : Message) (h : Hash) (a : BitVec 256) :=
+  SaltWire.reveal (tailEntry sk m) h 0 a
+
+theorem firstPaid (m : Message)
+    (top : evalWithAnswerFn h (root scanFull sk) = some pair)
+    (hit : pick (mark pair) a = some p) :
+    ∃ x : Paid, x.sk = sk ∧ x.m = m ∧ x.h = firstHash sk m h a ∧
+      x.roots = pair ∧ x.i = 0 ∧ x.j = 0 ∧ x.fs = [] ∧
+      x.p = p ∧ x.a = a ∧ TopBank x.old
+```
+
+The changed query is a message by stream_eq and has tag three. The
+seed is distinct by seed_ne, so recalculating index zero under the
+modified hash gives the very index updated. Thus answer zero is a.
+The top scan asks only common queries by root_common and its result
+is unchanged by query congruence. Apply topAgreement, returned and
+arrivedBank under this hash. At the banked first scan the history
+is empty and excludes no place. The given pick therefore supplies
+selectPhys. In dispatch_banked the skip arm contradicts this selection,
+and in the payment arm option injectivity identifies the paid place.
+Use the actual dispatch state for Paid and keep the startup bank.
+For any p apply picked_at to obtain such an a. This proves no success
+claim after payment, which can still fail at any rejecting stage.
