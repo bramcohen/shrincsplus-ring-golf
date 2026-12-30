@@ -149,3 +149,42 @@ most fee by definition. This gives the bound for this first
 test, hence goodMap by the ordered index count. Here the word
 tuple itself is the physical PM tuple, and the lists must be
 evaluated as functions of the retained projection and this tuple.
+
+### Realizing the comparison in the destination table
+
+Use a port, an injection of the alphabet into ring packets, for a
+single varying operand. For any injection of a finite set of addresses
+erase those addresses in the destination, retaining the base. gridFlat
+gives Flat for the indexed answers. Equality of two saved tables
+implies equality of their answers at every outside packet by ring_inj.
+Store each path as a list of ports, last read first. Pairwise disjoint
+ranges within this list therefore give Backward.apart. After i steps
+Backward.run is the right fold on the first i ports, since the next
+port is appended to that prefix and acts on the argument first.
+
+For the current read enumerate the union of the two ranges once, using
+its finite cardinal n. The two inclusions followed by enumeration give
+entry, and inverse enumeration followed by inclusion gives the packet
+at an index. This works also when opposite labels coincide or the
+ranges intersect. The union bound gives n at most twice the alphabet
+size. Erasing this union preserves all earlier reads by disjointness
+of each current port from each earlier port. No disjointness between
+the two histories is used. Thus unequal requested packets with equal
+projected answers give Comparison.hit by evaluating at the two entries.
+
+At a quarter use the project of the nonce as position zero and apply
+the unary ports of degrees 6 through 7-d for position d. At a half,
+choose a differing child coordinate of the two ranks by the square
+inverse identity. Begin with the seven unary ports of that quarter,
+then the pair packet with the other operand fixed, then d unary half
+ports. A first equality at quarter zero is direct. In the other cases
+split off the last port. The remaining length is at most 14. Different
+rows separate quarter from half, and different degrees separate ports
+in a row. Rank order gives distinct tuple coordinates for the chosen
+quarter. The opposite child has a different site so both opposite
+tips are unchanged by either replacement. At a pair the negation of
+same rules out equality of both operands. At a unary port it rules
+out equality of the preceding labels. These are precisely the packet
+inequalities needed above. Position seven of the half may be included
+as an auxiliary comparison. Only the actual variable slots are needed
+for the implication from a repeated cache label.
