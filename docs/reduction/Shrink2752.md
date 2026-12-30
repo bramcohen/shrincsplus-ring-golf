@@ -1829,3 +1829,27 @@ compiled evaluation bind the structure once and reuse it. A synthetic
 workload timing this lookup measures the storage strategy only.
 
 [ShrinkMaskCache2752](../../src/ShrinkMaskCache2752.lean) implements the array and proves staged_eq. A standalone Lean interpreter benchmark generated a column by folding 18 digits left, with digit i equal to (x+13y+37z+1+i)^15 modulo 2^208. It summed all 18 digit reads at each of 729 positions, printing the checksum before sampling each clock. Direct times were 266, 267 and 272 ms versus 31, 32 and 30 ms including materialization. All six sums were 944766577592116816258346067875222612002881. The observed process peak was 438,632,448 bytes. This measures synthetic repeated lookup only. The standalone read_materialize reported [propext, Classical.choice, Quot.sound]. Both integrated reports are pending.
+
+### Checking a generated sheet once
+
+Let R=2^208, d a natural sequence, d' i=d(i+1), and P(d,n)=pack d n.
+The low-first recurrence is P(d,n+1)=d(0)+P(d',n)*R. At n=0 both
+sides equal d(0). The successor adds d(n+1)*R^(n+1) to both sides
+by distributivity. Assume fits d n = true. For any i<n the exact
+statement is (P(d,n) >>> (208*i)) % R = d(i). Induct on n with d and i
+general. When i=0 use the recurrence modulo R and d(0)<R. For i=j+1
+first divide by R, which yields P(d',n-1) at length n since d(0)<R.
+Then divide by R^j and use the induction hypothesis with the restricted
+bound. Both divisions are natural floor divisions and associate by
+multiplication of positive denominators.
+
+In the 9-cube and at k<6, f<3, recover the digit at 3*k+f. It is either
+zero on an unselected row or B false f k x y z + 1 on a selected row.
+Thus the original test B offers lo n is true for every slice inside
+the cube with fitsSlice true. If digit zero at k is nonzero, every
+flag there is nonzero, so the nine single-column bounds imply
+coherentCheck offers = true. Likewise wideFits implies wideTest for
+all k≤q because 3*k+f < 3*(q+1). All implications use actual digit
+bounds. Dropping strictness fails with the one-digit sequence d(0)=R,
+whose stored residue is zero. The purpose is to preserve the test
+statements while avoiding second evaluation of raw during each test.
