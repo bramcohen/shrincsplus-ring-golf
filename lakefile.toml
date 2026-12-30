@@ -2625,6 +2625,7 @@ globs = [
   "HT3LazyFoundAppendHeap",
   "HT3LazyFoundLeftSlot",
   "HT3LazyFoundRightSlot",
+  "HT3LazyFour131Waiting32",
   "HT3LazyGroup131Survives32",
   "HT3LazyHitBlocks",
   "HT3LazyHitRun",
