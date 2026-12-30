@@ -1408,3 +1408,5 @@ per row if every triple is requested. Benchmark both dense and
 sparse triple use before choosing.
 
 [SourceFixedPowers2752](../../src/SourceFixedPowers2752.lean) proves the guarded slice identity. On a synthetic row with six entries (1021,141,103333,17771,17717,300123) and frequency 2025, summing j=7 across all 435 triples at q=28 took 89.7 ms versus 1.17 s, peaking at 434 versus 956 MB. Both tests matched the digit of 2025 times the 28th power of the sum without axioms.
+
+[SourceSliceRead2752](../../src/SourceSliceRead2752.lean) proves guarded column_eq for all buckets in both read modes. The installed 144 buckets contain 10100 rows, with maximum entry sum 615600 and maximum total frequency 2025, within the bounds.
