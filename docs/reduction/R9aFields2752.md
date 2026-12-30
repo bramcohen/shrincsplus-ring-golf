@@ -341,3 +341,37 @@ substituted for a separately chosen Front without a uniqueness proof.
 
 ReaderFieldsTemplate2752 generalizes paidTraced to an arbitrary
 reference startup and gives the equal-length comparison of seeks.
+
+## The variable-oracle comparison at the reveal boundary
+
+At two successful upper callbacks of the same layer, take Completed
+and Back 1 on both sides and equality of the full accepted answer.
+No equality of prior refusal counts is needed. Apply selected_iff,
+then Completed.output at each side. For i < count l use the same
+Fin index via (layer (parent l).idx).plain + 9 = count l, checked by
+cases. Both stored words at 0x42000+8*i are the same unrank digit.
+This is the missing equality if one keeps only Won.digits, which is
+a bound.
+
+For ht0 and ht1 the selected source address depends only on i and
+the digit, using width 43 at 0x810000 and 54 at 0x820000. Equality
+of the three words there suffices. For ht2 additionally identify
+the leaf at 0x1100. Equal leaf and digit give equal split index,
+so compare only the two words at low and low+8 and the 32-bit word
+at high. These are per-address premises about the incoming banks,
+independent of all addresses overwritten during reveal. This proves
+equality of markValue. Composing with Front.upperSaved gives the
+65 upper saved-slot equalities. The premise on accepted answers
+must come from common packet replay. Merely keeping the answer's
+carry would lose the digits.
+
+For the other 45 slots the isolated projection lemma needs no
+incoming-bank comparison. Transfer FixedHead from first seeks
+to both callbacks via Held.left and Held.right. Across isolated
+callbacks, use isolated_head on the same profile, and reduce
+Ranges.head.guard and marks by expected. Field 1 takes the default,
+and for i in [4,48) form j=i-2 : Fin 131. Then 2+j=i and all four
+replacement guards miss. Thus equality of the typed marks gives
+equality of the triples by BitVec.toNat injectivity. Transport back
+by the two FixedHead facts. This needs Offers on the model side,
+not merely two unindexed existentials of type Typed.
