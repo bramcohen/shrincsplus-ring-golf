@@ -4695,6 +4695,7 @@ globs = [
   "ShrinkLoadCache2752",
   "ShrinkMetaBank2752",
   "ShrinkMetaRange2752",
+  "ShrinkPacked2752",
   "ShrinkProfile2752",
   "ShrinkProto2752",
   "ShrinkProtoLeaf2752",

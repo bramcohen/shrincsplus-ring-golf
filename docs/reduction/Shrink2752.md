@@ -1179,3 +1179,5 @@ StepG and the new date-three step with the original other steps.
 The receipt and both table types keep exactly their old parameters,
 including the scalar hypothesis. This avoids a circular use of
 aggregate well-formedness as an input to the new step.
+
+[ShrinkPacked2752](../../src/ShrinkPacked2752.lean) transports the masked scale comparison to general CellCommon pairs.
