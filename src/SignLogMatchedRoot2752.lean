@@ -133,7 +133,7 @@ theorem stored_root (h : Table s n m) (f : Fresh s v a n m) (r : Receipt s v a) 
   · rw [hm _ (by omega), ← pos, entry.right]
   · rw [hm _ (by omega), ← pos, entry.label]
   · rw [hm _ (by omega), ← pos, entry.twin]; rfl
-  · rw [gm, if_neg (by rw [fx4]; exact nx), early z (.inr hi) last]
+  · rw [gm, if_neg (by rw [fx4]; exact nx), early z hi last]
   · rw [gm, if_neg (by rw [fx4]; intro e; have := congrArg BitVec.toNat e; simp at this; omega)]
     exact r.tree
 
