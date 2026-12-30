@@ -692,3 +692,36 @@ This needs just 23 pooled Walk comparisons. It does not imply the
 [SourceWalkUnion2752](../../src/SourceWalkUnion2752.lean) collects three weighted width lists separately for the direct and ordinary stage-seven tariffs.
 
 [SourceUnionBound2752](../../src/SourceUnionBound2752.lean) uses 23 aggregate Walk comparisons and the 26 packed direct comparisons for retain_union. All numerical comparisons remain open.
+
+## Cost gate for the 95 separate comparisons
+
+The separate target is DirectNumerators ∧ WalkNumerators. The 23
+aggregate comparisons in retain_union are insufficient for it.
+
+Before submitting a closed computation, consider two measured rates.
+The guarded arithmetic benchmark in Shrink2752 at e1f8cef68 checked
+6144 elementary shifted comparisons in 543 ms or 11,315 per second,
+and 128 packed 48-lane comparisons in 18.5 ms or 332,108 lanes per
+second. [RetainFresh6](RetainFresh62752.md) reports 19.09 seconds
+for 861 fresh columns after caching. These rates are for different
+operations, not a claimed lower bound. For scale, at the first rate
+the 5,644,223,401 rank terms and 4,405,257,655 price products of
+[WalkBill](Uniform2754WorkerThreeWalkBill2752.md) §5 at q=28 alone
+would cost 247 module-hours. Even at the second rate the same count
+would cost 8.4 hours before constructing ranks, menus or fresh
+entries. Computing just the 1,462,773 states at the end of six
+and 5,271,840 fine terms in the [direct replay](Uniform2754WorkerThreeGroupedPair2752.md)
+at the scalar rate is 9.9 minutes if each took only one elementary
+comparison. At the fresh-column rate it is 41.5 hours. Neither
+scenario includes constructing tickets, the seven moves or folding
+the 1,631,030 ordinary fee rows. No evidence supports attempting a
+monolithic reduction of the existing list evaluators on this host.
+
+The full direct Python replay matched all 26 ceilings and the
+directLimit floors with minimum slack 6.929616798878916e−8 in
+millionths at q=22. Row digest
+`010f49ab0e7b8bac5861187c2ce22435c42a65eee5cf771eea9c847f71e82ae3`.
+At q=6 the exact Walk replay returned the three expected separate
+ceilings. Neither replay proves that the Lean numerator is bounded by
+a supplied numeral. An evaluator certificate has to prove the bridge
+to the actual sums in addition to checking the final comparison.
