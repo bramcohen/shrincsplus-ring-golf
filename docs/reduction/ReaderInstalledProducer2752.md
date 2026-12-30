@@ -1411,3 +1411,37 @@ This calculation never requires a value for an out-of-range cell.
 
 ReaderInstalledGenuine2752 transcribes the three local equations from
 the installed reader. Queue verification pending.
+
+## 30. Index the exposed labels by the machine counters
+
+```lean
+def asNodes (u : Loc → Lab) (p : Position) : Nodes := fun j i k =>
+  if ok : (2 ≤ j ∧ j ≤ 45) ∧ i < 2049 ∧ k < 36 then
+    Unpack.node (u (p,⟨j,ok.1⟩,⟨i,ok.2.1⟩,⟨k,ok.2.2⟩)).val
+  else Unpack.node 0
+
+theorem asNodes_read (u : Loc → Lab) (p : Position) (j : Bottom.Row)
+    (i : Bottom.Site) (k : Bottom.Degree) :
+    asNodes u p j.val i.val k.val = Unpack.node (u (p,j,i,k)).val
+
+theorem chainCap (j : Bottom.Row) : chainLen j.val = (Bottom.cap j).val
+
+theorem formPair (p : Position) (j : Bottom.Row) (i : Bottom.Site) (lt : j.val < 45) :
+    form (p,j,i,Bottom.cap j) =
+      .pair (p,⟨j.val+1,by have := j.property; omega⟩,Bottom.child i false,0)
+        (p,⟨j.val+1,by have := j.property; omega⟩,Bottom.child i true,0)
+
+theorem formUnary (p : Position) (j : Bottom.Row) (i : Bottom.Site) (k : Bottom.Degree)
+    (lt : k.val < (Bottom.cap j).val) :
+    form (p,j,i,k) =
+      .unary (p,j,i,⟨k.val+1,by have := (Bottom.cap j).isLt; omega⟩)
+```
+
+At a typed index the positive branch is forced. The two cap functions
+use identical intervals with breakpoints 4, 8, 32 and 44. The top
+row uses chainLen 35 instead of the stored digit bound 13. At a
+lower cap the seed test fails by the row, the unary comparison is
+irreflexive and both pair conditions hold. Strictly below a cap the
+degree is below 35 since all caps fit in Fin 36. The seed test thus
+fails and the unary branch applies. The extra zero in asNodes is
+unreachable by these typed reads.
