@@ -1023,3 +1023,37 @@ through the existing jointNat equality.
 [SourceFusedMove2752](../../src/SourceFusedMove2752.lean) specifies the continuation explicitly in fusedScatter_eq and proves the first three and remaining four stages preserve valuations.
 
 [SourceFused2752](../../src/SourceFused2752.lean) connects the fused seven stages and Horner cells to the shifted Walk check. fused_sound still requires the Boolean evaluation.
+
+### Walk terminal transpose without a degree assumption
+
+In lanePrice put b=q−w.k, A=w.x, P=min(25,b). Write i=p−t,
+j=D−k. The triangle identity for arbitrary natural F is
+
+    ∑_{p≤P} ∑_{t≤p} F(p,t)
+      = ∑_{i≤P} ∑_{t≤P−i} F(i+t,t).
+
+Induct on P. In the successor step split off t=P+1−i from each
+old inner range, and include the new i=P+1 singleton. These extra
+terms are the new diagonal in reverse order, so sum_range_reflect
+makes them exactly the new outer term. Apply this again to D,k at
+bound b−p. Replace pay(x,y) by xy extensionally.
+
+For each i the original guard becomes i+A≤b and t≤A. The other
+bounds become t≤P−i, j≤b−i−t, k≤b−i−t−j. Extend j to b−i
+with a guard i+t+j≤b, then swap the t and j sums. With
+p=i+t, D=j+k and H=min(q,s+p)+(q−s−b+A−t)−k, define
+
+    V(i,j) = sum over admissible t,k of
+      hot(false,t,k) fee(d,m,r,b,s,p,t−1,H,D)
+      + hot(true,t,k) fee(d,m,r,b,s,p,t,H,D).
+
+The result is the sum of cold(q,d,w,i,j) V(i,j) over i≤P,
+j≤b−i, i+A≤b. Do not truncate j to b−i−A without a support proof.
+For hot, all four flags passed to allowed after the first two
+are false. The cold and warm constraints reduce to 0≤w.z and
+0≤w.y, and hotPack uses only w.x and the first two flags. Thus
+replace w by (w.k,w.x,0,0,w.tx,0,0) throughout V. The dot can
+reuse V across all y,z,ty,tz. The same formula works for any
+tariff and every natural state, including malformed inputs.
+The cold coefficient stays outside both inner sums. It can be
+checked for zero before the corresponding V is evaluated.
