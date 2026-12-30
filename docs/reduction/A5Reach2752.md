@@ -78,3 +78,37 @@ the original execution. Starting owner_search at A thus avoids any
 seek relation on the ring PC. Transport SameSalt by transitivity.
 A proof that the pad is zero still requires its original value or a
 subsequent zero store. Equality alone does not establish zero.
+
+## A common charged endpoint suffices, without a second owner traversal
+
+Use the same physical first seek A above. For budget purposes the
+local goal is a state Y with Charge h A Y 1938936 655300207 and
+either CallerExit at Y or Opening.SelectedReturn Y. Charge is
+sufficient even for the empty prefix. The difference 84945 is exactly
+selected_segment on log_layout, tail_code and the installed reject.
+CallerExit takes Back.exit at cost 54, weakened to 84945. Bind these
+to the charged endpoint and then to installation. This is a sufficient
+condition for OwnerWithDecode even at visits with no reachable halt.
+
+For successful paid executions, carry the actual arrival at the scan,
+the reply steps and the original cut-free halt. Carry the decoder
+steps too, by retaining the decoder witness inside launch_arrive. Peel
+the same two prefixes to obtain arrival from the paying state to Y
+and from Y to the halt. CallerExit.absurd rules out the failure
+branch. Thus the semantic obligation needs only the selected case at
+this same Y with both arrivals. It must give SameSalt A Y, the zero
+pad at Y and a TypedSig that verifies under images2752. Compose salt
+equalities and use selected_result. In particular this approach
+does not assume acceptance on arbitrary well-shaped, unreachable
+ring states. There is no need to invert a FixedSegment.closed into
+an arrival.
+
+To supply the charged endpoint by local transitions use a predicate
+I b o X with remaining block and ordinary budgets b,o, initially at
+A with the bounds above. At each X require one Charge h X Z c d
+followed either by the endpoint predicate and c ≤ b, d ≤ o, or
+I b' o' Z with c+b' ≤ b, d+o' ≤ o and b'+o' < b+o. A transition
+may include a callback. Strong induction on b+o composes the
+charges by trans and weakens both projections to b,o. In particular
+a resumed callback is allowed to consume ordinary slack, while a
+step consuming a hash block requires no additional ordinary decrease.
