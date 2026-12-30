@@ -618,3 +618,8 @@ and [late](../../src/Uniform2754RimArithmeticFusionDepotLate34Closed2752.lean)
 probes use ClosedEarly34 and ClosedLate34. Their available theorems
 target the original domains with the original lookup and trim tables.
 The early path retains grid_shelf as a separate test.
+
+[ClosedTables.candidate78_le](../../src/Uniform2754RimArithmeticEndExact78Closed2752.lean)
+uses the factored ledger in the original crossTest. The
+[ClosedMatrix.slab9_eq](../../src/Uniform2754PairedLowMatrixClosed2752.lean)
+bridge is unconditional, including the former explicit rectangle.
