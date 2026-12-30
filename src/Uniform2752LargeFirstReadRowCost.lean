@@ -1,3 +1,4 @@
+import Uniform2752LargeFirstReadOnTime
 import Uniform2752LargeFirstReadRowLayout
 import Uniform2752RetainedPrefixOrder
 
@@ -29,9 +30,11 @@ variable (hide : G → Prop) (m : ℕ)
 def rowOrder := (Retained.Prefix.enumerate (fun v => priority ((row).loc v))).choose
 
 def rowCost : ℚ :=
-  (row).bill (rowOrder (p := p) (x := x) (S := S) (r := r) (A := A)
+  if (row).OnTime then
+    (row).bill (rowOrder (p := p) (x := x) (S := S) (r := r) (A := A)
     age src endSite fallback labels date near) m (firstGroup G (↥A) h)
-    (usable G (↥A) h hide) isGuard
+      (usable G (↥A) h hide) isGuard
+  else 0
 
 theorem row_count [Fintype L] (hq : 0 < q) (adm : FirstCover.admissible k q m t)
     (tests : D.Nonempty → (row).Valid D ∧
@@ -42,6 +45,14 @@ theorem row_count [Fintype L] (hq : 0 < q) (adm : FirstCover.admissible k q m t)
       Retained.Prefix.share (Event.width k) q S.card *
         rowCost (p := p) (x := x) (S := S) (r := r) (A := A)
           age src endSite fallback labels date near hide m := by
+  unfold rowCost
+  split
+  case isFalse late =>
+    by_cases ne : D.Nonempty
+    · obtain ⟨i,hi⟩ := ne
+      obtain ⟨valid,layout⟩ := tests ⟨i,hi⟩
+      exact (late ((row).on_time D valid isGuard i hi layout.frame layout.endAt)).elim
+    simp [not_nonempty_iff_eq_empty.mp ne]
   exact (row).count D _ m _ _ _ hq adm
     (Retained.Prefix.enumerate (fun v => priority ((row).loc v))).choose_spec
     tests same (recover_rows p k t r S c x fallback labels _ date near D unique)
