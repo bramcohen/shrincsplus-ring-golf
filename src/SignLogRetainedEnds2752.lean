@@ -1,6 +1,6 @@
 import SignLogRetainedExports2752
 
-/-! See SignLogRetainedEnds2752.md. -/
+/-! See SignLogRetainedEnds2752.md and SignLogRetainedExactEnds2752.md. -/
 noncomputable section
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open scoped Classical
@@ -49,6 +49,8 @@ open Alias29.U2752.LogHeap.Logical.Traverse (routeBound)
 open LowerLeaf (Batch ResultLeaf seedWords)
 open LeafMark (endpointAddr)
 variable {h : Hash} {g j f k : ℕ} {seed : BitVec 128} {tree : Word}
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
 open LowerLeaf (chains digits leaf_entry via_agree CAgree)
 variable {ys : PairWrite.Ends}
 
@@ -99,14 +101,16 @@ theorem tableTransfer {v w : MachineState} (eq : LowerLeaf.Ends (chains l) w v)
 def CommonEnds (l : Layer) (h : Hash) (seed : BitVec 128) (tree : Word)
     (g j : ℕ) (ys : PairWrite.Ends) : Prop :=
   ∀ a b, ResultLeaf l h a b seed tree g j →
-    ∃ v, LowerLeaf.Dispatched l v b g j ∧ ActiveEnds l v ys
+    ∀ u v, Steps Signer.image a 5 5 u → u.mem = a.mem →
+    LowerLeaf.AtChain l u (LowerLeaf.difference l a) (digits l g) 0 →
+    LowerLeaf.Via l h (LowerLeaf.difference l a) (digits l g) 0 u v →
+    ActiveEnds l v ys
 
 theorem commonTable (base : ResultLeaf l h s t seed tree g j) :
     ∃ ys, CommonEnds l h seed tree g j ys := by
   obtain ⟨u,v,st,mem,ac,via,_⟩ := base.trace
   refine ⟨tableAt v,?_⟩
-  intro a b other
-  obtain ⟨u',v',st',mem',ac',via',out⟩ := other.trace
+  intro a b other u' v' st' mem' ac' via'
   have e := base.enter
   have e' := other.enter
   have rg := leaf_entry e.pc st
@@ -127,8 +131,8 @@ theorem commonTable (base : ResultLeaf l h s t seed tree g j) :
     · have m : u.getMem 0x2008 = s.getMem 0x2008 := by unfold MachineState.getMem; rw [mem]
       have m' : u'.getMem 0x2008 = a.getMem 0x2008 := by unfold MachineState.getMem; rw [mem']
       rw [m',m,e'.index,e.index]
-  exact ⟨v',out,tableTransfer (via_agree via' hn via ac' ac init).ends
-    (fun d hd => via.bit d (Nat.zero_le _) hd)⟩
+  exact tableTransfer (via_agree via' hn via ac' ac init).ends
+    (fun d hd => via.bit d (Nat.zero_le _) hd)
 
 #print axioms join129
 #print axioms tableAt

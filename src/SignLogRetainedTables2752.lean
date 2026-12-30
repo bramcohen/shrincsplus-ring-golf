@@ -79,7 +79,8 @@ theorem KeptHead.tables (head : KeptHead r) (top : PairWrite.Ends) :
 
 theorem Retained.lowerTables.exports (low : r.lowerTables Y) : r.exports Y := by
   intro l a b res
-  obtain ⟨v,out,all⟩ := low l a b res
+  obtain ⟨u,v,st,mem,ac,via,out⟩ := res.trace
+  have all := low l a b res u v st mem ac via
   exact ⟨v,out,all.last⟩
 
 theorem KeptHead.tipTable (head : KeptHead r) (low : r.lowerTables Y) (l : Layer) :
