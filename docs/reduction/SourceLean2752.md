@@ -1386,3 +1386,23 @@ linearity argument is needed.
 [SourceMixDigit2752](../../src/SourceMixDigit2752.lean) reads both mixes from the prefix word. For A=2, B=0 through 8, n=26−B and r=0 through 28 the standalone word check took 12.4 ms versus 291 ms for the double sum. Both evaluated to the sum of the values at one without axioms.
 
 [SourceWordCertificate2752](../../src/SourceWordCertificate2752.lean) uses packed coefficients for both direct mixes in wordCertificate and derives both families of numerator bounds conditionally.
+
+### Read a fixed choice of histogram powers
+
+For each row let A,B,C be its three nonnegative linear polynomials.
+Use C=0 in short mode. If every row has sum of its six entries at most
+620000 and the total frequency is at most 2025, then for k+l+t=q≤28
+the polynomial H=sum_i w_i A_i^k B_i^l C_i^t has
+H(1)≤2025·620000^q<2^560. Thus its coefficient at j is the jth
+560-bit digit of sum_i w_i digits(A_i)^k digits(B_i)^l digits(C_i)^t.
+By ChainRimPack.batch, multiplying by choose(q,t) choose(q−t,l)
+recovers precisely the digit at j+cell(q,l,t) of Bucket.read for
+j≤q. This also works if t>0 in short mode. The right row then vanishes.
+
+Guard evaluation by checking the row sizes, total frequency, l+t≤q,
+q≤28 and j≤q. Fall back to the existing read outside these conditions.
+This gives equality for arbitrary catalogues. The new evaluation uses
+at most about 16 thousand bits per fixed triple instead of a
+13.7-million-bit packet at q=28. Its tradeoff is about 435 products
+per row if every triple is requested. Benchmark both dense and
+sparse triple use before choosing.
