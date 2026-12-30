@@ -264,3 +264,17 @@ answers is needed. For installation it suffices to decode the
 destination background at each framed cell of the scan and
 test the retained bare pick there. Compose this local identity
 with the raw-answer equality before invoking the opening theorem.
+
+### Placed background
+
+At a message query the zeroth word is 3, by query_word.
+Consequently the low byte is 3. Given nonmembership of the
+recorded and upper cell sets, gate_none_low and shape_disj
+exclude gate and deep cells. Thus the query is outside N0
+and a fortiori outside Nfree. A scheduled read there contradicts
+Adaptive.inN. By dest_same the destination equals the placed
+table there and by low_bg it equals the gate background.
+Identify this with the deep background by hb and with the
+sheet selector using frame_msg. At a grid point rewrite the
+given deep and key equalities once. No induction on the
+adaptive schedule or expansion of its free-cell set is needed.
