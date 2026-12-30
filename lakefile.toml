@@ -2674,6 +2674,7 @@ globs = [
   "HT3LazyMiss64CountOutput",
   "HT3LazyMiss64Finish",
   "HT3LazyMiss64List",
+  "HT3LazyMiss64Modulus",
   "HT3LazyMiss64NodeClean",
   "HT3LazyMiss64Slot",
   "HT3LazyMiss64Spare",
