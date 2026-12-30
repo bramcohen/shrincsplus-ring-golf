@@ -3388,6 +3388,7 @@ globs = [
   "HT3WalkFillHitOffer",
   "HT3WalkFillLeftFits",
   "HT3WalkFillMissRestart",
+  "HT3WalkFillMissRetry",
   "HT3WalkFillRightFits",
   "HT3WalkFillTwinOffer",
   "HT3WalkFillTwinRestart",
