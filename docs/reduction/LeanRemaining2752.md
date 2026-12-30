@@ -40,19 +40,19 @@ are under `bramcohen/` with the prefix omitted for readability.
 
 | Code | Branch and inspected tip | What to take |
 |---|---|---|
-| B | `w2-a5-integrate` `bd765d297f` | Capped image switch, A5 history and fronts, lower search, LowerReturnLoop.together and SearchSpan.finish. The integration tip reverted the HT3 launch glue. |
-| C1 | `opus-c1-links` `220d338c76` | HeapEndUnique.complete_unique, HeapLinks, HeapSearchOffer.search conditional on FramedRuns. |
-| H1s | `opus-h1-s11` `63a354e814` | CapIssue search and owner loops, refusal and callback frames, selected_result. |
-| W12 | `w12-cap-walk` `3ab196cc68` | CapOwnerClose.owner from Walk, CapWalkBudget, CapWalkDescent and CacheOK.physicalLinks. |
-| W8 | `w8-child-insert-b` `ed91b01d97` | CapChild normalized launch, HT0 target and targetOwner, owner installation and cache premises. |
-| W11 | `w11-physical-supplier` `2c1b0c3c05` | RetainedWireBounds, LargeFirstRead and transport. Particular retained cell, not all heavy rows. |
-| I17 | `astra-w17-history-lean` `fd8359741a` | InteriorHistory matching, trace, carry and positive_product. |
-| L18 | `astra-w18-step-lean` `f3ea2de062` | HeapStepFrame, HeapFrameRun.search_det_paid, charged seven-case traversal. Overlaps B. |
-| G1 | `opus-g1-sign-stack` `afd82582ef` | Includes `opus-g1-ht3walk` work (First.walk, handoff, walk_done and sign_done). Deliberately leaves image switch T separate. |
-| E1s | `opus-e1-selection` `882261c220` → `e9265d769a` | RetainedSelectionCheck.selection_of and SelectionTabs. |
-| E1t | `opus-e1-transport` `56843b4c5c` → `1b6c242561` | RetainedTransportCheck.spec_of and spec_of_triples. |
-| D1f | `opus-d1-front-sieve` `3ebc958831` | RetainedFrontBound.rowB_eq for 20 rates. Distinct from the optional D1 area route. |
-| P19 | `astra-w19-a5-permit` `3e6f3dcb0` | A5OwnerRank, HeadWrite, RootScan, OfferPair and Held. Needs the owner support files from the integration tree. |
+| B | `bramcohen/w2-a5-integrate` `bd765d297f` | Capped image switch, A5 history and fronts, lower search, LowerReturnLoop.together and SearchSpan.finish. The integration tip reverted the HT3 launch glue. |
+| C1 | `bramcohen/opus-c1-links` `220d338c76` | HeapEndUnique.complete_unique, HeapLinks, HeapSearchOffer.search conditional on FramedRuns. |
+| H1s | `bramcohen/opus-h1-s11` `63a354e814` | CapIssue search and owner loops, refusal and callback frames, selected_result. |
+| W12 | `bramcohen/w12-cap-walk` `3ab196cc68` | CapOwnerClose.owner from Walk, CapWalkBudget, CapWalkDescent and CacheOK.physicalLinks. |
+| W8 | `bramcohen/w8-child-insert-b` `ed91b01d97` | CapChild normalized launch, HT0 target and targetOwner, owner installation and cache premises. |
+| W11 | `bramcohen/w11-physical-supplier` `2c1b0c3c05` | RetainedWireBounds, LargeFirstRead and transport. Particular retained cell, not all heavy rows. |
+| I17 | `bramcohen/astra-w17-history-lean` `fd8359741a` | InteriorHistory matching, trace, carry and positive_product. |
+| L18 | `bramcohen/astra-w18-step-lean` `f3ea2de062` | HeapStepFrame, HeapFrameRun.search_det_paid, charged seven-case traversal. Overlaps B. |
+| G1 | `bramcohen/opus-g1-sign-stack` `afd82582ef` | Includes `bramcohen/opus-g1-ht3walk` work (First.walk, handoff, walk_done and sign_done). Deliberately leaves image switch T separate. |
+| E1s | `bramcohen/opus-e1-selection` `882261c220` → `e9265d769a` | RetainedSelectionCheck.selection_of and SelectionTabs. |
+| E1t | `bramcohen/opus-e1-transport` `56843b4c5c` → `1b6c242561` | RetainedTransportCheck.spec_of and spec_of_triples. |
+| D1f | `bramcohen/opus-d1-front-sieve` `3ebc958831` | RetainedFrontBound.rowB_eq for 20 rates. Distinct from the optional D1 area route. |
+| P19 | `bramcohen/astra-w19-a5-permit` `3e6f3dcb0` | A5OwnerRank, HeadWrite, RootScan, OfferPair and Held. Needs the owner support files from the integration tree. |
 
 ## End-to-end dependency table
 
