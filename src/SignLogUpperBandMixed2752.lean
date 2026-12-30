@@ -60,10 +60,10 @@ theorem one_sides : Models .ht1 2 (htOne false) (lhs numberOne) ∧
 theorem sides (l : Layer) :
     Models l 2 (side (layerNumber l) false) (lhs (number (layerNumber l))) ∧
     Models l 3 (side (layerNumber l) true) (rhs (number (layerNumber l))) := by
-  cases l
-  · exact zero_sides
-  · exact one_sides
-  · exact two_sides
+  cases l with
+  | ht0 => exact zero_sides
+  | ht1 => exact one_sides
+  | ht2 => exact two_sides
 
 theorem model_lists [DecidableEq Q] (loaded : Loaded l I p) (e : Atom ↪ Q)
     (read : ∀ x, z (e x) = h (x.query (load I) (layerNumber l) p)) :
