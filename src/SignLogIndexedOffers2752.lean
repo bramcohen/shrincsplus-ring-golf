@@ -65,7 +65,7 @@ theorem priced_steps (h : Hash) (env : Environment l s) (start : Stop p l s) :
 
 variable {I : MachineState → Nat → Nat → Prop} {b o : Nat}
 
-theorem loop_steps (search : Search h p l I) (start : I s b o) (env : Environment l s)
+theorem loop_steps {s : MachineState} {b o : Nat} (search : Search h p l I) (start : I s b o) (env : Environment l s)
     (pos : 0 < slots s) (small : pad s < 14) :
     ∃ t, Span h l s t (b + slots s) (o + 206 * slots s + reserve s)
       (b + o + 207 * slots s + reserve s) ∧ End p l s t := by
