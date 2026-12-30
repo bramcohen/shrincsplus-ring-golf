@@ -1,5 +1,5 @@
 import SignLogRetainedEdges2752
-import SignLogRetainedOrder2752
+import SignLogRetainedLast2752
 import SignLogLinkedRows2752
 
 /-! See SignLogRetainedJoin2752.md. -/
@@ -58,7 +58,6 @@ structure CreationTable (r : Retained x d w z s i) where
     (Verifier.DrawEntry.tree r.a l) (r.tipAt Y l) (BitVec.ofNat 128 (labels r.pr l)) = r.nodes l.succ 0
   trees : ∀ l : Fin 4, TreeMade r l.succ (r.nodes l.succ) (treeKind l) (Verifier.DrawEntry.tree r.a l)
     (r.dirAt l) (BitVec.ofNat 64 (shallow (profileIndex r.a) l + 1))
-  last : r.endpoint r.nodes 4 = x.along.setWidth 128
 
 theorem CreationTable.draws (c : CreationTable r) (f : Front x d w y u z a b) (k : Held a b s t)
     (l : Fin 4) : ∃ v, DrawRead r l (r.pair l) v :=
