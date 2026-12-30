@@ -291,3 +291,5 @@ only after the scan. These identities hold for arbitrary inputs and
 the preceding finite reconstruction gives the original pair on the
 installed rows. Computing g once per row also avoids a multiply at
 each recursive call.
+
+[ShrinkProfile2752](../../src/ShrinkProfile2752.lean) implements the quotient scan. The [isolated test generator](scripts/ShrinkProfile2752.py) takes the excluded directory and prints the single-file check of the 17B9 high entry (0,8,true), SHA-256 cf8fcbdd588502126527d676787fa57d5fd32ffc15eae07e7515ca0aa221c329. This 7857-byte file passed in 0.701 seconds including startup with 425181184 bytes sampled peak. The scan and reconstruction theorems use propext only. The installed equality used no axioms. This does not time downstream use or change any profile table.
