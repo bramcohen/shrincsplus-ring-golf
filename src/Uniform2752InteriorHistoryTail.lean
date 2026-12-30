@@ -189,6 +189,105 @@ theorem cell_mem {K : Consts} {T : TailIn} {f c m h : ℕ} {v : List ℕ}
 #print axioms tail_ratio
 #print axioms cell_mem
 end
+/-! Keep list multiplicities when different entering counts and
+survivor counts compress to the same row key. -/
+noncomputable section
+open Finset Uniform2752InteriorBandMatrix
+set_option maxHeartbeats 800000
+
+def rowBill (L : TailRow → ℚ) (xs : List TailRow) := (xs.map L).sum
+
+def enumerateRows (P : List ℕ → List ℕ) (R : ℕ → List ℕ → List TailRow)
+    (v : List ℕ) (n : ℕ) :=
+  (List.range n).foldl (fun (a : List TailRow × List ℕ) i => (a.1 ++ R i a.2,P a.2)) ([],v)
+
+theorem enumerate_bill (L : TailRow → ℚ) (P : List ℕ → List ℕ)
+    (R : ℕ → List ℕ → List TailRow) (v : List ℕ) (n : ℕ) :
+    rowBill L (enumerateRows P R v n).1 = ∑ i ∈ range n, rowBill L (R i (P^[i] v)) ∧
+    (enumerateRows P R v n).2 = P^[n] v := by
+  induction n with
+  | zero => simp [enumerateRows,rowBill]
+  | succ n ih =>
+    have stepEq : enumerateRows P R v (n+1) =
+        ((enumerateRows P R v n).1 ++ R n (enumerateRows P R v n).2,
+          P (enumerateRows P R v n).2) := by
+      unfold enumerateRows
+      rw [List.range_succ,List.foldl_append,List.foldl_cons,List.foldl_nil]
+    rw [stepEq,sum_range_succ,Function.iterate_succ_apply',ih.2]
+    refine ⟨?_,rfl⟩
+    rw [← ih.1]
+    simp only [rowBill,List.map_append,List.sum_append]
+
+def enteringStep (v : List ℕ) := step v 15 1
+
+def extraStep (T : TailIn) (v : List ℕ) :=
+  let z := (List.range 4).foldl (fun s i => if T.support.testBit i then s + 2*2^i else s) 0
+  step v (16 * (List.range 4).countP (fun i => T.support.testBit i) - z) z
+
+def forcedPoly (T : TailIn) :=
+  if T.force ≠ 0 then step [1] (16-2*2^(T.force-1)) (2*2^(T.force-1)) else [1]
+
+theorem tail_bill (K : Consts) (T : TailIn) (L : TailRow → ℚ) :
+    rowBill L (tail K T) =
+      ∑ c ∈ range (min (T.before+1) 29), ∑ m ∈ range (extraLimit T),
+        rowBill L (tailCell K T (forcedCount T) c m
+          ((extraStep T)^[m] (enteringStep^[c] (forcedPoly T)))) := by
+  let R := tailCell K T (forcedCount T)
+  let inner := fun c v => (enumerateRows (extraStep T) (R c) v (extraLimit T)).1
+  exact (enumerate_bill L enteringStep inner (forcedPoly T) (min (T.before+1) 29)).1.trans
+    (sum_congr rfl fun c _ => (enumerate_bill L (extraStep T) (R c)
+      (enteringStep^[c] (forcedPoly T)) (extraLimit T)).1)
+
+#print axioms enumerate_bill
+#print axioms tail_bill
+end
+
+noncomputable section
+open Finset Uniform2752InteriorBandMatrix
+set_option maxHeartbeats 800000
+
+theorem indexed_bill (L : TailRow → ℚ) (emit : ℕ × ℕ → Option TailRow)
+    (v : List ℕ) (s : ℕ) :
+    rowBill L ((v.zipIdx s).filterMap emit) =
+      ∑ i ∈ range v.length, (emit (v.getD i 0,s+i)).elim 0 L := by
+  induction v generalizing s with
+  | nil => simp [rowBill]
+  | cons a v ih =>
+    rw [List.length_cons,sum_range_succ',add_comm,List.zipIdx_cons,List.filterMap_cons]
+    have same : ∀ i : ℕ, s+(i+1) = s+1+i := by intro i; omega
+    simp only [same,Nat.add_zero,List.getD_eq_getElem?_getD,List.getElem?_cons_succ,
+      List.getElem?_cons_zero,Option.getD_some]
+    have t := ih (s+1)
+    simp only [List.getD_eq_getElem?_getD] at t
+    rw [← t]
+    cases emit (a,s) <;> simp [rowBill]
+
+def emitRow (K : Consts) (T : TailIn) (f c m : ℕ) (p : ℕ × ℕ) : Option TailRow :=
+  let d := c+m+f-p.2
+  if p.1 ≠ 0 ∧ d ≤ T.hi then
+    some (min c T.k,min p.2 T.l,(if T.lo = 0 ∨ T.lo < d then 1 else 0),
+      [(m,tailNumerator K T f c m p.2 p.1)])
+  else none
+
+theorem cell_bill (K : Consts) (T : TailIn) (f c m : ℕ) (v : List ℕ) (L : TailRow → ℚ) :
+    rowBill L (tailCell K T f c m v) =
+      if T.k ≤ c ∨ K.small ≤ m then
+        ∑ h ∈ range (min (T.after+1) v.length), (emitRow K T f c m (v.getD h 0,h)).elim 0 L
+      else 0 := by
+  by_cases large : T.k ≤ c ∨ K.small ≤ m
+  · rw [if_pos large,tailCell,if_pos large]
+    refine (indexed_bill L (emitRow K T f c m) (v.take (T.after+1)) 0).trans ?_
+    rw [List.length_take]
+    refine sum_congr rfl fun h hh => ?_
+    have lt := mem_range.mp hh
+    have hv : h < v.length := by omega
+    have ht : h < (v.take (T.after+1)).length := by rwa [List.length_take]
+    rw [Nat.zero_add,List.getD_eq_getElem _ _ ht,List.getElem_take,List.getD_eq_getElem _ _ hv]
+  · simp [large,tailCell,rowBill]
+
+#print axioms indexed_bill
+#print axioms cell_bill
+end
 end Uniform2752InteriorBandCore
 
 /-! The tail allowance covers a partition of the word probabilities.

@@ -631,7 +631,8 @@ since filterMap either preserves one occurrence or skips it and
 zipIdx assigns a distinct index to every coefficient. The
 divisibility check and tail_ratio of §6 apply separately to each
 surviving position. No injectivity of the compressed row key
-or sign condition on L is needed for the identity.
+or sign condition on L is needed for the identity. In HistoryTail,
+tail_bill expands the two folds and cell_bill expands each cell.
 
 ## Lean interface and remaining inputs
 
