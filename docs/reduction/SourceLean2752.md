@@ -1592,4 +1592,4 @@ are the direct comparison at index 2 and the width comparison at
 index 5. They separately test arithmetic and are not a proof for
 the remaining loads.
 
-[SourceMaskPrice2752](../../src/SourceMaskPrice2752.lean) substitutes the single digit in both cold sums while preserving the full terminal price.
+[SourceRankPrice2752](../../src/SourceRankPrice2752.lean) substitutes the single digit in both cold sums while preserving the full terminal price.
