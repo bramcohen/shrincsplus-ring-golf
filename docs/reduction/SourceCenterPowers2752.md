@@ -124,3 +124,20 @@ memory rose from 805306368 to 1017511936 bytes. This timing would
 give 394 s for 4129 rows in groups of eight. The relative size of
 the groups and how expressions are shared by callers matter.
 This is not a budget estimate for all 95 comparisons.
+
+### Seed division and binary truncation
+
+For a fixed positive length 29 return 1 when a=0. Otherwise let
+x=aT≥2. Define S(0)=0 and S(n+1)=1+x S(n). The invariant
+S(n)(x−1)+1=x^n follows from expanding the successor and using
+(x−1)+1=x. Thus (x^29−1)/(x−1)=S(29), with exact division by a
+positive number. The zero branch follows directly from S(28+1).
+Replace each truncation mod T^r by bitwise and with
+(1 shifted left by 16240r)−1. Use r=1 for the final read.
+These changes preserve every existing read even for r=0.
+
+Changing just the two truncations in the eight-row probe gave
+679 ms. With both masks and the guarded seed division the time was
+592 ms, sampled peak 1022722048 bytes, and the checksum theorem
+used only propext. This projects to 306 s under the same grouping
+assumption as above. Allow 2–4 kB more source for the identities.
