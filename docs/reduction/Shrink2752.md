@@ -2263,3 +2263,5 @@ every one of the 21 nonterminal positions of orders 28 and 27.
 Use function equality in both pilots to cover the default branches.
 
 The two pilots occupy 9,098 bytes including the 556-byte shared producer, saving 72,584 bytes. The independent integer implementation starts from each terminal word and uses its own reconstructed successors. Twelve theorem reports pending for the two sameWord, eight pass checks and two verified statements.
+
+All orders 28 down to 1 regenerated twice from their 28 terminal words. All 588 reconstructed words matched, the source hashes matched the inventory and output trees were identical. Manifest SHA256 `9fe483e64967844692c3ec32159723235a1fdbaba57dfcf6b12954875b401b45`. Redirect numbered SmallQ imports to SmallV. Net saving 532,732 of 629,323 bytes after 556 shared bytes. Additional 130 reports pending.
