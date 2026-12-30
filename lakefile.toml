@@ -4824,6 +4824,7 @@ globs = [
   "ShrinkTrimPanel2752",
   "ShrinkTrimPanels2752",
   "ShrinkTrimSlice2752",
+  "ShrinkTrimWindow2752",
   "ShrinkUnits2752",
   "ShrinkWellFormed2752",
   "ShrinkWindow2752",

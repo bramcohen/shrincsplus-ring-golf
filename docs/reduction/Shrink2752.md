@@ -1593,3 +1593,5 @@ max(0,h+1−s) with the actual per-job offsets gives 14,293,686
 iterations on the original domains and 7,728,756 on the restricted
 ones. This counts summands before sharing. It says nothing about
 time per summand or the fixed cost of pass.
+
+[ShrinkTrimWindow2752](../../src/ShrinkTrimWindow2752.lean) proves run_window with independent degrees and numerator_window from restricted late and early certificates. It uses the same degree 34 constants as before.
