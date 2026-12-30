@@ -469,3 +469,40 @@ installed dimensions and every successful reply z to any m,
     w.place m z ∈ signPayments w.sk m w.h.
 
 There is no clearance, key generation, or active-mask hypothesis here.
+
+## A query predicate for composing actual prefixes
+
+For a fixed hash, say that q recurs at s if for every N there is
+fuel k ≥ N with q in queryList of execute im k s. This refers to
+arbitrarily large fuel budgets for the same execution. It does not
+require a second query occurrence. On a successful invocation,
+calls_stable makes every real query recur, and halt_calls excludes
+recurrence at a successful halt. Let Safe h p s t assert that every
+recurring q at s with row2752 q = some (.leaf p) recurs at t.
+This predicate composes by implication. A PrefixCalls with only
+Away p queries gives Safe by choosing k ≥ N + prefixLength,
+writing k as the sum of the remaining fuel and prefixLength and
+eliminating the left list. It applies to Steps and the message call
+of a scan, whose first word is 3. For that call it also suffices to
+exclude the actual deleted packets, so one can equivalently fix an
+individual q and require that q is absent from each prefix list.
+
+For a stopped run U = selfRunUntil im stop n s, write (t,c) for
+its evaluated result. For k ≥ n,
+
+    queryList h (execute im k s) =
+      queryList h U ++ queryList h (execute im (k - c.steps) t).
+
+Indeed apply selfRunUntil_sim with continuation sending (v,d) to
+execute im (k - d.steps) v and the constantly true result relation.
+At every leaf of the simulation the continuation is the very same
+program as the remaining physical execution. It simulates itself
+by induction on the oracle program. Applying sim_calls and splitting
+the bind proves the equality. Taking k ≥ N + n + c.steps proves that
+a recurring q outside the stopped list recurs at t. In particular
+Started.commonCalls gives the physical startup step. For a Prefix
+and TracePrefix of the same length n, specialize both at zero
+remaining fuel. If the trace omits q, the same implication holds.
+The hash calls counted here are really the physical ones. A trace
+available only on a different initial state needs a separate argument
+to use it on this execution.
