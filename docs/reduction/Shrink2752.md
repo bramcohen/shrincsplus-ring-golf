@@ -2110,3 +2110,5 @@ Keep offsets, End.expand and every blob branch including the default
 unchanged. In a separate namespace compare whole blob functions by
 reflexivity, hence the original matrices by substitution. Pilot
 Rows5 and Rows4 before the other four.
+
+Both pilots reproduced all 260 layout streams before generation. The 533-byte decoder and two modules occupy 1,269,473 bytes, saving 627,464. The standalone decoder returned 513 for the two bytes 1 and 2. Both sameBlob and sameMatrix pairs await the queue.
