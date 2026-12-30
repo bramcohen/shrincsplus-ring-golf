@@ -403,9 +403,19 @@ Relative to α the maximum masses of individual prefixes of lengths
 Indeed use the row sum 813696 over 29·4992·2160, uniformity of c
 at fixed d and [multiplicity](../../src/Alias29Map.lean) at most
 828. A history after i failures excludes at most i such last-coordinate
-masses. Paying 430 instructions per scan from
-[Salt history](../../src/SignLogSaltHistory2752.lean) and LogCap §3,
-sum arbitrary skips before the next payment using
+masses.
+
+Charge 430 instructions per scan. From the scan head through the
+skip or payment cut, [salt history](../../src/SignLogSaltHistory2752.lean)
+gives one HASH and at most 101 + ticks + 322 ordinary cycles.
+The [gate](../../src/Alias29DigestGateDispatch.lean) takes at most
+two ticks, giving at most 425 ordinary cycles. The restore is
+already included. For the instruction count, the
+[scan links](../../src/SignLogScanLink2752.lean) give at most
+72 + ticks + 322 ≤ 396 instructions on a skip and at most 389
+on a payment, including the HASH instruction. This leaves at
+least 34 instructions of slack in the charge. Sum arbitrary
+skips before the next payment using
 
     gᵢ = α r^430 / (1 − r^430(1−α+iα/384)).
 
