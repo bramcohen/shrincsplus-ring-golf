@@ -31,7 +31,7 @@ theorem noOfferRead {x : Paid} {v t : MachineState} (offer : ReturnedOffer x v t
   obtain ⟨path,ty,_⟩ := witness offer.offer
   have typed : Typed t := by
     obtain ⟨l,r,n,ps,entry,count,ready,prof,eq⟩ := ty
-    exact ⟨l,r,n,ps,_,_,entry,count,ready,prof,eq⟩
+    exact ⟨l,r,n,ps,_,offer.offer.ok.head.attach path,entry,count,ready,prof,eq⟩
   obtain ⟨z,i,pre,tr,_,yes,_⟩ :=
     SignerLog.Scan.TargetStages.Retry.A5.packed x.h t typed
   refine noHaltRead ?_ (throughTrace pre tr (by simp) read)
