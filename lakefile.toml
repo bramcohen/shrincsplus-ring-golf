@@ -3397,6 +3397,7 @@ globs = [
   "HT3WalkInListSlot",
   "HT3WalkIncomingLeftInList",
   "HT3WalkIncomingRightInList",
+  "HT3WalkInitialCursor",
   "HT3WalkInitialHalfIndexed",
   "HT3WalkInitialTwinRegister",
   "HT3WalkInitialTwins",
