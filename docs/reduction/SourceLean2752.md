@@ -915,3 +915,31 @@ certificate_sound. No inference here needs a monotonicity property
 of either evaluator.
 
 [SourceReduced2752](../../src/SourceReduced2752.lean) combines both shortened evaluators and proves reduced_sound conditional on one Boolean. Full reduction is outstanding.
+
+### Horner evaluation of both inner series
+
+A standalone model used L=0 for the extra thermal exponent l,
+W(c)=floor(2^490/(c+1)), gridRow(s,y)=floor((2^(64+5s+8y)+y)/(2y+s+1)),
+and priceTick(c,i)=floor((2^74+c)/(i+1)^3) for c<6, with the exact
+pulse for larger c. Times below are single Lean 4.33.1 kernel samples
+in ms, with list sums replacing Finset sums. Each compared with an
+independently computed integer. All six equalities in each trial
+used no axioms. Peak sampled RSS was at most 562610176 bytes.
+
+| q,a,h,T | full | short | full Horner | short Horner |
+|---|---:|---:|---:|---:|
+| 12,3,8,1 | 36 | 39.4 | 22.9 | 27.5 |
+| 28,5,21,2 | 212 | 94.2 | 137 | 62.1 |
+| 28,13,4,11 | 107 | 123 | 81.3 | 79.9 |
+
+The short path alone does not win in every case. For both inner
+series form the right fold on List.range n with step
+(i,z) ↦ f(i)+r·z. For arbitrary final accumulator z, its value is
+the sum over i<n of f(i) r^i plus r^n z. Induct on n. The successor
+appends n to the list, hence substitutes f(n)+r z for z in the
+inductive hypothesis. Distribute, use pow_succ and sum_range_succ.
+With n=N+1 and z=0 the result is seriesRead N f r, including r=0.
+Replace that inner sum in both feeRead and shortRead, then use
+their equalities under shortSpan, shortDigit and shortCost. This is
+an arithmetic microbenchmark, with no claim about the total price
+of the inputs or a universal speedup.
