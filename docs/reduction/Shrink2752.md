@@ -566,3 +566,43 @@ and e by reflexivity. This only replaces the stored columns. Keep
 the later fits, sums, grid_shelf and expected checks.
 
 [ShrinkDepot2752](../../src/ShrinkDepot2752.lean) proves list and defaulted read equality on the finite shelf domain. Both standalone proofs use propext and Quot.sound.
+
+Run the same generator with `--tables` in place of `--emit` and
+a second fresh destination to reproduce D, F, X, M and V. Use all
+five grid and fusion files together with ShrinkDepot2752. The fourteen
+source files total 3,467,162 bytes replacing 32,502,718, a net saving
+of 29,034,905 including the 651-byte helper. The generator checks
+the 96 keys of M and the ten source pages, performs all 3,160 exact
+divisions in X, and replaces 547 paired definitions in V. The eventual
+numerical checks remain necessary. Stdout SHA-256
+`0099e71048841f0e0242d30391483d3fb2f2135d3ec772bd594881fb0920dd6d`.
+
+    b1c0a02c5866ed487b50df9fc779c71809a40f4a5b3627cb3962f649de806b38 Uniform2754RimArithmeticEndIntervalGrid34.lean 857
+    d32c170cd54117d2e53204e654d7e91adc457d84fbc2c1d89e540b2a146237d0 Uniform2754RimArithmeticFusionDepotEarly34.lean 856
+    5cb85fcb9dadf828bbd4de0330d7568b2d9734ea5dad6d45a953974f304d8d67 Uniform2754RimArithmeticFusionEarly34Data.lean 1281627
+    d9a87b594715c06838076120d97a11a01327366ca97321df70a489c802a1212a Uniform2754RimArithmeticFusionDepotLate34.lean 764
+    d40e62e5df7c77590194957b6fb8629cea5b7d8ca789be2156290f8983fc20a6 Uniform2754RimArithmeticFusionLate34Data.lean 147029
+    99315329f44cae838e288a1cfb2be6a88689a7c560804029a07dd42b80c7bd08 Uniform2754RimArithmeticEndExact78.lean 1917100
+    49ac0dce5fbdeae8d8769e3b898cc1503d15440e196a2f7829ed19644ef25b4e Uniform2754PairedLowMatrix.lean 1007
+    5063440d538d9de66e9b42d57d3b37454d082130fc5ea022fddcf73bd1c38270 Uniform2754RimArithmeticDefShutTargetValues.lean 19716
+    acd830492945ae884348e07d61c2e97fd1218a536f844e923efdde274b1bb5ac Uniform2754RimArithmeticDefShutSideValues.lean 18446
+    74e1831526602a2e2b07b74916f3c512999e0d7d4c30c68e0557f799d096705b Uniform2754RimArithmeticDefDoubleValues.lean 16964
+    2f0a6a24e931ad05de4252248378d60979ee0549714c594f21c321c11ce2d9f1 Uniform2754RimArithmeticDefOneValues.lean 15271
+    f1268611432635dbe3739b5841ba8564939f24f930b5863cadd6ef91ced66c03 Uniform2754RimArithmeticEndLagValues.lean 15269
+    9b80ebde34c8a002efc6450ad15657c8040b78739b792ca79880744e58fd8545 Uniform2754RimArithmeticDefCenter.lean 16138
+    ac5d295e76e67d247015bc446ff84a7d4c194685bc45293ec122a52adc51d1a2 Uniform2754RimArithmeticEndLastValues.lean 16118
+
+### Separate build probes
+
+Use fresh module names ending in Closed2752 with the same declaration
+names. In a probe replace the old import by the closed import throughout
+the path, never import the two competing definitions together.
+For a profile at 17 prove the high comparison by reduction and apply
+exactData_iff. For a profile at 28 keep the three original high slices,
+combining by cases on k=0,…,5 to prove the suffix premise. Use
+exactData_extend, with the Q=17 checked theorem for the prefix.
+The dispatch on low and broad still requires a case split to unfold
+the if, or can be dropped in the probe since both branches are now
+definitionally the same. At 8 and 10 retain the old conversion from
+9. The bridge statement for each profile is Verified at the original
+parameters, which suffices for stageLe on the original domain.

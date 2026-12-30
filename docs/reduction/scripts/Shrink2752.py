@@ -182,6 +182,80 @@ def saving(root, m, src):
     return sum(len(old)-len(rhs) for _, old, rhs in pairs)
 
 
+
+def tables(root, dest):
+    rim = 'Uniform2754RimArithmetic'
+    grid = rim + 'EndIntervalGrid34.lean'
+    raw = (root / grid).read_text()
+    a, b = raw.index('private def g00_0'), raw.index('theorem grid_shelf')
+    emit(dest, grid, raw[:a] + raw[b:])
+    for side in ('Early', 'Late'):
+        name = rim + f'FusionDepot{side}34.lean'
+        src = (root / name).read_text()
+        pre = src[:src.index('def col0')]
+        interface = src[src.index('def domain'):src.index('theorem available')]
+        goal = src[src.index('theorem available'):].split(' := by')[0]
+        end = src[src.index('#print axioms available'):]
+        out = pre + interface + 'def store : Shelf := shelf n w table\n'
+        emit(dest, name, out + goal + ' := fun _ _ _ _ => rfl\n' + end)
+
+        name = rim + f'Fusion{side}34Data.lean'
+        src = (root / name).read_text()
+        saving(root, name[:-5], src)  # Compare all five pages with the depot.
+        pre = 'import ShrinkDepot2752\nimport Uniform2754RimArithmeticEndIntervalBridge\n'
+        pre += src[:src.index('def page0')]
+        if side == 'Early':
+            pre += raw[a:b]
+            table, keys = '(Cap.lookup 3 n grid)', [0, 1, 3, 1, 3]
+        else:
+            table, keys = '(trim n)', [0, 1, 2, 1, 2]
+        pre += f'def pageSource : Shelf := shelf n w {table}\n'
+        for j, i in enumerate(keys):
+            pre += f'def page{j} := ShrinkDepot2752.shelfPage n (pageSource (0,{i}))\n'
+        rest = src[src.index('def pages'):]
+        emit(dest, name, pre + rest.replace('def Q (b', '#print axioms rows_eq\ndef Q (b'))
+
+    name = rim + 'EndExact78.lean'
+    src = (root / name).read_text()
+    powers = iter(78-c-h for c in range(79) for h in range(79-c))
+
+    def factor(match):
+        power = next(powers)
+        d = 1020 * 32400**2
+        q, r = divmod(int(match[0], 16), d**power)
+        assert not r
+        expr = f'({hex(q)} * {d}^{power})'
+        return expr if len(expr) < len(match[0]) else match[0]
+
+    out = re.sub('0x[0-9a-fA-F]+', factor, src)
+    assert next(powers, None) is None
+    assert len(src) - len(out) == saving(root, name[:-5], src)
+    emit(dest, name, out)
+
+    name = 'Uniform2754PairedLowMatrix.lean'
+    src = (root / name).read_text()
+    saving(root, name[:-5], src)  # Verify the 96 explicit keys.
+    default = src.split('  | _,_,_ => ')[1].splitlines()[0]
+    assert default == '(capital registered 16 9 k d false i,slab registered 16 9 k d false i)'
+    emit(dest, name, src[:src.index('  match k,d,i with')] + '  ' + default + '\n'
+         + src[src.index('def lit '):])
+
+    pat = (r'^(def (\w+) : [^\n=]+:= )\(0x[^\n]+\)\n'
+           r'(theorem \2_eq : \2 = (.+?) := )by decide \+kernel$')
+
+    def reflexive(m):
+        return f'{m[1]}{m[4]}\n{m[3]}rfl\n#print axioms {m[2]}_eq'
+
+    names = ['DefShutTargetValues', 'DefShutSideValues', 'DefDoubleValues',
+             'DefOneValues', 'EndLagValues', 'DefCenter', 'EndLastValues']
+    for part, count in zip(names, [78, 78, 77, 78, 78, 79, 79], strict=True):
+        name = rim + part + '.lean'
+        src = (root / name).read_text()
+        out, n = re.subn(pat, reflexive, src, flags=re.M)
+        assert n == count, (name, n)
+        emit(dest, name, out)
+
+
 def audit_sizes(root, rows, rev):
     """Check a fixed inventory against a git tree and generated file sizes."""
     assert re.fullmatch('[0-9a-f]{40}', rev)
@@ -231,6 +305,11 @@ def rankings(root, tsv, rev=None):
 
 
 if __name__ == '__main__':
+    if len(sys.argv) == 4 and sys.argv[1] == '--tables':
+        dest = Path(sys.argv[3])
+        dest.mkdir()
+        tables(Path(sys.argv[2]), dest)
+        sys.exit(0)
     if len(sys.argv) == 4 and sys.argv[1] == '--emit':
         dest = Path(sys.argv[3])
         dest.mkdir()
