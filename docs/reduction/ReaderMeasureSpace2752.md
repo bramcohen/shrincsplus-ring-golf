@@ -259,3 +259,7 @@ table. These equalities are additional local checks on the exchange.
 ReaderMeasureGate2752.Site.gate uses the four reindexed families
 at every free assignment. gate_families identifies its family vector
 with the replayed one independently of the assignment.
+
+ReaderMeasureSchedule2752.Book.grid_fill rewrites the actual gridDestP
+at the selected column into the filled destination on all queries.
+The schedule parameter now comes from sched on the layer and tree.
