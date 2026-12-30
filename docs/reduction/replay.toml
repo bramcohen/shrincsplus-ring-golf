@@ -1841,3 +1841,7 @@ lines = ["Prefix comparisons 972", "Slot assignments 729"]
 [reader_coordinates_2752]
 note = "ReaderCoordinates2752.md"
 lines = ["Membership cases 8, left/right selections [892, 190] shared opposite cell 388"]
+
+[RetainForward2752]
+note = "RetainForward2752.md"
+missing = "manifest entry not yet supplied by the owner"
