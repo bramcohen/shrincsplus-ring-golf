@@ -33,6 +33,16 @@ structure OwnerView (x : Paid) (A c : ℕ → ℕ) (L : Finset (Cache.Slot h)) (
   second : At A c 3 (s.getReg .x18)
   keys : rootTag (s.getMem (s.getReg .x17)) = rootTag (s.getMem (s.getReg .x18))
 
+theorem Evidence.pairedBook (live : Evidence A c L s t (ptr::xs))
+    (st : BucketState h c s t (ptr::xs) q)
+    (scan : RootScan x.h x.p h c s t u v (ptr::xs) q) :
+    Book A c L (atOffer h u) (atOffer h v) := by
+  obtain ⟨f,g⟩ := scan.out.off st.left.caller.scan.root
+  have b := live.toSound.off f g scan.frames
+  exact b.book.same rfl rfl
+
+#print axioms Evidence.pairedBook
+
 theorem Evidence.view (live : Evidence A c L s t (ptr::xs))
     (born : Origins x h A c L s) (st : BucketState h c s t (ptr::xs) q)
     (scan : RootScan x.h x.p h c s t u v (ptr::xs) q) :

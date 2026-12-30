@@ -59,7 +59,7 @@ theorem OwnerWalk.ordinary {i j : ℕ} (h : Hash) (p : Place)
 theorem OwnerWalk.held (f : OwnerWalk h p s t u v n) (k : Held a b s t) :
     Held a b u v := k.quiet f.left.quiet f.right.quiet
 
-theorem OwnerWalk.prepend {P : MachineState → Prop} (f : OwnerWalk h p s t u v n)
+theorem OwnerWalk.prepend {P : MachineState → MachineState → Prop} (f : OwnerWalk h p s t u v n)
     (tail : pairBudgetFor P h p u v (L + credit u) (R + credit v)) :
     pairBudgetFor P h p s t (L+n + credit s) (R+n + credit t) := by
   obtain ⟨i,pl,li⟩ := f.physical

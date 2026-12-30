@@ -38,7 +38,7 @@ theorem Launch.ownerSelected (launch : Launch x d w) (paid : PaidKept x)
     tail.prepend left f.lower f.counts f.kept both (by omega) (by omega)
   obtain ⟨m,v,n,r,real,right,alt⟩ := pair
   rcases alt with ⟨success,_,_,_⟩ | ⟨k,l,_,cut,_,_,_,_,_,bound⟩
-  · exact ⟨m,CapIssue.arrived_of_prefix (f.pre.trans real),success.2.selected f launch ready paid⟩
+  · exact ⟨m,CapIssue.arrived_of_prefix (f.pre.trans real),success.2.left.selected f launch ready paid⟩
   · obtain ⟨endState,stop,_,pc,_,_,_⟩ := ownerCut x.h v l cut
     have last : Issue.Endpoint image ownerStop endState := .inl (.inl pc)
     have got := Issue.owner_issue (h := x.h) (v := x.v) (r := x.r) (a := x.a)

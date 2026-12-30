@@ -70,13 +70,13 @@ theorem Roots.agree (p : Roots h c s t) (base : OfferBase a b) (k : Held a b s t
     | _+6 => rfl
   rw [query,query,eq]
 
-theorem Front.offerPair {P : MachineState → Prop} {L R : ℕ} (f : Front x d w y u z a b)
+theorem Front.offerPair {P : MachineState → MachineState → Prop} {L R : ℕ} (f : Front x d w y u z a b)
     (launch : Launch x d w) (init : nextBank .ht0 x.v)
     (k : Held a b s t) (p : Roots h c s t)
     (l : Station x.caller s) (r : Station x.caller t) (more : count s ≠ 0)
     (ml : 84845 ≤ L) (mr : 84845 ≤ R)
     (select : ∀ i j, Done x.caller s i (x.h (query s)) → Done x.caller t j (x.h (query t)) →
-      i.getReg .x10 = 1 → j.getReg .x10 = 1 → (OfferReads x s ∧ OfferReads x t) ∧ (Issue.Opening.Typed i → P i))
+      i.getReg .x10 = 1 → j.getReg .x10 = 1 → (OfferReads x s ∧ OfferReads x t) ∧ (Issue.Opening.Typed i → P i j))
     (again : ∀ i j, Done x.caller s i (x.h (query s)) → Done x.caller t j (x.h (query t)) →
       Resume x.caller s i → Resume x.caller t j → Held a b i j → j.pc = i.pc →
       j.getMem 0x2008 = i.getMem 0x2008 → slots i < slots s →
