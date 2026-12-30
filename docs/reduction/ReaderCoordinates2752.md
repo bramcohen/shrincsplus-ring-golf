@@ -20,6 +20,10 @@ counts. Each uses two distinct cells on one side. The two opposite
 cells can coincide with one another. No adjustment to the
 119808 comparison count or to the probability bound is needed.
 
+[The coordinate check](scripts/reader_coordinates_2752.py) tests all eight
+membership cases and the 1,082 pairs. It selects the left side 892 times
+and the right side 190 times. The two opposite cells coincide in 388 cases.
+
 ## Registration
 
 Write L for the packet predicate, R for the recorded set and U for
