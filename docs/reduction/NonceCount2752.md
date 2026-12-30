@@ -933,3 +933,66 @@ gives a path from there with impossible successful postcondition. Peel the
 reached prefix from the successful run and apply halt_post to contradict
 that postcondition. Thus Match.prior still receives genuine success.
 Neither inactive columns nor failed signing paths require a boot witness.
+
+### Use the returned salt at the prior node
+
+Here is the issue with inferring Signing.Evidence from active cache
+membership alone. In the abstract staged interface take two places with
+distinct third addresses. Let owner return some unit at both, all
+other stages pass except the third at the second place. A pick of the
+first place can return. The second can have the very same successful
+leaf data and distinct labels, but no choice of salt or word witnesses
+a successful visit there. Indeed Stages.outcome returns inl third before
+looking at the owner. This example concerns the interface. It does not
+assert a particular table realizes the example in the physical image.
+
+Keep the digest panel available as the default. Allow a signing record
+to contain a selector, fixed before choosing secret halves or a completion,
+of type Option (Message → Salt). For a selector some f the payload at m
+looks up the row at (f m, (h (msg (f m) m)).toFin), then packs that row.
+Here h is the original ordinary hash. This changes only the sign field
+of the layer. In particular it makes no use of the secret halves, free
+labels, completion or current view. The unselected panel keeps its earlier
+proof under an explicit equation selector = none.
+
+For a matched row r and an actual trial w, use the following implication
+at a reached sign node with message m.
+
+    ∀ z, evalWithAnswerFn w.h (programs .sign (w.sk,m)) = some z →
+      w.kept (w.place m z) →
+      f m = Signer.IssueWire.wire.salt z ∧
+        (r.rows (issuedKey w m z)).bind (fun row => row.pack (issuedKey w m z)) = some z
+
+The second conjunct follows in particular from OutputRows, by from_result
+physicalBootGoal and Visit.result at the terminal buffer. For the first
+conjunct and the construction of the rows see below. Given the implication,
+use Active at IsSign, then message_eq at the returned salt (ask is msg)
+to identify the ordinary key with issuedKey. By grid.service, hd and
+Attached.layer this gives the real reply on the current view. Apply
+LogStep.sign_step and trialNext. There is no witness at a place other
+than the actual return.
+
+For a member fix its compiled input menu d before the payload override,
+its seed S, salt array, top pair, ordinary hash and domain. Form the
+relation of compatible returns at m using an actual trial w with the
+right point and kept = d.active. Require an attached gate with those
+data and arbitrary signing payload, Keeps, SaltAt, the message and salt
+domain inclusions, the actual top and a retained successful sign return.
+The relation ignores the choice of selector and ticket table. An actual
+active run belongs by runMatch, activeTop and lastKeeps. This construction
+avoids defining the selector by recursion on the service using it.
+
+Choose a salt per message from the relation, default zero on the empty
+fibre. Choose a TicketRow per issued key packing one compatible return,
+or none if no such row exists. It suffices to prove
+
+* any two compatible returns at one message have equal salt,
+* any two compatible returns at one issued key have equal bytes, and
+* each return admits a packing row at its key.
+
+For the first two conclusions compare each choice with the given return.
+For the last, one may use Visit.result with a local table for that return.
+The table need not work for any other return. Conversely any common
+selector and exact packing table satisfy the two equality tests and local
+packability. Thus these are exact consistency tests for this construction.
+They remain proof obligations until established on the physical supplier.
