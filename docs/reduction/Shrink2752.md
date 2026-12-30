@@ -764,3 +764,27 @@ cap without a separate reverse check at that cap.
 the complete range. [Cell12_16](../../src/Uniform2752FinalPProductCell12_16StepGClosed2752.lean)
 checks 252 date slices and 63 guard slices. The Closed namespace
 keeps the probe separate from the original four theorems.
+
+### The cap-six step without a sentinel bound
+
+The XOR borrow test in ShrinkCarry2752 permits all 144 bits. For a
+current panel P let X=P/2^576. Field i of X is pairLane at i+1.
+Take M with 48 copies of 2^144−2^68 in radix 2^144 and put
+
+    U = (X << 68) AND M.
+
+Write L for the 144-bit field reader. For i<48,
+
+    L(U,i) = (L(X,i) << 68) AND L(M,i) ≤ 2^68 L(X,i).
+
+At bit t<68 of the field the mask is zero. At 68≤t<144 both sides
+use bit 144i+t−68 of X and the same bit of M. At t≥144 both are
+zero. Only the low 68 zero bits of each mask field are needed and
+can be certified on Fin 48 once. Thus fits 144 48 U ap.2 implies
+all 48 original comparisons by fits_le. This deliberately undercounts
+a right side that would overflow after scaling. If fits fails, run
+the old 48 tests, giving an equivalent disjunction. No monotonicity
+or range premise on P is needed. Preserve the full weight, shift,
+support and top checks. For padding use the existing quickPair
+implication, since the older cell defines the identical pairLane.
+The older guard checks stay scalar on the 462 ranks.
