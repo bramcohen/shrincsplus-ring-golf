@@ -23152,6 +23152,8 @@ globs = [
   "Uniform2754RimArithmeticReducedPacked4",
   "Uniform2754RimArithmeticReducedPacked5",
   "Uniform2754RimArithmeticReducedStripeBook",
+  "Uniform2754RimArithmeticReducedTotalsEarly0",
+  "Uniform2754RimArithmeticReducedTotalsLate1",
   "Uniform2754RimArithmeticReplay",
   "Uniform2754RimArithmeticScale",
   "Uniform2754RimArithmeticScaleAdaptiveAll",

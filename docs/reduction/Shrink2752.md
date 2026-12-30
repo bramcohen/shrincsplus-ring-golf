@@ -2157,3 +2157,5 @@ implicit parameter. The saved steps may use rhs StripeLateNcJ in
 place of the literal because each public theorem still states exactly
 the old literal. The same proof save_eq therefore checks for every
 step, including transposed cuts. The two pilots are Early0 and Late1.
+
+Pilots Early0 and Late1 agree at all 88 prefix comparisons using integer arithmetic. The original public statements are unchanged. The modules occupy 25,140 bytes in place of 137,491. All 32 theorem reports pending.
