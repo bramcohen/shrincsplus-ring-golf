@@ -456,3 +456,11 @@ preserves both independent banks, the other frame words and
 the mutable caller data. The low START half of the active
 frame is unchanged, the high half advances exactly 32, and
 x26 either stays unchanged or becomes one.
+
+For the caller frame, every active frame j is at least 0x92000
+and strictly below 0xb2000. The list region starts at 0xc0000
+and ends before 0xff6000. None of these addresses overlap the
+caller words, either counter, or the saved return. Compose this
+with the single parent STEP update to retain Transfer and the
+pad equality at the first return to parent seek. The prefix
+budget is 103 + 6 + 18 = 127 ordinary and the original tip blocks.
