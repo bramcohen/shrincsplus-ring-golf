@@ -532,3 +532,28 @@ times the all-enabled mask. The sum of the scalar bounds,
 including the offset, below R suffices for all eight field
 reads. Otherwise revert to the exact scalar evaluator. This
 test is independent of the flag, even for arbitrary tables.
+
+### Unrolled output arithmetic
+
+The guarded flag representation took 3.71 seconds for the
+44 explicit-table checks after warmup. At t = 15, testing
+all eight complete prices alone against literals took 74.4 ms,
+testing the eight fee charges alone took 14.3 ms. The four
+separate column maxima took 6.06, 8.44, 9.37 and 1.09 ms.
+
+At exactly ten tariff inputs, and a shape of length eight,
+write the two direct prices as a,b and the remaining eight
+as v₀ through v₇. The first two column arguments are the
+maxima over v₀ through v₃ and over v₄,v₅ respectively.
+Take both folds from zero. The third and fourth are v₆,v₇.
+Use primitive natural addition, truncated subtraction and
+division in the same order for every ceiling. For a,b the
+donor numerator multiplies by alpha, weight and unit cubed,
+then divides by h. For each other donor multiply its shape
+entry by vᵢ and scale, dividing by prices. The fee is the
+ceiling of h times cost divided by weight times unit to
+the fourth. Expanding the two maps and zip at the stated
+lengths verifies these tuples without positivity assumptions.
+Keep the old evaluator for any other lengths. This may save
+ten list projections, three maps and a zip per call. Compare
+the full band, including the added pattern matches.
