@@ -20,7 +20,7 @@ set_option maxRecDepth 12000
 
 variable {sz : Sizes} {K V Ω : Type} {N : ℕ}
 
-private theorem placed_fixed (g : ReaderGateP sz K V) (q : Query) :
+theorem placed_fixed (g : ReaderGateP sz K V) (q : Query) :
     placeT g.fams g.Δ g.bg g.sk g.T q = g.T q := by
   unfold placeT
   cases e : deepAt g.Δ q with
@@ -94,6 +94,7 @@ theorem gridDestP_installed {D : Finset Query} (s : MachineState) (n : ℕ)
       (fun e : D => h e.val) (gridTape s h) (fun j => h j.val.val)) :=
   installed_grid s n _ hs k p
 
+#print axioms placed_fixed
 #print axioms gridDestP_fill
 #print axioms gridDestP_placed
 #print axioms gridDestP_installed
