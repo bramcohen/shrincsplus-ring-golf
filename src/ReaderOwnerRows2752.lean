@@ -53,8 +53,7 @@ theorem physicalJoin (A : Installed.Data h f s) (lo : 2 ≤ i) (hi : i < h.count
         ((A.rows (2*i)).evalPhys f) ((A.rows (2*i+1)).evalPhys f) := by
   rw [A.rows_eq lo (by omega),A.rows_eq (i := 2*i) (by omega) (by omega),
     A.rows_eq (i := 2*i+1) (by omega) (by omega)]
-  rw [Installed.Data.node.eq_def A i lo (by omega),dif_pos hi]
-  rfl
+  rw [Installed.Data.node.eq_def A i lo (by omega),dif_pos hi] <;> rfl
 
 theorem physicalLeaf (A : Installed.Data h f s) (lo : h.count ≤ i) (hi : i < 2*h.count)
     {o : Fin 64} (owner : i-h.count = o.val) (xs : List Label) (nd : xs.Nodup)

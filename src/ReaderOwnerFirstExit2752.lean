@@ -40,9 +40,7 @@ def basis : Basis D where
 
 def row := (R.basis input).isolated.row
 
-variable (one : ∀ q : Query, q.1 = 0 → q ∈ D)
-
-def facts (p : Place) (x : D → Ans) : OwnerFacts (R.row input) p x := by
+def facts (one : ∀ q : Query, q.1 = 0 → q ∈ D) (p : Place) (x : D → Ans) : OwnerFacts (R.row input) p x := by
   let B := R.basis input
   let hdr := header (p := p) (i := 0) (fun _ => one _ rfl)
   let sp := drawSplit (B.draws hdr x)
@@ -59,7 +57,7 @@ def facts (p : Place) (x : D → Ans) : OwnerFacts (R.row input) p x := by
   rw [B.draw_response hdr x v] at ready
   exact ready
 
-theorem firstExit (p : Place) (x : D → Ans) (v : J D p → Ans) :
+theorem firstExit (one : ∀ q : Query, q.1 = 0 → q ∈ D) (p : Place) (x : D → Ans) (v : J D p → Ans) :
     let F := R.facts input one p x
     ∀ h : ¬ F.short (F.sp.equiv v).1,
       exhausted (unitPolicy 0 F.carry).step (data 0).offers 14 ()

@@ -27,10 +27,9 @@ theorem tipHeader (left : Represents l x) (right : Represents r y) :
   have hr := right.parts
   have small : ((1280 : Word) ||| l.hi <<< (40 : ℕ)).toNat =
       1280 + l.hi.toNat * 2^40 := by
-    rw [addShift _ _ 40 (by decide) (by decide),
-      Nat.mod_eq_of_lt (show l.hi.toNat < 2^(64-40) by omega)]
-    rfl
-  rw [BitVec.or_comm,← BitVec.or_assoc,addShift _ _ 41 (by decide) (by omega),small]
+    rw [addShift 1280 l.hi 40 (by decide) (by decide),
+      Nat.mod_eq_of_lt (show l.hi.toNat < 2^(64-40) by omega)] <;> rfl
+  rw [BitVec.or_comm,← BitVec.or_assoc,addShift (1280 ||| l.hi <<< (40 : ℕ)) r.hi 41 (by decide) (by omega),small]
   omega
 
 theorem tipPosition (pos : (s.getMem 4320).toNat = Keys.pos p) (j : Fin 64) :
@@ -38,7 +37,7 @@ theorem tipPosition (pos : (s.getMem 4320).toNat = Keys.pos p) (j : Fin 64) :
       Keys.pos p + j.val * 2^48 := by
   have := Keys.pos_lt p
   have := j.isLt
-  rw [addShift _ _ 48 (by decide) (by omega),BitVec.toNat_ofNat,pos]
+  rw [addShift (s.getMem 4320) (BitVec.ofNat 64 j.val) 48 (by decide) (by omega),BitVec.toNat_ofNat,pos]
   omega
 
 theorem tipRead (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.pos p)
@@ -52,8 +51,7 @@ theorem tipRead (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.po
     simp only [eight,tipWords,tipHeader left right,tipPosition pos j,BitVec.toNat_zero,
       Atom.code,Wire.Root.packet,Wire.hi,Wire.lo,Wire.widen,position]
     omega
-  rw [queryOfEight _ _ _ eq,read]
-  rfl
+  rw [queryOfEight _ _ _ eq,read _] <;> rfl
 
 theorem mergeRead (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.pos p)
     (u v : Label) {H d i : ℕ} {h : Fin 5} {j : Fin 32}
@@ -69,8 +67,7 @@ theorem mergeRead (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.
     simp only [eight,joinWords,joinHeader,height,index,BitVec.toNat_ofNat,BitVec.toNat_zero,
       pos,Atom.code,Wire.upper,Wire.header,Wire.second,Wire.hi,Wire.lo,widen,position]
     omega
-  rw [joinValue,queryOfEight _ _ _ eq,read]
-  rfl
+  rw [joinValue,queryOfEight _ _ _ eq,read _] <;> rfl
 
 #print axioms tipHeader
 #print axioms tipPosition

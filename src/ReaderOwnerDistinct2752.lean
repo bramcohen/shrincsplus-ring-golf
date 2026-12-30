@@ -21,8 +21,8 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2400000
 
-open Alias29.U2752.Signer.Scan.Stores.Owner (Height capacity)
-open Alias29.U2752.Signer.Scan.Stores.Owner.LogRows (Installed caps rowCap childLayout)
+open Alias29.U2752.Signer.Scan.Stores.Owner (Height)
+open Alias29.U2752.Signer.Scan.Stores.Owner.LogRows (Installed childLayout)
 
 def ownerWidth : Height → Width
   | .four => .w16
@@ -31,20 +31,13 @@ def ownerWidth : Height → Width
 
 theorem tipCapacity (h : Height) {j : ℕ} (lo : h.count ≤ j) (hi : j < 2*h.count) :
     (childLayout h).cap j = rootCount (ownerWidth h) := by
-  change rowCap (caps h) 1 j = _
-  cases h
-  · change 16 ≤ j at lo
-    change j < 32 at hi
-    change rowCap [0,12250,2640,1250,616] 1 j = 616
-    simp only [rowCap] <;> split_ifs <;> omega
-  · change 32 ≤ j at lo
-    change j < 64 at hi
-    change rowCap [0,12250,2640,1250,162,274] 1 j = 274
-    simp only [rowCap] <;> split_ifs <;> omega
-  · change 64 ≤ j at lo
-    change j < 128 at hi
-    change rowCap [0,12250,2640,1250,162,77,211] 1 j = 211
-    simp only [rowCap] <;> split_ifs <;> omega
+  have table : ∀ u : Fin h.count,
+      (childLayout h).cap (h.count+u.val) = rootCount (ownerWidth h) := by
+    cases h <;> decide +kernel
+  have entry := table ⟨j-h.count,by omega⟩
+  change (childLayout h).cap (h.count+(j-h.count)) = _ at entry
+  rw [Nat.add_sub_of_le lo] at entry
+  exact entry
 
 variable {Q : Type} {p : Place} {f : Hash} {s : MachineState} {L : Inputs}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}

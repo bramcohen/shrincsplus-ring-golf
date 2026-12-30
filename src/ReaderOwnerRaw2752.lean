@@ -8,16 +8,10 @@ namespace Uniform2752.GiveUp.LogRows.Orders.OwnerModel.OwnerLayer
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (tipValue joinValue joinHeader)
-open Alias29.U2752.Signer.Scan.Stores.Menu (High)
 open Alias29.U2752.Signer.Scan.Stores.Owner (Height)
-open Alias29.U2752.Signer.Scan.Stores.Owner.Lazy (sameTag)
-open Alias29.U2752.Signer.Scan.Stores.Owner.LogRows (Installed childLayout rowTag selectByte)
-open Alias29.U2752.SignerLog (Keys)
+open Alias29.U2752.Signer.Scan.Stores.Owner.LogRows (Installed)
 open Alias29.Shortage (Ans)
 open Uniform2752.Digest (Place)
-open Uniform2754.Calls (halves)
-open Uniform2754.Calls.Wire (rootCount)
 open scoped Classical
 set_option autoImplicit false
 set_option maxRecDepth 24000
@@ -62,8 +56,7 @@ theorem Access.raw (a : Access p f s L e z)
   obtain ⟨tips,pl,pr⟩ := a.rows (h := h) l r
   refine ⟨tips,?_⟩
   rw [(fixedModel h L e).rawPhys_some z xs ys l r,
-    (a.data tips).root.rawPhys_some f xs ys pl pr]
-  rfl
+    (a.data tips).root.rawPhys_some f xs ys pl pr] <;> rfl
 
 theorem Access.root (a : Access p f s L e z)
     (good : ((fixedModel h L e).rootOf z).Good 0) (ok : ¬ (fixedModel h L e).ovfOf z) :

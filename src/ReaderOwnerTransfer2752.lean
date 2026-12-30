@@ -7,16 +7,10 @@ namespace Uniform2752.GiveUp.LogRows.Orders.OwnerModel.OwnerLayer
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (tipValue joinValue joinHeader)
-open Alias29.U2752.Signer.Scan.Stores.Menu (High)
 open Alias29.U2752.Signer.Scan.Stores.Owner (Height)
-open Alias29.U2752.Signer.Scan.Stores.Owner.Lazy (sameTag)
-open Alias29.U2752.Signer.Scan.Stores.Owner.LogRows (Installed childLayout rowTag selectByte)
-open Alias29.U2752.SignerLog (Keys)
+open Alias29.U2752.Signer.Scan.Stores.Owner.LogRows (Installed childLayout rowTag)
 open Alias29.Shortage (Ans)
 open Uniform2752.Digest (Place)
-open Uniform2754.Calls (halves)
-open Uniform2754.Calls.Wire (rootCount)
 open scoped Classical
 set_option autoImplicit false
 set_option maxRecDepth 24000
@@ -32,11 +26,11 @@ theorem coversJoin (left : Covers h L e z k (2*j)) (right : Covers h L e z k (2*
     Covers h L e z (k+1) j := by
   intro o lo hi
   by_cases cut : o.val < (2*j+1)*2^k
-  · apply left o _ cut
+  · refine left o ?_ cut
     rw [Nat.pow_succ] at lo
     convert lo using 1
     ring
-  · apply right o (by omega)
+  · refine right o (by omega) ?_
     rw [Nat.pow_succ] at hi
     convert hi using 1
     ring

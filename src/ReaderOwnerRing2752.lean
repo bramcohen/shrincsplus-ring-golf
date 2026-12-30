@@ -61,8 +61,7 @@ theorem ringQuery (pos : (s.getMem 4320).toNat = Keys.pos p)
     (t : tag.toNat = tagNat row site d n) :
     MenuChain.query (MenuMiss.header s) tag l r = (Atom.ring row site d n x y).query p := by
   apply queryOfEight
-  rw [ringEight _ _ left right,menuHeader pos,t]
-  rfl
+  rw [ringEight _ _ left right,menuHeader pos,t] <;> rfl
 
 theorem absorbRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.pos p)
     (left : Represents l x) (right : Represents r y) {tag : Word} {d : Fin 8} {n : Fin 5}

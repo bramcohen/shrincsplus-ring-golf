@@ -33,13 +33,11 @@ variable {p : Place} {f : Hash} {a : Atom → Ans} {s : MachineState} {L : Input
 
 theorem nonceByte (k e : ℕ) :
     MenuMiss.nonce s k e = Rom.byte s (2*k+e) := by
-  rw [MenuMiss.nonce,MenuMiss.table,MenuMiss.add,Nat.add_assoc]
-  rfl
+  rw [MenuMiss.nonce,MenuMiss.table,MenuMiss.add,Nat.add_assoc] <;> rfl
 
 theorem selectedByte (k e : ℕ) :
     selectByte s k e = Rom.byte s (2*k+e) := by
-  rw [selectByte,Nat.add_assoc]
-  rfl
+  rw [selectByte,Nat.add_assoc] <;> rfl
 
 theorem quarterRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Keys.pos p)
     (loads : LoadsAt s L) (o : Fin 64) {b e : ℕ} (hb : b < 2) (he : e < 2)

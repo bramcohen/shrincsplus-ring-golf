@@ -51,7 +51,7 @@ theorem unpackRep (a : Ans) : Represents (unpack a) (menuDec a) := by
     bv_shl_shr_toNat b 7 (by decide)
   have mid : (unpack a).mid.toNat = b.toNat % 2^57 + r%128 * 2^57 := by
     change (((b <<< (7:ℕ)) >>> (7:ℕ)) ||| (v <<< (57:ℕ))).toNat = _
-    rw [addShift _ _ 57 (by decide) (by rw [cut]; exact Nat.mod_lt _ (by decide)),cut,val] <;> rfl
+    rw [addShift ((b <<< (7:ℕ)) >>> (7:ℕ)) v 57 (by decide) (by rw [cut]; exact Nat.mod_lt _ (by decide)),cut,val] <;> rfl
   have high : (unpack a).hi.toNat = r/128 := by
     change (v >>> (7:ℕ)).toNat = _
     rw [BitVec.toNat_ushiftRight,val,Nat.shiftRight_eq_div_pow] <;> rfl
@@ -84,13 +84,13 @@ theorem word62 (l h : Word) :
     (l >>> (2:ℕ) ||| h <<< (62:ℕ)).toNat = l.toNat / 4 + h.toNat % 4 * 2^62 := by
   have lo : (l >>> (2:ℕ)).toNat = l.toNat / 4 := by
     rw [BitVec.toNat_ushiftRight,Nat.shiftRight_eq_div_pow] <;> rfl
-  rw [addShift _ _ 62 (by decide) (by rw [lo]; have := l.isLt; omega),lo] <;> rfl
+  rw [addShift (l >>> (2:ℕ)) h 62 (by decide) (by rw [lo]; have := l.isLt; omega),lo] <;> rfl
 
 theorem word63 (l h : Word) :
     (l >>> (1:ℕ) ||| h <<< (63:ℕ)).toNat = l.toNat / 2 + h.toNat % 2 * 2^63 := by
   have lo : (l >>> (1:ℕ)).toNat = l.toNat / 2 := by
     rw [BitVec.toNat_ushiftRight,Nat.shiftRight_eq_div_pow] <;> rfl
-  rw [addShift _ _ 63 (by decide) (by rw [lo]; have := l.isLt; omega),lo] <;> rfl
+  rw [addShift (l >>> (1:ℕ)) h 63 (by decide) (by rw [lo]; have := l.isLt; omega),lo] <;> rfl
 
 theorem ringEight (hdr tag : Word) {l r : Triple} {x y : Endpoint}
     (left : Represents l x) (right : Represents r y) :

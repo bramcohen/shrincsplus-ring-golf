@@ -79,8 +79,7 @@ theorem wipedTriple (kept : KeptCopy (wipe x) t) (q : Word)
   have last : (q+16).toNat = q.toNat+16 := by
     rw [BitVec.toNat_add,show (16 : Word).toNat = 16 from rfl,Nat.mod_eq_of_lt (by omega)]
   simp only [Represents,MenuChain.load,zero q lo (by omega),zero (q+8) (by omega) (by omega),
-    zero (q+16) (by omega) (by omega)]
-  rfl
+    zero (q+16) (by omega) (by omega)] <;> rfl
 
 theorem wipedLoads (kept : KeptCopy (wipe x) t) : LoadsAt t zeroInputs := by
   intro o b e hb he j hj
