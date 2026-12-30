@@ -56,3 +56,9 @@ continues to use Front.menuData with the right side's bounds.
 This comparison ends at tip append. To compare a complete search one
 must also connect the traversal induction to the two new starts and
 supply separate typed openings at a selected callback.
+
+The implementation retains Paired.fill for identical result pairs
+and adds Paired.fillAcross for distinct result pairs with equal roots.
+The two bounds are Payload.small and Payload.otherSmall. The mark
+bounds are the two conjuncts of Payload.marks. The right degree bound
+is stored directly as MenuData.degrees.
