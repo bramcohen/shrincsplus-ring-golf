@@ -13,7 +13,7 @@ set_option maxHeartbeats 1100000
 set_option maxRecDepth 10000
 
 variable {q : ℕ} (p : Tariff) (k : Fin 3) (t : Timeline) (r : Ticket)
-    (v : Fin q → Tape45 (Event.width k)) (c : Change) (labels : Fin 11 → Option (Fin q))
+    (v : Fin q → Donor.Tape45 (Event.width k)) (c : Change) (labels : Fin 11 → Option (Fin q))
     (x : p.History k t c) (z : Fin 11)
 
 theorem centers_eq :

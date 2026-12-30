@@ -18,7 +18,7 @@ P indexes observations and N indexes the optional declined arrival. -/
 structure Reads (p : Tariff) (k : Fin 3) (t : Timeline) (r : Ticket)
     (S : Finset (Fin q)) (c : Change) (x : p.History k t c) (I P N : Type) where
   fallback : Fin q
-  tape : I → Fin q → Tape45 (Event.width k)
+  tape : I → Fin q → Donor.Tape45 (Event.width k)
   labels : I → Fin 11 → Option (Fin q)
   naming : I → (z : Fin 11) → Naming q t c z
   point : P → Interval

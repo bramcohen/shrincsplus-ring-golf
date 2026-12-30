@@ -14,7 +14,7 @@ open Contacts Paths Cases Refresh Ordering
 open _root_.Alias29.Digest (Ticket)
 
 variable {q : ℕ} (p : Tariff) (k : Fin 3) (t : Timeline) (r : Ticket)
-    (v : Fin q → Tape45 (Event.width k)) (c : Change) (labels : Fin 11 → Option (Fin q))
+    (v : Fin q → Donor.Tape45 (Event.width k)) (c : Change) (labels : Fin 11 → Option (Fin q))
     (x : p.History k t c)
 
 abbrev localFills (t : Timeline) (c : Change) (z : Fin 11) :=

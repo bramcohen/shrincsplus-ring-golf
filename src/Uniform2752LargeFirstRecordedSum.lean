@@ -17,7 +17,7 @@ variable {L : Type} [Fintype L] (p : Tariff) (k : Fin 3) (q j : ℕ)
     (w : Weights k q L) (labels : L → Fin 11 → Option (Fin q))
     (x : p.History k t c) (N : Fin 11 → Miss)
 
-def nameSet (v : Fin q → Tape45 (Event.width k)) (l : L) :=
+def nameSet (v : Fin q → Donor.Tape45 (Event.width k)) (l : L) :=
   univ.filter fun y : (z : Fin 11) → Naming q t c z =>
     ∀ z, y z ∈ p.blockNames k t r v c (labels l) x z
 

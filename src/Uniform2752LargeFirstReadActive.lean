@@ -12,7 +12,7 @@ set_option maxRecDepth 10000
 variable {q : ℕ} (p : Tariff) (k : Fin 3) (t : Timeline) (r : Ticket)
     (S : Finset (Fin q)) (c : Change) (labels : Fin 11 → Option (Fin q))
     (x : p.History k t c) (y : (z : Fin 11) → Naming q t c z)
-    (fallback : Fin q) (v : Fin q → Tape45 (Event.width k))
+    (fallback : Fin q) (v : Fin q → Donor.Tape45 (Event.width k))
 
 def entering (z : Fin 11) (i : Fin (t.state z.castSucc).1.val) :=
   p.entryLabel k t r S c labels x y fallback ⟨z,i⟩

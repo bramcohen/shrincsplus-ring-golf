@@ -12,7 +12,7 @@ set_option maxRecDepth 10000
 variable {q : ℕ} (p : Tariff) (k : Fin 3) (t : Timeline) (r : Ticket)
     (S : Finset (Fin q)) (c : Change) (labels : Fin 11 → Option (Fin q))
     (x : p.History k t c) (y : (z : Fin 11) → Naming q t c z)
-    (fallback : Fin q) (v : Fin q → Tape45 (Event.width k))
+    (fallback : Fin q) (v : Fin q → Donor.Tape45 (Event.width k))
 
 def fixedLabel (i : Fixed c) := (labels i.1).getD fallback
 
@@ -40,7 +40,7 @@ theorem fixed_eq (i : Fixed c) :
 
 theorem entry_causal (i : Entries t)
     (labels' : Fin 11 → Option (Fin q)) (y' : (z : Fin 11) → Naming q t c z)
-    (v' : Fin q → Tape45 (Event.width k)) (ok' : p.Active k t r S c labels' x y' v')
+    (v' : Fin q → Donor.Tape45 (Event.width k)) (ok' : p.Active k t r S c labels' x y' v')
     (extra : ∀ a : Extras t c,
       (p.extraPoint k t r c x a).start < (p.entryPoint k t r c x i).start →
       extraLabel t c y a = extraLabel t c y' a)

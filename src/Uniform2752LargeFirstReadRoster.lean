@@ -42,7 +42,7 @@ theorem roster_prefix (labels' : Fin 11 → Option (Fin q))
       simp only [dif_pos h,earlier,ha,hb]
     simp only [dif_neg h]
 
-variable (v : Fin q → Tape45 (Event.width k))
+variable (v : Fin q → Donor.Tape45 (Event.width k))
 
 def actualSet (n : ℕ) :=
   univ.filter fun l => (bundle45 k v).pos l (4*n) = (Event.path k r).site (4*n)
