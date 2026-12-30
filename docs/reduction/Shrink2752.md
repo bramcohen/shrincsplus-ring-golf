@@ -1095,3 +1095,5 @@ of the address by four, preserving all other coordinates.
 [ShrinkCore2752](../../src/ShrinkCore2752.lean) establishes the core cut and exact scalar for arbitrary edge lists under the digit and shift bounds.
 
 [ShrinkConvolve2752](../../src/ShrinkConvolve2752.lean) preserves edgesAcc exactly, including the fallback for a scalar at or above the radix.
+
+[ShrinkDigit2752](../../src/ShrinkDigit2752.lean) uses only the next date’s well-formedness and the current metadata to establish the convolution hypotheses.

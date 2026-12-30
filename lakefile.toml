@@ -4677,6 +4677,7 @@ globs = [
   "ShrinkCut2752",
   "ShrinkCutCons2752",
   "ShrinkDepot2752",
+  "ShrinkDigit2752",
   "ShrinkEarlyReuse2752",
   "ShrinkEdgeSupport2752",
   "ShrinkExactRows2752",
