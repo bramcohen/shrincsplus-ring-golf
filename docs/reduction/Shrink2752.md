@@ -2294,3 +2294,5 @@ Pilot InteriorPacked and OverlapUnits. In separate namespaces compare
 the whole packedLookup and row functions by reduction and retain
 the kernel proofs on all public conclusions. For SmallBase the
 same argument preserves data, hence low at all indices.
+
+Both pilots round-tripped all 599 branch literals. The standalone decoder passed a repeated scale and literal example. Size 197,529 including 522 shared bytes, saving 399,546 from 597,075. Thirteen reports pending for the six original theorems and seven whole-function comparisons.
