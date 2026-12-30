@@ -996,3 +996,34 @@ The table need not work for any other return. Conversely any common
 selector and exact packing table satisfy the two equality tests and local
 packability. Thus these are exact consistency tests for this construction.
 They remain proof obligations until established on the physical supplier.
+
+### Local packability directly from a physical return
+
+No agreement lemma for saved slots is needed for a single return.
+For a Paid x with ReturnedOffer x v t, a terminal state T reached
+from x.entry with successful halt, and a path from x.entry to x.t,
+let z be the output bytes of T. For every ticket q with q.1 equal
+to the salt decoded from z there exists a row with row.pack q = some z.
+
+Indeed the path to x.t followed by ReturnedOffer.arrived reaches t.
+Apply from_offer to get the decoded salt x.r. Use ReturnedOffer.keptHead
+to obtain r, the retained head, front, launch and held facts. The
+missing root quotient hypothesis of KeptHead.buffer is Paid.rootWords.
+This gives r.payload = some z. Form a row with profile profileIndex r.a,
+siblings r.o and all fields copied from r.reads, restricting the saved
+function to saved slots. TicketRow.Sources is reflexive apart from
+q.1.val = r.reads.salt. That equation follows by the decoded salt and
+Paid.salt_eq since collect takes the value of CapIssue.salt. Apply
+Sources.result with reflexive saved equality and the buffer identity.
+
+For arbitrary w,m,z with a successful signing evaluation and a successful
+top pair, run from_result physicalBootGoal. Use topAgreement.returned and
+arrivedBank. Follow the bankOffer induction with the goal replaced by
+existence of a packing row at issuedKey w m z. The zero-fuel case
+contradicts liveness. Skips and failed payments advance by live_cut
+and zero_banked just as before. At a return the path to x.t is the
+prefix extended by the dispatch step. The preceding lemma applies
+with q.1 definitionally the salt of z. This proves Packable for every
+compatible relation independently of the supplier consistency tests.
+The existential row is local. Only the earlier choice theorem installs
+one common table, after proving agreement.
