@@ -1475,3 +1475,5 @@ the front.
 [SourceFlagOrder2752](../../src/SourceFlagOrder2752.lean) proves both the nonnegative weighted comparison and the comparison of differences, using the same three-block index type on both sides.
 
 [SourceAxisOrder2752](../../src/SourceAxisOrder2752.lean) specializes the two run comparisons to an individual axis coefficient, giving plain_le and split_le for both flags.
+
+[SourceRoundOrder2752](../../src/SourceRoundOrder2752.lean) proves minimality of upward rounding and compares rounded finalCost and splitPrice even with different denominators.
