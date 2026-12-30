@@ -4561,6 +4561,7 @@ globs = [
   "SignLogCapIssueLayerOk2752",
   "SignLogCapIssueSearchLoop2752",
   "SignLogCapIssueOwnerLoop2752",
+  "SignLogCapIssueRefused2752",
   "SignLogCapIssueLaunch2752",
   "SignLogCapIssueLayer2752",
   "SignLogCapIssueSalt2752",
