@@ -3229,6 +3229,7 @@ globs = [
   "HT3LiveThirdSeekStep",
   "HT3LiveThirdStoredParent",
   "HT3LiveThirdStoredStart",
+  "HT3LiveTip520HeaderClean",
   "HT3LiveTipHashSeg",
   "HT3LiveTipHeapKeep",
   "HT3LiveTipJoinedRecord",
