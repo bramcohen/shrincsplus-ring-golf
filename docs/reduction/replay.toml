@@ -254,6 +254,12 @@ note = "DeepFinal.md"
 needs = ["Boost"]
 lines = ["45 114961936", "99a8bed1ddc2cc5e4c68e8559d7111d612ff74d9fea196ad3d2b2a80fde23c4a f7eae39c6c3c10473ff8d3d6f143600ae3a8ea93353756c679bf6b27c37b9a06 114961936 816 205"]
 
+[heavy_review]
+note = "HeavyReview2752.md"
+needs = ["Boost"]
+line_count = 4
+sha256 = "0c289935da83ffb639e71f0d1fcec1467b57a27cabcd82219387abdcd0670cb5"
+
 [deep_final_tables]
 note = "DeepFinal.md"
 lines = ["Matched 45 direct rows and 1128 terminal entries", "Matched final generations through degree 45 at heights 2 to 9"]
