@@ -97,3 +97,33 @@ sums together. At each positive step multiply the old sum by B and
 add exactly the new palette row. At N=1 there is no quadratic row.
 At N=2 the first quadratic row has exponent zero. These two cases
 initialize the induction for N≥2.
+
+For Lean use the weighted sum of arrivalPoly as a single polynomial
+in the radix. Evaluate using arrivalEval and the identity for
+combined. Apply readEval once using the evaluation at one, then
+distribute the coefficient through the two finite sums and use
+arrivalRead for each original window. This argument uses one
+symbolic polynomial, two finite-sum identities and no reduction
+of powers at a particular load.
+
+## Substitution in the column evaluator
+
+For any test function on columns, expanding a column list gives
+two finite sums, first over total arrivals and then over early
+arrivals. A summand is the corresponding arrival digit times the
+test function on the normalized key. The admissibility test uses
+only k, x and total arrivals. The key uses neither z nor tz.
+Consequently these two sums distribute over any finite weighted
+sum of digit vectors at the same young state. Apply this identity
+first over z and then over tz. Substitute the grouped read theorem
+for the digit vector. The result agrees with the weighted sum of
+all original regularColumns lists, even if the summed digit is
+larger than the bound for an individual input. This proof needs
+two interchanges of finite sums and no concrete state enumeration.
+
+Finally specialize to perColumn. For k+x+y≤q and z≤N each input
+satisfies inRange, so regularRest is empty. The original regular_value
+identity converts each summand to ordinaryPrice. Thus one grouped
+evaluation suffices for that entire family of ordinary states and
+an arbitrary continuation. This uses one symbolic inRange check,
+independent of the number of entries.

@@ -77,7 +77,7 @@ def check(q, upper):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("q", type=int, choices=range(6, 15))
+    parser.add_argument("q", type=int, choices=range(6, 16))
     parser.add_argument("--bills", type=Path, default=here / "Uniform2754WorkerThreeWalkBill2752.py")
     args = parser.parse_args()
     check(args.q, read(args.bills))
