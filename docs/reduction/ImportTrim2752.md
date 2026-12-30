@@ -380,3 +380,12 @@ source size of an object once per consumer losing it. To reprice
 the plan, replace source_bytes by the measured original object
 size for the same revision, multiply by loads_avoided and sum.
 This omits changes in the size of the edited modules themselves.
+
+The Git audit and the replay from cached owner observations yielded
+byte-identical prices.tsv files, SHA256
+`11734aa9a3682aea345efa657694edfed13cd19d601b86056dd4e5fc5be38847`.
+The 38 edits change 5,875 closures. The leading contributions are
+Alias29AdaptivePrices (3,492 avoided loads), NetFinish (5,722),
+and Uniform2754OrdinaryHistoryPremiumExit (3,466). They account
+for 82,352,700 aggregate source bytes together. These figures
+assume one rebuild of every route module on the pinned revision.
