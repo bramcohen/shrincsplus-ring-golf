@@ -1936,3 +1936,44 @@ A successful exit must separately exclude a veto to use the order.
 
 ReaderInstalledWin2752 transcribes reversePlay and winOfStatus.
 Verification pending.
+
+## 45. A finite sequence of physical owner callbacks suffices
+
+Fix the masked hash h, tree l, carry c and response f. For a step
+from s through callback input u to return t and index x, record
+
+* a prefix s to u of cost i, with pad and slots unchanged,
+* positive slots, observed carry c and h (query u) = f x,
+* a callback prefix from u to t costing at most 12265 and its Done.
+
+Call this OwnerEvent h l c f s u t x i. Define OwnerSequence h l c f
+on state, noncallback cost and index list by two constructors.
+A selected event (x10 equal to one, Typed t) gives s, i, [x].
+A resumed event with a sequence at t, b, xs gives s, i+b, x::xs.
+
+```lean
+theorem OwnerSequence.ordered : Ordered h l c f (OwnerSequence h l c f)
+theorem OwnerSequence.fits (seq : OwnerSequence h l c f s b xs) :
+    xs.length ≤ slots s
+theorem OwnerSequence.wins (seq : OwnerSequence h l c f s b xs)
+    (small : pad s < 14) : Wins c f xs s
+```
+
+At selection Done.selected_iff proves no veto. Resume has x10 equal
+to 0x2000, so comparison with each exit leaves just status zero.
+Thus the safety implication is vacuous on resume, the typed implication
+is vacuous there too, and a selected step cannot resume. The two cases
+give Ordered with remaining costs zero and b respectively. For fits,
+apply debit to the singleton list using positive slots and add the
+inductive tail bound. For wins, at selection use §44 directly. On
+resume the refusal word remains below 14. Indeed if drawn but unscreened,
+the contrary would force status four. Otherwise the pad is unchanged.
+Apply induction at the return and §44 at the input, transporting through
+Done.pad and the unchanged pad of the initial prefix.
+
+Consequently, using the owner start and response in WinningOrder, a
+prefix of length n to s with pad s = 0, slots s ≤ 1150000, n+b ≤
+700000000, followed by such a sequence suffices. Use fits and
+first_pass_room for the bound and wins at zero for the test. This
+argument requires the real sequence ending in a typed selection. It
+does not infer a first-pass win from an arbitrary successful signature.
