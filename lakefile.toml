@@ -5448,6 +5448,7 @@ globs = [
   "SourceColumns2752",
   "SourceContentProof2752",
   "SourceContraction2752",
+  "SourceDeletion2752",
   "SourceDirectRow2752",
   "SourceEntryTriangle2752",
   "SourceFeeGrid2752",
