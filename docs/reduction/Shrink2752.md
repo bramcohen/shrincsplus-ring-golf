@@ -1545,3 +1545,51 @@ tree proof. Generation alone does not validate a numerical leaf.
 [ShrinkTrimSlice2752](../../src/ShrinkTrimSlice2752.lean) supplies cells_append, panel_cons and panel_nil. The first six independent cells use [the last three rows of 500](../../src/ShrinkTrimB500At32Slice2752.lean).
 
 The remaining 83 modules complete the default layout. Two generations matched byte for byte. A second parser recovered all 286 row indices and the exact multiset of 4590 required cells from the Lean statements. The 84 modules include 1546 axiom reports. With Panel, Panels, Slice and Interface they cost 387,346 bytes. Replacing the 1435-byte Completed34 by this interface changes the conditional estimate to 143,990,868 bytes. This projection still assumes compatible substitutions for shared dependencies. The kernel checks are pending.
+
+### Degree 28 consumer with the degree 34 tables
+
+ChainRimAccepted uses only the second projection of completed34.
+Keep the degree 34 tables, ranks and coverage exactly as they are.
+For this consumer we can shrink the domain on which output agreement
+is required. This does not supply MixedUpper.
+
+For any M ≤ n, T,U and charged support R, prove
+
+    Adaptive.needs M T U → c+h ≤ M →
+      Adaptive.run n 179 R T c h = Adaptive.run n 179 R U c h.
+
+Inspect the piece at f ≤ h and i ≤ c+f. Its multiplier uses full n,
+unchanged on the two sides. The only varying factor is message at
+i,h−f. Since i+(h−f) ≤ c+h ≤ M, message_radius at M applies.
+Sum over i, f and R. In fact M ≤ n is unnecessary for this equality.
+
+Take M=28, n=34. On each active sorted cut v require the direct
+late answer to agree with Cap.lookup 3 34 Early34.grid v only when
+i+j+loss v ≤ 28. This suffices for needs 28 (Cap.later 34)
+(Cap.lookup 3 34 Early34.grid). Indeed the direct ready theorem
+and the corresponding coverage give the value at i,j by table_ok
+since the degree 34 hypothesis follows. Cap.block_congr and trim_eq
+identify its input using only indices r+s ≤ i+j. Compose with the
+restricted check at this pair. No calls outside this radius need
+the proposed lookup equality.
+
+For (c,h) in leftToCheck 28 we have c < 6 and c+h ≤ 28. Apply
+Cap.numerator_eq 34 and the run equality above to the charged
+early list. The two plain_eq results use the symmetry of Cap.later
+and of the sorted grid. Apply table_ok to the direct early ready
+certificate and coverage. Only here use agreement of its answer
+with out34 at (c,h). Multiplication by (1020·32400²)^(78−34)
+and agrees28 give the required numerator. Finally fillD2 supplies
+all c < 6 and c+h ≤ 28. By priceEq the resulting identity gives
+finalPrice, and mixAgree extends it to every net of length k when
+c+k ≤ 28. For a row, active labels and their complement sum to
+the number of owners, which is bounded by 28. Rewriting the row
+sum in bestIff therefore yields the same accept implication.
+
+The eight late counts are 435, 406, 378, 378, 351, 351, 325, 325.
+The early list has 134 entries by left_card. Of the original 4590
+cells this leaves 3083. Over the same 2714 jobs, summing
+max(0,h+1−s) with the actual per-job offsets gives 14,293,686
+iterations on the original domains and 7,728,756 on the restricted
+ones. This counts summands before sharing. It says nothing about
+time per summand or the fixed cost of pass.
