@@ -2582,3 +2582,5 @@ Keep the weight histograms and both original tests. Each replacement
 pair has a separate bridge comparing both complete lists by rfl.
 
 OneData → OneMade pilot saves 77,003 bytes. SHA256 `bc64b2b8720b5cf4f2bcceb018a30ef633da42362574702d744d692ba347d862`. The added inputs already occur in OneStep and One.
+
+ScaleStage → ScaleBuilt saves 76,688 bytes and ScaleTwo → ScaleDuo saves 37,120 including all eight guard reports. SHA256 `5519f562b6d63d3b075af17ef6118a98838219a7f3debfe0af0ba9ef98d587f1` and `3cf385a2ada5bbc8353efd3eaa7653bf0b04146c1abb08458aa7f81b172884f2`. Redirect the ScaleTwo import in ScaleBuilt as well.
