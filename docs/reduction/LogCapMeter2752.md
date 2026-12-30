@@ -44,3 +44,18 @@ same scan, partner, insert and frame preservation lemmas.
 Prove the two products at successive fuels by ring and use
 linear arithmetic for each simulation weakening. Only specialize
 the sum after bounding the child lengths by capacities.
+
+## The list phase
+
+Use the turns induction in Top2752ScanUseTight. The total is
+11 + 8d(d+1) + (21c+74)c + 8c + 10, including filter and entry.
+The exact cycle invariant holds on all straight branches because
+each step there costs one cycle. On a fresh turn pair_idx returns
+the same 43+k and 190+k relation as pair_any. Reuse consumes no
+block. The fresh turn appends one output pointer and consumes one
+block. Inductively the block count is at most the output length
+increase. As in Top2752ScanJoinTight, the prefix and the list
+phase together cost at most 2c blocks. Keep the complete frame
+postcondition and Completed in the combined proof. Use separate
+modules for the turns and join inductions with the capacity
+argument confined to the latter.
