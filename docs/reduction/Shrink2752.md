@@ -981,3 +981,5 @@ dense bank. Apply checkStepFast_to_checkStep with bank equality rfl,
 the rank inverse and shared_metadata. This proof never reduces
 the dense bank. It has no dependency on the old public subtree
 proofs, which remain available in the original modules.
+
+[ShrinkTrie2752](../../src/ShrinkTrie2752.lean) checks only present subtrees. The isolated hit_value theorem used propext and Quot.sound.
