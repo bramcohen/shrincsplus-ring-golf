@@ -899,3 +899,8 @@ follows from Paid.salt_eq, and the root equality is definitional by
 Paid.across. This gives TicketRow.Sources and hence the NumericRows
 conclusion. The physical lookup and saved-slot comparison still have to
 come from the exposed menu.
+
+ReaderInstalledRoute2752 builds the table and ReaderInstalledLookup2752
+proves Routed.numeric for it. The lookup may depend on the frozen menu
+and ticket. Projected still requires a saved-slot comparison and the
+listed non-routing values. Queue verification is pending.
