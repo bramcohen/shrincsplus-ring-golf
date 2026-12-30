@@ -2307,6 +2307,7 @@ globs = [
   "HT3LaunchCallerDescend",
   "HT3LaunchCompare2752",
   "HT3LaunchCompareStack",
+  "HT3LaunchCompared256Stack",
   "HT3LaunchCompared256State",
   "HT3LaunchComparedState",
   "HT3LaunchContinuedSignerCycleLimit",
