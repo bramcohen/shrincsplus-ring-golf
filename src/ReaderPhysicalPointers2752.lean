@@ -1,3 +1,4 @@
+import SignLogA5ColdMenu2752
 import ReaderPhysicalAgreement2752
 import SignLogRetainedOwnerIndex2752
 
@@ -74,10 +75,11 @@ def ownerHalf (p : Place) (s : MachineState) (R : ℕ) (i : Fin 2) :=
   let pair := Lower.children s ptr
   if i.val = 0 then pair.1 else pair.2
 
-theorem OwnerView.halfPointer (view : OwnerView x A c L s)
+theorem OwnerView.halfRecord (view : OwnerView x A c L s)
     (size : (height x.p).count = h.count) (o : Fin h.count) (i : Fin 2) :
     ∃ k : Fin 25, halfSlot o i k ∈ L ∧
-      ownerHalf x.p s o.val i = addrOf (halfSlot o i k) := by
+      ownerHalf x.p s o.val i = addrOf (halfSlot o i k) ∧
+      ∃ n < tipLimit h, k.val = (s.getByte (w (0xffb400+(2*n+i.val)))).toNat := by
   have count : (routeHeight (profile x.p)).count = h.count := by
     rw [routeHeight_eq,size]
   have pow := (routeFacts (profile x.p)).2.1.symm.trans count
@@ -85,7 +87,7 @@ theorem OwnerView.halfPointer (view : OwnerView x A c L s)
   rw [← pow] at lt
   have atTip := (view.allPairs count lt (Nat.zero_le _)).choose lt (Nat.zero_le _)
   rw [ownerIndex,Nat.sub_zero,pow_zero,Nat.div_one,pow] at atTip
-  obtain ⟨t,_,_,_,B,N,_,field,_,_,_,_,kids,_,_,_,_,query⟩ :=
+  obtain ⟨t,_,_,_,B,N,entry,field,_,_,_,_,kids,_,_,bound,high,query⟩ :=
     view.origins.tipRead (j := h.count+o.val) view.lane.layout (by omega) (by omega) atTip
   let F := baseAt (h.count+o.val)
   let g := OwnerMenu.args t F B N
@@ -98,7 +100,23 @@ theorem OwnerView.halfPointer (view : OwnerView x A c L s)
   obtain ⟨u,k,hu,mem,ptr,_⟩ := query.live i
   have eq : u = o := Fin.ext (hu.trans own)
   subst u
-  refine ⟨k,mem,?_⟩
+  have valid : Stores.Cached.Valid g := entry.valid
+  have ix : k.val = (t.getByte (g.table i.val)).toNat := by
+    have atCell := congrArg BitVec.toNat ptr
+    change (Stores.Cached.ptr g t i.val).toNat = _ at atCell
+    rw [Stores.Cached.ptr,valid.half_nat i.isLt,own,Cache.address] at atCell
+    simp only [halfSlot] at atCell
+    omega
+  have address : g.table i.val = w (0xffb400+(2*N+i.val)) := by
+    have hn := entry.count
+    have off : g.off.toNat = 32*N := small (by omega)
+    apply BitVec.eq_of_toNat_eq
+    rw [valid.table_nat i.isLt,off,small (by omega)]
+    omega
+  have ix' : k.val = (s.getByte (w (0xffb400+(2*N+i.val)))).toNat := by
+    rw [← address,(commonHalf high valid i.isLt).1]
+    exact ix
+  refine ⟨k,mem,?_,N,bound,ix'⟩
   dsimp only [ownerHalf]
   rw [kids]
   by_cases e : i.val = 0
@@ -112,6 +130,14 @@ theorem OwnerView.halfPointer (view : OwnerView x A c L s)
       exact ptr
     exact ptr'
 
+theorem OwnerView.halfPointer (view : OwnerView x A c L s)
+    (size : (height x.p).count = h.count) (o : Fin h.count) (i : Fin 2) :
+    ∃ k : Fin 25, halfSlot o i k ∈ L ∧
+      ownerHalf x.p s o.val i = addrOf (halfSlot o i k) := by
+  obtain ⟨k,mem,ptr,_⟩ := view.halfRecord size o i
+  exact ⟨k,mem,ptr⟩
+
+#print axioms OwnerView.halfRecord
 #print axioms PairAt.choose
 #print axioms OwnerView.allPairs
 #print axioms OwnerView.halfPointer

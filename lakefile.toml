@@ -4325,6 +4325,7 @@ globs = [
   "ReaderPhysicalPointers2752",
   "ReaderPhysicalChoice2752",
   "ReaderPhysicalChildren2752",
+  "ReaderPhysicalWidths2752",
   "ReaderPhysicalFills2752",
   "ReaderPhysicalLocal2752",
   "ReaderPhysicalReplay2752",
