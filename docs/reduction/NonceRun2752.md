@@ -1060,3 +1060,20 @@ suffices for every event implying this comparison after overwrite.
 Opposite-site labels are fixed in this calculation only when their
 two coordinates are untouched. There is no conditioning on earlier
 tests or on membership in the success set.
+
+### Finite pre-column formula
+
+Take the base reference rawRef, key zero, upperOperand and the
+base release rule. A snapshot menu uses u.packet, upperOperand
+and this release. For each classified physical cell q take the
+ordinary finite entry from u.reference at (u.moved q).val. This
+formula reads the pre-placement table at a finite permuted address.
+It suffices even if every other ordinary entry changes. Indeed step
+and bank put q inside D, so extending the ordinary table preserves
+that entry. By the definition of Chain.finite and placed_value this
+is u.placed at q, and for q equal to the schedule's kth true packet
+with k below total it is the distinguished word by all_placed.
+Apply recover, then replace u.raw by the base coefficient table.
+This proves UpperRows for the supplied row menus. No stability
+condition on the mixed query list is required. Transport to the
+last table remains the existing upperTransport argument.
