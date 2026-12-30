@@ -112,6 +112,7 @@ def main(repo, out):
     seen = {}
     names = []
     tabs = []
+    chgs = []
     for e, j, p in cases:
         key = (e, j)
         if key not in seen:
@@ -120,10 +121,15 @@ def main(repo, out):
             assert len(vs) == 36
             lines.append("def %s : List (List Nat) := %s" % (seen[key], lst(lst(map(str, v)) for v in vs)))
             lines.append("def tab_%d_%d : List (Nat × Nat × Nat) × List (List Nat) := %s" % (e, j, R.lean_tables([tuple(v) for v in vs])))
+            ch = F.P.rates(16, 21, e, j, False, cover_price=F.price).slots
+            assert len(ch) == 44 and all(len(r) == 8 for r in ch)
+            lines.append("def chg_%d_%d : List (List (Nat × Nat)) := %s" % (e, j, lst(lst("(%d, %d)" % (x.fee, x.maximum) for x in r) for r in ch)))
         names.append(seen[key])
         tabs.append("tab_%d_%d" % key)
+        chgs.append("chg_%d_%d" % key)
     lines += ["", "def sels : List (List (List Nat)) := " + lst(names), "",
               "def tabs : List (List (Nat × Nat × Nat) × List (List Nat)) := " + lst(tabs), "",
+              "def chgs : List (List (List (Nat × Nat))) := " + lst(chgs), "",
               "end Uniform2752InteriorBandSel0210", ""]
     Path(out).write_text("\n".join(lines))
 

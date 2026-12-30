@@ -160,4 +160,21 @@ def certT (c : Bool × Nat × Nat) (sel : List (List Nat)) (T : Uniform2752Inter
     sel.getD t Uniform2752InteriorBandRates.zero10 ==
       Uniform2752InteriorBandRates.zmax ((Uniform2752InteriorBandRates.perT RK PK (inputsM c) T sel t).map (·.1))
 
+/-- The charge rows of band `n`. -/
+def chgAt (n : Nat) : List (List (Nat × Nat)) := Uniform2752InteriorBandSel0210.chgs.getD n []
+
+/-- One slot of the combined check: its vector (slots below 36) and its charge row,
+from one evaluation of the slot. -/
+def slotOK (c : Bool × Nat × Nat) (sel : List (List Nat)) (T : Uniform2752InteriorBandRates.Tables)
+    (C : List (List (Nat × Nat))) (t : Nat) : Bool :=
+  let r := Uniform2752InteriorBandRates.perT RK PK (inputsM c) T sel t
+  (if t < 36 then sel.getD t Uniform2752InteriorBandRates.zero10 == Uniform2752InteriorBandRates.zmax (r.map (·.1))
+    else true) && C.getD t [] == r.map (·.2)
+
+/-- The combined check of a band: tables, 36 vectors and 44 charge rows. -/
+def certTC (c : Bool × Nat × Nat) (sel : List (List Nat)) (T : Uniform2752InteriorBandRates.Tables)
+    (C : List (List (Nat × Nat))) : Bool :=
+  Uniform2752InteriorBandRates.bandTables (inputsL c) sel == T && sel.length == 36 && C.length == 44 &&
+    (List.range 44).all (slotOK c sel T C)
+
 end Uniform2752InteriorBandShardCert0210
