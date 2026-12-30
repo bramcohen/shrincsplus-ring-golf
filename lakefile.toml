@@ -3389,6 +3389,7 @@ globs = [
   "HT3WalkIncomingLeftInList",
   "HT3WalkIncomingRightInList",
   "HT3WalkInitialHalfIndexed",
+  "HT3WalkJoinDescending",
   "HT3WalkJoinLeftPtr",
   "HT3WalkJoinPending",
   "HT3WalkJoinRightPtr",
