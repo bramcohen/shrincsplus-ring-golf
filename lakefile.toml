@@ -3413,6 +3413,7 @@ globs = [
   "HT3WalkSourceLeftSlot",
   "HT3WalkSourceRightSlot",
   "HT3WalkSourceTipNonce",
+  "HT3WalkTipCallerMiddle",
   "HT3WalkTipNonce",
   "HT3Workspace2752",
   "HT3WorkspaceFirst",
