@@ -657,3 +657,9 @@ large symbolic tree proof by comparing the two leaves for each of
 the 64 residues per chunk, and composing those proofs at each if
 using congruence. Applying the resulting equality at base k + slot
 gives lookup equality without a slot bound. Read uses unchanged tags.
+
+Seven ClosedTables selector modules total 6,548 bytes. Each proves
+the original bounded pairs_eq and a pairs_zero above the bound.
+[Center](../../src/Uniform2754RimArithmeticDefCenterClosed2752.lean)
+also checks the two projections. This variant replaces the seven V
+files emitted by --tables when individual pair names are unused.
