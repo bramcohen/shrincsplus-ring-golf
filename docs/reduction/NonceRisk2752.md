@@ -326,3 +326,8 @@ and domain size.
 [NonceExposure](../../src/Uniform2752NonceExposure.lean) gives the
 prefix cancellation and clipped tail from conditional means with
 bounded changes, including the scaled square budget.
+
+[NonceCompare](../../src/Uniform2752NonceCompare.lean) combines two
+preimage tests per label, one occupancy test per label and one clipped
+tail. firstComparison converts a distinct-input estimate to the rational
+argument of goodMap.
