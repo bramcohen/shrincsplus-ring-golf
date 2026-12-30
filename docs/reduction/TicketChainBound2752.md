@@ -50,15 +50,20 @@ The construction below eliminates both bottlenecks:
   queried by upper `.split` levels. Across all 26 loads $q = 3 \dots 28$ (on the
   reachable count-key set), the entire calculation stores **79,246 non-trivial
   `Vector Nat (D + 1)` polynomials** and executes **376,868 linear pushes** plus
-  **9,679 slice convolutions** ($< 1\text{ minute}$ of GMP arithmetic,
-  $< 500\text{ MB}$ RSS) with **`+0.000000 µG` loss** (`Regime A`), plus a
-  4-line closed-form exit-band convolution variant (`Regime B`, `+16.13 µG` out
-  of `~119 µG` common-fee room) and an aligned `.split`-block variant
-  (`Regime C`, `74,247` stored polynomials, `+0.27 µG` on $q \le 16$).
+  **9,679 slice convolutions** (`~6–8 minutes` for one Regime A pass across all
+  26 loads in single-threaded pure Python `PyLong` arithmetic, `< 500 MB` RSS,
+  `> 70x` under the `10 h` time gate) with **`+0.000000 µG` loss** (`Regime A`),
+  plus a 4-line closed-form exit-band convolution variant (`Regime B`,
+  `+16.13 µG` out of `~119 µG` common-fee room) and an aligned `.split`-block
+  variant (`Regime C`, `74,247` stored polynomials, `+0.27 µG` on $q \le 16$).
 
-Reproduce all exact-integer dominance and no-carry checks from the repository root:
+Reproduce all exact-integer dominance, no-carry, and Section 4 `commonPairRowP`
+table checks from the repository root (`--table` reproduces the 26-load µG table
+alone in `~5 minutes`; the full 4-regime exact-integer + unpacked cross-check
+across `q = 3..28` runs in `~25–30 minutes`):
 
 ```sh
+python3 -I -B docs/reduction/scripts/TicketChainBound2752.py --table
 python3 -I -B docs/reduction/scripts/TicketChainBound2752.py
 ```
 
@@ -392,14 +397,19 @@ On `(a worker branch, ed99052caddac5db06858018c60733c5d045462c)`,
 from its `.sup` filter and maximized over all `MenuDP.allowed q (x.1.val, x.2) ∧ x.2 ≠ ∅`.
 Because `floor_due(q, z, d, 6) > floor_due(q, z, d, 10)`, including those four
 unreachable keys inflates `commonPairRowP intPrices` by `+0.042668 µG`
-(`1016.613217 µG` vs `1016.570548 µG`), nudging the unfiltered `intPrices` above
-`pairCap` (`1016.573717 µG`) by `+0.039500 µG` across nine loads
-($q \in \{15, 16, 17, 18, 19, 20, 22, 25, 28\}$, peak $+0.017282\text{ µG}$ at
-$q = 18$). Adding `x.1.val ≤ 5 ∨ 10 ≤ x.1.val` to `zMax`'s filter preserves
-`backRow_le_zMax` (since `limitOf q h ∉ {6, 7, 8, 9}`) and reduces
-`commonPairRowP intPrices` — and **`Regime A: cut_sq64`** (`+0.000000 µG` loss) —
-to **`1016.570548 µG ≤ 1016.573717 µG = pairCap`**, strictly below `pairCap t`
-on **every individual load $q = 3 \dots 28$**.
+(`1016.613217 µG` vs `1016.570548 µG`), pushing the unfiltered `intPrices` above
+`pairCap` (`1016.573717 µG`) on nine loads
+($q \in \{15, 16, 17, 18, 19, 20, 22, 25, 28\}$): the nine positive per-load
+excesses sum to **`+0.040814 µG`** unrounded (**`+0.040812 µG`** from the
+6-decimal rounded table rows; peak `$+0.017282\text{ µG}$` at $q = 18$),
+partially offset by `-0.001315 µG` (`-0.001312 µG` rounded) of slack across the
+other 17 loads for a **net** 26-load difference of **`+0.039500 µG`**. Adding
+`x.1.val ≤ 5 ∨ 10 ≤ x.1.val` to `zMax`'s filter preserves `backRow_le_zMax`
+(since `limitOf q h ∉ {6, 7, 8, 9}`) and reduces `commonPairRowP intPrices` —
+and **`Regime A: cut_sq64`** (`+0.000000 µG` loss) — to
+**`1016.570548 µG ≤ 1016.573717 µG = pairCap`**, strictly below `pairCap t`
+on **every individual load $q = 3 \dots 28$** (reproduced directly by
+`python3 -I -B docs/reduction/scripts/TicketChainBound2752.py --table`).
 
 The table below reports both `intPrices` definitions (`reachable zMax`, where
 `Regime A` matches `intPrices (reach)` to all 6 decimal places and stays strictly
@@ -472,7 +482,7 @@ counts from [TicketChainBound2752.py](scripts/TicketChainBound2752.py):
 |---|---:|---:|---|
 | **Size** | `32 MiB` | **`0 bytes`** of `(h, k)` or `(n, s, j)` certificate tables in `.lean` source; `< 50 KB` total code across 3 parametric modules | `> 600x` under |
 | **Memory** | `24 GiB` | At most $h / g \le 7$ rolling registers + queried outputs of one pass live at once (`< 50 MB` per pass, `< 500 MB` peak RSS) | `> 40x` under |
-| **Time** | `10 h` | **449** passes (`151,803` reachable `(h, k)` states), **79,246** non-trivial stored `Vector Nat (D + 1)` polynomials ($1{,}380\times$ fewer objects than $1.1 \times 10^8$ `(n, s, j)` terms), **376,868** single-limb scalar-shift pushes + **9,679** slice convolutions ($< 900$ rear 3D, $\sim 8{,}800$ tiny front 2D) $\implies$ **`< 1 minute` GMP CPU time** | `> 300x` under |
+| **Time** | `10 h` | **449** passes (`151,803` reachable `(h, k)` states), **79,246** non-trivial stored `Vector Nat (D + 1)` polynomials ($1{,}380\times$ fewer objects than $1.1 \times 10^8$ `(n, s, j)` terms), **376,868** single-limb scalar-shift pushes + **9,679** slice convolutions ($< 900$ rear 3D, $\sim 8{,}800$ tiny front 2D) $\implies$ **`~6–8 minutes`** for one Regime A pass across all 26 loads in single-threaded CPython `PyLong` (`< 0.2 s`/load on $q \le 12$, `~35–45 s`/load on $q = 25 \dots 28$; faster in Lean's GMP `mpn_mul`) | `> 70x` under |
 
 ---
 
