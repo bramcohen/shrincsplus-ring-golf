@@ -732,3 +732,5 @@ allows y>0. At j=1 alone one would miss 110 requests per load.
 The classes contribute 121, 891, 891, 891 distinct (r,y,z,ty,tz)
 tuples per load. Use the larger key list to populate a shared cache.
 The corresponding address range is [0,21296), allowing holes.
+
+[ShrinkLoad2752](../../src/ShrinkLoad2752.lean) constructs the seven rows and proves recover_address. Standalone axioms were propext, Classical.choice, Quot.sound. A diagnostic checked 469,392 coefficients across all six loads against the original poly. At q=21 the new triangle loop took 262 ms, and the same loop with the old computation and all comparisons took 4,270 ms. These are evaluator timings only.
