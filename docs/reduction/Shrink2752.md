@@ -1422,3 +1422,5 @@ This separates verification of the numerical interface from the
 composition of the 516 certificates. The comparison using old
 ready is an audit and cannot be used to claim independent closure
 of the old numerical interface.
+
+Route 500 covers 184 jobs. Its 26 additional archived files (16,753,280 bytes) become 71,581 bytes plus 1,949 bytes for the full root. The separate comparison is 1,027 bytes. The new modules request 238 axiom reports.
