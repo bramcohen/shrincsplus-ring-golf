@@ -2057,3 +2057,5 @@ The first pilots are 900 and 503. An independent integer reconstruction
 matched all 16,904 and 14,552 nonzero endpoints respectively.
 
 The two pilots at 900 and 503 retain all 610 kernel checks. Combined size 231,517 plus the shared 840-byte producer, down 511,737 bytes. The standalone producer also combined swapped cuts and canceled a zero coefficient correctly. Each audit prints order_ok, routes_ok, sameRoutes and original. Each deployment prints order_ok and routes_ok. All reports await the queue.
+
+Two complete runs for 900 503 502 501 513 512 523 500 511 produced byte-identical Lean trees. Manifest SHA256 `965a057446a738714df992a63e03c45fdaa990a8ab55f71c6c69db4a37467a85`. All nine source hashes matched the inventory. The 2,714 lists matched every one of 109,148 endpoints. Redirect AdaptiveSupport imports to AdaptiveCompact with the same numeric suffix and unchanged length. Preserve the job import edits from the scale pass. Net saving 1,731,873 from 2,666,787 bytes including the shared 840 bytes. Fourteen additional reports pending.
