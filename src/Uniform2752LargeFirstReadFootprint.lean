@@ -12,11 +12,13 @@ set_option autoImplicit false
 set_option maxHeartbeats 1200000
 
 def apart (w : Path) (v : ℕ × ℕ) :=
-  distant w v.1 v.2 ∧ v.2 ≠ Rank.arrivalSite w v.1
+  distant w v.1 v.2 ∧ v.2 ≠ Rank.arrivalSite w v.1 ∧
+    ∃ a g, placed w a g v.2 ∧ a+g = v.1 ∧ g ≤ 9
 
 theorem apart_tip (w : Path) (s i x : ℕ) (age : i ≤ 7) (bound : x ≤ 2^i) :
     apart w (tipKey w s (i,x)) := by
-  refine ⟨?_,Rank.apart_X w s i x age bound⟩
+  refine ⟨?_,Rank.apart_X w s i x age bound,
+    s,i+2,placed_marker w s i x bound,by change s+(i+2) = s+2+i; omega,by omega⟩
   change distant w (s+2+i) (markerSite w s i x)
   rw [show s+2+i = s+(i+2) by omega]
   exact placed_distant w s _ _ (placed_marker w s i x bound) (by omega)
@@ -28,11 +30,13 @@ theorem pick_apart {w : Path} {s j : ℕ} {T : Terms} {m : Pick}
   rcases mem_insert.mp hm with rfl|hm
   · rw [pickSites,mem_singleton] at hv
     subst v
-    exact ⟨placed_distant w s 0 _ (placed_D w s) (by decide),Rank.apart_D w s⟩
+    exact ⟨placed_distant w s 0 _ (placed_D w s) (by decide),Rank.apart_D w s,
+      s,0,placed_D w s,rfl,by decide⟩
   rcases mem_insert.mp hm with rfl|hm
   · rw [pickSites,mem_singleton] at hv
     subst v
-    exact ⟨placed_distant w s 1 _ (placed_O w s) (by decide),Rank.apart_O w s⟩
+    exact ⟨placed_distant w s 1 _ (placed_O w s) (by decide),Rank.apart_O w s,
+      s,1,placed_O w s,rfl,by decide⟩
   split at hm
   · simp at hm
   split at hm
