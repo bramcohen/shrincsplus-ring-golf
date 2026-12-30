@@ -664,3 +664,11 @@ and independent extra dates over a supported set.
 [HistoryTailCell](../../src/Uniform2752InteriorHistoryTailCell.lean)
 extracts divisibility from tailExact, proves the compressed ratio
 and locates each admitted nonzero coefficient in tailCell.
+
+[HistoryNear](../../src/Uniform2752InteriorHistoryNear.lean)
+computes the prefix and endpoint probabilities after orientation,
+and the corresponding units of the denominator 128.
+
+[HistoryMix](../../src/Uniform2752InteriorHistoryMix.lean)
+identifies the three rational age sums with the integer numerators
+used by FirstTerms.exact_mix.

@@ -7485,6 +7485,8 @@ globs = [
   "Uniform2752InteriorHistoryIntervals",
   "Uniform2752InteriorHistoryLinks",
   "Uniform2752InteriorHistoryMatch",
+  "Uniform2752InteriorHistoryMix",
+  "Uniform2752InteriorHistoryNear",
   "Uniform2752InteriorHistoryOrder",
   "Uniform2752InteriorHistoryPairs",
   "Uniform2752InteriorHistoryPayment",
