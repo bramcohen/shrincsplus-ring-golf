@@ -1,5 +1,10 @@
 # Terminal prices in both high regions
 
+> **Walk update.** The two degree regions and the menu calculation are
+> unchanged. The corrected Walk ceilings for loads 13–19 sum to
+> 32.736001004 µG.
+> See [Refined Walk bills](Uniform2754WorkerThreeWalkBill2752.md).
+
 **Paper result, unrefereed.** Use the [midpoint source](https://github.com/bramcohen/shrincsplus-ring-golf/tree/fdc99f47ca9718e98513ea275d9c1398b76ca52f/src)
 and the book, menu, terminal and weight identifications of
 [Walk](Uniform2754WorkerThreeWalk.md) §1. The table bounds
