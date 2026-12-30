@@ -12,16 +12,6 @@ set_option maxHeartbeats 1800000
 variable {l : Layer} {I : Inputs} {H : Heap} {s : MachineState} {h : Hash}
   {Offer : Heap → MachineState → Prop} {Inv : Heap → Ledger → Prop} {L : Ledger}
 
-def FrameDet (l : Layer) (I : Inputs) (h : Hash) (Offer : Heap → MachineState → Prop)
-    (Inv : Heap → Ledger → Prop) (c : Config) (s : MachineState) : Prop :=
-  let u := succ l I h c
-  lex3 (rank l) u c ∧
-    ∃ t k, RealS l I Offer Inv u t ∧
-      Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
-      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k (queries l I h c) ∧
-      StepFrame h s t (queries l I h c) (u.L.steps - c.L.steps) ∧
-      k + c.L.steps ≤ u.L.steps
-
 def FrameRules (l : Layer) (I : Inputs) (h : Hash) (Offer : Heap → MachineState → Prop)
     (Inv : Heap → Ledger → Prop) : Prop :=
   ∀ c s, RealS l I Offer Inv c s → c.phase ≠ .stopped → FrameDet l I h Offer Inv c s

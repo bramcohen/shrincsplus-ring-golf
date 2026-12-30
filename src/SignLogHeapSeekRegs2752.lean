@@ -1,3 +1,4 @@
+import SignLogHeapStepFrame2752
 import SignLogHeapRuleSeek2752
 
 /-!
@@ -123,8 +124,8 @@ private theorem join_regs (a : Here l I H s) (pc : s.pc = loc (seekPC l) 6)
 #print axioms join_regs
 
 /-- Phase rule 1 with the row registers. -/
-theorem seek_rule_regs_head (at0 : AtSeek l I H s) :
-    ∃ t, Plain l s t (seekSteps l H) ∧ HeadFrame s t ∧ SeekEnd l I H t (seekCase l H) ∧
+theorem seek_rule_regs_frame (at0 : AtSeek l I H s) :
+    ∃ t, Plain l s t (seekSteps l H) ∧ Traverse.SearchKeep s t ∧ SeekEnd l I H t (seekCase l H) ∧
       (seekCase l H = .row → RowRegs H t) := by
   have a := at0.here
   have c4 := count_ge l
@@ -142,9 +143,9 @@ theorem seek_rule_regs_head (at0 : AtSeek l I H s) :
     rw [e1]
     by_cases cur : H.top.cur ≠ 0
     · simp only [if_pos cur,if_pos r] at pu eu ⊢
-      exact ⟨u,pl.trans pu,HeadFrame.of_mem (mem.trans kp.mem),eu.1,fun _ => eu.2⟩
+      exact ⟨u,pl.trans pu,Traverse.SearchKeep.of_mem (mem.trans kp.mem),eu.1,fun _ => eu.2⟩
     · simp only [if_neg cur,if_pos r] at pu eu ⊢
-      exact ⟨u,pl.trans pu,HeadFrame.of_mem (mem.trans kp.mem),eu,fun h => absurd h (by decide)⟩
+      exact ⟨u,pl.trans pu,Traverse.SearchKeep.of_mem (mem.trans kp.mem),eu,fun h => absurd h (by decide)⟩
   have rt : TopSeek.root s = false := by
     cases e : TopSeek.root s
     · rfl
@@ -158,7 +159,7 @@ theorem seek_rule_regs_head (at0 : AtSeek l I H s) :
     have e1 : seekCase l H = .full := by rw [seekCase,if_neg r,if_pos f]
     unfold seekSteps
     rw [e1]
-    refine ⟨_,pl.trans (full_plain next),HeadFrame.of_mem kp.mem,⟨?_,rfl⟩,fun h => absurd h (by decide)⟩
+    refine ⟨_,pl.trans (full_plain next),Traverse.SearchKeep.of_mem kp.mem,⟨?_,rfl⟩,fun h => absurd h (by decide)⟩
     exact at1.real.congr rfl (keeps_pc _ _)
   have ft : TopSeek.full s = false := by
     cases e : TopSeek.full s
@@ -171,7 +172,7 @@ theorem seek_rule_regs_head (at0 : AtSeek l I H s) :
     have e1 : seekCase l H = .tip := by rw [seekCase,if_neg r,if_neg f,if_pos tp]
     unfold seekSteps
     rw [e1]
-    exact ⟨t,pl,HeadFrame.of_mem kp.mem,⟨at1.real,next,at1.frame⟩,fun h => absurd h (by decide)⟩
+    exact ⟨t,pl,Traverse.SearchKeep.of_mem kp.mem,⟨at1.real,next,at1.frame⟩,fun h => absurd h (by decide)⟩
   have tt : TopSeek.tip s = false := by
     cases e : TopSeek.tip s
     · rfl
@@ -185,9 +186,17 @@ theorem seek_rule_regs_head (at0 : AtSeek l I H s) :
   rw [e1]
   by_cases cur : H.top.cur ≠ 0
   · simp only [if_pos cur,if_neg r] at pu eu ⊢
-    exact ⟨u,pl.trans pu,HeadFrame.of_mem (mem.trans kp.mem),eu.1,fun _ => eu.2⟩
+    exact ⟨u,pl.trans pu,Traverse.SearchKeep.of_mem (mem.trans kp.mem),eu.1,fun _ => eu.2⟩
   · simp only [if_neg cur,if_neg r] at pu eu ⊢
-    exact ⟨u,pl.trans pu,HeadFrame.of_mem (mem.trans kp.mem),eu,fun h => absurd h (by decide)⟩
+    exact ⟨u,pl.trans pu,Traverse.SearchKeep.of_mem (mem.trans kp.mem),eu,fun h => absurd h (by decide)⟩
+
+theorem seek_rule_regs_head (at0 : AtSeek l I H s) :
+    ∃ t, Plain l s t (seekSteps l H) ∧ HeadFrame s t ∧ SeekEnd l I H t (seekCase l H) ∧
+      (seekCase l H = .row → RowRegs H t) := by
+  obtain ⟨t,pl,mem,out⟩ := seek_rule_regs_frame at0
+  exact ⟨t,pl,mem.1,out⟩
+
+#print axioms seek_rule_regs_frame
 
 theorem seek_rule_regs (at0 : AtSeek l I H s) :
     ∃ t, Plain l s t (seekSteps l H) ∧ SeekEnd l I H t (seekCase l H) ∧

@@ -203,6 +203,35 @@ theorem det_of {c : Config}
   subst e; subst q
   exact ⟨lt,t,k,⟨r,x⟩,p,tr,b⟩
 
+def FrameDet (l : Layer) (I : Inputs) (h : Hash) (Offer : Heap → MachineState → Prop)
+    (Inv : Heap → Ledger → Prop) (c : Config) (s : MachineState) : Prop :=
+  let u := succ l I h c
+  lex3 (rank l) u c ∧
+    ∃ t k, RealS l I Offer Inv u t ∧
+      Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k (queries l I h c) ∧
+      StepFrame h s t (queries l I h c) (u.L.steps - c.L.steps) ∧
+      k + c.L.steps ≤ u.L.steps
+
+theorem FrameDet.head {c : Config} (a : FrameDet l I h Offer Inv c s) :
+    HeadDet l I h Offer Inv c s := by
+  obtain ⟨lt,t,k,r,p,q,f,b⟩ := a
+  exact ⟨lt,t,k,r,p,q,f.1,b⟩
+
+#print axioms FrameDet.head
+
+theorem plain_det_of {c : Config}
+    (w : ∃ c' t k qs, c' = succ l I h c ∧ qs = queries l I h c ∧ lex3 (rank l) c' c ∧
+      Real l I Offer Inv c' t ∧ AtRootOffer Offer c' t ∧
+      Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k qs ∧
+      StepFrame h s t qs k ∧ k + c.L.steps ≤ c'.L.steps) : FrameDet l I h Offer Inv c s := by
+  obtain ⟨c',t,k,qs,e,q,lt,r,x,p,tr,hf,b⟩ := w
+  subst e; subst q
+  exact ⟨lt,t,k,⟨r,x⟩,p,tr,hf.weaken (by omega),b⟩
+
+#print axioms plain_det_of
+
 theorem head_det_of {c : Config}
     (w : ∃ c' t k qs, c' = succ l I h c ∧ qs = queries l I h c ∧ lex3 (rank l) c' c ∧
       Real l I Offer Inv c' t ∧ AtRootOffer Offer c' t ∧
@@ -213,11 +242,13 @@ theorem head_det_of {c : Config}
   subst e; subst q
   exact ⟨lt,t,k,⟨r,x⟩,p,tr,hf,b⟩
 
-theorem det_seek_step_head (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none)
+theorem det_seek_step_frame (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none)
     (B : Books l Inv) :
-    HeadDet l I h Offer Inv ⟨H,.seek,L⟩ s := by
-  obtain ⟨t,pl,hf,fin,rr⟩ := seek_rule_regs_head at0
+    FrameDet l I h Offer Inv ⟨H,.seek,L⟩ s := by
+  obtain ⟨t,pl,hf,fin,rr⟩ := seek_rule_regs_frame at0
   obtain ⟨pre,trace⟩ := pl.quiet.sound h
+  have keptFrame := hf
+  have paid := StepFrame.ordinary h (pl).steps keptFrame.1 keptFrame.2
   have le := seekSteps_le l H
   have hs : seekSteps l H + L.steps ≤ (L.add head).steps := by
     rw [Ledger.steps_add]; simp only [head,Ledger.steps,fixedCost]; omega
@@ -225,18 +256,25 @@ theorem det_seek_step_head (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l 
   generalize hc : seekCase l H = cs at fin rr
   cases cs with
   | full =>
-    exact head_det_of ⟨⟨H,.stopped,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,lex3_snd rfl (by simp [rank,weight]),
-      ⟨.inl fin,B.seekInv H L inv,trivial⟩,(fun _ e => absurd e (full_ne hc)),pre,trace,hf,hs⟩
+    exact plain_det_of ⟨⟨H,.stopped,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,lex3_snd rfl (by simp [rank,weight]),
+      ⟨.inl fin,B.seekInv H L inv,trivial⟩,(fun _ e => absurd e (full_ne hc)),pre,trace,paid,hs⟩
   | tip =>
-    exact head_det_of ⟨⟨H,.tip,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,lex3_snd rfl (by simp [rank,weight]),
-      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc⟩,B.seekInv H L inv,sh⟩,(by intro e; cases e),pre,trace,hf,hs⟩
+    exact plain_det_of ⟨⟨H,.tip,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,lex3_snd rfl (by simp [rank,weight]),
+      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc⟩,B.seekInv H L inv,sh⟩,(by intro e; cases e),pre,trace,paid,hs⟩
   | row =>
-    exact head_det_of ⟨⟨H,.row,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,lex3_snd rfl (by simp [rank,weight]),
-      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc,rr rfl⟩,B.seekInv H L inv,sh⟩,(by intro e; cases e),pre,trace,hf,hs⟩
+    exact plain_det_of ⟨⟨H,.row,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,lex3_snd rfl (by simp [rank,weight]),
+      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc,rr rfl⟩,B.seekInv H L inv,sh⟩,(by intro e; cases e),pre,trace,paid,hs⟩
   | descend =>
-    refine head_det_of ⟨⟨H.descend,.seek,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,?_,
-      ⟨fin,B.descendInv H L inv,sh.descend (descend_facts hc).1 (descend_facts hc).2⟩,(by intro e; cases e),pre,trace,hf,hs⟩
+    refine plain_det_of ⟨⟨H.descend,.seek,L.add head⟩,t,_,[],(by rw [succ_seek]; unfold seekNext; rw [hc]),rfl,?_,
+      ⟨fin,B.descendInv H L inv,sh.descend (descend_facts hc).1 (descend_facts hc).2⟩,(by intro e; cases e),pre,trace,paid,hs⟩
     exact lex3_thd (remaining_descend (l := l) (H := H)) rfl (descend_active act.1 act.2)
+
+theorem det_seek_step_head (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none)
+    (B : Books l Inv) :
+    HeadDet l I h Offer Inv ⟨H,.seek,L⟩ s :=
+  FrameDet.head (det_seek_step_frame at0 inv sh B)
+
+#print axioms det_seek_step_frame
 
 theorem det_match_step_head (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l H none)
     (B : Books l Inv) :
@@ -335,12 +373,12 @@ theorem det_tip_step_head
     have cost' : k ≤ Signer.Scan.Attached.Route.LowerCall.Tip.drawSteps l + (7 * H.top.recs.length + 30) := cost
     rw [Ledger.steps_add]; simp only [body,Ledger.steps,fixedCost]; omega
 
-theorem det_row_step_head
+theorem det_row_step_frame
     (advInv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook (H.rowEnd - H.curIdx l))))
     (hitInv : ∀ H L i, Inv H L → i < H.rowEnd - H.curIdx l →
       Inv (H.cursored ((recAddr l H.other (H.curIdx l + i + 1)).truncate 32)) (L.add (rowBook (i + 1))))
     (re : Real l I Offer Inv ⟨H,.row,L⟩ s) (deep : 2 ≤ H.active) :
-    HeadDet l I h Offer Inv ⟨H,.row,L⟩ s := by
+    FrameDet l I h Offer Inv ⟨H,.row,L⟩ s := by
   obtain ⟨⟨here,pc,hc,rr⟩,inv,sh⟩ := re
   change Shape l H none at sh
   have hA := here.active
@@ -370,16 +408,18 @@ theorem det_row_step_head
   have a : RowAt l I H s c := by
     refine ⟨here,pc,deep,join,by omega,rr.drawn,rr.partner,rr.step,rr.side,?_,dr,cle,cpr,bd⟩
     rw [rr.cursor,ce',ze_trunc _ (by rw [rec_toNat ho cC]; omega)]
-  obtain ⟨t,k,pl,hf,out⟩ := a.run_det_head
+  obtain ⟨t,k,pl,hf,out⟩ := a.run_det_frame
   obtain ⟨pre,trace⟩ := pl.quiet.sound h
+  have keptFrame := hf
+  have paid := StepFrame.ordinary h (pl).steps keptFrame.1 keptFrame.2
   have entry : RowEntry H none H.active := .inl ⟨rfl,rfl⟩
   rcases out with ⟨at1,hk,hne⟩ | ⟨i,hi,hlo,heq,m,hk⟩
   · have sh' : Shape l H.advanced none :=
       sh.advance entry (by omega) join mk (restate_next _ _ _)
         (by unfold Heap.advanced; rw [restate_self]; rfl) (by unfold Heap.advanced; rw [restate_self])
-    refine head_det_of ⟨⟨H.advanced,.seek,L.add (rowBook (H.rowEnd - c))⟩,t,k,[],
+    refine plain_det_of ⟨⟨H.advanced,.seek,L.add (rowBook (H.rowEnd - c))⟩,t,k,[],
       (by rw [succ_row,if_pos deep,ci]; unfold rowNext
-          rw [(firstHit_none _ _).2 (fun j hj => by simpa using hne j hj)]),rfl,?_,⟨at1,?_,sh'⟩,(by intro e; cases e),pre,trace,hf,?_⟩
+          rw [(firstHit_none _ _).2 (fun j hj => by simpa using hne j hj)]),rfl,?_,⟨at1,?_,sh'⟩,(by intro e; cases e),pre,trace,paid,?_⟩
     · have := remaining_advanced (l := l) (H := H) hA.1 join bd
       exact lex3_fst (show remaining l H.advanced < remaining l H by omega)
     · have := advInv H L inv; rwa [ci] at this
@@ -390,21 +430,31 @@ theorem det_row_step_head
         (by unfold Heap.cursored; rw [restate_self]; rfl) (c := c + i + 1) (by omega)
         (by change c + i + 1 ≤ H.rowEnd; omega)
         (by unfold Heap.cursored; rw [restate_self]; rfl) (rec_trunc_ne ho capO)
-    refine head_det_of ⟨⟨H.cursored ((recAddr l H.other (c + i + 1)).truncate 32),
+    refine plain_det_of ⟨⟨H.cursored ((recAddr l H.other (c + i + 1)).truncate 32),
       .matched (H.hitLeft (c + i)) (H.hitRight (c + i)),L.add (rowBook (i + 1))⟩,t,k,[],
       (by rw [succ_row,if_pos deep,ci]; unfold rowNext
           rw [(firstHit_some _ _ _).2 ⟨hi,fun j hj => by simpa using hlo j hj,by simpa using heq⟩]),rfl,?_,
-      ⟨m,?_,sh'⟩,(by intro e; cases e),pre,trace,hf,?_⟩
+      ⟨m,?_,sh'⟩,(by intro e; cases e),pre,trace,paid,?_⟩
     · exact lex3_snd (remaining_cursored (l := l) H _) (by simp [rank,weight])
     · have := hitInv H L i inv (by rw [ci]; exact hi); rwa [ci] at this
     · rw [Ledger.steps_add]; simp only [rowBook,Ledger.steps,fixedCost]; omega
 
-theorem det_resume_step_head
+theorem det_row_step_head
+    (advInv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook (H.rowEnd - H.curIdx l))))
+    (hitInv : ∀ H L i, Inv H L → i < H.rowEnd - H.curIdx l →
+      Inv (H.cursored ((recAddr l H.other (H.curIdx l + i + 1)).truncate 32)) (L.add (rowBook (i + 1))))
+    (re : Real l I Offer Inv ⟨H,.row,L⟩ s) (deep : 2 ≤ H.active) :
+    HeadDet l I h Offer Inv ⟨H,.row,L⟩ s :=
+  FrameDet.head (det_row_step_frame advInv hitInv re deep)
+
+#print axioms det_row_step_frame
+
+theorem det_resume_step_frame
     (advInv : ∀ H L, Inv H L → Inv H.popped.advanced (L.add (rowBook H.popped.rowEnd)))
     (hitInv : ∀ H L i, Inv H L → i < H.popped.rowEnd →
       Inv (H.popped.cursored ((recAddr l H.popped.other (i + 1)).truncate 32)) (L.add (rowBook (i + 1))))
     (re : Real l I Offer Inv ⟨H,.resume n,L⟩ s) (d4 : 4 ≤ H.active) :
-    HeadDet l I h Offer Inv ⟨H,.resume n,L⟩ s := by
+    FrameDet l I h Offer Inv ⟨H,.resume n,L⟩ s := by
   obtain ⟨at0,inv,sh⟩ := re
   change AtResume l I H s n at at0
   change Shape l H (some n) at sh
@@ -415,22 +465,24 @@ theorem det_resume_step_head
   have ja : H.active / 2 < count l / 2 := by omega
   have mk : H.made (some n) (H.active / 2) := .inr ⟨rfl,rfl⟩
   have entry : RowEntry H (some n) (H.active / 2) := .inr ⟨rfl,two,rfl⟩
-  obtain ⟨u,pl0,pop,a⟩ := resume_row_head at0 sh d4
+  obtain ⟨u,pl0,pop,a⟩ := resume_row_frame at0 sh d4
   have bd := a.bound
   have pr := a.partners
   have ho := a.other_lt
   have rmO : (H.popped.frame H.popped.other).recs.length ≤ capacity l H.popped.other :=
     a.here.real.room _ (by unfold Heap.other; change 2 ≤ 2 * (H.active / 2) + _; omega) ho
-  obtain ⟨t,k,pl,hf,out⟩ := a.run_det_head
+  obtain ⟨t,k,pl,hf,out⟩ := a.run_det_frame
   obtain ⟨pre,trace⟩ := (pl0.trans pl).quiet.sound h
+  have keptFrame := pop.trans hf
+  have paid := StepFrame.ordinary h (pl0.trans pl).steps keptFrame.1 keptFrame.2
   rcases out with ⟨at1,hk,hne⟩ | ⟨i,hi,hlo,heq,m,hk⟩
   · have sh' : Shape l H.popped.advanced none :=
       sh.advance entry a1 ja mk (popped_next _ _ _)
         (by unfold Heap.advanced; rw [popped_self]; rfl) (by unfold Heap.advanced; rw [popped_self])
-    refine head_det_of ⟨⟨H.popped.advanced,.seek,L.add (rowBook H.popped.rowEnd)⟩,t,6 + k,[],
+    refine plain_det_of ⟨⟨H.popped.advanced,.seek,L.add (rowBook H.popped.rowEnd)⟩,t,6 + k,[],
       (by rw [succ_resume,if_pos d4]; unfold rowNext
           rw [(firstHit_none _ _).2 (fun j hj => by simpa using hne j hj)]; rfl),rfl,?_,
-      ⟨at1,advInv H L inv,sh'⟩,(by intro e; cases e),pre,trace,pop.trans hf,?_⟩
+      ⟨at1,advInv H L inv,sh'⟩,(by intro e; cases e),pre,trace,paid,?_⟩
     · have := remaining_advanced (l := l) (H := H.popped) a1 ja bd
       rw [remaining_popped] at this
       exact lex3_fst (show remaining l H.popped.advanced < remaining l H by omega)
@@ -442,11 +494,11 @@ theorem det_resume_step_head
         (by unfold Heap.cursored; rw [popped_self]; rfl) (c := 0 + i + 1) (by omega)
         (by change 0 + i + 1 ≤ H.popped.rowEnd; omega)
         (by unfold Heap.cursored; rw [popped_self]; rfl) (rec_trunc_ne ho capO)
-    refine head_det_of ⟨⟨H.popped.cursored ((recAddr l H.popped.other (0 + i + 1)).truncate 32),
+    refine plain_det_of ⟨⟨H.popped.cursored ((recAddr l H.popped.other (0 + i + 1)).truncate 32),
       .matched (H.popped.hitLeft (0 + i)) (H.popped.hitRight (0 + i)),L.add (rowBook (i + 1))⟩,
       t,6 + k,[],
       (by rw [succ_resume,if_pos d4]; unfold rowNext
-          rw [(firstHit_some _ _ _).2 ⟨hi,fun j hj => by simpa using hlo j hj,by simpa using heq⟩]),rfl,?_,⟨m,?_,sh'⟩,(by intro e; cases e),pre,trace,pop.trans hf,?_⟩
+          rw [(firstHit_some _ _ _).2 ⟨hi,fun j hj => by simpa using hlo j hj,by simpa using heq⟩]),rfl,?_,⟨m,?_,sh'⟩,(by intro e; cases e),pre,trace,paid,?_⟩
     · refine lex3_snd ?_ (by simp [rank,weight])
       change remaining l (H.popped.cursored _) = remaining l H
       rw [remaining_cursored,remaining_popped]
@@ -454,12 +506,22 @@ theorem det_resume_step_head
       rw [e]; exact hitInv H L i inv (by omega)
     · rw [Ledger.steps_add]; simp only [rowBook,Ledger.steps,fixedCost]; omega
 
-theorem det_root_row_step_head
+theorem det_resume_step_head
+    (advInv : ∀ H L, Inv H L → Inv H.popped.advanced (L.add (rowBook H.popped.rowEnd)))
+    (hitInv : ∀ H L i, Inv H L → i < H.popped.rowEnd →
+      Inv (H.popped.cursored ((recAddr l H.popped.other (i + 1)).truncate 32)) (L.add (rowBook (i + 1))))
+    (re : Real l I Offer Inv ⟨H,.resume n,L⟩ s) (d4 : 4 ≤ H.active) :
+    HeadDet l I h Offer Inv ⟨H,.resume n,L⟩ s :=
+  FrameDet.head (det_resume_step_frame advInv hitInv re d4)
+
+#print axioms det_resume_step_frame
+
+theorem det_root_row_step_frame
     (advInv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook 0)))
     (hitInv : ∀ H L cu, Inv H L → Inv (H.cursored cu) (L.add (rowBook 0)))
     (offer : ∀ H t, RootHit l I H t → Offer H t)
     (re : Real l I Offer Inv ⟨H,.row,L⟩ s) (one : H.active = 1) :
-    HeadDet l I h Offer Inv ⟨H,.row,L⟩ s := by
+    FrameDet l I h Offer Inv ⟨H,.row,L⟩ s := by
   obtain ⟨⟨here,pc,hc,rr⟩,inv,sh⟩ := re
   change Shape l H none at sh
   have t1 : H.top = H.frame 1 := by unfold Heap.top; rw [one]
@@ -498,8 +560,10 @@ theorem det_root_row_step_head
       rw [z]; omega
     unfold rootSlot; rw [if_neg nz,sv]
   rw [← slot] at ch'
-  obtain ⟨t,k,pl0,hk,hf,out⟩ := a.run_head ch'
+  obtain ⟨t,k,pl0,hk,hf,out⟩ := a.run_frame ch'
   obtain ⟨pre,trace⟩ := pl0.quiet.sound h
+  have keptFrame := hf
+  have paid := StepFrame.ordinary h (pl0).steps keptFrame.1 keptFrame.2
   have entry : RowEntry H none 1 := .inl ⟨rfl,one.symm⟩
   have rn (st : ℕ) (cu : BitVec 32) : RowNext H (H.restate st cu) 1 := by
     have e := restate_next H st cu; rw [one] at e; exact e
@@ -508,9 +572,9 @@ theorem det_root_row_step_head
       sh.advance entry le_rfl hc2 mk (rn _ _)
         (by unfold Heap.advanced; rw [restate_one one]; show H.top.step + 1 = _; rw [t1])
         (by unfold Heap.advanced; rw [restate_one one])
-    refine head_det_of ⟨⟨H.advanced,.seek,L.add (rowBook 0)⟩,t,k,[],
+    refine plain_det_of ⟨⟨H.advanced,.seek,L.add (rowBook 0)⟩,t,k,[],
       (by rw [succ_row,if_neg (by omega)]; unfold rootNext
-          rw [rootRest_row pl roomP cz split ce,xn]; rfl),rfl,?_,⟨at1,advInv H L inv,sh'⟩,(by intro e; cases e),pre,trace,hf,?_⟩
+          rw [rootRest_row pl roomP cz split ce,xn]; rfl),rfl,?_,⟨at1,advInv H L inv,sh'⟩,(by intro e; cases e),pre,trace,paid,?_⟩
     · have := remaining_advanced (l := l) (H := H) (by omega) (by rw [one]; exact hc2)
         (by rw [one,t1]; exact bd)
       exact lex3_fst (show remaining l H.advanced < remaining l H by omega)
@@ -524,19 +588,29 @@ theorem det_root_row_step_head
       sh.rootHit entry mk (rn _ _)
         (by unfold Heap.cursored; rw [restate_one one]; show H.top.step = _; rw [t1]) split'
         (by unfold Heap.cursored; rw [restate_one one]) ynz
-    refine head_det_of ⟨⟨H.cursored ((y + 28).truncate 32),.stopped,L.add (rowBook 0)⟩,t,k,[],
+    refine plain_det_of ⟨⟨H.cursored ((y + 28).truncate 32),.stopped,L.add (rowBook 0)⟩,t,k,[],
       (by rw [succ_row,if_neg (by omega)]; unfold rootNext
           rw [rootRest_row pl roomP cz split ce]; rfl),rfl,?_,
-      ⟨.inr (offer _ t (a.hit ym real tpc x4 x17 x18 sh')),hitInv H L _ inv,trivial⟩,(fun _ _ => offer _ t (a.hit ym real tpc x4 x17 x18 sh')),pre,trace,hf,?_⟩
+      ⟨.inr (offer _ t (a.hit ym real tpc x4 x17 x18 sh')),hitInv H L _ inv,trivial⟩,(fun _ _ => offer _ t (a.hit ym real tpc x4 x17 x18 sh')),pre,trace,paid,?_⟩
     · exact lex3_snd (remaining_cursored (l := l) H _) (by simp [rank,weight])
     · rw [Ledger.steps_add]; simp only [rowBook,Ledger.steps,fixedCost]; omega
 
-theorem det_root_resume_step_head
+theorem det_root_row_step_head
+    (advInv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook 0)))
+    (hitInv : ∀ H L cu, Inv H L → Inv (H.cursored cu) (L.add (rowBook 0)))
+    (offer : ∀ H t, RootHit l I H t → Offer H t)
+    (re : Real l I Offer Inv ⟨H,.row,L⟩ s) (one : H.active = 1) :
+    HeadDet l I h Offer Inv ⟨H,.row,L⟩ s :=
+  FrameDet.head (det_root_row_step_frame advInv hitInv offer re one)
+
+#print axioms det_root_row_step_frame
+
+theorem det_root_resume_step_frame
     (advInv : ∀ H L, Inv H L → Inv H.popped.advanced (L.add (rowBook 0)))
     (hitInv : ∀ H L cu, Inv H L → Inv (H.popped.cursored cu) (L.add (rowBook 0)))
     (offer : ∀ H t, RootHit l I H t → Offer H t)
     (re : Real l I Offer Inv ⟨H,.resume n,L⟩ s) (low : H.active < 4) :
-    HeadDet l I h Offer Inv ⟨H,.resume n,L⟩ s := by
+    FrameDet l I h Offer Inv ⟨H,.resume n,L⟩ s := by
   obtain ⟨at0,inv,sh⟩ := re
   change AtResume l I H s n at at0
   change Shape l H (some n) at sh
@@ -603,8 +677,10 @@ theorem det_root_resume_step_head
     rfl
   have ch' : Chain u (rootSlot u) (tagged l (H.frame (H.pa 1)) (H.pa 1) H.rootTag) d := by
     rw [slot]; exact ch
-  obtain ⟨t,k,pl0,hk,hf,out⟩ := a.run_head ch'
+  obtain ⟨t,k,pl0,hk,hf,out⟩ := a.run_frame ch'
   obtain ⟨pre,trace⟩ := (pln.trans pl0).quiet.sound h
+  have keptFrame := (SearchKeep.of_mem kp.mem).trans hf
+  have paid := StepFrame.ordinary h (pln.trans pl0).steps keptFrame.1 keptFrame.2
   have entry : RowEntry H (some n) 1 := .inr ⟨rfl,two,half.symm⟩
   have rn (st : ℕ) (cu : BitVec 32) : RowNext H (H.popped.restate st cu) 1 := by
     have e := popped_next H st cu; rw [half] at e; exact e
@@ -615,10 +691,10 @@ theorem det_root_resume_step_head
       sh.advance entry le_rfl hc2 mk (rn _ _)
         (by unfold Heap.advanced; rw [po]; show H.popped.top.step + 1 = _; rw [pt])
         (by unfold Heap.advanced; rw [po])
-    refine head_det_of ⟨⟨H.popped.advanced,.seek,L.add (rowBook 0)⟩,t,6 + k,[],
+    refine plain_det_of ⟨⟨H.popped.advanced,.seek,L.add (rowBook 0)⟩,t,6 + k,[],
       (by rw [succ_resume,if_neg (by omega)]; unfold rootNext
           rw [rootRest_zero (H := H.popped) c01,show H.popped.rootChain l = [] from xn]; rfl),rfl,?_,
-      ⟨at1,advInv H L inv,sh'⟩,(by intro e; cases e),pre,trace,(HeadFrame.of_mem kp.mem).trans hf,?_⟩
+      ⟨at1,advInv H L inv,sh'⟩,(by intro e; cases e),pre,trace,paid,?_⟩
     · have := remaining_advanced (l := l) (H := H.popped) (by rw [pact]) (by rw [pact]; exact hc2)
         (by rw [pact,pt]; exact bd)
       rw [remaining_popped] at this
@@ -634,14 +710,24 @@ theorem det_root_resume_step_head
         (by unfold Heap.cursored; rw [po]; show H.popped.top.step = _; rw [pt]) split'
         (by unfold Heap.cursored; rw [po]) ynz
     have ym' : y ∈ tagged l (H.popped.frame (H.popped.pa 1)) (H.popped.pa 1) H.popped.rootTag := ym
-    refine head_det_of ⟨⟨H.popped.cursored ((y + 28).truncate 32),.stopped,L.add (rowBook 0)⟩,t,6 + k,[],
+    refine plain_det_of ⟨⟨H.popped.cursored ((y + 28).truncate 32),.stopped,L.add (rowBook 0)⟩,t,6 + k,[],
       (by rw [succ_resume,if_neg (by omega)]; unfold rootNext
           rw [rootRest_zero (H := H.popped) c01,show H.popped.rootChain l = y :: W from xe]; rfl),rfl,?_,
-      ⟨.inr (offer _ t (a.hit ym' realT tpc x4' x17 x18 sh')),hitInv H L _ inv,trivial⟩,(fun _ _ => offer _ t (a.hit ym' realT tpc x4' x17 x18 sh')),pre,trace,(HeadFrame.of_mem kp.mem).trans hf,?_⟩
+      ⟨.inr (offer _ t (a.hit ym' realT tpc x4' x17 x18 sh')),hitInv H L _ inv,trivial⟩,(fun _ _ => offer _ t (a.hit ym' realT tpc x4' x17 x18 sh')),pre,trace,paid,?_⟩
     · refine lex3_snd ?_ (by simp [rank,weight])
       change remaining l (H.popped.cursored _) = remaining l H
       rw [remaining_cursored,remaining_popped]
     · rw [Ledger.steps_add]; simp only [rowBook,Ledger.steps,fixedCost]; omega
+
+theorem det_root_resume_step_head
+    (advInv : ∀ H L, Inv H L → Inv H.popped.advanced (L.add (rowBook 0)))
+    (hitInv : ∀ H L cu, Inv H L → Inv (H.popped.cursored cu) (L.add (rowBook 0)))
+    (offer : ∀ H t, RootHit l I H t → Offer H t)
+    (re : Real l I Offer Inv ⟨H,.resume n,L⟩ s) (low : H.active < 4) :
+    HeadDet l I h Offer Inv ⟨H,.resume n,L⟩ s :=
+  FrameDet.head (det_root_resume_step_frame advInv hitInv offer re low)
+
+#print axioms det_root_resume_step_frame
 
 /-- The root pair of a hit is a function of the heap: two `RootHit` states of one heap hold the
 same `x17` and `x18`. -/

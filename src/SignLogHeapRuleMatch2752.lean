@@ -1,3 +1,4 @@
+import SignLogHeapStepFrame2752
 import SignLogHeapRuleSeek2752
 import OwnerMatchedScan2752
 import OwnerMatched2752
@@ -470,6 +471,14 @@ theorem HeadFrame.row (hj : j < count l)
   rw [frame_off hj (by decide),show (24 : Word).toNat = 24 from rfl] at lo
   omega
 
+theorem Traverse.SearchKeep.row (hj : j < count l)
+    (keep : ∀ q, q ≠ addr j + 24 → t.getMem q = s.getMem q) : Traverse.SearchKeep s t := by
+  have := LowerFrames.count_le l
+  have off := frame_off hj (off := 24) (by decide)
+  rw [show (24 : Word).toNat = 24 from rfl] at off
+  exact ⟨HeadFrame.row hj keep,Traverse.searchMemory_one (by omega) (by omega) keep⟩
+
+#print axioms Traverse.SearchKeep.row
 #print axioms HeadFrame.row
 
 theorem rec_off {j k : ℕ} {off : Word} (hj : j < count l) (hk : k < capacity l j) (ho : off.toNat < 32) :

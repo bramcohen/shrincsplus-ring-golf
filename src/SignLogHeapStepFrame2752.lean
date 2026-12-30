@@ -40,6 +40,17 @@ theorem StepFrame.trans (p : StepFrame h s t qs d) (r : StepFrame h t u rs e) :
   rw [queryBlocks_append]
   exact p.2.2.2.2.bind fun _ eq => eq ▸ r.2.2.2.2
 
+def SearchKeep (s t : MachineState) : Prop := HeadFrame s t ∧ SearchMemory s t
+
+theorem SearchKeep.of_mem (m : t.mem = s.mem) : SearchKeep s t :=
+  ⟨.of_mem m,fun _ _ => by simp only [MachineState.getMem,m]⟩
+
+theorem SearchKeep.trans (a : SearchKeep s t) (b : SearchKeep t u) : SearchKeep s u :=
+  ⟨a.1.trans b.1,fun x hx => (b.2 x hx).trans (a.2 x hx)⟩
+
+#print axioms SearchKeep.of_mem
+#print axioms SearchKeep.trans
+
 theorem StepFrame.of_run (head : HeadFrame s t) (keep : SearchMemory s t)
     (run : FixedSegment SignerLog.image h (Eq t) s (queryBlocks qs) d) :
     StepFrame h s t qs d := by
