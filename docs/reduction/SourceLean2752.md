@@ -522,3 +522,5 @@ and unfolding just the first three moves recover the original
 rootNat. Distribute the finite position sum and rearrange natural
 multiplication to obtain directNat. This pools before the largest
 batches without moving a width-dependent free rate across the join.
+
+[SourceWidthShare2752](../../src/SourceWidthShare2752.lean) identifies the common terminal and last four prefix stages and proves each root can use them at width index zero.
