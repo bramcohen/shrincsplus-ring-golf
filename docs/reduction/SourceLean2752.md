@@ -761,3 +761,5 @@ the actual weighted evaluator, not a packed numeral supplied by a
 generator without its valuation proof. This optimization shares terminal
 pricing while retaining all width conditions. It does not eliminate
 the cost of constructing the prefix populations.
+
+[SourceTriple2752](../../src/SourceTriple2752.lean) proves the protected three-cap test iff all individual bounds, including a zero total allowance.
