@@ -501,3 +501,34 @@ ceiling into a shift by 20 after adding 1048575. Handle y = 0
 by the original expression. The calculation does not require
 bounds on the numerator or the incoming transport. All proof
 steps use scalar comparisons, with no case enumeration of sites.
+
+### Mask calculation and carries
+
+Use radix R = 2^48. Encode an arbitrary function v on flags
+by E(n,v) = Σ v(f) R^f over f < n, using unrestricted naturals
+for the summands. This expression is additive, commutes with
+multiplication by a scalar and allows pointwise subtraction
+under pointwise dominance. These three facts follow by
+induction on n and do not require bounds. For extraction
+require v(f) < R for f < n. Take the low digit by reducing
+modulo R. For the successor index divide by R first, dropping
+the low digit, and use induction. Reading the selected field
+before shifting by 20 avoids interference from adjacent lanes.
+
+For a block index a, let M(b,a) encode the eight indicators
+of active b f a. There are four literal masks indexed by
+b−a = 1,2,3 and all other lags. The all-enabled mask serves
+both zero and larger lags. For the short triple take
+X = M(b,a), Y = M(b,a−1) and Z the bitwise intersection.
+Because each mask is a sum of distinct powers of R, Z encodes
+the pairwise intersections. Equivalently check the 16 pairs
+of literal masks once, since the indicators are determined
+by those four classes. Then X−Z and Y−Z encode exactly the
+two one-sided cases by dominance. A short triple (p,q,r)
+therefore contributes p(X−Z)+q(Y−Z)+rZ and is bounded in
+each lane by p+q+r. For the early two terms and six delayed
+terms use a single mask per scalar. Add the common offset
+times the all-enabled mask. The sum of the scalar bounds,
+including the offset, below R suffices for all eight field
+reads. Otherwise revert to the exact scalar evaluator. This
+test is independent of the flag, even for arbitrary tables.
