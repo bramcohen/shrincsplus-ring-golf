@@ -22648,4 +22648,5 @@ globs = [
   "SignLogKeepBand2752",
   "SignLogMatchedWalk2752",
   "SignLogHeapRuleMatchRun2752",
+  "SignLogMatchedRoot2752",
 ]
