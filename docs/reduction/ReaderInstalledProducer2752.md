@@ -632,3 +632,52 @@ does not follow from the nonce projection law.
 ReaderInstalledSites2752 and ReaderInstalledTrial2752 supply the
 finite trial requests, total trial family, OnDraw, point and kept
 identities, unusable event and tree congruence.
+
+## 12. Generated key and tree on the installed copies
+
+Write `actualKey sk H := (evalWithAnswerFn H (programs .keygen sk)).getD 0`,
+`last B z := B.lastTable z.1 z.2.1 z.2.2`, and use
+`drawKey B z := actualKey (key z.2.1 z.2.2) (extend D ∅ (last B z))`
+as §11's pk on every row. The exact common implication is
+
+```lean
+∀ p y z, keptProjection base (last B) hb compute p y =
+  keptProjection base (last B) hb compute p z →
+  (t y).sk = (t z).sk ∧ (t y).tree = (t z).tree ∧ (t y).N = (t z).N
+```
+
+where `t := trial a Q B inside (drawKey B) kept`, assuming equal base
+implies equal key halves' combined secret and equal coins. Project equality
+to the first coordinate. On the remaining coordinates the same equation
+constructs a Fibre, hence Fibre.keygen at the common secret identifies the
+two optional outputs. Apply getD and trialCommon. No top success is needed
+here. The base alone cannot determine a tree that branches on the public key.
+
+For a signed row with ordinary oracle h and top pair p put
+x = KeygenTie.narrow p, q₀ = merge x, q₁ = repeatQ 0 (h q₀),
+q₂ = repeatQ 1 (h q₁), L = {q₀,q₁,q₂}. Require L ⊆ D. Add L to keep
+and fixed in the input menu. Use treeAt a Q (coinAt T a D R u.val)
+(packetKey h p) as the tree, retaining the row's seed and signing fields.
+On the expanded draw B, use the inverse link member u at ω and set
+kept ω to that member's menu.active. The two target statements are
+
+```lean
+evalWithAnswerFn H (Top.root Top.scanFull sk) = some p →
+  (∀ q ∈ L, H q = h q) → actualKey sk H = packetKey h p
+∀ (z : Ω × Half × Half) (u : B.usable z.1),
+  OnDraw (t z) B ⟨z.1,u⟩ z.2.1 z.2.2
+```
+
+The latter assumes the displayed top success at the member's p on the
+actual last oracle H with sk = key i j, for each usable column. To avoid
+circularity, derive Keeps directly from dest_same on the last table,
+before identifying trees. Each of L has a tree classification and no chain
+classification, hence belongs to upper and has a fixed prescription.
+Decode family 3 there. Disjointness excludes a deep decode and the
+prescription excludes a free gate, so Keeps followed by Place gives H q =
+h q. The local keygen theorem and the successful scan reduce actualKey
+to the root program. Rewrite its three reads in execution order. This
+proves the first implication. In the second, coins are definitionally the
+inverse member's sample. Substitute the key identity in treeAt and apply
+§11 onDraw. This argument still needs the physical top hypothesis and
+the column histogram for these particular amended menus.
