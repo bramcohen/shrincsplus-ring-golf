@@ -5017,7 +5017,7 @@ globs = [
   "SignLogLowerReturnLead2752",
   "SignLogLowerReturnLoop2752",
   "SignLogLowerReturnPermit2752",
-  "SignLogHeapInitialPrice2752", "SignLogHeapSearchOffer2752", "SignLogHeapRootSupply2752", "SignLogHeapInstallLinks2752", "SignLogHeapFramedRuns2752", "SignLogHeapResultAll2752",
+  "SignLogHeapInitialPrice2752", "SignLogHeapSearchOffer2752", "SignLogHeapRootSupply2752", "SignLogHeapInstallLinks2752", "SignLogHeapFramedRuns2752", "SignLogHeapResultAll2752", "SignLogHeapCommon2752",
   "SignLogLowerReturnPrice2752",
   "SignLogLowerReturnRoom2752",
   "SignLogLowerReturnRoot2752",
