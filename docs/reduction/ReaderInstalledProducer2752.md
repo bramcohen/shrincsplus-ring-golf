@@ -1562,3 +1562,26 @@ that every witness of Front already stores this additional data.
 ReaderInstalledForwardClear2752, ReaderInstalledForwardSearch2752 and
 ReaderInstalledForwardStart2752 carry the same forward witness to the
 paid seek. Queue verification pending.
+
+## 35. The paid seek realizes the low fields
+
+```lean
+theorem ForwardStored.low (log : ForwardStored x.h x.p x.entry z a)
+    (f : Front x d w y u z a b) (launch : Launch x d w)
+    (r : Retained x d₀ w₀ z₀ s i) (g : Genuine x.h x.sk U₀)
+    (n : ℕ) (hn : n = 1 ∨ 4 ≤ n ∧ n < 48) :
+    (triple b.mem n).toNat = lowNumber r.a (asNodes U₀ (deepPosition r.a)) n
+```
+
+At x.entry, transfer the initial state by legacy_initial and use
+StartupGuard.initial_inputs.key at indices 2 and 3. The extracted
+words are the low and middle limbs of privateLab, by division at
+128 and 192 bits. Seeded preserves them up to z. Ordinary.outside
+at 16 and 24 preserves them through metadata installation. In the
+witness from §34 replace the physical height by Forward.depth via
+depth_eq r. Use params r f launch at the witnessed metadata state,
+and apply §31 with the header from §32. Now §25 supplies Reached at
+the very same copy source. Its low theorem (§33) uses the witnessed
+output and kept-copy facts and f.pair.fixed. This works for each
+retained callback of the paid attempt and requires no assumption
+about what happened to its later selected menu fields.
