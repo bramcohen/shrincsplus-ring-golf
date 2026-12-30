@@ -63,3 +63,9 @@ Inputs, not proved on this branch:
 - SignLogOwnerModel2752 and its discharge of the disjointness and injectivity hypotheses.
 - Whether the signer's joinPacket bytes realise an injective pkt on pairs with all operand bits, including the high bits of the 129-bit owner endpoints. The Lean takes pkt as an embedding.
 - R2Enlarged2752.md, R2Models2752.md, R2Payload2752.md and R3uIssue2752.md were not read.
+
+## 6. Correction (added with the second worker 17 batch)
+
+Section 0 and section 4 said that no construction of an upper RootModel was located. That was wrong; my search output was truncated. SignLogUpperTrees2752.model (line 87) builds RootModel Q Label (index k) from an embedding Ports k ↪ Q, and it is present at 6806c2500b. SignLogUpperRoot2752.root_upper (47) and slot_bound (SignLogUpperTrees2752 101) are there too. The statement about LiveRow was correct at 6806c2500b. At the later tip 29014e53fe a LiveRow is constructed by R3uLive2752.machineLive from the upper model, with one hypothesis: each zero carries a full block and a PaidMiss. See AuditW17Batch2_2752.md.
+
+The other "Not checked" item on joinPacket injectivity is now addressed by worker 17 in R2Packets2752.lean (join_pair_inj on Label × Label, and join_high_bit showing the raw packet ignores bit 128), with the note revised at 56cf52d86 to say heap joins use two 128-bit labels. The revised note also adopts the rowChildCap route as the implemented one, which removes differences 1 and 3 of section 5. I have not audited R2Packets2752.
