@@ -19,6 +19,11 @@ python3 -I -B docs/reduction/scripts/SourceReview2752.py TABLE_DIR
 python3 -I -B docs/reduction/scripts/warm_policy_2752.py
 ```
 
+Without TABLE_DIR the public replay reconstructs just the 144 rank
+histograms and prints their digest. The installed comparison gave
+`51838aec60796eeaa1de2d97efbed5d63ec6034c5ec7a1d7420862b3d720ab4c`.
+The root and price checks require the omitted tables.
+
 The [checker](scripts/SourceReview2752.py) decodes the bucket literals by
 RimHist.asLines (six 20-bit coefficients per row) and extractBin (11-bit
 frequency). All 144 histograms match, comprising 16 masks for each of

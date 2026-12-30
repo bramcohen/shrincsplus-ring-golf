@@ -10,7 +10,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import Uniform2754WorkerThreeRetainSat2752 as sat
 
-tables = Path(sys.argv[1])
+tables = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 base = 1 << 560
 
 
@@ -42,13 +42,23 @@ def catalogue(u, b, n):
     return [result[i] for i in range(16)]
 
 
+def digest(books):
+    records = [(b, m, *line, r) for b, book in enumerate(books)
+               for m, h in enumerate(book) for line, r in sorted(h.items())]
+    return sha256(repr(records).encode("ascii")).hexdigest()
+
+
 def ranks():
     root = sat.roots()
-    for n in (0, 2):
-        for u, b in [(16, 1), (32, 1), (64, 1), (16, 7)]:
-            for got, rows in zip(catalogue(u, b, n), sat.six.book(u, b, n), strict=True):
-                assert got == Counter({tuple(line): r for r, *line in rows}), (u, b, n)
-    assert catalogue(16, 8, 1) == sat.last.hist()
+    keys = [(u, b, n) for n in (0, 2) for u, b in [(16, 1), (32, 1), (64, 1), (16, 7)]]
+    books = [[Counter({tuple(line): r for r, *line in rows}) for rows in sat.six.book(*key)]
+             for key in keys] + [sat.last.hist()]
+    if tables is None:
+        print(digest(books))
+        return
+    installed = [catalogue(*key) for key in keys + [(16, 8, 1)]]
+    assert books == installed
+    print(digest(installed))
     first, second = [catalogue(16, 0, n) for n in (0, 2)]
     for l in range(1, 29):
         def signed(book):
@@ -84,5 +94,6 @@ def prices():
     print("159 price numerators checked")
 
 
-prices()
+if tables is not None:
+    prices()
 ranks()
