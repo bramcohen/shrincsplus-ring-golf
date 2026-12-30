@@ -2285,6 +2285,7 @@ globs = [
   "HT3KeygenSimStep",
   "HT3KeygenTriples2752",
   "HT3Launch2752",
+  "HT3LaunchAdvancedStack",
   "HT3LaunchAfterAppend2752",
   "HT3LaunchAfterAppendCalls",
   "HT3LaunchAfterAppendLoaded2752",
