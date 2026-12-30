@@ -38,15 +38,17 @@ changes.
 | `Request l` → `Report l` | `Offers.request_steps` / `ResultAt`: `Span.path` holds `Prefix image h (stop l) s t n`; `arrived_prefix` | an accessor from `AfterBuilder` keeping `Span.path`, since `CountedSupply` drops it |
 | `Report l`, tag 1 → `Following` (`Request l'` or `Ring`) | `PathWindow.report` (Steps, Handoff) | none |
 | `Report l`, tag 0 or 4 → retry or reject | `caller_zero`, `caller_four`, `refusal` as in `Returned.path` | bind into the `Cut'` disjunct |
-| `Ring` (0x69cc) → typed owner return | SignLogOwnerFirstPass2752: `Prefix image h ownerStop s t k ∧ Typed t` | discharge its premises from `AtRing` and `Tables`; owner failure exits (0x8ce8 log, 0x136c) go to `Cut'` or reject |
+| `Ring` (0x69cc) → typed owner return | `SignLogRingPaidSearch2752.paid_search` (paired first seek), then `ComparedSearch.left.prefixRun` as the physical result, not `.prepared`, which types the normalized side | a strengthened reachable Ring carried from the paying trace: Paying, the decoded 310-step run, the salt limbs and the actual HT selections. `AtRing` with `Tables` is too weak, and `Ordered.run` needs `Wins` and has no failure exit. Owner failure exits (0x8ce8 log, 0x136c) go to `Cut'` or reject |
 | typed return → HALT 0x74bc | `dispatch`, `selected`, `OwnerCodec.assembled`, `PackValid.body`, `PackTail.transfer`, owner `transport`, `packed` | `TypedSig.halt` (done), which keeps memory: `Holds`, the `assembled` bytes and `Encoded.wire` |
 
 ## Producer facts to carry (SignLogS11Fields2752)
 
-* Salt (field 0): the triple at 0x70000 equals the live nonce at the
-  decoded state. `Saved.fields` keeps the Fields region equal to `decoded`
-  through HT2, HT1, HT0 to `Ring`. Through the owner run a frame is new:
-  `SaltWords.seek` with the `RingRows.InputStorage` saves of the owner passes.
+* Salt (field 0). `SignMenuRoute2752.Fields` covers only 4320..4376,
+  5120..5167 and 0x1900, so it does not carry the salt. Carry the two nonce
+  limbs 0x70000 and 0x70008 separately: from `Stores.to_attached'` via
+  `SameSalt`, `SignHeadStages.HeadFrame.salt` and `Handed.salt` through the
+  paid stages. The pad 0x70010 stays zero by `Ring.extra` with `Carry.pads`
+  (`HeadTrail.pads`). Correction from worker 2.
 * Selected links and occurrences: carry `p`, `decoded`, `Saved.extra` and
   `Request` / `Following` unchanged from the paying state. Keep the
   `Handoff` pairs P_l and decoded words D_l of each tag-1 report, rather than
@@ -59,7 +61,7 @@ changes.
 ## Order
 
 1. The accessor for `Span.path`, and the HT rows as Paths. Mechanical.
-2. Owner: `AtRing` → FirstPass premises. Size unknown until its premises are
-   read; this is the largest unknown.
+2. Owner: the strengthened Ring, then `paid_search`. This is the largest
+   unknown; worker 2 is checking the search induction.
 3. Assembly and `halt_post`, then the salt equality.
 4. Worker 2's candidate composition for the verifier half.
