@@ -126,3 +126,33 @@ The individual incoming radices depend on z and its tag. One
 must justify a common radix or compare polynomial coefficients
 before using this equality on incoming digits. Estimate 5–12 kB
 and seconds of generic theorem checking for this bridge.
+
+## Common radix for the actual incoming digits
+
+Form a batch of RetainPacked2752.Output, with a fixed incoming bit,
+by listing the four old tags at each positive z≤d and only tag zero
+at z=0. Use the indicated four weights, including zeros. At any R,
+let A(R) be secondPart times oldest.read from the preceding bridge
+at E=R, H=R^(q+1). By induction on the length of the z range the
+batch value at blockMass is the sum of blockTags. Thus A(R) equals
+Pool.readBlock on that batch. In particular by Pool.total_eval
+there is a natural polynomial P with P(R)=A(R) for every R.
+
+Take h=log2(A(1))+1, L=2^h and compute the entire digit vector as
+
+    r ↦ (A(L) shifted right by hr) mod L.
+
+This equals the coefficient of P at r by packed_digit, since A(1)<L
+even for A(1)=0. By the same argument with radix 1+A(1) it also
+equals Pool.pooled at r, hence by Pool.pooled_eq it equals the
+batch value at incoming with all the original, possibly different,
+radices. This comparison does not require any bound on the weights
+or on the sum of the ages. The incoming bit does not affect the
+calculation and the result holds at every r, including absent digits.
+
+Estimate 3–7 kB more Lean for the bridge and bit shift. For timing,
+use q=12, y=3, k=x=1, ty=2, stage 5 and width 16 with all old
+weights of order 2^512. Evaluate at the common radix and compare
+residues of batches with different weights. This tests the full
+bivariate calculation, including its sparse digit layout, before
+deciding whether to use it in the dense step.
