@@ -1315,3 +1315,26 @@ this sum and exchange e with the sector index to obtain wideEmit_eq.
 [SourceLateEntries2752](../../src/SourceLateEntries2752.lean) handles all three young lists in one merge, retaining each original multiplier and mass function.
 
 [SourceLatePool2752](../../src/SourceLatePool2752.lean) proves a pooled run through stages five and six has the original weighted value for every continuation. On a dense synthetic 9 by 17 block with 5000-bit radix exponent, separate, direct pooled and widened pooled arithmetic took 3.32, 4.87 and 6.81 ms before grouping. All three kernel test equalities used no axioms. Pooling remains optional.
+
+### Shorter grouping by branching on observed keys
+
+The value theorem for radix needs neither sorted order nor complete
+aggregation of equal keys. Take the first key x of a nonempty batch.
+Scan for a key y with a different index and choose bit
+log2(index x XOR index y). It separates those two witnesses. If no
+such key exists, finish by folding push over the batch. Otherwise
+partition once at the chosen bit and recurse on both parts with
+decreasing fuel. Using fuel 27 for state and 26 for row matches the
+existing index sizes. Even on arbitrary indexes and at zero fuel the
+fold still preserves value by push_eq. Every internal node preserves
+value by partition_eq and append_eq. Singleton leaves are already
+folded. Applying the observation at index(row,e)=rowIndex(row)
+also works with different e at a leaf since attach preserves the
+price of each bump. Collisions can affect runtime only.
+
+Another option is to use the existing radix bits in descending order
+but return immediately on singleton batches. A third variant mixes
+the key by multiplication with a fixed odd constant before descending
+to put variation in the high bits. All three obey the same invariant.
+Measure kernel costs of scan, split and singleton handling before
+choosing a replacement.
