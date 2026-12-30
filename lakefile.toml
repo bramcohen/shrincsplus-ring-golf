@@ -22644,4 +22644,5 @@ globs = [
   "SignLogHeapBudget2752",
   "SignLogIndexedFields2752",
   "SignLogAppendSite2752",
+  "SignLogStoreSite2752",
 ]
