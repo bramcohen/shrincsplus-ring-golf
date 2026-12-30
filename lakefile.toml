@@ -5490,6 +5490,7 @@ globs = [
   "SourceShiftCertificate2752",
   "SourceShortSpan2752",
   "SourceSleepIndex2752",
+  "SourceSliceDirect2752",
   "SourceSlicePrice2752",
   "SourceSliceRead2752",
   "SourceSpanDigit2752",
