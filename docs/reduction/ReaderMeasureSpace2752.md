@@ -870,3 +870,6 @@ replies, the rebase and availability functions. These inputs
 carry their own local meaning. The argument does not establish
 the PM law for arbitrary choices of them, or authorize the
 service to use the raw table as a public observation.
+
+ReaderMeasureRecord2752 forms the protected indexed reference
+and recovers the raw table at every column by gather_at.
