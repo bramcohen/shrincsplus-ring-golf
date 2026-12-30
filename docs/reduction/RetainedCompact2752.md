@@ -92,3 +92,70 @@ the individual directed costs. It does not turn the Python recurrence
 into a Lean proof of those inequalities. The physical cap used to cover
 ticket fibers is a separate input. In particular the signed difference
 of two actions has no assumed monotonicity in the tariff.
+
+## The retained count restriction
+
+The outgoing count table has 19 entries after block zero and 13
+after every later block. The row state type by itself allows 34
+entries throughout. The exit filter alone does not justify dropping
+the other entries. Use the following row in the existential quote.
+
+Apply the outgoing count restriction to both the ordinary and the
+modified entry before cutting by either exit limit. Both entries
+are zero when the outgoing count exceeds 18 at block zero or 12
+at any other block. No multiplication by a fee can create a path
+through a deleted entry. The ordinary product is zero, and every
+summand containing exactly one modification is also zero, since
+one of its factors at the deleted position is zero in either case.
+
+To prove contact, split on the same restriction along the physical
+timeline. The retained part of the peak predicate bounds the count
+at the second boundary strictly below 19 and each later count
+strictly below 13. Recording in Fin 34 preserves those counts.
+A violating timeline has zero fixed value since the indicator for
+that timeline vanishes on every retained pair. A passing timeline
+has exactly the previous ordinary and modified factors. Reuse the
+history comparison at every such timeline and sum as in the
+original contact proof. This choice does not change the physical
+cap assumption or require a numerical estimate for a deleted
+trajectory.
+
+In particular, instantiate the existential `FirstCover.Quoted` with
+the clipped row. `Law.feasible` tests the support, compulsory arrival
+and flow inequality. The unrestricted `Tariff.row` does not enforce
+these two outgoing limits. Applying the same cutoff to both sides
+of the bracket avoids any monotonicity assumption on the difference.
+The `physicalCap` hypothesis used to cover ticket fibers is unchanged.
+
+## Arrival prices used by the physical cap
+
+Write A(g,i) for the arrival integer in units of 1/32 for group g
+and slot i. For each z < 11 and g < 4 the stored integer is
+
+    P(z,g) = (max { A(g,4z+a) | 0 ≤ a < 4 } + 31) div 32.
+
+The contract for the supplier of `physicalCap` is the equation
+
+    t.blockPrice z f = P(z, f.val div 2)
+
+at all eleven blocks and all eight flags. In particular, the
+supplier may prove A(g,4z+a) ≤ 32 P(z,g) separately for each slot.
+The tariff used here sets its four arrival integers to 32 P(z,g).
+These are majorants of the original integers. Their maximum is
+32 P(z,g) since Fin 4 is nonempty. Rounding this maximum up in
+units of 32 recovers P(z,g) exactly. The support is the independent
+predicate `Tariff.support k z`. In particular no support bit is
+inferred from a positive block maximum. The input remains
+`(spec t (firstPlan q R) K z u d).physicalCap k e j b` for each
+active case with this tariff, including its original guard, price
+and front fields. The block equation alone does not prove the cap.
+
+Run `python3 -I -B docs/reduction/scripts/RetainedTariff2752.py`
+to check the tariff representation. It indexes the block fields
+by 4z+g, the price fields by slot, the guard fields by the Boolean
+flag and the seven front fields starting with the zero term. Missing
+trailing masses are zero. The respective little-endian field widths
+are 7, 89, 8 and 225 bits. The last bit in the price and front
+widths allows equality with the fixed-point unit. The script checks
+all 88 flag and block combinations in each case. Pass `--lean` to
+emit the packed fields.
