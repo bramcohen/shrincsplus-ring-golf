@@ -797,3 +797,24 @@ The older guard checks stay scalar on the 462 ranks.
 uses Fast.well in 24 slices and Fast.quickStep_eq in 122 slices.
 The cap-six rank checks, guard, receipt and table endpoints are
 unchanged in the Closed namespace.
+
+### S with no added traversal certificate
+
+For d≤3 let f = Recover.phase u q d and g = Integer.phase u q d.
+Given T.test g = true, lastThree transports this check to f.
+Tree.ok now gives T.read f = f. Thus for every threshold m,
+
+    filtered m T f k = if k<m then T.read f k else f k
+
+is f by extensionality. Consequently Tree.test (filtered m T f) t
+and Tree.test f t agree for every new tree t. There is no need
+to compare tree structures or to certify the threshold. The old
+leaf itself checks key equality and calls the new f on a miss.
+Use m=2^(23−d). On the actual keys this tests tz=0 at d=1,
+ty=tz=0 at d=2, and tx=ty=tz=0 at d=3. All values in a higher
+flag block bypass the old tree. At d=1 use A1 on both sides and
+the old q1. Keep 64 leaf checks and 63 joins at q=20, applying
+the function equality once at the root to deliver the same q1.
+At later depths use the corresponding A2 or A3 after the preceding
+stage has been certified. The generic argument does not assume
+that any particular lookup is a hit.
