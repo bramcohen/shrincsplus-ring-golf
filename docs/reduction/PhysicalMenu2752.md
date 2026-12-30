@@ -238,3 +238,39 @@ middle step, giving the `eM` input of
 Here the sums use the source marginal identification of the grid.
 The uniform-product lemma `fibre_hits` alone cannot justify that
 identification or replace the weighted fibre calculation.
+
+## Direct finite-sum transcription
+
+The following version avoids choosing a dummy coordinate when D is
+empty. Work in `Uniform2754.Menu.Transport.Probe`, importing
+`Uniform2754TransportBottomDriverProbe`. Take `r` for readAt, and
+use classical decidability.
+
+```lean
+variable {D : Type} [Fintype D] [DecidableEq D]
+  (E : D → Finset Label) (r : (D → Label) → Option (D × Label))
+
+def wins (x : D → Label) : Prop := ∃ j, r x = some (j, x j)
+
+theorem partial_average (small : ∀ i, (E i).card ≤ 24)
+    (stable : StableAt E r) :
+    (∑ x ∈ (box E).filter (wins r), weight E x) ≤
+      (∑ y ∈ (box E).filter (fun y => r y ≠ none), weight E y) * ceiling
+```
+
+If there is no winning point in the box, the left sum vanishes and
+the right side is nonnegative. Otherwise take any winning pair as
+default and let q be r with that default. Use the subset of `edits E q`
+whose starting point wins. Each winning x has q(x)=(j,x(j)) by
+injectivity of some, so all allowed edits at j belong to this subset.
+By `legal` the edited point y belongs to the box. Stability gives
+r(y)=some(j,x(j)), so it is charged and q(y)=q(x). Recover the input
+pair as (update y j (q(y)).2, y(j)), where j=(q(y)).1. This proves
+injectivity on the subset without assuming blindness at default hits.
+
+Expand each winning weight by `sum_atom`. For each allowed u use
+`transfer` to rewrite weight(x)·atom(j,u) as weight(y)·atom(j,x(j)).
+Apply `limits` and `positive`, sum over the injection, then enlarge
+its image to the charged set by nonnegativity. This proves the displayed
+inequality. Multiplying by a nonnegative frozen-context weight and
+summing gives the same bound for a mixture of boxes.
