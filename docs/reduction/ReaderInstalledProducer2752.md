@@ -1709,3 +1709,7 @@ Hence §36 applies, giving all saved equalities and the actual trace.
 The map on the partial lookup preserves absence and converts the
 specified hit by fillLow_hit. Aligned.fillLow transfers the other seven
 coordinates since none is altered by either saved computation.
+
+ReaderInstalledParts2752 transcribes Parts.upperRead and assemble_hit.
+It sets the placeholder below 69 to zero before fillLow. Queue
+verification pending.
