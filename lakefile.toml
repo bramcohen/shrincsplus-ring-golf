@@ -5463,6 +5463,7 @@ globs = [
   "SourceScans2752",
   "SourceScatter2752",
   "SourceShiftBlock2752",
+  "SourceShiftCertificate2752",
   "SourceSpanDigit2752",
   "SourceTargets2752",
   "SourceTerminal2752",

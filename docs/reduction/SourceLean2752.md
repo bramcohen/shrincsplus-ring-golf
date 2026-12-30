@@ -866,3 +866,5 @@ Substitute this equal score at every checkWidths and keep the direct
 test unchanged. The whole Boolean therefore equals numeratorCertificate
 and has the same soundness theorem. This will allow the measured
 shift implementation to be selected without changing any threshold.
+
+[SourceShiftCertificate2752](../../src/SourceShiftCertificate2752.lean) substitutes the shifted evaluator in the one all-load Boolean and proves shift_sound. Evaluation to true remains open.
