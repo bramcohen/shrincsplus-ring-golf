@@ -1074,3 +1074,6 @@ Apply at the same explicit endpoint as Stamped.seedRun and seed_exact.
 In particular this statement uses the incoming base at pc 94. The
 column setup supplies that base before the call. No high digit of the
 seed reply is used.
+
+ReaderInstalledSeed2752 transcribes the packet and reply lemmas and
+combines them in seedRead. Queue verification pending.
