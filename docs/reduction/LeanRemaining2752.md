@@ -1,216 +1,182 @@
 # Closing security at 2,752 bytes
 
-Snapshot `137de36078`. The finish line is a declaration with type
-`Alias29.U2752.images2752.Security` in an ordinary Lean import, with
-no assumptions on the reader, the machine, or numerical comparisons.
-The [ledger](Ledger2752.md) stops one implication earlier. Its reader
-uses completeness to delete honest failures. Leaving that premise on
-the final theorem would miss this milestone. Resource gates are separate.
+Source inventory at main `ed4c550a1`, 30 December. Start with the
+[checklist](../CHECKLIST.md) and the **dated update** in
+[OpenMath](OpenMath2752.md). Later source takes precedence over the older
+risk list. This is a read of declarations and proofs, without builds.
+Branch tips below are source references, not validation results.
 
-Use [Narrow.security_images2752_rankStep](../../src/Uniform2752FinalPProductRootCostV5N.lean)
-with R, hM1, hH1 and hkg. Import
-[rankStepHoldsNarrow_fact](../../src/Uniform2752FinalPProductRankSlicesAll.lean)
-for the instance. This route uses joint retain, the 75 pair total and
-the unrestricted large-load comparison. It needs neither a new D1
-certificate nor a revised chain estimate.
+The deliverable is a theorem in namespace `Alias29.U2752` whose entire
+type is `images2752.Security`. [SecurityClose2752](../../src/SecurityClose2752.lean)
+already uses the requested name for a four-argument theorem. Rename that
+one to `images2752_security_of_inputs` or use
+[images2752_security_of_bills](../../src/SecurityBands2752.lean) internally
+and free the requested name. No section variables, typeclass assumptions
+or record parameters may escape. The last proof should have this shape,
+where the three local names stand for **closed** suppliers.
 
-## Reading the work list
+```lean
+theorem images2752_security : images2752.Security :=
+  images2752_security_of_bills reader2752 low2752 high2752
+```
 
-The first column identifies a deliverable. Dependencies refer to those
-identifiers. **Main** means the statement or field is on main. It may
-still need an instance. **Port** means a proposed Lean interface.
-**Local** marks an interface awaiting build and integration.
-**Missing** introduces a suggested local name and
-file here. A field name on main identifies the exact type to inhabit,
-including all its binders. Files below are relative to `src/` unless
-linked to a note. Owner labels identify the assigned proof role.
-**S** is under about 200 lines, **M** 200–1000, **L** over 1000 or a
-generated table. These
-estimates cover the work in each row after its dependencies.
+**Main** classifies the concrete row. **Proved** means the indicated
+result has a proof in source. **Stated** means a field, binder or
+conditional theorem specifies the obligation but its actual supplier is
+open. **Missing** means a new statement, instance or image change is
+needed. **Sol** means transcribe the cited argument at the indicated
+type, after its inputs are available. **Strong** means a concrete
+construction, compatibility argument or invariant still needs work.
+**Port** means reuse existing branch Lean and check it on integration.
+A declaration-qualified field or argument below denotes its entire type,
+including the preceding dependent binders. Note names omit `2752.md`.
+A dash in the branch column means no additional supplier located in the
+reviewed tips.
 
-For a direct cross-check, read the 27 paper or missing entries of
-the ledger in their table order. They map to the following IDs.
+## Source map
 
-| Ledger group | IDs in ledger order |
-|---|---|
-| Key prefix and reader | G, R, R4, R1, R2, R3, R5, R6, R8 with R11, R7, R9, R10 |
-| Heavy bill | H0, H1, H2, H3, H4 |
-| Low bill and retain | M, Z, W3, W1 with W2, W, W4 |
-| Interior and late | J1, J2, J3, L |
+Branch codes in all tables expand as follows. Names
+are under `bramcohen/` with the prefix omitted for readability.
+
+| Code | Branch and inspected tip | What to take |
+|---|---|---|
+| B | `w2-a5-integrate` `bd765d297f` | Capped image switch, A5 history and fronts, lower search, LowerReturnLoop.together and SearchSpan.finish. The integration tip reverted the HT3 launch glue. |
+| C1 | `opus-c1-links` `220d338c76` | HeapEndUnique.complete_unique, HeapLinks, HeapSearchOffer.search conditional on FramedRuns. |
+| H1s | `opus-h1-s11` `63a354e814` | CapIssue search and owner loops, refusal and callback frames, selected_result. |
+| W12 | `w12-cap-walk` `3ab196cc68` | CapOwnerClose.owner from Walk, CapWalkBudget, CapWalkDescent and CacheOK.physicalLinks. |
+| W8 | `w8-child-insert-b` `ed91b01d97` | CapChild normalized launch, HT0 target and targetOwner, owner installation and cache premises. |
+| W11 | `w11-physical-supplier` `2c1b0c3c05` | RetainedWireBounds, LargeFirstRead and transport. Particular retained cell, not all heavy rows. |
+| I17 | `astra-w17-history-lean` `fd8359741a` | InteriorHistory matching, trace, carry and positive_product. |
+| L18 | `astra-w18-step-lean` `f3ea2de062` | HeapStepFrame, HeapFrameRun.search_det_paid, charged seven-case traversal. Overlaps B. |
+| G1 | `opus-g1-sign-stack` `afd82582ef` | Includes `opus-g1-ht3walk` work (First.walk, handoff, walk_done and sign_done). Deliberately leaves image switch T separate. |
+| E1s | `opus-e1-selection` `882261c220` → `e9265d769a` | RetainedSelectionCheck.selection_of and SelectionTabs. |
+| E1t | `opus-e1-transport` `56843b4c5c` → `1b6c242561` | RetainedTransportCheck.spec_of and spec_of_triples. |
+| D1f | `opus-d1-front-sieve` `3ebc958831` | RetainedFrontBound.rowB_eq for 20 rates. Distinct from the optional D1 area route. |
+| P19 | `astra-w19-a5-permit` `3e6f3dcb0` | A5OwnerRank, HeadWrite, RootScan, OfferPair and Held. Needs the owner support files from the integration tree. |
+
+## End-to-end dependency table
+
+| ID | Main | Exact required result | Branch | Next proof |
+|---|---|---|---|---|
+| T | Missing | `images2752 = SignerLog.sub` | B, H1s, W8 | Port Images2752 and SignLogImage2752 together. Use `SignerLog.sub_eq.symm`. Main uses Signer.image. Keep the old definition under legacy2752. Neither G1 nor w10-capsplit at 9c1dd1ff6 closes T. Size equality alone cannot transfer the experiment. |
+| G | Proved | `∀ h sk, 380724 ≤ Alias29.Contest.calls h (Alias29.Contest.machinePrograms images2752 .keygen sk)` | — | KeygenFloor.hkg in Uniform2752KeygenPrefix. Keygen unchanged by T. |
+| X0 | Proved | `RankStepHoldsNarrow` and chosen root costs | — | Uniform2752FinalPProductRankSlicesAll and RootCostV5N. The 40 Product and 44 Aligned cells need no new supplier. |
+| R | Stated | `∀ (a : ShrincsGolf.Adversary images2752.sizes) (Q : ℕ), 380724 ≤ Q → Q - 2 ≤ 2^127 → Reader2752 a Q` | B for T | Sol after R1–R11. Apply LogReader.ofRecord with the same four rows, RowFactors and T. |
+| M | Stated | `10^6 * (5713/4002 : ℚ) * tableCost repairRate ≤ 10375` | I17 partly | Sol after W, J3, L. Use images2752_low_bill with F = 1136, J = 4271/2, L = 1144. |
+| H | Stated | `10^6 * largeBill coreHeavy ≤ 71358/100` | W11 partly | Sol after H1–H3. Apply LargePort.heavy_of_retained to its four estimates. |
+| X | Missing | `Alias29.U2752.images2752_security : images2752.Security` | — | Sol after T, R, M, H. SecurityBands supplies G and X0. |
 
 ## Honest input and call floors
 
-[ReaderTop §1](ReaderTop2752.md) needs a bound on the joint test of
-**all** messages for each secret. Apply
-[completeness_of_lost_key_run](../../src/Uniform2754CompletenessLostKeyRun.lean)
-directly. Its inputs are keygen totality, agreement on successful
-outputs, the lost event and its probability bound, the joint tail
-outside that event and the sum budget. This is the direct case of
-[honest_of_limits](../../src/Assembly2752Limits.lean) with only the
-premises needed for completeness. Taking the first projection after
-constructing all three evidence records would still require their
-other fields.
+These feed R8 and R9. Use the same hash, secret, generated key, two-pass
+top tree and actual capped signing program throughout. The older fixed
+26-attempt joint tail cannot substitute for the moving limit.
 
-Field numbers follow [TopInputs](TopInputs2752.md). The security
-route uses **K1–K4, S1–S2, S8–S12, A2–A4 and the direct inputs of A5**.
-The cost and termination fields have separate consumers in the full
-certificate.
-
-| ID | Target and status | Owner | Size | Dependencies and discharge |
+| ID | Main | Exact required result | Branch | Next proof |
 |---|---|---|---|---|
-| K | Main [Keygen.total_and_terminates](../../src/Keygen2752.lean), first projection | keygen scan | L | K1–K4. Supply a plan, common budget, cycle fit and local paths. With [path_of_tie_at](../../src/Top2752KeygenEvidence.lean) supply leaves, first, picked and retry, equality of budgets and the step inequality for each secret. |
-| S | Main [Issued.verify_sign](../../src/IssuedSignatures.lean) | signing evidence | L | S1–S2 and S8–S12. Give fuel, slots, wire, query, accepts, issue and verify. Use [limits_proved](../../src/VerifierLimits2752.lean) for verification cycles. A counter in memory may support the signing invariant. |
-| A | Direct lost-key and joint tail bounds | security assembly | L | K, S. A2–A4 and direct A5. Choose lost, eK, eT. Bound lost for every key and joint non-lost signing failure for every key and message on the same oracle. Require eK + 2²⁵⁶ eT ≤ FAILURE. |
-| C | Local `images2752_complete` in `SecurityClose2752.lean` | security assembly | S | K, S, A. Use the direct theorem above on the fixed images. No AverageSign model or compression moment enters this proof. |
-| G | Port [KeygenFloor.keygen_prefix and hkg](KeygenPrefixPort2752.md) | key prefix | L | Count the loader, both chain HASH sites, PRF groups and first parent. Give [hkg_of_prefix](../../src/Uniform2752KeygenFloor.lean) a PrefixCalls witness for 380724 calls within fuel for every hash and secret. |
-| F | Port [successful sign call floor](Uniform2754WorkerThreeSignCallFloor2752.md) | floor analysis, then signing floor Lean | L | [ReaderPath §2](ReaderPath2752.md). Each counted successful sign contributes at least 3217187 raw calls, repeats included. Obtain this on the retained execution. |
+| K1–K4 | Proved | `∀ h sk, ∃ pk, (evalWithAnswerFn h (images2752.run .keygen sk)).output = some pk` | — | Top2752KeygenTieFull.total_2752. For images2752_complete use tie_fits and path_of_tie_at (tie sk) rfl (tie_hm sk). No new first-pass theorem needed. |
+| S1–S2 | Stated | Common `fuel` and `slots` of SecurityClose2752.images2752_complete.issue | H1s | Sol, SignLogCapIssuance §§1–3. Use absolute fuel 2^25 and 15 paid slots, i = 2^25 − n, j = 15 − k, limit 2^25 − j·2^21. Keep 26 − (j+1) only where the physical Request reads the log counter. |
+| S8–S10, S12 | Proved | `wire`, salt query, `accepts` and `∀ h m pk, Issued.Verify images2752 wire h m pk (query m) (accepts h m pk)` | H1s | Reuse SignIssueWire2752.layout, wire, accepts, verify and stamp_same. Port their image references with T. |
+| S11a | Stated | For all h sk m pk, keygen output some pk implies `Issued.Signing images2752 wire h sk m (query m) (accepts h m pk) (2^25) 15` | H1s | Port SignLogCapIssueStatement.Statement with query = Issued.SplitSalt.ask and the paid scan paths. Sol for VisitsCap exactly as displayed in SignLogCapIssuance §1 and the one-scan induction §§2–3. The older Visits' with the old counter is insufficient. |
+| S11b | Missing | On every actual selected branch supply selected_result.typed, lo, hi, pad and `(evalWithAnswerFn h (images2752.run .verify (m,pk,Wire.pack sig))).output = some ()` | H1s, B, W12 | Strong for the writer-to-verifier witness at the actual generated key. SignLogCapIssuance §§4–7 and SignIssuePaths give local inversion steps for Sol. selected_result assumes the last equality. |
+| A2–A4 | Proved | For every sk, probability of `capPlan.lost sk` ≤ 717 / 2^142 | — | Top2752LostBound.keygenTie_lost_bound. capPlan is definitionally the narrowed KeygenTie.plan. Alternatively apply plan_lost_bound with capPlan_model. SourceReview A4. |
+| A5 | Stated | `∀ sk m, Pr[fun r => r.1 = false ∧ r.2.output = none \| withRandomOracle (CostBound.joint (capPlan.lost sk) (SignerLog.sub.run .sign (sk,m)))] ≤ (1 : ENNReal) / 2^395` | B, W8, C1, L18, P19 | Sol after the three suppliers below. Use SignLogCapTail2752.cap_tail_le at a single visit and stage family. |
+| C | Stated | `SignerLog.sub.Completeness` | B for T | Sol after K, S11 and A. Apply images2752_complete and transport by T, or completeness_of_lost_key_run with total_2752 and Issued.verify_sign. Use frames_only_budget. The sum is 725 / 2^142. Keep every message for each fixed key. |
+| F | Missing | `∀ sk m h, (evalWithAnswerFn h (machinePrograms images2752 .sign (sk,m))).isSome = true → 3217187 ≤ calls h (machinePrograms images2752 .sign (sk,m))` | H1s, W12 for traces | Strong for the capped successful-path decomposition. Sol for fill_floor and the retained-run sum in Uniform2754WorkerThreeSignCallFloor §§5–6 after replacing its Signer.image execution. Include repeated calls. |
+
+### A5 and the shared machine work
+
+Use the three binders of [cap_tail_le](../../src/SignLogCapTail2752.lean).
+In the following rows `sub` means SignerLog.sub. B and P19 note names
+refer to the branch copies where absent on main.
+
+| ID | Main | Exact supplier or local goal | Branch | Next proof |
+|---|---|---|---|---|
+| A5s | Stated | `∀ sk m, CapStageModel sub visit S sk m` | B | Sol, SignLogTarget and SignLogStageLocations. Use ofLocations with loaded, Guarded guardAt, StageFlags and StageLocations for every D with Covers D. Derive replay with the actual mark, salt and visit. |
+| A5r | Stated | `∀ sk m μ, HasCappedRows sub visit S sk m μ` | W8, C1, L18, B | Strong at the installed first-pass interface shared with R2–R3. For every D enlarge to E with D ⊆ E, Covers E and Nonempty (ActiveCappedRows sub visit S sk m μ E). Supply its first field for all Active/ReadyCap histories, selected p, eligible k and replacement w. SignLogRowRate, ReaderShortListsLog. |
+| A5c | Stated | `∀ sk m, CapActualCover sub visit sk m` | B | Sol for SignLogActualCover induction once the live stopped paths are supplied. On a real top pair and missing output prove gaveUpCap = true. Include skip, paid failure and limit, excluding timeout. |
+| Boot | Missing | B SignLogA5BootGoal.returnedRootsGoal or returnedBoundsGoal, then launchGoal | G1, B | Strong for actual HT3 scan-to-root provenance, loaded banks and saved data. Sol for SignLogWalkWritesReview and SignLogRetryBanksReview local path extensions. A fixed segment to done does not export the reached root or copied cells. |
+| Lower | Missing | B SignLogA5Projected.LowerReturns x d w l y u s for every argument | B, C1, L18 | Port commonSeek, together and search_det_paid. Sol for the three-lane assembly in SignLogLowerReturnsReview after keeping the same priced decision, occupied children and bank frames. Strong for any missing frame or successful selected-path witness. Quantify over f after Launch and Entry. |
+| Lower projections | Missing | `Reports f x.v s l y x.p (baseAt x.p l) (chosenAt x.p l) (reportSteps l)` and `ProductAt x l y s` | B | Port reportsAtHash and LowerReturns.product. Use the replacement oracle for W8, x.h for lowerBodyFromReport. Keep nextBank, TopBank and sourceBounds. |
+| History | Missing | B SignLogA5History.history and Front at both owner seeks, including Stored, Prior, HeadTrail.Inputs and marks | B, P19 | Port history, Front.tables and fresh counters. SignLogA5Review, SignLogA5OwnerReview. The historical prefix stays under x.h. |
+| Owner | Missing | P19 `Advances x a b I` and `I a b n` with n ≤ 507441643, then `pairBudget x.h x.p a b 666311421 (CYCLE_LIMIT - 33688580)` | P19, W12, W8 | Strong for the concrete phase invariant, menu certificates and aggregate event counts. Sol for the reviewed rank, RootScan, HeadWrite and OfferPair local transitions. SignLogAtRequestTraversal and SignLogA5OwnerReview give 114772490 spare conditional on counting all 24500 attempts including terminal failure. |
+| Owner return | Missing | `pairedCounted h p s (ownerStart v r a p y) 700000000` and ownerBodyFromPair's 359-step prelude, frame, counts and bank | B, P19 | Port SignLogA5Budget.ownerBodyFromSeeks after Owner. It composes Front directly and supplies the full owner conclusion. Sol for trace concatenation and packet permission via SignLogA5Permit, goodAtIff, goodLoop and goodFinish. Prove permission at every actual hash input. |
 
 ## Reader
 
-All field references in this table are to [Reader2752 and RowsPremise](../../src/Uniform2752SecurityImages2752.lean)
-unless linked elsewhere. Work at the same adversary a and Q with
-380724 ≤ Q and Q−2 ≤ 2¹²⁷. Fix the physical representation before
-proving the component identities. In particular the projections to
-service and the installed experiment must come from the same draw.
+Fix a and Q as in R. Work with one D, one row family, one set of tags
+and one population throughout. The exact constructors are
+[physicalReader](../../src/Uniform2752ReaderLogAssembly.lean) and
+[gridBounds_of_gates_pop](../../src/ReaderPopulation2752.lean).
+Use the latter's full binder list for the names in the table. The
+population migration is on main. The fixed-exterior I and L inequalities
+in the older route are too strong because the exterior fixes the tape.
 
-| ID | Ledger row and exact target | Owner | Size | Dependencies and discharge |
+| ID | Main | Exact required result | Branch | Next proof |
 |---|---|---|---|---|
-| R1 | Main Dm, hDm, Ut, Us, Ub, Uo | reader rows | L | Enlarge [runDomain2752](../../src/Uniform2752RunDomain.lean) before sampling. Build [UpperRow](../../src/Uniform2752MaskUpperWitness.lean) and [OwnerRow](../../src/Uniform2752MaskOwnerWitness.lean) on all arguments, with disabled tags and isolated owner exits. |
-| R2 | Main ft, fs, fb, fo except issue, [UpperFacts and OwnerFacts](../../src/Uniform2752MaskFirstFacts.lean) | reader rows | L | R1. Supply sp, short, pairs, carry and loss at layers 3,2,1,0. Construct the distinct list from the nondraw part, with a uniform bound at every old argument. |
-| R3 | Main UpperFacts.issue at three layers and OwnerFacts.issue | reader rows | L | R2. [ReaderFirstPass](ReaderFirstPass2752.md) needs the loaded execution through the first stop for each replacement. Exclude every completed upper zero witness and prove a finite owner exit even on unvisited blocks. |
-| R4 | Port `Uniform2752.Reader.Prep` | reader rows | L | R1. [Common preparation](ReaderPreparation2752.md) for cmp and top. Fix the player tape, triangular draws, lifts, selector and tag law. Prove key cancellation at positive mass. Use defaults off support. |
-| R5 | Main rows, proposed `rowsPremise_any` | reader rows | S | R1. Take both record types to be the whole input, record and keep to be identity and joint to be the diagonal image of avgKeys nu (original Dm). Read all four decisions from that input. Projection gives joint_fst and the diagonal gives rec_keep. The physical coupling still belongs to R6–R8. |
-| R6 | Main Msg, C, coin, v, adv, amount, cmp and [Comparison.main, rare, other](../../src/Uniform2752FinalPAveraged.lean) | reader rows | L | R3, R4. Build the [service](ReaderService2752.md), timed policy, both decoders and terminal replay for all permitted lifetimes and prices. Fix n and gap to zero and the amount to the supported lifetime mean with the stated defaults. |
-| R7 | Main [coupled_full4](../../src/Uniform2752CoupledUpper.lean), missing physical instance `coupledFour2752` in `ReaderGate2752.lean` | player path | L | R6. Physical gate and clock in [ReaderMixture §4](ReaderMixture2752.md). Include upper chain, tree, judge and key cells as the fourth family. Match suffix i to reader 4+i. Check placement, disjointness and unavailable live inputs. |
-| R8 | Missing `installedWin2752` in `ReaderTop2752.lean`, deletion and two marginals | player path | L | C, R4, R7. Prove [ReaderTop (1)](ReaderTop2752.md) via [idealEqTrial and transferAtKey](../../src/Uniform2752MachineTransfer.lean) and the exchange. Retain secret, coins and honest test jointly. Keep the source amount marginal. |
-| R9 | Main [SignSplitKG](../../src/Uniform2752PlayerGuards.lean), [DescentK](../../src/Uniform2752PlayerPathKeepG.lean) and [residual_sum](../../src/Uniform2752PlayerResidual.lean) inputs | player path | L | G, F, R7. Supply common exteriors, synchronized sign and verifier logs, grants, earliest inactive issue, prefix closure and terminal guards. Prove hI, hK and hL under the full draw. [ReaderGuards](ReaderGuards2752.md) gives the specialization. |
-| R10 | Missing `installedPath2752` in `ReaderPath2752.lean` for [ReaderPath (1)](ReaderPath2752.md) | player path | L | R9. Instantiate [reader_pay, usable_split and reader_final](../../src/Uniform2752ReaderGuards.lean). Pay live hits on the original tape, count uncached forms once, extend by zero and include unusable mass. With N = Q−6 and f = 2⁻¹²⁸ the extra residual is launchDelta ε + 6Nf². |
-| R11 | Main top | player path | M | R8, R10. Absorb deletion and residual with the four initial fees. Prove win a Q ≤ ofReal biasFactor times the key expectation of the exact R6 amount. |
-| R | Main R of security_images2752_rankStep, missing constructor `reader2752` in `ReaderAssembly2752.lean` | reader rows | S | R1, R3, R5, R6, R11. Assemble [one Reader2752](ReaderAssembly2752.md) for each admissible a,Q. |
+| R1a | Stated | LogReader.Dm, hDm, Ut, Us, Ub, Uo and retained_transfer.sites, covers | B | Sol, ReaderRowsLog §§1–3 and ReaderLocalInputs. Enlarge D before sampling to contain logDomain, seed requests and all honest-test footprints. Define rows even off support. |
+| R1b | Stated | UpperRow.enabled_hi, e_hi and OwnerRow.t_hi, nb_F for those rows | C1, L18, W8 | Strong for actual common-request determinism including occupied child slots, saved payloads and owner cache. Port complete_unique on its completed lower runs only. Sol for the higher-set projections in ReaderRowsLog §3 after that interface. |
+| R2 | Stated | For each of LogReader.ft, fs, fb, fo, supply sp, short, pairs, carry, loss in Uniform2752MaskFirstFacts | W8, C1 | Sol, ReaderShortListsLog §§2–3, old-width stopping and conditional fresh slots. Use the nondraw component alone for the injection on every nonshort input. Strong for tying the capped and old machine prefixes to that split if the projected execution is absent. |
+| R3u | Stated | UpperFacts.issue at 3, 2, 1 for every replacement v satisfying nonshort and nonexhaustion | B, C1, L18 | Port the deterministic charged lower traversal. Sol for ReaderFirstPass and ReaderIssueBuckets local windows after linking the actual installation. Exclude membership in U.zeros for each completed run. |
+| R3o | Stated | OwnerFacts.issue at 0, yielding Uo.exitOne on the installed replacement | W8, W12, P19 | Strong for targetOwner's TipUnique, Good, no overflow, Choices, RingFields and actual finite owner progress, even for unvisited rows. Sol for SignLogCapChildInsert and ReaderIssueBuckets window and cache lemmas. W12's Walk → OwnerWithDecode is a cost implication. |
+| R4 | Stated | `T.Represents (avgKeys nu (Experiment.original D))`, hu, full for F = productFail (L2752 D) (W2752 Ut Us Ub Uo) | — | Sol, ReaderMeasureProof §§1–4, ReaderMeasureFinal, ReaderTagLaw. Supply Marginal.projection and at_key, use prepared. Prove live implies usable and the converse at positive mass. |
+| R5 | Stated | `RowsPremise D Ut Us Ub Uo` and `RowFactors (D := D) κ Ut Us Ub Uo` | — | Sol, ReaderAssembly, ReaderRowsLog and Uniform2752ReaderRecord. Give the diagonal joint law and decision projections. For the same row definitions supply rep, top, suffix, branch, owner at referenceTable. fixedFactors requires literally constant rows. |
+| R6 | Stated | `panels : T.B → PhysicalTag SignerLog.sub.sizes I`, all finite instances and the slots of physicalReader | — | Sol, ReaderServiceRule and ReaderComparison. Construct leaf : T.B → ReaderLeaf. Use Uniform2752ReaderLogPrice.panels, panels_service and walk_price for the exposed service argument. preparedReader packages Msg, C, coin, v, adv, amount and cmp. |
+| R7 | Stated | `G : {ω // Us ω} → Fin (2^128) → Fin (2^128) → ReaderGateOff sz K V`, hΔ and hk | W8 for owner data | Sol for CM, PM, FF and placeT in ReaderMeasureProof §§2–4 and ReaderPhysicalPlaces. Strong for the installed data in Uniform2752ReaderPhysicalGates.Data, especially history-indexed releases, hidden, available, VarSel, FixedIn, ValOut, UniqueM and upper live operand equality. Check all four families. |
+| R8a | Stated | `logWin a Q ≤ ShrincsGolf.FAILURE + castQ biasFactor * castQ (gridMean X)` | — | Sol, ReaderGridTransfer §6, ReaderMeasureProof §4. Apply retained_transfer with C and R1a, then compare installed to gridMean X by the common exchange. Keep the honest test and coins joint. |
+| R8b | Stated | GridBounds.count and source, with the same X, fee, η and Us for every default b₀ | — | Sol, ReaderMeasureProof §§3–5 and ReaderR9Proof §1. Unusable cardinality is lostMass F Tg times card Ω₀. Bound the mean fee plus marker by the weighted restAt sum for those slots. |
+| R9a | Stated | gridBounds_of_gates_pop.x1, hX, lastWriter, fits, hIL | H1s, W8, B | Strong for the concrete capped writer, F and honest invocation trace. Sol for ReaderR9Proof §2, ReaderIndexedPackets and ReaderSupply2752.signSplitKG_launch on those witnesses. Count every indexed occurrence. |
+| R9b | Stated | gridBounds_of_gates_pop.so and signal at every usable exterior and both key coordinates | H1s, W8 | Strong for the installed verifier release and same signed opening. Sol for ReaderR9Proof §3 with ReaderUpperRecovery and ReaderAndHistoryReview. HT0 uses the recorded active owner draw. A pair of earlier endpoints from tp_index does not identify one issued buffer. |
+| R9c | Stated | gridBounds_of_gates_pop.hI_pop, hKb and hL_pop | — | Sol, ReaderPopulation, ReaderPopulationPath, ReaderProjectedMarkers, ReaderR9Proof §§4–5. Use Population.grid_risk, grid_slots, grid_links. Sum I and L over the population. K remains per exterior with factor 119808. Supply actual launch, marker and good-map hypotheses from R9a–b. |
+| R10 | Stated | hD0, hM, hA, hJ, d0, m0, a0, z0, j0, eD, eM, eA, budget of gridBounds_of_gates_pop | — | Sol, ReaderMeasureProof §5, ReaderInputLaws and ReaderStepFees. Supply the same D0, M, A, H0, Z, Hu, Kc, star and Jx. Count first live hits, with zero extension outside usable draws. |
+| R11 | Proved | Conditional assembly from `∀ b₀, GridBounds F T Q (slots T a Q panels b₀) hu Us X fee η` and transfer | — | gridBounds_of_gates_pop after R7–R10, then physicalReader with R1–R6. law_of_facts and the grid fee absorption are internal. The physical instances remain open. |
 
 ## Heavy bill
 
-Use [LargePort](LargePort2752.md) for all six comparisons on the
-same Prices value. The proposed declarations have no closed supplier
-on this snapshot. Size includes proving the corresponding physical
-inequality, numerical majorant and summation.
+Use the four **exact binders** of
+[LargePort.heavy_of_retained](../../src/Uniform2752LargeRetained.lean)
+at q = i+1, i ∈ range 98, live k i. This avoids creating a second
+Prices table. The retained spill in each row is part of its type.
 
-| ID | Ledger row and exact target | Owner | Size | Dependencies and discharge |
+| ID | Main | Exact required result | Branch | Next proof |
 |---|---|---|---|---|
-| H0 | Port LargePort.rp, keepAll and the hR, A, B₁–B₄, h₁–h₄, cover arguments of [hH1_of_inputs](../../src/Uniform2752HeavyBillParts.lean) | heavy bill | S | Set Rp to the actual regular probability, keepAll true, four empty sets. Match live i to q=i+1. |
-| H1 | Port LargePort.h16, h32, h64 | heavy bill | L | H0. Physical.sweep and Arithmetic.sweep, sw16, sw32, sw64 for 78 regular rows at loads 46 and above. Caps 1199707, 4037459 and 47150 ticks. |
-| H2 | Port LargePort.rest and hm | heavy bill | L | H0. Physical.first, mid and Arithmetic.first, mid, firstSum, midSum, spillSum. Split (32,29) in both sums. Use 388974387 and 9256927 + 21242 ticks. Keep the outer 303597 allowance separate. |
-| H3 | Port LargePort.hf | heavy bill | L | H0. Physical.finalDate and Arithmetic.finalSum. Use [HighTerminal §5](Uniform2754WorkerThreeHighTerminal2752.md) at 408 triples. Set lastTicks k n j b to the row ceiling at b.val = 0 and zero elsewhere. Sum 108970753 ticks, leaving 5991183 below 114961936. Prove the physical and prefix comparisons for the whole date before summing. |
-| H4 | Alternative count test, missing `cappedRest` and `cappedMiddle` in `LargeCapped2752.lean` | unowned | L | Optional replacement for H2 and the keepAll choice. Use [SplitAudit §4](Uniform2754WorkerThreeSplitAudit2752.md) with Helpers.A throughout. Remove the explicit spill before rounding. Prove rest ≤ 390189042 and hm ≤ 9286386 on A. |
-| H | Port LargePort.heavy | heavy bill | S | H1, H2, H3. Instantiate the two proof structures for one table to give hH1, namely 10⁶ · largeBill coreHeavy ≤ 71358/100. |
+| H0 | Proved | Pointwise → physical_direct, arithmetic_direct → heavy_of_pointwise | — | Uniform2752LargeDirect and LargeRetained discharge the common reconciliation, revised sums and spill. |
+| H1 | Stated | sweepRetained, q ≥ 46, W times (sweepCharge + retained regular probability) ≤ sweepTicks | — | Sol, RetainedH1 §2 and RetainedRows. 78 live rows. Totals 1199707, 4037459, 47150. |
+| H2 | Stated | firstRetained, q < 46, W times the allowed sum over range 26 plus spillS inside the product ≤ firstPrice | W11, D1f, E1s, E1t for (1,29) | Sol, RetainedH1 §3, RetainedContact and HeavyReview. Supply all 51 live rows including the split cell. Total 388974387. |
+| H2m | Stated | middleRetained, q < 46, W times the allowed sum over Ico 26 36 ≤ midPrice | Same as H2 | Sol, RetainedContact §§1–10 and HeavyReview. Transport compulsory arrivals and exact masks. The 9256927 allocation has 8217 spare. The separate 21242 spill is already charged. |
+| H2 split | Missing | W11 Retained.Recorded.Tables.front, middle and transport at every supported e,j,b and j < s < 36 for middle | W11, D1f, E1s, E1t | Port rowB_eq, selection_of and spec_of_triples. Sol for finite checks and index conversion at the exact domains in Uniform2752RetainedWireBounds. Supply frontCheck, Selection and TransportSpec, then first_bound_of_tables and middle_bound_of_tables. A checker implication still needs its true evaluations. |
+| H3 | Stated | finalDate, q < 46 and j ∈ Ico 36 44, `W k q * prob q (deepAt j k q) ≤ dateCap k q j` | — | Sol, FinalDate and HeavyReview. No retained restriction on these 408 cells. Use stop 44, total 114961936 with zero spare. |
 
 ## Retain, joint interior and late bill
 
-The 26 direct bounds and 69 width bounds are the open numerical
-inputs on this route. [check_grid and ready_grid](../../src/Uniform2752WalkGuardGrid.lean)
-are unconditional in cuts and t. Use them at the 27 late setups to
-give Check and ready directly to the flight argument. They bypass
-the 162 stage pairs. They do not prove the stronger gross inequalities
-of [RetainSource.Evidence](RetainSource2752.md).
-
-| ID | Ledger row and exact target | Owner | Size | Dependencies and discharge |
+| ID | Main | Exact required result | Branch | Next proof |
 |---|---|---|---|---|
-| Z | Port [grouped bound](RetainGrouped2752.md) and [integer contraction](RetainGrid2752.md) | grouped comparison and retain port | L | Prove zRow(q−1) ≤ B(q) from the actual books for q=3…28. Bound the rounded operands, verify the four bit limits and extract the 26 ceilings in millionths. The replay gives 1029945644 millionths in total, conditional on the operand bounds. Replace the old 2⁷¹ caps in [JointRows and directOfRows](RetainJointPort2752.md). |
-| W1 | Walk numerical inputs, port [Receipt.paid, room and Receipt.sound](WalkPort2752.md) | width bills | L | Supply 69 receipts on the fixed grid, three per load 6…28. Bound eight positions per receipt after summing d. Alternatively prove bill ≤ U and apply [receipt](RetainSource2752.md). |
-| W2 | Walk stage inputs, main Reuse.check_grid and ready_grid | grid proof, done | S | Specialize both results to the same cuts as W1. No saved stream or external state equality is needed on this route. |
-| W3 | Natural terminal, port [WalkRows and terminalOfRows](RetainJointPort2752.md) and [walk6 through walk28](WalkPort2752.md) | retain port | M | W1, W2. Through 19 use joined_eq_sum. From 20 use joined_large, flightUpper and entire. Use the existing three small measured bounds. Sum ≤ 105096406426/10⁹. |
-| W4 | Retain replay identification, missing `sourceRows2752` in `RetainJoint2752.lean` | retain port | S | Z, W3. Pair the revised JointRows and the original WalkRows on the actual source. This is the ledger's open identification. It adds no further numeric check once both proofs use the specified functions. |
-| W | Source comparisons to retain, port [retainOfRows](RetainJointPort2752.md) | retain port | S | W4. Use 1029.945644 + 105.096406426 = 1135.042050426 ≤ 1136. Apply retain_natural for ∑ retainedAt ≤ 1136 + 123/1000. Restate the port with the revised caps before applying it. |
-| J1 | Joint plan, positivity and dom, main [PathsAt](../../src/Uniform2752InteriorBandSchedule.lean), port [Covers](BandPort2752.md) | band port | L | Construct the finite paths with valid keys and nonnegative masses. Prove the pointwise cover on interiorD ∧ Helpers.A for the selected plan using [BandCover](BandCover2752.md). |
-| J2 | Physical Sound, main [BandProof and sound_of_programs](../../src/Uniform2752InteriorBandProgramSound.lean), port DrawPaid and paidSound | band port | L | J1. Instantiate the physical program per selected case, prove recurrence and exact evaluation at previous. Pay the entire trace fibre once at the unconditional price. Bound ordinary f by affine Y, keeping all zero cases. |
-| J3 | 75 width/load bounds, port [onePair, PairBound, PairTotal and jointPairs](BandPort2752.md) | band port | L | J2. Prove each sumBound for that f. Use the exact weights, one ceiling per pair and 2220768243 + 3752528 ticks. Produce 2²⁰ · totalCost exactRows ≤ 2224520771. |
-| L | Late low loads, port [lowTicks2752, lo2752, lateDirect2752, lateBatched2752 and lateSum2752](LatePort2752.md) | late bill | L | Discharge the 12 q=3…6 comparisons for [Six.weighted](../../src/LateDirectChecked.lean). Instantiate the shared projection and weightedIncompleteClosed, then the batched cap. Check availability of the generated shared rows on the build branch. |
-| M | F, J, L and hF, hJ, hL, main [hM1_of_fold](../../src/Uniform2752LocalFourHM1Fold.lean) | security assembly | S | W, J3, L. Use the generic `images2752_low_bill` in `SecurityClose2752.lean` with the scale 5713/4002 and F=1136, J=2224520771/2²⁰, L=1144. Check F ≤ 1432 and J ≤ 2135.5. Prove 10⁶ · (5713/4002) · tableCost repairRate ≤ 10375. |
-| X | Local `images2752_security` in `SecurityClose2752.lean` | security assembly | S | R, M, H, G and the rank instance. Apply security_images2752_rankStep with no free arguments left. |
+| Z | Stated | `CommonPairRows`, i.e. `∀ t : Fin 28, 3 ≤ t.val + 1 → commonPairRow t ≤ pairCap t` | — | Sol, Uniform2754WorkerThreeGroupedPair §5, TicketChainBound and SourceReview. Use triangular support, installed fuel 521 and the corrected height-zero case. Certify the 26 individual bounds. |
+| W1 | Missing | 69 bounds `widthCost S t i ≤ (U : ℚ) / 10^9`, t = q−1, q = 6–28, i : Fin 3 | — | Sol, WalkReceiptCorrection §§2–4 and SourceReview. Use settingsAt through q = 19, then WalkBill §6. Supply six Stored premises. WalkPort.Receipt needs U+6 with the corrected ceilings, or pass the bound at U directly. Certify prefix, transition and terminal upper keys. |
+| W2 | Proved | Reuse.check_grid and ready_grid at the same cuts | — | Uniform2752WalkGuardGrid, specialize for the 27 late setups. |
+| W3 | Stated | `dutyPrice (Radius.naturalDeck gridUnit) ≤ 117578906 / 10^6` | — | Sol, WalkTerminalCaps and WalkReceiptCorrection, close the grid from W1–W2. |
+| W4, W | Proved | CommonPairRows and W3 imply `(∑ i : Fin 26, Ordinary2754.retainedAt i) ≤ 1136 + 123/1000` | — | Uniform2752RetainAssembly.retainOfCommon. Its pairSum is 1016573717 / 10^6. Z and W3 still need suppliers. |
+| J1 | Stated | PathsAt.pos, valid and the pointwise `Covers p` of BandPort for the actual indexed families | — | Sol, InteriorJointClosure §2 and InteriorJointReview. Use Uniform2752InteriorJointPaths.Family.cover after giving the actual positive support, filling, path keys and simultaneous distinctness. |
+| J2a | Stated | Uniform2752InteriorBandProgramSound.BandProof.inputs, prog, v, e, trace, checks, recur and eval at matrixKernel | I17 partly | Sol, InteriorJointClosure §§3.1–3.3, InteriorLoadBound. Supply Checked, RecurTarget, Ends, MixFit, EntryFit and the rounded evaluation at previous k q c. |
+| J2b | Stated | BandProof.pay for every trace u, summing the entire selected fibre multiplied by `(16 * 2^k.val : ℚ)^q * 2^200` | I17 | Sol, InteriorJointClosure §3.4 with InteriorHistory, InteriorHistoryReview and InteriorJointReview. Preserve forced and extra arrivals, suppressed edges and multiplicity. Only assert L ≥ q at live dates. Complete the mapping to the 6032 trace states and the physical entry certificates. |
+| J3 | Missing | `2^20 * totalCost exactRows ≤ 2233210306` and hence `totalCost exactRows ≤ 4271/2` | I17 upstream | Sol, InteriorJointClosure §4, InteriorHandoff and InteriorJointReview. Certify all 75 PairBound cells, then sum 2220768243 plus spill 3752528. Scale once by 257/256, round up. Use BandProof.bound and multiply back before the original price comparison. |
+| L | Proved | `lateSum ≤ 1144` | — | Uniform2752LatePort.lateSum2752 includes direct and batched comparisons. |
 
-## Named inputs and where they close
+The chosen J cap is 2239234048 ticks. The scaled bound leaves 6023742.
+It does **not** imply the 2224520771 premise of images2752_low_bill_of_ticks.
+Use the generic fold in M. Use the same target for the rank instance, reader and bills.
 
-This index follows the application above down to the interfaces
-that still need witnesses. Main means a declaration exists. It
-does not turn a named assumption into a proved fact.
+## Scope and handoff
 
-| Input on the selected route | Discharging row |
-|---|---|
-| Keygen.Plan, Budget, fits, Local | K. The keygen output must exist even on fallback. |
-| fuel, slots, wire, query, accepts, issue, verify | S. The same parameters must serve Issued.Signing and Issued.Verify. The wire can use full buffers as both types with stamp t b = t, salt and pack identity and parse = some. Defining accepts by the verifier path makes S12 immediate by parse injectivity. S11 must then establish that very path for each issued buffer and reach the correct query. |
-| [Plan.lost_bound](../../src/Uniform2752TopKey.lean) inputs D, covers, draws and onMiss | A, coordinated with K. Use the event that the tree returns none. This probability bound needs a cover of its own even when dropping K5–K7. |
-| [JointSeamAvg.tail_all](../../src/Uniform2752JointSeamAvg.lean) and [key_direct](../../src/Uniform2752KeyFailure.lean) | A, coordinated with S. Supply Family for the same lost event, including CandidateImage, Loaded and FreshVisitAvg at each secret and message. With eK = 717/2¹⁴² and eT = 2⁻³⁹⁵ the sum is 725/2¹⁴². Use frames_only_budget after key_direct. |
-| PrefixCalls and the prefix argument of hkg_of_prefix | G. [CSeg](KeygenPrefixPort2752.md) is proposed. Preserve calls in exact simulation cuts. |
-| Reader2752, its Fintype and DecidableEq fields, RowsPremise, Comparison | R assembles R1–R6 and R11. R5 supplies record, bt, bs, bb, bo, rec_top, rec_suffix, rec_branch, rec_owner, B, keep, joint and its two laws. R6 supplies all finite instances. |
-| UpperRow.enabled_hi, e_hi and OwnerRow.t_hi, nb_F | R1 for each secret and raw table, including off support. |
-| [DrawSplit, FirstPass, FirstPasses](../../src/Uniform2752MaskRows.lean), UpperFacts, OwnerFacts | R2, R3 via firstPasses_of_facts and law_of_facts. |
-| [Schema, FreeNone, RuleOff](../../src/Uniform2752CoupledSchema.lean), [Uses, OffN](../../src/Uniform2752CoupledService.lean), [Adaptive](../../src/Uniform2752CoupledExchange.lean) | R7 instantiates the schema and schedule. R8 uses sum_transfer on the actual free coordinates. |
-| [Deep, OtherDisj, OtherFree, OtherOff, Prescribed, BgForm](../../src/Uniform2752CoupledDeepRule.lean) | R7. Use the placed representative at the actual label. The snapshot's [prescribed_canon](../../src/Uniform2752CoupledTables.lean) asks for equality at every label. Prove Prescribed directly or narrow that premise. |
-| Family.free_law, presc_law, dec_enc, GateDisj, TableWord, Background and the equality of the other rule | R7 on every history. Use the four-family instance for upper hits. See [coupled_gate](../../src/Uniform2752CoupledGate.lean). |
-| [UData, PhysLive, UpShape, gate_disj4 and tableword4](../../src/Uniform2752CoupledUpper.lean) | R7. For every chain query at the physical packet, the submitted live operand equals its actual label. Verify Shape on all upper cells, including free ones. Extend W by table lookup on unused arguments and prove CandWord. |
-| [covered_of_steps](../../src/Uniform2752DescentRows.lean) arguments hAt, mateStep, actStep, pairStep and start | R9. Use both ordered root outputs, unary and pair steps at each first occurrence and the final active cut 13+c. Instantiate event_of_covered at the actual gathered list. |
-| Main [StepsOff and descentK_of_steps](../../src/Uniform2752DescentAssembly.lean) | R9. Physical steps off the paid events belong to the synchronized descent. Supply Steps for the actual list and use [mem_prefix](../../src/Uniform2752DescentPrefix.lean) for its prefix. |
-| QData, MData, RData, VarSel, FixedIn, ValOut, UniqueM, CandWord, RecShape and the installation assumptions | R7 via [ReaderMixture §4](ReaderMixture2752.md). Match candidates to actual words. Pair seeds and show equality off installed addresses for [bg_reduce](../../src/Uniform2752CoupledInstall.lean). |
-| [Coupled](../../src/Uniform2752PlayerPathCases.lean), AllSites, AvailSpec, Close, Required, ProjEq and the three terminal memberships of [covered_of_mem](../../src/Uniform2752DescentCover.lean) | R7 for the table, R9 for first occurrences, hidden inputs, closure growth, no marks and the actual submitted bits through degree 35. |
-| pay_cases_keep_gk arguments w0, w1, Keep, InputEvent, coupled, split, descent and the event data | R9. Use weight one, retained wins, SignSplitKG with no IGen and DescentK. Use the actual list in the physical descent and event_nil on the auxiliary list. |
-| residual_sum arguments I, L, Kc, star, mid, ε, N, hI, hK, hL | R9 supplies the three estimates. R10 combines them with the policy price. Keep Kc on the full draw. |
-| Rp, hR, h16, h32, h64, A, B₁–B₄, h₁–h₄, cover, rest, hm, hf | H0–H3. LargePort.Prices, Physical and Arithmetic are proposed in [LargePort](LargePort2752.md). H4 is a different common choice of A. |
-| Sheet, scale, retain, joint, late, hF, hJ, hL | M with sheet ⟨5713/4002,0,0,0,0⟩. W, J3 and L supply the amounts. |
-| retain_natural unit positivity, direct and terminal. JointRows, WalkRows, Receipt, Check, ready | Z, W1–W4. Only Check and ready are needed from the proposed StreamInput, AtStage and guard route. W2 gives both directly. |
-| PathsAt.pos, valid, PathKey.Valid, cover, Sound, BandProof.checks, recur, eval, pay | J1 for the schedule and cover. J2 for [Inputs, Program.Checked](../../src/Uniform2752InteriorBandProgram.lean), RecurTarget, the successful evaluation and whole-fibre price. |
-| [Ends, MixRows, Initial, Terminal](../../src/Uniform2752InteriorBandEnds.lean), [EntryFit, MixFit](../../src/Uniform2752InteriorBandEntryFit.lean), PhysicalDate, w0, init0, terminal, legal, mass, entry | J2 via [physical_program](../../src/Uniform2752InteriorBandPhysicalProgram.lean). These supply the checked row, support and entry inequalities. |
-| Covers, DrawPaid, PairBound, PairTotal in [BandPort](BandPort2752.md) | J1, J2, J3. Certified against xOf is needed only on the individual fallback. |
-| Six.weighted low input and [weightedLate](../../src/Uniform2754ChainLateProofDpWeightedClose.lean) inputs | L. Use the late direct proof and [weightedIncompleteClosed](../../src/Uniform2754ChainLateProofDpIncompleteClosed.lean). |
-| RankStepHoldsNarrow, hT, R, hM1, hH1, hkg | X. The rank instance and rootCostV_chosen already supply the first two. The others are R, M, H and G. |
+After T, prioritize the common HT3 launch and lower/owner witnesses.
+They feed A5, S11 and R1–R3. Keep the R9 release and writer proofs
+attached to the same endpoints. In parallel the retained cells, 69
+receipts and 75 joint comparisons can be transcribed independently.
+A conditional wrapper, a numerical replay and a branch file are three
+different forms of evidence. None by itself closes a physical premise.
 
-[Request Physical](../../src/Uniform2752ReqCallsPackets.lean)
-is a separate structure with nonneg, stable, base, request, work
-and loss fields. If used for the signing failure estimate, supply
-it under A. It cannot discharge LargePort.Physical.
-
-## Additional obligations for the full certificate
-
-* K5–K7 follow on the shared [KeygenTie](../../src/Top2752KeygenEvidence.lean)
-  route using the footprint and [Local.budget_iff](../../src/KeygenTreeMoment.lean)
-  applied to keygen_moment_of_tie. No uniform 395260 cap is needed.
-* S3–S7 supply signing termination. Choosing fuel and slots equal to
-  one still constrains S11. Using a false ready predicate in
-  [SignLoop.Checked](../../src/SignLoopTermination.lean) makes Local
-  vacuous but requires the entry segment to cover the whole run
-  within its prices. It does not provide the Issued.Signing path.
-* A1 supplies the signing moment. In [AverageSign](../../src/SignAverageMoment.lean)
-  take the union of the message footprints as queries and the exact
-  compression count as count. This supplies queries, covers, count
-  and dominates. The moment remains to prove. The split route also
-  needs a joint cover and the early failure estimate.
-
-## Separate routes
-
-* **D1, assigned to the direct bound role.** [Certificates](../../src/Uniform2754IncompleteD1AreaSchedule2752.lean)
-  needs dom, book and input. [bank](../../src/Uniform2754IncompleteD1Schedule2752.lean)
-  supplies Bank and [capped](../../src/Uniform2754IncompleteD1Targets2752.lean)
-  bounds the target sum. A separate L task must still supply hasPrices,
-  the moment comparison, and 2016 CellCheckHatAt instances with Fits,
-  packed Inputs, area and fits, MarkerWords and the capDot inequalities.
-  [Quote and Bounds](../../src/Uniform2754IncompleteD1MarkerPair2752.lean)
-  can supply marker comparisons. [Rerouting](D1Routes2752.md) preserves
-  the comparisons but supplies no packed fit. This is the gapRows
-  route, separate from the late pooled incomplete sum in L.
-* **Revised chain, assigned to the revised chain role.** The L task for
-  [byRBooks](../../src/Uniform2754ChainThreeNamedRevisedBins.lean)
-  needs RBooks including RPool.ok, and the per-load rExcess bound.
-  It prices tripleRows. J3 instead prices all of exactRows together.
-
-## Critical path and unowned work
-
-Counting dependencies in this decomposition, the longest chain is
-**R1 → R2 → R3 → R6 → R7 → R9 → R10 → R11 → R → X**.
-R4 feeds R6 directly. R5 only feeds R. R8 joins
-at R11 and needs C. Start K and S early enough to feed A and C.
-The ordering measures dependency depth. Durations remain unknown.
-Z still needs the source comparison and certified arithmetic on the parallel path
-Z → W4 → W → M → X.
-
-All mandatory rows have assigned owners. The security assembly
-role takes A after K and S specify their outputs. **Unowned
-optional work** is H4. Taking H0–H3 avoids H4.
+K5–K7, S3–S7, A1, certificate resource gates, the alternative H4
+count test, D1 area schedule and revised triple chain are outside this
+security route. A local cost or stop bound used by A5 or S11 is still
+required. Do not import the entire termination or average-moment chain
+solely to get completeness.
