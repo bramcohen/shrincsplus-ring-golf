@@ -10,12 +10,6 @@ set_option maxRecDepth 16000
 
 variable {s t z u d : MachineState} {x : Paid} {y : ℕ}
 
-theorem TopBank.marks (b : TopBank s) (leaf : (s.getMem 0x1100).toNat < 412)
-    (j : ℕ) (hj : j < Attached.count .ht2) :
-    (OwnerCodec.bytes (Attached.markValue .ht2 s j)).toNat < 2^121 * 131 := by
-  exact b (Reveal.Top.mark (s.getMem 0x1100).toNat j s)
-    (Reveal.Top.mark_bounds (s := s) leaf hj).2.2
-
 private theorem highTwo (v : Reveal.Record) (hi : v.third = 2) :
     ¬ (OwnerCodec.bytes v).toNat < 2^121 * 131 := by
   rw [OwnerCodec.bytes,hi,BitVec.toNat_append,
