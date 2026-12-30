@@ -728,3 +728,8 @@ use disjoint ranges if combined in the same proposal.
 ReaderMeasureGateFree2752 proves free_gate for any selected gate,
 free_upper for the entire upper family and free_chain for its
 chain packets.
+
+ReaderMeasureChainFree2752.moved_free applies this gate test
+to the allSched permutation assuming the two per-class fields,
+membership of the class in the chain domain and identification
+of phys with the true packet.
