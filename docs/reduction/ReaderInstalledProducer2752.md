@@ -1977,3 +1977,6 @@ prefix of length n to s with pad s = 0, slots s ≤ 1150000, n+b ≤
 first_pass_room for the bound and wins at zero for the test. This
 argument requires the real sequence ending in a typed selection. It
 does not infer a first-pass win from an arbitrary successful signature.
+
+ReaderInstalledSequence2752 transcribes the event sequence and
+winningOfSequence. Verification pending.
