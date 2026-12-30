@@ -1908,3 +1908,28 @@ columns have that same member.
 
 ReaderInstalledCatalogGrid2752 transcribes ofCatalog and catalogGrid.
 Verification pending.
+
+## 44. Read a winning order backwards from the owner statuses
+
+The one-sided Gate.owner lemma goes from a list win to a status.
+For constructing an order from reached callbacks we need the other
+direction, at the actual remaining budget.
+
+```lean
+theorem winOfStatus (c : Fin (newCT 0))
+    (carry : (s.getMem 0x18f0).toNat = c.val) (small : pad s < 14)
+    (step : status s (f x) = 1 ∨
+      (status s (f x) = 0 ∧
+        lost (strictHit c) (matchOffer c) f xs (14-(refusals s (f x)).toNat) = false)) :
+    Wins c f (x::xs) s
+```
+
+Use Gate.tests at level zero and rewrite the carry to the observed
+memory value. Write d for drawn, e for screened and r for the current
+pad word. At positive budget lost is false immediately on d and e.
+If d fails, status is zero, refusals stay at r and lost recurses on
+the unchanged budget. Otherwise d holds and e fails. Status cannot
+be one, so the second alternative provides the tail at the incremented
+pad. Since r is below 14 there is no wrap and this is exactly the
+predecessor budget consumed by lost. The argument concerns status.
+A successful exit must separately exclude a veto to use the order.
