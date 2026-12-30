@@ -82,7 +82,7 @@ theorem commonSim (run : SimRun restricted s ideal k P)
 end SignerLog.HT3Clear
 
 namespace LogCap.BootProof
-open SignerLog.HT3Clear (restricted CommonPrefix returnedPC dualTrace commonSim)
+open SignerLog.HT3Clear (restricted CommonPrefix returnedPC commonSim)
 open Alias29.Images.FieldTree (Node)
 open Signer.Scan (chosenPair)
 
@@ -97,20 +97,7 @@ theorem agreementFromSim {sk : SecretKey} {m : Message} {h : Hash} {p : Node × 
     TopAgreement sk m h p := by
   obtain ⟨t,n,c,walk,pc,post⟩ := commonSim run endpc safe
   obtain ⟨hit,pair⟩ := success t c post
-  obtain ⟨path,qs,trace,safe⟩ := entry.trans walk
-  obtain ⟨_,v,k,_,back,cap,priced,_⟩ := pricedReturn sk m h
-  have ref := (dualTrace priced).2.1
-  have a := path.finish (.inl pc) (show i+n ≤ i+n+k by omega)
-  have b := ref.finish (.inl back.2.1) (show k ≤ i+n+k by omega)
-  have len : i+n = k := congrArg Prod.snd (a.symm.trans b)
-  have room : i+n ≤ CYCLE_LIMIT := len.le.trans (cap.trans (by decide +kernel))
-  have state : (evalWithAnswerFn h (topCall sk m)).1 = t :=
-    congrArg Prod.fst (path.finish (.inl pc) room)
-  have list : calls h (topCall sk m) = qs := trace.finish (.refl _) pc room
-  refine ⟨?_,?_,?_⟩
-  · rw [state]; exact hit
-  · rw [state]; exact pair
-  · rw [list]; exact safe
+  exact agreementFromPrefix (entry.trans walk) pc hit pair
 
 #print axioms agreementFromSim
 end LogCap.BootProof
