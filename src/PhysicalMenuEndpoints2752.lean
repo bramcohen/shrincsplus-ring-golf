@@ -32,7 +32,7 @@ theorem walk_labels (h : Follows q s hdr base nonce L) (n : ℕ) (hn : n ≤ 7) 
     refine ⟨root,fun hd => ?_⟩
     split
     next e => rw [e]
-    next e => exact mark (Nat.le_of_lt (lt_of_le_of_ne hd e))
+    next e => exact mark (by omega)
 
 theorem installed (h : Follows q s hdr base nonce L) (hd : d ≤ 7)
     (done : Done s t hdr dest (spec q s hdr base d nonce)) :
