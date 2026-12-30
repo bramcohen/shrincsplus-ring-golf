@@ -1,0 +1,94 @@
+import SignLogRetainedTopRoute2752
+
+/-! See SignLogRetainedTopRoute2752.md. -/
+noncomputable section
+namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
+open scoped Classical
+set_option autoImplicit false
+set_option maxRecDepth 22000
+set_option maxHeartbeats 2400000
+
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open Alias29.U2752.Signer.Scan
+open PathWire (profile topCount)
+open Uniform2752.Digest (Place layout)
+open Verifier.Descriptors (profileIndex)
+open Verifier.Reference.Selected (leafWord)
+open Verifier.PathBudget (width start repeats leafIndex treeKind shallow cutoff)
+open SignerLog.HT3Walk (WalkCopy savedValue savedHeader savedTag)
+open SignerLog.HT3Clear (TopStart)
+variable {x : Paid} {d w z s i a t : MachineState} {r : Retained x d w z s i}
+  {p : Place} {K : Fin 4} {m j : Nat}
+
+open Alias29.U2752.LogHeap.Logical.Traverse (stepDirection)
+
+def topPathMod (K : Fin 4) (m : Nat) :=
+  Wire.pathMod K ⟨((start K 4).val + m)%36,Nat.mod_lt _ (by decide)⟩
+
+def parentHeader (K : Fin 4) (m i : Nat) : Word :=
+  (treeKind 3 ||| (BitVec.ofNat 64 i <<< 16)) |||
+    ((BitVec.ofNat 64 (shallow K 3 + 1) + BitVec.ofNat 64 m) <<< 28)
+
+theorem firstTopBand : ∀ f : Fin 412,
+    savedHeader (HT3.node f.val 1) =
+      mergeHeader 2 3 (HT3.key f.val / 2) (if f.val < 312 then 0 else 1) := by
+  decide +kernel
+
+theorem topBands (K : Fin 4) : ∀ m : Fin 7, m.val < topCount K →
+    ∀ j : Fin (topHigh K / 2^(m.val+2) + 1), topLow K / 2^(m.val+2) ≤ j.val →
+      savedHeader j.val = parentHeader K m.val (j.val - 2^(topCount K-m.val)) ∧
+      Alias29.U2752.HT3.Frames.modulus j.val = topPathMod K m.val := by
+  fin_cases K <;> decide +kernel
+
+theorem topParentBand (p : Place) (lt : m < topCount (profile p)) :
+    let j := HT3.node p.2.2.2.val (m+2)
+    savedHeader j = parentHeader (profile p) m (HT3.key p.2.2.2.val / 2^(m+2)) ∧
+      Alias29.U2752.HT3.Frames.modulus j = topPathMod (profile p) m := by
+  have cap := (topCounts (profile p)).2.2.1
+  obtain ⟨lo,hi⟩ := topInterval p
+  have bound : HT3.node p.2.2.2.val (m+2) ≤ topHigh (profile p) / 2^(m+2) := Nat.div_le_div_right hi
+  rw [← topParentOffset p lt]
+  exact topBands (profile p) ⟨m,by omega⟩ lt
+    ⟨HT3.node p.2.2.2.val (m+2),Nat.lt_succ_of_le bound⟩ (Nat.div_le_div_right lo)
+
+theorem topKeyShift (p : Place) (j : Nat) :
+    HT3.word (HT3.key p.2.2.2.val) >>> j =
+      BitVec.ofNat 64 (HT3.key p.2.2.2.val / 2^j) := by
+  have small : HT3.key p.2.2.2.val < 2^64 := by
+    have := p.2.2.2.isLt
+    unfold HT3.key
+    split <;> omega
+  apply BitVec.eq_of_toNat_eq
+  rw [BitVec.toNat_ushiftRight,HT3.word,BitVec.toNat_ofNat,Nat.mod_eq_of_lt small,
+    Nat.shiftRight_eq_div_pow,BitVec.toNat_ofNat,Nat.mod_eq_of_lt
+      (lt_of_le_of_lt (Nat.div_le_self _ _) small)]
+
+theorem Retained.topFold (r : Retained x d w z s i) (lt : m < topCount (profile x.p)) :
+    savedHeader (HT3.node x.p.2.2.2.val (m+2)) =
+      foldHeader (treeKind 3) (r.dirAt 3 >>> m)
+        (BitVec.ofNat 64 (shallow (profileIndex r.a) 3 + 1) + BitVec.ofNat 64 m) := by
+  rw [(topParentBand x.p lt).1,foldHeader,Retained.dirAt,r.topKey,r.idx,
+    stepDirection,shiftStep,topKeyShift]
+  rfl
+
+theorem Retained.topFirstHeader (r : Retained x d w z s i) :
+    savedHeader (HT3.node x.p.2.2.2.val 1) =
+      mergeHeader 2 3 ((leafIndex 3 (leafWord r.a 3)).toNat / 2)
+        (shallow (profileIndex r.a) 3) := by
+  have small : HT3.key x.p.2.2.2.val < 2^64 := by
+    have := x.p.2.2.2.isLt
+    unfold HT3.key
+    split <;> omega
+  rw [firstTopBand x.p.2.2.2,r.topKey,HT3.word,BitVec.toNat_ofNat,Nat.mod_eq_of_lt small,
+    r.idx,(topCounts (profile x.p)).2.2.2]
+  unfold profile Stores.profileNumber
+  split_ifs <;> rfl
+
+#print axioms firstTopBand
+#print axioms topBands
+#print axioms topParentBand
+#print axioms topKeyShift
+#print axioms Retained.topFold
+#print axioms Retained.topFirstHeader
+end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
+end
