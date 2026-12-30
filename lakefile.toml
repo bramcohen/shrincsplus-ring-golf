@@ -2339,6 +2339,7 @@ globs = [
   "HT3LaunchFoundState",
   "HT3LaunchFourRunState",
   "HT3LaunchFourth2752",
+  "HT3LaunchFourthLoadedState",
   "HT3LaunchFourthSeekState",
   "HT3LaunchFourthStore2752",
   "HT3LaunchFourthTip2752",
