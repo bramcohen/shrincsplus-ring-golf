@@ -4593,6 +4593,8 @@ globs = [
   "SignLogCapChildInventory2752",
   "SignLogCapChildJoin2752",
   "SignLogCapChildKeep2752",
+  "SignLogCapChildLaunchInputs2752",
+  "SignLogCapChildLaunchOwner2752",
   "SignLogCapChildLeaf2752",
   "SignLogCapChildLists2752",
   "SignLogCapChildLive2752",
