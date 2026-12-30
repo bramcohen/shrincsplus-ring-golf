@@ -296,3 +296,7 @@ handles arbitrary joint tests of source and destination, and does
 not condition the free-fibre argument on the exterior.
 In particular the same construction carries all CM projections and
 the FF test to ordinary uniform row indices.
+
+ReaderMeasureInteger2752 clears the product of denominators once.
+integral gives every rational statistic and count_event every
+event on the resulting Population.
