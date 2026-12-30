@@ -2012,3 +2012,6 @@ preserves every permitted reply. For Done itself use OfferAt.allowed
 at the callback. Finally the packet identity identifies the masked
 reply with response at the computed index. No comparison between the
 two hashes on unobserved packets is needed.
+
+ReaderInstalledPhysicalEvent2752 transcribes the index, mask replay,
+and physical event lemmas. Verification pending.
