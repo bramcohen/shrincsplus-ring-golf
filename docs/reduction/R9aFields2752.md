@@ -212,3 +212,43 @@ ReaderFieldsInstalled2752 substitutes the installed panel and the
 current public argument into install_of_reads. Applying offered_iff
 to that equality and the arrived witness yields Trial.Offered. The
 family and its agreement proof remain explicit parameters.
+
+## Determinism on the signer and its precise scope
+
+For fixed sk and h take **all** arguments u, with any history, view or
+ticket. Let S(u) consist of the successful states reached from
+tailEntry sk u.m by Arrived under h. If nonempty choose a member and
+read its returned buffer. Otherwise use none. This changes only payload.
+It is well defined without completeness or a fuel premise. For T and U
+in S, append the reflexive postcondition at U to the second arrival by
+Arrived.continueWith. Apply Arrived.halt_post to the first arrival,
+using the success of U. The result is T = U. In particular u.m = v.m
+alone suffices for equal outputs. Substitution in offered_iff discharges
+the panel equation for every arrived Offer in any such trial, including
+every retained choice of the saved slots. No trace or range hypotheses
+are needed here. This fixes the output even if two descriptions of a
+visit used different witnesses for the saved reads.
+
+A second statement handles different full oracles. For the actual
+bounded signer program programs .sign (sk,m), let L be the list of
+queries made under h. If g agrees with h on L, covered proves equality
+of the return values. For successful runs from_result gives the read
+buffers, unique by the preceding paragraph. The weaker sufficient
+premise of agreement on the intersection of the two executed query
+lists also works. Induct on the oracle program. In the query case the
+initial request is in both lists. Its answer agrees, hence the two
+continuations are the same program. Any query in the intersection of
+their lists lies in the original intersection. Apply induction. This
+compares bounded executions without requiring agreement elsewhere.
+
+There is an important scope distinction. A fixed secret key is not a
+fixed hash oracle. ReaderPreparation §1 explicitly leaves physical
+message and salt coordinates to be filled later. A function chosen
+separately at each h need not be a legitimate fixed preparation.
+Intersection agreement is also not automatic when even the initial
+salt reply varies. For example two salt sequences starting at 0 and 1
+can reach the same salt 1 at their second and first candidates. This
+shows only why the intersection proof cannot be applied from equality
+of the ticket. It does not exhibit different returned bytes. The
+remaining case needs invariance to the skipped prefix or a narrower
+set of supported calls established by the physical preparation.
