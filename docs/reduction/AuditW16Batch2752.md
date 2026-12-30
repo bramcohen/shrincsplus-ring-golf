@@ -284,3 +284,208 @@ deep packet bullets, sibling inversion order). InputStorage coverage of the
 path interval, x.rowIndex, profile versus key naming in note 2. Arithmetic
 of `PathFold.words` word 0. The `pkRootOf_nat` commutativity step. The
 dispatch and lower inversions in note 5 and the total-function remark.
+
+## 6. Correction to sections 0 to 5: the Lean transcriptions exist
+
+When I wrote sections 0 to 5 I searched the five note commits, main and
+4075861af. I had not fetched worker 16's later branches. Three of them
+carry Lean and descend from 4075861af: bramcohen/astra-w16-release-lean
+(30d1bd1b35), bramcohen/astra-w16-actual (7e00356fd9) and bramcohen/astra-w16-cap-bridge
+(a4d194b46d). The last is a superset of the other two for the files below.
+None is merged to main. A text scan of the Reader, SignLogLinked,
+SignLogCap, SignLogActual, SignLogProducerJoin, SignLogPhysicalOffer,
+SignLogSelectedSources and SignLogReader files at a4d194b46d finds no
+`sorry`, `axiom`, `admit` or `native_decide`. I cannot build, so this is a
+text check only.
+
+Every item I listed as "stated nowhere" or "doc only" is a Lean theorem
+or definition at a4d194b46d:
+
+| Item | File and line at a4d194b46d |
+|---|---|
+| `issued`, `routed_mem` | ReaderInstalledHistory2752.lean 35, 58 |
+| `tail_sources` | SignLogSelectedSources2752.lean 14 |
+| `Front.physicalOffer` | SignLogPhysicalOffer2752.lean 22 |
+| `Front.actual` (unique tail) | SignLogActualOffer2752.lean 17 |
+| `producer_of_fields` | SignLogActualOffer2752.lean 46 |
+| `Edges`, `Edges.lower`, `Edges.top` | SignLogLinkedCuts2752.lean 19, 30, 59 |
+| `Joined`, `Win` | SignLogProducerJoin2752.lean 51, 26 |
+| `FinishCalls`, `sim_calls`, `PrefixCalls.finish`, `lower_calls` | ReaderPassingExit2752.lean 16, 19, 29, 96 |
+| `PrefixCalls`, `calls_stable` | ReaderPassingCalls2752.lean (55 for calls_stable) |
+| `dispatch_calls` | ReaderPassingLayer2752.lean 78 |
+| `through_draw` | ReaderPassingOwner2752.lean 123 |
+| `passing_list` | ReaderPassingQueries2752.lean 115 |
+| `machine_of_replay` | ReaderPassingMachine2752.lean |
+
+The Lean statements agree with what the notes say and with what I derived
+by hand: `tail_sources` has the bound on every Source as an explicit
+hypothesis; `producer_of_fields` takes the unique-tail fact and one Cuts;
+`Win` has exactly the six draw premises I listed in section 4;
+`machine_of_replay` supplies all seven `Machine` fields from six
+hypotheses, which closes gap 1 of section 1 once `won_compile` (section 7)
+provides them. So the "missing or unstated premise" column of the summary
+table reduces to this: the notes themselves do not carry the statements or
+the pin, but the statements exist. The findings that the stated lemmas
+follow and that no premise is vacuous stand. The pin finding is sharper:
+the notes should cite a4d194b46d (or the branch), not only 4075861af.
+
+## 7. Second batch (eight notes)
+
+All eight note commits are docs only over f27b3e579a. Each note has a Lean
+file of the same name at a4d194b46d (bramcohen/astra-w16-cap-bridge), and I compared
+the note with that file's statements.
+
+| Note | Commit | Lean file first added |
+|---|---|---|
+| ReaderWinningMachine2752.md | 6bd3ef980b | cb4635ed7 |
+| ReaderWinningWalk2752.md | 26c9f1adf1 | 0931ad60e |
+| ReaderGrantClosure2752.md | cbd75d62df | 78097185f |
+| ReaderFirstOccurrence2752.md | e2f0a91bd3 | e8643ef66 |
+| ReaderCommonOperands2752.md | 271e9db007 | ca17b7942 |
+| SignLogLinkedRows2752.md | b011d60f94 | 7e00356fd |
+| SignLogLinkedColumns2752.md | 7636f482e8 | 83087bcfb |
+| SignLogCapBridge2752.md | 933ea1e264 | 0456424b6 |
+
+### 7.1 ReaderWinningMachine
+
+Target is `Won pg sk h pk es` (ReaderWinningMachine2752.lean 20-23), which
+is literally the existential in the note. The event lemma is `hash_events`
+and `finish_events` (ReaderWinningLog2752.lean 52, 62). The generalized
+invariant is `Tracks` (lines 19-24) with three fields: every log entry
+equals its sign evaluation, every issue in es is in the log or still ahead
+in the tree, every read of the tree is in es. These are the three
+requirements in the note. `won_player` (line 59) is the induction and
+`won_compile` (line 82) the specialization, with hypotheses same (verify
+programs equal pointwise), win, issues, reads. All four are stated in the
+note. Follows. Not vacuous: an es equal to the tree's own events satisfies
+issues and reads. The note's last sentence correctly leaves the history
+equality to the next note.
+
+### 7.2 ReaderWinningWalk
+
+`Preserves` (ReaderWinningPad2752.lean 23-25) is subset plus "every issue
+of the larger is in the smaller", with refl, trans, cons, read and reverse
+(27-46) as the note lists. `unpack_id` (50), `extra_reads` (60: Preserves
+and length = d + length), `padded` (76: Preserves and length ≤ cost) match.
+`won_walk` (ReaderWinningWalk2752.lean 26) has win, pay, room
+`d + c(t) ≤ N`, agree; `won_priced` (48) has d = 4, B = 3115008 and
+`4 + Q ≤ calls keygen + N`. Follows; the proof text at lines 34-46 is the
+note's argument.
+
+Premises to flag.
+1. `PaidIssues pg sk h B es` (Pad 72-74) is `B + 1 ≤ calls h (pg .sign
+   (sk,m))` at every issue in the tree, with B = 3115008. This is a lower
+   bound of 3,115,009 hash calls on every reached signing run. The note
+   states it and says a global floor of 1 does not suffice. It is not
+   vacuous in form, but nothing in the note or the file shows it holds for
+   the submitted signer, and a signer that returns early on some message
+   would falsify it. It needs an owner.
+2. `won_priced` also needs `kg : evalWithAnswerFn h (pg .keygen sk) = some
+   pk`, the keygen floor 3 and the sign floor 1. The note mentions the two
+   floors but not kg.
+3. `agree` (the real run at N equals es) is a hypothesis in Lean; the note
+   says "equality of the real and public runs at N transports", which is
+   the same input, stated.
+
+### 7.3 ReaderGrantClosure
+
+`Grant` (ReaderGrantClosure2752.lean 21-30) is the round predicate with
+exactly the four sends: mate at `e = mateDeg a h j` with `j ≤ 45`, leaf at
+row 45 with `e = leafDeg a h`, the unary step from e+1, and the join at
+`j < 45`, `e = A j` with both zeros at j+1. `degree_le` (15) is the
+weakening lemma, `Grant.sound` (32) the conclusion, with no bound on n.
+`table`, `strict`, `table_eq` (63-71) give the table identity, and
+`grant_mem` (85) transports along `es <:+ allEvents` to the final gathered
+set. Follows. All premises stated. Not vacuous (Grant at round 1 is
+inhabited by any mate). The scope limits in the last paragraph (no claim
+about the fixed half zero, soundness only) match the Lean, which proves
+soundness only.
+
+### 7.4 ReaderFirstOccurrence
+
+`past`, `past_next`, `past_suffix`, `first_event` (ReaderFirstOccurrence2752
+17-37) give the least index with `i < N`, absent at i and present at i+1.
+`cache_event` (46) is the cache-hit lemma. `first_ask` (62) has the public
+prefix agreement for all `i ≤ N` as its only hypothesis besides membership
+and returns the ask continuation, the index, the cache miss, the answer
+equation at `PublicRun.visible x r`, and the suffix. `first_issue`
+(ReaderFirstIssue2752 17) returns the sign continuation, `p.sign` on the
+view after merging grants (`fun j => r j || p.grant es m j`), the equation
+with the real sign evaluation, and the suffix. Each sentence of the note
+has its conjunct. Follows. Not vacuous. The closing paragraph's use of
+`grant_mem` is consistent with 7.3.
+
+### 7.5 ReaderCommonOperands
+
+`Common w v` (ReaderCommonOperands2752.lean 18-26) has path (two current
+values x, y, Good on both sides, equal `opposite` words), leaf (two
+successful screens with equal 128-bit combined words) and top (two
+in-range candidates with equal 128-bit words, with independent tokens,
+nodes and keys). `Common.fields` (28) takes the seven literal equalities
+and returns `Fields w v`. The supporting lemmas are in
+ReaderOperandBounds2752.lean: `path_room` (15, the masked-branch table
+bound m times field range ≤ 2^128), `split_value` (19), `path_value` (38),
+`leaf_value` (52), `top_value` (62, division by 2^19, 5, 75723). These are
+the note's three computations. Follows. No quotient equality is an input,
+as claimed. Not vacuous: `Common w w` holds for any signature that passes
+the verifier. I rechecked the split-branch arithmetic by hand: with
+b = m·(q/131) + u mod 2^120 mod m < 2^120, the word b + (q mod 131)·2^120
+has low part b, b/m = q/131 because the remainder is below m, and high
+digit q mod 131, so the quotient is recovered.
+
+### 7.6 SignLogLinkedRows
+
+`StepsAt` (SignLogLinkedRows2752.lean 14-15) is the displayed recurrence
+and `StepsAt.run` (17) its conclusion. `Rows` (30-43) has mate, mark, own,
+start, guardSteps, guardStart, matching the three bullets, including the
+radix 135 when `Forward.value a 46 = 22` and length `Forward.value a 46 +
+12`. `Rows.ordered`, `parent`, `descend`, `labels` (46-63) are the chain in
+the note, and `Rows.first` (71) gives the node X under the Fits premise.
+Follows. One detail the note omits: the guard steps use the header
+`Unpack.tag a`, not `d.header`. Not vacuous: the tables of an honest
+creation satisfy Rows.
+
+### 7.7 SignLogLinkedColumns
+
+`Agree`, `PlainRun`, `PlainRun.run`, `Agree.pair`, `Filled`, `Filled.run`
+are SignLogLinkedSuffix2752.lean 19-60 and match the Local suffixes
+section, including that `Filled.run` needs agreement only through
+`PairWrite.need l i`. `Columns` (SignLogLinkedColumns2752.lean 19-27) has
+plain for `j < plain` and filled for each `i : Fin 9` with the literal
+`BitVec.ofNat 129 (PairsEnd.tip w l i)`. `Columns.append`, `fold`, `ends`
+(29-65) are the append induction, and `Columns.packet`, `Columns.tip`
+(75-87) give the T l equation. Follows. Not checked: the inequality
+`2 * Row.delay i ≤ i` and the `used`/`padding` bound, which the Lean proof
+carries. Not vacuous.
+
+### 7.8 SignLogCapBridge
+
+`SelectedAt` (SignLogCapBridge2752.lean 17-21) is the displayed predicate
+and `selected_path` (23-28) the displayed conclusion; its three-line proof
+is the note's argument (`selected`, then `selected_result`), and the
+`Arrived` argument is unused as the note says. `selected_of_joined`
+(SignLogCapJoined2752.lean 20-29) introduces `SelectedAt` from the
+unique-tail fact and `Joined`. Follows. Not vacuous in form. The note's
+closing caveat is the real remaining input: `Offer`, the unique tail and
+`Joined` must come from one retained physical history, and
+`callback_exits` alone does not give them.
+
+### Batch 2 summary
+
+| Note | Matches Lean at a4d194b46d | Unstated premise | Vacuous premise |
+|---|---|---|---|
+| ReaderWinningMachine | yes | none | none |
+| ReaderWinningWalk | yes | `kg` not mentioned | none, but the sign floor of 3,115,009 calls per reached issue is undischarged |
+| ReaderGrantClosure | yes | none | none |
+| ReaderFirstOccurrence | yes | none | none |
+| ReaderCommonOperands | yes | none | none |
+| SignLogLinkedRows | yes | guard header is `Unpack.tag a` | none |
+| SignLogLinkedColumns | yes | none | none |
+| SignLogCapBridge | yes | none | none |
+
+Not checked in batch 2: any build or `#print axioms` output; the proofs
+beyond the statements, except the two short ones quoted; `under_exact`,
+`compile_eq`, `walk_done`, `walk_step`, `cache_true`; whether the
+3,115,009-call floor holds for the signer; `Roots`, `OfferReads` and
+`Done` in `physicalOffer`; the definitions of `Opp`, `Owner` and `Label` in
+SignLogLinkedFold2752.lean.
