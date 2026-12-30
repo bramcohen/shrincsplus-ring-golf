@@ -180,6 +180,11 @@ variable {u : ℕ}
 
 def offOwners (w : Fin u) := univ.erase w
 
+theorem off_card (w : Fin u) : Fintype.card ↥(offOwners w) = u-1 := by
+  rw [Fintype.card_coe,offOwners,card_erase_of_mem (mem_univ w),card_univ,Fintype.card_fin]
+
+#print axioms off_card
+
 theorem owner_cost (w : Fin u) (n y : ℕ) :
     2048 * avg (fun p : ↥(offOwners w) × Bits n =>
       if endpoint p.1.val.val n p.2 = y then (1 : ℚ) else 0) ≤ Fresh.rate u w.val n y := by
@@ -194,9 +199,7 @@ theorem owner_cost (w : Fin u) (n y : ℕ) :
     · intro p _ r _ eq
       exact Prod.ext (Subtype.ext (Fin.ext (congrArg Prod.fst eq)))
         (faithful n (congrArg Prod.snd eq))
-  have card : Fintype.card ↥(offOwners w) = u-1 := by
-    rw [Fintype.card_coe,offOwners,card_erase_of_mem (mem_univ w),card_univ,Fintype.card_fin]
-  rw [avg,Fintype.card_prod,card,bitCount,← sum_filter,sum_const,nsmul_eq_mul,mul_one,
+  rw [avg,Fintype.card_prod,off_card,bitCount,← sum_filter,sum_const,nsmul_eq_mul,mul_one,
     ← mul_div_assoc,Fresh.rate]
   exact div_le_div_of_nonneg_right
     (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr bound) (by positivity)) (by positivity)
@@ -210,14 +213,12 @@ theorem center_mass (w : Fin u) :
 theorem off_mass (hu : 1 < u) (w : Fin u) (F : Fin u → ℚ) :
     (u : ℚ) * avg (fun x => if x ≠ w then F x else 0) =
       ((u-1 : ℕ) : ℚ) * avg (fun x : ↥(offOwners w) => F x.val) := by
-  have card : Fintype.card ↥(offOwners w) = u-1 := by
-    rw [Fintype.card_coe,offOwners,card_erase_of_mem (mem_univ w),card_univ,Fintype.card_fin]
   have eq : univ.filter (fun x => x ≠ w) = offOwners w := by
     ext x
     simp [offOwners]
   have pos : 0 < u := by omega
   have pos' : 0 < u-1 := by omega
-  rw [avg,avg,Fintype.card_fin,card,← sum_filter,eq]
+  rw [avg,avg,Fintype.card_fin,off_card,← sum_filter,eq]
   have same : ∑ x : ↥(offOwners w), F x.val = ∑ x ∈ offOwners w, F x :=
     sum_attach (offOwners w) F
   rw [same]
@@ -233,6 +234,25 @@ theorem fresh_mass (hu : 1 < u) (w : Fin u) (n y : ℕ) :
   rw [avg_prod] at h
   exact mul_le_mul_of_nonneg_left h (by positivity)
 
+/-- The same initial center set is used for all later intervals. -/
+theorem center_set_mass {q : ℕ} (hu : 1 < u) (w : Fin u) (S : Finset (Fin q))
+    (F : Fin q → Fin u → ℚ) :
+    (u : ℚ)^q * (∏ l, avg (fun x => if l ∈ S then (if x = w then (1 : ℚ) else 0)
+      else if x ≠ w then F l x else 0)) =
+    ((u-1 : ℕ) : ℚ)^(q-S.card) * ∏ l ∈ Sᶜ, avg (fun x : ↥(offOwners w) => F l x.val) := by
+  have full : (u : ℚ)^q = ∏ _ : Fin q, (u : ℚ) := by simp
+  have rest : ((u-1 : ℕ) : ℚ)^(q-S.card) = ∏ _ ∈ Sᶜ, ((u-1 : ℕ) : ℚ) := by
+    rw [prod_const,card_compl,Fintype.card_fin]
+  rw [full,← prod_mul_distrib,← prod_mul_prod_compl S,prod_eq_one,one_mul,
+    rest,← prod_mul_distrib]
+  · refine prod_congr rfl fun l hl => ?_
+    simp only [if_neg (mem_compl.mp hl)]
+    exact off_mass hu w (F l)
+  · intro l hl
+    simp only [if_pos hl]
+    exact center_mass w
+
+#print axioms center_set_mass
 #print axioms center_mass
 #print axioms off_mass
 #print axioms fresh_mass

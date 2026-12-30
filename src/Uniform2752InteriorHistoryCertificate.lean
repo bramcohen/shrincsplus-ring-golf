@@ -174,7 +174,7 @@ open Short2755.Primary.RootGame.Alias29.Reentry
 open Contacts Paths Batch InteriorFoldRecur
 open _root_.Alias29.Digest (Ticket)
 
-variable {k : Fin 3} {q : ℕ} {F : Family k q} {c : Case} {g : Program State}
+variable {k : Fin 3} {q : ℕ} {F : Family k q} {c : Case}
 
 structure Slices (F : Family k q) (c : Case) (g : Program State)
     (u : Program.Trace State 11) (B : Fin 11 → Type) [∀ i, Fintype (B i)] (X : Type) where
@@ -190,20 +190,26 @@ structure Slices (F : Family k q) (c : Case) (g : Program State)
   external : ∀ z, ∑ x ∈ active z, cost z x ≤
     (g.init u.1 * g.guard (vert u.1 u.2 (Fin.last 11))) * ∏ i, w i (z i)
 
-theorem blocks_of_slices (data : ∀ u : Program.Trace State 11,
-    ∃ (B : Fin 11 → Type) (_ : ∀ i, Fintype (B i)) (X : Type),
-      Nonempty (Slices F c g u B X)) : Blocks F c g := by
+theorem full_of_slices {n : ℕ} {G : ℕ → ℕ → ℚ} {w : ℕ → State → State → ℚ}
+    (pos : ∀ a b, 0 ≤ G a b)
+    (data : ∀ u : Program.Trace State 11,
+      ∃ (B : Fin 11 → Type) (_ : ∀ i, Fintype (B i)) (X : Type),
+        Nonempty (Slices F c (program n q G w) u B X)) :
+    FullPayment F c (program n q G w) := by
   intro u
   obtain ⟨B,fin,X,⟨s⟩⟩ := data u
-  refine ⟨(∀ i, B i),inferInstance,B,fin,s.code,id,s.w,s.pos,s.localBound,?_⟩
-  intro z
-  have h : portion F c u s.code z ≤ ∑ x ∈ s.active z, s.cost z x :=
-    normalized_cover (s.cover z) (s.slices z)
-  rw [sum_eq_single_of_mem z (mem_filter.mpr ⟨mem_univ _,rfl⟩) (fun j hj ne =>
-    (ne (mem_filter.mp hj).2).elim)]
-  exact h.trans (s.external z)
+  refine fiber_payment F c u _ s.code s.w s.pos s.localBound ?_ ?_
+  · apply mul_nonneg
+    · simp only [program,initial]
+      split <;> positivity
+    · simp only [program,terminal]
+      split
+      · exact mul_nonneg (pos _ _) (by positivity)
+      · exact le_rfl
+  · intro z
+    exact (normalized_cover (k := k) (s.cover z) (s.slices z)).trans (s.external z)
 
-#print axioms blocks_of_slices
+#print axioms full_of_slices
 end
 
 /-! Conditional interface for the selected grid. Only traces with a
@@ -265,7 +271,7 @@ structure Certificate (F : Family k q) (c : Case) (f : Kernel) where
 theorem Certificate.bound (h : Certificate F c f) (hq : q ≤ 28) :
     avg (fun b => avg (F.toPaths.sched selected c b)) ≤ handoff * kernelCost f k q c := by
   refine schedule_bound h.firstDate _ h.ends hq h.pos h.fit h.mix h.nn
-    (blocks_of_slices ?_) h.first h.other h.recur h.eval
+    (full_of_slices h.pos ?_) h.first h.other h.recur h.eval
   intro u
   by_cases live : supported F c u
   · exact h.slices u live

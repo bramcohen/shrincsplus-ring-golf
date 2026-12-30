@@ -595,7 +595,9 @@ cannot in general be averaged over independent owners.
 
 HistoryProduct.original_cover and owner_product give the two
 comparisons. HistoryFresh.center_mass, off_mass and fresh_mass
-perform the one-label normalizations for u > 1.
+perform the one-label normalizations for u > 1. The product in
+center_set_mass extracts (u−1)^(q−|C|) before center_sum counts
+the choices of C.
 
 ## Lean interface and remaining inputs
 
@@ -604,7 +606,8 @@ Its joint_of_certificates takes Family.Pays and event inclusion,
 a Certificate per selected case, PairBound for the same kernel and
 the sum of the ceilings. The case requires physical checks, recurrence,
 evaluation and a decomposition into slices for every supported trace.
-To price a slice, supply the support injection, a positive product
+HistoryCertificate.full_of_slices sums directly by the tuple of
+block choices. To price a slice, supply the support injection, a positive product
 estimate for each assignment and the matching comparison. Concrete
 witnesses for these inputs and the numerical pair comparisons remain
 external.
