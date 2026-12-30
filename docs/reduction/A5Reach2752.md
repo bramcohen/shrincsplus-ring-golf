@@ -42,3 +42,39 @@ The old AfterBuilder asks for an invariant at every state satisfying LogHeap.Fir
 Apply builder_span and after_builder. At the actual resume PC the environment holds, the pad is zero and the safe frame is preserved. Use root_start. At the resulting state the heap is empty, its shape and links hold, and the tree word at 0xb2008 is preserved. Credit is positive, free_total supplies twice the record budget, and fits_all pays the initial potential, 62 times (credit+1), and 12 times 320 plus 2627 from work minus 40 plus the root setup cost in parentheses, i.e. work − (40 + rootSetup). These facts give Ready. Now offerSearch on framed_runs and loop_steps produce both the terminal End and a stopped trace. Precompose End with both preserved frames. The count tables and both salt words survive. Add root_start to the span. Its block count is at most twice totalRecords plus credit. Its ordinary cost is at most work + 198 credit + 14 times 65536, and its length is at most the sum of those two bounds by the zero pad. These are precisely the layer ceilings. Prepend the builder with accounting.
 
 The same endpoint now has a Report, Preserved, Tables, a FixedSegment to that state and Arrived from the original request. Reverse the equality postcondition with a zero-cost next step when needed. This is CountedSupply on every layer. On the actual cut-free successful path use its Arrived component to peel to that report, exclude tags zero and four as above, and append the installed handoff on tag one. Thus both countedRows and countedHalt can drop the lower search assumption altogether.
+
+## One physical installation for both owner obligations
+
+For any `Ring extra old d p n k R`, irrespective of how the salt was
+written, there exists a first seek A with all of
+
+* `Charge h R A 807293 32881286` (allow weakening the block component),
+* `SearchStart (height p) R A`, `ExtraKeep R A`, fresh counters and
+  installed join headers at A,
+* `SameSalt R A` and equality at 0x70010.
+
+Here and below Charge with weakened blocks means its segment and
+prefix projections with their inequalities weakened separately.
+Use the single-sided `metadata_run`, `LogCharge.descend` from
+`initial` for 44 rows, `blocks_price`, and `after_rows`. Retain
+the copy output as well as the clear state. The proof of
+`Twin.rows_extra` takes just this one side's metadata, frame and copy
+output. It therefore also works without a normalized partner. Apply
+`seekHeaders` from that clear state. Its ExtraFrame covers both words
+16 and 24 and the log through 0x582d0 by ExtraWord.bounds. Compose
+the two extra frames. Both salt words and the pad are in InputStorage
+by the half-open interval [0x70000,0x70018). The charge is the sum of
+price(height,44) and zero blocks, ordinary 32853187 + 28099.
+Heights 4 through 6 give the common block bound.
+
+For a scanned ring with Tables use ring_frame then install_frame on
+that same A. Consequently OwnerWithDecode follows from the local
+FixedSegment starting at A with exactly 1938936 blocks and 655385152
+ordinary cycles left to the same Cut. Bind the charge's segment with
+post Eq A to this continuation. On the cut-free halt side use
+arrived_of_prefix on its prefix and peel against the given halt.
+The resulting A has the same OwnerFrame, and both arrivals are on
+the original execution. Starting owner_search at A thus avoids any
+seek relation on the ring PC. Transport SameSalt by transitivity.
+A proof that the pad is zero still requires its original value or a
+subsequent zero store. Equality alone does not establish zero.
