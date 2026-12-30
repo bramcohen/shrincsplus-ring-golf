@@ -2322,6 +2322,7 @@ globs = [
   "HT3LaunchContinuedState",
   "HT3LaunchCrossedStack",
   "HT3LaunchCrossedState",
+  "HT3LaunchDecide64State",
   "HT3LaunchDispatchState",
   "HT3LaunchDown2752",
   "HT3LaunchDownBound2752",
