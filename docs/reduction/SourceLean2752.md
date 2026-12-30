@@ -781,3 +781,34 @@ before increasing load. Keep either failure distinct from a failed
 numerical inequality. Neither pilot alone implies a larger load.
 
 [Direct pilot](../../src/SourcePilotDirect2752.lean) and [Walk pilot](../../src/SourcePilotWalk2752.lean) attempt those two tests. Both are unvalidated diagnostics.
+
+### Pooling before regular column expansion
+
+Fix u,b,q. For a batch xs of weighted outputs write P(w) for the
+natural polynomial obtained from blockMass w by substituting X for E
+and X^(q+1) for L. All palette exponents and case distinctions are
+independent of X. Thus P(w).eval R is the original block at R,R^(q+1).
+Put S = sum over xs of weight times P(state), U = 1 + S.eval 1.
+For every natural r, including r beyond the degree,
+
+    S.eval U / U^r % U = value (fun x => incoming u b q x.2 r) xs.
+
+Indeed packed_digit gives the coefficient at r on the left, even for
+U=1. Distribute coefficient extraction through addition and constant
+multiplication, then apply packed_digit in reverse at each state's
+own radix. No two-variable degree claim is needed. Both sides use
+the very same substitution even for a malformed state.
+
+The prefix is (inc,k,x,y,tx,ty). It determines the guard k+x+n ≤ q
+and the entire rowKey for every n. For a homogeneous nonempty batch
+passing inRange throughout, evaluate columns just once at the first
+prefix with the pooled digit function above. For every column price F
+this preserves value compared with expand (regularGood u b q).
+Proof by batch induction with fixed representative: the empty digit
+vector prices at zero, and weighted vector addition preserves value
+by distributing through concat twice and using column_eq. The tail
+may be empty. For other batches fall back to regularGood expansion.
+Partitioning recursively by any prefix hash preserves the same value
+by partition_eq and append_eq, including hash collisions. This is a
+saving in digit and column counts. Larger pooled radices may offset
+it, so timing is required before choosing it as the default.
