@@ -3385,6 +3385,7 @@ globs = [
   "HT3WalkCallerBelowPacket",
   "HT3WalkCallerLowAway",
   "HT3WalkFillMissRestart",
+  "HT3WalkFillRightFits",
   "HT3WalkFillTwinOffer",
   "HT3WalkFinishedJoinNodes",
   "HT3WalkFinishedLayout",
