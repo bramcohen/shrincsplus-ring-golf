@@ -2515,3 +2515,34 @@ is `(List.range 29).map Trial.expected = (List.range 29).map expected`
 by rfl, and both defaults are zero.
 
 All 29 entries match in independent integer tabulation, including the largest 52,124-bit value. Redirect MiniLate → MiniGrid. SHA256 `3865d60b7f38ae04ef4c7db945890a78b33c23a4a170d294e5a3255888c97c92`. Saving 126,336 bytes including the individual axiom commands.
+
+## Pair law and search share one table
+
+At b=2,3,4 the two source lists have lengths 41,61,91 respectively.
+Direct integer comparison gives Search = 0 :: 0 :: Pair.drop 2
+in all three cases. In Pair both initial rows are the constant
+2^20 in each of the 80 slots, since at least one list is empty.
+Preserve this distinction even though the positive lengths agree.
+
+Generate Pair using the exact same start, next and digs as tabs.
+Beginning with start, take one next before producing the first list
+because the b=1 list is empty. For each subsequent b use the square
+of the current state both for the digs input and for the next state.
+For row t use n=(t+1)/2 and m=t/2 and the rows expression
+w = (d[n] / Y^m % Y) n! m! mod B^80, C=2^(bt).
+After i steps of scan the remaining word is floor(w/B^i) and the
+accumulator is the sum of its first i original base-B digits.
+This follows by Euclidean division at the next step. At that step
+append the ceiling of 2^20 times the updated sum divided by C.
+These are cumulative counts of a subset of the C equiprobable
+assignments by the pair law, so each ceiling fits 21 bits. Equivalently
+the original successful scan supplies an upper bound by a 21-bit
+digit. Recheck tab_ok unchanged and compare both groups of three
+lists by rfl, since scan alone permits nonminimal upper bounds.
+
+Independent pilots at t=15,16 for each b, and also t=0..14, agreed
+by splitting the residues in halves. For x,y choices of left-half
+list sizes multiply the convolution of the two smaller count laws
+by choose(n,x) choose(m,y), then sum. At one residue the count is
+concentrated at nm. Truncating after index 79 preserves every lower
+coefficient since degrees are nonnegative.
