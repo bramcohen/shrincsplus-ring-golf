@@ -974,3 +974,34 @@ In menuOfCache take R to be MenuMatch and s the masked trial hash.
 Evaluating equality of s at a query in D away from p gives precisely
 the locality premise. Convert the left value from the ordinary menu
 to the compiled menu as above, using the same six projections.
+
+### Recovering the upper origin from a measurement snapshot
+
+For Snapshot u of ReaderMeasureFamilies2752, only u.raw is needed
+from the base for the reference hash. Use key zero. At request
+(seed128 0) a set the reference answer to scatter u.raw a, otherwise
+zero. This is well defined by distinct. In u.placed the answer at
+each such request is the same. Indeed cls_prfL gives none, hence
+placed_off removes the placement. For the remaining installed hash
+use Snapshot.gather_at followed by injectivity of gather.
+
+Strengthen support of allTrees sk to the following disjunction on
+each query. Either it is classified, or it is request (seed128 sk) a
+for some valid Address a. Each chain step is classified by cls_step
+with the earlier bounds. In the refresh branch i < htN l implies
+i/12 < (htN l + 11)/12 = nGrps l. The four cases of l identify
+treesL l with trees at the corresponding Fin 4. Induct through seqM
+with initial index j and length n satisfying j+n ≤ grpCalls l g.
+Its head gives the final bounded call index for Address. Compose
+through walkL, treeSeq and allTrees as in the support proof.
+
+Now assume only that the pre-column chainPacket is u.packet, the
+ordinary table h gives u.placed on actual physical chain cells,
+and u.raw is the raw table of the base. On the query list for
+u.placed, every classified q is physical by ordered_get as above,
+so mix ref h agrees there. Each other query is an indexed request
+by the strengthened support, and the preceding calculation gives
+agreement there too. Therefore the query lists coincide. Applying
+kth identifies the two packet maps. Together with the supplied
+operand and release functions this yields UpperOrigin, without
+repeating any assumption about the packet on the mixed hash.
