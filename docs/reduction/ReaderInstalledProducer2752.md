@@ -686,3 +686,37 @@ Transcription in ReaderInstalledKey2752, ReaderInstalledRoot2752 and
 ReaderInstalledCompiled2752 uses Bank.book ⊆ D for the three root sites,
 by the upper header lemma. SignedRow.runMatch also supplies the exact
 active set and the actual signed menu. Queue verification pending.
+
+## 13. Fields of RunGrid for the generated trial
+
+Use B = installedDraw rows Q sites back, t = runTrial rows Q sites back
+inside, with b the base map, s its secret map, f the destination table map.
+The result has type
+
+```lean
+RunGrid B b f hb (compute s) t
+```
+
+Assume `∀ y, f y = lastTableAt B y`, `∀ y, s (b y) = key y.2.1 y.2.2`,
+`∀ y z, b y = b z → B.coins y.1 = B.coins z.1`, bank and message coverage,
+and scanAt on each usable column. The remaining local input at any usable
+z, arbitrary grid-mark witnesses h with AtSource, and fixed locator is
+LocalFacts.retain, obs, source and target together with
+
+```lean
+∀ q u, u < (h q).stop → (t z).Agree u → (t z).Active u →
+  IsSign (t z).p (t z).tree (t z).x u → signing.AtNode (t z) u
+```
+
+where signing is the inverse member's signer. This is evidence of visits
+only for actual prior sign steps. In particular it has no Clear premise.
+
+Substitute f by function extensionality. The hash is definitional.
+Base equality gives the key equation by passing through s. Use §12 common
+and grid, and installedPay at the definitionally fixed height and token
+budget. Use runGate with the expanded trace and trialOff. All deep and
+salt queries have first coordinate zero and therefore lie in the bank.
+For LocalFacts.point, AtSource identifies the old trial as some t y, so
+both points reduce to point2752. Apply runMatch at z and Match.prior to
+the supplied evidence to get LocalFacts.write. Pass the four observation
+fields through unchanged.
