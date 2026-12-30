@@ -41,5 +41,25 @@ theorem launch_peel (x : ShrincsGolf.Input SignerLog.sub.sizes .sign)
   exact allCounts.preserve a.carry.counts fun q hq =>
     LogCap.ht2_counts_word hit out q hq.bounds.1 hq.bounds.2
 
+/-- `launch_peel`, also keeping the arrival from the paying state. -/
+theorem launch_arrive (x : ShrincsGolf.Input SignerLog.sub.sizes .sign)
+    (init : z = initialState SignerLog.sub .sign x)
+    (a : LogCap.ScanAt z tree h mark fs i j old)
+    (sel : Uniform2752.GiveUp.Phys.selectPhys mark fs (h (SaltWire.index z h i)) = some p)
+    (pay : Paying old u i (h (SaltWire.index z h i)) p)
+    (run : Arrived u h T) (halt : Issued.Halt SignerLog.History.im T) :
+    ∃ d w, AttachedEntry z h old d (2^25-(i+1)) (26-(j+1)) (h (SaltWire.index z h i)) p ∧
+      Arrived u h w ∧ Arrived w h T ∧
+      Request LogCap.extra old d p (2^25-(i+1)) (26-(j+1)) .ht2 w ∧
+      LogCap.Tables w ∧ SameSalt d w := by
+  obtain ⟨d,decode,hit⟩ := a.attached sel pay
+  obtain ⟨w,k,c,walk,_,_,out,path⟩ :=
+    ht3_run hit a.carry.path.children a.carry.path.table.top
+  have req := a.initial_request x (init.trans (legacy_initial x)) pay decode hit out path
+  refine ⟨d,w,hit,.steps decode (.steps walk (.next rfl)),peel_steps (peel_steps run halt decode) halt walk,req,?_,SameSalt.top out⟩
+  exact allCounts.preserve a.carry.counts fun q hq =>
+    LogCap.ht2_counts_word hit out q hq.bounds.1 hq.bounds.2
+
 #print axioms launch_peel
+#print axioms launch_arrive
 end Alias29.U2752.SignerLog.CapIssue
