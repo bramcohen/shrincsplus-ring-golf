@@ -16,17 +16,9 @@ set_option maxHeartbeats 2200000
 variable {d : Height} {x : Slot d} {L : Finset (Slot d)} {s t : MachineState}
 
 theorem Payload.marks (a : Payload L x s t) :
-    record t (addrOf x) = record s (addrOf x) ∧
     (bytes (record s (addrOf x))).toNat < 2^121 * 131 ∧
     (bytes (record t (addrOf x))).toNat < 2^121 * 131 := by
-  have marks := a.mark
-  simp only [load,BitVec.add_assoc,Signer.MenuChain.Triple.mk.injEq] at marks
-  refine ⟨?_,markBound _ _ a.small,markBound _ _ (by rw [a.mark]; exact a.small)⟩
-  unfold record
-  have one : t.getMem (addrOf x+24) = s.getMem (addrOf x+24) := marks.1
-  have two : t.getMem (addrOf x+32) = s.getMem (addrOf x+32) := marks.2.1
-  have three : t.getMem (addrOf x+40) = s.getMem (addrOf x+40) := marks.2.2
-  rw [one,two,three]
+  exact ⟨markBound _ _ a.small,markBound _ _ a.otherSmall⟩
 
 private theorem word (s : MachineState) (x : Slot d) :
     s.getWord32 (addrOf x+48) = extractWord32 (s.getMem (addrOf x+48)) 0 := by

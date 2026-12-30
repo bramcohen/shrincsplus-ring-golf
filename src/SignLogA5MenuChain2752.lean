@@ -145,6 +145,24 @@ theorem sameSpec (q : Hash) (hdr : Word) (base d nonce : ℕ)
     spec q t hdr base d nonce = spec q s hdr base d nonce := by
   rw [spec,spec,l,r]
 
+/-- Capture affects only the mark. See R9aMenu2752.md. -/
+theorem walkRoot (q : Hash) (hdr : Word) (base d e n : ℕ) (x : Triple) :
+    (walk q hdr base e n x).1 = (walk q hdr base d n x).1 := by
+  induction n generalizing x with
+  | zero => rfl
+  | succ n ih =>
+    simp only [walk]
+    exact ih _
+
+theorem sameRoot (q : Hash) (hdr : Word) (base d e nonce : ℕ)
+    (l : load t (t.getReg .x6) = load s (s.getReg .x6))
+    (r : load t (t.getReg .x7) = load s (s.getReg .x7)) :
+    (spec q t hdr base e nonce).1 = (spec q s hdr base d nonce).1 := by
+  rw [sameSpec q hdr base e nonce l r]
+  exact walkRoot q hdr base d e 7 (initial q s hdr base nonce)
+
+#print axioms walkRoot
+#print axioms sameRoot
 #print axioms first
 #print axioms unaryStep
 #print axioms tail

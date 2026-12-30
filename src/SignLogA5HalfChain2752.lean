@@ -89,16 +89,15 @@ theorem complete (q : Hash) (tag : Chain.Header p hdr)
   have cy := quarter_cell a.ho a.hi (show 1 < 2 by decide) r.isLt
   obtain ⟨w,u,run,pu,hu,lu,mw,lw,rw',out⟩ := call q tag a pcA hd cx cy ptsA
   obtain ⟨z,v,run',pv,hv,lv,mz,lz,rz,out'⟩ := call q tag b pcB
-    (by rw [data.degrees 0 (by decide)]; exact hd) cx cy ptsB
+    (data.degrees 0 (by decide)) cx cy ptsB
   have same : Paired L w z := cache.move
     (Cache.Keep.region _ (fun x _ _ => congrFun mw x))
     (Cache.Keep.region _ (fun x _ _ => congrFun mz x))
   have ll := (same.live _ hl).root
   have rr := (same.live _ hr).root
   rw [quarterAddr] at ll rr
-  have eq := Chain.sameSpec (s := w) (t := z) q hdr (parent o.val i.val) (degree s 0) 0
+  have eq := Chain.sameRoot (s := w) (t := z) q hdr (parent o.val i.val) (degree s 0) (degree t 0) 0
     (by rw [lw,lz]; exact ll) (by rw [rw',rz]; exact rr)
-  rw [data.degrees 0 (by decide),eq] at out'
   have flagA := out.flag
   have flagB := out'.flag
   rw [← halfAddr o i k] at out out'
@@ -108,7 +107,8 @@ theorem complete (q : Hash) (tag : Chain.Header p hdr)
       s.getMem (half o.val i.val k.val+48) from congrFun mw _,
       show z.getMem (half o.val i.val k.val+48) = t.getMem (half o.val i.val k.val+48) from congrFun mz _]
     exact linkMeta ptsA ptsB hl hr
-  exact ⟨u,v,run,run',(same.fill cold out out' (Cache.smallSpec _ _ _ _ _ _) md).1,pu,pv,hu,hv,lu,lv,flagA,flagB⟩
+  exact ⟨u,v,run,run',(same.fillAcross cold out out' eq (Cache.smallSpec _ _ _ _ _ _)
+      (Cache.smallSpec _ _ _ _ _ _) md).1,pu,pv,hu,hv,lu,lv,flagA,flagB⟩
 
 #print axioms joinRun
 #print axioms call
