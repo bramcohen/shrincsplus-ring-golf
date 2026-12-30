@@ -1585,3 +1585,6 @@ the very same copy source. Its low theorem (§33) uses the witnessed
 output and kept-copy facts and f.pair.fixed. This works for each
 retained callback of the paid attempt and requires no assumption
 about what happened to its later selected menu fields.
+
+ReaderInstalledPaidLow2752 transcribes Paid.privateWords and
+ForwardStored.low. Queue verification pending.
