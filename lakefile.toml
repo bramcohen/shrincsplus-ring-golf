@@ -2363,6 +2363,7 @@ globs = [
   "HT3LaunchLazyFirst2752",
   "HT3LaunchLazyInventory2752",
   "HT3LaunchLazyJoin2752",
+  "HT3LaunchLazyJoinState",
   "HT3LaunchLazyLoaded2752",
   "HT3LaunchLazyLoop2752",
   "HT3LaunchLazyPersistent2752",
