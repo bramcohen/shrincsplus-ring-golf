@@ -1,5 +1,5 @@
 """Exact Walk terminal panels, combining constant-tail ledger charges."""
-from collections import Counter, defaultdict
+from collections import Counter
 from functools import cache, lru_cache
 from math import factorial, perm
 from pathlib import Path
@@ -7,9 +7,10 @@ import sys
 
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here))
-from Uniform2754WorkerThreeMenu import DEN, divisor, sleep, sparse
-from Uniform2754WorkerThreeWalkFees import G, cold, front, hot, rank, rear
+from Uniform2754WorkerThreeMenu import DEN, divisor, sleep
+from Uniform2754WorkerThreeWalkFees import G, cold, hot, rank
 from RetainRankSeries2752 import terminal_row
+from RetainOverlapSeries2752 import joins
 
 
 @cache
@@ -29,16 +30,7 @@ def by_count(q, k, minimum):
     """Construct the tariff reader for this one destination count."""
     scale = divisor(q)
 
-    @cache
-    def quote(r, d, m, v, limit):
-        rows = defaultdict(lambda: defaultdict(list))
-        for big in range(1 + int(q > 12)):
-            left = front(q, d, k, r, m, bool(big))
-            right = rear(q, v, limit, 4 if r else 2, bool(big))
-            for degree, group in sparse(q, k, left, right, minimum, bool(big)).items():
-                for a, y, x in group:
-                    rows[degree][a].append((y, x))
-        return {degree: sorted(group.items()) for degree, group in rows.items()}
+    quote = cache(joins(q, k, minimum))
 
     @lru_cache(maxsize=240000)
     def line(r, d, m, s, recent, degree, v, j, limit):
