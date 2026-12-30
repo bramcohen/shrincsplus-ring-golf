@@ -427,3 +427,5 @@ without rational arithmetic. It does not yet evaluate the prefix.
 [SourceLanePeaks2752](../../src/SourceLanePeaks2752.lean) identifies both installed peak operators with exact natural maxima at their native scale.
 
 [SourceTerminal2752](../../src/SourceTerminal2752.lean) computes the full grouped terminal as a natural at 1278 bits on every feasible marked state.
+
+[SourceDirectRow2752](../../src/SourceDirectRow2752.lean) applies terminalNat_eq through the installed common prefix to upper-bound commonPairRow.
