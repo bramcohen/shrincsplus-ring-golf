@@ -483,3 +483,7 @@ component has domain restricted by a proof of savedSlot.
 ReaderFieldsVisit2752 packages the reference comparison in SavedLink
 and the installed producer duties in Visit. Visit.same allows two
 different physical hashes and two different messages at one ticket.
+
+ReaderFieldsRows2752 gives Trial.offered_of_row and payments_of_rows.
+The latter preserves the failed branch verbatim. At a successful
+branch the installed links are required only under the retention test.
