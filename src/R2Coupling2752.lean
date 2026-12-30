@@ -21,8 +21,12 @@ def exchange {X Y Z : Type} (e : Equiv.Perm (X × Z)) :
     (X × Y) × Z ≃ Z × (X × Y) where
   toFun w := ((e (w.1.1,w.2)).2, (e (w.1.1,w.2)).1, w.1.2)
   invFun w := (((e.symm (w.2.1,w.1)).1,w.2.2), (e.symm (w.2.1,w.1)).2)
-  left_inv := by rintro ⟨⟨x,y⟩,z⟩; simp
-  right_inv := by rintro ⟨z,x,y⟩; simp
+  left_inv := by
+    rintro ⟨⟨x,y⟩,z⟩
+    exact congrArg (fun u : X × Z => ((u.1,y),u.2)) (e.symm_apply_apply (x,z))
+  right_inv := by
+    rintro ⟨z,x,y⟩
+    exact congrArg (fun u : X × Z => (u.2,u.1,y)) (e.apply_symm_apply (x,z))
 
 def readerPerm (sp : DrawSplit J) {ask : Fin n → Tape n → Option sp.N} (hc : Causal ask) :
     (J → Ans) × Tape n ≃ Tape n × ((sp.N → Ans) × Table (2^256)) :=
