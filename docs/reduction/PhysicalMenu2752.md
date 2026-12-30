@@ -424,3 +424,15 @@ the nonnegative scale, sum and apply the same marginal to Z in
 reverse. This gives eM using a single transport identity rather than
 two aggregate inequalities. It needs no selection made at a dummy
 step and does not condition the exterior on the future history.
+
+### Half pointers in the machine proof
+
+[SignMenuMiss2752.halfCall, lines 620–625](https://github.com/bramcohen/shrincsplus-ring-golf/blob/0bc29f3e1/src/SignMenuMiss2752.lean#L620-L625)
+proves x6 = x and x7 = y from the two zero-extended lanes at x31+48.
+The preceding Points and Cell.load32 identify those lanes with the
+saved quarter addresses. [MenuChain.spec, lines 63–65](https://github.com/bramcohen/shrincsplus-ring-golf/blob/0bc29f3e1/src/MenuChainSpec2752.lean#L63-L65)
+loads the two triples at these addresses, and [load, lines 28–29](https://github.com/bramcohen/shrincsplus-ring-golf/blob/0bc29f3e1/src/MenuChainSpec2752.lean#L28-L29)
+reads offsets 0, 8 and 16. The +24 capture is outside both loads.
+The two register equations are local facts of the proof of halfCall.
+An application needing them at the intermediate state must expose
+that step, since the return statement itself only retains Points.
