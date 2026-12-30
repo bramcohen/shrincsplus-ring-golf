@@ -35,7 +35,7 @@ def Visits (z : MachineState) (h : Hash) (m : Message) (pk : PublicKey) (P : Ext
     ∀ place, Uniform2752.Digest.select mark st.1 a = some place →
     ∀ u, Scan.Paying s u (2^25 - (n+1)) a place →
       Issued.Path h image True (fun v => ready z h P n k v ∨
-        Issued.Issue images2752 wire (accepts h m pk) (salt z h n) a v) u
+        Issued.Issue legacy2752 wire (accepts h m pk) (salt z h n) a v) u
 
 variable {z s t : MachineState} {h : Hash} {P : Extra} {m : Message} {pk : PublicKey}
 
@@ -54,7 +54,7 @@ theorem reject {post : MachineState → Prop} (pc : s.pc = 0x136c) :
   exact .steps run (.stop trivial last rfl (fun _ => by change (1 : Word) ≠ 0; decide))
 
 theorem loop (loaded : Uniform2752.Loop.Loaded z m) (visits : Visits z h m pk P) :
-    Issued.Loop images2752 wire h (Issued.SplitSalt.ask m) (accepts h m pk)
+    Issued.Loop legacy2752 wire h (Issued.SplitSalt.ask m) (accepts h m pk)
       (ready z h P) (2^25) 26 := by
   constructor
   · rintro n _ k _ done u ⟨mark, st, live, _⟩
@@ -133,7 +133,7 @@ def Kept (P : Extra) (z : MachineState) (h : Hash) (v : MachineState) (mark : Ma
       P mark [] (stable w)
 
 def Tree (sk : SecretKey) (m : Message) (h : Hash) (P : Extra) : Prop :=
-  let z := initialState images2752 .sign (sk,m)
+  let z := initialState legacy2752 .sign (sk,m)
   ∀ u, Entry.Invocation sk m z u →
     Issued.Path h image True (fun v => v.pc = 0x1010 ∧
       (v.getReg .x10 ≠ 0 → ∃ mark, Scan.Chosen z mark v ∧ Kept P z h v mark)) u
@@ -141,7 +141,7 @@ def Tree (sk : SecretKey) (m : Message) (h : Hash) (P : Extra) : Prop :=
 variable {sk : SecretKey}
 
 theorem entry (tree : Tree sk m h P) :
-    let z := initialState images2752 .sign (sk,m)
+    let z := initialState legacy2752 .sign (sk,m)
     Issued.Path h image True (ready z h P (2^25) 26) z := by
   intro z
   obtain ⟨run, inv⟩ := Entry.start sk m
@@ -165,29 +165,29 @@ theorem entry (tree : Tree sk m h P) :
   exact (Scan.Seed.ready state pre.same h).high p (by omega)
 
 theorem signing (tree : Tree sk m h P)
-    (visits : Visits (initialState images2752 .sign (sk,m)) h m pk P) :
-    Issued.Signing images2752 wire h sk m (Issued.SplitSalt.ask m) (accepts h m pk) (2^25) 26 := by
-  have reads : (readBuffer (initialState images2752 .sign (sk,m)) 0 32,
-      readBuffer (initialState images2752 .sign (sk,m)) 48 32) = (sk,m) :=
+    (visits : Visits (initialState legacy2752 .sign (sk,m)) h m pk P) :
+    Issued.Signing legacy2752 wire h sk m (Issued.SplitSalt.ask m) (accepts h m pk) (2^25) 26 := by
+  have reads : (readBuffer (initialState legacy2752 .sign (sk,m)) 0 32,
+      readBuffer (initialState legacy2752 .sign (sk,m)) 48 32) = (sk,m) :=
     (Entry.initial sk m).inputs
   obtain ⟨key, msg⟩ := Prod.mk.inj reads
   exact ⟨_, entry tree, loop (Alias29.Images.StartupGuard.inputs key msg).message visits⟩
 
 def Paths : Prop :=
-  ∀ h sk m pk, (evalWithAnswerFn h (images2752.run .keygen sk)).output = some pk →
-    ∃ P, Tree sk m h P ∧ Visits (initialState images2752 .sign (sk,m)) h m pk P
+  ∀ h sk m pk, (evalWithAnswerFn h (legacy2752.run .keygen sk)).output = some pk →
+    ∃ P, Tree sk m h P ∧ Visits (initialState legacy2752 .sign (sk,m)) h m pk P
 
 theorem issue (paths : Paths) (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey)
-    (key : (evalWithAnswerFn h (images2752.run .keygen sk)).output = some pk) :
-    Issued.Signing images2752 wire h sk m (Issued.SplitSalt.ask m) (accepts h m pk) (2^25) 26 := by
+    (key : (evalWithAnswerFn h (legacy2752.run .keygen sk)).output = some pk) :
+    Issued.Signing legacy2752 wire h sk m (Issued.SplitSalt.ask m) (accepts h m pk) (2^25) 26 := by
   obtain ⟨_, tree, visits⟩ := paths h sk m pk key
   exact signing tree visits
 
-theorem agreement (paths : Paths) (cycles : images2752.VerificationCycles 502029) :
+theorem agreement (paths : Paths) (cycles : legacy2752.VerificationCycles 502029) :
     ∀ (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey) (buf : Bytes 2752),
-      (evalWithAnswerFn h (images2752.run .keygen sk)).output = some pk →
-      (evalWithAnswerFn h (images2752.run .sign (sk,m))).output = some buf →
-      (evalWithAnswerFn h (images2752.run .verify (m,pk,buf))).output.isSome = true :=
+      (evalWithAnswerFn h (legacy2752.run .keygen sk)).output = some pk →
+      (evalWithAnswerFn h (legacy2752.run .sign (sk,m))).output = some buf →
+      (evalWithAnswerFn h (legacy2752.run .verify (m,pk,buf))).output.isSome = true :=
   Issued.verify_sign wire Issued.SplitSalt.ask accepts (issue paths) IssueWire.verify cycles (by decide)
 
 end
