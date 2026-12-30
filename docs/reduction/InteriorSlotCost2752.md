@@ -557,3 +557,16 @@ lengths verifies these tuples without positivity assumptions.
 Keep the old evaluator for any other lengths. This may save
 ten list projections, three maps and a zip per call. Compare
 the full band, including the added pattern matches.
+
+### Combined check
+
+The unrolled output version took 3.63 s on the first band for
+the 44 separate checks. Test the conjunction as one declaration
+using List.all on range 44. Its truth is equivalent to the
+44 equalities with no bit packing or additional hypotheses.
+Kernel sharing may save reductions for transport, coefficient
+projections and the repeated constants in successive calls.
+Test both explicit tables and the same bandTables expression
+at every slot. Set a hard memory limit at the same threshold
+as the earlier probes. If needed split at multiples of four
+slots to preserve the within-block reuse.
