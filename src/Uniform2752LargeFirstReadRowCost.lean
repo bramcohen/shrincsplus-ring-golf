@@ -29,6 +29,10 @@ variable (hide : G → Prop) (m : ℕ)
 
 def rowOrder := (Retained.Prefix.enumerate (fun v => priority ((row).loc v))).choose
 
+/-- Zero is sound because any row yields OnTime by Reads.on_time
+(using reach_width and reach_time) and embeds the first markers
+into Fin q via its last component, so row_count has an empty
+record set whenever either test fails. -/
 def rowCost : ℚ :=
   if (row).OnTime ∧ Fintype.card G ≤ q then
     (row).bill (rowOrder (p := p) (x := x) (S := S) (r := r) (A := A)
