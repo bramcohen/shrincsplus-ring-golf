@@ -1,3 +1,4 @@
+import SignLogCapSeekLayout2752
 import SignLogCapForest2752
 import SignLogCapFixed2752
 import SignLogCapTreeFrame2752
@@ -13,7 +14,7 @@ import SignHT0Return
 import SignLogOwnerOrdered2752
 
 /-! The physical owner seek invariant J for S11: Ports, Installed, Choices, Suspended,
-Banks, Cache, Trees and Twins; the stack-hole predicates waiting and scanning; the move
+Banks, Cache, Trees and Twins (the address layout is in SignLogCapSeekLayout2752); the stack-hole predicates waiting and scanning; the move
 propositions; and J, Offer and resume_move. Definitions only, transcribed verbatim
 from the Lean blocks of docs/reduction/SignLogSeekInvariant2752.md on
 bramcohen/astra-w18-seek (cf959cc9fa). The proofs of the move propositions come in
@@ -28,38 +29,6 @@ open Uniform2752.Digest (Place)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Signer.MenuChain (Triple load)
 open ShrincsGolfCandidate.S2795.Wire (mkQuery)
-
-abbrev M := MachineState
-abbrev Counts := Nat → Nat
-abbrev w (a : Nat) : Word := BitVec.ofNat 64 a
-abbrev rd := Append.pointer
-def height : Tree → Nat
-  | .four => 4 | .five => 5 | .six => 6
-def cap (l : Tree) (i : Nat) : Nat :=
-  let cs : List Nat := match l with
-    | .four => [0,12250,2640,1250,616]
-    | .five => [0,12250,2640,1250,162,274]
-    | .six => [0,12250,2640,1250,162,77,211]
-  (cs[Nat.log2 i]?).getD 0
-def md (l : Tree) (i : Nat) : Nat :=
-  let ms : List Nat := match l with
-    | .four => [128,512,512,256,0]
-    | .five => [128,512,512,16,256,0]
-    | .six => [128,512,512,16,16,256,0]
-  (ms[Nat.log2 i]?).getD 0
-def fr (i : Nat) := w (0x101000+64*i)
-def start (l : Tree) (i : Nat) :=
-  0x104000 + ((List.range i).map (fun j => 72*cap l j)).sum
-def slot (l : Tree) (i j : Nat) := w (start l i + 32*j)
-def lim (l : Tree) (i : Nat) := slot l i (cap l i)
-def node (l : Tree) (i : Nat) := 2 ≤ i ∧ i < 2^(height l+1)
-def area (l : Tree) (x : Word) :=
-  ∃ i j, node l i ∧ j < cap l i ∧ x = slot l i j
-def hdr (l : Tree) (i : Nat) :=
-  let d := Nat.log2 i
-  w (1536 + (height l-1-d)*2^28 + (i-2^d)*2^16)
-def byteAt (s : M) (a : Nat) := (s.getByte (w a)).toNat
-def idx (u : M) (j b : Nat) := byteAt u (0xffb400+2*j+b)
 
 def Ports (s : M) : Prop :=
   s.getReg .x2 = 0x18d0 ∧ s.getReg .x27 = 131 ∧
