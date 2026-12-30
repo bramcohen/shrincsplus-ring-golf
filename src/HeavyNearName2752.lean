@@ -55,7 +55,7 @@ theorem locate (a : Bucket q) (hj : j < 36) {m : ℕ} (hm : m < 6)
       source ((Event.path k r).site (j+1+m)) (Event.turn r (j+1+m)) := by
   obtain ⟨w,nw,rfl,rfl⟩ := hi
   have h := (pass (.inl w)).2.2
-  simp only [age,coordX] at h
+  simp only [pickAge,coordX] at h
   unfold Contacts.Sieve.Large.Direct.near at nw
   rw [nw,Nat.cast_pow,Nat.cast_ofNat] at h
   have hp : zeroPrefix k r j hj (u.1.get w).1.val := by

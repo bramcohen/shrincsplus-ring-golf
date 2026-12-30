@@ -59,10 +59,10 @@ theorem first_placed {i : ℕ} {x : ℤ} {y : Site}
 
 theorem passing_placed (a : Bucket q) (u : Term q)
     (h : passes (firstFrame k r j) (Event.tapes k a) (j+1) u) (i : Pick u.1 u.2.1) :
-    age u.1 u.2.1 i ≤ 8 ∧ placed (Event.path k r) j (age u.1 u.2.1 i + 1)
-      ((Event.tapes k a).pos (u.2.2 i) (j+1+age u.1 u.2.1 i)).val := by
+    pickAge u.1 u.2.1 i ≤ 8 ∧ placed (Event.path k r) j (pickAge u.1 u.2.1 i + 1)
+      ((Event.tapes k a).pos (u.2.2 i) (j+1+pickAge u.1 u.2.1 i)).val := by
   refine ⟨?_,first_placed k r j (h i).1 (h i).2.1 (h i).2.2⟩
-  cases i <;> simp only [age] <;> omega
+  cases i <;> simp only [pickAge] <;> omega
 end NearArc
 
 end MarkerTerms

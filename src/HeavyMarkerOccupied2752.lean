@@ -22,7 +22,7 @@ open Contacts.Sieve.Large Contacts.Sieve.Small FirstCover
 variable {q : ℕ} (f : FrameOf) (p : Tapes (Fin q)) (t : ℕ) (xs : List Arc) (ys : List Marker)
 
 def marks (e : Pick xs ys ↪ Fin q) :=
-  ∀ i, f.marker p t (age xs ys i) (coordX xs ys i) (e i)
+  ∀ i, f.marker p t (pickAge xs ys i) (coordX xs ys i) (e i)
 
 theorem marker_eq :
     markerPrice f p t xs ys = ∑ e : Pick xs ys ↪ Fin q, if marks f p t xs ys e then (1:ℚ) else 0 := by

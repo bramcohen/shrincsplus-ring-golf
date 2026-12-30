@@ -52,8 +52,8 @@ def Hits (p : ↥T) (w : Fin m) (i : Fin q) :=
 
 def Pins (p : ↥T) :=
   ∀ a, let g := W.layout.atSite (ord (pos.marker a)).val
-    g.role.date = W.layout.first.val+1+age xs ys a ∧
-    (firstFrame k (unpack q (t p)).2 W.layout.first.val).atSite (age xs ys a)
+    g.role.date = W.layout.first.val+1+pickAge xs ys a ∧
+    (firstFrame k (unpack q (t p)).2 W.layout.first.val).atSite (pickAge xs ys a)
       g.point (1024+coordX xs ys a)
 
 include data in
