@@ -475,3 +475,7 @@ on unsupported calls. This is the installed preparation interface.
 The links are producer duties, separate from the panel definition.
 In particular an existential upper return without identification of
 the first state does not supply link 2.
+
+ReaderFieldsTicket2752 defines the projected table, its panel, present
+and Sources.result. The salt comes directly from the key. The saved
+component has domain restricted by a proof of savedSlot.
