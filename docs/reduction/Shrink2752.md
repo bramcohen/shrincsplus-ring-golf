@@ -1368,3 +1368,27 @@ check, for 0 ≤ h ≤ N ≤ 34 all 7770 nonempty prefixes agreed
 with g i = choose(h,i) · (−1)^i · (i³+N+1).
 
 [ShrinkHorner2752](../../src/ShrinkHorner2752.lean) uses signed digits, a zero-length fast path and the original pruned summation domain. The short_value bridge requires pass and the triangular bound.
+
+### Separate natural accumulators
+
+On a standalone synthetic test, signed Horner took 403 ms against
+100 ms for two natural sums. Both checked the same integer with
+only propext. For j from 0 through 47 use n=h=34, c=0, s=j%6,
+take pair i = (2^1568 div (1+i+j), 2^1568 div (36−i+j)) and
+literal weights choose(34,i). Sum all 48 answers. This isolates
+the accumulator and does not evaluate actual jobs.
+
+Keep the induction above separately in ℕ for each coordinate.
+For x : Nat → Nat let Hx 0 = 0 and
+Hx (k+1) = 32400 * Hx k + choose(h,k) * x k.
+Then for m ≤ N+1,
+
+    natSum m (fun i => choose(h,i) * 32400^(N-i) * x i)
+      = 32400^(N+1-m) * Hx m.
+
+The same successor equalities of exponents apply. Distributivity
+and the commutation of choose(h,k) with the current power suffice.
+Apply this with x i and y i the two coordinates of pair i, cast
+both results separately to ℤ and subtract. This keeps signs out
+of the recurrence itself. An identically zero prefix needs no
+special casing to prove the result.
