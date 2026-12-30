@@ -63,8 +63,7 @@ theorem copiedLabel (out : Row2.Output t u d) (last : RingRows.Start d 1 t)
       (Row2.dst .labels m+k).toNat < 0x48000 := by
     rw [Row2.dst,Row2.word,BitVec.toNat_add,BitVec.toNat_ofNat]
     omega
-  rw [kept.labels _ room.1 room.2,out.label m hi k lane,label_source last]
-  rfl
+  rw [kept.labels _ room.1 room.2,out.label m hi k lane,label_source last] <;> rfl
 
 variable {d' w' z : MachineState} {y : ℕ}
 

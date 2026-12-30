@@ -28,8 +28,7 @@ private theorem loggedJump (s : MachineState) (h : Hash) (p : Uniform2752.Digest
     (CodeAt.fetch code s pc).trans rfl
   apply goodOrdinary (by unfold ownerStop; rw [pc]; decide) op
   change some (s.setPC (s.pc + signExtend21 0x4920)) = _
-  rw [pc]
-  rfl
+  rw [pc] <;> rfl
 
 def model (x : Paid) (y : ℕ) := ownerStart x.v x.r x.a x.p y
 

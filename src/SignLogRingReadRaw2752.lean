@@ -24,8 +24,7 @@ theorem pairRead (h : Hash) (p : Port s) :
     PairRead h s (readPair.res.toState (answer h (pair.res.toState s))) := by
   intro pad
   have q : Port (pair.res.toState s) := ⟨p.mode,p.input,p.len,p.output⟩
-  rw [readPairValue q,pairPacket p pad]
-  rfl
+  rw [readPairValue q,pairPacket p pad] <;> rfl
 
 structure ColumnStart (h : Hash) (s t : MachineState) (i j n : ℕ) : Prop where
   off : OffPacket s t
@@ -51,7 +50,7 @@ inductive Line (h : Hash) (d j n : ℕ) (s : MachineState) : ℕ → MachineStat
 
 structure RowWay (h : Hash) (d j : ℕ) (s t : MachineState) : Prop where
   frame : Frame s t
-  turn : ∃ a e, a.mem = s.mem ∧ Tags j s a ∧ t.mem = e.mem ∧
+  turn : ∃ a e : MachineState, a.mem = s.mem ∧ Tags j s a ∧ t.mem = e.mem ∧
     Line h d j (degree s j) a (width d j) e ∧ (RowInput d j s → RowResult s t j)
 
 inductive DescentLog (h : Hash) (d : ℕ) : ℕ → MachineState → MachineState → Prop

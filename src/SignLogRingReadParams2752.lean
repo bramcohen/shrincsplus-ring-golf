@@ -78,13 +78,11 @@ theorem Params.small (p : Params A s) (hj : j ≤ 45) : degree s j < 64 := by
 
 theorem Params.mate (p : Params A s) (hj : j ≤ 45) :
     siblingTag s j = w (initial (other A j) j + 256*Forward.value A j) := by
-  rw [siblingTag,serial,(p.rows j hj).sib,(p.rows j hj).value]
-  rfl
+  rw [siblingTag,serial,(p.rows j hj).sib,(p.rows j hj).value] <;> rfl
 
 theorem Params.guard (p : Params A s) :
     guardTag s 45 = w (initial (active A 45) 45 + 256*(Forward.value A 46+13)) := by
-  rw [guardTag,guard_serial,(p.rows 45 le_rfl).own,p.last]
-  rfl
+  rw [guardTag,guard_serial,(p.rows 45 le_rfl).own,p.last] <;> rfl
 
 #print axioms params
 #print axioms Params.move

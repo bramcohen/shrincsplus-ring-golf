@@ -33,13 +33,11 @@ theorem stamp (j i n : ℕ) :
 
 theorem activeBase (A : Accepted) (j : ℕ) :
     RingWalk.ownBase A j = w (initial (active A j) j) := by
-  rw [RingWalk.ownBase,stamp]
-  rfl
+  rw [RingWalk.ownBase,stamp] <;> rfl
 
 theorem peerBase (A : Accepted) (j : ℕ) :
     RingWalk.otherBase A j = w (initial (other A j) j) := by
-  rw [RingWalk.otherBase,stamp]
-  rfl
+  rw [RingWalk.otherBase,stamp] <;> rfl
 
 theorem LayerAt.parent (row : LayerAt h A j s t) (sig : Wire.Sig2752 (profileIndex A))
     (lo : 2 ≤ j) (lt : j < 45) :
@@ -61,8 +59,7 @@ theorem guardResult (A : Accepted) (h : Hash) (sig : Wire.Sig2752 (profileIndex 
     rw [Unpack.lane,stamp]
     exact (RingRows.w_add _ _).symm
   have base : Unpack.lane A 0 = w (initial (active A 45) 45) := activeBase A 45
-  rw [Unpack.guardResult,Unpack.initialQuery,base,lane (Forward.value A 46+12)]
-  rfl
+  rw [Unpack.guardResult,Unpack.initialQuery,base,lane (Forward.value A 46+12)] <;> rfl
 
 theorem LayerAt.surface (row : LayerAt h A (j+1) s t) (p : Surface A sig j t) :
     Surface A sig (j+1) s := by

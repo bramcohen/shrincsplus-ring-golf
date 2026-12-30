@@ -59,8 +59,7 @@ theorem linkRead (h : Hash) (p : Port s) (pad : s.getMem 4112 = 0) :
     LinkRead h s (readLink.res.toState (answer h (link.res.toState s))) := by
   have q : Port (link.res.toState s) := ⟨p.mode,p.input,p.len,p.output⟩
   refine ⟨?_,rfl⟩
-  rw [readLinkValue q,linkPacket p pad]
-  rfl
+  rw [readLinkValue q,linkPacket p pad] <;> rfl
 
 theorem tagDown (fit : b+256*(n+1) < 2^64) :
     w (b+256*(n+1)) - 256 = Unary.tag (w b) n := by

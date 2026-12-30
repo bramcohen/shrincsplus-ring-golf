@@ -33,8 +33,7 @@ theorem serial_ne {c k m : ℕ} (hi : i < 2049) (hj : j ≤ 45) (hc : c < i)
 
 theorem PrefixCells.test {m : ℕ} {p : Word} (prev : PrefixCells h d j n i s u) :
     target u j m p ↔ target s j m p := by
-  rw [target,prev.want,prev.guard]
-  rfl
+  rw [target,prev.want,prev.guard] <;> rfl
 
 theorem PrefixCells.step (prev : PrefixCells h d j n i s u)
     (way : ColumnWay h d j i n u t) (hi : i < 2049) (hj : j ≤ 45) (hn : n < 64)

@@ -34,9 +34,13 @@ The step to k-1 uses the same header, decremented tag and three words
 as the unary verifier. At the guard there are 13 plus digit 46 links
 left. The first uses radix 135 exactly when that digit is 22.
 Opposite marks at rows 2 through 45 have the corresponding digit
-left and use radix 131 throughout. Distinct column and step tags
-cannot overwrite the selected triple later in that row. Subsequent
-rows use disjoint mark slots and alternate the two label buffers.
+left and use radix 131 throughout. At fixed row j, the tag for
+column i and step k equals i·2^14 + j·2^26 + 256·(k+1).
+With 0 ≤ k < 64, the largest
+tag in a column is 256 below the smallest tag in the next.
+Even at i = 2048 and j = 45 the upper bound is 3053469696.
+Thus no later column or step can overwrite that selected triple.
+Subsequent rows use disjoint mark slots and alternate the two label buffers.
 
 Induct down the rows. At 45, completing the saved guard gives the
 active label. Completing the opposite mark and ordering by the route
@@ -62,3 +66,11 @@ Separate the first-seek predicate, metadata arithmetic, serial and
 column induction, row descent, copy frames and retained field reads.
 The interface has no producer assumption in the signer semantics.
 The producer must construct both conjuncts at the same endpoints.
+
+In SignLogRingReadSeek2752, firstSeeksWithRows supplies Front and
+OrdinaryRows at one seek. The loop can keep OrdinaryRows unchanged.
+At the retained offer, OrdinaryRows.read takes the original Front
+and the KeptCopy from its first state to the offer. This yields
+the descent equation, both low degrees, the owner, the header and
+both route bytes. Held.rowNonce separately preserves the two zero
+upper nonce words. The selected low nonce enters only at row 1.

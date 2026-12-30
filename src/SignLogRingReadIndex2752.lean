@@ -31,8 +31,7 @@ theorem Retained.rowTag (r : Retained x d₀ w₀ z₀ s i) (f : Front x d w y u
     (z.getMem 4320 <<< (8 : ℕ)) ||| 231#64
   rw [f.ring.fields 4320 (.inl (by decide)),f.ring.coords.packed]
   unfold Verifier.RingDigits.metadata Verifier.RingDigits.positions
-  rw [r.place]
-  rfl
+  rw [r.place] <;> rfl
 
 theorem Retained.rowHeader (r : Retained x d₀ w₀ z₀ s i) (f : Front x d w y u z a b) :
     (RingWalk.fields r.a r.wire).header.toNat = 256 * Packets.pos x.p + 231 := by

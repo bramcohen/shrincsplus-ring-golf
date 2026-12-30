@@ -41,11 +41,9 @@ theorem ColumnStart.parent {a : MachineState} (start : ColumnStart h s a i j n)
   have same : v.getReg .x3 = s.getReg .x3 := gather.radix
   have base : (enter.res.toState s).getReg .x19 = w (buffer (j+1)) := site.src
   have l : regs v = (labelPair s j i).1 := by
-    rw [regs,gather.r13,gather.r14,gather.r15,base]
-    rfl
+    rw [regs,gather.r13,gather.r14,gather.r15,base] <;> rfl
   have r : extraRegs v = (labelPair s j i).2 := by
-    rw [extraRegs,gather.r16,gather.r17,gather.r18,base]
-    rfl
+    rw [extraRegs,gather.r16,gather.r17,gather.r18,base] <;> rfl
   rw [read ((congrFun mem _).trans pad),header,same,tag,l,r,rad]
 
 theorem ColumnWay.result (way : ColumnWay h d j i n s t) (hi : i < 2049)

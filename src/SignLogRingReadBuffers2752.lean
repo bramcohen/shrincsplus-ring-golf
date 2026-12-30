@@ -42,8 +42,7 @@ theorem savedAway (l : Site d j i n s) (x : Word)
     (ne : ∀ a b : Word, a.toNat ≤ 16 → b.toNat ≤ 16 → x+a ≠ loc j i+b) :
     atWord (save.res.toState s) x = atWord s x := by
   have mem (y : Word) : (save.res.toState s).getMem y = painted s (loc j i) y := by
-    rw [loc,← at_source l]
-    rfl
+    rw [loc,← at_source l] <;> rfl
   have side (a : Word) (ha : a.toNat ≤ 16) :
       (save.res.toState s).getMem (x+a) = s.getMem (x+a) := by
     rw [mem,painted,if_neg (ne a 16 ha (by decide)),if_neg (ne a 8 ha (by decide)),

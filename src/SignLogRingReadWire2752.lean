@@ -43,14 +43,12 @@ theorem unchanged (r : Retained x d w z s i) (copy : KeptCopy a s)
   have e : ¬ (48 ≤ j ∧ j < 69) := by omega
   rw [Retained.fieldAt,OwnerFinish.input,OwnerFinish.expected,dif_neg e,
     OwnerCodec.replacement,if_neg (show j ≠ 2 by omega),if_neg (show j ≠ 3 by omega),
-    if_neg (show j ≠ 138 by omega),if_neg e,copy.inputs.triple _ (by omega)]
-  rfl
+    if_neg (show j ≠ 138 by omega),if_neg e,copy.inputs.triple _ (by omega)] <;> rfl
 
 theorem guard (r : Retained x d w z s i) (copy : KeptCopy a s) :
     Unpack.node r.wire.guard.val = ordinaryNode a 0x70018 := by
   change Unpack.node (r.fieldAt 1) = _
-  rw [unchanged r copy 1 (.inl rfl),fromWords]
-  rfl
+  rw [unchanged r copy 1 (.inl rfl),fromWords] <;> rfl
 
 theorem mark (r : Retained x d w z s i) (copy : KeptCopy a s)
     (j : ℕ) (lo : 2 ≤ j) (hi : j ≤ 45) :

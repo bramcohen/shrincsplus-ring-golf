@@ -54,8 +54,7 @@ theorem ownIndex (z : MachineState) (m : ℕ) : position z m = Forward.ownIndex 
   induction m with
   | zero => rfl
   | succ m ih =>
-    rw [position,Forward.ownIndex,ih,ringBits]
-    rfl
+    rw [position,Forward.ownIndex,ih,ringBits] <;> rfl
 
 theorem metaWord (r : Retained x d₀ w₀ z₀ s i) (f : Front x d w y u z a b)
     (launch : Launch x d w) (j : ℕ) (hi : j < 46) :
