@@ -2327,3 +2327,5 @@ U16B8N1At14, including equality of whole Bucket values in separate
 namespaces. This algorithm does not reorder the public catalogue.
 
 The two pilots repacked all ten stored bucket encodings after checking first occurrence and distinctness. The 1,054-byte shared producer and two modules total 17,681 of 81,403 bytes. Audits check reconstructed bucket equality, and deployment retains all the fastRank and spectrum checks. 238 reports pending including audit copies.
+
+The 38 private histogram modules in descending inventory order produced identical trees twice. Manifest SHA256 `b3283d99d3bf228eec59c2dec78eaf2a2f215b2d2d1876cb8271b98322e20be3`. All inputs matched their hashes. All 176 bucket layouts had distinct rows, consecutive first occurrences and exact count, index and row reconstructions. Change ChainRimHist to ChainRimBins only on these 38 module names. Net 607,141 saved of 909,103 bytes including the shared 1,054 bytes. Additional 1,952 reports pending.
