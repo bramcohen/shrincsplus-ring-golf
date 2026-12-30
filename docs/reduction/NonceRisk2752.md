@@ -311,3 +311,6 @@ use the first inequality alone at t ≤ 1/128, giving
 exp t−1 ≤ 128t/127. In either case if ∑ exp X ≤ C exp a
 and X ≥ a+k on the event, its count is at most C/2^k since
 exp k = (exp 1)^k ≥ 2^k.
+
+[NonceExp](../../src/Uniform2752NonceExp.lean) supplies the elementary
+peel rate, weighted step and event count.
