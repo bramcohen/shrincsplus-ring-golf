@@ -99,7 +99,7 @@ directed costs.
 ## Law row declarations
 
 The `--tables` switch emits the selectors `t0` through `t13` in
-`Uniform2752RetainedArithmetic.lean` together with their certificates
+`Uniform2752RetainedArithmeticData.lean` together with their certificates
 between the row markers in `Uniform2752RetainedRankPacking.lean`.
 Each selector occurs once, before its certificate in the output.
 Order the four

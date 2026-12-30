@@ -161,9 +161,14 @@ python3 -I -B docs/reduction/scripts/RetainedTariff2752.py --directions
 python3 -I -B docs/reduction/scripts/RetainedTariff2752.py --checks
 ```
 
-The first two outputs are the tariff literals and the scalar
-equalities in `Uniform2752RetainedArithmetic`. Each direction
-has a separate kernel proof. For the first endpoint the lower
+The first output gives the tariff literals in
+`Uniform2752RetainedArithmeticData`. The second gives the scalar
+equalities in `Uniform2752RetainedArithmetic01` through
+`Uniform2752RetainedArithmetic18`, in that order. Each module checks
+34 pairs and imports the preceding module. The two modules for each
+endpoint give 68 pairs, with a separate kernel proof for each
+direction. Importing `Uniform2752RetainedArithmetic` brings in all
+1,224 equalities. For the first endpoint the lower
 scalar is zero by definition. The other 544 lower checks use the
 predecessor from the ordered endpoint set. The third output is the
 case split in `Uniform2752RetainedConcrete`. It checks the predecessor,

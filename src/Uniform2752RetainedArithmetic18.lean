@@ -1,0 +1,284 @@
+import Uniform2752RetainedArithmetic17
+
+open Finset
+set_option autoImplicit false
+set_option maxRecDepth 50000
+set_option maxHeartbeats 24000000
+set_option Elab.async false
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Recorded
+open FirstCover.Rank.Packed
+
+theorem upper33_19_0 :
+    (rates 33 19 false).sharedQuote 19 true 33 =
+      8211795372076946390766245999064272137645402348043163899045120718199997257530 := by decide +kernel
+
+theorem lower33_19_0 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 19 false).sharedQuote 19 false 20) =
+      8211795372076946132457805432200647731542419608699831090471363658054043936345 := by decide +kernel
+
+theorem upper33_19_1 :
+    (rates 33 19 true).sharedQuote 19 true 33 =
+      226242242953614931084553185883487103288827732565155536658633064399953694382 := by decide +kernel
+
+theorem lower33_19_1 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 19 true).sharedQuote 19 false 20) =
+      226242242953614923976894909666106681412907237556921857512506663802637253546 := by decide +kernel
+
+theorem upper33_20_0 :
+    (rates 33 20 false).sharedQuote 20 true 33 =
+      4713333415582437076990377999019739448010159385663280663725817212908133937398 := by decide +kernel
+
+theorem lower33_20_0 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 20 false).sharedQuote 20 false 20) =
+      4713333415582436927272643351593301059628651993386032643466698467481870712440 := by decide +kernel
+
+theorem upper33_20_1 :
+    (rates 33 20 true).sharedQuote 20 true 33 =
+      125416154797041924358662553045893598621169010575295565201242248145940388281 := by decide +kernel
+
+theorem lower33_20_1 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 20 true).sharedQuote 20 false 20) =
+      125416154797041920378919718201272256989520951473705310511346138664971045914 := by decide +kernel
+
+theorem upper33_21_0 :
+    (rates 33 21 false).sharedQuote 21 true 33 =
+      3165187188292422360771018259601004583543607800536019973667946374724874318357 := by decide +kernel
+
+theorem lower33_21_0 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 21 false).sharedQuote 21 false 20) =
+      3165187188292422260643751116814676827506564009357429460658571442098101256390 := by decide +kernel
+
+theorem upper33_21_1 :
+    (rates 33 21 true).sharedQuote 21 true 33 =
+      93569261858334239669603886027036326787180764707269923636596716180403314885 := by decide +kernel
+
+theorem lower33_21_1 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 21 true).sharedQuote 21 false 20) =
+      93569261858334236708889357291472246267033187971163620451956508806647211045 := by decide +kernel
+
+theorem upper33_22_0 :
+    (rates 33 22 false).sharedQuote 22 true 33 =
+      2481791756142583046433070759803567935419829068668507767345465810878701287411 := by decide +kernel
+
+theorem lower33_22_0 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 22 false).sharedQuote 22 false 20) =
+      2481791756142582967985215757070306174809632981756936340974527697996982485646 := by decide +kernel
+
+theorem upper33_22_1 :
+    (rates 33 22 true).sharedQuote 22 true 33 =
+      83003948305986810209055849758620739183193184375716310713133708452155589455 := by decide +kernel
+
+theorem lower33_22_1 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 22 true).sharedQuote 22 false 20) =
+      83003948305986807588874931534928864055735323770853350072633295235170812576 := by decide +kernel
+
+theorem upper33_23_0 :
+    (rates 33 23 false).sharedQuote 23 true 33 =
+      2426235835685549059976706771336950656057345718114595859581250981777853088092 := by decide +kernel
+
+theorem lower33_23_0 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 23 false).sharedQuote 23 false 20) =
+      2426235835685548983429494326444977115405758894931884810383096177175317917621 := by decide +kernel
+
+theorem upper33_23_1 :
+    (rates 33 23 true).sharedQuote 23 true 33 =
+      84347304250737125848327449166436913453009771556281172643022266265616387863 := by decide +kernel
+
+theorem lower33_23_1 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 23 true).sharedQuote 23 false 20) =
+      84347304250737123191404564436309505963975936193501783604964952782066773015 := by decide +kernel
+
+theorem upper33_24_0 :
+    (rates 33 24 false).sharedQuote 24 true 33 =
+      1373892840827365055099219705217853296781489108843903342095403232165218498781 := by decide +kernel
+
+theorem lower33_24_0 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 24 false).sharedQuote 24 false 20) =
+      1373892840827365011346445665578899236557212315969321477761905087291719211638 := by decide +kernel
+
+theorem upper33_24_1 :
+    (rates 33 24 true).sharedQuote 24 true 33 =
+      47777492298200275774680875681474584817808595279538859311953641710399551815 := by decide +kernel
+
+theorem lower33_24_1 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 24 true).sharedQuote 24 false 20) =
+      47777492298200274255326619513312625375345998970875569379442674500545506649 := by decide +kernel
+
+theorem upper33_25_0 :
+    (rates 33 25 false).sharedQuote 25 true 33 =
+      928235749956398484883231508698362747312070434903320902419298321274230608930 := by decide +kernel
+
+theorem lower33_25_0 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 25 false).sharedQuote 25 false 20) =
+      928235749956398455472158822235059445918002995197397712486563251399411076817 := by decide +kernel
+
+theorem upper33_25_1 :
+    (rates 33 25 true).sharedQuote 25 true 33 =
+      36234612778857007573948182143301931359658819400360622193982537429534203622 := by decide +kernel
+
+theorem lower33_25_1 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 25 true).sharedQuote 25 false 20) =
+      36234612778857006425251543935766744305182951087691050676531169722950012192 := by decide +kernel
+
+theorem upper33_26_0 :
+    (rates 33 26 false).sharedQuote 26 true 33 =
+      726831743995657746205423169876390771936894294798575084041679609878564849370 := by decide +kernel
+
+theorem lower33_26_0 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 26 false).sharedQuote 26 false 20) =
+      726831743995657723199660171270137618552046455956329284531774285435422585348 := by decide +kernel
+
+theorem upper33_26_1 :
+    (rates 33 26 true).sharedQuote 26 true 33 =
+      32560242366184212029230406396863998618093966587210644698296924844917563422 := by decide +kernel
+
+theorem lower33_26_1 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 26 true).sharedQuote 26 false 20) =
+      32560242366184210999565570266189387440157153970025816381409949516338108029 := by decide +kernel
+
+theorem upper33_27_0 :
+    (rates 33 27 false).sharedQuote 27 true 33 =
+      664150703987819681279340523618712503331138976623111788751295739806945487673 := by decide +kernel
+
+theorem lower33_27_0 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 27 false).sharedQuote 27 false 20) =
+      664150703987819660294282896068786372862926437868876476935887472799250197648 := by decide +kernel
+
+theorem upper33_27_1 :
+    (rates 33 27 true).sharedQuote 27 true 33 =
+      32563259041966547257334088313923514142735510409819409579358054246695378495 := by decide +kernel
+
+theorem lower33_27_1 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 27 true).sharedQuote 27 false 20) =
+      32563259041966546229777689259919752433965401843465353554947060861888420120 := by decide +kernel
+
+theorem upper33_28_0 :
+    (rates 33 28 false).sharedQuote 28 true 33 =
+      341399644458459996693389245279863523201308693825721249307555745869017710669 := by decide +kernel
+
+theorem lower33_28_0 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 28 false).sharedQuote 28 false 20) =
+      341399644458459985805128634440033337597602341088256228482454395002553029529 := by decide +kernel
+
+theorem upper33_28_1 :
+    (rates 33 28 true).sharedQuote 28 true 33 =
+      18235745321325525491382125555862913337282357973779862654809255139291971528 := by decide +kernel
+
+theorem lower33_28_1 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 28 true).sharedQuote 28 false 20) =
+      18235745321325524910398826800382479090031135981973189700893351256232241816 := by decide +kernel
+
+theorem upper33_29_0 :
+    (rates 33 29 false).sharedQuote 29 true 33 =
+      204855267478047524335884064571414816447664389858976484817636425131352148845 := by decide +kernel
+
+theorem lower33_29_0 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 29 false).sharedQuote 29 false 20) =
+      204855267478047517833540715462845875782862663657833918916926540592627893813 := by decide +kernel
+
+theorem upper33_29_1 :
+    (rates 33 29 true).sharedQuote 29 true 33 =
+      14137269003985964183829307522496168239995805665239082279502170410044037509 := by decide +kernel
+
+theorem lower33_29_1 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 29 true).sharedQuote 29 false 20) =
+      14137269003985963734688827110703793603539551538610874593079070442610958302 := by decide +kernel
+
+theorem upper33_30_0 :
+    (rates 33 30 false).sharedQuote 30 true 33 =
+      161490367437405117698774671849583682376158303041396970080979579226405494796 := by decide +kernel
+
+theorem lower33_30_0 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 30 false).sharedQuote 30 false 20) =
+      161490367437405112576697473398309632574926580039944341705039059709110953221 := by decide +kernel
+
+theorem upper33_30_1 :
+    (rates 33 30 true).sharedQuote 30 true 33 =
+      13388225624304930355702565925402133611645770480682990839452342685400191466 := by decide +kernel
+
+theorem lower33_30_1 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 30 true).sharedQuote 30 false 20) =
+      13388225624304929931432266953877701842774026060538875937313631471102153335 := by decide +kernel
+
+theorem upper33_31_0 :
+    (rates 33 31 false).sharedQuote 31 true 33 =
+      174490072311258328039794468117609091174484352393581941251355936179791484334 := by decide +kernel
+
+theorem lower33_31_0 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 31 false).sharedQuote 31 false 20) =
+      174490072311258322517737190244515742405469277816173178156845781895956787810 := by decide +kernel
+
+theorem upper33_31_1 :
+    (rates 33 31 true).sharedQuote 31 true 33 =
+      15105584034056981020843718167528323349097289154355812479275475964971990647 := by decide +kernel
+
+theorem lower33_31_1 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 31 true).sharedQuote 31 false 20) =
+      15105584034056980543283736324830170152767580605512255822174375057301404459 := by decide +kernel
+
+theorem upper33_32_0 :
+    (rates 33 32 false).sharedQuote 32 true 33 =
+      103461970452954624929955246999222326452861744194596904591622781813949712725 := by decide +kernel
+
+theorem lower33_32_0 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 32 false).sharedQuote 32 false 20) =
+      103461970452954621625952215179274324604860872671924447863987744100163647374 := by decide +kernel
+
+theorem upper33_32_1 :
+    (rates 33 32 true).sharedQuote 32 true 33 =
+      9374061435662697976857657132997008031058046723447382692111755431300867889 := by decide +kernel
+
+theorem lower33_32_1 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 32 true).sharedQuote 32 false 20) =
+      9374061435662697677675817195645483431150103750721485884935533203683352603 := by decide +kernel
+
+theorem upper33_33_0 :
+    (rates 33 33 false).sharedQuote 33 true 33 =
+      76675777317772173829044925405039536429941693655684670645683253543068366592 := by decide +kernel
+
+theorem lower33_33_0 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 33 false).sharedQuote 33 false 20) =
+      76675777317772171392611767662057578919281566149235383756634805025756069650 := by decide +kernel
+
+theorem upper33_33_1 :
+    (rates 33 33 true).sharedQuote 33 true 33 =
+      7873034877023629712929530410071803841301347127586067283833161905135423081 := by decide +kernel
+
+theorem lower33_33_1 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 33 true).sharedQuote 33 false 20) =
+      7873034877023629462432884854218957593451504274898684748314568608279418218 := by decide +kernel
+
+theorem upper33_34_0 :
+    (rates 33 34 false).sharedQuote 34 true 33 =
+      92564400430365189907821700985841316348841610890532062396318124795396157827 := by decide +kernel
+
+theorem lower33_34_0 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 34 false).sharedQuote 34 false 20) =
+      92564400430365186969277904801506489566888064941859467453046480347705005710 := by decide +kernel
+
+theorem upper33_34_1 :
+    (rates 33 34 true).sharedQuote 34 true 33 =
+      8069567138281385937598716400464084387988969795650279247260425919393377066 := by decide +kernel
+
+theorem lower33_34_1 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 34 true).sharedQuote 34 false 20) =
+      8069567138281385681648371857446741331978424004359076620235115541850497644 := by decide +kernel
+
+theorem upper33_35_0 :
+    (rates 33 35 false).sharedQuote 35 true 33 =
+      65853323134278956131765453446079292833767900537315686368233439423812166367 := by decide +kernel
+
+theorem lower33_35_0 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 35 false).sharedQuote 35 false 20) =
+      65853323134278954047802404078015919321497887590847482896166501771304480323 := by decide +kernel
+
+theorem upper33_35_1 :
+    (rates 33 35 true).sharedQuote 35 true 33 =
+      9431362162583752542815073427586335063610756240044572112971069569783363947 := by decide +kernel
+
+theorem lower33_35_1 :
+    (if (33 : ℕ) = 1 then 0 else (rates 33 35 true).sharedQuote 35 false 20) =
+      9431362162583752244527387592087910540710476711163540081903876411445530060 := by decide +kernel
+
+end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Recorded
