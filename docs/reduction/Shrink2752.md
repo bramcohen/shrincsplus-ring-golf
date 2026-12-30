@@ -2424,3 +2424,5 @@ all original conclusions. The two book pilots compare four entire
 ledgers. The third module applies the same method to archive.
 
 The two pilots round-tripped all 7,599 ledger entries. The standalone decoder returned [6,40] for a 53-bit and 98-bit example. Both books total 117,282 bytes plus 365 shared, saving 157,081. Eight reports pending across the two pairs of price theorems and four ledger comparisons.
+
+Both runs in order Book SparseBook Archive gave identical output and matched the input hashes. Manifest SHA256 `6890b91a4aae2f6605bac16ee3af6e53d084e210b3f857e3ee014d439b4f1298`. All 10,759 integers reproduced. Rename Rolling to Encoded in imports for these three modules, including both imports in the archive. Net saving 276,289 of 444,946 bytes. Four additional reports pending for same_archive, twoCovered, threeCovered and noLoss.
