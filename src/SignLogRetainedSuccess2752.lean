@@ -12,11 +12,11 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
 open Attached (Layer)
 open Attached.Route.LowerCall (parent)
-open Stores.UpperOffer (query)
+open Stores.UpperOffer (query regs Pair)
 open Stores.UpperOffer.Callback (Completed Back)
 
 def SelectedUpper (h : Hash) (l : Layer) (t : MachineState) : Prop :=
-  ∃ v, Completed (parent l) v t (h (query (parent l) v)) ∧ Back (parent l) t 1
+  ∃ v, Pair (regs v) ∧ Completed (parent l) v t (h (query (parent l) v)) ∧ Back (parent l) t 1
 
 #print axioms SelectedUpper
 

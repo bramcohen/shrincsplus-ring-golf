@@ -36,7 +36,7 @@ variable {r : Retained x d w z s i}
 theorem CreationTable.joined (c : CreationTable r) (f : Front x d w y u z a b)
     (launch : Launch x d w) (k : Held a b s t) :
     ∃ D : (l : Fin 4) → Draw.Entry l.val,
-      Joined x.h r.a r.wire (CapIssue.packetKey x.h x.roots) r.o (fun l => callbackPair (c.C l))
+      Joined x.h r.a r.wire (CapIssue.packetKey x.h x.roots) r.o r.pair
         D (c.R 0 0) (r.endpoint c.R 0) (r.tipAt c.Y) (fun l => r.endpoint c.R l.succ)
         (labels r.pr) (x.across.setWidth 128) := by
   choose D reads using c.draws f k

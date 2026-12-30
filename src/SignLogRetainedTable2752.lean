@@ -1,4 +1,5 @@
 import SignLogRetainedEdges2752
+import SignLogRetainedPair2752
 import SignLogLinkedRows2752
 
 /-! See SignLogRetainedJoin2752.md. -/
@@ -44,17 +45,11 @@ def Retained.endpoint (r : Retained x d w z s i) (R : Fin 5 → ℕ → BitVec 1
   R g (repeats (profileIndex r.a) g)
 
 structure CreationTable (r : Retained x d w z s i) where
-  C : Fin 4 → MachineState
   R : Fin 5 → ℕ → BitVec 128
   A : Table
   M : Table
   Y : Fin 4 → PairWrite.Ends
   head : KeptHead r
-  base : C 0 = s
-  upper : ∀ l : Fin 4, l ≠ 0 → ∃ (h : Tree) (out : MachineState), upperIndex h = l ∧
-    CallbackAddress (C l) r.a (upperIndex h) ∧
-    (C l).getMem 0x18f0 = (targetState r.pr (upperIndex h)).getMem 0x18f0 ∧
-    Completed h (C l) out (x.h (Stores.UpperOffer.query h (C l))) ∧ Back h out 1
   rows : Rows x.h r.a r.wire A M
   fit : Verifier.RootWords.Fits (rowPair r.a A M 0).1 ∧
     Verifier.RootWords.Fits (rowPair r.a A M 0).2
@@ -63,25 +58,19 @@ structure CreationTable (r : Retained x d w z s i) where
   matchesAt : ∀ g, MatchedAt r g (R g)
   owner : OwnerMade r (R 0) (Verifier.OwnerRoot.location r.a).val (Verifier.LoadedPath.direction r.a)
   ownerPair : rawPair r 0 (R 0) (Verifier.LoadedPath.direction r.a)
-    (repeats (profileIndex r.a) 0) = callbackPair (C 0)
-  columns : ∀ l v, DrawRead r l (callbackPair (C l)) v → Columns x.h r.a r.wire l v (Y l)
+    (repeats (profileIndex r.a) 0) = r.pair 0
+  columns : ∀ l v, DrawRead r l (r.pair l) v → Columns x.h r.a r.wire l v (Y l)
   leaves : ∀ l : Fin 4, Verifier.TreeHead.result x.h (profileIndex r.a) l (leafWord r.a l)
     (Verifier.DrawEntry.tree r.a l) (r.tipAt Y l) (BitVec.ofNat 128 (labels r.pr l)) = R l.succ 0
   trees : ∀ l : Fin 4, TreeMade r l.succ (R l.succ) (treeKind l) (Verifier.DrawEntry.tree r.a l)
     (r.dirAt l) (BitVec.ofNat 64 (shallow (profileIndex r.a) l + 1))
   nextPair : ∀ j : Fin 3, rawPair r j.succ.castSucc (R j.succ.castSucc) (r.dirAt j.castSucc)
-    (repeats (profileIndex r.a) j.succ.castSucc) = callbackPair (C j.succ)
+    (repeats (profileIndex r.a) j.succ.castSucc) = r.pair j.succ
   last : r.endpoint R 4 = x.along.setWidth 128
 
 theorem CreationTable.draws (c : CreationTable r) (f : Front x d w y u z a b) (k : Held a b s t)
-    (l : Fin 4) : ∃ v, DrawRead r l (callbackPair (c.C l)) v := by
-  by_cases zero : l = 0
-  · subst l
-    rw [c.base]
-    exact c.head.ownerDraw f k
-  · obtain ⟨h,out,eq,addr,target,done,hit⟩ := c.upper l zero
-    subst l
-    exact c.head.upperDraw addr target done hit
+    (l : Fin 4) : ∃ v, DrawRead r l (r.pair l) v :=
+  c.head.draws f k l
 
 theorem CreationTable.climb (c : CreationTable r) :
     Verifier.Reference.Selected.Owner x.h (profileIndex r.a) r.o
