@@ -6976,6 +6976,7 @@ globs = [
   "Uniform2752InteriorBandMarkedCost",
   "Uniform2752InteriorBandMarkerProd",
   "Uniform2752InteriorBandMaskSlice",
+  "Uniform2752InteriorBandMaskSliceEq",
   "Uniform2752InteriorBandMaskSum",
   "Uniform2752InteriorBandMasks",
   "Uniform2752InteriorBandMatchCode",
