@@ -1,5 +1,5 @@
 import SignLogRetainedEdges2752
-import SignLogRetainedTags2752
+import SignLogRetainedMatched2752
 import SignLogLinkedRows2752
 
 /-! See SignLogRetainedJoin2752.md. -/
@@ -49,13 +49,17 @@ structure CreationTable (r : Retained x d w z s i) where
   rows : Rows x.h r.a r.wire A M
   ownerStart : PathMerge.parent (x.h (Verifier.OwnerRoot.request
     (payloadAt r.a (rowPair r.a A M 0) (rowFit (r := r) rows)))) = r.nodes 0 0
-  matchesAt : ∀ g, MatchedAt r g (r.nodes g)
+  ownerMatches : MatchedAt r 0 (r.nodes 0)
+  topMatches : MatchedAt r 4 (r.nodes 4)
   owner : OwnerMade r (r.nodes 0) (Verifier.OwnerRoot.location r.a).val (Verifier.LoadedPath.direction r.a)
   columns : ∀ l v, DrawRead r l (r.pair l) v → Columns x.h r.a r.wire l v (Y l)
   leaves : ∀ l : Fin 4, Verifier.TreeHead.result x.h (profileIndex r.a) l (leafWord r.a l)
     (Verifier.DrawEntry.tree r.a l) (r.tipAt Y l) (BitVec.ofNat 128 (labels r.pr l)) = r.nodes l.succ 0
   trees : ∀ l : Fin 4, TreeMade r l.succ (r.nodes l.succ) (treeKind l) (Verifier.DrawEntry.tree r.a l)
     (r.dirAt l) (BitVec.ofNat 64 (shallow (profileIndex r.a) l + 1))
+
+theorem CreationTable.matchesAt (c : CreationTable r) : ∀ g, MatchedAt r g (r.nodes g) :=
+  c.head.allMatched c.ownerMatches c.topMatches
 
 theorem CreationTable.draws (c : CreationTable r) (f : Front x d w y u z a b) (k : Held a b s t)
     (l : Fin 4) : ∃ v, DrawRead r l (r.pair l) v :=
@@ -84,6 +88,7 @@ theorem CreationTable.path (c : CreationTable r) (l : Fin 4) :
 #print axioms Retained.tipAt
 #print axioms Retained.endpoint
 
+#print axioms CreationTable.matchesAt
 #print axioms CreationTable.draws
 #print axioms CreationTable.climb
 #print axioms CreationTable.path

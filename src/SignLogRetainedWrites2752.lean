@@ -41,7 +41,8 @@ structure WriteTable (r : Retained x d w z s i) where
   rows : Rows x.h r.a r.wire A M
   ownerStart : PathMerge.parent (x.h (Verifier.OwnerRoot.request
     (payloadAt r.a (rowPair r.a A M 0) (rowFit (r := r) rows)))) = r.nodes 0 0
-  compared : ∀ g, Compared r g
+  ownerCompared : Compared r 0
+  topCompared : Compared r 4
   ring : ∀ m, m < repeats (profileIndex r.a) 0 →
     let dir := Verifier.LoadedPath.direction r.a
     PairWriteAt x.h (mergeHeader 6 0 ((dir >>> m).toNat / 2) m)
@@ -60,7 +61,7 @@ structure WriteTable (r : Retained x d w z s i) where
       (r.nodes l.succ (m+1))
 
 def WriteTable.records (c : WriteTable r) : CreationTable r := by
-  refine ⟨c.A,c.M,c.Y,c.head,c.rows,c.ownerStart,fun g => (c.compared g).matched,
+  refine ⟨c.A,c.M,c.Y,c.head,c.rows,c.ownerStart,c.ownerCompared.matched,c.topCompared.matched,
     ?_,c.columns,?_,?_⟩
   · intro m hm
     have got := pairParent (c.ring m hm)
