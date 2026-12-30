@@ -9905,6 +9905,7 @@ globs = [
   "Uniform2752NonceScope",
   "Uniform2752NonceSession",
   "Uniform2752NonceSignedPopulation",
+  "Uniform2752NonceSlotRanks",
   "Uniform2752NonceSlots",
   "Uniform2752NonceSnapshot",
   "Uniform2752NonceSnapshotDeep",
