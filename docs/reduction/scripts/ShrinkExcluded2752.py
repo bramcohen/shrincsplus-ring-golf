@@ -220,6 +220,35 @@ def tracked_table(rows, out):
 
 SCALE='7c68225ebe88913eb88fa0e7249563b40dca1496'
 
+def stage_projection(rows,seen,total):
+    """Budget the next substitutions by module name. Charge full replacement text."""
+    rim='Uniform2754RimArithmetic'
+    profiles=['Uniform2754PairedLowProfile'+q+'B'+b+t for q in ('17','28') for b in '79'
+              for t in (('','OK') if q=='17' else ('','OK','H0','H2','H4'))]
+    values=[rim+s for s in ('DefCenter','EndLastValues','EndLagValues','DefOneValues',
+            'DefDoubleValues','DefShutSideValues','DefShutTargetValues')]
+    banks=[rim+s for s in ('DefAB','DefCompress','DefDoubleBank','DefOneBank','EndLag',
+           'DefShutSideBank','DefShutTargetBank','DefReducedAtoms')]
+    overlay=rows.copy()
+    for label,modules in [('profile',profiles),('values',values),('banks',banks)]:
+        assert set(modules)<=seen
+        for m in modules+(['ShrinkProfile2752','ShrinkExactRows2752'] if label=='profile' else []):
+            path=m+('Closed2752' if m in modules else '')
+            text=git('show',SCALE+':src/'+path+'.lean')
+            deps=[d.removesuffix('Closed2752') for d in re.findall(r'^import (\S+)',text,re.M)
+                  if d.split('.')[0] not in EXTERNAL]
+            overlay[m]=dict(origin='src',bytes=len(text.encode()),imports=' '.join(deps))
+        order=set(TopologicalSorter({m:r['imports'].split() for m,r in overlay.items()}).static_order())
+        assert order==set(overlay)
+        after,extra=projection(overlay)
+        assert set(modules)<=after
+        size=sum(r['bytes'] for m,r in overlay.items() if m in after)+sum(extra.values())
+        private=sum(r['bytes'] for m,r in overlay.items() if m in after and r['origin']!='src')
+        print(label,'replaced',len(modules),'pruned',len(seen-after),'added',len(after-seen),
+              'net saving',total-size,'left',size,'private',private,'gap',size-CAP)
+        seen,total=after,size
+
+
 def scale_projection(rows,base,seen,projected):
     """Count exact import edits on top of the F2 projection, including private callers."""
     prefix='Uniform2754RimArithmeticScale'
@@ -267,6 +296,7 @@ def scale_projection(rows,base,seen,projected):
     private=sum(r['bytes'] for m,r in updated.items() if m in after and r['origin']!='src')
     print('scale redirects',edges,'callers',callers,'import delta',delta,'net saving',projected-total)
     print('F2 and scale',len(after),total,'private left',private,'gap',total-CAP)
+    stage_projection(updated,after,total)
 
 
 def report(rows,base,out):

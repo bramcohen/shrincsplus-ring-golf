@@ -125,3 +125,23 @@ and 222,075,076 bytes including 172,488,358 private bytes, a gap of
 188,520,644 bytes above 32 MiB. This is a source count with unchanged
 callers apart from imports. It does not measure kernel time or certify
 the changed imports. All three original inventory digests are unchanged.
+
+### Reachability budget with the earlier profiles, value tables and banks
+
+Starting from the preceding scale projection, substitute the dependency
+lists and full byte counts of the Closed2752 files at the same pinned
+commit. Identify the replacement and the replaced module in the graph.
+This is conditional on renaming the declarations for deployment. It does
+not budget further caller changes or include the audit files.
+
+| Increment | Replaced | Newly unreachable | Added helpers | Net saving | Bytes left | Private left |
+|---|---:|---:|---:|---:|---:|---:|
+| Paired profiles and checks | 14 | 4 | 2 | 52,299,857 | 169,775,219 | 119,600,430 |
+| Seven F3 value tables | 7 | 0 | 0 | 16,119,318 | 153,655,901 | 103,474,564 |
+| Eight exact banks | 8 | 0 | 0 | 2,454,809 | 151,201,092 | 101,007,380 |
+
+The four pruned modules are the L and W checks for both Profile28 banks.
+Each was used only by its OK module. Both helper files are charged once.
+The remaining gap is 117,646,660 bytes. This projection leaves the entire
+41,626,468-byte B2 family in place. All stages reconstruct both routes
+and require every designated replacement to remain reachable.
