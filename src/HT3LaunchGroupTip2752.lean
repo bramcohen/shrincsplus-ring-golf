@@ -66,7 +66,7 @@ theorem run_tip (a : Seeking m s u w j) (r : Loaded m h seed ra sp s) (ok : tipA
   have block : CodeAt m.image (seek m+0x238) TopTwins.code := by
     cases m with
     | keygen => exact TopTwins.keygen
-    | sign => exact TopTwins.signer
+    | sign => exact TopTwins.signerLegacy
   have layout : TopTwins.Layout t 0 := by
     refine ⟨⟨?_,?_,?_⟩,?_,?_⟩ <;> simp only [e.cursor,e.slot,e.frame]
     exacts [space.2.2,by simp,(slot_span space).hi,frame.align,by omega]
