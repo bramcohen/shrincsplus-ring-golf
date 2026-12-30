@@ -873,3 +873,5 @@ against each corresponding original and counted 331 kernel reductions
 per cell, including the sixteen radial subtrees. The guard and edge
 banks still come from their original producers. No timing claims
 follow from the declaration counts.
+
+[ShrinkLoadAudit2752](../../src/ShrinkLoadAudit2752.lean) replays all actual key loops for loads 16 through 21 as an evaluator diagnostic. The standalone run counted 40,700 keys and 2,794 distinct rows at every load. It found no missing rows, extra rows or differing coefficients. At q=21 the cache and 1,139,600 lane reads with tag, recovery and checksum work took 1,921 ms. This is not a full module timing or a kernel proof.

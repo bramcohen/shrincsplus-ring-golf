@@ -4684,6 +4684,7 @@ globs = [
   "ShrinkGuardSlice2752",
   "ShrinkGuardSweep2752",
   "ShrinkLoad2752",
+  "ShrinkLoadAudit2752",
   "ShrinkLoadCache2752",
   "ShrinkProfile2752",
   "ShrinkProto2752",
