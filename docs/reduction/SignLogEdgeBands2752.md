@@ -22,3 +22,22 @@ threshold lists by 27. Keep the second conjunct under the width condition
 and use the original profile in wireSlot. For example, HT0 and HT2
 have different moduli at their first active slots even though their
 thresholds agree. No transfer between their wire values is needed.
+
+## The profile-specific list check
+
+Use a separate list equation for each of the twelve pairs of layer and
+profile. Write g for lowerGroup (lower l), s for (start k g).val and
+n for width k g. Check s+n ≤ 36 and the equation
+
+```lean
+((Verifier.moduli k.val).drop s).take n =
+  List.ofFn (fun j : Fin n => LogHeap.modulus l (edgeLo l k / 2^(j.val+2)))
+```
+
+All lists reduce at each fixed pair. For m < n, s+m is less than 36,
+so reduction modulo 36 in wireSlot leaves s+m unchanged. Apply optional
+lookup at m to the equation. On the left take preserves the element and
+drop shifts the index by s. On the right ofFn gives some of the required
+modulus. Applying getD with default zero gives the wire equality without
+enumerating m in the outer proof. Both the offset and width remain those
+of the original profile.
