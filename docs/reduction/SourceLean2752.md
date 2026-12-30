@@ -494,3 +494,5 @@ Neither transition nor initial mass depends on d, so none of the
 seven transitions need repeating across the four positions.
 This removes the recursive enumeration of whole histories, though
 ticket and menu evaluation still requires separate sharing.
+
+[SourceScatter2752](../../src/SourceScatter2752.lean) expands one direct scan into weighted successor batches and proves valuation equals the natural continuation.

@@ -5447,6 +5447,7 @@ globs = [
   "SourceRoots2752",
   "SourceRowContent2752",
   "SourceScans2752",
+  "SourceScatter2752",
   "SourceTargets2752",
   "SourceTerminal2752",
   "SourceThermal2752",
