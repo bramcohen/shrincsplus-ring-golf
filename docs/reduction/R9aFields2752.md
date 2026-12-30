@@ -375,3 +375,6 @@ replacement guards miss. Thus equality of the typed marks gives
 equality of the triples by BitVec.toNat injectivity. Transport back
 by the two FixedHead facts. This needs Offers on the model side,
 not merely two unindexed existentials of type Typed.
+
+ReaderFieldsLow2752.low_projection transfers the guard and the 44
+deep triples between physical states through isolated offers.
