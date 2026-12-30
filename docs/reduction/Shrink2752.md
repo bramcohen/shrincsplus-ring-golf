@@ -496,3 +496,5 @@ the permutation at n=9. Its stdout SHA256 is
 At width 32 the sum of distinct supported (k,x+y,h,w) counts across
 slices drops from 1856 to 753. At width 128 it falls from 1465 to
 721. These are potential evaluations, excluding lookup overhead.
+
+[ShrinkGuardOrder2752](../../src/ShrinkGuardOrder2752.lean) proves scheduled coverage for any predicate from the two bank inverses, then specializes it to all original guards.
