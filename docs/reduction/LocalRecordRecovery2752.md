@@ -161,3 +161,5 @@ lemma and the retained continuation to descend. Bind to pack only
 after obtaining the lower endpoints. In particular the local reads,
 trace membership, quotient and writer premises are not discharged
 merely by this induction.
+
+[LocalRecordCuts2752](../../src/LocalRecordCuts2752.lean) implements replay, column recovery and identification of a passing recorded packet.
