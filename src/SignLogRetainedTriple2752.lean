@@ -1,6 +1,6 @@
 import SignLogRetainedTipRead2752
 
-/-! See SignLogRetainedTriple2752.md. -/
+/-! See SignLogRetainedTriple2752.md and SignLogRetainedLeafWord2752.md. -/
 noncomputable section
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open scoped Classical
@@ -76,40 +76,55 @@ theorem tipBase (a : Alias29.U2752.LogHeap.Logical.TipAt l I H s) :
     LowerFrames.leaf_index a.tip a.here.active.2,base,BitVec.or_comm]
   exact insertField (256 + (wireIndex l).val * 2^12) (tipLeaf l H) 16 (by omega) (by omega)
 
+private theorem fieldBound {x a y b : Nat} (lo : x < a) (hi : y < b) :
+    x + y*a < b*a := by
+  have next : x + y*a < (y+1)*a := by
+    rw [Nat.succ_mul,Nat.add_comm x]
+    exact Nat.add_lt_add_left lo _
+  exact Nat.lt_of_lt_of_le next (Nat.mul_le_mul_right a hi)
+
+theorem retainedLeafWord (P : Packet) (small : P.leaf < 4096) :
+    HT3.word (256 + P.layer.val * 2^12 + P.leaf * 2^16) |||
+      (HT3.word P.nonce.val <<< (33 : Nat)) |||
+      (HT3.word (PairWrite.high P.x) <<< (40 : Nat)) |||
+      (HT3.word (PairWrite.high P.y) <<< (41 : Nat)) |||
+      (HT3.word (PairWrite.high P.z) <<< (42 : Nat)) = P.input 0 := by
+  have high (v : PairWrite.Node) : PairWrite.high v < 2 := by
+    unfold PairWrite.high
+    split <;> decide
+  rw [P.input_head,P.mask_eq,Verifier.Leaf.Packet.head,Nat.mod_eq_of_lt small]
+  let b := 256 + P.layer.val * 2^12 + P.leaf * 2^16
+  let u := b + P.nonce.val * 2^33
+  let v := u + PairWrite.high P.x * 2^40
+  let w := v + PairWrite.high P.y * 2^41
+  have base : 256 + P.layer.val * 2^12 < 2^16 :=
+    Nat.lt_trans (fieldBound (by decide : 256 < 2^12) P.layer.isLt) (by decide)
+  have hb : b < 2^33 := Nat.lt_trans (fieldBound base small) (by decide)
+  have hu : u < 2^40 := Nat.lt_trans (fieldBound hb P.nonce_lt) (by decide)
+  have hv : v < 2^41 := fieldBound hu (high P.x)
+  have hw : w < 2^42 := fieldBound hv (high P.y)
+  rw [insertField b P.nonce.val 33 hb (Nat.lt_trans hu (by decide)),
+    insertField u (PairWrite.high P.x) 40 hu (Nat.lt_trans hv (by decide)),
+    insertField v (PairWrite.high P.y) 41 hv (Nat.lt_trans hw (by decide)),
+    insertField w (PairWrite.high P.z) 42 hw
+      (Nat.lt_trans (fieldBound hw (high P.z)) (by decide))]
+  change HT3.word (((u + _)+_)+_) = HT3.word (u + _)
+  rw [Nat.add_mul,Nat.add_mul,Nat.mul_comm 2 (PairWrite.high P.y),
+    Nat.mul_comm 4 (PairWrite.high P.z),Nat.mul_assoc (PairWrite.high P.y),
+    Nat.mul_assoc (PairWrite.high P.z),← Nat.add_assoc u,← Nat.add_assoc u] <;> rfl
+
 theorem TripleAt.header (tr : TripleAt I P) (a : Alias29.U2752.LogHeap.Logical.TipAt l I H s)
     (layer : P.layer = wireIndex l) (leaf : tipLeaf l H = P.leaf)
     (nonce : P.nonce.val = H.top.recs.length) :
     tipHeaderH l I H = P.input 0 := by
   obtain ⟨_,_,x,_,_,y,_,_,z⟩ := tr
-  have high (v : PairWrite.Node) : PairWrite.high v < 2 := by unfold PairWrite.high; split <;> decide
-  have a1 := high P.x
-  have a2 := high P.y
-  have a3 := high P.z
-  have n := P.nonce_lt
   have f := a.leaf_small
   rw [leaf] at f
-  rw [tipHeaderH,tipBase a,leaf,← layer,← nonce,x,y,z,P.input_head,P.mask_eq,
-    Verifier.Leaf.Packet.head,Nat.mod_eq_of_lt (show P.leaf < 4096 by omega)]
-  change (((HT3.word _ ||| (HT3.word P.nonce.val <<< (33:ℕ))) |||
-    (HT3.word (PairWrite.high P.x) <<< (40:ℕ))) |||
-    (HT3.word (PairWrite.high P.y) <<< (41:ℕ))) |||
-    (HT3.word (PairWrite.high P.z) <<< (42:ℕ)) = HT3.word _
-  let b := 256 + P.layer.val * 2^12 + P.leaf * 2^16
-  let u := b + P.nonce.val * 2^33
-  let v := u + PairWrite.high P.x * 2^40
-  let w := v + PairWrite.high P.y * 2^41
-  have hb : b < 2^33 := by unfold b; omega
-  have hu : u < 2^40 := by unfold u; omega
-  have hv : v < 2^41 := by unfold v; omega
-  have hw : w < 2^42 := by unfold w; omega
-  rw [insertField b P.nonce.val 33 hb (by unfold u at hu; omega),
-    insertField u (PairWrite.high P.x) 40 hu (by unfold v at hv; omega),
-    insertField v (PairWrite.high P.y) 41 hv (by unfold w at hw; omega),
-    insertField w (PairWrite.high P.z) 42 hw (by omega)]
-  apply congrArg HT3.word
-  unfold w v u b
-  omega
+  rw [tipHeaderH,tipBase a,leaf,← layer,← nonce,x,y,z]
+  exact retainedLeafWord P (Nat.lt_trans f (by decide))
 
+#print axioms fieldBound
+#print axioms retainedLeafWord
 #print axioms TripleAt
 
 #print axioms insertField

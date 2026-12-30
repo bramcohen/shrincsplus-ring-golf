@@ -1,6 +1,6 @@
 import SignLogRetainedTopAnswer2752
 
-/-! See SignLogRetainedTopTip2752.md. -/
+/-! See SignLogRetainedTopTip2752.md and SignLogRetainedLeafWord2752.md. -/
 noncomputable section
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open scoped Classical
@@ -48,33 +48,10 @@ theorem TopTriple.header (tr : TopTriple a f P) (layer : P.layer = 3)
     (leaf : P.leaf = f) (bound : f < 412) :
     topWords a f (HT3.word P.nonce.val) 0 = P.input 0 := by
   obtain ⟨_,_,x,_,_,y,_,_,z⟩ := tr
-  have high (v : PairWrite.Node) : PairWrite.high v < 2 := by unfold PairWrite.high; split <;> decide
-  have a1 := high P.x
-  have a2 := high P.y
-  have a3 := high P.z
-  have n := P.nonce_lt
-  rw [topWords,topBase,x,y,z,P.input_head,P.mask_eq,
-    Verifier.Leaf.Packet.head,Nat.mod_eq_of_lt (show P.leaf < 4096 by omega),leaf,show P.layer.val = 3 by rw [layer]; rfl]
-  change (((HT3.word _ ||| (HT3.word P.nonce.val <<< (33:ℕ))) |||
-    (HT3.word (PairWrite.high P.x) <<< (40:ℕ))) |||
-    (HT3.word (PairWrite.high P.y) <<< (41:ℕ))) |||
-    (HT3.word (PairWrite.high P.z) <<< (42:ℕ)) = HT3.word _
-  let b := 256 + 3 * 2^12 + f * 2^16
-  let u := b + P.nonce.val * 2^33
-  let v := u + PairWrite.high P.x * 2^40
-  let w := v + PairWrite.high P.y * 2^41
-  have hb : b < 2^33 := by unfold b; omega
-  have hu : u < 2^40 := by unfold u; omega
-  have hv : v < 2^41 := by unfold v; omega
-  have hw : w < 2^42 := by unfold w; omega
-  rw [insertField b P.nonce.val 33 hb (by unfold u at hu; omega),
-    insertField u (PairWrite.high P.x) 40 hu (by unfold v at hv; omega),
-    insertField v (PairWrite.high P.y) 41 hv (by unfold w at hw; omega),
-    insertField w (PairWrite.high P.z) 42 hw (by omega)]
-  apply congrArg HT3.word
-  unfold w v u b
-  change _ = 256 + 3 * 2^12 + f * 2^16 + P.nonce.val * 2^33 + _
-  omega
+  have eq := retainedLeafWord P (by rw [leaf]; exact Nat.lt_trans bound (by decide))
+  rw [show P.layer.val = 3 by rw [layer]; rfl,leaf] at eq
+  rw [topWords,topBase,x,y,z]
+  exact eq
 
 theorem TopTriple.words (tr : TopTriple a f P) (layer : P.layer = 3)
     (leaf : P.leaf = f) (bound : f < 412) (tree : P.tree = 0) :
