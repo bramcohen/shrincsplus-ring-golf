@@ -333,3 +333,29 @@ of Menu.m and readerM. This gives the exact eM type even for empty D(c).
 [PhysicalMenuEndpoints2752](../../src/PhysicalMenuEndpoints2752.lean) gives the single-chain equations and the recovery of equal half roots.
 
 [ReaderMenuGrid2752](../../src/ReaderMenuGrid2752.lean) proves `partial_eM` with the two marginal inequalities as explicit inputs.
+
+## From a live middle request to StableAt
+
+Parameterize one step by an active uncached middle request predicate,
+its ring r, history es and hidden function h. Give r and es arbitrary
+values outside the predicate, where the probe returns none. For the
+active case define the graph
+
+    probe = some (j,a) ↔
+      selected M h es r = some (j,encode a) ∧ h es j.
+
+This is a partial function by encode_eq. Implement it by choosing a
+witness only in a nonempty graph. On M.Hit, the unary clause supplies
+the missing hidden check directly. Each half clause contains hidden
+in Elig and the right clause also contains failure of left eligibility.
+Together with val j = encode (x j) these give wins. No converse is
+needed to upper bound actual hits.
+
+At a selected input, prefix replay supplies continued activity, the
+same ring and pointwise equality of hidden predicates at the two
+histories. The frozen record supplies equality of kind, selU, sel and
+E. Expand Elig to get equality on both sides, then expand selected.
+The graph transports with the very same j and a. This yields StableAt
+even when the new point misses. The hypotheses require prefix agreement
+only at active requests with the varied coordinate hidden. They impose
+no condition on later replies or the assignment of dummy values.
