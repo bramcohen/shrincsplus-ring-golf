@@ -9874,6 +9874,7 @@ globs = [
   "Uniform2752NonceGateRanks",
   "Uniform2752NonceGrantHide",
   "Uniform2752NonceGrantMessages",
+  "Uniform2752NonceGrantSource",
   "Uniform2752NonceGrid",
   "Uniform2752NonceGuardDecode",
   "Uniform2752NonceHalfCase",
