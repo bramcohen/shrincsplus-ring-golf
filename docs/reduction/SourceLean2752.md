@@ -763,3 +763,5 @@ pricing while retaining all width conditions. It does not eliminate
 the cost of constructing the prefix populations.
 
 [SourceTriple2752](../../src/SourceTriple2752.lean) proves the protected three-cap test iff all individual bounds, including a zero total allowance.
+
+[SourceCertificate2752](../../src/SourceCertificate2752.lean) combines all 95 inequalities in one Boolean test and proves the conditional certificate_sound bridge to DirectNumerators and WalkNumerators. The complete Boolean evaluation remains open.
