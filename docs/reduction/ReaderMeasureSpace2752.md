@@ -702,3 +702,25 @@ restricts the address involution to D for Bank.book ⊆ D.
 
 ReaderMeasureFinite2752.finite_value and source_value identify
 the pointwise map in both directions for Physical.finiteSchedule.
+
+## Identifying physical free chain cells
+
+For Data d, any site plan, opening and column, a query in
+d.domain.chain belongs to d.free iff it fails d.U.phys. Indeed
+it is in the upper cells by mem_upper. Family 3 decodes it at
+its own address. gateAt_of_decode and d.disjoint fix the gated
+cell uniquely, also after replay since decoding does not change.
+By d.gd the deep decoder misses and the query is not a secret
+form, hence cannot be Gen. Thus neither deep freedom nor the
+Gen filter changes the gate decision. On chain cells Presc
+reduces exactly to phys.
+
+Take d.domain.chain to be the classified addresses of allSched,
+and at class k let phys mean equality with the actual placed
+true packet at k. For k < total the induced permutation stays in
+that class. Combining the characterization with complement shows
+that the moved address is physically free iff the source is not
+d0 k. Thus a proposal using this permutation on chain classes
+passes the free-address guard precisely at the required slots.
+Its uniqueness follows from the involution. Other families must
+use disjoint ranges if combined in the same proposal.
