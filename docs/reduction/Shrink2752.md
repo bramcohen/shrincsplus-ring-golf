@@ -1320,3 +1320,12 @@ has the type required by the next Chain.join. The comparison
 module importing both versions is an audit only, excluded from
 the proposed smaller closure. In particular a cached build of this
 audit is not a size measurement for the replacement.
+
+The two pilot windows use sixteen blocks and two trees. Each
+file matched both generations above byte for byte. Their combined
+8,662,186 original source bytes become 49,230 bytes before charging
+the shared helper and Depot substitutions. This measures only the
+18 replaced files. The two extra ShrinkTrim audit modules compare
+answers on the original domains and are outside the replacement.
+There are 164 axiom reports in the generated files and two more
+in the comparison modules. Queue validation is pending.
