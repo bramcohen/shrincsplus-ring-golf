@@ -414,3 +414,7 @@ objects and places. It never uses equality of the original memories.
 
 ReaderFieldsModel2752 builds the indexed model Offer at the two
 interfaces, TracedSearch with a reference template and Front.
+
+ReaderFieldsJoint2752.saved_pair joins low_projection to upper_pair,
+with Front.callbackTrail supplying a prior at each physical callback.
+LowRun records the common-start trace through model selection.
