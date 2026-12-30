@@ -550,3 +550,8 @@ injection and the completed injection on the enlarged array.
 
 ReaderMeasureRange2752 proves that the completed slot map
 is present precisely on the prescribed free set.
+
+ReaderMeasurePadding2752 defines the finite pool, the enlarged
+book and its erasure. The actual site and free set agree by
+definition. The range proof now unpacks the existential before
+splitting the sum index.

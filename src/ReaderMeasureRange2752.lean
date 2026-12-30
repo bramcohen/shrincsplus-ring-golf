@@ -31,7 +31,8 @@ theorem covers (h : Single f) (bound : N ⊆ U)
     · obtain ⟨a,e⟩ := old
       exact ⟨.inl a,e⟩
     exact ⟨.inr (.inr ⟨q,bound hq⟩),(spare_iff U N f _ q).mpr ⟨⟨hq,old⟩,rfl⟩⟩
-  · rintro (a | (j | u)) ha
+  · rintro ⟨a,ha⟩
+    rcases a with a | (j | u)
     · exact inside a q ha
     · exact nomatch (show none = some q from ha)
     · have e := (spare_iff U N f u q).mp ha
