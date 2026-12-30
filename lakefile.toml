@@ -2301,6 +2301,7 @@ globs = [
   "HT3LaunchAppendedState",
   "HT3LaunchArrivalSavedState",
   "HT3LaunchAsideRoundRange",
+  "HT3LaunchAsideStack",
   "HT3LaunchAskingFullFinished",
   "HT3LaunchAskingFullState",
   "HT3LaunchAskingPersistentState",
