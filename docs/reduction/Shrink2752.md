@@ -2486,3 +2486,30 @@ the deployment graph.
 Pilot Kernel → Direct saves 22,700 bytes including the common fold. SHA256 `cc27fabea81052fea8ba6735eb4b93742bcebac8bb7864c72c95c73c79b9df82` for Direct, `ddfb30a12f0dfa85f76671aa8cd1db37739148569c29ad52552430ef050c7c19` for the fold. CompareKernel checks both complete words.
 
 Redirect Run → Gen and MediumRun → MediumGen. Savings 125,818 and 102,058 bytes, with SHA256 `e4b1e07dea26deb26eae71079dd501576b0f89996cec7cb257abdd019166ab78` and `6b2791068c89a7fae8601d9d8fd7b8bbdb84d9190cddd10de381f8d4dea162ba`. Comparison claims cover eleven and thirteen words respectively.
+
+## MiniLate via finite rows
+
+At target N use B = 2^(64*N+32). Compute a table for each height
+4, 12, 28, 60, 124, 252, 508 in order. Its entry (n,j) for
+0 ≤ n ≤ N, 0 ≤ j ≤ 93 equals dx at arguments B,n,4*j.
+The height-four table is fixed n everywhere since code zero never
+selects draws or split. For subsequent heights fold over n in ascending
+order. Use body unchanged, supplying the previous row for draws and
+the complete preceding height for split.
+
+Induct first on height, then on the number of completed rows.
+At k=0 the value is fixed n. For positive k in this grid, draws
+at n=0 returns zero without a previous row. Otherwise every draw
+reads index k−h truncated at zero from row n−1. All heights are
+multiples of four, so this index stays on the grid. In split, each
+read is at n−i and k−i*h with the same truncation, including the
+unchanged pair at i=0. The height induction hypothesis applies to
+every such pair. All other branches ignore the tables. Appending
+the row therefore establishes the next invariant. The final entry
+(N,93) gives pay B N.
+
+Pilot N=28 and N=27 against the stored integers before the full set.
+Generate expected numerals only. Preserve all 29 original bill checks,
+including the independent bound on pay 1. The comparison statement
+is `(List.range 29).map Trial.expected = (List.range 29).map expected`
+by rfl, and both defaults are zero.
