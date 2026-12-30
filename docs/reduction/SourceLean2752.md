@@ -1083,3 +1083,20 @@ in this case. No claim about s+b>q is necessary.
 [SourceLaneIndices2752](../../src/SourceLaneIndices2752.lean) proves the factored domain and simplified recent-count index for every supported summand. Standalone check passed.
 
 [SourceLaneTriangle2752](../../src/SourceLaneTriangle2752.lean) converts the packed lane price to the supported cold and hot triangles for an arbitrary tariff, using the existing LightLaneSupport and LightLaneTranspose results.
+
+### One recent-count argument in the factored callback
+
+On the supported rectangle above, H−(q−b+p) =
+(q−b+i+A−k)−(q−b+i+t)=A−t−k since t+k≤A.
+Consequently the last argument of tariffNum is independent of s,
+the old k of the state and both cold exponents. Set p=i+t, D=j+k,
+use y=t−1 or t according to the quiet bit, and call tariffCeil on
+the same numerator directly at A−t−k. Equality to callback follows
+by indices, the guard of Products.factored and the subtraction
+identity. Apply range congruence twice to triangleKernel. Use pay
+for both hot products and the outer cold weight. Canonicalize the
+hot profile with applyState, which preserves its value by state_eq.
+Apply this fast path only if q≤28, A≤b and s+b≤q. The old lanePrice
+handles other inputs. The resulting function equals lanePrice of
+Products.factored everywhere. Function equality allows substitution
+into lastPrice for both branches of unionScore.
