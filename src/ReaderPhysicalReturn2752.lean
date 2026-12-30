@@ -119,6 +119,7 @@ structure Snapshot.Returns (r : Snapshot p) (i : MachineState) : Prop where
   flags : ∀ (o : Owner p) (j : Fin 70),
     Hot (d := r.height) r.after (r.owner o,j) ↔ Hot (d := r.height) i (r.owner o,j)
   links : ∀ (o : Owner p) (u : Fin 2) (k : Fin 25) (b : Bool),
+    Hot r.after (halfSlot (r.owner o) u k) →
     Row.quarter.child r.after (addrOf (halfSlot (r.owner o) u k)) b =
     Row.quarter.child i (addrOf (halfSlot (r.owner o) u k)) b
   roots : ∀ o u, r.pointer o u = ownerHalf p i o.val u
@@ -128,7 +129,7 @@ theorem Snapshot.returnRun (real : r.Realized sk q) :
   obtain ⟨_,_,x,a,b,i,A,c,key,hsh,pos,hit,view,_⟩ := real
   obtain ⟨_,t,_,run⟩ := hit.run
   refine ⟨x,a,i,t,key,hsh,pos,run,fun o j => hit.flags (r.owner o,j),
-    fun o u k b => hit.links (halfSlot (r.owner o) u k) b,?_⟩
+    fun o u k b _ => hit.links (halfSlot (r.owner o) u k) b,?_⟩
   intro o u
   have eq := hit.halfAt view (r.owner o) u
   rw [pos] at eq
@@ -139,10 +140,12 @@ theorem Snapshot.returnOfRealized (real : r.Realized sk q) :
   obtain ⟨_,_,i,_,_,_,_,reach,out⟩ := Snapshot.returnRun real
   exact ⟨i,out,reach.typed⟩
 
-theorem Snapshot.Returns.same (x : r.Returns i) (y : s.Returns i) : r.SameFlags s :=
-  ⟨fun o j => (x.flags o j).trans (y.flags o j).symm,
-    fun o u k _ b => (x.links o u k b).trans (y.links o u k b).symm,
-    fun o u => (x.roots o u).trans (y.roots o u).symm⟩
+theorem Snapshot.Returns.same (x : r.Returns i) (y : s.Returns i) : r.SameFlags s := by
+  have flags (o : Owner p) (j : Fin 70) := (x.flags o j).trans (y.flags o j).symm
+  refine ⟨flags,?_,fun o u => (x.roots o u).trans (y.roots o u).symm⟩
+  intro o u k hot b
+  have other := (flags o (halfSlot (r.owner o) u k).2).mp hot
+  exact (x.links o u k b hot).trans (y.links o u k b other).symm
 
 theorem Vectors.controlOfReturn {a b : Reading p}
     (left : a.2.2.Realized a.1 a.2.1) (right : b.2.2.Realized b.1 b.2.1)

@@ -4332,6 +4332,7 @@ globs = [
   "ReaderPhysicalControl2752",
   "ReaderPhysicalFlags2752",
   "ReaderPhysicalReturn2752",
+  "ReaderPhysicalPaired2752",
   "ReaderPhysicalUnique2752",
   "ReaderPhysicalControlReplay2752",
   "ReaderPhysicalFills2752",
