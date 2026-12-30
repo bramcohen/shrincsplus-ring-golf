@@ -2526,6 +2526,7 @@ globs = [
   "HT3LaunchWorkStack",
   "HT3LazyAdvancedLeftTip",
   "HT3LazyAdvancedPairHistory",
+  "HT3LazyAdvancedRight64",
   "HT3LazyAdvancedState",
   "HT3LazyAfterRefillRight64",
   "HT3LazyAppendStep64Keep",
