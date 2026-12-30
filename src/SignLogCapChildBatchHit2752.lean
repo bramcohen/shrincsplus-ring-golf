@@ -40,13 +40,15 @@ theorem AtRow.batchHit (a : AtRow (siteHeight l) s t j n k) (b : Row s j n k)
       word u (framePtr j) 28 = partner s j n (k+r+1) ∧
       ChildReady u ∧ Frozen entry u ∧ CacheOK h entry u ∧ ControlMemory s u ∧
       Held P u i (u.getReg .x17) ∧ Held P u i (u.getReg .x18) ∧
+      (∀ z, z ≠ framePtr j+24 → u.getMem z = s.getMem z) ∧
+      RegsPreserved (.x1 :: TopSeek.scratch) s u ∧
       Alias29.U2752.LogHeads.Bucket.Site.ChildInsert.decoded (h (OwnerMatched.request u)) =
         result[p] ∧ emitHalfStep (sameTag m) us vs (p+1) = n+1 ∧
       (p+1 < result.length → Batch m us vs (p+1) n x (ys.drop (r+1))) := by
-  obtain ⟨u,r,hr,tail,run,pc,node,step,cur,ru,fu,cu,ctrl,left,right,value⟩ :=
+  obtain ⟨u,r,hr,tail,run,pc,node,step,cur,ru,fu,cu,ctrl,left,right,mem,regs,value⟩ :=
     a.filteredHit b h deep tags head pool ready fr cache header position draw active peer
   obtain ⟨atStep,next,_⟩ := batch.hit head eq live
-  exact ⟨u,r,hr,tail,run,pc,node,step,cur,ru,fu,cu,ctrl,left,right,value.trans next.symm,
+  exact ⟨u,r,hr,tail,run,pc,node,step,cur,ru,fu,cu,ctrl,left,right,mem,regs,value.trans next.symm,
     atStep,fun more => batch.next head eq more tail⟩
 
 end Alias29.U2752.Signer.Scan.Stores.Owner.Lazy

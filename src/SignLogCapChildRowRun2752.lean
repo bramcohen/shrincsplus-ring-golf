@@ -68,7 +68,8 @@ theorem AtRow.logHit (a : AtRow (siteHeight l) s t j n k) (b : Row s j n k)
       Held P u i (u.getReg .x17) ∧ Held P u i (u.getReg .x18) ∧
       u.getReg .x17 = (if n%2 = 0 then drawn s j n else partner s j n (k+r)) ∧
       u.getReg .x18 = (if n%2 = 0 then partner s j n (k+r) else drawn s j n) ∧
-      (∀ z, z ≠ framePtr j+24 → u.getMem z = s.getMem z) := by
+      (∀ z, z ≠ framePtr j+24 → u.getMem z = s.getMem z) ∧
+      RegsPreserved (.x1 :: TopSeek.scratch) s u := by
   have mem (z : Word) : t.getMem z = s.getMem z := congrFun a.mem z
   have fixed : Alias29.U2752.LogHeads.Bucket.Site.Fixed s t := fun z _ => mem z
   have trees := fixed.framePool pool
@@ -86,7 +87,7 @@ theorem AtRow.logHit (a : AtRow (siteHeight l) s t j n k) (b : Row s j n k)
   have stored := w.stored
   rw [stateAddr,a.ptr,a.logSlot,← partner_next,mem] at stored
   refine ⟨u,run,pc,w.frame.trans a.ptr,?_,?_,ru,fu,cu,
-    fun z hz => (ctrl z hz).trans (mem z),leftTree,rightTree,?_,?_,?_⟩
+    fun z hz => (ctrl z hz).trans (mem z),leftTree,rightTree,?_,?_,?_,?_⟩
   · rw [(logHalves _ _).1,stored,(extractWord32_replaceWord32_other _ _).2]
     exact b.index
   · have lim := (b.cursor (i := k+r+1) lt).2
@@ -98,5 +99,7 @@ theorem AtRow.logHit (a : AtRow (siteHeight l) s t j n k) (b : Row s j n k)
     rcases show n%2 = 0 ∨ n%2 = 1 by omega with hn|hn <;> rw [hn] <;> rfl
   · intro z hz
     exact (w.keep z (by rw [stateAddr,a.ptr]; exact hz)).trans (mem z)
+  · intro z hz
+    exact (w.regs z hz).trans (a.regs z (fun bad => hz (List.mem_cons_of_mem _ bad)))
 
 end Alias29.U2752.Signer.Scan.Stores.Owner.Lazy

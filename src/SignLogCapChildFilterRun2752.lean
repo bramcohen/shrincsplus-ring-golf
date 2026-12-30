@@ -48,12 +48,14 @@ theorem AtRow.filteredHit (a : AtRow (siteHeight l) s t j n k) (b : Row s j n k)
       word u (framePtr j) 28 = partner s j n (k+r+1) ∧
       ChildReady u ∧ Frozen entry u ∧ CacheOK h entry u ∧ ControlMemory s u ∧
       Held P u i (u.getReg .x17) ∧ Held P u i (u.getReg .x18) ∧
+      (∀ z, z ≠ framePtr j+24 → u.getMem z = s.getMem z) ∧
+      RegsPreserved (.x1 :: TopSeek.scratch) s u ∧
       Alias29.U2752.LogHeads.Bucket.Site.ChildInsert.decoded (h (OwnerMatched.request u)) =
         joinValue h hdr pos (if n%2 = 0 then (x,y) else (y,x)) := by
   obtain ⟨r,hr,e,lt,skip,matchEq,tail⟩ := tags.hit head
   obtain ⟨other,data⟩ := peer r hr
   rw [e] at data
-  obtain ⟨u,run,pc,node,step,cur,ru,fu,cu,ctrl,left,right,lo,hi,mem⟩ :=
+  obtain ⟨u,run,pc,node,step,cur,ru,fu,cu,ctrl,left,right,lo,hi,mem,regs⟩ :=
     a.logHit b h deep lt skip matchEq pool ready fr cache draw other
   have one := keepRecord b.high mem draw active
   have two := keepRecord b.high mem other data
@@ -71,7 +73,7 @@ theorem AtRow.filteredHit (a : AtRow (siteHeight l) s t j n k) (b : Row s j n k)
       change 0x2008 = _ at val
       omega)]
     exact position
-  refine ⟨u,r,hr,tail,run,pc,node,step,cur,ru,fu,cu,ctrl,left,right,?_⟩
+  refine ⟨u,r,hr,tail,run,pc,node,step,cur,ru,fu,cu,ctrl,left,right,mem,regs,?_⟩
   split_ifs at lo hi ⊢
   · exact pairValue h hd posEq (by rw [lo]; exact one) (by rw [hi]; exact two)
   · exact pairValue h hd posEq (by rw [lo]; exact two) (by rw [hi]; exact one)
