@@ -2329,3 +2329,24 @@ namespaces. This algorithm does not reorder the public catalogue.
 The two pilots repacked all ten stored bucket encodings after checking first occurrence and distinctness. The 1,054-byte shared producer and two modules total 17,681 of 81,403 bytes. Audits check reconstructed bucket equality, and deployment retains all the fastRank and spectrum checks. 238 reports pending including audit copies.
 
 The 38 private histogram modules in descending inventory order produced identical trees twice. Manifest SHA256 `b3283d99d3bf228eec59c2dec78eaf2a2f215b2d2d1876cb8271b98322e20be3`. All inputs matched their hashes. All 176 bucket layouts had distinct rows, consecutive first occurrences and exact count, index and row reconstructions. Change ChainRimHist to ChainRimBins only on these 38 module names. Net 607,141 saved of 909,103 bytes including the shared 1,054 bytes. Additional 1,952 reports pending.
+
+## Fuse the six reduced guard inputs and pages
+
+Generate Data from sorted at the cut and generate Pages by mapping
+page over the 35 degrees. Retain sortedNN, the five disjoint
+seven-degree check proofs, and the original Certified constructor.
+If d<35 then the row is page data d by map and range indexing.
+Each component is a sum over one sign of the weights, with term
+|weight| times (a+b*2^464)^d. Zero weights contribute nothing.
+For a direct check of stored data decode a by shifting 29 bits,
+b by shifting 16 and masking 13 bits, the sign at bit 15 and
+the magnitude in the lowest 15 bits. This corresponds to the
+original map. Both pilot lists reproduced all 140 component
+integers at cuts 00 and 01.
+
+For an isolated comparison the regenerated data equal the old
+data by equality through sorted. The lists of pages have identical
+length and equal entries by substitution in page at each d. Check
+whole-list equality by reduction as well. EndReducedGuard is the
+only direct caller outside the twelve inputs and can import the
+six fused modules without changing declaration names.
