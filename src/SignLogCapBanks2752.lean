@@ -14,15 +14,6 @@ variable {s t u : MachineState} {z : Site} {base : Word} {tag : RowLabel → Fin
     {ps : Fin 128 → List Word} {ends : Fin 128 → Word} {xs : List RowLabel}
     {y : RowLabel} {b : Bool}
 
-theorem Bank.move (a : Bank z s base tag ps ends xs) (mem : FixedFrom z.floorAddr s t) :
-    Bank z t base tag ps ends xs :=
-  ⟨⟨fun i => fixed_contents (a.dir.contents i) mem (a.high i) (a.room i),
-    a.dir.apart⟩,a.high,a.room⟩
-
-theorem Bank.raised (a : Bank z s base tag ps ends xs) :
-    Bank z (Site.raised s) base tag ps ends xs :=
-  a.move (fun _ _ => rfl)
-
 theorem Bank.after (a : Bank z s base tag ps ends xs) (keep : Protected z s t)
     (root : s.getReg .x4 = z.rootAddr) (exit : Advanced z t u) :
     Bank z u base tag ps ends xs := by

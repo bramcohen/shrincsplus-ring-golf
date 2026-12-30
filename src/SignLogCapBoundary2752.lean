@@ -41,7 +41,7 @@ theorem Boundary.high (a : Boundary z s t) : FixedFrom z.floorAddr s t := by
   apply a.keep
   · cases z <;> simp only [floorAddr,Site.safe] at hq ⊢ <;> omega
   · rintro rfl
-    cases z <;> exact absurd hq (by decide)
+    cases z <;> simp only [floorAddr,rootAddr] at hq <;> exact absurd hq (by decide)
 
 theorem Boundary.before (a : Boundary z s t) (get : Reload u s) : Boundary z u t :=
   ⟨a.pc,a.node,a.ref,a.mode,a.twins,a.clear,by rw [a.next,get.same.bit],

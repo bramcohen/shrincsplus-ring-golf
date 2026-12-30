@@ -57,7 +57,7 @@ theorem Routed.owner (go : Routed (.owner l) s u b y x ps d xs)
   have same : count u = count s := by
     unfold count
     rw [WordMem.getWord32_eq,WordMem.getWord32_eq,fixed _ (by decide)]
-  have good : Pair (regs u) := by
+  have good : Pair (Signer.Scan.Stores.OwnerOffer.regs u) := by
     have other := f.others q (by rw [eq]; exact List.mem_cons_self ..)
     have fst := congrArg Prod.fst pair
     have snd := congrArg Prod.snd pair

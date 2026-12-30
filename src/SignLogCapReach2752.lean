@@ -44,7 +44,9 @@ theorem Reach.protectedArea (a : Reach z r b y d start ps xs s qs ys)
     have addr : alignToDword (Scan.cur w) = z.rootAddr+24 := by
       unfold Scan.cur
       rw [scan.zone.root]
-      cases z <;> rfl
+      cases z with
+      | lower l => cases l <;> decide
+      | owner l => cases l <;> decide
     refine (congrFun get.mem q).trans ((back.keep _ safe).trans
       ((congrFun mem q).trans (Eq.trans ?_ (ih.keep _ safe ne))))
     exact MachineState.getMem_setMem_ne (fun e => ne (e.trans addr))

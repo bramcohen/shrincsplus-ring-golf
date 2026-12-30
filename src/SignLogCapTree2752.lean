@@ -36,19 +36,19 @@ theorem EntryTree.basic (tree : EntryTree s j x) : Entry x ∧ payloadBound s x 
 def Trees (s : MachineState) (j : ℕ) (v : Word × Word) :=
   EntryTree s j v.1 ∧ EntryTree s j v.2
 
-theorem Trees.descent (roots : Trees s (top (owner k)) (t.getReg .x17,t.getReg .x18))
-    (mem : t.mem = s.mem) (hj : j ≤ top (owner k)) :
+theorem Trees.descent (roots : Trees s (top (Signer.Scan.PathWire.owner k)) (t.getReg .x17,t.getReg .x18))
+    (mem : t.mem = s.mem) (hj : j ≤ top (Signer.Scan.PathWire.owner k)) :
     Trees s j (observed k r t j) := by
-  have chain (i : ℕ) (hi : i ≤ top (owner k)) :
-      Trees s (top (owner k)-i) (follow k r t i) := by
+  have chain (i : ℕ) (hi : i ≤ top (Signer.Scan.PathWire.owner k)) :
+      Trees s (top (Signer.Scan.PathWire.owner k)-i) (follow k r t i) := by
     induction i with
     | zero => exact roots
     | succ i ih =>
       have pair := ih (by omega)
-      let q := top (owner k) - i
-      have eq : q = (top (owner k)-(i+1))+1 := by unfold q; omega
+      let q := top (Signer.Scan.PathWire.owner k) - i
+      have eq : q = (top (Signer.Scan.PathWire.owner k)-(i+1))+1 := by unfold q; omega
       have sub (x : Word) (e : EntryTree s q x) :
-          Trees s (top (owner k)-(i+1)) (children t x) := by
+          Trees s (top (Signer.Scan.PathWire.owner k)-(i+1)) (children t x) := by
         rw [eq] at e
         have same : children t x = children s x := by
           simp only [children,MachineState.getMem,mem]
@@ -60,12 +60,12 @@ theorem Trees.descent (roots : Trees s (top (owner k)) (t.getReg .x17,t.getReg .
       split
       · exact sub _ pair.1
       · exact sub _ pair.2
-  have out := chain (top (owner k)-j) (Nat.sub_le _ _)
+  have out := chain (top (Signer.Scan.PathWire.owner k)-j) (Nat.sub_le _ _)
   rw [Nat.sub_sub_self hj] at out
   exact out
 
-theorem Trees.sides (roots : Trees s (top (owner k)) (t.getReg .x17,t.getReg .x18))
-    (mem : t.mem = s.mem) (hj : j ≤ top (owner k)) :
+theorem Trees.sides (roots : Trees s (top (Signer.Scan.PathWire.owner k)) (t.getReg .x17,t.getReg .x18))
+    (mem : t.mem = s.mem) (hj : j ≤ top (Signer.Scan.PathWire.owner k)) :
     EntryTree s j (chosen r j (observed k r t)) ∧
     EntryTree s j (sibling r j (observed k r t)) := by
   have both := roots.descent (r := r) mem hj
@@ -75,7 +75,7 @@ theorem Trees.sides (roots : Trees s (top (owner k)) (t.getReg .x17,t.getReg .x1
   · exact And.symm both
 
 theorem Trees.selection (a : BitVec 256)
-    (roots : Trees s (top (owner (profile p))) (t.getReg .x17,t.getReg .x18))
+    (roots : Trees s (top (Signer.Scan.PathWire.owner (profile p))) (t.getReg .x17,t.getReg .x18))
     (mem : t.mem = s.mem) : Selection p a t := by
   let k := profile p
   let r := ownerRow a k
@@ -96,8 +96,8 @@ theorem Trees.selection (a : BitVec 256)
       exact small
 
 theorem partners_of_trees {ps : List Word} (a : BitVec 256) (b : Bool)
-    (current : EntryTree s (top (owner (profile p))) (source s))
-    (others : ∀ q ∈ ps, EntryTree s (top (owner (profile p))) q) :
+    (current : EntryTree s (top (Signer.Scan.PathWire.owner (profile p))) (source s))
+    (others : ∀ q ∈ ps, EntryTree s (top (Signer.Scan.PathWire.owner (profile p))) q) :
     Partners p a s b ps := by
   refine ⟨current.basic.1,fun q hq => (others q hq).basic.1,?_⟩
   intro q hq

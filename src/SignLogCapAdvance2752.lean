@@ -68,9 +68,10 @@ theorem AtScan.empty (a : AtScan z s b y ps d []) (h : Hash) :
     drained clearCut h a.loaded.layout a.loaded.bucket
   have here : v.pc = loc z.seek 51 := by
     rw [pc]
+    change ((z.callPC + 4 + 48) &&& ~~~(1 : Word)) = loc z.seek 51
     cases z with
-    | lower l => cases l <;> rfl
-    | owner l => cases l <;> rfl
+    | lower l => cases l <;> decide
+    | owner l => cases l <;> decide
   have node : v.getReg .x4 = s.getReg .x4 := res.regs .x4 (by decide)
   have stepEq : v.getReg .x13 = s.getReg .x13 := res.regs .x13 (by decide)
   have same : v.mem = s.mem := mem

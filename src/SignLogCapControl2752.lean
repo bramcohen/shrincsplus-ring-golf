@@ -4,6 +4,8 @@ import SignLogCapBanks2752
 /-! See docs/reduction/SignLogCapControl2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Stores.OwnerOffer (Tree Entry count)
 open SignerLog.Scan.OfferWire (FieldsAt)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel

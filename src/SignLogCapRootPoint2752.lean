@@ -45,8 +45,8 @@ def Arrival (h : Hash) (l : Tree) (p : Place) (c : Fin (newCT 0)) (a : BitVec 25
   ∃ u i reserve ps d, Prefix image h ownerStop s u i ∧ i+9761+reserve ≤ m ∧
     pad u = pad s ∧ slots u = slots s ∧ Fresh (.owner l) u b y ps d xs ∧
     Control l p c (raised u) ∧ Context p a sa (raised u) ∧ (TopSeek.field (raised u) 24).toNat = k ∧
-    EntryTree (raised u) (top (owner (profile p))) (source (raised u)) ∧
-    (∀ q ∈ ps, EntryTree (raised u) (top (owner (profile p))) q) ∧
+    EntryTree (raised u) (top (Signer.Scan.PathWire.owner (profile p))) (source (raised u)) ∧
+    (∀ q ∈ ps, EntryTree (raised u) (top (Signer.Scan.PathWire.owner (profile p))) q) ∧
     ∀ t, Boundary (.owner l) (raised u) t → Fixed (raised u) t → X (k+1) t reserve
 
 variable {h : Hash} {l : Tree} {p : Place} {c : Fin (newCT 0)} {a : BitVec 256}
@@ -65,8 +65,8 @@ theorem Checkpoint.sweep (init : Checkpoint h l p c a sa X k u)
   refine fresh.ownerSweep (reserve := reserve) (budget := u.2) (pre.trans path) (by omega)
     (refEq.trans refusals) (creditEq.trans credit) ctrl ctx
     (partners_of_trees a b cur others) (by omega) ?_
-  intro w avail t len prefix budget same eq out control fixed
-  exact ⟨t,len,reserve,prefix,budget,same,eq,
+  intro w avail t len preRun budget same eq out control fixed
+  exact ⟨t,len,reserve,preRun,budget,same,eq,
     ⟨out.pc,out.ref,out.mode,by rw [out.next,index],out.clear,control,ctx.move fixed.inputs⟩,
     keep t out fixed⟩
 

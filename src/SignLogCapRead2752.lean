@@ -75,6 +75,7 @@ private theorem OpeningMemory.childEq (a : OpeningMemory s t) (r : Row) (b : Boo
   have small : (if b then (4 : Word) else 0).toNat ≤ 4 := by cases b <;> decide
   rcases e with ⟨rfl,base,valid⟩|⟨rfl,valid⟩
   · unfold Entry at valid
+    have sixteen : (16 : Word).toNat = 16 := rfl
     have offset : (signExtend12 Row.half.offset).toNat = 16 := rfl
     right; right; right
     rw [← base]
@@ -105,6 +106,7 @@ theorem OpeningMemory.reads (a : OpeningMemory s t) (root : t.getReg .x17 = s.ge
     unfold InMenu at q
     rw [WordMem.getWord32_eq,WordMem.getWord32_eq,a]
     right; left
+    have fortyEight : (48 : Word).toNat = 48 := rfl
     rw [alignToDword_toNat,BitVec.toNat_add_of_lt (by omega)]
     omega
   · intro i
