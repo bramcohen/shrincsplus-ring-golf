@@ -561,3 +561,11 @@ The spill sum comes from InteriorFoldSpill.
 [HistoryTape](../../src/Uniform2752InteriorHistoryTape.lean) splits
 disjoint turn intervals on any finite tape, including the unused
 complement, and prices prescribed words and endpoint tests.
+
+[HistoryContact](../../src/Uniform2752InteriorHistoryContact.lean)
+bounds the resulting endpoint averages by the released edge and
+fresh owner prices, in their respective normalization.
+
+[HistoryIntervals](../../src/Uniform2752InteriorHistoryIntervals.lean)
+reduces the tape injection to disjointness of half-open intervals
+on each individual helper label.
