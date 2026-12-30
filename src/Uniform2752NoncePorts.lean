@@ -45,6 +45,7 @@ def physical [Fintype B] {K W : Type} [Fintype K] [Fintype W]
   expose s h := gridFlat a F ψ sd cover r index s h
 
 variable (g : Grid Z B D)
+include g in
 theorem inside (u : Ring) : ringQuery u ∈ D :=
   g.hb (Bank.included (show (ringQuery u).1 = 0 from rfl))
 
