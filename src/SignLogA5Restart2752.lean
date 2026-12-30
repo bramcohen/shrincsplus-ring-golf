@@ -26,6 +26,7 @@ structure RowData (s : MachineState) : Prop where
 
 structure Restart (d : Height) (s t : MachineState) (x : Word) (xs : List Word) (q : Word) : Prop where
   active : Active d t
+  drawEq : draw t = draw s
   step : field t 24 = field s 24
   cursor : field t 28 = x+28
   source : supply t = s.getReg .x20
@@ -81,7 +82,7 @@ theorem restart (caller : ScanCaller d s) (row : RowData s)
     exact absurd bound (by decide)
   rw [pos] at chain
   refine ⟨⟨pc,node,parent,paid,nz,left.symm ▸ row.supplier,right.symm ▸ row.opposite⟩,
-    same,cursor,src,?_,go.ctrl,done.base,?_,?_⟩
+    left,same,cursor,src,?_,go.ctrl,done.base,?_,?_⟩
   · rw [cursor]
     exact keepChain keep chain bound used
   · exact (done.frame 0x100000 (by unfold Away Outside; decide) (by decide)).trans
