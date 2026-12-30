@@ -531,3 +531,17 @@ original names. Leave coverage at 17 and the three H checks at 28
 in the checking path. Never infer coverage from the row encoding.
 
 [ShrinkExactRows2752](../../src/ShrinkExactRows2752.lean) reduces Verified to the coverage test, recovers the stage bound and glues the 17 and 28 profiles.
+
+Run `python3 -I -B docs/reduction/scripts/Shrink2752.py --emit "$EXCLUDED" "$NEW"`
+with a fresh destination outside the checkout. Use ShrinkProfile2752
+alongside the four output modules. Original bytes 52,887,928, emitted
+587,503 plus 1,355 for the decoder, net saving 52,299,070 before any
+manifest edits. A second read using popcounts below each index to seek
+directly in z recovered all 444 pairs and the four zero defaults.
+These are file measurements, with checking cost still open. Stdout
+SHA-256 is `25c05b19c3c40db08cd76e29bfe260ff4656c6416511a016b04d3a858dcb569b`.
+
+    562ddb6848d2c1718420d13ae3c95d3b69629cc6064c84011d6063c9b7da27a6 Uniform2754PairedLowProfile17B7.lean 60097
+    824430d1a26deb2cb3078a265e44c97fbd262c4835914951b3aaf04e56f29aa9 Uniform2754PairedLowProfile17B9.lean 60257
+    369644cf74c94b158075d3341e7f459bf28097b9392b68119db7c4d2a12d2413 Uniform2754PairedLowProfile28B7.lean 233379
+    5fd8a4b2c5aab58701157c75a123d343f5dd65e8473e28a4929d04898b695d90 Uniform2754PairedLowProfile28B9.lean 233770

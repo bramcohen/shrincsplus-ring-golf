@@ -1,6 +1,7 @@
 """Measure reversible profile encodings and substitutions in a ranked inventory."""
 from pathlib import Path
 import csv
+import hashlib
 from decimal import Decimal
 from math import gcd
 import re
@@ -24,9 +25,18 @@ def natural(text):
     return answer
 
 
-def profiles(root):
+def emit(dest, name, text):
+    path = dest / name
+    data = text.encode()
+    with path.open('xb') as out:
+        out.write(data)
+    print(hashlib.sha256(data).hexdigest(), name, len(data))
+
+
+def profiles(root, dest=None):
     for f in sorted(root.glob('Uniform2754PairedLowProfile*B[79].lean')):
         src = f.read_text()
+        lines = []
         high = src.split('def high : Table :=')[1].split('\ndef ', 1)[0]
         rows = re.findall(r'^  \| (\d+),(\d+),(true|false) => \((\d+),(.+)\)$', high, re.M)
         assert len(rows) == high.count('=> (') - 1
@@ -55,7 +65,22 @@ def profiles(root):
             assert out == p and not copy
             pairs += len(vals)
             nonzero += mask.bit_count()
-            size += len(f'  | {k},{d},{tag} => restore {s} {n//2} {hex(g)} {width} {hex(mask)} {hex(z)}\n')
+            line = f'  | {k},{d},{tag} => restore {s} {n//2} {hex(g)} {width} {hex(mask)} {hex(z)}\n'
+            size += len(line)
+            lines.append(line)
+        if dest is not None:
+            assert len(lines) == (132 if '28B' in f.stem else 90)
+            prefix = src.split('def low : Table :=')[0]
+            b = f.stem[-1]
+            module = 'import ShrinkProfile2752\n' + prefix + 'open ShrinkProfile2752\n'
+            for label, flag in [('low', 'false'), ('wide', 'true')]:
+                args = f'registered 16 {b} k d {flag} i'
+                module += f'def {label} : Table := fun k d i => (capital {args}, slab {args})\n'
+            module += 'def high : Table := fun k d i =>\n  match k,d,i with\n'
+            module += ''.join(lines) + '  | _,_,_ => (0,0)\n'
+            module += src[src.index('def data : Data :='):]
+            emit(dest, f.name, module)
+            continue
         exact = 0
         for label, flag in [('low', 'false'), ('wide', 'true')]:
             body = src.split(f'def {label} : Table :=')[1].split('\ndef ', 1)[0]
@@ -206,6 +231,13 @@ def rankings(root, tsv, rev=None):
 
 
 if __name__ == '__main__':
+    if len(sys.argv) == 4 and sys.argv[1] == '--emit':
+        dest = Path(sys.argv[3])
+        dest.mkdir()
+        root = Path(sys.argv[2])
+        profiles(root, dest)
+        assert len(list(dest.glob('*.lean'))) == 4
+        sys.exit(0)
     profiles(Path(sys.argv[1]))
     if len(sys.argv) in (3, 4):
         rankings(Path(sys.argv[1]), Path(sys.argv[2]), *sys.argv[3:])
