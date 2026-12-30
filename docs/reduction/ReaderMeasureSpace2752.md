@@ -326,3 +326,43 @@ live keys follow from Leaves.hu and Leaves.full.
 ReaderMeasureCount2752.discarded and prepared use the same tags.
 The selected free assignment and auxiliary choices are integrated
 in the leaf mass, without conditioning on usability.
+
+## Discharging the owner test by finite first returns
+
+Use ReaderOwnerPrepared2752 at baeca551b for the statement of Hit
+and FirstOne. Keep its RetryCut predicate as a parameter R(t,k)
+until the owner branch is integrated. Take the same stop PCs 0x8ce8
+and 0x136c, the actual SignerLog.image and the three resume PCs.
+The observer is KeygenPath.selfRunUntil, recording state and steps.
+
+For any image, stop, state s, hash h and length n, Prefix to t at n
+is equivalent to observe n s = (t,n). Forward use k=0 in Prefix.
+Conversely induct on n. At zero the state is unchanged. At n+1
+the machine cannot already be stopped, have no instruction, fail
+the ordinary step, or take an invalid ECALL, since each returns
+zero steps. For an ordinary step or valid hash step to u the one
+step Prefix at k=n identifies observe n u with (t,n), by cancelling
+one on step counts. Apply induction and prepend the step. Thus
+this Prefix, despite its universal quantification over all longer
+runs, needs no post-return hash agreements.
+
+Compare two hashes on the queries on the reference side at each
+fuel up to i. Induction on the OracleComp tree preserves the answer
+at the current query and recurses on the identical branch. This
+proves observation agreement through i. Hence every Hit and every
+retry exclusion at those lengths is equivalent, by the bounded
+Prefix criterion. A first successful return at i transfers at the
+same i. This needs no uniform bound on the exit time.
+
+For an active normalized owner take its finite successful reference
+witness and keep the queried row letters through that witness fixed.
+Then its exit-one status remains true. For a fully fixed inactive
+block reflexivity suffices. More generally for the inactive case
+it suffices to preserve all observed prefixes of the reference
+computation: any proposed finite success on the other side would
+transfer back at that length. Never infer failure from a single
+unsuccessful finite prefix. This also handles a divergent reference
+run. For the leaf table extension by zero, agreement on a query
+requires equality only at the corresponding in-row coordinate.
+The resulting criterion supplies Replacement.owner when Calls is
+instantiated by this normalized first-return predicate.
