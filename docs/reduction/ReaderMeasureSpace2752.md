@@ -376,3 +376,8 @@ is semantic in the image. Base 97915e250 still has the earlier
 SignerLog image, so this is not a reachability assertion about
 an instruction offset on that base. Use the capped image for
 identification with the R3o witness.
+
+ReaderMeasureOwner2752.normalized retains the four upper call
+projections, using the first return on the zero-extended block for
+ownerExitOne. exit_eq now needs only the observed row letters.
+The normalized start and retry predicates are explicit parameters.
