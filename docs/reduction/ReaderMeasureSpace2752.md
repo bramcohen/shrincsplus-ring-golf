@@ -1,8 +1,49 @@
-# A common finite measure for the capped signer
+# A common finite measure for SignerLog.sub
 
-Base 97915e250. Use SignerLog.sub throughout. None of the counting
-arguments changes the code image. The key distribution is the one in
-Uniform2752ReaderTagLaw, independent of which machine is later run.
+## What to instantiate
+
+The entry points below are Lean source pending validation. The
+base 97915e250 defines SignerLog.sub with the 955d7e95 sign image.
+The newer capped integration uses eb9d8170. The measure uses
+SignerLog.sub symbolically and the owner replay is generic in its
+entry and retry rule. This note makes no identification of the two
+images or their execution paths. Recheck on the integration image.
+
+| Input or conclusion | Module and declaration |
+| --- | --- |
+| Physical book, with the layer and service tree fixed before choosing the column | ReaderMeasureDirect2752, Direct.common |
+| Partial injection from normalized coordinates to physical free addresses | ReaderMeasurePadding2752, Direct.Placement |
+| Producer from an oracle computation of the free set | ReaderMeasureProducer2752, Direct.produce |
+| Required retained coordinates in the original draw | ReaderMeasureKept2752, Kept |
+| R4.rep, exterior and mask, uniform free fibres on one population | ReaderMeasurePlaced2752, Direct.Placement.law |
+| Source to physical word identity for each approved match | ReaderMeasurePlaced2752, Direct.Placement.answer |
+| Prepared tags and count of discarded rows | ReaderMeasureCount2752, prepared and discarded |
+| Exchange at gridDestP for a test of the fine index and table | ReaderMeasureDestination2752, Common.physical_mean |
+| Chain transport and free cells | ReaderMeasureFinite2752, source_value and ReaderMeasureChainFree2752, Data.moved_free |
+
+For a placement p on m, use m.pad.book, p.routes.copies and
+p.rows on exactly that book. The corresponding grid uses
+m.pad.common. The denominator construction simply copies leaves.
+Using another preparation with the same number of rows would
+not justify transporting the tests.
+
+The application still has to give the book, verify the upper and
+owner tests for its calls, and show that every required normalized
+coordinate survives placement. For example, a procedure reading
+all of D before returning the correct free set would give no
+accepted matches. The unconditional free-fibre count would still
+hold. A required source-to-table equality would have no proof
+from that count alone. Use the acceptance criterion for each
+required coordinate or construct the injection directly.
+
+The PM comparison also needs an identification of the physical
+table on D with the installed completion on this population.
+Flatness of just the quarter tuple is insufficient. Two independent
+fair bits and a fair first bit with the second fixed to zero
+give the same first-bit count after normalization and different
+joint laws. Keep the actual coins in the test. Neither an
+installation law nor the menu variation estimate is a conclusion
+of the measure lemmas.
 
 ## R4.rep
 
