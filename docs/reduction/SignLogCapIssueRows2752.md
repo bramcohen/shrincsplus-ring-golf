@@ -111,3 +111,15 @@ the salt reader and digest setup. Its query is exactly the message
 and parsed salt. The response equation then rewrites the resulting
 state to VerifyDigest.after, providing Suffix for every allowed
 reader run from the given input.
+
+## The first field of the packed signature
+
+Read salt directly from the emitted signature at its actual profile.
+Wire.pack_salt identifies its value with field zero. Equality with
+the value of the live nonce gives salt equality by injectivity of
+the residue representative. This costs one packed-salt projection
+and one use of the preceding suffix result, independent of the profile
+and of the other fields. Thus for the returned bytes it suffices to
+exhibit the packed fields, field zero, and successful verification of
+that encoding under the generated key. No uniqueness of decoding or
+injectivity of the hash is required.
