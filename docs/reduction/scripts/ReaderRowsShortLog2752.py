@@ -373,7 +373,7 @@ def verify_r2_rates_and_margins():
         assert total_short_pr <= total_short_pr_new < rates_loss[ell]
         slack = rates_loss[ell] - total_short_pr
         print(f"  ell={ell} (HT{ell-1}): T_slots(old/new)={ts_o}/{ts_n} | repPairs(old/new)={rp_o}/{rp_n} (<2^28) | "
-              f"delta_old<2^{d_old.numerator.bit_length()-d_old.denominator.bit_length()} | slack_below_Rates.loss={float(slack):.3e}")
+              f"delta_old<2^{d_old.numerator.bit_length() - d_old.denominator.bit_length() + 1} | slack_below_Rates.loss={float(slack):.3e}")
 
     print("=== R2 Owner Rows (ell=0, widths n=16, 32, 64) ===")
     expected_owner_units = {16: 39, 32: 17, 64: 27}
@@ -401,7 +401,7 @@ def verify_r2_rates_and_margins():
         assert total_short_pr <= total_short_pr_new < rates_loss[0]
         slack = rates_loss[0] - total_short_pr
         print(f"  n={n_ow:2d}: T_slots(old/new)={ts_o}/{ts_n} | repPairs(old/new)={rp_o}/{rp_n} (<2^28) | "
-              f"delta_old<2^{d_old.numerator.bit_length()-d_old.denominator.bit_length()} | slack_below_Rates.loss={float(slack):.3e}")
+              f"delta_old<2^{d_old.numerator.bit_length() - d_old.denominator.bit_length() + 1} | slack_below_Rates.loss={float(slack):.3e}")
 
 
 # ---------------------------------------------------------------------------
