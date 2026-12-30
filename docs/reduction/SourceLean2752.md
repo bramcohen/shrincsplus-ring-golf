@@ -197,3 +197,34 @@ multiplying by a(7), so it cannot exceed firstLimit. The direction
 needed here is to use the full firstLimit with exactScore.
 
 [SourceWalkSparse2752](../../src/SourceWalkSparse2752.lean) identifies widthCost exactly with the cached sparse score in first population units.
+
+## Removing common content in the exact Walk rows
+
+The common denominator makes coefficients large, but entries sharing
+a transition row often share a large factor. At a bundled row a with
+vector V compute g = gcd(V(0),…,V(a.n)), using 0 as initial value.
+For each e≤a.n, g divides V(e) by induction on the number of entries.
+Thus g·(V(e)/g)=V(e), including g=0 when all entries vanish. For any
+price vector P, induct on the dot length to get
+
+    g · dot(P,V/g,a.n+1) = dot(P,V,a.n+1).
+
+Keep the original path when fitsVec already allows a single emission.
+Otherwise emit cachedVec on V/g, then scale its batch by g. By scale_eq,
+cachedVec_eq and vectorValue this gives exactly the old dot, including
+the pointwise fallback. Apply bundle_eq to get equality of each merged
+observation on any input batch. Equality of output lists is unnecessary.
+Induct on b≤7 with arbitrary continuation F. The successor uses radix_eq,
+the merged observation equality, merged_scaled and the induction at
+ordinaryStep F. The initial term is unchanged. Hence the resulting
+commonScore can replace Terminal.exactScore without a slack term.
+
+[SourceRowContent2752.py](scripts/SourceRowContent2752.py) counts calls
+to the row emitter before and after factoring, for the exact first-unit
+recurrence. Width 16, q=6 uses 17,199 versus 10,050 calls and q=9 uses
+103,704 versus 57,038. These are Python row counts, not kernel times.
+The gcd and final scaling have their own cost, and large-load resource
+usage remains unmeasured. To reproduce, pass the load as the argument.
+
+SHA-256 of the two stdout lines in load order, including final LF,
+is `c5acede6d8480f99dbf317df8d1c1f1687cbd7ba8bd61289cb21c21f9551d81d`.
