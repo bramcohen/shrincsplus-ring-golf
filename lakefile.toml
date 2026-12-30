@@ -5442,6 +5442,7 @@ globs = [
   "SourceBinomial2752",
   "SourceBinomialScan2752",
   "SourceBlockDigit2752",
+  "SourceCenterCut2752",
   "SourceCentral2752",
   "SourceCertificate2752",
   "SourceColdSum2752",
