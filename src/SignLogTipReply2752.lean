@@ -65,7 +65,7 @@ theorem extra_run (more : l ≠ .ht0) (dst : CodeAt im (tipPC l + 124) Tip.secon
     change tipPC l + 184 = _
     rw [BitVec.add_assoc]
     rfl
-  exact ⟨q,(dst.fetch_at 15 _ rfl _ atHash).trans rfl,op.mode,op.valid,op.input⟩
+  exact ⟨q,(CodeAt.fetch_at dst 15 _ rfl _ atHash).trans rfl,op.mode,op.valid,op.input⟩
 
 def extraCalls (l : Layer) (s : MachineState) (a : BitVec 256) : List Query :=
   match l with
@@ -95,9 +95,13 @@ theorem tip_reply (h : Hash) (pc : s.pc = tipPC l + 124) (ans : Tip.Answer s a) 
   obtain ⟨t,_,d,out,last⟩ := parse_run (parser_new l) pos answer
   have steps := (q.sound h).1.trans (ask.trans (d.sound h).1)
   have trace := (q.sound h).2.trans (call.trans (d.sound h).2)
+  have e : Tip.replySteps l = 15 + (1 + 13) := by
+    cases l <;> first | rfl | exact (more rfl).elim
+  have c : extraCalls l s a = [] ++ ([Tip.query (s.getReg .x9) (s.getMem 0x2008) a] ++ []) := by
+    cases l <;> first | rfl | exact (more rfl).elim
   refine ⟨t,?_,?_,?_,fr.trans last⟩
-  · cases l <;> first | exact steps | exact (more rfl).elim
-  · cases l <;> first | exact trace | exact (more rfl).elim
+  · rw [e]; exact steps
+  · rw [e,c]; exact trace
   · cases l <;> first | exact out | exact (more rfl).elim
 
 end Alias29.U2752.SignerLog.Scan.PathWindow

@@ -1,4 +1,5 @@
 import SignLogTipLanded2752
+import SignLogIndexedFields2752
 
 /-! See docs/reduction/SignLogTipReply2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.PathWindow

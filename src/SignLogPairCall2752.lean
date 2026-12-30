@@ -39,7 +39,7 @@ theorem pair_prep (pc : s.pc = loc (seekPC l) (matched l)) (ready : PairReady s)
     Quiet image (stop l) s (pairState s (codeBase l)) 13 := by
   have go : ¬ stop l s := by unfold stop; rw [pc]; cases l <;> decide
   have op : fetch image s = some (.base (.BEQ .x4 .x6 576)) :=
-    ((new_block l).fetch_at 0 _ rfl s (by rw [pc]; exact (BitVec.add_zero _).symm)).trans rfl
+    (CodeAt.fetch_at (new_block l) 0 _ rfl s (by rw [pc]; exact (BitVec.add_zero _).symm)).trans rfl
   have here : s.pc = codeBase l + 136 := pc.trans at_entry.symm
   have step : ordinaryStep s (.base (.BEQ .x4 .x6 576)) = some (s.setPC (codeBase l+140)) := by
     simp only [ordinaryStep,memoryArgumentsValid,memAccess,execInstrBr,if_true,here,
@@ -59,7 +59,7 @@ theorem pair_call (h : Hash) (pc : s.pc = loc (seekPC l) (matched l)) (ready : P
   have prep := (pair_prep pc ready).sound h
   have call := ready.call_shared (Tip.site l).pair (pc.trans at_entry.symm)
   have op : fetch image (pairState s (codeBase l)) = some (.base .ECALL) := by
-    refine ((new_block l).fetch_at 13 0x73 rfl _ ?_).trans rfl
+    refine (CodeAt.fetch_at (new_block l) 13 0x73 rfl _ ?_).trans rfl
     change codeBase l + 188 = _
     rw [← at_entry,BitVec.add_assoc]
     rfl
