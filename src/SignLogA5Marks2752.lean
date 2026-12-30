@@ -12,7 +12,6 @@ open SignerLog.Scan.TargetStages (stop permitted)
 open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix)
 open SignerLog.Scan.TargetStages.Packets (w0 chain_permitted)
 open SignerLog.Leaf (Invariant relink)
-open Uniform2752.Reuse.Mask (Addr)
 open LeafMark.Fold (total)
 set_option autoImplicit false
 set_option maxRecDepth 19000
@@ -53,7 +52,7 @@ theorem PacketExit.low (p : PacketExit l s t) : (t.getReg .x30).toNat % 4096 = 0
   rw [p.hdr,word,high _ _ 28 (by decide),BitVec.or_comm,high _ _ 16 (by decide)]
   cases l <;> rfl
 
-theorem markAllowed (a : Addr) (low : (s.getReg .x30).toNat % 4096 = 0) :
+theorem markAllowed (a : Uniform2752.Reuse.Mask.Addr) (low : (s.getReg .x30).toNat % 4096 = 0) :
     permitted a (mkQuery 1 le_rfl (LeafMark.packet s)) := by
   have eq : w0 (mkQuery 1 le_rfl (LeafMark.packet s)) % 4096 = 0 := by
     rw [w0,query_word 1 le_rfl _ (by decide)]
@@ -63,10 +62,10 @@ theorem markAllowed (a : Addr) (low : (s.getReg .x30).toNat % 4096 = 0) :
     exact low
   exact chain_permitted a rfl (by omega) (by omega)
 
-def AllowedRun (a : Addr) (h : Hash) (s t : MachineState) (i : ℕ) (qs : List Query) :=
+def AllowedRun (a : Uniform2752.Reuse.Mask.Addr) (h : Hash) (s t : MachineState) (i : ℕ) (qs : List Query) :=
   AskedRun h s t i qs ∧ ∀ q ∈ qs, permitted a q
 
-theorem marksQueries (a : Addr) {f1 f2 : Word} {k : Nat} {s1 s2 u1 u2 : MachineState}
+theorem marksQueries (a : Uniform2752.Reuse.Mask.Addr) {f1 f2 : Word} {k : Nat} {s1 s2 u1 u2 : MachineState}
     (hd : d < chains l) (n : ℕ) (cap : k+n = rounds l)
     (q1 : ViaMarks l h f1 d k s1 u1) (q2 : ViaMarks l h f2 d k s2 u2)
     (A : MAgree d s1 s2) (low : (s1.getReg .x30).toNat % 4096 = 0) :
