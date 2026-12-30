@@ -58,10 +58,52 @@ changes.
 * Cut provenance: `Cut'` comes from the same `ScanAt` at (i, j). The no-cut
   hypothesis is used once, at the end.
 
+## Owner terminal (worker 2, SignLogInstalledGridOwner2752 on bramcohen/w2-installed-grid)
+
+The owner row is not a reuse. The physical part classifies the given finite
+`Arrived` trace from the ring. It does not assume a winning list.
+
+* O1, strengthened paid boundary. Keep Pay's `ScanAt`, `selectPhys`,
+  `Paying`, the 310-step decode, the pick, and the actual HT3 and lower
+  handoffs with their selected path and reveal data. The salt limbs at
+  0x70000 and 0x70008 come from `Stores.to_attached'` and `SameSalt`, carried
+  through each body and handoff (`HeadFrame.salt`, `Handed.salt`), starting
+  after the nonce stores. With the pad this is `SaltWords` at 0x69cc. It is
+  carried beside each Report; it does not follow by projecting Report.
+* O2. `SignLogRingPaidSearch2752.paid_search` from that evidence; take
+  `ComparedSearch.left.prefixRun`.
+* O3, physical search induction over the given trace. Invariant: occupied
+  prefixes, suspended cursors, bank heads, saved root and ports including x27
+  (`EntryTree` leaf and join). On a root match, `Trees.selection` gives
+  Selection, then Ready at the routed pc. `Ready.total`: status 4 returns zero
+  within 12257 steps; 0 or 1 by `Ready.ordinary` and `Done.exit` within 12265.
+  A resume debits one credit and applies induction to the shorter trace.
+* O4. Failure exits (last credit, veto, patched refusal, failed search) go
+  through the owner log at 0x8ce8 or reject at 0x136c, and then to the next
+  Ready (contradicts no-cut) or reject (contradicts success).
+* O5. `Done.select`: `HeadTrail.sources` with Inputs, `AttachedEntry`,
+  `Earlier` (`earlier_of_copy`, with the HT reveal marks 69..133) and the
+  Opening give `SourceBounds.ranges`. Then `SavedSlots.typed`
+  (SignLogOwnerStored2752) gives Typed at the physical return. Keep the head
+  equations: they identify field 0 and the selected occurrences.
+  `Omitted` / `Prepared.buffers.empty` is false here and is used only on the
+  isolated side.
+
+## Method
+
+Peel known prefixes off the front of the given `Arrived u h t` with `Halt t`.
+A `Steps` or stopped `Prefix` from u to v gives `Arrived v h t`, since t is an
+endpoint and cannot lie strictly before v. At each branch, split on the actual
+condition. A rejecting continuation contradicts the success; reaching the
+next Ready contradicts no-cut. This replaces the Path-to-(T or Cut') shape
+above; `halt_post` stays for the last step, t = T.
+
 ## Order
 
-1. The accessor for `Span.path`, and the HT rows as Paths. Mechanical.
-2. Owner: the strengthened Ring, then `paid_search`. This is the largest
-   unknown; worker 2 is checking the search induction.
-3. Assembly and `halt_post`, then the salt equality.
-4. Worker 2's candidate composition for the verifier half.
+1. Peel lemmas (Steps, Prefix, hash) on `Arrived`, and the HT layers
+   (`SignLogCapIssueLayer2752`, drafted).
+2. O1: the strengthened boundary with the salt limbs through HT3 and the
+   lower layers. Mechanical but long.
+3. O2, O4, O5, then the pack (`TypedSig.halt`) and `halt_post`.
+4. O3, the search induction: the largest new piece.
+5. Worker 2's candidate composition for the verifier half.
