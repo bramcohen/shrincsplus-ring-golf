@@ -1806,3 +1806,5 @@ digits. Confirm the generator independently on all q. Only the two
 pilot chains q=17 and 28 are needed for the first end-to-end probes.
 These use functions at kernel reduction time. A compiled evaluator
 would also need caching across layers for efficient replay.
+
+[ShrinkRunChains2752.py](scripts/ShrinkRunChains2752.py) takes the excluded directory, the mask transcript and a fresh output directory, optionally followed by q values. Two runs for all q matched, with sorted digest manifest SHA256 `aa764631eab8aa24444dc1c35a26d4bdc8a11f63b2382d55a2c3ad356e9bb33e`. The 920 original files occupy 42,033,500 bytes. The new 920 occupy 923,036 plus 996 shared. [ShrinkRunVerify2752.py](scripts/ShrinkRunVerify2752.py) takes the excluded and output directories. It decoded 76,378 columns by repeated division, matched 202,493 picks at all three flags and verified slice coverage and 66 opening statements. No raw rate evaluation is claimed. The 17 and 28 pilots are a byte-identical subset with manifest `42f869b60370773c6af5ee57298e09704bb54bc3ad177bb0b3a24bdf58190c6c`, 111 files and 97,240 bytes replacing 4,652,514. All 252 reports are pending.
