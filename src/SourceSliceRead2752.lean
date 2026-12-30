@@ -50,7 +50,7 @@ def centerSum (p : Bucket) (short : Bool) (l t : ℕ) :=
     (fun a i => a + p.weight i * (p.entry short i).centerWords l t) 0
 
 def centerPart (p : Bucket) (short : Bool) (k l t : ℕ) :=
-  (p.centerSum short l t >>> (16240*k)) % centerBase
+  centerClip (p.centerSum short l t >>> (16240*k)) 1
 
 theorem centerPart_eq (p : Bucket) (short : Bool) (ok : p.guardRows short = true)
     (k l t : ℕ) (h : k+l+t ≤ 28) : p.centerPart short k l t = p.slim short k l t := by
@@ -61,7 +61,7 @@ theorem centerPart_eq (p : Bucket) (short : Bool) (ok : p.guardRows short = true
   rw [rangeFold] at pop
   have base : 2^(16240*k) = centerBase^k := by
     rw [pow_mul,centerBase,scale,← pow_mul 2 560 29]
-  rw [centerPart,Nat.shiftRight_eq_div_pow,base,centerSum,rangeFold,slim,rangeFold]
+  rw [centerPart,centerClip_eq,pow_one,Nat.shiftRight_eq_div_pow,base,centerSum,rangeFold,slim,rangeFold]
   exact centerWords_extract (fun i : Fin p.size => p.entry short i.val)
     (fun i => p.weight i.val) fit pop h
 

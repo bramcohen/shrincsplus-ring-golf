@@ -11,7 +11,7 @@ set_option exponentiation.threshold 65536
 
 def Row.centerWords (a : Row) (l t : ℕ) :=
   centerGrow (28-t) a.mid.digits
-    (centerGrow 28 a.right.digits (centerSeed a.left.digits 29) t) l
+    (centerGrow 28 a.right.digits (seed29 a.left.digits) t) l
 
 private theorem fit_one (a : Row) (ha : a.size ≤ 620000) {k l t : ℕ}
     (h : k+l+t ≤ 28) : a.slice k l t < centerBase :=
@@ -20,10 +20,10 @@ private theorem fit_one (a : Row) (ha : a.size ≤ 620000) {k l t : ℕ}
 
 theorem centerWords_eq (a : Row) (ha : a.size ≤ 620000) (l t : ℕ) (h : l+t ≤ 28) :
     a.centerWords l t = encode centerBase (28-t-l+1) (fun k => a.slice k l t) := by
-  have right : centerGrow 28 a.right.digits (centerSeed a.left.digits 29) t =
+  have right : centerGrow 28 a.right.digits (seed29 a.left.digits) t =
       encode centerBase (28-t+1) (fun k => a.slice k 0 t) := by
     refine centerGrow_eq 28 _ _ (fun n k => a.slice k 0 n) ?_ ?_ ?_ t (by omega)
-    · simp [Row.slice, centerSeed_eq]
+    · simp [Row.slice, seed29_eq, centerSeed_eq]
     · intro n k
       simp only [Row.slice,pow_succ,Nat.mul_assoc]
     · intro n k hnk

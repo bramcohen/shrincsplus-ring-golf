@@ -67,9 +67,37 @@ theorem centerSeed_eq (a n : ℕ) :
     rw [Nat.add_comm _ 1]
     exact congrArg (1 + ·) (sum_congr rfl fun _ _ => by ac_rfl)
 
+def seed29 (a : Nat) :=
+  if a = 0 then 1 else ((a*centerBase)^29-1)/(a*centerBase-1)
+
+private theorem seed_product (a : Nat) (ha : 1 < a*centerBase) (n : Nat) :
+    centerSeed a n * (a*centerBase-1)+1 = (a*centerBase)^n := by
+  induction n with
+  | zero => simp [centerSeed]
+  | succ n ih =>
+    rw [centerSeed, Nat.add_mul, Nat.one_mul, Nat.mul_assoc, Nat.add_comm
+      (a*centerBase-1), Nat.add_assoc, Nat.sub_add_cancel (Nat.le_of_lt ha),
+      Nat.pow_succ, ← ih, Nat.add_mul, Nat.one_mul, Nat.mul_comm (a*centerBase)]
+
+theorem seed29_eq (a : Nat) : seed29 a = centerSeed a 29 := by
+  unfold seed29
+  split
+  next h => subst a; rw [centerSeed, Nat.zero_mul,Nat.zero_mul,Nat.add_zero]
+  next h =>
+    have hb : 1 < centerBase := by unfold centerBase scale; decide
+    have ha := Nat.lt_of_lt_of_le hb (Nat.le_mul_of_pos_left centerBase (Nat.pos_of_ne_zero h))
+    rw [← seed_product a ha, Nat.add_sub_cancel, Nat.mul_div_cancel _ (Nat.sub_pos_of_lt ha)]
+
+def centerClip (w r : Nat) := w &&& ((1 <<< (16240*r))-1)
+
+theorem centerClip_eq (w r : Nat) : centerClip w r = w % centerBase^r := by
+  rw [centerClip, Nat.shiftLeft_eq, Nat.one_mul, Nat.and_two_pow_sub_one_eq_mod,
+      Nat.pow_mul,centerBase,scale,← Nat.pow_mul 2 560 29]
+  <;> rfl
+
 def centerGrow (m b w : ℕ) : ℕ → ℕ
   | 0 => w
-  | n+1 => (centerGrow m b w n % centerBase^(m-n)) * b
+  | n+1 => centerClip (centerGrow m b w n) (m-n) * b
 
 theorem centerGrow_eq (m b w : ℕ) (g : ℕ → ℕ → ℕ)
     (start : w = encode centerBase (m+1) (g 0))
@@ -80,7 +108,7 @@ theorem centerGrow_eq (m b w : ℕ) (g : ℕ → ℕ → ℕ)
   induction n with
   | zero => simpa only [centerGrow,Nat.sub_zero] using start
   | succ n ih =>
-    rw [centerGrow, ih (by omega), cut_center (m-n) (g n) (fun k hk => fit n k (by omega)),
+    rw [centerGrow, centerClip_eq, ih (by omega), cut_center (m-n) (g n) (fun k hk => fit n k (by omega)),
       show m-(n+1)+1 = m-n by omega, encode, encode, Finset.sum_mul]
     refine sum_congr rfl ?_
     intro k _
@@ -95,6 +123,11 @@ theorem centerGrow_eq (m b w : ℕ) (g : ℕ → ℕ → ℕ)
 #print axioms cut_center
 #print axioms centerSeed
 #print axioms centerSeed_eq
+#print axioms seed29
+#print axioms seed_product
+#print axioms seed29_eq
+#print axioms centerClip
+#print axioms centerClip_eq
 #print axioms centerGrow
 #print axioms centerGrow_eq
 end Uniform2754.ChainRimPack
