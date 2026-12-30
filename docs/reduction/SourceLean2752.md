@@ -1560,3 +1560,16 @@ in maskWeight are unchanged. This permits a single power-of-two
 radix and a single shift even when the two original radices differed.
 The two separate calls to the rank code at this common base are
 still needed.
+
+### Cost of the combined rank digit
+
+In a degree-28 test with 12 pairs and all 29 digits weighted by
+2^s, the separate reads took 20.9, 20.1, 21.1 ms. The shifted
+sum took 41.3, 53, 44.1 ms. Both matched evaluation at 2 without
+axioms. Inputs were
+f(X)=(7213+i+133017X)^13 (180311+32278X)^15 and
+g(X)=(171403+18831X)^13 (116937+(44314+i)X)^15, 0≤i<12.
+Keep the original reads over this shifted variant. A second option
+uses digitAt of the pointwise sum directly. Its radix is
+f(1)+g(1)+1, sufficient by the same packed_digit argument. It needs
+neither log2 nor two divisions.
