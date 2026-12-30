@@ -5524,6 +5524,7 @@ globs = [
   "SourceWideRun2752",
   "SourceWideSplit2752",
   "SourceWidthShare2752",
+  "SourceWordCertificate2752",
   "Sparse",
   "Split",
   "SplitCost",

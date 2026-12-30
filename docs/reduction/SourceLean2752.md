@@ -1384,3 +1384,5 @@ Their lists are equal coefficient by coefficient, hence no further
 linearity argument is needed.
 
 [SourceMixDigit2752](../../src/SourceMixDigit2752.lean) reads both mixes from the prefix word. For A=2, B=0 through 8, n=26−B and r=0 through 28 the standalone word check took 12.4 ms versus 291 ms for the double sum. Both evaluated to the sum of the values at one without axioms.
+
+[SourceWordCertificate2752](../../src/SourceWordCertificate2752.lean) uses packed coefficients for both direct mixes in wordCertificate and derives both families of numerator bounds conditionally.
