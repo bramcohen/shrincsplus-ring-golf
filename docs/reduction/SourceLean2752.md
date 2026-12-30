@@ -178,3 +178,20 @@ that a denominator divides the allowance.
 [SourceWalkEquality2752](../../src/SourceWalkEquality2752.lean) telescopes the fixed-denominator recurrence to equality for the actual widthCost.
 
 [SourceTargets2752](../../src/SourceTargets2752.lean) eliminates conversion premises and deduces the retain bound from just the direct and Walk numerator comparisons.
+
+### Identification with the existing sparse evaluator
+
+[RetainCommonWidth2752](../../src/RetainCommonWidth2752.lean) already
+provides an exact sparse score and the sufficient bound exactWidth.
+Use its cached evaluator directly. The extra conclusions here are
+equality of the rational price with that sparse score in first units
+and a single floor taken after scaling. For q≤28, induct on b≤7 with
+arbitrary continuation. At b=0 and b=1 the sparse lists are empty.
+At b+1 for 1≤b≤6, Sweep.exactStep identifies the continuation and
+ingress terms of mass. Products.multiplier agrees with factor by
+induction since stageUnit reduces to advanceUnit at unit one.
+Thus exactMass agrees with mass on all continuations. Substituting
+in Terminal.exactScore_eq identifies the two natural totals, and
+width_eq gives the exact price. The older exactTarget floors before
+multiplying by a(7), so it cannot exceed firstLimit. The direction
+needed here is to use the full firstLimit with exactScore.
