@@ -115,13 +115,7 @@ theorem carry (S : Finset X) (first : X → Y) (rest : X → Z)
   obtain ⟨inS,e⟩ := mem_filter.mp hx
   simpa only [e] using step x inS
 
-theorem rename_sum {A B : Type} [Fintype A] [Fintype B]
-    (e : A ≃ B) (v : A → ℚ) (w : B → ℚ) (same : ∀ a, v a = w (e a)) :
-    ∑ a, v a = ∑ b, w b :=
-  Fintype.sum_equiv e v w same
-
 #print axioms carry
-#print axioms rename_sum
 end
 
 /-! The scaled schedule comparison for a single selected case. -/
@@ -162,6 +156,36 @@ theorem Blocks.full {n : ℕ} (h : Blocks F c (program n q G w))
     · exact le_rfl
 
 def handoff : ℚ := 257 / 256
+
+/-- The reserve test also forces the reserve to vanish at H = 0. -/
+theorem share_bound {α : Type} (S : Finset α) (N d t : α → ℕ) {H R : ℕ}
+    (pos : ∀ s ∈ S, 0 < d s)
+    (piece : ∀ s ∈ S, 65535 * N s ≤ t s * d s * H)
+    (shares : ∑ s ∈ S, t s ≤ 65790) (reserve : 65792 * R ≤ H) :
+    (∑ s ∈ S, (N s : ℚ) / d s) + R ≤ handoff * H := by
+  have cap : (∑ s ∈ S, (N s : ℚ) / d s) ≤ 65790 * (H : ℚ) / 65535 := by
+    have sum : (∑ s ∈ S, (t s : ℚ)) ≤ 65790 := by exact_mod_cast shares
+    refine le_trans ?_ (div_le_div_of_nonneg_right
+      (mul_le_mul_of_nonneg_right sum (Nat.cast_nonneg H)) (by norm_num))
+    rw [sum_mul,sum_div]
+    refine sum_le_sum fun s hs => ?_
+    have den : (0 : ℚ) < d s := by exact_mod_cast pos s hs
+    rw [div_le_div_iff₀ den (by norm_num),mul_comm _ (65535 : ℚ),mul_right_comm (t s : ℚ)]
+    exact_mod_cast piece s hs
+  have extra : 65792 * (R : ℚ) ≤ H := by exact_mod_cast reserve
+  unfold handoff
+  linarith only [cap,extra]
+
+theorem mode_bound {α : Type} (S : Finset α) (w cost upper : α → ℚ)
+    (nn : ∀ a ∈ S, 0 ≤ w a) (cap : ∀ a ∈ S, cost a ≤ handoff * upper a) :
+    ∑ a ∈ S, w a * cost a ≤ handoff * ∑ a ∈ S, w a * upper a := by
+  rw [mul_sum]
+  refine sum_le_sum fun a ha => ?_
+  rw [mul_left_comm handoff]
+  exact mul_le_mul_of_nonneg_left (cap a ha) (nn a ha)
+
+#print axioms share_bound
+#print axioms mode_bound
 
 theorem schedule_bound {p : Inputs} {phys : PhysicalRow} {H : ℕ → ℕ → ℕ → ℚ}
     (i : Fin 11) (n : ℕ) (h : Ends n q p G) (hq : q ≤ 28) (pos : ∀ a b, 0 ≤ G a b)

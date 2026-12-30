@@ -566,7 +566,7 @@ external.
 | Extra lists | [HistoryChronology](../../src/Uniform2752InteriorHistoryChronology.lean) accounts for ties and applies the ordinary and compulsory laws in chronological order. |
 | Tail | [HistoryTail](../../src/Uniform2752InteriorHistoryTail.lean) gives the shared mask budget, center sum, survivor recurrence and tailCell coefficient. |
 | Physical program | [HistoryProgram](../../src/Uniform2752InteriorHistoryProgram.lean) pools count rows with scale ratios, checks the endpoints and charges the handoff once. |
-| Trace payment | [HistoryBridge](../../src/Uniform2752InteriorHistoryBridge.lean) regroups by draw-dependent histories, carries survivors and derives the scaled schedule comparison. |
+| Trace payment | [HistoryBridge](../../src/Uniform2752InteriorHistoryBridge.lean) regroups by draw-dependent histories, carries survivors, bounds the rate shares with the optional reserve and derives the scaled schedule comparison. |
 
 The falling cap in HistoryMatch applies only at live sites. At a
 dead site the base and pruned incoming prices vanish. For example

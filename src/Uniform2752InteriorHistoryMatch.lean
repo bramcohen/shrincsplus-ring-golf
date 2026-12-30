@@ -17,7 +17,10 @@ variable {ι ρ : Type} [Fintype ι] [Fintype ρ] [LinearOrder ρ]
 open Labels
 namespace Histories
 variable {Ω Λ : Type} [Fintype Λ] {I : Finset ρ} {b : ι → ℚ}
-    (D : Histories M I Ω Λ) {c : ρ → Conf ι} {rank : ι → ℕ}
+    (D : Histories M I Ω Λ)
+
+section
+variable {c : ρ → Conf ι} {rank : ι → ℕ}
 
 theorem free_at (z : D.Ext c) (y : ι) :
     (∀ t ∈ I, (c t).2 y = none) ↔ y ∉ z.val.2 := by
@@ -75,21 +78,7 @@ theorem nonhead_at {y : ι} {f : ι → Λ} (free : ∀ t ∈ I, (c t).2 y = non
 #print axioms free_at
 #print axioms forced_at
 #print axioms nonhead_at
-end Histories
 end
-
-/-! The rank and label of each stored excess determine the forced
-part of the local budgets. Only unmatched extensions need pricing. -/
-noncomputable section
-open Finset
-set_option maxHeartbeats 1200000
-variable {ι ρ : Type} [Fintype ι] [Fintype ρ] [LinearOrder ρ]
-    {M : Model ι ρ} {H : ρ → ℚ} {P : ι → ℚ} {v : ρ}
-
-open Labels
-namespace Histories
-variable {Ω Λ : Type} [Fintype Λ] {I : Finset ρ} {b : ι → ℚ}
-    (D : Histories M I Ω Λ)
 
 theorem linked_of_last {c : ρ → Conf ι} {rank : ι → ℕ} (z : D.Ext c)
     (last : ∀ z : D.Ext c, ∀ y ∈ (D.src z.val.1).heads,
@@ -109,45 +98,6 @@ theorem linked_of_last {c : ρ → Conf ι} {rank : ι → ℕ} (z : D.Ext c)
     · contradiction
   exact ⟨(atEach z).1,fun u => (atEach u).2⟩
 
-theorem bound (fallback : Λ) (h : M.Hyp H P) (b0 : ∀ y, 0 ≤ b y)
-    (rank : (ρ → Conf ι) → ι → ℕ)
-    (inj : ∀ c, M.ok I c → Set.InjOn (rank c) (M.U I c))
-    (last : ∀ c, M.ok I c → ∀ z : D.Ext c, ∀ y ∈ (D.src z.val.1).heads,
-      rank c ((D.src z.val.1).tail y) < rank c y ∧
-      D.label z.val.1 ((D.src z.val.1).tail y) = D.label z.val.1 y)
-    (nonhead : ∀ c, M.ok I c → ∀ y ∈ M.U I c, (∀ t ∈ I, (c t).2 y = none) →
-      ∀ f, (∃ z : D.Ext c, Replay.agrees (M.U I c) (rank c) y f (D.labs c z)) →
-      ∃ w, Replay.Budget (M.U I c) (rank c) (M.basic I b c) (D.labs c) (D.need c) y f w) :
-    D.amount ≤ M.total I b := by
-  have live : ∀ c, M.ok I c → Replay.Live (M.U I c) (rank c) (M.basic I b c)
-      (D.labs c) (D.need c) := by
-    intro c ok y hy f ext
-    by_cases free : ∀ t ∈ I, (c t).2 y = none
-    · exact nonhead c ok y hy free f ext
-    obtain ⟨z,_⟩ := ext
-    exact D.forced_at ok (D.linked_of_last z (last c ok)) y f free
-  obtain ⟨a,ha⟩ := D.replay fallback h b0 rank inj live
-  exact ha.trans (a.compare (Fintype.card_pos_iff.mpr ⟨fallback⟩) h)
-
-#print axioms linked_of_last
-#print axioms bound
-end Histories
-end
-
-/-! Match the positive contact product, then eliminate the first
-root. Dead sites require only a bound on their base. -/
-noncomputable section
-open Finset
-set_option maxHeartbeats 1200000
-variable {ι ρ : Type} [Fintype ι] [Fintype ρ] [LinearOrder ρ]
-    {M : Model ι ρ} {H : ρ → ℚ} {P : ι → ℚ} {v : ρ}
-
-
-open Labels
-namespace Histories
-variable {Ω Λ : Type} [Fintype Λ] {I : Finset ρ} {b : ι → ℚ}
-    (D : Histories M I Ω Λ)
-
 structure Prefix (b : ι → ℚ) where
   rank : (ρ → Conf ι) → ι → ℕ
   inj : ∀ c, M.ok I c → Set.InjOn (rank c) (M.U I c)
@@ -158,6 +108,22 @@ structure Prefix (b : ι → ℚ) where
     ∀ f, (∃ z : D.Ext c, Replay.agrees (M.U I c) (rank c) y f (D.labs c z)) →
     ∃ w, Replay.Budget (M.U I c) (rank c) (M.basic I b c) (D.labs c) (D.need c) y f w
 
+theorem bound (fallback : Λ) (h : M.Hyp H P) (b0 : ∀ y, 0 ≤ b y)
+    (p : D.Prefix b) :
+    D.amount ≤ M.total I b := by
+  have live : ∀ c, M.ok I c → Replay.Live (M.U I c) (p.rank c) (M.basic I b c)
+      (D.labs c) (D.need c) := by
+    intro c ok y hy f ext
+    by_cases free : ∀ t ∈ I, (c t).2 y = none
+    · exact p.nonhead c ok y hy free f ext
+    obtain ⟨z,_⟩ := ext
+    exact D.forced_at ok (D.linked_of_last z (p.last c ok)) y f free
+  obtain ⟨a,ha⟩ := D.replay fallback h b0 p.rank p.inj live
+  exact ha.trans (a.compare (Fintype.card_pos_iff.mpr ⟨fallback⟩) h)
+
+#print axioms linked_of_last
+#print axioms bound
+
 def mass (p : Ω → ι → ℚ) :=
   ∑ x ∈ D.W, (∏ t ∈ I, M.κ t ((D.plan x).terms t)) *
     ∏ y ∈ (D.plan x).present, p x y
@@ -167,7 +133,7 @@ theorem compare (fallback : Λ) (h : M.Hyp H P) (b0 : ∀ y, 0 ≤ b y)
     (hit : ∀ x ∈ D.W, ∀ y ∈ (D.plan x).present,
       0 ≤ p x y ∧ p x y ≤ (D.src x).charge y + D.base x y) :
     D.mass p ≤ M.total I b := by
-  refine le_trans ?_ (D.bound fallback h b0 prefixes.rank prefixes.inj prefixes.last prefixes.nonhead)
+  refine le_trans ?_ (D.bound fallback h b0 prefixes)
   exact sum_le_sum fun x hx => mul_le_mul_of_nonneg_left
     (prod_le_prod (fun y hy => (hit x hx y hy).1) (fun y hy => (hit x hx y hy).2))
     (prod_nonneg fun t _ => h.κ0 t _)
