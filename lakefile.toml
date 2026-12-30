@@ -9820,6 +9820,7 @@ globs = [
   "Uniform2752NonceClassify",
   "Uniform2752NonceClip",
   "Uniform2752NonceCompare",
+  "Uniform2752NonceCounted",
   "Uniform2752NonceDiagonal",
   "Uniform2752NonceDraw",
   "Uniform2752NonceDrawCharge",
