@@ -647,9 +647,17 @@ installation directly. BootPaths already requires paid2752 on this route.
 ```
 
 It yields `PaidRows z tree h mark (AtHT0 z tree h mark) (AtRing z tree h mark)`.
-G1 SignLogCapComplete2752.Components also needs the top return
+**Math.** G1 SignLogCapComplete2752.Components takes
+`FixedSegment image h (TopBack z tree mark) (Signer.Entry.treeState z)
+609051 4408522852`. On B the same module requires
 `FixedSegment image h (PackedTopBack z tree mark) (Signer.Entry.treeState z)
-609051 4288985052`. Use Components.assembly and
+609051 4288985052`. Reprove the tighter bound (119537800 fewer).
+For the stronger postcondition apply B SignLogIndexedBootReturned2752
+packed_of_top_back with
+`t.getReg .x10 ≠ 0 → chosenPair t = p ∧
+evalWithAnswerFn h (root scanFull sk) = some p ∧ BootSpan (tailEntry sk m) t`
+at the actual endpoint t. This supplies PackedChoice on success.
+**Sol.** Use Components.assembly and
 `termination_of_components (key : KeyEvidence images2752 A)
 (paths : ∀ h x, Components h x) : images2752.Termination` after the image switch.
 This separate resource proof is useful for shared execution lemmas.
