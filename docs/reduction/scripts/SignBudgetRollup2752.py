@@ -282,6 +282,29 @@ def check_strict_sheets_and_whole_run() -> None:
     assert tot_o == 48_837_822_880
     assert tot_c == 67_017_582_400 < CYCLE_LIMIT
     assert CYCLE_LIMIT - tot_c == 1_701_894_336
+    # Verify k=15 dominates all k in 0..15 under moving limit N - max(k-1, 0)*D:
+    N_scan, D_stride = 1 << 25, 1 << 21
+    assert tot_c == max(
+        4_500_000_000 + 600 * (N_scan - max(k - 1, 0) * D_stride) + 4_000_000_000 * k + 1_000_000
+        for k in range(16)
+    )
+    # Tight unrounded capped-image whole-run (count <= 14 => scan ord <= 425 - 66 = 359):
+    assert (6 * 25 + 20) - (6 * 14 + 20) == 66
+    scan_ord_cap = 425 - 66
+    assert scan_ord_cap == 359
+    tight_b = 609_052 + (1 << 22) * 1 + 15 * 8_924_590
+    tight_o = 4_408_578_386 + (1 << 22) * scan_ord_cap + 15 * 2_773_897_842 + 3
+    tight_c = tight_o + ORACLE_CYCLES * tight_b
+    assert (tight_b, tight_o, tight_c) == (138_672_206, 47_522_801_155, 65_550_187_935)
+    assert CYCLE_LIMIT - tight_c == 3_169_288_801
+    # Helper diffs on pair_prices / to_ht2_pair_exact / parent_price under 80-word LogCap patch:
+    init_diff = (5 + 64 * 6 + 1) + 1 - 1  # +390 ord for 0x3be8 head clear
+    scan_nonroot_diff = 3 + 1 - 1  # +3 ord for 0x3c18 when x4 != x6
+    append_nonchild_diff = 4 + 1 - 1  # +4 ord for 0x3c54 when PARENT(x4) != x6
+    assert (init_diff, scan_nonroot_diff, append_nonchild_diff) == (390, 3, 4)
+    assert 124_937_885 + (359 - 248) + init_diff + scan_nonroot_diff == 124_938_389
+    assert 5_375_278 + (1_100_000 - 898_520) == 5_576_758
+    assert 5_375_283 + (1_100_000 - 898_520) == 5_576_763
 
     # 4. Reference uncapped SignLoop.Plan (2^25 scans, 26 slots)
     # Alias29Cycles.fixed, SignLoopTermination.reference_limits & SignHistoryTrace.history_room
