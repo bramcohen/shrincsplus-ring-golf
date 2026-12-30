@@ -581,3 +581,5 @@ These identities need no correctness assumption on the raw table.
 [SourcePulse2752](../../src/SourcePulse2752.lean) proves pulse saturation at six after restoring the thermal factor.
 
 [SourceRearMasks2752](../../src/SourceRearMasks2752.lean) aggregates rear weights over pulse counts and nonempty coarse masks.
+
+[SourceJointCost2752](../../src/SourceJointCost2752.lean) connects the grouped evaluation to the retained cap via retain_joint, conditional on JointChecks and WalkChecks.
