@@ -33,7 +33,7 @@ justifies the degree cut used for this last sum.
 The table gives the bit length of the positive difference between
 the published numerator and the exact numerator at each width.
 Use the script above for loads 6 through 15 and the panel script
-below for loads 16 through 18. Each accepts the load as its argument.
+below for loads 16 through 19. Each accepts the load as its argument.
 
 | Load | Width 16 | Width 32 | Width 64 |
 | ---: | ---: | ---: | ---: |
@@ -50,6 +50,7 @@ below for loads 16 through 18. Each accepts the load as its argument.
 | 16 | 3758 | 3823 | 3886 |
 | 17 | 3964 | 4033 | 4100 |
 | 18 | 4170 | 4244 | 4315 |
+| 19 | 4376 | 4453 | 4529 |
 
 ## Streaming the terminal contraction by destination count
 
@@ -110,4 +111,8 @@ At load 18 the panel run took 5129.17 seconds elapsed and used
 2,626,387,968 bytes maximum resident memory. Reading the three saved
 integers independently of the panel loop gave positive numerators
 below their published caps and the gap lengths shown above.
-The integer checks through load 18 cover 39 of the 69 comparisons.
+
+At load 19 the panel run took 6180.23 seconds elapsed and used
+3,327,721,472 bytes maximum resident memory. A second pass over
+the saved integers confirmed the three strict inequalities and
+gap lengths. The checks now cover 42 of the 69 comparisons.
