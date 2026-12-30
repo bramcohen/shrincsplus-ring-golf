@@ -557,3 +557,23 @@ numeric inequalities are assumed for these identities.
 [SourceColumns2752](../../src/SourceColumns2752.lean) collects mixed counts and binomial columns once per load across first masks.
 
 [SourceFront2752](../../src/SourceFront2752.lean) eliminates the front multiplicity before pricing the rear cells.
+
+### Collapse rear masks and pulse counts
+
+Fix K,j,b,p,l and put h=j+b. For K≥5 or h≥6 split v=∅ from the
+sum at each c. Every remaining raw function equals that for {0}
+pointwise, independently of d and m. Hence use one empty cell and
+one nonempty cell weighted by the sum of nonempty rear peaks. For
+smaller K,h retain the full sum. This reduction alone replaces
+16 cell evaluations by two in each coarse column.
+
+When 6≤c≤h, priceTick(c,y+u+v+w) is zero unless all four indices
+are zero. Apply the singleton sum identity in u,v,w. For y=0 the
+remaining coefficient is 2^74 times 8^(h−c+B+C) where B=K−j−s+l
+and C=q−K−b−p−l. Multiplying by the cell factor 8^c gives
+2^74 times 8^(h+B+C), independent of c, including at c=6.
+Thus replace c by min(c,6) inside cellNat alone. Partition the
+c range into c<6 and c≥6. The second part is empty or coarse,
+so sum the empty peaks and nonempty peaks separately there and
+charge just two cells at c=6. Do not replace c in the peak itself.
+These identities need no correctness assumption on the raw table.
