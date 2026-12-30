@@ -651,3 +651,5 @@ sampled peak. This measurement excludes generating the actual fees.
 [SourceWidePanel2752](../../src/SourceWidePanel2752.lean) uses one common reverse degree for the entire weighted rear sum.
 
 [SourceSpanDigit2752](../../src/SourceSpanDigit2752.lean) factors the fee and rear scans and extracts the full weighted cell sum using one division and one remainder.
+
+[SourcePackedCost2752](../../src/SourcePackedCost2752.lean) derives retain_packed with two digits per coarse entry and one per mask in fine mode. The 26 PackedChecks and 69 WalkChecks remain.

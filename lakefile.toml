@@ -5447,6 +5447,7 @@ globs = [
   "SourceMaskPrice2752",
   "SourceMoments2752",
   "SourceNatural2752",
+  "SourcePackedCost2752",
   "SourcePool2752",
   "SourcePrefix2752",
   "SourcePulse2752",
