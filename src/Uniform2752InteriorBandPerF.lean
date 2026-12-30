@@ -1,3 +1,4 @@
+import Uniform2752InteriorBandSiteF
 import Uniform2752InteriorBandGrouped
 import Uniform2752InteriorBandReuse
 
@@ -22,7 +23,7 @@ def perFT (K : Consts) (P : Uniform2752InteriorBandPrice.Consts) (I : Inputs) (D
   else
     (List.range 8).map fun flags =>
       let stop := if t < I.j then t + 2 else min 46 (t + 10)
-      let v := (List.range (stop - t)).map fun i => siteT K I T sel (t + i) block flags false
+      let v := (List.range (stop - t)).map fun i => siteF K I T sel (t + i) block flags
       if t < I.j then
         let count := (v.filter (· ≠ 0)).length
         let a := (if count = 2 then [K.alpha / 2, K.alpha / 2] else [0, if count = 0 then 0 else K.alpha]) ++
@@ -41,7 +42,7 @@ theorem perFT_eq (K : Consts) (P : Uniform2752InteriorBandPrice.Consts) (I : Inp
     (D : Descriptor) (T : Tables) (sel : List (List Nat)) (t : Nat) (hD : D = descOf I) :
     perFT K P I D T sel t = perT K P I T sel t := by
   rw [hD]
-  simp only [perFT,perT,descOf,Uniform2752InteriorBandPrice.price_grouped]
+  simp only [perFT,perT,siteF_eq,descOf,Uniform2752InteriorBandPrice.price_grouped]
 
 def perF (K : Consts) (P : Uniform2752InteriorBandPrice.Consts) (I : Inputs)
     (D : Descriptor) (sel : List (List Nat)) (t : Nat) :=
