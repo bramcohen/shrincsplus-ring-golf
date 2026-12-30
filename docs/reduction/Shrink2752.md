@@ -1896,3 +1896,32 @@ patterns. The earlier chain evaluates all three tests, while the new
 chain evaluates the first and derives the other two with the general
 lemmas. The test does not include the real raw evaluator, the wide
 word or the time to apply those lemmas.
+
+### B4 high sheets
+
+Start with Q30B10 and Q30B9, 744,582 and 743,670 bytes. Use the S2
+candidate producer already implemented in ChainCompactHighFast. The
+first sheet uses buildFast 16 10 30 8 (terminal 30), the second uses
+buildFast 16 9 30 8 (Compact.output 10 first). Mathlib's existing eval%
+is only for producing candidate data. Every check remains a kernel
+comparison and no theorem assumes a specification of buildFast.
+
+For a sheet (L,T,W), replace localWords i by L[i]?.getD 0,
+tailWords i by T[i]?.getD 0 and wideWord by W. Keep read208, read416,
+output and tails verbatim. For the audit independently prove that
+(L,T,W) equals the triple of the old local table mapped over range
+(6*YC b), the old tail table mapped over range 6 and the old wide word.
+This is decidable equality of two finite lists and one natural.
+
+For any f : Nat → Nat vanishing from N onwards, the zero-default read
+of (List.range N).map f at i equals f i. If i<N the optional lookup
+returns some (f i). Otherwise write i=t+N and use the zero default on
+both sides. Each original dispatch at t+N reduces to zero by its last
+clause. Applying this lemma to both tables yields equality at all
+natural indices, including misses. By substituting the three lookup
+equalities, output and tails are identical at all arguments. Retain the
+separate local, tail and wide checks with the original next function
+or its identical replacement. Equality audits are separate from the
+production graph. Later sheets at q=34 and 44 use D=8 and 10. At b=1
+all widths use the same b=2 sheet, and the local table has only six
+entries. The b=2 output uses just one z position.
