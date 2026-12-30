@@ -9938,6 +9938,7 @@ globs = [
   "Uniform2752NonceRecur",
   "Uniform2752NonceReplay",
   "Uniform2752NonceReplayFields",
+  "Uniform2752NonceRequestPaths",
   "Uniform2752NonceReverse",
   "Uniform2752NonceRisk",
   "Uniform2752NonceRow",
