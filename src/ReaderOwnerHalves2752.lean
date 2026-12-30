@@ -1,105 +1,74 @@
-import ReaderOwnerLinks2752
+import ReaderOwnerSlots2752
 
-/-! Explicit half indices on a successful owner tree. See ReaderOwnerInversion2752.md. -/
-noncomputable section
-namespace Uniform2752.GiveUp.LogRows.Orders.OwnerModel
-open Alias29.Shortage (Ans)
-open Uniform2754.Calls (Width halves)
-open Uniform2754.Calls.Wire (queue tickets queue_length rootCount rootQueue rootTickets rootLength)
-open scoped Classical
+/-! See ReaderOwnerSlots2752.md. -/
+namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+open Alias29.U2752.WordMem
+open Alias29.U2752.Signer.Scan
+open Stores.Owner (Height)
+open Signer.MenuMiss (row degree serial parent)
+open Signer.MenuChain (load spec Done Triple)
+open Uniform2752.Digest (Place)
+open Reveal.Opening (Row)
 set_option autoImplicit false
-set_option maxRecDepth 24000
-set_option maxHeartbeats 2800000
+set_option maxRecDepth 22000
+set_option maxHeartbeats 2400000
 
-theorem ticketPrefix {V : Type} (xs : List V) {n : ℕ} (le : n ≤ xs.length) :
-    xs.take n = List.ofFn (fun i : Fin n => xs.get (i.castLE le)) := by
-  refine List.ext_getElem (by simp [Nat.min_eq_left le]) fun i hi hj => ?_
-  rw [List.getElem_take,List.getElem_ofFn] <;> rfl
+variable {h : Height} {L : Finset (Slot h)} {s a b c : MachineState}
+  {q : Hash} {p : Place} {o u : Fin h.count} {i j v w : Fin 2} {k m : Fin 25}
+  {l r : Fin 5} {H : Word}
 
-theorem halfPrefix (w : Width) : queue.take (halves w) = List.ofFn (tickets w) :=
-  ticketPrefix queue (by rw [queue_length]; cases w <;> decide)
+theorem linkedReads (ln : HalfPath.Linked o i k l r b)
+    (meta : s.getMem (addrOf (halfSlot o i k)+48) = b.getMem (addrOf (halfSlot o i k)+48)) :
+    Row.quarter.child s (addrOf (halfSlot o i k)) false = addrOf (quarterSlot o i 0 l) ∧
+    Row.quarter.child s (addrOf (halfSlot o i k)) true = addrOf (quarterSlot o i 1 r) := by
+  have ho : o.val < 64 := by have := Stores.Owner.Heap.width h; omega
+  constructor
+  · unfold Row.child Row.addr
+    rw [show Row.quarter.offset = 48 from rfl,quarter_word32 (cell _) s false]
+    change (extractWord32 (s.getMem (addrOf (halfSlot o i k)+48)) 0).zeroExtend 64 = _
+    rw [meta,halfAddr]
+    have cl := Signer.MenuMiss.quarter_cell ho i.isLt (show 0 < 2 by decide) l.isLt
+    exact (congrArg (BitVec.zeroExtend 64) ln.1).trans (cl.load32.trans (quarterAddr o i 0 l).symm)
+  · unfold Row.child Row.addr
+    rw [show Row.quarter.offset = 48 from rfl,quarter_word32 (cell _) s true]
+    change (extractWord32 (s.getMem (addrOf (halfSlot o i k)+48)) 1).zeroExtend 64 = _
+    rw [meta,halfAddr]
+    have cr := Signer.MenuMiss.quarter_cell ho i.isLt (show 1 < 2 by decide) r.isLt
+    exact (congrArg (BitVec.zeroExtend 64) ln.2).trans (cr.load32.trans (quarterAddr o i 1 r).symm)
 
-theorem rootPrefix (w : Width) :
-    (rootQueue w).take (rootCount w) = List.ofFn (rootTickets w) :=
-  ticketPrefix _ (rootLength w)
+theorem copyLoad (mem : c.mem = b.mem) (ptr : Word) : load c ptr = load b ptr := by
+  unfold load MachineState.getMem
+  rw [mem]
 
-def halfHead (load : Inputs) (j : ℕ) (lt : j < 128) :
-    Named (PairSite QuarterPorts Endpoint) (2*j) 2 8 :=
-  let site : Fin 256 := ⟨j,by omega⟩
-  let left := quarterAt load ⟨2*j,by omega⟩
-  let right := quarterAt load ⟨2*j+1,by omega⟩
-  let pair : (Endpoint × Endpoint) ↪ Atom :=
-    ⟨fun a => .ring 0 site 7 0 a.1 a.2,by rintro ⟨x,y⟩ ⟨z,w⟩ e; cases e; rfl⟩
-  (left.glue right).addSite (by decide) pair (fun _ => rfl) (fun _ => rfl)
+theorem History.halfRead (history : History q p a L s) (tag : Chain.Header p H)
+    (live : halfSlot o i k ∈ L) :
+    ∃ l r : Fin 5, quarterSlot o i 0 l ∈ L ∧ quarterSlot o i 1 r ∈ L ∧
+      Loaded q H (parent o.val i.val) (degree a 0) 0 s (addrOf (halfSlot o i k))
+        (load s (addrOf (quarterSlot o i 0 l))) (load s (addrOf (quarterSlot o i 1 r))) ∧
+      Row.quarter.child s (addrOf (halfSlot o i k)) false = addrOf (quarterSlot o i 0 l) ∧
+      Row.quarter.child s (addrOf (halfSlot o i k)) true = addrOf (quarterSlot o i 1 r) := by
+  rcases history.born _ live with e|e
+  · obtain ⟨_,_,_,_,_,_,_,_,_,eq,_⟩ := e
+    exact (distinctSlots eq.symm).elim
+  · obtain ⟨u,v,m,l,r,hdr,b,c,d,eq,head,cp,hl,hr,ln,mem,left,right,out,keep,kl,kr⟩ := e
+    obtain ⟨eu,ev,em⟩ := halfUnique eq
+    subst u
+    subst v
+    subst m
+    have hh : hdr = H := BitVec.eq_of_toNat_eq (head.trans tag.symm)
+    subst hdr
+    rw [copyDegrees cp] at out
+    have meta := (keep 48 (by decide)).trans (out.links.trans (congrFun mem _))
+    refine ⟨l,r,hl,hr,⟨c,?_,?_,keep.root.trans out.root,keep.mark.trans out.mark⟩,linkedReads ln meta⟩
+    · rw [left,copyLoad mem,kl.root,quarterAddr]
+      <;> rfl
+    · rw [right,copyLoad mem,kr.root,quarterAddr]
+      <;> rfl
 
-def halfEnd (a : Atom → Ans) (load : Inputs) (w : Width) (j : ℕ) (lt : j < 128)
-    (k : Fin (halves w)) : Endpoint :=
-  let site : Fin 256 := ⟨j,by omega⟩
-  let l := quarterEnd a load ⟨2*j,by omega⟩ (tickets w k).1
-  let r := quarterEnd a load ⟨2*j+1,by omega⟩ (tickets w k).2
-  linkEnd a 0 site (menuDec (a (.ring 0 site 7 0 l r)))
-
-variable {Q : Type}
-
-theorem half_inv (load : Inputs) (w : Width) (j : ℕ) (lt : j < 128)
-    (e : Atom ↪ Q) (z : Q → Ans) {xs : List Endpoint}
-    (ok : ((half (halves w)).build ((halfAt load j lt).run.trans e)).tree.evalPhys z = some xs) :
-    xs = List.ofFn (halfEnd (z ∘ e) load w j lt) := by
-  let site : Fin 256 := ⟨j,by omega⟩
-  let b := halfHead load j lt
-  obtain ⟨ys,head,out⟩ := seven_inv (square quarter (halves w) menuDec menu_low)
-    rfl (by rw [Shape.extra,if_pos rfl]) 0 site rfl rfl b (by decide) e z ok
-  obtain ⟨l,r,hl,hr,_,_,eq⟩ := square_inv (m := 5) quarter rfl rfl (halves w)
-    menuDec menu_low (b.run.trans e) z head
-  have left := List.ofFn_injective (quarter_inv load ⟨2*j,by omega⟩ e z
-    (xs := List.ofFn l) hl)
-  have right := List.ofFn_injective (quarter_inv load ⟨2*j+1,by omega⟩ e z
-    (xs := List.ofFn r) hr)
-  change ys = (queue.take (halves w)).map
-    (fun ij => menuDec (z (e (.ring 0 site 7 0 (l ij.1) (r ij.2))))) at eq
-  rw [out,eq,left,right,halfPrefix,List.map_ofFn,List.map_ofFn] <;> rfl
-
-def Named.shift {P : Type} {i j n k : ℕ} (h : i = j) (b : Named P j n k) : Named P i n k := by
-  rw [h]
-  exact b
-
-theorem Named.shift_run {P : Type} {i j n k : ℕ} (h : i = j) (b : Named P j n k) :
-    (Named.shift h b).run = b.run := by
-  subst i
-  rfl
-
-def selectedPair (a : Atom → Ans) (load : Inputs) (w : Width) (j : Fin 64)
-    (k : Fin (rootCount w)) : Endpoint × Endpoint :=
-  (halfEnd a load w (2*j.val) (by omega) (rootTickets w k).1,
-   halfEnd a load w (2*j.val+1) (by omega) (rootTickets w k).2)
-
-theorem numberedTip (load : Inputs) (w : Width) (j : Fin 64) (e : Atom ↪ Q)
-    (z : Q → Ans) {xs : List Label}
-    (ok : ((tip (halves w) (rootCount w)).build
-      ((tipAt load j.val j.isLt).run.trans e)).tree.evalPhys z = some xs) :
-    Function.Injective (selectedPair (z ∘ e) load w j) ∧
-    xs = List.ofFn (fun k =>
-      let p := selectedPair (z ∘ e) load w j k
-      labelDec (z (e (.tip j p.1 p.2)))) := by
-  obtain ⟨l,r,hl,hr,_,_,inj,eq⟩ := tip_inv w _ z ok
-  let L := halfAt load (2*j.val) (by omega)
-  let R := halfAt load (2*j.val+1) (by omega)
-  change ((half (halves w)).build ((Named.shift
-    (show 4*j.val = 2*(2*j.val) by omega) L).run.trans e)).tree.evalPhys z = some (List.ofFn l) at hl
-  change ((half (halves w)).build ((Named.shift
-    (show 4*j.val+2 = 2*(2*j.val+1) by omega) R).run.trans e)).tree.evalPhys z = some (List.ofFn r) at hr
-  rw [Named.shift_run] at hl hr
-  have left := List.ofFn_injective (half_inv load w (2*j.val) (by omega) e z hl)
-  have right := List.ofFn_injective (half_inv load w (2*j.val+1) (by omega) e z hr)
-  rw [left,right] at inj eq
-  refine ⟨inj,?_⟩
-  rw [eq,rootPrefix,List.map_ofFn] <;> rfl
-
-#print axioms ticketPrefix
-#print axioms halfPrefix
-#print axioms rootPrefix
-#print axioms half_inv
-#print axioms Named.shift_run
-#print axioms numberedTip
-end Uniform2752.GiveUp.LogRows.Orders.OwnerModel
-end
+#print axioms linkedReads
+#print axioms copyLoad
+#print axioms History.halfRead
+end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache
