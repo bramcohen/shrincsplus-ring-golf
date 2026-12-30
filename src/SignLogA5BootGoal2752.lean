@@ -9,7 +9,7 @@ set_option autoImplicit false
 set_option maxRecDepth 22000
 
 def launchGoal : Prop :=
-  ∀ x : Paid, ∃ d w z c, Steps image x.t z c w ∧ z ≤ 5833 ∧
+  ∀ x : Paid, TopBank x.old → ∃ d w z c, Steps image x.t z c w ∧ z ≤ 5833 ∧
     c ≤ 6058 ∧ Launch x d w
 
 def topBoundsGoal : Prop := ∀ x : Paid, TopBounds x.tree
@@ -30,7 +30,7 @@ theorem boundsFromReturned (pr : returnedBoundsGoal) : topBoundsGoal :=
   fun x => pr x.sk x.m x.h x.roots x.tree x.returned
 
 theorem launchFromBoot (pr : topBoundsGoal) : launchGoal :=
-  fun x => launchOfBounds x (pr x)
+  fun x bank => launchOfBounds x bank (pr x)
 
 #print axioms boundsFromReturnedRoots
 #print axioms boundsFromReturned

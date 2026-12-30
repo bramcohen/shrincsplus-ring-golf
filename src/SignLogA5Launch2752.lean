@@ -1,3 +1,4 @@
+import SignHT3SavedPaid
 import SignLogA5History2752
 import SignHT3SavedSource
 
@@ -84,7 +85,7 @@ private theorem decodedBounds {d : MachineState} (bounds : TopBounds tree)
     rw [peer.low,peer.high]
     exact bounds.sibling r hr
 
-theorem launchOfBounds (x : Paid) (bounds : TopBounds x.tree) :
+theorem launchOfBounds (x : Paid) (bank : TopBank x.old) (bounds : TopBounds x.tree) :
     ∃ d w z c, Steps image x.t z c w ∧ z ≤ 5833 ∧ c ≤ 6058 ∧ Launch x d w := by
   obtain ⟨d,decode,hit⟩ := x.scan.attached x.selected x.paying
   have carry := x.scan.carry
@@ -93,7 +94,9 @@ theorem launchOfBounds (x : Paid) (bounds : TopBounds x.tree) :
   have req := x.scan.initial_request (x.sk,x.m) (legacy_initial (x.sk,x.m)) x.paying
     decode hit out path
   obtain ⟨nonce,label⟩ := decodedBounds bounds saved _ x.p.2.2.2.isLt
-  refine ⟨d,w,_,_,decode.trans walk,by omega,by omega,decode,hit,saved.table,out,path,
+  refine ⟨d,w,_,_,decode.trans walk,by omega,by omega,
+    bank.move ((HT3.Opening.attached_kept hit).trans (HT3.Opening.output_kept out)),
+    decode,hit,saved.table,out,path,
     req,?_,?_,?_,?_,nonce,label⟩
   · exact allCounts.preserve carry.counts fun q hq =>
       LogCap.ht2_counts_word hit out q hq.bounds.1 hq.bounds.2

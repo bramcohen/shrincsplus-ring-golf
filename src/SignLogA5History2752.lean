@@ -1,3 +1,4 @@
+import LeafRetainedReveal
 import SignLogIndexedBootPaths2752
 import SignLogIndexedReports2752
 import SignLogIndexedLaunch2752
@@ -57,7 +58,31 @@ def Paid.r (x : Paid) := LogCap.saltAt x.entry x.h x.i
 def Paid.n (x : Paid) := 2^25 - (x.i+1)
 def Paid.k (x : Paid) := 26 - (x.j+1)
 
+def TopBank (s : MachineState) : Prop :=
+  ∀ k, k < 389340 → (OwnerCodec.bytes (Alias29.U2752.Retained.read s k)).toNat < 2^121 * 131
+
+theorem TopBank.move {s t : MachineState} (b : TopBank s) (kept : Alias29.U2752.Retained.Kept s t) : TopBank t := by
+  intro k hk
+  rw [kept k hk]
+  exact b k hk
+
+def FlatBank (base rows width : ℕ) (s : MachineState) : Prop :=
+  ∀ i, i < rows → ∀ j, j < width →
+    (OwnerCodec.bytes (Reveal.lowerValue s (Reveal.atN (base + 24*(width*i+j))))).toNat <
+      2^121 * 131
+
+def nextBank : Layer → MachineState → Prop
+  | .ht2 => FlatBank 0x820000 21 54
+  | .ht1 => FlatBank 0x810000 22 43
+  | .ht0 => FlatBank 0x800000 21 54
+
+def currentBank : Layer → MachineState → Prop
+  | .ht2 => TopBank
+  | .ht1 => nextBank .ht2
+  | .ht0 => nextBank .ht1
+
 structure Launch (x : Paid) (d w : MachineState) : Prop where
+  bank : TopBank w
   decode : Steps image x.t 310 424 d
   hit : AttachedEntry x.entry x.h x.old d x.n x.k x.a x.p
   table : PathData.Table d
@@ -94,7 +119,7 @@ def handedStep (x : Paid) (d : MachineState) (l : Layer)
   readTarget z = y ∧ HasCounts z ∧
   ∃ stage : PathWire.Stage x.p (lower l) s z,
     stage.last = u ∧ Handed l stage ∧
-    sourceBounds x.p l stage.first stage.pairs
+    sourceBounds x.p l stage.first stage.pairs ∧ TopBank z ∧ nextBank l z
 
 def priorTo (x : Paid) (d w : MachineState) : Layer → MachineState → Prop
   | .ht2, s => s = w
@@ -131,7 +156,7 @@ theorem history :
     ∃ z, Prefix image x.h ownerStop u z
         (revealSteps .ht0 + advanceCost .ht0) ∧
       LowerFrame u z ∧ Attached.Route.Ring retryExtra x.old d x.p x.n x.k z ∧
-      readTarget z = y ∧ HasCounts z ∧
+      readTarget z = y ∧ HasCounts z ∧ TopBank z ∧ nextBank .ht0 z ∧
       ∃ pr : PathWire.Prior x.p d z,
         pr.call2 = w ∧ pr.ring = z ∧ HeadTrail pr ∧ HeadTrail.Inputs pr ∧
         ∀ l, ∀ j, j < Attached.count l →
@@ -140,12 +165,12 @@ theorem history :
   intro x d w launch y u ready
   obtain ⟨s0,z,prev,finalStep⟩ := ready
   obtain ⟨y2,u2,s1,y1,u1,two,one⟩ := prev
-  obtain ⟨_,_,_,_,_,_,_,a2,_,h2,b2⟩ := two
-  obtain ⟨_,_,_,_,_,_,_,a1,_,h1,b1⟩ := one
-  obtain ⟨_,_,pre,fr,ring,target,tab,a0,_,h0,b0⟩ := finalStep
+  obtain ⟨_,_,_,_,_,_,_,a2,_,h2,b2,_,_⟩ := two
+  obtain ⟨_,_,_,_,_,_,_,a1,_,h1,b1,_,_⟩ := one
+  obtain ⟨_,_,pre,fr,ring,target,tab,a0,_,h0,b0,top,bank⟩ := finalStep
   let pr : PathWire.Prior x.p d z :=
     ⟨w,s1,s0,z,launch.table,launch.top,launch.frame,a2,a1,a0,fun _ _ _ => rfl⟩
-  refine ⟨z,pre,fr,ring,target,tab,pr,rfl,rfl,⟨h2,h1,h0,fun _ _ => rfl⟩,?_,?_⟩
+  refine ⟨z,pre,fr,ring,target,tab,top,bank,pr,rfl,rfl,⟨h2,h1,h0,fun _ _ => rfl⟩,?_,?_⟩
   · refine ⟨launch.blank,launch.other,?_,?_⟩
     · apply HeadTrail.four
       · exact b0.1
@@ -163,6 +188,7 @@ theorem history :
     | ht1 => exact b1.2.2
     | ht0 => exact b0.2.2
 
+#print axioms TopBank.move
 #print axioms history
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

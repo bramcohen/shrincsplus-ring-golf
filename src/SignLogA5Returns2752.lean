@@ -41,17 +41,17 @@ def Aligned (x : Paid) (l : Layer) (y : ℕ) (t : MachineState) (qs : List Query
     b.pc = resultPC l ∧ b.getReg .x10 = 0 ∧ j+4 ≤ CYCLE_LIMIT) ∨
   (t.getReg .x10 = 1 ∧ ∃ b c a f,
     Selected x.h x.v l y (baseAt x.p l) (baseAt x.p l) b a qs ∧
-    Selected x.h x.v l y (chosenAt x.p l) x.p c f qs ∧ SameCells l x.p c t f ∧
+    Selected x.h x.v l y (chosenAt x.p l) x.p c f qs ∧ SameCells l x.p c t f ∧ nextBank l t ∧
     ∃ pairs, Picked x.p l pairs t ∧ sourceBounds x.p l t pairs)
 
 theorem productOfReturns (entry : Entry x d w l y u s)
     (path : Prefix image x.h (stop l) s t i)
     (room : i + Retry.allowance x.p l ≤ reportSteps l)
-    (rep : Report retryExtra x.p l s t) (keep : Preserved s t)
+    (rep : Report retryExtra x.p l s t) (keep : Preserved s t) (top : TopBank t)
     (allowed : heapAllowed x.p l qs) (both : Aligned x l y t qs) :
     ProductAt x l y s := by
   have tab := keep.counts entry.counts
-  rcases both with ⟨zero,b,j,pre,tr,pc,status,cap⟩ | ⟨one,b,c,a,f,left,right,cells,bounds⟩
+  rcases both with ⟨zero,b,j,pre,tr,pc,status,cap⟩ | ⟨one,b,c,a,f,left,right,cells,bank,bounds⟩
   · have fail := base_zero pre pc status cap
     have caller : b.pc = (lowerRow l).caller := pc.trans (by cases l <;> rfl)
     obtain ⟨v,steps,last,_,_⟩ := (lowerRow l).zero_return b caller status
@@ -60,7 +60,7 @@ theorem productOfReturns (entry : Entry x d w l y u s)
     have endV : v.pc = missPC l := last.trans (by cases l <;> rfl)
     have endZ : z.pc = missPC l := back.trans (by cases l <;> rfl)
     refine ⟨finishQuiet pre tr allowed post (.inr (.inl endZ)) steps (.inr (.inl endV)) cap,
-      t,i,path,room,rep,tab,⟨fun hit => (fail hit).elim,fun _ => zero⟩,?_⟩
+      t,i,path,room,rep,tab,top,⟨fun hit => (fail hit).elim,fun _ => zero⟩,?_⟩
     intro hit
     exact absurd (zero.symm.trans hit) (by decide)
   · obtain ⟨j,pre,tr,cap⟩ := left.prefixRun
@@ -69,14 +69,14 @@ theorem productOfReturns (entry : Entry x d w l y u s)
     obtain ⟨z,n,walk,len,_⟩ := PathWindow.cut x.h left.pathData left.back left.hit
     change n ≤ Retry.allowance (baseAt x.p l) l at len
     refine ⟨finishQuiet pre tr allowed walk.path (.inl walk.pc) steps (.inl out.pc) (by omega),
-      t,i,path,room,rep,tab,⟨?_,fun miss => (miss left.finish.1).elim⟩,?_⟩
+      t,i,path,room,rep,tab,top,⟨?_,fun miss => (miss left.finish.1).elim⟩,?_⟩
     · intro _
       refine ⟨one,?_,fun _ _ route _ => same_target entry.req rep one right
         (right.cells cells) route⟩
       rw [right.finish.2.1,left.finish.2.1]
       exact fun _ m => m
     · intro _
-      refine ⟨fun q lo hi => keep q (.inr (.inr (.inl (by omega)))),?_,bounds⟩
+      refine ⟨bank,fun q lo hi => keep q (.inr (.inr (.inl (by omega)))),?_,bounds⟩
       intro q hq
       unfold HeadWord at hq
       exact keep q (.inr (.inr (.inl (by omega))))
