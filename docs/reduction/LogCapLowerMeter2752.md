@@ -550,3 +550,49 @@ alias +24 in any record, including itself. The fresh slot is
 not live before its store, so every earlier +16 word survives
 the entire store. Read the new +16 word as the two zero-extended
 child pointers, both fitting 32 bits by arena bounds.
+
+After the pending store an indexed append can write a bucket
+head or the final link at offset 28. Rounding a head address
+down to a multiple of eight keeps it past every child field
+in its row, and rounding the final link gives offset 24.
+The separate END write is below the record arena. The callback
+also preserves all memory from the base of the arena upwards.
+Thus both updates preserve the extended forest.
+
+For frame i and step d, the drawn row is 2i + d mod 2 and
+its peer is 2i + 1 − (d mod 2). On return the drawn row
+contains index floor(d/2). A successful scan over v positive
+entries from cursor r uses partner index r+v−1 below the peer
+length. Putting the draw first for even d and last for odd d
+therefore supplies the two live pointers in order. At i=1
+the same rule uses any live member of the peer bucket.
+
+Keep both indexed banks alongside the forest with the same
+length map. A cursor or step write below the arena leaves all
+three unchanged. Recharging a scan likewise leaves lengths
+unchanged. For a callback use its frame property directly on
+each address from the arena base upwards.
+
+Before appending, the 32-byte pending store preserves all
+old bucket chains. Every head lies past the last possible
+record in its own row. For another row use the disjoint row
+intervals. Each live link lies in a record distinct from the
+pending one, so its aligned read remains unchanged. The
+deep scan case is simpler since both indexed rows lie
+entirely before the start of every deep row.
+
+Between the pending store and completion of append, use the
+new length for the forest and the old lengths for both
+banks. Successful append advances exactly one bank length.
+Together with the unchanged peer bank this restores agreement
+with the forest. A miss ends the call before agreement is needed.
+
+For an indexed save the residue register is the low 120 bits
+of the hash answer reduced modulo the parent modulus. The
+root moduli are at most 128, so this gives a bucket index.
+The two 32-bit writes at offsets 24 and 28 store that exact
+index and a null link. The earlier 17-word prefix and the
+18-word store used for direct scans agree on memory. The
+extra word in the latter only reloads the start register.
+The pending slot is above the frame, so the pointer at
+frame offset 8 still supplies the base of the head array.
