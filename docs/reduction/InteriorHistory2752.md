@@ -672,3 +672,12 @@ and the corresponding units of the denominator 128.
 [HistoryMix](../../src/Uniform2752InteriorHistoryMix.lean)
 identifies the three rational age sums with the integer numerators
 used by FirstTerms.exact_mix.
+
+[HistoryLocal](../../src/Uniform2752InteriorHistoryLocal.lean)
+constructs the simultaneous nonhead budget from fresh, capped or
+exit transition bounds. Both exit records are read from the common
+prefix before choosing a label.
+
+[HistoryAllowance](../../src/Uniform2752InteriorHistoryAllowance.lean)
+sums those exit charges using adjusted block counts and the single
+near endpoint, also when no separate exit occurs.
