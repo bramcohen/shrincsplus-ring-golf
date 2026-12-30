@@ -18,3 +18,7 @@ lemma in the direction from the known path to an arbitrary physical
 witness. Its pair equalities identify each chosen child address and the
 sibling address at level zero. Rewrite the addresses and reverse the
 word equalities. This gives the universal condition in the return theorem.
+
+For the separate HT3 return argument used by
+`SignLogHT3SelectedRoots2752.lean`, see
+[Original HT3 subtrees](SignLogHT3SelectedRoots2752.md).
