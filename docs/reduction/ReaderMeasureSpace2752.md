@@ -255,3 +255,7 @@ conditional completion kernel, as in ReaderGridTransfer §4.
 The source permutation must also keep the column and raw table so
 that the source key used for R4 agrees with the gate key and raw
 table. These equalities are additional local checks on the exchange.
+
+ReaderMeasureGate2752.Site.gate uses the four reindexed families
+at every free assignment. gate_families identifies its family vector
+with the replayed one independently of the assignment.
