@@ -2296,6 +2296,7 @@ globs = [
   "HT3LaunchBalanceTurnState",
   "HT3LaunchBound2752",
   "HT3LaunchBranchFields2752",
+  "HT3LaunchBuiltStack",
   "HT3LaunchCallTrace",
   "HT3LaunchCallerDescend",
   "HT3LaunchCompare2752",
