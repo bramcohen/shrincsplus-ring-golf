@@ -1544,3 +1544,19 @@ to arbitrary final callbacks since the discarded multiplier is zero.
 [SourceEntryTriangle2752](../../src/SourceEntryTriangle2752.lean) proves entryScan_eq for an arbitrary callback. At q=28 on four synthetic windows (k=2,7,12,17 and x=3, y=z=2 with tags 1,2,3), a callback cancelling the denominator powers gave the expected mass in 90.3 ms versus 367 ms for the square. Both standalone kernel checks used no axioms.
 
 [SourceScanCertificate2752](../../src/SourceScanCertificate2752.lean) connects entryScan to the full Boolean scanCertificate, equivalent to selectedCertificate. The reduction of scanCertificate remains open.
+
+### One shifted digit for the two mask ranks
+
+Let f and g be the two mask codes for v=true and false, respectively.
+Each is evaluation of a polynomial over naturals. For E+L≤5 use
+directCode_bits and packedWhole with weights whole, otherwise
+freeAtEq and natTotal sum these polynomials over all destination masks.
+No range hypothesis on s is needed. For any such f=P evaluated at
+a natural, digitAt f s is coeff(P,s) by packed_digit with radix
+f(1)+1. The sum of the two digits is therefore coeff(P+Q,s).
+Take b=1+log2(f(1)+g(1)). By the same lemma, read b s of
+f(2^b)+g(2^b) is this sum. The outside multiplier and support test
+in maskWeight are unchanged. This permits a single power-of-two
+radix and a single shift even when the two original radices differed.
+The two separate calls to the rank code at this common base are
+still needed.
