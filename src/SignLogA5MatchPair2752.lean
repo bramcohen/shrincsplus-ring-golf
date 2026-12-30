@@ -73,7 +73,8 @@ theorem Sound.matchPair (ok : Sound A c L s t) (oracle : Hash) (pos : Place)
     (same : t.getReg .x26 = s.getReg .x26) :
     ∃ u v, OwnerWalk oracle pos s t u v (7*c j+55) ∧ Sound A (bump c j 1) L u v ∧
       Returned h A c s u j n (k+r+1) ∧ Returned h A c t v j n (k+r+1) ∧
-      v.getReg .x26 = u.getReg .x26 := by
+      (∃ m flag, HT3.Matched.Table s (c j) m ∧
+        WriteAt h A c j s u (oracle (OwnerMatched.request s)) m flag) ∧ v.getReg .x26 = u.getReg .x26 := by
   have lo : 1 < j := by omega
   have other : endAt t j < limitAt t j := by
     rw [limit,ok.book.frames.finish (by omega : 1 ≤ j) (by omega)]
@@ -90,7 +91,7 @@ theorem Sound.matchPair (ok : Sound A c L s t) (oracle : Hash) (pos : Place)
     rw [eq]
     exact joinAllowed (by rw [TopHash.header,l.hit.ptr,tag]) place
   refine ⟨u,v,⟨one.stable,two.stable,⟨i,path,bound⟩,o,⟨path',[request t],trace,?_⟩,le⟩,
-    ok.stored op one two first second l.space z.space,x,y,veto one.out two.out same⟩
+    ok.stored op one two first second l.space z.space,x,y,⟨m,p,left,one⟩,veto one.out two.out same⟩
   intro query mem
   rw [List.mem_singleton] at mem
   rw [mem]

@@ -25,6 +25,8 @@ variable {h : Height} {s t u v : MachineState} {j i k n : ℕ} {p : Place}
 
 structure Fixed (h : Height) (p : Place) (s : MachineState) : Prop where
   headers : JoinHeaders.Installed h s
+  installed : ∀ i, 1 ≤ i → i < h.count → word s (framePtr i) 12 =
+    ((Stores.atByte (Stores.Owner.Heap.rowModulus (Stores.Owner.moduli h) 1 i)).truncate 32).zeroExtend 64
   control : (s.getMem 0x100008).toNat = Packets.pos p
   tree : (s.getMem 0x2008).toNat = Packets.pos p
 
@@ -39,7 +41,7 @@ theorem firstFixed (start : SearchStart h s t) (hdr : JoinHeaders.Installed h t)
     (atPos : OfferAt p t) : Fixed h p t := by
   obtain ⟨_,ready,eq⟩ := start.installed
   have tree := (congrArg BitVec.toNat eq).trans atPos.pos
-  exact ⟨hdr,(congrArg BitVec.toNat (ready.position.trans ready.posCopy.symm)).trans tree,tree⟩
+  exact ⟨hdr,fun i lo hi => congrArg (BitVec.zeroExtend 64) (ready.innerAt i lo hi).modulus,(congrArg BitVec.toNat (ready.position.trans ready.posCopy.symm)).trans tree,tree⟩
 
 theorem rootAt (start : SearchStart h s t) :
     word t (framePtr 1) 12 = Uniform2752.JoinLabel.divisor 128 := by
@@ -65,7 +67,10 @@ structure Transfer (h : Height) (s u : MachineState) : Prop where
 
 theorem Fixed.move (f : Fixed h p s) (l : Transfer h s u) : Fixed h p u := by
   refine ⟨fun j lo hi => (l.words j lo (by omega) _ (.inr rfl)).trans (f.headers j lo hi),
-    (congrArg BitVec.toNat l.control).trans f.control,?_⟩
+    ?_,(congrArg BitVec.toNat l.control).trans f.control,?_⟩
+  · intro i lo hi
+    rw [← f.installed i lo hi,word,word,show alignToDword (12#64) = 8#64 from rfl,
+      l.words i lo (by omega) _ (.inl rfl)]
   rcases l.packet with tree|control
   · rw [tree,f.tree]
   · rw [control,f.control]

@@ -74,17 +74,18 @@ theorem Descriptors.matchPair (f : Descriptors h p s t) (ok : Sound A c L s t) (
     (room : endAt s j < limitAt s j) (same : t.getReg .x26 = s.getReg .x26) :
     ∃ u v, OwnerWalk oracle p s t u v (7*c j+55) ∧ Sound A (bump c j 1) L u v ∧
       Returned h A c s u j n (k+r+1) ∧ Returned h A c t v j n (k+r+1) ∧
-      v.getReg .x26 = u.getReg .x26 ∧ Descriptors h p u v := by
+      (∃ m flag, HT3.Matched.Table s (c j) m ∧
+        WriteAt h A c j s u (oracle (OwnerMatched.request s)) m flag) ∧ v.getReg .x26 = u.getReg .x26 ∧ Descriptors h p u v := by
   have header := f.left.headers j (by omega) hi
   have tag : (s.getMem (framePtr j+32)).toNat % 4096 = 1536 := by
     rw [header]
     exact JoinHeaders.residue (JoinHeaders.plan h) hi
-  obtain ⟨u,v,walk,book,one,two,veto⟩ :=
+  obtain ⟨u,v,walk,book,one,two,write,veto⟩ :=
     ok.matchPair oracle p l z deep hi draw room (f.limits j (by omega) (by omega))
       (f.divisors (j/2) (by omega) (by omega))
       ((f.right.headers j (by omega) hi).trans header.symm) tag
       (BitVec.eq_of_toNat_eq (f.right.tree.trans f.left.tree.symm)) f.left.tree same
-  exact ⟨u,v,walk,book,one,two,veto,f.move (Transfer.update h one.update walk.left one.tree)
+  exact ⟨u,v,walk,book,one,two,write,veto,f.move (Transfer.update h one.update walk.left one.tree)
     (Transfer.update h two.update walk.right two.tree)⟩
 
 #print axioms Transfer.update

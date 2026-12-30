@@ -53,7 +53,7 @@ theorem MatchCut.indexedReturn (cut : MatchCut x A c L s t j n k r)
   rw [budget]
   apply old.ctx.indexed eq old.ok old.heads old.dir left right child cut.draw cut.room
     old.twins old.ctrl old.ctrl' held (by unfold R; omega)
-  intro u v keep one two amount pair
+  intro u v keep one two amount write pair
   obtain ⟨m,src,prev,wait⟩ := cut.spine.pop cut.deep
   have rest := cut.rest.returnTo src pair.left.update pair.right.update (fun _ => pair.rest child cut.draw)
   have sup := wait.supplied src pair.left.update pair.right.update

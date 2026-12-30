@@ -61,6 +61,7 @@ theorem Staged.accepted (st : Staged h A c L p j b d s t a) (oracle : Hash)
       (fun i => if i = childTag a then items (childTag a) ++ [s.getReg .x8] else items i)
       (fun i => if i = childTag a then s.getReg .x8+28 else ends i)) :
     OwnerWalk oracle p u v (committed h u) (committed h v) 3 ∧
+    (∃ q val, Terminal h A c s j q ∧ Linked h s (committed h u) j q val) ∧
     IndexedPair h A c L p b d (committed h u) (committed h v) j n (k+r+1) := by
   have child := st.left.child
   have size : 3 < h.count := by cases h <;> decide
@@ -81,7 +82,7 @@ theorem Staged.accepted (st : Staged h A c L p j b d s t a) (oracle : Hash)
   have tables := dir.insert space lay child st.first table live one out changed
   refine ⟨OwnerWalk.ordinary oracle p (commitStable left bound) (commitStable right bound)
     (commitSteps left bound) (commitSteps right bound) le_rfl le_rfl ?_ rfl,
-    f.resume term l draw sound.book.left.inv,g'.resume term m draw sound.book.right.inv,
+    ⟨_,_,term,f.link⟩,f.resume term l draw sound.book.left.inv,g'.resume term m draw sound.book.right.inv,
     sound,ctx,tables.afterSave child (one.inventory lay.inv) left right sound.book.left,
     headUpdate heads f.link.update,?_⟩
   · change ¬ Direct.inside Issue.OwnerExit.windows (h.seek+72)

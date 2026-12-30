@@ -68,6 +68,8 @@ structure Extended (q : Hash) (L : Finset (Slot h)) (s t s' t' : MachineState)
   left : s'.pc = resumePC p
   right : t'.pc = resumePC p
   flag : t'.getReg .x26 = s'.getReg .x26
+  history : ∃ u v, OwnerMenu.Back q s u v p f a n ∧ OwnerTip.Done v s' p f a n ∧
+    OwnerMenu.Result q s u s' p f a n
   calls : ∃ u v, OwnerMenu.Result q s u s' p f a n ∧ OwnerMenu.Result q t v t' p f a n ∧
     reply q t v f a n = reply q s u f a n ∧ plan q t v f a n = plan q s u f a n
 
@@ -87,7 +89,7 @@ theorem commitPair (e : Entry s p f a n) (e' : Entry t p f a n)
       l.saved .x7 (by decide),r.saved .x7 (by decide),pass,pass']
   rw [len] at run'
   refine ⟨x,y,_,run,run',⟨pair.cache.move (keep e l dx M) (keep e' r dy M),
-    ?_,xpc,ypc,?_,u,v,X,Y,eq,same⟩,cost_bound⟩
+    ?_,xpc,ypc,?_,⟨u,_,l,dx,X⟩,u,v,X,Y,eq,same⟩,cost_bound⟩
   · intro k hk
     by_cases lt : k < n
     · have old := prior e' r dy Y k lt

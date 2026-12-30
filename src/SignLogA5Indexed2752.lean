@@ -57,7 +57,10 @@ theorem Context.indexed {B : ℕ} (ctx : Context h x.p s t) (eq : h = height x.p
     (room : endAt s j < limitAt s j) (same : t.getReg .x26 = s.getReg .x26)
     (one : Control x s) (two : Control x t) (keep : Held e g s t) (enough : 4 ≤ B)
     (next : ∀ {u v}, Held e g u v → Control x u → Control x v →
-      Stores.OwnerOffer.count u = Stores.OwnerOffer.count s → IndexedPair h A c L x.p s t u v j n (k+r+1) →
+      Stores.OwnerOffer.count u = Stores.OwnerOffer.count s →
+      (∃ stage q val, Pending h A c j s stage (x.h (request s)) ∧
+        Terminal h A c stage j q ∧ Linked h stage u j q val) →
+      IndexedPair h A c L x.p s t u v j n (k+r+1) →
       pairBudget x.h x.p u v (B+credit u) (B+credit v)) :
     pairBudget x.h x.p s t (B+2613+credit s) (B+2613+credit t) := by
   obtain ⟨i,o,enter,st⟩ := ctx.childPair ok x.h l m child draw room same
@@ -71,10 +74,11 @@ theorem Context.indexed {B : ℕ} (ctx : Context h x.p s t) (eq : h = height x.p
     by rw [show B+2613 = B+3+2568+42 by omega]; exact enter.prepend (walk.prepend tail)
   by_cases accept : Accept i (items (childTag (x.h (request s)))) 256
   · obtain ⟨pc,changed⟩ := yes accept
-    obtain ⟨save,pair⟩ := st.accepted x.h l m draw head tables table live lu rv out accept pc changed
+    obtain ⟨save,⟨q',val,term,link⟩,pair⟩ := st.accepted x.h l m draw head tables table live lu rv out accept pc changed
     exact save.prepend (next (save.held (walk.held (enter.held keep)))
       (pair.left.control one) (pair.right.control two)
-      (save.left.quiet.number.trans (walk.left.quiet.number.trans enter.left.quiet.number)) pair)
+      (save.left.quiet.number.trans (walk.left.quiet.number.trans enter.left.quiet.number))
+      ⟨_,q',val,st.left,term,link⟩ pair)
   · have size : 3 < h.count := by cases h <;> decide
     have pc := (no accept).1
     exact heapMiss x.h x.p (st.left.miss eq one (l.active (by omega)) lu out.left pc)
