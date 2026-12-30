@@ -811,3 +811,28 @@ apply carrier_count to this auxiliary type. Usability reduces
 to ready by definition, giving the exact size premise with
 ε = lostMass F T independently of the fallback. No selection of
 a fallback by this argument supplies the room inequality itself.
+
+### Common fields in the completed experiment
+
+Build the presecret input from a signed row, the member's raw
+table, and rules for upper release, profile and cap indexed by
+the raw table and private tape. These parameters allow constant
+rules. The cache and hide fields of this intermediate input
+are overwritten by grantSource, so use the actual vector reads
+and grant predicate there as well. This is a construction for
+specified common rules. It would be false that an arbitrary
+existing release function must be a function of the base. For
+example take two ordinary tables differing in one free bit and
+let the function return that bit on every history.
+
+At a usable point the private tape of the inverse member is
+the draw tape definitionally by Template.link and flatten.
+The base tape equals it by the equivalence above, and memberRaw
+gives the other argument of all three rules. Substitution gives
+GrantData.fields. GrantData.trace remains the active certificate
+of the ordinary vector of the signed row. Use these data for
+the chosen fallback and the completed index. Substituting
+destinationAt, secretAt, commonCoins and unusableMass into
+grantPopulation gives the two bounds with the actual lost mass.
+The choice of rules and rows precedes taking room, scan success
+and prior signing evidence for this construction.
