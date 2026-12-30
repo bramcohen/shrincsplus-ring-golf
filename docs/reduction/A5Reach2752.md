@@ -343,3 +343,28 @@ of which 17 pay the difference. There is a spare block and 61
 extra cycles beyond the root allowance. The stack at the committed
 state follows from IndexedRow.active and the stable words compose
 through all three segments.
+
+## Root handoff
+
+The refusal case also needs one available block even though there
+is no final inventory update. For each 1 ≤ j < 2*count, the total
+through 2*count−1 dominates summand j by induction on the upper
+limit (last index or earlier). The room test gives at least one
+free entry, hence at least slotBlocks count j blocks.
+
+Use the prefix rule for Turn with any nonnegative number t of
+blocks. With slots and pad unchanged, a prefix (t,n) and a tail
+Turn (b,o) give a Turn (B,O) when t+b ≤ B and n+o ≤ O.
+Compose Charge, keep the same final witness, and use transitivity
+of both inequalities and the strict decrease of the sum in the
+checkpoint case. Apply this with (1,2630) to the successful append.
+
+After popping the spine, j/2 = 1. Supply and resting frames
+transport through IndexedRow.update. IndexedRow.root gives one
+RootInput, so RootInput.prepare yields one physical 15-step run.
+Use its off-cursor equalities twice in rootSelect. Its frame
+persists by unchanged memory and stack, the hash count is unchanged,
+and rankSame and heapSame transport the root budget. This leaves
+rank at one plus 18 at the bucket head, with all slot and heap
+credits intact. The next obligation is the bucket scan on a
+diagonal RootBucket with the draw and n+1 < 2^21.
