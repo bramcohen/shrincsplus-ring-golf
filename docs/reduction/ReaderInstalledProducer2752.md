@@ -950,3 +950,56 @@ ReaderInstalledLookupGrid2752 transcribes routeRows, ofLookup and
 lookupGrid. Queue verification is pending. The proof still needs the
 per-member lookup with its projected value agreement, as well as the
 physical order, menu, scan, coverage and destination hypotheses.
+
+## 18. Saved slots from the model seek entry and three upper callbacks
+
+A limitation of LowRun is that its start is existential in SavedLink.
+For any Offer s i one could use i as start and the empty trace of length
+zero with FixedHead s s. The relation therefore does not certify that a
+reference menu was frozen before the draw. Keep the separate quantifier
+order of §17. We can discharge SavedLink using actual callback states
+when there is an independent proof of the pre-callback values.
+
+For an actual returned offer x s i recover its ring entry z and prefix
+lengths n,m via the payment receipt. The following trace exists.
+
+```lean
+∀ {n s}, Prefix image h cut s t n → ∃ qs, TracePrefix h cut s t n qs
+```
+
+At zero use Prefix.zero. At a successor use Prefix.split, cancel the
+initial valid hash or ordinary step, and prepend the corresponding
+single-step trace to the induction result. Apply to both segments z to s
+and s to i and concatenate. This supplies LowRun on the actual prefix
+starting at z with the real offer and FixedHead s s. There is no need for
+a common startup across different messages in this use.
+
+The inner selection also carries a launch, a Front and nextReady. Obtain
+the prior with upper stages from Front.headPrior and move it from the
+ring entry to the callback input by the two spans of Front.callbackTrail.
+For each layer the stage's SelectedUpper supplies Completed and Back.
+The same callback on both sides satisfies selectedWords by reflexivity.
+Consequently, for a row with the paid profile,
+
+```lean
+ReturnedOffer x s i → row.profile = profile x.p →
+  (SavedLink row x.h s ↔ ∀ j hj, row.saved j hj = (triple s.mem j).toNat)
+```
+
+Use SavedLink.read forwards. Backwards use the above actual upper prior
+and full physical trace twice, with identical hash. All the numerical
+content in this direction is proved before introducing SavedLink.
+
+For an actual Held a b s t and KeptHead r the latter obligation reduces to
+
+```lean
+∀ j hj, row.saved j hj = (savedValue (x := x) r.pr b j).toNat
+```
+
+Indeed below 48 the model seek entry b agrees with s by Front.lowSaved.
+The remaining saved intervals start at 69, 91 and 112 and end before 91,
+112 and 134 respectively. Subtract the interval start and apply
+KeptHead.fixedMark at that layer. These are exactly the three upper
+sources in savedValue. Thus Projected follows from lookup, Aligned and
+this pre-callback comparison. No lookup is defined by searching physical
+completions.
