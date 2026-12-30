@@ -61,13 +61,13 @@ variable {ι Ω Λ : Type} [Fintype ι] [Fintype Λ] {f : Frame} {L : Layout ι}
 theorem matching (eq : f.t = L.first) (pay : f.Payment L R triple fee r)
     (h : L.model.Hyp H P) (left : ∀ t ∈ A, t < L.first) (right : ∀ t ∈ R, L.first < t)
     (b0 : ∀ y, 0 ≤ b y) (f0 : 0 ≤ fee)
-    (dead : ∀ y, ¬live y → b y ≤ P y)
+    (dead : ∀ y, ¬live y → b y = 0 ∧ 0 ≤ P y)
     (budget : ∀ y, live y → b y + (∑ t ∈ A, L.model.Δ t y) +
       (if f.window (L.atSite y) then f.quote triple (L.atSite y) else 0) +
       (∑ t ∈ R, L.model.Δ t y) ≤ P y)
     (rank : ι → ℕ)
     (number : ∀ m ∈ L.model.Mon L.first, Set.BijOn rank m (range m.card))
-    (cap : ∀ m ∈ L.model.Mon L.first, ∀ y ∈ m,
+    (cap : ∀ m ∈ L.model.Mon L.first, ∀ y ∈ m, live y →
       b y + (∑ t ∈ A, L.model.Δ t y) ≤ max (r - rank y) 0)
     (D : (L.model.prune live).Histories (A ∪ insert L.first R) Ω Λ)
     (fallback : Λ) (prefixes : D.Prefix b) (p : Ω → ι → ℚ)
@@ -85,13 +85,12 @@ theorem matching (eq : f.t = L.first) (pay : f.Payment L R triple fee r)
   · intro y
     by_cases hy : live y
     · simpa [Model.prune_delta,Model.cutQuote,hy] using budget y hy
-    · simpa [Model.prune_delta,Model.cutQuote,hy] using dead y hy
+    · simpa [Model.prune_delta,Model.cutQuote,hy,(dead y hy).1] using (dead y hy).2
   · intro m hm y hy
-    refine le_trans (add_le_add le_rfl (sum_le_sum fun t _ => ?_)) (cap m hm y hy)
-    rw [Model.prune_delta]
-    split
-    · exact le_rfl
-    · exact Model.Δ_nonneg h t y
+    by_cases ly : live y
+    · simpa [Model.prune_delta,ly] using cap m hm y hy ly
+    · simp only [Model.prune_delta,if_neg ly,sum_const_zero,(dead y ly).1,add_zero]
+      exact le_max_right _ _
 
 #print axioms matching
 end

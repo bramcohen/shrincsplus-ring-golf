@@ -580,3 +580,8 @@ converts between that function and the matching record hypotheses.
 keeps the full numerical allowance in site_bill, separates the
 windowed quote from the exit unit and derives the live budget
 from a fast transport bound for the ordinary roots.
+
+HistoryMatch uses the falling cap only at live sites. At a dead
+site the base and **pruned** incoming prices vanish. Requiring the
+unpruned bound there would be too strong. For example one ordinary
+incoming term of value one already exceeds a zero falling cap.
