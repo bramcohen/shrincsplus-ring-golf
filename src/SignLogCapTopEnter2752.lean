@@ -29,7 +29,7 @@ private theorem topCode : HT3.WalkCode (slice 0x151c topBand) :=
 private theorem topSite : CodeAt image 0x151c topBand :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-private theorem heap {tree v : MachineState} (data : SavedPath.Data tree v) (p : Place) :
+theorem heap {tree v : MachineState} (data : SavedPath.Data tree v) (p : Place) :
     SavedPath.Data tree (canonical v p) := by
   apply data.transfer
   intro x hx

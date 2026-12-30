@@ -46,7 +46,7 @@ theorem fields (coords : Stores.Decoded d p) (mem : ∀ q, Fields q → s.getMem
     · exact coords.slot
     · exact coords.row
 
-private theorem tag (p : Place) (i : Fin 4) :
+theorem tag (p : Place) (i : Fin 4) :
     (BitVec.ofNat 64 (digit p i) <<< (12 : Nat)) ||| BitVec.ofNat 64 (4+256*i.val) =
       BitVec.ofNat 64 (digit p i * 4096 + (4+256*i.val)) := by
   have bound := digit_bound p i
@@ -59,7 +59,7 @@ private theorem tag (p : Place) (i : Fin 4) :
     Nat.or_comm,nat_lor_eq_add_of_shift (by omega)]
   omega
 
-private theorem shifted (f : FieldsAt s p) (i : Fin 4) :
+theorem shifted (f : FieldsAt s p) (i : Fin 4) :
     s.getMem 4320 >>> ([9,19,28,37] : List ℕ)[i.val]'(by change i.val < 4; exact i.isLt) =
       BitVec.ofNat 64 (upperDigits p i) := by
   apply BitVec.eq_of_toNat_eq
