@@ -1989,3 +1989,5 @@ the periodic fallback beyond the last chunk. Compare each function
 against the old one in an isolated audit. For deployment preserve
 the original namespaces with different module names, so only Store
 needs to redirect the ten incoming dependencies.
+
+[ShrinkStoreWords2752.py](scripts/ShrinkStoreWords2752.py) takes the excluded directory, a fresh output directory and optional depth numbers. The two default pilots round-trip 206 tag chunks and 100 prototype chunks. Both runs matched with sorted manifest SHA256 `c6c7fcb612cc200ffb64929636c3ba8025cff126773ad24958697c8442a6f2ee`. Stores 3 and 9 drop from 3,034,967 to 1,724,030 bytes before the 1,328-byte decoder. The decoder typechecked standalone. [ShrinkStoreAudit2752](../../src/ShrinkStoreAudit2752.lean) compares four entire functions. All four reports pending.
