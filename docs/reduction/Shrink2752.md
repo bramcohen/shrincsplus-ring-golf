@@ -2019,3 +2019,13 @@ saves the two Data files and one entire grid independently of
 whether the retained 28 rows can be shortened further.
 
 Both pilots retain identical private declarations and grid expressions. Fresh28 SHA256 `9b6b96fd5152c8a0c5f717c6e4fc77191bdb42e6eb782d57596abc2b8c049d14`. The two Only modules and Fresh28 total 691,445 bytes against 5,792,831, saving 5,101,386 on the F2 projection. Replace all 74 direct imports. Four audit reports pending.
+
+### Deploy the factored 78 ledger
+
+Use a new EndExact78 module suffix with an abbreviation for
+ClosedTables.candidate78 and restate its two theorems in RimArithmetic
+by direct application. A separate audit imports the old ledger and
+proves `ClosedTables.candidate78 = candidate78` by reduction of the
+3,160 literal products. Substitution in the checked bound recovers
+the original statement with the original lookup. The five direct
+callers only need the new import. The audit stays outside deployment.
