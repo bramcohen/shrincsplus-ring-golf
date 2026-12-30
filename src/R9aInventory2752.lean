@@ -1,4 +1,5 @@
 import R9aMetadata2752
+import SignHeadTransfer
 import SignLogOwnerSearchPair2752
 import SignLogA5Seek2752
 
@@ -20,7 +21,7 @@ open Attached.Route (height)
 open Stores.Owner.LogRows (alike paired heads_zero)
 open Retry.A5 (FreshCounters seekHeaders)
 open Issue (Prefix ownerStop)
-open RingRows.Twin.Cross (toClear)
+open RingRows.Twin.Cross (toClear Admissible)
 attribute [local irreducible] RingRows.price
 variable {s t u v : MachineState} {p : Place} {a b : BitVec 256}
     {sa sb : Salt} {sk : SecretKey} {m : Message} {h : Hash} {mark : Mark}
@@ -56,6 +57,10 @@ structure SeekPair (h : Hash) (p : Place) (sa sb : Salt) (a b : BitVec 256)
   headers : Stores.Owner.LogRows.JoinHeaders.Installed (height p) u ∧
     Stores.Owner.LogRows.JoinHeaders.Installed (height p) v
   inventory : InitialPair (height p) u v
+  leftHigh : Retry.A5.highFrame s u
+  rightHigh : Retry.A5.highFrame t v
+  leftFields : Admissible (height p).value.toNat s → ∀ k, RingFields k u
+  rightFields : Admissible (height p).value.toNat t → ∀ k, RingFields k v
 
 theorem commonSeek (h : Hash) {entry : MachineState}
     (l : Primed p a sa s) (r : Primed p b sb t)
@@ -67,14 +72,22 @@ theorem commonSeek (h : Hash) {entry : MachineState}
     ⟨l.pc,l.stack,congrArg BitVec.toNat l.height,l.parameters.caps⟩
     ⟨r.pc,r.stack,congrArg BitVec.toNat r.height,r.parameters.caps⟩
     lo hi offer.pos seed other
-  obtain ⟨u,lu,fu,ku,_,lc,lh,_⟩ := seekHeaders (d := height p) h l.parameters run.l
-  obtain ⟨v,rv,fv,kv,_,rc,rh,_⟩ := seekHeaders (d := height p) h r.parameters run.r
+  obtain ⟨u,lu,fu,ku,ex,lc,lh,_⟩ := seekHeaders (d := height p) h l.parameters run.l
+  obtain ⟨v,rv,fv,kv,ey,rc,rh,_⟩ := seekHeaders (d := height p) h r.parameters run.r
   have base := offer.seek fu.ready fv.ready
   have price := RingRows.LogCharge.price_bound lo hi
   obtain ⟨i,pre,bound⟩ := (run.left.trans lu).prefixRun
   obtain ⟨j,post,limit⟩ := (run.right.trans rv).prefixRun
-  exact ⟨u,v,⟨i,pre,by omega⟩,⟨j,post,by omega⟩,fu,fv,l.seek fu.ready fu.storage,
-    r.seek fv.ready fv.storage,base,run.labels.move hi ku kv,⟨lc,rc⟩,⟨lh,rh⟩,initial fu fv base⟩
+  refine ⟨u,v,⟨i,pre,by omega⟩,⟨j,post,by omega⟩,fu,fv,l.seek fu.ready fu.storage,
+    r.seek fv.ready fv.storage,base,run.labels.move hi ku kv,⟨lc,rc⟩,⟨lh,rh⟩,initial fu fv base,
+    fun q hq => (ex q (.inr (.inr hq))).trans (run.leftHigh q hq),
+    fun q hq => (ey q (.inr (.inr hq))).trans (run.rightHigh q hq),?_,?_⟩
+  · intro good k i hi
+    rw [ku.inputs.triple i (by omega)]
+    exact run.leftFields good k i hi
+  · intro good k i hi
+    rw [kv.inputs.triple i (by omega)]
+    exact run.rightFields good k i hi
 
 #print axioms initial
 #print axioms commonSeek

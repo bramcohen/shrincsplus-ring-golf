@@ -51,12 +51,38 @@ theorem fixedAt {entry : MachineState} (l : Entry d s) (r : Entry d t)
   · intro k hk
     exact (readCap b r.caps k hk).trans (readCap a l.caps k hk).symm
 
+open Alias29.U2752.SignerLog.Scan.TargetStages (RingFields)
+
+def Admissible (d : ℕ) (s : MachineState) :=
+  Legal d s ∧ (s.getByte (Stores.RingMeta.digitAt 45)).toNat ≤ 13
+
+def HighKept (s u : MachineState) :=
+  ∀ q : Word, 0x800000 ≤ q.toNat → u.getMem q = s.getMem q
+
+theorem highKept {a b : MachineState} (lo : 4 ≤ d) (hi : d ≤ 6)
+    (meta : Ordinary s a) (frame : Frame a b) (out : Row2.Output b t d) :
+    HighKept s t := by
+  intro q hq
+  have cap := (Row2.height_bounds lo hi).2
+  have last : t.getMem q = b.getMem q := by
+    apply out.other
+    intro write
+    have := write.bounds cap
+    omega
+  refine last.trans ((frame q (by unfold Safe; omega)).trans (meta.outside q ?_ ?_ (by omega)))
+  · rintro rfl; exact absurd hq (by decide)
+  · rintro rfl; exact absurd hq (by decide)
+
 structure ClearPair (h : Hash) (d : ℕ) (s t u v : MachineState) : Prop where
   left : Charge h s u (price d 44) 32853187
   right : Charge h t v (price d 44) 32853187
   l : AtClear d s u
   r : AtClear d t v
   labels : SameLabels d u v
+  leftHigh : HighKept s u
+  rightHigh : HighKept t v
+  leftFields : Admissible d s → ∀ k, RingFields k u
+  rightFields : Admissible d t → ∀ k, RingFields k v
 
 theorem toClear (h : Hash) {entry : MachineState} (l : Entry d s) (r : Entry d t)
     (lo : 4 ≤ d) (hi : d ≤ 6) (pos : t.getMem 4320 = s.getMem 4320)
@@ -73,11 +99,21 @@ theorem toClear (h : Hash) {entry : MachineState} (l : Entry d s) (r : Entry d t
   rw [blocks_price first.data l.caps 44 le_rfl] at left right
   obtain ⟨u,lu,cu,ou⟩ := after_rows h lo hi first left rows.pc rows.l rows.frame
   obtain ⟨v,rv,cv,ov⟩ := after_rows h lo hi second right rows.other rows.r rows.frame'
-  exact ⟨u,v,lu,rv,cu,cv,rows.copied ou ov⟩
+  refine ⟨u,v,lu,rv,cu,cv,rows.copied ou ov,
+    highKept lo hi first.data rows.frame ou,highKept lo hi second.data rows.frame' ov,?_,?_⟩
+  · intro good k
+    have ok := coverage good.1 hi l.caps first.data
+    have bytes := rows.bounded ⟨ok,lastDigit good.2 first.data,fun ne => (ne rfl).elim⟩
+    exact bytes.copy.fields k ou.field ou.sibling
+  · intro good k
+    have ok := coverage good.1 hi r.caps second.data
+    have bytes := rows.bounded' ⟨ok,lastDigit good.2 second.data,fun ne => (ne rfl).elim⟩
+    exact bytes.copy.fields k ov.field ov.sibling
 
 #print axioms fifthByte
 #print axioms readCap
 #print axioms fixedAt
+#print axioms highKept
 #print axioms toClear
 end Alias29.U2752.Signer.Scan.RingRows.Twin.Cross
 end
