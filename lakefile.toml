@@ -2519,6 +2519,7 @@ globs = [
   "HT3LazyAdvancedLeftTip",
   "HT3LazyAdvancedPairHistory",
   "HT3LazyAppendStep64Keep",
+  "HT3LazyCompareRight64Keep",
   "HT3LazyCompareStep64Keep",
   "HT3LazyComparedBuiltDescent",
   "HT3LazyComparedBuiltDrained",
