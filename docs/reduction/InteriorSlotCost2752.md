@@ -451,3 +451,16 @@ term with perT. Only the ordinary branch changes. This
 eliminates fifteen indexed reads of the site list per flag
 and allows the ten site expressions to be shared by both
 the maximum and price computations.
+
+### Early flag repetitions
+
+Only bits at positions b−i−1 with i < b and b−i ≤ 3 of the
+flag f are observed. For b = 0,1,2 use respectively 0,
+f mod 2 and f mod 4. For larger b use f directly. For b = 2,
+i = 0 reads the quotient after division by two, modulo two,
+and i = 1 reads the residue modulo two. These are invariant
+under reduction modulo four. All zero, short and delayed terms
+therefore agree at s < 46. At other s keep the original flag.
+This permits reuse across the eight occurrences at the first
+four slots, four repetitions in the next four, and two in the
+next four. Compare timings at the same slots, adding 6 and 10.
