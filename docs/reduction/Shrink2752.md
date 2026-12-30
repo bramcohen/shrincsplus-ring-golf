@@ -2607,3 +2607,5 @@ in the decoder is safe by the identity 2x+d=y+v at each step.
 Pilot U4 and U6 before U5, checking all the reconstructed lists.
 
 JointBase22 → JointRows22 saves 71,105 bytes with SHA256 `9d989aadf6f8e7d5c3ae589841abeee11121aa2b9eabe9d0b7165a0914252b47`. The bridge compares all 138 positions of the enclosing rectangle, including 15 outside the triangle.
+
+Redirect U4, U6 and U5 to V4, V6 and V5. All 9,134 entries round-trip. Net saving 96,511 bytes with the shared decoder already charged. SHA256 in this order `90f99fd743f99f6f4da6155ecbf1538fee72958c921182b5f07b9d7ad530d0fb`, `c77d19b7331b69c15069656c20dd4848b2e915f0fd442e3ab9778d225109b7c3`, `cb7f73f3edf318bb7dac28dcdcd26860b1fe009276612aec80998d95b5d7315e`.

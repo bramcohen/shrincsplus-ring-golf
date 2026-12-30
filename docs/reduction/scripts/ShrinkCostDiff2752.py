@@ -42,25 +42,31 @@ def pack(values):
 src,out=map(Path,sys.argv[1:3])
 out.mkdir(parents=True,exist_ok=True)
 for i in sys.argv[3:]:
-    old='Alias29Cost'+i
+    uniform=i.startswith('U')
+    old=('Uniform2754' if uniform else 'Alias29Cost')+i
+    prefix='Uniform2754.' if uniform else 'Alias29.SearchCost.'
+    target='Uniform2754V'+i[1:] if uniform else 'Alias29Diff'+i
     raw=(src/(old+'.lean')).read_bytes()
     names=[]
     def replace(m):
         v=ast.literal_eval(m[2])
         names.append((m[1],len(v)))
         return f'def {m[1]} : List Nat := eval% ShrinkCostDiff2752.read {len(v)} {pack(v):#x}'
-    body='import ShrinkCostDiff2752\n'+re.sub(r'^def (v\d+) : List Nat := (.*)',replace,raw.decode(),flags=re.M)
+    pattern=r'^def (owners|v\d+) : List Nat := (.*)' if uniform else r'^def (v\d+) : List Nat := (.*)'
+    body='import ShrinkCostDiff2752\n'+re.sub(pattern,replace,raw.decode(),flags=re.M)
     thms=re.findall(r'^theorem (\w+)',body,re.M)
     assert len(names)>0 and len(thms)>=len(names)
     body=re.sub(r'^#print axioms .*\n','',body,flags=re.M)
-    body=body.replace('end Alias29.SearchCost.', ''.join('#print axioms '+n+'\n' for n in thms)+'end Alias29.SearchCost.')
+    body=body.replace('end '+prefix, ''.join('#print axioms '+n+'\n' for n in thms)+'end '+prefix)
     assert body.count('#print axioms')==len(thms)
-    (out/('Alias29Diff'+i+'.lean')).write_text(body)
+    (out/(target+'.lean')).write_text(body)
     print(i,hashlib.sha256(raw).hexdigest(),hashlib.sha256(body.encode()).hexdigest(),len(raw),len(body.encode()),sum(s for _,s in names),len(thms))
-    if i in ('3','7'):
-        ns='Alias29.SearchCost.T'+i
-        new='Alias29.SearchCost.Pilot'+i
+    if uniform or i in ('3','7'):
+        ns=prefix+(i if uniform else 'T'+i)
+        new=prefix+'Pilot'+i
         audit='import '+old+'\n'+body.replace(ns,new)
+        if uniform:
+            audit=re.sub(r'^(?:theorem |#print |def J ).*\n','',audit,flags=re.M)
         left=','.join(new+'.'+n for n,_ in names)
         right=','.join(ns+'.'+n for n,_ in names)
         audit+=f'''
