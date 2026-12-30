@@ -49,11 +49,11 @@ structure WriteTable (r : Retained x d w z s i) where
       (BitVec.ofNat 64 (Verifier.OwnerRoot.location r.a).val)
       (rawPair r 0 (r.nodes 0) dir m) (r.nodes 0 (m+1))
   columns : ∀ l v, DrawRead r l (r.pair l) v → Columns x.h r.a r.wire l v (Y l)
-  first : ∀ l : Fin 4,
-    PairWriteAt x.h (mergeHeader 2 l.val ((leafIndex l (leafWord r.a l)).toNat / 2)
-      (shallow (profileIndex r.a) l)) (Verifier.DrawEntry.tree r.a l)
-      (Verifier.TreeHead.children l (leafWord r.a l) (r.tipAt Y l) (BitVec.ofNat 128 (labels r.pr l)))
-      (r.nodes l.succ 0)
+  tips : ∀ l : Attached.Layer, r.tipAt Y (wireIndex l) = r.tipCell l
+  first : PairWriteAt x.h (mergeHeader 2 3 ((leafIndex 3 (leafWord r.a 3)).toNat / 2)
+      (shallow (profileIndex r.a) 3)) (Verifier.DrawEntry.tree r.a 3)
+      (Verifier.TreeHead.children 3 (leafWord r.a 3) (r.tipAt Y 3) (BitVec.ofNat 128 (labels r.pr 3)))
+      (r.nodes 4 0)
   later : ∀ m, m < repeats (profileIndex r.a) 4 →
     PairWriteAt x.h (foldHeader (treeKind 3) (r.dirAt 3 >>> m)
       (BitVec.ofNat 64 (shallow (profileIndex r.a) 3 + 1) + BitVec.ofNat 64 m))
@@ -62,17 +62,18 @@ structure WriteTable (r : Retained x d w z s i) where
 
 def WriteTable.records (c : WriteTable r) : CreationTable r := by
   refine ⟨c.A,c.M,c.Y,c.head,c.rows,c.ownerStart,c.ownerCompared.matched,c.topCompared.matched,
-    ?_,c.columns,?_,?_⟩
+    ?_,c.columns,c.tips,?_,?_⟩
   · intro m hm
     have got := pairParent (c.ring m hm)
     rw [mergeCircuit] at got
     exact got
-  · intro l
-    have got := pairParent (c.first l)
+  · let l : Fin 4 := 3
+    have got := pairParent c.first
     have eq := mergeCircuit 2 l.val (Verifier.DrawEntry.tree r.a l).toNat
       ((leafIndex l (leafWord r.a l)).toNat / 2) (shallow (profileIndex r.a) l)
       (Verifier.TreeHead.children l (leafWord r.a l) (r.tipAt c.Y l) (BitVec.ofNat 128 (labels r.pr l)))
     rw [BitVec.ofNat_toNat] at eq
+    unfold l at eq
     rw [eq] at got
     exact got.symm
   · intro m hm

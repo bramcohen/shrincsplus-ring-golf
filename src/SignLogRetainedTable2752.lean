@@ -1,5 +1,5 @@
 import SignLogRetainedEdges2752
-import SignLogRetainedTrees2752
+import SignLogRetainedFirst2752
 import SignLogLinkedRows2752
 
 /-! See SignLogRetainedJoin2752.md. -/
@@ -53,10 +53,28 @@ structure CreationTable (r : Retained x d w z s i) where
   topMatches : MatchedAt r 4 (r.nodes 4)
   owner : OwnerMade r (r.nodes 0) (Verifier.OwnerRoot.location r.a).val (Verifier.LoadedPath.direction r.a)
   columns : ∀ l v, DrawRead r l (r.pair l) v → Columns x.h r.a r.wire l v (Y l)
-  leaves : ∀ l : Fin 4, Verifier.TreeHead.result x.h (profileIndex r.a) l (leafWord r.a l)
-    (Verifier.DrawEntry.tree r.a l) (r.tipAt Y l) (BitVec.ofNat 128 (labels r.pr l)) = r.nodes l.succ 0
+  tips : ∀ l : Attached.Layer, r.tipAt Y (wireIndex l) = r.tipCell l
+  topLeaf : Verifier.TreeHead.result x.h (profileIndex r.a) 3 (leafWord r.a 3)
+    (Verifier.DrawEntry.tree r.a 3) (r.tipAt Y 3) (BitVec.ofNat 128 (labels r.pr 3)) = r.nodes 4 0
   topTree : TreeMade r 4 (r.nodes 4) (treeKind 3) (Verifier.DrawEntry.tree r.a 3)
     (r.dirAt 3) (BitVec.ofNat 64 (shallow (profileIndex r.a) 3 + 1))
+
+theorem CreationTable.leaves (c : CreationTable r) : ∀ l : Fin 4,
+    Verifier.TreeHead.result x.h (profileIndex r.a) l (leafWord r.a l)
+      (Verifier.DrawEntry.tree r.a l) (r.tipAt c.Y l) (BitVec.ofNat 128 (labels r.pr l)) =
+      r.nodes l.succ 0 := by
+  have low (l : Attached.Layer) := c.head.firstLower l
+  have eq (l : Attached.Layer) :
+      Verifier.TreeHead.result x.h (profileIndex r.a) (wireIndex l) (leafWord r.a (wireIndex l))
+        (Verifier.DrawEntry.tree r.a (wireIndex l)) (r.tipAt c.Y (wireIndex l))
+        (BitVec.ofNat 128 (labels r.pr (wireIndex l))) = r.nodes (wireIndex l).succ 0 := by
+    rw [c.tips]
+    exact low l
+  apply HeadTrail.four
+  · exact eq .ht0
+  · exact eq .ht1
+  · exact eq .ht2
+  · exact c.topLeaf
 
 theorem CreationTable.trees (c : CreationTable r) : ∀ l : Fin 4, TreeMade r l.succ (r.nodes l.succ) (treeKind l) (Verifier.DrawEntry.tree r.a l)
     (r.dirAt l) (BitVec.ofNat 64 (shallow (profileIndex r.a) l + 1)) := c.head.allTrees c.topTree
@@ -91,6 +109,7 @@ theorem CreationTable.path (c : CreationTable r) (l : Fin 4) :
 #print axioms Retained.tipAt
 #print axioms Retained.endpoint
 
+#print axioms CreationTable.leaves
 #print axioms CreationTable.trees
 #print axioms CreationTable.matchesAt
 #print axioms CreationTable.draws
