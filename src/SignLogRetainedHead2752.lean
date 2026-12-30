@@ -27,7 +27,7 @@ open Alias29.Images.FieldTree (Node InMerkle)
 open Verifier.Reference.Selected (leafWord)
 variable {x : Paid} {d w u z a b s t i : MachineState} {y : ℕ}
 open Issue (Prefix ownerStop)
-open HeadTrail (labels nonces divisor)
+open Attached.Route.HeadTrail (labels nonces divisor)
 open Uniform2752.CountScreen (newCT)
 
 theorem Front.headPrior (f : Front x d w y u z a b)

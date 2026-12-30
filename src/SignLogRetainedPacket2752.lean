@@ -30,7 +30,7 @@ open ShrincsGolfCandidate.S2795.Wire (mkQuery)
 open Alias29.Images.FieldTree.Sr (wireHWots TAG_H_WOTS)
 open Uniform2752.CountScreen hiding row
 open Keygen.RootPackets (Pair)
-open HeadTrail (targetState labels)
+open Attached.Route.HeadTrail (targetState labels)
 open Stores.UpperOffer (Tree)
 
 def callbackPair (s : MachineState) : Pair :=
