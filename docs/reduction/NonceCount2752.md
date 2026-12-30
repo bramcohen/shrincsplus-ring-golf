@@ -1,0 +1,53 @@
+# Counting on the physical PM grid
+
+Continuation of NonceRun2752, Counting the projected menu. All
+counting measures below are unconditioned unless a specific
+projection fibre is indicated.
+
+## Exposure of a single comparison array
+
+Take a fixed embedding of the array's finite input set I into
+ring packets in D. On a completed destination z keep the base
+and the destination table with just those packets zeroed. Write
+A z for the restriction to those cells. Apply grid_pm with the
+predicate that the kept data equal a specified t. This predicate
+is stable under replacement at all the packets by function
+extensionality, separating image and complement. With g equal
+to a point indicator every restriction has the multiplicity of
+the zero restriction. Regroup any sum of real weights by the
+restriction to get the identical formula over the reals. This
+derivation does not assume product structure after a success
+test, nor does it replace the stored destination by an earlier
+table in the exchange.
+
+Consequently if a real-valued function has sum bounded by that
+of another on each fresh array at every fixed t, their sums
+over all copies satisfy the same inequality. It suffices that
+for each nonempty fibre one may choose the two test functions
+there, since empty fibres cost zero. In particular any event
+included fibrewise in a test of fraction at most r has count
+at most r times the population. This gives a common transfer
+lemma for row moments, occupancy and clipped exposure.
+
+## Conditional means on a full independent array
+
+Enumerate the input set I by indices 0 through n−1. For F on
+word arrays put R_i(z) equal to the average over an independent
+array t of F applied to the prefix of z of length i and the
+remaining suffix of t. R_0 is the constant average and R_n = F.
+The expression changes with the prefix alone. Suppose changing
+one coordinate j changes F by at most c_j. Couple adjacent prefix
+lengths with the same t. The two arrays differ only at i. Thus
+the absolute difference of the means is at most c_i by summing
+the two signed inequalities.
+
+For any weight g depending only on the prefix of length i,
+sum g(z) R_(i+1)(z) over z. Exchange coordinate i between z
+and t. This is an involution, preserves g and converts the
+spliced input to the one for R_i. The double sum therefore
+equals the sum of g(z) R_i(z). Take g(z) equal to the exponential
+of scale times R_i(z) minus the scaled initial mean. Distribute
+the difference and the constant scale to obtain the centered
+identity of clippedTail. This uses no tail independence after
+testing previous equalities. Use the existing clipChange bound
+for the single-coordinate constants.
