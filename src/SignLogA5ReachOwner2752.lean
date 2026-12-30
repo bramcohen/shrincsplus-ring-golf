@@ -41,7 +41,6 @@ def OwnerRoute (z tree : MachineState) (h : Hash) (tag : Mark) (m : Message)
 theorem countedHalt {z tree : MachineState} {h : Hash} {tag : Mark}
     {m : Message} {pk : PublicKey} (x : ShrincsGolf.Input sub.sizes .sign)
     (init : z = initialState sub .sign x)
-    (search : ∀ i j l, AfterBuilder z tree h tag i j l)
     (owner : OwnerRoute z tree h tag m pk) :
     PaidHalt z h m pk (fun t a => t = tree ∧ a = tag) := by
   intro n hn k hk t a fs s rel past scan i ans p sel u pay r c step cap no T run halt
@@ -53,7 +52,7 @@ theorem countedHalt {z tree : MachineState} {h : Hash} {tag : Mark}
     rw [show i+1 = 2^25-n by unfold i; omega, show j+1 = 15-k by unfold j; omega]
     exact no
   obtain ⟨d,R,att,pre,post,ring,tab,same⟩ :=
-    countedRing x init scan sel pay run halt avoid (search i j)
+    countedRing x init scan sel pay run halt avoid
   obtain ⟨J,O,S,start,seek,callback,finish⟩ :=
     owner i j fs s p u d R T scan sel pay att ring tab same pre post halt avoid
   have path : Issued.Path h im True (HaltResult z h m pk n) R := by
@@ -69,11 +68,10 @@ theorem countedHalt {z tree : MachineState} {h : Hash} {tag : Mark}
 
 theorem countedContinuations {sk : SecretKey} {m : Message} {h : Hash} {p : Node × Node}
     {tree : MachineState}
-    (search : ∀ i j l, AfterBuilder (tailEntry sk m) tree h (mark p) i j l)
     (budget : ∀ i j, OwnerWithDecode (tailEntry sk m) tree h (mark p) i j)
     (owner : OwnerRoute (tailEntry sk m) tree h (mark p) m (packetKey h p)) :
     Continuations sk m h p tree :=
-  ⟨countedRows (sk,m) rfl search budget,countedHalt (sk,m) rfl search owner⟩
+  ⟨countedRows (sk,m) rfl budget,countedHalt (sk,m) rfl owner⟩
 
 #print axioms countedHalt
 #print axioms countedContinuations
