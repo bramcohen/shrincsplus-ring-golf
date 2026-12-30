@@ -1089,3 +1089,5 @@ of the address by four, preserving all other coordinates.
 [ShrinkWindow2752](../../src/ShrinkWindow2752.lean) proves the low remainder bound and both shifted and flat windows for any radix.
 
 [ShrinkShiftList2752](../../src/ShrinkShiftList2752.lean) turns all the shifts of a single edge into a weighted product and a mass.
+
+[ShrinkCutCons2752](../../src/ShrinkCutCons2752.lean) adds a flat contribution and a shifted product to the tail, and identifies the original masks and repeated digits.
