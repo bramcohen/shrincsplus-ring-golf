@@ -1870,3 +1870,38 @@ catalog fixed before the scan.
 
 ReaderInstalledCatalog2752 transcribes the two logged scan lemmas
 and outputOfCatalog. Verification pending.
+
+## 43. Install the catalog once per member
+
+Fix labels and a catalog on the member domain. Write
+
+```lean
+def catalogLookup (t : Member F T a D R) : Routed.Lookup :=
+  Routed.assemble (labels t) (Routed.supply (get t))
+```
+
+Use routeRows rows (catalogLookup labels get) for the entire draw.
+Define CatalogPrior by the same binders as LookupPrior for this draw,
+replacing the final condition by
+
+```lean
+(∀ p, w.kept p → OrderAt w m (rows t).signing.pair p) ∧
+Genuine w.h w.sk (labels t) ∧ Routed.Placed w m (get t)
+```
+
+Then under the book, message and scan assumptions of §17 we have
+
+```lean
+theorem ofCatalog :
+    PriorEvidence (routeRows rows (catalogLookup labels get)) Q sites back inside
+```
+
+Indeed at a prior signing node recover the inverse member and apply
+runMatch. The orders give live witnesses. Top agreement supplies a
+returned tree and the fixed point gives the height and token constants.
+Install with these witnesses. The menu active predicate equals trial
+retention by trialKept, so §42 supplies exactly the second conjunct
+of Evidence. Use this theorem in runGrid together with the same recorded
+menu and coin equations as §17. The label and piece functions are
+evaluated solely on the inverse member, including when multiple
+columns have that same member.
