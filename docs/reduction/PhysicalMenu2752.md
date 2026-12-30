@@ -359,3 +359,5 @@ The graph transports with the very same j and a. This yields StableAt
 even when the new point misses. The hypotheses require prefix agreement
 only at active requests with the varied coordinate hidden. They impose
 no condition on later replies or the assignment of dummy values.
+
+[ReaderMenuChoice2752](../../src/ReaderMenuChoice2752.lean) supplies the eligibility graph, hit projection and transport to StableAt.
