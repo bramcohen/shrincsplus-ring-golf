@@ -4575,6 +4575,7 @@ globs = [
   "SignLogCapSeekSuspendMove2752",
   "SignLogCapSeekTwinMove2752",
   "SignLogCapSeekCacheMove2752",
+  "SignLogCapSeekEmitted2752",
   "SignLogCapSeekMoves2752",
   "SignLogCapSeekResume2752",
   "SignLogCapIssueLaunch2752",
