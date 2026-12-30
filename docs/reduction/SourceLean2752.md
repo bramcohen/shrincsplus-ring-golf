@@ -1519,3 +1519,5 @@ sector and mask sums to allow reuse across y,z,ty,tz. If c+x>q,
 lastWeight already vanishes. At q>28 fall back to the original price.
 This is the two-array evaluation in WalkBill section 4 for exact
 naturals, including arbitrary states and both start modes.
+
+[SourceColdSum2752](../../src/SourceColdSum2752.lean) factors each guarded terminal cell into a linear sum over cold indices with a callback using the projected state.

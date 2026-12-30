@@ -5444,6 +5444,7 @@ globs = [
   "SourceBlockDigit2752",
   "SourceCentral2752",
   "SourceCertificate2752",
+  "SourceColdSum2752",
   "SourceColumns2752",
   "SourceContentProof2752",
   "SourceContraction2752",
