@@ -241,9 +241,9 @@ as follows. A cap pays even for its unused positions.
   16 through HASH and setup, and the same 48. Charge prior exhausted
   supplier scans separately. One completed request per delivered
   child pays 20 through descent, 24 through resume and scan, and
-  6 for final exit and advance. A saved cursor going directly to
-  an exhausted scan also needs its seek and have, at most 25.
-  The latter can occur at most once per supplying step.
+  6 for final exit and advance. In the lazy phase, a saved cursor
+  going directly to an exhausted scan needs at most 25 more
+  instructions for seek and have, once per supplying step.
 * The resulting 203 per slot leaves 22 up to 225. There are at
   most 1984 frames, at most 115 initialization words per frame,
   and one suspended descent of at most 12 frames. Even 3000
@@ -252,7 +252,8 @@ as follows. A cap pays even for its unused positions.
 * For completion keep paying first entries once. The continued
   seek and batch_draw need at most 56 extra per supplier step
   (the sum of completed child lengths bounds the steps across
-  both phases). This includes truncation, exhaustion and advance.
+  both phases). The batch seek and have can take 29 instructions.
+  The 56 already covers these, truncation, exhaustion and advance.
   A second use pays 96 for the branch after the nested eight,
   lookup setup and exit, possible matched construction through
   save, and use. The found exit uses at most six comparisons and
