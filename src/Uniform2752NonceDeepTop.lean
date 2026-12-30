@@ -50,7 +50,8 @@ theorem guardLabel :
       (h (Unary.query hd (Unary.tag (w (initial i.val 45)) 34)
         (limbs (U S h (p,Bottom.row45,i,35))))).toFin := by
   rw [unfoldU S h (p,Bottom.row45,i,34),unaryReply S h head Bottom.row45 i 34 (by decide)]
-  rw [deepOperand,if_neg (by decide),SitePlan.outputLabel,if_pos (by decide)] <;> rfl
+  rw [deepOperand,if_neg (fun e => (by decide : (34 : ℕ) ≠ 35) e.2),
+    SitePlan.outputLabel,if_pos (by exact ⟨rfl,rfl⟩)] <;> rfl
 
 include head in
 theorem seedClose :

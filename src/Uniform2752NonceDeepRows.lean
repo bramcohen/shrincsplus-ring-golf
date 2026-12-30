@@ -67,12 +67,12 @@ theorem signerRows {d' w' z' : MachineState} (ret : Retained x d' w' z' s t)
     have sm := hi.trans_le (RingRows.width_max _ _)
     let c : Site := ⟨i,sm⟩
     have e := portRead x.h x.sk _ _ head c port par.head par.pad (portKey f meta port)
-    rw [e,rowNodeAt _ _ _ _ (by decide) sm]
+    rw [e,rowNodeAt _ _ 45 i (by decide) sm]
     exact seedClose (sampled x.sk x.h) x.h head c
   · intro j lo lt i hi
     have sm := hi.trans_le (RingRows.width_max _ _)
-    rw [rowNodeAt _ _ (j+1) _ (by omega) (Nat.mod_lt _ (by decide)),
-        rowNodeAt _ _ (j+1) _ (by omega) (Nat.mod_lt _ (by decide)),
+    rw [rowNodeAt _ _ (j+1) (2*i%2049) (by omega) (Nat.mod_lt _ (by decide)),
+        rowNodeAt _ _ (j+1) ((2*i+1)%2049) (by omega) (Nat.mod_lt _ (by decide)),
         rowNodeAt _ _ j i ⟨lo,lt.le⟩ sm]
     exact parentClose (sampled x.sk x.h) x.h head ⟨j,lo,lt.le⟩ ⟨i,sm⟩ lt
 

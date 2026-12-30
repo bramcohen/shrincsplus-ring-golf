@@ -52,7 +52,7 @@ theorem pairForm (p : Position) (lt : j.val < 45) :
     form (p,j,i,Bottom.cap j) = .pair (p,nextRow j lt,Bottom.child i false,0)
       (p,nextRow j lt,Bottom.child i true,0) := by
   unfold form kind
-  rw [if_neg (fun e => e trivial),if_neg (fun e => lt.ne e.1),
+  rw [if_neg (fun e => e trivial),if_neg (fun e => Nat.ne_of_lt lt e.1),
     dif_neg (Nat.lt_irrefl _),dif_pos (show Bottom.cap j = Bottom.cap j ∧ j.val < 45 from ⟨rfl,lt⟩)]
   <;> rfl
 
