@@ -1,3 +1,5 @@
+import ReaderOwnerRootAt2752
+import SignLogA5DescriptorReach2752
 import SignLogRetainedLedger2752
 import SignLogA5IndexedSave2752
 
@@ -25,7 +27,8 @@ open Signer (OwnerMenu OwnerTip)
 open OwnerMatched (request)
 variable {p : Place} {oracle : Hash} {v a z : MachineState} {m n r : ℕ}
 
-def OwnerBorn (oracle : Hash) (p : Place) (h : Height) (A d : ℕ → ℕ)
+def OwnerBorn (oracle : Hash) (p : Place) (h : Height) (A : ℕ → ℕ)
+    (L : Finset (Cache.Slot h)) (now : MachineState) (d : ℕ → ℕ)
     (u : MachineState) (j i : ℕ) : Prop :=
   ∃ c : ℕ → ℕ, ∃ s : MachineState, i = c j ∧ d = bump c j 1 ∧
     Retains h A c d s u ∧
@@ -34,48 +37,73 @@ def OwnerBorn (oracle : Hash) (p : Place) (h : Height) (A d : ℕ → ℕ)
         HT3.Matched.Table s (c j) m ∧ TopHash.slot s = w (A j+32*i) ∧
         HT3.Matched.Record s v (oracle (request s)) m ∧ RowCopy v u (A j+32*i)) ∨
      (h.count ≤ j ∧ Layout h A c s ∧ AtTip h c s j ∧ OfferAt p s ∧
-      ∃ z v, OwnerMenu.Back oracle s z v h.tip (baseAt j) (A j) i ∧
-        OwnerTip.Done v u h.tip (baseAt j) (A j) i ∧
-        OwnerMenu.Result oracle s z u h.tip (baseAt j) (A j) i))
+      Cache.RootAt oracle L s u now h.tip (baseAt j) (A j) i))
 
-def Origins (oracle : Hash) (p : Place) (h : Height) (A c : ℕ → ℕ) (s : MachineState) :=
-  Ledger h A (OwnerBorn oracle p h A) c s
+structure Origins (x : Paid) (h : Height) (A c : ℕ → ℕ) (L : Finset (Cache.Slot h))
+    (s : MachineState) : Prop where
+  history : ∃ a, Cache.History x.h x.p a L s ∧ ∃ d w y u z b, Front x d w y u z a b
+  ledger : Ledger h A (OwnerBorn x.h x.p h A L s) c s
 
-theorem Origins.empty : Origins oracle p h A (fun _ => 0) s :=
-  Ledger.initial
+variable {x : Paid} {L M : Finset (Cache.Slot h)}
 
-theorem Origins.same (o : Origins oracle p h A c s) (l : Layout h A c s)
-    (e : Unchanged s t) : Origins oracle p h A c t :=
-  Ledger.move o (Retains.same l e)
+theorem Origins.empty {d₀ w₀ y z₀ b₀ : MachineState} {target : ℕ}
+    (front : Front x d₀ w₀ target y z₀ s b₀) : Origins x h A (fun _ => 0) ∅ s :=
+  ⟨⟨s,Cache.History.empty x.h x.p s,d₀,w₀,target,y,z₀,b₀,front⟩,Ledger.initial⟩
 
-theorem Origins.tip {L : Finset (Cache.Slot h)}
-    (o : Origins oracle p h A c s) (l : Layout h A c s)
+theorem Origins.remap (o : Origins x h A c L s) (g : Cache.Growth x.h x.p L M s t) :
+    Ledger h A (OwnerBorn x.h x.p h A M t) c s := by
+  intro k lo hi i lt
+  obtain ⟨d,u,⟨e,a,id',new,kept,branch⟩,prev⟩ := o.ledger k lo hi i lt
+  refine ⟨d,u,⟨e,a,id',new,kept,?_⟩,prev⟩
+  rcases branch with inner|⟨low,lay,cut,pos,root⟩
+  · exact .inl inner
+  exact .inr ⟨low,lay,cut,pos,root.move g.sub g.keep⟩
+
+theorem Origins.push (o : Origins x h A c L s) (g : Cache.Growth x.h x.p L M s t)
+    (next : Ledger h A (OwnerBorn x.h x.p h A M t) d t) : Origins x h A d M t := by
+  obtain ⟨a,old,front⟩ := o.history
+  exact ⟨⟨a,g.advance old,front⟩,next⟩
+
+theorem Origins.same (o : Origins x h A c L s) (l : Layout h A c s)
+    (e : Unchanged s t) (cp : KeptCopy s t) : Origins x h A c L t := by
+  have keep : Cache.Keep L s t := Cache.Keep.region L (fun z lo hi => e z (.inl ⟨lo,hi⟩))
+  have g : Cache.Growth x.h x.p L L s t := .stay cp keep.body
+  exact o.push g (Ledger.move (o.remap g) (Retains.same l e))
+
+theorem Origins.tip
+    (o : Origins x h A c L s) (l : Layout h A c s)
     (leaf : h.count ≤ j) (hi : j < 2*h.count) (cut : AtTip h c s j)
-    (pos : OfferAt p s) (out : Append.Extended oracle L s t u v h.tip (baseAt j) (A j) (c j)) :
-    Origins oracle p h A (bump c j 1) u := by
-  obtain ⟨z,y,back,done,result⟩ := out.history
+    (pos : OfferAt x.p s) (out : Append.BornExtended x.h x.p L M s t u v h.tip (baseAt j) (A j) (c j)) :
+    Origins x h A (bump c j 1) M u := by
+  obtain ⟨z,y,back,done,result,_⟩ := out.birth.root.history
   have := Stores.Owner.Heap.width h
   have entry := (cut.entry l leaf hi).1
   have keep := Retains.grow l (l.apart cut.space (by omega) hi cut.room entry result)
     (fun i lt => RowCopy.prior (Append.prior entry back done result i lt))
-  exact Ledger.insert o keep ⟨c,s,rfl,rfl,keep,.inr
-    ⟨leaf,l,cut,pos,z,y,back,done,result⟩⟩
+  have g := out.birth.toGrowth
+  apply o.push g
+  exact Ledger.insert (o.remap g) keep ⟨c,s,rfl,rfl,keep,.inr
+    ⟨leaf,l,cut,pos,out.birth.root⟩⟩
 
-theorem Origins.deep (o : Origins oracle p h A c s) (f : Fixed h p s)
+theorem Origins.deep (o : Origins x h A c L s) (f : Fixed h x.p s)
     (row : MatchedRow h A c a s j n k r) (draw : Drawn c j n)
     (write : ∃ m flag, HT3.Matched.Table s (c j) m ∧
-      WriteAt h A c j s u (oracle (request s)) m flag) :
-    Origins oracle p h A (bump c j 1) u := by
+      WriteAt h A c j s u (x.h (request s)) m flag) :
+    Origins x h A (bump c j 1) L u := by
   obtain ⟨m,flag,table,d⟩ := write
   have keep := Retains.grow d.layout (d.apart row.space)
     (fun _ lt => RowCopy.prior (d.prior lt))
   have := d.lo
   have := d.hi
   have pos := (d.layout.free d.ptr (by omega) (by omega) d.room).1
-  exact Ledger.insert o keep ⟨c,s,rfl,rfl,keep,.inl
+  have g : Cache.Growth x.h x.p L L s u := .stay d.copy (d.cache L).body
+  apply o.push g
+  exact Ledger.insert (o.remap g) keep ⟨c,s,rfl,rfl,keep,.inl
     ⟨d.lo,d.hi,f,a,n,k,r,m,u,row,draw,table,pos,d.out.record,
       ⟨rfl,rfl,rfl,fun _ _ => rfl⟩⟩⟩
 
+#print axioms Origins.remap
+#print axioms Origins.push
 #print axioms Origins.empty
 #print axioms Origins.same
 #print axioms Origins.tip

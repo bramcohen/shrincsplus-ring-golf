@@ -43,7 +43,7 @@ theorem OwnerView.memberTag (view : OwnerView x A c L s) (eq : h = height x.p)
   by_cases zero : m = 0
   · subst m
     rw [paidTip,← eq] at route
-    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,tag⟩ :=
+    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,tag,_⟩ :=
       view.origins.tipRead view.lane.layout (by omega) (by omega) mem
     rw [(ownerEnds _).1]
     exact tag

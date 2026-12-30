@@ -31,7 +31,7 @@ variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {x : Paid} {a b : MachineStat
   {B M : ℕ}
 
 structure Both (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) (s t : MachineState) : Prop where
-  origins : Origins x.h x.p h A c s
+  origins : Origins x h A c L s
   ok : Sound A c L s t
   ctx : Context h x.p s t
   dir : Directory A c s t

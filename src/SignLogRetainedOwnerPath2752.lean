@@ -73,7 +73,7 @@ theorem OwnerView.atPair (view : OwnerView x A c L s) (eq : h = height x.p)
     exact pair
 
 theorem OwnerView.tipSite (view : OwnerView x A c L s) (eq : h = height x.p) :
-    TipRead x.h x.p h s (h.count+x.rowIndex)
+    TipRead x.h x.p h L s (h.count+x.rowIndex)
       (chosen x.rowIndex 0 (observed (profile x.p) x.rowIndex s)) := by
   have slot := (view.atPair eq (Nat.zero_le _)).selected (Nat.zero_le _)
   have bound := (paidRange x (Nat.zero_le _)).2.1

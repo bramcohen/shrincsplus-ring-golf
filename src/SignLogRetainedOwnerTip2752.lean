@@ -42,8 +42,8 @@ theorem HalfRound {x : Word} (h : Half x) : (x.truncate 32).zeroExtend 64 = x :=
   rw [BitVec.truncate_eq_setWidth,BitVec.zeroExtend,BitVec.toNat_setWidth_of_le (by decide),
     BitVec.toNat_setWidth,Nat.mod_eq_of_lt (by omega)]
 
-def TipRead (oracle : Hash) (p : Place) (h : Height) (t : MachineState)
-    (j : ℕ) (x : Word) : Prop :=
+def TipRead (oracle : Hash) (p : Place) (h : Height) (L : Finset (Cache.Slot h))
+    (t : MachineState) (j : ℕ) (x : Word) : Prop :=
   ∃ s z v u a i, OwnerMenu.Entry s h.tip (baseAt j) a i ∧
     read s (baseAt j+40) = j-h.count ∧ OfferAt p s ∧
     OwnerMenu.Back oracle s z v h.tip (baseAt j) a i ∧
@@ -51,26 +51,29 @@ def TipRead (oracle : Hash) (p : Place) (h : Height) (t : MachineState)
     Lower.children t x = (Stores.Cached.ptr (args s (baseAt j) a i) s 0,
       Stores.Cached.ptr (args s (baseAt j) a i) s 1) ∧
     packCell t x = PathMerge.parent (reply oracle s z (baseAt j) a i) ∧
-    StoredTag (packCell t x) 256 (stamp t x)
+    StoredTag (packCell t x) 256 (stamp t x) ∧ Cache.RootQuery L s z t (baseAt j) a i
 
-theorem Origins.tipRead (o : Origins oracle p h A c t) (lay : Layout h A c t)
+variable {x : Paid} {L : Finset (Cache.Slot h)}
+
+theorem Origins.tipRead (o : Origins x h A c L t) (lay : Layout h A c t)
     (leaf : h.count ≤ j) (hi : j < 2*h.count) (atSlot : At A c j ptr) :
-    TipRead oracle p h t j ptr := by
+    TipRead x.h x.p h L t j ptr := by
   have := Stores.Owner.Heap.width h
   have lo : 1 ≤ j := by omega
   obtain ⟨i,lt,rfl⟩ := atSlot
   obtain ⟨al,_,_,max⟩ := lay.span lo hi lt
-  obtain ⟨d,u,born,after⟩ := o j lo hi i lt
+  obtain ⟨d,u,born,after⟩ := o.ledger j lo hi i lt
   obtain ⟨e,s,rfl,rfl,_,branch⟩ := born
-  rcases branch with inner|⟨_,old,cut,pos,z,v,back,done,result⟩
+  rcases branch with inner|⟨_,old,cut,pos,root⟩
   · exact False.elim (Nat.not_lt.mpr leaf inner.2.1)
+  obtain ⟨z,v,back,done,result,query⟩ := root.history
   have fresh : e j < bump e j 1 j := by rw [bump,if_pos rfl]; omega
   have copy := after.copy j lo hi _ fresh
   obtain ⟨entry,num⟩ := cut.entry old leaf hi
   let g := args s (baseAt j) (A j) (e j)
   have dest : g.dest = w (A j+32*e j) := rfl
   have packed : packCell t (w (A j+32*e j)) = packCell u g.dest := copy.packed
-  refine ⟨s,z,v,u,A j,e j,entry,num,pos,back,done,result,?_,?_,?_⟩
+  refine ⟨s,z,v,u,A j,e j,entry,num,pos,back,done,result,?_,?_,?_,query⟩
   · obtain ⟨l,r⟩ := halves u al max 16 (.inl rfl)
     have left := result.left
     have right := result.right

@@ -23,30 +23,30 @@ open Alias29.U2752.LogHeads.Scan (scratch)
 variable {x : Paid} {l r v y z : MachineState} {L : Finset (Cache.Slot h)}
   {q ptr : Word} {xs ys : List Word}
 
-theorem Origins.reach (o : Origins x.h x.p h A c l) (a : Evidence A c L l r ys)
-    (path : Reach x h c q l r ys s t xs) : Origins x.h x.p h A c s := by
+theorem Origins.reach (o : Origins x h A c L l) (a : Evidence A c L l r ys)
+    (path : Reach x h c q l r ys s t xs) : Origins x h A c L s := by
   induction path with
   | start => exact o
   | next before st scan left right gl gr ih =>
     obtain ⟨f,g⟩ := scan.out.off st.left.caller.scan.root
     have lay := (a.reach before).book.left
-    exact (ih.same lay (unchangedOff f)).same (lay.off f scan.frames.left) (unchangedAnswer left)
+    exact (ih.same lay (unchangedOff f) (copyOff f)).same (lay.off f scan.frames.left) (unchangedAnswer left) (copyAnswer left)
 
-theorem Origins.offer (o : Origins x.h x.p h A c s) (lay : Layout h A c s)
+theorem Origins.offer (o : Origins x h A c L s) (lay : Layout h A c s)
     (st : BucketState h c s t (ptr::xs) q)
     (scan : RootScan x.h x.p h c s t u v (ptr::xs) q) :
-    Origins x.h x.p h A c (atOffer h u) := by
+    Origins x h A c L (atOffer h u) := by
   obtain ⟨f,g⟩ := scan.out.off st.left.caller.scan.root
-  exact (o.same lay (unchangedOff f)).same (lay.off f scan.frames.left) (fun _ _ => rfl)
+  exact (o.same lay (unchangedOff f) (copyOff f)).same (lay.off f scan.frames.left) (fun _ _ => rfl) ⟨fun _ _ => rfl,fun _ _ _ => rfl⟩
 
-theorem Origins.advance (o : Origins x.h x.p h A c s) (lay : Layout h A c s)
+theorem Origins.advance (o : Origins x h A c L s) (lay : Layout h A c s)
     (st : BucketState h c s t [] q) (scan : RootScan x.h x.p h c s t u v [] q)
-    (moved : Moved h c u v y z) : Origins x.h x.p h A c y := by
+    (moved : Moved h c u v y z) : Origins x h A c L y := by
   obtain ⟨f,g⟩ := scan.out.off st.left.caller.scan.root
   have node : u.getReg .x4 = 0x101040 :=
     (scan.out.left.regs .x4 (by unfold scratch; decide)).trans st.left.caller.scan.root
-  exact (o.same lay (unchangedOff f)).same (lay.off f scan.frames.left)
-    (unchangedOff (advanced node moved.left).1)
+  exact (o.same lay (unchangedOff f) (copyOff f)).same (lay.off f scan.frames.left)
+    (unchangedOff (advanced node moved.left).1) (copyOff (advanced node moved.left).1)
 
 #print axioms Origins.reach
 #print axioms Origins.offer

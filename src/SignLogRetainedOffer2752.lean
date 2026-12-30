@@ -26,14 +26,14 @@ variable {x : Paid} {l r v y z : MachineState} {L : Finset (Cache.Slot h)}
 open Stores.Owner.LogRows (rootTag)
 
 structure OwnerView (x : Paid) (A c : ℕ → ℕ) (L : Finset (Cache.Slot h)) (s : MachineState) : Prop where
-  origins : Origins x.h x.p h A c s
+  origins : Origins x h A c L s
   lane : Live.Lane A c L s
   first : At A c 2 (s.getReg .x17)
   second : At A c 3 (s.getReg .x18)
   keys : rootTag (s.getMem (s.getReg .x17)) = rootTag (s.getMem (s.getReg .x18))
 
 theorem Evidence.view (live : Evidence A c L s t (ptr::xs))
-    (born : Origins x.h x.p h A c s) (st : BucketState h c s t (ptr::xs) q)
+    (born : Origins x h A c L s) (st : BucketState h c s t (ptr::xs) q)
     (scan : RootScan x.h x.p h c s t u v (ptr::xs) q) :
     OwnerView x A c L (atOffer h u) := by
   obtain ⟨f,g⟩ := scan.out.off st.left.caller.scan.root
@@ -62,7 +62,7 @@ theorem Evidence.view (live : Evidence A c L s t (ptr::xs))
     · rw [if_neg e,if_neg e,keep ptr (live.live ptr (by simp)),keep _ live.supplier]
       exact key
 
-theorem Origins.view (o : Origins x.h x.p h A c l) (a : Evidence A c L l r ys)
+theorem Origins.view (o : Origins x h A c L l) (a : Evidence A c L l r ys)
     (path : Reach x h c q l r ys s t (ptr::xs)) (st : BucketState h c s t (ptr::xs) q)
     (scan : RootScan x.h x.p h c s t u v (ptr::xs) q) :
     OwnerView x A c L (atOffer h u) :=

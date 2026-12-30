@@ -52,10 +52,10 @@ theorem IndexedPair.bucket {a b' e w y z : MachineState} {target B : ℕ}
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b' s t)
     (src : j = source 1 n) (sup : Supplied h (bump c j 1) s t 1 n)
     (rest : Resting h A (bump c j 1) s t 1)
-    (origins : Origins x.h x.p h A (bump c j 1) s)
+    (origins : Origins x h A (bump c j 1) L s)
     (left : Control x s) (right : Control x t) (more : Stores.OwnerOffer.count s ≠ 0)
     (empty : ∀ {i o}, Held a b' i o → Sound A (bump c j 1) L i o → Context h x.p i o →
-      Directory A (bump c j 1) i o → Origins x.h x.p h A (bump c j 1) i →
+      Directory A (bump c j 1) i o → Origins x h A (bump c j 1) L i →
       RootExit x h A (bump c j 1) i o → Update s i 1 0 →
       pairBudget x.h x.p i o (B+40*slots i+credit i) (B+40*slots i+credit o)) :
     pairBudget x.h x.p s t (B+33+40*slots s+credit s) (B+33+40*slots s+credit t) := by
@@ -65,7 +65,7 @@ theorem IndexedPair.bucket {a b' e w y z : MachineState} {target B : ℕ}
     pair.directory rest pair.twins more
   obtain ⟨xs,q,st,live⟩ := cut.start
   have path := bucketExit f launch init eq room (walk.held held) st live
-    (origins.same pair.sound.book.left (unchangedOff off)) cut.context cut.dir cut.rest
+    (origins.same pair.sound.book.left (unchangedOff off) (copyOff off)) cut.context cut.dir cut.rest
     cut.carry l.ready.row.small sup.draw (by
       intro i o keep ok ctx dir born exit leave
       exact empty keep ok ctx dir born exit (rootTrans enter leave))

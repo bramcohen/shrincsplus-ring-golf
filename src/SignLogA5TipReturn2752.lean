@@ -49,8 +49,8 @@ theorem tipReturn (f : Front x d w target y z a b) (held : Held a b s t)
   have next : Both x A (bump c j 1) K u v := by
     refine ⟨old.origins.tip old.ok.book.left leaf hi left la out,
       ⟨book,old.ok.fit.tip old.ok.book.left leaf hi left one⟩,
-      ⟨old.ctx.desc.tip old.ok.book walk leaf hi left right la lb out,old.ctx.data.move l.copy r.copy⟩,
-      old.dir.tip old.ctx.desc old.ok.book la walk leaf hi left right out,
+      ⟨old.ctx.desc.tip old.ok.book walk leaf hi left right la lb out.toExtended,old.ctx.data.move l.copy r.copy⟩,
+      old.dir.tip old.ctx.desc old.ok.book la walk leaf hi left right out.toExtended,
       headUpdate old.heads l.update,l.active,r.active,old.space.update l.update,
       old.other.update r.update,l.control,r.control,out.flag,?_⟩
     rw [walk.left.quiet.number]; exact old.more

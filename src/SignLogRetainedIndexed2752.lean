@@ -1,3 +1,4 @@
+import SignLogA5LinkCommit2752
 import SignLogRetainedOwner2752
 
 /-! See SignLogRetainedOwner2752.md. -/
@@ -48,12 +49,14 @@ theorem Pending.retains {reply : BitVec 256} (d : Pending h A c j s u reply)
   obtain ⟨al,_,_,lim⟩ := d.layout.span lo hi lt
   exact RowCopy.kept (d.prior space lo hi lt) al lim
 
-theorem Origins.indexed (o : Origins oracle p h A c s) (f : Fixed h p s)
+variable {x : Paid} {L : Finset (Cache.Slot h)}
+
+theorem Origins.indexed (o : Origins x h A c L s) (f : Fixed h x.p s)
     (root : TopSeek.word s (framePtr 1) 12 = Uniform2752.JoinLabel.divisor 128)
     (row : MatchedRow h A c a s j n k r) (draw : Drawn c j n)
-    (write : ∃ stage q val, Pending h A c j s stage (oracle (request s)) ∧
+    (write : ∃ stage q val, Pending h A c j s stage (x.h (request s)) ∧
       Terminal h A c stage j q ∧ Linked h stage u j q val) :
-    Origins oracle p h A (bump c j 1) u := by
+    Origins x h A (bump c j 1) L u := by
   obtain ⟨v,q,val,d,term,l⟩ := write
   have last := l.retains term
   have keep := (d.retains row.space).trans last
@@ -61,7 +64,11 @@ theorem Origins.indexed (o : Origins oracle p h A c s) (f : Fixed h p s)
   have size : 3 < h.count := by cases h <;> decide
   have table := d.layout.childTable d.ptr d.child d.room root
   have fresh : c j < bump c j 1 j := by rw [bump,if_pos rfl]; omega
-  exact Ledger.insert o keep ⟨c,s,rfl,rfl,keep,.inl
+  have lc : Cache.Keep L v u := Cache.Keep.region L (fun z _ lt => l.staticWords z (by omega))
+  have g : Cache.Growth x.h x.p L L s v := .stay d.copy (d.cache L).body
+  have next := g.trans (Cache.Growth.stay l.copy lc.body)
+  apply o.push next
+  exact Ledger.insert (o.remap next) keep ⟨c,s,rfl,rfl,keep,.inl
     ⟨by omega,by omega,f,a,n,k,r,128,v,row,draw,table,d.position.1,d.fields.1,
       last.copy j (by omega) (by omega) _ fresh⟩⟩
 

@@ -58,12 +58,14 @@ theorem InnerRead.ofWrite (row : MatchedRow h A c a s j n k r)
     rw [packed,copy.stamped al max,stampSlot v al max,← row.modKey f lo hi table]
     exact ⟨_,recordParent wr,eq⟩
 
-theorem Origins.inner (o : Origins oracle p h A c t) (lay : Layout h A c t)
+variable {x : Paid} {L : Finset (Cache.Slot h)}
+
+theorem Origins.inner (o : Origins x h A c L t) (lay : Layout h A c t)
     (lo : 1 ≤ j) (hi : j < h.count) (atSlot : At A c j ptr) :
-    InnerRead oracle p h t j ptr := by
+    InnerRead x.h x.p h t j ptr := by
   obtain ⟨i,lt,rfl⟩ := atSlot
   obtain ⟨al,_,_,max⟩ := lay.span lo (by omega) lt
-  obtain ⟨d,u,born,after⟩ := o j lo (by omega) i lt
+  obtain ⟨d,u,born,after⟩ := o.ledger j lo (by omega) i lt
   obtain ⟨e,s,rfl,rfl,keep,branch⟩ := born
   rcases branch with ⟨deep,_,f,a,n,k,r,m,v,row,draw,table,pos,wr,copy⟩|tip
   · have fresh : e j < bump e j 1 j := by rw [bump,if_pos rfl]; omega

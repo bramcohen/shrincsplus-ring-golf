@@ -1,3 +1,4 @@
+import ReaderOwnerAppend2752
 import SignLogA5LiveMove2752
 
 /-! See SignLogA5LiveRows2752.md. -/
@@ -99,7 +100,7 @@ theorem Book.tipRun (a : Book A c L s t) (q : Hash) (data : MenuData h s t)
     (la : OfferAt p s) (lb : OfferAt p t) (leaf : h.count ≤ j) (hi : j < 2*h.count)
     (left : AtTip h c s j) (right : AtTip h c t j) (twins : t.getReg .x26 = s.getReg .x26) :
     ∃ u v len M, OwnerWalk q p s t u v len ∧ Book A (bump c j 1) M u v ∧
-      Append.Extended q M s t u v h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j) ∧
+      Append.BornExtended q p L M s t u v h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j) ∧
       L ⊆ M ∧ len + Cache.credit M ≤ 264 + 7*c j + Cache.credit L := by
   obtain ⟨l,number⟩ := left.entry a.left leaf hi
   obtain ⟨r,number'⟩ := right.entry a.right leaf hi
@@ -112,11 +113,11 @@ theorem Book.tipRun (a : Book A c L s t) (q : Hash) (data : MenuData h s t)
     unfold OwnerMenu.args
     rw [number]
     exact small (by omega)
-  obtain ⟨u,v,len,M,one,two,out,sub,price⟩ := Append.run (o := o) q data a.cache la lb l r
+  obtain ⟨u,v,len,M,one,two,out,sub,price⟩ := Append.runBorn (o := o) q data a.cache la lb l r
     same own (a.tip leaf hi) left.active.pass right.active.pass twins
   obtain ⟨_,_,x,y,_⟩ := out.calls
   exact ⟨u,v,len,M,⟨(tipPreserves l x).1,(tipPreserves r y).1,⟨len,one.1,le_rfl⟩,
-    len,two,le_rfl⟩,a.appendTip leaf hi left right sub out,out,sub,price⟩
+    len,two,le_rfl⟩,a.appendTip leaf hi left right sub out.toExtended,out,sub,price⟩
 
 #print axioms Layout.ordered
 #print axioms Layout.apart
