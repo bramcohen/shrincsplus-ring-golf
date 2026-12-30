@@ -5451,6 +5451,7 @@ globs = [
   "SourceFeePrices2752",
   "SourceFeeTables2752",
   "SourceFixedPowers2752",
+  "SourceFlagOrder2752",
   "SourceFront2752",
   "SourceFused2752",
   "SourceFusedMove2752",
