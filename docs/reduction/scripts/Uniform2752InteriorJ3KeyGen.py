@@ -306,12 +306,40 @@ if __name__ == "__main__":
               "  rcases hk with " + " | ".join(["rfl"] * len(keys))]
         for (m, e) in keys:
             L.append("  · exact keyFast_keyAll _ _ _ _ _ _ _ _ _ _ _ %s.ok_%d_%d" % (part[m, e], m, e))
+        # decoded long totals from the part literals
+        import re as _re
+        words = {}
+        for p in parts:
+            txt = (repo / "src" / (p + ".lean")).read_text()
+            for mm, ee, body in _re.findall(r"def Wd_(\d+)_(\d+) : List \(List Nat\) := (\[.*\])", txt):
+                words[int(mm), int(ee)] = [[int(w, 16) if w.startswith("0x") else int(w) for w in _re.findall(r"0x[0-9a-f]+|\b0\b", row)]
+                                           for row in _re.findall(r"\[([^\[\]]*)\]", body)]
+        assert set(words) == set(keys)
+        NL = len(rates[q])
+        def dig(k, col, h, idx):
+            return (words[k][col][h] >> (64 * idx)) % 2 ** 64
+        Lt = [[[[sum(sum(dig(k, 7 * a + z, h, idx) for k in keys) for a in range(3) if f <= a) for z in range(7)]
+                for f in range(3)] for h in range(8)] for idx in range(NL)]
+        L += ["", "/-- `Lsum` of this load at `[idx][h][f][z]`. -/",
+              "def Ltab : List (List (List (List Nat))) := " + repr(Lt).replace(" ", ""), "",
+              "theorem Ltab_eq : ((List.range R.length).all fun idx => (List.range 8).all fun h => (List.range 3).all fun f =>",
+              "    (List.range 7).all fun z => Lsum (keysQ %d) Wd idx h f z == (((Ltab.getD idx []).getD h []).getD f []).getD z 0) = true := by" % q,
+              "  decide +kernel"]
         L += ["",
               "/-- The long sum of load %d at a sampled rate `R[idx]`. -/" % q,
               "theorem long (caps : List Nat) (hcaps : caps.getD 0 0 = %d) (col : Nat) (hcol : col < 21) (h : Nat)" % caps0,
               "    (hh : h < CUT + 1) (idx : Nat) (hidx : idx < R.length) :",
               "    mainH %d (R.getD idx 0) caps h col ≤ UC * ((keysQ %d).map fun k => digit (Wd k.1 k.2) col h idx).sum :=" % (q, q),
               "  mainH_le %d menu R (by decide) caps Wd (hok caps hcaps) col hcol h hh idx hidx" % q, "",
+              "/-- The first inequality of InteriorLongSum2752 with the literal total. -/",
+              "theorem longL (caps : List Nat) (hcaps : caps.getD 0 0 = %d) (h : Nat) (hh : h < CUT + 1) (idx : Nat)" % caps0,
+              "    (hidx : idx < R.length) (f : Nat) (hf : f < 3) (z : Nat) (hz : z < 7) :",
+              "    ((List.range 3).map fun a => if f ≤ a then mainH %d (R.getD idx 0) caps h (7 * a + z) else 0).sum ≤" % q,
+              "      UC * (((Ltab.getD idx []).getD h []).getD f []).getD z 0 := by",
+              "  have e := Ltab_eq",
+              "  simp only [List.all_eq_true, List.mem_range, beq_iff_eq] at e",
+              "  rw [← e idx hidx h (by unfold CUT at hh; omega) f hf z hz]",
+              "  exact mainH_cols_le %d menu R (by decide) caps Wd (hok caps hcaps) h hh idx hidx f z hz" % q, "",
               "end " + name, ""]
         (repo / "src" / (name + ".lean")).write_text("\n".join(L))
         print(name)

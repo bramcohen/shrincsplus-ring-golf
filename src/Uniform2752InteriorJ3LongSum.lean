@@ -166,4 +166,28 @@ theorem mainH_le (q : Nat) (menu R : List Nat) (hR : ∀ r ∈ R, r < 61) (caps 
   exact keyAll_spec 2000 232 (by decide) (by decide) menu R hR q caps k.1 k.2 hm he (glOf k.1 k.2)
     (glOf_eq _ _ hm he) (Wd k.1 k.2) (hok k hk) col hcol h hh idx hidx
 
+/-- The decoded long total `L` of InteriorLongSum2752 at `(h, f, z)` and rate index
+`idx`: the digits of the columns `7a + z` with `f ≤ a ≤ 2`, over the keys. -/
+def Lsum (keys : List (Nat × Nat)) (Wd : Nat → Nat → List (List Nat)) (idx h f z : Nat) : Nat :=
+  ((List.range 3).map fun a => if f ≤ a then (keys.map fun k => digit (Wd k.1 k.2) (7 * a + z) h idx).sum else 0).sum
+
+/-- The first inequality of InteriorLongSum2752 over the columns of `(f, z)`. -/
+theorem mainH_cols_le (q : Nat) (menu R : List Nat) (hR : ∀ r ∈ R, r < 61) (caps : List Nat)
+    (Wd : Nat → Nat → List (List Nat))
+    (hok : ∀ k ∈ keysQ q, keyAll 2000 232 menu R q (caps.getD 0 0) k.1 k.2 (glOf k.1 k.2)
+      (fun i => keyRows (binsD i) k.1 k.2) (Wd k.1 k.2) = true)
+    (h : Nat) (hh : h < CUT + 1) (idx : Nat) (hidx : idx < R.length) (f z : Nat) (hz : z < 7) :
+    ((List.range 3).map fun a => if f ≤ a then mainH q (R.getD idx 0) caps h (7 * a + z) else 0).sum ≤
+      UC * Lsum (keysQ q) Wd idx h f z := by
+  unfold Lsum
+  rw [← sum_mul_left]
+  apply sum_map_le
+  intro a ha
+  have ha3 := List.mem_range.mp ha
+  by_cases hf : f ≤ a
+  · rw [if_pos hf, if_pos hf]
+    exact mainH_le q menu R hR caps Wd hok (7 * a + z) (by omega) h hh idx hidx
+  · rw [if_neg hf, if_neg hf]
+    exact Nat.zero_le _
+
 end Uniform2752InteriorJ3

@@ -58,10 +58,27 @@ theorem hok (caps : List Nat) (hcaps : caps.getD 0 0 = 56) : ∀ k ∈ keysQ 5,
   · exact keyFast_keyAll _ _ _ _ _ _ _ _ _ _ _ Uniform2752InteriorJ3Key5p0.ok_5_1
   · exact keyFast_keyAll _ _ _ _ _ _ _ _ _ _ _ Uniform2752InteriorJ3Key5p0.ok_5_2
 
+/-- `Lsum` of this load at `[idx][h][f][z]`. -/
+def Ltab : List (List (List (List Nat))) := [[[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]]]]
+
+theorem Ltab_eq : ((List.range R.length).all fun idx => (List.range 8).all fun h => (List.range 3).all fun f =>
+    (List.range 7).all fun z => Lsum (keysQ 5) Wd idx h f z == (((Ltab.getD idx []).getD h []).getD f []).getD z 0) = true := by
+  decide +kernel
+
 /-- The long sum of load 5 at a sampled rate `R[idx]`. -/
 theorem long (caps : List Nat) (hcaps : caps.getD 0 0 = 56) (col : Nat) (hcol : col < 21) (h : Nat)
     (hh : h < CUT + 1) (idx : Nat) (hidx : idx < R.length) :
     mainH 5 (R.getD idx 0) caps h col ≤ UC * ((keysQ 5).map fun k => digit (Wd k.1 k.2) col h idx).sum :=
   mainH_le 5 menu R (by decide) caps Wd (hok caps hcaps) col hcol h hh idx hidx
+
+/-- The first inequality of InteriorLongSum2752 with the literal total. -/
+theorem longL (caps : List Nat) (hcaps : caps.getD 0 0 = 56) (h : Nat) (hh : h < CUT + 1) (idx : Nat)
+    (hidx : idx < R.length) (f : Nat) (hf : f < 3) (z : Nat) (hz : z < 7) :
+    ((List.range 3).map fun a => if f ≤ a then mainH 5 (R.getD idx 0) caps h (7 * a + z) else 0).sum ≤
+      UC * (((Ltab.getD idx []).getD h []).getD f []).getD z 0 := by
+  have e := Ltab_eq
+  simp only [List.all_eq_true, List.mem_range, beq_iff_eq] at e
+  rw [← e idx hidx h (by unfold CUT at hh; omega) f hf z hz]
+  exact mainH_cols_le 5 menu R (by decide) caps Wd (hok caps hcaps) h hh idx hidx f z hz
 
 end Uniform2752InteriorJ3Load5

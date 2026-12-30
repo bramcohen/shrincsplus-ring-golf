@@ -64,10 +64,27 @@ theorem hok (caps : List Nat) (hcaps : caps.getD 0 0 = 65) : ∀ k ∈ keysQ 6,
   · exact keyFast_keyAll _ _ _ _ _ _ _ _ _ _ _ Uniform2752InteriorJ3Key6p0.ok_6_1
   · exact keyFast_keyAll _ _ _ _ _ _ _ _ _ _ _ Uniform2752InteriorJ3Key6p0.ok_6_2
 
+/-- `Lsum` of this load at `[idx][h][f][z]`. -/
+def Ltab : List (List (List (List Nat))) := [[[[81522524160,929561149440,620161597440,291687137280,271525478400,351474647040,358676398080],[38717521920,0,484366417920,179508510720,119704780800,161909637120,132843110400],[5109350400,0,0,32813383680,14598144000,15084748800,0]],[[1747000442881,6249822913773,3617848045884,1243353869392,1436710029785,2015593191582,2227637471706],[789905571841,0,2693850411324,734008405072,622011943385,822138149022,782713178586],[65111465354,0,0,63203101145,46742134154,37421780677,8843106462]],[[3877457633282,8788931559037,4908704429414,1502523400970,1567584046354,2108524318843,2300167572755],[1582584167189,0,3349428944072,774609097166,636428330415,805027967729,796426795991],[55076681014,0,0,20941450271,14247227077,11168515939,4421553231]],[[3138248778762,4735244011777,2580505669141,658498773406,506077020870,657240771536,671482190141],[1117324421293,0,1548875755707,302590779927,201358760609,243424755342,229190819272],[981113883,0,0,850298699,0,0,0]],[[902257452615,901930414654,462472410239,50969956326,18267406100,13421014986,2943341648],[279828595470,0,231481483590,25484978163,9133703050,6710507493,1471670824],[0,0,0,0,0,0,0]],[[23456588103,23456588103,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]],[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]]]]
+
+theorem Ltab_eq : ((List.range R.length).all fun idx => (List.range 8).all fun h => (List.range 3).all fun f =>
+    (List.range 7).all fun z => Lsum (keysQ 6) Wd idx h f z == (((Ltab.getD idx []).getD h []).getD f []).getD z 0) = true := by
+  decide +kernel
+
 /-- The long sum of load 6 at a sampled rate `R[idx]`. -/
 theorem long (caps : List Nat) (hcaps : caps.getD 0 0 = 65) (col : Nat) (hcol : col < 21) (h : Nat)
     (hh : h < CUT + 1) (idx : Nat) (hidx : idx < R.length) :
     mainH 6 (R.getD idx 0) caps h col ≤ UC * ((keysQ 6).map fun k => digit (Wd k.1 k.2) col h idx).sum :=
   mainH_le 6 menu R (by decide) caps Wd (hok caps hcaps) col hcol h hh idx hidx
+
+/-- The first inequality of InteriorLongSum2752 with the literal total. -/
+theorem longL (caps : List Nat) (hcaps : caps.getD 0 0 = 65) (h : Nat) (hh : h < CUT + 1) (idx : Nat)
+    (hidx : idx < R.length) (f : Nat) (hf : f < 3) (z : Nat) (hz : z < 7) :
+    ((List.range 3).map fun a => if f ≤ a then mainH 6 (R.getD idx 0) caps h (7 * a + z) else 0).sum ≤
+      UC * (((Ltab.getD idx []).getD h []).getD f []).getD z 0 := by
+  have e := Ltab_eq
+  simp only [List.all_eq_true, List.mem_range, beq_iff_eq] at e
+  rw [← e idx hidx h (by unfold CUT at hh; omega) f hf z hz]
+  exact mainH_cols_le 6 menu R (by decide) caps Wd (hok caps hcaps) h hh idx hidx f z hz
 
 end Uniform2752InteriorJ3Load6
