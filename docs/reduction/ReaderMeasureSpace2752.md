@@ -470,3 +470,7 @@ the contents.
 
 ReaderMeasureRoutes2752 realizes Copies from matching the actual
 free set and preserving that matching under its own writes.
+
+ReaderMeasureReadback2752 proves raw, key, matched physical
+answer and untouched source identities for this projection.
+Its rows theorem supplies the local premise of joint.
