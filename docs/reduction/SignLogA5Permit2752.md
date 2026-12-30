@@ -76,3 +76,29 @@ Canon.good_of_split at e + (b-e). No bound on calls beyond b or
 hypothesis about endpoint t is needed. In the reverse direction
 permissions up to e alone cannot certify a longer run unless its
 suffix is also controlled. This is why goodFinish retains Endpoint.
+
+## Exact per-instruction criterion
+
+For a proof by control-flow invariants it suffices to inspect hash
+instructions at reached states. Define Issues C u as the conjunction
+of ¬ C u, fetch image u = some (.base .ECALL), u.getReg .x5 = 0 and
+hashArgumentsValid u = true. The endpoint is unnecessary here.
+
+```lean
+theorem goodAtIff (path : Prefix image h C s t e) :
+    good h C a s t e ↔
+      ∀ i < e, Issues C (Canon.E image C h s i) →
+        permitted a (hashInput (Canon.E image C h s i))
+```
+
+At a single step use Canon.cases_of. Stuck and ordinary cases
+have empty lists. In the issuing case the one-step list is exactly
+the input followed by the empty list. In particular Issues at an
+early cut would be too strong without the negative cut premise.
+For necessity split e as i + (1 + (e-i-1)) and project the first
+step of the suffix by good_of_split twice. For sufficiency induct
+on e, dropping the final index to apply the induction hypothesis,
+then append the single step from E s (e-1) by good_split. This
+works even after repeated visits to an identical PC. Use goodIff
+only at the outermost boundary so no intermediate Prefix proofs
+are required.
