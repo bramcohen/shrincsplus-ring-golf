@@ -390,3 +390,19 @@ only observation still needed for PriorData.observe is for an actual
 new E u away from the middle marker. In the old direction identification
 of the observed test with an old E u suffices. No classification of
 new seed events by an oracle computation is required.
+
+## Active writer interface
+
+The retained machine proof uses the actual initial ScanB and a bank
+invariant. Quantifying over arbitrary Ready witnesses in Prepared
+loses both data. Use the pointwise consequence of the writer at
+the actual earlier sign instead. Its type for each mark q is
+
+    ∀ u < (h q).stop, w.Agree u → w.Active u →
+      IsSign w.p w.tree w.x u → w.Agree (u+1).
+
+Supply activity from priorActive before invoking the writer. A
+banked proof need only apply replyB to the real successful signature,
+then sign_step and trialNext. The original trialWriter still gives
+the same conclusion whenever the stronger Prepared proof is available.
+All other fields of ServiceInputs and both counting steps are unchanged.
