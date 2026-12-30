@@ -224,12 +224,12 @@ theorem Window.partners (c : Window im base)
     {j : Nat} (choosePair : Matched im base j) (pc : s.pc = loc base 39)
     (frame : Span (s.getReg .x4) 64) (n : Nat) (space : Span (s.getReg .x16) (32*n))
     (endOfRow : (s.getReg .x22).toNat = (s.getReg .x16).toNat + 32*n) :
-    ∃ t k, Steps im s k k t ∧ k ≤ 4*n+5 ∧
-      ((Skipped s n ∧ t.pc = base ∧ Write s t (incWord s)) ∨
+    ∃ t k, Steps im s k k t ∧
+      ((Skipped s n ∧ t.pc = base ∧ Write s t (incWord s) ∧ k = 4*n+5) ∨
        ∃ i < n, Skipped s i ∧ s.getReg .x21 = label s (slot s i) ∧ t.pc = loc base j ∧
          Write s t (replaceWord32 (s.getMem (stateAddr s)) 1 ((slot s i + 32).truncate 32)) ∧
          t.getReg .x17 = (if s.getReg .x14 != 0 then slot s i else s.getReg .x20) ∧
-         t.getReg .x18 = (if s.getReg .x14 != 0 then s.getReg .x20 else slot s i)) := by
+         t.getReg .x18 = (if s.getReg .x14 != 0 then s.getReg .x20 else slot s i) ∧ k = 4*i+9) := by
   obtain ⟨align, bound⟩ := space
   unfold MEMORY_BYTES at bound
   have addr (i : Nat) (hi : i ≤ n) : (slot s i).toNat = (s.getReg .x16).toNat + 32*i := by
@@ -244,12 +244,12 @@ theorem Window.partners (c : Window im base)
     have prev : Skipped s i := fun j hj =>
       ⟨present j (lt_trans hj hi), fun eq => Nat.find_min someHit hj ⟨lt_trans hj hi,eq⟩⟩
     obtain ⟨t, run, here, write, left, right⟩ := c.found choosePair pc frame prev (present i hi) hit
-    exact ⟨t, _, run, by unfold i; omega, .inr ⟨i,hi,prev,hit,here,write,left,right⟩⟩
+    exact ⟨t, _, run, .inr ⟨i,hi,prev,hit,here,write,left,right,rfl⟩⟩
   · have prev : Skipped s n := fun j hj => ⟨present j hj, fun eq => someHit ⟨j,hj,eq⟩⟩
     have stop : (slot s n).ult (s.getReg .x22) = false := by
       simp [BitVec.ult, addr n le_rfl, endOfRow]
     obtain ⟨t, run, here, write, _⟩ := c.exhausted_range pc frame prev stop
-    exact ⟨t, _, run, le_rfl, .inl ⟨prev,here,write⟩⟩
+    exact ⟨t, _, run, .inl ⟨prev,here,write,rfl⟩⟩
 
 
 end Alias29.U2752.LogHeap.Seek

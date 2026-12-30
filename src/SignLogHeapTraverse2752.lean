@@ -2,6 +2,7 @@ import SignLogHeapRank2752
 import SignLogHeapRuleChildMiss2752
 import SignLogHeapRootMatchCost2752
 import SignLogHeapRuleChildRun2752
+import SignLogHeapSeekRegs2752
 
 /-!
 The run of one search, assembled from the phase rules (cost plan H8, instantiation of
@@ -13,7 +14,8 @@ machine realization `PhaseReal`:
 * `seek`: `AtSeek` (seek word 0).
 * `tip`, `row`: `Here` (`Realizes`, the active bounds, x4 the active frame) at seek word 65 or
   24 and the branch taken (`seekCase l H = .tip` or `.row`): the `tip` and `row` outcomes of
-  `SeekEnd` with the bounds of `AtSeek`.
+  `SeekEnd` with the bounds of `AtSeek`. A row also carries the join registers `RowRegs`
+  (drawn and partner child, STEP, side bit, CUR) of `seek_rule_regs`.
 * `matched li ri`: `MatchAt` (matched word).
 * `resume n`: `AtResume` (seek word 18).
 * `stopped`: `Realizes` at `LogHeads.missPC l`, or `Offer H s` (the root offer, a parameter).
@@ -102,7 +104,7 @@ def PhaseReal (l : Layer) (I : Inputs) (Offer : Heap → MachineState → Prop) 
   match c.phase with
   | .seek => AtSeek l I c.H s
   | .tip => Here l I c.H s ∧ s.pc = loc (seekPC l) 65 ∧ seekCase l c.H = .tip
-  | .row => Here l I c.H s ∧ s.pc = loc (seekPC l) 24 ∧ seekCase l c.H = .row
+  | .row => Here l I c.H s ∧ s.pc = loc (seekPC l) 24 ∧ seekCase l c.H = .row ∧ RowRegs c.H s
   | .matched li ri => MatchAt l I c.H s li ri
   | .resume n => AtResume l I c.H s n
   | .stopped => (Realizes l I c.H s ∧ s.pc = LogHeads.missPC l) ∨ Offer c.H s
@@ -138,13 +140,13 @@ variable {h : Hash} {Offer : Heap → MachineState → Prop} {Inv : Heap → Led
 
 theorem seek_step (at0 : AtSeek l I H s) (inv : Inv H L) (R : Rules l I h Offer Inv) :
     Step l I h Offer Inv ⟨H,.seek,L⟩ s := by
-  obtain ⟨t,pl,fin⟩ := seek_rule at0
+  obtain ⟨t,pl,fin,rr⟩ := seek_rule_regs at0
   obtain ⟨pre,trace⟩ := pl.quiet.sound h
   have le := seekSteps_le l H
   have hs : seekSteps l H + L.steps ≤ (L.add head).steps := by
     rw [Ledger.steps_add]; simp only [head,Ledger.steps,fixedCost]; omega
   have act := at0.active
-  generalize hc : seekCase l H = cs at fin
+  generalize hc : seekCase l H = cs at fin rr
   cases cs with
   | full =>
     exact ⟨⟨H,.stopped,L.add head⟩,t,_,[],lex3_snd rfl (by simp [rank,weight]),
@@ -154,7 +156,7 @@ theorem seek_step (at0 : AtSeek l I H s) (inv : Inv H L) (R : Rules l I h Offer 
       ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc⟩,R.seekInv H L inv⟩,pre,trace,hs⟩
   | row =>
     exact ⟨⟨H,.row,L.add head⟩,t,_,[],lex3_snd rfl (by simp [rank,weight]),
-      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc⟩,R.seekInv H L inv⟩,pre,trace,hs⟩
+      ⟨⟨⟨fin.1,act,fin.2.2⟩,fin.2.1,hc,rr rfl⟩,R.seekInv H L inv⟩,pre,trace,hs⟩
   | descend =>
     refine ⟨⟨H.descend,.seek,L.add head⟩,t,_,[],?_,⟨fin,R.descendInv H L inv⟩,pre,trace,hs⟩
     exact lex3_thd (remaining_descend (l := l) (H := H)) rfl (descend_active act.1 act.2)

@@ -14,7 +14,8 @@ matched word (cost plan H4, machine side).
   `n` partner slots in range) a `Plain` run of at most `4n + 18` steps ends in `RowOut`. Either no
   partner label equals the drawn label, and the run is back at the seek word with STEP advanced
   and CUR cleared (`incWord`). Or `i < n` is the first equal partner, and the run is at the
-  matched word with CUR saved past it and x17/x18 ordered by the side bit. Only the state
+  matched word with CUR saved past it and x17/x18 ordered by the side bit. The step count is
+  exact per outcome: `4n + 18` for the advance, `4i + 22` for a hit at `i`. Only the state
   doubleword of the frame is written.
 
 No hypotheses beyond each lemma's own.
@@ -104,19 +105,19 @@ def skipLabels (s : MachineState) (n : ℕ) : Prop :=
   ∀ i < n, TopSeek.label s (current s) ≠ TopSeek.label s (slot s i)
 
 /-- The end of a row. -/
-def RowOut (l : Layer) (s t : MachineState) (n : ℕ) : Prop :=
+def RowOut (l : Layer) (s t : MachineState) (n k : ℕ) : Prop :=
   RegsPreserved (.x1 :: TopSeek.scratch) s t ∧ t.getReg .x4 = s.getReg .x4 ∧
   (∀ a, a ≠ stateAddr s → t.getMem a = s.getMem a) ∧
-  ((skipLabels s n ∧ t.pc = seekPC l ∧ t.getMem (stateAddr s) = incWord s) ∨
+  ((skipLabels s n ∧ t.pc = seekPC l ∧ t.getMem (stateAddr s) = incWord s ∧ k = 4 * n + 18) ∨
    ∃ i < n, skipLabels s i ∧ TopSeek.label s (current s) = TopSeek.label s (slot s i) ∧
      t.pc = loc (seekPC l) (LowerSeek.matchedIndex (seekPC l)) ∧
      t.getMem (stateAddr s) =
        replaceWord32 (s.getMem (stateAddr s)) 1 ((slot s i + 32).truncate 32) ∧
      t.getReg .x17 = (if s.getReg .x14 != 0 then slot s i else current s) ∧
-     t.getReg .x18 = (if s.getReg .x14 != 0 then current s else slot s i))
+     t.getReg .x18 = (if s.getReg .x14 != 0 then current s else slot s i) ∧ k = 4 * i + 22)
 
 theorem row_plain (d : RowIn l s n) :
-    ∃ t k, Plain l s t k ∧ k ≤ 4 * n + 18 ∧ RowOut l s t n := by
+    ∃ t k, Plain l s t k ∧ k ≤ 4 * n + 18 ∧ RowOut l s t n k := by
   obtain ⟨v,run1,pc1,r⟩ := (LogHeap.Seek.shared l).range d.pc d.partner d.drawn
   have bt : TopSeek.batch s = false := by simp [TopSeek.batch,d.lazy]
   have rc : rowCost s = 9 := by simp [rowCost,bt]
@@ -167,7 +168,7 @@ theorem row_plain (d : RowIn l s n) :
     rw [v20]
     simp only [MachineState.getWord32,LogHeads.scanning,MachineState.setPC,MachineState.setReg,r.mem]
     rfl
-  obtain ⟨t,k,run4,hk,out⟩ := (LogHeap.Seek.shared l).partners (block_matched l) upc
+  obtain ⟨t,k,run4,out⟩ := (LogHeap.Seek.shared l).partners (block_matched l) upc
     (by rw [u4]; exact d.frame) n (by rw [u16]; exact d.space) (by rw [u22,u16]; exact d.last)
   have p4 := seek_plain run4
   have conv (w : Word) (W : Write u t w) :
@@ -181,13 +182,14 @@ theorem row_plain (d : RowIn l s n) :
     intro i hi
     rw [← key,← lab,← slt]
     exact (no i hi).2
-  refine ⟨t,9 + 1 + (3 + k),p12.trans (p3.trans p4),by omega,?_⟩
-  rcases out with ⟨no,tpc,W⟩ | ⟨i,hi,no,eq,tpc,W,x17,x18⟩
+  refine ⟨t,9 + 1 + (3 + k),p12.trans (p3.trans p4),?_,?_⟩
+  · rcases out with ⟨_,_,_,e⟩ | ⟨i,hi,_,_,_,_,_,_,e⟩ <;> omega
+  rcases out with ⟨no,tpc,W,hk⟩ | ⟨i,hi,no,eq,tpc,W,x17,x18,hk⟩
   · obtain ⟨a1,a2,a3,a4⟩ := conv _ W
-    refine ⟨a1,a2,a3,.inl ⟨skp no,tpc,?_⟩⟩
+    refine ⟨a1,a2,a3,.inl ⟨skp no,tpc,?_,by omega⟩⟩
     rw [a4,incWord,incWord,stateAddr,stateAddr,u4,u13,MachineState.getMem,MachineState.getMem,umem]
   · obtain ⟨a1,a2,a3,a4⟩ := conv _ W
-    refine ⟨a1,a2,a3,.inr ⟨i,hi,skp no,?_,tpc,?_,?_,?_⟩⟩
+    refine ⟨a1,a2,a3,.inr ⟨i,hi,skp no,?_,tpc,?_,?_,?_,by omega⟩⟩
     · rw [← key,eq,lab,slt]
     · rw [a4,stateAddr,stateAddr,u4,slt,MachineState.getMem,MachineState.getMem,umem]
     · rw [x17,u14,u20,slt]
