@@ -9823,6 +9823,7 @@ globs = [
   "Uniform2752NonceCellRow",
   "Uniform2752NonceClassify",
   "Uniform2752NonceClip",
+  "Uniform2752NonceColumnMenu",
   "Uniform2752NonceCompare",
   "Uniform2752NonceCounted",
   "Uniform2752NonceDiagonal",
