@@ -11,7 +11,7 @@ namespace Refresh
 variable {I J L X : Type}
 
 def refill (g : I → L) (a : L → X) (v : I → X) : L → X :=
-  fun l => if h : ∃ i, g i = l then v h.choose else a l
+  fun l => @dite X (∃ i, g i = l) (Classical.propDecidable _) (fun h => v h.choose) (fun _ => a l)
 
 theorem reread (g : I → L) (inj : Function.Injective g) (a : L → X) (v : I → X) :
     refill g a v ∘ g = v := by
@@ -30,6 +30,7 @@ theorem project_avg [Fintype I] [DecidableEq I] [Fintype L] [DecidableEq L]
     · funext l
       change refill g (refill g a v) (a ∘ g) l = a l
       unfold refill
+      let : Decidable (∃ i, g i = l) := Classical.propDecidable _
       split
       · next h => exact congrArg a h.choose_spec
       · rfl

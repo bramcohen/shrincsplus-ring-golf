@@ -49,8 +49,8 @@ open Uniform2752InteriorBandTariff
 
 theorem paid_clear {xs : List Arc} {ys : List Marker} {j q : ℕ}
     {w : Path} {p : Tapes (Fin q)} {l : Fin q}
-    (e : Enumerated xs) (pos : ∀ a ∈ ys, inside a) (r : Contacts.Sieve.Small.Pick xs ys)
-    (mark : (frame w j).marker p (j+1) (age xs ys r) (coordX xs ys r) l)
+    (e : Enumerated xs) (pos : ∀ a ∈ ys, Contacts.Sieve.Small.inside a) (r : Contacts.Sieve.Small.Pick xs ys)
+    (mark : (BoundaryFrame.frame w j).marker p (j+1) (age xs ys r) (coordX xs ys r) l)
     (M : Fin 11 → Miss) (exit : Bool) (T : ℕ → Terms) :
     let S := paidDates j M (selectedChange w j xs exit)
     ∀ m ∈ plans w S j T,
@@ -139,8 +139,8 @@ theorem route_fiber (P : Plan q) (k : Fin 3) (e j : ℕ) (b : Bool) (t : Timelin
     (K : Consts) (hu : 0 < K.weight)
     (check : ∀ s, s < 36 → j < s →
       Sieve.Later.Words.complete K q ((Wave.coverage q z u d).getD s 0) = true) :
-    avg (fun r => fiber (unpackTicket k) (Event.owner k r) S (fun a => fee P k e j b t a r)) ≤
-      avg (fun r => fiber (unpackTicket k) (Event.owner k r) S
+    avg (fun r => Start.fiber (unpackTicket k) (Event.owner k r) S (fun a => fee P k e j b t a r)) ≤
+      avg (fun r => Start.fiber (unpackTicket k) (Event.owner k r) S
         (routeSchedule exit P k j b t K (termList K q z u d) r)) := by
   refine (fiber_bound P k e j b t S).trans ?_
   refine fiber_order (unpackTicket k) (Event.owner k) S

@@ -116,7 +116,7 @@ theorem avg_gate {X I : Type} [Fintype X] [Fintype I] (ok : X → Prop) [Decidab
 
 theorem schedule_quote (P : Plan q) (k : Fin 3) (j : ℕ) (b : Bool) (t : Timeline)
     (r : Ticket) (S : Finset (Fin q)) (K : Consts) (T : ℕ → Terms) (hj : j < 36) :
-    fiber (unpackTicket k) (Event.owner k r) S (scheduledSum P k j b t K T r) /
+    Start.fiber (unpackTicket k) (Event.owner k r) S (scheduledSum P k j b t K T r) /
         ((Event.width k ^ q : ℕ) : ℚ) ≤
       ∑ M, planQuote P k j b t r M S K T := by
   have h := fiber_average (unpackTicket k) (Event.owner k r) S (scheduledSum P k j b t K T r)

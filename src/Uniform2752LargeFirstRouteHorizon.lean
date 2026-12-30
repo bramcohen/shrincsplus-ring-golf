@@ -22,9 +22,9 @@ theorem route_before (f : FrameOf) {p p' : Tapes (Fin q)}
     (hj : j < 36) (h : ∀ l i, i ≤ 44 → p.pos l i = p'.pos l i)
     (xs : List Arc) (n c : ℕ) :
     routePrice f p (j+1) xs n c = routePrice f p' (j+1) xs n c := by
-  have occ : occupied f p (j+1) = occupied f p' (j+1) := by
+  have occ : Contacts.Sieve.Small.occupied f p (j+1) = Contacts.Sieve.Small.occupied f p' (j+1) := by
     ext x
-    simp only [occupied,mem_filter,mem_univ,true_and]
+    simp only [Contacts.Sieve.Small.occupied,mem_filter,mem_univ,true_and]
     exact exists_congr fun l => Iff.of_eq (marker_before f hj h _ (by omega) _ l)
   have cost : markerPrice f p (j+1) xs = markerPrice f p' (j+1) xs := by
     funext ys
@@ -63,13 +63,13 @@ theorem counts_before (k : Fin 3) (a : Bucket q) (r : Ticket) (t : Timeline)
   apply forall_congr'
   intro z
   have same (i : ℕ) (hi : i ≤ 4) :
-      sameSite p (Event.path k r) z i = active k a r z i := by
+      sameSite p (Event.path k r) z i = SweepMatrix.active k a r z i := by
     ext l
-    have mem : l ∈ active k a r z i ↔
+    have mem : l ∈ SweepMatrix.active k a r z i ↔
         (Event.path k (a l)).site (4*z.val+i) = (Event.path k r).site (4*z.val+i) :=
       mem_filter.trans (and_iff_right (mem_univ _))
     rw [mem,sameSite,mem_filter,and_iff_right (mem_univ _),h l _ (by omega)]
-  have hs : freshSet (sameSite p (Event.path k r) z) = freshSet (active k a r z) := by
+  have hs : freshSet (sameSite p (Event.path k r) z) = freshSet (SweepMatrix.active k a r z) := by
     unfold freshSet
     apply biUnion_congr rfl
     intro i hi

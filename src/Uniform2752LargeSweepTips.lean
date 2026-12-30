@@ -129,11 +129,10 @@ theorem last_marker {H : Type} (p : Tapes H) (w : Path) (y : Site)
     ∃ x, retainedTip (w.dir 43) 0 x ∧ ∃ h, (p.pos h 45).val = markerSite w 43 0 x := by
   let b := !(w.dir 43)
   refine ⟨b.toNat,⟨by cases b <;> decide,fun _ => rfl⟩,?_⟩
-  rw [Joined] at join
+  change ∀ c, Visited p 46 (step y c) ∨ Sent p 45 (step y c) at join
   rw [markerSite,pow_zero,mul_one,← site]
   rcases join b with v|⟨h,e⟩
-  · rw [Joined] at v
-    obtain ⟨h,eq⟩ := v
+  · obtain ⟨h,eq⟩ := v
     change p.pos h (45+1) = step y b at eq
     rw [p.follows h 45] at eq
     exact ⟨h,other_parent (fun e => miss ⟨h,e⟩) eq⟩

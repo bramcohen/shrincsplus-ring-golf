@@ -11,10 +11,10 @@ set_option maxRecDepth 12000
 namespace Refresh
 open Contacts Donor
 
-def tipKey (w : Path) (s : ℕ) (u : ℕ × ℕ) :=
+def tipKey (w : Contacts.Path) (s : ℕ) (u : ℕ × ℕ) :=
   (s+2+u.1,markerSite w s u.1 u.2)
 
-theorem tip_inj {w : Path} {s : ℕ} (late : 36 ≤ s) {A : Tips} (ha : A ∈ complete w s) :
+theorem tip_inj {w : Contacts.Path} {s : ℕ} (late : 36 ≤ s) {A : Tips} (ha : A ∈ complete w s) :
     Set.InjOn (tipKey w s) A := by
   rintro ⟨i,x⟩ hx ⟨j,y⟩ hy eq
   have same : s+2+i = s+2+j := congrArg Prod.fst eq
@@ -30,7 +30,7 @@ theorem tip_inj {w : Path} {s : ℕ} (late : 36 ≤ s) {A : Tips} (ha : A ∈ co
   rw [Nat.mod_eq_of_lt (by omega : x < 2049),Nat.mod_eq_of_lt (by omega : y < 2049)] at m
   rw [m]
 
-theorem complete_guard {w : Path} {s : ℕ} (late : 36 ≤ s) {A : Tips}
+theorem complete_guard {w : Contacts.Path} {s : ℕ} (late : 36 ≤ s) {A : Tips}
     (ha : A ∈ complete w s) {u : ℕ × ℕ} (hu : u ∈ A)
     {d : Leg} (finish : d.finish = 44)
     (source : ∃ g, guardOffset g ∧ d.src ≡ (w.site 44).val + g [MOD 2049])
@@ -45,7 +45,7 @@ end Refresh
 
 namespace Refresh
 
-theorem tip_rounded (w : Path) (s : ℕ) (late : 36 ≤ s)
+theorem tip_rounded (w : Contacts.Path) (s : ℕ) (late : 36 ≤ s)
     (C D r : ℕ) (pc : 0 < C) (pd : 0 < D) (pr : 0 < r) (le : r ≤ D)
     (P : ℕ × ℕ → ℚ) (nn : ∀ x, 0 ≤ P x)
     (cap : ∀ A ∈ complete w s, ∀ u ∈ A, P (tipKey w s u) ≤ r / (D:ℚ)) :

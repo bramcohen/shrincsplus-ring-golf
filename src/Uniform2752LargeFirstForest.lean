@@ -18,14 +18,14 @@ theorem liftTip_inj : Function.Injective liftTip := by
   simpa [liftTip] using eq
 
 theorem lift_branches {h i x : ℕ} {A : Tips} (ha : A ∈ branches h i x) :
-    A.image liftTip ∈ tree i x h := by
+    A.image liftTip ∈ Contacts.EndTree.tree i x h := by
   induction h generalizing i x A with
   | zero => simp [branches] at ha
   | succ h ih =>
     rw [branches] at ha
     obtain ⟨⟨L,R⟩,mem,rfl⟩ := mem_image.mp ha
     obtain ⟨l,r⟩ := mem_product.mp mem
-    rw [tree]
+    rw [Contacts.EndTree.tree]
     refine mem_image.mpr ⟨(L.image liftTip,R.image liftTip),mem_product.mpr ⟨?_,?_⟩,
       (image_union L R).symm⟩
     · rcases mem_insert.mp l with e|z
@@ -41,7 +41,7 @@ theorem lift_branches {h i x : ℕ} {A : Tips} (ha : A ∈ branches h i x) :
         simp [liftTip]
       exact mem_insert_of_mem (by simpa using ih z)
 
-theorem lift_complete (w : Path) (s : ℕ) {A : Tips} (ha : A ∈ complete w s) :
+theorem lift_complete (w : Contacts.Path) (s : ℕ) {A : Tips} (ha : A ∈ complete w s) :
     A.image liftTip ∈ forest (44-s) (!w.dir s).toNat := by
   by_cases hs : s = 43
   · subst s
@@ -53,8 +53,8 @@ theorem lift_complete (w : Path) (s : ℕ) {A : Tips} (ha : A ∈ complete w s) 
   rw [forest,if_neg (by omega : 44-s ≠ 1)]
   simpa using lift_branches ha
 
-theorem complete_bill (w : Path) (s : ℕ) (p : ℚ) (pos : 0 < p) (small : p ≤ 1) :
-    ∑ A ∈ complete w s, p^A.card ≤ fee (44-s) p := by
+theorem complete_bill (w : Contacts.Path) (s : ℕ) (p : ℚ) (pos : 0 < p) (small : p ≤ 1) :
+    ∑ A ∈ complete w s, p^A.card ≤ Contacts.EndTree.fee (44-s) p := by
   let k : Tips → Term := fun A => A.image liftTip
   have inj : Function.Injective k := by
     intro A B eq
@@ -76,12 +76,12 @@ end Refresh
 namespace Refresh
 open Contacts.EndTree
 
-theorem complete_price {X : Type} [DecidableEq X] (w : Path) (s : ℕ)
+theorem complete_price {X : Type} [DecidableEq X] (w : Contacts.Path) (s : ℕ)
     (k : ℕ × ℕ → X) (P : X → ℚ) (p : ℚ) (pos : 0 < p) (small : p ≤ 1)
     (inj : ∀ A ∈ complete w s, Set.InjOn k A)
     (cost : ∀ A ∈ complete w s, ∀ u ∈ A, P (k u) ≤ p)
     (nn : ∀ x, 0 ≤ P x) :
-    ∑ A ∈ (complete w s).image (fun A => A.image k), ∏ x ∈ A, P x ≤ fee (44-s) p := by
+    ∑ A ∈ (complete w s).image (fun A => A.image k), ∏ x ∈ A, P x ≤ Contacts.EndTree.fee (44-s) p := by
   refine le_trans ?_ (complete_bill w s p pos small)
   refine le_trans (sum_image_le_of_nonneg (fun A _ => prod_nonneg fun x _ => nn x)) ?_
   apply sum_le_sum

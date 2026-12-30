@@ -16,7 +16,7 @@ theorem shared_pick {w : Path} {j i x s : ℕ} {y : Site}
     (small : 2 * 2^i < 2049) (hx : x ≤ 2^i)
     (mark : (frame w j).atSite i y (1024+x))
     (ne : s ≠ j) {T : Terms} {m : Refresh.Pick}
-    (hm : m ∈ menu w j s T) (hv : (j+1+i,y.val) ∈ pickSites w s m) (exit : Bool) :
+    (hm : m ∈ Refresh.menu w j s T) (hv : (j+1+i,y.val) ∈ pickSites w s m) (exit : Bool) :
     x = 2^i ∧ scan (withExit w j (i+1) exit) (i+1) j = .free s := by
   suffices h : x = 2^i ∧ scan (bit w j) (i+1) j = .free s from
     ⟨h.1,free_case exit s h.2⟩
@@ -26,7 +26,7 @@ theorem shared_pick {w : Path} {j i x s : ℕ} {y : Site}
     have eq : s = j+1+(s-(j+1)) := by omega
     rw [eq] at atX ⊢
     exact free_X small hx mark (by omega) hz atX
-  rw [menu] at hm
+  rw [Refresh.menu] at hm
   rcases mem_insert.mp hm with rfl|hm
   · rw [pickSites,mem_singleton,Prod.mk.injEq] at hv
     have e := hv.1

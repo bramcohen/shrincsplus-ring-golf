@@ -68,7 +68,8 @@ theorem request_cover {p : Tapes (Fin q)} {w : Path} {j s : ℕ}
     · exact (absent l true eq.symm).elim
   rw [if_neg h,if_neg diff] at need
   have joined := need.resolve_left no
-  rw [show 45-s = (44-s)+1 by omega,Joined] at joined
+  rw [show 45-s = (44-s)+1 by omega] at joined
+  change ∀ b, Joined p (44-s) (s+2) (step (Sibling w s) b) ∨ Sent p (s+1) (step (Sibling w s) b) at joined
   refine Or.inr (Or.inr ⟨by omega,?_,?_⟩)
   · rcases joined (!(w.dir s)) with ok|⟨l,e⟩
     · exact ok
@@ -119,7 +120,7 @@ theorem projected_follow (k : Fin 3) (a : Bucket q) (r : Ticket)
       (Event.tapes k a).dir l (4*z.val+i.val) = (Event.path k r).dir (4*z.val+i.val) := by
   intro l center
   have mem : l ∈ participants k a r z :=
-    contains (active k a r z) (show i.val ≤ 4 by omega)
+    contains (SweepMatrix.active k a r z) (show i.val ≤ 4 by omega)
       (mem_filter.mpr ⟨mem_univ _,center⟩)
   rw [projected,Rank.unresolved] at miss
   by_contra h

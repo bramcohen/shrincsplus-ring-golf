@@ -95,7 +95,7 @@ theorem first_row {k : Fin 3} {q : ℕ} {R : Rate} {cap : ℕ → ℕ → Bool �
     (lo : 29 ≤ q) (hi : q ≤ 45) (h : Quoted k q (range 26) R cap)
     (budget : W k q * (bill k q (range 26) cap + spillS (Event.width k) q) ≤ firstPrice k q) :
     W k q * ((∑ j ∈ range 26, prob q (fun a r =>
-      deepAt j k q a r ∧ allowed (physical k q) a r)) + spillS (Event.width k) q) ≤ firstPrice k q := by
+      deepAt j k q a r ∧ MiddleBand.allowed (MiddleBand.physical k q) a r)) + spillS (Event.width k) q) ≤ firstPrice k q := by
   have bound := quoted_le (J := range 26) lo hi (fun j hj => (mem_range.mp hj).trans (by decide)) h
   exact (mul_le_mul_of_nonneg_left (add_le_add bound le_rfl) (W_nonneg k q)).trans budget
 
@@ -103,7 +103,7 @@ theorem middle_row {k : Fin 3} {q : ℕ} {R : Rate} {cap : ℕ → ℕ → Bool 
     (lo : 29 ≤ q) (hi : q ≤ 45) (h : Quoted k q (Ico 26 36) R cap)
     (budget : W k q * bill k q (Ico 26 36) cap ≤ midPrice k q) :
     W k q * (∑ j ∈ Ico 26 36, prob q (fun a r =>
-      deepAt j k q a r ∧ allowed (physical k q) a r)) ≤ midPrice k q := by
+      deepAt j k q a r ∧ MiddleBand.allowed (MiddleBand.physical k q) a r)) ≤ midPrice k q := by
   have bound := quoted_le (J := Ico 26 36) lo hi (fun _ hj => (mem_Ico.mp hj).2) h
   exact (mul_le_mul_of_nonneg_left bound (W_nonneg k q)).trans budget
 

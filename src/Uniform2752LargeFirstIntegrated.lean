@@ -26,7 +26,7 @@ theorem avg_order {X : Type} [Fintype X] {F G : X → ℚ} (h : ∀ x, F x ≤ G
 theorem fiber_order {X A B : Type} [Fintype X] [Fintype A] [Fintype B]
     (e : X ≃ A × B) (t : X → A) {q : ℕ} (S : Finset (Fin q))
     {F G : X → (Fin q → X) → ℚ} (h : ∀ r a, F r a ≤ G r a) :
-    avg (fun r => fiber e (t r) S (F r)) ≤ avg (fun r => fiber e (t r) S (G r)) := by
+    avg (fun r => Start.fiber e (t r) S (F r)) ≤ avg (fun r => Start.fiber e (t r) S (G r)) := by
   exact avg_order fun r => sum_le_sum fun _ _ => avg_order fun _ => h r _
 
 end Refresh
@@ -52,8 +52,8 @@ theorem integrate (P : Plan q) (k : Fin 3) (e j : ℕ) (b : Bool) (t : Timeline)
 
 theorem fiber_bound (P : Plan q) (k : Fin 3) (e j : ℕ) (b : Bool) (t : Timeline)
     (S : Finset (Fin q)) :
-    avg (fun r => fiber (unpackTicket k) (Event.owner k r) S (fun a => fee P k e j b t a r)) ≤
-      avg (fun r => fiber (unpackTicket k) (Event.owner k r) S (integrated P k j b t r)) := by
+    avg (fun r => Start.fiber (unpackTicket k) (Event.owner k r) S (fun a => fee P k e j b t a r)) ≤
+      avg (fun r => Start.fiber (unpackTicket k) (Event.owner k r) S (integrated P k j b t r)) := by
   rw [fiber_ranks k S (fun r a => fee P k e j b t a r)]
   exact fiber_order (unpackTicket k) (Event.owner k) S
     (F := fun r a => avg fun v : Pool (Option (Fin q)) Ranks =>

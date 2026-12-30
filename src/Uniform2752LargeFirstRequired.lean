@@ -14,9 +14,9 @@ open _root_.Alias29.Digest (Ticket)
 variable {q : ℕ}
 
 def counts (k : Fin 3) (a : Bucket q) (r : Ticket) (t : Timeline) :=
-  ∀ z : Fin 11, (t.state z.castSucc).1.val = (active k a r z 0).card ∧
-    (t.state z.succ).1.val = (active k a r z 4).card ∧
-    (t.arrivals z).val = (freshSet (active k a r z)).card
+  ∀ z : Fin 11, (t.state z.castSucc).1.val = (SweepMatrix.active k a r z 0).card ∧
+    (t.state z.succ).1.val = (SweepMatrix.active k a r z 4).card ∧
+    (t.arrivals z).val = (freshSet (SweepMatrix.active k a r z)).card
 
 theorem original_counts (k : Fin 3) (a : Bucket q) (r : Ticket) (j : ℕ)
     (h : allowed (MiddleBand.physical k q) a r) :
@@ -38,10 +38,10 @@ theorem rerank_counts (k : Fin 3) (a : Bucket q) (r : Ticket) (t : Timeline)
   intro z
   have e := h z
   have same (i : ℕ) (hi : i ≤ 4) :
-      active k (helpers k a v) (rerank k r (v none)) z i = active k a r z i :=
+      SweepMatrix.active k (helpers k a v) (rerank k r (v none)) z i = SweepMatrix.active k a r z i :=
     active_rerank k a r z v i hi
-  have hs : freshSet (active k (helpers k a v) (rerank k r (v none)) z) =
-      freshSet (active k a r z) := by
+  have hs : freshSet (SweepMatrix.active k (helpers k a v) (rerank k r (v none)) z) =
+      freshSet (SweepMatrix.active k a r z) := by
     unfold freshSet
     apply biUnion_congr rfl
     intro i hi

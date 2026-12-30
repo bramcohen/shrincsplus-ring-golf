@@ -21,6 +21,7 @@ theorem avg_label {A I : Type} [Fintype A] [Fintype I] (p : A → I → ℚ) :
 
 theorem split_avg {A B I : Type} [Fintype A] [Fintype B] [Fintype I]
     (code : A → B → I) (good : I → Prop) (on : A → B → Prop)
+    [DecidableEq I] [DecidablePred good] [∀ a b, Decidable (on a b)]
     (pay : A → B → ℚ) (legal : ∀ a b, on a b → good (code a b)) :
     (avg fun a => avg fun b => if on a b then pay a b else 0) =
       ∑ i ∈ univ.filter good, avg fun a => avg fun b =>
@@ -46,6 +47,9 @@ def admissible (k : Fin 3) (q e : ℕ) (t : Timeline) :=
     MiddleBand.bracket (MiddleBand.endpoints false (fourth k q)) (univ.sup (t.adjust k)) e
 
 variable {q : ℕ}
+
+attribute [local irreducible] avg Finset.univ
+local instance : DecidableEq Timeline := fun _ _ => Classical.propDecidable _
 
 def fixedValue (P : Plan q) (k : Fin 3) (e j : ℕ) (b : Bool) (t : Timeline) : ℚ :=
   avg fun a : Bucket q => avg fun r : Ticket =>

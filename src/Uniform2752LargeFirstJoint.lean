@@ -65,12 +65,12 @@ theorem mem_all {X : Type} (center same : X → Fin 4 → Prop)
   exact mem_filter.trans (and_iff_right (mem_univ _))
 
 theorem joint_mask {q : ℕ} (k : Fin 3) (a : Bucket q) (r : Ticket) (z : Fin 11)
-    (f : Option (Fin q)) (hf : ∀ l, f = some l → l ∈ freshSet (active k a r z))
+    (f : Option (Fin q)) (hf : ∀ l, f = some l → l ∈ freshSet (SweepMatrix.active k a r z))
     (U V W : Miss)
-    (hu : ∀ d, d ∈ U ↔ ∀ l ∈ active k a r z 0, d ∈ missedBy k z r (a l))
-    (hv : ∀ d, d ∈ V ↔ ∀ l ∈ additional (freshSet (active k a r z)) f,
+    (hu : ∀ d, d ∈ U ↔ ∀ l ∈ SweepMatrix.active k a r z 0, d ∈ missedBy k z r (a l))
+    (hv : ∀ d, d ∈ V ↔ ∀ l ∈ Ordering.additional (freshSet (SweepMatrix.active k a r z)) f,
       d ∈ missedBy k z r (a l))
-    (hw : ∀ d, d ∈ W ↔ ∀ l ∈ chosen f, d ∈ missedBy k z r (a l)) :
+    (hw : ∀ d, d ∈ W ↔ ∀ l ∈ Ordering.chosen f, d ∈ missedBy k z r (a l)) :
     (U ∩ V) ∩ W = rawMask (unpaid k a r) z := by
   rw [ticket_mask]
   ext d
@@ -78,16 +78,16 @@ theorem joint_mask {q : ℕ} (k : Fin 3) (a : Bucket q) (r : Ticket) (z : Fin 11
   change _ ↔ ∀ l, d ∈ missedBy k z r (a l)
   constructor
   · rintro ⟨⟨ini,new⟩,sel⟩ l
-    by_cases h : l ∈ carrier (active k a r z)
+    by_cases h : l ∈ carrier (SweepMatrix.active k a r z)
     · unfold carrier at h
-      rw [← (groups _ f hf).1] at h
+      rw [← (Ordering.groups _ f hf).1] at h
       rcases mem_union.mp h with h|h
       · exact ini l h
       rcases mem_union.mp h with h|h
       · exact new l h
       · exact sel l h
     · exact mem_filter.mpr ⟨mem_univ _,fun c =>
-        (h (contains _ (show d.val ≤ 4 by omega) (mem_filter.mpr ⟨mem_univ _,c⟩))).elim⟩
+        (h (Ordering.contains _ (show d.val ≤ 4 by omega) (mem_filter.mpr ⟨mem_univ _,c⟩))).elim⟩
   · exact fun h => ⟨⟨fun l _ => h l,fun l _ => h l⟩,fun l _ => h l⟩
 
 end Rank
@@ -101,35 +101,35 @@ def chosenRun {q : ℕ} (k : Fin 3) (z : Fin 11) (r : Ticket) (a : Bucket q)
   match f with
   | none => ⟨univ,0,1⟩
   | some l =>
-    let u := turn (active k a r z) l
+    let u := turn (SweepMatrix.active k a r z) l
     let x := readDraw (digitsAt z) (ticketDigits z r) (dirs k z r) u.succ (drawOf k z (a l))
     ⟨x.miss,x.carry.toNat,1⟩
 
 theorem chosen_summary {q : ℕ} (k : Fin 3) (z : Fin 11) (r : Ticket) (a : Bucket q)
-    (f : Option (Fin q)) (hf : ∀ l, f = some l → l ∈ freshSet (active k a r z)) :
+    (f : Option (Fin q)) (hf : ∀ l, f = some l → l ∈ freshSet (SweepMatrix.active k a r z)) :
     let y := chosenRun k z r a f
-    (∀ d, d ∈ y.miss ↔ ∀ l ∈ chosen f, d ∈ missedBy k z r (a l)) ∧
-      y.count = (chosen f ∩ active k a r z 4).card := by
+    (∀ d, d ∈ y.miss ↔ ∀ l ∈ Ordering.chosen f, d ∈ missedBy k z r (a l)) ∧
+      y.count = (Ordering.chosen f ∩ SweepMatrix.active k a r z 4).card := by
   cases f with
-  | none => simp [chosenRun,chosen]
+  | none => simp [chosenRun,Ordering.chosen]
   | some l =>
     obtain ⟨en,ne⟩ := at_turn (hf l rfl)
-    let u := turn (active k a r z) l
+    let u := turn (SweepMatrix.active k a r z) l
     have h := ticket_read k z r (a l) u.succ (mem_filter.mp en).2
       (fun _ e => ne (mem_filter.mpr ⟨mem_univ _,e⟩))
-    have bit := h.2.trans (show _ ↔ l ∈ active k a r z 4 from
+    have bit := h.2.trans (show _ ↔ l ∈ SweepMatrix.active k a r z 4 from
       ⟨fun e => mem_filter.mpr ⟨mem_univ _,e⟩,fun m => (mem_filter.mp m).2⟩)
     constructor
     · intro d
-      simp only [chosenRun,chosen,mem_singleton,forall_eq]
+      simp only [chosenRun,Ordering.chosen,mem_singleton,forall_eq]
       exact congrArg (fun D => d ∈ D) h.1 |>.to_iff
-    · by_cases e : l ∈ active k a r z 4
-      · simp only [chosenRun,chosen,← show u = turn (active k a r z) l from rfl,bit.mpr e,
+    · by_cases e : l ∈ SweepMatrix.active k a r z 4
+      · simp only [chosenRun,Ordering.chosen,← show u = turn (SweepMatrix.active k a r z) l from rfl,bit.mpr e,
           inter_eq_left.mpr (singleton_subset_iff.mpr e),card_singleton]
         rfl
-      · have dis : Disjoint ({l} : Finset (Fin q)) (active k a r z 4) :=
+      · have dis : Disjoint ({l} : Finset (Fin q)) (SweepMatrix.active k a r z 4) :=
           disjoint_singleton_left.mpr e
-        simp only [chosenRun,chosen,← show u = turn (active k a r z) l from rfl,
+        simp only [chosenRun,Ordering.chosen,← show u = turn (SweepMatrix.active k a r z) l from rfl,
           Bool.eq_false_iff.mpr (mt bit.mp e),disjoint_iff_inter_eq_empty.mp dis,card_empty]
         rfl
 
@@ -143,28 +143,28 @@ open _root_.Alias29.Digest (Ticket)
 physical block. Together they recover the original unpaid mask and the
 outgoing count, independently of either enumeration. -/
 theorem physical_block {q c m : ℕ} (k : Fin 3) (z : Fin 11) (r : Ticket) (a : Bucket q)
-    (f : Option (Fin q)) (hf : ∀ l, f = some l → l ∈ freshSet (active k a r z))
-    (g : Fin c → Fin q) (ig : Function.Injective g) (eg : univ.image g = active k a r z 0)
+    (f : Option (Fin q)) (hf : ∀ l, f = some l → l ∈ freshSet (SweepMatrix.active k a r z))
+    (g : Fin c → Fin q) (ig : Function.Injective g) (eg : univ.image g = SweepMatrix.active k a r z 0)
     (v : Fin m → Fin q) (iv : Function.Injective v)
-    (ev : univ.image v = additional (freshSet (active k a r z)) f) :
-    let C := active k a r z
+    (ev : univ.image v = Ordering.additional (freshSet (SweepMatrix.active k a r z)) f) :
+    let C := SweepMatrix.active k a r z
     let rd := readDraw (digitsAt z) (ticketDigits z r) (dirs k z r)
     let u := readRuns (fun _ => rd 0) (fun i => drawOf k z (a (g i)))
     let d := readRuns (fun i => rd (turn C (v i)).succ) (fun i => drawOf k z (a (v i)))
     let w := chosenRun k z r a f
     (u.miss ∩ d.miss) ∩ w.miss = rawMask (unpaid k a r) z ∧
       u.count+d.count+w.count = (C 4).card := by
-  let C := active k a r z
+  let C := SweepMatrix.active k a r z
   have gin (i : Fin c) : g i ∈ C 0 := by
     unfold C
     rw [← eg]
     exact mem_image_of_mem g (mem_univ i)
   have vin (i : Fin m) : v i ∈ freshSet C := by
-    rw [← (groups C f hf).1,← ev]
+    rw [← (Ordering.groups C f hf).1,← ev]
     exact mem_union_left _ (mem_image_of_mem v (mem_univ i))
   obtain ⟨gu,gc⟩ := read_family k z r a g ig (C 0) eg (fun _ => 0) gin
     (fun _ h => False.elim (Nat.lt_irrefl 0 h))
-  obtain ⟨vu,vc⟩ := read_family k z r a v iv (additional (freshSet C) f) ev
+  obtain ⟨vu,vc⟩ := read_family k z r a v iv (Ordering.additional (freshSet C) f) ev
     (fun i => (turn C (v i)).succ) (fun i => (at_turn (vin i)).1)
     (fun i _ => (at_turn (vin i)).2)
   obtain ⟨wu,wc⟩ := chosen_summary k z r a f hf

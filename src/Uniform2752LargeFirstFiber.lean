@@ -61,7 +61,7 @@ def keep (e : X ≃ A × B) (t : X → A) (S : Finset (Fin q))
 
 theorem fiber_sum (e : X ≃ A × B) (t : X → A) (S : Finset (Fin q))
     (F : X → (Fin q → X) → ℚ) :
-    avg (fun r => fiber e (t r) S (F r)) =
+    avg (fun r => Start.fiber e (t r) S (F r)) =
       (∑ x, keep e t S F x) / (Fintype.card (Fin q → B) : ℚ) / (Fintype.card X : ℚ) := by
   unfold avg
   rw [Fintype.sum_prod_type]
@@ -70,7 +70,7 @@ theorem fiber_sum (e : X ≃ A × B) (t : X → A) (S : Finset (Fin q))
   refine sum_congr rfl fun r _ => ?_
   rw [← Equiv.sum_comp (peel e q).symm (fun a => keep e t S F (r,a)),
     Fintype.sum_prod_type,sum_div]
-  unfold fiber avg
+  unfold Start.fiber avg
   dsimp only
   rw [sum_filter]
   refine sum_congr rfl fun x _ => ?_
@@ -85,8 +85,8 @@ theorem fiber_refresh (e : X ≃ A × B) (t : X → A) (S : Finset (Fin q))
     (back : ∀ x v, put (put x v) (get x) = x) (read : ∀ x v, get (put x v) = v)
     (fixT : ∀ x v, t (put x v) = t x)
     (fixA : ∀ x v, (e (put x v)).1 = (e x).1) :
-    avg (fun r => fiber e (t r) S (F r)) =
-      avg (fun r => fiber e (t r) S fun a =>
+    avg (fun r => Start.fiber e (t r) S (F r)) =
+      avg (fun r => Start.fiber e (t r) S fun a =>
         avg fun v : Option (Fin q) → V =>
           F (put r (v none)) (fun l => put (a l) (v (some l)))) := by
   rw [fiber_sum,fiber_sum,shuffle put get back read]
@@ -119,8 +119,8 @@ theorem owner_fixed (k : Fin 3) (x : Ticket) (v : Vector11) :
 
 theorem fiber_ranks {q : ℕ} (k : Fin 3) (S : Finset (Fin q))
     (F : Ticket → Bucket q → ℚ) :
-    avg (fun r => fiber (unpackTicket k) (Event.owner k r) S (F r)) =
-      avg (fun r => fiber (unpackTicket k) (Event.owner k r) S fun a =>
+    avg (fun r => Start.fiber (unpackTicket k) (Event.owner k r) S (F r)) =
+      avg (fun r => Start.fiber (unpackTicket k) (Event.owner k r) S fun a =>
         avg fun v : Pool (Option (Fin q)) Ranks =>
           F (rerank k r (v none)) (fun l => rerank k (a l) (v (some l)))) := by
   letI : Nonempty Vector11 := ⟨fun z => ⟨0,(Paths.limits z.val).1⟩⟩

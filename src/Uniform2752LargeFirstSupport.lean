@@ -60,7 +60,7 @@ theorem triple_zero (k : Fin 3) (j : ℕ) (early : j + 2 < 7-k.val)
     apply if_neg
     intro all
     have hit := all i
-    rw [ha,hx] at hit
+    simp only [ha,hx] at hit
     exact no_early_marker k j early a r (e i) hit
   · rfl
 

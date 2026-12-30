@@ -8,6 +8,10 @@ noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 12000
+-- Use the tariff polynomials throughout FirstCover. The enclosing
+-- Reentry namespace also has a structure named Terms.
+abbrev Terms := Uniform2752InteriorBandTariff.Terms
+
 namespace Refresh
 open Contacts Donor Contacts.Sieve Contacts.Sieve.Columns.Fanout
 open Uniform2752InteriorBandTariff

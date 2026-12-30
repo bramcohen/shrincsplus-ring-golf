@@ -19,7 +19,8 @@ def select (g : ∀ b, I b → L) (a : Pool L X) : Slice I X :=
   fun b i => a (g b i) b
 
 def insertAt (g : ∀ b, I b → L) (a : Pool L X) (v : Slice I X) : Pool L X :=
-  fun l b => if h : ∃ i, g b i = l then v b h.choose else a l b
+  fun l b => @dite (X b) (∃ i, g b i = l) (Classical.propDecidable _)
+    (fun h => v b h.choose) (fun _ => a l b)
 
 theorem read_insert (g : ∀ b, I b → L) (inj : ∀ b, Function.Injective (g b))
     (a : Pool L X) (v : Slice I X) : select g (insertAt g a v) = v := by
@@ -37,6 +38,7 @@ def swap (g : ∀ b, I b → L) (inj : ∀ b, Function.Injective (g b)) :
     · funext l b
       change insertAt g (insertAt g a v) (select g a) l b = a l b
       unfold insertAt
+      let : Decidable (∃ i, g b i = l) := Classical.propDecidable _
       split
       · next e => exact congrArg (fun x => a x b) e.choose_spec
       · rfl
@@ -100,12 +102,12 @@ open _root_.Alias29.Digest (Ticket)
 variable {q : ℕ}
 
 def participants (k : Fin 3) (a : Bucket q) (r : Ticket) (z : Fin 11) :=
-  carrier (active k a r z)
+  carrier (SweepMatrix.active k a r z)
 
 theorem participant_count (k : Fin 3) (a : Bucket q) (r : Ticket) (z : Fin 11) :
     (participants k a r z).card =
       incoming (MiddleBand.physical k q) a r z + arrivals11 (MiddleBand.physical k q) a r z := by
-  have dis := separate (active k a r z) (central_run
+  have dis := separate (SweepMatrix.active k a r z) (central_run
     (fun l => Event.path k (a l)) (Event.path k r) (4*z.val))
   rw [participants,carrier,card_union_of_disjoint dis,incoming_eq,arrivals11_eq]
   rfl

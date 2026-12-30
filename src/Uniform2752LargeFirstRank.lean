@@ -151,7 +151,7 @@ theorem table_eq (ts : List Target) (h : ℕ) :
   rw [funext (fun D => target_inclusive ts D h)]
 
 theorem row_payment (ts : List Target) (L : Law) (f : Option (Fin 4))
-    (i h : FirstState) (m : Fin 15) (ok : L.feasible f i h m)
+    (i h : SweepMatrix.FirstState) (m : Fin 15) (ok : L.feasible f i h m)
     (counts : L.count f i.1 h.1 (m.val-must f) = exactTable ts h.1.val)
     (p : Miss → ℚ) (hp : ∀ D, 0 ≤ p D) :
     (((L.price i.2 - i.1.val).descFactorial (m.val-must f) : ℕ) : ℚ) *

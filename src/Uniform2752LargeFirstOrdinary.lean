@@ -18,6 +18,10 @@ def retainedPool (s : ℕ) := univ.filter (retainedCell s)
 def atCell (p : Tapes (Fin q)) (w : Path) (s : ℕ) (k : Key) :=
   occupied p (s+2+k.1.val) (markerSite w s k.1.val k.2.val)
 
+private theorem member_of_subset_filter {X : Type} {s : Finset (Finset X)} {A U : Finset X}
+    (h : A ∈ s.filter (fun x => x ⊆ U)) : A ∈ s ∧ A ⊆ U :=
+  mem_filter.mp h
+
 /-- At a slot after the first, transfer the actual occupied cells
 to the antichain polynomial used by the first-slot schedule. -/
 theorem ordinary_cover {p : Tapes (Fin q)} {w : Path} {j s z u d : ℕ}
@@ -41,7 +45,7 @@ theorem ordinary_cover {p : Tapes (Fin q)} {w : Path} {j s z u d : ℕ}
     hu check U sub enough).trans ?_
   apply sum_le_sum_of_subset_of_nonneg
   · intro A ha
-    obtain ⟨mem,hU⟩ := mem_filter.mp ha
+    obtain ⟨mem,hU⟩ := member_of_subset_filter ha
     exact mem_filter.mpr ⟨mem,fun k hk => (h k (hU hk)).2.2⟩
   exact fun _ _ _ => Later.coeff_nonneg _ _ _
 

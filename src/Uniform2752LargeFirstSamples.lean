@@ -82,22 +82,22 @@ variable {q c m : ℕ}
 def recordDraw (k : Fin 3) (z : Fin 11) (r : Ticket) (a : Bucket q)
     (f : Option (Fin q)) (g : Fin c → Fin q) (v : Fin m → Fin q)
     (S : Miss) (times : Fin m → ↥S) :
-    Samples (Paths.radix z.val) S (f.map (turn (active k a r z))) c m :=
+    Samples (Paths.radix z.val) S (f.map (turn (SweepMatrix.active k a r z))) c m :=
   let d := fun l => drawOf k z (a l)
-  ⟨fun i => d (g i),fun i => (times i,d (v i)),extraDraw d (turn (active k a r z)) f⟩
+  ⟨fun i => d (g i),fun i => (times i,d (v i)),extraDraw d (turn (SweepMatrix.active k a r z)) f⟩
 
 theorem record_eval (k : Fin 3) (z : Fin 11) (r : Ticket) (a : Bucket q)
-    (f : Option (Fin q)) (hf : ∀ l, f = some l → l ∈ freshSet (active k a r z))
-    (g : Fin c → Fin q) (ig : Function.Injective g) (eg : univ.image g = active k a r z 0)
+    (f : Option (Fin q)) (hf : ∀ l, f = some l → l ∈ freshSet (SweepMatrix.active k a r z))
+    (g : Fin c → Fin q) (ig : Function.Injective g) (eg : univ.image g = SweepMatrix.active k a r z 0)
     (v : Fin m → Fin q) (iv : Function.Injective v)
-    (ev : univ.image v = additional (freshSet (active k a r z)) f)
+    (ev : univ.image v = Ordering.additional (freshSet (SweepMatrix.active k a r z)) f)
     (S : Miss) (times : Fin m → ↥S)
-    (ht : ∀ i, (times i).val = turn (active k a r z) (v i)) :
-    evaluate (digitsAt z) (ticketDigits z r) (dirs k z r) S (f.map (turn (active k a r z)))
+    (ht : ∀ i, (times i).val = turn (SweepMatrix.active k a r z) (v i)) :
+    evaluate (digitsAt z) (ticketDigits z r) (dirs k z r) S (f.map (turn (SweepMatrix.active k a r z)))
       (recordDraw k z r a f g v S times) =
-        (rawMask (unpaid k a r) z,(active k a r z 4).card) := by
+        (rawMask (unpaid k a r) z,(SweepMatrix.active k a r z 4).card) := by
   let d := fun l => drawOf k z (a l)
-  let C := active k a r z
+  let C := SweepMatrix.active k a r z
   let rd := readDraw (digitsAt z) (ticketDigits z r) (dirs k z r)
   have h : readRuns (fun _ => readArr (digitsAt z) (ticketDigits z r) (dirs k z r) S)
       (fun i => (times i,d (v i))) =

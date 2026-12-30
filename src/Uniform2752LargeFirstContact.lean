@@ -122,6 +122,8 @@ theorem row_difference {j : ℕ} (row : FirstRow j) (k : Fin 3) (q e : ℕ) :
   by_cases h : e = 1 <;>
     simp only [FirstRow.cost,exactMarked,unpack,h,if_true,if_false,sub_zero,mul_sub,sum_sub_distrib]
 
+attribute [local irreducible] Finset.univ
+
 theorem fixed_contact {k : Fin 3} {q e j : ℕ} (P : Plan q) (b : Bool)
     (he : e ∈ MiddleBand.endpoints false (fourth k q))
     (row : FirstRow j) (B : Flow)

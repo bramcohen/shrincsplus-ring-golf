@@ -80,7 +80,7 @@ theorem rounded (p : Miss → ℚ) (hp : ∀ D, 0 ≤ p D) (d : ℕ) (hd : 0 < d
   rw [mul_div_right_comm]
   exact mul_le_mul_of_nonneg_right (roundLaw_ge _ _ hd) (hp D)
 
-theorem payment (L : Law) (f : Option (Fin 4)) (i h : FirstState) (m : Fin 15)
+theorem payment (L : Law) (f : Option (Fin 4)) (i h : SweepMatrix.FirstState) (m : Fin 15)
     (ok : L.feasible f i h m)
     (counts : L.count f i.1 h.1 (m.val-must f) =
       unpack (inclusive samples miss weight) [0,1,2,3])
@@ -95,7 +95,7 @@ theorem payment (L : Law) (f : Option (Fin 4)) (i h : FirstState) (m : Fin 15)
     unfold denominator
     positivity
   simp only [Law.pay,if_pos ok,counts,mul_assoc,← mul_sum]
-  exact mul_le_mul_of_nonneg_left (rounded samples miss weight p hp _ hd) (by positivity)
+  exact mul_le_mul_of_nonneg_left (rounded samples miss weight p hp _ hd) (Nat.cast_nonneg _)
 
 end Masks
 

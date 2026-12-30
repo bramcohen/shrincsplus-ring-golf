@@ -16,16 +16,15 @@ theorem rebuild (k : Fin 3) (x : Ticket) (v : Vector11) :
     rerank k x v = (x.1,Paths.splitRanks.symm (v,(Paths.splitRanks x.2).2)) := by
   apply (draw k).injective
   rw [draw_rerank]
-  change ((draw k x).1,v,(draw k x).2.2) =
+  change ((sample k x).1,v,(sample k x).2.2) =
     sample k (x.1,Paths.splitRanks.symm (v,(Paths.splitRanks x.2).2))
-  unfold sample
-  dsimp only
-  rw [Equiv.apply_symm_apply]
-  rfl
+  simp only [sample,Event.owner,Event.turn,Equiv.apply_symm_apply]
 
 theorem path_fixed (k : Fin 3) (x : Ticket) (v : Vector11) :
     Event.path k (rerank k x v) = Event.path k x := by
   rw [rebuild]
+  simp only [Event.path,Event.owner,Event.turn]
+  delta Event.turn
   rfl
 
 variable {q : ℕ}
@@ -39,6 +38,8 @@ theorem tapes_fixed (k : Fin 3) (a : Bucket q) (v : Pool (Option (Fin q)) Ranks)
       ((a l).1,Paths.splitRanks.symm (v (some l),(Paths.splitRanks (a l).2).2)) :=
     funext fun _ => rebuild ..
   rw [eq]
+  simp only [Event.tapes,Event.path,Event.owner,Event.turn]
+  delta Event.turn
   rfl
 
 theorem terminal_fixed (k : Fin 3) (a : Bucket q) (v : Pool (Option (Fin q)) Ranks) :

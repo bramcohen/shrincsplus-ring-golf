@@ -95,15 +95,18 @@ open Ordering Contacts Paths Batch SweepMatrix MiddleBand
 open _root_.Alias29.Digest (Ticket)
 variable {q : ℕ}
 
+attribute [local irreducible] Finset.univ
+
 theorem supported (k : Fin 3) (a : Bucket q) (r : Ticket) (z : Fin 11)
-    (l : Fin q) (hl : l ∈ freshSet (active k a r z)) :
-    turn (active k a r z) l ∈ support k z := by
-  let i := turn (active k a r z) l
-  have en : l ∈ active k a r z (i.val+1) := (at_turn hl).1
-  have ne : l ∉ active k a r z i.val := (at_turn hl).2
+    (l : Fin q) (hl : l ∈ freshSet (SweepMatrix.active k a r z)) :
+    turn (SweepMatrix.active k a r z) l ∈ support k z := by
+  let i := turn (SweepMatrix.active k a r z) l
+  have en : l ∈ SweepMatrix.active k a r z (i.val+1) := (at_turn hl).1
+  have ne : l ∉ SweepMatrix.active k a r z i.val := (at_turn hl).2
   have hit : a l ∈ arrival k r (Front.slot z i) := by
-    simp only [active,centralLabels,mem_filter,mem_univ,true_and,← Nat.add_assoc] at en ne
-    exact mem_filter.mpr ⟨mem_univ _,ne,en⟩
+    simp only [SweepMatrix.active,centralLabels,mem_filter,mem_univ,true_and,← Nat.add_assoc] at en ne
+    simp only [arrival,mem_filter,mem_univ,true_and]
+    exact ⟨ne,en⟩
   apply mem_filter.mpr
   refine ⟨mem_univ _,?_⟩
   change 11 ≤ 4+k.val+Front.slot z i
@@ -113,8 +116,8 @@ theorem supported (k : Fin 3) (a : Bucket q) (r : Ticket) (z : Fin 11)
 
 theorem tape_feasible (p : Tariff) (k : Fin 3) (a : Bucket q) (r : Ticket) (j : ℕ)
     (h : allowed (MiddleBand.physical k q) a r) (z : Fin 11)
-    (f : Option (Fin q)) (hf : ∀ l, f = some l → l ∈ freshSet (active k a r z)) :
-    ((p.rates k).law z).feasible (f.map (turn (active k a r z)))
+    (f : Option (Fin q)) (hf : ∀ l, f = some l → l ∈ freshSet (SweepMatrix.active k a r z)) :
+    ((p.rates k).law z).feasible (f.map (turn (SweepMatrix.active k a r z)))
       ((tapeRecord k a r j).state z.castSucc) ((tapeRecord k a r j).state z.succ)
       ((tapeRecord k a r j).arrivals z) := by
   have cnt (x : Fin 12) : ((tapeRecord k a r j).state x).1.val = boundaryCount k a r x :=

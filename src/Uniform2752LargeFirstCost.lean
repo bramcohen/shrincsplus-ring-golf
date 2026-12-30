@@ -35,12 +35,23 @@ def listsOn {X : Type} (s : Finset X) :=
 
 theorem listsOn_mem {X : Type} {s : Finset X} {xs : List X}
     (valid : ∀ x ∈ xs, x ∈ s) (nd : xs.Nodup) : xs ∈ listsOn s := by
+  let : DecidableEq X := fun _ _ => Classical.propDecidable _
   have sub : xs.toFinset ⊆ s := fun _ hx => valid _ (List.mem_toFinset.mp hx)
   refine mem_biUnion.mpr ⟨xs.toFinset,mem_powerset.mpr sub,List.mem_toFinset.mpr ?_⟩
   apply List.mem_permutations.mpr
   exact (List.perm_ext_iff_of_nodup nd (nodup_toList _)).mpr (by simp)
 
+-- Keep membership proofs from evaluating every permutation of every subset.
+attribute [irreducible] listsOn
+
 def routes := (listsOn arcs).filter Enumerated
+
+theorem route_of_enumerated (xs : List Arc) (hxs : Enumerated xs) : xs ∈ routes := by
+  have nd : xs.Nodup := hxs.increasing.imp (fun {x y} h eq => by subst y; exact lt_irrefl _ h.1)
+  have listed : xs ∈ listsOn arcs := listsOn_mem hxs.valid nd
+  unfold routes
+  rw [mem_filter]
+  exact And.intro listed hxs
 
 /-- Length and demand are chosen from public interval data before the draw. -/
 structure Plan (q : ℕ) where
@@ -70,8 +81,7 @@ theorem covers_draw (P : Plan q) (lo : 29 ≤ q) (hi : q ≤ 45)
     · exact le_rfl
   · intro h
     obtain ⟨xs,hxs,_,pay⟩ := deep_route lo hi hj h
-    have nd : xs.Nodup := hxs.increasing.imp (fun {x y} h eq => by subst y; exact lt_irrefl _ h.1)
-    have mem : xs ∈ routes := mem_filter.mpr ⟨listsOn_mem hxs.valid nd,hxs⟩
+    have mem : xs ∈ routes := route_of_enumerated xs hxs
     exact ⟨xs,mem,pay _ _ (P.budget xs mem) (P.legal xs mem)⟩
 
 def retainedCost (P : Plan q) (k : Fin 3) (j : ℕ) : ℚ :=

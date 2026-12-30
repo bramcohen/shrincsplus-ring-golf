@@ -44,10 +44,10 @@ variable {q : ℕ}
 
 theorem active_rerank (k : Fin 3) (a : Bucket q) (r : Ticket) (z : Fin 11)
     (w : Pool (Option (Fin q)) Ranks) (i : ℕ) (hi : i ≤ 4) :
-    active k (fun l => rerank k (a l) (w (some l))) (rerank k r (w none)) z i =
-      active k a r z i := by
+    SweepMatrix.active k (fun l => rerank k (a l) (w (some l))) (rerank k r (w none)) z i =
+      SweepMatrix.active k a r z i := by
   ext l
-  have mem (u : Bucket q) (x : Ticket) : l ∈ active k u x z i ↔
+  have mem (u : Bucket q) (x : Ticket) : l ∈ SweepMatrix.active k u x z i ↔
       (Event.path k (u l)).site (4*z.val+i) = (Event.path k x).site (4*z.val+i) :=
     mem_filter.trans (and_iff_right (mem_univ _))
   rw [mem,mem]
@@ -101,7 +101,7 @@ theorem projected_eq (k : Fin 3) (a : Bucket q) (r : Ticket)
     by_cases mem : l ∈ participants k a r z
     · exact h ⟨l,mem⟩
     · exact mem_filter.mpr ⟨mem_univ _,fun c =>
-        (mem (contains (active k a r z) (show i.val ≤ 4 by omega)
+        (mem (contains (SweepMatrix.active k a r z) (show i.val ≤ 4 by omega)
           (mem_filter.mpr ⟨mem_univ _,c⟩))).elim⟩
 
 end Refresh

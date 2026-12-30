@@ -50,14 +50,14 @@ theorem boundary_end (k : Fin 3) (a : Bucket q) (r : Ticket) (b : Fin 11) :
     boundaryCount k a r b.succ = following (MiddleBand.physical k q) a r b := by
   rw [following_eq]
   have shift : 4*b.succ.val+0 = 4*b.val+4 := by simp [Nat.mul_succ]
-  simp only [boundaryCount,active,centralLabels,shift]
+  simp only [boundaryCount,SweepMatrix.active,centralLabels,shift]
 
 theorem boundary_limit (k : Fin 3) (a : Bucket q) (r : Ticket)
     (h : allowed (MiddleBand.physical k q) a r) (b : Fin 12) :
     boundaryCount k a r b < 34 := by
   induction b using Fin.cases with
   | zero =>
-    rw [show (0 : Fin 12) = (0 : Fin 11).castSucc by rfl,boundary_start,incoming,dif_pos rfl]
+    rw [show (0 : Fin 12) = (0 : Fin 11).castSucc by rfl,boundary_start,SweepMatrix.incoming,dif_pos (show (0 : Fin 11).val = 0 from rfl)]
     exact lt_of_not_ge fun bad => h (.inl bad)
   | succ i =>
     rw [boundary_end]
@@ -75,7 +75,7 @@ def tapeRecord (k : Fin 3) (a : Bucket q) (r : Ticket) (j : ℕ) :=
 theorem tape_exits (k : Fin 3) (a : Bucket q) (r : Ticket) (j : ℕ)
     (h : allowed (MiddleBand.physical k q) a r) (b : Fin 11) :
     (tapeRecord k a r j).exits b =
-      ∑ i ∈ range 4, (active k a r b i \ active k a r b (i+1)).card := by
+      ∑ i ∈ range 4, (SweepMatrix.active k a r b i \ SweepMatrix.active k a r b (i+1)).card := by
   refine record_flow _ _ _ (boundary_limit k a r h) ?_ b _ ?_
   · exact fun i => lt_of_not_ge fun z => h (.inr (.inr (.inr ⟨i,z⟩)))
   · rw [boundary_start,boundary_end]

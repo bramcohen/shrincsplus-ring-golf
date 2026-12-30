@@ -49,10 +49,10 @@ theorem tree_cover (p : Tapes (Fin q)) (w : Path) (s h i x : ℕ) (y : Site)
     ∃ A ∈ branches h i x, ∀ u ∈ A, found p w s u := by
   induction h generalizing i x y with
   | zero =>
-    rw [Joined] at join
+    change Visited p (s+2+i) y at join
     exact (miss join).elim
   | succ h ih =>
-    rw [Joined] at join
+    change ∀ b, Joined p h (s+2+i+1) (step y b) ∨ Sent p (s+2+i) (step y b) at join
     have half (b : Bool) :
         ∃ A ∈ insert {(i,x+b.toNat)} (branches h (i+1) (2*x+b.toNat)),
           ∀ u ∈ A, found p w s u := by

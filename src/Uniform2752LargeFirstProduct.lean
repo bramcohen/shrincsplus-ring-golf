@@ -83,6 +83,7 @@ theorem mixed_law {Y : Type} [Fintype Y] (S : Finset Y)
     (r : Y → List Run) (f : Y → X → Run) (law : ∀ i, represents (r i) (f i)) :
     represents (S.toList.flatMap r) (fun x : ↥S × X => f x.1.val x.2) := by
   intro p
+  let : DecidableEq Y := fun _ _ => Classical.propDecidable _
   rw [flat_sum,Fintype.sum_prod_type,← List.sum_toFinset _ S.nodup_toList,
     Finset.toList_toFinset]
   simp only [law _ p]

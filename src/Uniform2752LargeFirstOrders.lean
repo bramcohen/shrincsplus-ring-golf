@@ -125,18 +125,18 @@ open Contacts Paths Batch MiddleBand SweepMatrix
 open _root_.Alias29.Digest (Ticket)
 
 theorem actual_arrivals {q : ℕ} (k : Fin 3) (a : Bucket q) (r : Ticket) (z : Fin 11)
-    (f : Option (Fin q)) (hf : ∀ l, f = some l → l ∈ freshSet (active k a r z))
+    (f : Option (Fin q)) (hf : ∀ l, f = some l → l ∈ freshSet (SweepMatrix.active k a r z))
     (m : ℕ) (hm : arrivals11 (MiddleBand.physical k q) a r z -
-      must (f.map (turn (active k a r z))) = m)
+      must (f.map (turn (SweepMatrix.active k a r z))) = m)
     (price : (Fin m → Fin 4) → (Fin m → Fin q) → ℚ)
     (pos : ∀ t g, 0 ≤ price t g) (x : ℚ)
     (cover : ∀ (t : Fin m → Fin 4) (g : Fin m → Fin q), Function.Injective g →
-      univ.image g = additional (freshSet (active k a r z)) f →
-      (∀ i, g i ∉ active k a r z 0 ∧ g i ∈ active k a r z ((t i).val+1) ∧
-        g i ∉ active k a r z (t i).val) → x ≤ price t g) :
+      univ.image g = additional (freshSet (SweepMatrix.active k a r z)) f →
+      (∀ i, g i ∉ SweepMatrix.active k a r z 0 ∧ g i ∈ SweepMatrix.active k a r z ((t i).val+1) ∧
+        g i ∉ SweepMatrix.active k a r z (t i).val) → x ≤ price t g) :
     x ≤ (∑ t, ∑ g, price t g) / (m.factorial : ℚ) := by
   rw [arrivals11_eq] at hm
-  exact schedule (active k a r z)
+  exact schedule (SweepMatrix.active k a r z)
     (central_run (fun l => Event.path k (a l)) (Event.path k r) (4*z.val))
     f hf m hm price pos x cover
 

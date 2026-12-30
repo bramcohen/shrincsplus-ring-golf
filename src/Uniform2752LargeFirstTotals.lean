@@ -15,7 +15,7 @@ theorem avg_bool {A : Type} [Fintype A] (g : Bool → A → ℚ) :
   rw [sum_comm, sum_div]
 
 theorem gated_bool {A B : Type} [Fintype A] [Fintype B]
-    (ok : A → B → Prop) (g : Bool → A → B → ℚ) :
+    (ok : A → B → Prop) [∀ x y, Decidable (ok x y)] (g : Bool → A → B → ℚ) :
     (avg fun x => avg fun y => if ok x y then ∑ b, g b x y else 0) =
       ∑ b, avg fun x => avg fun y => if ok x y then g b x y else 0 := by
   rw [← avg_bool (fun b x => avg fun y => if ok x y then g b x y else 0)]
@@ -54,6 +54,8 @@ def total (k : Fin 3) (q : ℕ) (J : Finset ℕ) (R : Rate) : ℚ :=
   ∑ e ∈ MiddleBand.endpoints false (fourth k q), ∑ j ∈ J,
     ∑ b : Bool, if supported k j b then value (firstPlan q (R e j b)) k e j b else 0
 
+attribute [local irreducible] avg Finset.univ
+
 theorem dates_le (lo : 29 ≤ q) (hi : q ≤ 45) (k : Fin 3) (J : Finset ℕ)
     (hj : ∀ j ∈ J, j < 36) (R : Rate) :
     (∑ j ∈ J, prob q (fun a r =>
@@ -63,9 +65,17 @@ theorem dates_le (lo : 29 ≤ q) (hi : q ≤ 45) (k : Fin 3) (J : Finset ℕ)
   have eq := gated_bool (fun (a : Bucket q) (r : Ticket) =>
     prefixOK k j a r ∧ MiddleBand.atPeak k false (fourth k q) e a r)
     (fun b => selected (firstPlan q (R e j b)) k j b)
-  refine eq.trans (sum_congr rfl fun b _ => ?_)
+  refine Eq.trans ?_ (eq.trans ?_)
+  · unfold bandPrice
+    refine congrArg avg (funext fun a => congrArg avg (funext fun r => ?_))
+    rfl
+  refine sum_congr rfl fun b _ => ?_
+  trans value (firstPlan q (R e j b)) k e j b
+  · unfold value
+    refine congrArg avg (funext fun a => congrArg avg (funext fun r => ?_))
+    rfl
   by_cases h : supported k j b
-  · rw [if_pos h] <;> rfl
+  · rw [if_pos h]
   · rw [if_neg h]
     exact unsupported _ _ _ _ _ h
 

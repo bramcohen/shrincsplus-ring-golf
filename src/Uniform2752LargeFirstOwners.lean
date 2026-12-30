@@ -111,6 +111,9 @@ theorem owner_zero (k : Fin 3) (a : Bucket q) (r : Ticket) :
   rw [Fin.ext_iff,Fin.ext_iff]
   rfl
 
+attribute [local irreducible] avg Finset.univ
+local instance : DecidableEq Timeline := fun _ _ => Classical.propDecidable _
+
 def fee (P : Plan q) (k : Fin 3) (e j : ℕ) (b : Bool) (t : Timeline)
     (a : Bucket q) (r : Ticket) :=
   if (prefixOK k j a r ∧ MiddleBand.atPeak k false (fourth k q) e a r) ∧ tapeRecord k a r j = t

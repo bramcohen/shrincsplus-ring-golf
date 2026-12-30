@@ -97,15 +97,15 @@ open _root_.Alias29.Digest (Ticket)
 theorem read_family {q n : ℕ} (k : Fin 3) (z : Fin 11) (r : Ticket) (a : Bucket q)
     (g : Fin n → Fin q) (inj : Function.Injective g) (S : Finset (Fin q))
     (eq : univ.image g = S) (u : Fin n → Fin 5)
-    (start : ∀ i, g i ∈ active k a r z (u i).val)
-    (arr : ∀ i, 0 < (u i).val → g i ∉ active k a r z ((u i).val-1)) :
+    (start : ∀ i, g i ∈ SweepMatrix.active k a r z (u i).val)
+    (arr : ∀ i, 0 < (u i).val → g i ∉ SweepMatrix.active k a r z ((u i).val-1)) :
     let y := readRuns (fun i => readDraw (digitsAt z) (ticketDigits z r) (dirs k z r) (u i))
       (fun i => drawOf k z (a (g i)))
     (∀ d, d ∈ y.miss ↔ ∀ l ∈ S, d ∈ missedBy k z r (a l)) ∧
-      y.count = (S ∩ active k a r z 4).card := by
+      y.count = (S ∩ SweepMatrix.active k a r z 4).card := by
   have part (i : Fin n) := ticket_read k z r (a (g i)) (u i) (mem_filter.mp (start i)).2
     (fun h e => arr i h (mem_filter.mpr ⟨mem_univ _,e⟩))
-  refine tally_labels _ _ g inj S (active k a r z 4) eq (fun l => missedBy k z r (a l))
+  refine tally_labels _ _ g inj S (SweepMatrix.active k a r z 4) eq (fun l => missedBy k z r (a l))
     (fun i => (part i).1) ?_
   intro i
   exact (part i).2.trans ⟨fun e => mem_filter.mpr ⟨mem_univ _,e⟩,fun h => (mem_filter.mp h).2⟩

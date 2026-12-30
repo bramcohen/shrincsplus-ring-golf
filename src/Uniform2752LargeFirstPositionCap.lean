@@ -62,7 +62,7 @@ open Uniform2752InteriorBandTariff
 variable {q : ℕ}
 
 def beforeGuard (p : Tariff) (k : Fin 3) (q e j : ℕ) (t : Timeline) :=
-  remaining (fun _ : FirstState => 1) p.initial.normal
+  remaining (fun _ : SweepMatrix.FirstState => 1) p.initial.normal
     ((p.rates k).exactFlow Rank.alphabet p.initial k j (past (fourth k q) e) e) t.state t.arrivals
 
 def available (p : Tariff) (k : Fin 3) (q e j : ℕ) (t : Timeline) : ℚ :=
