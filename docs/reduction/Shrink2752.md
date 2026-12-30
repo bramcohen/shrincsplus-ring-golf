@@ -910,3 +910,5 @@ The frozen remainder counter reproduced SHA-256
 `547a8e1c7b947fe829b420026314aada1934aac11bd58aa50cba7b71fe581218`.
 
 [ShrinkEdgeSupport2752](../../src/ShrinkEdgeSupport2752.lean) proves successor support from the edge bound at every date through ten. The isolated proof uses propext, Classical.choice and Quot.sound.
+
+[ShrinkMetaRange2752](../../src/ShrinkMetaRange2752.lean) derives checkContractMeta over arbitrary intervals from EdgeBounds. On isolated definitions bounded_group used propext and Quot.sound, and meta_at and meta_range also used Classical.choice.
