@@ -172,3 +172,60 @@ The displayed panel witnesses remain required at the earlier sign.
 
 ReaderInstalledWriter2752 supplies trialWriterB at one sign. The
 corresponding whole-trial consumer is Trial.splitB in R9aPaymentReply2752.
+
+## Ordinary four-family record
+
+Inputs for each eligible row are its ordinary word array extended to
+a hash h, seed replies S, the digest point, profile and cap functions,
+the active predicate, examined nonce predicate and Physical.Examined
+middle visit lists, hidden-variable test, recorded domain predicate,
+upper chain packet and operand maps, fixed and retained upper domains,
+upper release test, and signing payload on history and message.
+These inputs describe the physical execution. No gate, placement,
+family disjointness or prescribed-word proof is an input.
+
+For any middle record M replace each candidate c at r by
+
+    paint h M r c := (c.1, if M.Match r c then h (ringQuery r) else 0).
+
+Write middle h M for this list map with all other fields unchanged.
+An unmatched candidate cannot be selected and needs no table read.
+The precise transport statements are
+
+    theorem varSel (v : VarSel M) : VarSel (middle h M)
+    theorem fixedIn (v : FixedIn M) : FixedIn (middle h M)
+    theorem uniqueM (v : UniqueM M) : UniqueM (middle h M)
+    theorem candWord : CandWord (middle h M) h
+
+For each list membership take a preimage under paint. Source lists,
+source values, kind and selection are unchanged. Thus the first two
+follow by applying the old implications, ValOut is unchanged, and
+any two matching images have matching preimages. Apply uniqueness
+to these preimages then congruence of paint. The true branch of
+paint gives the last statement. Apply this to Examined.data active.
+
+Set Q.isQ to isQuarter, zeros to locator on position and site, and Z
+to U S h. Require the examined nonce at each fitting active place,
+which includes all five nonces when inactive by fits_unique. Use
+the release test available for deep and Q. Take recordedData on the
+residual owner cells and upperData on actualUpper. Test a live chain
+by equality with its physical packet. Applying the operand function
+to this equality proves PhysLive. Every quarter, recorded, or upper
+word is h on its actual encoding. With these definitions, for
+d : Menu V containing the listed physical data, obtain
+
+    def Menu.ordinary (d : Menu V) (S : Loc → BitVec 256) (h : Hash) :
+        Ordinary CappedWriter.size Empty V
+    theorem Menu.disjoint (d : Menu V) (S : Loc → BitVec 256) (h : Hash) :
+        FamDisj (d.ordinary S h).families
+
+Use base with the stated availability, gateOther on these families
+and h, and the signing payload. Empty has no tape coordinate.
+Prescribed is unchanged. Apply tableword4 to the three definitional
+word equalities and candWord. The quarter and middle decoders only
+use isQ and kind, so Physical.separate remains applicable. The other
+three separations are no_decode, no_ring and apart. Thus fams4_disj
+applies. For each usable row take h = extend D ∅ u.val.2.2.1, giving
+the agreement field by evaluation on D. This constructs recordAt.
+The genuine overrides and capacity proof belong to the subsequent
+column placement, as explained in §2.
