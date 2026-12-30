@@ -92,7 +92,7 @@ theorem to_search (h : Hash) (a : Parameters s) (menu : SelectedMenu d s v) :
     exact tree.seek.pc
   have pre := Issue.OwnerExit.stopped h run (by rw [endpc]; cases d <;> decide)
   have cost : Charge h v t 0 (d.total+390) :=
-    ⟨fun post ok => .steps run (.next ok),_,pre,by omega⟩
+    ⟨fun post ok => .steps (o := 0) run (.next ok),_,pre,by omega⟩
   exact ⟨t,cost.weaken (by cases d <;> decide),search_start a ⟨u,r,start⟩ out⟩
 
 #print axioms search_start
