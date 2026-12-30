@@ -337,3 +337,5 @@ commonPairRow_le_P. The remaining comparison uses the grouped
 numerator and all its source transitions.
 
 [SourceFeeTables2752](../../src/SourceFeeTables2752.lean) reconstructs the four actual coarse and fine ticket maxima from single-slot folds.
+
+[SourceFeeGrid2752](../../src/SourceFeeGrid2752.lean) proves the three rounded ticket bounds at the grouped shift while preserving the outer assignment divisor.

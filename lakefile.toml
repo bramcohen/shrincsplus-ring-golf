@@ -5433,6 +5433,7 @@ globs = [
   "SmallStep",
   "SmallWindow",
   "SourceContentProof2752",
+  "SourceFeeGrid2752",
   "SourceFeeTables2752",
   "SourceMoments2752",
   "SourceRowContent2752",
