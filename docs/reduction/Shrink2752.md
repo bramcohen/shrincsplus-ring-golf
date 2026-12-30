@@ -991,3 +991,5 @@ proofs, which remain available in the original modules.
 [ShrinkTrieRange2752](../../src/ShrinkTrieRange2752.lean) recovers the original step conclusion from audit, metadata, rank inverse and sparse step checks.
 
 ShrinkTriePopulate2752 generates a candidate only. The StepB2Sparse2752Defs probe checks its top eight levels for cell (12,16) at date 3.
+
+StepB2Sparse2752Part0 through Part3 check the 256 residual tries in groups of four.
