@@ -1,0 +1,66 @@
+# Issuance from the actual fixed segments
+
+## Approach
+
+Use the fixed-hash row certificates from SignLogCapRows2752
+without repeating any failure or retry reasoning. Unlike an
+exit tag, FixedSegment retains a path at every constructor.
+Its closed case can still succeed. Recover the precise stopped
+state in that case. Restrict the successful output obligation
+to a payment with no reachable next cut. Otherwise a later
+successful retry could be mistaken for this payment.
+
+## Estimate
+
+Two structural inductions on derivations, using the hash at
+the actual request. No decidable test on the image, no loop
+over the fuel, no list of visits. The row cost or number of
+visited instructions does not affect proof checking. This
+removes the need for a separate return witness for all failed
+visits. It leaves salt, writer and verification for successes.
+
+## Math for the proof
+
+Fix h. A closed Segment either proves a rejecting path or
+reaches a successful halt by a nonrejecting prefix. Induct on
+the segment. Its next case has false postcondition. Fetch and
+ordinary faults reject. At an ECALL which cannot execute HASH,
+mode one and status zero give exactly Halt. Otherwise mode one
+implies nonzero status, so the stop rejects. Compose ordinary
+steps directly. For an arbitrary-answer HASH instantiate the
+continuation at h applied to the actual hash input. Weakening
+does not change the path. Repeat for FixedSegment, admitting
+also an endpoint satisfying its given postcondition. Keep
+the nonrejecting prefix to this endpoint, including in the
+successful closed case.
+
+Consequently a fixed segment can be used at any new postcondition
+if each reached old endpoint supplies a continuation, and so
+does each reached successful halt under the additional condition
+that no old endpoint is reachable. Indeed if an old endpoint
+is reachable, compose that prefix immediately. If none is
+reachable, apply the preceding induction. In either case the
+resulting path may reject. An entirely rejecting path can
+be bound to any new postcondition by eliminating false.
+
+For a payment use Rows.exact_cost on the actual Pay obtained
+from ScanAt, selectPhys and Paying. Its postcondition is Cut
+at the two incremented absolute counters. If Ready holds,
+append the reached prefix to the path through this scan and
+use the same tree and mark. The live bounds give
+2^25 − (n+1) + 1 = 2^25 − n and 15 − (k+1) + 1 = 15 − k.
+If instead the new guards are closed use rejectPath at 0x136c.
+On a successful halt with no reachable next cut, require only
+that the actual buffer has this scan's salt and satisfies the
+verifier suffix at this digest. Apply the output lemma. The
+restriction is essential: it is local to the actual paying
+state and includes neither the scan prefix nor a hypothetical
+alternative oracle.
+
+For the boot fixed segment it suffices that a reached successful
+halt implies a reachable initial Ready state for the same tree
+and mark. Thus the no-ready halt case is impossible. Combine
+the two applications using the singleton tree relation and
+the existing signing lemma. The generated key is needed only
+in the successful payment obligation. Keep this implication
+separate from the fixed segment cost certificate.
