@@ -3,16 +3,18 @@ import OwnerMatchedScan2752
 import OwnerMatched2752
 
 /-!
-Phase rule 5 of the paid traversal, nonroot part: the matched pair at a join of depth at least
-two (`docs/reduction/SignLogAtRequestTraversal2752.md`, "Transition proof and termination",
+Phase rule 5 of the paid traversal, nonroot part: the matched pair at a join below the root
+(`docs/reduction/SignLogAtRequestTraversal2752.md`, "Transition proof and termination",
 item 5; cost plan `docs/reduction/TraversalCostPlan2752.md`, H6).
 
 This module gives the logical side of the existing machine lemma
 `SignerLog.Scan.PathWindow.nonroot` (one pair query, at most `7n+51` steps, `OwnerMatched.Inserted`).
 
-* `MatchAt l I H s li ri`: the state at the matched word of the active join `a` (`4 ≤ a`, so the
-  parent is not the root and the store is not at a root child), with x17 and x18 on slot `li` of
-  the left child `2a` and slot `ri` of the right child `2a+1`.
+* `MatchAt l I H s li ri`: the state at the matched word of the active join `a` (`2 ≤ a`), with
+  x17 and x18 on slot `li` of the left child `2a` and slot `ri` of the right child `2a+1`. The
+  entry lemmas hold at every depth below the root; the twin rule `MatchAt.resume` takes `4 ≤ a`
+  (parent not the root), and the root children (`a = 2, 3`) continue with the indexed append of
+  `SignLogHeapRuleAppend2752`.
 * `MatchAt.ready` and `MatchAt.table` give the machine preconditions `PairReady` and
   `HT3.Matched.Table s n m`, where `n` is the occupancy of `a` and `m` the modulus of the parent
   `a/2`.
@@ -21,16 +23,16 @@ This module gives the logical side of the existing machine lemma
 
 * `Stored s t v n m tw` is the machine exit of the match as a plain memory and register
   specification: END advanced by 32, the new record (`HT3.Matched.Record`), the flag of the new
-  record, the first twin `tw` (`TwinSpec`) whose +24 dword is `TopTwins.flag` of its old value,
+  record, a twin `tw` below `n` whose +24 dword is `TopTwins.flag` of its old value,
   every other dword at or above 0x2060 kept apart from the active frame's first dword, the new
   slot and the twin cell, and the tree word kept.
-* `MatchAt.resume`: from `Stored`, the logical successor `H.matched l li ri v tw` is realized at
+* `MatchAt.resume`: from `Stored` and `TwinSpec` (`tw` is the first equal earlier slot), the logical successor `H.matched l li ri v tw` is realized at
   the resume word (`AtResume`), and `tw = firstTwin H.top.recs lo hi`, so the successor is a
   function of `H`, the operand slots and the reply `v`.
 
 The machine side, deriving `Stored` and the exact step bound `7n+51` from
 `SignerLog.Scan.PathWindow.nonroot`, is a separate module. There are no hypotheses beyond
-`MatchAt` and `Stored`. All facts about `s` are read from `Realizes`.
+`MatchAt`, `Stored` and `TwinSpec`. All facts about `s` are read from `Realizes`.
 -/
 
 namespace Alias29.U2752.LogHeap.Logical
@@ -76,11 +78,11 @@ def Heap.lc (H : Heap) : ℕ := 2 * H.active
 def Heap.leftRec (H : Heap) (li : ℕ) : Rec := (H.frame H.lc).recs.getD li ⟨0,0,0,0,0,0⟩
 def Heap.rightRec (H : Heap) (ri : ℕ) : Rec := (H.frame (H.lc+1)).recs.getD ri ⟨0,0,0,0,0,0⟩
 
-/-- The state at the matched word of a join of depth at least two. -/
+/-- The state at the matched word of a join below the root. -/
 structure MatchAt (l : Layer) (I : Inputs) (H : Heap) (s : MachineState) (li ri : ℕ) : Prop where
   here : Here l I H s
   pc : s.pc = matchedPC l
-  deep : 4 ≤ H.active
+  deep : 2 ≤ H.active
   join : H.active < count l / 2
   room : H.top.recs.length < capacity l H.active
   hli : li < (H.frame H.lc).recs.length
@@ -230,7 +232,7 @@ theorem Here.modulus (a : Here l I H s) (two : 2 ≤ H.active)
   rw [TopHash.modulus,a.parent,md,ze_trunc _ (by rw [w,BitVec.toNat_ofNat]; omega)]
   rfl
 
-theorem MatchAt.two (a : MatchAt l I H s li ri) : 2 ≤ H.active := by have := a.deep; omega
+theorem MatchAt.two (a : MatchAt l I H s li ri) : 2 ≤ H.active := a.deep
 
 theorem MatchAt.pmod (a : MatchAt l I H s li ri) : LogHeap.modulus l (H.active / 2) ≠ 0 := by
   intro e
@@ -383,7 +385,7 @@ structure Stored (s t : MachineState) (v : BitVec 256) (n m : ℕ) (tw : Option 
   endEq : (TopHash.slot t).toNat = (TopHash.slot s).toNat + 32
   record : HT3.Matched.Record s t v m
   newFlag : extractWord32 (t.getMem (TopHash.slot s + 24)) 1 = if tw.isSome then 1 else 0
-  first : TwinSpec s v n tw
+  twinLt : ∀ i, tw = some i → i < n
   twin : ∀ i, tw = some i →
     t.getMem (HT3.Matched.old s i + 24) = TopTwins.flag (s.getMem (HT3.Matched.old s i + 24))
   keep : ∀ z : Word, 0x2060 ≤ z.toNat → z ≠ s.getReg .x4 →
@@ -483,9 +485,7 @@ theorem Stored.x4 (st : Stored s t v n m tw) : t.getReg .x4 = s.getReg .x4 :=
   st.regs .x4 (by decide)
 
 theorem Stored.twin_lt (st : Stored s t v n m tw) {i : ℕ} (e : tw = some i) : i < n := by
-  have f := st.first
-  subst e
-  exact f.1
+  exact st.twinLt i e
 
 theorem MatchAt.slotN (a : MatchAt l I H s li ri) :
     (TopHash.slot s).toNat = (lists l H.active).toNat + 32 * H.top.recs.length := by
@@ -678,8 +678,11 @@ theorem MatchAt.rec_keep (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
       · have := lists_before (l := l) gt (by omega); omega
     · subst ja; rcases f i q with h|h <;> omega
 
+/-- A bucket chain of a root child survives the match. At the active frame itself this needs
+no twin, which holds at depth one. -/
 theorem MatchAt.chains (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
-    (hn : n = H.top.recs.length) {j : ℕ} (hj : j = 2 ∨ j = 3) {b : ℕ} (hb : b < 128) {d : Word}
+    (hn : n = H.top.recs.length) {j : ℕ} (hj : j = 2 ∨ j = 3) (ne : j ≠ H.active ∨ tw = none)
+    {b : ℕ} (hb : b < 128) {d : Word}
     (c : LogHeads.Append.Chain s (cell l j b) (tagged l (H.frame j) j b) d) :
     LogHeads.Append.Chain t (cell l j b) (tagged l (H.frame j) j b) d := by
   have hA := a.here.active.2
@@ -690,28 +693,59 @@ theorem MatchAt.chains (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
   have cap := cap23 l hj
   have room := a.here.real.room j (by omega) hjc
   have fitj := lists_fit hjc
-  have b2 := lists_le (l := l) (i := 2) (k := j) (by omega) (by omega)
-  have b4 := lists_before (l := l) (i := j) (k := 4) (by omega) (by omega)
-  have b4A := lists_le (l := l) (i := 4) (k := H.active) deep (by omega)
-  have low2 := lists_ge_frames (l := l) (j := 2) (by omega)
-  have al2 := lists_align (l := l) (j := 2) (by omega)
+  have step := list_step (l := l) (j := j) (by omega)
+  have low2 := lists_ge_frames (l := l) (j := j) (by omega)
+  have alj := lists_align (l := l) (j := j) (by omega)
   have x := addr_lt (l := l) hA
   have tl : ∀ i, tw = some i → i < n := fun i q => st.twin_lt q
   have arm := a.room
-  refine Chain.keep_on c (fun q => (lists l 2).toNat ≤ q.toNat ∧ q.toNat < (lists l 4).toNat) ?_ ?_ ?_
-  · have lim := limit_nat (l := l) hjc
-    have : (cell l j b).toNat = (lists l j).toNat + 32 * capacity l j + 4 * b := by
-      rw [cell,heads,BitVec.toNat_add,lim,w,BitVec.toNat_ofNat]
+  have fitA := lists_fit hA
+  have lowA := lists_ge_frames (l := l) (j := H.active) (by omega)
+  -- the cells of frame j, kept apart from the new slot
+  let G : Word → Prop := fun q => (lists l j).toNat ≤ q.toNat ∧
+    q.toNat < (lists l j).toNat + 72 * capacity l j ∧
+    (j ≠ H.active ∨ (q.toNat < (lists l j).toNat + 32 * n ∨
+      (lists l j).toNat + 32 * capacity l j ≤ q.toNat))
+  have hl := limit_nat (l := l) hjc
+  refine Chain.keep_on c G ?_ ?_ ?_
+  · have : (cell l j b).toNat = (lists l j).toNat + 32 * capacity l j + 4 * b := by
+      rw [cell,heads,BitVec.toNat_add,hl,w,BitVec.toNat_ofNat]
       omega
-    constructor <;> omega
+    simp only [G]
+    refine ⟨by omega,by omega,?_⟩
+    by_cases e : j = H.active
+    · exact .inr (.inr (by omega))
+    · exact .inl e
   · intro p mem
     obtain ⟨k,hk,e⟩ := tagged_mem mem
-    rw [e,rec_off hjc (by omega) (by decide),show (28 : Word).toNat = 28 from rfl]
-    constructor <;> omega
-  · intro q ⟨lo,hi⟩
+    have r28 := rec_off (l := l) (k := k) (off := 28) hjc (by omega) (by decide)
+    rw [show (28 : Word).toNat = 28 from rfl] at r28
+    subst e
+    simp only [G]
+    rw [r28]
+    refine ⟨by omega,by omega,?_⟩
+    by_cases e : j = H.active
+    · subst e
+      have : (H.frame H.active).recs.length = H.top.recs.length := rfl
+      exact .inr (.inl (by omega))
+    · exact .inl e
+  · intro q ⟨lo,hi,sep⟩
     have al := alignToDword_toNat q
-    refine a.keepAt st hn _ (by omega) (by rw [x]; omega) (.inl (by omega))
-      (fun i e => by have := tl i e; omega)
+    have nx : (alignToDword q).toNat ≠ (addr H.active).toNat := by rw [x,al]; omega
+    by_cases e : j = H.active
+    · have tn : tw = none := by rcases ne with h|h; exact absurd e h; exact h
+      subst e
+      rcases sep with h|h; exact absurd rfl h
+      refine a.keepAt st hn _ (by omega) nx ?_ (fun i e => by rw [tn] at e; cases e)
+      rcases h with h|h
+      · exact .inl (by omega)
+      · exact .inr (by omega)
+    · rcases Nat.lt_or_gt_of_ne e with lt|gt
+      · have := lists_before (l := l) lt (by omega)
+        refine a.keepAt st hn _ (by omega) nx (.inl (by omega)) (fun i e => by have := tl i e; omega)
+      · have := lists_before (l := l) gt (by omega)
+        have stepA := list_step (l := l) (j := H.active) (by omega)
+        refine a.keepAt st hn _ (by omega) nx (.inr (by omega)) (fun i e => by have := tl i e; omega)
 
 
 theorem MatchAt.rec_keep0 (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
@@ -792,7 +826,7 @@ theorem matchedFrame_length (l : Layer) (H : Heap) (li ri : ℕ) (v : BitVec 256
 
 /-- The new heap is realized after the match. -/
 theorem MatchAt.transfer (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
-    (hn : n = H.top.recs.length) (hm : m = LogHeap.modulus l (H.active / 2)) :
+    (hn : n = H.top.recs.length) (hm : m = LogHeap.modulus l (H.active / 2)) (d4 : 4 ≤ H.active) :
     Realizes l I (H.matched l li ri v tw) t := by
   have hA := a.here.active.2
   have room := a.room
@@ -822,7 +856,7 @@ theorem MatchAt.transfer (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
     split_ifs with e
     · subst e; rw [matchedFrame_length]; omega
     · exact a.here.real.room j lo hj
-  · rw [upd,if_neg (by have := a.deep; omega)]; exact a.here.real.root
+  · rw [upd,if_neg (by omega)]; exact a.here.real.root
   · intro j lo hj k hk
     rw [List.get_eq_getElem,← List.getD_eq_getElem _ ⟨0,0,0,0,0,0⟩ hk]
     rw [upd] at hk ⊢
@@ -871,10 +905,10 @@ theorem MatchAt.transfer (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
       rw [List.get_eq_getElem,← List.getD_eq_getElem _ ⟨0,0,0,0,0,0⟩ hk] at r
       exact a.rec_plain st hn lo hj (by omega) r (.inl e)
   · intro j hj b hb
-    have ne : j ≠ H.active := by have := a.deep; omega
+    have ne : j ≠ H.active := by omega
     rw [upd,if_neg ne]
     obtain ⟨d,c⟩ := a.here.real.chains j hj b hb
-    exact ⟨d,a.chains st hn hj hb c⟩
+    exact ⟨d,a.chains st hn hj (.inl ne) hb c⟩
   · intro f hf k hk
     exact (a.source_keep st hn hf hk).trans (a.here.real.triples f hf k hk)
   · exact st.tree.trans a.here.real.tree
@@ -891,13 +925,14 @@ structure AtResume (l : Layer) (I : Inputs) (H : Heap) (t : MachineState) (n : �
 
 /-- Phase rule 5 (nonroot), logical side: the machine exit `Stored` of a match realizes
 `H.matched` with the twin found by `firstTwin`, at the resume word. -/
-theorem MatchAt.resume (a : MatchAt l I H s li ri)
+theorem MatchAt.resume (a : MatchAt l I H s li ri) (d4 : 4 ≤ H.active)
     (st : Stored s t v H.top.recs.length (LogHeap.modulus l (H.active / 2)) tw)
+    (first : TwinSpec s v H.top.recs.length tw)
     (pc : t.pc = loc (seekPC l) 18) (x8 : t.getReg .x8 = TopHash.slot s)
     (x16 : t.getReg .x16 = TopHash.slot s + 32) :
     tw = firstTwin H.top.recs (v.extractLsb' 0 64) (TopHash.high v) ∧
       AtResume l I (H.matched l li ri v tw) t H.top.recs.length := by
-  refine ⟨a.twin_eq st.first,a.transfer st rfl rfl,pc,⟨a.two,a.here.active.2⟩,
+  refine ⟨a.twin_eq first,a.transfer st rfl rfl d4,pc,⟨a.two,a.here.active.2⟩,
     st.x4.trans a.here.frame,?_,?_⟩
   · rw [x8,a.here.slot a.two]; rfl
   · rw [x16,a.here.slot a.two]; rfl

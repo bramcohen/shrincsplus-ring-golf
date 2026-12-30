@@ -22638,4 +22638,5 @@ globs = [
   "SignLogHeapRuleSeek2752",
   "SignLogHeapRuleMatch2752",
   "SignLogHeadAppendExact2752",
+  "SignLogHeapRuleAppend2752",
 ]
