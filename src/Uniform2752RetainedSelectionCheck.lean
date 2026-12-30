@@ -141,24 +141,13 @@ theorem getD_expo (J : List ℕ) (i : Fin 8) : (expo J).getD i.val 0 = Later.vec
 theorem sum_expo (J : List ℕ) : (expo J).sum = ∑ i, Later.vector J i := by
   rw [expo, List.sum_ofFn]
 
-theorem units_div (Y : Fin 8 → ℕ) (c : ℕ) (K : Later.Counts) :
-    Later.units (fun i => (Y i : ℚ) / c) K =
-      ((prod8 fun i => Y i ^ K i : ℕ) : ℚ) / (c : ℚ) ^ (∑ i, K i) := by
-  unfold Later.units
-  rw [prod8_eq]
-  push_cast
-  simp only [div_pow, Finset.prod_div_distrib, Finset.prod_pow_eq_pow_sum]
-
 theorem units_cellQuote (e j : ℕ) (b : Bool) (s : ℕ) (J : List ℕ) :
     Later.units (cellQuote e j b s) (Later.vector J) =
       (mono (askY e j b s) (expo J) : ℚ) / 65536 ^ (expo J).sum := by
-  have h := units_div (askY e j b s) 65536 (Later.vector J)
-  rw [show (cellQuote e j b s) = fun i => (askY e j b s i : ℚ) / ((65536 : ℕ) : ℚ) by
-    funext i; simp [cellQuote]]
-  rw [h, sum_expo]
-  unfold mono
-  simp only [getD_expo]
-  norm_num
+  unfold Later.units cellQuote mono
+  rw [prod8_eq, sum_expo]
+  push_cast
+  simp only [getD_expo, div_pow, Finset.prod_div_distrib, Finset.prod_pow_eq_pow_sum]
 
 theorem term_le (e j : ℕ) (b : Bool) (s : ℕ) (k : List ℕ) (hk : k.length = 8)
     (t : List ℕ × ℕ) (sm : (expo t.1).sum ≤ 4) (le : toCounts k ≤ Later.vector t.1) :
@@ -205,20 +194,11 @@ theorem column_le {e j : ℕ} {b : Bool} {s : ℕ} {T : Terms}
 theorem units_alpha (e j : ℕ) (b : Bool) (s : ℕ) (k : Later.Counts) :
     Later.units (fun i => alpha e j b s (2+i.val)) k =
       (marks e j b s (List.ofFn k) : ℚ) / 2^(25 * (List.ofFn k).sum) := by
-  have h := units_div (fun i => donor e j b s (2+i.val)) (2^25) k
-  rw [show (fun i : Fin 8 => alpha e j b s (2+i.val)) =
-      fun i => ((donor e j b s (2+i.val) : ℕ) : ℚ) / ((2^25 : ℕ) : ℚ) by
-    funext i; simp [alpha]]
-  rw [h, List.sum_ofFn]
-  unfold marks
-  simp only [getD_ofFn]
+  unfold Later.units alpha marks
+  rw [prod8_eq, List.sum_ofFn, pow_mul]
   push_cast
-  rw [← pow_mul]
+  simp only [getD_ofFn, div_pow, Finset.prod_div_distrib, Finset.prod_pow_eq_pow_sum]
 
-theorem cast_le {a c p q : ℕ} (h : a * 2^q ≤ c * 2^p) :
-    (a : ℚ) / 2^p ≤ (c : ℚ) / 2^q := by
-  rw [div_le_div_iff₀ (by positivity) (by positivity)]
-  exact_mod_cast h
 
 theorem selection_of {e j : ℕ} {b : Bool} {s : ℕ} {T : Terms}
     {tab : List (List ℕ × List (ℕ × List ℕ))}
@@ -226,57 +206,62 @@ theorem selection_of {e j : ℕ} {b : Bool} {s : ℕ} {T : Terms}
     (htab : table T = tab) (hs : small T = true) (hr : rowTab tab e j b s = true) :
     Selection e j b s := by
   unfold rowTab at hr
-  simp only [Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at hr
+  rw [Bool.and_eq_true, Bool.and_eq_true] at hr
   obtain ⟨⟨d0, d1⟩, all⟩ := hr
-  have at_k (k : Later.Counts) (hk : ∑ i, k i ≤ 4) := by
-    have mem : (List.ofFn k, entriesOf T (List.ofFn k)) ∈ tab := by
-      rw [← htab, table]
-      exact List.mem_map.mpr ⟨_, mem_comps 8 4 _ (by simp) (by rwa [List.sum_ofFn]), rfl⟩
-    exact all _ mem
+  have d0 := of_decide_eq_true d0
+  have d1 := of_decide_eq_true d1
+  rw [List.all_eq_true] at all
+  have mem_tab (k : Later.Counts) (hk : ∑ i, k i ≤ 4) :
+      (List.ofFn k, entriesOf T (List.ofFn k)) ∈ tab := by
+    rw [← htab, table]
+    exact List.mem_map.mpr ⟨_, mem_comps 8 4 _ (by simp) (by rwa [List.sum_ofFn]), rfl⟩
   have hP : fee e j b s = ((price e j b).price s : ℚ) / 2^88 := rfl
   refine ⟨?_, ?_, ?_, ?_⟩
-  · have h := at_k 0 (by simp)
+  · have h := all _ (mem_tab 0 (by simp))
     have z : (List.ofFn (0 : Later.Counts)).sum = 0 := by simp
-    simp only [z, if_true, decide_eq_true_eq] at h
+    simp only [z, ↓reduceIte] at h
+    have h' := (Nat.cast_le (α := ℚ)).mpr (of_decide_eq_true h)
+    push_cast at h'
     have c := column_le (e := e) (j := j) (b := b) hT hs 0
     unfold spot
     rw [hP]
     have key : (dated e j b s : ℚ) / 65536 + (dated e j b (s+1) : ℚ) / 65536 +
         (colN (askY e j b s) (entriesOf T (List.ofFn 0)) : ℚ) / 2^144 ≤
         ((price e j b).price s : ℚ) / 2^88 := by
-      have h' : (((dated e j b s + dated e j b (s+1)) * 2^128 +
-          colN (askY e j b s) (entriesOf T (List.ofFn 0)) : ℕ) : ℚ) ≤
-          (((price e j b).price s * 2^56 : ℕ) : ℚ) := by exact_mod_cast h
-      push_cast at h'
-      have e1 : (dated e j b s : ℚ) / 65536 + (dated e j b (s+1) : ℚ) / 65536 +
-          (colN (askY e j b s) (entriesOf T (List.ofFn 0)) : ℚ) / 2^144 =
-          (((dated e j b s : ℚ) + dated e j b (s+1)) * 2^128 +
-            colN (askY e j b s) (entriesOf T (List.ofFn 0))) / 2^144 := by ring
-      have e2 : ((price e j b).price s : ℚ) / 2^88 = ((price e j b).price s : ℚ) * 2^56 / 2^144 := by
-        ring
-      rw [e1, e2]
-      exact div_le_div_of_nonneg_right h' (by positivity)
+      calc (dated e j b s : ℚ) / 65536 + (dated e j b (s+1) : ℚ) / 65536 +
+            (colN (askY e j b s) (entriesOf T (List.ofFn 0)) : ℚ) / 2^144 =
+            (((dated e j b s : ℚ) + dated e j b (s+1)) * 2^128 +
+              colN (askY e j b s) (entriesOf T (List.ofFn 0))) / 2^144 := by ring
+        _ ≤ ((price e j b).price s : ℚ) * 2^56 / 2^144 :=
+            div_le_div_of_nonneg_right h' (by positivity)
+        _ = ((price e j b).price s : ℚ) / 2^88 := by ring
     linarith
   · unfold spot alpha
-    rw [hP, div_mul_div_comm]
-    exact cast_le (p := 16) (q := 113) (by
-      calc dated e j b s * 2^113 = dated e j b s * 2^97 * 2^16 := by ring
-        _ ≤ (price e j b).price s * donor e j b s 0 * 2^16 := Nat.mul_le_mul_right _ d0)
+    rw [hP]
+    have h' := (Nat.cast_le (α := ℚ)).mpr d0
+    push_cast at h'
+    calc (dated e j b s : ℚ) / 65536 = (dated e j b s : ℚ) * 2^97 / 2^113 := by ring
+      _ ≤ ((price e j b).price s : ℚ) * donor e j b s 0 / 2^113 :=
+          div_le_div_of_nonneg_right h' (by positivity)
+      _ = ((price e j b).price s : ℚ) / 2^88 * ((donor e j b s 0 : ℚ) / 2^25) := by ring
   · unfold spot alpha
-    rw [hP, div_mul_div_comm]
-    exact cast_le (p := 16) (q := 113) (by
-      calc dated e j b (s+1) * 2^113 = dated e j b (s+1) * 2^97 * 2^16 := by ring
-        _ ≤ (price e j b).price s * donor e j b s 1 * 2^16 := Nat.mul_le_mul_right _ d1)
+    rw [hP]
+    have h' := (Nat.cast_le (α := ℚ)).mpr d1
+    push_cast at h'
+    calc (dated e j b (s+1) : ℚ) / 65536 = (dated e j b (s+1) : ℚ) * 2^97 / 2^113 := by ring
+      _ ≤ ((price e j b).price s : ℚ) * donor e j b s 1 / 2^113 :=
+          div_le_div_of_nonneg_right h' (by positivity)
+      _ = ((price e j b).price s : ℚ) / 2^88 * ((donor e j b s 1 : ℚ) / 2^25) := by ring
   · intro k lo hi
-    have h := at_k k hi
+    have h := all _ (mem_tab k hi)
     have nz : (List.ofFn k).sum ≠ 0 := by rw [List.sum_ofFn]; omega
-    simp only [nz, if_false, decide_eq_true_eq] at h
+    simp only [nz, ↓reduceIte] at h
+    have h' := (Nat.cast_le (α := ℚ)).mpr (of_decide_eq_true h)
+    push_cast at h'
     refine (column_le hT hs k).trans ?_
-    rw [hP, units_alpha, div_mul_div_comm, ← pow_add]
-    exact cast_le (by
-      calc colN (askY e j b s) (entriesOf T (List.ofFn k)) * 2^(88 + 25 * (List.ofFn k).sum)
-          ≤ (price e j b).price s * marks e j b s (List.ofFn k) * 2^144 := h
-        _ = _ := by ring)
+    rw [hP, units_alpha, div_mul_div_comm, ← pow_add,
+      div_le_div_iff₀ (by positivity) (by positivity)]
+    exact h'
 
 end SelCheck
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Recorded

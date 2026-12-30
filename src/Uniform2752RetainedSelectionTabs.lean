@@ -58,7 +58,7 @@ theorem selection_of_rows {e : ℕ} {js : List ℕ} (h : rowsOk e js = true) {j 
   simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true] at h1
   have hb' : (b && decide (j < 4)) = false := by
     unfold FirstCover.supported at hb
-    cases b <;> simp_all; omega
+    cases b <;> simp_all <;> omega
   have h2 : ((List.range 36).all fun s => !decide (j < s) || rowTab (tabOf s) e j b s) = true := by
     cases b
     · simpa [hb'] using h1.1
