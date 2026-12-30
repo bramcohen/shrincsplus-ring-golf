@@ -9,10 +9,15 @@ retained arrays. We add the following invariant to the actual driver.
       small : TopBank s
       kept : Alias29.U2752.Retained.Kept tree s
 
-Use ScanB = ScanAt ∧ BankFrom tree s. Append bankFrom : BankFrom tree old
-to Paid, supplied by the scan at selection. All existing consumers of
-the magnitude bound may project small. The reference state is the
-original tree argument of the scan for its whole lifetime.
+Use ScanB = ScanAt ∧ BankFrom tree s. The scan at selection supplies
+bankFrom : BankFrom tree old alongside Paid. Keep Paid itself unchanged
+because arbitrary ScanAt inputs in the independent reachability theorem
+need no such premise. Within a visit carry BankFrom old s and compose
+its kept with bankFrom.kept when returning to the scan or reading a
+selected mark. For the initial move to the top output, Launch.bank
+already gives the bound there. All existing consumers of the magnitude
+bound may project small. The reference state at every ScanB is the
+original tree argument of the scan.
 
 ## Initialization
 
