@@ -1731,3 +1731,25 @@ SHA256 `49441b1542a4f6e1318f9d1953f229f045e52fa6521541bc955800b70a74dd3e`.
 This checks the old literals and their dimensions, not the raw prices.
 
 [ShrinkPicks2752](../../src/ShrinkPicks2752.lean) removes packed data after both tests and compares checked layers under an explicit equality of picks. Two reports pending.
+
+### Two isolated B2 pilots
+
+Fix the input to each parent, so source and raw are definitionally the
+same as before. Use Run17B10 (stage) and Run28B4 (trimStage with the
+existing Run28B5 input). This isolates the effect of changing the stored
+column representation. At each x, define a Boolean checking, for all
+y,z<9 and all 18 digit positions i, that the proposed digit at i is
+strictly below 2^208. Use i/3 as k, i%3 as f. On the wide input check
+the same strict bound over 3*(q+1) positions. These are additional
+guards. Local comparisons still use the original test and original
+slices, including empty columns. Construct each list of digits as a
+function of the index and implement the sum of shifted terms by
+recursion on its length. At n+1 add digit n shifted by 208*n to the
+first n terms. This is the same finite base expansion by distributivity.
+
+In each pilot derive the all-x test from the slice comparisons via cut
+and the bounds on Fin 9. Apply uncached to get the result with the
+generated pick and no column lookup. To compare to the original
+result, take the original tests and equality of the full pick functions
+as premises and use same_layer. The measured payload and width checks
+alone do not discharge this final pick equality.
