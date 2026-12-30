@@ -66,7 +66,7 @@ structure Books (l : Layer) (Inv : Heap → Ledger → Prop) : Prop where
     Inv (H.matched l li ri v tw) (L.add (body (7 * H.top.recs.length)))
   appendInv : ∀ H L li ri v, Inv H L →
     Inv (H.appended l li ri v) (L.add (body (10 * (tagIdx H.top (H.label l v)).length + 5)))
-  missInv : ∀ H L, Inv H L → Inv H (L.add (loopsOnly 2616))
+  missInv : ∀ H L, Inv H L → Inv H (L.add (loopsOnly 2627))
   tipInv : ∀ H L v tw, Inv H L → Inv (H.tipped l v tw) (L.add (body (7 * H.top.recs.length)))
   rowAdv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook (H.rowEnd - H.curIdx l)))
   rowHit : ∀ H L i, Inv H L → i < H.rowEnd - H.curIdx l →
@@ -127,7 +127,7 @@ noncomputable def matchedNext (l : Layer) (I : Inputs) (h : Hash) (H : Heap) (li
   else if Fresh l H (h (pairQuery l I H li ri)) then
     ⟨H.appended l li ri (h (pairQuery l I H li ri)),.resume H.top.recs.length,
       L.add (body (10 * (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length + 5))⟩
-  else ⟨H,.stopped,L.add (loopsOnly 2616)⟩
+  else ⟨H,.stopped,L.add (loopsOnly 2627)⟩
 
 /-- The configuration each phase rule reaches. -/
 noncomputable def succ (l : Layer) (I : Inputs) (h : Hash) : Config → Config
@@ -296,7 +296,7 @@ theorem det_match_step_head (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Sh
         · exact .inr (nd.2 k hk tag e)
         · exact .inl e
       obtain ⟨t,k,pre,trace,hf,cost,res,pc⟩ := a.run_miss_head one h dup
-      refine head_det_of ⟨⟨H,.stopped,L.add (loopsOnly 2616)⟩,t,k,_,
+      refine head_det_of ⟨⟨H,.stopped,L.add (loopsOnly 2627)⟩,t,k,_,
         (by rw [succ_matched]; unfold matchedNext
             rw [if_neg d4,if_neg (show ¬ Fresh l H (h (pairQuery l I H li ri)) from ok)]),rfl,lex3_snd rfl (by simp [rank,weight]),
         ⟨.inl ⟨res,pc⟩,B.missInv H L inv,trivial⟩,(fun _ e => absurd (show H.active = 1 from e) (by have := a.two; omega)),pre,trace,hf,?_⟩

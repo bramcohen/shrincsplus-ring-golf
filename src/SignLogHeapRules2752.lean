@@ -38,7 +38,7 @@ theorem rules_of
       Inv (H.matched l li ri v tw) (L.add (body (7 * H.top.recs.length))))
     (appendInv : ∀ H L li ri v, Inv H L →
       Inv (H.appended l li ri v) (L.add (body (10 * (tagIdx H.top (H.label l v)).length + 5))))
-    (missInv : ∀ H L, Inv H L → Inv H (L.add (loopsOnly 2616)))
+    (missInv : ∀ H L, Inv H L → Inv H (L.add (loopsOnly 2627)))
     (tipInv : ∀ H L v tw, Inv H L → Inv (H.tipped l v tw) (L.add (body (7 * H.top.recs.length))))
     (rowAdv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook (H.rowEnd - H.curIdx l))))
     (rowHit : ∀ H L i, Inv H L → i < H.rowEnd - H.curIdx l →
@@ -77,7 +77,7 @@ theorem search
       Inv (H.matched l li ri v tw) (L.add (body (7 * H.top.recs.length))))
     (appendInv : ∀ H L li ri v, Inv H L →
       Inv (H.appended l li ri v) (L.add (body (10 * (tagIdx H.top (H.label l v)).length + 5))))
-    (missInv : ∀ H L, Inv H L → Inv H (L.add (loopsOnly 2616)))
+    (missInv : ∀ H L, Inv H L → Inv H (L.add (loopsOnly 2627)))
     (tipInv : ∀ H L v tw, Inv H L → Inv (H.tipped l v tw) (L.add (body (7 * H.top.recs.length))))
     (rowAdv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook (H.rowEnd - H.curIdx l))))
     (rowHit : ∀ H L i, Inv H L → i < H.rowEnd - H.curIdx l →
